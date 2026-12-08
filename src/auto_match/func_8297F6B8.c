@@ -1,72 +1,31 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-
-
-bool fn_8297F6B8(unsigned __int64 param_1,int param_2,int param_3)
-
-{
-  int iVar1;
-  
-LAB_8297f6d0:
-  while( true ) {
-    if (param_2 == 0) {
-      return param_3 == 0;
-    }
-    iVar1 = *(int *)(param_2 + 4);
-    if (iVar1 != 1) break;
-    if (param_3 == 0) {
-      return false;
-    }
-    if (*(int *)(param_3 + 4) != 1) break;
-    iVar1 = fn_8297F6B8(param_1,*(unsigned int *)(param_2 + 8),*(unsigned int *)(param_3 + 8));
-    if (iVar1 == 0) {
-      return false;
-    }
-    param_2 = *(int *)(param_2 + 0xc);
-    param_3 = *(int *)(param_3 + 0xc);
+typedef struct Node_8297F6B8 Node_8297F6B8;
+struct Node_8297F6B8 { int pad, kind; Node_8297F6B8 *left,*right; union { int i; Node_8297F6B8 *node; } x10; union { int i; unsigned u; } x14; Node_8297F6B8 *x18; unsigned x1c,x20; int pad24[3]; Node_8297F6B8 *x30; };
+static __forceinline int notNull_8297F6B8(Node_8297F6B8 *p) { if(p) return 1; return 0; }
+int fn_8297F6B8(unsigned context,Node_8297F6B8 *a,Node_8297F6B8 *b) {
+ int kind;
+again:
+ if(!notNull_8297F6B8(a)) return b==0;
+ kind=a->kind;
+ if(kind==1) {
+  if(!b) return 0;
+  if(b->kind==1) {
+   if(!fn_8297F6B8(context,a->left,b->left)) return 0;
+   a=a->right; b=b->right; goto again;
   }
-  if ((param_3 != 0) && (iVar1 == *(int *)(param_3 + 4))) {
-    if (iVar1 == 6) {
-      param_3 = *(int *)(param_3 + 0x18);
-      param_2 = *(int *)(param_2 + 0x18);
-      goto LAB_8297f6d0;
-    }
-    if (iVar1 == 8) {
-      if (*(int *)(param_2 + 0x14) == *(int *)(param_3 + 0x14)) {
-        param_3 = *(int *)(param_3 + 0x10);
-        param_2 = *(int *)(param_2 + 0x10);
-        goto LAB_8297f6d0;
-      }
-    }
-    else {
-      if (iVar1 == 9) {
-        if (*(int *)(param_2 + 0x10) != *(int *)(param_3 + 0x10)) {
-          return false;
-        }
-        if (*(int *)(param_2 + 0x14) != *(int *)(param_3 + 0x14)) {
-          return false;
-        }
-        iVar1 = fn_8297F6B8(param_1,*(unsigned int *)(param_2 + 0x18),
-                              *(unsigned int *)(param_3 + 0x18));
-        if (iVar1 == 0) {
-          return false;
-        }
-        if (*(int *)(param_2 + 0x1c) != *(int *)(param_3 + 0x1c)) {
-          return false;
-        }
-        if (*(int *)(param_2 + 0x20) != *(int *)(param_3 + 0x20)) {
-          return false;
-        }
-        return true;
-      }
-      if (iVar1 == 0xb) {
-        param_3 = *(int *)(param_3 + 0x30);
-        param_2 = *(int *)(param_2 + 0x30);
-        goto LAB_8297f6d0;
-      }
-    }
-  }
-  return false;
+ }
+ if(!b || kind!=b->kind) return 0;
+ switch(kind) {
+ case 6: b=b->x18; a=a->x18; goto again;
+ case 8:
+  if(a->x14.u!=b->x14.u) return 0;
+  b=b->x10.node; a=a->x10.node; goto again;
+ case 9:
+  if(a->x10.i!=b->x10.i) return 0;
+  if(a->x14.i!=b->x14.i) return 0;
+  if(!fn_8297F6B8(context,a->x18,b->x18)) return 0;
+  if(a->x1c!=b->x1c) return 0;
+  { int equal=1; if(a->x20!=b->x20) equal=0; return equal; }
+ case 11: b=b->x30; a=a->x30; goto again;
+ }
+ return 0;
 }
-

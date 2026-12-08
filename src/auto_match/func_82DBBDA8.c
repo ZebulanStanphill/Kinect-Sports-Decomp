@@ -1,86 +1,92 @@
-extern int fn_82CE4118();
-extern int fn_82CFC058();
-extern int fn_82D8E878();
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+struct Self_82DBBDA8;
+struct Node_82DBBDA8;
+typedef struct Rec_82DBBDA8 {
+  struct Self_82DBBDA8 *self;
+  struct Node_82DBBDA8 *ends[2];
+  int fc;
+  int f10;
+  unsigned short f14;
+  unsigned short f16;
+  unsigned short f18;
+  unsigned char side;
+  unsigned char f1b;
+  char *buf;
+  unsigned short len;
+  unsigned short slot;
+  __int64 f28;
+} Rec_82DBBDA8;
+typedef struct RecArr_82DBBDA8 { Rec_82DBBDA8 *data; unsigned short count; } RecArr_82DBBDA8;
+typedef struct Buf_82DBBDA8 { char *base; unsigned int used; } Buf_82DBBDA8;
+typedef struct Node_82DBBDA8 {
+  char pad[0xac];
+  RecArr_82DBBDA8 recs;
+  struct Self_82DBBDA8 **refs;
+  int nrefs;
+  int pbc;
+  Buf_82DBBDA8 buf;
+} Node_82DBBDA8;
+typedef struct Owner_82DBBDA8 {
+  char pad[0x1c];
+  int count;
+  char pad20[5];
+  unsigned char state : 2;
+  unsigned char rest : 6;
+} Owner_82DBBDA8;
+typedef struct Self_82DBBDA8 {
+  int f0;
+  int f4;
+  Owner_82DBBDA8 *owner;
+  char padc[0x24];
+  Rec_82DBBDA8 *rec;
+} Self_82DBBDA8;
+typedef struct Info_82DBBDA8 { unsigned int a; unsigned int b; unsigned int c; unsigned int d; } Info_82DBBDA8;
+extern void fn_82D8E878(Owner_82DBBDA8 *o, Self_82DBBDA8 *s, Info_82DBBDA8 *info);
+extern void fn_82CFC058(char *dst, char *src, unsigned int n);
+extern void fn_82CE4118(Self_82DBBDA8 *s);
 
-
-void fn_82DBBDA8(int param_1)
-
+void fn_82DBBDA8(Self_82DBBDA8 *s)
 {
-  unsigned short uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  int *piVar6;
-  int *piVar7;
-  int iVar8;
-  int *piVar9;
-  int iVar10;
-  __int64 lVar11;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
-
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  iVar2 = *(int *)(param_1 + 8);
-  piVar9 = *(int **)(param_1 + 0x30);
-  *(unsigned char *)(iVar2 + 0x25) = *(unsigned char *)(iVar2 + 0x25) & 0x3f | 0x40;
-  stack_pair_40.first = (unsigned int)*(unsigned short *)(piVar9 + 5);
-  uStack_38 = (unsigned int)*(unsigned short *)((int)piVar9 + 0x16);
-  uStack_34 = (unsigned int)*(unsigned short *)(piVar9 + 6);
-  stack_pair_40.second = stack_pair_40.first;
-  fn_82D8E878(*(unsigned int *)(param_1 + 8),param_1,&stack_pair_40.first);
-  iVar10 = 0;
-  *(int *)(iVar2 + 0x1c) = *(int *)(iVar2 + 0x1c) + -1;
-  *(unsigned int *)(param_1 + 8) = 0;
-  uVar1 = *(unsigned short *)((int)piVar9 + 0x22);
-  iVar3 = piVar9[2 - (unsigned int)*(unsigned char *)((int)piVar9 + 0x1a)];
-  iVar2 = *(int *)(*(int *)(iVar3 + 0xb8) * 4 + *(int *)(iVar3 + 0xb4) + -4);
-  *(int *)((unsigned int)uVar1 * 4 + *(int *)(iVar3 + 0xb4)) = iVar2;
-  *(int *)(iVar3 + 0xb8) = *(int *)(iVar3 + 0xb8) + -1;
-  *(unsigned short *)(*(int *)(iVar2 + 0x30) + 0x22) = uVar1;
-  uVar4 = (unsigned __int64)(unsigned int)piVar9[7];
-  iVar2 = piVar9[*(unsigned char *)((int)piVar9 + 0x1a) + 1];
-  if (uVar4 != 0) {
-    lVar5 = *(unsigned short *)(piVar9 + 8) + uVar4;
-    iVar10 = -(unsigned int)*(unsigned short *)(piVar9 + 8);
-    fn_82CFC058(uVar4,lVar5,
-                    ((unsigned __int64)*(unsigned int *)(iVar2 + 0xc4) - lVar5) +
-                    (unsigned __int64)*(unsigned int *)(iVar2 + 0xc0));
-    *(unsigned int *)(iVar2 + 0xc4) = *(int *)(iVar2 + 0xc4) - (unsigned int)*(unsigned short *)(piVar9 + 8);
-    piVar9[7] = 0;
+  Owner_82DBBDA8 *o = s->owner;
+  Rec_82DBBDA8 *r = s->rec;
+  Node_82DBBDA8 *n;
+  Rec_82DBBDA8 *last;
+  Rec_82DBBDA8 *p;
+  int off;
+  unsigned short slot;
+  Self_82DBBDA8 *moved;
+  o->state = 1;
+  {
+    Info_82DBBDA8 info = { r->f14, r->f14, r->f16, r->f18 };
+    fn_82D8E878(s->owner, s, &info);
   }
-  *(unsigned int *)(param_1 + 0x30) = 0;
-  piVar7 = (int *)((unsigned int)*(unsigned short *)(iVar2 + 0xb0) * 0x30 + *(int *)(iVar2 + 0xac) + -0x30);
-  if (piVar9 < piVar7) {
-    lVar5 = (unsigned __int64)(unsigned int)((int)piVar7 + (-1 - (int)piVar9)) / 0x30 + 1;
-    do {
-      piVar6 = piVar9 + -2;
-      piVar7 = piVar9 + 10;
-      lVar11 = 6;
-      do {
-        piVar7 = piVar7 + 2;
-        piVar6 = piVar6 + 2;
-        *(unsigned __int64 *)piVar6 = *(unsigned __int64 *)piVar7;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-      *(int **)(*piVar9 + 0x30) = piVar9;
-      iVar3 = piVar9[7];
-      iVar8 = iVar3 + iVar10;
-      if (iVar3 == 0) {
-        iVar8 = 0;
-      }
-      lVar5 = lVar5 + -1;
-      piVar9[7] = iVar8;
-      piVar9 = piVar9 + 0xc;
-    } while (lVar5 != 0);
+  off = 0;
+  o->count--;
+  s->owner = 0;
+  slot = r->slot;
+  n = r->ends[1 - r->side];
+  moved = n->refs[n->nrefs - 1];
+  n->refs[slot] = moved;
+  n->nrefs--;
+  moved->rec->slot = slot;
+  n = r->ends[r->side];
+  if (r->buf != 0) {
+    Buf_82DBBDA8 *b = &n->buf;
+    char *src = r->buf + r->len;
+    off = -r->len;
+    fn_82CFC058(r->buf, src, b->used - (unsigned int)src + (unsigned int)b->base);
+    b->used -= r->len;
+    r->buf = 0;
   }
-  *(short *)(iVar2 + 0xb0) = *(short *)(iVar2 + 0xb0) + -1;
-  fn_82CE4118(param_1);
-  return;
+  s->rec = 0;
+  {
+    RecArr_82DBBDA8 *ra = &n->recs;
+    last = &ra->data[ra->count - 1];
+    for (p = r; p < last; p++) {
+      *p = p[1];
+      p->self->rec = p;
+      p->buf = p->buf != 0 ? p->buf + off : 0;
+    }
+    ra->count--;
+  }
+  fn_82CE4118(s);
 }
-

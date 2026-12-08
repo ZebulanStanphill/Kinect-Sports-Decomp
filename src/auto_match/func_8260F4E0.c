@@ -1,61 +1,60 @@
-void fn_8260F4E0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5)
+typedef struct Player_8260F4E0 {
+  char pad0[0x1d0];
+  int count;
+  char pad1d4[0x8b8 - 0x1d4];
+  unsigned short id;
+} Player_8260F4E0;
+typedef struct Slot_8260F4E0 { Player_8260F4E0 *p; int pad; } Slot_8260F4E0;
+typedef struct Mgr_8260F4E0 {
+  char pad[0x310];
+  Slot_8260F4E0 *first;
+  Slot_8260F4E0 *last;
+} Mgr_8260F4E0;
+typedef struct Obj_8260F4E0 { char pad[0x60]; Mgr_8260F4E0 **mgr; } Obj_8260F4E0;
+typedef struct Msg_8260F4E0 { char pad[0x10]; int id; } Msg_8260F4E0;
 
+static __forceinline Player_8260F4E0 *findPlayer(Obj_8260F4E0 *o, unsigned short id)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  
-  if (param_5 == 0) {
-    uVar1 = *(unsigned int *)(param_3 + 0x10);
-    if (uVar1 == 0) {
-      return;
-    }
-    if ((uVar1 & 0xffff) == 0) {
-      return;
-    }
-    for (piVar3 = *(int **)(**(int **)(param_1 + 0x60) + 0x310);
-        piVar3 < *(int **)(**(int **)(param_1 + 0x60) + 0x314); piVar3 = piVar3 + 2) {
-      iVar4 = *piVar3;
-      if ((unsigned int)*(unsigned short *)(iVar4 + 0x8b8) == (uVar1 & 0xffff)) goto code_r0x8260f5b4;
-    }
-    iVar4 = 0;
-code_r0x8260f5b4:
-    if (iVar4 == 0) {
-      return;
-    }
-    if (*(int *)(iVar4 + 0x1d0) != 0) {
-      return;
-    }
-    iVar2 = 1;
+  Mgr_8260F4E0 *m = *o->mgr;
+  Slot_8260F4E0 *s;
+  for (s = m->first; s < m->last; s++) {
+    if (s->p->id == id)
+      return s->p;
   }
-  else {
-    if ((param_5 != 1) && (param_5 != 3)) {
-      return;
-    }
-    uVar1 = *(unsigned int *)(param_3 + 0x10);
-    if (uVar1 == 0) {
-      return;
-    }
-    if ((uVar1 & 0xffff) == 0) {
-      return;
-    }
-    for (piVar3 = *(int **)(**(int **)(param_1 + 0x60) + 0x310);
-        piVar3 < *(int **)(**(int **)(param_1 + 0x60) + 0x314); piVar3 = piVar3 + 2) {
-      iVar4 = *piVar3;
-      if ((unsigned int)*(unsigned short *)(iVar4 + 0x8b8) == (uVar1 & 0xffff)) goto code_r0x8260f540;
-    }
-    iVar4 = 0;
-code_r0x8260f540:
-    if (iVar4 == 0) {
-      return;
-    }
-    if (*(int *)(iVar4 + 0x1d0) == 0) {
-      return;
-    }
-    iVar2 = *(int *)(iVar4 + 0x1d0) + -1;
-  }
-  *(int *)(iVar4 + 0x1d0) = iVar2;
-  return;
+  return 0;
 }
 
+void fn_8260F4E0(Obj_8260F4E0 *o, int a, Msg_8260F4E0 *msg, int b, unsigned kind)
+{
+  Player_8260F4E0 *p;
+  unsigned short id;
+  switch (kind) {
+  case 1:
+  case 3:
+    if (msg->id == 0)
+      return;
+    id = (unsigned short)msg->id;
+    if (id == 0)
+      return;
+    p = findPlayer(o, id);
+    if (p == 0)
+      return;
+    if (p->count == 0)
+      return;
+    p->count = p->count - 1;
+    break;
+  case 0:
+    if (msg->id == 0)
+      return;
+    id = (unsigned short)msg->id;
+    if (id == 0)
+      return;
+    p = findPlayer(o, id);
+    if (p == 0)
+      return;
+    if (p->count != 0)
+      return;
+    p->count = p->count + 1;
+    break;
+  }
+}

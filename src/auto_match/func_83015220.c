@@ -1,28 +1,25 @@
+typedef struct State_83015220 {
+    int pad0;
+    unsigned int slots[32];     /* 0x04 */
+    int count;                  /* 0x84 */
+    char pad88[0x94 - 0x88];
+    unsigned char flags[5];     /* 0x94 */
+} State_83015220;
+
 extern unsigned int lbl_831BC768;
 
-
-unsigned __int64 fn_83015220(int param_1)
-
+int fn_83015220(State_83015220 *self)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  *(unsigned char *)(param_1 + 0x94) = 0;
-  *(unsigned char *)(param_1 + 0x95) = 0;
-  *(unsigned char *)(param_1 + 0x96) = 0;
-  *(unsigned char *)(param_1 + 0x97) = 0;
-  *(unsigned char *)(param_1 + 0x98) = 0;
-  uVar1 = lbl_831BC768;
-  lVar3 = 0x1f;
-  puVar2 = (unsigned int *)(param_1 + 4);
-  *(unsigned int *)(param_1 + 0x84) = 0;
-  *(unsigned int *)(param_1 + 4) = uVar1;
-  do {
-    puVar2 = puVar2 + 1;
-    *puVar2 = 0;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  return 1;
-}
+    int i;
 
+    self->flags[2] = 0;
+    { unsigned char *pFlagsElem = &self->flags[3]; *pFlagsElem = 0; }
+    self->flags[4] = 0;
+    self->slots[0] = lbl_831BC768;
+    self->flags[1] = 0;
+    self->count = 0;
+    self->flags[0] = 0;
+    for (i = 1; i < 32; i++)
+        self->slots[i] = 0;
+    return 1;
+}

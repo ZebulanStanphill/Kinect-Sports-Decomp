@@ -1,95 +1,108 @@
-#include "xdk/vectorintrinsics.h"
+// Havok hkpCylinderShape::getAabb(localToWorld, tolerance, out) (vtable slot 0x1c): both end points
+// transformed, aabb of the segment widened by the disk extents sqrt(1.01 - axis_i^2) * radius + tolerance.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float lbl_8200129C;
-extern float lbl_82132D70;
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vminfp(__vector4 a, __vector4 b);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
 
-__vector4 fn_82D41128(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7)
+double sqrt(double);
+extern const __vector4 lbl_82132D70;   /* four 0.5f */
+
+typedef struct Transform_82D41128 {
+    __vector4 col[4];
+} Transform_82D41128;
+
+typedef struct CylinderShape_82D41128 {
+    char pad0[0x10];
+    float radius;           /* 0x10 */
+    float cylRadius;        /* 0x14 */
+    char pad18[0x8];
+    __vector4 vertices[2];  /* 0x20 */
+} CylinderShape_82D41128;
+
+typedef struct Aabb_82D41128 {
+    __vector4 min;
+    __vector4 max;
+} Aabb_82D41128;
+
+static __forceinline __vector4 TransformPos(__vector4 v, __vector4 c0, __vector4 c1, __vector4 c2, __vector4 t)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11;
-    double f0, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v30, v31;
-    unsigned int ctr;
+    __vector4 r;
 
-    r11 = 16;
-    v11 = *(const __vector4 *)(r4);
-    r8 = 32;
-    r7 = 48;
-    r9 = 2;
-    r10 = ((unsigned int)stack) + (-32);
-    v10 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    r11 = r3 + (48);
-    v9 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    v8 = *(const __vector4 *)(((const char *)(r4) + (48)));
-    ctr = r9;
-L_82D41154:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (-16);
-    v7 = __vspltw(v0, 0x0);
-    v13 = __vspltw(v0, 0x1);
-    v12 = __vspltw(v0, 0x2);
-    v0 = __vmulfp(v11, v7);
-    v0 = __vmaddfp(v10, v13, v0);
-    v0 = __vmaddfp(v9, v12, v0);
-    v6 = __vaddfp(v0, v8);
-    *(__vector4 *)(r10) = v6;
-    r10 = r10 + (-16);
-    if (--ctr != 0) goto L_82D41154;
-    r10 = ((unsigned int)stack) + (-48);
-    v10 = __vspltisw(0x0);
-    r11 = ((unsigned int)stack) + (-32);
-    f0 = (double)(*(const float *)(((char *)(r3) + (16))));
-    r9 = (unsigned int)&lbl_82132D70;
-    f13 = (double)(float)(f0 + f1);
-    r8 = ((unsigned int)stack) + (-48);
-    *(float *)((stack + (-16))) = (float)(f13);
-    r7 = (unsigned int)&lbl_82132D70;
-    v12 = v10;
-    v11 = *(const __vector4 *)(r10);
-    r5 = ((unsigned int)stack) + (-48);
-    v0 = *(const __vector4 *)(r11);
-    r10 = ((unsigned int)stack) + (-48);
-    v13 = __vsubfp(v0, v11);
-    *(__vector4 *)(r8) = v13;
-    v6 = __vmaxfp(v11, v0);
-    r4 = (unsigned int)&lbl_8200129C;
-    v7 = __vminfp(v11, v0);
-    v9 = *(const __vector4 *)(r7);
-    r9 = 20;
-    r8 = ((unsigned int)stack) + (-16);
-    r11 = r6 + (16);
-    f0 = (double)(*(const float *)((&lbl_8200129C)));
-    v5 = __lvlx((const void *)(r3), (int)(20));
-    v3 = *(const __vector4 *)(r8);
-    v4 = __vspltw(v5, 0x0);
-    v2 = __vspltw(v3, 0x0);
-    v1 = __vmsum3fp(v13, v13);
-    v26 = v6;
-    *(__vector4 *)(r11) = v6;
-    v0 = __vrsqrtefp(v1);
-    v8 = __vcmpeqfp(v10, v1);
-    v11 = __vmulfp(v1, v9);
-    v10 = __vmulfp(v0, v0);
-    v9 = __vnmsubfp(v11, v10, v9);
-    v0 = __vmaddfp(v0, v9, v0);
-    v11 = __vsel(v0, v12, v8);
-    v31 = __vmulfp(v13, v11);
-    *(__vector4 *)(r5) = v31;
-    f11 = (double)(*(const float *)((stack + (-40))));
-    f13 = (double)(*(const float *)((stack + (-48))));
-    f12 = (double)(*(const float *)((stack + (-44))));
-    f9 = (double)(float)(-(f12 * f12 - f0));
-    f10 = (double)(float)(-(f13 * f13 - f0));
-    f8 = (double)(float)(-(f11 * f11 - f0));
-    *(float *)((stack + (-44))) = (float)(f6);
-    *(float *)((stack + (-48))) = (float)(f7);
-    *(float *)((stack + (-40))) = (float)(f5);
-    v30 = *(const __vector4 *)(r10);
-    v28 = __vmaddfp(v30, v4, v2);
-    v27 = __vsubfp(v7, v28);
-    v25 = __vaddfp(v26, v28);
-    *(__vector4 *)(r6) = v27;
-    *(__vector4 *)(r11) = v25;
-    return v1;
+    r = __vmulfp(c0, __vspltw(v, 0));
+    r = __vmaddfp(c1, __vspltw(v, 1), r);
+    r = __vmaddfp(c2, __vspltw(v, 2), r);
+    return __vaddfp(r, t);
+}
+
+static __forceinline void TransformPoints(const Transform_82D41128 *m, const __vector4 *in, int n, __vector4 *out)
+{
+    __vector4 c0 = m->col[0];
+    __vector4 c1 = m->col[1];
+    __vector4 c2 = m->col[2];
+    __vector4 t = m->col[3];
+    int i;
+
+    i = n - 1;
+    do {
+        __vector4 v = in[i];
+        out[i] = TransformPos(v, c0, c1, c2, t);
+    } while (--i >= 0);
+}
+
+static __forceinline void Normalize3(__vector4 *v)
+{
+    __vector4 zero = __vspltisw(0);
+    __vector4 len2 = __vmsum3fp(*v, *v);
+    __vector4 e = __vrsqrtefp(len2);
+    __vector4 halfLen2 = __vmulfp(len2, lbl_82132D70);
+    e = __vmaddfp(e, __vnmsubfp(halfLen2, __vmulfp(e, e), lbl_82132D70), e);
+    e = __vsel(e, zero, __vcmpeqfp(zero, len2));
+    *v = __vmulfp(*v, e);
+}
+
+void fn_82D41128(const CylinderShape_82D41128 *self, const Transform_82D41128 *localToWorld, float tolerance,
+                 Aabb_82D41128 *out)
+{
+    __vector4 tol4;
+    __vector4 axis;
+    __vector4 mn;
+    __vector4 ext;
+    __vector4 r;
+    float x, y, z;
+
+    {
+        __vector4 p[2];
+        TransformPoints(localToWorld, self->vertices, 2, p);
+        axis = __vsubfp(p[1], p[0]);
+        mn = __vminfp(p[0], p[1]);
+        out->max = __vmaxfp(p[0], p[1]);
+    }
+    tol4.vector4_f32[0] = self->radius + tolerance;
+    tol4 = __vspltw(tol4, 0);
+    Normalize3(&axis);
+    x = axis.vector4_f32[0];
+    y = axis.vector4_f32[1];
+    z = axis.vector4_f32[2];
+    axis.vector4_f32[0] = (float)sqrt(1.01f - x * x);
+    axis.vector4_f32[1] = (float)sqrt(1.01f - y * y);
+    axis.vector4_f32[2] = (float)sqrt(1.01f - z * z);
+    r = __vspltw(__lvlx(&self->cylRadius, 0), 0);
+    ext = __vmaddfp(axis, r, tol4);
+    out->min = __vsubfp(mn, ext);
+    out->max = __vaddfp(out->max, ext);
 }

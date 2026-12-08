@@ -1,30 +1,35 @@
-void fn_82A6E4F0(int param_1,int param_2)
+typedef struct Obj_82A6E4F0 {
+  char pad[0x34];
+  int bits;
+  int mask;
+  int level;
+} Obj_82A6E4F0;
 
+void fn_82A6E4F0(Obj_82A6E4F0 *o, int v)
 {
-  int iVar1;
-  
-  if (2 < *(int *)(param_1 + 0x3c)) {
-    *(unsigned int *)(param_1 + 0x34) = 0x1f;
-    *(unsigned int *)(param_1 + 0x38) = 0x7fffffff;
+  int b;
+
+  if (o->level >= 3) {
+    o->bits = 0x1f;
+    o->mask = 0x7fffffff;
     return;
   }
-  if ((param_2 < 5) || (param_2 < 0xf)) {
-    iVar1 = 0xd;
+  if (v < 5) {
+  b13:
+    b = 0xd;
+  } else if (v < 0xf) {
+    goto b13;
+  } else if (v < 0x20) {
+    b = 0xc;
+  } else if (v < 0x28) {
+    b = 0xb;
+  } else if (v < 0x2d) {
+    b = 10;
+  } else if (v < 0x37) {
+    b = 9;
+  } else {
+    b = 9;
   }
-  else if (param_2 < 0x20) {
-    iVar1 = 0xc;
-  }
-  else if (param_2 < 0x28) {
-    iVar1 = 0xb;
-  }
-  else if (param_2 < 0x2d) {
-    iVar1 = 10;
-  }
-  else {
-    iVar1 = 9;
-  }
-  *(int *)(param_1 + 0x34) = iVar1;
-  *(int *)(param_1 + 0x38) = (1 << iVar1) + -1;
-  return;
+  o->bits = b;
+  o->mask = (1 << o->bits) - 1;
 }
-

@@ -1,76 +1,63 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float lanes[4];
+} __vector4;
 
-extern float lbl_8209AA10;
-extern float lbl_82134640;
+extern __vector4 __vsubfp(__vector4 a, __vector4 b);
+extern __vector4 __vmulfp(__vector4 a, __vector4 b);
+extern const float lbl_8209AA10;
+extern const float lbl_82134640;
 
-void fn_82D0C5A0(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11)
+typedef struct Vertex_82D0C5A0 {
+    struct Vertex_82D0C5A0 *next; /* 0x00 */
+    char padding[0x1c];
+    int x; /* 0x20 */
+    int y; /* 0x24 */
+} Vertex_82D0C5A0;
+
+typedef struct Hull_82D0C5A0 {
+    char pad0[0x24];
+    Vertex_82D0C5A0 *vertices; /* 0x24 */
+    char pad28[0xc8];
+    __vector4 origin; /* 0xf0 */
+    __vector4 scale;  /* 0x100 */
+} Hull_82D0C5A0;
+
+typedef struct Query_82D0C5A0 {
+    char pad0[8];
+    Hull_82D0C5A0 *hull; /* 0x08 */
+} Query_82D0C5A0;
+
+unsigned char fn_82D0C5A0(Query_82D0C5A0 *self, const __vector4 *position)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11;
-    double f0, f12, f13;
-    __vector4 v0, v10, v11, v12, v13;
+    Hull_82D0C5A0 *hull = self->hull;
+    __vector4 scaled = __vmulfp(__vsubfp(*position, hull->origin), hull->scale);
+    float upper = lbl_8209AA10;
+    float lower = lbl_82134640;
+    float x = scaled.lanes[0];
+    float y;
+    int ix;
+    int iy;
+    Vertex_82D0C5A0 *vertex;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = 240;
-    v0 = *(const __vector4 *)(r4);
-    r9 = 256;
-    r8 = ((unsigned int)stack) + (-16);
-    r7 = (unsigned int)&lbl_8209AA10;
-    r6 = (unsigned int)&lbl_82134640;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (240)));
-    v12 = __vsubfp(v0, v13);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (256)));
-    f12 = (double)(*(const float *)((&lbl_8209AA10)));
-    f9 = (double)(*(const float *)((&lbl_82134640)));
-    v10 = __vmulfp(v12, v11);
-    *(__vector4 *)(r8) = v10;
-    f0 = (double)(*(const float *)((stack + (-16))));
-    if (((f0) <= (f12))) goto L_82D0C5EC;
-    f0 = f12;
-    goto L_82D0C5F8;
-L_82D0C5EC:
-    if (((f0) >= (f9))) goto L_82D0C5F8;
-    f0 = f9;
-L_82D0C5F8:
-    f13 = (double)(*(const float *)((stack + (-12))));
-    f8 = (f0 >= 0.0) ? f11 : f10;
-    f7 = (double)(float)(f8 + f0);
-    f6 = (double)(int)(f7);
-    *(double *)((stack + (-16))) = (double)(f6);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (-12))));
-    if (((f13) <= (f12))) goto L_82D0C630;
-    f0 = f12;
-    goto L_82D0C640;
-L_82D0C630:
-    f0 = f13;
-    if (((f13) >= (f9))) goto L_82D0C640;
-    f0 = f9;
-L_82D0C640:
-    f13 = (f0 >= 0.0) ? f11 : f10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    f12 = (double)(float)(f13 + f0);
-    f11 = (double)(int)(f12);
-    *(double *)((stack + (-16))) = (double)(f11);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (-12))));
-    if (((r10) == (0))) goto L_82D0C698;
-L_82D0C660:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    if (((r8) != (r11))) goto L_82D0C67C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    r11 = 1;
-    if (((r9) == (r11))) goto L_82D0C680;
-L_82D0C67C:
-    r11 = 0;
-L_82D0C680:
-    r11 = (r11 & 0xFFu);
-    if (((r11) != (0))) goto L_82D0C6A0;
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    if (((r10) != (0))) goto L_82D0C660;
-L_82D0C698:
-    r3 = 0;
-    return;
-L_82D0C6A0:
-    r3 = 1;
-    return;
+    if (x > upper)
+        x = upper;
+    else if (x < lower)
+        x = lower;
+    ix = (int)((x >= 0.0f ? 0.5f : -0.5f) + x);
+    y = scaled.lanes[1];
+    if (upper < y)
+        x = upper;
+    else {
+        x = y;
+        if (y < lower)
+            x = lower;
+    }
+    iy = (int)((x >= 0.0f ? 0.5f : -0.5f) + x);
+
+    for (vertex = hull->vertices; vertex; vertex = vertex->next) {
+        unsigned char equal = ix == vertex->x && iy == vertex->y;
+        if (equal)
+            return 1;
+    }
+    return 0;
 }

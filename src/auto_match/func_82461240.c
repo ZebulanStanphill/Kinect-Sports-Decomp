@@ -1,109 +1,150 @@
-#include "xdk/vectorintrinsics.h"
+// Pause scene constructor: base scene constructor, vtable lbl_821BBD58, camera node named "Pause Scene"
+// (mode 3, field of view, position from the description at +0x48/+0x4c/+0x50, each setter marking the
+// node dirty), cleared slots, look-at target from +0x54, the two values at +0x60/+0x64, and the handle of
+// the screen rectangle grown by 1 on each side.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8249ABC0();
-extern int fn_8249D1C0();
-extern int fn_82520D38();
-extern int fn_82561778();
-extern unsigned int lbl_821BBD58[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, unsigned int mask, unsigned int rotate);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_82461240(unsigned int r3, unsigned int r4)
+typedef struct Rect_82461240 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_82461240;
+
+typedef struct Float3_82461240 {
+    float x, y, z;
+} Float3_82461240;
+
+typedef struct Desc_82461240 {
+    char pad0[0x48];
+    float y;                        /* 0x48 */
+    float z;                        /* 0x4c */
+    float fov;                      /* 0x50 */
+    Float3_82461240 target;         /* 0x54 */
+    int valueB;                     /* 0x60 */
+    int valueA;                     /* 0x64 */
+} Desc_82461240;
+
+typedef struct Node_82461240 {
+    char pad0[0x10];
+    __vector4 position;             /* 0x40 */
+    char pad20[0x40];
+    float fov;                      /* 0x90 */
+    char pad64[0x8];
+    int mode;                       /* 0x9c */
+    char pad70[0x60];
+    int dirty;                      /* 0x100 */
+} Node_82461240;
+
+typedef struct Scene_82461240 {
+    const void *vtable;             /* 0x00 */
+    char pad4[0x2c];
+    Node_82461240 node;             /* 0x30 */
+    char pad110[0xa0];
+    int valueA;                     /* 0x1b0 */
+    int valueB;                     /* 0x1b4 */
+    char pad1b8[0x8];
+    __vector4 target;               /* 0x1c0 */
+    int slotsA[2];                  /* 0x1d0 */
+    int slotsB[2];                  /* 0x1d8 */
+    int handle;                     /* 0x1e0 */
+} Scene_82461240;
+
+typedef struct Screen_82461240 {
+    char pad0[0xec];
+    Rect_82461240 *rect;            /* 0xec */
+} Screen_82461240;
+
+extern const char lbl_821BBD58[];
+extern const float lbl_821CA45C[2];
+extern void fn_82520D38(Scene_82461240 *self, const Desc_82461240 *desc);
+extern Node_82461240 *fn_82561778(Node_82461240 *node, const char *name, int flags);
+extern Screen_82461240 *fn_8249ABC0(void);
+extern int fn_8249D1C0(Rect_82461240 *rect, Rect_82461240 bounds);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r30, r31;
-    double f0, f10, f11, f12, f13;
-    __vector4 v0, v11, v12, v13, v67, v77;
-    unsigned int ctr;
+    __vector4 vx, vy, vz, vw;
 
-    r31 = r3;
-    r30 = r4;
-    r3 = (unsigned int)fn_82520D38();
-    r11 = (unsigned int)&lbl_821BBD58;
-    r10 = -1;
-    r11 = (unsigned int)&lbl_821BBD58;
-    *(unsigned int *)(((char *)(r31) + (480))) = (unsigned int)(r10);
-    r3 = r31 + (48);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r5 = 512;
-    r3 = (unsigned int)fn_82561778(r3, r5);
-    r11 = 1;
-    r10 = 3;
-    r8 = 72;
-    *(unsigned int *)(((char *)(r31) + (256))) = (unsigned int)(r11);
-    r7 = 76;
-    *(unsigned int *)(((char *)(r31) + (156))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r30) + (80))));
-    *(unsigned int *)(((char *)(r31) + (256))) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (144))) = (float)(f0);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __lvlx((const void *)(r30), (int)(72));
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    v13 = __lvlx((const void *)(r30), (int)(76));
-    r6 = 16;
-    r10 = 2;
-    r9 = r31 + (468);
-    v12 = __lvlx((const void *)(r5), (int)(0));
-    v11 = v12;
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    *(unsigned int *)(((char *)(r31) + (256))) = (unsigned int)(r11);
-    v13 = __vrlimi(v13, v12, 0x4, 3);
-    ctr = r10;
-    r11 = 0;
-    v11 = __vrlimi(v11, v13, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (16))) = v11;
-L_824612EC:
-    *(unsigned int *)(((char *)(r9) + (-4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    if (--ctr != 0) goto L_824612EC;
-    r11 = r30 + (84);
-    v12 = v67;
-    r10 = 12;
-    v13 = v77;
-    r9 = 448;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v11 = __lvrx((const void *)(r10), (int)(r11));
-    v11 = __vsldoi(v11, v11, 4);
-    v0 = __vor(v0, v11);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(((const char *)(r31) + (448))) = v12;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (100))));
-    *(unsigned int *)(((char *)(r31) + (432))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (96))));
-    *(unsigned int *)(((char *)(r31) + (436))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_8249ABC0(r3, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (236))));
-    r11 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r6 = (unsigned int)(*(const unsigned int *)((r3)));
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r7);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    f10 = (double)(*(const float *)((stack + (80))));
-    f11 = (double)(*(const float *)((stack + (92))));
-    f12 = (double)(*(const float *)((stack + (88))));
-    f12 = (double)(float)(f12 + f0);
-    f13 = (double)(*(const float *)((stack + (84))));
-    f10 = (double)(float)(f10 - f0);
-    f13 = (double)(float)(f13 - f0);
-    *(float *)((stack + (80))) = (float)(f10);
-    f0 = (double)(float)(f11 + f0);
-    *(float *)((stack + (84))) = (float)(f13);
-    *(float *)((stack + (88))) = (float)(f12);
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    *(float *)((stack + (92))) = (float)(f0);
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    r3 = (unsigned int)fn_8249D1C0(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (480))) = (unsigned int)(r3);
-    r3 = r31;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 LoadFloat3(const Float3_82461240 *src)
+{
+    __vector4 vl, vr;
+
+    vr = __lvrx(src, 12);
+    vl = __lvlx(src, 0);
+    vr = __vsldoi(vr, vr, 1 << 2);
+    return __vor(vl, vr);
+}
+
+static __forceinline void SetMode(Node_82461240 *node, int mode)
+{
+    node->dirty = 1;
+    node->mode = mode;
+}
+
+static __forceinline void SetFov(Node_82461240 *node, float fov)
+{
+    node->dirty = 1;
+    node->fov = fov;
+}
+
+static __forceinline void SetPosition(Node_82461240 *node, __vector4 position)
+{
+    node->dirty = 1;
+    node->position = position;
+}
+
+Scene_82461240 *fn_82461240(Scene_82461240 *self, const Desc_82461240 *desc)
+{
+    int i;
+    Node_82461240 *node;
+    Rect_82461240 *r;
+    Rect_82461240 bounds;
+
+    fn_82520D38(self, desc);
+    self->handle = -1;
+    self->vtable = lbl_821BBD58;
+    node = fn_82561778(&self->node, "Pause Scene", 0x200);
+    SetMode(node, 3);
+    SetFov(node, desc->fov);
+    SetPosition(node, VectorSet(0.0f, desc->y, desc->z, 0.0f));
+    for (i = 0; i < 2; i++) {
+        self->slotsA[i] = 0;
+        self->slotsB[i] = 0;
+    }
+    {
+        __vector4 mask = __VMXGetReg(67);
+        __vector4 zero = __VMXGetReg(77);
+
+        self->target = __vsel(LoadFloat3(&desc->target), zero, mask);
+    }
+    self->valueA = desc->valueA;
+    self->valueB = desc->valueB;
+    r = fn_8249ABC0()->rect;
+    bounds = *r;
+    bounds.left -= lbl_821CA45C[1];
+    bounds.top -= lbl_821CA45C[1];
+    bounds.right += lbl_821CA45C[1];
+    bounds.bottom += lbl_821CA45C[1];
+    self->handle = fn_8249D1C0(r, bounds);
+    return self;
 }

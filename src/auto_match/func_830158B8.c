@@ -1,12 +1,22 @@
-unsigned __int64 fn_830158B8(int param_1,int param_2,int param_3)
+typedef struct Track_83015B10 {
+    void *keys;
+    unsigned int count;
+    int target;
+} Track_83015B10;
 
+typedef struct Tracks_830158B8 {
+    unsigned char prefix[0x95];
+    unsigned char enabled[4];
+} Tracks_830158B8;
+
+extern float fn_83015B10(Track_83015B10 *track, float time);
+
+float fn_830158B8(Tracks_830158B8 *self, int channel, int side, float time)
 {
-  unsigned __int64 uVar1;
-  
-  param_3 = param_2 * 2 + param_3;
-  if (*(char *)(param_3 + param_1 + 0x95) != '\0') {
-    uVar1 = fn_83015B10((param_3 + 0xd) * 0xc + param_1);
-    return uVar1;
-  }
-  return 0;
+    int index = channel * 2 + side;
+
+    if (self->enabled[index]) {
+        return fn_83015B10(&((Track_83015B10 *)self)[index + 13], time);
+    }
+    return 0.0f;
 }

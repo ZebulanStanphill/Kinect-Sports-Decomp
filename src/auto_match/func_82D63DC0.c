@@ -1,70 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok capsule-capsule: both capsules' segment end points to world space, then the capsule-capsule
+   closest point utility (fn_82D773C0) with both radii and the input tolerance. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82D773C0();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-double fn_82D63DC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Transform_82D63DC0 {
+    __vector4 col[4];
+} Transform_82D63DC0;
+
+typedef struct CapsuleShape_82D63DC0 {
+    char pad0[0x10];
+    float radius;               /* 0x10 */
+    char pad14[0xc];
+    __vector4 vertices[2];      /* 0x20 */
+} CapsuleShape_82D63DC0;
+
+typedef struct CdBody_82D63DC0 {
+    const CapsuleShape_82D63DC0 *shape;     /* 0x00 */
+    unsigned int shapeKey;                  /* 0x04 */
+    const Transform_82D63DC0 *transform;    /* 0x08 */
+} CdBody_82D63DC0;
+
+typedef struct CollisionInput_82D63DC0 {
+    char pad0[8];
+    float tolerance;            /* 0x08 */
+} CollisionInput_82D63DC0;
+
+void fn_82D773C0(const __vector4 *capsA, float radiusA, const __vector4 *capsB, float radiusB,
+                 float tolerance, void *out);
+
+static __forceinline __vector4 TransformPoint(__vector4 v, __vector4 c0, __vector4 c1, __vector4 c2, __vector4 c3)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r7, r8, r9, r10, r11, r29, r30, r31;
-    double f1, f2, f3;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    __vector4 r;
 
-    r8 = r6;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r29 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = 16;
-    r31 = 32;
-    r7 = (unsigned int)(*(const unsigned int *)((r4)));
-    r3 = 48;
-    r9 = 2;
-    v11 = *(const __vector4 *)(r6);
-    r10 = ((unsigned int)stack) + (128);
-    v10 = *(const __vector4 *)(((const char *)(r6) + (16)));
-    r11 = r29 + (48);
-    v9 = *(const __vector4 *)(((const char *)(r6) + (32)));
-    v8 = *(const __vector4 *)(((const char *)(r6) + (48)));
-    ctr = r9;
-L_82D63E08:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (-16);
-    v7 = __vspltw(v0, 0x0);
-    v13 = __vspltw(v0, 0x1);
-    v12 = __vspltw(v0, 0x2);
-    v0 = __vmulfp(v11, v7);
-    v0 = __vmaddfp(v10, v13, v0);
-    v0 = __vmaddfp(v9, v12, v0);
-    v6 = __vaddfp(v0, v8);
-    *(__vector4 *)(r10) = v6;
-    r10 = r10 + (-16);
-    if (--ctr != 0) goto L_82D63E08;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r9 = 2;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = r7 + (48);
-    v11 = *(const __vector4 *)(r6);
-    ctr = r9;
-    v10 = *(const __vector4 *)(((const char *)(r6) + (int)(r30)));
-    v9 = *(const __vector4 *)(((const char *)(r6) + (int)(r31)));
-    v8 = *(const __vector4 *)(((const char *)(r6) + (int)(r3)));
-L_82D63E5C:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (-16);
-    v13 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x2);
-    v13 = __vmulfp(v11, v13);
-    v13 = __vmaddfp(v10, v12, v13);
-    v0 = __vmaddfp(v9, v0, v13);
-    v12 = __vaddfp(v0, v8);
-    *(__vector4 *)(r10) = v12;
-    r10 = r10 + (-16);
-    if (--ctr != 0) goto L_82D63E5C;
-    f3 = (double)(*(const float *)(((char *)(r5) + (8))));
-    r5 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int)stack) + (112);
-    f2 = (double)(*(const float *)(((char *)(r7) + (16))));
-    f1 = (double)(*(const float *)(((char *)(r29) + (16))));
-    r3 = (unsigned int)fn_82D773C0(r3, r5);
-    return f1;
+    r = __vmulfp(c0, __vspltw(v, 0));
+    r = __vmaddfp(c1, __vspltw(v, 1), r);
+    r = __vmaddfp(c2, __vspltw(v, 2), r);
+    return __vaddfp(r, c3);
+}
+
+static __forceinline void TransformPoints(const Transform_82D63DC0 *t, const __vector4 *in, int n, __vector4 *out)
+{
+    __vector4 c0 = t->col[0];
+    __vector4 c1 = t->col[1];
+    __vector4 c2 = t->col[2];
+    __vector4 c3 = t->col[3];
+    int i;
+
+    i = n - 1;
+    do {
+        __vector4 v = in[i];
+        out[i] = TransformPoint(v, c0, c1, c2, c3);
+    } while (--i >= 0);
+}
+
+void fn_82D63DC0(const CdBody_82D63DC0 *bodyA, const CdBody_82D63DC0 *bodyB,
+                 const CollisionInput_82D63DC0 *input, void *out)
+{
+    const CapsuleShape_82D63DC0 *capsA = bodyA->shape;
+    const CapsuleShape_82D63DC0 *capsB = bodyB->shape;
+    __vector4 endsA[2];
+    __vector4 endsB[2];
+
+    TransformPoints(bodyA->transform, capsA->vertices, 2, endsA);
+    TransformPoints(bodyB->transform, capsB->vertices, 2, endsB);
+    fn_82D773C0(endsA, capsA->radius, endsB, capsB->radius, input->tolerance, out);
 }

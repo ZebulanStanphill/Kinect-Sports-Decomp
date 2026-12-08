@@ -1,24 +1,30 @@
-extern int fn_82B841E8();
+typedef struct Link_82AC6CD0 { unsigned prev; unsigned next; } Link_82AC6CD0;
+typedef struct Item_82AC6CD0 { char pad0[8]; unsigned f8; char pad1[8]; unsigned f14; char pad2[0x0c]; Link_82AC6CD0 link; } Item_82AC6CD0;
+typedef struct Owner_82AC6CD0 { char pad[0x18]; Link_82AC6CD0 list; } Owner_82AC6CD0;
+extern unsigned fn_82B841E8(void *a, Owner_82AC6CD0 *o, int, int, int, int);
 
+static Item_82AC6CD0 *ItemOf(Link_82AC6CD0 *l) { return (Item_82AC6CD0 *)((char *)l - 0x24); }
 
-unsigned int fn_82AC6CD0(unsigned __int64 param_1,int param_2)
-
+static __forceinline unsigned First(Link_82AC6CD0 *list)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  
-  uVar2 = *(unsigned int *)(param_2 + 0x1c);
-  puVar3 = (unsigned int *)(param_2 + 0x1c);
-  if ((((uVar2 & 1) != 0) || (uVar2 == 0)) || ((*(unsigned int *)(uVar2 + 8) & 0x3f80) != 0x3f00)) {
-    uVar2 = fn_82B841E8(param_1,param_2,0,0x7e,0,0);
-    uVar1 = uVar2 & 0xfffffffe;
-    *(unsigned int *)(uVar1 + 0x28) = *puVar3;
-    *(unsigned int *)((*puVar3 & 0xfffffffe) + 0x24) = uVar1 + 0x28;
-    *(unsigned int *)(uVar1 + 0x24) = (unsigned int)puVar3 | 1;
-    *puVar3 = uVar1;
+  if (list->next & 1) {
+    return 0;
   }
-  *(unsigned int *)(uVar2 + 0x14) = *(unsigned int *)(uVar2 + 0x14) | 0x10000;
-  return uVar2;
+  return list->next;
 }
-
+unsigned fn_82AC6CD0(void *a, Owner_82AC6CD0 *o)
+{
+  unsigned *head = &o->list.next;
+  unsigned r = First(&o->list);
+  Link_82AC6CD0 *l;
+  if (r == 0 || (((Item_82AC6CD0 *)r)->f8 & 0x3f80) != 0x3f00) {
+    r = fn_82B841E8(a, o, 0, 0x7e, 0, 0);
+    l = &((Item_82AC6CD0 *)(r & 0xfffffffe))->link;
+    l->next = *head;
+    ((Item_82AC6CD0 *)(*head & 0xfffffffe))->link.prev = (unsigned)&l->next;
+    l->prev = (unsigned)head | 1;
+    *head = (unsigned)ItemOf(l);
+  }
+  ((Item_82AC6CD0 *)r)->f14 |= 0x10000;
+  return r;
+}

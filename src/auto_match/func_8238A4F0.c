@@ -1,36 +1,50 @@
-extern int fn_822ABA88();
-extern int fn_82372F88();
-extern int fn_824A5DE0();
-extern int fn_824CCFC8();
+typedef struct {
+    char pad[8];
+    unsigned int count;
+} List;
 
+typedef struct {
+    List **lists;
+    char pad[0xc];
+    int cur;
+} Set;
 
-unsigned __int64 fn_8238A4F0(int param_1)
+typedef struct {
+    char pad[8];
+    struct { Set **data; } *sets;
+} Mgr;
 
+typedef struct {
+    char pad[0x158];
+    void *p158;
+} Ent;
+
+typedef struct {
+    char pad[0x24];
+    Ent *ent;
+} Node;
+
+typedef struct {
+    char pad[8];
+    Mgr *mgr;
+} Self;
+
+extern int fn_82372F88(Mgr *m);
+extern Node *fn_822ABA88(List *l, unsigned int i);
+extern int fn_824A5DE0(void *p);
+extern int fn_824CCFC8(Ent *e);
+
+int fn_8238A4F0(Self *s)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  iVar3 = *(int *)(param_1 + 8);
-  iVar2 = fn_82372F88(iVar3);
-  uVar5 = 0;
-  piVar1 = *(int **)(iVar2 * 4 + **(int **)(iVar3 + 8));
-  iVar3 = *(int *)(piVar1[4] * 4 + *piVar1);
-  if (*(int *)(iVar3 + 8) != 0) {
-    do {
-      iVar3 = fn_822ABA88(iVar3,uVar5);
-      uVar4 = (unsigned __int64)*(unsigned int *)(iVar3 + 0x24);
-      if ((((uVar4 != 0) && (*(int *)(*(unsigned int *)(iVar3 + 0x24) + 0x158) != 0)) &&
-          (iVar3 = fn_824A5DE0(), iVar3 != 0)) && (iVar3 = fn_824CCFC8(uVar4), iVar3 != 0)
-         ) {
-        return 1;
-      }
-      uVar5 = uVar5 + 1;
-      iVar3 = *(int *)(piVar1[4] * 4 + *piVar1);
-    } while ((uVar5 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar3 + 8));
-  }
-  return 0;
+    Mgr *m = s->mgr;
+    Set *set = m->sets->data[fn_82372F88(m)];
+    unsigned int i;
+    for (i = 0; i < set->lists[set->cur]->count; i++) {
+        Node *n = fn_822ABA88(set->lists[set->cur], i);
+        Ent *e = n->ent;
+        if (e != 0 && e->p158 != 0 && fn_824A5DE0(e->p158) != 0 && fn_824CCFC8(e) != 0) {
+            return 1;
+        }
+    }
+    return 0;
 }
-

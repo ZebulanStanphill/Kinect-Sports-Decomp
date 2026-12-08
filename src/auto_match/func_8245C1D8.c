@@ -1,222 +1,224 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern unsigned __int64 fn_8223B688();
-extern int fn_82459A68();
-extern void fn_82459C60();
-extern void fn_82459CD0();
-extern void fn_82459D88();
-extern int fn_82459E38();
-extern int fn_8245A098();
-extern void fn_8245A260();
-extern void fn_8245A358();
-extern int fn_8245BF00();
-extern void fn_8245BFF0();
-extern void fn_8245CB70();
-extern void fn_8245CBE0();
-extern float fn_82522FF0();
-extern int memcpy();
+typedef struct Request_8245C1D8 {
+    char pad00[0x10];
+    double start;
+    double timeout;
+    char pad20[0x64];
+    int state;
+    int remaining;
+    int headerBytes;
+    char pad90[8];
+    const char *cursor;
+    char pad9c[0x4c];
+    double responseStart;
+} Request_8245C1D8;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Callback_8245C1D8 Callback_8245C1D8;
+typedef struct CallbackTable_8245C1D8 {
+    void *pad00[10];
+    void (*complete)(Callback_8245C1D8 *, void *, int);
+} CallbackTable_8245C1D8;
 
-void fn_8245C1D8(longlong param_1)
+struct Callback_8245C1D8 {
+    CallbackTable_8245C1D8 *table;
+};
 
+typedef struct Endpoint_8245C1D8 {
+    char host[28];
+    char path[28];
+    int port;
+    unsigned char data[32];
+    int flags;
+} Endpoint_8245C1D8;
+
+typedef struct Exchange_8245C1D8 {
+    char lock[0x40];
+    Request_8245C1D8 request;
+    char pad130[0x440];
+    Callback_8245C1D8 *callback;
+    char pad574[4];
+    int canceled;
+    int cancelReason;
+    int result;
+    char pad584[0x58];
+    Endpoint_8245C1D8 endpoint;
+    char pad63c[0x4c];
+    double finishedAt;
+    char pad690[6];
+    unsigned char response;
+    unsigned char pad697;
+    unsigned int responseSize;
+    int pad69c;
+    void *options;
+    int pending;
+    int retries;
+    int retryLimit;
+    int callbackPending;
+    int persistent;
+    char pad6b8[0x64];
+    void *callbackContext;
+} Exchange_8245C1D8;
+
+extern void RtlEnterCriticalSection(void *lock);
+extern void RtlLeaveCriticalSection(void *lock);
+extern void fn_8223B688(void *dest, const void *source);
+extern void fn_82459A68(Request_8245C1D8 *request, Endpoint_8245C1D8 *endpoint, void *options);
+extern void fn_82459C60(Request_8245C1D8 *request);
+extern void fn_82459CD0(Request_8245C1D8 *request);
+extern void fn_82459D88(Request_8245C1D8 *request);
+extern void fn_82459E38(Request_8245C1D8 *request);
+extern void fn_8245A098(Request_8245C1D8 *request);
+extern void fn_8245A260(Request_8245C1D8 *request);
+extern void fn_8245A358(Request_8245C1D8 *request, const char *cursor, int *remaining, int *headerBytes);
+extern void fn_8245BF00(Exchange_8245C1D8 *self);
+extern void fn_8245BFF0(Exchange_8245C1D8 *self, int result);
+extern void fn_8245CB70(Exchange_8245C1D8 *self, int close);
+extern void fn_8245CBE0(Exchange_8245C1D8 *self);
+extern double fn_82522FF0(void);
+
+static __forceinline void Reset_8245C1D8(Request_8245C1D8 *request)
 {
-  unsigned int stack0x00000000 = 0;
+    request->state = 0;
+    request->remaining = 0;
+    request->cursor = 0;
+    request->headerBytes = 0;
+    fn_82459C60(request);
+}
 
-  int iVar1;
-  void *pvVar2;
-  ulonglong uVar3;
-  void *pvVar4;
-  uint uVar5;
-  undefined4 uVar6;
-  char cVar7;
-  longlong lVar8;
-  float fVar9;
-  
-  uVar3 = ZEXT48(&stack0x00000000);
-  pvVar2 = (void *)param_1;
-  iVar1 = *(int *)((int)pvVar2 + 0xc4);
-  lVar8 = param_1 + 0x40;
-  pvVar4 = (void *)lVar8;
-  if (iVar1 == 2) {
-    fn_82459CD0(pvVar4);
-  }
-  else if (iVar1 == 3) {
-    fn_82459D88(pvVar4);
-  }
-  else if (iVar1 == 4) {
-    fn_8245A358((int)pvVar4,*(void **)((int)pvVar2 + 0xd8),(void *)((int)pvVar2 + 200),
-                (void *)((int)pvVar2 + 0xcc));
-    if (*(int *)((int)pvVar2 + 200) < 1) {
-      fVar9 = fn_82522FF0();
-      *(double *)((int)pvVar2 + 0x128) = (double)fVar9;
-      uVar6 = 5;
+void fn_8245C1D8(Exchange_8245C1D8 *self)
+{
+    Request_8245C1D8 *request = &self->request;
+    int state;
+    int result;
+    switch (request->state) {
+    case 2:
+        fn_82459CD0(request);
+        break;
+    case 3:
+        fn_82459D88(request);
+        break;
+    case 4:
+        fn_8245A358(request, request->cursor, &request->remaining, &request->headerBytes);
+        if (request->remaining <= 0) {
+            request->responseStart = fn_82522FF0();
+            request->state = 5;
+        } else if (fn_82522FF0() - request->start > request->timeout) {
+            request->state = 14;
+        }
+        break;
+    case 5:
+        fn_82459E38(request);
+        break;
+    case 6:
+        fn_8245A098(request);
+        break;
+    case 7:
+        fn_8245A260(request);
+        break;
     }
-    else {
-      fVar9 = fn_82522FF0();
-      if ((double)fVar9 - *(double *)((int)pvVar2 + 0x50) <= *(double *)((int)pvVar2 + 0x58))
-      goto LAB_8245c2ac;
-      uVar6 = 0xe;
+
+    state = self->request.state;
+    result = 0;
+    if (state < 9) {
+        goto handleState;
+    } else if (state < 11) {
+        result = 11;
+    } else {
+        switch (state) {
+        case 12:
+            result = 3;
+            break;
+        case 13:
+            result = 4;
+            break;
+        case 14:
+            result = 13;
+            break;
+        case 15:
+            result = 5;
+            break;
+        case 16:
+            result = 6;
+            break;
+        case 17:
+            result = 7;
+            break;
+        default:
+            result = 0;
+            break;
+        }
     }
-    *(undefined4 *)((int)pvVar2 + 0xc4) = uVar6;
-  }
-  else if (iVar1 == 5) {
-    fn_82459E38(lVar8);
-  }
-  else if (iVar1 == 6) {
-    fn_8245A098(lVar8);
-  }
-  else if (iVar1 == 7) {
-    fn_8245A260((int)pvVar4);
-  }
-LAB_8245c2ac:
-  iVar1 = *(int *)((int)pvVar2 + 0xc4);
-  uVar5 = 0;
-  if (iVar1 < 9) {
-LAB_8245c334:
-    if (iVar1 == 0) {
-      fn_8223B688(uVar3 - 0xa0,param_1 + 0x5dc);
-      fn_8223B688(uVar3 - 0x84,param_1 + 0x5f8);
-      memcpy(uVar3 - 100,param_1 + 0x618,0x20);
-      fn_82459A68(lVar8,uVar3 - 0xa0,*(undefined4 *)((int)pvVar2 + 0x6a0));
-    }
-    else {
-      if (iVar1 == 8) {
-        fn_8245BF00(param_1);
+
+handleState:
+    switch (state) {
+    case 0:
+        {
+            Endpoint_8245C1D8 endpoint;
+            const Endpoint_8245C1D8 *source = &self->endpoint;
+            fn_8223B688(endpoint.host, source->host);
+            fn_8223B688(endpoint.path, source->path);
+            endpoint.port = self->endpoint.port;
+            memcpy(endpoint.data, source->data, sizeof(endpoint.data));
+            endpoint.flags = self->endpoint.flags;
+            fn_82459A68(request, &endpoint, self->options);
+        }
+        break;
+    case 8:
+        fn_8245BF00(self);
         return;
-      }
-      if (iVar1 == 10) {
-        if (*(int *)((int)pvVar2 + 0x698) == 5) {
-          cVar7 = *(char *)((int)pvVar2 + 0x696);
+    case 10:
+        switch (self->responseSize == 5 ? self->response : 0) {
+        case 1:
+            self->result = result;
+            if (self->canceled != 0) {
+                self->canceled = 0;
+                self->cancelReason = 0;
+            } else {
+                RtlEnterCriticalSection(self->lock);
+                self->callback->table->complete(self->callback, self->callbackContext, result);
+                self->callbackPending = 0;
+                RtlLeaveCriticalSection(self->lock);
+            }
+            Reset_8245C1D8(request);
+            return;
+        case 2:
+            fn_8245BFF0(self, 14);
+            return;
+        case 3:
+            fn_8245BFF0(self, 15);
+            return;
+        case 4:
+            fn_8245BFF0(self, 16);
+            return;
+        default:
+            fn_8245BFF0(self, 8);
+            return;
         }
-        else {
-          cVar7 = '\0';
+    case 13:
+        self->finishedAt = fn_82522FF0();
+        Reset_8245C1D8(request);
+        fn_8245CBE0(self);
+        break;
+    }
+
+    if (state >= 11) {
+        if (self->persistent != 0) {
+            if (state == 12 || state == 13) {
+                RtlEnterCriticalSection(self->lock);
+                self->pending = 0;
+                Reset_8245C1D8(request);
+                fn_8245CBE0(self);
+                self->retries = 0;
+                RtlLeaveCriticalSection(self->lock);
+            } else {
+                if (state != 17 && state != 14 && self->retries < self->retryLimit) {
+                    ++self->retries;
+                } else {
+                    fn_8245CB70(self, 1);
+                }
+            }
         }
-        if (cVar7 == '\x01') {
-          *(uint *)((int)pvVar2 + 0x580) = uVar5;
-          if (*(int *)((int)pvVar2 + 0x578) == 0) {
-            RtlEnterCriticalSection(param_1);
-            (**(code **)(**(int **)((int)pvVar2 + 0x570) + 0x28))
-                      (*(int **)((int)pvVar2 + 0x570),*(undefined4 *)((int)pvVar2 + 0x71c),uVar5);
-            *(undefined4 *)((int)pvVar2 + 0x6b0) = 0;
-            RtlLeaveCriticalSection(param_1);
-          }
-          else {
-            *(undefined4 *)((int)pvVar2 + 0x578) = 0;
-            *(undefined4 *)((int)pvVar2 + 0x57c) = 0;
-          }
-          *(undefined4 *)((int)pvVar2 + 0xc4) = 0;
-          *(undefined4 *)((int)pvVar2 + 200) = 0;
-          *(undefined4 *)((int)pvVar2 + 0xd8) = 0;
-          *(undefined4 *)((int)pvVar2 + 0xcc) = 0;
-          fn_82459C60((int)pvVar4);
-          return;
-        }
-        if (cVar7 == '\x02') {
-          uVar5 = 0xe;
-        }
-        else if (cVar7 == '\x03') {
-          uVar5 = 0xf;
-        }
-        else if (cVar7 == '\x04') {
-          uVar5 = 0x10;
-        }
-        else {
-          uVar5 = 8;
-        }
-        goto LAB_8245c53c;
-      }
-      if (iVar1 == 0xd) {
-LAB_8245c354:
-        fVar9 = fn_82522FF0();
-        *(double *)((int)pvVar2 + 0x688) = (double)fVar9;
-        *(undefined4 *)((int)pvVar2 + 0xc4) = 0;
-        *(undefined4 *)((int)pvVar2 + 200) = 0;
-        *(undefined4 *)((int)pvVar2 + 0xd8) = 0;
-        *(undefined4 *)((int)pvVar2 + 0xcc) = 0;
-        fn_82459C60((int)pvVar4);
-        fn_8245CBE0(pvVar2);
-        goto LAB_8245c4a4;
-      }
+        fn_8245BFF0(self, result);
     }
-    if (iVar1 < 0xb) {
-      return;
-    }
-  }
-  else {
-    if (iVar1 < 0xb) {
-      uVar5 = 0xb;
-      goto LAB_8245c334;
-    }
-    if (iVar1 == 0xc) {
-      uVar5 = 3;
-      goto LAB_8245c334;
-    }
-    if (iVar1 == 0xd) {
-      uVar5 = 4;
-      goto LAB_8245c354;
-    }
-    if (iVar1 == 0xe) {
-      uVar5 = 0xd;
-    }
-    else if (iVar1 == 0xf) {
-      uVar5 = 5;
-    }
-    else if (iVar1 == 0x10) {
-      uVar5 = 6;
-    }
-    else {
-      if (iVar1 != 0x11) {
-        uVar5 = 0;
-        goto LAB_8245c334;
-      }
-      uVar5 = 7;
-    }
-  }
-LAB_8245c4a4:
-  if (*(int *)((int)pvVar2 + 0x6b4) != 0) {
-    if ((iVar1 == 0xc) || (iVar1 == 0xd)) {
-      RtlEnterCriticalSection(param_1);
-      *(undefined4 *)((int)pvVar2 + 0x6a4) = 0;
-      *(undefined4 *)((int)pvVar2 + 0xc4) = 0;
-      *(undefined4 *)((int)pvVar2 + 200) = 0;
-      *(undefined4 *)((int)pvVar2 + 0xd8) = 0;
-      *(undefined4 *)((int)pvVar2 + 0xcc) = 0;
-      fn_82459C60((int)pvVar4);
-      fn_8245CBE0(pvVar2);
-      *(undefined4 *)((int)pvVar2 + 0x6a8) = 0;
-      RtlLeaveCriticalSection(param_1);
-    }
-    else if (((iVar1 == 0x11) || (iVar1 == 0xe)) ||
-            (*(int *)((int)pvVar2 + 0x6ac) <= *(int *)((int)pvVar2 + 0x6a8))) {
-      fn_8245CB70((int)pvVar2,1);
-    }
-    else {
-      *(int *)((int)pvVar2 + 0x6a8) = *(int *)((int)pvVar2 + 0x6a8) + 1;
-    }
-  }
-LAB_8245c53c:
-  fn_8245BFF0(pvVar2,uVar5);
-  return;
 }

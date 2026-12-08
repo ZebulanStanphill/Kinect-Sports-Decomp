@@ -1,67 +1,56 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+#include <string.h>
+typedef struct Iterator_822DD640 {
+    void *container;            /* 0x00 */
+    unsigned char pad4[0x1c];
+    unsigned char *keyBegin;    /* 0x20 */
+    unsigned char *keyEnd;      /* 0x24 */
+    unsigned int position;      /* 0x28 */
+    unsigned int offset;        /* 0x2c */
+    unsigned char atEnd;        /* 0x30 */
+} Iterator_822DD640;
 
-
-bool fn_822DD640(int *param_1,int *param_2)
-
+static __forceinline unsigned char IsEnd(Iterator_822DD640 *it)
 {
-  bool bVar1;
-  __int64 lVar2;
-  unsigned char *pbVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  int iVar6;
-  unsigned char *pbVar7;
-  
-  if (*param_1 == 0) {
-LAB_822dd65c:
-    iVar6 = 1;
-  }
-  else {
-    iVar6 = 0;
-    if (*(char *)(param_1 + 0xc) != '\0') goto LAB_822dd65c;
-  }
-  if (*param_2 == 0) {
-LAB_822dd680:
-    iVar4 = 1;
-  }
-  else {
-    iVar4 = 0;
-    if (*(char *)(param_2 + 0xc) != '\0') goto LAB_822dd680;
-  }
-  if (iVar6 == 0) {
-    if (iVar4 == 0) {
-      pbVar7 = (unsigned char *)param_1[8];
-      pbVar3 = (unsigned char *)param_2[8];
-      if (param_1[9] - (int)pbVar7 == param_2[9] - (int)pbVar3) {
-        iVar6 = param_1[9] - (int)pbVar7;
-        lVar2 = 0;
-        if (iVar6 != 0) {
-          pbVar5 = pbVar7 + iVar6;
-          do {
-            lVar2 = (unsigned __int64)*pbVar7 - (unsigned __int64)*pbVar3;
-            if (lVar2 != 0) break;
-            pbVar7 = pbVar7 + 1;
-            pbVar3 = pbVar3 + 1;
-          } while (pbVar7 != pbVar5);
-        }
-        bVar1 = (int)lVar2 == 0;
-      }
-      else {
-        bVar1 = false;
-      }
-      if (((bVar1) && (param_1[10] == param_2[10])) && (param_1[0xb] == param_2[0xb])) {
-        bVar1 = true;
-      }
-      else {
-        bVar1 = false;
-      }
-      goto LAB_822dd740;
-    }
-  }
-  bVar1 = iVar4 == iVar6;
-LAB_822dd740:
-  return !bVar1;
+    return it->container == 0 || it->atEnd != 0;
 }
 
+static __forceinline int KeySize(Iterator_822DD640 *it)
+{
+    return it->keyEnd - it->keyBegin;
+}
+
+static __forceinline unsigned char KeysEqual(Iterator_822DD640 *a, Iterator_822DD640 *b)
+{
+    unsigned char *end;
+    unsigned char *begin;
+    unsigned char *other;
+
+    end = a->keyEnd;
+    begin = a->keyBegin;
+    other = b->keyBegin;
+    if (end - begin != b->keyEnd - other) {
+        return 0;
+    }
+    return memcmp(begin, other, end - a->keyBegin) == 0;
+}
+
+static __forceinline unsigned char Equal(Iterator_822DD640 *a, Iterator_822DD640 *b)
+{
+    unsigned char aEnd;
+    unsigned char bEnd;
+
+    aEnd = IsEnd(a);
+    bEnd = IsEnd(b);
+    if (aEnd || bEnd) {
+        return aEnd == bEnd;
+    }
+    if (KeysEqual(a, b) && a->position == b->position && a->offset == b->offset) {
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char fn_822DD640(Iterator_822DD640 *a, Iterator_822DD640 *b)
+{
+    return !Equal(a, b);
+}

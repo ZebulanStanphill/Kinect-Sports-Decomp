@@ -1,128 +1,226 @@
-typedef unsigned char bool;
-extern int fn_822315A0();
-extern int fn_82359C18();
-extern int fn_823B8DA0();
-extern int fn_823B9060();
-extern int fn_823B92F8();
-extern int fn_823B9360();
-extern int fn_823B93C0();
-extern int fn_825AD4B8();
-extern int fn_8265CA20();
-extern int fn_8288B638();
-extern unsigned int *lbl_8328A688;
-extern unsigned __int64 storeWordConditionalIndexed();
+long _InterlockedCompareExchange(long *, long, long);
+#define __lwsync() __emit(0x7C2004AC)
 
+typedef struct Node_823B4D40 Node_823B4D40;
+typedef struct Group_823B4D40 Group_823B4D40;
 
-void fn_823B4D40(int param_1)
+typedef struct List_823B4D40 {
+    Node_823B4D40 *next; /* 0x0 */
+    Node_823B4D40 *prev; /* 0x4 */
+    long lock;           /* 0x8 */
+} List_823B4D40;
 
+struct Node_823B4D40 {
+    Node_823B4D40 *next;   /* 0x0 */
+    Node_823B4D40 *prev;   /* 0x4 */
+    Group_823B4D40 *group; /* 0x8 */
+};
+
+struct Group_823B4D40 {
+    int pad0;           /* 0x0 */
+    List_823B4D40 list; /* 0x4 */
+};
+
+typedef struct FunctionImpl_823B4D40 FunctionImpl_823B4D40;
+
+typedef struct FunctionImplVtbl_823B4D40 {
+    void *slots[3];
+    void (*DeleteThis)(FunctionImpl_823B4D40 *self, unsigned char deallocate); /* 0x0c */
+} FunctionImplVtbl_823B4D40;
+
+struct FunctionImpl_823B4D40 {
+    FunctionImplVtbl_823B4D40 *vtbl;
+};
+
+typedef struct Function_823B4D40 {
+    char space[0x10];            /* 0x00 */
+    FunctionImpl_823B4D40 *impl; /* 0x10 */
+    int pad14;                   /* 0x14 */
+} Function_823B4D40;
+
+typedef struct HandleNode_823B4D40 {
+    struct HandleNode_823B4D40 *left;   /* 0x00 */
+    struct HandleNode_823B4D40 *parent; /* 0x04 */
+    struct HandleNode_823B4D40 *right;  /* 0x08 */
+    int key;                            /* 0x0c */
+    int pad10;                          /* 0x10 */
+    void *resource;                     /* 0x14 */
+    unsigned char color;                /* 0x18 */
+    unsigned char isNil;                /* 0x19 */
+} HandleNode_823B4D40;
+
+typedef struct HandleTree_823B4D40 {
+    int allocator;             /* 0x00 */
+    HandleNode_823B4D40 *head; /* 0x04 */
+    unsigned int size;         /* 0x08 */
+} HandleTree_823B4D40;
+
+typedef struct Vector_823B4D40 {
+    void *first;
+    void *last;
+    void *end;
+} Vector_823B4D40;
+
+typedef struct ListNode_823B4D40 {
+    struct ListNode_823B4D40 *left;   /* 0x00 */
+    struct ListNode_823B4D40 *parent; /* 0x04 */
+    struct ListNode_823B4D40 *right;  /* 0x08 */
+    char padC[0x18 - 0xc];
+    Vector_823B4D40 items; /* 0x18 */
+    char pad24[0x34 - 0x24];
+    unsigned char color; /* 0x34 */
+    unsigned char isNil; /* 0x35 */
+} ListNode_823B4D40;
+
+typedef struct ListTree_823B4D40 {
+    int allocator;           /* 0x00 */
+    ListNode_823B4D40 *head; /* 0x04 */
+    unsigned int size;       /* 0x08 */
+} ListTree_823B4D40;
+
+typedef struct Slot_823B4D40 {
+    int pad0;
+    int pad4;
+    int pad8;
+    void *resource; /* 0x0c */
+} Slot_823B4D40;
+
+typedef struct Container_823B4D40 {
+    void *data; /* 0x00 */
+    char pad4[0x18 - 0x4];
+} Container_823B4D40;
+
+typedef struct Manager_823B4D40 {
+    int pad0;           /* 0x00 */
+    Node_823B4D40 node; /* 0x04 */
+    char pad10[0x38 - 0x10];
+    Function_823B4D40 callback; /* 0x38 */
+    char pad50[0x5c - 0x50];
+    ListTree_823B4D40 lists;     /* 0x5c */
+    int pad68;                   /* 0x68 */
+    Container_823B4D40 pending;  /* 0x6c */
+    HandleTree_823B4D40 handles; /* 0x84 */
+    char pad90[0x94 - 0x90];
+    Container_823B4D40 queue;  /* 0x94 */
+    Slot_823B4D40 *slotsFirst; /* 0xac */
+    Slot_823B4D40 *slotsLast;  /* 0xb0 */
+    Slot_823B4D40 *slotsEnd;   /* 0xb4 */
+} Manager_823B4D40;
+
+extern Function_823B4D40 lbl_8328A678;
+
+extern void fn_8288B638(void *owner);
+extern void fn_823B93C0(Node_823B4D40 *self, char *owner);
+extern void fn_822315A0(void *resource);
+extern void fn_823B8DA0(Container_823B4D40 *queue);
+extern void fn_823B9360(HandleTree_823B4D40 *tree, HandleNode_823B4D40 *root);
+extern void fn_825AD4B8(Container_823B4D40 *pending);
+extern void fn_823B92F8(ListTree_823B4D40 *tree, ListNode_823B4D40 *root);
+extern void fn_823B9060(Vector_823B4D40 *items);
+extern void fn_82359C18(Function_823B4D40 *function);
+extern void fn_8265CA20(void *block);
+
+static __forceinline void DestroySlot(Slot_823B4D40 *slot)
 {
-  char cVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  int *piVar8;
-  int iVar9;
-  char in_RESERVE;
-  unsigned char bVar10;
-  
-  if (lbl_8328A688 != (int *)0x0) {
-    iVar9 = -(int)lbl_8328A688 + -0x7cd75988;
-    (**(int (***)())(*lbl_8328A688 + 0xc))
-              (lbl_8328A688,iVar9 - (-(int)lbl_8328A688 + -0x7cd75989 + (unsigned int)(iVar9 == 0)));
-  }
-  lbl_8328A688 = (int *)0x0;
-  if (*(unsigned int *)(param_1 + 0xc) != 0) {
-    fn_8288B638((unsigned __int64)*(unsigned int *)(param_1 + 0xc) - 0x68);
-    fn_823B93C0(param_1 + 4,0);
-  }
-  iVar9 = *(int *)(param_1 + 0xac);
-  if (iVar9 != 0) {
-    iVar3 = *(int *)(param_1 + 0xb0);
-    if (iVar9 != iVar3) {
-      piVar8 = (int *)(iVar9 + 0xc);
-      do {
-        if (*piVar8 != 0) {
-          fn_822315A0();
-        }
-        iVar9 = iVar9 + 0x10;
-        piVar8 = piVar8 + 4;
-      } while (iVar9 != iVar3);
+    if (slot->resource != 0) {
+        fn_822315A0(slot->resource);
     }
-    fn_8265CA20(*(unsigned int *)(param_1 + 0xac));
-  }
-  *(unsigned int *)(param_1 + 0xac) = 0;
-  *(unsigned int *)(param_1 + 0xb0) = 0;
-  *(unsigned int *)(param_1 + 0xb4) = 0;
-  fn_823B8DA0(param_1 + 0x94);
-  fn_8265CA20(*(unsigned int *)(param_1 + 0x94));
-  *(unsigned int *)(param_1 + 0x94) = 0;
-  piVar8 = *(int **)(*(int *)(param_1 + 0x88) + 4);
-  cVar1 = *(char *)((int)piVar8 + 0x19);
-  while (cVar1 == '\0') {
-    fn_823B9360(param_1 + 0x84,piVar8[2]);
-    piVar4 = (int *)*piVar8;
-    if (piVar8[5] != 0) {
-      fn_822315A0();
-    }
-    fn_8265CA20(piVar8);
-    piVar8 = piVar4;
-    cVar1 = *(char *)((int)piVar4 + 0x19);
-  }
-  *(int *)(*(int *)(param_1 + 0x88) + 4) = *(int *)(param_1 + 0x88);
-  *(unsigned int *)*(unsigned int *)(param_1 + 0x88) = *(unsigned int *)(param_1 + 0x88);
-  *(int *)(*(int *)(param_1 + 0x88) + 8) = *(int *)(param_1 + 0x88);
-  *(unsigned int *)(param_1 + 0x8c) = 0;
-  fn_8265CA20(*(unsigned int *)(param_1 + 0x88));
-  fn_825AD4B8(param_1 + 0x6c);
-  fn_8265CA20(*(unsigned int *)(param_1 + 0x6c));
-  *(unsigned int *)(param_1 + 0x6c) = 0;
-  piVar8 = *(int **)(*(int *)(param_1 + 0x60) + 4);
-  cVar1 = *(char *)((int)piVar8 + 0x35);
-  while (bVar10 = (cVar1 == '\0') << 1, cVar1 == '\0') {
-    fn_823B92F8(param_1 + 0x5c,piVar8[2]);
-    piVar4 = (int *)*piVar8;
-    fn_823B9060(piVar8 + 6);
-    fn_8265CA20(piVar8[6]);
-    piVar8[6] = 0;
-    fn_8265CA20(piVar8);
-    piVar8 = piVar4;
-    cVar1 = *(char *)((int)piVar4 + 0x35);
-  }
-  *(int *)(*(int *)(param_1 + 0x60) + 4) = *(int *)(param_1 + 0x60);
-  *(unsigned int *)*(unsigned int *)(param_1 + 0x60) = *(unsigned int *)(param_1 + 0x60);
-  *(int *)(*(int *)(param_1 + 0x60) + 8) = *(int *)(param_1 + 0x60);
-  *(unsigned int *)(param_1 + 100) = 0;
-  fn_8265CA20(*(unsigned int *)(param_1 + 0x60));
-  fn_82359C18(param_1 + 0x38);
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 0xc) != 0) {
-    lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0xc) + 0xc;
-LAB_823b4f30:
-    do {
-      puVar7 = (unsigned int *)lVar6;
-      uVar2 = *puVar7;
-      if (uVar2 == 0) {
-        if (in_RESERVE != '\0') {
-          uVar5 = storeWordConditionalIndexed(1,0,lVar6);
-          *puVar7 = uVar5;
-          bVar10 = 2;
-        }
-        if (!(bool)(bVar10 >> 1 & 1)) goto LAB_823b4f30;
-      }
-      else if (in_RESERVE != '\0') {
-        uVar5 = storeWordConditionalIndexed((unsigned __int64)uVar2,0,lVar6);
-        *puVar7 = uVar5;
-        bVar10 = 2;
-      }
-    } while (uVar2 != 0);
-    sync(1);
-    *(unsigned int *)(*(int *)(param_1 + 4) + 4) = *(unsigned int *)(param_1 + 8);
-    **(unsigned int **)(param_1 + 8) = *(unsigned int *)(param_1 + 4);
-    sync(1);
-    *puVar7 = 0;
-  }
-  return;
 }
 
+static __forceinline int HandleIsNil(HandleNode_823B4D40 *node)
+{
+    if (node->isNil) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline int ListIsNil(ListNode_823B4D40 *node)
+{
+    if (node->isNil) {
+        return 1;
+    }
+    return 0;
+}
+
+void fn_823B4D40(Manager_823B4D40 *self)
+{
+    Slot_823B4D40 *slot;
+    Slot_823B4D40 *last;
+    HandleTree_823B4D40 *handles;
+    ListTree_823B4D40 *lists;
+    HandleNode_823B4D40 *handle;
+    HandleNode_823B4D40 *handleRoot;
+    ListNode_823B4D40 *list;
+    ListNode_823B4D40 *listRoot;
+    List_823B4D40 *group;
+    void **resource;
+
+    if (lbl_8328A678.impl != 0) {
+        lbl_8328A678.impl->vtbl->DeleteThis(lbl_8328A678.impl,
+                                            lbl_8328A678.impl != (FunctionImpl_823B4D40 *)&lbl_8328A678);
+    }
+    lbl_8328A678.impl = 0;
+    if (self->node.group != 0) {
+        fn_8288B638((char *)self->node.group - 0x68);
+        fn_823B93C0(&self->node, 0);
+    }
+    if (self->slotsFirst != 0) {
+        last = self->slotsLast;
+        for (slot = self->slotsFirst; slot != last; slot++) {
+            DestroySlot(slot);
+        }
+        fn_8265CA20(self->slotsFirst);
+    }
+    self->slotsFirst = 0;
+    self->slotsLast = 0;
+    self->slotsEnd = 0;
+    fn_823B8DA0(&self->queue);
+    fn_8265CA20(self->queue.data);
+    self->queue.data = 0;
+    handles = &self->handles;
+    handleRoot = handles->head->parent;
+    for (handle = handleRoot; !handle->isNil; handleRoot = handle) {
+        fn_823B9360(handles, handle->right);
+        handle = handle->left;
+        resource = &handleRoot->resource;
+        if (*resource != 0) {
+            fn_822315A0(*resource);
+        }
+        fn_8265CA20(handleRoot);
+    }
+    handles->head->parent = handles->head;
+    handles->head->left = handles->head;
+    handles->head->right = handles->head;
+    handles->size = 0;
+    fn_8265CA20(handles->head);
+    fn_825AD4B8(&self->pending);
+    fn_8265CA20(self->pending.data);
+    self->pending.data = 0;
+    lists = &self->lists;
+    listRoot = lists->head->parent;
+    for (list = listRoot; !list->isNil; listRoot = list) {
+        fn_823B92F8(lists, list->right);
+        list = list->left;
+        fn_823B9060(&listRoot->items);
+        fn_8265CA20(listRoot->items.first);
+        listRoot->items.first = 0;
+        fn_8265CA20(listRoot);
+    }
+    lists->head->parent = lists->head;
+    lists->head->left = lists->head;
+    lists->head->right = lists->head;
+    lists->size = 0;
+    fn_8265CA20(lists->head);
+    fn_82359C18(&self->callback);
+    if (self->node.group != 0) {
+        group = &self->node.group->list;
+        while (_InterlockedCompareExchange(&group->lock, 1, 0) != 0) {
+        }
+        __lwsync();
+        self->node.next->prev = self->node.prev;
+        self->node.prev->next = self->node.next;
+        __lwsync();
+        group->lock = 0;
+    }
+}

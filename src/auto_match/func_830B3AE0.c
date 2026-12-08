@@ -1,29 +1,19 @@
-#define true 1
-extern unsigned int *auStack_40;
-extern int Sleep();
-extern int fn_830B3898();
+extern void Sleep(int);
+extern unsigned char fn_830B3898(int, int, unsigned, unsigned, unsigned *);
 
-
-unsigned __int64 fn_830B3AE0(unsigned __int64 param_1,unsigned __int64 param_2,__int64 param_3,unsigned __int64 param_4)
-
+unsigned fn_830B3AE0(int param_1, int param_2, unsigned param_3, unsigned param_4)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  unsigned int auStack_40 [16];
-  
-  uVar2 = param_4;
-  while( true ) {
-    if ((uVar2 & 0xffffffff) == 0) {
-      Sleep(500);
-      return param_4;
+  unsigned left = param_4;
+  unsigned done;
+  while (left != 0) {
+    done = 0;
+    if (fn_830B3898(param_1, param_2, param_3, left, &done) == 0) {
+      return -1;
     }
-    auStack_40[0] = 0;
-    cVar1 = fn_830B3898(param_1,param_2,param_3,uVar2,auStack_40);
-    if (cVar1 == '\0') break;
-    param_3 = (unsigned __int64)auStack_40[0] + param_3;
-    uVar2 = uVar2 - auStack_40[0];
+    param_3 += done;
+    left -= done;
     Sleep(10);
   }
-  return 0xffffffffffffffff;
+  Sleep(500);
+  return param_4;
 }
-

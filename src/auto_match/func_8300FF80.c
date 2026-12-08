@@ -1,109 +1,131 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Res_8300FF80 Res_8300FF80;
+typedef struct ResVt_8300FF80 {
+  void *pad0[2];
+  void (*release)(Res_8300FF80 *);
+  void *padc[7];
+  void (*detach)(Res_8300FF80 *, void *);
+} ResVt_8300FF80;
+struct Res_8300FF80 {
+  ResVt_8300FF80 *vt;
+  char pad4[0x10];
+  unsigned int kind;
+};
 
-extern int fn_82FA5190();
-extern void fn_82FF5198();
-extern int fn_83019E38();
-extern int fn_83032FE8();
-extern unsigned int lbl_831BC768[];
-extern unsigned int lbl_83264304[];
+typedef struct Item_8300FF80 Item_8300FF80;
+typedef struct ItemVt_8300FF80 {
+  void (*destroy)(Item_8300FF80 *, int);
+} ItemVt_8300FF80;
+struct Item_8300FF80 {
+  ItemVt_8300FF80 *vt;
+  int pad4;
+  Res_8300FF80 *res;
+  unsigned int time;
+  int pad10;
+  unsigned int start;
+  char pad18[0x10];
+  unsigned int id;
+  int pad2c;
+  unsigned int locks;
+};
 
-void fn_8300FF80(unsigned int r3, unsigned int r4)
+typedef struct Node_8300FF80 {
+  struct Node_8300FF80 *next;
+  int pad4;
+  Item_8300FF80 *item;
+} Node_8300FF80;
+
+typedef struct Iter_8300FF80 {
+  Node_8300FF80 *node;
+  Node_8300FF80 *prev;
+} Iter_8300FF80;
+
+typedef struct List_8300FF80 {
+  Node_8300FF80 *head;
+  Node_8300FF80 *tail;
+  Node_8300FF80 *free;
+  int padc[2];
+  int count;
+} List_8300FF80;
+
+typedef struct Mgr_8300FF80 {
+  char pad0[0x50];
+  char tree[0x20];
+  List_8300FF80 list;
+  char pad88[8];
+  unsigned int now;
+} Mgr_8300FF80;
+
+typedef struct Detach_8300FF80 {
+  int f0;
+  int pad[3];
+} Detach_8300FF80;
+
+extern void *lbl_831BC768;
+extern void *lbl_83264304;
+extern int fn_83019E38(void *tree, unsigned int key, Item_8300FF80 **item);
+extern void fn_83032FE8(Res_8300FF80 *r);
+extern void fn_82FF5198(void *p, unsigned int id);
+extern void fn_82FA5190(void *pool, void *p);
+
+static Iter_8300FF80 Erase_8300FF80(List_8300FF80 *l, Iter_8300FF80 it)
 {
-    __declspec(align(16)) unsigned char stack[256];
-    unsigned int r5, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+  Iter_8300FF80 r;
+  Node_8300FF80 *next = it.node->next;
+  r.prev = it.prev;
+  r.node = next;
+  if (it.node == l->head) {
+    l->head = next;
+  } else {
+    it.prev->next = next;
+  }
+  if (it.node == l->tail) {
+    l->tail = it.prev;
+  }
+  it.node->next = l->free;
+  l->free = it.node;
+  l->count--;
+  return r;
+}
 
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (112))));
-    r22 = 0;
-    r26 = r3;
-    r23 = r4;
-    r28 = r3 + (112);
-    r27 = r22;
-    if (((r30) == (0))) goto L_830100FC;
-    r25 = (unsigned int)&lbl_831BC768;
-    r24 = (unsigned int)&lbl_83264304;
-L_8300FFB4:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((r11) != (r23))) goto L_830100EC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    if (((r11) != (0))) goto L_830100E4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (144))));
-    r5 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = r26 + (80);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 - r9;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r4 = r11 + r10;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r4);
-    r3 = (unsigned int)fn_83019E38(r3, r4, r5);
-    if (((r3) == (1))) goto L_83010084;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r22);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r11 = (r11 >> 8);
-    if (((r11) == (16401))) goto L_83010024;
-    if (((r11) != (20497))) goto L_8301003C;
-    r3 = (unsigned int)fn_83032FE8(r3);
-L_83010024:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-L_8301003C:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    fn_82FF5198(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r3 = r31;
-    r8 = (unsigned int)(*(const unsigned int *)((r9)));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r31;
-    r3 = r29;
-    r3 = (unsigned int)fn_82FA5190(r3, r4);
-L_83010084:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    if (((r30) != (r10))) goto L_830100A4;
-    *(unsigned int *)((r28)) = (unsigned int)(r11);
-    goto L_830100A8;
-L_830100A4:
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-L_830100A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    if (((r30) != (r11))) goto L_830100B8;
-    *(unsigned int *)(((char *)(r28) + (4))) = (unsigned int)(r27);
-L_830100B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    r9 = r11 + (-1);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    *(unsigned int *)(((char *)(r28) + (8))) = (unsigned int)(r30);
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)(((char *)(r28) + (20))) = (unsigned int)(r9);
-    goto L_830100F4;
-L_830100E4:
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-L_830100EC:
-    r27 = r30;
-    r30 = (unsigned int)(*(const unsigned int *)((r30)));
-L_830100F4:
-    if (((r30) != (0))) goto L_8300FFB4;
-L_830100FC:
-    return;
+static void Delete_8300FF80(void *pool, Item_8300FF80 *p)
+{
+  p->vt->destroy(p, 0);
+  fn_82FA5190(pool, p);
+}
+
+void fn_8300FF80(Mgr_8300FF80 *m, unsigned int id)
+{
+  List_8300FF80 *l = &m->list;
+  Iter_8300FF80 it;
+
+  it.node = l->head;
+  it.prev = 0;
+  while (it.node != 0) {
+    Item_8300FF80 *item = it.node->item;
+    if (item->id == id) {
+      if (item->locks == 0) {
+        Item_8300FF80 *key = item;
+        item->time = m->now - item->start + item->time;
+        if (fn_83019E38(m->tree, item->time, &key) != 1) {
+          Detach_8300FF80 d;
+          d.f0 = 0;
+          switch (item->res->kind >> 8) {
+          case 0x5011:
+            fn_83032FE8(item->res);
+          case 0x4011:
+            item->res->vt->detach(item->res, &d);
+            break;
+          }
+          fn_82FF5198(lbl_83264304, item->id);
+          item->res->vt->release(item->res);
+          Delete_8300FF80(lbl_831BC768, item);
+        }
+        it = Erase_8300FF80(l, it);
+        continue;
+      }
+      item->locks--;
+    }
+    it.prev = it.node;
+    it.node = it.node->next;
+  }
 }

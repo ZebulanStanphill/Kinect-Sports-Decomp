@@ -1,28 +1,21 @@
-unsigned short * fn_827F1E58(int param_1,unsigned short *param_2,unsigned short *param_3)
-
+typedef unsigned short U16_;
+typedef struct Node_827F1E58 { U16_ a, b; struct Node_827F1E58 *prev, *next; } Node_827F1E58;
+typedef struct { char pad[0xd4]; Node_827F1E58 *head; } Pool_827F1E58;
+Node_827F1E58 *fn_827F1E58(Pool_827F1E58 *self, Node_827F1E58 *pos, Node_827F1E58 *v)
 {
-  unsigned short *puVar1;
-  int iVar2;
-  
-  puVar1 = *(unsigned short **)(param_1 + 0xd4);
-  if (param_2 == puVar1) {
-    *(unsigned int *)(param_1 + 0xd4) = *(unsigned int *)(puVar1 + 4);
-    if (param_2 != (unsigned short *)0x0) {
-      *param_2 = *param_3;
-      param_2[1] = param_3[1];
-    }
-    return param_2;
+  Node_827F1E58 *h = self->head;
+  if (pos == h) {
+    self->head = pos->next;
+    if (pos != 0) { pos->a = v->a; pos->b = v->b; }
+    return pos;
   }
-  *(unsigned int *)(param_1 + 0xd4) = *(unsigned int *)(puVar1 + 4);
-  *(unsigned int *)(*(int *)(puVar1 + 2) + 8) = *(unsigned int *)(puVar1 + 4);
-  *(unsigned int *)(*(int *)(puVar1 + 4) + 4) = *(unsigned int *)(puVar1 + 2);
-  iVar2 = *(int *)(param_2 + 2);
-  *(int *)(puVar1 + 2) = iVar2;
-  *(unsigned short **)(iVar2 + 8) = puVar1;
-  *(unsigned short **)(puVar1 + 4) = param_2;
-  *(unsigned short **)(param_2 + 2) = puVar1;
-  *puVar1 = *param_3;
-  puVar1[1] = param_3[1];
-  return puVar1;
+  self->head = h->next;
+  h->prev->next = h->next;
+  h->next->prev = h->prev;
+  h->prev = pos->prev;
+  pos->prev->next = h;
+  h->next = pos;
+  pos->prev = h;
+  h->a = v->a; h->b = v->b;
+  return h;
 }
-

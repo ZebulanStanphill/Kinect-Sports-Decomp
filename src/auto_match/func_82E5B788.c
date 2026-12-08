@@ -1,73 +1,62 @@
-extern unsigned int *auStack_60;
-extern int fn_82E5AF48();
-extern int fn_82F68CC0();
-extern unsigned int lbl_82154BD8;
-extern unsigned int lbl_82154BE8;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4a;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Guid_82E5B788 {
+    unsigned int data1;     /* 0x0 */
+    unsigned short data2;   /* 0x4 */
+    unsigned short data3;   /* 0x6 */
+    unsigned char data4[8]; /* 0x8 */
+} Guid_82E5B788;
 
+typedef struct Entry_82E5B788 {
+    Guid_82E5B788 id;     /* 0x00 */
+    unsigned short type;  /* 0x10 */
+    unsigned short pad12; /* 0x12 */
+    unsigned int size;    /* 0x14 */
+    void *data;           /* 0x18 */
+} Entry_82E5B788;
 
-unsigned __int64 fn_82E5B788(int param_1,unsigned int *param_2)
+typedef struct Obj_82E5B788 {
+    char pad[0x8c];
+    char tab[0x68];     /* 0x8c */
+    unsigned int count; /* 0xf4 */
+} Obj_82E5B788;
 
+extern int fn_82E5AF48(void *table, unsigned int index, Entry_82E5B788 **out);
+extern unsigned char lbl_82154BD8[16];
+int memcmp(const void *a, const void *b, unsigned int n);
+void *memcpy(void *dst, const void *src, unsigned int n);
+unsigned short _byteswap_ushort(unsigned short v);
+unsigned long _byteswap_ulong(unsigned long v);
+
+static __forceinline Entry_82E5B788 *Get_82E5B788(int ok, Entry_82E5B788 *v)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  __int64 lVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  unsigned __int64 uVar7;
-  unsigned char *pbVar8;
-  unsigned int auStack_60 [4];
-  unsigned int uStack_50;
-  unsigned short uStack_4c;
-  unsigned short uStack_4a;
-  unsigned __int64 uStack_48;
-  
-  uVar7 = 0;
-  if (*(int *)(param_1 + 0xf4) != 0) {
-    do {
-      lVar4 = fn_82E5AF48(param_1 + 0x8c,uVar7,auStack_60);
-      pbVar8 = (unsigned char *)(-(unsigned int)(lVar4 != 0) & auStack_60[0]);
-      pbVar6 = &lbl_82154BD8;
-      pbVar5 = pbVar8;
-      if (pbVar8 != (unsigned char *)0x0) {
-        do {
-          bVar1 = *pbVar6;
-          bVar2 = *pbVar5;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar6 = pbVar6 + 1;
-          pbVar5 = pbVar5 + 1;
-        } while (pbVar6 != &lbl_82154BE8);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-          uStack_50 = (unsigned int)pbVar8[3] << 0x18 | (unsigned int)pbVar8[2] << 0x10 | (unsigned int)pbVar8[1] << 8 |
-                      (unsigned int)*pbVar8;
-          uStack_48 = *(unsigned __int64 *)(pbVar8 + 8);
-          uStack_4c = *(unsigned short *)(pbVar8 + 4) << 8 | *(unsigned short *)(pbVar8 + 4) >> 8;
-          uStack_4a = *(unsigned short *)(pbVar8 + 6) << 8 | *(unsigned short *)(pbVar8 + 6) >> 8;
-          fn_82F68CC0(*param_2,&uStack_50,0x10);
-          uVar3 = *param_2;
-          *param_2 = uVar3 + 0x10;
-          *(unsigned short *)(uVar3 + 0x10) =
-               *(unsigned short *)(pbVar8 + 0x10) << 8 | *(unsigned short *)(pbVar8 + 0x10) >> 8;
-          uVar3 = *param_2;
-          *param_2 = uVar3 + 2;
-          *(unsigned int *)(uVar3 + 2) =
-               (unsigned int)pbVar8[0x17] << 0x18 | (unsigned int)pbVar8[0x16] << 0x10 | (unsigned int)pbVar8[0x15] << 8 |
-               (unsigned int)pbVar8[0x14];
-          uVar3 = *param_2;
-          *param_2 = (unsigned int)((unsigned __int64)uVar3 + 4);
-          if (*(int *)(pbVar8 + 0x14) != 0) {
-            fn_82F68CC0((unsigned __int64)uVar3 + 4,*(unsigned int *)(pbVar8 + 0x18));
-            *param_2 = *param_2 + *(int *)(pbVar8 + 0x14);
-          }
-        }
-      }
-      uVar7 = uVar7 + 1;
-    } while ((uVar7 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0xf4));
-  }
-  return 0;
+    return ok ? v : 0;
 }
 
+int fn_82E5B788(Obj_82E5B788 *o, unsigned char **cursor)
+{
+    unsigned int i;
+    Entry_82E5B788 *e;
+    Entry_82E5B788 *out;
+    Guid_82E5B788 id;
+
+    for (i = 0; i < o->count; i++) {
+        int ok = fn_82E5AF48(o->tab, i, &out);
+        e = Get_82E5B788(ok, out);
+        if (e != 0 && memcmp(lbl_82154BD8, e, 16) != 0) {
+            id.data1 = _byteswap_ulong(e->id.data1);
+            id.data2 = _byteswap_ushort(e->id.data2);
+            id.data3 = _byteswap_ushort(e->id.data3);
+            memcpy(id.data4, e->id.data4, 8);
+            memcpy(*cursor, &id, 16);
+            *cursor += 16;
+            *(unsigned short *)*cursor = _byteswap_ushort(e->type);
+            *cursor += 2;
+            *(unsigned int *)*cursor = _byteswap_ulong(e->size);
+            *cursor += 4;
+            if (e->size != 0) {
+                memcpy(*cursor, e->data, e->size);
+                *cursor += e->size;
+            }
+        }
+    }
+    return 0;
+}

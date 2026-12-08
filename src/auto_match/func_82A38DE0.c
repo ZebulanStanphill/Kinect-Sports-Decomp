@@ -1,51 +1,36 @@
-extern int *piRam83219598;
-extern unsigned int *auStack_130;
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_148;
-extern unsigned int *auStack_160;
-extern int fn_82A381F0();
-extern int memcpy();
-extern unsigned int uStack_138;
-extern unsigned int uStack_150;
-extern unsigned int uStack_158;
-
-
-__int64 fn_82A38DE0(unsigned __int64 param_1)
-
-{
-  int *piVar1;
-  __int64 lVar2;
-  int iVar3;
-  int in_r8;
-  unsigned int auStack_160 [2];
-  unsigned int uStack_158;
-  unsigned char *puStack_154;
-  unsigned int uStack_150;
-  unsigned char auStack_148 [8];
-  unsigned char auStack_140 [8];
-  unsigned __int64 uStack_138;
-  unsigned char auStack_130 [304];
-
-  piVar1 = piRam83219598;
-  lVar2 = (**(int (***)())(*piRam83219598 + 0x18))(param_1);
-  if (-1 < lVar2) {
-    iVar3 = *(int *)(in_r8 + 0x3c);
-    memcpy(auStack_130,in_r8 + 0x40,iVar3);
-    auStack_130[iVar3] = 0;
-    RtlInitAnsiString(auStack_140,auStack_130);
-    puStack_154 = auStack_140;
-    uStack_158 = (unsigned int)param_1;
-    uStack_150 = 0x40;
-    lVar2 = (*(int (**)())piVar1[3])(auStack_160,0xffffffff80120089,&uStack_158,auStack_148,0,0,0,1);
-    if (-1 < lVar2) {
-      iVar3 = fn_82A381F0(piVar1 + 0x14,auStack_160[0],0);
-      if ((iVar3 != 0) &&
-         (lVar2 = (*(int (**)())piVar1[8])(auStack_160[0],auStack_148,&uStack_138,8,0x14), -1 < lVar2))
-      {
-        *(unsigned __int64 *)(in_r8 + 0x28) = uStack_138;
-      }
-      (*(int (**)())piVar1[1])(auStack_160[0]);
+typedef int (*Method_82A38DE0)();
+extern unsigned *lbl_83219598;
+extern void *memcpy(void *, const void *, unsigned);
+extern void RtlInitAnsiString(void *, const char *);
+extern unsigned fn_82A381F0(void *,unsigned,unsigned);
+int fn_82A38DE0(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e, char *info, unsigned g, unsigned h, unsigned i) {
+    unsigned *table=lbl_83219598;
+    int hr;
+    struct {
+        unsigned handle[2];
+        struct { unsigned root; void *name; unsigned flags; unsigned unused; } attrs;
+        unsigned io[2];
+        unsigned ansi[2];
+        unsigned __int64 size;
+        char name[256];
+    } local;
+    hr=(*(Method_82A38DE0 *)(table[0]+0x18))(a,b,c,d,e,info,g,h,i);
+    if (hr>=0) {
+        unsigned length=*(unsigned *)(info+0x3c);
+        memcpy(local.name,info+0x40,length);
+        local.name[length]=0;
+        RtlInitAnsiString(local.ansi,local.name);
+        local.attrs.root=a;
+        local.attrs.name=local.ansi;
+        local.attrs.flags=0x40;
+        hr=((Method_82A38DE0)table[3])(local.handle,0x80120089,&local.attrs,local.io,0,0,0,1,0);
+        if (hr>=0) {
+            if (fn_82A381F0(table+0x14,local.handle[0],0)) {
+                hr=((Method_82A38DE0)table[8])(local.handle[0],local.io,&local.size,8,0x14);
+                if (hr>=0) *(unsigned __int64 *)(info+0x28)=local.size;
+            }
+            ((Method_82A38DE0)table[1])(local.handle[0]);
+        }
     }
-  }
-  return lVar2;
+    return hr;
 }

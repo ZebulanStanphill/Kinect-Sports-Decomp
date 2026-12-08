@@ -1,80 +1,114 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Value_82448E88 {
+    char pad0[0x34];
+    void *target; /* 0x34 */
+} Value_82448E88;
 
-extern int fn_822B17A8();
-extern void fn_8259BDA8();
+typedef struct Item_82448E88 {
+    char pad0[0x24];
+    Value_82448E88 *value; /* 0x24 */
+    int pad28;
+    int key; /* 0x2c */
+} Item_82448E88;
 
-void fn_82448E88(unsigned int r3)
+typedef struct Node_82448E88 {
+    struct Node_82448E88 *left;   /* 0x00 */
+    struct Node_82448E88 *parent; /* 0x04 */
+    struct Node_82448E88 *right;  /* 0x08 */
+    Item_82448E88 *item;          /* 0x0c */
+} Node_82448E88;
+
+typedef struct Iter_82448E88 {
+    Node_82448E88 *ptr;
+} Iter_82448E88;
+
+typedef struct List_82448E88 {
+    char pad0[0x34];
+    Node_82448E88 *head; /* 0x34 */
+    char pad38[8];
+    int complete; /* 0x40 */
+} List_82448E88;
+
+typedef struct Entry_82448E88 {
+    int key;
+    char pad4[0x58];
+} Entry_82448E88;
+
+typedef struct Status_82448E88 {
+    char pad0[0x40];
+    unsigned int mode; /* 0x40 */
+} Status_82448E88;
+
+typedef struct Level_82448E88 {
+    char pad0[0xbc];
+    int count; /* 0xbc */
+} Level_82448E88;
+
+typedef struct Game_82448E88 {
+    char pad0[0xa0];
+    Status_82448E88 *status;
+    char padA4[0xd0];
+    Level_82448E88 *level;
+} Game_82448E88;
+
+typedef struct Span_82448E88 {
+    Entry_82448E88 *first;
+    Entry_82448E88 *last;
+} Span_82448E88;
+
+typedef struct Entries_82448E88 {
+    Game_82448E88 *game; /* 0x00 */
+    char pad4[0x120];
+    Span_82448E88 span; /* 0x124 */
+} Entries_82448E88;
+
+typedef struct State_82448E88 {
+    char pad0[0x40];
+    Entries_82448E88 *entries; /* 0x40 */
+    char pad44[4];
+    List_82448E88 *list; /* 0x48 */
+} State_82448E88;
+
+extern void fn_822B17A8(void *target, unsigned int event, int value);
+extern void fn_8259BDA8(Iter_82448E88 *it);
+
+static __forceinline unsigned int Locate(Span_82448E88 *span, int key)
 {
-    __declspec(align(16)) unsigned char stack[144];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int i;
+    for (i = 0; i < (unsigned int)(span->last - span->first); ++i) {
+        if (span->first[i].key == key)
+            return i + 1;
+    }
+    return 1;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
-    r29 = r3;
-    r30 = 92;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (52))));
-    r28 = (unsigned int)(*(const unsigned int *)((r27)));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r28);
-L_82448EAC:
-    if (((r28) == (r27))) goto L_82448F9C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (64))));
-    r31 = 0;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (12))));
-    r9 = 0;
-    r11 = r8 + (292);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (296))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (292))));
-    r10 = r10 - r7;
-    if (0) goto L_82448F14;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (44))));
-    r10 = 0;
-L_82448EE4:
-    r5 = (unsigned int)(*(const unsigned int *)((r11)));
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r5))));
-    if (((r5) == (r7))) goto L_82448F28;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = r9 + (1);
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 + (92);
-    r5 = r5 - r4;
-    r5 = (unsigned int)((int)r5 / (int)r30);
-    if (((r9) < (r5))) goto L_82448EE4;
-L_82448F14:
-    r11 = 1;
-L_82448F18:
-    if (((r11) == (1))) goto L_82448F30;
-    r31 = 1;
-    goto L_82448F80;
-L_82448F28:
-    r11 = r9 + (1);
-    goto L_82448F18;
-L_82448F30:
-    r11 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (188))));
-    if (((int)(r10) > (int)(1))) goto L_82448F5C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (160))));
-    if (((r11) == (0))) goto L_82448F5C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    if (((r11) == (2))) goto L_82448F80;
-L_82448F5C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (36))));
-    if (((r11) == (0))) goto L_82448F80;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (52))));
-    if (((r3) == (0))) goto L_82448F80;
-    r5 = 0;
-    r4 = 46;
-    r3 = (unsigned int)fn_822B17A8(r3, r4, r5);
-L_82448F80:
-    r31 = (r31 & 0xFFu);
-    if (((r31) == (0))) goto L_82448F94;
-    r3 = ((unsigned int)stack) + (80);
-    fn_8259BDA8(r3);
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-L_82448F94:
-    if (((r31) != (0))) goto L_82448EAC;
-L_82448F9C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (72))));
-    r10 = 1;
-    *(unsigned int *)(((char *)(r11) + (64))) = (unsigned int)(r10);
-    return;
+void fn_82448E88(State_82448E88 *self)
+{
+    Node_82448E88 *end = self->list->head;
+    Iter_82448E88 it;
+    int advance;
+    Node_82448E88 *node = end->left;
+    it.ptr = node;
+
+    do {
+        Entries_82448E88 *entries;
+        Item_82448E88 *item;
+        if (node == end)
+            break;
+        entries = self->entries;
+        item = node->item;
+        advance = 0;
+        if (Locate(&entries->span, item->key) != 1) {
+            advance = 1;
+        } else if (entries->game->level->count > 1 || entries->game->status == 0 ||
+                   entries->game->status->mode != 2) {
+            if (item->value && item->value->target)
+                fn_822B17A8(item->value->target, 0x2e, 0);
+        }
+        if ((unsigned char)advance) {
+            fn_8259BDA8(&it);
+            node = it.ptr;
+        }
+    } while (advance != 0);
+
+    self->list->complete = 1;
 }

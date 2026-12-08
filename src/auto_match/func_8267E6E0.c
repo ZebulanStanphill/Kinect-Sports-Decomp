@@ -1,15 +1,19 @@
-unsigned int fn_8267E6E0(int param_1)
+typedef struct Buffer_8267E6E0 {
+    char pad[0x10];
+    char *end;
+    char *begin;
+} Buffer_8267E6E0;
 
+typedef struct Reader_8267E6E0 {
+    char pad[0x10];
+    Buffer_8267E6E0 *buf;
+    int pos;
+} Reader_8267E6E0;
+
+unsigned char fn_8267E6E0(Reader_8267E6E0 *self)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  
-  iVar1 = *(int *)(param_1 + 0x10);
-  if (iVar1 == 0) {
-    return 0;
-  }
-  uVar2 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x10) - (unsigned __int64)*(unsigned int *)(iVar1 + 0x14);
-  return (((int)uVar2 >> 0x1f) - ((int)*(unsigned int *)(param_1 + 0x14) >> 0x1f)) +
-         (unsigned int)(*(unsigned int *)(param_1 + 0x14) <= uVar2) & 0xff;
+    Buffer_8267E6E0 *b = self->buf;
+    if (b == 0)
+        return 0;
+    return (int)(b->end - b->begin) >= self->pos;
 }
-

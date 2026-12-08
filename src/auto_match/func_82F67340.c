@@ -1,43 +1,57 @@
-extern int fn_82F63BA0();
-extern int fn_82F67464();
-extern int fn_82F68240();
-extern int fn_82F6F890();
-extern int fn_82F7B700();
-extern int fn_82F7B940();
-extern unsigned int stack0x00000000;
+typedef struct Stream_82F67340 Stream_82F67340;
 
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern Stream_82F67340 *fn_82F7B940(void);
+extern Stream_82F67340 *fn_82F7B700(const char *filename, const char *mode, int share,
+                                    Stream_82F67340 *stream);
+extern void fn_82F6AD40(Stream_82F67340 *stream);
 
-unsigned int
-_fsopen(char *param_1,unsigned char *param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-             unsigned __int64 param_6)
-
+Stream_82F67340 *_fsopen(const char *filename, const char *mode, int share)
 {
-  unsigned int *puVar2;
-  __int64 lVar1;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  
-  if (((param_1 == (char *)0x0) || (param_2 == param_2 + ((param_2 == (unsigned char *)0x0) - 1))) ||
-     (uVar4 = (unsigned __int64)*param_2, uVar4 == (uVar4 - 1) + (unsigned __int64)(uVar4 == 0))) {
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x16;
-    fn_82F63BA0();
-    return 0;
-  }
-  lVar1 = fn_82F7B940();
-  if (lVar1 == 0) {
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x18;
-    return 0;
-  }
-  if (*param_1 == '\0') {
-    puVar2 = (unsigned int *)fn_82F68240();
-    *puVar2 = 0x16;
-    fn_82F6F890(&stack0x00000000,0xffffffff82f67438);
-    return 0;
-  }
-  uVar3 = fn_82F7B700(param_1,param_2,param_3,lVar1,param_5,param_6);
-  fn_82F67464();
-  return uVar3;
-}
+    Stream_82F67340 *result = 0;
+    Stream_82F67340 *stream;
 
+    {
+        int ok = filename != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 0;
+        }
+    }
+    {
+        int ok = mode != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 0;
+        }
+    }
+    {
+        int ok = *mode != 0;
+
+        if (!ok) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 0;
+        }
+    }
+    stream = fn_82F7B940();
+    if (stream == 0) {
+        *_errno() = 24;
+        return 0;
+    }
+    __try {
+        if (*filename == 0) {
+            *_errno() = 22;
+            return 0;
+        }
+        result = fn_82F7B700(filename, mode, share, stream);
+    } __finally {
+        fn_82F6AD40(stream);
+    }
+    return result;
+}

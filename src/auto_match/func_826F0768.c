@@ -1,50 +1,67 @@
-#define CONCAT13(h,l) ((unsigned int)((((unsigned char)(h)) << 24) | ((unsigned int)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int uStack_1c;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Object_826F0768 Object_826F0768;
 
+typedef struct Value_826F0768 {
+    Object_826F0768 *object; /* 0x0 */
+    unsigned char owned;     /* 0x4 */
+} Value_826F0768;
 
-void fn_826F0768(int param_1,int *param_2,unsigned char param_3)
+typedef struct Released_826F0768 {
+    Object_826F0768 *object; /* 0x0 */
+    unsigned int owned;      /* 0x4 */
+} Released_826F0768;
 
+typedef struct ObjectVtable_826F0768 {
+    void *slots[2];
+    void (*Release)(Object_826F0768 *self, Released_826F0768 *value); /* 0x8 */
+} ObjectVtable_826F0768;
+
+struct Object_826F0768 {
+    ObjectVtable_826F0768 *vtable;
+};
+
+typedef struct Entry_826F0768 {
+    int type;            /* 0x0 */
+    Value_826F0768 value; /* 0x4 */
+} Entry_826F0768;
+
+typedef struct Entries_826F0768 {
+    unsigned int pad0;          /* 0x00 */
+    Entry_826F0768 *overflow;   /* 0x04 */
+    unsigned char pad8[0x8];
+    Entry_826F0768 inline_[16]; /* 0x10 */
+} Entries_826F0768;
+
+typedef struct Stack_826F0768 {
+    unsigned char pad0[0x10];
+    unsigned int count;       /* 0x10 */
+    unsigned char pad14[0x10];
+    Entries_826F0768 entries; /* 0x24 */
+} Stack_826F0768;
+
+static __forceinline Entry_826F0768 *At_826F0768(Entries_826F0768 *entries, unsigned int index)
 {
-  unsigned int uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned int *puVar4;
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned __int64 uStack_28;
-  unsigned __int64 uStack_1c;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x10);
-  if (uVar1 < 0x10) {
-    iVar3 = uVar1 * 0xc + param_1 + 0x24 + 0x10;
-  }
-  else {
-    iVar3 = (uVar1 - 0x10) * 0xc + *(int *)(param_1 + 0x28);
-  }
-  uVar2 = *(unsigned __int64 *)(iVar3 + 4);
-  uStack_2c = CONCAT13(param_3,(((unsigned __int64)(uStack_2c) >> 8) & 0xFFFFFF));
-  if (uVar1 < 0x10) {
-    puVar4 = (unsigned int *)(uVar1 * 0xc + param_1 + 0x24 + 0x10);
-  }
-  else {
-    puVar4 = (unsigned int *)((uVar1 - 0x10) * 0xc + *(int *)(param_1 + 0x28));
-  }
-  uStack_1c = CONCAT44(param_2,uStack_2c);
-  uStack_28 = ((((unsigned __int64)(uStack_28)) & (~(((unsigned __int64)0xFF) << 32))) | ((((unsigned __int64)((unsigned char)((unsigned __int64)uVar2 >> 0x18))) & ((unsigned __int64)0xFF)) << 32));
-  *puVar4 = 2;
-  puVar4[1] = param_2;
-  puVar4[2] = uStack_2c;
-  if ((((unsigned __int64)(uStack_28) >> 32) & 0xFF) != 0) {
-    uStack_28 = ((((unsigned __int64)(uStack_28)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)((unsigned __int64)uVar2 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    uStack_2c = (unsigned int)(((unsigned __int64)(uStack_28) >> 32) & 0xFF);
-    uStack_30 = (((unsigned __int64)(uStack_28) >> 0) & 0xFFFFFFFF);
-    uStack_28 = uVar2;
-    (**(int (***)())(*param_2 + 8))(param_2,&uStack_30);
-  }
-  return;
+    if (index < 16) {
+        return &entries->inline_[index];
+    }
+    return &entries->overflow[index - 16];
 }
 
+void fn_826F0768(Stack_826F0768 *self, Object_826F0768 *object, unsigned char owned)
+{
+    unsigned int index = self->count;
+    Value_826F0768 old = At_826F0768(&self->entries, index)->value;
+    Value_826F0768 value;
+    Entry_826F0768 *entry;
+
+    value.object = object;
+    value.owned = owned;
+    entry = At_826F0768(&self->entries, index);
+    entry->type = 2;
+    entry->value = value;
+    if (old.owned != 0) {
+        Released_826F0768 released;
+        released.object = old.object;
+        released.owned = old.owned;
+        object->vtable->Release(object, &released);
+    }
+}

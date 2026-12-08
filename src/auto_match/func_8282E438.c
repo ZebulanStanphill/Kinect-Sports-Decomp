@@ -1,95 +1,87 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_8282E438 {
+    struct Node_8282E438 *next;
+    int unk4;
+    char name[0x100];
+    int index;
+} Node_8282E438;
 
-extern void fn_82820EF8();
-extern unsigned char fn_82827750();
+typedef struct Writer_8282E438 {
+    int offset;
+    int pad4[2];
+    char *base;
+    int pad10;
+    Node_8282E438 **list;
+} Writer_8282E438;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Ctx_8282E438 {
+    char pad0[0x24];
+    int count;
+    char pad28[0x58 - 0x28];
+    int size;
+    char pad5c[0x2d8 - 0x5c];
+    Writer_8282E438 writer;
+    char pad2f0[0x3f2 - 0x2f0];
+    unsigned char noNames;
+} Ctx_8282E438;
 
-void fn_8282E438(int param_1)
+extern unsigned char fn_82827750(Ctx_8282E438 *ctx);
+extern void fn_82820EF8(void *data, int size);
 
+static __forceinline char *Reserve_8282E438(Ctx_8282E438 *p, int n)
 {
-  char cVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  uchar uVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  undefined4 *puVar9;
-  int iVar10;
-  char *pcVar11;
-  
-  pcVar11 = (char *)0x0;
-  puVar9 = (undefined4 *)(*(int *)(param_1 + 0x2e4) + *(int *)(param_1 + 0x2d8));
-  puVar2 = (undefined4 *)**(int **)(param_1 + 0x2ec);
-  puVar3 = (undefined4 *)*puVar2;
-  *(int *)(param_1 + 0x2d8) = *(int *)(param_1 + 0x2d8) + 4;
-  *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x58) + 4;
-  if (*(char *)(param_1 + 0x3f2) == '\0') {
-    iVar4 = *(int *)(param_1 + 0x24) * 4;
-    iVar10 = *(int *)(param_1 + 0x2e4) + *(int *)(param_1 + 0x2d8);
-    *(int *)(param_1 + 0x2d8) = *(int *)(param_1 + 0x2d8) + iVar4;
-    *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x58) + iVar4;
-    pcVar11 = (char *)0x0;
-    for (; puVar3 != puVar2; puVar3 = (undefined4 *)*puVar3) {
-      *(char **)(puVar3[0x42] * 4 + iVar10 + -4) = pcVar11;
-      uVar5 = fn_82827750(param_1);
-      if (uVar5 != '\0') {
-        fn_82820EF8((void *)(puVar3[0x42] * 4 + iVar10 + -4),4);
-      }
-      pcVar8 = (char *)(puVar3 + 2);
-      do {
-        cVar1 = *pcVar8;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 != '\0');
-      pcVar11 = pcVar8 + ((int)pcVar11 - (int)(puVar3 + 2));
+    Writer_8282E438 *w = &p->writer;
+    char *r = w->base + w->offset;
+    w->offset += n;
+    p->size += n;
+    return r;
+}
+
+static __forceinline unsigned int Strlen_8282E438(const char *s)
+{
+    const char *e = s;
+    while (*e++ != 0)
+        ;
+    return (unsigned int)(e - s - 1);
+}
+
+static __forceinline void Strcpy_8282E438(char *d, const char *s)
+{
+    while ((*d++ = *s++) != 0)
+        ;
+}
+
+void fn_8282E438(Ctx_8282E438 *p)
+{
+    int total = 0;
+    int *dst;
+    int *arr;
+    char *out;
+    Node_8282E438 *head;
+    Node_8282E438 *node;
+
+    head = *p->writer.list;
+    node = head->next;
+    dst = (int *)Reserve_8282E438(p, 4);
+    if (p->noNames == 0) {
+        arr = (int *)Reserve_8282E438(p, p->count * 4);
+        for (; node != head; node = node->next) {
+            arr[node->index - 1] = total;
+            if (fn_82827750(p)) {
+                fn_82820EF8(&arr[node->index - 1], 4);
+            }
+            total += Strlen_8282E438(node->name) + 1;
+        }
     }
-  }
-  *puVar9 = pcVar11;
-  uVar5 = fn_82827750(param_1);
-  if (uVar5 != '\0') {
-    fn_82820EF8(puVar9,4);
-  }
-  if (*(char *)(param_1 + 0x3f2) == '\0') {
-    pcVar8 = (char *)(*(int *)(param_1 + 0x2e4) + *(int *)(param_1 + 0x2d8));
-    puVar3 = *(undefined4 **)**(undefined4 **)(param_1 + 0x2ec);
-    *(char **)(param_1 + 0x2d8) = pcVar11 + *(int *)(param_1 + 0x2d8);
-    *(char **)(param_1 + 0x58) = pcVar11 + *(int *)(param_1 + 0x58);
-    for (; puVar3 != puVar2; puVar3 = (undefined4 *)*puVar3) {
-      pcVar7 = (char *)(puVar3 + 2);
-      pcVar11 = pcVar7;
-      do {
-        cVar1 = *pcVar11;
-        pcVar11[(int)pcVar8 - (int)pcVar7] = cVar1;
-        pcVar11 = pcVar11 + 1;
-        pcVar6 = pcVar7;
-      } while (cVar1 != '\0');
-      do {
-        cVar1 = *pcVar6;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar1 != '\0');
-      pcVar8 = pcVar6 + ((int)pcVar8 - (int)pcVar7);
+    *dst = total;
+    if (fn_82827750(p)) {
+        fn_82820EF8(dst, 4);
     }
-  }
-  return;
+    if (p->noNames == 0) {
+        node = (*p->writer.list)->next;
+        out = Reserve_8282E438(p, total);
+        for (; node != head; node = node->next) {
+            Strcpy_8282E438(out, node->name);
+            out += Strlen_8282E438(node->name) + 1;
+        }
+    }
 }

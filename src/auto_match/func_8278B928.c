@@ -1,27 +1,46 @@
-extern float lbl_82005718;
-
-
-unsigned __int64 fn_8278B928(int param_1,int param_2)
-
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern int fn_8268AE50(unsigned int, unsigned int);
+typedef struct {
+  char pad0[8]; unsigned int f8; char pad1[0x1c - 0xc]; unsigned int f1c; unsigned int f20;
+  short f24; unsigned short f26; unsigned char f28; char pad2; unsigned short f2a;
+} S_8278B928;
+unsigned char fn_8278B928(S_8278B928 *a, S_8278B928 *b)
 {
-  int iVar1;
-  
-  if ((((((*(unsigned short *)(param_1 + 0x2a) >> 2 & 1) != 0) &&
-        ((*(unsigned short *)(param_2 + 0x2a) >> 2 & 1) != 0)) &&
-       (iVar1 = thunk_FUN_82f65ac0(((unsigned __int64)*(unsigned int *)(param_1 + 8) & 0xfffffffc) + 8,
-                                   ((unsigned __int64)*(unsigned int *)(param_2 + 8) & 0xfffffffc) + 8), iVar1 == 0
-       )) || ((((*(unsigned short *)(param_1 + 0x2a) >> 0xb & 1) != 0 &&
-               ((*(unsigned short *)(param_2 + 0x2a) >> 0xb & 1) != 0)) &&
-              (*(int *)(param_1 + 0x1c) == *(int *)(param_2 + 0x1c))))) &&
-     (((((*(unsigned int *)(param_1 + 0x20) ^ *(unsigned int *)(param_2 + 0x20)) & 0xffffff) == 0 &&
-       (*(char *)(param_1 + 0x20) == *(char *)(param_2 + 0x20))) &&
-      (((float)*(unsigned short *)(param_1 + 0x26) * lbl_82005718 ==
-        (float)*(unsigned short *)(param_2 + 0x26) * lbl_82005718 &&
-       ((((*(unsigned char *)(param_2 + 0x28) ^ *(unsigned char *)(param_1 + 0x28)) & 8) == 0 &&
-        ((float)(__int64)*(short *)(param_1 + 0x24) * lbl_82005718 ==
-         (float)(__int64)*(short *)(param_2 + 0x24) * lbl_82005718)))))))) {
-    return 1;
+  if ((((a->f2a >> 2) & 1) != 0 && ((b->f2a >> 2) & 1) != 0 &&
+       fn_8268AE50((a->f8 & 0xfffffffc) + 8, (b->f8 & 0xfffffffc) + 8) == 0) ||
+      (((a->f2a >> 11) & 1) != 0 && ((b->f2a >> 11) & 1) != 0 && a->f1c == b->f1c)) {
+    if (((a->f20 ^ b->f20) & 0xffffff) == 0 && *(unsigned char *)&a->f20 == *(unsigned char *)&b->f20 &&
+        (float)(int)a->f26 * 0.05f == (float)(int)b->f26 * 0.05f &&
+        ((b->f28 ^ a->f28) & 8) == 0 &&
+        (float)(int)a->f24 * 0.05f == (float)(int)b->f24 * 0.05f) {
+      return 1;
+    }
   }
   return 0;
 }
-

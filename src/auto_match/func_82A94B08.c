@@ -1,80 +1,101 @@
-extern int fn_8263AC58();
-extern int fn_8263B230();
-extern unsigned int iStack_68;
-extern unsigned int iStack_6c;
-extern unsigned int iStack_70;
-extern unsigned int lbl_821CBFB1;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
+typedef struct FormatInfo_82A94B08 {
+    unsigned char flags;        /* 0x0 */
+    unsigned char bitsPerPixel; /* 0x1 */
+} FormatInfo_82A94B08;
+
+typedef struct MipTail_82A94B08 {
+    unsigned int offset; /* 0x0 */
+    unsigned int x;      /* 0x4 */
+    unsigned int y;      /* 0x8 */
+} MipTail_82A94B08;
+
+extern const FormatInfo_82A94B08 lbl_821CBFB0[64];
+
+extern void fn_8263AC58(unsigned int *width, unsigned int *height, unsigned int *depth, unsigned int bitsPerPixel,
+                        unsigned int format, int isTexture, unsigned int flags);
+extern unsigned int fn_8263B230(unsigned int level, unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int pitch, unsigned int sliceSize, unsigned int format,
+                                unsigned int *offset, unsigned int *x, unsigned int *y);
 
 
-unsigned __int64
-fn_82A94B08(int param_1,int param_2,unsigned int param_3,unsigned __int64 param_4,int param_5,unsigned __int64 param_6,
-             int param_7,unsigned int *param_8)
-
+static __inline int Log2Ceiling_82A94B08(unsigned int value, int border)
 {
-  unsigned char bVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  int iStack_70;
-  int iStack_6c;
-  int iStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  
-  uVar11 = (unsigned __int64)(param_7 == 0) ^ 1;
-  iVar3 = (int)(uVar11 << 1);
-  lVar9 = (uVar11 - LZCOUNT((param_1 - iVar3) + -1)) + 0x20;
-  lVar7 = (uVar11 - LZCOUNT((param_2 - iVar3) + -1)) + 0x20;
-  if ((int)lVar7 <= (int)lVar9) {
-    lVar9 = lVar7;
-  }
-  uVar10 = lVar9 - 4;
-  uVar10 = (((uVar10 & 0xffffffff) >> 0x1f) - 1) + (unsigned __int64)(uVar10 == 0) & uVar10;
-  if ((param_4 & 0xffffffff) < (uVar10 & 0xffffffff)) {
-    uStack_64 = 0;
-    uVar6 = 0;
-    param_8[1] = 0;
-    param_8[2] = 0;
-  }
-  else {
-    if (param_3 < 2) {
-      lVar9 = 0;
-    }
-    else {
-      lVar9 = (uVar11 - LZCOUNT((param_3 - iVar3) + -1)) + 0x20;
-    }
-    uVar5 = (unsigned int)(lVar9 - uVar10);
-    iVar2 = 1 << ((((int)uVar11 - (int)LZCOUNT((param_1 - iVar3) + -1)) + 0x20) - (int)uVar10 &
-                 0x3fU);
-    iVar3 = 1 << ((((int)uVar11 - (int)LZCOUNT((param_2 - iVar3) + -1)) + 0x20) - (int)uVar10 &
-                 0x3fU);
-    iVar4 = 1 << ((-1 - ((int)uVar5 >> 0x1f)) + (unsigned int)(lVar9 - uVar10 == 0) & uVar5 & 0x3f);
-    bVar1 = (&lbl_821CBFB1)[param_5 * 2];
-    iStack_70 = iVar2;
-    iStack_6c = iVar3;
-    iStack_68 = iVar4;
-    fn_8263AC58(&iStack_70,&iStack_6c,&iStack_68,bVar1,param_5,1,param_6);
-    uVar11 = ((__int64)iStack_70 * (__int64)(int)(unsigned int)bVar1 & 0xffffffffU) >> 3;
-    uVar8 = (__int64)(int)uVar11 * (__int64)iStack_6c;
-    if (param_3 < 2) {
-      uVar8 = uVar8 + 0xfff & 0xfffff000;
-    }
-    uVar6 = fn_8263B230(param_4 - uVar10,iVar2,iVar3,iVar4,uVar11,uVar8,param_5,&uStack_64);
-    param_8[1] = uStack_60;
-    param_8[2] = uStack_5c;
-  }
-  *param_8 = uStack_64;
-  return uVar6;
+    return border + 32 - _CountLeadingZeros(value - border * 2 - 1);
 }
 
+static __inline int GetMipTailLevel_82A94B08(unsigned int width, unsigned int height, int border)
+{
+    int logWidth;
+    int logHeight;
+    int level;
+
+    logWidth = Log2Ceiling_82A94B08(width, border);
+    logHeight = Log2Ceiling_82A94B08(height, border);
+    if (logWidth >= logHeight) {
+        logWidth = logHeight;
+    }
+    level = logWidth - 4;
+    return (level > 0) ? level : 0;
+}
+
+unsigned int fn_82A94B08(unsigned int width, unsigned int height, unsigned int depth, unsigned int level,
+                         unsigned int format, unsigned int flags, int hasBorder, MipTail_82A94B08 *tail)
+{
+    int border;
+    int logWidth;
+    int logHeight;
+    int logDepth;
+    int tailLevel;
+    int depthShift;
+    unsigned int tailWidth;
+    unsigned int tailHeight;
+    unsigned int tailDepth;
+    unsigned int alignedWidth;
+    unsigned int alignedHeight;
+    unsigned int alignedDepth;
+    unsigned int bitsPerPixel;
+    unsigned int pitch;
+    unsigned int sliceSize;
+    unsigned int y;
+    unsigned int x;
+    unsigned int offset;
+    unsigned int result;
+
+    border = (hasBorder == 0) ^ 1;
+    tailLevel = GetMipTailLevel_82A94B08(width, height, border);
+    if (level < (unsigned int)tailLevel) {
+        offset = 0;
+        result = 0;
+        tail->x = 0;
+        tail->y = 0;
+    } else {
+        logWidth = Log2Ceiling_82A94B08(width, border);
+        logHeight = Log2Ceiling_82A94B08(height, border);
+        if (depth > 1) {
+            logDepth = Log2Ceiling_82A94B08(depth, border);
+        } else {
+            logDepth = 0;
+        }
+        depthShift = logDepth - tailLevel;
+        depthShift = (depthShift > 0) ? depthShift : 0;
+        tailWidth = 1 << (logWidth - tailLevel);
+        tailHeight = 1 << (logHeight - tailLevel);
+        tailDepth = 1 << depthShift;
+        alignedWidth = tailWidth;
+        alignedHeight = tailHeight;
+        alignedDepth = tailDepth;
+        bitsPerPixel = lbl_821CBFB0[format].bitsPerPixel;
+        fn_8263AC58(&alignedWidth, &alignedHeight, &alignedDepth, bitsPerPixel, format, 1, flags);
+        pitch = (alignedWidth * bitsPerPixel) >> 3;
+        sliceSize = pitch * alignedHeight;
+        if (depth <= 1) {
+            sliceSize = (sliceSize + 0xfff) & ~0xfff;
+        }
+        result = fn_8263B230(level - tailLevel, tailWidth, tailHeight, tailDepth, pitch, sliceSize, format, &offset,
+                             &x, &y);
+        tail->x = x;
+        tail->y = y;
+    }
+    tail->offset = offset;
+    return result;
+}

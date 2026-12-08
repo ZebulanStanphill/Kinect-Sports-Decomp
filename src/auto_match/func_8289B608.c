@@ -1,14 +1,1 @@
-extern int fn_8289B290();
-extern int fn_8289F2E0();
-
-
-void fn_8289B608(int param_1,int param_2)
-
-{
-  unsigned __int64 uVar1;
-  
-  uVar1 = fn_8289F2E0(*(unsigned int *)(param_1 + 0x28),*(unsigned int *)(param_2 + 0x20));
-  fn_8289B290(param_1,uVar1,1,1,param_2 + 0xc);
-  return;
-}
-
+extern int fn_8289F2E0(int,int); extern void fn_8289B290(void *,int,int,int,void *); void fn_8289B608(char *a,char *b) { int x=fn_8289F2E0(*(int *)(a+40),*(int *)(b+32)); fn_8289B290(a,x,1,1,b+12); }

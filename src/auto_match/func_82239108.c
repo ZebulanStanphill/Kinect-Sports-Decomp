@@ -1,98 +1,98 @@
-void fn_82239108(unsigned int *param_1,int *param_2,unsigned int *param_3)
+typedef struct Node_82239108 {
+    struct Node_82239108 *parent;
+    struct Node_82239108 *left;
+    struct Node_82239108 *right;
+} Node_82239108;
 
+typedef struct Head_82239108 {
+    Node_82239108 *root;
+    Node_82239108 *leftmost;
+    Node_82239108 *rightmost;
+} Head_82239108;
+
+typedef struct Out_82239108 {
+    Node_82239108 *fix;
+    Node_82239108 *fixparent;
+    Node_82239108 *erased;
+} Out_82239108;
+
+void fn_82239108(Head_82239108 *head, Node_82239108 *node, Out_82239108 *out)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int *piVar7;
-  
-  piVar4 = (int *)param_2[2];
-  piVar7 = param_2;
-  piVar6 = piVar4;
-  if (((int *)param_2[1] != (int *)0x0) && (piVar6 = (int *)param_2[1], piVar4 != (int *)0x0)) {
-    piVar6 = (int *)piVar4[1];
-    piVar7 = piVar4;
-    while (piVar4 = piVar6, piVar4 != (int *)0x0) {
-      piVar7 = piVar4;
-      piVar6 = (int *)piVar4[1];
-    }
-    piVar6 = (int *)piVar7[2];
-    if (piVar7 != param_2) {
-      *(int **)param_2[1] = piVar7;
-      piVar7[1] = param_2[1];
-      piVar4 = piVar7;
-      if (piVar7 != (int *)param_2[2]) {
-        piVar4 = (int *)*piVar7;
-        if (piVar6 != (int *)0x0) {
-          *piVar6 = (int)piVar4;
-        }
-        piVar4[1] = (int)piVar6;
-        piVar7[2] = param_2[2];
-        *(int **)param_2[2] = piVar7;
-      }
-      iVar1 = *param_2;
-      if ((int *)*param_1 == param_2) {
-        *param_1 = piVar7;
-      }
-      else if (*(int **)(iVar1 + 4) == param_2) {
-        *(int **)(iVar1 + 4) = piVar7;
-      }
-      else {
-        *(int **)(iVar1 + 8) = piVar7;
-      }
-      *piVar7 = *param_2;
-      goto LAB_8223929c;
-    }
-  }
-  piVar4 = (int *)*param_2;
-  if (piVar6 != (int *)0x0) {
-    *piVar6 = (int)piVar4;
-  }
-  iVar1 = *param_2;
-  if ((int *)*param_1 == param_2) {
-    *param_1 = piVar6;
-  }
-  else if (*(int **)(iVar1 + 4) == param_2) {
-    *(int **)(iVar1 + 4) = piVar6;
-  }
-  else {
-    *(int **)(iVar1 + 8) = piVar6;
-  }
-  if ((int *)param_1[1] == param_2) {
-    if (param_2[2] == 0) {
-      piVar5 = (int *)*param_2;
-    }
-    else {
-      piVar3 = (int *)piVar6[1];
-      piVar5 = piVar6;
-      while (piVar2 = piVar3, piVar2 != (int *)0x0) {
-        piVar5 = piVar2;
-        piVar3 = (int *)piVar2[1];
-      }
-    }
-    param_1[1] = piVar5;
-  }
-  if ((int *)param_1[2] == param_2) {
-    if (param_2[1] == 0) {
-      param_2 = (int *)*param_2;
-    }
-    else {
-      piVar5 = (int *)piVar6[2];
-      param_2 = piVar6;
-      while (piVar3 = piVar5, piVar3 != (int *)0x0) {
-        param_2 = piVar3;
-        piVar5 = (int *)piVar3[2];
-      }
-    }
-    param_1[2] = param_2;
-  }
-LAB_8223929c:
-  *param_3 = piVar6;
-  param_3[1] = piVar4;
-  param_3[2] = piVar7;
-  return;
-}
+    Node_82239108 *pnode;
+    Node_82239108 *fix;
+    Node_82239108 *fixparent;
+    Node_82239108 *m;
+    Node_82239108 *l;
+    Node_82239108 *r;
 
+    l = node->left;
+    pnode = node;
+    r = node->right;
+    if (l == 0) {
+        fix = r;
+    } else if (r == 0) {
+        fix = l;
+    } else {
+        pnode = r;
+        while (pnode->left != 0)
+            pnode = pnode->left;
+        fix = pnode->right;
+    }
+
+    if (pnode != node) {
+        node->left->parent = pnode;
+        pnode->left = node->left;
+        if (pnode == node->right) {
+            fixparent = pnode;
+        } else {
+            fixparent = pnode->parent;
+            if (fix != 0)
+                fix->parent = fixparent;
+            fixparent->left = fix;
+            pnode->right = node->right;
+            node->right->parent = pnode;
+        }
+        if (head->root == node)
+            head->root = pnode;
+        else if (node->parent->left == node)
+            node->parent->left = pnode;
+        else
+            node->parent->right = pnode;
+        pnode->parent = node->parent;
+    } else {
+        fixparent = node->parent;
+        if (fix != 0)
+            fix->parent = fixparent;
+        if (head->root == node)
+            head->root = fix;
+        else if (node->parent->left == node)
+            node->parent->left = fix;
+        else
+            node->parent->right = fix;
+
+        if (head->leftmost == node) {
+            if ((int)node->right == 0) {
+                m = node->parent;
+            } else {
+                m = fix;
+                while (m->left != 0)
+                    m = m->left;
+            }
+            head->leftmost = m;
+        }
+        if (head->rightmost == node) {
+            if ((int)node->left == 0) {
+                m = node->parent;
+            } else {
+                m = fix;
+                while (m->right != 0)
+                    m = m->right;
+            }
+            head->rightmost = m;
+        }
+    }
+
+    out->fix = fix;
+    out->fixparent = fixparent;
+    out->erased = pnode;
+}

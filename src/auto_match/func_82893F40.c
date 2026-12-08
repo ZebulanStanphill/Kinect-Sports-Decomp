@@ -1,86 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct State_82893F40 State_82893F40;
+typedef struct Context_82893F40 Context_82893F40;
 
-extern unsigned int fn_8240D928();
-extern void fn_8265C9E0();
-extern void fn_82886518();
-extern void fn_8288B7E8();
-extern int fn_8288DAD8();
-extern int fn_8288DF40();
-extern int fn_82893DB8();
-extern unsigned int fn_82897BD0();
-extern int fn_828BE158();
-extern int fn_828CBDC8();
+typedef struct Status_82893F40 {
+    unsigned char active;
+    char pad01[7];
+} Status_82893F40;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Ref_8288DF40 {
+    unsigned int *word;
+    unsigned int bit;
+} Ref_8288DF40;
 
-undefined8 fn_82893F40(int *param_1,int param_2,ulonglong param_3)
+typedef struct StateVt_82893F40 {
+    void *pad00[8];
+    void (*getStatus)(Status_82893F40 *out, State_82893F40 *self);
+    void (*notify)(State_82893F40 *self, unsigned int value);
+} StateVt_82893F40;
 
+struct State_82893F40 {
+    const StateVt_82893F40 *vt;
+    char pad04[0xc];
+    void *queue;
+    char pad14[0x20];
+    char *config;
+    char pad38[4];
+    int bits[5];
+    int mode;
+    char pad54[8];
+    unsigned char generation;
+};
+
+struct Context_82893F40 {
+    char pad00[0x26];
+    unsigned char alternate;
+};
+
+extern unsigned int fn_8240D928(int self);
+extern Ref_8288DF40 *fn_8288DF40(Ref_8288DF40 *out, void *bits, unsigned int pos);
+extern void fn_8288DAD8(State_82893F40 *self, Context_82893F40 *context, unsigned char force);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_828CBDC8(void *self, char *parent, unsigned char *context, unsigned char one, int zero);
+extern void fn_82886518(void *self, int a, int b);
+extern unsigned int fn_82897BD0(int self);
+extern void fn_828BE158(void *queue, void *object, unsigned int id, int flags);
+extern void fn_82893DB8(int self, int context);
+extern void fn_8288B7E8(int self);
+
+int fn_82893F40(State_82893F40 *self, Context_82893F40 *context, unsigned char force)
 {
-  undefined4 uVar1;
-  undefined8 uVar2;
-  undefined4 *puVar4;
-  ulonglong uVar3;
-  uint uVar5;
-  byte bVar6;
-  int iVar7;
-  char acStack_40 [8];
-  undefined1 auStack_38 [8];
-  
-  (**(code **)(*param_1 + 0x20))(acStack_40,param_1);
-  if ((param_3 & 0xff) == 0) {
-    if (acStack_40[0] != '\0') {
-      fn_8240D928(param_2);
-      puVar4 = (undefined4 *)fn_8288DF40(auStack_38,param_1 + 0xf);
-      if ((1 << (puVar4[1] & 0x3f) & *(uint *)*puVar4) != 0) goto LAB_82893fd4;
+    Status_82893F40 status;
+    unsigned int value;
+    unsigned int generation;
+    void *object;
+    void *memory;
+    int mode;
+    void *queue;
+
+    self->vt->getStatus(&status, self);
+    if (!force && !status.active)
+        return 0;
+    if (!force) {
+        Ref_8288DF40 slot;
+        Ref_8288DF40 *ref = fn_8288DF40(&slot, self->bits, fn_8240D928((int)context));
+        if (((1u << ref->bit) & *ref->word) == 0)
+            return 0;
     }
-    uVar2 = 0;
-  }
-  else {
-LAB_82893fd4:
-    bVar6 = *(char *)(param_1 + 0x17) + 1;
-    uVar1 = *(undefined4 *)(param_1[0xd] + 0x38);
-    *(byte *)(param_1 + 0x17) = -((ulonglong)bVar6 < 0x100) & bVar6;
-    iVar7 = 4;
-    if (*(char *)(param_2 + 0x26) == '\0') {
-      iVar7 = 0;
-    }
-    param_1[0x14] = iVar7;
-    fn_8288DAD8(param_1,param_2,param_3,(ulonglong)bVar6 - 0x100);
-    uVar3 = 0xa8;
-    fn_8265C9E0(0xa8);
-    if ((uVar3 & 0xffffffff) == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_828CBDC8();
-    }
-    fn_82886518((void *)uVar2,-1,-1);
-    iVar7 = param_1[4];
-    uVar5 = fn_82897BD0(param_2);
-    fn_828BE158(iVar7,uVar2,uVar5,0);
-    fn_82893DB8(param_1,param_2);
-    fn_8288B7E8((int)param_1);
-    (**(code **)(*param_1 + 0x24))(param_1,uVar1);
-    uVar2 = 1;
-  }
-  return uVar2;
+
+    generation = (unsigned char)(self->generation + 1);
+    value = *(unsigned int *)(self->config + 0x38);
+    self->generation = generation < 256 ? generation : 0;
+    if (context->alternate)
+        self->mode = 4;
+    else
+        self->mode = 0;
+    fn_8288DAD8(self, context, force);
+    memory = fn_8265C9E0(0xa8);
+    if (memory != 0)
+        object = fn_828CBDC8(memory, (char *)self, (unsigned char *)context, 1, 0);
+    else
+        object = 0;
+    fn_82886518(object, -1, -1);
+    queue = self->queue;
+    fn_828BE158(queue, object, fn_82897BD0((int)context), 0);
+    fn_82893DB8((int)self, (int)context);
+    fn_8288B7E8((int)self);
+    self->vt->notify(self, value);
+    return 1;
 }

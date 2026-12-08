@@ -1,89 +1,75 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Point_82864320 {
+    float xyz[3];
+} Point_82864320;
 
-extern unsigned int DAT_832116b8;
-extern unsigned int DAT_832116bc;
-extern int fn_82810380();
-extern __int64 fn_82862120();
-extern void fn_82862238();
-extern void fn_828622E8();
-extern unsigned int lbl_832116B4;
+typedef struct Edge_82864320 {
+    Point_82864320 start; /* 0x00 */
+    Point_82864320 end;   /* 0x0c */
+    char pad18[0x1c];
+} Edge_82864320;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Mesh_82864320 {
+    char pad0[4];
+    Edge_82864320 *edges; /* 0x04 */
+} Mesh_82864320;
 
-void fn_82864320(int param_1,int param_2,uint param_3,int param_4)
+typedef struct Path_82864320 {
+    char pad0[4];
+    char *points;         /* 0x04 */
+    unsigned short count; /* 0x08 */
+} Path_82864320;
 
+typedef struct Settings_82864320 {
+    int flagOffset; /* 0x00 */
+    int format;     /* 0x04 */
+    float scale;    /* 0x08 */
+} Settings_82864320;
+
+extern Settings_82864320 lbl_832116B4;
+extern void fn_828622E8(char *points, unsigned short count, int format, float scale, int index,
+                        const Point_82864320 *point);
+extern void fn_82862238(char *points, int count, unsigned int format, float scale, int index, float *out);
+extern const unsigned char *fn_82862120(const Edge_82864320 *edge, int offset);
+extern int fn_82810380(const float *a, const float *b, float tolerance);
+
+void fn_82864320(Mesh_82864320 *mesh, Path_82864320 *path, unsigned short count, int start)
 {
-  longlong lVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  void *pvVar6;
-  void *pvVar7;
-  int iVar8;
-  double dVar9;
-  undefined1 auStack_80 [16];
-  undefined1 auStack_70 [32];
-  
-  if ((param_3 & 0xffff) != 0) {
-    *(short *)(param_2 + 8) = (short)param_3;
-    pvVar7 = (void *)(param_4 * 0x34 + *(int *)(param_1 + 4));
-    iVar3 = param_4;
-    fn_828622E8(*(void **)(param_2 + 4),param_3,DAT_832116b8,param_4,0,pvVar7);
-    fn_828622E8(*(void **)(param_2 + 4),(uint)*(ushort *)(param_2 + 8),DAT_832116b8,iVar3,1,
-                (void *)((int)pvVar7 + 0xc));
-    iVar8 = 2;
-    if (2 < *(ushort *)(param_2 + 8)) {
-      dVar9 = 0.0;
-      do {
-        iVar4 = 0;
-        if (0 < param_4) {
-          iVar5 = 0;
-          do {
-            pvVar7 = (void *)(iVar5 + *(int *)(param_1 + 4));
-            lVar1 = fn_82862120((int)pvVar7,(ulonglong)lbl_832116B4);
-            if (*(char *)lVar1 != '\0') {
-              fn_82862238(*(void **)(param_2 + 4),DAT_832116bc,(uint)*(ushort *)(param_2 + 8),
-                          DAT_832116b8,iVar3,(void *)(iVar8 + -2));
-              fn_82862238(*(void **)(param_2 + 4),DAT_832116bc,(uint)*(ushort *)(param_2 + 8),
-                          DAT_832116b8,iVar3,(void *)(iVar8 + -1));
-              pvVar6 = (void *)((int)pvVar7 + 0xc);
-              iVar2 = fn_82810380(pvVar6,auStack_80,(float)dVar9);
-              if (((iVar2 == 0) && (iVar2 = fn_82810380(pvVar7,auStack_70,(float)dVar9), iVar2 != 0)
-                  ) || ((iVar2 = fn_82810380(pvVar7,auStack_80,(float)dVar9), iVar2 == 0 &&
-                        (iVar2 = fn_82810380(pvVar6,auStack_70,(float)dVar9), pvVar6 = pvVar7,
-                        iVar2 != 0)))) {
-                fn_828622E8(*(void **)(param_2 + 4),(uint)*(ushort *)(param_2 + 8),DAT_832116b8,
-                            iVar3,iVar8,pvVar6);
-                iVar8 = iVar8 + 1;
-                break;
-              }
-            }
-            iVar4 = iVar4 + 1;
-            iVar5 = iVar5 + 0x34;
-          } while (iVar4 < param_4);
-        }
-      } while (iVar8 < (int)(uint)*(ushort *)(param_2 + 8));
+    if (count != 0) {
+        Edge_82864320 *edge;
+        int index;
+        path->count = count;
+        edge = &mesh->edges[start];
+        fn_828622E8(path->points, count, lbl_832116B4.format, lbl_832116B4.scale, 0, &edge->start);
+        fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale, 1, &edge->end);
+        index = 2;
+        if (path->count > 2)
+            do {
+                int i;
+                for (i = 0; i < start; ++i) {
+                    Edge_82864320 *candidate = &mesh->edges[i];
+                    if (*fn_82862120(candidate, lbl_832116B4.flagOffset)) {
+                        Point_82864320 previous;
+                        Point_82864320 current;
+                        const Point_82864320 *next;
+                        fn_82862238(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
+                                    index - 2, previous.xyz);
+                        fn_82862238(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
+                                    index - 1, current.xyz);
+                        if (!fn_82810380(candidate->end.xyz, previous.xyz, 0.0f) &&
+                            fn_82810380(candidate->start.xyz, current.xyz, 0.0f)) {
+                            next = &candidate->end;
+                        } else if (!fn_82810380(candidate->start.xyz, previous.xyz, 0.0f) &&
+                                   fn_82810380(candidate->end.xyz, current.xyz, 0.0f)) {
+                            next = &candidate->start;
+                        } else {
+                            continue;
+                        }
+                        fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale, index,
+                                    next);
+                        ++index;
+                        break;
+                    }
+                }
+            } while (index < path->count);
     }
-  }
-  return;
 }

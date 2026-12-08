@@ -1,38 +1,47 @@
-extern int fn_82687270();
-extern int fn_82687F98();
-extern int fn_826F30F0();
-extern unsigned int iStack_1c;
-extern unsigned int iStack_20;
+extern void fn_82687270(void *obj);
+extern void fn_82687F98(void *dst, void *src);
+extern void fn_826F30F0(void *container, void *out, unsigned int index);
 
+typedef struct Pair_826D7CA0 {
+    void *first;
+    int second;
+} Pair_826D7CA0;
 
-int fn_826D7CA0(int *param_1,int param_2,int *param_3)
+typedef struct Cont_826D7CA0 {
+    int pad;
+    unsigned int count;
+    Pair_826D7CA0 *data;
+    char pad2[0x1c];
+    char direct;
+} Cont_826D7CA0;
 
+typedef struct It_826D7CA0 {
+    int valid;
+    unsigned int index;
+} It_826D7CA0;
+
+void *fn_826D7CA0(It_826D7CA0 *it, Cont_826D7CA0 *cont, int *out)
 {
-  int iVar1;
-  struct { int first; int second; } stack_pair_20;
+    void *result;
+    unsigned int index;
+    Pair_826D7CA0 entry;
 
-  
-  if (*param_1 == 0) {
-    *param_3 = param_2;
-    iVar1 = param_1[1];
-  }
-  else {
-    stack_pair_20.first = 0;
-    stack_pair_20.second = 0;
-    if ((*(char *)(param_2 + 0x28) == '\0') || (*(unsigned int *)(param_2 + 4) <= (unsigned int)param_1[1])) {
-      fn_826F30F0(param_2,&stack_pair_20.first);
+    if (it->valid == 0) {
+        *out = (int)cont;
+        return (void *)it->index;
     }
-    else {
-      fn_82687F98(&stack_pair_20.first,
-                        (unsigned __int64)*(unsigned int *)(param_2 + 8) +
-                        ((unsigned __int64)(unsigned int)param_1[1] & 0x1fffffff) * 8);
+    index = it->index;
+    entry.first = 0;
+    entry.second = 0;
+    if (cont->direct == 0 || index >= cont->count) {
+        fn_826F30F0(cont, &entry, index);
+    } else {
+        fn_82687F98(&entry, &cont->data[index]);
     }
-    iVar1 = stack_pair_20.first;
-    *param_3 = stack_pair_20.second;
-    if (stack_pair_20.first != 0) {
-      fn_82687270();
+    result = entry.first;
+    *out = entry.second;
+    if (result != 0) {
+        fn_82687270(result);
     }
-  }
-  return iVar1;
+    return result;
 }
-

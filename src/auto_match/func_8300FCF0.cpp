@@ -1,0 +1,5 @@
+struct Child_8300FCF0 {virtual void vf00();virtual void vf04();};
+struct Node_8300FCF0 {char pad[8];Child_8300FCF0 *child;unsigned key,rem;char pad2[20];unsigned val;};
+struct Queue_8300FCF0 {char pad[144];unsigned base;};
+extern "C" {extern void *lbl_83264304;void fn_82FF5140(void *,unsigned);unsigned fn_8302BB48(Child_8300FCF0 *);int fn_83019E38(void *,unsigned,Node_8300FCF0 **);void fn_8300F7D0(Queue_8300FCF0 *,Node_8300FCF0 *);void fn_8300F2C0(Queue_8300FCF0 *,Node_8300FCF0 *);void fn_8300F330(Queue_8300FCF0 *,Node_8300FCF0 *);}
+extern "C" void fn_8300FCF0(Queue_8300FCF0 *q,Node_8300FCF0 *p) {Node_8300FCF0 *n=p;unsigned v,k;fn_82FF5140(lbl_83264304,n->val);n->child->vf04();v=fn_8302BB48(n->child);k=v>>10;n->key=q->base+k;n->rem=v-(v&~1023u);if(k!=0){if(fn_83019E38((char *)q+80,n->key,&p)==1)fn_8300F7D0(q,n);else fn_8300F2C0(q,n);}else fn_8300F330(q,n);}

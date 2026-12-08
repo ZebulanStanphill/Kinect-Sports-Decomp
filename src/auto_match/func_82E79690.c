@@ -1,61 +1,74 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int value, unsigned int size);
 
-extern int fn_82E78690();
-extern int memcpy();
-extern int memset();
+#pragma pack(push, 1)
+typedef struct Node_82E79690 {
+    char pad0[0x17];
+    unsigned int size;          /* 0x17 */
+    char pad1b[0x12c - 0x1b];
+    int hasSequence;            /* 0x12c */
+    unsigned char sequence;     /* 0x130 */
+    char pad131[3];
+    unsigned int sequenceTime;  /* 0x134 */
+    char pad138[4];
+    unsigned char kind;         /* 0x13c */
+} Node_82E79690;
+#pragma pack(pop)
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Header_82E79690 {
+    unsigned char bytes[0x3c];
+} Header_82E79690;
 
-undefined8 fn_82E79690(int param_1,int param_2)
+typedef struct Info_82E79690 {
+    Header_82E79690 header;
+    unsigned int size;          /* 0x3c */
+    unsigned short sequence;    /* 0x40 */
+    unsigned int sequenceTime;  /* 0x44 */
+    unsigned char kind;         /* 0x48 */
+} Info_82E79690;
 
+typedef struct Parser_82E79690 {
+    char pad0[0x13c];
+    Header_82E79690 header;     /* 0x13c */
+    char nodes[0x68];           /* 0x178 */
+} Parser_82E79690;
+
+extern int fn_82E78690(void *list, unsigned int index, Node_82E79690 **node);
+
+static __forceinline Node_82E79690 *GetNode(void *list, unsigned int index)
 {
-  undefined8 uVar1;
-  int iVar2;
-  uint auStack_30 [4];
-  
-  if (param_2 == 0) {
-    uVar1 = 0xffffffff80070057;
-  }
-  else {
-    uVar1 = 0;
-    memcpy(param_2,param_1 + 0x13c,0x3c);
-    *(undefined2 *)(param_2 + 0x40) = 0;
-    *(undefined4 *)(param_2 + 0x44) = 0;
-    if (*(ushort *)(param_1 + 0x146) != 0) {
-      iVar2 = fn_82E78690(param_1 + 0x178,*(ushort *)(param_1 + 0x146) - 1,auStack_30);
-      auStack_30[0] = -(uint)(iVar2 != 0) & auStack_30[0];
-      if (auStack_30[0] == 0) {
-        uVar1 = 0xffffffff8000ffff;
-        memset(param_2,0,0x4c);
-      }
-      else {
-        *(undefined4 *)(param_2 + 0x3c) = *(undefined4 *)(auStack_30[0] + 0x17);
-        if (*(int *)(auStack_30[0] + 300) != 0) {
-          *(undefined4 *)(param_2 + 0x44) = *(undefined4 *)(auStack_30[0] + 0x134);
-          *(ushort *)(param_2 + 0x40) = *(byte *)(auStack_30[0] + 0x130) + 1;
-          *(undefined1 *)(param_2 + 0x48) = *(undefined1 *)(auStack_30[0] + 0x13c);
+    Node_82E79690 *node;
+
+    return fn_82E78690(list, index, &node) ? node : 0;
+}
+
+long fn_82E79690(Parser_82E79690 *self, Info_82E79690 *info)
+{
+    long hr;
+    unsigned short count;
+    Node_82E79690 *node;
+
+    if (info == 0)
+        return 0x80070057;
+    hr = 0;
+    info->header = self->header;
+    info->sequence = 0;
+    info->sequenceTime = 0;
+    count = *(unsigned short *)(self->header.bytes + 0xa);
+    if (count != 0) {
+        node = GetNode(self->nodes, count - 1);
+        if (node == 0) {
+            hr = 0x8000ffff;
+            memset(info, 0, 0x4c);
+            goto done;
         }
-      }
+        info->size = node->size;
+        if (node->hasSequence != 0) {
+            info->sequenceTime = node->sequenceTime;
+            info->sequence = node->sequence + 1;
+            info->kind = node->kind;
+        }
     }
-  }
-  return uVar1;
+done:
+    return hr;
 }

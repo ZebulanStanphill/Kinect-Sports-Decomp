@@ -1,38 +1,40 @@
-extern int fn_82BD1AA8();
+typedef struct Key_82BD1AA8 {
+    unsigned char bytes[12];
+} Key_82BD1AA8;
 
+typedef struct Node_82BD1AA8 {
+    int first;
+    int last;
+    int pad8[2];
+    struct Node_82BD1AA8 *next;     /* 0x10 */
+    struct Node_82BD1AA8 *children; /* 0x14 */
+} Node_82BD1AA8;
 
-void fn_82BD1BE8(unsigned int *param_1,__int64 param_2)
+typedef struct Cursor_82BD1AA8 {
+    Node_82BD1AA8 *node;
+    int first;
+    int last;
+} Cursor_82BD1AA8;
 
+extern Node_82BD1AA8 *fn_82BD1AA8(Node_82BD1AA8 *node, const Key_82BD1AA8 *key, const Key_82BD1AA8 *keys);
+
+static __forceinline int Span(const Node_82BD1AA8 *node)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  
-  iVar1 = param_1[2];
-  uVar5 = (unsigned __int64)(unsigned int)param_1[1];
-  if ((int)param_1[1] <= iVar1) {
-    puVar4 = (unsigned int *)fn_82BD1AA8(*param_1,uVar5 * 0xc + param_2,param_2);
-    uVar2 = puVar4[1];
-    uVar3 = *puVar4;
-    if ((int)(uVar2 - uVar3) <= iVar1 - (int)uVar5) {
-      do {
-        *param_1 = puVar4;
-        uVar6 = ((unsigned __int64)uVar2 - (unsigned __int64)uVar3) + uVar5 + 1;
-        uVar5 = uVar6 & 0xffffffff;
-        iVar7 = (int)uVar6;
-        param_1[1] = iVar7;
-        if (iVar7 <= iVar1) {
-          puVar4 = (unsigned int *)fn_82BD1AA8(puVar4,uVar5 * 0xc + param_2);
-        }
-        uVar2 = puVar4[1];
-        uVar3 = *puVar4;
-      } while ((int)(uVar2 - uVar3) <= (int)(param_1[2] - param_1[1]));
-    }
-  }
-  return;
+    return node->last - node->first;
 }
 
+void fn_82BD1BE8(Cursor_82BD1AA8 *cursor, const Key_82BD1AA8 *keys)
+{
+    Node_82BD1AA8 *child;
+
+    if (cursor->first <= cursor->last) {
+        child = fn_82BD1AA8(cursor->node, &keys[cursor->first], keys);
+        while (Span(child) <= cursor->last - cursor->first) {
+            cursor->first += Span(child) + 1;
+            cursor->node = child;
+            if (cursor->first <= cursor->last) {
+                child = fn_82BD1AA8(child, &keys[cursor->first], keys);
+            }
+        }
+    }
+}

@@ -1,36 +1,19 @@
-extern unsigned int lbl_83213E3C;
-extern unsigned int lbl_83213E40;
-extern unsigned int lbl_83213E4C;
-extern unsigned int lbl_83213E50;
+extern int lbl_83212A50[];
 
+#define AT(base, off) (*(int *)((int)(base) + (off)))
 
-void fn_82888178(int param_1,unsigned __int64 param_2,int param_3,int param_4)
-
+void fn_82888178(int player, unsigned int stat, int amount, int count)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  
-  if ((lbl_83213E3C != 0) && (param_1 < lbl_83213E4C)) {
-    uVar6 = (unsigned __int64)lbl_83213E40;
-    iVar7 = param_1 * 0x13ec + lbl_83213E50;
-    iVar3 = (int)((param_2 + 0x66 & 0xffffffff) << 2);
-    iVar4 = (int)((param_2 & 0xffffffff) << 2);
-    iVar5 = (int)((param_2 + 0x33 & 0xffffffff) << 2);
-    iVar1 = *(int *)(iVar4 + iVar7);
-    iVar2 = *(int *)(iVar5 + iVar7);
-    *(int *)(iVar3 + iVar7) = *(int *)(iVar3 + iVar7) + param_4;
-    iVar3 = (int)(((uVar6 + 3) * 0x33 + param_2 & 0xffffffff) << 2);
-    *(int *)(iVar5 + iVar7) = iVar2 + param_3;
-    iVar2 = (int)(((uVar6 + 0xe) * 0x33 + param_2 & 0xffffffff) << 2);
-    *(int *)(iVar4 + iVar7) = iVar1 + param_3;
-    *(int *)(iVar3 + iVar7) = *(int *)(iVar3 + iVar7) + param_3;
-    *(int *)(iVar2 + iVar7) = *(int *)(iVar2 + iVar7) + param_4;
-  }
-  return;
-}
+    int arr;
+    unsigned int k;
 
+    if (AT(lbl_83212A50, 0x13ec) != 0 && player < AT(lbl_83212A50, 0x13fc)) {
+        k = AT(lbl_83212A50, 0x13f0);
+        arr = player * 0x13ec + AT(lbl_83212A50, 0x1400);
+        AT(arr, (stat + 0x66) << 2) += count;
+        AT(arr, (stat + 0x33) << 2) += amount;
+        AT(arr, stat << 2) += amount;
+        AT(arr, ((k + 3) * 0x33 + stat) << 2) += amount;
+        AT(arr, ((k + 0xe) * 0x33 + stat) << 2) += count;
+    }
+}

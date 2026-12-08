@@ -1,212 +1,225 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct IdctObj_82C8A9C0 {
+    unsigned char pad00[0x0c];
+    int fastDc;   /* 0x0c */
+    int dcOffset; /* 0x10 */
+    unsigned char pad14[0x34 - 0x14];
+    void (*idct)(short *dst, short *src, int stride, int mask); /* 0x34 */
+} IdctObj_82C8A9C0;
 
-extern unsigned int DAT_820fd889;
-extern int fn_82C88980();
-extern int fn_82C896D8();
-extern void fn_82CABA70();
-extern void fn_82CABDC8();
-extern int fn_82CAC4B0();
-extern int fn_82CACC38();
-extern unsigned int lbl_820FD808;
-extern unsigned int lbl_82106634;
-extern unsigned int lbl_83232454;
+typedef struct Decoder_82C8A9C0 {
+    unsigned char pad00[0xf8];
+    int pquant; /* 0xf8 */
+    unsigned char padFC[0x13c - 0xfc];
+    int quantMul; /* 0x13c */
+    int quantAdd; /* 0x140 */
+    unsigned char pad144[0x6ec - 0x144];
+    short *coeffBuf; /* 0x6ec */
+    unsigned char pad6F0[0x7ac - 0x6f0];
+    int weightMask;            /* 0x7ac */
+    IdctObj_82C8A9C0 *idctObj; /* 0x7b0 */
+    void *statsObj;            /* 0x7b4 */
+    unsigned char pad7B8[0xf6c - 0x7b8];
+    int postEnabled; /* 0xf6c */
+} Decoder_82C8A9C0;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+extern unsigned char lbl_82106634[];
+extern unsigned char *lbl_83232454[];
+extern short lbl_820FD808[];
+extern signed char lbl_820FD888[];
 
-undefined8
-fn_82C8A9C0(int param_1,int param_2,undefined8 param_3,short *param_4,ulonglong param_5,int param_6,
-           int param_7,uint param_8)
+extern int fn_82CACC38(Decoder_82C8A9C0 *dec, void *table, void *reader, int *errOut);
+extern void fn_82CAC4B0(Decoder_82C8A9C0 *dec, void *table, void *reader, int *run, int *level, int *last,
+                        int *errOut);
+extern short *fn_82C88980(short *buf, int mode, int dc);
+extern void fn_82C896D8(IdctObj_82C8A9C0 *idctObj, int predDir, unsigned char *dst, int stride, short *block,
+                        int nonZero);
+extern void fn_82CABDC8(void *statsObj, int x, int y, int predDir, int acCount);
+extern void fn_82CABA70(unsigned char *dst, int stride, int pquant, int x, int y, int nonZero, int predDir);
 
+int fn_82C8A9C0(Decoder_82C8A9C0 *dec, void **tables, void *reader, short *block, int stride, int dcScale,
+                int x, int y, unsigned char *dst, int switchThreshold, int scanMode, int predDir,
+                int dcWeight, int isChroma, int *errOut)
 {
-  char cVar1;
-  short sVar2;
-  uint uVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
-  short *psVar7;
-  int iVar8;
-  int *piVar9;
-  uint uVar10;
-  longlong lVar11;
-  longlong lVar12;
-  int iVar13;
-  int iVar14;
-  uint uVar15;
-  int iVar16;
-  uint uStack00000034;
-  int iStack00000044;
-  uint uStack0000004c;
-  int *in_stack_00000054;
-  int in_stack_0000005c;
-  uint in_stack_00000064;
-  int in_stack_0000006c;
-  int in_stack_00000074;
-  int in_stack_0000007c;
-  int *in_stack_00000084;
-  uint uStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  int aiStack_a4 [3];
-  
-  iStack_ac = 0;
-  iVar8 = (in_stack_0000005c == 0 ^ 1) + 5;
-  if (in_stack_0000007c != 0) {
-    param_7 = param_7 >> 1;
-    param_8 = (int)param_8 >> 1;
-    iVar8 = 7;
-  }
-  uStack00000034 = (uint)param_5;
-  iStack00000044 = param_7;
-  uStack0000004c = param_8;
-  uVar6 = fn_82CACC38(param_1,*(undefined4 *)(iVar8 * 4 + param_2),param_3);
-  if (*in_stack_00000084 != 0) {
-    return 1;
-  }
-  iVar8 = (int)uVar6 >> 1;
-  lVar12 = (longlong)iVar8;
-  if ((~uVar6 & 1) == 0) {
-    if ((*(int *)(*(int *)(param_1 + 0x7b0) + 0xc) != 0) && ((lVar12 + 1U & 0xffffffff) < 3)) {
-      iVar8 = ((*(int *)(*(int *)(param_1 + 0x7b0) + 0x10) * 8 * in_stack_00000074 + 0x8000 >> 0x10)
-              + iVar8) * param_6 + 4 >> 3;
-      if (iVar8 < 0) {
-        iVar8 = 0;
-      }
-      else if (0xff < iVar8) {
-        iVar8 = 0xff;
-      }
-      iVar16 = (int)(uint)param_5 >> 2;
-      iVar8 = iVar8 * 0x1010101;
-      *in_stack_00000054 = iVar8;
-      in_stack_00000054[1] = iVar8;
-      lVar11 = 1;
-      in_stack_00000054[iVar16 + 1] = iVar8;
-      piVar9 = in_stack_00000054 + iVar16 * 2;
-      in_stack_00000054[iVar16] = iVar8;
-      piVar9[1] = iVar8;
-      *piVar9 = iVar8;
-      piVar9 = piVar9 + iVar16;
-      piVar9[1] = iVar8;
-      *piVar9 = iVar8;
-      piVar9 = piVar9 + iVar16;
-      piVar9[1] = iVar8;
-      *piVar9 = iVar8;
-      piVar9 = piVar9 + iVar16;
-      piVar9[1] = iVar8;
-      *piVar9 = iVar8;
-      piVar9 = piVar9 + iVar16;
-      piVar9[1] = iVar8;
-      *piVar9 = iVar8;
-      (piVar9 + iVar16)[1] = iVar8;
-      piVar9[iVar16] = iVar8;
-      goto LAB_82c8acd4;
+    int acCount = 0;
+    int lastFlag;
+    int level;
+    int run;
+    int dcTableIdx = (switchThreshold != 0) ? 6 : 5;
+    int dcVal;
+    int dcDiff;
+    int hasAc;
+    int nonZero;
+
+    if (isChroma != 0) {
+        x >>= 1;
+        y >>= 1;
+        dcTableIdx = 7;
     }
-    lVar11 = lVar12;
-    if (iVar8 != 0) goto LAB_82c8ad3c;
-  }
-  else {
-    uVar15 = *(uint *)(param_1 + 0x7ac);
-    iVar16 = 1;
-    uStack_b0 = 0;
-    if (in_stack_0000007c == 0) {
-      if ((int)in_stack_00000064 < 5) {
-        iVar13 = 3;
-      }
-      else {
-        iVar13 = 0;
-        in_stack_0000005c = 0;
-      }
-      iVar14 = 2;
-      uVar15 = -(uint)((ulonglong)in_stack_00000064 - 3 < 0xffffffff7ffffffd) & uVar15;
-    }
-    else {
-      iVar13 = 1;
-      iVar14 = 1;
-    }
-    uVar3 = *(uint *)(param_1 + 0x140);
-    iVar4 = *(int *)(param_1 + 0x13c);
-    iVar5 = (&lbl_83232454)[(byte)(&lbl_82106634)[in_stack_0000006c]];
-    do {
-      iStack_ac = iStack_ac + 1;
-      if (in_stack_0000005c <= iStack_ac) {
-        iVar14 = iVar13;
-      }
-      fn_82CAC4B0(param_1,*(undefined4 *)(iVar14 * 4 + param_2),param_3,&iStack_a8,aiStack_a4,
-                  &uStack_b0,in_stack_00000084);
-      if (*in_stack_00000084 != 0) {
+
+    dcVal = fn_82CACC38(dec, tables[dcTableIdx], reader, errOut);
+    if (*errOut != 0) {
         return 1;
-      }
-      uVar10 = iStack_a8 + iVar16;
-      uStack_b0 = (int)uVar10 >> 6 | uStack_b0;
-      iVar16 = uVar10 + 1;
-      param_4[*(byte *)((uVar10 & 0x3f) + iVar5)] =
-           (short)((((aiStack_a4[0] >> 0xf ^ uVar3) + aiStack_a4[0] * iVar4) -
-                   (aiStack_a4[0] >> 0xf)) * (int)*(short *)(&lbl_820FD808 + (uVar10 & uVar15) * 2)
-                  >> 8);
-    } while (uStack_b0 == 0);
-    if (0x40 < iVar16) {
-      return 1;
     }
-    param_5 = (ulonglong)uStack00000034;
-    lVar11 = 1;
-    param_7 = iStack00000044;
-    param_8 = uStack0000004c;
-LAB_82c8ad3c:
-    *param_4 = (short)iVar8 * (short)param_6;
-    if ((param_7 == 0 && param_8 == 0) ||
-       (iVar8 = in_stack_0000006c, (lVar12 + 1U & 0xffffffff) < 3)) {
-      iVar8 = -1;
+
+    dcDiff = dcVal >> 1;
+    hasAc = (~dcVal) & 1;
+
+    if (hasAc != 0) {
+        int weightMask = dec->weightMask;
+        int coeffIdx = 1;
+        int acTable1;
+        int acTable2;
+        unsigned char *scanTable;
+        int quantMul;
+        int quantAdd;
+
+        lastFlag = 0;
+        nonZero = 1;
+        if (isChroma != 0) {
+            acTable2 = 1;
+            acTable1 = 1;
+        } else {
+            if (scanMode > 4) {
+                acTable2 = 0;
+                switchThreshold = 0;
+            } else {
+                acTable2 = 3;
+            }
+            acTable1 = 2;
+            if (scanMode < 3) {
+                weightMask = 0;
+            }
+        }
+
+        quantAdd = dec->quantAdd;
+        quantMul = dec->quantMul;
+        scanTable = lbl_83232454[lbl_82106634[predDir]];
+
+        do {
+            int last;
+            int sign;
+            int dq;
+
+            acCount++;
+            if (acCount >= switchThreshold) {
+                acTable1 = acTable2;
+            }
+            fn_82CAC4B0(dec, tables[acTable1], reader, &run, &level, &lastFlag, errOut);
+            if (*errOut != 0) {
+                return 1;
+            }
+            coeffIdx += run;
+            {
+                int w = lbl_820FD808[coeffIdx & weightMask];
+                int pos = scanTable[coeffIdx & 63];
+                int lvl = level;
+                last = lastFlag | (coeffIdx >> 6);
+                lastFlag = last;
+                sign = lvl >> 15;
+                dq = lvl * quantMul + ((sign ^ quantAdd) - sign);
+                block[pos] = (short)((dq * w) >> 8);
+                coeffIdx++;
+            }
+            if (last != 0) {
+                break;
+            }
+        } while (1);
+
+        if (coeffIdx > 64) {
+            return 1;
+        }
+    } else if (dec->idctObj->fastDc != 0 && (unsigned int)(dcDiff + 1) < 3) {
+        int val =
+            (((int)((unsigned int)(dec->idctObj->dcOffset << 3) * (unsigned int)dcWeight + 0x8000) >> 16) +
+             dcDiff) *
+                dcScale +
+            4;
+        unsigned int fill;
+        unsigned int *p;
+        int step;
+        int i;
+
+        val >>= 3;
+        if (val < 0) {
+            val = 0;
+        } else if (val > 255) {
+            val = 255;
+        }
+        fill = val * 0x01010101;
+        p = (unsigned int *)dst;
+        step = stride >> 2;
+        nonZero = 1;
+        p[0] = fill;
+        p[1] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        p += step;
+        p[1] = fill;
+        p[0] = fill;
+        goto post_idct;
+    } else {
+        nonZero = dcDiff;
+        if (dcDiff == 0) {
+            goto do_reconstruct;
+        }
     }
-    psVar7 = *(short **)(param_1 + 0x6ec);
-    iVar16 = *(int *)(param_1 + 0x7b0);
-    sVar2 = *psVar7;
-    cVar1 = (&DAT_820fd889)[iVar8];
-    if ((sVar2 != 0) && (-1 < cVar1)) {
-      psVar7 = (short *)fn_82C88980(psVar7,cVar1,sVar2);
+
+    {
+        int dir = predDir;
+        short *tmpBuf;
+        IdctObj_82C8A9C0 *idctObj;
+        int firstVal;
+        int mode;
+
+        block[0] = (short)(dcDiff * dcScale);
+        if ((x | y) == 0 || (unsigned int)(dcDiff + 1) < 3) {
+            dir = -1;
+        }
+        tmpBuf = dec->coeffBuf;
+        idctObj = dec->idctObj;
+        firstVal = tmpBuf[0];
+        mode = lbl_820FD888[dir + 1];
+        if (firstVal != 0 && mode >= 0) {
+            tmpBuf = fn_82C88980(tmpBuf, mode, firstVal);
+        }
+        if (hasAc == 0 && (firstVal == 0 || mode < 0)) {
+            unsigned int v = (unsigned short)((firstVal + 4) >> 3);
+            unsigned int packed = (v << 16) + v;
+            unsigned int *p = (unsigned int *)tmpBuf;
+            int i;
+            for (i = 0; i < 32; i++) {
+                p[i] = packed;
+            }
+        } else {
+            idctObj->idct(tmpBuf, tmpBuf, 8, 255);
+        }
     }
-    if (((~uVar6 & 1) == 0) && ((sVar2 == 0 || (cVar1 < '\0')))) {
-      uVar6 = sVar2 + 4 >> 3;
-      piVar9 = (int *)(psVar7 + -2);
-      lVar12 = 0x20;
-      do {
-        piVar9 = piVar9 + 1;
-        *piVar9 = uVar6 * 0x10000 + (uVar6 & 0xffff);
-        lVar12 = lVar12 + -1;
-      } while (lVar12 != 0);
+
+do_reconstruct:
+    fn_82C896D8(dec->idctObj, predDir, dst, stride, block, nonZero);
+
+post_idct:
+    if (isChroma == 0) {
+        fn_82CABDC8(dec->statsObj, x, y, predDir, acCount);
     }
-    else {
-      (**(code **)(iVar16 + 0x34))(psVar7,psVar7,8,0xff);
+    if (dec->postEnabled != 0) {
+        fn_82CABA70(dst, stride, dec->pquant, x, y, nonZero, predDir);
     }
-  }
-  fn_82C896D8(*(undefined4 *)(param_1 + 0x7b0),in_stack_0000006c,in_stack_00000054,param_5,param_4,
-              lVar11);
-LAB_82c8acd4:
-  if (in_stack_0000007c == 0) {
-    fn_82CABDC8(*(int *)(param_1 + 0x7b4),param_7,param_8,in_stack_0000006c,iStack_ac);
-  }
-  if (*(int *)(param_1 + 0xf6c) != 0) {
-    fn_82CABA70(ZEXT48(in_stack_00000054),param_5,(ulonglong)*(uint *)(param_1 + 0xf8),param_7,
-                param_8,(int)lVar11,in_stack_0000006c);
-  }
-  return 0;
+    return 0;
 }

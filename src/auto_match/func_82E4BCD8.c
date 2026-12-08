@@ -1,66 +1,63 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82E92218();
+typedef struct Info_82E4BCD8 {
+  int firstType;
+  int lastType;
+  int current;
+  int adjacent;
+  int firstDistance;
+  int lastDistance;
+  int trailing;
+} Info_82E4BCD8;
+typedef struct Owner_82E4BCD8 {
+  char pad0[0x38];
+  int closed;
+  char pad3c[0x234 - 0x3c];
+  void *list;
+  int count;
+} Owner_82E4BCD8;
+extern int fn_82E92218(void *list, int index, int flags);
 
-
-void fn_82E4BCD8(int param_1,int *param_2,__int64 param_3)
-
+void fn_82E4BCD8(Owner_82E4BCD8 *o, Info_82E4BCD8 *info, int index)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  __int64 lVar6;
-  
-  param_2[5] = 0;
-  param_2[4] = 0;
-  *param_2 = 0;
-  param_2[1] = 0;
-  param_2[6] = 0;
-  param_2[2] = 0;
-  param_2[3] = 0;
-  uVar1 = *(unsigned int *)(param_1 + 0x238);
-  if (3 < (int)uVar1) {
-    if (((int)param_3 < 0) && (param_3 = (unsigned __int64)uVar1 - 2, *(int *)(param_1 + 0x38) == 0)) {
-      param_3 = (unsigned __int64)uVar1 - 1;
+  int found;
+  int i;
+  int type;
+  info->lastDistance = 0;
+  info->firstDistance = 0;
+  info->firstType = 0;
+  info->lastType = 0;
+  info->trailing = 0;
+  info->current = 0;
+  info->adjacent = 0;
+  if (o->count >= 4) {
+    if (index < 0) {
+      index = o->count - 2;
+      if (o->closed == 0) {
+        index = o->count - 1;
+      }
     }
-    bVar2 = false;
-    iVar3 = fn_82E92218(*(unsigned int *)(param_1 + 0x234),param_3,0);
-    lVar6 = param_3 + -1;
-    param_2[2] = iVar3;
-    iVar3 = (int)lVar6;
-    if (-1 < iVar3) {
-      do {
-        iVar4 = fn_82E92218(*(unsigned int *)(param_1 + 0x234),lVar6,0);
-        if ((iVar4 == 2) || (iVar4 == 4)) {
-          iVar5 = (int)param_3 - (int)lVar6;
-          param_2[1] = iVar4;
-          param_2[5] = iVar5;
-          if (!bVar2) {
-            param_2[4] = iVar5;
-            bVar2 = true;
-            *param_2 = iVar4;
-          }
+    found = 0;
+    info->current = fn_82E92218(o->list, index, 0);
+    for (i = index - 1; i >= 0; i--) {
+      type = fn_82E92218(o->list, i, 0);
+      if (type == 2 || type == 4) {
+        int d = index - i;
+        info->lastType = type;
+        info->lastDistance = d;
+        if (!found) {
+          info->firstDistance = d;
+          found = 1;
+          info->firstType = type;
         }
-        if (((int)lVar6 == iVar3) && (iVar4 == 3)) {
-          param_2[3] = 1;
-        }
-        lVar6 = lVar6 + -1;
-      } while (-1 < lVar6);
+      }
+      if (i == index - 1 && type == 3) {
+        info->adjacent = 1;
+      }
     }
-    if (-1 < (int)param_3) {
-      do {
-        iVar3 = fn_82E92218(*(unsigned int *)(param_1 + 0x234),param_3,0);
-        if (iVar3 != 3) {
-          return;
-        }
-        param_3 = param_3 + -1;
-        param_2[6] = param_2[6] + 1;
-      } while (-1 < param_3);
+    for (; index >= 0; index--) {
+      if (fn_82E92218(o->list, index, 0) != 3) {
+        return;
+      }
+      info->trailing++;
     }
   }
-  return;
 }
-

@@ -1,40 +1,40 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Hdr_82AEA0D8 {
+  unsigned int pad0;
+  unsigned int pad4;
+  unsigned int w8;
+  unsigned int pad0c;
+  unsigned int pad10;
+  unsigned int w14;
+} Hdr_82AEA0D8;
 
+typedef struct Tail_82AEA0D8 {
+  char pad0[0x28];
+  Hdr_82AEA0D8 *link;
+} Tail_82AEA0D8;
 
-unsigned __int64 fn_82AEA0D8(unsigned int *param_1)
-
+static __forceinline unsigned char inRange_82AEA0D8(unsigned int t, unsigned int lo, unsigned int hi)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  
-  uVar1 = *param_1;
-  uVar2 = *(unsigned int *)(uVar1 + 8) >> 7 & 0x7f;
-  if ((uVar2 == 0) || (bVar3 = true, 0x1f < uVar2)) {
-    bVar3 = false;
-  }
-  if (!bVar3) {
-    return 0;
-  }
-  if ((uVar2 == 0) || (bVar3 = true, 0x52 < uVar2)) {
-    bVar3 = false;
-  }
-  if (bVar3) {
-    uVar2 = *(unsigned int *)((uVar1 & 0xfffffffe) + 0x28);
-    if ((((uVar2 & 1) == 0) && (uVar2 != 0)) &&
-       (((*(unsigned int *)(uVar2 + 0x14) ^ *(unsigned int *)(uVar1 + 0x14)) & 0x1fff) == 0)) {
-      uVar1 = *(unsigned int *)(uVar2 + 8) >> 7 & 0x7f;
-      if ((uVar1 < 0x20) || (bVar3 = true, 0x52 < uVar1)) {
-        bVar3 = false;
-      }
-      if (bVar3) {
-        return 0;
-      }
-    }
+  if (t >= lo && t <= hi)
     return 1;
-  }
   return 0;
 }
 
+unsigned char fn_82AEA0D8(Hdr_82AEA0D8 **pp)
+{
+  Hdr_82AEA0D8 *h = *pp;
+  unsigned int t = h->w8 >> 7 & 0x7f;
+  Hdr_82AEA0D8 *o;
+  unsigned char r;
+  unsigned char ok;
+
+  if (inRange_82AEA0D8(t, 1, 0x1f)) {
+    ok = inRange_82AEA0D8(t, 1, 0x52);
+    if (ok == 0)
+      return 0;
+    o = ((Tail_82AEA0D8 *)((unsigned int)h & 0xfffffffe))->link;
+    r = (((unsigned int)o & 1) == 0 && o != 0 && ((o->w14 ^ h->w14) & 0x1fff) == 0
+        && inRange_82AEA0D8(o->w8 >> 7 & 0x7f, 0x20, 0x52)) ? 0 : 1;
+    return r;
+  }
+  return 0;
+}

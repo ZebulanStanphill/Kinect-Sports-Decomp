@@ -1,73 +1,52 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82415550();
-extern int fn_82415748();
+typedef struct Node_82415940 {
+    unsigned int value;
+    struct Node_82415940 *left;
+    struct Node_82415940 *right;
+} Node_82415940;
 
+typedef struct Parser_82415940 {
+    int index;
+    Node_82415940 **entries;
+    char pad8[0xc];
+    Node_82415940 **stackBegin;
+    Node_82415940 **stackEnd;
+    char pad1c[8];
+    Node_82415940 *expr;
+} Parser_82415940;
 
-unsigned __int64 fn_82415940(int *param_1)
+extern unsigned char fn_82415748(Parser_82415940 *p);
+extern unsigned char fn_82415550(Parser_82415940 *p);
 
+static __forceinline unsigned char IsTen(Node_82415940 *n)
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  bool bVar4;
-  char cVar5;
-  int iVar6;
-  
-  cVar5 = fn_82415748();
-  if (cVar5 == '\0') {
-    cVar5 = fn_82415550(param_1);
-    if (cVar5 == '\0') {
-      iVar6 = *(int *)(*param_1 * 4 + param_1[1]);
-      if (((*(int **)(iVar6 + 4) == (int *)0x0) || (*(int **)(iVar6 + 8) == (int *)0x0)) ||
-         (bVar4 = true, **(int **)(iVar6 + 8) + **(int **)(iVar6 + 4) != 10)) {
-        bVar4 = false;
-      }
-      if (!bVar4) {
-        return 0;
-      }
-      if ((*(int **)(iVar6 + 4) == (int *)0x0) || (bVar4 = true, **(int **)(iVar6 + 4) != 10)) {
-        bVar4 = false;
-      }
-      if (bVar4) {
-        return 0;
-      }
-      return 1;
-    }
-    iVar6 = param_1[5];
-    iVar3 = param_1[6] - iVar6 >> 2;
-    piVar1 = *(int **)(param_1[9] + 4);
-    if ((piVar1 == (int *)0x0) || (bVar4 = true, *piVar1 != 10)) {
-      bVar4 = false;
-    }
-    if (!bVar4) {
-      return 0;
-    }
-    piVar1 = *(int **)(param_1[9] + 8);
-    if ((piVar1 == (int *)0x0) || (bVar4 = true, *piVar1 != 10)) {
-      bVar4 = false;
-    }
-    if (bVar4) {
-      return 0;
-    }
-    iVar6 = **(int **)((iVar3 + -2) * 4 + iVar6) + **(int **)(iVar3 * 4 + iVar6 + -4);
-  }
-  else {
-    iVar6 = *(int *)(*param_1 * 4 + param_1[1] + -4);
-    piVar1 = *(int **)(iVar6 + 4);
-    if (piVar1 == (int *)0x0) {
-      return 0;
-    }
-    piVar2 = *(int **)(iVar6 + 8);
-    if (piVar2 == (int *)0x0) {
-      return 0;
-    }
-    iVar6 = *piVar2 + *piVar1;
-  }
-  if (iVar6 != 10) {
-    return 0;
-  }
-  return 1;
+    return n != 0 && n->value == 10;
 }
 
+static __forceinline unsigned char IsPairTen(Node_82415940 *n)
+{
+    return n->left != 0 && n->right != 0 && n->right->value + n->left->value == 10;
+}
+
+unsigned char fn_82415940(Parser_82415940 *p)
+{
+    int result = 0;
+
+    if (fn_82415748(p)) {
+        Node_82415940 *e = p->entries[p->index - 1];
+        if (e->left != 0 && e->right != 0 && e->right->value + e->left->value == 10)
+            result = 1;
+    } else if (fn_82415550(p)) {
+        Node_82415940 **stack = p->stackBegin;
+        int count = p->stackEnd - stack;
+        unsigned int top = stack[count - 1]->value;
+        unsigned int below = stack[count - 2]->value;
+
+        if (IsTen(p->expr->left) && !IsTen(p->expr->right) && below + top == 10)
+            result = 1;
+    } else {
+        Node_82415940 *e = p->entries[p->index];
+        if (IsPairTen(e) && !IsTen(e->left))
+            result = 1;
+    }
+    return result;
+}

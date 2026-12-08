@@ -1,84 +1,96 @@
-extern int fn_82A6C8E8();
-extern int fn_82A6CEF0();
-extern int fn_82A6D200();
-extern int fn_82C17460();
-extern int fn_82C30368();
+extern void fn_82A6C8E8(void *);
+extern int fn_82A6CEF0(void *, int, int, int, int, int, int);
+extern int fn_82A6D200(void *, int);
+extern void fn_82C17460();
+extern int fn_82C30368(void *, int, int, int, int, int, int);
 
+typedef struct Sub_82A52830 { unsigned int f0; } Sub_82A52830;
+typedef struct Cfg_82A52830 { char pad[0x3c]; int f3c; int pad2; int f44; int f48; } Cfg_82A52830;
 
-unsigned __int64 fn_82A52830(int *param_1,unsigned int *param_2)
+typedef struct Obj_82A52830 {
+  Cfg_82A52830 *cfg;
+  char pad4[0x96];
+  short f9a;
+  int f9c;
+  char pada0[8];
+  __int64 fa8;
+  __int64 fb0;
+  char padb8[0x28];
+  Sub_82A52830 sub;
+  char pade4[0x2b8 - 0xe4];
+  int f2b8;
+  int pad2bc;
+  int f2c0;
+} Obj_82A52830;
 
+typedef struct Arg_82A52830 {
+  int a0, a1, a2, a3;
+  int a4;
+  __int64 a6;
+  int a8;
+  unsigned int a9;
+} Arg_82A52830;
+
+int fn_82A52830(Obj_82A52830 *o, Arg_82A52830 *a)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  short sVar5;
-  __int64 lVar6;
-  
-  iVar1 = param_2[4];
-  lVar6 = *(__int64 *)(param_2 + 6);
-  iVar2 = param_2[8];
-  iVar3 = param_2[2];
-  if (((param_1[0xb0] != 0) && (param_1[0x38] == 0)) && (param_1[0xae] == 0)) {
-    if (iVar3 == 0) goto LAB_82a52904;
-    fn_82C17460();
-    param_1[0xae] = 1;
-  }
-  if ((iVar3 != 0) && (iVar1 != 0)) {
-    if (1 < *(short *)((int)param_1 + 0x9a)) {
-      *(short *)((int)param_1 + 0x9a) = *(short *)((int)param_1 + 0x9a) + -1;
-    }
-    if (*(__int64 *)(param_1 + 0x2a) != lVar6) {
-      if (param_1[0x27] == 0) {
-        *(__int64 *)(param_1 + 0x2a) = lVar6;
-        param_1[0x27] = 1;
-        *(unsigned short *)((int)param_1 + 0x9a) = 1;
-      }
-      else {
-        *(__int64 *)(param_1 + 0x2c) = lVar6;
-        sVar5 = *(short *)((int)param_1 + 0x9a) + 1;
-        *(short *)((int)param_1 + 0x9a) = sVar5;
-        if (sVar5 != 2) {
-          param_1[0x27] = 0;
-          *(unsigned short *)((int)param_1 + 0x9a) = 0;
-        }
-      }
-    }
-  }
-LAB_82a52904:
-  if ((param_1[0xb0] != 0) && (iVar3 != 0)) {
-    fn_82A6C8E8(param_1 + 0x38);
-  }
-  if (param_2[9] == 0) {
-    uVar4 = fn_82C30368(param_1 + 0x38,*param_2,param_2[1],param_2[2],param_2[3],param_1[0xb0],
-                            *(unsigned int *)(*param_1 + 0x3c));
-  }
-  else {
-    uVar4 = fn_82A6CEF0();
-  }
-  if (-1 < (int)uVar4) {
-    if ((int)uVar4 == 6) {
-      *(unsigned int *)(*param_1 + 0x48) = 6;
-      param_1[0xae] = 1;
-    }
-    if (param_1[0xb0] != 0) {
-      if (iVar3 == 0) {
-        if (iVar2 == 0) {
-          return uVar4;
-        }
-      }
-      else {
-        if (iVar2 == 0) {
-          return uVar4;
-        }
-        if (iVar2 < 8) {
-          uVar4 = fn_82A6D200(param_1 + 0x38,iVar2);
-          return uVar4;
-        }
-      }
-      uVar4 = 0xffffffff80070057;
-    }
-  }
-  return uVar4;
-}
+  int iVar1 = a->a4;
+  __int64 lVar6 = a->a6;
+  int iVar2 = a->a8;
+  int iVar3 = a->a2;
+  int r;
+  Cfg_82A52830 *cfg;
 
+  if (o->f2c0 != 0 && o->sub.f0 == 0 && o->f2b8 == 0) {
+    if (iVar3 == 0) goto L1;
+    fn_82C17460();
+    o->f2b8 = 1;
+  }
+  if (iVar3 != 0 && iVar1 != 0) {
+    if (o->f9a > 1) {
+      o->f9a = o->f9a - 1;
+    }
+    if (o->fa8 != lVar6) {
+      if (o->f9c == 0) {
+        o->fa8 = lVar6;
+        o->f9c = 1;
+        o->f9a = 1;
+      } else {
+        short s;
+        o->fb0 = lVar6;
+        s = o->f9a + 1;
+        o->f9a = s;
+        if (s != 2) {
+          o->f9c = 0;
+          o->f9a = 0;
+        }
+      }
+    }
+  }
+L1:
+  if (o->f2c0 != 0 && iVar3 != 0) {
+    fn_82A6C8E8(&o->sub);
+  }
+  cfg = o->cfg;
+  if (a->a9 != 0) {
+    r = fn_82A6CEF0(&o->sub, a->a0, a->a1, a->a2, a->a3, o->f2c0, cfg->f3c);
+  } else {
+    r = fn_82C30368(&o->sub, a->a0, a->a1, a->a2, a->a3, o->f2c0, cfg->f3c);
+  }
+  if (r >= 0) {
+    if (r == 6) {
+      o->cfg->f48 = 6;
+      o->f2b8 = 1;
+    }
+    if (o->f2c0 != 0) {
+      if (iVar3 == 0) {
+        if (iVar2 != 0) return 0x80070057;
+      } else {
+        if (iVar2 != 0) {
+          if (iVar2 >= 8) return 0x80070057;
+          r = fn_82A6D200(&o->sub, iVar2);
+        }
+      }
+    }
+  }
+  return r;
+}

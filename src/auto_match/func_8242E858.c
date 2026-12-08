@@ -1,65 +1,65 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_824F3988();
-extern float lbl_8218E8E8;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Emitter_8242E858 Emitter_8242E858;
 
-double fn_8242E858(unsigned int r3, unsigned int r4)
+typedef struct Audio_8242E858 {
+    char pad00[0x20];
+    Emitter_8242E858 *emitter; /* 0x20 */
+} Audio_8242E858;
+
+typedef struct World_8242E858 {
+    char pad000[0xd54];
+    Audio_8242E858 *audio; /* 0xd54 */
+} World_8242E858;
+
+typedef struct Shot_8242E858 {
+    char pad000[0x9c];
+    World_8242E858 *world; /* 0x09c */
+    char pad0a0[0x174 - 0xa0];
+    int pending; /* 0x174 */
+    float x;     /* 0x178 */
+    float y;     /* 0x17c */
+    float z;     /* 0x180 */
+    float pitch; /* 0x184 */
+    float yaw;   /* 0x188 */
+    float size;  /* 0x18c */
+    unsigned int id; /* 0x190 */
+} Shot_8242E858;
+
+typedef struct Self_8242E858 {
+    char pad000[0x174];
+    Shot_8242E858 *shot; /* 0x174 */
+} Self_8242E858;
+
+extern void fn_824F3988(Emitter_8242E858 *emitter, float x, float y, float z, float pitch, float yaw, float radius,
+                        int count, const __vector4 *direction, unsigned char loop, int delay);
+
+static __forceinline __vector4 MakeVector(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[288];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r30, r31;
-    double f0, f1, f2, f3, f4, f5, f6, f13;
-    __vector4 v0, v11, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (372))));
-    r30 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    if (((r10) == (0))) goto L_8242E928;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (400))));
-    if (((r10) != (r4))) goto L_8242E928;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (156))));
-    r31 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3412))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    if (((r3) == (0))) goto L_8242E920;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (372))));
-    r10 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_821954B0;
-    r10 = 1144;
-    r7 = 1348;
-    f13 = (double)(*(const float *)(((char *)(r9) + (396))));
-    r6 = (unsigned int)&lbl_8218E8E8;
-    f5 = (double)(*(const float *)(((char *)(r9) + (392))));
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r11 = ((unsigned int)stack) + (112);
-    v13 = v0;
-    r5 = ((unsigned int)stack) + (112);
-    v12 = __lvlx((const void *)(r8), (int)(1144));
-    r10 = 1;
-    v11 = __lvlx((const void *)(r8), (int)(1348));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    v13 = __vrlimi(v13, v12, 0x4, 3);
-    f4 = (double)(*(const float *)(((char *)(r9) + (388))));
-    f3 = (double)(*(const float *)(((char *)(r9) + (384))));
-    *(unsigned char *)((stack + (95))) = (unsigned char)(r31);
-    f2 = (double)(*(const float *)(((char *)(r9) + (380))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r5);
-    f1 = (double)(*(const float *)(((char *)(r9) + (376))));
-    f6 = (double)(float)(f13 * f0);
-    v13 = __vrlimi(v13, v11, 0x3, 2);
-    *(__vector4 *)(r11) = v13;
-    r3 = (unsigned int)fn_824F3988(r3, r5);
-L_8242E920:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (372))));
-    *(unsigned int *)(((char *)(r11) + (372))) = (unsigned int)(r31);
-L_8242E928:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+/* Fires the pending shot effect when it belongs to id. */
+void fn_8242E858(Self_8242E858 *self, unsigned int id)
+{
+    Shot_8242E858 *shot = self->shot;
+    Emitter_8242E858 *emitter;
+    __vector4 direction;
+
+    if (shot->pending != 0 && shot->id == id) {
+        emitter = shot->world->audio->emitter;
+        if (emitter != 0) {
+            direction = MakeVector(0.0f, 0.70710677f, -0.70710677f, 0.0f);
+            fn_824F3988(emitter, self->shot->x, self->shot->y, self->shot->z, self->shot->pitch, self->shot->yaw,
+                        self->shot->size * 0.5f, 1, &direction, 0, 0);
+        }
+        self->shot->pending = 0;
+    }
 }

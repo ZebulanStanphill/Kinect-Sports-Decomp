@@ -1,77 +1,91 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-extern unsigned int *auStack_370;
-extern unsigned int *auStack_3a0;
-extern int fn_82FEF8A0();
-extern int fn_82FEFD50();
-extern int fn_83027798();
-extern int fn_83037250();
-extern int fn_830372D0();
-extern int fn_8303EA88();
-extern unsigned int uStack_38c;
-extern unsigned int uStack_390;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Ent_83036ED0 { int pad; void *f4; unsigned key; int pad2; } Ent_83036ED0;
+typedef struct Self_83036ED0 { Ent_83036ED0 *arr; int pad[2]; unsigned char count; unsigned char stride; } Self_83036ED0;
+typedef struct Tmp_83036ED0 { int a[4]; short s; int i; int pad[4]; } Tmp_83036ED0;
+typedef struct Mid_83036ED0 { char pad[0x28]; unsigned short lo; unsigned short hi; } Mid_83036ED0;
+extern int fn_82FEF8A0(int);
+extern Mid_83036ED0 *fn_82FEFD50(int);
+extern void fn_83027798(Mid_83036ED0 *);
+extern void fn_83037250(Mid_83036ED0 *, unsigned, char *);
+extern void fn_830372D0(Tmp_83036ED0 *, void *);
+extern void fn_8303EA88(void *, Tmp_83036ED0 *);
 
-
-void fn_83036ED0(int *param_1,int param_2,unsigned int param_3)
-
+void fn_83036ED0(Self_83036ED0 *self, int b, unsigned mask)
 {
-  unsigned char bVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int auStack_3a0 [4];
-  unsigned short uStack_390;
-  unsigned int uStack_38c;
-  unsigned char auStack_370 [832];
-
-  iVar5 = *(int *)(*(int *)(param_2 + 4) + 0x14);
-  if (iVar5 == 0) {
-    uVar8 = 0;
+  unsigned x = *(unsigned *)(*(int *)(b + 4) + 0x14);
+  int h;
+  Mid_83036ED0 *p;
+  int mode;
+  Tmp_83036ED0 tmp;
+  char buf[0x320];
+  unsigned key;
+  if (x != 0) {
+    h = *(int *)(*(int *)(x + 0xfc) + 8);
+  } else {
+    h = 0;
   }
-  else {
-    uVar8 = *(unsigned int *)(*(int *)(iVar5 + 0xfc) + 8);
+  p = fn_82FEFD50(h);
+  mode = fn_82FEF8A0(h);
+  tmp.a[0] = 0;
+  tmp.s = 0;
+  tmp.i = 0;
+  fn_830372D0(&tmp, (void *)(b + 0x10));
+  if (mode != 3) {
+    fn_83037250(p, 0, buf);
   }
-  iVar5 = fn_82FEFD50(uVar8);
-  iVar6 = fn_82FEF8A0(uVar8);
-  auStack_3a0[0] = 0;
-  uStack_390 = 0;
-  uStack_38c = 0;
-  fn_830372D0(auStack_3a0,param_2 + 0x10);
-  if (iVar6 != 3) {
-    fn_83037250(iVar5,0,auStack_370);
-  }
-  uVar2 = *(unsigned short *)(iVar5 + 0x2a);
-  uVar3 = *(unsigned short *)(iVar5 + 0x28);
-  if (*(char *)(param_1 + 3) != '\0') {
-    uVar9 = 0;
+  key = (p->hi << 16) | p->lo;
+  if (self->count != 0) {
+    unsigned i = 0;
     do {
-      if ((1 << (uVar9 & 0x3f) & param_3) != 0) {
-        if (iVar6 == 3) {
-          fn_83037250(iVar5,uVar9,auStack_370);
+      if (((1 << i) & mask) != 0) {
+        unsigned char stride;
+        unsigned j;
+        if (mode == 3) {
+          fn_83037250(p, i, buf);
         }
-        bVar1 = *(unsigned char *)((int)param_1 + 0xd);
-        uVar7 = 0;
-        if (bVar1 != 0) {
+        stride = self->stride;
+        j = 0;
+        if (stride != 0) {
           do {
-            iVar4 = (bVar1 * uVar9 + uVar7) * 0x10 + *param_1;
-            if (*(int *)(iVar4 + 8) == CONCAT22(uVar2,uVar3)) {
-              iVar4 = *(int *)(iVar4 + 4);
-              if (iVar4 != 0) {
-                fn_8303EA88(iVar4,auStack_3a0);
+            Ent_83036ED0 *e = (Ent_83036ED0 *)((char *)self->arr + (stride * i + j) * 0x10);
+            if (e->key == key) {
+              if (e->f4 != 0) {
+                fn_8303EA88(e->f4, &tmp);
               }
               break;
             }
-            uVar7 = uVar7 + 1;
-          } while (uVar7 < bVar1);
+            j++;
+          } while (j < stride);
         }
       }
-      uVar9 = uVar9 + 1 & 0xff;
-    } while (uVar9 < *(unsigned char *)(param_1 + 3));
+      i = (i + 1) & 0xff;
+    } while (i < self->count);
   }
-  fn_83027798(iVar5);
-  return;
+  fn_83027798(p);
 }

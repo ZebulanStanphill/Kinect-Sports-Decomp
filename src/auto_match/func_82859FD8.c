@@ -1,29 +1,38 @@
-extern int fn_828102A8();
-extern int fn_828105C8();
+extern void fn_828105C8(float *output, float x, float y, float z);
+extern void fn_828102A8(float *source, float *output, float scale);
 
+typedef struct ShortVector_82859FD8 {
+    short x;
+    short y;
+    short z;
+} ShortVector_82859FD8;
 
-void fn_82859FD8(unsigned __int64 param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned int *param_5
-                  )
+typedef struct IntVector_82859FD8 {
+    int x;
+    int y;
+    int z;
+} IntVector_82859FD8;
 
+static __forceinline void Unpack(float *output, const ShortVector_82859FD8 *source, float scale)
 {
-  if (param_3 == 0) {
-    fn_828105C8((double)(__int64)*(short *)(param_2 + 4),(double)(__int64)*(short *)(param_2 + 6)
-                 ,(double)(__int64)*(short *)(param_2 + 8),param_5);
-    fn_828102A8(param_1,param_5,param_5);
-    param_5 = param_5 + 3;
-    fn_828105C8((double)(__int64)*(short *)(param_2 + 10),
-                 (double)(__int64)*(short *)(param_2 + 0xc),
-                 (double)(__int64)*(short *)(param_2 + 0xe),param_5);
-    fn_828102A8(param_1,param_5,param_5);
-  }
-  else if (param_3 == 1) {
-    *param_5 = *(unsigned int *)(param_2 + 4);
-    param_5[1] = *(unsigned int *)(param_2 + 8);
-    param_5[2] = *(unsigned int *)(param_2 + 0xc);
-    param_5[3] = *(unsigned int *)(param_2 + 0x10);
-    param_5[4] = *(unsigned int *)(param_2 + 0x14);
-    param_5[5] = *(unsigned int *)(param_2 + 0x18);
-  }
-  return;
+    fn_828105C8(output, (float)source->x, (float)source->y, (float)source->z);
+    fn_828102A8(output, output, scale);
 }
 
+void fn_82859FD8(char *vertex, unsigned int format, float scale, float *output)
+{
+    switch (format) {
+    case 0: {
+        ShortVector_82859FD8 *packed = (ShortVector_82859FD8 *)(vertex + 4);
+        Unpack(output, &packed[0], scale);
+        Unpack(output + 3, &packed[1], scale);
+        break;
+    }
+    case 1: {
+        IntVector_82859FD8 *full = (IntVector_82859FD8 *)(vertex + 4);
+        ((IntVector_82859FD8 *)output)[0] = full[0];
+        ((IntVector_82859FD8 *)output)[1] = full[1];
+        break;
+    }
+    }
+}

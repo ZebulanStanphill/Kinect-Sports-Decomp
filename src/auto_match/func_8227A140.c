@@ -1,46 +1,75 @@
-extern unsigned int *auStack_b0;
-extern int fn_82273C88();
-extern int fn_82273CD8();
-extern int fn_82526C70();
-extern int fn_82672C20();
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
+typedef struct Entry_8227A140 {
+    char pad0[8];
+    void *display;
+    unsigned int pad0c;
+    unsigned int id;
+    unsigned int pad14;
+    char name[1];
+} Entry_8227A140;
 
+typedef struct EntryLink_8227A140 {
+    struct EntryLink_8227A140 *next;
+    struct EntryLink_8227A140 *prev;
+    Entry_8227A140 *entry;
+} EntryLink_8227A140;
+struct MenuObject_8227A140;
 
-void fn_8227A140(int param_1,int param_2,unsigned char param_3)
+typedef struct MenuVtable_8227A140 {
+    int pad;
+    void (*refresh)(struct MenuObject_8227A140 *);
+} MenuVtable_8227A140;
 
+typedef struct MenuObject_8227A140 {
+    MenuVtable_8227A140 *vtable;
+} MenuObject_8227A140;
+
+typedef struct MenuState_8227A140 {
+    char pad0[0x10];
+    EntryLink_8227A140 *list;
+    char pad14[0xa4 - 0x14];
+    MenuObject_8227A140 *menu;
+    char pada8[0xdc - 0xa8];
+    int active;
+    char padE0[0xf8 - 0xe0];
+    int updatingHighlight;
+} MenuState_8227A140;
+
+typedef struct Value_8227A140 {
+    int objectInterface;
+    int type;
+    unsigned char boolean;
+    char pad[7];
+} Value_8227A140;
+
+extern void fn_82273C88(Value_8227A140 *);
+extern void fn_82273CD8(Value_8227A140 *value, unsigned int type);
+extern int fn_82526C70(char *, int, const char *, ...);
+extern void fn_82672C20(void *, char *, Value_8227A140 *, int);
+
+void fn_8227A140(MenuState_8227A140 *self, unsigned int id, unsigned char flag)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  struct { unsigned int first; unsigned int second; } stack_pair_c0;
-
-  unsigned char uStack_b8;
-  unsigned char auStack_b0 [160];
-  
-  *(unsigned int *)(param_1 + 0xf8) = 1;
-  if (*(int *)(param_1 + 0xdc) != 0) {
-    if (*(int **)(param_1 + 0xa4) != (int *)0x0) {
-      (**(int (***)())(**(int **)(param_1 + 0xa4) + 4))();
+    EntryLink_8227A140 *link;
+    Entry_8227A140 *entry;
+    Value_8227A140 args;
+    char method[0x80];
+    self->updatingHighlight = 1;
+    if (self->active != 0) {
+        if (self->menu != 0) {
+            self->menu->vtable->refresh(self->menu);
+        }
+        for (link = self->list->next; link != self->list; link = link->next) {
+            if (link->entry->id == id) {
+                entry = link->entry;
+                args.objectInterface = 0;
+                args.type = 0;
+                fn_82273CD8(&args, 2);
+                args.boolean = flag;
+                fn_82526C70(method, 0x80, "%s.SetButtonHighlighted", entry->name);
+                fn_82672C20(entry->display, method, &args, 1);
+                fn_82273C88(&args);
+                break;
+            }
+        }
     }
-    puVar3 = *(unsigned int **)(param_1 + 0x10);
-    for (puVar1 = (unsigned int *)*puVar3; puVar1 != puVar3; puVar1 = (unsigned int *)*puVar1) {
-      iVar2 = puVar1[2];
-      if (*(int *)(iVar2 + 0x10) == param_2) {
-        stack_pair_c0.first = 0;
-        stack_pair_c0.second = 0;
-        fn_82273CD8(&stack_pair_c0.first,2);
-        uStack_b8 = param_3;
-        fn_82526C70(auStack_b0,0x80,0xffffffff821a81e4,iVar2 + 0x18);
-        fn_82672C20(*(unsigned int *)(iVar2 + 8),auStack_b0,&stack_pair_c0.first,1);
-        fn_82273C88(&stack_pair_c0.first);
-        break;
-      }
-      puVar3 = *(unsigned int **)(param_1 + 0x10);
-    }
-  }
-  *(unsigned int *)(param_1 + 0xf8) = 0;
-  return;
+    self->updatingHighlight = 0;
 }
-

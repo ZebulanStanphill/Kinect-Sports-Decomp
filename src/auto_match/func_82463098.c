@@ -1,189 +1,165 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_82297E28();
-extern void fn_82298138();
-extern int fn_825603C8();
-extern void fn_825604A0();
-extern void fn_8257C8F0();
-extern void fn_8257CB40();
-extern void fn_8265C9E0();
-extern void fn_8265CA20();
-extern int fn_82F4EBC0();
-extern void fn_82F4EF10(__vector4, unsigned int);
-extern int fn_82F4EF20();
-extern int fn_82F4EFF0();
-extern int fn_82F4F008();
+typedef struct Listener_82463098 Listener_82463098;
+typedef struct Methods_82463098 {
+    void *pad00[7];
+    unsigned char (*blocked)(Listener_82463098 *listener);
+} Methods_82463098;
 
-void fn_82463098(unsigned int r3, unsigned int r4)
+struct Listener_82463098 {
+    Methods_82463098 *methods;
+};
+
+typedef struct Ref_82463098 {
+    Listener_82463098 *listener;
+    void *reference;
+} Ref_82463098;
+
+typedef struct Event_82463098 {
+    int code;
+    int value;
+} Event_82463098;
+
+typedef struct Controller_82463098 {
+    char pad00[0x78];
+    char events[4];
+} Controller_82463098;
+
+typedef struct State_82463098 {
+    char pad00[4];
+    Controller_82463098 *controller;
+    char pad08[0x20];
+    Ref_82463098 *first;
+    Ref_82463098 *last;
+    char pad30[0x10];
+    char transition[0x1f0];
+    float start;
+    float nextStart;
+    float stop;
+    float nextStop;
+    char pad240[4];
+    unsigned char blocked;
+    char pad245[3];
+    void *capture;
+    char pad24c[0x34];
+    unsigned char available;
+    unsigned char pad281;
+    unsigned char format;
+    char pad283[0xd];
+    __vector4 position;
+    __vector4 orientation;
+    char pad2b0[0x30];
+    int phase;
+    char settings[4];
+} State_82463098;
+
+extern unsigned char fn_8223AAC0(void *reference);
+extern void fn_822315A0(void *reference);
+extern void Notify_82463098(Listener_82463098 *listener, int phase);
+extern void *fn_82297E28(void *allocation, void *settings, int flags);
+extern void fn_82298138(void *capture);
+extern void fn_825603C8(int mode, void *transition, int enabled);
+extern void fn_825604A0(void *transition);
+extern void fn_8257C8F0(Controller_82463098 *controller, Event_82463098 *event);
+extern void fn_8257CB40(void *events, Event_82463098 *event, int enabled);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_8265CA20(void *allocation);
+extern void *fn_82F4EBC0(int index);
+extern __vector4 *fn_82F4EF10(__vector4 *position, void *input);
+extern __vector4 *fn_82F4EF20(__vector4 *orientation, void *input, int a, int b);
+extern unsigned char fn_82F4EFF0(void *input);
+extern unsigned char fn_82F4F008(void *input);
+
+void fn_82463098(State_82463098 *self, int phase)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v1;
-    unsigned int ctr = 0;
+    Ref_82463098 *item;
+    Ref_82463098 *last;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (736))));
-    r31 = r3;
-    r23 = r4;
-    if (((r11) == (r4))) goto L_82463320;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r22 = r3 + (40);
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
-    r24 = 0;
-L_824630C8:
-    if (((r28) == (r25))) goto L_82463144;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r27 = r24;
-    r26 = (unsigned int)(*(const unsigned int *)((r28)));
-    r29 = r24;
-    if (((r30) == (0))) goto L_82463100;
-    r3 = r30;
-    r3 = (unsigned int)fn_8223AAC0(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82463100;
-    r29 = r30;
-    r27 = r26;
-L_82463100:
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r3 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_82463134;
-    if (((r29) == (0))) goto L_8246312C;
-    r3 = r29;
-    fn_822315A0(r3);
-L_8246312C:
-    r28 = r28 + (8);
-    goto L_824630C8;
-L_82463134:
-    if (((r29) == (0))) goto L_82463320;
-    r3 = r29;
-    fn_822315A0(r3);
-    goto L_82463320;
-L_82463144:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (736))));
-    if (((r11) != (6))) goto L_82463154;
-    *(unsigned char *)(((char *)(r31) + (580))) = (unsigned char)(r24);
-L_82463154:
-    if (((r23) == (4))) goto L_824632E8;
-    if (((r23) == (7))) goto L_824632DC;
-    if (((r23) == (8))) goto L_824632A8;
-    if (((r23) == (9))) goto L_82463284;
-    if (((r23) == (10))) goto L_824631EC;
-    if (((r23) == (11))) goto L_824631C8;
-    if (((r23) != (12))) goto L_824632F0;
-    r11 = 114;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = 8;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r4 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    fn_8257C8F0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = 1;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r11 + (120);
-    fn_8257CB40(r3, r4, r5);
-    r3 = r31 + (64);
-    fn_825604A0(r3);
-    goto L_824632F0;
-L_824631C8:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (584))));
-    if (((r30) == (0))) goto L_824632F0;
-    r3 = r30;
-    fn_82298138(r3);
-    r3 = r30;
-    fn_8265CA20(r3);
-    *(unsigned int *)(((char *)(r31) + (584))) = (unsigned int)(r24);
-    goto L_824632F0;
-L_824631EC:
-    r3 = 0;
-    r3 = (unsigned int)fn_82F4EBC0(r3, r4, r5);
-    r30 = r3;
-    r3 = (unsigned int)fn_82F4EFF0(r3);
-    *(unsigned char *)(((char *)(r31) + (640))) = (unsigned char)(r3);
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (112);
-    fn_82F4EF10(v1, r3);
-    r11 = 656;
-    v0 = *(const __vector4 *)(r3);
-    r4 = r30;
-    r6 = 0;
-    r5 = 0;
-    r3 = ((unsigned int)stack) + (128);
-    *(__vector4 *)(((const char *)(r31) + (656))) = v0;
-    r3 = (unsigned int)fn_82F4EF20(r3, r4, r5);
-    r11 = r3;
-    r10 = 672;
-    r3 = r30;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r31) + (672))) = v0;
-    r3 = (unsigned int)fn_82F4F008(r3);
-    *(unsigned char *)(((char *)(r31) + (642))) = (unsigned char)(r3);
-    r5 = 1;
-    r4 = r31 + (64);
-    r3 = 0;
-    r3 = (unsigned int)fn_825603C8(r3, r4, r5);
-    r3 = 136;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82463278;
-    r5 = 0;
-    r4 = r31 + (740);
-    r3 = (unsigned int)fn_82297E28(r3, r4, r5);
-    goto L_8246327C;
-L_82463278:
-    r3 = r24;
-L_8246327C:
-    *(unsigned int *)(((char *)(r31) + (584))) = (unsigned int)(r3);
-    goto L_824632F0;
-L_82463284:
-    r11 = 113;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = 8;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r4 = ((unsigned int)stack) + (88);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r10);
-    fn_8257C8F0(r3, r4);
-    r4 = ((unsigned int)stack) + (88);
-    goto L_824632C8;
-L_824632A8:
-    r11 = 113;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = 8;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    r4 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r10);
-    fn_8257C8F0(r3, r4);
-    r4 = ((unsigned int)stack) + (96);
-L_824632C8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = 1;
-    r3 = r11 + (120);
-    fn_8257CB40(r3, r4, r5);
-    goto L_824632F0;
-L_824632DC:
-    f0 = (double)(*(const float *)(((char *)(r31) + (572))));
-    *(float *)(((char *)(r31) + (568))) = (float)(f0);
-    goto L_824632F0;
-L_824632E8:
-    f0 = (double)(*(const float *)(((char *)(r31) + (564))));
-    *(float *)(((char *)(r31) + (560))) = (float)(f0);
-L_824632F0:
-    r11 = (unsigned int)(*(const unsigned int *)((r22)));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    *(unsigned int *)(((char *)(r31) + (736))) = (unsigned int)(r23);
-    r31 = r11;
-    if (((r11) == (r30))) goto L_82463320;
-L_82463308:
-    r4 = r23;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r31 = r31 + (8);
-    if (((r31) != (r30))) goto L_82463308;
-L_82463320:
-    return;
+    if (self->phase == phase) {
+        return;
+    }
+    item = self->first;
+    last = self->last;
+    for (; item != last; ++item) {
+        void *reference = item->reference;
+        Listener_82463098 *listener = item->listener;
+        if (reference != 0 && fn_8223AAC0(reference)) {
+            if (listener->methods->blocked(listener)) {
+                fn_822315A0(reference);
+                return;
+            }
+            fn_822315A0(reference);
+        }
+    }
+    if (self->phase == 6) {
+        self->blocked = 0;
+    }
+
+    switch (phase) {
+    case 4:
+        self->start = self->nextStart;
+        break;
+    case 7:
+        self->stop = self->nextStop;
+        break;
+    case 8:
+        {
+            Event_82463098 event = {0x71, 8};
+            fn_8257C8F0(self->controller, &event);
+            fn_8257CB40(self->controller->events, &event, 1);
+        }
+        break;
+    case 9:
+        {
+            Event_82463098 event = {0x71, 8};
+            fn_8257C8F0(self->controller, &event);
+            fn_8257CB40(self->controller->events, &event, 1);
+        }
+        break;
+    case 10:
+        {
+            void *input = fn_82F4EBC0(0);
+            __vector4 position;
+            __vector4 orientation;
+            void *capture;
+            self->available = fn_82F4EFF0(input);
+            self->position = *fn_82F4EF10(&position, input);
+            self->orientation = *fn_82F4EF20(&orientation, input, 0, 0);
+            self->format = fn_82F4F008(input);
+            fn_825603C8(0, self->transition, 1);
+            capture = fn_8265C9E0(0x88);
+            if (capture != 0) {
+                capture = fn_82297E28(capture, self->settings, 0);
+            }
+            self->capture = capture;
+        }
+        break;
+    case 11:
+        {
+            void *capture = self->capture;
+            if (capture != 0) {
+                fn_82298138(capture);
+                fn_8265CA20(capture);
+                self->capture = 0;
+            }
+        }
+        break;
+    case 12:
+        {
+            Event_82463098 event;
+            event.code = 0x72;
+            event.value = 8;
+            fn_8257C8F0(self->controller, &event);
+            fn_8257CB40(self->controller->events, &event, 1);
+            fn_825604A0(self->transition);
+        }
+        break;
+    }
+
+    item = self->first;
+    last = self->last;
+    self->phase = phase;
+    for (; item != last; ++item) {
+        Notify_82463098(item->listener, phase);
+    }
 }

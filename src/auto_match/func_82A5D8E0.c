@@ -1,61 +1,80 @@
-extern int fn_82A3FF60();
-extern int fn_82A49FB8();
-extern int fn_82A5D210();
-extern int iRam8321a308;
-extern unsigned int uRam8329f804;
+typedef struct Fmt_82A5D8E0 {
+    char pad0[0xc];
+    unsigned short count;
+} Fmt_82A5D8E0;
 
+typedef struct Obj_82A5D8E0 {
+    char pad0[0x14];
+    Fmt_82A5D8E0 *fmt;
+    void *buffer;
+    unsigned int bufferSize;
+    char pad20[8];
+    void *h28;
+    void *h2c;
+    void *h30;
+    char pad34[0x18];
+    int active;
+} Obj_82A5D8E0;
 
-unsigned __int64 fn_82A5D8E0(int param_1)
+extern Fmt_82A5D8E0 *fn_82A49FB8(int a, int b, int c, int rate, int d, int e, int f, int g);
+extern void *fn_82A3FF60(void *heap, unsigned int size, unsigned int flags, int d);
+extern void *fn_82A5D210(int a, int b);
+extern void KeEnterCriticalRegion(void);
+extern void KeLeaveCriticalRegion(void);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void ExRegisterTitleTerminateNotification(void *reg, int create);
 
+extern unsigned int lbl_8329F804;
+extern char lbl_83219D50[];
+extern char lbl_8315F6F0[];
+extern char lbl_8315F6E0[];
+extern unsigned int lbl_8321A308;
+extern Obj_82A5D8E0 *lbl_8321A2E8[8];
+
+int fn_82A5D8E0(Obj_82A5D8E0 *p)
 {
-  unsigned short uVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned int uVar4;
-  
-  uRam8329f804 = 0;
-  iVar2 = fn_82A49FB8(0,3,6,48000,0x20,0x20,0x3f,0x80);
-  *(int *)(param_1 + 0x14) = iVar2;
-  if (iVar2 != 0) {
-    uVar1 = *(unsigned short *)(iVar2 + 0xc);
-    *(unsigned int *)(param_1 + 0x1c) = (unsigned int)uVar1 << 8;
-    iVar2 = fn_82A3FF60(0xffffffff83219d50,(unsigned __int64)uVar1 << 8,0x20970006,0);
-    *(int *)(param_1 + 0x18) = iVar2;
-    if (iVar2 != 0) {
-      iVar2 = fn_82A5D210(0,0);
-      *(int *)(param_1 + 0x28) = iVar2;
-      if ((iVar2 != 0) && (iVar2 != -1)) {
-        iVar2 = fn_82A5D210(0,0);
-        *(int *)(param_1 + 0x2c) = iVar2;
-        if ((iVar2 != 0) && (iVar2 != -1)) {
-          iVar2 = fn_82A5D210(1,0);
-          *(int *)(param_1 + 0x30) = iVar2;
-          if ((iVar2 != 0) && (iVar2 != -1)) {
-            KeEnterCriticalRegion();
-            RtlEnterCriticalSection(0xffffffff8315f6f0);
-            if (iRam8321a308 == 0) {
-              ExRegisterTitleTerminateNotification(0xffffffff8315f6e0,1);
-            }
-            iRam8321a308 = iRam8321a308 + 1;
-            piVar3 = (int *)0x8321a2e8;
-            uVar4 = 0;
-            do {
-              if (*piVar3 == 0) {
-                *(int *)(uVar4 * 4 + -0x7cde5d18) = param_1;
-                break;
-              }
-              uVar4 = uVar4 + 1;
-              piVar3 = piVar3 + 1;
-            } while (uVar4 < 8);
-            *(unsigned int *)(param_1 + 0x4c) = 1;
-            RtlLeaveCriticalSection(0xffffffff8315f6f0);
-            KeLeaveCriticalRegion();
-            return 0;
-          }
-        }
-      }
-    }
-  }
-  return 0xffffffff8007000e;
-}
+    int hr;
+    unsigned int i;
+    unsigned int size;
+    Fmt_82A5D8E0 *fmt;
 
+    lbl_8329F804 = 0;
+    fmt = fn_82A49FB8(0, 3, 6, 48000, 0x20, 0x20, 0x3f, 0x80);
+    p->fmt = fmt;
+    if (fmt != 0) {
+        size = (unsigned int)fmt->count << 8;
+        p->bufferSize = size;
+        p->buffer = fn_82A3FF60(lbl_83219D50, size, 0x20970006, 0);
+        if (p->buffer != 0) {
+            p->h28 = fn_82A5D210(0, 0);
+            if (p->h28 != 0 && p->h28 != (void *)-1) {
+                p->h2c = fn_82A5D210(0, 0);
+                if (p->h2c != 0 && p->h2c != (void *)-1) {
+                    p->h30 = fn_82A5D210(1, 0);
+                    if (p->h30 != 0 && p->h30 != (void *)-1) {
+                        hr = 0;
+                        KeEnterCriticalRegion();
+                        RtlEnterCriticalSection(lbl_8315F6F0);
+                        if (lbl_8321A308 == 0) {
+                            ExRegisterTitleTerminateNotification(lbl_8315F6E0, 1);
+                        }
+                        lbl_8321A308++;
+                        for (i = 0; i < 8; i++) {
+                            if (lbl_8321A2E8[i] == 0) {
+                                lbl_8321A2E8[i] = p;
+                                break;
+                            }
+                        }
+                        p->active = 1;
+                        RtlLeaveCriticalSection(lbl_8315F6F0);
+                        KeLeaveCriticalRegion();
+                        return hr;
+                    }
+                }
+            }
+        }
+    }
+    hr = 0x8007000E;
+    return hr;
+}

@@ -1,29 +1,33 @@
-extern int fn_826C8E20();
-extern unsigned int iStack0000001c;
-extern unsigned int stack0x0000001c;
+extern void fn_826C5190(void);
+extern unsigned int fn_826C8E20(void *, int, int, void *, void *);
 
+typedef struct {
+  char pad[0xc];
+  int key;
+} Elem_826CC3C8;
 
-unsigned int fn_826CC3C8(int param_1,int param_2,int *param_3)
+typedef struct {
+  char pad[0x14];
+  Elem_826CC3C8 **arr;
+  int f18;
+} Owner_826CC3C8;
 
+Elem_826CC3C8 *fn_826CC3C8(Owner_826CC3C8 *self, int key, unsigned int *out)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iStack0000001c;
-  
-  piVar3 = (int *)(param_1 + 0x14);
-  iStack0000001c = param_2;
-  iVar2 = fn_826C8E20(piVar3,0,*(unsigned int *)(param_1 + 0x18),&stack0x0000001c,0xffffffff826c5190
-                       );
-  if (iVar2 != 0) {
-    iVar1 = (iVar2 + -1) * 4;
-    if (*(int *)(*(int *)(iVar1 + *piVar3) + 0xc) == param_2) {
-      if (param_3 != (int *)0x0) {
-        *param_3 = iVar2 + -1;
+  unsigned int n;
+  unsigned int idx;
+  int tmp = key;
+  Elem_826CC3C8 ***slot = &self->arr;
+
+  n = fn_826C8E20(slot, 0, self->f18, &tmp, (void *)fn_826C5190);
+  if (n != 0) {
+    idx = n - 1;
+    if ((*slot)[idx]->key == key) {
+      if (out != 0) {
+        *out = idx;
       }
-      return *(unsigned int *)(iVar1 + *piVar3);
+      return (*slot)[idx];
     }
   }
   return 0;
 }
-

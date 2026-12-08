@@ -1,82 +1,111 @@
-extern int fn_82CE5410();
-extern int fn_82CE6460();
-extern int fn_82D7C4B0();
+typedef struct Link_82D7D078 Link_82D7D078;
+typedef struct Entity_82D7D078 Entity_82D7D078;
 
+typedef struct Constraint_82D7D078 {
+    unsigned char type; /* 0x00 */
+    unsigned char kind; /* 0x01 */
+    char pad2[0x2];
+    unsigned short slots[2]; /* 0x04 */
+    void *data;              /* 0x08 */
+    char padC[0x4];
+    Entity_82D7D078 *entities[2]; /* 0x10 */
+    char pad18[0x8];
+    char info20[0x10]; /* 0x20 */
+    char info30[0x10]; /* 0x30 */
+} Constraint_82D7D078;
 
-void fn_82D7D078(unsigned __int64 param_1,unsigned char *param_2,int param_3)
+struct Link_82D7D078 {
+    Constraint_82D7D078 *constraint; /* 0x00 */
+    int value;                       /* 0x04 */
+};
 
+typedef struct LinkArray_82D7D078 {
+    Link_82D7D078 *data;  /* 0x00 */
+    int size;             /* 0x04 */
+    int capacityAndFlags; /* 0x08 */
+} LinkArray_82D7D078;
+
+struct Entity_82D7D078 {
+    char pad0[0x50];
+    LinkArray_82D7D078 links; /* 0x50 */
+};
+
+typedef void (*RemoveFunc_82D7D078)(Constraint_82D7D078 *constraint, void *info, void *data);
+
+typedef struct Handler_82D7D078 {
+    RemoveFunc_82D7D078 remove; /* 0x00 */
+    char pad4[0x4c];
+} Handler_82D7D078;
+
+typedef struct World_82D7D078 {
+    char pad0[0x16b4];
+    Handler_82D7D078 handlers[1]; /* 0x16b4 */
+} World_82D7D078;
+
+typedef struct Router_82D7D078 {
+    char pad0[0x10];
+    void *heap; /* 0x10 */
+} Router_82D7D078;
+
+extern Router_82D7D078 *fn_82CE5410(void);
+extern void fn_82CE6460(void *heap, LinkArray_82D7D078 *array, int elementSize, void *storage, int capacity);
+extern void fn_82D7C4B0(void *owner, Constraint_82D7D078 *constraint);
+
+/* hkArrayBase::removeAt for POD elements: the last element is copied into
+   the hole word by word (hkMemUtil::memCpyOneAligned). */
+static __forceinline void RemoveAt(LinkArray_82D7D078 *a, int index)
 {
-  unsigned short uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned char *puVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  __int64 lVar11;
-  unsigned short *puVar12;
-  int *piVar13;
-  int *piVar14;
-  __int64 lVar15;
-  
-  switch(*param_2) {
-  case 2:
-  case 6:
-  case 10:
-  case 0xe:
-    puVar7 = param_2 + 0x20;
-    break;
-  default:
-    goto LAB_82d7d120;
-  case 4:
-  case 0xc:
-    puVar7 = param_2 + 0x30;
-  }
-  (**(int (***)())((unsigned int)(unsigned char)param_2[1] * 0x50 + param_3 + 0x16b4))
-            (param_2,puVar7,*(unsigned int *)(param_2 + 8));
-LAB_82d7d120:
-  puVar12 = (unsigned short *)(param_2 + 4);
-  piVar13 = (int *)(param_2 + 0x10);
-  lVar11 = 2;
-  do {
-    iVar2 = *piVar13;
-    uVar1 = *puVar12;
-    piVar14 = (int *)(iVar2 + 0x50);
-    uVar8 = *(int *)(iVar2 + 0x54) - 1;
-    *(unsigned int *)(iVar2 + 0x54) = uVar8;
-    if (uVar8 != uVar1) {
-      puVar9 = (unsigned int *)((unsigned int)uVar1 * 8 + *piVar14);
-      iVar6 = (uVar8 * 8 + *piVar14) - (int)puVar9;
-      lVar15 = 2;
-      do {
-        *puVar9 = *(unsigned int *)(iVar6 + (int)puVar9);
-        puVar9 = puVar9 + 1;
-        lVar15 = lVar15 + -1;
-      } while (lVar15 != 0);
+    a->size--;
+    if (a->size != index) {
+        const unsigned int *src = (const unsigned int *)(a->data + a->size);
+        unsigned int *dst = (unsigned int *)(a->data + index);
+        int k = 0;
+
+        do {
+            dst[k] = src[k];
+        } while (++k < 2);
     }
-    if ((int)(unsigned int)uVar1 < *(int *)(iVar2 + 0x54)) {
-      iVar6 = *(int *)((unsigned int)uVar1 * 8 + *piVar14);
-      *(unsigned short *)((3 - (unsigned int)(iVar2 == *(int *)(iVar6 + 0x10))) * 2 + iVar6) = uVar1;
-    }
-    iVar6 = fn_82CE5410();
-    uVar10 = *(int *)(iVar2 + 0x54) + 3;
-    uVar8 = uVar10 >> 0x10;
-    uVar3 = (uVar8 | uVar10) >> 8;
-    uVar4 = (uVar3 | uVar8 | uVar10) >> 4;
-    uVar5 = (uVar4 | uVar3 | uVar8 | uVar10) >> 2;
-    if ((int)(((uVar5 | uVar4 | uVar3 | uVar8 | uVar10) >> 1 |
-              uVar5 | uVar4 | (uVar8 | uVar10) >> 8 | uVar10 >> 0x10 | uVar10) + 1) <
-        (int)(*(unsigned int *)(iVar2 + 0x58) & 0x3fffffff)) {
-      fn_82CE6460(*(unsigned int *)(iVar6 + 0x10),piVar14,8,0);
-    }
-    lVar11 = lVar11 + -1;
-    piVar13 = piVar13 + 1;
-    puVar12 = puVar12 + 1;
-  } while (lVar11 != 0);
-  fn_82D7C4B0(param_1,param_2);
-  return;
 }
 
+void fn_82D7D078(void *owner, Constraint_82D7D078 *constraint, World_82D7D078 *world)
+{
+    int i;
+
+    switch (constraint->type) {
+    case 2:
+    case 6:
+    case 10:
+    case 14:
+        world->handlers[constraint->kind].remove(constraint, constraint->info20, constraint->data);
+        break;
+    case 4:
+    case 12:
+        world->handlers[constraint->kind].remove(constraint, constraint->info30, constraint->data);
+        break;
+    }
+    for (i = 0; i < 2; i++) {
+        Entity_82D7D078 *entity = constraint->entities[i];
+        int slot = constraint->slots[i];
+        LinkArray_82D7D078 *links = &entity->links;
+        Router_82D7D078 *router;
+        int capacity;
+
+        RemoveAt(links, slot);
+        if (slot < entity->links.size) {
+            Constraint_82D7D078 *moved = links->data[slot].constraint;
+            moved->slots[moved->entities[0] == entity ? 0 : 1] = (unsigned short)slot;
+        }
+        router = fn_82CE5410();
+        capacity = links->size + 3;
+        capacity |= (unsigned int)capacity >> 16;
+        capacity |= (unsigned int)capacity >> 8;
+        capacity |= (unsigned int)capacity >> 4;
+        capacity |= (unsigned int)capacity >> 2;
+        capacity |= (unsigned int)capacity >> 1;
+        capacity++;
+        if (capacity < (links->capacityAndFlags & 0x3fffffff)) {
+            fn_82CE6460(router->heap, links, 8, 0, capacity);
+        }
+    }
+    fn_82D7C4B0(owner, constraint);
+}

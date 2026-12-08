@@ -1,66 +1,82 @@
-extern int fn_82643A48();
-extern int fn_82645110();
-extern int fn_8264D6C0();
-extern int fn_82F68CC0();
+typedef struct Buffer_82642CC8 {
+    unsigned char padding0[0x30];
+    unsigned int *current; /* 0x30 */
+    unsigned int *unused;  /* 0x34 */
+    unsigned int *limit;   /* 0x38 */
+    unsigned char padding1[0x2abc - 0x3c];
+    unsigned char flags; /* 0x2abc */
+} Buffer_82642CC8;
 
+typedef struct Command_82642CC8 {
+    unsigned short index; /* 0x0 */
+    unsigned short count; /* 0x2 */
+    unsigned int offset;  /* 0x4 */
+} Command_82642CC8;
 
-void fn_82642CC8(int param_1,int param_2,__int64 param_3)
+typedef struct Header_82642CC8 {
+    unsigned char padding[0x10];
+    unsigned int commandBytes; /* 0x10 */
+    unsigned int offset;       /* 0x14 */
+} Header_82642CC8;
 
+extern int KeGetCurrentProcessType(void);
+extern unsigned int *fn_82643A48(Buffer_82642CC8 *, unsigned int);
+extern unsigned int *fn_82645110(Buffer_82642CC8 *);
+extern void fn_8264D6C0(const void *, const void *, int);
+extern void *memcpy(void *, const void *, unsigned int);
+
+static __forceinline unsigned int BusAddress(unsigned int address)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  __int64 lVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned short *puVar7;
-  unsigned short *puVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  
-  if (*(int *)(param_2 + 0x14) != 0) {
-    param_2 = *(int *)(param_2 + 0x14) + param_2;
-    puVar8 = (unsigned short *)(param_2 + 0x14);
-    puVar7 = (unsigned short *)(*(int *)(param_2 + 0x10) + (int)puVar8);
-    while (puVar8 < puVar7) {
-      uVar1 = puVar8[1];
-      uVar9 = (unsigned __int64)uVar1;
-      puVar6 = (unsigned int *)(puVar8 + 2);
-      uVar2 = *puVar8;
-      if (uVar9 == 0) {
-        return;
-      }
-      puVar8 = puVar8 + 4;
-      uVar11 = (unsigned __int64)*puVar6 + param_3;
-      if (((*(unsigned char *)(param_1 + 0x2abc) & 0x80) == 0) ||
-         (iVar4 = KeGetCurrentProcessType(), iVar4 != 2)) {
-        uVar5 = *(unsigned int *)(param_1 + 0x30);
-        if (*(unsigned int *)(param_1 + 0x38) < uVar5) {
-          uVar5 = fn_82645110(param_1);
-        }
-        *(unsigned int *)(uVar5 + 4) = 0xc0022f00;
-        *(unsigned int *)(uVar5 + 8) =
-             ((int)((uVar11 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) + ((unsigned int)uVar11 & 0x1fffffff);
-        *(unsigned int *)(uVar5 + 0xc) = (unsigned int)uVar2 << 2;
-        *(unsigned int *)(uVar5 + 0x10) = (unsigned int)uVar1;
-        *(unsigned int **)(param_1 + 0x30) = (unsigned int *)(uVar5 + 0x10);
-      }
-      else {
-        iVar4 = fn_82643A48(param_1,uVar9 + 1);
-        if (iVar4 != 0) {
-          sync(0);
-          *(unsigned int *)(iVar4 + 4) = (uVar2 + 0x1000) * 4 | (unsigned int)((uVar9 - 1 & 0xffffffff) << 0x10);
-          lVar3 = uVar9 * 4;
-          lVar10 = (((uVar11 & 0xffffffff) >> 0x14) + 0x200 & 0x1000) + (uVar11 & 0x1fffffff) +
-                   -0x40000000;
-          fn_82F68CC0(iVar4 + 8,lVar10,lVar3);
-          fn_8264D6C0(lVar10,lVar3 + lVar10,0);
-          *(int *)(param_1 + 0x30) = (int)lVar3 + iVar4 + 4;
-        }
-      }
-    }
-  }
-  return;
+    return (((address >> 20) + 0x200) & 0x1000) + (address & 0x1fffffff);
 }
 
+void fn_82642CC8(Buffer_82642CC8 *buffer, const Header_82642CC8 *header, unsigned int base)
+{
+    const Header_82642CC8 *list;
+    const Command_82642CC8 *entry;
+    const Command_82642CC8 *end;
+
+    if (header->offset == 0) {
+        return;
+    }
+    list = (const Header_82642CC8 *)((const char *)header + header->offset);
+    entry = (const Command_82642CC8 *)((const char *)list + 0x14);
+    end = (const Command_82642CC8 *)((const char *)entry + list->commandBytes);
+    while (entry < end) {
+        unsigned int count = entry->count;
+        unsigned int index = entry->index;
+        unsigned int address;
+
+        if (count == 0) {
+            return;
+        }
+        address = entry++->offset + base;
+        if ((buffer->flags & 0x80) != 0 && KeGetCurrentProcessType() == 2) {
+            unsigned int *out = fn_82643A48(buffer, count + 1);
+
+            if (out != 0) {
+                const unsigned int *source;
+                unsigned int bytes;
+
+                __emit(0x7c0004ac);
+                *++out = ((index + 0x1000) << 2) | ((count - 1) << 16);
+                bytes = count * 4;
+                source = (const unsigned int *)(BusAddress(address) - 0x40000000);
+                memcpy(out + 1, source, bytes);
+                fn_8264D6C0(source, (const char *)source + bytes, 0);
+                buffer->current = out + count;
+            }
+        } else {
+            unsigned int *out = buffer->current;
+
+            if (out > buffer->limit) {
+                out = fn_82645110(buffer);
+            }
+            *++out = 0xc0022f00;
+            *++out = BusAddress(address);
+            *++out = index << 2;
+            *++out = count;
+            buffer->current = out;
+        }
+    }
+}

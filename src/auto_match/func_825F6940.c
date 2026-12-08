@@ -1,41 +1,64 @@
-extern int fn_825A2410();
-extern int XMemCpy();
-extern unsigned int lbl_831BF280;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { int a, b, c; } Slot_825F6940;
+typedef struct { Slot_825F6940 slots[4]; int count; } Stk_825F6940;
+typedef struct { char pad[0x85c]; Stk_825F6940 stk; } Ctx_825F6940;
+typedef struct { int kind; unsigned val; int rest[5]; } Ent_825F6940;
+typedef struct { unsigned short stride; unsigned short pad; Ent_825F6940 *begin; Ent_825F6940 *end; } List_825F6940;
+typedef struct { int (*fn)(Ctx_825F6940 *, Ent_825F6940 *); int x; } Handler_825F6940;
+extern Handler_825F6940 lbl_831BF280[];
+extern int *fn_825A2410(Slot_825F6940 *);
+extern void XMemCpy(Ent_825F6940 *, Ent_825F6940 *);
 
-
-void fn_825F6940(unsigned short *param_1,int param_2)
-
+static Slot_825F6940 *Top(Stk_825F6940 *s) { return s->slots + s->count; }
+void fn_825F6940(List_825F6940 *l, Ctx_825F6940 *ctx)
 {
-  int iVar1;
-  __int64 lVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  
-  piVar5 = *(int **)(param_1 + 2);
-  piVar4 = *(int **)(param_1 + 4);
-  if (piVar5 < piVar4) {
+  Ent_825F6940 *p = l->begin;
+  Ent_825F6940 *e = l->end;
+  if (p < e) {
     do {
-      lVar2 = (*(int (**)())(&lbl_831BF280)[*piVar5 * 2])(param_2,piVar5);
-      if (lVar2 != 0) {
-        iVar1 = piVar5[1];
-        if (iVar1 != 0) {
-          piVar3 = (int *)fn_825A2410(*(int *)(param_2 + 0x88c) * 0xc + param_2 + 0x85c);
-          *piVar3 = iVar1;
-          piVar3[1] = 0;
+      int r = lbl_831BF280[p->kind].fn(ctx, p);
+      if (r != 0) {
+        unsigned v = p->val;
+        if (v != 0) {
+          int *q = fn_825A2410(Top(&ctx->stk));
+          q[0] = v;
+          q[1] = 0;
         }
-        if ((int)lVar2 == 1) {
-          if (piVar5 < (int *)(*(int *)(param_1 + 4) - (unsigned int)*param_1)) {
-            XMemCpy(piVar5);
-          }
-          piVar5 = piVar5 + -7;
-          piVar4 = piVar4 + -7;
-          *(unsigned int *)(param_1 + 4) = *(int *)(param_1 + 4) - (unsigned int)*param_1;
+        if (r == 1) {
+          Ent_825F6940 *lim = (Ent_825F6940 *)((char *)l->end - l->stride);
+          if (p < lim) XMemCpy(p, lim);
+          p = p - 1;
+          e = e - 1;
+          l->end = (Ent_825F6940 *)((char *)l->end - l->stride);
         }
       }
-      piVar5 = piVar5 + 7;
-    } while (piVar5 < piVar4);
+      p = p + 1;
+    } while (p < e);
   }
-  return;
 }
-

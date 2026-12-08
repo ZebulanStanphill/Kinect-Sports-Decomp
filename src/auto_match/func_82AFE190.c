@@ -1,39 +1,70 @@
-extern int fn_82AFA478();
+typedef struct Shader_82AFE190 {
+    char pad0[0x8];
+    unsigned int flags; /* 0x8 */
+} Shader_82AFE190;
 
+typedef struct Entry_82AFE190 {
+    int a;                   /* 0x0 */
+    int b;                   /* 0x4 */
+    int c;                   /* 0x8 */
+    Shader_82AFE190 *shader; /* 0xc */
+} Entry_82AFE190;
 
-unsigned __int64 fn_82AFE190(int param_1,unsigned __int64 param_2,int param_3,int param_4)
+typedef struct State_82AFE190 {
+    char pad00[0x1c];
+    unsigned int level;        /* 0x1c */
+    Entry_82AFE190 entries[8]; /* 0x20 */
+    int index;                 /* 0xa0 */
+    Shader_82AFE190 *stack[8]; /* 0xa4 */
+    unsigned int depth;        /* 0xc4 */
+    int priority;              /* 0xc8 */
+} State_82AFE190;
 
+typedef struct Ctx_82AFE190 {
+    char pad00[0x28];
+    unsigned int flags; /* 0x28 */
+} Ctx_82AFE190;
+
+extern void fn_82AFA478(Ctx_82AFE190 *self, int arg, int code);
+
+int fn_82AFE190(Ctx_82AFE190 *self, int arg, State_82AFE190 *state, State_82AFE190 *other)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  if ((0 < *(int *)(param_3 + 200)) && (*(int *)(param_4 + 200) <= *(int *)(param_3 + 200))) {
-    if (2 < *(unsigned int *)(param_3 + 0x1c)) {
-      return 1;
-    }
-    if ((*(unsigned int *)(param_1 + 0x28) & 0x2000000) == 0) {
-      iVar1 = *(int *)(*(int *)(param_3 + 0xa0) * 0x10 + param_3 + 0x1c);
-      if ((iVar1 == 0) || ((*(unsigned int *)(iVar1 + 8) & 0x1c000) == 0x4000)) {
-        uVar2 = *(unsigned int *)(param_3 + 0xc4);
-        uVar3 = 0;
-        if (uVar2 != 0) {
-          do {
-            if ((*(unsigned int *)(*(int *)(((uVar2 - uVar3) + -1) * 4 + param_3 + 0xa4) + 8) & 0x1c000) ==
-                0x4000) break;
-            uVar3 = uVar3 + 1;
-          } while (uVar3 < uVar2);
-        }
-        if (uVar3 != uVar2) {
-          return 1;
-        }
-        return 0;
-      }
-    }
-    else {
-      fn_82AFA478(param_1,param_2,10);
-    }
-  }
-  return 0;
-}
+    Entry_82AFE190 entry;
+    unsigned int i;
+    Entry_82AFE190 *entries;
+    unsigned int depth;
+    Shader_82AFE190 **stack;
 
+    if (state->priority <= 0) {
+        return 0;
+    }
+    if (other->priority > state->priority) {
+        return 0;
+    }
+    if (state->level <= 2) {
+        if ((self->flags & 0x2000000) != 0) {
+            fn_82AFA478(self, arg, 10);
+            return 0;
+        }
+        entries = state->entries;
+        entry = entries[state->index - 1];
+        if (entry.shader != 0 && (entry.shader->flags & 0x1c000) != 0x4000) {
+            return 0;
+        }
+        depth = state->depth;
+        i = 0;
+        if (i < state->depth) {
+            stack = state->stack;
+            do {
+                if ((stack[state->depth - i - 1]->flags & 0x1c000) == 0x4000) {
+                    break;
+                }
+                i++;
+            } while (i < state->depth);
+        }
+        if (i == depth) {
+            return 0;
+        }
+    }
+    return 1;
+}

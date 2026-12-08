@@ -1,39 +1,50 @@
-extern int fn_8267C4C8();
-extern int fn_82687270();
-extern int fn_82687F98();
-extern int fn_826F30F0();
+typedef struct Table_827249B8 {
+    char pad0[0x4];
+    unsigned int count;   /* 0x4 */
+    char *entries;        /* 0x8 */
+    char pad1[0x28 - 0xC];
+    unsigned char ready;  /* 0x28 */
+} Table_827249B8;
 
+typedef struct Key_827249B8 {
+    int kind;             /* 0x0 */
+    unsigned int value;   /* 0x4 */
+} Key_827249B8;
 
-int * fn_827249B8(int *param_1,int param_2,int *param_3)
+typedef struct Ref_827249B8 {
+    unsigned int handle;  /* 0x0 */
+    Table_827249B8 *owner; /* 0x4 */
+} Ref_827249B8;
 
+extern void fn_8267C4C8(unsigned int handle);
+extern void fn_82687270(unsigned int handle);
+extern void fn_82687F98(Ref_827249B8 *ref, void *entry);
+extern void fn_826F30F0(Table_827249B8 *table, Ref_827249B8 *ref);
+
+Ref_827249B8 *fn_827249B8(Ref_827249B8 *ref, Table_827249B8 *table, Key_827249B8 *key)
 {
-  int iVar1;
-  
-  iVar1 = 0;
-  *param_1 = 0;
-  param_1[1] = 0;
-  if (*param_3 == 1) {
-    if ((*(char *)(param_2 + 0x28) == '\0') || (*(unsigned int *)(param_2 + 4) <= (unsigned int)param_3[1])) {
-      fn_826F30F0(param_2,param_1);
-    }
-    else {
-      fn_82687F98(param_1,(unsigned __int64)*(unsigned int *)(param_2 + 8) +
-                                ((unsigned __int64)(unsigned int)param_3[1] & 0x1fffffff) * 8);
-    }
-  }
-  else {
-    param_1[1] = param_2;
-    if (*param_3 == 0) {
-      iVar1 = param_3[1];
-    }
-    if (iVar1 != 0) {
-      fn_8267C4C8(iVar1);
-      if (*param_1 != 0) {
-        fn_82687270();
-      }
-    }
-    *param_1 = iVar1;
-  }
-  return param_1;
-}
+    unsigned int handle;
 
+    handle = 0;
+    ref->handle = 0;
+    ref->owner = 0;
+    if (key->kind == 1) {
+        unsigned int index = key->value;
+        if (table->ready != 0 && index < table->count) {
+            fn_82687F98(ref, table->entries + index * 8);
+        } else {
+            fn_826F30F0(table, ref);
+        }
+    } else {
+        ref->owner = table;
+        handle = key->kind == 0 ? key->value : 0;
+        if (handle != 0) {
+            fn_8267C4C8(handle);
+            if (ref->handle != 0) {
+                fn_82687270(ref->handle);
+            }
+        }
+        ref->handle = handle;
+    }
+    return ref;
+}

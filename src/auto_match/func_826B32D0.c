@@ -1,50 +1,41 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
 extern int fn_826824B0();
 extern int fn_82696330();
 extern int fn_82696B20();
 extern int fn_826B2CF0();
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
 
+typedef struct { unsigned char type; char pad[15]; } Item_826B32D0;
+typedef struct { void *first; void *second; unsigned char flags; } Ref_826B32D0;
+typedef struct Sub_826B32D0 Sub_826B32D0;
+typedef struct { void *s0; void *s1; void *s2; void *s3; unsigned char (*f)(Sub_826B32D0 *, int, int, Item_826B32D0 *); } SubVt_826B32D0;
+struct Sub_826B32D0 { SubVt_826B32D0 *vt; };
+typedef struct { char pad[0x10]; Sub_826B32D0 sub; } Obj_826B32D0;
 
-unsigned __int64
-fn_826B32D0(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
-
+int fn_826B32D0(int a, Obj_826B32D0 *obj, int c, int d, int e)
 {
-  bool bVar1;
-  char cVar3;
-  unsigned __int64 uVar2;
-  struct { int first; int second; } stack_pair_50;
+  Ref_826B32D0 ref;
+  Item_826B32D0 item;
+  unsigned char ok;
+  int r;
 
-  unsigned char bStack_48;
-  char acStack_40 [16];
-  
-  acStack_40[0] = '\0';
-  cVar3 = (**(int (***)())(*(int *)(param_2 + 0x10) + 0x10))(param_2 + 0x10,param_1,param_3,acStack_40);
-  if (cVar3 != '\0') {
-    if ((acStack_40[0] == '\b') || (bVar1 = false, acStack_40[0] == '\v')) {
-      bVar1 = true;
-    }
-    if (bVar1) {
-      uVar2 = fn_82696B20(&stack_pair_50.first,acStack_40,param_1);
-      uVar2 = fn_826B2CF0(param_1,uVar2,param_4,param_5);
-      if (((bStack_48 & 2) == 0) && (stack_pair_50.first != 0)) {
-        fn_826824B0();
+  item.type = 0;
+  if (obj->sub.vt->f(&obj->sub, a, c, &item) != 0) {
+    ok = item.type == 8 || item.type == 0xb;
+    if (ok != 0) {
+      r = fn_826B2CF0(a, fn_82696B20(&ref, &item, a), d, e);
+      if ((ref.flags & 2) == 0 && ref.first != 0) {
+        fn_826824B0(ref.first);
       }
-      stack_pair_50.first = 0;
-      if (((bStack_48 & 1) == 0) && (stack_pair_50.second != 0)) {
-        fn_826824B0();
+      ref.first = 0;
+      if ((ref.flags & 1) == 0 && ref.second != 0) {
+        fn_826824B0(ref.second);
       }
-      stack_pair_50.second = 0;
-      goto LAB_826b33a0;
+      ref.second = 0;
+    } else {
+      r = 0;
     }
+  } else {
+    r = 0;
   }
-  uVar2 = 0;
-LAB_826b33a0:
-  fn_82696330(acStack_40);
-  return uVar2;
+  fn_82696330(&item);
+  return r;
 }
-

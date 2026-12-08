@@ -1,63 +1,58 @@
-extern unsigned int lbl_82195538;
-extern unsigned int lbl_8219553C;
-extern unsigned int lbl_82195540;
-extern unsigned int lbl_82195544;
-extern unsigned int lbl_82195548;
-extern unsigned int lbl_8219554C;
-extern unsigned int lbl_82195550;
-extern unsigned int lbl_82195554;
-extern unsigned int lbl_82195558;
-extern unsigned int lbl_8219555C;
-extern unsigned int lbl_82195560;
-extern unsigned int lbl_82195564;
-extern unsigned int lbl_82195568;
-extern unsigned int lbl_8219556C;
-extern unsigned int lbl_82195570;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_10;
-extern unsigned int uStack_a;
+#include <string.h>
 
-
-double fn_82587C30(double param_1,double param_2)
-
+/* Fast x to the power y: log2(x) and 2 to the power of the product from polynomial approximations. */
+float fn_82587C30(float x, float y)
 {
-  float fVar1;
-  float fVar2;
-  double dVar3;
-  double dVar4;
-  unsigned int uStack_10;
-  unsigned short uStack_a;
-  
-  fVar1 = (float)param_1;
-  dVar4 = (double)ltcg_pool_0_0f;
-  if (param_1 == dVar4) {
-    if (param_2 == dVar4) {
-      dVar4 = (double)lbl_821CA460;
-    }
-  }
-  else {
-    fVar2 = (float)((unsigned int)fVar1 & 0x7fffff | 0x3f800000) - lbl_821CA460;
-    dVar3 = (double)(((((((-(fVar2 * lbl_82195538 - lbl_8219553C) * fVar2 - lbl_82195540) * fVar2 +
-                         lbl_82195544) * fVar2 - lbl_82195548) * fVar2 + lbl_8219554C) * fVar2 -
-                      lbl_82195550) * fVar2 + lbl_82195554) * fVar2 + lbl_82195558 +
-                    (float)(__int64)(short)(((unsigned short)((unsigned int)fVar1 >> 0x17) & 0xff) - 0x7f)) *
-            param_2;
-    uStack_a = (short)(int)dVar3;
-    dVar3 = (double)((float)dVar3 - (float)(__int64)uStack_a);
-    uStack_10 = lbl_821CA460;
-    if (dVar3 != dVar4) {
-      uStack_10 = (float)((double)(float)((double)(float)((double)(float)((double)(float)(dVar3 * (
-                                                  double)lbl_8219555C + (double)lbl_82195560) *
-                                                  dVar3 + (double)lbl_82195564) * dVar3 +
-                                                  (double)lbl_82195568) * dVar3 +
-                                         (double)lbl_8219556C) * dVar3 + (double)lbl_82195570);
-    }
-    if ((((unsigned int)fVar1 & 0x80000000) != 0) && (((int)param_2 & 1U) != 0)) {
-      uStack_10 = -uStack_10;
-    }
-    dVar4 = (double)(float)((int)(((__int64)uStack_a & 0xffffffffU) << 0x17) + (int)uStack_10);
-  }
-  return dVar4;
-}
+    union {
+        unsigned int bits;
+        float value;
+    } mantissa, result;
 
+    unsigned int bits;
+    float fraction;
+    float exponent;
+    float logx;
+    float product;
+    short whole;
+    float scale;
+    float power = 0.0f;
+
+    if (x != 0.0f) {
+        memcpy(&bits, &x, sizeof(bits));
+        mantissa.bits = (bits & 0x7fffff) | 0x3f800000;
+        fraction = mantissa.value - 1.0f;
+        exponent = (short)(((bits >> 23) & 0xff) - 127);
+        logx = 0.05027751f - fraction * 0.008874697f;
+        logx = logx * fraction - 0.13453425f;
+        logx = logx * fraction + 0.23923166f;
+        logx = logx * fraction - 0.34599602f;
+        logx = logx * fraction + 0.47832355f;
+        logx = logx * fraction - 0.72111464f;
+        logx = logx * fraction + 1.4426868f;
+        logx = logx * fraction + 4.886358e-08f;
+        product = (logx + exponent) * y;
+        whole = (short)product;
+        product = product - whole;
+        if (product != 0.0f) {
+            scale = product * 0.0018951073f + 0.008946215f;
+            scale = scale * product + 0.055863284f;
+            scale = scale * product + 0.24014077f;
+            scale = scale * product + 0.69315463f;
+            scale = scale * product + 0.9999999f;
+        } else {
+            scale = 1.0f;
+        }
+        result.value = scale;
+        if (bits & 0x80000000) {
+            if ((int)y & 1) {
+                result.value = -result.value;
+            }
+        }
+        bits = (unsigned int)whole << 23;
+        result.bits = bits + result.bits;
+        power = result.value;
+    } else if (y == 0.0f) {
+        power = 1.0f;
+    }
+    return power;
+}

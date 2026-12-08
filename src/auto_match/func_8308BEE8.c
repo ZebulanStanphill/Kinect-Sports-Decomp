@@ -1,177 +1,257 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82CE5410();
-extern int fn_82CE6310();
-extern int fn_82CE63B0();
-extern int fn_8308A4D8();
-extern int fn_8308AAA8();
-extern int fn_8308B0C0();
-extern int fn_8308B338();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Pair_8308BEE8 {
+  unsigned int *a;
+  unsigned int b;
+} Pair_8308BEE8;
 
+typedef struct PVec_8308BEE8 {
+  Pair_8308BEE8 *data;
+  int size;
+  unsigned int cap;
+} PVec_8308BEE8;
 
-void fn_8308BEE8(int param_1,unsigned int *param_2,int *param_3)
+typedef struct Item_8308BEE8 {
+  unsigned short s0, s1;
+  unsigned short s2, s3;
+  unsigned short s4, s5;
+  int w3;
+} Item_8308BEE8;
 
+typedef struct Cell_8308BEE8 {
+  int w0;
+  int w1;
+  unsigned int w2;
+  int w3;
+} Cell_8308BEE8;
+
+typedef struct Ent_8308BEE8 {
+  unsigned short lo;
+  unsigned short idx;
+} Ent_8308BEE8;
+
+typedef struct EVec_8308BEE8 {
+  Ent_8308BEE8 *data;
+  int pad[2];
+} EVec_8308BEE8;
+
+typedef struct Bucket_8308BEE8 {
+  unsigned short id;
+  unsigned short pad2;
+  unsigned short *data;
+  int count;
+  int pad;
+} Bucket_8308BEE8;
+
+typedef struct IVec_8308BEE8 {
+  Item_8308BEE8 *data;
+  int size;
+  unsigned int cap;
+} IVec_8308BEE8;
+
+typedef struct Self_8308BEE8 {
+  char pad0[0xa0];
+  IVec_8308BEE8 iv;
+  EVec_8308BEE8 A;
+  EVec_8308BEE8 B;
+  EVec_8308BEE8 C;
+  int flag;
+  int shift;
+  Bucket_8308BEE8 *buckets;
+} Self_8308BEE8;
+
+typedef struct Arena_8308BEE8 {
+  unsigned int *top;
+  int pad[3];
+  int h;
+} Arena_8308BEE8;
+
+extern Arena_8308BEE8 *fn_82CE5410();
+extern int fn_82CE6310(int, void *, int, int);
+extern int fn_82CE63B0(int, void *, int);
+extern int fn_8308A4D8(Self_8308BEE8 *, Item_8308BEE8 *, int, Item_8308BEE8 *);
+extern int fn_8308AAA8(Self_8308BEE8 *, int, unsigned short, Item_8308BEE8 *, unsigned int, unsigned int *);
+extern int fn_8308B0C0(Self_8308BEE8 *, unsigned int);
+extern int fn_8308B338(EVec_8308BEE8 *, unsigned short, unsigned short);
+
+void fn_8308BEE8(Self_8308BEE8 *self, unsigned int *param_2, PVec_8308BEE8 *out)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned short uVar3;
-  int *piVar4;
-  int iVar5;
-  int iVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  unsigned short *puVar9;
-  int iVar10;
-  unsigned __int64 *puVar11;
-  int iVar12;
-  unsigned int uVar13;
-  unsigned short *puVar14;
-  int *piVar15;
-  unsigned __int64 uVar16;
-  unsigned short uVar17;
-  unsigned int *puVar18;
-  int *piVar19;
-  unsigned __int64 uVar20;
-  int *piVar21;
-  
-  uVar1 = *param_2;
-  uVar8 = *(unsigned int *)(param_1 + 0xa4);
-  uVar16 = (unsigned __int64)uVar8;
-  piVar15 = (int *)(param_1 + 0xa0);
-  puVar14 = (unsigned short *)(uVar1 * 0x10 + *(int *)(param_1 + 0xa0));
-  piVar4 = (int *)fn_82CE5410();
-  puVar2 = (unsigned int *)*piVar4;
-  *piVar4 = ((uVar8 >> 3 & 0x1ffffffc) + 0x9f & 0xffffff80) + (int)puVar2;
-  piVar19 = (int *)(param_1 + 0xac);
-  fn_8308AAA8(param_1,uVar16,*(unsigned short *)((unsigned int)puVar14[4] * 4 + *(int *)(param_1 + 0xac)),
-                  puVar14,uVar1 & 0xffff,puVar2);
-  iVar6 = *(int *)(param_1 + 0xa4);
-  piVar4 = *(int **)(param_1 + 0xa0);
-  for (puVar18 = puVar2; puVar18 < puVar2 + (iVar6 >> 5) + 1; puVar18 = puVar18 + 1) {
-    uVar20 = (unsigned __int64)*puVar18;
-    piVar21 = piVar4;
-    while (uVar20 != 0) {
-      if ((uVar20 & 0xff) == 0) {
-        piVar21 = piVar21 + 0x20;
-        uVar20 = uVar20 >> 8;
-      }
-      else {
-        if (((uVar20 & 1) != 0) &&
-           (((*(int *)(puVar14 + 2) - *piVar21 | piVar21[1] - *(int *)puVar14) & 0x80008000U) == 0))
-        {
-          uVar13 = piVar21[3];
-          if ((uVar13 & 1) == 0) {
-            iVar5 = fn_82CE5410();
-            if (param_3[1] == (param_3[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-              fn_82CE63B0(*(unsigned int *)(iVar5 + 0x10),param_3,8);
+  unsigned int id;
+  unsigned int n;
+  Item_8308BEE8 *item;
+  Item_8308BEE8 *items;
+  unsigned int *bm;
+  unsigned int *w;
+  unsigned int *end;
+  unsigned int bits;
+  Cell_8308BEE8 *cell;
+  Cell_8308BEE8 *base;
+  Pair_8308BEE8 pair;
+  Bucket_8308BEE8 *bk;
+  int i;
+  int n1;
+  unsigned int cap;
+  int w3;
+  int k;
+  int cnt;
+  int off;
+  int shift;
+  int e;
+  int newcap;
+  Pair_8308BEE8 *slot;
+  unsigned short *p;
+  unsigned short needle;
+  Item_8308BEE8 *last;
+  Arena_8308BEE8 *ar;
+  IVec_8308BEE8 *iv;
+  unsigned short id16;
+
+  id = *param_2;
+  n = self->iv.size;
+  iv = &self->iv;
+  item = self->iv.data + id;
+  ar = fn_82CE5410();
+  bm = ar->top;
+  ar->top = (unsigned int *)((((n >> 3 & 0x1ffffffc) + 0x9f) & 0xffffff80) + (int)bm);
+  id16 = id & 0xffff;
+  fn_8308AAA8(self, n, self->A.data[item->s4].lo, item, id16, bm);
+  pair.a = param_2;
+  base = (Cell_8308BEE8 *)self->iv.data;
+  end = bm + (self->iv.size >> 5) + 1;
+  for (w = bm; w < end; w++) {
+    bits = *w;
+    cell = base;
+    while (bits != 0) {
+      if ((bits & 0xff) == 0) {
+        cell += 8;
+        bits = bits >> 8;
+      } else {
+        if ((bits & 1) != 0 && (((((int *)item)[1] - cell->w0) | (cell->w1 - ((int *)item)[0])) & 0x80008000U) == 0) {
+          w3 = cell->w3;
+          if ((w3 & 1) == 0) {
+            pair.b = w3;
+            ar = fn_82CE5410();
+            if (out->size == (int)(out->cap & 0x3fffffff)) {
+              fn_82CE63B0(ar->h, out, 8);
             }
-            puVar11 = (unsigned __int64 *)(param_3[1] * 8 + *param_3);
-            if (puVar11 != (unsigned __int64 *)0x0) {
-              *puVar11 = CONCAT44(param_2,uVar13);
+            slot = out->data + out->size;
+            if (slot != 0) {
+              *slot = pair;
             }
-            param_3[1] = param_3[1] + 1;
-          }
-          else {
-            iVar12 = (uVar13 & 0xfffffffe) + *(int *)(param_1 + 0xd8);
-            iVar5 = 0;
-            if (0 < *(int *)(iVar12 + 8)) {
-              puVar9 = *(unsigned short **)(iVar12 + 4);
+            out->size = out->size + 1;
+          } else {
+            bk = (Bucket_8308BEE8 *)((w3 & 0xfffffffe) + (int)self->buckets);
+            i = 0;
+            if (bk->count > 0) {
+              p = bk->data;
               do {
-                if ((unsigned int)*puVar9 == (uVar1 & 0xffff)) goto LAB_8308c09c;
-                iVar5 = iVar5 + 1;
-                puVar9 = puVar9 + 1;
-              } while (iVar5 < *(int *)(iVar12 + 8));
+                if (*p == (id & 0xffff)) goto found;
+                i++;
+                p++;
+              } while (i < bk->count);
             }
-            iVar5 = -1;
-LAB_8308c09c:
-            iVar10 = *(int *)(iVar12 + 8) + -1;
-            *(int *)(iVar12 + 8) = iVar10;
-            if (iVar10 != iVar5) {
-              *(unsigned short *)(iVar5 * 2 + *(int *)(iVar12 + 4)) =
-                   *(unsigned short *)(iVar10 * 2 + *(int *)(iVar12 + 4));
+            i = -1;
+          found:
+            bk->count = bk->count - 1;
+            if (bk->count != i) {
+              bk->data[i] = bk->data[bk->count];
             }
           }
         }
-        piVar21 = piVar21 + 4;
-        uVar20 = uVar20 >> 1;
+        cell++;
+        bits = bits >> 1;
       }
     }
-    piVar4 = piVar4 + 0x80;
+    base += 0x20;
   }
-  piVar4 = (int *)fn_82CE5410();
-  *piVar4 = (int)puVar2;
-  iVar6 = *piVar15;
-  fn_8308B338(piVar19,puVar14[4],puVar14[5]);
-  piVar21 = (int *)(param_1 + 0xb8);
-  fn_8308B338(piVar21,*puVar14,puVar14[2]);
-  piVar4 = (int *)(param_1 + 0xc4);
-  fn_8308B338(piVar4,puVar14[1],puVar14[3]);
-  fn_8308A4D8(param_1,iVar6,uVar16,puVar14);
-  if ((unsigned __int64)uVar1 < (uVar16 - 1 & 0xffffffff)) {
-    iVar6 = uVar8 * 0x10 + *piVar15;
-    *(unsigned int *)puVar14 = *(unsigned int *)(iVar6 + -0x10);
-    *(unsigned int *)(puVar14 + 2) = *(unsigned int *)(iVar6 + -0xc);
-    *(unsigned int *)(puVar14 + 4) = *(unsigned int *)(iVar6 + -8);
-    *(unsigned int *)(puVar14 + 6) = *(unsigned int *)(iVar6 + -4);
-    uVar17 = (unsigned short)uVar1;
-    *(unsigned short *)((unsigned int)puVar14[4] * 4 + *piVar19 + 2) = uVar17;
-    *(unsigned short *)((unsigned int)puVar14[5] * 4 + *piVar19 + 2) = uVar17;
-    if ((*(unsigned int *)(puVar14 + 6) & 1) == 0) {
-      *(unsigned short *)((unsigned int)*puVar14 * 4 + *piVar21 + 2) = uVar17;
-      *(unsigned short *)((unsigned int)puVar14[2] * 4 + *piVar21 + 2) = uVar17;
-      *(unsigned short *)((unsigned int)puVar14[1] * 4 + *piVar4 + 2) = uVar17;
-      *(unsigned short *)((unsigned int)puVar14[3] * 4 + *piVar4 + 2) = uVar17;
-      **(unsigned int **)(puVar14 + 6) = uVar1;
+  ar = fn_82CE5410();
+  ar->top = bm;
+  items = self->iv.data;
+  fn_8308B338(&self->A, item->s4, item->s5);
+  fn_8308B338(&self->B, item->s0, item->s2);
+  fn_8308B338(&self->C, item->s1, item->s3);
+  fn_8308A4D8(self, items, n, item);
+  if (id < (unsigned int)(n - 1)) {
+    last = self->iv.data + (n - 1);
+    ((int *)item)[0] = ((int *)last)[0];
+    ((int *)item)[1] = ((int *)last)[1];
+    ((int *)item)[2] = ((int *)last)[2];
+    ((int *)item)[3] = ((int *)last)[3];
+    self->A.data[item->s4].idx = id16;
+    self->A.data[item->s5].idx = id16;
+    if ((item->w3 & 1) == 0) {
+      self->B.data[item->s0].idx = id16;
+      self->B.data[item->s2].idx = id16;
+      self->C.data[item->s1].idx = id16;
+      self->C.data[item->s3].idx = id16;
+      *(unsigned int *)item->w3 = id;
+    } else {
+      *(unsigned short *)((item->w3 & 0xfffffffe) + (int)self->buckets) = id16;
     }
-    else {
-      *(unsigned short *)((*(unsigned int *)(puVar14 + 6) & 0xfffffffe) + *(int *)(param_1 + 0xd8)) = uVar17;
-    }
-    if ((*(int *)(param_1 + 0xd0) != 0) && ((*(unsigned int *)(puVar14 + 6) & 1) == 0)) {
-      uVar8 = 0x10 - *(int *)(param_1 + 0xd4);
-      uVar3 = *(unsigned short *)((unsigned int)puVar14[4] * 4 + *piVar19) >> (uVar8 & 0x3f);
-      uVar13 = (unsigned int)uVar3;
-      if ((uVar13 != 0) &&
-         (puVar14[4] <
-          *(unsigned short *)
-           ((unsigned int)*(unsigned short *)(*(int *)(param_1 + 0xd8) + (unsigned int)uVar3 * 0x10 + -0x10) * 0x10 +
-            *piVar15 + 10))) {
-        uVar13 = uVar13 - 1;
+    if (self->flag != 0 && (item->w3 & 1) == 0) {
+      shift = 0x10 - self->shift;
+      k = (unsigned short)self->A.data[item->s4].lo >> (shift & 0x3f);
+      if (k > 0 && self->iv.data[self->buckets[k - 1].id].s5 > item->s4) {
+        k = k - 1;
       }
-      iVar6 = (*(unsigned short *)((unsigned int)puVar14[5] * 4 + *piVar19) >> (uVar8 & 0x3f)) - 1;
-      if ((int)uVar13 <= iVar6) {
-        iVar5 = (iVar6 - uVar13) + 1;
-        iVar6 = uVar13 << 4;
+      e = ((unsigned short)self->A.data[item->s5].lo >> (shift & 0x3f)) - 1;
+      if (k <= e) {
+        cnt = e - k + 1;
+        off = k << 4;
+        needle = (unsigned short)(n - 1);
         do {
-          iVar10 = 0;
-          iVar12 = iVar6 + *(int *)(param_1 + 0xd8);
-          if (0 < *(int *)(iVar12 + 8)) {
-            puVar14 = *(unsigned short **)(iVar12 + 4);
+          i = 0;
+          bk = (Bucket_8308BEE8 *)((int)self->buckets + off);
+          if (bk->count > 0) {
+            p = bk->data;
             do {
-              if ((unsigned __int64)*puVar14 == (uVar16 + 0xffff & 0xffff)) goto LAB_8308c304;
-              iVar10 = iVar10 + 1;
-              puVar14 = puVar14 + 1;
-            } while (iVar10 < *(int *)(iVar12 + 8));
+              if (*p == needle) goto found2;
+              i++;
+              p++;
+            } while (i < bk->count);
           }
-          iVar10 = -1;
-LAB_8308c304:
-          iVar6 = iVar6 + 0x10;
-          *(unsigned short *)(iVar10 * 2 + *(int *)(iVar12 + 4)) = uVar17;
-          iVar5 = iVar5 + -1;
-        } while (iVar5 != 0);
+          i = -1;
+        found2:
+          off += 0x10;
+          bk->data[i] = id16;
+          cnt--;
+        } while (cnt != 0);
       }
     }
-    fn_8308B0C0(param_1,(unsigned __int64)uVar1);
+    fn_8308B0C0(self, id);
   }
-  iVar6 = fn_82CE5410();
-  iVar5 = (int)(uVar16 - 1);
-  if ((int)(*(unsigned int *)(param_1 + 0xa8) & 0x3fffffff) < iVar5) {
-    lVar7 = ((unsigned __int64)*(unsigned int *)(param_1 + 0xa8) & 0x3fffffff) << 1;
-    if ((int)lVar7 <= iVar5) {
-      lVar7 = uVar16 - 1;
-    }
-    fn_82CE6310(*(unsigned int *)(iVar6 + 0x10),piVar15,lVar7,0x10);
+  ar = fn_82CE5410();
+  n1 = n - 1;
+  cap = iv->cap & 0x3fffffff;
+  if ((int)cap < n1) {
+    newcap = cap * 2;
+    if (n1 >= newcap) newcap = n1;
+    fn_82CE6310(ar->h, iv, newcap, 0x10);
   }
-  *(int *)(param_1 + 0xa4) = iVar5;
-  return;
+  iv->size = n1;
 }
-

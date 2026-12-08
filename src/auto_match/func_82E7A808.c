@@ -1,167 +1,184 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct MediaBuffer_82E7A808 MediaBuffer_82E7A808;
+typedef struct MediaBufferVtbl_82E7A808 {
+    void *slots[5];
+    int (*GetBufferAndLength)(MediaBuffer_82E7A808 *self, unsigned char **buffer, unsigned int *length);
+} MediaBufferVtbl_82E7A808;
+struct MediaBuffer_82E7A808 {
+    MediaBufferVtbl_82E7A808 *vt;
+};
 
-extern int LZCOUNT();
-extern int fn_82E77600();
-extern long fn_82E78FE0();
-extern int fn_82E790C8();
-extern int fn_82E79588();
-extern int fn_82EE5CC8();
-extern int fn_82EE5E28();
+typedef struct Parser_82E7A808 Parser_82E7A808;
+typedef struct ParserVtbl_82E7A808 {
+    void *slots[13];
+    int (*Reset)(Parser_82E7A808 *self);
+} ParserVtbl_82E7A808;
+struct Parser_82E7A808 {
+    ParserVtbl_82E7A808 *vt;
+    char pad4[0x138];
+    int f13c;
+    char pad140[6];
+    unsigned short f146;
+    unsigned int f148;
+    char pad14c[0x1c];
+    unsigned int f168;
+    char pad16c[0x74];
+    unsigned int f1e0;
+    char pad1e4[0x34];
+    unsigned int queued;
+    char pad21c[0x14];
+    unsigned int f230;
+    unsigned int f234;
+    unsigned char f238;
+};
 
-/* WARNING: Inlined function: __savegprlr_22 */
+extern int fn_82EE5CC8(void *queue, MediaBuffer_82E7A808 *buffer, unsigned int offset, unsigned int length);
+extern int fn_82EE5E28(void *queue, unsigned int length);
+extern int fn_82E77600(Parser_82E7A808 *self, unsigned int *used);
+extern int fn_82E78FE0(Parser_82E7A808 *self, unsigned int *used);
+extern int fn_82E790C8(Parser_82E7A808 *self, unsigned int *used);
+extern int fn_82E79588(Parser_82E7A808 *self);
 
-int fn_82E7A808(int *param_1,int *param_2,ulonglong param_3,ulonglong param_4,ulonglong param_5,
-               uint *param_6)
-
+int fn_82E7A808(Parser_82E7A808 *self, MediaBuffer_82E7A808 *buffer, unsigned int offset,
+                unsigned int length, unsigned int position, unsigned int *consumed)
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  ulonglong uVar4;
-  uint uVar5;
-  ulonglong uVar6;
-  int *piVar7;
-  longlong lVar8;
-  int iStack_60;
-  uint uStack_5c;
-  
-  iVar3 = (int)param_5;
-  if ((param_2 == (int *)0x0) || (param_6 == (uint *)0x0)) {
-    return -0x7ff8ffa9;
-  }
-  *param_6 = 0;
-  uVar1 = param_1[0x8c];
-  uVar6 = (ulonglong)uVar1;
-  if (iVar3 == 0) {
-    iVar2 = (**(code **)(*param_1 + 0x34))();
-    if (iVar2 < 0) {
-      return iVar2;
+    unsigned int header;
+    unsigned int size;
+    unsigned int used;
+    unsigned int skip;
+    unsigned int avail;
+    int done;
+    int hr;
+
+    if (buffer == 0 || consumed == 0) {
+        return 0x80070057;
     }
-  }
-  else {
-    if ((param_1[0x52] != 0) && ((uint)param_1[0x52] < (uint)param_1[0x8d])) {
-      return -0x3ff2c94b;
-    }
-    if ((param_1[0x86] != 0) && (param_1[0x8d] != iVar3)) {
-      return -0x3ff2c567;
-    }
-  }
-  uStack_5c = 0;
-  iVar2 = (**(code **)(*param_2 + 0x14))(param_2,0,&uStack_5c);
-  if (iVar2 < 0) goto LAB_82e7ab08;
-  uVar4 = (ulonglong)uStack_5c;
-  if (uVar4 < (param_3 & 0xffffffff)) {
-LAB_82e7a89c:
-    iVar2 = -0x7ff8ffa9;
-    goto LAB_82e7ab08;
-  }
-  if ((param_4 & 0xffffffff) == 0) {
-    param_4 = uVar4 - param_3;
-  }
-  else if (uVar4 < (param_3 + param_4 & 0xffffffff)) goto LAB_82e7a89c;
-  piVar7 = param_1 + 0x86;
-  iVar2 = fn_82EE5CC8(piVar7,param_2,param_3,param_4);
-  if (iVar2 < 0) goto LAB_82e7ab08;
-  param_1[0x8d] = (int)param_4 + iVar3;
-  if ((param_5 & 0xffffffff) < uVar6) goto LAB_82e7a89c;
-  param_5 = param_5 - uVar6;
-  iStack_60 = 0;
-  if ((*(byte *)(param_1 + 0x8e) & 2) == 0) {
-    iVar2 = fn_82E77600(param_1,&iStack_60);
-    if (iVar2 == 0) {
-      *param_6 = *param_6 + iStack_60;
-      goto LAB_82e7a98c;
-    }
-    if (iVar2 < 0) goto LAB_82e7ab08;
-    uVar5 = *param_6 + iStack_60;
-LAB_82e7aafc:
-    *param_6 = uVar5;
-LAB_82e7ab04:
-    if (-1 < iVar2) goto LAB_82e7ab20;
-  }
-  else {
-LAB_82e7a98c:
-    uVar4 = (ulonglong)(uint)param_1[0x52];
-    if (uVar4 < (param_5 & 0xffffffff)) goto LAB_82e7a89c;
-    if (param_1[0x4f] == 0) {
-      iVar2 = fn_82E78FE0(param_1,&iStack_60);
-      if (-1 < iVar2) {
-        *param_6 = *param_6 + iStack_60;
-        if (iVar2 == 0) {
-          do {
-            if ((param_1[0x8c] == 0) ||
-               (((ulonglong)(uint)param_1[0x52] - (ulonglong)(uint)param_1[0x5a] & 0xffffffff) <=
-                (*param_6 + param_5 & 0xffffffff))) {
-              if (((ulonglong)(uint)param_1[0x52] - (ulonglong)(uint)param_1[0x5a] & 0xffffffff) <=
-                  (*param_6 + param_5 & 0xffffffff)) {
-                param_5 = ((ulonglong)(uint)param_1[0x52] - (ulonglong)*param_6) - param_5;
-                uVar4 = param_5;
-                if ((ulonglong)(uint)param_1[0x8c] < (param_5 & 0xffffffff)) {
-                  uVar4 = (ulonglong)(uint)param_1[0x8c];
-                }
-                iVar2 = fn_82EE5E28(piVar7,uVar4);
-                if (iVar2 < 0) goto LAB_82e7ab08;
-                if ((uVar4 & 0xffffffff) < (param_5 & 0xffffffff)) {
-                  iVar2 = 0x400d3a98;
-                }
-                uVar5 = *param_6 + (int)uVar4;
-                goto LAB_82e7aafc;
-              }
-              break;
-            }
-            iVar2 = fn_82E790C8(param_1,&iStack_60);
-            if (iVar2 < 0) goto LAB_82e7ab08;
-            lVar8 = LZCOUNT(iVar2);
-            *param_6 = *param_6 + iStack_60;
-            if ((param_1[0x78] == (uint)*(ushort *)((int)param_1 + 0x146)) &&
-               (iVar2 = fn_82E79588(param_1), iVar2 < 0)) goto LAB_82e7ab08;
-          } while ((uint)lVar8 >> 5 != 0);
+    *consumed = 0;
+    header = self->f230;
+    if (position == 0) {
+        hr = self->vt->Reset(self);
+        if (hr < 0) {
+            return hr;
         }
-        goto LAB_82e7ab04;
-      }
+    } else {
+        if (self->f148 != 0 && self->f234 > self->f148) {
+            return 0xc00d36b5;
+        }
+        if (self->queued > 0 && self->f234 != position) {
+            return 0xc00d3a99;
+        }
     }
-    else {
-      if (uVar4 < (param_4 + param_5 & 0xffffffff)) {
-        lVar8 = (uVar4 - *param_6) - param_5;
-      }
-      else {
-        lVar8 = param_4 - *param_6;
-      }
-      iVar2 = fn_82EE5E28(piVar7,lVar8);
-      if (-1 < iVar2) {
-        uVar5 = *param_6 + (int)lVar8;
-        goto LAB_82e7aafc;
-      }
+    size = 0;
+    hr = buffer->vt->GetBufferAndLength(buffer, 0, &size);
+    if (hr < 0) {
+        goto fail;
     }
-  }
-LAB_82e7ab08:
-  (**(code **)(*param_1 + 0x34))(param_1);
-  *param_6 = 0;
-LAB_82e7ab20:
-  if (*param_6 < uVar6) {
-    *param_6 = 0;
-  }
-  else {
-    *param_6 = *param_6 - uVar1;
-  }
-  return iVar2;
+    if (offset > size) {
+        hr = 0x80070057;
+        goto fail;
+    }
+    if (length != 0) {
+        if (offset + length > size) {
+            hr = 0x80070057;
+            goto fail;
+        }
+    } else {
+        length = size - offset;
+    }
+    hr = fn_82EE5CC8(&self->queued, buffer, offset, length);
+    if (hr < 0) {
+        goto fail;
+    }
+    self->f234 = length + position;
+    if (header > position) {
+        hr = 0x80070057;
+        goto fail;
+    }
+    skip = position - header;
+    used = 0;
+    if ((self->f238 & 2) == 0) {
+        hr = fn_82E77600(self, &used);
+        if (hr != 0) {
+            if (hr < 0) {
+                goto fail;
+            }
+            *consumed += used;
+            goto check;
+        }
+        *consumed += used;
+    }
+    if (skip > self->f148) {
+        hr = 0x80070057;
+        goto fail;
+    }
+    if (self->f13c != 0) {
+        if (length + skip > self->f148) {
+            length = self->f148 - *consumed - skip;
+        } else {
+            length -= *consumed;
+        }
+        hr = fn_82EE5E28(&self->queued, length);
+        if (hr < 0) {
+            goto fail;
+        }
+        *consumed += length;
+        goto check;
+    }
+    hr = fn_82E78FE0(self, &used);
+    if (hr < 0) {
+        goto fail;
+    }
+    *consumed += used;
+    if (hr != 0) {
+        goto check;
+    }
+    while (self->f230 > 0) {
+        if (*consumed + skip >= self->f148 - self->f168) {
+            break;
+        }
+        hr = fn_82E790C8(self, &used);
+        if (hr < 0) {
+            goto fail;
+        }
+        done = 0 == hr;
+        *consumed += used;
+        if (self->f146 == self->f1e0) {
+            hr = fn_82E79588(self);
+            if (hr < 0) {
+                goto fail;
+            }
+        }
+        if (!done) {
+            goto check;
+        }
+    }
+    if (*consumed + skip >= self->f148 - self->f168) {
+        avail = self->f148 - *consumed - skip;
+        length = avail;
+        if (avail > self->f230) {
+            length = self->f230;
+        }
+        hr = fn_82EE5E28(&self->queued, length);
+        if (hr < 0) {
+            goto fail;
+        }
+        if (length < avail) {
+            hr = 0x400d3a98;
+        }
+        *consumed += length;
+    }
+check:
+    if (hr >= 0) {
+        goto trim;
+    }
+    goto fail;
+fail:
+    self->vt->Reset(self);
+    *consumed = 0;
+trim:
+    if (*consumed >= header) {
+        *consumed -= header;
+    } else {
+        *consumed = 0;
+    }
+    return hr;
 }

@@ -1,157 +1,134 @@
-extern unsigned int *auStack_40;
-extern int fn_82695598();
-extern int fn_826959C8();
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_82696480();
-extern int fn_826A7398();
-extern int fn_826F7A80();
-extern int fn_82713EE8();
+#include <string.h>
 
+typedef struct Value_8271F258 {
+    unsigned char type;      /* 0x00 */
+    char pad1[3];
+    unsigned char boolValue; /* 0x04 */
+} Value_8271F258;
 
-unsigned __int64 fn_8271F258(unsigned __int64 param_1,int param_2,unsigned int *param_3,unsigned char *param_4)
+typedef struct StringNode_8271F258 {
+    const char *data; /* 0x00 */
+} StringNode_8271F258;
 
+typedef struct String_8271F258 {
+    StringNode_8271F258 *node; /* 0x00 */
+} String_8271F258;
+
+typedef struct Root_8271F258 {
+    char pad0[0x2a4];
+    unsigned char version; /* 0x2a4 */
+} Root_8271F258;
+
+typedef struct Env_8271F258 {
+    char pad0[0x78];
+    Root_8271F258 *root; /* 0x78 */
+} Env_8271F258;
+
+typedef struct FocusFlags_8271F258 {
+    unsigned int disableFocusKeys : 2;
+    unsigned int disableFocusRolloverEvent : 2;
+    unsigned int alwaysEnableKeyboardPress : 2;
+    unsigned int alwaysEnableArrowKeys : 2;
+    unsigned int disableFocusAutoRelease : 2;
+    unsigned int other : 22;
+} FocusFlags_8271F258;
+
+typedef struct Movie_8271F258 {
+    char pad0[0xb00];
+    FocusFlags_8271F258 focus; /* 0xb00 */
+} Movie_8271F258;
+
+typedef void (*Function_8271F258)(void *call);
+
+extern const char lbl_82010274[]; /* "captureFocus" */
+extern const char lbl_82010234[]; /* "disableFocusAutoRelease" */
+extern const char lbl_8201021C[]; /* "alwaysEnableArrowKeys" */
+extern const char lbl_82010200[]; /* "alwaysEnableKeyboardPress" */
+extern const char lbl_820101E4[]; /* "disableFocusRolloverEvent" */
+extern const char lbl_820101D0[]; /* "disableFocusKeys" */
+extern const char lbl_820101C4[]; /* "modalClip" */
+extern const char lbl_82010268[]; /* "moveFocus" */
+
+extern void fn_8271ED68(void *call);
+extern void fn_8271EE88(void *call);
+extern Movie_8271F258 *fn_826A7398(Env_8271F258 *env);
+extern Value_8271F258 *fn_82695598(Value_8271F258 *value, Root_8271F258 **root, Function_8271F258 function);
+extern void fn_82695FA0(Value_8271F258 *dst, const Value_8271F258 *src);
+extern void fn_82696330(Value_8271F258 *value);
+extern void fn_826959C8(Value_8271F258 *value);
+extern void *fn_826F7A80(Movie_8271F258 *movie);
+extern void fn_82696480(Value_8271F258 *value, void *object);
+extern int fn_82713EE8(void *self, Env_8271F258 *env, const String_8271F258 *name, Value_8271F258 *value);
+
+/* Two-bit tri-state flag: 0 = unset, 1 = true, 3 = false (-1). */
+static __forceinline int getTriState(unsigned int state)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  unsigned int uVar8;
-  unsigned char auStack_40 [64];
-  
-  if (*(char *)(*(int *)(param_2 + 0x78) + 0x2a4) != '\x01') {
-LAB_8271f53c:
-    uVar4 = fn_82713EE8(param_1,param_2,param_3,param_4);
-    return uVar4;
-  }
-  iVar3 = fn_826A7398(param_2);
-  pcVar5 = "captureFocus";
-  pcVar7 = *(char **)*param_3;
-  pcVar6 = pcVar7;
-  do {
-    cVar1 = *pcVar6;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-    pcVar6 = pcVar6 + 1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    uVar4 = 0xffffffff8271ed68;
-LAB_8271f2d8:
-    uVar4 = fn_82695598(auStack_40,param_2 + 0x78,uVar4);
-    fn_82695FA0(param_4,uVar4);
-    fn_82696330(auStack_40);
-    return 1;
-  }
-  pcVar5 = "disableFocusAutoRelease";
-  pcVar6 = pcVar7;
-  do {
-    cVar1 = *pcVar6;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-    pcVar6 = pcVar6 + 1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    uVar8 = *(unsigned int *)(iVar3 + 0xb00) >> 0x16 & 3;
-  }
-  else {
-    pcVar5 = "alwaysEnableArrowKeys";
-    pcVar6 = pcVar7;
-    do {
-      cVar1 = *pcVar6;
-      cVar2 = *pcVar5;
-      if (cVar1 == '\0') break;
-      pcVar6 = pcVar6 + 1;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      uVar8 = *(unsigned char *)(iVar3 + 0xb00) & 3;
+    switch (state) {
+    case 3:
+        return -1;
+    default:
+        return state;
     }
-    else {
-      pcVar5 = "alwaysEnableKeyboardPress";
-      pcVar6 = pcVar7;
-      do {
-        cVar1 = *pcVar6;
-        cVar2 = *pcVar5;
-        if (cVar1 == '\0') break;
-        pcVar6 = pcVar6 + 1;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar8 = *(unsigned int *)(iVar3 + 0xb00) >> 0x1a & 3;
-      }
-      else {
-        pcVar5 = "disableFocusRolloverEvent";
-        pcVar6 = pcVar7;
-        do {
-          cVar1 = *pcVar6;
-          cVar2 = *pcVar5;
-          if (cVar1 == '\0') break;
-          pcVar6 = pcVar6 + 1;
-          pcVar5 = pcVar5 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar8 = *(unsigned int *)(iVar3 + 0xb00) >> 0x1c & 3;
-        }
-        else {
-          pcVar5 = "disableFocusKeys";
-          pcVar6 = pcVar7;
-          do {
-            cVar1 = *pcVar6;
-            cVar2 = *pcVar5;
-            if (cVar1 == '\0') break;
-            pcVar6 = pcVar6 + 1;
-            pcVar5 = pcVar5 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 != cVar2) {
-            pcVar5 = "modalClip";
-            pcVar6 = pcVar7;
-            do {
-              cVar1 = *pcVar6;
-              cVar2 = *pcVar5;
-              if (cVar1 == '\0') break;
-              pcVar6 = pcVar6 + 1;
-              pcVar5 = pcVar5 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 == cVar2) {
-              uVar4 = fn_826F7A80();
-              fn_82696480(param_4,uVar4);
-              return 1;
-            }
-            pcVar6 = "moveFocus";
-            do {
-              cVar1 = *pcVar7;
-              cVar2 = *pcVar6;
-              if (cVar1 == '\0') break;
-              pcVar7 = pcVar7 + 1;
-              pcVar6 = pcVar6 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 != cVar2) goto LAB_8271f53c;
-            uVar4 = 0xffffffff8271ee88;
-            goto LAB_8271f2d8;
-          }
-          uVar8 = *(unsigned int *)(iVar3 + 0xb00) >> 0x1e;
-        }
-      }
-    }
-  }
-  if (uVar8 != 3) {
-    if (uVar8 == 0) {
-      fn_826959C8(param_4);
-      *param_4 = 0;
-      return 1;
-    }
-    if (uVar8 != 3) goto LAB_8271f364;
-  }
-  uVar8 = 0xffffffff;
-LAB_8271f364:
-  fn_826959C8(param_4);
-  *param_4 = 2;
-  param_4[4] = uVar8 == 1;
-  return 1;
 }
 
+static __forceinline void setBool(Value_8271F258 *value, int flag)
+{
+    fn_826959C8(value);
+    value->type = 2;
+    value->boolValue = flag;
+}
+
+static __forceinline void setTriState(Value_8271F258 *value, unsigned int state)
+{
+    if (getTriState(state) != 0) {
+        setBool(value, getTriState(state) == 1);
+    } else {
+        fn_826959C8(value);
+        value->type = 0;
+    }
+}
+
+int fn_8271F258(void *self, Env_8271F258 *env, const String_8271F258 *name, Value_8271F258 *value)
+{
+    if (env->root->version == 1) {
+        Movie_8271F258 *movie = fn_826A7398(env);
+        const char *text = name->node->data;
+        Value_8271F258 method;
+
+        if (strcmp(text, lbl_82010274) == 0) {
+            fn_82695FA0(value, fn_82695598(&method, &env->root, fn_8271ED68));
+            fn_82696330(&method);
+            return 1;
+        }
+        if (strcmp(text, lbl_82010234) == 0) {
+            setTriState(value, movie->focus.disableFocusAutoRelease);
+            return 1;
+        }
+        if (strcmp(text, lbl_8201021C) == 0) {
+            setTriState(value, movie->focus.alwaysEnableArrowKeys);
+            return 1;
+        }
+        if (strcmp(text, lbl_82010200) == 0) {
+            setTriState(value, movie->focus.alwaysEnableKeyboardPress);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101E4) == 0) {
+            setTriState(value, movie->focus.disableFocusRolloverEvent);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101D0) == 0) {
+            setTriState(value, movie->focus.disableFocusKeys);
+            return 1;
+        }
+        if (strcmp(text, lbl_820101C4) == 0) {
+            fn_82696480(value, fn_826F7A80(movie));
+            return 1;
+        }
+        if (strcmp(text, lbl_82010268) == 0) {
+            fn_82695FA0(value, fn_82695598(&method, &env->root, fn_8271EE88));
+            fn_82696330(&method);
+            return 1;
+        }
+    }
+    return fn_82713EE8(self, env, name, value);
+}

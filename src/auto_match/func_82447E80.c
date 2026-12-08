@@ -1,73 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B6A58();
-extern float lbl_8218E218;
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+
+typedef struct Body_82447E80 {
+    char pad0[0x20];
+    __vector4 position; /* 0x20 */
+} Body_82447E80;
+
+typedef struct Physics_82447E80 {
+    int pad0;
+    Body_82447E80 *body; /* 0x04 */
+} Physics_82447E80;
+
+typedef struct Actor_82447E80 {
+    char pad0[0x174];
+    Physics_82447E80 *physics; /* 0x174 */
+} Actor_82447E80;
+
+typedef struct Owner_82447E80 {
+    char pad0[0x40];
+    Actor_82447E80 **actor; /* 0x40 */
+} Owner_82447E80;
+
+typedef struct Source_82447E80 {
+    char pad0[0x24];
+    int tracked; /* 0x24 */
+} Source_82447E80;
+
 extern float lbl_831C78F0;
+extern double sqrt(double);
+extern __vector4 *fn_822B6A58(__vector4 *out, Source_82447E80 *source, int index);
 
-void fn_82447E80(unsigned int r3, unsigned int r4)
+int fn_82447E80(Owner_82447E80 *self, Source_82447E80 *source)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v13;
+    __vector4 feet[2];
+    __vector4 temp0;
+    __vector4 temp1;
+    __vector4 center;
+    __vector4 delta;
+    float radius;
+    int i;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r30 = r3;
-    r31 = r4;
-    if (((r11) == (0))) goto L_82447F64;
-    r5 = 19;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822B6A58(r3, r5);
-    r11 = r3;
-    r10 = ((unsigned int)stack) + (112);
-    r5 = 18;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r8 = (unsigned int)&lbl_831C78F0;
-    r11 = (unsigned int)&lbl_8218E218;
-    v0 = *(const __vector4 *)(r3);
-    r7 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)&lbl_8218E218;
-    r6 = 32;
-    r5 = (unsigned int)(*(const unsigned int *)((r10)));
-    f0 = (double)(*(const float *)((&lbl_831C78F0)));
-    r9 = 0;
-    *(__vector4 *)(r7) = v0;
-    r10 = ((unsigned int)stack) + (112);
-    f13 = (double)(*(const float *)(((char *)(r11) + (152))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (13736))));
-    f13 = (double)(float)(f0 * f13);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (372))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    v0 = *(const __vector4 *)(((const char *)(r8) + (32)));
-L_82447F1C:
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    if (((f0) >= (f12))) goto L_82447F54;
-    v13 = *(const __vector4 *)(r10);
-    r11 = ((unsigned int)stack) + (80);
-    v13 = __vsubfp(v13, v0);
-    *(__vector4 *)(r11) = v13;
-    f0 = (double)(*(const float *)((stack + (80))));
-    f11 = (double)(float)(f0 * f0);
-    f0 = (double)(*(const float *)((stack + (88))));
-    f0 = (double)(float)(f0 * f0 + f11);
-    if (((f0) > (f13))) goto L_82447F80;
-L_82447F54:
-    r9 = r9 + (1);
-    r10 = r10 + (16);
-    if (((int)(r9) < (int)(2))) goto L_82447F1C;
-L_82447F64:
-    r3 = 0;
-L_82447F68:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
-L_82447F80:
-    r3 = 1;
-    goto L_82447F68;
+    if (source->tracked != 0) {
+        feet[0] = *fn_822B6A58(&temp0, source, 0x13);
+        feet[1] = *fn_822B6A58(&temp1, source, 0x12);
+        center = (*self->actor)->physics->body->position;
+        radius = lbl_831C78F0 * 1.25f;
+        for (i = 0; i < 2; i++) {
+            if (feet[i].vector4_f32[1] < 0.2f) {
+                delta = __vsubfp(feet[i], center);
+                if ((float)sqrt(delta.vector4_f32[0] * delta.vector4_f32[0] +
+                                delta.vector4_f32[2] * delta.vector4_f32[2]) > radius) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
 }

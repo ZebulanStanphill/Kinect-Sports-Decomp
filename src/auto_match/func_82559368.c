@@ -1,68 +1,66 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct String_82559368 {
+    union {
+        char buffer[16];
+        char *pointer;
+    } data; /* 0x0 */
 
-extern int fn_82230300();
-extern unsigned int * fn_822402F8();
-extern int fn_825200F0();
-extern void fn_82522D98();
-extern int fn_82580A78();
-extern int fn_8265BF48();
-extern int fn_827D78D0();
-extern int fn_82A1E7D8();
-extern int fn_82A1EFC0();
-extern unsigned int lbl_83265A24;
+    unsigned int size;     /* 0x10 */
+    unsigned int capacity; /* 0x14 */
+    unsigned int pad_18;   /* 0x18 */
+} String_82559368;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Request_82559368 {
+    int pad_0[3];              /* 0x0 */
+    unsigned int id;           /* 0xc */
+    int pad_10;                /* 0x10 */
+    void **event;              /* 0x14 */
+    unsigned char pad_18[0x130]; /* 0x18 */
+} Request_82559368;
 
-void fn_82559368(undefined8 param_1,undefined8 param_2,undefined8 param_3,void *param_4)
+typedef struct Result_82559368 {
+    int value;
+} Result_82559368;
 
+extern void *lbl_83265A24;
+extern void fn_82230300(String_82559368 *string, int tidy, int size);
+extern unsigned int fn_8265BF48(const char *name, int seed);
+extern char *fn_825200F0(char *buffer, unsigned int *source);
+extern void fn_827D78D0(String_82559368 *out, void *table, const char *key, int length, int flags);
+extern void fn_822402F8(String_82559368 *dst, String_82559368 *src);
+extern void *fn_82522D98(unsigned int size);
+extern int fn_82A1E7D8(void *event);
+extern void XMemSet(void *dst, int value, unsigned int size);
+extern void fn_82559468(void);
+extern Result_82559368 *fn_82580A78(Result_82559368 *result, const char *path, int arg1, int arg2,
+                                    void (*callback)(void), Request_82559368 *context);
+
+void fn_82559368(const char *name, int arg1, int arg2, void *event)
 {
-  unsigned int stack0x0000002c = 0;
+    String_82559368 path;
+    unsigned int id;
+    Request_82559368 *request;
 
-  undefined4 uVar2;
-  int iVar3;
-  undefined8 uVar1;
-  undefined4 auStack_a0 [4];
-  undefined1 auStack_90 [32];
-  undefined4 **appuStack_70 [5];
-  uint uStack_5c;
-  undefined1 auStack_50 [40];
-  
-  fn_82230300(appuStack_70,0,0);
-  uVar2 = fn_8265BF48(param_1,0);
-  auStack_a0[0] = uVar2;
-  iVar3 = fn_825200F0((int)auStack_90,auStack_a0);
-  fn_827D78D0(auStack_50,lbl_83265A24,iVar3,0xffffffffffffffff,0);
-  fn_822402F8(appuStack_70,auStack_50);
-  fn_82230300(auStack_50,1,0);
-  uVar1 = 0x148;
-  fn_82522D98(0x148);
-  fn_82A1E7D8(param_4);
-  fn_82A1EFC0(uVar1,0,0x148);
-  *(undefined4 *)((int)uVar1 + 0xc) = uVar2;
-  *(void ***)((int)uVar1 + 0x14) = &param_4;
-  if (uStack_5c < 0x10) {
-    appuStack_70[0] = appuStack_70;
-  }
-  fn_82580A78(auStack_a0,appuStack_70[0],param_2,param_3,0xffffffff82559468,uVar1);
-  fn_82230300(appuStack_70,1,0);
-  return;
+    fn_82230300(&path, 0, 0);
+    id = fn_8265BF48(name, 0);
+    {
+        String_82559368 lookup;
+        char key[32];
+        unsigned int keyId = id;
+
+        fn_827D78D0(&lookup, lbl_83265A24, fn_825200F0(key, &keyId), -1, 0);
+        fn_822402F8(&path, &lookup);
+        fn_82230300(&lookup, 1, 0);
+    }
+    request = (Request_82559368 *)fn_82522D98(0x148);
+    fn_82A1E7D8(event);
+    XMemSet(request, 0, 0x148);
+    request->id = id;
+    request->event = &event;
+    {
+        Result_82559368 result;
+
+        fn_82580A78(&result, path.capacity >= 0x10 ? path.data.pointer : path.data.buffer, arg1, arg2,
+                    fn_82559468, request);
+    }
+    fn_82230300(&path, 1, 0);
 }

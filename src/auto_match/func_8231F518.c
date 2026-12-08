@@ -1,131 +1,139 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int DAT_821954d8;
-extern int NAN();
-extern int fn_822C72E0();
-extern unsigned char fn_8230C220();
-extern int fn_8231F730();
-extern void fn_823C2148();
-extern int fn_823CDBB0();
+typedef struct Actor_8231F518 {
+    char pad00[0x28];
+    int teamId;   /* 0x28 */
+    int playerId; /* 0x2c */
+    char pad30[0x80 - 0x30];
+    __vector4 position; /* 0x80 */
+} Actor_8231F518;
+
+typedef struct Animator_8231F518 {
+    char pad00[0x20];
+    void *player; /* 0x20 */
+} Animator_8231F518;
+
+typedef struct Owner_8231F518 {
+    char pad000[0x28];
+    int teamId;   /* 0x028 */
+    int playerId; /* 0x02c */
+    char pad030[0x114 - 0x30];
+    Animator_8231F518 *animator; /* 0x114 */
+} Owner_8231F518;
+
+typedef struct Ball_8231F518 {
+    char pad000[0x54];
+    unsigned int holder; /* 0x054 */
+    unsigned int state;  /* 0x058 */
+    char pad05c[0xa18 - 0x5c];
+    char tracker[0x10]; /* 0xa18 */
+} Ball_8231F518;
+
+typedef struct Pass_8231F518 {
+    unsigned char lob;  /* 0x00 */
+    unsigned char fake; /* 0x01 */
+    char pad02[0x10 - 0x2];
+    __vector4 target;   /* 0x10 */
+    int delay;          /* 0x20 */
+    int receiverTeam;   /* 0x24 */
+    int receiverPlayer; /* 0x28 */
+    int count;          /* 0x2c */
+} Pass_8231F518;
+
+typedef struct PlayerId_8231F518 {
+    int teamId;   /* 0x0 */
+    int playerId; /* 0x4 */
+} PlayerId_8231F518;
+
+typedef struct ThrowIn_8231F518 {
+    char pad00[0xc];
+    Owner_8231F518 *owner; /* 0x0c */
+    Ball_8231F518 *ball;   /* 0x10 */
+    char pad14[0x40 - 0x14];
+    Actor_8231F518 *receiver;  /* 0x40 */
+    Actor_8231F518 *preferred; /* 0x44 */
+    float delay;               /* 0x48 */
+    unsigned int passes;       /* 0x4c */
+    unsigned char started;     /* 0x50 */
+} ThrowIn_8231F518;
+
 extern unsigned int lbl_83265A28;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+extern void fn_822C72E0(void *player, const char *name);
+extern void fn_823CDBB0(Ball_8231F518 *ball, int teamId, int playerId, __vector4 *target, Pass_8231F518 *pass,
+                        int flags);
+extern void fn_823C2148(Ball_8231F518 *ball, unsigned char active, unsigned char reset);
+extern Actor_8231F518 *fn_8231F730(ThrowIn_8231F518 *self, Actor_8231F518 *excluded);
+extern void fn_8230C220(void *tracker, PlayerId_8231F518 *id);
 
-undefined8 fn_8231F518(double param_1,int param_2)
-
+static __forceinline float RandomRange(float low, float high)
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  uint uVar6;
-  int in_r0;
-  int iVar7;
-  undefined8 uVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  undefined4 uVar13;
-  undefined4 uVar14;
-  undefined4 uVar15;
-  uint uStack_50;
-  undefined4 uStack_4c;
-  undefined1 auStack_40 [16];
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  
-  uVar8 = 1;
-  dVar11 = 0.0;
-  if (*(int *)(param_2 + 0x48) != 0) {
-    dVar9 = (double)(float)((double)*(float *)(param_2 + 0x48) - param_1);
-    dVar12 = -dVar9;
-    dVar10 = dVar11;
-    if (*(float *)(&DAT_821954d8 + ((uint)(byte)((dVar12 < 0.0) << 2) | (uint)NAN(dVar12) << 2)) <
-        0.0) {
-      dVar10 = dVar9;
+    union {
+        unsigned int bits;
+        float value;
+    } random;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return (random.value - 1.0f) * (high - low) + low;
+}
+
+int fn_8231F518(ThrowIn_8231F518 *self, float delta)
+{
+    int result = 1;
+
+    if (*(unsigned int *)&self->delay != 0) {
+        float time = self->delay - delta;
+
+        self->delay = -time >= 0.0f ? 0.0f : time;
     }
-    *(float *)(param_2 + 0x48) = (float)dVar10;
-  }
-  if ((*(float *)(param_2 + 0x48) == 0.0) || (*(char *)(param_2 + 0x50) != '\0')) {
-    iVar1 = *(int *)(param_2 + 0x4c);
-    if (iVar1 == 0) {
-      if (*(char *)(param_2 + 0x50) == '\0') {
-        *(undefined1 *)(param_2 + 0x50) = 1;
-        *(undefined4 *)(param_2 + 0x48) = 0x3f400000;
-        fn_822C72E0(*(void **)(*(int *)(*(int *)(param_2 + 0xc) + 0x114) + 0x20),"throwin");
-      }
-      else if (*(float *)(param_2 + 0x48) == 0.0) {
-        iVar1 = *(int *)(param_2 + 0x40);
-        uStack_24 = 1;
-        uVar8 = 0;
-        iVar7 = *(int *)(param_2 + 0xc);
-        uVar2 = *(undefined4 *)(param_2 + 0x10);
-        uStack_30 = 0;
-        uStack_2c = *(undefined4 *)(iVar1 + 0x28);
-        puVar4 = (undefined4 *)(iVar1 + 0x80U & 0xfffffff0);
-        uVar13 = puVar4[1];
-        uVar14 = puVar4[2];
-        uVar15 = puVar4[3];
-        uStack_28 = *(undefined4 *)(iVar1 + 0x2c);
-        (*((unsigned char *)(&(uStack_50)) + 1)) = (*((unsigned char *)(&(uStack_50)) + 1)) & 0xffff;
-        uStack_50 = (uint)(*((unsigned char *)(&(uStack_50)) + 1));
-        uVar3 = *(undefined4 *)(iVar7 + 0x2c);
-        puVar5 = (undefined4 *)((uint)(auStack_40 + in_r0) & 0xfffffff0);
-        *puVar5 = *puVar4;
-        puVar5[1] = uVar13;
-        puVar5[2] = uVar14;
-        puVar5[3] = uVar15;
-        fn_823CDBB0(uVar2,*(undefined4 *)(iVar7 + 0x28),uVar3,auStack_40,&uStack_50,1);
-        fn_823C2148(*(void **)(param_2 + 0x10),'\0','\x01');
-      }
+    if (self->delay == 0.0f || self->started) {
+        unsigned int passes = self->passes;
+
+        if (passes == 0) {
+            if (!self->started) {
+                self->started = 1;
+                self->delay = 0.75f;
+                fn_822C72E0(self->owner->animator->player, "throwin");
+            } else if (self->delay == 0.0f) {
+                Actor_8231F518 *receiver = self->receiver;
+                Pass_8231F518 pass;
+
+                pass.count = 1;
+                result = 0;
+                pass.delay = 0;
+                pass.lob = 0;
+                pass.fake = 0;
+                pass.receiverTeam = receiver->teamId;
+                pass.target = receiver->position;
+                pass.receiverPlayer = receiver->playerId;
+                fn_823CDBB0(self->ball, self->owner->teamId, self->owner->playerId, &pass.target, &pass, 1);
+                fn_823C2148(self->ball, 0, 1);
+            }
+        } else {
+            Actor_8231F518 *next = self->preferred;
+
+            if (next == 0 || passes != 1) {
+                next = fn_8231F730(self, self->receiver);
+            }
+            if (next != 0) {
+                self->passes = passes - 1;
+                self->receiver = next;
+                self->delay = RandomRange(0.25f, 0.25f);
+            } else {
+                self->delay = 0.0f;
+                self->passes = 0;
+            }
+        }
     }
-    else {
-      iVar7 = *(int *)(param_2 + 0x44);
-      if ((iVar7 == 0) || (iVar1 != 1)) {
-        iVar7 = fn_8231F730(param_2,*(undefined4 *)(param_2 + 0x40));
-      }
-      if (iVar7 == 0) {
-        *(float *)(param_2 + 0x48) = (float)dVar11;
-        *(undefined4 *)(param_2 + 0x4c) = 0;
-      }
-      else {
-        *(int *)(param_2 + 0x4c) = iVar1 + -1;
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        uVar6 = lbl_83265A28 & 0x7fffff;
-        *(int *)(param_2 + 0x40) = iVar7;
-        *(float *)(param_2 + 0x48) =
-             (float)((double)((float)(uVar6 | 0x3f800000) - 1.0) * dVar11 + 0.25);
-      }
+    if (self->ball->state != 0x11 && self->ball->holder != 0x11) {
+        PlayerId_8231F518 id;
+
+        id.teamId = self->owner->teamId;
+        id.playerId = self->owner->playerId;
+        fn_8230C220(self->ball->tracker, &id);
     }
-  }
-  iVar1 = *(int *)(param_2 + 0x10);
-  if ((*(int *)(iVar1 + 0x58) != 0x11) && (*(int *)(iVar1 + 0x54) != 0x11)) {
-    uStack_50 = *(uint *)(*(int *)(param_2 + 0xc) + 0x28);
-    uStack_4c = *(undefined4 *)(*(int *)(param_2 + 0xc) + 0x2c);
-    fn_8230C220((void *)(iVar1 + 0xa18),&uStack_50);
-  }
-  return uVar8;
+    return result;
 }

@@ -1,89 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+// Clips a segment against the plane lbl_831E7680 / lbl_82192438[18] in the space of the matrix
+// lbl_83296890: on a hit, moves `end` to the hit point and optionally writes the transformed
+// plane normal (w cleared). Returns whether the segment crosses the plane.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82539A00(__vector4, double, __vector4, __vector4, unsigned int);
-extern unsigned int lbl_82192438[];
-extern unsigned int lbl_831E7680[];
-extern float lbl_83296890;
+typedef __declspec(align(16)) struct Matrix_82531758 {
+    __vector4 r[4];
+} Matrix_82531758;
 
-__vector4 fn_82531758(unsigned int r3, unsigned int r4, unsigned int r5)
+__vector4 __VMXGetReg(int n);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+
+int fn_82539A00(const __vector4 *normal, float distance, const __vector4 *origin,
+                const __vector4 *direction, float *t);
+
+extern Matrix_82531758 lbl_83296890;
+extern const float lbl_82192438[];
+extern __vector4 lbl_831E7680;
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_82531758 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[272];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r31;
-    double f1;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v67, v77;
+    __vector4 x, y, z, result, zero, mask;
 
-    r11 = (unsigned int)&lbl_83296890;
-    v12 = *(const __vector4 *)(r3);
-    r10 = 32;
-    v11 = *(const __vector4 *)(r4);
-    r11 = (unsigned int)&lbl_83296890;
-    v0 = __vspltw(v12, 0x2);
-    r8 = 48;
-    v5 = __vspltw(v11, 0x2);
-    r7 = 16;
-    v30 = __vspltw(v12, 0x1);
-    v2 = __vspltw(v11, 0x1);
-    v13 = v77;
-    v9 = __vspltw(v12, 0x0);
-    v4 = v67;
-    v8 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v10 = __vspltw(v11, 0x0);
-    v7 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    v3 = v67;
-    v1 = __vmaddfp(v8, v0, v7);
-    v6 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v31 = __vmaddfp(v8, v5, v7);
-    v5 = *(const __vector4 *)(r11);
-    v0 = v77;
-    r10 = ((unsigned int)stack) + (96);
-    r31 = ((unsigned int)stack) + (112);
-    r8 = (unsigned int)&lbl_82192438;
-    r9 = r5;
-    r5 = (unsigned int)&lbl_82192438;
-    r11 = (unsigned int)&lbl_831E7680;
-    r7 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)&lbl_831E7680;
-    r6 = ((unsigned int)stack) + (96);
-    f1 = (double)(*(const float *)(((char *)(r5) + (72))));
-    r3 = r8;
-    v1 = __vmaddfp(v30, v6, v1);
-    r5 = ((unsigned int)stack) + (112);
-    v2 = __vmaddfp(v2, v6, v31);
-    v9 = __vmaddfp(v9, v5, v1);
-    v10 = __vmaddfp(v10, v5, v2);
-    v4 = __vsel(v9, v13, v4);
-    v13 = __vsel(v10, v0, v3);
-    v0 = v4;
-    v13 = __vsubfp(v13, v0);
-    *(__vector4 *)(r31) = v0;
-    *(__vector4 *)(r10) = v13;
-    r3 = (unsigned int)fn_82539A00(v1, f1, v2, v3, r3);
-    if (((r3) == (0))) goto L_8253187C;
-    r11 = ((unsigned int)stack) + (80);
-    v13 = __vsubfp(v11, v12);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r4) = v0;
-    if (((r9) == (0))) goto L_82531874;
-    v0 = *(const __vector4 *)(r8);
-    v12 = v67;
-    v13 = v77;
-    v10 = __vspltw(v0, 0x2);
-    v11 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x0);
-    v10 = __vmaddfp(v8, v10, v7);
-    v11 = __vmaddfp(v11, v6, v10);
-    v0 = __vmaddfp(v0, v5, v11);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r9) = v12;
-L_82531874:
-    r3 = 1;
-    goto L_82531880;
-L_8253187C:
-    r3 = 0;
-L_82531880:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(result, zero, mask);
+}
+
+int fn_82531758(const __vector4 *start, __vector4 *end, __vector4 *normalOut)
+{
+    Matrix_82531758 m;
+    __vector4 a, b, dir;
+    float t;
+
+    m.r[0] = lbl_83296890.r[0];
+    m.r[1] = lbl_83296890.r[1];
+    m.r[2] = lbl_83296890.r[2];
+    m.r[3] = lbl_83296890.r[3];
+    a = Transform3(*start, m);
+    b = Transform3(*end, m);
+    dir = __vsubfp(b, a);
+    if (fn_82539A00(&lbl_831E7680, lbl_82192438[18], &a, &dir, &t) != 0) {
+        *end = __vmaddfp(__vsubfp(*end, *start), __vspltw(__lvlx(&t, 0), 0), *start);
+        if (normalOut != 0) {
+            *normalOut = Transform3(lbl_831E7680, m);
+        }
+        return 1;
+    }
+    return 0;
 }

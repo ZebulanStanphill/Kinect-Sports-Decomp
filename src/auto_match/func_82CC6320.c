@@ -1,128 +1,111 @@
-void fn_82CC6320(int param_1,__int64 param_2,__int64 param_3)
+typedef struct Format_82CC6320 {
+    int pad00;
+    int width; /* 0x04 */
+} Format_82CC6320;
 
+typedef struct Scaler_82CC6320 {
+    unsigned char pad00[0x20];
+    int dstWidth; /* 0x20 */
+    unsigned char pad24[0x30 - 0x24];
+    Format_82CC6320 *srcFormat; /* 0x30 */
+    unsigned char *src;         /* 0x34 */
+    unsigned char pad38[0x40 - 0x38];
+    unsigned char *dst; /* 0x40 */
+} Scaler_82CC6320;
+
+void fn_82CC6320(Scaler_82CC6320 *scaler, int rowStart, int rowEnd)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  __int64 lVar12;
-  unsigned char *puVar13;
-  __int64 lVar14;
-  unsigned __int64 uVar15;
-  __int64 lVar16;
-  unsigned __int64 uVar17;
-  unsigned int uVar18;
-  int iVar19;
-  __int64 lVar20;
-  
-  iVar4 = (int)param_2;
-  uVar11 = *(unsigned int *)(param_1 + 0x20);
-  uVar8 = *(unsigned int *)(*(int *)(param_1 + 0x30) + 4);
-  lVar2 = ((unsigned __int64)uVar8 & 0x7fffffff) * 2;
-  uVar18 = (int)(((unsigned __int64)uVar8 & 0x1ffffff) << 7) / (int)uVar11;
-  uVar17 = (lVar2 - 7U & 0x3ffffff) << 6;
-  uVar15 = ((unsigned __int64)uVar18 & 0x7fffffff) << 1;
-  trapWord(6,(unsigned __int64)uVar11,0);
-  iVar3 = (int)lVar2;
-  trapWord(6,uVar15,0);
-  lVar16 = (__int64)((int)uVar17 / (int)uVar15) + -1;
-  trapWord(5,uVar15 & ~(((uVar17 & 0x7fffffff) << 1 | (lVar2 - 7U & 0x3ffffff) >> 0x19) - 1),0xffff)
-  ;
-  trapWord(5,(unsigned __int64)uVar11 &
-             ~((((unsigned __int64)uVar8 & 0xffffff) << 8 | ((unsigned __int64)uVar8 & 0x1ffffff) >> 0x18) - 1),
-           0xffff);
-  lVar14 = (__int64)((int)uVar11 >> 1) + (unsigned __int64)((int)uVar11 < 0 && (uVar11 & 1) != 0);
-  uVar18 = 0xffffffffU - ((int)uVar18 >> 0x1f) & uVar18;
-  lVar12 = (__int64)iVar3 * (__int64)iVar4 + (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-  if (iVar4 < (int)param_3) {
-    param_3 = param_3 - param_2;
-    puVar13 = (unsigned char *)(uVar11 * 2 * iVar4 + *(int *)(param_1 + 0x40) + -1);
-    do {
-      uVar11 = 0;
-      iVar4 = (int)lVar12;
-      if (0 < (int)lVar16) {
-        lVar20 = lVar16;
-        do {
-          uVar8 = (int)uVar11 >> 6 & 0xfffffffe;
-          uVar10 = uVar11 + uVar18;
-          uVar9 = uVar10 & 0xff;
-          puVar13[1] = (char)((int)((unsigned int)*(unsigned char *)(uVar8 + iVar4) * (0x80 - (uVar11 & 0x7f)) +
-                                   (unsigned int)*(unsigned char *)(iVar4 + 2 + uVar8) * (uVar11 & 0x7f)) >> 7);
-          uVar8 = (int)uVar10 >> 6 & 0xfffffffe;
-          uVar1 = (int)uVar10 >> 6 & 0xfffffffc;
-          uVar11 = uVar10 + uVar18;
-          puVar13[3] = (char)((int)((unsigned int)*(unsigned char *)(uVar8 + iVar4) * (0x80 - (uVar10 & 0x7f)) +
-                                   (unsigned int)*(unsigned char *)(iVar4 + 2 + uVar8) * (uVar10 & 0x7f)) >> 7);
-          puVar13[2] = (char)(*(unsigned char *)(iVar4 + 5 + uVar1) * uVar9 +
-                              (unsigned int)*(unsigned char *)(iVar4 + 1 + uVar1) * (0x100 - uVar9) >> 8);
-          puVar13[4] = (char)(*(unsigned char *)(iVar4 + 7 + uVar1) * uVar9 +
-                              (unsigned int)*(unsigned char *)(iVar4 + 3 + uVar1) * (0x100 - uVar9) >> 8);
-          puVar13 = puVar13 + 4;
-          lVar20 = lVar20 + -1;
-        } while (lVar20 != 0);
-      }
-      if ((int)lVar16 < (int)lVar14) {
-        lVar20 = lVar14 - lVar16;
-        do {
-          uVar8 = (int)uVar11 >> 6 & 0xfffffffe;
-          iVar7 = uVar8 + 2;
-          if (iVar3 < (int)uVar8) {
-            uVar8 = iVar3 - 1;
-          }
-          if (iVar3 < iVar7) {
-            iVar7 = iVar3 + -1;
-          }
-          uVar9 = uVar11 + uVar18;
-          puVar13[1] = (char)((int)((unsigned int)*(unsigned char *)(uVar8 + iVar4) * (0x80 - (uVar11 & 0x7f)) +
-                                   (unsigned int)*(unsigned char *)(iVar7 + iVar4) * (uVar11 & 0x7f)) >> 7);
-          uVar11 = (int)uVar9 >> 6 & 0xfffffffe;
-          iVar7 = uVar11 + 2;
-          if (iVar3 < (int)uVar11) {
-            uVar11 = iVar3 - 1;
-          }
-          if (iVar3 < iVar7) {
-            iVar7 = iVar3 + -1;
-          }
-          uVar8 = (int)uVar9 >> 6 & 0xfffffffc;
-          iVar6 = uVar8 + 1;
-          uVar1 = uVar9 & 0xff;
-          puVar13[3] = (char)((int)((unsigned int)*(unsigned char *)(uVar11 + iVar4) * (0x80 - (uVar9 & 0x7f)) +
-                                   (unsigned int)*(unsigned char *)(iVar7 + iVar4) * (uVar9 & 0x7f)) >> 7);
-          iVar19 = uVar8 + 3;
-          iVar5 = uVar8 + 5;
-          iVar7 = uVar8 + 7;
-          if (iVar3 < iVar6) {
-            iVar6 = iVar3 + -1;
-          }
-          if (iVar3 < iVar19) {
-            iVar19 = iVar3 + -1;
-          }
-          if (iVar3 < iVar5) {
-            iVar5 = iVar3 + -1;
-          }
-          if (iVar3 < iVar7) {
-            iVar7 = iVar3 + -1;
-          }
-          uVar11 = uVar9 + uVar18;
-          puVar13[2] = (char)((unsigned int)*(unsigned char *)(iVar6 + iVar4) * (0x100 - uVar1) +
-                              *(unsigned char *)(iVar5 + iVar4) * uVar1 >> 8);
-          puVar13 = puVar13 + 4;
-          *puVar13 = (char)((unsigned int)*(unsigned char *)(iVar19 + iVar4) * (0x100 - uVar1) +
-                            *(unsigned char *)(iVar7 + iVar4) * uVar1 >> 8);
-          lVar20 = lVar20 + -1;
-        } while (lVar20 != 0);
-      }
-      param_3 = param_3 + -1;
-      lVar12 = lVar12 + lVar2;
-    } while (param_3 != 0);
-  }
-  return;
-}
+    int dstWidth = scaler->dstWidth;
+    int srcWidth = scaler->srcFormat->width;
+    int srcStride = srcWidth * 2;
+    int step = (srcWidth << 7) / dstWidth;
+    int interpolated = ((srcStride - 7) << 6) / (step * 2) - 1;
+    int pairs = dstWidth / 2;
+    int dstStride = dstWidth * 2;
+    unsigned char *src;
+    unsigned char *dst;
+    int row;
+    int i;
+    int pos;
+    int luma;
+    int chroma;
+    int a;
+    int b;
+    int c1;
+    int c3;
+    int c5;
+    int c7;
+    int frac;
+    int weight;
 
+    if (step < 0) {
+        step = 0;
+    }
+    src = scaler->src + srcStride * rowStart;
+    dst = scaler->dst + dstStride * rowStart;
+    for (row = rowStart; row < rowEnd; row++) {
+        pos = 0;
+        for (i = 0; i < interpolated; i++) {
+            luma = (pos >> 6) & ~1;
+            dst[0] = (unsigned char)((src[luma] * (128 - (pos & 0x7f)) + src[luma + 2] * (pos & 0x7f)) >> 7);
+            pos += step;
+            luma = (pos >> 6) & ~1;
+            chroma = (pos >> 6) & ~3;
+            dst[2] = (unsigned char)((src[luma] * (128 - (pos & 0x7f)) + src[luma + 2] * (pos & 0x7f)) >> 7);
+            dst[1] =
+                (unsigned char)((src[chroma + 5] * (pos & 0xff) + src[chroma + 1] * (256 - (pos & 0xff))) >>
+                                8);
+            dst[3] =
+                (unsigned char)((src[chroma + 7] * (pos & 0xff) + src[chroma + 3] * (256 - (pos & 0xff))) >>
+                                8);
+            pos += step;
+            dst += 4;
+        }
+        for (i = interpolated; i < pairs; i++) {
+            frac = pos & 0x7f;
+            a = (pos >> 6) & ~1;
+            b = a + 2;
+            if (a > srcStride) {
+                a = srcStride - 1;
+            }
+            if (b > srcStride) {
+                b = srcStride - 1;
+            }
+            dst[0] = (unsigned char)((src[a] * (128 - frac) + src[b] * frac) >> 7);
+            pos += step;
+            frac = pos & 0x7f;
+            a = (pos >> 6) & ~1;
+            b = a + 2;
+            if (a > srcStride) {
+                a = srcStride - 1;
+            }
+            if (b > srcStride) {
+                b = srcStride - 1;
+            }
+            dst[2] = (unsigned char)((src[a] * (128 - frac) + src[b] * frac) >> 7);
+            chroma = (pos >> 6) & ~3;
+            weight = pos & 0xff;
+            c1 = chroma + 1;
+            c3 = chroma + 3;
+            c5 = chroma + 5;
+            c7 = chroma + 7;
+            if (c1 > srcStride) {
+                c1 = srcStride - 1;
+            }
+            if (c3 > srcStride) {
+                c3 = srcStride - 1;
+            }
+            if (c5 > srcStride) {
+                c5 = srcStride - 1;
+            }
+            if (c7 > srcStride) {
+                c7 = srcStride - 1;
+            }
+            dst[1] = (unsigned char)((src[c1] * (256 - weight) + src[c5] * weight) >> 8);
+            dst[3] = (unsigned char)((src[c3] * (256 - weight) + src[c7] * weight) >> 8);
+            pos += step;
+            dst += 4;
+        }
+        src += srcStride;
+    }
+}

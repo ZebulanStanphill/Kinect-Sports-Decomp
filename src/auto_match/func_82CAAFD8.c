@@ -1,66 +1,69 @@
-extern int fn_82C53960();
-extern int fn_82C53970();
+typedef struct Node_82CAAFD8 { struct Node_82CAAFD8 *next; struct Node_82CAAFD8 *prev; } Node_82CAAFD8;
+typedef struct List_82CAAFD8 {
+  Node_82CAAFD8 *w[6];
+} List_82CAAFD8;
+typedef struct L_82CAAFD8 {
+  Node_82CAAFD8 *a;
+  int b;
+  Node_82CAAFD8 *c;
+  Node_82CAAFD8 *d;
+  int e;
+  int n;
+} L_82CAAFD8;
+extern Node_82CAAFD8 *fn_82C53960();
+extern void fn_82C53970();
 
-
-unsigned __int64 fn_82CAAFD8(unsigned int *param_1,int param_2)
-
+int fn_82CAAFD8(L_82CAAFD8 *l, int n)
 {
-  unsigned __int64 uVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  __int64 lVar6;
-  
-  puVar2 = (unsigned int *)0x0;
-  if (param_1 == (unsigned int *)0x0) {
-    uVar1 = 0xfffffffffffffffd;
-  }
-  else {
-    puVar4 = param_1 + -1;
-    lVar6 = 6;
-    do {
-      puVar4 = puVar4 + 1;
-      *puVar4 = 0;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    puVar3 = param_1 + 2;
-    param_1[5] = param_2;
-    param_1[4] = 0;
-    iVar5 = 0;
-    puVar4 = puVar3;
-    if (0 < param_2) {
-      do {
-        puVar2 = (unsigned int *)fn_82C53960(8,0);
-        if (puVar2 == (unsigned int *)0x0) {
-          puVar2 = (unsigned int *)*puVar3;
-          while (puVar2 != (unsigned int *)0x0) {
-            puVar2 = (unsigned int *)*puVar2;
-            fn_82C53970();
-          }
-          puVar2 = (unsigned int *)*param_1;
-          *puVar3 = 0;
-          while (puVar2 != (unsigned int *)0x0) {
-            puVar2 = (unsigned int *)*puVar2;
-            fn_82C53970();
-          }
-          *param_1 = 0;
-          return 0xfffffffffffffff7;
-        }
-        *puVar2 = 0;
-        iVar5 = iVar5 + 1;
-        puVar2[1] = 0;
-        puVar2[1] = 0;
-        *puVar4 = puVar2;
-        puVar4 = puVar2;
-      } while (iVar5 < param_2);
-    }
-    param_1[3] = puVar2;
-    *puVar2 = 0;
-    uVar1 = 0;
-    param_1[1] = 0;
-    *param_1 = 0;
-  }
-  return uVar1;
-}
+  Node_82CAAFD8 *node;
+  Node_82CAAFD8 *p;
+  Node_82CAAFD8 *nx;
+  Node_82CAAFD8 **q;
+  int i;
+  int *z;
 
+  node = 0;
+  if (l == 0) {
+    return -3;
+  }
+  for (i = 0; i < 6; i++) {
+    ((int *)l)[i] = 0;
+  }
+  l->n = n;
+  l->e = 0;
+  q = &l->c;
+  i = 0;
+  if (n > 0) {
+    do {
+      node = fn_82C53960(8, 0);
+      if (node == 0) {
+        p = l->c;
+        while (p != 0) {
+          nx = p->next;
+          fn_82C53970(p);
+          p = nx;
+        }
+        p = l->a;
+        l->c = 0;
+        while (p != 0) {
+          nx = p->next;
+          fn_82C53970(p);
+          p = nx;
+        }
+        l->a = 0;
+        return -9;
+      }
+      node->next = 0;
+      i++;
+      node->prev = 0;
+      node->prev = 0;
+      *q = node;
+      q = &node->next;
+    } while (i < n);
+  }
+  l->d = node;
+  node->next = 0;
+  l->b = 0;
+  l->a = 0;
+  return 0;
+}

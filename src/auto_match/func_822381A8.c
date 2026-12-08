@@ -1,95 +1,111 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern void fn_8223A630();
-extern void fn_8223A748();
-extern unsigned __int64 fn_8223B688();
-extern int fn_825145D0();
-extern unsigned int lbl_83297820;
-extern int memcpy();
+typedef struct String_822381A8 {
+    int words[7];
+} String_822381A8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Desc_822381A8 {
+    int a;
+    int b;
+    unsigned char bytes[8];
+    String_822381A8 name;
+    int c;
+    int d;
+} Desc_822381A8;
 
-int fn_822381A8(int param_1,undefined4 param_2,int param_3)
+typedef struct Node_822381A8 Node_822381A8;
+struct Node_822381A8 {
+    int pad0;
+    Node_822381A8 *left;
+    Node_822381A8 *right;
+    int padC;
+    unsigned int key;
+};
 
+typedef struct Registry_822381A8 {
+    int pad0;
+    Node_822381A8 *root;
+} Registry_822381A8;
+
+typedef struct Obj_822381A8 {
+    int z0;
+    int z4;
+    int z8;
+    int padC;
+    unsigned int key;
+    Desc_822381A8 desc;
+} Obj_822381A8;
+
+extern void fn_8223B688(String_822381A8 *self, const String_822381A8 *src);
+extern Registry_822381A8 *fn_825145D0(void);
+extern void fn_8223A748(Node_822381A8 **tree, Obj_822381A8 *obj, Node_822381A8 *parent, unsigned char left);
+extern void fn_8223A630(Node_822381A8 **tree, Obj_822381A8 *obj);
+extern Registry_822381A8 *lbl_83297820;
+
+static __forceinline void CopyDesc_822381A8(Desc_822381A8 *dst, const Desc_822381A8 *src)
 {
-  void *pvVar1;
-  undefined4 *puVar2;
-  void *pvVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  void *pvVar6;
-  bool bVar7;
-  void *pvVar8;
-  void *pvVar9;
-  bool bVar10;
-  
-  puVar2 = (undefined4 *)param_1;
-  puVar2[4] = param_2;
-  *puVar2 = 0;
-  puVar2[1] = 0;
-  puVar2[2] = 0;
-  puVar5 = (undefined4 *)param_3;
-  puVar2[5] = *puVar5;
-  puVar2[6] = puVar5[1];
-  memcpy(param_1 + 0x1c,param_3 + 8,8);
-  fn_8223B688(param_1 + 0x24,param_3 + 0x10);
-  iVar4 = lbl_83297820;
-  bVar7 = lbl_83297820 == 0;
-  puVar2[0x10] = puVar5[0xb];
-  puVar2[0x11] = puVar5[0xc];
-  if (bVar7) {
-    iVar4 = fn_825145D0();
-  }
-  pvVar9 = (void *)(iVar4 + 4);
-  bVar7 = false;
-  pvVar6 = (void *)0x0;
-  pvVar8 = (void *)0x0;
-  bVar10 = true;
-  pvVar3 = pvVar9;
-  if (*(void **)(iVar4 + 4) != (void *)0x0) {
-    pvVar1 = *(void **)(iVar4 + 4);
-    do {
-      pvVar3 = pvVar1;
-      bVar10 = (uint)puVar2[4] < *(uint *)((int)pvVar3 + 0x10);
-      if (bVar10) {
-        pvVar1 = *(void **)((int)pvVar3 + 4);
-      }
-      else {
-        pvVar1 = *(void **)((int)pvVar3 + 8);
-        pvVar8 = pvVar3;
-      }
-    } while (pvVar1 != (void *)0x0);
-    if ((pvVar8 != (void *)0x0) && ((uint)puVar2[4] <= *(uint *)((int)pvVar8 + 0x10))) {
-      bVar10 = false;
-      goto LAB_822382a8;
+    dst->a = src->a;
+    dst->b = src->b;
+    memcpy(dst->bytes, src->bytes, 8);
+    fn_8223B688(&dst->name, &src->name);
+}
+
+Obj_822381A8 *fn_822381A8(Obj_822381A8 *self, unsigned int key, const Desc_822381A8 *desc)
+{
+    Registry_822381A8 *reg;
+    Node_822381A8 **tree;
+    Node_822381A8 *node;
+    Node_822381A8 *parent;
+    Node_822381A8 *found;
+    Node_822381A8 *next;
+    Node_822381A8 *where;
+    unsigned char left;
+    unsigned char addLeft;
+    unsigned char insert;
+
+    self->key = key;
+    self->z0 = 0;
+    self->z4 = 0;
+    self->z8 = 0;
+    CopyDesc_822381A8(&self->desc, desc);
+    reg = lbl_83297820;
+    self->desc.c = desc->c;
+    self->desc.d = desc->d;
+    if (reg == 0) {
+        reg = fn_825145D0();
     }
-  }
-  pvVar6 = pvVar3;
-  bVar7 = bVar10;
-  bVar10 = true;
-LAB_822382a8:
-  if (bVar10) {
-    fn_8223A748(pvVar9,puVar2,pvVar6,bVar7);
-    fn_8223A630(pvVar9,puVar2);
-  }
-  return param_1;
+    tree = &reg->root;
+    node = *tree;
+    addLeft = 0;
+    where = 0;
+    parent = (Node_822381A8 *)tree;
+    found = 0;
+    left = 1;
+    if (node != 0) {
+        key = self->key;
+        do {
+            parent = node;
+            left = key < node->key;
+            if (left) {
+                next = node->left;
+            } else {
+                next = node->right;
+                found = node;
+            }
+            node = next;
+        } while (next != 0);
+        if (found != 0 && found->key >= key) {
+            insert = 0;
+            goto done;
+        }
+    }
+    addLeft = left;
+    where = parent;
+    insert = 1;
+done:
+    if (insert) {
+        fn_8223A748(tree, self, where, addLeft);
+        fn_8223A630(tree, self);
+    }
+    return self;
 }

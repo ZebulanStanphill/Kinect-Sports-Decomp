@@ -1,92 +1,133 @@
-#include "xdk/vectorintrinsics.h"
+// Havok: after a TOI solve, entities whose status byte is 1 or 2 get their transform recomputed at t1
+// (hkSweptTransformUtil::calcTransAtT1), entities with status 8 or 2 copy their solved velocities back
+// from the velocity accumulators (angular velocity rotated back to world space).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82CE6010();
-extern unsigned int lbl_82132D00[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
 
-void fn_82DB5620(unsigned int r3, unsigned int r4, unsigned int r5)
+extern const __vector4 lbl_82132D00;    /* Havok's zero vector */
+
+typedef struct Rotation_82DB5620 {
+    __vector4 col[3];
+} Rotation_82DB5620;
+
+typedef struct Transform_82DB5620 {
+    Rotation_82DB5620 rotation;
+    __vector4 translation;
+} Transform_82DB5620;
+
+typedef struct SweptTransform_82DB5620 {
+    __vector4 centerOfMass0;        /* 0x00 */
+    __vector4 centerOfMass1;        /* 0x10 */
+    __vector4 rotation0;            /* 0x20 */
+    __vector4 rotation1;            /* 0x30 */
+    __vector4 centerOfMassLocal;    /* 0x40 */
+} SweptTransform_82DB5620;
+
+typedef struct MotionState_82DB5620 {
+    Transform_82DB5620 transform;           /* 0x00 */
+    SweptTransform_82DB5620 sweptTransform; /* 0x40 */
+} MotionState_82DB5620;
+
+typedef struct Motion_82DB5620 {
+    char pad0[0x10];
+    MotionState_82DB5620 motionState;       /* 0x10 */
+    char padA0[0x30];
+    __vector4 linearVelocity;               /* 0xd0 */
+    __vector4 angularVelocity;              /* 0xe0 */
+} Motion_82DB5620;
+
+typedef struct Entity_82DB5620 {
+    char pad0[0xa4];
+    unsigned int solverData;                /* 0xa4 */
+    char padA8[0x38];
+    Motion_82DB5620 motion;                 /* 0xe0 */
+} Entity_82DB5620;
+
+typedef struct Accumulator_82DB5620 {
+    char pad0[0x10];
+    __vector4 linearVel;                    /* 0x10 */
+    __vector4 angularVel;                   /* 0x20 */
+    char pad30[0x20];
+    Rotation_82DB5620 coreFromWorld;        /* 0x50 */
+} Accumulator_82DB5620;
+
+typedef struct Velocity_82DB5620 {
+    char pad0[0x10];
+    __vector4 value;                        /* 0x10 */
+} Velocity_82DB5620;
+
+typedef struct Island_82DB5620 {
+    char pad0[0x48];
+    Entity_82DB5620 **entities;             /* 0x48 */
+    int numEntities;                        /* 0x4c */
+} Island_82DB5620;
+
+typedef struct Status_82DB5620 {
+    unsigned char *data;
+} Status_82DB5620;
+
+typedef struct Solver_82DB5620 {
+    char pad0[0xc];
+    char *accumulators;                     /* 0x0c */
+    char pad10[0x8];
+    Velocity_82DB5620 *velocities;          /* 0x18 */
+} Solver_82DB5620;
+
+void fn_82CE6010(Rotation_82DB5620 *self, const __vector4 *q);
+
+static __forceinline void RotatedDir(__vector4 *self, const Rotation_82DB5620 *r, const __vector4 *b)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 r0 = __vmulfp(__vspltw(*b, 0), r->col[0]);
+    __vector4 r1 = __vmaddfp(r->col[1], __vspltw(*b, 1), r0);
+    *self = __vmaddfp(r->col[2], __vspltw(*b, 2), r1);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (76))));
-    r27 = r3;
-    r18 = r4;
-    r25 = r5;
-    r19 = 0;
-    if (((int)(r11) <= (int)(0))) goto L_82DB5764;
-    r11 = (unsigned int)&lbl_82132D00;
-    r28 = 0;
-    r30 = 16;
-    r26 = 32;
-    r20 = 48;
-    r21 = 208;
-    r22 = 224;
-    r24 = (unsigned int)&lbl_82132D00;
-L_82DB5668:
-    r11 = (unsigned int)(*(const unsigned int *)((r18)));
-    r23 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r19))));
-    if (((r23) == (1))) goto L_82DB5680;
-    if (((r23) != (2))) goto L_82DB56D4;
-L_82DB5680:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (72))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r31 = r11 + (240);
-    r29 = r31 + (64);
-    r3 = r31;
-    r4 = r29 + (48);
-    r3 = (unsigned int)fn_82CE6010(r3, r4);
-    r11 = r29 + (64);
-    v9 = *(const __vector4 *)(r31);
-    v10 = *(const __vector4 *)(((const char *)(r31) + (int)(r30)));
-    v13 = *(const __vector4 *)(((const char *)(r31) + (int)(r26)));
-    v8 = *(const __vector4 *)(((const char *)(r29) + (int)(r30)));
-    v0 = *(const __vector4 *)(r11);
-    v11 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x2);
-    v11 = __vmulfp(v9, v11);
-    v12 = __vmaddfp(v10, v12, v11);
-    v0 = __vmaddfp(v13, v0, v12);
-    v7 = __vsubfp(v8, v0);
-    *(__vector4 *)(((const char *)(r31) + (int)(r20))) = v7;
-L_82DB56D4:
-    if (((r23) == (8))) goto L_82DB56E4;
-    if (((r23) != (2))) goto L_82DB5750;
-L_82DB56E4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (72))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (12))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (24))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r9 = r11 + (224);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (164))));
-    r8 = (((r11 << 30) | (r11 >> 2)) & 0x3FFFFFE0u);
-    r10 = r10 + r11;
-    r7 = r8 + r7;
-    r11 = r10 + (80);
-    r8 = r10 + (32);
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r30)));
-    v13 = *(const __vector4 *)(((const char *)(r7) + (int)(r30)));
-    *(__vector4 *)(r11) = v13;
-    *(__vector4 *)(((const char *)(r9) + (int)(r21))) = v0;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
-    v9 = *(const __vector4 *)(r11);
-    v0 = *(const __vector4 *)(r24);
-    v10 = *(const __vector4 *)(r8);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    v6 = __vmsum3fp(v12, v10);
-    v8 = __vmsum3fp(v9, v10);
-    v4 = __vmrghw(v6, v0);
-    v7 = __vmsum3fp(v11, v10);
-    v5 = __vmrghw(v8, v7);
-    v3 = __vmrghw(v5, v4);
-    *(__vector4 *)(((const char *)(r9) + (int)(r22))) = v3;
-L_82DB5750:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (76))));
-    r19 = r19 + (1);
-    r28 = r28 + (4);
-    if (((int)(r19) < (int)(r11))) goto L_82DB5668;
-L_82DB5764:
-    return;
+static __forceinline void RotatedInverseDir(__vector4 *self, const Rotation_82DB5620 *r, const __vector4 *b)
+{
+    __vector4 d0 = __vmsum3fp(r->col[0], *b);
+    __vector4 d1 = __vmsum3fp(r->col[1], *b);
+    __vector4 d2 = __vmsum3fp(r->col[2], *b);
+    __vector4 xz = __vmrghw(d0, d2);
+    __vector4 y0 = __vmrghw(d1, lbl_82132D00);
+    *self = __vmrghw(xz, y0);
+}
+
+static __forceinline void CalcTransAtT1(const SweptTransform_82DB5620 *swept, Transform_82DB5620 *t)
+{
+    __vector4 centerShift;
+
+    fn_82CE6010(&t->rotation, &swept->rotation1);
+    RotatedDir(&centerShift, &t->rotation, &swept->centerOfMassLocal);
+    t->translation = __vsubfp(swept->centerOfMass1, centerShift);
+}
+
+void fn_82DB5620(const Island_82DB5620 *island, const Status_82DB5620 *status, const Solver_82DB5620 *solver)
+{
+    int i;
+
+    for (i = 0; i < island->numEntities; i++) {
+        int s = status->data[i];
+
+        if (s == 1 || s == 2) {
+            MotionState_82DB5620 *ms = &island->entities[i]->motion.motionState;
+            CalcTransAtT1(&ms->sweptTransform, &ms->transform);
+        }
+        if (s == 8 || s == 2) {
+            Entity_82DB5620 *e = island->entities[i];
+            Motion_82DB5620 *m = &e->motion;
+            Accumulator_82DB5620 *acc = (Accumulator_82DB5620 *)(solver->accumulators + e->solverData);
+
+            acc->coreFromWorld.col[0] = solver->velocities[e->solverData / 0x80].value;
+            m->linearVelocity = acc->linearVel;
+            RotatedInverseDir(&m->angularVelocity, &acc->coreFromWorld, &acc->angularVel);
+        }
+    }
 }

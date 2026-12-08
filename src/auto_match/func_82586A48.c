@@ -1,62 +1,82 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82586BD0();
-extern int fn_82F65C10();
-extern unsigned int uStack_28;
+typedef struct Node_82586A48 {
+    struct Node_82586A48 *next;
+    struct Node_82586A48 *prev;
+    int key;
+    int value;
+} Node_82586A48;
 
+typedef struct Bucket_82586A48 {
+    Node_82586A48 *first;
+    Node_82586A48 *last;
+} Bucket_82586A48;
 
-unsigned int fn_82586A48(unsigned int param_1)
+typedef struct Map_82586A48 {
+    int pad0;
+    Node_82586A48 *head;          /* 0x04 */
+    int pad8;
+    int padC;
+    Bucket_82586A48 *vec;         /* 0x10 */
+    int pad14;
+    int pad18;
+    int pad1C;
+    unsigned int mask;            /* 0x20 */
+    unsigned int maxidx;          /* 0x24 */
+} Map_82586A48;
 
+typedef struct LDiv_82586A48 {
+    long quot;
+    long rem;
+} LDiv_82586A48;
+
+extern Map_82586A48 *fn_82586BD0(void);
+extern LDiv_82586A48 fn_82F65C10(long num, long den);
+
+int fn_82586A48(int key)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  unsigned int **ppuVar8;
-  unsigned int *puVar9;
-  unsigned int *apuStack_30 [2];
-  unsigned __int64 uStack_28;
-  
-  iVar4 = fn_82586BD0();
-  uStack_28 = fn_82F65C10(param_1 & 0x7fffffff ^ 0x5eadbeef,0x1f31d);
-  uVar7 = (uStack_28 & 0xffffffff) * 0x41a7 + (uStack_28 >> 0x20) * -0xb14;
-  if ((__int64)uVar7 < 0) {
-    uVar7 = uVar7 - 0x80000001;
-  }
-  uVar7 = *(unsigned int *)(iVar4 + 0x20) & uVar7;
-  if (*(unsigned int *)(iVar4 + 0x24) <= uVar7) {
-    uVar7 = (uVar7 - (*(unsigned int *)(iVar4 + 0x20) >> 1)) - 1;
-  }
-  iVar3 = (int)((uVar7 & 0xffffffff) << 3);
-  puVar1 = *(unsigned int **)(iVar4 + 4);
-  puVar2 = *(unsigned int **)(iVar3 + *(int *)(iVar4 + 0x10));
-  apuStack_30[0] = puVar2;
-  while( true ) {
-    puVar6 = puVar1;
-    if (puVar2 != puVar1) {
-      puVar6 = (unsigned int *)**(unsigned int **)(iVar3 + *(int *)(iVar4 + 0x10) + 4);
-    }
-    puVar9 = puVar1;
-    if (apuStack_30[0] == puVar6) goto LAB_82586b34;
-    if ((int)param_1 <= (int)apuStack_30[0][2]) break;
-    apuStack_30[0] = (unsigned int *)*apuStack_30[0];
-  }
-  if ((int)param_1 < (int)apuStack_30[0][2]) {
-    uStack_28 = CONCAT44(puVar1,(unsigned int)uStack_28);
-    ppuVar8 = (unsigned int **)&uStack_28;
-  }
-  else {
-    ppuVar8 = apuStack_30;
-  }
-  puVar9 = *ppuVar8;
-LAB_82586b34:
-  uVar5 = 0;
-  if (puVar9 != puVar1) {
-    uVar5 = puVar9[3];
-  }
-  return uVar5;
-}
+    Map_82586A48 *m;
+    LDiv_82586A48 q;
+    long r;
+    unsigned int b;
+    Node_82586A48 *head;
+    Node_82586A48 *cur;
+    Node_82586A48 *end;
+    Node_82586A48 *res;
+    Node_82586A48 *tmp;
+    Node_82586A48 **pp;
 
+    m = fn_82586BD0();
+    q = fn_82F65C10((long)((key & 0x7fffffff) ^ 0x5eadbeef), 127773);
+    r = 16807 * q.rem - 2836 * q.quot;
+    if (r < 0)
+        r += 0x7fffffff;
+    b = m->mask & (unsigned int)r;
+    if (m->maxidx <= b)
+        b -= (m->mask >> 1) + 1;
+
+    head = m->head;
+    cur = m->vec[b].first;
+    for (;;) {
+        if (m->vec[b].first == head)
+            end = head;
+        else
+            end = m->vec[b].last->next;
+        if (cur == end) {
+            res = head;
+            goto done;
+        }
+        if (key <= cur->key)
+            break;
+        cur = cur->next;
+    }
+    if (key < cur->key) {
+        tmp = head;
+        pp = &tmp;
+    } else {
+        pp = &cur;
+    }
+    res = *pp;
+done:
+    if (res != head)
+        return res->value;
+    return 0;
+}

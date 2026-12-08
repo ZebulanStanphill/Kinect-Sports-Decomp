@@ -1,35 +1,41 @@
 typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8278FD68();
-extern int fn_82795EE0();
-extern int fn_82796498();
 
+typedef struct Item_82796E58 Item_82796E58;
+typedef struct Obj_82796E58 {
+    char pad0[8];
+    int f8;
+    Item_82796E58 **arr;
+    int count;
+    char pad14[8];
+    int f1c;
+} Obj_82796E58;
 
-void fn_82796E58(int param_1)
+extern unsigned char fn_8278FD68(Item_82796E58 *item);
+extern void fn_82795EE0(Item_82796E58 *item, int a, int b);
+extern Item_82796E58 *fn_82796498(Obj_82796E58 *o, unsigned int n);
 
+static bool IndexOutOfRange(Obj_82796E58 *o, int i)
 {
-  bool bVar1;
-  char cVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x10) - 1;
-  if (((__int64)uVar3 < 0) || (bVar1 = false, (int)*(unsigned int *)(param_1 + 0x10) <= (int)uVar3)) {
-    bVar1 = true;
-  }
-  if (bVar1) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = (unsigned __int64)*(unsigned int *)((int)((uVar3 & 0xffffffff) << 2) + *(int *)(param_1 + 0xc));
-  }
-  if ((uVar3 == 0) && (uVar3 = fn_82796498(param_1,0), uVar3 == 0)) {
-    return;
-  }
-  cVar2 = fn_8278FD68(uVar3);
-  if (cVar2 == '\0') {
-    fn_82795EE0(uVar3,*(unsigned int *)(param_1 + 8),*(unsigned int *)(param_1 + 0x1c));
-  }
-  return;
+    return i < 0 || i >= o->count;
 }
 
+void fn_82796E58(Obj_82796E58 *o)
+{
+    int last = o->count - 1;
+    Item_82796E58 *item;
+
+    if (IndexOutOfRange(o, last)) {
+        item = 0;
+    } else {
+        item = o->arr[last];
+    }
+    if (item == 0) {
+        item = fn_82796498(o, 0);
+        if (item == 0) {
+            return;
+        }
+    }
+    if (!fn_8278FD68(item)) {
+        fn_82795EE0(item, o->f8, o->f1c);
+    }
+}

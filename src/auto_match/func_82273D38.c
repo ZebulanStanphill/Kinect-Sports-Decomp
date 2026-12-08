@@ -1,111 +1,150 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Function_82273D38 {
+    int space[4];
+    void *impl; /* 0x10 */
+} Function_82273D38;
 
-extern unsigned int DAT_8327672c;
-extern int LZCOUNT();
-extern void fn_822315A0();
-extern void fn_82273FC8();
-extern void fn_82274130();
-extern int fn_82274250();
-extern int fn_82279768();
-extern int fn_82279C58();
-extern int fn_822847A8();
-extern int fn_822C5B18();
-extern void fn_82359C18();
-extern int fn_8248F4B8();
-extern int fn_82528BF8();
-extern int fn_82673BC0();
-extern int fn_82BA02A8();
-extern unsigned int lbl_82193CD8;
-extern unsigned int lbl_821A7FEC;
-extern unsigned int lbl_821A7FF4;
-extern unsigned int lbl_821A8C90;
-extern unsigned int lbl_83265988;
-extern int memset();
+typedef struct Functor_82273D38 {
+    void *vt;                      /* 0x00 */
+    void *fn;                      /* 0x04 */
+    int pad[2];                    /* 0x08 */
+    struct Functor_82273D38 *impl; /* 0x10 */
+} Functor_82273D38;
 
-/* WARNING: Inlined function: __savegprlr_25 */
-/* WARNING: Removing unreachable block (ram,0x82273d60) */
+typedef struct Ref_82273D38 {
+    int movie;
+    void *ref;
+} Ref_82273D38;
 
-undefined4 * fn_82273D38(undefined4 *param_1,undefined8 param_2,undefined8 param_3)
+typedef struct Callback_82273D38 {
+    void *vt;     /* 0x00 */
+    void *owner;  /* 0x04 */
+    void *update; /* 0x08 */
+    void *enter;  /* 0x0c */
+    void *leave;  /* 0x10 */
+    int active;   /* 0x14 */
+} Callback_82273D38;
 
+typedef struct State_82273D38 {
+    int field160; /* 0x160 */
+    int field164; /* 0x164 */
+    int field168; /* 0x168 */
+    int field16c; /* 0x16c */
+} State_82273D38;
+
+typedef struct Screen_82273D38 {
+    void *vt; /* 0x000 */
+    char pad004[0xa4 - 0x4];
+    Callback_82273D38 *callback; /* 0x0a4 */
+    char pad0a8[0x130 - 0xa8];
+    Callback_82273D38 callbackStorage; /* 0x130 */
+    Function_82273D38 onClose;         /* 0x148 */
+    int pad15c;
+    State_82273D38 state; /* 0x160 */
+} Screen_82273D38;
+
+extern void fn_822315A0(void *p);
+extern void *fn_82279768(void *self, int *settings, int owner, int p4, void *p5, Functor_82273D38 *func,
+                         void *config, int p8, int p9, void *listener);
+extern Ref_82273D38 *fn_82279C58(Ref_82273D38 *out, Screen_82273D38 *self);
+extern Function_82273D38 *fn_822C5B18(Function_82273D38 *dst, const Function_82273D38 *src);
+extern void fn_82359C18(Function_82273D38 *p);
+extern void fn_8248F4B8(void);
+extern void fn_82274250(void);
+extern void fn_82BA02A8(void);
+extern void fn_82274130(Screen_82273D38 *self, unsigned int slot, int state);
+extern void fn_82273FC8(Screen_82273D38 *self);
+extern int fn_822847A8(const unsigned short *title, Function_82273D38 *onClose, const unsigned short *text,
+                       Functor_82273D38 *onOpen, int show, int enabled);
+extern int fn_82673BC0(int movie, int handler, unsigned int context);
+extern unsigned __int64 fn_82291208(int *context);
+extern int fn_82528BF8(void *table, const char *key, unsigned short *buf, int size, int a, int b);
+extern void *memset(void *dst, int value, unsigned int size);
+extern unsigned short lbl_820E975C;
+extern char lbl_821A7FF4[];
+extern char lbl_821A8C90[];
+extern char lbl_821A7FEC[];
+
+typedef struct Bits_82273D38 {
+    char pad0[0x8];
+    unsigned char *bytes; /* 0x08 */
+} Bits_82273D38;
+
+typedef struct Profile_82273D38 {
+    char pad0[0xf0];
+    Bits_82273D38 *unlocked; /* 0xf0 */
+} Profile_82273D38;
+
+extern Profile_82273D38 *lbl_83265988;
+extern const unsigned int lbl_82193CD8[6];
+
+typedef struct Strings_82273D38 {
+    int unused;
+    void *table; /* 0x04 */
+} Strings_82273D38;
+
+extern Strings_82273D38 lbl_83276728;
+
+static __forceinline void InitFunctor(Functor_82273D38 *f, void *const *pfn)
 {
-  uint uVar1;
-  int iVar2;
-  undefined8 uVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
-  dword *pdVar6;
-  uint uVar7;
-  undefined *puStack_280;
-  code *pcStack_27c;
-  undefined **ppuStack_270;
-  undefined1 auStack_268 [4];
-  void *pvStack_264;
-  undefined1 auStack_260 [32];
-  undefined2 uStack_240;
-  undefined1 auStack_23e [510];
-  
-  pcStack_27c = fn_8248F4B8;
-  ppuStack_270 = &puStack_280;
-  puStack_280 = &lbl_821A7FF4;
-  fn_82279768(param_1,param_2,0,1,1,&puStack_280,0,1);
-  *param_1 = &lbl_821A7FEC;
-  param_1[0x4c] = &lbl_821A8C90;
-  fn_822C5B18(param_1 + 0x52,param_3);
-  param_1[0x58] = 0;
-  param_1[0x4d] = param_1;
-  param_1[0x4e] = fn_82274250;
-  param_1[0x4f] = fn_82BA02A8;
-  param_1[0x50] = fn_82BA02A8;
-  param_1[0x29] = param_1 + 0x4c;
-  iVar2 = lbl_83265988;
-  if (lbl_83265988 != 0) {
-    uVar7 = 0;
-    pdVar6 = &lbl_82193CD8;
-    do {
-      uVar1 = *pdVar6;
-      if ((uVar1 == 0) ||
-         (uVar4 = 1,
-         ((uint)*(byte *)(*(int *)(*(int *)(iVar2 + 0xf0) + 8) + (uVar1 >> 3)) & 1 << (uVar1 & 7))
-         == 0)) {
-        uVar4 = 0;
-      }
-      fn_82274130(param_1,uVar7,((uint)LZCOUNT(uVar4) >> 5 ^ 1) + 2);
-      uVar7 = uVar7 + 1;
-      pdVar6 = pdVar6 + 1;
-    } while (uVar7 < 6);
-  }
-  fn_82273FC8(param_1);
-  uStack_240 = 0;
-  memset(auStack_23e,0,0x1fe);
-  fn_82528BF8(DAT_8327672c,"back",&uStack_240,0x100,0,1);
-  ppuStack_270 = (undefined **)0x0;
-  uVar3 = fn_822C5B18(auStack_260,param_1 + 0x52);
-  uVar4 = fn_822847A8(&uStack_240,uVar3,0,&puStack_280,1,1);
-  param_1[0x58] = uVar4;
-  puVar5 = (undefined4 *)fn_82279C58(auStack_268,param_1);
-  fn_82673BC0((void *)*puVar5,-0x7dd6edf8,(uint)param_1);
-  if (pvStack_264 != (void *)0x0) {
-    fn_822315A0(pvStack_264);
-  }
-  fn_82359C18((void *)param_3);
-  return param_1;
+    if (*pfn == 0) {
+        f->impl = 0;
+    } else {
+        f->fn = *pfn;
+        f->impl = f;
+        f->vt = lbl_821A7FF4;
+    }
+}
+
+static __forceinline int IsUnlocked(const Profile_82273D38 *profile, unsigned int id)
+{
+    return id != 0 && (profile->unlocked->bytes[id >> 3] & (1 << (id & 7))) != 0;
+}
+
+static __forceinline void BindCallback(Callback_82273D38 *c, void *owner, void *update, void *enter,
+                                       void *leave)
+{
+    c->owner = owner;
+    c->update = update;
+    c->enter = enter;
+    c->leave = leave;
+}
+
+Screen_82273D38 *fn_82273D38(Screen_82273D38 *self, int *settings, Function_82273D38 *onClose)
+{
+    Functor_82273D38 f;
+    Ref_82273D38 ref;
+    Function_82273D38 closeCopy;
+    unsigned short title[0x100];
+    Profile_82273D38 *profile;
+    unsigned int i;
+    void *fp;
+
+    fp = (void *)fn_8248F4B8;
+    InitFunctor(&f, &fp);
+    fn_82279768(self, settings, 0, 1, (void *)1, &f, 0, 1, 0, 0);
+    self->vt = lbl_821A7FEC;
+    self->callbackStorage.vt = lbl_821A8C90;
+    fn_822C5B18(&self->onClose, onClose);
+    self->state.field160 = 0;
+    BindCallback(&self->callbackStorage, self, (void *)fn_82274250, (void *)fn_82BA02A8, (void *)fn_82BA02A8);
+    self->callback = &self->callbackStorage;
+    profile = lbl_83265988;
+    if (profile != 0) {
+        for (i = 0; i < 6; i++) {
+            fn_82274130(self, i, IsUnlocked(profile, lbl_82193CD8[i]) ? 3 : 2);
+        }
+    }
+    fn_82273FC8(self);
+
+    title[0] = lbl_820E975C;
+    memset(title + 1, 0, 0x1fe);
+    fn_82528BF8(lbl_83276728.table, "back", title, 0x100, 0, 1);
+    f.impl = 0;
+    self->state.field160 = fn_822847A8(title, fn_822C5B18(&closeCopy, &self->onClose), 0, &f, 1, 1);
+    fn_82673BC0(fn_82279C58(&ref, self)->movie, (int)fn_82291208, (unsigned int)self);
+    if (ref.ref != 0) {
+        fn_822315A0(ref.ref);
+    }
+    fn_82359C18(onClose);
+    return self;
 }

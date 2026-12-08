@@ -1,54 +1,63 @@
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_82365BD8();
-extern int fn_823F2E20();
+typedef struct Vt_8248EB98 Vt_8248EB98;
 
+typedef struct Obj_8248EB98 {
+    Vt_8248EB98 *vt;
+} Obj_8248EB98;
 
-unsigned __int64 fn_8248EB98(unsigned __int64 param_1,unsigned __int64 param_2)
+struct Vt_8248EB98 {
+    void *f0;
+    unsigned char (*f1)(Obj_8248EB98 *self, Obj_8248EB98 *other);
+};
 
+typedef struct Ptr_8248EB98 {
+    Obj_8248EB98 *p;
+    void *rc;
+} Ptr_8248EB98;
+
+extern Ptr_8248EB98 *fn_82365BD8(Ptr_8248EB98 *dst, Ptr_8248EB98 *src);
+extern void fn_822315A0(void *rc);
+extern void fn_823F2E20(Ptr_8248EB98 *dst, Ptr_8248EB98 *src);
+
+Ptr_8248EB98 *fn_8248EB98(Ptr_8248EB98 *first, Ptr_8248EB98 *last)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  char cVar3;
-  unsigned __int64 uVar4;
-  unsigned char auStack_40 [8];
-  unsigned char auStack_38 [56];
-  
-  if ((param_1 & 0xffffffff) != (param_2 & 0xffffffff)) {
-    do {
-      uVar4 = param_1;
-      param_1 = uVar4 + 8;
-      if ((param_1 & 0xffffffff) == (param_2 & 0xffffffff)) {
-        return param_2;
-      }
-      puVar1 = (unsigned int *)fn_82365BD8(auStack_40,param_1);
-      puVar2 = (unsigned int *)fn_82365BD8(auStack_38,uVar4);
-      cVar3 = (**(int (***)())(*(int *)*puVar2 + 4))((int *)*puVar2,*puVar1);
-      if (puVar2[1] != 0) {
-        fn_822315A0(puVar2[1]);
-      }
-      if (puVar1[1] != 0) {
-        fn_822315A0();
-      }
-    } while (cVar3 == '\0');
-    while (param_1 = param_1 + 8, (param_1 & 0xffffffff) != (param_2 & 0xffffffff)) {
-      puVar1 = (unsigned int *)fn_82365BD8(auStack_38,param_1);
-      puVar2 = (unsigned int *)fn_82365BD8(auStack_40,uVar4);
-      cVar3 = (**(int (***)())(*(int *)*puVar2 + 4))((int *)*puVar2,*puVar1);
-      if (puVar2[1] != 0) {
-        fn_822315A0(puVar2[1]);
-      }
-      if (puVar1[1] != 0) {
-        fn_822315A0();
-      }
-      if (cVar3 == '\0') {
-        uVar4 = uVar4 + 8;
-        fn_823F2E20(uVar4,param_1);
-      }
-    }
-    param_2 = uVar4 + 8;
-  }
-  return param_2;
-}
+    Ptr_8248EB98 *cur;
+    Ptr_8248EB98 *next;
+    Ptr_8248EB98 *a;
+    Ptr_8248EB98 *b;
+    Ptr_8248EB98 t1;
+    Ptr_8248EB98 t2;
+    unsigned char c;
 
+    if (first == last)
+        return last;
+    cur = first;
+    for (next = first + 1; next != last; next++) {
+        a = fn_82365BD8(&t1, next);
+        b = fn_82365BD8(&t2, cur);
+        c = b->p->vt->f1(b->p, a->p);
+        if (b->rc != 0)
+            fn_822315A0(b->rc);
+        if (a->rc != 0)
+            fn_822315A0(a->rc);
+        if (c)
+            goto found;
+        cur = next;
+    }
+    return last;
+
+found:
+    for (next++; next != last; next++) {
+        a = fn_82365BD8(&t2, next);
+        b = fn_82365BD8(&t1, cur);
+        c = b->p->vt->f1(b->p, a->p);
+        if (b->rc != 0)
+            fn_822315A0(b->rc);
+        if (a->rc != 0)
+            fn_822315A0(a->rc);
+        if (!c) {
+            cur++;
+            fn_823F2E20(cur, next);
+        }
+    }
+    return cur + 1;
+}

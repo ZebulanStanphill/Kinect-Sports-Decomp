@@ -1,41 +1,32 @@
-extern int fn_83005690();
+extern void fn_83005690(void *ctx, unsigned int a, unsigned char b, unsigned int c, unsigned int d, unsigned int e, unsigned char f);
 
+#define READ(T, dst) { (dst) = *(T *)(*param_2); *param_2 = *param_2 + sizeof(T); }
 
-unsigned __int64 fn_83006458(unsigned __int64 param_1,int *param_2,int *param_3)
-
+int fn_83006458(void *param_1, unsigned char **param_2, int *param_3)
 {
-  unsigned char uVar1;
-  unsigned char uVar2;
   unsigned short uVar3;
-  unsigned int *puVar4;
+  unsigned short n0;
+  unsigned int n;
   unsigned int uVar5;
+  unsigned char uVar1;
   unsigned int uVar6;
   unsigned int uVar7;
   unsigned int uVar8;
-  unsigned __int64 uVar9;
-  
-  uVar3 = *(unsigned short *)*param_2;
-  *param_2 = (int)((unsigned short *)*param_2 + 1);
-  for (uVar9 = (unsigned __int64)uVar3; uVar9 != 0; uVar9 = uVar9 - 1) {
-    puVar4 = (unsigned int *)*param_2;
-    uVar5 = *puVar4;
-    *param_2 = (int)(puVar4 + 1);
-    uVar1 = *(unsigned char *)(puVar4 + 1);
-    *param_2 = (int)puVar4 + 5;
-    uVar6 = *(unsigned int *)((int)puVar4 + 5);
-    *param_2 = (int)puVar4 + 9;
-    uVar7 = *(unsigned int *)((int)puVar4 + 9);
-    *param_2 = (int)puVar4 + 0xd;
-    uVar8 = *(unsigned int *)((int)puVar4 + 0xd);
-    *param_2 = (int)puVar4 + 0x11;
-    uVar2 = *(unsigned char *)((int)puVar4 + 0x11);
-    *param_2 = (int)puVar4 + 0x12;
-    uVar3 = *(unsigned short *)((int)puVar4 + 0x12);
-    *param_2 = (int)(puVar4 + 5);
-    fn_83005690(param_1,uVar5,uVar1,uVar6,uVar7,uVar8,uVar2);
-    *param_2 = *param_2 + (unsigned int)uVar3 * 0xc;
-    *param_3 = *param_3 + (unsigned int)uVar3 * -0xc;
+  unsigned char uVar2;
+
+  READ(unsigned short, n0);
+  n = n0;
+  for (; n != 0; n--) {
+    READ(unsigned int, uVar5);
+    READ(unsigned char, uVar1);
+    READ(unsigned int, uVar6);
+    READ(unsigned int, uVar7);
+    READ(unsigned int, uVar8);
+    READ(unsigned char, uVar2);
+    READ(unsigned short, uVar3);
+    fn_83005690(param_1, uVar5, uVar1, uVar6, uVar7, uVar8, uVar2);
+    *param_2 = *param_2 + uVar3 * 0xc;
+    *param_3 = *param_3 - uVar3 * 0xc;
   }
   return 1;
 }
-

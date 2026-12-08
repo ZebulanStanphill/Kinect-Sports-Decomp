@@ -1,125 +1,116 @@
-#define true 1
-extern int fn_826EF410();
-extern int fn_826EF410();
-extern int fn_826EF508();
-extern int fn_82F63CA0();
+#include <string.h>
 
+typedef struct Spec_826EFDB8 {
+    unsigned int precision : 5; /* 0x10 */
+    unsigned int width : 5;
+    unsigned int unused10 : 22;
+    signed char fill : 7;       /* 0x14 */
+    unsigned char unused14 : 1;
+    unsigned char unused15 : 7; /* 0x15 */
+    unsigned char showSign : 1;
+    unsigned char upper : 1;    /* 0x16 */
+    unsigned char space : 1;
+    unsigned char left : 1;
+    unsigned char prefix : 1;
+    unsigned char unused16 : 4;
+    unsigned char pad17;
+    char *cursor;               /* 0x18 */
+    unsigned int base : 5;      /* 0x1C */
+    unsigned int unused1C : 27;
+} Spec_826EFDB8;
 
-void fn_826EFDB8(int param_1)
+typedef struct IntFormatter_826EFDB8 {
+    char pad0[0x8];
+    unsigned char done;         /* 0x08 */
+    char pad9[0x10 - 0x9];
+    Spec_826EFDB8 spec;         /* 0x10 */
+    unsigned char isSigned : 1; /* 0x20 */
+    unsigned char isLong : 1;
+    unsigned char unused20 : 6;
+    char pad21[0x28 - 0x21];
+    __int64 value;              /* 0x28 */
+    char buffer[0x1C];          /* 0x30 */
+    char bufferEnd[1];          /* 0x4C */
+} IntFormatter_826EFDB8;
 
+extern void fn_826EF340(Spec_826EFDB8 *spec, char *buffer, unsigned __int64 value, int digits,
+                        unsigned int base);
+extern void fn_826EF410(Spec_826EFDB8 *spec, char *buffer, unsigned int value, int digits,
+                        unsigned int base);
+extern void fn_826EF508(IntFormatter_826EFDB8 *self, int negative);
+
+void fn_826EFDB8(IntFormatter_826EFDB8 *self)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  char *pcVar4;
-  unsigned char *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned int uVar8;
+    Spec_826EFDB8 *spec;
+    unsigned int len;
+    unsigned int i;
 
-  if (*(char *)(param_1 + 8) == '\0') {
-    puVar6 = (unsigned int *)(param_1 + 0x10);
-    if (((*(unsigned int *)(param_1 + 0x10) & 0xf8000000) != 0) || (*(__int64 *)(param_1 + 0x28) != 0)) {
-      if ((*(unsigned char *)(param_1 + 0x20) & 0x40) == 0) {
-        if ((*(unsigned char *)(param_1 + 0x20) & 0x80) == 0) {
-          uVar2 = *(unsigned int *)(param_1 + 0x1c);
-          uVar1 = *(unsigned __int64 *)(param_1 + 0x28) & 0xffffffff;
+    if (self->done)
+        return;
+
+    spec = &self->spec;
+    if (spec->precision != 0 || self->value != 0) {
+        if (self->isLong) {
+            __int64 value = self->value;
+            __int64 sign = value >> 63;
+            fn_826EF340(spec, self->buffer, (value ^ sign) - sign, 1, self->spec.base);
+        } else if (self->isSigned) {
+            int v = (int)self->value;
+            fn_826EF410(spec, self->buffer, v < 0 ? -v : v, 1, self->spec.base);
+        } else {
+            fn_826EF410(spec, self->buffer, (unsigned int)self->value, 1, self->spec.base);
         }
-        else {
-          uVar2 = *(unsigned int *)(param_1 + 0x1c);
-          uVar3 = (unsigned int)*(unsigned __int64 *)(param_1 + 0x28);
-          uVar8 = (int)uVar3 >> 0x1f;
-          uVar1 = (__int64)(int)(uVar3 ^ uVar8) - (__int64)(int)uVar8;
+    }
+
+    for (len = self->bufferEnd - self->spec.cursor; len < spec->precision; len++)
+        *--self->spec.cursor = '0';
+
+    if (spec->precision == 0 || self->value == 0)
+        self->spec.fill = ' ';
+
+    if (self->spec.base == 10) {
+        if (self->spec.fill == '0') {
+            len = self->bufferEnd - self->spec.cursor;
+            while (len < spec->width - (self->spec.showSign || self->spec.space ? 1 : 0)) {
+                len++;
+                *--self->spec.cursor = self->spec.fill;
+            }
         }
-        fn_826EF410(puVar6,param_1 + 0x30,uVar1,1,uVar2 >> 0x1b);
-      }
-      else {
-        uVar1 = (__int64)*(unsigned __int64 *)(param_1 + 0x28) >> 0x3f;
-        fn_826EF410(puVar6,param_1 + 0x30,(*(unsigned __int64 *)(param_1 + 0x28) ^ uVar1) - uVar1,1,
-                      *(unsigned int *)(param_1 + 0x1c) >> 0x1b);
-      }
+        fn_826EF508(self, self->value < 0);
+    } else if ((self->spec.base == 8 || self->spec.base == 16) && self->value != 0 &&
+               self->spec.prefix) {
+        if (self->spec.base == 16)
+            *--self->spec.cursor = self->spec.upper ? 'X' : 'x';
+        *--self->spec.cursor = '0';
     }
-    for (uVar2 = (param_1 - *(int *)(param_1 + 0x18)) + 0x4c; uVar2 < *puVar6 >> 0x1b;
-        uVar2 = uVar2 + 1) {
-      puVar5 = (unsigned char *)(*(int *)(param_1 + 0x18) + -1);
-      *(unsigned char **)(param_1 + 0x18) = puVar5;
-      *puVar5 = 0x30;
+
+    if (self->spec.space && !self->spec.showSign) {
+        self->spec.fill = ' ';
+        if (self->isSigned && self->value >= 0)
+            *--self->spec.cursor = ' ';
     }
-    if (((*puVar6 & 0xf8000000) == 0) || (*(__int64 *)(param_1 + 0x28) == 0)) {
-      *(unsigned char *)(param_1 + 0x14) = *(unsigned char *)(param_1 + 0x14) & 1 | 0x40;
-    }
-    uVar2 = *(unsigned int *)(param_1 + 0x1c) >> 0x1b;
-    if (uVar2 == 10) {
-      if ((*(unsigned char *)(param_1 + 0x14) & 0xfe) == 0x60) {
-        uVar2 = (param_1 - *(int *)(param_1 + 0x18)) + 0x4c;
-        while( true ) {
-          if (((*(unsigned char *)(param_1 + 0x15) & 1) != 0) ||
-             (iVar7 = 0, (*(unsigned char *)(param_1 + 0x16) & 0x40) != 0)) {
-            iVar7 = 1;
-          }
-          if ((*puVar6 >> 0x16 & 0x1f) - iVar7 <= uVar2) break;
-          uVar2 = uVar2 + 1;
-          pcVar4 = (char *)(*(int *)(param_1 + 0x18) + -1);
-          *(char **)(param_1 + 0x18) = pcVar4;
-          *pcVar4 = *(char *)(param_1 + 0x14) >> 1;
+
+    len = self->bufferEnd - self->spec.cursor;
+    if (self->spec.left) {
+        if (len < spec->width) {
+            char *start = self->bufferEnd - spec->width;
+            char *p;
+            memmove(start, self->spec.cursor, len);
+            self->spec.cursor = start;
+            for (p = start + len, i = len; i < spec->width; i++) {
+                if (self->spec.base != 10)
+                    *p++ = self->spec.fill;
+                else
+                    *p++ = ' ';
+            }
         }
-      }
-      fn_826EF508(param_1,*(__int64 *)(param_1 + 0x28) < 0);
+    } else {
+        for (i = len; i < spec->width; i++) {
+            if (self->spec.base != 10)
+                *--self->spec.cursor = self->spec.fill;
+            else
+                *--self->spec.cursor = ' ';
+        }
     }
-    else if ((((uVar2 == 8) || (uVar2 == 0x10)) && (*(__int64 *)(param_1 + 0x28) != 0)) &&
-            ((*(unsigned char *)(param_1 + 0x16) & 0x10) != 0)) {
-      if (uVar2 == 0x10) {
-        pcVar4 = (char *)(*(int *)(param_1 + 0x18) + -1);
-        *(char **)(param_1 + 0x18) = pcVar4;
-        *pcVar4 = (-((*(unsigned char *)(param_1 + 0x16) & 0x80) != 0) & 0xe0U) + 0x78;
-      }
-      puVar5 = (unsigned char *)(*(int *)(param_1 + 0x18) + -1);
-      *(unsigned char **)(param_1 + 0x18) = puVar5;
-      *puVar5 = 0x30;
-    }
-    if ((((*(unsigned char *)(param_1 + 0x16) & 0x40) != 0) && ((*(unsigned char *)(param_1 + 0x15) & 1) == 0)) &&
-       ((*(unsigned char *)(param_1 + 0x14) = *(unsigned char *)(param_1 + 0x14) & 1 | 0x40,
-        (*(unsigned char *)(param_1 + 0x20) & 0x80) != 0 && (-1 < *(__int64 *)(param_1 + 0x28))))) {
-      puVar5 = (unsigned char *)(*(int *)(param_1 + 0x18) + -1);
-      *(unsigned char **)(param_1 + 0x18) = puVar5;
-      *puVar5 = 0x20;
-    }
-    uVar8 = (param_1 - *(int *)(param_1 + 0x18)) + 0x4c;
-    uVar2 = *puVar6 >> 0x16 & 0x1f;
-    if ((*(unsigned char *)(param_1 + 0x16) & 0x20) == 0) {
-      if (uVar8 < uVar2) {
-        do {
-          pcVar4 = (char *)(*(int *)(param_1 + 0x18) + -1);
-          *(char **)(param_1 + 0x18) = pcVar4;
-          if ((*(unsigned int *)(param_1 + 0x1c) & 0xf8000000) == 0x50000000) {
-            *pcVar4 = ' ';
-          }
-          else {
-            *pcVar4 = *(char *)(param_1 + 0x14) >> 1;
-          }
-          uVar8 = uVar8 + 1;
-        } while (uVar8 < (*puVar6 >> 0x16 & 0x1f));
-      }
-    }
-    else if (uVar8 < uVar2) {
-      iVar7 = (param_1 - uVar2) + 0x4c;
-      fn_82F63CA0(iVar7,*(int *)(param_1 + 0x18),uVar8);
-      *(int *)(param_1 + 0x18) = iVar7;
-      if (uVar8 < (*puVar6 >> 0x16 & 0x1f)) {
-        iVar7 = iVar7 + uVar8 + -1;
-        do {
-          if ((*(unsigned int *)(param_1 + 0x1c) & 0xf8000000) == 0x50000000) {
-            *(unsigned char *)(iVar7 + 1) = 0x20;
-          }
-          else {
-            *(char *)(iVar7 + 1) = *(char *)(param_1 + 0x14) >> 1;
-          }
-          iVar7 = iVar7 + 1;
-          uVar8 = uVar8 + 1;
-        } while (uVar8 < (*puVar6 >> 0x16 & 0x1f));
-      }
-    }
-    *(unsigned char *)(param_1 + 8) = 1;
-  }
-  return;
+    self->done = 1;
 }

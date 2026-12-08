@@ -1,92 +1,78 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern int fn_82AB15D0();
-extern int fn_82BBD158();
-extern int fn_82BBD3B8();
-extern int fn_82BBD698();
-extern int fn_82BBD6D0();
-extern int fn_82BBD838();
-extern unsigned int lbl_821AAD20;
+extern unsigned __int64 fn_82BBD158(unsigned int format);
+extern int fn_82BBD3B8(unsigned int *types, unsigned int format);
+extern unsigned int fn_82BBD838(float value, int scale, unsigned int type, int options);
+extern void fn_82BBD6D0(unsigned int *values, unsigned int format, int order);
+extern int fn_82BBD698(unsigned int *values, unsigned int *packed, unsigned int format, int flags);
+extern void fn_82AB15D0(int level, const char *format, ...);
 
+#define SOURCE_PATH                                                                                          \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\"                                                        \
+    "graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_common.cpp"
+#define ASSERT_FORMAT "Assertion failed: %s (%s:%u)"
 
-unsigned __int64 fn_82B9FB10(float *param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5,unsigned __int64 param_6)
-
+int fn_82B9FB10(const float *components, unsigned int *packed, unsigned int format, int options, int flags,
+                int order)
 {
-  unsigned char bVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int auStack_90 [4];
-  unsigned int auStack_80 [32];
-  
-  uVar3 = fn_82BBD158(param_3);
-  if (uVar3 == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820de31c,0xffffffff820de290,0x6c2);
-  }
-  if ((((*param_1 == lbl_821AAD20) && (param_1[1] == lbl_821AAD20)) && (param_1[2] == lbl_821AAD20))
-     && (param_1[3] == lbl_821AAD20)) {
-    uVar8 = 0;
-LAB_82b9fcd4:
-    *param_2 = uVar8;
-  }
-  else {
-    lVar4 = fn_82BBD3B8(auStack_80,param_3);
-    lVar5 = lVar4;
-    if (lVar4 < 1) {
-      lVar5 = fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820de308,0xffffffff820de290,0x6d6);
-    }
-    if (0 < (int)lVar4) {
-      iVar6 = (int)auStack_80 - (int)param_1;
-      iVar2 = (int)auStack_90 - (int)param_1;
-      do {
-        lVar5 = fn_82BBD838((double)*param_1,lVar5,0x80,*(unsigned int *)(iVar6 + (int)param_1),
-                                  param_4);
-        *(int *)(iVar2 + (int)param_1) = (int)lVar5;
-        lVar4 = lVar4 + -1;
-        param_1 = param_1 + 1;
-      } while (lVar4 != 0);
-    }
-    fn_82BBD6D0(auStack_90,param_3,param_6);
-    iVar6 = fn_82BBD698(auStack_90,param_2,param_3,param_5);
-    if (iVar6 < 1) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820de308,0xffffffff820de290,0x6e3);
-    }
-    if ((uVar3 & 0xffffffff) == 1) {
-      bVar1 = (unsigned char)*param_2;
-      uVar7 = (unsigned int)bVar1;
-      *param_2 = (unsigned int)bVar1;
-      uVar8 = (unsigned int)CONCAT21(CONCAT11(bVar1,bVar1),bVar1) << 8;
-LAB_82b9fcd0:
-      uVar8 = uVar8 | uVar7;
-      goto LAB_82b9fcd4;
-    }
-    if ((uVar3 & 0xffffffff) == 2) {
-      *(unsigned short *)param_2 = 0;
-      uVar7 = *param_2;
-      uVar8 = uVar7 << 0x10;
-      goto LAB_82b9fcd0;
-    }
-    if ((uVar3 & 0xffffffff) != 4) {
-      if ((uVar3 & 0xffffffff) != 8) {
-        return uVar3;
-      }
-      uVar8 = *param_2;
-      param_2[3] = param_2[1];
-      goto LAB_82b9fce0;
-    }
-    uVar8 = *param_2;
-  }
-  param_2[3] = uVar8;
-  param_2[1] = uVar8;
-LAB_82b9fce0:
-  param_2[2] = uVar8;
-  return uVar3;
-}
+    unsigned int numBytes;
+    int numComponents;
+    unsigned int types[4];
+    unsigned int values[4];
+    unsigned int word;
 
+    numBytes = (unsigned int)fn_82BBD158(format);
+    if (numBytes == 0) {
+        fn_82AB15D0(0, ASSERT_FORMAT, "numBytes > 0", SOURCE_PATH, 0x6c2);
+    }
+    if (components[0] == 0.0f && components[1] == 0.0f && components[2] == 0.0f && components[3] == 0.0f) {
+        word = 0;
+        goto write_all;
+    }
+
+    numComponents = fn_82BBD3B8(types, format);
+    if (numComponents <= 0) {
+        fn_82AB15D0(0, ASSERT_FORMAT, "numComponents > 0", SOURCE_PATH, 0x6d6);
+    }
+    {
+        int index;
+        for (index = 0; index < numComponents; ++index) {
+            values[index] = fn_82BBD838(components[index], 0x80, types[index], options);
+        }
+    }
+
+    fn_82BBD6D0(values, format, order);
+    if (fn_82BBD698(values, packed, format, flags) <= 0) {
+        fn_82AB15D0(0, ASSERT_FORMAT, "numComponents > 0", SOURCE_PATH, 0x6e3);
+    }
+    switch (numBytes) {
+    case 1: {
+        unsigned int byte = ((unsigned char *)packed)[3];
+
+        packed[0] = byte;
+        word = (((byte << 8 | byte) << 8 | byte) << 8) | byte;
+        goto write_all;
+    }
+    case 2:
+        *(unsigned short *)packed = 0;
+        word = packed[0] << 16 | packed[0];
+        goto write_all;
+    case 4:
+        word = packed[0];
+        break;
+    case 8:
+        word = packed[0];
+        packed[3] = packed[1];
+        goto write_high;
+    default:
+        return numBytes;
+    }
+    goto write_tail;
+
+write_all:
+    packed[0] = word;
+write_tail:
+    packed[3] = word;
+    packed[1] = word;
+write_high:
+    packed[2] = word;
+    return numBytes;
+}

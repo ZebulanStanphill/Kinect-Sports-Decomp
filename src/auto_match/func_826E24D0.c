@@ -1,132 +1,180 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct File_826E24D0 File_826E24D0;
 
-extern int fn_8267B890();
-extern void fn_8267BE38();
-extern void fn_8267C498();
-extern unsigned short fn_826A6A38();
-extern void fn_826A9280();
-extern int fn_826DF558();
-extern int fn_826DF848();
-extern void fn_826DFA28();
-extern int fn_826E20C0();
-extern void fn_826E7998();
-extern void fn_826E7B08();
-extern int fn_826F4A18();
-extern unsigned int lbl_831E7E64;
+typedef struct Stream_826E24D0 {
+    char pad0[0x10];
+    File_826E24D0 *file;        /* 0x10 */
+    char pad14[0x2c - 0x14];
+    int pos;                    /* 0x2c */
+    int dataSize;               /* 0x30 */
+    int filePos;                /* 0x34 */
+    unsigned char unbuffered;   /* 0x38 */
+    char pad39[0x40 - 0x39];
+} Stream_826E24D0;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Image_826E24D0 {
+    char pad0[0xc];
+    int width;                  /* 0x0c */
+    int height;                 /* 0x10 */
+    char pad14[4];
+    unsigned char *pixels;      /* 0x18 */
+} Image_826E24D0;
 
-void fn_826E24D0(void *param_1)
+typedef struct JpegSystem_826E24D0 JpegSystem_826E24D0;
+typedef struct JpegSystemVtbl_826E24D0 {
+    void *slots[5];
+    Image_826E24D0 *(*readImage)(JpegSystem_826E24D0 *self, File_826E24D0 *file,
+                                 void *tables); /* 0x14 */
+} JpegSystemVtbl_826E24D0;
+struct JpegSystem_826E24D0 {
+    JpegSystemVtbl_826E24D0 *vt;
+};
 
+typedef struct ZlibState_826E24D0 ZlibState_826E24D0;
+typedef struct ZlibStateVtbl_826E24D0 {
+    void *slots[2];
+    void (*inflate)(ZlibState_826E24D0 *self, Stream_826E24D0 *stream, unsigned char *out,
+                    int size); /* 0x08 */
+} ZlibStateVtbl_826E24D0;
+struct ZlibState_826E24D0 {
+    ZlibStateVtbl_826E24D0 *vt;
+};
+
+typedef struct States_826E24D0 {
+    char pad0[0x24];
+    JpegSystem_826E24D0 *jpeg;  /* 0x24 */
+    ZlibState_826E24D0 *zlib;   /* 0x28 */
+} States_826E24D0;
+
+typedef struct Loader_826E24D0 {
+    char pad0[0x10];
+    States_826E24D0 *states;    /* 0x10 */
+    char log[0x14];             /* 0x14 */
+    Stream_826E24D0 local;      /* 0x28 */
+    char pad68[0x314 - 0x68];
+    Stream_826E24D0 *external;  /* 0x314 */
+} Loader_826E24D0;
+
+extern int lbl_831E7E64;
+extern unsigned short fn_826A6A38(Loader_826E24D0 *loader);
+extern void fn_826A9280(void *log, const char *format, ...);
+extern unsigned int fn_826DF558(Loader_826E24D0 *loader);
+extern void fn_826DFA28(void *log, const char *format, ...);
+extern void fn_826E7998(Stream_826E24D0 *stream);
+extern void *fn_826DF848(Loader_826E24D0 *loader);
+extern void fn_826E7B08(Stream_826E24D0 *stream, int position);
+extern unsigned char *fn_8267B890(int heap, int size, int flags);
+extern void fn_826E20C0(Image_826E24D0 *image);
+extern void fn_8267BE38(void *memory);
+extern void fn_826F4A18(Loader_826E24D0 *loader, int *id, Image_826E24D0 *image);
+extern void fn_8267C498(Image_826E24D0 *image);
+
+static __forceinline Stream_826E24D0 *GetStreamA(Loader_826E24D0 *loader)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  undefined4 uVar5;
-  undefined1 *puVar6;
-  ushort uVar11;
-  int iVar7;
-  int iVar8;
-  void *pvVar9;
-  uint uVar10;
-  undefined8 uVar12;
-  int iVar13;
-  void *pvVar14;
-  int iVar15;
-  void *pvVar17;
-  longlong lVar16;
-  uint auStack_50 [2];
-  
-  uVar11 = fn_826A6A38(param_1);
-  iVar7 = *(int *)((int)param_1 + 0x314);
-  if (iVar7 == 0) {
-    iVar7 = (int)param_1 + 0x28;
-  }
-  fn_826A9280((int)param_1 + 0x14,0xffffffff8200d010,uVar11,
-              ((ulonglong)*(uint *)(iVar7 + 0x34) - (ulonglong)*(uint *)(iVar7 + 0x30)) +
-              (ulonglong)*(uint *)(iVar7 + 0x2c));
-  iVar7 = fn_826DF558(param_1);
-  pvVar17 = *(void **)((int)param_1 + 0x314);
-  pvVar14 = (void *)((int)param_1 + 0x28);
-  if (pvVar17 != (void *)0x0) {
-    pvVar14 = pvVar17;
-  }
-  iVar13 = *(int *)((int)pvVar14 + 0x34);
-  pvVar9 = (void *)0x0;
-  iVar1 = *(int *)((int)pvVar14 + 0x30);
-  iVar2 = *(int *)((int)pvVar14 + 0x2c);
-  piVar3 = *(int **)(*(int *)((int)param_1 + 0x10) + 0x28);
-  if (piVar3 == (int *)0x0) {
-    uVar12 = 0xffffffff8200cfd0;
-  }
-  else {
-    piVar4 = *(int **)(*(int *)((int)param_1 + 0x10) + 0x24);
-    if (piVar4 != (int *)0x0) {
-      if (pvVar17 == (void *)0x0) {
-        pvVar17 = (void *)((int)param_1 + 0x28);
-      }
-      fn_826E7998(pvVar17);
-      *(undefined1 *)((int)pvVar17 + 0x38) = 1;
-      iVar15 = *piVar4;
-      uVar5 = *(undefined4 *)((int)pvVar17 + 0x10);
-      iVar8 = fn_826DF848(param_1);
-      pvVar9 = (void *)(**(code **)(iVar15 + 0x14))(piVar4,uVar5,iVar8);
-      iVar15 = *(int *)((int)param_1 + 0x314);
-      if (iVar15 == 0) {
-        iVar15 = (int)param_1 + 0x28;
-      }
-      fn_826E7B08(iVar15,(iVar13 - iVar1) + iVar2 + iVar7);
-      lVar16 = (longlong)*(int *)((int)pvVar9 + 0x10) * (longlong)*(int *)((int)pvVar9 + 0xc);
-      uVar10 = fn_8267B890(lbl_831E7E64,(int)lVar16);
-      iVar7 = *(int *)((int)param_1 + 0x314);
-      if (iVar7 == 0) {
-        iVar7 = (int)param_1 + 0x28;
-      }
-      (**(code **)(*piVar3 + 8))(piVar3,iVar7,uVar10,lVar16);
-      iVar7 = 0;
-      if (0 < (int)lVar16) {
-        iVar13 = 0;
-        do {
-          puVar6 = (undefined1 *)(iVar7 + uVar10);
-          iVar7 = iVar7 + 1;
-          iVar1 = *(int *)((int)pvVar9 + 0x18) + iVar13;
-          iVar13 = iVar13 + 4;
-          *(undefined1 *)(iVar1 + 3) = *puVar6;
-          lVar16 = lVar16 + -1;
-        } while (lVar16 != 0);
-      }
-      fn_826E20C0(pvVar9);
-      fn_8267BE38(uVar10);
-      goto LAB_826e2690;
+    Stream_826E24D0 *stream = loader->external;
+    if (stream == 0) {
+        stream = &loader->local;
     }
-    uVar12 = 0xffffffff8200c940;
-  }
-  fn_826DFA28((int)param_1 + 0x14,uVar12);
-LAB_826e2690:
-  auStack_50[0] = (uint)uVar11;
-  fn_826F4A18(param_1,auStack_50,pvVar9);
-  if (pvVar9 != (void *)0x0) {
-    fn_8267C498(pvVar9);
-  }
-  return;
+    return stream;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamB(Loader_826E24D0 *loader)
+{
+    return loader->external ? loader->external : &loader->local;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamC(Loader_826E24D0 *loader)
+{
+    Stream_826E24D0 *stream = &loader->local;
+    if (loader->external != 0) {
+        stream = loader->external;
+    }
+    return stream;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamD(Loader_826E24D0 *loader)
+{
+    Stream_826E24D0 *stream = loader->external;
+    return stream ? stream : &loader->local;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamE(Loader_826E24D0 *loader)
+{
+    Stream_826E24D0 *stream = loader->external;
+    if (stream != 0) {
+        return stream;
+    }
+    return &loader->local;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamF(Loader_826E24D0 *loader)
+{
+    return loader->external == 0 ? &loader->local : loader->external;
+}
+
+static __forceinline Stream_826E24D0 *GetStreamG(Loader_826E24D0 *loader)
+{
+    if (loader->external != 0) {
+        return loader->external;
+    }
+    return &loader->local;
+}
+
+static __forceinline int Tell(Stream_826E24D0 *stream)
+{
+    return stream->filePos - stream->dataSize + stream->pos;
+}
+
+void fn_826E24D0(Loader_826E24D0 *loader)
+{
+    unsigned short characterId = fn_826A6A38(loader);
+    int alphaPosition;
+    Image_826E24D0 *image;
+    ZlibState_826E24D0 *zlib;
+    JpegSystem_826E24D0 *jpeg;
+    Stream_826E24D0 *stream;
+    unsigned char *alpha;
+    int size;
+    int i;
+    int id;
+    JpegSystemVtbl_826E24D0 *vt;
+    File_826E24D0 *file;
+    void *tables;
+
+    fn_826A9280(loader->log, "  GFx_DefineBitsJpeg3Loader: charid = %d pos = %d\n", characterId,
+                Tell(GetStreamA(loader)));
+    alphaPosition = fn_826DF558(loader);
+    alphaPosition = Tell(GetStreamF(loader)) + alphaPosition;
+    image = 0;
+    zlib = loader->states->zlib;
+    if (zlib == 0) {
+        fn_826DFA28(loader->log, "Error: GFxZlibState is not set - can't load zipped image data\n");
+    } else {
+        jpeg = loader->states->jpeg;
+        if (jpeg == 0) {
+            fn_826DFA28(loader->log,
+                        "Error: Jpeg System is not installed - can't load jpeg image data\n");
+        } else {
+            stream = GetStreamB(loader);
+            fn_826E7998(stream);
+            stream->unbuffered = 1;
+            vt = jpeg->vt;
+            file = stream->file;
+            tables = fn_826DF848(loader);
+            image = vt->readImage(jpeg, file, tables);
+            fn_826E7B08(GetStreamA(loader), alphaPosition);
+            size = image->width * image->height;
+            alpha = fn_8267B890(lbl_831E7E64, size, 0);
+            zlib->vt->inflate(zlib, GetStreamB(loader), alpha, size);
+            for (i = 0; i < size; i++) {
+                image->pixels[i * 4 + 3] = alpha[i];
+            }
+            fn_826E20C0(image);
+            fn_8267BE38(alpha);
+        }
+    }
+    id = characterId;
+    fn_826F4A18(loader, &id, image);
+    if (image != 0) {
+        fn_8267C498(image);
+    }
 }

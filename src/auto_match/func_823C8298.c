@@ -1,180 +1,149 @@
-#include "xdk/vectorintrinsics.h"
+/* Player aim update: reads the aim, finds the opponent's target object (kind 0x13, else kind
+   0x1f), updates the aim with the wrapped heading, and stores the aim point when it is in view. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822AA718();
-extern unsigned int fn_822ABA88();
-extern int fn_822B33B0(unsigned int, __vector4, double);
-extern int fn_823C7AF0();
-extern int fn_823C9098();
-extern int fn_823CA870();
-extern int fn_82559FF0(__vector4, unsigned int);
-extern float lbl_8218E8E8;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+extern double __fctid(double);
+extern double __fcfid(double);
 
-__vector4 fn_823C8298(unsigned int r3, double f1)
+typedef struct Vec3_823C8298 {
+    float x;
+    float y;
+    float z;
+} Vec3_823C8298;
+
+typedef struct Kind_823C8298 {
+    char pad0[0x18];
+    unsigned int kind;       /* 0x18 */
+} Kind_823C8298;
+
+typedef struct Object_823C8298 {
+    char pad0[0x110];
+    Kind_823C8298 *type;     /* 0x110 */
+} Object_823C8298;
+
+typedef struct Map_823C8298 {
+    void *head;              /* 0x00 */
+    void *pad4;
+    unsigned int size;       /* 0x08 */
+} Map_823C8298;
+
+typedef struct Node_823C8298 Node_823C8298;
+struct Node_823C8298 {
+    Node_823C8298 **items;   /* 0x00 */
+    char pad4[0xc];
+    int current;             /* 0x10 */
+};
+
+typedef struct Camera_823C8298 {
+    char pad0[4];
+    void *view;              /* 0x04 */
+} Camera_823C8298;
+
+typedef struct Ball_823C8298 {
+    char pad0[0x50];
+    __vector4 position;      /* 0x50 */
+} Ball_823C8298;
+
+typedef struct Game_823C8298 {
+    char pad0[8];
+    Node_823C8298 *teams;    /* 0x008 */
+    char padC[0x1c - 0xc];
+    Camera_823C8298 *camera; /* 0x01c */
+    char pad20[0xe10 - 0x20];
+    Ball_823C8298 *ball;     /* 0xe10 */
+} Game_823C8298;
+
+typedef struct Player_823C8298 {
+    char pad0[0x2c];
+    int team;                /* 0x2c */
+} Player_823C8298;
+
+typedef struct Self_823C8298 {
+    char pad0[0x10];
+    Player_823C8298 *player; /* 0x010 */
+    char pad14[0x1a0 - 0x14];
+    __vector4 aimPoint;      /* 0x1a0 */
+    char pad1B0[0x214 - 0x1b0];
+    Vec3_823C8298 aim;       /* 0x214 */
+    char pad220[0x228 - 0x220];
+    float aimTime;           /* 0x228 */
+    char pad22C[0x240 - 0x22c];
+    Game_823C8298 *game;     /* 0x240 */
+    char pad244[0x368 - 0x244];
+    int forceAim;            /* 0x368 */
+} Self_823C8298;
+
+extern void fn_823CA870(Self_823C8298 *self, __vector4 *from, __vector4 *to, Vec3_823C8298 *aim, float *time);
+extern void fn_822AA718(__vector4 *out, Node_823C8298 *team);
+extern void fn_82559FF0(float *heading, __vector4 point);
+extern void fn_823C9098(float x, float heading, float z, __vector4 *point, Vec3_823C8298 *aim, __vector4 from,
+                        __vector4 to);
+extern Object_823C8298 *fn_822ABA88(Map_823C8298 *map, unsigned int key);
+extern void fn_823C7AF0(Self_823C8298 *self, float dt, __vector4 *point, Vec3_823C8298 *aim, float *time,
+                        int a, int b, Object_823C8298 *target);
+extern unsigned char fn_822B33B0(void *view, float margin, __vector4 point);
+
+static __forceinline Object_823C8298 *FindObject(Node_823C8298 *teams, Node_823C8298 *team, unsigned int kind)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v126, v127;
+    Node_823C8298 *player;
+    Node_823C8298 *side;
+    Map_823C8298 *objects;
+    Object_823C8298 *object;
+    unsigned int i;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (576))));
-    r11 = (unsigned int)&lbl_8218E8E8;
-    r9 = 80;
-    f31 = f1;
-    r31 = (unsigned int)&lbl_8218E8E8;
-    r7 = ((unsigned int)stack) + (100);
-    r6 = ((unsigned int)stack) + (104);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (3600))));
-    r5 = ((unsigned int)stack) + (160);
-    r4 = ((unsigned int)stack) + (144);
-    f0 = (double)(*(const float *)(((char *)(r31) + (21864))));
-    r30 = r3;
-    *(float *)((stack + (96))) = (float)(f0);
-    v126 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    r3 = (unsigned int)fn_823CA870(r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    if (((r11) == (0))) goto L_823C8534;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (576))));
-    r3 = ((unsigned int)stack) + (128);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r11 = (r29 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822AA718(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (96);
-    v1 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_82559FF0(v1, r3);
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(*(const float *)((r31)));
-    f11 = (double)(*(const float *)((stack + (96))));
-    r10 = ((unsigned int)stack) + (144);
-    r11 = (unsigned int)&lbl_821954B0;
-    f3 = (double)(*(const float *)((stack + (112))));
-    r9 = ((unsigned int)stack) + (160);
-    f1 = (double)(*(const float *)((stack + (104))));
-    r7 = ((unsigned int)stack) + (104);
-    r6 = ((unsigned int)stack) + (128);
-    v127 = *(const __vector4 *)(r10);
-    f0 = (double)(*(const float *)(((char *)(r11) + (224))));
-    v1 = v127;
-    f0 = (double)(float)(f11 * f0 + f13);
-    f12 = (double)(*(const double *)(((char *)(r11) + (240))));
-    v2 = *(const __vector4 *)(r9);
-    f13 = ((double)(float)(f13));
-    f0 = (f0 - f13);
-    f0 = (f0 * f12);
-    f2 = ((double)(float)(f0));
-    r3 = (unsigned int)fn_823C9098(r3, r4, r5);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (576))));
-    r10 = ((((r11 << 29) | (r11 >> 3))) & 0x00000004u);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    r9 = r11;
-    r9 = (unsigned int)(*(const unsigned int *)((r9)));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    if (((r11) == (0))) goto L_823C8418;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (16))));
-    r4 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
-    if (((r31) == (0))) goto L_823C8418;
-L_823C83F0:
-    r3 = r6;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (272))));
-    r5 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    if (((r11) == (19))) goto L_823C841C;
-    r4 = r4 + (1);
-    if (((r4) < (r31))) goto L_823C83F0;
-L_823C8418:
-    r5 = 0;
-L_823C841C:
-    if (((r5) != (0))) goto L_823C849C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    if (((r11) == (0))) goto L_823C8498;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (16))));
-    r4 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (8))));
-    if (((r7) == (0))) goto L_823C8498;
-L_823C8470:
-    r3 = r8;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (272))));
-    r5 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    if (((r11) == (31))) goto L_823C849C;
-    r4 = r4 + (1);
-    if (((r4) < (r7))) goto L_823C8470;
-L_823C8498:
-    r5 = 0;
-L_823C849C:
-    r10 = 1;
-    f1 = f31;
-    r9 = 1;
-    r8 = ((unsigned int)stack) + (100);
-    r7 = ((unsigned int)stack) + (104);
-    r6 = ((unsigned int)stack) + (128);
-    r3 = r30;
-    r3 = (unsigned int)fn_823C7AF0(r3, r4, r5);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v1 = v126;
-    f1 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (576))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = r8;
-    r3 = (unsigned int)fn_822B33B0(r3, v1, f1);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_823C84F8;
-    v1 = v127;
-    r3 = r8;
-    r3 = (unsigned int)fn_822B33B0(r3, v1, f1);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_823C8504;
-L_823C84F8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (872))));
-    if (((r11) == (0))) goto L_823C8514;
-L_823C8504:
-    r11 = ((unsigned int)stack) + (128);
-    r10 = 416;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r30) + (416))) = v0;
-L_823C8514:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    f0 = (double)(*(const float *)((stack + (100))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    *(float *)(((char *)(r30) + (552))) = (float)(f0);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    *(unsigned int *)(((char *)(r30) + (532))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (536))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r30) + (540))) = (unsigned int)(r9);
-L_823C8534:
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return v1;
+    if (teams != 0) {
+        player = team->items[team->current];
+        side = teams->items[player->current];
+        objects = (Map_823C8298 *)side->items[side->current];
+        for (i = 0; i < objects->size; i++) {
+            object = fn_822ABA88(objects, i);
+            if (object->type->kind == kind) {
+                return object;
+            }
+        }
+    }
+    return 0;
+}
+
+void fn_823C8298(Self_823C8298 *self, float dt)
+{
+    float heading;
+    float time;
+    float wrapped;
+    int team;
+    __vector4 ball;
+    __vector4 from;
+    __vector4 to;
+    __vector4 point;
+    Vec3_823C8298 aim;
+    Node_823C8298 *other;
+    Object_823C8298 *target;
+    void *view;
+
+    heading = 3.1415927f;
+    ball = self->game->ball->position;
+    fn_823CA870(self, &from, &to, &aim, &time);
+    if ((int)self->player == 0) {
+        return;
+    }
+    team = self->player->team;
+    fn_822AA718(&point, self->game->teams->items[team]);
+    fn_82559FF0(&heading, point);
+    wrapped = heading * 0.15915494f + 0.5f;
+    fn_823C9098(aim.x, (float)(((double)wrapped - (float)__fcfid(__fctid(wrapped))) * 6.2831854820251465), aim.z,
+                &point, &aim, from, to);
+    other = self->game->teams->items[team == 0];
+    target = FindObject(self->game->teams, other, 0x13);
+    if (target == 0) {
+        target = FindObject(self->game->teams, other, 0x1f);
+    }
+    fn_823C7AF0(self, dt, &point, &aim, &time, 1, 1, target);
+    view = self->game->camera->view;
+    if ((fn_822B33B0(view, 0.0f, ball) != 0 && fn_822B33B0(view, 0.0f, from) != 0) || self->forceAim != 0) {
+        self->aimPoint = point;
+    }
+    self->aimTime = time;
+    self->aim = aim;
 }

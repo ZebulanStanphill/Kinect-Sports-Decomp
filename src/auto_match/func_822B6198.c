@@ -1,218 +1,307 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822B7480();
-extern void fn_822B8030();
-extern int fn_822C67A0();
-extern int fn_822C8D28();
-extern int fn_8234B238();
-extern void fn_8234B338();
-extern int fn_8234B968();
-extern void fn_8234D950();
-extern void fn_8234EDA8();
-extern void fn_82535F50();
-extern int fn_825529B0();
-extern void fn_8255F788();
-extern int fn_8255FA88();
-extern void fn_827EF828();
-extern double fn_827F4968();
-extern void fn_827F5730();
-extern int fn_827F58E8();
-extern int fn_8288B760();
-extern void fn_82F63108();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_822B6198(unsigned int r3, double f1)
+typedef struct Switch_822B6198 Switch_822B6198;
+
+typedef struct SwitchVtbl_822B6198 {
+    void *slots[15];
+    unsigned char (*isOn)(Switch_822B6198 *self); /* 0x3C */
+} SwitchVtbl_822B6198;
+
+struct Switch_822B6198 {
+    SwitchVtbl_822B6198 *vt;
+};
+
+typedef struct Owner_822B6198 {
+    char pad000[0x7d4];
+    Switch_822B6198 tracking; /* 0x7D4 */
+} Owner_822B6198;
+
+typedef struct Target_822B6198 Target_822B6198;
+
+typedef struct TargetVtbl_822B6198 {
+    void *slot0;
+    Owner_822B6198 *(*getOwner)(Target_822B6198 *self); /* 0x04 */
+} TargetVtbl_822B6198;
+
+struct Target_822B6198 {
+    TargetVtbl_822B6198 *vt;
+};
+
+typedef struct Camera_822B6198 {
+    char pad00[0x14];
+    Target_822B6198 *target; /* 0x14 */
+    char pad18[0x8];
+    void *focus;             /* 0x20 */
+    char pad24[0xb0];
+    int following;           /* 0xD4 */
+} Camera_822B6198;
+
+typedef struct Updater_822B6198 Updater_822B6198;
+
+typedef struct UpdaterVtbl_822B6198 {
+    void *slot0;
+    void (*update)(Updater_822B6198 *self, float dt);     /* 0x04 */
+    void (*lateUpdate)(Updater_822B6198 *self, float dt); /* 0x08 */
+} UpdaterVtbl_822B6198;
+
+struct Updater_822B6198 {
+    UpdaterVtbl_822B6198 *vt;
+};
+
+typedef struct Body_822B6198 {
+    __vector4 position;  /* 0x00 */
+    __vector4 velocity;  /* 0x10 */
+    __vector4 rotation;  /* 0x20 */
+    __vector4 spin;      /* 0x30 */
+    char pad40[0x4];
+    float drag;          /* 0x44 */
+    char pad48[0x4];
+    float spinDrag;      /* 0x4C */
+} Body_822B6198;
+
+typedef struct State_822B6198 {
+    __vector4 force;     /* 0x00 */
+    __vector4 torque;    /* 0x10 */
+    char pad20[0xc];
+    int contacts;        /* 0x2C */
+} State_822B6198;
+
+typedef struct World_822B6198 World_822B6198;
+
+typedef struct Controller_822B6198 Controller_822B6198;
+
+typedef struct ControllerVtbl_822B6198 {
+    void *slot0;
+    void (*apply)(Controller_822B6198 *self, World_822B6198 *world, State_822B6198 *state, float dt); /* 0x04 */
+} ControllerVtbl_822B6198;
+
+struct Controller_822B6198 {
+    ControllerVtbl_822B6198 *vt;
+};
+
+typedef struct ControllerRef_822B6198 {
+    Controller_822B6198 *controller; /* 0x0 */
+    void *counter;                   /* 0x4 */
+} ControllerRef_822B6198;
+
+typedef struct WorldVtbl_822B6198 {
+    void *slots[3];
+    void (*begin)(World_822B6198 *self, State_822B6198 *state, float dt); /* 0x0C */
+    void (*end)(World_822B6198 *self, float dt);                          /* 0x10 */
+} WorldVtbl_822B6198;
+
+struct World_822B6198 {
+    WorldVtbl_822B6198 *vt;
+    char pad04[0x20];
+    Body_822B6198 *body;                /* 0x24 */
+    char pad28[0x8];
+    ControllerRef_822B6198 *first;      /* 0x30 */
+    ControllerRef_822B6198 *last;       /* 0x34 */
+};
+
+typedef struct Scene_822B6198 {
+    char pad00[0x20];
+    World_822B6198 *world;   /* 0x20 */
+    char pad24[0x2c];
+    State_822B6198 state;    /* 0x50 */
+} Scene_822B6198;
+
+typedef struct Player_822B6198 {
+    char pad000[0x114];
+    void *voice;             /* 0x114 */
+} Player_822B6198;
+
+typedef struct Music_822B6198 {
+    int f00;                 /* 0x00 */
+    Player_822B6198 *player; /* 0x04 */
+    char pad08[0x4];
+    void *track;             /* 0x0C */
+    char pad10[0x4];
+    float fade;              /* 0x14 */
+} Music_822B6198;
+
+typedef struct Crowd_822B6198 {
+    char pad00[0x20];
+    void *active;            /* 0x20 */
+} Crowd_822B6198;
+
+typedef struct Audio_822B6198 {
+    char pad000[0x4];
+    void *mixer;             /* 0x004 */
+    char pad008[0x20];
+    char listener[0x48];     /* 0x028 */
+    char ambience[0xe0];     /* 0x070 */
+    char effects[0x170];     /* 0x150 */
+    Crowd_822B6198 crowd;    /* 0x2C0 */
+    char pad2E4[0x44];
+    Music_822B6198 music;    /* 0x328 */
+} Audio_822B6198;
+
+typedef struct Callback_822B6198 Callback_822B6198;
+
+typedef struct CallbackVtbl_822B6198 {
+    void *slot0;
+    void (*call)(Callback_822B6198 *self, float dt); /* 0x04 */
+} CallbackVtbl_822B6198;
+
+struct Callback_822B6198 {
+    CallbackVtbl_822B6198 *vt;
+};
+
+typedef struct Function_822B6198 {
+    char storage[0x10];
+    Callback_822B6198 *impl; /* 0x10 */
+    int f14;                 /* 0x14 */
+} Function_822B6198;
+
+typedef struct Fade_822B6198 {
+    char pad00[0xc];
+    float time;              /* 0x0C */
+    void *sound;             /* 0x10 */
+    char pad14[0x20];
+    int volume;              /* 0x34 */
+} Fade_822B6198;
+
+typedef struct Game_822B6198 {
+    char pad000[0x18];
+    Fade_822B6198 *fade;            /* 0x018 */
+    char pad01C[0x8];
+    Camera_822B6198 *camera;        /* 0x024 */
+    char pad028[0xe8];
+    Updater_822B6198 *updater;      /* 0x110 */
+    Scene_822B6198 *scene;          /* 0x114 */
+    Audio_822B6198 *audio;          /* 0x118 */
+    char pad11C[0x24];
+    Function_822B6198 onUpdate;     /* 0x140 */
+} Game_822B6198;
+
+extern unsigned char fn_8288B760(Target_822B6198 *target);
+extern void fn_822C8D28(Scene_822B6198 *scene);
+extern __vector4 fn_822C67A0(__vector4 value, __vector4 rate, float drag, float dt);
+extern void fn_8234EDA8(void *listener, void *focus);
+extern void fn_8234D950(void *ambience, float dt);
+extern void fn_8234B968(void *effects);
+extern void *fn_8234B238(void *crowd, float dt);
+extern void fn_8234B338(void *crowd);
+extern int fn_8255FA88(void *voice);
+extern float fn_827F4968(void *track);
+extern unsigned char fn_827F58E8(void *track);
+extern void fn_8255F788(Player_822B6198 *player, float volume);
+extern void fn_827F5730(void *track, float volume, float fade);
+extern void fn_827EF828(void *mixer, float dt);
+extern void fn_822B8030(Audio_822B6198 *audio);
+extern void fn_82F63108(void);
+extern void fn_822B7480(Game_822B6198 *self);
+extern int fn_825529B0(void **sound);
+extern void fn_82535F50(void *sound, int volume);
+
+static __forceinline void *GetFocus(Camera_822B6198 *camera)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v77;
-    unsigned int ctr = 0;
+    int following;
 
-    *(double *)((stack + (-72))) = (double)(f30);
-    *(double *)((stack + (-64))) = (double)(f31);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r27 = r3;
-    f31 = f1;
-    if (((r31) == (0))) goto L_822B621C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r3) == (0))) goto L_822B6208;
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_822B6208;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r3 + (2004);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0xFFu);
-    goto L_822B620C;
-L_822B6208:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (212))));
-L_822B620C:
-    if (((r11) == (0))) goto L_822B621C;
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    goto L_822B6220;
-L_822B621C:
-    r26 = 0;
-L_822B6220:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (272))));
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (276))));
-    r3 = r31;
-    r3 = (unsigned int)fn_822C8D28(r3);
-    r30 = r31 + (80);
-    f1 = f31;
-    r4 = r30;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    f2 = f31;
-    r6 = r7 + (48);
-    r5 = r7 + (32);
-    f1 = (double)(*(const float *)(((char *)(r7) + (76))));
-    v2 = *(const __vector4 *)(r6);
-    v1 = *(const __vector4 *)(r5);
-    r3 = (unsigned int)fn_822C67A0(r3, r4, r5);
-    *(__vector4 *)(r5) = v1;
-    r5 = r7 + (16);
-    v1 = *(const __vector4 *)(r7);
-    f1 = (double)(*(const float *)(((char *)(r7) + (68))));
-    v2 = *(const __vector4 *)(r5);
-    r3 = (unsigned int)fn_822C67A0(r3, r4, r5);
-    *(__vector4 *)(r6) = v77;
-    *(__vector4 *)(r7) = v1;
-    r3 = r31;
-    *(__vector4 *)(r5) = v77;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r29 = r11;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    if (((r11) == (r28))) goto L_822B6304;
-L_822B62D8:
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    r5 = r30;
-    r4 = r31;
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r29 + (8);
-    if (((r29) != (r28))) goto L_822B62D8;
-L_822B6304:
-    r11 = 16;
-    *(__vector4 *)(r30) = v77;
-    r10 = 0;
-    r4 = r26;
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r10);
-    *(__vector4 *)(((const char *)(r30) + (16))) = v77;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (280))));
-    r3 = r31 + (40);
-    fn_8234EDA8(r3, r4);
-    r3 = r31 + (112);
-    f1 = f31;
-    fn_8234D950(r3, f1);
-    r3 = r31 + (336);
-    r3 = (unsigned int)fn_8234B968(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (736))));
-    r3 = r31 + (704);
-    if (((r11) == (0))) goto L_822B6358;
-    f1 = f31;
-    r3 = (unsigned int)fn_8234B238(r3, r4, r5);
-    fn_8234B338(r3, f1);
-L_822B6358:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (812))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r30 = r31 + (808);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (276))));
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r3) == (0))) goto L_822B63BC;
-    r3 = (unsigned int)fn_8255FA88(r3, r4, r5);
-    if (((r3) == (0))) goto L_822B63BC;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    f1 = fn_827F4968(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    if (((f1) != (f30))) goto L_822B63B0;
-    r3 = (unsigned int)fn_827F58E8(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_822B63BC;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    f1 = f30;
-    fn_8255F788(r3, f1);
-    goto L_822B63BC;
-L_822B63B0:
-    f2 = (double)(*(const float *)(((char *)(r30) + (20))));
-    f1 = f30;
-    fn_827F5730(r3, f1, f2);
-L_822B63BC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    f1 = f31;
-    fn_827EF828(r3, f1);
-    r3 = r31;
-    fn_822B8030(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (272))));
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (336))));
-    if (((r11) == (0))) goto L_822B6420;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r27 + (320);
-    if (((r10) != (0))) goto L_822B6408;
-    fn_82F63108();
-L_822B6408:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_822B6420:
-    r3 = r27;
-    fn_822B7480(r3);
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = r11 + (40);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (24))));
-    r30 = r31 + (16);
-    r3 = r30;
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f0 = (double)(float)(f0 - f31);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f13 >= 0.0) ? f0 : f30;
-    *(float *)(((char *)(r31) + (12))) = (float)(f0);
-    r3 = (unsigned int)fn_825529B0(r3);
-    if (((r3) == (0))) goto L_822B6480;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_82535F50(r3, r4);
-L_822B6480:
-    f30 = (double)(*(const double *)((stack + (-72))));
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return v1;
+    if (camera->target != 0 && !fn_8288B760(camera->target)) {
+        Switch_822B6198 *tracking = &camera->target->vt->getOwner(camera->target)->tracking;
+
+        following = tracking->vt->isOn(tracking);
+    } else {
+        following = camera->following;
+    }
+    if (following != 0) {
+        return camera->focus;
+    }
+    return 0;
+}
+
+void fn_822B6198(Game_822B6198 *self, float dt)
+{
+    Camera_822B6198 *camera = self->camera;
+    void *focus;
+    Scene_822B6198 *scene;
+    State_822B6198 *state;
+    World_822B6198 *world;
+    Body_822B6198 *body;
+    ControllerRef_822B6198 *it;
+    ControllerRef_822B6198 *last;
+    Audio_822B6198 *audio;
+    Music_822B6198 *music;
+    Fade_822B6198 *fade;
+    float zero;
+
+    if (camera != 0) {
+        focus = GetFocus(camera);
+    } else {
+        focus = 0;
+    }
+    self->updater->vt->update(self->updater, dt);
+    scene = self->scene;
+    fn_822C8D28(scene);
+    state = &scene->state;
+    world = scene->world;
+    world->vt->begin(world, state, dt);
+    body = world->body;
+    body->rotation = fn_822C67A0(body->rotation, body->spin, body->spinDrag, dt);
+    body->position = fn_822C67A0(body->position, body->velocity, body->drag, dt);
+    body->spin = __VMXGetReg(77);
+    body->velocity = __VMXGetReg(77);
+    world->vt->end(world, dt);
+    it = world->first;
+    last = world->last;
+    if (it != last) {
+        ControllerRef_822B6198 *cursor = it;
+
+        do {
+            cursor->controller->vt->apply(cursor->controller, world, state, dt);
+            cursor++;
+        } while (cursor != last);
+    }
+    state->force = __VMXGetReg(77);
+    state->contacts = 0;
+    state->torque = __VMXGetReg(77);
+    audio = self->audio;
+    fn_8234EDA8(audio->listener, focus);
+    fn_8234D950(audio->ambience, dt);
+    fn_8234B968(audio->effects);
+    {
+        Crowd_822B6198 *crowd = &audio->crowd;
+
+        if (crowd->active != 0) {
+            fn_8234B338(fn_8234B238(crowd, dt));
+        }
+    }
+    music = &audio->music;
+    zero = 0.0f;
+    if (music->player->voice != 0 && fn_8255FA88(music->player->voice) != 0) {
+        if (fn_827F4968(music->track) == zero) {
+            if (fn_827F58E8(music->track)) {
+                fn_8255F788(music->player, zero);
+            }
+        } else {
+            fn_827F5730(music->track, zero, music->fade);
+        }
+    }
+    fn_827EF828(audio->mixer, dt);
+    fn_822B8030(audio);
+    self->updater->vt->lateUpdate(self->updater, dt);
+    if (self->onUpdate.impl != 0) {
+        Function_822B6198 *function = &self->onUpdate;
+
+        if (function->impl == 0) {
+            fn_82F63108();
+        }
+        function->impl->vt->call(function->impl, dt);
+    }
+    fn_822B7480(self);
+    fade = self->fade;
+    {
+        float time = fade->time - dt;
+
+        fade->time = time >= zero ? time : zero;
+    }
+    if (fn_825529B0(&fade->sound) != 0) {
+        fn_82535F50(fade->sound, fade->volume);
+    }
 }

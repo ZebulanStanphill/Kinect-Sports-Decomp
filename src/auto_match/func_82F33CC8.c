@@ -1,81 +1,59 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* SafeArrayAllocDescriptorEx shape: allocates a zeroed array descriptor with room for cDims
+   bounds and the 16-byte IID/record slot in front of it, and records how elements are typed. */
 
-extern void fn_82E50BE8();
-extern int fn_82F33B20();
-extern unsigned int lbl_8202F1FC;
-extern unsigned int lbl_821631CC;
-extern int memset();
+typedef struct Guid_82F33CC8 {
+    unsigned char bytes[16];
+} Guid_82F33CC8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct SafeArray_82F33CC8 {
+    unsigned short cDims;     /* 0x00 */
+    unsigned short fFeatures; /* 0x02 */
+    unsigned int cbElements;  /* 0x04 */
+    unsigned int cLocks;      /* 0x08 */
+    void *pvData;             /* 0x0c */
+} SafeArray_82F33CC8;
 
-int fn_82F33CC8(uint param_1,uint param_2,undefined4 *param_3)
+extern unsigned char *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void *memset(void *dst, int value, unsigned int size);
+extern int fn_82F33B20(SafeArray_82F33CC8 *array, const Guid_82F33CC8 *iid);
+extern const Guid_82F33CC8 lbl_821631CC; /* IID_IDispatch */
+extern const Guid_82F33CC8 lbl_8202F1FC; /* IID_IUnknown */
 
+int fn_82F33CC8(unsigned short vt, unsigned int cDims, SafeArray_82F33CC8 **out)
 {
-  undefined2 *puVar1;
-  int iVar2;
-  int uVar3;
-  int lVar4;
-  byte *pbVar5;
-  int lVar6;
-  
-  if (((param_2 & 0xffffffff) == 0) || (0xffff < (param_2 & 0xffffffff))) {
-    uVar3 = 0xffffffff80070057;
-  }
-  else if (param_3 == (undefined4 *)0x0) {
-    uVar3 = 0xffffffff80004003;
-  }
-  else {
-    lVar6 = (param_2 + 2 & 0x1fffffff) * 8 + 0x10;
-    lVar4 = lVar6;
-    fn_82E50BE8((int)lVar6,0);
-    if (lVar4 == 0) {
-      uVar3 = 0xffffffff8007000e;
+    unsigned int size;
+    SafeArray_82F33CC8 *array;
+
+    if (cDims == 0) {
+        return 0x80070057;
     }
-    else {
-      memset(lVar4,0,lVar6);
-      param_1 = param_1 & 0xffff;
-      iVar2 = (int)lVar4;
-      puVar1 = (undefined2 *)(iVar2 + 0x10);
-      *puVar1 = (short)param_2;
-      if ((param_1 == 9) || (param_1 == 0xd)) {
-        *(undefined2 *)(iVar2 + 0x12) = 0x40;
-        if (param_1 == 9) {
-          pbVar5 = &lbl_821631CC;
-        }
-        else {
-          pbVar5 = &lbl_8202F1FC;
-        }
-        fn_82F33B20(puVar1,pbVar5);
-      }
-      else if (param_1 == 0x24) {
-        *(undefined2 *)(iVar2 + 0x12) = 0x20;
-      }
-      else {
-        *(uint *)(iVar2 + 0xc) = param_1;
-        *(undefined2 *)(iVar2 + 0x12) = 0x80;
-      }
-      *param_3 = puVar1;
-      uVar3 = 0;
+    if (cDims > 0xffff) {
+        return 0x80070057;
     }
-  }
-  return uVar3;
+    if (out == 0) {
+        return 0x80004003;
+    }
+    size = (cDims + 2) * 8 + 0x10;
+    array = (SafeArray_82F33CC8 *)fn_82E50BE8(size, 0, 0, 0, 0);
+    if (array == 0) {
+        return 0x8007000e;
+    }
+    memset(array, 0, size);
+    array = (SafeArray_82F33CC8 *)((unsigned char *)array + 0x10);
+    array->cDims = (unsigned short)cDims;
+    if (vt == 9 || vt == 13) {
+        array->fFeatures = 0x40;
+        if (vt == 9) {
+            fn_82F33B20(array, &lbl_821631CC);
+        } else {
+            fn_82F33B20(array, &lbl_8202F1FC);
+        }
+    } else if (vt == 0x24) {
+        array->fFeatures = 0x20;
+    } else {
+        array->fFeatures = 0x80;
+        ((unsigned int *)array)[-1] = vt;
+    }
+    *out = array;
+    return 0;
 }

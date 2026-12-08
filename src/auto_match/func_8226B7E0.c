@@ -1,45 +1,48 @@
-extern int fn_8226C378();
+typedef struct {
+  int x;
+  int y;
+  int z;
+  int w;
+  unsigned char used;
+} Slot_8226B7E0;
 
+typedef struct {
+  char pad0[0x48];
+  int limy;
+  int limw;
+  char pad50[4];
+  char *slots;
+} Obj_8226B7E0;
 
-__int64 fn_8226B7E0(int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,
-                      unsigned int param_5,__int64 param_6)
+extern void fn_8226C378();
 
+#define SL(o, off) (*(int *)((o)->slots + (off)))
+
+int fn_8226B7E0(Obj_8226B7E0 *self, int a, int b, int c, int d, int idx)
 {
-  int iVar1;
-  __int64 lVar2;
-  
-  if ((int)param_6 < 0x20) {
-    lVar2 = param_6 * 0x14;
+  int off;
+
+  if (idx < 0x20) {
+    off = idx * 0x14;
     do {
-      if (*(char *)((int)lVar2 + *(int *)(param_1 + 0x54) + 0x10) == '\0') {
-        if (0x1f < (int)param_6) {
-          return param_6;
-        }
-        iVar1 = (int)param_6 * 0x14;
-        *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1) = param_2;
-        if (*(int *)(*(int *)(param_1 + 0x54) + iVar1) < 0) {
-          *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1) = 0;
-        }
-        *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1 + 4) = param_3;
-        if (*(int *)(param_1 + 0x48) <= *(int *)(*(int *)(param_1 + 0x54) + iVar1 + 4)) {
-          *(int *)(*(int *)(param_1 + 0x54) + iVar1 + 4) = *(int *)(param_1 + 0x48) + -1;
-        }
-        *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1 + 8) = param_4;
-        if (*(int *)(*(int *)(param_1 + 0x54) + iVar1 + 8) < 0) {
-          *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1 + 8) = 0;
-        }
-        *(unsigned int *)(*(int *)(param_1 + 0x54) + iVar1 + 0xc) = param_5;
-        if (*(int *)(param_1 + 0x4c) <= *(int *)(*(int *)(param_1 + 0x54) + iVar1 + 0xc)) {
-          *(int *)(*(int *)(param_1 + 0x54) + iVar1 + 0xc) = *(int *)(param_1 + 0x4c) + -1;
-        }
-        *(unsigned char *)(*(int *)(param_1 + 0x54) + iVar1 + 0x10) = 1;
+      if (*(unsigned char *)(self->slots + off + 0x10) == 0) {
+        if (idx >= 0x20) return idx;
+        off = idx * 0x14;
+        SL(self, off) = a;
+        if (SL(self, off) < 0) SL(self, off) = 0;
+        SL(self, off + 4) = b;
+        if (SL(self, off + 4) >= self->limy) SL(self, off + 4) = self->limy - 1;
+        SL(self, off + 8) = c;
+        if (SL(self, off + 8) < 0) SL(self, off + 8) = 0;
+        SL(self, off + 0xc) = d;
+        if (SL(self, off + 0xc) >= self->limw) SL(self, off + 0xc) = self->limw - 1;
+        *(unsigned char *)(self->slots + off + 0x10) = 1;
         fn_8226C378();
-        return param_6;
+        return idx;
       }
-      lVar2 = lVar2 + 0x14;
-      param_6 = param_6 + 1;
-    } while ((int)lVar2 < 0x280);
+      off += 0x14;
+      idx++;
+    } while (off < 0x280);
   }
   return -1;
 }
-

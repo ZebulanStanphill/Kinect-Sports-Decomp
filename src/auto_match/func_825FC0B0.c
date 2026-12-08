@@ -1,43 +1,66 @@
-extern int fn_825D4FE8();
-extern int fn_825FBDB8();
-extern int fn_8265C9E0();
+typedef struct Task_825FC0B0 {
+    void *vtable;           /* 0x00 */
+    char pad04[0x40 - 0x04];
+    unsigned int flags;     /* 0x40 */
+    char pad44[0x50 - 0x44];
+    void *owner;            /* 0x50 */
+    int field54;            /* 0x54 */
+    int field58;            /* 0x58 */
+    char pad5c[0x60 - 0x5c];
+} Task_825FC0B0;
+
+typedef struct Player_825FC0B0 {
+    char pad00[0x20];
+    unsigned int flags;     /* 0x20 */
+    char pad24[0x168 - 0x24];
+    int mode;               /* 0x168 */
+    float rate;             /* 0x16c */
+    Task_825FC0B0 *task;    /* 0x170 */
+    char pad174[0x254 - 0x174];
+    int state;              /* 0x254 */
+    char pad258[0x25c - 0x258];
+    void *source;           /* 0x25c */
+    void *target;           /* 0x260 */
+} Player_825FC0B0;
+
 extern unsigned int lbl_821CADB0;
+extern void fn_825FBDB8(Player_825FC0B0 *self);
+extern void *fn_8265C9E0(unsigned int size);
+extern Task_825FC0B0 *fn_825D4FE8(void *mem, int type, unsigned int kind);
 
-
-void fn_825FC0B0(double param_1,int param_2,unsigned __int64 param_3,unsigned int param_4,
-                  unsigned int param_5,unsigned __int64 param_6,unsigned int param_7,int param_8)
-
+static __forceinline void SetFlags(unsigned int *flags, unsigned int mask)
 {
-  unsigned __int64 uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  
-  fn_825FBDB8();
-  *(float *)(param_2 + 0x16c) = (float)param_1;
-  *(unsigned int *)(param_2 + 0x25c) = param_4;
-  *(unsigned int *)(param_2 + 0x254) = 4;
-  *(unsigned int *)(param_2 + 0x260) = param_5;
-  *(unsigned int *)(param_2 + 0x168) = param_7;
-  if (param_8 == 0) {
-    uVar3 = *(unsigned int *)(param_2 + 0x20) & 0xffffefff;
-  }
-  else {
-    uVar3 = *(unsigned int *)(param_2 + 0x20) | 0x1000;
-  }
-  *(unsigned int *)(param_2 + 0x20) = uVar3;
-  uVar1 = fn_8265C9E0(0x60);
-  if ((uVar1 & 0xffffffff) == 0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    puVar2 = (unsigned int *)fn_825D4FE8(uVar1,param_3,0x23);
-    puVar2[0x14] = param_2;
-    puVar2[0x15] = 0;
-    puVar2[0x16] = 0;
-    *puVar2 = &lbl_821CADB0;
-    puVar2[0x10] = puVar2[0x10] | 7;
-  }
-  *(unsigned int **)(param_2 + 0x170) = puVar2;
-  return;
+    *flags |= mask;
 }
 
+void fn_825FC0B0(Player_825FC0B0 *self, int type, void *source, void *target, float rate,
+                 int mode, int looping)
+{
+    Task_825FC0B0 *task;
+    void *mem;
+
+    fn_825FBDB8(self);
+    self->rate = rate;
+    self->source = source;
+    self->state = 4;
+    self->target = target;
+    self->mode = mode;
+    if (looping != 0)
+        self->flags |= 0x1000;
+    else
+        self->flags &= ~0x1000;
+    mem = fn_8265C9E0(0x60);
+    if (mem != 0) {
+        Task_825FC0B0 *created = fn_825D4FE8(mem, type, 0x23);
+
+        created->owner = self;
+        created->field54 = 0;
+        created->field58 = 0;
+        created->vtable = &lbl_821CADB0;
+        SetFlags(&created->flags, 7);
+        task = created;
+    } else {
+        task = 0;
+    }
+    self->task = task;
+}

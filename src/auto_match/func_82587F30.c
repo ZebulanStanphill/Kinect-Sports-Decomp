@@ -1,89 +1,74 @@
+/* Resets the text renderer state and uploads the transposed view matrix as vertex constants. */
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_825E4B68();
-extern void fn_826310E0();
-extern float lbl_8218E8E8;
-extern float lbl_821916FC;
-extern unsigned int lbl_821961F0[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8320A898[];
-extern unsigned int lbl_8326B850[];
-extern float lbl_83296890;
-extern float ltcg_pool_0_0f;
+typedef struct Matrix_82587F30 {
+    __vector4 r[4];
+} Matrix_82587F30;
 
-unsigned int fn_82587F30(void)
+typedef struct Font_82587F30 {
+    char pad0[0x10];
+    float size; /* 0x10 */
+} Font_82587F30;
+
+typedef struct TextState_82587F30 {
+    int drawing;      /* 0x00 */
+    int dirty;        /* 0x04 */
+    int color;        /* 0x08 */
+    float scaleX;     /* 0x0c */
+    float scaleY;     /* 0x10 */
+    int count;        /* 0x14 */
+    float x;          /* 0x18 */
+    float y;          /* 0x1c */
+    float spacing;    /* 0x20 */
+    float sizeX;      /* 0x24 */
+    float sizeY;      /* 0x28 */
+    float offset;     /* 0x2c */
+    char pad30[0x68];
+    Font_82587F30 *fonts[2]; /* 0x98 */
+    char padA0[0xc];
+} TextState_82587F30;
+
+extern TextState_82587F30 lbl_8326B850;
+extern Matrix_82587F30 lbl_83296890[];
+extern const int lbl_821961F0;
+extern const float lbl_821916FC;
+extern const float lbl_8218E8E8;
+extern void *lbl_8320A898;
+
+extern void fn_825E4B68(void);
+extern void fn_826310E0(void *device, int start, const Matrix_82587F30 *data, int count, unsigned __int64 mask);
+
+static __forceinline void Transpose(Matrix_82587F30 *t, const Matrix_82587F30 *m)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f11, f12, f13;
-    __vector4 v0, v10, v11, v12, v13;
+    Matrix_82587F30 p;
 
-    r31 = (unsigned int)&lbl_8326B850;
-    r11 = 1;
-    r30 = (unsigned int)&lbl_8326B850;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
+    p.r[0] = __vmrghw(m->r[0], m->r[2]);
+    p.r[1] = __vmrghw(m->r[1], m->r[3]);
+    p.r[2] = __vmrglw(m->r[0], m->r[2]);
+    p.r[3] = __vmrglw(m->r[1], m->r[3]);
+    t->r[0] = __vmrghw(p.r[0], p.r[1]);
+    t->r[1] = __vmrglw(p.r[0], p.r[1]);
+    t->r[2] = __vmrghw(p.r[2], p.r[3]);
+    t->r[3] = __vmrglw(p.r[2], p.r[3]);
+}
+
+void fn_82587F30(void)
+{
+    Matrix_82587F30 view;
+
+    lbl_8326B850.dirty = 1;
     fn_825E4B68();
-    r11 = 0;
-    r10 = 0;
-    r11 = (unsigned int)&lbl_83296890;
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r10);
-    r10 = 64;
-    r11 = (unsigned int)&lbl_83296890;
-    r9 = 96;
-    r8 = 80;
-    r7 = 112;
-    r6 = (unsigned int)&lbl_821961F0;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    r10 = (unsigned int)&lbl_821CA45C;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (96)));
-    r9 = (unsigned int)&lbl_8218E8E8;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    r10 = (unsigned int)&lbl_821CA45C;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (112)));
-    v10 = __vmrghw(v0, v13);
-    v0 = __vmrglw(v0, v13);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v13 = __vmrghw(v12, v11);
-    r5 = (unsigned int)&lbl_821916FC;
-    v12 = __vmrglw(v12, v11);
-    f13 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r4 = ((unsigned int)stack) + (80);
-    r31 = ((unsigned int)stack) + (96);
-    *(float *)(((char *)(r30) + (12))) = (float)(f0);
-    v11 = __vmrghw(v10, v13);
-    r29 = ((unsigned int)stack) + (112);
-    v13 = __vmrglw(v10, v13);
-    r9 = ((unsigned int)stack) + (128);
-    r10 = (unsigned int)(*(const unsigned int *)((&lbl_821961F0)));
-    v10 = __vmrghw(v0, v12);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (152))));
-    v0 = __vmrglw(v0, v12);
-    *(float *)(((char *)(r30) + (16))) = (float)(f0);
-    r3 = (unsigned int)&lbl_8320A898;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r7 = 1;
-    f11 = (double)(*(const float *)((&lbl_821916FC)));
-    r6 = 4;
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r10);
-    *(__vector4 *)(r4) = v11;
-    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
-    f12 = (double)(float)(f12 * f13);
-    *(float *)(((char *)(r30) + (36))) = (float)(f12);
-    r7 = (unsigned int)((unsigned __int64)r7 << 63);
-    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
-    f13 = (double)(float)(f12 * f13);
-    *(float *)(((char *)(r30) + (24))) = (float)(f0);
-    r5 = ((unsigned int)stack) + (80);
-    *(float *)(((char *)(r30) + (40))) = (float)(f13);
-    r4 = 0;
-    *(float *)(((char *)(r30) + (32))) = (float)(f11);
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    *(float *)(((char *)(r30) + (44))) = (float)(f0);
-    *(float *)(((char *)(r30) + (28))) = (float)(f0);
-    *(__vector4 *)(r31) = v13;
-    *(__vector4 *)(r29) = v10;
-    *(__vector4 *)(r9) = v0;
-    fn_826310E0(r3, r4, r5, r6, r7);
-    return r3;
+    lbl_8326B850.drawing = 0;
+    lbl_8326B850.count = 0;
+    lbl_8326B850.scaleX = 1.0f;
+    lbl_8326B850.scaleY = 1.0f;
+    lbl_8326B850.color = lbl_821961F0;
+    lbl_8326B850.sizeX = lbl_8326B850.fonts[0]->size * lbl_8218E8E8;
+    lbl_8326B850.sizeY = lbl_8326B850.fonts[0]->size * lbl_8218E8E8;
+    lbl_8326B850.x = 0.0f;
+    lbl_8326B850.spacing = lbl_821916FC;
+    lbl_8326B850.offset = 0.0f;
+    lbl_8326B850.y = 0.0f;
+    Transpose(&view, &lbl_83296890[1]);
+    fn_826310E0(lbl_8320A898, 0, &view, 4, 0x8000000000000000ULL);
 }

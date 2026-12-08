@@ -1,61 +1,66 @@
-extern int fn_8235FDE8();
-extern unsigned int ltcg_pool_0_0f;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Model_8235FF40 {
+    char pad000[0x1d0];
+    int active; /* 0x1d0 */
+} Model_8235FF40;
 
-void fn_8235FF40(int param_1,unsigned __int64 param_2)
+typedef struct Part_8235FF40 {
+    void *mesh;
+    char pad04[0x64];
+} Part_8235FF40;
 
+typedef struct Set_8235FF40 {
+    char pad0000[0xcb4];
+    void *extras[24]; /* 0x0cb4 */
+    char pad0d14[0x9a0];
+    Part_8235FF40 parts[13]; /* 0x16b4 */
+    char pad1bfc[0x102c];
+    Model_8235FF40 *models[24]; /* 0x2c28 */
+    int extraCount;             /* 0x2c88 */
+    int state;                  /* 0x2c8c */
+    int timer;                  /* 0x2c90 */
+    float fade;                 /* 0x2c94 */
+    float fadeTarget;           /* 0x2c98 */
+} Set_8235FF40;
+
+extern const __vector4 lbl_821962C0;
+extern const __vector4 lbl_82196750;
+
+extern Model_8235FF40 *fn_8235FDE8(void *scene, void *source, int flags, __vector4 position,
+                                   __vector4 scale);
+
+void fn_8235FF40(Set_8235FF40 *self, void *scene)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  int *piVar7;
-  __int64 lVar8;
-  
-  piVar4 = (int *)(param_1 + 0x2c28);
-  *(unsigned int *)(param_1 + 0x2c8c) = 0;
-  uVar1 = ltcg_pool_0_0f;
-  *(unsigned int *)(param_1 + 0x2c98) = ltcg_pool_0_0f;
-  *(unsigned int *)(param_1 + 0x2c90) = 0;
-  *(unsigned int *)(param_1 + 0x2c94) = uVar1;
-  *(unsigned int *)(param_1 + 0x2c88) = 0;
-  puVar3 = (unsigned int *)(param_1 + 0x2c24);
-  lVar8 = 0x18;
-  do {
-    puVar3 = puVar3 + 1;
-    *puVar3 = 0;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
-  uVar5 = 0;
-  piVar6 = (int *)(param_1 + 0x16b4);
-  piVar7 = (int *)(param_1 + 0xcb4);
-  do {
-    if (uVar5 < 0xd) {
-      if (*piVar6 == 0) {
-        *piVar4 = 0;
-      }
-      else {
-        iVar2 = fn_8235FDE8(param_2,piVar6,0);
-        *piVar4 = iVar2;
-        *(unsigned int *)(iVar2 + 0x1d0) = 1;
-      }
-    }
-    else {
-      if (*piVar7 == 0) {
-        return;
-      }
-      iVar2 = fn_8235FDE8(param_2,piVar7,0);
-      *piVar4 = iVar2;
-      *(unsigned int *)(iVar2 + 0x1d0) = 1;
-      *(int *)(param_1 + 0x2c88) = *(int *)(param_1 + 0x2c88) + 1;
-    }
-    uVar5 = uVar5 + 1;
-    piVar4 = piVar4 + 1;
-    piVar6 = piVar6 + 0x1a;
-    piVar7 = piVar7 + 1;
-  } while (uVar5 < 0x18);
-  return;
-}
+    unsigned int i;
+    void **extra;
+    Part_8235FF40 *part;
 
+    self->state = 0;
+    self->extraCount = 0;
+    self->fadeTarget = 0.0f;
+    self->fade = 0.0f;
+    self->timer = 0;
+    for (i = 0; i < 24; i++) {
+        self->models[i] = 0;
+    }
+    part = self->parts;
+    extra = self->extras;
+    for (i = 0; i < 24; i++, part++, extra++) {
+        if (i < 13) {
+            if (part->mesh != 0) {
+                self->models[i] = fn_8235FDE8(scene, part, 0, lbl_821962C0, lbl_82196750);
+                self->models[i]->active = 1;
+            } else {
+                self->models[i] = 0;
+            }
+        } else {
+            if (*extra == 0) {
+                return;
+            }
+            self->models[i] = fn_8235FDE8(scene, extra, 0, lbl_821962C0, lbl_82196750);
+            self->models[i]->active = 1;
+            self->extraCount++;
+        }
+    }
+}

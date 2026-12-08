@@ -1,56 +1,39 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_820D5CE0[];
+extern const __vector4 lbl_820D5CE0;
+extern const __vector4 lbl_820D5D20[2];
+extern __vector4 __lvlx(const void *, int);
+extern __vector4 __vperm(__vector4, __vector4, __vector4);
+extern __vector4 __vaddshs(__vector4, __vector4);
+extern __vector4 __vpkshus(__vector4, __vector4);
+extern void __stvebx(__vector4, void *, int);
 
-void fn_82AAC0E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+void fn_82AAC0E0(const short **source, unsigned char *dest, int stride, int width, int height)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v13, v63;
-    unsigned int ctr = 0;
-
-    if (((int)(r7) <= (int)(0))) goto L_82AAC190;
-    r11 = (unsigned int)&lbl_820D5CE0;
-    r31 = (r6 << 1);
-    r8 = (unsigned int)&lbl_820D5CE0;
-L_82AAC0FC:
-    r10 = r4;
-    if (((int)(r6) <= (int)(0))) goto L_82AAC178;
-    r11 = 0;
-    ctr = r6;
-L_82AAC110:
-    r30 = (unsigned int)(*(const unsigned int *)((r3)));
-    v0 = *(const __vector4 *)(r8);
-    r29 = 80;
-    r9 = r10 + (1);
-    v63 = __lvlx((const void *)(r30), (int)(r11));
-    v13 = *(const __vector4 *)(((const char *)(r8) + (80)));
-    v0 = __vperm(v63, v63, v0);
-    v0 = __vaddshs(v0, v13);
-    v0 = __vpkshus(v0, v0);
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const short *)(((const char *)(r10) + (int)(r11))));
-    r10 = r10 + (128);
-    if (((int)(r10) <= (int)(255))) goto L_82AAC154;
-    r10 = 255;
-    goto L_82AAC168;
-L_82AAC154:
-    if (((int)(r10) >= (int)(0))) goto L_82AAC164;
-    r10 = 0;
-    goto L_82AAC168;
-L_82AAC164:
-    r10 = (r10 & 0xFFu);
-L_82AAC168:
-    *(unsigned char *)((r9)) = (unsigned char)(r10);
-    r10 = r9 + (1);
-    r11 = r11 + (2);
-    if (--ctr != 0) goto L_82AAC110;
-L_82AAC178:
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r7 = r7 + (-1);
-    r4 = r4 + r5;
-    r11 = r11 + r31;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    if (((r7) != (0))) goto L_82AAC0FC;
-L_82AAC190:
-    return;
+    if (height > 0) {
+        do {
+            unsigned char *pixel = dest;
+            int i;
+            for (i = 0; i < width; ++i) {
+                const short *line = *source;
+                __vector4 samples = __lvlx(line, i * 2);
+                int value;
+                samples = __vperm(samples, samples, lbl_820D5CE0);
+                samples = __vaddshs(samples, lbl_820D5D20[1]);
+                samples = __vpkshus(samples, samples);
+                __stvebx(samples, pixel++, 0);
+                value = (*source)[i] + 128;
+                {
+                    unsigned char clamped;
+                    clamped = value > 255 ? 255 : (value < 0 ? 0 : (unsigned char)value);
+                    *pixel++ = clamped;
+                }
+            }
+            --height;
+            dest += stride;
+            *source += width;
+        } while (height != 0);
+    }
 }

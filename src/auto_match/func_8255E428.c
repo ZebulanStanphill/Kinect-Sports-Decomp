@@ -1,73 +1,79 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float f[4];
+} __vector4;
 
-extern int __restvmx_124();
-extern int fn_8255E530();
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+__vector4 __vmrglw(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
 
-__vector4 fn_8255E428(unsigned int r3, unsigned int r4)
+typedef struct Matrix_8255E428 {
+    __vector4 row[4];
+} Matrix_8255E428;
+
+static __forceinline Matrix_8255E428 Transpose(const Matrix_8255E428 *matrix)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v124, v125, v126, v127;
+    Matrix_8255E428 result;
+    __vector4 high02 = __vmrghw(matrix->row[0], matrix->row[2]);
+    __vector4 high13 = __vmrghw(matrix->row[1], matrix->row[3]);
+    __vector4 low02 = __vmrglw(matrix->row[0], matrix->row[2]);
+    __vector4 low13 = __vmrglw(matrix->row[1], matrix->row[3]);
 
-    r12 = ((unsigned int)stack) + (-48);
-    r11 = r4 + (240);
-    r29 = 32;
-    r30 = 48;
-    r31 = 16;
-    r28 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    v127 = *(const __vector4 *)(r11);
-    v126 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v125 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    v124 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r3 = (unsigned int)fn_8255E530(r3);
-    v13 = __vmrghw(v124, v125);
-    v9 = *(const __vector4 *)(r3);
-    v0 = __vmrghw(v127, v126);
-    v7 = *(const __vector4 *)(((const char *)(r3) + (int)(r29)));
-    v11 = __vmrglw(v124, v125);
-    v12 = __vmrglw(v127, v126);
-    v10 = __vmrghw(v0, v13);
-    v0 = __vmrglw(v0, v13);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (int)(r31)));
-    v8 = __vmrghw(v12, v11);
-    v12 = __vmrglw(v12, v11);
-    v11 = *(const __vector4 *)(((const char *)(r3) + (int)(r30)));
-    v6 = __vmsum4fp(v9, v10);
-    r3 = r28;
-    v5 = __vmsum4fp(v9, v0);
-    v4 = __vmsum4fp(v9, v8);
-    v9 = __vmsum4fp(v9, v12);
-    v2 = __vmsum4fp(v13, v0);
-    v3 = __vmsum4fp(v13, v12);
-    v30 = __vmsum4fp(v7, v0);
-    v31 = __vmsum4fp(v7, v12);
-    v1 = __vmsum4fp(v13, v8);
-    v29 = __vmsum4fp(v7, v8);
-    v12 = __vmsum4fp(v11, v12);
-    v0 = __vmsum4fp(v11, v0);
-    v8 = __vmsum4fp(v11, v8);
-    v13 = __vmsum4fp(v13, v10);
-    v11 = __vmsum4fp(v11, v10);
-    v7 = __vmsum4fp(v7, v10);
-    v10 = __vmrghw(v6, v4);
-    v9 = __vmrghw(v5, v9);
-    v6 = __vmrghw(v2, v3);
-    v10 = __vmrghw(v10, v9);
-    v9 = __vmrghw(v30, v31);
-    v0 = __vmrghw(v0, v12);
-    v13 = __vmrghw(v13, v1);
-    v12 = __vmrghw(v11, v8);
-    *(__vector4 *)(r28) = v10;
-    v7 = __vmrghw(v7, v29);
-    v13 = __vmrghw(v13, v6);
-    v0 = __vmrghw(v12, v0);
-    v11 = __vmrghw(v7, v9);
-    *(__vector4 *)(((const char *)(r28) + (int)(r31))) = v13;
-    *(__vector4 *)(((const char *)(r28) + (int)(r30))) = v0;
-    *(__vector4 *)(((const char *)(r28) + (int)(r29))) = v11;
-    r12 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)__restvmx_124(r3);
-    return v1;
+    result.row[0] = __vmrghw(high02, high13);
+    result.row[1] = __vmrglw(high02, high13);
+    result.row[2] = __vmrghw(low02, low13);
+    result.row[3] = __vmrglw(low02, low13);
+    return result;
+}
+
+static __forceinline __vector4 MergeDots(__vector4 a, __vector4 b, __vector4 c, __vector4 d)
+{
+    return __vmrghw(__vmrghw(a, c), __vmrghw(b, d));
+}
+
+static __forceinline void MultiplyTransposed(Matrix_8255E428 *out, const Matrix_8255E428 *left,
+                                             const Matrix_8255E428 *columns)
+{
+    __vector4 row0 = left->row[0];
+    __vector4 row1 = left->row[1];
+    __vector4 row2 = left->row[2];
+    __vector4 row3 = left->row[3];
+    __vector4 dot00 = __vmsum4fp(row0, columns->row[0]);
+    __vector4 dot01 = __vmsum4fp(row0, columns->row[1]);
+    __vector4 dot02 = __vmsum4fp(row0, columns->row[2]);
+    __vector4 dot03 = __vmsum4fp(row0, columns->row[3]);
+    __vector4 dot11 = __vmsum4fp(row1, columns->row[1]);
+    __vector4 dot13 = __vmsum4fp(row1, columns->row[3]);
+    __vector4 dot21 = __vmsum4fp(row2, columns->row[1]);
+    __vector4 dot23 = __vmsum4fp(row2, columns->row[3]);
+    __vector4 dot12 = __vmsum4fp(row1, columns->row[2]);
+    __vector4 dot22 = __vmsum4fp(row2, columns->row[2]);
+    __vector4 dot33 = __vmsum4fp(row3, columns->row[3]);
+    __vector4 dot31 = __vmsum4fp(row3, columns->row[1]);
+    __vector4 dot32 = __vmsum4fp(row3, columns->row[2]);
+    __vector4 dot10 = __vmsum4fp(row1, columns->row[0]);
+    __vector4 dot30 = __vmsum4fp(row3, columns->row[0]);
+    __vector4 dot20 = __vmsum4fp(row2, columns->row[0]);
+
+    out->row[0] = MergeDots(dot00, dot10, dot20, dot30);
+    out->row[1] = MergeDots(dot01, dot11, dot21, dot31);
+    out->row[3] = MergeDots(dot03, dot13, dot23, dot33);
+    out->row[2] = MergeDots(dot02, dot12, dot22, dot32);
+}
+
+typedef struct Model_8255E428 {
+    char pad[0xf0];
+    Matrix_8255E428 transform;
+} Model_8255E428;
+
+extern Matrix_8255E428 *fn_8255E530(Matrix_8255E428 *out, const Model_8255E428 *model, void *context);
+
+Matrix_8255E428 *fn_8255E428(Matrix_8255E428 *out, const Model_8255E428 *model, void *context)
+{
+    Matrix_8255E428 transform = model->transform;
+    Matrix_8255E428 left;
+    Matrix_8255E428 *basis = fn_8255E530(&left, model, context);
+    Matrix_8255E428 columns = Transpose(&transform);
+
+    MultiplyTransposed(out, basis, &columns);
+    return out;
 }

@@ -1,217 +1,172 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Unknown_82E78738 Unknown_82E78738;
 
-extern int fn_82E2E920();
-extern void fn_82E4FE40();
-extern void fn_82E50BE8();
-extern int fn_82E59440();
-extern int fn_82E5A018();
-extern int fn_82E5A4E0();
-extern int fn_82E5B290();
-extern int fn_82E764B0();
-extern int fn_82E772F0();
-extern void fn_82E77398();
-extern void fn_82E783C0();
-extern unsigned int lbl_820ED018[];
-extern unsigned int lbl_820F8F08[];
-extern unsigned int lbl_82154C18[];
-extern unsigned int lbl_82154C58[];
+typedef struct UnknownVtbl_82E78738 {
+    long (*QueryInterface)(Unknown_82E78738 *self, const void *iid, void **object);
+    unsigned long (*AddRef)(Unknown_82E78738 *self);
+    unsigned long (*Release)(Unknown_82E78738 *self);
+    long (*GetCount)(Unknown_82E78738 *self, const void *key, unsigned long *count);
+    long (*GetItem)(Unknown_82E78738 *self, const void *key, unsigned long index, Unknown_82E78738 **item);
+} UnknownVtbl_82E78738;
 
-void fn_82E78738(unsigned int r3, unsigned int r4)
+struct Unknown_82E78738 {
+    const UnknownVtbl_82E78738 *vtbl;
+};
+
+typedef struct Table_82E78738 Table_82E78738;
+
+typedef struct Stream_82E78738 {
+    unsigned int flags;
+    unsigned int type;
+    unsigned int size;
+    unsigned int offset;
+    unsigned short name[40];
+} Stream_82E78738;
+
+typedef struct Parser_82E78738 {
+    char pad00[0x8];
+    char streamTables[0x10];  /* 0x08 */
+    char pool[0x10];          /* 0x18 */
+} Parser_82E78738;
+
+extern char lbl_820ED018[];
+extern char lbl_82154C58[];
+extern char lbl_82154C18[];
+extern char lbl_820F8F08[];
+
+extern long fn_82E59440(Unknown_82E78738 *source, const void *service, const void *iid, Unknown_82E78738 **object);
+extern void fn_82E783C0(void *pool, unsigned long count);
+extern long fn_82E5A018(Unknown_82E78738 *item, unsigned short *number);
+extern long fn_82E5A4E0(Unknown_82E78738 *item, unsigned short *count);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern Table_82E78738 *fn_82E772F0(void *memory, unsigned short count, long *hr);
+extern long fn_82E5B290(Unknown_82E78738 *item, unsigned int index, Stream_82E78738 *stream, unsigned short *name,
+                        unsigned int *a, unsigned int *b);
+extern long fn_82E764B0(Table_82E78738 *table, unsigned short index, const Stream_82E78738 *stream);
+extern int fn_82E2E920(void *list, unsigned short *number, Table_82E78738 **table);
+extern void fn_82E77398(Table_82E78738 *table);
+extern void fn_82E4FE40(void *memory);
+
+/* Reads every stream description of the source into per-stream tables. */
+long fn_82E78738(Parser_82E78738 *self, Unknown_82E78738 *source)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r5, r6, r7, r8, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    long hr;
+    Unknown_82E78738 *service;
+    Unknown_82E78738 *collection;
+    Unknown_82E78738 *item;
+    Table_82E78738 *table;
+    unsigned long count;
+    unsigned long i;
 
-    r24 = r3;
-    r3 = r4;
-    if (((r4) != (0))) goto L_82E78760;
-    r3 = 0x80070000u;
-    r3 = r3 | 0x57u;
-    goto L_82E78A2C;
-L_82E78760:
-    r30 = 0;
-    r11 = (unsigned int)&lbl_82154C58;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r10 = (unsigned int)&lbl_820ED018;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r30);
-    r5 = (unsigned int)&lbl_82154C58;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r4 = (unsigned int)&lbl_820ED018;
-    r6 = ((unsigned int)stack) + (96);
-    r25 = r30;
-    r3 = (unsigned int)fn_82E59440(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r11 = (unsigned int)&lbl_82154C18;
-    r5 = ((unsigned int)stack) + (88);
-    r4 = (unsigned int)&lbl_82154C18;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    r11 = (unsigned int)&lbl_820F8F08;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r5 = ((unsigned int)stack) + (92);
-    r26 = (unsigned int)&lbl_820F8F08;
-    r4 = r26;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    r3 = r24 + (24);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    fn_82E783C0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r31 = r30;
-    r27 = r30;
-    if (((r11) == (0))) goto L_82E789A0;
-L_82E7880C:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r4 = r26;
-    r6 = ((unsigned int)stack) + (84);
-    r5 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r28 = r3;
-    if (((r3) == (0))) goto L_82E7898C;
-    *(unsigned short *)((stack + (82))) = (unsigned short)(r30);
-    r4 = ((unsigned int)stack) + (82);
-    r3 = (unsigned int)fn_82E5A018(r3, r4);
-    r31 = r3;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    *(unsigned short *)((stack + (80))) = (unsigned short)(r30);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r28;
-    r3 = (unsigned int)fn_82E5A4E0(r3, r4);
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r3 = 8;
-    fn_82E50BE8(r3, r4);
-    if (((r3) == (0))) goto L_82E788A4;
-    r5 = ((unsigned int)stack) + (100);
-    r4 = (unsigned int)(*(const unsigned short *)((stack + (80))));
-    r3 = (unsigned int)fn_82E772F0(r3, r4, r5);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r25 = r3;
-    goto L_82E788A8;
-L_82E788A4:
-    r25 = r30;
-L_82E788A8:
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r25);
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    if (((r25) == (0))) goto L_82E78998;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (80))));
-    r29 = r30;
-    if (((r11) == (0))) goto L_82E78938;
-L_82E788CC:
-    r11 = ((unsigned int)stack) + (112);
-    r8 = 0;
-    r7 = 0;
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((r11)) = (unsigned int)(r30);
-    r4 = r29;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r30);
-    r3 = r28;
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r30);
-    *(unsigned short *)(((char *)(r11) + (16))) = (unsigned short)(r30);
-    r3 = (unsigned int)fn_82E5B290(r3, r4, r5, r6, r7, r8);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    r5 = ((unsigned int)stack) + (112);
-    r4 = r29;
-    r3 = r25;
-    r3 = (unsigned int)fn_82E764B0(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82E789A0;
-    r11 = (r29 & 0xFFFFu);
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (80))));
-    r11 = r11 + (1);
-    r29 = (r11 & 0xFFFFu);
-    if (((r29) < (r10))) goto L_82E788CC;
-L_82E78938:
-    r5 = ((unsigned int)stack) + (100);
-    r4 = ((unsigned int)stack) + (82);
-    r3 = r24 + (8);
-    r3 = (unsigned int)fn_82E2E920(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_82E78A34;
-    if (((r3) == (0))) goto L_82E78974;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r30;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-L_82E78974:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r27 = r27 + (1);
-    r25 = r30;
-    if (((r27) < (r11))) goto L_82E7880C;
-    goto L_82E789A4;
-L_82E7898C:
-    r31 = 0x80000000u;
-    r31 = r31 | 0xFFFFu;
-    goto L_82E789A4;
-L_82E78998:
-    r31 = 0x80070000u;
-    r31 = r31 | 0xEu;
-L_82E789A0:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-L_82E789A4:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    if (((r11) == (0))) goto L_82E789CC;
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-L_82E789CC:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    if (((r11) == (0))) goto L_82E789F4;
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r30);
-L_82E789F4:
-    if (((r3) == (0))) goto L_82E78A10;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-L_82E78A10:
-    if (((r25) == (0))) goto L_82E78A28;
-    r3 = r25;
-    fn_82E77398(r3);
-    r3 = r25;
-    fn_82E4FE40(r3);
-L_82E78A28:
-    r3 = r31;
-L_82E78A2C:
-    return;
-L_82E78A34:
-    r31 = 0x80070000u;
-    r31 = r31 | 0xEu;
-    goto L_82E789A4;
+    if (source == 0) {
+        return 0x80070057;
+    }
+    service = 0;
+    collection = 0;
+    item = 0;
+    table = 0;
+    hr = fn_82E59440(source, lbl_820ED018, lbl_82154C58, &service);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = service->vtbl->QueryInterface(service, lbl_82154C18, (void **)&collection);
+    if (hr < 0) {
+        goto done;
+    }
+    count = 0;
+    hr = collection->vtbl->GetCount(collection, lbl_820F8F08, &count);
+    if (hr < 0) {
+        goto done;
+    }
+    fn_82E783C0(self->pool, count);
+    hr = 0;
+    for (i = 0; i < count; i++) {
+        unsigned short number;
+        unsigned short streamCount;
+        unsigned short index;
+        void *memory;
+        Unknown_82E78738 *entry;
+
+        hr = collection->vtbl->GetItem(collection, lbl_820F8F08, i, &item);
+        if (hr < 0) {
+            goto done;
+        }
+        entry = item;
+        if (entry == 0) {
+            hr = 0x8000FFFF;
+            goto done;
+        }
+        number = 0;
+        hr = fn_82E5A018(entry, &number);
+        if (hr < 0) {
+            goto done;
+        }
+        streamCount = 0;
+        fn_82E5A4E0(entry, &streamCount);
+        {
+            long createHr = hr;
+
+            memory = fn_82E50BE8(8, 0, 0, 0, 0);
+            if (memory != 0) {
+                table = fn_82E772F0(memory, streamCount, &createHr);
+            } else {
+                table = 0;
+            }
+            hr = createHr;
+        }
+        if (hr < 0) {
+            goto done;
+        }
+        if (table == 0) {
+            hr = 0x8007000E;
+            goto done;
+        }
+        for (index = 0; index < streamCount; index++) {
+            Stream_82E78738 stream;
+
+            stream.flags = 0;
+            stream.type = 0;
+            stream.size = 0;
+            stream.offset = 0;
+            stream.name[0] = 0;
+            hr = fn_82E5B290(entry, index, &stream, stream.name, 0, 0);
+            if (hr < 0) {
+                goto done;
+            }
+            hr = fn_82E764B0(table, index, &stream);
+            if (hr < 0) {
+                goto done;
+            }
+        }
+        {
+            Table_82E78738 *stored = table;
+
+            if (!fn_82E2E920(self->streamTables, &number, &stored)) {
+                hr = 0x8007000E;
+                goto done;
+            }
+        }
+        if (item != 0) {
+            item->vtbl->Release(item);
+            item = 0;
+        }
+        table = 0;
+    }
+done:
+    if (service != 0) {
+        service->vtbl->Release(service);
+        service = 0;
+    }
+    if (collection != 0) {
+        collection->vtbl->Release(collection);
+        collection = 0;
+    }
+    if (item != 0) {
+        item->vtbl->Release(item);
+        item = 0;
+    }
+    if (table != 0) {
+        fn_82E77398(table);
+        fn_82E4FE40(table);
+    }
+    return hr;
 }

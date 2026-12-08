@@ -1,127 +1,102 @@
-#include "xdk/vectorintrinsics.h"
+// Video decoder: horizontal half-pel interpolation with the 4-tap (-1, 9, 9, -1) filter. fn_830DC560
+// expands the source pixels (from src - 1) into a halfword buffer, rows 3 vectors apart; each output is
+// (9 * (s1 + s2) - (s0 + s3) + rounding) >> 4, packed to bytes. 8 rows of 8 pixels for a frame block,
+// 16 rows of 16 pixels for a field block.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_830DC560();
+__vector4 __vspltish(int value);
+__vector4 __vsplth(__vector4 v, unsigned int i);
+__vector4 __vspltisb(int value);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vadduhm(__vector4 a, __vector4 b);
+__vector4 __vsubshs(__vector4 a, __vector4 b);
+__vector4 __vslh(__vector4 a, __vector4 b);
+__vector4 __vsrah(__vector4 a, __vector4 b);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vpkshus(__vector4 a, __vector4 b);
+__vector4 __vcmpgtuhR(__vector4 a, __vector4 b, unsigned int *cr);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_830EBE60(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct Context_830EBE60 {
+    char pad0[0x460];
+    char pad460[0x28];
+    int rounding;               /* 0x488 */
+    __vector4 *buffer;          /* 0x48c */
+} Context_830EBE60;
+
+void fn_830DC560(unsigned char *src, int stride, __vector4 *dst, int field, int offset);
+
+static __forceinline int Filter(__vector4 *rows, unsigned char *dst, int stride, int field, int offset,
+                                __vector4 shift, __vector4 rounding)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r11, r27, r28, r29, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v59, v60, v61, v62, v63;
-    unsigned int ctr;
-    unsigned int cr6;
+    __vector4 high = __vslh(__vspltish(-1), __vspltish(8));
+    __vector4 zero = __vspltisb(0);
+    __vector4 three = __vspltish(3);
+    __vector4 acc = __vspltish(0);
+    int n = 1 << (((offset == 0) & field) + 3);
+    __vector4 *p = rows;
+    unsigned int cr;
+    int i;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1160))));
-    r27 = r10;
-    r10 = ((unsigned int)stack) + (96);
-    v0 = __vspltish(0x4);
-    r8 = ((unsigned int)stack) + (96);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1164))));
-    r9 = ((unsigned int)stack) + (112);
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r29 = r5;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    r30 = r6;
-    v13 = *(const __vector4 *)(r10);
-    v12 = __vsplth(v13, 0x1);
-    r6 = r27;
-    *(__vector4 *)(r9) = v0;
-    r5 = r31;
-    *(__vector4 *)(r8) = v12;
-    r7 = r28;
-    r3 = r3 + (-1);
-    r3 = (unsigned int)fn_830DC560(r3, r5);
-    v10 = __vspltish(0x8);
-    r6 = 1;
-    r5 = ((r7 >> 5) & 0x00000001u);
-    v8 = __vspltish(-0x1);
-    v11 = __vspltisb(0x0);
-    r11 = r29;
-    r9 = (r5 & r27);
-    v9 = __vspltish(0x3);
-    v12 = __vspltish(0x0);
-    r10 = r31;
-    r4 = r9 + (3);
-    v8 = __vslh(v8, v10);
-    r9 = (r6 << (r4 & 31));
-    if (((r27) != (0))) goto L_830EBF84;
-    if (((int)(r9) <= (int)(0))) goto L_830EC030;
-    ctr = r9;
-    r9 = 16;
-    r8 = 4;
-L_830EBF10:
-    v0 = *(const __vector4 *)(r10);
-    r7 = ((unsigned int)stack) + (96);
-    v63 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    r6 = ((unsigned int)stack) + (112);
-    r10 = r10 + (48);
-    v13 = __vsldoi(v0, v63, 4);
-    v10 = __vsldoi(v0, v63, 2);
-    v7 = __vsldoi(v0, v63, 6);
-    v6 = *(const __vector4 *)(r7);
-    v5 = *(const __vector4 *)(r6);
-    v13 = __vadduhm(v10, v13);
-    v4 = __vadduhm(v0, v7);
-    v3 = __vslh(v13, v9);
-    v2 = __vsubshs(v11, v4);
-    v1 = __vadduhm(v13, v3);
-    v31 = __vadduhm(v1, v6);
-    v30 = __vadduhm(v31, v2);
-    v29 = __vsrah(v30, v5);
-    v12 = __vor(v12, v29);
-    __stvewx(v62, (void *)(r11), (int)(0));
-    __stvewx(v62, (void *)(r11), (int)(r8));
-    r11 = r11 + r30;
-    if (--ctr != 0) goto L_830EBF10;
-    v0 = __vand(v12, v8);
-    r3 = 0;
-    v13 = __vcmpgtuhR(v0, v11, &cr6);
-    return v1;
-L_830EBF84:
-    if (((int)(r9) <= (int)(0))) goto L_830EC030;
-    ctr = r9;
-    r10 = r31 + (32);
-    r9 = -32;
-    r8 = -16;
-L_830EBF9C:
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r8)));
-    r7 = ((unsigned int)stack) + (96);
-    v61 = *(const __vector4 *)(r10);
-    r6 = ((unsigned int)stack) + (112);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    r10 = r10 + (48);
-    v10 = __vsldoi(v0, v61, 4);
-    v7 = __vsldoi(v0, v61, 2);
-    v6 = __vsldoi(v0, v61, 6);
-    v5 = __vsldoi(v13, v0, 4);
-    v4 = __vsldoi(v13, v0, 2);
-    v3 = __vadduhm(v7, v10);
-    v2 = __vsldoi(v13, v0, 6);
-    v1 = __vadduhm(v0, v6);
-    v10 = __vadduhm(v4, v5);
-    v0 = v3;
-    v31 = __vadduhm(v13, v2);
-    v30 = __vsubshs(v11, v1);
-    v29 = __vslh(v10, v9);
-    v28 = __vslh(v0, v9);
-    v27 = __vsubshs(v11, v31);
-    v26 = __vadduhm(v10, v29);
-    v10 = *(const __vector4 *)(r7);
-    v25 = __vadduhm(v0, v28);
-    v0 = *(const __vector4 *)(r6);
-    v24 = __vadduhm(v26, v10);
-    v23 = __vadduhm(v25, v10);
-    v13 = __vadduhm(v24, v27);
-    v22 = __vadduhm(v23, v30);
-    v21 = __vsrah(v13, v0);
-    v20 = __vsrah(v22, v0);
-    v60 = __vor(v12, v21);
-    v12 = __vor(v60, v20);
-    *(__vector4 *)(r11) = v59;
-    r11 = r11 + r30;
-    if (--ctr != 0) goto L_830EBF9C;
-L_830EC030:
-    v0 = __vand(v12, v8);
-    r3 = 0;
-    v13 = __vcmpgtuhR(v0, v11, &cr6);
-    return v1;
+    if (field == 0) {
+        for (i = 0; i < n; i++) {
+            __vector4 a = p[0];
+            __vector4 b = p[1];
+            __vector4 s2 = __vsldoi(a, b, 4);
+            __vector4 s1 = __vsldoi(a, b, 2);
+            __vector4 s3 = __vsldoi(a, b, 6);
+            __vector4 m = __vadduhm(s1, s2);
+            __vector4 e = __vadduhm(a, s3);
+            __vector4 r = __vsrah(__vadduhm(__vadduhm(__vadduhm(m, __vslh(m, three)), rounding),
+                                            __vsubshs(zero, e)), shift);
+            __vector4 pk = __vpkshus(r, r);
+            acc = __vor(acc, r);
+            __stvewx(pk, dst, 0);
+            __stvewx(pk, dst, 4);
+            p += 3;
+            dst += stride;
+        }
+    } else {
+        for (i = 0; i < n; i++) {
+            __vector4 r[2];
+            int j;
+            for (j = 0; j < 2; j++) {
+                __vector4 a = p[j];
+                __vector4 b = p[j + 1];
+                __vector4 s2 = __vsldoi(a, b, 4);
+                __vector4 s1 = __vsldoi(a, b, 2);
+                __vector4 s3 = __vsldoi(a, b, 6);
+                __vector4 m = __vadduhm(s1, s2);
+                __vector4 e = __vadduhm(a, s3);
+                r[j] = __vsrah(__vadduhm(__vadduhm(__vadduhm(m, __vslh(m, three)), rounding),
+                                         __vsubshs(zero, e)), shift);
+                acc = __vor(acc, r[j]);
+            }
+            *(__vector4 *)dst = __vpkshus(r[0], r[1]);
+            p += 3;
+            dst += stride;
+        }
+    }
+    __vcmpgtuhR(__vand(acc, high), zero, &cr);
+    return 0;
+}
+
+int fn_830EBE60(unsigned char *src, int srcStride, unsigned char *dst, int dstStride,
+                Context_830EBE60 *ctx, int unused6, int unused7, int field, int offset)
+{
+    union {
+        int i;
+        __vector4 v;
+    } r;
+    __vector4 four = __vspltish(4);
+    __vector4 *buffer;
+
+    r.i = ctx->rounding;
+    buffer = ctx->buffer;
+    r.v = __vsplth(r.v, 1);
+    fn_830DC560(src - 1, srcStride, buffer, field, offset);
+    return Filter(buffer, dst, dstStride, field, offset, four, r.v);
 }

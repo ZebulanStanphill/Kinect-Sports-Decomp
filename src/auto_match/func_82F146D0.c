@@ -1,45 +1,60 @@
-extern int fn_82F02410();
+extern int fn_82F02410(void *, unsigned int, unsigned int);
 extern int fn_82F14588();
-extern unsigned int uRam8325edb8;
+extern unsigned int lbl_8325EDB8;
 
+typedef struct Src_82F146D0 {
+  char pad[0x58];
+  unsigned int *buf;
+} Src_82F146D0;
 
-unsigned __int64 fn_82F146D0(int param_1,unsigned __int64 param_2)
+typedef struct Obj_82F146D0 {
+  int pad0;
+  unsigned char *bytes;
+  int mode;
+  char padc[0x18];
+  int f24;
+  char pad28[0x10];
+  unsigned int *tabB;
+  unsigned int *tabA;
+  char pad40[8];
+  Src_82F146D0 *src;
+} Obj_82F146D0;
 
+int fn_82F146D0(Obj_82F146D0 *o, void *dst)
 {
-  unsigned char bVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  
-  if (*(int *)(param_1 + 0x24) != 0) {
+  unsigned int *buf;
+  unsigned int idx;
+  unsigned int a;
+  unsigned int b;
+  unsigned int bits;
+  unsigned int val;
+  unsigned int len;
+  unsigned int s;
+
+  if (o->f24 != 0) {
     fn_82F14588();
-    *(unsigned int *)(param_1 + 0x24) = 0;
+    o->f24 = 0;
   }
-  puVar2 = *(unsigned int **)(*(int *)(param_1 + 0x48) + 0x58);
-  bVar1 = *(unsigned char *)puVar2;
-  iVar3 = (unsigned int)bVar1 * 4;
-  uVar6 = *(unsigned int *)(*(int *)(param_1 + 0x3c) + iVar3);
-  if (*(int *)(param_1 + 8) < 4) {
-    bVar1 = *(unsigned char *)(*(int *)(param_1 + 4) + (unsigned int)bVar1);
-    uVar4 = bVar1 + uRam8325edb8 + 1;
-    uVar5 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x38) + iVar3) + (unsigned __int64)bVar1 +
-            (unsigned __int64)uRam8325edb8 + 1;
-  }
-  else {
-    if (*(int *)(param_1 + 8) == 4) {
-      uVar5 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x38) + iVar3);
-      goto LAB_82f1479c;
+  buf = o->src->buf;
+  idx = *(unsigned char *)buf;
+  a = o->tabA[idx];
+  bits = *buf >> 1 & 0x1ffff;
+  if (o->mode < 4) {
+    b = o->bytes[idx];
+    s = b + lbl_8325EDB8 + 1;
+    len = o->tabB[idx] + b + lbl_8325EDB8 + 1;
+  } else {
+    if (o->mode == 4) {
+      len = o->tabB[idx];
+      val = a;
+      goto done;
     }
-    bVar1 = *(unsigned char *)(*(int *)(param_1 + 4) + (unsigned int)bVar1);
-    uVar4 = bVar1 + uRam8325edb8;
-    uVar5 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x38) + iVar3) + (unsigned __int64)bVar1 +
-            (unsigned __int64)uRam8325edb8;
+    b = o->bytes[idx];
+    s = b + lbl_8325EDB8;
+    len = o->tabB[idx] + b + lbl_8325EDB8;
   }
-  uVar6 = uVar6 << (uVar4 & 0x3f) | *puVar2 >> 1 & 0x1ffff;
-LAB_82f1479c:
-  fn_82F02410(param_2,uVar6,uVar5);
+  val = a << s | bits;
+done:
+  fn_82F02410(dst, val, len);
   return 0;
 }
-

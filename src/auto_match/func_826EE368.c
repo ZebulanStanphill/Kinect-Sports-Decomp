@@ -1,509 +1,441 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct FillStyle_826EE368 {
+  unsigned char f0;
+  char pad1[0x27];
+} FillStyle_826EE368;
 
-extern int fn_8267B890();
-extern void fn_8267BE38();
-extern void fn_8267C498();
-extern void fn_826CD200();
-extern void fn_826EBEB0();
-extern void fn_826EC160();
-extern void fn_826EC3A0();
-extern void fn_826EC578();
-extern void fn_826EDDC8();
-extern void fn_826EE050();
-extern void fn_826EE0D0();
-extern int fn_826EEFE8();
-extern void fn_8277B4A0();
-extern void fn_8277B608();
-extern int fn_8277B648();
-extern int fn_8277B9F0();
-extern void fn_8277DD60();
-extern void fn_8277E570();
-extern void fn_82781F48();
-extern void fn_82782A98();
-extern int fn_82782B28();
-extern unsigned int fn_82782CC8();
-extern int fn_827830C0();
-extern int fn_82783728();
-extern unsigned int lbl_831E7E64[];
+typedef struct Path_826EE368 {
+  unsigned int f0;
+  unsigned int numVerts; /* 0x4 */
+  int pad8[3];
+  int lineStyle;         /* 0x14 */
+} Path_826EE368;
 
-double fn_826EE368(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct CompoundShape_826EE368 {
+  int pad0[6];
+  unsigned int numPaths; /* 0x18 */
+  int pad1c[2];
+  Path_826EE368 **pathPages; /* 0x24 */
+  char pad28[0x1c];
+  unsigned char f44;     /* 0x44 */
+} CompoundShape_826EE368;
+
+typedef struct Mesh_826EE368 {
+  int f0;
+  int style;             /* 0x4 */
+  int pad8[4];
+  unsigned int numIndices; /* 0x18 */
+  int pad1c[3];
+} Mesh_826EE368;
+
+typedef struct MeshArr_826EE368 {
+  Mesh_826EE368 *data;
+  unsigned int size;
+  unsigned int cap;
+} MeshArr_826EE368;
+
+typedef struct LineStrip_826EE368 {
+  char pad0[0x2c];
+  unsigned char f2c;
+  char pad2d[0x2b];
+} LineStrip_826EE368;
+
+typedef struct LineStripArr_826EE368 {
+  LineStrip_826EE368 *data;
+  unsigned int size;
+  unsigned int cap;
+} LineStripArr_826EE368;
+
+typedef struct VertVt_826EE368 {
+  void *s0;
+  void (*setVert)(void *, void *, float, float, int);
+} VertVt_826EE368;
+
+typedef struct VertObj_826EE368 {
+  VertVt_826EE368 *vt;
+} VertObj_826EE368;
+
+typedef struct FmtDesc_826EE368 {
+  int fmt;               /* 0x0 */
+  unsigned int stride;   /* 0x4 */
+  VertObj_826EE368 *vtObj; /* 0x8 */
+} FmtDesc_826EE368;
+
+typedef struct VertexBuf_826EE368 {
+  unsigned int numVerts; /* 0x0 */
+  int pad4;
+  char *data;            /* 0x8 */
+  FmtDesc_826EE368 *fmtPtr; /* 0xc */
+} VertexBuf_826EE368;
+
+typedef struct MeshSet_826EE368 {
+  int pad0;
+  float f4;              /* 0x4 */
+  int pad8;
+  float f0c;             /* 0xc */
+  int pad10;
+  unsigned char f14;     /* 0x14 */
+  unsigned char f15;     /* 0x15 */
+  unsigned char f16;     /* 0x16 */
+  unsigned char f17;     /* 0x17 */
+  unsigned char f18;     /* 0x18 */
+  char pad19[3];
+  MeshArr_826EE368 meshes; /* 0x1c */
+  LineStripArr_826EE368 lineStrips; /* 0x28 */
+  VertexBuf_826EE368 vbuf; /* 0x34 */
+  int pad44[3];
+  int f50;               /* 0x50 */
+} MeshSet_826EE368;
+
+typedef struct Vert2_826EE368 {
+  float x;
+  float y;
+} Vert2_826EE368;
+
+typedef struct Chain_826EE368 {
+  int pad0[4];
+  int style;             /* 0x10 */
+  int pad14;
+} Chain_826EE368;
+
+typedef struct TessInner_826EE368 {
+  int f0;                /* 0x0 (+0xc4) */
+  unsigned char f4;      /* 0x4 (+0xc8) */
+  unsigned char f5;      /* 0x5 (+0xc9) */
+  unsigned char f6;      /* 0x6 (+0xca) */
+  unsigned char f7;      /* 0x7 (+0xcb) */
+} TessInner_826EE368;
+
+typedef struct Tess_826EE368 {
+  int pad0;
+  int refCount;          /* 0x4 */
+  char pad8[0xbc];
+  TessInner_826EE368 tess; /* 0xc4 */
+  char padcc[0xfc];
+  unsigned int numVerts; /* 0x1c8 */
+  int pad1cc[2];
+  Vert2_826EE368 **vertPages; /* 0x1d4 */
+  char pad1d8[0x40];
+  unsigned int numMonoChains; /* 0x218 */
+  int pad21c[2];
+  Chain_826EE368 **chainPages; /* 0x224 */
+  char pad228[0x20];
+  unsigned int f248;     /* 0x248 */
+  char pad24c[0xbc];
+  char aaGen[0x88];      /* 0x308 */
+  unsigned char f390;    /* 0x390 */
+  char pad391[7];
+  VertexBuf_826EE368 vbuf; /* 0x398 */
+  int pad3a8;
+  int f3ac;              /* 0x3ac */
+} Tess_826EE368;
+
+typedef struct Stats_826EE368 {
+  int pad0[3];
+  unsigned int tris;     /* 0xc */
+} Stats_826EE368;
+
+typedef struct Cache_826EE368 {
+  int pad0[4];
+  Tess_826EE368 *tess;   /* 0x10 */
+} Cache_826EE368;
+
+typedef struct TessParams_826EE368 {
+  int pad0;
+  Stats_826EE368 *stats; /* 0x4 */
+  int pad8[4];
+  Cache_826EE368 *cache; /* 0x18 */
+} TessParams_826EE368;
+
+typedef struct RenderCfg_826EE368 {
+  int pad0[5];
+  unsigned int f14;      /* 0x14 */
+  int pad18;
+  unsigned int f1c;      /* 0x1c */
+  unsigned int f20;      /* 0x20 */
+} RenderCfg_826EE368;
+
+typedef struct ByteArr_826EE368 {
+  unsigned char *data;
+  unsigned int size;
+  unsigned int cap;
+} ByteArr_826EE368;
+
+typedef struct MeshGroup_826EE368 {
+  unsigned int numMeshes;     /* 0x0 (0x60) */
+  unsigned int numLineStrips; /* 0x4 (0x64) */
+  unsigned int startVertex;   /* 0x8 (0x68) */
+  unsigned int numVertices;   /* 0xc (0x6c) */
+  int f10;                    /* 0x10 (0x70) */
+} MeshGroup_826EE368;
+
+extern void *lbl_831E7E64;
+
+extern void *fn_8267B890(void *, unsigned int, int);
+extern void fn_8267BE38(void *);
+extern void fn_8267C498(Tess_826EE368 *);
+extern void fn_826CD200(ByteArr_826EE368 *, unsigned int);
+extern void fn_826EBEB0(int *, MeshGroup_826EE368 *);
+extern void fn_826EC160(Mesh_826EE368 *, int, TessInner_826EE368 *);
+extern void fn_826EC3A0(LineStrip_826EE368 *, CompoundShape_826EE368 *, unsigned int, float);
+extern void fn_826EC578(Mesh_826EE368 *, unsigned int);
+extern void fn_826EDDC8(LineStrip_826EE368 *, unsigned int);
+extern void fn_826EE050(MeshArr_826EE368 *, MeshArr_826EE368 *, unsigned int);
+extern void fn_826EE0D0(LineStripArr_826EE368 *, LineStripArr_826EE368 *, unsigned int);
+extern Tess_826EE368 *fn_826EEFE8(void *, void *);
+extern void fn_8277B4A0(VertexBuf_826EE368 *, unsigned int);
+extern void fn_8277B608(VertexBuf_826EE368 *);
+extern void fn_8277B648(VertexBuf_826EE368 *, VertexBuf_826EE368 *);
+extern void fn_8277B9F0(VertexBuf_826EE368 *, int);
+extern void fn_8277DD60(TessInner_826EE368 *);
+extern void fn_8277E570(TessInner_826EE368 *);
+extern void fn_82781F48(TessInner_826EE368 *, unsigned int);
+extern void fn_82782A98(TessInner_826EE368 *, CompoundShape_826EE368 *, int);
+extern void fn_82782B28(void *, TessInner_826EE368 *, FillStyle_826EE368 *, unsigned int, float,
+                        int, int);
+extern unsigned int fn_82782CC8(void *);
+extern void fn_827830C0(void *, VertexBuf_826EE368 *, Mesh_826EE368 *, float);
+extern unsigned int fn_82783728(void *, VertexBuf_826EE368 *, MeshArr_826EE368 *, float);
+
+static __forceinline void resizeMeshes_826EE368(MeshArr_826EE368 *arr, unsigned int newSize)
 {
-    __declspec(align(16)) unsigned char stack[272];
-    unsigned int r9, r10, r11, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f2, f12, f13;
-    unsigned int ctr;
+  unsigned int oldSize = arr->size;
+  fn_826EE050(arr, arr, newSize);
+  if (newSize > oldSize) {
+    fn_826EC578(arr->data + oldSize, newSize - oldSize);
+  }
+}
 
-    r28 = 0;
-    r26 = r3;
-    r19 = r4;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r28);
-    r24 = r5;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r28);
-    r29 = r6;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r28);
-    r18 = r7;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r28);
-    r30 = r8;
-    r15 = r28;
-    r17 = r28;
-    if (((r7) == (0))) goto L_826EE3D4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (24))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    if (((r11) == (0))) goto L_826EE3CC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-L_826EE3CC:
-    r21 = r11;
-    goto L_826EE404;
-L_826EE3D4:
-    r31 = (unsigned int)&lbl_831E7E64;
-    r5 = 0;
-    r4 = 948;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_831E7E64)));
-    r3 = (unsigned int)fn_8267B890(r3, r4);
-    if (((r3) == (0))) goto L_826EE3FC;
-    r3 = (unsigned int)fn_826EEFE8(r3, r4, r5);
-    goto L_826EE400;
-L_826EE3FC:
-    r3 = r28;
-L_826EE400:
-    r21 = r3;
-L_826EE404:
-    r20 = r21 + (196);
-    r11 = -1;
-    r3 = r20;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r11);
-    fn_8277DD60(r3);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r19) + (68))));
-    r16 = 1;
-    r5 = 1;
-    r11 = ((r11 >> 5) & 0x00000001u);
-    r4 = r19;
-    *(unsigned int *)(((char *)(r21) + (196))) = (unsigned int)(r11);
-    r3 = r20;
-    *(unsigned char *)(((char *)(r21) + (200))) = (unsigned char)(r16);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (24))));
-    *(unsigned char *)(((char *)(r21) + (201))) = (unsigned char)(r11);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (24))));
-    *(unsigned char *)(((char *)(r21) + (202))) = (unsigned char)(r11);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (24))));
-    *(unsigned char *)(((char *)(r21) + (203))) = (unsigned char)(r11);
-    fn_82782A98(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (940))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r21) + (940))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (456))));
-    if (((r11) > (65534))) goto L_826EEAF8;
-    r3 = r20;
-    fn_8277E570(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r22 = r28;
-    r11 = ((r11) & 0x00000010u);
-    r31 = ((r10 >> 4) & 0x00000001u);
-    if (((r11) == (0))) goto L_826EE4A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = ((r11) & 0x00000100u);
-    r11 = r16;
-    if (((r11) != (0))) goto L_826EE4A4;
-L_826EE4A0:
-    r11 = r28;
-L_826EE4A4:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_826EE51C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (20))));
-    if (((r11) != (0))) goto L_826EE51C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (23))));
-    r22 = r16;
-    if (((r11) == (0))) goto L_826EE4DC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = ((r11 >> 12) & 0x00000001u);
-    if (((r11) == (0))) goto L_826EE4DC;
-    r11 = (r31 & 0xFFu);
-    if (((r11) == (0))) goto L_826EE518;
-L_826EE4DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = ((r11 >> 9) & 0x00000001u);
-    if (((r11) != (0))) goto L_826EE51C;
-    r11 = r28;
-    if (((r29) == (0))) goto L_826EE51C;
-    r10 = r24;
-L_826EE4F8:
-    r9 = (unsigned int)(*(const unsigned char *)((r10)));
-    if (((r9) != (0))) goto L_826EE518;
-    r11 = r11 + (1);
-    r10 = r10 + (40);
-    if (((r11) < (r29))) goto L_826EE4F8;
-    goto L_826EE51C;
-L_826EE518:
-    r22 = r28;
-L_826EE51C:
-    r11 = (r22 & 0xFFu);
-    if (((r11) == (0))) goto L_826EE778;
-    r25 = r21 + (920);
-    r22 = r28;
-    r3 = r25;
-    fn_8277B608(r3);
-    r27 = r21 + (776);
-    f13 = (double)(*(const float *)(((char *)(r26) + (4))));
-    r9 = 0;
-    r3 = r27;
-    r8 = 1;
-    r6 = r29;
-    r5 = r24;
-    f1 = (double)(float)(f13 * f0);
-    r4 = r20;
-    r3 = (unsigned int)fn_82782B28(r3, r4, r5);
-    r3 = r27;
-    r23 = r26 + (52);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (52))));
-    r3 = (unsigned int)fn_82782CC8(r3);
-    r11 = r3 + r30;
-    if (((r11) > (65534))) goto L_826EE774;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (64))));
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r4) != (0))) goto L_826EE5E0;
-    r11 = (r31 & 0xFFu);
-    r4 = 3;
-    if (((r11) == (0))) goto L_826EE5E0;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (23))));
-    if (((r11) != (0))) goto L_826EE5D8;
-    r11 = r28;
-    if (((r29) == (0))) goto L_826EE5E0;
-    r10 = r24;
-L_826EE5B8:
-    r9 = (unsigned int)(*(const unsigned char *)((r10)));
-    if (((r9) != (0))) goto L_826EE5D8;
-    r11 = r11 + (1);
-    r10 = r10 + (40);
-    if (((r11) < (r29))) goto L_826EE5B8;
-    goto L_826EE5E0;
-L_826EE5D8:
-    r4 = 4;
-    *(unsigned char *)(((char *)(r26) + (23))) = (unsigned char)(r16);
-L_826EE5E0:
-    r3 = r25;
-    r3 = (unsigned int)fn_8277B9F0(r3);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r21) + (912))));
-    if (((r11) == (0))) goto L_826EE624;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (932))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r11) == (3))) goto L_826EE624;
-    r31 = r26 + (28);
-    f1 = (double)(*(const float *)(((char *)(r26) + (12))));
-    r4 = r25;
-    r5 = r31;
-    r3 = r27;
-    r3 = (unsigned int)fn_82783728(r3, r4, r5);
-    r29 = r3;
-    goto L_826EE688;
-L_826EE624:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (32))));
-    r31 = r26 + (28);
-    r30 = r11 + (1);
-    r4 = r31;
-    r5 = r30;
-    r3 = r31;
-    r29 = r11;
-    fn_826EE050(r3, r4, r5);
-    if (((r30) <= (r29))) goto L_826EE660;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)((int)r29 * (40));
-    r4 = r30 - r29;
-    r3 = r10 + r11;
-    fn_826EC578(r3, r4);
-L_826EE660:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = r25;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r27;
-    r10 = (unsigned int)((int)r10 * (40));
-    f1 = (double)(*(const float *)(((char *)(r26) + (12))));
-    r11 = r10 + r11;
-    r29 = r16;
-    r5 = r11 + (-40);
-    r3 = (unsigned int)fn_827830C0(r3, r4, r5);
-L_826EE688:
-    if (((r18) == (0))) goto L_826EE6E0;
-    r7 = r28;
-    if (((r29) == (0))) goto L_826EE6E0;
-    ctr = r29;
-L_826EE6A0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (4))));
-    if (((r11) == (0))) goto L_826EE6D8;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (32))));
-    r6 = 3;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = r9 - r7;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r8 = (unsigned int)((int)r8 * (40));
-    r10 = r8 + r10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (-16))));
-    r10 = (r10 / r6);
-    r10 = r10 + r9;
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r10);
-L_826EE6D8:
-    r7 = r7 + (1);
-    if (--ctr != 0) goto L_826EE6A0;
-L_826EE6E0:
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r10 = (unsigned int)(*(const unsigned int *)((r23)));
-    r9 = r11 + r10;
-    if (((r9) <= (65534))) goto L_826EE730;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (32))));
-    r4 = r31;
-    r3 = r31;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r29 = r11 - r29;
-    r5 = r29;
-    fn_826EE050(r3, r4, r5);
-    if (((r29) <= (r30))) goto L_826EE778;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r30 * (40));
-    r4 = r29 - r30;
-    r3 = r11 + r10;
-    fn_826EC578(r3, r4);
-    goto L_826EE778;
-L_826EE730:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (64))));
-    r17 = r29;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r9)));
-    if (((r11) != (0))) goto L_826EE760;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (932))));
-    r3 = r23;
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_8277B9F0(r3);
-L_826EE760:
-    r4 = r25;
-    r3 = r23;
-    r3 = (unsigned int)fn_8277B648(r3, r4, r5);
-    r22 = r16;
-    goto L_826EE778;
-L_826EE774:
-    *(unsigned char *)(((char *)(r26) + (22))) = (unsigned char)(r16);
-L_826EE778:
-    r11 = (r22 & 0xFFu);
-    if (((r11) == (0))) goto L_826EE784;
-    *(unsigned char *)(((char *)(r26) + (21))) = (unsigned char)(r16);
-L_826EE784:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (21))));
-    if (((r11) != (0))) goto L_826EE944;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (64))));
-    r30 = r26 + (52);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (456))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (52))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r27);
-    if (((r11) != (0))) goto L_826EE7C0;
-    r4 = 1;
-    r3 = r30;
-    r3 = (unsigned int)fn_8277B9F0(r3);
-L_826EE7C0:
-    r31 = r29 + r27;
-    r3 = r30;
-    r4 = r31;
-    fn_8277B4A0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r11) != (r31))) goto L_826EEAF8;
-    r31 = r28;
-    if (((r29) == (0))) goto L_826EE84C;
-L_826EE7E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    r9 = ((((r31 << 24) | (r31 >> 8))) & 0x00FFFFFCu);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (468))));
-    r10 = ((r31 << 3) & 0x00001FF8u);
-    r5 = r27 + r31;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    f0 = (double)(*(const float *)(((char *)(r26) + (12))));
-    r7 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r6))));
-    r9 = (unsigned int)((int)r5 * (int)r4);
-    r6 = (unsigned int)(*(const unsigned int *)((r3)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (4))));
-    r11 = r11 + r10;
-    r4 = r9 + r8;
-    ctr = r6;
-    f13 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f12 = (double)(*(const float *)((r11)));
-    f2 = (double)(float)(f13 * f0);
-    f1 = (double)(float)(f0 * f12);
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r31 + (1);
-    if (((r31) < (r29))) goto L_826EE7E8;
-L_826EE84C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (536))));
-    r27 = r28;
-    if (((r11) <= (0))) goto L_826EE944;
-    r31 = r26 + (28);
-L_826EE860:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (548))));
-    r9 = ((((r27 << 28) | (r27 >> 4))) & 0x0FFFFFFCu);
-    r10 = (r27 & 0x3Fu);
-    r4 = r27;
-    r10 = (unsigned int)((int)r10 * (24));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r11))));
-    r11 = r11 + r10;
-    r3 = r20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r25 = r11 + (-1);
-    fn_82781F48(r3, r4);
-    if (((r27) == (0))) goto L_826EE8B0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (40));
-    r11 = r11 + r10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-36))));
-    if (((r11) == (r25))) goto L_826EE8EC;
-L_826EE8B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (32))));
-    r4 = r31;
-    r3 = r31;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r29 = r11 + (1);
-    r5 = r29;
-    fn_826EE050(r3, r4, r5);
-    if (((r29) <= (r30))) goto L_826EE8E8;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r30 * (40));
-    r4 = r29 - r30;
-    r3 = r11 + r10;
-    fn_826EC578(r3, r4);
-L_826EE8E8:
-    r17 = r17 + (1);
-L_826EE8EC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = r20;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r25;
-    r11 = (unsigned int)((int)r11 * (40));
-    r11 = r11 + r10;
-    r3 = r11 + (-40);
-    fn_826EC160(r3, r4, r5);
-    if (((r18) == (0))) goto L_826EE930;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (4))));
-    if (((r11) == (0))) goto L_826EE930;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (584))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = r10 + r9;
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r10);
-L_826EE930:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (536))));
-    r27 = r27 + (1);
-    if (((r27) < (r11))) goto L_826EE860;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r17);
-L_826EE944:
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r28);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r28);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (24))));
-    fn_826CD200(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (24))));
-    r10 = r28;
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r11) == (0))) goto L_826EEAE4;
-L_826EE970:
-    *(unsigned char *)(((const char *)(r24) + (int)(r10))) = (unsigned char)(r28);
-    r10 = r10 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (24))));
-    if (((r10) < (r11))) goto L_826EE970;
-    if (((r11) == (0))) goto L_826EEAE4;
-    r23 = r24 + (-1);
-L_826EE990:
-    r27 = r28 + (1);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r27) + (int)(r23))));
-    if (((r10) != (0))) goto L_826EEAD4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (36))));
-    r8 = ((((r28 << 28) | (r28 >> 4))) & 0x0FFFFFFCu);
-    r9 = (r28 & 0x3Fu);
-    r9 = (unsigned int)((int)r9 * (24));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r10))));
-    r25 = r10 + r9;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (20))));
-    if (((int)(r10) < (int)(0))) goto L_826EEAD4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    if (((r10) <= (1))) goto L_826EEAD4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (44))));
-    r31 = r26 + (40);
-    r30 = r11 + (1);
-    r4 = r31;
-    r5 = r30;
-    r3 = r31;
-    r29 = r11;
-    fn_826EE0D0(r3, r4, r5);
-    if (((r30) <= (r29))) goto L_826EEA0C;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r29 * (88));
-    r4 = r30 - r29;
-    r3 = r11 + r10;
-    fn_826EDDC8(r3, r4);
-L_826EEA0C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = r28;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r19;
-    r11 = (unsigned int)((int)r11 * (88));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (20))));
-    r11 = r11 + r10;
-    r15 = r15 + (1);
-    *(unsigned char *)(((char *)(r11) + (-44))) = (unsigned char)(r9);
-    f1 = (double)(*(const float *)(((char *)(r26) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r10;
-    r3 = r11 + (-88);
-    fn_826EC3A0(r3, r4, r5, f1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (24))));
-    r30 = r27;
-    if (((r27) >= (r11))) goto L_826EEAD4;
-L_826EEA5C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (36))));
-    r9 = ((((r30 << 28) | (r30 >> 4))) & 0x0FFFFFFCu);
-    r10 = (r30 & 0x3Fu);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (20))));
-    r10 = (unsigned int)((int)r10 * (24));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r11))));
-    r11 = r11 + r10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    if (((r10) != (r8))) goto L_826EEAC4;
-    *(unsigned char *)(((const char *)(r24) + (int)(r30))) = (unsigned char)(r16);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    if (((int)(r10) < (int)(0))) goto L_826EEAC4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r11) <= (1))) goto L_826EEAC4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = r30;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r19;
-    r11 = (unsigned int)((int)r11 * (88));
-    f1 = (double)(*(const float *)(((char *)(r26) + (12))));
-    r11 = r11 + r10;
-    r3 = r11 + (-88);
-    fn_826EC3A0(r3, r4, r5, f1);
-L_826EEAC4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (24))));
-    r30 = r30 + (1);
-    if (((r30) < (r11))) goto L_826EEA5C;
-L_826EEAD4:
-    r28 = r27;
-    if (((r27) < (r11))) goto L_826EE990;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r15);
-L_826EEAE4:
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r26 + (80);
-    fn_826EBEB0(r3, r4);
-    r3 = r24;
-    fn_8267BE38(r3);
-L_826EEAF8:
-    r3 = r21;
-    fn_8267C498(r3);
-    return f1;
+static __forceinline Mesh_826EE368 *backMesh_826EE368(MeshArr_826EE368 *arr)
+{
+  return &arr->data[arr->size - 1];
+}
+
+static __forceinline void resizeLineStrips_826EE368(LineStripArr_826EE368 *arr, unsigned int newSize)
+{
+  unsigned int oldSize = arr->size;
+  fn_826EE0D0(arr, arr, newSize);
+  if (newSize > oldSize) {
+    fn_826EDDC8(arr->data + oldSize, newSize - oldSize);
+  }
+}
+
+static __forceinline LineStrip_826EE368 *backStrip_826EE368(LineStripArr_826EE368 *arr)
+{
+  return &arr->data[arr->size - 1];
+}
+
+static __forceinline void setVertex_826EE368(VertexBuf_826EE368 *vbuf, unsigned int idx, float x,
+                                             float y)
+{
+  FmtDesc_826EE368 *fd = vbuf->fmtPtr;
+  fd->vtObj->vt->setVert(fd->vtObj, vbuf->data + idx * fd->stride, x, y, 0);
+}
+
+void fn_826EE368(MeshSet_826EE368 *self, CompoundShape_826EE368 *shape, FillStyle_826EE368 *fills,
+                 unsigned int numFills, TessParams_826EE368 *params, RenderCfg_826EE368 *cfg)
+{
+  ByteArr_826EE368 used;
+  MeshGroup_826EE368 grp;
+  Tess_826EE368 *tess;
+  TessInner_826EE368 *t;
+  unsigned int numMeshes;
+  unsigned int numLineStrips;
+  unsigned int i;
+  unsigned int j;
+  unsigned int k;
+  unsigned char useAA;
+  unsigned char edgeAA;
+  unsigned char allowAA;
+  unsigned char *usedData;
+
+  grp.numVertices = 0;
+  grp.startVertex = 0;
+  grp.numLineStrips = 0;
+  grp.numMeshes = 0;
+  k = 0;
+  numLineStrips = 0;
+  numMeshes = 0;
+
+  if (params != 0) {
+    Tess_826EE368 *p = params->cache->tess;
+    if (p != 0) {
+      p->refCount++;
+    }
+    tess = p;
+  } else {
+    void *mem = fn_8267B890(lbl_831E7E64, 0x3b4, 0);
+    Tess_826EE368 *p = (mem != 0) ? fn_826EEFE8(mem, lbl_831E7E64) : 0;
+    tess = p;
+  }
+
+  t = &tess->tess;
+  grp.f10 = -1;
+  fn_8277DD60(t);
+  t->f0 = (shape->f44 == 0);
+  t->f4 = 1;
+  t->f5 = self->f18;
+  t->f6 = self->f18;
+  t->f7 = self->f18;
+  fn_82782A98(t, shape, 1);
+  tess->f3ac++;
+
+  if (tess->numVerts <= 0xfffe) {
+    fn_8277E570(t);
+    useAA = 0;
+    edgeAA = (unsigned char)((cfg->f20 >> 4) & 1);
+    allowAA = (unsigned char)((cfg->f14 & 0x10) != 0 && (cfg->f1c & 0x100) != 0);
+    if (allowAA && self->f14 == 0) {
+      useAA = 1;
+      if (self->f17 != 0 && (unsigned char)((cfg->f1c >> 12) & 1) != 0 && !edgeAA) {
+        useAA = 0;
+      } else if ((unsigned char)((cfg->f1c >> 9) & 1) == 0) {
+        for (i = 0; i < numFills; i++) {
+          if (fills[i].f0 != 0) {
+            useAA = 0;
+            break;
+          }
+        }
+      }
+    }
+
+    if (useAA) {
+      unsigned int baseVerts;
+      useAA = 0;
+      fn_8277B608(&tess->vbuf);
+      fn_82782B28(tess->aaGen, t, fills, numFills, self->f4 * -0.5f, 1, 0);
+      baseVerts = self->vbuf.numVerts;
+      if (fn_82782CC8(tess->aaGen) + baseVerts <= 0xfffe) {
+        unsigned int added;
+        int fmt = self->vbuf.fmtPtr->fmt;
+        if (fmt == 0) {
+          fmt = 3;
+          if (edgeAA) {
+            if (self->f17 != 0) {
+              fmt = 4;
+              self->f17 = 1;
+            } else {
+              for (i = 0; i < numFills; i++) {
+                if (fills[i].f0 != 0) {
+                  fmt = 4;
+                  self->f17 = 1;
+                  break;
+                }
+              }
+            }
+          }
+        }
+        fn_8277B9F0(&tess->vbuf, fmt);
+        if (tess->f390 != 0 && tess->vbuf.fmtPtr->fmt != 3) {
+          added = fn_82783728(tess->aaGen, &tess->vbuf, &self->meshes, self->f0c);
+        } else {
+          resizeMeshes_826EE368(&self->meshes, self->meshes.size + 1);
+          added = 1;
+          fn_827830C0(tess->aaGen, &tess->vbuf, backMesh_826EE368(&self->meshes), self->f0c);
+        }
+        if (params != 0) {
+          for (i = 0; i < added; i++) {
+            Stats_826EE368 *st = params->stats;
+            if (st != 0) {
+              st->tris += self->meshes.data[self->meshes.size - i - 1].numIndices / 3;
+            }
+          }
+        }
+        if (tess->vbuf.numVerts + self->vbuf.numVerts > 0xfffe) {
+          resizeMeshes_826EE368(&self->meshes, self->meshes.size - added);
+        } else {
+          grp.numVertices = tess->vbuf.numVerts;
+          grp.startVertex = self->vbuf.numVerts;
+          numMeshes = added;
+          grp.numMeshes = numMeshes;
+          if (self->vbuf.fmtPtr->fmt == 0) {
+            fn_8277B9F0(&self->vbuf, tess->vbuf.fmtPtr->fmt);
+          }
+          fn_8277B648(&self->vbuf, &tess->vbuf);
+          useAA = 1;
+        }
+      } else {
+        self->f16 = 1;
+      }
+    }
+
+    if (useAA) {
+      self->f15 = 1;
+    }
+
+    if (self->f15 == 0) {
+      int fmt = self->vbuf.fmtPtr->fmt;
+      unsigned int numVerts = tess->numVerts;
+      unsigned int startVert = self->vbuf.numVerts;
+      grp.numVertices = numVerts;
+      grp.startVertex = startVert;
+      if (fmt == 0) {
+        fn_8277B9F0(&self->vbuf, 1);
+      }
+      fn_8277B4A0(&self->vbuf, numVerts + startVert);
+      if (self->vbuf.numVerts != numVerts + startVert) {
+        goto cleanup_tess;
+      }
+      for (i = 0; i < numVerts; i++) {
+        setVertex_826EE368(&self->vbuf, startVert + i,
+                           self->f0c * tess->vertPages[i >> 10][i & 0x3ff].x,
+                           tess->vertPages[i >> 10][i & 0x3ff].y * self->f0c);
+      }
+      i = 0;
+      if (0 < tess->numMonoChains) {
+        for (; i < tess->numMonoChains; i++) {
+          int style = tess->chainPages[i >> 6][i & 0x3f].style - 1;
+          fn_82781F48(t, i);
+          if (i == 0 || backMesh_826EE368(&self->meshes)->style != style) {
+            resizeMeshes_826EE368(&self->meshes, self->meshes.size + 1);
+            numMeshes++;
+          }
+          fn_826EC160(backMesh_826EE368(&self->meshes), style, t);
+          if (params != 0) {
+            Stats_826EE368 *st = params->stats;
+            if (st != 0) {
+              st->tris += tess->f248;
+            }
+          }
+        }
+        grp.numMeshes = numMeshes;
+      }
+    }
+
+    used.data = 0;
+    used.size = 0;
+    used.cap = 0;
+    fn_826CD200(&used, shape->numPaths);
+    usedData = used.data;
+    for (i = 0; i < shape->numPaths; i++) {
+      usedData[i] = 0;
+    }
+    if (shape->numPaths != 0) {
+      for (; k < shape->numPaths; k++) {
+        if (usedData[k] == 0) {
+          Path_826EE368 *p = &shape->pathPages[k >> 6][k & 0x3f];
+          if (p->lineStyle >= 0 && p->numVerts > 1) {
+            resizeLineStrips_826EE368(&self->lineStrips, self->lineStrips.size + 1);
+            numLineStrips++;
+            backStrip_826EE368(&self->lineStrips)->f2c = self->f14;
+            fn_826EC3A0(backStrip_826EE368(&self->lineStrips), shape, k, self->f0c);
+            for (j = k + 1; j < shape->numPaths; j++) {
+              Path_826EE368 *p2 = &shape->pathPages[j >> 6][j & 0x3f];
+              if (p2->lineStyle == p->lineStyle) {
+                usedData[j] = 1;
+                if (p2->lineStyle >= 0 && p2->numVerts > 1) {
+                  fn_826EC3A0(backStrip_826EE368(&self->lineStrips), shape, j, self->f0c);
+                }
+              }
+            }
+          }
+        }
+      }
+      grp.numLineStrips = numLineStrips;
+    }
+    fn_826EBEB0(&self->f50, &grp);
+    fn_8267BE38(usedData);
+  }
+
+cleanup_tess:
+  fn_8267C498(tess);
 }

@@ -1,63 +1,73 @@
+typedef struct { unsigned *base; } Dummy_82957C28;
+typedef struct { unsigned a; unsigned b; unsigned c; } Ent2_82957C28;
+typedef struct {
+    unsigned flags;
+    int pad4[2];
+    void *f0c;
+    unsigned *f10;
+    int pad14[2];
+    int pad1c[2];
+    unsigned n;
+} Ent_82957C28;
+typedef struct {
+    unsigned flags;
+    int pad4[2];
+    void *f0c;
+    unsigned *f10;
+    unsigned f14;
+    int f18;
+} Ent3_82957C28;
+typedef struct {
+    int pad0[5];
+    Ent3_82957C28 **tab14;
+    Ent_82957C28 **items;
+    int pad1c[0x6c / 4 - 7];
+    unsigned flags6c;
+} Ctx_82957C28;
 extern int fn_8294B508();
 extern int fn_82951FC8();
 extern int fn_829636A8();
 extern int fn_8297AE90();
 
-
-unsigned __int64
-fn_82957C28(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned int param_6,int param_7)
-
+int fn_82957C28(Ctx_82957C28 *p, int a2, int a3, int a4, int a5, unsigned n, int flag)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  
-  if (param_6 != 0) {
-    iVar5 = param_6 * 4;
-    puVar1 = *(unsigned int **)(*(int *)(param_1 + 0x18) + iVar5 + -4);
-    iVar3 = fn_829636A8(puVar1);
-    if ((iVar3 == 0) && (iVar3 = iVar5, uVar6 = param_6, (*puVar1 & 0xf0000000) != 0x60000000)) {
-      while (uVar6 != 0) {
-        iVar3 = iVar3 + -4;
-        uVar6 = uVar6 - 1;
-        puVar1 = *(unsigned int **)(*(int *)(param_1 + 0x18) + iVar3);
-        if ((puVar1[9] != param_6) && ((*puVar1 & 0xfff00000) != 0)) {
-          if ((*puVar1 & 0xf0000000) == 0x60000000) {
-            return 1;
-          }
-          iVar4 = fn_829636A8(puVar1);
-          if (iVar4 != 0) {
-            return 1;
-          }
-          fn_8294B508(param_1,param_5,puVar1,param_6);
-          iVar2 = *(int *)(iVar3 + *(int *)(param_1 + 0x18));
-          iVar4 = *(int *)(*(int *)(param_1 + 0x18) + iVar5 + -4);
-          if ((*(int *)(iVar4 + 0xc) != 0) && (*(int *)(iVar2 + 0xc) != 0)) {
-            iVar4 = *(int *)(**(int **)(iVar4 + 0x10) * 4 + *(int *)(param_1 + 0x14));
-            iVar2 = *(int *)(**(int **)(iVar2 + 0x10) * 4 + *(int *)(param_1 + 0x14));
-            if (*(int *)(iVar4 + 0x14) != *(int *)(iVar2 + 0x14)) {
-              return 1;
-            }
-            if (*(int *)(iVar4 + 0x18) != *(int *)(iVar2 + 0x18)) {
-              return 1;
-            }
-            fn_82951FC8(param_1,param_6 - 1,uVar6);
-            if ((((*(unsigned int *)(param_1 + 0x6c) & 4) != 0) ||
-                (iVar4 = fn_8297AE90(param_1,param_2,0), -1 < iVar4)) &&
-               ((param_7 == 0 || (iVar4 = fn_8297AE90(param_1,param_3,0), -1 < iVar4)))) {
-              return 0;
-            }
-            fn_82951FC8(param_1,uVar6,param_6 - 1);
-            fn_8294B508(param_1,param_5,puVar1,param_6);
-          }
-        }
-      }
-    }
-  }
-  return 1;
-}
+    Ent_82957C28 *e;
+    unsigned j;
 
+    if (n == 0)
+        return 1;
+    e = p->items[n - 1];
+    if (fn_829636A8(e) != 0 || (e->flags & 0xf0000000) == 0x60000000)
+        return 1;
+    j = n;
+    for (; j > 0;) {
+        j--;
+        e = p->items[j];
+        if (e->n != n && (e->flags & 0xfff00000) != 0) {
+            Ent_82957C28 *a, *b;
+            Ent3_82957C28 *x, *y;
+            if ((e->flags & 0xf0000000) == 0x60000000)
+                return 1;
+            if (fn_829636A8(e) != 0)
+                return 1;
+            fn_8294B508(p, a5, e, n);
+            b = p->items[j];
+            a = p->items[n - 1];
+            if (a->f0c != 0 && b->f0c != 0) {
+                x = p->tab14[*a->f10];
+                y = p->tab14[*b->f10];
+                if (x->f14 != y->f14)
+                    return 1;
+                if (x->f18 != y->f18)
+                    return 1;
+                fn_82951FC8(p, n - 1, j);
+                if (((p->flags6c & 4) != 0 || fn_8297AE90(p, a2, 0) >= 0) &&
+                    (flag == 0 || fn_8297AE90(p, a3, 0) >= 0))
+                    return 0;
+                fn_82951FC8(p, j, n - 1);
+                fn_8294B508(p, a5, e, n);
+            }
+        }
+    }
+    return 1;
+}

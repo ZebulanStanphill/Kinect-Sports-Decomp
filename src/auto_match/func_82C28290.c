@@ -1,77 +1,100 @@
-#define true 1
-extern int fn_82C27C38();
-extern int fn_82C29788();
-extern unsigned int iStack_40;
+typedef struct Buffer_82C28290 {
+    unsigned char *data;       /* 0x00 */
+    unsigned int size;         /* 0x04 */
+    unsigned __int64 position; /* 0x08 */
+} Buffer_82C28290;
 
+typedef struct Block_82C28290 {
+    Buffer_82C28290 *buffer; /* 0x00 */
+    int pending;             /* 0x04 */
+} Block_82C28290;
 
-void fn_82C28290(int param_1,unsigned int param_2)
+typedef struct Source_82C28290 {
+    long (*Seek)(struct Source_82C28290 *self, unsigned __int64 position);
+} Source_82C28290;
 
+typedef struct Stream_82C28290 {
+    char pad00[0x20];
+    unsigned __int64 filePosition; /* 0x20 */
+    unsigned __int64 position;     /* 0x28 */
+    char pad30[0x10];
+    unsigned __int64 skipBase;     /* 0x40 */
+    char pad48[4];
+    Source_82C28290 *source;       /* 0x4c */
+    char pad50[0xc];
+    unsigned int skipRemaining;    /* 0x5c */
+    unsigned __int64 skipCursor;   /* 0x60 */
+} Stream_82C28290;
+
+typedef struct Reader_82C28290 {
+    char pad00[0x2c];
+    Stream_82C28290 *stream; /* 0x2c */
+} Reader_82C28290;
+
+extern long fn_82C29788(Reader_82C28290 *reader, unsigned __int64 position, Block_82C28290 **block,
+                        int *found);
+extern long fn_82C27C38(Reader_82C28290 *reader);
+
+long fn_82C28290(Reader_82C28290 *reader, unsigned int size)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  int iStack_40;
-  int *apiStack_3c [15];
-  
-  iVar1 = *(int *)(param_1 + 0x2c);
-  apiStack_3c[0] = (int *)0x0;
-  iStack_40 = 0;
-  if ((*(__int64 *)(iVar1 + 0x28) == *(__int64 *)(iVar1 + 0x20)) ||
-     (iVar4 = (*(int (**)())**(unsigned int **)(iVar1 + 0x4c))(*(unsigned int **)(iVar1 + 0x4c)), -1 < iVar4
-     )) {
-    *(unsigned int *)(iVar1 + 0x5c) = param_2;
-    *(unsigned __int64 *)(iVar1 + 0x60) = *(unsigned __int64 *)(iVar1 + 0x40);
-    while( true ) {
-      lVar5 = *(__int64 *)(iVar1 + 0x60);
-      iVar4 = fn_82C29788(param_1,lVar5,apiStack_3c,&iStack_40);
-      piVar3 = apiStack_3c[0];
-      if (iVar4 < 0) {
-        return;
-      }
-      if (iStack_40 == 0) break;
-      if ((lVar5 == *(__int64 *)(*apiStack_3c[0] + 8)) &&
-         (iVar4 = fn_82C27C38(param_1), iVar4 < 0)) {
-        return;
-      }
-      uVar10 = *(unsigned __int64 *)(iVar1 + 0x60);
-      uVar7 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x5c);
-      uVar9 = (unsigned __int64)*(unsigned int *)(*piVar3 + 4);
-      uVar8 = *(unsigned __int64 *)(*piVar3 + 8);
-      uVar6 = (uVar9 - uVar10) + uVar8;
-      if (uVar6 < uVar7) {
-        piVar3[1] = piVar3[1] + -1;
-        uVar7 = ((uVar8 & 0xffffffff) - (uVar10 & 0xffffffff)) + uVar9;
-      }
-      else if (uVar6 == uVar7) {
-        piVar3[1] = piVar3[1] + -1;
-      }
-      lVar5 = *(unsigned int *)(iVar1 + 0x5c) - uVar7;
-      uVar6 = (uVar7 & 0xffffffff) + *(__int64 *)(iVar1 + 0x60);
-      *(int *)(iVar1 + 0x5c) = (int)lVar5;
-      *(unsigned __int64 *)(iVar1 + 0x60) = uVar6;
-      if ((lVar5 == 0) || (*(unsigned __int64 *)(iVar1 + 0x20) < uVar6)) break;
-    }
-    if (*(unsigned int *)(iVar1 + 0x5c) != 0) {
-      iVar4 = (*(int (**)())**(unsigned int **)(iVar1 + 0x4c))
-                        (*(unsigned int **)(iVar1 + 0x4c),
-                         (unsigned __int64)*(unsigned int *)(iVar1 + 0x5c) + *(__int64 *)(iVar1 + 0x20));
-      if (iVar4 < 0) {
-        return;
-      }
-      uVar2 = *(unsigned int *)(iVar1 + 0x5c);
-      *(unsigned int *)(iVar1 + 0x5c) = 0;
-      *(unsigned __int64 *)(iVar1 + 0x20) = (unsigned __int64)uVar2 + *(__int64 *)(iVar1 + 0x20);
-      *(unsigned __int64 *)(iVar1 + 0x28) = *(__int64 *)(iVar1 + 0x28) + (unsigned __int64)uVar2;
-    }
-    *(unsigned __int64 *)(iVar1 + 0x40) = (unsigned __int64)param_2 + *(__int64 *)(iVar1 + 0x40);
-  }
-  return;
-}
+    Stream_82C28290 *stream = reader->stream;
+    Block_82C28290 *block = 0;
+    int found = 0;
+    long hr;
 
+    if (stream->position != stream->filePosition) {
+        hr = stream->source->Seek(stream->source, stream->filePosition);
+        if (hr < 0) {
+            return hr;
+        }
+    }
+    stream->skipRemaining = size;
+    stream->skipCursor = stream->skipBase;
+    do {
+        unsigned __int64 cursor = stream->skipCursor;
+        Block_82C28290 *current;
+        Buffer_82C28290 *buffer;
+        unsigned int count;
+        unsigned __int64 available;
+
+        hr = fn_82C29788(reader, cursor, &block, &found);
+        if (hr < 0) {
+            return hr;
+        }
+        if (found == 0) {
+            break;
+        }
+        current = block;
+        if (cursor == current->buffer->position) {
+            hr = fn_82C27C38(reader);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+        buffer = current->buffer;
+        cursor = stream->skipCursor;
+        count = stream->skipRemaining;
+        available = buffer->size - cursor + buffer->position;
+        if (available >= count) {
+            if (available == count) {
+                current->pending--;
+            }
+        } else {
+            count = (unsigned int)buffer->position - (unsigned int)cursor + buffer->size;
+            current->pending--;
+        }
+        stream->skipRemaining -= count;
+        stream->skipCursor += count;
+    } while (stream->skipRemaining != 0 && stream->skipCursor <= stream->filePosition);
+    if (stream->skipRemaining != 0) {
+        hr = stream->source->Seek(stream->source, stream->skipRemaining + stream->filePosition);
+        if (hr < 0) {
+            return hr;
+        }
+        stream->filePosition += stream->skipRemaining;
+        stream->position += stream->skipRemaining;
+        stream->skipRemaining = 0;
+    }
+    stream->skipBase += size;
+    return hr;
+}

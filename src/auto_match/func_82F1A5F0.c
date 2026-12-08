@@ -1,98 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Decoder_82F1A5F0 {
+    unsigned char pad0000[0x2d0];
+    int mbWidth;              /* 0x2d0 */
+    unsigned char pad02d4[0x634];
+    short *blocksY;           /* 0x908 */
+    short *blocksU;           /* 0x90c */
+    short *blocksV;           /* 0x910 */
+    unsigned char pad0914[0x7218];
+    int predictFlags;          /* 0x7b2c */
+} Decoder_82F1A5F0;
 
-extern void fn_82F085F8();
-extern void fn_82F08690();
-extern int fn_82F1A430();
+typedef struct Band_82F1A5F0 {
+    unsigned char pad00[0x30];
+    float scale; /* 0x30 */
+} Band_82F1A5F0;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+extern void fn_82F085F8(Decoder_82F1A5F0 *decoder, int flags, int y, int x, int block, void **table);
+extern void fn_82F08690(Decoder_82F1A5F0 *decoder, int flags, int y, int x, int block, int bits,
+                        void **weights, int *unused8, int *unused9, __int64 unused10, __int64 unused11,
+                        unsigned int format, int simple);
+extern int fn_82F1A430(Decoder_82F1A5F0 *decoder, short *levels, short *coefficients, int count,
+                       Band_82F1A5F0 *band, void *table, void *weights);
 
-undefined2
-fn_82F1A5F0(void *param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,short *param_5,
-           undefined2 *param_6,void *param_7)
-
+short fn_82F1A5F0(Decoder_82F1A5F0 *decoder, int block, int x, int y, short *coefficients, short *levels,
+                  Band_82F1A5F0 *band)
 {
-  uint uVar1;
-  undefined2 *puVar2;
-  float fVar3;
-  int iVar4;
-  short sVar5;
-  int iVar6;
-  undefined2 uVar8;
-  int iVar7;
-  int iVar9;
-  void *pvStack_60;
-  void *pvStack_5c;
-  undefined4 uStack_58;
-  ulonglong uStack_50;
-  
-  fVar3 = *(float *)((int)param_7 + 0x30) * (float)(longlong)*param_5;
-  if (*(float *)((int)param_7 + 0x30) * (float)(longlong)*param_5 * 0.0625 <= 0.0) {
-    uVar1 = (uint)(fVar3 * 0.0625 - 0.5);
-    uVar8 = (undefined2)uVar1;
-  }
-  else {
-    uVar1 = (uint)(fVar3 * 0.0625 + 0.5);
-    uVar8 = (undefined2)uVar1;
-  }
-  uStack_50 = (ulonglong)(int)uVar1;
-  *param_6 = uVar8;
-  pvStack_5c = (void *)0x0;
-  pvStack_60 = (void *)0x0;
-  iVar9 = (int)param_2;
-  if ((((*(uint *)((int)param_1 + 0x7b2c) & 0xe) != 0) && (-1 < iVar9)) && (iVar9 < 4)) {
-    uStack_50 = (ulonglong)uVar1;
-    uStack_58 = 0;
-    fn_82F085F8((int)param_1,*(uint *)((int)param_1 + 0x7b2c),param_4,param_3,param_2,&pvStack_5c);
-    fn_82F08690(param_1,*(undefined4 *)((int)param_1 + 0x7b2c),param_4,param_3,param_2,0x40,
-                &pvStack_60,&uStack_50);
-  }
-  iVar4 = fn_82F1A430(param_1,param_6,param_5,0x40,param_7,pvStack_5c,pvStack_60);
-  uVar1 = *(uint *)((int)param_1 + 0x2d0) << 1;
-  if (iVar9 < 4) {
-    iVar6 = *(int *)((int)param_1 + 0x908);
-    param_3 = (longlong)((iVar9 >> 1) + (int)((param_4 & 0xffffffff) << 1)) * (longlong)(int)uVar1 +
-              (param_2 & 1) + (param_3 & 0x7fffffff) * 2;
-  }
-  else {
-    iVar7 = (int)(uVar1 | *(uint *)((int)param_1 + 0x2d0) >> 0x1f) >> 1;
-    if (iVar9 == 4) {
-      iVar6 = *(int *)((int)param_1 + 0x90c);
-      param_3 = (longlong)iVar7 * (longlong)(int)param_4 + param_3;
+    void *table;
+    void *weights;
+    short *blocks;
+    short *out;
+    int result;
+    short i;
+    int width;
+    int index;
+
+    if ((double)band->scale * *coefficients * 0.0625 > 0.0) {
+        *levels = (short)(int)((double)band->scale * *coefficients * 0.0625 + 0.5);
+    } else {
+        *levels = (short)(int)((double)band->scale * *coefficients * 0.0625 - 0.5);
     }
-    else {
-      iVar6 = *(int *)((int)param_1 + 0x910);
-      param_3 = (longlong)iVar7 * (longlong)(int)param_4 + param_3;
+    table = 0;
+    weights = 0;
+    if ((decoder->predictFlags & 0xe) != 0 && block >= 0 && block <= 3) {
+        int unused8 = 0;
+        int unused9 = 0;
+
+        fn_82F085F8(decoder, decoder->predictFlags, y, x, block, &table);
+        fn_82F08690(decoder, decoder->predictFlags, y, x, block, 0x40, &weights, &unused8, &unused9, 0, 0, 0, 1);
     }
-  }
-  iVar6 = (int)((param_3 & 0xffffffff) << 5) + iVar6;
-  iVar9 = 0;
-  iVar7 = 0;
-  do {
-    sVar5 = (short)iVar7 + 1;
-    *(undefined2 *)(iVar7 * 2 + iVar6) = param_6[iVar7];
-    puVar2 = (undefined2 *)(iVar9 + (int)param_6);
-    iVar9 = (int)sVar5 << 4;
-    *(undefined2 *)((iVar7 + 8) * 2 + iVar6) = *puVar2;
-    iVar7 = (int)sVar5;
-  } while (sVar5 < 8);
-  return (short)iVar4;
+    result = (short)fn_82F1A430(decoder, levels, coefficients, 0x40, band, table, weights);
+    width = decoder->mbWidth * 2;
+    if (block >= 4) {
+        if (block == 4) {
+            blocks = decoder->blocksU;
+        } else {
+            blocks = decoder->blocksV;
+        }
+        index = (width >> 1) * y + x;
+    } else {
+        blocks = decoder->blocksY;
+        index = ((block >> 1) + y * 2) * width + (block & 1) + x * 2;
+    }
+    out = blocks + index * 16;
+    for (i = 0; i < 8; i++) {
+        out[i] = levels[i];
+        out[i + 8] = levels[i * 8];
+    }
+    return result;
 }

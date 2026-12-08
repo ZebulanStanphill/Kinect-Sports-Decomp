@@ -1,24 +1,25 @@
-extern int fn_8268B330();
-extern int fn_827544C0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_820141E0;
-
-
-unsigned int * fn_82755328(unsigned int *param_1,unsigned int param_2,unsigned int param_3)
-
+typedef struct { void *vt; int f4; int f8; } Base_82755328;
+typedef struct {
+  void *vt; int f4; int f8; int fc; int f10; int f14; int f18; char f1c[4]; float f20; int f24; int f28;
+} Obj_82755328;
+extern void fn_8268B330(void *);
+extern void fn_827544C0(Obj_82755328 *);
+extern char lbl_820141E0[];
+extern float lbl_82002AE0;
+Obj_82755328 *fn_82755328(Obj_82755328 *o, int a, int b)
 {
-  param_1[1] = 1;
-  *param_1 = &lbl_820141E0;
-  param_1[2] = 0;
-  param_1[6] = 0;
-  fn_8268B330(param_1 + 7);
-  param_1[9] = 0x10;
-  param_1[8] = lbl_82002AE0;
-  param_1[10] = 0;
-  param_1[3] = param_2;
-  param_1[4] = 0;
-  param_1[5] = param_3;
-  fn_827544C0(param_1);
-  return param_1;
+  Base_82755328 *bs = (Base_82755328 *)o;
+  o->f18 = 0;
+  bs->vt = lbl_820141E0;
+  bs->f8 = 0;
+  bs->f4 = 1;
+  fn_8268B330(o->f1c);
+  o->f24 = 0x10;
+  o->f20 = lbl_82002AE0;
+  o->f28 = 0;
+  o->f14 = b;
+  o->fc = a;
+  o->f10 = 0;
+  fn_827544C0(o);
+  return o;
 }
-

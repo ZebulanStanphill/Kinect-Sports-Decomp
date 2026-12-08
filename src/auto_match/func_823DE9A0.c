@@ -1,95 +1,106 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Cfg_823DE9A0 {
+    char pad0[4];
+    unsigned char isLive;       /* 0x04 */
+} Cfg_823DE9A0;
 
-extern int fn_82250A18();
-extern int fn_8225F160();
-extern unsigned char fn_824CCD80();
-extern int fn_825603C8();
-extern void fn_825604A0();
-extern unsigned int lbl_832975B0;
+typedef struct Owner_823DE9A0 {
+    char pad0[0x2c];
+    int side;                   /* 0x2c */
+} Owner_823DE9A0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Item_823DE9A0 {
+    char pad0[0x10];
+    Owner_823DE9A0 *owner;      /* 0x10 */
+    char pad14[0x20 - 0x14];
+    char sound[0x22c - 0x20];   /* 0x20 */
+    int state;                  /* 0x22c */
+} Item_823DE9A0;
 
-void fn_823DE9A0(int param_1)
+typedef struct Entry_823DE9A0 {
+    Item_823DE9A0 *item;        /* 0x00 */
+    int extra;                  /* 0x04 */
+} Entry_823DE9A0;
 
+typedef struct List_823DE9A0 {
+    Entry_823DE9A0 *begin;      /* 0x00 */
+    Entry_823DE9A0 *end;        /* 0x04 */
+} List_823DE9A0;
+
+typedef struct Scores_823DE9A0 {
+    char pad0[0xc];
+    unsigned int home;          /* 0x0c */
+    char pad10[0x90 - 0x10];
+    unsigned int away;          /* 0x90 */
+} Scores_823DE9A0;
+
+typedef struct Game_823DE9A0 {
+    char pad0[0x30];
+    List_823DE9A0 items;        /* 0x30 */
+    char pad38[0x4bc - 0x38];
+    Scores_823DE9A0 *scores;    /* 0x4bc */
+} Game_823DE9A0;
+
+typedef struct Self_823DE9A0 {
+    char pad0[8];
+    Game_823DE9A0 *game;        /* 0x08 */
+} Self_823DE9A0;
+
+typedef struct Mode_823DE9A0 {
+    char pad0[8];
+    int mode;                   /* 0x08 */
+} Mode_823DE9A0;
+
+extern Cfg_823DE9A0 *lbl_832975B0;
+extern Cfg_823DE9A0 *fn_82250A18(void);
+extern Mode_823DE9A0 *fn_8225F160(void);
+extern void *fn_824CCD80(Owner_823DE9A0 *owner);
+extern void fn_825603C8(void *bank, void *sound, int loop);
+extern void fn_825604A0(void *sound);
+
+void fn_823DE9A0(Self_823DE9A0 *self)
 {
-  int iVar1;
-  uint uVar2;
-  uint uVar3;
-  bool bVar4;
-  int iVar5;
-  int iVar6;
-  uchar uVar7;
-  int iVar8;
-  int *piVar9;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  uVar2 = *(uint *)(*(int *)(iVar1 + 0x4bc) + 0xc);
-  uVar3 = *(uint *)(*(int *)(iVar1 + 0x4bc) + 0x90);
-  if (uVar3 < uVar2) {
-    iVar8 = 0;
-  }
-  else {
-    if (uVar3 <= uVar2) {
-      return;
-    }
-    iVar8 = 1;
-  }
-  iVar5 = fn_8225F160();
-  iVar5 = *(int *)(iVar5 + 8);
-  iVar6 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar6 = fn_82250A18();
-  }
-  if (*(char *)(iVar6 + 4) == '\0') {
-    if (iVar5 == 1) {
-      for (piVar9 = *(int **)(iVar1 + 0x30); piVar9 != *(int **)(iVar1 + 0x34); piVar9 = piVar9 + 2)
-      {
-        iVar5 = *piVar9;
-        if ((*(int *)(*(int *)(iVar5 + 0x10) + 0x2c) != iVar8) && (*(int *)(iVar5 + 0x22c) != 0)) {
-          fn_825604A0((void *)(iVar5 + 0x20));
-          *(undefined4 *)(iVar5 + 0x22c) = 0;
+    Game_823DE9A0 *game = self->game;
+    Scores_823DE9A0 *scores = game->scores;
+    int leader;
+    int mode;
+    Cfg_823DE9A0 *cfg;
+    Entry_823DE9A0 *e;
+    Item_823DE9A0 *item;
+    unsigned char found;
+    List_823DE9A0 *list;
+
+    leader = 0;
+    if (scores->home <= scores->away) {
+        if (scores->home >= scores->away) {
+            return;
         }
-      }
+        leader = 1;
     }
-  }
-  else {
-    bVar4 = false;
-    for (piVar9 = *(int **)(iVar1 + 0x30); piVar9 != *(int **)(iVar1 + 0x34); piVar9 = piVar9 + 2) {
-      iVar5 = *piVar9;
-      if ((*(int *)(*(int *)(iVar5 + 0x10) + 0x2c) != iVar8) || (bVar4)) {
-        if (*(int *)(iVar5 + 0x22c) != 0) {
-          fn_825604A0((void *)(iVar5 + 0x20));
-          *(undefined4 *)(iVar5 + 0x22c) = 0;
+    mode = fn_8225F160()->mode;
+    list = &game->items;
+    cfg = lbl_832975B0 ? lbl_832975B0 : fn_82250A18();
+    if (cfg->isLive != 0) {
+        found = 0;
+        for (e = list->begin; e != list->end; e++) {
+            item = e->item;
+            if (item->owner->side == leader && !found) {
+                if (item->state != 1) {
+                    fn_825603C8(fn_824CCD80(item->owner), item->sound, 1);
+                    item->state = 1;
+                }
+                found = 1;
+            } else if (item->state != 0) {
+                fn_825604A0(item->sound);
+                item->state = 0;
+            }
         }
-      }
-      else {
-        if (*(int *)(iVar5 + 0x22c) != 1) {
-          uVar7 = fn_824CCD80(*(int *)(iVar5 + 0x10));
-          fn_825603C8(uVar7,iVar5 + 0x20,1);
-          *(undefined4 *)(iVar5 + 0x22c) = 1;
+    } else if (mode == 1) {
+        for (e = list->begin; e != list->end; e++) {
+            item = e->item;
+            if (item->owner->side != leader && item->state != 0) {
+                fn_825604A0(item->sound);
+                item->state = 0;
+            }
         }
-        bVar4 = true;
-      }
     }
-  }
-  return;
 }

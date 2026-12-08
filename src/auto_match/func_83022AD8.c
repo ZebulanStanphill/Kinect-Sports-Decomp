@@ -1,67 +1,48 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_83022530();
-extern unsigned int lbl_82002C5C;
+typedef struct Pose_83022AD8 {
+    float *data;
+    unsigned int mask;
+    char pad08[4];
+    unsigned short count;
+    float coefficients[64];
+} Pose_83022AD8;
 
+typedef struct Blend_83022AD8 {
+    Pose_83022AD8 *source;
+    char pad04[8];
+    float weight;
+} Blend_83022AD8;
 
-void fn_83022AD8(int *param_1,float *param_2)
+float __fsqrts(float);
+extern void fn_83022530(Blend_83022AD8 *blend, float *dst, float *src, float base, float step);
 
+void fn_83022AD8(Blend_83022AD8 *blend, const Pose_83022AD8 *pose)
 {
-  float fVar1;
-  float *pfVar2;
-  float *pfVar3;
-  float *pfVar4;
-  float *pfVar5;
-  float *pfVar6;
-  float *pfVar7;
-  float *pfVar8;
-  float fVar9;
-  unsigned int uVar10;
-  __int64 lVar11;
-  unsigned int uVar12;
-  float *pfVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  
-  uVar12 = 0;
-  uVar10 = 0;
-  for (fVar9 = param_2[1]; fVar9 != 0.0; fVar9 = (float)((int)fVar9 - 1U & (unsigned int)fVar9)) {
-    uVar10 = uVar10 + 1;
-  }
-  dVar17 = (double)lbl_82002C5C;
-  pfVar13 = param_2;
-  do {
-    fVar9 = pfVar13[0xe] * pfVar13[0xe];
-    fVar1 = pfVar13[0x16] * pfVar13[0x16];
-    pfVar2 = pfVar13 + 0x14;
-    pfVar3 = pfVar13 + 0x17;
-    pfVar4 = pfVar13 + 0x18;
-    pfVar5 = pfVar13 + 0xc;
-    pfVar6 = pfVar13 + 0x15;
-    pfVar7 = pfVar13 + 0xd;
-    pfVar8 = pfVar13 + 0xf;
-    pfVar13 = pfVar13 + 0x10;
-    lVar11 = ((__int64)(int)(unsigned int)*(unsigned short *)(param_2 + 3) * (__int64)(int)uVar12 & 0x3fffffffU) *
-             4 + (unsigned __int64)(unsigned int)*param_2;
-    dVar14 = (double)SQRT((float)((double)(*pfVar3 * *pfVar3 + fVar1) * dVar17 +
-                                 (double)(*pfVar2 * *pfVar2)));
-    dVar15 = (double)SQRT((float)((double)(*pfVar4 * *pfVar4 + fVar1) * dVar17 +
-                                 (double)(*pfVar6 * *pfVar6)));
-    dVar16 = (double)((float)param_1[3] *
-                     (float)((double)SQRT((float)((double)(*pfVar13 * *pfVar13 + fVar9) * dVar17 +
-                                                 (double)(*pfVar7 * *pfVar7))) - dVar15));
-    fn_83022530(dVar14,(double)((float)param_1[3] *
-                                     (float)((double)SQRT((float)((double)(*pfVar8 * *pfVar8 + fVar9
-                                                                          ) * dVar17 +
-                                                                 (double)(*pfVar5 * *pfVar5))) -
-                                            dVar14)),param_1,lVar11,*(unsigned int *)*param_1);
-    fn_83022530(dVar15,dVar16,param_1,lVar11,
-                      (unsigned __int64)*(unsigned short *)((unsigned int *)*param_1 + 3) * 4 +
-                      (unsigned __int64)*(unsigned int *)*param_1);
-    uVar12 = uVar12 + 1;
-  } while (uVar12 < uVar10);
-  return;
-}
+    unsigned int bits;
+    unsigned int n;
+    unsigned int i;
+    const float *c;
+    float *dst;
+    float a;
+    float b;
+    float s0;
+    float s1;
 
+    bits = pose->mask;
+    n = 0;
+    while (bits != 0) {
+        n++;
+        bits &= bits - 1;
+    }
+    i = 0;
+    do {
+        c = pose->coefficients + i * 16;
+        dst = pose->data + pose->count * i;
+        a = __fsqrts((c[10] * c[10] + c[11] * c[11]) * 0.5f + c[8] * c[8]);
+        b = __fsqrts((c[10] * c[10] + c[12] * c[12]) * 0.5f + c[9] * c[9]);
+        s0 = __fsqrts((c[18] * c[18] + c[19] * c[19]) * 0.5f + c[16] * c[16]);
+        s1 = __fsqrts((c[18] * c[18] + c[20] * c[20]) * 0.5f + c[17] * c[17]);
+        fn_83022530(blend, dst, blend->source->data, s0, (a - s0) * blend->weight);
+        fn_83022530(blend, dst, blend->source->data + blend->source->count, s1, (b - s1) * blend->weight);
+        i++;
+    } while (i < n);
+}

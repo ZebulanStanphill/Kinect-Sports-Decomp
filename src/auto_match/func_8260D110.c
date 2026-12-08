@@ -1,91 +1,64 @@
-extern unsigned int *auStack_80;
-extern int fn_8256D798();
-extern int fn_8257EB18();
-extern int fn_8259BB38();
-extern int fn_8260D428();
-extern int fn_8260D4E0();
-extern int fn_8265E4C8();
-extern int fn_82664070();
-extern int fn_82664518();
-extern int fn_82664888();
-extern int fn_827D96A0();
-extern int fn_827DDDA0();
-extern int fn_827DEA98();
-extern int fn_827DEAA8();
-extern int fn_827DEB38();
-extern int fn_827DEB60();
-extern int fn_82F64068();
-extern int fn_82F65390();
-extern unsigned int iStack_9c;
-extern unsigned int lbl_821CAABC;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_a0;
+typedef struct { union { char *p; char b[16]; } u; unsigned size; unsigned cap; int alloc; } Str_8260D110;
+typedef struct { void *vt; int a[5]; } It_8260D110;
+typedef struct { int pad[0x32]; int it; int pad2[0x23]; int mapbase[3]; int mapend; int pad3[0xa]; Str_8260D110 path; int rootlen; } Self_8260D110;
 
+extern int fn_8256D798(void *, int, int);
+extern void fn_8257EB18(void);
+extern int fn_8259BB38(void *, void *, void *);
+extern int fn_8260D428(void *, int, int, const char *, int);
+extern void fn_8260D4E0(void *, void *);
+extern int fn_8265E4C8(const char *);
+extern int fn_82664070(const char *);
+extern int fn_82664518(char *, const char *);
+extern void fn_82664888(void);
+extern int fn_827D96A0(void);
+extern void fn_827DDDA0(void *, void *);
+extern void fn_827DEA98(void *);
+extern void fn_827DEAA8(void *);
+extern void fn_827DEB38(void *);
+extern unsigned char fn_827DEB60(void *);
+extern int fn_82F64068(char *, unsigned, unsigned, const char *, ...);
+extern int strncmp(const char *, const char *, unsigned);
+extern void fn_82A1F470(void);
+extern char lbl_821CAABC[];
 
 void fn_8260D110(int param_1)
-
 {
-  int iVar2;
-  unsigned int *puVar3;
-  char cVar4;
-  unsigned __int64 uVar1;
-  unsigned int *puVar6;
-  __int64 lVar5;
-  unsigned int uStack_a0;
-  int iStack_9c;
-  unsigned char **appuStack_98 [6];
-  unsigned char auStack_80 [16];
-  unsigned int ***apppuStack_70 [5];
-  unsigned int uStack_5c;
-  
-  puVar6 = (unsigned int *)(param_1 + 0x16c);
-  iVar2 = fn_8260D428(puVar6,0,*(unsigned int *)(param_1 + 0x17c),0xffffffff821caaa8,0x13);
-  if (iVar2 == 0) {
+  Str_8260D110 *s = (Str_8260D110 *)(param_1 + 0x16c);
+  struct { int key; unsigned found; It_8260D110 it; char buf[16]; Str_8260D110 tmp; } L;
+  int k2;
+  int r;
+  const char *p;
+  char *q;
+
+  if (fn_8260D428(s, 0, *(int *)(param_1 + 0x17c), "GAME:\\AM\\AMLoctext\\", 0x13) == 0) {
     fn_8257EB18();
-    puVar3 = puVar6;
-    if (0xf < *(unsigned int *)(param_1 + 0x180)) {
-      puVar3 = (unsigned int *)*puVar6;
-    }
-    iVar2 = fn_82664070(puVar3);
-    if (iVar2 < 0) {
-      thunk_FUN_82a2b798();
-    }
-    fn_8260D4E0(apppuStack_70,puVar6);
-    if (uStack_5c < 0x10) {
-      apppuStack_70[0] = apppuStack_70;
-    }
-    iVar2 = fn_8265E4C8(apppuStack_70[0]);
-    if (iVar2 < 0) {
-      thunk_FUN_82a2b798();
-    }
-    fn_827DDDA0(appuStack_98,param_1 + 200);
-    fn_827DEB38(appuStack_98);
-    cVar4 = fn_827DEB60(appuStack_98);
-    if (cVar4 == '\0') {
-      do {
-        fn_827DEAA8(appuStack_98);
-        uVar1 = fn_827D96A0();
-        uStack_a0 = (unsigned int)uVar1;
-        fn_8259BB38(&iStack_9c,param_1 + 0x140,&uStack_a0);
-        if (iStack_9c != *(int *)(param_1 + 0x144)) {
-          lVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x17c) + (unsigned __int64)*(unsigned int *)(iStack_9c + 0xc);
-          iVar2 = fn_82F65390(lVar5,0xffffffff821caa94,3);
-          if (iVar2 == 0) {
-            fn_82F64068(auStack_80,0x10,0xf,0xffffffff821c557c,uVar1);
-            iVar2 = fn_82664518(auStack_80,lVar5 + 3);
-            if (iVar2 == 0) {
-              thunk_FUN_82a2b798();
-            }
-          }
+    p = s->cap >= 0x10 ? s->u.p : s->u.b;
+    if (fn_82664070(p) < 0)
+      fn_82A1F470();
+    fn_8260D4E0(&L.tmp, s);
+    p = L.tmp.cap >= 0x10 ? L.tmp.u.p : L.tmp.u.b;
+    if (fn_8265E4C8(p) < 0)
+      fn_82A1F470();
+    fn_827DDDA0(&L.it, (void *)(param_1 + 200));
+    fn_827DEB38(&L.it);
+    while (fn_827DEB60(&L.it) == 0) {
+      fn_827DEAA8(&L.it);
+      k2 = fn_827D96A0();
+      L.key = k2;
+      fn_8259BB38(&L.found, (void *)(param_1 + 0x140), &L.key);
+      if (L.found != *(unsigned *)(param_1 + 0x144)) {
+        q = (char *)(*(int *)(param_1 + 0x17c) + *(int *)(L.found + 0xc));
+        if (strncmp(q, "en\\", 3) == 0) {
+          fn_82F64068(L.buf, 0x10, 0xf, "%08x", k2);
+          if (fn_82664518(L.buf, q + 3) == 0)
+            fn_82A1F470();
         }
-        fn_827DEA98(appuStack_98);
-        cVar4 = fn_827DEB60(appuStack_98);
-      } while (cVar4 == '\0');
+      }
+      fn_827DEA98(&L.it);
     }
     fn_82664888();
-    appuStack_98[0] = &lbl_821CAABC;
-    fn_8256D798(apppuStack_70,1,0);
+    L.it.vt = lbl_821CAABC;
+    fn_8256D798(&L.tmp, 1, 0);
   }
-  return;
 }
-

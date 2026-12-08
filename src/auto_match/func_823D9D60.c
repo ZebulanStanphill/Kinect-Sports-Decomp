@@ -1,22 +1,22 @@
-void fn_823D9D60(int param_1,int param_2)
+typedef struct Entry_823D9D60 {
+    int a;
+    unsigned char b;
+    unsigned char c;
+    unsigned char pad[0x2a];
+} Entry_823D9D60;
 
+typedef struct Obj_823D9D60 {
+    unsigned char pad[0x10b0];
+    Entry_823D9D60 e[1][7];
+} Obj_823D9D60;
+
+void fn_823D9D60(Obj_823D9D60 *o, int idx)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  
-  lVar4 = 7;
-  iVar3 = 0;
-  do {
-    iVar1 = param_2 * 7 + iVar3;
-    iVar2 = (param_2 * 7 + iVar3) * 0x30 + param_1;
-    *(unsigned char *)(iVar2 + 0x10b4) = 0;
-    *(unsigned char *)(iVar2 + 0x10b5) = 0;
-    iVar3 = iVar3 + 1;
-    *(unsigned int *)((iVar1 + 0x59) * 0x30 + param_1) = 0xffffffff;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  return;
-}
+    int i;
 
+    for (i = 0; i < 7; i++) {
+        o->e[idx][i].b = 0;
+        o->e[idx][i].c = 0;
+        o->e[idx][i].a = -1;
+    }
+}

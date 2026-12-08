@@ -1,24 +1,23 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_826961B0();
-extern int fn_82696330();
+extern int fn_826961B0(void *, int);
+extern void fn_82696330(void *);
 
+typedef struct Sub_826C2D98 Sub_826C2D98;
+typedef struct Vt_826C2D98 {
+  void *f[10];
+  void (*f28)(Sub_826C2D98 *, unsigned int *, unsigned int, int, unsigned char *);
+} Vt_826C2D98;
+struct Sub_826C2D98 { Vt_826C2D98 *vt; };
+typedef struct Obj_826C2D98 { int pad[4]; Sub_826C2D98 sub; } Obj_826C2D98;
 
-void fn_826C2D98(int param_1,unsigned int *param_2,unsigned __int64 param_3)
-
+void fn_826C2D98(Obj_826C2D98 *o, unsigned int *p, int arg)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [16];
-  
-  uVar1 = *param_2;
-  iVar2 = *(int *)(param_1 + 0x10);
-  auStack_50[0] = 0;
-  uVar3 = fn_826961B0(auStack_40,param_3);
-  (**(int (***)())(iVar2 + 0x28))(param_1 + 0x10,param_2,(unsigned __int64)uVar1 + 0x130,uVar3,auStack_50);
-  fn_82696330(auStack_40);
-  return;
+  unsigned char flag = 0;
+  unsigned int t = *p + 0x130;
+  Vt_826C2D98 *vt = o->sub.vt;
+  Sub_826C2D98 *s = &o->sub;
+  char buf[16];
+  int r;
+  r = fn_826961B0(buf, arg);
+  vt->f28(s, p, t, r, &flag);
+  fn_82696330(buf);
 }
-

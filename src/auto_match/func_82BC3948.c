@@ -1,21 +1,40 @@
-extern int fn_82BC33B0();
-extern unsigned int lbl_820E4028;
+typedef struct Context_82BC3948 Context_82BC3948;
 
+typedef struct Source_82BC3948 {
+    char pad00[0xc];
+    int fc;
+    char pad10[0xc];
+    unsigned char used;
+    char pad1d[3];
+    int f20;
+} Source_82BC3948;
 
-void fn_82BC3948(unsigned __int64 param_1,int param_2)
+typedef struct Inst_82BC3948 {
+    void *vtable;
+    int pad04[3];
+    int f10;
+    int f14;
+    int pad18;
+    Source_82BC3948 *source;
+    int pad20[6];
+    int f38;
+    int pad3c[5];
+    int f50;
+} Inst_82BC3948;
 
+extern Inst_82BC3948 *fn_82BC33B0(Inst_82BC3948 *self, int op, Context_82BC3948 *ctx);
+extern char lbl_820E4028[];
+
+Inst_82BC3948 *fn_82BC3948(Inst_82BC3948 *self, Source_82BC3948 *source, Context_82BC3948 *ctx)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_82BC33B0(param_1,0x75);
-  puVar1[4] = 0;
-  *puVar1 = &lbl_820E4028;
-  puVar1[0x14] = *(unsigned int *)(param_2 + 0x20);
-  puVar1[0xe] = *(unsigned int *)(param_2 + 0xc);
-  puVar1[7] = param_2;
-  *(unsigned char *)(param_2 + 0x1c) = 1;
-  puVar1[4] = 1;
-  puVar1[5] = 0;
-  return;
+    fn_82BC33B0(self, 0x75, ctx);
+    self->f10 = 0;
+    self->vtable = lbl_820E4028;
+    self->f50 = source->f20;
+    self->f38 = source->fc;
+    self->source = source;
+    source->used = 1;
+    self->f10 = 1;
+    self->f14 = 0;
+    return self;
 }
-

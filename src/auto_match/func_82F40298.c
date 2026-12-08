@@ -1,69 +1,85 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82F68CC0();
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
+typedef struct Guid_82F40298 {
+    unsigned int Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+} Guid_82F40298;
 
+typedef struct Obj_82F40298 Obj_82F40298;
 
-unsigned __int64 fn_82F40298(int *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct ObjVtbl_82F40298 {
+    void *f[5];
+    int (*GetSize)(Obj_82F40298 *self, unsigned __int64 *a, unsigned __int64 *b);
+} ObjVtbl_82F40298;
 
+struct Obj_82F40298 {
+    ObjVtbl_82F40298 *vt;
+    char pad4[8];
+    unsigned int ready;          /* 0x0c */
+    Guid_82F40298 guid;          /* 0x10 */
+    unsigned __int64 size;       /* 0x20 */
+    char pad28[0x20];
+    Guid_82F40298 guid2;         /* 0x48 */
+    unsigned short f58;          /* 0x58 */
+};
+
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+unsigned long _byteswap_ulong(unsigned long);
+unsigned short _byteswap_ushort(unsigned short);
+unsigned __int64 _byteswap_uint64(unsigned __int64);
+
+static __forceinline void WriteGuid(unsigned char *dst, const Guid_82F40298 *src)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uStack_40;
-  unsigned __int64 uStack_38;
-  
-  if (param_1[3] == 0) {
-    uVar3 = 0xffffffffc00d36b6;
-  }
-  else if ((param_4 == (unsigned int *)0x0) || ((param_3 != 0 && (param_2 == 0)))) {
-    uVar3 = 0xffffffff80070057;
-  }
-  else {
-    (**(int (***)())(*param_1 + 0x14))(param_1,&uStack_40,0);
-    if (uStack_40 < 0x100000000) {
-      *param_4 = (unsigned int)uStack_40;
-      if (param_3 < (unsigned int)uStack_40) {
-        return 0xffffffffc00d36b1;
-      }
-      uStack_38 = *(unsigned __int64 *)(param_1 + 6);
-      uStack_40 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x13) << 0x18 |
-                           (unsigned int)*(unsigned char *)((int)param_1 + 0x12) << 0x10 |
-                           (unsigned int)*(unsigned char *)((int)param_1 + 0x11) << 8 | (unsigned int)*(unsigned char *)(param_1 + 4),
-                           CONCAT22(*(unsigned short *)(param_1 + 5) << 8 | *(unsigned short *)(param_1 + 5) >> 8,
-                                    *(unsigned short *)((int)param_1 + 0x16) << 8 |
-                                    *(unsigned short *)((int)param_1 + 0x16) >> 8));
-      fn_82F68CC0(param_2,&uStack_40,0x10);
-      uVar1 = *(unsigned __int64 *)(param_1 + 8);
-      uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((unsigned int)uVar1)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-      uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((unsigned int)(uVar1 >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      *(unsigned __int64 *)(param_2 + 0x10) =
-           ((uVar1 & 0xff) << 0x18 |
-           (uVar1 & 0xff00) << 8 |
-           (unsigned __int64)((((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF) >> 8) & 0xff00 | (unsigned __int64)((((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF) >> 0x18)) <<
-           0x20 | ((unsigned __int64)(((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) & 0xff) << 0x18 |
-                  ((unsigned __int64)(((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) & 0xff00) << 8 |
-                  (unsigned __int64)((((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) >> 8) & 0xff00 | (unsigned __int64)((((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) >> 0x18);
-      uStack_38 = *(unsigned __int64 *)(param_1 + 0x14);
-      uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(CONCAT22(*(unsigned short *)(param_1 + 0x13) << 8 | *(unsigned short *)(param_1 + 0x13) >> 8,
-                    *(unsigned short *)((int)param_1 + 0x4e) << 8 | *(unsigned short *)((int)param_1 + 0x4e) >> 8))) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-      uStack_40 = CONCAT44((unsigned int)*(unsigned char *)((int)param_1 + 0x4b) << 0x18 |
-                           (unsigned int)*(unsigned char *)((int)param_1 + 0x4a) << 0x10 |
-                           (unsigned int)*(unsigned char *)((int)param_1 + 0x49) << 8 |
-                           (unsigned int)*(unsigned char *)(param_1 + 0x12),(((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF));
-      fn_82F68CC0(param_2 + 0x18,&uStack_40,0x10);
-      *(unsigned short *)(param_2 + 0x28) =
-           *(unsigned short *)(param_1 + 0x16) << 8 | *(unsigned short *)(param_1 + 0x16) >> 8;
-      if (0x2d < *(unsigned __int64 *)(param_1 + 8)) {
-        uVar2 = (int)*(unsigned __int64 *)(param_1 + 8) - 0x2e;
-        *(unsigned int *)(param_2 + 0x2a) =
-             uVar2 * 0x1000000 | (uVar2 & 0xff00) << 8 | uVar2 >> 8 & 0xff00 | uVar2 >> 0x18;
-        return 0;
-      }
-    }
-    uVar3 = 0xffffffffc00d3a9a;
-  }
-  return uVar3;
+    Guid_82F40298 g;
+    g.Data1 = _byteswap_ulong(src->Data1);
+    g.Data2 = _byteswap_ushort(src->Data2);
+    g.Data3 = _byteswap_ushort(src->Data3);
+    memcpy(g.Data4, src->Data4, 8);
+    memcpy(dst, &g, 0x10);
 }
 
+int fn_82F40298(Obj_82F40298 *self, unsigned char *buf, unsigned int size, unsigned int *outSize)
+{
+    int hr = 0;
+    unsigned __int64 total;
+    unsigned char *p;
+
+    if (self->ready == 0) {
+        hr = 0xc00d36b6;
+        goto done;
+    }
+    if (outSize == 0) goto invalid;
+    if (size != 0 && buf == 0) {
+invalid:
+        hr = 0x80070057;
+        goto done;
+    }
+    self->vt->GetSize(self, &total, 0);
+    if (total >= 0x100000000ULL) {
+        hr = 0xc00d3a9a;
+        goto done;
+    }
+    *outSize = (unsigned int)total;
+    if ((unsigned int)total > size) {
+        hr = 0xc00d36b1;
+        goto done;
+    }
+    WriteGuid(buf, &self->guid);
+    p = buf + 0x10;
+    {
+        unsigned __int64 t = self->size;
+        *(unsigned __int64 *)p = _byteswap_uint64(t);
+    }
+    p += 8;
+    WriteGuid(p, &self->guid2);
+    p += 0x10;
+    *(unsigned short *)p = _byteswap_ushort(self->f58);
+    p += 2;
+    if (self->size < 0x2e) {
+        hr = 0xc00d3a9a;
+        goto done;
+    }
+    *(unsigned int *)p = _byteswap_ulong((unsigned int)self->size - 0x2e);
+done:
+    return hr;
+}

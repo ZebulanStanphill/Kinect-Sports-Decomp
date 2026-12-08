@@ -1,64 +1,92 @@
-extern unsigned int *auStack_70;
-extern int fn_82281308();
-extern int fn_822C5B18();
-extern int fn_82359C18();
-extern int fn_8247C020();
-extern int fn_8265C9E0();
-extern int fn_82BA02A8();
-extern int fn_82F68CC0();
-extern int iRam831d3c90;
-extern unsigned int lbl_821A8C90;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uRam831d3c94;
-extern unsigned int uRam831d3cac;
+typedef struct Blob_8247BB18 {
+    unsigned char b[0x18];
+} Blob_8247BB18;
 
+typedef struct Init_8247BB18 {
+    unsigned char b[0x18];
+} Init_8247BB18;
 
-unsigned int *
-fn_8247BB18(unsigned int *param_1,unsigned int *param_2,int param_3,unsigned int param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned int param_8)
+typedef struct Ctx_8247BB18 {
+    unsigned char pad[0x8c8];
+    int f8c8;
+} Ctx_8247BB18;
 
+typedef struct Obj_8247BB18 {
+    void *vt;
+    void *self;
+    void *f8;
+    void *fc;
+    void *f10;
+    int f14;
+    Blob_8247BB18 f18;
+    int f30;
+    int f34;
+    int f38;
+    int f3c;
+    int f40;
+    int f44;
+    int f48;
+    int f4c;
+    int f50;
+    int f54;
+    unsigned char f58[0x18];
+    int f70;
+    int f74;
+    int f78;
+    float f7c;
+} Obj_8247BB18;
+
+extern void *fn_822C5B18(void *dst, void *src);
+extern void *fn_8265C9E0(unsigned int size);
+extern int fn_82281308(void *mem, void *ctx, void *owner, int zero, int a, int b,
+                       void *obj, int c);
+extern void fn_82359C18(void *obj);
+extern void fn_8247C020(void);
+extern void fn_82BA02A8(void);
+extern char lbl_821A8C90[];
+extern float lbl_821CC160;
+extern int lbl_831D3C90[];
+
+Obj_8247BB18 *fn_8247BB18(Obj_8247BB18 *self, Init_8247BB18 *init, Ctx_8247BB18 *ctx,
+                          int param_4, int param_5, int param_6, void *param_7,
+                          int param_8)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned char auStack_70 [112];
-  
-  param_1[5] = 0;
-  *param_1 = &lbl_821A8C90;
-  fn_82F68CC0(param_1 + 6,param_2,0x18);
-  param_1[0xd] = param_4;
-  param_1[0xc] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  fn_822C5B18(param_1 + 0x16,param_7);
-  param_1[0x1d] = 0;
-  param_1[0x1c] = param_8;
-  uVar3 = *(unsigned int *)(param_3 + 0x8c8);
-  param_1[0x1f] = ltcg_pool_0_0f;
-  param_1[0x1e] = uVar3;
-  param_1[1] = param_1;
-  param_1[2] = fn_8247C020;
-  param_1[3] = fn_82BA02A8;
-  param_1[4] = fn_82BA02A8;
-  uRam831d3c94 = *param_2;
-  uRam831d3cac = param_2[1];
-  iRam831d3c90 = param_3;
-  lVar1 = fn_8265C9E0(0x68);
-  if (lVar1 == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = param_1[0x1c];
-    uVar2 = fn_822C5B18(auStack_70,param_1 + 0x16);
-    uVar3 = fn_82281308(lVar1,0xffffffff831d3c90,param_1,0,param_5,param_6,uVar2,uVar3);
-  }
-  param_1[5] = uVar3;
-  fn_82359C18(param_7);
-  return param_1;
-}
+    void *mem;
+    int res;
+    unsigned char tmp[0x18];
 
+    self->f14 = 0;
+    self->vt = lbl_821A8C90;
+    self->f18 = *(Blob_8247BB18 *)init;
+    self->f34 = param_4;
+    self->f30 = 0;
+    self->f38 = 0;
+    self->f3c = 0;
+    self->f40 = 0;
+    self->f44 = 0;
+    self->f48 = 0;
+    self->f4c = 0;
+    self->f50 = 0;
+    fn_822C5B18(self->f58, param_7);
+    self->f74 = 0;
+    self->f70 = param_8;
+    self->f7c = lbl_821CC160;
+    self->f78 = ctx->f8c8;
+    self->self = self;
+    self->f8 = (void *)fn_8247C020;
+    self->fc = (void *)fn_82BA02A8;
+    self->f10 = (void *)fn_82BA02A8;
+    lbl_831D3C90[0] = (int)ctx;
+    lbl_831D3C90[1] = ((int *)init)[0];
+    lbl_831D3C90[7] = ((int *)init)[1];
+    mem = fn_8265C9E0(0x68);
+    if (mem != 0) {
+        res = fn_82281308(mem, lbl_831D3C90, self, 0, param_5, param_6,
+                          fn_822C5B18(tmp, self->f58), self->f70);
+    } else {
+        res = 0;
+    }
+    self->f14 = res;
+    fn_82359C18(param_7);
+    return self;
+}

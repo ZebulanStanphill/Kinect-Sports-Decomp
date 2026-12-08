@@ -1,106 +1,130 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822C70F0();
-extern int fn_822DB128();
-extern int fn_8234E590();
-extern int fn_82365BD8();
-extern int memcpy();
-extern unsigned int lbl_821ADAF0[];
-extern unsigned int lbl_821CA1A0[];
-extern unsigned int lbl_8329EAD0[];
-extern float ltcg_pool_0_0f;
+typedef struct Vec3_822D9460 {
+    float x;
+    float y;
+    float z;
+} Vec3_822D9460;
 
-void fn_822D9460(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Matrix_822D9460 {
+    float m[4][4];
+} Matrix_822D9460;
+
+typedef struct String_822D9460 {
+    char data[0x1c];
+} String_822D9460;
+
+typedef struct Source_822D9460 {
+    char pad0[0x8];
+    void *skeleton; /* 0x8 */
+    void *clips;    /* 0xc */
+} Source_822D9460;
+
+typedef struct Owner_822D9460 {
+    char pad0[0x118];
+    void *resources; /* 0x118 */
+} Owner_822D9460;
+
+typedef struct Shared_822D9460 {
+    void *ptr;
+    void *rep;
+} Shared_822D9460;
+
+typedef struct Locomotion_822D9460 {
+    void *vtable;                 /* 0x00 */
+    char pad4[0x54 - 0x4];
+    char animation[0x9c - 0x54];  /* 0x54 */
+    Owner_822D9460 *owner;        /* 0x9c */
+    int player;                   /* 0xa0 */
+    int state;                    /* 0xa4 */
+    int previous;                 /* 0xa8 */
+    int timer;                    /* 0xac */
+    int flags;                    /* 0xb0 */
+    int target;                   /* 0xb4 */
+    int pending;                  /* 0xb8 */
+    int queued;                   /* 0xbc */
+    __vector4 velocity;           /* 0xc0 */
+    Shared_822D9460 controller;   /* 0xd0 */
+    char padD8[0xe0 - 0xd8];
+    __vector4 offset;             /* 0xe0 */
+    float speed;                  /* 0xf0 */
+    char padF4[0x4];
+    float turn;                   /* 0xf8 */
+    char padFC[0x4];
+    Matrix_822D9460 transform;    /* 0x100 */
+    int blend;                    /* 0x140 */
+    int blendFrom;                /* 0x144 */
+    int blendTo;                  /* 0x148 */
+    char pad14C[0x4];
+    int step;                     /* 0x150 */
+    int stepCount;                /* 0x154 */
+    char pad158[0x160 - 0x158];
+    __vector4 start;              /* 0x160 */
+    __vector4 end;                /* 0x170 */
+    Vec3_822D9460 scale;          /* 0x180 */
+    int moving;                   /* 0x18c */
+    __vector4 drift;              /* 0x190 */
+    float weight;                 /* 0x1a0 */
+    int stopped;                  /* 0x1a4 */
+    int turning;                  /* 0x1a8 */
+    int visible;                  /* 0x1ac */
+    int locked;                   /* 0x1b0 */
+    int paused;                   /* 0x1b4 */
+} Locomotion_822D9460;
+
+extern char lbl_821ADAF0[];
+extern Vec3_822D9460 lbl_821CA1A0;
+extern Matrix_822D9460 lbl_8329EAD0;
+extern void fn_822C70F0(Locomotion_822D9460 *self, void *name, Source_822D9460 *source);
+extern void fn_82230110(String_822D9460 *string, const char *text);
+extern void fn_82230300(String_822D9460 *string, int release, int size);
+extern void fn_8234E590(void *animation, String_822D9460 *name, void *skeleton, void *clips, void *resources);
+extern void fn_82365BD8(Shared_822D9460 *self, Shared_822D9460 *other);
+extern void fn_822DB128(Locomotion_822D9460 *self, void *setup);
+
+Locomotion_822D9460 *fn_822D9460(Locomotion_822D9460 *self, void *name, Source_822D9460 *source,
+                                 Owner_822D9460 *owner, int player, void *setup, Shared_822D9460 *controller)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10, r11, r26, r27, r28, r29, r30, r31;
-    double f31;
-    __vector4 v0, v77;
+    String_822D9460 animationName;
+    __vector4 zero;
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r31 = r3;
-    r30 = r5;
-    r29 = r6;
-    r28 = r7;
-    r27 = r8;
-    r26 = r9;
-    r3 = (unsigned int)fn_822C70F0();
-    r11 = (unsigned int)&lbl_821ADAF0;
-    r11 = (unsigned int)&lbl_821ADAF0;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82230110(r3);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31 + (84);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (280))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r3 = (unsigned int)fn_8234E590(r3, r4, r5);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    r30 = 0;
-    *(unsigned int *)(((char *)(r31) + (156))) = (unsigned int)(r29);
-    r11 = 192;
-    *(unsigned int *)(((char *)(r31) + (160))) = (unsigned int)(r28);
-    r4 = r26;
-    *(unsigned int *)(((char *)(r31) + (164))) = (unsigned int)(r30);
-    r3 = r31 + (208);
-    *(unsigned int *)(((char *)(r31) + (168))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (172))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (176))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (180))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (192))) = v77;
-    *(unsigned int *)(((char *)(r31) + (184))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (188))) = (unsigned int)(r30);
-    r3 = (unsigned int)fn_82365BD8(r3, r4);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = 224;
-    r9 = (unsigned int)&lbl_8329EAD0;
-    r3 = r31 + (256);
-    r4 = (unsigned int)&lbl_8329EAD0;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r5 = 64;
-    *(float *)(((char *)(r31) + (240))) = (float)(f31);
-    *(float *)(((char *)(r31) + (248))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (224))) = v77;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = 368;
-    r10 = 352;
-    v0 = v77;
-    r9 = (unsigned int)&lbl_821CA1A0;
-    *(unsigned int *)(((char *)(r31) + (320))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (324))) = (unsigned int)(r30);
-    r8 = 400;
-    *(unsigned int *)(((char *)(r31) + (328))) = (unsigned int)(r30);
-    r7 = (unsigned int)&lbl_821CA1A0;
-    *(unsigned int *)(((char *)(r31) + (336))) = (unsigned int)(r30);
-    r6 = 1;
-    *(unsigned int *)(((char *)(r31) + (340))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (368))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (352))) = v0;
-    r3 = r31;
-    r4 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_821CA1A0)));
-    *(unsigned int *)(((char *)(r31) + (384))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    *(unsigned int *)(((char *)(r31) + (388))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    *(float *)(((char *)(r31) + (416))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (396))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (400))) = v77;
-    *(unsigned int *)(((char *)(r31) + (420))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (424))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (428))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r31) + (432))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (436))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (392))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_822DB128(r3, r4, r5);
-    r3 = r31;
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return;
+    fn_822C70F0(self, name, source);
+    self->vtable = lbl_821ADAF0;
+    fn_82230110(&animationName, "locomotion");
+    fn_8234E590(self->animation, &animationName, source->skeleton, source->clips, owner->resources);
+    fn_82230300(&animationName, 1, 0);
+    self->owner = owner;
+    self->player = player;
+    self->state = 0;
+    self->previous = 0;
+    self->timer = 0;
+    self->flags = 0;
+    self->target = 0;
+    self->velocity = __VMXGetReg(77);
+    self->pending = 0;
+    self->queued = 0;
+    fn_82365BD8(&self->controller, controller);
+    self->offset = __VMXGetReg(77);
+    self->speed = 0.0f;
+    self->turn = 0.0f;
+    self->transform = lbl_8329EAD0;
+    self->blend = 0;
+    self->blendFrom = 0;
+    self->blendTo = 0;
+    self->step = 0;
+    self->stepCount = 0;
+    zero = __VMXGetReg(77);
+    self->end = __VMXGetReg(77);
+    self->start = zero;
+    self->scale = lbl_821CA1A0;
+    self->moving = 0;
+    self->drift = __VMXGetReg(77);
+    self->weight = 0.0f;
+    self->stopped = 0;
+    self->turning = 0;
+    self->visible = 1;
+    self->locked = 0;
+    self->paused = 0;
+    fn_822DB128(self, setup);
+    return self;
 }

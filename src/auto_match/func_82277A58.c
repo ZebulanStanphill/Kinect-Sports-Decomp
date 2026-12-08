@@ -1,47 +1,39 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int fStack_1c;
-extern unsigned int fStack_20;
-extern int fn_82533578();
+typedef struct Vec2_82277A58 {
+    float x;
+    float y;
+} Vec2_82277A58;
 
+typedef struct Quad_82277A58 {
+    Vec2_82277A58 corners[4];
+} Quad_82277A58;
 
-void fn_82277A58(int param_1,float *param_2,float *param_3)
+typedef struct Obj_82277A58 {
+    char pad0[0x2c];
+    Vec2_82277A58 offset;
+    Vec2_82277A58 position;
+    char pad3c[0xc];
+    Quad_82277A58 *area;
+} Obj_82277A58;
 
+extern int fn_82533578(Vec2_82277A58 *a, Vec2_82277A58 *b, Vec2_82277A58 *c, Vec2_82277A58 *point);
+
+static __forceinline unsigned char QuadContains(Quad_82277A58 *quad, Vec2_82277A58 *point)
 {
-  bool bVar1;
-  int iVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  double extraout_f1;
-  double extraout_f1_00;
-  double dVar5;
-  double dVar6;
-  float fStack_20;
-  float fStack_1c;
-  
-  uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x48);
-  dVar6 = (double)param_3[1];
-  fStack_20 = *(float *)(param_1 + 0x34) + *param_3;
-  fStack_1c = (float)((double)*(float *)(param_1 + 0x38) + dVar6);
-  if (uVar4 == 0) {
-    return;
-  }
-  lVar3 = uVar4 + 0x10;
-  iVar2 = fn_82533578(uVar4,uVar4 + 8,lVar3,&fStack_20);
-  dVar5 = extraout_f1;
-  if (iVar2 == 0) {
-    iVar2 = fn_82533578(uVar4,lVar3,uVar4 + 0x18,&fStack_20);
-    bVar1 = false;
-    dVar5 = extraout_f1_00;
-    if (iVar2 == 0) goto LAB_82277ae0;
-  }
-  bVar1 = true;
-LAB_82277ae0:
-  if (bVar1) {
-    *(float *)(param_1 + 0x2c) = (float)((double)*param_2 - dVar5);
-    *(float *)(param_1 + 0x30) = (float)((double)param_2[1] - dVar6);
-  }
-  return;
+    return fn_82533578(&quad->corners[0], &quad->corners[1], &quad->corners[2], point) != 0 ||
+           fn_82533578(&quad->corners[0], &quad->corners[2], &quad->corners[3], point) != 0;
 }
 
+void fn_82277A58(Obj_82277A58 *self, Vec2_82277A58 *target, Vec2_82277A58 *delta)
+{
+    Quad_82277A58 *area = self->area;
+    float dx = delta->x;
+    float dy = delta->y;
+    Vec2_82277A58 point;
+
+    point.x = self->position.x + dx;
+    point.y = self->position.y + dy;
+    if (area != 0 && QuadContains(area, &point)) {
+        self->offset.x = target->x - dx;
+        self->offset.y = target->y - dy;
+    }
+}

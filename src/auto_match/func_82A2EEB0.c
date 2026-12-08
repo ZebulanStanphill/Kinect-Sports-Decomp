@@ -1,77 +1,99 @@
-extern unsigned int *auStack_30;
-extern int fn_82A2DDC0();
+typedef struct Entry_82A2EEB0 {
+    char pad0[0x14];
+    union {
+        unsigned int word; /* 0x14: top two bits mark the entry in use */
+        struct {
+            unsigned int flags : 8;
+            unsigned int next : 24;
+        } bits;
+    } link;
+} Entry_82A2EEB0;
 
+typedef struct Page_82A2EEB0 {
+    int pad0;
+    unsigned char refs; /* 0x04 */
+    char pad5[3];
+} Page_82A2EEB0;
 
-unsigned __int64 fn_82A2EEB0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4)
+typedef struct Pool_82A2EEB0 {
+    char pad0[0x30];
+    Page_82A2EEB0 *pages; /* 0x30 */
+    char *base;           /* 0x34 */
+    char pad38[0x64];
+    unsigned int count; /* 0x9c */
+    int freeCount;      /* 0xa0 */
+} Pool_82A2EEB0;
 
+typedef struct Request_82A2EEB0 {
+    unsigned int remaining;   /* 0x00 */
+    unsigned int first;       /* 0x04 */
+    unsigned int last;        /* 0x08 */
+    Entry_82A2EEB0 *tail;     /* 0x0c */
+    char *pending;            /* 0x10 */
+} Request_82A2EEB0;
+
+extern int fn_82A2DDC0(Pool_82A2EEB0 *pool, unsigned int start, int flags, unsigned int count,
+                       Entry_82A2EEB0 **entries);
+
+int fn_82A2EEB0(Pool_82A2EEB0 *pool, unsigned int start, unsigned int count, Request_82A2EEB0 *request)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar12;
-  unsigned int auStack_30 [12];
-  unsigned int uVar11;
-  
-  uVar2 = fn_82A2DDC0(param_1,param_2,0,param_3,auStack_30);
-  if (-1 < (int)uVar2) {
-    uVar8 = *(unsigned int *)(param_1 + 0x9c) - param_2;
-    if (0xaa < (uVar8 & 0xffffffff)) {
-      uVar8 = 0xaa;
-    }
-    uVar8 = uVar8 + param_2;
-    uVar6 = (unsigned __int64)*param_4;
-    uVar10 = 0xffffffffffffffff;
-    uVar11 = 0xffffffff;
-    puVar9 = (unsigned int *)param_4[3];
-    uVar7 = param_4[4];
-    uVar3 = 0xffffffffffffffff;
-    iVar4 = *(int *)(param_1 + 0xa0);
-    if ((param_2 & 0xffffffff) < (uVar8 & 0xffffffff)) {
-      puVar5 = (unsigned int *)(auStack_30[0] + 0x14);
-      do {
-        uVar11 = (unsigned int)param_2;
-        if ((*puVar5 & 0xc0000000) == 0) {
-          if ((puVar9 != (unsigned int *)0x0) &&
-             (puVar9[5] = puVar9[5] & 0xff000000 | uVar11 & 0xffffff, uVar7 != 0)) {
-            uVar12 = uVar7 - *(int *)(param_1 + 0x34);
-            uVar7 = 0;
-            iVar1 = (((int)uVar12 >> 0xc) + (unsigned int)((int)uVar12 < 0 && (uVar12 & 0xfff) != 0)) * 8 +
-                    *(int *)(param_1 + 0x30);
-            *(char *)(iVar1 + 4) = *(char *)(iVar1 + 4) + -1;
-            param_4[4] = 0;
-          }
-          *puVar5 = *puVar5 | 0xc0000000;
-          if ((param_2 & 0xffffffff) < (uVar3 & 0xffffffff)) {
-            uVar3 = param_2;
-          }
-          uVar6 = uVar6 - 1;
-          puVar9 = puVar5 + -5;
-          iVar4 = iVar4 + -1;
-          uVar10 = param_2;
-          if (uVar6 == 0) break;
-        }
-        uVar11 = (unsigned int)uVar10;
-        param_2 = param_2 + 1;
-        puVar5 = puVar5 + 6;
-      } while ((param_2 & 0xffffffff) < (uVar8 & 0xffffffff));
-    }
-    *param_4 = (unsigned int)uVar6;
-    *(int *)(param_1 + 0xa0) = iVar4;
-    if ((uVar3 & 0xffffffff) < (unsigned __int64)param_4[1]) {
-      param_4[1] = (unsigned int)uVar3;
-    }
-    param_4[2] = uVar11;
-    uVar2 = 0;
-    param_4[3] = (unsigned int)puVar9;
-    param_4[4] = auStack_30[0];
-  }
-  return uVar2;
-}
+    unsigned int index = start;
+    Entry_82A2EEB0 *entries;
+    Entry_82A2EEB0 *block;
+    Entry_82A2EEB0 *entry;
+    Entry_82A2EEB0 *tail;
+    char *pending;
+    unsigned int end;
+    unsigned int remaining;
+    unsigned int first;
+    unsigned int last;
+    int freeCount;
+    int hr;
 
+    hr = fn_82A2DDC0(pool, index, 0, count, &entries);
+    if (hr < 0)
+        return hr;
+    end = pool->count - index;
+    block = entries;
+    if (end > 0xaa)
+        end = 0xaa;
+    end += index;
+    remaining = request->remaining;
+    last = -1;
+    first = -1;
+    tail = request->tail;
+    freeCount = pool->freeCount;
+    pending = request->pending;
+    for (entry = block; index < end; index++, entry++) {
+        if ((entry->link.word & 0xc0000000) == 0) {
+            if (tail != 0) {
+                tail->link.bits.next = index;
+                if (pending != 0) {
+                    {
+                    Page_82A2EEB0 *page = &pool->pages[(pending - pool->base) / 4096];
+
+                    page->refs = page->refs - 1;
+                }
+                    pending = 0;
+                    request->pending = 0;
+                }
+            }
+            entry->link.word |= 0xc0000000;
+            if (first > index)
+                first = index;
+            last = index;
+            tail = entry;
+            freeCount--;
+            if (--remaining == 0)
+                break;
+        }
+    }
+    request->remaining = remaining;
+    pool->freeCount = freeCount;
+    if (request->first > first)
+        request->first = first;
+    request->last = last;
+    request->tail = tail;
+    request->pending = (char *)block;
+    return 0;
+}

@@ -1,42 +1,53 @@
-extern unsigned int lbl_821CA460;
+typedef struct Slot_8246C4E0 {
+    char pad00[0x8];
+    char data[0x20]; /* 0x08 */
+} Slot_8246C4E0;
+
+typedef struct Picker_8246C4E0 {
+    char pad00[0x1c];
+    Slot_8246C4E0 *begin; /* 0x1c */
+    Slot_8246C4E0 *end;   /* 0x20 */
+    char pad24[0x8];
+    unsigned int skipA; /* 0x2c */
+    unsigned int skipB; /* 0x30 */
+    char pad34[0x1c];
+    int locked;  /* 0x50 */
+    int current; /* 0x54 */
+} Picker_8246C4E0;
+
+typedef union Bits_8246C4E0 {
+    unsigned int u;
+    float f;
+} Bits_8246C4E0;
+
 extern unsigned int lbl_83265A28;
+extern float lbl_821CA45C[];
 
-
-__int64 fn_8246C4E0(int param_1)
-
+/* Returns the locked slot, or picks a random slot other than the two skipped ones. */
+void *fn_8246C4E0(Picker_8246C4E0 *self)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  if ((*(int *)(param_1 + 0x50) == 0) || ((int)*(unsigned int *)(param_1 + 0x54) < 0)) {
-    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    uVar3 = 0;
-    iVar1 = 0;
-    uVar2 = (__int64)((*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c)) / 0x28) - 1;
-    if (uVar2 != 0) {
-      do {
-        if (((uVar3 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(param_1 + 0x2c)) &&
-           ((uVar3 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(param_1 + 0x30))) {
-          if (iVar1 == (int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) *
-                            (float)(__int64)
-                                   ((*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c)) / 0x28 +
-                                   -3))) {
-            *(int *)(param_1 + 0x54) = (int)uVar3;
-            uVar2 = uVar3 * 0x28 + (unsigned __int64)*(unsigned int *)(param_1 + 0x1c);
-            goto LAB_8246c5d8;
-          }
-          iVar1 = iVar1 + 1;
-        }
-        uVar3 = uVar3 + 1;
-      } while ((uVar3 & 0xffffffff) < (uVar2 & 0xffffffff));
-    }
-    uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1c);
-  }
-  else {
-    uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x54) * 0x28 + (unsigned __int64)*(unsigned int *)(param_1 + 0x1c);
-  }
-LAB_8246c5d8:
-  return uVar2 + 8;
-}
+    unsigned int count;
+    unsigned int i;
+    unsigned int seen;
+    unsigned int pick;
+    Bits_8246C4E0 r;
 
+    if (self->locked != 0 && self->current >= 0) {
+        return self->begin[self->current].data;
+    }
+    count = self->end - self->begin;
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    pick = (int)((r.f - lbl_821CA45C[1]) * (float)(int)(count - 3));
+    seen = 0;
+    for (i = 0; i < (unsigned int)(self->end - self->begin) - 1; i++) {
+        if (i != self->skipA && i != self->skipB) {
+            if (seen == pick) {
+                self->current = i;
+                return self->begin[i].data;
+            }
+            seen++;
+        }
+    }
+    return self->begin->data;
+}

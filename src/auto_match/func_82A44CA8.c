@@ -1,101 +1,127 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Interface_82A44CA8 Interface_82A44CA8;
 
-extern int fn_82A43C30();
-extern void fn_82A43D00();
-extern int fn_82A44488();
-extern void fn_82A4FAC0();
+typedef struct Vtable_82A44CA8 {
+    void *slot0;
+    int (*update)(Interface_82A44CA8 *, unsigned int, unsigned int); /* 0x4 */
+    void (*lock)(Interface_82A44CA8 *);                              /* 0x8 */
+    void *slotsC[2];
+    void (*unlock)(Interface_82A44CA8 *); /* 0x14 */
+    void *slots18[12];
+    int (*notify)(Interface_82A44CA8 *, unsigned int); /* 0x48 */
+} Vtable_82A44CA8;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+struct Interface_82A44CA8 {
+    Vtable_82A44CA8 *vtable;
+};
 
-ulonglong fn_82A44CA8(void *param_1,ulonglong param_2,ulonglong param_3)
+typedef struct Item_82A44CA8 {
+    int padding[2];
+    Interface_82A44CA8 **interface; /* 0x8 */
+} Item_82A44CA8;
 
+typedef struct Node_82A44CA8 {
+    Item_82A44CA8 *item;
+    struct Node_82A44CA8 *next;
+} Node_82A44CA8;
+
+typedef struct Owner_82A44CA8 {
+    char padding[0x2c];
+    Interface_82A44CA8 lock; /* 0x2c */
+    char padding30[0x80];
+    Interface_82A44CA8 *interface; /* 0xb0 */
+} Owner_82A44CA8;
+
+typedef struct Object_82A44CA8 {
+    char padding[8];
+    int type; /* 0x8 */
+    char paddingC[0x18];
+    Node_82A44CA8 *items; /* 0x24 */
+    char padding28[0xc];
+    Owner_82A44CA8 *owner; /* 0x34 */
+    void *child;           /* 0x38 */
+    char padding3c[0x4c];
+    Interface_82A44CA8 *secondary; /* 0x88 */
+    int padding8c;
+    Interface_82A44CA8 *primary; /* 0x90 */
+} Object_82A44CA8;
+
+extern int fn_82A43C30(Object_82A44CA8 *, unsigned int);
+extern void fn_82A43D00(Object_82A44CA8 *, int);
+extern int fn_82A44488(Object_82A44CA8 *, int, unsigned int, unsigned int);
+extern int fn_82A4FAC0(void *, unsigned int);
+
+static __forceinline Item_82A44CA8 *nextItem(Node_82A44CA8 **cursor)
 {
-  int iVar2;
-  ulonglong uVar1;
-  ulonglong uVar3;
-  int *piVar4;
-  ulonglong uVar5;
-  
-  (**(code **)(*(int *)(*(int *)((int)param_1 + 0x34) + 0x2c) + 8))
-            (*(int *)((int)param_1 + 0x34) + 0x2c);
-  uVar5 = 0;
-  if (((*(int *)((int)param_1 + 8) != 1) || ((param_3 & 0xffffffff) != 0)) &&
-     ((*(int *)((int)param_1 + 8) != 2 || (((param_2 & 0x20) == 0 || ((param_3 & 0xffffffff) != 0)))
-      ))) {
-    if ((param_3 & 0xffffffff) == 0) {
-      uVar3 = 0x1337f001;
+    Node_82A44CA8 *node = *cursor;
+    if (node != 0) {
+        *cursor = node->next;
+        return node->item;
     }
-    else {
-      iVar2 = fn_82A43C30(param_1,(int)param_3);
-      uVar3 = param_3;
-      if (iVar2 < 0) goto LAB_82a44e7c;
-    }
-    uVar5 = (**(code **)(**(int **)((int)param_1 + 0x90) + 4))
-                      (*(int **)((int)param_1 + 0x90),param_2,uVar3);
-    if (-1 < (longlong)uVar5) {
-      piVar4 = *(int **)((int)param_1 + 0x88);
-      if ((piVar4 != (int *)0x0) && (*(int *)((int)param_1 + 8) != 2)) {
-        uVar5 = (**(code **)(*piVar4 + 4))(piVar4,0,uVar3);
-      }
-      if (-1 < (int)uVar5) {
-        if ((param_2 & 0x20) == 0) {
-          piVar4 = *(int **)((int)param_1 + 0x24);
-          while (piVar4 != (int *)0x0) {
-            if ((int)uVar5 < 0) goto LAB_82a44e7c;
-            if (piVar4 == (int *)0x0) {
-              iVar2 = 0;
+    return 0;
+}
+
+int fn_82A44CA8(Object_82A44CA8 *self, unsigned int flags, unsigned int value)
+{
+    int result;
+    unsigned int argument;
+    unsigned int special;
+    Node_82A44CA8 *node;
+    Interface_82A44CA8 *interface;
+    Interface_82A44CA8 *lock = &self->owner->lock;
+    lock->vtable->lock(lock);
+    result = 0;
+    if ((self->type != 1 || value != 0) && (self->type != 2 || (flags & 0x20) == 0 || value != 0)) {
+        if (value != 0) {
+            if (fn_82A43C30(self, value) < 0) {
+                goto done;
             }
-            else {
-              iVar2 = *piVar4;
-              piVar4 = (int *)piVar4[1];
-            }
-            uVar5 = (**(code **)(*(int *)**(undefined4 **)(iVar2 + 8) + 4))
-                              ((int *)**(undefined4 **)(iVar2 + 8),0,uVar3);
-          }
-          if ((int)uVar5 < 0) goto LAB_82a44e7c;
-          uVar1 = (ulonglong)*(uint *)((int)param_1 + 0x38);
-          if (uVar1 != 0) {
-            fn_82A4FAC0(*(uint *)((int)param_1 + 0x38),(int)uVar3);
-            uVar5 = uVar1;
-          }
+            argument = value;
+        } else {
+            argument = 0x1337f001;
         }
-        if (-1 < (int)uVar5) {
-          if ((param_3 & 0xffffffff) == 0) {
-            piVar4 = *(int **)(*(int *)((int)param_1 + 0x34) + 0xb0);
-            uVar5 = (**(code **)(*piVar4 + 0x48))(piVar4,uVar3);
-            if (-1 < (longlong)uVar5) {
-              fn_82A43D00(param_1);
+        interface = self->primary;
+        result = interface->vtable->update(interface, flags, argument);
+        if (result >= 0) {
+            interface = self->secondary;
+            if (interface != 0 && self->type != 2) {
+                result = interface->vtable->update(interface, 0, argument);
             }
-          }
-          else {
-            iVar2 = fn_82A44488(param_1,0,(uint)param_2,(int)param_3);
-            uVar5 = (ulonglong)iVar2;
-          }
+            if (result >= 0) {
+                special = flags & 0x20;
+                if (special == 0) {
+                    node = self->items;
+                    while (node != 0) {
+                        Item_82A44CA8 *item;
+                        if (result < 0) {
+                            goto done;
+                        }
+                        item = nextItem(&node);
+                        interface = *item->interface;
+                        result = interface->vtable->update(interface, 0, argument);
+                    }
+                    if (result < 0) {
+                        goto done;
+                    }
+                    if (self->child != 0) {
+                        result = fn_82A4FAC0(self->child, argument);
+                    }
+                }
+                if (result >= 0) {
+                    if (value == 0) {
+                        interface = self->owner->interface;
+                        result = interface->vtable->notify(interface, argument);
+                        if (result >= 0) {
+                            fn_82A43D00(self, (special != 0) + 1);
+                        }
+                    } else {
+                        result = fn_82A44488(self, 0, flags, value);
+                    }
+                }
+            }
         }
-      }
     }
-  }
-LAB_82a44e7c:
-  (**(code **)(*(int *)(*(int *)((int)param_1 + 0x34) + 0x2c) + 0x14))
-            (*(int *)((int)param_1 + 0x34) + 0x2c);
-  return uVar5;
+done:
+    lock = &self->owner->lock;
+    lock->vtable->unlock(lock);
+    return result;
 }

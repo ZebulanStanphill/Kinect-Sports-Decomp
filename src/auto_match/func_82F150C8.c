@@ -1,43 +1,26 @@
-extern int fn_82F02410();
-extern int fn_82F146D0();
-
-
-unsigned int fn_82F150C8(int param_1,unsigned __int64 param_2)
-
+typedef struct { char pad[0x58]; unsigned *pw; } Y_82F150C8;
+typedef struct { int pad0; unsigned char *bytes; int kind; char pad0c[0x2c]; int *a38; int *a3c; char pad40[8]; Y_82F150C8 *y; } Item_82F150C8;
+typedef struct { char pad[0x28]; Item_82F150C8 *items[11]; unsigned *begin; unsigned *cursor; int count; } Ctx_82F150C8;
+extern void fn_82F02410(int, int, int);
+extern void fn_82F146D0(Item_82F150C8 *, int);
+int fn_82F150C8(Ctx_82F150C8 *p, int param_2)
 {
-  unsigned char bVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  
-  iVar6 = 0;
-  *(unsigned int *)(param_1 + 0x58) = *(unsigned int *)(param_1 + 0x54);
-  if (0 < *(int *)(param_1 + 0x5c)) {
-    do {
-      uVar5 = **(unsigned int **)(param_1 + 0x58) >> 0x12 & 0x3f;
-      if ((uVar5 == 8) || (uVar5 == 10)) {
-        iVar3 = *(int *)((uVar5 + 10) * 4 + param_1);
-        puVar2 = *(unsigned int **)(*(int *)(iVar3 + 0x48) + 0x58);
-        bVar1 = *(unsigned char *)puVar2;
-        if (*(int *)(iVar3 + 8) != 10) {
-          iVar4 = (unsigned int)bVar1 * 4;
-          fn_82F02410(param_2,*(unsigned int *)(*(int *)(iVar3 + 0x3c) + iVar4),
-                            *(unsigned int *)(*(int *)(iVar3 + 0x38) + iVar4));
-          if (*(int *)(iVar3 + 8) == 8) {
-            fn_82F02410(param_2,*puVar2 >> 1 & 0x1ffff,
-                              *(unsigned char *)(*(int *)(iVar3 + 4) + (unsigned int)bVar1));
-          }
+  int i;
+  p->cursor = p->begin;
+  for (i = 0; i < p->count; i++) {
+      int type = (int)((*p->cursor >> 18) & 0x3f);
+      if (type == 8 || type == 10) {
+        Item_82F150C8 *it = p->items[type];
+        unsigned *pw = it->y->pw;
+        unsigned b = *(unsigned char *)pw;
+        if (it->kind != 10) {
+          fn_82F02410(param_2, it->a3c[b], it->a38[b]);
+          if (it->kind == 8) fn_82F02410(param_2, (*pw >> 1) & 0x1ffff, it->bytes[b]);
         }
+      } else {
+        fn_82F146D0(p->items[type], param_2);
       }
-      else {
-        fn_82F146D0(*(unsigned int *)((uVar5 + 10) * 4 + param_1),param_2);
-      }
-      iVar6 = iVar6 + 1;
-      *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x58) + 4;
-    } while (iVar6 < *(int *)(param_1 + 0x5c));
+      p->cursor++;
   }
-  return *(unsigned int *)(param_1 + 0x5c);
+  return p->count;
 }
-

@@ -1,272 +1,163 @@
-#define true 1
-extern int fn_82967558();
-extern int fn_829675E8();
+typedef struct Node_829678C0 {
+    char pad0[0x20];
+    double value;
+    char pad28[0x14];
+    unsigned int flags;
+} Node_829678C0;
 
+typedef struct Compiler_829678C0 {
+    char pad0[0x14];
+    Node_829678C0 **nodes;
+    char pad18[0x54];
+    unsigned int options;
+} Compiler_829678C0;
 
-unsigned __int64 fn_829678C0(int param_1,int *param_2,int *param_3,unsigned int *param_4)
+extern int fn_82967558(Compiler_829678C0 *self, int set, unsigned int component);
+extern int fn_829675E8(Compiler_829678C0 *self, int *registers, int set, unsigned int component, int node, int negate);
 
+static double GetValue_829678C0(Compiler_829678C0 *self, int node)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int uVar6;
-  unsigned __int64 uVar5;
-  int *piVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  int *piVar11;
-  int iVar12;
-  __int64 lVar13;
-  unsigned __int64 uVar14;
-  int iVar15;
-  int *piVar16;
-  unsigned __int64 uVar17;
-  double dVar18;
-  double dVar19;
-  int aiStack_80 [32];
-  
-  uVar14 = 0;
-  uVar8 = 0;
-  piVar7 = param_3;
-  do {
-    if (*piVar7 == -1) break;
-    uVar8 = uVar8 + 1;
-    uVar14 = uVar14 + 1;
-    piVar7 = piVar7 + 1;
-  } while (uVar8 < 4);
-  if ((uVar14 & 0xffffffff) == 0) {
-    return 0;
-  }
-  uVar8 = 0;
-  if (((*(unsigned int *)(param_1 + 0x6c) & 0x20000000) == 0) &&
-     ((*(unsigned int *)(param_1 + 0x6c) & 0x10000000) == 0)) {
-    if ((uVar14 & 0xffffffff) != 0) {
-      puVar9 = param_4 + -1;
-      uVar17 = uVar14;
-      uVar3 = uVar14 & 0xffffffff;
-      while (uVar3 != 0) {
-        puVar9 = puVar9 + 1;
-        *puVar9 = 0;
-        uVar17 = uVar17 - 1;
-        uVar3 = uVar17;
-      }
-    }
-  }
-  else {
-    uVar17 = 1;
-    if (1 < (uVar14 & 0xffffffff)) {
-      piVar7 = param_3;
-      do {
-        piVar7 = piVar7 + 1;
-        iVar12 = *(int *)(*(int *)(param_1 + 0x14) + *param_3 * 4);
-        if ((*(unsigned int *)(iVar12 + 0x3c) & 0x80000) == 0) {
-          dVar19 = *(double *)(iVar12 + 0x20);
-        }
-        else {
-          dVar19 = -*(double *)(iVar12 + 0x20);
-        }
-        iVar12 = *(int *)(*piVar7 * 4 + *(int *)(param_1 + 0x14));
-        dVar18 = *(double *)(iVar12 + 0x20);
-        if ((*(unsigned int *)(iVar12 + 0x3c) & 0x80000) != 0) {
-          dVar18 = -dVar18;
-        }
-      } while ((dVar19 == dVar18) &&
-              (uVar17 = uVar17 + 1, (uVar17 & 0xffffffff) < (uVar14 & 0xffffffff)));
-    }
-    if ((uVar17 & 0xffffffff) == (uVar14 & 0xffffffff)) {
-      uVar14 = 1;
-      *param_4 = 0;
-    }
-    if ((uVar14 & 0xffffffff) != 0) {
-      puVar9 = param_4 + -1;
-      uVar17 = uVar14;
-      do {
-        puVar9 = puVar9 + 1;
-        uVar8 = (*puVar9 == 0) + uVar8;
-        uVar17 = uVar17 - 1;
-      } while (uVar17 != 0);
-    }
-    if (((*(unsigned int *)(param_1 + 0x6c) & 0x10000000) != 0) && (uVar8 != 0)) {
-      if (1 < uVar8) {
-        return 0xffffffff80004005;
-      }
-      uVar17 = 0;
-      puVar9 = param_4;
-      if ((uVar14 & 0xffffffff) != 0) {
-        do {
-          if ((*puVar9 & 8) != 0) {
-            return 0xffffffff80004005;
-          }
-          if (*puVar9 == 0) {
-            *puVar9 = 8;
-          }
-          uVar17 = uVar17 + 1;
-          puVar9 = puVar9 + 1;
-        } while ((uVar17 & 0xffffffff) < (uVar14 & 0xffffffff));
-      }
-      uVar8 = 0;
-    }
-    uVar6 = 0;
-    uVar17 = 0;
-    puVar9 = param_4;
-    if ((uVar14 & 0xffffffff) != 0) {
-      do {
-        if ((*puVar9 & uVar6) != 0) {
-          return 0xffffffff80004005;
-        }
-        uVar17 = uVar17 + 1;
-        uVar6 = *puVar9 | uVar6;
-        puVar9 = puVar9 + 1;
-      } while ((uVar17 & 0xffffffff) < (uVar14 & 0xffffffff));
-    }
-    iVar12 = 0;
-    uVar10 = 0;
-    lVar13 = 4;
-    do {
-      if ((1 << (uVar10 & 0x3f) & uVar6) != 0) {
-        iVar12 = iVar12 + 1;
-      }
-      uVar10 = uVar10 + 1;
-      lVar13 = lVar13 + -1;
-    } while (lVar13 != 0);
-    if (4 < iVar12 + uVar8) {
-      return 0xffffffff80004005;
-    }
-  }
-  uVar8 = *(unsigned int *)(param_1 + 0x6c);
-  lVar13 = 0;
-  piVar7 = param_2;
-  do {
-    iVar12 = 1;
-    do {
-      if ((-1 < (int)(uVar8 << 5 | uVar8 >> 0x1b)) || (iVar12 == 1)) {
-        uVar17 = 0;
-        aiStack_80[1] = 0xffffffff;
-        aiStack_80[2] = 0xffffffff;
-        aiStack_80[3] = 0xffffffff;
-        if ((uVar14 & 0xffffffff) != 0) {
-          do {
-            uVar6 = 0;
-            piVar16 = piVar7;
-            do {
-              iVar15 = (int)((uVar17 & 0x3fffffff) << 2);
-              if ((*(unsigned int *)(iVar15 + (int)param_4) & 1 << (uVar6 & 0x3f)) != 0) {
-                if (*piVar16 == -1) {
-                  *(unsigned int *)(((int)aiStack_80 - (int)piVar7) + (int)piVar16) =
-                       *(unsigned int *)(iVar15 + (int)param_3);
-                }
-                else if (*(double *)(*(int *)(*piVar16 * 4 + *(int *)(param_1 + 0x14)) + 0x20) !=
-                         *(double *)
-                          (*(int *)(*(int *)(iVar15 + (int)param_3) * 4 + *(int *)(param_1 + 0x14))
-                          + 0x20) * (double)(__int64)iVar12) break;
-              }
-              uVar6 = uVar6 + 1;
-              piVar16 = piVar16 + 1;
-            } while (uVar6 < 4);
-          } while ((3 < uVar6) &&
-                  (uVar17 = uVar17 + 1, (uVar17 & 0xffffffff) < (uVar14 & 0xffffffff)));
-          if ((uVar17 & 0xffffffff) < (uVar14 & 0xffffffff)) goto LAB_82967d0c;
-        }
-        uVar17 = 0;
-        if ((uVar14 & 0xffffffff) != 0) {
-          piVar16 = param_3;
-          do {
-            if (*(int *)(((int)param_4 - (int)param_3) + (int)piVar16) == 0) {
-              uVar6 = 0;
-              piVar11 = aiStack_80;
-              do {
-                iVar15 = *(int *)(((int)piVar7 - (int)aiStack_80) + (int)piVar11);
-                iVar1 = (int)((uVar17 & 0x3fffffff) << 2);
-                if ((iVar15 != -1) &&
-                   (*(double *)(*(int *)(iVar15 * 4 + *(int *)(param_1 + 0x14)) + 0x20) ==
-                    *(double *)
-                     (*(int *)(*(int *)(iVar1 + (int)param_3) * 4 + *(int *)(param_1 + 0x14)) + 0x20
-                     ) * (double)(__int64)iVar12)) break;
-                if (*piVar11 != -1) {
-                  iVar15 = *(int *)(*piVar11 * 4 + *(int *)(param_1 + 0x14));
-                  if ((*(unsigned int *)(iVar15 + 0x3c) & 0x80000) == 0) {
-                    dVar19 = *(double *)(iVar15 + 0x20);
-                  }
-                  else {
-                    dVar19 = -*(double *)(iVar15 + 0x20);
-                  }
-                  iVar15 = *(int *)(*(int *)(iVar1 + (int)param_3) * 4 + *(int *)(param_1 + 0x14));
-                  dVar18 = *(double *)(iVar15 + 0x20);
-                  if ((*(unsigned int *)(iVar15 + 0x3c) & 0x80000) != 0) {
-                    dVar18 = -dVar18;
-                  }
-                  if (dVar19 == dVar18) break;
-                }
-                uVar6 = uVar6 + 1;
-                piVar11 = piVar11 + 1;
-              } while (uVar6 < 4);
-              if (3 < uVar6) {
-                uVar6 = 0;
-                piVar11 = aiStack_80;
-                do {
-                  if ((*(int *)(((int)piVar7 - (int)aiStack_80) + (int)piVar11) == -1) &&
-                     (*piVar11 == -1)) {
-                    aiStack_80[uVar6] = *piVar16;
-                    break;
-                  }
-                  uVar6 = uVar6 + 1;
-                  piVar11 = piVar11 + 1;
-                } while (uVar6 < 4);
-                if (uVar6 == 4) break;
-              }
-            }
-            uVar17 = uVar17 + 1;
-            piVar16 = piVar16 + 1;
-          } while ((uVar17 & 0xffffffff) < (uVar14 & 0xffffffff));
-          if ((uVar17 & 0xffffffff) < (uVar14 & 0xffffffff)) goto LAB_82967d0c;
-        }
-        uVar14 = 0;
-        piVar16 = aiStack_80;
-        iVar15 = (int)param_3 - (int)aiStack_80;
-        goto LAB_82967d3c;
-      }
-LAB_82967d0c:
-      iVar12 = iVar12 + -2;
-    } while (-2 < iVar12);
-    lVar13 = lVar13 + 1;
-    piVar7 = piVar7 + 4;
-  } while( true );
-LAB_82967d3c:
-  iVar1 = *piVar16;
-  if (iVar12 < 0) {
-    iVar2 = *(int *)(((int)piVar7 - (int)aiStack_80) + (int)piVar16);
-    if (iVar2 == iVar1) {
-LAB_82967d84:
-      *(int *)(iVar15 + (int)piVar16) = iVar1;
-    }
-    else {
-      if (iVar2 == -1) {
-        uVar5 = 1;
-LAB_82967da4:
-        uVar4 = fn_829675E8(param_1,param_2,lVar13,uVar14,iVar1,uVar5);
-      }
-      else {
-        uVar4 = fn_82967558(param_1,lVar13,uVar14);
-      }
-      *(unsigned int *)(iVar15 + (int)piVar16) = uVar4;
-    }
-  }
-  else {
-    iVar2 = *(int *)(((int)piVar7 - (int)aiStack_80) + (int)piVar16);
-    if (iVar2 == iVar1) goto LAB_82967d84;
-    if (iVar2 == -1) {
-      uVar5 = 0;
-      goto LAB_82967da4;
-    }
-    *(int *)(iVar15 + (int)piVar16) = iVar2;
-  }
-  uVar14 = uVar14 + 1;
-  piVar16 = piVar16 + 1;
-  if (3 < (uVar14 & 0xffffffff)) {
-    return 0;
-  }
-  goto LAB_82967d3c;
+    Node_829678C0 *n = self->nodes[node];
+
+    if (n->flags & 0x80000)
+        return -n->value;
+    return n->value;
 }
 
+int fn_829678C0(Compiler_829678C0 *self, int *registers, int *components, unsigned int *masks)
+{
+    unsigned int count;
+    unsigned int i;
+    unsigned int c;
+    unsigned int unmasked;
+    unsigned int used;
+    int bits;
+    int set;
+    int scale;
+    int noNegate;
+    int *current;
+    unsigned int node;
+    unsigned int swizzle[4];
+
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (components[i] == -1)
+            break;
+        count++;
+    }
+    if (count == 0)
+        return 0;
+
+    unmasked = 0;
+    if ((self->options & 0x20000000) == 0 && (self->options & 0x10000000) == 0) {
+        for (i = 0; i < count; i++)
+            masks[i] = 0;
+    } else {
+        for (i = 1; i < count; i++) {
+            if (GetValue_829678C0(self, components[0]) != GetValue_829678C0(self, components[i]))
+                break;
+        }
+        if (i == count) {
+            count = 1;
+            masks[0] = 0;
+        }
+        for (i = 0; i < count; i++)
+            unmasked += masks[i] == 0;
+        if ((self->options & 0x10000000) != 0 && unmasked != 0) {
+            if (unmasked > 1)
+                return 0x80004005;
+            for (i = 0; i < count; i++) {
+                if (masks[i] & 8)
+                    return 0x80004005;
+                if (masks[i] == 0)
+                    masks[i] = 8;
+            }
+            unmasked = 0;
+        }
+        used = 0;
+        for (i = 0; i < count; i++) {
+            if (masks[i] & used)
+                return 0x80004005;
+            used |= masks[i];
+        }
+        bits = 0;
+        for (c = 0; c < 4; c++) {
+            if ((1 << c) & used)
+                bits++;
+        }
+        if (bits + unmasked > 4)
+            return 0x80004005;
+    }
+
+    noNegate = (int)(self->options << 5) >> 31;
+    for (set = 0, current = registers;; set++, current += 4) {
+        for (scale = 1; scale >= -1; scale -= 2) {
+            if (noNegate != 0 && scale != 1)
+                continue;
+
+            for (c = 0; c < 4; c++)
+                swizzle[c] = -1;
+
+            for (i = 0; i < count; i++) {
+                for (c = 0; c < 4; c++) {
+                    if (masks[i] & (1 << c)) {
+                        if (current[c] == -1)
+                            swizzle[c] = components[i];
+                        else if (self->nodes[current[c]]->value != self->nodes[components[i]]->value * scale)
+                            break;
+                    }
+                }
+                if (c < 4)
+                    break;
+            }
+            if (i < count)
+                continue;
+
+            for (i = 0; i < count; i++) {
+                if (masks[i] != 0)
+                    continue;
+                for (c = 0; c < 4; c++) {
+                    if (current[c] != -1 &&
+                        self->nodes[current[c]]->value == self->nodes[components[i]]->value * scale)
+                        break;
+                    if (swizzle[c] != -1 &&
+                        GetValue_829678C0(self, swizzle[c]) == GetValue_829678C0(self, components[i]))
+                        break;
+                }
+                if (c < 4)
+                    continue;
+                for (c = 0; c < 4; c++) {
+                    if (current[c] == -1 && swizzle[c] == -1) {
+                        swizzle[c] = components[i];
+                        break;
+                    }
+                }
+                if (c == 4)
+                    break;
+            }
+            if (i >= count)
+                goto found;
+        }
+    }
+
+found:
+    for (c = 0; c < 4; c++) {
+        node = swizzle[c];
+        if (scale < 0) {
+            if (current[c] == node)
+                components[c] = node;
+            else if (current[c] != -1)
+                components[c] = fn_82967558(self, set, c);
+            else
+                components[c] = fn_829675E8(self, registers, set, c, node, 1);
+        } else {
+            if (current[c] == node)
+                components[c] = node;
+            else if (current[c] != -1)
+                components[c] = current[c];
+            else
+                components[c] = fn_829675E8(self, registers, set, c, node, 0);
+        }
+    }
+    return 0;
+}

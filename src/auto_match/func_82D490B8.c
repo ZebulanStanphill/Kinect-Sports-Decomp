@@ -1,93 +1,95 @@
-#include "xdk/vectorintrinsics.h"
+/* hkpShapeCollection::getAabb(const hkTransform &localToWorld, hkReal tolerance, hkAabb &out) */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int KeTlsGetValue();
-extern unsigned int lbl_8323B4A0[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vminfp(__vector4 a, __vector4 b);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
 
-void fn_82D490B8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+typedef struct ProfTls_82D490B8 {
+    int unk0;
+    void **cur;
+    int unk8;
+    void **end;
+} ProfTls_82D490B8;
+
+typedef struct Aabb_82D490B8 {
+    __vector4 min;
+    __vector4 max;
+} Aabb_82D490B8;
+
+struct Shape_82D490B8;
+
+typedef struct ShapeVt_82D490B8 {
+    void *s0[7];
+    void (*GetAabb)(const struct Shape_82D490B8 *self, const void *localToWorld, float tolerance, Aabb_82D490B8 *out);
+} ShapeVt_82D490B8;
+
+typedef struct Shape_82D490B8 {
+    ShapeVt_82D490B8 *vt;
+} Shape_82D490B8;
+
+struct Container_82D490B8;
+
+typedef struct ContainerVt_82D490B8 {
+    void *s0[2];
+    int (*GetFirstKey)(const struct Container_82D490B8 *self);
+    int (*GetNextKey)(const struct Container_82D490B8 *self, int key);
+    void *s10;
+    const Shape_82D490B8 *(*GetChildShape)(const struct Container_82D490B8 *self, int key, void *buffer);
+} ContainerVt_82D490B8;
+
+typedef struct Container_82D490B8 {
+    ContainerVt_82D490B8 *vt;
+} Container_82D490B8;
+
+typedef struct ShapeCollection_82D490B8 {
+    int unk[4];
+    Container_82D490B8 container;   /* 0x10 */
+} ShapeCollection_82D490B8;
+
+extern unsigned int lbl_8323B4A0;
+void *KeTlsGetValue(unsigned int index);
+unsigned __int64 __mftb(void);
+
+static __forceinline void SetAll(__vector4 *v, float x)
 {
-    __declspec(align(16)) unsigned char stack_buf[944];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    v->vector4_f32[0] = x;
+    *v = __vspltw(*v, 0);
+}
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r26 = (unsigned int)&lbl_8323B4A0;
-    f31 = f1;
-    r31 = r3;
-    r27 = r4;
-    r29 = r6;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D49110;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D49110:
-    r28 = r29 + (16);
-    r31 = r31 + (16);
-    r3 = r31;
-    *(float *)((r29)) = (float)(f0);
-    v0 = *(const __vector4 *)(r29);
-    v13 = __vspltw(v0, 0x0);
-    *(__vector4 *)(r29) = v13;
-    *(float *)(((char *)(r29) + (16))) = (float)(f0);
-    v12 = *(const __vector4 *)(r28);
-    v11 = __vspltw(v12, 0x0);
-    *(__vector4 *)(r28) = v11;
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    if (((r3) == (-1))) goto L_82D491EC;
-L_82D49168:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = ((unsigned int)stack) + (112);
-    r4 = r30;
-    r3 = r31;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)(*(const unsigned int *)((r3)));
-    r6 = ((unsigned int)stack) + (80);
-    r4 = r27;
-    f1 = f31;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (28))));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-    r7 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r29);
-    r6 = ((unsigned int)stack) + (96);
-    v13 = *(const __vector4 *)(r28);
-    r4 = r30;
-    r3 = r31;
-    v12 = *(const __vector4 *)(r7);
-    v11 = *(const __vector4 *)(r6);
-    v10 = __vminfp(v0, v12);
-    v9 = __vmaxfp(v13, v11);
-    *(__vector4 *)(r29) = v10;
-    *(__vector4 *)(r28) = v9;
-    r5 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    if (((r3) != (-1))) goto L_82D49168;
-L_82D491EC:
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D49220;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D49220:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return;
+void fn_82D490B8(const ShapeCollection_82D490B8 *self, const void *localToWorld, float tolerance,
+                 Aabb_82D490B8 *out)
+{
+    ProfTls_82D490B8 *t;
+    void **p;
+    const Container_82D490B8 *c;
+    int key;
+    unsigned char buffer[512];
+
+    t = (ProfTls_82D490B8 *)KeTlsGetValue(lbl_8323B4A0);
+    p = t->cur;
+    if (p < t->end) {
+        p[0] = "TthkpShapeCollection::getAabb";
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
+    SetAll(&out->min, 3.40282e+38f);
+    SetAll(&out->max, -3.40282e+38f);
+    c = &self->container;
+    for (key = c->vt->GetFirstKey(c); key != -1; key = c->vt->GetNextKey(c, key)) {
+        const Shape_82D490B8 *child = c->vt->GetChildShape(c, key, buffer);
+        Aabb_82D490B8 childAabb;
+        child->vt->GetAabb(child, localToWorld, tolerance, &childAabb);
+        out->min = __vminfp(out->min, childAabb.min);
+        out->max = __vmaxfp(out->max, childAabb.max);
+    }
+    t = (ProfTls_82D490B8 *)KeTlsGetValue(lbl_8323B4A0);
+    p = t->cur;
+    if (p < t->end) {
+        p[0] = "Et";
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
 }

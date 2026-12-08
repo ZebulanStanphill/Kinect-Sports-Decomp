@@ -1,93 +1,104 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Resource_825B36E0 {
+    char pad0[0x14];
+    int handle; /* 0x14 */
+} Resource_825B36E0;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern int fn_82522DF8();
-extern int fn_8262FEC8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern int fn_826438C0();
-extern int fn_82837D98();
+typedef struct Fog_825B36E0 {
+    void *vertexShader;           /* 0x00 */
+    void *pixelShader;            /* 0x04 */
+    void *desatPixelShader;       /* 0x08 */
+    void *desatStencilPixelShader; /* 0x0c */
+    void *waterPixelShader;       /* 0x10 */
+    void *transitionPixelShader;  /* 0x14 */
+    int pad18;
+    Resource_825B36E0 *perturbationTexture; /* 0x1c */
+    int perturbationHandle;                 /* 0x20 */
+    Resource_825B36E0 *causticsTexture;     /* 0x24 */
+    int causticsHandle;                     /* 0x28 */
+    float density;                          /* 0x2c */
+} Fog_825B36E0;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Scene_825B36E0 {
+    char pad0[0x828];
+    float fogDensity; /* 0x828 */
+    char pad82c[0x938 - 0x82c];
+    Fog_825B36E0 *fog; /* 0x938 */
+} Scene_825B36E0;
 
-undefined4 * fn_825B36E0(int param_1)
+extern void *fn_82522DF8(unsigned int size);
+extern void fn_82520158(const char *name, int *id, int flags);
+extern void *fn_8251F720(int *id, int flags);
+extern void fn_8251FA58(void *resource);
+extern void *fn_82631830(void);
+extern void *fn_82631488(void);
+extern void *fn_82631BF8(void *elements);
+extern void fn_826438C0(void *shader, int flags, void *decl, int *stride, int extra);
+extern void fn_8262FEC8(void *decl);
+extern void fn_82837D98(int handle, int flags, int *out);
+extern char lbl_831C0648[];
 
+Fog_825B36E0 *fn_825B36E0(Scene_825B36E0 *scene)
 {
-  undefined4 *puVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined8 uVar1;
-  undefined1 auStack_30 [4];
-  undefined4 auStack_2c [3];
-  
-  puVar2 = (undefined4 *)fn_82522DF8(0x30);
-  fn_82520158(0xffffffff821c832c,auStack_30,0);
-  fn_82520158(0xffffffff821c8340,auStack_2c,0);
-  iVar3 = fn_8251F720(auStack_2c,0);
-  uVar4 = fn_82631830();
-  *puVar2 = uVar4;
-  fn_8251FA58(iVar3);
-  iVar3 = fn_8251F720(auStack_30,0);
-  uVar4 = fn_82631488();
-  puVar2[1] = uVar4;
-  fn_8251FA58(iVar3);
-  fn_82520158(0xffffffff821c8354,auStack_30,0);
-  iVar3 = fn_8251F720(auStack_30,0);
-  uVar4 = fn_82631488();
-  puVar2[2] = uVar4;
-  fn_8251FA58(iVar3);
-  fn_82520158(0xffffffff821c836c,auStack_30,0);
-  iVar3 = fn_8251F720(auStack_30,0);
-  uVar4 = fn_82631488();
-  puVar2[3] = uVar4;
-  fn_8251FA58(iVar3);
-  fn_82520158(0xffffffff821c838c,auStack_30,0);
-  iVar3 = fn_8251F720(auStack_30,0);
-  uVar4 = fn_82631488();
-  puVar2[4] = uVar4;
-  fn_8251FA58(iVar3);
-  fn_82520158(0xffffffff821c83ac,auStack_30,0);
-  iVar3 = fn_8251F720(auStack_30,0);
-  uVar4 = fn_82631488();
-  puVar2[5] = uVar4;
-  fn_8251FA58(iVar3);
-  auStack_2c[0] = 0x10;
-  uVar1 = fn_82631BF8(0xffffffff831c0648);
-  fn_826438C0(*puVar2,0,uVar1,auStack_2c,0);
-  fn_8262FEC8((void *)uVar1);
-  fn_82520158(0xffffffff821c83d4,auStack_2c,0);
-  iVar3 = fn_8251F720(auStack_2c,0);
-  puVar2[7] = iVar3;
-  fn_82837D98(*(undefined4 *)(iVar3 + 0x14),0,auStack_2c);
-  puVar2[8] = auStack_2c[0];
-  fn_82520158(0xffffffff821c83f4,auStack_2c,0);
-  iVar3 = fn_8251F720(auStack_2c,0);
-  puVar2[9] = iVar3;
-  fn_82837D98(*(undefined4 *)(iVar3 + 0x14),0,auStack_2c);
-  puVar2[10] = auStack_2c[0];
-  puVar2[0xb] = *(undefined4 *)(param_1 + 0x828);
-  *(undefined4 **)(param_1 + 0x938) = puVar2;
-  return puVar2;
+    Fog_825B36E0 *fog = (Fog_825B36E0 *)fn_82522DF8(sizeof(Fog_825B36E0));
+    int pixelId;
+    void *resource;
+    void *decl;
+    Resource_825B36E0 *texture;
+
+    fn_82520158("fxFogPixelShader", &pixelId, 0);
+    {
+        int vertexId;
+
+        fn_82520158("fxFogVertexShader", &vertexId, 0);
+        resource = fn_8251F720(&vertexId, 0);
+        fog->vertexShader = fn_82631830();
+        fn_8251FA58(resource);
+    }
+    resource = fn_8251F720(&pixelId, 0);
+    fog->pixelShader = fn_82631488();
+    fn_8251FA58(resource);
+    fn_82520158("fxFogDesatPixelShader", &pixelId, 0);
+    resource = fn_8251F720(&pixelId, 0);
+    fog->desatPixelShader = fn_82631488();
+    fn_8251FA58(resource);
+    fn_82520158("fxFogDesatStencilPixelShader", &pixelId, 0);
+    resource = fn_8251F720(&pixelId, 0);
+    fog->desatStencilPixelShader = fn_82631488();
+    fn_8251FA58(resource);
+    fn_82520158("fxFogWaterEffectsPixelShader", &pixelId, 0);
+    resource = fn_8251F720(&pixelId, 0);
+    fog->waterPixelShader = fn_82631488();
+    fn_8251FA58(resource);
+    fn_82520158("fxFogWaterEffectsTransitionPixelShader", &pixelId, 0);
+    resource = fn_8251F720(&pixelId, 0);
+    fog->transitionPixelShader = fn_82631488();
+    fn_8251FA58(resource);
+    {
+        int stride = 0x10;
+
+        decl = fn_82631BF8(lbl_831C0648);
+        fn_826438C0(fog->vertexShader, 0, decl, &stride, 0);
+        fn_8262FEC8(decl);
+    }
+    {
+        int id;
+
+        fn_82520158("fxFogWaterPerturbationTexture", &id, 0);
+        texture = (Resource_825B36E0 *)fn_8251F720(&id, 0);
+        fog->perturbationTexture = texture;
+        fn_82837D98(texture->handle, 0, &id);
+        fog->perturbationHandle = id;
+    }
+    {
+        int id;
+
+        fn_82520158("fxFogWaterCausticsTexture", &id, 0);
+        texture = (Resource_825B36E0 *)fn_8251F720(&id, 0);
+        fog->causticsTexture = texture;
+        fn_82837D98(texture->handle, 0, &id);
+        fog->causticsHandle = id;
+    }
+    fog->density = scene->fogDensity;
+    scene->fog = fog;
+    return fog;
 }

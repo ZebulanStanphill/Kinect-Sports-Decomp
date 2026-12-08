@@ -1,74 +1,74 @@
-extern int fn_82C27A68();
-extern int fn_82C297F8();
-extern unsigned int iStack_3c;
-extern unsigned int iStack_40;
+typedef struct { int base; unsigned a; __int64 b; } Blk_82C29B90;
+typedef struct { Blk_82C29B90 *blk; int refs; } Ref_82C29B90;
+typedef struct {
+    __int64 pos;
+    int flag;
+    int pad;
+    __int64 prev;
+    int pad18;
+    unsigned rem;
+} St_82C29B90;
 
+extern int fn_82C27A68(void *, St_82C29B90 *, int *);
+extern int fn_82C297F8(void *, __int64, Ref_82C29B90 **, int *);
 
-unsigned __int64 fn_82C29B90(unsigned __int64 param_1,unsigned __int64 param_2,int *param_3,unsigned int *param_4)
-
+int fn_82C29B90(void *ctx, St_82C29B90 *st, int *outPtr, unsigned *outLen)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  __int64 *plVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  int iStack_40;
-  int iStack_3c;
-  int *piStack_38;
-  int * apiStack_34;
-  
-  iStack_3c = 0;
-  piStack_38 = (int *)0x0;
-  *param_3 = 0;
-  *param_4 = 0;
-  apiStack_34 = (int *)0x0;
-  iStack_40 = 0;
-  uVar3 = fn_82C27A68(param_1,param_2,&iStack_3c);
-  plVar4 = (__int64 *)param_2;
-  if ((int)uVar3 < 0) {
-    return uVar3;
-  }
-  if (iStack_3c == 0) {
-    return 0xffffffff80500009;
-  }
-  if (*(int *)((int)plVar4 + 0x1c) != 0) {
-    uVar3 = fn_82C297F8(param_1,*plVar4,&piStack_38,&iStack_40);
-    piVar2 = piStack_38;
-    if ((int)uVar3 < 0) {
-      return uVar3;
-    }
-    if (iStack_40 == 0) {
-      return 0xffffffff80500008;
-    }
-    if (*(int *)(plVar4 + 1) != 0) {
-      uVar3 = fn_82C297F8(param_1,plVar4[2],&apiStack_34,&iStack_40);
-      if ((int)uVar3 < 0) {
-        return uVar3;
-      }
-      if (iStack_40 == 0) {
-        return 0xffffffff80500008;
-      }
-      if (apiStack_34 != piVar2) {
-        apiStack_34[1] = apiStack_34[1] + -1;
-      }
-    }
-    uVar5 = *(unsigned int *)((int)plVar4 + 0x1c);
-    uVar1 = *(unsigned int *)(*piVar2 + 4);
-    lVar6 = *(__int64 *)(*piVar2 + 8);
-    if (((unsigned __int64)uVar1 - *plVar4) + lVar6 < (unsigned __int64)uVar5) {
-      uVar5 = ((int)lVar6 - (int)*plVar4) + uVar1;
-    }
-    *param_4 = uVar5;
-    *(unsigned int *)((int)plVar4 + 0x1c) = *(int *)((int)plVar4 + 0x1c) - uVar5;
-    *param_3 = ((int)*plVar4 - (int)*(unsigned __int64 *)((int *)*piVar2 + 2)) + *(int *)*piVar2;
-    plVar4[2] = *plVar4;
-    *(unsigned int *)(plVar4 + 1) = 1;
-    *plVar4 = (unsigned __int64)*param_4 + *plVar4;
-    if (*(int *)((int)plVar4 + 0x1c) != 0) {
-      return uVar3;
-    }
-  }
-  return 0x500001;
-}
+    int cnt2;
+    int cnt;
+    Ref_82C29B90 *n1;
+    Ref_82C29B90 *n2;
+    Ref_82C29B90 *r1;
+    int hr;
+    unsigned len;
 
+    cnt = 0;
+    n1 = 0;
+    *outPtr = 0;
+    *outLen = 0;
+    n2 = 0;
+    cnt2 = 0;
+    hr = fn_82C27A68(ctx, st, &cnt);
+    if (hr < 0) {
+        return hr;
+    }
+    if (cnt == 0) {
+        return 0x80500009;
+    }
+    if (st->rem != 0) {
+        hr = fn_82C297F8(ctx, st->pos, &n1, &cnt2);
+        r1 = n1;
+        if (hr < 0) {
+            return hr;
+        }
+        if (cnt2 == 0) {
+            return 0x80500008;
+        }
+        if (st->flag != 0) {
+            hr = fn_82C297F8(ctx, st->prev, &n2, &cnt2);
+            if (hr < 0) {
+                return hr;
+            }
+            if (cnt2 == 0) {
+                return 0x80500008;
+            }
+            if (n2 != r1) {
+                n2->refs = n2->refs - 1;
+            }
+        }
+        len = st->rem;
+        if ((unsigned __int64)(r1->blk->a - st->pos) + (unsigned __int64)r1->blk->b < (unsigned __int64)len) {
+            len = (int)r1->blk->b - (int)st->pos + r1->blk->a;
+        }
+        *outLen = len;
+        st->rem = st->rem - len;
+        *outPtr = (int)st->pos - (int)r1->blk->b + r1->blk->base;
+        st->prev = st->pos;
+        st->flag = 1;
+        st->pos = (unsigned __int64)*outLen + st->pos;
+        if (st->rem != 0) {
+            return hr;
+        }
+    }
+    return 0x500001;
+}

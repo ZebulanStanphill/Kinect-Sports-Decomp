@@ -1,109 +1,115 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Asset_82BEEFF0 {
+    unsigned int id; /* 0x0 */
+} Asset_82BEEFF0;
 
-extern unsigned int fn_82BE5240();
-extern int fn_82BE5340();
-extern unsigned int fn_82BE5350();
-extern unsigned int fn_82BE5378();
+typedef struct Node_82BEEFF0 {
+    struct Node_82BEEFF0 *next; /* 0x0 */
+    int pad4;
+    Asset_82BEEFF0 *asset;      /* 0x8 */
+} Node_82BEEFF0;
 
-void fn_82BEEFF0(unsigned int r3)
+typedef struct Iter_82BEEFF0 {
+    Node_82BEEFF0 *head;    /* 0x0 */
+    int pad4;
+    Node_82BEEFF0 *current; /* 0x8 */
+} Iter_82BEEFF0;
+
+typedef struct Playing_82BEEFF0 Playing_82BEEFF0;
+
+typedef struct PlayingVt_82BEEFF0 {
+    void *slot0;
+    unsigned int (*getId)(Playing_82BEEFF0 *self); /* 0x4 */
+} PlayingVt_82BEEFF0;
+
+struct Playing_82BEEFF0 {
+    PlayingVt_82BEEFF0 *vt;
+};
+
+typedef struct Holder_82BEEFF0 {
+    char pad0[0x8];
+    Playing_82BEEFF0 *playing; /* 0x8 */
+} Holder_82BEEFF0;
+
+typedef struct Source_82BEEFF0 {
+    char pad0[0x2c];
+    Holder_82BEEFF0 holder; /* 0x2c */
+} Source_82BEEFF0;
+
+typedef struct Mao_82BEEFF0 {
+    char pad0[0x10];
+    int selected;               /* 0x10 */
+    const char *name;           /* 0x14 */
+    char pad18[0x14];
+    Source_82BEEFF0 *primary;   /* 0x2c */
+    Source_82BEEFF0 *override;  /* 0x30 */
+    char pad34[0x14];
+    unsigned short count;       /* 0x48 */
+    char pad4a[0x2];
+    Iter_82BEEFF0 assets;       /* 0x4c */
+    void *assetData;            /* 0x58 */
+} Mao_82BEEFF0;
+
+extern void fn_82BE5240(Mao_82BEEFF0 *self, int code, const char *format, ...);
+extern Node_82BEEFF0 *fn_82BE5340(Iter_82BEEFF0 *it);
+extern Node_82BEEFF0 *fn_82BE5350(Iter_82BEEFF0 *it);
+extern Asset_82BEEFF0 *fn_82BE5378(Iter_82BEEFF0 *it);
+
+static __forceinline unsigned int PlayingId(Holder_82BEEFF0 *holder)
 {
-    unsigned int r4, r5, r6, r9, r10, r11, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    return holder->playing != 0 ? holder->playing->vt->getId(holder->playing) : 0;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (88))));
-    r29 = r3;
-    if (((r11) != (0))) goto L_82BEF030;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r4 = 403;
-    r3 = (unsigned int)fn_82BE5240(r3, r4, r5);
-    r11 = 0;
-    r3 = 0;
-    *(unsigned int *)(((char *)(r29) + (16))) = (unsigned int)(r11);
-    goto L_82BEF17C;
-L_82BEF030:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (48))));
-    r27 = 1;
-    r28 = 0;
-    if (((r11) != (0))) goto L_82BEF050;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    if (((r11) == (0))) goto L_82BEF07C;
-L_82BEF050:
-    r11 = r11 + (44);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r10) == (0))) goto L_82BEF07C;
-    r3 = (r10 & 0xFFFFFFFFu);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    goto L_82BEF080;
-L_82BEF07C:
-    r30 = 0;
-L_82BEF080:
-    r31 = r29 + (76);
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5340(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    if (((r11) != (0))) goto L_82BEF0E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (48))));
-    if (((r11) != (0))) goto L_82BEF0E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (88))));
-    if (((r11) == (0))) goto L_82BEF178;
-    goto L_82BEF154;
-L_82BEF0B4:
-    r11 = (r27 & 0xFFFFu);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (72))));
-    r9 = r11 + (1);
-    r27 = (r9 & 0xFFFFu);
-    if (((r11) >= (r10))) goto L_82BEF140;
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5378(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r3 = r31;
-    if (((r11) == (r30))) goto L_82BEF0F8;
-    r3 = (unsigned int)fn_82BE5350(r3);
-L_82BEF0E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (84))));
-    if (((r11) != (0))) goto L_82BEF0B4;
-    goto L_82BEF140;
-L_82BEF0F8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r11) == (0))) goto L_82BEF110;
-    r3 = (unsigned int)fn_82BE5350(r3);
-    goto L_82BEF114;
-L_82BEF110:
-    r3 = (unsigned int)fn_82BE5340(r3);
-L_82BEF114:
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5378(r3);
-    if (((r3) == (0))) goto L_82BEF134;
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5378(r3);
-    r28 = (unsigned int)(*(const unsigned int *)((r3)));
-    goto L_82BEF138;
-L_82BEF134:
-    r28 = 0;
-L_82BEF138:
-    if (((r28) != (0))) goto L_82BEF178;
-L_82BEF140:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (88))));
-    if (((r11) == (0))) goto L_82BEF178;
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5340(r3);
-L_82BEF154:
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5378(r3);
-    if (((r3) == (0))) goto L_82BEF174;
-    r3 = r31;
-    r3 = (unsigned int)fn_82BE5378(r3);
-    r28 = (unsigned int)(*(const unsigned int *)((r3)));
-    goto L_82BEF178;
-L_82BEF174:
-    r28 = 0;
-L_82BEF178:
-    r3 = r28;
-L_82BEF17C:
-    return;
+static __forceinline unsigned int CurrentId(Iter_82BEEFF0 *it)
+{
+    return fn_82BE5378(it) ? fn_82BE5378(it)->id : 0;
+}
+
+unsigned int fn_82BEEFF0(Mao_82BEEFF0 *self)
+{
+    unsigned short i;
+    unsigned int result;
+    unsigned int playingId;
+    Source_82BEEFF0 *source;
+    Iter_82BEEFF0 *it;
+
+    if (self->assetData == 0) {
+        fn_82BE5240(self, 0x193, "No Assets for MAO: %s", self->name);
+        self->selected = 0;
+        return 0;
+    }
+    i = 1;
+    result = 0;
+    source = self->override;
+    if (source == 0) {
+        source = self->primary;
+    }
+    playingId = source != 0 ? PlayingId(&source->holder) : 0;
+    it = &self->assets;
+    fn_82BE5340(it);
+    if (self->primary == 0 && self->override == 0) {
+        if (self->assetData != 0) {
+            result = CurrentId(it);
+        }
+    } else {
+        while ((int)self->assets.current != 0) {
+            if (i++ >= self->count) {
+                break;
+            }
+            if (fn_82BE5378(it)->id == playingId) {
+                if (self->assets.current->next != 0) {
+                    fn_82BE5350(it);
+                } else {
+                    fn_82BE5340(it);
+                }
+                result = CurrentId(it);
+                break;
+            }
+            fn_82BE5350(it);
+        }
+        if (result == 0 && self->assetData != 0) {
+            fn_82BE5340(it);
+            result = CurrentId(it);
+        }
+    }
+    return result;
 }

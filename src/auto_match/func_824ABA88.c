@@ -1,121 +1,137 @@
-#include "xdk/vectorintrinsics.h"
+// Classifies the motion of the last sampled frame against an earlier one: the direction from the
+// earlier frame's position to the latest, projected on the latest frame's axis (b - a); if the
+// projected distance exceeds the threshold, state 2 (forward) or 3 (backward) with full weight.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_831C4F80[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+double fabs(double);
 
-__vector4 fn_824ABA88(unsigned int r3, unsigned int r4)
+typedef struct Frame_824ABA88 {
+    char pad0[0x40];
+    __vector4 position;      /* 0x40 */
+    char pad50[0x3f0];
+    __vector4 axisStart;     /* 0x440 */
+    char pad450[0xf0];
+    __vector4 axisEnd;       /* 0x540 */
+} Frame_824ABA88;
+
+typedef struct Sample_824ABA88 {
+    char pad0[0x40];
+    Frame_824ABA88 *frame;   /* 0x40 */
+} Sample_824ABA88;
+
+typedef struct Source_824ABA88 Source_824ABA88;
+typedef struct SourceVtbl_824ABA88 {
+    void (*getRange)(Source_824ABA88 *self, int *first, int *last);
+    void (*getSample)(Source_824ABA88 *self, int index, Sample_824ABA88 **out);
+} SourceVtbl_824ABA88;
+struct Source_824ABA88 {
+    SourceVtbl_824ABA88 *vt;
+};
+
+typedef struct Self_824ABA88 {
+    char pad0[0x30];
+    float weight;            /* 0x30 */
+    char pad34[0x8];
+    int state;               /* 0x3c */
+} Self_824ABA88;
+
+typedef struct Settings_824ABA88 {
+    int window;
+    float threshold;
+} Settings_824ABA88;
+
+extern Settings_824ABA88 lbl_831C4F80;
+extern const float lbl_821CA45C[];
+
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+
+static __forceinline __vector4 Replicate(const float *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f11, f12, f13, f31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v11, v12, v13, v31;
-    unsigned int ctr;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r31 = r4;
-    r10 = 0;
-    r29 = r3;
-    *(unsigned int *)(((char *)(r3) + (60))) = (unsigned int)(r10);
-    r5 = ((unsigned int)stack) + (80);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r4 = ((unsigned int)stack) + (84);
-    *(float *)(((char *)(r3) + (48))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)&lbl_831C4F80;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r30 = (unsigned int)&lbl_831C4F80;
-    r28 = r10;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_831C4F80)));
-    r11 = r10 - r11;
-    r11 = r11 + (1);
-    if (((int)(r9) < (int)(r11))) goto L_824ABAFC;
-    r11 = r9;
-L_824ABAFC:
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r11;
-    r5 = ((unsigned int)stack) + (92);
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = ((unsigned int)stack) + (88);
-    r4 = r28;
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r7 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r9 = 1088;
-    v0 = __vspltisw(0x1);
-    r7 = (unsigned int)&lbl_821CA45C;
-    v8 = __vspltisw(0x0);
-    r8 = 1344;
-    f13 = (double)(*(const float *)(((char *)(r30) + (4))));
-    r10 = 64;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    v0 = __vcfsx(v0, 0x1);
-    r6 = ((unsigned int)stack) + (112);
-    f12 = (double)(*(const float *)(((char *)(r7) + (4))));
-    r5 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (112);
-    r11 = r3;
-    v12 = *(const __vector4 *)(((const char *)(r3) + (1088)));
-    v11 = *(const __vector4 *)(((const char *)(r3) + (1344)));
-    v2 = __vsubfp(v11, v12);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (64)));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (64))));
-    v6 = __vmsum3fp(v2, v2);
-    v12 = *(const __vector4 *)(((const char *)(r7) + (64)));
-    v1 = __vsubfp(v13, v12);
-    v12 = __vrsqrtefp(v6);
-    v11 = v6;
-    v5 = __vcmpeqfp(v6, v8);
-    v31 = __vmsum3fp(v1, v1);
-    v7 = __vmulfp(v6, v0);
-    v6 = __vmulfp(v12, v12);
-    v13 = __vrsqrtefp(v31);
-    v4 = __vcmpeqfp(v31, v8);
-    v9 = __vmulfp(v31, v0);
-    v8 = __vmulfp(v13, v13);
-    v3 = __vnmsubfp(v9, v8, v0);
-    v0 = __vnmsubfp(v7, v6, v0);
-    v13 = __vmaddfp(v13, v3, v13);
-    v0 = __vmaddfp(v12, v0, v12);
-    v13 = __vmulfp(v31, v13);
-    v0 = __vmulfp(v2, v0);
-    v12 = __vsel(v13, v31, v4);
-    v13 = __vsel(v0, v11, v5);
-    *(__vector4 *)(r6) = v12;
-    f0 = (double)(*(const float *)((stack + (112))));
-    f11 = (double)(float)(f12 / f0);
-    *(float *)((stack + (96))) = (float)(f11);
-    v0 = __lvlx((const void *)(r5), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmulfp(v1, v0);
-    v0 = __vmsum3fp(v0, v13);
-    *(__vector4 *)(r4) = v0;
-    f11 = (double)(*(const float *)((stack + (112))));
-    f0 = (double)(float)(f11 * f0);
-    f0 = (f0 < 0.0 ? -f0 : f0);
-    if (((f0) <= (f13))) goto L_824ABC30;
-    r11 = 3;
-    if (((f11) < (f31))) goto L_824ABC28;
-    r11 = 2;
-L_824ABC28:
-    *(float *)(((char *)(r29) + (48))) = (float)(f12);
-    *(unsigned int *)(((char *)(r29) + (60))) = (unsigned int)(r11);
-L_824ABC30:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_824ABA88(Self_824ABA88 *self, Source_824ABA88 *source)
+{
+    int first;
+    int last;
+    int start;
+    Sample_824ABA88 *previous;
+    Sample_824ABA88 *current;
+    Frame_824ABA88 *frame;
+    __vector4 axis;
+    __vector4 delta;
+    __vector4 length;
+    __vector4 proj;
+    float inv;
+    float one;
+    int end;
+    int f;
+
+    self->state = 0;
+    self->weight = 0.0f;
+    source->vt->getRange(source, &first, &last);
+    end = last;
+    start = first < (end - lbl_831C4F80.window + 1) ? (end - lbl_831C4F80.window + 1) : first;
+    source->vt->getSample(source, start, &previous);
+    source->vt->getSample(source, end, &current);
+    axis = Normalize3(__vsubfp(current->frame->axisEnd, current->frame->axisStart));
+    delta = __vsubfp(current->frame->position, previous->frame->position);
+    length = Length3(delta);
+    one = lbl_821CA45C[1];
+    inv = one / length.vector4_f32[0];
+    proj = __vmsum3fp(__vmulfp(delta, Replicate(&inv)), axis);
+    if ((float)fabs(proj.vector4_f32[0] * length.vector4_f32[0]) > lbl_831C4F80.threshold) {
+        self->state = proj.vector4_f32[0] < 0.0f ? 3 : 2;
+        self->weight = one;
+    }
 }

@@ -1,63 +1,91 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ACB180();
-extern int fn_82ACB8B8();
-extern int fn_82ACBA08();
-extern int fn_82AD6090();
-extern unsigned int iStack_48;
-extern unsigned int uStack_4c;
+typedef struct Node_82ACDAB8 {
+    char pad[0x10];
+    unsigned int keyHigh;
+    unsigned int keyLow;
+} Node_82ACDAB8;
 
+typedef struct Block_82ACDAB8 {
+    unsigned int prev;
+    unsigned int next;
+    unsigned int count;
+    unsigned int capacity;
+    Node_82ACDAB8 *items[1];
+} Block_82ACDAB8;
 
-void fn_82ACDAB8(int param_1,unsigned int *param_2,int param_3)
+typedef struct Array_82ACDAB8 {
+    unsigned int block;
+    unsigned int empty;
+} Array_82ACDAB8;
 
+typedef struct Iter_82ACDAB8 {
+    Array_82ACDAB8 *array;
+    Block_82ACDAB8 *block;
+    unsigned int index;
+} Iter_82ACDAB8;
+
+typedef struct Owner_82ACDAB8 {
+    char pad[0x2d4];
+    unsigned int *priorities;
+    int *orders;
+} Owner_82ACDAB8;
+
+extern unsigned char fn_82ACB8B8(Array_82ACDAB8 *, Node_82ACDAB8 *);
+extern void fn_82ACBA08(Iter_82ACDAB8 *, int);
+extern void *fn_82ACB180(Iter_82ACDAB8 *);
+extern Block_82ACDAB8 *fn_82AD6090(Array_82ACDAB8 *, int);
+
+static __forceinline unsigned int Key(const Node_82ACDAB8 *node)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  char cVar6;
-  int iVar5;
-  bool bVar7;
-  unsigned int *puStack_50;
-  unsigned int uStack_4c;
-  int iStack_48;
-  
-  cVar6 = fn_82ACB8B8(param_2,param_3);
-  if (cVar6 != '\0') {
-    return;
-  }
-  iVar5 = *(int *)(param_1 + 0x2d8);
-  iStack_48 = 0;
-  iVar4 = (*(unsigned int *)(param_3 + 0x10) >> 0x14 & 0x780 | *(unsigned int *)(param_3 + 0x14) >> 0x19) * 4;
-  uStack_4c = -(unsigned int)((param_2[1] & 1) == 0) & param_2[1];
-  iVar1 = *(int *)(iVar5 + iVar4 + -4);
-  puStack_50 = param_2;
-  while( true ) {
-    if ((uStack_4c == 0) || (bVar7 = false, iStack_48 == *(int *)(uStack_4c + 8))) {
-      bVar7 = true;
-    }
-    if (bVar7) break;
-    iVar2 = *(int *)((iStack_48 + 4) * 4 + uStack_4c);
-    iVar2 = (*(unsigned int *)(iVar2 + 0x10) >> 0x14 & 0x780 | *(unsigned int *)(iVar2 + 0x14) >> 0x19) * 4;
-    if ((*(unsigned int *)(*(int *)(param_1 + 0x2d4) + iVar4 + -4) <
-         *(unsigned int *)(*(int *)(param_1 + 0x2d4) + iVar2 + -4)) ||
-       ((iVar2 = *(int *)(iVar2 + iVar5 + -4), iVar1 <= iVar2 && (iVar1 < iVar2)))) {
-      fn_82ACBA08(&puStack_50,param_3);
-      return;
-    }
-    fn_82ACB180(&puStack_50);
-  }
-  if ((param_2[1] & 1) == 0) {
-    uVar3 = *param_2 & 0xfffffffe;
-    iVar5 = uVar3 - 4;
-    if ((iVar5 != 0) && (*(int *)(uVar3 + 4) + 1U <= *(unsigned int *)(uVar3 + 8))) goto LAB_82acdc04;
-  }
-  iVar5 = fn_82AD6090(param_2,1);
-LAB_82acdc04:
-  iVar1 = *(int *)(iVar5 + 8);
-  *(int *)(iVar5 + 8) = iVar1 + 1;
-  *(int *)((iVar1 + 4) * 4 + iVar5) = param_3;
-  return;
+    unsigned int high = node->keyHigh >> 20 & 0x780;
+    unsigned int low = node->keyLow >> 25;
+    return high + low;
 }
 
+static __forceinline unsigned char AtEnd(const Iter_82ACDAB8 *it)
+{
+    if (it->block == 0 || it->index == it->block->count) {
+        return 1;
+    }
+    return 0;
+}
+
+void fn_82ACDAB8(Owner_82ACDAB8 *self, Array_82ACDAB8 *array, Node_82ACDAB8 *node)
+{
+    Iter_82ACDAB8 it;
+    int *orders;
+    unsigned int key;
+    int order;
+    Block_82ACDAB8 *block = 0;
+    unsigned int index;
+
+    if (fn_82ACB8B8(array, node)) {
+        return;
+    }
+    key = Key(node);
+    orders = self->orders;
+    it.index = 0;
+    it.array = array;
+    it.block = (array->empty & 1) ? 0 : (Block_82ACDAB8 *)array->empty;
+    order = orders[key - 1];
+
+    while (!AtEnd(&it)) {
+        unsigned int existing = Key(it.block->items[it.index]);
+        if (self->priorities[key - 1] < self->priorities[existing - 1]) {
+            fn_82ACBA08(&it, (int)node);
+            return;
+        }
+        if (order <= orders[existing - 1] && order < orders[existing - 1]) {
+            fn_82ACBA08(&it, (int)node);
+            return;
+        }
+        fn_82ACB180(&it);
+    }
+    if ((array->empty & 1) == 0) {
+        block = (Block_82ACDAB8 *)((array->block & ~1u) - 4);
+    }
+    if (block == 0 || block->count + 1 > block->capacity) {
+        block = fn_82AD6090(array, 1);
+    }
+    index = block->count++;
+    block->items[index] = node;
+}

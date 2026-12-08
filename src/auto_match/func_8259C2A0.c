@@ -1,84 +1,89 @@
-extern int fn_82521DC8();
-extern int XMemSet();
-extern int iRam832660bc;
-extern int iRam832660d0;
-extern int iRam832821fc;
-extern unsigned int uRam832660c0;
-extern unsigned int uRam832660c4;
-extern unsigned int uRam832660c8;
-extern unsigned int uRam83281158;
+typedef void (*Callback_8259C2A0)(void *event, unsigned int arg, void *data);
 
+typedef struct Entry_8259C2A0 {
+    int occupied;
+    int current;
+    unsigned int id;
+    int mode;
+    Callback_8259C2A0 callbacks[64];
+    unsigned int userData[64];
+    int pending;
+} Entry_8259C2A0;
 
-void fn_8259C2A0(int param_1,int param_2,unsigned int param_3)
+typedef struct Registry_8259C2A0 {
+    int status;
+    Entry_8259C2A0 entries[8];
+    int initialized;
+} Registry_8259C2A0;
 
+typedef struct State_8259C2A0 {
+    int mode;
+    char padding[0x644];
+    char config[0x1c];
+    unsigned int id;
+    int active;
+    int options;
+    unsigned __int64 pending;
+    int *entryPending;
+} State_8259C2A0;
+
+extern Registry_8259C2A0 lbl_83281158;
+extern State_8259C2A0 lbl_83265A58;
+extern void fn_82521DC8(void *event, unsigned int arg, void *data);
+extern void fn_82521468(int state);
+extern void XMemSet(void *dest, int value, unsigned int size);
+
+static __forceinline void Register(Entry_8259C2A0 *entries, int index, Callback_8259C2A0 callback,
+                                   unsigned int data)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  
-  iVar3 = 0;
-  piVar5 = (int *)0x83281164;
-  do {
-    if (*piVar5 == param_1) {
-      iVar2 = 0;
-      do {
-        iVar1 = (iVar3 * 0x85 + iVar2) * 4;
-        if (*(int *)(iVar1 + -0x7cd7ee94) == 0) {
-          *(int (***)())(iVar1 + -0x7cd7ee94) = fn_82521DC8;
-          *(unsigned int *)(iVar1 + -0x7cd7ed94) = param_3;
-          return;
+    int slot;
+    int base = index * 133;
+    if (callback) {
+        for (slot = 0; slot < 64; ++slot) {
+            if (*(Callback_8259C2A0 *)((char *)entries + 0x10 + (base + slot) * 4) == 0) {
+                *(Callback_8259C2A0 *)((char *)entries + 0x10 + (base + slot) * 4) = callback;
+                *(unsigned int *)((char *)entries + 0x110 + (base + slot) * 4) = data;
+                break;
+            }
         }
-        iVar2 = iVar2 + 1;
-      } while (iVar2 < 0x40);
-      return;
     }
-    piVar5 = piVar5 + 0x85;
-    iVar3 = iVar3 + 1;
-  } while ((int)piVar5 < -0x7cd7ddfc);
-  iVar3 = 0;
-  piVar5 = (int *)0x8328115c;
-  while (*piVar5 != 0) {
-    piVar5 = piVar5 + 0x85;
-    iVar3 = iVar3 + 1;
-    if (-0x7cd7de05 < (int)piVar5) {
-      return;
-    }
-  }
-  iVar2 = iVar3 * 0x214;
-  *(unsigned int *)(iVar2 + -0x7cd7eea4) = 1;
-  if (iVar3 < 0) {
-    return;
-  }
-  *(unsigned int *)(iVar2 + -0x7cd7ec94) = 0;
-  *(int *)(iVar2 + -0x7cd7ee9c) = param_1;
-  *(int *)(iVar2 + -0x7cd7ee98) = param_2;
-  iVar1 = 0;
-  do {
-    iVar4 = (iVar3 * 0x85 + iVar1) * 4;
-    if (*(int *)(iVar4 + -0x7cd7ee94) == 0) {
-      *(int (***)())(iVar4 + -0x7cd7ee94) = fn_82521DC8;
-      *(unsigned int *)(iVar4 + -0x7cd7ed94) = param_3;
-      break;
-    }
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 0x40);
-  if (iRam832821fc != 0) {
-    return;
-  }
-  uRam832660c4 = 0;
-  *(unsigned int *)(iVar2 + -0x7cd7eea0) = 1;
-  if (param_2 != 0) {
-    uRam832660c4 = 0x200;
-  }
-  iRam832821fc = 1;
-  uRam83281158 = 0;
-  uRam832660c0 = 1;
-  uRam832660c8 = 0;
-  iRam832660bc = param_1;
-  iRam832660d0 = iVar2 + -0x7cd7ec94;
-                    /* WARNING: Subroutine does not return */
-  XMemSet(0xffffffff832660a0,0,0x1c);
 }
 
+void fn_8259C2A0(unsigned int id, int mode, unsigned int data)
+{
+    int index;
+    Entry_8259C2A0 *entries = lbl_83281158.entries;
+    for (index = 0; index < 8; ++index) {
+        if (entries[index].id == id) {
+            Register(entries, index, fn_82521DC8, data);
+            return;
+        }
+    }
+
+    for (index = 0; index < 8; ++index) {
+        if (!entries[index].occupied) {
+            entries[index].occupied = 1;
+            break;
+        }
+    }
+    if (index == 8)
+        return;
+
+    entries[index].pending = 0;
+    entries[index].id = id;
+    entries[index].mode = mode;
+    Register(entries, index, fn_82521DC8, data);
+    if (!lbl_83281158.initialized) {
+        entries[index].current = 1;
+        lbl_83281158.initialized = 1;
+        lbl_83281158.status = 0;
+        lbl_83265A58.id = id;
+        lbl_83265A58.active = 1;
+        lbl_83265A58.options = mode ? 0x200 : 0;
+        lbl_83265A58.pending = 0;
+        lbl_83265A58.entryPending = &entries[index].pending;
+        XMemSet(lbl_83265A58.config, 0, sizeof(lbl_83265A58.config));
+        if (lbl_83265A58.mode != 4)
+            fn_82521468(4);
+    }
+}

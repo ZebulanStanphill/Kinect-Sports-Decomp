@@ -1,87 +1,66 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Spotlight_825D5998 {
+    void *vertexShader;
+    void *pixelShader;
+    char constants[0x60];
+    void *models[2];
+    unsigned char active[2];
+    char pad72[2];
+    int selected;
+    float intensity;
+    float elapsed;
+    unsigned char ready;
+} Spotlight_825D5998;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern int fn_82549960();
-extern int fn_8262FEC8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern int fn_826438C0();
-extern void fn_8265C9E0();
-extern int fn_82A1EFC0();
+extern void fn_82520158(const char *name, unsigned int *key, int flags);
+extern void *fn_8251F720(const unsigned int *key, int flags);
+extern void fn_8251FA58(void *resource);
+extern void *fn_82631830(void *resource);
+extern void *fn_82631488(void *resource);
+extern void *fn_82631BF8(const void *elements);
+extern void fn_826438C0(void *shader, int slot, void *layout, const unsigned int *stride, unsigned int flags);
+extern void fn_8262FEC8(void *layout);
+extern void *XMemSet(void *dest, int c, unsigned long count);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_82549960(void *self, const unsigned int *key, int a, int b, int c, int d);
+extern const unsigned char lbl_831BFCB4[];
 
-/* WARNING: Inlined function: __savegprlr_27 */
-
-int fn_825D5998(int *param_1)
-
+void fn_825D5998(Spotlight_825D5998 *self)
 {
-  int iVar3;
-  int iVar4;
-  undefined8 uVar1;
-  ulonglong uVar2;
-  int *piVar5;
-  uint uVar6;
-  undefined1 auStack_40 [4];
-  undefined4 auStack_3c [3];
-  
-  fn_82520158(0xffffffff821c9860,auStack_40,0);
-  fn_82520158(0xffffffff821c9880,auStack_3c,0);
-  iVar3 = fn_8251F720(auStack_40,0);
-  iVar4 = fn_82631830();
-  *param_1 = iVar4;
-  fn_8251FA58(iVar3);
-  iVar3 = fn_8251F720(auStack_3c,0);
-  iVar4 = fn_82631488();
-  param_1[1] = iVar4;
-  iVar3 = fn_8251FA58(iVar3);
-  if ((*param_1 != 0) && (param_1[1] != 0)) {
-    auStack_3c[0] = 0x10;
-    uVar1 = fn_82631BF8(0xffffffff831bfcb4);
-    fn_826438C0(*param_1,0,uVar1,auStack_3c,0);
-    fn_8262FEC8((void *)uVar1);
-    fn_82A1EFC0(param_1 + 2,0,0x60);
-    param_1[0x1e] = 0x3e19999a;
-    fn_82520158(0xffffffff821c98a0,auStack_3c,0);
-    uVar6 = 0;
-    piVar5 = param_1 + 0x19;
-    do {
-      uVar2 = 0x200;
-      fn_8265C9E0(0x200);
-      if ((uVar2 & 0xffffffff) == 0) {
-        iVar3 = 0;
-      }
-      else {
-        iVar3 = fn_82549960();
-      }
-      piVar5 = piVar5 + 1;
-      *piVar5 = iVar3;
-      *(undefined1 *)((int)param_1 + uVar6 + 0x70) = 0;
-      uVar6 = uVar6 + 1;
-    } while (uVar6 < 2);
-    param_1[0x1d] = 0;
-    *(undefined1 *)(param_1 + 0x20) = 1;
-    param_1[0x1f] = 0;
-  }
-  return iVar3;
+    struct {
+        unsigned int vertex;
+        unsigned int pixel;
+    } keys;
+
+    void *resource;
+
+    fn_82520158("fxAmbientSpotLightVertexShader", &keys.vertex, 0);
+    fn_82520158("fxAmbientSpotLightPixelShader", &keys.pixel, 0);
+    resource = fn_8251F720(&keys.vertex, 0);
+    self->vertexShader = fn_82631830(resource);
+    fn_8251FA58(resource);
+    resource = fn_8251F720(&keys.pixel, 0);
+    self->pixelShader = fn_82631488(resource);
+    fn_8251FA58(resource);
+
+    if (self->vertexShader && self->pixelShader) {
+        unsigned int i;
+        void *layout;
+
+        keys.pixel = 16;
+        layout = fn_82631BF8(lbl_831BFCB4);
+        fn_826438C0(self->vertexShader, 0, layout, &keys.pixel, 0);
+        fn_8262FEC8(layout);
+        XMemSet(self->constants, 0, sizeof(self->constants));
+
+        self->intensity = 0.15f;
+        fn_82520158("spotlight_model", &keys.pixel, 0);
+        for (i = 0; i < 2; ++i) {
+            void *model = fn_8265C9E0(0x200);
+            self->models[i] = model ? fn_82549960(model, &keys.pixel, 0, 0, 0, 0) : 0;
+            self->active[i] = 0;
+        }
+        self->selected = 0;
+        self->ready = 1;
+        self->elapsed = 0.0f;
+    }
 }

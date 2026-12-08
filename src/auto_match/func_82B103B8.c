@@ -1,80 +1,101 @@
-#define true 1
-extern int fn_82AD17B0();
-extern int fn_82AD1978();
-extern int fn_82B0FF30();
-extern int fn_82B84350();
+typedef unsigned int uint;
 
+typedef struct Def_82B103B8 {
+    uint f0;
+    uint f4;
+    uint flags;          /* 0x08 */
+} Def_82B103B8;
 
-unsigned int fn_82B103B8(unsigned __int64 param_1,unsigned int param_2)
+typedef struct Elem_82B103B8 {
+    uint f0;             /* 0x00 */
+    uint f4;
+    uint f8;
+    Def_82B103B8 *def;   /* 0x0c */
+} Elem_82B103B8;
 
+typedef struct Link_82B103B8 {
+    uint next;
+    uint prev;
+} Link_82B103B8;
+
+typedef struct Node_82B103B8 {
+    uint f0;
+    uint f4;
+    uint flags;                    /* 0x08 */
+    uint pad0c[4];
+    uint f1c;                      /* 0x1c */
+    uint f20;
+    Link_82B103B8 link;            /* 0x24 */
+    Elem_82B103B8 *items[8];       /* 0x2c */
+} Node_82B103B8;
+
+unsigned int _CountLeadingZeros(long);
+
+extern uint *fn_82AD17B0(void *ctx, Def_82B103B8 *def);
+extern uint fn_82AD1978(uint res, uint *ins);
+extern void fn_82B0FF30(void *ctx, Node_82B103B8 *node, uint res);
+extern uint fn_82B84350(void *ctx, uint a, int b, uint c);
+
+static __forceinline int below_82B103B8(uint a, uint b)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int *piVar7;
-  unsigned int *puVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  int *piVar11;
-  int iVar12;
-  unsigned int *puVar13;
-  unsigned int uVar14;
-  
-  uVar3 = fn_82B84350(param_1,*(unsigned int *)(param_2 + 0x1c),0,
-                            *(unsigned int *)(param_2 + 8) >> 0xe & 7);
-  uVar14 = uVar3 & 0xfffffffe;
-  puVar8 = (unsigned int *)((param_2 & 0xfffffffe) + 0x24);
-  iVar12 = 0;
-  uVar10 = 0;
-  *(unsigned int *)(uVar14 + 0x24) = *puVar8;
-  *(unsigned int *)(*puVar8 & 0xfffffffe) = uVar14;
-  *(unsigned int *)(uVar14 + 0x28) = param_2 & 0xfffffffe;
-  *puVar8 = uVar14 + 0x28;
-  piVar11 = (int *)(param_2 + 0x2c);
-  do {
-    uVar14 = *(unsigned int *)(param_2 + 8) >> 0x13 & 7;
-    if (uVar14 <= uVar10) {
-      fn_82B0FF30(param_1,param_2,uVar3);
-      return uVar3;
-    }
-    puVar8 = (unsigned int *)*piVar11;
-    uVar1 = puVar8[3];
-    piVar7 = (int *)(param_2 + 0x2c);
-    for (uVar6 = 0; uVar6 < uVar14; uVar6 = uVar6 + 1) {
-      puVar4 = (unsigned int *)*piVar7;
-      if (puVar8 == puVar4) goto LAB_82b10484;
-      if (uVar1 == puVar4[3]) goto LAB_82b1047c;
-      piVar7 = piVar7 + 1;
-    }
-    puVar4 = (unsigned int *)0x0;
-LAB_82b1047c:
-    if (puVar8 == puVar4) {
-LAB_82b10484:
-      uVar6 = 0;
-      uVar14 = *(unsigned int *)(uVar1 + 8) >> 1 & 0xf;
-      if ((*(unsigned int *)(uVar1 + 8) & 0x1c000) != 0) {
-        puVar13 = (unsigned int *)((iVar12 + 10) * 4 + uVar3);
-        do {
-          uVar9 = uVar14 & ~(uVar14 - 1);
-          uVar14 = uVar14 - uVar9;
-          puVar4 = (unsigned int *)fn_82AD17B0(param_1,uVar1);
-          uVar2 = (unsigned int)((-LZCOUNT(uVar9) - 1U & 0xffffffff) << 5);
-          uVar9 = *puVar4;
-          *puVar4 = uVar2 & 0x360 | 0x2001c80 | uVar9 & 0xf3fffc9f;
-          *puVar4 = uVar2 & 0x360 | 0x2001c80 | uVar9 & 0xf3fffc80 | *puVar8 & 0x1f;
-          uVar5 = fn_82AD1978(uVar3,puVar4);
-          puVar13 = puVar13 + 1;
-          *puVar13 = uVar5;
-          uVar6 = uVar6 + 1;
-          iVar12 = iVar12 + 1;
-        } while (uVar6 < (*(unsigned int *)(uVar1 + 8) >> 0xe & 7));
-      }
-    }
-    uVar10 = uVar10 + 1;
-    piVar11 = piVar11 + 1;
-  } while( true );
+    if (a < b)
+        return 1;
+    return 0;
 }
 
+static __forceinline Elem_82B103B8 *find_82B103B8(Elem_82B103B8 **arr, uint n, Elem_82B103B8 *p)
+{
+    uint j;
+    for (j = 0; below_82B103B8(j, n); j++) {
+        Elem_82B103B8 *e = arr[j];
+        if (p == e)
+            return e;
+        if (p->def == e->def)
+            return e;
+    }
+    return 0;
+}
+
+uint fn_82B103B8(void *ctx, Node_82B103B8 *node)
+{
+    uint res;
+    Link_82B103B8 *sl;
+    Link_82B103B8 *dl;
+    uint i;
+    int count;
+
+    res = fn_82B84350(ctx, node->f1c, 0, (node->flags >> 14) & 7);
+
+    sl = (Link_82B103B8 *)(((uint)node & ~1u) + 0x24);
+    dl = (Link_82B103B8 *)((res & ~1u) + 0x24);
+    dl->next = sl->next;
+    *(uint *)(sl->next & ~1u) = (uint)dl - 0x24;
+    dl->prev = (uint)sl - 0x24;
+    sl->next = (uint)&dl->prev;
+
+    count = 0;
+    for (i = 0; below_82B103B8(i, (node->flags >> 19) & 7); i++) {
+        Elem_82B103B8 *p = node->items[i];
+        Def_82B103B8 *def = p->def;
+        if (p == find_82B103B8(node->items, (node->flags >> 19) & 7, p)) {
+            uint k;
+            uint mask = (def->flags >> 1) & 0xf;
+            for (k = 0; k < ((def->flags >> 14) & 7); k++) {
+                uint bit = mask & ~(mask - 1);
+                uint *ins;
+                uint v;
+                uint w;
+                mask -= bit;
+                ins = fn_82AD17B0(ctx, def);
+                v = (uint)(-1 - (int)_CountLeadingZeros(bit)) << 5;
+                w = *ins;
+                *ins = (v & 0x360) | 0x2001c80 | (w & 0xf3fffc9f);
+                *ins = (p->f0 & 0x1f) | (*ins & ~0x1fu);
+                ((Node_82B103B8 *)res)->items[count] = (Elem_82B103B8 *)fn_82AD1978(res, ins);
+                count++;
+            }
+        }
+    }
+    fn_82B0FF30(ctx, node, res);
+    return res;
+}

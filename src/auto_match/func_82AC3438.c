@@ -1,40 +1,75 @@
-extern int fn_82F68CC0();
+extern void *memcpy(void *dest, const void *src, unsigned int size);
 
+typedef struct Header_82AC3438 {
+    unsigned int index : 13;
+    unsigned int mode : 3;
+    unsigned int type : 3;
+    unsigned int flag12 : 1;
+    unsigned int flag11 : 1;
+    unsigned int flag10 : 1;
+    unsigned int flag9 : 1;
+    unsigned int flag8 : 1;
+    unsigned int flag7 : 1;
+    unsigned int flag6 : 1;
+    unsigned int low : 6;
+} Header_82AC3438;
 
-unsigned __int64 fn_82AC3438(int *param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,unsigned __int64 param_5)
+typedef struct Entry_82AC3438 {
+    Header_82AC3438 header; /* 0x00 */
+    char name[9];           /* 0x04 */
+} Entry_82AC3438;
 
+typedef struct Table_82AC3438 {
+    unsigned int current; /* 0x00 */
+    unsigned int count;   /* 0x04 */
+    int pad8;
+    Entry_82AC3438 entries[1]; /* 0x0c */
+} Table_82AC3438;
+
+static __forceinline int IsValid(unsigned int index, unsigned int mode, unsigned int type)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  
-  uVar4 = param_1[1] + 1;
-  param_1[1] = uVar4;
-  if (uVar4 < 0x10000) {
-    puVar5 = (unsigned int *)(param_1 + uVar4 * 4 + 3);
-    if (((param_2 < 0x2000) && (param_3 < 5)) && (param_4 < 5)) {
-      uVar1 = *puVar5;
-      param_2 = param_2 << 0x13;
-      iVar2 = *param_1;
-      uVar3 = ((param_3 & 7) << 3 | param_4 & 7) << 0xd;
-      *puVar5 = uVar3 | param_2 | uVar1 & 0x1fff;
-      if ((int)param_5 != 0) {
-        fn_82F68CC0(param_1 + uVar4 * 4 + 4,param_5,9);
-        uVar4 = param_1[iVar2 * 4 + 3];
-        *puVar5 = uVar4 & 0x1000 | uVar3 | param_2 | uVar1 & 0xfff;
-        *puVar5 = uVar4 & 0x1000 | uVar3 | param_2 | uVar1 & 0x7ff | param_1[iVar2 * 4 + 3] & 0x800U
-        ;
-        *puVar5 = *puVar5 & 0xfffffbff | param_1[iVar2 * 4 + 3] & 0x400U;
-        *puVar5 = *puVar5 & 0xfffffdff | param_1[iVar2 * 4 + 3] & 0x200U;
-        *puVar5 = *puVar5 & 0xfffffeff | param_1[iVar2 * 4 + 3] & 0x100U;
-        *puVar5 = *puVar5 & 0xffffff7f | param_1[iVar2 * 4 + 3] & 0x80U;
-        *puVar5 = *puVar5 & 0xffffffbf | param_1[iVar2 * 4 + 3] & 0x40U;
-        return 0;
-      }
+    if (index < 0x2000 && mode <= 4 && type <= 4) {
+        return 1;
     }
-  }
-  return 0xffffffff80004005;
+    return 0;
 }
 
+int fn_82AC3438(Table_82AC3438 *table, unsigned int index, unsigned int mode, unsigned int type,
+                const char *name)
+{
+    Entry_82AC3438 *entry;
+    Entry_82AC3438 *base;
+    Header_82AC3438 header;
+
+    table->count++;
+    if (table->count >= 0x10000) {
+        return 0x80004005;
+    }
+    entry = &table->entries[table->count];
+    if (!IsValid(index, mode, type)) {
+        return 0x80004005;
+    }
+    header = entry->header;
+    header.index = index;
+    header.mode = mode;
+    header.type = type;
+    entry->header = header;
+    base = &table->entries[table->current];
+    if (name == 0) {
+        return 0x80004005;
+    }
+    memcpy(entry->name, name, 9);
+    header.flag12 = base->header.flag12;
+    entry->header = header;
+    {
+        Header_82AC3438 *dst = &entry->header;
+        Header_82AC3438 *src = &base->header;
+        dst->flag11 = src->flag11;
+        dst->flag10 = src->flag10;
+        dst->flag9 = src->flag9;
+        dst->flag8 = src->flag8;
+        dst->flag7 = src->flag7;
+        dst->flag6 = src->flag6;
+    }
+    return 0;
+}

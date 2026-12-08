@@ -1,72 +1,64 @@
-extern int fn_825A27B8();
+typedef struct Entry_82602F00 {
+    unsigned char disabled; /* 0x0 */
+    unsigned char size;     /* 0x1 */
+    short type;             /* 0x2 */
+    char pad4[4];
+    unsigned short id;      /* 0x8 */
+} Entry_82602F00;
 
+typedef struct List_82602F00 {
+    int count;              /* 0x0 */
+    int pad4;
+    Entry_82602F00 first;   /* 0x8 */
+} List_82602F00;
 
-int * fn_82602F00(unsigned __int64 param_1,unsigned int param_2,int *param_3)
+extern List_82602F00 *fn_825A27B8(void *owner);
 
+static __forceinline Entry_82602F00 *Next(Entry_82602F00 *entry)
 {
-  unsigned char *pbVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int *piVar7;
-  
-  if ((param_2 != 0) && (piVar2 = (int *)fn_825A27B8(), piVar2 != (int *)0x0)) {
-    piVar3 = piVar2 + 2;
-    iVar6 = *piVar2;
-    iVar5 = 0;
-    piVar2 = piVar3;
-    if (param_3 != (int *)0x0) {
-      piVar7 = piVar3;
-      if (0 < iVar6) {
-        do {
-          if (piVar7 == param_3) break;
-          pbVar1 = (unsigned char *)((int)piVar7 + 1);
-          piVar7 = (int *)((unsigned int)*pbVar1 + (int)piVar7);
-          if (*pbVar1 == 0) {
-            piVar7 = (int *)0x0;
-          }
-          iVar5 = iVar5 + 1;
-        } while (iVar5 < iVar6);
-      }
-      piVar2 = (int *)((unsigned int)*(unsigned char *)((int)piVar7 + 1) + (int)piVar7);
-      if (*(unsigned char *)((int)piVar7 + 1) == 0) {
-        piVar2 = (int *)0x0;
-      }
-      iVar5 = iVar5 + 1;
-    }
-    iVar4 = iVar5;
-    if (iVar6 <= iVar5) {
-      iVar4 = iVar6;
-    }
-    for (; iVar5 < iVar6; iVar5 = iVar5 + 1) {
-      if ((((1 << ((int)(short)*piVar2 & 0x3fU) & param_2) != 0) && (*(short *)(piVar2 + 2) != -1))
-         && (*(char *)piVar2 == '\0')) {
-        return piVar2;
-      }
-      pbVar1 = (unsigned char *)((int)piVar2 + 1);
-      piVar2 = (int *)((unsigned int)*pbVar1 + (int)piVar2);
-      if (*pbVar1 == 0) {
-        piVar2 = (int *)0x0;
-      }
-    }
-    iVar6 = 0;
-    if (0 < iVar4) {
-      do {
-        if ((((1 << ((int)(short)*piVar3 & 0x3fU) & param_2) != 0) && (*(short *)(piVar3 + 2) != -1)
-            ) && (*(char *)piVar3 == '\0')) {
-          return piVar3;
-        }
-        pbVar1 = (unsigned char *)((int)piVar3 + 1);
-        piVar3 = (int *)((unsigned int)*pbVar1 + (int)piVar3);
-        if (*pbVar1 == 0) {
-          piVar3 = (int *)0x0;
-        }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < iVar4);
-    }
-  }
-  return (int *)0x0;
+    return entry->size != 0 ? (Entry_82602F00 *)((char *)entry + entry->size) : 0;
 }
 
+/* Returns the first usable entry whose type is in mask, starting after the given
+   entry and wrapping round to the start of the list. */
+Entry_82602F00 *fn_82602F00(void *owner, unsigned int mask, Entry_82602F00 *after)
+{
+    List_82602F00 *list;
+    Entry_82602F00 *first;
+    Entry_82602F00 *entry;
+    int count;
+    int index;
+    int wrapCount;
+    int i;
+
+    if (mask != 0 && (list = fn_825A27B8(owner)) != 0) {
+        first = &list->first;
+        count = list->count;
+        entry = first;
+        index = 0;
+        if (after != 0) {
+            for (; index < count; index++) {
+                if (entry == after) {
+                    break;
+                }
+                entry = Next(entry);
+            }
+            entry = Next(entry);
+            index++;
+        }
+        wrapCount = index < count ? index : count;
+        for (; index < count; index++) {
+            if (((1 << entry->type) & mask) != 0 && entry->id != 0xffff && entry->disabled == 0) {
+                return entry;
+            }
+            entry = Next(entry);
+        }
+        for (i = 0; i < wrapCount; i++) {
+            if (((1 << first->type) & mask) != 0 && first->id != 0xffff && first->disabled == 0) {
+                return first;
+            }
+            first = Next(first);
+        }
+    }
+    return 0;
+}

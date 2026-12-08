@@ -1,28 +1,37 @@
-void fn_82F0DC50(int param_1,int param_2)
+typedef struct Params_82F0DC50 {
+    int values[7];
+} Params_82F0DC50;
 
+typedef struct Encoder_82F0DC50 {
+    char pad0000[0x6de8];
+    int interlaced; /* 0x6de8 */
+    char pad6dec[0x40];
+    Params_82F0DC50 params; /* 0x6e2c */
+} Encoder_82F0DC50;
+
+extern Params_82F0DC50 lbl_831B89B8[12];
+extern Params_82F0DC50 lbl_831B8B08[4];
+
+void fn_82F0DC50(Encoder_82F0DC50 *encoder, int level)
 {
-  if (3 < param_2) {
-    param_2 = 3;
-  }
-  if (*(int *)(param_1 + 0x6de8) == 0) {
-    param_2 = param_2 * 0x1c;
-    *(unsigned int *)(param_1 + 0x6e2c) = *(unsigned int *)(param_2 + -0x7ce47568);
-    *(unsigned int *)(param_1 + 0x6e30) = *(unsigned int *)(param_2 + -0x7ce47564);
-    *(unsigned int *)(param_1 + 0x6e34) = *(unsigned int *)(param_2 + -0x7ce47560);
-    *(unsigned int *)(param_1 + 0x6e38) = *(unsigned int *)(param_2 + -0x7ce4755c);
-    *(unsigned int *)(param_1 + 0x6e3c) = *(unsigned int *)(param_2 + -0x7ce47558);
-    *(unsigned int *)(param_1 + 0x6e40) = *(unsigned int *)(param_2 + -0x7ce47554);
-    *(unsigned int *)(param_1 + 0x6e44) = *(unsigned int *)(param_2 + -0x7ce47550);
-    return;
-  }
-  param_2 = param_2 * 0x1c;
-  *(unsigned int *)(param_1 + 0x6e2c) = *(unsigned int *)(param_2 + -0x7ce474f8);
-  *(unsigned int *)(param_1 + 0x6e30) = *(unsigned int *)(param_2 + -0x7ce474f4);
-  *(unsigned int *)(param_1 + 0x6e34) = *(unsigned int *)(param_2 + -0x7ce474f0);
-  *(unsigned int *)(param_1 + 0x6e38) = *(unsigned int *)(param_2 + -0x7ce474ec);
-  *(unsigned int *)(param_1 + 0x6e3c) = *(unsigned int *)(param_2 + -0x7ce474e8);
-  *(unsigned int *)(param_1 + 0x6e40) = *(unsigned int *)(param_2 + -0x7ce474e4);
-  *(unsigned int *)(param_1 + 0x6e44) = *(unsigned int *)(param_2 + -0x7ce474e0);
-  return;
+    if (level > 3) {
+        level = 3;
+    }
+    if (encoder->interlaced == 0) {
+        encoder->params.values[0] = lbl_831B89B8[8 + level].values[0];
+        encoder->params.values[1] = lbl_831B89B8[8 + level].values[1];
+        encoder->params.values[2] = lbl_831B89B8[8 + level].values[2];
+        encoder->params.values[3] = lbl_831B89B8[8 + level].values[3];
+        encoder->params.values[4] = lbl_831B89B8[8 + level].values[4];
+        encoder->params.values[5] = lbl_831B89B8[8 + level].values[5];
+        encoder->params.values[6] = lbl_831B89B8[8 + level].values[6];
+    } else {
+        encoder->params.values[0] = lbl_831B8B08[level].values[0];
+        encoder->params.values[1] = lbl_831B8B08[level].values[1];
+        encoder->params.values[2] = lbl_831B8B08[level].values[2];
+        encoder->params.values[3] = lbl_831B8B08[level].values[3];
+        encoder->params.values[4] = lbl_831B8B08[level].values[4];
+        encoder->params.values[5] = lbl_831B8B08[level].values[5];
+        encoder->params.values[6] = lbl_831B8B08[level].values[6];
+    }
 }
-

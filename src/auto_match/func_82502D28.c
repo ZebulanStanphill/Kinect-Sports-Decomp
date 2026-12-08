@@ -1,77 +1,82 @@
-extern int fn_827F2168();
-extern int fn_827F2DD0();
-extern int fn_827F5730();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Mixer_82502D28 {
+    char pad00[0xc68];
+    void *sequence;
+    unsigned int normalTrack;
+    unsigned int alternateTrack;
+    char padc74[4];
+    void *ambient;
+    void *extra;
+    void *effect;
+    void *music;
+    char padc88[0xc];
+    unsigned int specialTrack;
+    float extraVolume;
+    char padc9c[0xac];
+    int mode;
+} Mixer_82502D28;
 
+extern const float lbl_8218E8E8;
+extern const float lbl_821CA45C[2];
 
-void fn_82502D28(int param_1,unsigned int param_2,unsigned __int64 param_3)
+extern unsigned int fn_827F2168(void *sequence);
+extern void fn_827F2DD0(void *sequence, unsigned int track, float fade, unsigned int type,
+                        unsigned int flags);
+extern void fn_827F5730(void *channel, float volume, float fade);
 
+void fn_82502D28(Mixer_82502D28 *self, int mode)
 {
-  int iVar1;
-  int iVar2;
-  double dVar3;
-  
-  if (*(unsigned int *)(param_1 + 0xd48) == param_2) {
-    return;
-  }
-  if (param_2 == 0) {
-    iVar2 = *(int *)(param_1 + 0xc6c);
-    iVar1 = fn_827F2168(*(unsigned int *)(param_1 + 0xc68));
-    if (iVar1 != iVar2) {
-      fn_827F2DD0((double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc68),iVar2,param_3,0x12,0);
-    }
-    dVar3 = (double)lbl_821CA460;
-    fn_827F5730(dVar3,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc84));
-    fn_827F5730((double)ltcg_pool_0_0f,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc80));
-    fn_827F5730(dVar3,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc78));
-    if (*(int *)(param_1 + 0xc7c) == 0) goto LAB_82502f04;
-    dVar3 = (double)*(float *)(param_1 + 0xc98);
-  }
-  else {
-    if (param_2 == 1) {
-      iVar2 = *(int *)(param_1 + 0xc6c);
-      iVar1 = fn_827F2168(*(unsigned int *)(param_1 + 0xc68));
-      if (iVar1 != iVar2) {
-        fn_827F2DD0((double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc68),iVar2,param_3,0x12,0
-                         );
-      }
-      fn_827F5730((double)lbl_821CA460,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc80));
-      dVar3 = (double)ltcg_pool_0_0f;
-    }
-    else {
-      if (2 < param_2) {
-        if (param_2 == 3) {
-          iVar2 = *(int *)(param_1 + 0xc94);
-        }
-        else {
-          if (4 < param_2) goto LAB_82502f04;
-          iVar2 = *(int *)(param_1 + 0xc70);
-          iVar1 = fn_827F2168(*(unsigned int *)(param_1 + 0xc68));
-          if (iVar1 == iVar2) goto LAB_82502f04;
-        }
-        fn_827F2DD0((double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc68),iVar2,param_3,0x12,0
-                         );
-        goto LAB_82502f04;
-      }
-      iVar2 = *(int *)(param_1 + 0xc6c);
-      iVar1 = fn_827F2168(*(unsigned int *)(param_1 + 0xc68));
-      if (iVar1 != iVar2) {
-        fn_827F2DD0((double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc68),iVar2,param_3,0x12,0
-                         );
-      }
-      dVar3 = (double)ltcg_pool_0_0f;
-      fn_827F5730(dVar3,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc80));
-    }
-    fn_827F5730(dVar3,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc84));
-    fn_827F5730(dVar3,(double)lbl_8218E8E8,*(unsigned int *)(param_1 + 0xc78));
-    *(float *)(param_1 + 0xc98) = (float)dVar3;
-    if (*(int *)(param_1 + 0xc7c) == 0) goto LAB_82502f04;
-  }
-  fn_827F5730(dVar3,(double)lbl_8218E8E8);
-LAB_82502f04:
-  *(unsigned int *)(param_1 + 0xd48) = param_2;
-  return;
-}
+    float volume;
+    unsigned int track;
 
+    if (self->mode == mode) {
+        return;
+    }
+    switch (mode) {
+    case 4:
+        track = self->alternateTrack;
+        if (fn_827F2168(self->sequence) == track) {
+            break;
+        }
+        goto setTrack;
+    case 3:
+        track = self->specialTrack;
+    setTrack:
+        fn_827F2DD0(self->sequence, track, lbl_8218E8E8, 18, 0);
+        break;
+    case 2:
+        track = self->normalTrack;
+        if (fn_827F2168(self->sequence) != track) {
+            fn_827F2DD0(self->sequence, track, lbl_8218E8E8, 18, 0);
+        }
+        fn_827F5730(self->effect, 0.0f, lbl_8218E8E8);
+        goto mute;
+    case 1:
+        track = self->normalTrack;
+        if (fn_827F2168(self->sequence) != track) {
+            fn_827F2DD0(self->sequence, track, lbl_8218E8E8, 18, 0);
+        }
+        fn_827F5730(self->effect, lbl_821CA45C[1], lbl_8218E8E8);
+    mute:
+        fn_827F5730(self->music, 0.0f, lbl_8218E8E8);
+        fn_827F5730(self->ambient, 0.0f, lbl_8218E8E8);
+        self->extraVolume = 0.0f;
+        if (self->extra) {
+            fn_827F5730(self->extra, 0.0f, lbl_8218E8E8);
+        }
+        break;
+    case 0:
+        track = self->normalTrack;
+        if (fn_827F2168(self->sequence) != track) {
+            fn_827F2DD0(self->sequence, track, lbl_8218E8E8, 18, 0);
+        }
+        volume = lbl_821CA45C[1];
+        fn_827F5730(self->music, volume, lbl_8218E8E8);
+        fn_827F5730(self->effect, 0.0f, lbl_8218E8E8);
+        fn_827F5730(self->ambient, volume, lbl_8218E8E8);
+        if (self->extra) {
+            fn_827F5730(self->extra, self->extraVolume, lbl_8218E8E8);
+        }
+        break;
+    }
+    self->mode = mode;
+}

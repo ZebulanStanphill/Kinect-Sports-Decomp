@@ -1,209 +1,160 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct OpCode_82B71F00 {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode_82B71F00;
 
-extern int fn_82B6EA60();
+typedef union Register_82B71F00 {
+    unsigned int word;
 
-void fn_82B71F00(unsigned int r3, unsigned int r4, unsigned int r5)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register_82B71F00;
+
+typedef union SourceModifier_82B71F00 {
+    unsigned int word;
+
+    struct {
+        unsigned int other : 16;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier_82B71F00;
+
+typedef struct Converter_82B71F00 Converter_82B71F00;
+extern unsigned int fn_82B6EA60(Converter_82B71F00 *converter);
+
+unsigned int *fn_82B71F00(Converter_82B71F00 *converter, const unsigned int *instruction, unsigned int *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int first = fn_82B6EA60(converter);
+    unsigned int second = fn_82B6EA60(converter);
+    SourceModifier_82B71F00 inverted;
+    const SourceModifier_82B71F00 *modifier;
 
-    r29 = r3;
-    r31 = r4;
-    r30 = r5;
-    r3 = (unsigned int)fn_82B6EA60();
-    r28 = r3;
-    r3 = r29;
-    r3 = (unsigned int)fn_82B6EA60(r3);
-    r11 = 73;
-    r8 = (r28 & 0xFFFFu);
-    *(unsigned short *)(((char *)(r30) + (2))) = (unsigned short)(r11);
-    r9 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = ((r11) & 0xE000FFFFu);
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    r11 = r30 + (4);
-    *(unsigned short *)(((char *)(r30) + (6))) = (unsigned short)(r8);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r10 = (r10 & 0xFF00FFFFu) | ((((r9 << 18) | (r9 >> 14))) & 0x00FF0000u);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = ((r10) & 0x00400000u);
-    r11 = r11 + (4);
-    if (((r10) == (0))) goto L_82B71F7C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B71F7C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = ((r10) & 0x00800000u);
-    if (((r10) == (0))) goto L_82B71F94;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B71F94:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = ((r10) & 0x00400000u);
-    if (((r10) == (0))) goto L_82B71FB8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B71FB8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = ((r10) & 0x00800000u);
-    if (((r10) == (0))) goto L_82B71FD0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B71FD0:
-    r7 = 3;
-    r10 = (r3 & 0xFFFFu);
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r7);
-    r7 = 0;
-    r6 = (unsigned int)(*(const unsigned int *)((r11)));
-    r6 = ((r6) & 0xE000FFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r11 = r11 + (4);
-    r6 = 65;
-    r12 = -26215;
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r10);
-    r5 = (unsigned int)(*(const unsigned int *)((r11)));
-    r5 = (r5 & 0xFF00FFFFu) | ((((r9 << 18) | (r9 >> 14))) & 0x00FF0000u);
-    *(unsigned int *)((r11)) = (unsigned int)(r5);
-    r11 = r11 + (4);
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)((r11)));
-    r7 = (r7 & 0xFF00FFFFu) | ((((r6 << 16) | (r6 >> 16))) & 0x00FF0000u);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    *(unsigned char *)((r11)) = (unsigned char)(r9);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r7 = (r7 & r12);
-    r7 = r7 | 0x1111u;
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)((r11)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r6 = (r6 & 0x003F0000u) | ((r7) & 0xFFC0FFFFu);
-    r7 = (r6 & 0xFFFFFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r6 = (r6 & 0x00800000u) | ((r7) & 0xFF7FFFFFu);
-    r7 = r6 | 0x400000u;
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (r6 & 0x00000007u) | ((r7) & 0xFFFFFFF8u);
-    r7 = (r6 & 0xFFFFFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (r6 & 0x00000070u) | ((r7) & 0xFFFFFF8Fu);
-    r7 = (r6 & 0xFFFFFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (r6 & 0x00000700u) | ((r7) & 0xFFFFF8FFu);
-    r7 = (r6 & 0xFFFFFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (r6 & 0x00007000u) | ((r7) & 0xFFFF8FFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r7 = (r6 & 0xFFFFFFFFu);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (~(r6 | r6));
-    r6 = (r6 & 0x00000008u) | ((r7) & 0xFFFFFFF7u);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r7 = (~(r7 | r7));
-    r7 = (r7 & 0x00000080u) | ((r6) & 0xFFFFFF7Fu);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r7 = (r7 & 0xFFFFFFFFu);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (~(r6 | r6));
-    r6 = (r6 & 0x00000800u) | ((r7) & 0xFFFFF7FFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r7 = (r6 & 0xFFFFFFFFu);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r6 = (~(r6 | r6));
-    r6 = (r6 & 0x00008000u) | ((r7) & 0xFFFF7FFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = ((r7) & 0x00800000u);
-    if (((r7) == (0))) goto L_82B72108;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-L_82B72108:
-    r7 = 64;
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)((r11)));
-    r7 = ((r7) & 0xE000FFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)((r11)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r6 = (r6 & 0x003F0000u) | ((r7) & 0xFFC0FFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r6 = (r6 & 0xFFFFFFFFu);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = (r7 & 0x00800000u) | ((r6) & 0xFF7FFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r6 = (unsigned int)(*(const unsigned int *)((r11)));
-    r7 = (r7 & 0x00400000u) | ((r6) & 0xFFBFFFFFu);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = ((r7) & 0x00400000u);
-    if (((r7) == (0))) goto L_82B72174;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-L_82B72174:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = ((r7) & 0x00800000u);
-    if (((r7) == (0))) goto L_82B7218C;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    r11 = r11 + (4);
-L_82B7218C:
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0xFF00FFFFu) | ((((r9 << 18) | (r9 >> 14))) & 0x00FF0000u);
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = ((r10) & 0x00400000u);
-    r11 = r11 + (4);
-    if (((r10) == (0))) goto L_82B721C0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B721C0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = ((r10) & 0x00800000u);
-    if (((r10) == (0))) goto L_82B721D8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = r11 + (4);
-L_82B721D8:
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r8);
-    r3 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0xFF00FFFFu) | ((((r9 << 18) | (r9 >> 14))) & 0x00FF0000u);
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    return;
+    ((OpCode_82B71F00 *)out)->code = 73;
+    ((OpCode_82B71F00 *)out)->control = 0;
+    ++out;
+    ((Register_82B71F00 *)out)->bits.registerNum = first;
+    ((Register_82B71F00 *)out)->bits.registerType = 4;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 0;
+    ((Register_82B71F00 *)out)->bits.relativeAddress = 0;
+    ++out;
+    *out = instruction[4];
+    ++out;
+    if ((instruction[4] & 0x400000) != 0) {
+        *out = instruction[7];
+        ++out;
+    }
+    if ((instruction[4] & 0x800000) != 0) {
+        *out = instruction[10];
+        ++out;
+    }
+    *out = instruction[5];
+    ++out;
+    if ((instruction[5] & 0x400000) != 0) {
+        *out = instruction[8];
+        ++out;
+    }
+    if ((instruction[5] & 0x800000) != 0) {
+        *out = instruction[11];
+        ++out;
+    }
+    ((OpCode_82B71F00 *)out)->code = 3;
+    ((OpCode_82B71F00 *)out)->control = 0;
+    ++out;
+    ((Register_82B71F00 *)out)->bits.registerNum = second;
+    ((Register_82B71F00 *)out)->bits.registerType = 4;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 0;
+    ((Register_82B71F00 *)out)->bits.relativeAddress = 0;
+    ++out;
+    ((Register_82B71F00 *)out)->bits.registerNum = 0;
+    ((Register_82B71F00 *)out)->bits.registerType = 1;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 1;
+    ((Register_82B71F00 *)out)->bits.relativeAddress = 0;
+    ((Register_82B71F00 *)out)->bits.header = 1;
+    ++out;
+    *out = (*out & 0xffff9999) | 0x1111;
+    ++out;
+    ((Register_82B71F00 *)out)->bits.registerNum =
+        ((const Register_82B71F00 *)&instruction[4])->bits.registerNum;
+    ((Register_82B71F00 *)out)->bits.registerType =
+        ((const Register_82B71F00 *)&instruction[4])->bits.registerType;
+    ((Register_82B71F00 *)out)->bits.relativeAddress =
+        ((const Register_82B71F00 *)&instruction[4])->bits.relativeAddress;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 1;
+    ++out;
+    modifier = (const SourceModifier_82B71F00 *)&instruction[7];
+    ((SourceModifier_82B71F00 *)out)->bits.swizzleX = modifier->bits.swizzleX;
+    ((SourceModifier_82B71F00 *)out)->bits.swizzleY = modifier->bits.swizzleY;
+    ((SourceModifier_82B71F00 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
+    ((SourceModifier_82B71F00 *)out)->bits.swizzleW = modifier->bits.swizzleW;
+    {
+        unsigned int *bits = &inverted.word;
+        *bits = ~modifier->word;
+    }
+    ((SourceModifier_82B71F00 *)out)->bits.negateX = inverted.bits.negateX;
+    inverted.word = ~modifier->word;
+    ((SourceModifier_82B71F00 *)out)->bits.negateY = inverted.bits.negateY;
+    inverted.word = ~modifier->word;
+    ((SourceModifier_82B71F00 *)out)->bits.negateZ = inverted.bits.negateZ;
+    inverted.word = ~modifier->word;
+    ((SourceModifier_82B71F00 *)out)->bits.negateW = inverted.bits.negateW;
+    ++out;
+    if ((instruction[4] & 0x800000) != 0) {
+        *out = instruction[10];
+        ++out;
+    }
+    ((OpCode_82B71F00 *)out)->code = 64;
+    ((OpCode_82B71F00 *)out)->control = 0;
+    ++out;
+    ((Register_82B71F00 *)out)->bits.registerNum =
+        ((const Register_82B71F00 *)&instruction[1])->bits.registerNum;
+    ((Register_82B71F00 *)out)->bits.registerType =
+        ((const Register_82B71F00 *)&instruction[1])->bits.registerType;
+    ((Register_82B71F00 *)out)->bits.relativeAddress =
+        ((const Register_82B71F00 *)&instruction[1])->bits.relativeAddress;
+    ((Register_82B71F00 *)out)->bits.modifierPresent =
+        ((const Register_82B71F00 *)&instruction[1])->bits.modifierPresent;
+    ++out;
+    if ((instruction[1] & 0x400000) != 0) {
+        *out = instruction[2];
+        ++out;
+    }
+    if ((instruction[1] & 0x800000) != 0) {
+        *out = instruction[3];
+        ++out;
+    }
+    ((Register_82B71F00 *)out)->bits.registerNum = second;
+    ((Register_82B71F00 *)out)->bits.registerType = 4;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 0;
+    ((Register_82B71F00 *)out)->bits.relativeAddress = 0;
+    ++out;
+    *out = instruction[6];
+    ++out;
+    if ((instruction[6] & 0x400000) != 0) {
+        *out = instruction[9];
+        ++out;
+    }
+    if ((instruction[6] & 0x800000) != 0) {
+        *out = instruction[12];
+        ++out;
+    }
+    ((Register_82B71F00 *)out)->bits.registerNum = first;
+    ((Register_82B71F00 *)out)->bits.registerType = 4;
+    ((Register_82B71F00 *)out)->bits.modifierPresent = 0;
+    ((Register_82B71F00 *)out)->bits.relativeAddress = 0;
+    ++out;
+    return out;
 }

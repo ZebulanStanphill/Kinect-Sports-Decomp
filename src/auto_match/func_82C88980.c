@@ -1,65 +1,47 @@
-extern unsigned int lbl_83231E34;
+extern int lbl_83231E34;
 
+#define SCALE(dc, k) (((dc) * (k) + 0x8000) >> 16)
 
-void fn_82C88980(int param_1,int param_2,int param_3)
-
+void fn_82C88980(short *block, int mode, int dc)
 {
-  int iVar1;
-  int iVar2;
-  short sVar3;
-  short sVar4;
-  short sVar5;
-  unsigned int uVar6;
-  
-  if (param_2 == 0) {
-    sVar3 = (short)((unsigned int)(param_3 * 0xee3 + 0x8000) >> 0x10);
-    *(short *)(param_1 + 2) = *(short *)(param_1 + 2) - sVar3;
-    sVar4 = (short)((unsigned int)(param_3 * 0x1e7 + 0x8000) >> 0x10);
-    *(short *)(param_1 + 4) = *(short *)(param_1 + 4) - sVar4;
-    *(short *)(param_1 + 0x20) = *(short *)(param_1 + 0x20) - sVar4;
-    sVar4 = (short)((unsigned int)(param_3 * 0x1fa + 0x8000) >> 0x10);
-    *(short *)(param_1 + 6) = *(short *)(param_1 + 6) - sVar4;
-    *(short *)(param_1 + 0x30) = *(short *)(param_1 + 0x30) - sVar4;
-    sVar4 = (short)((unsigned int)(param_3 * 0x87 + 0x8000) >> 0x10);
-    *(short *)(param_1 + 0x16) = *(short *)(param_1 + 0x16) + sVar4;
-    *(short *)(param_1 + 0x10) = *(short *)(param_1 + 0x10) - sVar3;
-    *(short *)(param_1 + 0x14) = *(short *)(param_1 + 0x14) + sVar4;
-    *(short *)(param_1 + 8) = *(short *)(param_1 + 8) - sVar4;
-    *(short *)(param_1 + 0x40) = *(short *)(param_1 + 0x40) - sVar4;
-    sVar3 = (short)((unsigned int)(param_3 * 0xad + 0x8000) >> 0x10);
-    sVar5 = (short)((unsigned int)(param_3 * 0x3d + 0x8000) >> 0x10);
-    *(short *)(param_1 + 0x22) = *(short *)(param_1 + 0x22) + sVar4;
-    *(short *)(param_1 + 0x32) = *(short *)(param_1 + 0x32) + sVar4;
-    *(short *)(param_1 + 10) = *(short *)(param_1 + 10) - sVar3;
-    *(short *)(param_1 + 0x50) = *(short *)(param_1 + 0x50) - sVar3;
-    *(short *)(param_1 + 0xc) = *(short *)(param_1 + 0xc) - sVar5;
-    *(short *)(param_1 + 0x60) = *(short *)(param_1 + 0x60) - sVar5;
-    *(short *)(param_1 + 0x1a) = *(short *)(param_1 + 0x1a) + sVar5;
-    sVar3 = (short)((unsigned int)(param_3 * 0x2a + 0x8000) >> 0x10);
-    *(short *)(param_1 + 0x52) = *(short *)(param_1 + 0x52) + sVar5;
-    *(short *)(param_1 + 0xe) = *(short *)(param_1 + 0xe) - sVar3;
-    *(short *)(param_1 + 0x70) = *(short *)(param_1 + 0x70) - sVar3;
-    *(short *)(param_1 + 0x18) = *(short *)(param_1 + 0x18) + sVar3;
-    *(short *)(param_1 + 0x48) = *(short *)(param_1 + 0x48) + sVar3;
-    *(short *)(param_1 + 0x42) = *(short *)(param_1 + 0x42) + sVar3;
-    *(short *)(param_1 + 0x12) =
-         (short)((unsigned int)(param_3 * 0x43c + 0x8000) >> 0x10) + *(short *)(param_1 + 0x12);
-  }
-  else {
-    uVar6 = -(unsigned int)((param_2 == 2) == lbl_83231E34) & 3;
-    iVar1 = (1 << uVar6) * 2;
-    *(short *)(iVar1 + param_1) =
-         *(short *)(iVar1 + param_1) - (short)((unsigned int)(param_3 * 0x187d + 0x8000) >> 0x10);
-    iVar1 = (5 << uVar6) * 2;
-    iVar2 = (3 << uVar6) * 2;
-    *(short *)(iVar2 + param_1) =
-         *(short *)(iVar2 + param_1) - (short)((unsigned int)(param_3 * 0x2c4 + 0x8000) >> 0x10);
-    iVar2 = (7 << uVar6) * 2;
-    *(short *)(iVar1 + param_1) =
-         *(short *)(iVar1 + param_1) - (short)((unsigned int)(param_3 * 0xac + 0x8000) >> 0x10);
-    *(short *)(iVar2 + param_1) =
-         *(short *)(iVar2 + param_1) - (short)((unsigned int)(param_3 * 0x49 + 0x8000) >> 0x10);
-  }
-  return;
+    int a, b;
+    if (mode == 0) {
+        a = SCALE(dc, 0xee3);
+        block[1] -= a;
+        b = SCALE(dc, 0x1e7);
+        block[2] -= b;
+        block[16] -= b;
+        b = SCALE(dc, 0x1fa);
+        block[3] -= b;
+        block[24] -= b;
+        b = SCALE(dc, 0x87);
+        block[11] += b;
+        block[8] -= a;
+        block[10] += b;
+        block[4] -= b;
+        block[32] -= b;
+        block[17] += b;
+        block[25] += b;
+        a = SCALE(dc, 0xad);
+        block[5] -= a;
+        block[40] -= a;
+        a = SCALE(dc, 0x3d);
+        block[6] -= a;
+        block[48] -= a;
+        block[13] += a;
+        block[41] += a;
+        a = SCALE(dc, 0x2a);
+        block[7] -= a;
+        block[56] -= a;
+        block[12] += a;
+        block[36] += a;
+        block[33] += a;
+        block[9] += SCALE(dc, 0x43c);
+    } else {
+        int shift = ((mode == 2) ^ lbl_83231E34) ? 0 : 3;
+        block[1 << shift] -= SCALE(dc, 0x187d);
+        block[3 << shift] -= SCALE(dc, 0x2c4);
+        block[5 << shift] -= SCALE(dc, 0xac);
+        block[7 << shift] -= SCALE(dc, 0x49);
+    }
 }
-

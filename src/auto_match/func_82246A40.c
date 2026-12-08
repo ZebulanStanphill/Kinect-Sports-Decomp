@@ -1,109 +1,118 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82247000();
-extern int fn_82248B90();
-extern int fn_82381BC0();
-extern int fn_8288F948();
-extern int fn_8289DE38();
-extern int fn_828A12E8();
-extern int fn_828ACCE8();
-extern int fn_828B1BA8();
+typedef unsigned char Bool;
 
+typedef struct Peer_82246A40 {
+    char pad00[0x10];
+    unsigned int key;
+} Peer_82246A40;
 
-unsigned __int64 fn_82246A40(int param_1)
+typedef struct Node_82246A40 {
+    struct Node_82246A40 *next;
+    char pad04[0xc];
+    Peer_82246A40 *peer;
+    const char *state;
+} Node_82246A40;
 
+typedef struct Lookup_82246A40 {
+    int reserved;
+    Node_82246A40 *end;
+} Lookup_82246A40;
+
+typedef struct Context_82246A40 {
+    char pad00[0x200];
+    Node_82246A40 *end; /* 0x200 */
+    unsigned int first; /* 0x204 */
+    char pad208[0x1c];
+    unsigned int second; /* 0x224 */
+} Context_82246A40;
+
+typedef struct Service_82246A40 Service_82246A40;
+typedef struct Final_82246A40 Final_82246A40;
+
+struct Final_82246A40 {
+    struct {
+        void *pad[15];
+        Bool (*check)(Final_82246A40 *);
+    } *vt;
+};
+
+struct Service_82246A40 {
+    struct {
+        void *pad[2];
+        char *(*state)(Service_82246A40 *);
+    } *vt;
+};
+
+typedef struct Owner_82246A40 {
+    char pad00[8];
+    Context_82246A40 *context; /* 0x08 */
+    char pad0c[0x2c];
+    Service_82246A40 *service; /* 0x38 */
+    char pad3c[0x10];
+    void *resource; /* 0x4c */
+    unsigned char reserved;
+    unsigned char enabled; /* 0x51 */
+} Owner_82246A40;
+
+extern int fn_82247000(Service_82246A40 *);
+extern void fn_82248B90(Node_82246A40 **);
+extern void fn_82381BC0(Node_82246A40 **);
+extern Lookup_82246A40 *fn_8288F948(char *, unsigned int);
+extern unsigned int fn_8289DE38(Peer_82246A40 *);
+extern char *fn_828A12E8(Context_82246A40 *);
+extern Bool fn_828ACCE8(Context_82246A40 *);
+extern Bool fn_828B1BA8(Context_82246A40 *);
+
+static __forceinline Bool IsEnabled(Owner_82246A40 *self)
 {
-  unsigned int *puVar1;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  char cVar8;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int *puVar9;
-  unsigned int *puStack_40;
-  int aiStack_3c [15];
-  
-  if (*(char *)(param_1 + 0x51) == '\0') {
-LAB_82246a78:
-    bVar2 = false;
-  }
-  else {
-    cVar8 = fn_828ACCE8(*(unsigned int *)(param_1 + 8));
-    bVar2 = true;
-    if (cVar8 == '\0') goto LAB_82246a78;
-  }
-  if ((!bVar2) ||
-     (bVar2 = true,
-     *(int *)(*(int *)(param_1 + 8) + 0x224) != *(int *)(*(int *)(param_1 + 8) + 0x204))) {
-    bVar2 = false;
-  }
-  if (bVar2) {
-    cVar8 = fn_828B1BA8(*(unsigned int *)(param_1 + 8));
-    bVar2 = true;
-    if (cVar8 == '\0') goto LAB_82246ac0;
-  }
-  bVar2 = false;
-LAB_82246ac0:
-  bVar3 = false;
-  if (bVar2) {
-    puVar9 = *(unsigned int **)(param_1 + 8);
-    bVar2 = true;
-    puVar1 = (unsigned int *)puVar9[0x80];
-    puStack_40 = (unsigned int *)*puVar1;
-    while (puStack_40 != puVar1) {
-      if (bVar2) {
-        iVar6 = *(int *)(puStack_40[4] + 0x10);
-        iVar7 = fn_8289DE38();
-        bVar2 = true;
-        if (iVar7 != iVar6) goto LAB_82246b00;
-      }
-      else {
-LAB_82246b00:
-        bVar2 = false;
-      }
-      fn_82381BC0(&puStack_40);
-      puVar9 = *(unsigned int **)(param_1 + 8);
-      puVar1 = (unsigned int *)puVar9[0x80];
+    if (self->enabled != 0) {
+        return 1;
     }
-    bVar4 = bVar2;
-    if (bVar2) {
-      puStack_40 = puVar9;
-      uVar5 = fn_828A12E8(puVar9);
-      iVar6 = fn_8288F948(uVar5,1);
-      aiStack_3c[0] = **(int **)(iVar6 + 4);
-      while( true ) {
-        iVar6 = aiStack_3c[0];
-        uVar5 = fn_828A12E8(puVar9);
-        iVar7 = fn_8288F948(uVar5,1);
-        if (iVar6 == *(int *)(iVar7 + 4)) break;
-        bVar4 = (bool)(*(int *)(*(int *)(iVar6 + 0x14) + 0x470) != 0 & bVar4);
-        fn_82248B90(aiStack_3c);
-        puVar9 = puStack_40;
-      }
-    }
-    if ((!bVar2) || (bVar3 = true, !bVar4)) {
-      bVar3 = false;
-    }
-  }
-  iVar6 = 0;
-  cVar8 = '\0';
-  if (*(int *)(param_1 + 0x38) != 0) {
-    iVar6 = fn_82247000(*(int *)(param_1 + 0x38));
-    iVar7 = (**(int (***)())(**(int **)(param_1 + 0x38) + 8))(*(int **)(param_1 + 0x38));
-    cVar8 = (**(int (***)())(*(int *)(iVar7 + 0x144) + 0x3c))();
-  }
-  if ((!bVar3) || (bVar2 = true, iVar6 != 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (bVar2 = true, *(int *)(param_1 + 0x4c) == 0)) {
-    bVar2 = false;
-  }
-  if ((!bVar2) || (uVar5 = 1, cVar8 != '\0')) {
-    uVar5 = 0;
-  }
-  return uVar5;
+    return 0;
 }
 
+Bool fn_82246A40(Owner_82246A40 *self)
+{
+    Bool ready = IsEnabled(self) && fn_828ACCE8(self->context);
+    Bool compatible;
+    Bool complete;
+    Bool lastCheck = 0;
+    int serviceStatus = 0;
+    Node_82246A40 *it;
+    Node_82246A40 *listIt;
+
+    ready = ready && self->context->second == self->context->first;
+    if (ready && !fn_828B1BA8(self->context)) {
+        ready = 1;
+    } else {
+        ready = 0;
+    }
+    if (ready) {
+        compatible = 1;
+        it = self->context->end->next;
+        while (it != self->context->end) {
+            Peer_82246A40 *peer = it->peer;
+            unsigned int key = peer->key;
+            compatible = compatible && (fn_8289DE38(peer) == key);
+            fn_82381BC0(&it);
+        }
+        complete = compatible;
+        if (compatible) {
+            Context_82246A40 *context = self->context;
+            listIt = fn_8288F948(fn_828A12E8(context), 1)->end->next;
+            while (listIt != fn_8288F948(fn_828A12E8(context), 1)->end) {
+                complete &= *(const int *)(listIt->state + 0x470) != 0;
+                fn_82248B90(&listIt);
+            }
+        }
+        ready = compatible && complete;
+    }
+    if (self->service != 0) {
+        Final_82246A40 *final;
+        serviceStatus = fn_82247000(self->service);
+        final = (Final_82246A40 *)(self->service->vt->state(self->service) + 0x144);
+        lastCheck = final->vt->check(final);
+    }
+    ready = ready && serviceStatus == 0;
+    ready = ready && self->resource != 0;
+    return ready && !lastCheck;
+}

@@ -1,96 +1,80 @@
-typedef unsigned char bool;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82F68CC0();
+typedef struct SortedMap_828FA548 {
+    unsigned int count;
+    unsigned int *keys;
+    unsigned int *vals;
+} SortedMap_828FA548;
 
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+void *memcpy(void *dst, const void *src, unsigned int size);
 
-unsigned __int64 fn_828FA548(unsigned int *param_1,unsigned int param_2,unsigned int *param_3)
-
+int fn_828FA548(SortedMap_828FA548 *a, unsigned int key, unsigned int *outIdx)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  
-  uVar2 = *param_1;
-  uVar10 = (unsigned __int64)uVar2;
-  uVar12 = 0;
-  uVar6 = 0;
-  uVar8 = (unsigned __int64)(uVar2 >> 1);
-  if (uVar10 == 0) {
-LAB_828fa5b8:
-    if (uVar10 == (~uVar10 + 1 & uVar10)) {
-      uVar6 = ((unsigned __int64)uVar2 & 0x7fffffff) << 1;
-      if (uVar10 == 0) {
-        uVar6 = 1;
-      }
-      lVar5 = fn_8265C940((uVar6 & 0x3fffffff) << 2,0x24810000);
-      if (lVar5 != 0) {
-        fn_82F68CC0(lVar5,param_1[2],*param_1 << 2);
-        fn_8265C990(param_1[2],0x24810000);
-        param_1[2] = (unsigned int)lVar5;
-        uVar6 = ((unsigned __int64)*param_1 & 0x7fffffff) << 1;
-        if (*param_1 == 0) {
-          uVar6 = 1;
-        }
-        lVar5 = fn_8265C940((uVar6 & 0x3fffffff) << 2,0x24810000);
-        if (lVar5 != 0) {
-          fn_82F68CC0(lVar5,param_1[1],*param_1 << 2);
-          fn_8265C990(param_1[1],0x24810000);
-          param_1[1] = (unsigned int)lVar5;
-          goto LAB_828fa66c;
-        }
-      }
-      uVar12 = 0xffffffff8007000e;
-      goto LAB_828fa6dc;
-    }
-LAB_828fa66c:
-    uVar2 = *param_1;
-    if (uVar8 < uVar2) {
-      lVar5 = uVar2 - uVar8;
-      iVar11 = uVar2 << 2;
-      do {
-        *(unsigned int *)(param_1[1] + iVar11) = ((unsigned int *)(param_1[1] + iVar11))[-1];
-        puVar9 = (unsigned int *)(iVar11 + param_1[2]);
-        iVar11 = iVar11 + -4;
-        *puVar9 = puVar9[-1];
-        lVar5 = lVar5 + -1;
-      } while (lVar5 != 0);
-    }
-    iVar11 = (int)(uVar8 << 2);
-    *(unsigned int *)(param_1[1] + iVar11) = param_2;
-    *(unsigned int *)(param_1[2] + iVar11) = 1;
-    *param_1 = *param_1 + 1;
-  }
-  else {
-    uVar7 = uVar10;
-    do {
-      uVar3 = *(unsigned int *)((int)(uVar8 << 2) + param_1[1]);
-      if (uVar3 < param_2) {
-        uVar6 = uVar8 + 1;
-        uVar8 = uVar7;
-      }
-      else if (uVar3 <= param_2) break;
-      bVar1 = uVar6 < uVar8;
-      uVar4 = (uVar8 + uVar6 & 0xffffffff) >> 1;
-      uVar7 = uVar8;
-      uVar8 = uVar4;
-    } while (bVar1);
-    if (uVar7 <= uVar6) goto LAB_828fa5b8;
-  }
-  if (param_3 != (unsigned int *)0x0) {
-    *param_3 = (int)uVar8;
-  }
-LAB_828fa6dc:
-  fn_8265C990(0,0x24810000);
-  return uVar12;
-}
+    unsigned int n;
+    int hr;
+    unsigned int lo;
+    unsigned int hi;
+    unsigned int mid;
+    unsigned int cap;
+    unsigned int i;
+    unsigned int k;
+    void *p;
 
+    n = a->count;
+    hr = 0;
+    lo = 0;
+    hi = n;
+    mid = n >> 1;
+    while (lo < hi) {
+        k = a->keys[mid];
+        if (key > k) {
+            lo = mid + 1;
+        } else if (key < k) {
+            hi = mid;
+        } else {
+            break;
+        }
+        mid = (hi + lo) >> 1;
+    }
+    if (lo < hi) {
+        goto found;
+    }
+
+    if (n == ((~n + 1) & n)) {
+        cap = n != 0 ? n * 2 : 1;
+        p = fn_8265C940(cap * 4, 0x24810000);
+        if (p == 0) {
+            goto fail;
+        }
+        memcpy(p, a->vals, a->count * 4);
+        fn_8265C990(a->vals, 0x24810000);
+        a->vals = (unsigned int *)p;
+        n = a->count;
+        cap = n != 0 ? n * 2 : 1;
+        p = fn_8265C940(cap * 4, 0x24810000);
+        if (p == 0) {
+fail:
+            hr = 0x8007000E;
+            goto end;
+        }
+        memcpy(p, a->keys, a->count * 4);
+        fn_8265C990(a->keys, 0x24810000);
+        a->keys = (unsigned int *)p;
+    }
+
+    for (i = a->count; i > mid; i--) {
+        a->keys[i] = a->keys[i - 1];
+        a->vals[i] = a->vals[i - 1];
+    }
+    a->keys[mid] = key;
+    a->vals[mid] = 1;
+    a->count = a->count + 1;
+
+found:
+    if (outIdx != 0) {
+        *outIdx = mid;
+    }
+end:
+    fn_8265C990(0, 0x24810000);
+    return hr;
+}

@@ -1,64 +1,61 @@
-#include "xdk/vectorintrinsics.h"
+// Attachment position: the point is transformed by the bone matrix of the attachment's joint
+// (fn_82532C90; skipped when the joint index is -1) and then by an optional parent matrix. Both
+// are the XMVector3Transform shape with w cleared through the reserved zero v77 and mask v67.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82532C90();
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_82600A98(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Matrix_82600A98 {
+    __vector4 r[4];
+} Matrix_82600A98;
+
+typedef struct Attachment_82600A98 {
+    char pad0[8];
+    short joint;        /* 0x08 */
+} Attachment_82600A98;
+
+void fn_82532C90(Matrix_82600A98 *out, void *skeleton, int joint);
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_82600A98 m)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r8, r9, r10, r11, r29, r30, r31;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
+    __vector4 x, y, z, result;
 
-    r29 = r4;
-    r4 = r5;
-    r5 = (unsigned int)(*(const short *)(((char *)(r3) + (8))));
-    r30 = r6;
-    r31 = r7;
-    if (((r5) != (-1))) goto L_82600ACC;
-    v0 = *(const __vector4 *)(r6);
-    *(__vector4 *)(r7) = v0;
-    goto L_82600B20;
-L_82600ACC:
-    r3 = ((unsigned int)stack) + (80);
-    fn_82532C90(r3, r4, r5);
-    v0 = *(const __vector4 *)(r30);
-    r11 = ((unsigned int)stack) + (128);
-    v12 = v67;
-    r10 = ((unsigned int)stack) + (112);
-    v9 = __vspltw(v0, 0x2);
-    r9 = ((unsigned int)stack) + (96);
-    v8 = __vspltw(v0, 0x1);
-    r8 = ((unsigned int)stack) + (80);
-    v11 = __vspltw(v0, 0x0);
-    v0 = v77;
-    v10 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(r10);
-    v9 = __vmaddfp(v13, v9, v10);
-    v10 = *(const __vector4 *)(r9);
-    v10 = __vmaddfp(v8, v10, v9);
-    v13 = *(const __vector4 *)(r8);
-    v13 = __vmaddfp(v11, v13, v10);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(r31) = v12;
-L_82600B20:
-    if (((r29) == (0))) goto L_82600B70;
-    v0 = *(const __vector4 *)(r31);
-    r11 = 32;
-    r10 = 48;
-    v13 = *(const __vector4 *)(r29);
-    v6 = __vspltw(v0, 0x2);
-    r9 = 16;
-    v7 = __vspltw(v0, 0x1);
-    v9 = v67;
-    v8 = __vspltw(v0, 0x0);
-    v0 = v77;
-    v12 = *(const __vector4 *)(((const char *)(r29) + (32)));
-    v11 = *(const __vector4 *)(((const char *)(r29) + (48)));
-    v12 = __vmaddfp(v12, v6, v11);
-    v10 = *(const __vector4 *)(((const char *)(r29) + (16)));
-    v12 = __vmaddfp(v7, v10, v12);
-    v13 = __vmaddfp(v8, v13, v12);
-    v12 = __vsel(v13, v0, v9);
-    *(__vector4 *)(r31) = v12;
-L_82600B70:
-    return;
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
+}
+
+static __forceinline __vector4 TransformPoint(__vector4 p, Matrix_82600A98 m)
+{
+    __vector4 v, zero, mask;
+
+    v = Transform3(p, m);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(v, zero, mask);
+}
+
+void fn_82600A98(Attachment_82600A98 *self, const Matrix_82600A98 *parent, void *skeleton,
+                 const __vector4 *point, __vector4 *out)
+{
+    if (self->joint == -1) {
+        *out = *point;
+    } else {
+        Matrix_82600A98 bone;
+
+        fn_82532C90(&bone, skeleton, self->joint);
+        *out = TransformPoint(*point, bone);
+    }
+    if (parent != 0) {
+        *out = TransformPoint(*out, *parent);
+    }
 }

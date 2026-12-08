@@ -1,128 +1,142 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Audio_82566E58 Audio_82566E58;
 
-extern void fn_82512B70();
-extern int fn_8251FA58();
-extern int fn_82522ED8();
-extern void fn_82536008();
-extern void fn_82536288();
-extern int fn_82555B58();
-extern void fn_825699D0();
-extern void fn_82569A68();
-extern void fn_8257C8F0();
-extern void fn_8257CB40();
-extern void fn_82598C60();
-extern void fn_825BC748();
-extern int fn_82A1EFC0();
+typedef struct Source_82566E58 {
+    char pad00[0x178];
+    void (*stop)(struct Source_82566E58 *);
+} Source_82566E58;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Reference_82566E58 Reference_82566E58;
 
-void fn_82566E58(void *param_1,int *param_2)
+typedef struct ReferenceVtable_82566E58 {
+    void (*release)(Reference_82566E58 *);
+    unsigned char (*active)(Reference_82566E58 *);
+} ReferenceVtable_82566E58;
 
+struct Reference_82566E58 {
+    const ReferenceVtable_82566E58 *methods;
+};
+
+typedef struct Layer_82566E58 {
+    char pad00[0x10];
+    void *clip;
+    void *instance;
+    char pad18[0x18];
+} Layer_82566E58;
+
+struct Audio_82566E58 {
+    char pad00[0x60];
+    char ***settings; /* 0x060 */
+    char pad64[0xc];
+    void *instance; /* 0x070 */
+    char pad74[4];
+    void *stream;            /* 0x078 */
+    Source_82566E58 *source; /* 0x07c */
+    char pad80[8];
+    float minGain; /* 0x088 */
+    float maxGain; /* 0x08c */
+    float gain;    /* 0x090 */
+    char pad94[0x3c];
+    char *clip;             /* 0x0d0 */
+    int count;              /* 0x0d4 */
+    Layer_82566E58 *layers; /* 0x0d8 */
+    char paddc[8];
+    Reference_82566E58 *refs[3]; /* 0x0e4 */
+    char padf0[0x38];
+    void *listener; /* 0x128 */
+};
+
+typedef struct Command_82566E58 {
+    unsigned int size;
+    unsigned int kind;
+    Audio_82566E58 *owner;
+} Command_82566E58;
+
+extern void fn_82569A68(Audio_82566E58 *self, unsigned int value);
+extern void fn_82598C60(void *manager, Source_82566E58 *source);
+extern void *XMemSet(void *dst, int value, unsigned int size);
+extern void fn_8257C8F0(void *manager, const Command_82566E58 *cmd);
+extern void fn_8257CB40(void *queue, const Command_82566E58 *cmd, unsigned int count);
+extern void fn_825BC748(Audio_82566E58 *self, Reference_82566E58 **refs, void *instance, void *clip,
+                        float minGain, float maxGain);
+extern void fn_825699D0(Audio_82566E58 *self, unsigned int index);
+extern void fn_82555B58(void *gain, unsigned int index);
+extern void fn_8251FA58(void *object);
+extern void fn_82536008(Reference_82566E58 *object);
+extern void fn_82536288(Reference_82566E58 **object);
+extern void fn_82512B70(void *object);
+extern void fn_82522ED8(Audio_82566E58 *self);
+
+void fn_82566E58(Audio_82566E58 *self, char **manager)
 {
-  void *pvVar1;
-  char cVar2;
-  int iVar4;
-  ulonglong uVar3;
-  int iVar6;
-  longlong lVar5;
-  int iVar7;
-  uint uVar8;
-  int *piVar9;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  void *apvStack_38 [4];
-  
-  fn_82569A68((int)param_1,0);
-  if (*(void **)((int)param_1 + 0x7c) != (void *)0x0) {
-    fn_82598C60((void *)*param_2,*(void **)((int)param_1 + 0x7c));
-    (**(code **)(*(int *)((int)param_1 + 0x7c) + 0x178))(*(int *)((int)param_1 + 0x7c));
-    *(undefined4 *)((int)param_1 + 0x7c) = 0;
-  }
-  fn_82A1EFC0(apvStack_38,0,4);
-  uStack_40 = 0x48;
-  uStack_3c = 0xc;
-  apvStack_38[0] = param_1;
-  fn_8257C8F0((void *)*param_2,(int)&uStack_40);
-  fn_8257CB40((void *)(*param_2 + 0x78),(int)&uStack_40,'\x01');
-  if (*(void **)((int)param_1 + 0x70) != (void *)0x0) {
-    fn_825BC748(param_1,(void *)((int)param_1 + 0xe4),*(void **)((int)param_1 + 0x70),0,
-                *(float *)((int)param_1 + 0x88),*(float *)((int)param_1 + 0x8c));
-  }
-  iVar6 = 0;
-  if (0 < *(int *)((int)param_1 + 0xd4)) {
-    iVar7 = 0;
-    do {
-      iVar4 = *(int *)((int)param_1 + 0xd8) + iVar7;
-      pvVar1 = *(void **)(iVar4 + 0x14);
-      if (pvVar1 != (void *)0x0) {
-        fn_825BC748(param_1,(void *)((int)param_1 + 0xe4),pvVar1,*(int *)(iVar4 + 0x10),
-                    *(float *)((int)param_1 + 0x88),*(float *)((int)param_1 + 0x8c));
-      }
-      iVar6 = iVar6 + 1;
-      iVar7 = iVar7 + 0x30;
-    } while (iVar6 < *(int *)((int)param_1 + 0xd4));
-  }
-  uVar8 = 0;
-  if (*(int *)((int)param_1 + 0xd4) != 0) {
-    do {
-      fn_825699D0(param_1,uVar8);
-      uVar8 = uVar8 + 1;
-    } while (uVar8 < *(uint *)((int)param_1 + 0xd4));
-  }
-  fn_825699D0(param_1,*(int *)((int)param_1 + 0xd4));
-  iVar6 = *(int *)(**(int **)((int)param_1 + 0x60) + 0x3e4);
-  if ((iVar6 != 0) && (uVar3 = (ulonglong)*(uint *)(iVar6 + 0x8c0), uVar3 != 0)) {
-    fn_82555B58(uVar3 + 0x98,0);
-  }
-  *(undefined4 *)((int)param_1 + 0x78) = 0;
-  *(undefined4 *)((int)param_1 + 0xd4) = 0;
-  *(undefined4 *)((int)param_1 + 0x90) = 0;
-  *(undefined4 *)((int)param_1 + 0x8c) = 0;
-  *(undefined4 *)((int)param_1 + 0x88) = 0;
-  if ((*(int *)((int)param_1 + 0x70) != 0) && (*(int *)(*(int *)((int)param_1 + 0xd0) + 0x1c) == 0))
-  {
-    fn_8251FA58(*(int *)((int)param_1 + 0x70));
-  }
-  piVar9 = (int *)((int)param_1 + 0xe4);
-  *(undefined4 *)((int)param_1 + 0x70) = 0;
-  lVar5 = 3;
-  do {
-    if ((int *)*piVar9 != (int *)0x0) {
-      cVar2 = (**(code **)(*(int *)*piVar9 + 4))();
-      if (cVar2 == '\0') {
-        fn_82536008((void *)*piVar9);
-        fn_82536288(piVar9);
-      }
+    Command_82566E58 command;
+    int i;
+    unsigned int j;
+    char *scene;
+    char *voice;
+    void *instance;
+
+    fn_82569A68(self, 0);
+    if (self->source != 0) {
+        fn_82598C60(*manager, self->source);
+        self->source->stop(self->source);
+        {
+            Source_82566E58 **pSource = &self->source;
+            *pSource = 0;
+        }
     }
-    lVar5 = lVar5 + -1;
-    piVar9 = piVar9 + 1;
-  } while (lVar5 != 0);
-  if (*(int *)((int)param_1 + 0xd0) != 0) {
-    fn_8251FA58(*(int *)((int)param_1 + 0xd0));
-    *(undefined4 *)((int)param_1 + 0xd0) = 0;
-  }
-  if (*(uint *)((int)param_1 + 0x128) != 0) {
-    fn_82512B70(*(uint *)((int)param_1 + 0x128));
-  }
-  fn_82522ED8(param_1);
-  return;
+
+    XMemSet(&command.owner, 0, sizeof(command.owner));
+    command.owner = self;
+    command.size = 0x48;
+    command.kind = 0xc;
+    fn_8257C8F0(*manager, &command);
+    fn_8257CB40(*manager + 0x78, &command, 1);
+
+    if (self->instance != 0) {
+        fn_825BC748(self, self->refs, self->instance, 0, self->minGain, self->maxGain);
+    }
+    for (i = 0; i < self->count; ++i) {
+        Layer_82566E58 *layer = &self->layers[i];
+        if (layer->instance != 0) {
+            fn_825BC748(self, self->refs, layer->instance, layer->clip, self->minGain, self->maxGain);
+        }
+    }
+    for (j = 0; j < (unsigned int)self->count; ++j) {
+        fn_825699D0(self, j);
+    }
+    fn_825699D0(self, self->count);
+
+    scene = (*self->settings)[0x3e4 / 4];
+    if (scene != 0) {
+        voice = *(char **)(scene + 0x8c0);
+        if (voice != 0) {
+            fn_82555B58(voice + 0x98, 0);
+        }
+    }
+
+    instance = self->instance;
+    self->stream = 0;
+    self->count = 0;
+    self->gain = 0.0f;
+    self->maxGain = 0.0f;
+    self->minGain = 0.0f;
+    if (instance != 0 && *(void **)(self->clip + 0x1c) == 0) {
+        fn_8251FA58(instance);
+    }
+    self->instance = 0;
+
+    for (j = 0; j < 3; ++j) {
+        if (self->refs[j] != 0 && !self->refs[j]->methods->active(self->refs[j])) {
+            fn_82536008(self->refs[j]);
+            fn_82536288(&self->refs[j]);
+        }
+    }
+    if (self->clip != 0) {
+        fn_8251FA58(self->clip);
+        self->clip = 0;
+    }
+    if (self->listener != 0) {
+        fn_82512B70(self->listener);
+    }
+    fn_82522ED8(self);
 }

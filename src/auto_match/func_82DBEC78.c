@@ -1,84 +1,66 @@
-extern int fn_82D98A80();
+/* Havok: set the transform of child `index` of a shape, following container shapes. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
+typedef struct Transform_82DBEC78 {
+    __vector4 col[3];
+    __vector4 translation;
+} Transform_82DBEC78;
 
-void fn_82DBEC78(int *param_1,int param_2,int param_3)
+typedef struct Shape_82DBEC78 Shape_82DBEC78;
 
+typedef struct ShapeVtbl_82DBEC78 {
+    void *slots[8];
+    int (*getType)(const Shape_82DBEC78 *self);   /* 0x20 */
+} ShapeVtbl_82DBEC78;
+
+struct Shape_82DBEC78 {
+    ShapeVtbl_82DBEC78 *vt;     /* 0x00 */
+    char pad04[0x18 - 4];
+    Shape_82DBEC78 *child;      /* 0x18 */
+    char pad1c[0x20 - 0x1c];
+    union {
+        __vector4 points[1];                /* 0x20 */
+        Transform_82DBEC78 transforms[1];   /* 0x20 */
+    } u;
+};
+
+extern Shape_82DBEC78 *fn_82D98A80(Shape_82DBEC78 *shape);
+
+void fn_82DBEC78(Shape_82DBEC78 *self, const Transform_82DBEC78 *transform, int index)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  uVar4 = (**(int (***)())(*param_1 + 0x20))();
-  if (uVar4 < 0x10) {
-    do {
-      iVar1 = *(int *)(uVar4 * 4 + -0x7d241340);
-      switch(iVar1) {
-      case -0x7d241300:
-        param_1 = (int *)param_1[6];
-        break;
-      case -0x7d2412f8:
-        param_1 = (int *)fn_82D98A80(param_1);
-        break;
-      case -0x7d2412c8:
-        puVar2 = (unsigned int *)(iVar1 + param_2 & 0xfffffff0);
-        uVar5 = puVar2[1];
-        uVar6 = puVar2[2];
-        uVar7 = puVar2[3];
-        puVar3 = (unsigned int *)((int)param_1 + iVar1 + param_3 * 0x40 + 0x20 & 0xfffffff0);
-        *puVar3 = *puVar2;
-        puVar3[1] = uVar5;
-        puVar3[2] = uVar6;
-        puVar3[3] = uVar7;
-        puVar2 = (unsigned int *)(param_2 + 0x10U & 0xfffffff0);
-        uVar5 = puVar2[1];
-        uVar6 = puVar2[2];
-        uVar7 = puVar2[3];
-        puVar3 = (unsigned int *)((unsigned int)(param_1 + param_3 * 0x10 + 0xc) & 0xfffffff0);
-        *puVar3 = *puVar2;
-        puVar3[1] = uVar5;
-        puVar3[2] = uVar6;
-        puVar3[3] = uVar7;
-        puVar2 = (unsigned int *)(param_2 + 0x20U & 0xfffffff0);
-        uVar5 = puVar2[1];
-        uVar6 = puVar2[2];
-        uVar7 = puVar2[3];
-        puVar3 = (unsigned int *)((unsigned int)(param_1 + param_3 * 0x10 + 0x10) & 0xfffffff0);
-        *puVar3 = *puVar2;
-        puVar3[1] = uVar5;
-        puVar3[2] = uVar6;
-        puVar3[3] = uVar7;
-        puVar2 = (unsigned int *)(param_2 + 0x30U & 0xfffffff0);
-        uVar5 = puVar2[1];
-        uVar6 = puVar2[2];
-        uVar7 = puVar2[3];
-        puVar3 = (unsigned int *)((unsigned int)(param_1 + param_3 * 0x10 + 0x14) & 0xfffffff0);
-        *puVar3 = *puVar2;
-        puVar3[1] = uVar5;
-        puVar3[2] = uVar6;
-        puVar3[3] = uVar7;
-        return;
-      case -0x7d241288:
-        puVar2 = (unsigned int *)(param_2 + 0x30U & 0xfffffff0);
-        uVar5 = puVar2[1];
-        uVar6 = puVar2[2];
-        uVar7 = puVar2[3];
-        puVar3 = (unsigned int *)((unsigned int)(param_1 + (param_3 + 2) * 4) & 0xfffffff0);
-        *puVar3 = *puVar2;
-        puVar3[1] = uVar5;
-        puVar3[2] = uVar6;
-        puVar3[3] = uVar7;
-      case -0x7d241274:
-        goto switchD_82dbecbc_caseD_82dbed8c;
-      }
-      uVar4 = (**(int (***)())(*param_1 + 0x20))(param_1);
-    } while (uVar4 < 0x10);
-  }
-  else {
-switchD_82dbecbc_caseD_82dbed8c:;}
-  return;
-}
+    Shape_82DBEC78 *shape = self;
 
+    for (;;) {
+        switch (shape->vt->getType(shape)) {
+        case 1:
+        case 2:
+        case 6:
+        case 7:
+        case 9:
+        case 14:
+            {
+                Transform_82DBEC78 *dst = &shape->u.transforms[index];
+                dst->col[0] = transform->col[0];
+                dst->col[1] = transform->col[1];
+                dst->col[2] = transform->col[2];
+                dst->translation = transform->translation;
+            }
+            return;
+        case 0:
+        case 8:
+        case 15:
+            shape->u.points[index] = transform->translation;
+            return;
+        default:
+            return;
+        case 12:
+            shape = shape->child;
+            break;
+        case 13:
+            shape = fn_82D98A80(shape);
+            break;
+        }
+    }
+}

@@ -1,26 +1,21 @@
-void fn_827B5790(int param_1,int param_2,int param_3,char *param_4)
-
+typedef struct { char pad[0x3a0]; unsigned char w[3][256]; } Ctx_827B5790;
+void fn_827B5790(Ctx_827B5790 *c, unsigned char *src, unsigned char *dst, unsigned int n)
 {
-  unsigned char *pbVar1;
-  char *pcVar2;
-  char *pcVar3;
-  char *pcVar4;
-  
-  if ((char *)0x4 < param_4) {
-    pbVar1 = (unsigned char *)(param_2 + 1);
-    pcVar4 = (char *)(param_3 + 2);
-    do {
-      pcVar2 = pcVar4 + 1;
-      pbVar1 = pbVar1 + 1;
-      pcVar3 = (char *)((unsigned int)*pbVar1 + param_1 + 0x3a0);
-      pcVar4[-2] = pcVar3[0x200] + pcVar4[-2];
-      pcVar4[-1] = pcVar4[-1] + pcVar3[0x100];
-      *pcVar4 = *pcVar3 + *pcVar4;
-      pcVar4[1] = pcVar4[1] + pcVar3[0x100];
-      pcVar4[2] = pcVar3[0x200] + pcVar4[2];
-      pcVar4 = pcVar2;
-    } while (pcVar2 + (2 - param_3) < param_4);
-  }
-  return;
+    unsigned char *p;
+    unsigned char *s;
+    unsigned char *w;
+    if (n > 4) {
+        w = c->w[0];
+        p = dst + 2;
+        s = src + 1;
+        do {
+            unsigned char *t = w + *++s;
+            p[-2] += t[0x200];
+            p[-1] += t[0x100];
+            p[0] += t[0];
+            p[1] += t[0x100];
+            p[2] += t[0x200];
+            p++;
+        } while ((unsigned int)(p - dst) + 2 < n);
+    }
 }
-

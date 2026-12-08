@@ -1,125 +1,110 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8267BE38();
-extern int fn_8267C498();
-extern int fn_826BD928();
-extern int fn_826FD908();
-extern int fn_826FD968();
-extern int fn_826FE888();
-extern unsigned int iStack_7c;
-extern unsigned int iStack_80;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
+typedef struct Iface_82701D38 Iface_82701D38;
+typedef struct IfaceVt_82701D38 { void *s[2]; int (*kind)(Iface_82701D38 *self); } IfaceVt_82701D38;
+struct Iface_82701D38 { IfaceVt_82701D38 *vt; };
+typedef struct Info_82701D38 { char pad[0x1a8]; int depth; } Info_82701D38;
 
+typedef struct Node_82701D38 {
+    int pad0;
+    int refs;
+    char pad8[0xc];
+    int order;
+    char pad18[8];
+    struct Node_82701D38 *parent;
+    char pad24[0x44];
+    Iface_82701D38 iface;
+    char pad6c[0x13c];
+    int depth;
+} Node_82701D38;
 
-void fn_82701D38(int *param_1,int param_2)
+typedef struct Vec_82701D38 { Node_82701D38 **data; int size; int cap; void *heap; } Vec_82701D38;
+typedef struct Arr_82701D38 { Node_82701D38 **data; unsigned int count; } Arr_82701D38;
 
+typedef struct Obj_82701D38 Obj_82701D38;
+typedef struct ObjVt_82701D38 { void *s[54]; void *(*heap)(Obj_82701D38 *self); } ObjVt_82701D38;
+struct Obj_82701D38 { ObjVt_82701D38 *vt; char pad[0xa88]; Arr_82701D38 list; };
+
+extern Info_82701D38 *fn_826BD928(Iface_82701D38 *i);
+extern void fn_826FD968(Vec_82701D38 *v, Node_82701D38 **val);
+extern void fn_826FD908(Vec_82701D38 *v, int n);
+extern void fn_8267BE38(void *p);
+extern void fn_826FE888(Arr_82701D38 *a, unsigned int idx, Node_82701D38 **val);
+extern void fn_8267C498(Node_82701D38 *n);
+
+void fn_82701D38(Obj_82701D38 *o, Node_82701D38 *n)
 {
-  unsigned int uVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int *piVar6;
-  __int64 lVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  int iVar13;
-  int aiStack_90;
-  struct { int first; int second; } stack_pair_80;
-
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
-
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-
-  iVar5 = (**(int (***)())(*(int *)(param_2 + 0x68) + 8))(param_2 + 0x68);
-  if ((iVar5 != 2) || (iVar5 = fn_826BD928(param_2 + 0x68), *(int *)(iVar5 + 0x1a8) < 0)) {
-    uVar10 = 0;
-    if (param_1[0x2a4] != 0) {
-      stack_pair_70.first = 0;
-      stack_pair_70.second = 0;
-      uStack_68 = 0;
-      uStack_64 = (**(int (***)())(*param_1 + 0xd8))(param_1);
-      stack_pair_80.second = 0;
-      stack_pair_80.first = 0;
-      uStack_78 = 0;
-      uStack_74 = (**(int (***)())(*param_1 + 0xd8))(param_1);
-      iVar5 = param_2;
-      do {
-        iVar13 = iVar5;
-        aiStack_90 = iVar13;
-        fn_826FD968(&stack_pair_70.first,&aiStack_90);
-        uVar4 = stack_pair_70.first;
-        iVar5 = *(int *)(iVar13 + 0x20);
-      } while (*(int *)(iVar13 + 0x20) != 0);
-      uVar1 = param_1[0x2a4];
-      uVar11 = (unsigned __int64)stack_pair_70.first;
-      iVar5 = 0;
-      if (uVar1 != 0) {
-        iVar12 = 0;
-        do {
-          if (*(int *)(iVar12 + param_1[0x2a3]) == param_2) {
-            fn_8267BE38(iVar5);
-            fn_8267BE38(uVar11);
-            return;
-          }
-          fn_826FD908(&stack_pair_80.first,0);
-          iVar5 = *(int *)(iVar12 + param_1[0x2a3]);
-          iVar8 = 0;
-          while (iVar2 = iVar5, iVar2 != 0) {
-            aiStack_90 = iVar2;
-            fn_826FD968(&stack_pair_80.first,&aiStack_90);
-            iVar8 = iVar2;
-            iVar5 = *(int *)(iVar2 + 0x20);
-          }
-          iVar5 = stack_pair_80.first;
-          if (iVar8 == iVar13) {
-            bVar3 = false;
-            uVar9 = (unsigned __int64)stack_pair_70.second - 1;
-            iVar8 = stack_pair_80.second + -1;
-            if (-1 < (__int64)uVar9) {
-              lVar7 = (uVar9 & 0x3fffffff) * 4 + uVar11;
-              piVar6 = (int *)(iVar8 * 4 + stack_pair_80.first);
-              while (-1 < iVar8) {
-                if (*(int *)lVar7 != *piVar6) {
-                  if (*(int *)(*(int *)((int)((uVar9 & 0xffffffff) << 2) + uVar4) + 0x14) <
-                      *(int *)(*(int *)(iVar8 * 4 + stack_pair_80.first) + 0x14)) {
-                    bVar3 = true;
-                  }
-                  break;
-                }
-                uVar9 = uVar9 - 1;
-                lVar7 = lVar7 + -4;
-                iVar8 = iVar8 + -1;
-                piVar6 = piVar6 + -1;
-                if ((__int64)uVar9 < 0) break;
-              }
-            }
-            if (bVar3) break;
-          }
-          else if (*(int *)(iVar13 + 0x1a8) < *(int *)(iVar8 + 0x1a8)) break;
-          uVar10 = uVar10 + 1;
-          iVar12 = iVar12 + 4;
-        } while ((uVar10 & 0xffffffff) < (unsigned __int64)uVar1);
-      }
-      fn_8267BE38(iVar5);
-      fn_8267BE38(uVar11);
+    Iface_82701D38 *ifc = &n->iface;
+    unsigned int idx;
+    Node_82701D38 *tmp;
+    if (ifc->vt->kind(ifc) == 2 && fn_826BD928(ifc)->depth >= 0) {
+        return;
     }
-    *(int *)(param_2 + 4) = *(int *)(param_2 + 4) + 1;
-    aiStack_90 = param_2;
-    fn_826FE888(param_1 + 0x2a3,uVar10,&aiStack_90);
-    fn_8267C498(param_2);
-  }
-  return;
+    idx = 0;
+    if (o->list.count > 0) {
+        Vec_82701D38 a;
+        Vec_82701D38 b;
+        Node_82701D38 *p;
+        Node_82701D38 *root;
+        Node_82701D38 **adata;
+        Node_82701D38 **bdata;
+        unsigned int count;
+        a.data = 0;
+        a.size = 0;
+        a.cap = 0;
+        a.heap = o->vt->heap(o);
+        bdata = 0;
+        b.size = 0;
+        b.data = 0;
+        b.cap = 0;
+        b.heap = o->vt->heap(o);
+        p = n;
+        do {
+            tmp = p;
+            fn_826FD968(&a, &tmp);
+            root = p;
+            p = p->parent;
+        } while (p != 0);
+        count = o->list.count;
+        adata = a.data;
+        for (idx = 0; idx < count; idx++) {
+            Node_82701D38 *q;
+            Node_82701D38 *last;
+            if (o->list.data[idx] == n) {
+                fn_8267BE38(bdata);
+                fn_8267BE38(adata);
+                return;
+            }
+            fn_826FD908(&b, 0);
+            last = 0;
+            for (q = o->list.data[idx]; q != 0; q = q->parent) {
+                tmp = q;
+                fn_826FD968(&b, &tmp);
+                last = q;
+            }
+            bdata = b.data;
+            if (last == root) {
+                unsigned char after = 0;
+                int i;
+                int j;
+                for (i = a.size - 1, j = b.size - 1; j >= 0 && i >= 0; i--, j--) {
+                    if (adata[i] != bdata[j]) {
+                        if (adata[i]->order < bdata[j]->order) {
+                            after = 1;
+                        }
+                        break;
+                    }
+                }
+                if (after) {
+                    break;
+                }
+            } else if (last->depth > root->depth) {
+                break;
+            }
+        }
+        fn_8267BE38(bdata);
+        fn_8267BE38(adata);
+    }
+    n->refs++;
+    tmp = n;
+    fn_826FE888(&o->list, idx, &tmp);
+    fn_8267C498(n);
 }

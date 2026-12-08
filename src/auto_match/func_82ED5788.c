@@ -1,30 +1,55 @@
-void fn_82ED5788(int param_1)
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 
+
+typedef struct W_82ED5788 { int v[10]; } W_82ED5788;
+
+void fn_82ED5788(char *p)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  *(unsigned short *)(param_1 + 0x4aba) = 0;
-  *(unsigned int *)(param_1 + 0x4ad0) = 0;
-  *(unsigned int *)(param_1 + 0x4acc) = 0;
-  lVar3 = 10;
-  *(unsigned int *)(param_1 + 0x4abc) = 0;
-  puVar1 = (unsigned int *)(param_1 + 0x4ad0);
-  *(unsigned int *)(param_1 + 0x4ab4) = 0;
-  *(unsigned short *)(param_1 + 0x4ab8) = 0;
-  *(unsigned int *)(param_1 + 0x4aac) = 0;
-  *(unsigned int *)(param_1 + 0x4ac0) = 0;
-  *(unsigned int *)(param_1 + 0x4ab0) = 0;
-  *(unsigned int *)(param_1 + 0x4ac4) = 0;
-  *(unsigned int *)(param_1 + 0x4ac8) = 0;
-  puVar2 = (unsigned int *)(param_1 + 0x4aa8);
-  do {
-    puVar2 = puVar2 + 1;
-    puVar1 = puVar1 + 1;
-    *puVar1 = *puVar2;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  return;
-}
+  int *s;
+  int *src;
+  int *d;
+  int i;
 
+  src = (int *)(p + 0x4aac);
+  *(unsigned short *)(p + 0x4aba) = 0;
+  *(int *)(p + 0x4ad0) = 0;
+  *(int *)(p + 0x4acc) = 0;
+  *(int *)(p + 0x4abc) = 0;
+  *(int *)(p + 0x4ab4) = 0;
+  *(unsigned short *)(p + 0x4ab8) = 0;
+  *(int *)(p + 0x4aac) = 0;
+  *(int *)(p + 0x4ac0) = 0;
+  *(int *)(p + 0x4ab0) = 0;
+  *(int *)(p + 0x4ac4) = 0;
+  *(int *)(p + 0x4ac8) = 0;
+  s = (int *)(p + 0x4aac);
+  for (i = 0; i < 10; i++) {
+    ((int *)(p + 0x4ad0))[i + 1] = s[i];
+  }
+}

@@ -1,119 +1,115 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <math.h>
 
-extern int ABS();
-extern int fn_829DB740();
-extern int fn_829E3C40();
-extern int memcpy();
+typedef struct Settings_829E32C0 {
+    float width;            /* 0x00 */
+    float height;           /* 0x04 */
+    int channels;           /* 0x08 */
+    int layers;             /* 0x0c */
+    int format;             /* 0x10 */
+    int pad14;              /* 0x14 */
+    unsigned __int64 count; /* 0x18 */
+    int flags;              /* 0x20 */
+    float rate;             /* 0x24 */
+    float scale;            /* 0x28 */
+    int pad2c;              /* 0x2c */
+} Settings_829E32C0;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Self_829E32C0 {
+    char pad0[0x8];
+    void *device; /* 0x08 */
+    char padc[0x4];
+    Settings_829E32C0 current; /* 0x10 */
+    char pad40[0x20];
+    float limit; /* 0x60 */
+    char pad64[0x4];
+    int session;           /* 0x68 */
+    unsigned char ready;   /* 0x6c */
+    unsigned char started; /* 0x6d */
+    char pad6e[0x2];
+    float level;          /* 0x70 */
+    float tolerance;      /* 0x74 */
+    unsigned char stable; /* 0x78 */
+} Self_829E32C0;
 
-int fn_829E32C0(double param_1,double param_2,int param_3,undefined8 param_4,undefined8 param_5,
-               undefined4 *param_6)
+extern const float lbl_8201FBB0;
+extern const float lbl_82057AB0;
+extern const float lbl_82057AB8;
 
+extern int fn_829E3C40(void *device, Settings_829E32C0 *settings);
+extern int fn_829DB740(void);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+int fn_829E32C0(Self_829E32C0 *self, float level, float target, int *state)
 {
-  float fVar1;
-  uint uVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  longlong lVar6;
-  undefined4 uVar7;
-  float fStack_70;
-  float fStack_6c;
-  int iStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined8 uStack_58;
-  int iStack_50;
-  float fStack_4c;
-  float fStack_48;
-  
-  if ((*(char *)(param_3 + 0x6c) == '\0') || (*(char *)(param_3 + 0x6d) == '\0')) {
-    return -0x7fff0001;
-  }
-  iStack_68 = 1;
-  uStack_64 = 1;
-  fStack_70 = 100.0;
-  uStack_60 = 4;
-  fStack_6c = 100.0;
-  uStack_58 = 1;
-  fStack_4c = 60.0;
-  iStack_50 = 0;
-  fStack_48 = 84.0;
-  iVar5 = fn_829E3C40(*(void **)(param_3 + 8),&fStack_70);
-  if (iVar5 < 0) {
-    return iVar5;
-  }
-  iVar5 = fn_829DB740();
-  uVar2 = *(uint *)(param_3 + 0x68);
-  *(int *)(param_3 + 0x68) = iVar5;
-  lVar6 = (ulonglong)uVar2 - (longlong)iVar5;
-  if ((lVar6 == lVar6 + -1 + (ulonglong)(lVar6 == 0)) && (iStack_50 != 2)) {
-    if (iStack_68 != 0) {
-      fVar1 = *(float *)(param_3 + 0x10);
-      fVar4 = fVar1;
-      if (fVar1 < fStack_70) {
-        fVar4 = fStack_70;
-      }
-      fVar3 = *(float *)(param_3 + 0x60);
-      if (fStack_70 <= *(float *)(param_3 + 0x60)) {
-        fVar3 = fStack_70;
-      }
-      if (ABS(fStack_6c - fStack_70) < *(float *)(param_3 + 0x74) * fVar3) {
-        fVar3 = fStack_70;
-        if (fVar1 <= fStack_70) {
-          fVar3 = fVar1;
+    Settings_829E32C0 settings;
+    int session;
+    int previous;
+    int changed;
+    float difference;
+    float largest;
+    float smallest;
+    int hr;
+
+    if (self->ready == 0) {
+        return 0x8000ffff;
+    }
+    if (self->started == 0) {
+        return 0x8000ffff;
+    }
+    settings.channels = 1;
+    settings.layers = 1;
+    settings.width = 100.0f;
+    settings.format = 4;
+    settings.height = 100.0f;
+    settings.count = 1;
+    settings.rate = 60.0f;
+    settings.flags = 0;
+    settings.scale = lbl_8201FBB0;
+    hr = fn_829E3C40(self->device, &settings);
+    if (hr < 0) {
+        return hr;
+    }
+    session = fn_829DB740();
+    previous = self->session;
+    self->session = session;
+    changed = previous - session != 0;
+    if ((changed & 1) == 0 && settings.flags != 2) {
+        if (settings.channels == 0) {
+            difference = settings.rate - settings.scale;
+            if (fabsf(difference) < self->level * settings.scale) {
+                self->level = target;
+                memcpy(&self->current, &settings, sizeof(settings));
+                goto accepted;
+            }
+            if (difference > 0.0f) {
+                *state = 1;
+            } else {
+                *state = 3;
+            }
+        } else {
+            largest = settings.width > self->current.width ? settings.width : self->current.width;
+            difference = settings.height - settings.width;
+            smallest = self->limit < settings.width ? self->limit : settings.width;
+            if (fabsf(difference) < self->tolerance * smallest) {
+                smallest = settings.width < self->current.width ? settings.width : self->current.width;
+                if (largest < smallest * 2.0f) {
+                    memcpy(&self->current, &settings, sizeof(settings));
+                    self->tolerance = lbl_82057AB8;
+                accepted:
+                    self->stable = 1;
+                    *state = 0;
+                    return 0;
+                }
+            }
+            self->stable = 0;
+            self->tolerance = lbl_82057AB0;
+            *state = 5;
+            return 0;
         }
-        if (fVar4 < fVar3 * 2.0) {
-          memcpy(param_3 + 0x10,&fStack_70,0x30);
-          *(undefined4 *)(param_3 + 0x74) = 0x3e428f5c;
-          goto LAB_829e3474;
-        }
-      }
-      *(undefined1 *)(param_3 + 0x78) = 0;
-      *(undefined4 *)(param_3 + 0x74) = 0x3d23d70a;
-      *param_6 = 5;
-      return 0;
+    } else {
+        *state = 5;
     }
-    if (ABS(fStack_4c - fStack_48) < *(float *)(param_3 + 0x70) * fStack_48) {
-      *(float *)(param_3 + 0x70) = (float)param_2;
-      memcpy(param_3 + 0x10,&fStack_70,0x30);
-LAB_829e3474:
-      *(undefined1 *)(param_3 + 0x78) = 1;
-      *param_6 = 0;
-      return 0;
-    }
-    if (0.0 < fStack_4c - fStack_48) {
-      *param_6 = 1;
-      goto LAB_829e34a4;
-    }
-    uVar7 = 3;
-  }
-  else {
-    uVar7 = 5;
-  }
-  *param_6 = uVar7;
-LAB_829e34a4:
-  *(float *)(param_3 + 0x70) = (float)param_1;
-  *(undefined1 *)(param_3 + 0x78) = 0;
-  return 0;
+    self->level = level;
+    self->stable = 0;
+    return 0;
 }

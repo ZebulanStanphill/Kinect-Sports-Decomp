@@ -1,35 +1,35 @@
-extern int fn_8256BDE0();
-extern int fn_8265CA20();
+typedef struct Node { struct Node *next; struct Node *prev; int key; } Node;
+typedef struct List { Node *head; int size; } List;
+typedef struct Bucket { Node *lo; Node *hi; } Bucket;
+typedef struct HM { int pad; List list; int pad2; Bucket *buckets; } HM;
+typedef struct It { Node *p; } It;
+extern int fn_8256BDE0(HM *h, int *key);
+extern void fn_8265CA20(void *p);
 
-
-int * fn_825E75E8(int *param_1,int param_2,int *param_3)
-
+It *fn_825E75E8(It *out, HM *h, Node *n)
 {
-  int *piVar1;
-  int iVar2;
-  
-  iVar2 = fn_8256BDE0(param_2,param_3 + 2);
-  piVar1 = (int *)(iVar2 * 8 + *(int *)(param_2 + 0x10));
-  if ((int *)piVar1[1] == param_3) {
-    if ((int *)*piVar1 == param_3) {
-      *piVar1 = *(int *)(param_2 + 4);
-      *(unsigned int *)(iVar2 * 8 + *(int *)(param_2 + 0x10) + 4) = *(unsigned int *)(param_2 + 4);
+  Node *next;
+  List *l;
+  int idx = fn_8256BDE0(h, &n->key);
+  Bucket *b = (Bucket *)(idx * 8 + (int)h->buckets);
+  if (b->hi == n) {
+    if (b->lo == n) {
+      b->lo = h->list.head;
+      ((Bucket *)(idx * 8 + (int)h->buckets))->hi = h->list.head;
+    } else {
+      b->hi = n->prev;
     }
-    else {
-      piVar1[1] = param_3[1];
-    }
+  } else if (b->lo == n) {
+    b->lo = n->next;
   }
-  else if ((int *)*piVar1 == param_3) {
-    *piVar1 = *param_3;
+  l = &h->list;
+  next = n->next;
+  if (n != l->head) {
+    n->prev->next = n->next;
+    n->next->prev = n->prev;
+    fn_8265CA20(n);
+    l->size = l->size - 1;
   }
-  iVar2 = *param_3;
-  if (param_3 != *(int **)(param_2 + 4)) {
-    *(int *)param_3[1] = iVar2;
-    *(int *)(*param_3 + 4) = param_3[1];
-    fn_8265CA20(param_3);
-    *(int *)(param_2 + 8) = *(int *)(param_2 + 8) + -1;
-  }
-  *param_1 = iVar2;
-  return param_1;
+  out->p = next;
+  return out;
 }
-

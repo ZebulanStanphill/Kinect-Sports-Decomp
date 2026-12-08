@@ -1,57 +1,51 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_829CA0F0();
-extern unsigned int lbl_8315C3E8;
-extern int memset();
-extern int sync();
+typedef struct Request_829CA188 {
+    int mask; /* 0x0 */
+    char pad04[0xc];
+    int owner;                  /* 0x10 */
+    void (*complete)(int, int); /* 0x14 */
+    unsigned short first;       /* 0x18 */
+    unsigned int firstTime;     /* 0x1c */
+    unsigned short second;      /* 0x20 */
+    unsigned int secondTime;    /* 0x24 */
+    unsigned short third;       /* 0x28 */
+} Request_829CA188;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Context_829CA188 {
+    char pad00[0x124];
+    unsigned int active; /* 0x124 */
+    char pad128[0x3c];
+    Request_829CA188 request; /* 0x164 */
+} Context_829CA188;
 
-undefined8
-fn_829CA188(undefined2 param_1,ulonglong param_2,undefined2 param_3,ulonglong param_4,
-           undefined2 param_5,int param_6)
+extern void fn_829CA0F0(int, int);
+extern int (*lbl_8315C3E8)(Request_829CA188 *);
 
+int fn_829CA188(unsigned short first, unsigned int firstRate, unsigned short second, unsigned int secondRate,
+                unsigned short third, Context_829CA188 *self)
 {
-  undefined8 uVar1;
-  
-  if (*(int *)(param_6 + 0x124) == 0) {
-    *(undefined4 *)(param_6 + 0x124) = 1;
-    sync(0);
-    memset(param_6 + 0x164,0,0x2c);
-    *(int *)(param_6 + 0x174) = param_6;
-    *(undefined2 *)(param_6 + 0x17c) = param_1;
-    *(undefined2 *)(param_6 + 0x184) = param_3;
-    *(undefined2 *)(param_6 + 0x18c) = param_5;
-    *(int *)(param_6 + 0x188) = (int)(((param_4 & 0xffffffff) * 1000000) / 50000000);
-    *(int *)(param_6 + 0x180) = (int)(((param_2 & 0xffffffff) * 1000000) / 50000000);
-    *(undefined4 *)(param_6 + 0x164) = 0xf;
-    *(code **)(param_6 + 0x178) = fn_829CA0F0;
-    uVar1 = (*(code *)lbl_8315C3E8)(param_6 + 0x164);
-    if ((int)uVar1 < 0) {
-      *(undefined4 *)(param_6 + 0x124) = 0;
+    Request_829CA188 *request;
+    int status;
+
+    if (self->active != 0) {
+        return (int)0xc0000001;
     }
-  }
-  else {
-    uVar1 = 0xffffffffc0000001;
-  }
-  return uVar1;
+    self->active = 1;
+    __emit(0x7c0004ac);
+    request = &self->request;
+    memset(request, 0, sizeof(*request));
+    request->owner = (int)self;
+    request->first = first;
+    request->second = second;
+    request->third = third;
+    request->firstTime = ((signed __int64)firstRate * 1000000) / 50000000;
+    request->secondTime = ((signed __int64)secondRate * 1000000) / 50000000;
+    request->mask = 15;
+    request->complete = fn_829CA0F0;
+    status = lbl_8315C3E8(request);
+    if (status < 0) {
+        self->active = 0;
+    }
+    return status;
 }

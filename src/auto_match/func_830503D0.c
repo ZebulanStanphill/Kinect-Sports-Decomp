@@ -1,29 +1,37 @@
-unsigned __int64 fn_830503D0(int param_1,unsigned __int64 *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       char param_5)
-
+typedef struct {
+    char pad0[0x18];
+    unsigned __int64 base;
+    int stride;
+    char pad1[0x6c - 0x24];
+    int count;
+    int pad70;
+    unsigned int flags;
+    char pad2[0x80 - 0x78];
+    unsigned __int64 total;
+    char pad3[0x94 - 0x88];
+    int consumed;
+    char pad4[0x9c - 0x98];
+    int mode;
+} Stream_830503D0;
+unsigned int fn_830503D0(Stream_830503D0 *s, unsigned __int64 *pos, int unused, unsigned int n, unsigned char active)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  if (((param_5 == '\0') || (uVar1 = *(unsigned int *)(param_1 + 0x74), (uVar1 & 0x8000000) != 0)) ||
-     ((*(unsigned int *)(param_1 + 0x9c) & 0x1e000000) == 0x8000000)) {
-    param_4 = 0;
-  }
-  else {
-    uVar3 = (__int64)*(int *)(param_1 + 0x6c) * (__int64)*(int *)(param_1 + 0x20);
-    uVar2 = *param_2;
-    if (((param_4 & 0xffffffff) + uVar2 < (uVar3 & 0xffffffff) + *(unsigned __int64 *)(param_1 + 0x18)) ||
-       ((uVar1 & 0x20000000) != 0)) {
-      *(unsigned int *)(param_1 + 0x74) = uVar1 & 0xefffffff;
+    unsigned int size;
+    unsigned __int64 cur;
+    unsigned __int64 base;
+    if (active && (s->flags & 0x8000000) == 0 && (s->mode & 0x1e000000) != 0x8000000) {
+        size = s->count * s->stride;
+        base = s->base;
+        cur = *pos;
+        if (n + cur < size + base || (s->flags & 0x20000000) != 0) {
+            s->flags &= ~0x10000000;
+        } else {
+            s->flags |= 0x10000000;
+            n = (unsigned int)base - (unsigned int)cur + size;
+        }
+    } else {
+        n = 0;
     }
-    else {
-      *(unsigned int *)(param_1 + 0x74) = uVar1 | 0x10000000;
-      param_4 = ((*(unsigned __int64 *)(param_1 + 0x18) & 0xffffffff) - (uVar2 & 0xffffffff)) + uVar3;
-    }
-  }
-  *(int *)(param_1 + 0x94) = (int)param_4 + *(int *)(param_1 + 0x94);
-  *(unsigned __int64 *)(param_1 + 0x80) = (param_4 & 0xffffffff) + *(__int64 *)(param_1 + 0x80);
-  return param_4;
+    s->consumed = n + s->consumed;
+    s->total += n;
+    return n;
 }
-

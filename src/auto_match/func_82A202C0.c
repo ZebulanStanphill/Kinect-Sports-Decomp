@@ -1,35 +1,18 @@
-extern int fn_82A1FEB8();
-extern int fn_82A1FF98();
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219B90;
-
-
-unsigned __int64
-fn_82A202C0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
-
-{
-  unsigned int uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  
-  RtlEnterCriticalSection(0xffffffff83219ba0);
-  iVar3 = fn_82A1FEB8(lbl_83219B90,param_1);
-  if (iVar3 != 0) {
-    uVar1 = *(unsigned int *)(iVar3 + 0xc);
-    if (uVar1 == 0xffffffff) {
-      uVar1 = *(unsigned int *)(iVar3 + 8);
-    }
-    param_1 = (unsigned __int64)uVar1;
-    fn_82A1FF98(lbl_83219B90);
-  }
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  if ((int)param_1 == -1) {
-    uVar2 = 0xffffffffc0000008;
-  }
-  else {
-    uVar2 = (**(int (***)())(lbl_83219B8C + 0x1c))(param_1,param_2,param_3,param_4,param_5);
-  }
-  return uVar2;
+typedef int (*Call_82A202C0)(int,int,int,int,int);
+typedef struct { int pad[7]; Call_82A202C0 call; } Dispatch_82A202C0;
+typedef struct { Dispatch_82A202C0 *dispatch; struct { int map; char pad[12]; char lock[28]; } state; } Globals_82A202C0;
+extern Globals_82A202C0 lbl_83219B8C;
+typedef struct { int pad[2]; int original, replacement; } Entry_82A202C0;
+extern Entry_82A202C0 *fn_82A1FEB8(int,int);
+extern void fn_82A1FF98(int,Entry_82A202C0 *);
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+int fn_82A202C0(int a,int b,int c,int d,int e) {
+ Entry_82A202C0 *p;
+ RtlEnterCriticalSection(lbl_83219B8C.state.lock);
+ p=fn_82A1FEB8(lbl_83219B8C.state.map,a);
+ if(p) { a=p->replacement; if(a==-1) a=p->original; fn_82A1FF98(lbl_83219B8C.state.map,p); }
+ RtlLeaveCriticalSection(lbl_83219B8C.state.lock);
+ if(a==-1) return 0xc0000008;
+ return lbl_83219B8C.dispatch->call(a,b,c,d,e);
 }
-

@@ -1,27 +1,42 @@
-extern int fn_825C45F0();
+typedef struct Entry_825C4408 {
+    char pad[0x10];
+    unsigned int busy;      /* 0x10 */
+    float time;             /* 0x14 */
+} Entry_825C4408;
 
+typedef struct Handle_825C4408 {
+    Entry_825C4408 *entry;  /* 0x00 */
+} Handle_825C4408;
 
-void fn_825C4408(double param_1,int param_2)
+typedef struct Obj_825C4408 {
+    char pad[0xc];
+    Handle_825C4408 *slots[3];  /* 0x0c */
+    char *mgr;                  /* 0x18 */
+} Obj_825C4408;
 
+extern void fn_825C45F0(void *mgr, Handle_825C4408 *h);
+
+static __forceinline unsigned char IsLive_825C4408(Entry_825C4408 *e, float t)
 {
-  int iVar1;
-  __int64 lVar2;
-  int *piVar3;
-  
-  if (*(int *)(param_2 + 0x18) != 0) {
-    piVar3 = (int *)(param_2 + 0xc);
-    lVar2 = 3;
-    do {
-      if (((int *)*piVar3 != (int *)0x0) &&
-         ((iVar1 = *(int *)*piVar3, iVar1 == 0 ||
-          (((double)*(float *)(iVar1 + 0x14) < param_1 && (*(int *)(iVar1 + 0x10) == 0)))))) {
-        fn_825C45F0((unsigned __int64)*(unsigned int *)(param_2 + 0x18) + 0xb90);
-        *piVar3 = 0;
-      }
-      lVar2 = lVar2 + -1;
-      piVar3 = piVar3 + 1;
-    } while (lVar2 != 0);
-  }
-  return;
+    if (t > e->time)
+        return 0;
+    return 1;
 }
 
+void fn_825C4408(Obj_825C4408 *o, float t)
+{
+    int i;
+
+    if (o->mgr != 0) {
+        for (i = 0; i < 3; i++) {
+            Handle_825C4408 *h = o->slots[i];
+            if (h != 0) {
+                Entry_825C4408 *e = h->entry;
+                if (e == 0 || (!IsLive_825C4408(e, t) && e->busy == 0)) {
+                    fn_825C45F0(o->mgr + 0xb90, h);
+                    o->slots[i] = 0;
+                }
+            }
+        }
+    }
+}

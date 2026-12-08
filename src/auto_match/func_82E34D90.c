@@ -1,40 +1,49 @@
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern int fn_82E34AF8();
-extern int fn_82E34C68();
-extern unsigned int lbl_821AAD20;
+typedef struct Settings_82E34D90 {
+    int useBitrate;       /* 0x00 */
+    int constantBitrate;  /* 0x04 */
+    unsigned char pad08[0x14 - 0x08];
+    unsigned int quality; /* 0x14 */
+} Settings_82E34D90;
 
+typedef struct Stream_82E34D90 {
+    unsigned int pad00;
+    unsigned int channels; /* 0x04 */
+} Stream_82E34D90;
 
-unsigned __int64 fn_82E34D90(int *param_1,int param_2,unsigned short *param_3,float *param_4)
+typedef struct Format_82E34D90 {
+    unsigned short formatTag; /* 0x00 */
+    unsigned char pad02[0x18 - 0x02];
+    unsigned int bytesPerSecond; /* 0x18 */
+} Format_82E34D90;
 
+typedef struct Duration_82E34D90 {
+    float seconds; /* 0x00 */
+    int frames;    /* 0x04 */
+} Duration_82E34D90;
+
+int fn_82E34AF8(unsigned int bytesPerSecond, unsigned int channels, unsigned short formatTag, float *out);
+float fn_82E34C68(unsigned int level, unsigned short format);
+
+int fn_82E34D90(Settings_82E34D90 *settings, Stream_82E34D90 *stream, Format_82E34D90 *format,
+                Duration_82E34D90 *duration)
 {
-  unsigned __int64 uVar1;
-  double dVar2;
-  double dVar3;
-  
-  uVar1 = 0;
-  if ((((param_1 == (int *)0x0) || (param_3 == (unsigned short *)0x0)) || (param_2 == 0)) ||
-     (param_4 == (float *)0x0)) {
-    return 0xffffffff80070057;
-  }
-  param_4[1] = -(_seed_nan);
-  dVar3 = (double)lbl_821AAD20;
-  *param_4 = lbl_821AAD20;
-  if (*param_1 != 0) {
-    if (param_1[1] == 0) {
-      dVar2 = (double)fn_82E34C68(param_1[5],*param_3);
-      *param_4 = (float)dVar2;
-    }
-    else {
-      uVar1 = fn_82E34AF8(*(unsigned int *)(param_3 + 0xc),*(unsigned int *)(param_2 + 4),*param_3);
-      if ((int)uVar1 < 0) {
-        return uVar1;
-      }
-    }
-    if ((double)*param_4 < dVar3) {
-      return 0xffffffff80070057;
-    }
-  }
-  return uVar1;
-}
+    int hr = 0;
 
+    if (settings == 0 || format == 0 || stream == 0 || duration == 0) {
+        return 0x80070057;
+    }
+    duration->frames = -1;
+    duration->seconds = 0.0f;
+    if (settings->useBitrate != 0) {
+        if (settings->constantBitrate == 0) {
+            duration->seconds = fn_82E34C68(settings->quality, format->formatTag);
+        } else {
+            hr = fn_82E34AF8(format->bytesPerSecond, stream->channels, format->formatTag,
+                             &duration->seconds);
+        }
+        if (hr >= 0 && duration->seconds < 0.0f) {
+            return 0x80070057;
+        }
+    }
+    return hr;
+}

@@ -1,53 +1,77 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_821CA820[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vcfsx(__vector4 v, int shift);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_82D3CAF0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
+typedef struct Transform_82D3CAF0 {
+    __vector4 col[4];           // 0x00 rotation columns, translation at col[3]
+} Transform_82D3CAF0;
+
+typedef struct BoxShape_82D3CAF0 {
+    char pad0[0x10];
+    float radius;               // 0x10
+    char pad14[0xc];
+    __vector4 halfExtents;      // 0x20
+} BoxShape_82D3CAF0;
+
+typedef struct Aabb_82D3CAF0 {
+    __vector4 min;              // 0x00
+    __vector4 max;              // 0x10
+} Aabb_82D3CAF0;
+
+extern const __vector4 lbl_821CA820;    /* abs mask */
+extern const __vector4 lbl_8209AB20;    /* sign mask */
+
+static __forceinline void CalcAabb(const Transform_82D3CAF0 *t, const __vector4 *halfExtents, float extraRadius, Aabb_82D3CAF0 *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v24, v25, v26, v27, v28, v29, v30, v31;
+    __vector4 xx, yy, zz, mx, a1, a2, extra, mn;
 
-    r11 = r3 + (32);
-    v11 = *(const __vector4 *)(r4);
-    r10 = 16;
-    f0 = (double)(*(const float *)(((char *)(r3) + (16))));
-    r9 = (unsigned int)&lbl_821CA820;
-    f13 = (double)(float)(f0 + f1);
-    r8 = ((unsigned int)stack) + (-16);
-    *(float *)((stack + (-16))) = (float)(f13);
-    r7 = (unsigned int)&lbl_821CA820;
-    v0 = *(const __vector4 *)(r11);
-    r11 = 32;
-    v13 = __vspltw(v0, 0x2);
-    v9 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    v12 = __vspltw(v0, 0x1);
-    r5 = (unsigned int)&lbl_8209AB20;
-    v10 = __vspltw(v0, 0x0);
-    v4 = *(const __vector4 *)(r8);
-    v0 = *(const __vector4 *)(r7);
-    v3 = __vspltw(v4, 0x0);
-    v8 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    v7 = __vmulfp(v12, v9);
-    v6 = __vmulfp(v13, v8);
-    r11 = (unsigned int)&lbl_8209AB20;
-    v5 = __vmulfp(v10, v11);
-    r3 = 48;
-    v13 = *(const __vector4 *)(r11);
-    v29 = *(const __vector4 *)(((const char *)(r4) + (48)));
-    v1 = __vand(v7, v0);
-    v2 = __vand(v6, v0);
-    v31 = __vand(v5, v0);
-    v30 = __vaddfp(v2, v3);
-    v28 = __vaddfp(v31, v1);
-    v27 = __vaddfp(v28, v30);
-    v26 = __vxor(v27, v13);
-    v25 = __vaddfp(v27, v29);
-    v24 = __vaddfp(v26, v29);
-    *(__vector4 *)(((const char *)(r6) + (16))) = v25;
-    *(__vector4 *)(r6) = v24;
-    return v1;
+    xx = __vspltw(*halfExtents, 0);
+    yy = __vspltw(*halfExtents, 1);
+    zz = __vspltw(*halfExtents, 2);
+    xx = __vmulfp(xx, t->col[0]);
+    yy = __vmulfp(yy, t->col[1]);
+    zz = __vmulfp(zz, t->col[2]);
+    mx = __vand(xx, lbl_821CA820);
+    a1 = __vand(yy, lbl_821CA820);
+    a2 = __vand(zz, lbl_821CA820);
+    extra.vector4_f32[0] = extraRadius;
+    extra = __vspltw(extra, 0);
+    mx = __vaddfp(mx, a1);
+    a2 = __vaddfp(a2, extra);
+    mx = __vaddfp(mx, a2);
+    mn = __vxor(mx, lbl_8209AB20);
+    {
+        __vector4 pos = t->col[3];
+        __vector4 hi = __vaddfp(mx, pos);
+        __vector4 lo = __vaddfp(mn, pos);
+        out->max = hi;
+        out->min = lo;
+    }
+}
+
+void fn_82D3CAF0(const BoxShape_82D3CAF0 *self, const Transform_82D3CAF0 *t, float tolerance, Aabb_82D3CAF0 *out)
+{
+    CalcAabb(t, &self->halfExtents, self->radius + tolerance, out);
 }

@@ -1,20 +1,21 @@
-extern unsigned int lbl_832642E0;
+typedef struct { int d[6]; } CS;
+extern void RtlEnterCriticalSection(CS *);
+extern void RtlLeaveCriticalSection(CS *);
+extern char *lbl_832642E0;
 
+typedef struct { int a; int count; char pad[0x20]; unsigned int flags; } P;
 
-__int64 fn_8302B1F0(int param_1)
-
+int fn_8302B1F0(P *p)
 {
-  __int64 lVar1;
-  __int64 lVar2;
-  
-  lVar1 = (unsigned __int64)lbl_832642E0 + 0x350;
-  if ((*(unsigned int *)(param_1 + 0x28) & 0x40000000) == 0) {
-    lVar1 = (unsigned __int64)lbl_832642E0 + 0x328;
+  CS *cs;
+  int n;
+  if ((p->flags & 0x40000000) != 0) {
+    cs = (CS *)(lbl_832642E0 + 0x350);
+  } else {
+    cs = (CS *)(lbl_832642E0 + 0x328);
   }
-  RtlEnterCriticalSection(lVar1);
-  lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 4) + 1;
-  *(int *)(param_1 + 4) = (int)lVar2;
-  RtlLeaveCriticalSection(lVar1);
-  return lVar2;
+  RtlEnterCriticalSection(cs);
+  n = ++p->count;
+  RtlLeaveCriticalSection(cs);
+  return n;
 }
-

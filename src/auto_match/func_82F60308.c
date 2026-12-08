@@ -1,65 +1,48 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82F60308 Item_82F60308;
+typedef struct { void *s0; void *s1; void (*release)(Item_82F60308 *); } VT_82F60308;
+struct Item_82F60308 { VT_82F60308 *vt; };
+typedef struct {
+  int f0;
+  unsigned char active;
+  char pad5[3];
+  int cap;
+  unsigned int count;
+  char pad10[0x1c - 0x10];
+  Item_82F60308 **items;
+  char pad20[4];
+  char sub[0xd4 - 0x24];
+  char cs[1];
+} Obj_82F60308;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern int fn_82F60C60(void *);
+extern void *memset(void *, int, unsigned int);
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_82F60C60();
-extern int memset();
-
-/* WARNING: Inlined function: __savegprlr_27 */
-
-int fn_82F60308(int param_1)
-
+int fn_82F60308(Obj_82F60308 *o)
 {
-  int *piVar1;
-  int iVar2;
-  int lVar3;
-  uint uVar4;
-  int iVar5;
-  
-  RtlEnterCriticalSection(param_1 + 0xd4);
-  iVar2 = (int)param_1;
-  if (*(char *)(iVar2 + 4) == '\0') {
-    lVar3 = -0x7ddbfbfc;
-  }
-  else {
-    lVar3 = param_1 + 0x24;
-    fn_82F60C60((int)lVar3);
-    if (-1 < lVar3) {
-      uVar4 = 0;
-      if (*(int *)(iVar2 + 0xc) > 0) {
-        iVar5 = 0;
+  int hr;
+  RtlEnterCriticalSection(o->cs);
+  if (o->active != 0) {
+    hr = fn_82F60C60(o->sub);
+    if (hr >= 0) {
+      unsigned int i = 0;
+      if (o->count > 0) {
+        int off = 0;
         do {
-          piVar1 = *(int **)(*(int *)(iVar2 + 0x1c) + iVar5);
-          if (piVar1 != (int *)0x0) {
-            (**(code **)(*piVar1 + 8))(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + iVar5));
+          int *it = *(int **)((char *)o->items + off);
+          if (it != 0) {
+            (*(void (**)(int))(*it + 8))(*(int *)((char *)o->items + off));
           }
-          uVar4 = uVar4 + 1;
-          iVar5 = iVar5 + 4;
-        } while (uVar4 < *(uint *)(iVar2 + 0xc));
+          i++;
+          off += 4;
+        } while (i < o->count);
       }
-      memset(*(undefined4 *)(iVar2 + 0x1c),0,*(int *)(iVar2 + 8) << 2);
-      *(undefined4 *)(iVar2 + 0xc) = 0;
+      memset(o->items, 0, o->cap << 2);
+      o->count = 0;
     }
+  } else {
+    hr = 0x82240404;
   }
-  RtlLeaveCriticalSection(param_1 + 0xd4);
-  return lVar3;
+  RtlLeaveCriticalSection(o->cs);
+  return hr;
 }

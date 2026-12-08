@@ -1,93 +1,116 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Desc_82ABC838 Desc_82ABC838;
+typedef struct Key_82ABC838 Key_82ABC838;
+typedef struct Table_82ABC838 Table_82ABC838;
+typedef struct Palette_82ABC838 Palette_82ABC838;
+typedef struct Constants_82ABCEC8 Constants_82ABCEC8;
+typedef struct Constants_82ABCF88 Constants_82ABCF88;
 
-extern void fn_82631400();
-extern int fn_82637088();
-extern int fn_82ABC838();
-extern int fn_82ABC940();
-extern void fn_82ABD6A8();
-extern int fn_82ABD710();
-extern unsigned int fn_82ABCEC8[];
-extern unsigned int fn_82ABCF88[];
+typedef struct Shader_82ABD8D8 {
+    unsigned int offset; /* 0x00 */
+    unsigned int height; /* 0x04 */
 
-void fn_82ABD8D8(unsigned int r3, unsigned int r4, unsigned int r5)
+    union {
+        unsigned int word;
+
+        struct {
+            unsigned int high : 8;
+            unsigned int max : 4;
+            unsigned int low : 20;
+        } bits;
+    } format; /* 0x08 */
+
+    unsigned int flags; /* 0x0c */
+    char pad10[4];
+    unsigned int inputs;      /* 0x14 */
+    unsigned int paletteSize; /* 0x18 */
+    int extra;                /* 0x1c */
+    unsigned int entries[1];  /* 0x20 */
+} Shader_82ABD8D8;
+
+extern void fn_82631400(unsigned int *, unsigned int *);
+extern Desc_82ABC838 *fn_82ABC838(Desc_82ABC838 *, int, unsigned int, unsigned int, unsigned int,
+                                  unsigned int, const Key_82ABC838 *, const Table_82ABC838 *,
+                                  const Palette_82ABC838 *, int, int);
+extern unsigned __int64 fn_82637088(unsigned int *, void *,
+                                    int (*)(Constants_82ABCEC8 *, unsigned int, unsigned int, unsigned int,
+                                            unsigned int *));
+extern unsigned __int64 fn_82ABD710(unsigned int *, void *, unsigned int,
+                                    int (*)(Constants_82ABCF88 *, unsigned int, unsigned int, unsigned int,
+                                            unsigned int, unsigned int *));
+extern void fn_82ABD6A8(int);
+extern void fn_82ABC940(unsigned int *, float *);
+extern int fn_82ABCEC8(Constants_82ABCEC8 *, unsigned int, unsigned int, unsigned int, unsigned int *);
+extern int fn_82ABCF88(Constants_82ABCF88 *, unsigned int, unsigned int, unsigned int, unsigned int,
+                       unsigned int *);
+
+int fn_82ABD8D8(unsigned int *self, int index, float *out)
 {
-    __declspec(align(16)) unsigned char stack[1328];
-    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int offsets[3];
+    unsigned int desc[0x474 / 4];
+    int mode;
+    int palette;
+    int extra;
+    Shader_82ABD8D8 *shader;
+    Shader_82ABD8D8 *plain;
+    unsigned int offset;
+    unsigned int width;
+    unsigned int height;
 
-    r30 = r4;
-    r4 = ((unsigned int)stack) + (112);
-    r31 = r3;
-    r27 = r5;
-    fn_82631400(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r28 = 0;
-    r29 = 0;
-    r4 = (r11 & 0x1u);
-    r11 = r30 + (3);
-    r3 = 0;
-    r11 = (r11 << 3);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    if (((r4) == (0))) goto L_82ABD938;
-    r11 = r11 + r31;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r10 = r10 + (9);
-    r10 = (r10 << 2);
-    r28 = r10 + r11;
-    goto L_82ABD940;
-L_82ABD938:
-    r3 = r11 + r31;
-    r11 = r3;
-L_82ABD940:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r7 = r10 + r9;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r4) != (0))) goto L_82ABD9A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r9 = ((r5 >> 20) & 0x0000000Fu);
-    r3 = r3 + (32);
-    r11 = ((r11 >> 5) & 0x0000001Fu);
-    r10 = 0;
-    if (((r11) == (0))) goto L_82ABD99C;
-L_82ABD978:
-    r30 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = ((r30 >> 8) & 0x0000000Fu);
-    if (((r9) > (r30))) goto L_82ABD98C;
-    r9 = r30;
-L_82ABD98C:
-    r10 = r10 + (1);
-    r3 = r3 + (4);
-    if (((r10) < (r11))) goto L_82ABD978;
-L_82ABD99C:
-    r5 = (r5 & 0xFF0FFFFFu) | ((((r9 << 20) | (r9 >> 12))) & 0x00F00000u);
-L_82ABD9A0:
-    r11 = 0;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r28);
-    r10 = 0;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r29);
-    r9 = 0;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_82ABC838(r3, r4, r5);
-    r11 = (unsigned int)&fn_82ABCEC8;
-    r4 = ((unsigned int)stack) + (128);
-    r5 = (unsigned int)&fn_82ABCEC8;
-    r3 = r31;
-    r3 = (unsigned int)fn_82637088(r3, r4, r5);
-    r11 = (unsigned int)&fn_82ABCF88;
-    r5 = 17;
-    r6 = (unsigned int)&fn_82ABCF88;
-    r4 = ((unsigned int)stack) + (128);
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABD710(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (128);
-    fn_82ABD6A8(r3);
-    r4 = r27;
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_82ABC940(r3, r4, r5);
-    r3 = 0;
-    return;
+    union {
+        unsigned int word;
+
+        struct {
+            unsigned int high : 8;
+            unsigned int max : 4;
+            unsigned int low : 20;
+        } bits;
+    } format;
+
+    unsigned int flags;
+
+    fn_82631400(self, offsets);
+    extra = 0;
+    plain = 0;
+    palette = 0;
+    mode = self[0] & 1;
+    if (mode) {
+        offset = self[(index + 3) * 2];
+        shader = (Shader_82ABD8D8 *)((char *)self + offset);
+        palette = (int)((char *)shader + (shader->paletteSize + 9) * 4);
+        extra = shader->extra;
+    } else {
+        offset = self[(index + 3) * 2];
+        plain = (Shader_82ABD8D8 *)((char *)self + offset);
+        shader = plain;
+    }
+
+    width = shader->offset + offsets[2];
+    height = shader->height;
+    format.word = shader->format.word;
+    flags = shader->flags;
+    if (!mode) {
+        unsigned int max = format.bits.max;
+        unsigned int count = (shader->inputs >> 5) & 31;
+        const unsigned int *entry = plain->entries;
+        unsigned int i;
+        i = 0;
+        if (count != 0) {
+            do {
+                unsigned int value = (*entry >> 8) & 15;
+                if (max <= value) {
+                    max = value;
+                }
+                ++i;
+                ++entry;
+            } while (i < count);
+        }
+        format.bits.max = max;
+    }
+
+    fn_82ABC838((Desc_82ABC838 *)desc, mode, format.word, flags, width, height, 0, 0, 0, extra, palette);
+    fn_82637088(self, desc, fn_82ABCEC8);
+    fn_82ABD710(self, desc, 0x11, fn_82ABCF88);
+    fn_82ABD6A8((int)desc);
+    fn_82ABC940(desc, out);
+    return 0;
 }

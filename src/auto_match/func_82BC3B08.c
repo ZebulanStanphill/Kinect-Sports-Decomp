@@ -1,16 +1,19 @@
-extern int fn_82BC33B0();
-extern unsigned int lbl_820E4190;
+struct Inst_82BC3B08 {
+    void *vtable;
+    int pad04[3];
+    int f10;
+    int f14;
+};
 
+extern void fn_82BC33B0(struct Inst_82BC3B08 *self, int op, void *ctx);
+extern char lbl_820E4190[];
 
-void fn_82BC3B08(unsigned __int64 param_1)
-
+/* Callers pass the opcode (0x80) in r4 as well; the constructor uses its own constant. */
+struct Inst_82BC3B08 *fn_82BC3B08(struct Inst_82BC3B08 *self, int op, void *ctx)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_82BC33B0(param_1,0x80);
-  puVar1[4] = 1;
-  *puVar1 = &lbl_820E4190;
-  puVar1[5] = 1;
-  return;
+    fn_82BC33B0(self, 0x80, ctx);
+    self->f10 = 1;
+    self->vtable = lbl_820E4190;
+    self->f14 = 1;
+    return self;
 }
-

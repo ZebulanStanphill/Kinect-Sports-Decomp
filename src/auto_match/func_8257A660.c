@@ -1,140 +1,151 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_90;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_82230360();
-extern int fn_822EC698();
-extern int fn_82536690();
-extern int fn_8257A580();
-extern int fn_8257A910();
-extern int fn_8257A9F0();
-extern int fn_8257AAC8();
-extern int fn_8257AB78();
-extern int fn_8265C9E0();
-extern int fn_8265CAA0();
-extern int fn_82F66570();
+typedef struct String_8257A660 {
+    union {
+        char buf[16];
+        char *ptr;
+    } bx;                  /* 0x00 */
+    unsigned int size;     /* 0x10 */
+    unsigned int capacity; /* 0x14 */
+    int unk18;             /* 0x18 */
+} String_8257A660;
 
+typedef struct StringVector_8257A660 {
+    String_8257A660 *first; /* 0x00 */
+    String_8257A660 *last;  /* 0x04 */
+    String_8257A660 *end;   /* 0x08 */
+    int unkc;               /* 0x0c */
+} StringVector_8257A660;
 
-unsigned __int64 fn_8257A660(int param_1,unsigned __int64 param_2)
+typedef struct MapNode_8257A660 {
+    struct MapNode_8257A660 *next; /* 0x00 */
+    struct MapNode_8257A660 *prev; /* 0x04 */
+    String_8257A660 key;           /* 0x08 */
+} MapNode_8257A660;
 
+struct IniFile_8257A660;
+
+typedef struct IniSection_8257A660 {
+    struct IniFile_8257A660 *owner; /* 0x00 */
+    String_8257A660 name;           /* 0x04 */
+    int keys[3];                    /* 0x20 */
+    int unk2c;                      /* 0x2c */
+    int lines[3];                   /* 0x30 */
+    int unk3c;                      /* 0x3c */
+} IniSection_8257A660;
+
+typedef struct IniFile_8257A660 {
+    char pad0[0x10];                /* 0x00 */
+    StringVector_8257A660 lines;    /* 0x10 */
+    char values[0x2c];              /* 0x20 */
+    IniSection_8257A660 *section;   /* 0x4c */
+} IniFile_8257A660;
+
+extern char *strchr(const char *s, int c);
+extern unsigned int strlen(const char *s);
+extern void fn_82230110(String_8257A660 *s, const char *text);
+extern void fn_82230300(String_8257A660 *s, int built, unsigned int size);
+extern void fn_82230360(String_8257A660 *s, const char *text, unsigned int count);
+extern void fn_822EC698(StringVector_8257A660 *v, String_8257A660 *s);
+extern void fn_82536690(IniFile_8257A660 *self, IniSection_8257A660 **section);
+extern unsigned int fn_8257A580(const char *line);
+extern char *fn_8257A910(const char *text);
+extern void fn_8257A9F0(int *list, const char **text);
+extern String_8257A660 *fn_8257AAC8(void *map, String_8257A660 *key);
+extern void fn_8257AB78(MapNode_8257A660 **out, void *map, String_8257A660 *key);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_8265CAA0(void *p);
+
+static __forceinline const char *CStr(String_8257A660 *s)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  int iVar6;
-  unsigned __int64 uVar3;
-  int *piVar7;
-  unsigned __int64 uVar4;
-  char *pcVar8;
-  unsigned __int64 uVar5;
-  char *pcVar9;
-  unsigned int *puVar10;
-  unsigned int *apuStack_a0 [4];
-  unsigned char auStack_90 [32];
-  unsigned char auStack_70 [32];
-  unsigned char auStack_50 [80];
-  
-  if ((param_2 & 0xffffffff) == 0) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    iVar6 = fn_8257A580(param_2);
-    uVar2 = 0;
-    if (iVar6 != 0) {
-      cVar1 = *(char *)param_2;
-      if (cVar1 != ';') {
-        if (cVar1 == '[') {
-          param_2 = param_2 + 1;
-          uVar3 = fn_82F66570(param_2,0x5d);
-          if ((uVar3 == 0) || ((uVar3 & 0xffffffff) == (param_2 & 0xffffffff))) {
-            uVar2 = 0xb;
-          }
-          else {
-            *(unsigned char *)uVar3 = 0;
-            piVar7 = (int *)fn_8265C9E0(0x40);
-            if (piVar7 == (int *)0x0) {
-              piVar7 = (int *)0x0;
-            }
-            else {
-              *piVar7 = param_1;
-              fn_82230110(piVar7 + 1,param_2);
-              piVar7[8] = 0;
-              piVar7[9] = 0;
-              piVar7[10] = 0;
-              piVar7[0xc] = 0;
-              piVar7[0xd] = 0;
-              piVar7[0xe] = 0;
-            }
-            *(int **)(param_1 + 0x4c) = piVar7;
-            fn_82536690(param_1,param_1 + 0x4c);
-          }
-        }
-        else {
-          fn_82230110(auStack_90,param_2);
-          fn_822EC698(param_1 + 0x10,auStack_90);
-          fn_82230300(auStack_90,1,0);
-          if ((unsigned __int64)*(unsigned int *)(param_1 + 0x4c) != 0) {
-            apuStack_a0[0] = (unsigned int *)(*(int *)(param_1 + 0x14) + -0x1c);
-            if (0xf < *(unsigned int *)(*(int *)(param_1 + 0x14) + -8)) {
-              apuStack_a0[0] = (unsigned int *)*apuStack_a0[0];
-            }
-            fn_8257A9F0((unsigned __int64)*(unsigned int *)(param_1 + 0x4c) + 0x30,apuStack_a0);
-          }
-          uVar4 = fn_82F66570(param_2,0x3d);
-          uVar3 = param_2;
-          do {
-            pcVar8 = (char *)uVar3;
-            uVar3 = uVar3 + 1;
-          } while (*pcVar8 != '\0');
-          if ((((uVar4 & 0xffffffff) == 0) || ((__int64)(uVar4 - param_2) < 1)) ||
-             (((int)uVar3 - (int)(char *)param_2) + -1 <= (int)(uVar4 - param_2))) {
-            uVar4 = 0;
-          }
-          if ((uVar4 & 0xffffffff) != 0) {
-            *(unsigned char *)uVar4 = 0;
-            uVar3 = fn_8257A910(param_2);
-            if (uVar4 + 1 == 0) {
-              pcVar8 = (char *)0x0;
-            }
-            else {
-              pcVar8 = (char *)fn_8257A910(uVar4 + 1);
-            }
-            if (((uVar3 & 0xffffffff) == 0) || (pcVar8 == (char *)0x0)) {
-              uVar2 = 0xb;
-            }
-            else {
-              fn_82230110(auStack_70,uVar3);
-              uVar5 = fn_8257AAC8(param_1 + 0x20,auStack_70);
-              pcVar9 = pcVar8;
-              do {
-                cVar1 = *pcVar9;
-                pcVar9 = pcVar9 + 1;
-              } while (cVar1 != '\0');
-              fn_82230360(uVar5,pcVar8,pcVar9 + (-1 - (int)pcVar8));
-              fn_82230300(auStack_70,1,0);
-              if (*(int *)(param_1 + 0x4c) != 0) {
-                fn_82230110(auStack_50,uVar3);
-                fn_8257AB78(apuStack_a0,param_1 + 0x20,auStack_50);
-                fn_82230300(auStack_50,1,0);
-                puVar10 = apuStack_a0[0] + 2;
-                if (0xf < (unsigned int)apuStack_a0[0][7]) {
-                  puVar10 = (unsigned int *)*puVar10;
-                }
-                apuStack_a0[0] = puVar10;
-                fn_8257A9F0((unsigned __int64)*(unsigned int *)(param_1 + 0x4c) + 0x20,apuStack_a0);
-              }
-            }
-            if ((uVar3 & 0xffffffff) != 0) {
-              fn_8265CAA0(uVar3);
-            }
-            if (pcVar8 != (char *)0x0) {
-              fn_8265CAA0(pcVar8);
-            }
-          }
-        }
-      }
-    }
-  }
-  return uVar2;
+    return s->capacity >= 16 ? s->bx.ptr : s->bx.buf;
 }
 
+static __forceinline IniSection_8257A660 *NewSection(IniFile_8257A660 *owner, const char *name)
+{
+    IniSection_8257A660 *section = (IniSection_8257A660 *)fn_8265C9E0(0x40);
+    if (section == 0)
+        return 0;
+    section->owner = owner;
+    fn_82230110(&section->name, name);
+    section->keys[0] = 0;
+    section->keys[1] = 0;
+    section->keys[2] = 0;
+    section->lines[0] = 0;
+    section->lines[1] = 0;
+    section->lines[2] = 0;
+    return section;
+}
+
+static __forceinline char *Trim(const char *text)
+{
+    if (text == 0)
+        return 0;
+    return fn_8257A910(text);
+}
+
+int fn_8257A660(IniFile_8257A660 *self, char *line)
+{
+    int result;
+
+    if (line == 0)
+        return 0x80070057;
+    result = 0;
+    if (fn_8257A580(line) != 0 && *line != ';') {
+        if (*line == '[') {
+            char *name = line + 1;
+            char *close = strchr(name, ']');
+            if (close == 0 || close == name) {
+                result = 11;
+            } else {
+                *close = 0;
+                self->section = NewSection(self, name);
+                fn_82536690(self, &self->section);
+            }
+        } else {
+            String_8257A660 text;
+            const char *str;
+            char *equals;
+            int length;
+
+            fn_82230110(&text, line);
+            fn_822EC698(&self->lines, &text);
+            fn_82230300(&text, 1, 0);
+            if (self->section != 0) {
+                str = CStr(self->lines.last - 1);
+                fn_8257A9F0(self->section->lines, &str);
+            }
+            equals = strchr(line, '=');
+            length = strlen(line);
+            if (equals == 0 || equals - line <= 0 || equals - line >= length)
+                equals = 0;
+            if (equals != 0) {
+                char *key;
+                char *value;
+
+                *equals = 0;
+                key = Trim(line);
+                value = Trim(equals + 1);
+                if (key != 0 && value != 0) {
+                    String_8257A660 keyString;
+                    fn_82230110(&keyString, key);
+                    fn_82230360(fn_8257AAC8(self->values, &keyString), value, strlen(value));
+                    fn_82230300(&keyString, 1, 0);
+                    if (self->section != 0) {
+                        MapNode_8257A660 *node;
+                        fn_82230110(&keyString, key);
+                        fn_8257AB78(&node, self->values, &keyString);
+                        fn_82230300(&keyString, 1, 0);
+                        str = CStr(&node->key);
+                        fn_8257A9F0(self->section->keys, &str);
+                    }
+                } else {
+                    result = 11;
+                }
+                if (key != 0)
+                    fn_8265CAA0(key);
+                if (value != 0)
+                    fn_8265CAA0(value);
+            }
+        }
+    }
+    return result;
+}

@@ -1,48 +1,48 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-extern int fn_8267BED0();
-extern int fn_826A68D8();
-extern int fn_826A91F0();
-extern int fn_826E7430();
-extern int fn_826E7458();
-extern int fn_826E7A08();
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+struct Buffer_826A9798 {
+    int unused[2];
+    unsigned char *bytes; /* 0x08 */
+    unsigned int size;    /* 0x0c */
+};
 
+struct Output_826A9798 {
+    void *stream;
+    unsigned int mode;
+};
 
-void fn_826A9798(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern unsigned char *fn_8267BED0(struct Buffer_826A9798 *self, unsigned int size, int flags);
+extern void fn_826E7A08(void *output, const unsigned char *bytes, unsigned int size);
+extern unsigned char fn_826E7458(void *output);
+extern void *fn_826E7430(void *output);
+extern void fn_826A68D8(struct Output_826A9798 *output, const char *format, ...);
+extern void fn_826A91F0(void *output, const char *format, ...);
 
+void fn_826A9798(struct Buffer_826A9798 *self, void *output, unsigned int size)
 {
-  unsigned char bVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  char cVar4;
-  int iVar5;
-  int iVar6;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
-
-  
-  *(int *)(param_1 + 0xc) = (int)param_3;
-  uVar3 = fn_8267BED0(param_1,param_3,0);
-  *(int *)(param_1 + 8) = (int)uVar3;
-  fn_826E7A08(param_2,uVar3,*(unsigned int *)(param_1 + 0xc));
-  cVar4 = fn_826E7458(param_2);
-  if (cVar4 != '\0') {
-    iVar2 = *(int *)(param_1 + 8);
-    stack_pair_40.second = 0x33;
-    iVar5 = 0;
-    do {
-      bVar1 = *(unsigned char *)(iVar2 + iVar5);
-      iVar6 = iVar5 + 1;
-      if ((bVar1 & 0x80) != 0) {
-        iVar6 = (unsigned int)CONCAT11(*(unsigned char *)(iVar2 + iVar6 + 1),*(unsigned char *)(iVar2 + iVar6)) +
-                iVar5 + 3;
-      }
-      fn_826A91F0(param_2,0xffffffff820072ac,iVar5);
-      stack_pair_40.first = fn_826E7430(param_2);
-      fn_826A68D8(&stack_pair_40.first,0xffffffff820071ac);
-      iVar5 = iVar6;
-    } while (bVar1 != 0);
-  }
-  return;
+    unsigned char *bytes;
+    self->size = size;
+    bytes = fn_8267BED0(self, size, 0);
+    self->bytes = bytes;
+    fn_826E7A08(output, bytes, self->size);
+    if (fn_826E7458(output)) {
+        struct Output_826A9798 target;
+        unsigned char *data;
+        unsigned int index = 0;
+        unsigned char opcode;
+        data = self->bytes;
+        target.mode = 0x33;
+        do {
+            unsigned int start = index;
+            unsigned char current = data[index];
+            ++index;
+            opcode = current;
+            if ((current & 0x80) != 0) {
+                int length = (data[index + 1] << 8) | data[index];
+                index += 2;
+                index += length & 0xffff;
+            }
+            fn_826A91F0(output, "%4d\t", start);
+            target.stream = fn_826E7430(output);
+            fn_826A68D8(&target, "<disasm is disabled>\n");
+        } while (opcode != 0);
+    }
 }
-

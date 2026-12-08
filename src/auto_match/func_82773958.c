@@ -1,32 +1,32 @@
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern int fn_82F68CC0();
-extern unsigned int lbl_831E7E64;
+typedef struct {
+  char *data;       /* 0 */
+  unsigned len;     /* 4 */
+  char *inl;        /* 8 */
+  unsigned cap;     /* 0xc */
+} WStr_82773958;
+extern unsigned char *fn_8267B890(void *, unsigned, int);
+extern void fn_8267BE38(void *);
+extern void *memcpy(void *, const void *, unsigned);
+extern void *lbl_831E7E64;
 
-
-unsigned __int64 fn_82773958(int *param_1,unsigned int param_2)
-
+int fn_82773958(WStr_82773958 *s, unsigned n)
 {
-  int iVar1;
-  
-  if (((unsigned int)param_1[1] < param_2) && ((unsigned int)param_1[3] <= param_2)) {
-    iVar1 = fn_8267B890(lbl_831E7E64,param_2 * 2 + 2,0);
-    if (iVar1 == 0) {
-      return 0;
+  unsigned char *p;
+  if (n > s->len && n >= s->cap) {
+    p = fn_8267B890(lbl_831E7E64, n * 2 + 2, 0);
+    if (p != 0) {
+    if (s->data != 0) {
+      memcpy(p, s->data, (s->len + 1) * 2);
     }
-    if (*param_1 != 0) {
-      fn_82F68CC0(iVar1,*param_1,((unsigned __int64)(unsigned int)param_1[1] + 1 & 0x7fffffff) << 1);
+    *(unsigned short *)(p + n * 2) = 0;
+    if (s->data != s->inl && s->data != 0) {
+      fn_8267BE38(s->data);
     }
-    *(unsigned short *)(param_2 * 2 + iVar1) = 0;
-    if ((*param_1 != param_1[2]) && (*param_1 != 0)) {
-      fn_8267BE38();
-    }
-    *param_1 = iVar1;
+    s->data = (char *)p;
+    } else return 0;
+  } else if (s->data != 0) {
+    *(unsigned short *)(s->data + n * 2) = 0;
   }
-  else if (*param_1 != 0) {
-    *(unsigned short *)(param_2 * 2 + *param_1) = 0;
-  }
-  param_1[1] = param_2;
+  s->len = n;
   return 1;
 }
-

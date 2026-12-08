@@ -1,44 +1,61 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float lbl_82132D70;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82D09330(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+extern const __vector4 lbl_82132D70;    /* (0.5, 0.5, 0.5, 0.5) */
+
+static __forceinline __vector4 SimdReal(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10;
-    double f0, f13;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(r5);
-    r10 = (unsigned int)&lbl_82132D70;
-    v12 = __vsubfp(v13, v0);
-    r8 = (unsigned int)&lbl_82132D70;
-    v11 = __vspltisw(0x0);
-    r7 = ((unsigned int)stack) + (-16);
-    v10 = __lvlx((const void *)(r9), (int)(0));
-    v9 = v11;
-    v8 = __vspltw(v10, 0x0);
-    v13 = *(const __vector4 *)(r8);
-    v7 = __vmulfp(v12, v8);
-    v6 = __vmsum3fp(v7, v7);
-    v5 = __vaddfp(v0, v7);
-    v0 = __vrsqrtefp(v6);
-    v7 = __vcmpeqfp(v11, v6);
-    v10 = __vmulfp(v6, v13);
-    v11 = __vmulfp(v0, v0);
-    v8 = __vnmsubfp(v10, v11, v13);
-    v0 = __vmaddfp(v0, v8, v0);
-    v12 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v10, v12, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v9, v7);
-    v4 = __vmulfp(v6, v13);
-    __stvewx(v4, (void *)(r7), (int)(0));
-    f0 = (double)(*(const float *)((stack + (-16))));
-    f13 = (double)(float)(f0 + f1);
-    *(__vector4 *)(r3) = v5;
-    *(float *)(((char *)(r3) + (12))) = (float)(f13);
-    return;
+static __forceinline float GetReal(__vector4 v)
+{
+    float r;
+    __stvewx(v, &r, 0);
+    return r;
+}
+
+static __forceinline __vector4 InvSqrt(__vector4 r)
+{
+    __vector4 zero = __vspltisw(0);
+    __vector4 e = __vrsqrtefp(r);
+    __vector4 hr = __vmulfp(r, lbl_82132D70);
+    __vector4 mask = __vcmpeqfp(zero, r);
+
+    e = __vmaddfp(e, __vnmsubfp(hr, __vmulfp(e, e), lbl_82132D70), e);
+    e = __vmaddfp(e, __vnmsubfp(hr, __vmulfp(e, e), lbl_82132D70), e);
+    return __vsel(e, zero, mask);
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 lengthSquared = __vmsum3fp(v, v);
+    return __vmulfp(lengthSquared, InvSqrt(lengthSquared));
+}
+
+void fn_82D09330(__vector4 *sphere, const __vector4 *a, const __vector4 *b, float extraRadius)
+{
+    __vector4 h = SimdReal(0.5f);
+    __vector4 half = __vmulfp(__vsubfp(*b, *a), h);
+    __vector4 center = __vaddfp(*a, half);
+    float radius = GetReal(Length3(half)) + extraRadius;
+
+    *sphere = center;
+    sphere->vector4_f32[3] = radius;
 }

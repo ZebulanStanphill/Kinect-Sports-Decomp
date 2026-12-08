@@ -1,41 +1,25 @@
-extern int fn_82F65B18();
-extern int fn_82F66A80();
+typedef struct { char *p; unsigned n; } Str_826F0360;
+extern int isdigit(int c);
+extern int fn_82F65B18(const char *s);
 
-
-unsigned __int64 fn_826F0360(int *param_1,unsigned __int64 param_2,char param_3)
-
+int fn_826F0360(Str_826F0360 *s, int def, char delim)
 {
-  unsigned char *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  
-  puVar1 = (unsigned char *)*param_1;
-  uVar3 = 0;
-  if (param_1[1] != 0) {
-    do {
-      if ((puVar1[uVar3] == '\0') || (puVar1[uVar3] == param_3)) break;
-      uVar3 = uVar3 + 1;
-    } while (uVar3 < (unsigned int)param_1[1]);
+  unsigned i = 0;
+  char *p = s->p;
+  unsigned j, n, k;
+  for (; i < s->n; i++) {
+    if (p[i] == 0 || p[i] == delim) break;
   }
-  if (((uVar3 != 0) && (puVar1 != (unsigned char *)0x0)) && (iVar2 = fn_82F66A80(*puVar1), iVar2 != 0)
-     ) {
-    uVar4 = 1;
-    if (1 < uVar3) {
-      do {
-        iVar2 = fn_82F66A80(puVar1[uVar4]);
-        if (iVar2 == 0) break;
-        uVar4 = uVar4 + 1;
-      } while (uVar4 < uVar3);
+  if (i != 0 && p != 0 && isdigit(*p) != 0) {
+    for (j = 1; j < i; j++) {
+      if (isdigit(p[j]) == 0) break;
     }
-    uVar3 = param_1[1];
-    if (uVar3 < uVar4) {
-      uVar4 = uVar3;
-    }
-    param_1[1] = uVar3 - uVar4;
-    *param_1 = *param_1 + uVar4;
-    param_2 = fn_82F65B18(puVar1);
+    n = s->n;
+    k = j;
+    if (n < j) k = n;
+    s->n = n - k;
+    s->p = s->p + k;
+    return fn_82F65B18(p);
   }
-  return param_2;
+  return def;
 }
-

@@ -1,201 +1,213 @@
-#define TBLr 0
-extern int fn_82CE5410();
-extern int fn_82D02610();
-extern int fn_82DBA1E0();
-extern int fn_83088518();
-extern int fn_830885D0();
-extern int fn_83088640();
-extern unsigned int iStack_74;
-extern unsigned int iStack_80;
-extern unsigned int iStack_84;
-extern unsigned int iStack_90;
-extern unsigned int lbl_8202CF7C;
+typedef struct Aabb_82DA4850 { unsigned int v[8]; } Aabb_82DA4850;
+
+typedef struct Sub_82DA4850 {
+  int pad0[5];
+  int f14[3];
+  Aabb_82DA4850 aabb;
+} Sub_82DA4850;
+
+typedef struct Obj_82DA4850 {
+  int pad0[4];
+  Sub_82DA4850 sub;
+} Obj_82DA4850;
+
+typedef struct Arr_82DA4850 {
+  int data;
+  int size;
+  int cap;
+  int mark;
+} Arr_82DA4850;
+
+struct Heap_82DA4850;
+typedef struct HeapVt_82DA4850 {
+  void *s0[4];
+  void (*Free)(struct Heap_82DA4850 *, int, int, int);
+  void *s14[4];
+  unsigned char (*Check)(struct Heap_82DA4850 *, unsigned int);
+} HeapVt_82DA4850;
+typedef struct Heap_82DA4850 { HeapVt_82DA4850 *vt; } Heap_82DA4850;
+
+typedef struct Alloc_82DA4850 {
+  int top;
+  int pad4[3];
+  Heap_82DA4850 *heap;
+} Alloc_82DA4850;
+
+struct Sweep_82DA4850;
+typedef struct SweepVt_82DA4850 {
+  void *s0[11];
+  void (*Run)(struct Sweep_82DA4850 *, void **, Aabb_82DA4850 *, unsigned int,
+              Arr_82DA4850 *, Arr_82DA4850 *);
+} SweepVt_82DA4850;
+typedef struct Sweep_82DA4850 { SweepVt_82DA4850 *vt; } Sweep_82DA4850;
+
+typedef struct Ctx_82DA4850 {
+  char pad0[0x58];
+  Sweep_82DA4850 *sweep;
+  int pad5c[2];
+  int f64;
+  int pad68[4];
+  int f78;
+  char *f7c;
+  char pad80[0x2bc];
+  unsigned int count;
+} Ctx_82DA4850;
+
+typedef struct ProfCtx_82DA4850 {
+  int pad0;
+  int *cur;
+  int pad8;
+  int *end;
+} ProfCtx_82DA4850;
+
+extern void *KeTlsGetValue(unsigned int);
+unsigned __int64 __mftb(void);
 extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
+extern Alloc_82DA4850 *fn_82CE5410(void);
+extern void fn_82D02610(int);
+extern void fn_82DBA1E0(int, Obj_82DA4850 **, int);
+extern void fn_83088518(int, int, int, char *);
+extern void fn_830885D0(int, int, int);
+extern void fn_83088640(Arr_82DA4850 *, Arr_82DA4850 *);
 
-
-void fn_82DA4850(int *param_1,unsigned __int64 param_2,int param_3)
-
+static __forceinline void Prof_82DA4850(const char *name)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  char cVar8;
-  int iVar7;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  __int64 lVar11;
-  int iVar12;
-  unsigned __int64 uVar13;
-  __int64 lVar14;
-  int aiStack_a0 [4];
-  struct { int first; unsigned int second; } stack_pair_90;
-
-  unsigned int uStack_88;
-  int iStack_84;
-  struct { int first; unsigned int second; } stack_pair_80;
-
-  unsigned int uStack_78;
-  int iStack_74;
-
-  iVar4 = KeTlsGetValue(lbl_8323B4A0);
-  puVar10 = *(unsigned int **)(iVar4 + 4);
-  if (puVar10 < *(unsigned int **)(iVar4 + 0xc)) {
-    *puVar10 = "LtBroadPhase";
-    puVar10[3] = "StInitMem";
-    uVar3 = TBLr;
-    puVar10[1] = (int)uVar3;
-    *(unsigned int **)(iVar4 + 4) = puVar10 + 4;
+  ProfCtx_82DA4850 *c = (ProfCtx_82DA4850 *)KeTlsGetValue(lbl_8323B4A0);
+  int *p = c->cur;
+  if (p < c->end) {
+    p[0] = (int)name;
+    p[1] = (int)__mftb();
+    c->cur = p + 3;
   }
-  uVar1 = *(unsigned int *)(param_3 + 0x33c);
-  stack_pair_80.first = 0;
-  stack_pair_80.second = 0;
-  uStack_78 = 0x80000000;
-  piVar5 = (int *)fn_82CE5410();
-  uStack_78 = uVar1 | 0x80000000;
-  stack_pair_80.first = *piVar5;
-  *piVar5 = (uVar1 * 8 + 0x7f & 0xffffff80) + stack_pair_80.first;
-  stack_pair_90.first = 0;
-  stack_pair_90.second = 0;
-  uStack_88 = 0x80000000;
-  uVar1 = *(unsigned int *)(param_3 + 0x33c);
-  iStack_74 = stack_pair_80.first;
-  piVar5 = (int *)fn_82CE5410();
-  uStack_88 = uVar1 | 0x80000000;
-  stack_pair_90.first = *piVar5;
-  *piVar5 = (uVar1 * 8 + 0x7f & 0xffffff80) + stack_pair_90.first;
-  iStack_84 = stack_pair_90.first;
-  piVar5 = (int *)fn_82CE5410();
-  iVar4 = *piVar5;
-  *piVar5 = ((int)((param_2 & 0xffffffff) << 5) + 0x7fU & 0xffffff80) + iVar4;
-  piVar5 = (int *)fn_82CE5410();
-  iVar7 = *piVar5;
-  *piVar5 = ((int)((param_2 & 0xffffffff) << 2) + 0x7fU & 0xffffff80) + iVar7;
-  iVar6 = KeTlsGetValue(lbl_8323B4A0);
-  puVar10 = *(unsigned int **)(iVar6 + 4);
-  if (puVar10 < *(unsigned int **)(iVar6 + 0xc)) {
-    *puVar10 = "StCalcAabbs";
-    uVar3 = TBLr;
-    puVar10[1] = (int)uVar3;
-    *(unsigned int **)(iVar6 + 4) = puVar10 + 3;
+}
+
+static __forceinline void ArrDestroy_82DA4850(Arr_82DA4850 *s)
+{
+  int mark = s->mark;
+  Heap_82DA4850 *h;
+  s->size = (mark != s->data) ? s->size : 0;
+  fn_82CE5410()->top = mark;
+  h = fn_82CE5410()->heap;
+  s->size = 0;
+  if ((s->cap & (int)0x80000000) == 0) {
+    h->vt->Free(h, s->data, s->cap & 0x3fffffff, 8);
   }
-  lVar11 = param_2 - 1;
-  if (-1 < lVar11) {
-    iVar6 = iVar7 - (int)param_1;
-    iVar12 = iVar4;
-    do {
-      iVar2 = *param_1;
-      *(int *)(iVar6 + (int)param_1) = iVar2 + 0x24;
-      aiStack_a0[0] = iVar2;
-      if (*(unsigned int *)(iVar2 + 0x40) < *(unsigned int *)(iVar2 + 0x30)) {
-        fn_82DBA1E0(*(unsigned int *)(param_3 + 0x78),aiStack_a0,1);
+  s->data = 0;
+  s->cap = 0x80000000;
+}
+
+/* hkMemUtil::memCpy16-style copy: quadwords as four words each. */
+static __forceinline void MemCpy16_82DA4850(void *dst, const void *src, int size)
+{
+  const unsigned int *src32 = (const unsigned int *)src;
+  unsigned int *dst32 = (unsigned int *)dst;
+  int n = size / 16;
+  do {
+    dst32[0] = src32[0];
+    dst32[1] = src32[1];
+    dst32[2] = src32[2];
+    dst32[3] = src32[3];
+    dst32 += 4;
+    src32 += 4;
+  } while (--n);
+}
+
+void fn_82DA4850(Obj_82DA4850 **objs, unsigned int n, Ctx_82DA4850 *ctx)
+{
+  ProfCtx_82DA4850 *c;
+  int *p;
+  Alloc_82DA4850 *a;
+  unsigned int cnt;
+  int base;
+  Arr_82DA4850 s70;
+  Arr_82DA4850 s60;
+  Aabb_82DA4850 *boxes;
+  void **ptrs;
+  int i;
+  unsigned int tmp2;
+
+  c = (ProfCtx_82DA4850 *)KeTlsGetValue(lbl_8323B4A0);
+  p = c->cur;
+  if (p < c->end) {
+    p[0] = (int)"LtBroadPhase";
+    p[3] = (int)"StInitMem";
+    p[1] = (int)__mftb();
+    c->cur = p + 4;
+  }
+
+  s70.data = 0;
+  s70.size = 0;
+  s70.cap = 0x80000000;
+  cnt = ctx->count;
+  a = fn_82CE5410();
+  base = a->top;
+  a->top = ((cnt * 8 + 0x7f) & ~0x7f) + base;
+  s70.data = base;
+  tmp2 = cnt | 0x80000000;
+  cnt = ctx->count;
+  s70.cap = tmp2;
+
+  s70.mark = base;
+  s60.data = 0;
+  s60.size = 0;
+  s60.cap = 0x80000000;
+  a = fn_82CE5410();
+  base = a->top;
+  a->top = ((cnt * 8 + 0x7f) & ~0x7f) + base;
+  s60.data = base;
+  s60.cap = cnt | 0x80000000;
+  s60.mark = base;
+
+  a = fn_82CE5410();
+  boxes = (Aabb_82DA4850 *)a->top;
+  a->top = ((n * 32 + 0x7f) & ~0x7f) + (int)boxes;
+  a = fn_82CE5410();
+  ptrs = (void **)a->top;
+  a->top = ((n * 4 + 0x7f) & ~0x7f) + (int)ptrs;
+
+  Prof_82DA4850("StCalcAabbs");
+  {
+    Aabb_82DA4850 *box = boxes;
+    void **pp = ptrs;
+    for (i = n - 1; i >= 0; i--) {
+      Obj_82DA4850 *obj = *objs;
+      Sub_82DA4850 *s = &obj->sub;
+      Obj_82DA4850 *tmp;
+      *pp = s->f14;
+      tmp = obj;
+      if (s->aabb.v[4] < s->aabb.v[0]) {
+        fn_82DBA1E0(ctx->f78, &tmp, 1);
       }
-      puVar10 = (unsigned int *)(iVar2 + 0x2c);
-      puVar9 = (unsigned int *)(iVar12 + -4);
-      lVar14 = 2;
-      do {
-        puVar9[1] = puVar10[1];
-        puVar9[2] = puVar10[2];
-        puVar9[3] = puVar10[3];
-        puVar10 = puVar10 + 4;
-        puVar9 = puVar9 + 4;
-        *puVar9 = *puVar10;
-        lVar14 = lVar14 + -1;
-      } while (lVar14 != 0);
-      lVar11 = lVar11 + -1;
-      iVar12 = iVar12 + 0x20;
-      param_1 = param_1 + 1;
-    } while (-1 < lVar11);
-  }
-  iVar6 = KeTlsGetValue(lbl_8323B4A0);
-  puVar10 = *(unsigned int **)(iVar6 + 4);
-  if (puVar10 < *(unsigned int **)(iVar6 + 0xc)) {
-    *puVar10 = "St3AxisSweep";
-    uVar3 = TBLr;
-    puVar10[1] = (int)uVar3;
-    *(unsigned int **)(iVar6 + 4) = puVar10 + 3;
-  }
-  (**(int (***)())(**(int **)(param_3 + 0x58) + 0x2c))
-            (*(int **)(param_3 + 0x58),iVar7,iVar4,param_2,&stack_pair_80.first,&stack_pair_90.first);
-  piVar5 = (int *)fn_82CE5410();
-  *piVar5 = iVar7;
-  piVar5 = (int *)fn_82CE5410();
-  *piVar5 = iVar4;
-  if ((unsigned __int64)stack_pair_90.second + (unsigned __int64)stack_pair_80.second != 0) {
-    iVar4 = KeTlsGetValue(lbl_8323B4A0);
-    puVar10 = *(unsigned int **)(iVar4 + 4);
-    if (puVar10 < *(unsigned int **)(iVar4 + 0xc)) {
-      *puVar10 = "StRemoveDup";
-      uVar3 = TBLr;
-      puVar10[1] = (int)uVar3;
-      *(unsigned int **)(iVar4 + 4) = puVar10 + 3;
+      MemCpy16_82DA4850(box, &s->aabb, sizeof(Aabb_82DA4850));
+      box++;
+      objs++;
+      pp++;
     }
-    fn_83088640(&stack_pair_80.first,&stack_pair_90.first);
-    iVar4 = KeTlsGetValue(lbl_8323B4A0);
-    puVar10 = *(unsigned int **)(iVar4 + 4);
-    if (puVar10 < *(unsigned int **)(iVar4 + 0xc)) {
-      *puVar10 = "StRemoveAgt";
-      uVar3 = TBLr;
-      puVar10[1] = (int)uVar3;
-      *(unsigned int **)(iVar4 + 4) = puVar10 + 3;
-    }
-    fn_830885D0(*(unsigned int *)(param_3 + 100),stack_pair_90.first,stack_pair_90.second);
-    uVar1 = stack_pair_80.second;
-    uVar13 = (unsigned __int64)stack_pair_80.second;
-    iVar4 = fn_82CE5410();
-    cVar8 = (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x24))
-                      (*(int **)(iVar4 + 0x10),
-                       (uVar13 + ((unsigned __int64)uVar1 & 0x3fffffff) * 4 & 0x1ffffff) << 7);
-    if (cVar8 == '\0') {
+  }
+
+  Prof_82DA4850("St3AxisSweep");
+  ctx->sweep->vt->Run(ctx->sweep, ptrs, boxes, n, &s70, &s60);
+  fn_82CE5410()->top = (int)ptrs;
+  fn_82CE5410()->top = (int)boxes;
+
+  if (s60.size + s70.size > 0) {
+    unsigned int m;
+    Heap_82DA4850 *h;
+    Prof_82DA4850("StRemoveDup");
+    fn_83088640(&s70, &s60);
+    Prof_82DA4850("StRemoveAgt");
+    fn_830885D0(ctx->f64, s60.data, s60.size);
+    m = s70.size;
+    h = fn_82CE5410()->heap;
+    if (h->vt->Check(h, (m + m * 4) * 128) == 0) {
       fn_82D02610(1);
-    }
-    else {
-      iVar4 = KeTlsGetValue(lbl_8323B4A0);
-      puVar10 = *(unsigned int **)(iVar4 + 4);
-      if (puVar10 < *(unsigned int **)(iVar4 + 0xc)) {
-        *puVar10 = "StAddAgt";
-        uVar3 = TBLr;
-        puVar10[1] = (int)uVar3;
-        *(unsigned int **)(iVar4 + 4) = puVar10 + 3;
-      }
-      fn_83088518(*(unsigned int *)(param_3 + 100),stack_pair_80.first,stack_pair_80.second);
+    } else {
+      Prof_82DA4850("StAddAgt");
+      fn_83088518(ctx->f64, s70.data, s70.size, ctx->f7c ? ctx->f7c + 8 : 0);
     }
   }
-  iVar7 = KeTlsGetValue(lbl_8323B4A0);
-  iVar4 = iStack_84;
-  puVar10 = *(unsigned int **)(iVar7 + 4);
-  if (puVar10 < *(unsigned int **)(iVar7 + 0xc)) {
-    *puVar10 = &lbl_8202CF7C;
-    uVar3 = TBLr;
-    puVar10[1] = (int)uVar3;
-    *(unsigned int **)(iVar7 + 4) = puVar10 + 3;
-  }
-  stack_pair_90.second = -(unsigned int)(stack_pair_90.first != iStack_84) & stack_pair_90.second;
-  piVar5 = (int *)fn_82CE5410();
-  *piVar5 = iVar4;
-  iVar4 = fn_82CE5410();
-  stack_pair_90.second = 0;
-  if ((uStack_88 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x10))
-              (*(int **)(iVar4 + 0x10),stack_pair_90.first,uStack_88 & 0x3fffffff);
-  }
-  iVar4 = iStack_74;
-  stack_pair_90.first = 0;
-  uStack_88 = 0x80000000;
-  stack_pair_80.second = -(unsigned int)(stack_pair_80.first != iStack_74) & stack_pair_80.second;
-  piVar5 = (int *)fn_82CE5410();
-  *piVar5 = iVar4;
-  iVar4 = fn_82CE5410();
-  stack_pair_80.second = 0;
-  if ((uStack_78 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x10))
-              (*(int **)(iVar4 + 0x10),stack_pair_80.first,uStack_78 & 0x3fffffff,8);
-  }
-  return;
+
+  Prof_82DA4850("lt");
+  ArrDestroy_82DA4850(&s60);
+  ArrDestroy_82DA4850(&s70);
 }

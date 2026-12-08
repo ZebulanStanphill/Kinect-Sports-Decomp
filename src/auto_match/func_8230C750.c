@@ -1,76 +1,104 @@
-extern unsigned int *auStack_40;
-extern int fn_822ABA88();
-extern int fn_8230C220();
-extern int fn_8236C6A0();
-extern int fn_823CC298();
-extern int fn_823CDBB0();
-extern int fn_82508078();
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4f;
-extern unsigned int uStack_50;
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
+typedef struct Id_8230C750 {
+    int team;   /* 0x00 */
+    int player; /* 0x04 */
+} Id_8230C750;
 
-void fn_8230C750(int param_1)
+typedef struct Entity_8230C750 {
+    char pad00[0x28];
+    Id_8230C750 id; /* 0x28 */
+    char pad30[0x50];
+    __vector4 position; /* 0x80 */
+} Entity_8230C750;
 
+typedef struct List_8230C750 {
+    void **items; /* 0x00 */
+    char pad04[0xc];
+    int current; /* 0x10 */
+} List_8230C750;
+
+typedef struct Player_8230C750 {
+    char pad00[0x1c];
+    List_8230C750 *states; /* 0x1c */
+    char pad20[8];
+    Id_8230C750 id; /* 0x28 */
+} Player_8230C750;
+
+typedef struct Game_8230C750 {
+    char pad000[0xa4];
+    void *events; /* 0x0a4 */
+    char pad0A8[0x3dc];
+    int started; /* 0x484 */
+    char pad488[0x30];
+    void *announcer; /* 0x4b8 */
+    int pad4BC;
+    void *replay; /* 0x4c0 */
+    char pad4C4[0x554];
+    char teams[4]; /* 0xa18 */
+} Game_8230C750;
+
+typedef struct Self_8230C750 {
+    char pad00[0xc];
+    Player_8230C750 *player; /* 0x0c */
+    Game_8230C750 *game;     /* 0x10 */
+} Self_8230C750;
+
+typedef struct Spawn_8230C750 {
+    __vector4 position; /* 0x00 */
+    int zero;           /* 0x10 */
+    Id_8230C750 id;     /* 0x14 */
+    int kind;           /* 0x1c */
+} Spawn_8230C750;
+
+typedef struct Options_8230C750 {
+    unsigned char first;  /* 0x00 */
+    unsigned char second; /* 0x01 */
+} Options_8230C750;
+
+extern void fn_8230C220(void *teams, Id_8230C750 *id);
+extern Entity_8230C750 *fn_822ABA88(void *map, unsigned int key);
+extern void fn_823CDBB0(Game_8230C750 *game, int team, int player, Spawn_8230C750 *spawn,
+                        Options_8230C750 *options, int flag);
+extern void fn_82508078(void *events, const char *name, int value);
+extern void fn_823CC298(void *announcer, int line);
+extern void fn_8236C6A0(Game_8230C750 *game, Player_8230C750 *player);
+
+static __forceinline void InitSpawn(Spawn_8230C750 *spawn, const __vector4 *position, int player, int team,
+                                    int kind)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int in_r0;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned char uStack_50;
-  unsigned char uStack_4f;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned char auStack_40 [16];
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  
-  uStack_48 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x28);
-  uStack_44 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x2c);
-  fn_8230C220((unsigned __int64)*(unsigned int *)(param_1 + 0x10) + 0xa18,&uStack_48);
-  piVar1 = *(int **)(*(int *)(param_1 + 0xc) + 0x1c);
-  iVar6 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),6);
-  iVar2 = *(int *)(param_1 + 0xc);
-  uVar3 = *(unsigned int *)(param_1 + 0x10);
-  uStack_2c = *(unsigned int *)(iVar6 + 0x28);
-  uStack_28 = *(unsigned int *)(iVar6 + 0x2c);
-  puVar4 = (unsigned int *)(iVar6 + 0x80U & 0xfffffff0);
-  uVar7 = puVar4[1];
-  uVar8 = puVar4[2];
-  uVar9 = puVar4[3];
-  uStack_24 = 2;
-  uStack_30 = 0;
-  uStack_50 = 0;
-  puVar5 = (unsigned int *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-  *puVar5 = *puVar4;
-  puVar5[1] = uVar7;
-  puVar5[2] = uVar8;
-  puVar5[3] = uVar9;
-  uStack_4f = 0;
-  fn_823CDBB0(uVar3,*(unsigned int *)(iVar2 + 0x28),*(unsigned int *)(iVar2 + 0x2c),auStack_40,
-                    &uStack_50,1);
-  iVar2 = *(int *)(param_1 + 0x10);
-  if (*(int *)(iVar2 + 0x484) == 0) {
-    if (*(int *)(iVar2 + 0x4c0) == 0) {
-      fn_82508078(*(unsigned int *)(iVar2 + 0xa4),0xffffffff821af390,0);
-    }
-    iVar2 = *(int *)(param_1 + 0x10);
-  }
-  fn_823CC298(*(unsigned int *)(iVar2 + 0x4b8),7);
-  fn_8236C6A0(*(unsigned int *)(param_1 + 0x10),*(unsigned int *)(param_1 + 0xc));
-  return;
+    spawn->position = *position;
+    spawn->kind = kind;
+    spawn->zero = 0;
+    spawn->id.team = team;
+    spawn->id.player = player;
 }
 
+void fn_8230C750(Self_8230C750 *self)
+{
+    int player2 = self->player->id.player;
+    Id_8230C750 id;
+    Entity_8230C750 *entity;
+    Spawn_8230C750 spawn;
+    List_8230C750 *states;
+
+    id.team = self->player->id.team;
+    id.player = player2;
+    fn_8230C220(self->game->teams, &id);
+    states = self->player->states;
+    entity = fn_822ABA88(states->items[states->current], 6);
+    InitSpawn(&spawn, &entity->position, entity->id.player, entity->id.team, 2);
+    {
+        Options_8230C750 options;
+        options.second = 0;
+        options.first = 0;
+        fn_823CDBB0(self->game, self->player->id.team, self->player->id.player, &spawn, &options, 1);
+    }
+    if (self->game->started == 0 && self->game->replay == 0) {
+        fn_82508078(self->game->events, "kickoff", 0);
+    }
+    fn_823CC298(self->game->announcer, 7);
+    fn_8236C6A0(self->game, self->player);
+}

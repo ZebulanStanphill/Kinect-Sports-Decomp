@@ -1,169 +1,122 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Target_8236A928 {
+    char pad0[0x10];
+    void *view; /* 0x10 */
+} Target_8236A928;
 
-extern void fn_822315A0();
-extern int fn_8225F160();
-extern int fn_822C4B78();
-extern void fn_823DBA60();
-extern int fn_824D46F0();
-extern int fn_82522588();
+typedef struct Ref_8236A928 {
+    Target_8236A928 *object; /* 0x00 */
+    void *references;        /* 0x04 */
+} Ref_8236A928;
 
-void fn_8236A928(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Camera_8236A928 {
+    char pad0[0x170];
+    int state; /* 0x170 */
+} Camera_8236A928;
+
+typedef struct CameraList_8236A928 {
+    Camera_8236A928 **begin; /* 0x00 */
+    Camera_8236A928 **end;   /* 0x04 */
+} CameraList_8236A928;
+
+typedef struct Player_8236A928 {
+    char pad0[0x24];
+    Camera_8236A928 *camera; /* 0x24 */
+    char pad28[4];
+    int slot; /* 0x2c */
+} Player_8236A928;
+
+typedef struct Game_8236A928 Game_8236A928;
+typedef struct GameVtbl_8236A928 {
+    char pad0[0xc8];
+    int (*IsReplay)(Game_8236A928 *self); /* 0xc8 */
+} GameVtbl_8236A928;
+
+struct Game_8236A928 {
+    GameVtbl_8236A928 *vt;
+    char pad4[0x1c];
+    CameraList_8236A928 **cameraLists; /* 0x20 */
+    char pad24[0xc];
+    Ref_8236A928 *viewsBegin; /* 0x30 */
+    Ref_8236A928 *viewsEnd;   /* 0x34 */
+    char pad38[0x1c];
+    unsigned int mode;    /* 0x54 */
+    unsigned int subMode; /* 0x58 */
+    char pad5c[0x70];
+    int activeSlot; /* 0xcc */
+    char padd0[0x3e0];
+    void *director; /* 0x4b0 */
+    char pad4b4[0x4f4];
+    Player_8236A928 *lastPlayer; /* 0x9a8 */
+    int cameraIndex;             /* 0x9ac */
+    int lastSlot;                /* 0x9b0 */
+};
+
+typedef struct Settings_8236A928 {
+    char pad0[8];
+    int fixedCamera; /* 0x08 */
+    char padc[0x34];
+    int noBlend; /* 0x40 */
+} Settings_8236A928;
+
+extern Settings_8236A928 *fn_8225F160(void);
+extern void fn_822C4B78(Player_8236A928 *player, Camera_8236A928 *camera, int blend);
+extern void fn_824D46F0(Camera_8236A928 *camera, int state);
+extern void fn_823DBA60(void *director, int index);
+extern Ref_8236A928 *fn_82522588(Ref_8236A928 *out, Ref_8236A928 *weak);
+extern void fn_822315A0(void *references);
+
+static unsigned int Size_8236A928(const CameraList_8236A928 *list)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    return list->end - list->begin;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r31 = r3;
-    r29 = r4;
-    r28 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (200))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_8236A968;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (204))));
-    if (((r11) != (r10))) goto L_8236ABB8;
-L_8236A968:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    if (((r30) == (0))) goto L_8236AA08;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (200))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_8236A9F8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (368))));
-    if (((r28) == (r11))) goto L_8236A9F8;
-    if (((r11) == (2))) goto L_8236A9AC;
-    if (((r11) != (3))) goto L_8236A9BC;
-L_8236A9AC:
-    if (((r28) != (4))) goto L_8236A9BC;
-    r10 = 1;
-    goto L_8236A9D0;
-L_8236A9BC:
-    r10 = 0;
-    if (((r28) == (1))) goto L_8236A9D8;
-    if (((r28) == (7))) goto L_8236A9D8;
-L_8236A9D0:
-    r11 = 0;
-    goto L_8236A9DC;
-L_8236A9D8:
-    r11 = 1;
-L_8236A9DC:
-    if (((r10) != (0))) goto L_8236A9F8;
-    if (((r11) != (0))) goto L_8236A9F8;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2476))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1200))));
-    fn_823DBA60(r3, r4);
-L_8236A9F8:
-    r4 = r28;
-    r3 = r30;
-    r3 = (unsigned int)fn_824D46F0(r3, r4);
-    goto L_8236ABB8;
-L_8236AA08:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r11 = (r11 << 2);
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = r11 - r10;
-    r11 = (unsigned int)((int)r11 >> 2);
-    if (((r11) == (0))) goto L_8236ABB8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    if (((r11) == (10))) goto L_8236AA68;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (88))));
-    if (((r10) == (11))) goto L_8236AA68;
-    if (((r10) == (12))) goto L_8236AA68;
-    if (((r11) == (9))) goto L_8236AA68;
-    if (((r11) == (18))) goto L_8236AA68;
-    r10 = 1;
-    if (((r11) != (19))) goto L_8236AA6C;
-L_8236AA68:
-    r10 = 0;
-L_8236AA6C:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2472))));
-    if (((r29) == (r9))) goto L_8236AA90;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2480))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (204))));
-    if (((r9) != (r8))) goto L_8236AAA4;
-    if (((r10) != (0))) goto L_8236AAA4;
-L_8236AA90:
-    if (((r11) == (17))) goto L_8236AAA4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (88))));
-    if (((r11) != (17))) goto L_8236AAD8;
-L_8236AAA4:
-    r3 = (unsigned int)fn_8225F160(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r11) != (0))) goto L_8236AAD8;
-    r3 = (unsigned int)fn_8225F160(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r11) != (0))) goto L_8236AAD0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2476))));
-    r11 = (unsigned int)(1 - (int)r11);
-    goto L_8236AAD4;
-L_8236AAD0:
-    r11 = 0;
-L_8236AAD4:
-    *(unsigned int *)(((char *)(r31) + (2476))) = (unsigned int)(r11);
-L_8236AAD8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2476))));
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r10 = (r10 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    if (((r9) == (r8))) goto L_8236AB34;
-    r30 = (r8 & 0xFFFFFFFFu);
-    if (((r28) == (7))) goto L_8236AB14;
-    r3 = (unsigned int)fn_8225F160(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
-    r5 = 1;
-    if (((r11) == (0))) goto L_8236AB18;
-L_8236AB14:
-    r5 = 0;
-L_8236AB18:
-    r4 = r30;
-    r3 = r29;
-    r3 = (unsigned int)fn_822C4B78(r3, r4, r5);
-    r4 = r28;
-    r3 = r30;
-    r3 = (unsigned int)fn_824D46F0(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (2472))) = (unsigned int)(r29);
-L_8236AB34:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (200))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_8236ABB8;
-    if (((r28) == (3))) goto L_8236AB6C;
-    if (((r28) == (7))) goto L_8236AB6C;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2476))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1200))));
-    fn_823DBA60(r3, r4);
-L_8236AB6C:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    goto L_8236ABAC;
-L_8236AB74:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2476))));
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (80);
-    r29 = (unsigned int)(*(const unsigned int *)((r27)));
-    r28 = (r11 << 2);
-    r3 = (unsigned int)fn_82522588(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r29))));
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r10);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_8236ABA8;
-    fn_822315A0(r3);
-L_8236ABA8:
-    r30 = r30 + (8);
-L_8236ABAC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    if (((r30) != (r11))) goto L_8236AB74;
-L_8236ABB8:
-    return;
+void fn_8236A928(Game_8236A928 *self, Player_8236A928 *player, int state)
+{
+    Camera_8236A928 *camera;
+    CameraList_8236A928 *list;
+    Ref_8236A928 *it;
+
+    if (self->vt->IsReplay(self) == 0 && player->slot != self->activeSlot)
+        return;
+    camera = player->camera;
+    if ((int)camera != 0) {
+        if (self->vt->IsReplay(self) == 0 && state != camera->state) {
+            int keep = (camera->state == 2 || camera->state == 3) && state == 4;
+            int skip = state == 1 || state == 7;
+            if (!keep && !skip)
+                fn_823DBA60(self->director, self->cameraIndex);
+        }
+        fn_824D46F0(camera, state);
+        return;
+    }
+    list = self->cameraLists[player->slot];
+    if (Size_8236A928(list) <= 0)
+        return;
+    {
+        int other = !(self->mode == 10 || self->subMode == 11 || self->subMode == 12 || self->mode == 9 ||
+                      self->mode == 0x12 || self->mode == 0x13);
+        if ((player != self->lastPlayer && (self->lastSlot != self->activeSlot || other)) ||
+            self->mode == 0x11 ||
+            self->subMode == 0x11) {
+            if (fn_8225F160()->fixedCamera == 0)
+                self->cameraIndex = fn_8225F160()->fixedCamera == 0 ? 1 - self->cameraIndex : 0;
+        }
+    }
+    if (player->camera != list->begin[self->cameraIndex]) {
+        camera = list->begin[self->cameraIndex];
+        fn_822C4B78(player, camera, state != 7 && fn_8225F160()->noBlend == 0);
+        fn_824D46F0(camera, state);
+        self->lastPlayer = player;
+    }
+    if (self->vt->IsReplay(self) != 0)
+        return;
+    if (state != 3 && state != 7)
+        fn_823DBA60(self->director, self->cameraIndex);
+    for (it = self->viewsBegin; it != self->viewsEnd; it++) {
+        Camera_8236A928 **begin = list->begin;
+        Ref_8236A928 ref;
+        fn_82522588(&ref, it)->object->view = begin[self->cameraIndex];
+        if (ref.references != 0)
+            fn_822315A0(ref.references);
+    }
 }

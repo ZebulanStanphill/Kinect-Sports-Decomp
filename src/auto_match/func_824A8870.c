@@ -1,75 +1,78 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
 
-void fn_824A8870(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern const float lbl_821CA45C[2];
+
+typedef struct Value_824A8870 {
+    __vector4 v;
+} Value_824A8870;
+
+typedef struct Channel_824A8870 {
+    char pad0[0x10];
+    __vector4 value; /* 0x10 */
+    char pad20[0x20];
+} Channel_824A8870;
+
+typedef struct Key_824A8870 {
+    char pad0[0x40];
+    Channel_824A8870 *channels; /* 0x40 */
+} Key_824A8870;
+
+typedef struct Track_824A8870 Track_824A8870;
+
+typedef struct TrackVt_824A8870 {
+    void (*GetRange)(Track_824A8870 *self, unsigned int *first, unsigned int *last);  /* 0x00 */
+    void (*GetKey)(Track_824A8870 *self, unsigned int index, Key_824A8870 **key);     /* 0x04 */
+} TrackVt_824A8870;
+
+struct Track_824A8870 {
+    TrackVt_824A8870 *vt;
+};
+
+typedef struct Filter_824A8870 {
+    char pad0[0x4c];
+    int window; /* 0x4c */
+} Filter_824A8870;
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r28, r29, r30, r31;
-    double f0, f30, f31;
-    __vector4 v0, v77, v127;
-    unsigned int ctr;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-    r30 = r5;
-    r28 = r3;
-    r31 = r4;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (84);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r30;
-    r29 = r6;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    v127 = v77;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = r10 - r31;
-    if (((int)(r9) < (int)(r11))) goto L_824A88E0;
-    r31 = r10 - r11;
-L_824A88E0:
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = r10 + (1);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f30 = (double)(*(const float *)(((char *)(r11) + (4))));
-    if (((r31) >= (r10))) goto L_824A8948;
-    r29 = (r29 << 6);
-L_824A88FC:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (88);
-    r4 = r31;
-    r3 = r30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = 16;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r31 = r31 + (1);
-    f31 = (double)(float)(f31 + f30);
-    r9 = r9 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    r11 = r11 + r29;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v127 = __vaddfp(v127, v0);
-    if (((r31) < (r9))) goto L_824A88FC;
-L_824A8948:
-    r11 = ((unsigned int)stack) + (88);
-    f0 = (double)(float)(f30 / f31);
-    *(float *)((stack + (88))) = (float)(f0);
-    r3 = r28;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmulfp(v127, v0);
-    *(__vector4 *)(r28) = v0;
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+Value_824A8870 fn_824A8870(Filter_824A8870 *self, Track_824A8870 *track, int channel)
+{
+    Value_824A8870 result;
+    __vector4 sum;
+    float count;
+    float one;
+    unsigned int first;
+    unsigned int last;
+    unsigned int start;
+    unsigned int i;
+    Key_824A8870 *key;
+
+    track->vt->GetRange(track, &first, &last);
+    sum = __VMXGetReg(77);
+    count = 0.0f;
+    if ((int)(last - first) >= self->window) {
+        start = last - self->window;
+    } else {
+        start = first;
+    }
+    one = lbl_821CA45C[1];
+    for (i = start; i < last + 1; i++) {
+        track->vt->GetKey(track, i, &key);
+        count = count + one;
+        sum = __vaddfp(sum, key->channels[channel].value);
+    }
+    result.v = __vmulfp(sum, Replicate(one / count));
+    return result;
 }

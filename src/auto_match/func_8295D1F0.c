@@ -1,29 +1,21 @@
-extern int fn_8295A330();
+typedef struct S_8295D1F0 { char pad[0x110]; unsigned int *tbl; char pad2[0x11c - 0x114]; int idx; } S_8295D1F0;
+extern int fn_8295A330(void *p, unsigned int v);
 
-
-unsigned int fn_8295D1F0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+int fn_8295D1F0(S_8295D1F0 *p, unsigned int a, unsigned int b, unsigned int c)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  uVar2 = fn_8295A330(param_1,param_2 | param_3);
-  uVar2 = (int)uVar2 >> 0x1f & uVar2;
-  if (-1 < (int)uVar2) {
-    if ((param_4 & 0xffffffff) != 0) {
-      unsigned int *pPtrVal;
-      uVar2 = fn_8295A330(param_1,param_4);
-      uVar2 = (int)uVar2 >> 0x1f & uVar2;
-      if ((int)uVar2 < 0) {
-        return uVar2;
+  int hr;
+  hr = fn_8295A330(p, a | b);
+  hr = hr >> 31 & hr;
+  if (hr >= 0) {
+    if (c != 0) {
+      hr = fn_8295A330(p, c);
+      hr = hr >> 31 & hr;
+      if (hr < 0) {
+        return hr;
       }
-      iVar1 = *(int *)(param_1 + 0x11c) * 4;
-      pPtrVal = &*(unsigned int *)(iVar1 + *(int *)(param_1 + 0x110));
-      (*pPtrVal) =
-           (*pPtrVal) | 0x10000000;
+      p->tbl[p->idx] = p->tbl[p->idx] | 0x10000000;
     }
-    uVar2 = 0;
+    hr = 0;
   }
-  return uVar2;
+  return hr;
 }
-

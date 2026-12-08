@@ -1,72 +1,67 @@
-#include "xdk/vectorintrinsics.h"
+// Line-of-sight style probe: the target point is built from the origin and three floats
+// (fn_8255A1C8), cast against the world (fn_8261EAE8); the hit distance from the origin is
+// written to *distance and compared with the limit.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255A1C8();
-extern int fn_8261EAE8();
-extern int fn_8261EFD0();
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_8261F510(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, __vector4 v1)
+typedef struct Probe_8261F510 {
+    char pad0[0x6c];
+    float radius;   /* 0x6c */
+} Probe_8261F510;
+
+__vector4 fn_8255A1C8(__vector4 origin, float a, float b, float c);
+int fn_8261EFD0(Probe_8261F510 *self);
+int fn_8261EAE8(Probe_8261F510 *self, __vector4 *target, float radius, int a4, __vector4 *hit,
+                int a6, int a7, __vector4 origin);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r30, r31;
-    double f0, f31;
-    __vector4 v0, v8, v9, v10, v12, v13, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    f0 = f3;
-    r31 = r3;
-    f3 = f1;
-    v127 = v1;
-    f31 = f4;
-    r30 = r8;
-    f1 = f0;
-    r3 = (unsigned int)fn_8255A1C8();
-    r11 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    *(__vector4 *)(r11) = v1;
-    r3 = (unsigned int)fn_8261EFD0(r3);
-    if (((r3) != (0))) goto L_8261F594;
-    *(float *)((r30)) = (float)(f31);
-L_8261F56C:
-    r3 = 0;
-L_8261F570:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
-L_8261F594:
-    v1 = v127;
-    r9 = 0;
-    r8 = 0;
-    f1 = (double)(*(const float *)(((char *)(r31) + (108))));
-    r7 = ((unsigned int)stack) + (112);
-    r6 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r3 = (unsigned int)fn_8261EAE8(r3, r4);
-    if (((r3) == (0))) goto L_8261F56C;
-    if (((r30) == (0))) goto L_8261F61C;
-    r11 = ((unsigned int)stack) + (112);
-    v0 = __vspltisw(0x1);
-    v12 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (112);
-    v10 = __vcfsx(v0, 0x1);
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vsubfp(v127, v0);
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r10) = v13;
-    f0 = (double)(*(const float *)((stack + (112))));
-    *(float *)((r30)) = (float)(f0);
-    if (((f0) > (f31))) goto L_8261F56C;
-L_8261F61C:
-    r3 = 1;
-    goto L_8261F570;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_8261F510(Probe_8261F510 *self, float x, float y, float z, float limit, __vector4 origin,
+                float *distance)
+{
+    __vector4 target;
+    __vector4 hit;
+    __vector4 l;
+
+    target = fn_8255A1C8(origin, z, y, x);
+    if (fn_8261EFD0(self) == 0) {
+        *distance = limit;
+    } else if (fn_8261EAE8(self, &target, self->radius, 0, &hit, 0, 0, origin) != 0) {
+        if (distance != 0) {
+            l = Length3(__vsubfp(origin, hit));
+            *distance = l.vector4_f32[0];
+            if (l.vector4_f32[0] > limit)
+                return 0;
+        }
+        return 1;
+    }
+    return 0;
 }

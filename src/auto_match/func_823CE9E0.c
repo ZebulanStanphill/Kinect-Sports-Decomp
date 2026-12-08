@@ -1,92 +1,112 @@
-#define _iStack00000020 ((*(unsigned __int64*)&iStack00000020))
-extern int fn_82359698();
-extern int fn_8236B4F0();
-extern int fn_8236B7E0();
-extern int fn_823CC298();
-extern int fn_823D6088();
-extern int fn_823DBA60();
-extern int fn_82508078();
-extern int fn_82F68CC0();
-extern unsigned int iStack00000020;
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821CA460;
-extern unsigned int stack0x00000020;
-extern unsigned int uStack00000028;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern unsigned int uStack00000040;
-extern unsigned int uStack00000048;
-extern unsigned int uStack00000050;
+typedef struct Vec_823CE9E0 {
+    int *begin;
+    int *end;
+} Vec_823CE9E0;
 
+typedef struct Entry_823CE9E0 {
+    char pad0[0x50];
+    int f50;
+    char pad54[0x84 - 0x54];
+} Entry_823CE9E0;
 
-void fn_823CE9E0(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct Sub_823CE9E0 {
+    char pad0[0xd4];
+    int fd4;
+} Sub_823CE9E0;
 
+typedef struct Arg_823CE9E0 {
+    int idx;
+    int rest[35];
+} Arg_823CE9E0;
+
+typedef struct Obj_823CE9E0 {
+    void **vt;                       /* 0x000 */
+    char p004[0x1c];
+    Vec_823CE9E0 **vecs;             /* 0x020 */
+    char p024[0x80];
+    int fa4;                         /* 0x0a4 */
+    char p0a8[0x374];
+    int type;                        /* 0x41c */
+    char p420[0x90];
+    Sub_823CE9E0 *f4b0;              /* 0x4b0 */
+    int f4b4;                        /* 0x4b4 */
+    int f4b8;                        /* 0x4b8 */
+    Entry_823CE9E0 *entries;         /* 0x4bc */
+    void *f4c0;                      /* 0x4c0 */
+    char p4c4[0x4e8];
+    int f9ac;                        /* 0x9ac */
+    char p9b0[0x48];
+    char f9f8[0x358];                /* 0x9f8 */
+    unsigned char bd50;              /* 0xd50 */
+    unsigned char bd51;              /* 0xd51 */
+    unsigned char bd52;              /* 0xd52 */
+    unsigned char bd53;
+    char pd54[0xe4];
+    int fe38;                        /* 0xe38 */
+    char pe3c[0x1e8];
+    float f1024;                     /* 0x1024 */
+    int f1028;                       /* 0x1028 */
+    char p102c[0x364];
+    int f1390;                       /* 0x1390 */
+    char p1394[0x9c];
+    Arg_823CE9E0 copy;               /* 0x1430 */
+} Obj_823CE9E0;
+
+void *memcpy(void *dst, const void *src, unsigned int n);
+extern void fn_82359698(Obj_823CE9E0 *p, int v);
+extern void fn_8236B4F0(Obj_823CE9E0 *p, float f);
+extern void fn_8236B7E0(Obj_823CE9E0 *p, int idx, int v);
+extern void fn_823CC298(int a, int v);
+extern void fn_823D6088(void *p);
+extern void fn_823DBA60(Sub_823CE9E0 *a, int b);
+extern void fn_82508078(int a, const char *name, int c);
+extern float lbl_8218E8E8;
+extern float lbl_821CA45C[];
+
+void fn_823CE9E0(Obj_823CE9E0 *p, Arg_823CE9E0 s)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iStack00000020;
-  unsigned __int64 uStack00000028;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned __int64 uStack00000040;
-  unsigned __int64 uStack00000048;
-  unsigned __int64 uStack00000050;
-  
-  iVar3 = lbl_8218E8E8;
-  iStack00000020 = (int)((unsigned __int64)param_2 >> 0x20);
-  iVar2 = iStack00000020;
-  iVar5 = iStack00000020 * 0x84 + param_1[0x12f];
-  *(int *)(iVar5 + 0x50) = *(int *)(iVar5 + 0x50) + 1;
-  param_1[0x409] = iVar3;
-  iVar3 = param_1[0x107];
-  param_1[0x40a] = 0;
-  _iStack00000020 = param_2;
-  uStack00000028 = param_3;
-  uStack00000030 = param_4;
-  uStack00000038 = param_5;
-  uStack00000040 = param_6;
-  uStack00000048 = param_7;
-  uStack00000050 = param_8;
-  if ((((iVar3 == 2) || (iVar3 == 8)) || (iVar3 == 9)) || ((iVar3 == 6 || (iVar3 == 7)))) {
-    if (param_1[0x130] != 0) goto LAB_823ceaa4;
-    uVar4 = 0xffffffff821b60b4;
-  }
-  else {
-    if (param_1[0x130] != 0) goto LAB_823ceaa4;
-    uVar4 = 0xffffffff821b60c0;
-  }
-  fn_82508078(param_1[0x29],uVar4,0);
-LAB_823ceaa4:
-  iVar3 = iVar2 * 4;
-  uVar4 = 0x1c;
-  piVar1 = *(int **)(param_1[8] + iVar3);
-  if (piVar1[1] - *piVar1 >> 2 == 0) {
-    uVar4 = 0x1d;
-  }
-  fn_823CC298(param_1[0x12e],uVar4);
-  fn_8236B7E0(param_1,iVar2,1);
-  piVar1 = *(int **)(param_1[8] + iVar3);
-  if (piVar1[1] - *piVar1 >> 2 != 0) {
-    param_1[0x38e] = 1;
-  }
-  if (*(int *)(param_1[300] + 0xd4) == 0) {
-    fn_8236B4F0((double)lbl_821CA460,param_1);
-  }
-  *(unsigned char *)((int)param_1 + 0xd51) = 0;
-  *(unsigned char *)((int)param_1 + 0xd52) = 0;
-  *(unsigned char *)(param_1 + 0x354) = 0;
-  param_1[0x4e4] = 4;
-  fn_82F68CC0(param_1 + 0x50c,&stack0x00000020,0x90);
-  fn_82359698(param_1,0x15);
-  iVar3 = (**(int (***)())(*param_1 + 200))(param_1);
-  if (iVar3 == 0) {
-    fn_823DBA60(param_1[300],param_1[0x26b]);
-  }
-  fn_823D6088(param_1 + 0x27e);
-  return;
-}
+    int idx = s.idx;
+    int *cnt;
+    int t;
+    int k;
+    Vec_823CE9E0 *v;
 
+    cnt = &p->entries[idx].f50;
+    *cnt = *cnt + 1;
+    p->f1024 = lbl_8218E8E8;
+    p->f1028 = 0;
+    t = p->type;
+    if (t != 2 && t != 8 && t != 9 && t != 6 && t != 7) {
+        if (p->f4c0 == 0) {
+            fn_82508078(p->fa4, "outforthrow", 0);
+        }
+    } else {
+        if (p->f4c0 == 0) {
+            fn_82508078(p->fa4, "missedshot", 0);
+        }
+    }
+    v = p->vecs[idx];
+    k = 0x1c;
+    if ((unsigned int)(v->end - v->begin) == 0) {
+        k = 0x1d;
+    }
+    fn_823CC298(p->f4b8, k);
+    fn_8236B7E0(p, idx, 1);
+    v = p->vecs[idx];
+    if ((unsigned int)(v->end - v->begin) != 0) {
+        p->fe38 = 1;
+    }
+    if (p->f4b0->fd4 == 0) {
+        fn_8236B4F0(p, lbl_821CA45C[1]);
+    }
+    p->bd51 = 0;
+    p->bd52 = 0;
+    p->bd50 = 0;
+    p->f1390 = 4;
+    memcpy(&p->copy, &s, 0x90);
+    fn_82359698(p, 0x15);
+    if (((int (*)(Obj_823CE9E0 *))p->vt[50])(p) == 0) {
+        fn_823DBA60(p->f4b0, p->f9ac);
+    }
+    fn_823D6088(p->f9f8);
+}

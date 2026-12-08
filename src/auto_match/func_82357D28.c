@@ -1,3 +1,30 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern unsigned int *auStack_50;
 extern int fn_82230110();
 extern int fn_82230300();
@@ -18,36 +45,34 @@ extern unsigned int iStack_74;
 extern unsigned int lbl_821B24E0;
 extern unsigned int lbl_821B25B4;
 extern unsigned int lbl_821B30C8;
-extern unsigned int ltcg_pool_0_0f;
+extern float lbl_821CC160;
 extern unsigned int lbl_832975B0;
 extern unsigned int lbl_83297810;
 
 
-unsigned int * fn_82357D28(unsigned int *param_1,int param_2)
+undefined4 * fn_82357D28(undefined4 *param_1,int param_2)
 
 {
   int iVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
+  undefined4 *puVar2;
+  uint uVar3;
+  undefined4 uVar5;
+  float zero;
   int iVar6;
-  char cVar7;
-  unsigned __int64 uVar4;
+  unsigned char cVar7;
+  unsigned uVar4;
   int iStack0000001c;
-  unsigned int *puStack_78;
-  int iStack_74;
-  unsigned char **ppuStack_70;
-  unsigned int *puStack_6c;
-  unsigned char ***pppuStack_60;
-  unsigned char auStack_50 [80];
+  union { undefined4 *member; struct {undefined4 *object;unsigned rep;} shared; } temp;
+  struct {void *vt;void *self;unsigned pad[2];void *address;} callback;
+  undefined1 auStack_50 [28];
   
   param_1[1] = 0;
   *param_1 = &lbl_821B24E0;
-  param_1[2] = **(unsigned int **)(param_2 + 0x34);
+  param_1[2] = **(undefined4 **)(param_2 + 0x34);
   param_1[3] = 0;
   param_1[4] = 0;
   param_1[5] = 0;
-  param_1[7] = *(unsigned int *)(*(int *)(param_2 + 0x34) + 4);
+  param_1[7] = *(undefined4 *)(*(int *)(param_2 + 0x34) + 4);
   param_1[8] = 0;
   param_1[9] = 0;
   param_1[10] = 0;
@@ -55,7 +80,7 @@ unsigned int * fn_82357D28(unsigned int *param_1,int param_2)
   param_1[0xd] = 0;
   param_1[0xe] = 0;
   iStack0000001c = param_2;
-  fn_82230110(auStack_50,0xffffffff821b24c8);
+  fn_82230110(auStack_50,"Sport State Machine");
   fn_8236DBE0(param_1 + 0x10,auStack_50);
   param_1[0x10] = &lbl_821B30C8;
   fn_82230300(auStack_50,1,0);
@@ -64,18 +89,18 @@ unsigned int * fn_82357D28(unsigned int *param_1,int param_2)
     uVar5 = 0;
   }
   else {
-    uVar5 = fn_823B4A18(uVar3,*(unsigned int *)(*(int *)(param_2 + 0x34) + 0x20));
+    uVar5 = fn_823B4A18(uVar3,*(undefined4 *)(*(int *)(param_2 + 0x34) + 0x20));
   }
   iVar1 = iStack0000001c;
   param_1[0x23] = uVar5;
-  param_1[0x24] = *(unsigned int *)(*(int *)(param_2 + 0x34) + 0xc);
-  puStack_78 = param_1 + 0x46;
-  param_1[0x25] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 0x14);
-  param_1[0x26] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 0x18);
-  param_1[0x27] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 0x1c);
-  param_1[0x28] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 0x10);
-  param_1[0x29] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 8);
-  param_1[0x2a] = *(unsigned int *)(*(int *)(iStack0000001c + 0x34) + 0x24);
+  param_1[0x24] = *(undefined4 *)(*(int *)(param_2 + 0x34) + 0xc);
+  temp.member = param_1 + 0x46;
+  param_1[0x25] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 0x14);
+  param_1[0x26] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 0x18);
+  param_1[0x27] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 0x1c);
+  param_1[0x28] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 0x10);
+  param_1[0x29] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 8);
+  param_1[0x2a] = *(undefined4 *)(*(int *)(iStack0000001c + 0x34) + 0x24);
   param_1[0x2b] = 1;
   param_1[0x2c] = 1;
   param_1[0x2d] = 0xffffffff;
@@ -99,13 +124,13 @@ unsigned int * fn_82357D28(unsigned int *param_1,int param_2)
   param_1[0x43] = 0;
   param_1[0x44] = 0;
   param_1[0x45] = 0;
-  fn_82297DB0(puStack_78,0,0,iStack0000001c,iStack0000001c);
-  puVar2 = puStack_78;
-  fn_82297DB0(puStack_78 + 7,0,0);
+  fn_82297DB0(temp.member,0,0);
+  puVar2 = temp.member;
+  fn_82297DB0(temp.member + 7,0,0);
   fn_82297DB0(puVar2 + 0xe,0,0);
-  uVar5 = ltcg_pool_0_0f;
-  param_1[0x5b] = ltcg_pool_0_0f;
-  param_1[0x5c] = uVar5;
+  zero = lbl_821CC160;
+  *(float *)(param_1+0x5b)=zero;
+  *(float *)(param_1+0x5c)=zero;
   param_1[0x21] = 0;
   param_1[0x22] = 0;
   iVar6 = *(int *)(*(int *)(iVar1 + 0x34) + 0x20);
@@ -117,28 +142,28 @@ unsigned int * fn_82357D28(unsigned int *param_1,int param_2)
   if (lbl_832975B0 == 0) {
     iVar6 = fn_82250A18();
   }
-  if (*(char *)(iVar6 + 4) != '\0') {
-    uVar3 = (unsigned __int64)lbl_83297810;
+  if (*(unsigned char *)(iVar6 + 4) != '\0') {
+    uVar3 = (ulonglong)lbl_83297810;
     if (uVar3 == 0) {
       uVar3 = fn_82511928();
     }
-    fn_825138E0(&puStack_78,uVar3,1);
-    if ((puStack_78 != (unsigned int *)0x0) &&
-       (cVar7 = fn_828AD740(puStack_78[2]), cVar7 == '\0')) {
+    fn_825138E0(&temp.member,uVar3,1);
+    if ((temp.member != (undefined4 *)0x0) &&
+       (cVar7 = fn_828AD740(temp.member[2]), cVar7 == '\0')) {
       param_1[0x33] = 1;
     }
-    if (iStack_74 != 0) {
-      fn_822315A0();
+    if (temp.shared.rep != 0) {
+      fn_822315A0(temp.shared.rep);
     }
   }
   if (*(int *)(iVar1 + 0x2c) != 0) {
-    fn_824C7740(iVar1 + 0x2c,param_1[0x2a],*(unsigned int *)(iVar1 + 0x30));
+    fn_824C7740(iVar1 + 0x2c,param_1[0x2a],*(undefined4 *)(iVar1 + 0x30));
   }
-  pppuStack_60 = &ppuStack_70;
-  ppuStack_70 = &lbl_821B25B4;
-  puStack_6c = param_1;
+  callback.address=&callback;
+  callback.vt=&lbl_821B25B4;
+  callback.self=param_1;
   uVar4 = fn_8225C590();
-  fn_8225DBF8(uVar4,&ppuStack_70);
+  fn_8225DBF8(uVar4,&callback);
   return param_1;
 }
 

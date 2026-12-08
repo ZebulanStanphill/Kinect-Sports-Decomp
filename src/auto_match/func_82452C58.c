@@ -1,30 +1,29 @@
-extern int fn_8242C1B8();
-extern int fn_82441EF0();
+typedef struct { char pad[0x18c]; int value; } Target_82452C58;
+typedef struct { char pad[0x1a0]; Target_82452C58 *target; } Info_82452C58;
+typedef struct {
+    char pad0[0x14];
+    int state;
+    char pad18[0x40 - 0x18];
+    void **owner;
+    void *view;
+} Obj_82452C58;
 
+extern Info_82452C58 *fn_8242C1B8(void *p);
+extern void fn_82441EF0(void *view, void *owner, float dt);
 
-void fn_82452C58(unsigned __int64 param_1,int param_2)
-
+void fn_82452C58(Obj_82452C58 *self, float dt)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_2 + 0x14);
-  if (iVar1 == 9) {
-LAB_82452ca8:
-                    /* WARNING: Subroutine does not return */
-    fn_8242C1B8(**(unsigned int **)(param_2 + 0x40));
-  }
-  if (iVar1 != 10) {
-    if (iVar1 < 0xc) {
-      return;
-    }
-    if (0xe < iVar1) {
-      if (iVar1 != 0xf) {
-        return;
-      }
-      goto LAB_82452ca8;
-    }
-  }
-  fn_82441EF0(param_1,*(unsigned int *)(param_2 + 0x44),**(unsigned int **)(param_2 + 0x40));
-  return;
-}
+    void *view = self->view;
 
+    switch (self->state) {
+    case 9:
+    case 15:
+        fn_8242C1B8(*self->owner)->target->value = 0;
+    case 10:
+    case 12:
+    case 13:
+    case 14:
+        fn_82441EF0(view, *self->owner, dt);
+        break;
+    }
+}

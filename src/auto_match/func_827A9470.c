@@ -1,79 +1,114 @@
-extern int fn_827A8630();
-extern unsigned int lbl_821AAD20;
+typedef struct ShortClip_827A9470 {
+    int unk0[3];
+    int low;               /* 0x0c */
+    int start;             /* 0x10 */
+    unsigned short range;  /* 0x14 */
+    unsigned short length; /* 0x16 */
+    char unk18[5];
+    signed char offset; /* 0x1d */
+} ShortClip_827A9470;
 
+typedef struct LongClip_827A9470 {
+    int unk0[3];
+    int low;    /* 0x0c */
+    int start;  /* 0x10 */
+    int range;  /* 0x14 */
+    int length; /* 0x18 */
+    char unk1c[12];
+    short offset; /* 0x28 */
+} LongClip_827A9470;
 
-unsigned int * fn_827A9470(unsigned int *param_1,int *param_2,float *param_3)
+typedef union Clip_827A9470 {
+    struct {
+        unsigned int isShort : 1;
+        unsigned int unk0 : 31;
+    } hdr;
+    ShortClip_827A9470 s;
+    LongClip_827A9470 l;
+} Clip_827A9470;
 
+typedef struct Track_827A9470 {
+    Clip_827A9470 **clips;
+    unsigned int count;
+    char unk8[0x6c];
+    unsigned char pad74 : 5;
+    unsigned char loop : 1;
+    unsigned char unk74 : 2;
+} Track_827A9470;
+
+typedef struct Cursor_827A9470 {
+    Track_827A9470 *track;
+    int unk4;
+    unsigned int index;
+    float time;
+    unsigned char loop;
+} Cursor_827A9470;
+
+typedef struct Key_827A9470 {
+    float value;
+    float time;
+} Key_827A9470;
+
+extern void fn_827A83F8(void);
+extern unsigned int fn_827A8630(Track_827A9470 *track, unsigned int first, unsigned int last, float *key,
+                                void *compare);
+
+Cursor_827A9470 fn_827A9470(Track_827A9470 *track, Key_827A9470 *key)
 {
-  unsigned char bVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  int *piVar5;
-  float fVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  int *piVar12;
-  
-  if (param_2[1] != 0) {
-    iVar8 = fn_827A8630(param_2,0,param_2[1],param_3 + 1,0xffffffff827a83f8);
-    if (iVar8 == param_2[1]) {
-      iVar8 = iVar8 + -1;
-    }
-    iVar11 = iVar8 * 4;
-    fVar2 = param_3[1];
-    piVar12 = *(int **)(*param_2 + iVar11);
-    iVar10 = *piVar12;
-    piVar5 = piVar12 + 4;
-    iVar4 = *piVar5;
-    do {
-      if (fVar2 < (float)(__int64)iVar4) break;
-      if (iVar10 < 0) {
-        uVar9 = (unsigned int)*(unsigned short *)((int)piVar12 + 0x16);
-        iVar10 = (int)*(char *)((int)piVar12 + 0x1d);
-      }
-      else {
-        uVar9 = piVar12[6];
-        iVar10 = (int)*(short *)(piVar12 + 10);
-      }
-      if ((float)(__int64)(int)(iVar10 + uVar9 + iVar4) <= fVar2) break;
-      fVar3 = *param_3;
-      fVar6 = (float)(__int64)piVar12[3];
-      if (fVar6 <= fVar3) {
-        if (fVar3 == fVar6) {
-          uVar9 = piVar12[5];
-        }
-        else {
-          uVar9 = (unsigned int)*(unsigned short *)(piVar12 + 5);
-        }
-        if (fVar3 < (float)(__int64)(int)(uVar9 + piVar12[3])) {
-          bVar1 = *(unsigned char *)(param_2 + 0x1d);
-          param_1[2] = iVar8;
-          *param_1 = param_2;
-          param_1[1] = 0;
-          *(unsigned char *)(param_1 + 4) = bVar1 >> 2 & 1;
-          uVar7 = lbl_821AAD20;
-          goto LAB_827a95e8;
-        }
-      }
-      iVar8 = iVar8 + 1;
-      iVar11 = iVar11 + 4;
-      if (iVar8 == param_2[1]) break;
-      piVar12 = *(int **)(iVar11 + *param_2);
-      iVar10 = *piVar12;
-      iVar4 = piVar12[4];
-    } while (iVar4 == *piVar5);
-  }
-  *param_1 = 0;
-  param_1[1] = 0;
-  uVar7 = lbl_821AAD20;
-  param_1[2] = 0;
-  *(unsigned char *)(param_1 + 4) = 0;
-LAB_827a95e8:
-  param_1[3] = uVar7;
-  return param_1;
-}
+    Cursor_827A9470 result;
+    unsigned int index;
+    Clip_827A9470 *clip;
+    unsigned int isShort;
+    int first;
+    int start;
+    int length;
+    int offset;
+    int low;
+    int range;
 
+    if (track->count != 0) {
+        index = fn_827A8630(track, 0, track->count, &key->time, (void *)fn_827A83F8);
+        if (index == track->count) {
+            index--;
+        }
+        clip = track->clips[index];
+        isShort = clip->hdr.isShort;
+        start = isShort ? clip->s.start : clip->l.start;
+        first = start;
+        do {
+            if (key->time < (float)start) {
+                break;
+            }
+            length = isShort ? clip->s.length : clip->l.length;
+            offset = isShort ? clip->s.offset : clip->l.offset;
+            if (key->time >= (float)(offset + length + start)) {
+                break;
+            }
+            low = isShort ? clip->s.low : clip->l.low;
+            if (key->value >= (float)low) {
+                range = isShort ? clip->s.range : clip->l.range;
+                if (key->value < (float)(range + low)) {
+                    result.track = track;
+                    result.unk4 = 0;
+                    result.index = index;
+                    result.time = 0.0f;
+                    result.loop = track->loop;
+                    return result;
+                }
+            }
+            index++;
+            if (index == track->count) {
+                break;
+            }
+            clip = track->clips[index];
+            isShort = clip->hdr.isShort;
+            start = isShort ? clip->s.start : clip->l.start;
+        } while (start == first);
+    }
+    result.track = 0;
+    result.unk4 = 0;
+    result.index = 0;
+    result.time = 0.0f;
+    result.loop = 0;
+    return result;
+}

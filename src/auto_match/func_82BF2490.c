@@ -1,24 +1,20 @@
-extern unsigned int lbl_831751D0;
+extern void *(*lbl_831751D0)(int);
 
+typedef struct { char pad[0x20]; void *a; void *b; int c; int d; } P;
 
-unsigned __int64 fn_82BF2490(int param_1,unsigned __int64 param_2)
-
+int fn_82BF2490(P *p, int n)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  
-  iVar2 = (*(int (**)())lbl_831751D0)(param_2);
-  *(int *)(param_1 + 0x20) = iVar2;
-  *(int *)(param_1 + 0x24) = iVar2;
-  *(unsigned int *)(param_1 + 0x28) = 0;
-  if (iVar2 == 0) {
-    uVar1 = 0x65;
-    *(unsigned int *)(param_1 + 0x2c) = 0;
+  int r;
+  void *m = lbl_831751D0(n);
+  p->a = m;
+  p->b = m;
+  p->c = 0;
+  if (m != 0) {
+    r = 0;
+    p->d = n;
+  } else {
+    r = 0x65;
+    p->d = 0;
   }
-  else {
-    uVar1 = 0;
-    *(int *)(param_1 + 0x2c) = (int)param_2;
-  }
-  return uVar1;
+  return r;
 }
-

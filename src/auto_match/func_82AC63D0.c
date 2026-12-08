@@ -1,35 +1,37 @@
-unsigned __int64 fn_82AC63D0(int param_1,int param_2)
-
+typedef struct Obj_82AC63D0 {
+  char pad0[0x30];
+  unsigned int f30;
+  char pad34[0x14];
+  unsigned int *f48;
+  unsigned int f4c;
+  char pad50[0x1c];
+  unsigned int f6c;
+} Obj_82AC63D0;
+unsigned int fn_82AC63D0(Obj_82AC63D0 *a, Obj_82AC63D0 *b)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  if (((*(unsigned int *)(param_2 + 0x30) ^ *(unsigned int *)(param_1 + 0x30)) & 0x800000) == 0) {
-    uVar1 = *(unsigned int *)(param_2 + 0x4c);
-    uVar2 = *(unsigned int *)(param_1 + 0x4c);
-    uVar3 = uVar2 >> 0x18 & 1;
-    if (uVar3 != (uVar1 >> 0x18 & 1)) {
+  unsigned int fa, fb, bit;
+  if (((a->f30 ^ b->f30) & 0x800000) == 0) {
+    fb = b->f4c;
+    fa = a->f4c;
+    bit = (fa >> 24) & 1;
+    if (bit != ((fb >> 24) & 1)) {
       return 0;
     }
-    if (uVar3 != 0) {
-      if (((uVar2 ^ uVar1) & 0x2000000) != 0) {
+    if (bit != 0) {
+      if (((fa ^ fb) & 0x2000000) != 0) {
         return 0;
       }
-      if (*(int *)(param_1 + 0x6c) != *(int *)(param_2 + 0x6c)) {
+      if (a->f6c != b->f6c) {
         return 0;
       }
-      if (((**(unsigned int **)(param_2 + 0x48) ^ **(unsigned int **)(param_1 + 0x48)) & 0x1ffe000) != 0) {
+      if (((*a->f48 ^ *b->f48) & 0x1ffe000) != 0) {
         return 0;
       }
-      if (uVar3 != 0) {
-        return 1;
-      }
+      return 1;
     }
-    if (((uVar2 & 0x400000) == 0) || (((uVar2 ^ uVar1) & 0x800000) == 0)) {
+    if ((fa & 0x400000) == 0 || ((fa ^ fb) & 0x800000) == 0) {
       return 1;
     }
   }
   return 0;
 }
-

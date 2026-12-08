@@ -1,35 +1,46 @@
-extern unsigned int *auStack_2c;
-extern int fn_82A2E6A8();
-extern int fn_82A2F770();
-extern unsigned int uStack_30;
+typedef struct Obj_82A30870 {
+    unsigned char pad0[0x14];
+    unsigned int f14;
+    unsigned int f18;
+    unsigned int f1C;
+    unsigned char pad20[4];
+    unsigned int f24;
+    int f28;
+    unsigned char pad2C[9];
+    unsigned char f35;
+} Obj_82A30870;
 
+typedef struct Locals_82A30870 {
+    unsigned int out;
+    unsigned int buf;
+} Locals_82A30870;
 
-unsigned __int64 fn_82A30870(unsigned __int64 param_1,int param_2,unsigned __int64 param_3)
+extern int fn_82A2E6A8(int a, Obj_82A30870 *o, unsigned int n, unsigned int *out, void *buf, int z);
+extern int fn_82A2F770(int a, unsigned int v, int b, int c);
 
+int fn_82A30870(int param_1, Obj_82A30870 *param_2, unsigned int param_3)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uStack_30;
-  unsigned char auStack_2c [44];
-  
-  uVar1 = fn_82A2E6A8(param_1,param_2,param_3 - 1,&uStack_30,auStack_2c,0);
-  if (-1 < (int)uVar1) {
-    uVar1 = fn_82A2F770(param_1,uStack_30,1,0);
-    if (-1 < (int)uVar1) {
-      *(unsigned int *)(param_2 + 0x24) = uStack_30;
-      uVar2 = (unsigned int)param_3;
-      *(unsigned int *)(param_2 + 0x14) = uVar2;
-      *(unsigned int *)(param_2 + 0x28) = 0xffffffff;
-      if ((param_3 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_2 + 0x18)) {
-        *(unsigned int *)(param_2 + 0x18) = uVar2;
-      }
-      if ((param_3 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_2 + 0x1c)) {
-        *(unsigned int *)(param_2 + 0x1c) = uVar2;
-      }
-      uVar1 = 0;
-      *(unsigned char *)(param_2 + 0x35) = *(unsigned char *)(param_2 + 0x35) | 0x10;
-    }
-  }
-  return uVar1;
-}
+    Locals_82A30870 l;
+    unsigned int v;
+    int hr;
 
+    hr = fn_82A2E6A8(param_1, param_2, param_3 - 1, &l.out, &l.buf, 0);
+    if (hr >= 0) {
+        v = l.out;
+        hr = fn_82A2F770(param_1, v, 1, 0);
+        if (hr >= 0) {
+            param_2->f24 = v;
+            param_2->f14 = param_3;
+            param_2->f28 = -1;
+            if (param_2->f18 > param_3) {
+                param_2->f18 = param_3;
+            }
+            if (param_2->f1C > param_3) {
+                param_2->f1C = param_3;
+            }
+            hr = 0;
+            param_2->f35 |= 0x10;
+        }
+    }
+    return hr;
+}

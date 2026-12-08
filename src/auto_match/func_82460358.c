@@ -1,60 +1,93 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8246B2A8();
-extern unsigned int lbl_831C6D60[];
-extern float ltcg_pool_0_0f;
+typedef struct Vec3_82460358 {
+    float x;
+    float y;
+    float z;
+} Vec3_82460358;
 
-void fn_82460358(unsigned int r3)
+typedef struct Effect_82460358 {
+    char pad00[0x10];
+    __vector4 origin; /* 0x10 */
+    float size;       /* 0x20 */
+    char pad24[0xc];
+    int state; /* 0x30 */
+    char pad34[0x58];
+    float speed;  /* 0x8c */
+    float timer;  /* 0x90 */
+    char pad94[0xc];
+    __vector4 position;    /* 0xa0 */
+    Vec3_82460358 spin;    /* 0xb0 */
+} Effect_82460358;
+
+typedef struct Slot_82460358 {
+    char pad00[0x20];
+    __vector4 position;       /* 0x20 */
+    float size;               /* 0x30 */
+    Effect_82460358 *effect;  /* 0x34 */
+    char pad38[0x8];
+} Slot_82460358;
+
+typedef struct Emitter_82460358 {
+    Slot_82460358 slots[2]; /* 0x00 */
+    char pad80[0x10];
+    int firstMode;          /* 0x90 */
+    int otherMode;          /* 0x94 */
+} Emitter_82460358;
+
+typedef struct Owner_82460358 {
+    char pad00[0x50];
+    Emitter_82460358 *emitter; /* 0x50 */
+} Owner_82460358;
+
+extern float lbl_831C6D60[0x1c];
+
+extern void fn_8246B2A8(Effect_82460358 *effect, const int *mode);
+
+static __forceinline void SetVector(__vector4 *target, __vector4 value)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    *target = value;
+}
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (80))));
-    r11 = (unsigned int)&lbl_831C6D60;
-    r31 = 0;
-    r29 = (unsigned int)&lbl_831C6D60;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_82460380:
-    r11 = (r31 << 6);
-    r10 = r11 + r30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (52))));
-    if (((r11) == (0))) goto L_82460404;
-    r8 = 32;
-    f0 = (double)(*(const float *)(((char *)(r10) + (48))));
-    *(float *)((stack + (80))) = (float)(f31);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(float *)((stack + (84))) = (float)(f0);
-    r9 = r11 + (16);
-    r5 = 160;
-    *(float *)((stack + (88))) = (float)(f31);
-    r4 = 0;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    v0 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r4);
-    *(float *)(((char *)(r11) + (32))) = (float)(f0);
-    *(__vector4 *)(r9) = v0;
-    *(__vector4 *)(((const char *)(r11) + (160))) = v0;
-    *(unsigned int *)(((char *)(r11) + (184))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r11) + (180))) = (unsigned int)(r8);
-    r4 = r30 + (148);
-    *(unsigned int *)(((char *)(r11) + (176))) = (unsigned int)(r6);
-    if (((r31) == (0))) goto L_824603F0;
-    r4 = r30 + (144);
-L_824603F0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (52))));
-    f0 = (double)(*(const float *)(((char *)(r29) + (16))));
-    *(float *)(((char *)(r3) + (140))) = (float)(f0);
-    *(float *)(((char *)(r3) + (144))) = (float)(f31);
-    r3 = (unsigned int)fn_8246B2A8(r3, r4, r5);
-L_82460404:
-    r31 = r31 + (1);
-    if (((r31) < (2))) goto L_82460380;
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+static __forceinline Vec3_82460358 MakeVec3(float x, float y, float z)
+{
+    Vec3_82460358 v;
+
+    v.y = y;
+    v.z = z;
+    v.x = x;
+    return v;
+}
+
+static __forceinline void Restart(Effect_82460358 *effect, const int *mode)
+{
+    effect->speed = lbl_831C6D60[4];
+    effect->timer = 0.0f;
+    fn_8246B2A8(effect, mode);
+}
+
+void fn_82460358(Owner_82460358 *owner)
+{
+    Emitter_82460358 *emitter = owner->emitter;
+    unsigned int i;
+
+    for (i = 0; i < 2; i++) {
+        Slot_82460358 *slot = &emitter->slots[i];
+        Effect_82460358 *effect = slot->effect;
+
+        if (effect != 0) {
+            float size = slot->size;
+            __vector4 position = slot->position;
+            Vec3_82460358 spin = MakeVec3(0.0f, size, 0.0f);
+
+            effect->state = 0;
+            effect->size = size;
+            SetVector(&effect->origin, position);
+            effect->position = position;
+            effect->spin = spin;
+            Restart(slot->effect, i == 0 ? &emitter->otherMode : &emitter->firstMode);
+        }
+    }
 }

@@ -1,86 +1,100 @@
-#define true 1
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_828F0170();
-extern int fn_8297F6B8();
-extern unsigned int iStack_3c;
-extern unsigned int iStack_4c;
+typedef struct Info_8297FF30 {
+    unsigned char pad0[0x2c];
+    unsigned int id;          /* 0x2c */
+    void *data;               /* 0x30 */
+} Info_8297FF30;
 
+typedef struct Node_8297FF30 {
+    int pad0;
+    int type;                 /* 0x04 */
+    unsigned char pad8[0x10];
+    Info_8297FF30 *info;      /* 0x18 */
+} Node_8297FF30;
 
-unsigned __int64 fn_8297FF30(unsigned __int64 param_1,int param_2,int param_3,unsigned __int64 param_4)
+typedef struct List_8297FF30 {
+    int pad0;
+    int pad4;
+    Node_8297FF30 *node;      /* 0x08 */
+    struct List_8297FF30 *next; /* 0x0c */
+} List_8297FF30;
 
+typedef struct Hdr_8297FF30 {
+    unsigned char pad0[0x18];
+} Hdr_8297FF30;
+
+typedef struct Named_8297FF30 {
+    Hdr_8297FF30 hdr;         /* 0x00 */
+    unsigned char *name;      /* 0x18 */
+} Named_8297FF30;
+
+typedef struct Obj_8297FF30 {
+    unsigned char pad0[0x24];
+    Named_8297FF30 *named;    /* 0x24 */
+    int pad28;
+    List_8297FF30 *list;      /* 0x2c */
+} Obj_8297FF30;
+
+typedef struct Stat_8297FF30 {
+    unsigned int a;
+    unsigned int id;          /* 0x04 */
+    unsigned int c;
+    unsigned int d;
+} Stat_8297FF30;
+
+extern int fn_828F0170(unsigned char *name, int flags, Stat_8297FF30 *out);
+extern int fn_8297F6B8(void *ctx, void *a, void *b);
+
+int fn_8297FF30(void *ctx, Obj_8297FF30 *obj, Named_8297FF30 *other, List_8297FF30 *b)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  char *pcVar7;
-  char *pcVar8;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  unsigned char auStack_40 [4];
-  int iStack_3c;
-  
-  if ((param_3 == 0) != (*(int *)(param_2 + 0x24) == 0)) {
-    return 0xffffffffffffffff;
-  }
-  if (param_3 != 0) {
-    iVar5 = fn_828F0170(*(unsigned int *)(*(int *)(param_2 + 0x24) + 0x18),0,auStack_50);
-    if ((iVar5 < 0) ||
-       (iVar5 = fn_828F0170(*(unsigned int *)(param_3 + 0x18),0,auStack_40), iVar5 < 0)) {
-      pcVar8 = *(char **)(param_3 + 0x18);
-      pcVar7 = *(char **)(*(int *)(param_2 + 0x24) + 0x18);
-      do {
-        cVar1 = *pcVar8;
-        cVar2 = *pcVar7;
-        if (cVar1 == '\0') break;
-        pcVar8 = pcVar8 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 != cVar2) {
-        return 0xffffffffffffffff;
-      }
-    }
-    else if (iStack_4c != iStack_3c) {
-      return 0xffffffffffffffff;
-    }
-  }
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_2 + 0x2c);
-  do {
-    if (uVar6 == 0) {
-LAB_82980094:
-      if ((param_4 & 0xffffffff) != 0) {
-        return 0xffffffffffffffff;
-      }
-      return 0;
-    }
-    if ((param_4 & 0xffffffff) == 0) {
-      if (uVar6 != 0) {
-        return 0xffffffffffffffff;
-      }
-      goto LAB_82980094;
-    }
-    iVar5 = *(int *)(*(int *)((int)uVar6 + 8) + 0x18);
-    iVar3 = *(int *)(*(int *)((int)param_4 + 8) + 0x18);
-    if (*(int *)(iVar5 + 0x2c) != *(int *)(iVar3 + 0x2c)) {
-      return 0xffffffffffffffff;
-    }
-    iVar5 = fn_8297F6B8(param_1,*(unsigned int *)(iVar5 + 0x30),*(unsigned int *)(iVar3 + 0x30));
-    if (iVar5 == 0) {
-      return 0xffffffffffffffff;
-    }
-    do {
-      uVar4 = *(unsigned int *)((int)uVar6 + 0xc);
-      uVar6 = (unsigned __int64)uVar4;
-      if (uVar6 == 0) break;
-    } while (*(int *)(*(int *)(uVar4 + 8) + 4) != 6);
-    do {
-      uVar4 = *(unsigned int *)((int)param_4 + 0xc);
-      param_4 = (unsigned __int64)uVar4;
-      if (param_4 == 0) break;
-    } while (*(int *)(*(int *)(uVar4 + 8) + 4) != 6);
-  } while( true );
-}
+    List_8297FF30 *a;
+    Stat_8297FF30 st1;
+    Stat_8297FF30 st2;
 
+    if ((&other->hdr == 0) != (&obj->named->hdr == 0)) {
+        return -1;
+    }
+    if (other != 0) {
+        if (fn_828F0170(obj->named->name, 0, &st1) >= 0 &&
+            fn_828F0170(other->name, 0, &st2) >= 0) {
+            if (st1.id != st2.id) {
+                return -1;
+            }
+        } else {
+            unsigned char *p = other->name;
+            unsigned char *q = obj->named->name;
+            int c;
+            int d;
+            do {
+                c = *p++;
+                d = c - *q++;
+            } while (c != 0 && d == 0);
+            if (d != 0) {
+                return -1;
+            }
+        }
+    }
+
+    a = obj->list;
+    while (a != 0 && b != 0) {
+        Info_8297FF30 *ia = a->node->info;
+        Info_8297FF30 *ib = b->node->info;
+        if (ia->id != ib->id) {
+            return -1;
+        }
+        if (fn_8297F6B8(ctx, ia->data, ib->data) == 0) {
+            return -1;
+        }
+        for (a = a->next; a != 0; a = a->next) {
+            if (a->node->type == 6)
+                break;
+        }
+        for (b = b->next; b != 0; b = b->next) {
+            if (b->node->type == 6)
+                break;
+        }
+    }
+    if (a != 0 || b != 0) {
+        return -1;
+    }
+    return 0;
+}

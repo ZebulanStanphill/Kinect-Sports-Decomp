@@ -1,61 +1,41 @@
-void fn_827672A0(unsigned int *param_1,int param_2)
+typedef struct Buffer_827672A0 {
+    signed char *data;
+} Buffer_827672A0;
 
+typedef struct Reader_827672A0 {
+    Buffer_827672A0 *buffer;
+    int pos;
+    short values[4];
+} Reader_827672A0;
+
+static void ReadPacked(Reader_827672A0 *reader, Buffer_827672A0 *buffer, short *out)
 {
-  unsigned char bVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  unsigned short uVar5;
-  
-  piVar2 = (int *)*param_1;
-  param_1[1] = param_2;
-  bVar1 = *(unsigned char *)(param_2 + *piVar2);
-  uVar5 = (unsigned short)((int)(char)bVar1 >> 1);
-  if ((bVar1 & 1) == 0) {
-    iVar3 = 1;
-  }
-  else {
-    iVar3 = 2;
-    uVar5 = (short)*(char *)(param_2 + *piVar2 + 1) << 7 | uVar5 & 0x7f;
-  }
-  iVar3 = iVar3 + param_2;
-  *(unsigned short *)(param_1 + 2) = uVar5;
-  param_1[1] = iVar3;
-  bVar1 = *(unsigned char *)(iVar3 + *piVar2);
-  uVar5 = (unsigned short)((int)(char)bVar1 >> 1);
-  if ((bVar1 & 1) == 0) {
-    iVar4 = 1;
-  }
-  else {
-    iVar4 = 2;
-    uVar5 = (short)*(char *)(iVar3 + *piVar2 + 1) << 7 | uVar5 & 0x7f;
-  }
-  iVar3 = iVar3 + iVar4;
-  *(unsigned short *)((int)param_1 + 10) = uVar5;
-  param_1[1] = iVar3;
-  bVar1 = *(unsigned char *)(iVar3 + *piVar2);
-  uVar5 = (unsigned short)((int)(char)bVar1 >> 1);
-  if ((bVar1 & 1) == 0) {
-    iVar4 = 1;
-  }
-  else {
-    iVar4 = 2;
-    uVar5 = (short)*(char *)(iVar3 + *piVar2 + 1) << 7 | uVar5 & 0x7f;
-  }
-  iVar3 = iVar3 + iVar4;
-  *(unsigned short *)(param_1 + 3) = uVar5;
-  param_1[1] = iVar3;
-  bVar1 = *(unsigned char *)(iVar3 + *piVar2);
-  uVar5 = (unsigned short)((int)(char)bVar1 >> 1);
-  if ((bVar1 & 1) == 0) {
-    iVar4 = 1;
-  }
-  else {
-    iVar4 = 2;
-    uVar5 = (short)*(char *)(iVar3 + *piVar2 + 1) << 7 | uVar5 & 0x7f;
-  }
-  *(unsigned short *)((int)param_1 + 0xe) = uVar5;
-  param_1[1] = iVar3 + iVar4;
-  return;
+    int pos = reader->pos;
+    signed char *data = buffer->data;
+    int value = data[pos];
+    int size;
+
+    if ((value & 1) == 0) {
+        value >>= 1;
+        size = 1;
+    } else {
+        value = ((value >> 1) & 0x7f) | (data[reader->pos + 1] << 7);
+        size = 2;
+    }
+    *out = value;
+    reader->pos += size;
 }
 
+void fn_827672A0(Reader_827672A0 *reader, int pos)
+{
+    Buffer_827672A0 *buffer = reader->buffer;
+
+    {
+        int *pPos = &reader->pos;
+        *pPos = pos;
+    }
+    ReadPacked(reader, buffer, &reader->values[0]);
+    ReadPacked(reader, buffer, &reader->values[1]);
+    ReadPacked(reader, buffer, &reader->values[2]);
+    ReadPacked(reader, buffer, &reader->values[3]);
+}

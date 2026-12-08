@@ -1,93 +1,129 @@
-extern unsigned int *auStack_70;
-extern int fn_82FB6438();
-extern int fn_82FB7070();
-extern int fn_82FB8E58();
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
+typedef struct Format_82FB72B0 {
+    int width;
+    int height;
+    int depth;
+    unsigned int kind : 5;
+    unsigned int tiled : 1;
+    unsigned int bits : 26;
+} Format_82FB72B0;
 
+typedef struct Layout_82FB72B0 {
+    int pitch;
+    int rows;
+    int slices;
+    int offset;
+    int size;
+    unsigned short mode : 3;
+    unsigned short packed : 1;
+    unsigned short levels : 12;
+    unsigned short flags;
+} Layout_82FB72B0;
 
-int fn_82FB72B0(int param_1)
+typedef struct Source_82FB72B0 {
+    void *data;
+    int pitch;
+    int rows;
+    int slices;
+    int width;
+    int height;
+    int depth;
+    unsigned int packed : 1;
+    unsigned int tiled : 1;
+    unsigned int bits : 30;
+} Source_82FB72B0;
 
+typedef struct Desc_82FB72B0 {
+    int key;
+    int index;
+    Format_82FB72B0 format;
+    Layout_82FB72B0 layout;
+    Source_82FB72B0 *source;
+} Desc_82FB72B0;
+
+typedef struct Surface_82FB72B0 {
+    char pad0[0x40];
+    int texture;
+} Surface_82FB72B0;
+
+typedef struct Device_82FB72B0 Device_82FB72B0;
+
+typedef struct DeviceVtbl_82FB72B0 {
+    void *slots[4];
+    Surface_82FB72B0 *(*fallback)(Device_82FB72B0 *device);
+} DeviceVtbl_82FB72B0;
+
+struct Device_82FB72B0 {
+    DeviceVtbl_82FB72B0 *vtbl;
+};
+
+typedef struct Target_82FB72B0 {
+    char pad0[0x60];
+    char *info;
+} Target_82FB72B0;
+
+typedef struct Owner_82FB72B0 {
+    char pad0[0x40];
+    Target_82FB72B0 *target;
+} Owner_82FB72B0;
+
+typedef struct Cache_82FB72B0 {
+    char pad0[0x40];
+    Device_82FB72B0 device;
+    char pad44[0x54 - 0x44];
+    Owner_82FB72B0 *owner;
+    void *table;
+    char lock[0x6C - 0x5C];
+    unsigned int key;
+    char pad70[4];
+    unsigned char enabled;
+} Cache_82FB72B0;
+
+extern void fn_82FB8E58(void *lock);
+extern Desc_82FB72B0 *fn_82FB6438(void *table, unsigned int format, unsigned int key);
+extern Surface_82FB72B0 *fn_82FB7070(Cache_82FB72B0 *cache, Desc_82FB72B0 *desc,
+                                     void *owner, unsigned int key, int flags);
+
+Surface_82FB72B0 *fn_82FB72B0(Cache_82FB72B0 *cache)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned char auStack_70 [12];
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  struct { unsigned int first; unsigned int second; } stack_pair_5c;
+    unsigned int key = cache->key;
+    Owner_82FB72B0 *owner;
+    Desc_82FB72B0 *entry;
+    Desc_82FB72B0 desc;
+    Surface_82FB72B0 *surface;
+    Source_82FB72B0 *source;
 
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned short uStack_44;
-  unsigned int uStack_40;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x6c);
-  if (*(char *)(param_1 + 0x74) == '\0') {
-    iVar4 = 0;
-  }
-  else {
-    fn_82FB8E58(param_1 + 0x5c);
-    iVar4 = *(int *)(param_1 + 0x54);
-    if (iVar4 == 0) {
-      uVar5 = 0;
+    if (!cache->enabled) {
+        return 0;
     }
-    else {
-      uVar5 = *(unsigned int *)(*(int *)(*(int *)(iVar4 + 0x40) + 0x60) + 0xc);
-    }
-    iVar3 = fn_82FB6438(*(unsigned int *)(param_1 + 0x58),uVar5,uVar1);
-    iVar2 = *(int *)(iVar3 + 0x30);
-    if (iVar2 == 0) {
-      iVar4 = fn_82FB7070(param_1,iVar3,iVar4,uVar1,0);
-    }
-    else {
-      uStack_64 = *(unsigned int *)(iVar3 + 0xc);
-      uStack_60 = *(unsigned int *)(iVar3 + 0x10);
-      stack_pair_5c.first = *(unsigned int *)(iVar3 + 0x14);
-      uStack_40 = 0;
-      stack_pair_5c.second = *(unsigned int *)(iVar2 + 4);
-      uStack_54 = *(unsigned int *)(iVar2 + 8);
-      uStack_50 = *(unsigned int *)(iVar2 + 0xc);
-      uStack_4c = 0;
-      uStack_44 = (unsigned short)((unsigned int)(*(unsigned int **)(iVar3 + 0x30))[7] >> 0x1f) << 0xc |
-                  uStack_44 & 0xfff;
-      iVar4 = fn_82FB7070(param_1,auStack_70,iVar4,**(unsigned int **)(iVar3 + 0x30),0);
-      if (iVar4 != 0) {
-        if (*(int *)(iVar4 + 0x40) == 0) {
-          iVar4 = (**(int (***)())(*(int *)(param_1 + 0x40) + 0x10))(param_1 + 0x40);
+    fn_82FB8E58(cache->lock);
+    owner = cache->owner;
+    entry = fn_82FB6438(cache->table,
+                        owner != 0 ? *(unsigned int *)(owner->target->info + 0xC) : 0, key);
+    source = entry->source;
+    if (source != 0) {
+        desc.format = entry->format;
+        desc.source = 0;
+        desc.layout.pitch = source->pitch;
+        desc.layout.offset = 0;
+        desc.layout.rows = source->rows;
+        desc.layout.mode = 0;
+        desc.layout.slices = source->slices;
+        desc.layout.packed = source->packed;
+        surface = fn_82FB7070(cache, &desc, owner, source->data, 0);
+        if (surface != 0) {
+            if (surface->texture == 0) {
+                return cache->device.vtbl->fallback(&cache->device);
+            }
+            source = entry->source;
+            desc.format.width = source->width;
+            desc.format.height = source->height;
+            desc.format.depth = source->depth;
+            desc.format.kind = 7;
+            desc.format.tiled = source->tiled;
+            desc.layout = entry->layout;
+            fn_82FB7070(cache, &desc, surface, key, 0);
         }
-        else {
-          iVar2 = *(int *)(iVar3 + 0x30);
-          puVar6 = &stack_pair_5c.first;
-          puVar7 = (unsigned int *)(iVar3 + 0x14);
-          lVar8 = 6;
-          uStack_64 = *(unsigned int *)(iVar2 + 0x14);
-          uStack_60 = *(unsigned int *)(iVar2 + 0x18);
-          stack_pair_5c.first = *(unsigned int *)(iVar2 + 0x1c) >> 4 & 0x4000000 | stack_pair_5c.first & 0x3ffffff | 0x38000000;
-          do {
-            puVar7 = puVar7 + 1;
-            puVar6 = puVar6 + 1;
-            *puVar6 = *puVar7;
-            lVar8 = lVar8 + -1;
-          } while (lVar8 != 0);
-          fn_82FB7070(param_1,auStack_70,iVar4,uVar1,0);
-        }
-      }
+        return surface;
     }
-  }
-  return iVar4;
+    return fn_82FB7070(cache, entry, owner, key, 0);
 }
-

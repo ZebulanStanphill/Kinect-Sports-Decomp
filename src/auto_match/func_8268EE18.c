@@ -1,59 +1,52 @@
-extern int fn_8268E320();
-extern int fn_8268E408();
-extern int fn_8268E490();
-extern int fn_8268E570();
-extern int fn_8268E5C8();
-extern int fn_8268E6F0();
+typedef struct Blk_8268EE18 { struct Blk_8268EE18 *next, *prev; char pad[0x18]; void *m20; unsigned m24; } Blk_8268EE18;
+typedef struct Pool_8268EE18 { unsigned shift; int m4; int m8; int mc; int m10; unsigned m14; } Pool_8268EE18;
+typedef struct Reg_8268EE18 { char pad[0x10]; unsigned m10; unsigned m14; } Reg_8268EE18;
+extern Blk_8268EE18 *fn_8268E6F0(int *, unsigned);
+extern void fn_8268E320(int *, void *);
+extern void fn_8268E408(int *, void *, void *);
+extern void fn_8268E490(int *, void *);
+extern void fn_8268E570(int *, void *);
+extern void fn_8268E5C8(int *, void *);
 
-
-void fn_8268EE18(unsigned int *param_1,int param_2,unsigned int param_3)
-
+void fn_8268EE18(Pool_8268EE18 *pool, Reg_8268EE18 *reg, unsigned n)
 {
-  int *piVar1;
-  int *piVar2;
-  int *piVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  
-  puVar5 = param_1 + 4;
-  iVar7 = *(int *)(param_2 + 0x10) + *(int *)(param_2 + 0x14);
-  piVar3 = (int *)fn_8268E6F0(puVar5,iVar7 + -1);
-  if (((piVar3 == (int *)0x0) || (piVar3[8] != param_2)) ||
-     ((piVar3[9] << (*param_1)) + (int)piVar3 != iVar7)) {
-    uVar4 = *param_1;
-    *(int *)(iVar7 + 0x20) = param_2;
-    uVar4 = param_3 >> uVar4;
-    *(unsigned int *)(iVar7 + 0x24) = uVar4;
-    fn_8268E570(param_1 + 3,iVar7);
-    fn_8268E320(puVar5,iVar7);
-    uVar4 = param_1[5] + uVar4;
-  }
-  else {
-    puVar6 = param_1 + 3;
-    param_1[5] = param_1[5] - piVar3[9];
-    piVar1 = (int *)*piVar3;
-    if (piVar1 == piVar3) {
-      fn_8268E490(puVar6,piVar3);
+  int *a = &pool->m10;
+  unsigned end = reg->m10 + reg->m14;
+  Blk_8268EE18 *b = fn_8268E6F0(a, end - 1);
+  unsigned t;
+  unsigned sh;
+  if (b != 0 && b->m20 == reg && (b->m24 << pool->shift) + (unsigned)b == end) {
+    int *c = &pool->mc;
+    Blk_8268EE18 *nx;
+    Blk_8268EE18 *pv;
+    pool->m14 = pool->m14 - b->m24;
+    nx = b->next;
+    if (nx != b) {
+      pv = b->prev;
+      pv->next = nx;
+      nx->prev = pv;
+      fn_8268E408(c, b, nx);
+    } else {
+      fn_8268E490(c, b);
     }
-    else {
-      piVar2 = (int *)piVar3[1];
-      *piVar2 = (int)piVar1;
-      piVar1[1] = (int)piVar2;
-      fn_8268E408(puVar6,piVar3);
-    }
-    fn_8268E5C8(puVar5,piVar3);
-    uVar4 = *param_1;
-    piVar3[8] = param_2;
-    iVar7 = (param_3 >> uVar4) + piVar3[9];
-    piVar3[9] = iVar7;
-    fn_8268E570(puVar6,piVar3);
-    fn_8268E320(puVar5,piVar3);
-    uVar4 = param_1[5] + iVar7;
+    fn_8268E5C8(a, b);
+    sh = pool->shift;
+    b->m20 = reg;
+    t = (n >> sh) + b->m24;
+    b->m24 = t;
+    fn_8268E570(c, b);
+    fn_8268E320(a, b);
+    t = pool->m14 + t;
+  } else {
+    int *c2 = &pool->mc;
+    sh = pool->shift;
+    ((Blk_8268EE18 *)end)->m20 = reg;
+    t = n >> sh;
+    ((Blk_8268EE18 *)end)->m24 = t;
+    fn_8268E570(c2, (void *)end);
+    fn_8268E320(a, (void *)end);
+    t = pool->m14 + t;
   }
-  param_1[5] = uVar4;
-  *(unsigned int *)(param_2 + 0x14) = param_3 + *(int *)(param_2 + 0x14);
-  return;
+  pool->m14 = t;
+  reg->m14 = reg->m14 + n;
 }
-

@@ -1,74 +1,90 @@
-extern int memcpy();
+extern void *memcpy(void *, const void *, unsigned);
 
+typedef struct { char pad[0x36]; unsigned short s36; } Sub_82A2CBB0;
+typedef struct {
+  char pad0[8];
+  Sub_82A2CBB0 *sub;
+  char pad0c[8];
+  unsigned a14;
+  unsigned a18;
+  unsigned a1c;
+  unsigned a20;
+  unsigned a24;
+  unsigned a28;
+  unsigned a2c;
+  unsigned char b30[4];
+  unsigned char b34;
+  unsigned char b35;
+  char pad36[0x40 - 0x36];
+  unsigned a40;
+  unsigned a44;
+  char pad48[8];
+  unsigned char blk[0x28];
+} Src_82A2CBB0;
+typedef struct {
+  unsigned char body[0x28];
+  struct { unsigned char hi : 2; unsigned char lo : 6; } f28;
+  unsigned char b29, b2a, b2b, b2c, b2d, b2e, b2f, b30, b31;
+  unsigned short s32;
+  unsigned w34, w38, w3c;
+} Out_82A2CBB0;
 
-void fn_82A2CBB0(int param_1,int param_2,int param_3)
-
+void fn_82A2CBB0(Src_82A2CBB0 *s, unsigned flag, Out_82A2CBB0 *out)
 {
-  unsigned char bVar1;
-  unsigned short uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  int iVar11;
-  int iVar12;
-  unsigned char bVar13;
-  
-  uVar3 = *(unsigned int *)(param_1 + 0x1c);
-  uVar4 = *(unsigned int *)(param_1 + 0x14);
-  iVar5 = *(int *)(param_1 + 0x20);
-  bVar13 = 0;
-  uVar9 = uVar3 >> 0xc;
-  uVar10 = uVar4 >> 0xc;
-  if (*(int *)(param_1 + 0x28) == 0) {
-    if (*(unsigned int *)(param_1 + 0x2c) != uVar4) {
-      if (*(unsigned int *)(param_1 + 0x2c) + 0x1000 != uVar4) goto LAB_82a2cc30;
-      iVar11 = *(int *)(param_1 + 0x24);
-      iVar12 = iVar5 + uVar10 + -1;
-      goto LAB_82a2cc24;
-    }
-  }
-  else {
-    if (uVar10 != 2) goto LAB_82a2cc30;
-    iVar12 = *(int *)(param_1 + 0x24);
-    iVar11 = iVar5 + 1;
-LAB_82a2cc24:
-    if (iVar11 != iVar12) goto LAB_82a2cc30;
-  }
-  bVar13 = 1;
-LAB_82a2cc30:
-  memcpy(param_3,param_1 + 0x50,0x28);
-  bVar1 = *(unsigned char *)(param_1 + 0x35);
-  bVar13 = (bVar13 | bVar1 & 0xfe) << 6;
-  *(unsigned char *)(param_3 + 0x28) = bVar13 | *(unsigned char *)(param_3 + 0x28) & 0x3f;
-  if ((param_2 == 0) || ((bVar1 & 8) == 0)) {
-    *(unsigned char *)(param_3 + 0x28) = bVar13 | *(unsigned char *)(param_1 + 0x34) & 0x3f;
-  }
-  else {
-    *(unsigned char *)(param_3 + 0x28) = bVar13;
-  }
-  iVar11 = *(int *)(param_1 + 8);
-  uVar6 = *(unsigned int *)(param_1 + 0x18);
-  uVar7 = *(unsigned int *)(param_1 + 0x40);
-  uVar8 = *(unsigned int *)(param_1 + 0x44);
-  *(char *)(param_3 + 0x2a) = (char)(uVar9 >> 8);
-  uVar2 = *(unsigned short *)(iVar11 + 0x36);
-  *(unsigned char *)(param_3 + 0x2b) = (unsigned char)(uVar3 >> 0x1c);
-  *(char *)(param_3 + 0x29) = (char)uVar9;
-  *(char *)(param_3 + 0x2c) = (char)uVar10;
-  *(char *)(param_3 + 0x2d) = (char)(uVar10 >> 8);
-  *(unsigned char *)(param_3 + 0x2e) = (unsigned char)(uVar4 >> 0x1c);
-  *(char *)(param_3 + 0x2f) = (char)iVar5;
-  *(char *)(param_3 + 0x30) = (char)((unsigned int)iVar5 >> 8);
-  *(char *)(param_3 + 0x31) = (char)((unsigned int)iVar5 >> 0x10);
-  *(unsigned short *)(param_3 + 0x32) = uVar2;
-  *(unsigned int *)(param_3 + 0x34) = uVar6;
-  *(unsigned int *)(param_3 + 0x38) = uVar7;
-  *(unsigned int *)(param_3 + 0x3c) = uVar8;
-  return;
-}
+  unsigned v1c = s->a1c;
+  unsigned v14 = s->a14;
+  unsigned v20 = s->a20;
+  unsigned char c = 0;
+  unsigned hi = v1c >> 12;
+  unsigned lo = v14 >> 12;
+  unsigned char b35;
+  unsigned char bv;
+  Sub_82A2CBB0 *sub;
+  unsigned short s36;
+  unsigned w34, w38, w3c;
+  unsigned x, y;
 
+  if (s->a28 == 0) {
+    if (s->a2c != v14) {
+      if (s->a2c + 0x1000 != v14) goto done;
+      x = s->a24;
+      y = v20 + lo - 1;
+      goto cmp;
+    }
+  } else {
+    if (lo != 2) goto done;
+    y = s->a24;
+    x = v20 + 1;
+cmp:
+    if (x != y) goto done;
+  }
+  c = 1;
+done:
+  memcpy((void *)(int)out, (void *)((int)s + 0x50), 0x28);
+  b35 = s->b35;
+  b35 = s->b35;
+  out->f28.hi = (b35 & 0xfe) | (c & 1);
+  if (flag == 0 || (b35 & 8) == 0) {
+    out->f28.lo = s->b34;
+  } else {
+    out->f28.lo = 0;
+  }
+  sub = s->sub;
+  w34 = s->a18;
+  w38 = s->a40;
+  w3c = s->a44;
+  out->b2a = (unsigned char)(hi >> 8);
+  s36 = sub->s36;
+  out->b2b = (unsigned char)(hi >> 16);
+  out->b29 = (unsigned char)hi;
+  out->b2c = (unsigned char)lo;
+  out->b2d = (unsigned char)(lo >> 8);
+  out->b2e = (unsigned char)(lo >> 16);
+  out->b2f = (unsigned char)v20;
+  out->b30 = (unsigned char)(v20 >> 8);
+  out->b31 = (unsigned char)(v20 >> 16);
+  out->s32 = s36;
+  out->w34 = w34;
+  out->w38 = w38;
+  out->w3c = w3c;
+}

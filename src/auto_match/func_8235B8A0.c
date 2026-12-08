@@ -1,49 +1,50 @@
-extern int fn_822B7900();
+extern int fn_822B7900(int, int);
 extern int fn_8235A170();
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_8251FBA8();
-extern int fn_82536690();
-extern int fn_8265C9E0();
+extern unsigned int fn_8251F720(int, int);
+extern int fn_8251FA58(unsigned int);
+extern int fn_8251FBA8(unsigned int);
+extern int fn_82536690(int, void *);
+extern unsigned int *fn_8265C9E0(int);
 extern int fn_8265CA60();
-extern int fn_8265CAA0();
-extern int XMemCpy();
+extern int fn_8265CAA0(int);
+extern int XMemCpy(int, unsigned int, int);
 
-
-unsigned __int64 fn_8235B8A0(int param_1,unsigned __int64 param_2,int param_3)
-
+int fn_8235B8A0(int param_1, int param_2, int param_3)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
+  unsigned int *slot;
+  unsigned int *node;
+  unsigned int uVar1;
   int iVar3;
-  unsigned int * apuStack_40;
-  
-  apuStack_40 = (unsigned int *)fn_8265C9E0(0x10);
+  int r;
+
+  node = fn_8265C9E0(0x10);
+  if (node != 0) {
+    slot = node;
+    node[0] = 0;
+    node[1] = 0;
+    node[2] = 0;
+  } else {
+    slot = 0;
+  }
+  fn_82536690(param_1 + 0x20, &slot);
   iVar3 = 0;
-  if (apuStack_40 == (unsigned int *)0x0) {
-    apuStack_40 = (unsigned int *)0x0;
-  }
-  else {
-    *apuStack_40 = 0;
-    apuStack_40[1] = 0;
-    apuStack_40[2] = 0;
-  }
-  fn_82536690(param_1 + 0x20,&apuStack_40);
-  uVar1 = fn_8251F720(param_2,0);
+  uVar1 = fn_8251F720(param_2, 0);
   if (uVar1 != 0) {
-    uVar2 = fn_8251FBA8(uVar1);
+    int n = fn_8251FBA8(uVar1);
     iVar3 = fn_8265CA60();
-    XMemCpy(iVar3,uVar1,uVar2);
+    XMemCpy(iVar3, uVar1, n);
   }
-  *(unsigned int *)(iVar3 + 0x24) = *(unsigned int *)(**(int **)(param_1 + 8) + param_3 * 4);
-  *(unsigned int **)(iVar3 + 0x28) = apuStack_40;
+  {
+    unsigned int *sv = slot;
+    *(unsigned int *)(iVar3 + 0x24) = *(unsigned int *)(**(int **)(param_1 + 8) + param_3 * 4);
+    *(unsigned int **)(iVar3 + 0x28) = sv;
+  }
   *(int *)(iVar3 + 0x2c) = param_1;
-  uVar2 = fn_8235A170();
-  uVar2 = fn_822B7900(uVar2,iVar3);
+  r = fn_8235A170();
+  r = fn_822B7900(r, iVar3);
   fn_8265CAA0(iVar3);
-  if ((uVar1 & 0xffffffff) != 0) {
+  if (uVar1 != 0) {
     fn_8251FA58(uVar1);
   }
-  return uVar2;
+  return r;
 }
-

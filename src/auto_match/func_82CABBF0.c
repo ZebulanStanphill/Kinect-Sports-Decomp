@@ -1,94 +1,61 @@
-void fn_82CABBF0(int param_1,unsigned int param_2,unsigned int param_3,int param_4,unsigned int *param_5,unsigned int *param_6)
+typedef struct Rows_82CABBF0 {
+    int reserved00;
+    int stride;
+    int reserved08;
+    unsigned char *data;
+} Rows_82CABBF0;
 
+static __forceinline int Predict(const unsigned char *row, const unsigned char *prev, int x, int y, int quant)
 {
-  unsigned char bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned char *pbVar6;
-  
-  pbVar6 = (unsigned char *)((param_3 - 1 & 1) * *(int *)(param_1 + 4) + *(int *)(param_1 + 0xc));
-  iVar2 = (param_3 & 1) * *(int *)(param_1 + 4) + *(int *)(param_1 + 0xc);
-  if (param_2 == 0 && param_3 == 0) goto LAB_82cabcf0;
-  if (param_2 == 0) {
-    *param_5 = 1;
-LAB_82cabd00:
-    if (param_3 == 0) {
-      uVar5 = 0x10;
-      uVar4 = uVar5;
+    int above;
+    int left;
+
+    if ((x | y) == 0)
+        return 0;
+    if (x == 0)
+        return 1;
+    if (y == 0)
+        return 2;
+    above = prev[x] & 3;
+    left = row[x - 1] & 3;
+    if (above == left)
+        return above;
+    if (left == 2) {
+        if (above == 0 || above == 1)
+            return 2;
+    } else if (left == 0) {
+        if (above == 1)
+            return 1;
+    } else if (left == 1 && above == 2) {
+        int diagonal = prev[x - 1] & 3;
+        if (diagonal == 1 || quant > 12)
+            return 2;
+        if (diagonal == 2)
+            return 1;
+        return diagonal;
     }
-    else {
-      uVar5 = (unsigned int)(*pbVar6 >> 2);
-      uVar4 = uVar5;
-    }
-  }
-  else {
-    if (param_3 == 0) {
-      uVar5 = 2;
-    }
-    else {
-      uVar5 = pbVar6[param_2] & 3;
-      bVar1 = *(unsigned char *)(iVar2 + param_2 + -1);
-      uVar4 = bVar1 & 3;
-      if (uVar5 != uVar4) {
-        if (uVar4 == 2) {
-          if ((pbVar6[param_2] & 3) == 0) {
-            uVar5 = 2;
-          }
-          else {
-            if (uVar5 != 1) goto LAB_82cabcf0;
-            uVar5 = 2;
-          }
-        }
-        else if ((bVar1 & 3) == 0) {
-          if (uVar5 != 1) {
-LAB_82cabcf0:
-            uVar5 = 0;
-          }
-        }
-        else {
-          if ((uVar4 != 1) || (uVar5 != 2)) goto LAB_82cabcf0;
-          uVar5 = pbVar6[param_2 - 1] & 3;
-          if (uVar5 == 1) {
-            uVar5 = 2;
-          }
-          else if (param_4 < 0xd) {
-            if (uVar5 == 2) {
-              uVar5 = 1;
-            }
-          }
-          else {
-            uVar5 = 2;
-          }
-        }
-      }
-    }
-    *param_5 = uVar5;
-    if (param_2 == 0) goto LAB_82cabd00;
-    uVar5 = (unsigned int)(*(unsigned char *)(iVar2 + param_2 + -1) >> 2);
-    uVar4 = uVar5;
-    if (param_3 != 0) {
-      uVar4 = (unsigned int)(pbVar6[param_2] >> 2);
-    }
-  }
-  uVar3 = uVar4;
-  if ((param_2 & param_3) != 0) {
-    uVar3 = (unsigned int)(pbVar6[param_2 - 1] >> 2);
-  }
-  if (uVar5 < uVar4) {
-    uVar4 = uVar3;
-    if (uVar5 < uVar3) {
-LAB_82cabdb4:
-      *param_6 = uVar5;
-      return;
-    }
-  }
-  else {
-    uVar5 = uVar3;
-    if (uVar3 <= uVar4) goto LAB_82cabdb4;
-  }
-  *param_6 = uVar4;
-  return;
+    return 0;
 }
 
+void fn_82CABBF0(Rows_82CABBF0 *self, int x, int y, int quant, int *mode, unsigned int *prediction)
+{
+    const unsigned char *prev = self->data + ((y - 1) & 1) * self->stride;
+    const unsigned char *row = self->data + (y & 1) * self->stride;
+    unsigned char left;
+    unsigned char above;
+    unsigned char diagonal;
+
+    *mode = Predict(row, prev, x, y, quant);
+    if (x == 0) {
+        left = above = y == 0 ? 16 : prev[0] >> 2;
+    } else {
+        left = row[x - 1] >> 2;
+        above = y == 0 ? left : prev[x] >> 2;
+    }
+    diagonal = (x & y) != 0 ? prev[x - 1] >> 2 : above;
+
+    if (left < above)
+        *prediction = left < diagonal ? left : diagonal;
+    else
+        *prediction = above < diagonal ? above : diagonal;
+}

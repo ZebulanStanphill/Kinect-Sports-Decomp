@@ -1,46 +1,77 @@
-extern unsigned int lbl_82005758;
+typedef struct Type_82950FD0 {
+  int pad0;
+  unsigned int flags;
+} Type_82950FD0;
+typedef struct Node_82950FD0 {
+  int pad0;
+  int type;
+  char pad8[0x18];
+  double value;
+  char pad28[0x14];
+  unsigned int bits;
+  char pad40[8];
+  int rec;
+  char pad4c[8];
+  unsigned int a54;
+  unsigned int a58;
+} Node_82950FD0;
+typedef struct Rec_82950FD0 {
+  unsigned int head;
+  int pad4;
+  int *list;
+  unsigned int count;
+  unsigned int *ids;
+} Rec_82950FD0;
+typedef struct Mgr_82950FD0 {
+  char pad0[0x10];
+  Type_82950FD0 **types;
+  Node_82950FD0 **nodes;
+  Rec_82950FD0 **recs;
+} Mgr_82950FD0;
+extern double lbl_82005758;
 
-
-unsigned __int64 fn_82950FD0(int param_1,int param_2,unsigned int *param_3,int *param_4)
-
+int fn_82950FD0(Mgr_82950FD0 *m, int idx, Rec_82950FD0 **outRec, int *outId)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  int *piVar7;
-  
-  iVar4 = *(int *)(param_2 * 4 + *(int *)(param_1 + 0x14));
-  if ((*(int *)(iVar4 + 0x58) == *(int *)(iVar4 + 0x54)) && (*(int *)(iVar4 + 0x48) != -1)) {
-    puVar1 = *(unsigned int **)(*(int *)(iVar4 + 0x48) * 4 + *(int *)(param_1 + 0x18));
-    if ((*puVar1 & 0xfff00000) == 0x20400000) {
-      uVar2 = 0xffffffff;
-      uVar5 = 0;
-      if (puVar1[3] != 0) {
-        iVar4 = 0;
+  Node_82950FD0 *e;
+  Rec_82950FD0 *r;
+  unsigned int i;
+  unsigned int found;
+  int *p3;
+  int *p6;
+  int *p7;
+  int id;
+  unsigned int h;
+  unsigned int base;
+
+  e = m->nodes[idx];
+  if (e->a58 == e->a54 && e->rec != -1) {
+    r = m->recs[e->rec];
+    h = r->head;
+    if ((h & 0xfff00000) == 0x20400000) {
+      base = h & 0xfffff;
+      found = 0xffffffff;
+      i = 0;
+      if (r->count != 0) {
         do {
-          if (*(int *)(iVar4 + puVar1[4]) == param_2) {
-            uVar2 = uVar5;
+          if (r->ids[i] == idx)
+            found = i;
+          i++;
+        } while (i < r->count);
+        if (found != 0xffffffff) {
+          p3 = &r->list[found];
+          p6 = &r->list[found + base];
+          p7 = p6;
+          if ((m->types[m->nodes[*p6]->type]->flags & 0x100) == 0) {
+            id = *p3;
+            p7 = p3;
+            p3 = p6;
+            if ((m->types[m->nodes[id]->type]->flags & 0x100) == 0)
+              return 1;
           }
-          uVar5 = uVar5 + 1;
-          iVar4 = iVar4 + 4;
-        } while (uVar5 < puVar1[3]);
-        if (uVar2 != 0xffffffff) {
-          piVar3 = (int *)(uVar2 * 4 + puVar1[2]);
-          piVar6 = (int *)((uVar2 + (*puVar1 & 0xfffff)) * 4 + puVar1[2]);
-          piVar7 = piVar6;
-          if (((((*(unsigned int *)(*(int *)(*(int *)(*(int *)(*piVar6 * 4 + *(int *)(param_1 + 0x14)) + 4)
-                                     * 4 + *(int *)(param_1 + 0x10)) + 4) & 0x100) != 0) ||
-               (iVar4 = *piVar3, piVar7 = piVar3, piVar3 = piVar6,
-               (*(unsigned int *)(*(int *)(*(int *)(*(int *)(iVar4 * 4 + *(int *)(param_1 + 0x14)) + 4) * 4
-                                  + *(int *)(param_1 + 0x10)) + 4) & 0x100) != 0)) &&
-              (*(double *)(*(int *)(*piVar7 * 4 + *(int *)(param_1 + 0x14)) + 0x20) == lbl_82005758)
-              ) && ((*(unsigned int *)(*(int *)(*piVar3 * 4 + *(int *)(param_1 + 0x14)) + 0x3c) & 0x1f0000)
-                    == 0x80000)) {
-            *param_4 = *piVar3;
-            *param_3 = puVar1;
+          if (m->nodes[*p7]->value == lbl_82005758 &&
+              (m->nodes[*p3]->bits & 0x1f0000) == 0x80000) {
+            *outId = *p3;
+            *outRec = r;
             return 0;
           }
         }
@@ -49,4 +80,3 @@ unsigned __int64 fn_82950FD0(int param_1,int param_2,unsigned int *param_3,int *
   }
   return 1;
 }
-

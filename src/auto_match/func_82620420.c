@@ -1,56 +1,44 @@
-#include "xdk/vectorintrinsics.h"
+// Common pre-step of the body integration: computes the new velocity (fn_826202C8), relaxes
+// the previous velocity against it (fn_82563E10), stores the relaxed velocity and advances
+// the position by dt with either the unrelaxed (flag set) or the relaxed velocity.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82563E10();
-extern int fn_826202C8();
-extern unsigned int lbl_82191130[];
-extern double lbl_821954B0;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_82620420(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct State_82620420 {
+    __vector4 position;      // 0x00
+    __vector4 velocity;      // 0x10
+} State_82620420;
+
+extern const float lbl_82191130[];
+extern const float lbl_821954B0[];
+
+extern void fn_826202C8(State_82620420 *prev, State_82620420 *next, __vector4 *out, void *e);
+extern void fn_82563E10(__vector4 *position, const __vector4 *centre, float a, float b, void *obj);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f2 = 0.0;
-    __vector4 v0, v11, v12, v13;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    r29 = r4 + (16);
-    *(float *)((stack + (212))) = (float)(f1);
-    r28 = r5;
-    r5 = r29;
-    r31 = r3;
-    r30 = r4;
-    r27 = r8;
-    r3 = (unsigned int)fn_826202C8(r5);
-    r11 = 16;
-    v11 = *(const __vector4 *)(r29);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (96);
-    r7 = (unsigned int)&lbl_82191130;
-    r8 = (unsigned int)&lbl_821954B0;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    r6 = (unsigned int)&lbl_82191130;
-    *(__vector4 *)(r10) = v0;
-    r8 = (unsigned int)&lbl_821954B0;
-    *(__vector4 *)(r9) = v11;
-    r7 = r28;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (80);
-    f1 = (double)(*(const float *)(((char *)(r6) + (8))));
-    f2 = (double)(*(const float *)(((char *)(r8) + (1328))));
-    r3 = (unsigned int)fn_82563E10(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v12 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (212);
-    *(__vector4 *)(r29) = v12;
-    v0 = *(const __vector4 *)(r31);
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    if (((r27) == (0))) goto L_826204BC;
-    v0 = __vmaddfp(v11, v13, v0);
-    goto L_826204C0;
-L_826204BC:
-    v0 = __vmaddfp(v12, v13, v0);
-L_826204C0:
-    *(__vector4 *)(r30) = v0;
-    return;
+void fn_82620420(State_82620420 *prev, State_82620420 *next, void *obj, void *e, float dt, int flag)
+{
+    __vector4 relaxed;
+    __vector4 target;
+
+    fn_826202C8(prev, next, &next->velocity, e);
+    target = next->velocity;
+    relaxed = prev->velocity;
+    fn_82563E10(&relaxed, &target, lbl_82191130[2], lbl_821954B0[0x14c], obj);
+    next->velocity = relaxed;
+    if (flag != 0) {
+        next->position = __vmaddfp(target, Replicate(dt), prev->position);
+    } else {
+        next->position = __vmaddfp(relaxed, Replicate(dt), prev->position);
+    }
 }

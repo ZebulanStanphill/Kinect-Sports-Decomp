@@ -1,173 +1,173 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_82F61538 {
+    void *f0;           /* 0x00 */
+    void *f4;           /* 0x04 */
+    void *f8;           /* 0x08 */
+    void *fc;           /* 0x0c */
+    unsigned int index; /* 0x10 */
+} Entry_82F61538;
 
-extern void fn_8265C940();
-extern int fn_82A1E0C0();
-extern unsigned __int64 fn_82A1E2C0();
-extern int fn_82A1E508();
-extern int fn_82A1E6A0();
-extern int fn_82A1F470();
-extern int fn_82BFE230();
-extern int fn_82BFE638();
-extern int fn_82BFE9D8();
-extern int fn_82F61288();
-extern int memset();
+typedef struct Pool_82F61538 {
+    unsigned int count;     /* 0x00 */
+    unsigned int threads;   /* 0x04 */
+    unsigned int mask;      /* 0x08 */
+    void *handles[6];       /* 0x0c */
+    void *startEvent;       /* 0x24 */
+    void *stopEvent;        /* 0x28 */
+    int pending;            /* 0x2c */
+    void *freeList;         /* 0x30 */
+    void *workQueue;        /* 0x34 */
+    unsigned char hasFree;  /* 0x38 */
+    unsigned char hasQueue; /* 0x39 */
+    char pad3a[0x2];
+    unsigned int attributes; /* 0x3c */
+    Entry_82F61538 *entries; /* 0x40 */
+} Pool_82F61538;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct QueueDesc_82F61538 {
+    unsigned int size;  /* 0x00 */
+    int f4;             /* 0x04 */
+    int f8;             /* 0x08 */
+    int fc;             /* 0x0c */
+    int f10;            /* 0x10 */
+    int f14;            /* 0x14 */
+    int f18;            /* 0x18 */
+    int f1c;            /* 0x1c */
+    int f20;            /* 0x20 */
+    unsigned int count; /* 0x24 */
+    int f28;            /* 0x28 */
+    int f2c;            /* 0x2c */
+    int f30;            /* 0x30 */
+} QueueDesc_82F61538;
 
-ulonglong fn_82F61538(uint *param_1,uint param_2,uint param_3)
+extern void *memset(void *dst, int value, unsigned int size);
+extern void *fn_82A1E6A0(void *attributes, int manualReset, int initialState, const char *name);
+extern int fn_82BFE638(QueueDesc_82F61538 *desc, void **out);
+extern int fn_82BFE230(QueueDesc_82F61538 *desc, void **out);
+extern void *fn_8265C940(unsigned int size, unsigned int attributes);
+extern void fn_82BFE9D8(void *list, Entry_82F61538 *entry);
+extern void *fn_82A1E0C0(void *attributes, unsigned int stackSize, unsigned long (*start)(void *), void *param,
+                         unsigned int flags, unsigned long *threadId);
+extern unsigned long fn_82A1E508(void *thread, int processor);
+extern unsigned long fn_82A1E2C0(void *thread);
+extern unsigned long fn_82A1F470(void);
+extern int fn_82F61288(Pool_82F61538 *pool);
+extern unsigned long fn_82F613F8(void *param);
 
+static __inline int HresultFromError_82F61538(unsigned long error)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  ulonglong uVar5;
-  uint uVar6;
-  undefined1 auStack_90 [16];
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  uint uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  
-  if (param_1[0x10] != 0) {
-    return 0xffffffff82240404;
-  }
-  if (param_2 == 0) {
-    return 0xffffffff82240403;
-  }
-  uVar6 = 0;
-  *param_1 = param_2;
-  param_1[9] = 0;
-  param_1[0xb] = 0;
-  *(undefined1 *)(param_1 + 0xe) = 0;
-  *(undefined1 *)((int)param_1 + 0x39) = 0;
-  param_1[1] = 0;
-  memset(param_1 + 3,0,0x18);
-  uVar2 = fn_82A1E6A0(0,1,0,0);
-  param_1[9] = uVar2;
-  if (uVar2 == 0) {
-LAB_82f617cc:
-    uVar2 = fn_82A1F470();
-    uVar5 = (ulonglong)(int)uVar2;
-    if (0 < (int)uVar2) {
-      uVar5 = (ulonglong)uVar2 & 0xffff | 0x80070000;
+    return (int)error <= 0 ? (int)error : (int)((error & 0xffff) | 0x80070000);
+}
+
+int fn_82F61538(Pool_82F61538 *pool, unsigned int count, unsigned int mask)
+{
+    QueueDesc_82F61538 desc;
+    unsigned long threadId;
+    unsigned int i;
+    Entry_82F61538 *entry;
+    int status;
+    int hr;
+
+    if (pool->entries != 0) {
+        return 0x82240404;
     }
-  }
-  else {
-    uVar2 = fn_82A1E6A0(0,1,0,0);
-    param_1[10] = uVar2;
-    if (uVar2 == 0) goto LAB_82f617cc;
-    uStack_5c = *param_1;
-    uStack_7c = 0;
-    uStack_78 = 0;
-    uStack_74 = 0xffffffff;
-    uStack_80 = 0x3c;
-    uStack_70 = 0xffffffff;
-    uStack_6c = 0;
-    uStack_68 = 0;
-    uStack_60 = 0;
-    uStack_58 = 0;
-    uStack_54 = 0;
-    uStack_50 = 0;
-    uStack_64 = 0x34;
-    iVar3 = fn_82BFE638(&uStack_80,param_1 + 0xc);
-    uVar5 = (ulonglong)iVar3;
-    if (-1 < iVar3) {
-      uStack_5c = *param_1;
-      uStack_7c = 0;
-      uStack_80 = 0x14;
-      *(undefined1 *)(param_1 + 0xe) = 1;
-      uStack_78 = 0;
-      uStack_74 = 0xffffffff;
-      uStack_70 = 0;
-      uStack_6c = 0;
-      uStack_68 = 0;
-      uStack_60 = 0;
-      uStack_58 = 0;
-      uStack_54 = 0;
-      uStack_50 = 0;
-      uStack_64 = 0x34;
-      iVar3 = fn_82BFE230(&uStack_80,param_1 + 0xd);
-      uVar5 = (ulonglong)iVar3;
-      if (-1 < iVar3) {
-        *(undefined1 *)((int)param_1 + 0x39) = 1;
-        uVar2 = *param_1 * 0x14;
-        param_1[0xf] = 0x64004000;
-        fn_8265C940(uVar2,0x64004000);
-        param_1[0x10] = uVar2;
-        if (uVar2 != 0) {
-          uVar2 = 0;
-          if (*param_1 != 0) {
-            iVar3 = 0;
-            do {
-              *(uint *)(iVar3 + param_1[0x10] + 0x10) = uVar2;
-              uVar1 = param_1[0x10];
-              uVar4 = iVar3 + uVar1;
-              *(undefined4 *)(uVar4 + 4) = 0;
-              *(undefined4 *)(uVar4 + 8) = 0;
-              *(undefined4 *)(uVar4 + 0xc) = 0;
-              *(undefined4 *)(iVar3 + uVar1) = 0;
-              fn_82BFE9D8((void *)param_1[0xc],uVar4);
-              uVar2 = uVar2 + 1;
-              iVar3 = iVar3 + 0x14;
-            } while (uVar2 < *param_1);
-          }
-          param_1[2] = param_3 & 0x3f;
-          do {
-            if ((1 << (uVar6 & 0x3f) & param_1[2]) != 0) {
-              if (5 < param_1[1]) {
-                return 0;
-              }
-              uVar2 = fn_82A1E0C0(0,0,0xffffffff82f613f8,param_1,4,auStack_90);
-              param_1[param_1[1] + 3] = uVar2;
-              if ((void *)param_1[param_1[1] + 3] == (void *)0x0) goto LAB_82f617cc;
-              fn_82A1E508((void *)param_1[param_1[1] + 3],uVar6);
-              fn_82A1E2C0((ulonglong)param_1[param_1[1] + 3]);
-              param_1[1] = param_1[1] + 1;
+    if (count == 0) {
+        return 0x82240403;
+    }
+    pool->pending = 0;
+    pool->count = count;
+    pool->startEvent = 0;
+    pool->hasFree = 0;
+    hr = 0;
+    pool->hasQueue = 0;
+    pool->threads = 0;
+    memset(pool->handles, 0, sizeof(pool->handles));
+    pool->startEvent = fn_82A1E6A0(0, 1, 0, 0);
+    if (pool->startEvent == 0) {
+        goto last_error;
+    }
+    pool->stopEvent = fn_82A1E6A0(0, 1, 0, 0);
+    if (pool->stopEvent == 0) {
+        goto last_error;
+    }
+    desc.size = 0x3c;
+    desc.f4 = 0;
+    desc.f8 = 0;
+    desc.fc = -1;
+    desc.f10 = -1;
+    desc.f14 = 0;
+    desc.f18 = 0;
+    desc.f20 = 0;
+    desc.count = pool->count;
+    desc.f28 = 0;
+    desc.f2c = 0;
+    desc.f30 = 0;
+    desc.f1c = 0x34;
+    status = fn_82BFE638(&desc, &pool->freeList);
+    if (status >= 0) {
+        pool->hasFree = 1;
+    } else {
+        goto failed;
+    }
+    desc.size = 0x14;
+    desc.f4 = 0;
+    desc.f8 = 0;
+    desc.fc = -1;
+    desc.f10 = 0;
+    desc.f14 = 0;
+    desc.f18 = 0;
+    desc.f20 = 0;
+    desc.count = pool->count;
+    desc.f28 = 0;
+    desc.f2c = 0;
+    desc.f30 = 0;
+    desc.f1c = 0x34;
+    status = fn_82BFE230(&desc, &pool->workQueue);
+    if (status < 0) {
+        goto failed;
+    }
+    pool->hasQueue = 1;
+    pool->attributes = 0x64004000;
+    pool->entries = (Entry_82F61538 *)fn_8265C940(pool->count * sizeof(Entry_82F61538), 0x64004000);
+    if (pool->entries == 0) {
+        hr = 0x82240402;
+        goto cleanup;
+    }
+    for (i = 0; i < pool->count; i++) {
+        pool->entries[i].index = i;
+        entry = &pool->entries[i];
+        entry->f4 = 0;
+        entry->f8 = 0;
+        entry->fc = 0;
+        entry->f0 = 0;
+        fn_82BFE9D8(pool->freeList, entry);
+    }
+    pool->mask = mask & 0x3f;
+    for (i = 0; i < 32; i++) {
+        if ((1 << i) & pool->mask) {
+            if (pool->threads >= 6) {
+                break;
             }
-            uVar6 = uVar6 + 1;
-            if (0x1f < uVar6) {
-              return 0;
+            pool->handles[pool->threads] = fn_82A1E0C0(0, 0, fn_82F613F8, pool, 4, &threadId);
+            if (pool->handles[pool->threads] == 0) {
+                goto last_error;
             }
-          } while( true );
+            fn_82A1E508(pool->handles[pool->threads], i);
+            fn_82A1E2C0(pool->handles[pool->threads]);
+            pool->threads++;
         }
-        uVar5 = 0xffffffff82240402;
-        goto LAB_82f617f0;
-      }
     }
-  }
-  if ((int)uVar5 == 0) {
-    return uVar5;
-  }
-LAB_82f617f0:
-  fn_82F61288(param_1);
-  return uVar5;
+    goto done;
+
+last_error:
+    hr = HresultFromError_82F61538(fn_82A1F470());
+    goto check;
+failed:
+    hr = status;
+check:
+    if (hr != 0) {
+cleanup:
+        fn_82F61288(pool);
+    }
+done:
+    return hr;
 }

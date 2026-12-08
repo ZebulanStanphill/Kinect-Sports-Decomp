@@ -1,71 +1,78 @@
-#define true 1
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_8223C610();
-extern int fn_823B8510();
-extern unsigned int iStack_34;
-extern unsigned int iStack_44;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
-
-
-void fn_823B7DC0(int *param_1,unsigned __int64 *param_2,unsigned int *param_3)
-
+struct Val_823B7DC0;
+typedef struct SP_823B7DC0 { void *px; int *rep; } SP_823B7DC0;
+typedef struct VtV_823B7DC0 {
+    int p0;
+    void (*f4)(struct Val_823B7DC0 *, SP_823B7DC0 *);
+    int p8;
+    void (*fc)(struct Val_823B7DC0 *, int, void *);
+} VtV_823B7DC0;
+typedef struct Val_823B7DC0 { VtV_823B7DC0 *vt; } Val_823B7DC0;
+typedef struct TNode_823B7DC0 {
+    struct TNode_823B7DC0 *left, *parent, *right;
+    unsigned key;
+    Val_823B7DC0 *val;
+    char pad[0x19 - 0x14];
+    unsigned char isnil;
+} TNode_823B7DC0;
+typedef struct Own_823B7DC0 { char pad[0xc]; int f0c; } Own_823B7DC0;
+typedef struct Host_823B7DC0 { char pad[0x308]; Own_823B7DC0 *own; } Host_823B7DC0;
+typedef struct Tree_823B7DC0 { int p0; struct TNode_823B7DC0 *head; } Tree_823B7DC0;
+typedef struct Obj_823B7DC0 {
+    Host_823B7DC0 *host;
+    char pad[0x84 - 4];
+    Tree_823B7DC0 t;
+    char pad2[0x94 - 0x8c];
+    char sig[1];
+} Obj_823B7DC0;
+typedef struct Msg_823B7DC0 { unsigned __int64 q; void *px; int *rep; } Msg_823B7DC0;
+extern unsigned fn_8223C610(int, int, int, int);
+extern unsigned char fn_8223AAC0(int *);
+extern void fn_823B8510(void *, Msg_823B7DC0 *);
+extern void fn_822315A0(int *);
+void fn_823B7DC0(Obj_823B7DC0 *o, unsigned __int64 *q, int *id)
 {
-  int iVar1;
-  unsigned int uVar2;
-  char cVar3;
-  unsigned int *puVar4;
-  unsigned int **ppuVar5;
-  unsigned int *puStack_50;
-  unsigned int *puStack_4c;
-  struct { unsigned int first; int second; } stack_pair_48;
-
-  unsigned __int64 uStack_40;
-  unsigned int uStack_38;
-  int iStack_34;
-  
-  uVar2 = fn_8223C610(*param_3,*(unsigned int *)(*(int *)(*param_1 + 0x308) + 0xc),0,0);
-  puStack_50 = (unsigned int *)param_1[0x22];
-  puVar4 = (unsigned int *)((unsigned int *)param_1[0x22])[1];
-  while( true ) {
-    if (*(char *)((int)puVar4 + 0x19) != '\0') break;
-    if ((unsigned int)puVar4[3] < uVar2) {
-      puVar4 = (unsigned int *)puVar4[2];
+    unsigned key;
+    Tree_823B7DC0 *tr;
+    int *rep;
+    void *px;
+    TNode_823B7DC0 *best, *n, *it;
+    TNode_823B7DC0 **pp;
+    TNode_823B7DC0 *tmp1;
+    SP_823B7DC0 sp;
+    Msg_823B7DC0 m;
+    key = fn_8223C610(*id, o->host->own->f0c, 0, 0);
+    tr = &o->t;
+    best = o->t.head;
+    n = best->parent;
+    while (n->isnil == 0) {
+        if (n->key < key) {
+            n = n->right;
+        } else {
+            best = n;
+            n = n->left;
+        }
     }
-    else {
-      puStack_50 = puVar4;
-      puVar4 = (unsigned int *)*puVar4;
+    if (best == tr->head || key < best->key) {
+        tmp1 = tr->head;
+        pp = &tmp1;
+    } else {
+        pp = &best;
     }
-  }
-  if ((puStack_50 == (unsigned int *)param_1[0x22]) || (uVar2 < (unsigned int)puStack_50[3])) {
-    ppuVar5 = &puStack_4c;
-    puStack_4c = (unsigned int *)param_1[0x22];
-  }
-  else {
-    ppuVar5 = &puStack_50;
-  }
-  puVar4 = *ppuVar5;
-  if (puVar4 != (unsigned int *)param_1[0x22]) {
-    (**(int (***)())(*(int *)puVar4[4] + 4))(&stack_pair_48.first);
-    (**(int (***)())(*(int *)puVar4[4] + 0xc))((int *)puVar4[4],*param_3,stack_pair_48.first);
-    iVar1 = stack_pair_48.second;
-    uStack_38 = 0;
-    iStack_34 = 0;
-    uStack_40 = *param_2;
-    if ((stack_pair_48.second != 0) && (cVar3 = fn_8223AAC0(), cVar3 != '\0')) {
-      iStack_34 = iVar1;
-      uStack_38 = stack_pair_48.first;
+    it = *pp;
+    if (it != o->t.head) {
+        it->val->vt->f4(it->val, &sp);
+        it->val->vt->fc(it->val, *id, sp.px);
+        rep = sp.rep;
+        px = sp.px;
+        m.px = 0;
+        m.rep = 0;
+        m.q = *q;
+        if (rep != 0 && fn_8223AAC0(rep) != 0) {
+            m.rep = rep;
+            m.px = px;
+        }
+        fn_823B8510(o->sig, &m);
+        if (m.rep != 0) fn_822315A0(m.rep);
+        if (sp.rep != 0) fn_822315A0(sp.rep);
     }
-    fn_823B8510(param_1 + 0x25,&uStack_40);
-    if (iStack_34 != 0) {
-      fn_822315A0();
-    }
-    if (stack_pair_48.second != 0) {
-      fn_822315A0();
-    }
-  }
-  return;
 }
-

@@ -1,82 +1,124 @@
-extern unsigned int *auStack_8c;
-extern int fn_82AB15D0();
-extern int fn_82B7F830();
-extern int memcpy();
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_90;
+typedef struct TextureFetch_82B6EF18 {
+    unsigned int opcode : 5;
+    unsigned int srcReg : 6;
+    unsigned int srcRegAm : 1;
+    unsigned int dstReg : 6;
+    unsigned int dstRegAm : 1;
+    unsigned int fetchValidOnly : 1;
+    unsigned int constIndex : 5;
+    unsigned int txCoordDenorm : 1;
+    unsigned int srcSwizzle : 6;
 
+    unsigned int dstSwizzle : 12;
+    unsigned int magFilter : 2;
+    unsigned int minFilter : 2;
+    unsigned int mipFilter : 2;
+    unsigned int anisoFilter : 3;
+    unsigned int arbitraryFilter : 3;
+    unsigned int volMagFilter : 2;
+    unsigned int volMinFilter : 2;
+    unsigned int useCompLod : 1;
+    unsigned int useRegLod : 2;
+    unsigned int predSelect : 1;
 
-void fn_82B6EF18(int param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned int param_5,
-                  unsigned __int64 param_6,unsigned int param_7,unsigned int param_8)
+    unsigned int useRegGradients : 1;
+    unsigned int sampleLocation : 1;
+    unsigned int lodBias : 7;
+    unsigned int unused : 7;
+    unsigned int offsetX : 5;
+    unsigned int offsetY : 5;
+    unsigned int offsetZ : 5;
+    unsigned int predCondition : 1;
+} TextureFetch_82B6EF18;
 
+typedef struct SamplerState_82B6EF18 {
+    unsigned int fetchValidOnly;  /* 0x0 */
+    unsigned int txCoordDenorm;   /* 0x4 */
+    unsigned int magFilter;       /* 0x8 */
+    unsigned int minFilter;       /* 0xC */
+    unsigned int mipFilter;       /* 0x10 */
+    unsigned int anisoFilter;     /* 0x14 */
+    unsigned int arbitraryFilter; /* 0x18 */
+    unsigned int volMagFilter;    /* 0x1C */
+    unsigned int volMinFilter;    /* 0x20 */
+    unsigned int sampleLocation;  /* 0x24 */
+} SamplerState_82B6EF18;
+
+typedef struct FetchDesc_82B6EF18 {
+    SamplerState_82B6EF18 sampler; /* 0x0 */
+    char pad28[0x54 - 0x28];
+    unsigned int useCompLod;       /* 0x54 */
+    unsigned int useRegLod;        /* 0x58 */
+} FetchDesc_82B6EF18;
+
+typedef struct CtxAssm_82B6EF18 {
+    int shaderType;                       /* 0x0 */
+    char pad4[0x2A44 - 0x4];
+    unsigned int numFetchInstr;           /* 0x2A44 */
+    char pad2A48[0x2EF8 - 0x2A48];
+    TextureFetch_82B6EF18 *fetchInstr;    /* 0x2EF8 */
+} CtxAssm_82B6EF18;
+
+typedef struct Converter_82B6EF18 {
+    char pad0[0x10];
+    void *program;               /* 0x10 */
+    char pad14[0x1C - 0x14];
+    CtxAssm_82B6EF18 *ctxAssm;   /* 0x1C */
+} Converter_82B6EF18;
+
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern int fn_82B7F830(void *program, int shaderType, int a, int b, unsigned int *constIndex,
+                       unsigned int *constSlot);
+extern void fn_82AB15D0(void *obj, const char *format, const char *condition, const char *file, int line);
+
+void fn_82B6EF18(Converter_82B6EF18 *self, const FetchDesc_82B6EF18 *desc, unsigned int opcode,
+                 int resource, unsigned int srcReg, unsigned int srcSwizzle, unsigned int dstReg,
+                 unsigned int dstSwizzle)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uStack_90;
-  unsigned char auStack_8c [12];
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0x1c);
-  memcpy(&uStack_80,param_2,0x28);
-  puVar2 = (unsigned int *)puVar1[0xbbe];
-  fn_82B7F830(*(unsigned int *)(param_1 + 0x10),*puVar1,0,param_4,&uStack_90,auStack_8c);
-  uVar11 = param_3 << 0x1b;
-  uVar3 = *puVar2;
-  uVar4 = puVar2[1];
-  uVar10 = (((((((uStack_78 & 3) << 2 | uStack_74 & 3) << 2 | uStack_70 & 3) << 3 | uStack_6c & 7)
-              << 3 | uStack_68 & 7) << 2 | uStack_64 & 3) << 2 | uStack_60 & 3) << 4;
-  uVar9 = (uStack_5c & 1) << 0x1e;
-  uVar8 = (param_7 & 0x3f) << 0xe;
-  uVar5 = (param_5 & 0x3f) << 0x15;
-  *puVar2 = uVar5 | uVar8 | uVar3 & 0x1fff | uVar11;
-  puVar2[1] = uVar10 | uVar4 & 0xfff0000f;
-  puVar2[2] = uVar9 | puVar2[2] & 0xbfffffff;
-  uVar7 = (((uStack_80 & 1) << 5 | uStack_90 & 0x1f) << 1 | uStack_7c & 1) << 6;
-  *puVar2 = uVar7 | uVar5 | uVar8 | uVar3 & 0x3f | uVar11;
-  uVar6 = (*(unsigned int *)(param_2 + 0x54) & 1) << 3;
-  puVar2[1] = uVar6 | uVar10 | uVar4 & 0xfff00007;
-  uVar3 = *(unsigned int *)(param_2 + 0x58);
-  *puVar2 = (unsigned int)(((param_6 & 0xffffffff) >> 6 & 0xc | param_6 & 0xfffffff3) >> 2) & 0xf |
-            (unsigned int)((param_6 & 0xffffffff) << 4) & 0x30 | uVar7 | uVar5 | uVar8 | uVar11;
-  uVar3 = (uVar3 & 3) << 1;
-  puVar2[1] = uVar3 | uVar6 | uVar10 | uVar4 & 0xfff00001;
-  uVar8 = ((((param_8 & 3) << 7 | param_8 & 0x30) << 7 | param_8 & 0x300) << 7 | param_8 & 0x3000)
-          << 8;
-  puVar2[2] = uVar9;
-  puVar2[1] = uVar8 | uVar3 | uVar6 | uVar10 | uVar4 & 1;
-  puVar2[1] = uVar8 | uVar3 | uVar6 | uVar10;
-  if (100 < (unsigned int)puVar1[0xa91]) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da418,0xffffffff820da3b8,0x59b);
-  }
-  puVar1[0xbbe] = puVar1[0xbbe] + 0xc;
-  puVar1[0xa91] = puVar1[0xa91] + 1;
-  return;
-}
+    CtxAssm_82B6EF18 *pCtxAssm = self->ctxAssm;
+    SamplerState_82B6EF18 sampler;
+    unsigned int constIndex;
+    unsigned int constSlot;
+    TextureFetch_82B6EF18 *fetch;
 
+    sampler = desc->sampler;
+    fetch = pCtxAssm->fetchInstr;
+    fn_82B7F830(self->program, pCtxAssm->shaderType, 0, resource, &constIndex, &constSlot);
+    fetch->opcode = opcode;
+    fetch->srcReg = srcReg;
+    fetch->srcRegAm = 0;
+    fetch->dstReg = dstReg;
+    fetch->dstRegAm = 0;
+    fetch->constIndex = constIndex;
+    fetch->fetchValidOnly = sampler.fetchValidOnly;
+    fetch->txCoordDenorm = sampler.txCoordDenorm;
+    fetch->magFilter = sampler.magFilter;
+    fetch->minFilter = sampler.minFilter;
+    fetch->mipFilter = sampler.mipFilter;
+    fetch->anisoFilter = sampler.anisoFilter;
+    fetch->arbitraryFilter = sampler.arbitraryFilter;
+    fetch->volMagFilter = sampler.volMagFilter;
+    fetch->volMinFilter = sampler.volMinFilter;
+    fetch->sampleLocation = sampler.sampleLocation;
+    fetch->useCompLod = desc->useCompLod;
+    fetch->useRegLod = desc->useRegLod;
+    fetch->srcSwizzle = ((srcSwizzle & 3) << 4) | (((srcSwizzle >> 4) & 3) << 2) | ((srcSwizzle >> 8) & 3);
+    fetch->dstSwizzle = ((dstSwizzle & 3) << 9) | (((dstSwizzle >> 4) & 3) << 6) |
+                        (((dstSwizzle >> 8) & 3) << 3) | ((dstSwizzle >> 12) & 3);
+    fetch->useRegGradients = 0;
+    fetch->lodBias = 0;
+    fetch->unused = 0;
+    fetch->offsetX = 0;
+    fetch->offsetY = 0;
+    fetch->offsetZ = 0;
+    fetch->predCondition = 0;
+    fetch->predSelect = 0;
+    if (!(pCtxAssm->numFetchInstr <= 100)) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "pCtxAssm->numFetchInstr <= XLT_MAX_FETCH_INSTR",
+                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm"
+                    "\\translator\\xltconvert.cpp",
+                    0x59B);
+    }
+    pCtxAssm->fetchInstr++;
+    pCtxAssm->numFetchInstr++;
+}

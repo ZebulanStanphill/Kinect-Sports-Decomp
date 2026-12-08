@@ -1,39 +1,64 @@
-extern unsigned int __imp__ExEventObjectType;
-extern int fn_82F691F0();
-extern unsigned int lbl_83215000;
-extern unsigned int lbl_83215A40;
+typedef struct Playback_829D2BE0 {
+    unsigned int capabilities;
+    char pad04[0xa3c];
+    int state;
+    char pada44[0x10];
+    void *event;
+    unsigned int flags;
+    char pada5c[0x14];
+    char decoder[0x15c0];
+    char counters[0xb0];
+    int reset;
+    char pad20e4[0x6d0];
+    unsigned int counters2[2];
+} Playback_829D2BE0;
 
+extern Playback_829D2BE0 lbl_83215000;
+extern char lbl_8315C454[];
+extern char lbl_8315C3CC[];
+extern void *__imp_ExEventObjectType;
+extern int ObReferenceObjectByHandle(void *handle, void *type, void **object);
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern void *memset(void *address, int value, unsigned int size);
+extern void __emit(unsigned int instruction);
+extern void fn_829D2868(int mode);
 
-/* WARNING: Removing unreachable block (ram,0x829d2cf8) */
-
-unsigned __int64 fn_829D2BE0(unsigned __int64 param_1,unsigned __int64 param_2)
-
+int fn_829D2BE0(void *event, unsigned int flags)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  
-  if ((lbl_83215000 & 8) == 0) {
-    uVar1 = 0xffffffff83010005;
-  }
-  else if ((param_2 & 0xfffffffc) == 0) {
-    RtlEnterCriticalSection(0xffffffff8315c454);
-    if (lbl_83215A40 == 0) {
-      if (((param_1 & 0xffffffff) == 0) ||
-         (iVar2 = ObReferenceObjectByHandle(param_1,__imp__ExEventObjectType,0xffffffff83215a54),
-         -1 < iVar2)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(0xffffffff83217030,0,0xb0);
-      }
-      uVar1 = 0xffffffff80070057;
+    Playback_829D2BE0 *playback = &lbl_83215000;
+    int zero = 0;
+    int status = zero;
+    int reset = zero;
+    if (!(playback->capabilities & 8))
+        return 0x83010005;
+    if (flags & ~3u)
+        return 0x80070057;
+    RtlEnterCriticalSection(lbl_8315C454);
+    if (playback->state == 0) {
+        if (event && ObReferenceObjectByHandle(event, __imp_ExEventObjectType, &playback->event) < 0) {
+            status = 0x80070057;
+            goto unlock;
+        }
+        memset(playback->counters, 0, sizeof(playback->counters));
+        memset(playback->decoder, 0, sizeof(playback->decoder));
+        playback->state = 1;
+        if (flags & 2) {
+            reset = playback->state;
+            playback->reset = reset;
+        }
+        playback->flags = flags;
+        __emit(0x7c0004ac);
+        fn_829D2868(0);
+    } else {
+        status = 0x800704df;
     }
-    else {
-      uVar1 = 0xffffffff800704df;
+unlock:
+    RtlLeaveCriticalSection(lbl_8315C454);
+    if (reset) {
+        RtlEnterCriticalSection(lbl_8315C3CC);
+        memset(playback->counters2, zero, sizeof(playback->counters2));
+        RtlLeaveCriticalSection(lbl_8315C3CC);
     }
-    RtlLeaveCriticalSection(0xffffffff8315c454);
-  }
-  else {
-    uVar1 = 0xffffffff80070057;
-  }
-  return uVar1;
+    return status;
 }
-

@@ -1,59 +1,83 @@
-#define _iStack00000010 ((*(unsigned __int64*)&iStack00000010))
-#define _iStack00000018 ((*(unsigned __int64*)&iStack00000018))
-extern unsigned int *auStack_1c;
-extern int fn_822AF200();
-extern int fn_8235A028();
-extern unsigned int iStack00000010;
-extern unsigned int iStack00000018;
-extern unsigned int uStack00000014;
-extern unsigned int uStack0000001c;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Sub_823BADB0 Sub_823BADB0;
+struct Sub_823BADB0 { void (**vt)(Sub_823BADB0 *, int); };
+typedef struct {
+  int w8;
+  int wc;
+  char sub[8];
+} Inner_823BADB0;
+typedef struct {
+  unsigned long long q;
+  Inner_823BADB0 in;
+} Elem_823BADB0;
+typedef struct { int pad; Elem_823BADB0 **map; unsigned off; } Deq_823BADB0;
+typedef struct { Deq_823BADB0 *c; unsigned i; } Iter_823BADB0;
 
+extern Sub_823BADB0 **fn_8235A028(void *, void *);
+extern void fn_822AF200(void *, void *);
 
-void fn_823BADB0(unsigned __int64 param_1,unsigned __int64 param_2)
-
+void fn_823BADB0(Iter_823BADB0 a, Iter_823BADB0 b)
 {
-  unsigned int uVar1;
-  unsigned __int64 *puVar2;
-  unsigned __int64 *puVar3;
-  unsigned __int64 uVar4;
-  int iStack00000010;
-  unsigned int uStack00000014;
-  int iStack00000018;
-  unsigned int uStack0000001c;
-  unsigned int *puStack_20;
-  unsigned char auStack_1c [4];
-  
-  iStack00000018 = (int)((unsigned __int64)param_2 >> 0x20);
-  uStack0000001c = (unsigned int)param_2;
-  if (*(unsigned int *)(iStack00000018 + 8) <= uStack0000001c) {
-    uStack0000001c = uStack0000001c - *(unsigned int *)(iStack00000018 + 8);
+  Elem_823BADB0 *pb;
+  Elem_823BADB0 *pa;
+  Sub_823BADB0 *tmp;
+  char tmp2[4];
+  unsigned long long q;
+  int t;
+  Inner_823BADB0 *ia2;
+  char *sa;
+  char *sb;
+  Inner_823BADB0 *ib2;
+  unsigned ib = b.i;
+  unsigned ia;
+  if (b.c->off <= ib) {
+    ib = ib - b.c->off;
   }
-  iStack00000010 = (int)((unsigned __int64)param_1 >> 0x20);
-  uStack00000014 = (unsigned int)param_1;
-  if (*(unsigned int *)(iStack00000010 + 8) <= uStack00000014) {
-    uStack00000014 = uStack00000014 - *(unsigned int *)(iStack00000010 + 8);
+  ia = a.i;
+  if (a.c->off <= ia) {
+    ia = ia - a.c->off;
   }
-  puVar2 = *(unsigned __int64 **)(*(int *)(iStack00000018 + 4) + uStack0000001c * 4);
-  puVar3 = *(unsigned __int64 **)(*(int *)(iStack00000010 + 4) + uStack00000014 * 4);
-  uVar4 = *puVar3;
-  *puVar3 = *puVar2;
-  *puVar2 = uVar4;
-  uVar1 = *(unsigned int *)((int)puVar3 + 0xc);
-  *(unsigned int *)((int)puVar3 + 0xc) = *(unsigned int *)((int)puVar2 + 0xc);
-  *(unsigned int *)((int)puVar2 + 0xc) = uVar1;
-  uVar1 = *(unsigned int *)(puVar3 + 1);
-  *(unsigned int *)(puVar3 + 1) = *(unsigned int *)(puVar2 + 1);
-  *(unsigned int *)(puVar2 + 1) = uVar1;
-  _iStack00000010 = param_1;
-  _iStack00000018 = param_2;
-  fn_8235A028(&puStack_20,puVar3 + 2);
-  uVar4 = fn_8235A028(auStack_1c,puVar2 + 2);
-  fn_822AF200(puVar3 + 2,uVar4);
-  uVar4 = fn_8235A028(auStack_1c,&puStack_20);
-  fn_822AF200(puVar2 + 2,uVar4);
-  if (puStack_20 != (unsigned int *)0x0) {
-    (**(int (***)())*puStack_20)(puStack_20,1);
+  pb = b.c->map[ib];
+  pa = a.c->map[ia];
+  ib2 = &pb->in;
+  ia2 = &pa->in;
+  sb = ib2->sub;
+  sa = ia2->sub;
+  q = pa->q;
+  pa->q = pb->q;
+  pb->q = q;
+  t = ia2->wc; ia2->wc = ib2->wc; ib2->wc = t;
+  t = ia2->w8; ia2->w8 = ib2->w8; ib2->w8 = t;
+  fn_8235A028(&tmp, sa);
+  fn_822AF200(sa, fn_8235A028(tmp2, sb));
+  fn_822AF200(sb, fn_8235A028(tmp2, &tmp));
+  if (tmp != 0) {
+    (*tmp->vt)(tmp, 1);
   }
-  return;
 }
-

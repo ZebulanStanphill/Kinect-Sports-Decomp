@@ -1,66 +1,70 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Curve_824655B8 {
+    unsigned char points[0x68];
+} Curve_824655B8;
 
-extern unsigned int DAT_831d0fd4;
-extern int fn_82270B70();
-extern float lbl_832765C0;
-extern int memcpy();
+typedef struct Range_824655B8 {
+    unsigned char values[0x1c];
+} Range_824655B8;
 
-void fn_824655B8(uint *param_1,uint param_2)
+typedef struct PresetPair_824655B8 {
+    float scale;               /* 0x00 */
+    Curve_824655B8 curveB;     /* 0x04 */
+    Range_824655B8 rangeB;     /* 0x6c */
+    Curve_824655B8 curveC;     /* 0x88 */
+    Range_824655B8 rangeC;     /* 0xf0 */
+} PresetPair_824655B8;
 
+typedef struct Settings_824655B8 {
+    unsigned char pad0[0x124];
+    float scale;               /* 0x124 */
+    unsigned char pad128[0x1c];
+    Range_824655B8 range;      /* 0x144 */
+    unsigned char pad160[0x68];
+    Curve_824655B8 curve;      /* 0x1c8 */
+} Settings_824655B8;
+
+typedef struct Defaults_824655B8 {
+    unsigned char pad0[0x54];
+    float scale; /* 0x54 */
+} Defaults_824655B8;
+
+extern Defaults_824655B8 lbl_831D0F80;
+extern Range_824655B8 lbl_832764A8;
+extern Curve_824655B8 lbl_832764C8;
+extern PresetPair_824655B8 lbl_832765C0;
+
+extern Settings_824655B8 *fn_82270B70(void);
+
+void fn_824655B8(unsigned int *mode, unsigned int value)
 {
-  int iVar1;
-  undefined8 uVar2;
-  double dVar3;
-  
-  if (*param_1 != param_2) {
-    *param_1 = param_2;
-    if (param_2 == 0) {
-      dVar3 = (double)DAT_831d0fd4;
-      iVar1 = fn_82270B70();
-      *(float *)(iVar1 + 0x124) = (float)dVar3;
-      uVar2 = 0xffffffff832764c8;
-      memcpy(iVar1 + 0x144,0xffffffff832764a8,0x1c);
-      iVar1 = iVar1 + 0x1c8;
-    }
-    else if (param_2 == 1) {
-      dVar3 = (double)lbl_832765C0;
-      iVar1 = fn_82270B70();
-      *(float *)(iVar1 + 0x124) = (float)dVar3;
-      memcpy(iVar1 + 0x144,0xffffffff8327662c,0x1c);
-      iVar1 = iVar1 + 0x1c8;
-      uVar2 = 0xffffffff832765c4;
-    }
-    else {
-      if (2 < param_2) {
+    Settings_824655B8 *settings;
+    float scale;
+
+    if ((int)*mode == (int)value) {
         return;
-      }
-      dVar3 = (double)lbl_832765C0;
-      iVar1 = fn_82270B70();
-      *(float *)(iVar1 + 0x124) = (float)dVar3;
-      memcpy(iVar1 + 0x144,0xffffffff832766b0,0x1c);
-      iVar1 = iVar1 + 0x1c8;
-      uVar2 = 0xffffffff83276648;
     }
-    memcpy(iVar1,uVar2,0x68);
-  }
-  return;
+    *mode = value;
+    switch (value) {
+    case 2:
+        scale = lbl_832765C0.scale;
+        settings = fn_82270B70();
+        settings->scale = scale;
+        settings->range = lbl_832765C0.rangeC;
+        settings->curve = lbl_832765C0.curveC;
+        break;
+    case 1:
+        scale = lbl_832765C0.scale;
+        settings = fn_82270B70();
+        settings->scale = scale;
+        settings->range = lbl_832765C0.rangeB;
+        settings->curve = lbl_832765C0.curveB;
+        break;
+    case 0:
+        scale = lbl_831D0F80.scale;
+        settings = fn_82270B70();
+        settings->scale = scale;
+        settings->range = lbl_832764A8;
+        settings->curve = lbl_832764C8;
+        break;
+    }
 }

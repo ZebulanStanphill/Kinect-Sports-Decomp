@@ -1,65 +1,79 @@
-extern int fn_82A68BE8();
-extern int fn_82F68CC0();
+typedef struct Buffer_82A4F760 {
+    char *data;           /* 0x00 */
+    int status;           /* 0x04 */
+    unsigned int samples; /* 0x08 */
+} Buffer_82A4F760;
 
+typedef void (*Convert_82A4F760)(const char *input, unsigned int inputBytes, char *output,
+                                 unsigned int outputBytes, unsigned int channels);
 
-void fn_82A4F760(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4,unsigned int *param_5)
+typedef struct Decoder_82A4F760 {
+    char pad0[0x24];
+    unsigned short unit;       /* 0x24 */
+    unsigned short inputSize;  /* 0x26 */
+    unsigned short outputSize; /* 0x28 */
+    char pad2A[2];
+    char *spill;              /* 0x2c */
+    unsigned int capacity;    /* 0x30 */
+    unsigned int available;   /* 0x34 */
+    Convert_82A4F760 convert; /* 0x38 */
+} Decoder_82A4F760;
 
+extern void *memcpy(void *dst, const void *src, unsigned int bytes);
+extern unsigned int fn_82A68BE8(unsigned short value, unsigned short unit, unsigned int size,
+                                unsigned int *padding);
+
+void fn_82A4F760(Decoder_82A4F760 *self, void *inputContext, const Buffer_82A4F760 *input,
+                 void *outputContext, Buffer_82A4F760 *output)
 {
-  unsigned short uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  int aiStack_50 [20];
-  
-  if (param_3[1] == 1) {
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-    uVar7 = (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x28) * (__int64)(int)param_5[2];
-    uVar5 = (unsigned __int64)*param_3;
-    uVar9 = (unsigned __int64)*param_5;
-    lVar2 = (*(unsigned int *)(param_1 + 0x30) - uVar3) + (unsigned __int64)*(unsigned int *)(param_1 + 0x2c);
-    if (uVar3 < (uVar7 & 0xffffffff)) {
-      uVar7 = 0;
-      if (uVar3 != 0) {
-        fn_82F68CC0(uVar9,lVar2);
-        uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x34);
-        uVar9 = uVar7 + uVar9;
-      }
-      trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x28),0);
-      lVar2 = (unsigned __int64)param_5[2] - uVar7 / *(unsigned short *)(param_1 + 0x28);
-      iVar4 = fn_82A68BE8(*(unsigned short *)(param_1 + 0x26),*(unsigned short *)(param_1 + 0x24),lVar2,
-                           aiStack_50);
-      uVar1 = *(unsigned short *)(param_1 + 0x26);
-      lVar2 = (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x28) * (__int64)(int)lVar2;
-      if (aiStack_50[0] == 0) {
-        (**(int (***)())(param_1 + 0x38))
-                  (uVar5,(__int64)(int)(unsigned int)uVar1 * (__int64)iVar4,uVar9,lVar2);
-        iVar4 = 0;
-      }
-      else {
-        lVar8 = (__int64)*(int *)(param_1 + 0x30) * (__int64)(iVar4 + -1);
-        lVar6 = (__int64)(int)(unsigned int)uVar1 * (__int64)(iVar4 + -1);
-        (**(int (***)())(param_1 + 0x38))
-                  (uVar5,lVar6,uVar9,lVar8,uVar1,*(int (***)())(param_1 + 0x38),uVar1);
-        lVar2 = lVar2 - lVar8;
-        (**(int (***)())(param_1 + 0x38))
-                  (lVar6 + uVar5,*(unsigned short *)(param_1 + 0x26),*(unsigned int *)(param_1 + 0x2c),
-                   *(unsigned int *)(param_1 + 0x30),*(unsigned short *)(param_1 + 0x26));
-        fn_82F68CC0(lVar8 + uVar9,*(unsigned int *)(param_1 + 0x2c),lVar2);
-        iVar4 = *(int *)(param_1 + 0x30) - (int)lVar2;
-      }
-    }
-    else {
-      fn_82F68CC0(uVar9,lVar2,uVar7);
-      iVar4 = *(int *)(param_1 + 0x34) - (int)uVar7;
-    }
-    *(int *)(param_1 + 0x34) = iVar4;
-  }
-  param_5[1] = param_3[1];
-  return;
-}
+    if (input->status == 1) {
+        unsigned int available = self->available;
+        unsigned int capacity = self->capacity;
+        unsigned int sampleBytes = self->outputSize;
+        unsigned int samples = output->samples;
+        unsigned int consumed = capacity - available;
+        const char *spill = self->spill + consumed;
+        unsigned int bytes = sampleBytes * samples;
+        const char *encoded = input->data;
+        char *dest = output->data;
+        unsigned int remaining;
 
+        if (available >= bytes) {
+            memcpy(dest, spill, bytes);
+            remaining = self->available - bytes;
+        } else {
+            unsigned int padding;
+            unsigned int needed;
+            unsigned int blocks;
+            unsigned int spillBytes;
+            unsigned int unit;
+            if (available != 0) {
+                memcpy(dest, spill, available);
+                available = self->available;
+                dest = available + dest;
+            }
+            needed = output->samples - available / self->outputSize;
+            blocks = fn_82A68BE8(self->inputSize, self->unit, needed, &padding);
+            bytes = self->outputSize * needed;
+            unit = self->inputSize;
+            if (padding == 0) {
+                self->convert(encoded, unit * blocks, dest, bytes, unit);
+                remaining = 0;
+            } else {
+                unsigned int fullBlocks = blocks - 1;
+                Convert_82A4F760 convert = self->convert;
+                unsigned int firstOutput = self->capacity * fullBlocks;
+                unsigned int firstInput = unit * fullBlocks;
+                convert(encoded, firstInput, dest, firstOutput, unit);
+                convert = self->convert;
+                unit = self->inputSize;
+                spillBytes = bytes - firstOutput;
+                convert(encoded + firstInput, unit, self->spill, self->capacity, unit);
+                memcpy(dest + firstOutput, self->spill, spillBytes);
+                remaining = self->capacity - spillBytes;
+            }
+        }
+        self->available = remaining;
+    }
+    output->status = input->status;
+}

@@ -1,54 +1,29 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct EtxProducer_829D2A00 {
+    int reserved0;
+    int reserved4;
+    unsigned __int64 enableMask;
+} EtxProducer_829D2A00;
 
-extern int EtxProducerLog();
-extern int XamGetCurrentTitleId();
+extern unsigned int XamGetCurrentTitleId(void);
+extern long EtxProducerLog(EtxProducer_829D2A00 *producer, int level, int channel, int descriptorCount,
+                           ...);
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
-
-undefined8
-fn_829D2A00(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-           undefined4 param_6,undefined4 param_7,undefined4 param_8)
-
+long fn_829D2A00(EtxProducer_829D2A00 *producer, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+                 int a9, int a10, int a11, unsigned short a12, unsigned char a13, unsigned char a14,
+                 unsigned char a15, unsigned char a16, unsigned char a17, unsigned char a18,
+                 unsigned char a19, unsigned char a20, unsigned char a21, unsigned char a22,
+                 unsigned char a23, unsigned char a24, int a25, unsigned short a26, int a27,
+                 unsigned short a28, short a29, short a30, short a31, short a32, short a33, short a34,
+                 short a35)
 {
-  undefined4 uVar2;
-  undefined8 uVar1;
-  int iStack00000014;
-  undefined4 uStack0000002c;
-  undefined4 uStack00000034;
-  undefined4 uStack0000003c;
-  undefined4 uStack00000044;
-  undefined4 uStack0000004c;
-  
-  if ((*(ulonglong *)(param_1 + 8) & 2) != 0) {
-    iStack00000014 = param_1;
-    uStack0000002c = param_4;
-    uStack00000034 = param_5;
-    uStack0000003c = param_6;
-    uStack00000044 = param_7;
-    uStack0000004c = param_8;
-    uVar2 = XamGetCurrentTitleId();
-    uVar1 = EtxProducerLog(iStack00000014,1,2,0x58,uVar2,0x202dff07,param_2,param_3);
-    return uVar1;
-  }
-  return 0x40050002;
+    long result;
+
+    if ((producer->enableMask & 2) != 0) {
+        result = EtxProducerLog(producer, 1, 2, 0x58, XamGetCurrentTitleId(), 0x202DFF07, a2, a3, a4, a5, a6,
+                          a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23,
+                          a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35);
+    } else {
+        result = 0x40050002;
+    }
+    return result;
 }

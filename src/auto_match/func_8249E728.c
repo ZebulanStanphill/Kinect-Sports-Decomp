@@ -1,32 +1,39 @@
-extern int fn_8249E7A0();
+typedef struct Flag_8249E728 {
+    char pad0[0x20];
+    int set; /* 0x20 */
+} Flag_8249E728;
 
+typedef struct Object_8249E728 {
+    int pad0;
+    Flag_8249E728 *leftA;  /* 0x4 */
+    Flag_8249E728 *rightA; /* 0x8 */
+    Flag_8249E728 *leftB;  /* 0xc */
+    Flag_8249E728 *rightB; /* 0x10 */
+    char pad14[0xd8];
+    int lastQuery; /* 0xec */
+} Object_8249E728;
 
-void fn_8249E728(int param_1,int param_2,int param_3)
+extern int fn_8249E7A0(Object_8249E728 *self, int query);
 
+void fn_8249E728(Object_8249E728 *self, int query, int swap)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  uVar1 = fn_8249E7A0();
-  uVar3 = (unsigned int)LZCOUNT(uVar1) >> 5;
-  uVar2 = uVar1;
-  if (param_3 != 0) {
-    uVar2 = uVar3;
-    uVar3 = uVar1;
-  }
-  if (param_2 == 1) {
-    *(unsigned int *)(*(int *)(param_1 + 4) + 0x20) = uVar2;
-    *(unsigned int *)(*(int *)(param_1 + 8) + 0x20) = uVar3;
-  }
-  else {
-    *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x20) = uVar2;
-    *(unsigned int *)(*(int *)(param_1 + 0x10) + 0x20) = uVar3;
-    if (param_2 == 4) {
-      return;
-    }
-  }
-  *(int *)(param_1 + 0xec) = param_2;
-  return;
-}
+    int first = fn_8249E7A0(self, query);
+    int second = first == 0;
 
+    if (swap != 0) {
+        int t = first;
+        first = second;
+        second = t;
+    }
+    if (query == 1) {
+        self->leftA->set = first;
+        self->rightA->set = second;
+    } else {
+        self->leftB->set = first;
+        self->rightB->set = second;
+        if (query == 4) {
+            return;
+        }
+    }
+    self->lastQuery = query;
+}

@@ -1,53 +1,58 @@
-extern int fn_82489D60();
-extern int memmove();
-
-
-void fn_82489928(int *param_1,int param_2)
-
+typedef struct Item_82489928 {
+  int pad0;
+  int state;
+  char pad8[0xc];
+  unsigned id;
+  char pad18[8];
+  struct Item_82489928 *owner;
+  int flag;
+} Item_82489928;
+typedef struct Obj_82489928 {
+  Item_82489928 **begin;
+  Item_82489928 **end;
+  char pad8[0x18];
+  char sub20[0x30];
+  int *ids;
+  int *idsEnd;
+} Obj_82489928;
+extern void fn_82489D60(void *, int *);
+extern void *memmove(void *, const void *, unsigned);
+void fn_82489928(Obj_82489928 *o, unsigned key)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  int *piVar7;
-  int aiStack_40;
-  
-  piVar1 = (int *)param_1[0x15];
-  piVar7 = (int *)param_1[0x14];
-  piVar6 = piVar7;
-  for (; piVar7 != piVar1; piVar7 = piVar7 + 1) {
-    piVar6 = piVar6 + 1;
-    if (*piVar7 == param_2) {
-      memmove(piVar7,piVar6,(param_1[0x15] - (int)piVar6 >> 2) << 2);
-      param_1[0x15] = param_1[0x15] + -4;
+  unsigned i, n;
+  Item_82489928 **b;
+  int tmp;
+  int *e = o->idsEnd;
+  int *p = o->ids;
+  int *q;
+  for (; p != e; p++) {
+    q = p + 1;
+    if ((unsigned)*p == key) {
+      memmove(p, q, (o->idsEnd - q) * 4);
+      o->idsEnd = o->idsEnd - 1;
     }
   }
-  iVar2 = *param_1;
-  uVar5 = 0;
-  uVar3 = param_1[1] - iVar2 >> 2;
-  if (uVar3 != 0) {
-    iVar4 = 0;
+  b = o->begin;
+  n = o->end - b;
+  i = 0;
+  if (n != 0) {
     do {
-      if (*(int *)(*(int *)(iVar4 + iVar2) + 0x14) == param_2) {
-        iVar2 = *(int *)(uVar5 * 4 + iVar2);
-        if ((*(int *)(iVar2 + 4) != 0) && (*(int *)(iVar2 + 4) != 3)) {
-          *(unsigned int *)(iVar2 + 0x24) = 1;
+      Item_82489928 *it = b[i];
+      if (it->id == key) {
+        it = b[i];
+        if (it->state == 0 || it->state == 3) {
+          tmp = it->id;
+          fn_82489D60((char *)it->owner + 0x20, &tmp);
+          it->id = 0xffffffff;
+          it->state = 0;
           return;
         }
-        aiStack_40 = *(int *)(iVar2 + 0x14);
-        fn_82489D60((unsigned __int64)*(unsigned int *)(iVar2 + 0x20) + 0x20,&aiStack_40);
-        *(unsigned int *)(iVar2 + 0x14) = 0xffffffff;
-        *(unsigned int *)(iVar2 + 4) = 0;
+        it->flag = 1;
         return;
       }
-      uVar5 = uVar5 + 1;
-      iVar4 = iVar4 + 4;
-    } while (uVar5 < uVar3);
+      i++;
+    } while (i < n);
   }
-  aiStack_40 = param_2;
-  fn_82489D60(param_1 + 8,&aiStack_40);
-  return;
+  tmp = key;
+  fn_82489D60(o->sub20, &tmp);
 }
-

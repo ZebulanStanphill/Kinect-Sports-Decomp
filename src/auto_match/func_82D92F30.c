@@ -1,39 +1,63 @@
-void fn_82D92F30(int param_1,int param_2,int *param_3)
+typedef struct Counts_82D92F30 {
+    int a;
+    int b;
+    int c;
+    int d;
+} Counts_82D92F30;
 
+typedef struct Node_82D92F30 {
+    char pad[0x14];
+    unsigned short b;
+    unsigned short c;
+    unsigned short d;
+} Node_82D92F30;
+
+typedef struct Elem_82D92F30 {
+    char pad[0x30];
+    Node_82D92F30 *node;
+    int b;
+    int c;
+    int d;
+} Elem_82D92F30;
+
+typedef struct Stats_82D92F30 {
+    int pad[2];
+    int max;
+    int b;
+    int c;
+    int d;
+} Stats_82D92F30;
+
+static __forceinline int Max_82D92F30(int x, int y)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  if (*(int *)(param_2 + 0x30) == 0) {
-    return;
-  }
-  iVar4 = *param_3;
-  if (*param_3 < *(int *)(param_1 + 8)) {
-    iVar4 = *(int *)(param_1 + 8);
-  }
-  *(int *)(param_1 + 8) = iVar4;
-  if (iVar4 <= param_3[1]) {
-    iVar4 = param_3[1];
-  }
-  *(int *)(param_1 + 8) = iVar4;
-  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + param_3[1];
-  *(int *)(param_1 + 0x10) = param_3[2] + *(int *)(param_1 + 0x10);
-  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + param_3[3];
-  iVar4 = *(int *)(param_2 + 0x30);
-  iVar1 = param_3[3];
-  iVar2 = param_3[2];
-  *(short *)(iVar4 + 0x14) = *(short *)(iVar4 + 0x14) + (short)param_3[1];
-  *(short *)(iVar4 + 0x16) = *(short *)(iVar4 + 0x16) + (short)iVar2;
-  *(short *)(iVar4 + 0x18) = *(short *)(iVar4 + 0x18) + (short)iVar1;
-  uVar3 = (unsigned int)*(unsigned short *)(*(int *)(param_2 + 0x30) + 0x14);
-  uVar5 = *(unsigned int *)(param_1 + 8);
-  if ((int)*(unsigned int *)(param_1 + 8) <= (int)uVar3) {
-    uVar5 = uVar3;
-  }
-  *(unsigned int *)(param_1 + 8) = uVar5;
-  return;
+    return x > y ? x : y;
 }
 
+static __forceinline void Add_82D92F30(Node_82D92F30 *node, int b, int c, int d)
+{
+    node->b += b;
+    node->c += c;
+    node->d += d;
+}
+
+void fn_82D92F30(Stats_82D92F30 *stats, Elem_82D92F30 *elem, Counts_82D92F30 *counts)
+{
+    Node_82D92F30 *node;
+    int b;
+    int c;
+    int d;
+
+    if (elem->node == 0) {
+        return;
+    }
+    stats->max = Max_82D92F30(stats->max, counts->a);
+    stats->max = Max_82D92F30(stats->max, counts->b);
+    stats->b = stats->b + counts->b;
+    stats->c = counts->c + stats->c;
+    stats->d = stats->d + counts->d;
+    node = elem->node;
+    node->c += counts->c;
+    node->d += counts->d;
+    node->b += counts->b;
+    stats->max = Max_82D92F30(stats->max, elem->node->b);
+}

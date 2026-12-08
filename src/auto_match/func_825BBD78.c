@@ -1,29 +1,44 @@
-extern int fn_825BBDF8();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Edge_825BBEF0 {
+    float padding[2];
+    float height;
+    float slope;
+    float intercept;
+} Edge_825BBEF0;
 
-unsigned __int64 fn_825BBD78(int param_1,int param_2)
+typedef struct Region_825BBDF8 {
+    char pad0[0x4];
+    unsigned int flags;
+    char pad8[0x20 - 0x8];
+    __vector4 center;
+    Edge_825BBEF0 *edgesBegin;
+    Edge_825BBEF0 *edgesEnd;
+    char pad38[0x44 - 0x38];
+    float bottom;
+    float top;
+    float radius;
+} Region_825BBDF8;
 
+extern int fn_825BBDF8(Region_825BBDF8 *self, const __vector4 *point, int checkRadius);
+
+static __forceinline int InRange(float value, float first, float second)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  uVar4 = fn_825BBDF8();
-  if ((*(unsigned int *)(param_1 + 4) & 0x80) != 0) {
-    return uVar4;
-  }
-  fVar1 = *(float *)(param_1 + 0x48);
-  fVar2 = *(float *)(param_1 + 0x44);
-  fVar3 = fVar2;
-  if (fVar2 <= fVar1) {
-    fVar3 = fVar1;
-    fVar1 = fVar2;
-  }
-  if ((*(float *)(param_2 + 4) < fVar1) || (uVar5 = 1, fVar3 <= *(float *)(param_2 + 4))) {
-    uVar5 = 0;
-  }
-  return uVar5 & uVar4;
+    int result;
+    if (first <= second) {
+        result = value >= first && value < second;
+    } else {
+        result = value >= second && value < first;
+    }
+    return result;
 }
 
+int fn_825BBD78(Region_825BBDF8 *self, const __vector4 *point, int checkRadius)
+{
+    int inside = fn_825BBDF8(self, point, checkRadius);
+
+    if ((self->flags & 0x80) == 0) {
+        inside &= InRange(point->vector4_f32[1], self->bottom, self->top);
+    }
+    return inside;
+}

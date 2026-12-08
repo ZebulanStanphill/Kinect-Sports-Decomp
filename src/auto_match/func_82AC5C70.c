@@ -1,131 +1,199 @@
-extern int fn_82631400();
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
+typedef struct TableEntry_82AC5C70 {
+    unsigned int nameOffset;
+    unsigned int entryOffset;
+} TableEntry_82AC5C70;
 
+typedef struct Header_82AC5C70 {
+    unsigned int flags;
+    unsigned int headerSize;
+    unsigned int dataSize;
+    unsigned int offsetC;
+    unsigned int offset10;
+    TableEntry_82AC5C70 table[1];
+} Header_82AC5C70;
 
-unsigned __int64 fn_82AC5C70(unsigned int *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct Info_82AC5C70 {
+    Header_82AC5C70 *header;
+    unsigned int headerSize;
+    unsigned int base;
+    unsigned int limit;
+} Info_82AC5C70;
 
+typedef union Format_82AC5C70 {
+    unsigned int word;
+
+    struct {
+        unsigned int high : 18;
+        unsigned int simpleBits : 6;
+        unsigned int low : 2;
+        unsigned int exBits : 6;
+    } bits;
+} Format_82AC5C70;
+
+typedef union Value14_82AC5C70 {
+    unsigned int word;
+
+    struct {
+        unsigned int high : 22;
+        unsigned int index : 5;
+        unsigned int low : 5;
+    } bits;
+} Value14_82AC5C70;
+
+typedef struct Entry_82AC5C70 {
+    unsigned int offset;
+    unsigned int length;
+    Format_82AC5C70 format;
+    unsigned int valueC;
+    unsigned int value10;
+    Value14_82AC5C70 value14;
+    unsigned int count18;
+    unsigned int count1C;
+} Entry_82AC5C70;
+
+typedef struct EntryEx_82AC5C70 {
+    Entry_82AC5C70 entry;
+    unsigned int value20;
+} EntryEx_82AC5C70;
+
+typedef struct Out_82AC5C70 {
+    Entry_82AC5C70 *entry;
+    unsigned int start;
+    void *name;
+    unsigned int *payload;
+    unsigned int *table1;
+    unsigned int *table2;
+    unsigned int *table3;
+    Value14_82AC5C70 value14;
+    unsigned int bits;
+    unsigned int length;
+    unsigned char simple;
+    unsigned char flag29;
+    void *ptr2C;
+    void *ptr30;
+    Format_82AC5C70 format;
+    unsigned int valueC;
+    unsigned int pad3C;
+    int *source;
+    Header_82AC5C70 *header;
+    unsigned int headerSize;
+    unsigned int base;
+    unsigned int limit;
+    unsigned int frames;
+} Out_82AC5C70;
+
+extern void fn_82631400(void *, Info_82AC5C70 *);
+
+int fn_82AC5C70(int *source, int index, int mode, Out_82AC5C70 *out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned int *apuStack_40 [2];
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  if (param_4 == (unsigned int *)0x0) {
-    return 0xffffffff80004005;
-  }
-  if ((*param_1 & 0xffffff00) != 0x102a1100) {
-    return 0xffffffff80004005;
-  }
-  fn_82631400(param_1,apuStack_40);
-  param_4[0x10] = param_1;
-  uVar4 = *param_1;
-  uVar1 = apuStack_40[0][1];
-  if ((*apuStack_40[0] & 0x20) != 0) {
-    *(unsigned char *)((int)param_4 + 0x29) = 1;
-  }
-  if ((uVar4 & 1) == 1) {
-    puVar6 = (unsigned int *)(apuStack_40[0][(param_2 + 3) * 2] + (int)apuStack_40[0]);
-    *param_4 = puVar6;
-    if (puVar6 < apuStack_40[0]) {
-      return 0xffffffff80004005;
-    }
-    if ((unsigned int *)(uVar1 + (int)apuStack_40[0]) < puVar6 + 9) {
-      return 0xffffffff80004005;
-    }
-    uVar4 = puVar6[1];
-    param_4[9] = uVar4;
-    if ((unsigned __int64)uVar4 != ((unsigned __int64)uVar4 / 0xc) * 0xc) {
-      return 0xffffffff80004005;
-    }
-    if (0x5fe8 < uVar4) {
-      return 0xffffffff80004005;
-    }
-    uVar4 = *puVar6 + uStack_38;
-    if ((uVar4 - uStack_38 & 0x1f) != 0) {
-      return 0xffffffff80004005;
-    }
-    *(unsigned char *)(param_4 + 10) = 0;
-    puVar5 = puVar6 + 9;
-    uVar2 = puVar6[5];
-    param_4[3] = puVar5;
-    param_4[7] = uVar2;
-    puVar5 = puVar5 + puVar6[6];
-    param_4[4] = puVar5;
-    uVar3 = puVar6[7];
-    param_4[5] = puVar5 + uVar3;
-    param_4[6] = (uVar2 >> 3 & 0x7c) + (int)(puVar5 + uVar3);
-    uVar2 = puVar6[2];
-    param_4[0xd] = uVar2;
-  }
-  else {
-    if ((uVar4 & 1) != 0) {
-      return 0xffffffff80004005;
-    }
-    puVar6 = (unsigned int *)(apuStack_40[0][(param_2 + 3) * 2] + (int)apuStack_40[0]);
-    *param_4 = puVar6;
-    if (puVar6 < apuStack_40[0]) {
-      return 0xffffffff80004005;
-    }
-    if ((unsigned int *)(uVar1 + (int)apuStack_40[0]) < puVar6 + 8) {
-      return 0xffffffff80004005;
-    }
-    uVar4 = puVar6[1];
-    param_4[9] = uVar4;
-    if ((unsigned __int64)uVar4 != ((unsigned __int64)uVar4 / 0xc) * 0xc) {
-      return 0xffffffff80004005;
-    }
-    if (0x5ff4 < uVar4) {
-      return 0xffffffff80004005;
-    }
-    uVar4 = *puVar6 + uStack_38;
-    if ((uVar4 - uStack_38 & 0x1f) != 0) {
-      return 0xffffffff80004005;
-    }
-    *(unsigned char *)(param_4 + 10) = 1;
-    uVar2 = puVar6[5];
-    param_4[3] = puVar6 + 8;
-    param_4[7] = uVar2;
-    uVar2 = puVar6[2];
-    param_4[0xd] = uVar2;
-    uVar2 = uVar2 >> 8;
-  }
-  uVar3 = puVar6[3];
-  param_4[8] = uVar2 & 0x3f;
-  param_4[0xe] = uVar3;
-  if (((unsigned __int64)(unsigned int)param_4[9] + (unsigned __int64)uVar4 <= (unsigned __int64)uStack_34 + (unsigned __int64)uStack_38
-      ) && ((unsigned int)*(unsigned char *)(param_4 + 10) == (unsigned int)LZCOUNT(param_3) >> 5)) {
-    if (apuStack_40[0][param_2 * 2 + 5] == 0) {
-      param_4[2] = 0;
-    }
-    else {
-      param_4[2] = apuStack_40[0][param_2 * 2 + 5] + (int)apuStack_40[0];
-    }
-    if (apuStack_40[0][4] == 0) {
-      param_4[0xb] = 0;
-    }
-    else {
-      param_4[0xb] = apuStack_40[0][4] + (int)apuStack_40[0];
-    }
-    if (apuStack_40[0][3] == 0) {
-      param_4[0xc] = 0;
-    }
-    else {
-      param_4[0xc] = apuStack_40[0][3] + (int)apuStack_40[0];
-    }
-    param_4[0x11] = apuStack_40[0];
-    param_4[0x12] = uVar1;
-    param_4[0x13] = uStack_38;
-    param_4[0x15] = (unsigned int)param_4[9] / 6;
-    param_4[0x14] = uStack_34;
-    param_4[1] = uVar4;
-    return 0;
-  }
-  return 0xffffffff80004005;
-}
+    Info_82AC5C70 info;
+    Header_82AC5C70 *header;
+    Entry_82AC5C70 *entry;
+    unsigned int length;
+    unsigned int start;
+    int kind;
 
+    if (out == 0) {
+        goto fail;
+    }
+    if ((*source & 0xffffff00) != 0x102a1100) {
+        goto fail;
+    }
+    fn_82631400(source, &info);
+    out->source = source;
+    kind = *source & 1;
+    header = info.header;
+    info.headerSize = header->headerSize;
+    if (header->flags & 0x20) {
+        out->flag29 = 1;
+    }
+    if (kind == 0) {
+        entry = (Entry_82AC5C70 *)((char *)header + header->table[index].entryOffset);
+        out->entry = entry;
+        if ((unsigned int)entry < (unsigned int)header) {
+            goto fail;
+        }
+        if ((unsigned __int64)(unsigned int)entry + sizeof(Entry_82AC5C70) > (unsigned __int64)info.headerSize + (__int64)header) {
+            goto fail;
+        }
+        length = entry->length;
+        out->length = length;
+        if (length % 12 != 0) {
+            goto fail;
+        }
+        if (length > 0x5ff4) {
+            goto fail;
+        }
+        start = entry->offset + info.base;
+        if (((start - info.base) & 0x1f) != 0) {
+            goto fail;
+        }
+        out->simple = 1;
+        out->value14.word = entry->value14.word;
+        out->payload = (unsigned int *)(entry + 1);
+        out->format.word = entry->format.word;
+        out->bits = entry->format.bits.simpleBits;
+    } else if (kind == 1) {
+        entry = (Entry_82AC5C70 *)((char *)header + header->table[index].entryOffset);
+        out->entry = entry;
+        if ((unsigned int)entry < (unsigned int)header) {
+            goto fail;
+        }
+        if ((unsigned __int64)(unsigned int)entry + sizeof(EntryEx_82AC5C70) > (unsigned __int64)info.headerSize + (__int64)header) {
+            goto fail;
+        }
+        length = entry->length;
+        out->length = length;
+        if (length % 12 != 0) {
+            goto fail;
+        }
+        if (length > 0x5fe8) {
+            goto fail;
+        }
+        start = entry->offset + info.base;
+        if (((start - info.base) & 0x1f) != 0) {
+            goto fail;
+        }
+        out->simple = 0;
+        out->value14.word = entry->value14.word;
+        out->payload = (unsigned int *)((EntryEx_82AC5C70 *)entry + 1);
+        out->table1 = out->payload + entry->count18;
+        out->table2 = out->table1 + entry->count1C;
+        out->table3 = out->table2 + out->value14.bits.index;
+        out->format.word = entry->format.word;
+        out->bits = entry->format.bits.exBits;
+    } else {
+        goto fail;
+    }
+    out->valueC = entry->valueC;
+    if ((unsigned __int64)out->length + start > (unsigned __int64)info.limit + info.base) {
+        goto fail;
+    }
+    if (out->simple != (mode == 0)) {
+        goto fail;
+    }
+    if (header->table[index].nameOffset != 0) {
+        out->name = (char *)header + header->table[index].nameOffset;
+    } else {
+        out->name = 0;
+    }
+    if (header->offset10 != 0) {
+        out->ptr2C = (char *)header + header->offset10;
+    } else {
+        out->ptr2C = 0;
+    }
+    if (header->offsetC != 0) {
+        out->ptr30 = (char *)header + header->offsetC;
+    } else {
+        out->ptr30 = 0;
+    }
+    out->header = header;
+    out->headerSize = info.headerSize;
+    out->base = info.base;
+    out->frames = out->length / 6;
+    out->limit = info.limit;
+    out->start = start;
+    return 0;
+fail:
+    return 0x80004005;
+}

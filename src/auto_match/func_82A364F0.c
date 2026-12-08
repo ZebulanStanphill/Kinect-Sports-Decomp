@@ -1,107 +1,100 @@
-extern unsigned int lbl_8315D3D8;
+extern unsigned int lbl_8315D3D8[256];
+extern int lbl_8315D7D8[14];
+extern void fn_82A2A370(int error);
 
-
-unsigned __int64 fn_82A364F0(unsigned int param_1,unsigned char *param_2,__int64 param_3,unsigned char *param_4,int param_5)
-
+int fn_82A364F0(unsigned int flags, const char *s1, int len1, const char *s2, int len2)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  uVar4 = 0;
-  if ((((param_2 == (unsigned char *)0x0) || (param_4 == (unsigned char *)0x0)) || (iVar5 = (int)param_3, iVar5 < -1))
-     || (param_5 < -1)) {
-    thunk_FUN_82a2b748(0x57);
-    uVar3 = 0;
-  }
-  else {
-    while (iVar5 != 0) {
-      if (param_5 == 0) {
-        if ((int)param_3 != 0) goto LAB_82a3669c;
-        break;
-      }
-      bVar1 = *param_2;
-      if ((bVar1 == 0) && (*param_4 == 0)) goto LAB_82a36668;
-      if (bVar1 == 0) {
-        return 1;
-      }
-      bVar2 = *param_4;
-      if (bVar2 == 0) {
-        return 3;
-      }
-      uVar6 = *(unsigned int *)(&lbl_8315D3D8 + (unsigned int)bVar1 * 4);
-      uVar7 = *(unsigned int *)(&lbl_8315D3D8 + (unsigned int)bVar2 * 4);
-      if ((~param_1 >> 0xc & 1) == 0) {
-LAB_82a365f4:
-        if ((param_1 & 4) == 0) {
-LAB_82a36618:
-          if ((param_1 & 1) != 0) {
-            if ((uVar6 & 0x100000) != 0) {
-              uVar6 = bVar1 + 0x20 | 0x80000;
-            }
-            if ((uVar7 & 0x100000) != 0) {
-              uVar7 = bVar2 + 0x20 | 0x80000;
-            }
-          }
-          if (uVar6 < uVar7) {
-            return 1;
-          }
-          if (uVar7 < uVar6) {
-            return 3;
-          }
-LAB_82a3664c:
-          param_5 = param_5 + -1;
-          param_4 = param_4 + 1;
-        }
-        else if ((uVar6 & 0x20000) == 0) {
-          if ((uVar7 & 0x20000) != 0) goto LAB_82a3660c;
-          goto LAB_82a36618;
-        }
-LAB_82a36654:
-        param_3 = param_3 + -1;
-        param_2 = param_2 + 1;
-      }
-      else {
-        if ((uVar6 & 0x10000) != 0) {
-          if ((uVar7 & 0x10000) == 0) {
-            if (uVar4 == 0) {
-              uVar4 = 4;
-            }
-            uVar4 = uVar4 | 1;
-            goto LAB_82a36654;
-          }
-          if (uVar6 < uVar7) {
-            uVar4 = 7;
-          }
-          else if (uVar7 < uVar6) {
-            uVar4 = 0xb;
-          }
-          goto LAB_82a3664c;
-        }
-        if ((uVar7 & 0x10000) == 0) goto LAB_82a365f4;
-        if (uVar4 == 0) {
-          uVar4 = 8;
-        }
-        uVar4 = uVar4 | 2;
-LAB_82a3660c:
-        param_4 = param_4 + 1;
-        param_5 = param_5 + -1;
-      }
-      iVar5 = (int)param_3;
-    }
-    if (param_5 == 0) {
-LAB_82a36668:
-      uVar3 = (unsigned __int64)*(unsigned int *)(uVar4 * 4 + -0x7cea2828);
-    }
-    else {
-LAB_82a3669c:
-      uVar3 = (-(unsigned __int64)(param_3 != 0) & 0xfffffffe) + 3;
-    }
-  }
-  return uVar3;
-}
+    int length2 = len2;
+    int result = 0;
+    int stringSort = (flags & 0x1000) == 0;
+    int ignoreCase = flags & 1;
+    int ignoreSymbols = flags & 4;
 
+    if (s1 == 0 || s2 == 0 || len1 < -1 || length2 < -1) {
+        fn_82A2A370(0x57);
+        return 0;
+    }
+    while (len1 != 0) {
+        char c1;
+        char c2;
+        unsigned int w1;
+        unsigned int w2;
+
+        if (length2 == 0) {
+            break;
+        }
+        c1 = *s1;
+        if (c1 == 0 && *s2 == 0) {
+            return lbl_8315D7D8[result];
+        }
+        if (c1 == 0) {
+            return 1;
+        }
+        c2 = *s2;
+        if (c2 == 0) {
+            return 3;
+        }
+        w1 = lbl_8315D3D8[(unsigned char)c1];
+        w2 = lbl_8315D3D8[(unsigned char)c2];
+        if (stringSort) {
+            if (w1 & 0x10000) {
+                if (w2 & 0x10000) {
+                    if (w1 < w2) {
+                        result = 7;
+                    } else if (w1 > w2) {
+                        result = 11;
+                    }
+                    goto next_both;
+                }
+                if (result == 0) {
+                    result = 4;
+                }
+                result |= 1;
+                goto next1;
+            }
+            if (w2 & 0x10000) {
+                if (result == 0) {
+                    result = 8;
+                }
+                result |= 2;
+                goto next2;
+            }
+        }
+        if (ignoreSymbols) {
+            if (w1 & 0x20000) {
+                goto next1;
+            }
+            if (w2 & 0x20000) {
+                goto next2;
+            }
+        }
+        if (ignoreCase) {
+            if (w1 & 0x100000) {
+                w1 = ((unsigned char)c1 + 0x20) | 0x80000;
+            }
+            if (w2 & 0x100000) {
+                w2 = ((unsigned char)c2 + 0x20) | 0x80000;
+            }
+        }
+        if (w1 < w2) {
+            return 1;
+        }
+        if (w1 > w2) {
+            return 3;
+        }
+    next_both:
+        length2--;
+        s2++;
+    next1:
+        len1--;
+        s1++;
+        continue;
+    next2:
+        s2++;
+        length2--;
+    }
+    if (len1 == 0 && length2 == 0) {
+        return lbl_8315D7D8[result];
+    }
+    return len1 != 0 ? 1 : 3;
+}

@@ -1,71 +1,105 @@
-extern unsigned int *auStack_70;
-extern unsigned int fStack_50;
-extern int fn_8304D8A0();
-extern unsigned int lbl_8217DB8C;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_64;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_79;
+typedef struct WaveFormat_8304B9D8 {
+    unsigned short formatTag;
+    unsigned short channels;
+    unsigned int samplesPerSecond;
+    unsigned int averageBytesPerSecond;
+    unsigned short blockAlign;
+    unsigned short bitsPerSample;
+    unsigned short extraSize;
+} WaveFormat_8304B9D8;
 
+typedef struct Params_8304C228 {
+    float byteRate;
+    unsigned int loopStart;
+    unsigned int loopEnd;
+    unsigned int reserved;
+    unsigned char resource;
+    char padding[7];
+} Params_8304C228;
 
-unsigned __int64 fn_8304C228(int param_1,short param_2)
+typedef struct Voice_8304C228 Voice_8304C228;
 
+typedef struct VoiceVtable_8304C228 {
+    void *slots[3];
+    void (*read)(Voice_8304C228 *, Params_8304C228 *);
+    void (*write)(Voice_8304C228 *, const Params_8304C228 *);
+} VoiceVtable_8304C228;
+
+struct Voice_8304C228 {
+    const VoiceVtable_8304C228 *vtable;
+};
+
+typedef struct Source_8304C228 {
+    char padding[0xdc];
+    float resource;
+} Source_8304C228;
+
+typedef struct Decoder_8304C228 {
+    char pad00[8];
+    Source_8304C228 *source;
+    char pad0C[4];
+    char extra[0x10];
+    unsigned int start;
+    unsigned int end;
+    Voice_8304C228 *voice;
+    unsigned int dataSize;
+    unsigned int dataOffset;
+    unsigned char *data;
+    char pad38[4];
+    unsigned int fileSize;
+    char pad40[0xc];
+    unsigned int firstBlock;
+    unsigned int lastBlock;
+    unsigned int position;
+    char pad58[4];
+    unsigned int blockAlign;
+} Decoder_8304C228;
+
+extern const float lbl_8217DB8C;
+extern int fn_8304D8A0(unsigned char *data, unsigned int size, WaveFormat_8304B9D8 *format,
+                       unsigned int formatSize, void *extra, unsigned int *start, unsigned int *end,
+                       unsigned int *dataSize, unsigned int *dataOffset, void *unused9, void *unused10);
+
+int fn_8304C228(Decoder_8304C228 *self, short mode)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned char uStack_79;
-  unsigned char auStack_70 [4];
-  unsigned int uStack_6c;
-  unsigned short uStack_64;
-  struct { float first; unsigned int second; } stack_pair_50;
-
-  unsigned int uStack_48;
-  unsigned char uStack_40;
-  
-  puVar8 = (unsigned int *)(param_1 + 0x24);
-  uVar4 = fn_8304D8A0(*(unsigned int *)(param_1 + 0x34),*(unsigned int *)(param_1 + 0x3c),auStack_70
-                          ,0x12,param_1 + 0x10,(unsigned int *)(param_1 + 0x20),puVar8,
-                          (int *)(param_1 + 0x2c));
-  if ((int)uVar4 == 1) {
-    iVar1 = *(int *)(param_1 + 0x30);
-    uVar5 = iVar1 + *(int *)(param_1 + 0x2c);
-    *(unsigned int *)(param_1 + 0x5c) = (unsigned int)uStack_64;
-    if ((param_2 == 1) || (uVar2 = *puVar8, uVar2 == 0)) {
-      *(int *)(param_1 + 0x4c) = iVar1;
-      *(unsigned int *)(param_1 + 0x50) = uVar5;
-      trapWord(6,(unsigned __int64)uStack_64,0);
-      *puVar8 = (unsigned int)((unsigned __int64)(uVar5 - iVar1) / (unsigned __int64)(unsigned int)uStack_64 << 6);
+    WaveFormat_8304B9D8 format;
+    Params_8304C228 params;
+    unsigned int *size = &self->dataSize;
+    unsigned int *end = &self->end;
+    unsigned int *start = &self->start;
+    unsigned int *offset = &self->dataOffset;
+    int result =
+        fn_8304D8A0(self->data, self->fileSize, &format, 0x12, self->extra, start, end, size, offset, 0, 0);
+    if (result == 1) {
+        unsigned int align = format.blockAlign;
+        unsigned int first = *offset;
+        unsigned int last = first + *size;
+        self->blockAlign = align;
+        if (mode != 1 && *end != 0) {
+            unsigned int beginSample = *start;
+            unsigned int endSample = *end;
+            unsigned int firstBlock = (beginSample >> 6) * align + first;
+            unsigned int lastBlock = ((endSample + 1) >> 6) * align + first;
+            self->firstBlock = firstBlock;
+            self->lastBlock = lastBlock;
+            if (endSample < beginSample || firstBlock > last || lastBlock > last) {
+                return 7;
+            }
+        } else {
+            self->firstBlock = first;
+            self->lastBlock = last;
+            *end = ((last - first) / align) << 6;
+        }
+        self->voice->vtable->read(self->voice, &params);
+        params.byteRate = (float)format.samplesPerSecond * (float)format.blockAlign * lbl_8217DB8C;
+        if (mode == 0 || mode > 1) {
+            params.loopStart = self->firstBlock;
+            params.loopEnd = self->lastBlock;
+        }
+        params.resource = (signed char)self->source->resource;
+        self->voice->vtable->write(self->voice, &params);
+        self->position = *offset;
+        result = 1;
     }
-    else {
-      uVar3 = *(unsigned int *)(param_1 + 0x20);
-      uVar6 = (uVar3 >> 6) * (unsigned int)uStack_64 + iVar1;
-      uVar7 = (uVar2 + 1 >> 6) * (unsigned int)uStack_64 + iVar1;
-      *(unsigned int *)(param_1 + 0x4c) = uVar6;
-      *(unsigned int *)(param_1 + 0x50) = uVar7;
-      if (((uVar2 < uVar3) || (uVar5 < uVar6)) || (uVar5 < uVar7)) {
-        return 7;
-      }
-    }
-    (**(int (***)())(**(int **)(param_1 + 0x28) + 0xc))(*(int **)(param_1 + 0x28),&stack_pair_50.first);
-    stack_pair_50.first = (float)uStack_6c * (float)uStack_64 * lbl_8217DB8C;
-    if ((param_2 == 0) || (1 < param_2)) {
-      stack_pair_50.second = *(unsigned int *)(param_1 + 0x4c);
-      uStack_48 = *(unsigned int *)(param_1 + 0x50);
-    }
-    uStack_79 = (unsigned char)(int)*(float *)(*(int *)(param_1 + 8) + 0xdc);
-    uStack_40 = uStack_79;
-    (**(int (***)())(**(int **)(param_1 + 0x28) + 0x10))(*(int **)(param_1 + 0x28),&stack_pair_50.first);
-    uVar4 = 1;
-    *(int *)(param_1 + 0x54) = *(int *)(param_1 + 0x30);
-  }
-  return uVar4;
+    return result;
 }
-

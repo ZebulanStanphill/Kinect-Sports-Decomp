@@ -1,132 +1,116 @@
-#include "xdk/vectorintrinsics.h"
+// Additive pose blend (sibling of func_827FC4A0): per transform, rotation slerps from a towards
+// a * b (fn_8250D648, XMQuaternionSlerpV) by the weight, translation adds b * weight, scale
+// multiplies by the weighted scale (1 + (b - 1) * weight). The output stream is cleared ahead with
+// fn_82A1D9A8 when it is not one of the inputs, and the inputs are prefetched 0x100 bytes ahead.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
 void __dcbt(int offset, const void *base);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgefp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rot);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+__vector4 __vupkd3d(__vector4 v, int type);
 
-extern int __restvmx_123();
-extern int fn_8250D648();
-extern void fn_827F6950();
-extern int fn_827F7210();
-extern int fn_82A1D9A8();
+typedef struct Transform_827FC4A0 {
+    __vector4 rotation;
+    __vector4 translation;
+    __vector4 scale;
+} Transform_827FC4A0;
 
-__vector4 fn_827FCA00(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+typedef struct Pose_827FC4A0 Pose_827FC4A0;
+
+extern unsigned short fn_827F7210(const Pose_827FC4A0 *pose);
+extern void fn_827F6950(const Pose_827FC4A0 *pose, Transform_827FC4A0 **out);
+extern void *fn_82A1D9A8(void *dst, int value, unsigned int size);
+extern __vector4 fn_8250D648(__vector4 q0, __vector4 q1, __vector4 t);   /* XMQuaternionSlerpV */
+
+static __forceinline __vector4 QuaternionMultiply(__vector4 a, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack[256];
-    unsigned int r8, r9, r10, r11, r12, r26, r27, r28, r29, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v123, v124, v125, v126, v127;
+    __vector4 sign = __vspltisw(-1);
+    __vector4 neg, ax, ay, az, aw, rx, ry, rz, rw;
+    sign = __vslw(sign, sign);
+    neg = __vxor(a, sign);
+    ax = neg;
+    ay = neg;
+    az = neg;
+    aw = neg;
+    ax = __vrlimi(ax, a, 0xb, 0);
+    ay = __vrlimi(ay, a, 0xd, 0);
+    aw = __vrlimi(aw, a, 0x1, 0);
+    az = __vrlimi(az, a, 0x7, 0);
+    rx = __vmsum4fp(ax, __vpermwi(b, 228));
+    ry = __vmsum4fp(ay, __vpermwi(b, 177));
+    rz = __vmsum4fp(az, __vpermwi(b, 78));
+    rw = __vmsum4fp(aw, b);
+    return __vmrghw(__vmrghw(rx, rz), __vmrghw(ry, rw));
+}
 
-    r12 = ((unsigned int)stack) + (-64);
-    r11 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (108))) = (float)(f1);
-    r31 = r3;
-    r30 = r4;
-    r29 = r5;
-    v0 = *(const __vector4 *)(r11);
-    v127 = __vspltw(v0, 0x3);
-    r3 = (unsigned int)fn_827F7210(r3);
-    r26 = (r3 & 0xFFFFu);
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r31;
-    fn_827F6950(r3, r4);
-    r4 = ((unsigned int)stack) + (88);
-    r3 = r30;
-    fn_827F6950(r3, r4);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r29;
-    fn_827F6950(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    __dcbt((int)(0), (const void *)(r11));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    __dcbt((int)(0), (const void *)(r10));
-    r9 = 128;
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(r10), (const void *)(r9));
-    v0 = __vspltisw(0x0);
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r9 = (unsigned int)((int)r26 * (48));
-    v0 = __vupkd3d(v0, 0x4);
-    v126 = __vspltw(v0, 0x3);
-    r8 = r30 + (127);
-    r3 = (r8 & 0xFFFFFF80u);
-    r9 = r9 - r3;
-    r9 = r9 + r30;
-    if (((r9) < (128))) goto L_827FCACC;
-    if (((r30) == (r11))) goto L_827FCACC;
-    if (((r30) == (r10))) goto L_827FCACC;
-    r5 = (r9 & 0xFFFFFF80u);
-    r4 = 0;
-    r3 = (unsigned int)fn_82A1D9A8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-L_827FCACC:
-    r31 = 128;
-    if (((r26) == (0))) goto L_827FCBD8;
-    v124 = __vspltisw(-0x1);
-    r27 = 0;
-    r28 = 32;
-    r29 = 16;
-L_827FCAE8:
-    if (((r31) < (128))) goto L_827FCB00;
-    r31 = r31 + (-128);
-    r9 = 256;
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(r10), (const void *)(r9));
-L_827FCB00:
-    v0 = v124;
-    v13 = *(const __vector4 *)(((const char *)(r10) + (int)(r28)));
-    v125 = v127;
-    v12 = __vsubfp(v13, v126);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v3 = v127;
-    v1 = *(const __vector4 *)(r11);
-    v9 = __vslw(v0, v0);
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r29)));
-    v125 = __vmaddfp(v125, v0, v13);
-    v11 = *(const __vector4 *)(r10);
-    v0 = v127;
-    v10 = __vpermwi(v11, 177);
-    v13 = __vxor(v1, v9);
-    v8 = __vpermwi(v11, 78);
-    v7 = __vpermwi(v11, 228);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (int)(r28)));
-    v6 = v13;
-    v5 = v13;
-    v0 = __vmaddfp(v0, v12, v126);
-    v4 = v13;
-    v13 = __vrlimi(v13, v1, 0xb, 0);
-    v6 = __vrlimi(v6, v1, 0x1, 0);
-    v5 = __vrlimi(v5, v1, 0xd, 0);
-    v4 = __vrlimi(v4, v1, 0x7, 0);
-    v13 = __vmsum4fp(v13, v7);
-    v12 = __vmsum4fp(v6, v11);
-    v11 = __vmsum4fp(v5, v10);
-    v10 = __vmsum4fp(v4, v8);
-    v123 = __vmulfp(v0, v9);
-    v0 = __vmrghw(v11, v12);
-    v13 = __vmrghw(v13, v10);
-    v2 = __vmrghw(v13, v0);
-    r3 = (unsigned int)fn_8250D648(r3, r4, r5);
-    *(__vector4 *)(r30) = v1;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r29))) = v125;
-    r11 = r27 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r10) + (int)(r28))) = v123;
-    r9 = (r11 & 0xFFFFu);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r31 = r31 + (48);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = r10 + (48);
-    r11 = r11 + (48);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r10);
-    r30 = r8 + (48);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r27 = r9;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r30);
-    if (((r9) < (r26))) goto L_827FCAE8;
-L_827FCBD8:
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restvmx_123(r3, r4, r5);
-    return v1;
+static __forceinline void SetRotation(Transform_827FC4A0 *o, __vector4 q0, __vector4 q1, __vector4 t)
+{
+    o->rotation = fn_8250D648(q0, q1, t);
+}
+
+void fn_827FCA00(const Pose_827FC4A0 *a, const Pose_827FC4A0 *b, Pose_827FC4A0 *out, float t)
+{
+    Transform_827FC4A0 *pa;
+    Transform_827FC4A0 *pb;
+    Transform_827FC4A0 *po;
+    __vector4 tt, weight, one;
+    unsigned int count;
+    unsigned short i;
+    unsigned int bytes;
+    unsigned int rest;
+    char *aligned;
+
+    tt.vector4_f32[3] = t;
+    weight = __vspltw(tt, 3);
+    count = fn_827F7210(a);
+    fn_827F6950(a, &pa);
+    fn_827F6950(b, &pb);
+    fn_827F6950(out, &po);
+    __dcbt(0, pa);
+    __dcbt(0, pb);
+    __dcbt(0x80, pa);
+    __dcbt(0x80, pb);
+    one = __vspltw(__vupkd3d(__vspltisw(0), 1), 3);
+    aligned = (char *)(((unsigned int)po + 0x7f) & ~0x7f);
+    rest = count * sizeof(Transform_827FC4A0) - (aligned - (char *)po);
+    if (rest >= 0x80 && po != pa && po != pb)
+        fn_82A1D9A8(aligned, 0, rest & ~0x7f);
+    bytes = 0x80;
+    if (count != 0) {
+        i = 0;
+        do {
+            __vector4 q, tr, sc;
+
+            if (bytes >= 0x80) {
+                bytes -= 0x80;
+                __dcbt(0x100, pa);
+                __dcbt(0x100, pb);
+            }
+            q = QuaternionMultiply(pa->rotation, pb->rotation);
+            tr = __vmaddfp(pb->translation, weight, pa->translation);
+            sc = __vmulfp(__vmaddfp(__vsubfp(pb->scale, one), weight, one), pa->scale);
+            SetRotation(po, pa->rotation, q, weight);
+            po->translation = tr;
+            po->scale = sc;
+            bytes += sizeof(Transform_827FC4A0);
+            i++;
+            pa++;
+            pb++;
+            po++;
+        } while (i < count);
+    }
 }

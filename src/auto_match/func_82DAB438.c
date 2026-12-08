@@ -1,68 +1,65 @@
-extern unsigned int fStack00000024;
-extern int fn_82DAD000();
-extern int fn_82DAE118();
-extern unsigned int iStack_28;
-extern unsigned int iStack_30;
-extern unsigned int iStack_38;
-extern unsigned int iStack_3c;
-extern unsigned int iStack_4c;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack_20;
-extern unsigned int uStack_24;
-extern unsigned int uStack_32;
-extern unsigned int uStack_33;
-extern unsigned int uStack_34;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
+typedef struct Entity_82DAB438 {
+    char padding[8];
+    void *world; // 0x08
+    char paddingc[0x1f8];
+    unsigned short contactListenerCount; // 0x204
+} Entity_82DAB438;
 
+typedef struct Event_82DAB438 {
+    int kind;                // 0x00
+    Entity_82DAB438 *first;  // 0x04
+    Entity_82DAB438 *second; // 0x08
+    unsigned int id;         // 0x0c
+    int padding10;
+    void *properties;        // 0x14
+    void *contact;           // 0x18
+    unsigned char disabled;  // 0x1c
+    unsigned char confirmed; // 0x1d
+    unsigned char removed;   // 0x1e
+    void *owner;             // 0x20
+    float *time;             // 0x24
+    void *manager;           // 0x28
+    int flags;               // 0x2c
+    int extra;               // 0x30
+} Event_82DAB438;
 
-void fn_82DAB438(double param_1,unsigned __int64 param_2,int param_3)
+typedef struct Contact_82DAB438 {
+    char padding[0xc];
+    Entity_82DAB438 *first;  // 0x0c
+    Entity_82DAB438 *second; // 0x10
+    unsigned int id;         // 0x14
+    char point[0x38];        // 0x18
+    char properties[0x10];   // 0x50
+} Contact_82DAB438;
 
+extern void fn_82DAE118(void *, Event_82DAB438 *);
+extern void fn_82DAD000(Entity_82DAB438 *, Event_82DAB438 *);
+
+void fn_82DAB438(void *self, Contact_82DAB438 *contact, float time)
 {
-  float fStack00000024;
-  struct { unsigned int first; int second; } stack_pair_50;
-
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  int iStack_3c;
-  int iStack_38;
-  unsigned char uStack_34;
-  unsigned char uStack_33;
-  unsigned char uStack_32;
-  int iStack_30;
-  unsigned char *puStack_2c;
-  int iStack_28;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  
-  uStack_44 = *(unsigned int *)(param_3 + 0x14);
-  stack_pair_50.second = *(int *)(param_3 + 0xc);
-  iStack_38 = param_3 + 0x18;
-  uStack_48 = *(unsigned int *)(param_3 + 0x10);
-  fStack00000024 = (float)param_1;
-  iStack_3c = param_3 + 0x50;
-  uStack_32 = 0;
-  iStack_30 = param_3 + 4;
-  iStack_28 = param_3 + 0x2c;
-  uStack_34 = 0;
-  puStack_2c = (unsigned char *)&stack0x00000024;
-  uStack_40 = 0;
-  stack_pair_50.first = 2;
-  uStack_33 = 0;
-  uStack_24 = 0;
-  uStack_20 = 0;
-  fn_82DAE118(*(unsigned int *)(stack_pair_50.second + 8),&stack_pair_50.first);
-  stack_pair_50.first = 0;
-  if (*(short *)(*(int *)(param_3 + 0xc) + 0x204) != 0) {
-    fn_82DAD000(*(int *)(param_3 + 0xc),&stack_pair_50.first);
-  }
-  stack_pair_50.first = 1;
-  if (*(short *)(*(int *)(param_3 + 0x10) + 0x204) != 0) {
-    fn_82DAD000(*(int *)(param_3 + 0x10),&stack_pair_50.first);
-  }
-  return;
+    Event_82DAB438 event;
+    event.kind = 2;
+    event.first = contact->first;
+    event.second = contact->second;
+    event.id = contact->id;
+    event.manager = (char *)contact + 0x2c;
+    event.owner = (char *)contact + 4;
+    event.disabled = 0;
+    event.properties = contact->properties;
+    event.confirmed = 0;
+    event.removed = 0;
+    event.contact = contact->point;
+    event.time = &time;
+    event.padding10 = 0;
+    event.flags = 0;
+    event.extra = 0;
+    fn_82DAE118(event.first->world, &event);
+    event.kind = 0;
+    if (contact->first->contactListenerCount) {
+        fn_82DAD000(contact->first, &event);
+    }
+    event.kind = 1;
+    if (contact->second->contactListenerCount) {
+        fn_82DAD000(contact->second, &event);
+    }
 }
-

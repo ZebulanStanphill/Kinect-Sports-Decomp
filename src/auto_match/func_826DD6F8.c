@@ -1,69 +1,76 @@
-extern unsigned int *auStack_70;
-extern int fn_8267B890();
-extern int fn_8267C4F0();
-extern int fn_82687270();
-extern int fn_826D93E8();
-extern int fn_826DCEE0();
-extern int fn_82768968();
-extern int fn_8276DF08();
-extern unsigned int iStack_68;
-extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_64;
+typedef struct Obj_826DD6F8 {
+    int pad[5];
+    unsigned int flags; /* 0x14 */
+} Obj_826DD6F8;
 
+typedef struct Elem_826DD6F8 {
+    unsigned int key;
+    int val;
+    int pad;
+} Elem_826DD6F8;
 
-unsigned __int64 fn_826DD6F8(__int64 param_1,int *param_2)
+typedef struct List_826DD6F8 {
+    Elem_826DD6F8 *data;
+    unsigned int count;
+} List_826DD6F8;
 
+typedef struct Ref_826DD6F8 {
+    void *p;
+    void *owner;
+} Ref_826DD6F8;
+
+extern void *lbl_831E7E64;
+extern void *fn_8267B890(void *heap, int size, int flags);
+extern Obj_826DD6F8 *fn_8276DF08(void *mem, unsigned int key, int arg);
+extern void *fn_82768968(void *mem, Obj_826DD6F8 *obj, void *owner);
+extern void fn_82687270(void *p);
+extern void fn_826DCEE0(char *self, int *val, Ref_826DD6F8 *ref, unsigned int key);
+extern void fn_8267C4F0(Obj_826DD6F8 *obj);
+extern void fn_826D93E8(void *list, int *val);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+
+int fn_826DD6F8(char *self, List_826DD6F8 *list)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  unsigned int auStack_70 [2];
-  struct { int first; unsigned int second; } stack_pair_68;
+    unsigned int i;
+    Elem_826DD6F8 *e;
+    void *mem;
+    Obj_826DD6F8 *obj;
+    void *item;
+    int v;
+    Ref_826DD6F8 ref;
 
-  
-  uVar4 = 0;
-  if (param_2[1] != 0) {
-    iVar5 = 0;
-    do {
-      stack_pair_68.second = (unsigned int)(param_1 + 0x18);
-      stack_pair_68.first = 0;
-      puVar6 = (unsigned int *)(iVar5 + *param_2);
-      uVar1 = fn_8267B890(lbl_831E7E64,0x40,0);
-      if ((uVar1 & 0xffffffff) == 0) {
-        iVar2 = 0;
-      }
-      else {
-        iVar2 = fn_8276DF08(uVar1,((unsigned __int64)*puVar6 & 0xfffffffc) + 8,0);
-      }
-      *(unsigned int *)(iVar2 + 0x14) = *(unsigned int *)(iVar2 + 0x14) | 0x40;
-      uVar1 = fn_8267B890(lbl_831E7E64,0x2c,0);
-      if ((uVar1 & 0xffffffff) == 0) {
-        iVar3 = 0;
-      }
-      else {
-        iVar3 = fn_82768968(uVar1,iVar2,param_1 + 0x18);
-      }
-      if (stack_pair_68.first != 0) {
-        fn_82687270();
-      }
-      auStack_70[0] = puVar6[1];
-      stack_pair_68.first = iVar3;
-      fn_826DCEE0(param_1,auStack_70,&stack_pair_68.first,((unsigned __int64)*puVar6 & 0xfffffffc) + 8);
-      fn_8267C4F0(iVar2);
-      if (stack_pair_68.first != 0) {
-        fn_82687270();
-      }
-      uVar4 = uVar4 + 1;
-      iVar5 = iVar5 + 0xc;
-    } while (uVar4 < (unsigned int)param_2[1]);
-  }
-  RtlEnterCriticalSection(param_1 + 0x54);
-  auStack_70[0] = 0;
-  fn_826D93E8(param_1 + 0x48,auStack_70);
-  RtlLeaveCriticalSection(param_1 + 0x54);
-  return 1;
+    for (i = 0; i < list->count; i++) {
+        ref.owner = self + 0x18;
+        ref.p = 0;
+        e = &list->data[i];
+        mem = fn_8267B890(lbl_831E7E64, 0x40, 0);
+        if (mem != 0) {
+            obj = fn_8276DF08(mem, (e->key & ~3u) + 8, 0);
+        } else {
+            obj = 0;
+        }
+        obj->flags |= 0x40;
+        mem = fn_8267B890(lbl_831E7E64, 0x2c, 0);
+        if (mem != 0) {
+            item = fn_82768968(mem, obj, self + 0x18);
+        } else {
+            item = 0;
+        }
+        if (ref.p != 0) {
+            fn_82687270(ref.p);
+        }
+        ref.p = item;
+        v = e->val;
+        fn_826DCEE0(self, &v, &ref, (e->key & ~3u) + 8);
+        fn_8267C4F0(obj);
+        if (ref.p != 0) {
+            fn_82687270(ref.p);
+        }
+    }
+    RtlEnterCriticalSection(self + 0x54);
+    v = 0;
+    fn_826D93E8(self + 0x48, &v);
+    RtlLeaveCriticalSection(self + 0x54);
+    return 1;
 }
-

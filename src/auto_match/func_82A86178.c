@@ -1,42 +1,36 @@
-extern unsigned int *auStack_30;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82A84FA0();
-extern int fn_82A85FD0();
-extern unsigned int lbl_832234E4;
+typedef struct Obj_82A86178 Obj_82A86178;
 
+extern void *fn_8265C940(unsigned int size, unsigned int attributes);
+extern void fn_8265C990(void *p, unsigned int attributes);
+extern Obj_82A86178 *fn_82A84FA0(void *mem, void *arg, long *hr);
+extern void fn_82A85FD0(Obj_82A86178 *obj);
+extern Obj_82A86178 *lbl_832234E4;
 
-unsigned __int64 fn_82A86178(unsigned __int64 param_1)
-
+long fn_82A86178(void *arg)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int auStack_30 [12];
-  
-  if (lbl_832234E4 == 0) {
-    uVar1 = 0;
-    auStack_30[0] = 0;
-    uVar2 = fn_8265C940(0x1100,0x20980000);
-    if ((uVar2 & 0xffffffff) == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_82A84FA0(uVar2,param_1,auStack_30);
-      uVar1 = (unsigned __int64)auStack_30[0];
-    }
-    if ((uVar2 & 0xffffffff) == 0) {
-      uVar1 = 0xffffffff8007000e;
-    }
-    else if ((int)uVar1 < 0) {
-      fn_82A85FD0(uVar2);
-      fn_8265C990(uVar2,0x20980000);
-      uVar2 = 0;
-    }
-    lbl_832234E4 = (int)uVar2;
-  }
-  else {
-    uVar1 = 0xffffffff80004005;
-  }
-  return uVar1;
-}
+    long hr;
+    long result;
+    void *mem;
+    Obj_82A86178 *obj;
 
+    if (lbl_832234E4 != 0)
+        return 0x80004005;
+    hr = 0;
+    mem = fn_8265C940(0x1100, 0x20980000);
+    if (mem != 0) {
+        obj = fn_82A84FA0(mem, arg, &hr);
+        result = hr;
+    } else {
+        obj = 0;
+        result = hr;
+    }
+    if (obj == 0) {
+        result = 0x8007000e;
+    } else if (result < 0) {
+        fn_82A85FD0(obj);
+        fn_8265C990(obj, 0x20980000);
+        obj = 0;
+    }
+    lbl_832234E4 = obj;
+    return result;
+}

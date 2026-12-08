@@ -1,35 +1,34 @@
-extern int fn_8265C9E0();
-extern int fn_82897ED8();
-extern int memcpy();
-extern unsigned int lbl_82197140;
+typedef struct Value_8288BB90 {
+    const void *vtable;
+    int type;
+    void *data;
+    unsigned int size;
+} Value_8288BB90;
 
+extern const char lbl_82197140[];
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82897ED8(void **dst, void **src);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
-unsigned int * fn_8288BB90(unsigned int *param_1,int param_2)
-
+Value_8288BB90 *fn_8288BB90(Value_8288BB90 *self, const Value_8288BB90 *src)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  
-  *param_1 = &lbl_82197140;
-  puVar3 = param_1 + 2;
-  param_1[1] = *(unsigned int *)(param_2 + 4);
-  param_1[2] = 0;
-  uVar1 = *(unsigned int *)(param_2 + 0xc);
-  param_1[3] = uVar1;
-  if (*(int *)(param_2 + 4) == 7) {
-    if (4 < uVar1) {
-      uVar2 = fn_8265C9E0();
-      *puVar3 = (int)uVar2;
-      memcpy(uVar2,*(unsigned int *)(param_2 + 8),param_1[3]);
-      return param_1;
-    }
-  }
-  else if (*(int *)(param_2 + 4) == 8) {
-    fn_82897ED8(puVar3,param_2 + 8);
-    return param_1;
-  }
-  *puVar3 = *(unsigned int *)(param_2 + 8);
-  return param_1;
-}
+    int type;
 
+    self->vtable = lbl_82197140;
+    self->type = src->type;
+    self->data = 0;
+    type = src->type;
+    self->size = src->size;
+    if (type == 7) {
+        if (self->size > 4) {
+            self->data = fn_8265C9E0(self->size);
+            memcpy(self->data, src->data, self->size);
+            return self;
+        }
+    } else if (type == 8) {
+        fn_82897ED8(&self->data, (void **)&src->data);
+        return self;
+    }
+    self->data = src->data;
+    return self;
+}

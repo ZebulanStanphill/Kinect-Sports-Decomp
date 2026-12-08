@@ -1,48 +1,38 @@
-extern int fn_82A44520();
-extern unsigned int lbl_8208998C;
-extern unsigned int lbl_820899B8;
-extern unsigned int lbl_82089A38;
-
-
-unsigned int * fn_82A49038(unsigned int *param_1)
-
-{
-  int iVar1;
-  
-  fn_82A44520();
-  param_1[0x70] = 0;
-  param_1[0x71] = 0;
-  param_1[0x75] = 0;
-  param_1[0x76] = 0;
-  param_1[0x77] = 0;
-  param_1[0x78] = 0;
-  param_1[0x79] = 0;
-  param_1[0x7a] = 0;
-  *param_1 = &lbl_820899B8;
-  param_1[1] = &lbl_82089A38;
-  param_1[0x23] = &lbl_8208998C;
-  param_1[0x7b] = 0;
-  param_1[0x7c] = 0;
-  param_1[0x7d] = 0;
-  param_1[0x7e] = param_1 + 0x7f;
-  param_1[0x83] = 0;
-  param_1[0x84] = 0;
-  param_1[0x85] = 0;
-  param_1[0x86] = 1;
-  param_1[0x7f] = 0;
-  iVar1 = param_1[0x7e];
-  *(unsigned int *)(iVar1 + 8) = param_1[0x7d];
-  param_1[0x7d] = iVar1 + 4;
-  param_1[0x87] = 0;
-  param_1[0x8d] = 0;
-  param_1[0x8e] = 0;
-  param_1[0x8f] = 0;
-  param_1[0x88] = param_1 + 0x89;
-  param_1[0x90] = 1;
-  param_1[0x89] = 0;
-  iVar1 = param_1[0x88];
-  *(unsigned int *)(iVar1 + 8) = param_1[0x87];
-  param_1[0x87] = iVar1 + 4;
-  return param_1;
+typedef struct Node_82A49038 { unsigned data; struct Node_82A49038 *next; } Node_82A49038;
+typedef struct Pool_82A49038 { Node_82A49038 *head; unsigned *data; Node_82A49038 buf[2]; unsigned a,b,c,d; } Pool_82A49038;
+extern void fn_82A44520(unsigned *);
+extern char lbl_820899B8[],lbl_82089A38[],lbl_8208998C[];
+static __forceinline void init_82A49038(Pool_82A49038 *s) {
+ Node_82A49038 *node;
+ s->head=0;
+ s->data=(unsigned *)s->buf;
+ s->a=0;
+ s->b=0;
+ s->c=0;
+ s->d=1;
+ s->data[0]=0;
+ node=(Node_82A49038 *)(s->data+1);
+ node->next=s->head;
+ s->head=node;
 }
-
+typedef struct {
+ char *vt,*vt2;
+ char gap[0x84];
+ char *vt3;
+ char gap2[0x130];
+ unsigned a,b,gap3[3],c[6],d,e;
+ Pool_82A49038 pool1,pool2;
+} Owner_82A49038;
+Owner_82A49038 *fn_82A49038(Owner_82A49038 *self) {
+ fn_82A44520((unsigned *)self);
+ self->a=0;
+ self->b=0;
+ self->c[0]=0;self->c[1]=0;self->c[2]=0;self->c[3]=0;self->c[4]=0;self->c[5]=0;
+ self->vt=lbl_820899B8;
+ self->vt2=lbl_82089A38;
+ self->vt3=lbl_8208998C;
+ self->d=0;self->e=0;
+ init_82A49038(&self->pool1);
+ init_82A49038(&self->pool2);
+ return self;
+}

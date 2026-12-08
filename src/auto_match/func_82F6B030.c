@@ -1,14 +1,13 @@
-unsigned __int64 fn_82F6B030(__int64 param_1)
-
+double __u64tod(unsigned __int64 value)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = param_1 << LZCOUNT(param_1);
-  uVar2 = 0;
-  if (uVar1 != 0) {
-    uVar2 = (0x43eU - LZCOUNT(param_1) & 0x7ff) << 0x34 | uVar1 >> 0xb & 0xfffffffffffff;
-  }
-  return uVar2;
+    union {
+        unsigned __int64 bits;
+        double d;
+    } u;
+    unsigned __int64 shift = _CountLeadingZeros64(value);
+    value <<= shift;
+    if (value != 0)
+        value = ((0x43e - shift) << 52) | ((value >> 11) & 0xfffffffffffffULL);
+    u.bits = value;
+    return u.d;
 }
-

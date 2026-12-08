@@ -1,181 +1,201 @@
-extern int fn_82CAF338();
-extern int fn_82CAF7F8();
-extern int fn_82CB0760();
-extern int fn_82CBD918();
-extern unsigned int iStack_a8;
-extern unsigned int iStack_b0;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack00000034;
-extern unsigned int uStack_ac;
+typedef struct Macroblock_82CB2F60 {
+    unsigned int pad00 : 8;
+    unsigned int acPred : 2;
+    unsigned int pad10 : 4;
+    unsigned int overlap : 1;
+    unsigned int pad15 : 17;
+    unsigned char pad04[0x10];
+    unsigned char dirBits; /* 0x14 */
+    unsigned char pad15b[3];
+} Macroblock_82CB2F60;
 
+typedef struct BlockPred_82CB2F60 {
+    short *ptrs[6]; /* 0x00..0x17 */
+} BlockPred_82CB2F60;
 
-void fn_82CB2F60(int param_1,unsigned int *param_2,__int64 param_3,unsigned int param_4,unsigned int param_5,
-                  short *param_6,int param_7,unsigned __int64 param_8)
+typedef struct Decoder_82CB2F60 {
+    unsigned char pad00[0x88];
+    int mbWidth; /* 0x88 */
+    unsigned char pad8C[0xcc - 0x8c];
+    int lumaStride;   /* 0xcc */
+    int chromaStride; /* 0xd0 */
+    unsigned char padD4[0xec - 0xd4];
+    int lumaRowStep; /* 0xec */
+    unsigned char padF0[0x12c - 0xf0];
+    int lumaDcStep;   /* 0x12c */
+    int chromaDcStep; /* 0x130 */
+    unsigned char pad134[0x18c - 0x134];
+    int acPredEnabled; /* 0x18c */
+    unsigned char pad190[0x6e4 - 0x190];
+    int *dcDiff; /* 0x6e4 */
+    unsigned char pad6E8[0x830 - 0x6e8];
+    void *lumaDcTable;   /* 0x830 */
+    void *chromaDcTable; /* 0x834 */
+    unsigned char pad838[0xb64 - 0x838];
+    void *defaultChromaAc; /* 0xb64 */
+    unsigned char padB68[0xb70 - 0xb68];
+    void *defaultLumaAc; /* 0xb70 */
+    unsigned char padB74[0xb7c - 0xb74];
+    void *chromaAcTables[3]; /* 0xb7c */
+    void *lumaAcTables[3];   /* 0xb88 */
+} Decoder_82CB2F60;
 
+extern void fn_82CBD918(Decoder_82CB2F60 *d, int *err, void *table, int escape, int step);
+extern short *fn_82CB0760(Decoder_82CB2F60 *d, unsigned char *dst, BlockPred_82CB2F60 *predInfo, int hasLeft,
+                          int hasTop, int hasTopLeft, int leftIntra, int topIntra, int topLeftIntra,
+                          int *predDir, int stride, int step);
+extern short *fn_82CAF7F8(Decoder_82CB2F60 *d, BlockPred_82CB2F60 *predInfo, int leftAvail, int topAvail,
+                          int topLeftAvail, int *predDir);
+extern int fn_82CAF338(Decoder_82CB2F60 *d, void **acTable, Macroblock_82CB2F60 *mb, unsigned char *dst,
+                       int stride, int blkIdx, short *predBuf, short *predPtr, int predDir, int flag);
+
+int fn_82CB2F60(Decoder_82CB2F60 *d, Macroblock_82CB2F60 *mb, unsigned char *dstY, unsigned char *dstU,
+                unsigned char *dstV, short *predBuf, BlockPred_82CB2F60 *predInfo, int hasLeft, int hasTop,
+                int hasTopLeft)
 {
-  unsigned int uVar1;
-  short *psVar2;
-  int iVar3;
-  short *psVar4;
-  unsigned int uVar6;
-  short sVar7;
-  unsigned __int64 uVar5;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  int iVar13;
-  unsigned __int64 uVar14;
-  int iVar15;
-  unsigned __int64 uVar16;
-  short *psVar17;
-  unsigned int uStack0000002c;
-  unsigned int uStack00000034;
-  int in_stack_00000054;
-  int in_stack_0000005c;
-  struct { int first; unsigned int second; } stack_pair_b0;
+    int leftAvail;
+    int leftIntra;
+    int topAvail;
+    int topIntra;
+    int topLeftAvail;
+    int topLeftIntra;
+    void **acTableLuma;
+    void **acTableChroma;
+    int err;
+    int predDir;
+    int dir;
+    short *predPtr;
+    unsigned int i;
 
-  int iStack_a8;
-  
-  if ((int)param_8 == 0) {
-    iStack_a8 = 0;
-LAB_82cb2fc4:
-    uVar9 = 0;
-  }
-  else {
-    if ((param_2[-6] & 0x20000) == 0) {
-      iStack_a8 = 1;
-      goto LAB_82cb2fc4;
+    if (hasLeft != 0) {
+        if (mb[-1].overlap == 0) {
+            leftAvail = 1;
+            leftIntra = 0;
+        } else {
+            leftIntra = 1;
+            leftAvail = 0;
+        }
+    } else {
+        leftAvail = 0;
+        leftIntra = 0;
     }
-    uVar9 = 1;
-    iStack_a8 = 0;
-  }
-  if (in_stack_00000054 == 0) {
-    iVar8 = 0;
-  }
-  else {
-    if ((param_2[*(int *)(param_1 + 0x88) * -6] & 0x20000) != 0) {
-      iVar8 = 0;
-      uVar12 = 1;
-      goto LAB_82cb3014;
+
+    if (hasTop != 0) {
+        if (mb[-d->mbWidth].overlap == 0) {
+            topAvail = 1;
+            topIntra = 0;
+        } else {
+            topAvail = 0;
+            topIntra = 1;
+        }
+    } else {
+        topAvail = 0;
+        topIntra = 0;
     }
-    iVar8 = 1;
-  }
-  uVar12 = 0;
-LAB_82cb3014:
-  if (in_stack_0000005c == 0) {
-    uVar10 = 0;
-  }
-  else if ((param_2[(*(int *)(param_1 + 0x88) + 1) * -6] & 0x20000) == 0) {
-    uVar10 = 1;
-  }
-  else {
-    uVar10 = 0;
-  }
-  if (*(int *)(param_1 + 0x18c) == 0) {
-    iVar11 = param_1 + 0xb64;
-    iVar13 = param_1 + 0xb70;
-  }
-  else {
-    uVar6 = *param_2 >> 0x16 & 3;
-    iVar13 = (uVar6 + 0x2e2) * 4 + param_1;
-    iVar11 = (uVar6 + 0x2df) * 4 + param_1;
-  }
-  uStack0000002c = param_4;
-  uStack00000034 = param_5;
-  fn_82CBD918(param_1,&stack_pair_b0.first,*(unsigned int *)(param_1 + 0x830),0x77,
-                    *(unsigned int *)(param_1 + 300));
-  if (stack_pair_b0.first == 0) {
-    stack_pair_b0.second = *(unsigned char *)(param_2 + 5) >> 1 & 1;
-    psVar2 = (short *)fn_82CB0760(param_1,param_3,param_7,param_8,in_stack_00000054,
-                                        in_stack_0000005c,uVar9,uVar12);
-    sVar7 = *psVar2 + (short)**(unsigned int **)(param_1 + 0x6e4);
-    *param_6 = sVar7;
-    **(int **)(param_1 + 0x6e4) = (int)sVar7 * *(int *)(param_1 + 300);
-    iVar3 = fn_82CAF338(param_1,iVar13,param_2,param_3,*(unsigned int *)(param_1 + 0xcc),0,
-                              param_6,psVar2);
-    if (iVar3 == 0) {
-      param_3 = param_3 + 8;
-      uVar16 = 1;
-      psVar2 = param_6 + 0x10;
-      iVar3 = param_7 + 0x18;
-      do {
-        iVar15 = iVar3;
-        psVar17 = psVar2;
-        stack_pair_b0.first = 0;
-        fn_82CBD918(param_1,&stack_pair_b0.first,*(unsigned int *)(param_1 + 0x830),0x77,
-                          *(unsigned int *)(param_1 + 300));
-        if (stack_pair_b0.first != 0) {
-          return;
+
+    if (hasTopLeft != 0) {
+        if (mb[-(d->mbWidth + 1)].overlap == 0) {
+            topLeftAvail = 1;
+            topLeftIntra = 0;
+        } else {
+            topLeftAvail = 0;
+            topLeftIntra = 1;
         }
-        uVar14 = uVar16 + 1;
-        stack_pair_b0.second = (int)(1 << ((unsigned int)uVar14 & 0x3f) & (unsigned int)*(unsigned char *)(param_2 + 5)) >>
-                    ((unsigned int)uVar14 & 0x3f);
-        iVar3 = iStack_a8;
-        if (stack_pair_b0.second != 0) {
-          iVar3 = iVar8 + 2;
-        }
-        sVar7 = **(short **)(iVar3 * 4 + iVar15) + (short)**(unsigned int **)(param_1 + 0x6e4);
-        *psVar17 = sVar7;
-        **(int **)(param_1 + 0x6e4) = (int)sVar7 * *(int *)(param_1 + 300);
-        stack_pair_b0.first = fn_82CAF338(param_1,iVar13,param_2,param_3,*(unsigned int *)(param_1 + 0xcc)
-                                      ,uVar16,psVar17);
-        if (stack_pair_b0.first != 0) {
-          return;
-        }
-        uVar5 = 8;
-        if ((uVar16 & 0xffffffff) == 1) {
-          uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0xec);
-        }
-        param_3 = uVar5 + param_3;
-        psVar2 = psVar17 + 0x10;
-        uVar16 = uVar14;
-        iVar3 = iVar15 + 0x18;
-      } while ((uVar14 & 0xffffffff) < 3);
-      fn_82CBD918(param_1,&stack_pair_b0.first,*(unsigned int *)(param_1 + 0x830),0x77,
-                        *(unsigned int *)(param_1 + 300));
-      if (stack_pair_b0.first == 0) {
-        psVar4 = (short *)fn_82CAF7F8(param_1,iVar15 + 0x18,iStack_a8,iVar8,uVar10,&stack_pair_b0.second);
-        sVar7 = *psVar4 + (short)**(unsigned int **)(param_1 + 0x6e4);
-        *psVar2 = sVar7;
-        **(int **)(param_1 + 0x6e4) = (int)sVar7 * *(int *)(param_1 + 300);
-        stack_pair_b0.first = fn_82CAF338(param_1,iVar13,param_2,param_3,*(unsigned int *)(param_1 + 0xcc)
-                                      ,3,psVar2,psVar4);
-        if (stack_pair_b0.first == 0) {
-          fn_82CBD918(param_1,&stack_pair_b0.first,*(unsigned int *)(param_1 + 0x834),0x77,
-                            *(unsigned int *)(param_1 + 0x130));
-          uVar1 = uStack0000002c;
-          if (stack_pair_b0.first == 0) {
-            stack_pair_b0.second = *(unsigned char *)(param_2 + 5) >> 5 & 1;
-            psVar2 = (short *)fn_82CB0760(param_1,uStack0000002c,iVar15 + 0x30,param_8,
-                                                in_stack_00000054,in_stack_0000005c,uVar9,uVar12);
-            sVar7 = *psVar2 + (short)**(unsigned int **)(param_1 + 0x6e4);
-            psVar17[0x20] = sVar7;
-            **(int **)(param_1 + 0x6e4) = (int)sVar7 * *(int *)(param_1 + 0x130);
-            stack_pair_b0.first = fn_82CAF338(param_1,iVar11,param_2,uVar1,
-                                          *(unsigned int *)(param_1 + 0xd0),4,psVar17 + 0x20,psVar2);
-            if (stack_pair_b0.first == 0) {
-              fn_82CBD918(param_1,&stack_pair_b0.first,*(unsigned int *)(param_1 + 0x834),0x77,
-                                *(unsigned int *)(param_1 + 0x130));
-              uVar1 = uStack00000034;
-              if (stack_pair_b0.first == 0) {
-                stack_pair_b0.second = *(unsigned char *)(param_2 + 5) >> 6 & 1;
-                psVar2 = (short *)fn_82CB0760(param_1,uStack00000034,iVar15 + 0x48,param_8,
-                                                    in_stack_00000054,in_stack_0000005c,uVar9,uVar12
-                                                   );
-                sVar7 = *psVar2 + (short)**(unsigned int **)(param_1 + 0x6e4);
-                psVar17[0x30] = sVar7;
-                **(int **)(param_1 + 0x6e4) = (int)sVar7 * *(int *)(param_1 + 0x130);
-                fn_82CAF338(param_1,iVar11,param_2,uVar1,*(unsigned int *)(param_1 + 0xd0),5,
-                                  psVar17 + 0x30,psVar2);
-              }
-            }
-          }
-        }
-      }
+    } else {
+        topLeftAvail = 0;
+        topLeftIntra = 0;
     }
-  }
-  return;
+
+    if (d->acPredEnabled != 0) {
+        unsigned int acIdx = mb->acPred;
+        acTableChroma = &d->chromaAcTables[acIdx];
+        acTableLuma = &d->lumaAcTables[acIdx];
+    } else {
+        acTableChroma = &d->defaultChromaAc;
+        acTableLuma = &d->defaultLumaAc;
+    }
+
+    fn_82CBD918(d, &err, d->lumaDcTable, 0x77, d->lumaDcStep);
+    if (err != 0) {
+        return err;
+    }
+    dir = (mb->dirBits >> 1) & 1;
+    predDir = dir;
+    predPtr = fn_82CB0760(d, dstY, predInfo, hasLeft, hasTop, hasTopLeft, leftIntra, topIntra, topLeftIntra,
+                          &predDir, d->lumaStride, d->lumaDcStep);
+    *predBuf = (short)(*predPtr + *d->dcDiff);
+    *d->dcDiff = *predBuf * d->lumaDcStep;
+    err = fn_82CAF338(d, acTableLuma, mb, dstY, d->lumaStride, 0, predBuf, predPtr, dir, 0);
+    if (err != 0) {
+        return err;
+    }
+
+    dstY += 8;
+    predBuf += 16;
+    predInfo++;
+
+    for (i = 1; i < 3; i++) {
+        fn_82CBD918(d, &err, d->lumaDcTable, 0x77, d->lumaDcStep);
+        if (err != 0) {
+            return err;
+        }
+        dir = (mb->dirBits & (1 << (i + 1))) >> (i + 1);
+        predDir = dir;
+        predPtr = predInfo->ptrs[dir == 0 ? leftAvail : topAvail + 2];
+        *predBuf = (short)(*predPtr + *d->dcDiff);
+        *d->dcDiff = *predBuf * d->lumaDcStep;
+        err = fn_82CAF338(d, acTableLuma, mb, dstY, d->lumaStride, i, predBuf, predPtr, dir, 0);
+        if (err != 0) {
+            return err;
+        }
+        dstY += (i != 1) ? 8 : d->lumaRowStep;
+        predBuf += 16;
+        predInfo++;
+    }
+
+    fn_82CBD918(d, &err, d->lumaDcTable, 0x77, d->lumaDcStep);
+    if (err != 0) {
+        return err;
+    }
+    predPtr = fn_82CAF7F8(d, predInfo, leftAvail, topAvail, topLeftAvail, &predDir);
+    dir = predDir;
+    *predBuf = (short)(*predPtr + *d->dcDiff);
+    *d->dcDiff = *predBuf * d->lumaDcStep;
+    err = fn_82CAF338(d, acTableLuma, mb, dstY, d->lumaStride, 3, predBuf, predPtr, dir, 0);
+    if (err != 0) {
+        return err;
+    }
+
+    predBuf += 16;
+    predInfo++;
+
+    fn_82CBD918(d, &err, d->chromaDcTable, 0x77, d->chromaDcStep);
+    if (err != 0) {
+        return err;
+    }
+    dir = (mb->dirBits >> 5) & 1;
+    predDir = dir;
+    predPtr = fn_82CB0760(d, dstU, predInfo, hasLeft, hasTop, hasTopLeft, leftIntra, topIntra, topLeftIntra,
+                          &predDir, d->chromaStride, d->chromaDcStep);
+    *predBuf = (short)(*predPtr + *d->dcDiff);
+    *d->dcDiff = *predBuf * d->chromaDcStep;
+    err = fn_82CAF338(d, acTableChroma, mb, dstU, d->chromaStride, 4, predBuf, predPtr, dir, 0);
+    if (err != 0) {
+        return err;
+    }
+
+    predBuf += 16;
+    predInfo++;
+
+    fn_82CBD918(d, &err, d->chromaDcTable, 0x77, d->chromaDcStep);
+    if (err != 0) {
+        return err;
+    }
+    dir = (mb->dirBits >> 6) & 1;
+    predDir = dir;
+    predPtr = fn_82CB0760(d, dstV, predInfo, hasLeft, hasTop, hasTopLeft, leftIntra, topIntra, topLeftIntra,
+                          &predDir, d->chromaStride, d->chromaDcStep);
+    *predBuf = (short)(*predPtr + *d->dcDiff);
+    *d->dcDiff = *predBuf * d->chromaDcStep;
+    return fn_82CAF338(d, acTableChroma, mb, dstV, d->chromaStride, 5, predBuf, predPtr, dir, 0);
 }
-

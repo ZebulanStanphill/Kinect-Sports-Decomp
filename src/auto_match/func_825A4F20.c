@@ -1,83 +1,105 @@
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_d0;
-extern unsigned int *auStack_e0;
-extern int fn_825A2410();
-extern int fn_825A4ED0();
-extern int fn_82CE4040();
-extern int fn_82CEBB58();
-extern int fn_82CEBB90();
-extern int fn_82CEBC18();
-extern int fn_82E0A1C0();
-extern int fn_82E0B980();
-extern int fn_82E0C7A0();
-extern int fn_82E0C868();
-extern int fn_82E0D7E8();
-extern int fn_82E10A30();
-extern int fn_82E12AC8();
-extern unsigned int lbl_8323FDE4;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Rec_825A4F20 { unsigned f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; } Rec_825A4F20;
+typedef struct Slot_825A4F20 { char pad0; unsigned char f1; unsigned short f2; int f4; unsigned short f8; unsigned short fa; int fc; char pad[8]; int f18; char pad2[0x24]; int f40; } Slot_825A4F20;
+typedef struct Sub_825A4F20 { char pad[0xb4]; Slot_825A4F20 *slots; int count; } Sub_825A4F20;
+typedef struct Res_825A4F20 { char pad[0x34]; Sub_825A4F20 *sub; } Res_825A4F20;
+typedef struct Obj_825A4F20 { char pad[8]; Res_825A4F20 *res; int fc; } Obj_825A4F20;
+extern int fn_825A2410(void *);
+extern Rec_825A4F20 *fn_825A4ED0(void);
+extern void fn_82CE4040();
+extern char *fn_82CEBB58(void *, void *);
+extern void fn_82CEBB90(void *, unsigned, int, int);
+extern void fn_82CEBC18(void *);
+extern int fn_82E0A1C0(void *);
+extern void fn_82E0B980(void *);
+extern void fn_82E0C7A0(void *);
+extern int fn_82E0C868(void *);
+extern int fn_82E0D7E8(void *, void *);
+extern void fn_82E10A30(void *, int);
+extern Res_825A4F20 *fn_82E12AC8(void *, int);
+extern int lbl_8323FDE4;
 
-
-void fn_825A4F20(int param_1)
-
+void fn_825A4F20(Obj_825A4F20 *o)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar4;
-  char *pcVar5;
-  int iVar6;
-  unsigned __int64 uVar3;
-  unsigned int *puVar7;
-  int iVar8;
-  unsigned char auStack_e0 [1];
-  unsigned char auStack_d0 [32];
-  unsigned char auStack_b0 [128];
+  Rec_825A4F20 *r;
+  char b[0x80];
+  char d[0x20];
+  char e[1];
+  Res_825A4F20 *res;
+  Slot_825A4F20 *s;
+  int v;
+  int a, c, t;
+  unsigned f0;
+  int *dst;
 
-  piVar4 = (int *)fn_825A4ED0();
-  if (piVar4 != (int *)0x0) {
-    fn_82E0B980(auStack_b0);
-    iVar6 = *piVar4;
-    if (iVar6 != 0) {
-      iVar1 = piVar4[1];
-      iVar8 = piVar4[2];
-      iVar2 = piVar4[4];
-      *(unsigned int *)(param_1 + 0xc) = 3;
-      fn_82CEBB90(auStack_d0,iVar6,iVar1,2);
-      pcVar5 = (char *)fn_82CEBB58(auStack_e0,auStack_d0);
-      if ((*pcVar5 != '\0') && (iVar6 = fn_82E0D7E8(auStack_b0,auStack_d0), iVar6 == 0)) {
-        fn_82E10A30(auStack_b0,lbl_8323FDE4);
-        uVar3 = fn_82E0A1C0(auStack_b0);
-        iVar6 = fn_82E12AC8(auStack_b0,uVar3);
-        if (0 < *(int *)(*(int *)(iVar6 + 0x34) + 0xb8)) {
-          iVar1 = *(int *)(*(int *)(iVar6 + 0x34) + 0xb4);
-          *(int *)(iVar1 + 0x18) = iVar2;
-          *(int *)(iVar1 + 0x40) = iVar8;
-          if (piVar4[7] == 0) {
-            iVar8 = 0;
-            *(unsigned short *)(iVar1 + 10) = 1;
-            *(unsigned int *)(iVar1 + 0xc) = 0;
-            *(unsigned short *)(iVar1 + 8) = 0;
-            *(unsigned short *)(iVar1 + 2) = 0;
+  r = fn_825A4ED0();
+  if (r != 0) {
+    fn_82E0B980(b);
+    f0 = r->f0;
+    if (f0 != 0) {
+      t = r->f4;
+      a = r->f8;
+      c = r->f10;
+      o->fc = 3;
+      fn_82CEBB90(d, f0, t, 2);
+      if (*fn_82CEBB58(e, d) != 0 && fn_82E0D7E8(b, d) == 0) {
+        fn_82E10A30(b, lbl_8323FDE4);
+        res = fn_82E12AC8(b, fn_82E0A1C0(b));
+        if (res->sub->count > 0) {
+          s = res->sub->slots;
+          s->f18 = c;
+          s->f40 = a;
+          if (r->f1c != 0) {
+            s->fa = (short)r->f20;
+            s->fc = r->f1c;
+            v = r->f18;
+            s->f8 = 1;
+            s->f2 = 0xc;
+          } else {
+            v = 0;
+            s->fa = 1;
+            s->fc = 0;
+            s->f8 = 0;
+            s->f2 = 0;
           }
-          else {
-            *(short *)(iVar1 + 10) = (short)piVar4[8];
-            *(int *)(iVar1 + 0xc) = piVar4[7];
-            iVar8 = piVar4[6];
-            *(unsigned short *)(iVar1 + 8) = 1;
-            *(unsigned short *)(iVar1 + 2) = 0xc;
-          }
-          *(unsigned char *)(iVar1 + 1) = 1;
-          *(int *)(iVar1 + 4) = iVar8;
+          s->f1 = 1;
+          s->f4 = v;
         }
-        uVar3 = fn_82E0C868(auStack_b0);
+        v = fn_82E0C868(b);
         fn_82CE4040();
-        fn_82CE4040(uVar3);
-        puVar7 = (unsigned int *)fn_825A2410(param_1 + 0x14);
-        *puVar7 = (int)uVar3;
-        *(int *)(param_1 + 8) = iVar6;
+        fn_82CE4040(v);
+        dst = (int *)fn_825A2410((char *)o + 0x14);
+        *dst = v;
+        o->res = res;
       }
-      fn_82CEBC18(auStack_d0);
+      fn_82CEBC18(d);
     }
-    fn_82E0C7A0(auStack_b0);
+    fn_82E0C7A0(b);
   }
-  return;
 }

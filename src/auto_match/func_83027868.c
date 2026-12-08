@@ -1,53 +1,39 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float lane[4];
+} __vector4;
 
-void fn_83027868(unsigned int r3, unsigned int r4, double f1)
+typedef struct Entry_83027868 {
+    __vector4 first;
+    __vector4 second;
+    char pad20[0x20];
+} Entry_83027868;
+
+extern __vector4 __vaddfp(__vector4 a, __vector4 b);
+extern double __fsel(double test, double nonnegative, double negative);
+
+float fn_83027868(const void *data, unsigned int index)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    const Entry_83027868 *entry = &((const Entry_83027868 *)((const char *)data + 0x30))[index];
+    unsigned int count = *(const unsigned short *)((const char *)data + 0x2e) >> 13;
+    __vector4 first = entry->first;
+    __vector4 second = entry->second;
+    float maximum;
+    unsigned int i;
 
-    r11 = (r4 << 6);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (46))));
-    r8 = 16;
-    r11 = r11 + r3;
-    r7 = ((unsigned int)stack) + (-32);
-    r9 = r11 + (48);
-    r6 = ((unsigned int)stack) + (-16);
-    r10 = (r10 >> 13);
-    v63 = *(const __vector4 *)(r9);
-    v62 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    *(__vector4 *)(r7) = v63;
-    *(__vector4 *)(r6) = v62;
-    if (((r10) <= (1))) goto L_830278D8;
-    r10 = r10 + (-1);
-    r11 = r11 + (112);
-    r9 = r8;
-    ctr = r10;
-L_830278B0:
-    v61 = *(const __vector4 *)(r11);
-    v60 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    v63 = __vaddfp(v63, v61);
-    v62 = __vaddfp(v62, v60);
-    r11 = r11 + (64);
-    if (--ctr != 0) goto L_830278B0;
-    r11 = ((unsigned int)stack) + (-16);
-    r10 = ((unsigned int)stack) + (-32);
-    *(__vector4 *)(r11) = v62;
-    *(__vector4 *)(r10) = v63;
-L_830278D8:
-    f0 = (double)(*(const float *)((stack + (-32))));
-    f13 = (double)(*(const float *)((stack + (-28))));
-    f10 = (double)(float)(f0 - f13);
-    f12 = (double)(*(const float *)((stack + (-20))));
-    f11 = (double)(*(const float *)((stack + (-16))));
-    f9 = (f10 >= 0.0) ? f0 : f13;
-    f8 = (double)(float)(f9 - f12);
-    f7 = (f8 >= 0.0) ? f9 : f12;
-    f6 = (double)(float)(f7 - f11);
-    f0 = (f6 >= 0.0) ? f7 : f11;
-    f1 = (double)(float)(f13 / f0);
-    return;
+    if (count > 1) {
+        for (i = 1; i < count; ++i) {
+            const Entry_83027868 *row = &entry[i];
+            __vector4 a = row->first;
+            __vector4 b = row->second;
+            first = __vaddfp(first, a);
+            second = __vaddfp(second, b);
+        }
+    }
+
+    maximum = (float)__fsel(first.lane[0] - first.lane[1], first.lane[0], first.lane[1]);
+    maximum = (float)__fsel(maximum - first.lane[3], maximum, first.lane[3]);
+    maximum = (float)__fsel(maximum - second.lane[0], maximum, second.lane[0]);
+    if (maximum == 0.0f)
+        return 0.0f;
+    return 1.0f / maximum;
 }

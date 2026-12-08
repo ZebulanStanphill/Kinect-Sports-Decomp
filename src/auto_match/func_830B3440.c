@@ -1,18 +1,19 @@
-extern int fn_82A1E658();
+extern int fn_82A1E658(void *h);
 
-
-unsigned __int64 fn_830B3440(int param_1)
-
+int fn_830B3440(int param_1)
 {
-  int iVar1;
-  
-  if (*(int *)(param_1 + 0xec) != 0) {
-    iVar1 = fn_82A1E658();
-    *(unsigned int *)(param_1 + 0xec) = 0;
-    if (iVar1 == 0) {
-      return 0xffffffff80004005;
+  void *h;
+  int ok;
+
+  h = *(void **)(param_1 + 0xec);
+  if (h != 0) {
+    ok = fn_82A1E658(h);
+    *(void **)(param_1 + 0xec) = 0;
+    if (ok == 0) {
+      goto fail;
     }
   }
   return 0;
+fail:
+  return (int)0x80004005;
 }
-

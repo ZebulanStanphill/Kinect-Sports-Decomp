@@ -1,103 +1,99 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82300178();
-extern int fn_82300210();
-extern int fn_823003A8();
-extern int fn_82300480();
-extern int fn_823005D0();
-extern int fn_823006E0();
-extern int fn_823008E8();
-extern void fn_82300E58();
-extern float ltcg_pool_0_0f;
+typedef struct Frame_822FF9D0 {
+    __vector4 points[20];
+    char pad140[0x20];
+} Frame_822FF9D0;
 
-void fn_822FF9D0(unsigned int r3)
+typedef struct Bounds_822FF9D0 {
+    char pad00[0xd0];
+    __vector4 min;
+    __vector4 max;
+} Bounds_822FF9D0;
+
+typedef struct Filter_822FF9D0 {
+    Frame_822FF9D0 frames[3]; /* 0x000 */
+    Bounds_822FF9D0 bounds;   /* 0x420 */
+    char pad510[0x1c];
+    void *config; /* 0x52c */
+    char pad530[0x20];
+    unsigned int next;  /* 0x550 */
+    unsigned int count; /* 0x554 */
+    char pad558[4];
+    float x;                /* 0x55c */
+    float y;                /* 0x560 */
+    int valid;              /* 0x564 */
+    int last;               /* 0x568 */
+    int mode;               /* 0x56c */
+    int enabled;            /* 0x570 */
+    unsigned int state;     /* 0x574 */
+    unsigned int nextState; /* 0x578 */
+} Filter_822FF9D0;
+
+extern void fn_823008E8(Filter_822FF9D0 *self, float t, Frame_822FF9D0 *frame);
+extern void fn_82300E58(Bounds_822FF9D0 *result, void *config);
+extern void fn_82300178(Filter_822FF9D0 *self);
+extern void fn_82300210(Filter_822FF9D0 *self);
+extern void fn_823006E0(Filter_822FF9D0 *self);
+extern void fn_823005D0(Filter_822FF9D0 *self);
+extern void fn_82300480(Filter_822FF9D0 *self);
+extern void fn_823003A8(Filter_822FF9D0 *self);
+
+void fn_822FF9D0(Filter_822FF9D0 *self, float t)
 {
-    unsigned int r4, r5, r8, r9, r10, r11, r29, r30, r31;
-    double f0;
-    __vector4 v0, v13;
-    unsigned int ctr;
+    if (self->state != self->nextState) {
+        self->state = self->nextState;
+        self->next = 0;
+        self->count = 0;
+        self->valid = 0;
+        self->last = -1;
+        self->mode = 0;
+        self->y = 0.0f;
+        self->x = 0.0f;
+    }
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1400))));
-    r31 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1396))));
-    r29 = 0;
-    if (((r10) == (r11))) goto L_822FFA20;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r3) + (1396))) = (unsigned int)(r11);
-    r11 = -1;
-    *(unsigned int *)(((char *)(r3) + (1360))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r3) + (1364))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r3) + (1380))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r3) + (1384))) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(unsigned int *)(((char *)(r3) + (1388))) = (unsigned int)(r29);
-    *(float *)(((char *)(r3) + (1376))) = (float)(f0);
-    *(float *)(((char *)(r3) + (1372))) = (float)(f0);
-L_822FFA20:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1396))));
-    if (((r11) <= (0))) goto L_822FFB24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1360))));
-    r3 = r31;
-    r11 = (unsigned int)((int)r11 * (352));
-    r30 = r11 + r31;
-    r5 = r30;
-    r3 = (unsigned int)fn_823008E8(r3, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1360))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (1360))) = (unsigned int)(r11);
-    if (((r11) <= (2))) goto L_822FFA5C;
-    *(unsigned int *)(((char *)(r31) + (1360))) = (unsigned int)(r29);
-L_822FFA5C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1364))));
-    r11 = r11 + (1);
-    if (((r11) < (3))) goto L_822FFA70;
-    r11 = 3;
-L_822FFA70:
-    r3 = r31 + (1056);
-    *(unsigned int *)(((char *)(r31) + (1364))) = (unsigned int)(r11);
-    r8 = 19;
-    v0 = *(const __vector4 *)(r30);
-    r11 = r3 + (224);
-    r10 = r3 + (208);
-    r9 = r30 + (16);
-    ctr = r8;
-    *(__vector4 *)(r11) = v0;
-    *(__vector4 *)(r10) = v0;
-L_822FFA98:
-    v0 = *(const __vector4 *)(r9);
-    v13 = *(const __vector4 *)(r10);
-    v0 = __vminfp(v13, v0);
-    v13 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r10) = v0;
-    v0 = *(const __vector4 *)(r9);
-    v0 = __vmaxfp(v13, v0);
-    *(__vector4 *)(r11) = v0;
-    r9 = r9 + (16);
-    if (--ctr != 0) goto L_822FFA98;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1324))));
-    fn_82300E58(r3, r4);
-    r3 = r31;
-    fn_82300178(r3);
-    r3 = r31;
-    r3 = (unsigned int)fn_82300210(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1388))));
-    if (((r11) == (1))) goto L_822FFB08;
-    if (((r11) == (2))) goto L_822FFAFC;
-    if (((r11) != (3))) goto L_822FFB10;
-    r3 = (unsigned int)fn_823006E0(r3, r4, r5);
-    goto L_822FFB10;
-L_822FFAFC:
-    r3 = r31;
-    r3 = (unsigned int)fn_823005D0(r3, r4, r5);
-    goto L_822FFB10;
-L_822FFB08:
-    r3 = r31;
-    r3 = (unsigned int)fn_82300480(r3, r4, r5);
-L_822FFB10:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1392))));
-    if (((r11) != (1))) goto L_822FFB24;
-    r3 = r31;
-    r3 = (unsigned int)fn_823003A8(r3, r4, r5);
-L_822FFB24:
-    return;
+    if (self->state > 0) {
+        Frame_822FF9D0 *frame = &self->frames[self->next];
+        unsigned int count;
+        Bounds_822FF9D0 *bounds;
+        int i;
+        __vector4 first;
+        fn_823008E8(self, t, frame);
+        if (++self->next > 2) {
+            self->next = 0;
+        }
+        count = self->count + 1;
+        if (count >= 3) {
+            count = 3;
+        }
+        self->count = count;
+
+        bounds = &self->bounds;
+        first = frame->points[0];
+        bounds->max = first;
+        bounds->min = first;
+        for (i = 1; i < 20; ++i) {
+            bounds->min = __vminfp(bounds->min, frame->points[i]);
+            bounds->max = __vmaxfp(bounds->max, frame->points[i]);
+        }
+
+        fn_82300E58(bounds, self->config);
+        fn_82300178(self);
+        fn_82300210(self);
+        switch (self->mode) {
+        case 3:
+            fn_823006E0(self);
+            break;
+        case 2:
+            fn_823005D0(self);
+            break;
+        case 1:
+            fn_82300480(self);
+            break;
+        }
+
+        if (self->enabled == 1) {
+            fn_823003A8(self);
+        }
+    }
 }

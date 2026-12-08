@@ -1,121 +1,120 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok hkpConstraintUtils shape: moves body A so that the constraint pivots coincide (when they
+   are further apart than the tolerance), interpolating towards body B's centre by t, and copies
+   body B's velocities to it. Warns when A's pivot is not at its origin. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82CEE578();
-extern void fn_82D89BD8();
-extern void fn_82D8BBA0();
-extern int fn_82DED480(unsigned int, __vector4, __vector4);
-extern float lbl_820069B4;
-extern unsigned int lbl_82132D10[];
-extern unsigned int lbl_8323B464[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82DED678(unsigned int r3, unsigned int r4, double f1, double f2)
+typedef struct Transform_82DED678 {
+    __vector4 col[4];
+} Transform_82DED678;
+
+typedef struct Motion_82DED678 Motion_82DED678;
+typedef struct MotionVt_82DED678 {
+    void *slots[16];
+    void (*setLinearVelocity)(Motion_82DED678 *self, const __vector4 *v);    /* 0x40 */
+    void (*setAngularVelocity)(Motion_82DED678 *self, const __vector4 *v);   /* 0x44 */
+} MotionVt_82DED678;
+struct Motion_82DED678 {
+    MotionVt_82DED678 *vt;
+};
+
+typedef struct Entity_82DED678 {
+    char pad0[0xe0];
+    Motion_82DED678 motion;        /* 0xe0 */
+    char pade4[0xc];
+    Transform_82DED678 transform;  /* 0xf0 */
+    char pad130[0x0];
+} Entity_82DED678;
+
+typedef struct Constraint_82DED678 {
+    char pad0[0x14];
+    Entity_82DED678 *entityA;      /* 0x14 */
+    Entity_82DED678 *entityB;      /* 0x18 */
+} Constraint_82DED678;
+
+typedef struct OStream_82DED678 {
+    int v[3];
+} OStream_82DED678;
+
+typedef struct ErrorVt_82DED678 ErrorVt_82DED678;
+typedef struct Error_82DED678 {
+    ErrorVt_82DED678 *vt;
+} Error_82DED678;
+struct ErrorVt_82DED678 {
+    void *slot0;
+    void *slot1;
+    void *slot2;
+    int (*message)(Error_82DED678 *self, int type, unsigned int id,
+                   const char *msg, const char *file, int line);
+};
+
+extern Error_82DED678 *lbl_8323B464;
+extern const __vector4 lbl_82132D10;
+
+int fn_82DED480(Constraint_82DED678 *constraint, __vector4 *pivotA, __vector4 *pivotB);
+void fn_82CE5040(__vector4 *out, const Transform_82DED678 *t, const __vector4 *v);
+void fn_82D8BBA0(Entity_82DED678 *entity, const __vector4 *position);
+void fn_82D89BD8(Entity_82DED678 *entity);
+void fn_82CEE578(OStream_82DED678 *os, char *buf, int size);
+void fn_82CEDB38(OStream_82DED678 *os, const char *s);
+void fn_82CED958(OStream_82DED678 *os);
+
+static __forceinline float LengthSquared3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[880];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f13, f31;
-    __vector4 v0, v1, v2, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    float r;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r31 = r4;
-    *(float *)((stack + (796))) = (float)(f2);
-    r28 = r3;
-    f31 = f1;
-    r5 = ((unsigned int)stack) + (128);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r31;
-    r3 = (unsigned int)fn_82DED480(r3, v1, v2);
-    if (((r3) != (0))) goto L_82DED82C;
-    r11 = ((unsigned int)stack) + (112);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)&lbl_820069B4;
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vmsum3fp(v0, v0);
-    __stvewx(v0, (void *)(r10), (int)(0));
-    f0 = (double)(*(const float *)((&lbl_820069B4)));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) <= (f0))) goto L_82DED734;
-    r5 = 512;
-    r4 = ((unsigned int)stack) + (192);
-    r3 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)fn_82CEE578(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (88);
-    r10 = (unsigned int)&lbl_8323B464;
-    r5 = 0xABBA0000u;
-    r8 = 285;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B464)));
-    r6 = ((unsigned int)stack) + (192);
-    r5 = r5 | 0x5DFFu;
-    r4 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = ((unsigned int)stack) + (88);
-L_82DED734:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r5 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (144);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = r30 + (240);
-    r5 = ((unsigned int)stack) + (112);
-    r4 = r31 + (240);
-    r3 = ((unsigned int)stack) + (176);
-    r11 = ((unsigned int)stack) + (176);
-    r10 = ((unsigned int)stack) + (144);
-    f0 = (double)(float)(f31 * f31);
-    r9 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    v11 = *(const __vector4 *)(r10);
-    v13 = __vsubfp(v11, v0);
-    v12 = __vmsum3fp(v13, v13);
-    __stvewx(v12, (void *)(r9), (int)(0));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) <= (f0))) goto L_82DED82C;
-    r11 = ((unsigned int)stack) + (796);
-    r10 = (unsigned int)&lbl_82132D10;
-    r9 = 288;
-    r8 = (unsigned int)&lbl_82132D10;
-    r7 = ((unsigned int)stack) + (160);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r4 = ((unsigned int)stack) + (160);
-    v10 = __vspltw(v0, 0x0);
-    r3 = r31;
-    v12 = *(const __vector4 *)(((const char *)(r30) + (288)));
-    v13 = *(const __vector4 *)(r8);
-    v0 = __vspltw(v10, 0x0);
-    v9 = __vsubfp(v13, v0);
-    v13 = __vmulfp(v9, v11);
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r7) = v0;
-    fn_82D8BBA0(r3);
-    r3 = r31;
-    fn_82D89BD8(r3);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r29 = r31 + (224);
-    r4 = r30 + (432);
-    r3 = r29;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (64))));
-    ctr = r5;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r31;
-    fn_82D89BD8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r4 = r30 + (448);
-    r3 = r29;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (68))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = 1;
-    r3 = r28;
-    *(unsigned char *)((r28)) = (unsigned char)(r9);
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
-L_82DED82C:
-    r11 = 0;
-    r3 = r28;
-    *(unsigned char *)((r28)) = (unsigned char)(r11);
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+    __stvewx(__vmsum3fp(v, v), &r, 0);
+    return r;
+}
+
+static __forceinline void SetInterpolate4(__vector4 *out, __vector4 a, __vector4 b, __vector4 t)
+{
+    __vector4 s = __vspltw(t, 0);
+    __vector4 u = __vsubfp(lbl_82132D10, s);
+
+    *out = __vmaddfp(s, b, __vmulfp(u, a));
+}
+
+unsigned char *fn_82DED678(unsigned char *result, Constraint_82DED678 *constraint, float tolerance, float t)
+{
+    __vector4 pivotA, pivotB, posA, posB, position;
+    Entity_82DED678 *a, *b;
+
+    if (fn_82DED480(constraint, &pivotA, &pivotB) == 0) {
+        if (LengthSquared3(pivotA) > 1e-6f) {
+            OStream_82DED678 os;
+            char buf[512];
+
+            fn_82CEE578(&os, buf, 0x200);
+            fn_82CEDB38(&os, "Pivot of child rigid body (A) is expected to be aligned with the constraint at setup time.");
+            lbl_8323B464->vt->message(lbl_8323B464, 1, 0xabba5dff, buf,
+                                      ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0x11d);
+            fn_82CED958(&os);
+        }
+        b = constraint->entityB;
+        a = constraint->entityA;
+        fn_82CE5040(&posB, &b->transform, &pivotB);
+        fn_82CE5040(&posA, &a->transform, &pivotA);
+        if (LengthSquared3(__vsubfp(posB, posA)) > tolerance * tolerance) {
+            SetInterpolate4(&position, posB, *(const __vector4 *)((char *)b + 0x120), __vspltw(__lvlx(&t, 0), 0));
+            fn_82D8BBA0(a, &position);
+            fn_82D89BD8(a);
+            a->motion.vt->setLinearVelocity(&a->motion, (const __vector4 *)((char *)b + 0x1b0));
+            fn_82D89BD8(a);
+            a->motion.vt->setAngularVelocity(&a->motion, (const __vector4 *)((char *)b + 0x1c0));
+            *result = 1;
+            return result;
+        }
+    }
+    *result = 0;
+    return result;
 }

@@ -1,78 +1,54 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vec3_8280C6F8 {
+    float x, y, z;
+} Vec3_8280C6F8;
 
-extern float fn_82809CB0();
-extern void fn_82810240();
-extern float fn_82810280();
-extern void fn_82810B78();
-extern unsigned int lbl_82196084;
-extern unsigned int lbl_82196090;
-extern unsigned int lbl_8219609C;
+extern const Vec3_8280C6F8 lbl_82196084;
+extern const Vec3_8280C6F8 lbl_82196090;
+extern const Vec3_8280C6F8 lbl_8219609C;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+extern float fn_82810280(const Vec3_8280C6F8 *, const Vec3_8280C6F8 *);
+extern float fn_82809CB0(float x);
+extern void fn_82810240(const Vec3_8280C6F8 *, const Vec3_8280C6F8 *, Vec3_8280C6F8 *);
+extern void fn_82810B78(const Vec3_8280C6F8 *, Vec3_8280C6F8 *);
 
-void fn_8280C6F8(undefined4 *param_1,undefined4 *param_2)
-
+void fn_8280C6F8(float out[4][4], const Vec3_8280C6F8 *direction)
 {
-  undefined *puVar1;
-  double dVar2;
-  float fVar3;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  float fStack_48;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  float fStack_38;
-  
-  puVar1 = &lbl_82196090;
-  fVar3 = fn_82810280(param_2,&lbl_82196090);
-  fVar3 = fn_82809CB0(fVar3);
-  dVar2 = 0.8999999761581421;
-  if (0.9 <= fVar3) {
-    puVar1 = &lbl_82196084;
-    fVar3 = fn_82810280(param_2,&lbl_82196084);
-    fVar3 = fn_82809CB0(fVar3);
-    if (dVar2 <= (double)fVar3) {
-      puVar1 = &lbl_8219609C;
+    const Vec3_8280C6F8 *axis = &lbl_82196090;
+    Vec3_8280C6F8 right;
+    Vec3_8280C6F8 up;
+    float rx, ry, rz, ux, uy, uz;
+
+    if (fn_82809CB0(fn_82810280(direction, axis)) >= 0.9f) {
+        axis = &lbl_82196084;
+        if (fn_82809CB0(fn_82810280(direction, axis)) >= 0.9f) {
+            axis = &lbl_8219609C;
+        }
     }
-  }
-  fn_82810240(param_2,puVar1,&uStack_50);
-  fn_82810B78(&uStack_50,&uStack_50);
-  fn_82810240(&uStack_50,param_2,&uStack_40);
-  fn_82810B78(&uStack_40,&uStack_40);
-  param_1[8] = -fStack_48;
-  param_1[9] = -fStack_38;
-  *param_1 = uStack_50;
-  param_1[4] = uStack_4c;
-  param_1[0xc] = 0;
-  param_1[1] = uStack_40;
-  param_1[5] = uStack_3c;
-  param_1[0xd] = 0;
-  param_1[2] = *param_2;
-  param_1[6] = param_2[1];
-  param_1[10] = -(float)param_2[2];
-  param_1[0xe] = 0;
-  param_1[3] = 0;
-  param_1[7] = 0;
-  param_1[0xb] = 0;
-  param_1[0xf] = 0x3f800000;
-  return;
+    fn_82810240(direction, axis, &right);
+    fn_82810B78(&right, &right);
+    fn_82810240(&right, direction, &up);
+    fn_82810B78(&up, &up);
+
+    rz = -right.z;
+    uz = -up.z;
+    rx = right.x;
+    ry = right.y;
+    ux = up.x;
+    uy = up.y;
+    out[2][0] = rz;
+    out[2][1] = uz;
+    out[0][0] = rx;
+    out[1][0] = ry;
+    out[3][0] = 0.0f;
+    out[0][1] = ux;
+    out[1][1] = uy;
+    out[3][1] = 0.0f;
+    out[0][2] = direction->x;
+    out[1][2] = direction->y;
+    out[2][2] = -direction->z;
+    out[3][2] = 0.0f;
+    out[0][3] = 0.0f;
+    out[1][3] = 0.0f;
+    out[2][3] = 0.0f;
+    out[3][3] = 1.0f;
 }

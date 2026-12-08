@@ -1,74 +1,68 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B6A58();
-extern int fn_822CEEC8();
-extern int fn_8253A918();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_831D40A8[];
+__vector4 __vaddfp(__vector4 a, __vector4 b);
 
-void fn_824D6E28(unsigned int r3, __vector4 v1)
+typedef struct State_824D6E28 {
+    char pad0[0x164];
+    void *player;
+} State_824D6E28;
+
+typedef struct Bounds_824D6E28 {
+    char pad0[0x1ac];
+    float height;
+    float width;
+    float nearEdge;
+    float farEdge;
+} Bounds_824D6E28;
+
+extern Bounds_824D6E28 lbl_831D40A8;
+extern __vector4 *fn_822B6A58(__vector4 *out, void *player, int point);
+extern int fn_822CEEC8(void *player);
+extern int fn_8253A918(const __vector4 *point, const __vector4 *low, const __vector4 *high);
+
+int fn_824D6E28(State_824D6E28 *self, __vector4 point)
 {
-    __declspec(align(16)) unsigned char stack_buf[288];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r31;
-    double f0, f11, f12, f13;
-    __vector4 v0, v12, v13;
+    union Offset_824D6E28 {
+        __vector4 vector;
 
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (356))));
-    r31 = r3;
-    r5 = 4;
-    r12 = 192;
-    *(__vector4 *)(stack + (192)) = v1;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (356))));
-    r3 = (unsigned int)fn_822CEEC8(r3);
-    r11 = (unsigned int)&lbl_831D40A8;
-    r11 = (unsigned int)&lbl_831D40A8;
-    if (((r3) == (0))) goto L_824D6E78;
-    f0 = (double)(*(const float *)(((char *)(r11) + (440))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (436))));
-    goto L_824D6E80;
-L_824D6E78:
-    f0 = (double)(*(const float *)(((char *)(r11) + (436))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (440))));
-L_824D6E80:
-    r9 = (unsigned int)&lbl_8218E8E8;
-    f0 = (-f0);
-    *(float *)((stack + (104))) = (float)(f0);
-    r8 = ((unsigned int)stack) + (108);
-    f12 = (double)(*(const float *)(((char *)(r11) + (432))));
-    r10 = 0;
-    f11 = (double)(*(const float *)(((char *)(r11) + (428))));
-    r11 = ((unsigned int)stack) + (92);
-    *(float *)((stack + (88))) = (float)(f13);
-    r7 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r9 = ((unsigned int)stack) + (112);
-    f13 = (double)(float)(f12 * f0);
-    *(float *)((stack + (80))) = (float)(f13);
-    f0 = (double)(float)(f11 * f0);
-    *(float *)((stack + (84))) = (float)(f0);
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r9);
-    r6 = ((unsigned int)stack) + (128);
-    r9 = ((unsigned int)stack) + (112);
-    r5 = ((unsigned int)stack) + (112);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (192);
-    f13 = (-f13);
-    *(float *)((stack + (96))) = (float)(f13);
-    f0 = (-f0);
-    *(float *)((stack + (100))) = (float)(f0);
-    *(unsigned int *)((r8)) = (unsigned int)(r10);
-    v13 = *(const __vector4 *)(r11);
-    v13 = __vaddfp(v0, v13);
-    v12 = *(const __vector4 *)(r7);
-    v0 = __vaddfp(v0, v12);
-    *(__vector4 *)(r6) = v0;
-    *(__vector4 *)(r9) = v13;
-    r3 = (unsigned int)fn_8253A918(r3, r4, r5);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+        struct {
+            float x;
+            float y;
+            float z;
+            unsigned int w;
+        } components;
+    } highOffset, lowOffset;
+
+    __vector4 center;
+    __vector4 low;
+    __vector4 high;
+    float width;
+    float height;
+    float opposite;
+    float nearEdge;
+
+    fn_822B6A58(&center, self->player, 4);
+    if (fn_822CEEC8(self->player)) {
+        opposite = lbl_831D40A8.farEdge;
+        nearEdge = lbl_831D40A8.nearEdge;
+    } else {
+        opposite = lbl_831D40A8.nearEdge;
+        nearEdge = lbl_831D40A8.farEdge;
+    }
+    lowOffset.components.z = -opposite;
+    width = lbl_831D40A8.width;
+    height = lbl_831D40A8.height;
+    highOffset.components.x = width * 0.5f;
+    highOffset.components.y = height * 0.5f;
+    highOffset.components.z = nearEdge;
+    highOffset.components.w = 0;
+    lowOffset.components.x = -highOffset.components.x;
+    lowOffset.components.y = -highOffset.components.y;
+    lowOffset.components.w = 0;
+    high = center;
+    center = __vaddfp(center, highOffset.vector);
+    low = __vaddfp(high, lowOffset.vector);
+    return fn_8253A918(&point, &low, &center);
 }

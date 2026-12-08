@@ -1,34 +1,27 @@
-void fn_8226C378(int param_1,unsigned int param_2)
+typedef struct { int x0, x1, y0, y1; int pad; } Rng_8226C378;
+typedef struct { unsigned bits; } Flags_8226C378;
+typedef struct { char pad[0xe4]; Flags_8226C378 fl; char pad2[8]; } Cell_8226C378;
+typedef struct Grid_8226C378 {
+  char pad[0x40]; Cell_8226C378 *cells; int pad2; int width; char pad3[8]; Rng_8226C378 *rng;
+} Grid_8226C378;
+static void setbit(Flags_8226C378 *f, int i) { f->bits |= 1 << i; }
+static void cleartop(Flags_8226C378 *f) { f->bits &= 0x7fffffff; }
 
+void fn_8226C378(Grid_8226C378 *g, int lvl)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  
-  iVar1 = *(int *)(*(int *)(param_1 + 0x54) + param_2 * 0x14);
-  iVar2 = *(int *)(param_1 + 0x54) + param_2 * 0x14;
-  if (*(int *)(iVar2 + 4) < iVar1) {
+  Rng_8226C378 *r = &g->rng[lvl];
+  int x = r->x0;
+  if (x > r->x1)
     return;
-  }
-  iVar3 = *(int *)(iVar2 + 0xc);
   do {
-    iVar5 = *(int *)(iVar2 + 8);
-    if (iVar5 <= iVar3) {
-      do {
-        iVar3 = *(int *)(param_1 + 0x48) * iVar5;
-        iVar5 = iVar5 + 1;
-        iVar3 = (iVar3 + iVar1) * 0xf0;
-        iVar4 = *(int *)(param_1 + 0x40) + iVar3;
-        *(unsigned int *)(iVar4 + 0xe4) = *(unsigned int *)(iVar4 + 0xe4) | 1 << (param_2 & 0x3f);
-        iVar3 = *(int *)(param_1 + 0x40) + iVar3;
-        *(unsigned int *)(iVar3 + 0xe4) = *(unsigned int *)(iVar3 + 0xe4) & 0x7fffffff;
-        iVar3 = *(int *)(iVar2 + 0xc);
-      } while (iVar5 <= iVar3);
+    int y = r->y0;
+    for (; y <= r->y1; y++) {
+      int idx = g->width * y + x;
+      Cell_8226C378 *c = g->cells + idx;
+      setbit(&c->fl, lvl);
+      c = g->cells + idx;
+      cleartop(&c->fl);
     }
-    iVar1 = iVar1 + 1;
-  } while (iVar1 <= *(int *)(iVar2 + 4));
-  return;
+    x++;
+  } while (x <= r->x1);
 }
-

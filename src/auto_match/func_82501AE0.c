@@ -1,137 +1,167 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8255DDE0(unsigned int, __vector4, __vector4);
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_82196750[];
-extern float ltcg_pool_0_0f;
+typedef struct Control_82501AE0 Control_82501AE0;
 
-void fn_82501AE0(unsigned int r3, unsigned int r4)
+typedef struct ControlVtbl_82501AE0 {
+    void *pad[3];
+    void (*select)(Control_82501AE0 *, int);
+    void *unused;
+    int (*find)(Control_82501AE0 *, int);
+} ControlVtbl_82501AE0;
+
+struct Control_82501AE0 {
+    const ControlVtbl_82501AE0 *vtable;
+};
+
+typedef struct Container_82501AE0 {
+    char pad[0x1b4];
+    Control_82501AE0 *control;
+} Container_82501AE0;
+
+typedef struct State_82501AE0 {
+    char pad00[0x1d0];
+    int flags[6];
+    char pad1E8[0xc8];
+    float scale;
+    char pad2B4[0x60c];
+    Container_82501AE0 *container;
+    char pad8C4[0x29c];
+    int count;
+    char padB64[12];
+    int enabled;
+    unsigned char modes[4];
+    char padB78[4];
+    float times[3];
+    int index;
+    int state;
+    __vector4 initial;
+    unsigned char active;
+    unsigned char ready;
+    char padBA2[2];
+    int readyCount;
+    int scores[2];
+    char padBB0[0x50];
+    __vector4 origins[2];
+    unsigned char done;
+    char padC21[0xf];
+    unsigned char paused;
+    char padC31[0xf];
+    __vector4 output;
+    float elapsed;
+    char padC54[0xc];
+    int counters[2];
+    char padC68[0x30];
+    float total;
+    char padC9C[0x14];
+    int config;
+    unsigned char pending;
+    char padCB5[7];
+    int teamState;
+    int teams[0x21];
+    int finalConfig;
+    int started;
+    int results[2];
+    float durations[3];
+} State_82501AE0;
+
+typedef struct Setup_82501AE0 {
+    char pad[0x5bc];
+    int config;
+    int teams[13];
+    int finalConfig;
+} Setup_82501AE0;
+
+extern State_82501AE0 *fn_8255DDE0(State_82501AE0 *self, void *result, int index);
+extern const float ltcg_pool_0_0f;
+extern const float lbl_82192730[];
+extern const __vector4 lbl_82196750;
+
+int fn_82501AE0(State_82501AE0 *self, const Setup_82501AE0 *setup)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v77;
-    unsigned int ctr = 0;
+    unsigned int result[4];
+    Container_82501AE0 *container;
+    State_82501AE0 *related;
+    Control_82501AE0 *control;
+    int selection;
+    int i;
+    int *flags;
+    const int *source;
+    int *dest;
+    float zero = ltcg_pool_0_0f;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)&lbl_82196750;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = 2960;
-    r8 = (unsigned int)&lbl_82196750;
-    r30 = 0;
-    r11 = 1;
-    r7 = 2;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(__vector4 *)(((const char *)(r3) + (2960))) = v77;
-    *(unsigned int *)(((char *)(r3) + (2912))) = (unsigned int)(r30);
-    *(float *)(((char *)(r3) + (2944))) = (float)(f31);
-    *(unsigned int *)(((char *)(r3) + (2928))) = (unsigned int)(r11);
-    *(float *)(((char *)(r3) + (2940))) = (float)(f31);
-    *(unsigned char *)(((char *)(r3) + (2932))) = (unsigned char)(r30);
-    *(float *)(((char *)(r3) + (3224))) = (float)(f31);
-    *(unsigned char *)(((char *)(r3) + (2933))) = (unsigned char)(r11);
-    *(unsigned char *)(((char *)(r3) + (2934))) = (unsigned char)(r30);
-    r10 = 3072;
-    *(unsigned char *)(((char *)(r3) + (2935))) = (unsigned char)(r30);
-    r9 = 3088;
-    *(unsigned int *)(((char *)(r3) + (3400))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (3168))) = (unsigned int)(r30);
-    r29 = r4;
-    *(unsigned int *)(((char *)(r3) + (3172))) = (unsigned int)(r30);
-    r5 = 0;
-    *(unsigned char *)(((char *)(r3) + (2976))) = (unsigned char)(r11);
-    r4 = ((unsigned int)stack) + (80);
-    *(unsigned char *)(((char *)(r3) + (2977))) = (unsigned char)(r11);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (2980))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (2984))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (2988))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (2952))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (2956))) = (unsigned int)(r7);
-    v0 = *(const __vector4 *)(r8);
-    *(__vector4 *)(((const char *)(r3) + (3072))) = v0;
-    v0 = *(const __vector4 *)(r8);
-    *(unsigned char *)(((char *)(r3) + (3104))) = (unsigned char)(r30);
-    *(__vector4 *)(((const char *)(r3) + (3088))) = v0;
-    *(float *)(((char *)(r3) + (688))) = (float)(f0);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (2240))));
-    fn_8255DDE0(r3, v1, v2);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (2240))));
-    if (((r11) == (0))) goto L_82501BD4;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    if (((r3) == (0))) goto L_82501BD4;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r3;
-    goto L_82501BD8;
-L_82501BD4:
-    r4 = -1;
-L_82501BD8:
-    if (((r4) == (-1))) goto L_82501BF4;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (436))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82501BF4:
-    r11 = 2;
-    *(float *)(((char *)(r31) + (2948))) = (float)(f31);
-    r10 = r31 + (464);
-    r10 = r10 + (12);
-    ctr = r11;
-L_82501C08:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r11 = r11 | 0x8u;
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r11);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82501C08;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (1468))));
-    r9 = 2;
-    *(unsigned char *)(((char *)(r31) + (3252))) = (unsigned char)(r30);
-    r11 = r31 + (3216);
-    r10 = r29 + (1472);
-    *(unsigned int *)(((char *)(r31) + (3248))) = (unsigned int)(r8);
-    ctr = r9;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (1472))));
-    *(unsigned int *)(((char *)(r31) + (3264))) = (unsigned int)(r9);
-L_82501C3C:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (20))));
-    r8 = 6;
-    *(unsigned int *)(((char *)(r11) + (92))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    *(unsigned int *)(((char *)(r11) + (96))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    *(unsigned int *)(((char *)(r11) + (100))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    *(unsigned int *)(((char *)(r11) + (104))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    *(unsigned int *)(((char *)(r11) + (108))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (24))));
-    r10 = (unsigned int)(((char *)(r10) + (24)));
-    *(unsigned int *)(((char *)(r11) + (60))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r11) + (112))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r11) + (64))) = (unsigned int)(r30);
-    r11 = (unsigned int)(((char *)(r11) + (64)));
-    if (--ctr != 0) goto L_82501C3C;
-    r11 = 3136;
-    *(float *)(((char *)(r31) + (3152))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (3404))) = (unsigned int)(r30);
-    r10 = (unsigned int)&lbl_82192730;
-    *(float *)(((char *)(r31) + (3412))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (3408))) = (unsigned int)(r30);
-    r10 = (unsigned int)&lbl_82192730;
-    *(float *)(((char *)(r31) + (3416))) = (float)(f31);
-    *(unsigned char *)(((char *)(r31) + (3120))) = (unsigned char)(r30);
-    r3 = 1;
-    *(__vector4 *)(((const char *)(r31) + (3136))) = v77;
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    *(float *)(((char *)(r31) + (3420))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (1524))));
-    *(unsigned int *)(((char *)(r31) + (3396))) = (unsigned int)(r11);
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+    self->initial = __VMXGetReg(77);
+    self->count = 0;
+    self->times[1] = zero;
+    self->enabled = 1;
+    self->times[0] = zero;
+    self->modes[0] = 0;
+    self->total = zero;
+    self->modes[1] = 1;
+    self->modes[2] = 0;
+    self->modes[3] = 0;
+    self->started = 1;
+    self->counters[0] = 0;
+    self->counters[1] = 0;
+    self->active = 1;
+    self->ready = 1;
+    self->readyCount = 1;
+    self->scores[0] = 0;
+    self->scores[1] = 0;
+    self->index = 0;
+    self->state = 2;
+    self->origins[0] = lbl_82196750;
+    {
+        __vector4 origin = lbl_82196750;
+        self->done = 0;
+        self->origins[1] = origin;
+    }
+    self->scale = 100.0f;
+    container = self->container;
+    related = fn_8255DDE0(self, result, 0);
+    if (related->container != 0 && (control = related->container->control) != 0) {
+        selection = control->vtable->find(control, 0x15);
+    } else {
+        selection = -1;
+    }
+    if (selection != -1) {
+        control = container->control;
+        control->vtable->select(control, selection);
+    }
+
+    self->times[2] = zero;
+    flags = self->flags + 3;
+    for (i = 0; i < 2; ++i) {
+        ++flags;
+        *flags |= 8;
+    }
+    {
+        int config = setup->config;
+        self->pending = 0;
+        self->config = config;
+    }
+    self->teams[0] = setup->teams[0];
+    source = setup->teams;
+    dest = self->teams;
+    for (i = 0; i < 2; ++i) {
+        dest[11] = source[5];
+        dest[12] = source[1];
+        dest[13] = source[2];
+        dest[14] = source[3];
+        dest[15] = source[4];
+        source += 6;
+        dest[3] = 6;
+        dest[16] = *source;
+        dest += 16;
+        dest[-12] = 0;
+    }
+    self->elapsed = zero;
+    self->results[0] = 0;
+    self->durations[0] = zero;
+    self->results[1] = 0;
+    self->durations[1] = zero;
+    self->paused = 0;
+    self->output = __VMXGetReg(77);
+    self->durations[2] = lbl_82192730[1];
+    self->finalConfig = setup->finalConfig;
+    return 1;
 }

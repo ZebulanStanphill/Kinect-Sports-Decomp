@@ -1,38 +1,40 @@
 typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8226C410();
-extern int fn_82536690();
-extern unsigned int iStack0000001c;
-extern unsigned int stack0x0000001c;
 
+typedef struct Item_8226C610 {
+    int unk0;
+    unsigned char active;
+} Item_8226C610;
 
-void fn_8226C610(int param_1,int param_2)
+typedef struct Obj_8226C610 {
+    int unk0;
+    int unk4;
+    int unk8;
+    Item_8226C610 **begin;
+    Item_8226C610 **end;
+} Obj_8226C610;
 
+extern void fn_8226C410(Obj_8226C610 *self);
+extern void fn_82536690(void *vec, Item_8226C610 **item);
+
+static __forceinline bool anyActive_8226C610(Obj_8226C610 *self)
 {
-  bool bVar1;
-  int *piVar2;
-  int iStack0000001c;
-  
-  iStack0000001c = param_2;
-  if (*(char *)(param_2 + 4) != '\0') {
-    for (piVar2 = *(int **)(param_1 + 0xc); piVar2 != *(int **)(param_1 + 0x10); piVar2 = piVar2 + 1
-        ) {
-      if (*(char *)(*piVar2 + 4) != '\0') {
-        bVar1 = true;
-        goto LAB_8226c660;
-      }
+    Item_8226C610 **p;
+    for (p = self->begin; p != self->end; p++) {
+        if ((*p)->active != 0) {
+            return 1;
+        }
     }
-    bVar1 = false;
-LAB_8226c660:
-    if (bVar1) {
-      *(unsigned char *)(param_2 + 4) = 0;
-    }
-    else {
-      fn_8226C410(param_1);
-    }
-  }
-  fn_82536690(param_1 + 0xc,&stack0x0000001c);
-  return;
+    return 0;
 }
 
+void fn_8226C610(Obj_8226C610 *self, Item_8226C610 *item)
+{
+    if (item->active != 0) {
+        if (!anyActive_8226C610(self)) {
+            fn_8226C410(self);
+        } else {
+            item->active = 0;
+        }
+    }
+    fn_82536690(&self->begin, &item);
+}

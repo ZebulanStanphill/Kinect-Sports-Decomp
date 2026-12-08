@@ -1,121 +1,116 @@
-#define true 1
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern int fn_82E39CE8();
-extern int fn_82E76510();
-extern int fn_82E78690();
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
+extern int memcmp(const void *a, const void *b, unsigned int n);
+extern void *memset(void *dst, int value, unsigned int n);
 
+typedef struct Guid_82E78C28 {
+    unsigned char bytes[16];
+} Guid_82E78C28;
 
-__int64 fn_82E78C28(int param_1,unsigned int param_2,unsigned char *param_3,unsigned __int64 param_4,unsigned int param_5)
+typedef struct Entry_82E78C28 {
+    Guid_82E78C28 id;    /* 0x00 */
+    unsigned short size; /* 0x10 */
+} Entry_82E78C28;
 
+typedef struct Table_82E76510 Table_82E76510;
+
+typedef struct TableHeader_82E78C28 {
+    void *entries;        /* 0x00 */
+    unsigned short count; /* 0x04 */
+} TableHeader_82E78C28;
+
+typedef struct Node_82E78C28 {
+    unsigned short id;           /* 0x00 */
+    TableHeader_82E78C28 *table; /* 0x04 */
+    struct Node_82E78C28 *next;  /* 0x08 */
+} Node_82E78C28;
+
+typedef struct Owner_82E78C28 {
+    char pad0[0x8];
+    Node_82E78C28 *nodes; /* 0x008 */
+    char padc[0x16c];
+    char records[0x68];       /* 0x178 */
+    unsigned int recordCount; /* 0x1e0 */
+} Owner_82E78C28;
+
+extern int fn_82E78690(void *records, unsigned int index, unsigned char **out);
+extern int fn_82E76510(TableHeader_82E78C28 *table, unsigned short index, void *out);
+extern int fn_82E39CE8(const void *src, unsigned char **pos, unsigned int n, unsigned int limit);
+
+static __forceinline int ReadUShort_82E78C28(unsigned char **pos, unsigned short *out, unsigned char *limit)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned short uVar3;
-  unsigned short uVar4;
-  int iVar5;
-  __int64 lVar6;
-  unsigned char *pbVar7;
-  short *psVar8;
-  short *psVar9;
-  unsigned int uVar10;
-  unsigned short *puVar11;
-  unsigned int uVar12;
-  unsigned short uVar13;
-  unsigned short *puVar14;
-  unsigned int uVar15;
-  unsigned short *apuStack_90 [4];
-  unsigned short auStack_80 [2];
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned short auStack_70 [56];
-  
-  if (*(unsigned int *)(param_1 + 0x1e0) <= (param_2 & 0xffff)) {
-    return -0x7ff8ffa9;
-  }
-  lVar6 = fn_82E78690(param_1 + 0x178,param_2 & 0xffff,apuStack_90);
-  psVar8 = *(short **)(param_1 + 8);
-  psVar9 = (short *)(-(unsigned int)(lVar6 != 0) & (unsigned int)apuStack_90[0]);
-  puVar14 = (unsigned short *)((int)psVar9 + 0x25);
-  uVar15 = (unsigned int)*(unsigned short *)((int)psVar9 + 0x1f);
-  if (psVar8 == (short *)0x0) {
-    return 0;
-  }
-  while (*psVar8 != *psVar9) {
-    psVar8 = *(short **)(psVar8 + 4);
-    if (psVar8 == (short *)0x0) {
-      return 0;
+    int hr;
+
+    hr = 0;
+    if (limit != 0 && *pos + 2 > limit) {
+        hr = 0x8000ffff;
+    } else {
+        *out = _byteswap_ushort(*(unsigned short *)*pos);
+        *pos += 2;
     }
-  }
-  iVar5 = *(int *)(psVar8 + 2);
-  if (iVar5 == 0) {
-    return 0;
-  }
-  uVar3 = *(unsigned short *)(iVar5 + 4);
-  uVar13 = 0;
-  uVar12 = 0;
-  if (uVar3 == 0) {
-    return 0;
-  }
-  do {
-    uStack_7c = 0;
-    uStack_78 = 0;
-    uStack_74 = 0;
-    auStack_70[0] = 0;
-    apuStack_90[0] = puVar14;
-    lVar6 = fn_82E76510(iVar5,uVar13,auStack_80);
-    if (lVar6 < 0) {
-      return lVar6;
-    }
-    uVar10 = (unsigned int)auStack_70[0];
-    if (uVar10 == 0xffff) {
-      lVar6 = 0;
-      if (((unsigned short *)(uVar15 + (int)puVar14) == (unsigned short *)0x0) ||
-         (puVar14 + 1 <= (unsigned short *)(uVar15 + (int)puVar14))) {
-        uVar4 = *puVar14;
-        puVar14 = puVar14 + 1;
-        uVar10 = (uVar4 & 0xff) << 8 | (unsigned int)(uVar4 >> 8);
-        apuStack_90[0] = puVar14;
-      }
-      else {
-        lVar6 = -0x7fff0001;
-        uVar10 = uVar12;
-      }
-      if ((int)lVar6 < 0) {
-        return lVar6;
-      }
-      uVar15 = uVar15 + 0xfffe & 0xffff;
-    }
-    if (uVar15 < uVar10) {
-      return -0x3ff2c94e;
-    }
-    puVar11 = auStack_80;
-    pbVar7 = param_3;
-    do {
-      bVar1 = *(unsigned char *)puVar11;
-      bVar2 = *pbVar7;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-      puVar11 = (unsigned short *)((int)puVar11 + 1);
-      pbVar7 = pbVar7 + 1;
-    } while (puVar11 != auStack_70);
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-      if (uVar10 != (param_5 & 0xffff)) {
-        return -0x3ff2c94e;
-      }
-      lVar6 = fn_82E39CE8(param_4,apuStack_90,param_5 & 0xffff,uVar15 + (int)puVar14);
-      return lVar6;
-    }
-    uVar13 = uVar13 + 1;
-    puVar14 = (unsigned short *)(uVar10 + (int)puVar14);
-    uVar15 = uVar15 - uVar10 & 0xffff;
-    uVar12 = uVar10;
-    if (uVar3 <= uVar13) {
-      return lVar6;
-    }
-  } while( true );
+    return hr;
 }
 
+int fn_82E78C28(Owner_82E78C28 *self, unsigned short index, const Guid_82E78C28 *id, const void *src,
+                unsigned short size)
+{
+    int hr;
+    unsigned short length;
+    unsigned char *record;
+    unsigned char *cursor;
+    unsigned short remaining;
+    Node_82E78C28 *node;
+    TableHeader_82E78C28 *table;
+    unsigned short count;
+    unsigned short i;
+    Entry_82E78C28 entry;
+
+    hr = 0;
+    length = 0;
+    if (index >= self->recordCount) {
+        hr = 0x80070057;
+    } else {
+        record = fn_82E78690(self->records, index, &cursor) ? cursor : 0;
+        cursor = record + 0x25;
+        remaining = *(unsigned short *)(record + 0x1f);
+        for (node = self->nodes; node != 0; node = node->next) {
+            if (node->id == *(unsigned short *)record) {
+                table = node->table;
+                if (table == 0) {
+                    break;
+                }
+                count = table->count;
+                for (i = 0; i < count; i++) {
+                    memset(&entry, 0, sizeof(entry));
+                    hr = fn_82E76510(table, i, &entry);
+                    if (hr < 0) {
+                        break;
+                    }
+                    if (entry.size == 0xffff) {
+                        hr = ReadUShort_82E78C28(&cursor, &length, cursor + remaining);
+                        if (hr < 0) {
+                            break;
+                        }
+                        remaining -= 2;
+                    } else {
+                        length = entry.size;
+                    }
+                    if (remaining < length) {
+                        hr = 0xc00d36b2;
+                        break;
+                    }
+                    if (memcmp(&entry.id, id, sizeof(entry.id)) == 0) {
+                        if (length != size) {
+                            hr = 0xc00d36b2;
+                        } else {
+                            hr = fn_82E39CE8(src, &cursor, size, (unsigned int)(cursor + remaining));
+                        }
+                        break;
+                    }
+                    cursor += length;
+                    remaining -= length;
+                }
+                break;
+            }
+        }
+    }
+    return hr;
+}

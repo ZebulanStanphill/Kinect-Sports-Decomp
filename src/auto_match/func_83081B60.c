@@ -1,29 +1,19 @@
-unsigned __int64 fn_83081B60(unsigned int *param_1,unsigned __int64 param_2)
+typedef struct Vec_83081B60 { int *data; } Vec_83081B60;
+typedef struct Obj_83081B60 { Vec_83081B60 *parents; } Obj_83081B60;
 
+int fn_83081B60(Obj_83081B60 *o, int i)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  
-  iVar1 = *(int *)*param_1;
-  iVar2 = *(int *)((int)((param_2 & 0xffffffff) << 2) + iVar1);
-  iVar3 = iVar2;
-  if (iVar2 >= 0) {
-    do {
-      iVar5 = iVar3;
-      iVar3 = *(int *)(iVar5 * 4 + iVar1);
-    } while (iVar3 >= 0);
-    while (iVar2 >= 0) {
-      iVar3 = (int)((param_2 & 0xffffffff) << 2);
-      uVar4 = *(unsigned int *)(iVar3 + iVar1);
-      param_2 = (unsigned __int64)uVar4;
-      *(int *)(iVar3 + iVar1) = iVar5;
-      iVar1 = *(int *)*param_1;
-      iVar2 = *(int *)(uVar4 * 4 + iVar1);
-    }
+  int *par = o->parents->data;
+  int root = i;
+  int cur = i;
+  int next;
+  while (par[root] >= 0)
+    root = par[root];
+  while (par[cur] >= 0) {
+    next = par[cur];
+    par[cur] = root;
+    cur = next;
+    par = o->parents->data;
   }
-  return param_2;
+  return cur;
 }
-

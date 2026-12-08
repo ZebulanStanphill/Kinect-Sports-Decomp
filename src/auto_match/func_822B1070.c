@@ -1,58 +1,63 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Target_822B1070 {
+    char pad0[0x2c];
+    unsigned int id; /* 0x2c */
+} Target_822B1070;
 
-extern int fn_82368C30();
-extern int fn_8236A928();
-extern void fn_8236BA88();
-extern float lbl_82193AD8;
+typedef struct Owner_822B1070 {
+    char pad0[0x41c];
+    int mode; /* 0x41c */
+    char pad420[0x8];
+    float distance; /* 0x428 */
+    char pad42C[0x574];
+    Target_822B1070 *target; /* 0x9a0 */
+} Owner_822B1070;
 
-void fn_822B1070(unsigned int r3)
+typedef struct Node_822B1070 {
+    char pad0[0x10];
+    unsigned int id; /* 0x10 */
+} Node_822B1070;
+
+typedef struct Path_822B1070 {
+    Node_822B1070 **nodes; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} Path_822B1070;
+
+typedef struct Obj_822B1070 {
+    char pad0[0xc];
+    Path_822B1070 *path;   /* 0x0c */
+    Owner_822B1070 *owner; /* 0x10 */
+} Obj_822B1070;
+
+extern const float lbl_82193AD8[];
+extern Target_822B1070 *fn_82368C30(Owner_822B1070 *owner);
+extern void fn_8236A928(Owner_822B1070 *owner, Target_822B1070 *target, int reason);
+extern void fn_8236BA88(Path_822B1070 *path);
+
+static __forceinline unsigned char IsTarget(const Target_822B1070 *target, unsigned int id)
 {
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11;
-    double f0, f13;
+    unsigned char result = 0;
 
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    r9 = (unsigned int)(*(const unsigned int *)((r7)));
-    r10 = (r10 << 2);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (2464))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    if (((r4) == (0))) goto L_822B10B8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (44))));
-    r11 = r6 - r11;
-    r11 = ((r11 >> 5) & 0x00000001u);
-L_822B10B8:
-    r11 = (r11 & 0xFFu);
-    r3 = r8;
-    if (((r11) == (0))) goto L_822B10CC;
-    r5 = 2;
-    goto L_822B1120;
-L_822B10CC:
-    r3 = (unsigned int)fn_82368C30(r3);
-    r4 = r3;
-    if (((r4) == (0))) goto L_822B1128;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (44))));
-    if (((r11) != (r6))) goto L_822B1128;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (1052))));
-    if (((int)(r11) <= (int)(0))) goto L_822B1128;
-    if (((int)(r11) <= (int)(2))) goto L_822B1100;
-    if (((r11) != (10))) goto L_822B1128;
-L_822B1100:
-    r11 = (unsigned int)&lbl_82193AD8;
-    f13 = (double)(*(const float *)(((char *)(r8) + (1064))));
-    r11 = (unsigned int)&lbl_82193AD8;
-    f0 = (double)(*(const float *)(((char *)(r11) + (40))));
-    if (((f13) >= (f0))) goto L_822B1128;
-    r5 = 4;
-    r3 = r8;
-L_822B1120:
-    r3 = (unsigned int)fn_8236A928(r3, r4, r5);
-    goto L_822B1130;
-L_822B1128:
-    r3 = r7;
-    fn_8236BA88(r3);
-L_822B1130:
-    return;
+    if (target != 0)
+        result = target->id == id;
+    return result;
+}
+
+void fn_822B1070(Obj_822B1070 *self)
+{
+    Path_822B1070 *path = self->path;
+    Owner_822B1070 *owner = self->owner;
+    unsigned int id = path->nodes[path->current]->id;
+    Target_822B1070 *target = owner->target;
+
+    if (IsTarget(target, id)) {
+        fn_8236A928(owner, target, 2);
+    } else {
+        target = fn_82368C30(owner);
+        if (target != 0 && target->id == id && owner->mode > 0 && (owner->mode <= 2 || owner->mode == 10)
+            && owner->distance < lbl_82193AD8[10])
+            fn_8236A928(owner, target, 4);
+        else
+            fn_8236BA88(path);
+    }
 }

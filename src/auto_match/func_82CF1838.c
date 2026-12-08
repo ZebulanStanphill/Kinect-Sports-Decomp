@@ -1,67 +1,89 @@
-extern int fn_82CE5410();
-extern int fn_82CE63B0();
-extern int fn_82CFC050();
-extern unsigned int lbl_82002AE0;
+typedef struct Elem_82CF1838 {
+  const char *name;
+  int a;
+  int b;
+  int c;
+  float d;
+  float e;
+  int f;
+  int g;
+  int h;
+} Elem_82CF1838;
 
+typedef struct Cp_82CF1838 { int v[9]; } Cp_82CF1838;
 
-unsigned char *
-fn_82CF1838(unsigned char *param_1,int *param_2,__int64 param_3,__int64 param_4,int param_5)
+typedef struct Vec_82CF1838 {
+  Elem_82CF1838 *data;
+  int size;
+  unsigned pad : 2;
+  unsigned cap : 30;
+} Vec_82CF1838;
 
+typedef struct Bytes_82CF1838 {
+  char *data;
+  int used;
+  unsigned pad : 2;
+  unsigned cap : 30;
+} Bytes_82CF1838;
+
+typedef struct Buf_82CF1838 {
+  Vec_82CF1838 *vecs;
+  int f4;
+  int f8;
+  Bytes_82CF1838 bytes;
+} Buf_82CF1838;
+
+typedef struct Alloc_82CF1838 { char pad[0x10]; int h; } Alloc_82CF1838;
+
+typedef struct Src_82CF1838 { char pad[0x18]; int vi; } Src_82CF1838;
+
+extern Alloc_82CF1838 *fn_82CE5410(void);
+extern void fn_82CE63B0(int, Vec_82CF1838 *, int);
+extern void fn_82CFC050(char *, const char *, int);
+extern float lbl_82002AE0;
+
+char *fn_82CF1838(char *out, Buf_82CF1838 *b, const char *begin, const char *end, Elem_82CF1838 *src)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  int *piVar8;
-  __int64 lVar9;
-  
-  iVar7 = (int)(param_4 - param_3);
-  if ((int)((param_2[5] & 0x3fffffffU) - param_2[4]) < iVar7) {
-    *param_1 = 0;
-  }
-  else {
-    piVar8 = (int *)(*(int *)(param_5 + 0x18) * 0xc + *param_2);
-    iVar4 = fn_82CE5410();
-    if (piVar8[1] == (piVar8[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-      fn_82CE63B0(*(unsigned int *)(iVar4 + 0x10),piVar8,0x24);
+  int n = end - begin;
+  Vec_82CF1838 *v;
+  Elem_82CF1838 *e;
+  float f;
+  Elem_82CF1838 *d;
+  int u;
+  int u2;
+  Bytes_82CF1838 *bs;
+  Alloc_82CF1838 *al;
+  if ((int)(b->bytes.cap - b->bytes.used) < n) {
+    *out = 0;
+  } else {
+    v = &b->vecs[((Src_82CF1838 *)src)->vi];
+    al = fn_82CE5410();
+    if (v->size == (int)v->cap)
+      fn_82CE63B0(al->h, v, 0x24);
+    e = &v->data[v->size];
+    if (e != 0) {
+      e->b = 1;
+      e->a = 0;
+      e->name = "Unknown Heading";
+      f = lbl_82002AE0;
+      e->c = 0;
+      e->d = f;
+      e->f = 0;
+      e->e = f;
+      e->g = 0;
+      e->h = 0;
     }
-    puVar5 = (unsigned int *)(piVar8[1] * 0x24 + *piVar8);
-    if (puVar5 != (unsigned int *)0x0) {
-      puVar5[2] = 1;
-      puVar5[1] = 0;
-      *puVar5 = "Unknown Heading";
-      uVar3 = lbl_82002AE0;
-      puVar5[3] = 0;
-      puVar5[4] = uVar3;
-      puVar5[6] = 0;
-      puVar5[5] = uVar3;
-      puVar5[7] = 0;
-      puVar5[8] = 0;
-    }
-    iVar4 = piVar8[1];
-    puVar5 = (unsigned int *)(param_5 + -4);
-    lVar9 = 9;
-    piVar8[1] = iVar4 + 1;
-    iVar4 = iVar4 * 0x24 + *piVar8;
-    puVar6 = (unsigned int *)(iVar4 + -4);
-    do {
-      puVar5 = puVar5 + 1;
-      puVar6 = puVar6 + 1;
-      *puVar6 = *puVar5;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-    iVar1 = param_2[4];
-    *(int *)(iVar4 + 0x20) = iVar1 + iVar7;
-    *(int *)(iVar4 + 0x1c) = iVar1;
-    uVar2 = param_2[4];
-    param_2[4] = uVar2 + iVar7;
-    fn_82CFC050((unsigned __int64)(unsigned int)param_2[3] + (unsigned __int64)uVar2,param_3,param_4 - param_3);
-    *param_1 = 1;
+    d = &v->data[v->size];
+    v->size = v->size + 1;
+    *(Cp_82CF1838 *)d = *(Cp_82CF1838 *)src;
+    u = b->bytes.used;
+    d->h = u + n;
+    d->g = u;
+    bs = &b->bytes;
+    u2 = bs->used;
+    bs->used = u2 + n;
+    fn_82CFC050(bs->data + u2, begin, n);
+    *out = 1;
   }
-  return param_1;
+  return out;
 }
-

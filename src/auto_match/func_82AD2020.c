@@ -1,30 +1,42 @@
-unsigned int fn_82AD2020(int param_1,int param_2)
+typedef struct Node_82AD2020 {
+  char pad0[8];
+  unsigned int bits;
+} Node_82AD2020;
 
+typedef struct Ent_82AD2020 {
+  char pad0[0x18];
+  unsigned int a;
+  unsigned int af;
+  unsigned int b;
+  unsigned int bf;
+} Ent_82AD2020;
+
+typedef struct Ctx_82AD2020 {
+  char pad0[0x28];
+  unsigned int flags;
+} Ctx_82AD2020;
+
+Node_82AD2020 *fn_82AD2020(Ctx_82AD2020 *ctx, Ent_82AD2020 *ent)
 {
-  unsigned int uVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  
-  if ((*(unsigned int *)(param_1 + 0x28) & 0x80000) == 0) {
-    if ((*(unsigned int *)(param_2 + 0x24) & 1) == 0) {
-      uVar1 = *(unsigned int *)(param_2 + 0x20);
-LAB_82ad2058:
-      uVar3 = (uVar1 & 0xfffffffe) - 0x28;
-      if (uVar3 == 0) {
-        return 0;
-      }
-      uVar1 = *(unsigned int *)((uVar1 & 0xfffffffe) - 0x20) >> 7 & 0x7f;
-      if ((((uVar1 == 0x56) || (uVar1 == 0x57)) || (uVar1 == 0x59)) ||
-         (((uVar1 == 0x5a || (uVar1 == 0x54)) || (bVar2 = 0, uVar1 == 0x55)))) {
-        bVar2 = 1;
-      }
-      return -(unsigned int)bVar2 & uVar3;
-    }
-  }
-  else if ((*(unsigned int *)(param_2 + 0x1c) & 1) == 0) {
-    uVar1 = *(unsigned int *)(param_2 + 0x18);
-    goto LAB_82ad2058;
-  }
-  return 0;
-}
+  unsigned int v;
+  unsigned int n;
+  unsigned int t;
+  unsigned char ok;
 
+  if ((ctx->flags & 0x80000) == 0) {
+    if ((ent->bf & 1) != 0) return 0;
+    v = ent->b;
+  } else {
+    if ((ent->af & 1) != 0) return 0;
+    v = ent->a;
+  }
+  n = (v & 0xfffffffe) - 0x28;
+  if (n == 0) return 0;
+  t = (((Node_82AD2020 *)n)->bits >> 7) & 0x7f;
+  if (t == 0x56 || t == 0x57 || t == 0x59 || t == 0x5a || t == 0x54 || t == 0x55) {
+    ok = 1;
+  } else {
+    ok = 0;
+  }
+  return ok ? (Node_82AD2020 *)n : 0;
+}

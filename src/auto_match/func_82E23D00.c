@@ -1,102 +1,134 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern void fn_8265C940();
-extern void fn_82E23C70();
-extern unsigned __int64 fn_82E25638();
-extern int fn_82E25660();
-extern int fn_82E25790();
-extern int fn_82E25BC8();
-extern int memcpy();
-extern int memset();
+typedef struct Settings_82E23D00 {
+    int width;          /* 0x00 */
+    int height;         /* 0x04 */
+    double frameRate;   /* 0x08 */
+    double bitRateKbps; /* 0x10 */
+    double quality;     /* 0x18 */
+    int timeout;        /* 0x20 */
+    int angle;          /* 0x24 */
+    int interval;       /* 0x28 */
+    int pad2C;
+} Settings_82E23D00;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Rect_82E23D00 {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect_82E23D00;
 
-undefined8 fn_82E23D00(void *param_1,undefined8 param_2)
+typedef struct BitmapHeader_82E23D00 {
+    unsigned int size;          /* 0x00 */
+    int width;                  /* 0x04 */
+    int height;                 /* 0x08 */
+    unsigned short planes;      /* 0x0c */
+    unsigned short bitCount;    /* 0x0e */
+    unsigned int compression;   /* 0x10 */
+    unsigned int sizeImage;     /* 0x14 */
+    int xPelsPerMeter;          /* 0x18 */
+    int yPelsPerMeter;          /* 0x1c */
+    unsigned int colorsUsed;    /* 0x20 */
+    unsigned int colorsImportant; /* 0x24 */
+} BitmapHeader_82E23D00;
 
+#pragma pack(push, 4)
+typedef struct VideoInfo_82E23D00 {
+    Rect_82E23D00 source;          /* 0x00 */
+    Rect_82E23D00 target;          /* 0x10 */
+    unsigned int bitRate;          /* 0x20 */
+    unsigned int bitErrorRate;     /* 0x24 */
+    __int64 avgTimePerFrame;       /* 0x28 */
+    BitmapHeader_82E23D00 bitmap;  /* 0x30 */
+} VideoInfo_82E23D00;
+#pragma pack(pop)
+
+typedef struct VideoEncoder_82E23D00 {
+    int pad00;
+    void *encoder;               /* 0x04 */
+    int pad08[2];
+    void *buffer;                /* 0x10 */
+    int bufferSize;              /* 0x14 */
+    Settings_82E23D00 settings;  /* 0x18 */
+    unsigned char pad48[0x14];
+    VideoInfo_82E23D00 info;     /* 0x5c */
+    unsigned char extraData[1];  /* 0xb4 */
+} VideoEncoder_82E23D00;
+
+extern double lbl_82011898;
+extern double lbl_8209A960;
+
+extern void fn_82E23C70(VideoEncoder_82E23D00 *self, Settings_82E23D00 *settings);
+extern void *fn_82E25BC8(unsigned int codec);
+extern void fn_82E25638(void);
+extern int fn_82E25660(void *encoder, int mode, int width, int height, double frameRate, double bitRate,
+                       double quality, int timeout, int angle, int maxValue, int interval, int arg12,
+                       int arg13, int arg14, int *bufferSize, unsigned char flag16, unsigned char flag17,
+                       unsigned char flag18, int arg19, int arg20, int arg21, int arg22, int arg23,
+                       unsigned char flag24);
+extern int fn_82E25790(void *encoder, unsigned char *extraData, unsigned int *extraSize);
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+
+int fn_82E23D00(VideoEncoder_82E23D00 *self, const Settings_82E23D00 *settings)
 {
-  undefined4 uVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  undefined8 uVar6;
-  int aiStack_2c [3];
-  
-  if (*(int *)((int)param_1 + 4) == 0) {
-    piVar5 = (int *)((int)param_1 + 0x18);
-    memcpy(piVar5,param_2,0x30);
-    fn_82E23C70(param_1,piVar5);
-    uVar2 = fn_82E25BC8(0x57564331);
-    *(uint *)((int)param_1 + 4) = uVar2;
-    if (uVar2 != 0) {
-      fn_82E25638(uVar2);
-      iVar4 = *piVar5 * *(int *)((int)param_1 + 0x1c) * 4;
-      iVar3 = fn_82E25660(*(undefined8 *)((int)param_1 + 0x20),*(undefined8 *)((int)param_1 + 0x28),
-                          *(undefined8 *)((int)param_1 + 0x30),*(undefined4 *)((int)param_1 + 4),5);
-      if (iVar3 == 0) {
-        *(int *)((int)param_1 + 0x14) = iVar4;
-        fn_8265C940(iVar4,0x208c804d);
-        *(int *)((int)param_1 + 0x10) = iVar4;
-        if (iVar4 != 0) {
-          memset((int)param_1 + 0x5c,0,0x58);
-          *(undefined4 *)((int)param_1 + 0x60) = 0;
-          *(undefined4 *)((int)param_1 + 0x5c) = 0;
-          *(undefined4 *)((int)param_1 + 0x8c) = 0x28;
-          *(undefined4 *)((int)param_1 + 0x9c) = 0x31435657;
-          *(undefined4 *)((int)param_1 + 0x80) = 0;
-          *(undefined4 *)((int)param_1 + 0x6c) = 0;
-          *(undefined2 *)((int)param_1 + 0x98) = 0;
-          *(undefined2 *)((int)param_1 + 0x9a) = 0;
-          *(undefined4 *)((int)param_1 + 0xa0) = 0;
-          *(undefined4 *)((int)param_1 + 0xa4) = 0;
-          *(undefined4 *)((int)param_1 + 0xa8) = 0;
-          *(int *)((int)param_1 + 0x7c) = (int)(longlong)(*(double *)((int)param_1 + 0x28) * 1024.0)
-          ;
-          *(undefined4 *)((int)param_1 + 0xac) = 0;
-          aiStack_2c[0] = 0;
-          *(longlong *)((int)param_1 + 0x84) =
-               (longlong)(10000000.0 / *(double *)((int)param_1 + 0x20));
-          *(undefined4 *)((int)param_1 + 0xb0) = 0;
-          uVar1 = *(undefined4 *)((int)param_1 + 0x1c);
-          iVar4 = *piVar5;
-          *(undefined4 *)((int)param_1 + 0x70) = 0;
-          *(undefined4 *)((int)param_1 + 0x78) = uVar1;
-          *(undefined4 *)((int)param_1 + 0x68) = uVar1;
-          *(int *)((int)param_1 + 100) = iVar4;
-          *(int *)((int)param_1 + 0x74) = iVar4;
-          *(int *)((int)param_1 + 0x90) = iVar4;
-          *(undefined4 *)((int)param_1 + 0x94) = uVar1;
-          iVar4 = fn_82E25790(*(void **)((int)param_1 + 4),(void *)((int)param_1 + 0xb4),aiStack_2c)
-          ;
-          if ((iVar4 == 0) && (aiStack_2c[0] == 0x13)) {
-            return 0;
-          }
+    Settings_82E23D00 *config;
+    int bufferSize;
+    unsigned int extraSize;
+    int result = 0;
+
+    if (self->encoder != 0) {
+        result = 0x8000FFFF;
+    } else {
+        config = &self->settings;
+        memcpy(config, settings, sizeof(Settings_82E23D00));
+        fn_82E23C70(self, config);
+        self->encoder = fn_82E25BC8(0x57564331);
+        if (self->encoder != 0) {
+            fn_82E25638();
+            bufferSize = config->width * self->settings.height * 4;
+            if (fn_82E25660(self->encoder, 5, config->width, self->settings.height,
+                            self->settings.frameRate, self->settings.bitRateKbps, self->settings.quality,
+                            self->settings.timeout, self->settings.angle, 0x7FFFFFFF,
+                            self->settings.interval, result, result, result, &bufferSize, result, result,
+                            result, result, result, result, result, result, 1) == 0) {
+                self->bufferSize = bufferSize;
+                self->buffer = fn_8265C940(bufferSize, 0x208C804D);
+                if (self->buffer != 0) {
+                    memset(&self->info, 0, sizeof(VideoInfo_82E23D00));
+                    self->info.source.left = result;
+                    self->info.source.top = result;
+                    self->info.avgTimePerFrame = (__int64)(lbl_8209A960 / self->settings.frameRate);
+                    self->info.bitmap.compression = 0x31435657;
+                    self->info.bitmap.planes = result;
+                    self->info.bitErrorRate = result;
+                    self->info.bitmap.sizeImage = result;
+                    self->info.bitmap.yPelsPerMeter = result;
+                    self->info.bitRate = (unsigned int)(self->settings.bitRateKbps * lbl_82011898);
+                    self->info.bitmap.colorsUsed = result;
+                    self->info.bitmap.size = sizeof(BitmapHeader_82E23D00);
+                    self->info.bitmap.xPelsPerMeter = result;
+                    self->info.bitmap.bitCount = result;
+                    self->info.bitmap.colorsImportant = result;
+                    self->info.source.right = config->width;
+                    self->info.source.bottom = self->settings.height;
+                    self->info.bitmap.width = config->width;
+                    self->info.target = self->info.source;
+                    self->info.bitmap.height = self->settings.height;
+                    extraSize = result;
+                    if (fn_82E25790(self->encoder, self->extraData, &extraSize) != 0
+                        || extraSize != 0x13) {
+                        result = 0x80004005;
+                    }
+                } else {
+                    result = 0x80004005;
+                }
+            } else {
+                result = 0x80004005;
+            }
+        } else {
+            result = 0x80004005;
         }
-      }
     }
-    uVar6 = 0xffffffff80004005;
-  }
-  else {
-    uVar6 = 0xffffffff8000ffff;
-  }
-  return uVar6;
+    return result;
 }

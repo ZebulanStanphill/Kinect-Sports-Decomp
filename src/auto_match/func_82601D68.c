@@ -1,81 +1,50 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+typedef struct Emitter_82601D68 {
+    char pad0[0xc0];
+    float extentX; /* 0xc0 */
+    float extentY; /* 0xc4 */
+    float extentZ; /* 0xc8 */
+} Emitter_82601D68;
 
-void fn_82601D68(unsigned int r3, unsigned int r4)
+extern const float lbl_821CA45C[];
+extern unsigned int lbl_83265A28;
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v10, v11, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    r8 = (unsigned int)&lbl_83265A28;
-    f0 = (double)(*(const float *)(((char *)(r3) + (200))));
-    r11 = 0x00190000u;
-    f13 = (-f0);
-    r9 = 0x3C6E0000u;
-    v0 = *(const __vector4 *)(r4);
-    r10 = r11 | 0x660Du;
-    r11 = r9 | 0xF35Fu;
-    r9 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r7 = (unsigned int)&lbl_821CA45C;
-    r6 = r11;
-    r9 = (unsigned int)((int)r9 * (int)r10);
-    f12 = (double)(float)(f0 - f13);
-    r5 = r11;
-    r11 = r9 + r11;
-    r9 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r7 = (unsigned int)((int)r11 * (int)r10);
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-    r9 = (r11 & 0x7FFFFFu);
-    r11 = r7 + r5;
-    r9 = r9 | 0x3F800000u;
-    r10 = (unsigned int)((int)r11 * (int)r10);
-    *(unsigned int *)((stack + (-16))) = (unsigned int)(r9);
-    f11 = (double)(*(const float *)((stack + (-16))));
-    f11 = (double)(float)(f11 - f0);
-    f10 = (double)(*(const float *)(((char *)(r3) + (196))));
-    r9 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r11 = r10 + r5;
-    r10 = r9 | 0x3F800000u;
-    f8 = (-f10);
-    r9 = (r11 & 0x7FFFFFu);
-    f9 = (double)(*(const float *)(((char *)(r3) + (192))));
-    *(unsigned int *)((stack + (-16))) = (unsigned int)(r10);
-    f6 = (double)(*(const float *)((stack + (-16))));
-    r10 = r9 | 0x3F800000u;
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r11 = ((unsigned int)stack) + (-12);
-    f13 = (double)(float)(f12 * f11 + f13);
-    *(unsigned int *)((stack + (-16))) = (unsigned int)(r10);
-    f5 = (double)(*(const float *)((stack + (-16))));
-    f7 = (-f9);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f6 = (double)(float)(f6 - f0);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = (double)(float)(f10 - f8);
-    *(float *)((stack + (-16))) = (float)(f13);
-    f9 = (double)(float)(f9 - f7);
-    r9 = ((unsigned int)stack) + (-16);
-    f0 = (double)(float)(f5 - f0);
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    f12 = (double)(float)(f10 * f6 + f8);
-    *(float *)((stack + (-12))) = (float)(f12);
-    v11 = __lvlx((const void *)(r11), (int)(0));
-    f0 = (double)(float)(f9 * f0 + f7);
-    *(float *)((stack + (-8))) = (float)(f0);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r10 = ((unsigned int)stack) + (-8);
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v10 = __lvlx((const void *)(r10), (int)(0));
-    v10 = __vrlimi(v10, v11, 0x4, 3);
-    v10 = __vrlimi(v10, v12, 0x3, 2);
-    v0 = __vaddfp(v0, v10);
-    *(__vector4 *)(r4) = v0;
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline float Random01(void)
+{
+    union {
+        unsigned int u;
+        float f;
+    } r;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return r.f - lbl_821CA45C[1];
+}
+
+static __forceinline float RandomRange(float lo, float hi)
+{
+    return (hi - lo) * Random01() + lo;
+}
+
+void fn_82601D68(Emitter_82601D68 *self, __vector4 *position)
+{
+    __vector4 p = *position;
+
+    *position = __vaddfp(p, VectorSet(RandomRange(-self->extentX, self->extentX),
+                                      RandomRange(-self->extentY, self->extentY),
+                                      RandomRange(-self->extentZ, self->extentZ), 0.0f));
 }

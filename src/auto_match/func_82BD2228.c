@@ -1,149 +1,139 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82B7BD28();
-extern int fn_82BA03B8();
-extern int fn_82BC0088();
-extern int fn_82BC7368();
-extern int fn_82BD1FF0();
+/* Walks the scope tree below `root` without recursion: gives every scope its size and offset,
+   links the leaves of each scope into a list, then records, for every scope with more than one
+   slot, the offsets of its leaves in a new table appended to the context's table list. */
+typedef struct Node_82BD2228 {
+    int start;                      /* 0x0 */
+    int end;                        /* 0x4 */
+    int size;                       /* 0x8 */
+    int offset;                     /* 0xc */
+    struct Node_82BD2228 *next;     /* 0x10 */
+    struct Node_82BD2228 *child;    /* 0x14 */
+    struct Node_82BD2228 *first;    /* 0x18 */
+    struct Node_82BD2228 *last;     /* 0x1c */
+    struct Node_82BD2228 *nextLeaf; /* 0x20 */
+} Node_82BD2228;
 
+typedef struct Vec_82BD2228 {
+    int pad0;
+    unsigned int size; /* 0x4 */
+    void **data;       /* 0x8 */
+    int padc;
+} Vec_82BD2228;
 
-void fn_82BD2228(unsigned int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
+typedef struct Table_82BD2228 {
+    int size;          /* 0x0 */
+    Vec_82BD2228 *offsets; /* 0x4 */
+    int pad8;
+} Table_82BD2228;
 
+typedef struct Compiler_82BD2228 {
+    char pad0[0x5b0];
+    void *heap; /* 0x5b0 */
+} Compiler_82BD2228;
+
+typedef struct Context_82BD2228 {
+    char pad0[0x60];
+    Vec_82BD2228 *tables; /* 0x60 */
+} Context_82BD2228;
+
+extern void **fn_82B7BD28(void *heap, unsigned int size);
+extern void fn_82BA03B8(Vec_82BD2228 *vec, void *heap);
+extern void **fn_82BC0088(Vec_82BD2228 *vec, unsigned int index);
+extern void *fn_82BC7368(Vec_82BD2228 *vec);
+extern Table_82BD2228 *fn_82BD1FF0(Table_82BD2228 *table, Compiler_82BD2228 *compiler);
+
+static __forceinline void *Alloc_82BD2228(void *heap, unsigned int size)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  bool bVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  unsigned int *puVar8;
-  __int64 lVar9;
-  unsigned int *puVar10;
-  unsigned int *puVar11;
-  unsigned int *puVar12;
-  unsigned int *puVar13;
-  unsigned int *puVar14;
-  int iVar15;
-  unsigned int uVar16;
-  
-  uVar1 = *(unsigned int *)(param_5 + 0x5b0);
-  puVar6 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-  puVar12 = puVar6 + 1;
-  *puVar6 = uVar1;
-  if (puVar12 == (unsigned int *)0x0) {
-    puVar12 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82BA03B8(puVar12,*(unsigned int *)(param_5 + 0x5b0));
-  }
-  param_1[2] = 0;
-  uVar1 = *(unsigned int *)(param_5 + 0x5b0);
-  puVar6 = (unsigned int *)fn_82B7BD28(uVar1,0x14);
-  puVar8 = puVar6 + 1;
-  *puVar6 = uVar1;
-  if (puVar8 == (unsigned int *)0x0) {
-    puVar8 = (unsigned int *)0x0;
-  }
-  else {
-    fn_82BA03B8(puVar8,*(unsigned int *)(param_5 + 0x5b0));
-  }
-  bVar4 = false;
-  puVar5 = (unsigned int *)param_1[5];
-  puVar13 = (unsigned int *)0x0;
-  do {
-    while (puVar10 = puVar5, puVar11 = param_1, puVar14 = puVar13, bVar4) {
-LAB_82bd2358:
-      bVar4 = false;
-      param_1 = puVar11;
-      puVar5 = (unsigned int *)puVar10[4];
-      puVar13 = puVar14;
-      if ((unsigned int *)puVar10[4] == (unsigned int *)0x0) {
-        if (puVar11[7] == 0) {
-          if (puVar10[5] != 0) {
-            puVar10 = (unsigned int *)puVar10[7];
-          }
-          puVar11[7] = (unsigned int)puVar10;
-        }
-        if (puVar8[1] == 0) {
-          uVar16 = 0;
-          if (puVar12[1] != 0) {
-            iVar15 = 0;
-            if (puVar12[1] == 0) {
-              piVar7 = (int *)fn_82BC0088(puVar12,0);
-              goto LAB_82bd240c;
-            }
-            do {
-              piVar7 = (int *)(puVar12[2] + iVar15);
-LAB_82bd240c:
-              iVar2 = *piVar7;
-              if (1 < *(int *)(iVar2 + 8)) {
-                uVar1 = *(unsigned int *)(param_5 + 0x5b0);
-                puVar6 = (unsigned int *)fn_82B7BD28(uVar1,0xc);
-                *puVar6 = uVar1;
-                if (puVar6 + 1 == (unsigned int *)0x0) {
-                  puVar6 = (unsigned int *)0x0;
-                }
-                else {
-                  puVar6 = (unsigned int *)fn_82BD1FF0(puVar6 + 1,param_5);
-                }
-                puVar8 = (unsigned int *)
-                         fn_82BC0088(*(int *)(param_2 + 0x60),
-                                           *(unsigned int *)(*(int *)(param_2 + 0x60) + 4));
-                *puVar8 = puVar6;
-                *puVar6 = *(unsigned int *)(iVar2 + 8);
-                iVar3 = *(int *)(iVar2 + 0x18);
-                while( true ) {
-                  if (iVar3 != 0) {
-                    puVar8 = (unsigned int *)
-                             fn_82BC0088(puVar6[1],*(unsigned int *)(puVar6[1] + 4));
-                    *puVar8 = *(unsigned int *)(iVar3 + 0xc);
-                  }
-                  if (iVar3 == *(int *)(iVar2 + 0x1c)) break;
-                  iVar3 = *(int *)(iVar3 + 0x20);
-                }
-              }
-              uVar16 = uVar16 + 1;
-              iVar15 = iVar15 + 4;
-            } while (uVar16 < (unsigned int)puVar12[1]);
-          }
-          return;
-        }
-        param_1 = (unsigned int *)fn_82BC7368(puVar8);
-        bVar4 = true;
-        puVar5 = puVar11;
-        if (param_1[6] == 0) {
-          if (puVar11[5] != 0) {
-            puVar11 = (unsigned int *)puVar11[6];
-          }
-          param_1[6] = (unsigned int)puVar11;
-        }
-      }
-    }
-    if (puVar10[5] == 0) {
-      puVar10[3] = *puVar10 - puVar11[2];
-      if (puVar11[6] == 0) {
-        puVar11[6] = (unsigned int)puVar10;
-      }
-      puVar14 = puVar10;
-      if (puVar13 != (unsigned int *)0x0) {
-        puVar13[8] = (unsigned int)puVar10;
-      }
-      goto LAB_82bd2358;
-    }
-    lVar9 = ((unsigned __int64)puVar10[1] - (unsigned __int64)*puVar10) + 1;
-    puVar10[2] = (unsigned int)lVar9;
-    if (lVar9 < 0) {
-      puVar10[2] = 0;
-    }
-    puVar10[2] = puVar11[2] + puVar10[2];
-    puVar6 = (unsigned int *)fn_82BC0088(puVar12,puVar12[1]);
-    *puVar6 = puVar10;
-    puVar6 = (unsigned int *)fn_82BC0088(puVar8,puVar8[1]);
-    *puVar6 = puVar11;
-    param_1 = puVar10;
-    puVar5 = (unsigned int *)puVar10[5];
-  } while( true );
+    void **block = fn_82B7BD28(heap, size + 4);
+    block[0] = heap;
+    return block + 1;
 }
 
+static __forceinline void **At_82BD2228(Vec_82BD2228 *vec, unsigned int index)
+{
+    if (index < vec->size) {
+        return &vec->data[index];
+    }
+    return fn_82BC0088(vec, index);
+}
+
+void fn_82BD2228(Node_82BD2228 *root, Context_82BD2228 *context, int unused2, int unused3,
+                 Compiler_82BD2228 *compiler)
+{
+    Vec_82BD2228 *scopes;
+    Vec_82BD2228 *parents;
+    Vec_82BD2228 *mem;
+    Node_82BD2228 *node;
+    Node_82BD2228 *last;
+    Node_82BD2228 *leaf;
+    unsigned char returning;
+    unsigned int i;
+
+    mem = (Vec_82BD2228 *)Alloc_82BD2228(compiler->heap, 0x10);
+    scopes = mem != 0 ? (fn_82BA03B8(mem, compiler->heap), mem) : 0;
+    root->size = 0;
+    leaf = 0;
+    mem = (Vec_82BD2228 *)Alloc_82BD2228(compiler->heap, 0x10);
+    parents = mem != 0 ? (fn_82BA03B8(mem, compiler->heap), mem) : 0;
+    node = root->child;
+    returning = 0;
+    for (;;) {
+        if (!returning) {
+            if (node->child != 0) {
+                node->size = node->end - node->start + 1;
+                if (node->size < 0) {
+                    node->size = 0;
+                }
+                node->size += root->size;
+                *fn_82BC0088(scopes, scopes->size) = node;
+                *fn_82BC0088(parents, parents->size) = root;
+                root = node;
+                node = node->child;
+                continue;
+            }
+            node->offset = node->start - root->size;
+            if (root->first == 0) {
+                root->first = node;
+            }
+            if (leaf != 0) {
+                leaf->nextLeaf = node;
+            }
+            leaf = node;
+        }
+        last = node;
+        node = node->next;
+        returning = 0;
+        if (node != 0) {
+            continue;
+        }
+        if (root->last == 0) {
+            root->last = last->child != 0 ? last->last : last;
+        }
+        if (parents->size == 0) {
+            break;
+        }
+        node = root;
+        root = (Node_82BD2228 *)fn_82BC7368(parents);
+        returning = 1;
+        if (root->first == 0) {
+            root->first = node->child != 0 ? node->first : node;
+        }
+    }
+    for (i = 0; i < scopes->size; i++) {
+        Node_82BD2228 *scope = (Node_82BD2228 *)*At_82BD2228(scopes, i);
+        if (scope->size > 1) {
+            Table_82BD2228 *block = (Table_82BD2228 *)Alloc_82BD2228(compiler->heap, 0x8);
+            Table_82BD2228 *table = block != 0 ? fn_82BD1FF0(block, compiler) : 0;
+            *fn_82BC0088(context->tables, context->tables->size) = table;
+            table->size = scope->size;
+            for (leaf = scope->first;; leaf = leaf->nextLeaf) {
+                if (leaf != 0) {
+                    *fn_82BC0088(table->offsets, table->offsets->size) = (void *)leaf->offset;
+                }
+                if (leaf == scope->last) {
+                    break;
+                }
+            }
+        }
+    }
+}

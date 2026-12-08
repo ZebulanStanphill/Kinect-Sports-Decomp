@@ -1,264 +1,211 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_823AB470();
-extern int fn_823AB478();
-extern int fn_825123E8();
-extern int fn_825126F0();
-extern int fn_82521A10();
-extern int fn_82521B20();
-extern int fn_825580C0();
-extern int fn_82593B00();
-extern int fn_82593BC8();
-extern int fn_828EA600();
-extern int fn_828EA610();
-extern int fn_828EB518();
-extern int fn_82A1C0C8();
-extern int fn_82AB8588();
-extern unsigned int lbl_83265984;
-extern unsigned int lbl_83265988;
-extern unsigned int lbl_832659AC;
-extern unsigned int lbl_832659CD;
-extern unsigned int lbl_832659D4;
-extern unsigned int lbl_8326B4C8;
-extern unsigned int lbl_8326B4D8;
-extern unsigned int lbl_8326C2A8;
-extern unsigned int lbl_832767C8;
-extern unsigned int lbl_8327F678;
-extern unsigned int lbl_8329618C;
-extern unsigned int uRam832659d8;
-extern unsigned int uStack_90;
+typedef struct Player_825935B0 Player_825935B0;
 
+typedef struct PlayerVtbl_825935B0 {
+    void (*destroy)(Player_825935B0 *self);
+} PlayerVtbl_825935B0;
 
-void fn_825935B0(void)
+struct Player_825935B0 {
+    PlayerVtbl_825935B0 *vt;
+    int unk4[53];
+    unsigned char unkD8;
+};
 
+typedef struct Mgr_825935B0 {
+    int unk0[850];
+    unsigned char *unkD48;
+} Mgr_825935B0;
+
+typedef struct Holder_825935B0 {
+    int unk0;
+    Mgr_825935B0 *mgr;
+} Holder_825935B0;
+
+extern char lbl_832960A0[];
+extern char lbl_8326B4BC[];
+extern char lbl_8327F644[];
+extern void *lbl_832767C8;
+
+#define PLAYERS ((Player_825935B0 **)(lbl_8326B4BC - 0x5b34))
+#define COUNT (*(unsigned int *)(lbl_8326B4BC - 0x5b10))
+#define PENDING (lbl_8326B4BC - 0x5b34 + 0x10)
+#define FLAG_CD (*(unsigned char *)(lbl_8326B4BC - 0x5aef))
+#define FLAG_D4 (*(unsigned char *)(lbl_8326B4BC - 0x5ae8))
+#define VAL_D8 (*(int *)(lbl_8326B4BC - 0x5ae4))
+#define PADS ((void **)(lbl_8326B4BC + 0xc))
+#define PADS_OFF (*(unsigned int *)(lbl_8326B4BC + 0x1c))
+#define CUR_PAD (*(int *)(lbl_8326B4BC + 0xdec))
+
+extern Player_825935B0 *fn_828EB518(unsigned int pad);
+extern unsigned int fn_823AB478(Player_825935B0 *p);
+extern int fn_823AB470(Player_825935B0 *p);
+extern unsigned char fn_828EA610(Player_825935B0 *p);
+extern unsigned char fn_828EA600(Player_825935B0 *p);
+extern unsigned char fn_82593B00(Mgr_825935B0 *mgr);
+extern int fn_825580C0(unsigned int pad, int flags);
+extern int fn_82AB8588(Player_825935B0 *p);
+extern void fn_82A1C0C8(int a, int b);
+extern void fn_82593BC8(unsigned int pad, Player_825935B0 *user, unsigned char flag);
+extern void fn_825123E8(void);
+extern void fn_82521B20(void *p);
+extern void fn_825126F0(unsigned int index, int flags);
+extern void fn_82521A10(void *p, Player_825935B0 *user, int flags);
+
+static __forceinline unsigned char findUser(Player_825935B0 *u, unsigned int *idx)
 {
-  unsigned int *puVar1;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  char cVar9;
-  int iVar7;
-  int iVar8;
-  int iVar10;
-  int *piVar11;
-  bool bVar12;
-  int *piVar13;
-  unsigned __int64 uVar14;
-  unsigned char bVar15;
-  unsigned int *puVar16;
-  unsigned int uVar17;
-  unsigned int uStack_90;
-  
-  if (lbl_8329618C == 0) {
-    iVar10 = 0;
-  }
-  else {
-    iVar10 = *(int *)(lbl_8329618C + 4);
-  }
-  if ((iVar10 == 0) || (lbl_8329618C == 0)) {
-    iVar10 = 0;
-  }
-  else {
-    iVar10 = *(int *)(lbl_8329618C + 4);
-  }
-  uVar14 = 0;
-  piVar13 = &lbl_8326B4C8;
-  do {
-    iVar6 = fn_828EB518(uVar14);
-    if ((iVar6 != 0) && (uVar17 = 0, lbl_832659AC != 0)) {
-      piVar11 = &lbl_83265988;
-      do {
-        if (*piVar11 == iVar6) {
-          bVar12 = true;
-          goto LAB_82593664;
-        }
-        uVar17 = uVar17 + 1;
-        piVar11 = piVar11 + 1;
-      } while (uVar17 < lbl_832659AC);
-    }
-    bVar12 = false;
-    uVar17 = uStack_90;
-LAB_82593664:
-    uStack_90 = uVar17;
-    if (bVar12) {
-LAB_825936b4:
-      bVar4 = true;
-    }
-    else {
-      uStack_90 = 0;
-      if (lbl_832659AC != 0) {
-        puVar16 = &lbl_83265988;
-        do {
-          uVar5 = fn_823AB478(*puVar16);
-          if ((uVar5 & 0xffffffff) == (uVar14 & 0xffffffff)) {
-            bVar12 = true;
-            goto LAB_825936a8;
-          }
-          uStack_90 = uStack_90 + 1;
-          puVar16 = puVar16 + 1;
-        } while (uStack_90 < lbl_832659AC);
-      }
-      bVar12 = false;
-      uStack_90 = uVar17;
-LAB_825936a8:
-      bVar4 = false;
-      if (bVar12) goto LAB_825936b4;
-    }
-    bVar12 = (int)uVar14 == lbl_8326C2A8;
-    if (lbl_832659D4 == '\0') goto LAB_82593730;
-    if (iVar6 == 0) {
-LAB_82593710:
-      bVar15 = 0;
-    }
-    else {
-      cVar9 = fn_828EA610(iVar6);
-      if (cVar9 != '\0') goto LAB_82593710;
-      iVar7 = fn_823AB470(iVar6);
-      if (iVar7 != 2) {
-        cVar9 = fn_82593B00(iVar10);
-        if (cVar9 != '\0') goto LAB_82593710;
-      }
-LAB_82593730:
-      bVar15 = 1;
-    }
-    bVar15 = bVar12 & bVar15;
-    if (bVar15 != 0) {
-      lbl_8326C2A8 = -1;
-    }
-    if (lbl_83265988 == iVar6) {
-LAB_825937b4:
-      bVar12 = false;
-    }
-    else {
-      if (lbl_8326B4D8 == 0) {
-        iVar7 = *piVar13;
-      }
-      else {
-        iVar7 = 0;
-      }
-      if (iVar7 == 0) goto LAB_825937b4;
-      iVar7 = fn_825580C0(uVar14,0x1010);
-      if (iVar7 == 0) goto LAB_825937b4;
-      if (lbl_8327F678 == 0) {
-        cVar9 = '\0';
-      }
-      else {
-        cVar9 = **(char **)(lbl_8327F678 + 0xd48);
-      }
-      bVar12 = true;
-      if (cVar9 == '\0') goto LAB_825937b4;
-    }
-    if (((bVar12) || (bVar15 != 0)) && (iVar6 != 0)) {
-      cVar9 = fn_828EA610(iVar6);
-      if ((cVar9 != '\0') && (lbl_832659CD != '\0')) {
-        iVar7 = fn_823AB478(lbl_83265988);
-        iVar8 = fn_82AB8588(iVar6);
-        if (iVar8 != iVar7) {
-          if (bVar15 == 0) {
-            fn_82A1C0C8(4,0x80002);
-            lbl_832659D4 = '\x01';
-            lbl_8326C2A8 = (int)uVar14;
-          }
-          bVar12 = false;
-          bVar15 = 0;
-        }
-      }
-    }
-    bVar2 = iVar6 == 0;
-    if (iVar6 != 0) {
-      uVar17 = 0;
-      if (lbl_832659AC != 0) {
-        piVar11 = &lbl_83265988;
-        do {
-          if ((*piVar11 != 0) && (*piVar11 != iVar6)) {
-            iVar7 = fn_823AB478();
-            iVar8 = fn_823AB478(iVar6);
-            if (iVar7 == iVar8) {
-              bVar2 = true;
-              goto LAB_8259389c;
+    unsigned int i;
+
+    if (u != 0) {
+        for (i = 0; i < COUNT; i++) {
+            if (PLAYERS[i] == u) {
+                *idx = i;
+                return 1;
             }
-          }
-          uVar17 = uVar17 + 1;
-          piVar11 = piVar11 + 1;
-        } while (uVar17 < lbl_832659AC);
-      }
-      bVar2 = false;
-    }
-LAB_8259389c:
-    if (bVar4) {
-LAB_825938c4:
-      bVar12 = false;
-    }
-    else {
-      if ((!bVar12) && (bVar15 == 0)) goto LAB_825938c4;
-      bVar12 = true;
-    }
-    if (bVar4) {
-      bVar3 = true;
-      if (!bVar2) goto LAB_825938e0;
-    }
-    else {
-LAB_825938e0:
-      bVar3 = false;
-    }
-    if (bVar12) {
-      fn_82593BC8(uVar14,iVar6,bVar15);
-    }
-    else if (bVar3) {
-      if (uStack_90 == 0) {
-        fn_825123E8();
-        uRam832659d8 = 1;
-        fn_82521B20(lbl_832767C8);
-      }
-      else {
-        if (lbl_832659CD != '\0') {
-          uVar5 = (unsigned __int64)lbl_832659AC;
-          if (uVar5 != 0) {
-            puVar16 = (unsigned int *)(&lbl_83265984 + lbl_832659AC * 4);
-            do {
-              puVar1 = (unsigned int *)*puVar16;
-              cVar9 = fn_828EA600(puVar1);
-              if (cVar9 != '\0') {
-                (**(int (***)())*puVar1)(puVar1);
-                puVar16[5] = puVar1;
-                *puVar16 = 0;
-                lbl_832659AC = lbl_832659AC - 1;
-              }
-              uVar5 = uVar5 - 1;
-              puVar16 = puVar16 + -1;
-            } while (uVar5 != 0);
-          }
         }
-        cVar9 = fn_828EA610(lbl_83265988);
-        if (cVar9 == '\0') {
-          fn_825126F0(uStack_90,0);
-        }
-        else {
-          fn_825123E8();
-        }
-      }
     }
-    if ((((bVar4) && (iVar6 != 0)) && (*(char *)(uStack_90 + 0x83265998) != '\0')) &&
-       (*(char *)(iVar6 + 0xd8) == '\0')) {
-      if ((iVar10 == 0) || (**(char **)(iVar10 + 0xd48) == '\0')) {
-        cVar9 = fn_828EA610(iVar6);
-        if (cVar9 == '\0') {
-          fn_82521A10(lbl_832767C8,iVar6,0);
-        }
-        *(unsigned char *)(uStack_90 + 0x83265998) = 0;
-      }
-      else {
-        fn_825123E8();
-      }
-    }
-    uVar14 = uVar14 + 1;
-    piVar13 = piVar13 + 1;
-    if (3 < (uVar14 & 0xffffffff)) {
-      return;
-    }
-  } while( true );
+    return 0;
 }
 
+static __forceinline unsigned char findPad(unsigned int pad, unsigned int *idx)
+{
+    unsigned int i;
+
+    for (i = 0; i < COUNT; i++) {
+        if (fn_823AB478(PLAYERS[i]) == pad) {
+            *idx = i;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static __forceinline unsigned char hasTwin(Player_825935B0 *u)
+{
+    unsigned int i;
+    Player_825935B0 *p;
+
+    for (i = 0; i < COUNT; i++) {
+        p = PLAYERS[i];
+        if (p != 0 && p != u && fn_823AB478(p) == fn_823AB478(u)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void fn_825935B0(void)
+{
+    Holder_825935B0 *h = *(Holder_825935B0 **)(lbl_832960A0 + 0xec);
+    Mgr_825935B0 *mgr;
+    unsigned int index;
+    unsigned int pad;
+    Player_825935B0 *user;
+    Player_825935B0 *p;
+    Player_825935B0 **pp;
+    unsigned int i;
+    unsigned int n;
+    unsigned char found;
+    unsigned char known;
+    unsigned char isCur;
+    unsigned char ok;
+    unsigned char cur;
+    unsigned char canJoin;
+    unsigned char dup;
+    unsigned char join;
+    unsigned char leave;
+    void *padPtr;
+    unsigned char c;
+    Mgr_825935B0 *m;
+
+    if ((h != 0 ? h->mgr : 0) != 0 && h != 0) {
+        mgr = h->mgr;
+    } else {
+        mgr = 0;
+    }
+    for (pad = 0; pad < 4; pad++) {
+        user = fn_828EB518(pad);
+        known = findUser(user, &index) || findPad(pad, &index) ? 1 : 0;
+        isCur = pad == CUR_PAD;
+        if (FLAG_D4 != 0 && (user == 0 || fn_828EA610(user) != 0 || fn_823AB470(user) != 2 && fn_82593B00(mgr) != 0)) {
+            ok = 0;
+        } else {
+            ok = 1;
+        }
+        cur = isCur & ok;
+        if (cur) {
+            CUR_PAD = -1;
+        }
+        if (PLAYERS[0] == user) {
+            canJoin = 0;
+        } else {
+            padPtr = PADS_OFF == 0 ? PADS[pad] : 0;
+            if (padPtr == 0 || fn_825580C0(pad, 0x1010) == 0) {
+                canJoin = 0;
+            } else {
+                m = *(Mgr_825935B0 **)(lbl_8327F644 + 0x34);
+                c = m != 0 ? *m->unkD48 : 0;
+                if (c != 0) {
+                    canJoin = 1;
+                } else {
+                    canJoin = 0;
+                }
+            }
+        }
+        if (!canJoin && cur && user != 0 && fn_828EA610(user) != 0 && FLAG_CD != 0
+            && (n = fn_823AB478(PLAYERS[0]), fn_82AB8588(user) != n)) {
+            if ((isCur & ok) == 0) {
+                fn_82A1C0C8(4, 0x80002);
+                CUR_PAD = pad;
+                FLAG_D4 = 1;
+            }
+            canJoin = 0;
+            cur = 0;
+        }
+        dup = user == 0;
+        if (user != 0) {
+            dup = hasTwin(user);
+        }
+        join = !known && (canJoin || cur) ? 1 : 0;
+        leave = known && !dup ? 1 : 0;
+        if (join) {
+            fn_82593BC8(pad, user, cur);
+        } else if (leave) {
+            if (index == 0) {
+                fn_825123E8();
+                VAL_D8 = 1;
+                fn_82521B20(lbl_832767C8);
+            } else {
+                if (FLAG_CD != 0) {
+                    n = COUNT;
+                    if (n != 0) {
+                        pp = &PLAYERS[n - 1];
+                        do {
+                            p = *pp;
+                            if (fn_828EA600(p) != 0) {
+                                p->vt->destroy(p);
+                                pp[5] = p;
+                                *pp = 0;
+                                COUNT--;
+                            }
+                            pp--;
+                        } while (--n != 0);
+                    }
+                }
+                if (fn_828EA610(PLAYERS[0]) != 0) {
+                    fn_825123E8();
+                } else {
+                    fn_825126F0(index, 0);
+                }
+            }
+        }
+        if (known && user != 0 && PENDING[index] != 0 && user->unkD8 == 0) {
+            if (mgr != 0 && *mgr->unkD48 != 0) {
+                fn_825123E8();
+            } else {
+                if (fn_828EA610(user) == 0) {
+                    fn_82521A10(lbl_832767C8, user, 0);
+                }
+                PENDING[index] = 0;
+            }
+        }
+    }
+}

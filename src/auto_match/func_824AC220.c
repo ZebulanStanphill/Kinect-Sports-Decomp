@@ -1,93 +1,88 @@
+/* Distance factor between skeleton joints: each of joints 10 and 6 is scored by its height distance from a
+   level above joint 2, remapped (fn_82539560) against half the configured range, and the product is scaled
+   by the remapped 3D length between joints 6 and 10. */
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_82539560();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+double fabs(double);
 
-double fn_824AC220(unsigned int r3, unsigned int r4)
+typedef struct Joint_824AC220 {
+    __vector4 position; /* 0x00 */
+    __vector4 pad10[3];
+} Joint_824AC220;
+
+typedef struct Skeleton_824AC220 {
+    char pad0[0x40];
+    Joint_824AC220 *joints; /* 0x40 */
+} Skeleton_824AC220;
+
+typedef struct Source_824AC220 Source_824AC220;
+
+typedef struct SourceVtbl_824AC220 {
+    void (*getUser)(Source_824AC220 *self, int *info, int *index);
+    void (*getSkeleton)(Source_824AC220 *self, int index, Skeleton_824AC220 **skeleton);
+} SourceVtbl_824AC220;
+
+struct Source_824AC220 {
+    SourceVtbl_824AC220 *vt;
+};
+
+typedef struct Self_824AC220 {
+    char pad0[0x30];
+    float factor; /* 0x30 */
+    char pad34[8];
+    float low;       /* 0x3c */
+    float high;      /* 0x40 */
+    float lengthMax; /* 0x44 */
+    float lengthMin; /* 0x48 */
+} Self_824AC220;
+
+extern float lbl_821CA45C[];
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v8, v9, v10, v12, v13;
-    unsigned int ctr = 0;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    r30 = r4;
-    r3 = r4;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (88);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (84);
-    r3 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)&lbl_8218E8E8;
-    v0 = __vspltisw(0x1);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v12 = __vspltisw(0x0);
-    r9 = (unsigned int)&lbl_821CA45C;
-    f11 = (double)(*(const float *)(((char *)(r31) + (60))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (64))));
-    r8 = ((unsigned int)stack) + (96);
-    r9 = (unsigned int)&lbl_821CA45C;
-    v10 = __vcfsx(v0, 0x1);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f12 = (double)(float)(f13 - f11);
-    f4 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f13 = (double)(float)(f13 - f11);
-    f3 = f4;
-    f5 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f2 = (double)(float)(f12 * f0);
-    f8 = (double)(float)(f13 * f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    r11 = r10 + (384);
-    r9 = r10 + (640);
-    f10 = (double)(*(const float *)(((char *)(r10) + (132))));
-    f0 = (double)(float)(f10 + f2);
-    f9 = (double)(*(const float *)(((char *)(r10) + (644))));
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(r9);
-    v0 = __vsubfp(v0, v13);
-    f0 = (double)(float)(f0 + f11);
-    v8 = __vmsum3fp(v0, v0);
-    f0 = (double)(float)(f9 - f0);
-    f1 = (f0 < 0.0 ? -f0 : f0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r8) = v13;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f0 = (double)(float)(f10 + f8);
-    f13 = (double)(*(const float *)(((char *)(r10) + (388))));
-    f10 = f1;
-    f2 = f8;
-    f0 = (double)(float)(f0 + f11);
-    f0 = (double)(float)(f13 - f0);
-    f1 = (f0 < 0.0 ? -f0 : f0);
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f11 = (double)(float)(f10 * f1);
-    f3 = (double)(*(const float *)(((char *)(r31) + (68))));
-    f2 = (double)(*(const float *)(((char *)(r31) + (72))));
-    f1 = (double)(*(const float *)((stack + (96))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f0 = (double)(float)(f11 * f1);
-    *(float *)(((char *)(r31) + (48))) = (float)(f0);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+static __forceinline float HeightScore(float height, float base, float low, float high)
+{
+    float half = (high - low) * 0.5f;
+
+    return fn_82539560((float)fabs(height - (base + half + low)), half, 0.0f, 0.0f, lbl_821CA45C[1]);
+}
+
+void fn_824AC220(Self_824AC220 *self, Source_824AC220 *source)
+{
+    int index;
+    Skeleton_824AC220 *skeleton;
+    int info;
+    Joint_824AC220 *joints;
+    Joint_824AC220 *upper;
+    Joint_824AC220 *lower;
+    __vector4 length;
+    float a;
+    float b;
+
+    source->vt->getUser(source, &info, &index);
+    source->vt->getSkeleton(source, index, &skeleton);
+    joints = skeleton->joints;
+    upper = &joints[6];
+    lower = &joints[10];
+    length = Length3(__vsubfp(upper->position, lower->position));
+    a = HeightScore(upper->position.vector4_f32[1], joints[2].position.vector4_f32[1], self->low, self->high);
+    b = HeightScore(lower->position.vector4_f32[1], joints[2].position.vector4_f32[1], self->low, self->high);
+    self->factor =
+        a * b * fn_82539560(length.vector4_f32[0], self->lengthMin, self->lengthMax, 0.0f, lbl_821CA45C[1]);
 }

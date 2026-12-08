@@ -1,148 +1,56 @@
-extern float fRam832241f8;
-extern float fRam832241fc;
-extern float fRam83224200;
-extern float fRam83224204;
-extern int fn_82BE1368();
-extern int fn_82F6A52C();
-extern int fn_82F6A578();
-extern unsigned int lbl_83223F80;
-extern unsigned int lbl_83223F84;
-extern unsigned int lbl_83223F88;
-extern unsigned int lbl_83224478;
-extern unsigned int lbl_8322447C;
+extern float lbl_83223F80[320];
 
+extern void fn_82BE1368(void *context, void *input, void *state, float *buffer, int count);
 
-void fn_82BDDC60(void)
-
+int fn_82BDDC60(void *context, void *input, void *state, float *history, int count, float *buffer)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  unsigned int uVar19;
-  int iVar20;
-  float *pfVar21;
-  int iVar22;
-  float *pfVar23;
-  float *pfVar24;
-  int iVar25;
-  float fVar26;
-  float fVar27;
-  float fVar28;
-  float fVar29;
-  float fVar30;
-  float fVar31;
-  float fVar32;
-  float *pfVar33;
-  float *pfVar34;
-  __int64 in_r6;
-  unsigned __int64 in_r7;
-  __int64 lVar35;
-  __int64 in_r8;
-  float *pfVar36;
-  __int64 lVar37;
-  __int64 lVar38;
-  __int64 lVar39;
-  float *pfVar40;
-  __int64 lVar41;
-  
-  fn_82F6A52C();
-  if (((in_r7 & 7) == 0) && ((int)in_r7 == 0x140)) {
-    fn_82BE1368();
-    lVar35 = in_r8 + 0x4fc;
-    lVar41 = 0x28;
-    lVar39 = in_r6 + -8;
-    lVar38 = in_r8 + 4;
-    iVar22 = (int)in_r6 - (int)in_r8;
-    pfVar36 = (float *)&lbl_83223F88;
-    pfVar34 = (float *)0x832241f8;
-    pfVar33 = (float *)0x83224204;
-    pfVar40 = &lbl_83224478;
-    lVar37 = in_r8 + 0x278;
-    iVar25 = (int)in_r8 + 0x7cddc2f8;
-    iVar20 = ((int)in_r6 - (int)lVar35) + 0x27c;
-    fVar10 = lbl_83223F84;
-    fVar11 = lbl_83223F80;
-    fVar12 = lbl_8322447C;
-    fVar15 = lbl_83224478;
-    fVar8 = fRam832241fc;
-    fVar9 = fRam83224200;
-    fVar13 = fRam832241f8;
-    fVar14 = fRam83224204;
-    do {
-      pfVar21 = (float *)lVar35;
-      fVar16 = *(float *)(iVar20 + (int)pfVar21);
-      pfVar23 = (float *)lVar37;
-      fVar17 = *(float *)(iVar22 + (int)pfVar23);
-      fVar30 = fVar16 * fVar8;
-      pfVar24 = (float *)lVar38;
-      fVar18 = *(float *)(iVar22 + (int)pfVar24);
-      fVar31 = pfVar24[-1] * fVar8;
-      fVar1 = *(float *)((int)lVar39 + 8);
-      fVar27 = fVar1 * fVar12;
-      fVar2 = *pfVar24;
-      fVar3 = pfVar23[1];
-      fVar1 = fVar1 * fVar11;
-      fVar4 = *pfVar23;
-      fVar28 = fVar18 * fVar10;
-      uVar19 = *(unsigned int *)(iVar25 + (int)pfVar36);
-      fVar5 = pfVar24[0xa0];
-      fVar6 = *pfVar21;
-      fVar32 = pfVar24[-1] * fVar9;
-      fVar7 = pfVar23[0xa0];
-      fVar8 = pfVar34[-1];
-      fVar16 = fVar16 * fVar9;
-      fVar9 = pfVar33[1];
-      fVar29 = fVar4 * fVar10;
-      fVar10 = pfVar36[1];
-      fVar26 = fVar3 * fVar11;
-      fVar11 = *pfVar36;
-      pfVar23[1] = fVar16 + fVar31;
-      fVar3 = fVar3 * fVar12;
-      fVar12 = pfVar40[-1];
-      *pfVar21 = fVar3 - fVar1;
-      pfVar23[0xa0] = fVar4 * fVar15 - fVar28;
-      *(float *)(iVar22 + (int)pfVar24) = fVar5;
-      *(float *)(iVar20 + (int)pfVar21) = fVar6;
-      lVar35 = lVar35 + -8;
-      *(float *)(iVar22 + (int)pfVar23) = fVar7;
-      pfVar24[-1] = fVar26 + fVar27;
-      *pfVar24 = fVar29 + fVar18 * fVar15;
-      *pfVar23 = fVar2 * fVar13 + fVar17 * fVar14;
-      lVar37 = lVar37 + -8;
-      *(float *)(iVar25 + (int)pfVar36) = fVar32 - fVar30;
-      pfVar36 = pfVar36 + 2;
-      pfVar24[0xa0] = fVar2 * fVar14 - fVar17 * fVar13;
-      lVar38 = lVar38 + 8;
-      pfVar34 = pfVar34 + -2;
-      fVar13 = *pfVar34;
-      pfVar33 = pfVar33 + 2;
-      fVar14 = *pfVar33;
-      pfVar40 = pfVar40 + -2;
-      fVar15 = *pfVar40;
-      lVar39 = lVar39 + 8;
-      *(unsigned int *)lVar39 = uVar19;
-      lVar41 = lVar41 + -1;
-    } while (lVar41 != 0);
-    fn_82F6A578(0);
-  }
-  else {
-    fn_82F6A578(4);
-  }
-  return;
-}
+    const float *twiddle;
+    float b0;
+    float b1;
+    float b2;
+    float b3;
+    float b4;
+    float b5;
+    float b6;
+    float b7;
+    float o0;
+    float o1;
+    float o2;
+    float o3;
+    int i;
+    int j;
 
+    if ((count & 7) != 0 || count != 0x140) {
+        return 4;
+    }
+    fn_82BE1368(context, input, state, buffer, count);
+    twiddle = lbl_83223F80;
+    for (i = 0; i < 80; i += 2) {
+        j = 158 - i;
+        b0 = buffer[i];
+        b1 = buffer[i + 1];
+        b2 = buffer[j];
+        b3 = buffer[j + 1];
+        b4 = buffer[160 + i];
+        b5 = buffer[161 + i];
+        b6 = buffer[160 + j];
+        b7 = buffer[161 + j];
+        o0 = history[i];
+        o1 = history[i + 1];
+        o2 = history[j];
+        o3 = history[j + 1];
+        buffer[i] = b3 * twiddle[i] + o0 * twiddle[161 + j];
+        buffer[i + 1] = b2 * twiddle[i + 1] + o1 * twiddle[160 + j];
+        buffer[j] = b1 * twiddle[j] + o2 * twiddle[161 + i];
+        buffer[j + 1] = b0 * twiddle[j + 1] + o3 * twiddle[160 + i];
+        buffer[160 + i] = b0 * twiddle[160 + i] - o3 * twiddle[j + 1];
+        buffer[161 + i] = b1 * twiddle[161 + i] - o2 * twiddle[j];
+        buffer[160 + j] = b2 * twiddle[160 + j] - o1 * twiddle[i + 1];
+        buffer[161 + j] = b3 * twiddle[161 + j] - o0 * twiddle[i];
+        history[i] = b4;
+        history[i + 1] = b5;
+        history[j] = b6;
+        history[j + 1] = b7;
+    }
+    return 0;
+}

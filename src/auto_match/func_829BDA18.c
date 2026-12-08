@@ -1,66 +1,84 @@
-extern int fn_829BCB40();
-extern int fn_829BD4C0();
-extern unsigned int iStack_40;
-extern unsigned int iStack_48;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef short JCOEF_829BDA18;
+typedef JCOEF_829BDA18 JBLOCK_829BDA18[64];
+typedef JBLOCK_829BDA18 *JBLOCKROW_829BDA18;
 
+typedef struct Src_829BDA18 {
+  const unsigned char *next_input_byte;
+  unsigned int bytes_in_buffer;
+} Src_829BDA18;
 
-unsigned __int64 fn_829BDA18(int param_1,unsigned int *param_2)
+typedef struct Entropy_829BDA18 {
+  char pad0[0xc];
+  int get_buffer;
+  int bits_left;
+  char pad1[0x28 - 0x14];
+  unsigned int restarts_to_go;
+} Entropy_829BDA18;
 
+typedef struct Cinfo_829BDA18 {
+  char pad0[0x18];
+  Src_829BDA18 *src;
+  char pad1[0x118 - 0x1c];
+  unsigned int restart_interval;
+  char pad2[0x168 - 0x11c];
+  int blocks_in_MCU;
+  char pad3[0x1a0 - 0x16c];
+  int Al;
+  char pad4[0x1c0 - 0x1a4];
+  Entropy_829BDA18 *entropy;
+} Cinfo_829BDA18;
+
+typedef struct BrState_829BDA18 {
+  const unsigned char *next_input_byte;
+  unsigned int bytes_in_buffer;
+  int get_buffer;
+  int bits_left;
+  Cinfo_829BDA18 *cinfo;
+} BrState_829BDA18;
+
+extern int fn_829BCB40(BrState_829BDA18 *state, int get_buffer, int bits_left, int nbits);
+extern int fn_829BD4C0(Cinfo_829BDA18 *cinfo);
+
+int fn_829BDA18(Cinfo_829BDA18 *cinfo, JBLOCKROW_829BDA18 *MCU_data)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned short *puVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar6;
-  int iVar7;
-  struct { unsigned int first; unsigned int second; } stack_pair_50;
+  Entropy_829BDA18 *entropy = cinfo->entropy;
+  int p1 = 1 << cinfo->Al;
+  int blkn;
+  JBLOCKROW_829BDA18 block;
+  int get_buffer;
+  int bits_left;
+  BrState_829BDA18 br_state;
 
-  int iStack_48;
-  unsigned int uStack_44;
-  int iStack_40;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x1a0);
-  iVar2 = *(int *)(param_1 + 0x1c0);
-  if (((*(int *)(param_1 + 0x118) == 0) || (*(int *)(iVar2 + 0x28) != 0)) ||
-     (iVar5 = fn_829BD4C0(), iVar5 != 0)) {
-    iVar7 = 0;
-    stack_pair_50.first = **(unsigned int **)(param_1 + 0x18);
-    stack_pair_50.second = (*(unsigned int **)(param_1 + 0x18))[1];
-    iVar5 = *(int *)(iVar2 + 0xc);
-    uVar6 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x10);
-    iStack_40 = param_1;
-    if (0 < *(int *)(param_1 + 0x168)) {
-      do {
-        puVar3 = (unsigned short *)*param_2;
-        if ((int)uVar6 < 1) {
-          iVar5 = fn_829BCB40(&stack_pair_50.first,iVar5,uVar6,1);
-          if (iVar5 == 0) goto LAB_829bda60;
-          uVar6 = (unsigned __int64)uStack_44;
-          iVar5 = iStack_48;
-        }
-        uVar6 = uVar6 - 1;
-        if ((iVar5 >> ((unsigned int)uVar6 & 0x3f) & 1U) != 0) {
-          *puVar3 = *puVar3 | (unsigned short)(1 << (uVar1 & 0x3f));
-        }
-        iVar7 = iVar7 + 1;
-        param_2 = param_2 + 1;
-      } while (iVar7 < *(int *)(param_1 + 0x168));
+  if (cinfo->restart_interval) {
+    if (entropy->restarts_to_go == 0)
+      if (!fn_829BD4C0(cinfo))
+        return 0;
+  }
+
+  br_state.cinfo = cinfo;
+  br_state.next_input_byte = cinfo->src->next_input_byte;
+  br_state.bytes_in_buffer = cinfo->src->bytes_in_buffer;
+  get_buffer = entropy->get_buffer;
+  bits_left = entropy->bits_left;
+
+  for (blkn = 0; blkn < cinfo->blocks_in_MCU; blkn++) {
+    block = MCU_data[blkn];
+    if (bits_left < 1) {
+      if (!fn_829BCB40(&br_state, get_buffer, bits_left, 1))
+        return 0;
+      get_buffer = br_state.get_buffer;
+      bits_left = br_state.bits_left;
     }
-    uVar4 = 1;
-    **(unsigned int **)(param_1 + 0x18) = stack_pair_50.first;
-    *(unsigned int *)(*(int *)(param_1 + 0x18) + 4) = stack_pair_50.second;
-    *(int *)(iVar2 + 0xc) = iVar5;
-    *(int *)(iVar2 + 0x10) = (int)uVar6;
-    *(int *)(iVar2 + 0x28) = *(int *)(iVar2 + 0x28) + -1;
+    if (((int)(get_buffer >> (bits_left -= 1))) & 1)
+      (*block)[0] |= p1;
   }
-  else {
-LAB_829bda60:
-    uVar4 = 0;
-  }
-  return uVar4;
-}
 
+  cinfo->src->next_input_byte = br_state.next_input_byte;
+  cinfo->src->bytes_in_buffer = br_state.bytes_in_buffer;
+  entropy->get_buffer = get_buffer;
+  entropy->bits_left = bits_left;
+
+  entropy->restarts_to_go--;
+
+  return 1;
+}

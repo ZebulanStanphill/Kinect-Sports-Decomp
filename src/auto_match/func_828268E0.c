@@ -1,47 +1,36 @@
-#include "xdk/vectorintrinsics.h"
+struct Entry_828268E0 {
+    char padding[0x28];
+    unsigned char type; /* 0x28 */
+    char padding29[3];
+    unsigned int alignment; /* 0x2c */
+};
 
-extern void fn_828223C8();
-extern int fn_82827980();
-extern unsigned int fn_828295E8();
+extern unsigned char fn_82827980(char *self, void *key, void *out);
+extern void fn_828223C8(void *cursor, struct Entry_828268E0 **out);
+extern unsigned int fn_828295E8(struct Entry_828268E0 *entry);
 
-void fn_828268E0(unsigned int r3)
+unsigned int fn_828268E0(char *self, void *key)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int total = 0;
+    unsigned char type = fn_82827980(self, key, 0);
+    struct Entry_828268E0 *entry;
+    void *cursor;
 
-    r5 = 0;
-    r30 = r3;
-    r31 = 0;
-    r3 = (unsigned int)fn_82827980(r3, r4, r5);
-    r29 = (r3 & 0xFFu);
-    if (((r29) == (0))) goto L_82826964;
-    r3 = r30 + (764);
-    goto L_82826950;
-L_8282690C:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (40))));
-    if (((r10) != (r29))) goto L_8282694C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r3 = r11;
-    r11 = (r31 / r10);
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    r11 = r31 - r11;
-    r11 = r10 - r11;
-    r9 = (r11 / r10);
-    r10 = (unsigned int)((int)r9 * (int)r10);
-    r30 = r11 - r10;
-    r3 = (unsigned int)fn_828295E8(r3);
-    r10 = r3 + r30;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r31 = r10 + r31;
-L_8282694C:
-    r3 = r11;
-L_82826950:
-    r4 = ((unsigned int)stack) + (80);
-    fn_828223C8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r11) != (0))) goto L_8282690C;
-L_82826964:
-    r3 = r31;
-    return;
+    if (type != 0) {
+        cursor = self + 0x2fc;
+        for (;;) {
+            fn_828223C8(cursor, &entry);
+            if (entry == 0) {
+                break;
+            }
+            if (entry->type == type) {
+                unsigned int alignment = entry->alignment;
+                unsigned int padding = (alignment - total % alignment) % alignment;
+                unsigned int size = fn_828295E8(entry);
+                total = size + padding + total;
+            }
+            cursor = entry;
+        }
+    }
+    return total;
 }

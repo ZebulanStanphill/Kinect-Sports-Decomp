@@ -1,108 +1,134 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void fn_8268CC00(void *);
+extern void fn_8269A240(int, void *);
+extern void fn_8270D570(void *, void *);
+extern void fn_8270D668(void *);
 
-extern void fn_8268CC00();
-extern void fn_8269A240();
-extern void fn_8270D570();
-extern void fn_8270D668();
+struct Dev;
+struct Obj;
+struct Ctx;
+typedef struct DevVT {
+  char p0[0x2c];
+  void (*f2c)(struct Dev *, int);
+  void (*f30)(struct Dev *);
+  char p1[0x6c - 0x34];
+  void (*f6c)(struct Dev *, int);
+  void (*f70)(struct Dev *);
+} DevVT;
+typedef struct Dev { DevVT *vt; } Dev;
+typedef struct ObjVT {
+  char p0[8];
+  unsigned char (*f8)(struct Obj *);
+  int (*fc)(struct Obj *);
+  char p1[0x60 - 0x10];
+  void (*f60)(struct Obj *, struct Ctx *);
+  char p2[0xa0 - 0x64];
+  unsigned char (*fa0)(struct Obj *);
+} ObjVT;
+typedef struct Obj {
+  ObjVT *vt;
+  char p0[0x10];
+  int prio;
+  char p1[0x64 - 0x18];
+  unsigned short grp;
+  unsigned char flags;
+} Obj;
+typedef struct Owner { char p0[0xc]; Dev *dev; } Owner;
+typedef struct Ctx {
+  Owner *owner;
+  char p0[0x40 - 4];
+  void *s0;
+  void *s1;
+  int p1;
+  unsigned depth;
+  unsigned sp;
+  unsigned bound;
+  Obj *stk[0x40];
+} Ctx;
+typedef struct Vec { Obj **data; unsigned count; } Vec;
 
-/* WARNING: Inlined function: __savegprlr_21 */
-
-void fn_82699058(int *param_1,int *param_2)
-
+void fn_82699058(Vec *v, Ctx *c)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  void *pvVar4;
-  int iVar5;
-  int *piVar6;
-  char cVar8;
-  undefined8 uVar7;
-  ulonglong uVar9;
-  uint uVar10;
-  int iVar11;
-  ulonglong uVar12;
-  undefined1 auStack_80 [32];
-  
-  uVar9 = (ulonglong)(uint)param_1[1];
-  uVar12 = 0;
-  uVar10 = 0;
-  piVar1 = *(int **)(*param_2 + 0xc);
-  if (uVar9 != 0) {
-    iVar11 = 0;
+  unsigned cnt = v->count;
+  unsigned n;
+  unsigned pending = 0;
+  int prio = 0;
+  Dev *dev = c->owner->dev;
+  if (cnt != 0) {
+    int off = 0;
+    n = cnt;
     do {
-      piVar6 = *(int **)(iVar11 + *param_1);
-      if ((((-2 < piVar6[5]) && (cVar8 = (**(code **)(*piVar6 + 8))(piVar6), cVar8 != '\0')) &&
-          (cVar8 = (**(code **)(*piVar6 + 0xa0))(piVar6), cVar8 == '\0')) &&
-         ((*(byte *)((int)piVar6 + 0x66) & 2) == 0)) {
-        if (((uVar12 & 0xffffffff) != 0) && ((int)uVar10 < piVar6[5])) {
-          uVar12 = uVar12 - 1;
-          fn_8270D668(param_2);
+      Obj *o = *(Obj **)(off + (int)v->data);
+      if (o->prio >= -1 && o->vt->f8(o) != 0 && o->vt->fa0(o) == 0 && (o->flags & 2) == 0) {
+        if (pending != 0 && o->prio > prio) {
+          pending--;
+          fn_8270D668(c);
         }
-        if (((uint)param_2[0x15] < (uint)param_2[0x14]) && (param_2[0x13] == 0)) {
-          iVar2 = param_2[0x10];
-          iVar3 = param_2[0x11];
-          param_2[0x13] = 1;
+        if (c->sp > c->bound && c->depth == 0) {
+          void *s0 = c->s0;
+          void *s1 = c->s1;
+          c->depth = 1;
           do {
-            if ((uint)param_2[0x14] < 0x41) {
-              pvVar4 = *(void **)(param_2[param_2[0x14] + 0x15] + 0x20);
-              fn_8268CC00(auStack_80);
-              fn_8269A240(pvVar4,auStack_80);
-              param_2[0x10] = (int)auStack_80;
-              (**(code **)(*piVar1 + 0x6c))(piVar1,2);
-              (**(code **)(*(int *)param_2[param_2[0x14] + 0x15] + 0x60))
-                        ((int *)param_2[param_2[0x14] + 0x15],param_2);
-              (**(code **)(*piVar1 + 0x70))(piVar1);
-              param_2[param_2[0x14] + 0x15] = 0;
+            if (c->sp <= 0x40) {
+              char buf[0x20];
+              int t = *(int *)((char *)c->stk[c->sp - 1] + 0x20);
+              fn_8268CC00(buf);
+              fn_8269A240(t, buf);
+              c->s0 = buf;
+              dev->vt->f6c(dev, 2);
+              c->stk[c->sp - 1]->vt->f60(c->stk[c->sp - 1], c);
+              dev->vt->f70(dev);
+              c->stk[c->sp - 1] = 0;
             }
-            iVar5 = param_2[0x14];
-            param_2[0x14] = iVar5 - 1U;
-          } while ((uint)param_2[0x15] < iVar5 - 1U);
-          param_2[0x10] = iVar2;
-          param_2[0x11] = iVar3;
-          param_2[0x13] = param_2[0x13] + -1;
+            c->sp = c->sp - 1;
+          } while (c->sp > c->bound);
+          c->s0 = s0;
+          c->s1 = s1;
+          c->depth = c->depth - 1;
         }
-        if ((*(short *)(piVar6 + 0x19) == 0) || (param_2[0x13] != 0)) {
-          iVar2 = *piVar1;
-          uVar7 = (**(code **)(*piVar6 + 0xc))(piVar6);
-          (**(code **)(iVar2 + 0x2c))(piVar1,uVar7);
-          (**(code **)(*piVar6 + 0x60))(piVar6,param_2);
-          (**(code **)(*piVar1 + 0x30))(piVar1);
-        }
-        else {
-          fn_8270D570(param_2,piVar6);
-          uVar12 = uVar12 + 1;
-          uVar10 = (uint)*(ushort *)(piVar6 + 0x19);
+        if (o->grp == 0 || c->depth != 0) {
+          DevVT *dvt = dev->vt;
+          dvt->f2c(dev, o->vt->fc(o));
+          o->vt->f60(o, c);
+          dev->vt->f30(dev);
+        } else {
+          fn_8270D570(c, o);
+          pending++;
+          prio = o->grp;
         }
       }
-      uVar9 = uVar9 - 1;
-      iVar11 = iVar11 + 4;
-    } while (uVar9 != 0);
-    uVar9 = uVar12 & 0xffffffff;
-    while (uVar9 != 0) {
-      fn_8270D668(param_2);
-      uVar12 = uVar12 - 1;
-      uVar9 = uVar12;
+      n--;
+      off += 4;
+    } while (n != 0);
+    while (pending != 0) {
+      fn_8270D668(c);
+      pending--;
     }
   }
-  return;
 }

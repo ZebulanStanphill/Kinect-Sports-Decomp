@@ -1,84 +1,79 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8225F160();
-extern int fn_8225F3C0();
-extern void fn_82461C38();
-extern int fn_82461E68();
-extern int fn_8251FA58();
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
-extern void fn_8265CAA0();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82461B30(unsigned int r3)
+typedef struct Float3_82461B30 {
+    float x, y, z;
+} Float3_82461B30;
+
+typedef struct Object_82461B30 {
+    char pad0[0x4b];
+    char name[0x84 - 0x4b];
+    int owner;
+    char pad88[0x98 - 0x88];
+    Float3_82461B30 position;
+    float rotation[4];
+} Object_82461B30;
+
+typedef struct Handle_82461B30 {
+    Object_82461B30 *object;
+    void *control;
+} Handle_82461B30;
+
+typedef struct Spawner_82461B30 {
+    char pad0[4];
+    int owner;
+    char pad8[0x1b0 - 8];
+    char factory[0x1d8 - 0x1b0];
+    void *slots[1];
+} Spawner_82461B30;
+
+extern void *fn_8225F160(void);
+extern int fn_8225F3C0(void *settings);
+extern void fn_82461C38(__vector4 *position, int index, float *scale);
+extern void fn_82461E68(Handle_82461B30 *out, void *factory);
+extern void *fn_82587AC0(const char *name);
+extern void *fn_82529A38(void *type, Object_82461B30 *object, int flags);
+extern void fn_8265CAA0(void *p);
+extern int fn_8251FA58(void *control);
+extern const float lbl_821CA45C[2];
+
+static __forceinline void StoreFloat3(Float3_82461B30 *out, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v12, v13;
+    __stvewx(__vspltw(v, 0), out, 0);
+    __stvewx(__vspltw(v, 1), out, 4);
+    __stvewx(__vspltw(v, 2), out, 8);
+}
 
-    *(double *)((stack + (-64))) = (double)(f30);
-    *(double *)((stack + (-56))) = (double)(f31);
-    r28 = r3;
-    r3 = (unsigned int)fn_8225F160();
-    r3 = (unsigned int)fn_8225F3C0(r3);
-    r27 = r3;
-    r30 = 0;
-    if (((int)(r27) <= (int)(0))) goto L_82461C28;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r29 = r28 + (472);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f30 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_82461B74:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    if (((r11) != (0))) goto L_82461C18;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (96);
-    fn_82461C38(r3, r4, r5);
-    r4 = r28 + (432);
-    r3 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)fn_82461E68(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = 4;
-    r9 = 8;
-    v0 = *(const __vector4 *)(r11);
-    v13 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x2);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r11 = r31 + (152);
-    r3 = r31 + (75);
-    __stvewx(v13, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(4));
-    __stvewx(v0, (void *)(r11), (int)(8));
-    *(float *)(((char *)(r31) + (164))) = (float)(f31);
-    *(float *)(((char *)(r31) + (168))) = (float)(f31);
-    *(float *)(((char *)(r31) + (172))) = (float)(f31);
-    *(float *)(((char *)(r31) + (176))) = (float)(f30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = 0;
-    r4 = r31;
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    r11 = r3;
-    r3 = r31;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    fn_8265CAA0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    if (((r3) == (0))) goto L_82461C18;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_82461C18:
-    r30 = r30 + (1);
-    r29 = r29 + (4);
-    if (((int)(r30) < (int)(r27))) goto L_82461B74;
-L_82461C28:
-    f30 = (double)(*(const double *)((stack + (-64))));
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return;
+void fn_82461B30(Spawner_82461B30 *self)
+{
+    int count = fn_8225F3C0(fn_8225F160());
+    int i;
+
+    for (i = 0; i < count; i++) {
+        if (self->slots[i] == 0) {
+            __vector4 position;
+            float scale;
+            Handle_82461B30 handle;
+            Object_82461B30 *object;
+
+            fn_82461C38(&position, i, &scale);
+            fn_82461E68(&handle, self->factory);
+            object = handle.object;
+            StoreFloat3(&object->position, position);
+            object->rotation[0] = 0.0f;
+            object->rotation[1] = 0.0f;
+            object->rotation[2] = 0.0f;
+            object->rotation[3] = 1.0f;
+            object->owner = self->owner;
+            self->slots[i] = fn_82529A38(fn_82587AC0(object->name), object, 0);
+            fn_8265CAA0(object);
+            if (handle.control != 0) {
+                fn_8251FA58(handle.control);
+            }
+        }
+    }
 }

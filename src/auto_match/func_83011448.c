@@ -1,96 +1,113 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Info_83011448 {
+    char pad0[0x10];
+    unsigned int key;  /* 0x10 */
+    unsigned int type; /* 0x14 */
+} Info_83011448;
 
-extern void fn_8300F2C0();
-extern void fn_8300F848();
-extern int fn_83010658();
-extern int fn_83019E38();
+typedef struct Entry_83011448 {
+    int pad0;            /* 0x00 */
+    int pad4;            /* 0x04 */
+    Info_83011448 *info; /* 0x08 */
+    char padC[0x14 - 0xc];
+    unsigned int stamp; /* 0x14 */
+    char pad18[0x30 - 0x18];
+    int waits;          /* 0x30 */
+    unsigned int owner; /* 0x34 */
+} Entry_83011448;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Node_83011448 {
+    struct Node_83011448 *next; /* 0x00 */
+    int pad4;                   /* 0x04 */
+    Entry_83011448 *entry;      /* 0x08 */
+} Node_83011448;
 
-void fn_83011448(void *param_1,int param_2,void *param_3,char param_4)
+typedef struct Iter_83011448 {
+    Node_83011448 *node;
+    Node_83011448 *prev;
+} Iter_83011448;
 
+typedef struct List_83011448 {
+    Node_83011448 *head;     /* 0x00 */
+    Node_83011448 *tail;     /* 0x04 */
+    Node_83011448 *freeList; /* 0x08 */
+    int padC;                /* 0x0c */
+    int pad10;               /* 0x10 */
+    int count;               /* 0x14 */
+} List_83011448;
+
+typedef struct Scheduler_83011448 {
+    char pad0[0x50];
+    List_83011448 pending; /* 0x50 */
+    char pad68[0x70 - 0x68];
+    Node_83011448 *active; /* 0x70 */
+    char pad74[0x90 - 0x74];
+    unsigned int frame; /* 0x90 */
+} Scheduler_83011448;
+
+extern int fn_83010658(Scheduler_83011448 *self, Info_83011448 *info, void *position);
+extern int fn_83019E38(void *table, unsigned int key, Entry_83011448 **entry);
+extern void fn_8300F848(Scheduler_83011448 *self, Entry_83011448 *entry, int flags);
+extern void fn_8300F2C0(Scheduler_83011448 *self, Entry_83011448 *entry);
+
+static __forceinline Iter_83011448 EraseNode(List_83011448 *list, Iter_83011448 where)
 {
-  undefined4 *puVar1;
-  void *pvVar2;
-  void *pvVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  uint uVar7;
-  int iVar8;
-  int uStack_80;
-  undefined4 *puStack_78;
-  undefined4 *puStack_74;
-  
-  for (puVar1 = *(undefined4 **)((int)param_1 + 0x70); puVar1 != (undefined4 *)0x0;
-      puVar1 = (undefined4 *)*puVar1) {
-    iVar8 = puVar1[2];
-    pvVar2 = *(void **)(iVar8 + 8);
-    if (((((*(uint *)((int)pvVar2 + 0x14) & 0xff00000) != 0x300000) || (param_4 != '\0')) &&
-        ((param_2 == 0 || (param_2 == *(int *)(iVar8 + 0x34))))) &&
-       ((uVar7 = fn_83010658((int)param_1,pvVar2,param_3), (uVar7 & 0xff) == 0 &&
-        ((*(uint *)((int)pvVar2 + 0x14) & 0xffffff00) != 0x5010000)))) {
-      *(int *)(iVar8 + 0x30) = *(int *)(iVar8 + 0x30) + 1;
+    Iter_83011448 next;
+
+    next.node = where.node->next;
+    next.prev = where.prev;
+    if (where.node == list->head) {
+        list->head = next.node;
+    } else {
+        where.prev->next = next.node;
     }
-  }
-  puVar6 = *(undefined4 **)((int)param_1 + 0x50);
-  puVar1 = (undefined4 *)0x0;
-  while (puVar5 = puVar6, puVar5 != (undefined4 *)0x0) {
-    pvVar2 = (void *)puVar5[2];
-    pvVar3 = *(void **)((int)pvVar2 + 8);
-    if (((((*(uint *)((int)pvVar3 + 0x14) & 0xff00000) == 0x300000) && (param_4 == '\0')) ||
-        ((param_2 != 0 && (param_2 != *(int *)((int)pvVar2 + 0x34))))) ||
-       ((uVar7 = fn_83010658((int)param_1,pvVar3,param_3), (uVar7 & 0xff) != 0 ||
-        ((*(uint *)((int)pvVar3 + 0x14) & 0xffffff00) == 0x5010000)))) {
-      puVar6 = (undefined4 *)*puVar5;
-      puVar1 = puVar5;
+    if (where.node == list->tail) {
+        list->tail = where.prev;
     }
-    else {
-      uVar4 = *(undefined4 *)((int)pvVar3 + 0x10);
-      uStack_80 = CONCAT44(pvVar2,(*((unsigned int *)(&(uStack_80)) + 1)));
-      *(undefined4 *)((int)pvVar2 + 0x14) = *(undefined4 *)((int)param_1 + 0x90);
-      *(undefined4 *)((int)pvVar2 + 0x30) = 0;
-      iVar8 = fn_83019E38((int)param_1 + 0x70,uVar4,&uStack_80);
-      if (iVar8 != 1) {
-        fn_8300F848((int)param_1,pvVar2);
-        fn_8300F2C0(param_1,pvVar2);
-      }
-      puStack_78 = (undefined4 *)*puVar5;
-      if (puVar5 == *(undefined4 **)((int)param_1 + 0x50)) {
-        *(undefined4 **)((int)param_1 + 0x50) = puStack_78;
-      }
-      else {
-        *puVar1 = puStack_78;
-      }
-      if (puVar5 == *(undefined4 **)((int)param_1 + 0x54)) {
-        *(undefined4 **)((int)param_1 + 0x54) = puVar1;
-      }
-      uStack_80 = CONCAT44(puStack_78,puVar1);
-      *puVar5 = *(undefined4 *)((int)param_1 + 0x58);
-      *(undefined4 **)((int)param_1 + 0x58) = puVar5;
-      *(int *)((int)param_1 + 100) = *(int *)((int)param_1 + 100) + -1;
-      puVar6 = puStack_78;
-      puStack_74 = puVar1;
+    where.node->next = list->freeList;
+    list->freeList = where.node;
+    list->count--;
+    return next;
+}
+
+void fn_83011448(Scheduler_83011448 *self, unsigned int owner, void *position, unsigned char includeHeld)
+{
+    Node_83011448 *node;
+    Entry_83011448 *entry;
+    Info_83011448 *info;
+    Iter_83011448 it;
+
+    for (node = self->active; node != 0; node = node->next) {
+        entry = node->entry;
+        info = entry->info;
+        if (((info->type & 0x0ff00000) != 0x300000 || includeHeld) && (owner == 0 || owner == entry->owner) &&
+            !(unsigned char)fn_83010658(self, info, position) && (info->type & 0xffffff00) != 0x5010000) {
+            entry->waits++;
+        }
     }
-  }
-  return;
+    it.node = self->pending.head;
+    it.prev = 0;
+    while (it.node != 0) {
+        entry = it.node->entry;
+        info = entry->info;
+        if (((info->type & 0x0ff00000) != 0x300000 || includeHeld) && (owner == 0 || owner == entry->owner) &&
+            !(unsigned char)fn_83010658(self, info, position) && (info->type & 0xffffff00) != 0x5010000) {
+            {
+                Entry_83011448 *key;
+                unsigned int id;
+
+                id = info->key;
+                key = entry;
+                entry->stamp = self->frame;
+                entry->waits = 0;
+                if (fn_83019E38(&self->active, id, &key) != 1) {
+                    fn_8300F848(self, entry, 0);
+                    fn_8300F2C0(self, entry);
+                }
+            }
+            it = EraseNode(&self->pending, it);
+        } else {
+            it.prev = it.node;
+            it.node = it.node->next;
+        }
+    }
 }

@@ -1,114 +1,133 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XMemCpy();
-extern int fn_8251E4D0();
-extern void fn_825A8140();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+extern double __fsel(double test, double positive, double negative);
 
-void fn_825A7290(unsigned int r3)
+typedef struct Contact_825A7290 {
+    char pad0[0x2];
+    unsigned short id; /* 0x002 */
+    char pad4[0x48 - 0x4];
+    unsigned short flags; /* 0x048 */
+    char pad4a[0x260 - 0x4a];
+    float time; /* 0x260 */
+    char pad264[0x278 - 0x264];
+    float depth; /* 0x278 */
+    char pad27c[0x2a0 - 0x27c];
+    __vector4 point; /* 0x2a0 */
+    char pad2b0[0x560 - 0x2b0];
+} Contact_825A7290;
+
+typedef struct Clip_825A7290 {
+    char pad0[0x48];
+    int playing; /* 0x048 */
+    char pad4c[0xa0 - 0x4c];
+    Contact_825A7290 *begin; /* 0x0a0 */
+    Contact_825A7290 *end;   /* 0x0a4 */
+    char pada8[0x160 - 0xa8];
+    char events[0x100]; /* 0x160 */
+} Clip_825A7290;
+
+typedef struct Player_825A7290 {
+    char pad0[0x1c];
+    Clip_825A7290 *clip; /* 0x1c */
+} Player_825A7290;
+
+typedef struct Hit_825A7290 {
+    unsigned short id;    /* 0x00 */
+    unsigned short flags; /* 0x02 */
+    float time;           /* 0x04 */
+    float depth;          /* 0x08 */
+    float height;         /* 0x0c */
+    __vector4 point;      /* 0x10 */
+} Hit_825A7290;
+
+typedef struct Hits_825A7290 {
+    void *first; /* 0x00 */
+    void *last;  /* 0x04 */
+} Hits_825A7290;
+
+typedef struct State_825A7290 {
+    char pad0[0x10];
+    Player_825A7290 *player; /* 0x10 */
+    char pad14[0x2c - 0x14];
+    float lowest;       /* 0x2c */
+    Hits_825A7290 hits; /* 0x30 */
+    char pad38[0x40 - 0x38];
+    unsigned short hitCount; /* 0x40 */
+    char pad42[0x44 - 0x42];
+    char events[0x100]; /* 0x44 */
+} State_825A7290;
+
+typedef struct Animator_825A7290 {
+    char pad0[0x600];
+    State_825A7290 state; /* 0x600 */
+} Animator_825A7290;
+
+extern void fn_825A8140(State_825A7290 *state);
+extern Hit_825A7290 *fn_8251E4D0(Hits_825A7290 *hits);
+extern void XMemCpy(void *dst, const void *src, unsigned int size);
+
+static __forceinline int IsPlaying(Player_825A7290 *player)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    return player->clip != 0 ? player->clip->playing : 1;
+}
 
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    r28 = r3 + (1536);
-    r3 = r28;
-    fn_825A8140(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    if (((r11) == (0))) goto L_825A7410;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    if (((r11) == (0))) goto L_825A72D0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    goto L_825A72D4;
-L_825A72D0:
-    r11 = 1;
-L_825A72D4:
-    if (((r11) == (0))) goto L_825A7410;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (48))));
-    r10 = 0;
-    r9 = (unsigned int)&lbl_821954B0;
-    *(unsigned short *)(((char *)(r28) + (64))) = (unsigned short)(r10);
-    r29 = r28 + (48);
-    r10 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)(((char *)(r28) + (52))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    f30 = (double)(*(const float *)(((char *)(r10) + (528))));
-    f31 = f30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    if (((r10) == (0))) goto L_825A7318;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (160))));
-    goto L_825A731C;
-L_825A7318:
-    r10 = 0;
-L_825A731C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    if (((r11) == (0))) goto L_825A7330;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (164))));
-    goto L_825A7334;
-L_825A7330:
-    r11 = 0;
-L_825A7334:
-    if (((r10) == (0))) goto L_825A73E0;
-    if (((r11) == (0))) goto L_825A73E0;
-    if (((r10) >= (r11))) goto L_825A73E0;
-    r11 = r11 - r10;
-    r9 = 1376;
-    r11 = r11 + (-1);
-    r31 = r10 + (72);
-    r11 = (r11 / r9);
-    r30 = r11 + (1);
-L_825A7364:
-    r3 = r29;
-    r3 = (unsigned int)fn_8251E4D0(r3);
-    if (((r3) == (0))) goto L_825A73CC;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (-70))));
-    r10 = 600;
-    r9 = 16;
-    *(unsigned short *)((r3)) = (unsigned short)(r11);
-    r11 = (unsigned int)(*(const unsigned short *)((r31)));
-    *(unsigned short *)(((char *)(r3) + (2))) = (unsigned short)(r11);
-    r11 = (r11 & 0xFFFFu);
-    f0 = (double)(*(const float *)(((char *)(r31) + (536))));
-    r11 = (r11 & 0x1u);
-    *(float *)(((char *)(r3) + (4))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r31) + (560))));
-    *(float *)(((char *)(r3) + (8))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r31) + (560))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (604))));
-    f0 = (double)(float)(f0 - f13);
-    *(float *)(((char *)(r3) + (12))) = (float)(f0);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (600)));
-    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
-    if (((r11) == (0))) goto L_825A73CC;
-    f13 = (double)(float)(f31 - f0);
-    f0 = (f13 >= 0.0) ? f0 : f31;
-    f31 = ((double)(float)(f0));
-L_825A73CC:
-    r30 = r30 + (-1);
-    r31 = r31 + (1376);
-    if (((r30) != (0))) goto L_825A7364;
-    if (((f31) != (f30))) goto L_825A73E8;
-L_825A73E0:
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_825A73E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    *(float *)(((char *)(r28) + (44))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r4 = r11 + (352);
-    if (((r11) != (0))) goto L_825A7404;
-    r4 = 0;
-L_825A7404:
-    r5 = 256;
-    r3 = r28 + (68);
-    r3 = (unsigned int)XMemCpy(r3, r4, r5);
-L_825A7410:
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+static __forceinline Contact_825A7290 *Begin(Player_825A7290 *player)
+{
+    return player->clip != 0 ? player->clip->begin : 0;
+}
+
+static __forceinline Contact_825A7290 *End(Player_825A7290 *player)
+{
+    return player->clip != 0 ? player->clip->end : 0;
+}
+
+static __forceinline void *Events(Player_825A7290 *player)
+{
+    return player->clip != 0 ? player->clip->events : 0;
+}
+
+void fn_825A7290(Animator_825A7290 *self)
+{
+    State_825A7290 *state;
+    Hits_825A7290 *hits;
+    Contact_825A7290 *contact;
+    Contact_825A7290 *begin;
+    Contact_825A7290 *end;
+    Hit_825A7290 *hit;
+    float lowest;
+
+    state = &self->state;
+    fn_825A8140(state);
+    if (state->player == 0 || !IsPlaying(state->player)) {
+        return;
+    }
+    state->hitCount = 0;
+    hits = &state->hits;
+    hits->last = hits->first;
+    lowest = 10000.0f;
+    begin = Begin(state->player);
+    end = End(state->player);
+    if (begin != 0 && end != 0 && begin < end) {
+        for (contact = begin; contact < end; contact++) {
+            hit = fn_8251E4D0(hits);
+            if (hit != 0) {
+                hit->id = contact->id;
+                hit->flags = contact->flags;
+                hit->time = contact->time;
+                hit->depth = contact->depth;
+                hit->height = contact->depth - contact->point.vector4_f32[1];
+                hit->point = contact->point;
+                if (contact->flags & 1) {
+                    lowest = (float)__fsel(lowest - hit->height, hit->height, lowest);
+                }
+            }
+        }
+    }
+    if (lowest == 10000.0f) {
+        lowest = 0.0f;
+    }
+    state->lowest = lowest;
+    XMemCpy(state->events, Events(state->player), 0x100);
 }

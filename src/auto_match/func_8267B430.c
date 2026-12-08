@@ -1,23 +1,25 @@
-extern int fn_8268F6B8();
-extern unsigned int lbl_820054D0;
-extern unsigned int lbl_820054E8;
+typedef struct Obj_8267B430 {
+    void *vt;
+    int f4;
+    void *vt2;
+    void *f0c;
+    char sub10[1];
+} Obj_8267B430;
+extern char lbl_820054D0[];
+extern char lbl_820054E8[];
+extern void *fn_8268F6B8(void *self, void *a, int b, int c, int d);
 
-
-unsigned int * fn_8267B430(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+Obj_8267B430 *fn_8267B430(Obj_8267B430 *p, int a, int b)
 {
-  unsigned int uVar1;
-  
-  *param_1 = &lbl_820054E8;
-  param_1[1] = 0;
-  param_1[2] = &lbl_820054D0;
-  if (param_1 + 4 == (unsigned int *)0x0) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = fn_8268F6B8(param_1 + 4,param_1 + 2,param_3,param_2,1);
-  }
-  param_1[3] = uVar1;
-  return param_1;
-}
+    void *r;
 
+    p->vt = lbl_820054E8;
+    p->f4 = 0;
+    p->vt2 = lbl_820054D0;
+    if (p->sub10 != 0)
+        r = fn_8268F6B8(p->sub10, &p->vt2, b, a, 1);
+    else
+        r = 0;
+    p->f0c = r;
+    return p;
+}

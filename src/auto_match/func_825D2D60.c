@@ -1,58 +1,49 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Obj_825D2D60 Obj_825D2D60;
 
-extern unsigned int DAT_8327f894;
-extern void fn_8253F898();
-extern int fn_825A8768();
+typedef struct {
+    void *slots[4];
+    void (*f10)(Obj_825D2D60 *self, int owner, float a, float b);
+} Vtbl_825D2D60;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+struct Obj_825D2D60 {
+    Vtbl_825D2D60 *vt;
+};
 
-void fn_825D2D60(void *param_1,void *param_2)
+typedef struct {
+    char pad0[0x84];
+    Obj_825D2D60 *a;      /* 0x84 */
+    char pad88[0x9c - 0x88];
+    Obj_825D2D60 *b;      /* 0x9c */
+} Holder_825D2D60;
 
+extern void fn_8253F898(int param_1, int param_2);
+extern void fn_825A8768(int param_1);
+extern float lbl_821CC160;
+extern float lbl_8327F880[];
+
+void fn_825D2D60(int param_1, int param_2)
 {
-  int iVar1;
-  int *piVar2;
-  double dVar3;
-  double dVar4;
-  
-  fn_8253F898(param_1,param_2);
-  dVar4 = 0.0;
-  dVar3 = (double)*(float *)((int)param_2 + 0x828);
-  if (*(float *)((int)param_2 + 0x838) <= 0.0) {
-    dVar4 = (double)(*(float *)((int)param_2 + 0x820) * DAT_8327f894);
-  }
-  iVar1 = *(int *)((int)param_2 + 0x93c);
-  if (iVar1 != 0) {
-    piVar2 = *(int **)(iVar1 + 0x84);
-    if (piVar2 != (int *)0x0) {
-      (**(code **)(*piVar2 + 0x10))(dVar3,dVar4,piVar2,param_2);
+    Holder_825D2D60 *h;
+    float x;
+    float y;
+
+    fn_8253F898(param_1, param_2);
+    y = lbl_821CC160;
+    x = *(float *)(param_2 + 0x828);
+    if (*(float *)(param_2 + 0x838) <= y) {
+        y = *(float *)(param_2 + 0x820) * lbl_8327F880[5];
     }
-    piVar2 = *(int **)(iVar1 + 0x9c);
-    if (piVar2 != (int *)0x0) {
-      (**(code **)(*piVar2 + 0x10))(dVar3,dVar4,piVar2,param_2);
+    h = *(Holder_825D2D60 **)(param_2 + 0x93c);
+    if (h != 0) {
+        if (h->a != 0) {
+            h->a->vt->f10(h->a, param_2, x, y);
+        }
+        if (h->b != 0) {
+            h->b->vt->f10(h->b, param_2, x, y);
+        }
     }
-  }
-  if (*(int *)((int)param_1 + 0xb74) != 0) {
-    fn_825A8768(param_1);
-    *(undefined4 *)((int)param_1 + 0xb74) = 0;
-  }
-  return;
+    if (*(int *)(param_1 + 0xb74) != 0) {
+        fn_825A8768(param_1);
+        *(int *)(param_1 + 0xb74) = 0;
+    }
 }

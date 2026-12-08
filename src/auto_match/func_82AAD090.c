@@ -1,68 +1,74 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82A29A38();
-extern int fn_82AAC770();
-extern int fn_82AACDF0();
-extern unsigned int lbl_83160520;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct State_82AACDF0 State_82AACDF0;
 
+typedef struct Encoding_82AAD090 {
+    int size;
+    unsigned int extension;
+} Encoding_82AAD090;
 
-void fn_82AAD090(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int param_3,unsigned __int64 param_4,int *param_5)
+typedef union Token_82AAD090 {
+    unsigned int bits;
 
+    struct {
+        unsigned int reserved : 8;
+        unsigned int extension : 1;
+        unsigned int extended : 1;
+        unsigned int size : 6;
+        unsigned int reg : 16;
+    } field;
+} Token_82AAD090;
+
+extern unsigned int lbl_83160520[4];
+extern void fn_82A29A38(void);
+extern unsigned int fn_82AAC770(unsigned int format);
+extern unsigned int fn_82AACDF0(unsigned int token, State_82AACDF0 *state, int *size);
+
+void fn_82AAD090(unsigned int token, unsigned int relative, unsigned int flags, State_82AACDF0 *state,
+                 unsigned int **output)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  bool bVar6;
-  unsigned int *puVar7;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  
-  uVar1 = param_1 & 0xff0000;
-  puVar7 = (unsigned int *)*param_5;
-  if (uVar1 == 0xe40000) {
-    uVar5 = 0x3210;
-  }
-  else {
-    uVar5 = *(int *)(&lbl_83160520 + ((unsigned int)(uVar1 >> 0x14) & 0xc)) << 0xc |
-            *(int *)(&lbl_83160520 + ((unsigned int)((uVar1 >> 0x14) << 2) & 0xc)) << 8 |
-            *(int *)(&lbl_83160520 + ((unsigned int)((uVar1 >> 0x12) << 2) & 0xc)) << 4 |
-            *(unsigned int *)(&lbl_83160520 + ((unsigned int)uVar1 >> 0xe & 0xc));
-  }
-  uVar2 = fn_82AAC770(param_1 & 0xf000000);
-  uVar3 = fn_82AACDF0(param_1,param_4,&uStack_50);
-  bVar6 = false;
-  if (((param_1 & 0x2000) == 0x2000) &&
-     (((param_1 & 0xffffffff) >> 0x14 & 0x700 | param_1 & 0x1800) == 0x100)) {
-    if (((param_2 & 0xffffffff) >> 0x14 & 0x700 | param_2 & 0x1800) == 0xf00) {
-      uStack_4c = uStack_4c & 0xfff10000 | 0x10000;
-      if ((param_2 & 0x7ff) != 0) {
-        fn_82A29A38();
-      }
-      bVar6 = true;
-    }
-    else {
-      fn_82A29A38();
-    }
-  }
-  if (((uVar2 | param_3) == 0) && (uVar5 == 0x3210)) {
-    *puVar7 = ((unsigned int)bVar6 << 7 | uStack_50 & 0x3f) << 0x10 | uVar3 & 0xffff;
-  }
-  else {
-    *puVar7 = ((unsigned int)bVar6 << 7 | uStack_50 & 0x3f) << 0x10 | 0x400000 | uVar3 & 0xffff;
-    puVar7 = puVar7 + 1;
-    *puVar7 = uVar2 | param_3 | uVar5;
-  }
-  puVar4 = puVar7 + 1;
-  if (bVar6) {
-    *puVar4 = uStack_4c;
-    puVar4 = puVar7 + 2;
-  }
-  *param_5 = (int)puVar4;
-  return;
-}
+    unsigned int encoded = token & 0xff0000;
+    unsigned int *dst = *output;
+    unsigned int swizzle;
+    unsigned int reg;
+    unsigned int extra;
+    unsigned int hasExtension;
+    Encoding_82AAD090 encoding;
 
+    if (encoded != 0xe40000) {
+        unsigned int selectors = encoded >> 18;
+        swizzle = (lbl_83160520[selectors >> 4] << 12) | (lbl_83160520[(selectors >> 2) & 3] << 8) |
+                  (lbl_83160520[selectors & 3] << 4) | lbl_83160520[encoded >> 16 & 3];
+    } else {
+        swizzle = 0x3210;
+    }
+    extra = fn_82AAC770(token & 0xf000000) | flags;
+    reg = fn_82AACDF0(token, state, &encoding.size);
+    hasExtension = 0;
+    if ((token & 0x2000) == 0x2000 && (((token >> 20) & 0x700) | (token & 0x1800)) == 0x100) {
+        if ((((relative >> 20) & 0x700) | (relative & 0x1800)) != 0xf00) {
+            fn_82A29A38();
+        } else {
+            encoding.extension = (encoding.extension & 0xfff10000) | 0x10000;
+            if (relative & 0x7ff) {
+                fn_82A29A38();
+            }
+            hasExtension = 1;
+        }
+    }
+    if (extra == 0 && swizzle == 0x3210) {
+        Token_82AAD090 word;
+        word.bits = reg;
+        word.field.reserved = 0;
+        word.field.size = encoding.size;
+        word.field.extension = hasExtension;
+        word.field.extended = 0;
+        *dst = word.bits;
+    } else {
+        *dst = (reg & 0xffff) | (((encoding.size & 0x3f) | (hasExtension << 7)) << 16) | 0x400000;
+        *++dst = extra | swizzle;
+    }
+    ++dst;
+    if (hasExtension) {
+        *dst++ = encoding.extension;
+    }
+    *output = dst;
+}

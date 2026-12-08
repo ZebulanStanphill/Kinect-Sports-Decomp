@@ -1,112 +1,161 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XMemCpy();
-extern int fn_8251E4D0();
-extern void fn_82599808();
-extern int fn_825D0598();
-extern void fn_825D2CA8();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_8261C680(unsigned int r3, unsigned int r4)
+typedef struct Matrix_8261C680 {
+    __vector4 r[4];
+} Matrix_8261C680;
+
+typedef struct Record_8261C680 {
+    int id;
+    unsigned char size; /* 0x4 */
+} Record_8261C680;
+
+typedef struct Records_8261C680 {
+    int count;
+    Record_8261C680 first; /* 0x4 */
+} Records_8261C680;
+
+struct Node_8261C680;
+
+typedef struct Attachment_8261C680 {
+    char pad[0x24];
+    void *anchor; /* 0x24 */
+} Attachment_8261C680;
+
+typedef struct Root_8261C680 {
+    char pad[0x10];
+    Attachment_8261C680 *attachment; /* 0x10 */
+} Root_8261C680;
+
+typedef struct NodeVtbl_8261C680 {
+    char pad[0x1c];
+    Root_8261C680 *(*getRoot)(struct Node_8261C680 *self); /* 0x1c */
+    char pad20[0x2c - 0x20];
+    void *(*getAnchor)(struct Node_8261C680 *self); /* 0x2c */
+    char pad30[0x44 - 0x30];
+    Records_8261C680 *(*getRecords)(struct Node_8261C680 *self); /* 0x44 */
+} NodeVtbl_8261C680;
+
+typedef struct Entry_8261C680 {
+    struct Node_8261C680 *node; /* 0x0 */
+    int pad4;
+    Matrix_8261C680 *transform; /* 0x8 */
+    char padc[0x1a0 - 0xc];
+} Entry_8261C680;
+
+typedef struct List_8261C680 {
+    Entry_8261C680 *data;
+    int count;
+} List_8261C680;
+
+typedef struct Node_8261C680 {
+    NodeVtbl_8261C680 *vt;
+    char pad[0x94];
+    List_8261C680 children; /* 0x98 */
+} Node_8261C680;
+
+typedef struct Queue_8261C680 {
+    char pad[0xc];
+    unsigned short elemSize; /* 0xc */
+} Queue_8261C680;
+
+typedef struct Events_8261C680 {
+    char pad[0xc];
+    Queue_8261C680 queue; /* 0xc */
+} Events_8261C680;
+
+typedef struct Scene_8261C680 {
+    char pad[0xcec];
+    char anchors[0xd18 - 0xcec]; /* 0xcec */
+    Events_8261C680 events;      /* 0xd18 */
+} Scene_8261C680;
+
+typedef struct Event_8261C680 {
+    Record_8261C680 *record;
+    void *entry;
+} Event_8261C680;
+
+typedef struct Object_8261C680 {
+    char pad[0x40];
+    char state[0x8c0 - 0x40]; /* 0x40 */
+    Node_8261C680 *node;      /* 0x8c0 */
+} Object_8261C680;
+
+extern void fn_82599808(void *state);
+extern void fn_825D0598(void *anchors, void *anchor, Object_8261C680 *owner, __vector4 offset);
+extern void *fn_8251E4D0(Queue_8261C680 *queue);
+extern void XMemCpy(void *dst, const void *src, unsigned int size);
+extern void fn_825D2CA8(Events_8261C680 *events, List_8261C680 *list);
+
+static __forceinline __vector4 TransformOrigin(Matrix_8261C680 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v6, v7, v8, v9, v10, v11, v12, v13, v67, v76, v77;
-    unsigned int ctr = 0;
+    __vector4 r, zero, mask;
 
-    r27 = r3;
-    r3 = r3 + (64);
-    r26 = r4;
-    fn_82599808(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (2240))));
-    if (((r3) == (0))) goto L_8261C6BC;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_8261C6C0;
-L_8261C6BC:
-    r3 = 0;
-L_8261C6C0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r4) == (0))) goto L_8261C6E0;
-    v1 = v77;
-    r5 = r27;
-    r3 = r26 + (3308);
-    r3 = (unsigned int)fn_825D0598(r3, r4, r5);
-L_8261C6E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (2240))));
-    r28 = r11 + (152);
-    if (((r28) == (0))) goto L_8261C788;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    if (((int)(r11) <= (int)(0))) goto L_8261C788;
-    r30 = 0;
-    r29 = r11;
-L_8261C700:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r31 = r11 + r30;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r30))));
-    if (((r3) == (0))) goto L_8261C77C;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r3;
-    if (((r4) == (0))) goto L_8261C77C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = 48;
-    r9 = 32;
-    v6 = __vspltw(v76, 0x2);
-    r8 = 16;
-    v7 = __vspltw(v76, 0x1);
-    v8 = __vspltw(v76, 0x0);
-    v12 = v67;
-    v0 = v77;
-    r5 = r27;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r3 = r26 + (3308);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v11 = __vmaddfp(v10, v6, v11);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v13 = *(const __vector4 *)(r11);
-    v11 = __vmaddfp(v7, v9, v11);
-    v13 = __vmaddfp(v8, v13, v11);
-    v1 = __vsel(v13, v0, v12);
-    r3 = (unsigned int)fn_825D0598(r3, r4, r5);
-L_8261C77C:
-    r29 = r29 + (-1);
-    r30 = r30 + (416);
-    if (((r29) != (0))) goto L_8261C700;
-L_8261C788:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (2240))));
-    r28 = r26 + (3352);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (68))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_8261C7EC;
-    r31 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3 + (4);
-    if (((int)(r31) <= (int)(0))) goto L_8261C7EC;
-    r29 = r28 + (12);
-L_8261C7BC:
-    r11 = 0;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r30);
-    r3 = r29;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_8251E4D0(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (80);
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (12))));
-    r3 = (unsigned int)XMemCpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (4))));
-    r31 = r31 + (-1);
-    r30 = r11 + r30;
-    if (((r31) != (0))) goto L_8261C7BC;
-L_8261C7EC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (2240))));
-    r3 = r28;
-    r4 = r11 + (152);
-    fn_825D2CA8(r3, r4);
-    return v1;
+    r = __vmaddfp(m.r[2], __vspltw(__VMXGetReg(76), 2), m.r[3]);
+    r = __vmaddfp(__vspltw(__VMXGetReg(76), 1), m.r[1], r);
+    r = __vmaddfp(__vspltw(__VMXGetReg(76), 0), m.r[0], r);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(r, zero, mask);
+}
+
+void fn_8261C680(Object_8261C680 *self, Scene_8261C680 *scene)
+{
+    Node_8261C680 *node;
+    Root_8261C680 *root;
+    void *anchor;
+    List_8261C680 *list;
+    int count;
+    int i;
+    Records_8261C680 *records;
+    Events_8261C680 *events;
+
+    fn_82599808(self->state);
+    node = self->node;
+    root = node != 0 ? node->vt->getRoot(node) : 0;
+    anchor = root->attachment->anchor;
+    if (anchor != 0) {
+        fn_825D0598(scene->anchors, anchor, self, __VMXGetReg(77));
+    }
+    list = &self->node->children;
+    if (list != 0 && (count = list->count) > 0) {
+        for (i = 0; i < count; i++) {
+            Entry_8261C680 *entry = &list->data[i];
+            Node_8261C680 *child = entry->node;
+
+            if (child != 0) {
+                anchor = child->vt->getAnchor(child);
+                if (anchor != 0) {
+                    fn_825D0598(scene->anchors, anchor, self,
+                                TransformOrigin(*entry->transform));
+                }
+            }
+        }
+    }
+    events = &scene->events;
+    records = self->node->vt->getRecords(self->node);
+    if (records != 0) {
+        int n = records->count;
+        Record_8261C680 *rec = &records->first;
+        int j;
+
+        for (j = 0; j < n; j++) {
+            Event_8261C680 ev;
+            Queue_8261C680 *queue = &events->queue;
+            void *dst;
+
+            ev.record = rec;
+            ev.entry = 0;
+            dst = fn_8251E4D0(queue);
+            XMemCpy(dst, &ev, queue->elemSize);
+            rec = (Record_8261C680 *)((char *)rec + rec->size);
+        }
+    }
+    fn_825D2CA8(events, &self->node->children);
 }

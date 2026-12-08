@@ -1,133 +1,88 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Value_82745C98 {
+    unsigned char type;
+    char pad[15];
+} Value_82745C98;
 
-extern int fn_82695468();
-extern void fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern void fn_82696330();
-extern int fn_82696958();
-extern void fn_82743730();
-extern void fn_82743CD8();
-extern int fn_827459D8();
+typedef struct Point_82745C98 {
+    double x;
+    double y;
+} Point_82745C98;
 
-void fn_82745C98(void *param_1)
+typedef struct Call_82745C98 {
+    char pad0[4];
+    unsigned char *result;
+    char *self;
+    char pad1[12];
+    void *env;
+    int argc;
+} Call_82745C98;
 
+extern unsigned char fn_82695468(Call_82745C98 *call, int type);
+extern void fn_826954C0(Call_82745C98 *call, const char *name, int a, int b);
+extern void *fn_826957D0(Call_82745C98 *call, unsigned int index);
+extern void fn_826959C8(unsigned char *value);
+extern void fn_82696330(Value_82745C98 *value);
+extern char *fn_82696958(void *value, void *env);
+extern void fn_82743730(void *env, char *object, Value_82745C98 *values);
+extern void fn_82743CD8(char *object, void *env, Point_82745C98 *point);
+extern void fn_827459D8(char *rectangle, void *env, Point_82745C98 *bounds);
+extern const double lbl_82005710;
+
+void fn_82745C98(Call_82745C98 *call)
 {
-  undefined4 uVar1;
-  bool bVar2;
-  undefined8 uVar3;
-  int iVar5;
-  uint uVar6;
-  longlong lVar4;
-  int iVar7;
-  double *pdVar8;
-  undefined1 *puVar9;
-  undefined1 uVar11;
-  undefined1 *puVar10;
-  longlong lVar12;
-  double dStack_70;
-  double dStack_68;
-  double dStack_60;
-  double dStack_58;
-  double dStack_50;
-  double dStack_48;
-  char acStack_40 [16];
-  char cStack_30;
-  undefined1 auStack_20 [8];
-  
-  if (*(int *)((int)param_1 + 0x1c) < 1) {
-    return;
-  }
-  uVar1 = *(undefined4 *)((int)param_1 + 0x18);
-  uVar3 = fn_826957D0(param_1,0);
-  iVar5 = fn_82696958(uVar3,uVar1);
-  if (iVar5 == 0) {
-    return;
-  }
-  uVar6 = fn_82695468(param_1,0x11);
-  if ((uVar6 & 0xff) == 0) {
-    fn_826954C0(param_1,"Rectangle");
-    return;
-  }
-  lVar4 = (ulonglong)*(uint *)((int)param_1 + 8) - 0x10;
-  if ((ulonglong)*(uint *)((int)param_1 + 8) == 0) {
-    lVar4 = 0;
-  }
-  pdVar8 = &dStack_50;
-  dStack_60 = 0.0;
-  lVar12 = 2;
-  dStack_58 = 0.0;
-  dStack_50 = 0.0;
-  dStack_48 = 0.0;
-  do {
-    pdVar8 = pdVar8 + 2;
-    *(undefined1 *)pdVar8 = 0;
-    lVar12 = lVar12 + -1;
-  } while (lVar12 != 0);
-  fn_827459D8(lVar4,*(undefined4 *)((int)param_1 + 0x18),&dStack_60);
-  fn_82743730(*(int *)((int)param_1 + 0x18),iVar5,(int)acStack_40);
-  iVar7 = (**(code **)(*(int *)(iVar5 + 0x10) + 8))(iVar5 + 0x10);
-  if (iVar7 == 0x10) {
-LAB_82745dec:
-    fn_82743CD8(iVar5,*(int *)((int)param_1 + 0x18),&dStack_70);
-    if (dStack_70 == dStack_50) {
-      dStack_70 = dStack_70 + 1.0;
+    Point_82745C98 point;
+    Point_82745C98 bounds[2];
+    Value_82745C98 values[2];
+    void *env;
+    char *object;
+    char *rectangle;
+    int i;
+    unsigned char included;
+    unsigned char *result;
+    Value_82745C98 *value;
+
+    if (call->argc <= 0)
+        return;
+    env = call->env;
+    object = fn_82696958(fn_826957D0(call, 0), env);
+    if (!object)
+        return;
+    if (!fn_82695468(call, 0x11)) {
+        fn_826954C0(call, "Rectangle", 0, 0);
+        return;
     }
-    if (dStack_68 == dStack_48) {
-      dStack_68 = dStack_68 + 1.0;
+    rectangle = call->self ? call->self - 0x10 : 0;
+    bounds[0].x = lbl_82005710;
+    bounds[0].y = lbl_82005710;
+    bounds[1].x = lbl_82005710;
+    bounds[1].y = lbl_82005710;
+    for (i = 0; i < 2; ++i)
+        values[i].type = 0;
+    fn_827459D8(rectangle, call->env, bounds);
+    fn_82743730(call->env, object, values);
+    if ((*(int (***)(void *))(object + 0x10))[2](object + 0x10) != 16) {
+        unsigned char first = values[0].type == 0 || values[0].type == 10;
+        if (first || (unsigned char)(values[1].type == 0 || values[1].type == 10)) {
+            value = values + 2;
+            for (i = 1; i >= 0; --i)
+                fn_82696330(--value);
+            return;
+        }
     }
-    if ((((dStack_50 < dStack_70) || (dStack_70 < dStack_60)) || (dStack_48 < dStack_68)) ||
-       (uVar11 = 1, dStack_68 < dStack_58)) {
-      uVar11 = 0;
-    }
-    puVar9 = *(undefined1 **)((int)param_1 + 4);
-    fn_826959C8(puVar9);
-    puVar9[4] = uVar11;
-    puVar10 = auStack_20;
-    *puVar9 = 2;
-    lVar4 = 1;
-    do {
-      puVar10 = puVar10 + -0x10;
-      fn_82696330(puVar10);
-      lVar4 = lVar4 + -1;
-    } while (-1 < lVar4);
-  }
-  else {
-    if ((acStack_40[0] == '\0') || (bVar2 = false, acStack_40[0] == '\n')) {
-      bVar2 = true;
-    }
-    if (!bVar2) {
-      if ((cStack_30 == '\0') || (bVar2 = false, cStack_30 == '\n')) {
-        bVar2 = true;
-      }
-      if (!bVar2) goto LAB_82745dec;
-    }
-    puVar9 = auStack_20;
-    lVar4 = 1;
-    do {
-      puVar9 = puVar9 + -0x10;
-      fn_82696330(puVar9);
-      lVar4 = lVar4 + -1;
-    } while (-1 < lVar4);
-  }
-  return;
+
+    fn_82743CD8(object, call->env, &point);
+    if (bounds[1].x == point.x)
+        point.x += 1.0;
+    if (point.y == bounds[1].y)
+        point.y += 1.0;
+    included =
+        point.x <= bounds[1].x && point.x >= bounds[0].x && point.y <= bounds[1].y && point.y >= bounds[0].y;
+    result = call->result;
+    fn_826959C8(result);
+    value = values + 2;
+    result[4] = included;
+
+    result[0] = 2;
+    for (i = 1; i >= 0; --i)
+        fn_82696330(--value);
 }

@@ -1,126 +1,120 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern int fn_825279F8();
-extern int fn_82528948();
-extern int fn_82528FA8();
-extern int fn_8252A1B0();
-extern unsigned int lbl_821CA460;
-extern unsigned int stack0x00000020;
-extern unsigned int stack0x00000030;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern V16 vectorConditionalSelect();
-extern V16 vectorMultiplyAddFloatingPoint();
-extern void *memcpy(void *, const void *, unsigned int);
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-void fn_82441D38(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
+typedef struct Matrix_82441D38 {
+    __vector4 r[4];
+} Matrix_82441D38;
 
+typedef struct Frame_82441D38 {
+    char pad0[0x50];
+    Matrix_82441D38 world; /* 0x50 */
+} Frame_82441D38;
+
+typedef struct Vec3_82441D38 {
+    float x;
+    float y;
+    float z;
+} Vec3_82441D38;
+
+typedef struct Mover_82441D38 {
+    char pad0[0x60];
+    __vector4 previous; /* 0x60 */
+    __vector4 target;   /* 0x70 */
+    char pad80[0xf0];
+    int moving; /* 0x170 */
+    char pad174[0x44];
+    Frame_82441D38 *frame; /* 0x1b8 */
+    char pad1BC[0x14];
+    int users; /* 0x1d0 */
+    char pad1D4[0xc];
+    int flags[2]; /* 0x1e0 */
+} Mover_82441D38;
+
+typedef struct Name_82441D38 {
+    const char *text; /* 0x00 */
+} Name_82441D38;
+
+typedef struct Entry_82441D38 {
+    Mover_82441D38 *mover; /* 0x00 */
+    Name_82441D38 name;    /* 0x04 */
+    char pad8[0x24];
+    int used; /* 0x2c */
+} Entry_82441D38;
+
+typedef struct Self_82441D38 {
+    char pad0[0x4];
+    Entry_82441D38 *entry; /* 0x04 */
+} Self_82441D38;
+
+extern Mover_82441D38 *fn_82528FA8(void *scene, Name_82441D38 *name, const float *orientation,
+                                   Vec3_82441D38 *position, float scale, int flags);
+extern int fn_825279F8(Mover_82441D38 *self);
+extern void fn_82528948(Mover_82441D38 *self);
+extern void fn_8252A1B0(Mover_82441D38 *self, const void *v, int flag);
+
+static __forceinline __vector4 Vector3Transform(__vector4 v, Matrix_82441D38 m)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int in_r0;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs38 [16];
-  unsigned char in_vs39 [16];
-  unsigned char in_vs40 [16];
-  unsigned char in_vs41 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  unsigned char auVar9 [16];
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  unsigned int in_register_00010430;
-  unsigned int in_register_00010434;
-  unsigned int in_register_00010438;
-  unsigned int in_vr67;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  
-  piVar1 = *(int **)(param_1 + 4);
-  puVar3 = (unsigned int *)((unsigned int)(&stack0x00000020 + in_r0) & 0xfffffff0);
-  *puVar3 = in_register_00010010;
-  puVar3[1] = in_register_00010014;
-  puVar3[2] = in_register_00010018;
-  puVar3[3] = in_vr1;
-  if (piVar1[1] != 0) {
-    iVar2 = *piVar1;
-    uStack00000030 = param_3;
-    uStack00000038 = param_4;
-    if (iVar2 == 0) {
-      puVar3 = *(unsigned int **)(param_1 + 4);
-      uVar5 = fn_82528FA8((double)lbl_821CA460,param_2,puVar3 + 1,&stack0x00000020,
-                                &stack0x00000030,param_5,0);
-      *puVar3 = uVar5;
-      lVar8 = 2;
-      puVar7 = (unsigned int *)(**(int **)(param_1 + 4) + 0x1dc);
-      do {
-        puVar4 = puVar7 + 1;
-        puVar7 = puVar7 + 1;
-        *puVar7 = *puVar4 | 2;
-        lVar8 = lVar8 + -1;
-      } while (lVar8 != 0);
-    }
-    else {
-      iVar6 = fn_825279F8(iVar2);
-      if ((iVar6 == 0) || (iVar6 == 3)) {
-        puVar3 = (unsigned int *)(in_r0 + iVar2 + 0x70 & 0xfffffff0);
-        *puVar3 = in_register_00010010;
-        puVar3[1] = in_register_00010014;
-        puVar3[2] = in_register_00010018;
-        puVar3[3] = in_vr1;
-      }
-      else {{ V16 _vt0 = vectorMultiplyAddFloatingPoint(in_vs43,in_vs38,in_vs45); memcpy(auVar9, &_vt0, 16); }{ V16 _vt1 = vectorMultiplyAddFloatingPoint(in_vs39,in_vs42,auVar9); memcpy(auVar9, &_vt1, 16); }{ V16 _vt2 = vectorMultiplyAddFloatingPoint(in_vs40,in_vs41,auVar9); memcpy(auVar9, &_vt2, 16); }
-        vectorConditionalSelect(auVar9,in_vs32,in_vs44);
-        puVar3 = (unsigned int *)(in_r0 + iVar2 + 0x70 & 0xfffffff0);
-        *puVar3 = in_register_00010430;
-        puVar3[1] = in_register_00010434;
-        puVar3[2] = in_register_00010438;
-        puVar3[3] = in_vr67;
-      }
-      puVar3 = (unsigned int *)(in_r0 + iVar2 + 0x70 & 0xfffffff0);
-      uVar5 = *puVar3;
-      uVar10 = puVar3[1];
-      uVar11 = puVar3[2];
-      uVar12 = puVar3[3];
-      *(unsigned int *)(iVar2 + 0x170) = 0;
-      puVar3 = (unsigned int *)(iVar2 + 0x60U & 0xfffffff0);
-      *puVar3 = uVar5;
-      puVar3[1] = uVar10;
-      puVar3[2] = uVar11;
-      puVar3[3] = uVar12;
-      fn_82528948(iVar2);
-      fn_8252A1B0(**(unsigned int **)(param_1 + 4),&stack0x00000030,0);
-    }
-    piVar1 = *(int **)(param_1 + 4);
-    iVar2 = piVar1[0xb];
-    if (*piVar1 != 0) {
-      iVar6 = *(int *)(*piVar1 + 0x1d0);
-      if (iVar6 == iVar2) {
-        if (iVar2 == 0) {
-          iVar6 = iVar6 + 1;
-        }
-        else {
-          iVar6 = iVar6 + -1;
-        }
-        *(int *)(*piVar1 + 0x1d0) = iVar6;
-      }
-    }
-    *(int *)(*(int *)(param_1 + 4) + 0x2c) = iVar2;
-  }
-  return;
+    __vector4 x, y, z, result;
+
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
 }
 
+void fn_82441D38(Self_82441D38 *self, void *scene, __vector4 position, Vec3_82441D38 velocity)
+{
+    Mover_82441D38 *mover;
+    int i;
+
+    if (self->entry->name.text == 0) {
+        return;
+    }
+    mover = self->entry->mover;
+    if (mover == 0) {
+        Entry_82441D38 *entry = self->entry;
+
+        entry->mover = fn_82528FA8(scene, &entry->name, (const float *)&position, &velocity, 1.0f, 0);
+        for (i = 0; i < 2; i++) {
+            self->entry->mover->flags[i] |= 2;
+        }
+    } else {
+        int state = fn_825279F8(mover);
+
+        if (state != 0 && state != 3) {
+            __vector4 t, zero, mask;
+            t = Vector3Transform(position, mover->frame->world);
+            mask = __VMXGetReg(67);
+            zero = __VMXGetReg(77);
+            mover->target = __vsel(t, zero, mask);
+        } else {
+            mover->target = position;
+        }
+        mover->previous = mover->target;
+        mover->moving = 0;
+        fn_82528948(mover);
+        fn_8252A1B0(self->entry->mover, &velocity, 0);
+    }
+    {
+        Entry_82441D38 *entry = self->entry;
+        int used = entry->used;
+
+        if ((int)entry->mover != 0 && entry->mover->users == used) {
+            if (used == 0) {
+                entry->mover->users++;
+            } else {
+                entry->mover->users--;
+            }
+        }
+        self->entry->used = used;
+    }
+}

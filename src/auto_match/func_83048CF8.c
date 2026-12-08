@@ -1,21 +1,16 @@
 extern float lbl_8200DFF4;
-extern unsigned int lbl_821AAD20;
-
-
-double fn_83048CF8(int param_1)
-
+typedef struct { char p0[0x20]; unsigned int a20; unsigned int a24; } Sub;
+typedef struct { char p0[0x6c]; Sub *s6c; char p70[0x64]; unsigned short c; } Inner;
+typedef struct { char p0[8]; Inner *in; char pc[0x20]; unsigned int a2c; char p30[0x1c]; unsigned int a4c; unsigned int a50; } Obj;
+float fn_83048CF8(Obj *o)
 {
-  unsigned short uVar1;
-  int iVar2;
-  
-  uVar1 = *(unsigned short *)(*(int *)(param_1 + 8) + 0xd4);
-  iVar2 = *(int *)(*(int *)(param_1 + 8) + 0x6c);
-  if (uVar1 == 0) {
-    return (double)lbl_821AAD20;
+  unsigned int n = o->in->c;
+  Sub *s = o->in->s6c;
+  if (n == 0) {
+    return 0.0f;
   }
-  return (double)(((((float)(unsigned int)(*(int *)(param_1 + 0x50) - *(int *)(param_1 + 0x4c)) *
-                     (float)(__int64)(int)(uVar1 - 1) + (float)*(unsigned int *)(param_1 + 0x2c)) /
-                   (float)(*(unsigned int *)(iVar2 + 0x24) >> 3 & 0x1f)) * lbl_8200DFF4) /
-                 (float)*(unsigned int *)(iVar2 + 0x20));
+  return (((((float)(__int64)(unsigned int)(o->a50 - o->a4c) *
+                     (float)(__int64)(int)(n - 1) + (float)o->a2c) /
+                   (float)(s->a24 >> 3 & 0x1f)) * lbl_8200DFF4) /
+                 (float)s->a20);
 }
-

@@ -1,43 +1,25 @@
-extern int fn_82381BC0();
-extern int fn_8243DAE0();
-extern int fn_82552AD8();
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-
-
-void fn_8243D6E0(unsigned __int64 param_1,int param_2,unsigned int param_3,unsigned __int64 param_4)
-
-{
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  __int64 lVar4;
-  int aiStack_50 [2];
-  int iStack_48;
-  int iStack_44;
-  
-  puVar2 = *(unsigned int **)(param_2 + 4);
-  uVar3 = 0;
-  if ((int)(puVar2[1] - *puVar2) / 0x30 != 0) {
-    lVar4 = 0;
-    param_2 = param_3;
-    do {
-      fn_8243DAE0(&iStack_48,(unsigned __int64)*puVar2 + lVar4 + 0x1c,&param_2);
-      iVar1 = iStack_44;
-      aiStack_50[0] = iStack_48;
-      while (aiStack_50[0] != iVar1) {
-        if (*(int *)(*(int *)(aiStack_50[0] + 0x10) + 0x30) == 2) {
-          fn_82552AD8(param_1,(unsigned __int64)*(unsigned int *)(*(int *)(aiStack_50[0] + 0x10) + 0x3c) *
-                                    0xc + (unsigned __int64)*(unsigned int *)(*(int *)(param_2 + 4) + 0x14),param_4
-                           );
-        }
-        fn_82381BC0(aiStack_50);
-      }
-      puVar2 = *(unsigned int **)(param_2 + 4);
-      uVar3 = uVar3 + 1;
-      lVar4 = lVar4 + 0x30;
-    } while (uVar3 < (unsigned int)((int)(puVar2[1] - *puVar2) / 0x30));
-  }
-  return;
+typedef struct { char pad[0x1c]; unsigned tree[5]; } Item_8243D6E0;
+typedef struct { Item_8243D6E0 *first,*last,*cap; unsigned pad[2]; char *data; } Storage_8243D6E0;
+typedef struct { unsigned vt; Storage_8243D6E0 *storage; } Owner_8243D6E0;
+typedef struct { unsigned first,last; } Pair_8243D6E0;
+extern void fn_8243DAE0(Pair_8243D6E0*,unsigned*,unsigned*);
+extern void fn_82381BC0(unsigned*);
+extern void fn_82552AD8(char*,unsigned,float);
+static __forceinline int neq_8243D6E0(unsigned a,unsigned b) { if(a!=b) return 1; return 0; }
+void fn_8243D6E0(Owner_8243D6E0 *self,unsigned key,unsigned arg,float delta) {
+ struct { unsigned it[2]; Pair_8243D6E0 range; } frame;
+ unsigned i=0; unsigned off=0;
+ if(self->storage->last-self->storage->first!=0) {
+  do {
+   unsigned end; unsigned payload;
+   fn_8243DAE0(&frame.range,(unsigned *)((char *)self->storage->first+off+0x1c),&key);
+   frame.it[0]=frame.range.first; end=frame.range.last;
+   while(neq_8243D6E0(frame.it[0],end)) {
+    payload=*(unsigned *)(frame.it[0]+0x10);
+    if(*(int *)(payload+0x30)==2) fn_82552AD8(self->storage->data+*(unsigned *)(payload+0x3c)*12,arg,delta);
+    fn_82381BC0(frame.it);
+   }
+   i++; off+=0x30;
+  } while(i<(unsigned)(self->storage->last-self->storage->first));
+ }
 }
-

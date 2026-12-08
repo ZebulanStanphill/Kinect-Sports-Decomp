@@ -1,252 +1,190 @@
-#include "xdk/vectorintrinsics.h"
+/* Advances the lightning bolts and the three lists of sparks of an effect by dt, frees the ones
+   whose time is over, and registers the draw callback for every active screen while any is left. */
+#include <math.h>
 
-extern int __restfpr_23();
-extern int fn_82520780();
-extern int fn_82522DF8();
-extern int fn_82522ED8();
-extern int fn_82560690();
-extern unsigned int fn_825F9C50[];
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float lbl_831DB304;
-extern unsigned int lbl_83265A28[];
-extern unsigned int lbl_8326B350[];
-extern float ltcg_pool_0_0f;
+typedef struct Point_825F98C8 {
+    float startX;                /* 0x00 */
+    float startY;                /* 0x04 */
+    float x;                     /* 0x08 */
+    float y;                     /* 0x0c */
+    float speedX;                /* 0x10 */
+    float speedY;                /* 0x14 */
+    struct Point_825F98C8 *next; /* 0x18 */
+} Point_825F98C8;
 
-void fn_825F98C8(unsigned int r3, double f1)
+typedef struct Bolt_825F98C8 {
+    int unused00;
+    float time;  /* 0x04 */
+    float life;  /* 0x08 */
+    float delay; /* 0x0c */
+    float start; /* 0x10 */
+    float scale; /* 0x14 */
+    int unused18;
+    Point_825F98C8 *points;     /* 0x1c */
+    struct Bolt_825F98C8 *next; /* 0x20 */
+} Bolt_825F98C8;
+
+typedef struct Spark_825F98C8 {
+    int unused00;
+    float time; /* 0x04 */
+    float life; /* 0x08 */
+    char pad0c[0x1c];
+    struct Spark_825F98C8 *next; /* 0x28 */
+} Spark_825F98C8;
+
+typedef struct SparkList_825F98C8 {
+    int unused0;
+    int count;            /* 0x04 */
+    Spark_825F98C8 *head; /* 0x08 */
+} SparkList_825F98C8;
+
+typedef struct Self_825F98C8 {
+    int boltCount; /* 0x00 */
+    int unused04;
+    Bolt_825F98C8 *bolts;         /* 0x08 */
+    SparkList_825F98C8 sparks[3]; /* 0x0c */
+} Self_825F98C8;
+
+typedef struct Callback_825F98C8 {
+    void (*function)(void);
+    void *context;
+} Callback_825F98C8;
+
+typedef struct Callbacks_825F98C8 {
+    char pad00[0x10];
+    Callback_825F98C8 entries[2]; /* 0x10 */
+} Callbacks_825F98C8;
+
+extern int fn_82520780(unsigned int *seed, float chance);
+extern void *fn_82522DF8(unsigned int size);
+extern void fn_82522ED8(void *p);
+extern int fn_82560690(int type);
+extern void fn_825F9C50(void);
+extern unsigned int lbl_83265A28;
+extern Callbacks_825F98C8 lbl_8326B350;
+
+static __forceinline float Random(unsigned int *seed)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    union {
+        unsigned int bits;
+        float f;
+    } u;
 
-    r12 = ((unsigned int)stack) + (-64);
-    r11 = (unsigned int)&lbl_821917A8;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r25 = r3;
-    f25 = f1;
-    r11 = (unsigned int)&lbl_821917A8;
-    r26 = 0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (2072))));
-    f24 = (double)(*(const float *)(((char *)(r11) + (8))));
-    f23 = (double)(float)(f1 * f0);
-    if (((r30) == (0))) goto L_825F9A90;
-    f29 = (double)(*(const float *)(((char *)(r11) + (24))));
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_821954B0;
-    r7 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_831DB304;
-    r6 = 0x00190000u;
-    r5 = 0x3C6E0000u;
-    f31 = (double)(*(const float *)(((char *)(r7) + (4))));
-    r11 = (unsigned int)&lbl_83265A28;
-    f28 = (double)(*(const float *)(((char *)(r10) + (1848))));
-    f27 = (double)(*(const float *)(((char *)(r10) + (1844))));
-    r27 = r6 | 0x660Du;
-    f26 = (double)(*(const float *)((&lbl_831DB304)));
-    r28 = r5 | 0xF35Fu;
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r29 = (unsigned int)&lbl_83265A28;
-L_825F9950:
-    f0 = (double)(*(const float *)(((char *)(r30) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r30) + (16))));
-    f0 = (double)(float)(f0 + f25);
-    f12 = (double)(*(const float *)(((char *)(r30) + (12))));
-    f13 = (double)(float)(f13 + f12);
-    *(float *)(((char *)(r30) + (4))) = (float)(f0);
-    if (((f0) <= (f13))) goto L_825F9A80;
-    f13 = (double)(*(const float *)(((char *)(r30) + (8))));
-    f13 = (double)(float)(f13 + f24);
-    if (((f0) > (f13))) goto L_825F9AC8;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    goto L_825F998C;
-L_825F9988:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-L_825F998C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    if (((r11) != (0))) goto L_825F9988;
-    r3 = r29;
-    f1 = f23;
-    r3 = (unsigned int)fn_82520780(r3, f1);
-    if (((r3) == (0))) goto L_825F9AA4;
-    r3 = 28;
-    r3 = (unsigned int)fn_82522DF8(r3);
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r3);
-    f0 = (double)(*(const float *)(((char *)(r31) + (8))));
-    *(float *)((r3)) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (4))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (unsigned int)((int)r11 * (int)r27);
-    r11 = r11 + r28;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (r11 & 0x7FFFFFu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r31) + (16))));
-    r11 = r11 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    f13 = (double)(*(const float *)((stack + (80))));
-    f13 = (double)(float)(f13 - f31);
-    f0 = (double)(float)(f13 * f28 + f0);
-    f0 = (double)(float)(f0 - f27);
-    *(float *)(((char *)(r10) + (16))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (unsigned int)((int)r11 * (int)r27);
-    r11 = r11 + r28;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (r11 & 0x7FFFFFu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r30) + (20))));
-    r11 = r11 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    f13 = (double)(*(const float *)((stack + (80))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (16))));
-    f12 = (f12 < 0.0 ? -f12 : f12);
-    f13 = (double)(float)(f13 - f31);
-    f13 = (double)(float)(-(f13 * f29 - f26));
-    f0 = (double)(float)(f13 * f0 + f12);
-    *(float *)(((char *)(r10) + (20))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (20))));
-    if (((f0) <= (f30))) goto L_825F9A58;
-    *(float *)(((char *)(r11) + (20))) = (float)(f30);
-L_825F9A58:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f13 = (double)(*(const float *)((r11)));
-    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
-    f0 = (double)(float)(f0 * f25 + f13);
-    *(float *)(((char *)(r11) + (8))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (20))));
-    f0 = (double)(float)(f13 * f25 + f0);
-    *(float *)(((char *)(r11) + (12))) = (float)(f0);
-L_825F9A80:
-    r26 = r30;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-L_825F9A88:
-    if (((r30) != (0))) goto L_825F9950;
-L_825F9A90:
-    r31 = r25;
-    r28 = 3;
-L_825F9A98:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r29 = 0;
-    goto L_825F9B78;
-L_825F9AA4:
-    f0 = (double)(*(const float *)(((char *)(r31) + (8))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (16))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (20))));
-    f0 = (double)(float)(f12 * f25 + f0);
-    f13 = (double)(float)(f11 * f25 + f13);
-    *(float *)(((char *)(r31) + (8))) = (float)(f0);
-    *(float *)(((char *)(r31) + (12))) = (float)(f13);
-    goto L_825F9A80;
-L_825F9AC8:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    if (((r3) == (0))) goto L_825F9AE8;
-L_825F9AD4:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r3 = (unsigned int)fn_82522ED8(r3, r5);
-    r3 = r31;
-    if (((r31) != (0))) goto L_825F9AD4;
-L_825F9AE8:
-    r11 = 0;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    *(unsigned int *)(((char *)(r30) + (28))) = (unsigned int)(r11);
-    if (((r26) == (0))) goto L_825F9B04;
-    *(unsigned int *)(((char *)(r26) + (32))) = (unsigned int)(r31);
-    goto L_825F9B08;
-L_825F9B04:
-    *(unsigned int *)(((char *)(r25) + (8))) = (unsigned int)(r31);
-L_825F9B08:
-    r3 = r30;
-    r3 = (unsigned int)fn_82522ED8(r3, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r30 = r31;
-    r11 = r11 + (-1);
-    *(unsigned int *)((r25)) = (unsigned int)(r11);
-    goto L_825F9A88;
-L_825F9B24:
-    f0 = (double)(*(const float *)(((char *)(r3) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (8))));
-    f0 = (double)(float)(f0 + f25);
-    f13 = (double)(float)(f13 + f24);
-    *(float *)(((char *)(r3) + (4))) = (float)(f0);
-    if (((f0) < (f13))) goto L_825F9B70;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    if (((r29) == (0))) goto L_825F9B54;
-    *(unsigned int *)(((char *)(r29) + (40))) = (unsigned int)(r30);
-    goto L_825F9B58;
-L_825F9B54:
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r30);
-L_825F9B58:
-    r3 = (unsigned int)fn_82522ED8(r3, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = r30;
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    goto L_825F9B78;
-L_825F9B70:
-    r29 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-L_825F9B78:
-    if (((r3) != (0))) goto L_825F9B24;
-    r28 = r28 + (-1);
-    r31 = r31 + (12);
-    if (((r28) != (0))) goto L_825F9A98;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (8))));
-    if (((r11) == (0))) goto L_825F9BD8;
-    r3 = 2;
-    r3 = (unsigned int)fn_82560690(r3);
-    if (((int)(r3) > (int)(2))) goto L_825F9C3C;
-    if (((int)(r3) <= (int)(0))) goto L_825F9C3C;
-    r11 = (unsigned int)&lbl_8326B350;
-    ctr = r3;
-    r11 = (unsigned int)&lbl_8326B350;
-    r11 = r11 + (12);
-L_825F9BC0:
-    r10 = (unsigned int)&fn_825F9C50;
-    r10 = (unsigned int)&fn_825F9C50;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r25);
-    r11 = (unsigned int)(((char *)(r11) + (8)));
-    if (--ctr != 0) goto L_825F9BC0;
-    goto L_825F9C3C;
-L_825F9BD8:
-    r11 = 0;
-    r10 = r25 + (20);
-L_825F9BE0:
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    if (((r9) != (0))) goto L_825F9C00;
-    r11 = r11 + (1);
-    r10 = r10 + (12);
-    if (((r11) < (3))) goto L_825F9BE0;
-    goto L_825F9C3C;
-L_825F9C00:
-    r3 = 2;
-    r3 = (unsigned int)fn_82560690(r3);
-    if (((int)(r3) > (int)(2))) goto L_825F9C3C;
-    if (((int)(r3) <= (int)(0))) goto L_825F9C3C;
-    r11 = (unsigned int)&lbl_8326B350;
-    ctr = r3;
-    r11 = (unsigned int)&lbl_8326B350;
-    r11 = r11 + (12);
-L_825F9C28:
-    r10 = (unsigned int)&fn_825F9C50;
-    r10 = (unsigned int)&fn_825F9C50;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r25);
-    r11 = (unsigned int)(((char *)(r11) + (8)));
-    if (--ctr != 0) goto L_825F9C28;
-L_825F9C3C:
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restfpr_23(r3, r5);
-    return;
+    *seed = *seed * 0x19660d + 0x3c6ef35f;
+    u.bits = (*seed & 0x7fffff) | 0x3f800000;
+    return u.f - 1.0f;
+}
+
+static __forceinline void Register(Self_825F98C8 *self)
+{
+    int count = fn_82560690(2);
+    int i;
+
+    if (count <= 2) {
+        for (i = 0; i < count; i++) {
+            lbl_8326B350.entries[i].function = fn_825F9C50;
+            lbl_8326B350.entries[i].context = self;
+        }
+    }
+}
+
+void fn_825F98C8(Self_825F98C8 *self, float dt)
+{
+    Bolt_825F98C8 *bolt;
+    Bolt_825F98C8 *previous;
+    unsigned int *seed = &lbl_83265A28;
+    float chance = dt * 1.2999999523162842f;
+    int i;
+
+    previous = 0;
+    bolt = self->bolts;
+    while (bolt != 0) {
+        bolt->time += dt;
+        if (bolt->time > bolt->start + bolt->delay) {
+            if (bolt->time <= bolt->life + 1.5f) {
+                Point_825F98C8 *last = bolt->points;
+
+                while (last->next != 0) {
+                    last = last->next;
+                }
+                if (fn_82520780(seed, chance) != 0) {
+                    last->next = (Point_825F98C8 *)fn_82522DF8(sizeof(Point_825F98C8));
+                    last->next->startX = last->x;
+                    last->next->startY = last->y;
+                    last->next->speedX = Random(seed) * 0.024f + last->speedX - 0.012f;
+                    last->next->speedY =
+                        (-0.1f - Random(seed) * 0.2f) * bolt->scale + fabsf(last->next->speedX);
+                    if (last->next->speedY > 0.0f) {
+                        last->next->speedY = 0.0f;
+                    }
+                    last->next->x = last->next->startX + last->next->speedX * dt;
+                    last->next->y = last->next->startY + last->next->speedY * dt;
+                } else {
+                    float x = last->x + last->speedX * dt;
+                    float y = last->y + last->speedY * dt;
+
+                    last->x = x;
+                    last->y = y;
+                }
+            } else {
+                Bolt_825F98C8 *next;
+                Point_825F98C8 *point = bolt->points;
+
+                while (point != 0) {
+                    Point_825F98C8 *nextPoint = point->next;
+
+                    fn_82522ED8(point);
+                    point = nextPoint;
+                }
+                bolt->points = 0;
+                next = bolt->next;
+                if (previous != 0) {
+                    previous->next = next;
+                } else {
+                    self->bolts = next;
+                }
+                fn_82522ED8(bolt);
+                self->boltCount--;
+                bolt = next;
+                continue;
+            }
+        }
+        previous = bolt;
+        bolt = bolt->next;
+    }
+    for (i = 0; i < 3; i++) {
+        Spark_825F98C8 *spark = self->sparks[i].head;
+        Spark_825F98C8 *previousSpark = 0;
+
+        while (spark != 0) {
+            spark->time += dt;
+            if (spark->time >= spark->life + 1.5f) {
+                Spark_825F98C8 *next = spark->next;
+
+                if (previousSpark != 0) {
+                    previousSpark->next = next;
+                } else {
+                    self->sparks[i].head = next;
+                }
+                fn_82522ED8(spark);
+                self->sparks[i].count--;
+                spark = next;
+            } else {
+                previousSpark = spark;
+                spark = spark->next;
+            }
+        }
+    }
+    if (self->bolts != 0) {
+        Register(self);
+    } else {
+        unsigned int list;
+
+        for (list = 0; list < 3; list++) {
+            if (self->sparks[list].head != 0) {
+                Register(self);
+                break;
+            }
+        }
+    }
 }

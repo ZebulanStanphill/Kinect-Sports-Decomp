@@ -1,40 +1,61 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Frame_82F0E7E0 {
+    char pad000[0x100];
+    int field100;           /* 0x100 */
+    int field104;           /* 0x104 */
+    int field108;           /* 0x108 */
+    int field10c;           /* 0x10c */
+    char pad110[0x120 - 0x110];
+    int field120;           /* 0x120 */
+    char pad124[0x22c - 0x124];
+    int field22c;           /* 0x22c */
+    int field230;           /* 0x230 */
+    int field234;           /* 0x234 */
+    int field238;           /* 0x238 */
+    int field23c;           /* 0x23c */
+    int field240;           /* 0x240 */
+    int field244;           /* 0x244 */
+    int field248;           /* 0x248 */
+    int field24c;           /* 0x24c */
+    int field250;           /* 0x250 */
+    char pad254[0x2d4 - 0x254];
+    int field2d4;           /* 0x2d4 */
+    int field2d8;           /* 0x2d8 */
+    int field2dc;           /* 0x2dc */
+    int field2e0;           /* 0x2e0 */
+    int field2e4;           /* 0x2e4 */
+    char pad2e8[0x2f0 - 0x2e8];
+    int field2f0;           /* 0x2f0 */
+    int field2f4;           /* 0x2f4 */
+} Frame_82F0E7E0;
 
-extern void fn_82BA02A8();
-extern int fn_82ED8350();
+typedef struct Decoder_82F0E7E0 {
+    char pad000[0x678];
+    int useAlternate;       /* 0x678 */
+} Decoder_82F0E7E0;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+extern void fn_82BA02A8(Decoder_82F0E7E0 *decoder, int a108, int a10c, int a120, int a22c, int a230,
+                        int a234, int a244, int a238, int a248, int a23c, int a24c, int a240,
+                        int a250, int a100, int a104, int *p2d4, int *p2d8, int *p2dc, int *p2e4,
+                        int *p2e0, int *p2f0, int *p2f4);
+extern void fn_82ED8350(Decoder_82F0E7E0 *decoder, int a108, int a10c, int a120, int a22c, int a230,
+                        int a234, int a244, int a238, int a248, int a23c, int a24c, int a240,
+                        int a250, int a100, int a104, int *p2d4, int *p2d8, int *p2dc, int *p2e4,
+                        int *p2e0, int *p2f0, int *p2f4);
 
-void fn_82F0E7E0(int param_1,int param_2)
-
+void fn_82F0E7E0(Decoder_82F0E7E0 *decoder, Frame_82F0E7E0 *frame)
 {
-  if (*(int *)(param_1 + 0x678) == 0) {
-    fn_82ED8350(param_1,*(undefined4 *)(param_2 + 0x108),*(undefined4 *)(param_2 + 0x10c),
-                *(undefined4 *)(param_2 + 0x120),*(undefined4 *)(param_2 + 0x22c),
-                *(undefined4 *)(param_2 + 0x230),*(undefined4 *)(param_2 + 0x234),
-                *(undefined4 *)(param_2 + 0x244));
-  }
-  else {
-    fn_82BA02A8();
-  }
-  return;
+    if (decoder->useAlternate != 0)
+        fn_82BA02A8(decoder, frame->field108, frame->field10c, frame->field120, frame->field22c,
+                    frame->field230, frame->field234, frame->field244, frame->field238,
+                    frame->field248, frame->field23c, frame->field24c, frame->field240,
+                    frame->field250, frame->field100, frame->field104, &frame->field2d4,
+                    &frame->field2d8, &frame->field2dc, &frame->field2e4, &frame->field2e0,
+                    &frame->field2f0, &frame->field2f4);
+    else
+        fn_82ED8350(decoder, frame->field108, frame->field10c, frame->field120, frame->field22c,
+                    frame->field230, frame->field234, frame->field244, frame->field238,
+                    frame->field248, frame->field23c, frame->field24c, frame->field240,
+                    frame->field250, frame->field100, frame->field104, &frame->field2d4,
+                    &frame->field2d8, &frame->field2dc, &frame->field2e4, &frame->field2e0,
+                    &frame->field2f0, &frame->field2f4);
 }

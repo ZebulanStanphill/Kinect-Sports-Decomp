@@ -1,253 +1,285 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Value_823A4208 {
+    int obj;    /* 0x00 */
+    int type;   /* 0x04 */
+    double num; /* 0x08 */
+} Value_823A4208;
 
-extern int fn_82250A18();
-extern void fn_82273C88();
-extern void fn_82273CD8();
-extern void fn_8229A000();
-extern void fn_8229D068();
-extern void fn_8229D190();
-extern unsigned __int64 fn_822A0C98();
-extern void fn_822A0EB8();
-extern unsigned int fn_822ABA88();
-extern void fn_823980B0();
-extern int fn_824A7310();
-extern int fn_824A73D8();
-extern void fn_824D78A0();
-extern int fn_82672C20();
-extern unsigned int lbl_832975B0;
+typedef struct Icon_823A4208 {
+    float progress0; /* 0x00 */
+    float progress1; /* 0x04 */
+    void *movie;     /* 0x08 */
+} Icon_823A4208;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Hud_823A4208 {
+    char pad00[0x3c];
+    void *hintA; /* 0x3c */
+    void *hintB; /* 0x40 */
+    char pad44[0xd4 - 0x44];
+    Icon_823A4208 *icon; /* 0xd4 */
+} Hud_823A4208;
 
-undefined8 fn_823A4208(int param_1,ulonglong param_2,uint param_3,int param_4)
+typedef struct Rules_823A4208 {
+    char pad000[0x148];
+    int hands; /* 0x148 */
+} Rules_823A4208;
 
+typedef struct Group_823A4208 {
+    void **maps; /* 0x00 */
+    char pad04[0x10 - 4];
+    int current; /* 0x10 */
+} Group_823A4208;
+
+typedef struct Groups_823A4208 {
+    Group_823A4208 **items; /* 0x00 */
+} Groups_823A4208;
+
+typedef struct Game_823A4208 {
+    char pad000[0x8];
+    Groups_823A4208 *groups; /* 0x008 */
+    char pad00c[0xd4 - 0xc];
+    Hud_823A4208 *hud; /* 0x0d4 */
+    char pad0d8[0x2d8 - 0xd8];
+    Rules_823A4208 *rules; /* 0x2d8 */
+} Game_823A4208;
+
+typedef struct Timing_823A4208 {
+    char pad00[0x20];
+    float total; /* 0x20 */
+    float left;  /* 0x24 */
+    float right; /* 0x28 */
+} Timing_823A4208;
+
+typedef struct Tracker_823A4208 {
+    char pad00[0x3c];
+    Timing_823A4208 *timing; /* 0x3c */
+} Tracker_823A4208;
+
+typedef struct Screen_823A4208 {
+    char pad000[0x11c];
+    Tracker_823A4208 *tracker; /* 0x11c */
+} Screen_823A4208;
+
+typedef struct Player_823A4208 {
+    char pad000[0x24];
+    Screen_823A4208 *screen; /* 0x024 */
+    char pad028[0x2c - 0x28];
+    unsigned int id; /* 0x02c */
+    char pad030[0x214 - 0x30];
+    int hand; /* 0x214 */
+    char pad218[0x278 - 0x218];
+    int chosen; /* 0x278 */
+} Player_823A4208;
+
+typedef struct Service_823A4208 {
+    int unk0;
+    unsigned char single; /* 0x04 */
+} Service_823A4208;
+
+typedef struct Chooser_823A4208 {
+    char pad00[0x8];
+    Game_823A4208 *game; /* 0x08 */
+    char pad0c[0x24 - 0xc];
+    int leftShown[2];  /* 0x24 */
+    int rightShown[2]; /* 0x2c */
+} Chooser_823A4208;
+
+extern Service_823A4208 *lbl_832975B0;
+
+extern Service_823A4208 *fn_82250A18(void);
+extern Player_823A4208 *fn_822ABA88(void *map, unsigned int key);
+extern void fn_824D78A0(Screen_823A4208 *screen, int visible);
+extern void fn_8229D190(Icon_823A4208 *icon, int slot, unsigned int hand);
+extern void fn_8229D068(Icon_823A4208 *icon, int slot, unsigned int hand);
+extern void fn_82273CD8(Value_823A4208 *v, int type);
+extern void fn_82273C88(Value_823A4208 *v);
+extern int fn_82672C20(void *movie, const char *path, Value_823A4208 *args, int n);
+extern int fn_824A73D8(Tracker_823A4208 *tracker);
+extern int fn_824A7310(Tracker_823A4208 *tracker);
+extern int fn_822A0C98(Hud_823A4208 *hud);
+extern void fn_8229A000(void *hint);
+extern void fn_822A0EB8(Hud_823A4208 *hud);
+extern void fn_823980B0(Game_823A4208 *game, unsigned int id, int alt);
+
+static __forceinline Service_823A4208 *GetService(void)
 {
-  void *pvVar1;
-  int iVar2;
-  float *pfVar3;
-  void *pvVar4;
-  int *piVar5;
-  bool bVar6;
-  bool bVar7;
-  int iVar8;
-  uint uVar9;
-  int iVar10;
-  uint uVar11;
-  undefined4 *puVar12;
-  ulonglong uVar13;
-  undefined1 *puVar14;
-  longlong lVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  undefined8 uStack_f0;
-  undefined1 auStack_e0 [8];
-  double dStack_d8;
-  undefined1 auStack_d0 [8];
-  double dStack_c8;
-  undefined1 auStack_c0 [4];
-  undefined4 uStack_bc;
-  undefined8 uStack_b8;
-  undefined1 auStack_b0 [8];
-  double dStack_a8;
-  undefined1 auStack_a0 [8];
-  double dStack_98;
-  undefined1 auStack_90 [8];
-  undefined8 uStack_88;
-  undefined1 auStack_80 [24];
-  
-  iVar8 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar8 = fn_82250A18();
-  }
-  iVar10 = *(int *)(param_1 + 8);
-  uVar13 = -(ulonglong)(*(char *)(iVar8 + 4) == '\0') & param_2;
-  piVar5 = *(int **)(**(int **)(iVar10 + 8) + (int)((param_2 & 0xffffffff) << 2));
-  uVar9 = fn_822ABA88(*(void **)(piVar5[4] * 4 + *piVar5),param_3);
-  pvVar1 = *(void **)(uVar9 + 0x24);
-  if (param_4 != 0) {
-    *(undefined4 *)(uVar9 + 0x214) = 0;
-    if (pvVar1 != (void *)0x0) {
-      fn_824D78A0(pvVar1,0);
+    if (lbl_832975B0 != 0) {
+        return lbl_832975B0;
     }
-    goto LAB_823a467c;
-  }
-  if (pvVar1 == (void *)0x0) {
-    return 0;
-  }
-  iVar8 = *(int *)(*(int *)(iVar10 + 0x2d8) + 0x148);
-  if ((iVar8 == 2) || (bVar6 = false, iVar8 == 0)) {
-    bVar6 = true;
-  }
-  if ((iVar8 == 1) || (bVar7 = false, iVar8 == 0)) {
-    bVar7 = true;
-  }
-  dVar19 = 0.0;
-  dVar17 = 1.0;
-  iVar8 = (int)uVar13;
-  if (bVar6) {
-    dVar16 = dVar19;
-    if ((*(int *)((int)pvVar1 + 0x11c) != 0) &&
-       (iVar2 = *(int *)(*(int *)((int)pvVar1 + 0x11c) + 0x3c), 0.0 < *(float *)(iVar2 + 0x20))) {
-      dVar16 = (double)(*(float *)(iVar2 + 0x24) / *(float *)(iVar2 + 0x20));
+    return fn_82250A18();
+}
+
+static __forceinline void SetHand(Player_823A4208 *player, int hand)
+{
+    Screen_823A4208 *screen = player->screen;
+
+    player->hand = hand;
+    if (screen != 0) {
+        fn_824D78A0(screen, hand);
     }
-    if (0.0 < dVar16) {
-      iVar10 = *(int *)(*(int *)(iVar10 + 0xd4) + 0xd4);
-      dVar18 = dVar17;
-      if (dVar16 <= 1.0) {
-        if (dVar16 < 0.0) {
-          dVar16 = dVar19;
+}
+
+int fn_823A4208(Chooser_823A4208 *self, unsigned int index, unsigned int key, int reset)
+{
+    Game_823A4208 *game;
+    Group_823A4208 *group;
+    Player_823A4208 *player;
+    Screen_823A4208 *screen;
+    Tracker_823A4208 *tracker;
+    Icon_823A4208 *icon;
+    Hud_823A4208 *hud;
+    Value_823A4208 args[3];
+    Value_823A4208 args2[3];
+    Value_823A4208 *p;
+    unsigned int slot;
+    int hands;
+    int useLeft;
+    int useRight;
+    int i;
+    float zero;
+    float one;
+    float progress;
+    float v;
+
+    slot = GetService()->single == 0 ? index : 0;
+    game = self->game;
+    group = game->groups->items[index];
+    player = fn_822ABA88(group->maps[group->current], key);
+    screen = player->screen;
+    if (reset != 0) {
+        SetHand(player, 0);
+        goto chosen;
+    }
+    if (screen == 0) {
+        return 0;
+    }
+    hands = game->rules->hands;
+    useLeft = hands == 2 || hands == 0;
+    useRight = hands == 1 || hands == 0;
+    zero = 0.0f;
+    one = 1.0f;
+    if (useLeft) {
+        tracker = screen->tracker;
+        if (tracker != 0 && tracker->timing->total > zero) {
+            progress = tracker->timing->left / tracker->timing->total;
+        } else {
+            progress = zero;
         }
-        dVar18 = dVar16;
-        if (0.0 < dVar16) goto LAB_823a43c0;
-      }
-      else {
-LAB_823a43c0:
-        if (dVar18 != (double)*(float *)(iVar10 + 4)) {
-          puVar12 = (undefined4 *)((int)&uStack_f0 + 4);
-          lVar15 = 3;
-          do {
-            puVar12[3] = 0;
-            puVar12 = puVar12 + 4;
-            *puVar12 = 0;
-            lVar15 = lVar15 + -1;
-          } while (lVar15 != 0);
-          fn_82273CD8(auStack_e0,3);
-          uStack_f0 = (longlong)iVar8;
-          dStack_d8 = (double)uStack_f0;
-          fn_82273CD8(auStack_d0,3);
-          dStack_c8 = dVar18;
-          fn_82273CD8(auStack_c0,3);
-          uStack_b8 = 0x4000000000000000;
-          *(float *)(iVar10 + 4) = (float)dVar18;
-          fn_82672C20(*(undefined4 *)(iVar10 + 8),0xffffffff821ab15c,auStack_e0,3);
-          puVar14 = auStack_b0;
-          lVar15 = 2;
-          do {
-            puVar14 = puVar14 + -0x10;
-            fn_82273C88(puVar14);
-            lVar15 = lVar15 + -1;
-          } while (-1 < lVar15);
+        if (progress <= zero) {
+            if (self->leftShown[slot] != 0) {
+                fn_8229D190(game->hud->icon, slot, 2);
+                self->leftShown[slot] = 0;
+            }
+        } else {
+            icon = game->hud->icon;
+            v = progress;
+            if (progress > one) {
+                v = one;
+            } else {
+                if (progress < zero) {
+                    v = zero;
+                }
+                if (v <= zero) {
+                    goto leftShown;
+                }
+            }
+            if (v != icon->progress1) {
+                for (i = 0; i < 3; i++) {
+                    args[i].obj = 0;
+                    args[i].type = 0;
+                }
+                fn_82273CD8(&args[0], 3);
+                args[0].num = (double)(int)slot;
+                fn_82273CD8(&args[1], 3);
+                args[1].num = v;
+                fn_82273CD8(&args[2], 3);
+                args[2].num = 2.0;
+                icon->progress1 = v;
+                fn_82672C20(icon->movie, "_root.handIconMngr.setProgress", args, 3);
+                p = &args[3];
+                i = 2;
+                do {
+                    p--;
+                    fn_82273C88(p);
+                    i--;
+                } while (i >= 0);
+            }
+        leftShown:
+            self->leftShown[slot] = 1;
         }
-      }
-      *(undefined4 *)((int)((uVar13 + 9 & 0xffffffff) << 2) + param_1) = 1;
     }
-    else {
-      iVar2 = (int)((uVar13 + 9 & 0xffffffff) << 2);
-      if (*(int *)(iVar2 + param_1) != 0) {
-        fn_8229D190(*(void **)(*(int *)(iVar10 + 0xd4) + 0xd4),iVar8,2);
-        *(undefined4 *)(iVar2 + param_1) = 0;
-      }
-    }
-  }
-  if (bVar7) {
-    dVar16 = dVar19;
-    if ((*(int *)((int)pvVar1 + 0x11c) != 0) &&
-       (iVar10 = *(int *)(*(int *)((int)pvVar1 + 0x11c) + 0x3c),
-       dVar19 < (double)*(float *)(iVar10 + 0x20))) {
-      dVar16 = (double)(*(float *)(iVar10 + 0x28) / *(float *)(iVar10 + 0x20));
-    }
-    if (dVar19 < dVar16) {
-      pfVar3 = *(float **)(*(int *)(*(int *)(param_1 + 8) + 0xd4) + 0xd4);
-      if (dVar16 <= dVar17) {
-        dVar17 = dVar16;
-        if (dVar16 < dVar19) {
-          dVar17 = dVar19;
+    if (useRight) {
+        tracker = screen->tracker;
+        if (tracker != 0 && tracker->timing->total > zero) {
+            progress = tracker->timing->right / tracker->timing->total;
+        } else {
+            progress = zero;
         }
-        if (dVar19 < dVar17) goto LAB_823a4514;
-      }
-      else {
-LAB_823a4514:
-        if (dVar17 != (double)*pfVar3) {
-          puVar12 = &uStack_bc;
-          lVar15 = 3;
-          do {
-            puVar12[3] = 0;
-            puVar12 = puVar12 + 4;
-            *puVar12 = 0;
-            lVar15 = lVar15 + -1;
-          } while (lVar15 != 0);
-          fn_82273CD8(auStack_b0,3);
-          uStack_f0 = (longlong)iVar8;
-          dStack_a8 = (double)uStack_f0;
-          fn_82273CD8(auStack_a0,3);
-          dStack_98 = dVar17;
-          fn_82273CD8(auStack_90,3);
-          uStack_88 = 0x3ff0000000000000;
-          *pfVar3 = (float)dVar17;
-          fn_82672C20(pfVar3[2],0xffffffff821ab15c,auStack_b0,3);
-          puVar14 = auStack_80;
-          lVar15 = 2;
-          do {
-            puVar14 = puVar14 + -0x10;
-            fn_82273C88(puVar14);
-            lVar15 = lVar15 + -1;
-          } while (-1 < lVar15);
+        if (progress <= zero) {
+            if (self->rightShown[slot] != 0) {
+                fn_8229D190(self->game->hud->icon, slot, 1);
+                self->rightShown[slot] = 0;
+            }
+        } else {
+            icon = self->game->hud->icon;
+            v = progress;
+            if (progress > one) {
+                v = one;
+            } else {
+                if (progress < zero) {
+                    v = zero;
+                }
+                if (v <= zero) {
+                    goto rightShown;
+                }
+            }
+            if (v != icon->progress0) {
+                for (i = 0; i < 3; i++) {
+                    args2[i].obj = 0;
+                    args2[i].type = 0;
+                }
+                fn_82273CD8(&args2[0], 3);
+                args2[0].num = (double)(int)slot;
+                fn_82273CD8(&args2[1], 3);
+                args2[1].num = v;
+                fn_82273CD8(&args2[2], 3);
+                args2[2].num = 1.0;
+                icon->progress0 = v;
+                fn_82672C20(icon->movie, "_root.handIconMngr.setProgress", args2, 3);
+                p = &args2[3];
+                i = 2;
+                do {
+                    p--;
+                    fn_82273C88(p);
+                    i--;
+                } while (i >= 0);
+            }
+        rightShown:
+            self->rightShown[slot] = 1;
         }
-      }
-      *(undefined4 *)((int)((uVar13 + 0xb & 0xffffffff) << 2) + param_1) = 1;
     }
-    else {
-      iVar10 = (int)((uVar13 + 0xb & 0xffffffff) << 2);
-      if (*(int *)(iVar10 + param_1) != 0) {
-        fn_8229D190(*(void **)(*(int *)(*(int *)(param_1 + 8) + 0xd4) + 0xd4),iVar8,1);
-        *(undefined4 *)(iVar10 + param_1) = 0;
-      }
+    tracker = screen->tracker;
+    if (tracker != 0 && fn_824A73D8(tracker) != 0 && tracker->timing->right > tracker->timing->total &&
+        useRight) {
+        SetHand(player, 0);
+        fn_8229D068(self->game->hud->icon, slot, 1);
+    } else {
+        tracker = screen->tracker;
+        if (tracker == 0 || fn_824A7310(tracker) == 0 || !(tracker->timing->left > tracker->timing->total) ||
+            !useLeft) {
+            return 0;
+        }
+        SetHand(player, 1);
+        fn_8229D068(self->game->hud->icon, slot, 2);
     }
-  }
-  pvVar4 = *(void **)((int)pvVar1 + 0x11c);
-  if ((((pvVar4 == (void *)0x0) || (iVar10 = fn_824A73D8(pvVar4), iVar10 == 0)) ||
-      (*(float *)(*(int *)((int)pvVar4 + 0x3c) + 0x28) <=
-       *(float *)(*(int *)((int)pvVar4 + 0x3c) + 0x20))) || (!bVar7)) {
-    pvVar1 = *(void **)((int)pvVar1 + 0x11c);
-    if (((pvVar1 == (void *)0x0) || (iVar10 = fn_824A7310(pvVar1), iVar10 == 0)) ||
-       ((*(float *)(*(int *)((int)pvVar1 + 0x3c) + 0x24) <=
-         *(float *)(*(int *)((int)pvVar1 + 0x3c) + 0x20) || (!bVar6)))) {
-      return 0;
+chosen:
+    player->chosen = 1;
+    hud = self->game->hud;
+    if (fn_822A0C98(hud) != 0) {
+        fn_8229A000(hud->hintA);
+        fn_8229A000(hud->hintB);
+        fn_822A0EB8(hud);
     }
-    *(undefined4 *)(uVar9 + 0x214) = 1;
-    if (*(void **)(uVar9 + 0x24) != (void *)0x0) {
-      fn_824D78A0(*(void **)(uVar9 + 0x24),1);
-    }
-    uVar11 = 2;
-  }
-  else {
-    *(undefined4 *)(uVar9 + 0x214) = 0;
-    if (*(void **)(uVar9 + 0x24) != (void *)0x0) {
-      fn_824D78A0(*(void **)(uVar9 + 0x24),0);
-    }
-    uVar11 = 1;
-  }
-  fn_8229D068(*(void **)(*(int *)(*(int *)(param_1 + 8) + 0xd4) + 0xd4),iVar8,uVar11);
-LAB_823a467c:
-  *(undefined4 *)(uVar9 + 0x278) = 1;
-  iVar8 = *(int *)(*(int *)(param_1 + 8) + 0xd4);
-  uVar13 = fn_822A0C98(iVar8);
-  if ((int)uVar13 != 0) {
-    fn_8229A000(*(void **)(iVar8 + 0x3c));
-    fn_8229A000(*(void **)(iVar8 + 0x40));
-    fn_822A0EB8(iVar8);
-  }
-  fn_823980B0(*(void **)(param_1 + 8),*(uint *)(uVar9 + 0x2c),0);
-  fn_822A0EB8(*(int *)(*(int *)(param_1 + 8) + 0xd4));
-  return 1;
+    fn_823980B0(self->game, player->id, 0);
+    fn_822A0EB8(self->game->hud);
+    return 1;
 }

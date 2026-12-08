@@ -1,151 +1,210 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82645740();
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_829CB790();
-extern int fn_829CB7D8();
-extern int fn_829CFA60();
-extern int fn_829D0440();
-extern int fn_82A93C88();
-extern int fn_82A93E40();
-extern int fn_82A93F70();
-extern unsigned int lbl_83215054;
-extern unsigned int lbl_83217138;
-extern unsigned int lbl_83217324;
-extern unsigned int lbl_83217328;
-extern unsigned int lbl_83217334;
+#define __sync() __emit(0x7C0004AC)
 
+typedef struct ListEntry_829D1718 {
+    struct ListEntry_829D1718 *next;
+    struct ListEntry_829D1718 *prev;
+} ListEntry_829D1718;
 
-unsigned __int64 fn_829D1718(int param_1,int param_2,__int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5)
+typedef struct Resource_829D1718 {
+    unsigned int words[13];
+} Resource_829D1718;
 
+typedef struct Item_829D1718 {
+    ListEntry_829D1718 link; /* 0x00 */
+    char pad08[0xc];
+    unsigned int state;         /* 0x14 */
+    int owner;                  /* 0x18 */
+    Resource_829D1718 *current; /* 0x1c */
+    unsigned int flags;         /* 0x20 */
+    char pad24[0xc];
+    Resource_829D1718 resource; /* 0x30 */
+    char *data;                 /* 0x64 */
+    unsigned int offset;        /* 0x68 */
+    unsigned int used;          /* 0x6c */
+    char pad70[0x8];
+} Item_829D1718;
+
+typedef struct Pool_829D1718 {
+    unsigned char type; /* 0x00: dispatcher header of the pool's event */
+    char pad01[0x3];
+    int signalState;            /* 0x04 */
+    ListEntry_829D1718 waiters; /* 0x08 */
+    void *object;               /* 0x10 */
+    unsigned int flags;         /* 0x14 */
+    unsigned int count;         /* 0x18 */
+    Item_829D1718 *items;       /* 0x1c */
+    unsigned int pending;       /* 0x20 */
+    ListEntry_829D1718 free;    /* 0x24 */
+    char pad2C[0x4];
+    ListEntry_829D1718 queued;  /* 0x30 */
+    unsigned int busy;          /* 0x38 */
+    char *buffer;               /* 0x3c */
+    Resource_829D1718 resource; /* 0x40 */
+} Pool_829D1718;
+
+typedef struct State_829D1718 {
+    char pad0000[0x34];
+    unsigned int event[8]; /* 0x0034 */
+    void *thread;          /* 0x0054 */
+    char pad0058[0x20e0];
+    Pool_829D1718 *pool; /* 0x2138 */
+    char pad213C[0x1e8];
+    unsigned int requests; /* 0x2324 */
+    unsigned int replies;  /* 0x2328 */
+    unsigned int lock;     /* 0x232c */
+    unsigned int pad2330;  /* 0x2330 */
+    unsigned int waiting;  /* 0x2334 */
+} State_829D1718;
+
+extern State_829D1718 lbl_83215000;
+extern char lbl_8315C428[];
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern unsigned char KfAcquireSpinLock(unsigned int *lock);
+extern void KfReleaseSpinLock(unsigned int *lock, unsigned char irql);
+extern int KeSetEvent(void *event, int increment, unsigned char wait);
+extern long ObReferenceObjectByHandle(void *handle, void *type, void **object);
+extern long ObOpenObjectByPointer(void *object, void **handle);
+extern unsigned long RtlNtStatusToDosError(long status);
+extern int fn_829CFA60(Pool_829D1718 *pool);
+extern int fn_829CB7D8(int wait);
+extern void fn_82645740(void *thread);
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+extern unsigned int fn_82A93E40(unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int levels, int format, int a, int b, unsigned int c, int d, int e,
+                                int f, Resource_829D1718 *resource, int g, int h);
+extern unsigned int fn_82A93C88(unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int levels, unsigned int format, unsigned int a, unsigned int b,
+                                unsigned int c, int d, int e, Resource_829D1718 *resource, int f, int g);
+extern void fn_82A93F70(Resource_829D1718 *resource, void *data);
+extern void fn_829CB790(Resource_829D1718 *resource);
+extern void fn_829D0440(Pool_829D1718 *pool, int wait);
+
+static __forceinline long HRESULT_FROM_WIN32_829D1718(unsigned long x)
 {
-  int iVar1;
-  bool bVar2;
-  unsigned char *puVar3;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  int *piVar10;
-  int *piVar11;
-  
-  puVar3 = lbl_83217138;
-  uVar7 = 0;
-  *(unsigned int *)(lbl_83217138 + 0x38) = 1;
-  iVar5 = fn_829CFA60(puVar3);
-  iVar6 = fn_829CB7D8(1);
-  if ((iVar6 != 0) || (iVar5 != 0)) {
-    RtlLeaveCriticalSection(0xffffffff8315c428);
-    fn_82645740(lbl_83215054);
-    while( true ) {
-      RtlEnterCriticalSection(0xffffffff8315c428);
-      iVar5 = fn_829CFA60(puVar3);
-      uVar4 = KfAcquireSpinLock(0xffffffff8321732c);
-      if ((lbl_83217324 != 0) || (bVar2 = false, lbl_83217328 != 0)) {
-        bVar2 = true;
-      }
-      KfReleaseSpinLock(0xffffffff8321732c,uVar4);
-      if ((!bVar2) && (iVar5 == 0)) break;
-      RtlLeaveCriticalSection(0xffffffff8315c428);
-      KeSetEvent(0xffffffff83215034,1,0);
-    }
-  }
-  if (*(unsigned int *)(puVar3 + 0x18) > 3) {
-    uVar7 = 0xffffffff83010003;
-    goto LAB_829d1abc;
-  }
-  *puVar3 = 1;
-  *(unsigned int *)(puVar3 + 4) = 0;
-  *(int *)(puVar3 + 0x14) = param_2;
-  piVar8 = (int *)(puVar3 + 0x24);
-  *(unsigned char **)(puVar3 + 8) = puVar3 + 8;
-  *(unsigned char **)(puVar3 + 0xc) = puVar3 + 8;
-  *(unsigned char **)(puVar3 + 0x30) = puVar3 + 0x30;
-  *(unsigned char **)(puVar3 + 0x34) = puVar3 + 0x30;
-  *(int **)(puVar3 + 0x24) = piVar8;
-  *(int **)(puVar3 + 0x28) = piVar8;
-  if (((param_4 & 0xffffffff) == 0) ||
-     (iVar5 = ObReferenceObjectByHandle(param_4,0,puVar3 + 0x10), iVar5 >= 0)) {
-LAB_829d1894:
-    *(int *)(puVar3 + 0x18) = (int)(param_3 + 3);
-    iVar5 = fn_8265C940((param_3 + 3) * 0x78,0x209c0000);
-    if (iVar5 == 0) {
-      uVar7 = 0xffffffff8007000e;
-      goto LAB_829d1a6c;
-    }
-    fn_8265C990(*(unsigned int *)(puVar3 + 0x1c),0x209c0000);
-    *(int *)(puVar3 + 0x1c) = iVar5;
-    *(unsigned int *)(puVar3 + 0x20) = 0;
-    if ((int)uVar7 < 0) goto LAB_829d1a6c;
-    iVar5 = fn_8265C940(*(int *)(puVar3 + 0x18) << 0xe,0xffffffffac9c0000);
-    if (iVar5 == 0) {
-      uVar7 = 0xffffffff8007000e;
-      goto LAB_829d1a6c;
-    }
-    fn_8265C990(*(unsigned int *)(puVar3 + 0x3c),0xffffffffac9c0000);
-    *(int *)(puVar3 + 0x3c) = iVar5;
-    fn_82A93E40(0x50,0x3c,*(unsigned int *)(puVar3 + 0x18),1,4,0x1a220058,0,1);
-    fn_82A93F70(puVar3 + 0x40,*(unsigned int *)(puVar3 + 0x3c));
-    uVar9 = 0;
-    if (*(int *)(puVar3 + 0x18) != 0) {
-      iVar5 = 0;
-      iVar6 = 0;
-      do {
-        piVar11 = (int *)(iVar6 + *(int *)(puVar3 + 0x1c));
-        piVar10 = piVar11 + 0xc;
-        piVar11[5] = 7;
-        piVar11[6] = param_1;
-        piVar11[8] = param_2;
-        iVar1 = *(int *)(puVar3 + 0x3c);
-        piVar11[0x1a] = uVar9 << 0xd;
-        piVar11[0x19] = iVar5 + iVar1;
-        fn_82A93C88(0x50,0x3c,1,4,0x1a220058,0,1,0);
-        fn_82A93F70(piVar10,piVar11[0x19]);
-        piVar11[7] = (int)piVar10;
-        piVar11[0x1b] = 0;
-        fn_829CB790(piVar10);
-        iVar1 = *piVar8;
-        piVar11[1] = (int)piVar8;
-        uVar9 = uVar9 + 1;
-        iVar6 = iVar6 + 0x78;
-        iVar5 = iVar5 + 0x4000;
-        *piVar11 = iVar1;
-        *(int **)(iVar1 + 4) = piVar11;
-        *piVar8 = (int)piVar11;
-      } while (uVar9 < *(unsigned int *)(puVar3 + 0x18));
-    }
-    iVar5 = ObOpenObjectByPointer(puVar3,param_5);
-    if ((iVar5 < 0) && (uVar7 = RtlNtStatusToDosError(), (int)uVar7 > 0)) {
-      uVar7 = uVar7 & 0xffff | 0xffffffff80070000;
-    }
-    if ((int)uVar7 < 0) goto LAB_829d1a6c;
-  }
-  else {
-    uVar7 = RtlNtStatusToDosError();
-    if ((int)uVar7 > 0) {
-      uVar7 = uVar7 & 0xffff | 0xffffffff80070000;
-    }
-    if ((int)uVar7 >= 0) goto LAB_829d1894;
-LAB_829d1a6c:
-    fn_829D0440(puVar3,0);
-    if ((int)uVar7 < 0) goto LAB_829d1abc;
-  }
-  sync(0);
-  if ((*(unsigned int *)(puVar3 + 0x14) & 0x10000) == 0) {
-    KeSetEvent(puVar3,1,0);
-    if (*(int *)(puVar3 + 0x10) != 0) {
-      KeSetEvent(*(int *)(puVar3 + 0x10),1,0);
-    }
-  }
-LAB_829d1abc:
-  *(unsigned int *)(puVar3 + 0x38) = 0;
-  lbl_83217334 = 0;
-  sync(0);
-  return uVar7;
+    return (long)x <= 0 ? (long)x : (long)((x & 0x0000FFFF) | 0x80070000);
 }
 
+long fn_829D1718(int owner, unsigned int flags, unsigned int count, void *handle, void **out)
+{
+    Pool_829D1718 *pool = lbl_83215000.pool;
+    long hr = 0;
+    unsigned int i;
+    long status;
+
+    pool->busy = 1;
+    {
+        int pending = fn_829CFA60(pool);
+        if (fn_829CB7D8(1) != 0 || pending != 0) {
+            RtlLeaveCriticalSection(lbl_8315C428);
+            fn_82645740(lbl_83215000.thread);
+            for (;;) {
+                unsigned char irql;
+                int busy;
+
+                RtlEnterCriticalSection(lbl_8315C428);
+                pending = fn_829CFA60(pool);
+                irql = KfAcquireSpinLock(&lbl_83215000.lock);
+                busy = lbl_83215000.requests != 0 || lbl_83215000.replies != 0;
+                KfReleaseSpinLock(&lbl_83215000.lock, irql);
+                if (!busy && pending == 0) {
+                    break;
+                }
+                RtlLeaveCriticalSection(lbl_8315C428);
+                KeSetEvent(lbl_83215000.event, 1, 0);
+            }
+        }
+    }
+    if (pool->count > 3) {
+        hr = 0x83010003;
+        goto Exit;
+    }
+    pool->type = 1;
+    pool->signalState = 0;
+    pool->waiters.next = &pool->waiters;
+    pool->waiters.prev = &pool->waiters;
+    pool->queued.next = &pool->queued;
+    pool->queued.prev = &pool->queued;
+    pool->flags = flags;
+    pool->free.next = &pool->free;
+    pool->free.prev = &pool->free;
+    if (handle != 0) {
+        status = ObReferenceObjectByHandle(handle, 0, &pool->object);
+        if (status < 0) {
+            hr = HRESULT_FROM_WIN32_829D1718(RtlNtStatusToDosError(status));
+            if (hr < 0) {
+                goto Cleanup;
+            }
+        }
+    }
+    {
+        Item_829D1718 *items;
+        char *buffer;
+
+        pool->count = count + 3;
+        items = (Item_829D1718 *)fn_8265C940((count + 3) * sizeof(Item_829D1718), 0x209c0000);
+        if (items == 0) {
+            hr = 0x8007000e;
+            goto Cleanup;
+        }
+        fn_8265C990(pool->items, 0x209c0000);
+        pool->items = items;
+        pool->pending = 0;
+        if (hr < 0) {
+            goto Cleanup;
+        }
+        buffer = (char *)fn_8265C940(pool->count << 14, 0xac9c0000);
+        if (buffer == 0) {
+            hr = 0x8007000e;
+            goto Cleanup;
+        }
+        fn_8265C990(pool->buffer, 0xac9c0000);
+        pool->buffer = buffer;
+    }
+    fn_82A93E40(0x50, 0x3c, pool->count, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, &pool->resource, 0, 0);
+    fn_82A93F70(&pool->resource, pool->buffer);
+    for (i = 0; i < pool->count; i++) {
+        Item_829D1718 *item = &pool->items[i];
+        ListEntry_829D1718 *head;
+
+        item->state = 7;
+        item->owner = owner;
+        item->flags = flags;
+        item->data = pool->buffer + i * 0x4000;
+        item->offset = i << 13;
+        fn_82A93C88(0x50, 0x3c, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, &item->resource, 0, 0);
+        fn_82A93F70(&item->resource, item->data);
+        item->current = &item->resource;
+        item->used = 0;
+        fn_829CB790(&item->resource);
+        head = pool->free.next;
+        item->link.next = head;
+        item->link.prev = &pool->free;
+        head->prev = &item->link;
+        pool->free.next = &item->link;
+    }
+    status = ObOpenObjectByPointer(pool, out);
+    if (status < 0) {
+        hr = HRESULT_FROM_WIN32_829D1718(RtlNtStatusToDosError(status));
+    }
+Cleanup:
+    if (hr < 0) {
+        fn_829D0440(pool, 0);
+    }
+    if (hr >= 0) {
+        __sync();
+        if ((pool->flags & 0x10000) == 0) {
+            KeSetEvent(pool, 1, 0);
+            if (pool->object != 0) {
+                KeSetEvent(pool->object, 1, 0);
+            }
+        }
+    }
+Exit:
+    pool->busy = 0;
+    lbl_83215000.waiting = 0;
+    __sync();
+    return hr;
+}

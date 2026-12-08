@@ -1,86 +1,72 @@
-extern unsigned int lbl_820A6CF8;
-extern unsigned int lbl_820A6D14;
-extern unsigned int lbl_820A6D30;
+extern int lbl_820A6D30[16];
+extern int lbl_820A6CF8[7];
+extern int lbl_820A6D14[7];
 
-
-int fn_82A7BDD8(unsigned char *param_1,unsigned __int64 param_2,unsigned short *param_3,int param_4,unsigned __int64 param_5)
-
+static int DecodeNibble(int nibble, int *pDelta, int *pSample1, int *pSample2, int coef1, int coef2)
 {
-  unsigned char *pbVar1;
-  unsigned char bVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned char *pbVar5;
-  int iVar6;
-  unsigned short *puVar7;
-  int iVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  
-  if (((param_2 & 0xffffffff) == 0) || (param_4 == 0)) {
-    iVar6 = 0;
-  }
-  else {
-    puVar7 = param_3;
-    if (6 < (param_2 & 0xffffffff)) {
-      do {
-        uVar11 = param_2;
-        if ((param_5 & 0xffff) <= (param_2 & 0xffffffff)) {
-          uVar11 = param_5 & 0xffff;
-        }
-        param_2 = param_2 - uVar11;
-        iVar6 = *(int *)(&lbl_820A6CF8 + (unsigned int)*param_1 * 4);
-        iVar3 = *(int *)(&lbl_820A6D14 + (unsigned int)*param_1 * 4);
-        iVar8 = (unsigned int)param_1[2] * 0x100 + (unsigned int)param_1[1];
-        pbVar1 = param_1 + 5;
-        iVar10 = (unsigned int)param_1[4] * 0x100 + (unsigned int)param_1[3];
-        pbVar5 = param_1 + 6;
-        param_1 = param_1 + 7;
-        iVar12 = (unsigned int)*pbVar5 * 0x100 + (unsigned int)*pbVar1;
-        *puVar7 = (short)iVar12;
-        puVar7[1] = (short)iVar10;
-        for (lVar9 = uVar11 - 7; puVar7 = puVar7 + 2, lVar9 != 0; lVar9 = lVar9 + -1) {
-          bVar2 = *param_1;
-          uVar4 = (int)(char)bVar2 >> 4;
-          param_1 = param_1 + 1;
-          iVar12 = (iVar12 * iVar3 + iVar10 * iVar6 >> 8) +
-                   ((int)(char)((char)uVar4 << 4) >> 4) * iVar8;
-          if (iVar12 < 0x8000) {
-            if (iVar12 < -0x8000) {
-              iVar12 = -0x8000;
-            }
-          }
-          else {
-            iVar12 = 0x7fff;
-          }
-          iVar8 = *(int *)(&lbl_820A6D30 + (uVar4 & 0xf) * 4) * iVar8 >> 8;
-          if (iVar8 < 0x10) {
-            iVar8 = 0x10;
-          }
-          *puVar7 = (short)iVar12;
-          uVar4 = (int)(char)(bVar2 << 4) >> 4;
-          iVar10 = (iVar12 * iVar6 + iVar10 * iVar3 >> 8) +
-                   ((int)(char)((char)uVar4 << 4) >> 4) * iVar8;
-          if (iVar10 < 0x8000) {
-            if (iVar10 < -0x8000) {
-              iVar10 = -0x8000;
-            }
-          }
-          else {
-            iVar10 = 0x7fff;
-          }
-          iVar8 = *(int *)(&lbl_820A6D30 + (uVar4 & 0xf) * 4) * iVar8 >> 8;
-          if (iVar8 < 0x10) {
-            iVar8 = 0x10;
-          }
-          puVar7[1] = (short)iVar10;
-        }
-      } while (6 < (param_2 & 0xffffffff));
+    int delta = *pDelta;
+    int predict = (*pSample1 * coef1 + *pSample2 * coef2) >> 8;
+    int decoded = predict + ((char)(nibble << 4) >> 4) * delta;
+
+    if (decoded > 0x7fff) {
+        decoded = 0x7fff;
+    } else if (decoded < -0x8000) {
+        decoded = -0x8000;
     }
-    iVar6 = (int)puVar7 - (int)param_3;
-  }
-  return iVar6;
+    delta = (lbl_820A6D30[nibble & 0xf] * delta) >> 8;
+    if (delta < 16) {
+        delta = 16;
+    }
+    *pDelta = delta;
+    *pSample2 = *pSample1;
+    *pSample1 = decoded;
+    return decoded;
 }
 
+unsigned int fn_82A7BDD8(const unsigned char *src, unsigned int count, unsigned char *dst,
+                         unsigned int dstSize, unsigned short blockAlign)
+{
+    unsigned char *start;
+
+    if (count == 0 || dstSize == 0) {
+        return 0;
+    }
+    start = dst;
+    while (count >= 7) {
+        unsigned int n = count < blockAlign ? count : blockAlign;
+        int predictor;
+        int coef1;
+        int coef2;
+        int delta;
+        int sample1;
+        int sample2;
+
+        count -= n;
+        n -= 7;
+        predictor = *src++;
+        coef1 = lbl_820A6CF8[predictor];
+        coef2 = lbl_820A6D14[predictor];
+        delta = (src[1] << 8) + src[0];
+        src += 2;
+        sample1 = (src[1] << 8) + src[0];
+        src += 2;
+        sample2 = (src[1] << 8) + src[0];
+        src += 2;
+        *(short *)dst = (short)sample2;
+        dst += 2;
+        *(short *)dst = (short)sample1;
+        dst += 2;
+        for (; n != 0; n--) {
+            int value = (char)*src++;
+            int decoded;
+
+            decoded = DecodeNibble(value >> 4, &delta, &sample1, &sample2, coef1, coef2);
+            *(short *)dst = (short)decoded;
+            dst += 2;
+            decoded = DecodeNibble((char)(value << 4) >> 4, &delta, &sample1, &sample2, coef1, coef2);
+            *(short *)dst = (short)decoded;
+            dst += 2;
+        }
+    }
+    return dst - start;
+}

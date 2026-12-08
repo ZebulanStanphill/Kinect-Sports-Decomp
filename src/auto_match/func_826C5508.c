@@ -1,74 +1,97 @@
-typedef unsigned char bool;
-extern int fn_82694D70();
-extern int fn_82698D50();
-extern int fn_8269A418();
-extern int fn_826F5C10();
-extern int fn_826F6FA8();
+typedef struct Name_826C5508 Name_826C5508;
 
+struct Name_826C5508 {
+    const char *text;         /* 0x0 */
+    Name_826C5508 *lowercase; /* 0x4 */
+    unsigned int pad8;        /* 0x8 */
+    unsigned int flags;       /* 0xc */
+};
 
-int * fn_826C5508(int *param_1,unsigned int *param_2,char param_3)
+typedef struct Names_826C5508 {
+    char pad000[0xc4];
+    Name_826C5508 *thisName; /* 0x0c4 */
+    Name_826C5508 *rootName; /* 0x0c8 */
+    char pad0cc[0x28];
+    Name_826C5508 *selfName; /* 0x0f4 */
+    char pad0f8[8];
+    Name_826C5508 *parentName; /* 0x100 */
+    Name_826C5508 *levelName;  /* 0x104 */
+} Names_826C5508;
 
+typedef struct Context_826C5508 {
+    char pad00[0x78];
+    Names_826C5508 *names; /* 0x78 */
+} Context_826C5508;
+
+typedef struct Target_826C5508 Target_826C5508;
+
+typedef struct TargetVtbl_826C5508 {
+    char pad00[0x54];
+    Target_826C5508 *(*GetParent)(Target_826C5508 *self, int flags); /* 0x54 */
+} TargetVtbl_826C5508;
+
+struct Target_826C5508 {
+    TargetVtbl_826C5508 *vt; /* 0x00 */
+    char pad04[0x1c];
+    Target_826C5508 *root; /* 0x20 */
+    char pad24[0x7c];
+    void *levels; /* 0xa0 */
+    char pad0a4[4];
+    char members[0x28];       /* 0xa8 */
+    Context_826C5508 context; /* 0xd0 */
+};
+
+extern unsigned int fn_8269A418(void);
+extern void fn_82694D70(Name_826C5508 *name);
+extern int fn_826F5C10(const char *text, const char **end, unsigned char caseSensitive);
+extern Target_826C5508 *fn_826F6FA8(void *levels, int level);
+extern Target_826C5508 *fn_82698D50(void *members, Names_826C5508 **names, Name_826C5508 **name);
+
+Target_826C5508 *fn_826C5508(Target_826C5508 *self, Name_826C5508 **name, unsigned char allowLevels)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  unsigned char bVar4;
-  unsigned __int64 uVar5;
-  int *piVar7;
-  unsigned __int64 uVar6;
-  unsigned int *puVar8;
-  char *apcStack_40 [16];
-  
-  uVar5 = fn_8269A418();
-  puVar8 = (unsigned int *)*param_2;
-  bVar4 = -(6 < uVar5) & 1;
-  if ((int)puVar8[3] < 0) {
-    if (bVar4 == 0) {
-      if (puVar8[1] == 0) {
-        fn_82694D70(puVar8);
-      }
-      iVar2 = param_1[0x52];
-      puVar8 = (unsigned int *)*param_2;
-      if (*(unsigned int **)(iVar2 + 0xc4) == puVar8) {
-        return param_1;
-      }
-      iVar3 = puVar8[1];
-      if (*(int *)(*(int *)(iVar2 + 0xf4) + 4) == iVar3) {
-        return param_1;
-      }
-      if ((*(unsigned int **)(iVar2 + 200) == puVar8) ||
-         (*(int *)(*(int *)(iVar2 + 0x104) + 4) == iVar3)) goto LAB_826c55a8;
-      bVar1 = *(int *)(*(int *)(iVar2 + 0x100) + 4) == iVar3;
-    }
-    else {
-      iVar2 = param_1[0x52];
-      if (*(unsigned int **)(iVar2 + 0xc4) == puVar8) {
-        return param_1;
-      }
-      if (*(unsigned int **)(iVar2 + 0xf4) == puVar8) {
-        return param_1;
-      }
-      if ((*(unsigned int **)(iVar2 + 200) == puVar8) || (*(unsigned int **)(iVar2 + 0x104) == puVar8))
-      {
-LAB_826c55a8:
-        return (int *)param_1[8];
-      }
-      bVar1 = *(unsigned int **)(iVar2 + 0x100) == puVar8;
-    }
-    if (bVar1) {
-      piVar7 = (int *)(**(int (***)())(*param_1 + 0x54))(param_1,0);
-      return piVar7;
-    }
-  }
-  if ((*(char *)*puVar8 == '_') && (param_3 != '\0')) {
-    apcStack_40[0] = (char *)0x0;
-    uVar6 = fn_826F5C10(*puVar8,apcStack_40,bVar4);
-    if (((int)uVar6 != -1) && (*apcStack_40[0] == '\0')) {
-      piVar7 = (int *)fn_826F6FA8(param_1[0x28],uVar6);
-      return piVar7;
-    }
-  }
-  piVar7 = (int *)fn_82698D50(param_1 + 0x2a,param_1 + 0x52,param_2);
-  return piVar7;
-}
+    unsigned char caseSensitive = fn_8269A418() > 6;
+    Name_826C5508 *key = *name;
+    Context_826C5508 *context = &self->context;
 
+    if ((unsigned char)(key->flags >> 31)) {
+        if (caseSensitive) {
+            Names_826C5508 *names = context->names;
+
+            if (names->thisName == key || names->selfName == key) {
+                return self;
+            }
+            if (names->rootName == key || names->levelName == key) {
+                return self->root;
+            }
+            if (names->parentName == key) {
+                return self->vt->GetParent(self, 0);
+            }
+        } else {
+            Names_826C5508 *names;
+
+            if (key->lowercase == 0) {
+                fn_82694D70(key);
+            }
+            names = context->names;
+            key = *name;
+            if (names->thisName == key || names->selfName->lowercase == key->lowercase) {
+                return self;
+            }
+            if (names->rootName == key || names->levelName->lowercase == key->lowercase) {
+                return self->root;
+            }
+            if (names->parentName->lowercase == key->lowercase) {
+                return self->vt->GetParent(self, 0);
+            }
+        }
+    }
+    if (key->text[0] == '_' && allowLevels) {
+        const char *end = 0;
+        int level = fn_826F5C10(key->text, &end, caseSensitive);
+
+        if (level != -1 && *end == 0) {
+            return fn_826F6FA8(self->levels, level);
+        }
+    }
+    return fn_82698D50(self->members, &context->names, name);
+}

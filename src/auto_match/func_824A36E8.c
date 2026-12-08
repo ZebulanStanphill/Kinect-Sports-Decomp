@@ -1,96 +1,84 @@
-#include "xdk/vectorintrinsics.h"
+// Facing test: tilts the horizontal part of `dir` (y cleared, normalised) up by `degrees` (sin into y,
+// cos scaling x and z), and returns 1 when |dot(normalised target, tilted)| > minDot and the target's
+// length > minLength.
+// The original multiplies by a literal 0.0174532924f (pi/180) that LTCG pooled into lbl_821954B0 + 0x3c
+// (lis/addi/lfs 0x3c): the literal gives the right fmuls operand order but its own __real relocation.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8280A668();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+double fabs(double x);
 
-unsigned int fn_824A36E8(double f1, double f2, double f3, __vector4 v1, __vector4 v2)
+extern const float lbl_821954B0[];
+extern void fn_8280A668(float angle, float *s, float *c);
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v3, v4, v5, v6, v7, v10, v11, v12, v13, v29, v30, v31, v126, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-32))) = (double)(f30);
-    *(double *)((stack + (-24))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821954B0;
-    v127 = v1;
-    r5 = ((unsigned int)stack) + (80);
-    v126 = v2;
-    r11 = (unsigned int)&lbl_821954B0;
-    f30 = f2;
-    r4 = ((unsigned int)stack) + (84);
-    f31 = f3;
-    r31 = 0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (60))));
-    f1 = (double)(float)(f1 * f0);
-    r3 = (unsigned int)fn_8280A668(r4, r5);
-    v29 = __vmsum3fp(v126, v126);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = ((unsigned int)stack) + (96);
-    v0 = __vspltisw(0x1);
-    r9 = ((unsigned int)stack) + (96);
-    v10 = __vspltisw(0x0);
-    r8 = ((unsigned int)stack) + (96);
-    f13 = (double)(*(const float *)((stack + (84))));
-    r7 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r10 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v127;
-    v0 = __vcfsx(v0, 0x1);
-    *(float *)((stack + (100))) = (float)(f0);
-    r11 = ((unsigned int)stack) + (112);
-    v4 = *(const __vector4 *)(r9);
-    v30 = __vmsum3fp(v4, v4);
-    v13 = __vrsqrtefp(v29);
-    f0 = (double)(*(const float *)((stack + (80))));
-    v3 = __vcmpeqfp(v30, v10);
-    v1 = __vcmpeqfp(v29, v10);
-    v2 = __vcmpeqfp(v29, v10);
-    v11 = __vmulfp(v29, v0);
-    v12 = __vrsqrtefp(v29);
-    v7 = __vmulfp(v29, v0);
-    v5 = __vmulfp(v30, v0);
-    v10 = __vmulfp(v13, v13);
-    v6 = __vmulfp(v12, v12);
-    v31 = __vnmsubfp(v11, v10, v0);
-    v10 = v30;
-    v11 = __vrsqrtefp(v30);
-    v30 = __vnmsubfp(v7, v6, v0);
-    v13 = __vmaddfp(v13, v31, v13);
-    v7 = __vmulfp(v11, v11);
-    v6 = __vmaddfp(v12, v30, v12);
-    v13 = __vmulfp(v126, v13);
-    v12 = __vnmsubfp(v5, v7, v0);
-    v0 = __vmulfp(v29, v6);
-    v7 = __vsel(v13, v29, v1);
-    v12 = __vmaddfp(v11, v12, v11);
-    v13 = __vsel(v0, v29, v2);
-    *(__vector4 *)(r11) = v13;
-    v0 = __vmulfp(v4, v12);
-    v13 = __vsel(v0, v10, v3);
-    *(__vector4 *)(r7) = v13;
-    f12 = (double)(*(const float *)((stack + (104))));
-    f11 = (double)(*(const float *)((stack + (96))));
-    f11 = (double)(float)(f11 * f0);
-    f0 = (double)(float)(f12 * f0);
-    *(float *)((stack + (104))) = (float)(f0);
-    *(float *)((stack + (96))) = (float)(f11);
-    *(float *)((stack + (100))) = (float)(f13);
-    v0 = *(const __vector4 *)(r8);
-    v0 = __vmsum3fp(v7, v0);
-    *(__vector4 *)(r10) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    f0 = (f0 < 0.0 ? -f0 : f0);
-    if (((f0) <= (f30))) goto L_824A383C;
-    f0 = (double)(*(const float *)((stack + (112))));
-    if (((f0) <= (f31))) goto L_824A383C;
-    r31 = 1;
-L_824A383C:
-    r3 = r31;
-    f30 = (double)(*(const double *)((stack + (-32))));
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return r3;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_824A36E8(float degrees, __vector4 dir, __vector4 target, float minDot, float minLength)
+{
+    int result = 0;
+    float s;
+    float c;
+    __vector4 flat;
+    __vector4 n;
+    __vector4 len;
+    __vector4 d;
+
+    fn_8280A668(lbl_821954B0[15] * degrees, &s, &c);
+    flat = dir;
+    flat.vector4_f32[1] = 0.0f;
+    n = Normalize3(target);
+    len = Length3(target);
+    flat = Normalize3(flat);
+    flat.vector4_f32[0] *= c;
+    flat.vector4_f32[2] *= c;
+    flat.vector4_f32[1] = s;
+    d = __vmsum3fp(n, flat);
+    if (fabs(d.vector4_f32[0]) > minDot && len.vector4_f32[0] > minLength) {
+        result = 1;
+    }
+    return result;
 }

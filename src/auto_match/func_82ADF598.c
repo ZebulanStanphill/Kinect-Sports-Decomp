@@ -1,90 +1,103 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ADDE40();
-extern int fn_82ADE7E8();
-extern int fn_82ADEE50();
-extern int fn_82ADF288();
-extern int fn_82AE5AC8();
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
-extern unsigned int uStack_60;
-extern unsigned int uStack_68;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
 
+typedef struct Grp_82ADF598 {
+    U64 *words[48];          /* 0x00 */
+    U32 flags;               /* 0xc0 */
+} Grp_82ADF598;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Obj_82ADF598 {
+    char pad0[0x2a0];
+    int count;               /* 0x2a0 */
+    U64 *tbl;                /* 0x2a4 */
+    int pad2a8;              /* 0x2a8 */
+    U64 *base;               /* 0x2ac */
+    char pad2b0[0x318 - 0x2b0];
+    U32 bits;                /* 0x318 */
+} Obj_82ADF598;
 
-unsigned __int64 fn_82ADF598(int param_1,int param_2,unsigned __int64 param_3,int param_4,unsigned __int64 param_5)
+typedef struct Bits_82ADF598 {
+    U64 v[4];
+} Bits_82ADF598;
 
+typedef struct Ctx_82ADF598 {
+    Obj_82ADF598 *obj;
+    int pad;
+    Bits_82ADF598 b;
+} Ctx_82ADF598;
+
+extern void fn_82AE5AC8(Ctx_82ADF598 *ctx, U32 start, U32 count);
+extern int fn_82ADE7E8(Obj_82ADF598 *obj);
+extern void fn_82ADEE50(Obj_82ADF598 *obj, int h, U32 bit, int idx, int flag);
+extern int fn_82ADF288(Obj_82ADF598 *obj, Grp_82ADF598 *g, int h, U32 key, U32 mode,
+                       int a, int b, Ctx_82ADF598 *ctx, U32 *out);
+extern void fn_82ADDE40(Obj_82ADF598 *obj, int h);
+
+static __forceinline unsigned char testBit_82ADF598(U64 *words, U32 bit)
 {
-  bool bVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 *puVar4;
-  unsigned __int64 *puVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar5;
-  int aiStack_70 [2];
-  unsigned __int64 uStack_68;
-  unsigned __int64 uStack_60;
-  unsigned __int64 uStack_58;
-  unsigned __int64 uStack_50;
-  
-  if ((*(unsigned __int64 *)
-        (*(int *)((int)((param_5 + 4 & 0xffffffff) << 2) + param_2) +
-        ((unsigned int)param_3 >> 3 & 0x1ffffff8)) & 1L << (param_3 & 0x3f)) == 0) {
-    puVar6 = (unsigned __int64 *)(*(int *)(param_1 + 0x2a0) * param_4 * 8 + *(int *)(param_1 + 0x2ac));
-    puVar4 = puVar6 + *(int *)(param_1 + 0x2a0);
-    if (puVar6 < puVar4) {
-      iVar3 = *(int *)((int)((param_5 & 0xffffffff) << 2) + param_2) - (int)puVar6;
-      do {
-        if ((*(unsigned __int64 *)(iVar3 + (int)puVar6) & *puVar6) != 0) {
-          bVar1 = true;
-          goto LAB_82adf654;
-        }
-        puVar6 = puVar6 + 1;
-      } while (puVar6 < puVar4);
-    }
-    bVar1 = false;
-LAB_82adf654:
-    if (!bVar1) {
-      if ((*(unsigned int *)(param_2 + 0xc0) & 0x40000000) != 0) {
-        uVar7 = 0;
-        do {
-          if (*(__int64 *)((param_4 * 5 + uVar7 + 1) * 8 + *(int *)(param_1 + 0x2a4)) != 0) {
-            bVar1 = true;
-            goto LAB_82adf69c;
-          }
-          uVar7 = uVar7 + 1;
-        } while (uVar7 < 4);
-        bVar1 = false;
-LAB_82adf69c:
-        if (bVar1) {
-          uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x318);
-          uStack_68 = 0;
-          uStack_60 = 0;
-          uStack_58 = 0;
-          uStack_50 = 0;
-          if (uVar5 == 0) {
-            uVar5 = 0x20;
-          }
-          aiStack_70[0] = param_1;
-          if (uVar5 < 0x40) {
-            fn_82AE5AC8(aiStack_70,uVar5,0x40 - uVar5);
-          }
-          uVar2 = fn_82ADE7E8(param_1);
-          fn_82ADEE50(param_1,uVar2,param_3,param_4,1);
-          iVar3 = fn_82ADF288(param_1,param_2,uVar2,param_5,*(unsigned int *)(param_2 + 0xc0) & 7,0,0,
-                                aiStack_70);
-          fn_82ADDE40(param_1,uVar2);
-          if (iVar3 == -1) {
-            return 0;
-          }
-        }
-      }
-      return 1;
-    }
-  }
-  return 0;
+    return (words[bit >> 6] & ((U64)1 << (bit & 63))) != 0;
 }
 
+static __forceinline unsigned char overlap_82ADF598(U64 *other, U64 *p, U64 *end)
+{
+    for (; p < end; p++, other++) {
+        if (*other & *p)
+            return 1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char anyNonZero_82ADF598(Obj_82ADF598 *obj, int idx)
+{
+    U32 i;
+    for (i = 0; i < 4; i++) {
+        if (obj->tbl[idx * 5 + i + 1] != 0)
+            return 1;
+    }
+    return 0;
+}
+
+static __forceinline void clearBits_82ADF598(Bits_82ADF598 *b)
+{
+    b->v[0] = 0;
+    b->v[1] = 0;
+    b->v[2] = 0;
+    b->v[3] = 0;
+}
+
+int fn_82ADF598(Obj_82ADF598 *obj, Grp_82ADF598 *g, U32 bit, int idx, int key)
+{
+    U64 *other;
+    U64 *start;
+    Ctx_82ADF598 ctx;
+    U32 out;
+    U32 n;
+    int h;
+    int r;
+
+    if (testBit_82ADF598(g->words[key + 4], bit))
+        return 0;
+    other = g->words[key];
+    start = obj->base + obj->count * idx;
+    if (overlap_82ADF598(other, start, start + obj->count))
+        return 0;
+    if (g->flags & 0x40000000) {
+        if (anyNonZero_82ADF598(obj, idx)) {
+            ctx.obj = obj;
+            clearBits_82ADF598(&ctx.b);
+            n = obj->bits;
+            if (n == 0)
+                n = 0x20;
+            if (n < 0x40)
+                fn_82AE5AC8(&ctx, n, 0x40 - n);
+            h = fn_82ADE7E8(obj);
+            fn_82ADEE50(obj, h, bit, idx, 1);
+            out = 0;
+            r = fn_82ADF288(obj, g, h, out | key, g->flags & 7, 0, 0, &ctx, &out);
+            fn_82ADDE40(obj, h);
+            if (r == -1)
+                return 0;
+        }
+    }
+    return 1;
+}

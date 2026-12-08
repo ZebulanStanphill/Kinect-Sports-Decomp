@@ -1,74 +1,78 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int fn_822ABA88();
-extern int fn_822C47A8();
-extern float fn_822C6F10(__vector4, __vector4, unsigned int);
-extern double lbl_821954B0;
+typedef struct Transform_823E8BD8 {
+    __vector4 rows[4];
+} Transform_823E8BD8;
 
-__vector4 fn_823E8BD8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct TransformStack_823E8BD8 {
+    Transform_823E8BD8 transforms[10];    /* 0x000 */
+    char pad280[0x2a0 - 0x280];
+    unsigned int depth;                   /* 0x2a0 */
+} TransformStack_823E8BD8;
+
+typedef struct Item_823E8BD8 {
+    char pad0[0x80];
+    char boundsMin[0x40];                 /* 0x80 */
+    char boundsMax[0x12c];                /* 0xc0 */
+    int forced;                           /* 0x1ec */
+} Item_823E8BD8;
+
+typedef struct List_823E8BD8 {
+    char pad0[8];
+    unsigned int count;                   /* 0x8 */
+} List_823E8BD8;
+
+typedef struct Lists_823E8BD8 {
+    List_823E8BD8 **lists;                /* 0x0 */
+    char pad4[0xc];
+    int current;                          /* 0x10 */
+} Lists_823E8BD8;
+
+typedef struct Nearest_823E8BD8 {
+    Item_823E8BD8 *first;                 /* 0x0 */
+    float firstDistance;                  /* 0x4 */
+    Item_823E8BD8 *second;                /* 0x8 */
+    float secondDistance;                 /* 0xc */
+} Nearest_823E8BD8;
+
+extern Item_823E8BD8 *fn_822ABA88(List_823E8BD8 *list, unsigned int index);
+extern int fn_822C47A8(Item_823E8BD8 *item);
+extern float fn_822C6F10(void *boundsMin, void *boundsMax, __vector4 point);
+
+void fn_823E8BD8(Lists_823E8BD8 *self, TransformStack_823E8BD8 *stack, Nearest_823E8BD8 *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0;
-    __vector4 v1, v2, v127;
+    List_823E8BD8 *list = self->lists[self->current];
+    __vector4 position = stack->transforms[stack->depth - 1].rows[3];
+    unsigned int i;
+    Item_823E8BD8 *item;
+    float distance;
+    float maxDistance = 3.402823466e+38f;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r10 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3;
-    r7 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (672))));
-    r8 = -16;
-    r11 = (r11 << 6);
-    r6 = (unsigned int)&lbl_821954B0;
-    r11 = r11 + r4;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r9))));
-    r10 = 0;
-    r31 = r5;
-    r28 = r10;
-    *(unsigned int *)((r5)) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r6) + (128))));
-    *(unsigned int *)(((char *)(r5) + (8))) = (unsigned int)(r10);
-    v127 = *(const __vector4 *)(((const char *)(r11) + (-16)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(float *)(((char *)(r5) + (4))) = (float)(f0);
-    *(float *)(((char *)(r5) + (12))) = (float)(f0);
-    if (((r11) <= (0))) goto L_823E8CD4;
-L_823E8C48:
-    r4 = r28;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r29 = r3;
-    r3 = (unsigned int)fn_822C47A8(r3, r4);
-    if (((r3) != (0))) goto L_823E8C6C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (492))));
-    if (((r11) == (0))) goto L_823E8CB4;
-L_823E8C6C:
-    v1 = v127;
-    r4 = r29 + (192);
-    r3 = r29 + (128);
-    f1 = fn_822C6F10(v1, v2, r3);
-    f0 = (double)(*(const float *)(((char *)(r31) + (4))));
-    if (((f1) >= (f0))) goto L_823E8CA0;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(float *)(((char *)(r31) + (12))) = (float)(f0);
-    *(float *)(((char *)(r31) + (4))) = (float)(f1);
-    *(unsigned int *)((r31)) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    goto L_823E8CB4;
-L_823E8CA0:
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    if (((f1) >= (f0))) goto L_823E8CB4;
-    *(float *)(((char *)(r31) + (12))) = (float)(f1);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r29);
-L_823E8CB4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r28 = r28 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r28) < (r11))) goto L_823E8C48;
-L_823E8CD4:
-    return v1;
+    i = 0;
+    out->first = 0;
+    out->second = 0;
+    out->firstDistance = maxDistance;
+    out->secondDistance = maxDistance;
+    if (list->count > 0) {
+        do {
+            item = fn_822ABA88(list, i);
+            if (fn_822C47A8(item) != 0 || item->forced != 0) {
+                distance = fn_822C6F10(item->boundsMin, item->boundsMax, position);
+                if (distance < out->firstDistance) {
+                    Item_823E8BD8 *previous = out->first;
+                    out->secondDistance = out->firstDistance;
+                    out->firstDistance = distance;
+                    out->first = item;
+                    out->second = previous;
+                } else if (distance < out->secondDistance) {
+                    out->secondDistance = distance;
+                    out->second = item;
+                }
+            }
+            i++;
+            list = self->lists[self->current];
+        } while (i < list->count);
+    }
 }

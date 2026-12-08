@@ -1,86 +1,83 @@
-extern int fn_826824B0();
-extern int fn_826B0E90();
-extern int fn_826C3378();
-extern unsigned int iStack_34;
-extern unsigned int iStack_38;
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
+typedef struct {
+    int pad0;
+    int pad4;
+    unsigned int count;
+} Ref_826B1330;
 
+typedef struct {
+    Ref_826B1330 *first;
+    void *second;
+    unsigned char flags;
+} Pair_826B1330;
 
-int fn_826B1330(unsigned __int64 param_1,int *param_2)
+typedef struct Entry_826B1330 {
+    Pair_826B1330 *(*create)(Pair_826B1330 *ret, void *a);
+    int slot;
+} Entry_826B1330;
 
+static __forceinline void addRef(unsigned int *c)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  struct { int first; int second; } stack_pair_50;
+    unsigned int old = *c;
+    *(int *)c = old + 1;
+    *c = (old + 1) & 0x8fffffff;
+}
 
-  struct { int first; int second; } stack_pair_48;
+extern int fn_826824B0(void *p);
+extern Entry_826B1330 *fn_826B0E90(void *a, Ref_826B1330 **key);
+extern void fn_826C3378(Pair_826B1330 *dst, void *v, int flag);
 
-  unsigned char bStack_40;
-  struct { int first; int second; } stack_pair_38;
+int fn_826B1330(void *a, Ref_826B1330 **param)
+{
+    Ref_826B1330 *key1;
+    Ref_826B1330 *key2;
+    Pair_826B1330 p48;
+    Pair_826B1330 p38;
+    Entry_826B1330 *e;
+    int *slot;
+    Ref_826B1330 **slot2;
 
-  unsigned char bStack_30;
-
-  stack_pair_50.first = *param_2;
-  *(int *)(stack_pair_50.first + 8) = *(int *)(stack_pair_50.first + 8) + 1;
-  puVar2 = (unsigned int *)fn_826B0E90(param_1,&stack_pair_50.first);
-  if (puVar2 == (unsigned int *)0x0) {
-    iVar5 = 0;
-  }
-  else {
-    piVar3 = puVar2 + 1;
-    if (puVar2[1] == 0) {
-      piVar3 = (int *)(*(int (**)())*puVar2)(&stack_pair_38.first,param_1);
-      bStack_40 = 0;
-      stack_pair_48.first = *piVar3;
-      if (stack_pair_48.first != 0) {
-        puVar6 = (unsigned int *)(stack_pair_48.first + 8);
-        uVar1 = *puVar6;
-        *puVar6 = uVar1 + 1;
-        *puVar6 = uVar1 + 1 & 0x8fffffff;
-      }
-      stack_pair_48.second = 0;
-      if (piVar3[1] != 0) {
-        fn_826C3378(&stack_pair_48.first,piVar3[1],*(unsigned char *)(piVar3 + 2) & 1);
-      }
-      if (((bStack_30 & 2) == 0) && (stack_pair_38.first != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_38.first = 0;
-      if (((bStack_30 & 1) == 0) && (stack_pair_38.second != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_50.second = *param_2;
-      stack_pair_38.second = 0;
-      *(int *)(stack_pair_50.second + 8) = *(int *)(stack_pair_50.second + 8) + 1;
-      iVar4 = fn_826B0E90(param_1,&stack_pair_50.second);
-      iVar5 = stack_pair_48.first;
-      piVar3 = (int *)(iVar4 + 4);
-      if (stack_pair_48.first != 0) {
-        puVar6 = (unsigned int *)(stack_pair_48.first + 8);
-        uVar1 = *puVar6;
-        *puVar6 = uVar1 + 1;
-        *puVar6 = uVar1 + 1 & 0x8fffffff;
-      }
-      if (*piVar3 != 0) {
-        fn_826824B0();
-      }
-      *piVar3 = iVar5;
-      if (((bStack_40 & 2) == 0) && (stack_pair_48.first != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_48.first = 0;
-      if (((bStack_40 & 1) == 0) && (stack_pair_48.second != 0)) {
-        fn_826824B0();
-      }
+    key1 = *param;
+    key1->count = key1->count + 1;
+    e = fn_826B0E90(a, &key1);
+    if (e != 0) {
+        slot = &e->slot;
+        if (e->slot == 0) {
+            Pair_826B1330 *t = e->create(&p38, a);
+            p48.flags = 0;
+            p48.first = t->first;
+            if (p48.first != 0) {
+                addRef(&p48.first->count);
+            }
+            p48.second = 0;
+            if (t->second != 0)
+                fn_826C3378(&p48, t->second, t->flags & 1);
+            if ((p38.flags & 2) == 0 && p38.first != 0)
+                fn_826824B0(p38.first);
+            p38.first = 0;
+            if ((p38.flags & 1) == 0 && p38.second != 0)
+                fn_826824B0(p38.second);
+            key2 = *param;
+            p38.second = 0;
+            key2->count = key2->count + 1;
+            slot = &fn_826B0E90(a, &key2)->slot;
+            slot2 = (Ref_826B1330 **)slot;
+            {
+                Ref_826B1330 *n = p48.first;
+                if (n != 0) {
+                    addRef(&n->count);
+                }
+                if (*slot2 != 0)
+                    fn_826824B0(*slot2);
+                *slot2 = n;
+            }
+            if ((p48.flags & 2) == 0 && p48.first != 0)
+                fn_826824B0(p48.first);
+            p48.first = 0;
+            if ((p48.flags & 1) == 0 && p48.second != 0)
+                fn_826824B0(p48.second);
+            p48.second = 0;
+        }
+        return *slot;
     }
-    iVar5 = *piVar3;
-  }
-  return iVar5;
+    return 0;
 }

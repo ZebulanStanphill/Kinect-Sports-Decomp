@@ -1,35 +1,49 @@
-extern int fn_82FB7980();
-extern int fn_82FB8288();
+typedef struct Node_82FB8358 {
+  int pad0;
+  struct Vec_82FB8358 *vec;
+  int pad8;
+} Node_82FB8358;
+typedef struct Vec_82FB8358 {
+  char pad[0x10];
+  struct Node_82FB8358 **first;
+  struct Node_82FB8358 **last;
+} Vec_82FB8358;
+typedef struct Info_82FB8358 {
+  char pad[0x1c];
+  int kind;
+  unsigned int owner;
+} Info_82FB8358;
+typedef struct Obj_82FB8358 {
+  char pad[8];
+  int *vt;
+  char pad2[0x1c];
+  unsigned short flags;
+} Obj_82FB8358;
+typedef struct Item_82FB8358 { char pad[0xe]; unsigned short idx; } Item_82FB8358;
 
+extern Item_82FB8358 *fn_82FB7980(Info_82FB8358 *);
+extern void fn_82FB8288(Obj_82FB8358 *, Info_82FB8358 *, Item_82FB8358 *);
 
-void fn_82FB8358(int param_1,int param_2)
-
+void fn_82FB8358(Obj_82FB8358 *param_1, Node_82FB8358 *param_2)
 {
-  int iVar1;
-  int iVar2;
-  short sVar3;
-  int *piVar4;
-  
-  sVar3 = 0;
-  for (piVar4 = *(int **)(*(int *)(param_2 + 4) + 0x10);
-      (piVar4 != *(int **)(*(int *)(param_2 + 4) + 0x14) && (*piVar4 != param_2));
-      piVar4 = piVar4 + 1) {
-    sVar3 = sVar3 + 1;
+  unsigned short idx = 0;
+  Node_82FB8358 **p;
+  Item_82FB8358 *item;
+  Info_82FB8358 *info;
+  for (p = param_2->vec->first; p != param_2->vec->last && *p != param_2; p++) {
+    idx = idx + 1;
   }
-  iVar2 = *(int *)(*(int *)(*(int *)(param_1 + 8) + -0xc) + 0x1c);
-  if ((iVar2 == 1) || (iVar2 == 3)) {
-    iVar2 = fn_82FB7980();
+  info = *(Info_82FB8358 **)((char *)param_1->vt - 0xc);
+  if (info->kind == 1 || info->kind == 3) {
+    item = fn_82FB7980(info);
+  } else {
+    item = *(Item_82FB8358 **)((char *)param_1->vt - 4);
   }
-  else {
-    iVar2 = *(int *)(*(int *)(param_1 + 8) + -4);
-  }
-  if (iVar2 != 0) {
-    iVar1 = *(int *)(*(int *)(param_1 + 8) + -0xc);
-    if (((*(unsigned short *)(param_1 + 0x28) & 0x8000) != 0) && (iVar2 == *(int *)(iVar1 + 0x20))) {
-      fn_82FB8288(param_1,iVar1,iVar2);
+  if (item != 0) {
+    info = *(Info_82FB8358 **)((char *)param_1->vt - 0xc);
+    if ((param_1->flags & 0x8000) != 0 && (unsigned int)item == info->owner) {
+      fn_82FB8288(param_1, info, item);
     }
-    *(short *)(iVar2 + 0xe) = sVar3;
+    item->idx = idx;
   }
-  return;
 }
-

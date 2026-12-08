@@ -1,37 +1,51 @@
-extern int fn_82233640();
-extern int fn_8223B8C8();
-extern int fn_8223B930();
-extern int fn_82240688();
-extern int fn_82240DB8();
-extern unsigned int lbl_82198138;
-extern unsigned int lbl_82198148;
-extern unsigned int lbl_821981C0;
-extern unsigned int ltcg_pool_0_0f;
+extern void fn_82233640(void *);
+extern void fn_8223B8C8(void *);
+extern void fn_8223B930(void *);
+extern void fn_82240688(void *);
+extern void fn_82240DB8(void *, int);
+extern char lbl_82198138[];
+extern char lbl_82198148[];
+extern char lbl_821981C0[];
+extern float lbl_821CC160;
 
+typedef struct A { void *vt; int pad; int n; float f; char rest[0x264-0x20c-0x10]; } A;
+typedef struct B { void *vt; int pad; int n; int z; int one; char rest[0x544-0x4ec-0x14]; } B;
+typedef struct Obj {
+  void *vt;
+  char pad[0x20c-4];
+  A a;
+  char c1[0x58]; char c2[0x58]; char c3[0x58]; char c4[0x58]; char c5[0x58];
+  char d1[0x68]; char d2[0x68];
+  B b;
+  char d3[0x68];
+  char e[4];
+} Obj;
 
-unsigned int * fn_822552B0(unsigned int *param_1)
-
+Obj *fn_822552B0(Obj *o)
 {
-  fn_82233640();
-  *param_1 = &lbl_82198148;
-  fn_82240DB8(param_1 + 0x83,1);
-  param_1[0x85] = 5;
-  param_1[0x86] = ltcg_pool_0_0f;
-  param_1[0x83] = &lbl_821981C0;
-  fn_82240688(param_1 + 0x99);
-  fn_82240688(param_1 + 0xaf);
-  fn_82240688(param_1 + 0xc5);
-  fn_82240688(param_1 + 0xdb);
-  fn_82240688(param_1 + 0xf1);
-  fn_8223B930(param_1 + 0x107);
-  fn_8223B930(param_1 + 0x121);
-  fn_82240DB8(param_1 + 0x13b,1);
-  param_1[0x13d] = 7;
-  param_1[0x13f] = 1;
-  param_1[0x13e] = 0;
-  param_1[0x13b] = &lbl_82198138;
-  fn_8223B930(param_1 + 0x151);
-  fn_8223B8C8(param_1 + 0x16b);
-  return param_1;
+  A *a;
+  B *b;
+  fn_82233640(o);
+  o->vt = lbl_82198148;
+  a = &o->a;
+  fn_82240DB8(a, 1);
+  o->a.vt = lbl_821981C0;
+  o->a.f = lbl_821CC160;
+  a->n = 5;
+  fn_82240688(o->c1);
+  fn_82240688(o->c2);
+  fn_82240688(o->c3);
+  fn_82240688(o->c4);
+  fn_82240688(o->c5);
+  fn_8223B930(o->d1);
+  fn_8223B930(o->d2);
+  b = &o->b;
+  fn_82240DB8(b, 1);
+  b->n = 7;
+  b->one = 1;
+  b->z = 0;
+  o->b.vt = lbl_82198138;
+  fn_8223B930(o->d3);
+  fn_8223B8C8(o->e);
+  return o;
 }
-

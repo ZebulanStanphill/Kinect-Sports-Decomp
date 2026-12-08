@@ -1,77 +1,75 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _fStack_70 ((*(unsigned __int64*)&fStack_70))
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int fStack_64;
-extern unsigned int fStack_68;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_70;
-extern int fn_8226C7C0();
-extern int fn_8226C900();
-extern int fn_8226CFE8();
-extern int fn_82531F18();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+/* Returns the screen position of the middle of a grid cell edge: the screen points of the cell that
+   contains the given point and of the cell one cell size back, averaged. */
+typedef struct Vec2_8226CDF0 {
+    float x;
+    float y;
+} Vec2_8226CDF0;
 
+typedef __declspec(align(16)) struct Vec4_8226CDF0 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4_8226CDF0;
 
-void fn_8226CDF0(unsigned __int64 param_1,unsigned __int64 *param_2,float *param_3)
+typedef struct Grid_8226CDF0 {
+    char pad0[0x6c];
+    float cellWidth;  /* 0x6c */
+    float cellHeight; /* 0x70 */
+    char pad74[1];
+    unsigned char useLocal; /* 0x75 */
+} Grid_8226CDF0;
 
+extern void fn_8226C7C0(Grid_8226CDF0 *self, const Vec2_8226CDF0 *point, Vec2_8226CDF0 *cell,
+                        unsigned char clamp);
+extern void fn_8226C900(const Grid_8226CDF0 *self, const Vec2_8226CDF0 *cell, Vec4_8226CDF0 *out);
+extern int fn_8226CFE8(Grid_8226CDF0 *self, const Vec4_8226CDF0 *position, Vec2_8226CDF0 *screen);
+extern int fn_82531F18(const Vec4_8226CDF0 *position, Vec2_8226CDF0 *screen, int *visible, float halfWidth,
+                       float halfHeight);
+
+static __forceinline int CellToScreen(Grid_8226CDF0 *self, const Vec2_8226CDF0 *cell, Vec2_8226CDF0 *screen)
 {
-  float fVar1;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  float fStack_70;
-  float fStack_6c;
-  struct { float first; float second; } stack_pair_68;
+    Vec4_8226CDF0 position;
+    int visible;
 
-  unsigned char auStack_60 [1];
-  unsigned char auStack_50 [80];
-  
-  iVar3 = fn_82F6A548();
-  iVar4 = fn_8226C7C0();
-  fStack_70 = (float)((unsigned __int64)*param_2 >> 0x20);
-  fStack_6c = (float)*param_2;
-  _fStack_70 = CONCAT44(fStack_70 - *(float *)(iVar4 + 0x6c),fStack_6c - *(float *)(iVar4 + 0x70));
-  uVar2 = fn_8226C7C0(iVar4,&fStack_70,auStack_60,0);
-  iVar4 = fn_8226C900(uVar2,&stack_pair_68.first,auStack_50);
-  dVar5 = (double)lbl_821CA460;
-  if (*(char *)(iVar4 + 0x75) == '\0') {
-    iVar4 = fn_82531F18(dVar5,dVar5,auStack_50,&stack_pair_68.first,&fStack_70);
-  }
-  else {
-    iVar4 = fn_8226CFE8(iVar4,auStack_50,&stack_pair_68.first);
-  }
-  dVar8 = (double)ltcg_pool_0_0f;
-  dVar6 = dVar8;
-  dVar7 = dVar8;
-  if (iVar4 != 0) {
-    dVar6 = (double)stack_pair_68.first;
-    dVar7 = (double)stack_pair_68.second;
-  }
-  uVar2 = fn_8226C900(iVar3,auStack_60,auStack_50);
-  if (*(char *)(iVar3 + 0x75) == '\0') {
-    iVar3 = fn_82531F18(dVar5,dVar5,auStack_50,&stack_pair_68.first,&fStack_70);
-  }
-  else {
-    iVar3 = fn_8226CFE8(uVar2,auStack_50,&stack_pair_68.first);
-  }
-  fVar1 = lbl_8218E8E8;
-  dVar5 = dVar8;
-  if (iVar3 != 0) {
-    dVar8 = (double)stack_pair_68.second;
-    dVar5 = (double)stack_pair_68.first;
-  }
-  param_3[1] = (float)(dVar7 + dVar8) * lbl_8218E8E8;
-  *param_3 = (float)(dVar5 + dVar6) * fVar1;
-  fn_82F6A594();
-  return;
+    fn_8226C900(self, cell, &position);
+    if (self->useLocal) {
+        return fn_8226CFE8(self, &position, screen);
+    }
+    return fn_82531F18(&position, screen, &visible, 1.0f, 1.0f);
 }
 
+void fn_8226CDF0(Grid_8226CDF0 *self, const Vec2_8226CDF0 *point, Vec2_8226CDF0 *out)
+{
+    Vec2_8226CDF0 cell;
+    Vec2_8226CDF0 previousCell;
+    float firstX;
+    float firstY;
+    float secondX;
+    float secondY;
+
+    fn_8226C7C0(self, point, &cell, 0);
+    {
+        Vec2_8226CDF0 shifted = *point;
+
+        shifted.x = shifted.x - self->cellWidth;
+        shifted.y = shifted.y - self->cellHeight;
+        fn_8226C7C0(self, &shifted, &previousCell, 0);
+    }
+    if (!CellToScreen(self, &cell, &cell)) {
+        firstY = 0.0f;
+        firstX = 0.0f;
+    } else {
+        firstY = cell.y;
+        firstX = cell.x;
+    }
+    secondX = 0.0f;
+    if (!CellToScreen(self, &previousCell, &cell)) {
+        secondY = 0.0f;
+    } else {
+        secondY = cell.y;
+        secondX = cell.x;
+    }
+    out->y = (firstY + secondY) * 0.5f;
+    out->x = (secondX + firstX) * 0.5f;
+}

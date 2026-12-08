@@ -1,87 +1,86 @@
+/* Constructor of a tracked body: identity orientation, zeroed vectors and counters. */
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_821B5F1C[];
-extern float ltcg_pool_0_0f;
+typedef struct Tracker_823BE9F8 {
+    const void *vtable; /* 0x000 */
+    int id;             /* 0x004 */
+    char pad8[0x8];
+    __vector4 orientation; /* 0x010 */
+    __vector4 rotation;    /* 0x020 */
+    __vector4 values[18];  /* 0x030 */
+    unsigned char valid; /* 0x170 */
+    char pad171[0xf];
+    __vector4 velocity; /* 0x180 */
+    float time;         /* 0x190 */
+    int frames;         /* 0x194 */
+} Tracker_823BE9F8;
 
-__vector4 fn_823BE9F8(unsigned int r3, unsigned int r4)
+extern const void *lbl_821B5F1C[];
+
+Tracker_823BE9F8 *fn_823BE9F8(Tracker_823BE9F8 *self, int id)
 {
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31, v72, v77;
+    __vector4 identity;
+    __vector4 zero0;
+    __vector4 zero1;
+    __vector4 zero2;
+    __vector4 zero3;
+    __vector4 zero4;
+    __vector4 zero5;
+    __vector4 zero6;
+    __vector4 zero7;
+    __vector4 zero8;
+    __vector4 zero9;
+    __vector4 zero10;
+    __vector4 zero11;
+    __vector4 zero12;
+    __vector4 zero13;
+    __vector4 zero14;
+    __vector4 zero15;
 
-    r9 = 32;
-    v29 = v72;
-    r10 = 16;
-    v0 = v77;
-    r8 = 48;
-    v13 = v77;
-    r7 = 64;
-    v12 = v77;
-    r6 = 80;
-    v28 = v77;
-    *(__vector4 *)(((const char *)(r3) + (32))) = v72;
-    r9 = 304;
-    r11 = (unsigned int)&lbl_821B5F1C;
-    *(__vector4 *)(((const char *)(r3) + (16))) = v29;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r4);
-    *(__vector4 *)(((const char *)(r3) + (48))) = v0;
-    r11 = (unsigned int)&lbl_821B5F1C;
-    *(__vector4 *)(((const char *)(r3) + (64))) = v13;
-    *(__vector4 *)(((const char *)(r3) + (80))) = v12;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(__vector4 *)(((const char *)(r3) + (304))) = v28;
-    r5 = 96;
-    r31 = 112;
-    v11 = v77;
-    r30 = 128;
-    v10 = v77;
-    r29 = 144;
-    v9 = v77;
-    r28 = 160;
-    v8 = v77;
-    r27 = 176;
-    v7 = v77;
-    r26 = 192;
-    v6 = v77;
-    r25 = 208;
-    v5 = v77;
-    r24 = 224;
-    v4 = v77;
-    r23 = 240;
-    v3 = v77;
-    r22 = 256;
-    v2 = v77;
-    r21 = 272;
-    v1 = v77;
-    r4 = 288;
-    v31 = v77;
-    r9 = 320;
-    v30 = v77;
-    r8 = 336;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r7 = 352;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r6 = 384;
-    *(float *)(((char *)(r3) + (400))) = (float)(f0);
-    r11 = 0;
-    *(__vector4 *)(((const char *)(r3) + (96))) = v11;
-    *(__vector4 *)(((const char *)(r3) + (112))) = v10;
-    *(__vector4 *)(((const char *)(r3) + (128))) = v9;
-    *(unsigned char *)(((char *)(r3) + (368))) = (unsigned char)(r11);
-    *(__vector4 *)(((const char *)(r3) + (144))) = v8;
-    *(__vector4 *)(((const char *)(r3) + (160))) = v7;
-    *(__vector4 *)(((const char *)(r3) + (176))) = v6;
-    *(__vector4 *)(((const char *)(r3) + (192))) = v5;
-    *(__vector4 *)(((const char *)(r3) + (208))) = v4;
-    *(__vector4 *)(((const char *)(r3) + (224))) = v3;
-    *(__vector4 *)(((const char *)(r3) + (240))) = v2;
-    *(__vector4 *)(((const char *)(r3) + (256))) = v1;
-    *(__vector4 *)(((const char *)(r3) + (272))) = v31;
-    *(__vector4 *)(((const char *)(r3) + (288))) = v30;
-    *(__vector4 *)(((const char *)(r3) + (320))) = v0;
-    *(__vector4 *)(((const char *)(r3) + (336))) = v13;
-    *(__vector4 *)(((const char *)(r3) + (352))) = v12;
-    *(__vector4 *)(((const char *)(r3) + (384))) = v77;
-    *(unsigned int *)(((char *)(r3) + (404))) = (unsigned int)(r11);
-    return v1;
+    zero0 = __VMXGetReg(77);
+    zero1 = __VMXGetReg(77);
+    zero2 = __VMXGetReg(77);
+    zero3 = __VMXGetReg(77);
+    zero4 = __VMXGetReg(77);
+    zero5 = __VMXGetReg(77);
+    zero6 = __VMXGetReg(77);
+    zero7 = __VMXGetReg(77);
+    zero8 = __VMXGetReg(77);
+    zero9 = __VMXGetReg(77);
+    zero10 = __VMXGetReg(77);
+    zero11 = __VMXGetReg(77);
+    zero12 = __VMXGetReg(77);
+    zero13 = __VMXGetReg(77);
+    zero14 = __VMXGetReg(77);
+    zero15 = __VMXGetReg(77);
+    identity = __VMXGetReg(72);
+    self->vtable = lbl_821B5F1C;
+    self->id = id;
+    self->orientation = identity;
+    self->rotation = __VMXGetReg(72);
+    self->values[0] = zero0;
+    self->values[1] = zero1;
+    self->values[2] = zero2;
+    self->values[3] = zero3;
+    self->values[4] = zero4;
+    self->values[5] = zero5;
+    self->values[6] = zero6;
+    self->values[7] = zero7;
+    self->values[8] = zero8;
+    self->values[9] = zero9;
+    self->values[10] = zero10;
+    self->values[11] = zero11;
+    self->values[12] = zero12;
+    self->values[13] = zero13;
+    self->values[14] = zero14;
+    self->values[15] = zero15;
+    self->values[16] = __VMXGetReg(77);
+    self->values[17] = zero0;
+    self->values[18] = zero1;
+    self->values[19] = zero2;
+    self->valid = 0;
+    self->velocity = __VMXGetReg(77);
+    self->time = 0.0f;
+    self->frames = 0;
+    return self;
 }

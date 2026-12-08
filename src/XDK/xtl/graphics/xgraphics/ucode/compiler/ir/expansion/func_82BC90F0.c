@@ -1,107 +1,157 @@
-extern int fn_82AB15D0();
-extern int fn_82BA0310();
-extern int fn_82BA0690();
-extern int fn_82BB2C20();
-extern int fn_82BD34B0();
-extern unsigned int lbl_820E7368;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack00000024;
+typedef struct Loop_82BC90F0 {
+    char pad0[0x88];
+    int counterReg; /* 0x88 */
+} Loop_82BC90F0;
 
+typedef struct LoopStack_82BC90F0 {
+    unsigned int capacity; /* 0x00 */
+    unsigned int size;     /* 0x04 */
+    Loop_82BC90F0 **data;  /* 0x08 */
+} LoopStack_82BC90F0;
 
-void fn_82BC90F0(int param_1,int param_2,unsigned int param_3,unsigned int *param_4,int param_5,int *param_6
-                  ,char param_7)
+typedef struct Operand_82BC90F0 {
+    unsigned int flags;    /* 0x00 */
+    unsigned int modifier; /* 0x04 */
+} Operand_82BC90F0;
 
+typedef struct Swizzle_82BC90F0 {
+    unsigned int bits;
+} Swizzle_82BC90F0;
+
+typedef struct Instruction_82BC90F0 Instruction_82BC90F0;
+
+typedef struct InstructionVtbl_82BC90F0 {
+    void *pad0[0x15];
+    void (*setSourceSwizzle)(Instruction_82BC90F0 *self, int operand, int component, int value); /* 0x54 */
+} InstructionVtbl_82BC90F0;
+
+struct Instruction_82BC90F0 {
+    InstructionVtbl_82BC90F0 *vtbl; /* 0x00 */
+    char pad04[0x34];
+    int reg; /* 0x38 */
+    char pad3C[0x14];
+    int regType; /* 0x50 */
+    char pad54[0x50];
+    unsigned char centroid; /* 0xa4 */
+    char padA5[0x23];
+    int interpReg; /* 0xc8 */
+    char padCC[0x18];
+    unsigned int instFlags; /* 0xe4 */
+};
+
+typedef struct Compiler_82BC90F0 {
+    char pad0[0x844];
+    unsigned char interpArrayTypeSet; /* 0x844 */
+    char pad845[0x3];
+    int interpArrayType; /* 0x848 */
+} Compiler_82BC90F0;
+
+enum {
+    REGTYPE_PSEUDO_INTERP = 0x13,
+    REGTYPE_PSEUDO_TEXCOORD = 0x14,
+    REGTYPE_PSIN_VSOUT = 0x21,
+    REGTYPE_INTERP_ARRAY = 0x2a
+};
+
+extern int lbl_820E7368[];
+
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern unsigned char fn_82BA0310(Compiler_82BC90F0 *compiler);
+extern void fn_82BA0690(Compiler_82BC90F0 *compiler, Instruction_82BC90F0 *iri);
+extern int fn_82BD34B0(Operand_82BC90F0 *operand, int component);
+extern int fn_82BB2C20(Swizzle_82BC90F0 *swizzle, int component);
+
+/* The expression text is passed separately where the original asserted on a member call. */
+#define EXPANSION_ASSERT_TEXT(e, text, line)                                                        \
+    if (!(e))                                                                                       \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", text,                                            \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\" \
+                "expansion.cpp",                                                                    \
+                line)
+#define EXPANSION_ASSERT(e, line) EXPANSION_ASSERT_TEXT(e, #e, line)
+
+static __forceinline unsigned char IsInterpArray(Operand_82BC90F0 *operand)
 {
-  char cVar3;
-  int iVar2;
-  unsigned __int64 uVar1;
-  int *piVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int uStack00000024;
-  char acStack_60 [96];
-  
-  uStack00000024 = param_3;
-  if ((param_5 != 0) || (param_6 == (int *)0x0)) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e7b10,0xffffffff820e74a8,0x1103);
-  }
-  iVar6 = 0;
-  acStack_60[0] = '\0';
-  acStack_60[1] = 0;
-  acStack_60[2] = 0;
-  acStack_60[3] = 0;
-  if (param_4 != (unsigned int *)0x0) {
-    if ((*param_4 >> 0x17 & 1) != 0) {
-      cVar3 = fn_82BA0310(param_1);
-      if (cVar3 == '\0') {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e79e0,0xffffffff820e74a8,0x110e);
-      }
-      iVar2 = param_6[0x14];
-      if (((iVar2 != 0x13) && (iVar2 != 0x14)) && (iVar2 != 0x21)) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e7a98,0xffffffff820e74a8,0x1112);
-      }
-      if (*(char *)(param_1 + 0x844) == '\0') {
-        *(int *)(param_1 + 0x848) = iVar2;
-        *(unsigned char *)(param_1 + 0x844) = 1;
-      }
-      else if (*(int *)(param_1 + 0x848) != iVar2) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e7a70,0xffffffff820e74a8,0x1117);
-      }
-      param_6[0x32] = param_6[0xe];
-      if (*(int *)(param_2 + 4) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e7928,0xffffffff820e74a8,0x111c);
-      }
-      uVar5 = *(unsigned int *)(param_2 + 4) - 1;
-      if (uVar5 < *(unsigned int *)(param_2 + 4)) {
-        piVar4 = (int *)(uVar5 * 4 + *(int *)(param_2 + 8));
-      }
-      else {
-        piVar4 = (int *)0x0;
-      }
-      iVar2 = *(int *)(*piVar4 + 0x88);
-      param_6[0x14] = 0x2a;
-      param_6[0x39] = param_6[0x39] | 0x10;
-      param_6[0xe] = iVar2;
-      fn_82BA0690(param_1,param_6);
-    }
-    if ((*param_4 & 0x400000) == 0) {
-      uVar5 = 0;
-    }
-    else {
-      uVar5 = param_4[1] >> 8 & 1;
-    }
-    if (uVar5 != 0) {
-      *(unsigned char *)(param_6 + 0x29) = 1;
-    }
-    iVar2 = fn_82BD34B0(param_4,0);
-    acStack_60[0] = (char)*(unsigned int *)(&lbl_820E7368 + iVar2 * 4);
-    iVar2 = fn_82BD34B0(param_4,1);
-    acStack_60[1] = (char)*(unsigned int *)(&lbl_820E7368 + iVar2 * 4);
-    iVar2 = fn_82BD34B0(param_4,2);
-    acStack_60[2] = (char)*(unsigned int *)(&lbl_820E7368 + iVar2 * 4);
-    iVar2 = fn_82BD34B0(param_4,3);
-    acStack_60[3] = (char)*(unsigned int *)(&lbl_820E7368 + iVar2 * 4);
-  }
-  if (param_7 == '\0') {
-    do {
-      cVar3 = fn_82BB2C20(&stack0x00000024,iVar6);
-      if (cVar3 == '\0') {
-        cVar3 = acStack_60[iVar6];
-      }
-      (**(int (***)())(*param_6 + 0x54))(param_6,0,iVar6,cVar3);
-      iVar6 = iVar6 + 1;
-    } while (iVar6 < 4);
-  }
-  else {
-    do {
-      uVar1 = fn_82BB2C20(&stack0x00000024,iVar6);
-      if (acStack_60[iVar6] == '\x01') {
-        uVar1 = 1;
-      }
-      (**(int (***)())(*param_6 + 0x54))(param_6,0,iVar6,uVar1);
-      iVar6 = iVar6 + 1;
-    } while (iVar6 < 4);
-  }
-  return;
+    return (operand->flags >> 23) & 1;
 }
 
+static __forceinline int IsCentroid(Operand_82BC90F0 *operand)
+{
+    if ((operand->flags & 0x400000) != 0) {
+        return (operand->modifier >> 8) & 1;
+    }
+    return 0;
+}
+
+static __forceinline Loop_82BC90F0 *Top(LoopStack_82BC90F0 *stack)
+{
+    unsigned int index = stack->size - 1;
+
+    return *(index < stack->size ? &stack->data[index] : 0);
+}
+
+void fn_82BC90F0(Compiler_82BC90F0 *compiler, LoopStack_82BC90F0 *loopStack, Swizzle_82BC90F0 swizzle,
+                 Operand_82BC90F0 *pSrc, int operand_number, Instruction_82BC90F0 *pIRI,
+                 unsigned char replicate)
+{
+    char table[4];
+    int i;
+
+    EXPANSION_ASSERT(operand_number == 0 && pIRI != 0, 0x1103);
+    table[0] = 0;
+    table[1] = 0;
+    table[2] = 0;
+    table[3] = 0;
+    if (pSrc != 0) {
+        if (IsInterpArray(pSrc)) {
+            int dst_reg_type;
+            Loop_82BC90F0 *loop;
+
+            EXPANSION_ASSERT_TEXT(fn_82BA0310(compiler), "IsVertexShader()", 0x110e);
+            dst_reg_type = pIRI->regType;
+            EXPANSION_ASSERT(dst_reg_type == REGTYPE_PSEUDO_INTERP || dst_reg_type == REGTYPE_PSEUDO_TEXCOORD ||
+                                 dst_reg_type == REGTYPE_PSIN_VSOUT,
+                             0x1112);
+            if (!compiler->interpArrayTypeSet) {
+                compiler->interpArrayType = dst_reg_type;
+                compiler->interpArrayTypeSet = 1;
+            } else {
+                EXPANSION_ASSERT_TEXT(compiler->interpArrayType == dst_reg_type, "interp_array_type == dst_reg_type",
+                                      0x1117);
+            }
+            pIRI->interpReg = pIRI->reg;
+            EXPANSION_ASSERT_TEXT(loopStack->size != 0, "!loopStack->Empty()", 0x111c);
+            loop = Top(loopStack);
+            pIRI->reg = loop->counterReg;
+            pIRI->regType = REGTYPE_INTERP_ARRAY;
+            pIRI->instFlags |= 0x10;
+            fn_82BA0690(compiler, pIRI);
+        }
+        if (IsCentroid(pSrc)) {
+            pIRI->centroid = 1;
+        }
+        table[0] = (char)lbl_820E7368[fn_82BD34B0(pSrc, 0)];
+        table[1] = (char)lbl_820E7368[fn_82BD34B0(pSrc, 1)];
+        table[2] = (char)lbl_820E7368[fn_82BD34B0(pSrc, 2)];
+        table[3] = (char)lbl_820E7368[fn_82BD34B0(pSrc, 3)];
+    }
+    if (replicate) {
+        for (i = 0; i < 4; i++) {
+            int value = fn_82BB2C20(&swizzle, i);
+
+            if (table[i] == 1) {
+                value = 1;
+            }
+            pIRI->vtbl->setSourceSwizzle(pIRI, 0, i, value);
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            int value = fn_82BB2C20(&swizzle, i);
+
+            if (value == 0) {
+                value = table[i];
+            }
+            pIRI->vtbl->setSourceSwizzle(pIRI, 0, i, value);
+        }
+    }
+}

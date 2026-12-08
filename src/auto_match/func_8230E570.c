@@ -1,153 +1,154 @@
-#include "xdk/vectorintrinsics.h"
+/* Corner kick update: when the run-up timer runs out, places the ball at the corner spot and
+   starts the cross; when the kick timer runs out, plays the kick animation of the chosen kick;
+   when the flight timer runs out, launches the ball. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int __restfpr_26();
-extern void fn_822315A0();
-extern int fn_822C72E0();
-extern int fn_8230E7F0();
-extern int fn_8230F388();
-extern int fn_82310F58();
-extern int fn_82368750();
-extern int fn_823CC7A0();
-extern void fn_823DB548(unsigned int, unsigned int, __vector4, __vector4, double, double, double);
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_8230E570(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+typedef struct Ref_8230E570 {
+    void *object;            /* 0x00 */
+    void *count;             /* 0x04 */
+} Ref_8230E570;
+
+typedef struct Corner_8230E570 {
+    char pad0[8];
+    float flightMin;         /* 0x08 */
+    float flightMax;         /* 0x0c */
+    float spotX;             /* 0x10 */
+    float spotY;             /* 0x14 */
+    char pad18[0x12c - 0x18];
+} Corner_8230E570;
+
+typedef struct Ball_8230E570 {
+    char pad0[0xc00];
+    __vector4 position;      /* 0xc00 */
+} Ball_8230E570;
+
+typedef struct World_8230E570 {
+    char pad0[0x4b0];
+    void *cross;             /* 0x4b0 */
+    char pad4B4[0x508 - 0x4b4];
+    Corner_8230E570 corners[1]; /* 0x508 */
+    char pad634[0xe10 - 0x634];
+    Ball_8230E570 *ball;     /* 0xe10 */
+    char padE14[0xfa4 - 0xe14];
+    int cornerActive;        /* 0xfa4 */
+} World_8230E570;
+
+typedef struct Model_8230E570 {
+    char pad0[0x20];
+    void *animator;          /* 0x20 */
+} Model_8230E570;
+
+typedef struct Player_8230E570 {
+    char pad0[0x2c];
+    int id;                  /* 0x2c */
+    char pad30[0x114 - 0x30];
+    Model_8230E570 *model;   /* 0x114 */
+} Player_8230E570;
+
+typedef struct Self_8230E570 {
+    char pad0[0xc];
+    Player_8230E570 *player; /* 0x00c */
+    World_8230E570 *world;   /* 0x010 */
+    char pad14[0x484 - 0x14];
+    int active;              /* 0x484 */
+    char pad488[0x4d4 - 0x488];
+    unsigned int kick;       /* 0x4d4 */
+    float flightTimer;       /* 0x4d8 */
+    float kickTimer;         /* 0x4dc */
+    float runUpTimer;        /* 0x4e0 */
+    char pad4E4[0x4f0 - 0x4e4];
+    __vector4 spot;          /* 0x4f0 */
+} Self_8230E570;
+
+extern void fn_8230F388(Self_8230E570 *self, float dt, int flag);
+extern int fn_823CC7A0(void);
+extern __vector4 *fn_82310F58(__vector4 *out, Self_8230E570 *self, float x, float y);
+extern Ref_8230E570 *fn_82368750(Ref_8230E570 *out, World_8230E570 *world, int id);
+extern void fn_823DB548(void *cross, Ref_8230E570 *target, float delay, float duration, float flight,
+                        __vector4 spot, __vector4 up);
+extern void fn_822315A0(void *count);
+extern void fn_822C72E0(void *animator, const char *name);
+extern void fn_8230E7F0(Self_8230E570 *self, float late);
+
+void fn_8230E570(Self_8230E570 *self, float dt)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f12 = 0.0, f13 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v75, v126, v127;
+    World_8230E570 *world;
+    Corner_8230E570 *corner;
+    Ref_8230E570 *target;
+    __vector4 up;
+    __vector4 spot;
+    __vector4 tmp;
+    Ref_8230E570 ref;
+    float flightMin;
+    float flightMax;
+    float delay;
+    float duration;
+    float time;
 
-    r12 = ((unsigned int)stack) + (-40);
-    r5 = 0;
-    f26 = f1;
-    r31 = r3;
-    r3 = (unsigned int)fn_8230F388(r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1156))));
-    if (((r11) == (0))) goto L_8230E7D0;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4004))));
-    if (((r11) == (0))) goto L_8230E7D0;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r31) + (1248))));
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f0) <= (f31))) goto L_8230E708;
-    f0 = (double)(float)(f0 - f26);
-    *(float *)(((char *)(r31) + (1248))) = (float)(f0);
-    if (((f0) <= (f31))) goto L_8230E5F0;
-    f0 = (double)(*(const float *)(((char *)(r31) + (1240))));
-    if (((f0) > (f26))) goto L_8230E708;
-L_8230E5F0:
-    r3 = (unsigned int)fn_823CC7A0(r3, r5);
-    r11 = (unsigned int)((int)r3 * (300));
-    r30 = r11 + r30;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (112);
-    r11 = r30 + (1288);
-    f2 = (double)(*(const float *)(((char *)(r30) + (1308))));
-    f1 = (double)(*(const float *)(((char *)(r30) + (1304))));
-    r3 = (unsigned int)fn_82310F58(r3, r4, r5);
-    r10 = r3;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r31 + (1264);
-    v127 = v75;
-    r8 = 3072;
-    r3 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r11) = v0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (3600))));
-    *(__vector4 *)(((const char *)(r10) + (3072))) = v0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    f30 = (double)(*(const float *)(((char *)(r30) + (1296))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (44))));
-    f29 = (double)(*(const float *)(((char *)(r30) + (1300))));
-    f28 = (double)(*(const float *)(((char *)(r31) + (1248))));
-    f27 = (double)(float)(f29 - f30);
-    v126 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_82368750(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1200))));
-    if (((r3) == (0))) goto L_8230E6F8;
-    f0 = (double)(float)(f29 - f30);
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (-f27);
-    v2 = v127;
-    f12 = (-f28);
-    r11 = (unsigned int)&lbl_821954B0;
-    v1 = v126;
-    r4 = r30;
-    r10 = r11 + (40);
-    r9 = r11 + (40);
-    r11 = r11 + (40);
-    r5 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
-    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
-    r29 = ((((r7 << 27) | (r7 >> 5))) & 0x00000004u);
-    r28 = ((((r6 << 27) | (r6 >> 5))) & 0x00000004u);
-    r7 = ((((r7 << 30) | (r7 >> 2))) & 0x00000004u);
-    r6 = ((((r6 << 30) | (r6 >> 2))) & 0x00000004u);
-    r8 = (r5 | r8);
-    r7 = (r29 | r7);
-    r6 = (r28 | r6);
-    f0 = (double)(*(const float *)(((const char *)(r10) + (int)(r8))));
-    f3 = (f0 >= 0.0) ? f30 : f29;
-    f13 = (double)(*(const float *)(((const char *)(r9) + (int)(r7))));
-    f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r6))));
-    f2 = (f13 >= 0.0) ? f31 : f27;
-    f1 = (f0 >= 0.0) ? f31 : f28;
-    fn_823DB548(r3, r4, v1, v2, f1, f2, f3);
-L_8230E6F8:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r3) == (0))) goto L_8230E708;
-    fn_822315A0(r3);
-L_8230E708:
-    f0 = (double)(*(const float *)(((char *)(r31) + (1244))));
-    if (((f0) <= (f31))) goto L_8230E7A4;
-    if (((f0) > (f26))) goto L_8230E79C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1236))));
-    if (((r11) < (1))) goto L_8230E770;
-    if (((r11) == (1))) goto L_8230E764;
-    if (((r11) < (3))) goto L_8230E758;
-    if (((r11) == (3))) goto L_8230E74C;
-    if (((r11) >= (5))) goto L_8230E788;
-    goto L_8230E778;
-L_8230E74C:
-    goto L_8230E778;
-L_8230E758:
-    goto L_8230E778;
-L_8230E764:
-    goto L_8230E778;
-L_8230E770:
-L_8230E778:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (276))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r3 = (unsigned int)fn_822C72E0(r3, r4);
-L_8230E788:
-    f0 = (double)(*(const float *)(((char *)(r31) + (1244))));
-    f13 = (double)(float)(f26 - f0);
-    f12 = (double)(*(const float *)(((char *)(r31) + (1240))));
-    f13 = (double)(float)(f13 + f12);
-    *(float *)(((char *)(r31) + (1240))) = (float)(f13);
-L_8230E79C:
-    f0 = (double)(float)(f0 - f26);
-    *(float *)(((char *)(r31) + (1244))) = (float)(f0);
-L_8230E7A4:
-    f0 = (double)(*(const float *)(((char *)(r31) + (1240))));
-    if (((f0) <= (f31))) goto L_8230E7D0;
-    if (((f0) > (f26))) goto L_8230E7C4;
-    r3 = r31;
-    f1 = (double)(float)(f26 - f0);
-    r3 = (unsigned int)fn_8230E7F0(r3, r4, r5);
-L_8230E7C4:
-    f0 = (double)(*(const float *)(((char *)(r31) + (1240))));
-    f0 = (double)(float)(f0 - f26);
-    *(float *)(((char *)(r31) + (1240))) = (float)(f0);
-L_8230E7D0:
-    r12 = ((unsigned int)stack) + (-40);
-    r3 = (unsigned int)__restfpr_26(r3, r4, r5);
-    return v1;
+    fn_8230F388(self, dt, 0);
+    if (self->active == 0) {
+        return;
+    }
+    world = self->world;
+    if (world->cornerActive == 0) {
+        return;
+    }
+    if (self->runUpTimer > 0.0f) {
+        time = self->runUpTimer - dt;
+        self->runUpTimer = time;
+        if (time <= 0.0f || self->flightTimer <= dt) {
+            corner = &world->corners[fn_823CC7A0()];
+            spot = *fn_82310F58(&tmp, self, corner->spotX, corner->spotY);
+            up = __VMXGetReg(75);
+            self->spot = spot;
+            self->world->ball->position = spot;
+            flightMin = corner->flightMin;
+            flightMax = corner->flightMax;
+            delay = self->runUpTimer;
+            duration = flightMax - flightMin;
+            spot = self->spot;
+            target = fn_82368750(&ref, self->world, self->player->id);
+            if (self->world->cross != 0) {
+                fn_823DB548(self->world->cross, target, -delay >= 0.0f ? 0.0f : delay,
+                            -duration >= 0.0f ? 0.0f : duration,
+                            -(flightMin - flightMax) >= 0.0f ? flightMin : flightMax, spot, up);
+            }
+            if (target->count != 0) {
+                fn_822315A0(target->count);
+            }
+        }
+    }
+    if (self->kickTimer > 0.0f) {
+        if (self->kickTimer <= dt) {
+            switch (self->kick) {
+            case 0:
+                fn_822C72E0(self->player->model->animator, "headerfromcorner");
+                break;
+            case 1:
+                fn_822C72E0(self->player->model->animator, "leftkicklowfromcorner");
+                break;
+            case 2:
+                fn_822C72E0(self->player->model->animator, "leftkickhighfromcorner");
+                break;
+            case 3:
+                fn_822C72E0(self->player->model->animator, "rightkicklowfromcorner");
+                break;
+            case 4:
+                fn_822C72E0(self->player->model->animator, "rightkickhighfromcorner");
+                break;
+            }
+            self->flightTimer = dt - self->kickTimer + self->flightTimer;
+        }
+        self->kickTimer -= dt;
+    }
+    if (self->flightTimer > 0.0f) {
+        if (self->flightTimer <= dt) {
+            fn_8230E7F0(self, dt - self->flightTimer);
+        }
+        self->flightTimer -= dt;
+    }
 }

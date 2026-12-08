@@ -1,61 +1,75 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_70;
 extern int fn_82230110();
 extern int fn_82230300();
 extern int fn_82240378();
 extern int fn_82336760();
 extern int fn_8235D230();
-extern unsigned int uStack_7c;
+extern char lbl_821ADAE0[];
+extern char lbl_821ADAE8[];
 
+typedef struct { union { char buf[16]; char *ptr; } bx; int size; unsigned res; int pad[2]; } Str_82336260;
+typedef struct {
+  char pad0[0x68];
+  char f68[0x8c];
+  char fbc[1];
+} Dummy_82336260;
+typedef struct {
+  char pad[0xa8];
+  float fa8;
+  char padac[8];
+  float fb4;
+  char padb8[0xc8 - 0xb8];
+  float fc8;
+  char padcc[0x134 - 0xcc];
+  char name[0x40];
+  float f174;
+  char pad178[0x184 - 0x178];
+  int f184;
+  char pad188[0x220 - 0x188];
+  int f220;
+} Obj_82336260;
 
-void fn_82336260(int param_1,unsigned int *param_2)
-
+void fn_82336260(Obj_82336260 *o, unsigned *p2)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  char *pcVar5;
-  unsigned int ***apppuStack_90 [5];
-  unsigned int uStack_7c;
-  unsigned char auStack_70 [32];
-  unsigned char auStack_50 [80];
-  
-  fn_8235D230(*param_2,param_1 + 0x68,param_1 + 0xf4);
-  if (*(int *)(param_1 + 0x220) == 0) {
-    uVar4 = 0xffffffff821adae8;
+  struct { Str_82336260 c; Str_82336260 b; Str_82336260 a; } l;
+  char *dst;
+  char *src;
+  int diff;
+  char ch;
+  const char *lit;
+  int ra, rb, rr;
+  fn_8235D230(*p2, (char *)o + 0x68, (char *)o + 0xf4);
+  if (o->f220 != 0) {
+    lit = lbl_821ADAE0;
+  } else {
+    lit = lbl_821ADAE8;
   }
-  else {
-    uVar4 = 0xffffffff821adae0;
+  dst = o->name;
+  ra = fn_82230110(&l.a, dst);
+  rb = fn_82230110(&l.b, lit);
+  rr = fn_82336760(rb, ra);
+  fn_82240378(&l.c, rr);
+  fn_82230300(&l.b, 1, 0);
+  fn_82230300(&l.a, 1, 0);
+  src = l.c.bx.ptr;
+  if (l.c.res < 0x10) {
+    src = (char *)&l.c;
   }
-  pcVar5 = (char *)(param_1 + 0x134);
-  uVar2 = fn_82230110(auStack_50,pcVar5);
-  uVar4 = fn_82230110(auStack_70,uVar4);
-  uVar4 = fn_82336760(uVar4,uVar2);
-  fn_82240378(apppuStack_90,uVar4);
-  fn_82230300(auStack_70,1,0);
-  fn_82230300(auStack_50,1,0);
-  if (uStack_7c < 0x10) {
-    apppuStack_90[0] = apppuStack_90;
-  }
-  iVar3 = (int)apppuStack_90[0] - (int)pcVar5;
+  diff = (int)src - (int)dst;
   do {
-    if ((char *)(param_1 + 0x174) <= pcVar5) break;
-    cVar1 = pcVar5[iVar3];
-    *pcVar5 = cVar1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar5 == (char *)(param_1 + 0x174)) {
-    pcVar5[-1] = '\0';
+    if (o->name + 0x40 <= dst) break;
+    ch = dst[diff];
+    *dst = ch;
+    dst++;
+  } while (ch != '\0');
+  if (dst == o->name + 0x40) {
+    dst[-1] = '\0';
   }
-  *(int *)(param_1 + 0x184) = *(int *)(param_1 + 0x220);
-  if (*(int *)(param_1 + 0x220) != 0) {
-    *(float *)(param_1 + 0xb4) = -*(float *)(param_1 + 0xb4);
-    *(float *)(param_1 + 0xa8) = -*(float *)(param_1 + 0xa8);
-    *(float *)(param_1 + 200) = -*(float *)(param_1 + 200);
-    *(float *)(param_1 + 0x174) = -*(float *)(param_1 + 0x174);
+  o->f184 = o->f220;
+  if (o->f220 != 0) {
+    o->fb4 = -o->fb4;
+    o->fa8 = -o->fa8;
+    o->fc8 = -o->fc8;
+    o->f174 = -o->f174;
   }
-  fn_82230300(apppuStack_90,1,0);
-  return;
+  fn_82230300(&l.c, 1, 0);
 }
-

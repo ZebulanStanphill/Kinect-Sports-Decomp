@@ -1,86 +1,113 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ref_8248CC38 {
+    unsigned int data[2];
+} Ref_8248CC38;
 
-extern unsigned char fn_82248AE8();
-extern unsigned int * fn_82365BD8();
-extern unsigned char fn_8248D2B8();
+typedef struct Key_8248CC38 {
+    Ref_8248CC38 ref;
+    float time;
+} Key_8248CC38;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Keys_8248CC38 {
+    Key_8248CC38 *begin;
+    Key_8248CC38 *end;
+    Key_8248CC38 *capacity;
+} Keys_8248CC38;
 
-undefined4 * fn_8248CC38(undefined4 *param_1,undefined4 *param_2)
+typedef struct Refs_8248CC38 {
+    Ref_8248CC38 *begin;
+    Ref_8248CC38 *end;
+    Ref_8248CC38 *capacity;
+} Refs_8248CC38;
 
+typedef struct Track_8248CC38 {
+    int tag;
+    int index;
+    Keys_8248CC38 keys;
+    int reserved14;
+    int fields18[6];
+    float field30;
+    int field34;
+    int field38;
+    float field3c;
+    float field40;
+    int field44;
+    int field48;
+    Refs_8248CC38 refs;
+    int reserved58;
+    int field5c;
+    int field60;
+    int field64;
+} Track_8248CC38;
+
+extern unsigned char fn_8248D2B8(Keys_8248CC38 *keys, unsigned int count);
+extern unsigned char fn_82248AE8(Refs_8248CC38 *refs, unsigned int count);
+extern unsigned int *fn_82365BD8(unsigned int *dest, unsigned int *source);
+
+static __forceinline void CopyKeys_8248CC38(Keys_8248CC38 *dest, Keys_8248CC38 *src)
 {
-  void *pvVar1;
-  uchar uVar2;
-  void *pvVar3;
-  void *pvVar4;
-  
-  *param_1 = *param_2;
-  param_1[1] = param_2[1];
-  param_1[2] = 0;
-  param_1[4] = 0;
-  param_1[3] = 0;
-  uVar2 = fn_8248D2B8(param_1 + 2,(int)(param_2[3] - param_2[2]) / 0xc);
-  if (uVar2 != '\0') {
-    pvVar1 = (void *)param_2[3];
-    pvVar4 = (void *)param_1[2];
-    for (pvVar3 = (void *)param_2[2]; pvVar3 != pvVar1; pvVar3 = (void *)((int)pvVar3 + 0xc)) {
-      if (pvVar4 != (void *)0x0) {
-        fn_82365BD8(pvVar4,pvVar3);
-        *(undefined4 *)((int)pvVar4 + 8) = *(undefined4 *)((int)pvVar3 + 8);
-      }
-      pvVar4 = (void *)((int)pvVar4 + 0xc);
+    dest->begin = 0;
+    dest->capacity = 0;
+    dest->end = 0;
+    if (fn_8248D2B8(dest, src->end - src->begin)) {
+        Key_8248CC38 *current = src->begin;
+        Key_8248CC38 *end = src->end;
+        Key_8248CC38 *next = dest->begin;
+
+        for (; current != end; ++current, ++next) {
+            if (next != 0) {
+                fn_82365BD8(next->ref.data, current->ref.data);
+                next->time = current->time;
+            }
+        }
+        dest->end = next;
     }
-    param_1[3] = pvVar4;
-  }
-  param_1[6] = param_2[6];
-  param_1[7] = param_2[7];
-  param_1[8] = param_2[8];
-  param_1[9] = param_2[9];
-  param_1[10] = param_2[10];
-  param_1[0xb] = param_2[0xb];
-  param_1[0xc] = param_2[0xc];
-  param_1[0xd] = param_2[0xd];
-  param_1[0xe] = param_2[0xe];
-  param_1[0xf] = param_2[0xf];
-  param_1[0x10] = param_2[0x10];
-  param_1[0x11] = param_2[0x11];
-  param_1[0x12] = param_2[0x12];
-  param_1[0x13] = 0;
-  param_1[0x15] = 0;
-  param_1[0x14] = 0;
-  uVar2 = fn_82248AE8(param_1 + 0x13,(int)(param_2[0x14] - param_2[0x13]) >> 3);
-  if (uVar2 != '\0') {
-    pvVar1 = (void *)param_2[0x14];
-    pvVar4 = (void *)param_1[0x13];
-    for (pvVar3 = (void *)param_2[0x13]; pvVar3 != pvVar1; pvVar3 = (void *)((int)pvVar3 + 8)) {
-      if (pvVar4 != (void *)0x0) {
-        fn_82365BD8(pvVar4,pvVar3);
-      }
-      pvVar4 = (void *)((int)pvVar4 + 8);
+}
+
+static __forceinline void CopyRefs_8248CC38(Refs_8248CC38 *dest, Refs_8248CC38 *src)
+{
+    dest->begin = 0;
+    dest->capacity = 0;
+    dest->end = 0;
+    if (fn_82248AE8(dest, src->end - src->begin)) {
+        Ref_8248CC38 *begin = src->begin;
+        Ref_8248CC38 *end = src->end;
+        Ref_8248CC38 *next = dest->begin;
+        Ref_8248CC38 *current = begin;
+
+        if (begin != end) {
+            do {
+                if (next != 0) {
+                    fn_82365BD8(next->data, current->data);
+                }
+                ++current;
+                ++next;
+            } while (current != end);
+        }
+        dest->end = next;
     }
-    param_1[0x14] = pvVar4;
-  }
-  param_1[0x17] = param_2[0x17];
-  param_1[0x18] = param_2[0x18];
-  param_1[0x19] = param_2[0x19];
-  return param_1;
+}
+
+Track_8248CC38 *fn_8248CC38(Track_8248CC38 *self, Track_8248CC38 *source)
+{
+    self->tag = source->tag;
+    self->index = source->index;
+    CopyKeys_8248CC38(&self->keys, &source->keys);
+    self->fields18[0] = source->fields18[0];
+    self->fields18[1] = source->fields18[1];
+    self->fields18[2] = source->fields18[2];
+    self->fields18[3] = source->fields18[3];
+    self->fields18[4] = source->fields18[4];
+    self->fields18[5] = source->fields18[5];
+    self->field30 = source->field30;
+    self->field34 = source->field34;
+    self->field38 = source->field38;
+    self->field3c = source->field3c;
+    self->field40 = source->field40;
+    self->field44 = source->field44;
+    self->field48 = source->field48;
+    CopyRefs_8248CC38(&self->refs, &source->refs);
+    self->field5c = source->field5c;
+    self->field60 = source->field60;
+    self->field64 = source->field64;
+    return self;
 }

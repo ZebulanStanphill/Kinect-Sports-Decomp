@@ -1,60 +1,66 @@
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_82696958();
-extern int fn_82743C08();
-extern int fn_82745128();
-extern int fn_827451A8();
-extern int fn_827459D8();
-extern unsigned int lbl_82005710;
+typedef struct Call_82746280 {
+    int pad0;
+    void *result;  /* 0x4 */
+    char *thisPtr; /* 0x8 */
+    char padC[0xc];
+    char *ctx;    /* 0x18 */
+    int argCount; /* 0x1c */
+} Call_82746280;
 
+typedef struct Rect_82746280 {
+    double left;   /* 0x0 */
+    double top;    /* 0x8 */
+    double right;  /* 0x10 */
+    double bottom; /* 0x18 */
+} Rect_82746280;
 
-void fn_82746280(int param_1)
+typedef struct Point_82746280 {
+    double x; /* 0x0 */
+    double y; /* 0x8 */
+} Point_82746280;
 
+extern const double lbl_82005710;
+extern char lbl_831F1308[];
+extern unsigned char fn_82695468(Call_82746280 *call, int kind);
+extern void fn_826954C0(Call_82746280 *call, const char *name, int a, int b);
+extern void *fn_826957D0(Call_82746280 *call, int index);
+extern void *fn_82696958(void *value, char *ctx);
+extern void fn_82745128(char *obj, char *name, void *value);
+extern void fn_827459D8(char *obj, char *ctx, Rect_82746280 *rect);
+extern void fn_82743C08(char *ctx, void *pointObject, Point_82746280 *point);
+extern void fn_827451A8(char *obj, char *ctx, Rect_82746280 *rect);
+
+void fn_82746280(Call_82746280 *call)
 {
-  unsigned int uVar1;
-  char cVar4;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  __int64 lVar5;
-  double dStack_50;
-  double dStack_48;
-  double dStack_40;
-  double dStack_38;
-  double dStack_30;
-  double dStack_28;
-  
-  if (0 < *(int *)(param_1 + 0x1c)) {
-    cVar4 = fn_82695468(param_1,0x11);
-    if (cVar4 == '\0') {
-      fn_826954C0(param_1,0xffffffff8200eef4,0,0);
-    }
-    else {
-      lVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-      if ((unsigned __int64)*(unsigned int *)(param_1 + 8) == 0) {
-        lVar5 = 0;
-      }
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      uVar2 = fn_826957D0(param_1,0);
-      lVar3 = fn_82696958(uVar2,uVar1);
-      if (lVar3 == 0) {
-        fn_82745128(lVar5,(unsigned __int64)*(unsigned int *)(param_1 + 0x18) + 0x78,0xffffffff831f1308);
-      }
-      else {
-        dStack_40 = lbl_82005710;
-        dStack_38 = lbl_82005710;
-        dStack_30 = lbl_82005710;
-        dStack_28 = lbl_82005710;
-        fn_827459D8(lVar5,*(unsigned int *)(param_1 + 0x18),&dStack_40);
-        fn_82743C08(*(unsigned int *)(param_1 + 0x18),lVar3,&dStack_50);
-        dStack_40 = dStack_40 - dStack_50;
-        dStack_30 = dStack_30 + dStack_50;
-        dStack_38 = dStack_38 - dStack_48;
-        dStack_28 = dStack_28 + dStack_48;
-        fn_827451A8(lVar5,*(unsigned int *)(param_1 + 0x18),&dStack_40);
-      }
-    }
-  }
-  return;
-}
+    char *obj;
+    char *ctx;
+    void *pointObject;
+    Rect_82746280 rect;
+    Point_82746280 point;
 
+    if (call->argCount <= 0) {
+        return;
+    }
+    if (fn_82695468(call, 0x11) == 0) {
+        fn_826954C0(call, "Rectangle", 0, 0);
+        return;
+    }
+    obj = call->thisPtr ? call->thisPtr - 0x10 : 0;
+    ctx = call->ctx;
+    pointObject = fn_82696958(fn_826957D0(call, 0), ctx);
+    if (pointObject == 0) {
+        fn_82745128(obj, call->ctx + 0x78, lbl_831F1308);
+        return;
+    }
+    rect.left = lbl_82005710;
+    rect.top = lbl_82005710;
+    rect.right = lbl_82005710;
+    rect.bottom = lbl_82005710;
+    fn_827459D8(obj, call->ctx, &rect);
+    fn_82743C08(call->ctx, pointObject, &point);
+    rect.left -= point.x;
+    rect.right += point.x;
+    rect.top -= point.y;
+    rect.bottom += point.y;
+    fn_827451A8(obj, call->ctx, &rect);
+}

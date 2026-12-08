@@ -1,128 +1,125 @@
-typedef unsigned char bool;
-extern int fn_82EDBD48();
-extern int fn_82EDC238();
-extern int fn_82EDD0B8();
-extern int fn_82EDD170();
-extern unsigned int iStack0000003c;
-extern unsigned int iStack00000044;
-extern unsigned int iStack0000004c;
+typedef struct Source_82EDD678 {
+    int pad0;
+    int width;
+    int height;
+    short planes;
+    unsigned short bitCount;
+    unsigned int format;
+} Source_82EDD678;
 
+typedef struct Surface_82EDD678 {
+    char pad0[0x28];
+    int width;
+    int height;
+    int pitch;
+    int rows;
+    char pad38[0x154 - 0x38];
+    int subsample;
+    int planar;
+} Surface_82EDD678;
 
-unsigned __int64 fn_82EDD678(int param_1, int *param_2, unsigned __int64 param_3, unsigned __int64 param_4, unsigned __int64 param_5, int param_6, int param_7, int param_8, int in_stack_00000054, int in_stack_0000005c, int in_stack_00000064, int in_stack_0000006c, unsigned int in_stack_00000074, unsigned int in_stack_0000007c)
+extern int fn_82EDBD48(int format, int width, int height, int planar);
+extern int fn_82EDC238(Source_82EDD678 *src, Surface_82EDD678 **out, int pitch, int rows,
+                       int subsample, int flags);
+extern int fn_82EDD0B8(Surface_82EDD678 *surface);
+extern int fn_82EDD170(Surface_82EDD678 **out, int x, int y, int w, int h, int dx, int dy, int dw,
+                       int dh);
 
+static __forceinline int iabs(int v)
 {
-  bool bVar1;
-  short sVar2;
-  int iVar4;
-  __int64 lVar3;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  int iStack0000003c;
-  int iStack00000044;
-  int iStack0000004c;
-
-
-
-
-
-
-  
-  uVar11 = *(unsigned int *)(param_1 + 0x10);
-  uVar5 = (unsigned __int64)uVar11;
-  if (3 < uVar5) {
-    uVar6 = (unsigned __int64)((int)param_4 >> 0x1f);
-    param_4 = (param_4 ^ uVar6) - uVar6;
-  }
-  if (((((uVar11 != 0) && (uVar11 != 3)) && (uVar5 != 0x41595556)) &&
-      (((uVar11 != 0x59565955 && (uVar11 != 0x32595559)) &&
-       ((uVar11 != 0x56323136 && ((uVar11 != 0x56555949 && (uVar11 != 0x30323449)))))))) &&
-     ((uVar11 != 0x32315659 && (uVar11 != 0x50343232)))) {
-LAB_82edd9d8:
-    *param_2 = 0;
-    return 1;
-  }
-  if (param_2 == (int *)0x0) {
-    return 1;
-  }
-  uVar11 = (unsigned int)param_3;
-  if ((((((((int)uVar11 < 0) || ((int)param_5 < 0)) || (param_6 < 0)) ||
-        ((param_7 < 1 || (param_8 < 1)))) || (in_stack_00000054 < 0)) ||
-      ((in_stack_0000005c < 0 || (in_stack_00000064 < 1)))) || (in_stack_0000006c < 1))
-  goto LAB_82edd9d8;
-  iVar4 = *(int *)(param_1 + 4);
-  iVar7 = iVar4;
-  if (iVar4 < 1) {
-    iVar7 = -iVar4;
-  }
-  if (iVar7 < (int)param_5 + param_7) goto LAB_82edd9d8;
-  iVar7 = *(int *)(param_1 + 8);
-  iVar8 = iVar7;
-  if (iVar7 < 1) {
-    iVar8 = -iVar7;
-  }
-  if (((iVar8 < param_6 + param_8) || ((int)uVar11 < in_stack_00000054 + in_stack_00000064)) ||
-     (uVar10 = (unsigned int)param_4,
-     (int)((uVar10 ^ (int)uVar10 >> 0x1f) - ((int)uVar10 >> 0x1f)) <
-     in_stack_0000005c + in_stack_0000006c)) goto LAB_82edd9d8;
-  sVar2 = *(short *)(param_1 + 0xe);
-  iStack0000003c = param_6;
-  iStack00000044 = param_7;
-  iStack0000004c = param_8;
-  iVar4 = fn_82EDBD48(uVar5,iVar4,iVar7,in_stack_0000007c);
-  if ((((iVar4 != 0) || (iVar4 = fn_82EDBD48(uVar5,param_3,param_4), iVar4 != 0)) ||
-      ((iVar4 = fn_82EDBD48(uVar5,iStack00000044,iStack0000004c), iVar4 != 0 ||
-       ((iVar4 = fn_82EDBD48(uVar5,in_stack_00000064,in_stack_0000006c), iVar4 != 0 ||
-        (iVar4 = fn_82EDBD48(uVar5,param_5,iStack0000003c), iVar4 != 0)))))) ||
-     (iVar4 = fn_82EDBD48(uVar5,in_stack_00000054,in_stack_0000005c), iVar4 != 0))
-  goto LAB_82edd9d8;
-  iVar4 = (int)uVar5;
-  if (iVar4 == 0x31313450) {
-    uVar12 = 1;
-    goto LAB_82edd90c;
-  }
-  if (((iVar4 != 0x56555949) && (iVar4 != 0x30323449)) && (iVar4 != 0x32315659)) {
-    if (iVar4 == 0) {
-      bVar1 = sVar2 == 0x20;
+    if (v > 0) {
+        return v;
     }
-    else {
-      if (((iVar4 == 0x59565955) || (iVar4 == 0x32595559)) || ((uVar5 & 0xffffffff) == 0x41595556))
-      goto LAB_82edd908;
-      bVar1 = (uVar5 & 0xffffffff) == 0x50343232;
-    }
-    uVar12 = 0;
-    if (!bVar1) goto LAB_82edd90c;
-  }
-LAB_82edd908:
-  uVar12 = in_stack_00000074;
-LAB_82edd90c:
-  uVar5 = fn_82EDC238(param_1,param_2,param_3,param_4,uVar12,0);
-  if ((int)uVar5 != 0) {
-    return uVar5;
-  }
-  iVar4 = *param_2;
-  uVar9 = (int)*(unsigned int *)(param_1 + 4) >> 0x1f;
-  *(unsigned int *)(iVar4 + 0x28) = (*(unsigned int *)(param_1 + 4) ^ uVar9) - uVar9;
-  uVar9 = *(unsigned int *)(param_1 + 8);
-  if (3 < *(unsigned int *)(param_1 + 0x10)) {
-    uVar9 = (uVar9 ^ (int)uVar9 >> 0x1f) - ((int)uVar9 >> 0x1f);
-  }
-  *(unsigned int *)(iVar4 + 0x2c) = uVar9;
-  *(unsigned int *)(iVar4 + 0x34) = uVar10;
-  *(unsigned int *)(iVar4 + 0x154) = uVar12;
-  *(unsigned int *)(iVar4 + 0x158) = in_stack_0000007c;
-  *(unsigned int *)(iVar4 + 0x30) = (uVar11 ^ (int)uVar11 >> 0x1f) - ((int)uVar11 >> 0x1f);
-  iVar4 = fn_82EDD0B8();
-  if (iVar4 != 0) {
-    lVar3 = fn_82EDD170(param_2,param_5,iStack0000003c,iStack00000044,iStack0000004c,
-                          in_stack_00000054,in_stack_0000005c,in_stack_00000064);
-    return (unsigned __int64)(lVar3 != 0);
-  }
-  return 0xffffffff80004005;
+    return -v;
 }
 
+static __forceinline int hasChroma(int format, int bitCount)
+{
+    if (format == 0x56555949 || format == 0x30323449 || format == 0x32315659) {
+        return 1;
+    }
+    if (format == 0) {
+        if (bitCount != 0x20) {
+            return 0;
+        }
+        return 1;
+    }
+    if (format == 0x59565955 || format == 0x32595559 || format == 0x41595556u ||
+        format == 0x50343232u) {
+        return 1;
+    }
+    return 0;
+}
+
+int fn_82EDD678(Source_82EDD678 *src, Surface_82EDD678 **out, int pitch, int rows, int x, int y,
+                int w, int h, int dx, int dy, int dw, int dh, int subsample, int planar)
+{
+    int format = src->format;
+    int width;
+    int height;
+    int bitCount;
+    int useSubsample;
+    int hr;
+    Surface_82EDD678 *surface;
+
+    if (src->format > 3) {
+        rows = abs(rows);
+    }
+    if (format != 0 && format != 3 && format != 0x41595556u && format != 0x59565955 &&
+        format != 0x32595559 && format != 0x56323136u && format != 0x56555949 &&
+        format != 0x30323449 && format != 0x32315659 && format != 0x50343232u) {
+        goto fail;
+    }
+    if (out == 0) {
+        return 1;
+    }
+    if (pitch < 0 || x < 0 || y < 0 || w < 1 || h < 1 || dx < 0 || dy < 0 || dw < 1 || dh < 1) {
+        goto fail;
+    }
+    width = src->width;
+    if (x + w > iabs(width)) {
+        goto fail;
+    }
+    height = src->height;
+    if (y + h > iabs(height)) {
+        goto fail;
+    }
+    if (dx + dw > pitch || dy + dh > abs(rows)) {
+        goto fail;
+    }
+    bitCount = src->bitCount;
+    if (fn_82EDBD48(format, width, height, planar) != 0 ||
+        fn_82EDBD48(format, pitch, rows, planar) != 0 ||
+        fn_82EDBD48(format, w, h, planar) != 0 ||
+        fn_82EDBD48(format, dw, dh, planar) != 0 ||
+        fn_82EDBD48(format, x, y, planar) != 0 ||
+        fn_82EDBD48(format, dx, dy, planar) != 0) {
+        goto fail;
+    }
+    if (format == 0x31313450) {
+        useSubsample = 1;
+    } else if (hasChroma(format, bitCount)) {
+        useSubsample = subsample;
+    } else {
+        useSubsample = 0;
+    }
+    hr = fn_82EDC238(src, out, pitch, rows, useSubsample, 0);
+    if (hr != 0) {
+        return hr;
+    }
+    surface = *out;
+    surface->width = abs(src->width);
+    surface->height = src->format > 3 ? abs(src->height) : src->height;
+    surface->rows = rows;
+    surface->subsample = useSubsample;
+    surface->planar = planar;
+    surface->pitch = abs(pitch);
+    if (fn_82EDD0B8(surface) == 0) {
+        return 0x80004005;
+    }
+    return fn_82EDD170(out, x, y, w, h, dx, dy, dw, dh) != 0;
+
+fail:
+    *out = 0;
+    return 1;
+}

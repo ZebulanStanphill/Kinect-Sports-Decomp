@@ -1,62 +1,79 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82F58960 Node_82F58960;
+struct Node_82F58960 {
+    Node_82F58960 *left;
+    Node_82F58960 *parent;
+    Node_82F58960 *right;
+    char pad0c[0xc];
+    char handler[0x14];     /* 0x18 */
+};
 
-extern void fn_822509A0();
-extern void fn_82359C18();
-extern void fn_82F565A0();
-extern void fn_82F56D40();
-extern int fn_82F58670();
-extern void fn_82F63108();
+typedef struct Set_82F58960 {
+    int alloc;
+    Node_82F58960 *head;
+    unsigned int size;
+} Set_82F58960;
 
-void fn_82F58960(void *param_1,int *param_2)
+typedef struct Source_82F58960 Source_82F58960;
+typedef struct SourceVtbl_82F58960 {
+    void *pad0;
+    void (*readState)(Source_82F58960 *self, void *out);
+    void (*readInfo)(Source_82F58960 *self, void *out);
+} SourceVtbl_82F58960;
+struct Source_82F58960 {
+    SourceVtbl_82F58960 *vtbl;
+};
 
+typedef struct Callable_82F58960 Callable_82F58960;
+typedef struct CallableVtbl_82F58960 {
+    void *pad0;
+    void (*call)(Callable_82F58960 *self, void *info, int arg);
+} CallableVtbl_82F58960;
+struct Callable_82F58960 {
+    CallableVtbl_82F58960 *vtbl;
+};
+
+typedef struct Function_82F58960 {
+    char storage[0x10];
+    Callable_82F58960 *impl;    /* 0x10 */
+} Function_82F58960;
+
+typedef struct Map_82F58960 {
+    int alloc;
+    Node_82F58960 *head;
+    unsigned int size;
+} Map_82F58960;
+
+extern void fn_822509A0(Node_82F58960 **it);
+extern void fn_82359C18(Function_82F58960 *f);
+extern void fn_82F565A0(Function_82F58960 *self, void *right);
+extern Node_82F58960 **fn_82F56D40(Node_82F58960 **out, Map_82F58960 *m, Source_82F58960 **key);
+extern Set_82F58960 *fn_82F58670(Map_82F58960 *m, Source_82F58960 **key);
+extern __declspec(noreturn) void fn_82F63108(void);
+
+void fn_82F58960(Map_82F58960 *m, Source_82F58960 *source)
 {
-  unsigned int stack0x0000001c = 0;
+    Node_82F58960 *it;
+    Function_82F58960 f;
+    char info[0x30];
+    char state[0xa88];
+    Set_82F58960 *set;
+    Node_82F58960 *head;
+    Node_82F58960 *b;
+    Source_82F58960 *src = source;
 
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 *apuStack_b00 [4];
-  undefined1 auStack_af0 [16];
-  int *piStack_ae0;
-  undefined1 auStack_ad0 [48];
-  undefined1 auStack_aa0 [2696];
-  
-  fn_82F56D40(apuStack_b00,param_1,&param_2);
-  if (apuStack_b00[0] != *(undefined4 **)((int)param_1 + 4)) {
-    iVar2 = fn_82F58670(param_1,&param_2);
-    (**(code **)(*param_2 + 8))(param_2,auStack_ad0);
-    puVar1 = *(undefined4 **)(iVar2 + 4);
-    apuStack_b00[0] = (undefined4 *)*puVar1;
-    while (apuStack_b00[0] != puVar1) {
-      fn_82F565A0(auStack_af0,apuStack_b00[0] + 6);
-      (**(code **)(*param_2 + 4))(param_2,auStack_aa0);
-      if (piStack_ae0 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F63108();
-      }
-      (**(code **)(*piStack_ae0 + 4))(piStack_ae0,auStack_ad0,0);
-      fn_82359C18(auStack_af0);
-      fn_822509A0(apuStack_b00);
-      puVar1 = *(undefined4 **)(iVar2 + 4);
+    fn_82F56D40(&it, m, &source);
+    if (it != m->head) {
+        set = fn_82F58670(m, &source);
+        src->vtbl->readInfo(src, info);
+        head = set->head;
+        for (it = head->left; it != head; head = set->head) {
+            fn_82F565A0(&f, it->handler);
+            src->vtbl->readState(src, state);
+            if (f.impl == 0)
+                fn_82F63108();
+            f.impl->vtbl->call(f.impl, info, 0);
+            fn_82359C18(&f);
+            fn_822509A0(&it);
+        }
     }
-  }
-  return;
 }

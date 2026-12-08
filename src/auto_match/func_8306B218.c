@@ -1,85 +1,85 @@
-#include "xdk/vectorintrinsics.h"
+// Closest points between segments p0-p1 and q0-q1 (Ericson-style clamped parameters, with the
+// reciprocals of XMVectorReciprocal), written to pointOnP and pointOnQ.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_8306B218(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vupkd3d(__vector4 v, int type);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vandc(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
+__vector4 __vminfp(__vector4 a, __vector4 b);
+
+static __forceinline __vector4 Reciprocal(__vector4 v)
 {
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+    __vector4 one, r0, r1, r2, scale, mask;
 
-    v0 = __vsubfp(v2, v1);
-    v21 = __vspltisw(0x0);
-    v10 = __vsubfp(v4, v3);
-    v7 = __vspltisw(-0x1);
-    v9 = __vsubfp(v1, v3);
-    v5 = __vupkd3d(v21, 0x4);
-    v24 = __vslw(v7, v7);
-    v20 = __vupkd3d(v21, 0x0);
-    v28 = __vslw(v7, v7);
-    v25 = __vspltw(v5, 0x3);
-    v26 = __vspltw(v5, 0x3);
-    v27 = __vspltw(v5, 0x3);
-    v11 = __vmsum3fp(v0, v0);
-    v29 = __vmsum3fp(v10, v10);
-    v13 = __vmsum3fp(v0, v10);
-    v9 = __vmsum3fp(v0, v9);
-    v12 = __vrefp(v11);
-    v8 = v11;
-    v23 = __vmulfp(v11, v29);
-    v2 = v11;
-    v22 = __vmulfp(v13, v13);
-    v31 = v29;
-    v11 = __vrefp(v29);
-    v18 = __vxor(v9, v24);
-    v19 = __vmulfp(v9, v29);
-    v17 = __vaddfp(v13, v18);
-    v30 = __vnmsubfp(v8, v12, v25);
-    v7 = v12;
-    v23 = __vsubfp(v23, v22);
-    v22 = __vmulfp(v13, v9);
-    v5 = v11;
-    v12 = __vmaddfp(v12, v30, v12);
-    v30 = __vnmsubfp(v29, v11, v26);
-    v8 = __vrefp(v23);
-    v29 = v23;
-    v19 = __vsubfp(v22, v19);
-    v28 = __vandc(v23, v28);
-    v4 = v23;
-    v23 = __vcmpgtfp(v28, v21);
-    v22 = __vnmsubfp(v2, v12, v25);
-    v11 = __vmaddfp(v11, v30, v11);
-    v25 = __vnmsubfp(v29, v8, v27);
-    v24 = __vcmpeqfp(v12, v12);
-    v30 = __vmaddfp(v12, v22, v12);
-    v28 = __vnmsubfp(v31, v11, v26);
-    v12 = __vmaddfp(v8, v25, v8);
-    v29 = __vcmpeqfp(v11, v11);
-    v2 = __vmaddfp(v11, v28, v11);
-    v28 = __vnmsubfp(v4, v12, v27);
-    v31 = __vcmpeqfp(v12, v12);
-    v4 = __vsel(v5, v2, v29);
-    v5 = __vsel(v7, v30, v24);
-    v12 = __vmaddfp(v12, v28, v12);
-    v11 = __vmulfp(v18, v5);
-    v7 = __vmulfp(v17, v5);
-    v5 = __vmaxfp(v21, v11);
-    v11 = __vsel(v8, v12, v31);
-    v8 = __vmaxfp(v21, v7);
-    v12 = __vmulfp(v19, v11);
-    v12 = __vmaxfp(v21, v12);
-    v12 = __vminfp(v20, v12);
-    v11 = __vsel(v21, v12, v23);
-    v12 = __vmaddfp(v13, v11, v9);
-    v9 = v11;
-    v13 = __vminfp(v21, v8);
-    v11 = __vminfp(v21, v5);
-    v8 = __vmulfp(v12, v4);
-    v7 = __vmaxfp(v21, v8);
-    v12 = __vcmpgtfp(v21, v8);
-    v8 = __vcmpgtfp(v8, v21);
-    v6 = __vminfp(v21, v7);
-    v12 = __vsel(v9, v11, v12);
-    v11 = __vsel(v12, v13, v8);
-    v0 = __vmaddfp(v0, v11, v1);
-    v10 = __vmaddfp(v10, v6, v3);
-    *(__vector4 *)(r3) = v0;
-    *(__vector4 *)(r4) = v10;
-    return;
+    one = __vspltw(__vupkd3d(__vspltisw(0), 1), 3);
+    r0 = __vrefp(v);
+    scale = __vnmsubfp(v, r0, one);
+    r1 = __vmaddfp(r0, scale, r0);
+    scale = __vnmsubfp(v, r1, one);
+    r2 = __vmaddfp(r1, scale, r1);
+    mask = __vcmpeqfp(r1, r1);
+    return __vsel(r0, r2, mask);
+}
+
+static __forceinline __vector4 Negate(__vector4 v)
+{
+    __vector4 sign = __vspltisw(-1);
+    sign = __vslw(sign, sign);
+    return __vxor(v, sign);
+}
+
+static __forceinline __vector4 Abs(__vector4 v)
+{
+    __vector4 sign = __vspltisw(-1);
+    sign = __vslw(sign, sign);
+    return __vandc(v, sign);
+}
+
+void fn_8306B218(__vector4 *pointOnP, __vector4 *pointOnQ, __vector4 p0, __vector4 p1, __vector4 q0,
+                 __vector4 q1)
+{
+    __vector4 zero, one, d1, d2, r, a, e, b, c, denom, invA, invE, invDenom;
+    __vector4 s, t, sLow, sHigh, tooLow, tooHigh;
+
+    d1 = __vsubfp(p1, p0);
+    zero = __vspltisw(0);
+    d2 = __vsubfp(q1, q0);
+    r = __vsubfp(p0, q0);
+    one = __vupkd3d(zero, 0);
+    a = __vmsum3fp(d1, d1);
+    e = __vmsum3fp(d2, d2);
+    b = __vmsum3fp(d1, d2);
+    c = __vmsum3fp(d1, r);
+    denom = __vsubfp(__vmulfp(a, e), __vmulfp(b, b));
+    invA = Reciprocal(a);
+    invE = Reciprocal(e);
+    invDenom = Reciprocal(denom);
+    s = __vmulfp(__vsubfp(__vmulfp(b, c), __vmulfp(c, e)), invDenom);
+    s = __vminfp(one, __vmaxfp(zero, s));
+    s = __vsel(zero, s, __vcmpgtfp(Abs(denom), zero));
+    t = __vmulfp(__vmaddfp(b, s, c), invE);
+    sLow = __vminfp(zero, __vmaxfp(zero, __vmulfp(Negate(c), invA)));
+    sHigh = __vminfp(zero, __vmaxfp(zero, __vmulfp(__vaddfp(b, Negate(c)), invA)));
+    tooLow = __vcmpgtfp(zero, t);
+    tooHigh = __vcmpgtfp(t, zero);
+    s = __vsel(__vsel(s, sLow, tooLow), sHigh, tooHigh);
+    t = __vminfp(zero, __vmaxfp(zero, t));
+    *pointOnP = __vmaddfp(d1, s, p0);
+    *pointOnQ = __vmaddfp(d2, t, q0);
 }

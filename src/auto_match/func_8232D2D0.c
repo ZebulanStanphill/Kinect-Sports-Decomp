@@ -1,99 +1,110 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Controller_8232D2D0 Controller_8232D2D0;
 
-extern unsigned int DAT_821954d8;
-extern int NAN();
-extern void fn_8232C528();
-extern int fn_82520780();
+typedef struct ControllerVtable_8232D2D0 {
+    void *slots[5];
+    void (*change)(Controller_8232D2D0 *self, int oldState, int state); /* 0x14 */
+} ControllerVtable_8232D2D0;
+
+struct Controller_8232D2D0 {
+    ControllerVtable_8232D2D0 *vtable; /* 0x00 */
+    int unused;                        /* 0x04 */
+    int state;                         /* 0x08 */
+    int mode;                          /* 0x0c */
+    int step;                          /* 0x10 */
+    int phase;                         /* 0x14 */
+    char pad18[0x78 - 0x18];
+    float chance; /* 0x78 */
+};
+
+typedef struct Owner_8232D2D0 {
+    char pad000[0x5c0];
+    unsigned int activeState; /* 0x5c0 */
+    char pad5c4[0x6c4 - 0x5c4];
+    unsigned int altState; /* 0x6c4 */
+    char pad6c8[0x7ac - 0x6c8];
+    int paused; /* 0x7ac */
+} Owner_8232D2D0;
+
+typedef struct Idle_8232D2D0 {
+    char pad00[0x8];
+    Owner_8232D2D0 *owner;           /* 0x08 */
+    Controller_8232D2D0 *controller; /* 0x0c */
+    char pad10[0x34 - 0x10];
+    float idleDelay;  /* 0x34 */
+    float idleChance; /* 0x38 */
+    float minWait;    /* 0x3c */
+    float maxWait;    /* 0x40 */
+    float altMinWait; /* 0x44 */
+    float altMaxWait; /* 0x48 */
+    char pad4c[0x7c - 0x4c];
+    unsigned int lastState; /* 0x7c */
+    float waitTime;         /* 0x80 */
+    float waitLimit;        /* 0x84 */
+    float idleTime;         /* 0x88 */
+    int cooling;            /* 0x8c */
+    float coolTime;         /* 0x90 */
+} Idle_8232D2D0;
+
 extern unsigned int lbl_83265A28;
+extern int fn_82520780(unsigned int *seed, float chance);
+extern void fn_8232C528(Controller_8232D2D0 *controller, int mode);
 
-void fn_8232D2D0(double param_1,int param_2)
-
+static __forceinline float RandomRange(float low, float high)
 {
-  float fVar1;
-  float fVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  
-  if (*(int *)(*(int *)(param_2 + 8) + 0x7ac) == 0) {
-    *(float *)(param_2 + 0x88) = (float)((double)*(float *)(param_2 + 0x88) + param_1);
-  }
-  dVar9 = 0.0;
-  if ((*(int *)(param_2 + 0x8c) != 0) && (*(int *)(param_2 + 0x90) != 0)) {
-    dVar6 = (double)(float)((double)*(float *)(param_2 + 0x90) - param_1);
-    dVar8 = -dVar6;
-    dVar7 = dVar9;
-    if (*(float *)(&DAT_821954d8 + ((uint)(byte)((dVar8 < 0.0) << 2) | (uint)NAN(dVar8) << 2)) < 0.0
-       ) {
-      dVar7 = dVar6;
-    }
-    *(float *)(param_2 + 0x90) = (float)dVar7;
-    if (dVar7 == 0.0) {
-      piVar3 = *(int **)(param_2 + 0xc);
-      iVar5 = piVar3[2];
-      piVar3[2] = 2;
-      (**(code **)(*piVar3 + 0x14))(piVar3,iVar5,2);
-    }
-  }
-  iVar5 = *(int *)(*(int *)(param_2 + 8) + 0x5c0);
-  if (iVar5 != *(int *)(param_2 + 0x7c)) {
-    *(float *)(param_2 + 0x80) = (float)dVar9;
+    union {
+        unsigned int bits;
+        float value;
+    } random;
+
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    if (iVar5 == *(int *)(*(int *)(param_2 + 8) + 0x6c4)) {
-      fVar1 = *(float *)(param_2 + 0x44);
-      fVar2 = *(float *)(param_2 + 0x48);
+    random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return (high - low) * (random.value - 1.0f) + low;
+}
+
+void fn_8232D2D0(Idle_8232D2D0 *self, float delta)
+{
+    unsigned int state;
+
+    if (self->owner->paused == 0) {
+        self->idleTime += delta;
     }
-    else {
-      fVar1 = *(float *)(param_2 + 0x3c);
-      fVar2 = *(float *)(param_2 + 0x40);
+    if (self->cooling != 0 && *(unsigned int *)&self->coolTime != 0) {
+        float time = self->coolTime - delta;
+
+        self->coolTime = -time >= 0.0f ? 0.0f : time;
+        if (self->coolTime == 0.0f) {
+            Controller_8232D2D0 *controller = self->controller;
+            int oldState = controller->state;
+
+            controller->state = 2;
+            controller->vtable->change(controller, oldState, 2);
+        }
     }
-    *(float *)(param_2 + 0x84) =
-         (fVar2 - fVar1) * ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) + fVar1;
-  }
-  *(int *)(param_2 + 0x7c) = iVar5;
-  if (iVar5 == 0) {
-    if (*(float *)(param_2 + 0x34) < *(float *)(param_2 + 0x88)) {
-      iVar5 = fn_82520780(&lbl_83265A28,*(float *)(param_2 + 0x38));
-      iVar4 = 0;
-      if (iVar5 == 0) {
-        iVar4 = 2;
-      }
-      fn_8232C528(*(void **)(param_2 + 0xc),iVar4);
+    state = self->owner->activeState;
+    if (state != self->lastState) {
+        self->waitTime = 0.0f;
+        if (state == self->owner->altState) {
+            self->waitLimit = RandomRange(self->altMinWait, self->altMaxWait);
+        } else {
+            self->waitLimit = RandomRange(self->minWait, self->maxWait);
+        }
     }
-  }
-  else {
-    fVar1 = (float)((double)*(float *)(param_2 + 0x80) + param_1);
-    *(float *)(param_2 + 0x80) = fVar1;
-    if (*(float *)(param_2 + 0x84) < fVar1) {
-      iVar5 = *(int *)(param_2 + 0xc);
-      iVar4 = fn_82520780(&lbl_83265A28,*(float *)(iVar5 + 0x78));
-      *(undefined4 *)(iVar5 + 0x10) = 0;
-      *(undefined4 *)(iVar5 + 0x14) = 3;
-      *(uint *)(iVar5 + 0xc) = -(uint)(iVar4 == 0) & 2;
+    self->lastState = state;
+    if (state != 0) {
+        self->waitTime += delta;
+        if (self->waitTime > self->waitLimit) {
+            Controller_8232D2D0 *controller = self->controller;
+            int chosen = fn_82520780(&lbl_83265A28, controller->chance);
+
+            controller->step = 0;
+            controller->phase = 3;
+            controller->mode = chosen ? 0 : 2;
+        }
+    } else if (self->idleTime > self->idleDelay) {
+        if (fn_82520780(&lbl_83265A28, self->idleChance) != 0) {
+            fn_8232C528(self->controller, 0);
+        } else {
+            fn_8232C528(self->controller, 2);
+        }
     }
-  }
-  return;
 }

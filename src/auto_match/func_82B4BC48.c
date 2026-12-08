@@ -1,138 +1,130 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Link_82B4BC48 {
+    unsigned int prev;
+    unsigned int tag;
+} Link_82B4BC48;
 
-extern int fn_82AA66A8();
-extern int fn_82ABE870();
-extern void fn_82AD17B0();
-extern unsigned int fn_82AD1978();
-extern unsigned int fn_82B47350();
-extern int fn_82B4B9A8();
-extern int fn_82B4BAA8();
-extern unsigned int fn_82B84350();
+typedef struct List_82B4BC48 {
+    char pad0[0x18];
+    unsigned int head; /* 0x18 */
+} List_82B4BC48;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Compiler_82B4BC48 {
+    char pad0[0x234];
+    List_82B4BC48 *list; /* 0x234 */
+} Compiler_82B4BC48;
 
-void fn_82B4BC48(void *param_1,int param_2,ulonglong param_3,char param_4,char param_5)
+typedef struct Operand_82B4BC48 {
+    unsigned int *reg;  /* 0x0 */
+    unsigned int flags; /* 0x4 */
+} Operand_82B4BC48;
 
+typedef struct Cursor_82B4BC48 {
+    int unk0;
+    int position; /* 0x4 */
+    int current;  /* 0x8 */
+} Cursor_82B4BC48;
+
+typedef struct Instruction_82B4BC48 {
+    char pad0[0x2c];
+    unsigned int operands[1]; /* 0x2c */
+} Instruction_82B4BC48;
+
+extern __declspec(noreturn) void fn_82AA66A8(Compiler_82B4BC48 *compiler, int error);
+extern Operand_82B4BC48 *fn_82ABE870(Cursor_82B4BC48 *cursor);
+extern unsigned int fn_82B4B9A8(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand);
+extern unsigned int fn_82B47350(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand);
+extern unsigned int *fn_82B4BAA8(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand);
+extern unsigned int fn_82B84350(Compiler_82B4BC48 *compiler, List_82B4BC48 *list, int kind,
+                                unsigned int count);
+extern unsigned int fn_82AD1978(unsigned int instruction, void *value);
+extern void fn_82AD17B0(Compiler_82B4BC48 *compiler, unsigned int instruction);
+
+static __forceinline unsigned int Component(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand)
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 *puVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  void *pvVar8;
-  undefined8 uVar3;
-  uint uVar9;
-  uint *puVar10;
-  uint uVar11;
-  ulonglong uVar12;
-  ulonglong uVar13;
-  undefined4 *puVar14;
-  
-  uVar1 = *(undefined4 *)(param_2 + 4);
-  uVar2 = *(undefined4 *)(param_2 + 8);
-  uVar12 = 0;
-  uVar13 = 0;
-  puVar14 = (undefined4 *)0x0;
-  if ((param_3 & 0xffffffff) != 0) {
-    uVar9 = 0;
-    do {
-      puVar4 = (undefined4 *)fn_82ABE870(param_2);
-      if (puVar14 != (undefined4 *)0x0) {
-        iVar5 = fn_82B4B9A8(param_1,puVar14);
-        iVar6 = fn_82B4B9A8(param_1,puVar4);
-        if (iVar5 != iVar6) break;
-        uVar7 = puVar14[1] & 3;
-        if (uVar7 < 2) {
-LAB_82b4bcdc:
-          uVar7 = 0;
-        }
-        else {
-          if (uVar7 != 2) {
-            if (3 < uVar7) {
-              fn_82AA66A8(param_1,0x12c0);
-              return;
-            }
-            goto LAB_82b4bcdc;
-          }
-          uVar7 = *(uint *)*puVar14 & 0x1f;
-        }
-        uVar11 = puVar4[1] & 3;
-        if (uVar11 < 2) {
-LAB_82b4bcfc:
-          uVar11 = 0;
-        }
-        else {
-          if (uVar11 != 2) {
-            if (3 < uVar11) {
-              fn_82AA66A8(param_1,0x12c0);
-              return;
-            }
-            goto LAB_82b4bcfc;
-          }
-          uVar11 = *(uint *)*puVar4 & 0x1f;
-        }
-        if (uVar7 != uVar11) break;
-      }
-      uVar7 = fn_82B47350(param_1,puVar4);
-      uVar13 = uVar13 + 1;
-      uVar12 = (ulonglong)(uVar7 << (uVar9 & 0x3f)) |
-               uVar12 & ~(ulonglong)(uint)(3 << (uVar9 & 0x3f));
-      uVar9 = uVar9 + 2;
-      puVar14 = puVar4;
-    } while ((uVar13 & 0xffffffff) < (param_3 & 0xffffffff));
-  }
-  if ((param_5 == '\0') || ((param_3 & 0xffffffff) <= (uVar13 & 0xffffffff))) {
-    puVar10 = (uint *)fn_82B4BAA8(param_1,puVar14);
-    *puVar10 = (uint)(((uVar13 & 7) << 0x14 | uVar12 & 0xff) << 5) | *puVar10 & 0xf1ffe01f;
-  }
-  else {
-    *(undefined4 *)(param_2 + 4) = uVar1;
-    *(undefined4 *)(param_2 + 8) = uVar2;
-    pvVar8 = (void *)fn_82B84350((uint)param_1,*(uint *)((int)param_1 + 0x234),(void *)0x0,
-                                 (uint)param_3);
-    if ((param_3 & 0xffffffff) != 0) {
-      puVar10 = (uint *)((int)pvVar8 + 0x28);
-      do {
-        uVar3 = fn_82ABE870(param_2);
-        uVar9 = fn_82B4BAA8(param_1,uVar3);
-        uVar9 = fn_82AD1978(pvVar8,uVar9);
-        param_3 = param_3 - 1;
-        puVar10 = puVar10 + 1;
-        *puVar10 = uVar9;
-      } while (param_3 != 0);
+    unsigned int component;
+
+    switch (operand->flags & 3) {
+    case 0:
+    case 1:
+    case 3:
+        component = 0;
+        break;
+    case 2:
+        component = *operand->reg & 0x1f;
+        break;
+    default:
+        fn_82AA66A8(compiler, 0x12c0);
     }
-    iVar5 = *(int *)((int)param_1 + 0x234);
-    uVar9 = (uint)pvVar8 & 0xfffffffe;
-    puVar10 = (uint *)(iVar5 + 0x18);
-    *(uint *)(uVar9 + 0x24) = *puVar10;
-    *(uint *)(*puVar10 & 0xfffffffe) = uVar9;
-    *(uint *)(uVar9 + 0x28) = iVar5 - 0xcU | 1;
-    *puVar10 = uVar9 + 0x28;
-    fn_82AD17B0((uint)param_1,pvVar8);
-  }
-  if (param_4 != '\0') {
-    *(undefined4 *)(param_2 + 4) = uVar1;
-    *(undefined4 *)(param_2 + 8) = uVar2;
-  }
-  return;
+    return component;
+}
+
+static __forceinline void LinkInsert(unsigned int *head, unsigned int node)
+{
+    Link_82B4BC48 *link = (Link_82B4BC48 *)((node & 0xfffffffe) + 0x24);
+
+    link->prev = *head;
+    *(unsigned int *)(*head & 0xfffffffe) = (unsigned int)link - 0x24;
+    link->tag = ((unsigned int)head - 0x24) | 1;
+    *head = (unsigned int)&link->tag;
+}
+
+void fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned int count,
+                 unsigned char restore, unsigned char split)
+{
+    int position = cursor->position;
+    int current = cursor->current;
+    Operand_82B4BC48 *previous = 0;
+    unsigned int swizzle = 0;
+    unsigned int used = 0;
+    unsigned int shift;
+    unsigned int instruction;
+    unsigned int *word;
+    unsigned int *slot;
+    unsigned int previousKind;
+    unsigned int previousComponent;
+
+    if (count != 0) {
+        shift = 0;
+        do {
+            Operand_82B4BC48 *operand = fn_82ABE870(cursor);
+
+            if (previous != 0) {
+                previousKind = fn_82B4B9A8(compiler, previous);
+                if (previousKind != fn_82B4B9A8(compiler, operand)) {
+                    break;
+                }
+                previousComponent = Component(compiler, previous);
+                if (previousComponent != Component(compiler, operand)) {
+                    break;
+                }
+            }
+            swizzle = (fn_82B47350(compiler, operand) << shift) | (swizzle & ~(3 << shift));
+            used++;
+            previous = operand;
+            shift += 2;
+        } while (used < count);
+    }
+    if (split && used < count) {
+        cursor->position = position;
+        cursor->current = current;
+        instruction = fn_82B84350(compiler, compiler->list, 0, count);
+        if (count != 0) {
+            slot = (unsigned int *)(instruction + 0x28);
+            do {
+                *++slot = fn_82AD1978(instruction, fn_82B4BAA8(compiler, fn_82ABE870(cursor)));
+            } while (--count != 0);
+            LinkInsert(&compiler->list->head, instruction);
+            fn_82AD17B0(compiler, instruction);
+        } else {
+            LinkInsert(&compiler->list->head, instruction);
+            fn_82AD17B0(compiler, instruction);
+        }
+    } else {
+        word = fn_82B4BAA8(compiler, previous);
+        *word = ((((used & 7) << 20) | (swizzle & 0xff)) << 5) | (*word & 0xf1ffe01f);
+    }
+    if (restore) {
+        cursor->position = position;
+        cursor->current = current;
+    }
 }

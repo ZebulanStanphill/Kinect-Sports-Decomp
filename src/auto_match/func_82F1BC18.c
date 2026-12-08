@@ -1,118 +1,110 @@
-typedef unsigned char bool;
-#define false 0
-extern int fn_82E86DF0();
-extern int fn_82ED5388();
-extern int fn_82EF6A60();
-extern int fn_82F025F0();
-extern int fn_82F15B60();
-extern int fn_82F15C30();
-extern int fn_82F16508();
-extern int fn_82F1B470();
-extern int fn_82F65350();
-extern unsigned int iStack_a0;
+typedef struct Bits_82F1BC18 {
+  int pad0;
+  unsigned int pos;
+  int pad8;
+  int padC;
+  unsigned int bits;
+} Bits_82F1BC18;
 
+extern void fn_82E86DF0(char *p, unsigned int a, unsigned int b, int c);
+extern void fn_82ED5388(char *p, unsigned int i);
+extern void fn_82EF6A60(char *p, unsigned int *blk, unsigned int j, unsigned int i);
+extern void fn_82F025F0(Bits_82F1BC18 *bs);
+extern void fn_82F15B60(char *p, unsigned int i);
+extern void fn_82F15C30(char *p, int b, unsigned int i);
+extern void fn_82F16508(char *p, unsigned int *blk, unsigned int j, unsigned int i);
+extern void fn_82F1B470(char *p, unsigned int *blk, unsigned int j, unsigned int i,
+                        char *a0, char *a1, char *a2, char *a6, char *a3, char *a7,
+                        char *a4, char *a8, char *a5, char *a9, char *a10, char *a11);
+extern unsigned int fn_82F65350(void);
 
-void fn_82F1BC18(int param_1)
-
+static __forceinline int BitPos_82F1BC18(Bits_82F1BC18 *bs)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  int iVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  unsigned int *puVar12;
-  unsigned __int64 uVar13;
-  int iVar14;
-  int iStack_a0;
-  
-  puVar12 = *(unsigned int **)(param_1 + 0x1e54);
-  lVar6 = 0;
-  uVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd4c);
-  uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd50);
-  uVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd54);
-  iStack_a0 = *(int *)(*(int *)(param_1 + 0x1ebc) + 0x10);
-  uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd64);
-  uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x1ebc) + 4);
-  if (iStack_a0 == 0x20) {
-    iStack_a0 = uVar3 << 3;
+  if (bs->bits == 0x20) {
+    return bs->pos << 3;
   }
-  else {
-    iStack_a0 = ((uVar3 & 0xfffffffc) + 4) * 8 - iStack_a0;
-  }
-  uVar11 = 0;
-  if (*(int *)(param_1 + 0x2d4) != 0) {
-    iVar5 = 0;
-    iVar2 = param_1;
-    do {
-      if (((*(int *)(param_1 + 0x8e0) != 0) && ((uVar11 & 0xffffffff) != 0)) &&
-         (*(int *)(*(int *)(param_1 + 0x8d8) + iVar5) != 0)) {
-        fn_82F025F0(*(unsigned int *)(param_1 + 0x1ebc));
-        *(int *)(*(int *)(param_1 + 0x8f0) * 4 + *(int *)(param_1 + 0x8e4)) =
-             ((int)((0x27 - (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x1ebc) + 0x10) & 0xffffffff) >>
-                   3) + *(int *)(*(int *)(param_1 + 0x1ebc) + 4)) - (int)lVar6;
-        uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x1ebc) + 4);
-        uVar1 = *(unsigned int *)(*(int *)(param_1 + 0x1ebc) + 0x10);
-        *(int *)(param_1 + 0x8f0) = *(int *)(param_1 + 0x8f0) + 1;
-        lVar6 = ((0x27 - (unsigned __int64)uVar1 & 0xffffffff) >> 3) + (unsigned __int64)uVar3;
-        iVar2 = fn_82F15B60(param_1,uVar11);
-        *(unsigned int *)(param_1 + 0x608) = 1;
-      }
-      if ((*(int *)(param_1 + 0x8d4) != 0) && (*(int *)(param_1 + 0xaf0) != 2)) {
-        bVar4 = false;
-        if (*(int *)(param_1 + 0x1a74) != 0) {
-          uVar3 = fn_82F65350(iVar2,0);
-          bVar4 = (uVar3 & 0xf) == 0xd;
-        }
-        fn_82F15C30(param_1,bVar4,uVar11);
-      }
-      uVar13 = 0;
-      if (*(int *)(param_1 + 0x2d0) != 0) {
-        do {
-          if (*(int *)(param_1 + 0x7b38) == 0) {
-            fn_82F16508(param_1,puVar12,uVar13,uVar11);
-          }
-          else {
-            fn_82EF6A60();
-          }
-          if (*(int *)(param_1 + 0x600) != 0) {
-            uVar3 = *puVar12 >> 0x16 & 3;
-            fn_82E86DF0(param_1,uVar3,uVar3,0);
-          }
-          fn_82F1B470(param_1,puVar12,uVar13,uVar11,uVar10,uVar9,uVar8,uVar7);
-          uVar13 = uVar13 + 1;
-          puVar12 = puVar12 + 0x45;
-          uVar10 = uVar10 + 0x600;
-          uVar9 = uVar9 + 0xc;
-          uVar8 = uVar8 + 0x300;
-          uVar7 = uVar7 + 0xc;
-        } while ((uVar13 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x2d0));
-      }
-      if (*(int *)(param_1 + 0x8e0) != 0) {
-        *(int *)(param_1 + 0x8e8) = *(int *)(param_1 + 0x8f0) + 1;
-      }
-      iVar14 = *(int *)(*(int *)(param_1 + 0x1ebc) + 0x10);
-      uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x1ebc) + 4);
-      if (iVar14 == 0x20) {
-        iVar14 = uVar3 << 3;
-      }
-      else {
-        iVar14 = ((uVar3 & 0xfffffffc) + 4) * 8 - iVar14;
-      }
-      if (*(int *)(param_1 + 0x1a4c) < iVar14 - iStack_a0) {
-        *(unsigned int *)(param_1 + 0x1a50) = 0;
-      }
-      iVar2 = fn_82ED5388(param_1,uVar11);
-      uVar11 = uVar11 + 1;
-      iVar5 = iVar5 + 4;
-      iStack_a0 = iVar14;
-    } while ((uVar11 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x2d4));
-  }
-  return;
+  return ((bs->pos & ~3u) + 4) * 8 - bs->bits;
 }
 
+static __forceinline unsigned int BytePos_82F1BC18(Bits_82F1BC18 *bs)
+{
+  return ((0x27 - bs->bits) >> 3) + bs->pos;
+}
+
+void fn_82F1BC18(char *p)
+{
+  unsigned int *blk;
+  int last;
+  char *a0, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10, *a11;
+  int prevPos;
+  int cur;
+  unsigned int i, j;
+
+  blk = *(unsigned int **)(p + 0x1e54);
+  last = 0;
+  a0 = *(char **)(p + 0xd4c);
+  a1 = *(char **)(p + 0xd50);
+  a2 = *(char **)(p + 0xd54);
+  a3 = *(char **)(p + 0xd58);
+  a4 = *(char **)(p + 0xd5c);
+  a5 = *(char **)(p + 0xd60);
+  a6 = *(char **)(p + 0xd64);
+  a7 = *(char **)(p + 0xd68);
+  a8 = *(char **)(p + 0xd6c);
+  a9 = *(char **)(p + 0xd70);
+  a10 = *(char **)(p + 0xc20);
+  a11 = *(char **)(p + 0xc24);
+  prevPos = BitPos_82F1BC18(*(Bits_82F1BC18 **)(p + 0x1ebc));
+  for (i = 0; i < *(unsigned int *)(p + 0x2d4); i++) {
+    if (*(int *)(p + 0x8e0) != 0 && i != 0 && (*(int **)(p + 0x8d8))[i] != 0) {
+      fn_82F025F0(*(Bits_82F1BC18 **)(p + 0x1ebc));
+      (*(int **)(p + 0x8e4))[*(int *)(p + 0x8f0)] =
+          BytePos_82F1BC18(*(Bits_82F1BC18 **)(p + 0x1ebc)) - last;
+      *(int *)(p + 0x8f0) = *(int *)(p + 0x8f0) + 1;
+      last = BytePos_82F1BC18(*(Bits_82F1BC18 **)(p + 0x1ebc));
+      fn_82F15B60(p, i);
+      *(int *)(p + 0x608) = 1;
+    }
+    if (*(int *)(p + 0x8d4) != 0 && *(int *)(p + 0xaf0) != 2) {
+      int b = 0;
+      if (*(int *)(p + 0x1a74) != 0) {
+        b = (fn_82F65350() & 0xf) == 0xd;
+      }
+      fn_82F15C30(p, b, i);
+    }
+    for (j = 0; j < *(unsigned int *)(p + 0x2d0); j++) {
+      if (*(int *)(p + 0x7b38) != 0) {
+        fn_82EF6A60(p, blk, j, i);
+      } else {
+        fn_82F16508(p, blk, j, i);
+      }
+      if (*(int *)(p + 0x600) != 0) {
+        unsigned int v = (*blk >> 22) & 3;
+        fn_82E86DF0(p, v, v, 0);
+      }
+      fn_82F1B470(p, blk, j, i, a0, a1, a2, a6, a3, a7, a4, a8, a5, a9, a10, a11);
+      blk += 0x45;
+      a0 += 0x600;
+      a1 += 0xc;
+      a2 += 0x300;
+      a3 += 0x300;
+      a4 += 0x300;
+      a5 += 0x300;
+      a6 += 0xc;
+      a7 += 0xc;
+      a8 += 0xc;
+      a9 += 0xc;
+      a10 += 0x600;
+      a11 += 0x30;
+    }
+    if (*(int *)(p + 0x8e0) != 0) {
+      *(int *)(p + 0x8e8) = *(int *)(p + 0x8f0) + 1;
+    }
+    cur = BitPos_82F1BC18(*(Bits_82F1BC18 **)(p + 0x1ebc));
+    if (cur - prevPos > *(int *)(p + 0x1a4c)) {
+      *(int *)(p + 0x1a50) = 0;
+    }
+    fn_82ED5388(p, i);
+    prevPos = cur;
+  }
+}

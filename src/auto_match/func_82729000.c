@@ -1,127 +1,151 @@
-extern unsigned int *auStack_8c;
-extern unsigned int *auStack_94;
-extern unsigned int *auStack_a0;
-extern int fn_826824B0();
-extern int fn_826944C8();
-extern int fn_826957D0();
-extern int fn_82696D38();
-extern int fn_82722540();
-extern int fn_82724448();
-extern int fn_82726250();
-extern int fn_82728778();
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_90;
-extern unsigned int uStack_98;
+typedef struct Resource_82729000 {
+    char pad[8];
+    unsigned int refs;
+} Resource_82729000;
 
+typedef struct Variant_82729000 Variant_82729000;
 
-void fn_82729000(int param_1)
+typedef struct VariantVTable_82729000 {
+    void *slots[2];
+    int (*kind)(Variant_82729000 *);
+} VariantVTable_82729000;
 
+struct Variant_82729000 {
+    const VariantVTable_82729000 *vtable;
+};
+
+typedef struct Movie_82729000 {
+    char pad[0x68];
+    Variant_82729000 variant;
+    char pad6c[0x7c];
+    Resource_82729000 *resource;
+} Movie_82729000;
+
+typedef struct Direct_82729000 {
+    Resource_82729000 resource;
+    char pad[4];
+    Variant_82729000 variant;
+} Direct_82729000;
+
+typedef struct State_82729000 {
+    char pad[8];
+    Variant_82729000 *variant;
+    char padc[0xc];
+    void *context;
+    int count;
+} State_82729000;
+
+typedef struct Entry_82729000 {
+    unsigned int first;
+    unsigned int second;
+    unsigned int third;
+    unsigned char flags;
+} Entry_82729000;
+
+typedef struct Entries_82729000 {
+    Entry_82729000 entries[5];
+    unsigned char mask;
+} Entries_82729000;
+
+extern void fn_826824B0(Resource_82729000 *);
+extern void fn_826944C8(Resource_82729000 *);
+extern int fn_826957D0(State_82729000 *, int);
+extern void fn_82696D38(Resource_82729000 **, int, void *, int, int);
+extern int fn_82722540(Resource_82729000 **);
+extern const Entries_82729000 *fn_82724448(Resource_82729000 *);
+extern void fn_82726250(Resource_82729000 *, const Entries_82729000 *);
+extern Entry_82729000 *fn_82728778(Entry_82729000 *, State_82729000 *, int, const Entry_82729000 *);
+
+void fn_82729000(State_82729000 *self)
 {
-  unsigned char uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned char bVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  unsigned char *puVar10;
-  unsigned int *puVar11;
-  __int64 lVar12;
-  int aiStack_b0 [4];
-  unsigned char auStack_a0 [8];
-  unsigned int uStack_98;
-  unsigned char auStack_94 [4];
-  unsigned int uStack_90;
-  unsigned int auStack_8c [19];
-  unsigned char bStack_40;
-  
-  if (*(int **)(param_1 + 8) != (int *)0x0) {
-    iVar6 = (**(int (***)())(**(int **)(param_1 + 8) + 8))();
-    if (iVar6 == 4) {
-      iVar6 = *(int *)(param_1 + 8) + -0x68;
-      if (*(int *)(param_1 + 8) == 0) {
-        iVar6 = 0;
-      }
-      iVar8 = *(int *)(iVar6 + 0xe8);
-      if (iVar8 != 0) {
-        *(unsigned int *)(iVar8 + 8) = *(int *)(iVar8 + 8) + 1U & 0x8fffffff;
-      }
-      iVar6 = *(int *)(iVar6 + 0xe8);
-    }
-    else {
-      iVar6 = (**(int (***)())(**(int **)(param_1 + 8) + 8))();
-      if (iVar6 != 0xd) {
+    Resource_82729000 *resource;
+    unsigned char mask;
+    Variant_82729000 *variant;
+    variant = self->variant;
+    if (variant == 0) {
         return;
-      }
-      iVar6 = *(int *)(param_1 + 8) + -0x10;
-      if (*(int *)(param_1 + 8) == 0) {
-        iVar6 = 0;
-      }
-      if (iVar6 != 0) {
-        *(unsigned int *)(iVar6 + 8) = *(int *)(iVar6 + 8) + 1U & 0x8fffffff;
-      }
     }
-    if (iVar6 != 0) {
-      if (0 < *(int *)(param_1 + 0x1c)) {
-        uVar2 = *(unsigned int *)(param_1 + 0x18);
-        uVar5 = fn_826957D0(param_1,0);
-        fn_82696D38(&stack0x00000000 + -0xb0,uVar5,uVar2,0xffffffffffffffff,0);
-        uVar7 = fn_82722540(&stack0x00000000 + -0xb0);
-        if ((int)uVar7 < 5) {
-          iVar8 = fn_82724448(iVar6);
-          puVar10 = &stack0x00000000 + -0x94;
-          lVar12 = 5;
-          do {
-            *(unsigned int *)(puVar10 + 0xc) = 0;
-            *(unsigned int *)(puVar10 + 8) = 0;
-            *(unsigned int *)(puVar10 + 4) = 0;
-            puVar10 = puVar10 + 0x10;
-            *puVar10 = 0;
-            lVar12 = lVar12 + -1;
-          } while (lVar12 != 0);
-          bStack_40 = 0;
-          if (iVar8 != 0) {
-            puVar9 = (unsigned int *)(&stack0x00000000 + -0x98);
-            puVar11 = (unsigned int *)(iVar8 + 8);
-            lVar12 = 5;
-            do {
-              uVar2 = puVar11[-1];
-              uVar3 = *puVar11;
-              uVar1 = *(unsigned char *)(puVar11 + 1);
-              puVar9[2] = puVar11[-2];
-              puVar9[3] = uVar2;
-              puVar9 = puVar9 + 4;
-              *puVar9 = uVar3;
-              *(unsigned char *)((int)auStack_8c + ((int)puVar11 - iVar8)) = uVar1;
-              puVar11 = puVar11 + 4;
-              lVar12 = lVar12 + -1;
-            } while (lVar12 != 0);
-            bStack_40 = *(unsigned char *)(iVar8 + 0x50);
-          }
-          bVar4 = bStack_40;
-          puVar11 = (unsigned int *)(&stack0x00000000 + uVar7 * 0x10 + -0x90);
-          puVar9 = (unsigned int *)fn_82728778(&stack0x00000000 + -0xa0,param_1,1,puVar11);
-          uVar2 = puVar9[1];
-          uVar3 = puVar9[2];
-          bStack_40 = (unsigned char)(1 << (uVar7 & 0x3f)) | bVar4;
-          uVar1 = *(unsigned char *)(puVar9 + 3);
-          *puVar11 = *puVar9;
-          puVar11[1] = uVar2;
-          puVar11[2] = uVar3;
-          *(unsigned char *)(puVar11 + 3) = uVar1;
-          fn_82726250(iVar6,&stack0x00000000 + -0x90);
+    if (variant->vtable->kind(variant) == 4) {
+        Movie_82729000 *movie;
+        Resource_82729000 *initial;
+        mask = 0;
+        variant = self->variant;
+        movie = variant ? (Movie_82729000 *)((char *)variant - 0x68) : 0;
+        initial = movie->resource;
+        if ((int)initial != 0) {
+            initial->refs = (initial->refs + 1) & 0x8fffffffu;
         }
-        lVar12 = (unsigned __int64)*(unsigned int *)(aiStack_b0[0] + 8) - 1;
-        *(int *)(aiStack_b0[0] + 8) = (int)lVar12;
-        if (lVar12 == 0) {
-          fn_826944C8(aiStack_b0[0]);
+        resource = movie->resource;
+    } else if (self->variant->vtable->kind(self->variant) == 13) {
+        Direct_82729000 *direct;
+        mask = 0;
+        variant = self->variant;
+        direct = variant ? (Direct_82729000 *)((char *)variant - 0x10) : 0;
+        if (direct != 0) {
+            direct->resource.refs = (direct->resource.refs + 1) & 0x8fffffffu;
         }
-      }
-      fn_826824B0(iVar6);
+        resource = &direct->resource;
+    } else {
+        return;
     }
-  }
-  return;
+    if (resource != 0) {
+        if (self->count >= 1) {
+            Resource_82729000 *ref;
+            void *context = self->context;
+            int name = fn_826957D0(self, 0);
+            int index;
+            fn_82696D38(&ref, name, context, -1, 0);
+            index = fn_82722540(&ref);
+            if (index < 5) {
+                const Entries_82729000 *old = fn_82724448(resource);
+                Entries_82729000 list;
+                Entry_82729000 value;
+                Entry_82729000 *entry;
+                Entry_82729000 *updated;
+                int i;
+                for (i = 0; i < 5; ++i) {
+                    list.entries[i].third = 0;
+                    list.entries[i].second = 0;
+                    list.entries[i].first = 0;
+                    list.entries[i].flags = 0;
+                }
+                list.mask = mask;
+                if (old != 0) {
+                    for (i = 0; i < 5; ++i) {
+                        unsigned int first = old->entries[i].first;
+                        unsigned int second = old->entries[i].second;
+                        unsigned int third = old->entries[i].third;
+                        unsigned char flags = old->entries[i].flags;
+                        list.entries[i].first = first;
+                        list.entries[i].second = second;
+                        list.entries[i].third = third;
+                        list.entries[i].flags = flags;
+                    }
+                    mask = old->mask;
+                    list.mask = mask;
+                }
+                entry = &list.entries[index];
+                updated = fn_82728778(&value, self, 1, entry);
+                {
+                    unsigned int second = updated->second;
+                    unsigned int third = updated->third;
+                    unsigned int first = updated->first;
+                    unsigned char flags = updated->flags;
+                    list.mask = mask | (1 << index);
+                    entry->first = first;
+                    entry->second = second;
+                    entry->third = third;
+                    entry->flags = flags;
+                }
+                fn_82726250(resource, &list);
+            }
+            {
+                Resource_82729000 *held = ref;
+                if (--held->refs == 0) {
+                    fn_826944C8(held);
+                }
+            }
+        }
+        fn_826824B0(resource);
+    }
 }
-

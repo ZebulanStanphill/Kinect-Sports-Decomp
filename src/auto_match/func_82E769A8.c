@@ -1,55 +1,64 @@
-extern int fn_82EE5E28();
-extern int fn_82EE5F60();
+extern long fn_82EE5E28(void *reader, int bytes);
+extern long fn_82EE5F60(void *reader, unsigned char *out, int bytes);
 
+typedef struct Parser_82E769A8 {
+    char pad0[0x138];
+    unsigned int f138;
+    unsigned int f13c;
+    char pad140[8];
+    unsigned int f148;
+    char pad14c[4];
+    unsigned char f150;
+    char pad151[0x218 - 0x151];
+    char reader[0x18];          /* 0x218 */
+    unsigned int available;     /* 0x230 */
+    char pad234[4];
+    unsigned char flags;        /* 0x238 */
+} Parser_82E769A8;
 
-unsigned __int64 fn_82E769A8(int param_1,unsigned int *param_2)
-
+long fn_82E769A8(Parser_82E769A8 *self, unsigned int *out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned char abStack_40;
-  
-  if (param_2 == (unsigned int *)0x0) {
-    return 0xffffffff80070057;
-  }
-  *param_2 = 0;
-  uVar1 = *(unsigned int *)(param_1 + 0x230);
-  if (uVar1 == 0) {
-LAB_82e769e4:
-    *param_2 = uVar1;
-    return 0x400d3a98;
-  }
-  abStack_40 = 0;
-  uVar2 = fn_82EE5F60(param_1 + 0x218,&abStack_40,1);
-  if ((int)uVar2 >= 0) {
-    if ((abStack_40 & 0x80) != 0x80) {
-      uVar2 = 0;
-      *param_2 = 0;
-      goto LAB_82e76a9c;
-    }
-    *param_2 = 1;
-    if ((abStack_40 & 0x60) != 0) {
-      return 0xffffffffc00d3a9a;
-    }
-    *(unsigned int *)(param_1 + 0x13c) = abStack_40 & 0x10;
-    if ((abStack_40 & 0x10) != 0) {
-      *(unsigned int *)(param_1 + 0x148) = *(unsigned int *)(param_1 + 0x138);
-    }
-    if ((abStack_40 & 0xf) != 2) {
-      return 0xffffffffc00d3a9a;
-    }
-    if (uVar1 <= 2) goto LAB_82e769e4;
-    uVar2 = fn_82EE5E28(param_1 + 0x218,3);
-    if ((int)uVar2 >= 0) {
-      *(unsigned char *)(param_1 + 0x150) = 3;
-      *param_2 = 3;
-    }
-  }
-  if ((int)uVar2 != 0) {
-    return uVar2;
-  }
-LAB_82e76a9c:
-  *(unsigned char *)(param_1 + 0x238) = *(unsigned char *)(param_1 + 0x238) | 1;
-  return uVar2;
-}
+    unsigned int n;
+    long hr;
+    unsigned char b;
 
+    if (out == 0)
+        return 0x80070057;
+    *out = 0;
+    n = self->available;
+    if (n < 1) {
+        *out = n;
+        return 0x400d3a98;
+    }
+    b = 0;
+    hr = fn_82EE5F60(self->reader, &b, 1);
+    if (hr >= 0) {
+        if ((b & 0x80) != 0x80) {
+            hr = 0;
+            *out = 0;
+            goto done;
+        }
+        *out = 1;
+        if ((b & 0x60) != 0)
+            return 0xc00d3a9a;
+        self->f13c = b & 0x10;
+        if ((b & 0x10) != 0)
+            self->f148 = self->f138;
+        if ((b & 0xf) != 2)
+            return 0xc00d3a9a;
+        if (n < 3) {
+            *out = n;
+            return 0x400d3a98;
+        }
+        hr = fn_82EE5E28(self->reader, 3);
+        if (hr >= 0) {
+            self->f150 = 3;
+            *out = 3;
+        }
+    }
+    if (hr != 0)
+        return hr;
+done:
+    self->flags |= 1;
+    return hr;
+}

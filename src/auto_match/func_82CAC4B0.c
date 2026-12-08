@@ -1,251 +1,266 @@
-typedef unsigned char bool;
-extern int fn_82C4E3B0();
-extern int fn_82C4E470();
-extern int fn_82C4E5E8();
-extern int fn_82CAC2E0();
-extern unsigned int lbl_82106631;
-extern unsigned int lbl_82106C76;
+typedef struct Reader_82CAC4B0 {
+    unsigned __int64 cache; /* 0x00 */
+    int available;          /* 0x08 */
+    unsigned char *cur;     /* 0x0c */
+    unsigned char *end;     /* 0x10 */
+    int status;             /* 0x14 */
+} Reader_82CAC4B0;
 
+typedef struct HuffTable_82CAC4B0 {
+    short *entries; /* 0x00 */
+    int pad04;
+    unsigned char bits; /* 0x08 */
+} HuffTable_82CAC4B0;
 
-unsigned __int64
-fn_82CAC4B0(unsigned __int64 param_1,int *param_2,unsigned __int64 *param_3,unsigned int *param_4,unsigned int *param_5,
-             unsigned int *param_6,int *param_7)
+typedef struct Owner_82CAC4B0 {
+    unsigned int pad00;
+    int flags; /* 0x04 */
+} Owner_82CAC4B0;
 
+typedef struct Table_82CAC4B0 {
+    Owner_82CAC4B0 *owner; /* 0x00 */
+    unsigned int pad04;
+    unsigned char *extraBits; /* 0x08 */
+    unsigned int maxSym;      /* 0x0c */
+    unsigned int pad10;
+    int flagMask; /* 0x14 */
+    unsigned char pad18[0x10];
+    unsigned int *extraMask;  /* 0x28 */
+    HuffTable_82CAC4B0 *huff; /* 0x2c */
+} Table_82CAC4B0;
+
+extern int fn_82CAC2E0(void *ctx, Table_82CAC4B0 *tab);
+extern unsigned int fn_82C4E3B0(Reader_82CAC4B0 *reader);
+extern void fn_82C4E470(Reader_82CAC4B0 *reader, unsigned int count);
+extern void fn_82C4E5E8(Reader_82CAC4B0 *reader);
+
+static const signed char s_tab0[13] = {
+    16, 24, 4, 8, 32, 16, 4, 8, 12, 16, 24, 3, 7,
+};
+
+static const signed char s_tab1[14] = {
+    16, 20, 24, 28, 32, 48, 4, 8, 16, 4, 8, 16, 3, 7,
+};
+
+static __forceinline int DecodeVlc(Reader_82CAC4B0 *reader, HuffTable_82CAC4B0 *table)
 {
-  bool bVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  unsigned char bVar6;
-  unsigned char bVar7;
-  short sVar8;
-  int *piVar9;
-  unsigned char *pbVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  int iVar13;
-  int iVar14;
-  __int64 lVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  unsigned int uVar18;
-  __int64 lVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  
-  if ((*(unsigned int *)(*param_2 + 4) & param_2[5]) == 0) {
-    iVar14 = fn_82CAC2E0();
-    *param_7 = iVar14;
-    if (iVar14 != 0) {
-      return 0;
+    short *entries;
+    int entry;
+
+    if (table == 0) {
+        reader->status = 3;
+        return 0;
     }
-    *(unsigned int *)(*param_2 + 4) = param_2[5] | *(unsigned int *)(*param_2 + 4);
-  }
-  piVar9 = (int *)param_2[0xb];
-  if (piVar9 == (int *)0x0) {
-    uVar20 = 0;
-    *(unsigned int *)((int)param_3 + 0x14) = 3;
-  }
-  else {
-    iVar14 = *piVar9;
-    sVar8 = *(short *)((int)((*param_3 >> (0x40 - (unsigned __int64)*(unsigned char *)(piVar9 + 2) & 0x7f) &
-                             0xffffffff) << 1) + iVar14);
-    uVar20 = (unsigned __int64)sVar8;
-    if (sVar8 < 0) {
-      fn_82C4E470(param_3);
-      do {
-        uVar21 = *param_3;
-        fn_82C4E470(param_3,1);
-        sVar8 = *(short *)((int)(((uVar20 - ((__int64)uVar21 >> 0x3f)) + 0x8000 & 0xffffffff) << 1)
-                          + iVar14);
-        uVar20 = (unsigned __int64)sVar8;
-      } while (sVar8 < 0);
-    }
-    else {
-      iVar14 = *(int *)(param_3 + 1);
-      iVar13 = (int)(uVar20 & 0xf);
-      *param_3 = *param_3 << (uVar20 & 0xf);
-      *(int *)(param_3 + 1) = iVar14 - iVar13;
-      if (iVar14 < iVar13) {
+
+    entries = table->entries;
+    entry = entries[reader->cache >> (64U - table->bits)];
+    if (entry >= 0) {
+        unsigned int len = entry & 0xf;
+        int avail = reader->available;
+        reader->cache <<= len;
+        reader->available = avail - len;
+        if (avail < (int)len) {
+            do {
+                unsigned char *p = reader->cur;
+                if (p < reader->end - 4) {
+                    unsigned __int64 v;
+
+                    v = ((unsigned __int64)p[0] << 8) + p[1];
+                    v = (v << 8) + p[2];
+                    v = (v << 8) + p[3];
+                    v = (v << 8) + p[4];
+                    v = (v << 8) + p[5];
+                    reader->cache += v << -reader->available;
+                    reader->cur = p + 6;
+                    reader->available += 0x30;
+                    break;
+                }
+            } while (fn_82C4E3B0(reader) == 1);
+        }
+        entry >>= 4;
+    } else {
+        fn_82C4E470(reader, table->bits);
         do {
-          pbVar10 = *(unsigned char **)((int)param_3 + 0xc);
-          if (pbVar10 < (unsigned char *)(*(int *)(param_3 + 2) - 4U)) {
-            bVar7 = *pbVar10;
-            bVar2 = pbVar10[1];
-            bVar3 = pbVar10[2];
-            bVar4 = pbVar10[3];
-            bVar5 = pbVar10[4];
-            bVar6 = pbVar10[5];
-            iVar14 = *(int *)(param_3 + 1);
-            *(unsigned char **)((int)param_3 + 0xc) = pbVar10 + 6;
-            *(int *)(param_3 + 1) = iVar14 + 0x30;
-            *param_3 = ((((((unsigned __int64)bVar7 * 0x100 + (unsigned __int64)bVar2) * 0x100 + (unsigned __int64)bVar3)
-                          * 0x100 + (unsigned __int64)bVar4) * 0x100 + (unsigned __int64)bVar5) * 0x100 +
-                        (unsigned __int64)bVar6 << ((__int64)-iVar14 & 0x7fU)) + *param_3;
-            goto LAB_82cac614;
-          }
-          iVar14 = fn_82C4E3B0(param_3);
-        } while (iVar14 == 1);
-        uVar20 = (unsigned __int64)((int)sVar8 >> 4);
-      }
-      else {
-LAB_82cac614:
-        uVar20 = (unsigned __int64)((int)sVar8 >> 4);
-      }
+            entry += (int)(reader->cache >> 63);
+            fn_82C4E470(reader, 1);
+            entry = entries[entry + 0x8000];
+        } while (entry < 0);
     }
-  }
-  uVar20 = -(unsigned __int64)(uVar20 <= (unsigned int)param_2[3]) & uVar20;
-  uVar18 = (unsigned int)uVar20;
-  bVar7 = *(unsigned char *)(param_2[2] + uVar18);
-  uVar21 = (unsigned __int64)bVar7;
-  if (bVar7 != 0) {
-    uVar16 = (unsigned __int64)*(unsigned int *)(param_3 + 1);
-    lVar19 = 0;
-    uVar17 = uVar16 + 0x10;
-    if (bVar7 < 0x21) {
-      if ((uVar17 & 0xffffffff) < uVar21) {
-        do {
-          if ((uVar17 & 0xffffffff) == 0) break;
-          uVar21 = uVar21 - uVar17;
-          *(int *)(param_3 + 1) = (int)(uVar16 - uVar17);
-          lVar19 = (unsigned __int64)
-                   (unsigned int)((int)(*param_3 >> (0x40 - uVar17 & 0x7f)) << ((unsigned int)uVar21 & 0x3f)) +
-                   lVar19;
-          *param_3 = *param_3 << (uVar17 & 0x7f);
-          if ((__int64)(uVar16 - uVar17) < 0) {
-            fn_82C4E5E8(param_3);
-          }
-          uVar16 = (unsigned __int64)*(unsigned int *)(param_3 + 1);
-          uVar17 = uVar16 + 0x10;
-        } while ((uVar17 & 0xffffffff) < (uVar21 & 0xffffffff));
-      }
-      lVar15 = uVar16 - uVar21;
-      *(int *)(param_3 + 1) = (int)lVar15;
-      uVar16 = uVar21 & 0x7f;
-      uVar21 = (*param_3 >> (0x40 - uVar21 & 0x7f) & 0xffffffff) + lVar19;
-      *param_3 = *param_3 << uVar16;
-      if (lVar15 < 0) {
-        fn_82C4E5E8(param_3);
-      }
-    }
-    else {
-      uVar21 = 0;
-    }
-  }
-  if ((int)uVar18 < 0x2e) {
-    if ((int)uVar18 < 0x17) {
-      *param_6 = 0;
-    }
-    else {
-      uVar18 = uVar18 - 0x17;
-      *param_6 = 1;
-    }
-    if ((int)uVar18 < 0x10) {
-      *param_5 = 0;
-      *param_4 = uVar18;
-    }
-    else if ((int)uVar18 < 0x14) {
-      *param_5 = 1;
-      *param_4 = uVar18 - 0x10;
-    }
-    else if ((int)uVar18 < 0x16) {
-      *param_5 = 2;
-      *param_4 = uVar18 - 0x14;
-    }
-    else {
-      *param_5 = 3;
-      *param_4 = 0;
-    }
-  }
-  else {
-    uVar11 = *(unsigned int *)((int)((uVar20 & 0xffffffff) << 2) + param_2[10]);
-    *param_5 = 0;
-    uVar21 = uVar11 & uVar21;
-    uVar11 = (unsigned int)uVar21;
-    if ((int)uVar18 < 0x3b) {
-      *param_6 = 0;
-      if ((int)uVar18 < 0x30) {
-        *param_4 = (int)(char)(&lbl_82106C76)[uVar18] + uVar11;
-      }
-      else if ((int)uVar18 < 0x32) {
-        *param_5 = 1;
-        *param_4 = (int)(char)(&lbl_82106C76)[uVar18] + uVar11;
-      }
-      else if (uVar18 == 0x32) {
-        *param_4 = uVar11 + 0x20;
-      }
-      else if (uVar18 == 0x33) {
-        *param_5 = 1;
-        *param_4 = uVar11 + 0x10;
-      }
-      else if ((int)uVar18 < 0x39) {
-        *param_4 = 0;
-        *param_5 = (int)(char)(&lbl_82106C76)[uVar18] + uVar11;
-      }
-      else {
-        *param_4 = 1;
-        *param_5 = (int)(char)(&lbl_82106C76)[uVar18] + uVar11;
-      }
-    }
-    else if ((int)uVar18 < 0x49) {
-      *param_6 = 1;
-      if ((int)uVar18 < 0x41) {
-        *param_4 = (int)(char)(&lbl_82106631)[uVar18] + uVar11;
-      }
-      else if ((int)uVar18 < 0x44) {
-        *param_5 = 1;
-        *param_4 = (int)(char)(&lbl_82106631)[uVar18] + uVar11;
-      }
-      else if ((int)uVar18 < 0x47) {
-        *param_4 = 0;
-        *param_5 = (int)(char)(&lbl_82106631)[uVar18] + uVar11;
-      }
-      else {
-        *param_4 = 1;
-        *param_5 = (int)(char)(&lbl_82106631)[uVar18] + uVar11;
-      }
-    }
-    else if ((int)uVar18 < 0x4b) {
-      uVar21 = uVar21 & 3;
-      uVar12 = (int)uVar11 >> 2;
-      *param_6 = uVar18 - 0x49;
-      if (uVar21 < 4) {
-        bVar1 = (int)uVar21 != 0;
-        if (uVar21 == 1 && bVar1) {
-          *param_4 = uVar12 + 3;
-          *param_5 = 2;
-        }
-        else if (uVar21 == 2 && bVar1) {
-          *param_4 = (uVar12 & 1) + 3;
-          *param_5 = ((int)uVar11 >> 3) + 3;
-        }
-        else if (bVar1) {
-          *param_4 = (uVar12 & 3) + 5;
-          *param_5 = ((int)uVar11 >> 4) + 3;
-        }
-        else {
-          *param_4 = 2;
-          *param_5 = uVar12 + 2;
-        }
-      }
-    }
-    else {
-      *param_6 = uVar11 & 1;
-      *param_4 = (int)uVar11 >> 1 & 0x3f;
-      *param_5 = (int)uVar11 >> 7;
-    }
-  }
-  *param_5 = *param_5 + 1;
-  uVar18 = *(unsigned int *)(param_3 + 1);
-  uVar20 = *param_3;
-  *param_3 = uVar20 << 1;
-  uVar11 = (unsigned int)((__int64)uVar20 >> 0x3f);
-  *(int *)(param_3 + 1) = (int)((unsigned __int64)uVar18 - 1);
-  if ((__int64)((unsigned __int64)uVar18 - 1) < 0) {
-    fn_82C4E5E8(param_3);
-  }
-  *param_5 = (*param_5 ^ uVar11) - uVar11;
-  return 0;
+    return entry;
 }
 
+static __forceinline unsigned int ReadBits(Reader_82CAC4B0 *reader, unsigned int remaining)
+{
+    unsigned int value = 0;
+    int available = reader->available;
+    unsigned int take = available + 16;
+
+    if (remaining > 32) {
+        return 0;
+    }
+    if (remaining == 0) {
+        return 0;
+    }
+
+    while (remaining > take && take != 0) {
+        unsigned int part = (unsigned int)(reader->cache >> (64 - take));
+        remaining -= take;
+        available -= take;
+        reader->available = available;
+        value += part << remaining;
+        reader->cache <<= take;
+        if (available < 0) {
+            fn_82C4E5E8(reader);
+        }
+        available = reader->available;
+        take = available + 16;
+    }
+
+    value += (unsigned int)(reader->cache >> (64 - remaining));
+    available -= remaining;
+    reader->available = available;
+    reader->cache <<= remaining;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+    return value;
+}
+
+static __forceinline unsigned int ReadBit(Reader_82CAC4B0 *reader)
+{
+    unsigned __int64 cache = reader->cache;
+    int available = reader->available - 1;
+    unsigned int bit = (unsigned int)(cache >> 63);
+
+    reader->cache = cache << 1;
+    reader->available = available;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+    return bit;
+}
+
+int fn_82CAC4B0(void *ctx, Table_82CAC4B0 *tab, Reader_82CAC4B0 *reader, int *outRun, int *outLevel,
+                int *outLast, int *outErr)
+{
+    int sym;
+    int extra;
+    unsigned int sign;
+    unsigned int *extraMask;
+    int s;
+
+    if ((tab->owner->flags & tab->flagMask) == 0) {
+        int rc = fn_82CAC2E0(ctx, tab);
+        *outErr = rc;
+        if (rc != 0) {
+            return 0;
+        }
+        tab->owner->flags |= tab->flagMask;
+    }
+
+    sym = DecodeVlc(reader, tab->huff);
+    if ((unsigned int)sym > tab->maxSym) {
+        sym = 0;
+    }
+
+    extra = tab->extraBits[sym];
+    if (extra != 0) {
+        extra = (int)ReadBits(reader, (unsigned int)extra);
+    }
+
+    extraMask = tab->extraMask;
+    s = sym;
+    if (sym < 0x2e) {
+        if (sym < 0x17) {
+            *outLast = 0;
+        } else {
+            s = sym - 0x17;
+            *outLast = 1;
+        }
+        if (s < 0x10) {
+            *outLevel = 0;
+            *outRun = s;
+        } else if (s < 0x14) {
+            *outLevel = 1;
+            *outRun = s - 0x10;
+        } else if (s < 0x16) {
+            *outLevel = 2;
+            *outRun = s - 0x14;
+        } else {
+            *outLevel = 3;
+            *outRun = 0;
+        }
+    } else {
+        int val = (int)(extraMask[sym] & (unsigned int)extra);
+        *outLevel = 0;
+        if (sym < 0x3b) {
+            *outLast = 0;
+            if (sym <= 0x2f) {
+                *outRun = s_tab0[sym - 0x2e] + val;
+            } else if (sym <= 0x31) {
+                *outLevel = 1;
+                *outRun = s_tab0[sym - 0x2e] + val;
+            } else if (sym == 0x32) {
+                *outRun = s_tab0[0x32 - 0x2e] + val;
+            } else if (sym == 0x33) {
+                *outLevel = 1;
+                *outRun = s_tab0[0x33 - 0x2e] + val;
+            } else if (sym <= 0x38) {
+                *outRun = 0;
+                *outLevel = s_tab0[sym - 0x2e] + val;
+            } else {
+                *outRun = 1;
+                *outLevel = s_tab0[sym - 0x2e] + val;
+            }
+        } else if (sym < 0x49) {
+            *outLast = 1;
+            if (sym <= 0x40) {
+                *outRun = s_tab1[sym - 0x3b] + val;
+            } else if (sym <= 0x43) {
+                *outLevel = 1;
+                *outRun = s_tab1[sym - 0x3b] + val;
+            } else if (sym <= 0x46) {
+                *outRun = 0;
+                *outLevel = s_tab1[sym - 0x3b] + val;
+            } else {
+                *outRun = 1;
+                *outLevel = s_tab1[sym - 0x3b] + val;
+            }
+        } else if (sym < 0x4b) {
+            int sub = val & 3;
+            int hi = val >> 2;
+            *outLast = sym - 0x49;
+            switch (sub) {
+            case 0:
+                *outRun = 2;
+                *outLevel = hi + 2;
+                break;
+            case 1:
+                *outRun = hi + 3;
+                *outLevel = 2;
+                break;
+            case 2:
+                *outRun = (hi & 1) + 3;
+                *outLevel = (hi >> 1) + 3;
+                break;
+            case 3:
+                *outRun = (hi & 3) + 5;
+                *outLevel = (hi >> 2) + 3;
+                break;
+            }
+        } else {
+            int t = val >> 1;
+            *outLast = val & 1;
+            *outRun = t & 0x3f;
+            *outLevel = t >> 6;
+        }
+    }
+
+    *outLevel = *outLevel + 1;
+    sign = ReadBit(reader);
+    {
+        int mask = -(int)sign;
+        *outLevel = (*outLevel ^ mask) - mask;
+    }
+    return 0;
+}

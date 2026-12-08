@@ -1,100 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Player_822E13D0 {
+    char pad0[0x54];
+    unsigned int state;     /* 0x54 */
+    char pad58[0x168];
+    int scoreTeam;          /* 0x1c0 */
+    char pad1c4[0x1c];
+    int lastTeam;           /* 0x1e0 */
+    char pad1e4[0x1c];
+    int fatigue;            /* 0x200 */
+    int offline;            /* 0x204 */
+    char pad208[0x450];
+    int active;             /* 0x658 */
+} Player_822E13D0;
 
-extern int fn_822E1580();
-extern int fn_82372F88();
-extern int fn_82520780();
+typedef struct Match_822E13D0 {
+    char pad0[0x2c];
+    int winningTeam;        /* 0x2c */
+} Match_822E13D0;
+
+typedef struct Self_822E13D0 {
+    char pad0[0x10];
+    Player_822E13D0 *player; /* 0x10 */
+    Match_822E13D0 *match;   /* 0x14 */
+    char pad18[0x34];
+    float delay;             /* 0x4c */
+    char pad50[4];
+    int emote;               /* 0x54 */
+} Self_822E13D0;
+
+typedef union FloatBits_822E13D0 {
+    unsigned int u;
+    float f;
+} FloatBits_822E13D0;
+
 extern unsigned int lbl_83265A28;
+extern int fn_82372F88(Player_822E13D0 *player);
+extern int fn_82520780(unsigned int *seed, float chance);
+extern void fn_822E1580(Self_822E13D0 *self, const char *name);
 
-/* WARNING: Inlined function: __savegprlr_26 */
-
-void fn_822E13D0(int param_1)
-
+static __forceinline int IsActive(Player_822E13D0 *player)
 {
-  float fVar1;
-  int iVar2;
-  bool bVar3;
-  longlong lVar4;
-  int iVar5;
-  undefined8 uVar6;
-  int iVar7;
-  undefined4 uVar8;
-  
-  iVar5 = *(int *)(param_1 + 0x10);
-  iVar2 = *(int *)(*(int *)(param_1 + 0x14) + 0x2c);
-  if (*(int *)(iVar5 + 0x204) == 0) {
-    lVar4 = fn_82372F88(iVar5);
-    iVar7 = (int)(lVar4 + 1) - ((int)lVar4 + (uint)(lVar4 + 1 == 0));
-  }
-  else {
-    iVar7 = *(int *)(iVar5 + 0x658);
-  }
-  if ((iVar7 == 0) || (iVar7 = fn_82372F88(iVar5), iVar7 != iVar2)) {
-    if (*(int *)(iVar5 + 0x204) == 0) {
-      lVar4 = fn_82372F88(iVar5);
-      iVar7 = (int)(lVar4 + 1) - ((int)lVar4 + (uint)(lVar4 + 1 == 0));
+    if (player->offline == 0) {
+        return fn_82372F88(player) != -1;
     }
-    else {
-      iVar7 = *(int *)(iVar5 + 0x658);
-    }
-    if ((iVar7 == 0) && (*(int *)(iVar5 + 0x1e0) == iVar2)) goto LAB_822e1468;
-    bVar3 = false;
-  }
-  else {
-LAB_822e1468:
-    bVar3 = true;
-  }
-  if (*(int *)(iVar5 + 0x1c0) <= *(int *)(iVar5 + 0x200)) {
-    iVar5 = fn_82520780(&lbl_83265A28,0.2);
-    if (iVar5 != 0) {
-      lVar4 = (longlong)(int)lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      lbl_83265A28 = (uint)lVar4;
-      if (lVar4 < 1) {
-        uVar6 = 0xffffffff821ad7a8;
-      }
-      else {
-        uVar6 = 0xffffffff821ad794;
-      }
-      fn_822E1580(param_1,uVar6);
-      uVar8 = 1;
-      goto LAB_822e1520;
-    }
-  }
-  if (bVar3) {
-    fn_822E1580(param_1,0xffffffff821adc74);
-    uVar8 = 2;
-  }
-  else {
-    fn_822E1580(param_1,0xffffffff821adc84);
-    uVar8 = 3;
-  }
-LAB_822e1520:
-  *(undefined4 *)(param_1 + 0x54) = uVar8;
-  if (*(int *)(*(int *)(param_1 + 0x10) + 0x54) == 0xb) {
-    fVar1 = 0.2;
-  }
-  else {
+    return player->active;
+}
+
+static __forceinline float Random01(void)
+{
+    FloatBits_822E13D0 bits;
+
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    fVar1 = ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) * 0.5;
-  }
-  *(float *)(param_1 + 0x4c) = fVar1;
-  return;
+    bits.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return bits.f - 1.0f;
+}
+
+void fn_822E13D0(Self_822E13D0 *self)
+{
+    Player_822E13D0 *player;
+    int team;
+    int won;
+    player = self->player;
+    team = self->match->winningTeam;
+    if ((IsActive(player) && fn_82372F88(player) == team) ||
+        (!IsActive(player) && player->lastTeam == team)) {
+        won = 1;
+    } else {
+        won = 0;
+    }
+    if (player->fatigue >= player->scoreTeam && fn_82520780(&lbl_83265A28, 0.2f) != 0) {
+        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+        fn_822E1580(self, (int)lbl_83265A28 > 0 ? "idleset_fatigued1" : "idleset_fatigued2");
+        self->emote = 1;
+    } else if (won) {
+        fn_822E1580(self, "emote_celebrate");
+        self->emote = 2;
+    } else {
+        fn_822E1580(self, "emote_lose");
+        self->emote = 3;
+    }
+    self->delay = self->player->state == 0xb ? 0.2f : Random01() * 0.5f;
 }

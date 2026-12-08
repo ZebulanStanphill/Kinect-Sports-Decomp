@@ -1,41 +1,68 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned int undefined8;
+typedef unsigned int ulonglong;
+typedef unsigned __int64 qword;
+typedef int longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern unsigned int *auStack_30;
 extern int fn_82CE5410();
-extern int fn_82D94630();
+extern int fn_82D94630(param_1,param_2);
 
 
 void fn_82DF3C10(int param_1,int param_2)
 
 {
   int *piVar1;
-  unsigned int uVar2;
+  uint uVar2;
   int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
+  unsigned int uVar4;
+  undefined4 *puVar5;
   int *piVar6;
-  unsigned int auStack_30;
+  undefined4 auStack_30;
   
-  fn_82D94630();
+  fn_82D94630(param_1,param_2);
   piVar6 = (int *)(param_1 + 0x44);
   iVar3 = fn_82CE5410();
-  uVar2 = *(unsigned int *)(param_1 + 0x4c) & 0x3fffffff;
+  uVar2 = *(uint *)(param_1 + 0x4c) & 0x3fffffff;
   piVar1 = *(int **)(iVar3 + 0x10);
   if ((int)uVar2 < *(int *)(param_2 + 0x48)) {
-    if ((*(unsigned int *)(param_1 + 0x4c) & 0x80000000) == 0) {
-      (**(int (***)())(*piVar1 + 0x10))(piVar1,*piVar6,uVar2,4);
+    if ((*(uint *)(param_1 + 0x4c) & 0x80000000) == 0) {
+      (*(code *)(*piVar1 + 0x10))(piVar1,*piVar6,uVar2,4);
     }
-    auStack_30 = *(unsigned int *)(param_2 + 0x48);
-    iVar3 = (**(int (***)())(*piVar1 + 0xc))(piVar1,&auStack_30,4);
+    auStack_30 = *(undefined4 *)(param_2 + 0x48);
+    iVar3 = (*(code *)(*piVar1 + 0xc))(piVar1,&auStack_30,4);
     *piVar6 = iVar3;
-    *(unsigned int *)(param_1 + 0x4c) = auStack_30;
+    *(undefined4 *)(param_1 + 0x4c) = auStack_30;
   }
-  uVar2 = *(unsigned int *)(param_2 + 0x48);
-  uVar4 = (unsigned __int64)uVar2;
-  puVar5 = (unsigned int *)*piVar6;
-  *(unsigned int *)(param_1 + 0x48) = uVar2;
+  uVar2 = *(uint *)(param_2 + 0x48);
+  uVar4 = (ulonglong)uVar2;
+  puVar5 = (undefined4 *)*piVar6;
+  *(uint *)(param_1 + 0x48) = uVar2;
   if (0 < (int)uVar2) {
     iVar3 = *(int *)(param_2 + 0x44) - (int)puVar5;
     do {
-      *puVar5 = *(unsigned int *)(iVar3 + (int)puVar5);
+      *puVar5 = *(undefined4 *)(iVar3 + (int)puVar5);
       puVar5 = puVar5 + 1;
       uVar4 = uVar4 - 1;
     } while (uVar4 != 0);

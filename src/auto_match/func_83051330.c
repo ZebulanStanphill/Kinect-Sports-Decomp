@@ -1,59 +1,94 @@
-extern int fn_82FA5358();
-extern int fn_83055E98();
+typedef unsigned __int64 U64;
 
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern int fn_82FA5358(int a, int b);
+extern int fn_83055E98(void *ctx);
 
-unsigned __int64 fn_83051330(int param_1,unsigned __int64 *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       char param_5)
+typedef struct Node_83051330 {
+    U64 pos;                              /* 0x00 */
+    int tag;                              /* 0x08 */
+    unsigned int len;                     /* 0x0c */
+    struct Node_83051330 *next;           /* 0x10 */
+} Node_83051330;
 
+typedef struct Ctx_83051330 {
+    char pad0[0x10];
+    char cs[0x68];                        /* 0x10 */
+    int freeList;                         /* 0x78 */
+    char pad7c[0x10];
+    int handle;                           /* 0x8c */
+} Ctx_83051330;
+
+typedef struct List_83051330 {
+    Node_83051330 *head;                  /* 0x00 */
+    Node_83051330 *tail;                  /* 0x04 */
+    int count;                            /* 0x08 */
+} List_83051330;
+
+typedef struct Queue_83051330 {
+    char pad0[0x18];
+    U64 start;                            /* 0x18 */
+    int blockCount;                       /* 0x20 */
+    char pad24[0x3c];
+    Ctx_83051330 *ctx;                    /* 0x60 */
+    char pad64[0x8];
+    int blockSize;                        /* 0x6c */
+    char pad70[0x4];
+    unsigned int flags;                   /* 0x74 */
+    char pad78[0x24];
+    List_83051330 list;                   /* 0x9c */
+    char padA8;
+    unsigned char flagsA9;                /* 0xa9 */
+} Queue_83051330;
+
+unsigned int fn_83051330(Queue_83051330 *q, U64 *pos, int tag, unsigned int len,
+                         unsigned char enable)
 {
-  int iVar1;
-  unsigned __int64 *puVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  
-  if (((param_5 == '\0') || ((*(unsigned int *)(param_1 + 0x74) & 0x8000000) != 0)) ||
-     ((*(unsigned char *)(param_1 + 0xa9) & 0x40) != 0)) {
-    lVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60) + 0x10;
-    RtlEnterCriticalSection(lVar4);
-    fn_82FA5358(*(unsigned int *)(*(int *)(param_1 + 0x60) + 0x8c),param_3);
-    fn_83055E98(*(unsigned int *)(param_1 + 0x60));
-    RtlLeaveCriticalSection(lVar4);
-    param_4 = 0;
-  }
-  else {
-    lVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60) + 0x10;
-    RtlEnterCriticalSection(lVar4);
-    iVar1 = *(int *)(param_1 + 0x60);
-    puVar2 = *(unsigned __int64 **)(iVar1 + 0x78);
-    if (puVar2 != (unsigned __int64 *)0x0) {
-      if (*(int *)(puVar2 + 2) == 0) {
-        *(unsigned int *)(iVar1 + 0x78) = 0;
-      }
-      else {
-        *(unsigned int *)(iVar1 + 0x78) = *(unsigned int *)(puVar2 + 2);
-      }
-    }
-    RtlLeaveCriticalSection(lVar4);
-    uVar3 = *param_2;
-    *(int *)(puVar2 + 1) = (int)param_3;
-    *puVar2 = uVar3;
-    uVar3 = (__int64)*(int *)(param_1 + 0x6c) * (__int64)*(int *)(param_1 + 0x20);
-    if ((uVar3 & 0xffffffff) + *(unsigned __int64 *)(param_1 + 0x18) < (param_4 & 0xffffffff) + *param_2) {
-      param_4 = ((*(unsigned __int64 *)(param_1 + 0x18) & 0xffffffff) - (*param_2 & 0xffffffff)) + uVar3;
-    }
-    *(int *)((int)puVar2 + 0xc) = (int)param_4;
-    *(unsigned int *)(puVar2 + 2) = 0;
-    if (*(int *)(param_1 + 0xa0) == 0) {
-      *(unsigned __int64 **)(param_1 + 0x9c) = puVar2;
-      *(unsigned __int64 **)(param_1 + 0xa0) = puVar2;
-      *(int *)(param_1 + 0xa4) = *(int *)(param_1 + 0xa4) + 1;
-    }
-    else {
-      *(unsigned __int64 **)(*(int *)(param_1 + 0xa0) + 0x10) = puVar2;
-      *(unsigned __int64 **)(param_1 + 0xa0) = puVar2;
-      *(int *)(param_1 + 0xa4) = *(int *)(param_1 + 0xa4) + 1;
-    }
-  }
-  return param_4;
-}
+    unsigned int ret = 0;
+    void *cs;
+    Node_83051330 *n;
+    Ctx_83051330 *ctx;
+    unsigned int size;
+    List_83051330 *l;
 
+    if (enable != 0 && (q->flags & 0x8000000) == 0 && (q->flagsA9 & 0x40) == 0) {
+        cs = q->ctx->cs;
+        RtlEnterCriticalSection(cs);
+        ctx = q->ctx;
+        n = (Node_83051330 *)ctx->freeList;
+        if (n != 0) {
+            if (n->next == 0)
+                ctx->freeList = 0;
+            else
+                ctx->freeList = (int)n->next;
+        }
+        RtlLeaveCriticalSection(cs);
+        n->pos = *pos;
+        n->tag = tag;
+        size = q->blockSize * q->blockCount;
+        if ((U64)len + *pos > (U64)size + q->start)
+            ret = (unsigned int)q->start - (unsigned int)*pos + size;
+        else
+            ret = len;
+        n->len = ret;
+        n->next = 0;
+        l = &q->list;
+        if (l->tail == 0) {
+            l->head = n;
+            l->tail = n;
+            l->count++;
+        } else {
+            l->tail->next = n;
+            l->tail = n;
+            l->count++;
+        }
+    } else {
+        cs = q->ctx->cs;
+        RtlEnterCriticalSection(cs);
+        fn_82FA5358(q->ctx->handle, tag);
+        fn_83055E98(q->ctx);
+        RtlLeaveCriticalSection(cs);
+    }
+    return ret;
+}

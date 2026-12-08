@@ -1,62 +1,41 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Clock_826F8F18 {
+    char pad0[0x2c];
+    unsigned int position;
+} Clock_826F8F18;
 
-extern unsigned __int64 fn_8267B6F8();
-extern void fn_8267B7E0();
-extern void fn_826F6DD0();
+typedef struct Sync_826F8F18 {
+    int pad0[2];
+    unsigned int limit;      /* 0x08 */
+    unsigned int startTime;  /* 0x0c */
+    unsigned int target;     /* 0x10 */
+    float rate;              /* 0x14 */
+} Sync_826F8F18;
 
-/* WARNING: Inlined function: __savegprlr_26 */
-
-undefined8 fn_826F8F18(int param_1,ulonglong param_2,uint param_3)
-
+extern unsigned int fn_8267B6F8(Clock_826F8F18 *clock);
+extern void fn_8267B7E0(Clock_826F8F18 *clock, unsigned int position);
+extern void fn_826F6DD0(Sync_826F8F18 *self, Clock_826F8F18 *clock);
+int fn_826F8F18(Sync_826F8F18 *self, Clock_826F8F18 *clock, unsigned int offset)
 {
-  int iVar1;
-  ulonglong uVar2;
-  uint uVar4;
-  int iStack_3c;
-  int iVar3;
-  
-  iVar3 = (int)param_2;
-  uVar2 = fn_8267B6F8(iVar3);
-  iVar1 = *(int *)(iVar3 + 0x2c);
-  iStack_3c = (int)(longlong)(*(float *)(param_1 + 0x14) * (float)(uVar2 & 0xffffffff));
-  uVar4 = iStack_3c + iVar1 + param_3;
-  if ((iStack_3c <= (int)uVar2 - *(int *)(param_1 + 0xc)) ||
-     ((*(uint *)(param_1 + 8) != 0 && (*(uint *)(param_1 + 8) < uVar4)))) {
-    fn_826F6DD0(param_1,param_2);
-    if (*(uint *)(param_1 + 8) == 0) {
-      return 1;
+    unsigned int now = fn_8267B6F8(clock);
+    unsigned int base = clock->position;
+    unsigned int delta = (unsigned int)(self->rate * (float)now);
+    unsigned int target = delta + base + offset;
+    unsigned int pos;
+    if ((int)(now - self->startTime) < (int)delta && (self->limit == 0 || target <= self->limit)) {
+        fn_8267B7E0(clock, target);
+        self->target = clock->position;
+        return 1;
     }
-    if (uVar4 <= *(uint *)(param_1 + 8)) {
-      return 1;
+    fn_826F6DD0(self, clock);
+    if (self->limit == 0 || target <= self->limit)
+        return 1;
+    if (offset > now - self->startTime) {
+        pos = self->startTime - now + base + offset;
+        self->target = pos;
+    } else {
+        pos = self->target;
     }
-    if ((uVar2 - *(uint *)(param_1 + 0xc) & 0xffffffff) < (ulonglong)param_3) {
-      uVar4 = (*(uint *)(param_1 + 0xc) - (int)uVar2) + iVar1 + param_3;
-      *(uint *)(param_1 + 0x10) = uVar4;
-    }
-    else {
-      uVar4 = *(uint *)(param_1 + 0x10);
-    }
-  }
-  fn_8267B7E0(iVar3,uVar4);
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(iVar3 + 0x2c);
-  return 1;
+    fn_8267B7E0(clock, pos);
+    self->target = clock->position;
+    return 1;
 }

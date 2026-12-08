@@ -1,65 +1,50 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82569598();
-extern void fn_82569740();
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
+typedef struct Path_825697C0 {
+    int first; /* 0x0 */
+} Path_825697C0;
 
-void fn_825697C0(unsigned int r3, unsigned int r4, double f1, double f2)
+typedef struct Driver_825697C0 {
+    char pad0[0x10];
+    __vector4 direction;   /* 0x10 */
+    float start;           /* 0x20 */
+    unsigned char enabled; /* 0x24 */
+    char pad25[3];
+    float end;             /* 0x28 */
+    char pad2C[0x60 - 0x2c];
+    Path_825697C0 *path; /* 0x60 */
+    char pad64[0x78 - 0x64];
+    int boosted; /* 0x78 */
+    char pad7C[0x88 - 0x7c];
+    float speed; /* 0x88 */
+    char pad8C[0x90 - 0x8c];
+    float boostSpeed; /* 0x90 */
+    float length;     /* 0x94 */
+    float minimum;    /* 0x98 */
+    char pad9C[0xdc - 0x9c];
+    void *mover; /* 0xdc */
+} Driver_825697C0;
+
+extern void fn_82569598(Driver_825697C0 *self, int first, float distance);
+extern void fn_82569740(Driver_825697C0 *self, float dt);
+
+void fn_825697C0(Driver_825697C0 *self, __vector4 *direction, float start, float end)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0;
+    float scale;
+    double distance;
+    float dt;
 
-    r11 = 16;
-    v0 = *(const __vector4 *)(r4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (120))));
-    r9 = 0;
-    f13 = (double)(*(const float *)(((char *)(r3) + (148))));
-    r31 = r3;
-    *(float *)(((char *)(r3) + (32))) = (float)(f1);
-    *(float *)(((char *)(r3) + (40))) = (float)(f2);
-    *(unsigned char *)(((char *)(r3) + (36))) = (unsigned char)(r9);
-    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f0 / f13);
-    if (((r10) == (0))) goto L_82569818;
-    f12 = (double)(*(const float *)(((char *)(r3) + (144))));
-    goto L_8256981C;
-L_82569818:
-    f12 = (double)(*(const float *)(((char *)(r31) + (136))));
-L_8256981C:
-    f13 = (double)(float)(f12 * f0);
-    f12 = (double)(*(const float *)(((char *)(r31) + (152))));
-    f12 = (double)(float)(f12 * f0);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (96))));
-    r3 = r31;
-    r11 = (unsigned int)&lbl_821954B0;
-    r4 = (unsigned int)(*(const unsigned int *)((r10)));
-    f0 = (double)(*(const double *)(((char *)(r11) + (104))));
-    f13 = (double)(float)(f13 - f12);
-    f0 = (f13 >= 0.0) ? f13 : f0;
-    f1 = ((double)(float)(f0));
-    fn_82569598(r3, r4, f1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (120))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (148))));
-    if (((r11) == (0))) goto L_82569868;
-    f0 = (double)(*(const float *)(((char *)(r31) + (144))));
-    goto L_8256986C;
-L_82569868:
-    f0 = (double)(*(const float *)(((char *)(r31) + (136))));
-L_8256986C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (220))));
-    f1 = (double)(float)(f0 / f13);
-    if (((r11) == (0))) goto L_82569884;
-    r3 = r31;
-    fn_82569740(r3, f1);
-L_82569884:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    self->direction = *direction;
+    self->start = start;
+    self->end = end;
+    self->enabled = 0;
+    scale = 1.0f / self->length;
+    distance = (self->boosted != 0 ? self->boostSpeed : self->speed) * scale - self->minimum * scale;
+    fn_82569598(self, self->path->first, (float)(distance >= 0.0 ? distance : 0.0));
+    dt = (self->boosted != 0 ? self->boostSpeed : self->speed) / self->length;
+    if (self->mover != 0) {
+        fn_82569740(self, dt);
+    }
 }

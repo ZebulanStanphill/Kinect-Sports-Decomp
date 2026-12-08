@@ -1,128 +1,139 @@
-extern unsigned int *auStack_100;
-extern unsigned int *auStack_b0;
+typedef unsigned int uint;
 
+typedef struct Type_829A49D0 {
+    uint pad0;
+    uint flags;
+} Type_829A49D0;
 
-unsigned __int64 fn_829A49D0(int param_1,unsigned int *param_2,unsigned int *param_3)
+typedef struct Item_829A49D0 {
+    uint pad0;
+    uint type;
+    uint a8;
+    uint ac;
+    uint pad10[4];
+    double d20;
+    uint pad28[8];
+    int i48;
+    uint pad4c[8];
+    unsigned char pad6c[3];
+    unsigned char b6f;
+} Item_829A49D0;
 
+typedef struct Ctx_829A49D0 {
+    uint pad0[4];
+    Type_829A49D0 **types;   /* 0x10 */
+    Item_829A49D0 **items;   /* 0x14 */
+    uint **list;             /* 0x18 */
+    uint pad1c[24];
+    uint a7c;                /* 0x7c */
+    uint a80;                /* 0x80 */
+    uint pad84;
+    uint a88;                /* 0x88 */
+    uint pad8c[2];
+    uint a94;                /* 0x94 */
+    uint pad98[12];
+    unsigned short padc8;
+    unsigned short hca;      /* 0xca */
+} Ctx_829A49D0;
+
+int fn_829A49D0(Ctx_829A49D0 *p, uint *hdr, uint *outIndex)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned int uVar16;
-  unsigned int auStack_100 [20];
-  unsigned int auStack_b0 [44];
-  
-  if (param_2 == (unsigned int *)0x0) {
-LAB_829a49e0:
-    uVar9 = 1;
-  }
-  else {
-    uVar1 = *param_2;
-    if (((uVar1 & 0xfff00000) != 0) && ((uVar1 & 0xfff00000) != 0x20700000)) {
-      uVar15 = (unsigned __int64)uVar1 & 0xfffff;
-      uVar14 = param_2[1] / uVar15;
-      trapWord(6,uVar15,0);
-      if (1 < uVar14) {
-        iVar2 = *(int *)(param_1 + 0x80);
-        iVar3 = *(int *)(param_1 + 0x88);
-        iVar4 = *(int *)(param_1 + 0x7c);
-        iVar5 = *(int *)(param_1 + 0x94);
-        auStack_100[iVar2] = 0;
-        auStack_100[iVar3] = 0;
-        auStack_100[iVar4] = 0;
-        auStack_b0[iVar2] = 2;
-        auStack_b0[iVar3] = 3;
-        uVar13 = 0;
-        auStack_b0[iVar4] = 2;
-        uVar16 = 0;
-        auStack_100[iVar5] = 0;
-        auStack_b0[iVar5] = 1;
-        if (uVar14 != 0) {
-          uVar6 = param_2[2];
-          uVar15 = (unsigned __int64)uVar6;
-          lVar8 = ((unsigned __int64)uVar1 & 0xfffff) * 4;
-          iVar2 = *(int *)(param_1 + 0x14);
-          iVar3 = *(int *)(param_1 + 0x10);
-          do {
-            uVar11 = 0;
-            iVar4 = *(int *)(*(int *)uVar15 * 4 + iVar2);
-            uVar1 = *(unsigned int *)(iVar4 + 4);
-            if (uVar16 != 0) {
-              lVar10 = 0;
-              do {
-                iVar5 = *(int *)(*(int *)((int)lVar10 + uVar6) * 4 + iVar2);
-                if ((((uVar1 == *(unsigned int *)(iVar5 + 4)) &&
-                     (*(int *)(iVar4 + 8) == *(int *)(iVar5 + 8))) &&
-                    (*(int *)(iVar4 + 0xc) == *(int *)(iVar5 + 0xc))) &&
-                   ((((*(unsigned int *)(*(int *)(*(int *)(param_1 + 0x10) + uVar1 * 4) + 4) & 0x100) == 0
-                     || ((*(unsigned int *)(*(int *)(*(unsigned int *)(iVar5 + 4) * 4 + *(int *)(param_1 + 0x10)) +
-                                   4) & 0x100) == 0)) ||
-                    (*(double *)(iVar4 + 0x20) == *(double *)(iVar5 + 0x20))))) break;
-                uVar11 = uVar11 + 1;
-                lVar10 = lVar8 + lVar10;
-              } while (uVar11 < uVar16);
-            }
-            if (uVar11 == uVar16) {
-              if (uVar1 == *(unsigned int *)(param_1 + 0x80)) {
-                uVar12 = *(unsigned int *)(param_1 + 0x80);
-                if (*(char *)(iVar4 + 0x6f) == '\x03') {
-                  if (((*(short *)(param_1 + 0xca) == 0x101) && (uVar13 = uVar13 + 1, 2 < uVar13))
-                     && (param_3 == (unsigned int *)0x0)) goto LAB_829a49e0;
-                  uVar12 = *(unsigned int *)(param_1 + 0x88);
-                }
-              }
-              else {
-                uVar11 = *(unsigned int *)(*(int *)(iVar3 + uVar1 * 4) + 4);
-                if (((uVar11 & 0x200) == 0) || ((uVar11 & 0x80) != 0)) {
-                  uVar12 = uVar1;
-                  if ((uVar11 & 0x80) != 0) {
-                    uVar12 = *(unsigned int *)(param_1 + 0x94);
-                  }
-                }
-                else {
-                  uVar12 = *(unsigned int *)(param_1 + 0x7c);
-                }
-              }
-              if ((((*(int *)(iVar4 + 0x48) != -1) &&
-                   (uVar11 = *(unsigned int *)(param_1 + 0x88), uVar1 == uVar11)) &&
-                  ((*(short *)(param_1 + 0xca) == 0x101 &&
-                   (puVar7 = *(unsigned int **)(*(int *)(iVar4 + 0x48) * 4 + *(int *)(param_1 + 0x18)),
-                   uVar12 = uVar11, puVar7 != (unsigned int *)0x0)))) &&
-                 (((((uVar1 = *puVar7 & 0xfff00000, uVar1 == 0x60f00000 || (uVar1 == 0x60500000)) ||
-                    (uVar1 == 0x60a00000)) || (uVar1 == 0x60000000)) &&
-                  ((uVar13 = uVar13 + 1, 2 < uVar13 && (param_3 == (unsigned int *)0x0))))))
-              goto LAB_829a49e0;
-              if (uVar12 < 0x12) {
-                uVar1 = auStack_100[uVar12];
-                auStack_100[uVar12] = uVar1 + 1;
-                if (auStack_b0[uVar12] < uVar1 + 1) {
-                  if (param_3 != (unsigned int *)0x0) {
-                    *param_3 = uVar16;
-                  }
-                  goto LAB_829a49e0;
-                }
-              }
-            }
-            uVar16 = uVar16 + 1;
-            uVar15 = uVar15 + lVar8;
-          } while (uVar16 < uVar14);
-        }
-      }
-    }
-    uVar9 = 0;
-  }
-  return uVar9;
-}
+    uint count[18];
+    uint max[18];
+    uint h;
+    uint stride;
+    uint n;
+    uint i;
+    uint j;
+    uint cnt;
 
+    if (hdr == 0) {
+        return 1;
+    }
+    h = hdr[0];
+    if ((h & 0xfff00000) == 0 || (h & 0xfff00000) == 0x20700000) {
+        return 0;
+    }
+    stride = h & 0xfffff;
+    n = hdr[1] / stride;
+    if (n <= 1) {
+        return 0;
+    }
+    count[p->a80] = 0;
+    count[p->a88] = 0;
+    count[p->a7c] = 0;
+    max[p->a80] = 2;
+    max[p->a88] = 3;
+    max[p->a7c] = 2;
+    count[p->a94] = 0;
+    max[p->a94] = 1;
+    cnt = 0;
+    for (i = 0; i < n; i++) {
+        Item_829A49D0 *item;
+        Type_829A49D0 *info;
+        uint t;
+        uint slot;
+        uint v;
+
+        item = p->items[((uint *)hdr[2])[i * stride]];
+        t = item->type;
+        info = p->types[t];
+        for (j = 0; j < i; j++) {
+            Item_829A49D0 *other = p->items[((uint *)hdr[2])[j * stride]];
+            if (t == other->type && item->a8 == other->a8 && item->ac == other->ac) {
+                if ((p->types[t]->flags & 0x100) == 0 ||
+                    (p->types[other->type]->flags & 0x100) == 0 ||
+                    item->d20 == other->d20) {
+                    break;
+                }
+            }
+        }
+        if (j != i) {
+            continue;
+        }
+        if (t == p->a80) {
+            slot = p->a80;
+            if (item->b6f == 3) {
+                if (p->hca == 0x101 && ++cnt > 2 && outIndex == 0) {
+                    return 1;
+                }
+                slot = p->a88;
+            }
+        } else {
+            uint fl = info->flags;
+            if ((fl & 0x200) != 0 && (fl & 0x80) == 0) {
+                slot = p->a7c;
+            } else if ((fl & 0x80) != 0) {
+                slot = p->a94;
+            } else {
+                slot = t;
+            }
+        }
+        if (item->i48 != -1) {
+            v = p->a88;
+            if (t == v && p->hca == 0x101) {
+                uint *q = p->list[item->i48];
+                if (q != 0) {
+                    uint k = *q & 0xfff00000;
+                    if (k == 0x60f00000 || k == 0x60500000 || k == 0x60a00000 || k == 0x60000000) {
+                        if (++cnt > 2 && outIndex == 0) {
+                            return 1;
+                        }
+                    }
+                }
+                slot = v;
+            }
+        }
+        if (slot < 18) {
+            uint c = count[slot] + 1;
+            count[slot] = c;
+            if (c > max[slot]) {
+                if (outIndex != 0) {
+                    *outIndex = i;
+                }
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

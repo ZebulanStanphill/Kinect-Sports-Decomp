@@ -1,167 +1,212 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_6c;
-extern int fn_82AC9F80();
-extern int fn_82AD12C8();
-extern int fn_82AD1978();
-extern int fn_82AD1B28();
-extern int fn_82AD6090();
-extern int fn_82ADD120();
-extern int fn_82AF5EC0();
-extern int fn_82AF77E0();
-extern int fn_82AFA378();
-extern int fn_82AFA410();
-extern unsigned int uStack_70;
+typedef struct Def_82AFEEB0 Def_82AFEEB0;
 
+typedef struct Use_82AFEEB0 {
+    unsigned int unknown28 : 4; /* 0x00 */
+    unsigned int count : 3;
+    unsigned int unknown13 : 12;
+    unsigned int swizzle : 8;
+    unsigned int flags : 5;
+    struct Use_82AFEEB0 *operandNext; /* 0x04 */
+    struct Use_82AFEEB0 *next;        /* 0x08 */
+    Def_82AFEEB0 *def;                /* 0x0c */
+    Def_82AFEEB0 *user;               /* 0x10 */
+} Use_82AFEEB0;
 
-void fn_82AFEEB0(int param_1,int *param_2,unsigned int *param_3,char param_4)
+struct Def_82AFEEB0 {
+    Use_82AFEEB0 *operands;     /* 0x00 */
+    Use_82AFEEB0 *uses;         /* 0x04 */
+    unsigned int unknown25 : 7; /* 0x08 */
+    unsigned int folded : 1;
+    unsigned int listed : 1;
+    unsigned int unknown17 : 6;
+    unsigned int precision : 3;
+    unsigned int opcode : 7;
+    unsigned int unknown0b : 7;
+    int unknownC;                /* 0x0c */
+    unsigned int unknown20 : 12; /* 0x10 */
+    unsigned int saturate : 1;
+    unsigned int unknown16 : 3;
+    unsigned int source : 16;
+};
 
+typedef struct Storage_82AFEEB0 {
+    int unk0;
+    int unk4;
+    unsigned int count;
+    unsigned int capacity;
+    Def_82AFEEB0 *items[1];
+} Storage_82AFEEB0;
+
+typedef struct Array_82AFEEB0 {
+    unsigned int block;
+    unsigned int empty;
+} Array_82AFEEB0;
+
+typedef struct Context_82AFEEB0 {
+    char pad0[0x294];
+    Array_82AFEEB0 *defs; /* 0x294 */
+} Context_82AFEEB0;
+
+extern void *fn_82AC9F80(Context_82AFEEB0 *ctx, void *value, int flags);
+extern void *fn_82AD12C8(Def_82AFEEB0 *def);
+extern void fn_82AD1978(Def_82AFEEB0 *def, void *value);
+extern void fn_82AD1B28(Def_82AFEEB0 *def);
+extern Storage_82AFEEB0 *fn_82AD6090(Array_82AFEEB0 *array, int count);
+extern unsigned short fn_82ADD120(Def_82AFEEB0 *def);
+extern unsigned char fn_82AF5EC0(Context_82AFEEB0 *ctx, Use_82AFEEB0 *use, Use_82AFEEB0 *src, unsigned int *flags,
+                                 unsigned int *srcFlags);
+extern Def_82AFEEB0 *fn_82AF77E0(Context_82AFEEB0 *ctx, int a, Def_82AFEEB0 *instr, Use_82AFEEB0 *src,
+                                 Use_82AFEEB0 *dst);
+extern void fn_82AFA378(Context_82AFEEB0 *ctx, Def_82AFEEB0 *def);
+extern void fn_82AFA410(Context_82AFEEB0 *ctx, Def_82AFEEB0 *def);
+
+static int NotNull_82AFEEB0(Use_82AFEEB0 *use)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  bool bVar7;
-  bool bVar8;
-  bool bVar9;
-  char cVar14;
-  unsigned int uVar11;
-  unsigned __int64 uVar10;
-  unsigned short uVar13;
-  int iVar12;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int *puVar17;
-  unsigned int uVar18;
-  unsigned int *puVar19;
-  unsigned int uStack_70;
-  unsigned int auStack_6c [27];
-  
-  uVar1 = param_3[3];
-  uVar2 = *param_3;
-  uVar11 = 0;
-  bVar8 = false;
-  if ((*(unsigned int *)(uVar1 + 8) & 0x3f80) == 0x3700) {
-LAB_82afef3c:
-    bVar9 = true;
-  }
-  else {
-    for (puVar19 = *(unsigned int **)(uVar1 + 4); puVar19 != (unsigned int *)0x0; puVar19 = (unsigned int *)puVar19[2]) {
-      uVar16 = puVar19[4];
-      if (((uVar16 != 0) && ((*(unsigned int *)(uVar16 + 8) & 0x3f80) == 0x3700)) &&
-         ((*puVar19 & 0xe000000) != 0)) goto LAB_82afef30;
-    }
-    uVar16 = 0;
-LAB_82afef30:
-    bVar9 = false;
-    if (uVar16 != 0) goto LAB_82afef3c;
-  }
-  puVar19 = (unsigned int *)(param_2 + 1);
-  while (puVar3 = (unsigned int *)*puVar19, puVar3 != (unsigned int *)0x0) {
-    uVar16 = puVar3[4];
-    if ((uVar16 != 0) && ((*puVar3 & 0xe000000) != 0)) {
-      uVar4 = *(unsigned int *)(uVar16 + 8) >> 7 & 0x7f;
-      if ((uVar4 == 0) || (bVar7 = true, 0x66 < uVar4)) {
-        bVar7 = false;
-      }
-      if (bVar7) {
-LAB_82afeff8:
-        cVar14 = fn_82AF5EC0(param_1,puVar3,param_3,&uStack_70,auStack_6c);
-        if (cVar14 == '\0') goto LAB_82aff018;
-        puVar17 = (unsigned int *)(puVar3[3] + 4);
-        for (puVar5 = (unsigned int *)*puVar17; puVar5 != puVar3; puVar5 = (unsigned int *)puVar5[2]) {
-          puVar17 = puVar5 + 2;
-        }
-        *puVar17 = puVar3[2];
-        puVar3[2] = *(unsigned int *)(uVar1 + 4);
-        *(unsigned int **)(uVar1 + 4) = puVar3;
-        puVar3[3] = uVar1;
-        uVar4 = *puVar3 >> 5;
-        uVar15 = uVar4 & 0xff;
-        uVar18 = *param_3 >> 5 & 0xff;
-        *puVar3 = ((((uVar18 >> (uVar15 >> 5 & 6) & 3) << 2 | uVar18 >> (uVar15 >> 3 & 6) & 3) << 2
-                   | uVar18 >> (uVar15 >> 1 & 6) & 3) << 2 | uVar18 >> ((uVar4 & 3) << 1) & 3) << 5
-                  | *puVar3 & 0xffffe000 | uStack_70 & 0x1f;
-        if (uStack_70 != 0) {
-          *(unsigned int *)(uVar16 + 0x10) = *(unsigned int *)(uVar16 + 0x10) & 0xfff7ffff;
-        }
-        if (((uVar2 & 8) != 0) && ((auStack_6c[0] & 8) == 0)) {
-          uVar10 = fn_82AD12C8(param_2);
-          uVar10 = fn_82AC9F80(param_1,uVar10,0);
-          fn_82AD1978(uVar16,uVar10);
-        }
-        fn_82AFA410(param_1,uVar16);
-        fn_82AFA378(param_1,uVar16);
-      }
-      else {
-        if ((!bVar9) && (uVar4 == 0x6e)) {
-          uVar4 = *(unsigned int *)(uVar1 + 8);
-          uVar15 = uVar4 >> 7 & 0x7f;
-          if ((uVar15 == 0x7d) || (bVar7 = false, uVar15 == 0x7c)) {
-            bVar7 = true;
-          }
-          if ((((!bVar7) && (((unsigned int)param_2[2] >> 0x17 & 1) == 0)) && ((uVar4 >> 0x17 & 1) == 0)) &&
-             (((uVar2 & 0x1e) == 0 && ((uVar4 & 0x1c000) <= (param_2[2] & 0x1c000U)))))
-          goto LAB_82afeff8;
-        }
-LAB_82aff018:
-        if (uVar11 == 0) {
-          if (param_4 == '\0') goto LAB_82aff180;
-          uVar11 = fn_82AF77E0(param_1,0,param_2,param_3,param_3);
-        }
-        puVar17 = (unsigned int *)(puVar3[3] + 4);
-        for (puVar5 = (unsigned int *)*puVar17; puVar5 != puVar3; puVar5 = (unsigned int *)puVar5[2]) {
-          puVar17 = puVar5 + 2;
-        }
-        *puVar17 = puVar3[2];
-        puVar3[2] = *(unsigned int *)(uVar11 + 4);
-        *(unsigned int **)(uVar11 + 4) = puVar3;
-        puVar3[3] = uVar11;
-      }
-      bVar8 = true;
-    }
-LAB_82aff180:
-    if ((unsigned int *)*puVar19 == puVar3) {
-      puVar19 = puVar3 + 2;
-    }
-  }
-  if (!bVar8) {
-    return;
-  }
-  if (uVar11 == 0) goto LAB_82aff268;
-  for (puVar19 = (unsigned int *)*param_2; puVar19 != (unsigned int *)0x0; puVar19 = (unsigned int *)puVar19[1]) {
-    if ((*puVar19 & 0xe000000) == 0) {
-      fn_82AD1978(uVar11,puVar19);
-    }
-  }
-  fn_82AD1B28(uVar11);
-  uVar2 = *(unsigned int *)(uVar11 + 8);
-  *(unsigned int *)(uVar11 + 8) = uVar2 | 0x1000000;
-  if (((unsigned int)param_2[2] >> 0x17 & 1) != 0) {
-    *(unsigned int *)(uVar11 + 8) = uVar2 | 0x1800000;
-    uVar13 = fn_82ADD120(param_2);
-    *(unsigned short *)(uVar11 + 0x12) = uVar13;
-    puVar19 = *(unsigned int **)(param_1 + 0x294);
-    if ((puVar19[1] & 1) == 0) {
-      uVar2 = *puVar19 & 0xfffffffe;
-      iVar12 = uVar2 - 4;
-      if ((iVar12 == 0) || (*(unsigned int *)(uVar2 + 8) < *(int *)(uVar2 + 4) + 1U)) goto LAB_82aff238;
-    }
-    else {
-LAB_82aff238:
-      iVar12 = fn_82AD6090(puVar19,1);
-    }
-    iVar6 = *(int *)(iVar12 + 8);
-    *(int *)(iVar12 + 8) = iVar6 + 1;
-    *(unsigned int *)((iVar6 + 4) * 4 + iVar12) = uVar11;
-  }
-  fn_82AFA378(param_1,uVar11);
-LAB_82aff268:
-  fn_82AFA378(param_1,param_2);
-  fn_82AFA378(param_1,uVar1);
-  return;
+    if (use != 0)
+        return 1;
+    return 0;
 }
 
+static __forceinline Def_82AFEEB0 *FindMovUser_82AFEEB0(Def_82AFEEB0 *def)
+{
+    Use_82AFEEB0 *use;
+    for (use = def->uses; NotNull_82AFEEB0(use); use = use->next) {
+        Def_82AFEEB0 *user = use->user;
+        if (user != 0 && user->opcode == 0x6e && use->count != 0)
+            return user;
+    }
+    return 0;
+}
+
+static __forceinline int IsMovSource_82AFEEB0(Def_82AFEEB0 *def)
+{
+    int result;
+    if (def->opcode == 0x6e || FindMovUser_82AFEEB0(def) != 0)
+        result = 1;
+    else
+        result = 0;
+    return result;
+}
+
+static __forceinline unsigned char IsArithmetic_82AFEEB0(unsigned int opcode)
+{
+    unsigned char result;
+    if (opcode >= 1 && opcode <= 0x66)
+        result = 1;
+    else
+        result = 0;
+    return result;
+}
+
+static __forceinline unsigned char IsCopy_82AFEEB0(unsigned int opcode)
+{
+    unsigned char result;
+    if (opcode == 0x7d || opcode == 0x7c)
+        result = 1;
+    else
+        result = 0;
+    return result;
+}
+
+static __forceinline void MoveUse_82AFEEB0(Use_82AFEEB0 *use, Def_82AFEEB0 *def)
+{
+    Use_82AFEEB0 **prev;
+    Use_82AFEEB0 *p;
+    for (prev = &use->def->uses, p = *prev; p != use; p = *prev)
+        prev = &p->next;
+    *prev = use->next;
+    use->next = def->uses;
+    def->uses = use;
+    use->def = def;
+}
+
+static __forceinline void Push_82AFEEB0(Array_82AFEEB0 *array, Def_82AFEEB0 *def)
+{
+    Storage_82AFEEB0 *storage;
+    if ((array->empty & 1) == 0) {
+        storage = (Storage_82AFEEB0 *)((array->block & ~1u) - 4);
+        if (storage != 0 && storage->count + 1 <= storage->capacity)
+            goto have_room;
+    }
+    storage = fn_82AD6090(array, 1);
+have_room:
+    {
+        Def_82AFEEB0 **slot = storage->items + storage->count++;
+        *slot = def;
+    }
+}
+
+void fn_82AFEEB0(Context_82AFEEB0 *ctx, Def_82AFEEB0 *instr, Use_82AFEEB0 *src, unsigned char allowNew)
+{
+    Def_82AFEEB0 *target = src->def;
+    unsigned int srcFlags = src->flags;
+    Def_82AFEEB0 *created = 0;
+    unsigned char changed = 0;
+    unsigned char isMov = IsMovSource_82AFEEB0(target);
+    Use_82AFEEB0 **link = &instr->uses;
+    Use_82AFEEB0 *use;
+    Use_82AFEEB0 *operand;
+
+    while (NotNull_82AFEEB0(use = *link)) {
+        Def_82AFEEB0 *user = use->user;
+        if (user != 0 && use->count != 0) {
+            unsigned int opcode = user->opcode;
+            unsigned int flags;
+            unsigned int otherFlags;
+            if (!((IsArithmetic_82AFEEB0(opcode) ||
+                 (!isMov && opcode == 0x6e && !IsCopy_82AFEEB0(target->opcode) && !(unsigned char)instr->listed &&
+                  !(unsigned char)target->listed && (srcFlags & 0x1e) == 0 &&
+                  target->precision <= instr->precision)) &&
+                fn_82AF5EC0(ctx, use, src, &flags, &otherFlags))) {
+                if (created == 0) {
+                    if (!allowNew)
+                        goto next;
+                    created = fn_82AF77E0(ctx, 0, instr, src, src);
+                }
+                MoveUse_82AFEEB0(use, created);
+                changed = 1;
+            } else {
+                unsigned int map;
+                unsigned int swizzle;
+                MoveUse_82AFEEB0(use, target);
+                map = src->swizzle;
+                use->flags = flags;
+                swizzle = use->swizzle;
+                use->swizzle = (((map >> ((swizzle >> 5) & 6) & 3) << 2 |
+                                 (map >> ((swizzle >> 3) & 6) & 3))
+                                    << 2 |
+                                (map >> ((swizzle >> 1) & 6) & 3))
+                                   << 2 |
+                               (map >> ((swizzle << 1) & 6) & 3);
+                if (flags != 0)
+                    user->saturate = 0;
+                if ((srcFlags & 8) && !(otherFlags & 8))
+                    fn_82AD1978(user, fn_82AC9F80(ctx, fn_82AD12C8(instr), 0));
+                fn_82AFA410(ctx, user);
+                fn_82AFA378(ctx, user);
+                changed = 1;
+            }
+        }
+    next:
+        if (*link == use)
+            link = &use->next;
+    }
+    if (!changed)
+        return;
+    if (created != 0) {
+        for (operand = instr->operands; NotNull_82AFEEB0(operand); operand = operand->operandNext) {
+            if (operand->count == 0)
+                fn_82AD1978(created, operand);
+        }
+        fn_82AD1B28(created);
+        created->folded = 1;
+        if ((unsigned char)instr->listed) {
+            created->listed = 1;
+            created->source = fn_82ADD120(instr);
+            Push_82AFEEB0(ctx->defs, created);
+        }
+        fn_82AFA378(ctx, created);
+    }
+    fn_82AFA378(ctx, instr);
+    fn_82AFA378(ctx, target);
+}

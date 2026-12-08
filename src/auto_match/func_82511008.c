@@ -1,187 +1,137 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern unsigned int fStack_54;
-extern unsigned int fStack_58;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
-extern unsigned int fStack_64;
-extern unsigned int fStack_68;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_70;
-extern int fn_825279F8();
-extern int fn_8255AA78();
-extern int fn_82564458();
-extern int fn_82593540();
-extern int fn_82809D40();
-extern int fn_82F6A544();
-extern int fn_82F6A590();
-extern unsigned int lbl_821916FC;
-extern unsigned int lbl_82195628;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_832978C8;
-extern unsigned int lbl_832978D8;
-extern unsigned int lbl_832978DC;
-extern unsigned int lbl_832978E0;
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+
+typedef struct Euler_82511008 {
+    float x; /* 0x00 */
+    float y; /* 0x04 */
+    float z; /* 0x08 */
+} Euler_82511008;
+
+typedef struct Matrix_82511008 {
+    unsigned __int64 q[8];
+} Matrix_82511008;
+
+typedef struct Parent_82511008 {
+    char pad0[0x10];
+    Matrix_82511008 transform; /* 0x10 */
+} Parent_82511008;
+
+typedef struct Body_82511008 {
+    char pad0[0xc0];
+    __vector4 rotation; /* 0xc0 */
+    char padD0[0x1b4 - 0xd0];
+    int detached;            /* 0x1b4 */
+    Parent_82511008 *parent; /* 0x1b8 */
+} Body_82511008;
+
+typedef struct Component_82511008 {
+    void *vtable;        /* 0x00 */
+    Body_82511008 *body; /* 0x04 */
+} Component_82511008;
+
+typedef struct Request_82511008 {
+    char pad0[0x10];
+    char name[0x40]; /* 0x10 */
+    int wantsValue;  /* 0x50 */
+} Request_82511008;
+
+typedef struct Value_82511008 {
+    int type; /* 0x00 */
+    char pad4[0xc];
+    Euler_82511008 angles; /* 0x10 */
+    char pad1C[0x48 - 0x1c];
+} Value_82511008;
+
 extern unsigned int lbl_83297A40;
+extern Value_82511008 lbl_832978C8;
 
+extern double sqrt(double value);
+extern float fn_82809D40(float y, float x);
+extern int fn_825279F8(Body_82511008 *body);
+extern Euler_82511008 fn_8255AA78(Matrix_82511008 transform);
+extern int fn_82593540(const char *name);
+extern int fn_82564458(Body_82511008 *body, int id, void *arg);
 
-void fn_82511008(unsigned __int64 param_1,int *param_2)
-
+/* Converts a rotation quaternion to Euler angles. */
+static __forceinline Euler_82511008 QuaternionToEuler(__vector4 q)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  int iVar4;
-  float fVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  int in_r0;
-  int iVar9;
-  int iVar10;
-  float *pfVar11;
-  __int64 lVar8;
-  unsigned __int64 uVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  unsigned int uVar23;
-  unsigned int uVar24;
-  unsigned int uVar25;
-  float fStack_70;
-  float fStack_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
-  float fStack_54;
-  
-  iVar9 = fn_82F6A544();
-  iVar3 = *param_2;
-  uVar12 = 0;
-  if (*(int *)(iVar3 + 0x50) != 0) {
-    iVar4 = *(int *)(iVar9 + 4);
-    iVar10 = fn_825279F8(iVar4);
-    if ((iVar10 == 0) || (*(int *)(iVar4 + 0x1b4) != 0)) {
-      puVar6 = (unsigned int *)(iVar4 + 0xc0U & 0xfffffff0);
-      uVar23 = puVar6[1];
-      uVar24 = puVar6[2];
-      uVar25 = puVar6[3];
-      puVar7 = (unsigned int *)((int)&fStack_60 + in_r0 & 0xfffffff0);
-      *puVar7 = *puVar6;
-      puVar7[1] = uVar23;
-      puVar7[2] = uVar24;
-      puVar7[3] = uVar25;
-      dVar17 = (double)fStack_5c;
-      dVar16 = (double)fStack_54;
-      dVar13 = (double)lbl_821916FC;
-      dVar18 = (double)fStack_60;
-      dVar14 = (double)(float)(dVar17 * dVar13);
-      dVar15 = (double)(float)((double)fStack_58 * dVar13);
-      fVar1 = (float)(dVar18 * (double)(float)(dVar18 * dVar13));
-      dVar13 = (double)(float)(dVar16 * (double)(float)(dVar18 * dVar13));
-      dVar19 = (double)(float)(dVar15 * dVar17 - dVar13);
-      fVar2 = (float)((double)fStack_58 * dVar15);
-      dVar22 = (double)(float)(dVar16 * dVar14 + (double)(float)(dVar15 * dVar18));
-      dVar21 = (double)(lbl_821CA460 - ((float)(dVar17 * dVar14) + fVar1));
-      dVar20 = (double)SQRT((float)(dVar21 * dVar21 + (double)(float)(dVar22 * dVar22)));
-      if (dVar20 <= (double)lbl_82195628) {
-        dVar13 = (double)fn_82809D40(-(double)((float)(dVar14 * dVar18) - (float)(dVar16 * dVar15))
-                                      ,(double)(lbl_821CA460 - (fVar2 + (float)(dVar17 * dVar14))),
-                                      dVar13);
-        fStack_68 = (float)dVar13;
-        dVar13 = (double)fn_82809D40(-dVar19,dVar20);
-        fStack_70 = (float)dVar13;
-        fStack_6c = ltcg_pool_0_0f;
-      }
-      else {
-        dVar13 = (double)fn_82809D40((double)((float)(dVar14 * dVar18) + (float)(dVar16 * dVar15)),
-                                      (double)(lbl_821CA460 - (fVar2 + fVar1)));
-        fStack_68 = (float)dVar13;
-        dVar13 = (double)fn_82809D40(-dVar19,dVar20);
-        fStack_70 = (float)dVar13;
-        dVar13 = (double)fn_82809D40(dVar22,dVar21);
-        fStack_6c = (float)dVar13;
-      }
+    Euler_82511008 angles;
+    float x2 = q.vector4_f32[0] * 2.0f;
+    float y2 = q.vector4_f32[1] * 2.0f;
+    float z2 = q.vector4_f32[2] * 2.0f;
+    float wz = q.vector4_f32[3] * z2;
+    float xx = q.vector4_f32[0] * x2;
+    float xy = q.vector4_f32[0] * y2;
+    float xz = q.vector4_f32[0] * z2;
+    float yy = q.vector4_f32[1] * y2;
+    float yz = q.vector4_f32[1] * z2;
+    float zz = q.vector4_f32[2] * z2;
+    float wx = q.vector4_f32[3] * x2;
+    float wy = q.vector4_f32[3] * y2;
+    float m00 = 1.0f - (yy + zz);
+    float m01 = xy + wz;
+    float m10 = xy - wz;
+    float m11 = 1.0f - (xx + zz);
+    float m20 = xz + wy;
+    float m21 = yz - wx;
+    float m22 = 1.0f - (xx + yy);
+    float cosY = (float)sqrt(m22 * m22 + m20 * m20);
+
+    if (cosY > 1.0e-06f) {
+        angles.z = fn_82809D40(m01, m11);
+        angles.x = fn_82809D40(-m21, cosY);
+        angles.y = fn_82809D40(m20, m22);
+    } else {
+        angles.z = fn_82809D40(-m10, m00);
+        angles.x = fn_82809D40(-m21, cosY);
+        angles.y = 0.0f;
     }
-    else {
-      iVar10 = *(int *)(iVar4 + 0x1b8);
-      pfVar11 = (float *)fn_8255AA78(&fStack_60,*(unsigned __int64 *)(iVar10 + 0x10),
-                                           *(unsigned __int64 *)(iVar10 + 0x18),
-                                           *(unsigned __int64 *)(iVar10 + 0x20),
-                                           *(unsigned __int64 *)(iVar10 + 0x28),
-                                           *(unsigned __int64 *)(iVar10 + 0x30),
-                                           *(unsigned __int64 *)(iVar10 + 0x38),
-                                           *(unsigned __int64 *)(iVar10 + 0x40));
-      fVar5 = pfVar11[1];
-      puVar6 = (unsigned int *)(iVar4 + 0xc0U & 0xfffffff0);
-      uVar23 = puVar6[1];
-      uVar24 = puVar6[2];
-      uVar25 = puVar6[3];
-      puVar7 = (unsigned int *)((int)&fStack_70 + in_r0 & 0xfffffff0);
-      *puVar7 = *puVar6;
-      puVar7[1] = uVar23;
-      puVar7[2] = uVar24;
-      puVar7[3] = uVar25;
-      dVar16 = (double)fStack_68;
-      dVar17 = (double)fStack_64;
-      dVar13 = (double)lbl_821916FC;
-      fStack_68 = pfVar11[2];
-      dVar19 = (double)fStack_70;
-      dVar18 = (double)fStack_6c;
-      dVar14 = (double)(float)(dVar18 * dVar13);
-      dVar15 = (double)(float)(dVar16 * dVar13);
-      fVar1 = (float)(dVar19 * (double)(float)(dVar19 * dVar13));
-      dVar13 = (double)(float)(dVar17 * (double)(float)(dVar19 * dVar13));
-      dVar20 = (double)(float)(dVar15 * dVar18 - dVar13);
-      fVar2 = (float)(dVar16 * dVar15);
-      dVar22 = (double)(float)(dVar17 * dVar14 + (double)(float)(dVar15 * dVar19));
-      dVar21 = (double)(lbl_821CA460 - ((float)(dVar18 * dVar14) + fVar1));
-      dVar16 = (double)SQRT((float)(dVar21 * dVar21 + (double)(float)(dVar22 * dVar22)));
-      fStack_70 = *pfVar11;
-      fStack_6c = fVar5;
-      if (dVar16 <= (double)lbl_82195628) {
-        dVar13 = (double)fn_82809D40(-(double)((float)(dVar14 * dVar19) - (float)(dVar17 * dVar15))
-                                      ,(double)(lbl_821CA460 - (fVar2 + (float)(dVar18 * dVar14))),
-                                      dVar13);
-        dVar14 = (double)fn_82809D40(-dVar20,dVar16);
-        dVar15 = (double)ltcg_pool_0_0f;
-      }
-      else {
-        dVar13 = (double)fn_82809D40((double)((float)(dVar14 * dVar19) + (float)(dVar17 * dVar15)),
-                                      (double)(lbl_821CA460 - (fVar2 + fVar1)));
-        dVar14 = (double)fn_82809D40(-dVar20,dVar16);
-        dVar15 = (double)fn_82809D40(dVar22,dVar21);
-      }
-      fStack_68 = (float)((double)fStack_68 + dVar13);
-      fStack_70 = (float)((double)fStack_70 + dVar14);
-      fStack_6c = (float)((double)fStack_6c + dVar15);
-      fStack_60 = fStack_70;
-      fStack_5c = fStack_6c;
-      fStack_58 = fStack_68;
-    }
-    if ((lbl_83297A40 & 1) == 0) {
-      lbl_83297A40 = lbl_83297A40 | 1;
-    }
-    lbl_832978D8 = fStack_70;
-    lbl_832978DC = fStack_6c;
-    uVar12 = 0xffffffff832978c8;
-    lbl_832978E0 = fStack_68;
-    lbl_832978C8 = 4;
-  }
-  lVar8 = fn_82593540(iVar3 + 0x10);
-  if (lVar8 != 0) {
-    fn_82564458(*(unsigned int *)(iVar9 + 4),lVar8,uVar12);
-  }
-  fn_82F6A590();
-  return;
+    return angles;
 }
 
+static __forceinline Euler_82511008 AddAngles(Euler_82511008 a, Euler_82511008 b)
+{
+    Euler_82511008 sum;
+
+    sum.z = a.z + b.z;
+    sum.x = a.x + b.x;
+    sum.y = a.y + b.y;
+    return sum;
+}
+
+static __forceinline Euler_82511008 GetWorldAngles(Body_82511008 *body)
+{
+    if (fn_825279F8(body) != 0 && body->detached == 0) {
+        Euler_82511008 base = fn_8255AA78(body->parent->transform);
+        Euler_82511008 local = QuaternionToEuler(body->rotation);
+
+        return AddAngles(base, local);
+    }
+    return QuaternionToEuler(body->rotation);
+}
+
+void fn_82511008(Component_82511008 *self, Request_82511008 **args)
+{
+    Request_82511008 *request = *args;
+    Value_82511008 *result = 0;
+    int id;
+
+    if (request->wantsValue != 0) {
+        Euler_82511008 angles = GetWorldAngles(self->body);
+
+        if ((lbl_83297A40 & 1) == 0) {
+            lbl_83297A40 |= 1;
+        }
+        lbl_832978C8.type = 0;
+        lbl_832978C8.type = 4;
+        lbl_832978C8.angles.x = angles.x;
+        lbl_832978C8.angles.y = angles.y;
+        lbl_832978C8.angles.z = angles.z;
+        result = &lbl_832978C8;
+    }
+    id = fn_82593540(request->name);
+    if (id != 0) {
+        fn_82564458(self->body, id, result);
+    }
+}

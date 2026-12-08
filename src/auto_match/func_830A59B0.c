@@ -1,87 +1,97 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok constraint chain: tridiagonal (Thomas) decomposition of the chain's 1D jacobians.
+   For each link the diagonal comes from both bodies' inverse masses, the off-diagonal couples
+   the link with the next one through their shared body. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82132D10[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+void __stvewx(__vector4 v, void *base, int offset);
+double __fsel(double a, double b, double c);
 
-void fn_830A59B0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+static __forceinline float Max2(const float *x, const float *y)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    return (float)__fsel(*x - *y, *x, *y);
+}
 
-    r30 = 0;
-    f11 = f9;
-    f0 = f9;
-    if (((int)(r3) <= (int)(0))) goto L_830A5AE8;
-    r4 = r8 + (-4);
-    ctr = r3;
-    r31 = 48;
-    r10 = (unsigned int)&lbl_82132D10;
-    r9 = r6 + (4);
-    r29 = r3 + (-1);
-    r11 = r5 + (16);
-    r6 = r31;
-    r5 = 16;
-    r27 = 32;
-    r28 = -16;
-    r3 = (unsigned int)&lbl_82132D10;
-L_830A5A0C:
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
-    r10 = (unsigned int)(*(const unsigned int *)((r9)));
-    v11 = __vmulfp(v0, v0);
-    v10 = *(const __vector4 *)(r11);
-    r10 = r10 + r7;
-    v12 = __vmulfp(v10, v10);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (-4))));
-    v13 = *(const __vector4 *)(r3);
-    r26 = ((unsigned int)stack) + (-64);
-    f13 = f9;
-    r8 = r8 + r7;
-    v9 = *(const __vector4 *)(((const char *)(r10) + (int)(r6)));
-    v0 = *(const __vector4 *)(((const char *)(r8) + (int)(r31)));
-    v8 = __vaddfp(v0, v9);
-    v11 = __vmulfp(v11, v9);
-    v11 = __vrlimi(v11, v8, 0x1, 0);
-    v7 = __vmsum4fp(v11, v13);
-    __stvewx(v7, (void *)(r26), (int)(0));
-    f10 = (double)(*(const float *)((stack + (-64))));
-    f8 = (double)(float)(f10 + f1);
-    f10 = (double)(float)(f8 + f12);
-    if (((int)(r30) >= (int)(r29))) goto L_830A5AA8;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r27)));
-    r8 = ((unsigned int)stack) + (-60);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r28)));
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
-    v10 = __vmulfp(v12, v0);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
-    v8 = __vmulfp(v9, v11);
-    v7 = *(const __vector4 *)(((const char *)(r10) + (int)(r31)));
-    v6 = __vspltw(v7, 0x3);
-    v5 = __vmulfp(v6, v10);
-    v4 = __vmulfp(v8, v7);
-    v3 = __vsubfp(v4, v5);
-    v2 = __vmsum3fp(v3, v13);
-    __stvewx(v2, (void *)(r8), (int)(0));
-    f13 = (double)(*(const float *)((stack + (-60))));
-L_830A5AA8:
-    f0 = (double)(float)(-(f0 * f11 - f10));
-    *(float *)(((char *)(r4) + (4))) = (float)(f11);
-    *(float *)(((char *)(r4) + (8))) = (float)(f0);
-    f11 = f13;
-    r30 = r30 + (1);
-    r9 = r9 + (4);
-    r11 = r11 + (48);
-    r6 = r31;
-    f8 = (double)(float)(f0 - f12);
-    f10 = f0;
-    f7 = (f8 >= 0.0) ? f0 : f12;
-    *(float *)(((char *)(r4) + (8))) = (float)(f7);
-    f0 = (double)(float)(f13 / f7);
-    *(float *)(((char *)(r4) + (12))) = (float)(f0);
-    f6 = f7;
-    if (--ctr != 0) goto L_830A5A0C;
-L_830A5AE8:
-    return;
+extern const __vector4 lbl_82132D10;   /* 1.0f x4 */
+
+typedef struct Accumulator_830A59B0 {
+    char pad0[0x30];
+    __vector4 invMasses;                /* 0x30 */
+} Accumulator_830A59B0;
+
+typedef struct Jacobian_830A59B0 {
+    __vector4 linear0;
+    __vector4 angular[2];
+} Jacobian_830A59B0;
+
+typedef struct Triple_830A59B0 {
+    float lower;
+    float diagonal;
+    float upper;
+} Triple_830A59B0;
+
+static __forceinline float GetDiag(const Jacobian_830A59B0 *jac, const Accumulator_830A59B0 *a,
+                                   const Accumulator_830A59B0 *b)
+{
+    __vector4 ang0 = __vmulfp(jac->angular[0], jac->angular[0]);
+    __vector4 ang1 = __vmulfp(jac->angular[1], jac->angular[1]);
+    __vector4 mass01 = __vaddfp(a->invMasses, b->invMasses);
+    __vector4 t = __vmulfp(ang1, b->invMasses);
+    float r;
+
+    t = __vmaddfp(ang0, a->invMasses, t);
+    t = __vrlimi(t, mass01, 1, 0);
+    __stvewx(__vmsum4fp(t, lbl_82132D10), &r, 0);
+    return r;
+}
+
+static __forceinline float GetOffDiag(const Jacobian_830A59B0 *j0, const Jacobian_830A59B0 *j1,
+                                      const Accumulator_830A59B0 *b)
+{
+    __vector4 lin = __vmulfp(j0->linear0, j1->linear0);
+    __vector4 ang = __vmulfp(j0->angular[1], j1->angular[0]);
+    __vector4 t = __vsubfp(__vmulfp(ang, b->invMasses), __vmulfp(__vspltw(b->invMasses, 3), lin));
+    float r;
+
+    __stvewx(__vmsum3fp(t, lbl_82132D10), &r, 0);
+    return r;
+}
+
+void fn_830A59B0(int n, float cfm, const Jacobian_830A59B0 *jac, const int *offsets, const char *base,
+                 Triple_830A59B0 *out)
+{
+    float lower = 0.0f;
+    float ratio = 0.0f;
+    float eps = 1.1920929e-07f;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        const Accumulator_830A59B0 *a = (const Accumulator_830A59B0 *)(base + offsets[i]);
+        const Accumulator_830A59B0 *b = (const Accumulator_830A59B0 *)(base + offsets[i + 1]);
+        float diag = GetDiag(&jac[i], a, b) + cfm;
+        float upper = 0.0f;
+        float d;
+
+        diag = diag + eps;
+        if (i < n - 1) {
+            const Accumulator_830A59B0 *n2 = (const Accumulator_830A59B0 *)(base + offsets[i + 1]);
+            upper = GetOffDiag(&jac[i], &jac[i + 1], n2);
+        }
+        out->lower = lower;
+        out->diagonal = diag - ratio * lower;
+        out->diagonal = Max2(&out->diagonal, &eps);
+        out->upper = upper / out->diagonal;
+        lower = upper;
+        ratio = out->upper;
+        out++;
+    }
 }

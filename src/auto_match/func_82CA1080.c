@@ -1,151 +1,107 @@
-#include "xdk/vectorintrinsics.h"
+void *memcpy(void *dst, const void *src, unsigned int size);
 
-extern int memcpy();
-extern unsigned int lbl_83232478[];
+typedef struct Decoder_82CA1080 {
+    char pad0000[0xbc];
+    int lumaRows;           /* 0x00bc */
+    char pad00C0[8];        /* 0x00c0 */
+    int chromaRows;         /* 0x00c8 */
+    int lumaStride;         /* 0x00cc */
+    int chromaStride;       /* 0x00d0 */
+    int lumaHeight;         /* 0x00d4 */
+    int chromaHeight;       /* 0x00d8 */
+    int lumaOffset;         /* 0x00dc */
+    int chromaOffset;       /* 0x00e0 */
+    char pad00E4[0xddc];    /* 0x00e4 */
+    unsigned char *sourceY; /* 0x0ec0 */
+    unsigned char *sourceU; /* 0x0ec4 */
+    unsigned char *sourceV; /* 0x0ec8 */
+    char pad0ECC[0x2c];     /* 0x0ecc */
+    unsigned char *targetY; /* 0x0ef8 */
+    unsigned char *targetU; /* 0x0efc */
+    unsigned char *targetV; /* 0x0f00 */
+    char pad0F04[0x2e08];   /* 0x0f04 */
+    int inPlace;            /* 0x3d0c */
+    char pad3D10[0x188c];   /* 0x3d10 */
+    int scaleLuma;          /* 0x559c */
+    int scaleChroma;        /* 0x55a0 */
+    int lumaScale;          /* 0x55a4 */
+    int chromaScale;        /* 0x55a8 */
+} Decoder_82CA1080;
 
-void fn_82CA1080(unsigned int r3)
+/* Clamping table; index 0 is at offset 0x80 so that negative values clamp. */
+extern unsigned char *lbl_83232478;
+
+void fn_82CA1080(Decoder_82CA1080 *decoder)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned char *clamp = lbl_83232478;
+    int lumaSize = decoder->lumaHeight * decoder->lumaStride;
+    int chromaSize = decoder->chromaHeight * decoder->chromaStride;
+    unsigned char *source;
+    unsigned char *sourceU;
+    unsigned char *sourceV;
+    unsigned char *target;
+    int scale;
+    int rows;
+    int stride;
+    int i;
 
-    r11 = (unsigned int)&lbl_83232478;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (212))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (216))));
-    r31 = r3;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (21916))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (204))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (208))));
-    r26 = (unsigned int)(*(const unsigned int *)((&lbl_83232478)));
-    r9 = (unsigned int)((int)r10 * (int)r6);
-    r25 = (unsigned int)((int)r8 * (int)r5);
-    if (((r7) == (0))) goto L_82CA111C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (15628))));
-    if (((r11) != (0))) goto L_82CA10D0;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3776))));
-    goto L_82CA10D4;
-L_82CA10D0:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3832))));
-L_82CA10D4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (21924))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3832))));
-    r8 = r10 + (8);
-    if (((int)(r9) <= (int)(0))) goto L_82CA1160;
-    ctr = r9;
-    r9 = r7 - r11;
-L_82CA10F0:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r11))));
-    r10 = r10 + (-128);
-    r10 = (unsigned int)((int)r10 * (int)r8);
-    r7 = r10 + (4);
-    r10 = (unsigned int)((int)r7 >> 3);
-    r6 = r10 + r26;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r6) + (128))));
-    *(unsigned char *)((r11)) = (unsigned char)(r5);
-    r11 = r11 + (1);
-    if (--ctr != 0) goto L_82CA10F0;
-    goto L_82CA1160;
-L_82CA111C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (220))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3776))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3832))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (188))));
-    r29 = r9 + r11;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (204))));
-    r30 = r10 + r11;
-    if (((int)(r27) <= (int)(0))) goto L_82CA1160;
-L_82CA1140:
-    r5 = r28;
-    r4 = r29;
-    r3 = r30;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r27 = r27 + (-1);
-    r30 = r28 + r30;
-    r29 = r28 + r29;
-    if (((r27) != (0))) goto L_82CA1140;
-L_82CA1160:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (21920))));
-    if (((r11) == (0))) goto L_82CA1214;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15628))));
-    if (((r11) != (0))) goto L_82CA1184;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3780))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3784))));
-    goto L_82CA118C;
-L_82CA1184:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3836))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3840))));
-L_82CA118C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (21928))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3836))));
-    r9 = r10 + (8);
-    if (((int)(r25) <= (int)(0))) goto L_82CA11D0;
-    ctr = r25;
-    r8 = r8 - r11;
-L_82CA11A8:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r8) + (int)(r11))));
-    r10 = r10 + (-128);
-    r10 = (unsigned int)((int)r10 * (int)r9);
-    r6 = r10 + (4);
-    r10 = (unsigned int)((int)r6 >> 3);
-    r5 = r10 + r26;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r5) + (128))));
-    *(unsigned char *)((r11)) = (unsigned char)(r4);
-    r11 = r11 + (1);
-    if (--ctr != 0) goto L_82CA11A8;
-L_82CA11D0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3840))));
-    if (((int)(r25) <= (int)(0))) goto L_82CA129C;
-    ctr = r25;
-    r8 = r7 - r11;
-L_82CA11E4:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r8) + (int)(r11))));
-    r10 = r10 + (-128);
-    r10 = (unsigned int)((int)r10 * (int)r9);
-    r7 = r10 + (4);
-    r10 = (unsigned int)((int)r7 >> 3);
-    r6 = r10 + r26;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r6) + (128))));
-    *(unsigned char *)((r11)) = (unsigned char)(r5);
-    r11 = r11 + (1);
-    if (--ctr != 0) goto L_82CA11E4;
-    return;
-L_82CA1214:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3780))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3836))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (200))));
-    r29 = r9 + r11;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (208))));
-    r30 = r10 + r11;
-    if (((int)(r27) <= (int)(0))) goto L_82CA1258;
-L_82CA1238:
-    r5 = r28;
-    r4 = r29;
-    r3 = r30;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r27 = r27 + (-1);
-    r30 = r28 + r30;
-    r29 = r28 + r29;
-    if (((r27) != (0))) goto L_82CA1238;
-L_82CA1258:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3784))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (200))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3840))));
-    r30 = r9 + r11;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (208))));
-    r31 = r10 + r11;
-    if (((int)(r28) <= (int)(0))) goto L_82CA129C;
-L_82CA127C:
-    r5 = r29;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r28 = r28 + (-1);
-    r31 = r29 + r31;
-    r30 = r29 + r30;
-    if (((r28) != (0))) goto L_82CA127C;
-L_82CA129C:
-    return;
+    if (decoder->scaleLuma != 0) {
+        if (decoder->inPlace == 0) {
+            source = decoder->sourceY;
+        } else {
+            source = decoder->targetY;
+        }
+        scale = decoder->lumaScale + 8;
+        target = decoder->targetY;
+        for (i = 0; i < lumaSize; i++) {
+            target[i] = clamp[(((source[i] - 0x80) * scale + 4) >> 3) + 0x80];
+        }
+    } else {
+        source = decoder->sourceY + decoder->lumaOffset;
+        target = decoder->targetY + decoder->lumaOffset;
+        rows = decoder->lumaRows;
+        stride = decoder->lumaStride;
+        for (i = 0; i < rows; i++) {
+            memcpy(target, source, stride);
+            target += stride;
+            source += stride;
+        }
+    }
+    if (decoder->scaleChroma != 0) {
+        if (decoder->inPlace == 0) {
+            sourceU = decoder->sourceU;
+            sourceV = decoder->sourceV;
+        } else {
+            sourceU = decoder->targetU;
+            sourceV = decoder->targetV;
+        }
+        scale = decoder->chromaScale + 8;
+        target = decoder->targetU;
+        for (i = 0; i < chromaSize; i++) {
+            target[i] = clamp[(((sourceU[i] - 0x80) * scale + 4) >> 3) + 0x80];
+        }
+        target = decoder->targetV;
+        for (i = 0; i < chromaSize; i++) {
+            target[i] = clamp[(((sourceV[i] - 0x80) * scale + 4) >> 3) + 0x80];
+        }
+    } else {
+        source = decoder->sourceU + decoder->chromaOffset;
+        target = decoder->targetU + decoder->chromaOffset;
+        rows = decoder->chromaRows;
+        stride = decoder->chromaStride;
+        for (i = 0; i < rows; i++) {
+            memcpy(target, source, stride);
+            target += stride;
+            source += stride;
+        }
+        source = decoder->sourceV + decoder->chromaOffset;
+        target = decoder->targetV + decoder->chromaOffset;
+        rows = decoder->chromaRows;
+        stride = decoder->chromaStride;
+        for (i = 0; i < rows; i++) {
+            memcpy(target, source, stride);
+            target += stride;
+            source += stride;
+        }
+    }
 }

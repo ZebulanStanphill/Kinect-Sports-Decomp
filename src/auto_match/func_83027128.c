@@ -1,34 +1,38 @@
-extern unsigned int lbl_8217C608;
-extern unsigned int lbl_831BC80C;
-extern unsigned int lbl_831BC810;
-extern unsigned int lbl_831BC814;
+extern void *lbl_8217C608[];
+typedef struct G3_83027128 { unsigned a, b, c; } G3_83027128;
+extern unsigned lbl_831BC80C[];
 
+typedef struct Obj_83027128 {
+  void **vt;
+  int f4, f8, fc;
+  unsigned char f10;
+  char pad11[0x13];
+  G3_83027128 g;
+  unsigned char f30, f31, f32, f33;
+  int f34, f38, f3c, f40, f44, f48, f4c;
+} Obj_83027128;
 
-void fn_83027128(unsigned int *param_1)
-
+void fn_83027128(Obj_83027128 *o)
 {
-  unsigned int uVar1;
-  
-  *param_1 = &lbl_8217C608;
-  param_1[0x13] = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  *(unsigned char *)(param_1 + 4) = 0;
-  *(unsigned char *)((int)param_1 + 0x31) = 1;
-  param_1[0xd] = 0;
-  *(unsigned char *)((int)param_1 + 0x33) = 0;
-  param_1[0xe] = 0;
-  param_1[9] = lbl_831BC80C;
-  param_1[10] = lbl_831BC810;
-  uVar1 = lbl_831BC814;
-  *(unsigned char *)(param_1 + 0xc) = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  *(unsigned char *)((int)param_1 + 0x32) = 1;
-  param_1[0xb] = uVar1;
-  return;
+  unsigned c;
+  o->vt = lbl_8217C608;
+  o->f4c = 0;
+  o->f4 = 0;
+  o->f8 = 0;
+  o->fc = 0;
+  o->f10 = 0;
+  o->f31 = 1;
+  o->f34 = 0;
+  o->f33 = 0;
+  o->f38 = 0;
+  o->g.a = lbl_831BC80C[0];
+  o->g.b = lbl_831BC80C[1];
+  c = lbl_831BC80C[2];
+  o->f30 = 0;
+  o->f3c = 0;
+  o->f40 = 0;
+  o->f44 = 0;
+  o->f48 = 0;
+  o->f32 = 1;
+  o->g.c = c;
 }
-

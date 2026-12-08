@@ -1,57 +1,62 @@
-#define true 1
-extern int fn_826C8C70();
-extern int fn_826E7800();
+typedef struct Stream_826E9378 {
+    char pad0[0x15];
+    unsigned char flag15; /* 0x15 */
+    char pad16[0x20 - 0x16];
+    int sizes[2]; /* 0x20 */
+    int mode;     /* 0x28 */
+    int pos;      /* 0x2c */
+    int filled;   /* 0x30 */
+    int total;    /* 0x34 */
+    char pad38[0x4];
+    unsigned char *buffer; /* 0x3c */
+} Stream_826E9378;
 
+extern void fn_826C8C70(Stream_826E9378 *stream, const char *format, ...);
+extern void fn_826E7800(Stream_826E9378 *stream, int count);
 
-void fn_826E9378(int param_1)
-
+static __forceinline int GetSize(Stream_826E9378 *stream)
 {
-  int iVar1;
-  int iVar2;
-  unsigned char bVar3;
-  unsigned char abStack_60 [96];
-  
-  do {
-    iVar2 = 0;
-    while( true ) {
-      if (*(int *)(param_1 + 0x28) - 1U < 2) {
-        iVar1 = *(int *)((*(int *)(param_1 + 0x28) + 7) * 4 + param_1);
-      }
-      else {
-        iVar1 = 0;
-      }
-      if (iVar1 <= (*(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x30)) + *(int *)(param_1 + 0x2c))
-      {
-        if (0 < iVar2) {
-          fn_826C8C70(param_1,0xffffffff821cc86c);
-        }
-        return;
-      }
-      *(unsigned char *)(param_1 + 0x15) = 0;
-      if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 1) {
-        fn_826E7800(param_1,1);
-      }
-      bVar3 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-      *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-      fn_826C8C70(param_1,0xffffffff8200d778,bVar3);
-      if (bVar3 < 0x20) {
-        bVar3 = 0x2e;
-      }
-      if (0x7f < bVar3) {
-        bVar3 = 0x2e;
-      }
-      abStack_60[iVar2] = bVar3;
-      iVar2 = iVar2 + 1;
-      if (0xf < iVar2) break;
-      fn_826C8C70(param_1,0xffffffff821aa89c);
+    if ((unsigned int)(stream->mode - 1) < 2) {
+        return stream->sizes[stream->mode - 1];
     }
-    fn_826C8C70(param_1,0xffffffff821ce66c);
-    iVar2 = 0;
-    do {
-      fn_826C8C70(param_1,0xffffffff821ce318,abStack_60[iVar2]);
-      iVar2 = iVar2 + 1;
-    } while (iVar2 < 0x10);
-    fn_826C8C70(param_1,0xffffffff821cc86c);
-  } while( true );
+    return 0;
 }
 
+void fn_826E9378(Stream_826E9378 *stream)
+{
+    char line[16];
+    unsigned int c;
+    int count;
+    int i;
+
+    count = 0;
+    while (stream->total - stream->filled + stream->pos < GetSize(stream)) {
+        stream->flag15 = 0;
+        if (stream->filled - stream->pos < 1) {
+            fn_826E7800(stream, 1);
+        }
+        c = stream->buffer[stream->pos++];
+        fn_826C8C70(stream, "%02X", c);
+        if (c < 0x20) {
+            c = '.';
+        }
+        if (c > 0x7f) {
+            c = '.';
+        }
+        line[count] = c;
+        count++;
+        if (count >= 16) {
+            fn_826C8C70(stream, "    ");
+            for (i = 0; i < 16; i++) {
+                fn_826C8C70(stream, "%c", line[i]);
+            }
+            fn_826C8C70(stream, "\n");
+            count = 0;
+        } else {
+            fn_826C8C70(stream, " ");
+        }
+    }
+    if (count > 0) {
+        fn_826C8C70(stream, "\n");
+    }
+}

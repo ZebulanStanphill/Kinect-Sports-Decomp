@@ -1,137 +1,155 @@
-#include "xdk/vectorintrinsics.h"
+// Plays an emitter's sound: fills the shared sound parameter block (lbl_832978C8, function-local
+// static with guard bit lbl_83297A40, as in func_826243F0 / func_825F7968) with the optional owner
+// filter (lbl_832748EC), the position and extents (stored values or fn_825A2EE0's), and the volume;
+// starts it (fn_82599B18) and sets the voice's looping flag (8) to match the emitter.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82599B18();
-extern void fn_825A2EE0(unsigned int, unsigned int, __vector4, unsigned int);
-extern unsigned int lbl_832748EC[];
-extern unsigned int lbl_832978C8[];
-extern unsigned int lbl_83297A40[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_825A2D10(unsigned int r3, unsigned int r4)
+typedef struct Float3_825A2D10 {
+    float x, y, z;
+} Float3_825A2D10;
+
+typedef struct Filter_825A2D10 {
+    int kind;                       // 0x00
+    void *owner;                    // 0x04
+    int value;                      // 0x08
+} Filter_825A2D10;
+
+typedef struct SoundParams_825A2D10 {
+    unsigned int flags;             // 0x00
+    float position[3];              // 0x04
+    Float3_825A2D10 extent;         // 0x10
+    char pad1c[0x10];
+    float volume;                   // 0x2c
+    char pad30[4];
+    Filter_825A2D10 *filter;        // 0x34
+    char pad38[0x10];
+} SoundParams_825A2D10;             // 0x48
+
+typedef struct Voice_825A2D10 {
+    char pad[0x20];
+    unsigned int flags;
+} Voice_825A2D10;
+
+typedef struct Bank_825A2D10 {
+    char pad[4];
+    Voice_825A2D10 **voices;
+} Bank_825A2D10;
+
+typedef struct Player_825A2D10 {
+    Bank_825A2D10 *banks[6];
+} Player_825A2D10;
+
+typedef struct Audio_825A2D10 {
+    char pad[0x7fc];
+    Player_825A2D10 player;
+} Audio_825A2D10;
+
+typedef struct Owner_825A2D10 {
+    char pad[0x4c];
+    Audio_825A2D10 *audio;          // 0x4c
+} Owner_825A2D10;
+
+typedef struct Emitter_825A2D10 {
+    __vector4 position;             // 0x00
+    unsigned char hasPosition;      // 0x10
+    unsigned char hasExtent;        // 0x11
+    char pad12[2];
+    Float3_825A2D10 extent;         // 0x14
+    float volume;                   // 0x20
+    char pad24[0x10];
+    int handle;                     // 0x34
+    int filterKind;                 // 0x38
+    char pad3c[4];
+    unsigned int flags;             // 0x40
+    unsigned int key;               // 0x44
+    char pad48[8];
+    int filterValue;                // 0x50
+} Emitter_825A2D10;
+
+extern unsigned int lbl_83297A40;
+extern SoundParams_825A2D10 lbl_832978C8;
+extern Filter_825A2D10 lbl_832748EC;
+extern void fn_825A2EE0(Owner_825A2D10 *self, Emitter_825A2D10 *emitter, __vector4 *position,
+                        Float3_825A2D10 *extent);
+extern int fn_82599B18(Player_825A2D10 *player, unsigned int *key, SoundParams_825A2D10 *params);
+
+static __forceinline void StoreFloat3(float *p, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v12, v13;
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    __stvewx(x, p, 0);
+    __stvewx(y, p, 4);
+    __stvewx(z, p, 8);
+}
 
-    r10 = (unsigned int)&lbl_83297A40;
-    r29 = r3;
-    r30 = r4;
-    r28 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83297A40)));
-    r9 = (r11 & 0x1u);
-    if (((r9) != (0))) goto L_825A2D40;
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((&lbl_83297A40)) = (unsigned int)(r11);
-L_825A2D40:
-    r10 = (unsigned int)&lbl_832978C8;
-    r11 = 0;
-    r31 = (unsigned int)&lbl_832978C8;
-    *(unsigned int *)((&lbl_832978C8)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (56))));
-    if (((r11) != (2))) goto L_825A2D88;
-    r8 = (unsigned int)&lbl_832748EC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (80))));
-    r10 = 0;
-    r7 = (unsigned int)&lbl_832748EC;
-    r9 = r7;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r7);
-    *(unsigned int *)((&lbl_832748EC)) = (unsigned int)(r10);
-    r10 = 8;
-    *(unsigned int *)(((char *)(r7) + (4))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r7) + (8))) = (unsigned int)(r11);
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-L_825A2D88:
-    r6 = ((unsigned int)stack) + (88);
-    r5 = ((unsigned int)stack) + (112);
-    r4 = r30;
-    r3 = r29;
-    fn_825A2EE0(r3, r4, v1, r5);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (16))));
-    if (((r11) == (0))) goto L_825A2DB0;
-    v0 = *(const __vector4 *)(r30);
-    goto L_825A2DB8;
-L_825A2DB0:
-    r11 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(r11);
-L_825A2DB8:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (17))));
-    if (((r11) == (0))) goto L_825A2DD4;
-    f12 = (double)(*(const float *)(((char *)(r30) + (20))));
-    f13 = (double)(*(const float *)(((char *)(r30) + (24))));
-    f0 = (double)(*(const float *)(((char *)(r30) + (28))));
-    goto L_825A2DE0;
-L_825A2DD4:
-    f0 = (double)(*(const float *)((stack + (96))));
-    f13 = (double)(*(const float *)((stack + (92))));
-    f12 = (double)(*(const float *)((stack + (88))));
-L_825A2DE0:
-    v13 = __vspltw(v0, 0x0);
-    r11 = 4;
-    v12 = __vspltw(v0, 0x1);
-    r10 = r31 + (4);
-    v0 = __vspltw(v0, 0x2);
-    r9 = r31 + (4);
-    r8 = 8;
-    r5 = r31;
-    r4 = r30 + (68);
-    __stvewx(v13, (void *)(r31), (int)(4));
-    __stvewx(v12, (void *)(r10), (int)(4));
-    __stvewx(v0, (void *)(r9), (int)(8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 | 0x1u;
-    *(float *)(((char *)(r31) + (16))) = (float)(f12);
-    r11 = r11 | 0x4u;
-    *(float *)(((char *)(r31) + (20))) = (float)(f13);
-    *(float *)(((char *)(r31) + (24))) = (float)(f0);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)(((char *)(r30) + (32))));
-    *(float *)(((char *)(r31) + (44))) = (float)(f0);
-    r11 = r11 | 0x40u;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (76))));
-    r31 = r11 + (2044);
-    r3 = r31;
-    r3 = (unsigned int)fn_82599B18(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (52))) = (unsigned int)(r3);
-    if (((r3) == (-1))) goto L_825A2EB4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r10 = ((r11) & 0x00000008u);
-    if (((r10) == (0))) goto L_825A2E78;
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_825A2E78;
-    r11 = ((r11) & 0x00000002u);
-    r11 = 1;
-    if (((r11) == (0))) goto L_825A2E7C;
-L_825A2E78:
-    r11 = 0;
-L_825A2E7C:
-    r10 = (unsigned int)((int)r3 >> 8);
-    r10 = ((r10 << 2) & 0x000003FCu);
-    r9 = ((r3 << 2) & 0x000003FCu);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r31))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    if (((r11) == (0))) goto L_825A2EA8;
-    r10 = r10 | 0x8u;
-    goto L_825A2EAC;
-L_825A2EA8:
-    r10 = ((r10) & 0xFFFFFFF7u);
-L_825A2EAC:
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r10);
-    r28 = 1;
-L_825A2EB4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r10 = ((r11) & 0x00000008u);
-    if (((r10) == (0))) goto L_825A2ED4;
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_825A2ED4;
-    r11 = ((r11) & 0x00000002u);
-    r3 = 0;
-    if (((r11) == (0))) goto L_825A2ED8;
-L_825A2ED4:
-    r3 = r28;
-L_825A2ED8:
-    return;
+static __forceinline int IsLooping(const Emitter_825A2D10 *e)
+{
+    return (e->flags & 8) != 0 && (e->flags & 1) == 0 && (e->flags & 2) == 0;
+}
+
+int fn_825A2D10(Owner_825A2D10 *self, Emitter_825A2D10 *emitter)
+{
+    __vector4 position;
+    Float3_825A2D10 extent;
+    __vector4 p;
+    float x, y, z;
+    Player_825A2D10 *player;
+    int handle;
+    int result = 0;
+
+    if ((lbl_83297A40 & 1) == 0) {
+        lbl_83297A40 |= 1;
+    }
+    lbl_832978C8.flags = 0;
+    if (emitter->filterKind == 2) {
+        int value = emitter->filterValue;
+        lbl_832978C8.filter = &lbl_832748EC;
+        lbl_832748EC.kind = 0;
+        lbl_832748EC.owner = self;
+        lbl_832748EC.value = value;
+        lbl_832978C8.flags |= 8;
+    }
+    fn_825A2EE0(self, emitter, &position, &extent);
+    if (emitter->hasPosition)
+        p = emitter->position;
+    else
+        p = position;
+    if (emitter->hasExtent) {
+        z = emitter->extent.z;
+        y = emitter->extent.y;
+        x = emitter->extent.x;
+    } else {
+        x = extent.x;
+        y = extent.y;
+        z = extent.z;
+    }
+    StoreFloat3(lbl_832978C8.position, p);
+    lbl_832978C8.flags |= 1;
+    lbl_832978C8.extent.x = x;
+    lbl_832978C8.extent.y = y;
+    lbl_832978C8.extent.z = z;
+    lbl_832978C8.flags |= 4;
+    lbl_832978C8.volume = emitter->volume;
+    lbl_832978C8.flags |= 0x40;
+    player = &self->audio->player;
+    handle = fn_82599B18(player, &emitter->key, &lbl_832978C8);
+    emitter->handle = handle;
+    if (handle != -1) {
+        int loop = IsLooping(emitter);
+        Voice_825A2D10 *voice = player->banks[(handle >> 8) & 0xff]->voices[handle & 0xff];
+        if (loop)
+            voice->flags |= 8;
+        else
+            voice->flags &= ~8;
+        result = 1;
+    }
+    if (IsLooping(emitter))
+        return 0;
+    return result;
 }

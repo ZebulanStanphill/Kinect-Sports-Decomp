@@ -1,101 +1,35 @@
-void fn_82CBADA8(__int64 param_1,unsigned __int64 param_2,int param_3,int param_4,short *param_5,
-                  short *param_6,unsigned int param_7,int param_8)
-
+void fn_82CBADA8(const unsigned char *src, int srcStride, unsigned char *dst, int dstStride,
+                 const short *hFilter, const short *vFilter, int shift, int round1, int round2)
 {
-  short sVar1;
-  short sVar2;
-  short sVar3;
-  short sVar4;
-  unsigned char *pbVar5;
-  int iVar6;
-  __int64 lVar7;
-  int iVar8;
-  int iVar9;
-  __int64 lVar10;
-  int iVar11;
-  __int64 lVar12;
-  int in_stack_00000054;
-  short asStack_2a0 [336];
-  
-  sVar1 = param_6[3];
-  sVar2 = param_6[2];
-  sVar3 = param_6[1];
-  sVar4 = *param_6;
-  iVar11 = 0;
-  lVar10 = (param_1 - param_2) + -1;
-  do {
-    iVar6 = 0;
-    lVar12 = 0xb;
-    lVar7 = lVar10;
-    do {
-      pbVar5 = (unsigned char *)lVar7;
-      iVar9 = iVar11 + iVar6;
-      iVar6 = iVar6 + 1;
-      lVar7 = lVar7 + 1;
-      asStack_2a0[iVar9] =
-           (short)((int)((unsigned int)pbVar5[(int)((param_2 & 0xffffffff) << 1)] * (int)sVar2 +
-                         (unsigned int)pbVar5[(int)param_2 + (int)((param_2 & 0xffffffff) << 1)] *
-                         (int)sVar1 + (unsigned int)pbVar5[(int)param_2] * (int)sVar3 +
-                         (unsigned int)*pbVar5 * (int)sVar4 + param_8) >> (param_7 & 0x3f));
-      lVar12 = lVar12 + -1;
-    } while (lVar12 != 0);
-    iVar11 = iVar11 + 0x23;
-    lVar10 = lVar10 + param_2;
-  } while (iVar11 < 0x118);
-  iVar11 = 0;
-  param_3 = param_3 + 2;
-  do {
-    iVar6 = 0;
-    lVar10 = 2;
-    do {
-      iVar8 = iVar11 + iVar6;
-      sVar1 = asStack_2a0[iVar8 + 2];
-      sVar2 = asStack_2a0[iVar8 + 3];
-      sVar3 = asStack_2a0[iVar8 + 1];
-      iVar9 = (int)asStack_2a0[iVar8] * (int)*param_5 + (int)param_5[2] * (int)sVar1 +
-              (int)param_5[3] * (int)sVar2 + (int)param_5[1] * (int)sVar3 + in_stack_00000054 >> 7;
-      if (iVar9 < 0) {
-        iVar9 = 0;
-      }
-      else if (0xff < iVar9) {
-        iVar9 = 0xff;
-      }
-      *(char *)(param_3 + iVar6 + -2) = (char)iVar9;
-      sVar4 = asStack_2a0[iVar8 + 4];
-      iVar9 = (int)param_5[2] * (int)sVar2 + (int)*param_5 * (int)sVar3 +
-              (int)param_5[3] * (int)sVar4 + (int)param_5[1] * (int)sVar1 + in_stack_00000054 >> 7;
-      if (iVar9 < 0) {
-        iVar9 = 0;
-      }
-      else if (0xff < iVar9) {
-        iVar9 = 0xff;
-      }
-      *(char *)(param_3 + -1 + iVar6) = (char)iVar9;
-      sVar3 = asStack_2a0[iVar8 + 5];
-      iVar9 = (int)param_5[2] * (int)sVar4 + (int)param_5[3] * (int)sVar3 +
-              (int)*param_5 * (int)sVar1 + (int)param_5[1] * (int)sVar2 + in_stack_00000054 >> 7;
-      if (iVar9 < 0) {
-        iVar9 = 0;
-      }
-      else if (0xff < iVar9) {
-        iVar9 = 0xff;
-      }
-      *(char *)(param_3 + iVar6) = (char)iVar9;
-      iVar9 = (int)asStack_2a0[iVar8 + 6] * (int)param_5[3] + (int)param_5[2] * (int)sVar3 +
-              (int)*param_5 * (int)sVar2 + (int)param_5[1] * (int)sVar4 + in_stack_00000054 >> 7;
-      if (iVar9 < 0) {
-        iVar9 = 0;
-      }
-      else if (0xff < iVar9) {
-        iVar9 = 0xff;
-      }
-      *(char *)(param_3 + 1 + iVar6) = (char)iVar9;
-      iVar6 = iVar6 + 4;
-      lVar10 = lVar10 + -1;
-    } while (lVar10 != 0);
-    iVar11 = iVar11 + 0x23;
-    param_3 = param_3 + param_4;
-  } while (iVar11 < 0x118);
-  return;
-}
+    short tmp[8 * 35];
+    const unsigned char *s;
+    int x;
+    int y;
+    int v;
 
+    s = src - srcStride - 1;
+    for (y = 0; y < 8; y++) {
+        for (x = 0; x < 11; x++) {
+            const unsigned char *p = s + x;
+            tmp[y * 35 + x] = (short)((p[0] * vFilter[0] + p[srcStride] * vFilter[1] +
+                                       p[2 * srcStride] * vFilter[2] +
+                                       p[3 * srcStride] * vFilter[3] + round1) >>
+                                      shift);
+        }
+        s += srcStride;
+    }
+    for (y = 0; y < 8; y++) {
+        for (x = 0; x < 8; x++) {
+            v = (tmp[y * 35 + x] * hFilter[0] + tmp[y * 35 + x + 1] * hFilter[1] +
+                 tmp[y * 35 + x + 2] * hFilter[2] + tmp[y * 35 + x + 3] * hFilter[3] + round2) >>
+                7;
+            if (v < 0) {
+                v = 0;
+            } else if (v > 255) {
+                v = 255;
+            }
+            dst[x] = (unsigned char)v;
+        }
+        dst += dstStride;
+    }
+}

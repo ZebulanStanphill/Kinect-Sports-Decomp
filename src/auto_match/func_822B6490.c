@@ -1,108 +1,157 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_40;
-extern int fn_82248B90();
-extern int fn_8224E928();
-extern int fn_8224ED20();
-extern int fn_82250A18();
-extern int fn_8288B760();
-extern int fn_8288B760();
-extern int fn_8288F948();
-extern int fn_828904D8();
-extern int fn_828A12E8();
-extern int fn_828ACCE8();
-extern int fn_828AD740();
-extern unsigned int lbl_832975B0;
+typedef void (*VFn_822B6490)(void);
 
+typedef struct Self_822B6490 Self_822B6490;
+typedef struct Obj_822B6490 Obj_822B6490;
 
-void fn_822B6490(int *param_1)
+typedef struct Sub_822B6490 {
+    VFn_822B6490 *vt;
+} Sub_822B6490;
 
+typedef struct Comp_822B6490 {
+    char pad0[0x48];
+    Sub_822B6490 a;          /* 0x48 */
+    char pad4c[0x9c - 0x4c];
+    Sub_822B6490 b;          /* 0x9c */
+} Comp_822B6490;
+
+struct Obj_822B6490 {
+    VFn_822B6490 *vt;
+    int pad04[46];
+    Self_822B6490 *owner;    /* 0xbc */
+};
+
+typedef struct Entry_822B6490 {
+    int pad[4];
+    int f10;
+} Entry_822B6490;
+
+typedef struct Arr_822B6490 {
+    Entry_822B6490 **data;
+    int pad[3];
+    int idx;                 /* 0x10 */
+} Arr_822B6490;
+
+struct Self_822B6490 {
+    VFn_822B6490 *vt;
+    int f04, f08, f0c;
+    int f10;
+    int f14, f18;
+    Arr_822B6490 *f1c;
+    int f20, f24;
+    unsigned int f28;
+    unsigned int f2c;
+    int pad30[78];
+    Obj_822B6490 *cur;       /* 0x168 */
+    int f16c;
+};
+
+typedef struct Node_822B6490 {
+    struct Node_822B6490 *left;
+    struct Node_822B6490 *parent;
+    struct Node_822B6490 *right;
+    int pad0c[2];
+    Obj_822B6490 *value;     /* 0x14 */
+} Node_822B6490;
+
+typedef struct Tree_822B6490 {
+    int alloc;
+    Node_822B6490 *head;
+    int size;
+    int unk;
+} Tree_822B6490;
+
+typedef struct Inst_822B6490 {
+    int f0;
+    unsigned char f4;
+} Inst_822B6490;
+
+extern Inst_822B6490 *lbl_832975B0;
+extern Inst_822B6490 *fn_82250A18(void);
+extern unsigned char fn_8288B760(Obj_822B6490 *p);
+extern unsigned char fn_828ACCE8(int a);
+extern unsigned char fn_828AD740(int a);
+extern void fn_828904D8(Obj_822B6490 *p);
+extern int fn_828A12E8(int a);
+extern int fn_8288F948(int a, int b);
+extern void fn_8224E928(Tree_822B6490 *t, int a);
+extern void fn_82248B90(Node_822B6490 **it);
+extern void fn_8224ED20(Node_822B6490 **ret, Tree_822B6490 *t, Node_822B6490 *first, Node_822B6490 *last);
+extern void fn_8265CA20(void *p);
+
+static __forceinline int CurrentEntry_822B6490(Self_822B6490 *self)
 {
-  bool bVar1;
-  bool bVar2;
-  int iVar5;
-  char cVar8;
-  int *piVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int * apuStack_50;
-  unsigned char auStack_40 [4];
-  unsigned int *puStack_3c;
+    return self->f1c->data[self->f1c->idx]->f10;
+}
 
-  iVar5 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar5 = fn_82250A18();
-  }
-  if (*(char *)(iVar5 + 4) == '\0') {
-    return;
-  }
-  if (param_1[0x5a] != 0) {
-    cVar8 = fn_8288B760();
-    if (cVar8 != '\0') {
-      return;
+void fn_822B6490(Self_822B6490 *self)
+{
+    Inst_822B6490 *inst;
+    unsigned char flag;
+    unsigned char c;
+    int t;
+    Obj_822B6490 *p;
+    Node_822B6490 *it;
+    Tree_822B6490 tree;
+
+    inst = lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18();
+    if (inst->f4 == 0) {
+        return;
     }
-    (**(int (***)())(*(int *)param_1[0x5a] + 0x40))();
-    return;
-  }
-  cVar8 = fn_828ACCE8(param_1[4]);
-  if (cVar8 == '\0') {
-    return;
-  }
-  bVar2 = false;
-  cVar8 = fn_828AD740(param_1[4]);
-  bVar1 = *(int *)(*(int *)(((int *)param_1[7])[4] * 4 + *(int *)param_1[7]) + 0x10) == 1;
-  if (cVar8 == '\0') {
-    if (!bVar1) goto LAB_822b6524;
-  }
-  else if (bVar1) goto LAB_822b6524;
-  bVar2 = true;
-LAB_822b6524:
-  if (bVar2) {
-    piVar6 = (int *)(**(int (***)())(*param_1 + 0x1c))(param_1,param_1[4]);
-    if (piVar6 != (int *)0x0) {
-      if (param_1[0x5a] != 0) {
-        *(unsigned int *)(param_1[0x5a] + 0xbc) = 0;
-      }
-      param_1[0x5a] = (int)piVar6;
-      piVar6[0x2f] = (int)param_1;
-      uVar7 = fn_8288B760(param_1[0x5a]);
-      param_1[0x5b] = uVar7 & 0xff;
-      (**(int (***)())(*piVar6 + 0x44))(piVar6);
-      fn_828904D8(piVar6);
-    }
-  }
-  else {
-    iVar5 = param_1[4];
-    uVar3 = (**(int (***)())(*param_1 + 0x20))(param_1);
-    uVar4 = fn_828A12E8(iVar5);
-    uVar3 = fn_8288F948(uVar4,uVar3);
-    fn_8224E928(auStack_40,uVar3);
-    apuStack_50 = (unsigned int *)*puStack_3c;
-    while (apuStack_50 != puStack_3c) {
-      piVar6 = (int *)apuStack_50[5];
-      iVar5 = (**(int (***)())(*piVar6 + 8))(piVar6);
-      iVar5 = (**(int (***)())(*(int *)(iVar5 + 0x48) + 0x3c))();
-      if (iVar5 == param_1[0xb]) {
-        iVar5 = (**(int (***)())(*piVar6 + 8))(piVar6);
-        iVar5 = (**(int (***)())(*(int *)(iVar5 + 0x9c) + 0x3c))();
-        if (iVar5 == param_1[10]) {
-          if (param_1[0x5a] != 0) {
-            *(unsigned int *)(param_1[0x5a] + 0xbc) = 0;
-          }
-          param_1[0x5a] = (int)piVar6;
-          piVar6[0x2f] = (int)param_1;
-          uVar7 = fn_8288B760(param_1[0x5a]);
-          param_1[0x5b] = uVar7 & 0xff;
-          (**(int (***)())(*piVar6 + 0x44))(piVar6);
-          break;
+    if ((int)self->cur == 0) {
+        if (fn_828ACCE8(self->f10) == 0) {
+            return;
         }
-      }
-      fn_82248B90(&apuStack_50);
+        flag = 0;
+        c = fn_828AD740(self->f10);
+        if (c != 0) {
+            if (self->f1c->data[self->f1c->idx]->f10 != 1) {
+                flag = 1;
+            }
+        } else if (self->f1c->data[self->f1c->idx]->f10 == 1) {
+            flag = 1;
+        }
+        if (flag != 0) {
+            p = ((Obj_822B6490 *(*)(Self_822B6490 *, int))self->vt[0x1c / 4])(self, self->f10);
+            if (p != 0) {
+                if (self->cur != 0) {
+                    self->cur->owner = 0;
+                }
+                self->cur = p;
+                p->owner = self;
+                self->f16c = fn_8288B760(self->cur);
+                ((void (*)(Obj_822B6490 *))p->vt[0x44 / 4])(p);
+                fn_828904D8(p);
+            }
+        } else {
+            int a = self->f10;
+            int b = ((int (*)(Self_822B6490 *))self->vt[0x20 / 4])(self);
+            fn_8224E928(&tree, fn_8288F948(fn_828A12E8(a), b));
+            it = tree.head->left;
+            while (tree.head != it) {
+                Sub_822B6490 *s;
+                p = it->value;
+                s = &((Comp_822B6490 *(*)(Obj_822B6490 *))p->vt[0x8 / 4])(p)->a;
+                if (((unsigned int (*)(Sub_822B6490 *))s->vt[0x3c / 4])(s) == self->f2c) {
+                    s = &((Comp_822B6490 *(*)(Obj_822B6490 *))p->vt[0x8 / 4])(p)->b;
+                    if (((unsigned int (*)(Sub_822B6490 *))s->vt[0x3c / 4])(s) == self->f28) {
+                        if (self->cur != 0) {
+                            self->cur->owner = 0;
+                        }
+                        self->cur = p;
+                        p->owner = self;
+                        self->f16c = fn_8288B760(self->cur);
+                        ((void (*)(Obj_822B6490 *))p->vt[0x44 / 4])(p);
+                        break;
+                    }
+                }
+                fn_82248B90(&it);
+            }
+            fn_8224ED20(&it, &tree, tree.head->left, tree.head);
+            fn_8265CA20(tree.head);
+        }
+    } else {
+        if (fn_8288B760(self->cur) == 0) {
+            ((void (*)(Obj_822B6490 *))self->cur->vt[0x40 / 4])(self->cur);
+        }
     }
-    fn_8224ED20(&apuStack_50,auStack_40,*puStack_3c);
-    fn_8288B760(puStack_3c);
-  }
-  return;
 }

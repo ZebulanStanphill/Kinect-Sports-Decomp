@@ -1,23 +1,31 @@
-extern int fn_827AEAC0();
-extern int fn_827AEE00();
-extern int fn_827AFD48();
+typedef struct {
+    unsigned int base;
+    unsigned int f1;
+    unsigned int f2;
+    unsigned int counter;
+    unsigned int f4, f5;
+    unsigned char b0;
+    unsigned char b1;
+} Obj_827AFDE0;
+extern void fn_827AEA98();
+extern unsigned int fn_827AEE00(Obj_827AFDE0 *, unsigned int);
+extern int fn_827AEAC0(Obj_827AFDE0 *, int, unsigned int, unsigned int *, void (*)());
+extern void fn_827AFD48(Obj_827AFDE0 *, int, void *);
 
-
-__int64 fn_827AFDE0(unsigned int *param_1,int param_2)
-
+unsigned int fn_827AFDE0(Obj_827AFDE0 *p, char *q)
 {
-  int iVar2;
-  __int64 lVar1;
-  
-  *(unsigned char *)(param_1 + 6) = 0;
-  *(unsigned char *)((int)param_1 + 0x19) = 0;
-  do {
-    param_1[3] = param_1[3] + 1;
-    iVar2 = fn_827AEE00(param_1);
-  } while (iVar2 != 0);
-  *(unsigned int *)(param_2 + 0x14) = param_1[3];
-  lVar1 = fn_827AEAC0(param_1,0,param_1[1],param_2 + 0x14,0xffffffff827aea98);
-  fn_827AFD48(param_1,lVar1,param_2);
-  return lVar1 * 0x28 + (unsigned __int64)*param_1;
+    unsigned int r;
+    int idx;
+    unsigned int n;
+    p->b0 = 0;
+    p->b1 = 0;
+    do {
+        n = p->counter + 1;
+        p->counter = n;
+        r = fn_827AEE00(p, n);
+    } while (r != 0);
+    *(unsigned int *)(q + 0x14) = p->counter;
+    idx = fn_827AEAC0(p, 0, p->f1, (unsigned int *)(q + 0x14), fn_827AEA98);
+    fn_827AFD48(p, idx, q);
+    return idx * 0x28 + p->base;
 }
-

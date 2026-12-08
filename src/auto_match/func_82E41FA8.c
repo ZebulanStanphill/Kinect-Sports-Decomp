@@ -1,50 +1,51 @@
-unsigned __int64 fn_82E41FA8(int param_1,unsigned int param_2,int *param_3)
+typedef struct { int a, b; } Pair_82E41FA8;
+typedef struct {
+  char pad[0x2ac];
+  unsigned count;
+  unsigned slots[0x80];
+} Obj_82E41FA8;
 
+int fn_82E41FA8(Obj_82E41FA8 *o, unsigned short id, Pair_82E41FA8 *out)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  
-  uVar3 = 0;
-  uVar1 = 0;
-  if (param_3 == (int *)0x0) {
-    return 0xffffffff80004003;
-  }
-  param_2 = param_2 & 0xffff;
-  if (param_2 == 0x80) {
-    *param_3 = 0;
-    uVar2 = 0;
-    param_3[1] = 0;
-    uVar5 = *(unsigned int *)(param_1 + 0x2ac);
-    if (uVar5 == 0) {
-      return uVar1;
-    }
-    piVar4 = (int *)(param_1 + 0x2b0);
-    do {
-      if (*piVar4 != 0) {
-        uVar3 = uVar3 + 1;
-        param_3[1] = *(int *)(*piVar4 + 4) + param_3[1];
-        *param_3 = *(int *)*piVar4 + *param_3;
-        uVar5 = *(unsigned int *)(param_1 + 0x2ac);
-        if (uVar3 == uVar5) {
-          return uVar1;
-        }
-      }
-      uVar2 = uVar2 + 1;
-      piVar4 = piVar4 + 1;
-    } while (uVar2 < uVar5);
-    return uVar1;
-  }
-  if (param_2 < 0x80) {
-    piVar4 = *(int **)((param_2 + 0xac) * 4 + param_1);
-    if (piVar4 != (int *)0x0) {
-      *param_3 = *piVar4;
-      param_3[1] = piVar4[1];
-      return uVar1;
-    }
-  }
-  return 0xffffffff80070057;
-}
+  int hr = 0;
+  unsigned n = 0;
+  unsigned i;
+  unsigned *p;
+  unsigned s, t;
+  int ob, oa;
 
+  if (out == 0) {
+    hr = 0x80004003;
+  } else if (id == 0x80) {
+    out->a = 0;
+    i = 0;
+    out->b = 0;
+    if (o->count != 0) {
+      p = &o->slots[0];
+      do {
+        t = *p;
+      if (t != 0) {
+          n++;
+          ob = out->b;
+          oa = out->a;
+          out->b = ((Pair_82E41FA8 *)t)->b + ob;
+          out->a = ((Pair_82E41FA8 *)*p)->a + oa;
+          if (n == o->count) break;
+        }
+        i++;
+        p++;
+      } while (i < o->count);
+    }
+  } else {
+    if (id <= 0x7f) {
+      s = o->slots[id];
+      if (s != 0) {
+        out->a = ((Pair_82E41FA8 *)s)->a;
+        out->b = ((Pair_82E41FA8 *)s)->b;
+        return hr;
+      }
+    }
+    return 0x80070057;
+  }
+  return hr;
+}

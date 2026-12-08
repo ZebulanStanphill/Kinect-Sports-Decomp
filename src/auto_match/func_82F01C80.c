@@ -1,142 +1,67 @@
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82F68CC0();
-extern unsigned int lbl_821610DC;
-extern unsigned int lbl_821610E0;
-extern unsigned int lbl_821610E4;
-extern unsigned int lbl_821610E8;
+#include <string.h>
 
+int abs(int value);
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern void *fn_8265C940(int size, unsigned int tag);
+extern void fn_8265C990(void *block, unsigned int tag);
 
-void fn_82F01C80(unsigned __int64 param_1,int param_2,int param_3,__int64 param_4)
+extern const int lbl_821610D8[4];
+extern const int lbl_821610E8[20];
 
+/* Edge-preserving horizontal smoothing of each row of an 8-bit image, in place. */
+void fn_82F01C80(void *self, unsigned char *image, int width, int rows)
 {
-  unsigned char *pbVar1;
-  unsigned char *puVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned char *puVar8;
-  int iVar9;
-  unsigned __int64 uVar7;
-  int iVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned char *puVar13;
-  
-  puVar2 = (unsigned char *)fn_8265C940(param_3,0x248c8000);
-  if (puVar2 != (unsigned char *)0x0) {
-    if (0 < (int)param_4) {
-      iVar12 = param_3 + -3;
-      puVar13 = (unsigned char *)(param_2 + 1);
-      do {
-        *puVar2 = puVar13[-1];
-        puVar2[1] = *puVar13;
-        puVar2[2] = puVar13[1];
-        if (iVar12 < param_3) {
-          iVar4 = param_3 - iVar12;
-          puVar8 = puVar2 + iVar12;
-          do {
-            *puVar8 = (puVar13 + (-1 - (int)puVar2))[(int)puVar8];
-            puVar8 = puVar8 + 1;
-            iVar4 = iVar4 + -1;
-          } while (iVar4 != 0);
-        }
-        iVar4 = 3;
-        if (3 < iVar12) {
-          iVar9 = param_3 + -6;
-          puVar8 = puVar13 + -4;
-          do {
-            pbVar1 = puVar2 + iVar4;
-            uVar6 = 0x800;
-            uVar3 = (unsigned __int64)(unsigned char)(puVar13 + (-1 - (int)puVar2))[(int)pbVar1];
-            uVar5 = uVar3 - (unsigned char)puVar8[iVar4];
-            uVar11 = (unsigned __int64)((int)uVar5 >> 0x1f);
-            uVar7 = uVar3 * 0x800;
-            uVar11 = (uVar5 ^ uVar11) - uVar11;
-            if ((int)uVar11 < 0x14) {
-              uVar7 = (__int64)
-                      (int)((__int64)lbl_821610E4 *
-                           (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2))) *
-                      (__int64)(int)(unsigned int)(unsigned char)puVar8[iVar4] + uVar7;
-              uVar6 = (__int64)lbl_821610E4 *
-                      (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2)) + 0x800;
-            }
-            uVar5 = uVar3 - (unsigned char)puVar8[iVar4 + 1];
-            uVar11 = (unsigned __int64)((int)uVar5 >> 0x1f);
-            uVar11 = (uVar5 ^ uVar11) - uVar11;
-            if ((int)uVar11 < 0x14) {
-              uVar7 = (__int64)
-                      (int)((__int64)lbl_821610E0 *
-                           (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2))) *
-                      (__int64)(int)(unsigned int)(unsigned char)puVar8[iVar4 + 1] + uVar7;
-              uVar6 = (__int64)lbl_821610E0 *
-                      (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2)) + uVar6;
-            }
-            uVar5 = uVar3 - (unsigned char)puVar8[iVar4 + 2];
-            uVar11 = (unsigned __int64)((int)uVar5 >> 0x1f);
-            uVar11 = (uVar5 ^ uVar11) - uVar11;
-            if ((int)uVar11 < 0x14) {
-              uVar7 = (__int64)
-                      (int)((__int64)lbl_821610DC *
-                           (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2))) *
-                      (__int64)(int)(unsigned int)(unsigned char)puVar8[iVar4 + 2] + uVar7;
-              uVar6 = (__int64)lbl_821610DC *
-                      (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2)) + uVar6;
-            }
-            uVar5 = uVar3 - (unsigned char)puVar8[iVar4 + 4];
-            uVar11 = (unsigned __int64)((int)uVar5 >> 0x1f);
-            uVar11 = (uVar5 ^ uVar11) - uVar11;
-            if ((int)uVar11 < 0x14) {
-              uVar7 = (__int64)
-                      (int)((__int64)lbl_821610DC *
-                           (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2))) *
-                      (__int64)(int)(unsigned int)(unsigned char)puVar8[iVar4 + 4] + uVar7;
-              uVar6 = (__int64)lbl_821610DC *
-                      (__int64)*(int *)(&lbl_821610E8 + (int)((uVar11 & 0xffffffff) << 2)) + uVar6;
-            }
-            uVar3 = uVar3 - (unsigned char)(puVar13 + 1)[iVar4];
-            uVar5 = (unsigned __int64)((int)uVar3 >> 0x1f);
-            uVar5 = (uVar3 ^ uVar5) - uVar5;
-            if ((int)uVar5 < 0x14) {
-              uVar7 = (__int64)
-                      (int)((__int64)lbl_821610E0 *
-                           (__int64)*(int *)(&lbl_821610E8 + (int)((uVar5 & 0xffffffff) << 2))) *
-                      (__int64)(int)(unsigned int)(unsigned char)(puVar13 + 1)[iVar4] + uVar7;
-              uVar6 = (__int64)lbl_821610E0 *
-                      (__int64)*(int *)(&lbl_821610E8 + (int)((uVar5 & 0xffffffff) << 2)) + uVar6;
-            }
-            if ((int)uVar6 < 1) {
-              *pbVar1 = (puVar13 + (-1 - (int)puVar2))[(int)pbVar1];
-            }
-            else {
-              iVar10 = (int)uVar7 / (int)uVar6;
-              trapWord(6,uVar6,0);
-              trapWord(5,uVar6 & ~(((uVar7 & 0x7fffffff) << 1 | (uVar7 & 0xffffffff) >> 0x1f) - 1),
-                       0xffff);
-              if (iVar10 < 0) {
-                *pbVar1 = 0;
-              }
-              else {
-                if (0xff < iVar10) {
-                  iVar10 = 0xff;
-                }
-                *pbVar1 = (unsigned char)iVar10;
-              }
-            }
-            iVar4 = iVar4 + 1;
-            iVar9 = iVar9 + -1;
-          } while (iVar9 != 0);
-        }
-        fn_82F68CC0(puVar13 + -1,puVar2,param_3);
-        param_4 = param_4 + -1;
-        puVar13 = puVar13 + param_3;
-      } while (param_4 != 0);
-    }
-    fn_8265C990(puVar2,0x248c8000);
-  }
-  return;
-}
+    unsigned char *buffer;
+    unsigned char *row;
+    int y;
+    int x;
+    int center;
+    int sum;
+    int weight;
+    int result;
+    int k;
+    int value;
+    int diff;
+    int w;
 
+    buffer = (unsigned char *)fn_8265C940(width, 0x248C8000);
+    if (buffer == 0)
+        return;
+    row = image;
+    for (y = 0; y < rows; y++) {
+        buffer[0] = row[0];
+        buffer[1] = row[1];
+        buffer[2] = row[2];
+        for (x = width - 3; x < width; x++) {
+            buffer[x] = row[x];
+        }
+        for (x = 3; x < width - 3; x++) {
+            center = row[x];
+            sum = center << 11;
+            weight = 0x800;
+            for (k = -3; k < 3; k++) {
+                if (k != 0) {
+                    value = row[x + k];
+                    diff = abs(center - value);
+                    if (diff < 20) {
+                        w = lbl_821610D8[abs(k)] * lbl_821610E8[diff];
+                        sum += w * value;
+                        weight += w;
+                    }
+                }
+            }
+            if (weight > 0) {
+                result = sum / weight;
+                if (result < 0)
+                    buffer[x] = 0;
+                else
+                    buffer[x] = result > 255 ? 255 : result;
+            } else {
+                buffer[x] = center;
+            }
+        }
+        memcpy(row, buffer, width);
+        row += width;
+    }
+    fn_8265C990(buffer, 0x248C8000);
+}

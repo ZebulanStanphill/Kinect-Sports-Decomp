@@ -1,119 +1,138 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_440;
-extern int fn_82265420();
-extern int fn_822676A0();
-extern int fn_82267890();
-extern int fn_82267E00();
-extern int fn_82268470();
-extern int fn_822689B8();
-extern int fn_82522ED8();
-extern int fn_82537458();
-extern int fn_82537B80();
-extern int fn_8265C9E0();
-extern int fn_8265CA20();
-extern int fn_82A1C0F0();
-extern int fn_82A1E658();
-extern int fn_82A1E740();
-extern int fn_82A81B88();
-extern int fn_82A81CD0();
+typedef struct Request_822686B0 {
+    unsigned int kind;
+    char reserved04[8];
+    void *handle;
+    char reserved10[12];
+    unsigned int status;
+    void *pending;
+    void *memory;
+    unsigned int count;
+    unsigned int capacity;
+} Request_822686B0;
 
+typedef struct Asset_822686B0 {
+    char reserved[0xd0];
+    void *data;
+    char reservedD4[0x1c];
+} Asset_822686B0;
 
-void fn_822686B0(unsigned __int64 param_1,int param_2)
+typedef struct Player_822686B0 {
+    char reserved[0x68];
+    unsigned int mode;
+    void *config;
+    char settings[16];
+} Player_822686B0;
 
+typedef struct Loader_822686B0 {
+    Asset_822686B0 assets[3];
+    char reserved2d0[0x2b0];
+    float weights[3];
+    char reserved58c[0x34];
+    Player_822686B0 *player;
+    char reserved5c4[0x18];
+    char queue[0x40];
+    Request_822686B0 *requests[3];
+    int state;
+} Loader_822686B0;
+
+extern char lbl_832760C0[];
+extern void *fn_8265C9E0(unsigned int);
+extern void fn_8265CA20(void *);
+extern void *fn_82265420(void *, Asset_822686B0 *, void *, void *, unsigned int);
+extern void fn_822676A0(Player_822686B0 *, void *, Asset_822686B0 *);
+extern void fn_82267890(Player_822686B0 *, float);
+extern void fn_82267E00(Player_822686B0 *, unsigned int, float);
+extern void fn_82268470(Loader_822686B0 *);
+extern void fn_822689B8(Loader_822686B0 *);
+extern void fn_82522ED8(void *);
+extern unsigned char fn_82537458(void *, int);
+extern void *fn_82537B80(Request_822686B0 *);
+extern unsigned int fn_82A1C0F0(Request_822686B0 *);
+extern unsigned int fn_82A1E0B8(void *);
+extern unsigned int fn_82A1E740(Request_822686B0 *, unsigned int *, int);
+extern unsigned int fn_82A81B88(unsigned char, void *, void *, unsigned int);
+extern unsigned char fn_82A81CD0(unsigned int, unsigned int);
+
+static __forceinline unsigned char Poll(Request_822686B0 *request)
 {
-  int *piVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar6;
-  unsigned __int64 uVar4;
-  int iVar7;
-  unsigned __int64 uVar5;
-  char cVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  int *piVar11;
-  unsigned char auStack_440 [1088];
-  
-  if (*(int *)(param_2 + 0x628) == 1) {
-    cVar8 = fn_82537458(param_2 + 0x5dc,0);
-    if (cVar8 != '\0') {
-      fn_822689B8(param_2);
-      fn_82268470(param_2);
+    if (request->pending != 0) {
+        unsigned int result = fn_82A1E740(request, 0, 0);
+        if (result == 0x3e4) {
+            return 0;
+        }
+        request->status = result;
     }
-  }
-  else if (*(int *)(param_2 + 0x628) == 2) {
-    bVar3 = true;
-    uVar9 = 0;
-    piVar11 = (int *)(param_2 + 0x61c);
-    iVar10 = param_2;
-    do {
-      iVar7 = *piVar11;
-      if (iVar7 != 0) {
-        if (*(int *)(iVar7 + 0x20) == 0) {
-LAB_82268734:
-          bVar2 = true;
-        }
-        else {
-          iVar6 = fn_82A1E740(iVar7,0,0);
-          if (iVar6 != 0x3e4) {
-            *(int *)(iVar7 + 0x1c) = iVar6;
-            goto LAB_82268734;
-          }
-          bVar2 = false;
-        }
-        if (bVar2) {
-          uVar4 = fn_82537B80(*piVar11);
-          *(int *)(iVar10 + 0xd0) = (int)uVar4;
-          if (((uVar4 & 0xffffffff) == 0) ||
-             (iVar7 = fn_82A81CD0(uVar4,0xffffffff832760c0), iVar7 != 0)) {
-            fn_82A81B88(3,1,auStack_440,0);
-            *(unsigned char **)(iVar10 + 0xd0) = auStack_440;
-          }
-          iVar7 = *(int *)(param_2 + 0x5c0);
-          uVar4 = fn_8265C9E0(0x640);
-          if ((uVar4 & 0xffffffff) == 0) {
-            uVar5 = 0;
-          }
-          else {
-            uVar5 = fn_82265420(uVar4,iVar10,*(unsigned int *)(iVar7 + 0x6c),iVar7 + 0x70,
-                                  *(unsigned int *)(iVar7 + 0x68));
-          }
-          fn_822676A0(iVar7,uVar5,iVar10);
-          fn_82267E00((double)(float)piVar11[-0x27],*(unsigned int *)(param_2 + 0x5c0),uVar9);
-          piVar1 = (int *)*piVar11;
-          if (piVar1 != (int *)0x0) {
-            if (piVar1[8] != 0) {
-              if (*piVar1 == 0x3e5) {
-                fn_82A1C0F0(piVar1);
-              }
-              fn_82522ED8(piVar1[8]);
-            }
-            fn_82A1E658(piVar1[3]);
-            if (piVar1[9] != 0) {
-              fn_8265CA20();
-            }
-            piVar1[9] = 0;
-            piVar1[10] = 0;
-            piVar1[0xb] = 0;
-            fn_8265CA20(piVar1);
-          }
-          *piVar11 = 0;
-        }
-        else {
-          bVar3 = false;
-        }
-      }
-      uVar9 = uVar9 + 1;
-      piVar11 = piVar11 + 1;
-      iVar10 = iVar10 + 0xf0;
-    } while ((uVar9 & 0xffffffff) < 3);
-    if (bVar3) {
-      *(unsigned int *)(param_2 + 0x628) = 3;
-    }
-  }
-  fn_82267890(param_1,*(unsigned int *)(param_2 + 0x5c0));
-  return;
+    return 1;
 }
 
+static __forceinline void Release(Request_822686B0 *request)
+{
+    if (request == 0) {
+        return;
+    }
+    if (request->pending != 0) {
+        if (request->kind == 0x3e5) {
+            fn_82A1C0F0(request);
+        }
+        fn_82522ED8(request->pending);
+    }
+    fn_82A1E0B8(request->handle);
+    if (request->memory != 0) {
+        fn_8265CA20(request->memory);
+    }
+    request->memory = 0;
+    request->count = 0;
+    request->capacity = 0;
+    fn_8265CA20(request);
+}
+
+void fn_822686B0(Loader_822686B0 *self, float elapsed)
+{
+    switch (self->state) {
+    case 2: {
+        unsigned int i;
+        int finished = 1;
+        char fallback[1000];
+
+        for (i = 0; i < 3; ++i) {
+            if (self->requests[i] != 0) {
+                if (Poll(self->requests[i])) {
+                    Asset_822686B0 *asset = &self->assets[i];
+                    Player_822686B0 *player;
+                    void *memory;
+                    void *object;
+
+                    asset->data = fn_82537B80(self->requests[i]);
+                    if (asset->data == 0 ||
+                        fn_82A81CD0((unsigned int)asset->data, (unsigned int)lbl_832760C0) != 0) {
+                        fn_82A81B88(3, (void *)1, fallback, 0);
+                        asset->data = fallback;
+                    }
+                    player = self->player;
+                    memory = fn_8265C9E0(0x640);
+                    object = memory
+                                 ? fn_82265420(memory, asset, player->config, player->settings, player->mode)
+                                 : 0;
+                    fn_822676A0(player, object, asset);
+                    fn_82267E00(self->player, i, self->weights[i]);
+                    Release(self->requests[i]);
+                    self->requests[i] = 0;
+                } else {
+                    finished = 0;
+                }
+            }
+        }
+        if (finished) {
+            self->state = 3;
+        }
+        break;
+    }
+    case 1:
+        if (fn_82537458(self->queue, 0)) {
+            fn_822689B8(self);
+            fn_82268470(self);
+        }
+        break;
+    }
+    fn_82267890(self->player, elapsed);
+}

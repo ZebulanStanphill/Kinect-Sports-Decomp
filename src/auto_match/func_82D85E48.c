@@ -1,188 +1,234 @@
-#define TBLr 0
-extern unsigned int *auStack_70;
-extern int fn_82CE4118();
-extern int fn_82CE5410();
-extern int fn_82D40590();
-extern int fn_82D8F620();
-extern int fn_82DA6530();
-extern int fn_82DA6A58();
-extern int fn_82DA6BA8();
-extern int fn_82DACAE8();
-extern int fn_82DAD8A8();
-extern int fn_830885D0();
-extern unsigned int iStack_44;
-extern unsigned int iStack_50;
-extern unsigned int iStack_54;
-extern unsigned int iStack_60;
-extern unsigned int lbl_8202CF7C;
+typedef struct MonStream_82D85E48 {
+    unsigned int pad0;
+    unsigned int *cur;
+    unsigned int pad8;
+    unsigned int *end;
+} MonStream_82D85E48;
+
+struct Alloc_82D85E48;
+typedef struct AllocVt_82D85E48 {
+    void (*f0)(void);
+    void (*f1)(void);
+    void (*f2)(void);
+    void (*f3)(void);
+    void (*free)(struct Alloc_82D85E48 *self, void *p, int n, int elemSize);
+} AllocVt_82D85E48;
+
+typedef struct Alloc_82D85E48 {
+    AllocVt_82D85E48 *vt;
+} Alloc_82D85E48;
+
+typedef struct StackMem_82D85E48 {
+    char *cur;
+    int pad[3];
+    Alloc_82D85E48 *alloc;
+} StackMem_82D85E48;
+
+typedef struct Collidable_82D85E48 {
+    int shape;
+    int pad[4];
+    int handle[2];
+} Collidable_82D85E48;
+
+struct Entity_82D85E48;
+typedef struct EntityVt_82D85E48 {
+    void (*f0)(void);
+    void (*f1)(void);
+    void (*f2)(void);
+    void (*f3)(void);
+    void (*f4)(void);
+    void (*f5)(struct Entity_82D85E48 *self);
+} EntityVt_82D85E48;
+
+typedef struct Entity_82D85E48 {
+    EntityVt_82D85E48 *vt;          /* 0x00 */
+    unsigned short memSizeAndFlags; /* 0x04 */
+    unsigned short pad6;
+    int pad8[2];                    /* 0x08 */
+    Collidable_82D85E48 collidable; /* 0x10 */
+    int pad2c;                      /* 0x2c */
+    char sub30[0x24];               /* 0x30 */
+    void *field54;                  /* 0x54 */
+} Entity_82D85E48;
+
+struct Sim_82D85E48;
+typedef struct SimVt_82D85E48 {
+    void (*f[8])(void);
+    void (*f20)(struct Sim_82D85E48 *self, Entity_82D85E48 **e, int n, void *world, int flag);
+} SimVt_82D85E48;
+typedef struct Sim_82D85E48 { SimVt_82D85E48 *vt; } Sim_82D85E48;
+
+typedef struct LocalArray_82D85E48 {
+    void **data;
+    int size;
+    int cap;
+    void **local;
+} LocalArray_82D85E48;
+
+struct BroadPhase_82D85E48;
+typedef struct BroadPhaseVt_82D85E48 {
+    void (*f[8])(void);
+    void (*f20)(struct BroadPhase_82D85E48 *self, LocalArray_82D85E48 *h, LocalArray_82D85E48 *p);
+} BroadPhaseVt_82D85E48;
+typedef struct BroadPhase_82D85E48 { BroadPhaseVt_82D85E48 *vt; } BroadPhase_82D85E48;
+
+typedef struct World_82D85E48 {
+    char pad0[8];
+    Sim_82D85E48 *sim;            /* 0x08 */
+    char padC[0x58 - 0x0c];
+    BroadPhase_82D85E48 *bp;      /* 0x58 */
+    char pad5C[0x64 - 0x5c];
+    void *dispatcher;             /* 0x64 */
+    char pad68[0x88 - 0x68];
+    void *pendingOps;             /* 0x88 */
+    int pending8C;                /* 0x8c */
+    int pending90;                /* 0x90 */
+    int lockCount;                /* 0x94 */
+    int pad98;
+    unsigned char blocked;        /* 0x9c */
+    char pad9D[3];
+    int padA0;
+    int modeA4;                   /* 0xa4 */
+    char padA8[0x338 - 0xa8];
+    int querySize;                /* 0x338 */
+} World_82D85E48;
+
+typedef struct Op_82D85E48 {
+    unsigned char type;
+    Entity_82D85E48 **entities;
+    unsigned short num;
+} Op_82D85E48;
+
 extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_68;
+void *KeTlsGetValue(unsigned int);
+unsigned __int64 __mftb(void);
+StackMem_82D85E48 *fn_82CE5410(void);
+void fn_82CE4118(Entity_82D85E48 *);
+void fn_82D40590(void *);
+void fn_82D8F620(World_82D85E48 *, Entity_82D85E48 *);
+void fn_82DA6530(void *, Op_82D85E48 *);
+void fn_82DA6A58(void *);
+void fn_82DA6BA8(void *);
+void fn_82DACAE8(Entity_82D85E48 *);
+void fn_82DAD8A8(World_82D85E48 *, Entity_82D85E48 *);
+void fn_830885D0(void *, void **, int);
 
+#define TIMER_SPLIT(name) \
+    { \
+        MonStream_82D85E48 *s = (MonStream_82D85E48 *)KeTlsGetValue(lbl_8323B4A0); \
+        if (s->cur < s->end) { \
+            unsigned int *h = s->cur; \
+            h[0] = (unsigned int)(name); \
+            h[1] = (unsigned int)__mftb(); \
+            s->cur = h + 3; \
+        } \
+    }
 
-void fn_82D85E48(int param_1,int *param_2,unsigned int param_3)
-
+static __forceinline void LocalArray_init_82D85E48(LocalArray_82D85E48 *a, int n, int elemSize)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  int *piVar8;
-  unsigned char auStack_70 [4];
-  int *piStack_6c;
-  unsigned short uStack_68;
-  struct { int first; unsigned int second; } stack_pair_60;
+    StackMem_82D85E48 *m;
+    char *mem;
+    a->data = 0;
+    a->size = 0;
+    a->cap = 0x80000000;
+    m = fn_82CE5410();
+    mem = m->cur;
+    m->cur = mem + ((n * elemSize + 0x7f) & ~0x7f);
+    a->data = (void **)mem;
+    a->local = (void **)mem;
+    a->cap = n | 0x80000000;
+}
 
-  unsigned int uStack_58;
-  int iStack_54;
-  struct { int first; unsigned int second; } stack_pair_50;
-
-  unsigned int uStack_48;
-  int iStack_44;
-
-  if (0 < (int)param_3) {
-    if (*(int *)(param_1 + 0x94) == 0) {
-      *(unsigned int *)(param_1 + 0x94) = 1;
-      iVar4 = KeTlsGetValue(lbl_8323B4A0);
-      puVar1 = *(unsigned int **)(iVar4 + 4);
-      if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-        *puVar1 = "LtRemEntities";
-        puVar1[3] = "StInit+CallBck";
-        uVar2 = TBLr;
-        puVar1[1] = (int)uVar2;
-        *(unsigned int **)(iVar4 + 4) = puVar1 + 4;
-      }
-      (**(int (***)())(**(int **)(param_1 + 8) + 0x20))
-                (*(int **)(param_1 + 8),param_2,param_3,param_1,1);
-      stack_pair_60.first = 0;
-      stack_pair_60.second = 0;
-      uStack_58 = 0x80000000;
-      piVar5 = (int *)fn_82CE5410();
-      uStack_58 = param_3 | 0x80000000;
-      piVar8 = param_2 + param_3;
-      stack_pair_60.first = *piVar5;
-      *piVar5 = (param_3 * 4 + 0x7f & 0xffffff80) + stack_pair_60.first;
-      uVar6 = stack_pair_60.second;
-      uVar3 = stack_pair_60.second;
-      for (piVar5 = param_2; piVar5 != piVar8; piVar5 = piVar5 + 1) {
-        stack_pair_60.second = uVar3;
-        if (*(int *)(*piVar5 + 0x10) != 0) {
-          *(int *)(uVar6 * 4 + stack_pair_60.first) = *piVar5 + 0x24;
-          uVar6 = uVar3 + 1;
-          stack_pair_60.second = uVar6;
-        }
-        uVar3 = stack_pair_60.second;
-      }
-      stack_pair_60.second = 0;
-      iStack_54 = stack_pair_60.first;
-      if (uVar6 != 0) {
-        stack_pair_60.second = uVar3;
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = "StBroadPhase";
-          uVar2 = TBLr;
-          puVar1[1] = (int)uVar2;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-        stack_pair_50.first = 0;
-        stack_pair_50.second = 0;
-        uStack_48 = 0x80000000;
-        uVar6 = *(unsigned int *)(param_1 + 0x338);
-        piVar5 = (int *)fn_82CE5410();
-        uStack_48 = uVar6 | 0x80000000;
-        stack_pair_50.first = *piVar5;
-        *piVar5 = (uVar6 * 8 + 0x7f & 0xffffff80) + stack_pair_50.first;
-        iStack_44 = stack_pair_50.first;
-        (**(int (***)())(**(int **)(param_1 + 0x58) + 0x20))
-                  (*(int **)(param_1 + 0x58),&stack_pair_60.first,&stack_pair_50.first);
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = "StDelAgents";
-          uVar2 = TBLr;
-          puVar1[1] = (int)uVar2;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-        fn_830885D0(*(unsigned int *)(param_1 + 100),stack_pair_50.first,stack_pair_50.second);
-        iVar4 = iStack_44;
-        stack_pair_50.second = -(unsigned int)(stack_pair_50.first != iStack_44) & stack_pair_50.second;
-        piVar5 = (int *)fn_82CE5410();
-        *piVar5 = iVar4;
-        iVar4 = fn_82CE5410();
-        stack_pair_50.second = 0;
-        if ((uStack_48 & 0x80000000) == 0) {
-          (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x10))
-                    (*(int **)(iVar4 + 0x10),stack_pair_50.first,uStack_48 & 0x3fffffff,8);
-        }
-        stack_pair_50.first = 0;
-        uStack_48 = 0x80000000;
-      }
-      iVar4 = iStack_54;
-      stack_pair_60.second = -(unsigned int)(stack_pair_60.first != iStack_54) & stack_pair_60.second;
-      piVar5 = (int *)fn_82CE5410();
-      *piVar5 = iVar4;
-      iVar4 = fn_82CE5410();
-      stack_pair_60.second = 0;
-      if ((uStack_58 & 0x80000000) == 0) {
-        (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x10))
-                  (*(int **)(iVar4 + 0x10),stack_pair_60.first,uStack_58 & 0x3fffffff,4);
-      }
-      stack_pair_60.first = 0;
-      uStack_58 = 0x80000000;
-      iVar4 = KeTlsGetValue(lbl_8323B4A0);
-      puVar1 = *(unsigned int **)(iVar4 + 4);
-      if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-        *puVar1 = "StRemoveCb";
-        uVar2 = TBLr;
-        puVar1[1] = (int)uVar2;
-        *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-      }
-      for (; param_2 != piVar8; param_2 = param_2 + 1) {
-        fn_82DAD8A8(param_1,*param_2);
-        fn_82DACAE8(*param_2);
-        fn_82D8F620(param_1,*param_2);
-        if (*(int *)(*param_2 + 0x54) != 0) {
-          fn_82D40590(*param_2 + 0x30);
-        }
-        if (*(short *)((int *)*param_2 + 1) == 0) {
-          (**(int (***)())(*(int *)*param_2 + 0x14))();
-        }
-        fn_82CE4118(*param_2);
-      }
-      iVar4 = KeTlsGetValue(lbl_8323B4A0);
-      puVar1 = *(unsigned int **)(iVar4 + 4);
-      if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-        *puVar1 = &lbl_8202CF7C;
-        uVar2 = TBLr;
-        puVar1[1] = (int)uVar2;
-        *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-      }
-      lVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x94) - 1;
-      *(int *)(param_1 + 0x94) = (int)lVar7;
-      if ((lVar7 == 0) && (*(char *)(param_1 + 0x9c) == '\0')) {
-        if (*(int *)(param_1 + 0x8c) != 0) {
-          *(unsigned int *)(param_1 + 0x8c) = 0;
-          fn_82DA6BA8(*(unsigned int *)(param_1 + 0x88));
-        }
-        if ((*(int *)(param_1 + 0xa4) == 1) && (*(int *)(param_1 + 0x90) != 0)) {
-          *(unsigned int *)(param_1 + 0x90) = 0;
-          fn_82DA6A58(*(unsigned int *)(param_1 + 0x88));
-        }
-      }
+static __forceinline void LocalArray_destroy_82D85E48(LocalArray_82D85E48 *a, int elemSize)
+{
+    void **local = a->local;
+    Alloc_82D85E48 *al;
+    a->size = (local != a->data) ? a->size : 0;
+    fn_82CE5410()->cur = (char *)local;
+    al = fn_82CE5410()->alloc;
+    a->size = 0;
+    if ((a->cap & (int)0x80000000) == 0) {
+        al->vt->free(al, a->data, a->cap & 0x3fffffff, elemSize);
     }
-    else {
-      uStack_68 = (unsigned short)param_3;
-      auStack_70[0] = 7;
-      piStack_6c = param_2;
-      fn_82DA6530(*(unsigned int *)(param_1 + 0x88),auStack_70);
+    a->data = 0;
+    a->cap = 0x80000000;
+}
+
+void fn_82D85E48(World_82D85E48 *world, Entity_82D85E48 **entities, int n)
+{
+    Entity_82D85E48 **end;
+    Entity_82D85E48 **p;
+    LocalArray_82D85E48 handles;
+    LocalArray_82D85E48 pairs;
+
+    if (n < 1) {
+        return;
     }
-  }
-  return;
+    if (world->lockCount != 0) {
+        Op_82D85E48 op;
+        op.type = 7;
+        op.entities = entities;
+        op.num = (unsigned short)n;
+        fn_82DA6530(world->pendingOps, &op);
+        return;
+    }
+    world->lockCount = 1;
+    {
+        MonStream_82D85E48 *s = (MonStream_82D85E48 *)KeTlsGetValue(lbl_8323B4A0);
+        if (s->cur < s->end) {
+            unsigned int *h = s->cur;
+            h[0] = (unsigned int)"LtRemEntities";
+            h[3] = (unsigned int)"StInit+CallBck";
+            h[1] = (unsigned int)__mftb();
+            s->cur = h + 4;
+        }
+    }
+    world->sim->vt->f20(world->sim, entities, n, world, 1);
+
+    LocalArray_init_82D85E48(&handles, n, 4);
+
+    end = entities + n;
+    for (p = entities; p != end; p++) {
+        Collidable_82D85E48 *c = &(*p)->collidable;
+        if (c->shape != 0) {
+            handles.data[handles.size] = &c->handle;
+            handles.size++;
+        }
+    }
+
+    if (handles.size != 0) {
+        TIMER_SPLIT("StBroadPhase");
+        LocalArray_init_82D85E48(&pairs, world->querySize, 8);
+        world->bp->vt->f20(world->bp, &handles, &pairs);
+        TIMER_SPLIT("StDelAgents");
+        fn_830885D0(world->dispatcher, pairs.data, pairs.size);
+        LocalArray_destroy_82D85E48(&pairs, 8);
+    }
+    LocalArray_destroy_82D85E48(&handles, 4);
+
+    TIMER_SPLIT("StRemoveCb");
+    for (; entities != end; entities++) {
+        fn_82DAD8A8(world, *entities);
+        fn_82DACAE8(*entities);
+        fn_82D8F620(world, *entities);
+        if ((*entities)->field54 != 0) {
+            fn_82D40590((*entities)->sub30);
+        }
+        if ((*entities)->memSizeAndFlags == 0) {
+            (*entities)->vt->f5(*entities);
+        }
+        fn_82CE4118(*entities);
+    }
+    TIMER_SPLIT("lt");
+
+    if (--world->lockCount == 0 && world->blocked == 0) {
+        if (world->pending8C != 0) {
+            world->pending8C = 0;
+            fn_82DA6BA8(world->pendingOps);
+        }
+        if (world->modeA4 == 1 && world->pending90 != 0) {
+            world->pending90 = 0;
+            fn_82DA6A58(world->pendingOps);
+        }
+    }
 }

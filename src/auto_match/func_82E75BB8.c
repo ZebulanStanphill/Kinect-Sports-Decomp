@@ -1,79 +1,70 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sample_82E75BB8 Sample_82E75BB8;
 
-extern void fn_82E50BE8();
-extern int fn_82E73540();
-extern int fn_82E74F58();
-extern int fn_82E758E0();
+typedef struct SampleVtbl_82E75BB8 {
+    void (*Destroy)(Sample_82E75BB8 *self, int free); /* 0x00 */
+} SampleVtbl_82E75BB8;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+struct Sample_82E75BB8 {
+    SampleVtbl_82E75BB8 *vt;
+};
 
-int fn_82E75BB8(undefined8 param_1,ulonglong param_2,longlong param_3,int *param_4,
-               undefined4 *param_5)
+typedef struct Stream_82E75BB8 {
+    char reserved00[8];
+    __int64 startTime; /* 0x08 */
+    char reserved10[4];
+    unsigned short streamNumber; /* 0x14 */
+} Stream_82E75BB8;
 
+extern int fn_82E74F58(Stream_82E75BB8 *self, void *source, __int64 offset, __int64 *duration);
+extern int fn_82E758E0(Stream_82E75BB8 *self, void *source, __int64 offset, unsigned __int64 *position,
+                       unsigned int *flags, unsigned int *size);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern Sample_82E75BB8 *fn_82E73540(void *memory, void *source, unsigned __int64 time,
+                                    unsigned __int64 position, unsigned short streamNumber,
+                                    unsigned char flags, int size);
+
+int fn_82E75BB8(Stream_82E75BB8 *self, void *source, __int64 offset, Sample_82E75BB8 **sample, int *created)
 {
-  undefined4 *puVar1;
-  int iVar3;
-  ulonglong uVar2;
-  int iVar4;
-  ulonglong uStack_60;
-  undefined4 auStack_58 [2];
-  undefined8 auStack_50 [2];
-  
-  if ((((param_2 & 0xffffffff) == 0) || (param_4 == (int *)0x0)) || (param_5 == (undefined4 *)0x0))
-  {
-    iVar3 = -0x7fffbffd;
-  }
-  else {
-    *param_4 = 0;
-    *param_5 = 0;
-    uStack_60 = 0;
-    iVar3 = fn_82E74F58((void *)param_1,(void *)param_2,param_3,&uStack_60);
-    if (-1 < iVar3) {
-      auStack_50[0] = 0;
-      auStack_58[0] = 0;
-      uStack_60 = uStack_60 & 0xffffffff;
-      iVar3 = fn_82E758E0(param_1,param_2,param_3,auStack_50,&uStack_60,auStack_58);
-      if (-1 < iVar3) {
-        uVar2 = 0x40;
-        fn_82E50BE8(0x40,0);
-        if ((uVar2 & 0xffffffff) == 0) {
-          iVar4 = 0;
-        }
-        else {
-          iVar4 = fn_82E73540();
-        }
-        *param_4 = iVar4;
-        if (iVar4 != 0) {
-          *param_5 = 1;
-          return iVar3;
-        }
-        iVar3 = -0x7ff8fff2;
-      }
+    int hr;
+    __int64 time;
+
+    if (source == 0 || sample == 0 || created == 0)
+        return 0x80004003;
+    *sample = 0;
+    *created = 0;
+    {
+        __int64 duration = 0;
+
+        hr = fn_82E74F58(self, source, offset, &duration);
+        if (hr < 0)
+            goto fail;
+        time = duration / 10000 + self->startTime;
     }
-    puVar1 = (undefined4 *)*param_4;
-    if (puVar1 != (undefined4 *)0x0) {
-      (**(code **)*puVar1)(puVar1,1);
+    {
+        unsigned __int64 position = 0;
+        unsigned int size = 0;
+        unsigned int flags = 0;
+
+        hr = fn_82E758E0(self, source, offset, &position, &flags, &size);
+        if (hr < 0)
+            goto fail;
+        {
+            void *memory = fn_82E50BE8(0x40, 0, 0, 0, 0);
+
+            *sample = memory != 0 ? fn_82E73540(memory, source, time, position, self->streamNumber,
+                                                (unsigned char)flags, size)
+                                  : 0;
+            if (*sample == 0)
+                hr = 0x8007000e;
+            else
+                *created = 1;
+        }
     }
-    *param_4 = 0;
-  }
-  return iVar3;
+fail:
+    if (hr < 0) {
+        if (*sample != 0)
+            (*sample)->vt->Destroy(*sample, 1);
+        *sample = 0;
+    }
+    return hr;
 }

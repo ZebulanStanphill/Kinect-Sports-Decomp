@@ -1,34 +1,67 @@
-extern int fn_82A41B80();
-extern unsigned int lbl_82089670;
+typedef struct Link_82A41D10 {
+    int pad0;
+    struct Link_82A41D10 *next; /* 0x4 */
+} Link_82A41D10;
 
+typedef struct Pool_82A41D10 {
+    Link_82A41D10 *head; /* 0x00 */
+    char *cursor;        /* 0x04 */
+    int storage[4];      /* 0x08 */
+    int f18;             /* 0x18 */
+    int f1c;             /* 0x1c */
+    int f20;             /* 0x20 */
+    int count;           /* 0x24 */
+} Pool_82A41D10;
 
-unsigned int * fn_82A41D10(unsigned int *param_1)
+typedef struct Slot_82A41D10 {
+    char data[0xf0];
+} Slot_82A41D10;
 
+typedef struct Obj_82A41D10 {
+    int f0;                  /* 0x0000 */
+    void *vtbl;              /* 0x0004 */
+    char pad8[0x1c];
+    int f24;                 /* 0x0024 */
+    Slot_82A41D10 slots[64]; /* 0x0028 */
+    Pool_82A41D10 pool;      /* 0x3c28 */
+} Obj_82A41D10;
+
+extern void fn_82A41B80(Slot_82A41D10 *slot);
+extern char lbl_82089670[];
+
+static void InitPool(Pool_82A41D10 *pool)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  *param_1 = 0;
-  puVar2 = param_1 + 10;
-  param_1[1] = &lbl_82089670;
-  lVar3 = 0x3f;
-  param_1[9] = 0;
-  do {
-    fn_82A41B80(puVar2);
-    lVar3 = lVar3 + -1;
-    puVar2 = puVar2 + 0x3c;
-  } while (-1 < lVar3);
-  param_1[0xf0a] = 0;
-  param_1[0xf10] = 0;
-  param_1[0xf11] = 0;
-  param_1[0xf13] = 1;
-  param_1[0xf0b] = param_1 + 0xf0c;
-  param_1[0xf12] = 0;
-  param_1[0xf0c] = 0;
-  iVar1 = param_1[0xf0b];
-  *(unsigned int *)(iVar1 + 8) = param_1[0xf0a];
-  param_1[0xf0a] = iVar1 + 4;
-  return param_1;
+    pool->cursor = (char *)pool->storage;
+    pool->count = 1;
+    pool->f18 = 0;
+    pool->f1c = 0;
+    pool->f20 = 0;
+    *(int *)pool->cursor = 0;
 }
 
+static void PushFree(Pool_82A41D10 *pool)
+{
+    Link_82A41D10 *link = (Link_82A41D10 *)(pool->cursor + 4);
+
+    link->next = pool->head;
+    pool->head = link;
+}
+
+/* Constructor: 64 slots and a free list seeded with one inline slot. */
+Obj_82A41D10 *fn_82A41D10(Obj_82A41D10 *self)
+{
+    Slot_82A41D10 *slot = self->slots;
+    int i;
+
+    self->f0 = 0;
+    self->vtbl = lbl_82089670;
+    self->f24 = 0;
+    for (i = 63; i >= 0; i--) {
+        fn_82A41B80(slot);
+        slot++;
+    }
+    self->pool.head = 0;
+    InitPool(&self->pool);
+    PushFree(&self->pool);
+    return self;
+}

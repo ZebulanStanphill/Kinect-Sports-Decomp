@@ -1,96 +1,61 @@
-void fn_82F093D0(int param_1,unsigned __int64 param_2,int param_3)
-
+/* 8x4 inverse transform: 8-point rows from a transposed coefficient block, then 4-point columns. */
+void fn_82F093D0(short *dst, int unused, const short *src)
 {
-  short *psVar1;
-  short *psVar2;
-  short *psVar3;
-  short sVar4;
-  unsigned __int64 uVar5;
-  short sVar6;
-  short sVar7;
-  unsigned __int64 uVar8;
-  short sVar9;
-  short sVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  short *psVar15;
-  unsigned short *puVar16;
-  short sVar17;
-  short sVar18;
-  short sVar19;
-  short sVar20;
-  __int64 lVar21;
-  
-  puVar16 = (unsigned short *)(param_1 + -2);
-  psVar15 = (short *)(param_3 + 0x2e);
-  lVar21 = 4;
-  do {
-    psVar1 = psVar15 + -0x17;
-    sVar4 = psVar15[-0x13];
-    sVar6 = psVar15[-3];
-    uVar11 = (unsigned __int64)sVar4;
-    psVar2 = psVar15 + -7;
-    sVar7 = psVar15[5];
-    sVar10 = psVar15[-0xb];
-    psVar3 = psVar15 + -0xf;
-    uVar5 = (unsigned __int64)sVar6;
-    psVar15 = psVar15 + 1;
-    uVar13 = (unsigned __int64)sVar7;
-    uVar8 = (unsigned __int64)sVar10;
-    sVar18 = *psVar1 * 0xc + 4;
-    sVar17 = ((short)((uVar8 & 0xffffffff) << 4) - sVar10) +
-             sVar6 + (short)((uVar5 & 0xffffffff) << 3) +
-             (short)(((uVar11 & 0x3fffffff) * 4 + uVar13 & 0xffffffff) << 2);
-    sVar9 = *psVar2 * 0xc + sVar18;
-    sVar18 = sVar18 + *psVar2 * -0xc;
-    sVar19 = (short)((uVar5 + (uVar8 & 0x3fffffff) * -4 & 0xffffffff) << 2) +
-             sVar4 + (short)((uVar11 & 0xffffffff) << 3) +
-             ((short)((uVar13 & 0xffffffff) << 4) - sVar7);
-    uVar14 = (unsigned __int64)*psVar3;
-    sVar4 = (((short)((uVar11 & 0xffffffff) << 4) - sVar4) -
-            (sVar7 + (short)((uVar13 & 0xffffffff) << 3))) -
-            (short)(((uVar5 & 0x3fffffff) * 4 + uVar8 & 0xffffffff) << 2);
-    uVar12 = (unsigned __int64)*psVar15;
-    sVar20 = (((short)((uVar5 & 0xffffffff) << 4) - sVar6) -
-             (sVar10 + (short)((uVar8 & 0xffffffff) << 3))) +
-             (short)((uVar11 + (uVar13 & 0x3fffffff) * -4 & 0xffffffff) << 2);
-    sVar6 = (short)((uVar14 + (uVar14 & 0x7fffffff) * 2 & 0xffffffff) << 1) -
-            (short)((uVar12 & 0xffffffff) << 4);
-    sVar7 = sVar6 + sVar18;
-    sVar18 = sVar18 - sVar6;
-    sVar6 = (short)((uVar14 & 0xffffffff) << 4) +
-            (short)((uVar12 + (uVar12 & 0x7fffffff) * 2 & 0xffffffff) << 1);
-    sVar10 = sVar6 + sVar9;
-    sVar9 = sVar9 - sVar6;
-    puVar16[1] = (short)((int)sVar10 + (int)sVar17 >> 3);
-    puVar16[2] = (short)((int)sVar7 + (int)sVar4 >> 3);
-    puVar16[3] = (short)((int)sVar18 + (int)sVar19 >> 3);
-    puVar16[4] = (short)((int)sVar9 + (int)sVar20 >> 3);
-    puVar16[5] = (short)((int)sVar9 - (int)sVar20 >> 3);
-    puVar16[6] = (short)((int)sVar18 - (int)sVar19 >> 3);
-    puVar16[7] = (short)((int)sVar7 - (int)sVar4 >> 3);
-    puVar16 = puVar16 + 8;
-    *puVar16 = (short)((int)sVar10 - (int)sVar17 >> 3);
-    lVar21 = lVar21 + -1;
-  } while (lVar21 != 0);
-  puVar16 = (unsigned short *)(param_1 + 0x2e);
-  lVar21 = 8;
-  do {
-    sVar6 = puVar16[-7] + puVar16[-0x17];
-    sVar4 = puVar16[-0x17] - puVar16[-7];
-    sVar10 = (sVar6 + 4) * 8 + (sVar6 >> 1);
-    sVar6 = puVar16[1] * 5 + puVar16[-0xf] * 0xb;
-    sVar7 = (sVar4 + 4) * 8 + (sVar4 >> 1);
-    sVar4 = puVar16[-0xf] * 5 + puVar16[1] * -0xb;
-    puVar16[-0x17] = (short)((int)sVar10 + (int)sVar6 >> 6);
-    puVar16[-0xf] = (short)((int)sVar7 + (int)sVar4 >> 6);
-    puVar16[-7] = (short)((int)sVar7 - (int)sVar4 >> 6);
-    puVar16 = puVar16 + 1;
-    *puVar16 = (short)((int)sVar10 - (int)sVar6 >> 6);
-    lVar21 = lVar21 + -1;
-  } while (lVar21 != 0);
-  return;
-}
+    const short *in = src;
+    short *out = dst;
+    int i;
 
+    for (i = 0; i < 4; i++) {
+        short x0 = in[0];
+        short x1 = in[4];
+        short x2 = in[8];
+        short x3 = in[12];
+        short x4 = in[16];
+        short x5 = in[20];
+        short x6 = in[24];
+        short x7 = in[28];
+        short base = 12 * x0 + 4;
+        short even0 = base + 12 * x4;
+        short even1 = base - 12 * x4;
+        short odd0 = 16 * x1 + 15 * x3 + 9 * x5 + 4 * x7;
+        short odd1 = 15 * x1 - 4 * x3 - 16 * x5 - 9 * x7;
+        short odd2 = 9 * x1 - 16 * x3 + 4 * x5 + 15 * x7;
+        short odd3 = 4 * x1 - 9 * x3 + 15 * x5 - 16 * x7;
+        short rot1 = 6 * x2 - 16 * x6;
+        short rot0 = 16 * x2 + 6 * x6;
+        short sum0 = even0 + rot0;
+        short sum1 = even1 + rot1;
+        short sum2 = even1 - rot1;
+        short sum3 = even0 - rot0;
+
+        out[0] = (short)((sum0 + odd0) >> 3);
+        out[1] = (short)((sum1 + odd1) >> 3);
+        out[2] = (short)((sum2 + odd2) >> 3);
+        out[3] = (short)((sum3 + odd3) >> 3);
+        out[4] = (short)((sum3 - odd3) >> 3);
+        out[5] = (short)((sum2 - odd2) >> 3);
+        out[6] = (short)((sum1 - odd1) >> 3);
+        out[7] = (short)((sum0 - odd0) >> 3);
+        in++;
+        out += 8;
+    }
+    out = dst;
+    for (i = 0; i < 8; i++) {
+        short r3 = out[24];
+        short r0 = out[0];
+        short r2 = out[16];
+        short r1 = out[8];
+        short sum = r2 + r0;
+        short diff = r0 - r2;
+        short even0 = (sum + 4) * 8 + (sum >> 1);
+        short odd0 = r3 * 5 + r1 * 11;
+        short even1 = (diff + 4) * 8 + (diff >> 1);
+        short odd1 = r1 * 5 - r3 * 11;
+
+        out[0] = (short)((even0 + odd0) >> 6);
+        out[8] = (short)((even1 + odd1) >> 6);
+        out[16] = (short)((even1 - odd1) >> 6);
+        out[24] = (short)((even0 - odd0) >> 6);
+        out++;
+    }
+}

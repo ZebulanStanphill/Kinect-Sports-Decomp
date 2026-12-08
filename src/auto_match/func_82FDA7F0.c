@@ -1,57 +1,43 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern const float lbl_8216C698;
+extern const float lbl_8216E498[99];
 
-extern unsigned int DAT_8216e49c;
-extern unsigned int lbl_8216E498;
+typedef struct Effect_82FDA7F0 {
+    int unknown00;
+    float param0;          /* 0x04 */
+    float param1;          /* 0x08 */
+    float param2;          /* 0x0c */
+    float gain;            /* 0x10 */
+    unsigned char enabled; /* 0x14 */
+} Effect_82FDA7F0;
 
-undefined8 fn_82FDA7F0(int param_1,undefined4 *param_2)
-
+static __forceinline float AsFloat(unsigned int bits)
 {
-  float fVar1;
-  ulonglong uVar2;
-  int iStack_c;
-  
-  if (param_2 == (undefined4 *)0x0) {
-    return 0x1f;
-  }
-  *(undefined4 *)(param_1 + 4) = *param_2;
-  *(undefined4 *)(param_1 + 8) = param_2[1];
-  *(undefined4 *)(param_1 + 0xc) = param_2[2];
-  fVar1 = (float)param_2[3];
-  if (fVar1 <= -96.3) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-    *(undefined1 *)(param_1 + 0x14) = *(undefined1 *)(param_2 + 4);
+    return *(float *)&bits;
+}
+
+int fn_82FDA7F0(Effect_82FDA7F0 *self, const unsigned int *parameters)
+{
+    const unsigned int *p;
+    float decibels;
+
+    if (parameters == 0) {
+        return 0x1f;
+    }
+    p = parameters;
+    self->param0 = AsFloat(*p++);
+    self->param1 = AsFloat(*p++);
+    self->param2 = AsFloat(*p++);
+    decibels = AsFloat(*p++);
+    if (decibels <= lbl_8216C698) {
+        self->gain = 0.0f;
+    } else if (decibels >= 0.0f) {
+        self->gain = 1.0f;
+    } else {
+        float position = decibels + 97.0f;
+        unsigned int index = (unsigned int)position;
+        float fraction = position - (float)index;
+        self->gain = lbl_8216E498[index] * (1.0f - fraction) + lbl_8216E498[index + 1] * fraction;
+    }
+    self->enabled = *(const unsigned char *)p;
     return 1;
-  }
-  if (0.0 <= fVar1) {
-    *(undefined4 *)(param_1 + 0x10) = 0x3f800000;
-    *(undefined1 *)(param_1 + 0x14) = *(undefined1 *)(param_2 + 4);
-    return 1;
-  }
-  uVar2 = (ulonglong)(fVar1 + 97.0);
-  iStack_c = (int)uVar2;
-  fVar1 = (fVar1 + 97.0) - (float)(uVar2 & 0xffffffff);
-  *(float *)(param_1 + 0x10) =
-       *(float *)(&lbl_8216E498 + iStack_c * 4) * (1.0 - fVar1) +
-       *(float *)(&DAT_8216e49c + iStack_c * 4) * fVar1;
-  *(undefined1 *)(param_1 + 0x14) = *(undefined1 *)(param_2 + 4);
-  return 1;
 }

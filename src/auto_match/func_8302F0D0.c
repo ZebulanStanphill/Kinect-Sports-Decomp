@@ -1,76 +1,90 @@
-extern char cRam83264328;
-extern int fn_82FB03A0();
-extern int fn_8300C838();
-extern int fn_8300C870();
-extern int fn_8302EE08();
-extern int fn_8302EE80();
+typedef struct {
+    unsigned int *begin;
+    unsigned int *end;
+} Vec_8302F0D0;
 
+typedef struct Node_8302F0D0 {
+    struct Node_8302F0D0 *next;
+    unsigned int id;
+    char data[4];
+} Node_8302F0D0;
 
-unsigned __int64 fn_8302F0D0(int *param_1)
+typedef struct Self_8302F0D0 Self_8302F0D0;
+typedef struct {
+    char pad[0x8c];
+    void (*rollback)(Self_8302F0D0 *self);
+} SelfVtbl_8302F0D0;
 
+struct Self_8302F0D0 {
+    SelfVtbl_8302F0D0 *vt;
+    char pad4[0xa8];
+    char setAC[8];
+    unsigned int stage;
+    int argB8;
+    int argBC;
+    int unkC0;
+    Node_8302F0D0 *list;
+};
+
+typedef struct {
+    char pad[0x1c];
+    unsigned char enabled;
+} Globals_8302F0D0;
+
+extern Globals_8302F0D0 lbl_8326430C;
+extern int fn_82FB03A0(void);
+extern Vec_8302F0D0 *fn_8300C838(void *set, int a, int b);
+extern int fn_8300C870(void *set, int a, int b);
+extern int fn_8302EE08(Self_8302F0D0 *self, void *data);
+extern void fn_8302EE80(Self_8302F0D0 *self, void *data);
+
+static __forceinline unsigned int *find_8302F0D0(unsigned int *first, unsigned int *last, unsigned int val)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  int *piVar4;
-  int *piVar5;
-  unsigned int *puVar6;
-  
-  if (cRam83264328 == '\0') {
-    uVar3 = fn_82FB03A0();
-  }
-  else {
-    uVar3 = 1;
-    if (param_1[0x2d] == 0) {
-      piVar4 = (int *)fn_8300C838(param_1 + 0x2b,param_1[0x2f],param_1[0x2e]);
-      if (piVar4 == (int *)0x0) {
-        uVar3 = 0x34;
-      }
-      else {
-        puVar6 = (unsigned int *)param_1[0x31];
-        if (puVar6 != (unsigned int *)0x0) {
-          do {
-            piVar1 = (int *)piVar4[1];
-            piVar5 = (int *)*piVar4;
-            if (piVar5 != piVar1) {
-              do {
-                if (*piVar5 == puVar6[1]) break;
-                piVar5 = piVar5 + 1;
-              } while (piVar5 != piVar1);
-              if (piVar5 != piVar1) {
-                uVar3 = fn_8302EE08(param_1,puVar6 + 2);
-              }
-            }
-            if ((int)uVar3 != 1) {
-              for (puVar2 = (unsigned int *)param_1[0x31]; puVar2 != puVar6;
-                  puVar2 = (unsigned int *)*puVar2) {
-                piVar1 = (int *)piVar4[1];
-                piVar5 = (int *)*piVar4;
-                if (piVar5 != piVar1) {
-                  do {
-                    if (*piVar5 == puVar2[1]) break;
-                    piVar5 = piVar5 + 1;
-                  } while (piVar5 != piVar1);
-                  if (piVar5 != piVar1) {
-                    fn_8302EE80(param_1,puVar2 + 2);
-                  }
-                }
-              }
-            }
-            puVar6 = (unsigned int *)*puVar6;
-          } while (puVar6 != (unsigned int *)0x0);
-          if ((int)uVar3 != 1) {
-            return uVar3;
-          }
+    for (; first != last; first++) {
+        if (*first == val) {
+            break;
         }
-        param_1[0x2d] = param_1[0x2d] + 1;
-        uVar3 = fn_8300C870(param_1 + 0x2b,param_1[0x2f],param_1[0x2e]);
-        if ((int)uVar3 != 1) {
-          (**(int (***)())(*param_1 + 0x8c))(param_1);
-        }
-      }
     }
-  }
-  return uVar3;
+    return first;
 }
 
+int fn_8302F0D0(Self_8302F0D0 *self)
+{
+    int result;
+    Vec_8302F0D0 *v;
+    Node_8302F0D0 *n;
+    Node_8302F0D0 *m;
+    if (lbl_8326430C.enabled == 0) {
+        return fn_82FB03A0();
+    }
+    result = 1;
+    if (self->stage == 0) {
+        v = fn_8300C838(self->setAC, self->argBC, self->argB8);
+        if (v != 0) {
+            for (n = self->list; n != 0; n = n->next) {
+                unsigned int id = n->id;
+                if (find_8302F0D0(v->begin, v->end, id) != v->end) {
+                    result = fn_8302EE08(self, n->data);
+                }
+                if (result != 1) {
+                    for (m = self->list; m != n; m = m->next) {
+                        unsigned int id2 = m->id;
+                        if (find_8302F0D0(v->begin, v->end, id2) != v->end) {
+                            fn_8302EE80(self, m->data);
+                        }
+                    }
+                }
+            }
+            if (result == 1) {
+                self->stage++;
+                result = fn_8300C870(self->setAC, self->argBC, self->argB8);
+                if (result != 1) {
+                    self->vt->rollback(self);
+                }
+            }
+        } else {
+            result = 0x34;
+        }
+    }
+    return result;
+}

@@ -1,76 +1,90 @@
-#define true 1
-extern int fn_82641518();
-extern int fn_82645110();
+/* Writes the fetch constants selected by a 64-bit mask into the command
+ * stream: each run of set bits becomes one packet of six words per constant,
+ * copied inline when it fits or through fn_82641518 otherwise; a closing
+ * two-packet marker follows. */
+typedef struct FetchConstant_82641DA0 {
+    unsigned __int64 words[3];
+} FetchConstant_82641DA0;
 
+typedef struct Stream_82641DA0 {
+    char pad000[0x30];
+    unsigned int *current;        /* 0x030 */
+    unsigned int *end;            /* 0x034 */
+    unsigned int *limit;          /* 0x038 */
+    char pad03C[0x444];
+    unsigned int fetch[1];        /* 0x480 */
+} Stream_82641DA0;
 
-void fn_82641DA0(__int64 param_1,unsigned __int64 param_2)
+extern unsigned int *fn_82641518(Stream_82641DA0 *self, unsigned int *out, unsigned int command,
+                                 const unsigned int *source, unsigned int count, int stride);
+extern unsigned int *fn_82645110(Stream_82641DA0 *self);
 
+static __forceinline void WriteFetchConstants(Stream_82641DA0 *self, unsigned __int64 mask, unsigned int command,
+                                                const unsigned int *source)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  
-  iVar1 = (int)param_1;
-  uVar4 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x30);
-  lVar8 = 0x4800;
-  lVar12 = param_1 + 0x47c;
-  do {
-    while( true ) {
-      lVar7 = LZCOUNT(param_2);
-      param_2 = param_2 << lVar7;
-      lVar10 = lVar7 * 6 + lVar8;
-      lVar9 = LZCOUNT(~param_2);
-      lVar11 = lVar9 * 6;
-      lVar12 = lVar7 * 0x18 + lVar12;
-      if (((lVar11 + 5) * 4 + uVar4 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar1 + 0x34)) break;
-      uVar4 = fn_82641518(param_1,uVar4,lVar10,lVar12,lVar11,6);
-      param_2 = param_2 << lVar9;
-      lVar12 = lVar9 * 0x18 + lVar12;
-      lVar8 = lVar11 + lVar10;
-      if (param_2 == 0) {
-        *(int *)(iVar1 + 0x30) = (int)uVar4;
-        if ((unsigned __int64)*(unsigned int *)(iVar1 + 0x38) < (uVar4 & 0xffffffff)) {
-          uVar4 = fn_82645110(param_1);
+    unsigned int *out;
+    unsigned int skip;
+    unsigned int run;
+    unsigned int count;
+    unsigned int start;
+    unsigned __int64 word0;
+    unsigned __int64 word1;
+    unsigned __int64 word2;
+
+    out = self->current;
+    source--;
+    for (;;) {
+        skip = _CountLeadingZeros64(mask);
+        mask <<= skip;
+        source += skip * 6;
+        start = skip * 6 + command;
+        run = _CountLeadingZeros64(~mask);
+        count = run * 6;
+        if (out + count + 5 >= self->end) {
+            out = fn_82641518(self, out, start, source, count, 6);
+            mask <<= run;
+            source += count;
+            command = count + start;
+            if (mask == 0) {
+                self->current = out;
+                if (out > self->limit) {
+                    out = fn_82645110(self);
+                }
+                *++out = 0x25000;
+                *++out = 0;
+                *++out = 0;
+                *++out = 0;
+                self->current = out;
+                return;
+            }
+        } else {
+            out[1] = 0x80000000;
+            command = count + start;
+            out = (unsigned int *)((char *)out + ((unsigned int)out & 7));
+            *++out = ((count - 1) << 16) | start;
+            do {
+                word0 = *(const unsigned __int64 *)(source + 1);
+                word1 = *(const unsigned __int64 *)(source + 3);
+                word2 = *(const unsigned __int64 *)(source + 5);
+                mask <<= 1;
+                source += 6;
+                *(unsigned __int64 *)(out + 1) = word0;
+                *(unsigned __int64 *)(out + 3) = word1;
+                *(unsigned __int64 *)(out + 5) = word2;
+                out += 6;
+                run--;
+            } while (run);
+            if (mask == 0) {
+                break;
+            }
         }
-        iVar2 = (int)uVar4;
-        *(unsigned int *)(iVar2 + 4) = 0x25000;
-        *(unsigned int *)(iVar2 + 8) = 0;
-        *(unsigned int *)(iVar2 + 0xc) = 0;
-        *(unsigned int *)(iVar2 + 0x10) = 0;
-        *(unsigned int **)(iVar1 + 0x30) = (unsigned int *)(iVar2 + 0x10);
-        return;
-      }
     }
-    *(unsigned int *)((int)uVar4 + 4) = 0x80000000;
-    lVar8 = lVar11 + lVar10;
-    uVar4 = (uVar4 & 7) + uVar4 + 4;
-    *(unsigned int *)uVar4 = (unsigned int)((lVar11 - 1U & 0xffffffff) << 0x10) | (unsigned int)lVar10;
-    do {
-      iVar2 = (int)lVar12;
-      lVar9 = lVar9 + -1;
-      uVar6 = *(unsigned __int64 *)(iVar2 + 0xc);
-      param_2 = param_2 << 1;
-      uVar5 = *(unsigned __int64 *)(iVar2 + 0x14);
-      lVar12 = lVar12 + 0x18;
-      iVar3 = (int)uVar4;
-      *(unsigned __int64 *)(iVar3 + 4) = *(unsigned __int64 *)(iVar2 + 4);
-      *(unsigned __int64 *)(iVar3 + 0xc) = uVar6;
-      *(unsigned __int64 *)(iVar3 + 0x14) = uVar5;
-      uVar4 = uVar4 + 0x18;
-    } while (lVar9 != 0);
-  } while (param_2 != 0);
-  *(int *)(iVar1 + 0x30) = iVar3 + 0x28;
-  *(unsigned __int64 *)(iVar3 + 0x1c) = 0x2500000000000;
-  *(unsigned __int64 *)(iVar3 + 0x24) = 0x2500000000000;
-  return;
+    self->current = out + 4;
+    *(unsigned __int64 *)(out + 1) = 0x0002500000000000;
+    *(unsigned __int64 *)(out + 3) = 0x0002500000000000;
 }
 
+void fn_82641DA0(Stream_82641DA0 *self, unsigned __int64 mask)
+{
+    WriteFetchConstants(self, mask, 0x4800, self->fetch);
+}

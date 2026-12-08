@@ -1,32 +1,29 @@
-extern unsigned int *auStack_820;
-extern int fn_8229F688();
-extern int fn_82358FD8();
-extern int fn_8229F688();
-extern int fn_822A02D8();
-extern int fn_82358FD8();
-extern unsigned int iStack_824;
-extern unsigned int iStack_828;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Caption_8229B0E0 {
+    int pad0[3];
+    int *movie; /* 0x0c */
+    int pad10[3];
+    int strings; /* 0x1c */
+} Caption_8229B0E0;
 
+extern void fn_822A02D8(float seconds, int *minutes, int *wholeSeconds, int *hundredths);
+extern void fn_8229F758(int *movie, float a, float b, float c, int d);
+extern void fn_8229F858(int *movie, int value);
+extern void fn_82358FD8(int strings, unsigned short *out, int size, const char *id);
+extern void fn_8229F688(int *movie, unsigned short *text, int flags);
 
-void fn_8229B0E0(double param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void fn_8229B0E0(Caption_8229B0E0 *self, float addedTime, int value)
 {
-  int iVar1;
-  __int64 lStack_830;
-  int iStack_828;
-  int iStack_824;
-  unsigned char auStack_820 [2040];
+    int minutes;
+    int seconds;
+    int hundredths;
+    unsigned short text[0x400];
 
-  if (param_1 <= (double)ltcg_pool_0_0f) {
-    fn_82358FD8(*(unsigned int *)(param_2 + 0x1c),auStack_820,0x400,0xffffffff821aae0c);
-    fn_8229F688(*(unsigned int *)(param_2 + 0xc),auStack_820,0);
-  }
-  else {
-    iVar1 = fn_822A02D8(param_2,&iStack_824,&iStack_828,&lStack_830);
-    lStack_830 = (__int64)iStack_828;
-    fn_82358FD8((double)(__int64)iStack_824,(double)lStack_830,*(unsigned int *)(iVar1 + 0xc));
-    fn_8229F688(*(unsigned int *)(param_2 + 0xc),param_4);
-  }
-  return;
+    if (addedTime > 0.0f) {
+        fn_822A02D8(addedTime, &minutes, &seconds, &hundredths);
+        fn_8229F758(self->movie, (float)minutes, (float)seconds, 0.0f, 0);
+        fn_8229F858(self->movie, value);
+    } else {
+        fn_82358FD8(self->strings, text, 0x400, "caption_addedtime");
+        fn_8229F688(self->movie, text, 0);
+    }
 }

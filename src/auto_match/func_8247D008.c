@@ -1,75 +1,56 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+// Kinect Sports retail 4D5308C9, function 0x8247D008 (372 bytes).
+// Guest warning prompt (fn_82480E80 shape): for mode 1, loads the title, content, "yes" and "no"
+// strings and creates the 0x434-byte message box with fn_8247D180 as its callback; otherwise just
+// sets the owner's flag at +0x78.
 
-extern unsigned int DAT_83276730;
-extern int fn_8229DCA8();
-extern int fn_82528BF8();
-extern void fn_8265C9E0();
-extern unsigned int lbl_821A8C90;
-extern int memset();
+typedef struct G_8247D008 { int pad0; int pad4; int h8; } G_8247D008;
+typedef struct Owner_8247D008 {
+    char pad0[0x74];
+    void *dialog;
+    int flag;
+    int value;
+} Owner_8247D008;
+typedef struct Request_8247D008 {
+    int mode;
+    int pad4;
+    int pad8;
+    int value;
+    Owner_8247D008 *owner;
+} Request_8247D008;
+typedef struct New_8247D008 { char pad[0x41c]; void *vt; char pad2[0x14]; } New_8247D008;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+extern unsigned short lbl_820E975C;
+extern G_8247D008 lbl_83276728;
+extern char lbl_821A8C90[];
+extern void fn_82528BF8(int, const char *, void *, int, int, int);
+extern void *fn_8265C9E0(int);
+extern void fn_8247D180(void);
+extern void fn_8229DCA8(void *, void *, void *, void *, void *, void (*)(void), void *, int, int);
 
-void fn_8247D008(int *param_1)
-
+void fn_8247D008(Request_8247D008 *r)
 {
-  int iVar1;
-  longlong lVar2;
-  undefined2 uStack_e20;
-  undefined1 auStack_e1e [510];
-  undefined2 uStack_c20;
-  undefined1 auStack_c1e [510];
-  undefined2 uStack_a20;
-  undefined1 auStack_a1e [510];
-  undefined2 uStack_820;
-  undefined1 auStack_81e [2046];
-  
-  iVar1 = param_1[4];
-  uStack_c20 = 0;
-  memset(auStack_c1e,0,0x1fe);
-  uStack_820 = 0;
-  memset(auStack_81e,0,0x7fe);
-  uStack_e20 = 0;
-  memset(auStack_e1e,0,0x1fe);
-  uStack_a20 = 0;
-  memset(auStack_a1e,0,0x1fe);
-  if (*param_1 == 1) {
-    fn_82528BF8(DAT_83276730,"guest_warning_title",&uStack_c20,0x100,0,1);
-    fn_82528BF8(DAT_83276730,"guest_warning_content",&uStack_820,0x400,0,1);
-    fn_82528BF8(DAT_83276730,"yes",&uStack_e20,0x100,0,1);
-    fn_82528BF8(DAT_83276730,"no",&uStack_a20,0x100,0,1);
-    lVar2 = 0x434;
-    *(int *)(iVar1 + 0x7c) = param_1[3];
-    fn_8265C9E0(0x434);
-    if (lVar2 == 0) {
-      lVar2 = 0;
+    Owner_8247D008 *owner = r->owner;
+    unsigned short title[0x100] = { lbl_820E975C };
+    unsigned short content[0x400] = { lbl_820E975C };
+    unsigned short yes[0x100] = { lbl_820E975C };
+    unsigned short no[0x100] = { lbl_820E975C };
+    New_8247D008 *n;
+
+    if (r->mode == 1) {
+        fn_82528BF8(lbl_83276728.h8, "guest_warning_title", title, 0x100, 0, 1);
+        fn_82528BF8(lbl_83276728.h8, "guest_warning_content", content, 0x400, 0, 1);
+        fn_82528BF8(lbl_83276728.h8, "yes", yes, 0x100, 0, 1);
+        fn_82528BF8(lbl_83276728.h8, "no", no, 0x100, 0, 1);
+        owner->value = r->value;
+        n = (New_8247D008 *)fn_8265C9E0(0x434);
+        if (n != 0) {
+            n->vt = lbl_821A8C90;
+            fn_8229DCA8(n, title, content, yes, no, fn_8247D180, owner, 1, 0);
+        } else {
+            n = 0;
+        }
+        owner->dialog = n;
+    } else {
+        owner->flag = 1;
     }
-    else {
-      *(undefined ***)((int)lVar2 + 0x41c) = &lbl_821A8C90;
-      fn_8229DCA8(lVar2,&uStack_c20,&uStack_820,&uStack_e20,&uStack_a20,0xffffffff8247d180,iVar1,1);
-    }
-    *(int *)(iVar1 + 0x74) = (int)lVar2;
-  }
-  else {
-    *(undefined4 *)(iVar1 + 0x78) = 1;
-  }
-  return;
 }

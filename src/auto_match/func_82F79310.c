@@ -1,55 +1,48 @@
-extern unsigned int *auStack_a0;
-extern int fn_82F78938();
-extern int fn_82F78D40();
-extern int fn_82F78F98();
-extern int fn_82F78FE0();
-extern int fn_82F79028();
-extern int fn_82F79400();
-extern unsigned int lbl_831BC2A4;
-extern unsigned int stack0x00000020;
-extern unsigned int stack0x00000030;
-extern unsigned int stack0x0000003c;
-extern unsigned int uStack00000020;
-extern unsigned int uStack00000030;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_70;
+typedef struct FpValue_82F79310 {
+    double value; /* 0x00 */
+    char pad8[8];
+    unsigned int valid : 1; /* 0x10 */
+    unsigned int format : 4;
+    char pad14[0xc];
+} FpValue_82F79310;
 
+typedef struct FpRecord_82F79310 {
+    unsigned int flags;        /* 0x00 */
+    unsigned int cause;        /* 0x04 */
+    unsigned int enable;       /* 0x08 */
+    unsigned int status;       /* 0x0c */
+    FpValue_82F79310 operand1; /* 0x10 */
+    FpValue_82F79310 operand2; /* 0x30 */
+    FpValue_82F79310 result;   /* 0x50 */
+} FpRecord_82F79310;
 
-unsigned __int64
-fn_82F79310(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
+extern int lbl_831BC2A4;
+extern int fn_82F78D40(unsigned int flags, double *result, unsigned int control);
+extern void fn_82F78938(FpRecord_82F79310 *record, unsigned int *control, unsigned int flags, int opcode,
+                        double *arg1, double *result, int arg);
+extern int fn_82F78FE0(unsigned int flags);
+extern void fn_82F78F98(int type);
+extern double fn_82F79028(int type, int opcode, double arg1, double arg2, double retval,
+                          unsigned int control);
+extern int _ctrlfp(unsigned int control, unsigned int mask);
 
+double fn_82F79310(unsigned int flags, int opcode, double arg1, double arg2, double result,
+                   unsigned int control)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned __int64 in_r8;
-  unsigned __int64 uStack00000020;
-  unsigned __int64 uStack00000030;
-  unsigned int uStack0000003c;
-  unsigned char auStack_a0 [48];
-  unsigned __int64 uStack_70;
-  unsigned int uStack_60;
-  
-  uStack0000003c = (unsigned int)in_r8;
-  uStack00000020 = param_1;
-  uStack00000030 = param_3;
-  iVar2 = fn_82F78D40(param_4,&stack0x00000030,in_r8);
-  if (iVar2 == 0) {
-    uStack_60 = uStack_60 & 0x7ffffff | 0x88000000;
-    uStack_70 = param_2;
-    fn_82F78938(auStack_a0,&stack0x0000003c,param_4,param_5,&stack0x00000020,&stack0x00000030,0)
-    ;
-    in_r8 = (unsigned __int64)uStack0000003c;
-  }
-  uVar1 = fn_82F78FE0(param_4);
-  if ((lbl_831BC2A4 == 0) && ((int)uVar1 != 0)) {
-    uStack00000030 = fn_82F79028(param_1,param_2,uStack00000030,uVar1,param_5);
-  }
-  else {
-    fn_82F78F98();
-    fn_82F79400(in_r8,0xffffffffc007feff);
-  }
-  return uStack00000030;
-}
+    FpRecord_82F79310 record;
+    int type;
 
+    if (fn_82F78D40(flags, &result, control) == 0) {
+        record.operand2.value = arg2;
+        record.operand2.valid = 1;
+        record.operand2.format = 1;
+        fn_82F78938(&record, &control, flags, opcode, &arg1, &result, 0);
+    }
+    type = fn_82F78FE0(flags);
+    if (lbl_831BC2A4 == 0 && type != 0) {
+        return fn_82F79028(type, opcode, arg1, arg2, result, control);
+    }
+    fn_82F78F98(type);
+    _ctrlfp(control, 0xc007feff);
+    return result;
+}

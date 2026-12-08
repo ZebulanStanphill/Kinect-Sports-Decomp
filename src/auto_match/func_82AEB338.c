@@ -1,26 +1,20 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ACAFD8();
+typedef struct Obj_82AEB338 { int pad[2]; unsigned int bits; } Obj_82AEB338;
+extern unsigned char fn_82ACAFD8(Obj_82AEB338 *);
 
-
-unsigned __int64 fn_82AEB338(int param_1)
-
+unsigned char fn_82AEB338(Obj_82AEB338 *param_1)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  char cVar3;
-  
-  cVar3 = fn_82ACAFD8();
-  if (cVar3 == '\0') {
-    uVar2 = *(unsigned int *)(param_1 + 8) >> 7 & 0x7f;
-    if ((uVar2 < 0x53) || (bVar1 = true, 0x5f < uVar2)) {
-      bVar1 = false;
+  unsigned char bVar1;
+  unsigned int t;
+  if (fn_82ACAFD8(param_1) == 0) {
+    t = (param_1->bits >> 7) & 0x7f;
+    if (t < 0x53 || 0x5f < t) {
+      bVar1 = 0;
+    } else {
+      bVar1 = 1;
     }
-    if ((!bVar1) && (uVar2 != 0x75)) {
+    if (!bVar1 && t != 0x75) {
       return 0;
     }
   }
   return 1;
 }
-

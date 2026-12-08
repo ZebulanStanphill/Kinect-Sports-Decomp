@@ -1,97 +1,84 @@
-#define true 1
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern int fn_82318848();
-extern unsigned int lbl_82193D04;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_82195598;
-extern unsigned int lbl_82195644;
-extern unsigned int lbl_821959B8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Style_82318980 {
+    int id;          /* 0x00 */
+    float values[4]; /* 0x04 */
+} Style_82318980;
 
+typedef struct Layer_82318980 {
+    int id;          /* 0x00 */
+    float values[4]; /* 0x04 */
+    float blend;     /* 0x14 */
+    char pad18[0x30 - 0x18];
+    unsigned int styleKey; /* 0x30 */
+    char pad34[0x38 - 0x34];
+    float alpha;   /* 0x38 */
+    int direction; /* 0x3c */
+    float fade;    /* 0x40 */
+    char pad44[0x50 - 0x44];
+} Layer_82318980;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Panel_82318980 {
+    Layer_82318980 layers[7]; /* 0x000 */
+    int direction;            /* 0x230 */
+    char styles[0xc];         /* 0x234 */
+} Panel_82318980;
 
-void fn_82318980(double param_1,__int64 param_2)
+extern double __fctid(double);
+extern double __fcfid(double);
+extern Style_82318980 *fn_82318848(void *styles, unsigned int key);
 
+static __forceinline float RoundDown(float value)
 {
-  float fVar1;
-  int iVar2;
-  float *pfVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  float *pfVar7;
-  __int64 lVar8;
-  double dVar9;
-  double extraout_f1;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  
-  uVar4 = 0xffffffff82193cf0;
-  dVar14 = (double)lbl_82193D04;
-  lVar8 = param_2 + 0x234;
-  dVar15 = (double)lbl_821CA460;
-  lVar6 = param_2 + 0x14;
-  dVar12 = (double)lbl_821959B8;
-  lVar5 = 7;
-  dVar13 = (double)ltcg_pool_0_0f;
-  dVar11 = (double)lbl_82195644;
-  dVar10 = lbl_82195598;
-  do {
-    iVar2 = (int)lVar6;
-    if (*(int *)(iVar2 + 0x28) < 0) {
-      dVar9 = (double)(float)((double)*(float *)(iVar2 + 0x2c) - param_1);
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((dVar9 < dVar13) << 2) | (unsigned int)(NAN(dVar9) || NAN(dVar13)) << 2))
-          < 0.0) {
-        dVar9 = dVar13;
-      }
-code_r0x82318a30:
-      *(float *)(iVar2 + 0x2c) = (float)dVar9;
-    }
-    else if (0 < *(int *)(iVar2 + 0x28)) {
-      dVar9 = (double)(float)((double)*(float *)(iVar2 + 0x2c) + param_1);
-      dVar16 = (double)*(float *)((int)uVar4 + -0x1d28);
-      if (dVar16 < dVar9) {
-        dVar9 = dVar16;
-      }
-      goto code_r0x82318a30;
-    }
-    pfVar3 = (float *)fn_82318848(lVar8,*(unsigned int *)(iVar2 + 0x1c));
-    pfVar7 = (float *)lVar6;
-    if (((double)*pfVar7 < dVar15) &&
-       (fVar1 = (float)(extraout_f1 * dVar14 + (double)*pfVar7), *pfVar7 = fVar1,
-       dVar15 <= (double)fVar1)) {
-      *pfVar7 = (float)dVar15;
-    }
-    fVar1 = *pfVar7;
-    pfVar7[-5] = *pfVar3;
-    pfVar7[-2] = (pfVar3[3] - pfVar7[-2]) * fVar1 + pfVar7[-2];
-    pfVar7[-4] = (pfVar3[1] - pfVar7[-4]) * fVar1 + pfVar7[-4];
-    pfVar7[-3] = (pfVar3[2] - pfVar7[-3]) * fVar1 + pfVar7[-3];
-    fVar1 = (pfVar3[4] - pfVar7[-1]) * fVar1 + pfVar7[-1];
-    pfVar7[-1] = fVar1;
-    pfVar7[9] = (float)((__int64)
-                        (float)(__int64)
-                               ((double)(float)((double)((float)((double)pfVar7[0xb] * dVar12) *
-                                                        fVar1) * dVar11) - dVar10) & 0xffffffff);
-    pfVar7[10] = *(float *)((int)param_2 + 0x230);
-    if (*(int *)((int)param_2 + 0x230) == 0) {
-      pfVar7[10] = -(_seed_nan);
-    }
-    lVar5 = lVar5 + -1;
-    lVar6 = lVar6 + 0x50;
-    param_1 = extraout_f1;
-    if (lVar5 == 0) {
-      return;
-    }
-  } while( true );
+    return (float)__fcfid(__fctid(value - 0.49999999));
 }
 
+static __forceinline unsigned int ToByte(float value)
+{
+    return (unsigned int)RoundDown(value * 255.0f);
+}
+
+static __forceinline void LerpValues(float *values, const float *target, float t)
+{
+    values[2] = (target[2] - values[2]) * t + values[2];
+    values[0] = (target[0] - values[0]) * t + values[0];
+    values[1] = (target[1] - values[1]) * t + values[1];
+    values[3] = (target[3] - values[3]) * t + values[3];
+}
+
+void fn_82318980(Panel_82318980 *self, float dt)
+{
+    int i;
+    Layer_82318980 *layer;
+    Style_82318980 *style;
+    float fade;
+    float blend;
+
+    layer = self->layers;
+    for (i = 0; i < 7; i++) {
+        if (layer->direction < 0) {
+            fade = layer->fade - dt;
+            layer->fade = fade >= 0.0f ? fade : 0.0f;
+        } else if (layer->direction > 0) {
+            fade = layer->fade + dt;
+            if (fade > 0.3f) {
+                fade = 0.3f;
+            }
+            layer->fade = fade;
+        }
+        style = fn_82318848(self->styles, layer->styleKey);
+        if (layer->blend < 1.0f) {
+            layer->blend += dt * 0.4f;
+            if (layer->blend >= 1.0f) {
+                layer->blend = 1.0f;
+            }
+        }
+        blend = layer->blend;
+        layer->id = style->id;
+        LerpValues(layer->values, style->values, blend);
+        layer->alpha = (float)ToByte(layer->fade / 0.3f * blend);
+        layer->direction = self->direction;
+        if (self->direction == 0) {
+            layer->direction = -1;
+        }
+        layer++;
+    }
+}

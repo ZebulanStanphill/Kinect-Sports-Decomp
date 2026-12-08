@@ -1,82 +1,77 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Iface_82352208 Iface_82352208;
+typedef struct IfaceVt_82352208 {
+    void *slots[5];
+    int (*update)(Iface_82352208 *self, float dt);
+} IfaceVt_82352208;
+struct Iface_82352208 {
+    IfaceVt_82352208 *vt;
+};
+typedef struct Obj_82352208 {
+    char pad00[0x8];
+    int state;
+    char pad0c[0x18 - 0xc];
+    Iface_82352208 *iface;
+    char pad1c[0x2c - 0x1c];
+    void *owner;
+    char pad30[0x35c - 0x30];
+    float rate;
+    char pad360[0x370 - 0x360];
+    float value;
+    float limit;
+    int frozen;
+    char pad37c[0x380 - 0x37c];
+    float timer;
+    int pad384;
+    int timerArg;
+    char pad38c[0x3e0 - 0x38c];
+    void *extra;
+} Obj_82352208;
+extern float lbl_821CC160;
+extern void *lbl_832765BC;
+extern void fn_822A97A0(void *owner, Iface_82352208 *iface);
+extern void fn_82356C90(Obj_82352208 *o);
+extern void fn_8229A000(int arg);
+extern void fn_82356A48(Obj_82352208 *o, int a, int b);
 
-extern void fn_8229A000();
-extern void fn_822A97A0();
-extern int fn_82356A48();
-extern int fn_82356C90();
-extern unsigned int lbl_832765BC;
-
-void fn_82352208(int param_1,float param_2)
-
+void fn_82352208(Obj_82352208 *o, float dt)
 {
-  float fVar1;
-  int iVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  double dVar5;
-  
-  if (*(int *)(param_1 + 0x378) == 0) {
-    *(float *)(param_1 + 0x370) =
-         (float)((double)*(float *)(param_1 + 0x35c) * param_2 + (double)*(float *)(param_1 + 0x370)
-                );
-  }
-  if ((*(void **)(param_1 + 0x2c) != (void *)0x0) && (*(int *)(param_1 + 0x18) != 0)) {
-    fn_822A97A0(*(void **)(param_1 + 0x2c),*(int *)(param_1 + 0x18));
-  }
-  if ((*(int *)(param_1 + 0x3e0) != 0) && (lbl_832765BC != 0)) {
-    fn_82356C90(param_1);
-  }
-  dVar5 = 0.0;
-  if (((*(void **)(param_1 + 0x388) != (void *)0x0) && ((double)*(float *)(param_1 + 0x380) > 0.0))
-     && (fVar1 = (float)((double)*(float *)(param_1 + 0x380) - param_2),
-        *(float *)(param_1 + 0x380) = fVar1, fVar1 <= 0.0)) {
-    fn_8229A000(*(void **)(param_1 + 0x388));
-  }
-  if (((double)*(float *)(param_1 + 0x374) == dVar5) ||
-     ((double)*(float *)(param_1 + 0x370) < (double)*(float *)(param_1 + 0x374))) {
-    if (*(int **)(param_1 + 0x18) == (int *)0x0) {
-      return;
+    float zero;
+    int result;
+
+    if (o->frozen == 0) {
+        o->value = o->rate * dt + o->value;
     }
-    iVar2 = (**(code **)(**(int **)(param_1 + 0x18) + 0x14))(param_2);
-    if (iVar2 == 1) {
-      if (*(int *)(param_1 + 8) != 9) {
-        return;
-      }
-      uVar4 = 0;
-      uVar3 = 1;
-      goto LAB_82352330;
+    if (o->owner != 0 && o->iface != 0) {
+        fn_822A97A0(o->owner, o->iface);
     }
-    if (iVar2 == 2) goto LAB_82352328;
-    if (iVar2 != 3) {
-      return;
+    if (o->extra != 0 && lbl_832765BC != 0) {
+        fn_82356C90(o);
     }
-    uVar4 = 1;
-  }
-  else {
-LAB_82352328:
-    uVar4 = 0;
-  }
-  uVar3 = 0;
-LAB_82352330:
-  fn_82356A48(param_1,uVar3,uVar4);
-  return;
+    zero = lbl_821CC160;
+    if (o->timerArg != 0 && o->timer > zero) {
+        o->timer -= dt;
+        if (o->timer <= zero) {
+            fn_8229A000(o->timerArg);
+        }
+    }
+    result = 2;
+    if (o->limit == zero || o->value < o->limit) {
+        if (o->iface == 0) {
+            return;
+        }
+        result = o->iface->vt->update(o->iface, dt);
+    }
+    switch (result) {
+    case 1:
+        if (o->state == 9) {
+            fn_82356A48(o, 1, 0);
+        }
+        break;
+    case 2:
+        fn_82356A48(o, 0, 0);
+        break;
+    case 3:
+        fn_82356A48(o, 0, 1);
+        break;
+    }
 }

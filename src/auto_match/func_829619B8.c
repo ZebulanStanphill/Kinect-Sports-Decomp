@@ -1,33 +1,35 @@
-extern int fn_82961218();
+typedef struct Item_829619B8 { char pad[8]; int f8; } Item_829619B8;
+typedef struct List_829619B8 { unsigned int hdr; unsigned int n; unsigned int *idx; } List_829619B8;
+typedef struct Obj_829619B8 {
+  char pad0[0x14];
+  Item_829619B8 **tbl;
+  char pad1[0xb2];
+  unsigned short fca;
+  char pad2[0x36];
+  List_829619B8 *list;
+} Obj_829619B8;
+extern int fn_82961218(void);
 
-
-unsigned __int64 fn_829619B8(int param_1)
-
+int fn_829619B8(Obj_829619B8 *p)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  if ((*(unsigned short *)(param_1 + 0xca) < 0x200) &&
-     (puVar1 = *(unsigned int **)(param_1 + 0x104), (*puVar1 & 0xfff00000) != 0)) {
-    uVar3 = 0;
-    if (puVar1[1] != 0) {
-      iVar4 = 0;
+  List_829619B8 *l;
+  unsigned int i;
+  int hr;
+
+  if (p->fca < 0x200 && ((l = p->list)->hdr & 0xfff00000) != 0) {
+    i = 0;
+    if (l->n != 0) {
       do {
-        if (*(int *)(*(int *)(*(int *)(puVar1[2] + iVar4) * 4 + *(int *)(param_1 + 0x14)) + 8) != -1
-           ) {
-          uVar2 = fn_82961218();
-          if (-1 < (int)uVar2) {
-            return 0;
+        if (p->tbl[l->idx[i]]->f8 != -1) {
+          hr = fn_82961218();
+          if (hr < 0) {
+            return hr;
           }
-          return uVar2;
+          break;
         }
-        uVar3 = uVar3 + 1;
-        iVar4 = iVar4 + 4;
-      } while (uVar3 < puVar1[1]);
+        i++;
+      } while (i < l->n);
     }
   }
   return 0;
 }
-

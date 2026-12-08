@@ -1,24 +1,35 @@
-unsigned __int64 fn_8303C880(int param_1,int *param_2)
+typedef struct Object_8303C880 {
+    char reserved00[0x28];
+    float x;           /* 0x28 */
+    float y;           /* 0x2c */
+    float z;           /* 0x30 */
+    unsigned int type; /* 0x34 */
+} Object_8303C880;
 
+typedef union Value_8303C880 {
+    unsigned int word;
+    float real;
+} Value_8303C880;
+
+static __forceinline unsigned int Read_8303C880(const unsigned int **stream)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  
-  puVar1 = (unsigned int *)*param_2;
-  uVar2 = puVar1[1];
-  uVar3 = puVar1[2];
-  uVar4 = puVar1[3];
-  uVar5 = *puVar1;
-  *param_2 = (int)(puVar1 + 1);
-  *param_2 = (int)(puVar1 + 2);
-  *(unsigned int *)(param_1 + 0x30) = uVar4;
-  *(unsigned int *)(param_1 + 0x2c) = uVar3;
-  *param_2 = (int)(puVar1 + 4);
-  *(unsigned int *)(param_1 + 0x28) = uVar2;
-  *(unsigned int *)(param_1 + 0x34) = uVar5;
-  return 1;
+    unsigned int value = **stream;
+    ++*stream;
+    return value;
 }
 
+int fn_8303C880(Object_8303C880 *self, const unsigned int **stream)
+{
+    unsigned int type = Read_8303C880(stream);
+    Value_8303C880 x;
+    Value_8303C880 y;
+    Value_8303C880 z;
+    x.word = Read_8303C880(stream);
+    y.word = Read_8303C880(stream);
+    z.word = Read_8303C880(stream);
+    self->z = z.real;
+    self->y = y.real;
+    self->x = x.real;
+    self->type = type;
+    return 1;
+}

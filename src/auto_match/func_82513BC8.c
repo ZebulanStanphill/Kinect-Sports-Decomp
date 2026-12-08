@@ -1,65 +1,49 @@
-extern int fn_822315A0();
-extern int fn_82248B90();
-extern int fn_8228E578();
-extern int fn_8265CA20();
-extern int fn_828ACC40();
-extern int fn_828ACCE8();
-extern int fn_828AE818();
-extern int fn_828C1DE0();
-extern unsigned int iStack_34;
-
-
-void fn_82513BC8(unsigned __int64 param_1,int param_2)
-
-{
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  char cVar5;
-  int *apiStack_40 [2];
-  int *piStack_38;
-  int iStack_34;
-  
-  piVar1 = *(int **)(param_2 + 8);
-  piStack_38 = (int *)*piVar1;
-  apiStack_40[0] = piStack_38;
-  while (apiStack_40[0] != piVar1) {
-    fn_8228E578(&piStack_38,apiStack_40);
-    (**(int (***)())(*piStack_38 + 0xc))(param_1);
-    if (iStack_34 != 0) {
-      fn_822315A0();
-    }
-    fn_82248B90(apiStack_40);
-  }
-  piVar1 = *(int **)(param_2 + 0x24);
-  piVar4 = (int *)*piVar1;
-  while (piVar4 != piVar1) {
-    iVar2 = piVar4[2];
-    if ((*(int *)(iVar2 + 0xa0) != 0) && (cVar5 = fn_828ACCE8(iVar2), cVar5 != '\0')) {
-      fn_828AE818(iVar2,0);
-    }
-    if ((*(int *)(iVar2 + 0xa0) != 0) && (cVar5 = fn_828ACC40(iVar2), cVar5 != '\0')) {
-      fn_828C1DE0(iVar2);
-    }
-    if (*(int *)(iVar2 + 0xa0) == 0) {
-      piVar3 = (int *)*piVar4;
-      if (piVar4 != *(int **)(param_2 + 0x24)) {
-        *(int **)piVar4[1] = piVar3;
-        *(int *)(*piVar4 + 4) = piVar4[1];
-        if (piVar4[3] != 0) {
-          fn_822315A0();
-        }
-        fn_8265CA20(piVar4);
-        *(int *)(param_2 + 0x28) = *(int *)(param_2 + 0x28) + -1;
-      }
-    }
-    else {
-      piVar3 = (int *)*piVar4;
-    }
-    piVar4 = piVar3;
-    piVar1 = *(int **)(param_2 + 0x24);
-  }
-  return;
+typedef struct Object_82513BC8 Object_82513BC8;
+typedef struct { Object_82513BC8 *object; void *control; } Shared_82513BC8;
+typedef struct Node_82513BC8 { struct Node_82513BC8 *next,*prev; Shared_82513BC8 value; } Node_82513BC8;
+typedef struct { Node_82513BC8 *node; unsigned extra; } Iterator_82513BC8;
+typedef struct { Node_82513BC8 *head; int count; } List_82513BC8;
+struct Object_82513BC8 { void (**vtable)(Object_82513BC8 *,float); char pad[0x9c]; int active; };
+typedef struct { char pad[8]; Node_82513BC8 *tree; char pad2[0x18]; List_82513BC8 list; } Owner_82513BC8;
+extern void fn_8228E578(Shared_82513BC8 *,Iterator_82513BC8 *);
+extern void fn_82248B90(Iterator_82513BC8 *);
+extern void fn_822315A0(void *);
+extern void fn_8265CA20(void *);
+extern unsigned char fn_828ACCE8(Object_82513BC8 *);
+extern unsigned char fn_828ACC40(Object_82513BC8 *);
+extern void fn_828AE818(Object_82513BC8 *,int);
+extern void fn_828C1DE0(Object_82513BC8 *);
+void fn_82513BC8(Owner_82513BC8 *owner,float time) {
+ Node_82513BC8 *head=owner->tree;
+ Iterator_82513BC8 initial,it;
+ List_82513BC8 *list;
+ Node_82513BC8 *node;
+ initial.node=head->next;
+ it=initial;
+ while(it.node!=head) {
+ Shared_82513BC8 ref;
+ fn_8228E578(&ref,&it);
+ ref.object->vtable[3](ref.object,time);
+ if(ref.control) fn_822315A0(ref.control);
+ fn_82248B90(&it);
+ }
+ list=&owner->list;
+ node=list->head->next;
+ while(node!=list->head) {
+ Shared_82513BC8 *value=&node->value;
+ Object_82513BC8 *object=value->object;
+ if(object->active && fn_828ACCE8(object)) fn_828AE818(object,0);
+ if(object->active && fn_828ACC40(object)) fn_828C1DE0(object);
+ if(!object->active) {
+ Node_82513BC8 *next=node->next;
+ if(node!=list->head) {
+ node->prev->next=next;
+ node->next->prev=node->prev;
+ if(value->control) fn_822315A0(value->control);
+ fn_8265CA20(node);
+ --list->count;
+ }
+ node=next;
+ } else node=node->next;
+ }
 }
-

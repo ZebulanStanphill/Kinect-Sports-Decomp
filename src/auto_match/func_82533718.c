@@ -1,93 +1,111 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255DEA0();
-extern int fn_82574340();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82533718(unsigned int r3)
+typedef struct Float3_82533718 {
+    float x, y, z;
+} Float3_82533718;
+
+typedef struct Target_82533718 Target_82533718;
+typedef struct TargetVtbl_82533718 {
+    char pad0[0x80];
+    void (*setPosition)(Target_82533718 *self, const Float3_82533718 *v);   /* 0x80 */
+    void *pad84;
+    void (*setDirection)(Target_82533718 *self, const Float3_82533718 *v);  /* 0x88 */
+} TargetVtbl_82533718;
+
+struct Target_82533718 {
+    TargetVtbl_82533718 *vt;
+};
+
+typedef struct Slot_82533718 {
+    char pad0[0x10];
+    int node;           /* 0x10 */
+    void *attach;       /* 0x14 */
+} Slot_82533718;
+
+typedef struct Owner_82533718 {
+    char pad0[0x44];
+    int index;          /* 0x44 */
+} Owner_82533718;
+
+typedef struct Table_82533718 {
+    char pad0[0x80];
+    int skeleton[1];    /* 0x80 */
+} Table_82533718;
+
+typedef struct Context_82533718 {
+    char pad0[0x4c];
+    Owner_82533718 *owner;          /* 0x4c */
+    __vector4 position;             /* 0x50 */
+    char pad60[0x70];
+    __vector4 direction;            /* 0xd0 */
+    char padE0[0x10];
+    char world[0x7d0];              /* 0xf0 */
+    Table_82533718 *table;          /* 0x8c0 */
+    char pad8C4[0x16c];
+    Slot_82533718 slots[1];         /* 0xa30 */
+} Context_82533718;
+
+typedef struct Self_82533718 {
+    void *vt;
+    Target_82533718 *target;        /* 0x4 */
+    Context_82533718 *ctx;          /* 0x8 */
+    int index;                      /* 0xc */
+} Self_82533718;
+
+void fn_82574340(void *attach, void *world, int skeleton, __vector4 *out);
+void fn_8255DEA0(Context_82533718 *ctx, int node, __vector4 *out);
+
+static __forceinline void StoreFloat3(Float3_82533718 *p, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[288];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r30, r31;
-    __vector4 v0, v12, v13;
-    unsigned int ctr;
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    __stvewx(x, p, 0);
+    __stvewx(y, p, 4);
+    __stvewx(z, p, 8);
+}
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r30 = r3 + (8);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r9 = (unsigned int)((int)r10 * (24));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = r11 + (2608);
-    r10 = r9 + r10;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (20))));
-    if (((r3) == (0))) goto L_8253379C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    if (((r9) != (0))) goto L_82533768;
-L_82533760:
-    r5 = 0;
-    goto L_82533784;
-L_82533768:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r10) == (0))) goto L_82533760;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (68))));
-    r9 = r9 + (32);
-    r9 = (r9 << 2);
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-L_82533784:
-    r6 = ((unsigned int)stack) + (112);
-    r4 = r11 + (240);
-    r3 = (unsigned int)fn_82574340(r3, r4, r5);
-L_82533790:
-    r11 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(r11);
-    goto L_825337C0;
-L_8253379C:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    if (((r4) == (-1))) goto L_825337B8;
-    r5 = ((unsigned int)stack) + (112);
-    r3 = r11;
-    r3 = (unsigned int)fn_8255DEA0(r3, r4, r5);
-    goto L_82533790;
-L_825337B8:
-    r10 = 80;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (80)));
-L_825337C0:
-    v13 = __vspltw(v0, 0x0);
-    r9 = ((unsigned int)stack) + (80);
-    v12 = __vspltw(v0, 0x1);
-    r10 = 4;
-    v0 = __vspltw(v0, 0x2);
-    r8 = ((unsigned int)stack) + (80);
-    r11 = 8;
-    r7 = ((unsigned int)stack) + (80);
-    r6 = 208;
-    r5 = ((unsigned int)stack) + (96);
-    __stvewx(v13, (void *)(r9), (int)(0));
-    r9 = ((unsigned int)stack) + (96);
-    __stvewx(v12, (void *)(r8), (int)(4));
-    r8 = ((unsigned int)stack) + (96);
-    __stvewx(v0, (void *)(r7), (int)(8));
-    r7 = (unsigned int)(*(const unsigned int *)((r30)));
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    v0 = *(const __vector4 *)(((const char *)(r7) + (208)));
-    v13 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    __stvewx(v13, (void *)(r5), (int)(0));
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v12, (void *)(r9), (int)(4));
-    __stvewx(v0, (void *)(r8), (int)(8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (128))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (136))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = 0;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline int GetSkeleton(Context_82533718 *ctx)
+{
+    if (ctx->owner == 0)
+        return 0;
+    if (ctx->table == 0)
+        return 0;
+    return ctx->table->skeleton[ctx->owner->index];
+}
+
+static __forceinline __vector4 GetSlotPosition(Context_82533718 *ctx, Slot_82533718 *slot)
+{
+    __vector4 t;
+    if (slot->attach != 0) {
+        fn_82574340(slot->attach, ctx->world, GetSkeleton(ctx), &t);
+        return t;
+    }
+    if (slot->node != -1) {
+        fn_8255DEA0(ctx, slot->node, &t);
+        return t;
+    }
+    return ctx->position;
+}
+
+int fn_82533718(Self_82533718 *self)
+{
+    Context_82533718 *ctx = self->ctx;
+    Target_82533718 *target = self->target;
+    Slot_82533718 *slot = &ctx->slots[self->index];
+    __vector4 pos;
+    Float3_82533718 a;
+    Float3_82533718 b;
+
+    pos = GetSlotPosition(ctx, slot);
+    StoreFloat3(&a, pos);
+    StoreFloat3(&b, self->ctx->direction);
+    target->vt->setPosition(target, &a);
+    target->vt->setDirection(target, &b);
+    return 0;
 }

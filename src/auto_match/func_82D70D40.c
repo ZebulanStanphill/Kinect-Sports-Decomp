@@ -1,75 +1,123 @@
-#define true 1
-extern int fn_82CE5410();
+typedef struct Record_82D70D40 {
+    unsigned char type; /* 0x0 */
+    unsigned char id;   /* 0x1 */
+    unsigned char pad2;
+    unsigned char size; /* 0x3 */
+} Record_82D70D40;
 
+typedef struct Block_82D70D40 {
+    int size; /* 0x0 */
+    char pad4[0xc];
+    unsigned char data[1]; /* 0x10 */
+} Block_82D70D40;
 
-void fn_82D70D40(int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4)
+typedef struct Stream_82D70D40 {
+    Block_82D70D40 **blocks; /* 0x0 */
+    int size;                /* 0x4 */
+    int capacityAndFlags;    /* 0x8 */
+} Stream_82D70D40;
 
+typedef struct Context_82D70D40 Context_82D70D40;
+
+typedef void (*Process_82D70D40)(Record_82D70D40 *record, void *data, void *input, void *output,
+                                 Context_82D70D40 *context);
+
+typedef struct Handler_82D70D40 {
+    Process_82D70D40 process; /* 0x00 */
+    char pad4[0x4c];
+} Handler_82D70D40;
+
+struct Context_82D70D40 {
+    char pad0[0x16b4];
+    Handler_82D70D40 handlers[1]; /* 0x16b4 */
+};
+
+typedef struct Allocator_82D70D40 Allocator_82D70D40;
+
+typedef struct AllocatorVtbl_82D70D40 {
+    void *slot0;
+    void *slot1;
+    void (*blockFree)(Allocator_82D70D40 *self, void *p, int numBytes); /* 0x08 */
+    void *slot3;
+    void (*bufFree)(Allocator_82D70D40 *self, void *p, int numElements, int elementSize); /* 0x10 */
+} AllocatorVtbl_82D70D40;
+
+struct Allocator_82D70D40 {
+    AllocatorVtbl_82D70D40 *vt; /* 0x00 */
+};
+
+typedef struct Router_82D70D40 {
+    char pad[0x10];
+    Allocator_82D70D40 *heap; /* 0x10 */
+} Router_82D70D40;
+
+extern Router_82D70D40 *fn_82CE5410(void);
+
+static __forceinline void FreeBlock(Block_82D70D40 *block)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int *piVar7;
-  int *piVar8;
-  
-  puVar1 = (unsigned int *)*param_1;
-  piVar2 = (int *)*puVar1;
-  iVar6 = 0;
-  iVar5 = 0;
-  do {
-    iVar3 = *piVar2;
-    piVar7 = piVar2 + 4;
-    do {
-      piVar8 = piVar7;
-      switch(*(unsigned char *)piVar7) {
-      case 0:
-        piVar8 = (int *)((unsigned int)(unsigned char)*piVar7 + (int)piVar7);
-        break;
-      case 1:
-        iVar6 = puVar1[iVar6];
-        if (iVar6 != 0) {
-          iVar5 = fn_82CE5410();
-          (**(int (***)())(**(int **)(iVar5 + 0x10) + 8))(*(int **)(iVar5 + 0x10),iVar6,0x200);
-        }
-        iVar6 = fn_82CE5410();
-        piVar2 = *(int **)(iVar6 + 0x10);
-        param_1[1] = 0;
-        if ((param_1[2] & 0x80000000U) == 0) {
-          (**(int (***)())(*piVar2 + 0x10))(piVar2,*param_1,param_1[2] & 0x3fffffff,4);
-        }
-        *param_1 = 0;
-        param_1[2] = -0x80000000;
-        return;
-      case 2:
-      case 3:
-      case 6:
-      case 10:
-      case 0xb:
-      case 0xe:
-        piVar8 = (int *)((unsigned int)(unsigned char)*piVar7 + (int)piVar7);
-        (**(int (***)())((unsigned int)*(unsigned char *)((int)piVar7 + 1) * 0x50 + param_2 + 0x16b4))
-                  (piVar7,piVar7 + 4,param_3,param_4,param_2);
-        break;
-      case 4:
-      case 5:
-      case 0xc:
-      case 0xd:
-        piVar8 = (int *)((unsigned int)(unsigned char)*piVar7 + (int)piVar7);
-        (**(int (***)())((unsigned int)*(unsigned char *)((int)piVar7 + 1) * 0x50 + param_2 + 0x16b4))
-                  (piVar7,piVar7 + 8,param_3,param_4,param_2);
-      }
-      piVar7 = piVar8;
-    } while (piVar8 < (int *)((int)piVar2 + iVar3 + 0x10));
-    iVar3 = *(int *)(iVar5 + (int)puVar1);
-    iVar6 = iVar6 + 1;
-    iVar5 = iVar5 + 4;
-    if (iVar3 != 0) {
-      iVar4 = fn_82CE5410();
-      (**(int (***)())(**(int **)(iVar4 + 0x10) + 8))(*(int **)(iVar4 + 0x10),iVar3,0x200);
+    if (block != 0) {
+        Allocator_82D70D40 *heap = fn_82CE5410()->heap;
+
+        heap->vt->blockFree(heap, block, 0x200);
     }
-    piVar2 = *(int **)(*param_1 + iVar5);
-  } while( true );
 }
 
+void fn_82D70D40(Stream_82D70D40 *stream, Context_82D70D40 *context, void *input, void *output)
+{
+    Block_82D70D40 **blocks = stream->blocks;
+    Block_82D70D40 *block = blocks[0];
+    int index = 0;
+
+    for (;;) {
+        Record_82D70D40 *record = (Record_82D70D40 *)block->data;
+        unsigned char *end = block->data + block->size;
+
+        do {
+            Record_82D70D40 *current = record;
+            Process_82D70D40 process;
+            void *data;
+
+            switch (current->type) {
+            case 2:
+            case 3:
+            case 6:
+            case 10:
+            case 11:
+            case 14:
+                record = (Record_82D70D40 *)((unsigned char *)current + current->size);
+                context->handlers[current->id].process(current, (unsigned char *)current + 0x10, input,
+                                                       output, context);
+                break;
+            case 4:
+            case 5:
+            case 12:
+            case 13:
+                record = (Record_82D70D40 *)((unsigned char *)current + current->size);
+                context->handlers[current->id].process(current, (unsigned char *)current + 0x20, input,
+                                                       output, context);
+                break;
+            case 0:
+                record = (Record_82D70D40 *)((unsigned char *)current + current->size);
+                break;
+            case 1: {
+                Allocator_82D70D40 *heap;
+                Router_82D70D40 *router;
+
+                FreeBlock(blocks[index]);
+                router = fn_82CE5410();
+                heap = router->heap;
+                stream->size = 0;
+                if ((stream->capacityAndFlags & (int)0x80000000) == 0)
+                    heap->vt->bufFree(heap, stream->blocks, stream->capacityAndFlags & 0x3fffffff, 4);
+                stream->blocks = 0;
+                stream->capacityAndFlags = 0x80000000;
+                return;
+            }
+            }
+        } while ((unsigned char *)record < end);
+        block = blocks[index];
+        index++;
+        FreeBlock(block);
+        block = stream->blocks[index];
+    }
+}

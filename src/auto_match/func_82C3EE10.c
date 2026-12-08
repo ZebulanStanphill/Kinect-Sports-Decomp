@@ -1,103 +1,55 @@
-extern unsigned int iStack_100;
-extern unsigned int iStack_dc;
-extern unsigned int iStack_e4;
-extern unsigned int iStack_e8;
-extern unsigned int iStack_ec;
-extern unsigned int iStack_f0;
-extern unsigned int iStack_f4;
-extern unsigned int iStack_f8;
-extern unsigned int iStack_fc;
+typedef struct Filter_82C3EE10 {
+    int pad0;
+    int count;
+    char pad8[0xc];
+    int shift;
+    int round;
+    char pad1c[0x4];
+    int pos;
+    int *history;
+    char pad28[0x8];
+    short *coefs;
+} Filter_82C3EE10;
 
-
-int fn_82C3EE10(int param_1)
-
+int fn_82C3EE10(Filter_82C3EE10 *f)
 {
-  short sVar1;
-  int iVar2;
-  short *psVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int *piVar10;
-  short *psVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  int iVar18;
-  int iStack_100;
-  int iStack_fc;
-  int iStack_f8;
-  int iStack_f4;
-  int iStack_f0;
-  int iStack_ec;
-  int iStack_e8;
-  int iStack_e4;
-  int iStack_dc;
-  
-  iVar7 = 0;
-  iVar16 = 0;
-  iVar2 = *(int *)(param_1 + 4);
-  psVar11 = *(short **)(param_1 + 0x30);
-  iVar6 = 0;
-  piVar10 = (int *)(*(int *)(param_1 + 0x20) * 4 + *(int *)(param_1 + 0x24));
-  iVar17 = 0;
-  iStack_f4 = 0;
-  iVar5 = 0;
-  iStack_e4 = 0;
-  iVar18 = 0;
-  iStack_f8 = 0;
-  iVar4 = 0;
-  iVar8 = 0;
-  iStack_e8 = 0;
-  iStack_fc = 0;
-  iStack_ec = 0;
-  iStack_100 = 0;
-  iVar9 = 0;
-  iStack_f0 = 0;
-  iStack_dc = 0;
-  if (1 < iVar2) {
-    do {
-      sVar1 = *psVar11;
-      psVar3 = psVar11 + 4;
-      iVar17 = (int)psVar11[0xe] * piVar10[0xe] + (int)psVar11[10] * piVar10[10] + iStack_e8;
-      iVar18 = (int)psVar11[0xd] * piVar10[0xd] + (int)psVar11[9] * piVar10[9] + iStack_ec;
-      iVar16 = (int)psVar11[0xf] * piVar10[0xf] + (int)psVar11[0xb] * piVar10[0xb] + iStack_e4;
-      iVar5 = (int)psVar11[5] * piVar10[5] + (int)psVar11[1] * piVar10[1] + iStack_fc;
-      iVar8 = (int)psVar11[0xc] * piVar10[0xc] + (int)psVar11[8] * piVar10[8] + iStack_f0;
-      iVar6 = (int)psVar11[6] * piVar10[6] + (int)psVar11[2] * piVar10[2] + iStack_f8;
-      iVar7 = (int)psVar11[7] * piVar10[7] + (int)psVar11[3] * piVar10[3] + iStack_f4;
-      psVar11 = psVar11 + 0x10;
-      iVar9 = iStack_dc + 2;
-      iVar4 = (int)*psVar3 * piVar10[4] + (int)sVar1 * *piVar10 + iStack_100;
-      piVar10 = piVar10 + 0x10;
-      iStack_100 = iVar4;
-      iStack_fc = iVar5;
-      iStack_f8 = iVar6;
-      iStack_f4 = iVar7;
-      iStack_f0 = iVar8;
-      iStack_ec = iVar18;
-      iStack_e8 = iVar17;
-      iStack_e4 = iVar16;
-      iStack_dc = iVar9;
-    } while (iVar9 < iVar2 + -1);
-  }
-  iVar12 = 0;
-  iVar13 = 0;
-  iVar15 = 0;
-  iVar14 = 0;
-  if (iVar9 < iVar2) {
-    iVar14 = (int)psVar11[5] * piVar10[5] + (int)psVar11[1] * piVar10[1];
-    iVar15 = (int)psVar11[4] * piVar10[4] + (int)*psVar11 * *piVar10;
-    iVar13 = (int)psVar11[6] * piVar10[6] + (int)psVar11[2] * piVar10[2];
-    iVar12 = (int)psVar11[7] * piVar10[7] + (int)psVar11[3] * piVar10[3];
-  }
-  return *(int *)(param_1 + 0x18) + iVar16 + iVar17 + iVar18 + iVar8 + iVar7 + iVar6 + iVar5 + iVar4
-         + iVar12 + iVar13 + iVar14 + iVar15 >> (*(unsigned int *)(param_1 + 0x14) & 0x3f);
-}
+    int count = f->count;
+    int a3 = 0;
+    int a7 = 0;
+    int a2 = 0;
+    int a6 = 0;
+    int a1 = 0;
+    int a5 = 0;
+    int a0 = 0;
+    int a4 = 0;
+    short *c = f->coefs;
+    int *p = f->history + f->pos;
+    int t0 = 0;
+    int t1 = 0;
+    int t2 = 0;
+    int t3 = 0;
+    int i = 0;
 
+    if (count >= 2) {
+        do {
+        a0 += c[0] * p[0] + c[4] * p[4];
+        a1 += c[1] * p[1] + c[5] * p[5];
+        a2 += c[2] * p[2] + c[6] * p[6];
+        a3 += c[3] * p[3] + c[7] * p[7];
+        a4 += c[8] * p[8] + c[12] * p[12];
+        a5 += c[9] * p[9] + c[13] * p[13];
+        a6 += c[10] * p[10] + c[14] * p[14];
+        a7 += c[11] * p[11] + c[15] * p[15];
+        c += 16;
+        p += 16;
+        i += 2;
+        } while (i < f->count - 1);
+    }
+    if (i < count) {
+        t0 = c[0] * p[0] + c[4] * p[4];
+        t1 = c[1] * p[1] + c[5] * p[5];
+        t2 = c[2] * p[2] + c[6] * p[6];
+        t3 = c[3] * p[3] + c[7] * p[7];
+    }
+    return (f->round + a7 + a6 + a5 + a4 + a3 + a2 + a1 + a0 + t3 + t2 + t1 + t0) >> f->shift;
+}

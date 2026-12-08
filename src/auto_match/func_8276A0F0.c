@@ -1,52 +1,43 @@
-#include "xdk/vectorintrinsics.h"
+/* Returns element `index` of a table of 0x28-byte elements, or a shared
+ * default element (built on first use, destroyed at exit) when the index is
+ * out of range. */
+typedef struct Element_8276A0F0 {
+    void *vtable;    /* 0x00 */
+    int references;  /* 0x04 */
+    void *owner;     /* 0x08 */
+    int flags;       /* 0x0C */
+    float values[4]; /* 0x10 */
+    int unused[2];   /* 0x20 */
+} Element_8276A0F0;
 
-extern int atexit();
-extern unsigned int fn_8313FF58[];
-extern unsigned int lbl_8200C93C[];
-extern unsigned int lbl_831F134C[];
-extern unsigned int lbl_831F1374[];
+typedef struct Table_8276A0F0 {
+    char pad00[0x18];
+    Element_8276A0F0 *elements; /* 0x18 */
+    unsigned int count;         /* 0x1C */
+} Table_8276A0F0;
 
-void fn_8276A0F0(unsigned int r3, unsigned int r4)
+extern int atexit(void (*function)(void));
+extern void fn_8313FF58(void);
+extern char lbl_8200C93C[];
+extern Element_8276A0F0 lbl_831F134C;
+extern unsigned int lbl_831F1374;
+
+Element_8276A0F0 *fn_8276A0F0(Table_8276A0F0 *table, unsigned int index)
 {
-    __declspec(align(16)) unsigned char stack_buf[224];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r31;
-    double f0;
-
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    if (((r4) < (r11))) goto L_8276A17C;
-    r7 = (unsigned int)&lbl_831F1374;
-    r11 = (unsigned int)&lbl_831F134C;
-    r31 = (unsigned int)&lbl_831F134C;
-    r9 = (unsigned int)(*(const unsigned int *)((&lbl_831F1374)));
-    r11 = (r9 & 0x1u);
-    if (((r11) != (0))) goto L_8276A174;
-    r11 = (unsigned int)&lbl_8200C93C;
-    r10 = (unsigned int)&lbl_8200C93C;
-    r11 = r9 | 0x1u;
-    r9 = 0;
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    *(unsigned int *)((&lbl_831F1374)) = (unsigned int)(r11);
-    r8 = 0;
-    r11 = 1;
-    *(float *)(((char *)(r31) + (16))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (20))) = (float)(f0);
-    *(float *)(((char *)(r31) + (24))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r8);
-    *(float *)(((char *)(r31) + (28))) = (float)(f0);
-    r11 = (unsigned int)&fn_8313FF58;
-    r3 = (unsigned int)&fn_8313FF58;
-    r3 = (unsigned int)atexit(r3);
-L_8276A174:
-    r3 = r31;
-    goto L_8276A188;
-L_8276A17C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r11 = (unsigned int)((int)r4 * (40));
-    r3 = r11 + r10;
-L_8276A188:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    if (index >= table->count) {
+        if ((lbl_831F1374 & 1) == 0) {
+            lbl_831F134C.owner = 0;
+            lbl_831F1374 |= 1;
+            lbl_831F134C.flags = 0;
+            lbl_831F134C.references = 1;
+            lbl_831F134C.values[0] = 0.0f;
+            lbl_831F134C.values[1] = 0.0f;
+            lbl_831F134C.values[2] = 0.0f;
+            lbl_831F134C.values[3] = 0.0f;
+            lbl_831F134C.vtable = lbl_8200C93C;
+            atexit(fn_8313FF58);
+        }
+        return &lbl_831F134C;
+    }
+    return &table->elements[index];
 }

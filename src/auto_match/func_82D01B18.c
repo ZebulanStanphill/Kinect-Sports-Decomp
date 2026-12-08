@@ -1,106 +1,101 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct ServerVtbl_82D01B18 {
+    void *dtor;
+    void *(*alloc)(struct Server_82D01B18 *self, unsigned int size);
+    void *free;
+    void *isValidAlloc;
+    unsigned int (*getAllocSize)(struct Server_82D01B18 *self, void *p, unsigned int size);
+} ServerVtbl_82D01B18;
 
-extern int trapWord();
+typedef struct Server_82D01B18 {
+    ServerVtbl_82D01B18 *vt;
+} Server_82D01B18;
 
-void fn_82D01B18(int param_1)
+typedef struct Block_82D01B18 {
+    struct Block_82D01B18 *next; /* 0x0 */
+    unsigned int size;           /* 0x4 */
+    char *start;                 /* 0x8 */
+    unsigned int numElements;    /* 0xc */
+} Block_82D01B18;
 
+typedef struct FreeList_82D01B18 {
+    void *free;                       /* 0x00 */
+    unsigned int elementSize;         /* 0x04 */
+    unsigned int pad08;               /* 0x08 */
+    Block_82D01B18 *activeBlocks;     /* 0x0c */
+    Block_82D01B18 *freeBlocks;       /* 0x10 */
+    unsigned int blockSize;           /* 0x14 */
+    unsigned int align;               /* 0x18 */
+    unsigned int maxBlockSize;        /* 0x1c */
+    char *top;                        /* 0x20 */
+    char *blockEnd;                   /* 0x24 */
+    int numFreeElements;              /* 0x28 */
+    int totalNumElements;             /* 0x2c */
+    Server_82D01B18 *server;          /* 0x30 */
+} FreeList_82D01B18;
+
+static __forceinline unsigned int BlockSize_82D01B18(FreeList_82D01B18 *self, unsigned int numElements)
 {
-  undefined4 *puVar1;
-  uint uVar2;
-  uint uVar3;
-  longlong lVar4;
-  ulonglong uVar5;
-  undefined4 uVar6;
-  ulonglong uVar7;
-  int iVar8;
-  
-  puVar1 = *(undefined4 **)(param_1 + 0x10);
-  if (puVar1 != (undefined4 *)0x0) {
-    *(undefined4 *)(param_1 + 0x10) = *puVar1;
-    *(undefined4 *)(param_1 + 0x20) = puVar1[2];
-    *(int *)(param_1 + 0x24) = puVar1[3] * *(int *)(param_1 + 4) + puVar1[2];
-    *puVar1 = *(undefined4 *)(param_1 + 0xc);
-    *(undefined4 **)(param_1 + 0xc) = puVar1;
-    *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + -1;
-    *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + *(int *)(param_1 + 4);
-    return;
-  }
-  uVar2 = *(uint *)(param_1 + 0x14);
-  if (uVar2 == 0) {
-    uVar2 = *(uint *)(param_1 + 4);
-    uVar7 = 0x100 / (ulonglong)uVar2;
-    iVar8 = (int)uVar7;
-    trapWord(6,(ulonglong)uVar2,0);
-    if (uVar7 == 0) {
-      iVar8 = 1;
+    unsigned int size = self->elementSize * numElements;
+
+    if (self->align <= 16) {
+        return size + 16;
     }
-    if (*(uint *)(param_1 + 0x18) < 0x11) {
-      iVar8 = uVar2 * iVar8 + 0x10;
+    return self->align + size;
+}
+
+static __forceinline void *Take_82D01B18(FreeList_82D01B18 *self)
+{
+    char *p = self->top;
+
+    self->top += self->elementSize;
+    return p;
+}
+
+static __forceinline void AddToActive_82D01B18(FreeList_82D01B18 *self, Block_82D01B18 *block)
+{
+    self->top = block->start;
+    self->blockEnd = block->start + block->numElements * self->elementSize;
+    block->next = self->activeBlocks;
+    self->activeBlocks = block;
+}
+
+void *fn_82D01B18(FreeList_82D01B18 *self)
+{
+    Block_82D01B18 *block;
+
+    block = self->freeBlocks;
+    if (block != 0) {
+        self->freeBlocks = block->next;
+        AddToActive_82D01B18(self, block);
+        self->numFreeElements--;
+        return Take_82D01B18(self);
     }
-    else {
-      iVar8 = *(uint *)(param_1 + 0x18) + uVar2 * iVar8;
+    {
+        if (self->blockSize == 0) {
+            unsigned int numElements = 256 / self->elementSize;
+            if (numElements < 1) {
+                numElements = 1;
+            }
+            self->blockSize = BlockSize_82D01B18(self, numElements);
+        } else if (self->blockSize < self->maxBlockSize) {
+            unsigned int numElements = self->blockSize / self->elementSize;
+            if (numElements < 8) {
+                numElements = 8;
+            } else {
+                numElements = numElements + (numElements >> 1);
+            }
+            self->blockSize = BlockSize_82D01B18(self, numElements);
+        }
+        block = (Block_82D01B18 *)self->server->vt->alloc(self->server, self->blockSize);
+        if (block == 0) {
+            return 0;
+        }
+        block->size = self->server->vt->getAllocSize(self->server, block, self->blockSize);
+        block->start = (char *)(((unsigned int)block + self->align + 15) & ~(self->align - 1));
+        block->numElements = ((char *)block + block->size - block->start) / self->elementSize;
+        AddToActive_82D01B18(self, block);
+        self->totalNumElements += block->numElements;
+        self->numFreeElements += block->numElements - 1;
+        return Take_82D01B18(self);
     }
-  }
-  else {
-    if (*(uint *)(param_1 + 0x1c) <= uVar2) goto LAB_82d01c28;
-    uVar3 = *(uint *)(param_1 + 4);
-    uVar7 = (ulonglong)uVar2 / (ulonglong)uVar3;
-    trapWord(6,(ulonglong)uVar3,0);
-    if (uVar7 < 8) {
-      iVar8 = 8;
-    }
-    else {
-      uVar2 = (uint)uVar7;
-      iVar8 = (uVar2 >> 1) + uVar2;
-    }
-    if (*(uint *)(param_1 + 0x18) < 0x11) {
-      iVar8 = uVar3 * iVar8 + 0x10;
-    }
-    else {
-      iVar8 = uVar3 * iVar8 + *(uint *)(param_1 + 0x18);
-    }
-  }
-  *(int *)(param_1 + 0x14) = iVar8;
-LAB_82d01c28:
-  uVar7 = (**(code **)(**(int **)(param_1 + 0x30) + 4))
-                    (*(int **)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x14));
-  if ((uVar7 & 0xffffffff) != 0) {
-    lVar4 = (**(code **)(**(int **)(param_1 + 0x30) + 0x10))
-                      (*(int **)(param_1 + 0x30),uVar7,*(undefined4 *)(param_1 + 0x14));
-    puVar1 = (undefined4 *)uVar7;
-    puVar1[1] = (int)lVar4;
-    uVar5 = *(uint *)(param_1 + 0x18) + uVar7 + 0xf & ~((ulonglong)*(uint *)(param_1 + 0x18) - 1);
-    uVar6 = (undefined4)uVar5;
-    puVar1[2] = uVar6;
-    trapWord(6,(ulonglong)*(uint *)(param_1 + 4),0);
-    puVar1[3] = (int)(((lVar4 - uVar5) + uVar7 & 0xffffffff) / (ulonglong)*(uint *)(param_1 + 4));
-    *(undefined4 *)(param_1 + 0x20) = uVar6;
-    *(int *)(param_1 + 0x24) = puVar1[3] * *(int *)(param_1 + 4) + puVar1[2];
-    *puVar1 = *(undefined4 *)(param_1 + 0xc);
-    *(undefined4 **)(param_1 + 0xc) = puVar1;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + puVar1[3];
-    iVar8 = puVar1[3];
-    *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + *(int *)(param_1 + 4);
-    *(int *)(param_1 + 0x28) = iVar8 + *(int *)(param_1 + 0x28) + -1;
-  }
-  return;
 }

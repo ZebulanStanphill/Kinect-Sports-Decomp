@@ -1,15 +1,10 @@
-extern int fn_82F672D8();
-extern unsigned int lbl_83213E4C;
-extern unsigned int lbl_83213E54;
-
-
-void fn_82887FF8(int param_1,unsigned __int64 param_2)
-
+extern char *strncpy(char *d, const char *s, unsigned int n);
+extern char *lbl_83213E54[]; 
+void fn_82887FF8(int idx, const char *s)
 {
-  if ((-1 < param_1) && (param_1 < lbl_83213E4C)) {
-    fn_82F672D8(param_1 * 0x41 + lbl_83213E54,param_2,0x40);
-    *(unsigned char *)(param_1 * 0x41 + lbl_83213E54 + 0x40) = 0;
-  }
-  return;
+    int n = *(int *)(lbl_83213E54 - 2);
+    if (idx >= 0 && idx < n) {
+        strncpy(lbl_83213E54[0] + idx * 0x41, s, 0x40);
+        lbl_83213E54[0][idx * 0x41 + 0x40] = 0;
+    }
 }
-

@@ -1,55 +1,40 @@
-unsigned __int64 fn_82E913E0(int *param_1,int param_2,__int64 param_3)
-
+typedef struct Node { struct Node *next; void *data; } Node;
+typedef struct { Node *head; Node *tail; Node *free; Node *freeTail; int count; } List;
+int fn_82E913E0(List *l, void *data, int idx)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  
-  iVar3 = (int)param_3;
-  if ((param_2 == 0) || (param_1[4] < iVar3)) {
-    return 0;
-  }
-  piVar1 = (int *)param_1[2];
-  iVar2 = *piVar1;
-  param_1[2] = iVar2;
-  if (iVar2 == 0) {
-    param_1[3] = 0;
-  }
-  piVar1[1] = param_2;
-  if (iVar3 == 0) {
-    *piVar1 = *param_1;
-    iVar3 = param_1[1];
-    *param_1 = (int)piVar1;
-  }
-  else {
-    if (iVar3 == -1) {
-      *piVar1 = 0;
-      param_1[1] = (int)piVar1;
-      if (*param_1 == 0) {
-        *param_1 = (int)piVar1;
-        param_1[4] = param_1[4] + 1;
+  Node *n;
+  Node *p;
+  if (data == 0 || idx > l->count) return 0;
+  n = l->free;
+  l->free = n->next;
+  if (l->free == 0) l->freeTail = 0;
+  n->data = data;
+  if (idx == 0) {
+    n->next = l->head;
+    p = l->tail;
+    l->head = n;
+  } else {
+    if (idx == -1) {
+      n->next = 0;
+      l->tail = n;
+      if (l->head == 0) {
+        l->head = n;
+        l->count++;
         return 1;
       }
-      goto LAB_82e914a0;
+      goto done;
     }
-    piVar4 = (int *)*param_1;
-    param_3 = param_3 + -1;
-    if (0 < param_3) {
-      do {
-        piVar4 = (int *)*piVar4;
-        param_3 = param_3 + -1;
-      } while (param_3 != 0);
+    p = l->head;
+    idx--;
+    if (idx > 0) {
+      do { p = p->next; idx--; } while (idx != 0);
     }
-    *piVar1 = *piVar4;
-    *piVar4 = (int)piVar1;
-    iVar3 = *piVar1;
+    n->next = p->next;
+    p->next = n;
+    p = n->next;
   }
-  if (iVar3 == 0) {
-    param_1[1] = (int)piVar1;
-  }
-LAB_82e914a0:
-  param_1[4] = param_1[4] + 1;
+  if (p == 0) l->tail = n;
+done:
+  l->count++;
   return 1;
 }
-

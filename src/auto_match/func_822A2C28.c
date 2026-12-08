@@ -1,67 +1,105 @@
-#define NAN(x) ((x) != (x))
-extern int fn_822A2FE8();
-extern unsigned int lbl_821954D8;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831CE850;
+typedef union Timer_822A2C28 {
+    float value;
+    unsigned int bits;
+} Timer_822A2C28;
 
+typedef struct Step_822A2C28 {
+    int id;
+    float delay;
+} Step_822A2C28;
 
-void fn_822A2C28(double param_1,int *param_2)
+typedef struct Steps_822A2C28 {
+    Step_822A2C28 *first;
+    Step_822A2C28 *last;
+    Step_822A2C28 *end;
+    void *allocator;
+} Steps_822A2C28;
 
+typedef struct Sequence_822A2C28 Sequence_822A2C28;
+
+struct Sequence_822A2C28 {
+    int state; /* 0x000 */
+    char pad4[0x18 - 0x4];
+    Timer_822A2C28 introTimer; /* 0x018 */
+    char pad1c[0x21c - 0x1c];
+    Timer_822A2C28 stepTimer; /* 0x21c */
+    char pad220[0x224 - 0x220];
+    Steps_822A2C28 steps[8]; /* 0x224 */
+    unsigned int index;      /* 0x2a4 */
+    int triggered;           /* 0x2a8 */
+};
+
+extern float lbl_831CE850;
+
+extern void fn_822A2FE8(Sequence_822A2C28 *self);
+
+static __forceinline int CountDown(Timer_822A2C28 *timer, float dt)
 {
-  float fVar1;
-  int iVar2;
-  unsigned int uVar3;
-  float fVar4;
-  float fVar5;
-  int iVar6;
-  int *piVar7;
-  
-  iVar2 = *param_2;
-  param_2[0xaa] = 0;
-  fVar1 = ltcg_pool_0_0f;
-  if (iVar2 == 1) {
-    if (param_2[6] != 0) {
-      fVar4 = -(float)((double)(float)param_2[6] - param_1);
-      fVar5 = ltcg_pool_0_0f;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar4 < ltcg_pool_0_0f) << 2) |
-                    (unsigned int)(NAN(fVar4) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-        fVar5 = (float)((double)(float)param_2[6] - param_1);
-      }
-      param_2[6] = (int)fVar5;
-      if (fVar5 == fVar1) {
-        fn_822A2FE8(param_2);
-        param_2[0xaa] = 1;
-        param_2[6] = lbl_831CE850;
-      }
-    }
-  }
-  else if (((1 < iVar2) && (iVar2 < 8)) && (param_2[0x87] != 0)) {
-    fVar4 = -(float)((double)(float)param_2[0x87] - param_1);
-    fVar5 = ltcg_pool_0_0f;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((fVar4 < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN(fVar4) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      fVar5 = (float)((double)(float)param_2[0x87] - param_1);
-    }
-    param_2[0x87] = (int)fVar5;
-    if (fVar5 == fVar1) {
-      iVar2 = *param_2;
-      piVar7 = param_2 + iVar2 * 4 + 0x89;
-      if (1 < (unsigned int)(param_2[iVar2 * 4 + 0x8a] - *piVar7 >> 3)) {
-        uVar3 = param_2[iVar2 * 4 + 0x8a] - *piVar7 >> 3;
-        iVar6 = (param_2[0xa9] + 1U) -
-                (int)(((unsigned __int64)(unsigned int)param_2[0xa9] + 1 & 0xffffffff) / (unsigned __int64)uVar3) * uVar3;
-        param_2[0xa9] = iVar6;
-        if ((((iVar2 == 2) || (iVar2 == 3)) || ((iVar2 == 4 || ((iVar2 == 5 || (iVar2 == 6)))))) ||
-           (iVar2 == 7)) {
-          fVar1 = *(float *)(iVar6 * 8 + *piVar7 + 4);
-        }
-        param_2[0x87] = (int)fVar1;
-        param_2[0xaa] = 1;
-      }
-    }
-  }
-  return;
+    float value = timer->value - dt;
+
+    value = -value >= 0.0f ? 0.0f : value;
+    timer->value = value;
+    return value == 0.0f;
 }
 
+static __forceinline unsigned int Size(Steps_822A2C28 *steps)
+{
+    return steps->last - steps->first;
+}
+
+void fn_822A2C28(Sequence_822A2C28 *self, float dt)
+{
+    float delay;
+    Steps_822A2C28 *steps;
+
+    self->triggered = 0;
+    switch (self->state) {
+    case 1:
+        if (self->introTimer.bits != 0) {
+            if (CountDown(&self->introTimer, dt)) {
+                fn_822A2FE8(self);
+                self->triggered = 1;
+                self->introTimer.value = lbl_831CE850;
+            }
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        if (self->stepTimer.bits != 0) {
+            if (CountDown(&self->stepTimer, dt)) {
+                steps = &self->steps[self->state];
+                if (Size(&self->steps[self->state]) > 1) {
+                    self->index = (self->index + 1) % Size(steps);
+                    delay = 0.0f;
+                    switch (self->state) {
+                    case 2:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    case 3:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    case 4:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    case 5:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    case 6:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    case 7:
+                        delay = steps->first[self->index].delay;
+                        break;
+                    }
+                    self->stepTimer.value = delay;
+                    self->triggered = 1;
+                }
+            }
+        }
+        break;
+    }
+}

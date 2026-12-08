@@ -1,37 +1,40 @@
-extern int fn_8295A330();
+extern int fn_8295A330(void *, unsigned int);
 
+typedef struct Ent_8295D280 { int pad[3]; unsigned int m0c; unsigned int level; } Ent_8295D280;
+typedef struct Obj_8295D280 { int pad[5]; Ent_8295D280 **tab; } Obj_8295D280;
 
-unsigned int fn_8295D280(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4)
-
+int fn_8295D280(Obj_8295D280 *self, unsigned int a, unsigned int b, int idx)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  
-  uVar3 = fn_8295A330(param_1,param_2 | param_3);
-  uVar3 = (int)uVar3 >> 0x1f & uVar3;
-  if (-1 < (int)uVar3) {
-    if (((param_2 | param_3) & 0x2000) != 0) {
-      iVar1 = *(int *)(param_4 * 4 + *(int *)(param_1 + 0x14));
-      uVar3 = *(unsigned int *)(iVar1 + 0x10);
-      uVar2 = *(unsigned int *)(iVar1 + 0xc) & 0x7ff;
-      uVar4 = uVar2 | 0xb0000000;
-      if (uVar3 != 0) {
-        if (uVar3 == 1) {
-          uVar4 = uVar2 | 0xb0550000;
-        }
-        else if (uVar3 < 3) {
-          uVar4 = uVar2 | 0xb0aa0000;
-        }
-        else if (uVar3 == 3) {
-          uVar4 = uVar2 | 0xb0ff0000;
-        }
-      }
-      fn_8295A330(param_1,uVar4);
-    }
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+  unsigned int flags;
+  int hr;
+  int t;
+  unsigned int v;
+  Ent_8295D280 *e;
 
+  flags = a | b;
+  t = fn_8295A330(self, flags);
+  hr = t < 0 ? t : 0;
+  if (hr >= 0) {
+    if ((flags & 0x2000) != 0) {
+      e = self->tab[idx];
+      v = (e->m0c & 0x7ff) | 0xb0000000;
+      switch (e->level) {
+      case 3:
+        v |= 0xff0000;
+        break;
+      case 2:
+        v |= 0xaa0000;
+        break;
+      case 1:
+        v |= 0x550000;
+        break;
+      case 0:
+        v |= 0;
+        break;
+      }
+      fn_8295A330(self, v);
+    }
+    hr = 0;
+  }
+  return hr;
+}

@@ -1,329 +1,399 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_100;
-extern unsigned int fStack_c0;
-extern unsigned int fStack_c4;
-extern unsigned int fStack_c8;
-extern unsigned int fStack_cc;
-extern int fn_82AB15D0();
-extern int fn_82AB71F0();
-extern int fn_82B6EA60();
-extern int fn_82B6EB98();
-extern int fn_82B6EF18();
-extern int fn_82B6F100();
-extern int fn_82B74738();
-extern int fn_82B74A38();
-extern int fn_82B74CD0();
-extern int fn_82B9CE48();
-extern int fn_82B9D720();
-extern unsigned int iStack_bc;
-extern unsigned int iStack_d0;
-extern unsigned int iStack_d4;
-extern unsigned int iStack_d8;
-extern unsigned int iStack_fc;
-extern unsigned int uStack00000024;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
+typedef struct {
+    unsigned int reserved : 8;
+    unsigned int texStage : 8;
+    unsigned int code : 16;
+} OpCode_82B78308;
 
+typedef struct {
+    unsigned int header : 8;
+    unsigned int relativeAddress : 1;
+    unsigned int modifierPresent : 1;
+    unsigned int registerType : 6;
+    unsigned int registerNum : 16;
+} Register_82B78308;
 
-unsigned int fn_82B78308(int param_1,int param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct {
+    unsigned int reserved : 19;
+    unsigned int shiftScale : 4;
+    unsigned int clamp : 1;
+    unsigned int maskW : 2;
+    unsigned int maskZ : 2;
+    unsigned int maskY : 2;
+    unsigned int maskX : 2;
+} DestMod_82B78308;
 
+typedef struct {
+    unsigned int reserved : 16;
+    unsigned int negateW : 1;
+    unsigned int swizzleW : 3;
+    unsigned int negateZ : 1;
+    unsigned int swizzleZ : 3;
+    unsigned int negateY : 1;
+    unsigned int swizzleY : 3;
+    unsigned int negateX : 1;
+    unsigned int swizzleX : 3;
+} SrcMod_82B78308;
+
+typedef struct {
+    OpCode_82B78308 opcode;    /* 0x00 */
+    Register_82B78308 dst;     /* 0x04 */
+    DestMod_82B78308 dstMod;   /* 0x08 */
+    unsigned int dstRel;       /* 0x0c */
+    Register_82B78308 src[2];  /* 0x10 */
+    unsigned int pad18;        /* 0x18 */
+    SrcMod_82B78308 srcMod[2]; /* 0x1c */
+} ILInst;
+
+typedef struct {
+    unsigned int f00;
+    unsigned int f04;
+} StageInfo;
+
+typedef struct {
+    int pad00[3];
+    unsigned int f0c;
+    char pad10[0x32b0];
+    StageInfo stageInfo[20]; /* 0x32c0 */
+    char f3360[0xe40];
+    int symTable[64][64];    /* 0x41a0 */
+} CtxAssm;
+
+typedef struct {
+    char pad00[0x14];
+    void *f14;
+    void *f18;
+    CtxAssm *pCtxAssm; /* 0x1c */
+    char pad20[0x644];
+    int f664;          /* 0x664 */
+} Converter;
+
+typedef struct {
+    unsigned int f00; /* 0x00 (0x70) */
+    int f04;          /* 0x04 (0x74) */
+    int pad08[8];     /* 0x08..0x27 */
+    int f28;          /* 0x28 (0x98) */
+    int f2c;          /* 0x2c (0x9c) */
+    int f30;          /* 0x30 (0xa0) */
+    float f34;        /* 0x34 (0xa4) */
+    float f38;        /* 0x38 (0xa8) */
+    float f3c;        /* 0x3c (0xac) */
+    float f40;        /* 0x40 (0xb0) */
+    unsigned int f44; /* 0x44 (0xb4) */
+    unsigned int f48; /* 0x48 (0xb8) */
+    unsigned int f4c; /* 0x4c (0xbc) */
+    unsigned int f50; /* 0x50 (0xc0) */
+    unsigned int f54; /* 0x54 (0xc4) */
+    unsigned int f58; /* 0x58 (0xc8) */
+} TexState;
+
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+} PatchInfo;
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, unsigned int);
+extern unsigned int fn_82AB71F0(void *, int, unsigned int);
+extern unsigned int fn_82B6EA60(Converter *);
+extern void fn_82B6EB98(Converter *, void *, int, int, PatchInfo *);
+extern void fn_82B6EF18(Converter *, TexState *, int, unsigned int, unsigned int,
+                        unsigned int, unsigned int, unsigned int);
+extern float fn_82B6F100(void *, int, unsigned int);
+extern void fn_82B74738(Converter *, TexState *, ILInst *, unsigned int);
+extern void fn_82B74A38(Converter *, ILInst *, unsigned int);
+extern void fn_82B74CD0(Converter *, TexState *, ILInst *, unsigned int);
+extern void fn_82B9CE48(void *, unsigned int, TexState *, int, int);
+extern void fn_82B9D720(void *, unsigned int, int *, int *, int *, int, int);
+
+#define XLT_FILE                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"     \
+    "translator\\xltconvert.cpp"
+#define XLT_ASSERT(cond, expr, line)                                                       \
+    if (!(cond)) {                                                                         \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", (expr), XLT_FILE, (line));          \
+    }
+
+unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param_3,
+                         unsigned int *param_4)
 {
-  bool bVar1;
-  unsigned char bVar2;
-  unsigned short uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned int uVar11;
-  unsigned __int64 uVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  __int64 lVar15;
-  unsigned int uVar16;
-  double dVar17;
-  unsigned int uStack00000024;
-  unsigned int *puStack0000002c;
-  int aiStack_118 [6];
-  unsigned char auStack_100 [4];
-  int iStack_fc;
-  int iStack_d8;
-  int iStack_d4;
-  int iStack_d0;
-  float fStack_cc;
-  float fStack_c8;
-  float fStack_c4;
-  float fStack_c0;
-  int iStack_bc;
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  unsigned int uStack_a8;
-  
-  bVar2 = *(unsigned char *)(param_2 + 1);
-  uVar16 = (unsigned int)bVar2;
-  uVar12 = 0;
-  iVar4 = *(int *)(param_1 + 0x1c);
-  aiStack_118[1] = 1;
-  aiStack_118[2] = -1;
-  iVar10 = 0;
-  uStack00000024 = param_3;
-  puStack0000002c = param_4;
-  fn_82B9CE48(*(unsigned int *)(param_1 + 0x14),uVar16,auStack_100,0,0);
-  dVar17 = (double)fn_82B6F100(*(unsigned int *)(param_1 + 0x14),0x10,uVar16);
-  fStack_cc = (float)dVar17;
-  dVar17 = (double)fn_82B6F100(*(unsigned int *)(param_1 + 0x14),0x11,uVar16);
-  fStack_c8 = (float)dVar17;
-  dVar17 = (double)fn_82B6F100(*(unsigned int *)(param_1 + 0x14),0x12,uVar16);
-  fStack_c4 = (float)dVar17;
-  dVar17 = (double)fn_82B6F100(*(unsigned int *)(param_1 + 0x14),0x13,uVar16);
-  fStack_c0 = (float)dVar17;
-  fn_82B9D720(*(unsigned int *)(param_1 + 0x14),uVar16,&iStack_d8,&iStack_d4,&iStack_d0,0,0);
-  iStack_bc = fn_82AB71F0(*(unsigned int *)(param_1 + 0x14),0x4f,uVar16);
-  uStack_b8 = fn_82AB71F0(*(unsigned int *)(param_1 + 0x14),0x46,uVar16);
-  uStack_ac = 1;
-  uStack_a8 = 0;
-  if ((*(unsigned short *)(param_2 + 4) & 0x3f) != 4) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dac10,0xffffffff820da3b8,0x2360);
-  }
-  if (0x14 < uVar16) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dabfc,0xffffffff820da3b8,0x2363);
-  }
-  uVar3 = *(unsigned short *)(param_2 + 0x12);
-  uVar13 = *(unsigned int *)(param_2 + 4) & 0xffff;
-  if (*(int *)(((*(unsigned int *)(param_2 + 4) >> 10 & 0xfc0) + uVar13 + 0x1068) * 4 + iVar4) == -1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820daba8,0xffffffff820da3b8,0x236a);
-  }
-  uVar6 = *(unsigned int *)(((*(unsigned short *)(param_2 + 4) & 0x3f) * 0x40 + uVar13 + 0x1068) * 4 + iVar4);
-  if (*(int *)(((*(unsigned short *)(param_2 + 0x10) & 0x3f) * 0x40 + (unsigned int)uVar3 + 0x1068) * 4 + iVar4) ==
-      -1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dab50,0xffffffff820da3b8,0x236f);
-  }
-  uVar11 = *(unsigned int *)
-            (((*(unsigned short *)(param_2 + 0x10) & 0x3f) * 0x40 + (unsigned int)uVar3 + 0x1068) * 4 + iVar4);
-  if (*(short *)(param_2 + 2) == 0x5e) {
-    uVar13 = *(unsigned int *)(param_2 + 0x14) & 0xffff;
-    if (*(int *)(((*(unsigned int *)(param_2 + 0x14) >> 10 & 0xfc0) + uVar13 + 0x1068) * 4 + iVar4) == -1) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820daaf8,0xffffffff820da3b8,0x2377);
-    }
-    uVar7 = *(unsigned int *)
-             (((*(unsigned short *)(param_2 + 0x14) & 0x3f) * 0x40 + uVar13 + 0x1068) * 4 + iVar4);
-  }
-  else {
-    uVar7 = 0;
-  }
-  if ((*(unsigned int *)(param_2 + 4) & 0x400000) == 0) {
-    uVar12 = 0x3210;
-  }
-  else {
-    uVar13 = *(unsigned int *)(param_2 + 8);
-    uVar5 = uVar13 & 3;
-    if ((uVar13 & 3) == 0) {
-      uVar12 = 7;
-    }
-    else if (uVar5 != 1) {
-      if (uVar5 < 3) {
-        uVar12 = 4;
-      }
-      else if (uVar5 == 3) {
-        uVar12 = 5;
-      }
-    }
-    uVar5 = uVar13 >> 2 & 3;
-    if (uVar5 == 0) {
-      uVar12 = uVar12 | 0x70;
-    }
-    else if (uVar5 == 1) {
-      uVar12 = uVar12 | 0x10;
-    }
-    else if (uVar5 < 3) {
-      uVar12 = uVar12 | 0x40;
-    }
-    else if (uVar5 == 3) {
-      uVar12 = uVar12 | 0x50;
-    }
-    uVar5 = uVar13 >> 4 & 3;
-    if (uVar5 == 0) {
-      uVar12 = uVar12 | 0x700;
-    }
-    else if (uVar5 == 1) {
-      uVar12 = uVar12 | 0x200;
-    }
-    else if (uVar5 < 3) {
-      uVar12 = uVar12 | 0x400;
-    }
-    else if (uVar5 == 3) {
-      uVar12 = uVar12 | 0x500;
-    }
-    uVar13 = uVar13 >> 6 & 3;
-    if (uVar13 == 0) {
-      uVar12 = uVar12 | 0x7000;
-    }
-    else if (uVar13 == 1) {
-      uVar12 = uVar12 | 0x3000;
-    }
-    else if (uVar13 < 3) {
-      uVar12 = uVar12 | 0x4000;
-    }
-    else if (uVar13 == 3) {
-      uVar12 = uVar12 | 0x5000;
-    }
-  }
-  if ((*(unsigned int *)(param_2 + 0x10) & 0x400000) == 0) {
-    uVar13 = 0x210;
-  }
-  else {
-    uVar13 = *(unsigned int *)(param_2 + 0x1c) & 0x777;
-  }
-  if (*(short *)(param_2 + 2) == 0x5e) {
-    if ((*(unsigned int *)(param_2 + 0x14) & 0x400000) == 0) {
-      uVar14 = 0x333;
-    }
-    else {
-      uVar14 = (unsigned __int64)*(unsigned int *)(param_2 + 0x1c) & 0x7000;
-      uVar14 = (((unsigned __int64)(*(unsigned int *)(param_2 + 0x1c) >> 4) & 0x700 | uVar14) >> 4 | uVar14) >> 4;
-    }
-  }
-  else {
-    uVar14 = 0;
-  }
-  uVar5 = *(unsigned int *)((unsigned int)bVar2 * 8 + iVar4 + 0x32c4);
-  if ((unsigned __int64)uVar5 != 0) {
-    lVar9 = (unsigned __int64)uVar5 - 1;
-    iStack_fc = (int)lVar9 - ((uVar5 - 2) + (unsigned int)(lVar9 == 0));
-  }
-  iVar8 = *(int *)((uVar16 + 0x658) * 8 + iVar4);
-  if (iVar8 == 0) {
-LAB_82b78774:
-    if (iStack_bc != 3) goto LAB_82b787cc;
-LAB_82b78780:
-    uStack_b4 = fn_82B6EA60(param_1);
-    fn_82B74738(param_1,auStack_100,param_2,uStack00000024);
-    iVar10 = 4;
-    lVar15 = (unsigned __int64)*(unsigned int *)(iVar4 + 0xc) + (unsigned __int64)*puStack0000002c;
-    lVar9 = lVar15 + 4;
-    aiStack_118[0] = (int)lVar9;
-    uVar11 = uStack_b4;
-    if (aiStack_118[0] == -1) goto LAB_82b787cc;
-  }
-  else {
-    if (iVar8 == 1) {
-      iStack_bc = 0;
-      goto LAB_82b78774;
-    }
-    if (iVar8 != 2) {
-      if (iVar8 == 3) {
-        iStack_bc = 2;
-        goto LAB_82b787cc;
-      }
-      if (iVar8 != 4) {
-        if (iVar8 != 5) goto LAB_82b78744;
-        iStack_bc = 4;
-        goto LAB_82b787cc;
-      }
-      iStack_bc = 3;
-      goto LAB_82b78780;
-    }
-LAB_82b78744:
-    iStack_bc = 1;
-LAB_82b787cc:
-    lVar15 = (unsigned __int64)*(unsigned int *)(iVar4 + 0xc) + (unsigned __int64)*puStack0000002c;
-    aiStack_118[0] = (int)lVar15;
-    lVar9 = lVar15;
-  }
-  if (uStack_b8 < 0x102d) {
-    if (uStack_b8 < 0x102b) {
-      if (uStack_b8 < 0x1021) {
-        if (uStack_b8 < 0x101d) {
-          if (uStack_b8 < 0x1000) goto LAB_82b7885c;
-          if (0x1003 < uStack_b8) {
-            if (uStack_b8 < 0x100f) goto LAB_82b7885c;
-            if ((0x1015 < uStack_b8) && (uStack_b8 != 0x1019)) {
-              bVar1 = uStack_b8 == 0x101b;
-              goto LAB_82b78830;
-            }
-          }
-        }
-      }
-      else if (uStack_b8 != 0x1022) {
-        if (uStack_b8 < 0x1024) goto LAB_82b7885c;
-        if (0x1025 < uStack_b8) {
-          bVar1 = uStack_b8 == 0x1029;
-LAB_82b78830:
-          if (!bVar1) goto LAB_82b7885c;
-        }
-      }
-    }
-LAB_82b78834:
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x248d);
-LAB_82b78850:
-    if (aiStack_118[2] != -1) goto LAB_82b78860;
-  }
-  else if (uStack_b8 < 0x104f) {
-    if (0x104c < uStack_b8) {
-      fn_82B74A38(param_1,param_2,uStack00000024);
-      aiStack_118[2] = (int)lVar9 + 3;
-      iVar10 = iVar10 + 3;
-      goto LAB_82b78850;
-    }
-    if (((uStack_b8 == 0x102e) || (uStack_b8 == 0x1030)) || (uStack_b8 == 0x1037))
-    goto LAB_82b78834;
-    if (uStack_b8 == 0x103b) {
-LAB_82b78a28:
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x2456);
-    }
-  }
-  else if (0x104e < uStack_b8) {
-    if (0x1059 < uStack_b8) {
-      if (uStack_b8 < 0x105c) goto LAB_82b78a28;
-      if (0x1064 < uStack_b8) goto LAB_82b7885c;
-    }
-    goto LAB_82b78834;
-  }
-LAB_82b7885c:
-  aiStack_118[2] = (int)lVar9;
-LAB_82b78860:
-  if (*(short *)(param_2 + 2) == 0x5e) {
-    fn_82B6EF18(param_1,auStack_100,0x18,uVar16,uVar7,uVar14,uVar6,uVar12);
-    uStack_a8 = 2;
-    uStack_ac = 0;
-    aiStack_118[1] = 2;
-  }
-  fn_82B6EF18(param_1,auStack_100,1,uVar16,uVar11,uVar13,uVar6,uVar12);
-  fn_82B6EB98(param_1,iVar4 + 0x3360,lVar15,2,aiStack_118);
-  iVar8 = aiStack_118[2];
-  aiStack_118[0] = -1;
-  aiStack_118[2] = 0xffffffff;
-  aiStack_118[1] = 1;
-  if ((iStack_d8 < 4) || (bVar1 = true, 7 < iStack_d8)) {
-    bVar1 = false;
-  }
-  if ((3 < iStack_d4) && (iStack_d4 < 8)) {
-    bVar1 = true;
-  }
-  if ((3 < iStack_d0) && (iStack_d0 < 8)) {
-    bVar1 = true;
-  }
-  if (bVar1) {
-    uStack_b0 = fn_82B6EA60(param_1);
-    fn_82B74CD0(param_1,auStack_100,param_2,uStack00000024);
-    aiStack_118[2] = iVar8 + 1;
-    aiStack_118[0] = iVar8;
-    iVar10 = iVar10 + 1;
-    fn_82B6EF18(param_1,auStack_100,0x10,uVar16,uVar11,uVar13,uStack_b0,0);
-    fn_82B6EB98(param_1,iVar4 + 0x3360,iVar8,2,aiStack_118);
-  }
-  *(int *)(param_1 + 0x664) = *(int *)(param_1 + 0x664) + 1;
-  *puStack0000002c = *puStack0000002c + iVar10;
-  return uStack00000024;
-}
+    unsigned int tex_stage = pILInst->opcode.texStage;
+    CtxAssm *pCtxAssm = param_1->pCtxAssm;
+    TexState texState;
+    PatchInfo patch;
+    int added = 0;
+    unsigned int dstRegnum;
+    unsigned int dstSym;
+    unsigned int srcRegnum;
+    unsigned int src0Sym;
+    unsigned int src1Sym;
+    unsigned int dstSwiz = 0;
+    unsigned int src0Swiz;
+    unsigned int src1Swiz;
+    unsigned int stageType;
+    int baseIdx;
+    int curIdx;
 
+    patch.f4 = 1;
+    patch.f8 = -1;
+
+    fn_82B9CE48(param_1->f14, tex_stage, &texState, 0, 0);
+    texState.f34 = fn_82B6F100(param_1->f14, 0x10, tex_stage);
+    texState.f38 = fn_82B6F100(param_1->f14, 0x11, tex_stage);
+    texState.f3c = fn_82B6F100(param_1->f14, 0x12, tex_stage);
+    texState.f40 = fn_82B6F100(param_1->f14, 0x13, tex_stage);
+    fn_82B9D720(param_1->f14, tex_stage, &texState.f28, &texState.f2c, &texState.f30, 0,
+                0);
+    texState.f44 = fn_82AB71F0(param_1->f14, 0x4f, tex_stage);
+    texState.f48 = fn_82AB71F0(param_1->f14, 0x46, tex_stage);
+    texState.f54 = 1;
+    texState.f58 = 0;
+
+    XLT_ASSERT(pILInst->dst.registerType == 4,
+               "pILInst->dst.bitfield.register_type == IL_REGTYPE_TEMP", 0x2360);
+    XLT_ASSERT(tex_stage <= 0x14, "tex_stage <= 0x14", 0x2363);
+
+    dstRegnum = pILInst->dst.registerNum;
+    srcRegnum = pILInst->src[0].registerNum;
+    XLT_ASSERT(pCtxAssm->symTable[pILInst->dst.registerType][dstRegnum] != -1,
+               "pCtxAssm->symTable[pILInst->dst.bits.register_type] [dstRegnum] != "
+               "XLT_SYM_UNDEF",
+               0x236a);
+    dstSym = (unsigned int)pCtxAssm->symTable[pILInst->dst.registerType][dstRegnum];
+
+    XLT_ASSERT(pCtxAssm->symTable[pILInst->src[0].registerType][srcRegnum] != -1,
+               "pCtxAssm->symTable[pILInst->src[0].bits.register_type] [srcRegnum] != "
+               "XLT_SYM_UNDEF",
+               0x236f);
+    src0Sym = (unsigned int)pCtxAssm->symTable[pILInst->src[0].registerType][srcRegnum];
+
+    if (pILInst->opcode.code == 0x5e) {
+        unsigned int src1Regnum = pILInst->src[1].registerNum;
+        XLT_ASSERT(pCtxAssm->symTable[pILInst->src[1].registerType][src1Regnum] != -1,
+                   "pCtxAssm->symTable[pILInst->src[1].bits.register_type] [srcRegnum] "
+                   "!= XLT_SYM_UNDEF",
+                   0x2377);
+        src1Sym =
+            (unsigned int)pCtxAssm->symTable[pILInst->src[1].registerType][src1Regnum];
+    } else {
+        src1Sym = 0;
+    }
+
+    if (pILInst->dst.modifierPresent) {
+        switch (pILInst->dstMod.maskX) {
+        case 0:
+            dstSwiz = 7;
+            break;
+        case 1:
+            dstSwiz |= 0;
+            break;
+        case 2:
+            dstSwiz = 4;
+            break;
+        case 3:
+            dstSwiz = 5;
+            break;
+        }
+        switch (pILInst->dstMod.maskY) {
+        case 0:
+            dstSwiz |= 0x70;
+            break;
+        case 1:
+            dstSwiz |= 0x10;
+            break;
+        case 2:
+            dstSwiz |= 0x40;
+            break;
+        case 3:
+            dstSwiz |= 0x50;
+            break;
+        }
+        switch (pILInst->dstMod.maskZ) {
+        case 0:
+            dstSwiz |= 0x700;
+            break;
+        case 1:
+            dstSwiz |= 0x200;
+            break;
+        case 2:
+            dstSwiz |= 0x400;
+            break;
+        case 3:
+            dstSwiz |= 0x500;
+            break;
+        }
+        switch (pILInst->dstMod.maskW) {
+        case 0:
+            dstSwiz |= 0x7000;
+            break;
+        case 1:
+            dstSwiz |= 0x3000;
+            break;
+        case 2:
+            dstSwiz |= 0x4000;
+            break;
+        case 3:
+            dstSwiz |= 0x5000;
+            break;
+        }
+    } else {
+        dstSwiz = 0x3210;
+    }
+
+    if (pILInst->src[0].modifierPresent) {
+        src0Swiz = (*(unsigned int *)&pILInst->srcMod[0]) & 0x777;
+    } else {
+        src0Swiz = 0x210;
+    }
+
+    if (pILInst->opcode.code == 0x5e) {
+        if (pILInst->src[1].modifierPresent) {
+            unsigned int m = *(unsigned int *)&pILInst->srcMod[0];
+            src1Swiz = ((m & 0x7000) >> 12) | ((m & 0x7000) >> 8) | ((m & 0x7000) >> 4);
+        } else {
+            src1Swiz = 0x333;
+        }
+    } else {
+        src1Swiz = 0;
+    }
+
+    if (pCtxAssm->stageInfo[tex_stage].f04 != 0) {
+        texState.f04 = (pCtxAssm->stageInfo[tex_stage].f04 != 1);
+    }
+
+    stageType = pCtxAssm->stageInfo[tex_stage].f00;
+    if (stageType != 0) {
+        switch (stageType) {
+        case 1: texState.f44 = 0; break;
+        case 2: texState.f44 = 1; break;
+        case 3: texState.f44 = 2; break;
+        case 4: texState.f44 = 3; break;
+        case 5: texState.f44 = 4; break;
+        default: texState.f44 = 1; break;
+        }
+    }
+    curIdx = -1;
+    if (texState.f44 == 3) {
+        texState.f4c = fn_82B6EA60(param_1);
+        fn_82B74738(param_1, &texState, pILInst, param_3);
+        added = 4;
+        baseIdx = (int)(pCtxAssm->f0c + *param_4);
+        curIdx = baseIdx + 4;
+        patch.f0 = curIdx;
+        src0Sym = texState.f4c;
+    }
+    if (curIdx == -1) {
+        baseIdx = (int)(pCtxAssm->f0c + *param_4);
+        curIdx = baseIdx;
+        patch.f0 = baseIdx;
+    }
+
+    switch (texState.f48) {
+    case 0x104d:
+    case 0x104e:
+        fn_82B74A38(param_1, pILInst, param_3);
+        patch.f8 = curIdx + 3;
+        added += 3;
+        break;
+    case 0x103b:
+    case 0x105a:
+    case 0x105b:
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "0", XLT_FILE, 0x2456);
+        break;
+    case 0x1000:
+    case 0x1001:
+    case 0x1002:
+    case 0x1003:
+    case 0x100f:
+    case 0x1010:
+    case 0x1011:
+    case 0x1012:
+    case 0x1013:
+    case 0x1014:
+    case 0x1015:
+    case 0x1019:
+    case 0x101b:
+    case 0x101d:
+    case 0x101e:
+    case 0x101f:
+    case 0x1020:
+    case 0x1022:
+    case 0x1024:
+    case 0x1025:
+    case 0x1029:
+    case 0x102b:
+    case 0x102c:
+    case 0x102e:
+    case 0x1030:
+    case 0x1037:
+    case 0x104f:
+    case 0x1050:
+    case 0x1051:
+    case 0x1052:
+    case 0x1053:
+    case 0x1054:
+    case 0x1055:
+    case 0x1056:
+    case 0x1057:
+    case 0x1058:
+    case 0x1059:
+    case 0x105c:
+    case 0x105d:
+    case 0x105e:
+    case 0x105f:
+    case 0x1060:
+    case 0x1061:
+    case 0x1062:
+    case 0x1063:
+    case 0x1064:
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "0", XLT_FILE, 0x248d);
+        break;
+    default:
+        break;
+    }
+
+    if (patch.f8 == -1) {
+        patch.f8 = curIdx;
+    }
+
+    if (pILInst->opcode.code == 0x5e) {
+        fn_82B6EF18(param_1, &texState, 0x18, tex_stage, src1Sym, src1Swiz, dstSym,
+                    dstSwiz);
+        texState.f58 = 2;
+        texState.f54 = 0;
+        patch.f4 = 2;
+    }
+
+    fn_82B6EF18(param_1, &texState, 1, tex_stage, src0Sym, src0Swiz, dstSym, dstSwiz);
+    fn_82B6EB98(param_1, pCtxAssm->f3360, baseIdx, 2, &patch);
+
+    {
+        int prevEnd = patch.f8;
+        unsigned int needBorder;
+
+        patch.f0 = -1;
+        patch.f8 = -1;
+        patch.f4 = 1;
+
+        needBorder = (texState.f28 >= 4 && texState.f28 <= 7);
+        if (texState.f2c >= 4 && texState.f2c <= 7) {
+            needBorder = 1;
+        }
+        if (texState.f30 >= 4 && texState.f30 <= 7) {
+            needBorder = 1;
+        }
+        if (needBorder) {
+            texState.f50 = fn_82B6EA60(param_1);
+            fn_82B74CD0(param_1, &texState, pILInst, param_3);
+            patch.f8 = prevEnd + 1;
+            patch.f0 = prevEnd;
+            added++;
+            fn_82B6EF18(param_1, &texState, 0x10, tex_stage, src0Sym, src0Swiz,
+                        texState.f50, 0);
+            fn_82B6EB98(param_1, pCtxAssm->f3360, prevEnd, 2, &patch);
+        }
+    }
+
+    param_1->f664++;
+    *param_4 += added;
+    return param_3;
+}

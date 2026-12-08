@@ -1,55 +1,33 @@
-extern int fn_82936448();
+#include <string.h>
 
+typedef struct Value_82936530 {
+    unsigned int type;
+    int pad;
+    const char *str;   /* 0x08 */
+} Value_82936530;
 
-unsigned __int64 fn_82936530(unsigned __int64 param_1,unsigned __int64 param_2)
+extern char lbl_82196F18[];   /* "true" */
+extern char lbl_82196F10[];   /* "false" */
 
+extern int fn_82936448(Value_82936530 *value, int *out, int lo, int hi);
+
+int fn_82936530(Value_82936530 *value, int *out)
 {
-  char cVar1;
-  char cVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  char *pcVar5;
-  char *pcVar6;
-  unsigned int uVar7;
-  char *pcVar8;
-  
-  if ((param_1 & 0xffffffff) == 0) {
-LAB_829365f8:
-    uVar3 = 0xffffffff80004005;
-  }
-  else {
-    iVar4 = fn_82936448(param_1,param_2,0,1);
-    if (iVar4 < 0) {
-      if (*(int *)param_1 != 9) goto LAB_829365f8;
-      pcVar8 = (char *)((int *)param_1)[2];
-      pcVar5 = "true";
-      pcVar6 = pcVar8;
-      do {
-        cVar1 = *pcVar6;
-        cVar2 = *pcVar5;
-        if (cVar1 == '\0') break;
-        pcVar6 = pcVar6 + 1;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar7 = 1;
-      }
-      else {
-        pcVar6 = "false";
-        do {
-          cVar1 = *pcVar8;
-          cVar2 = *pcVar6;
-          if (cVar1 == '\0') break;
-          pcVar8 = pcVar8 + 1;
-          pcVar6 = pcVar6 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 != cVar2) goto LAB_829365f8;
-        uVar7 = 0;
-      }
-      *(unsigned int *)param_2 = uVar7;
-    }
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    int b;
 
+    if (value == 0)
+        return 0x80004005;
+    if (fn_82936448(value, out, 0, 1) >= 0)
+        return 0;
+    if (value->type != 9)
+        return 0x80004005;
+    if (strcmp(value->str, lbl_82196F18) == 0) {
+        b = 1;
+    } else if (strcmp(value->str, lbl_82196F10) == 0) {
+        b = 0;
+    } else {
+        return 0x80004005;
+    }
+    *out = b;
+    return 0;
+}

@@ -1,60 +1,49 @@
-void fn_82C779E0(int param_1)
+typedef struct Tables_82C779E0 {
+    char pad0[0x5db0];
+    unsigned char nibbles[0x100]; /* 0x5db0 */
+    unsigned char reverse6[0x40]; /* 0x5eb0 */
+} Tables_82C779E0;
 
+static unsigned int ReverseBits_82C779E0(unsigned int value, int count)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  __int64 lVar7;
-  
-  uVar5 = 0;
-  lVar7 = 0x200;
-  do {
-    iVar6 = (int)uVar5;
-    uVar1 = (unsigned __int64)(unsigned int)(iVar6 >> 7) & 1;
-    uVar3 = (unsigned __int64)(unsigned int)(iVar6 >> 6) & 1;
-    uVar2 = (unsigned __int64)(unsigned int)(iVar6 >> 8) & 1;
-    uVar4 = uVar3;
-    if (((unsigned __int64)(unsigned int)(iVar6 >> 4) & 1) != uVar1) {
-      uVar4 = uVar1;
+    unsigned int result = 0;
+    int k;
+
+    for (k = 0; k < count; k++) {
+        result = (result << 1) | (value & 1);
+        value >>= 1;
     }
-    uVar4 = uVar5 & 1 ^ uVar4;
-    if (uVar1 == uVar2) {
-      uVar2 = uVar4;
-    }
-    uVar2 = (unsigned __int64)(unsigned int)(iVar6 >> 1) & 1 ^ uVar2;
-    uVar1 = (unsigned __int64)(unsigned int)(iVar6 >> 5) & 1;
-    if (uVar3 != uVar4) {
-      uVar1 = uVar4;
-    }
-    uVar1 = (unsigned __int64)(unsigned int)(iVar6 >> 2) & 1 ^ uVar1;
-    uVar3 = uVar1;
-    if (uVar4 != uVar2) {
-      uVar3 = uVar2;
-    }
-    uVar4 = ((((unsigned __int64)(unsigned int)(iVar6 >> 3) & 1 ^ uVar3) << 1 | uVar1) << 1 | uVar2) << 1 | uVar4;
-    if (iVar6 < 0x100) {
-      *(char *)(iVar6 + param_1 + 0x5db0) = (char)uVar4;
-    }
-    else {
-      iVar6 = iVar6 + param_1 + 0x5db0;
-      *(unsigned char *)(iVar6 + -0x100) = (unsigned char)(uVar4 << 4) | *(unsigned char *)(iVar6 + -0x100);
-    }
-    uVar5 = uVar5 + 1;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  uVar5 = 0;
-  lVar7 = 0x40;
-  do {
-    uVar1 = uVar5 & 0xffffffff;
-    *(unsigned char *)((int)uVar5 + param_1 + 0x5eb0) =
-         (unsigned char)((((((uVar5 & 1) << 1 | (uVar5 & 0xffffffff) >> 1 & 1) << 1 | uVar1 >> 2 & 1) << 1 |
-                 uVar1 >> 3 & 1) << 1 | uVar1 >> 4 & 1) << 1) | (unsigned char)(uVar1 >> 5) & 1;
-    uVar5 = uVar5 + 1;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  return;
+    return result;
 }
 
+void fn_82C779E0(Tables_82C779E0 *tables)
+{
+    unsigned char *nibbles = tables->nibbles;
+    int i;
+
+    for (i = 0; i < 0x200; i++) {
+        unsigned char b0 = i & 1;
+        unsigned char b1 = (i >> 1) & 1;
+        unsigned char b2 = (i >> 2) & 1;
+        unsigned char b3 = (i >> 3) & 1;
+        unsigned char b4 = (i >> 4) & 1;
+        unsigned char b5 = (i >> 5) & 1;
+        unsigned char b6 = (i >> 6) & 1;
+        unsigned char b7 = (i >> 7) & 1;
+        unsigned char b8 = (i >> 8) & 1;
+        unsigned char x0 = b0 ^ (b4 == b7 ? b6 : b7);
+        unsigned char x1 = b1 ^ (b7 == b8 ? x0 : b8);
+        unsigned char x2 = b2 ^ (b6 == x0 ? b5 : x0);
+        int x3 = b3 ^ (x0 == x1 ? x2 : x1);
+        int value = ((x3 << 1 | x2) << 1 | x1) << 1 | x0;
+
+        if (i >= 0x100) {
+            nibbles[i - 0x100] |= value << 4;
+        } else {
+            nibbles[i] = (unsigned char)value;
+        }
+    }
+    for (i = 0; i < 0x40; i++) {
+        tables->reverse6[i] = ReverseBits_82C779E0(i, 8) >> 2;
+    }
+}

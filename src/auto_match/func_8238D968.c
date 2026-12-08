@@ -1,46 +1,30 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct {
+  char pad0[0x9a0];
+  float duration;
+  float rate;
+  float progress;
+} Player_8238D968;
+typedef struct {
+  char pad0[8];
+  Player_8238D968 *player;
+  float remaining;
+} Self_8238D968;
 
-extern void fn_82359698();
-extern int fn_82372A58();
-extern int fn_8238DA08();
+extern const float lbl_821CA45C[2];
+extern void fn_8238DA08(Self_8238D968 *self);
+extern void *fn_82372A58(Player_8238D968 *player);
+extern void fn_82359698(Player_8238D968 *player, void *state);
 
-void fn_8238D968(int param_1,float param_2)
-
+void fn_8238D968(Self_8238D968 *self, float dt)
 {
-  float fVar1;
-  void *pvVar2;
-  int iVar3;
-  
-  pvVar2 = *(void **)(param_1 + 8);
-  fn_8238DA08();
-  if (*(float *)(param_1 + 0xc) <= *(float *)((int)pvVar2 + 0x9a0)) {
-    *(undefined4 *)((int)pvVar2 + 0x9a8) = 0x3f800000;
-    *(float *)((int)pvVar2 + 0x9a4) = 1.0 / *(float *)((int)pvVar2 + 0x9a0);
+  Player_8238D968 *player = self->player;
+  fn_8238DA08(self);
+  if (self->remaining <= player->duration) {
+    float one = lbl_821CA45C[1];
+    player->progress = one;
+    player->rate = one / player->duration;
   }
-  fVar1 = (float)((double)*(float *)(param_1 + 0xc) - param_2);
-  *(float *)(param_1 + 0xc) = fVar1;
-  if (0.0 >= fVar1) {
-    iVar3 = fn_82372A58(*(void **)(param_1 + 8));
-    fn_82359698(pvVar2,iVar3);
-  }
-  return;
+  self->remaining = self->remaining - dt;
+  if (self->remaining <= 0.0f)
+    fn_82359698(player, fn_82372A58(self->player));
 }

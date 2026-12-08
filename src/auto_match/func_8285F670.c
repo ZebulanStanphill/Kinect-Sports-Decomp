@@ -1,101 +1,107 @@
-#define true 1
-extern float fRam832115dc;
-extern int fn_828114A8();
-extern int fn_82859DF0();
-extern int fn_82859EF0();
-extern int fn_82859FD8();
-extern int fn_8285F548();
-extern int fn_82F68CC0();
-extern int iRam832115d0;
-extern int iRam832115e0;
-extern int iRam8321161c;
-extern int iRam83211624;
-extern int iRam8321162c;
-extern unsigned int uRam831574a8;
-extern unsigned int uRam831575a8;
-extern unsigned int uRam832115d4;
-extern unsigned int uRam832115d8;
-extern unsigned int uRam8321160c;
-extern unsigned int uRam83211614;
-extern unsigned int uRam83211620;
+#include <string.h>
 
+typedef struct Node_8285F670 Node_8285F670;
 
-void fn_8285F670(unsigned int param_1)
+struct Node_8285F670 {
+    unsigned int flags;
+    char pad04[0x18];
 
+    union {
+        unsigned short children[8];
+
+        struct {
+            unsigned int *items;
+            unsigned short count;
+        } references;
+    } data;
+};
+
+typedef struct Traversal_8285F670 {
+    Node_8285F670 *nodes;
+    void *types;
+    unsigned int dimensions;
+    float scale;
+    unsigned int mode;
+    char bounds[0x10];
+    char transform[0x18];
+    unsigned char *visited;
+    char pad40[4];
+    char *scratchBase;
+    char pad48[4];
+    unsigned int test;
+    unsigned int top;
+    int depth;
+    char pad58[4];
+    unsigned int stride;
+} Traversal_8285F670;
+
+typedef struct Stack_8285F670 {
+    Node_8285F670 *nodes[64];
+    int top;
+} Stack_8285F670;
+
+extern Traversal_8285F670 lbl_832115D0;
+extern Stack_8285F670 lbl_831574A8;
+extern void fn_828114A8(unsigned char *bits, unsigned int index);
+extern unsigned int *fn_82859DF0(Node_8285F670 *node, void *types);
+extern void fn_82859EF0(Node_8285F670 *node, unsigned int dimensions, float scale, void *bounds);
+extern void fn_82859FD8(Node_8285F670 *node, unsigned int dimensions, float scale, void *transform);
+extern int fn_8285F548(char *start, char *stop, unsigned int limit);
+
+void fn_8285F670(Node_8285F670 *root)
 {
-  unsigned __int64 uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  __int64 lVar8;
-  
-  uVar6 = 0;
-  iVar3 = iRam83211624;
-  uRam831574a8 = param_1;
-  iVar7 = iRam8321162c;
-  iVar4 = uRam83211620;
-  do {
-    uVar1 = uVar6 & 0xffffffff;
-    uVar6 = uVar6 - 1;
-    puVar5 = *(unsigned int **)((int)(uVar1 << 2) + -0x7cea8b58);
-    uRam831575a8 = (unsigned int)uVar6;
-    if (puVar5 != (unsigned int *)0x0) {
-      iRam83211624 = iVar3 + 1;
-      uRam83211620 = iVar7 + iVar4;
-      fn_82F68CC0();
-      if (iRam8321161c == 0) {
-LAB_8285f750:
-        iVar3 = iRam832115d0;
-        if ((*puVar5 & 0x40000000) == 0) {
-          puVar5 = puVar5 + 7;
-          lVar8 = 8;
-          do {
-            if (*(unsigned short *)puVar5 != 0) {
-              uRam831575a8 = uRam831575a8 + 1;
-              *(unsigned int *)(uRam831575a8 * 4 + -0x7cea8b58) = (unsigned int)*(unsigned short *)puVar5 * 0x2c + iVar3;
-            }
-            puVar5 = (unsigned int *)((int)puVar5 + 2);
-            lVar8 = lVar8 + -1;
-          } while (lVar8 != 0);
-        }
-        else if ((*puVar5 & 0x40000000) == 0x40000000) {
-          iVar3 = 0;
-          if (*(short *)(puVar5 + 8) != 0) {
-            iVar7 = 0;
-            do {
-              fn_828114A8(uRam8321160c,*(unsigned int *)(puVar5[7] + iVar7));
-              iVar3 = iVar3 + 1;
-              iVar7 = iVar7 + 4;
-            } while (iVar3 < (int)(unsigned int)*(unsigned short *)(puVar5 + 8));
-          }
-        }
-      }
-      else {
-        puVar2 = (unsigned int *)fn_82859DF0(puVar5,uRam832115d4);
-        if (iRam832115e0 == 0) {
-          fn_82859EF0((double)fRam832115dc,puVar5,uRam832115d8);
-        }
-        else if (iRam832115e0 == 1) {
-          fn_82859FD8((double)fRam832115dc,puVar5,uRam832115d8);
-        }
-        iVar3 = fn_8285F548((unsigned __int64)uRam83211620 + 1,
-                              (unsigned __int64)uRam83211614 + (unsigned __int64)uRam83211620 + 1,
-                              (unsigned __int64)*puVar2 + 1);
-        if (iVar3 == 0) goto LAB_8285f750;
-      }
-      iVar3 = iRam83211624 + -1;
-      uVar6 = (unsigned __int64)uRam831575a8;
-      uRam83211620 = uRam83211620 - iRam8321162c;
-      iRam83211624 = iVar3;
-      iVar4 = uRam83211620;
-      iVar7 = iRam8321162c;
-    }
-    if ((__int64)(uVar6 + 1) < 1) {
-      return;
-    }
-  } while( true );
-}
+    Traversal_8285F670 *state;
+    Stack_8285F670 *stack;
+    unsigned int top;
+    unsigned int stride;
+    int depth;
 
+    lbl_831574A8.nodes[0] = root;
+    stack = &lbl_831574A8;
+    state = &lbl_832115D0;
+    stack->top = 0;
+    stride = state->stride;
+    depth = state->depth;
+    top = state->top;
+    do {
+        Node_8285F670 *node = stack->nodes[stack->top--];
+        if (node != 0) {
+            state->depth = depth + 1;
+            state->top = stride + top;
+            memcpy((void *)state->top, (const void *)top, stride);
+            if (state->test != 0) {
+                unsigned int *result = fn_82859DF0(node, state->types);
+                switch (state->mode) {
+                case 1:
+                    fn_82859FD8(node, state->dimensions, state->scale, state->transform);
+                    break;
+                case 0:
+                    fn_82859EF0(node, state->dimensions, state->scale, state->bounds);
+                    break;
+                }
+                if (fn_8285F548((char *)state->top + 1, state->scratchBase + state->top + 1, *result + 1))
+                    goto pop;
+            }
+            switch (node->flags & 0x40000000) {
+            case 0: {
+                int i;
+                Node_8285F670 *nodes = state->nodes;
+                for (i = 0; i < 8; ++i) {
+                    if (node->data.children[i] != 0)
+                        stack->nodes[++stack->top] = &nodes[node->data.children[i]];
+                }
+                break;
+            }
+            case 0x40000000: {
+                int i;
+                for (i = 0; i < node->data.references.count; ++i)
+                    fn_828114A8(state->visited, node->data.references.items[i]);
+            }
+            }
+        pop:
+            stride = state->stride;
+            depth = --state->depth;
+            top = state->top -= stride;
+        }
+    } while (stack->top + 1 > 0);
+}

@@ -1,77 +1,82 @@
-#include "xdk/vectorintrinsics.h"
+// Loads a description block (fn_82461E68: data + resource handle), fills in its defaults
+// (scale vector, identity rotation, owner, weight, source id), creates the object from it
+// (fn_82529A38) and releases the block.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82461E68();
-extern int fn_8251FA58();
-extern void fn_825296E8(unsigned int, __vector4);
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
-extern void fn_8265CAA0();
-extern unsigned int lbl_821962C0[];
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_821CA45C[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82529230(unsigned int r3, unsigned int r4)
+typedef struct Description_82529230 {
+    char pad0[0x4b];
+    char name[0x39];        // 0x4b
+    void *owner;            // 0x84
+    int sourceId;           // 0x88
+    char pad8c[0xc];
+    float scale[3];         // 0x98
+    char padA4[0xc];
+    float weight;           // 0xb0
+    char padB4[0x43c];
+    int unk4f0;             // 0x4f0
+    int unk4f4;             // 0x4f4
+} Description_82529230;
+
+typedef struct Block_82529230 {
+    Description_82529230 *data;
+    void *resource;
+} Block_82529230;
+
+extern const __vector4 lbl_821962C0;
+extern const __vector4 lbl_82196750;
+extern const float lbl_821CA45C[2];
+
+extern Block_82529230 *fn_82461E68(Block_82529230 *out, int *source);
+extern void fn_8265CAA0(void *p);
+extern void fn_8251FA58(void *resource);
+extern void fn_825296E8(Description_82529230 *description, const __vector4 *rotation);
+extern int fn_82587AC0(const char *name);
+extern int fn_82529A38(int type, Description_82529230 *description, int flags);
+
+static __forceinline void StoreFloat3(float *out, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r5, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v12, v13;
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
 
-    r29 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r30 = r4;
-    r3 = (unsigned int)fn_82461E68(r3);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r31) != (0))) goto L_82529278;
-    r3 = 0;
-    fn_8265CAA0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_82529270;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_82529270:
-    r3 = 0;
-    goto L_82529318;
-L_82529278:
-    r10 = (unsigned int)&lbl_821962C0;
-    r11 = r31 + (152);
-    r10 = (unsigned int)&lbl_821962C0;
-    r9 = 4;
-    r8 = 8;
-    r7 = (unsigned int)&lbl_82196750;
-    r3 = r31;
-    v0 = *(const __vector4 *)(r10);
-    r4 = (unsigned int)&lbl_82196750;
-    v13 = v0;
-    v0 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v13, 0x1);
-    v13 = __vspltw(v13, 0x2);
-    __stvewx(v0, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(4));
-    __stvewx(v13, (void *)(r11), (int)(8));
-    fn_825296E8(r3, v1);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r29);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r3 = r31 + (75);
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    *(float *)(((char *)(r31) + (176))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (1264))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (1268))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    *(unsigned int *)(((char *)(r31) + (136))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = 0;
-    r4 = r31;
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    r30 = r3;
-    r3 = r31;
-    fn_8265CAA0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_82529314;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_82529314:
-    r3 = r30;
-L_82529318:
-    return;
+    __stvewx(x, out, 0);
+    __stvewx(y, out, 4);
+    __stvewx(z, out, 8);
+}
+
+int fn_82529230(void *owner, int *source)
+{
+    Block_82529230 block;
+    Description_82529230 *d;
+    int result;
+    int type;
+
+    fn_82461E68(&block, source);
+    d = block.data;
+    if (d == 0) {
+        fn_8265CAA0(0);
+        if (block.resource != 0) {
+            fn_8251FA58(block.resource);
+        }
+        return 0;
+    }
+    StoreFloat3(d->scale, lbl_821962C0);
+    fn_825296E8(d, &lbl_82196750);
+    d->weight = lbl_821CA45C[1];
+    d->owner = owner;
+    d->unk4f0 = 0;
+    d->unk4f4 = 0;
+    d->sourceId = *source;
+    type = fn_82587AC0(d->name);
+    result = fn_82529A38(type, d, 0);
+    fn_8265CAA0(d);
+    if (block.resource != 0) {
+        fn_8251FA58(block.resource);
+    }
+    return result;
 }

@@ -1,60 +1,66 @@
-extern int fn_82F14878();
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_50;
+typedef struct Encoder_82F14BE8 {
+    unsigned char padding0[0x24];
+    int shift; /* 0x24 */
+    unsigned char padding1[0x30];
+    unsigned int *word; /* 0x58 */
+} Encoder_82F14BE8;
 
+typedef struct Stats_82F14BE8 {
+    unsigned char padding0[0x30];
+    int *histogram; /* 0x30 */
+    int encoded;    /* 0x34 */
+    unsigned char padding1[0x10];
+    Encoder_82F14BE8 *encoder; /* 0x48 */
+} Stats_82F14BE8;
 
-unsigned __int64 fn_82F14BE8(int param_1,unsigned int *param_2)
+extern void fn_82F14878(int, int *, unsigned int *, unsigned int *, int);
 
+int fn_82F14BE8(Stats_82F14BE8 *self, const unsigned int *input)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uStack_50;
-  int iStack_4c;
-  struct { int first; int second; } stack_pair_48;
+    Encoder_82F14BE8 *encoder = self->encoder;
+    unsigned int bits = *input;
+    unsigned int *word = encoder->word;
+    unsigned int symbol;
 
-  unsigned int uStack_40;
-  int aiStack_3c;
+    struct {
+        unsigned int yWidth;
+        unsigned int xCode;
+        unsigned int xWidth;
+        int yGroup;
+        unsigned int yCode;
+        int xGroup;
+    } result;
 
-  uVar1 = *param_2;
-  puVar2 = *(unsigned int **)(*(int *)(param_1 + 0x48) + 0x58);
-  if ((uVar1 & 4) == 0) {
-    uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x48) + 0x24);
-    iVar5 = (0x80 >> (uVar3 & 0x3f)) + 0x1e;
-    iVar6 = (int)uVar1 >> 0x10;
-    if (iVar6 < iVar5) {
-      if (-iVar5 <= iVar6) {
-        iVar4 = (int)(uVar1 << 0x10) >> 0x14;
-        if ((iVar4 < iVar5) && (-iVar5 <= iVar4)) {
-          fn_82F14878(iVar6,&aiStack_3c,&iStack_4c,&stack_pair_48.first,uVar3);
-          fn_82F14878(iVar4,&stack_pair_48.second,&uStack_40,&uStack_50,uVar3);
-          aiStack_3c = stack_pair_48.second * 6 + aiStack_3c;
-          *puVar2 = (uStack_50 + stack_pair_48.first) * 0x40000 & 0xfc0000 |
-                    ((iStack_4c << (uStack_50 & 0x3f) | uStack_40) & 0x1ffff) << 1 |
-                    *puVar2 & 0xff000001;
-          goto LAB_82f14cec;
+    if ((bits & 4) != 0) {
+        symbol = 37;
+        *word &= 0xfffc0001;
+    } else {
+        int shift = encoder->shift;
+        int limit = (128 >> shift) + 30;
+        int x = (int)bits >> 16;
+
+        if (x < limit && x >= -limit) {
+            int y = (int)(bits << 16) >> 20;
+
+            if (y < limit && y >= -limit) {
+                fn_82F14878(x, &result.xGroup, &result.xCode, &result.xWidth, shift);
+                fn_82F14878(y, &result.yGroup, &result.yCode, &result.yWidth, shift);
+                symbol = result.yGroup * 6 + result.xGroup;
+                *word = (((result.xWidth + result.yWidth) & 0x3f) << 18) |
+                        ((((result.xCode << result.yWidth) | result.yCode) & 0x1ffff) << 1) |
+                        (*word & 0xff000001);
+                goto record;
+            }
         }
-      }
+        symbol = 36;
+        *word &= 0xfffc0001;
     }
-    aiStack_3c = 0x24;
-  }
-  else {
-    aiStack_3c = 0x25;
-  }
-  *puVar2 = *puVar2 & 0xfffc0001;
-LAB_82f14cec:
-  if ((*param_2 & 8) != 0) {
-    aiStack_3c = aiStack_3c + 0x26;
-  }
-  *(char *)puVar2 = (char)aiStack_3c + -1;
-  iVar6 = aiStack_3c * 4 + *(int *)(param_1 + 0x30);
-  *(int *)(iVar6 + -4) = *(int *)(iVar6 + -4) + 1;
-  *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;
-  return 0;
+record:
+    if ((*input & 8) != 0) {
+        symbol += 38;
+    }
+    *(unsigned char *)word = (unsigned char)(symbol - 1);
+    ++*(self->histogram + symbol - 1);
+    ++self->encoded;
+    return 0;
 }

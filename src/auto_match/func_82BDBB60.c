@@ -1,119 +1,105 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Format_82BDBB60 {
+    char pad00[0x14];
+    unsigned int granularity; /* 0x14 */
+    unsigned int alignment;   /* 0x18 */
+} Format_82BDBB60;
 
-extern void fn_8265C940();
-extern void fn_8265C990();
-extern int fn_82A1EFC0();
-extern int trapWord();
+typedef struct Stream_82BDBB60 {
+    char pad00[0x18];
+    Format_82BDBB60 *format; /* 0x18 */
+} Stream_82BDBB60;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Block_82BDBB60 {
+    int field00;         /* 0x00 */
+    int field04;         /* 0x04 */
+    unsigned char *data; /* 0x08 */
+    unsigned int size;   /* 0x0c */
+    int field10[3];      /* 0x10 */
+} Block_82BDBB60;
 
-undefined8 fn_82BDBB60(int param_1)
+typedef struct Link_82BDBB60 {
+    Block_82BDBB60 *block; /* 0x0 */
+    int next;              /* 0x4 */
+} Link_82BDBB60;
 
+typedef struct Pool_82BDBB60 {
+    char pad00[0x8];
+    unsigned char *buffer; /* 0x08 */
+    unsigned int capacity; /* 0x0c */
+    char pad10[0x40];
+    Stream_82BDBB60 *streams[4]; /* 0x50 */
+    Link_82BDBB60 *links;        /* 0x60 */
+    char pad64[0x20];
+    Block_82BDBB60 *blocks;   /* 0x84 */
+    unsigned int streamCount; /* 0x88 */
+} Pool_82BDBB60;
+
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *memory, unsigned int flags);
+extern void *XMemSet(void *destination, int value, unsigned int count);
+
+int fn_82BDBB60(Pool_82BDBB60 *self)
 {
-  uint uVar1;
-  longlong lVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  int *piVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  longlong lVar9;
-  int iVar10;
-  
-  uVar1 = *(uint *)(param_1 + 0x88);
-  iVar10 = *(int *)(param_1 + 0xc);
-  uVar7 = 0;
-  uVar5 = 0;
-  if (uVar1 != 0) {
-    piVar6 = (int *)(param_1 + 0x50);
-    uVar8 = uVar7;
-    do {
-      uVar7 = (ulonglong)*(uint *)(*(int *)(*piVar6 + 0x18) + 0x18);
-      if (uVar7 < uVar8) {
-        uVar7 = uVar8;
-      }
-      uVar5 = uVar5 + 1;
-      piVar6 = piVar6 + 1;
-      uVar8 = uVar7;
-    } while (uVar5 < uVar1);
-  }
-  uVar5 = 0;
-  if (uVar1 != 0) {
-    piVar6 = (int *)(param_1 + 0x50);
-    do {
-      uVar1 = *(uint *)(*(int *)(*piVar6 + 0x18) + 0x14);
-      trapWord(6,(ulonglong)uVar1,0);
-      if (uVar7 != (longlong)(int)((uVar7 & 0xffffffff) / (ulonglong)uVar1) * (longlong)(int)uVar1)
-      {
-        uVar7 = (longlong)(int)uVar1 * (longlong)(int)uVar7;
-      }
-      uVar5 = uVar5 + 1;
-      piVar6 = piVar6 + 1;
-    } while (uVar5 < *(uint *)(param_1 + 0x88));
-  }
-  iVar3 = *(int *)(param_1 + 8);
-  lVar9 = (longlong)(int)uVar7 * (longlong)iVar10;
-  if (iVar3 == 0) {
-    lVar2 = lVar9;
-    fn_8265C940((int)lVar9,0x608a2002);
-    *(int *)(param_1 + 8) = (int)lVar2;
-    iVar3 = iVar10 * 0x1c;
-    fn_8265C940(iVar3,0x618a0009);
-    *(int *)(param_1 + 0x84) = iVar3;
-    iVar4 = iVar10 << 3;
-    fn_8265C940(iVar4,0x618a0003);
-    iVar3 = *(int *)(param_1 + 8);
-    *(int *)(param_1 + 0x60) = iVar4;
-    if (((iVar3 == 0) || (*(int *)(param_1 + 0x84) == 0)) || (iVar4 == 0)) {
-      if (*(int *)(param_1 + 0x60) != 0) {
-        fn_8265C990(*(int *)(param_1 + 0x60),0x618a0003);
-        *(undefined4 *)(param_1 + 0x60) = 0;
-      }
-      if (*(int *)(param_1 + 0x84) != 0) {
-        fn_8265C990(*(int *)(param_1 + 0x84),0x618a0009);
-        *(undefined4 *)(param_1 + 0x84) = 0;
-      }
-      if (*(int *)(param_1 + 8) == 0) {
-        return 0xffffffff8007000e;
-      }
-      fn_8265C990(*(int *)(param_1 + 8),0x608a2002);
-      *(undefined4 *)(param_1 + 8) = 0;
-      return 0xffffffff8007000e;
+    unsigned int capacity = self->capacity;
+    unsigned int blockSize = 0;
+    int hr = 0;
+    unsigned int i;
+    unsigned int total;
+    unsigned char *data;
+    Block_82BDBB60 *block;
+    Link_82BDBB60 *link;
+
+    for (i = 0; i < self->streamCount; i++) {
+        unsigned int alignment = self->streams[i]->format->alignment;
+        if (blockSize > alignment) {
+            alignment = blockSize;
+        }
+        blockSize = alignment;
     }
-  }
-  fn_82A1EFC0(iVar3,0,lVar9);
-  fn_82A1EFC0(*(undefined4 *)(param_1 + 0x84),0,iVar10 * 0x1c);
-  fn_82A1EFC0(*(undefined4 *)(param_1 + 0x60),0,iVar10 * 8);
-  lVar9 = (ulonglong)*(uint *)(param_1 + 8) + lVar9;
-  piVar6 = (int *)(*(int *)(param_1 + 0x60) + iVar10 * 8);
-  iVar3 = *(int *)(param_1 + 0x84) + iVar10 * 0x1c;
-  for (; iVar10 != 0; iVar10 = iVar10 + -1) {
-    lVar9 = lVar9 - uVar7;
-    *(int *)(iVar3 + -0x14) = (int)lVar9;
-    *(int *)(iVar3 + -0x10) = (int)uVar7;
-    piVar6 = piVar6 + -2;
-    *piVar6 = iVar3 + -0x1c;
-    iVar3 = iVar3 + -0x1c;
-  }
-  return 0;
+    for (i = 0; i < self->streamCount; i++) {
+        unsigned int granularity = self->streams[i]->format->granularity;
+        if (blockSize % granularity != 0) {
+            blockSize = granularity * blockSize;
+        }
+    }
+    total = blockSize * capacity;
+    if (self->buffer == 0) {
+        self->buffer = fn_8265C940(total, 0x608A2002);
+        self->blocks = fn_8265C940(capacity * sizeof(Block_82BDBB60), 0x618A0009);
+        self->links = fn_8265C940(capacity * sizeof(Link_82BDBB60), 0x618A0003);
+        if (self->buffer == 0 || self->blocks == 0 || self->links == 0) {
+            Link_82BDBB60 **pLinks;
+            hr = 0x8007000E;
+            pLinks = &self->links;
+            if ((*pLinks) != 0) {
+                fn_8265C990((*pLinks), 0x618A0003);
+                (*pLinks) = 0;
+            }
+            if (self->blocks != 0) {
+                fn_8265C990(self->blocks, 0x618A0009);
+                self->blocks = 0;
+            }
+            if (self->buffer != 0) {
+                fn_8265C990(self->buffer, 0x608A2002);
+                self->buffer = 0;
+            }
+            goto done;
+        }
+    }
+    XMemSet(self->buffer, 0, total);
+    XMemSet(self->blocks, 0, capacity * sizeof(Block_82BDBB60));
+    XMemSet(self->links, 0, capacity * sizeof(Link_82BDBB60));
+    data = self->buffer + total;
+    block = self->blocks + capacity;
+    link = self->links + capacity;
+    for (i = capacity; i != 0; i--) {
+        block--;
+        data -= blockSize;
+        block->data = data;
+        block->size = blockSize;
+        link--;
+        link->block = block;
+    }
+done:
+    return hr;
 }

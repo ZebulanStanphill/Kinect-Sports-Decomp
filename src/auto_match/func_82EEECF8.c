@@ -1,124 +1,143 @@
-#define true 1
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82EED968();
-extern int fn_82EEDEA0();
-extern int fn_82EEDF48();
-extern int fn_82F41920();
-extern int fn_82F41938();
-extern int fn_82F41B20();
+typedef struct Item_82EEECF8 {
+    int index;              /* 0x00 */
+    unsigned short sub;     /* 0x04 */
+    short pad06;            /* 0x06 */
+    int flag;               /* 0x08 */
+    int pad0C[12];          /* 0x0C */
+    int type;               /* 0x3C */
+    unsigned short count40; /* 0x40 */
+    short pad42;            /* 0x42 */
+    int pad44[3];           /* 0x44 */
+    int f50;                /* 0x50 */
+    int pad54[5];           /* 0x54 .. 0x68 */
+} Item_82EEECF8;
 
+struct Obj_82EEECF8;
 
-__int64 fn_82EEECF8(int *param_1)
+typedef struct Vtbl_82EEECF8 {
+    void *slot00;
+    int (*Finish)(struct Obj_82EEECF8 *self);                                   /* 0x04 */
+    void *slot08;
+    void *slot0C;
+    void *slot10;
+    void *slot14;
+    void *slot18;
+    void *slot1C;
+    int (*GetCount)(struct Obj_82EEECF8 *self, int *count);                     /* 0x20 */
+    int (*Create)(struct Obj_82EEECF8 *self, int kind, Item_82EEECF8 *item);    /* 0x24 */
+} Vtbl_82EEECF8;
 
+typedef struct Obj_82EEECF8 {
+    Vtbl_82EEECF8 *vt;  /* 0x00 */
+    int pad04;          /* 0x04 */
+    int list08[27];     /* 0x08 */
+    int f74;            /* 0x74 */
+} Obj_82EEECF8;
+
+extern void fn_82EEDEA0(Obj_82EEECF8 *self);
+extern void *fn_82E50BE8(int size, int a, int b, int c, int d);
+extern Item_82EEECF8 *fn_82F41938(void *mem);
+extern void fn_82F41B20(Item_82EEECF8 *item);
+extern void fn_82E4FE40(void *p);
+extern void fn_82F41920(Item_82EEECF8 *item);
+extern int fn_82EED968(void *list, Item_82EEECF8 *item, int flags);
+extern int fn_82EEDF48(Obj_82EEECF8 *self, int flags);
+
+int fn_82EEECF8(Obj_82EEECF8 *self)
 {
-  __int64 lVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  short sVar5;
-  int aiStack_50 [20];
-  
-  piVar3 = (int *)0x0;
-  fn_82EEDEA0();
-  aiStack_50[0] = 0;
-  lVar1 = (**(int (***)())(*param_1 + 0x20))(param_1,aiStack_50);
-  if (-1 < lVar1) {
-    iVar4 = 0;
-    if (0 < aiStack_50[0]) {
-      do {
-        iVar2 = fn_82E50BE8(0x68,0,0,0,0);
-        if (iVar2 == 0) {
-          piVar3 = (int *)0x0;
-        }
-        else {
-          piVar3 = (int *)fn_82F41938();
-        }
-        if (piVar3 == (int *)0x0) {
-          lVar1 = -0x7ff8fff2;
-          break;
-        }
-        *piVar3 = iVar4;
-        *(unsigned short *)(piVar3 + 1) = 0;
-        lVar1 = (**(int (***)())(*param_1 + 0x24))(param_1,0x20100,piVar3);
-        if (lVar1 < 0) break;
-        fn_82F41B20(piVar3);
-        fn_82E4FE40(piVar3);
-        iVar4 = iVar4 + 1;
-        piVar3 = (int *)0x0;
-      } while (iVar4 < aiStack_50[0]);
-    }
-    iVar4 = 0;
-    if (0 < aiStack_50[0]) {
-      do {
-        sVar5 = 0;
-LAB_82eeef40:
-        if ((int)lVar1 == 0) {
-          do {
-            iVar2 = fn_82E50BE8(0x68,0,0,0,0);
-            if (iVar2 == 0) {
-              piVar3 = (int *)0x0;
-            }
-            else {
-              piVar3 = (int *)fn_82F41938();
-            }
-            if (piVar3 == (int *)0x0) {
-              return -0x7ff8fff2;
-            }
-            *(short *)(piVar3 + 1) = sVar5;
-            *piVar3 = iVar4;
-            lVar1 = (**(int (***)())(*param_1 + 0x24))(param_1,0x30200,piVar3);
-            iVar2 = (int)lVar1;
-            if (iVar2 == -0x3ff2c174) {
-              fn_82F41B20(piVar3);
-              fn_82E4FE40(piVar3);
-            }
-            else {
-              if (iVar2 < 0) goto LAB_82eeef8c;
-              if (piVar3[0x14] != 0) {
-                fn_82F41B20();
-                fn_82E4FE40(piVar3);
-                sVar5 = sVar5 + 1;
-                goto LAB_82eeef3c;
-              }
-              fn_82F41920(piVar3);
-              if (iVar2 != 0) goto LAB_82eeef2c;
-              if ((piVar3[0xf] == 6) || (*(short *)(piVar3 + 0x10) != 0)) {
-                piVar3[2] = 1;
-              }
-              iVar2 = fn_82EED968(param_1 + 2,piVar3,0);
-              lVar1 = -0x7ff8fff2;
-              if (iVar2 == 0) break;
-            }
-            sVar5 = sVar5 + 1;
-          } while( true );
-        }
-        if ((int)lVar1 < 0) goto LAB_82eeef8c;
-        iVar4 = iVar4 + 1;
-        lVar1 = 0;
-        if (aiStack_50[0] <= iVar4) goto LAB_82eeef5c;
-      } while( true );
-    }
-    if (-1 < (int)lVar1) {
-LAB_82eeef5c:
-      lVar1 = fn_82EEDF48(param_1,0);
-      if (-1 < lVar1) {
-        param_1[0x1d] = 1;
-        lVar1 = (**(int (***)())(*param_1 + 4))(param_1);
-      }
-    }
-LAB_82eeef8c:
-    if (piVar3 != (int *)0x0) {
-      fn_82F41B20(piVar3);
-      fn_82E4FE40(piVar3);
-    }
-  }
-  return lVar1;
-LAB_82eeef2c:
-  fn_82F41B20(piVar3);
-  fn_82E4FE40(piVar3);
-LAB_82eeef3c:
-  piVar3 = (int *)0x0;
-  goto LAB_82eeef40;
-}
+    Item_82EEECF8 *item = 0;
+    int hr;
+    int count;
+    int i;
+    unsigned short sub;
+    void *mem;
 
+    fn_82EEDEA0(self);
+    count = 0;
+    hr = self->vt->GetCount(self, &count);
+    if (hr < 0)
+        goto done;
+
+    for (i = 0; i < count; i++) {
+        mem = fn_82E50BE8(0x68, 0, 0, 0, 0);
+        if (mem != 0)
+            item = fn_82F41938(mem);
+        else
+            item = 0;
+        if (item == 0) {
+            hr = (int)0x8007000E;
+            break;
+        }
+        item->index = i;
+        item->sub = 0;
+        hr = self->vt->Create(self, 0x20100, item);
+        if (hr < 0)
+            break;
+        fn_82F41B20(item);
+        fn_82E4FE40(item);
+        item = 0;
+    }
+
+    for (i = 0; i < count; i++) {
+        sub = 0;
+        while (hr == 0) {
+            mem = fn_82E50BE8(0x68, 0, 0, 0, 0);
+            if (mem != 0)
+                item = fn_82F41938(mem);
+            else
+                item = 0;
+            if (item == 0) {
+                hr = (int)0x8007000E;
+                goto done;
+            }
+            item->sub = sub;
+            item->index = i;
+            hr = self->vt->Create(self, 0x30200, item);
+            if (hr == (int)0xC00D3E8C) {
+                fn_82F41B20(item);
+                fn_82E4FE40(item);
+                hr = 0;
+                sub++;
+            } else if (hr < 0) {
+                goto done;
+            } else if (item->f50 != 0) {
+                fn_82F41B20(item);
+                fn_82E4FE40(item);
+                sub++;
+            } else {
+                fn_82F41920(item);
+                if (hr == 0) {
+                    if (item->type == 6 || item->count40 != 0)
+                        item->flag = 1;
+                    if (fn_82EED968(&self->list08, item, 0) == 0) {
+                        hr = (int)0x8007000E;
+                        break;
+                    }
+                    sub++;
+                } else {
+                    fn_82F41B20(item);
+                    fn_82E4FE40(item);
+                }
+            }
+            item = 0;
+        }
+        if (hr < 0)
+            goto done;
+        hr = 0;
+    }
+
+    if (hr >= 0) {
+        hr = fn_82EEDF48(self, 0);
+        if (hr >= 0) {
+            self->f74 = 1;
+            hr = self->vt->Finish(self);
+        }
+    }
+
+done:
+    if (item != 0) {
+        fn_82F41B20(item);
+        fn_82E4FE40(item);
+    }
+    return hr;
+}

@@ -1,32 +1,23 @@
-#define NAN(x) ((x) != (x))
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Fade_825F8F80 {
+    float from[2];   /* 0x0 */
+    float to[2];     /* 0x8 */
+    float value[2];  /* 0x10 */
+    float rate;      /* 0x18 */
+    float progress;  /* 0x1c */
+} Fade_825F8F80;
 
-
-void fn_825F8F80(double param_1,float *param_2)
-
+static __forceinline void Lerp2(float *out, float *from, float *to, float t)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  
-  fVar3 = lbl_821CA460;
-  fVar1 = (float)((double)param_2[6] * param_1 + (double)param_2[7]);
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar1 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar1) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    fVar1 = ltcg_pool_0_0f;
-  }
-  fVar2 = lbl_821CA460;
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar1 - lbl_821CA460 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar1 - lbl_821CA460) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    fVar2 = fVar1;
-  }
-  param_2[7] = fVar2;
-  param_2[4] = param_2[2] * fVar2 + *param_2 * (fVar3 - fVar2);
-  param_2[5] = param_2[3] * fVar2 + param_2[1] * (fVar3 - fVar2);
-  return;
+    out[0] = to[0] * t + from[0] * (1.0f - t);
+    out[1] = to[1] * t + from[1] * (1.0f - t);
 }
 
+void fn_825F8F80(Fade_825F8F80 *self, float dt)
+{
+    float t = self->rate * dt + self->progress;
+
+    t = t >= 0.0f ? t : 0.0f;
+    t = t - 1.0f >= 0.0f ? 1.0f : t;
+    self->progress = t;
+    Lerp2(self->value, self->from, self->to, t);
+}

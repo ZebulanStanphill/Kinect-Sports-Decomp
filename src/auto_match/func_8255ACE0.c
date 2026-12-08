@@ -1,106 +1,57 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8253FDC8();
-extern float ltcg_pool_0_0f;
+typedef struct Vec3_8255ACE0 {
+    float x;
+    float y;
+    float z;
+} Vec3_8255ACE0;
 
-double fn_8255ACE0(unsigned int r3, __vector4 v1)
+typedef struct Matrix_8255ACE0 {
+    __vector4 r[4];
+} Matrix_8255ACE0;
+
+extern void fn_8253FDC8(float angle, float *s, float *c); /* sin and cos */
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f1 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v76, v77, v127;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r5 = ((unsigned int)stack) + (100);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r4 = ((unsigned int)stack) + (96);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    v127 = v1;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
-    f1 = (double)(*(const float *)((stack + (104))));
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r9);
-    fn_8253FDC8(f1, r3, r4);
-    r5 = ((unsigned int)stack) + (92);
-    f1 = (double)(*(const float *)((stack + (108))));
-    r4 = ((unsigned int)stack) + (80);
-    fn_8253FDC8(f1, r3, r4);
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (88);
-    f1 = (double)(*(const float *)((stack + (112))));
-    fn_8253FDC8(f1, r3, r4);
-    f9 = (double)(*(const float *)((stack + (92))));
-    f0 = (double)(*(const float *)((stack + (80))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(*(const float *)((stack + (84))));
-    r10 = ((unsigned int)stack) + (92);
-    f11 = (double)(*(const float *)((stack + (88))));
-    f8 = (double)(float)(f12 * f0);
-    f13 = (double)(*(const float *)((stack + (96))));
-    f7 = (double)(float)(f11 * f9);
-    f6 = (double)(float)(f0 * f13);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f5 = (double)(float)(f12 * f9);
-    r7 = ((unsigned int)stack) + (96);
-    f10 = (double)(*(const float *)((stack + (100))));
-    r6 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (92);
-    f4 = (double)(float)(f11 * f10);
-    *(float *)((stack + (100))) = (float)(f4);
-    f3 = (double)(float)(f0 * f10);
-    f4 = (-f13);
-    r8 = ((unsigned int)stack) + (100);
-    r9 = ((unsigned int)stack) + (100);
-    f9 = (double)(float)(f9 * f10);
-    r4 = ((unsigned int)stack) + (96);
-    f10 = (double)(float)(f12 * f10);
-    v10 = v76;
-    v8 = __vspltw(v127, 0x2);
-    f8 = (double)(float)(f7 * f13 - f8);
-    *(float *)((stack + (92))) = (float)(f8);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    f12 = (double)(float)(f6 * f12 - f7);
-    f8 = (double)(float)(f6 * f11 + f5);
-    *(float *)((stack + (96))) = (float)(f8);
-    v5 = __lvlx((const void *)(r11), (int)(0));
-    f13 = (double)(float)(f5 * f13);
-    v12 = __lvlx((const void *)(r7), (int)(0));
-    v7 = __vspltw(v127, 0x1);
-    *(float *)((stack + (96))) = (float)(f4);
-    v6 = __vspltw(v127, 0x0);
-    *(float *)((stack + (92))) = (float)(f3);
-    v9 = v67;
-    v11 = __lvlx((const void *)(r6), (int)(0));
-    r11 = ((unsigned int)stack) + (100);
-    v4 = __lvlx((const void *)(r5), (int)(0));
-    r10 = ((unsigned int)stack) + (92);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v0 = v12;
-    *(float *)((stack + (100))) = (float)(f9);
-    v13 = __vrlimi(v13, v5, 0x4, 3);
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v4 = __vrlimi(v4, v11, 0x4, 3);
-    *(float *)((stack + (96))) = (float)(f10);
-    v12 = __vrlimi(v12, v5, 0x4, 3);
-    f0 = (double)(float)(f11 * f0 + f13);
-    v0 = __vrlimi(v0, v13, 0x3, 2);
-    *(float *)((stack + (100))) = (float)(f12);
-    v13 = v4;
-    *(float *)((stack + (92))) = (float)(f0);
-    v11 = v77;
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    v12 = __lvlx((const void *)(r4), (int)(0));
-    v4 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vmaddfp(v13, v8, v10);
-    v4 = __vrlimi(v4, v12, 0x4, 3);
-    v3 = __lvlx((const void *)(r10), (int)(0));
-    v3 = __vrlimi(v3, v5, 0x4, 3);
-    v12 = v4;
-    v12 = __vrlimi(v12, v3, 0x3, 2);
-    v13 = __vmaddfp(v7, v12, v13);
-    v0 = __vmaddfp(v6, v0, v13);
-    v1 = __vsel(v0, v11, v9);
-    return f1;
+static __forceinline __vector4 Transform(__vector4 v, Matrix_8255ACE0 m)
+{
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    __vector4 r;
+
+    r = __vmaddfp(m.r[2], z, m.r[3]);
+    r = __vmaddfp(y, m.r[1], r);
+    return __vmaddfp(x, m.r[0], r);
+}
+
+/* Rotates v by the pitch (x), yaw (y) and roll (z) angles; w of the result is 0. */
+__vector4 fn_8255ACE0(const Vec3_8255ACE0 *angles, __vector4 v)
+{
+    Vec3_8255ACE0 a = *angles;
+    float sp, cp, sy, cy, sr, cr;
+    Matrix_8255ACE0 m;
+    __vector4 mask;
+    __vector4 zero;
+
+    fn_8253FDC8(a.x, &sp, &cp);
+    fn_8253FDC8(a.y, &sy, &cy);
+    fn_8253FDC8(a.z, &sr, &cr);
+    m.r[0] = VectorSet(sy * sp * sr + cr * cy, sr * cp, sr * cy * sp - cr * sy, 0.0f);
+    m.r[1] = VectorSet(cr * (sy * sp) - sr * cy, cr * cp, sr * sy + cr * cy * sp, 0.0f);
+    m.r[2] = VectorSet(sy * cp, -sp, cy * cp, 0.0f);
+    m.r[3] = __VMXGetReg(76);
+    mask = __VMXGetReg(67);
+    zero = __VMXGetReg(77);
+    return __vsel(Transform(v, m), zero, mask);
 }

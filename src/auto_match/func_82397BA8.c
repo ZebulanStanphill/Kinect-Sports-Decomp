@@ -1,67 +1,75 @@
-extern int fn_82398DA0();
-extern int fn_8239A928();
-extern int fn_823ADF20();
-extern int fn_8265CA20();
-extern int memmove();
+typedef struct Obj_82397BA8 Obj_82397BA8;
 
+typedef struct Vec_82397BA8 {
+    Obj_82397BA8 **first;
+    Obj_82397BA8 **last;
+    Obj_82397BA8 **end;
+} Vec_82397BA8;
 
-void fn_82397BA8(int param_1)
+typedef struct Self_82397BA8 {
+    char pad0[0x1a4];
+    Vec_82397BA8 vA;   /* 0x1a4 */
+    char pad1[0x1b4 - 0x1b0];
+    Vec_82397BA8 vB;   /* 0x1b4 */
+    char pad2[0x1c4 - 0x1c0];
+    Vec_82397BA8 vC;   /* 0x1c4 */
+    char pad3[0x1e4 - 0x1d0];
+    Obj_82397BA8 *x1e4; /* 0x1e4 */
+} Self_82397BA8;
 
+extern void fn_8239A928(Self_82397BA8 *self);
+extern void fn_82398DA0(Self_82397BA8 *self, Obj_82397BA8 *o);
+extern void fn_823ADF20(Obj_82397BA8 *o);
+extern void fn_8265CA20(void *p);
+extern void *memmove(void *dst, const void *src, unsigned int n);
+
+static __forceinline int ItNe_82397BA8(Obj_82397BA8 **a, Obj_82397BA8 **b)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  
-  fn_8239A928();
-  fn_82398DA0(param_1,*(unsigned int *)(param_1 + 0x1e4));
-  iVar1 = *(int *)(param_1 + 0x1e4);
-  if (iVar1 != 0) {
-    fn_823ADF20(iVar1);
-    fn_8265CA20(iVar1);
-  }
-  *(unsigned int *)(param_1 + 0x1e4) = 0;
-  piVar2 = *(int **)(param_1 + 0x1b8);
-  for (piVar3 = *(int **)(param_1 + 0x1b4); piVar3 != piVar2; piVar3 = piVar3 + 1) {
-    iVar1 = *piVar3;
-    fn_82398DA0(param_1,iVar1);
-    if (iVar1 != 0) {
-      fn_823ADF20(iVar1);
-      fn_8265CA20(iVar1);
-    }
-  }
-  iVar1 = *(int *)(param_1 + 0x1b4);
-  if (iVar1 != *(int *)(param_1 + 0x1b8)) {
-    memmove(iVar1,*(int *)(param_1 + 0x1b8),0);
-    *(int *)(param_1 + 0x1b8) = iVar1;
-  }
-  piVar2 = *(int **)(param_1 + 0x1a8);
-  for (piVar3 = *(int **)(param_1 + 0x1a4); piVar3 != piVar2; piVar3 = piVar3 + 1) {
-    iVar1 = *piVar3;
-    fn_82398DA0(param_1,iVar1);
-    if (iVar1 != 0) {
-      fn_823ADF20(iVar1);
-      fn_8265CA20(iVar1);
-    }
-  }
-  iVar1 = *(int *)(param_1 + 0x1a4);
-  if (iVar1 != *(int *)(param_1 + 0x1a8)) {
-    memmove(iVar1,*(int *)(param_1 + 0x1a8),0);
-    *(int *)(param_1 + 0x1a8) = iVar1;
-  }
-  piVar2 = *(int **)(param_1 + 0x1c8);
-  for (piVar3 = *(int **)(param_1 + 0x1c4); piVar3 != piVar2; piVar3 = piVar3 + 1) {
-    iVar1 = *piVar3;
-    fn_82398DA0(param_1,iVar1);
-    if (iVar1 != 0) {
-      fn_823ADF20(iVar1);
-      fn_8265CA20(iVar1);
-    }
-  }
-  iVar1 = *(int *)(param_1 + 0x1c4);
-  if (iVar1 != *(int *)(param_1 + 0x1c8)) {
-    memmove(iVar1,*(int *)(param_1 + 0x1c8),0);
-    *(int *)(param_1 + 0x1c8) = iVar1;
-  }
-  return;
+    if (a != b)
+        return 1;
+    return 0;
 }
 
+static __forceinline void VecClear_82397BA8(Vec_82397BA8 *v)
+{
+    Obj_82397BA8 **f = v->first;
+    Obj_82397BA8 **l = v->last;
+    if (f != l) {
+        int n = v->last - l;
+        memmove(f, l, n * sizeof(Obj_82397BA8 *));
+        v->last = f + n;
+    }
+}
+
+static __forceinline void VecDelete_82397BA8(Self_82397BA8 *self, Vec_82397BA8 *v)
+{
+    Obj_82397BA8 **p;
+    Obj_82397BA8 **e = v->last;
+    for (p = v->first; ItNe_82397BA8(p, e); p++) {
+        Obj_82397BA8 *o = *p;
+        fn_82398DA0(self, o);
+        if (o != 0) {
+            fn_823ADF20(o);
+            fn_8265CA20(o);
+        }
+    }
+    VecClear_82397BA8(v);
+}
+
+void fn_82397BA8(Self_82397BA8 *self)
+{
+    Obj_82397BA8 *o;
+
+    fn_8239A928(self);
+    fn_82398DA0(self, self->x1e4);
+    o = self->x1e4;
+    if (o != 0) {
+        fn_823ADF20(o);
+        fn_8265CA20(o);
+    }
+    self->x1e4 = 0;
+
+    VecDelete_82397BA8(self, &self->vB);
+    VecDelete_82397BA8(self, &self->vA);
+    VecDelete_82397BA8(self, &self->vC);
+}

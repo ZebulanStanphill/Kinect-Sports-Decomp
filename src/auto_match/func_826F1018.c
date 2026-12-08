@@ -1,109 +1,134 @@
-extern int fn_8268B050();
-extern int fn_8268B1F0();
-extern int fn_8268B738();
-extern int fn_826F0840();
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Span_826F1238 {
+    const void *data;
+    unsigned int size;
+} Span_826F1238;
 
+typedef struct Source_826F1238 Source_826F1238;
 
-void fn_826F1018(int *param_1)
+typedef struct SourceVtbl_826F1238 {
+    void *slots[4];
+    void (*getSpan)(Span_826F1238 *out, Source_826F1238 *self);
+    unsigned int (*getSize)(Source_826F1238 *self);
+} SourceVtbl_826F1238;
 
+struct Source_826F1238 {
+    SourceVtbl_826F1238 *vt;
+};
+
+typedef struct Chunk_826F1238 {
+    int type;
+    void *ptr;
+    unsigned char size;
+    char pad[3];
+} Chunk_826F1238;
+
+typedef struct ChunkArray_826F1238 {
+    unsigned int count;
+    Chunk_826F1238 *extra;
+    char pad[8];
+    Chunk_826F1238 local[16];
+} ChunkArray_826F1238;
+
+typedef struct String_826F1018 {
+    unsigned int tagged;
+    unsigned int length;
+} String_826F1018;
+
+typedef struct Message_826F1018 Message_826F1018;
+
+struct Message_826F1018 {
+    struct {
+        void *slot0;
+        void (*write)(Message_826F1018 *, char *, unsigned int);
+    } *vt;
+
+    char pad4[8];
+    unsigned int size;
+    char pad10[8];
+    unsigned int kind;
+
+    union {
+        String_826F1018 *string;
+        char *buffer;
+    } output;
+
+    unsigned int capacity;
+    ChunkArray_826F1238 chunks;
+};
+
+extern void fn_826F0840(Message_826F1018 *self, unsigned int i);
+extern void fn_8268B050(String_826F1018 *out, unsigned int size);
+extern void fn_8268B1F0(String_826F1018 *out, const void *data, unsigned int size);
+extern void fn_8268B738(String_826F1018 *out, Message_826F1018 *self, unsigned int size);
+
+static __forceinline Chunk_826F1238 *At_826F1238(ChunkArray_826F1238 *a, unsigned int i)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  unsigned int *puVar10;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  
-  uVar5 = param_1[9];
-  puVar10 = (unsigned int *)(param_1 + 9);
-  param_1[3] = 0;
-  uVar7 = 0;
-  if (uVar5 != 0) {
-    iVar9 = 0;
-    do {
-      if ((uVar7 & 0xffffffff) < 0x10) {
-        iVar2 = (int)puVar10 + iVar9 + 0x10;
-      }
-      else {
-        iVar2 = param_1[10] + iVar9 + -0xc0;
-      }
-      if ((uVar7 & 0xffffffff) < 0x10) {
-        piVar6 = (int *)((int)puVar10 + iVar9 + 0x10);
-      }
-      else {
-        piVar6 = (int *)(param_1[10] + iVar9 + -0xc0);
-      }
-      if (*piVar6 == 0) {
-        iVar2 = (unsigned int)*(unsigned char *)(iVar2 + 8) + param_1[3];
-LAB_826f10dc:
-        param_1[3] = iVar2;
-      }
-      else if (*piVar6 == 2) {
-        fn_826F0840(param_1,uVar7);
-        if (*(int **)(iVar2 + 4) != (int *)0x0) {
-          iVar2 = (**(int (***)())(**(int **)(iVar2 + 4) + 0x14))();
-          iVar2 = iVar2 + param_1[3];
-          goto LAB_826f10dc;
-        }
-      }
-      uVar7 = uVar7 + 1;
-      iVar9 = iVar9 + 0xc;
-    } while ((uVar7 & 0xffffffff) < (unsigned __int64)uVar5);
-  }
-  uVar5 = param_1[6];
-  if (uVar5 == 0) {
-    fn_8268B738(param_1[7],param_1,param_1[3]);
-  }
-  else if (uVar5 == 1) {
-    iVar9 = param_1[7];
-    uVar5 = *puVar10;
-    fn_8268B050(iVar9,(unsigned __int64)*(unsigned int *)(iVar9 + 4) + (unsigned __int64)(unsigned int)param_1[3]);
-    uVar8 = 0;
-    if (uVar5 != 0) {
-      iVar2 = 0;
-      do {
-        if (uVar8 < 0x10) {
-          iVar4 = (int)puVar10 + iVar2 + 0x10;
-          piVar6 = (int *)((int)puVar10 + iVar2 + 0x10);
-        }
-        else {
-          iVar4 = param_1[10] + iVar2 + -0xc0;
-          piVar6 = (int *)(param_1[10] + iVar2 + -0xc0);
-        }
-        if (*piVar6 == 0) {
-          uVar3 = (unsigned int)*(unsigned char *)(iVar4 + 8);
-          uVar1 = *(unsigned int *)(iVar4 + 4);
-LAB_826f1200:
-          fn_8268B1F0(iVar9,uVar1,uVar3);
-        }
-        else if ((*piVar6 == 2) && (*(int **)(iVar4 + 4) != (int *)0x0)) {
-          (**(int (***)())(**(int **)(iVar4 + 4) + 0x10))(&uStack_50);
-          uVar1 = uStack_50;
-          uVar3 = uStack_4c;
-          goto LAB_826f1200;
-        }
-        uVar8 = uVar8 + 1;
-        iVar2 = iVar2 + 0xc;
-      } while (uVar8 < uVar5);
-    }
-  }
-  else if (uVar5 < 3) {
-    iVar9 = param_1[7];
-    (**(int (***)())(*param_1 + 4))(param_1,iVar9,param_1[8]);
-    uVar5 = param_1[3];
-    if (param_1[8] - 1U < (unsigned int)param_1[3]) {
-      uVar5 = param_1[8] - 1;
-    }
-    *(unsigned char *)(uVar5 + iVar9) = 0;
-  }
-  return;
+    unsigned int off = i * sizeof(Chunk_826F1238);
+    if (i < 16)
+        return (Chunk_826F1238 *)((char *)a->local + off);
+    return (Chunk_826F1238 *)((char *)a->extra + off - 16 * sizeof(Chunk_826F1238));
 }
 
+void fn_826F1018(Message_826F1018 *self)
+{
+    ChunkArray_826F1238 *chunks = &self->chunks;
+    unsigned int count = chunks->count;
+    unsigned int i;
+
+    self->size = 0;
+    for (i = 0; i < count; ++i) {
+        Chunk_826F1238 *chunk = At_826F1238(chunks, i);
+        switch (At_826F1238(chunks, i)->type) {
+        case 0:
+            self->size += chunk->size;
+            break;
+        case 2:
+            fn_826F0840(self, i);
+            {
+                Source_826F1238 *source = chunk->ptr;
+                if (source)
+                    self->size += source->vt->getSize(source);
+            }
+            break;
+        }
+    }
+
+    switch (self->kind) {
+    case 0:
+        fn_8268B738(self->output.string, self, self->size);
+        break;
+    case 1: {
+        String_826F1018 *out = self->output.string;
+        count = chunks->count;
+        fn_8268B050(out, out->length + self->size);
+        for (i = 0; i < count; ++i) {
+            Chunk_826F1238 *chunk = At_826F1238(chunks, i);
+            switch (At_826F1238(chunks, i)->type) {
+            case 0:
+                fn_8268B1F0(out, chunk->ptr, chunk->size);
+                break;
+            case 2: {
+                Source_826F1238 *source = chunk->ptr;
+                if (source) {
+                    Span_826F1238 span;
+                    source->vt->getSpan(&span, source);
+                    fn_8268B1F0(out, span.data, span.size);
+                }
+                break;
+            }
+            }
+        }
+        break;
+    }
+    case 2: {
+        char *output = self->output.buffer;
+        unsigned int size;
+        self->vt->write(self, output, self->capacity);
+        size = self->size;
+        if (self->capacity - 1 < size)
+            size = self->capacity - 1;
+        output[size] = 0;
+        break;
+    }
+    }
+}

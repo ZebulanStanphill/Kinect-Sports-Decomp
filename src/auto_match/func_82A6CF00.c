@@ -1,76 +1,73 @@
+typedef struct { char p[0x2c0]; int f2c0; } Inner;
+typedef struct { unsigned long long q[5]; } Blk;
+typedef struct {
+  int (*cb)(int, Blk *);
+  int f4;
+  Inner *f8;
+  int fc, f10;
+  unsigned int f14, f18, f1c, f20, f24, f28, f2c, f30;
+  int pad[6];
+  int f4c;
+} Obj;
 extern int fn_82A52830();
 extern int fn_82A6CA88();
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
-extern unsigned int uStack_60;
 
-
-unsigned __int64 fn_82A6CF00(unsigned int *param_1,int param_2,unsigned int param_3)
-
+int fn_82A6CF00(Obj *o, int param_2, unsigned int param_3)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uStack_60;
-  unsigned __int64 uStack_58;
-  unsigned __int64 uStack_50;
-  unsigned __int64 uStack_48;
-  unsigned __int64 uStack_40;
-  
-  uVar2 = 0;
-  if ((*(int *)(param_1[2] + 0x2c0) != 0) &&
-     ((unsigned int)(param_1[7] + param_1[8]) < (unsigned int)(param_1[6] + param_1[5]))) {
+  int hr;
+  int r;
+  unsigned int v;
+  Blk b;
+
+  hr = 0;
+  if (o->f8->f2c0 != 0 && o->f1c + o->f20 < o->f18 + o->f14) {
     fn_82A6CA88();
     if (param_2 == 0) {
-      iVar1 = param_1[8] * 8 + param_1[0xc];
+      v = o->f20 * 8 + o->f30;
+    } else {
+      v = 0;
     }
-    else {
-      iVar1 = 0;
-    }
-    if (param_3 <= (unsigned int)(param_1[10] + iVar1)) {
-      return 0;
+    if (param_3 <= o->f28 + v) {
+      goto done;
     }
   }
-  if (param_1[0x13] == 0) {
-    if ((int (**)())*param_1 == (int (**)())0x0) {
-      return 0xffffffff80040004;
+  if (o->f4c == 0) {
+    if (o->cb == 0) {
+      hr = 0x80040004;
+      goto done;
     }
-    uStack_60 = 0;
-    uStack_58 = 0;
-    uStack_50 = 0;
-    uStack_48 = 0;
-    uStack_40 = 0;
-    uVar2 = (*(int (**)())*param_1)(param_1[1],&uStack_60);
-    if ((int)uVar2 < 0) {
-      return uVar2;
+    b.q[0] = 0; b.q[1] = 0; b.q[2] = 0; b.q[3] = 0; b.q[4] = 0;
+    r = o->cb(o->f4, &b);
+    hr = r;
+    if (r < 0) {
+      goto done;
     }
-    uVar2 = fn_82A52830(param_1[2],&uStack_60);
-    if ((int)uVar2 < 0) {
-      return uVar2;
+    r = fn_82A52830(o->f8, &b);
+    hr = r;
+    if (r < 0) {
+      goto done;
     }
-    if ((((unsigned int)param_1[10] < 0x18) && (*(int *)(param_1[2] + 0x2c0) != 0)) &&
-       ((unsigned int)(param_1[8] + param_1[7]) < (unsigned int)(param_1[6] + param_1[5]))) {
-      fn_82A6CA88(param_1);
+    if (o->f28 < 0x18 && o->f8->f2c0 != 0 && o->f1c + o->f20 < o->f18 + o->f14) {
+      fn_82A6CA88(o);
     }
   }
   if (param_2 == 0) {
-    iVar1 = param_1[8] * 8 + param_1[0xc];
+    v = o->f20 * 8 + o->f30;
+  } else {
+    v = 0;
   }
-  else {
-    iVar1 = 0;
+  if (param_3 <= o->f28 + v) {
+    goto done;
   }
-  if (param_3 <= (unsigned int)(param_1[10] + iVar1)) {
-    return uVar2;
-  }
-  if (param_1[0x13] != 0) {
+  if (o->f4c != 0) {
     if (param_2 == 0) {
-      return uVar2;
+      goto done;
     }
     if (param_2 == 1) {
-      return uVar2;
+      goto done;
     }
   }
-  return 0xffffffff80040004;
+  hr = 0x80040004;
+done:
+  return hr;
 }
-

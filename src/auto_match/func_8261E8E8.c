@@ -1,42 +1,54 @@
-extern int fn_8261FF40();
-extern int fn_826200B0();
+typedef struct Entry_8261E8E8 {
+    unsigned int flags;
+    unsigned int mask;
+    int arg;
+    unsigned int kind;
+    unsigned int result;
+    int pad14;
+} Entry_8261E8E8;
 
+typedef struct List_8261E8E8 {
+    Entry_8261E8E8 *entries;
+    unsigned int count;
+} List_8261E8E8;
 
-unsigned int fn_8261E8E8(unsigned __int64 param_1,int *param_2,unsigned __int64 param_3,unsigned int param_4)
+extern int fn_8261FF40(void *ctx, List_8261E8E8 *list, void *obj, int arg);
+extern int fn_826200B0(void *ctx, List_8261E8E8 *list, void *obj, int arg, int alt);
 
+unsigned int fn_8261E8E8(void *ctx, List_8261E8E8 *list, void *obj, unsigned int mask)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  
-  uVar1 = param_2[1];
-  uVar5 = 0;
-  if (uVar1 != 0) {
-    iVar2 = *param_2;
-    iVar6 = 0;
-    do {
-      if ((((*(unsigned int *)(iVar6 + iVar2) & 2) != 0) || ((*(unsigned int *)(iVar6 + iVar2) & 1) != 0)) &&
-         ((uVar3 = *(unsigned int *)(iVar6 + iVar2 + 4), (uVar3 & param_4) != 0 || ((uVar3 & 1) != 0)))) {
-        iVar4 = *(int *)(iVar6 + iVar2 + 0xc);
-        if (iVar4 == 0) {
-          iVar4 = fn_8261FF40(param_1);
-        }
-        else {
-          if ((iVar4 != 1) && (iVar4 != 3)) goto LAB_8261e98c;
-          iVar4 = fn_826200B0(param_1);
-        }
-        if (iVar4 != 0) {
-          return *(unsigned int *)(uVar5 * 0x18 + iVar2 + 0x10);
-        }
-      }
-LAB_8261e98c:
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x18;
-    } while (uVar5 < uVar1);
-  }
-  return 2;
-}
+    unsigned int count = list->count;
+    unsigned int result = 2;
+    unsigned int i = 0;
+    int hit;
 
+    if (count != 0) {
+        Entry_8261E8E8 *entries = list->entries;
+        do {
+            Entry_8261E8E8 *e = &entries[i];
+            if (((e->flags & 2) != 0 || (e->flags & 1) != 0)
+                && ((e->mask & mask) != 0 || (e->mask & 1) != 0)) {
+                switch (e->kind) {
+                case 0:
+                    hit = fn_8261FF40(ctx, list, obj, e->arg);
+                    break;
+                case 1:
+                    hit = fn_826200B0(ctx, list, obj, e->arg, 0);
+                    break;
+                case 3:
+                    hit = fn_826200B0(ctx, list, obj, e->arg, 1);
+                    break;
+                default:
+                    goto next;
+                }
+                if (hit != 0) {
+                    result = entries[i].result;
+                    break;
+                }
+            }
+        next:
+            i++;
+        } while (i < count);
+    }
+    return result;
+}

@@ -1,119 +1,81 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Crowd_824767B8 {
+    char pad0[0x18];
+    int cheer; /* 0x18 */
+    char pad1c[0x7c - 0x1c];
+    float volumeScale; /* 0x7c */
+    float cheerTime;   /* 0x80 */
+    char pad84[0x110 - 0x84];
+    float targetLevel; /* 0x110 */
+    float level;       /* 0x114 */
+    float stepTimer;   /* 0x118 */
+    float volume;      /* 0x11c */
+} Crowd_824767B8;
 
-extern int fn_82292AE8();
-extern void fn_8254F110();
-extern void fn_82864898();
-extern int fn_82864988();
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_831D3AB0[];
-extern float ltcg_pool_0_0f;
+typedef struct Tuning_824767B8 {
+    char pad0[0x38];
+    float stepDelay; /* 0x38 */
+} Tuning_824767B8;
 
-void fn_824767B8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+extern Tuning_824767B8 lbl_831D3AB0;
+
+typedef struct Sound_824767B8 Sound_824767B8;
+
+typedef struct SoundVtable_824767B8 {
+    void *slots[4];
+    void (*play)(Sound_824767B8 *sound, unsigned int name, float volume); /* 0x10 */
+} SoundVtable_824767B8;
+
+struct Sound_824767B8 {
+    SoundVtable_824767B8 *vtable;
+};
+
+typedef struct Audio_824767B8 {
+    char pad0[0x24];
+    Sound_824767B8 *sound; /* 0x24 */
+} Audio_824767B8;
+
+extern Audio_824767B8 *fn_82292AE8(void);
+extern void fn_8254F110(int cheer, int frames, float x, float y);
+extern void fn_82864898(void *name);
+extern unsigned int fn_82864988(void *name, const char *text);
+
+void fn_824767B8(Crowd_824767B8 *self, float dt)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    Audio_824767B8 *audio;
+    SoundVtable_824767B8 *vtable;
+    Sound_824767B8 *sound;
+    unsigned int name;
+    float level;
+    float maxLevel;
+    float volume;
+    unsigned char nameBuffer[32];
 
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    f13 = (double)(*(const float *)(((char *)(r3) + (272))));
-    r31 = r3;
-    f0 = (double)(*(const float *)(((char *)(r3) + (276))));
-    if (((f13) == (f0))) goto L_82476974;
-    f12 = (double)(*(const float *)(((char *)(r3) + (280))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(float)(f12 - f1);
-    *(float *)(((char *)(r3) + (280))) = (float)(f12);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f12) >= (f31))) goto L_82476974;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_821917A8;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r28 = (unsigned int)&lbl_821917A8;
-    f13 = (double)(*(const float *)(((char *)(r10) + (4))));
-    if (((f13) <= (f0))) goto L_82476820;
-    f12 = f13;
-    goto L_82476824;
-L_82476820:
-    f12 = (double)(*(const float *)(((char *)(r28) + (3980))));
-L_82476824:
-    f12 = (double)(float)(f0 + f12);
-    f11 = (double)(*(const float *)(((char *)(r31) + (124))));
-    r11 = (unsigned int)&lbl_821954B0;
-    *(float *)(((char *)(r31) + (276))) = (float)(f12);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = r11 + (40);
-    f10 = (double)(float)(f0 / f11);
-    r9 = r11 + (40);
-    r8 = r11 + (40);
-    r11 = r11 + (40);
-    r6 = (((r7 << 27) | (r7 >> 5)) & 0x00000004u);
-    f13 = (double)(float)(f10 + f13);
-    r7 = (((r7 << 30) | (r7 >> 2)) & 0x00000004u);
-    r7 = (r6 | r7);
-    f10 = (double)(*(const float *)(((const char *)(r10) + (int)(r7))));
-    f12 = (f10 >= 0.0) ? f12 : f31;
-    f10 = (double)(float)(f12 - f13);
-    r7 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r7 | r10);
-    f10 = (double)(*(const float *)(((const char *)(r9) + (int)(r10))));
-    f13 = (f10 >= 0.0) ? f13 : f12;
-    *(float *)(((char *)(r31) + (276))) = (float)(f13);
-    f13 = (double)(float)(f13 * f11);
-    *(float *)(((char *)(r31) + (284))) = (float)(f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r8) + (int)(r10))));
-    f13 = (f12 >= 0.0) ? f13 : f31;
-    f12 = (double)(float)(f13 - f0);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f30 = (f12 >= 0.0) ? f0 : f13;
-    *(float *)(((char *)(r31) + (284))) = (float)(f30);
-    r3 = (unsigned int)fn_82292AE8();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r30 = r3;
-    if (((r11) == (0))) goto L_8247692C;
-    r11 = (r11 & 0xFFFFFFFFu);
-    r3 = ((unsigned int)stack) + (96);
-    r29 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_82864988(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r4 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    f1 = f30;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = ((unsigned int)stack) + (96);
-    fn_82864898(r3);
-L_8247692C:
-    f0 = (double)(*(const float *)(((char *)(r31) + (284))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    f1 = (double)(*(const float *)(((char *)(r31) + (128))));
-    *(double *)((stack + (80))) = (double)(f0);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    f2 = f1;
-    fn_8254F110(r3, r4, f1, f2);
-    f0 = (double)(*(const float *)(((char *)(r28) + (44))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (276))));
-    if (((f13) > (f0))) goto L_82476964;
-    *(float *)(((char *)(r31) + (280))) = (float)(f31);
-    goto L_82476974;
-L_82476964:
-    r11 = (unsigned int)&lbl_831D3AB0;
-    r11 = (unsigned int)&lbl_831D3AB0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (56))));
-    *(float *)(((char *)(r31) + (280))) = (float)(f0);
-L_82476974:
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+    if (self->targetLevel != self->level) {
+        self->stepTimer -= dt;
+        if (self->stepTimer < 0.0f) {
+            level = self->level + (self->targetLevel > self->level ? 1.0f : -1.0f);
+            self->level = level;
+            maxLevel = 100.0f / self->volumeScale + 1.0f;
+            level = level >= 0.0f ? level : 0.0f;
+            self->level = level - maxLevel >= 0.0f ? maxLevel : level;
+            self->volume = self->level * self->volumeScale;
+            volume = self->volume >= 0.0f ? self->volume : 0.0f;
+            volume = volume - 100.0f >= 0.0f ? 100.0f : volume;
+            self->volume = volume;
+            audio = fn_82292AE8();
+            if (audio->sound != 0) {
+                sound = audio->sound;
+                vtable = audio->sound->vtable;
+                name = fn_82864988(nameBuffer, "music_frontend_clap");
+                vtable->play(audio->sound, name, volume);
+                fn_82864898(nameBuffer);
+            }
+            fn_8254F110(self->cheer, (int)self->volume, self->cheerTime, self->cheerTime);
+            if (self->level <= 0.1f) {
+                self->stepTimer = 0.0f;
+            } else {
+                self->stepTimer = lbl_831D3AB0.stepDelay;
+            }
+        }
+    }
 }

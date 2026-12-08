@@ -1,25 +1,24 @@
-extern int fn_8267C498();
-extern int fn_826C6248();
-extern unsigned int iStack_24;
+typedef struct Tmp_826F8160 { void *ref; char pad[0x48]; int val; } Tmp_826F8160;
+typedef struct Obj_826F8160 Obj_826F8160;
+typedef struct Vt_826F8160 { void *s[8]; void (*f20)(Obj_826F8160 *, Tmp_826F8160 *); } Vt_826F8160;
+struct Obj_826F8160 { Vt_826F8160 *vt; unsigned char flags; unsigned char cached[4]; };
+extern void fn_826C6248(Tmp_826F8160 *);
+extern void fn_8267C498(void *);
 
-
-int fn_826F8160(int *param_1)
-
+unsigned fn_826F8160(Obj_826F8160 *o)
 {
-  int iVar1;
-  int aiStack_70;
-  int iStack_24;
-  
-  iVar1 = 0;
-  if (((*(unsigned char *)(param_1 + 1) & 0x80) != 0) &&
-     (iVar1 = *(int *)((int)param_1 + 5), *(int *)((int)param_1 + 5) == 0)) {
-    fn_826C6248(&aiStack_70);
-    (**(int (***)())(*param_1 + 0x20))(param_1,&aiStack_70);
-    iVar1 = iStack_24;
-    if (aiStack_70 != 0) {
-      fn_8267C498();
+  unsigned r = 0;
+  if ((o->flags & 0x80) != 0) {
+    r = *(unsigned *)o->cached;
+    if (r == 0) {
+      Tmp_826F8160 t;
+      fn_826C6248(&t);
+      o->vt->f20(o, &t);
+      r = t.val;
+      if (t.ref != 0) {
+        fn_8267C498(t.ref);
+      }
     }
   }
-  return iVar1;
+  return r;
 }
-

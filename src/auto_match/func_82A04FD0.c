@@ -1,114 +1,84 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int cos();
-extern unsigned int lbl_821CEAD0[];
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vpermwi(__vector4 v, int control);
 
-void fn_82A04FD0(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+double fn_82F643F8(double x);
+
+extern const __vector4 lbl_821CEAD0;
+
+typedef struct Frame_82A04FD0 {
+    __vector4 p0;      /* 0x00 */
+    __vector4 pad10;
+    __vector4 p1;      /* 0x20 */
+    __vector4 pad30;
+    __vector4 p2;      /* 0x40 */
+    __vector4 pad50[3];
+    __vector4 p3;      /* 0x80 */
+} Frame_82A04FD0;
+
+static __forceinline int IsZero3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    if (v.vector4_f32[0] == 0.0f && v.vector4_f32[1] == 0.0f && v.vector4_f32[2] == 0.0f)
+        return 1;
+    return 0;
+}
 
-    r10 = r3 + (64);
-    r11 = ((unsigned int)stack) + (80);
-    v63 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r11) = v63;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A05018;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A05018;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A0518C;
-L_82A05018:
-    r9 = r3 + (128);
-    r11 = ((unsigned int)stack) + (80);
-    v62 = *(const __vector4 *)(r9);
-    *(__vector4 *)(r11) = v62;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A0504C;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A0504C;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A0518C;
-L_82A0504C:
-    r11 = r3 + (32);
-    r8 = ((unsigned int)stack) + (80);
-    v61 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r8) = v61;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A05080;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A05080;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A0518C;
-L_82A05080:
-    r8 = ((unsigned int)stack) + (80);
-    v60 = *(const __vector4 *)(r3);
-    *(__vector4 *)(r8) = v60;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A050B0;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A050B0;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A0518C;
-L_82A050B0:
-    r8 = 1;
-    v59 = __vspltisw(0x1);
-    v58 = __vspltisw(0x0);
-    r7 = (unsigned int)&lbl_821CEAD0;
-    *(unsigned int *)((r5)) = (unsigned int)(r8);
-    v54 = *(const __vector4 *)(r10);
-    v56 = *(const __vector4 *)(r3);
-    r6 = (unsigned int)&lbl_821CEAD0;
-    v0 = __vcfsx(v59, 0x1);
-    v52 = *(const __vector4 *)(r11);
-    r5 = ((unsigned int)stack) + (80);
-    v55 = *(const __vector4 *)(r6);
-    v57 = *(const __vector4 *)(r9);
-    v53 = __vsubfp(v57, v54);
-    v51 = __vmsum3fp(v53, v53);
-    v50 = __vsubfp(v56, v52);
-    v49 = __vpermwi(v50, 135);
-    v12 = __vpermwi(v50, 99);
-    v13 = __vrsqrtefp(v51);
-    v9 = v51;
-    v11 = __vmulfp(v51, v0);
-    v7 = __vcmpeqfp(v51, v58);
-    v10 = __vmulfp(v13, v13);
-    v8 = __vnmsubfp(v11, v10, v0);
-    v13 = __vmaddfp(v13, v8, v13);
-    v13 = __vmulfp(v53, v13);
-    v11 = __vsel(v13, v9, v7);
-    v48 = __vpermwi(v11, 99);
-    v13 = __vpermwi(v11, 135);
-    v11 = __vmulfp(v48, v49);
-    v11 = __vnmsubfp(v13, v12, v11);
-    v47 = v11;
-    v46 = __vmsum3fp(v47, v47);
-    v13 = __vrsqrtefp(v46);
-    v12 = v46;
-    v10 = __vmulfp(v46, v0);
-    v9 = __vcmpeqfp(v46, v58);
-    v11 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v10, v11, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v47, v0);
-    v13 = __vsel(v0, v12, v9);
-    *(__vector4 *)(r4) = v13;
-    v45 = __vmsum3fp(v13, v55);
-    *(__vector4 *)(r5) = v45;
-    r3 = (unsigned int)cos(r5);
-    f0 = ((double)(float)(f1));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) <= (f0))) goto L_82A05194;
-    r3 = 1;
-    return;
-L_82A0518C:
-    r11 = 0;
-    *(unsigned int *)((r5)) = (unsigned int)(r11);
-L_82A05194:
-    r3 = 0;
-    return;
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Cross3(__vector4 a, __vector4 b)
+{
+    __vector4 r = __vmulfp(__vpermwi(a, 99), __vpermwi(b, 135));
+    return __vnmsubfp(__vpermwi(a, 135), __vpermwi(b, 99), r);
+}
+
+int fn_82A04FD0(Frame_82A04FD0 *self, __vector4 *axis, int *valid, float angle)
+{
+    __vector4 dir, side, n, dot;
+
+    if (IsZero3(self->p2) || IsZero3(self->p3) || IsZero3(self->p1) || IsZero3(self->p0)) {
+        *valid = 0;
+        return 0;
+    }
+    *valid = 1;
+    dir = __vsubfp(self->p3, self->p2);
+    side = __vsubfp(self->p0, self->p1);
+    n = Normalize3(dir);
+    n = Cross3(n, side);
+    n = Normalize3(n);
+    *axis = n;
+    {
+        const __vector4 k = {{0.0f, 0.0f, -1.0f, 0.0f}};
+        dot = __vmsum3fp(n, k);
+    }
+    if (dot.vector4_f32[0] > (float)fn_82F643F8(angle))
+        return 1;
+    return 0;
 }

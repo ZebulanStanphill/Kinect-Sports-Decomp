@@ -1,53 +1,62 @@
-extern int fn_82EEDD00();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { char pad0[8]; int f8; int fc; char pad10[4]; unsigned short f14; char pad16[0x38 - 0x16]; unsigned f38; } Ent_82EEE588;
+typedef struct { char pad[0x70]; unsigned n; int ok; } Obj_82EEE588;
+extern int fn_82EEDD00(Obj_82EEE588 *, unsigned, Ent_82EEE588 **);
 
-
-unsigned __int64 fn_82EEE588(int param_1,short param_2,short *param_3,int param_4)
-
+int fn_82EEE588(Obj_82EEE588 *o, unsigned short id, unsigned short *out, int flag)
 {
-  short sVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int aiStack_50;
-  
-  uVar2 = *(unsigned int *)(param_1 + 0x70);
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0x74) == 0) {
-    uVar3 = 0xffffffff8000ffff;
+  unsigned n = o->n;
+  int hr = 0;
+  unsigned i;
+  Ent_82EEE588 *e;
+  unsigned short c;
+  int v;
+  if (o->ok == 0) {
+    return 0x8000ffff;
   }
-  else {
-    uVar5 = 0;
-    *param_3 = 0;
-    if (uVar2 != 0) {
-      do {
-        aiStack_50 = 0;
-        uVar3 = fn_82EEDD00(param_1,uVar5,&aiStack_50);
-        if ((int)uVar3 < 0) {
-          return uVar3;
+  *out = 0;
+  for (i = 0; i < n; i++) {
+    e = 0;
+    hr = fn_82EEDD00(o, i, &e);
+    if (hr < 0) return hr;
+    if (e == 0) return 0xc00d36bb;
+    if (id == 0xffff || id == e->f14) {
+      v = e->fc;
+      if (flag == 0) v = e->f8;
+      if (v == 0) {
+        c = *out + 1;
+        *out = c;
+        if (e->f38 != 0) {
+          *out = c + 1;
         }
-        if (aiStack_50 == 0) {
-          return 0xffffffffc00d36bb;
-        }
-        if ((param_2 == -1) || (param_2 == *(short *)(aiStack_50 + 0x14))) {
-          if (param_4 == 0) {
-            iVar4 = *(int *)(aiStack_50 + 8);
-          }
-          else {
-            iVar4 = *(int *)(aiStack_50 + 0xc);
-          }
-          if (iVar4 == 0) {
-            sVar1 = *param_3;
-            *param_3 = sVar1 + 1;
-            if (*(int *)(aiStack_50 + 0x38) != 0) {
-              *param_3 = sVar1 + 2;
-            }
-          }
-        }
-        uVar5 = uVar5 + 1;
-      } while ((uVar5 & 0xffffffff) < (unsigned __int64)uVar2);
+      }
     }
   }
-  return uVar3;
+  return hr;
 }
-

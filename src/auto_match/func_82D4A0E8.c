@@ -1,79 +1,77 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __vsubfp(__vector4 a, __vector4 b);
 
-extern int KeTlsGetValue();
-extern unsigned int lbl_8323B4A0[];
+typedef struct ProfTls_82D4A0E8 {
+    int unk0;
+    void **cur;
+    int unk8;
+    void **end;
+} ProfTls_82D4A0E8;
 
-void fn_82D4A0E8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Ray_82D4A0E8 {
+    __int64 d[6];
+} Ray_82D4A0E8;
+
+typedef struct State_82D4A0E8 {
+    int unk[16];
+    int depth;
+} State_82D4A0E8;
+
+struct Child_82D4A0E8;
+
+typedef struct ChildVt_82D4A0E8 {
+    void *s0[8];
+    void (*Cast)(char *result, struct Child_82D4A0E8 *self, Ray_82D4A0E8 *ray, State_82D4A0E8 *st);
+} ChildVt_82D4A0E8;
+
+typedef struct Child_82D4A0E8 {
+    ChildVt_82D4A0E8 *vt;
+} Child_82D4A0E8;
+
+typedef struct Shape_82D4A0E8 {
+    int unk[6];
+    Child_82D4A0E8 *child;
+    int unk1c;
+    __vector4 translation;
+} Shape_82D4A0E8;
+
+extern unsigned int lbl_8323B4A0;
+void *KeTlsGetValue(unsigned int index);
+unsigned __int64 __mftb(void);
+
+char *fn_82D4A0E8(char *result, Shape_82D4A0E8 *shape, Ray_82D4A0E8 *ray, State_82D4A0E8 *st)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    ProfTls_82D4A0E8 *t;
+    void **p;
+    Ray_82D4A0E8 local;
+    Child_82D4A0E8 *child;
+    int depth;
 
-    r27 = (unsigned int)&lbl_8323B4A0;
-    r28 = r3;
-    r29 = r4;
-    r30 = r5;
-    r31 = r6;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D4A13C;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D4A13C:
-    r9 = 6;
-    r10 = ((unsigned int)stack) + (72);
-    r11 = r30 + (-8);
-    ctr = r9;
-L_82D4A14C:
-    if (--ctr != 0) goto L_82D4A14C;
-    r10 = 32;
-    v0 = *(const __vector4 *)(r30);
-    r9 = 16;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r8 = ((unsigned int)stack) + (80);
-    r7 = ((unsigned int)stack) + (96);
-    r5 = r11 + (1);
-    v13 = *(const __vector4 *)(((const char *)(r29) + (32)));
-    r6 = r31;
-    v12 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    v11 = __vsubfp(v0, v13);
-    v10 = __vsubfp(v12, v13);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r5);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r28;
-    *(__vector4 *)(r8) = v11;
-    *(__vector4 *)(r7) = v10;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r11);
-    r9 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r9) == (0))) goto L_82D4A1D8;
-    r11 = r11 + (8);
-    r10 = 0;
-    r9 = (r11 << 2);
-    *(unsigned int *)(((const char *)(r9) + (int)(r31))) = (unsigned int)(r10);
-L_82D4A1D8:
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r10 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r9))) goto L_82D4A210;
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    r5 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
-L_82D4A210:
-    r3 = r28;
-    return;
+    t = (ProfTls_82D4A0E8 *)KeTlsGetValue(lbl_8323B4A0);
+    p = t->cur;
+    if (p < t->end) {
+        p[0] = "TtrcConvTransl";
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
+    local = *ray;
+    *(__vector4 *)&local.d[0] = __vsubfp(*(__vector4 *)&ray->d[0], shape->translation);
+    *(__vector4 *)&local.d[2] = __vsubfp(*(__vector4 *)&ray->d[2], shape->translation);
+    child = shape->child;
+    st->depth++;
+    child->vt->Cast(result, child, &local, st);
+    depth = --st->depth;
+    if (*result != 0) {
+        ((int *)st)[depth + 8] = 0;
+    }
+    t = (ProfTls_82D4A0E8 *)KeTlsGetValue(lbl_8323B4A0);
+    p = t->cur;
+    if (p < t->end) {
+        p[0] = "Et";
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
+    return result;
 }

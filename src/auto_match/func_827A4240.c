@@ -1,77 +1,79 @@
-extern int fn_8279C910();
-extern int fn_827A3A50();
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+struct Iface_827A4240;
+typedef struct { char pad[0x20]; void (*f20)(struct Iface_827A4240 *, void *); } IfVt_827A4240;
+typedef struct Iface_827A4240 { IfVt_827A4240 *vt; } Iface_827A4240;
+typedef struct {
+  char pad[0x10];
+  Iface_827A4240 *f10;
+  char pad14[8];
+  unsigned fc;
+  unsigned f20_;
+} Sub_827A4240;
+typedef struct {
+  char pad0[8];
+  Sub_827A4240 *sub;
+  char pad0c[0xc];
+  unsigned f18;
+  char pad1c[0x68 - 0x1c];
+  struct {
+    unsigned short pad8 : 8;
+    unsigned short f7 : 1;
+    unsigned short p6 : 1;
+    unsigned short f5 : 1;
+    unsigned short pad4 : 4;
+    unsigned short f0 : 1;
+  } flags;
+} Obj_827A4240;
+typedef struct { unsigned a; unsigned short len; } S1_827A4240;
+typedef struct { unsigned a; unsigned b; unsigned short len; } S2_827A4240;
 
+extern int fn_8279C910(Sub_827A4240 *, int, void *);
+extern int fn_827A3A50(Obj_827A4240 *, unsigned, int);
 
-unsigned __int64 fn_827A4240(int param_1,unsigned int param_2)
-
+int fn_827A4240(Obj_827A4240 *o, unsigned len)
 {
-  unsigned short uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int *piVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned int uStack_50;
-  unsigned short uStack_4c;
-  struct { unsigned int first; unsigned int second; } stack_pair_48;
+  Sub_827A4240 *sub;
+  unsigned f, a, b, c, m, r;
+  int ret;
+  S1_827A4240 s1;
+  S2_827A4240 s2;
+  Iface_827A4240 *itf;
 
-  unsigned short uStack_40;
-  
-  if ((param_2 == 0) || (uVar1 = *(unsigned short *)(param_1 + 0x68), (uVar1 >> 5 & 1) != 0)) {
+  if (len == 0 || o->flags.f5 != 0)
     return 0;
-  }
-  iVar2 = *(int *)(param_1 + 8);
-  uVar3 = *(unsigned int *)(param_1 + 0x18);
-  uVar8 = 0;
-  uVar4 = *(unsigned int *)(iVar2 + 0x1c);
-  uVar9 = (unsigned __int64)uVar4;
-  uVar10 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x20);
-  if ((uVar1 & 1) != 0) {
+  sub = o->sub;
+  c = o->f18;
+  ret = 0;
+  a = sub->fc;
+  b = sub->f20_;
+  if (o->flags.f0 != 0)
     return 0;
-  }
-  if ((param_2 & 0xffff) < 0x20) {
+  if ((unsigned short)len < 0x20)
     return 0;
-  }
-  if (uVar9 == uVar10) {
-    if ((uVar1 >> 7 & 1) != 0) {
-      uVar10 = uVar10 + 1;
-    }
-    if (uVar9 == (uVar10 & 0xffffffff)) {
-      uStack_50 = uVar3;
-      uStack_4c = (short)param_2;
-      lVar6 = fn_8279C910(*(unsigned int *)(param_1 + 8),0,&uStack_50);
-      uVar7 = lVar6 + (unsigned __int64)uVar3;
-      goto LAB_827a4300;
+  if (a == b) {
+    if (o->flags.f7 != 0)
+      b = b + 1;
+    if (a == b) {
+      s1.a = c;
+      s1.len = len;
+      r = fn_8279C910(o->sub, 0, &s1) + c;
+      goto L;
     }
   }
-  stack_pair_48.second = (unsigned int)uVar10;
-  stack_pair_48.first = uVar4;
-  uStack_40 = (short)param_2;
-  lVar6 = fn_8279C910(*(unsigned int *)(param_1 + 8),5,&stack_pair_48.first);
-  uVar7 = uVar9;
-  if ((uVar10 & 0xffffffff) <= (unsigned __int64)uVar4) {
-    uVar7 = uVar10;
+  s2.a = a;
+  s2.b = b;
+  s2.len = len;
+  r = fn_8279C910(o->sub, 5, &s2);
+  m = a;
+  if (a >= b)
+    m = b;
+  r = m + r;
+L:
+  if (o->f18 != r || a != r || b != r) {
+    fn_827A3A50(o, r, 0);
+    ret = 1;
   }
-  uVar7 = uVar7 + lVar6;
-LAB_827a4300:
-  if ((((unsigned __int64)*(unsigned int *)(param_1 + 0x18) != (uVar7 & 0xffffffff)) ||
-      (uVar9 != (uVar7 & 0xffffffff))) || ((uVar10 & 0xffffffff) != (uVar7 & 0xffffffff))) {
-    fn_827A3A50(param_1,uVar7,0);
-    uVar8 = 1;
-  }
-  piVar5 = *(int **)(iVar2 + 0x10);
-  if (piVar5 != (int *)0x0) {
-    (**(int (***)())(*piVar5 + 0x20))(piVar5,param_1);
-  }
-  return uVar8;
+  itf = sub->f10;
+  if (itf != 0)
+    itf->vt->f20(itf, o);
+  return ret;
 }
-

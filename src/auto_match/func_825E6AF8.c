@@ -1,106 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+/* Grid query: every cell whose box touches the sphere (center, radius) is appended to the list as
+   (tag << 24 | x << 16 | y << 8 | z). */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_825E68F0();
-extern void fn_825E69E0();
-extern int fn_825E6C70();
-extern int fn_827EC970();
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_825E6AF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+typedef struct Grid_825E6AF8 {
+    __vector4 origin;           /* 0x00 */
+    char pad10[0x10];
+    __vector4 margin;           /* 0x20 */
+    __vector4 inverseCellSize;  /* 0x30 */
+    float scale;                /* 0x40 */
+    int countX;                 /* 0x44 */
+    int countY;                 /* 0x48 */
+    int countZ;                 /* 0x4c */
+} Grid_825E6AF8;
+
+typedef struct List_825E6AF8 List_825E6AF8;
+
+
+extern void fn_825E68F0(const Grid_825E6AF8 *grid, const __vector4 *position, int *x, int *y, int *z);
+extern void fn_825E69E0(const Grid_825E6AF8 *grid, int x, int y, int z, __vector4 *min, __vector4 *max);
+extern int fn_827EC970(const __vector4 *center, float radius, const __vector4 *min, const __vector4 *max);
+extern unsigned int *fn_825E6C70(List_825E6AF8 *list);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f31;
-    __vector4 v0, v8, v9, v10, v11, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    *(double *)((stack + (-112))) = (double)(f31);
-    r11 = ((unsigned int)stack) + (324);
-    *(float *)((stack + (324))) = (float)(f1);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v12 = *(const __vector4 *)(r4);
-    r9 = 64;
-    f31 = f1;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = 32;
-    v11 = __lvlx((const void *)(r11), (int)(0));
-    v10 = v11;
-    v9 = v11;
-    v8 = __lvlx((const void *)(r10), (int)(0));
-    v10 = __vrlimi(v10, v11, 0x4, 3);
-    v0 = __lvlx((const void *)(r3), (int)(64));
-    r11 = ((unsigned int)stack) + (112);
-    v13 = __vspltw(v0, 0x0);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    v9 = __vrlimi(v9, v8, 0x4, 3);
-    r31 = ((unsigned int)stack) + (128);
-    v10 = __vrlimi(v10, v9, 0x3, 2);
-    r27 = r4;
-    r26 = r6;
-    r25 = r7;
-    r7 = ((unsigned int)stack) + (88);
-    v0 = __vmaddfp(v0, v13, v10);
-    r6 = ((unsigned int)stack) + (92);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (112);
-    r30 = r3;
-    v13 = __vsubfp(v12, v0);
-    v0 = __vaddfp(v12, v0);
-    *(__vector4 *)(r11) = v13;
-    *(__vector4 *)(r31) = v0;
-    r3 = (unsigned int)fn_825E68F0(r4, r5);
-    r7 = ((unsigned int)stack) + (96);
-    r6 = ((unsigned int)stack) + (100);
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_825E68F0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r28 = r11;
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((int)(r11) > (int)(r20))) goto L_825E6C60;
-    r22 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r21 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r23 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-L_825E6BC8:
-    r29 = r21;
-    if (((int)(r21) > (int)(r23))) goto L_825E6C54;
-L_825E6BD4:
-    r31 = r22;
-    if (((int)(r22) > (int)(r24))) goto L_825E6C48;
-L_825E6BE0:
-    r8 = ((unsigned int)stack) + (144);
-    r7 = ((unsigned int)stack) + (160);
-    r6 = r31;
-    r5 = r29;
-    r4 = r28;
-    r3 = r30;
-    fn_825E69E0(r3, r4, r5, r6, r7, r8);
-    r6 = ((unsigned int)stack) + (144);
-    r5 = ((unsigned int)stack) + (160);
-    f1 = f31;
-    r3 = r27;
-    r3 = (unsigned int)fn_827EC970(r3, f1, r4, r5);
-    if (((r3) == (0))) goto L_825E6C3C;
-    r3 = r26;
-    r3 = (unsigned int)fn_825E6C70(r3, r4, r5);
-    r11 = r28;
-    r10 = r29;
-    r11 = (r11 & 0x000000FFu) | ((((r25 << 8) | (r25 >> 24))) & 0xFFFFFF00u);
-    r9 = r31;
-    r10 = (r10 & 0x000000FFu) | ((((r11 << 8) | (r11 >> 24))) & 0xFFFFFF00u);
-    r9 = (r9 & 0x000000FFu) | ((((r10 << 8) | (r10 >> 24))) & 0xFFFFFF00u);
-    *(unsigned int *)((r3)) = (unsigned int)(r9);
-L_825E6C3C:
-    r31 = r31 + (1);
-    if (((int)(r31) <= (int)(r24))) goto L_825E6BE0;
-L_825E6C48:
-    r29 = r29 + (1);
-    if (((int)(r29) <= (int)(r23))) goto L_825E6BD4;
-L_825E6C54:
-    r28 = r28 + (1);
-    if (((int)(r28) <= (int)(r20))) goto L_825E6BC8;
-L_825E6C60:
-    f31 = (double)(*(const double *)((stack + (-112))));
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    return __vspltw(__lvlx(&value, 0), 0);
+}
+
+void fn_825E6AF8(const Grid_825E6AF8 *grid, const __vector4 *center, float radius, List_825E6AF8 *list, int tag)
+{
+    __vector4 extent, lo, hi;
+    __vector4 cell[2];  /* [1] = min, [0] = max */
+    int x0, x1, y0, y1, z0, z1;
+    int x, y, z;
+
+    extent = __vmaddfp(grid->margin, Replicate(grid->scale), VectorSet(radius, radius, radius, 0.0f));
+    lo = __vsubfp(*center, extent);
+    hi = __vaddfp(*center, extent);
+    fn_825E68F0(grid, &lo, &x0, &y0, &z0);
+    fn_825E68F0(grid, &hi, &x1, &y1, &z1);
+    for (x = x0; x <= x1; x++) {
+        for (y = y0; y <= y1; y++) {
+            for (z = z0; z <= z1; z++) {
+                fn_825E69E0(grid, x, y, z, &cell[1], &cell[0]);
+                if (fn_827EC970(center, radius, &cell[1], &cell[0]) != 0) {
+                    *fn_825E6C70(list) = (((tag << 8 | (x & 0xff)) << 8 | (y & 0xff)) << 8) | (z & 0xff);
+                }
+            }
+        }
+    }
 }

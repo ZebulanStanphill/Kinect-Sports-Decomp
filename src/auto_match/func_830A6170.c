@@ -1,114 +1,105 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok-style constraint atom jacobian builder: linear part = direction, angular parts = the pivot-to-centre
+   arms crossed with the direction rotated into each body, diagonal from the inverse masses, then the
+   linear w (velocity target) from the pivot difference along the direction; advances the schema by 0x30. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82132D10[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_830A6170(unsigned int r3, unsigned int r4, unsigned int r5)
+extern const __vector4 lbl_82132D10;
+
+typedef struct Rotation_830A6170 {
+    __vector4 col[3];
+} Rotation_830A6170;
+
+typedef struct Accumulator_830A6170 {
+    char pad0[0x30];
+    __vector4 invMasses;            /* 0x30 */
+    __vector4 center;               /* 0x40 */
+    Rotation_830A6170 rotation;     /* 0x50 */
+} Accumulator_830A6170;
+
+typedef struct QueryIn_830A6170 {
+    char pad0[0x1c];
+    float tau;                          /* 0x1c */
+    float damping;                      /* 0x20 */
+    int pad24[3];
+    const Accumulator_830A6170 *bodyA;  /* 0x30 */
+    const Accumulator_830A6170 *bodyB;  /* 0x34 */
+} QueryIn_830A6170;
+
+typedef struct Atom_830A6170 {
+    __vector4 pivotA;       /* 0x00 */
+    __vector4 pivotB;       /* 0x10 */
+    __vector4 direction;    /* 0x20 */
+} Atom_830A6170;
+
+typedef struct Jacobian_830A6170 {
+    __vector4 linear;       /* 0x00 */
+    __vector4 angular[2];   /* 0x10 */
+} Jacobian_830A6170;
+
+static __forceinline void SetRotatedDir(__vector4 *out, const Rotation_830A6170 *r, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r23, r24, r25, r27, r28, r29, r30, r31;
-    double f0, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v58, v59, v60, v61, v62, v63;
+    __vector4 t;
 
-    r10 = r3 + (32);
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
-    r29 = 64;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    f13 = (double)(*(const float *)(((char *)(r4) + (32))));
-    f12 = (double)(*(const float *)(((char *)(r4) + (28))));
-    r9 = r8 + (80);
-    r31 = 16;
-    v0 = *(const __vector4 *)(r10);
-    r28 = r5;
-    *(__vector4 *)(r11) = v0;
-    r5 = 32;
-    v13 = *(const __vector4 *)(r3);
-    r6 = r11 + (16);
-    v12 = *(const __vector4 *)(((const char *)(r8) + (64)));
-    r30 = 48;
-    v10 = *(const __vector4 *)(r10);
-    r27 = (unsigned int)&lbl_82132D10;
-    v9 = *(const __vector4 *)(((const char *)(r7) + (64)));
-    r29 = ((unsigned int)stack) + (-96);
-    v8 = *(const __vector4 *)(r9);
-    r27 = (unsigned int)&lbl_82132D10;
-    v0 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v11 = *(const __vector4 *)(((const char *)(r9) + (32)));
-    r9 = r7 + (80);
-    v7 = __vsubfp(v13, v12);
-    v6 = __vpermwi(v10, 99);
-    v5 = __vpermwi(v10, 135);
-    v4 = __vsubfp(v13, v9);
-    r4 = r4 + (28);
-    r25 = ((unsigned int)stack) + (-96);
-    r24 = ((unsigned int)stack) + (-96);
-    r23 = 5;
-    v3 = __vpermwi(v7, 135);
-    v2 = __vpermwi(v7, 99);
-    v1 = __vpermwi(v4, 99);
-    v31 = __vpermwi(v4, 135);
-    v30 = __vmulfp(v3, v6);
-    v29 = __vmulfp(v2, v5);
-    v28 = __vmulfp(v5, v1);
-    v27 = __vmulfp(v6, v31);
-    v26 = __vsubfp(v29, v30);
-    v25 = __vsubfp(v27, v28);
-    v24 = __vspltw(v26, 0x0);
-    v12 = __vspltw(v26, 0x1);
-    v10 = __vspltw(v26, 0x2);
-    v23 = __vspltw(v25, 0x0);
-    v13 = __vmulfp(v8, v24);
-    v0 = __vmaddfp(v0, v12, v13);
-    v12 = __vspltw(v25, 0x1);
-    v0 = __vmaddfp(v11, v10, v0);
-    v10 = __vspltw(v25, 0x2);
-    *(__vector4 *)(r6) = v0;
-    v22 = *(const __vector4 *)(r9);
-    v13 = __vmulfp(v22, v23);
-    v0 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v0 = __vmaddfp(v0, v12, v13);
-    v11 = *(const __vector4 *)(((const char *)(r9) + (32)));
-    v0 = __vmaddfp(v11, v10, v0);
-    *(__vector4 *)(((const char *)(r11) + (32))) = v0;
-    v21 = __vmulfp(v0, v0);
-    v20 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    r9 = r11 + (12);
-    v0 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v13 = *(const __vector4 *)(r27);
-    v19 = *(const __vector4 *)(r6);
-    v12 = __vmulfp(v19, v19);
-    v11 = __vmulfp(v21, v20);
-    v18 = __vaddfp(v0, v20);
-    v11 = __vrlimi(v11, v18, 0x1, 0);
-    v17 = __vmsum4fp(v11, v13);
-    __stvewx(v17, (void *)(r29), (int)(0));
-    f11 = (double)(*(const float *)((stack + (-96))));
-    f10 = (double)(float)(f11 + f0);
-    f9 = (double)(float)(f13 / f10);
-    *(float *)(((char *)(r11) + (44))) = (float)(f10);
-    *(float *)(((char *)(r11) + (28))) = (float)(f9);
-    v15 = *(const __vector4 *)(r3);
-    v14 = __vsubfp(v15, v15);
-    v16 = *(const __vector4 *)(r10);
-    v63 = __vmsum3fp(v14, v16);
-    __stvewx(v63, (void *)(r25), (int)(0));
-    f8 = (double)(*(const float *)((stack + (-96))));
-    f7 = (double)(float)(f8 * f12);
-    *(float *)(((char *)(r11) + (12))) = (float)(f7);
-    v62 = *(const __vector4 *)(r10);
-    v61 = *(const __vector4 *)(r3);
-    v60 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    v59 = __vsubfp(v60, v61);
-    v58 = __vmsum3fp(v59, v62);
-    __stvewx(v58, (void *)(r24), (int)(0));
-    f6 = (double)(*(const float *)((stack + (-96))));
-    f5 = (double)(*(const float *)((r4)));
-    f4 = (double)(float)(f5 * f6);
-    *(float *)(((char *)(r11) + (12))) = (float)(f4);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + (48);
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r23);
-    *(unsigned int *)((r28)) = (unsigned int)(r10);
-    return v1;
+    t = __vmulfp(r->col[0], __vspltw(v, 0));
+    t = __vmaddfp(r->col[1], __vspltw(v, 1), t);
+    *out = __vmaddfp(r->col[2], __vspltw(v, 2), t);
+}
+
+static __forceinline float Dot3(__vector4 a, __vector4 b)
+{
+    float r;
+    __stvewx(__vmsum3fp(a, b), &r, 0);
+    return r;
+}
+
+void fn_830A6170(const Atom_830A6170 *self, const QueryIn_830A6170 *in, char **schema)
+{
+    Jacobian_830A6170 *jac = (Jacobian_830A6170 *)*schema;
+    const Accumulator_830A6170 *bodyA = in->bodyA;
+    const Accumulator_830A6170 *bodyB = in->bodyB;
+    float damping = in->damping;
+    float tau = in->tau;
+    __vector4 pos, dir, rA, rB, d99, d135, cA, cB, a0, a1, sum;
+    float diag, inv, d;
+    char *s;
+
+    jac->linear = self->direction;
+    pos = self->pivotA;
+    dir = self->direction;
+    rA = __vsubfp(pos, bodyA->center);
+    rB = __vsubfp(pos, bodyB->center);
+    d99 = __vpermwi(dir, 99);
+    d135 = __vpermwi(dir, 135);
+    cA = __vsubfp(__vmulfp(__vpermwi(rA, 99), d135), __vmulfp(__vpermwi(rA, 135), d99));
+    cB = __vsubfp(__vmulfp(d99, __vpermwi(rB, 135)), __vmulfp(d135, __vpermwi(rB, 99)));
+    SetRotatedDir(&jac->angular[0], &bodyA->rotation, cA);
+    SetRotatedDir(&jac->angular[1], &bodyB->rotation, cB);
+    a0 = __vmulfp(jac->angular[0], jac->angular[0]);
+    a1 = __vmulfp(jac->angular[1], jac->angular[1]);
+    a1 = __vmulfp(a1, bodyB->invMasses);
+    sum = __vmaddfp(a0, bodyA->invMasses, a1);
+    sum = __vrlimi(sum, __vaddfp(bodyA->invMasses, bodyB->invMasses), 1, 0);
+    __stvewx(__vmsum4fp(sum, lbl_82132D10), &diag, 0);
+    d = diag + 1.1920929e-07f;
+    inv = damping / d;
+    jac->angular[1].vector4_f32[3] = d;
+    jac->angular[0].vector4_f32[3] = inv;
+    jac->linear.vector4_f32[3] = Dot3(__vsubfp(self->pivotA, self->pivotA), self->direction) * tau;
+    jac->linear.vector4_f32[3] = in->tau * Dot3(__vsubfp(self->pivotB, self->pivotA), self->direction);
+    s = *schema;
+    s[3] = 5;
+    *schema = s + 0x30;
 }

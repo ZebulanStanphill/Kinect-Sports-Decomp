@@ -1,144 +1,204 @@
-#define true 1
-extern int fn_82ABDD90();
+typedef struct Instr_82B825D0 {
+    unsigned int pad0 : 10;
+    unsigned int slots : 3;
+    unsigned int bit18 : 1;
+    unsigned int bit17 : 1;
+    unsigned int index : 3;
+    unsigned int opcode : 7;
+    unsigned int pad1 : 2;
+    unsigned int channels : 4;
+    unsigned int pad2 : 1;
+} Instr_82B825D0;
 
+typedef struct Source_82B825D0 {
+    unsigned int pad0 : 4;
+    unsigned int kind : 3;
+    unsigned int pad1 : 2;
+    unsigned int reg : 6;
+    unsigned int pad2 : 10;
+    unsigned int select : 2;
+    unsigned int flag : 1;
+    unsigned int pad3 : 4;
+} Source_82B825D0;
 
-void fn_82B825D0(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct SourceNode_82B825D0 {
+    Source_82B825D0 src;
+    int pad4;
+    struct SourceNode_82B825D0 *next;
+    int padC;
+    unsigned int used;
+} SourceNode_82B825D0;
 
+typedef struct Fetch_82B825D0 {
+    unsigned int padHigh : 2;
+    unsigned int pad0 : 3;
+    unsigned int exponentHigh : 2;
+    unsigned int exponentLow : 5;
+    unsigned int pad1 : 1;
+    unsigned int srcFlag : 1;
+    unsigned int srcReg : 6;
+    unsigned int regFlag : 1;
+    unsigned int dstReg : 6;
+    unsigned int pad2 : 5;
+
+    unsigned int top1 : 1;
+    unsigned int pad3 : 19;
+    unsigned int swizW : 3;
+    unsigned int swizZ : 3;
+    unsigned int swizY : 3;
+    unsigned int swizX : 3;
+
+    unsigned int top2 : 1;
+    unsigned int pad4 : 31;
+} Fetch_82B825D0;
+
+typedef struct Info_82B825D0 {
+    unsigned int pad0 : 7;
+    unsigned int value : 8;
+    unsigned int pad1 : 1;
+    unsigned int high : 4;
+    unsigned int low : 4;
+    unsigned int pad2 : 8;
+} Info_82B825D0;
+
+typedef struct Entry_82B825D0 {
+    Fetch_82B825D0 fetch;
+    Info_82B825D0 info;
+} Entry_82B825D0;
+
+typedef struct State_82B825D0 {
+    unsigned int pad0 : 1;
+    unsigned int mode : 8;
+    unsigned int enabled : 1;
+    unsigned int pad1 : 22;
+} State_82B825D0;
+
+typedef struct Context_82B825D0 {
+    char pad0[0x4c];
+    State_82B825D0 state;
+} Context_82B825D0;
+
+typedef struct Node_82B825D0 {
+    int pad0;
+    SourceNode_82B825D0 *sources;
+    Instr_82B825D0 instr;
+    char padC[0x10];
+    Context_82B825D0 *context;
+    char pad20[0xc];
+    Source_82B825D0 *dest;
+    Info_82B825D0 *info;
+} Node_82B825D0;
+
+unsigned int _CountLeadingZeros(unsigned int value);
+#pragma intrinsic(_CountLeadingZeros)
+
+extern int fn_82ABDD90(int a, int op, int n, unsigned int m);
+
+void fn_82B825D0(Node_82B825D0 *node, Fetch_82B825D0 *out, int arg)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  unsigned __int64 uVar6;
-  
-  uVar7 = *(unsigned int *)(param_1 + 8);
-  iVar2 = fn_82ABDD90(param_3,uVar7 >> 7 & 0x7f,uVar7 >> 0x13 & 7,uVar7 >> 0xe & 7);
-  puVar4 = (unsigned int *)(iVar2 + param_1 + -0x14);
-  *param_2 = *puVar4;
-  param_2[1] = puVar4[1];
-  param_2[2] = puVar4[2];
-  puVar1 = *(unsigned int **)(param_1 + 4);
-  do {
-    if (puVar1 == (unsigned int *)0x0) {
-      uVar7 = param_2[1] | 0xfff;
-LAB_82b827ec:
-      param_2[1] = uVar7;
-LAB_82b827f0:
-      if ((*(unsigned int *)(param_1 + 8) & 0x380000) != 0) {
-        puVar1 = *(unsigned int **)(param_1 + 0x2c);
-        *param_2 = *puVar1 >> 0xc & 0x7e0 | *param_2 & 0xfffff81f;
-        uVar7 = (*puVar1 & 0x60) << 0x19 | *param_2 & 0x3fffffff;
-        *param_2 = uVar7;
-        if ((*puVar1 & 0x10) != 0) {
-          *param_2 = uVar7 | 0x800;
-        }
-      }
-      if ((*(unsigned int *)(param_1 + 8) & 0x380000) < 0x80001) {
-        *param_2 = *param_2 & 0xf80fffff | 0x5f00000;
-      }
-      else {
-        uVar6 = 0x5f - ((unsigned __int64)(**(unsigned int **)(param_1 + 0x30) >> 0x11) & 0xff);
-        *param_2 = (unsigned int)(((uVar6 + ((uVar6 & 0xffffffff) / 3) * -3 & 3) << 5 |
-                          (uVar6 & 0xffffffff) / 3 & 0xffffffffffffff9f) << 0x14) & 0x7f00000 |
-                   *param_2 & 0xf80fffff;
-      }
-      if ((*(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x4c) >> 0x16 & 1) == 0) {
-        param_2[2] = (*(unsigned int *)(param_1 + 8) & 0x40000) << 0xd | param_2[2] & 0x7fffffff;
-        param_2[1] = (*(unsigned int *)(param_1 + 8) & 0x20000) << 0xe | param_2[1] & 0x7fffffff;
-      }
-      else {
-        param_2[1] = param_2[1] | 0x80000000;
-        param_2[2] = (*(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x4c) >> 0x17) << 0x1f |
-                     param_2[2] & 0x7fffffff;
-      }
-      return;
-    }
-    if (puVar1[4] != 0) {
-      if ((*puVar1 & 0xe000000) != 0) {
-        uVar7 = *puVar1 >> 5 & 0x3f000 | *param_2 & 0xfffc0fff;
-        *param_2 = uVar7;
-        if ((*puVar1 & 0x10) != 0) {
-          *param_2 = uVar7 | 0x40000;
-        }
-        uVar7 = *(unsigned int *)(param_1 + 8) >> 1;
-        uVar6 = (unsigned __int64)(puVar4[3] >> 0x11);
-        if ((uVar7 & 1) == 0) {
-          uVar3 = param_2[1] | 7;
-        }
-        else {
-          uVar3 = param_2[1] & 0xfffffff8 | puVar4[3] >> 0x11 & 3;
-        }
-        param_2[1] = uVar3;
-        if ((uVar7 & 2) == 0) {
-          uVar3 = param_2[1] | 0x38;
-        }
-        else {
-          uVar3 = (unsigned int)((uVar6 & 0xc) << 1) | param_2[1] & 0xffffffc7;
-        }
-        param_2[1] = uVar3;
-        if ((uVar7 & 4) == 0) {
-          uVar3 = param_2[1] | 0x1c0;
-        }
-        else {
-          uVar3 = (unsigned int)((uVar6 & 0x30) << 2) | param_2[1] & 0xfffffe3f;
-        }
-        param_2[1] = uVar3;
-        if ((uVar7 & 8) == 0) {
-          uVar7 = param_2[1] | 0xe00;
-        }
-        else {
-          uVar7 = (unsigned int)((uVar6 & 0xc0) << 3) | uVar3 & 0xfffff1ff;
-        }
-        param_2[1] = uVar7;
-        uVar7 = puVar4[3] >> 8 & 0xf;
-        if (uVar7 != 0) {
-          uVar5 = 0x1f - LZCOUNT(uVar7);
-          uVar6 = uVar5 & 0xffffffff;
-          if (uVar6 == 0) {
-            uVar7 = param_2[1] & 0xfffffff8 | 4;
-          }
-          else if (uVar6 == 1) {
-            uVar7 = param_2[1] & 0xffffffc7 | 0x20;
-          }
-          else {
-            uVar5 = uVar5 & 0xffffffff;
-            if (uVar5 < 3) {
-              uVar7 = param_2[1] & 0xfffffe3f | 0x100;
-            }
-            else {
-              if (uVar5 != 3) goto LAB_82b82778;
-              uVar7 = param_2[1] & 0xfffff1ff | 0x800;
-            }
-          }
-          param_2[1] = uVar7;
-        }
-LAB_82b82778:
-        uVar7 = puVar4[3] >> 0xc & 0xf;
-        if (uVar7 == 0) goto LAB_82b827f0;
-        uVar5 = 0x1f - LZCOUNT(uVar7);
-        uVar6 = uVar5 & 0xffffffff;
-        if (uVar6 == 0) {
-          uVar7 = param_2[1] & 0xfffffff8 | 5;
-          goto LAB_82b827ec;
-        }
-        if (uVar6 == 1) {
-          uVar7 = param_2[1] & 0xffffffc7 | 0x28;
-          goto LAB_82b827ec;
-        }
-        uVar5 = uVar5 & 0xffffffff;
-        if (uVar5 < 3) {
-          uVar7 = param_2[1] & 0xfffffe3f | 0x140;
-        }
-        else {
-          if (uVar5 != 3) goto LAB_82b827f0;
-          uVar7 = param_2[1] & 0xfffff1ff | 0xa00;
-        }
-        goto LAB_82b827ec;
-      }
-    }
-    puVar1 = (unsigned int *)puVar1[2];
-  } while( true );
-}
+    Entry_82B825D0 *entry;
+    SourceNode_82B825D0 *src;
+    unsigned int value;
+    unsigned int bit;
+    unsigned int channels;
 
+    entry = (Entry_82B825D0 *)((char *)node - 0x14 +
+                               fn_82ABDD90(arg, node->instr.opcode, node->instr.slots, node->instr.index));
+    *out = entry->fetch;
+    for (src = node->sources; src != 0; src = src->next) {
+        if (src->used && src->src.kind) {
+            break;
+        }
+    }
+    if (src != 0) {
+        out->srcReg = src->src.reg;
+        if (src->src.flag) {
+            out->srcFlag = 1;
+        }
+        channels = node->instr.channels;
+        value = entry->info.value;
+        if (channels & 1) {
+            out->swizX = value & 3;
+        } else {
+            out->swizX = 7;
+        }
+        if (channels & 2) {
+            out->swizY = (value >> 2) & 3;
+        } else {
+            out->swizY = 7;
+        }
+        if (channels & 4) {
+            out->swizZ = (value >> 4) & 3;
+        } else {
+            out->swizZ = 7;
+        }
+        if (channels & 8) {
+            out->swizW = (value >> 6) & 3;
+        } else {
+            out->swizW = 7;
+        }
+        bit = entry->info.low;
+        if (bit != 0) {
+            switch (31 - _CountLeadingZeros(bit)) {
+            case 0:
+                out->swizX = 4;
+                break;
+            case 1:
+                out->swizY = 4;
+                break;
+            case 2:
+                out->swizZ = 4;
+                break;
+            case 3:
+                out->swizW = 4;
+                break;
+            }
+        }
+        bit = entry->info.high;
+        if (bit != 0) {
+            switch (31 - _CountLeadingZeros(bit)) {
+            case 0:
+                out->swizX = 5;
+                break;
+            case 1:
+                out->swizY = 5;
+                break;
+            case 2:
+                out->swizZ = 5;
+                break;
+            case 3:
+                out->swizW = 5;
+                break;
+            }
+        }
+    } else {
+        out->swizX = 7;
+        out->swizY = 7;
+        out->swizZ = 7;
+        out->swizW = 7;
+    }
+    if (node->instr.slots != 0) {
+        Source_82B825D0 *dest = node->dest;
+
+        out->dstReg = dest->reg;
+        out->padHigh = dest->select;
+        if (dest->flag) {
+            out->regFlag = 1;
+        }
+    }
+    if (node->instr.slots > 1) {
+        value = 0x5f - node->info->value;
+        out->exponentLow = value / 3;
+        out->exponentHigh = value % 3;
+    } else {
+        out->exponentLow = 0x1f;
+        out->exponentHigh = 2;
+    }
+    if ((unsigned char)node->context->state.enabled) {
+        out->top1 = 1;
+        out->top2 = (unsigned char)node->context->state.mode;
+    } else {
+        out->top2 = node->instr.bit18;
+        out->top1 = node->instr.bit17;
+    }
+}

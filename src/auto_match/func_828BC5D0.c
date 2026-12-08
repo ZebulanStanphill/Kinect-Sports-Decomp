@@ -1,85 +1,88 @@
-extern int fn_8260D428();
-extern int fn_8265CA20();
-extern int fn_828A5760();
-extern int fn_828BA968();
-extern int fn_828BBD90();
+typedef struct Str_828BC5D0 {
+    union {
+        char *p;
+        char buf[16];
+    } u;
 
+    unsigned size;
+    unsigned cap;
+    int alloc;
+} Str_828BC5D0;
 
-unsigned int * fn_828BC5D0(unsigned int *param_1,int param_2,int param_3,char param_4)
+typedef struct Node_828BC5D0 {
+    struct Node_828BC5D0 *left, *parent, *right;
+    Str_828BC5D0 key;
+    char pad[8];
+    char color;
+    char isnil;
+} Node_828BC5D0;
 
+typedef struct Tree_828BC5D0 {
+    int pad0;
+    Node_828BC5D0 *head;
+} Tree_828BC5D0;
+
+typedef struct It_828BC5D0 {
+    Node_828BC5D0 *node;
+    unsigned char inserted;
+} It_828BC5D0;
+
+typedef struct {
+    Node_828BC5D0 *node;
+} Iter_828BC5D0;
+
+extern int fn_8260D428(Str_828BC5D0 *, int, unsigned, const char *, unsigned);
+extern void fn_8265CA20(void *);
+extern void fn_828A5760(void *, void *);
+extern void fn_828BA968(Node_828BC5D0 **);
+extern Iter_828BC5D0 *helper_Insert_828BBD90();
+
+static const char *cstr(Str_828BC5D0 *s)
 {
-  char cVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  unsigned int * apuStack_60;
-  
-  puVar8 = (unsigned int *)(param_3 + 0xc);
-  puVar3 = (unsigned int *)(*(unsigned int **)(param_2 + 4))[1];
-  uVar7 = 1;
-  cVar1 = *(char *)((int)puVar3 + 0x31);
-  puVar6 = *(unsigned int **)(param_2 + 4);
-  while (cVar1 == '\0') {
-    if (param_4 == '\0') {
-      puVar6 = puVar3 + 3;
-      if ((unsigned int)puVar3[8] >= 0x10) {
-        puVar6 = (unsigned int *)*puVar6;
-      }
-      uVar7 = fn_8260D428(puVar8,0,*(unsigned int *)(param_3 + 0x1c),puVar6,puVar3[7]);
-      uVar7 = (uVar7 & 0xffffffff) >> 0x1f;
-    }
-    else {
-      puVar6 = puVar8;
-      if (*(unsigned int *)(param_3 + 0x20) >= 0x10) {
-        puVar6 = (unsigned int *)*puVar8;
-      }
-      uVar7 = fn_8260D428(puVar3 + 3,0,puVar3[7],puVar6,*(unsigned int *)(param_3 + 0x1c));
-      uVar7 = (uVar7 & 0xffffffff) >> 0x1f ^ 1;
-    }
-    if (uVar7 == 0) {
-      puVar5 = (unsigned int *)puVar3[2];
-    }
-    else {
-      puVar5 = (unsigned int *)*puVar3;
-    }
-    puVar6 = puVar3;
-    puVar3 = puVar5;
-    cVar1 = *(char *)((int)puVar5 + 0x31);
-  }
-  apuStack_60 = puVar6;
-  if (uVar7 != 0) {
-    if (puVar6 == (unsigned int *)**(unsigned int **)(param_2 + 4)) {
-      puVar3 = (unsigned int *)fn_828BBD90(&apuStack_60,param_2,1,puVar6,param_3);
-      uVar2 = *puVar3;
-      *(unsigned char *)(param_1 + 1) = 1;
-      *param_1 = uVar2;
-      return param_1;
-    }
-    fn_828BA968(&apuStack_60);
-  }
-  puVar3 = apuStack_60;
-  puVar5 = puVar8;
-  if (*(unsigned int *)(param_3 + 0x20) >= 0x10) {
-    puVar5 = (unsigned int *)*puVar8;
-  }
-  iVar4 = fn_8260D428(apuStack_60 + 3,0,apuStack_60[7],puVar5,*(unsigned int *)(param_3 + 0x1c)
-                      );
-  if (iVar4 < 0) {
-    puVar3 = (unsigned int *)fn_828BBD90(&apuStack_60,param_2,uVar7,puVar6,param_3);
-    uVar2 = *puVar3;
-    *(unsigned char *)(param_1 + 1) = 1;
-    *param_1 = uVar2;
-  }
-  else {
-    fn_828A5760(param_2 + 0xd,puVar8);
-    fn_8265CA20(param_3);
-    *param_1 = puVar3;
-    *(unsigned char *)(param_1 + 1) = 0;
-  }
-  return param_1;
+    return s->cap >= 0x10 ? s->u.p : s->u.buf;
 }
 
+static int cmp(Str_828BC5D0 *a, Str_828BC5D0 *b)
+{
+    unsigned len = b->size;
+    const char *p = cstr(b);
+    return fn_8260D428(a, 0, a->size, p, len);
+}
+
+It_828BC5D0 *fn_828BC5D0(It_828BC5D0 *out, Tree_828BC5D0 *t, Node_828BC5D0 *nn, unsigned char leftish)
+{
+    Node_828BC5D0 *n = t->head->parent;
+    Node_828BC5D0 *where = t->head;
+    Node_828BC5D0 *w2;
+    unsigned addleft = 1;
+    Node_828BC5D0 *tmp;
+    Iter_828BC5D0 *r;
+    Str_828BC5D0 *k = &nn->key;
+    while (n->isnil == 0) {
+        where = n;
+        addleft = leftish ? !(cmp(&n->key, k) < 0) : cmp(k, &n->key) < 0;
+        n = (unsigned char)addleft ? n->left : n->right;
+    }
+    tmp = where;
+    if ((unsigned char)addleft) {
+        if (where == t->head->left) {
+            r = helper_Insert_828BBD90(&tmp, t, 1, where, nn);
+            out->node = r->node;
+            out->inserted = 1;
+            return out;
+        }
+        fn_828BA968(&tmp);
+    }
+    w2 = tmp;
+    if (cmp(&w2->key, k) < 0) {
+        r = helper_Insert_828BBD90(&tmp, t, addleft, where, nn);
+        out->node = r->node;
+        out->inserted = 1;
+    } else {
+        fn_828A5760((char *)t + 0xd, k);
+        fn_8265CA20(nn);
+        out->node = w2;
+        out->inserted = 0;
+    }
+    return out;
+}

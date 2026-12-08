@@ -1,104 +1,95 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8269D300();
-extern int fn_826A7720();
-extern unsigned int uStack_33;
-extern unsigned int uStack_34;
-extern unsigned int uStack_35;
-extern unsigned int uStack_36;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_43;
-extern unsigned int uStack_44;
-extern unsigned int uStack_45;
-extern unsigned int uStack_46;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_53;
-extern unsigned int uStack_54;
-extern unsigned int uStack_55;
-extern unsigned int uStack_56;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+typedef struct Msg_826CC9E8 {
+    unsigned int type;
+    unsigned int pad4;
+    short code;
+} Msg_826CC9E8;
 
+typedef struct Event_826CC9E8 {
+    unsigned int type;
+    unsigned int arg;
+    short id;
+    unsigned char b0;
+    signed char b1;
+    unsigned char b2;
+    unsigned char b3;
+} Event_826CC9E8;
 
-unsigned __int64 fn_826CC9E8(int *param_1,int *param_2,unsigned int *param_3)
+typedef struct Obj_826CC9E8 Obj_826CC9E8;
 
+typedef struct VTable_826CC9E8 {
+    void *slots0[16];
+    char *(*GetData)(Obj_826CC9E8 *self);                          /* 0x40 */
+    void *slots44[10];
+    unsigned char (*Handle)(Obj_826CC9E8 *self, void *msg);        /* 0x6c */
+    void *slots70[18];
+    unsigned char (*IsActive)(Obj_826CC9E8 *self);                 /* 0xb8 */
+} VTable_826CC9E8;
+
+struct Obj_826CC9E8 {
+    VTable_826CC9E8 *vt;
+};
+
+extern unsigned char fn_8269D300(char *data, Obj_826CC9E8 *self);
+extern int fn_826A7720(Msg_826CC9E8 *msg);
+
+static __forceinline int GetMode_826CC9E8(char *data)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  char cVar5;
-  struct { unsigned int first; unsigned int second; } stack_pair_60;
+    unsigned int m = (*(unsigned int *)(data + 0xb00) >> 26) & 3;
+    if (m == 3)
+        return 0;
+    return m;
+}
 
-  unsigned short uStack_58;
-  unsigned char uStack_56;
-  unsigned char uStack_55;
-  unsigned char uStack_54;
-  unsigned char uStack_53;
-  struct { unsigned int first; unsigned int second; } stack_pair_50;
+unsigned char fn_826CC9E8(Obj_826CC9E8 *self, Msg_826CC9E8 *msg, unsigned int *flags)
+{
+    unsigned char result;
+    unsigned char ok;
+    char *data;
+    int id;
+    Event_826CC9E8 ev1;
+    Event_826CC9E8 ev2;
+    Event_826CC9E8 ev3;
 
-  unsigned short uStack_48;
-  unsigned char uStack_46;
-  unsigned char uStack_45;
-  unsigned char uStack_44;
-  unsigned char uStack_43;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
-
-  unsigned short uStack_38;
-  unsigned char uStack_36;
-  unsigned char uStack_35;
-  unsigned char uStack_34;
-  unsigned char uStack_33;
-
-  if (*param_2 == 0x40) {
-    uVar3 = (**(int (***)())(*param_1 + 0x6c))();
-    if (((*param_3 & 1) == 0) && (iVar4 = fn_826A7720(param_2), iVar4 != 0)) {
-      uStack_58 = (unsigned short)iVar4;
-      stack_pair_60.second = 0;
-      uStack_56 = 0;
-      stack_pair_60.first = 0x20000;
-      uStack_55 = 0;
-      uStack_54 = 0;
-      uStack_53 = 0;
-      uVar3 = (**(int (***)())(*param_1 + 0x6c))(param_1,&stack_pair_60.first);
-      if ((uVar3 & 0xff) != 0) {
-        *param_3 = *param_3 | 1;
-      }
+    if (msg->type == 0x40) {
+        result = self->vt->Handle(self, msg);
+        if ((*flags & 1) == 0) {
+            id = fn_826A7720(msg);
+            if (id != 0) {
+                ev1.id = (short)id;
+                ev1.arg = 0;
+                ev1.b0 = 0;
+                ev1.type = 0x20000;
+                ev1.b1 = 0;
+                ev1.b2 = 0;
+                ev1.b3 = 0;
+                result = self->vt->Handle(self, &ev1);
+                if (result != 0) {
+                    *flags |= 1;
+                }
+            }
+        }
+        data = self->vt->GetData(self);
+        ok = fn_8269D300(data, self) != 0 && (*(unsigned short *)(data + 0xb00) & 1) != 0;
+        if (ok && (msg->code == 0xd || msg->code == 0x20) &&
+            (self->vt->IsActive(self) != 0 || GetMode_826CC9E8(data) == 1)) {
+            ev2.arg = 0;
+            ev2.id = 0;
+            ev2.type = 0x400;
+            ev2.b0 = 0;
+            ev2.b1 = -1;
+            ev2.b2 = 0;
+            ev2.b3 = 0;
+            self->vt->Handle(self, &ev2);
+            ev3.arg = 0;
+            ev3.type = 0x800;
+            ev3.id = 0;
+            ev3.b0 = 0;
+            ev3.b1 = -1;
+            ev3.b2 = 0;
+            ev3.b3 = 0;
+            self->vt->Handle(self, &ev3);
+        }
+        return result;
     }
-    iVar4 = (**(int (***)())(*param_1 + 0x40))(param_1);
-    cVar5 = fn_8269D300(iVar4,param_1);
-    if ((cVar5 == '\0') || (bVar1 = true, (*(unsigned short *)(iVar4 + 0xb00) & 1) == 0)) {
-      bVar1 = false;
-    }
-    if (((bVar1) && ((*(short *)(param_2 + 2) == 0xd || (*(short *)(param_2 + 2) == 0x20)))) &&
-       ((cVar5 = (**(int (***)())(*param_1 + 0xb8))(param_1), cVar5 != '\0' ||
-        ((uVar2 = *(unsigned int *)(iVar4 + 0xb00) >> 0x1a & 3, uVar2 != 3 && (uVar2 == 1)))))) {
-      stack_pair_50.second = 0;
-      uStack_48 = 0;
-      stack_pair_50.first = 0x400;
-      uStack_46 = 0;
-      uStack_45 = 0xff;
-      uStack_44 = 0;
-      uStack_43 = 0;
-      (**(int (***)())(*param_1 + 0x6c))(param_1,&stack_pair_50.first);
-      stack_pair_40.second = 0;
-      stack_pair_40.first = 0x800;
-      uStack_38 = 0;
-      uStack_36 = 0;
-      uStack_35 = 0xff;
-      uStack_34 = 0;
-      uStack_33 = 0;
-      (**(int (***)())(*param_1 + 0x6c))(param_1,&stack_pair_40.first);
-    }
-  }
-  else {
-    uVar3 = (**(int (***)())(*param_1 + 0x6c))();
-  }
-  return uVar3;
+    return self->vt->Handle(self, msg);
 }

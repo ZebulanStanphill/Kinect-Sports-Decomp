@@ -1,37 +1,23 @@
-extern int fn_82E50BE8();
-extern unsigned int lbl_8215FC70;
-
-
-unsigned __int64 fn_82EE3578(unsigned __int64 param_1,unsigned int *param_2)
-
-{
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  puVar1 = (unsigned int *)fn_82E50BE8(0xbc,0,0,0,0);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    *puVar1 = &lbl_8215FC70;
-    puVar2 = puVar1 + 5;
-    *(unsigned short *)(puVar1 + 3) = 0;
-    puVar1[4] = 0;
-    lVar3 = 0x14;
-    do {
-      *(unsigned short *)(puVar2 + 1) = 0;
-      puVar2 = puVar2 + 2;
-      *puVar2 = 0;
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-    puVar1[1] = 0;
-    puVar1[2] = 0;
-    *(unsigned short *)(puVar1 + 5) = 0;
-    *(unsigned char *)((int)puVar1 + 0x16) = 0;
-    puVar1[0x2e] = 0;
-  }
-  *param_2 = puVar1;
-  return -(unsigned __int64)(puVar1 == (unsigned int *)0x0) & 0xffffffff8007000e;
+typedef struct Entry_82EE3578 { short state; short pad; int value; } Entry_82EE3578;
+typedef struct Obj_82EE3578 { void *vt; int a, b; short c; short pad; int d; short initial; char flag,pad2; Entry_82EE3578 entries[20]; int g; } Obj_82EE3578;
+extern Obj_82EE3578 *fn_82E50BE8(int, int, int, int, int);
+extern char lbl_8215FC70[];
+int fn_82EE3578(void *unused, Obj_82EE3578 **out) {
+ Obj_82EE3578 *q;
+ Obj_82EE3578 *p=fn_82E50BE8(0xbc,0,0,0,0);
+ if (p) {
+  Entry_82EE3578 *e;
+  int i;
+  p->vt=lbl_8215FC70;
+  e=p->entries;
+  p->c=0; p->d=0;
+  for (i=0;i<20;i++) { e->state=0; e->value=0; ++e; }
+  p->a=0; p->b=0;
+  p->initial=0;
+  p->flag=0;
+  p->g=0;
+  q=p;
+ } else q=0;
+ *out=q;
+ return 0==q ? 0x8007000e : 0;
 }
-

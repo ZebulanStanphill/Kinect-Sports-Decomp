@@ -1,42 +1,27 @@
-extern int fn_82C31658();
-extern int fn_82F655D8();
-extern unsigned int lbl_82005718;
-extern unsigned int lbl_82015618;
-extern unsigned int lbl_83231D84;
-extern unsigned int lbl_83231DC0;
-extern unsigned int lbl_83231E10;
+extern void fn_82C31658(void);
+extern double fn_82F655D8(double base, double exponent);
 
+typedef struct Tables_82C31720 {
+    float powers[20];    /* 0x0 */
+    float fractions[20]; /* 0x50 */
+    int initialized;     /* 0xa0 */
+} Tables_82C31720;
 
-double fn_82C31720(__int64 param_1)
+extern Tables_82C31720 lbl_83231D70;
 
+float fn_82C31720(int value)
 {
-  float fVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  double dVar6;
-  
-  if (lbl_83231E10 == 0) {
-    fn_82C31658();
-  }
-  iVar5 = (int)param_1;
-  if ((iVar5 < 0x14) || (0x13f < iVar5)) {
-    dVar6 = (double)fn_82F655D8(lbl_82015618,(double)((float)(__int64)iVar5 * lbl_82005718));
-    fVar1 = (float)dVar6;
-  }
-  else {
-    iVar3 = iVar5 / 0x14;
-    uVar2 = iVar5 / 0x14 + (iVar5 >> 0x1f);
-    uVar4 = (__int64)(int)uVar2 + (unsigned __int64)(uVar2 >> 0x1f);
-    uVar4 = param_1 + (uVar4 + (uVar4 & 0x3fffffff) * 4 & 0x3fffffff) * -4;
-    if ((__int64)uVar4 < 0) {
-      uVar4 = uVar4 + 0x14;
-      iVar3 = iVar3 + -1;
+    if (lbl_83231D70.initialized == 0) {
+        fn_82C31658();
     }
-    fVar1 = *(float *)(&lbl_83231DC0 + (int)((uVar4 & 0xffffffff) << 2)) *
-            *(float *)(&lbl_83231D84 + iVar3 * 4);
-  }
-  return (double)fVar1;
+    if (value >= 20 && value < 320) {
+        int quotient = value / 20;
+        int remainder = value % 20;
+        if (remainder < 0) {
+            remainder += 20;
+            quotient--;
+        }
+        return lbl_83231D70.fractions[remainder] * lbl_83231D70.powers[quotient + 5];
+    }
+    return (float)fn_82F655D8(10.0, (float)value * 0.05f);
 }
-

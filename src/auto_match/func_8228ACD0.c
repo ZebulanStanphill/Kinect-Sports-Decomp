@@ -1,64 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+// Replaces the object in slot `index`: releases the old one, then builds a default
+// descriptor, fills in the owner's context, the caller's value and a fixed offset
+// (0, -100, 0) and creates the new object from the descriptor's type name.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82529320();
-extern int fn_82529508();
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_8228ACD0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Float3_8228ACD0 {
+    float x, y, z;
+} Float3_8228ACD0;
+
+typedef struct Desc_8228ACD0 {
+    char pad000[0x4b];
+    char typeName[0x39];     // 0x4b
+    int context;             // 0x84
+    char pad088[0x10];
+    Float3_8228ACD0 offset;  // 0x98
+    char pad0a4[0x30];
+    int value;               // 0xd4
+    char pad0d8[0x400];
+    int enabled;             // 0x4d8
+    char pad4dc[0xe4];
+} Desc_8228ACD0;
+
+typedef struct Slot_8228ACD0 {
+    void *object;            // 0x00
+    char pad04[0x3c];
+} Slot_8228ACD0;
+
+typedef struct Owner_8228ACD0 {
+    int context;             // 0x00
+    char pad004[0x6bc];
+    Slot_8228ACD0 slots[1];  // 0x6c0
+} Owner_8228ACD0;
+
+// LTCG float pool. Element 99 is -100.0f; the original source very likely wrote the literal
+// (with the literal the instruction order is the original's), but a per-unit literal cannot
+// reproduce the pool base + 0x18c addressing.
+extern const float lbl_821954B0[];
+
+extern void fn_82529320(void *obj, int flag);
+extern void fn_82529508(Desc_8228ACD0 *desc);
+extern int fn_82587AC0(void *name);
+extern void *fn_82529A38(int type, void *desc, void *arg);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[1600];
-    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    __vector4 v0, v11, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
 
-    r11 = r4 + (27);
-    r31 = r3;
-    r11 = (r11 << 6);
-    r29 = r5;
-    r30 = r11 + r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r3))));
-    if (((r3) == (0))) goto L_8228AD04;
-    r4 = 0;
-    fn_82529320(r3, r4);
-L_8228AD04:
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82529508(r3, r4);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = 396;
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = ((unsigned int)stack) + (232);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = ((unsigned int)stack) + (232);
-    r6 = 4;
-    r5 = ((unsigned int)stack) + (232);
-    r4 = 8;
-    r28 = 1;
-    r3 = ((unsigned int)stack) + (155);
-    r29 = (unsigned int)(*(const unsigned int *)((r29)));
-    r31 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r31);
-    v0 = __lvlx((const void *)(r11), (int)(396));
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    v12 = v13;
-    v11 = v13;
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    v0 = __vspltw(v12, 0x0);
-    v13 = __vspltw(v12, 0x1);
-    v12 = __vspltw(v12, 0x2);
-    __stvewx(v0, (void *)(r8), (int)(0));
-    __stvewx(v13, (void *)(r7), (int)(4));
-    __stvewx(v12, (void *)(r5), (int)(8));
-    *(unsigned int *)((stack + (1320))) = (unsigned int)(r28);
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    *(unsigned int *)((r30)) = (unsigned int)(r3);
-    return;
+    vz = __vrlimi(vz, vw, 4, 3);
+    vx = __vrlimi(vx, vy, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+static __forceinline void StoreFloat3(Float3_8228ACD0 *out, __vector4 v)
+{
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+
+    __stvewx(x, out, 0);
+    __stvewx(y, out, 4);
+    __stvewx(z, out, 8);
+}
+
+void fn_8228ACD0(Owner_8228ACD0 *self, int index, int *value)
+{
+    Desc_8228ACD0 desc;
+    Slot_8228ACD0 *slot = &self->slots[index];
+
+    if (slot->object != 0) {
+        fn_82529320(slot->object, 0);
+    }
+    fn_82529508(&desc);
+    desc.value = *value;
+    desc.context = self->context;
+    StoreFloat3(&desc.offset, VectorSet(0.0f, lbl_821954B0[99], 0.0f, 0.0f));
+    desc.enabled = 1;
+    {
+        int type = fn_82587AC0(desc.typeName);
+        slot->object = fn_82529A38(type, &desc, 0);
+    }
 }

@@ -1,103 +1,108 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+struct Sub_82592430;
+typedef struct {
+  char pad[0x3c];
+  unsigned char (*f3c)(struct Sub_82592430 *);
+  char pad2[0x54 - 0x40];
+  void (*f54)(struct Sub_82592430 *);
+} Vt_82592430;
+typedef struct Sub_82592430 { Vt_82592430 *vt; char pad[0x5a]; unsigned char f5e; } Sub_82592430;
+typedef struct {
+  char pad0[0x20];
+  Sub_82592430 *sub;
+  char pad1[0x4c - 0x24];
+  int f4c;
+  char pad2[0x1d8 - 0x50];
+  unsigned mask;
+  char pad3[4];
+  unsigned flags[2];
+  char pad4[0xb3c - 0x1e8];
+  float f3c;
+  float pad5;
+  float acc;
+  int count;
+} Obj_82592430;
+typedef struct { float v[4]; } Vec4_82592430;
+extern char lbl_83280B88[];
+extern int fn_825279F8(void);
+extern void fn_82528948(Obj_82592430 *);
+extern void fn_8255D288(Obj_82592430 *, Vec4_82592430 *, float *);
+extern int fn_825602B8(int);
+extern int fn_82588B00(void *, Vec4_82592430 *, float);
+extern void fn_8252D370(Obj_82592430 *);
+extern void fn_8252D6E0(Obj_82592430 *, void *);
+extern void fn_825A2810(Obj_82592430 *, void *);
+extern void fn_825A2920(Obj_82592430 *, void *);
+extern void fn_8252B998(Obj_82592430 *);
+extern void fn_825AACA8(Sub_82592430 *);
+extern unsigned char fn_8288B760(Sub_82592430 *);
+extern void fn_828904D8(Sub_82592430 *);
+extern void fn_8253FAD0(Obj_82592430 *);
+extern void fn_8252B8B0(Obj_82592430 *);
 
-extern int fn_825279F8();
-extern int fn_82528948();
-extern void fn_8252B8B0();
-extern void fn_8252B998();
-extern int fn_8252D370();
-extern void fn_8252D6E0();
-extern void fn_8253FAD0();
-extern int fn_8255D288();
-extern int fn_825602B8();
-extern int fn_82588B00();
-extern void fn_825A2810();
-extern int fn_825A2920();
-extern int fn_825AACA8();
-extern unsigned char fn_8288B760();
-extern void fn_828904D8();
-
-/* WARNING: Inlined function: __savegprlr_26 */
-
-void fn_82592430(void *param_1,undefined8 param_2)
-
+void fn_82592430(Obj_82592430 *o, void *arg)
 {
-  int iVar1;
-  int iVar2;
-  uchar uVar3;
-  char cVar4;
-  ulonglong uVar5;
-  longlong lVar6;
-  ulonglong uVar7;
-  uint *puVar8;
-  float afStack_60 [4];
-  undefined1 auStack_50 [24];
-  
-  iVar1 = fn_825279F8(param_1);
-  if ((iVar1 != 0) && (iVar1 != 3)) {
-    fn_82528948(param_1);
-  }
-  fn_8255D288(param_1,auStack_50,afStack_60);
-  uVar7 = 0;
-  uVar5 = 1;
-  iVar1 = 0;
-  lVar6 = -0x7cd7f460;
-  puVar8 = (uint *)((int)param_1 + 0x1e0);
-  do {
-    iVar2 = fn_825602B8(iVar1);
-    if (iVar2 != 0) {
-      iVar2 = fn_82588B00((void *)lVar6,auStack_50,afStack_60[0]);
-      if ((iVar2 != 0) || ((*puVar8 & 2) != 0)) {
-        uVar7 = uVar5 | uVar7;
-      }
-    }
-    lVar6 = lVar6 + 0xa8;
-    iVar1 = iVar1 + 1;
-    puVar8 = puVar8 + 1;
-    uVar5 = (uVar5 & 0x7fffffff) << 1;
-  } while ((int)lVar6 < -0x7cd7f310);
-  *(int *)((int)param_1 + 0x1d8) = (int)uVar7;
-  fn_8252D370(param_1);
-  fn_8252D6E0(param_1,(void *)param_2);
-  fn_825A2810(param_1,(void *)param_2);
-  fn_825A2920(param_1,param_2);
-  fn_8252B998(param_1);
-  iVar1 = *(int *)((int)param_1 + 0x20);
-  if (iVar1 != 0) {
-    fn_825AACA8(iVar1);
-    uVar3 = fn_8288B760(iVar1);
-    if ((((uVar3 != '\0') && (*(char *)(iVar1 + 0x5e) == '\0')) &&
-        (*(int *)((int)param_1 + 0x4c) != 0)) && (*(int *)((int)param_1 + 0x20) != 0)) {
-      uVar3 = fn_8288B760(*(int *)((int)param_1 + 0x20));
-      if ((uVar3 != '\0') &&
-         (cVar4 = (**(code **)(**(int **)((int)param_1 + 0x20) + 0x3c))(), cVar4 != '\0')) {
-        (**(code **)(**(int **)((int)param_1 + 0x20) + 0x54))();
-        fn_828904D8(*(int *)((int)param_1 + 0x20));
-      }
+  int r;
+  float f;
+  Vec4_82592430 v;
+  unsigned mask;
+  unsigned bit;
+  int i;
+  int addr;
+  unsigned *fl;
+  Sub_82592430 *sub;
+  r = fn_825279F8();
+  if (r != 0 && r != 3) fn_82528948(o);
+  fn_8255D288(o, &v, &f);
+  mask = 0;
+  for (i = 0, bit = 1; i < 2; i++, bit <<= 1) {
+    if (fn_825602B8(i) != 0) {
+      if (fn_82588B00(lbl_83280B88 + 0x18 + i * 0xa8, &v, f) != 0 || (o->flags[i] & 2) != 0) mask |= bit;
     }
   }
-  fn_8253FAD0(param_1);
-  fn_8252B8B0(param_1);
-  *(float *)((int)param_1 + 0xb44) =
-       *(float *)((int)param_1 + 0xb3c) + *(float *)((int)param_1 + 0xb44);
-  *(int *)((int)param_1 + 0xb48) = *(int *)((int)param_1 + 0xb48) + 1;
-  return;
+  o->mask = mask;
+  fn_8252D370(o);
+  fn_8252D6E0(o, arg);
+  fn_825A2810(o, arg);
+  fn_825A2920(o, arg);
+  fn_8252B998(o);
+  sub = o->sub;
+  if (sub != 0) {
+    fn_825AACA8(sub);
+    if (fn_8288B760(sub) != 0 && sub->f5e == 0 && o->f4c != 0 && o->sub != 0 && fn_8288B760(o->sub) != 0 &&
+        o->sub->vt->f3c(o->sub) != 0) {
+      o->sub->vt->f54(o->sub);
+      fn_828904D8(o->sub);
+    }
+  }
+  fn_8253FAD0(o);
+  fn_8252B8B0(o);
+  o->acc = o->f3c + o->acc;
+  o->count = o->count + 1;
 }

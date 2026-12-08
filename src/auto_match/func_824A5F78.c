@@ -1,104 +1,112 @@
+/* Records a skeleton snapshot (both shoulders and both hands, whether the hip joint is tracked and whether
+   both hands are raised above their shoulders) with the current time, and appends it to the history ring
+   when the newest entry belongs to another skeleton id. */
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_824A62D0();
-extern int fn_82F4EBC0();
-extern double fn_82F4ED08();
+typedef struct Joint_824A5F78 {
+    __vector4 position;      /* 0x00 */
+    __vector4 pad10[3];
+} Joint_824A5F78;
 
-double fn_824A5F78(unsigned int r3, unsigned int r4)
+typedef struct Skeleton_824A5F78 {
+    char pad0[0x40];
+    Joint_824A5F78 *joints;  /* 0x40 */
+    char pad44[4];
+    unsigned int id;         /* 0x48 */
+} Skeleton_824A5F78;
+
+typedef struct Source_824A5F78 Source_824A5F78;
+
+typedef struct SourceVtbl_824A5F78 {
+    void (*getUser)(Source_824A5F78 *self, int *info, int *index);
+    void (*getSkeleton)(Source_824A5F78 *self, int index, Skeleton_824A5F78 **skeleton);
+} SourceVtbl_824A5F78;
+
+struct Source_824A5F78 {
+    SourceVtbl_824A5F78 *vt;
+};
+
+typedef struct Snapshot_824A5F78 {
+    float time;              /* 0x00 */
+    unsigned int id;         /* 0x04 */
+    char pad8[8];
+    __vector4 leftShoulder;  /* 0x10 */
+    __vector4 rightShoulder; /* 0x20 */
+    __vector4 leftHand;      /* 0x30 */
+    __vector4 rightHand;     /* 0x40 */
+    int tracked;             /* 0x50 */
+    int handsUp;             /* 0x54 */
+    char pad58[8];
+} Snapshot_824A5F78;
+
+typedef struct Ring_824A5F78 {
+    Snapshot_824A5F78 *beg;  /* 0x00 */
+    Snapshot_824A5F78 *end;  /* 0x04 */
+    Snapshot_824A5F78 *rd;   /* 0x08 */
+    Snapshot_824A5F78 *wr;   /* 0x0c */
+    unsigned int cnt;        /* 0x10 */
+} Ring_824A5F78;
+
+typedef struct History_824A5F78 {
+    int unk0;
+    Ring_824A5F78 ring;      /* 0x04 */
+} History_824A5F78;
+
+typedef struct Self_824A5F78 {
+    char pad0[0x3c];
+    History_824A5F78 *history; /* 0x3c */
+} Self_824A5F78;
+
+extern void *fn_82F4EBC0(unsigned char id);
+extern float fn_82F4ED08(void *p);
+extern void fn_824A62D0(Ring_824A5F78 *r, Snapshot_824A5F78 *item);
+
+static __forceinline Snapshot_824A5F78 *Add(Ring_824A5F78 *r, Snapshot_824A5F78 *p, int n)
 {
-    __declspec(align(16)) unsigned char stack[224];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f1, f13;
-    __vector4 v0, v9, v10, v11, v12, v13, v77;
-    unsigned int ctr;
-    unsigned int cr6;
+    return p + (n < r->end - p ? n : n - (r->end - r->beg));
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    r30 = r4;
-    r3 = r4;
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (88);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = 256;
-    r9 = 512;
-    v0 = __vpermwi(v77, 24);
-    r8 = 448;
-    r7 = 704;
-    r6 = ((unsigned int)stack) + (112);
-    r5 = ((unsigned int)stack) + (128);
-    r4 = ((unsigned int)stack) + (144);
-    r3 = ((unsigned int)stack) + (160);
-    r30 = 0;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    r11 = r29;
-    v13 = *(const __vector4 *)(r29);
-    v12 = *(const __vector4 *)(((const char *)(r29) + (256)));
-    v13 = __vpermwi(v13, 24);
-    v11 = *(const __vector4 *)(((const char *)(r29) + (512)));
-    v10 = *(const __vector4 *)(((const char *)(r29) + (448)));
-    v9 = *(const __vector4 *)(((const char *)(r29) + (704)));
-    *(__vector4 *)(r6) = v12;
-    v0 = __vcmpeqfpR(v13, v0, &cr6);
-    *(__vector4 *)(r5) = v11;
-    *(__vector4 *)(r4) = v10;
-    *(__vector4 *)(r3) = v9;
-    r11 = (~(r11 | r11));
-    r11 = ((r11 >> 7) & 0x00000001u);
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r11);
-    if (((r11) == (0))) goto L_824A6064;
-    f0 = (double)(*(const float *)((stack + (148))));
-    f13 = (double)(*(const float *)((stack + (116))));
-    if (((f0) <= (f13))) goto L_824A6064;
-    f0 = (double)(*(const float *)((stack + (164))));
-    f13 = (double)(*(const float *)((stack + (132))));
-    if (((f0) <= (f13))) goto L_824A6064;
-    r11 = 1;
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r11);
-    goto L_824A6068;
-L_824A6064:
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r30);
-L_824A6068:
-    r3 = 0;
-    r3 = (unsigned int)fn_82F4EBC0(r3, r4, r5);
-    f1 = fn_82F4ED08(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    *(float *)((stack + (96))) = (float)(f1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r6);
-    if (((r11) == (0))) goto L_824A60D8;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    r8 = 96;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r11 = r11 + (-1);
-    r5 = r10 - r7;
-    r5 = (unsigned int)((int)r5 / (int)r8);
-    if (((int)(r11) < (int)(r5))) goto L_824A60C4;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r10 = r10 - r5;
-    r10 = (unsigned int)((int)r10 / (int)r8);
-    r11 = r11 - r10;
-L_824A60C4:
-    r11 = (unsigned int)((int)r11 * (96));
-    r11 = r11 + r7;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r11) == (r6))) goto L_824A60E4;
-L_824A60D8:
-    r3 = r9 + (4);
-    r4 = ((unsigned int)stack) + (96);
-    fn_824A62D0(r3, r4);
-L_824A60E4:
-    return f1;
+void fn_824A5F78(Self_824A5F78 *self, Source_824A5F78 *source)
+{
+    int index;
+    Skeleton_824A5F78 *skeleton;
+    int info;
+    Joint_824A5F78 *joints;
+    Snapshot_824A5F78 snapshot;
+    unsigned int compare;
+    History_824A5F78 *history;
+    unsigned int count;
+    __vector4 hip;
+    __vector4 leftShoulder;
+    __vector4 rightShoulder;
+    __vector4 leftHand;
+    __vector4 rightHand;
+
+    source->vt->getUser(source, &info, &index);
+    source->vt->getSkeleton(source, index, &skeleton);
+    joints = skeleton->joints;
+    hip = joints[0].position;
+    leftShoulder = joints[4].position;
+    rightShoulder = joints[8].position;
+    leftHand = joints[7].position;
+    rightHand = joints[11].position;
+    snapshot.leftShoulder = leftShoulder;
+    snapshot.rightShoulder = rightShoulder;
+    snapshot.leftHand = leftHand;
+    snapshot.rightHand = rightHand;
+    __vcmpeqfpR(__vpermwi(hip, 24), __vpermwi(__VMXGetReg(77), 24), &compare);
+    snapshot.tracked = (compare & 0x80) == 0;
+    if (snapshot.tracked != 0 && snapshot.leftHand.vector4_f32[1] > snapshot.leftShoulder.vector4_f32[1]
+        && snapshot.rightHand.vector4_f32[1] > snapshot.rightShoulder.vector4_f32[1]) {
+        snapshot.handsUp = 1;
+    } else {
+        snapshot.handsUp = 0;
+    }
+    snapshot.time = fn_82F4ED08(fn_82F4EBC0(0));
+    snapshot.id = skeleton->id;
+    history = self->history;
+    count = history->ring.cnt;
+    if (count == 0 || Add(&history->ring, history->ring.rd, count - 1)->id != snapshot.id) {
+        fn_824A62D0(&history->ring, &snapshot);
+    }
 }

@@ -1,90 +1,53 @@
-unsigned __int64 fn_8296D7F0(int param_1)
-
+typedef struct Ent_8296D7F0 {
+  char pad0[8];
+  unsigned f8;
+  char padc[8];
+  unsigned f14;
+  char pad18[0x18];
+  unsigned f30;
+  char pad34[4];
+  unsigned f38;
+} Ent_8296D7F0;
+typedef struct Grp_8296D7F0 {
+  unsigned flag;
+  unsigned n1;
+  unsigned *arr1;
+  unsigned n2;
+  unsigned *arr2;
+} Grp_8296D7F0;
+typedef struct Obj_8296D7F0 {
+  char pad0[8];
+  unsigned n1;
+  unsigned n2;
+  int pad10;
+  Ent_8296D7F0 **ents;
+  Grp_8296D7F0 **grps;
+} Obj_8296D7F0;
+static __forceinline unsigned Map(Obj_8296D7F0 *o, unsigned v)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  
-  uVar3 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar5 = 0;
-    do {
-      iVar7 = *(int *)(iVar5 + *(int *)(param_1 + 0x14));
-      if (*(int *)(iVar7 + 8) == -1) {
-        uVar6 = 0xffffffff;
-      }
-      else {
-        uVar6 = *(unsigned int *)(*(int *)(*(int *)(iVar7 + 8) * 4 + *(int *)(param_1 + 0x14)) + 0x30)
-        ;
-      }
-      *(unsigned int *)(iVar7 + 8) = uVar6;
-      if (*(int *)(iVar7 + 0x14) == -1) {
-        uVar6 = 0xffffffff;
-      }
-      else {
-        uVar6 = *(unsigned int *)
-                 (*(int *)(*(int *)(iVar7 + 0x14) * 4 + *(int *)(param_1 + 0x14)) + 0x30);
-      }
-      *(unsigned int *)(iVar7 + 0x14) = uVar6;
-      if (*(int *)(iVar7 + 0x38) == -1) {
-        uVar6 = 0xffffffff;
-      }
-      else {
-        uVar6 = *(unsigned int *)
-                 (*(int *)(*(int *)(iVar7 + 0x38) * 4 + *(int *)(param_1 + 0x14)) + 0x30);
-      }
-      uVar3 = uVar3 + 1;
-      *(unsigned int *)(iVar7 + 0x38) = uVar6;
-      iVar5 = iVar5 + 4;
-    } while (uVar3 < *(unsigned int *)(param_1 + 8));
+  unsigned r;
+  if (v != 0xffffffff) r = o->ents[v]->f30; else r = 0xffffffff;
+  return r;
+}
+int fn_8296D7F0(Obj_8296D7F0 *o)
+{
+  unsigned i, j;
+  for (i = 0; i < o->n1; i++) {
+    Ent_8296D7F0 *e = o->ents[i];
+    e->f8 = Map(o, e->f8);
+    e->f14 = Map(o, e->f14);
+    e->f38 = Map(o, e->f38);
   }
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0xc) != 0) {
-    iVar5 = 0;
-    do {
-      piVar1 = *(int **)(*(int *)(param_1 + 0x18) + iVar5);
-      if (*piVar1 != 0) {
-        uVar4 = 0;
-        if (piVar1[1] != 0) {
-          iVar7 = 0;
-          do {
-            iVar2 = *(int *)(iVar7 + piVar1[2]);
-            if (iVar2 == -1) {
-              uVar6 = 0xffffffff;
-            }
-            else {
-              uVar6 = *(unsigned int *)(*(int *)(iVar2 * 4 + *(int *)(param_1 + 0x14)) + 0x30);
-            }
-            uVar4 = uVar4 + 1;
-            *(unsigned int *)(iVar7 + piVar1[2]) = uVar6;
-            iVar7 = iVar7 + 4;
-          } while (uVar4 < (unsigned int)piVar1[1]);
-        }
-        uVar4 = 0;
-        if (piVar1[3] != 0) {
-          iVar7 = 0;
-          do {
-            iVar2 = *(int *)(piVar1[4] + iVar7);
-            if (iVar2 == -1) {
-              uVar6 = 0xffffffff;
-            }
-            else {
-              uVar6 = *(unsigned int *)(*(int *)(iVar2 * 4 + *(int *)(param_1 + 0x14)) + 0x30);
-            }
-            *(unsigned int *)(piVar1[4] + iVar7) = uVar6;
-            uVar4 = uVar4 + 1;
-            iVar7 = iVar7 + 4;
-          } while (uVar4 < (unsigned int)piVar1[3]);
-        }
+  for (i = 0; i < o->n2; i++) {
+    Grp_8296D7F0 *g = o->grps[i];
+    if (g->flag != 0) {
+      for (j = 0; j < g->n1; j++) {
+        g->arr1[j] = Map(o, g->arr1[j]);
       }
-      uVar3 = uVar3 + 1;
-      iVar5 = iVar5 + 4;
-    } while (uVar3 < *(unsigned int *)(param_1 + 0xc));
+      for (j = 0; j < g->n2; j++) {
+        g->arr2[j] = Map(o, g->arr2[j]);
+      }
+    }
   }
   return 0;
 }
-

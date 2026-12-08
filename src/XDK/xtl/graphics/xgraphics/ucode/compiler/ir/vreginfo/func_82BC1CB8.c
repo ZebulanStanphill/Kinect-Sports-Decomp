@@ -1,99 +1,136 @@
-extern int fn_82AB15D0();
-extern int fn_82B7BD28();
-extern int fn_82B9CD20();
-extern int fn_82BAFE48();
-extern int fn_82BC0A30();
-extern int fn_82BC13C0();
-extern int fn_82BC2958();
-extern int fn_82BC3A28();
-extern int fn_82BC43D8();
-extern int fn_82BC5538();
-extern int fn_82BC5580();
-extern unsigned int lbl_820E3514;
-extern unsigned int lbl_820E3600;
-extern unsigned int lbl_820E3800;
-extern unsigned int lbl_820E3804;
-extern unsigned int lbl_820E3808;
-extern unsigned int lbl_820E380C;
-extern unsigned int lbl_820E3810;
-extern unsigned int lbl_820E3814;
+typedef struct VRegInfo_82BC1CB8 VRegInfo_82BC1CB8;
 
+typedef struct Table_82BC1CB8 {
+    char pad0[0x18];
+    void *slots[0x23];   /* 0x18 */
+    void *users;         /* 0xa4 */
+    char padA8[0x4];
+    void *registers;     /* 0xac */
+} Table_82BC1CB8;
 
-unsigned int * fn_82BC1CB8(unsigned int *param_1,unsigned __int64 param_2,int param_3,int param_4)
+typedef struct Node_82BC1CB8 {
+    char pad0[0x1c];
+    void *value;         /* 0x1c */
+    char pad20[0x64];
+    int opcode;          /* 0x84 */
+} Node_82BC1CB8;
 
+typedef struct Compiler_82BC1CB8 {
+    char pad0[0x5ac];
+    void *arena;               /* 0x5ac */
+    char pad5b0[0x50];
+    void *state;               /* 0x600 */
+    char pad604[0x4ac];
+    Table_82BC1CB8 *table;     /* 0xab0 */
+} Compiler_82BC1CB8;
+
+typedef struct OpInfo_82BC1CB8 {
+    int unk00;
+    int unk04;
+    int op0E;    /* 0x08 */
+    int op1E;    /* 0x0c */
+    int op0C;    /* 0x10 */
+    int op1C;    /* 0x14 */
+    int op0D;    /* 0x18 */
+    int op1D;    /* 0x1c */
+} OpInfo_82BC1CB8;
+
+typedef struct SlotInfo_82BC1CB8 {
+    int slot;
+    int unk04;
+} SlotInfo_82BC1CB8;
+
+struct VRegInfo_82BC1CB8 {
+    const void *vt;
+};
+
+extern const char lbl_820E3514[];
+extern const OpInfo_82BC1CB8 lbl_820E37F8[];
+extern const SlotInfo_82BC1CB8 lbl_820E3600[];
+extern void fn_82BC13C0(VRegInfo_82BC1CB8 *self, int arg, int kind, Compiler_82BC1CB8 *compiler);
+extern unsigned int fn_82B9CD20(void *state, int *out, void (*cb)(void *, const char *, int, int, int),
+                                void *user);
+extern void fn_82B7C800(void *user, const char *format, int a, int b, int c);
+extern void fn_82AB15D0(int level, const char *format, const char *expr, const char *file, int line);
+extern void *fn_82BAFE48(void *registers, int kind);
+extern void *fn_82B7BD28(void *arena, unsigned int size);
+extern void *fn_82BC3A28(void *memory, VRegInfo_82BC1CB8 *owner, Compiler_82BC1CB8 *compiler);
+extern void fn_82BC5580(void *users, void *node);
+extern void fn_82BC5538(void *users, void *node);
+extern void fn_82BC2958(void *node, int index, void *value);
+extern void fn_82BC0A30(void *value, void *node);
+extern Node_82BC1CB8 *fn_82BC43D8(int opcode, Compiler_82BC1CB8 *compiler);
+
+#define VREG_ASSERT(e, line)                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                   \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\" \
+                "vreginfo.cpp",                                                                          \
+                line)
+
+VRegInfo_82BC1CB8 *fn_82BC1CB8(VRegInfo_82BC1CB8 *self, int arg, int kind, Compiler_82BC1CB8 *compiler)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar6;
-  unsigned __int64 uVar5;
-  int iVar7;
-  unsigned char *puVar8;
-  int aiStack_70 [28];
-  
-  fn_82BC13C0();
-  *param_1 = &lbl_820E3514;
-  iVar1 = *(int *)(param_4 + 0xab0);
-  fn_82B9CD20(*(unsigned int *)(param_4 + 0x600),aiStack_70,0xffffffff82b7c800,param_4);
-  if (param_3 == 0xc) {
-    puVar8 = &lbl_820E3808;
-LAB_82bc1d68:
-    iVar7 = *(int *)(puVar8 + aiStack_70[0] * 0x20);
-  }
-  else {
-    if (param_3 == 0xd) {
-      puVar8 = &lbl_820E3810;
-      goto LAB_82bc1d68;
-    }
-    if (param_3 == 0xe) {
-      puVar8 = &lbl_820E3800;
-      goto LAB_82bc1d68;
-    }
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820e33a8,0x2f5);
-    iVar7 = aiStack_70[0];
-  }
-  iVar3 = (*(int *)(&lbl_820E3600 + iVar7 * 8) + 6) * 4;
-  iVar7 = *(int *)(iVar3 + iVar1);
-  if (iVar7 == 0) {
-    uVar4 = fn_82BAFE48(*(unsigned int *)(iVar1 + 0xac),0xf);
-    uVar2 = *(unsigned int *)(param_4 + 0x5ac);
-    puVar6 = (unsigned int *)fn_82B7BD28(uVar2,0x3c4);
-    *puVar6 = uVar2;
-    if (puVar6 + 1 == (unsigned int *)0x0) {
-      uVar5 = 0;
-    }
-    else {
-      uVar5 = fn_82BC3A28(puVar6 + 1,param_1,param_4);
-    }
-    fn_82BC5580(*(unsigned int *)(iVar1 + 0xa4),uVar5);
-    fn_82BC2958(uVar5,0,uVar4);
-    fn_82BC0A30(uVar4,uVar5);
-    *(int *)(iVar3 + iVar1) = (int)uVar5;
-  }
-  else {
-    uVar4 = (unsigned __int64)*(unsigned int *)(iVar7 + 0x1c);
-  }
-  iVar7 = fn_82BC43D8(0x31,param_4);
-  fn_82BC2958(iVar7,1,uVar4);
-  if (param_3 == 0xc) {
-    puVar8 = &lbl_820E380C;
-  }
-  else if (param_3 == 0xd) {
-    puVar8 = &lbl_820E3814;
-  }
-  else {
-    if (param_3 != 0xe) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820e33a8,0x314);
-      goto LAB_82bc1e88;
-    }
-    puVar8 = &lbl_820E3804;
-  }
-  *(unsigned int *)(iVar7 + 0x84) = *(unsigned int *)(puVar8 + aiStack_70[0] * 0x20);
-LAB_82bc1e88:
-  fn_82BC2958(iVar7,0,param_1);
-  fn_82BC0A30(param_1,iVar7);
-  fn_82BC5538(*(unsigned int *)(iVar1 + 0xa4),iVar7);
-  return param_1;
-}
+    Table_82BC1CB8 *table;
+    int lookup;
+    int op;
+    int slot;
+    void *value;
+    Node_82BC1CB8 *node;
 
+    fn_82BC13C0(self, arg, kind, compiler);
+    self->vt = lbl_820E3514;
+    table = compiler->table;
+    fn_82B9CD20(compiler->state, &lookup, fn_82B7C800, compiler);
+    switch (kind) {
+    case 0xc:
+        op = lbl_820E37F8[lookup].op0C;
+        break;
+    case 0xd:
+        op = lbl_820E37F8[lookup].op0D;
+        break;
+    case 0xe:
+        op = lbl_820E37F8[lookup].op0E;
+        break;
+    default:
+        VREG_ASSERT(false, 0x2f5);
+        op = lookup;
+        break;
+    }
+    slot = lbl_820E3600[op].slot;
+    if (table->slots[slot] == 0) {
+        void *arena;
+        void **memory;
+        void *created;
+
+        value = fn_82BAFE48(table->registers, 0xf);
+        arena = compiler->arena;
+        memory = (void **)fn_82B7BD28(arena, 0x3c4);
+        *memory = arena;
+        created = memory + 1 != 0 ? fn_82BC3A28(memory + 1, self, compiler) : 0;
+        fn_82BC5580(table->users, created);
+        fn_82BC2958(created, 0, value);
+        fn_82BC0A30(value, created);
+        table->slots[slot] = created;
+    } else {
+        value = ((Node_82BC1CB8 *)table->slots[slot])->value;
+    }
+    node = fn_82BC43D8(0x31, compiler);
+    fn_82BC2958(node, 1, value);
+    switch (kind) {
+    case 0xc:
+        node->opcode = lbl_820E37F8[lookup].op1C;
+        break;
+    case 0xd:
+        node->opcode = lbl_820E37F8[lookup].op1D;
+        break;
+    case 0xe:
+        node->opcode = lbl_820E37F8[lookup].op1E;
+        break;
+    default:
+        VREG_ASSERT(false, 0x314);
+        break;
+    }
+    fn_82BC2958(node, 0, self);
+    fn_82BC0A30(self, node);
+    fn_82BC5538(table->users, node);
+    return self;
+}

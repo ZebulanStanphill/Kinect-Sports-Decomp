@@ -1,133 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+// Normalised half vector of two negated float3 directions (XMLoadFloat3 / XMVector3Normalize /
+// XMStoreFloat3 shapes, fn_82810B78 inlined); a zero sum is copied as it is.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82810C98(unsigned int r3, unsigned int r4, unsigned int r5)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+void __stvewx(__vector4 v, void *base, int offset);
+
+typedef struct Float3_82810C98 {
+    float x, y, z;
+} Float3_82810C98;
+
+static __forceinline __vector4 LoadFloat3(const Float3_82810C98 *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f11, f12, f13;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 vl, vr;
 
-    r11 = ((unsigned int)stack) + (-80);
-    f0 = (double)(*(const float *)((r3)));
-    f13 = (double)(*(const float *)(((char *)(r3) + (4))));
-    f0 = (-f0);
-    f12 = (double)(*(const float *)(((char *)(r3) + (8))));
-    f13 = (-f13);
-    f12 = (-f12);
-    *(float *)((stack + (-80))) = (float)(f0);
-    *(float *)((stack + (-76))) = (float)(f13);
-    r9 = 12;
-    *(float *)((stack + (-72))) = (float)(f12);
-    r10 = ((unsigned int)stack) + (-80);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vspltisw(0x1);
-    v9 = __vspltisw(0x0);
-    f0 = (double)(*(const float *)(((char *)(r4) + (4))));
-    f0 = (-f0);
-    *(float *)((stack + (-60))) = (float)(f0);
-    r8 = ((unsigned int)stack) + (-80);
-    f0 = (double)(*(const float *)((r4)));
-    v12 = __lvrx((const void *)(r9), (int)(r10));
-    v12 = __vsldoi(v12, v12, 4);
-    v6 = __vor(v0, v12);
-    v0 = __vcfsx(v13, 0x1);
-    r10 = 4;
-    f13 = (double)(*(const float *)(((char *)(r4) + (8))));
-    r7 = ((unsigned int)stack) + (-80);
-    f13 = (-f13);
-    r11 = 8;
-    f0 = (-f0);
-    v11 = __vmsum3fp(v6, v6);
-    r6 = ((unsigned int)stack) + (-80);
-    r4 = ((unsigned int)stack) + (-64);
-    *(float *)((stack + (-56))) = (float)(f13);
-    *(float *)((stack + (-64))) = (float)(f0);
-    r3 = ((unsigned int)stack) + (-64);
-    r31 = ((unsigned int)stack) + (-64);
-    r30 = ((unsigned int)stack) + (-64);
-    r29 = ((unsigned int)stack) + (-64);
-    v13 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v0);
-    v7 = __vcmpeqfp(v11, v9);
-    v11 = __vmulfp(v13, v13);
-    v8 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v8, v13);
-    v13 = __vmulfp(v6, v13);
-    v12 = __vsel(v13, v10, v7);
-    v13 = __vspltw(v12, 0x0);
-    v11 = __vspltw(v12, 0x1);
-    v12 = __vspltw(v12, 0x2);
-    __stvewx(v13, (void *)(r8), (int)(0));
-    __stvewx(v11, (void *)(r7), (int)(4));
-    __stvewx(v12, (void *)(r6), (int)(8));
-    v13 = __lvlx((const void *)(r4), (int)(0));
-    v12 = __lvrx((const void *)(r9), (int)(r3));
-    v12 = __vsldoi(v12, v12, 4);
-    v6 = __vor(v13, v12);
-    v11 = __vmsum3fp(v6, v6);
-    v13 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v0);
-    v7 = __vcmpeqfp(v11, v9);
-    v11 = __vmulfp(v13, v13);
-    v8 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v8, v13);
-    v13 = __vmulfp(v6, v13);
-    v12 = __vsel(v13, v10, v7);
-    v13 = __vspltw(v12, 0x0);
-    v11 = __vspltw(v12, 0x1);
-    v12 = __vspltw(v12, 0x2);
-    __stvewx(v13, (void *)(r31), (int)(0));
-    __stvewx(v11, (void *)(r30), (int)(4));
-    __stvewx(v12, (void *)(r29), (int)(8));
-    f0 = (double)(*(const float *)((stack + (-72))));
-    f11 = (double)(*(const float *)((stack + (-56))));
-    f12 = (double)(*(const float *)((stack + (-60))));
-    f13 = (double)(*(const float *)((stack + (-76))));
-    f13 = (double)(float)(f12 + f13);
-    f12 = (double)(float)(f11 + f0);
-    f11 = (double)(*(const float *)((stack + (-64))));
-    f0 = (double)(*(const float *)((stack + (-80))));
-    *(float *)((stack + (-56))) = (float)(f12);
-    f0 = (double)(float)(f11 + f0);
-    f12 = (double)(float)(f12 * f12);
-    *(float *)((stack + (-64))) = (float)(f0);
-    *(float *)((stack + (-60))) = (float)(f13);
-    f0 = (double)(float)(f0 * f0 + f12);
-    f0 = (double)(float)(f13 * f13 + f0);
-    if (((f0) <= (f11))) goto L_82810E70;
-    r8 = ((unsigned int)stack) + (-64);
-    r7 = ((unsigned int)stack) + (-64);
-    v13 = __lvrx((const void *)(r9), (int)(r8));
-    v12 = __lvlx((const void *)(r7), (int)(0));
-    v13 = __vsldoi(v13, v13, 4);
-    v8 = __vor(v12, v13);
-    v11 = __vmsum3fp(v8, v8);
-    v13 = __vrsqrtefp(v11);
-    v12 = v11;
-    v10 = __vmulfp(v11, v0);
-    v9 = __vcmpeqfp(v11, v9);
-    v11 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v10, v11, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v12, v9);
-    v0 = __vspltw(v13, 0x0);
-    v12 = __vspltw(v13, 0x1);
-    v13 = __vspltw(v13, 0x2);
-    __stvewx(v0, (void *)(r5), (int)(0));
-    __stvewx(v12, (void *)(r5), (int)(4));
-    __stvewx(v13, (void *)(r5), (int)(8));
-    goto L_82810E88;
-L_82810E70:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (-64))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (-60))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (-56))));
-    *(unsigned int *)((r5)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r5) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r5) + (8))) = (unsigned int)(r9);
-L_82810E88:
-    return;
+    vr = __lvrx(src, 12);
+    vl = __lvlx(src, 0);
+    vr = __vsldoi(vr, vr, 1 << 2);
+    return __vor(vl, vr);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline void StoreFloat3(Float3_82810C98 *dst, __vector4 v)
+{
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    __stvewx(x, dst, 0);
+    __stvewx(y, dst, 4);
+    __stvewx(z, dst, 8);
+}
+
+static __forceinline void NormalizeFloat3(const Float3_82810C98 *src, Float3_82810C98 *dst)
+{
+    __vector4 v = LoadFloat3(src);
+    v = Normalize3(v);
+    StoreFloat3(dst, v);
+}
+
+void fn_82810C98(const Float3_82810C98 *a, const Float3_82810C98 *b, Float3_82810C98 *out)
+{
+    Float3_82810C98 na, nb;
+
+    na.x = -a->x;
+    na.y = -a->y;
+    na.z = -a->z;
+    nb.y = -b->y;
+    nb.x = -b->x;
+    nb.z = -b->z;
+    NormalizeFloat3(&na, &na);
+    NormalizeFloat3(&nb, &nb);
+    na.z = nb.z + na.z;
+    na.x = nb.x + na.x;
+    na.y = nb.y + na.y;
+    if (na.z * na.z + na.x * na.x + na.y * na.y > 0.0f)
+        NormalizeFloat3(&na, out);
+    else
+        *out = na;
 }

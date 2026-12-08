@@ -1,59 +1,50 @@
-extern int fn_82A2B798();
-extern unsigned int iStack_48;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_42;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct {
+    unsigned int arg1;
+    unsigned int arg2;
+    int count;
+    unsigned short arg4;
+    unsigned short arg5;
+    unsigned int arg6;
+    unsigned int arg7;
+    unsigned int size;
+    unsigned int *out;
+} IoReq_82CE1A58;
 
+extern int XMsgStartIORequest(unsigned int app, unsigned int msg, void *overlapped,
+                              void *buf, unsigned int size);
+extern int fn_82A2B798(void);
 
-unsigned __int64 fn_82CE1A58(unsigned int param_1,unsigned int param_2,int param_3,unsigned short param_4,
-                       unsigned short param_5,unsigned int param_6,unsigned int param_7,unsigned int *param_8)
-
+unsigned int fn_82CE1A58(unsigned int arg1, unsigned int arg2, int count, unsigned short arg4,
+                         unsigned short arg5, unsigned int arg6, unsigned int arg7,
+                         unsigned int *size, unsigned int *out, void *overlapped)
 {
-  int iVar2;
-  __int64 lVar1;
-  unsigned int uVar3;
-  unsigned int *in_stack_00000054;
-  int in_stack_0000005c;
-  struct { unsigned int first; unsigned int second; } stack_pair_50;
+    unsigned int needed;
+    int hr;
+    IoReq_82CE1A58 req;
 
-  int iStack_48;
-  unsigned short uStack_44;
-  unsigned short uStack_42;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int *puStack_34;
-  
-  uVar3 = param_3 * 0x52e + 8;
-  if ((uVar3 <= *param_8) && (in_stack_00000054 != (unsigned int *)0x0)) {
-    puStack_34 = in_stack_00000054;
-    *in_stack_00000054 = 0;
-    in_stack_00000054[1] = 0;
-    uStack_38 = *param_8;
-    stack_pair_50.first = param_1;
-    stack_pair_50.second = param_2;
-    iStack_48 = param_3;
-    uStack_44 = param_4;
-    uStack_42 = param_5;
-    uStack_40 = param_6;
-    uStack_3c = param_7;
-    iVar2 = XMsgStartIORequest(0xfb,0xb0016,in_stack_0000005c,&stack_pair_50.first,0x20);
-    if (-1 < iVar2) {
-      if (in_stack_0000005c == 0) {
-        lVar1 = fn_82A2B798();
-        return -(unsigned __int64)(lVar1 != 0) & 0x65b;
-      }
-      return 0x3e5;
+    needed = count * 0x52e + 8;
+    if (*size >= needed && out != 0) {
+        req.arg1 = arg1;
+        req.arg2 = arg2;
+        req.count = count;
+        req.arg4 = arg4;
+        req.arg5 = arg5;
+        req.arg6 = arg6;
+        req.arg7 = arg7;
+        req.size = *size;
+        req.out = out;
+        out[0] = 0;
+        out[1] = 0;
+        hr = XMsgStartIORequest(0xfb, 0xb0016, overlapped, &req, 0x20);
+        if (hr < 0) {
+            if (hr != (int)0x80155207)
+                return 0x65b;
+        } else if (overlapped == 0) {
+            return fn_82A2B798() != 0 ? 0x65b : 0;
+        } else {
+            return 0x3e5;
+        }
     }
-    if (iVar2 != -0x7feaadf9) {
-      return 0x65b;
-    }
-  }
-  *param_8 = uVar3;
-  return 0x7a;
+    *size = needed;
+    return 0x7a;
 }
-

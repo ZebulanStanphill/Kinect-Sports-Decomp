@@ -1,91 +1,68 @@
-void fn_83022C08(unsigned int *param_1)
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Pose_83022C08 {
+    float *data;
+    char pad04[8];
+    unsigned short count;
+    float coefficients[14];
+} Pose_83022C08;
+
+typedef struct Blend_83022C08 {
+    Pose_83022C08 *source;
+    char pad04[4];
+    unsigned short frames;
+    char pad0a[2];
+    float weight;
+} Blend_83022C08;
+
+void fn_83022C08(Blend_83022C08 *blend, const Pose_83022C08 *pose)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float *pfVar9;
-  int in_r0;
-  int iVar10;
-  unsigned __int64 uVar11;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs37 [16];
-  unsigned char in_vs38 [16];
-  unsigned char in_vs39 [16];
-  unsigned char in_vs40 [16];
-  unsigned char in_vs42 [16];
-  unsigned char in_vs43 [16];
-  float in_register_000103a0;
-  float in_register_000103a4;
-  float in_register_000103a8;
-  float in_vr58;
-  float in_register_000103b0;
-  float in_register_000103b4;
-  float in_register_000103b8;
-  float in_vr59;
-  float in_register_000103c0;
-  float in_register_000103c4;
-  float in_register_000103c8;
-  float in_vr60;
-  float in_register_000103d0;
-  float in_register_000103d4;
-  float in_register_000103d8;
-  float in_vr61;
-  float in_register_000103e0;
-  float in_register_000103e4;
-  float in_register_000103e8;
-  float in_vr62;
-  float in_register_000103f0;
-  float in_register_000103f4;
-  float in_register_000103f8;
-  float in_vr63;
-  
-  uVar11 = (unsigned __int64)(*(unsigned short *)(param_1 + 2) >> 2);
-  iVar10 = *(int *)*param_1;
-  if (uVar11 == 0) {
-    return;
-  }
-  altv207_13(in_vs32,in_vs40);
-  altv207_13(in_vs32,in_vs39);
-  altv207_13(in_vs32,in_vs38);
-  altv207_13(in_vs32,in_vs37);
-  do {
-    altv207_13(in_vs32,in_vs43);
-    altv207_13(in_vs32,in_vs42);
-    fVar1 = in_register_000103b0 * in_register_000103f0;
-    fVar3 = in_register_000103b4 * in_register_000103f4;
-    fVar5 = in_register_000103b8 * in_register_000103f8;
-    fVar7 = in_vr59 * in_vr63;
-    fVar2 = in_register_000103a0 * in_register_000103e0;
-    fVar4 = in_register_000103a4 * in_register_000103e4;
-    fVar6 = in_register_000103a8 * in_register_000103e8;
-    fVar8 = in_vr58 * in_vr62;
-    in_register_000103f0 = in_register_000103f0 + in_register_000103d0;
-    in_register_000103f4 = in_register_000103f4 + in_register_000103d4;
-    in_register_000103f8 = in_register_000103f8 + in_register_000103d8;
-    in_vr63 = in_vr63 + in_vr61;
-    in_register_000103e0 = in_register_000103e0 + in_register_000103c0;
-    in_register_000103e4 = in_register_000103e4 + in_register_000103c4;
-    in_register_000103e8 = in_register_000103e8 + in_register_000103c8;
-    in_vr62 = in_vr62 + in_vr60;
-    pfVar9 = (float *)(in_r0 + iVar10 & 0xfffffff0);
-    *pfVar9 = fVar1;
-    pfVar9[1] = fVar2;
-    pfVar9[2] = fVar3;
-    pfVar9[3] = fVar4;
-    pfVar9 = (float *)(in_r0 + iVar10 + 0x10 & 0xfffffff0);
-    *pfVar9 = fVar5;
-    pfVar9[1] = fVar6;
-    pfVar9[2] = fVar7;
-    pfVar9[3] = fVar8;
-    iVar10 = iVar10 + 0x20;
-    uVar11 = uVar11 - 1;
-  } while (uVar11 != 0);
-  return;
-}
+    float base0;
+    float base1;
+    float step0;
+    float step1;
+    __vector4 cur0;
+    __vector4 cur1;
+    __vector4 inc0;
+    __vector4 inc1;
+    __vector4 a;
+    __vector4 b;
+    const __vector4 *left;
+    const __vector4 *right;
+    __vector4 *out;
+    unsigned int n;
+    unsigned int i;
 
+    base0 = pose->coefficients[8];
+    base1 = pose->coefficients[9];
+    step0 = (pose->coefficients[0] - base0) * blend->weight;
+    step1 = (pose->coefficients[1] - base1) * blend->weight;
+    out = (__vector4 *)blend->source->data;
+    left = (const __vector4 *)pose->data;
+    right = (const __vector4 *)(pose->data + pose->count);
+    n = blend->frames >> 2;
+    cur0.x = base0;
+    cur0.y = pose->coefficients[8] + step0;
+    cur0.z = base0 + step0 * 2.0f;
+    cur0.w = base0 + step0 * 3.0f;
+    cur1.x = base1;
+    cur1.y = pose->coefficients[9] + step1;
+    cur1.z = base1 + step1 * 2.0f;
+    cur1.w = base1 + step1 * 3.0f;
+    inc0.x = step0 * 4.0f;
+    inc0.y = step0 * 4.0f;
+    inc0.z = step0 * 4.0f;
+    inc0.w = step0 * 4.0f;
+    inc1.x = step1 * 4.0f;
+    inc1.y = step1 * 4.0f;
+    inc1.z = step1 * 4.0f;
+    inc1.w = step1 * 4.0f;
+    for (i = 0; i < n; i++) {
+        a = __vmulfp(*left++, cur0);
+        b = __vmulfp(*right++, cur1);
+        cur0 = __vaddfp(cur0, inc0);
+        cur1 = __vaddfp(cur1, inc1);
+        *out++ = __vmrghw(a, b);
+        *out++ = __vmrglw(a, b);
+    }
+}

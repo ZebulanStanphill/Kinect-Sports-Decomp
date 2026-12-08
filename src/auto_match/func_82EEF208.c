@@ -1,37 +1,63 @@
-extern int fn_82EEDA80();
-extern int fn_82EEDD60();
-extern int fn_82EEE258();
-extern int fn_82F41920();
+typedef struct Object_82EEF208 Object_82EEF208;
 
+typedef struct VTable_82EEF208 {
+    void *padding[9];
+    int (*set)(Object_82EEF208 *, unsigned int, void *); // 0x24
+} VTable_82EEF208;
 
-__int64 fn_82EEF208(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,
-                      int param_5,__int64 param_6)
+struct Object_82EEF208 {
+    VTable_82EEF208 *vtable; // 0x00
+    char padding[0x6c];
+    unsigned int count; // 0x70
+};
 
+extern int fn_82EEDD60(Object_82EEF208 *, unsigned int, unsigned int, void **, unsigned int *, int, int);
+extern void fn_82F41920(void *);
+extern int fn_82EEDA80(void *, unsigned int);
+extern int fn_82EEE258(Object_82EEF208 *, void *);
+
+typedef struct Array_82EEF208 {
+    char padding[0x68];
+    unsigned int count;
+} Array_82EEF208;
+
+static __forceinline void RemoveOne(Array_82EEF208 *array, unsigned int index)
 {
-  __int64 lVar1;
-  int iVar2;
-  
-  lVar1 = fn_82EEDD60();
-  if (-1 < lVar1) {
-    fn_82F41920(*param_4);
-    lVar1 = (**(int (***)())(*param_1 + 0x24))
-                      (param_1,-(unsigned __int64)(param_6 != 0) & 0x20000 | 0x800,*param_4);
-    if (-1 < lVar1) {
-      if ((int)lVar1 == 0) {
-        if (((param_5 != 0) && (param_1[0x1c] != 0)) &&
-           (iVar2 = fn_82EEDA80(param_1 + 2,0), -1 < iVar2)) {
-          param_1[0x1c] = param_1[0x1c] + -1;
+    unsigned int i;
+    unsigned int copiedIndex = index;
+    if (copiedIndex + 1 <= array->count) {
+        for (i = 0; i < 1; i++) {
+            if (fn_82EEDA80(array, copiedIndex) < 0) {
+                break;
+            }
+            array->count--;
         }
-        lVar1 = fn_82EEE258(param_1,*param_4);
-        if (-1 < lVar1) {
-          fn_82F41920(*param_4);
-        }
-      }
-      else {
-        lVar1 = -0x7fffbffb;
-      }
     }
-  }
-  return lVar1;
 }
 
+int fn_82EEF208(Object_82EEF208 *self, unsigned int first, unsigned int second, void **out, int remove,
+                int mode)
+{
+    unsigned int index;
+    int result;
+    index = 0;
+    result = fn_82EEDD60(self, first, second, out, &index, 0, mode);
+    if (result >= 0) {
+        fn_82F41920(*out);
+        result = self->vtable->set(self, (mode ? 0x20000 : 0) | 0x800, *out);
+        if (result >= 0) {
+            if (result != 0) {
+                result = 0x80004005;
+            } else {
+                if (remove) {
+                    RemoveOne((Array_82EEF208 *)((char *)self + 8), index);
+                }
+                result = fn_82EEE258(self, *out);
+                if (result >= 0) {
+                    fn_82F41920(*out);
+                }
+            }
+        }
+    }
+    return result;
+}

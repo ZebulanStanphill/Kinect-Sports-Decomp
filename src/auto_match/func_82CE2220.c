@@ -1,73 +1,80 @@
-extern int fn_82A1E658();
-extern int fn_82F68CC0();
-extern int fn_831430CC();
-extern int fn_831430EC();
-extern unsigned int iStack_50;
+typedef struct EnumData_82CE2220 {
+    char name[0xc8];   /* 0x0 */
+    unsigned int pos;  /* 0xc8 */
+    unsigned int size; /* 0xcc */
+    void *buffer;      /* 0xd0 */
+} EnumData_82CE2220;
 
+extern unsigned int strlen(const char *text);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern unsigned int XamCreateEnumeratorHandle(unsigned int user, unsigned int app, unsigned int openMessage,
+                                              unsigned int closeMessage, unsigned int extraSize,
+                                              unsigned int count, unsigned int flags, void **handle);
+extern unsigned int XamGetPrivateEnumStructureFromHandle(void *handle, void **data);
+extern int XamAlloc(unsigned int flags, unsigned int size, void **buffer);
+extern void fn_82A1E658(void *handle);
+extern void ObDereferenceObject(void *object);
 
-__int64 fn_82CE2220(char *param_1,unsigned __int64 param_2,int *param_3,int *param_4)
-
+unsigned int fn_82CE2220(const char *name, unsigned int count, unsigned int *bufferSize, void **out)
 {
-  char cVar1;
-  int iVar2;
-  __int64 lVar3;
-  int iVar4;
-  char *pcVar5;
-  int iStack_50;
-  int aiStack_4c [19];
-  
-  aiStack_4c[0] = 0;
-  iStack_50 = 0;
-  pcVar5 = param_1;
-  if (param_1 == (char *)0x0) {
-    pcVar5 = (char *)0x0;
-  }
-  else {
-    do {
-      cVar1 = *pcVar5;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 != '\0');
-    pcVar5 = pcVar5 + (-1 - (int)param_1);
-    if ((char *)0xc7 < pcVar5) {
-      return 0x57;
-    }
-  }
-  if ((((param_2 & 0xffffffff) == 0) || (1000 < (param_2 & 0xffffffff))) || (param_4 == (int *)0x0))
-  {
-    return 0x57;
-  }
-  lVar3 = fn_831430CC(0xffffffffffffffff,0xfc,0x58039,0x5803a,0xd4,param_2,0,&iStack_50);
-  if ((lVar3 == 0) &&
-     (lVar3 = fn_831430EC(iStack_50,aiStack_4c), iVar2 = aiStack_4c[0], lVar3 == 0)) {
-    if (param_3 != (int *)0x0) {
-      *param_3 = (int)param_2 * 0xd0;
-    }
-    iVar4 = aiStack_4c[0] + 0x18;
-    if (pcVar5 != (char *)0x0) {
-      fn_82F68CC0(iVar4,param_1,pcVar5);
-    }
-    pcVar5[iVar4] = '\0';
-    *(unsigned int *)(iVar2 + 0xe0) = 0;
-    lVar3 = param_2 * 0xd7 + 8;
-    *(int *)(iVar2 + 0xe4) = (int)lVar3;
-    iVar4 = XamAlloc(0x18000000,lVar3,iVar2 + 0xe8);
-    iVar2 = iStack_50;
-    if (iVar4 < 0) {
-      lVar3 = 8;
-    }
-    else {
-      lVar3 = 0;
-      iStack_50 = 0;
-      *param_4 = iVar2;
-    }
-  }
-  if (iStack_50 != 0) {
-    fn_82A1E658();
-  }
-  if (aiStack_4c[0] != 0) {
-    ObDereferenceObject();
-    return lVar3;
-  }
-  return lVar3;
-}
+    void *privateData;
+    void *handle;
+    unsigned int length;
+    unsigned int result;
+    EnumData_82CE2220 *data;
 
+    privateData = 0;
+    handle = 0;
+    if (name != 0) {
+        length = strlen(name);
+        if (length > 0xc7) {
+            result = 0x57;
+            goto cleanup;
+        }
+    } else {
+        length = 0;
+    }
+    if (count == 0) {
+        result = 0x57;
+        goto cleanup;
+    }
+    if (count > 1000) {
+        result = 0x57;
+        goto cleanup;
+    }
+    if (out == 0) {
+        result = 0x57;
+        goto cleanup;
+    }
+    result = XamCreateEnumeratorHandle(0xffffffff, 0xfc, 0x58039, 0x5803a, 0xd4, count, 0, &handle);
+    if (result == 0) {
+        result = XamGetPrivateEnumStructureFromHandle(handle, &privateData);
+        if (result == 0) {
+            if (bufferSize != 0) {
+                *bufferSize = count * 0xd0;
+            }
+            data = (EnumData_82CE2220 *)((char *)privateData + 0x18);
+            if (length != 0) {
+                memcpy(data->name, name, length);
+            }
+            data->name[length] = 0;
+            data->pos = 0;
+            data->size = count * 0xd7 + 8;
+            if (XamAlloc(0x18000000, data->size, &data->buffer) < 0) {
+                result = 8;
+            } else {
+                result = 0;
+                *out = handle;
+                handle = 0;
+            }
+        }
+    }
+cleanup:
+    if (handle != 0) {
+        fn_82A1E658(handle);
+    }
+    if (privateData != 0) {
+        ObDereferenceObject(privateData);
+    }
+    return result;
+}

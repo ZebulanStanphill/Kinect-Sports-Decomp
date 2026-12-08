@@ -1,55 +1,51 @@
-extern int fn_82F65350();
+typedef struct Entry_82FAE648 {
+    int field0; /* 0x0 */
+    int offset; /* 0x4 */
+} Entry_82FAE648;
 
+typedef struct Table_82FAE648 {
+    char pad0[0xa0];
+    Entry_82FAE648 *begin; /* 0xa0 */
+    Entry_82FAE648 *end;   /* 0xa4 */
+} Table_82FAE648;
 
-unsigned __int64 fn_82FAE648(int param_1,int param_2,int param_3,int *param_4)
+typedef struct Header_82FAE648 {
+    char pad0[0x14];
+    unsigned short flags; /* 0x14 */
+} Header_82FAE648;
 
+extern int fn_82F65350(void);
+
+int fn_82FAE648(Table_82FAE648 *table, Header_82FAE648 *header, int index, int *out)
 {
-  unsigned int uVar1;
-  unsigned short uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  uVar2 = *(unsigned short *)(param_2 + 0x14) >> 0xd;
-  if (uVar2 < 4) {
-    if (uVar2 != 0) {
-      if (uVar2 == 1) {
-        if (param_3 < *(int *)(*(int *)(param_1 + 0xa4) + -4) -
-                      *(int *)(*(int *)(param_1 + 0xa0) + 4)) {
-          *param_4 = param_3;
-          return 1;
-        }
-        goto LAB_82fae770;
-      }
-      if (uVar2 == 2) {
-        uVar5 = (__int64)(*(int *)(param_1 + 0xa4) - *(int *)(param_1 + 0xa0) >> 3) - 1;
-        uVar3 = fn_82F65350();
-        trapWord(6,uVar5,0);
-        *param_4 = *(int *)((int)((uVar3 - (__int64)
-                                           (int)((uVar3 & 0xffffffff) / (uVar5 & 0xffffffff)) *
-                                           (__int64)(int)uVar5 & 0xffffffff) << 3) +
-                            *(int *)(param_1 + 0xa0) + 4) - *(int *)(*(int *)(param_1 + 0xa0) + 4);
-        return 1;
-      }
-      uVar1 = *(int *)(param_1 + 0xa4) - *(int *)(param_1 + 0xa0) >> 3;
-      if (2 < uVar1) {
-        uVar3 = fn_82F65350();
-        uVar5 = (__int64)(int)uVar1 - 2;
-        trapWord(6,uVar5,0);
-        *param_4 = *(int *)((int)(((uVar3 - (__int64)
-                                            (int)((uVar3 & 0xffffffff) / (uVar5 & 0xffffffff)) *
-                                            (__int64)(int)uVar5) + 1 & 0xffffffff) << 3) +
-                            *(int *)(param_1 + 0xa0) + 4) - *(int *)(*(int *)(param_1 + 0xa0) + 4);
-        return 1;
-      }
-    }
-    uVar4 = 1;
-    *param_4 = 0;
-  }
-  else {
-LAB_82fae770:
-    uVar4 = 2;
-  }
-  return uVar4;
-}
+    unsigned int count;
+    unsigned int pick;
 
+    switch (header->flags >> 13) {
+    case 0:
+        break;
+    case 1:
+        if (index < table->end[-1].offset - table->begin[0].offset) {
+            *out = index;
+            return 1;
+        }
+        return 2;
+    case 2:
+        count = table->end - table->begin - 1;
+        pick = fn_82F65350() % count;
+        *out = table->begin[pick].offset - table->begin[0].offset;
+        return 1;
+    case 3:
+        count = table->end - table->begin;
+        if (count > 2) {
+            pick = fn_82F65350() % (count - 2) + 1;
+            *out = table->begin[pick].offset - table->begin[0].offset;
+            return 1;
+        }
+        break;
+    default:
+        return 2;
+    }
+    *out = 0;
+    return 1;
+}

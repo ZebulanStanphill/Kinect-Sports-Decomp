@@ -1,101 +1,107 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Point_826F9DF8 {
+    float x;
+    float y;
+} Point_826F9DF8;
 
-extern void fn_8268CC00();
-extern int fn_8268D008();
-extern void fn_8269A240();
+typedef struct Matrix_826F9DF8 {
+    float values[6];
+} Matrix_826F9DF8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Bounds_826F9DF8 {
+    Point_826F9DF8 minimum;
+    Point_826F9DF8 maximum;
+} Bounds_826F9DF8;
 
-undefined8
-fn_826F9DF8(double param_1,double param_2,int param_3,undefined8 param_4,undefined8 param_5,
-           uint param_6)
+typedef struct Object_826F9DF8 Object_826F9DF8;
 
+typedef struct Vtable_826F9DF8 {
+    void *slot0[10];
+    void (*bounds)(Bounds_826F9DF8 *, Object_826F9DF8 *, const Matrix_826F9DF8 *); /* 0x28 */
+    void *slot2c;
+    unsigned char (*test)(Object_826F9DF8 *, const Point_826F9DF8 *, unsigned int); /* 0x30 */
+    /* 0x34 */
+    unsigned int (*testExact)(Object_826F9DF8 *, const Point_826F9DF8 *, unsigned int, unsigned int);
+} Vtable_826F9DF8;
+
+struct Object_826F9DF8 {
+    const Vtable_826F9DF8 *vtable;
+};
+
+typedef struct Entry_826F9DF8 {
+    unsigned int unused;
+    Object_826F9DF8 *object; /* 0x04 */
+} Entry_826F9DF8;
+
+typedef struct State_826F9DF8 {
+    unsigned char padding0[0x5c];
+    const Entry_826F9DF8 *entries; /* 0x5c */
+    unsigned int count;            /* 0x60 */
+    unsigned char padding1[0x4c];
+    float scaleX;  /* 0xb0 */
+    float scaleY;  /* 0xb4 */
+    float offsetX; /* 0xb8 */
+    float offsetY; /* 0xbc */
+} State_826F9DF8;
+
+extern void fn_8268CC00(Matrix_826F9DF8 *);
+extern void fn_8268D008(const Matrix_826F9DF8 *, Point_826F9DF8 *, const Point_826F9DF8 *);
+extern void fn_8269A240(Object_826F9DF8 *, Matrix_826F9DF8 *);
+
+unsigned char fn_826F9DF8(State_826F9DF8 *state, float x, float y, unsigned int mode)
 {
-  int *piVar1;
-  bool bVar2;
-  uint uVar3;
-  undefined8 uVar4;
-  int iVar5;
-  ulonglong uVar6;
-  double dVar7;
-  double dVar8;
-  float fStack_a0;
-  float fStack_9c;
-  float fStack_98;
-  float fStack_94;
-  float fStack_90;
-  float fStack_8c;
-  float fStack_88;
-  float fStack_84;
-  undefined1 auStack_80 [32];
-  undefined1 auStack_60 [48];
-  
-  uVar6 = (ulonglong)*(uint *)(param_3 + 0x60);
-  if (uVar6 != 0) {
-    iVar5 = *(uint *)(param_3 + 0x60) << 3;
-    dVar8 = (double)((float)((double)*(float *)(param_3 + 0xb0) * param_1 +
-                            (double)*(float *)(param_3 + 0xb8)) * 20.0);
-    dVar7 = (double)((float)((double)*(float *)(param_3 + 0xb4) * param_2 +
-                            (double)*(float *)(param_3 + 0xbc)) * 20.0);
-    do {
-      piVar1 = *(int **)(*(int *)(param_3 + 0x5c) + iVar5 + -4);
-      fn_8268CC00(auStack_60);
-      (**(code **)(*piVar1 + 0x28))(&fStack_90,piVar1,auStack_60);
-      fStack_98 = (float)dVar8;
-      fStack_94 = (float)dVar7;
-      fn_8268CC00(auStack_80);
-      fn_8269A240(piVar1,auStack_80);
-      fn_8268D008(auStack_80,&fStack_a0,&fStack_98);
-      if ((((fStack_88 < fStack_a0) || (fStack_a0 < fStack_90)) || (fStack_84 < fStack_9c)) ||
-         (bVar2 = true, fStack_9c < fStack_8c)) {
-        bVar2 = false;
-      }
-      if (bVar2) {
-        if (param_6 == 0) {
-          uVar4 = 0;
-LAB_826f9f44:
-          uVar3 = (**(code **)(*piVar1 + 0x30))(piVar1,&fStack_a0,uVar4);
-          uVar3 = uVar3 & 0xff;
-        }
-        else {
-          if (param_6 == 1) {
-            uVar4 = 1;
-            goto LAB_826f9f44;
-          }
-          if (2 < param_6) {
-            if (param_6 != 3) goto LAB_826f9f64;
-            uVar4 = 3;
-            goto LAB_826f9f44;
-          }
-          uVar3 = (**(code **)(*piVar1 + 0x34))(piVar1,&fStack_a0,0,0);
-        }
-        if (uVar3 != 0) {
-          return 1;
-        }
-      }
-LAB_826f9f64:
-      uVar6 = uVar6 - 1;
-      iVar5 = iVar5 + -8;
-    } while (uVar6 != 0);
-  }
-  return 0;
+    float transformedX = state->scaleX * x + state->offsetX;
+    float transformedY = state->scaleY * y + state->offsetY;
+    unsigned int count = state->count;
+
+    if (count != 0) {
+        unsigned int bytes = count * sizeof(Entry_826F9DF8);
+        float testX = transformedX * 20.0f;
+        float testY = transformedY * 20.0f;
+
+        do {
+            Point_826F9DF8 local;
+            Point_826F9DF8 test;
+            Bounds_826F9DF8 bounds;
+            Matrix_826F9DF8 inverse;
+            Matrix_826F9DF8 identity;
+            const Entry_826F9DF8 *end = (const Entry_826F9DF8 *)((const char *)state->entries + bytes);
+            Object_826F9DF8 *object = (end - 1)->object;
+            unsigned char inside;
+            unsigned int testMode;
+
+            fn_8268CC00(&identity);
+            object->vtable->bounds(&bounds, object, &identity);
+            test.x = testX;
+            test.y = testY;
+            fn_8268CC00(&inverse);
+            fn_8269A240(object, &inverse);
+            fn_8268D008(&inverse, &local, &test);
+            inside = local.x <= bounds.maximum.x && local.x >= bounds.minimum.x &&
+                     local.y <= bounds.maximum.y && local.y >= bounds.minimum.y;
+            if (inside) {
+                switch (mode) {
+                case 2:
+                    if (object->vtable->testExact(object, &local, 0, 0) != 0) {
+                        return 1;
+                    }
+                    break;
+                case 3:
+                    testMode = 3;
+                    goto testBounds;
+                case 1:
+                    testMode = 1;
+                    goto testBounds;
+                case 0:
+                    testMode = 0;
+                testBounds:
+                    if (object->vtable->test(object, &local, testMode) != 0) {
+                        return 1;
+                    }
+                    break;
+                }
+            }
+            bytes -= sizeof(Entry_826F9DF8);
+        } while (--count != 0);
+    }
+    return 0;
 }

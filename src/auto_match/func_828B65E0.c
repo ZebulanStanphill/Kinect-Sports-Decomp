@@ -1,57 +1,52 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Job_828B65E0 {
+    char pad0[8];
+    int pending;
+} Job_828B65E0;
 
-extern void fn_828ED508();
-extern void fn_828EF918();
+struct Task_828B65E0;
+typedef struct VT_828B65E0 {
+    void *f0;
+    unsigned char (*IsReady)(struct Task_828B65E0 *self);
+} VT_828B65E0;
 
-undefined8 fn_828B65E0(int *param_1)
+typedef struct Task_828B65E0 {
+    VT_828B65E0 *vt;
+    char pad4[0x1c];
+    int state;
+    int f24;
+    char pad28[0x10];
+    char buf38[8];
+    int f40;
+    int f44;
+    int f48;
+    unsigned char mode;
+    char pad4d[3];
+    Job_828B65E0 *job;
+} Task_828B65E0;
 
+extern void fn_828ED508(Job_828B65E0 *job, int a, int b, int c, int d);
+extern void fn_828EF918(Job_828B65E0 *job, int b, void *buf);
+static __forceinline unsigned char IsIdle(Task_828B65E0 *self)
 {
-  bool bVar1;
-  char cVar3;
-  undefined8 uVar2;
-  
-  if ((param_1[0x14] == 0) || (bVar1 = true, *(int *)(param_1[0x14] + 8) != 0)) {
-    bVar1 = false;
-  }
-  if (bVar1) {
-    cVar3 = (**(code **)(*param_1 + 4))(param_1);
-    bVar1 = true;
-    if (cVar3 != '\0') goto LAB_828b6650;
-  }
-  bVar1 = false;
-LAB_828b6650:
-  if (bVar1) {
-    if (*(char *)(param_1 + 0x13) == '\0') {
-      fn_828ED508((void *)param_1[0x14],param_1[0x11],param_1[0x10],param_1[9],param_1[0x12]);
+    return self->job != 0 && self->job->pending == 0;
+}
+static __forceinline unsigned char CanStart(Task_828B65E0 *self)
+{
+    unsigned char r = 1;
+    if (!IsIdle(self) || !self->vt->IsReady(self))
+        r = 0;
+    return r;
+}
+unsigned char fn_828B65E0(Task_828B65E0 *self)
+{
+    if (!CanStart(self)) {
+        self->state = 3;
+        return 0;
     }
-    else {
-      fn_828EF918((void *)param_1[0x14],param_1[0x10],param_1 + 0xe);
-    }
-    param_1[8] = 1;
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = 0;
-    param_1[8] = 3;
-  }
-  return uVar2;
+    if (self->mode == 0)
+        fn_828ED508(self->job, self->f44, self->f40, self->f24, self->f48);
+    else
+        fn_828EF918(self->job, self->f40, self->buf38);
+    self->state = 1;
+    return 1;
 }

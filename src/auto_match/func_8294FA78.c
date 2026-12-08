@@ -1,97 +1,94 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Hdr_8294FA78 {
+    unsigned int op : 12;
+    unsigned int count : 20;
+} Hdr_8294FA78;
 
-extern int fn_8294AC48();
+typedef struct Rec_8294FA78 {
+    Hdr_8294FA78 hdr;
+    int pad04;
+    unsigned int *data;
+} Rec_8294FA78;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Reg_8294FA78 {
+    int pad00;
+    unsigned int flags;
+} Reg_8294FA78;
 
-undefined8 fn_8294FA78(int param_1)
+typedef struct Const_8294FA78 {
+    int pad00;
+    unsigned int reg;
+    int index;
+    char pad0c[0x20 - 0xc];
+    double value;
+} Const_8294FA78;
 
+typedef struct Obj_8294FA78 {
+    char pad00[0x10];
+    Reg_8294FA78 **regs;
+    Const_8294FA78 **consts;
+    char pad18[0x104 - 0x18];
+    Rec_8294FA78 *rec;
+} Obj_8294FA78;
+
+typedef struct Scratch_8294FA78 {
+    unsigned int mask[4];
+    unsigned int order[4];
+    unsigned int regs[16];
+    unsigned int swizzle[10][4];
+} Scratch_8294FA78;
+
+extern int fn_8294AC48(Obj_8294FA78 *o, Rec_8294FA78 *rec, const unsigned int *table, unsigned int *regs,
+                       unsigned int *mask, unsigned int (*swizzle)[4], unsigned int *order,
+                       unsigned int count, int flag);
+extern const unsigned int lbl_82036A30[];
+extern double lbl_82005710;
+
+int fn_8294FA78(Obj_8294FA78 *o)
 {
-  bool bVar1;
-  uint uVar2;
-  int iVar3;
-  undefined8 uVar4;
-  int *piVar5;
-  uint uVar6;
-  int iVar7;
-  uint uVar8;
-  undefined4 auStack_140 [4];
-  undefined4 uStack_130;
-  undefined4 uStack_12c;
-  undefined4 uStack_128;
-  undefined4 uStack_124;
-  undefined1 auStack_120 [64];
-  undefined1 auStack_e0 [16];
-  int aiStack_d0 [38];
-  
-  uStack_124 = 3;
-  uVar2 = **(uint **)(param_1 + 0x104);
-  auStack_140[0] = 0;
-  uVar8 = uVar2 & 0xfffff;
-  uStack_130 = 0;
-  uStack_12c = 1;
-  uStack_128 = 2;
-  uVar4 = fn_8294AC48(param_1,*(uint **)(param_1 + 0x104),0xffffffff820369d0,auStack_120,auStack_140
-                      ,auStack_e0,&uStack_130,uVar8);
-  bVar1 = (int)uVar4 != 1;
-  if (!bVar1) {
-    uVar4 = fn_8294AC48(param_1,*(undefined4 *)(param_1 + 0x104),0xffffffff82036a30,auStack_120,
-                        auStack_140,auStack_e0,&uStack_130,uVar8);
-  }
-  if ((int)uVar4 == 0) {
-    uVar6 = 0;
-    if ((uVar2 & 0xfffff) != 0) {
-      iVar7 = (uVar2 & 0xfffff) << 2;
-      piVar5 = aiStack_d0;
-      do {
-        if ((((*piVar5 != piVar5[4]) ||
-             (iVar3 = *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x104) + 8) + iVar7) * 4 +
-                              *(int *)(param_1 + 0x14)),
-             (*(uint *)(*(int *)(*(int *)(iVar3 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) & 0x100)
-             == 0)) || (*(double *)(iVar3 + 0x20) != 0.0)) || (*(int *)(iVar3 + 8) != -1)) {
-          return 1;
+    unsigned int count;
+    unsigned int i;
+    Rec_8294FA78 *rec;
+    Const_8294FA78 *c;
+    int second;
+    int hr;
+
+    count = o->rec->hdr.count;
+    {
+        Scratch_8294FA78 s;
+        s.mask[0] = 0;
+        s.order[0] = 0;
+        s.order[1] = 1;
+        s.order[2] = 2;
+        second = 0;
+        s.order[3] = 3;
+        hr = fn_8294AC48(o, o->rec, lbl_82036A30 - 0x18, s.regs, s.mask, s.swizzle, s.order, count, 1);
+        if (hr == 1) {
+            second = 1;
+            hr = fn_8294AC48(o, o->rec, lbl_82036A30, s.regs, s.mask, s.swizzle, s.order, count, 1);
         }
-        uVar6 = uVar6 + 1;
-        piVar5 = piVar5 + 1;
-        iVar7 = iVar7 + 4;
-      } while (uVar6 < uVar8);
+        if (hr != 0) {
+            return hr;
+        }
+        for (i = 0; i < count; i++) {
+            if (s.swizzle[1][i] != s.swizzle[2][i]) {
+                return 1;
+            }
+            c = o->consts[o->rec->data[count + i]];
+            if ((o->regs[c->reg]->flags & 0x100) == 0 || c->value != lbl_82005710 || c->index != -1) {
+                return 1;
+            }
+        }
+        rec = o->rec;
+        if (second) {
+            rec->hdr.count = count;
+            rec->hdr.op = 0x744;
+        } else {
+            rec->hdr.count = count;
+            rec->hdr.op = 0x745;
+        }
+        for (i = 0; i < count; i++) {
+            o->rec->data[i] = s.swizzle[1][i];
+        }
+        return 0;
     }
-    if (bVar1) {
-      uVar6 = uVar8 | 0x74500000;
-    }
-    else {
-      uVar6 = uVar8 | 0x74400000;
-    }
-    **(uint **)(param_1 + 0x104) = uVar6;
-    if ((uVar2 & 0xfffff) != 0) {
-      iVar7 = 0;
-      do {
-        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x104) + 8) + iVar7) =
-             *(undefined4 *)((int)aiStack_d0 + iVar7);
-        iVar7 = iVar7 + 4;
-        uVar8 = uVar8 - 1;
-      } while (uVar8 != 0);
-    }
-    uVar4 = 0;
-  }
-  return uVar4;
 }

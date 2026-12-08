@@ -1,73 +1,89 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
 typedef unsigned char bool;
 #define true 1
 #define false 0
-extern int fn_829080F8();
-extern int fn_82964628();
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Node_82908248 {
+  char p0[4]; int idx; int f8; char pc[0x14]; double f20; char p28[0xc]; int f34; char p38[0x28]; unsigned f60; int f64;
+} Node_82908248;
+typedef struct Tab_82908248 { char p0[4]; unsigned flags; } Tab_82908248;
+typedef struct Impl_82908248 {
+  char p0[0x10]; Tab_82908248 **tab; Node_82908248 **nodes; char p18[0x60]; int f78;
+} Impl_82908248;
+typedef struct Obj_82908248 { char p0[8]; Impl_82908248 *impl; } Obj_82908248;
+extern int fn_829080F8(Obj_82908248 *, unsigned, int *, int, int, int, int, int);
+extern int fn_82964628(Impl_82908248 *, int, int, int, double);
 
-
-unsigned __int64 fn_82908248(int param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4)
-
+int fn_82908248(Obj_82908248 *param_1, unsigned param_2, int *param_3, unsigned param_4)
 {
-  int iVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned __int64 uVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  
-  bVar3 = true;
-  uVar8 = param_4;
-  piVar7 = param_3;
-  uVar4 = param_4 & 0xffffffff;
-  while (uVar4 != 0) {
-    iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 8) + 0x14) + *piVar7 * 4);
-    iVar6 = *(int *)(iVar1 + 0x34);
-    while ((iVar6 != -1 && (*(int *)(iVar1 + 8) == -1))) {
-      iVar2 = *(int *)(*(int *)(iVar1 + 0x34) * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-      if (*(int *)(iVar2 + 0x60) == 0) {
-        *(unsigned int *)(iVar2 + 0x60) = *(unsigned int *)(iVar1 + 0x60);
-        *(unsigned int *)(iVar2 + 100) = *(unsigned int *)(iVar1 + 100);
+  int ok = 1;
+  int *p = param_3;
+  unsigned cnt;
+  for (cnt = 0; cnt < param_4; cnt++) {
+    Node_82908248 *n = param_1->impl->nodes[*p];
+    int nx = n->f34;
+    while (nx != -1 && n->f8 == -1) {
+      Node_82908248 *m = param_1->impl->nodes[n->f34];
+      if (m->f60 == 0) {
+        m->f60 = n->f60;
+        m->f64 = n->f64;
       }
-      *piVar7 = *(int *)(iVar1 + 0x34);
-      iVar6 = *(int *)(iVar2 + 0x34);
-      iVar1 = iVar2;
+      *p = n->f34;
+      nx = m->f34;
+      n = m;
     }
-    if (((*(unsigned int *)(*(int *)(*(int *)(iVar1 + 4) * 4 + *(int *)(*(int *)(param_1 + 8) + 0x10)) + 4)
-         & 0x100) == 0) || (*(int *)(iVar1 + 8) != -1)) {
-      bVar3 = false;
+    if ((param_1->impl->tab[n->idx]->flags & 0x100) == 0 || n->f8 != -1) {
+      ok = 0;
     }
-    piVar7 = piVar7 + 1;
-    uVar8 = uVar8 - 1;
-    uVar4 = uVar8;
+    p++;
   }
-  if (((param_2 & 0xffffffff) != 0) && (bVar3)) {
-    uVar8 = 0;
-    piVar7 = param_3;
-    if ((param_4 & 0xffffffff) != 0) {
+  if (param_2 != 0 && ok) {
+    unsigned i = 0;
+    if (param_4 != 0) {
+      p = param_3;
       do {
-        iVar6 = *(int *)(param_1 + 8);
-        iVar1 = *(int *)(*piVar7 * 4 + *(int *)(iVar6 + 0x14));
-        iVar6 = fn_82964628(*(unsigned __int64 *)(iVar1 + 0x20),iVar6,*(unsigned int *)(iVar6 + 0x78),
-                                  0,0);
-        *piVar7 = iVar6;
-        if (iVar6 == -1) {
-          return 0xffffffff8007000e;
+        Node_82908248 *n = param_1->impl->nodes[*p];
+        int id = fn_82964628(param_1->impl, param_1->impl->f78, 0, 0, n->f20);
+        Node_82908248 *m;
+        *p = id;
+        if (id == -1) {
+          return 0x8007000e;
         }
-        uVar8 = uVar8 + 1;
-        iVar6 = *(int *)(*(int *)(*(int *)(param_1 + 8) + 0x14) + iVar6 * 4);
-        *(unsigned int *)(iVar6 + 0x60) = *(unsigned int *)(iVar1 + 0x60);
-        *(unsigned int *)(iVar6 + 100) = *(unsigned int *)(iVar1 + 100);
-        piVar7 = piVar7 + 1;
-      } while ((uVar8 & 0xffffffff) < (param_4 & 0xffffffff));
+        i++;
+        m = param_1->impl->nodes[id];
+        m->f60 = n->f60;
+        m->f64 = n->f64;
+        p++;
+      } while (i < param_4);
     }
-    uVar5 = fn_829080F8(param_1,param_2,param_3,*(unsigned int *)(*(int *)(param_1 + 8) + 0x78),1,1,
-                          0,0);
-    if ((int)uVar5 < 0) {
-      return uVar5;
+    {
+      int r = fn_829080F8(param_1, param_2, param_3, param_1->impl->f78, 1, 1, 0, 0);
+      if (r < 0) {
+        return r;
+      }
     }
   }
   return 0;
 }
-

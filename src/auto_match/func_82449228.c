@@ -1,52 +1,49 @@
-extern int fn_8242D3A8();
-extern int fn_8242DE00();
-extern int fn_82451278();
-extern unsigned int iStack_1c;
-extern unsigned int iStack_20;
-extern unsigned int uStack_24;
+extern void fn_8242D3A8(void *, const char *, int);
+extern void fn_8242DE00(void *, unsigned int);
+extern void fn_82451278(void *);
 
+typedef struct Ent_82449228 { unsigned int val; int tag; } Ent_82449228;
+typedef struct Mgr_82449228 { void *ctx; char pad[0x110]; unsigned int f114; } Mgr_82449228;
+typedef struct Dst_82449228 { char pad[0x14]; unsigned int f14; unsigned int f18; unsigned int f1c; unsigned int f20; } Dst_82449228;
+typedef struct Cfg_82449228 { char pad[0x14]; char *sub; } Cfg_82449228;
+typedef struct Obj_82449228 {
+  char pad[0x40];
+  Mgr_82449228 *mgr;
+  Cfg_82449228 *cfg;
+  Dst_82449228 *dst;
+} Obj_82449228;
 
-void fn_82449228(int param_1)
-
+void fn_82449228(Obj_82449228 *o)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int uStack_24;
-  int iStack_20;
-  int iStack_1c;
-  
-  iVar4 = 0;
-  iVar1 = *(int *)(*(int *)(**(int **)(param_1 + 0x40) + 0x174) + 0x9c);
-  puVar5 = *(unsigned int **)(iVar1 + 0x310);
-  puVar2 = *(unsigned int **)(iVar1 + 0x314);
-  if (puVar5 < puVar2) {
-    puVar3 = &uStack_24;
+  int n = 0;
+  unsigned int found[2];
+  unsigned int *out;
+  Ent_82449228 *p, *end;
+  char *e = *(char **)(*(char **)((char *)o->mgr->ctx + 0x174) + 0x9c);
+  p = *(Ent_82449228 **)(e + 0x310);
+  end = *(Ent_82449228 **)(e + 0x314);
+  if (p < end) {
+    out = found - 1;
     do {
-      if (1 < iVar4) break;
-      if (puVar5[1] == 0x2a) {
-        iVar4 = iVar4 + 1;
-        puVar3 = puVar3 + 1;
-        *puVar3 = *puVar5;
+      if (n >= 2) break;
+      if (p->tag == 0x2a) {
+        n++;
+        *++out = p->val;
       }
-      puVar5 = puVar5 + 2;
-    } while (puVar5 < puVar2);
+      p++;
+    } while (p < end);
   }
-  if (iStack_20 != 0) {
-    *(int *)(*(int *)(param_1 + 0x48) + 0x1c) = iStack_20;
+  if (found[0] != 0) {
+    o->dst->f1c = found[0];
   }
-  if (iStack_1c != 0) {
-    *(int *)(*(int *)(param_1 + 0x48) + 0x20) = iStack_1c;
+  if (found[1] != 0) {
+    o->dst->f20 = found[1];
   }
-  *(unsigned int *)(*(int *)(param_1 + 0x48) + 0x14) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x48) + 0x18) = 0;
-  fn_82451278(param_1);
-  fn_8242DE00(**(unsigned int **)(param_1 + 0x40),(*(unsigned int **)(param_1 + 0x40))[0x45]);
-  fn_8242D3A8(**(unsigned int **)(param_1 + 0x40),0xffffffff821b9120,1);
-  fn_8242D3A8(**(unsigned int **)(param_1 + 0x40),0xffffffff821b9170,1);
-  *(unsigned int *)(*(int *)(*(int *)(param_1 + 0x44) + 0x14) + 0x90) = 1;
-  return;
+  o->dst->f14 = 0;
+  o->dst->f18 = 0;
+  fn_82451278(o);
+  fn_8242DE00(o->mgr->ctx, o->mgr->f114);
+  fn_8242D3A8(o->mgr->ctx, "|group1275|newField_group849|javelinField_SWITCH3_0|REFERENCE_javelinRack_01|", 1);
+  fn_8242D3A8(o->mgr->ctx, "|group1275|newField_group849|javelinField_SWITCH3_0|REFERENCE_javelinRack_03|", 1);
+  *(unsigned int *)(o->cfg->sub + 0x90) = 1;
 }
-

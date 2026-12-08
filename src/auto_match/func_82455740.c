@@ -1,43 +1,44 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Callback_82455740 {
+    char data[0x14];
+} Callback_82455740;
 
-extern int fn_8227CB30();
-extern int fn_824558D8();
-extern int fn_825521F0();
-extern unsigned int lbl_821BA96C;
+typedef struct Bound_82455740 {
+    void (*fn)(void);
+    void *self;
+} Bound_82455740;
 
-int fn_82455740(float *param_1)
+typedef struct Function_82455740 {
+    void *vt;
+    Bound_82455740 bound;
+    int pad;
+    void *manager;
+} Function_82455740;
 
+typedef struct Obj_82455740 {
+    float value;                  /* 0x00 */
+    int pad4;
+    float elapsed;                /* 0x08 */
+    int padc;
+    Callback_82455740 callback;   /* 0x10 */
+} Obj_82455740;
+
+extern char lbl_821BA96C[];
+extern const float lbl_821CA45C[2];
+extern void fn_824558D8(void);
+extern Callback_82455740 *fn_8227CB30(Callback_82455740 *dst, const Callback_82455740 *src);
+extern void fn_825521F0(float from, float to, Function_82455740 *done);
+
+void fn_82455740(Obj_82455740 *self, const Callback_82455740 *callback)
 {
-  void *pvVar1;
-  int iVar2;
-  undefined *puStack_30;
-  undefined8 uStack_2c;
-  undefined **ppuStack_20;
-  
-  pvVar1 = (void *)fn_8227CB30(param_1 + 4);
-  ppuStack_20 = &puStack_30;
-  puStack_30 = &lbl_821BA96C;
-  param_1[2] = 0.0;
-  uStack_2c = CONCAT44(fn_824558D8,param_1);
-  iVar2 = fn_825521F0(1.0,*param_1,pvVar1);
-  return iVar2;
+    Bound_82455740 b;
+    Function_82455740 done;
+
+    fn_8227CB30(&self->callback, callback);
+    done.vt = lbl_821BA96C;
+    b.fn = fn_824558D8;
+    b.self = self;
+    done.bound = b;
+    done.manager = &done;
+    self->elapsed = 0.0f;
+    fn_825521F0(lbl_821CA45C[1], self->value, &done);
 }

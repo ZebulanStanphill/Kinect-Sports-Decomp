@@ -1,25 +1,27 @@
-extern int fn_827AEAC0();
-extern int fn_827AEE00();
-extern int fn_827AFD48();
+typedef struct { int pad[5]; int key; int pad2[4]; } Elem_827AFE68;
+typedef struct {
+    Elem_827AFE68 *data;
+    unsigned int size;
+    int pad8[4];
+    unsigned char f18;
+    unsigned char f19;
+} Vec_827AFE68;
 
+extern unsigned int fn_827AEAC0(Vec_827AFE68 *v, unsigned int lo, unsigned int hi, int *key, unsigned int (*cmp)(int, int));
+extern void *fn_827AEE00(Vec_827AFE68 *v, int key);
+extern void fn_827AFD48(Vec_827AFE68 *v, unsigned int idx, Elem_827AFE68 *e);
+extern unsigned int fn_827AEA98(int object, int value);
 
-__int64 fn_827AFE68(unsigned int *param_1,int param_2)
-
+Elem_827AFE68 *fn_827AFE68(Vec_827AFE68 *v, Elem_827AFE68 *e)
 {
-  int iVar2;
-  __int64 lVar1;
-  
-  *(unsigned char *)(param_1 + 6) = 0;
-  *(unsigned char *)((int)param_1 + 0x19) = 0;
-  iVar2 = fn_827AEE00(param_1,*(unsigned int *)(param_2 + 0x14));
-  if (iVar2 == 0) {
-    lVar1 = fn_827AEAC0(param_1,0,param_1[1],param_2 + 0x14,0xffffffff827aea98);
-    fn_827AFD48(param_1,lVar1,param_2);
-    lVar1 = lVar1 * 0x28 + (unsigned __int64)*param_1;
-  }
-  else {
-    lVar1 = 0;
-  }
-  return lVar1;
-}
+    unsigned int idx;
 
+    v->f18 = 0;
+    v->f19 = 0;
+    if (fn_827AEE00(v, e->key) == 0) {
+        idx = fn_827AEAC0(v, 0, v->size, &e->key, fn_827AEA98);
+        fn_827AFD48(v, idx, e);
+        return v->data + idx;
+    }
+    return 0;
+}

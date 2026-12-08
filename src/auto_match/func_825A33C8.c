@@ -1,122 +1,99 @@
-extern int fn_825A4550();
-extern int fn_82BA02A8();
-extern int fn_82CE5410();
-extern int fn_82CEA4B8();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern int fn_825A4550(void *);
+extern int *fn_82CE5410(void);
+extern int fn_82BA02A8(void *);
+extern int fn_82CEA4B8(void *, int);
 extern unsigned int lbl_821C7FB8;
 extern unsigned int lbl_821C7FC0;
 
+typedef struct Alloc_825A33C8 { struct AVT_825A33C8 *vt; } Alloc_825A33C8;
+typedef struct AVT_825A33C8 { int pad[4]; void (*free)(Alloc_825A33C8 *, void *, unsigned, int); } AVT_825A33C8;
+typedef struct Arr_825A33C8 { char *data; int size; unsigned cap; } Arr_825A33C8;
+typedef struct Item_825A33C8 { char pad[0x40]; Arr_825A33C8 a; char pad2[0x14]; } Item_825A33C8;
+typedef struct Elem_825A33C8 { char pad0[0xc]; unsigned flag; char pad1[0xc]; Arr_825A33C8 items; } Elem_825A33C8;
+typedef struct Obj_825A33C8 { unsigned vt; Arr_825A33C8 elems; char thing[0xc]; Arr_825A33C8 arr2; } Obj_825A33C8;
 
-void fn_825A33C8(unsigned int *param_1)
-
+static __forceinline void ArrFree_825A33C8(Arr_825A33C8 *a, Alloc_825A33C8 *al, int sz)
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar9;
-  unsigned __int64 uVar7;
-  int iVar10;
-  unsigned __int64 uVar8;
-  int *piVar11;
-  unsigned int *puVar12;
-  
-  *param_1 = &lbl_821C7FC0;
-  iVar6 = 0;
-  if (0 < (int)param_1[2]) {
-    iVar10 = 0;
-    do {
-      iVar5 = iVar10 + param_1[1];
-      if (*(int *)(iVar5 + 0xc) != 0) {
-        iVar3 = fn_82CE5410();
-        fn_82CEA4B8(iVar5,*(unsigned int *)(iVar3 + 0x10));
-        fn_82BA02A8(iVar5);
-        iVar5 = 0;
-        if (0 < *(int *)(iVar10 + param_1[1] + 0x20)) {
-          iVar3 = 0;
-          do {
-            iVar9 = *(int *)(iVar10 + param_1[1] + 0x1c) + iVar3;
-            iVar4 = fn_82CE5410();
-            piVar1 = *(int **)(iVar4 + 0x10);
-            *(unsigned int *)(iVar9 + 0x44) = 0;
-            if ((*(unsigned int *)(iVar9 + 0x48) & 0x80000000) == 0) {
-              (**(int (***)())(*piVar1 + 0x10))
-                        (piVar1,*(unsigned int *)(iVar9 + 0x40),*(unsigned int *)(iVar9 + 0x48) & 0x3fffffff,4
-                        );
-            }
-            *(unsigned int *)(iVar9 + 0x40) = 0;
-            iVar5 = iVar5 + 1;
-            *(unsigned int *)(iVar9 + 0x48) = 0x80000000;
-            iVar3 = iVar3 + 0x60;
-          } while (iVar5 < *(int *)(iVar10 + param_1[1] + 0x20));
-        }
-        iVar3 = iVar10 + param_1[1];
-        piVar11 = (int *)(iVar3 + 0x1c);
-        iVar5 = fn_82CE5410();
-        uVar7 = (unsigned __int64)*(unsigned int *)(iVar3 + 0x20);
-        piVar1 = *(int **)(iVar5 + 0x10);
-        if (0 < (int)*(unsigned int *)(iVar3 + 0x20)) {
-          puVar12 = (unsigned int *)(*piVar11 + -0x18);
-          do {
-            iVar5 = fn_82CE5410();
-            piVar2 = *(int **)(iVar5 + 0x10);
-            puVar12[0x17] = 0;
-            if ((puVar12[0x18] & 0x80000000) == 0) {
-              (**(int (***)())(*piVar2 + 0x10))(piVar2,puVar12[0x16],puVar12[0x18] & 0x3fffffff,4);
-            }
-            puVar12[0x16] = 0;
-            uVar7 = uVar7 - 1;
-            puVar12 = puVar12 + 0x18;
-            *puVar12 = 0x80000000;
-          } while (uVar7 != 0);
-        }
-        *(unsigned int *)(iVar3 + 0x20) = 0;
-        if ((*(unsigned int *)(iVar3 + 0x24) & 0x80000000) == 0) {
-          (**(int (***)())(*piVar1 + 0x10))(piVar1,*piVar11,*(unsigned int *)(iVar3 + 0x24) & 0x3fffffff,0x60);
-        }
-        *piVar11 = 0;
-        *(unsigned int *)(iVar3 + 0x24) = 0x80000000;
-      }
-      iVar6 = iVar6 + 1;
-      iVar10 = iVar10 + 0x28;
-    } while (iVar6 < (int)param_1[2]);
-  }
-  iVar6 = fn_82CE5410();
-  iVar10 = 0;
-  piVar1 = *(int **)(iVar6 + 0x10);
-  if (0 < (int)param_1[8]) {
-    do {
-      iVar10 = iVar10 + 1;
-    } while (iVar10 < (int)param_1[8]);
-  }
-  param_1[8] = 0;
-  if ((param_1[9] & 0x80000000) == 0) {
-    (**(int (***)())(*piVar1 + 0x10))(piVar1,param_1[7],param_1[9] & 0x3fffffff,0xc);
-  }
-  param_1[7] = 0;
-  param_1[9] = 0x80000000;
-  iVar6 = fn_82CE5410();
-  fn_82CEA4B8(param_1 + 4,*(unsigned int *)(iVar6 + 0x10));
-  fn_82BA02A8(param_1 + 4);
-  iVar6 = fn_82CE5410();
-  uVar8 = (unsigned __int64)(unsigned int)param_1[2];
-  uVar7 = (unsigned __int64)(unsigned int)param_1[1];
-  piVar1 = *(int **)(iVar6 + 0x10);
-  if (0 < (int)param_1[2]) {
-    do {
-      fn_825A4550(uVar7);
-      uVar8 = uVar8 - 1;
-      uVar7 = uVar7 + 0x28;
-    } while (uVar8 != 0);
-  }
-  param_1[2] = 0;
-  if ((param_1[3] & 0x80000000) == 0) {
-    (**(int (***)())(*piVar1 + 0x10))(piVar1,param_1[1],param_1[3] & 0x3fffffff,0x28);
-  }
-  param_1[1] = 0;
-  param_1[3] = 0x80000000;
-  *param_1 = &lbl_821C7FB8;
-  return;
+  a->size = 0;
+  if ((a->cap & 0x80000000) == 0) al->vt->free(al, a->data, a->cap & 0x3fffffff, sz);
+  a->data = 0;
+  a->cap = 0x80000000;
 }
 
+void fn_825A33C8(Obj_825A33C8 *self)
+{
+  int i, j, n;
+  Elem_825A33C8 *e;
+  Item_825A33C8 *it;
+  Arr_825A33C8 *a;
+  Alloc_825A33C8 *al;
+  int *t;
+
+  self->vt = (unsigned)&lbl_821C7FC0;
+  for (i = 0; i < self->elems.size; i++) {
+    e = (Elem_825A33C8 *)(self->elems.data + i * 0x28);
+    if (e->flag != 0) {
+      t = fn_82CE5410();
+      fn_82CEA4B8(e, t[4]);
+      fn_82BA02A8(e);
+      for (j = 0; j < ((Elem_825A33C8 *)(self->elems.data + i * 0x28))->items.size; j++) {
+        it = (Item_825A33C8 *)(((Elem_825A33C8 *)(self->elems.data + i * 0x28))->items.data + j * 0x60);
+        ArrFree_825A33C8(&it->a, *(Alloc_825A33C8 **)((char *)fn_82CE5410() + 0x10), 4);
+      }
+      a = &((Elem_825A33C8 *)(self->elems.data + i * 0x28))->items;
+      al = *(Alloc_825A33C8 **)((char *)fn_82CE5410() + 0x10);
+      n = a->size;
+      if (n > 0) {
+        it = (Item_825A33C8 *)a->data;
+        do {
+          ArrFree_825A33C8(&it->a, *(Alloc_825A33C8 **)((char *)fn_82CE5410() + 0x10), 4);
+          it++;
+        } while (--n != 0);
+      }
+      ArrFree_825A33C8(a, al, 0x60);
+    }
+  }
+  a = &self->arr2;
+  al = *(Alloc_825A33C8 **)((char *)fn_82CE5410() + 0x10);
+  for (j = 0; j < self->arr2.size; j++) ;
+  ArrFree_825A33C8(a, al, 0xc);
+  t = fn_82CE5410();
+  fn_82CEA4B8(self->thing, t[4]);
+  fn_82BA02A8(self->thing);
+  a = &self->elems;
+  al = *(Alloc_825A33C8 **)((char *)fn_82CE5410() + 0x10);
+  n = self->elems.size;
+  if (n > 0) {
+    e = (Elem_825A33C8 *)a->data;
+    do { fn_825A4550(e); e++; } while (--n != 0);
+  }
+  ArrFree_825A33C8(a, al, 0x28);
+  self->vt = (unsigned)&lbl_821C7FB8;
+}

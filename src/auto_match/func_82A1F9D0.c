@@ -1,71 +1,95 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_a8;
-extern unsigned int *auStack_b8;
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219C4C;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
+typedef struct ObjectAttributes_82A1F9D0 {
+    void *root;
+    const void *name;
+    unsigned int attributes;
+} ObjectAttributes_82A1F9D0;
 
+typedef struct IoStatus_82A1F9D0 {
+    int status;
+    unsigned int information;
+} IoStatus_82A1F9D0;
 
-unsigned __int64 fn_82A1F9D0(unsigned int param_1,__int64 *param_2,int param_3,unsigned int *param_4)
+typedef struct FileInfo_82A1F9D0 {
+    char pad[0x20];
+    __int64 endOfFile;
+    char rest[0x10];
+} FileInfo_82A1F9D0;
 
+typedef struct State_82A1F9D0 {
+    char pad[0xbc];
+    int shuttingDown;
+} State_82A1F9D0;
+
+typedef int (*OpenFile_82A1F9D0)(void **, unsigned int, ObjectAttributes_82A1F9D0 *, IoStatus_82A1F9D0 *,
+                                 void *, unsigned int, unsigned int, unsigned int);
+
+typedef struct Dispatch_82A1F9D0 {
+    void *slots[3];
+    OpenFile_82A1F9D0 openFile;
+} Dispatch_82A1F9D0;
+
+extern State_82A1F9D0 lbl_83219B90;
+extern const Dispatch_82A1F9D0 *lbl_83219B8C;
+extern int NtQueryInformationFile(void *, IoStatus_82A1F9D0 *, void *, unsigned int, int);
+extern int NtSetInformationFile(void *, IoStatus_82A1F9D0 *, void *, unsigned int, int);
+extern int NtClose(void *);
+
+static __forceinline int IsError(int status)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  __int64 lStack_c0;
-  unsigned char auStack_b8 [8];
-  __int64 lStack_b0;
-  unsigned char auStack_a8 [8];
-  unsigned char auStack_a0 [8];
-  struct { unsigned int first; unsigned int second; } stack_pair_98;
-
-  unsigned int uStack_90;
-  unsigned char auStack_80 [32];
-  __int64 lStack_60;
-  
-  stack_pair_98.first = 0xfffffffd;
-  uStack_90 = 0x40;
-  stack_pair_98.second = param_1;
-  uVar3 = (**(int (***)())(lbl_83219B8C + 0xc))
-                    (param_4,0xffffffffc0100000,&stack_pair_98.first,auStack_a8,0,0,0,(param_3 != 0) + '\x02')
-  ;
-  if ((uVar3 & 0xc0000000) != 0xc0000000) {
-    do {
-      if (lbl_83219C4C != 0) {
-        NtClose(*param_4);
-        return 0xffffffffc0000240;
-      }
-      uVar2 = *param_4;
-      lVar4 = *param_2;
-      uVar3 = NtQueryInformationFile(uVar2,auStack_a0,auStack_80,0x38,0x22);
-      if ((uVar3 & 0xc0000000) != 0xc0000000) {
-        lVar4 = lVar4 - lStack_60;
-        bVar1 = 0x1000000 < lVar4;
-        if (bVar1) {
-          lVar4 = 0x1000000;
-        }
-        lStack_c0 = lStack_60 + lVar4;
-        lStack_60 = lStack_c0;
-        uVar3 = NtSetInformationFile(uVar2,auStack_b8,&lStack_c0,8,0x14);
-        if (-1 < (int)uVar3) {
-          lStack_b0 = lStack_60;
-          uVar3 = NtSetInformationFile(uVar2,auStack_b8,&lStack_b0,8,0x13);
-        }
-        if (((uVar3 & 0xc0000000) != 0xc0000000) && (bVar1)) {
-          uVar3 = 0x105;
-        }
-      }
-    } while ((int)uVar3 == 0x105);
-    if ((uVar3 & 0xc0000000) == 0xc0000000) {
-      NtClose(*param_4);
-      *param_4 = 0xffffffff;
-    }
-  }
-  return uVar3;
+    return ((unsigned int)status & 0xc0000000u) == 0xc0000000u;
 }
 
+int fn_82A1F9D0(const void *name, const __int64 *size, int existing, void **out)
+{
+    ObjectAttributes_82A1F9D0 attributes;
+    IoStatus_82A1F9D0 setStatus;
+    IoStatus_82A1F9D0 openStatus;
+    IoStatus_82A1F9D0 queryStatus;
+    FileInfo_82A1F9D0 info;
+    __int64 endOfFile;
+    __int64 allocation;
+    int status;
+
+    OpenFile_82A1F9D0 openFile = lbl_83219B8C->openFile;
+    attributes.name = name;
+    attributes.root = (void *)-3;
+    attributes.attributes = 0x40;
+    status = openFile(out, 0xc0100000, &attributes, &openStatus, 0, 0, 0, existing ? 3 : 2);
+    if (!IsError(status)) {
+        do {
+            void *file;
+            __int64 target;
+            int done = 1;
+            if (lbl_83219B90.shuttingDown != 0) {
+                NtClose(*out);
+                status = 0xc0000240;
+                goto exit;
+            }
+            file = *out;
+            target = *size;
+            status = NtQueryInformationFile(file, &queryStatus, &info, sizeof(info), 0x22);
+            if (!IsError(status)) {
+                __int64 extra = target - info.endOfFile;
+                if (extra > 0x1000000) {
+                    extra = 0x1000000;
+                    done = 0;
+                }
+                endOfFile = info.endOfFile += extra;
+                status = NtSetInformationFile(file, &setStatus, &endOfFile, sizeof(endOfFile), 0x14);
+                if (status >= 0) {
+                    allocation = info.endOfFile;
+                    status = NtSetInformationFile(file, &setStatus, &allocation, sizeof(allocation), 0x13);
+                }
+                if (!IsError(status) && !done) {
+                    status = 0x105;
+                }
+            }
+        } while (status == 0x105);
+        if (IsError(status)) {
+            NtClose(*out);
+            *out = (void *)-1;
+        }
+    }
+exit:
+    return status;
+}

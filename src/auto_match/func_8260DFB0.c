@@ -1,52 +1,67 @@
-#define true 1
-extern int fn_82F68B70();
-extern unsigned int lbl_83265988;
-extern unsigned int lbl_8326B4C8;
-extern unsigned int lbl_8326B4D8;
+/* Finds the first player (0-3) whose current state has any of the given bits set and returns its
+   owner (fn_828EB518). The original reaches lbl_8326B4BC as lbl_83265988 + 0x5b34 (link-time
+   base sharing), which a single unit cannot reproduce. */
+typedef struct State_8260DFB0 {
+    int current;                /* 0x00 (of the first state) */
+    unsigned int mask;          /* 0x04 */
+    unsigned int flags;         /* 0x08 */
+    char padc[0x1c];
+} State_8260DFB0;
 
+typedef struct Player_8260DFB0 {
+    char pad0[0x34];
+    State_8260DFB0 states[1];   /* 0x34 */
+} Player_8260DFB0;
 
-unsigned __int64 fn_8260DFB0(unsigned __int64 param_1,unsigned int param_2)
+typedef struct Players_8260DFB0 {
+    char pad0[0xc];
+    Player_8260DFB0 *player[4]; /* 0x0c */
+    unsigned int locked;        /* 0x1c */
+} Players_8260DFB0;
 
+extern Players_8260DFB0 lbl_8326B4BC;
+extern void *lbl_83265988;
+extern void *fn_828EB518(unsigned int index);
+
+static __forceinline unsigned int Flags(Player_8260DFB0 *p)
 {
-  int iVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  int *piVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  
-  iVar3 = 0;
-  do {
-    uVar5 = 0;
-    if (lbl_8326B4D8 == 0) {
-      if (iVar3 == 4) {
-        piVar4 = &lbl_8326B4C8;
-        lVar6 = 4;
-        do {
-          iVar1 = *piVar4;
-          if (iVar1 != 0) {
-            uVar5 = *(unsigned int *)(*(int *)(iVar1 + 0x34) * 0x28 + iVar1 + 0x3c) & param_2 | uVar5;
-          }
-          piVar4 = piVar4 + 1;
-          lVar6 = lVar6 + -1;
-        } while (lVar6 != 0);
-      }
-      else {
-        uVar5 = ((int *)((&lbl_8326B4C8)[iVar3] + 0x34))
-                [*(int *)((&lbl_8326B4C8)[iVar3] + 0x34) * 10 + 2] & param_2;
-      }
-      if (uVar5 != 0) {
-        if (iVar3 == 0xff) {
-          return (unsigned __int64)lbl_83265988;
-        }
-        uVar2 = fn_82F68B70();
-        return uVar2;
-      }
-    }
-    iVar3 = iVar3 + 1;
-    if (3 < iVar3) {
-      return 0;
-    }
-  } while( true );
+    State_8260DFB0 *s = p->states;
+    return s[s->current].flags;
 }
 
+static __forceinline int Test(unsigned int index, unsigned int mask)
+{
+    int result = 0;
+    int i;
+
+    if (lbl_8326B4BC.locked == 0) {
+        if (index != 4) {
+            result = Flags(lbl_8326B4BC.player[index]) & mask;
+        } else {
+            for (i = 0; i < 4; i++) {
+                Player_8260DFB0 *p = lbl_8326B4BC.player[i];
+                if (p != 0)
+                    result |= Flags(p) & mask;
+            }
+        }
+    }
+    return result;
+}
+
+static __forceinline void *Get(unsigned int index)
+{
+    if (index == 0xff)
+        return lbl_83265988;
+    return fn_828EB518(index);
+}
+
+void *fn_8260DFB0(unsigned int unused, unsigned int mask)
+{
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (Test(i, mask) != 0)
+            return Get(i);
+    }
+    return 0;
+}

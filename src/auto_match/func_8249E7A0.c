@@ -1,57 +1,49 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float ltcg_pool_0_0f;
+typedef struct Object_8249E7A0 {
+    char pad0[0x70];
+    __vector4 start; /* 0x70 */
+    __vector4 end;   /* 0x80 */
+    char pad90[0x20];
+    float minA; /* 0xb0 */
+    float maxA; /* 0xb4 */
+    float minB; /* 0xb8 */
+    float maxB; /* 0xbc */
+    char padc0[0x10];
+    int value; /* 0xd0 */
+} Object_8249E7A0;
 
-void fn_8249E7A0(unsigned int r3, unsigned int r4)
+int fn_8249E7A0(Object_8249E7A0 *self, int query)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11;
-    double f0, f13;
-    __vector4 v0, v13;
+    __vector4 delta;
 
-    if (((r4) == (1))) goto L_8249E804;
-    if (((r4) == (2))) goto L_8249E7F8;
-    if (((r4) == (3))) goto L_8249E7F0;
-    if (((r4) == (4))) goto L_8249E7E0;
-    if (((r4) != (5))) goto L_8249E834;
-    f0 = (double)(*(const float *)(((char *)(r3) + (184))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (188))));
-    r3 = 0;
-    goto L_8249E854;
-L_8249E7E0:
-    f0 = (double)(*(const float *)(((char *)(r3) + (184))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (188))));
-L_8249E7E8:
-    goto L_8249E84C;
-L_8249E7F0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (208))));
-    return;
-L_8249E7F8:
-    f0 = (double)(*(const float *)(((char *)(r3) + (176))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (180))));
-    goto L_8249E7E8;
-L_8249E804:
-    r11 = 112;
-    r10 = 128;
-    r9 = ((unsigned int)stack) + (-16);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (112)));
-    v13 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    v0 = __vsubfp(v13, v0);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(__vector4 *)(r9) = v0;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    if (((f13) >= (f0))) goto L_8249E83C;
-L_8249E834:
-    r3 = 0;
-    return;
-L_8249E83C:
-    if (((f13) > (f0))) goto L_8249E854;
-    f13 = (double)(*(const float *)((stack + (-8))));
-L_8249E84C:
-    r3 = 0;
-L_8249E854:
-    r3 = 1;
-    return;
+    switch (query) {
+    case 1:
+        delta = __vsubfp(self->end, self->start);
+        if (delta.vector4_f32[0] < 0.0f) {
+            return 0;
+        }
+        if (delta.vector4_f32[0] > 0.0f) {
+            return 1;
+        }
+        if (delta.vector4_f32[2] <= 0.0f) {
+            return 0;
+        }
+        return 1;
+    case 2:
+        if (self->minA <= self->maxA) {
+            return 0;
+        }
+        return 1;
+    case 3:
+        return self->value;
+    case 4:
+        if (self->minB <= self->maxB) {
+            return 0;
+        }
+        return 1;
+    case 5:
+        return self->minB < self->maxB;
+    }
+    return 0;
 }

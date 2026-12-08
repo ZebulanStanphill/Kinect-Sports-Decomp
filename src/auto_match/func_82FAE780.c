@@ -1,23 +1,29 @@
-extern int fn_82FFF750();
-extern int fn_830298E8();
+typedef struct Pair_82FAE780 {
+    int a;
+    int b;
+} Pair_82FAE780;
 
+typedef struct Obj_82FAE780 {
+    char pad[0xa0];
+    char table[4];
+} Obj_82FAE780;
 
-unsigned __int64 fn_82FAE780(__int64 param_1)
+extern int fn_82FFF750(Obj_82FAE780 *obj);
+extern Pair_82FAE780 *fn_830298E8(void *table);
 
+int fn_82FAE780(Obj_82FAE780 *self)
 {
-  unsigned __int64 *puVar2;
-  unsigned __int64 uVar1;
-  
-  puVar2 = (unsigned __int64 *)fn_830298E8(param_1 + 0xa0);
-  if (puVar2 != (unsigned __int64 *)0x0) {
-    *puVar2 = 0;
-    puVar2 = (unsigned __int64 *)fn_830298E8(param_1 + 0xa0);
-    if (puVar2 != (unsigned __int64 *)0x0) {
-      *puVar2 = 0;
-      uVar1 = fn_82FFF750(param_1);
-      return uVar1;
-    }
-  }
-  return 0x34;
-}
+    Pair_82FAE780 z = { 0, 0 };
+    Pair_82FAE780 *p;
 
+    p = fn_830298E8(self->table);
+    if (p != 0) {
+        *p = z;
+        p = fn_830298E8(self->table);
+        if (p != 0) {
+            *p = z;
+            return fn_82FFF750(self);
+        }
+    }
+    return 0x34;
+}

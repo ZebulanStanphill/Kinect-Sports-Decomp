@@ -1,67 +1,72 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vec3_82FF4C68 {
+    float x;
+    float y;
+    float z;
+} Vec3_82FF4C68;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82A1E7D8();
-extern int fn_82A1E810();
-extern int fn_82FF5200();
+typedef struct Msg_82FF4C68 {
+    int user;           /* 0x00 */
+    int id;             /* 0x04 */
+    unsigned int key;   /* 0x08 */
+    int type;           /* 0x0c */
+    Vec3_82FF4C68 pos;  /* 0x10 */
+} Msg_82FF4C68;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Entry_82FF4C68 {
+    int pad0[2];
+    int type;                                       /* 0x08 */
+    int id;                                         /* 0x0c */
+    int pad10[4];
+    void (*callback)(int event, Msg_82FF4C68 *msg); /* 0x20 */
+    int user;                                       /* 0x24 */
+    unsigned int flags;                             /* 0x28 */
+} Entry_82FF4C68;
 
-void fn_82FF4C68(int param_1,int param_2,undefined4 *param_3)
+typedef struct Source_82FF4C68 {
+    char pad0[0x50];
+    unsigned int key;   /* 0x50 */
+} Source_82FF4C68;
 
+typedef struct Table_82FF4C68 {
+    int handle;
+    void *buckets[0x1f];
+} Table_82FF4C68;
+
+typedef struct Obj_82FF4C68 {
+    int f0;
+    Table_82FF4C68 table;   /* 0x04 */
+    char pad84[0x88 - 0x84];
+    char cs[0x1c];          /* 0x88 */
+    void *event;            /* 0xa4 */
+} Obj_82FF4C68;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void fn_82A1E7D8(void *event);
+extern void SetEvent(void *event);
+extern Entry_82FF4C68 *fn_82FF5200(Table_82FF4C68 *table, unsigned int key);
+
+void fn_82FF4C68(Obj_82FF4C68 *o, Source_82FF4C68 *src, Vec3_82FF4C68 *pos)
 {
-  undefined4 uVar1;
-  code *pcVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  
-  iVar4 = param_1 + 0x88;
-  RtlEnterCriticalSection(iVar4);
-  uVar1 = *(undefined4 *)(param_2 + 0x50);
-  iVar3 = fn_82FF5200(param_1 + 4,uVar1);
-  if (((*(uint *)(iVar3 + 0x28) & 4) == 0) ||
-     (pcVar2 = *(code **)(iVar3 + 0x20), pcVar2 == (code *)0x0)) {
-    RtlLeaveCriticalSection(iVar4);
-  }
-  else {
-    uStack_50 = *(undefined4 *)(iVar3 + 0x24);
-    uStack_4c = *(undefined4 *)(iVar3 + 0xc);
-    uStack_44 = *(undefined4 *)(iVar3 + 8);
-    uStack_40 = *param_3;
-    uStack_3c = param_3[1];
-    uStack_38 = param_3[2];
-    uStack_48 = uVar1;
-    fn_82A1E7D8(*(void **)(param_1 + 0xa4));
-    RtlLeaveCriticalSection(iVar4);
-    (*pcVar2)(4,&uStack_50);
-    fn_82A1E810(*(undefined4 *)(param_1 + 0xa4));
-  }
-  return;
+    unsigned int key;
+    Entry_82FF4C68 *e;
+    void (*callback)(int event, Msg_82FF4C68 *msg);
+
+    RtlEnterCriticalSection(o->cs);
+    key = src->key;
+    e = fn_82FF5200(&o->table, key);
+    if ((e->flags & 4) != 0 && (callback = e->callback) != 0) {
+        Msg_82FF4C68 msg;
+        msg.user = e->user;
+        msg.id = e->id;
+        msg.key = key;
+        msg.type = e->type;
+        msg.pos = *pos;
+        fn_82A1E7D8(o->event);
+        RtlLeaveCriticalSection(o->cs);
+        callback(4, &msg);
+        SetEvent(o->event);
+        return;
+    }
+    RtlLeaveCriticalSection(o->cs);
 }

@@ -1,106 +1,128 @@
-extern int fn_82930318();
-extern int fn_829304E0();
-extern int fn_82931D88();
-extern int fn_82932B38();
-extern int fn_82980440();
-extern int fn_82980C18();
-extern int fn_82981668();
-extern int fn_829846B0();
-extern int fn_829885C0();
+typedef struct Node_8298A040 Node_8298A040;
+typedef struct Src_8298A040 Src_8298A040;
 
+struct Src_8298A040 {
+    struct {
+        int pad0;
+        Node_8298A040 *(*f4)(Src_8298A040 *self); /* 0x04 */
+    } *vt;
+};
 
-unsigned __int64 fn_8298A040(int param_1,int *param_2,int param_3,int param_4,unsigned __int64 param_5,
-                       int param_6)
+struct Node_8298A040 {
+    char pad0[0x10];
+    int kind;        /* 0x10 */
+    void *target;    /* 0x14 */
+    void *condition; /* 0x18 */
+    void *scope;     /* 0x1c */
+    char pad20[0x8];
+    void *label;         /* 0x28 */
+    Node_8298A040 *body; /* 0x2c */
+    int id;              /* 0x30 */
+};
 
+typedef struct Expr_8298A040 {
+    char pad0[0x10];
+    void *type;           /* 0x10 */
+    unsigned int columns; /* 0x14 */
+    unsigned int rows;    /* 0x18 */
+    char pad1c[0x14];
+    char location[4]; /* 0x30 */
+} Expr_8298A040;
+
+typedef struct Ctx_8298A040 {
+    char pad0[0x70];
+    int nextId; /* 0x70 */
+} Ctx_8298A040;
+
+extern void *fn_82930318(int size);
+extern void *fn_82931D88(void *mem, int kind, int a, int b, int c, int d, int flags);
+extern Node_8298A040 *fn_82932B38(void *mem);
+extern void *fn_829304E0(void *mem, Node_8298A040 *node, int flags, const char *name);
+extern int fn_82981668(Ctx_8298A040 *ctx, void *type);
+extern int fn_829846B0(Ctx_8298A040 *ctx, void *type, void *from, int flags);
+extern void fn_82980C18(Ctx_8298A040 *ctx, void *location, int code, const char *format, ...);
+extern void *fn_829885C0(Ctx_8298A040 *ctx, void *type, Expr_8298A040 *expr, int a, int b);
+extern void *fn_82980440(Ctx_8298A040 *ctx, void *label);
+
+void *fn_8298A040(Ctx_8298A040 *ctx, Src_8298A040 *body, void *target, Expr_8298A040 *condition, void *label,
+                  void *scope)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  
-  uVar4 = 0;
-  if (param_4 != 0) {
-    if ((*(int *)(param_4 + 0x18) * *(int *)(param_4 + 0x14) != 1) ||
-       (iVar1 = fn_82981668(param_1,*(unsigned int *)(param_4 + 0x10)), iVar1 == 0)) {
-      fn_82980C18(param_1,param_4 + 0x30,0xbcb,0xffffffff8204ea70);
-      return 0;
-    }
-    uVar4 = fn_82930318(0x28);
-    if ((uVar4 & 0xffffffff) == 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_82931D88(uVar4,2,0,0,1,1,0x200);
-    }
-    if ((uVar4 & 0xffffffff) == 0) {
-      return 0;
-    }
-    iVar1 = fn_829846B0(param_1,uVar4,*(unsigned int *)(param_4 + 0x10),0);
-    if (iVar1 == 0) {
-      fn_82980C18(param_1,param_4 + 0x30,0xbcc,0xffffffff8204ea4c);
-    }
-  }
-  iVar1 = fn_82930318(0x34);
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = fn_82932B38();
-  }
-  if (iVar1 == 0) {
-    return 0;
-  }
-  *(unsigned int *)(iVar1 + 0x10) = 3;
-  *(unsigned int *)(iVar1 + 0x30) = *(unsigned int *)(param_1 + 0x70);
-  *(int *)(param_1 + 0x70) = *(int *)(param_1 + 0x70) + 1;
-  if ((param_5 & 0xffffffff) == 0) {
-    if (param_3 == 0) {
-      uVar3 = 4;
-    }
-    else {
-      if (param_3 != param_6) goto LAB_8298a194;
-      uVar3 = 5;
-      param_3 = 0;
-    }
-    *(unsigned int *)(iVar1 + 0x10) = uVar3;
-  }
-LAB_8298a194:
-  *(int *)(iVar1 + 0x14) = param_3;
-  if (param_4 != 0) {
-    if ((uVar4 & 0xffffffff) == 0) {
-      return 0;
-    }
-    iVar2 = fn_829885C0(param_1,uVar4,param_4,0,0);
-    *(int *)(iVar1 + 0x18) = iVar2;
-    if (iVar2 == 0) {
-      return 0;
-    }
-  }
-  *(int *)(iVar1 + 0x1c) = param_6;
-  if (param_2 != (int *)0x0) {
-    iVar2 = (**(int (***)())(*param_2 + 4))(param_2);
-    *(int *)(iVar1 + 0x2c) = iVar2;
-    if (iVar2 == 0) {
-      return 0;
-    }
-  }
-  if ((param_5 & 0xffffffff) != 0) {
-    iVar2 = fn_82980440(param_1,param_5);
-    *(int *)(iVar1 + 0x28) = iVar2;
-    if (iVar2 == 0) {
-      return 0;
-    }
-  }
-  uVar4 = fn_82930318(0x14);
-  if ((uVar4 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_829304E0(uVar4,iVar1,0,0xffffffff8202df2c);
-  }
-  if ((uVar4 & 0xffffffff) == 0) {
-    return 0;
-  }
-  return uVar4;
-}
+    void *mem;
+    void *boolType;
+    Node_8298A040 *node;
+    void *result;
 
+    boolType = 0;
+    if (condition != 0) {
+        if (condition->rows * condition->columns != 1 || fn_82981668(ctx, condition->type) == 0) {
+            fn_82980C18(ctx, condition->location, 0xbcb, "scalar value expected");
+            goto fail;
+        }
+        mem = fn_82930318(0x28);
+        if (mem != 0) {
+            boolType = fn_82931D88(mem, 2, 0, 0, 1, 1, 0x200);
+        } else {
+            boolType = 0;
+        }
+        if (boolType == 0) {
+            goto fail;
+        }
+        if (fn_829846B0(ctx, boolType, condition->type, 0) == 0) {
+            fn_82980C18(ctx, condition->location, 0xbcc, "could not cast condition to boolean");
+        }
+    }
+    mem = fn_82930318(0x34);
+    if (mem != 0) {
+        node = fn_82932B38(mem);
+    } else {
+        node = 0;
+    }
+    if (node == 0) {
+        goto fail;
+    }
+    node->kind = 3;
+    node->id = ctx->nextId;
+    ctx->nextId = ctx->nextId + 1;
+    if (label == 0) {
+        if (target == 0) {
+            node->kind = 4;
+        } else if (target == scope) {
+            node->kind = 5;
+            target = 0;
+        }
+    }
+    node->target = target;
+    if (condition != 0) {
+        if (boolType == 0) {
+            goto fail;
+        }
+        node->condition = fn_829885C0(ctx, boolType, condition, 0, 0);
+        if (node->condition == 0) {
+            goto fail;
+        }
+    }
+    node->scope = scope;
+    if (body != 0) {
+        node->body = body->vt->f4(body);
+        if (node->body == 0) {
+            goto fail;
+        }
+    }
+    if (label != 0) {
+        node->label = fn_82980440(ctx, label);
+        if (node->label == 0) {
+            goto fail;
+        }
+    }
+    mem = fn_82930318(0x14);
+    if (mem != 0) {
+        result = fn_829304E0(mem, node, 0, "Stmts");
+    } else {
+        result = 0;
+    }
+    if (result != 0) {
+        return result;
+    }
+fail:
+    return 0;
+}

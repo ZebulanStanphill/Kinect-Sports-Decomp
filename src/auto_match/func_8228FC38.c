@@ -1,209 +1,236 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* ui::VideoTutorial update: steps the tutorial through its intro, video and outro states and asks
+ * for the next state once the wipe, the timers or the video player allow it. */
+typedef struct Hooks_8228FC38 {
+    char pad00[0x20];
+    int (*isWipeDone)(void);  /* 0x20 */
+    int (*isWipeReady)(void); /* 0x24 */
+} Hooks_8228FC38;
 
-extern int (*DAT_83276794)();
-extern int (*DAT_83276798)();
-extern int LZCOUNT();
-extern int fn_822848B8();
-extern void fn_8228F078();
-extern void fn_8228F3E8();
-extern void fn_8228F478();
-extern int fn_8228F4F0();
-extern void fn_8228F738();
-extern void fn_82512A48();
-extern int fn_82512C30();
-extern int fn_825552C8();
-extern void fn_8266F628();
-extern int fn_82672C20();
-extern void fn_82BFEDE8();
-extern unsigned int lbl_83265988;
+typedef struct Player_8228FC38 {
+    char pad00[0x18];
+    void *video; /* 0x18 */
+} Player_8228FC38;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct VideoState_8228FC38 {
+    int state; /* 0x0 */
+    int value; /* 0x4 */
+} VideoState_8228FC38;
 
-void fn_8228FC38(double param_1,void *param_2)
+typedef struct RenderFlags_8228FC38 {
+    char pad00[0x3];
+    unsigned char pad03 : 3;  /* 0x03 */
+    unsigned char frozen : 1; /* 0x03, mask 0x10 */
+    unsigned char low : 4;
+} RenderFlags_8228FC38;
 
+typedef struct RenderState_8228FC38 {
+    char pad00[0x8];
+    unsigned char *flags; /* 0x08 */
+} RenderState_8228FC38;
+
+typedef struct Renderer_8228FC38 {
+    char pad00[0xf0];
+    RenderState_8228FC38 *state; /* 0xf0 */
+} Renderer_8228FC38;
+
+typedef struct VideoTutorial_8228FC38 {
+    int pad00;
+    int nextState; /* 0x04 */
+    int state;     /* 0x08 */
+    char pad0c[0x8];
+    void *movie; /* 0x14 */
+    int pad18;
+    Player_8228FC38 *player; /* 0x1c */
+    char pad20[0x30];
+    void *prompt; /* 0x50 */
+    int pad54;
+    int active;         /* 0x58 */
+    int wipe;           /* 0x5c */
+    int closing;        /* 0x60 */
+    unsigned int sound; /* 0x64 */
+    int paused;         /* 0x68 */
+    int videoStarted;   /* 0x6c */
+    int musicPending;   /* 0x70 */
+    int skipPressed;    /* 0x74 */
+    int skipHeld;       /* 0x78 */
+    int finished;       /* 0x7c */
+    int aborted;        /* 0x80 */
+    int cancelled;      /* 0x84 */
+    int wipeDone;       /* 0x88 */
+    char pad8c[0x8];
+    float timer; /* 0x94 */
+} VideoTutorial_8228FC38;
+
+extern Hooks_8228FC38 lbl_83276774;
+extern Renderer_8228FC38 *lbl_83265988;
+
+int *fn_82512C30(void);
+void fn_8228F478(VideoTutorial_8228FC38 *self, const char *event);
+void fn_8228F3E8(VideoTutorial_8228FC38 *self);
+void fn_8228F738(VideoTutorial_8228FC38 *self, int effect);
+void fn_82512A48(unsigned int id);
+void fn_82672C20(void *movie, const char *method, void *arguments, int count);
+void fn_8228F4F0(VideoTutorial_8228FC38 *self);
+void fn_82BFEDE8(void *video, VideoState_8228FC38 *out);
+void fn_822848B8(void *prompt);
+void fn_8228F078(VideoTutorial_8228FC38 *self);
+int fn_825552C8(Player_8228FC38 *player);
+void fn_8266F628(void *movie, unsigned int frame);
+
+static __forceinline int IsWipeDone(void)
 {
-  float fVar1;
-  void *pvVar2;
-  int *piVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int aiStack_40 [2];
-  int aiStack_38 [6];
-  
-  if ((*(int *)((int)param_2 + 0x70) != 0) && (piVar3 = (int *)fn_82512C30(), *piVar3 != 0)) {
-    fn_8228F478((int)param_2);
-    *(undefined4 *)((int)param_2 + 0x70) = 0;
-  }
-  iVar4 = *(int *)((int)param_2 + 8);
-  if (iVar4 != 1) {
-    if (iVar4 == 3) {
-      fVar1 = (float)((double)*(float *)((int)param_2 + 0x94) + param_1);
-      *(float *)((int)param_2 + 0x94) = fVar1;
-      if (fVar1 < 2.0) {
-        return;
-      }
-      fn_82672C20(*(undefined4 *)((int)param_2 + 0x14),0xffffffff821a9bf4,0,0);
-      uVar5 = 4;
-      goto LAB_8229005c;
-    }
-    if (iVar4 != 5) {
-      if (iVar4 != 7) {
-        if (iVar4 != 9) {
-          return;
+    return lbl_83276774.isWipeDone != 0 ? lbl_83276774.isWipeDone() : 0;
+}
+
+static __forceinline int IsWipeReady(void)
+{
+    return lbl_83276774.isWipeReady != 0 ? lbl_83276774.isWipeReady() : 0;
+}
+
+static __forceinline void SetFlag(unsigned char *flags, unsigned char mask)
+{
+    *flags |= mask;
+}
+
+static __forceinline int IsClosed(VideoTutorial_8228FC38 *self)
+{
+    if (self->active != 0) {
+        if (self->wipe != 0) {
+            return self->wipeDone;
         }
-        if (*(int *)((int)param_2 + 0x58) == 0) {
-          iVar4 = 1;
+        return IsWipeDone();
+    }
+    return 1;
+}
+
+static __forceinline int CanOpen(VideoTutorial_8228FC38 *self)
+{
+    if (self->active != 0) {
+        if (self->wipe != 0) {
+            return 1;
         }
-        else if (*(int *)((int)param_2 + 0x5c) == 0) {
-          if (DAT_83276794 == (code *)0x0) {
-            iVar4 = 0;
-          }
-          else {
-            iVar4 = (*DAT_83276794)();
-          }
+        return IsWipeDone();
+    }
+    return 1;
+}
+
+static __forceinline void GetVideoState(Player_8228FC38 *player, VideoState_8228FC38 *state)
+{
+    if (player->video == 0) {
+        state->state = 1;
+    } else {
+        fn_82BFEDE8(player->video, state);
+    }
+}
+
+static __forceinline void ReleasePrompt(VideoTutorial_8228FC38 *self)
+{
+    if (self->prompt != 0) {
+        fn_822848B8(self->prompt);
+        self->prompt = 0;
+    }
+}
+
+void fn_8228FC38(VideoTutorial_8228FC38 *self, float dt)
+{
+    if (self->musicPending != 0 && *fn_82512C30() != 0) {
+        fn_8228F478(self, "bgmusic");
+        self->musicPending = 0;
+    }
+    switch (self->state) {
+    case 9: {
+        if (IsClosed(self)) {
+            fn_8228F3E8(self);
+            fn_8228F738(self, 0);
+            if (self->sound != 0) {
+                fn_82512A48(self->sound);
+                self->sound = 0;
+            }
+            if (self->paused != 0) {
+                self->paused = 0;
+                fn_8228F478(self, "gameresume");
+            }
+            if (self->active != 0) {
+                self->nextState = 10;
+            }
         }
-        else {
-          iVar4 = *(int *)((int)param_2 + 0x88);
+        if (self->active == 0) {
+            self->timer += dt;
+            if (self->timer >= 0.75f) {
+                self->nextState = 10;
+            }
         }
-        if (iVar4 != 0) {
-          fn_8228F3E8(param_2);
-          fn_8228F738(param_2,0);
-          if (*(uint *)((int)param_2 + 100) != 0) {
-            fn_82512A48(*(uint *)((int)param_2 + 100));
-            *(undefined4 *)((int)param_2 + 100) = 0;
-          }
-          if (*(int *)((int)param_2 + 0x68) != 0) {
-            *(undefined4 *)((int)param_2 + 0x68) = 0;
-            fn_8228F478((int)param_2);
-          }
-          if (*(int *)((int)param_2 + 0x58) != 0) {
-            *(undefined4 *)((int)param_2 + 4) = 10;
-          }
+        break;
+    }
+    case 7:
+        self->timer += dt;
+        if (self->timer >= 6.0f) {
+            fn_82672C20(self->movie, "_root.tutorialCtrl.endOuttro", 0, 0);
+            self->nextState = 8;
         }
-        if (*(int *)((int)param_2 + 0x58) != 0) {
-          return;
+        break;
+    case 5: {
+        VideoState_8228FC38 state;
+        int ended;
+
+        if (self->skipPressed != 0 || self->skipHeld != 0) {
+            if (self->prompt == 0) {
+                int ready;
+
+                if (self->active != 0 && self->wipe == 0) {
+                    ready = IsWipeReady();
+                } else {
+                    ready = 1;
+                }
+                if (ready != 0) {
+                    fn_8228F4F0(self);
+                }
+            }
         }
-        fVar1 = (float)((double)*(float *)((int)param_2 + 0x94) + param_1);
-        *(float *)((int)param_2 + 0x94) = fVar1;
-        if (fVar1 < 0.75) {
-          return;
+        GetVideoState(self->player, &state);
+        ended = state.state == 7;
+        if (self->aborted != 0) {
+            ReleasePrompt(self);
+            if (lbl_83265988 != 0) {
+                unsigned char *flags = lbl_83265988->state->flags;
+
+                if (flags[3] & 0x10) {
+                    self->nextState = 9;
+                    break;
+                }
+                SetFlag(&flags[3], 0x10);
+            }
+            fn_8228F078(self);
+            fn_8228F3E8(self);
+            fn_82672C20(self->movie, "_root.tutorialCtrl.startOuttro", 0, 0);
+            self->nextState = 6;
+        } else if (self->finished != 0 || self->cancelled != 0 || ended) {
+            VideoState_8228FC38 last;
+
+            GetVideoState(self->player, &last);
+            if (self->videoStarted == 0 && self->player != 0 && last.state == 3) {
+                self->videoStarted = fn_825552C8(self->player);
+            }
+            ReleasePrompt(self);
+            self->nextState = 9;
         }
-        *(undefined4 *)((int)param_2 + 4) = 10;
-        return;
-      }
-      fVar1 = (float)((double)*(float *)((int)param_2 + 0x94) + param_1);
-      *(float *)((int)param_2 + 0x94) = fVar1;
-      if (fVar1 < 6.0) {
-        return;
-      }
-      fn_82672C20(*(undefined4 *)((int)param_2 + 0x14),0xffffffff821a9c30,0,0);
-      uVar5 = 8;
-      goto LAB_8229005c;
+        break;
     }
-    if (((*(int *)((int)param_2 + 0x74) != 0) || (*(int *)((int)param_2 + 0x78) != 0)) &&
-       (*(int *)((int)param_2 + 0x50) == 0)) {
-      if ((*(int *)((int)param_2 + 0x58) == 0) || (*(int *)((int)param_2 + 0x5c) != 0)) {
-        iVar4 = 1;
-      }
-      else if (DAT_83276798 == (code *)0x0) {
-        iVar4 = 0;
-      }
-      else {
-        iVar4 = (*DAT_83276798)();
-      }
-      if (iVar4 != 0) {
-        fn_8228F4F0(param_2);
-      }
+    case 3:
+        self->timer += dt;
+        if (self->timer >= 2.0f) {
+            fn_82672C20(self->movie, "_root.tutorialCtrl.endIntro", 0, 0);
+            self->nextState = 4;
+        }
+        break;
+    case 1:
+        if (CanOpen(self)) {
+            self->musicPending = 1;
+            fn_8228F738(self, 1);
+            fn_8266F628(self->movie, 0);
+            fn_82672C20(self->movie, "_root.tutorialCtrl.startIntro", 0, 0);
+            self->nextState = 2;
+        }
+        break;
     }
-    pvVar2 = *(void **)(*(int *)((int)param_2 + 0x1c) + 0x18);
-    if (pvVar2 == (void *)0x0) {
-      aiStack_40[0] = 1;
-    }
-    else {
-      fn_82BFEDE8(pvVar2,aiStack_40);
-    }
-    if (*(int *)((int)param_2 + 0x80) == 0) {
-      if (((*(int *)((int)param_2 + 0x7c) == 0) && (*(int *)((int)param_2 + 0x84) == 0)) &&
-         ((uint)LZCOUNT(aiStack_40[0] + -7) >> 5 == 0)) {
-        return;
-      }
-      pvVar2 = *(void **)(*(int *)((int)param_2 + 0x1c) + 0x18);
-      if (pvVar2 == (void *)0x0) {
-        aiStack_38[0] = 1;
-      }
-      else {
-        fn_82BFEDE8(pvVar2,aiStack_38);
-      }
-      if (((*(int *)((int)param_2 + 0x6c) == 0) && (*(void **)((int)param_2 + 0x1c) != (void *)0x0))
-         && (aiStack_38[0] == 3)) {
-        iVar4 = fn_825552C8(*(void **)((int)param_2 + 0x1c));
-        *(int *)((int)param_2 + 0x6c) = iVar4;
-      }
-      if (*(int *)((int)param_2 + 0x50) != 0) {
-        fn_822848B8();
-        *(undefined4 *)((int)param_2 + 0x50) = 0;
-      }
-LAB_8228ff8c:
-      uVar5 = 9;
-    }
-    else {
-      if (*(int *)((int)param_2 + 0x50) != 0) {
-        fn_822848B8();
-        *(undefined4 *)((int)param_2 + 0x50) = 0;
-      }
-      if (lbl_83265988 != 0) {
-        iVar4 = *(int *)(*(int *)(lbl_83265988 + 0xf0) + 8);
-        if ((*(byte *)(iVar4 + 3) & 0x10) != 0) goto LAB_8228ff8c;
-        *(byte *)(iVar4 + 3) = *(byte *)(iVar4 + 3) | 0x10;
-      }
-      fn_8228F078(param_2);
-      fn_8228F3E8(param_2);
-      fn_82672C20(*(undefined4 *)((int)param_2 + 0x14),0xffffffff821a9c10,0,0);
-      uVar5 = 6;
-    }
-    goto LAB_8229005c;
-  }
-  if (*(int *)((int)param_2 + 0x58) == 0) {
-    iVar4 = 1;
-LAB_8229001c:
-    if (iVar4 == 0) {
-      return;
-    }
-  }
-  else if (*(int *)((int)param_2 + 0x5c) == 0) {
-    if (DAT_83276794 == (code *)0x0) {
-      iVar4 = 0;
-    }
-    else {
-      iVar4 = (*DAT_83276794)();
-    }
-    goto LAB_8229001c;
-  }
-  *(undefined4 *)((int)param_2 + 0x70) = 1;
-  fn_8228F738(param_2,1);
-  fn_8266F628(*(int *)((int)param_2 + 0x14),0);
-  fn_82672C20(*(undefined4 *)((int)param_2 + 0x14),0xffffffff821a9bd4,0,0);
-  uVar5 = 2;
-LAB_8229005c:
-  *(undefined4 *)((int)param_2 + 4) = uVar5;
-  return;
 }

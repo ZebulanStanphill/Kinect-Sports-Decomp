@@ -1,69 +1,46 @@
-extern unsigned int *auStack_28;
-extern unsigned int iStack_30;
-extern unsigned int uStack_2c;
-
-
-unsigned __int64 fn_82934408(int param_1,int *param_2,unsigned int *param_3)
-
+struct Node_82934408 {
+  char pad0[0x4];
+  int kind;
+  struct Node_82934408 * child;
+  struct Node_82934408 * next;
+  int f10;
+  int f14;
+  char pad1[0x4];
+  unsigned f1c;
+  unsigned f20;
+};
+typedef struct Node_82934408 Node_82934408;
+typedef struct Mid_82934408 { char pad[0x18]; struct Leaf_82934408 *leaf; } Mid_82934408;
+typedef struct Leaf_82934408 { char pad[0x30]; Node_82934408 *node; } Leaf_82934408;
+extern int fn_82934408(Node_82934408 *n, int *out, unsigned *align)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int iStack_30;
-  unsigned int uStack_2c;
-  unsigned int auStack_28 [1];
-  
-  if (param_3 == (unsigned int *)0x0) {
-    param_3 = auStack_28;
-  }
-  iVar1 = *(int *)(param_1 + 4);
-  if (iVar1 == 9) {
-    iVar1 = *(int *)(param_1 + 0x10);
-    if ((iVar1 == 1) || (iVar1 == 0)) {
-      *param_2 = 1;
-      uVar3 = *(unsigned int *)(param_1 + 0x20);
-    }
-    else if (iVar1 == 2) {
-      *param_2 = *(int *)(param_1 + 0x20);
-      uVar3 = *(unsigned int *)(param_1 + 0x1c);
-    }
-    else {
-      if (iVar1 != 3) {
-        return 0xffffffff80004005;
-      }
-      uVar3 = 1;
-      *param_2 = 1;
-    }
-    *param_3 = uVar3;
-  }
-  else if (iVar1 == 8) {
-    uVar2 = fn_82934408(*(unsigned int *)(param_1 + 0x10),param_2,param_3);
-    if ((int)uVar2 < 0) {
-      return uVar2;
-    }
-    *param_2 = *(int *)(param_1 + 0x14) * *param_2;
-  }
-  else {
-    if (iVar1 != 1) {
-      return 0xffffffff80004005;
-    }
-    *param_2 = 0;
-    *param_3 = 0;
+  unsigned tmp;
+  int k;
+  if (align == 0)
+    align = &tmp;
+  k = n->kind;
+  if (k == 9) {
+    int t = n->f10;
+    unsigned v;
+    if (t == 1 || t == 0) { *out = 1; v = n->f20; }
+    else if (t == 2) { *out = n->f20; v = n->f1c; }
+    else if (t == 3) { v = 1; *out = 1; }
+    else return 0x80004005;
+    *align = v;
+  } else if (k == 8) {
+    int r = fn_82934408((Node_82934408 *)n->f10, out, align);
+    if (r < 0) return r;
+    *out = *out * n->f14;
+  } else if (k == 1) {
+    *align = 0; *out = 0;
     do {
-      uVar2 = fn_82934408(*(unsigned int *)(*(int *)(*(int *)(param_1 + 8) + 0x18) + 0x30),
-                            &iStack_30,&uStack_2c);
-      if ((int)uVar2 < 0) {
-        return uVar2;
-      }
-      *param_2 = *param_2 + iStack_30;
-      uVar3 = *param_3;
-      if (*param_3 < uStack_2c) {
-        uVar3 = uStack_2c;
-      }
-      *param_3 = uVar3;
-      param_1 = *(int *)(param_1 + 0xc);
-    } while (param_1 != 0);
-  }
+      unsigned al; int sz;
+      int r = fn_82934408(((Mid_82934408 *)n->child)->leaf->node, &sz, &al);
+      if (r < 0) return r;
+      *out = sz + *out;
+      { unsigned m = *align; if (al > m) m = al; *align = m; }
+      n = n->next;
+    } while (n != 0);
+  } else return 0x80004005;
   return 0;
 }
-

@@ -1,73 +1,99 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82E01E28(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Shape_82E01E28 Shape_82E01E28;
+
+typedef struct ShapeVtbl_82E01E28 {
+    void *slots[10];
+    void (*update)(Shape_82E01E28 *self); /* 0x28 */
+} ShapeVtbl_82E01E28;
+
+struct Shape_82E01E28 {
+    ShapeVtbl_82E01E28 *vtbl; /* 0x0 */
+    char pad4[0xcc];
+    int material; /* 0xd0 */
+    int count;    /* 0xd4 */
+};
+
+typedef struct Owner_82E01E28 {
+    char pad0[0xc];
+    int id;                /* 0xc */
+    Shape_82E01E28 *shape; /* 0x10 */
+} Owner_82E01E28;
+
+typedef struct Header_82E01E28 {
+    char pad0[0x20];
+    signed char numParts; /* 0x20 */
+} Header_82E01E28;
+
+typedef struct Part_82E01E28 {
+    char pad0[0x50];
+    __vector4 min; /* 0x50 */
+    __vector4 max; /* 0x60 */
+    char pad70[0x70];
+} Part_82E01E28;
+
+typedef struct Model_82E01E28 {
+    char pad0[0x1c];
+    Header_82E01E28 *header; /* 0x1c */
+    char pad20[0x28];
+    Part_82E01E28 *parts; /* 0x48 */
+} Model_82E01E28;
+
+typedef struct Instance_82E01E28 {
+    char pad0[0x10];
+    char body[0x10]; /* 0x10 */
+    int flags;       /* 0x20 */
+} Instance_82E01E28;
+
+typedef struct Entry_82E01E28 {
+    __vector4 min; /* 0x00 */
+    __vector4 max; /* 0x10 */
+    int ownerId;   /* 0x20 */
+    void *body;    /* 0x24 */
+    int pad28[2];
+    int flags;          /* 0x30 */
+    int context;        /* 0x34 */
+    int material;       /* 0x38 */
+    int count;          /* 0x3c */
+    char *scratch;      /* 0x40 */
+    int enabled;        /* 0x44 */
+    int next;           /* 0x48 */
+    unsigned char done; /* 0x4c */
+} Entry_82E01E28;
+
+signed char fn_82E01E28(Owner_82E01E28 *owner, Model_82E01E28 *model, Instance_82E01E28 *instance,
+                        int context, Entry_82E01E28 *entries, char *scratch)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v13;
-    unsigned int ctr = 0;
+    int count;
+    signed char numParts;
+    signed char i;
+    Part_82E01E28 *part;
 
-    r29 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r26 = r4;
-    r28 = r5;
-    r27 = r6;
-    r31 = r7;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (212))));
-    if (((int)(r5) <= (int)(0))) goto L_82E01F28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (28))));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (32))));
-    r3 = (unsigned int)(signed char)r10;
-    if (((int)(r3) <= (int)(0))) goto L_82E01F2C;
-    r6 = 0;
-    r9 = 80;
-    r11 = r6;
-    r8 = 96;
-    r25 = 16;
-    r4 = 1;
-L_82E01E9C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (72))));
-    r7 = (unsigned int)((int)r11 * (224));
-    r10 = r7 + r10;
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    *(__vector4 *)(r31) = v0;
-    v13 = *(const __vector4 *)(((const char *)(r10) + (int)(r8)));
-    *(__vector4 *)(((const char *)(r31) + (int)(r25))) = v13;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r10);
-    r10 = r28 + (16);
-    if (((r28) != (0))) goto L_82E01ED0;
-    r10 = r6;
-L_82E01ED0:
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r10);
-    r11 = r11 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (32))));
-    r9 = 80;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r10);
-    r11 = (unsigned int)(signed char)r11;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r27);
-    r8 = 96;
-    *(unsigned char *)(((char *)(r31) + (76))) = (unsigned char)(r6);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (208))));
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r30);
-    r30 = r30 + (96);
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r4);
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r6);
-    r31 = r31 + (80);
-    if (((int)(r11) < (int)(r3))) goto L_82E01E9C;
-    return;
-L_82E01F28:
-    r3 = 0;
-L_82E01F2C:
-    return;
+    owner->shape->vtbl->update(owner->shape);
+    count = owner->shape->count;
+    if (count > 0) {
+        numParts = model->header->numParts;
+        for (i = 0; i < numParts; i++) {
+            part = &model->parts[i];
+            entries->min = part->min;
+            entries->count = count;
+            entries->max = part->max;
+            entries->ownerId = owner->id;
+            entries->body = instance ? instance->body : 0;
+            entries->flags = instance->flags;
+            entries->context = context;
+            entries->done = 0;
+            entries->material = owner->shape->material;
+            entries->next = 0;
+            entries->scratch = scratch;
+            scratch += 0x60;
+            entries->enabled = 1;
+            entries++;
+        }
+    } else {
+        numParts = 0;
+    }
+    return numParts;
 }

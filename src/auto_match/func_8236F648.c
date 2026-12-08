@@ -1,95 +1,115 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_822AA770();
-extern int fn_8236FB68();
-extern int fn_82508078();
-extern int fn_8288B760();
-extern unsigned int uRam831d1ba4;
+typedef struct Value_8236F648 {
+    char pad[0x20];
+    float value; /* 0x20 */
+} Value_8236F648;
 
+typedef struct Array_8236F648 {
+    Value_8236F648 **data; /* 0x0 */
+    char pad[0xc];
+    unsigned int index; /* 0x10 */
+} Array_8236F648;
 
-void fn_8236F648(int param_1,int param_2)
+typedef struct Player_8236F648 {
+    char pad[0x168];
+    void *source; /* 0x168 */
+    int active;   /* 0x16c */
+} Player_8236F648;
 
+typedef struct Game_8236F648 {
+    char pad[8];
+    Array_8236F648 ***arrays; /* 0x8 */
+    char gap[0x98];
+    void *sink; /* 0xa4 */
+    char gap2[0x118];
+    int leadLimit; /* 0x1c0 */
+    char gap3[4];
+    int bigLead; /* 0x1c8 */
+    char gap4[0x34];
+    int round; /* 0x200 */
+} Game_8236F648;
+
+extern unsigned int lbl_831D1B28[];
+extern Player_8236F648 *fn_822AA770(Array_8236F648 *array);
+extern unsigned char fn_8288B760(void *source);
+extern void *fn_8236FB68(int id);
+extern void fn_82508078(void *sink, void *item, int flags);
+
+static __forceinline Array_8236F648 *GetArray(Game_8236F648 *game, int index)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  unsigned int uVar7;
-  int iVar10;
-  unsigned int uVar11;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  bool bVar12;
-  int iVar13;
-  
-  iVar13 = param_2 * 4;
-  iVar10 = fn_822AA770(*(unsigned int *)(**(int **)(param_1 + 8) + iVar13));
-  if (iVar10 != 0) {
-    if (*(int *)(iVar10 + 0x168) == 0) {
-      uVar11 = *(unsigned int *)(iVar10 + 0x16c);
-    }
-    else {
-      uVar11 = fn_8288B760();
-      uVar11 = uVar11 & 0xff;
-    }
-    bVar12 = true;
-    if (uVar11 != 0) goto LAB_8236f6a4;
-  }
-  bVar12 = false;
-LAB_8236f6a4:
-  uVar7 = (unsigned int)((unsigned __int64)LZCOUNT(param_2) >> 3) & 4;
-  iVar10 = **(int **)(param_1 + 8);
-  iVar2 = **(int **)(param_1 + 8);
-  piVar3 = *(int **)(iVar10 + uVar7);
-  piVar4 = *(int **)(iVar10 + iVar13);
-  piVar5 = *(int **)(iVar2 + iVar13);
-  piVar6 = *(int **)(uVar7 + iVar2);
-  iVar10 = (int)*(float *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x20);
-  iVar2 = (int)*(float *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x20);
-  uVar11 = (unsigned int)*(float *)(*(int *)(piVar6[4] * 4 + *piVar6) + 0x20);
-  uVar1 = (unsigned int)*(float *)(*(int *)(piVar5[4] * 4 + *piVar5) + 0x20);
-  uVar11 = (int)((~(unsigned __int64)(uVar1 ^ uVar11) & 0xffffffff) >> 0x1f) + (unsigned int)(uVar1 <= uVar11) & 1;
-  if (iVar10 <= iVar2) {
-    iVar10 = iVar2;
-  }
-  piVar3 = *(int **)(**(int **)(param_1 + 8) + uVar7);
-  piVar4 = *(int **)(**(int **)(param_1 + 8) + iVar13);
-  iVar13 = (int)*(float *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x20);
-  iVar2 = (int)*(float *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x20);
-  if (iVar2 < iVar13) {
-    iVar13 = iVar2;
-  }
-  if (((bVar12) && (uVar11 != 0)) && (*(int *)(param_1 + 0x1c8) < iVar10 - iVar13)) {
-    uVar8 = 7;
-  }
-  else if (*(int *)(param_1 + 0x200) == 1) {
-    uVar8 = 0x11;
-  }
-  else if (*(int *)(param_1 + 0x200) < *(int *)(param_1 + 0x1c0)) {
-    if (!bVar12) {
-      return;
-    }
-    if (uVar11 == 0) {
-      return;
-    }
-    if ((unsigned int)(iVar10 - iVar13) <= uRam831d1ba4) {
-      return;
-    }
-    uVar8 = 0x1b;
-  }
-  else {
-    if (!bVar12) {
-      return;
-    }
-    uVar8 = 0x12;
-  }
-  lVar9 = fn_8236FB68(uVar8);
-  if (lVar9 != 0) {
-    fn_82508078(*(unsigned int *)(param_1 + 0xa4),lVar9,0);
-  }
-  return;
+    Game_8236F648 *owner = game;
+
+    return (*owner->arrays)[index];
 }
 
+static __forceinline int Score(Game_8236F648 *game, int index)
+{
+    Array_8236F648 *array = (*game->arrays)[index];
+
+    return (int)array->data[array->index]->value;
+}
+
+static __forceinline int ScoreOwner(Game_8236F648 *game, int index)
+{
+    Array_8236F648 *array = GetArray(game, index);
+
+    return (int)array->data[array->index]->value;
+}
+
+static __forceinline int Max(int a, int b)
+{
+    return a < b ? b : a;
+}
+
+static __forceinline int Min(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+void fn_8236F648(Game_8236F648 *self, int index)
+{
+    Player_8236F648 *player = fn_822AA770((*self->arrays)[index]);
+    int active;
+    int other;
+    int leading;
+    int hi;
+    int lo;
+    int difference;
+    int id;
+    void *item;
+
+    if (player != 0 && (player->source ? fn_8288B760(player->source) : player->active) != 0) {
+        active = 1;
+    } else {
+        active = 0;
+    }
+    other = index == 0;
+    leading = ScoreOwner(self, index) > ScoreOwner(self, other);
+    hi = Max(Score(self, index), Score(self, other));
+    lo = Min(Score(self, index), Score(self, other));
+    difference = hi - lo;
+    if (active && leading && difference > self->bigLead) {
+        id = 7;
+    } else if (self->round == 1) {
+        id = 0x11;
+    } else if (self->round >= self->leadLimit) {
+        if (!active) {
+            return;
+        }
+        id = 0x12;
+    } else {
+        if (!active) {
+            return;
+        }
+        if (!leading) {
+            return;
+        }
+        if ((unsigned int)difference <= lbl_831D1B28[0x1f]) {
+            return;
+        }
+        id = 0x1b;
+    }
+    item = fn_8236FB68(id);
+    if (item != 0) {
+        fn_82508078(self->sink, item, 0);
+    }
+}

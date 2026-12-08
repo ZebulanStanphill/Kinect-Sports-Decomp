@@ -1,23 +1,2 @@
-void fn_82D69958(unsigned __int64 param_1,int param_2,short param_3)
-
-{
-  int iVar1;
-  unsigned char *puVar2;
-  
-  iVar1 = 0;
-  if (*(unsigned char *)(param_2 + 0xe) == 0) {
-    return;
-  }
-  puVar2 = (unsigned char *)(param_2 + 0x10);
-  do {
-    if (*(short *)(puVar2 + 2) == param_3) {
-      *puVar2 = 0;
-      puVar2[1] = 0;
-      return;
-    }
-    iVar1 = iVar1 + 1;
-    puVar2 = puVar2 + 8;
-  } while (iVar1 < (int)(unsigned int)*(unsigned char *)(param_2 + 0xe));
-  return;
-}
-
+typedef struct { unsigned char a,b; unsigned short id; int x; } Entry_82D69958; typedef struct { char pad[14]; unsigned char n; char p; Entry_82D69958 e[1]; } State_82D69958;
+void fn_82D69958(int unused,State_82D69958*s,unsigned short v){ int n=s->n; int i=0; Entry_82D69958 *p=s->e; if(n>0) do { if(p->id==v){p->a=0;p->b=0;return;} ++p; ++i;}while(i<n); }

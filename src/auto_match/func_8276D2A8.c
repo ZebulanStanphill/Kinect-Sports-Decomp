@@ -1,78 +1,89 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-extern int fn_8267BE38();
-extern int fn_827673B0();
-extern int fn_8276AB50();
-extern int fn_8276B860();
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6a;
-extern unsigned int uStack_6c;
+typedef struct Range_8276D2A8 {
+    unsigned short first;
+    unsigned short last;
+} Range_8276D2A8;
 
+typedef struct Ranges_8276D2A8 {
+    unsigned int handle;
+    unsigned int count;
+    unsigned int capacity;
+} Ranges_8276D2A8;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Input_8276D2A8 Input_8276D2A8;
 
-unsigned __int64 fn_8276D2A8(unsigned __int64 param_1,int *param_2)
+typedef struct Vtable_8276D2A8 {
+    void *unused[14];
+    unsigned int (*count)(Input_8276D2A8 *);
+} Vtable_8276D2A8;
 
+typedef struct Buffer_8276D2A8 {
+    char pad00[8];
+    const unsigned char **data; /* 0x08 */
+    char pad0c[4];
+    unsigned int offset; /* 0x10 */
+} Buffer_8276D2A8;
+
+struct Input_8276D2A8 {
+    const Vtable_8276D2A8 *vtable;
+    char pad04[0x24];
+    Buffer_8276D2A8 buffer; /* 0x28 */
+};
+
+extern void fn_8276AB50(Ranges_8276D2A8 *, const Range_8276D2A8 *);
+extern void fn_827673B0(Ranges_8276D2A8 *, unsigned int, unsigned int, unsigned char);
+extern void fn_8276B860(void *, const Ranges_8276D2A8 *);
+extern void fn_8267BE38(unsigned int);
+
+static __forceinline unsigned short ReadIndex_8276D2A8(const unsigned char *data)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned char *puVar4;
-  int iVar5;
-  unsigned short uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned short uStack_6c;
-  unsigned short uStack_6a;
-  struct { unsigned int first; unsigned int second; } stack_pair_68;
-
-  unsigned int uStack_60;
-  
-  stack_pair_68.first = 0;
-  uStack_60 = 0;
-  uVar6 = 0;
-  stack_pair_68.second = 0;
-  uVar8 = 0;
-  bVar1 = false;
-  uVar7 = 0;
-  iVar2 = (**(int (***)())(*param_2 + 0x38))(param_2);
-  if (iVar2 != 0) {
-    iVar2 = 0;
-    uVar6 = 0;
-    do {
-      iVar5 = param_2[0xe] + iVar2;
-      puVar4 = (unsigned char *)(*(int *)param_2[0xc] + iVar5);
-      if (bVar1) {
-        if (uVar8 == CONCAT11(puVar4[1],*puVar4) - 1) goto LAB_8276d334;
-        uStack_6a = (unsigned short)uVar8;
-        uStack_6c = uVar6;
-        fn_8276AB50(&stack_pair_68.first,&uStack_6c);
-        bVar1 = false;
-      }
-      else {
-        bVar1 = true;
-        uVar6 = CONCAT11(puVar4[1],*puVar4);
-LAB_8276d334:
-        uVar7 = uVar7 + 1;
-        iVar2 = iVar2 + 8;
-        puVar4 = (unsigned char *)(*(int *)param_2[0xc] + iVar5);
-        uVar8 = (unsigned int)CONCAT11(puVar4[1],*puVar4);
-      }
-      uVar3 = (**(int (***)())(*param_2 + 0x38))(param_2);
-    } while (uVar7 < uVar3);
-  }
-  if (bVar1) {
-    uStack_6a = (unsigned short)uVar8;
-    uStack_6c = uVar6;
-    fn_8276AB50(&stack_pair_68.first,&uStack_6c);
-  }
-  fn_827673B0(&stack_pair_68.first,0,stack_pair_68.second,0);
-  fn_8276B860(param_1,&stack_pair_68.first);
-  fn_8267BE38(stack_pair_68.first);
-  return param_1;
+    return (unsigned short)((data[1] << 8) | data[0]);
 }
 
+void *fn_8276D2A8(void *output, Input_8276D2A8 *input)
+{
+    unsigned char sortMode;
+    Range_8276D2A8 range;
+    Ranges_8276D2A8 ranges;
+    unsigned short first = 0;
+    unsigned short last = 0;
+    unsigned char open = 0;
+    unsigned int index = 0;
+
+    ranges.handle = 0;
+    ranges.capacity = 0;
+    ranges.count = 0;
+    if (input->vtable->count(input) != 0) {
+        Buffer_8276D2A8 *buffer = &input->buffer;
+        unsigned int displacement = 0;
+
+        do {
+            unsigned int offset = buffer->offset + displacement;
+            const unsigned char *data = *buffer->data + offset;
+            if (!open) {
+                open = 1;
+                first = ReadIndex_8276D2A8(data);
+            } else if (last != ReadIndex_8276D2A8(data) - 1) {
+                range.first = first;
+                range.last = last;
+                fn_8276AB50(&ranges, &range);
+                open = 0;
+                goto iterate;
+            }
+            ++index;
+            displacement += 8;
+            last = ReadIndex_8276D2A8(*buffer->data + offset);
+        iterate:;
+        } while (index < input->vtable->count(input));
+    }
+
+    if (open) {
+        range.first = first;
+        range.last = last;
+        fn_8276AB50(&ranges, &range);
+    }
+    sortMode = 0;
+    fn_827673B0(&ranges, 0, ranges.count, sortMode);
+    fn_8276B860(output, &ranges);
+    fn_8267BE38(ranges.handle);
+    return output;
+}

@@ -1,45 +1,61 @@
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Target_82464728 {
+    char pad0[0x50];
+    float value50; /* 0x50 */
+    char pad54[0x8];
+    float value5c; /* 0x5c */
+    float value60; /* 0x60 */
+    unsigned char done64; /* 0x64 */
+    unsigned char pad65;
+    unsigned char active66; /* 0x66 */
+} Target_82464728;
 
+typedef struct Fader_82464728 Fader_82464728;
 
-void fn_82464728(double param_1,int *param_2)
+typedef struct FaderVtbl_82464728 {
+    void (*slot0)(Fader_82464728 *self);
+    void (*setState)(Fader_82464728 *self, int state);
+} FaderVtbl_82464728;
 
+struct Fader_82464728 {
+    FaderVtbl_82464728 *vtbl; /* 0x00 */
+    int state; /* 0x04 */
+    int pad8[2];
+    Target_82464728 *target; /* 0x10 */
+    float remaining; /* 0x14 */
+    float duration; /* 0x18 */
+};
+
+extern const float lbl_821CA45C[2];
+
+void fn_82464728(Fader_82464728 *self, float dt)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  
-  iVar3 = param_2[1];
-  if (iVar3 != 8) {
-    if (iVar3 == 9) {
-                    /* WARNING: Could not recover jumptable at 0x82464784. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-      (**(int (***)())(*param_2 + 4))(param_2,10);
-      return;
+    switch (self->state) {
+    case 8:
+    case 11: {
+        Target_82464728 *target;
+        float remaining;
+        float duration;
+        float level;
+        remaining = self->remaining - dt;
+        target = self->target;
+        duration = self->duration;
+        { float *pValue5c = &target->value5c; *pValue5c = 0.0f; }
+        target->active66 = 1;
+        level = lbl_821CA45C[1] - remaining / duration;
+        target->value60 = level;
+        target->value50 = level;
+        self->remaining = remaining;
+        break;
     }
-    if (iVar3 != 10) {
-      if (iVar3 == 0xb) goto LAB_82464788;
-      if (iVar3 != 0xc) {
-        return;
-      }
+    case 9:
+        self->vtbl->setState(self, 10);
+        break;
+    case 10:
+    case 12:
+        if (self->target != 0) {
+            self->target->done64 = 1;
+            self->target = 0;
+        }
+        break;
     }
-    if (param_2[4] == 0) {
-      return;
-    }
-    *(unsigned char *)(param_2[4] + 100) = 1;
-    param_2[4] = 0;
-    return;
-  }
-LAB_82464788:
-  fVar1 = (float)param_2[5];
-  iVar3 = param_2[4];
-  fVar2 = (float)param_2[6];
-  param_2[5] = (int)(float)((double)fVar1 - param_1);
-  *(unsigned int *)(iVar3 + 0x5c) = ltcg_pool_0_0f;
-  fVar1 = lbl_821CA460 - (float)((double)fVar1 - param_1) / fVar2;
-  *(float *)(iVar3 + 0x60) = fVar1;
-  *(float *)(iVar3 + 0x50) = fVar1;
-  *(unsigned char *)(iVar3 + 0x66) = 1;
-  return;
 }
-

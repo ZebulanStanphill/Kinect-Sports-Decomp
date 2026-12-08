@@ -1,87 +1,95 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemCpy();
-extern int fn_82384DC0();
-extern int fn_823863A8();
-extern int fn_823864B8();
-extern int fn_823865C8();
-extern int fn_823866C0();
-extern float lbl_8218E8E8;
+typedef struct Event_82384CA0 {
+    int slot;
+    int pad4;
+    int from;
+    int to;
+    __vector4 position;
+    __vector4 direction;
+    unsigned char pad30[4];
+    int kind;
+    short sound;
+    unsigned char pad3A[6];
+} Event_82384CA0;
 
-__vector4 fn_82384CA0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Slot_82384CA0 {
+    unsigned char pad0[0x7c];
+    int moving;
+    unsigned char pad80[0x94 - 0x80];
+    int playing;
+    unsigned char pad98[0x140 - 0x98];
+} Slot_82384CA0;
+
+typedef struct Ball_82384CA0 {
+    unsigned char pad0[0x200];
+    Slot_82384CA0 slots[23];
+    unsigned char pad1EC0[0x1f60 - 0x1ec0];
+    Event_82384CA0 event;
+} Ball_82384CA0;
+
+extern const float lbl_8218E8E8;
+
+extern void XMemCpy(void *dest, const void *src, unsigned int size);
+extern void fn_82384DC0(Ball_82384CA0 *self, int from, int to, __vector4 *start, __vector4 *end, int kind,
+                        __vector4 direction);
+extern __vector4 *fn_823863A8(unsigned int *key);
+extern int fn_823864B8(unsigned int *key);
+extern short *fn_823865C8(unsigned int *key);
+extern int fn_823866C0(unsigned int *key);
+
+static __forceinline __vector4 *Position(Ball_82384CA0 *ball)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v12, v13;
+    unsigned int key = (unsigned int)ball;
 
-    r30 = r3;
-    r29 = r5;
-    r5 = 64;
-    r3 = r3 + (8032);
-    r31 = r4;
-    r3 = (unsigned int)XMemCpy(r3, r5);
-    if (((r29) == (0))) goto L_82384D20;
-    r11 = 32;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r7 = ((unsigned int)stack) + (112);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r6 = ((unsigned int)stack) + (128);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r3 = r30;
-    v1 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    r3 = (unsigned int)fn_82384DC0(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (112);
-    r10 = ((unsigned int)stack) + (128);
-    r9 = (unsigned int)&lbl_8218E8E8;
-    r8 = 8048;
-    r9 = (unsigned int)&lbl_8218E8E8;
-    v13 = *(const __vector4 *)(r11);
-    v0 = *(const __vector4 *)(r10);
-    v13 = __vsubfp(v13, v0);
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vspltw(v12, 0x0);
-    v0 = __vmaddfp(v13, v12, v0);
-    *(__vector4 *)(((const char *)(r30) + (8048))) = v0;
-L_82384D20:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (320));
-    r11 = r11 + r30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (636))));
-    if (((r10) == (0))) goto L_82384D58;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_823863A8(r3, r4, r5);
-    r11 = 16;
-    r10 = r3;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    *(__vector4 *)(r3) = v0;
-    goto L_82384DA8;
-L_82384D58:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (660))));
-    if (((r11) == (0))) goto L_82384D9C;
-    r11 = (unsigned int)(*(const short *)(((char *)(r31) + (56))));
-    r31 = 19;
-    if (((r11) == (18))) goto L_82384D78;
-    r31 = r11;
-L_82384D78:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_823865C8(r3, r4, r5);
-    r11 = r3;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned short *)((r11)) = (unsigned short)(r31);
-    r3 = (unsigned int)fn_823864B8(r3);
-    goto L_82384DB4;
-L_82384D9C:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_823864B8(r3);
-L_82384DA8:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_823866C0(r3);
-L_82384DB4:
-    return v1;
+    return fn_823863A8(&key);
+}
+
+static __forceinline short *Sound(Ball_82384CA0 *ball)
+{
+    unsigned int key = (unsigned int)ball;
+
+    return fn_823865C8(&key);
+}
+
+static __forceinline void Stop(Ball_82384CA0 *ball)
+{
+    unsigned int key = (unsigned int)ball;
+
+    fn_823864B8(&key);
+}
+
+static __forceinline void Release(Ball_82384CA0 *ball)
+{
+    unsigned int key = (unsigned int)ball;
+
+    fn_823866C0(&key);
+}
+
+void fn_82384CA0(Ball_82384CA0 *self, Event_82384CA0 *event, int blend)
+{
+    __vector4 end;
+    __vector4 start;
+    Slot_82384CA0 *slot;
+    int sound;
+
+    XMemCpy(&self->event, event, sizeof(Event_82384CA0));
+    if (blend != 0) {
+        fn_82384DC0(self, event->from, event->to, &start, &end, event->kind, event->direction);
+        self->event.position =
+            __vmaddfp(__vsubfp(end, start), __vspltw(__lvlx(&lbl_8218E8E8, 0), 0), start);
+    }
+    slot = &self->slots[event->slot];
+    if (slot->moving != 0) {
+        *Position(self) = event->position;
+    } else {
+        if (slot->playing != 0) {
+            sound = event->sound == 18 ? 19 : event->sound;
+            *Sound(self) = (short)sound;
+            Stop(self);
+            return;
+        }
+        Stop(self);
+    }
+    Release(self);
 }

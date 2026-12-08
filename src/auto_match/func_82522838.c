@@ -1,36 +1,48 @@
-extern unsigned int **ppuRam83297d04;
-extern unsigned int **ppuRam83297d08;
-extern int fn_825228E0();
-extern int fn_8265C9E0();
-extern int atexit();
-extern unsigned int lbl_821C2D14;
-extern unsigned int *lbl_832767CC;
-extern unsigned int *lbl_832823E0;
-extern unsigned int uRam83297cfc;
-extern unsigned int uRam83297d00;
-extern unsigned int uRam83297d0c;
+typedef struct Listener_82522838 {
+    void *vtbl;
+} Listener_82522838;
 
+typedef struct Service_82522838 {
+    int state;                      /* 0x0 */
+    char padding4[0xf4];
+    int count;                      /* 0xf8 */
+    unsigned char busy;             /* 0xfc */
+    Listener_82522838 first;        /* 0x100 */
+    Listener_82522838 second;       /* 0x104 */
+} Service_82522838;
+
+extern unsigned int lbl_83297D0C;
+extern Service_82522838 lbl_83297C04;
+extern Service_82522838 *lbl_832767CC;
+extern Listener_82522838 *lbl_832823E0;
+extern char lbl_821C2D14[];
+
+extern void fn_825228E0(Service_82522838 *service);
+extern void fn_8313F4F8(void);
+extern int atexit(void (*function)(void));
+extern void *fn_8265C9E0(unsigned int size);
 
 void fn_82522838(void)
-
 {
-  if ((uRam83297d0c & 1) == 0) {
-    uRam83297d0c = uRam83297d0c | 1;
-    ppuRam83297d04 = &lbl_821C2D14;
-    ppuRam83297d08 = &lbl_821C2D14;
-    uRam83297cfc = 0;
-    uRam83297d00 = 0;
-    fn_825228E0(0xffffffff83297c04);
-    atexit(0xffffffff8313f4f8);
-  }
-  lbl_832767CC = (unsigned int *)0x83297c04;
-  lbl_832823E0 = (unsigned int *)fn_8265C9E0(4);
-  if (lbl_832823E0 == (unsigned int *)0x0) {
-    lbl_832823E0 = (unsigned int *)0x0;
-  }
-  else {
-    *lbl_832823E0 = &lbl_821C2D14;
-  }
-  *lbl_832767CC = 1;
-  return;
+    Listener_82522838 *memory;
+    Listener_82522838 *listener;
+    if ((lbl_83297D0C & 1) == 0) {
+        lbl_83297D0C |= 1;
+        lbl_83297C04.first.vtbl = lbl_821C2D14;
+        lbl_83297C04.second.vtbl = lbl_821C2D14;
+        lbl_83297C04.count = 0;
+        lbl_83297C04.busy = 0;
+        fn_825228E0(&lbl_83297C04);
+        atexit(fn_8313F4F8);
+    }
+    lbl_832767CC = &lbl_83297C04;
+    memory = (Listener_82522838 *)fn_8265C9E0(4);
+    if (memory != 0) {
+        memory->vtbl = lbl_821C2D14;
+        listener = memory;
+    } else {
+        listener = 0;
+    }
+    lbl_832767CC->state = 1;
+    lbl_832823E0 = listener;
 }

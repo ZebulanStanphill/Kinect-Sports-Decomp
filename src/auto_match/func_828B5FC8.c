@@ -1,68 +1,56 @@
-#define true 1
-extern int fn_8288B4C0();
-extern int fn_8288DD10();
-extern int fn_828A12E8();
-extern int fn_828B5ED8();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
-extern unsigned int uStack_4e;
-extern unsigned int uStack_50;
+typedef struct Entry_828B5FC8 {
+    unsigned short id;
+    unsigned short value;
+} Entry_828B5FC8;
 
+typedef struct Vec_828B5FC8 {
+    Entry_828B5FC8 *first;
+    Entry_828B5FC8 *last;
+    Entry_828B5FC8 *end;
+} Vec_828B5FC8;
 
-void fn_828B5FC8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Obj_828B5FC8 {
+    int pad0;
+    Vec_828B5FC8 vec;
+    int pad10;
+    unsigned short f14;
+} Obj_828B5FC8;
 
+typedef struct Info_828B5FC8 {
+    char pad[0x20];
+    unsigned short bits;
+} Info_828B5FC8;
+
+extern int fn_8288B4C0(void *a, void *reader);
+extern Info_828B5FC8 *fn_8288DD10(void *a, unsigned short id);
+extern void *fn_828A12E8(void *p);
+extern void fn_828B5ED8(Vec_828B5FC8 *v, Entry_828B5FC8 *e);
+extern int fn_828E9D90(void *reader);
+extern int fn_828E9DA8(void *reader);
+extern unsigned int fn_828E9FF8(void *reader, int n);
+
+static __forceinline unsigned int ReadBits_828B5FC8(void *reader, int n)
 {
-  unsigned short uVar1;
-  int iVar3;
-  int iVar4;
-  unsigned short uVar5;
-  unsigned __int64 uVar2;
-  unsigned short uVar6;
-  unsigned short uStack_50;
-  unsigned short uStack_4e;
-  
-  iVar3 = fn_828E9DA8(param_3);
-  iVar4 = fn_828E9D90(param_3);
-  if (iVar3 - iVar4 < 2) {
-    uVar5 = 0;
-  }
-  else {
-    uVar5 = fn_828E9FF8(param_3,2);
-  }
-  uVar6 = 0xffff;
-  *(unsigned short *)(param_1 + 0x14) = uVar5;
-  while( true ) {
-    iVar3 = fn_828E9DA8(param_3);
-    iVar4 = fn_828E9D90(param_3);
-    if ((iVar3 - iVar4 < 1) || (iVar3 = fn_828E9FF8(param_3,1), iVar3 == 0)) break;
-    if ((*(int *)(param_1 + 8) - *(int *)(param_1 + 4) & 0xfffffffcU) == 0) {
-      uVar2 = fn_828A12E8(param_2);
-      uVar6 = fn_8288B4C0(uVar2,param_3);
-    }
-    else {
-      iVar3 = fn_828E9DA8(param_3);
-      iVar4 = fn_828E9D90(param_3);
-      if ((0 < iVar3 - iVar4) && (iVar3 = fn_828E9FF8(param_3,1), iVar3 != 0)) {
-        uVar2 = fn_828A12E8(param_2);
-        uVar6 = fn_8288B4C0(uVar2,param_3);
-      }
-    }
-    uStack_50 = uVar6;
-    uVar2 = fn_828A12E8(param_2);
-    iVar3 = fn_8288DD10(uVar2,uVar6);
-    uVar1 = *(unsigned short *)(iVar3 + 0x20);
-    iVar3 = fn_828E9DA8(param_3);
-    iVar4 = fn_828E9D90(param_3);
-    if (iVar3 - iVar4 < (int)(unsigned int)uVar1) {
-      uStack_4e = 0;
-      fn_828B5ED8(param_1 + 4,&uStack_50);
-    }
-    else {
-      uStack_4e = fn_828E9FF8(param_3,uVar1);
-      fn_828B5ED8(param_1 + 4,&uStack_50);
-    }
-  }
-  return;
+    if (n <= fn_828E9DA8(reader) - fn_828E9D90(reader))
+        return fn_828E9FF8(reader, n);
+    return 0;
 }
 
+void fn_828B5FC8(Obj_828B5FC8 *self, void *ctx, void *reader)
+{
+    unsigned short id;
+    Entry_828B5FC8 entry;
+    Info_828B5FC8 *info;
+
+    self->f14 = (unsigned short)ReadBits_828B5FC8(reader, 2);
+    id = 0xffff;
+    while (ReadBits_828B5FC8(reader, 1) != 0) {
+        id = entry.id = self->vec.last - self->vec.first == 0
+                       ? (unsigned short)fn_8288B4C0(fn_828A12E8(ctx), reader)
+                       : ReadBits_828B5FC8(reader, 1) != 0 ? (unsigned short)fn_8288B4C0(fn_828A12E8(ctx), reader)
+                                                           : id;
+        info = fn_8288DD10(fn_828A12E8(ctx), id);
+        entry.value = (unsigned short)ReadBits_828B5FC8(reader, info->bits);
+        fn_828B5ED8(&self->vec, &entry);
+    }
+}

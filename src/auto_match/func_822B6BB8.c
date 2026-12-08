@@ -1,58 +1,74 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern int fn_8255E530();
+typedef struct Matrix_822B6BB8 {
+    __vector4 rows[4];
+} Matrix_822B6BB8;
 
-int fn_822B6BB8(int param_1,int param_2,undefined8 param_3)
+typedef struct Handler_822B6BB8 Handler_822B6BB8;
+typedef struct HandlerVtable_822B6BB8 {
+    void *reserved[5];
+    int (*Find)(Handler_822B6BB8 *self, int key);
+} HandlerVtable_822B6BB8;
+struct Handler_822B6BB8 {
+    HandlerVtable_822B6BB8 *vtable;
+};
 
+typedef struct Table_822B6BB8 {
+    void *slots[0x6d];
+    Handler_822B6BB8 *handler; /* 0x1b4 */
+} Table_822B6BB8;
+
+typedef struct Node_822B6BB8 {
+    char pad[0x44];
+    int index;
+} Node_822B6BB8;
+
+typedef struct Owner_822B6BB8 {
+    char pad[0x4c];
+    Node_822B6BB8 *node;
+    char pad50[0x8c0 - 0x50];
+    Table_822B6BB8 *table;
+} Owner_822B6BB8;
+
+typedef struct Self_822B6BB8 {
+    char pad[0x14];
+    Owner_822B6BB8 *owner;
+} Self_822B6BB8;
+
+extern const Matrix_822B6BB8 lbl_8329EAD0;
+extern Matrix_822B6BB8 *fn_8255E530(Matrix_822B6BB8 *result, Owner_822B6BB8 *owner, int id);
+
+static __forceinline int FindKey(Owner_822B6BB8 *owner, int key)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  undefined8 *puVar4;
-  undefined8 *puVar5;
-  longlong lVar6;
-  
-  iVar3 = *(int *)(*(int *)(param_2 + 0x14) + 0x4c);
-  if (((iVar3 != 0) && (iVar1 = *(int *)(*(int *)(param_2 + 0x14) + 0x8c0), iVar1 != 0)) &&
-     (*(int *)((*(int *)(iVar3 + 0x44) + 0x20) * 4 + iVar1) != 0)) {
-    if ((iVar1 == 0) || (piVar2 = *(int **)(iVar1 + 0x1b4), piVar2 == (int *)0x0)) {
-      iVar3 = -1;
+    Table_822B6BB8 *handlerTable = owner->table;
+    Table_822B6BB8 *table = owner->table;
+    int id;
+    Handler_822B6BB8 *h;
+
+    if (table == 0 || (h = handlerTable->handler) == 0) {
+        id = -1;
+    } else {
+        return h->vtable->Find(h, key);
     }
-    else {
-      iVar3 = (**(code **)(*piVar2 + 0x14))(piVar2,param_3);
+    return id;
+}
+
+Matrix_822B6BB8 *fn_822B6BB8(Matrix_822B6BB8 *result, Self_822B6BB8 *self, int key)
+{
+    Owner_822B6BB8 *owner = self->owner;
+
+    if (owner->node != 0) {
+        Table_822B6BB8 *table = owner->table;
+
+        if (table != 0 && table->slots[owner->node->index + 0x20] != 0) {
+            int id = FindKey(owner, key);
+
+            if (id >= 0) {
+                fn_8255E530(result, self->owner, id);
+                return result;
+            }
+        }
     }
-    if (-1 < iVar3) {
-      fn_8255E530(param_1,*(undefined4 *)(param_2 + 0x14));
-      return param_1;
-    }
-  }
-  puVar4 = (undefined8 *)(param_1 + -8);
-  puVar5 = (undefined8 *)0x8329eac8;
-  lVar6 = 8;
-  do {
-    puVar5 = puVar5 + 1;
-    puVar4 = puVar4 + 1;
-    *puVar4 = *puVar5;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  return param_1;
+    *result = lbl_8329EAD0;
+    return result;
 }

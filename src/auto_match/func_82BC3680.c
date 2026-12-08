@@ -1,16 +1,11 @@
-extern int fn_82BC3628();
-extern unsigned int lbl_820E3D90;
+extern void fn_82BC3628(void *p, int id, int a);
+extern char lbl_820E3D90[];
 
-
-void fn_82BC3680(unsigned __int64 param_1,unsigned __int64 param_2)
-
+void *fn_82BC3680(int *self, int a)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_82BC3628(param_1,0x31,param_2);
-  puVar1[5] = 1;
-  *puVar1 = &lbl_820E3D90;
-  puVar1[4] = 1;
-  return;
+  fn_82BC3628(self, 0x31, a);
+  self[5] = 1;
+  self[0] = (int)lbl_820E3D90;
+  self[4] = 1;
+  return self;
 }
-

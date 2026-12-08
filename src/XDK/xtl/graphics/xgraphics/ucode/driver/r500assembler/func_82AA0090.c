@@ -1,28 +1,34 @@
-extern int fn_82A9FBB0();
-extern int fn_82A9FC18();
-extern int fn_82A9FC88();
+typedef struct {
+    unsigned char full;
+    char pad1[3];
+    int count;
+    unsigned char usedA[0x20];
+    unsigned char usedB[0x20];
+    unsigned char map[0x100];
+    unsigned char list[0x1100];
+    int hint;
+} Alloc;
 
+extern void fn_82A9FBB0(void *bits, int idx);
+extern unsigned char fn_82A9FC18(void *bits, int idx);
+extern int fn_82A9FC88(void *bits, int hint);
 
-unsigned char fn_82AA0090(unsigned char *param_1,int param_2)
-
+unsigned char fn_82AA0090(Alloc *p, int idx)
 {
-  char cVar2;
-  __int64 lVar1;
-  
-  cVar2 = fn_82A9FC18(param_1 + 8);
-  if (cVar2 == '\0') {
-    lVar1 = fn_82A9FC88(param_1 + 0x28,*(unsigned int *)(param_1 + 0x1248));
-    if (lVar1 < 0) {
-      *param_1 = 1;
-      return 0;
-    }
-    *(int *)(param_1 + 0x1248) = (int)lVar1 + -1;
-    fn_82A9FBB0(param_1 + 8,param_2);
-    param_1[*(int *)(param_1 + 4) + 0x148] = (char)param_2;
-    fn_82A9FBB0(param_1 + 0x28,lVar1);
-    param_1[param_2 + 0x48] = (char)lVar1;
-    *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 1;
-  }
-  return param_1[param_2 + 0x48];
-}
+    int slot;
 
+    if (!fn_82A9FC18(p->usedA, idx)) {
+        slot = fn_82A9FC88(p->usedB, p->hint);
+        if (slot < 0) {
+            p->full = 1;
+            return 0;
+        }
+        p->hint = slot - 1;
+        fn_82A9FBB0(p->usedA, idx);
+        p->list[p->count] = idx;
+        fn_82A9FBB0(p->usedB, slot);
+        p->map[idx] = slot;
+        p->count++;
+    }
+    return p->map[idx];
+}

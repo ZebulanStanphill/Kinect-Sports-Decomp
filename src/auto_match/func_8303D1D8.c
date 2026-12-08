@@ -1,24 +1,41 @@
-unsigned __int64 fn_8303D1D8(int param_1,int *param_2)
+typedef struct Object_8303D1D8 {
+    char padding[0x28];
+    float x;          /* 0x28 */
+    float y;          /* 0x2c */
+    float z;          /* 0x30 */
+    unsigned int tag; /* 0x34 */
+} Object_8303D1D8;
 
+static __forceinline float FromBits(unsigned int bits)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  
-  puVar1 = (unsigned int *)*param_2;
-  uVar2 = puVar1[1];
-  uVar3 = puVar1[2];
-  uVar4 = puVar1[3];
-  uVar5 = *puVar1;
-  *param_2 = (int)(puVar1 + 1);
-  *param_2 = (int)(puVar1 + 2);
-  *(unsigned int *)(param_1 + 0x30) = uVar4;
-  *(unsigned int *)(param_1 + 0x2c) = uVar3;
-  *param_2 = (int)(puVar1 + 4);
-  *(unsigned int *)(param_1 + 0x28) = uVar2;
-  *(unsigned int *)(param_1 + 0x34) = uVar5;
-  return 1;
+    union {
+        unsigned int bits;
+        float value;
+    } converted;
+
+    converted.bits = bits;
+    return converted.value;
 }
 
+int fn_8303D1D8(Object_8303D1D8 *self, unsigned int *stream)
+{
+    unsigned int *input = (unsigned int *)*stream;
+    unsigned int x = input[1];
+    unsigned int y = input[2];
+    unsigned int z = input[3];
+    unsigned int tag = input[0];
+    float first;
+    float second;
+    float third;
+    *stream = (unsigned int)(input + 1);
+    first = FromBits(x);
+    second = FromBits(y);
+    third = FromBits(z);
+    *stream = (unsigned int)(input + 2);
+    self->z = third;
+    self->y = second;
+    *stream = (unsigned int)(input + 4);
+    self->x = first;
+    self->tag = tag;
+    return 1;
+}

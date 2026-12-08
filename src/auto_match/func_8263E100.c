@@ -1,76 +1,65 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Surface_8263E100 {
+    char pad0[0x8];
+    unsigned int format; /* 0x08 */
+} Surface_8263E100;
 
-extern unsigned int lbl_821CBFB0;
+typedef struct Device_8263E100 {
+    char pad0[0x20];
+    unsigned __int64 dirtyStates; /* 0x20 */
+    char pad28[0x2888 - 0x28];
+    unsigned short depthFlags; /* 0x2888 */
+    char pad288a[0x2940 - 0x288a];
 
-void fn_8263E100(double param_1,int param_2,int param_3,undefined8 param_4,ulonglong param_5)
+    union {
+        unsigned int word;
+        unsigned char bytes[4]; /* [2] is the stencil reference */
+    } control;                  /* 0x2940 */
 
+    char pad2944[0x2a28 - 0x2944];
+    unsigned int hiZControl; /* 0x2a28 */
+    unsigned int clearValue; /* 0x2a2c */
+} Device_8263E100;
+
+extern unsigned short lbl_821CBFB0[];
+
+/* Converts a float depth to the 20e4 floating-point depth format. */
+static __forceinline unsigned int FloatToDepth20e4(float depth)
 {
-  float fVar1;
-  int iVar2;
-  ulonglong uVar3;
-  uint uVar4;
-  uint uStack_c;
-  
-  if (param_3 == 0) {
-    if ((*(ushort *)(param_2 + 0x2888) & 1) != 0) {
-LAB_8263e1a0:
-      fVar1 = (float)param_1;
-      if (((uint)fVar1 & 0x80000000) == 0) {
-        if ((uint)fVar1 >> 0x17 < 0x71) {
-          iVar2 = -((uint)fVar1 >> 0x17 & 0xff);
-          uVar3 = (ulonglong)
-                  (((1 << (iVar2 + 0x70U & 0x3f)) + ((uint)fVar1 & 0x7fffff) | 0x800000) >>
-                  (iVar2 + 0x71U & 0x3f));
-        }
-        else {
-          uVar3 = ((ulonglong)(uint)fVar1 & 0x7800000 | (ulonglong)(uint)fVar1 + 4 & 0xffffffff) >>
-                  3;
-        }
-      }
-      else {
-        uVar3 = 0;
-      }
-      uStack_c = (uint)(uVar3 << 8);
-      uVar4 = uStack_c | (uint)param_5 & 0xff;
-      uStack_c = uStack_c >> 0x15;
-      goto LAB_8263e208;
+    unsigned int bits = *(unsigned int *)&depth;
+    unsigned int exponent;
+
+    if (bits & 0x80000000) {
+        return 0;
     }
-    uStack_c = (uint)(longlong)(param_1 * 16777215.0);
-    uVar4 = uStack_c;
-    uStack_c = (uint)(longlong)(param_1 * 2047.0);
-  }
-  else {
-    if ((*(ushort *)(&lbl_821CBFB0 + (*(uint *)(param_3 + 8) & 0x3f) * 2) & 0xf00) != 0)
-    goto LAB_8263e1a0;
-    uStack_c = (uint)(longlong)(param_1 * 16777215.0);
-    uVar4 = uStack_c;
-    uStack_c = (uint)(longlong)(param_1 * 2047.0);
-  }
-  uVar4 = uVar4 << 8 | (uint)param_5;
-LAB_8263e208:
-  *(uint *)(param_2 + 0x2a2c) = uVar4;
-  *(uint *)(param_2 + 0x2a28) =
-       (uint)(param_5 != *(byte *)(param_2 + 0x2942)) << 0xb ^
-       (~*(uint *)(param_2 + 0x2940) & 0x20) << 6 | uStack_c;
-  *(ulonglong *)(param_2 + 0x20) = *(ulonglong *)(param_2 + 0x20) | 0x300;
-  return;
+    exponent = bits >> 23;
+    if (exponent >= 0x71) {
+        return ((bits & 0x07800000) | (bits + 4)) >> 3;
+    }
+    exponent = 0x71 - (exponent & 0xff);
+    return ((1 << (exponent - 1)) + (bits & 0x7fffff) | 0x800000) >> exponent;
+}
+
+void fn_8263E100(Device_8263E100 *device, Surface_8263E100 *depthSurface, float depth, unsigned int stencil)
+{
+    int floatDepth;
+    unsigned int value;
+    unsigned int hiZ;
+
+    if (depthSurface == 0) {
+        floatDepth = device->depthFlags & 1;
+    } else {
+        floatDepth = lbl_821CBFB0[depthSurface->format & 0x3f] & 0xf00;
+    }
+    if (!floatDepth) {
+        value = (unsigned int)(depth * 16777215.0f);
+        hiZ = (unsigned int)(depth * 2047.0f);
+        value = value << 8 | stencil;
+    } else {
+        value = FloatToDepth20e4(depth) << 8 | stencil & 0xff;
+        hiZ = value >> 21;
+    }
+    device->clearValue = value;
+    device->hiZControl =
+        ((device->control.bytes[2] != stencil) << 11) ^ ((~device->control.word & 0x20) << 6) | hiZ;
+    device->dirtyStates |= 0x300;
 }

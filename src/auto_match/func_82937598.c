@@ -1,134 +1,131 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Inserts the path into a tree of named nodes, creating the missing nodes.
+   strcmp/strlen are inline (/Oi); the size checks are strsafe's StringCchCopyA
+   in front of its worker fn_82936290. */
+int strcmp(const char *a, const char *b);
+unsigned int strlen(const char *s);
 
-extern int fn_829301D0();
-extern int fn_82936290();
-extern int fn_82937420();
+typedef struct Context_82937598 {
+    int pad00;
+    void *heap; /* 0x04 */
+} Context_82937598;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Desc_82937598 {
+    int pad00;
+    int id;           /* 0x04 */
+    int f08;          /* 0x08 */
+    int f0C;          /* 0x0c */
+    unsigned int f10; /* 0x10 */
+    unsigned int f14; /* 0x14 */
+    int f18;          /* 0x18 */
+    int f1C;          /* 0x1c */
+    int pad20[2];
+    int f28; /* 0x28 */
+    int f2C; /* 0x2c */
+} Desc_82937598;
 
-undefined8 fn_82937598(int param_1,int param_2,undefined8 param_3,undefined4 *param_4)
+typedef struct Node_82937598 {
+    char *name;                            /* 0x000 */
+    int id;                                /* 0x004 */
+    int f08;                               /* 0x008 */
+    unsigned int f0C;                      /* 0x00c */
+    int f10;                               /* 0x010 */
+    unsigned int f14;                      /* 0x014 */
+    int f18;                               /* 0x018 */
+    int f1C;                               /* 0x01c */
+    int f20;                               /* 0x020 */
+    int f24;                               /* 0x024 */
+    int f28;                               /* 0x028 */
+    int f2C;                               /* 0x02c */
+    int kind;                              /* 0x030 */
+    unsigned int index;                    /* 0x034 */
+    unsigned int count;                    /* 0x038 */
+    struct Node_82937598 *children[0x100]; /* 0x03c */
+} Node_82937598;
 
+extern void *fn_829301D0(void *heap, unsigned int size, unsigned int align);
+extern int fn_82936290(char *dst, unsigned int size, const char *src);
+extern void fn_82937420(const char *path, char *name, unsigned int nameSize, char *rest,
+                        unsigned int restSize, int *kind, unsigned int *index);
+
+int fn_82937598(Context_82937598 *context, Desc_82937598 *desc, const char *path, Node_82937598 *node)
 {
-  char cVar1;
-  char cVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar5;
-  void *pvVar6;
-  undefined8 uVar4;
-  uint uVar7;
-  char *pcVar8;
-  char *pcVar9;
-  int iStack_160;
-  int aiStack_15c [3];
-  char acStack_150 [128];
-  char acStack_d0 [128];
-  
-  fn_82937420(param_3,acStack_150,0x80,acStack_d0,0x80,aiStack_15c,&iStack_160);
-  if (aiStack_15c[0] == 2) {
-    fn_82936290(acStack_150,0x80,(void *)*param_4);
-  }
-  if ((acStack_d0[0] != '\0') && (uVar7 = 0, param_4[0xe] != 0)) {
-    puVar5 = param_4 + 0xf;
-    do {
-      puVar3 = (undefined4 *)*puVar5;
-      pcVar9 = acStack_150;
-      pcVar8 = (char *)*puVar3;
-      do {
-        cVar1 = *pcVar9;
-        cVar2 = *pcVar8;
-        if (cVar1 == '\0') break;
-        pcVar9 = pcVar9 + 1;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 == cVar2);
-      if (((cVar1 == cVar2) && (puVar3[0xd] == iStack_160)) && (puVar3[1] == *(int *)(param_2 + 4)))
-      {
-        uVar4 = fn_82937598(param_1,param_2,acStack_d0,param_4[uVar7 + 0xf]);
-        return uVar4;
-      }
-      uVar7 = uVar7 + 1;
-      puVar5 = puVar5 + 1;
-    } while (uVar7 < (uint)param_4[0xe]);
-  }
-  if (acStack_d0[0] == '\0') {
-    puVar5 = (undefined4 *)fn_829301D0(*(undefined4 *)(param_1 + 4),0x43c,4);
-    pcVar8 = acStack_150;
-    do {
-      cVar1 = *pcVar8;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar1 != '\0');
-    uVar7 = (int)pcVar8 - (int)acStack_150;
-    pvVar6 = (void *)fn_829301D0(*(undefined4 *)(param_1 + 4),uVar7,0x10);
-    if (uVar7 < 0x80000000) {
-      fn_82936290(pvVar6,uVar7,acStack_150);
+    int kindOut;
+    unsigned int indexOut;
+    int kind;
+    unsigned int index;
+    char name[0x80];
+    char rest[0x80];
+    Node_82937598 *child;
+    char *copy;
+    unsigned int size;
+    unsigned int i;
+
+    fn_82937420(path, name, 0x80, rest, 0x80, &kindOut, &indexOut);
+    kind = kindOut;
+    if (kind == 2) {
+        fn_82936290(name, 0x80, node->name);
     }
-    *puVar5 = pvVar6;
-    puVar5[0xd] = iStack_160;
-    puVar5[0xc] = aiStack_15c[0];
-    puVar5[0xe] = 0;
-    puVar5[1] = *(undefined4 *)(param_2 + 4);
-    puVar5[10] = *(undefined4 *)(param_2 + 0x28);
-    puVar5[6] = *(undefined4 *)(param_2 + 0x18);
-    puVar5[7] = *(undefined4 *)(param_2 + 0x1c);
-    puVar5[0xb] = *(undefined4 *)(param_2 + 0x2c);
-    puVar5[8] = 1;
-    puVar5[3] = *(undefined4 *)(param_2 + 0xc);
-    puVar5[2] = *(undefined4 *)(param_2 + 8);
-    puVar5[9] = 0;
-    puVar5[4] = *(undefined4 *)(param_2 + 0x10);
-    puVar5[5] = *(undefined4 *)(param_2 + 0x14);
-  }
-  else {
-    puVar5 = (undefined4 *)fn_829301D0(*(undefined4 *)(param_1 + 4),0x43c,4);
-    pcVar8 = acStack_150;
-    do {
-      cVar1 = *pcVar8;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar1 != '\0');
-    uVar7 = (int)pcVar8 - (int)acStack_150;
-    pvVar6 = (void *)fn_829301D0(*(undefined4 *)(param_1 + 4),uVar7,0x10);
-    if (uVar7 < 0x80000000) {
-      fn_82936290(pvVar6,uVar7,acStack_150);
+    index = indexOut;
+    if (rest[0] != 0) {
+        for (i = 0; i < node->count; i++) {
+            child = node->children[i];
+            if (strcmp(name, child->name) == 0 && child->index == index && child->id == desc->id) {
+                return fn_82937598(context, desc, rest, node->children[i]);
+            }
+        }
     }
-    *puVar5 = pvVar6;
-    puVar5[0xd] = iStack_160;
-    puVar5[0xc] = aiStack_15c[0];
-    puVar5[0xe] = 0;
-    puVar5[10] = 0;
-    puVar5[6] = 0;
-    puVar5[7] = 0;
-    puVar5[0xb] = 0;
-    puVar5[8] = 1;
-    puVar5[3] = 0xffffffff;
-    puVar5[2] = 0xffffffff;
-    puVar5[1] = *(undefined4 *)(param_2 + 4);
-    puVar5[4] = 0xffffffff;
-    puVar5[5] = 0xffffffff;
-    puVar5[9] = 0;
-    uVar4 = fn_82937598(param_1,param_2,acStack_d0,puVar5);
-    if ((int)uVar4 == -1) {
-      return uVar4;
+    if (rest[0] != 0) {
+        int result;
+
+        child = (Node_82937598 *)fn_829301D0(context->heap, 0x43c, 4);
+        size = strlen(name) + 1;
+        copy = (char *)fn_829301D0(context->heap, size, 0x10);
+        if (size <= 0x7fffffff) {
+            fn_82936290(copy, size, name);
+        }
+        child->name = copy;
+        child->index = index;
+        child->kind = kind;
+        child->count = 0;
+        child->f28 = 0;
+        child->f18 = 0;
+        child->f1C = 0;
+        child->f2C = 0;
+        child->f20 = 1;
+        child->f0C = -1;
+        child->f08 = -1;
+        child->id = desc->id;
+        child->f10 = 0xffffffff;
+        child->f14 = 0xffffffff;
+        child->f24 = 0;
+        result = fn_82937598(context, desc, rest, child);
+        if (result == -1) {
+            return result;
+        }
+    } else {
+        child = (Node_82937598 *)fn_829301D0(context->heap, 0x43c, 4);
+        size = strlen(name) + 1;
+        copy = (char *)fn_829301D0(context->heap, size, 0x10);
+        if (size <= 0x7fffffff) {
+            fn_82936290(copy, size, name);
+        }
+        child->name = copy;
+        child->index = index;
+        child->kind = kind;
+        child->count = 0;
+        child->id = desc->id;
+        child->f28 = desc->f28;
+        child->f18 = desc->f18;
+        child->f1C = desc->f1C;
+        child->f2C = desc->f2C;
+        child->f20 = 1;
+        child->f0C = desc->f0C;
+        child->f08 = desc->f08;
+        child->f24 = 0;
+        child->f10 = desc->f10;
+        child->f14 = desc->f14;
     }
-  }
-  param_4[param_4[0xe] + 0xf] = puVar5;
-  param_4[0xe] = param_4[0xe] + 1;
-  return 1;
+    node->children[node->count] = child;
+    node->count++;
+    return 1;
 }

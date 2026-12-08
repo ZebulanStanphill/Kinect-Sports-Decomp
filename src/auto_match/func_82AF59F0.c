@@ -1,173 +1,217 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82AF59F0 {
+    unsigned int w;
+    int pad[2];
+    unsigned int v;
+} Item_82AF59F0;
 
-extern unsigned int fn_82AD12C8();
-extern int fn_82B80EE0();
-extern int fn_82B82D28();
-extern int fn_82B8C058();
+typedef struct Link_82AF59F0 Link_82AF59F0;
+typedef struct Obj_82AF59F0 Obj_82AF59F0;
 
-/* WARNING: Inlined function: __savegprlr_16 */
+struct Link_82AF59F0 {
+    int pad[2];
+    Link_82AF59F0 *next;
+    int pad2;
+    Obj_82AF59F0 *owner;
+};
 
-void fn_82AF59F0(undefined8 param_1,int param_2,void *param_3,ulonglong param_4,uint param_5,
-                undefined8 param_6,undefined8 param_7,uint param_8)
+struct Obj_82AF59F0 {
+    int f0;
+    Link_82AF59F0 *links;
+    unsigned int bits;
+    int pad[4];
+    int f1c;
+    int pad2[3];
+    Item_82AF59F0 *items[8];
+};
 
+typedef struct Entry_82AF59F0 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    Obj_82AF59F0 *d;
+} Entry_82AF59F0;
+
+typedef struct ValArr_82AF59F0 {
+    unsigned int data[4];
+    unsigned int count;
+} ValArr_82AF59F0;
+
+typedef struct EntryArr_82AF59F0 {
+    Entry_82AF59F0 data[8];
+    unsigned int count;
+} EntryArr_82AF59F0;
+
+typedef struct ObjArr_82AF59F0 {
+    Obj_82AF59F0 *data[8];
+    unsigned int count;
+} ObjArr_82AF59F0;
+
+typedef struct Out_82AF59F0 {
+    Obj_82AF59F0 *obj;
+    unsigned int flags;
+    unsigned int hash;
+    ValArr_82AF59F0 vals;
+    EntryArr_82AF59F0 entries;
+    ObjArr_82AF59F0 visited;
+    int pad[2];
+    unsigned int d0;
+    int d4;
+} Out_82AF59F0;
+
+extern unsigned int fn_82AD12C8(void *p);
+extern void fn_82B80EE0(Obj_82AF59F0 *node, unsigned int val, unsigned int fl);
+extern void fn_82B82D28(Item_82AF59F0 *item, unsigned int idx, Obj_82AF59F0 **node,
+                        unsigned int *val, unsigned int *fl, int f1c, int a, int b);
+extern int fn_82B8C058(void *p1, Obj_82AF59F0 *obj, unsigned int c, int d, int e);
+
+static __forceinline int InRange_82AF59F0(unsigned int i, Obj_82AF59F0 *o)
 {
-  int iVar1;
-  int iVar2;
-  uint *puVar3;
-  bool bVar4;
-  uint uVar5;
-  uint uVar6;
-  int iVar7;
-  uint uVar8;
-  ulonglong uVar9;
-  uint uVar10;
-  undefined4 *puVar11;
-  void *pvVar12;
-  void *in_stack_00000054;
-  int *in_stack_0000005c;
-  uint uStack_b0;
-  void *pvStack_ac;
-  uint auStack_a8 [2];
-  int iStack_a0;
-  uint uStack_9c;
-  uint uStack_98;
-  void *pvStack_94;
-  
-  *in_stack_0000005c = (int)param_6;
-  in_stack_0000005c[1] = param_8;
-  if ((param_8 & 8) != 0) {
-    uVar5 = fn_82AD12C8(in_stack_00000054);
-    in_stack_0000005c[2] = uVar5;
-  }
-  do {
-    iVar1 = in_stack_0000005c[7];
-    bVar4 = false;
-    iVar2 = in_stack_0000005c[0x28];
-    pvVar12 = (void *)0x0;
-    uVar9 = 0;
-    uVar5 = 0;
-    puVar11 = (undefined4 *)((int)param_3 + 0x2c);
-    for (uVar10 = 0; uVar10 < (*(uint *)((int)param_3 + 8) >> 0x13 & 7); uVar10 = uVar10 + 1) {
-      puVar3 = (uint *)*puVar11;
-      fn_82B82D28(puVar3,param_4,&pvStack_ac,auStack_a8,&uStack_b0,
-                  *(undefined4 *)((int)param_3 + 0x1c),0,1);
-      if (((uStack_b0 & 4) != 0) && ((param_5 & 2) != 0)) {
-        uStack_b0 = uStack_b0 - 4;
-      }
-      uVar6 = param_5;
-      if ((uStack_b0 & param_5 & 4) != 0) {
-        uStack_b0 = uStack_b0 - 4;
-        uVar6 = param_5 - 4;
-      }
-      if (((uStack_b0 & 1) != 0) && ((uVar6 & 2) != 0)) {
-        uVar6 = uVar6 - 2;
-      }
-      uStack_b0 = uStack_b0 | uVar6;
-      if (((pvStack_ac == (void *)*in_stack_0000005c) && (uStack_b0 == in_stack_0000005c[1])) &&
-         (((uStack_b0 & 8) == 0 || (uVar6 = fn_82AD12C8(param_3), uVar6 == in_stack_0000005c[2]))))
-      {
-        if (in_stack_0000005c[7] == 4) {
-          bVar4 = false;
-          break;
+    if (i < ((o->bits >> 19) & 7))
+        return 1;
+    return 0;
+}
+
+static __forceinline int NotNull_82AF59F0(Link_82AF59F0 *p)
+{
+    if (p)
+        return 1;
+    return 0;
+}
+
+static __forceinline void PushVal_82AF59F0(ValArr_82AF59F0 *a, unsigned int v)
+{
+    a->data[a->count] = v;
+    a->count++;
+}
+
+static __forceinline void PushEntry_82AF59F0(EntryArr_82AF59F0 *a, Entry_82AF59F0 *e)
+{
+    a->data[a->count] = *e;
+    a->count++;
+}
+
+static __forceinline void PushObj_82AF59F0(ObjArr_82AF59F0 *a, Obj_82AF59F0 *o)
+{
+    a->data[a->count] = o;
+    a->count++;
+}
+
+void fn_82AF59F0(void *p1, Obj_82AF59F0 *p2, Obj_82AF59F0 *p3, unsigned int p4,
+                 unsigned int p5, Obj_82AF59F0 *p6, int p7, unsigned int p8,
+                 void *p9, Out_82AF59F0 *out)
+{
+    unsigned int savedCount;
+    unsigned int savedEntries;
+    unsigned char found;
+    Obj_82AF59F0 *next;
+    unsigned int nextA;
+    unsigned int nextB;
+    unsigned int i;
+    Item_82AF59F0 *item;
+    Obj_82AF59F0 *node;
+    unsigned int val;
+    unsigned int fl;
+    unsigned int m;
+    unsigned int f;
+    unsigned int c;
+    Entry_82AF59F0 e;
+    Link_82AF59F0 *l;
+    unsigned int w;
+    int r;
+
+    out->obj = p6;
+    out->flags = p8;
+    if ((p8 & 8) != 0)
+        out->hash = fn_82AD12C8(p9);
+
+    for (;;) {
+        savedCount = out->vals.count;
+        found = 0;
+        savedEntries = out->entries.count;
+        next = 0;
+        nextA = 0;
+        nextB = 0;
+        for (i = 0; InRange_82AF59F0(i, p3); i++) {
+            item = p3->items[i];
+            fn_82B82D28(item, p4, &node, &val, &fl, p3->f1c, 0, 1);
+            m = p5;
+            if ((fl & 4) != 0 && (p5 & 2) != 0)
+                fl -= 4;
+            if ((fl & p5 & 4) != 0) {
+                fl -= 4;
+                m = p5 - 4;
+            }
+            if ((fl & 1) != 0 && (m & 2) != 0)
+                m -= 2;
+            fl = fl | m;
+            if (node == out->obj && fl == out->flags &&
+                ((fl & 8) == 0 || fn_82AD12C8(p3) == out->hash)) {
+                if (out->vals.count == 4) {
+                    found = 0;
+                    break;
+                }
+                found = 1;
+                PushVal_82AF59F0(&out->vals, val);
+                continue;
+            }
+            if ((fl & 0xfffffffb) == 0 &&
+                ((node->bits ^ p2->bits) & 0x3f80) == 0 &&
+                out->visited.count + 1 < 8) {
+                if (next != 0) {
+                    next = 0;
+                    break;
+                }
+                for (l = node->links; NotNull_82AF59F0(l); l = l->next) {
+                    if (l->owner != 0 && l->owner != p3)
+                        goto other;
+                }
+                nextA = val;
+                next = node;
+                nextB = fl;
+                continue;
+            }
+other:
+            w = item->w;
+            e.a = item->v;
+            e.b = (((w >> 5) & 0xff) >> (p4 * 2)) & 3;
+            f = w & 0x1f;
+            c = p5;
+            if ((f & 4) != 0 && (p5 & 2) != 0)
+                f -= 4;
+            if ((f & p5 & 4) != 0) {
+                f -= 4;
+                c = p5 - 4;
+            }
+            if ((f & 1) != 0 && (c & 2) != 0)
+                c -= 2;
+            e.c = c | f;
+            e.d = p3;
+            PushEntry_82AF59F0(&out->entries, &e);
+            if ((node->bits & 0x3f80) == 0x3e80 && out->flags == 0 && out->d0 == 0) {
+                fn_82B80EE0(node, val, fl);
+                r = fn_82B8C058(p1, p6, fl, 0, 1);
+                out->d4 = r;
+                if (r != 4)
+                    out->d0 = out->entries.count;
+            }
         }
-        bVar4 = true;
-        in_stack_0000005c[in_stack_0000005c[7] + 3] = auStack_a8[0];
-        in_stack_0000005c[7] = in_stack_0000005c[7] + 1;
-      }
-      else if (((uStack_b0 == 0 && (uStack_b0 & 0xfffffffb) == 0) &&
-               (((*(uint *)((int)pvStack_ac + 8) ^ *(uint *)(param_2 + 8)) & 0x3f80) == 0)) &&
-              (in_stack_0000005c[0x31] + 1U < 8)) {
-        if (pvVar12 != (void *)0x0) {
-          pvVar12 = (void *)0x0;
-          break;
+        if (!found && next == 0) {
+            out->vals.count = savedCount;
+            out->entries.count = savedEntries;
+            break;
         }
-        for (iVar7 = *(int *)((int)pvStack_ac + 4); iVar7 != 0; iVar7 = *(int *)(iVar7 + 8)) {
-          if ((*(void **)(iVar7 + 0x10) != (void *)0x0) && (*(void **)(iVar7 + 0x10) != param_3))
-          goto LAB_82af5bb8;
-        }
-        uVar9 = (ulonglong)auStack_a8[0];
-        pvVar12 = pvStack_ac;
-        uVar5 = uStack_b0;
-      }
-      else {
-LAB_82af5bb8:
-        uVar6 = *puVar3;
-        uStack_9c = (uVar6 >> 5 & 0xff) >> ((uint)((param_4 & 0xffffffff) << 1) & 0x3e) & 3;
-        uVar8 = uVar6 & 0x1f;
-        if (((uVar6 & 4) != 0) && ((param_5 & 2) != 0)) {
-          uVar8 = uVar8 - 4;
-        }
-        uStack_98 = param_5;
-        if ((uVar8 & param_5 & 4) != 0) {
-          uVar8 = uVar8 - 4;
-          uStack_98 = param_5 - 4;
-        }
-        if (((uVar8 & 1) != 0) && ((uStack_98 & 2) != 0)) {
-          uStack_98 = uStack_98 - 2;
-        }
-        uStack_98 = uStack_98 | uVar8;
-        iVar7 = in_stack_0000005c[0x28];
-        in_stack_0000005c[iVar7 * 4 + 8] = iStack_a0;
-        in_stack_0000005c[iVar7 * 4 + 9] = uStack_9c;
-        in_stack_0000005c[iVar7 * 4 + 10] = uStack_98;
-        in_stack_0000005c[iVar7 * 4 + 0xb] = (int)param_3;
-        in_stack_0000005c[0x28] = in_stack_0000005c[0x28] + 1;
-        pvStack_94 = param_3;
-        if ((((*(uint *)((int)pvStack_ac + 8) & 0x3f80) == 16000) && (in_stack_0000005c[1] == 0)) &&
-           (in_stack_0000005c[0x34] == 0)) {
-          fn_82B80EE0(pvStack_ac,auStack_a8[0],uStack_b0);
-          iVar7 = fn_82B8C058(param_1,param_6);
-          in_stack_0000005c[0x35] = iVar7;
-          if (iVar7 != 4) {
-            in_stack_0000005c[0x34] = in_stack_0000005c[0x28];
-          }
-        }
-      }
-      puVar11 = puVar11 + 1;
+        PushObj_82AF59F0(&out->visited, p3);
+        if (next == 0)
+            return;
+        p3 = next;
+        p4 = nextA;
+        p5 = nextB;
+        if (out->vals.count == 4)
+            break;
     }
-    if ((!bVar4) && (pvVar12 == (void *)0x0)) {
-      in_stack_0000005c[7] = iVar1;
-      in_stack_0000005c[0x28] = iVar2;
-      uVar9 = param_4;
-      uVar5 = param_5;
-      goto LAB_82af5d38;
-    }
-    in_stack_0000005c[in_stack_0000005c[0x31] + 0x29] = (int)param_3;
-    in_stack_0000005c[0x31] = in_stack_0000005c[0x31] + 1;
-    if (pvVar12 == (void *)0x0) {
-      return;
-    }
-    param_4 = uVar9;
-    param_3 = pvVar12;
-    param_5 = uVar5;
-    if (in_stack_0000005c[7] == 4) {
-LAB_82af5d38:
-      iVar1 = in_stack_0000005c[0x28];
-      in_stack_0000005c[iVar1 * 4 + 8] = iStack_a0;
-      in_stack_0000005c[iVar1 * 4 + 9] = (int)uVar9;
-      in_stack_0000005c[iVar1 * 4 + 10] = uVar5;
-      in_stack_0000005c[iVar1 * 4 + 0xb] = 0;
-      in_stack_0000005c[0x28] = in_stack_0000005c[0x28] + 1;
-      return;
-    }
-  } while( true );
+    e.a = (unsigned int)p3;
+    e.b = p4;
+    e.c = p5;
+    e.d = 0;
+    PushEntry_82AF59F0(&out->entries, &e);
 }

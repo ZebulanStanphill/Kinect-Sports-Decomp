@@ -1,93 +1,112 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_50;
-extern int fn_8251E530();
-extern int fn_825A2D10();
-extern int fn_825A2EE0();
-extern unsigned int lbl_82192734;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Attachment_825A2920 {
+    char pad00[0x30];
+    int pending; /* 0x30 */
+    int id;      /* 0x34 */
+    char pad38[8];
+    unsigned int flags; /* 0x40 */
+    char pad44[0x1c];
+} Attachment_825A2920;
 
-void fn_825A2920(int param_1,int param_2)
+typedef struct Arr_8251E530 {
+    Attachment_825A2920 *begin;
+    Attachment_825A2920 *end;
+} Arr_8251E530;
 
+typedef struct Object_825A2EE0 {
+    char pad00[0x230];
+    Arr_8251E530 attachments; /* 0x230 */
+} Object_825A2EE0;
+
+typedef struct Target_825A2920 {
+    int reserved;
+    short start;   /* 0x04 */
+    short end;     /* 0x06 */
+    short current; /* 0x08 */
+    short reserved0a;
+    float time; /* 0x0c */
+    char pad10[0x10];
+    unsigned int flags; /* 0x20 */
+    char pad24[0xc];
+    __vector4 position; /* 0x30 */
+    char pad40[0x54];
+    float velocity[3]; /* 0x94 */
+    char pada0[0x1a0];
+    int active; /* 0x240 */
+} Target_825A2920;
+
+typedef struct Group_825A2920 {
+    int reserved;
+    Target_825A2920 **targets; /* 0x04 */
+} Group_825A2920;
+
+typedef struct Context_825A2920 {
+    char pad00[0x7fc];
+    Group_825A2920 *groups[256]; /* 0x7fc */
+} Context_825A2920;
+
+typedef struct Float3_825A2EE0 {
+    float x;
+    float y;
+    float z;
+} Float3_825A2EE0;
+
+extern void fn_8251E530(Arr_8251E530 *, char *);
+extern int fn_825A2D10(Object_825A2EE0 *, Attachment_825A2920 *);
+extern void fn_825A2EE0(Object_825A2EE0 *, Attachment_825A2920 *, __vector4 *, Float3_825A2EE0 *);
+extern const float lbl_82192730[7];
+
+void fn_825A2920(Object_825A2EE0 *self, Context_825A2920 *context)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  bool bVar3;
-  unsigned __int64 in_r0;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  double dVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned char auStack_50 [80];
-  
-  uVar5 = *(unsigned int *)(param_1 + 0x234);
-  uVar6 = *(unsigned int *)(param_1 + 0x230);
-  if ((uVar6 != uVar5) && (uVar6 < uVar5)) {
-    dVar7 = (double)lbl_82192734;
-    do {
-      if (*(int *)(uVar6 + 0x30) == 0) {
-LAB_825a29a0:
-        iVar4 = *(int *)(*(int *)(*(int *)(((int)*(unsigned int *)(uVar6 + 0x34) >> 8 & 0xffU) * 4 +
-                                          param_2 + 0x7fc) + 4) +
-                        (*(unsigned int *)(uVar6 + 0x34) & 0xff) * 4);
-        if (*(int *)(iVar4 + 0x240) == 0) {
-          if (*(short *)(iVar4 + 8) == *(short *)(iVar4 + 6)) {
-            bVar3 = true;
-          }
-          else if (((double)*(float *)(iVar4 + 0xc) != dVar7) ||
-                  (bVar3 = true, *(short *)(iVar4 + 4) != *(short *)(iVar4 + 8))) goto LAB_825a29fc;
-        }
-        else {
-LAB_825a29fc:
-          bVar3 = false;
-        }
-        if (bVar3) {
-          *(float *)(iVar4 + 0xc) = (float)dVar7;
-          *(unsigned int *)(iVar4 + 0x20) = *(unsigned int *)(iVar4 + 0x20) | 8;
-          goto LAB_825a2984;
-        }
-        fn_825A2EE0(param_1,uVar6,auStack_50,&uStack_60);
-        if ((*(unsigned int *)(uVar6 + 0x40) & 1) != 0) {
-          puVar1 = (unsigned int *)((unsigned int)(auStack_50 + (int)in_r0) & 0xfffffff0);
-          uVar8 = puVar1[1];
-          uVar9 = puVar1[2];
-          uVar10 = puVar1[3];
-          puVar2 = (unsigned int *)(iVar4 + 0x30U & 0xfffffff0);
-          *puVar2 = *puVar1;
-          puVar2[1] = uVar8;
-          puVar2[2] = uVar9;
-          puVar2[3] = uVar10;
-        }
-        if ((*(unsigned int *)(uVar6 + 0x40) & 2) != 0) {
-          *(unsigned int *)(iVar4 + 0x94) = uStack_60;
-          *(unsigned int *)(iVar4 + 0x98) = uStack_5c;
-          *(unsigned int *)(iVar4 + 0x9c) = uStack_58;
-        }
-      }
-      else {
-        iVar4 = fn_825A2D10(param_1,uVar6);
-        if (iVar4 != 0) {
-          *(unsigned int *)(uVar6 + 0x30) = 0;
-          goto LAB_825a29a0;
-        }
-LAB_825a2984:
-        fn_8251E530(param_1 + 0x230,uVar6);
-        uVar6 = uVar6 - 0x60;
-        uVar5 = uVar5 - 0x60;
-      }
-      uVar6 = uVar6 + 0x60;
-    } while (uVar6 < uVar5);
-  }
-  return;
-}
+    Arr_8251E530 *list = &self->attachments;
+    Attachment_825A2920 *end = list->end;
+    Attachment_825A2920 *it = list->begin;
+    Group_825A2920 **groups;
+    float stop;
 
+    if (it != end && it < end) {
+        groups = context->groups;
+        stop = lbl_82192730[1];
+        do {
+            Target_825A2920 *target;
+            int done;
+            __vector4 position;
+            Float3_825A2EE0 velocity;
+
+            if (it->pending != 0) {
+                if (fn_825A2D10(self, it) == 0) {
+                    goto remove;
+                }
+                it->pending = 0;
+            }
+            target = groups[(it->id >> 8) & 255]->targets[it->id & 255];
+            done = (unsigned char)(target->active == 0 &&
+                                   (target->current == target->end ||
+                                    (target->time == stop && target->start == target->current)));
+            if (done) {
+                unsigned int flags = target->flags;
+                target->time = stop;
+                target->flags = flags | 8;
+            remove:
+                fn_8251E530(list, (char *)it);
+                --it;
+                --end;
+            } else {
+                fn_825A2EE0(self, it, &position, &velocity);
+                if (it->flags & 1) {
+                    target->position = position;
+                }
+                if (it->flags & 2) {
+                    float x = velocity.x;
+                    float y = velocity.y;
+                    float z = velocity.z;
+                    target->velocity[0] = x;
+                    target->velocity[1] = y;
+                    target->velocity[2] = z;
+                }
+            }
+            ++it;
+        } while (it < end);
+    }
+}

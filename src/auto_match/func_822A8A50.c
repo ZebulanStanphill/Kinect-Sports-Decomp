@@ -1,69 +1,87 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_d0;
-extern int fn_82230300();
-extern int fn_8223B688();
-extern int fn_822A89B8();
-extern int fn_822A9E20();
-extern int fn_828647C0();
-extern int fn_82864848();
-extern int fn_82864898();
-extern int fn_828648B8();
-extern int fn_82864E90();
-extern unsigned int lbl_8327F878;
+typedef struct Obj_822A8A50 Obj_822A8A50;
+typedef struct S30_822A8A50 { char b[0x30]; } S30_822A8A50;
+typedef struct Str_822A8A50 { char b[0x20]; } Str_822A8A50;
+typedef struct Vt_822A8A50 {
+  void *f0[3];
+  void (*f0c)(Obj_822A8A50 *, int, int);
+  void *f10[2];
+  Obj_822A8A50 *(*f18)(Obj_822A8A50 *);
+  void *f1c[5];
+  void (*f30)(S30_822A8A50 *, Obj_822A8A50 *, int);
+} Vt_822A8A50;
+struct Obj_822A8A50 {
+  Vt_822A8A50 *vt;
+};
+typedef struct Vec_822A8A50 {
+  char *first;
+  char *last;
+} Vec_822A8A50;
+typedef struct Self_822A8A50 {
+  char pad[0x44];
+  Vec_822A8A50 vec;
+  char pad4c[0x10];
+  unsigned char f5c;
+} Self_822A8A50;
 
+extern void fn_82230300(void *p, int a, int b);
+extern void *fn_8223B688(Str_822A8A50 *dst, Str_822A8A50 *src);
+extern void fn_828648B8(Str_822A8A50 *dst, S30_822A8A50 *src);
+extern int fn_822A89B8(int, int, void *, S30_822A8A50 *);
+extern void fn_822A9E20(Vec_822A8A50 *v, int key);
+extern unsigned char fn_828647C0(char *, int);
+extern void fn_82864848(S30_822A8A50 *);
+extern void fn_82864898(S30_822A8A50 *);
+extern Obj_822A8A50 *fn_82864E90(void);
+extern int lbl_8327F878;
 
-unsigned __int64 fn_822A8A50(int param_1,unsigned __int64 param_2)
-
+int fn_822A8A50(Self_822A8A50 *p, int key)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  char cVar5;
-  int *piVar4;
-  unsigned __int64 uVar6;
-  unsigned char auStack_d0 [32];
-  unsigned char auStack_b0 [32];
-  unsigned char auStack_90 [48];
-  unsigned char auStack_60 [96];
-  
-  if (*(char *)(param_1 + 0x5c) == '\0') {
-    uVar1 = *(unsigned int *)(param_1 + 0x48);
-    for (uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x44); (uVar6 & 0xffffffff) != (unsigned __int64)uVar1;
-        uVar6 = uVar6 + 0x24) {
-      cVar5 = fn_828647C0(uVar6,param_2);
-      if (cVar5 != '\0') break;
-    }
-    if ((uVar6 & 0xffffffff) == (unsigned __int64)*(unsigned int *)(param_1 + 0x48)) {
-      piVar4 = (int *)fn_82864E90();
-      piVar4 = (int *)(**(int (***)())(*piVar4 + 0x18))();
-      (**(int (***)())(*piVar4 + 0x30))(auStack_60,piVar4,param_2);
-      fn_82864848(auStack_90);
-      fn_828648B8(auStack_d0,auStack_60);
-      uVar2 = lbl_8327F878;
-      uVar3 = fn_8223B688(auStack_b0,auStack_d0);
-      uVar6 = fn_822A89B8(uVar2,0,uVar3,auStack_90);
-      fn_82230300(auStack_b0,1,0);
-      fn_82230300(auStack_d0,1,0);
-      if ((uVar6 & 0xffffffff) >> 0x1f != 0) {
-        fn_82864898(auStack_90);
-        fn_82864898(auStack_60);
-        goto LAB_822a8a70;
-      }
-      piVar4 = (int *)fn_82864E90();
-      piVar4 = (int *)(**(int (***)())(*piVar4 + 0x18))();
-      (**(int (***)())(*piVar4 + 0xc))(piVar4,param_2,0);
-      fn_822A9E20(param_1 + 0x44,param_2);
-      fn_82864898(auStack_90);
-      fn_82864898(auStack_60);
-    }
-    uVar3 = 0;
-  }
-  else {
-LAB_822a8a70:
-    uVar3 = 0xffffffff80004005;
-  }
-  return uVar3;
-}
+  Vec_822A8A50 *v;
+  char *it;
+  char *end;
+  Obj_822A8A50 *o;
+  Obj_822A8A50 *t;
 
+  if (p->f5c != 0) {
+    return 0x80004005;
+  }
+  end = p->vec.last;
+  v = &p->vec;
+  it = v->first;
+  for (; it != end; it += 0x24) {
+    if (fn_828647C0(it, key) != 0) {
+      break;
+    }
+  }
+  if (it == p->vec.last) {
+    S30_822A8A50 a;
+    S30_822A8A50 b;
+    unsigned char failed;
+    t = fn_82864E90();
+    o = t->vt->f18(t);
+    o->vt->f30(&a, o, key);
+    fn_82864848(&b);
+    {
+      Str_822A8A50 s1;
+      Str_822A8A50 s2;
+      int g;
+      fn_828648B8(&s1, &a);
+      g = lbl_8327F878;
+      failed = fn_822A89B8(g, 0, fn_8223B688(&s2, &s1), &b) < 0;
+      fn_82230300(&s2, 1, 0);
+      fn_82230300(&s1, 1, 0);
+    }
+    if (failed) {
+      fn_82864898(&b);
+      fn_82864898(&a);
+      return 0x80004005;
+    }
+    t = fn_82864E90();
+    o = t->vt->f18(t);
+    o->vt->f0c(o, key, 0);
+    fn_822A9E20(v, key);
+    fn_82864898(&b);
+    fn_82864898(&a);
+  }
+  return 0;
+}

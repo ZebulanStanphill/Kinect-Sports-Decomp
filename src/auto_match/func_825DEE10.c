@@ -1,93 +1,109 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define NAN(x) ((x) != (x))
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_8255A780();
-extern unsigned int lbl_821916FC;
-extern unsigned int lbl_82192604;
-extern unsigned int lbl_82193D10;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_82195590;
-extern float lbl_821955A0;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831E4E38;
+typedef struct Body_825DEE10 {
+    char pad0[0x40];
+    float velocityX; /* 0x40 */
+    float pad44;
+    float velocityZ; /* 0x48 */
+    char pad4C[4];
+    float spin;          /* 0x50 */
+    float targetHeading; /* 0x54 */
+    char pad58[0x38];
+    float heading; /* 0x90 */
+    float pad94;
+    float moveHeading; /* 0x98 */
+    char pad9C[4];
+    float speed;    /* 0xa0 */
+    float distance; /* 0xa4 */
+} Body_825DEE10;
 
+typedef struct Team_825DEE10 {
+    char pad0[0x34];
+    float heading; /* 0x34 */
+} Team_825DEE10;
 
-unsigned __int64 fn_825DEE10(double param_1,double param_2,int *param_3)
+typedef struct Input_825DEE10 {
+    char pad0[0x81];
+    unsigned char turning; /* 0x81 */
+    char pad82[0xA];
+    int locked; /* 0x8c */
+} Input_825DEE10;
 
+typedef struct State_825DEE10 {
+    char pad0[0x24];
+    int finished; /* 0x24 */
+} State_825DEE10;
+
+typedef struct Timers_825DEE10 {
+    char pad0[0x38];
+    float aligned; /* 0x38 */
+    char pad3C[0x10];
+    float turn; /* 0x4c */
+} Timers_825DEE10;
+
+typedef struct Steering_825DEE10 {
+    Body_825DEE10 *body; /* 0x00 */
+    Team_825DEE10 *team; /* 0x04 */
+    char pad8[0x18];
+    Input_825DEE10 *input; /* 0x20 */
+    char pad24[0x18];
+    State_825DEE10 *state;   /* 0x3c */
+    Timers_825DEE10 *timers; /* 0x40 */
+} Steering_825DEE10;
+
+extern float lbl_831E4E38;
+
+#include <math.h>
+extern double __fctid(double);
+extern double __fcfid(double);
+extern int fn_8255A780(float a, float b, float tolerance);
+
+/* Wraps an angle into one turn. */
+static __forceinline float WrapAngle(float angle)
 {
-  float fVar1;
-  float fVar2;
-  bool bVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  float *pfVar7;
-  int iVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  
-  iVar5 = *param_3;
-  dVar9 = (double)SQRT(*(float *)(iVar5 + 0x40) * *(float *)(iVar5 + 0x40) +
-                       *(float *)(iVar5 + 0x48) * *(float *)(iVar5 + 0x48));
-  if (*(int *)(param_3[0xf] + 0x24) == 0) {
-    pfVar7 = (float *)&lbl_82192604;
-    dVar13 = (double)lbl_831E4E38;
-    iVar5 = fn_8255A780(ABS((double)*(float *)(iVar5 + 0x50)),dVar13,(double)lbl_82193D10);
-    fVar1 = ltcg_pool_0_0f;
-    dVar11 = (double)pfVar7[-0x395];
-    fVar2 = (float)((double)*(float *)(param_3[0x10] + 0x4c) - param_2);
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((fVar2 < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN(fVar2) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      fVar2 = ltcg_pool_0_0f;
-    }
-    *(float *)(param_3[0x10] + 0x4c) = fVar2;
-    if (((dVar11 < (double)*(float *)(*param_3 + 0xa0)) || ((double)pfVar7[-0x38c] < ABS(param_1)))
-       && (*(int *)(param_3[8] + 0x8c) == 0)) {
-      *(float *)(param_3[0x10] + 0x4c) = fVar1;
-    }
-    if ((*(char *)(param_3[8] + 0x81) != '\0') ||
-       (uVar4 = 0, fVar1 < *(float *)(param_3[0x10] + 0x4c))) {
-      uVar4 = 1;
-    }
-    dVar10 = (double)*(float *)(*param_3 + 0x90);
-    if (iVar5 != 0) {
-      fVar1 = (float)((double)*(float *)(param_3[0x10] + 0x38) + param_2);
-    }
-    *(float *)(param_3[0x10] + 0x38) = fVar1;
-    if ((*pfVar7 < *(float *)(param_3[0x10] + 0x38)) && (dVar11 < dVar9)) {
-      dVar10 = (double)*(float *)(*param_3 + 0x98);
-    }
-    iVar8 = *param_3;
-    dVar12 = (double)*(float *)(iVar8 + 0x98);
-    dVar14 = (double)*(float *)(iVar8 + 0x90);
-    iVar6 = fn_8255A780(dVar14,dVar12,dVar13);
-    if (((iVar6 == 0) || (iVar6 = fn_8255A780((double)*(float *)(iVar8 + 0x54),dVar14), iVar6 != 0)
-        ) || (bVar3 = true, dVar9 <= dVar11)) {
-      bVar3 = false;
-    }
-    if ((iVar5 != 0) || (bVar3)) {
-      if (((int)uVar4 == 0) && (dVar10 = dVar12, *(float *)(iVar8 + 0xa4) <= lbl_821916FC)) {
-        dVar10 = (double)*(float *)(param_3[1] + 0x34);
-      }
-    }
-    else {
-      dVar10 = (double)*(float *)(iVar8 + 0x54);
-    }
-    *(float *)(iVar8 + 0x90) =
-         (float)(((double)(float)(dVar10 * (double)lbl_82195590) -
-                 (double)(__int64)(dVar10 * (double)lbl_82195590)) * lbl_821955A0);
-  }
-  else {
-    uVar4 = 1;
-  }
-  return uVar4;
+    double turns = (float)(angle * 0.15915494f);
+
+    return (float)((turns - (float)__fcfid(__fctid(turns))) * 6.2831855f);
 }
 
+int fn_825DEE10(Steering_825DEE10 *self, float turn, float dt)
+{
+    Body_825DEE10 *body;
+    float speed;
+    int facing;
+    int turning;
+    int aligned;
+    float heading;
+    float tolerance;
+    float remaining;
+
+    body = self->body;
+    speed = (float)sqrt(body->velocityX * body->velocityX + body->velocityZ * body->velocityZ);
+    if (self->state->finished != 0)
+        return 1;
+    tolerance = lbl_831E4E38;
+    facing = fn_8255A780(fabsf(body->spin), tolerance, 0.15f);
+    remaining = self->timers->turn - dt;
+    self->timers->turn = remaining >= 0.0f ? self->timers->turn - dt : 0.0f;
+    if ((self->body->speed > 1.5f || (float)fabs(turn) > 0.1f) && self->input->locked == 0)
+        self->timers->turn = 0.0f;
+    turning = self->input->turning != 0 || self->timers->turn > 0.0f;
+    heading = self->body->heading;
+    if (facing)
+        self->timers->aligned += dt;
+    else
+        self->timers->aligned = 0.0f;
+    if (self->timers->aligned > 3.0f && speed > 1.5f)
+        heading = self->body->moveHeading;
+    body = self->body;
+    aligned = fn_8255A780(body->heading, body->moveHeading, tolerance) &&
+              !fn_8255A780(body->targetHeading, body->heading, tolerance) && speed > 1.5f;
+    if (!facing && !aligned)
+        heading = body->targetHeading;
+    else if (!turning) {
+        if (body->distance > 2.0f)
+            heading = body->moveHeading;
+        else
+            heading = self->team->heading;
+    }
+    body->heading = WrapAngle(heading);
+    return turning;
+}

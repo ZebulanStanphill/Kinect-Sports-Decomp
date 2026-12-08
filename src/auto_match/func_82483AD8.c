@@ -1,61 +1,57 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sub_82483AD8 {
+    char pad[0xec];
+    void *child;            /* 0xec (0xfc in parent) */
+} Sub_82483AD8;
 
-extern int fn_822746B8();
-extern void fn_82292BC0();
-extern void fn_82292C30();
-extern void fn_82292D50();
-extern int fn_8247F240();
-extern void fn_8254B438();
-extern int fn_8255B1E0();
-extern unsigned int lbl_832766F1;
-extern unsigned int lbl_832766F2;
+typedef struct Obj_82483AD8 {
+    char pad0[8];
+    int state;              /* 0x8 */
+    int padc;               /* 0xc */
+    Sub_82483AD8 sub;       /* 0x10 */
+} Obj_82483AD8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+extern unsigned char lbl_832766F1[];
+extern float lbl_821CC160;
 
-void fn_82483AD8(int param_1)
+extern int fn_82292BC0(int a, int b, int c);
+extern int fn_82292C30(int a);
+extern int fn_82292D50(int a);
+extern int fn_8254B438(int a);
+extern int fn_8247F240(Sub_82483AD8 *s, int a);
+extern int fn_822746B8(void *p, int a);
+extern int fn_8255B1E0(int a, void **b, int c, int d, int e, int f, int g,
+                       float h, int i);
 
+void fn_82483AD8(Obj_82483AD8 *o)
 {
-  if (lbl_832766F2 == '\0') {
-    fn_82292BC0(0,0,0);
-    fn_82292C30(0);
-    fn_82292D50(1);
-    fn_8254B438(*(void **)(*(int *)(param_1 + 0x978) + 0x8c8));
-    *(undefined4 *)(param_1 + 0x5c) = 0;
-    *(undefined4 *)(param_1 + 0x60) = 0;
-    *(undefined4 *)(param_1 + 0x84) = 0;
-    *(undefined4 *)(param_1 + 100) = 1;
-    if (*(int *)(param_1 + 8) == 6) {
-      fn_8247F240(param_1 + 0x10,0);
+    char *p = (char *)o;
+    Sub_82483AD8 *s;
+    int st;
+
+    if (lbl_832766F1[1] == 0) {
+        fn_82292BC0(0, 0, 0);
+        fn_82292C30(0);
+        fn_82292D50(1);
+        fn_8254B438(*(int *)(*(char **)(p + 0x978) + 0x8c8));
+        s = &o->sub;
+        *(int *)(p + 0x5c) = 0;
+        *(int *)(p + 0x60) = 0;
+        *(int *)(p + 0x84) = 0;
+        *(int *)(p + 0x64) = 1;
+        if (o->state == 6) {
+            fn_8247F240(s, 0);
+        }
+        if (s->child != 0) {
+            fn_822746B8(s->child, 0);
+            s->child = 0;
+        }
+        st = o->state;
+        *(int *)(p + 0x980) = 1;
+        lbl_832766F1[0] = 1;
+        if ((st == 5 || st == 6) && *(void **)(p + 0x97c) != 0) {
+            fn_8255B1E0(*(int *)(*(char **)(p + 0x978) + 0x844),
+                        (void **)(p + 0x97c), 1, 0, 0, 0, 1,
+                        lbl_821CC160, 1);
+        }
     }
-    if (*(int *)(param_1 + 0xfc) != 0) {
-      fn_822746B8(*(int *)(param_1 + 0xfc),0);
-      *(undefined4 *)(param_1 + 0xfc) = 0;
-    }
-    *(undefined4 *)(param_1 + 0x980) = 1;
-    lbl_832766F1 = 1;
-    if (((*(int *)(param_1 + 8) == 5) || (*(int *)(param_1 + 8) == 6)) &&
-       (*(int *)(param_1 + 0x97c) != 0)) {
-      fn_8255B1E0(0,*(undefined4 *)(*(int *)(param_1 + 0x978) + 0x844),param_1 + 0x97c,1,0,0,0,1);
-    }
-  }
-  return;
 }

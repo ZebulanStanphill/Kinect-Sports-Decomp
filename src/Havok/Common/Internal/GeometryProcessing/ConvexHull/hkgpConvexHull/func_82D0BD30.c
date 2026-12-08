@@ -1,43 +1,41 @@
-#include "xdk/vectorintrinsics.h"
+// hkgpConvexHull: largest signed distance of a point to the hull's planes
+// (plane.dot4xyz1(point) = dot3 + plane.w, maximum over all planes, starting at -HK_REAL_MAX).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82D0B2B0();
-extern unsigned int fn_82D0B378();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-double fn_82D0BD30(unsigned int r3, unsigned int r4)
+extern const float lbl_82134504;
+
+extern int fn_82D0B2B0(void *hull);
+extern const __vector4 *fn_82D0B378(void *hull, int index);
+
+static __forceinline float Dot4xyz1(const __vector4 *plane, const __vector4 *point)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f31 = 0.0;
-    __vector4 v0, v10, v11, v12, v13;
+    float result;
+    __vector4 p = *plane;
+    __vector4 q = *point;
+    __vector4 w = __vspltw(p, 3);
+    __vector4 dot = __vmsum3fp(p, q);
+    w = __vaddfp(w, dot);
+    __stvewx(w, &result, 0);
+    return result;
+}
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r30 = r3;
-    r29 = r4;
-    r31 = 0;
-    r3 = (unsigned int)fn_82D0B2B0(r3);
-    if (((int)(r3) <= (int)(0))) goto L_82D0BDAC;
-L_82D0BD60:
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_82D0B378(r3, r4);
-    v0 = *(const __vector4 *)(r3);
-    v13 = *(const __vector4 *)(r29);
-    v12 = __vspltw(v0, 0x3);
-    v11 = __vmsum3fp(v0, v13);
-    r11 = ((unsigned int)stack) + (80);
-    v10 = __vaddfp(v11, v12);
-    __stvewx(v10, (void *)(r11), (int)(0));
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f31) > (f0))) goto L_82D0BD98;
-    f31 = f0;
-L_82D0BD98:
-    r3 = r30;
-    r31 = r31 + (1);
-    r3 = (unsigned int)fn_82D0B2B0(r3);
-    if (((int)(r31) < (int)(r3))) goto L_82D0BD60;
-L_82D0BDAC:
-    f1 = f31;
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return f1;
+float fn_82D0BD30(void *hull, const __vector4 *point)
+{
+    float maximum = lbl_82134504;
+    int i;
+
+    for (i = 0; i < fn_82D0B2B0(hull); i++) {
+        float distance = Dot4xyz1(fn_82D0B378(hull, i), point);
+        if (!(maximum > distance)) {
+            maximum = distance;
+        }
+    }
+    return maximum;
 }

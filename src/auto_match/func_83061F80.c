@@ -1,186 +1,118 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Polygon_83061F80 {
+    char pad0[0x28];
+    void *owner; /* 0x28 */
+} Polygon_83061F80;
 
-extern void fn_8265CAA0();
-extern void fn_82810208();
-extern int fn_82810968();
-extern void fn_82810B78();
-extern void fn_8305D5F0();
-extern void fn_8305D5F8();
-extern int fn_8305D618();
-extern void fn_8305D660();
-extern int fn_8305DC18();
-extern void fn_8305E0F8();
-extern void fn_8305EB60();
-extern int fn_8305F828();
-extern int fn_8305FAD8();
-extern int fn_83060830();
-extern void fn_83061790();
-extern void fn_83061B30();
-extern void fn_83065C40();
-extern int fn_83065E50();
-extern void fn_8306AB80();
+typedef struct PolygonList_83061F80 {
+    Polygon_83061F80 *head; /* 0x0 */
+} PolygonList_83061F80;
 
-void fn_83061F80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Merger_83061F80 {
+    int unk0;                  /* 0x0 */
+    PolygonList_83061F80 list; /* 0x4 */
+} Merger_83061F80;
+
+typedef struct PolygonRef_83061F80 {
+    int *key;
+    Polygon_83061F80 *polygon;
+} PolygonRef_83061F80;
+
+typedef struct Vec3_83061F80 {
+    float x, y, z;
+} Vec3_83061F80;
+
+typedef unsigned char (*CanMergeFn_83061F80)(Polygon_83061F80 *a, Polygon_83061F80 *b);
+typedef void (*OnMergeFn_83061F80)(Polygon_83061F80 *a, Polygon_83061F80 *b, Polygon_83061F80 *merged);
+
+extern Vec3_83061F80 *fn_8305D618(Polygon_83061F80 *polygon);
+extern unsigned char fn_82810968(Vec3_83061F80 *a, Vec3_83061F80 *b);
+extern int fn_8305F828(Merger_83061F80 *self, int **points, int keyA, int keyB, Polygon_83061F80 *a,
+                       Polygon_83061F80 *b);
+extern void fn_8305FAD8(Merger_83061F80 *self, int **points, int *count);
+extern unsigned char fn_83060830(Merger_83061F80 *self, int *points, int count);
+extern void fn_8265CAA0(void *p);
+extern void fn_83061790(Merger_83061F80 *self, Polygon_83061F80 *polygon);
+extern void fn_8306AB80(PolygonList_83061F80 *list, Polygon_83061F80 *polygon);
+extern void fn_83065C40(Polygon_83061F80 *polygon);
+extern Polygon_83061F80 *fn_83065E50(void);
+extern void fn_8305D5F0(Polygon_83061F80 *polygon);
+extern void fn_8305E0F8(Polygon_83061F80 *polygon, Merger_83061F80 *self);
+extern void fn_8305EB60(Polygon_83061F80 *polygon, int count);
+extern void fn_8305D660(Polygon_83061F80 *polygon, int index, int point);
+extern void fn_82810208(Vec3_83061F80 *a, Vec3_83061F80 *b, Vec3_83061F80 *out);
+extern void fn_82810B78(Vec3_83061F80 *out, Vec3_83061F80 *in);
+extern void fn_8305D5F8(Polygon_83061F80 *polygon, Vec3_83061F80 *normal);
+extern unsigned char fn_8305DC18(Polygon_83061F80 *polygon);
+extern void fn_83061B30(Merger_83061F80 *self, Polygon_83061F80 *polygon);
+
+int fn_83061F80(Merger_83061F80 *self, int *key, PolygonRef_83061F80 refA, PolygonRef_83061F80 refB,
+                unsigned char validate, CanMergeFn_83061F80 canMerge, OnMergeFn_83061F80 onMerge)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    Polygon_83061F80 *a = refA.polygon;
+    Polygon_83061F80 *b = refB.polygon;
+    Polygon_83061F80 *merged;
+    Vec3_83061F80 *na;
+    int *points;
+    int *pointsBuf;
+    int n;
+    int count;
+    int i;
+    int result;
+    Vec3_83061F80 normal;
 
-    *(unsigned __int64 *)((stack + (240))) = (unsigned __int64)(r5);
-    r29 = r3;
-    *(unsigned __int64 *)((stack + (248))) = (unsigned __int64)(r6);
-    r28 = r4;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (244))));
-    r22 = r7;
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (252))));
-    r23 = r9;
-    if (((r31) == (r30))) goto L_830621DC;
-    if (((r8) == (0))) goto L_83061FD4;
-    r4 = r30;
-    ctr = r8;
-    r3 = r31;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_830621DC;
-L_83061FD4:
-    r3 = r31;
-    r3 = (unsigned int)fn_8305D618(r3);
-    r27 = r3;
-    r3 = r30;
-    r3 = (unsigned int)fn_8305D618(r3);
-    r4 = r3;
-    r3 = r27;
-    r3 = (unsigned int)fn_82810968();
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_830621DC;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (240))));
-    r8 = r30;
-    r7 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r28)));
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r29;
-    r6 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_8305F828(r3, r4, r5);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r29;
-    r3 = (unsigned int)fn_8305FAD8(r3, r4, r5);
-    r3 = r29;
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r21 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r5 = r26;
-    r4 = r21;
-    r3 = (unsigned int)fn_83060830(r3, r4, r5);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_83062064;
-    r31 = 0;
-L_83062054:
-    r3 = r21;
-    fn_8265CAA0(r3);
-    r3 = r31;
-    goto L_830621E0;
-L_83062064:
-    if (((int)(r26) >= (int)(3))) goto L_830620C4;
-    r4 = r31;
-    r3 = r29;
-    fn_83061790(r3, r4);
-    r4 = r30;
-    r3 = r29;
-    fn_83061790(r3, r4);
-    r29 = r29 + (4);
-    r4 = r31;
-    r3 = r29;
-    fn_8306AB80(r3, r4);
-    r25 = 0;
-L_83062098:
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r25);
-    r4 = r30;
-    r3 = r29;
-    fn_8306AB80(r3, r4);
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r25);
-    r3 = r31;
-    fn_83065C40(r3);
-    r3 = r30;
-    fn_83065C40(r3);
-    r31 = 1;
-    goto L_83062054;
-L_830620C4:
-    r3 = (unsigned int)fn_83065E50();
-    r28 = r3;
-    fn_8305D5F0();
-    r3 = r28;
-    r4 = r29;
-    fn_8305E0F8(r3, r4);
-    r4 = r26;
-    r3 = r28;
-    fn_8305EB60(r3, r4);
-    r25 = 0;
-    r27 = r25;
-    if (((int)(r26) <= (int)(0))) goto L_83062118;
-    r24 = r21 + (-4);
-L_830620FC:
-    r4 = r27;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (4))));
-    r24 = (unsigned int)(((char *)(r24) + (4)));
-    r3 = r28;
-    fn_8305D660(r3, r4, r5);
-    r27 = r27 + (1);
-    if (((int)(r27) < (int)(r26))) goto L_830620FC;
-L_83062118:
-    r3 = r30;
-    r3 = (unsigned int)fn_8305D618(r3);
-    r27 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_8305D618(r3);
-    r4 = r27;
-    r5 = ((unsigned int)stack) + (88);
-    fn_82810208(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (88);
-    r3 = ((unsigned int)stack) + (88);
-    fn_82810B78(r3, r4);
-    r4 = ((unsigned int)stack) + (88);
-    r3 = r28;
-    fn_8305D5F8(r3, r4);
-    if (((r23) == (0))) goto L_8306216C;
-    r5 = r28;
-    ctr = r23;
-    r4 = r30;
-    r3 = r31;
-    r3 = ((unsigned int (*)())ctr)();
-L_8306216C:
-    r11 = (r22 & 0xFFu);
-    if (((r11) == (0))) goto L_830621A4;
-    r3 = r28;
-    r3 = (unsigned int)fn_8305DC18(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_830621A4;
-    r4 = r28;
-    r3 = r29 + (4);
-    fn_8306AB80(r3, r4);
-    *(unsigned int *)(((char *)(r28) + (40))) = (unsigned int)(r25);
-    r3 = r28;
-    fn_83065C40(r3);
-    r31 = r25;
-    goto L_83062054;
-L_830621A4:
-    r4 = r31;
-    r3 = r29;
-    fn_83061790(r3, r4);
-    r4 = r30;
-    r3 = r29;
-    fn_83061790(r3, r4);
-    r4 = r28;
-    r3 = r29;
-    fn_83061B30(r3, r4);
-    r29 = r29 + (4);
-    r4 = r31;
-    r3 = r29;
-    fn_8306AB80(r3, r4);
-    goto L_83062098;
-L_830621DC:
-    r3 = 0;
-L_830621E0:
-    return;
+    if (a != b && (canMerge == 0 || canMerge(a, b)) && fn_82810968(na = fn_8305D618(a), fn_8305D618(b))) {
+        count = fn_8305F828(self, &pointsBuf, *key, *refA.key, a, b);
+        fn_8305FAD8(self, &pointsBuf, &count);
+        n = count;
+        points = pointsBuf;
+        if (!fn_83060830(self, points, n)) {
+            fn_8265CAA0(points);
+            return 0;
+        }
+        if (n < 3) {
+            fn_83061790(self, a);
+            fn_83061790(self, b);
+            fn_8306AB80(&self->list, a);
+            a->owner = 0;
+            fn_8306AB80(&self->list, b);
+            b->owner = 0;
+            fn_83065C40(a);
+            fn_83065C40(b);
+            fn_8265CAA0(points);
+            return 1;
+        }
+        merged = fn_83065E50();
+        fn_8305D5F0(merged);
+        fn_8305E0F8(merged, self);
+        fn_8305EB60(merged, n);
+        for (i = 0; i < n; i++) {
+            fn_8305D660(merged, i, points[i]);
+        }
+        fn_82810208(fn_8305D618(a), fn_8305D618(b), &normal);
+        fn_82810B78(&normal, &normal);
+        fn_8305D5F8(merged, &normal);
+        if (onMerge != 0) {
+            onMerge(a, b, merged);
+        }
+        if (validate && !fn_8305DC18(merged)) {
+            fn_8306AB80(&self->list, merged);
+            merged->owner = 0;
+            fn_83065C40(merged);
+            fn_8265CAA0(points);
+            return 0;
+        } else {
+            fn_83061790(self, a);
+            fn_83061790(self, b);
+            fn_83061B30(self, merged);
+            fn_8306AB80(&self->list, a);
+            a->owner = 0;
+            fn_8306AB80(&self->list, b);
+            b->owner = 0;
+            fn_83065C40(a);
+            fn_83065C40(b);
+            fn_8265CAA0(points);
+            return 1;
+        }
+    }
+    return 0;
 }

@@ -1,95 +1,86 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XMemSet();
-extern void fn_82522D98();
-extern int fn_82624D70();
-extern unsigned int lbl_82192730[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
+typedef struct Segment_82624F40 {
+    char pad0[0xa2];
+    short next;              /* 0xa2 */
+    char padA4[0x12c];
+} Segment_82624F40;
 
-void fn_82624F40(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Rope_82624F40 {
+    void *owner;             /* 0x000 */
+    short pad4;
+    short count;             /* 0x006 */
+    char pad8[4];
+    float gravity;           /* 0x00c */
+    char pad10[4];
+    float minLength;         /* 0x014 */
+    char pad18[0x18];
+    __vector4 position;      /* 0x030 */
+    char pad40[0x54];
+    float direction[3];      /* 0x094 */
+    char padA0[0xb0];
+    int visible;             /* 0x150 */
+    char pad154[8];
+    float stiffness;         /* 0x15c */
+    char pad160[4];
+    float damping;           /* 0x164 */
+    char pad168[0x1c];
+    float scale;             /* 0x184 */
+    char pad188[0x28];
+    int attached;            /* 0x1b0 */
+    char pad1b4[0x48];
+    int locked;              /* 0x1fc */
+    char pad200[0x38];
+    int grabbed;             /* 0x238 */
+    char pad23c[0x18];
+    int mode;                /* 0x254 */
+    char pad258[0x2c];
+    int target;              /* 0x284 */
+    int targetFlags;         /* 0x288 */
+    int targetIndex;         /* 0x28c */
+    char pad290[0x10];
+    Segment_82624F40 segments[1]; /* 0x2a0 */
+} Rope_82624F40;
+
+extern void *fn_82522D98(unsigned int size);
+extern void XMemSet(void *dst, int value, unsigned int size);
+extern void fn_82624D70(Rope_82624F40 *rope, int a, int b);
+
+Rope_82624F40 *fn_82624F40(void *owner, int a, int b, unsigned short count, const __vector4 *position,
+                           const float *direction)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0;
+    Rope_82624F40 *rope;
+    unsigned int size;
+    short i;
 
-    r11 = (r6 & 0xFFFFu);
-    r28 = r3;
-    r11 = (unsigned int)((int)r11 * (464));
-    r30 = r11 + (1136);
-    r27 = r4;
-    r3 = r30;
-    r26 = r5;
-    r24 = r6;
-    r25 = r7;
-    r29 = r8;
-    fn_82522D98(r3);
-    r5 = r30;
-    r4 = 0;
-    r31 = r3;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_82192730;
-    *(unsigned int *)((r31)) = (unsigned int)(r28);
-    r9 = (unsigned int)&lbl_821CA45C;
-    *(unsigned short *)(((char *)(r31) + (6))) = (unsigned short)(r24);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_82192730;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(short)r24;
-    r30 = 0;
-    r28 = -1;
-    f13 = (double)(*(const float *)(((char *)(r11) + (36))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r11 = r8 + (-1);
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-    *(unsigned int *)(((char *)(r31) + (432))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (12))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (568))) = (unsigned int)(r28);
-    *(float *)(((char *)(r31) + (20))) = (float)(f12);
-    *(float *)(((char *)(r31) + (388))) = (float)(f0);
-    *(float *)(((char *)(r31) + (348))) = (float)(f0);
-    *(float *)(((char *)(r31) + (356))) = (float)(f0);
-    if (((int)(r11) <= (int)(0))) goto L_82625010;
-    r11 = r30;
-L_82624FE8:
-    r10 = (unsigned int)((int)r11 * (464));
-    r10 = r10 + r31;
-    r11 = r11 + (1);
-    r9 = (unsigned int)(short)r11;
-    *(unsigned short *)(((char *)(r10) + (834))) = (unsigned short)(r9);
-    r11 = r9;
-    r10 = (unsigned int)(*(const short *)(((char *)(r31) + (6))));
-    r10 = r10 + (-1);
-    if (((int)(r9) < (int)(r10))) goto L_82624FE8;
-L_82625010:
-    r11 = (unsigned int)(*(const short *)(((char *)(r31) + (6))));
-    r10 = 48;
-    r11 = (unsigned int)((int)r11 * (464));
-    v0 = *(const __vector4 *)(r25);
-    r11 = r11 + r31;
-    r9 = 1;
-    r8 = 6;
-    r5 = r26;
-    r4 = r27;
-    *(unsigned short *)(((char *)(r11) + (370))) = (unsigned short)(r28);
-    *(__vector4 *)(((const char *)(r31) + (48))) = v0;
-    f0 = (double)(*(const float *)((r29)));
-    r3 = r31;
-    *(float *)(((char *)(r31) + (148))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r29) + (4))));
-    *(float *)(((char *)(r31) + (152))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r29) + (8))));
-    *(float *)(((char *)(r31) + (156))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (336))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (508))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (596))) = (unsigned int)(r8);
-    r3 = (unsigned int)fn_82624D70(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (644))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (652))) = (unsigned int)(r28);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (648))) = (unsigned int)(r30);
-    return;
+    size = sizeof(Rope_82624F40) + count * sizeof(Segment_82624F40);
+    rope = (Rope_82624F40 *)fn_82522D98(size);
+    XMemSet(rope, 0, size);
+    rope->owner = owner;
+    rope->count = count;
+    rope->attached = 0;
+    rope->gravity = -3.0f;
+    rope->grabbed = -1;
+    rope->minLength = -1.0f;
+    rope->scale = 1.0f;
+    rope->stiffness = 1.0f;
+    rope->damping = 1.0f;
+    for (i = 0; i < rope->count - 1; i++) {
+        rope->segments[i].next = i + 1;
+    }
+    rope->segments[rope->count - 1].next = -1;
+    rope->position = *position;
+    rope->direction[0] = direction[0];
+    rope->direction[1] = direction[1];
+    rope->direction[2] = direction[2];
+    rope->visible = 1;
+    rope->locked = 0;
+    rope->mode = 6;
+    fn_82624D70(rope, a, b);
+    rope->target = 0;
+    rope->targetIndex = -1;
+    rope->targetFlags = 0;
+    return rope;
 }

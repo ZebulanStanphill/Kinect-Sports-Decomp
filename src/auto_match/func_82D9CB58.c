@@ -1,23 +1,28 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok hkpCharacterMotion virtual (vtable slot 23, applyForce): linear velocity (+0xd0) +=
+   impulse * scale * inverse mass (w of +0xc0). */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D9CB58(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef struct Motion_82D9CB58 {
+    char pad00[0xc0];
+    __vector4 inertiaAndMassInv;   /* 0xc0 */
+    __vector4 linearVelocity;      /* 0xd0 */
+} Motion_82D9CB58;
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack[64];
-    unsigned int r9, r10, r11;
-    __vector4 v0, v9, v10, v11, v12, v13;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    r10 = ((unsigned int)stack) + (28);
-    *(float *)((stack + (28))) = (float)(f1);
-    v12 = *(const __vector4 *)(r5);
-    r9 = 192;
-    r11 = r3 + (208);
-    v11 = __lvlx((const void *)(r10), (int)(0));
-    v10 = __vspltw(v11, 0x0);
-    v12 = __vmulfp(v12, v10);
-    v9 = *(const __vector4 *)(((const char *)(r3) + (192)));
-    v0 = __vspltw(v9, 0x3);
-    v13 = *(const __vector4 *)(r11);
-    v0 = __vmaddfp(v12, v0, v13);
-    *(__vector4 *)(r11) = v0;
-    return;
+void fn_82D9CB58(Motion_82D9CB58 *self, float scale, const __vector4 *impulse)
+{
+    __vector4 v = __vmulfp(*impulse, Replicate(scale));
+
+    self->linearVelocity = __vmaddfp(v, __vspltw(self->inertiaAndMassInv, 3), self->linearVelocity);
 }

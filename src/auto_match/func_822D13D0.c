@@ -1,60 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Group_822D13D0 {
+    char pad0[0x8];
+    unsigned int count; /* 0x08 */
+} Group_822D13D0;
 
-extern unsigned int fn_822ABA88();
+typedef struct List_822D13D0 {
+    Group_822D13D0 **groups; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_822D13D0;
 
-longlong fn_822D13D0(double param_1,int param_2)
+typedef struct ListVector_822D13D0 {
+    List_822D13D0 **begin; /* 0x00 */
+    List_822D13D0 **end;   /* 0x04 */
+} ListVector_822D13D0;
 
+typedef struct Team_822D13D0 {
+    char pad0[0x8];
+    ListVector_822D13D0 *lists; /* 0x08 */
+} Team_822D13D0;
+
+typedef struct Player_822D13D0 {
+    char pad000[0x2c];
+    int side; /* 0x2c */
+    char pad030[0x2a4 - 0x30];
+    int leftHanded; /* 0x2a4 */
+} Player_822D13D0;
+
+typedef struct Self_822D13D0 {
+    char pad0[0x10];
+    Team_822D13D0 *team;      /* 0x10 */
+    Player_822D13D0 *player;  /* 0x14 */
+} Self_822D13D0;
+
+extern Player_822D13D0 *fn_822ABA88(Group_822D13D0 *group, unsigned int index);
+
+/* Picks the opposing player on the side given by direction (or by handedness when it is zero). */
+Player_822D13D0 *fn_822D13D0(Self_822D13D0 *self, float direction)
 {
-  void *pvVar1;
-  uint uVar3;
-  longlong lVar2;
-  int iVar4;
-  int *piVar5;
-  longlong lVar6;
-  
-  iVar4 = *(int *)(param_2 + 0x14);
-  piVar5 = *(int **)(**(int **)(*(int *)(param_2 + 0x10) + 8) + (1 - *(int *)(iVar4 + 0x2c)) * 4);
-  pvVar1 = *(void **)(piVar5[4] * 4 + *piVar5);
-  if (*(int *)(*(int *)(piVar5[4] * 4 + *piVar5) + 8) == 1) {
-    uVar3 = fn_822ABA88(pvVar1,0);
-    lVar2 = (longlong)(int)uVar3;
-  }
-  else {
-    uVar3 = fn_822ABA88(pvVar1,0);
-    lVar2 = (longlong)(int)uVar3;
-    uVar3 = fn_822ABA88(*(void **)(piVar5[4] * 4 + *piVar5),1);
-    lVar6 = (longlong)(int)uVar3;
-    if (*(int *)((int)lVar2 + 0x2a4) == 0) {
-      lVar6 = lVar2;
-      lVar2 = (longlong)(int)uVar3;
+    Player_822D13D0 *player = self->player;
+    List_822D13D0 *list = self->team->lists->begin[1 - player->side];
+    Player_822D13D0 *first;
+    Player_822D13D0 *second;
+    Player_822D13D0 *left;
+    Player_822D13D0 *right;
+
+    if (list->groups[list->current]->count == 1) {
+        return fn_822ABA88(list->groups[list->current], 0);
     }
-    if (param_1 == 0.0) {
-      if (*(int *)(iVar4 + 0x2a4) != 0) {
-        lVar2 = lVar6;
-      }
+    first = fn_822ABA88(list->groups[list->current], 0);
+    second = fn_822ABA88(list->groups[list->current], 1);
+    if (first->leftHanded == 0) {
+        left = first;
+        right = second;
+    } else {
+        left = second;
+        right = first;
     }
-    else if (param_1 < 0.0) {
-      return lVar6;
+    if (direction == 0.0f) {
+        if (player->leftHanded != 0) {
+            return left;
+        }
+        return right;
     }
-  }
-  return lVar2;
+    if (direction < 0.0f) {
+        return left;
+    }
+    return right;
 }

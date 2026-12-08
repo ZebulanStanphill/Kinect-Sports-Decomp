@@ -1,28 +1,14 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-
-
-unsigned __int64 fn_8288B460(int param_1,int param_2,char param_3)
-
+typedef struct Self_8288B460 {
+    char pad[0x5c];
+    unsigned char sequence;     /* 0x5c */
+} Self_8288B460;
+unsigned char fn_8288B460(Self_8288B460 *self, unsigned int sequence, unsigned char allowSame)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  
-  uVar2 = param_2 - (unsigned int)*(unsigned char *)(param_1 + 0x5c);
-  if (0xff < uVar2) {
-    uVar2 = uVar2 + 0x100;
-  }
-  if ((uVar2 == 0) && (param_3 == '\0')) {
-    bVar1 = false;
-  }
-  else {
-    bVar1 = true;
-  }
-  if ((!bVar1) || (uVar3 = 1, 0x7f < uVar2)) {
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    unsigned int diff = sequence - self->sequence;
+    unsigned char newer;
 
+    if (diff >= 0x100)
+        diff += 0x100;
+    newer = diff != 0 || allowSame;
+    return newer && diff < 0x80;
+}

@@ -1,73 +1,124 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct FuncImpl_824DF9F8 {
+    void **vt;
+} FuncImpl_824DF9F8;
 
-extern int fn_824DF260();
-extern unsigned int lbl_821C100C;
-extern unsigned int lbl_821C1024;
-extern unsigned int lbl_821C103C;
-extern unsigned int lbl_821C1054;
-extern unsigned int lbl_821C107C;
-extern unsigned int lbl_821C108C;
-extern unsigned int lbl_821C10A4;
-extern unsigned int lbl_821C10B4;
+typedef struct Function_824DF9F8 {
+    char storage[0x10];
+    FuncImpl_824DF9F8 *impl;
+} Function_824DF9F8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Tracker_824DF9F8 {
+    int a;
+    int b;
+    int c;
+    int pad0c;
+    float rate;
+    int pad14[2];
+    float time;
+    Function_824DF9F8 callback;
+    int pad34;
+} Tracker_824DF9F8;
 
-int * fn_824DF9F8(int *param_1,int param_2,int param_3)
+typedef struct Getter_824DF9F8 {
+    void **vt;
+    const float *source;
+} Getter_824DF9F8;
 
+typedef struct Config_824DF9F8 {
+    char pad00[0x1c];
+    float rateA;   /* 0x1c */
+    float rateC;   /* 0x20 */
+    float rateB;   /* 0x24 */
+    float rateD;   /* 0x28 */
+    char pad2C[0x30 - 0x2c];
+    float rateE;   /* 0x30 */
+    char pad34[0x38 - 0x34];
+    float valueF;  /* 0x38 */
+} Config_824DF9F8;
+
+typedef struct Smoother_824DF9F8 {
+    Getter_824DF9F8 getter;
+    int count;
+    int first;
+    int last;
+    float sum;
+    float average;
+    int pad1C;
+    Tracker_824DF9F8 tracker;
+} Smoother_824DF9F8;
+
+typedef struct Watched_824DF9F8 {
+    Getter_824DF9F8 getter;
+    Tracker_824DF9F8 tracker;
+} Watched_824DF9F8;
+
+typedef struct Monitor_824DF9F8 {
+    Config_824DF9F8 *config;
+    int owner;
+    int state;
+    int pad0C;
+    Tracker_824DF9F8 trackerA;   /* 0x10 */
+    Tracker_824DF9F8 trackerB;   /* 0x48 */
+    Tracker_824DF9F8 trackerC;   /* 0x80 */
+    Tracker_824DF9F8 trackerD;   /* 0xb8 */
+    Watched_824DF9F8 watchedE;   /* 0xf0 */
+    Smoother_824DF9F8 smoother;  /* 0x130 */
+} Monitor_824DF9F8;
+
+extern void *lbl_821C100C[];
+extern void *lbl_821C1024[];
+extern void *lbl_821C103C[];
+extern void *lbl_821C1054[];
+extern void *lbl_821C107C[];
+extern void *lbl_821C108C[];
+extern void *lbl_821C10A4[];
+extern void *lbl_821C10B4[];
+typedef struct Tuning_82192438 {
+    int counts[6];
+    float values[38];
+} Tuning_82192438;
+
+extern const Tuning_82192438 lbl_82192438;
+
+extern Tracker_824DF9F8 *fn_824DF260(Tracker_824DF9F8 *self, float rate, Function_824DF9F8 *callback);
+
+static __forceinline void InitTracker_824DF9F8(Tracker_824DF9F8 *tracker, float rate, void **vt)
 {
-  float fVar1;
-  undefined *apuStack_40 [4];
-  undefined **ppuStack_30;
-  
-  *param_1 = param_3;
-  ppuStack_30 = apuStack_40;
-  param_1[1] = param_2;
-  apuStack_40[0] = &lbl_821C100C;
-  param_1[2] = 0;
-  fn_824DF260((double)*(float *)(param_3 + 0x1c),param_1 + 4,param_2,apuStack_40);
-  ppuStack_30 = apuStack_40;
-  apuStack_40[0] = &lbl_821C1024;
-  fn_824DF260((double)*(float *)(param_3 + 0x24),param_1 + 0x12);
-  ppuStack_30 = apuStack_40;
-  apuStack_40[0] = &lbl_821C103C;
-  fn_824DF260((double)*(float *)(param_3 + 0x20),param_1 + 0x20);
-  ppuStack_30 = apuStack_40;
-  apuStack_40[0] = &lbl_821C1054;
-  fn_824DF260((double)*(float *)(param_3 + 0x28),param_1 + 0x2e);
-  fVar1 = *(float *)(param_3 + 0x30);
-  param_1[0x3d] = param_3 + 0x30;
-  ppuStack_30 = apuStack_40;
-  param_1[0x3c] = (int)&lbl_821C107C;
-  apuStack_40[0] = &lbl_821C108C;
-  fn_824DF260((double)fVar1,param_1 + 0x3e);
-  param_1[0x4e] = 0;
-  param_1[0x4f] = 0;
-  param_1[0x50] = 0;
-  ppuStack_30 = apuStack_40;
-  param_1[0x4c] = (int)&lbl_821C10A4;
-  param_1[0x51] = 0;
-  param_1[0x4d] = param_3 + 0x38;
-  param_1[0x52] = 0;
-  apuStack_40[0] = &lbl_821C10B4;
-  fn_824DF260(0x4014000000000000,param_1 + 0x54);
-  return param_1;
+    Function_824DF9F8 callback;
+    callback.impl = (FuncImpl_824DF9F8 *)&callback;
+    ((FuncImpl_824DF9F8 *)&callback)->vt = vt;
+    fn_824DF260(tracker, rate, &callback);
+}
+
+static __forceinline void InitWatched_824DF9F8(Watched_824DF9F8 *watched, const float *source)
+{
+    watched->getter.vt = lbl_821C107C;
+    watched->getter.source = source;
+    InitTracker_824DF9F8(&watched->tracker, *source, lbl_821C108C);
+}
+
+static __forceinline void InitSmoother_824DF9F8(Smoother_824DF9F8 *smoother, const float *source)
+{
+    smoother->getter.vt = lbl_821C10A4;
+    smoother->getter.source = source;
+    smoother->count = 0;
+    smoother->first = 0;
+    smoother->last = 0;
+    smoother->sum = 0.0f;
+    smoother->average = 0.0f;
+    InitTracker_824DF9F8(&smoother->tracker, lbl_82192438.values[12], lbl_821C10B4);
+}
+
+Monitor_824DF9F8 *fn_824DF9F8(Monitor_824DF9F8 *self, int owner, Config_824DF9F8 *config)
+{
+    self->config = config;
+    self->owner = owner;
+    self->state = 0;
+    InitTracker_824DF9F8(&self->trackerA, config->rateA, lbl_821C100C);
+    InitTracker_824DF9F8(&self->trackerB, config->rateB, lbl_821C1024);
+    InitTracker_824DF9F8(&self->trackerC, config->rateC, lbl_821C103C);
+    InitTracker_824DF9F8(&self->trackerD, config->rateD, lbl_821C1054);
+    InitWatched_824DF9F8(&self->watchedE, &config->rateE);
+    InitSmoother_824DF9F8(&self->smoother, &config->valueF);
+    return self;
 }

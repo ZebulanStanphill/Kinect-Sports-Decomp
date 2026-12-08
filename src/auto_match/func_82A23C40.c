@@ -1,37 +1,21 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Str_82A23C40 {
+    unsigned short length;
+    unsigned short capacity;
+    char *buffer;
+} Str_82A23C40;
 
-extern int fn_82A20370();
-extern int fn_82A23408();
+int fn_82A20370(char **buffer, unsigned int *length, char ch);
+void fn_82A23408(void *self, void *arg, char *buffer, unsigned short length, int flag);
 
-int fn_82A23C40(int param_1,uint param_2,ushort *param_3)
-
+void fn_82A23C40(void *self, void *arg, Str_82A23C40 *s)
 {
-  int iVar1;
-  uint uStack_20;
-  uint auStack_1c [3];
-  
-  auStack_1c[0] = *(uint *)(param_3 + 2);
-  uStack_20 = (uint)*param_3;
-  fn_82A20370(auStack_1c,&uStack_20,':');
-  iVar1 = fn_82A23408(param_1,param_2,(ulonglong)auStack_1c[0],(ulonglong)uStack_20 & 0xffff,1);
-  return iVar1;
+    struct {
+        unsigned int length;
+        char *buffer;
+    } rest;
+
+    rest.buffer = s->buffer;
+    rest.length = s->length;
+    fn_82A20370(&rest.buffer, &rest.length, ':');
+    fn_82A23408(self, arg, rest.buffer, (unsigned short)rest.length, 1);
 }

@@ -1,32 +1,29 @@
-extern int fn_82FA5190();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_831BC770;
+typedef struct Obj_83026640 {
+  char pad[0x2c]; int f2c;
+  char pad1[0x88 - 0x30]; void *f88; int f8c; int f90; short f94; short f96; short f98; int f9c; int fa0; float fa4; int fa8; int fac;
+} Obj_83026640;
+extern void fn_82FA5190(void *, void *);
+extern void *lbl_831BC770;
+extern float lbl_82002AE0;
 
-
-void fn_83026640(int param_1)
-
+void fn_83026640(Obj_83026640 *o)
 {
-  unsigned int uVar1;
-  
-  if (*(int *)(param_1 + 0x88) != 0) {
-    fn_82FA5190(lbl_831BC770);
-    *(unsigned int *)(param_1 + 0x88) = 0;
-    *(unsigned short *)(param_1 + 0x94) = 0;
-    *(unsigned short *)(param_1 + 0x96) = 0;
-    uVar1 = lbl_82002AE0;
-    *(unsigned int *)(param_1 + 0x8c) = 0;
-    *(unsigned int *)(param_1 + 0xa4) = uVar1;
-    *(unsigned int *)(param_1 + 0x88) = 0;
-    *(unsigned short *)(param_1 + 0x96) = 0;
-    *(unsigned short *)(param_1 + 0x94) = 0;
-    *(unsigned int *)(param_1 + 0x90) = 0x2b;
-    *(unsigned short *)(param_1 + 0x98) = 0;
-    *(unsigned int *)(param_1 + 0x9c) = 0;
-    *(unsigned int *)(param_1 + 0xa0) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0xa8) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0xac) = 1;
-    *(unsigned int *)(param_1 + 0x2c) = 0;
+  if (o->f88 != 0) {
+    fn_82FA5190(lbl_831BC770, o->f88);
+    o->f88 = 0;
+    o->f94 = 0;
+    o->f96 = 0;
+    o->f8c = 0;
+    o->fa4 = lbl_82002AE0;
+    o->f88 = 0;
+    o->f96 = 0;
+    o->f94 = 0;
+    o->f90 = 0x2b;
+    o->f98 = 0;
+    o->f9c = 0;
+    o->fa0 = -1;
+    o->fa8 = -1;
+    o->fac = 1;
+    o->f2c = 0;
   }
-  return;
 }
-

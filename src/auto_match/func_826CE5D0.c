@@ -1,61 +1,68 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Owner_826CE5D0 Owner_826CE5D0;
 
-extern int fn_826CC3C8();
-extern int fn_826CDA28();
+typedef struct OwnerVtbl_826CE5D0 {
+    void *slots[7];
+    void (*print)(Owner_826CE5D0 *self, const char *text); /* 0x1c */
+} OwnerVtbl_826CE5D0;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+struct Owner_826CE5D0 {
+    OwnerVtbl_826CE5D0 *vt;     /* 0x00 */
+    char pad04[0x44 - 0x04];
+    unsigned int id;            /* 0x44 */
+};
 
-void fn_826CE5D0(int *param_1,undefined8 param_2,undefined4 param_3)
+typedef struct Entry_826CE5D0 {
+    char pad00[0x08];
+    unsigned int value;         /* 0x08 */
+    char pad0c[0x10 - 0x0c];
+    Owner_826CE5D0 *handlers[9]; /* 0x10 */
+    unsigned char active;       /* 0x34 */
+    unsigned char flags;        /* 0x35 */
+} Entry_826CE5D0;
 
+extern Entry_826CE5D0 *fn_826CC3C8(void *table, unsigned int id, int create);
+extern Entry_826CE5D0 *fn_826CDA28(void *table, unsigned int id);
+
+static __forceinline void SetHandlers(Entry_826CE5D0 *entry, Owner_826CE5D0 *self)
 {
-  uint uVar1;
-  
-  (**(code **)(*param_1 + 0x1c))(param_1,0xffffffff821cc86c);
-  uVar1 = fn_826CC3C8(param_2,param_1[0x11],0);
-  if ((uVar1 == 0) || (uVar1 = -(uint)((*(byte *)(uVar1 + 0x35) & 2) == 0) & uVar1, uVar1 == 0)) {
-    uVar1 = fn_826CDA28(param_2,param_1[0x11]);
-    *(int **)(uVar1 + 0x30) = param_1;
-    *(int **)(uVar1 + 0x2c) = param_1;
-    *(int **)(uVar1 + 0x28) = param_1;
-    *(int **)(uVar1 + 0x24) = param_1;
-    *(int **)(uVar1 + 0x20) = param_1;
-    *(int **)(uVar1 + 0x1c) = param_1;
-    *(int **)(uVar1 + 0x18) = param_1;
-    *(int **)(uVar1 + 0x14) = param_1;
-    *(int **)(uVar1 + 0x10) = param_1;
-    *(undefined1 *)(uVar1 + 0x34) = 0;
-  }
-  else {
-    *(int **)(uVar1 + 0x30) = param_1;
-    *(int **)(uVar1 + 0x2c) = param_1;
-    *(int **)(uVar1 + 0x28) = param_1;
-    *(int **)(uVar1 + 0x24) = param_1;
-    *(int **)(uVar1 + 0x20) = param_1;
-    *(int **)(uVar1 + 0x1c) = param_1;
-    *(int **)(uVar1 + 0x18) = param_1;
-    *(int **)(uVar1 + 0x14) = param_1;
-    *(int **)(uVar1 + 0x10) = param_1;
-  }
-  *(undefined4 *)(uVar1 + 8) = param_3;
-  *(byte *)(uVar1 + 0x35) = *(byte *)(uVar1 + 0x35) | 1;
-  return;
+    entry->handlers[8] = self;
+    entry->handlers[7] = self;
+    entry->handlers[6] = self;
+    entry->handlers[5] = self;
+    entry->handlers[4] = self;
+    entry->handlers[3] = self;
+    entry->handlers[2] = self;
+    entry->handlers[1] = self;
+    entry->handlers[0] = self;
+}
+
+static __forceinline Entry_826CE5D0 *CreateEntry(void *table, Owner_826CE5D0 *self)
+{
+    Entry_826CE5D0 *entry = fn_826CDA28(table, self->id);
+
+    SetHandlers(entry, self);
+    entry->active = 0;
+    return entry;
+}
+
+static __forceinline void SetFlag(unsigned char *flags, unsigned char bit)
+{
+    *flags |= bit;
+}
+
+void fn_826CE5D0(Owner_826CE5D0 *self, void *table, unsigned int value)
+{
+    Entry_826CE5D0 *entry;
+
+    self->vt->print(self, "\n");
+    entry = fn_826CC3C8(table, self->id, 0);
+    if (entry != 0)
+        entry = (entry->flags & 2) == 0 ? entry : 0;
+    if (entry == 0) {
+        entry = CreateEntry(table, self);
+    } else {
+        SetHandlers(entry, self);
+    }
+    entry->value = value;
+    SetFlag(&entry->flags, 1);
 }

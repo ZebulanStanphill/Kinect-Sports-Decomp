@@ -1,52 +1,41 @@
-#define NAN(x) ((x) != (x))
-extern float fRam831c6680;
-extern float fRam831c6684;
-extern float fRam831c6688;
-extern int fn_8252AFE0();
-extern unsigned int lbl_821954D8;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8327F894;
+typedef struct Voice_82475B30 {
+    char pad0[0x1d0];
+    int muted; /* 0x1D0 */
+    char pad1d4[0x1fc - 0x1d4];
+    float volume; /* 0x1FC */
+} Voice_82475B30;
 
+typedef struct Fader_82475B30 {
+    Voice_82475B30 *voice; /* 0x00 */
+    float target; /* 0x04 */
+} Fader_82475B30;
 
-void fn_82475B30(int *param_1)
+extern float lbl_831C6664[];
+extern float lbl_8327F880[];
+extern void fn_8252AFE0(Voice_82475B30 *voice, float volume);
 
+void fn_82475B30(Fader_82475B30 *self)
 {
-  float fVar1;
-  float fVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  
-  fVar1 = *(float *)(*param_1 + 0x1fc);
-  dVar3 = (double)(float)param_1[1];
-  if ((dVar3 < (double)(fVar1 - fRam831c6688)) || ((double)(fRam831c6688 + fVar1) < dVar3)) {
-    dVar5 = (double)fRam831c6680;
-    fVar2 = lbl_8327F894 / fRam831c6684;
-    if (dVar3 != dVar5) {
-      fVar2 = -fVar2;
-    }
-    dVar3 = (double)(fVar2 + fVar1);
-    dVar4 = (double)ltcg_pool_0_0f;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar3 < dVar4) << 2) | (unsigned int)(NAN(dVar3) || NAN(dVar4)) << 2)) <
-        0.0) {
-      dVar3 = dVar4;
-    }
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)(((double)(float)(dVar3 - dVar5) < dVar4) << 2) |
-                  (unsigned int)(NAN((double)(float)(dVar3 - dVar5)) || NAN(dVar4)) << 2)) < 0.0) {
-      dVar5 = dVar3;
-    }
-  }
-  else {
-    dVar5 = (double)fRam831c6680;
-    if (dVar3 != (double)fRam831c6680) {
-      fn_8252AFE0((double)ltcg_pool_0_0f);
-      *(unsigned int *)(*param_1 + 0x1d0) = 1;
-      return;
-    }
-  }
-  fn_8252AFE0(dVar5);
-  return;
-}
+    Voice_82475B30 *voice = self->voice;
+    float volume = voice->volume;
+    float tolerance = lbl_831C6664[9];
+    float step;
 
+    if (self->target >= volume - tolerance && self->target <= tolerance + volume) {
+        if (self->target != lbl_831C6664[7]) {
+            fn_8252AFE0(voice, 0.0f);
+            self->voice->muted = 1;
+            return;
+        }
+        volume = lbl_831C6664[7];
+    } else {
+        step = lbl_8327F880[5] / lbl_831C6664[8];
+        if (self->target != lbl_831C6664[7]) {
+            step = -step;
+        }
+        volume = step + volume;
+        volume = volume >= 0.0f ? volume : 0.0f;
+        volume = volume - lbl_831C6664[7] >= 0.0f ? lbl_831C6664[7] : volume;
+    }
+    fn_8252AFE0(voice, volume);
+}

@@ -1,56 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Choice_822FB9A0 Choice_822FB9A0;
+typedef struct Entry_82560010 Entry_82560010;
 
-extern int fn_822B83D0();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
-extern void fn_82F63108();
+typedef struct ChoiceVtable_822FB9A0 {
+    void *unused;
+    int (*choose)(Choice_822FB9A0 *, int);
+} ChoiceVtable_822FB9A0;
+
+struct Choice_822FB9A0 {
+    ChoiceVtable_822FB9A0 *vtable;
+};
+
+typedef struct Selector_822FB9A0 {
+    char pad0[0x10];
+    Choice_822FB9A0 *impl;
+} Selector_822FB9A0;
+
+typedef struct EntryList_822FB9A0 {
+    Entry_82560010 **begin;
+    Entry_82560010 **end;
+    Entry_82560010 **capacity;
+} EntryList_822FB9A0;
+
+typedef struct Player_822FB9A0 {
+    char pad0[0x54];
+    void *animation;
+    void **table;
+
+    union {
+        char text[16];
+        char *data;
+    } name;
+
+    unsigned int length;
+    unsigned int capacity;
+    char pad74[0xc];
+    Selector_822FB9A0 selector;
+} Player_822FB9A0;
+
+extern void *fn_822B83D0(void *, Entry_82560010 *);
+extern EntryList_822FB9A0 *fn_8255FD70(EntryList_822FB9A0 *, void *, const char *);
+extern void fn_8265CA20(void *);
+extern __declspec(noreturn) void fn_82F63108(void);
 extern unsigned int lbl_83265A28;
+extern const float lbl_821CA45C[2];
 
-void fn_822FB9A0(int param_1)
-
+void fn_822FB9A0(Player_822FB9A0 *self)
 {
-  int iVar1;
-  int iVar2;
-  undefined8 uStack_30;
-  
-  iVar2 = fn_8255FD70(&uStack_30,(void *)**(undefined4 **)(param_1 + 0x58));
-  iVar1 = (*((unsigned int *)(&(uStack_30)) + 0));
-  if (*(int *)(param_1 + 0x90) == 0) {
-    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    iVar2 = (int)((float)(longlong)((*((unsigned int *)(&(uStack_30)) + 1)) - (*((unsigned int *)(&(uStack_30)) + 0)) >> 2) *
-                 ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0));
-    uStack_30 = (longlong)iVar2;
-  }
-  else {
-    if (*(int *)(param_1 + 0x90) == 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F63108(iVar2);
+    EntryList_822FB9A0 entries;
+    Entry_82560010 **begin;
+    int index;
+    unsigned int capacity = self->capacity;
+    void **table = self->table;
+    const char *name = self->name.text;
+
+    if (capacity >= 16)
+        name = *(const char *const *)name;
+    fn_8255FD70(&entries, *table, name);
+    if (self->selector.impl != 0) {
+        Selector_822FB9A0 *selector = &self->selector;
+        if (selector->impl == 0)
+            fn_82F63108();
+        begin = entries.begin;
+        index = selector->impl->vtable->choose(selector->impl, entries.end - begin);
+    } else {
+        union {
+            unsigned int bits;
+            float value;
+        } random;
+
+        int count;
+
+        begin = entries.begin;
+        count = entries.end - begin;
+        lbl_83265A28 = lbl_83265A28 * 1664525u + 1013904223u;
+        random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+        index = (int)((float)count * (random.value - lbl_821CA45C[1]));
     }
-    iVar2 = (**(code **)(**(int **)(param_1 + 0x90) + 4))
-                      (*(int **)(param_1 + 0x90),(*((unsigned int *)(&(uStack_30)) + 1)) - (*((unsigned int *)(&(uStack_30)) + 0)) >> 2);
-  }
-  fn_822B83D0(*(undefined4 *)(param_1 + 0x54),*(undefined4 *)(iVar2 * 4 + iVar1));
-  if (iVar1 != 0) {
-    fn_8265CA20(iVar1);
-  }
-  return;
+    fn_822B83D0(self->animation, begin[index]);
+    if (begin != 0)
+        fn_8265CA20(begin);
 }

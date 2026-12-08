@@ -1,49 +1,62 @@
-extern unsigned int lbl_8208E060;
-extern unsigned int lbl_8208E070;
+typedef struct AdpcmCoefficients_82A5DBF8 {
+    short coef1;
+    short coef2;
+} AdpcmCoefficients_82A5DBF8;
 
+typedef struct AdpcmFormat_82A5DBF8 {
+    unsigned short formatTag;                   /* 0x00 */
+    unsigned short channels;                    /* 0x02 */
+    int samplesPerSec;                          /* 0x04 */
+    int avgBytesPerSec;                         /* 0x08 */
+    unsigned short blockAlign;                  /* 0x0c */
+    unsigned short bitsPerSample;               /* 0x0e */
+    unsigned short extraSize;                   /* 0x10 */
+    unsigned short samplesPerBlock;             /* 0x12 */
+    unsigned short numCoefficients;             /* 0x14 */
+    AdpcmCoefficients_82A5DBF8 coefficients[7]; /* 0x16 */
+} AdpcmFormat_82A5DBF8;
 
-unsigned char fn_82A5DBF8(int param_1)
+extern const short lbl_8208E060[2][8];
 
+int fn_82A5DBF8(AdpcmFormat_82A5DBF8 *format)
 {
-  short sVar1;
-  short *psVar2;
-  short *psVar3;
-  short *psVar4;
-  int iVar5;
-  unsigned char bVar7;
-  short *psVar6;
-  __int64 lVar8;
-  
-  bVar7 = 1;
-  if (*(short *)(param_1 + 2) != 1) {
-    bVar7 = -(*(short *)(param_1 + 2) == 2) & 1;
-  }
-  bVar7 = -(*(short *)(param_1 + 0x10) == 0x20) & -(*(short *)(param_1 + 0xe) == 4) & bVar7;
-  if (bVar7 == 0) {
-    return 0;
-  }
-  if (*(short *)(param_1 + 0x14) == 7) {
-    psVar6 = (short *)(param_1 + 0x18);
-    iVar5 = 0;
-    lVar8 = 7;
-    do {
-      psVar2 = psVar6 + -1;
-      psVar3 = (short *)(&lbl_8208E060 + iVar5);
-      sVar1 = *psVar6;
-      psVar6 = psVar6 + 2;
-      psVar4 = (short *)(&lbl_8208E070 + iVar5);
-      iVar5 = iVar5 + 2;
-      bVar7 = -(*psVar4 == sVar1) & -(*psVar3 == *psVar2) & bVar7;
-      lVar8 = lVar8 + -1;
-    } while (lVar8 != 0);
-  }
-  else {
-    bVar7 = 0;
-  }
-  return -((unsigned __int64)*(unsigned short *)(param_1 + 0x12) != 0) &
-         -((__int64)
-           ((int)(((unsigned int)*(unsigned short *)(param_1 + 0xc) + (unsigned int)*(unsigned short *)(param_1 + 2) * -7) * 8) /
-           (int)((unsigned int)*(unsigned short *)(param_1 + 2) << 2)) + 2U ==
-          (unsigned __int64)*(unsigned short *)(param_1 + 0x12)) & bVar7;
-}
+    int valid;
+    int i;
+    const short (*table)[8];
 
+    valid = 1;
+    if (format->channels != 1) {
+        if (format->channels != 2) {
+            valid = 0;
+        }
+    }
+    if (format->bitsPerSample != 4) {
+        valid = 0;
+    }
+    if (format->extraSize != 0x20) {
+        valid = 0;
+    }
+    if (valid != 0) {
+        if (format->numCoefficients != 7) {
+            valid = 0;
+        } else {
+            table = lbl_8208E060;
+            for (i = 0; i < 7; i++) {
+                if (format->coefficients[i].coef1 != table[0][i]) {
+                    valid = 0;
+                }
+                if (format->coefficients[i].coef2 != table[1][i]) {
+                    valid = 0;
+                }
+            }
+        }
+        if (format->samplesPerBlock !=
+            (int)((format->blockAlign - format->channels * 7) * 8) / (int)(format->channels * 4) + 2) {
+            valid = 0;
+        }
+        if (format->samplesPerBlock == 0) {
+            valid = 0;
+        }
+    }
+    return valid;
+}

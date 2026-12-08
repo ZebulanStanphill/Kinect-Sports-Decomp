@@ -1,63 +1,63 @@
-extern int fn_82F02410();
+typedef struct Obj_82F2A028 {
+  char pad0[0x60c];
+  int f60c;
+  int f610;
+  unsigned f614;
+  char pad618[0x97c - 0x618];
+  int f97c;
+  char pad980[0xa0c - 0x980];
+  int fa0c;
+  char pad_a10[0xaf0 - 0xa10];
+  int faf0;
+  char pad_af4[0xe10 - 0xaf4];
+  int fe10;
+  int fe14;
+  char pade18[0x1ebc - 0xe18];
+  int h;
+} Obj_82F2A028;
 
+extern void fn_82F02410(int, int, int);
 
-void fn_82F2A028(int param_1)
-
+void fn_82F2A028(Obj_82F2A028 *p)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  __int64 lVar4;
-  unsigned int uVar6;
-  __int64 lVar5;
-  
-  uVar6 = 0;
-  uVar1 = *(unsigned int *)(param_1 + 0xe10);
-  while (1 < uVar1) {
-    uVar6 = uVar6 + 1;
-    uVar1 = *(unsigned int *)(param_1 + 0xe10) >> (uVar6 & 0x3f);
-  }
-  lVar5 = 0;
-  *(unsigned int *)(param_1 + 0x610) = uVar6 + 1;
-  uVar1 = *(unsigned int *)(param_1 + 0xe14);
-  while (1 < uVar1) {
-    lVar5 = lVar5 + 1;
-    uVar1 = *(unsigned int *)(param_1 + 0xe14) >> ((unsigned int)lVar5 & 0x3f);
-  }
-  lVar5 = lVar5 + 1;
-  iVar3 = (int)lVar5;
-  *(int *)(param_1 + 0x60c) = iVar3;
-  if ((int)(uVar6 + 1) < 3) {
-    *(unsigned int *)(param_1 + 0x610) = 3;
-  }
-  if ((*(unsigned int *)(param_1 + 0x614) < 8) ||
-     ((((*(int *)(param_1 + 0xaf0) != 0 && (*(int *)(param_1 + 0xaf0) != 4)) ||
-       (*(int *)(param_1 + 0xa0c) != 0)) && (*(int *)(param_1 + 0x97c) != 0)))) {
-    uVar2 = *(unsigned int *)(param_1 + 0x1ebc);
-    lVar4 = 3;
-    if (7 < iVar3) {
-      fn_82F02410(uVar2,0,3);
-      uVar2 = *(unsigned int *)(param_1 + 0x1ebc);
-      lVar4 = 2;
-      lVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60c) - 8;
-    }
-  }
-  else {
-    if (iVar3 < 2) {
-      *(unsigned int *)(param_1 + 0x60c) = 2;
-    }
-    uVar2 = *(unsigned int *)(param_1 + 0x1ebc);
-    if ((int)*(unsigned int *)(param_1 + 0x60c) < 8) {
-      lVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x60c) - 1;
-      lVar5 = 1;
-    }
-    else {
-      lVar4 = 6;
-      lVar5 = 0;
-    }
-  }
-  fn_82F02410(uVar2,lVar5,lVar4);
-  fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),(unsigned __int64)*(unsigned int *)(param_1 + 0x610) - 3,2);
-  return;
-}
+  unsigned n = 0;
+  int m;
+  unsigned x;
+  int h, start, len;
 
+  while ((unsigned)p->fe10 >> n > 1)
+    n = n + 1;
+  p->f610 = n + 1;
+  m = 0;
+  while ((unsigned)p->fe14 >> m > 1)
+    m = m + 1;
+  m = m + 1;
+  p->f60c = m;
+  if ((int)(n + 1) < 3)
+    p->f610 = 3;
+  if (p->f614 < 8 ||
+      (((p->faf0 != 0 && p->faf0 != 4) || p->fa0c != 0) && p->f97c != 0)) {
+    h = p->h;
+    len = 3;
+    start = m;
+    if (m >= 8) {
+      fn_82F02410(h, 0, 3);
+      h = p->h;
+      len = 2;
+      start = p->f60c - 8;
+    }
+  } else {
+    if (m < 2)
+      p->f60c = 2;
+    h = p->h;
+    if (p->f60c >= 8) {
+      len = 6;
+      start = 0;
+    } else {
+      len = p->f60c - 1;
+      start = 1;
+    }
+  }
+  fn_82F02410(h, start, len);
+  fn_82F02410(p->h, p->f610 - 3, 2);
+}

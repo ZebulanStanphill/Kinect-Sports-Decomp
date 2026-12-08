@@ -1,47 +1,47 @@
-extern unsigned int *auStack_2c;
-extern int fn_8288E0C8();
-extern int fn_828B5560();
-extern unsigned int uStack_30;
+struct Dq_8288F870;
+typedef struct Proxy_8288F870 { struct Dq_8288F870 *cont; } Proxy_8288F870;
+typedef struct Dq_8288F870 {
+  Proxy_8288F870 *proxy;
+  unsigned short **map;
+  unsigned int mapsize;
+  unsigned int off;
+  unsigned int size;
+} Dq_8288F870;
+typedef struct Node_8288F870 { char pad[0x10]; Dq_8288F870 dq; } Node_8288F870;
+extern Node_8288F870 **fn_8288E0C8(void *, void *, unsigned int *);
+extern void fn_828B5560(void *, unsigned int, unsigned int, unsigned int);
 
-
-unsigned __int64 fn_8288F870(unsigned __int64 param_1,__int64 param_2,unsigned short param_3,unsigned int param_4)
-
+void *fn_8288F870(void *ret, char *c, unsigned short a, unsigned int idx)
 {
-  unsigned short uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned int uVar7;
-  __int64 lVar6;
-  unsigned int uStack_30;
-  unsigned char auStack_2c [44];
-  
-  uStack_30 = param_4 & 0xffff;
-  piVar4 = (int *)fn_8288E0C8(auStack_2c,param_2 + 0x7c,&uStack_30);
-  iVar2 = *piVar4;
-  iVar5 = 0;
-  uVar3 = *(unsigned int *)(iVar2 + 0x1c);
-  if (*(int **)(iVar2 + 0x10) != (int *)0x0) {
-    iVar5 = **(int **)(iVar2 + 0x10);
+  unsigned int key;
+  unsigned char tmp[4];
+  Dq_8288F870 *d;
+  Dq_8288F870 *cont;
+  unsigned int off, blk;
+  unsigned short v;
+  unsigned int rem;
+  key = idx & 0xffff;
+  d = &(*fn_8288E0C8(tmp, c + 0x7c, &key))->dq;
+  cont = 0;
+  off = d->off;
+  if (d->proxy != 0) {
+    cont = d->proxy->cont;
   }
-  uVar7 = uVar3 >> 3;
-  if (*(unsigned int *)(iVar5 + 8) <= uVar7) {
-    uVar7 = uVar7 - *(unsigned int *)(iVar5 + 8);
+  blk = off >> 3;
+  rem = off & 7;
+  if (cont->mapsize <= blk) {
+    blk = blk - cont->mapsize;
   }
-  uVar1 = *(unsigned short *)(*(int *)(*(int *)(iVar5 + 4) + uVar7 * 4) + (uVar3 & 7) * 2);
-  if ((unsigned __int64)*(unsigned int *)(iVar2 + 0x20) != 0) {
-    *(unsigned int *)(iVar2 + 0x1c) = uVar3 + 1;
-    if ((unsigned int)(*(int *)(iVar2 + 0x18) << 3) <= uVar3 + 1) {
-      *(unsigned int *)(iVar2 + 0x1c) = 0;
+  v = cont->map[blk][rem];
+  if (d->size != 0) {
+    d->off = off + 1;
+    if (d->mapsize * 8 <= off + 1) {
+      d->off = 0;
     }
-    lVar6 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x20) - 1;
-    *(int *)(iVar2 + 0x20) = (int)lVar6;
-    if (lVar6 == 0) {
-      *(unsigned int *)(iVar2 + 0x1c) = 0;
+    if (--d->size == 0) {
+      d->off = 0;
     }
   }
-  fn_828B5560(param_1,param_3,param_4 & 0xffff,uVar1);
-  return param_1;
+  fn_828B5560(ret, a, idx & 0xffff, v);
+  return ret;
 }
-

@@ -1,54 +1,67 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Tween_82346E48 {
+    char pad000[0x108];
+    float current; /* 0x108 */
+    float start;   /* 0x10c */
+} Tween_82346E48;
 
-extern int fn_823412E8();
-extern void fn_825300A8();
-extern void fn_827F57E8();
-extern unsigned int lbl_8327F844;
+typedef struct Camera_82346E48 {
+    char pad00[0x10];
+    Tween_82346E48 *zoom; /* 0x10 */
+} Camera_82346E48;
 
-void fn_82346E48(int param_1)
+typedef struct Player_82346E48 {
+    char pad000[0x2c];
+    int side; /* 0x2c */
+    char pad030[0x118 - 0x30];
+    Camera_82346E48 *camera; /* 0x118 */
+} Player_82346E48;
 
+typedef struct Game_82346E48 {
+    Player_82346E48 *player; /* 0x00 */
+} Game_82346E48;
+
+typedef struct State_82346E48 {
+    float scale;    /* 0x00 */
+    int unk04;
+    int timer;      /* 0x08 */
+    char pad0c[0x2c - 0xc];
+    int fading;     /* 0x2c */
+    char pad30[0x34 - 0x30];
+    float fadeTime; /* 0x34 */
+    char pad38[0x48 - 0x38];
+    int counter;    /* 0x48 */
+} State_82346E48;
+
+typedef struct Self_82346E48 {
+    char pad00[0xc];
+    Game_82346E48 *game;   /* 0x0c */
+    State_82346E48 *state; /* 0x10 */
+} Self_82346E48;
+
+extern void *lbl_8327F844;
+
+extern void fn_827F57E8(Tween_82346E48 *self, float target, float duration);
+extern void fn_825300A8(float duration, int index);
+extern void fn_823412E8(Self_82346E48 *self);
+
+void fn_82346E48(Self_82346E48 *self)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  void *pvVar3;
-  undefined4 uVar4;
-  
-  iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x118);
-  pvVar3 = *(void **)(iVar1 + 0x10);
-  fn_827F57E8(pvVar3,0.0,4.0);
-  puVar2 = *(undefined4 **)(param_1 + 0x10);
-  uVar4 = 0;
-  iVar1 = *(int *)(iVar1 + 0x10);
-  *(undefined4 *)(iVar1 + 0x108) = *(undefined4 *)(iVar1 + 0x10c);
-  *puVar2 = 0x3f800000;
-  *(undefined4 *)(*(int *)(param_1 + 0x10) + 8) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x10) + 0x48) = 0;
-  if (*(int *)(*(int *)(param_1 + 0x10) + 0x2c) != 0) {
-    if (lbl_8327F844 != 0) {
-      uVar4 = 0;
-      fn_825300A8(*(float *)(*(int *)(param_1 + 0x10) + 0x34),(int)pvVar3);
+    Camera_82346E48 *camera = self->game->player->camera;
+    State_82346E48 *state;
+    float start;
+
+    fn_827F57E8(camera->zoom, 0.0f, 4.0f);
+    state = self->state;
+    start = camera->zoom->start;
+    state->scale = 1.0f;
+    camera->zoom->current = start;
+    self->state->timer = 0;
+    self->state->counter = 0;
+    if (self->state->fading != 0) {
+        if (lbl_8327F844 != 0) {
+            fn_825300A8(self->state->fadeTime, self->game->player->side % 2);
+        }
+        self->state->fading = 0;
     }
-    *(undefined4 *)(*(int *)(param_1 + 0x10) + 0x2c) = uVar4;
-  }
-  fn_823412E8(param_1);
-  return;
+    fn_823412E8(self);
 }

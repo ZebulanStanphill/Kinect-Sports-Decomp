@@ -1,56 +1,47 @@
-#define NAN(x) ((x) != (x))
-extern unsigned int lbl_821954D8;
-extern unsigned int ltcg_pool_0_0f;
+extern double __fctid(double);
+extern double __fcfid(double);
 
+typedef struct Grid_8226C7C0 {
+    char pad0[0x48];
+    int columns;      /* 0x48 */
+    int rows;         /* 0x4c */
+    char pad50[0x5c - 0x50];
+    float offsetX;    /* 0x5c */
+    float offsetY;    /* 0x60 */
+    float originX;    /* 0x64 */
+    float originY;    /* 0x68 */
+    float cellWidth;  /* 0x6c */
+    float cellHeight; /* 0x70 */
+} Grid_8226C7C0;
 
-void fn_8226C7C0(int param_1,float *param_2,float *param_3,char param_4)
-
+static __forceinline float Round(float value)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  
-  fVar1 = (float)(__int64)
-                 ((*param_2 - *(float *)(param_1 + 100)) / *(float *)(param_1 + 0x6c) +
-                 *(float *)(param_1 + 0x5c));
-  fVar4 = (float)(__int64)
-                 ((param_2[1] - *(float *)(param_1 + 0x68)) / *(float *)(param_1 + 0x70) +
-                 *(float *)(param_1 + 0x60));
-  *param_3 = fVar1;
-  param_3[1] = fVar4;
-  fVar6 = ltcg_pool_0_0f;
-  if (param_4 == '\0') {
-    return;
-  }
-  fVar3 = (float)(__int64)(*(int *)(param_1 + 0x48) + -1);
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar1 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar1) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    fVar1 = ltcg_pool_0_0f;
-  }
-  fVar2 = fVar1 - fVar3;
-  fVar5 = (float)(__int64)(*(int *)(param_1 + 0x4c) + -1);
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar4 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar4) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    fVar4 = ltcg_pool_0_0f;
-  }
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar2 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar2) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    fVar3 = fVar1;
-  }
-  *param_3 = fVar3;
-  fVar1 = fVar4 - fVar5;
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar1 < fVar6) << 2) | (unsigned int)(NAN(fVar1) || NAN(fVar6)) << 2)) < 0.0)
-  {
-    fVar5 = fVar4;
-  }
-  param_3[1] = fVar5;
-  return;
+    return (float)__fcfid(__fctid(value));
 }
 
+static __forceinline float Clamp(float value, float max)
+{
+    value = value >= 0.0f ? value : 0.0f;
+    return value - max >= 0.0f ? max : value;
+}
+
+void fn_8226C7C0(Grid_8226C7C0 *self, const float *position, float *cell, unsigned char clamp)
+{
+    float x;
+    float y;
+    float maxX;
+    float maxY;
+    int lastColumn;
+    int lastRow;
+
+    x = Round((position[0] - self->originX) / self->cellWidth + self->offsetX);
+    y = Round((position[1] - self->originY) / self->cellHeight + self->offsetY);
+    cell[0] = x;
+    cell[1] = y;
+    if (clamp) {
+        lastColumn = self->columns - 1;
+        lastRow = self->rows - 1;
+        cell[0] = Clamp(x, (float)lastColumn);
+        cell[1] = Clamp(y, (float)lastRow);
+    }
+}

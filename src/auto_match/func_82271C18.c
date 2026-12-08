@@ -1,264 +1,218 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Vec2_82271C18 {
+    float x; /* 0x00 */
+    float y; /* 0x04 */
+} Vec2_82271C18;
 
-extern int __restfpr_28();
-extern int fn_8226A7C0();
-extern int fn_8226C610();
-extern int fn_82275128();
-extern void fn_8265C9E0();
-extern float fn_82809CB0();
-extern float lbl_82193E50;
-extern double lbl_821954B0;
-extern unsigned int lbl_821A7E4C[];
-extern unsigned int lbl_821A7E60[];
-extern unsigned int lbl_831D0F80[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+typedef struct Settings_82271C18 {
+    unsigned char enabled; /* 0x00 */
+    float strength;        /* 0x04 */
+    float falloff;         /* 0x08 */
+    float softness;        /* 0x0c */
+    float angle;           /* 0x10 */
+} Settings_82271C18;
 
-double fn_82271C18(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Wipe_82271C18 {
+    void *vt;                   /* 0x00 */
+    Settings_82271C18 settings; /* 0x04 */
+    int handle;                 /* 0x18 */
+    Vec2_82271C18 center;       /* 0x1c */
+    float duration;             /* 0x24 */
+    float inner;                /* 0x28 */
+    float outer;                /* 0x2c */
+    float radius;               /* 0x30 */
+} Wipe_82271C18;
+
+typedef struct Screen_82271C18 {
+    char pad00[0x48];
+    int width;  /* 0x48 */
+    int height; /* 0x4c */
+} Screen_82271C18;
+
+typedef struct Manager_82271C18 {
+    char pad00[0x0c];
+    float fadeTime; /* 0x0c */
+} Manager_82271C18;
+
+typedef struct Self_82271C18 {
+    char pad00[0x4c];
+    Screen_82271C18 *screen; /* 0x4c */
+    void *transition;        /* 0x50 */
+    char pad54[0x64];
+    int context; /* 0xb8 */
+    int flipped; /* 0xbc */
+} Self_82271C18;
+
+typedef struct Tuning_82271C18 {
+    char pad00[0xa4];
+    float speed; /* 0xa4 */
+    char pada8[0x1c];
+    float lineInner;        /* 0xc4 */
+    float lineOuter;        /* 0xc8 */
+    int padcc;              /* 0xcc */
+    Vec2_82271C18 lineFrom; /* 0xd0 */
+    Vec2_82271C18 lineTo;   /* 0xd8 */
+    float lineStrength;     /* 0xe0 */
+    int lineEnabled;        /* 0xe4 */
+    float lineFalloff;      /* 0xe8 */
+    float lineSoftness;     /* 0xec */
+    float circleInner;      /* 0xf0 */
+    float circleOuter;      /* 0xf4 */
+    char padf8[0x0c];
+    float circleStrength; /* 0x104 */
+    int circleEnabled;    /* 0x108 */
+    float circleFalloff;  /* 0x10c */
+    float circleSoftness; /* 0x110 */
+    char pad114[0xc4];
+} Tuning_82271C18;
+
+extern Tuning_82271C18 lbl_831D0F80;
+extern unsigned int lbl_83265A28;
+extern char lbl_821A7E4C[];
+extern char lbl_821A7E60[];
+extern Manager_82271C18 *fn_82275128(void);
+extern float fn_82809CB0(float value);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_8226A7C0(void *self, Vec2_82271C18 *to, Vec2_82271C18 *from, float duration, float inner,
+                         float outer, Settings_82271C18 *settings);
+extern void fn_8226C610(Screen_82271C18 *screen, void *transition);
+
+static __forceinline float Max(float a, float b)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    return a - b >= 0.0f ? a : b;
+}
 
-    r12 = ((unsigned int)stack) + (-48);
-    r11 = (unsigned int)&lbl_831D0F80;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (80))));
-    r27 = r3;
-    r31 = (unsigned int)&lbl_831D0F80;
-    r29 = r4;
-    r28 = r5;
-    f28 = (double)(*(const float *)(((char *)(r31) + (164))));
-    if (((r10) == (0))) goto L_82271C58;
-    r3 = 0;
-    goto L_82271FF8;
-L_82271C58:
-    r11 = (unsigned int)&lbl_82193E50;
-    r30 = (unsigned int)&lbl_82193E50;
-    if (((r6) == (0))) goto L_82271C84;
-    f0 = (double)(*(const float *)(((char *)(r30) + (-9884))));
-    f31 = (double)(float)(f28 + f0);
-    r3 = (unsigned int)fn_82275128(r3);
-    f0 = (double)(*(const float *)(((char *)(r3) + (12))));
-    if (((f31) <= (f0))) goto L_82271C84;
-    *(float *)(((char *)(r3) + (12))) = (float)(f31);
-L_82271C84:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (188))));
-    *(unsigned int *)(((char *)(r27) + (184))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r27) + (188))) = (unsigned int)(r11);
-    if (((r29) != (3))) goto L_82271CD4;
-    r10 = (unsigned int)&lbl_83265A28;
-    r11 = 0x00190000u;
-    r9 = r11 | 0x660Du;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r11 = (unsigned int)((int)r11 * (int)r9);
-    r11 = r11 + (1013907456);
-    r11 = r11 + (-3233);
-    r9 = (unsigned int)(-(int)r11);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r11 = (r9 & ~r11);
-    r11 = (r11 >> 31);
-    r10 = r11 + (-1);
-L_82271CD4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (76))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (88))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (88))));
-    f31 = ((double)(float)(f13));
-    f13 = ((double)(float)(f0));
-    if (((r29) < (1))) goto L_82271EE4;
-    if (((r29) == (1))) goto L_82271E0C;
-    if (((r29) >= (3))) goto L_82271FE8;
-    f0 = (double)(*(const float *)(((char *)(r30) + (-21864))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (264))));
-    f30 = (double)(float)(f31 * f0);
-    f12 = (double)(*(const float *)(((char *)(r31) + (260))));
-    r10 = r11 + (-1);
-    f13 = (double)(float)(f13 * f0);
-    f11 = (double)(*(const float *)(((char *)(r31) + (268))));
-    f10 = (double)(*(const float *)(((char *)(r31) + (272))));
-    f0 = (double)(*(const float *)((r30)));
-    *(float *)((stack + (80))) = (float)(f30);
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r11);
-    *(float *)((stack + (84))) = (float)(f13);
-    *(float *)((stack + (100))) = (float)(f12);
-    *(float *)((stack + (104))) = (float)(f11);
-    *(float *)((stack + (108))) = (float)(f10);
-    *(float *)((stack + (112))) = (float)(f0);
-    f1 = f30;
-    f1 = fn_82809CB0(f1);
-    f29 = f1;
-    f1 = (double)(float)(f31 - f30);
-    f1 = fn_82809CB0(f1);
-    f13 = (double)(float)(f29 - f1);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821954B0;
-    r3 = 52;
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = r11 + (40);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f31 = (f0 >= 0.0) ? f29 : f1;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82271FE0;
-    r11 = 5;
-    f0 = (double)(*(const float *)(((char *)(r31) + (244))));
-    r9 = -1;
-    f13 = (double)(*(const float *)(((char *)(r31) + (240))));
-    r10 = ((unsigned int)stack) + (92);
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r9);
-    r9 = r3;
-    ctr = r11;
-L_82271DD0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    if (--ctr != 0) goto L_82271DD0;
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    r11 = (unsigned int)&lbl_821A7E60;
-    f12 = (double)(float)(f31 / f28);
-    *(float *)(((char *)(r3) + (36))) = (float)(f12);
-    r9 = (unsigned int)&lbl_821A7E60;
-    *(float *)(((char *)(r3) + (40))) = (float)(f13);
-    *(float *)(((char *)(r3) + (44))) = (float)(f0);
-    r11 = r3;
-    *(float *)(((char *)(r3) + (48))) = (float)(f31);
-    *(unsigned int *)((r3)) = (unsigned int)(r9);
-    *(unsigned __int64 *)(((char *)(r3) + (28))) = (unsigned __int64)(r10);
-    goto L_82271FE4;
-L_82271E0C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (228))));
-    f1 = (double)(*(const float *)(((char *)(r31) + (216))));
-    f0 = (double)(*(const float *)(((char *)(r31) + (208))));
-    f30 = f1;
-    r10 = r11 + (-1);
-    f13 = (double)(*(const float *)(((char *)(r31) + (212))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (220))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (224))));
-    f10 = (double)(*(const float *)(((char *)(r31) + (232))));
-    f9 = (double)(*(const float *)(((char *)(r31) + (236))));
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r11);
-    f8 = (double)(*(const float *)((r30)));
-    *(float *)((stack + (88))) = (float)(f1);
-    *(float *)((stack + (80))) = (float)(f0);
-    *(float *)((stack + (84))) = (float)(f13);
-    *(float *)((stack + (92))) = (float)(f12);
-    *(float *)((stack + (100))) = (float)(f11);
-    *(float *)((stack + (104))) = (float)(f10);
-    *(float *)((stack + (108))) = (float)(f9);
-    *(float *)((stack + (112))) = (float)(f8);
-    f1 = fn_82809CB0(f1);
-    f29 = f1;
-    f1 = (double)(float)(f31 - f30);
-    f1 = fn_82809CB0(f1);
-    r3 = 68;
-    f31 = f1;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82271ED8;
-    f13 = (double)(float)(f29 - f31);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821954B0;
-    f3 = (double)(*(const float *)(((char *)(r31) + (200))));
-    r9 = ((unsigned int)stack) + (96);
-    f2 = (double)(*(const float *)(((char *)(r31) + (196))));
-    r11 = (unsigned int)&lbl_821954B0;
-    r5 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = r11 + (40);
-    r4 = ((unsigned int)stack) + (88);
-    r8 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r8 | r10);
-    f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f0 >= 0.0) ? f29 : f31;
-    f1 = (double)(float)(f0 / f28);
-    r3 = (unsigned int)fn_8226A7C0(r3, r4, r5);
-    goto L_82271EDC;
-L_82271ED8:
-    r3 = 0;
-L_82271EDC:
-    *(unsigned int *)(((char *)(r27) + (80))) = (unsigned int)(r3);
-    goto L_82271FE8;
-L_82271EE4:
-    f0 = (double)(*(const float *)(((char *)(r30) + (-21864))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (264))));
-    f30 = (double)(float)(f31 * f0);
-    f12 = (double)(*(const float *)(((char *)(r31) + (260))));
-    r10 = r11 + (-1);
-    f13 = (double)(float)(f13 * f0);
-    f11 = (double)(*(const float *)(((char *)(r31) + (268))));
-    f10 = (double)(*(const float *)(((char *)(r31) + (272))));
-    f0 = (double)(*(const float *)((r30)));
-    *(float *)((stack + (88))) = (float)(f30);
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r11);
-    *(float *)((stack + (92))) = (float)(f13);
-    *(float *)((stack + (100))) = (float)(f12);
-    *(float *)((stack + (104))) = (float)(f11);
-    *(float *)((stack + (108))) = (float)(f10);
-    *(float *)((stack + (112))) = (float)(f0);
-    f1 = f30;
-    f1 = fn_82809CB0(f1);
-    f29 = f1;
-    f1 = (double)(float)(f31 - f30);
-    f1 = fn_82809CB0(f1);
-    r3 = 52;
-    f31 = f1;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82271FE0;
-    r11 = 5;
-    f0 = (double)(*(const float *)(((char *)(r31) + (244))));
-    r9 = -1;
-    f13 = (double)(*(const float *)(((char *)(r31) + (240))));
-    r10 = ((unsigned int)stack) + (92);
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r9);
-    r9 = r3;
-    ctr = r11;
-L_82271F70:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    if (--ctr != 0) goto L_82271F70;
-    f12 = (double)(float)(f29 - f31);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    r8 = (unsigned int)&lbl_821A7E4C;
-    *(float *)(((char *)(r3) + (44))) = (float)(f0);
-    r11 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)&lbl_821A7E4C;
-    *(float *)(((char *)(r3) + (40))) = (float)(f13);
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(unsigned int *)((r3)) = (unsigned int)(r8);
-    *(unsigned __int64 *)(((char *)(r3) + (28))) = (unsigned __int64)(r9);
-    r10 = r11 + (40);
-    *(float *)(((char *)(r3) + (48))) = (float)(f0);
-    r11 = r3;
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
-    r9 = (r8 | r9);
-    f0 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
-    f0 = (f0 >= 0.0) ? f29 : f31;
-    f0 = (double)(float)(f0 / f28);
-    *(float *)(((char *)(r3) + (36))) = (float)(f0);
-    goto L_82271FE4;
-L_82271FE0:
-    r11 = 0;
-L_82271FE4:
-    *(unsigned int *)(((char *)(r27) + (80))) = (unsigned int)(r11);
-L_82271FE8:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (80))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (76))));
-    r3 = (unsigned int)fn_8226C610(r3, r4, r5);
-    r3 = 1;
-L_82271FF8:
-    r12 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)__restfpr_28(r3, r4, r5);
-    return f1;
+static __forceinline void InitBase(Wipe_82271C18 *wipe, const Settings_82271C18 *settings)
+{
+    wipe->handle = -1;
+    wipe->settings = *settings;
+}
+
+static __forceinline Wipe_82271C18 *InitClose(Wipe_82271C18 *wipe, const Vec2_82271C18 *center,
+                                              const Settings_82271C18 *settings, float duration, float inner,
+                                              float outer, float radius)
+{
+    InitBase(wipe, settings);
+    wipe->duration = duration;
+    wipe->inner = inner;
+    wipe->outer = outer;
+    wipe->radius = radius;
+    wipe->vt = lbl_821A7E60;
+    wipe->center = *center;
+    return wipe;
+}
+
+static __forceinline Wipe_82271C18 *InitOpen(Wipe_82271C18 *wipe, const Vec2_82271C18 *center,
+                                             const Settings_82271C18 *settings, float duration, float inner,
+                                             float outer)
+{
+    InitBase(wipe, settings);
+    wipe->vt = lbl_821A7E4C;
+    wipe->center = *center;
+    wipe->duration = duration;
+    wipe->inner = inner;
+    wipe->outer = outer;
+    wipe->radius = 0.0f;
+    return wipe;
+}
+
+int fn_82271C18(Self_82271C18 *self, int type, int context, int extend)
+{
+    Vec2_82271C18 from;
+    Settings_82271C18 settings;
+    float speed = lbl_831D0F80.speed;
+    float width;
+    float height;
+    float half;
+    float near;
+    float far;
+    float reach;
+    Wipe_82271C18 *wipe;
+    void *line;
+    unsigned char coin;
+
+    if (self->transition != 0) {
+        return 0;
+    }
+    if (extend != 0) {
+        float time = speed + 0.25f;
+        Manager_82271C18 *manager = fn_82275128();
+
+        if (time > manager->fadeTime) {
+            manager->fadeTime = time;
+        }
+    }
+    self->context = context;
+    self->flipped = self->flipped == 0;
+    if (type == 3) {
+        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+        coin = (int)lbl_83265A28 > 0;
+        type = coin ? 1 : 0;
+    }
+    width = (float)self->screen->width;
+    height = (float)self->screen->height;
+    switch (type) {
+    case 2:
+        half = width * 0.5f;
+        from.x = half;
+        from.y = height * 0.5f;
+        settings.enabled = lbl_831D0F80.circleEnabled != 0;
+        settings.strength = lbl_831D0F80.circleStrength;
+        settings.falloff = lbl_831D0F80.circleFalloff;
+        settings.softness = lbl_831D0F80.circleSoftness;
+        settings.angle = 3.1415927f;
+        near = fn_82809CB0(half);
+        far = fn_82809CB0(width - half);
+        reach = Max(near, far);
+        wipe = (Wipe_82271C18 *)fn_8265C9E0(0x34);
+        self->transition = wipe ? InitClose(wipe, &from, &settings, reach / speed, lbl_831D0F80.circleInner,
+                                            lbl_831D0F80.circleOuter, reach)
+                                : 0;
+        break;
+    case 1: {
+        Vec2_82271C18 to;
+
+        from.x = lbl_831D0F80.lineFrom.x;
+        from.y = lbl_831D0F80.lineFrom.y;
+        to.x = lbl_831D0F80.lineTo.x;
+        to.y = lbl_831D0F80.lineTo.y;
+        settings.enabled = lbl_831D0F80.lineEnabled != 0;
+        settings.strength = lbl_831D0F80.lineStrength;
+        settings.falloff = lbl_831D0F80.lineFalloff;
+        settings.softness = lbl_831D0F80.lineSoftness;
+        settings.angle = 3.1415927f;
+        half = to.x;
+        near = fn_82809CB0(half);
+        far = fn_82809CB0(width - half);
+        line = fn_8265C9E0(0x44);
+        if (line != 0) {
+            line = fn_8226A7C0(line, &to, &from, Max(near, far) / speed, lbl_831D0F80.lineInner,
+                               lbl_831D0F80.lineOuter, &settings);
+        } else {
+            line = 0;
+        }
+        self->transition = line;
+        break;
+    }
+    case 0: {
+        Vec2_82271C18 to;
+
+        half = width * 0.5f;
+        to.x = half;
+        to.y = height * 0.5f;
+        settings.enabled = lbl_831D0F80.circleEnabled != 0;
+        settings.strength = lbl_831D0F80.circleStrength;
+        settings.falloff = lbl_831D0F80.circleFalloff;
+        settings.softness = lbl_831D0F80.circleSoftness;
+        settings.angle = 3.1415927f;
+        near = fn_82809CB0(half);
+        far = fn_82809CB0(width - half);
+        wipe = (Wipe_82271C18 *)fn_8265C9E0(0x34);
+        self->transition = wipe ? InitOpen(wipe, &to, &settings, Max(near, far) / speed,
+                                           lbl_831D0F80.circleInner, lbl_831D0F80.circleOuter)
+                                : 0;
+        break;
+    }
+    }
+    fn_8226C610(self->screen, self->transition);
+    return 1;
 }

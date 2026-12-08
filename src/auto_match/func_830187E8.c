@@ -1,118 +1,97 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Obj_830187E8 Obj_830187E8;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82FEF5A0();
-extern int fn_82FFE0F0();
-extern float fn_83015B10();
-extern unsigned char fn_83017108();
-extern void fn_83034FA0();
+typedef struct {
+    void *f0;
+    void (*f4)(Obj_830187E8 *self, short id, float *val, int size);
+    void *pad[18];
+    void (*f50)(Obj_830187E8 *self);
+} ObjVtbl_830187E8;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+struct Obj_830187E8 {
+    ObjVtbl_830187E8 *vt;
+};
 
-undefined8 fn_830187E8(void *param_1,int *param_2)
+typedef struct {
+    int pad0;
+    int key;
+    int data[3];
+} Elem_830187E8;
 
+typedef struct {
+    Obj_830187E8 *obj;
+    int id;
+    int ctx;
+    int type;
+    Elem_830187E8 *begin;
+    Elem_830187E8 *end;
+} Entry_830187E8;
+
+typedef struct Node_830187E8 {
+    struct Node_830187E8 *next;
+    Entry_830187E8 e;
+} Node_830187E8;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void fn_82FEF5A0(Obj_830187E8 *obj, short id, float *val, int size);
+extern float *fn_82FFE0F0(void *table, int key);
+extern float fn_83015B10(void *data, float v);
+extern unsigned char fn_83017108(char *self, int key, int ctx, float *out, unsigned char *flag);
+extern void fn_83034FA0(void);
+
+static __forceinline float lookupDefault_830187E8(char *self, int key)
 {
-  int *piVar1;
-  int *piVar2;
-  uint uVar3;
-  uchar uVar5;
-  float *pfVar4;
-  int iVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  float fVar10;
-  undefined1 auStack_70 [4];
-  float fStack_6c;
-  float fStack_68;
-  float fStack_64;
-  float afStack_60 [8];
-  
-  RtlEnterCriticalSection((int)param_1 + 0x720);
-  piVar1 = *(int **)((int)param_1 + 0x6a0);
-  if (piVar1 != (int *)0x0) {
-    dVar8 = 0.0;
-    do {
-      piVar2 = (int *)piVar1[1];
-      if (piVar2 == param_2) {
-        iVar6 = piVar1[4];
-        if ((iVar6 == 2) || (iVar6 == 1)) {
-          (**(code **)(*piVar2 + 0x50))();
-        }
-        else if (iVar6 == 0) {
-          iVar6 = piVar1[5];
-          uVar3 = piVar1[3];
-          dVar9 = dVar8;
-          if (iVar6 != piVar1[6]) {
-            do {
-              uVar5 = fn_83017108(param_1,*(uint *)(iVar6 + 4),uVar3,&fStack_6c,auStack_70);
-              if (uVar5 == '\0') {
-                pfVar4 = (float *)fn_82FFE0F0((int)param_1 + 0x61c,*(undefined4 *)(iVar6 + 4));
-                dVar7 = dVar8;
-                if (pfVar4 != (float *)0x0) {
-                  dVar7 = (double)*pfVar4;
+    float *p = fn_82FFE0F0(self + 0x61c, key);
+    return p ? *p : 0.0f;
+}
+
+int fn_830187E8(char *self, Obj_830187E8 *obj)
+{
+    Node_830187E8 *n;
+    unsigned char flag;
+
+    RtlEnterCriticalSection(self + 0x720);
+    for (n = *(Node_830187E8 **)(self + 0x6a0); n != 0; n = n->next) {
+        Entry_830187E8 *e = &n->e;
+        if (e->obj == obj) {
+            int t = e->type;
+            if (t == 2 || t == 1) {
+                e->obj->vt->f50(e->obj);
+            } else if (t == 0) {
+                Elem_830187E8 *it = e->begin;
+                float sum = 0.0f;
+                int ctx = e->ctx;
+                float res;
+                Obj_830187E8 *o;
+                for (; it != e->end; it++) {
+                    float v;
+                    if (fn_83017108(self, it->key, ctx, &v, &flag) == 0) {
+                        v = lookupDefault_830187E8(self, it->key);
+                    }
+                    sum = fn_83015B10(it->data, v) + sum;
                 }
-                fStack_6c = (float)dVar7;
-              }
-              fVar10 = fn_83015B10((void *)(iVar6 + 8),fStack_6c);
-              iVar6 = iVar6 + 0x14;
-              dVar9 = (double)(float)((double)fVar10 + dVar9);
-            } while (iVar6 != piVar1[6]);
-          }
-          fStack_64 = (float)dVar9;
-          piVar2 = (int *)piVar1[1];
-          (**(code **)(*piVar2 + 4))(piVar2,(short)piVar1[2],&fStack_64,4);
-        }
-        else if (iVar6 == 4) {
-          iVar6 = piVar1[5];
-          uVar3 = piVar1[3];
-          dVar9 = dVar8;
-          if (iVar6 != piVar1[6]) {
-            do {
-              uVar5 = fn_83017108(param_1,*(uint *)(iVar6 + 4),uVar3,&fStack_68,auStack_70);
-              if (uVar5 == '\0') {
-                pfVar4 = (float *)fn_82FFE0F0((int)param_1 + 0x61c,*(undefined4 *)(iVar6 + 4));
-                dVar7 = dVar8;
-                if (pfVar4 != (float *)0x0) {
-                  dVar7 = (double)*pfVar4;
+                res = sum;
+                o = e->obj;
+                o->vt->f4(o, (short)e->id, &res, 4);
+            } else if (t == 4) {
+                Elem_830187E8 *it = e->begin;
+                float sum = 0.0f;
+                int ctx = e->ctx;
+                float res;
+                for (; it != e->end; it++) {
+                    float v;
+                    if (fn_83017108(self, it->key, ctx, &v, &flag) == 0) {
+                        v = lookupDefault_830187E8(self, it->key);
+                    }
+                    sum = fn_83015B10(it->data, v) + sum;
                 }
-                fStack_68 = (float)dVar7;
-              }
-              fVar10 = fn_83015B10((void *)(iVar6 + 8),fStack_68);
-              iVar6 = iVar6 + 0x14;
-              dVar9 = (double)(float)((double)fVar10 + dVar9);
-            } while (iVar6 != piVar1[6]);
-          }
-          afStack_60[0] = (float)dVar9;
-          fn_82FEF5A0((void *)piVar1[1],(short)piVar1[2],afStack_60);
+                res = sum;
+                fn_82FEF5A0(e->obj, (short)e->id, &res, 4);
+            } else {
+                fn_83034FA0();
+            }
         }
-        else {
-          fn_83034FA0((int)piVar2);
-        }
-      }
-      piVar1 = (int *)*piVar1;
-    } while (piVar1 != (int *)0x0);
-  }
-  RtlLeaveCriticalSection((int)param_1 + 0x720);
-  return 1;
+    }
+    RtlLeaveCriticalSection(self + 0x720);
+    return 1;
 }

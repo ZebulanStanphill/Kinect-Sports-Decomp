@@ -1,8 +1,26 @@
-unsigned char fn_823D9DA8(int *param_1)
+typedef struct Buttons_823D9DA8 {
+    int button80; /* 0x00 */
+    int button01; /* 0x04 */
+    int button02; /* 0x08 */
+    int button40; /* 0x0c */
+    int unk10;    /* 0x10 */
+    int button04; /* 0x14 */
+    int button20; /* 0x18 */
+    int button10; /* 0x1c */
+    int button08; /* 0x20 */
+} Buttons_823D9DA8;
 
+unsigned char fn_823D9DA8(Buttons_823D9DA8 *self)
 {
-  return -(param_1[6] != 0) & 0x20U | -(param_1[7] != 0) & 0x10U | -(param_1[8] != 0) & 8U |
-         -(param_1[3] != 0) & 0x40U | -(param_1[5] != 0) & 4U | -(*param_1 != 0) & 0x80U |
-         param_1[1] != 0 | -(param_1[2] != 0) & 2U;
-}
+    unsigned char mask = 0;
 
+    mask |= self->button20 ? 0x20 : 0;
+    mask |= self->button10 ? 0x10 : 0;
+    mask |= self->button08 ? 0x08 : 0;
+    mask |= self->button40 ? 0x40 : 0;
+    mask |= self->button04 ? 0x04 : 0;
+    mask |= self->button80 ? 0x80 : 0;
+    mask |= self->button01 ? 0x01 : 0;
+    mask |= self->button02 ? 0x02 : 0;
+    return mask;
+}

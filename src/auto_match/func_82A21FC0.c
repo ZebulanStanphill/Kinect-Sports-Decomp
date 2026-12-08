@@ -1,139 +1,150 @@
-extern int fn_8265C990();
-extern int fn_82A1CFC8();
-extern int Sleep();
-extern int SetEvent();
-extern int fn_82A1FB60();
-extern int fn_82A20BD8();
-extern int fn_82BA02A8();
-extern int fn_82F691F0();
-extern unsigned int lbl_8315D2EC;
-extern unsigned int lbl_8315D3D0;
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219B90;
-extern unsigned int lbl_83219B94;
-extern unsigned int lbl_83219B98;
-extern unsigned int *lbl_83219B9C;
-extern unsigned int lbl_83219BBC;
-extern unsigned int lbl_83219BC4;
-extern unsigned int lbl_83219C38;
-extern unsigned int lbl_83219C4C;
-extern unsigned int lbl_83219C50;
-extern unsigned int lbl_83219C58;
-extern unsigned int lbl_83219C8C;
-extern unsigned int *lbl_83219C90;
-extern unsigned int *lbl_83219CAC;
-extern unsigned int *lbl_83219CB0;
-extern unsigned int lbl_83219D38;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void fn_8265C990(unsigned, unsigned);
+extern void fn_82A1CFC8();
+extern void Sleep(int);
+extern void SetEvent();
+extern void fn_82A1FB60(unsigned);
+extern void fn_82A20BD8(int);
+extern void fn_82BA02A8();
+extern void *memset(void *, int, unsigned);
+extern unsigned lbl_83219D38;
+extern unsigned lbl_8315D2EC;
+extern unsigned lbl_8315D3D0;
+extern unsigned lbl_83219B8C[];
 
-
+#define G lbl_83219B8C
+/* offsets from lbl_83219B8C / 4 */
 void fn_82A21FC0(void)
-
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned int uVar5;
+  unsigned *piVar1;
+  unsigned *piVar4;
+  unsigned *puVar2;
+  unsigned uVar3;
+  unsigned uVar5;
   int iVar6;
-  
-  if (lbl_83219BC4 != 0) {
-    if (lbl_83219BBC == 0) goto LAB_82a22058;
-    lbl_83219C58 = 0;
-    lbl_83219C4C = 1;
-    while (lbl_83219C50 == 0) {
+
+  if (G[0x38/4] != 0) {
+    if (G[0x30/4] == 0) goto L58;
+    G[0xcc/4] = 0;
+    G[0xc0/4] = 1;
+    while ((int)G[0xc4/4] == 0) {
       SetEvent();
       Sleep(100);
     }
-    lbl_83219C4C = 0;
-    lbl_83219C50 = 0;
+    G[0xc0/4] = 0;
+    G[0xc4/4] = 0;
   }
-  if (lbl_83219BBC != 0) {
-    (**(int (***)())(lbl_83219B8C + 4))(lbl_83219BBC);
+  if (G[0x30/4] != 0) {
+    (*(void (**)(unsigned))(G[0] + 4))(G[0x30/4]);
   }
-LAB_82a22058:
-  if (lbl_83219BC4 != 0) {
-    (**(int (***)())(lbl_83219B8C + 4))();
+L58:
+  if (G[0x38/4] != 0) {
+    (*(void (**)(unsigned))(G[0] + 4))(G[0x38/4]);
   }
-  lbl_83219BBC = 0;
-  lbl_83219BC4 = 0;
+  G[0x30/4] = 0;
+  G[0x38/4] = 0;
   fn_82A20BD8(1);
-  while (piVar4 = lbl_83219C90, piVar1 = lbl_83219B9C, uVar3 = lbl_8315D2EC,
-        (int **)lbl_83219C90 != &lbl_83219C90) {
-    iVar6 = *lbl_83219C90;
-    piVar1 = (int *)lbl_83219C90[1];
+  while (piVar4 = (unsigned *)G[0x104/4], piVar1 = (unsigned *)G[0x10/4], uVar3 = lbl_8315D2EC,
+         piVar4 != &G[0x104/4]) {
+    iVar6 = *piVar4;
+    piVar1 = (unsigned *)piVar4[1];
     *piVar1 = iVar6;
-    *(int **)(iVar6 + 4) = piVar1;
-    fn_8265C990(piVar4,uVar3);
+    *(unsigned **)(iVar6 + 4) = piVar1;
+    fn_8265C990((unsigned)piVar4, uVar3);
   }
-  if (lbl_83219B9C != (int *)0x0) {
+  if (G[0x10/4] != 0) {
     uVar5 = 0;
-    if (lbl_83219B9C[1] != 0) {
+    if (piVar1[1] != 0) {
       iVar6 = 0;
       do {
-        fn_8265C990(*(unsigned int *)(*piVar1 + iVar6),lbl_8315D2EC);
+        fn_8265C990(*(unsigned *)(*piVar1 + iVar6), lbl_8315D2EC);
         uVar5 = uVar5 + 1;
         iVar6 = iVar6 + 4;
-      } while (uVar5 < (unsigned int)piVar1[1]);
+      } while (uVar5 < piVar1[1]);
     }
     if (*piVar1 != 0) {
-      fn_8265C990(*piVar1,lbl_8315D2EC);
+      fn_8265C990(*piVar1, lbl_8315D2EC);
     }
-    fn_8265C990(piVar1,lbl_8315D2EC);
+    fn_8265C990((unsigned)piVar1, lbl_8315D2EC);
   }
-  if (lbl_83219C38 != 0) {
-    fn_8265C990(lbl_83219C38,lbl_8315D2EC);
+  if (G[0xac/4] != 0) {
+    fn_8265C990(G[0xac/4], lbl_8315D2EC);
   }
-  if (lbl_83219C8C != 0) {
-    fn_8265C990(lbl_83219C8C,lbl_8315D2EC);
+  if (G[0x100/4] != 0) {
+    fn_8265C990(G[0x100/4], lbl_8315D2EC);
   }
-  piVar1 = lbl_83219CAC;
-  if (lbl_83219CAC != (int *)0x0) {
+  piVar1 = (unsigned *)G[0x120/4];
+  if (G[0x120/4] != 0) {
     uVar5 = 0;
-    if (lbl_83219CAC[1] != 0) {
+    if (piVar1[1] != 0) {
       iVar6 = 0;
       do {
-        fn_8265C990(*(unsigned int *)(iVar6 + *piVar1),lbl_8315D2EC);
+        fn_8265C990(*(unsigned *)(iVar6 + *piVar1), lbl_8315D2EC);
         uVar5 = uVar5 + 1;
         iVar6 = iVar6 + 4;
-      } while (uVar5 < (unsigned int)piVar1[1]);
+      } while (uVar5 < piVar1[1]);
     }
     if (*piVar1 != 0) {
-      fn_8265C990(*piVar1,lbl_8315D2EC);
+      fn_8265C990(*piVar1, lbl_8315D2EC);
     }
-    fn_8265C990(lbl_83219CAC,lbl_8315D2EC);
+    fn_8265C990(G[0x120/4], lbl_8315D2EC);
   }
-  piVar1 = lbl_83219CB0;
-  iVar6 = lbl_83219B90;
-  if (lbl_83219CB0 != (int *)0x0) {
+  piVar1 = (unsigned *)G[0x124/4];
+  iVar6 = G[4/4];
+  if (G[0x124/4] != 0) {
     uVar5 = 0;
-    if (lbl_83219CB0[1] != 0) {
+    if (piVar1[1] != 0) {
       iVar6 = 0;
       do {
-        fn_8265C990(*(unsigned int *)(iVar6 + *piVar1),lbl_8315D2EC);
+        fn_8265C990(*(unsigned *)(iVar6 + *piVar1), lbl_8315D2EC);
         uVar5 = uVar5 + 1;
         iVar6 = iVar6 + 4;
-      } while (uVar5 < (unsigned int)piVar1[1]);
+      } while (uVar5 < piVar1[1]);
     }
     if (*piVar1 != 0) {
-      fn_8265C990(*piVar1,lbl_8315D2EC);
+      fn_8265C990(*piVar1, lbl_8315D2EC);
     }
-    fn_8265C990(lbl_83219CB0,lbl_8315D2EC);
-    iVar6 = lbl_83219B90;
+    fn_8265C990(G[0x124/4], lbl_8315D2EC);
+    iVar6 = G[4/4];
   }
   while (uVar3 = lbl_8315D2EC, *(int *)(iVar6 + 0xc) != 0) {
-    puVar2 = *(unsigned int **)(iVar6 + 0xc);
-    *(unsigned int *)(iVar6 + 0xc) = *puVar2;
-    fn_8265C990(puVar2,uVar3);
+    puVar2 = *(unsigned **)(iVar6 + 0xc);
+    *(unsigned *)(iVar6 + 0xc) = *puVar2;
+    fn_8265C990((unsigned)puVar2, uVar3);
   }
-  fn_82A1FB60(lbl_83219B94);
-  iVar6 = lbl_83219B98;
-  if (lbl_83219B98 != 0) {
+  fn_82A1FB60(G[8/4]);
+  iVar6 = G[0xc/4];
+  if (G[0xc/4] != 0) {
     fn_82A1CFC8();
-    fn_8265C990(iVar6,lbl_8315D2EC);
+    fn_8265C990(iVar6, lbl_8315D2EC);
   }
-  lbl_8315D3D0 = *(unsigned char **)lbl_8315D3D0;
-  lbl_83219D38 = fn_82BA02A8;
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(0xffffffff83219b90,0,0x148);
+  lbl_8315D3D0 = *(unsigned *)lbl_8315D3D0;
+  lbl_83219D38 = (unsigned)fn_82BA02A8;
+  memset(&G[1], 0, 0x148);
 }
-

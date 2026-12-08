@@ -1,73 +1,59 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82CEC350(__vector4, unsigned int);
+typedef struct Vertex_82D1FBB8 {
+    char pad00[0x10];
+    __vector4 position; /* 0x10 */
+} Vertex_82D1FBB8;
 
-double fn_82D1FBB8(unsigned int r3)
+typedef struct Triangle_82D1FBB8 {
+    char pad00[8];
+    Vertex_82D1FBB8 *vertex[3]; /* 0x08 */
+    unsigned int link[3];       /* 0x14: neighbouring triangle | the neighbour's edge index */
+} Triangle_82D1FBB8;
+
+typedef struct Edge_82D1FBB8 {
+    Triangle_82D1FBB8 *triangle;
+    unsigned int index;
+} Edge_82D1FBB8;
+
+typedef struct Matrix3_82D1FBB8 {
+    __vector4 col[3];
+} Matrix3_82D1FBB8;
+
+extern __vector4 *fn_82CEC350(__vector4 *determinant, const Matrix3_82D1FBB8 *m);
+
+static unsigned int Previous(unsigned int i)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f1 = 0.0;
-    __vector4 v0, v1, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    return i == 0 ? 2 : i - 1;
+}
 
-    *(unsigned __int64 *)((stack + (192))) = (unsigned __int64)(r3);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (192))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (196))));
-    r11 = r10 + (5);
-    r9 = (r11 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r8))));
-    r9 = (r7 & 0xFFFFFFFCu);
-    r7 = (r7 & 0x3u);
-    if (((r9) != (0))) goto L_82D1FC0C;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
-L_82D1FC0C:
-    r11 = 2;
-    if (((r7) == (0))) goto L_82D1FC1C;
-    r11 = r7 + (-1);
-L_82D1FC1C:
-    r11 = r11 + (2);
-    r6 = (r11 << 2);
-    r11 = 2;
-    if (((r10) == (0))) goto L_82D1FC34;
-    r11 = r10 + (-1);
-L_82D1FC34:
-    r5 = r10 + (2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r9))));
-    r4 = r7 + (2);
-    r3 = (r5 << 2);
-    r7 = (r4 << 2);
-    r6 = r11 + (2);
-    r5 = 16;
-    r4 = (r6 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r3) + (int)(r8))));
-    r6 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r9))));
-    r7 = ((unsigned int)stack) + (128);
-    r11 = r11 + (16);
-    r31 = ((unsigned int)stack) + (144);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r8))));
-    r10 = r10 + (16);
-    r4 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    r9 = r9 + (16);
-    v13 = *(const __vector4 *)(r11);
-    r3 = ((unsigned int)stack) + (96);
-    v12 = __vsubfp(v0, v13);
-    *(__vector4 *)(r6) = v12;
-    v11 = *(const __vector4 *)(r11);
-    v10 = *(const __vector4 *)(r9);
-    v9 = __vsubfp(v10, v11);
-    *(__vector4 *)(r7) = v9;
-    v8 = *(const __vector4 *)(r11);
-    v7 = *(const __vector4 *)(r10);
-    v6 = __vsubfp(v7, v8);
-    *(__vector4 *)(r31) = v6;
-    fn_82CEC350(v1, r3);
-    r6 = ((unsigned int)stack) + (80);
-    v5 = *(const __vector4 *)(r3);
-    __stvewx(v5, (void *)(r6), (int)(0));
-    f1 = (double)(*(const float *)((stack + (80))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+float fn_82D1FBB8(Edge_82D1FBB8 edge)
+{
+    Triangle_82D1FBB8 *neighbour = (Triangle_82D1FBB8 *)(edge.triangle->link[edge.index] & ~3u);
+    unsigned int neighbourIndex = edge.triangle->link[edge.index] & 3u;
+    Matrix3_82D1FBB8 m;
+    __vector4 determinant;
+    __vector4 *result;
+    float x;
+    unsigned int previousNeighbour;
+    unsigned int previousEdge;
+    Vertex_82D1FBB8 *a;
+    Vertex_82D1FBB8 *b;
+    Vertex_82D1FBB8 *c;
+    Vertex_82D1FBB8 *d;
+
+    if (neighbour == 0)
+        return 0.0f;
+    previousNeighbour = Previous(neighbourIndex);
+    previousEdge = Previous(edge.index);
+    d = neighbour->vertex[previousNeighbour];
+    b = edge.triangle->vertex[edge.index];
+    a = neighbour->vertex[neighbourIndex];
+    c = edge.triangle->vertex[previousEdge];
+    m.col[0] = __vsubfp(a->position, b->position);
+    m.col[1] = __vsubfp(c->position, b->position);
+    m.col[2] = __vsubfp(d->position, b->position);
+    result = fn_82CEC350(&determinant, &m);
+    __stvewx(*result, &x, 0);
+    return x;
 }

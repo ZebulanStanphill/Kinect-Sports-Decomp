@@ -1,98 +1,97 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Range_826EEFE8 {
+    float scale;
+    float step;
+    int values[8];
+    int count;
+    int max;
+    int min;
+    float x0;
+    float x1;
+    float y0;
+    float y1;
+    unsigned char dirty;
+} Range_826EEFE8;
 
-extern void fn_826EED50();
-extern int fn_826EEDE0();
-extern int fn_8277B988();
-extern int fn_82782E48();
-extern unsigned int lbl_8200D8E0[];
+typedef struct Grid_826EEFE8 {
+    float sx;
+    float sy;
+    int depth;
+    int rows;
+    int cols;
+    float size;
+    int cells[4];
+    unsigned char dirty;
+} Grid_826EEFE8;
 
-void fn_826EEFE8(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+typedef struct Obj_826EEFE8 {
+    void *vtbl;
+    int refs;
+    Range_826EEFE8 first;
+    Range_826EEFE8 second;
+    Grid_826EEFE8 grid;
+    char partA[0x1d4];
+    char partB[0x70];
+    char partC[0x90];
+    char partD[0x14];
+    int f3AC;
+    int f3B0;
+} Obj_826EEFE8;
+
+extern void fn_826EEDE0(void *p);
+extern void fn_826EED50(void *p);
+extern void fn_82782E48(void *p);
+extern void fn_8277B988(void *p, void *a, int b, int c);
+extern char lbl_8200D8E0[];
+
+static __forceinline void Range_Init(Range_826EEFE8 *r)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    r->scale = 1.0f;
+    r->step = 0.0625f;
+    r->values[0] = 0;
+    r->values[1] = 0;
+    r->values[2] = 0;
+    r->values[3] = 0;
+    r->values[4] = 0;
+    r->values[5] = 0;
+    r->values[6] = 0;
+    r->values[7] = 0;
+    r->count = 0;
+    r->max = 0x7fffffff;
+    r->min = -0x7fffffff;
+    r->x0 = 1.0f;
+    r->x1 = 1.0f;
+    r->y0 = 0.0f;
+    r->y1 = 0.0f;
+    r->dirty = 0;
+}
 
-    r11 = (unsigned int)&lbl_8200D8E0;
-    r11 = (unsigned int)&lbl_8200D8E0;
-    r8 = 1;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r8);
-    r11 = 0x7FFF0000u;
-    r8 = 0x80000000u;
-    r30 = 0;
-    *(float *)(((char *)(r3) + (8))) = (float)(f0);
-    r10 = r11 | 0xFFFFu;
-    *(float *)(((char *)(r3) + (12))) = (float)(f12);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r30);
-    r11 = r8 | 0x1u;
-    *(unsigned int *)(((char *)(r3) + (20))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (28))) = (unsigned int)(r30);
-    r7 = r11;
-    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r30);
-    r6 = r10;
-    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r30);
-    r9 = 2;
-    *(unsigned int *)(((char *)(r3) + (40))) = (unsigned int)(r30);
-    r5 = 3;
-    *(unsigned int *)(((char *)(r3) + (44))) = (unsigned int)(r30);
-    *(float *)(((char *)(r3) + (60))) = (float)(f0);
-    *(unsigned int *)(((char *)(r3) + (56))) = (unsigned int)(r11);
-    *(float *)(((char *)(r3) + (64))) = (float)(f0);
-    *(unsigned int *)(((char *)(r3) + (52))) = (unsigned int)(r10);
-    *(float *)(((char *)(r3) + (68))) = (float)(f13);
-    *(float *)(((char *)(r3) + (72))) = (float)(f13);
-    *(unsigned int *)(((char *)(r3) + (48))) = (unsigned int)(r30);
-    *(unsigned char *)(((char *)(r3) + (76))) = (unsigned char)(r30);
-    *(float *)(((char *)(r3) + (80))) = (float)(f0);
-    *(float *)(((char *)(r3) + (84))) = (float)(f12);
-    *(unsigned int *)(((char *)(r3) + (88))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (92))) = (unsigned int)(r30);
-    r11 = r3 + (8);
-    *(unsigned int *)(((char *)(r3) + (96))) = (unsigned int)(r30);
-    r29 = r4;
-    *(unsigned int *)(((char *)(r3) + (100))) = (unsigned int)(r30);
-    r3 = r3 + (196);
-    *(unsigned int *)(((char *)(r31) + (104))) = (unsigned int)(r30);
-    r10 = r31 + (80);
-    *(unsigned int *)(((char *)(r31) + (108))) = (unsigned int)(r30);
-    r11 = r31 + (152);
-    *(unsigned int *)(((char *)(r31) + (112))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (116))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (132))) = (float)(f0);
-    *(float *)(((char *)(r31) + (136))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (120))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (140))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (124))) = (unsigned int)(r6);
-    *(float *)(((char *)(r31) + (144))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r7);
-    *(unsigned char *)(((char *)(r31) + (148))) = (unsigned char)(r30);
-    *(float *)(((char *)(r31) + (152))) = (float)(f0);
-    *(float *)(((char *)(r31) + (156))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (160))) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r31) + (164))) = (unsigned int)(r9);
-    *(float *)(((char *)(r31) + (172))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (168))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (176))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (180))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (184))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (188))) = (unsigned int)(r30);
-    *(unsigned char *)(((char *)(r31) + (192))) = (unsigned char)(r30);
-    r3 = (unsigned int)fn_826EEDE0(r3, r5);
-    r3 = r31 + (664);
-    fn_826EED50(r3);
-    r3 = r31 + (776);
-    r3 = (unsigned int)fn_82782E48(r3);
-    r3 = r31 + (920);
-    r6 = 0;
-    r5 = 0;
-    r4 = r29;
-    r3 = (unsigned int)fn_8277B988(r3, r4, r5, r6);
-    r11 = 0x00010000u;
-    *(unsigned int *)(((char *)(r31) + (940))) = (unsigned int)(r30);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (944))) = (unsigned int)(r11);
-    return;
+static __forceinline void Grid_Init(Grid_826EEFE8 *g)
+{
+    g->sx = 1.0f;
+    g->sy = 1.0f;
+    g->depth = 3;
+    g->rows = 2;
+    g->cols = 2;
+    g->size = 4.0f;
+    g->cells[0] = 0;
+    g->cells[1] = 0;
+    g->cells[2] = 0;
+    g->cells[3] = 0;
+    g->dirty = 0;
+}
+
+Obj_826EEFE8 *fn_826EEFE8(Obj_826EEFE8 *self, void *arg)
+{
+    self->vtbl = lbl_8200D8E0;
+    self->refs = 1;
+    Range_Init(&self->first);
+    Range_Init(&self->second);
+    Grid_Init(&self->grid);
+    fn_826EEDE0(self->partA);
+    fn_826EED50(self->partB);
+    fn_82782E48(self->partC);
+    fn_8277B988(self->partD, arg, 0, 0);
+    self->f3AC = 0;
+    self->f3B0 = 0x10000;
+    return self;
 }

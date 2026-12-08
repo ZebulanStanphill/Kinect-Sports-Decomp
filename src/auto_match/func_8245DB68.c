@@ -1,119 +1,104 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Frame_8245DB68 {
+    char pad0[0x10];
+    void *event;  /* 0x10 */
+    int pending;  /* 0x14 */
+    int ready;    /* 0x18 */
+} Frame_8245DB68;
 
-extern int fn_8245D800();
-extern int fn_8245DD40();
-extern int fn_82522838();
-extern int fn_82522CF8();
-extern void fn_82522D98();
-extern int fn_8259A230();
-extern int fn_8259C458();
-extern void fn_8259C5D8();
-extern void fn_8259C738();
-extern int fn_8263C7F0();
-extern int fn_82A1BB18();
-extern int fn_82A1E6A0();
-extern unsigned int lbl_8326B7D0;
-extern unsigned int lbl_8327659C;
-extern unsigned int lbl_832767CC;
+typedef struct Encoder_8245DB68 {
+    char pad00[0x8];
+    void *buffer;              /* 0x08 */
+    char pad0c[0x8];
+    unsigned int bufferSize;   /* 0x14 */
+    char pad18[0x18];
+    void *surfaces[3];         /* 0x30 */
+    void *frameData[3];        /* 0x3C */
+    char pad48[0xc];
+    int dirty;                 /* 0x54 */
+    char pad58[0x10];
+    void *doneEvent;           /* 0x68 */
+    int doneCount;             /* 0x6C */
+    int frameIndex;            /* 0x70 */
+    Frame_8245DB68 frames[3];  /* 0x74 */
+    char padc8[0x14];
+    int mode;                  /* 0xDC */
+} Encoder_8245DB68;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+extern void fn_82522838(void);
+extern void *fn_82522CF8(int *heap, unsigned int size);
+extern void *fn_82522D98(unsigned int size);
+extern int fn_8259A230(void);
+extern int *fn_8259C458(int);
+extern void fn_8259C5D8(int *, int, int);
+extern void fn_8259C738(int *);
+extern int fn_82A1BB18(void);
+extern void *fn_8263C7F0(int width, int height, int levels, int usage, int pool, unsigned int format, int g,
+                         int h);
+extern void *fn_82A1E6A0(int attributes, int manualReset, int initialState, int name);
+extern int fn_8245D800(void);
+extern int fn_8245DD40(Encoder_8245DB68 *self);
+extern int lbl_8326B7D0[];
+extern int *lbl_832767CC;
+extern int lbl_8327659C;
 
-ulonglong fn_8245DB68(void *param_1)
-
+int fn_8245DB68(Encoder_8245DB68 *self)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  uint uVar4;
-  int *piVar5;
-  longlong lVar6;
-  undefined4 *puVar7;
-  int *piVar8;
-  ulonglong uVar9;
-  undefined4 uStack_6c;
-  
-  uVar9 = (ulonglong)((float)(longlong)*(int *)((int)param_1 + 0xdc) * 563200.0);
-  uStack_6c = (undefined4)uVar9;
-  uVar9 = uVar9 & 0xffffffff;
-  *(undefined4 *)((int)param_1 + 0x14) = uStack_6c;
-  fn_82522D98(uVar9);
-  *(int *)((int)param_1 + 8) = (int)uVar9;
-  if ((uVar9 & 0xffffffff) == 0) {
-    uVar9 = 0xe;
-  }
-  else {
-    if (lbl_8327659C == 0) {
-      uVar9 = fn_8245D800();
-    }
-    else {
-      uVar9 = 0;
-    }
-    if ((uVar9 & 0xffffffff) == 0) {
-      puVar7 = (undefined4 *)((int)param_1 + 0x70);
-      piVar5 = (int *)((int)param_1 + 0x38);
-      lVar6 = 3;
-      do {
-        iVar1 = fn_8263C7F0(0x280,0x1e0,1,1,0,0x18280186,0,3);
-        piVar8 = lbl_832767CC;
-        piVar5[-2] = iVar1;
-        if ((piVar8 == (int *)0x0) &&
-           (fn_82522838(), piVar8 = lbl_832767CC, lbl_832767CC == (int *)0x0)) {
-          fn_82522838();
-          piVar8 = lbl_832767CC;
+    unsigned int result;
+    int i;
+    self->bufferSize = (unsigned int)((float)self->mode * 563200.0f);
+    self->buffer = fn_82522D98(self->bufferSize);
+    if (self->buffer == 0) {
+        result = 0xe;
+    } else {
+        if (lbl_8327659C == 0) {
+            result = fn_8245D800();
+        } else {
+            result = 0;
         }
-        if (*piVar8 == 0) {
-          fn_82522838();
+        if (result == 0) {
+            for (i = 0; i < 3; i++) {
+                int *heap;
+                int *entry;
+                unsigned int oldAlign;
+                unsigned int align;
+                void *data;
+                self->surfaces[i] = fn_8263C7F0(640, 480, 1, 1, 0, 0x18280186, 0, 3);
+                if (lbl_832767CC == 0) {
+                    fn_82522838();
+                    if (lbl_832767CC == 0) {
+                        fn_82522838();
+                    }
+                }
+                heap = lbl_832767CC;
+                if (*heap == 0) {
+                    fn_82522838();
+                }
+                fn_8259C5D8(heap + 2, 1, fn_82A1BB18() + 1);
+                fn_82A1BB18();
+                entry = fn_8259C458(lbl_8326B7D0[fn_8259A230()]);
+                oldAlign = entry[10];
+                entry[10] = 0x10;
+                data = fn_82522CF8(entry, 0x12d000);
+                align = oldAlign;
+                if (oldAlign > 0x10) {
+                    align = 0x10;
+                }
+                entry[10] = align;
+                fn_82A1BB18();
+                fn_8259C738(heap + 2);
+                self->frameData[i] = data;
+                self->frames[i].pending = 0;
+                self->frames[i].event = fn_82A1E6A0(0, 0, 0, 0);
+                self->frames[i].ready = 0;
+            }
+            self->doneCount = 0;
+            self->doneEvent = fn_82A1E6A0(0, 0, 0, 0);
+            self->frameIndex = 0;
+            self->dirty = 1;
+            goto done;
         }
-        iVar1 = fn_82A1BB18();
-        fn_8259C5D8(piVar8 + 2,1,iVar1 + 1);
-        iVar1 = fn_82A1BB18();
-        iVar1 = fn_8259A230(iVar1);
-        iVar1 = fn_8259C458((&lbl_8326B7D0)[iVar1]);
-        uVar4 = *(uint *)(iVar1 + 0x28);
-        *(undefined4 *)(iVar1 + 0x28) = 0x10;
-        iVar2 = fn_82522CF8(iVar1,0x12d000);
-        if (0x10 < uVar4) {
-          uVar4 = 0x10;
-        }
-        *(uint *)(iVar1 + 0x28) = uVar4;
-        fn_82A1BB18();
-        fn_8259C738(piVar8 + 2);
-        piVar5 = piVar5 + 1;
-        *piVar5 = iVar2;
-        puVar7[6] = 0;
-        uVar3 = fn_82A1E6A0(0,0,0,0);
-        puVar7[5] = uVar3;
-        lVar6 = lVar6 + -1;
-        puVar7 = puVar7 + 7;
-        *puVar7 = 0;
-      } while (lVar6 != 0);
-      *(undefined4 *)((int)param_1 + 0x6c) = 0;
-      uVar3 = fn_82A1E6A0(0,0,0,0);
-      *(undefined4 *)((int)param_1 + 0x68) = uVar3;
-      *(undefined4 *)((int)param_1 + 0x70) = 0;
-      *(undefined4 *)((int)param_1 + 0x54) = 1;
-      return uVar9;
     }
-  }
-  fn_8245DD40(param_1);
-  return uVar9;
+    fn_8245DD40(self);
+done:
+    return result;
 }

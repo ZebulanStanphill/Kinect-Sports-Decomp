@@ -1,45 +1,20 @@
-#include "xdk/vectorintrinsics.h"
+unsigned int _CountLeadingZeros64(__int64);
 
-void fn_82AC8910(unsigned int r3, unsigned int r4, unsigned int r5)
+int fn_82AC8910(unsigned __int64 *words, unsigned int start, unsigned int count)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned __int64 *last = &words[count - 1];
+    unsigned __int64 mask = (unsigned __int64)-1 << (start & 63);
+    unsigned __int64 *p = &words[start >> 6];
 
-    r11 = (r5 << 3);
-    r9 = (((r4 << 29) | (r4 >> 3)) & 0x1FFFFFF8u);
-    r11 = r11 + r3;
-    r8 = -1;
-    r10 = r11 + (-8);
-    r11 = r9 + r3;
-    goto L_82AC894C;
-L_82AC8934:
-    r8 = (unsigned int)(*(const unsigned __int64 *)((r11)));
-    r9 = (r9 & r8);
-    if (0) goto L_82AC896C;
-    r11 = r11 + (8);
-    r9 = -1;
-L_82AC894C:
-    if (((r11) < (r10))) goto L_82AC8934;
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r10)));
-    r11 = (r11 & r9);
-    if (((r11) != (r10))) goto L_82AC898C;
-    r3 = -1;
-    return;
-L_82AC896C:
-    r11 = r11 - r3;
-    r10 = r9 + (-1);
-    r11 = (unsigned int)((int)r11 >> 3);
-    r10 = (r9 & ~r10);
-    r11 = (r11 << 6);
-    r11 = r11 - r10;
-    goto L_82AC89A8;
-L_82AC898C:
-    r9 = r11 + (-1);
-    r10 = r10 - r3;
-    r11 = (r11 & ~r9);
-    r10 = (unsigned int)((int)r10 >> 3);
-    r10 = (r10 << 6);
-    r11 = r10 - r11;
-L_82AC89A8:
-    r3 = r11 + (63);
-    return;
+    while (p < last) {
+        mask &= *p;
+        if (mask != 0)
+            return (p - words) * 64 - _CountLeadingZeros64(mask & ~(mask - 1)) + 63;
+        p++;
+        mask = (unsigned __int64)-1;
+    }
+    mask = *last & mask;
+    if (mask == 0)
+        return -1;
+    return (last - words) * 64 - _CountLeadingZeros64(mask & ~(mask - 1)) + 63;
 }

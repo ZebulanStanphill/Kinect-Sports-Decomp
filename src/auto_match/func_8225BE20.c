@@ -1,114 +1,97 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_d0;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_8225C0A0();
-extern int fn_8225C168();
-extern int fn_8225C590();
-extern int fn_8225CF60();
-extern int fn_8225D288();
-extern int fn_8225D930();
-extern int fn_8225D9B8();
-extern int fn_823AB470();
-extern unsigned int iStack_9c;
-extern unsigned int iStack_bc;
-extern unsigned int lbl_8219854C;
-extern unsigned int lbl_82198564;
+typedef struct Mgr_8225BE20 {
+    int pad[4];
+    unsigned int *begin;
+    unsigned int *end;
+} Mgr_8225BE20;
 
+typedef struct Func_8225BE20 {
+    void *impl;
+    int obj;
+    int pad[2];
+    void *self;
+} Func_8225BE20;
 
-void fn_8225BE20(int param_1,__int64 param_2,int param_3,int param_4)
+extern Mgr_8225BE20 *fn_8225C590(void);
+extern void fn_8225C0A0(int n);
+extern int fn_8225CF60(Mgr_8225BE20 *mgr, Func_8225BE20 *a, Func_8225BE20 *b);
+extern unsigned int fn_8225D9B8(Mgr_8225BE20 *mgr, int idx);
+extern int fn_823AB470(unsigned int id);
+extern void fn_82230110(void *prof, const char *name);
+extern unsigned int fn_8225D288(Mgr_8225BE20 *mgr, void *prof, int z);
+extern void fn_82230300(void *prof, int a, int b);
+extern void fn_8225C168(int self, unsigned int *res);
+extern void fn_8225D930(Mgr_8225BE20 *mgr, unsigned int id);
+extern int lbl_82198564;
+extern int lbl_8219854C;
 
+static __forceinline int contains_8225BE20(Mgr_8225BE20 *m, unsigned int id)
 {
-  int iVar1;
-  bool bVar2;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned int auStack_d0 [4];
-  unsigned char **ppuStack_c0;
-  int iStack_bc;
-  unsigned char ***pppuStack_b0;
-  unsigned char **ppuStack_a0;
-  int iStack_9c;
-  unsigned char ***pppuStack_90;
-  unsigned char auStack_80 [128];
-  
-  iVar5 = fn_8225C590();
-  iVar10 = (int)param_2;
-  if (param_3 == 0) {
-    iVar1 = *(int *)(iVar5 + 0x14) - *(int *)(iVar5 + 0x10) >> 2;
-    if (iVar10 == iVar1) {
-      return;
+    unsigned int *e = m->end;
+    unsigned int *p;
+    for (p = m->begin; p != e; p++) {
+        if (id == *p)
+            return 1;
     }
-    if (iVar10 < iVar1) {
-      fn_8225C0A0(param_2);
-      return;
-    }
-  }
-  fn_8225C0A0(1);
-  if (*(int *)(param_1 + 0x10) == -1) {
-    ppuStack_c0 = &lbl_82198564;
-    pppuStack_b0 = &ppuStack_c0;
-    pppuStack_90 = &ppuStack_a0;
-    ppuStack_a0 = &lbl_8219854C;
-    iStack_bc = param_1;
-    iStack_9c = param_1;
-    uVar6 = fn_8225CF60(iVar5,&ppuStack_a0,&ppuStack_c0);
-    *(unsigned int *)(param_1 + 0x10) = uVar6;
-  }
-  if (1 < iVar10) {
-    param_2 = param_2 + -1;
-    do {
-      uVar8 = 0;
-      if (param_3 == 0) {
-        lVar9 = 0;
-        do {
-          if ((uVar8 & 0xffffffff) != 0) goto LAB_8225bfbc;
-          uVar3 = fn_8225D9B8(iVar5,lVar9);
-          if (uVar3 != 0) {
-            for (puVar7 = *(unsigned int **)(iVar5 + 0x10); puVar7 != *(unsigned int **)(iVar5 + 0x14);
-                puVar7 = puVar7 + 1) {
-              if ((uVar3 & 0xffffffff) == (unsigned __int64)*puVar7) {
-                bVar2 = true;
-                goto LAB_8225bf34;
-              }
-            }
-            bVar2 = false;
-LAB_8225bf34:
-            bVar2 = !bVar2;
-            if (param_4 != 0) {
-              lVar4 = fn_823AB470(uVar3);
-              bVar2 = lVar4 == 2 && bVar2;
-            }
-            if (bVar2) {
-              uVar8 = uVar3;
-            }
-          }
-          lVar9 = lVar9 + 1;
-        } while ((int)lVar9 < 4);
-        if ((uVar8 & 0xffffffff) == 0) goto LAB_8225bf7c;
-      }
-      else {
-LAB_8225bf7c:
-        fn_82230110(auStack_80,0xffffffff82198540);
-        auStack_d0[0] = fn_8225D288(iVar5,auStack_80,0);
-        fn_82230300(auStack_80,1,0);
-        fn_8225C168(param_1,auStack_d0);
-        uVar8 = (unsigned __int64)auStack_d0[0];
-      }
-LAB_8225bfbc:
-      fn_8225D930(iVar5,uVar8);
-      param_2 = param_2 + -1;
-    } while (param_2 != 0);
-  }
-  return;
+    return 0;
 }
 
+void fn_8225BE20(int self, int n, int create, int check)
+{
+    Mgr_8225BE20 *mgr;
+    int i;
+
+    mgr = fn_8225C590();
+    if (create == 0) {
+        int cnt = (int)(mgr->end - mgr->begin);
+        if (n == cnt)
+            return;
+        if (n < cnt) {
+            fn_8225C0A0(n);
+            return;
+        }
+    }
+    fn_8225C0A0(1);
+    if (*(int *)(self + 0x10) == -1) {
+        Func_8225BE20 a;
+        Func_8225BE20 b;
+        a.impl = &lbl_82198564;
+        a.obj = self;
+        a.self = &a;
+        b.impl = &lbl_8219854C;
+        b.obj = self;
+        b.self = &b;
+        *(int *)(self + 0x10) = fn_8225CF60(mgr, &b, &a);
+    }
+    if (n > 1) {
+        i = n - 1;
+        do {
+            unsigned int found = 0;
+            if (create == 0) {
+                int j;
+                for (j = 0; j < 4; j++) {
+                    unsigned int id;
+                    if (found != 0)
+                        break;
+                    id = fn_8225D9B8(mgr, j);
+                    if (id != 0) {
+                        int ok = !contains_8225BE20(mgr, id);
+                        if (check != 0)
+                            ok = (fn_823AB470(id) == 2) ? ok : 0;
+                        if (ok != 0)
+                            found = id;
+                    }
+                }
+            }
+            if (found == 0) {
+                int prof[12];
+                unsigned int res;
+                fn_82230110(prof, "TempProfile");
+                res = fn_8225D288(mgr, prof, 0);
+                fn_82230300(prof, 1, 0);
+                fn_8225C168(self, &res);
+                found = res;
+            }
+            fn_8225D930(mgr, found);
+        } while (--i != 0);
+    }
+}

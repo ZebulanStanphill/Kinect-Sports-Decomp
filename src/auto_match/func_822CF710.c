@@ -1,80 +1,66 @@
-#include "xdk/vectorintrinsics.h"
+/* Best: 99.90% at /O1 /QVMXReserve (start/end stack slots 0x60/0x70 swapped). */
+// Tests a position against the segment from one of the object's points (index from) to a point
+// part of the way towards another (index to; the fraction depends on the flag): fn_8253AAF0(position,
+// start, start-to-point offset, segment length) with two tolerances (sibling of fn_822CF820).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B6A58();
-extern int fn_8253AAF0();
-extern float lbl_821916FC;
-extern float lbl_82192604;
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
 
-void fn_822CF710(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, __vector4 v1)
+extern const float lbl_82192604;
+extern const float lbl_821916FC;
+
+extern void fn_822B6A58(__vector4 *out, void *source, int index);
+extern int fn_8253AAF0(const __vector4 *position, float a, const __vector4 *start, const __vector4 *offset, float b, float length);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r12, r29, r30, r31;
-    double f0, f3, f30, f31;
-    __vector4 v0, v8, v9, v10, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r31 = r3;
-    r12 = 224;
-    *(__vector4 *)(stack + (224)) = v1;
-    r4 = r3;
-    f31 = f1;
-    r5 = (unsigned int)(short)r5;
-    f30 = f2;
-    r3 = ((unsigned int)stack) + (96);
-    r30 = r6;
-    r29 = r8;
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r5 = (unsigned int)(short)r30;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    if (((r29) == (0))) goto L_822CF774;
-    r11 = (unsigned int)&lbl_82192604;
-    f0 = (double)(*(const float *)((&lbl_82192604)));
-    goto L_822CF77C;
-L_822CF774:
-    r11 = (unsigned int)&lbl_821916FC;
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-L_822CF77C:
-    r11 = ((unsigned int)stack) + (112);
-    v0 = __vspltisw(0x1);
-    r10 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (80))) = (float)(f0);
-    r9 = ((unsigned int)stack) + (80);
-    v9 = __vspltisw(0x0);
-    r8 = ((unsigned int)stack) + (112);
-    f2 = f30;
-    v10 = __vcfsx(v0, 0x1);
-    r7 = ((unsigned int)stack) + (128);
-    v13 = *(const __vector4 *)(r11);
-    r6 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(r10);
-    r5 = ((unsigned int)stack) + (96);
-    v12 = __vsubfp(v13, v0);
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    r3 = ((unsigned int)stack) + (224);
-    v13 = __vmaddfp(v13, v12, v0);
-    f1 = f31;
-    v12 = __vsubfp(v0, v13);
-    v0 = __vsubfp(v13, v0);
-    v8 = __vmsum3fp(v12, v12);
-    *(__vector4 *)(r8) = v0;
-    v0 = __vrsqrtefp(v8);
-    v13 = __vmulfp(v8, v10);
-    v9 = __vcmpeqfp(v8, v9);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r7) = v13;
-    f3 = (double)(*(const float *)((stack + (128))));
-    r3 = (unsigned int)fn_8253AAF0(r3, r4, r5);
-    r11 = r3 + (-1);
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline float GetX(__vector4 v)
+{
+    return v.vector4_f32[0];
+}
+
+int fn_822CF710(void *self, __vector4 position, float a, short from, short to, float b, int full)
+{
+    __vector4 start;
+    __vector4 end;
+    __vector4 point;
+    float t;
+    float length;
+
+    fn_822B6A58(&start, self, from);
+    fn_822B6A58(&end, self, to);
+    t = full ? lbl_82192604 : lbl_821916FC;
+    point = __vmaddfp(__vspltw(__lvlx(&t, 0), 0), __vsubfp(end, start), start);
+    end = __vsubfp(point, start);
+    length = GetX(Length3(__vsubfp(start, point)));
+    return fn_8253AAF0(&position, a, &start, &end, b, length) != 0;
 }

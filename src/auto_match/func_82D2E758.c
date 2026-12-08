@@ -1,74 +1,110 @@
-extern int fn_82CE5410();
-extern int fn_82CE6310();
+typedef struct Allocator_82D2E758 Allocator_82D2E758;
 
+typedef struct AllocatorVt_82D2E758 {
+    void *slot0;
+    void *(*blockAlloc)(Allocator_82D2E758 *self, int size); /* 0x04 */
+    void *slot8;
+    void *slotC;
+    void (*bufFree)(Allocator_82D2E758 *self, void *p, int count, int elementSize); /* 0x10 */
+} AllocatorVt_82D2E758;
 
-void fn_82D2E758(int param_1)
+struct Allocator_82D2E758 {
+    AllocatorVt_82D2E758 *vt;
+};
 
+typedef struct Router_82D2E758 {
+    char pad[0x10];
+    Allocator_82D2E758 *heap; /* 0x10 */
+} Router_82D2E758;
+
+typedef struct Bucket_82D2E758 {
+    void *data;           /* 0x00 */
+    int size;             /* 0x04 */
+    int capacityAndFlags; /* 0x08 */
+} Bucket_82D2E758;
+
+typedef struct BucketArray_82D2E758 {
+    Bucket_82D2E758 *data; /* 0x00 */
+    int size;              /* 0x04 */
+    int capacityAndFlags;  /* 0x08 */
+} BucketArray_82D2E758;
+
+typedef struct Table_82D2E758 {
+    BucketArray_82D2E758 buckets; /* 0x00 */
+    int count;                    /* 0x0c */
+} Table_82D2E758;
+
+typedef struct Owner_82D2E758 {
+    char pad0[0x24c];
+    Table_82D2E758 *table; /* 0x24c */
+} Owner_82D2E758;
+
+extern Router_82D2E758 *fn_82CE5410(void);
+extern void fn_82CE6310(Allocator_82D2E758 *allocator, BucketArray_82D2E758 *array, int capacity,
+                        int elementSize);
+
+static __forceinline void DestructBuckets_82D2E758(Bucket_82D2E758 *buckets, int count)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  
-  iVar3 = fn_82CE5410();
-  piVar4 = (int *)(**(int (***)())(**(int **)(iVar3 + 0x10) + 4))(*(int **)(iVar3 + 0x10),0x10);
-  if (piVar4 == (int *)0x0) {
-    *(unsigned int *)(param_1 + 0x24c) = 0;
-  }
-  else {
-    *piVar4 = 0;
-    piVar4[2] = -0x80000000;
-    piVar4[1] = 0;
-    piVar4[3] = 0;
-    iVar3 = fn_82CE5410();
-    if ((piVar4[2] & 0x3fffffffU) < 0x407) {
-      uVar5 = (piVar4[2] & 0x3fffffffU) << 1;
-      if (uVar5 < 0x408) {
-        uVar5 = 0x407;
-      }
-      fn_82CE6310(*(unsigned int *)(iVar3 + 0x10),piVar4,uVar5,0xc);
-    }
-    lVar6 = (unsigned __int64)(unsigned int)piVar4[1] - 0x407;
-    if (0 < lVar6) {
-      puVar7 = (unsigned int *)(*piVar4 + 0x3050);
-      do {
-        iVar3 = fn_82CE5410();
-        piVar1 = *(int **)(iVar3 + 0x10);
-        puVar7[2] = 0;
-        if ((puVar7[3] & 0x80000000) == 0) {
-          (**(int (***)())(*piVar1 + 0x10))(piVar1,puVar7[1],puVar7[3] & 0x3fffffff,0xc);
+    int i;
+
+    for (i = 0; i < count; i++) {
+        Allocator_82D2E758 *heap = fn_82CE5410()->heap;
+
+        buckets[i].size = 0;
+        if ((buckets[i].capacityAndFlags & (int)0x80000000) == 0) {
+            heap->vt->bufFree(heap, buckets[i].data, buckets[i].capacityAndFlags & 0x3fffffff, 0xc);
         }
-        puVar7[1] = 0;
-        lVar6 = lVar6 + -1;
-        puVar7 = puVar7 + 3;
-        *puVar7 = 0x80000000;
-      } while (lVar6 != 0);
+        buckets[i].data = 0;
+        buckets[i].capacityAndFlags = 0x80000000;
     }
-    iVar3 = 0x407 - piVar4[1];
-    puVar7 = (unsigned int *)(piVar4[1] * 0xc + *piVar4);
-    if (0 < iVar3) {
-      do {
-        if (puVar7 != (unsigned int *)0x0) {
-          *puVar7 = 0;
-          puVar7[1] = 0;
-          puVar7[2] = 0x80000000;
-        }
-        puVar7 = puVar7 + 3;
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != 0);
-    }
-    iVar3 = 0;
-    piVar4[1] = 0x407;
-    do {
-      iVar2 = iVar3 + *piVar4;
-      iVar3 = iVar3 + 0xc;
-      *(unsigned int *)(iVar2 + 4) = 0;
-    } while (iVar3 < 0x3054);
-    *(int **)(param_1 + 0x24c) = piVar4;
-  }
-  return;
 }
 
+static __forceinline void ConstructBuckets_82D2E758(Bucket_82D2E758 *buckets, int count)
+{
+    int i;
+
+    for (i = 0; i < count; i++) {
+        Bucket_82D2E758 *bucket = &buckets[i];
+
+        if (bucket != 0) {
+            bucket->data = 0;
+            bucket->size = 0;
+            bucket->capacityAndFlags = 0x80000000;
+        }
+    }
+}
+
+static __forceinline void SetSize_82D2E758(BucketArray_82D2E758 *array, Allocator_82D2E758 *allocator,
+                                           int size)
+{
+    int capacity = array->capacityAndFlags & 0x3fffffff;
+
+    if (capacity < size) {
+        int growth = capacity * 2;
+        fn_82CE6310(allocator, array, size < growth ? growth : size, sizeof(Bucket_82D2E758));
+    }
+    DestructBuckets_82D2E758(array->data + size, array->size - size);
+    ConstructBuckets_82D2E758(array->data + array->size, size - array->size);
+    array->size = size;
+}
+
+void fn_82D2E758(Owner_82D2E758 *owner)
+{
+    Allocator_82D2E758 *heap = fn_82CE5410()->heap;
+    Table_82D2E758 *table = (Table_82D2E758 *)heap->vt->blockAlloc(heap, 0x10);
+    int i;
+
+    if (table != 0) {
+        table->buckets.data = 0;
+        table->buckets.capacityAndFlags = 0x80000000;
+        table->buckets.size = 0;
+        table->count = 0;
+        SetSize_82D2E758(&table->buckets, fn_82CE5410()->heap, 0x407);
+        for (i = 0; i < 0x407; i++) {
+            table->buckets.data[i].size = 0;
+        }
+        owner->table = table;
+    } else {
+        owner->table = 0;
+    }
+}

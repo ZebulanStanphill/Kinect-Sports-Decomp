@@ -1,28 +1,13 @@
-extern int fn_822315A0();
-extern int fn_8265CA20();
-
-
-int * fn_822DB7F0(int *param_1,unsigned __int64 param_2)
-
+extern void fn_822315A0(unsigned int p);
+extern void fn_8265CA20(void *p);
+typedef struct { char pad[0x50]; unsigned int m50; char pad2[0xc]; } E;
+int *fn_822DB7F0(int *param_1, unsigned int param_2)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  
-  iVar3 = *param_1;
-  if (iVar3 != 0) {
-    iVar1 = param_1[1];
-    if (iVar3 != iVar1) {
-      piVar2 = (int *)(iVar3 + 0x50);
-      do {
-        if (*piVar2 != 0) {
-          fn_822315A0();
-        }
-        iVar3 = iVar3 + 0x60;
-        piVar2 = piVar2 + 0x18;
-      } while (iVar3 != iVar1);
-    }
-    fn_8265CA20(*param_1);
+  E *b = (E *)*param_1;
+  if (b != 0) {
+    E *e = (E *)param_1[1]; E *p = b; unsigned int *q = &b->m50;
+    if (p != e) { do { if (*q != 0) fn_822315A0(*q); p++; q += 0x18; } while (p != e); }
+    fn_8265CA20((void *)*param_1);
   }
   *param_1 = 0;
   param_1[1] = 0;
@@ -32,4 +17,3 @@ int * fn_822DB7F0(int *param_1,unsigned __int64 param_2)
   }
   return param_1;
 }
-

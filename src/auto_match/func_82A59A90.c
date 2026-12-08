@@ -1,29 +1,27 @@
-extern int fn_82A598F0();
-extern int fn_82A76400();
-extern int fn_82A76478();
+extern int fn_82A76478(void *request, void *first, void *second, int **out);
+extern void *fn_82A598F0(void *list, int *object);
+extern void fn_82A76400(int *object);
 
-
-__int64 fn_82A59A90(unsigned int *param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+int fn_82A59A90(unsigned int *self, void *request, unsigned int *out)
 {
-  __int64 lVar1;
-  int iVar2;
-  int aiStack_30;
-  
-  aiStack_30 = 0;
-  lVar1 = fn_82A76478(param_2,*param_1,param_1[1],&aiStack_30);
-  if (-1 < lVar1) {
-    iVar2 = fn_82A598F0(param_1 + (*(int *)(aiStack_30 + 0x30) % 0xd) * 10 + 2);
-    if (iVar2 == 0) {
-      lVar1 = -0x7ff8fff2;
-      fn_82A76400(aiStack_30);
-    }
-    else {
-      lVar1 = 0;
-      *param_3 = *(unsigned int *)(aiStack_30 + 0x30);
-      param_1[0x84] = param_1[0x84] + 1;
-    }
-  }
-  return lVar1;
-}
+    int *object;
+    int result;
 
+    object = 0;
+    result = fn_82A76478(request, (void *)self[0], (void *)self[1], &object);
+    if (result >= 0) {
+        if (fn_82A598F0(self + (object[12] % 13) * 10 + 2, object) != 0) {
+            result = 0;
+            *out = object[12];
+            self[0x84]++;
+        } else {
+            goto failed;
+        }
+    }
+    goto done;
+failed:
+    result = 0x8007000e;
+    fn_82A76400(object);
+done:
+    return result;
+}

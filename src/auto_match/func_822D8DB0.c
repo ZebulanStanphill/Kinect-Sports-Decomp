@@ -1,54 +1,87 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sound_822D8DB0 Sound_822D8DB0;
+typedef struct Entry_822D8DB0 Entry_822D8DB0;
 
-extern int fn_822B83D0();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
-extern void fn_827F6188();
-extern void fn_827F6210();
-extern void fn_827F6308();
+typedef struct EntryVector_822D8DB0 {
+    Entry_822D8DB0 **first; /* 0x0 */
+    Entry_822D8DB0 **last;  /* 0x4 */
+    Entry_822D8DB0 **end;   /* 0x8 */
+} EntryVector_822D8DB0;
+
+typedef struct String_822D8DB0 {
+    union {
+        char buf[16];
+        char *ptr;
+    } bx;
+    unsigned int size;     /* 0x10 */
+    unsigned int capacity; /* 0x14 */
+} String_822D8DB0;
+
+typedef struct Bank_822D8DB0 {
+    char pad00[0x24];
+    void *scene; /* 0x24 */
+} Bank_822D8DB0;
+
+typedef struct Audio_822D8DB0 {
+    char pad000[0x118];
+    Bank_822D8DB0 *bank; /* 0x118 */
+} Audio_822D8DB0;
+
+typedef struct Self_822D8DB0 {
+    char pad00[0x54];
+    Audio_822D8DB0 *audio; /* 0x54 */
+} Self_822D8DB0;
+
+typedef union Bits_822D8DB0 {
+    unsigned int u;
+    float f;
+} Bits_822D8DB0;
+
 extern unsigned int lbl_83265A28;
+extern float lbl_82191EA0[];
 
-void fn_822D8DB0(int param_1)
+extern void fn_8255FD70(EntryVector_822D8DB0 *out, void *scene, const char *name);
+extern Sound_822D8DB0 *fn_822B83D0(Bank_822D8DB0 *bank, Entry_822D8DB0 *entry);
+extern void fn_827F6188(Sound_822D8DB0 *sound, float delay);
+extern void fn_827F6210(Sound_822D8DB0 *sound, float volume);
+extern void fn_827F6308(Sound_822D8DB0 *sound, int play);
+extern void fn_8265CA20(void *p);
 
+static __forceinline const char *CStr(String_822D8DB0 *s)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  longlong lVar4;
-  undefined8 uStack_30;
-  
-  fn_8255FD70(&uStack_30,*(void **)(*(int *)(*(int *)(param_1 + 0x54) + 0x118) + 0x24));
-  iVar3 = (*((unsigned int *)(&(uStack_30)) + 0));
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  iVar1 = (int)((float)(longlong)((*((unsigned int *)(&(uStack_30)) + 1)) - (*((unsigned int *)(&(uStack_30)) + 0)) >> 2) *
-               ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0));
-  puVar2 = (undefined4 *)(iVar1 * 4 + (*((unsigned int *)(&(uStack_30)) + 0)));
-  uStack_30 = (longlong)iVar1;
-  lVar4 = fn_822B83D0(*(undefined4 *)(*(int *)(param_1 + 0x54) + 0x118),*puVar2);
-  fn_827F6188((void *)lVar4,0.0);
-  fn_827F6210((void *)lVar4,1.3);
-  fn_827F6308(lVar4);
-  if (iVar3 != 0) {
-    fn_8265CA20(iVar3);
-  }
-  return;
+    return s->capacity >= 16 ? s->bx.ptr : s->bx.buf;
+}
+
+static __forceinline float Random01(void)
+{
+    Bits_822D8DB0 r;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return r.f - 1.0f;
+}
+
+void fn_822D8DB0(Self_822D8DB0 *self, String_822D8DB0 *name)
+{
+    Entry_822D8DB0 **first;
+    Entry_822D8DB0 **last;
+    Sound_822D8DB0 *sound;
+    int index;
+    Bank_822D8DB0 *bank;
+
+    bank = self->audio->bank;
+    {
+        EntryVector_822D8DB0 entries;
+
+        fn_8255FD70(&entries, bank->scene, CStr(name));
+        first = entries.first;
+        last = entries.last;
+    }
+    index = (int)(Random01() * (float)(int)(last - first));
+    sound = fn_822B83D0(self->audio->bank, first[index]);
+    fn_827F6188(sound, 0.0f);
+    fn_827F6210(sound, lbl_82191EA0[0x48]);
+    fn_827F6308(sound, 1);
+    if (first != 0) {
+        fn_8265CA20(first);
+    }
 }

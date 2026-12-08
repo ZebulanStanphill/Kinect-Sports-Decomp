@@ -1,97 +1,40 @@
-extern unsigned int iStack_c4;
-extern unsigned int iStack_c8;
-extern unsigned int iStack_cc;
-extern unsigned int iStack_d0;
-extern unsigned int iStack_d4;
-extern unsigned int iStack_d8;
-extern unsigned int iStack_dc;
-extern unsigned int iStack_e0;
-extern unsigned int iStack_e4;
+typedef struct Filter_82C3E860 {
+    int pad0;
+    int blocks;        /* 0x4: number of 8-tap blocks */
+    int pad8[3];
+    int shift;         /* 0x14 */
+    int round;         /* 0x18 */
+    int pad1C;
+    int pos;           /* 0x20 */
+    short *history;    /* 0x24 */
+    int pad28[2];
+    short *coefs;      /* 0x30 */
+} Filter_82C3E860;
 
-
-int fn_82C3E860(int param_1)
-
+int fn_82C3E860(Filter_82C3E860 *filter)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  short *psVar7;
-  short *psVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iStack_e4;
-  int iStack_e0;
-  int iStack_dc;
-  int iStack_d8;
-  int iStack_d4;
-  int iStack_d0;
-  int iStack_cc;
-  int iStack_c8;
-  int iStack_c4;
-  
-  iVar14 = 0;
-  iVar5 = 0;
-  iVar15 = 0;
-  psVar8 = *(short **)(param_1 + 0x30);
-  psVar7 = (short *)(*(int *)(param_1 + 0x20) * 2 + *(int *)(param_1 + 0x24));
-  iVar4 = 0;
-  iStack_d4 = 0;
-  iVar1 = 0;
-  iStack_c4 = 0;
-  iVar12 = 0;
-  iStack_d8 = 0;
-  iVar2 = 0;
-  iStack_c8 = 0;
-  iVar13 = 0;
-  iStack_e0 = 0;
-  iStack_dc = 0;
-  iStack_e4 = 0;
-  iStack_d0 = 0;
-  iVar6 = 0;
-  iStack_cc = 0;
-  if (1 < *(int *)(param_1 + 4)) {
-    do {
-      iVar2 = (int)psVar7[1] * (int)psVar8[1] + (int)*psVar7 * (int)*psVar8 + iStack_e4;
-      iVar1 = (int)psVar7[3] * (int)psVar8[3] + (int)psVar7[2] * (int)psVar8[2] + iStack_e0;
-      iVar12 = (int)psVar7[0xb] * (int)psVar8[0xb] + (int)psVar7[10] * (int)psVar8[10] + iStack_dc;
-      iVar15 = (int)psVar7[5] * (int)psVar8[5] + (int)psVar7[4] * (int)psVar8[4] + iStack_d8;
-      iVar14 = (int)psVar7[7] * (int)psVar8[7] + (int)psVar7[6] * (int)psVar8[6] + iStack_d4;
-      iVar13 = (int)psVar7[9] * (int)psVar8[9] + (int)psVar7[8] * (int)psVar8[8] + iStack_d0;
-      iVar6 = iStack_cc + 2;
-      iVar4 = (int)psVar7[0xd] * (int)psVar8[0xd] + (int)psVar7[0xc] * (int)psVar8[0xc] + iStack_c8;
-      iVar5 = (int)psVar7[0xf] * (int)psVar8[0xf] + (int)psVar7[0xe] * (int)psVar8[0xe] + iStack_c4;
-      psVar7 = psVar7 + 0x10;
-      psVar8 = psVar8 + 0x10;
-      iStack_e4 = iVar2;
-      iStack_e0 = iVar1;
-      iStack_dc = iVar12;
-      iStack_d8 = iVar15;
-      iStack_d4 = iVar14;
-      iStack_d0 = iVar13;
-      iStack_cc = iVar6;
-      iStack_c8 = iVar4;
-      iStack_c4 = iVar5;
-    } while (iVar6 < *(int *)(param_1 + 4) + -1);
-  }
-  iVar9 = 0;
-  iVar10 = 0;
-  iVar11 = 0;
-  iVar3 = 0;
-  if (iVar6 < *(int *)(param_1 + 4)) {
-    iVar11 = (int)psVar7[3] * (int)psVar8[3] + (int)psVar7[2] * (int)psVar8[2];
-    iVar3 = (int)psVar7[1] * (int)psVar8[1] + (int)*psVar7 * (int)*psVar8;
-    iVar10 = (int)psVar7[5] * (int)psVar8[5] + (int)psVar7[4] * (int)psVar8[4];
-    iVar9 = (int)psVar7[7] * (int)psVar8[7] + (int)psVar7[6] * (int)psVar8[6];
-  }
-  return *(int *)(param_1 + 0x18) + iVar5 + iVar4 + iVar12 + iVar13 + iVar14 + iVar15 + iVar1 +
-         iVar2 + iVar9 + iVar10 + iVar11 + iVar3 >> (*(unsigned int *)(param_1 + 0x14) & 0x3f);
+    short *coefs = filter->coefs;
+    short *history = &filter->history[filter->pos];
+    int s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5 = 0, s6 = 0, s7 = 0;
+    int t0 = 0, t1 = 0, t2 = 0, t3 = 0;
+    int i;
+    for (i = 0; i < filter->blocks - 1; i += 2) {
+        s0 += history[0] * coefs[0] + history[1] * coefs[1];
+        s1 += history[2] * coefs[2] + history[3] * coefs[3];
+        s2 += history[4] * coefs[4] + history[5] * coefs[5];
+        s3 += history[6] * coefs[6] + history[7] * coefs[7];
+        s4 += history[8] * coefs[8] + history[9] * coefs[9];
+        s5 += history[10] * coefs[10] + history[11] * coefs[11];
+        s6 += history[12] * coefs[12] + history[13] * coefs[13];
+        s7 += history[14] * coefs[14] + history[15] * coefs[15];
+        history += 16;
+        coefs += 16;
+    }
+    if (i < filter->blocks) {
+        t0 = history[0] * coefs[0] + history[1] * coefs[1];
+        t1 = history[2] * coefs[2] + history[3] * coefs[3];
+        t2 = history[4] * coefs[4] + history[5] * coefs[5];
+        t3 = history[6] * coefs[6] + history[7] * coefs[7];
+    }
+    return (filter->round + s7 + s6 + s5 + s4 + s3 + s2 + s1 + s0 + t3 + t2 + t1 + t0) >> filter->shift;
 }
-

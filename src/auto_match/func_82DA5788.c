@@ -1,43 +1,44 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-__vector4 fn_82DA5788(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+void __stvewx(__vector4 v, void *base, int offset);
+
+typedef struct Axis_82DA5788 {
+    char pad0[0x60];
+    __vector4 origin; /* 0x60 */
+    char pad70[0x50];
+    float scale; /* 0xc0 */
+    float padc4[2];
+    float offset;        /* 0xcc */
+    __vector4 direction; /* 0xd0 */
+    __vector4 normal;    /* 0xe0 */
+} Axis_82DA5788;
+
+static __forceinline __vector4 Cross(__vector4 a, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11;
-    double f0, f10, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31;
+    __vector4 t0 = __vmulfp(__vpermwi(a, 135), __vpermwi(b, 99));
+    __vector4 t1 = __vmulfp(__vpermwi(a, 99), __vpermwi(b, 135));
+    return __vsubfp(t1, t0);
+}
 
-    r11 = 96;
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(r5);
-    r10 = 208;
-    v12 = __vpermwi(v13, 135);
-    r9 = 224;
-    v11 = __vpermwi(v13, 99);
-    r8 = ((unsigned int)stack) + (-16);
-    r5 = ((unsigned int)stack) + (-16);
-    v10 = *(const __vector4 *)(((const char *)(r3) + (96)));
-    v9 = __vsubfp(v0, v10);
-    v8 = *(const __vector4 *)(((const char *)(r3) + (208)));
-    v7 = *(const __vector4 *)(((const char *)(r3) + (224)));
-    v6 = __vmsum3fp(v8, v13);
-    v5 = __vpermwi(v9, 99);
-    v4 = __vpermwi(v9, 135);
-    v3 = __vmulfp(v12, v5);
-    v2 = __vmulfp(v11, v4);
-    v1 = __vsubfp(v2, v3);
-    v31 = __vmsum3fp(v1, v7);
-    v30 = __vmsum3fp(v1, v1);
-    v29 = __vaddfp(v31, v6);
-    __stvewx(v29, (void *)(r8), (int)(0));
-    f0 = (double)(*(const float *)((stack + (-16))));
-    *(float *)((r6)) = (float)(f0);
-    __stvewx(v30, (void *)(r5), (int)(0));
-    f13 = (double)(*(const float *)(((char *)(r3) + (192))));
-    f12 = (double)(*(const float *)(((char *)(r3) + (204))));
-    f11 = (double)(*(const float *)((stack + (-16))));
-    f10 = (double)(float)(f13 * f11 + f12);
-    *(float *)((r7)) = (float)(f10);
-    return v1;
+static __forceinline float GetReal(__vector4 v)
+{
+    float r;
+    __stvewx(v, &r, 0);
+    return r;
+}
+
+void fn_82DA5788(const Axis_82DA5788 *self, const __vector4 *point, const __vector4 *axis, float *distance,
+                 float *weight)
+{
+    __vector4 cross = Cross(*axis, __vsubfp(*point, self->origin));
+
+    *distance = GetReal(__vaddfp(__vmsum3fp(cross, self->normal), __vmsum3fp(self->direction, *axis)));
+    *weight = self->scale * GetReal(__vmsum3fp(cross, cross)) + self->offset;
 }

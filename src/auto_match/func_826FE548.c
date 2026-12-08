@@ -1,52 +1,70 @@
-extern int fn_8267C498();
-extern int fn_8269CEE0();
-extern int fn_826FD340();
+typedef struct { int pad[0x27]; int (*f9c)(void *); } VT_826FE548;
+typedef struct { VT_826FE548 *vt; int refs; } Obj_826FE548;
+typedef struct {
+  int pad0[1];
+  int index;
+  float v0, v1, v2, v3;
+  unsigned short s18;
+  char pad1a[2];
+  unsigned char b1c;
+} In_826FE548;
+typedef struct {
+  char pad[0xac8];
+  unsigned char flags;
+  char pad1[3];
+  Obj_826FE548 **items;
+  int count;
+  int pad2;
+  char holder[8];
+  unsigned short s;
+  char pad3[2];
+  float v0, v1, v2, v3;
+  int pad4[3];
+  unsigned flags2;
+} Self_826FE548;
 
+extern void fn_8267C498(void *);
+extern void fn_8269CEE0(Obj_826FE548 **, void *);
+extern void fn_826FD340(void *, Obj_826FE548 *, int, int);
 
-void fn_826FE548(int param_1,int param_2)
-
+void fn_826FE548(Self_826FE548 *self, In_826FE548 *in)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int *apiStack_30 [12];
-  
-  if (param_2 != 0) {
-    if ((((*(char *)(param_2 + 0x1c) != '\0') && ((*(unsigned char *)(param_1 + 0xac8) & 1) != 0)) &&
-        (iVar5 = *(int *)(param_2 + 4), -1 < iVar5)) && (iVar5 < *(int *)(param_1 + 0xad0))) {
-      piVar4 = *(int **)(iVar5 * 4 + *(int *)(param_1 + 0xacc));
-      fn_8269CEE0(apiStack_30,param_1 + 0xad8);
-      if (apiStack_30[0] != (int *)0x0) {
-        apiStack_30[0][1] = apiStack_30[0][1] + 1;
-        fn_8267C498(apiStack_30[0]);
+  Obj_826FE548 *cur;
+  Obj_826FE548 *held;
+  Obj_826FE548 *heldv;
+  unsigned f;
+
+  if (in != 0) {
+    if (in->b1c != 0 && (self->flags & 1) != 0 && in->index >= 0 && in->index < self->count) {
+      cur = self->items[in->index];
+      fn_8269CEE0(&heldv, self->holder);
+      held = heldv;
+      if (held != 0) {
+        held->refs = held->refs + 1;
+        fn_8267C498(held);
       }
-      if (apiStack_30[0] != piVar4) {
-        *(unsigned short *)(param_1 + 0xae0) = *(unsigned short *)(param_2 + 0x18);
-        uVar1 = *(unsigned int *)(param_2 + 0x14);
-        uVar2 = *(unsigned int *)(param_2 + 0x10);
-        uVar3 = *(unsigned int *)(param_2 + 0xc);
-        *(unsigned int *)(param_1 + 0xae4) = *(unsigned int *)(param_2 + 8);
-        *(unsigned int *)(param_1 + 0xae8) = uVar3;
-        *(unsigned int *)(param_1 + 0xaec) = uVar2;
-        *(unsigned int *)(param_1 + 0xaf0) = uVar1;
-        fn_826FD340(param_1,piVar4,0,2);
-        if ((piVar4 == (int *)0x0) || (iVar5 = (**(int (***)())(*piVar4 + 0x9c))(piVar4), iVar5 != 4)) {
-          uVar6 = *(unsigned int *)(param_1 + 0xb00) | 0x10000;
+      if (held != cur) {
+        float t0, t1, t2, t3;
+        self->s = in->s18;
+        t3 = in->v3;
+        t2 = in->v2;
+        t1 = in->v1;
+        t0 = in->v0;
+        self->v0 = t0;
+        self->v1 = t1;
+        self->v2 = t2;
+        self->v3 = t3;
+        fn_826FD340(self, cur, 0, 2);
+        if (cur == 0 || cur->vt->f9c(cur) != 4) {
+          self->flags2 |= 0x10000;
+        } else {
+          self->flags2 &= 0xfffeffff;
         }
-        else {
-          uVar6 = *(unsigned int *)(param_1 + 0xb00) & 0xfffeffff;
-        }
-        *(unsigned int *)(param_1 + 0xb00) = uVar6;
-        *(unsigned int *)(param_1 + 0xb00) = uVar6 | 0x400;
+        self->flags2 |= 0x400;
       }
-      if (apiStack_30[0] != (int *)0x0) {
-        fn_8267C498(apiStack_30[0]);
+      if (held != 0) {
+        fn_8267C498(held);
       }
     }
   }
-  return;
 }
-

@@ -1,115 +1,124 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Desc_824C1930 {
+    int kind;           /* 0x00 */
+    char pad4[0x20];
+    int mode;           /* 0x24 */
+    int f28;            /* 0x28 */
+    int bits;           /* 0x2c */
+    int enabled;        /* 0x30 */
+} Desc_824C1930;
 
-extern unsigned int DAT_832659d4;
-extern unsigned int DAT_83265a5c;
-extern unsigned int fn_823AB470();
-extern void fn_82512308();
-extern void fn_82519EF0();
-extern int fn_8251A108();
-extern void fn_82521120();
-extern void fn_82593A50();
-extern unsigned __int64 fn_828BB4B8();
-extern int fn_828EB518();
+typedef struct Slot_824C1930 {
+    int type;                /* 0x00 */
+    unsigned char active;    /* 0x04 */
+    char pad5[7];
+    char target[0x40];       /* 0x0c */
+    unsigned char hasDesc;   /* 0x4c */
+    unsigned char f4d;       /* 0x4d */
+    char pad4e[2];
+    int f50;                 /* 0x50 */
+    unsigned char ready;     /* 0x54 */
+} Slot_824C1930;
+
+typedef struct Self_824C1930 {
+    Desc_824C1930 *desc;     /* 0x00 */
+    Slot_824C1930 *slot;     /* 0x04 */
+    int id;                  /* 0x08 */
+    int type;                /* 0x0c */
+    unsigned int retriesB;   /* 0x10 */
+    unsigned int retriesA;   /* 0x14 */
+    int failedB;             /* 0x18 */
+    int failedA;             /* 0x1c */
+} Self_824C1930;
+
 extern unsigned int lbl_83265988;
-extern unsigned int lbl_83265A58;
+extern unsigned char lbl_832659D4;
+extern int lbl_83265A58;
+extern unsigned int lbl_83265A5C;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern int fn_823AB470(unsigned int p);
+extern unsigned int fn_828EB518(int index);
+extern void fn_82593A50(unsigned int p);
+extern void fn_82512308(void);
+extern void *fn_828BB4B8(void *buf, int id);
+extern void fn_82519EF0(Desc_824C1930 *desc, void *info);
+extern void fn_82521120(Slot_824C1930 *slot);
+extern void fn_8251A108(void *target, Desc_824C1930 *desc);
 
-void fn_824C1930(int *param_1)
-
+static __forceinline unsigned char IsState(unsigned int session, int state)
 {
-  unsigned int stack0x00000000 = 0;
+    if (fn_823AB470(session) == state) {
+        return 1;
+    }
+    return 0;
+}
 
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar6;
-  ulonglong uVar5;
-  ulonglong uVar7;
-  
-  uVar4 = lbl_83265988;
-  uVar7 = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  if ((uVar4 == 0) || ((param_1[3] == 2 && (uVar6 = fn_823AB470(uVar4), uVar6 != 2)))) {
-    if ((DAT_832659d4 == '\0') && ((lbl_83265A58 != 1 && (DAT_83265a5c == 0)))) {
-      if (param_1[4] == 0) {
-        param_1[6] = 1;
-      }
-      else {
-        if (uVar4 == 0) {
-          do {
-            if ((uVar7 & 0xffffffff) == 0xff) {
-              uVar5 = (ulonglong)lbl_83265988;
+static __forceinline unsigned int GetSession(unsigned int index)
+{
+    if (index == 0xff) {
+        return lbl_83265988;
+    }
+    return fn_828EB518(index);
+}
+
+void fn_824C1930(Self_824C1930 *self)
+{
+    unsigned int session;
+    unsigned int found;
+    int i;
+    Slot_824C1930 *slot;
+    Desc_824C1930 *desc;
+    int type;
+    char buf[8];
+
+    session = lbl_83265988;
+    i = 0;
+    self->failedB = 0;
+    self->failedA = 0;
+    if (session != 0 && (self->type != 2 || IsState(session, 2))) {
+        self->retriesB = 0;
+        if (self->retriesA == 0) {
+            self->failedA = 1;
+        } else {
+            fn_82519EF0(self->desc, fn_828BB4B8(buf, self->id));
+            self->desc->kind = 0;
+            self->desc->mode = 2;
+            self->desc->f28 = 0;
+            self->desc->bits = 8;
+            self->desc->enabled = 1;
+            slot = self->slot;
+            desc = self->desc;
+            type = self->type;
+            fn_82521120(slot);
+            slot->type = type;
+            slot->ready = 1;
+            slot->active = 1;
+            slot->f4d = 0;
+            slot->f50 = 0;
+            if (desc != 0) {
+                slot->hasDesc = 1;
+                fn_8251A108(slot->target, desc);
+            } else {
+                slot->hasDesc = 0;
             }
-            else {
-              uVar5 = fn_828EB518(uVar7);
-            }
-            if ((uVar5 & 0xffffffff) != 0) {
-              fn_82593A50(uVar5);
-              break;
-            }
-            uVar7 = uVar7 + 1;
-          } while ((int)uVar7 < 4);
+            self->retriesA--;
         }
-        else {
-          fn_82512308();
+    } else if (lbl_832659D4 == 0 && lbl_83265A58 != 1 && lbl_83265A5C == 0) {
+        if (self->retriesB == 0) {
+            self->failedB = 1;
+        } else {
+            if (session == 0) {
+                do {
+                    found = GetSession(i);
+                    if (found != 0) {
+                        fn_82593A50(found);
+                        break;
+                    }
+                    i++;
+                } while (i < 4);
+            } else {
+                fn_82512308();
+            }
+            self->retriesB--;
         }
-        param_1[4] = param_1[4] + -1;
-      }
     }
-  }
-  else {
-    param_1[4] = 0;
-    if (param_1[5] == 0) {
-      param_1[7] = 1;
-    }
-    else {
-      uVar7 = fn_828BB4B8(ZEXT48(&stack0x00000000) - 0x40,param_1[2]);
-      fn_82519EF0((void *)*param_1,(int)uVar7);
-      *(undefined4 *)*param_1 = 0;
-      *(undefined4 *)(*param_1 + 0x24) = 2;
-      *(undefined4 *)(*param_1 + 0x28) = 0;
-      *(undefined4 *)(*param_1 + 0x2c) = 8;
-      *(undefined4 *)(*param_1 + 0x30) = 1;
-      piVar1 = (int *)param_1[1];
-      iVar2 = *param_1;
-      iVar3 = param_1[3];
-      fn_82521120(piVar1);
-      *piVar1 = iVar3;
-      *(undefined1 *)(piVar1 + 0x15) = 1;
-      *(undefined1 *)(piVar1 + 1) = 1;
-      *(undefined1 *)((int)piVar1 + 0x4d) = 0;
-      piVar1[0x14] = 0;
-      if (iVar2 == 0) {
-        *(undefined1 *)(piVar1 + 0x13) = 0;
-      }
-      else {
-        *(undefined1 *)(piVar1 + 0x13) = 1;
-        fn_8251A108(piVar1 + 3,iVar2);
-      }
-      param_1[5] = param_1[5] + -1;
-    }
-  }
-  return;
 }

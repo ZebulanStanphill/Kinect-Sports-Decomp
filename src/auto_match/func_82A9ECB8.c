@@ -1,34 +1,53 @@
-extern int fn_82A9A6F8();
-extern int fn_82F68CC0();
+typedef unsigned int uint;
 
+typedef struct Buf_82A9ECB8 {
+    char *data;
+    uint size;
+    uint cap;
+} Buf_82A9ECB8;
 
-int fn_82A9ECB8(int param_1,char *param_2)
+typedef struct Obj_82A9ECB8 {
+    char pad0[0x2c];
+    Buf_82A9ECB8 buf;   /* 0x2c */
+    char pad38[0x90 - 0x38];
+    int status;         /* 0x90 */
+} Obj_82A9ECB8;
 
+extern void fn_82A9A6F8(Buf_82A9ECB8 *b, uint size, int *status);
+extern void *memcpy(void *dst, const void *src, uint n);
+
+static __forceinline uint StrLen_82A9ECB8(const char *s)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar3;
-  unsigned int uVar4;
-  int iVar5;
-  
-  iVar5 = -1;
-  if (-1 < *(int *)(param_1 + 0x90)) {
-    iVar2 = *(int *)(param_1 + 0x30);
-    pcVar3 = param_2;
-    do {
-      cVar1 = *pcVar3;
-      pcVar3 = pcVar3 + 1;
-    } while (cVar1 != '\0');
-    uVar4 = ((int)pcVar3 - (int)param_2) + iVar2;
-    if (*(unsigned int *)(param_1 + 0x34) < uVar4) {
-      fn_82A9A6F8((int *)(param_1 + 0x2c),uVar4,(int *)(param_1 + 0x90));
-    }
-    *(unsigned int *)(param_1 + 0x30) = uVar4;
-    if (-1 < *(int *)(param_1 + 0x90)) {
-      fn_82F68CC0(*(int *)(param_1 + 0x2c) + iVar2,param_2,(int)pcVar3 - (int)param_2);
-      iVar5 = iVar2;
-    }
-  }
-  return iVar5;
+    const char *e = s;
+    while (*e++ != '\0')
+        ;
+    return (uint)(e - s - 1);
 }
 
+int fn_82A9ECB8(Obj_82A9ECB8 *p, const char *s)
+{
+    int result;
+    int *status;
+    int old;
+    uint len;
+    uint newSize;
+    Buf_82A9ECB8 *b;
+
+    status = &p->status;
+    result = -1;
+    if (*status >= 0) {
+        old = p->buf.size;
+        len = StrLen_82A9ECB8(s);
+        b = &p->buf;
+        newSize = old + len + 1;
+        if (newSize > b->cap) {
+            fn_82A9A6F8(b, newSize, status);
+        }
+        b->size = newSize;
+        if (*status >= 0) {
+            memcpy(b->data + old, s, len + 1);
+            result = old;
+        }
+    }
+    return result;
+}

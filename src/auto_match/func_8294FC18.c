@@ -1,90 +1,83 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_120;
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_e0;
-extern int fn_8294AC48();
-extern int fn_82964628();
-extern unsigned int lbl_82005710;
-extern unsigned int uStack_124;
-extern unsigned int uStack_128;
-extern unsigned int uStack_12c;
-extern unsigned int uStack_130;
+typedef struct Hdr_8294FC18 {
+    unsigned int op : 12;
+    unsigned int count : 20;
+} Hdr_8294FC18;
 
+typedef struct Rec_8294FC18 {
+    Hdr_8294FC18 hdr;
+    int pad04;
+    unsigned int *data;
+} Rec_8294FC18;
 
-unsigned __int64 fn_8294FC18(int param_1)
+typedef struct Obj_8294FC18 {
+    char pad00[0x78];
+    int f78;
+    char pad7c[0x104 - 0x7c];
+    Rec_8294FC18 *rec;
+} Obj_8294FC18;
 
+typedef struct Scratch_8294FC18 {
+    unsigned int mask[4];
+    unsigned int order[4];
+    unsigned int regs[16];
+    unsigned int swizzle[10][4];
+} Scratch_8294FC18;
+
+extern int fn_8294AC48(Obj_8294FC18 *o, Rec_8294FC18 *rec, const unsigned int *table, unsigned int *regs,
+                       unsigned int *mask, unsigned int (*swizzle)[4], unsigned int *order,
+                       unsigned int count, int flag);
+extern int fn_82964628(Obj_8294FC18 *o, int a, int b, int c, double f);
+extern const unsigned int lbl_82036B10[];
+extern double lbl_82005710;
+
+int fn_8294FC18(Obj_8294FC18 *o)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int *piVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned int auStack_140 [4];
-  struct { unsigned int first; unsigned int second; } stack_pair_130;
+    unsigned int count;
+    unsigned int i;
+    Rec_8294FC18 *rec;
+    int second;
+    int hr;
+    int v;
 
-  unsigned int uStack_128;
-  unsigned int uStack_124;
-  unsigned char auStack_120 [64];
-  unsigned int auStack_e0 [4];
-  int aiStack_d0 [44];
-  
-  uStack_124 = 3;
-  uVar2 = **(unsigned int **)(param_1 + 0x104);
-  auStack_140[0] = 0;
-  uVar9 = uVar2 & 0xfffff;
-  stack_pair_130.first = 0;
-  stack_pair_130.second = 1;
-  uStack_128 = 2;
-  uVar3 = fn_8294AC48(param_1,*(unsigned int **)(param_1 + 0x104),0xffffffff82036a90,auStack_120,
-                        auStack_140,auStack_e0,&stack_pair_130.first,uVar9);
-  bVar1 = (int)uVar3 != 1;
-  if (!bVar1) {
-    uVar3 = fn_8294AC48(param_1,*(unsigned int *)(param_1 + 0x104),0xffffffff82036b10,auStack_120,
-                          auStack_140,auStack_e0,&stack_pair_130.first,uVar9);
-  }
-  if ((int)uVar3 == 0) {
-    uVar5 = 0;
-    if ((uVar2 & 0xfffff) != 0) {
-      piVar7 = aiStack_d0;
-      do {
-        if (((piVar7[-4] != *piVar7) || (*piVar7 != piVar7[4])) || (piVar7[-4] != piVar7[8])) {
-          return 1;
+    count = o->rec->hdr.count;
+    {
+        Scratch_8294FC18 s;
+        s.mask[0] = 0;
+        s.order[0] = 0;
+        s.order[1] = 1;
+        s.order[2] = 2;
+        second = 0;
+        s.order[3] = 3;
+        hr = fn_8294AC48(o, o->rec, lbl_82036B10 - 0x20, s.regs, s.mask, s.swizzle, s.order, count, 1);
+        if (hr == 1) {
+            second = 1;
+            hr = fn_8294AC48(o, o->rec, lbl_82036B10, s.regs, s.mask, s.swizzle, s.order, count, 1);
         }
-        uVar5 = uVar5 + 1;
-        piVar7 = piVar7 + 1;
-      } while (uVar5 < uVar9);
+        if (hr != 0) {
+            return hr;
+        }
+        for (i = 0; i < count; i++) {
+            if (s.swizzle[0][i] != s.swizzle[1][i] || s.swizzle[1][i] != s.swizzle[2][i] ||
+                s.swizzle[0][i] != s.swizzle[3][i]) {
+                return 1;
+            }
+        }
+        rec = o->rec;
+        if (second) {
+            rec->hdr.count = count;
+            rec->hdr.op = 0x744;
+        } else {
+            rec->hdr.count = count;
+            rec->hdr.op = 0x745;
+        }
+        v = fn_82964628(o, o->f78, 0, 0, lbl_82005710);
+        if (v == -1) {
+            return 0x8007000e;
+        }
+        for (i = 0; i < count; i++) {
+            o->rec->data[i] = s.swizzle[0][i];
+            o->rec->data[count + i] = v;
+        }
+        return 0;
     }
-    if (bVar1) {
-      uVar5 = 0x74500000;
-    }
-    else {
-      uVar5 = 0x74400000;
-    }
-    **(unsigned int **)(param_1 + 0x104) = uVar5 | uVar9;
-    iVar4 = fn_82964628(lbl_82005710,param_1,*(unsigned int *)(param_1 + 0x78),0,0);
-    if (iVar4 == -1) {
-      uVar3 = 0xffffffff8007000e;
-    }
-    else {
-      if ((uVar2 & 0xfffff) != 0) {
-        iVar8 = 0;
-        iVar6 = (uVar2 & 0xfffff) << 2;
-        do {
-          *(unsigned int *)(*(int *)(*(int *)(param_1 + 0x104) + 8) + iVar8) =
-               *(unsigned int *)((int)auStack_e0 + iVar8);
-          iVar8 = iVar8 + 4;
-          *(int *)(*(int *)(*(int *)(param_1 + 0x104) + 8) + iVar6) = iVar4;
-          iVar6 = iVar6 + 4;
-          uVar9 = uVar9 - 1;
-        } while (uVar9 != 0);
-      }
-      uVar3 = 0;
-    }
-  }
-  return uVar3;
 }
-

@@ -1,106 +1,129 @@
-#include "xdk/vectorintrinsics.h"
+// In modes 0, 3 and 4: advance the target's ring index ((index + 1) % entry count, flagging a change), put
+// it in state 5, query the current node's position and direction into the shared camera block (direction
+// normalised), apply mode 11 and clear the two blend values.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822AC918(unsigned int, unsigned int, __vector4, __vector4);
-extern int fn_823352D8();
-extern int fn_82417F58();
-extern void fn_8241EE50();
-extern unsigned int lbl_821962C0[];
-extern float ltcg_pool_0_0f;
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_82334FD0(unsigned int r3)
+typedef struct Entry_82334FD0 {
+    char pad[0x1ac];
+} Entry_82334FD0;
+
+typedef struct Mode_82334FD0 {
+    char pad0[0x2cac];
+    int mode;                           // 0x2cac
+} Mode_82334FD0;
+
+typedef struct Target_82334FD0 {
+    Mode_82334FD0 *owner;               // 0x00
+    char pad4[0x4];
+    Entry_82334FD0 *begin;              // 0x08
+    Entry_82334FD0 *end;                // 0x0c
+    char pad10[0x8];
+    unsigned int index;                 // 0x18
+    char pad1c[0x68];
+    int state;                          // 0x84
+    char pad88[0x214];
+    int changed;                        // 0x29c
+    unsigned int next;                  // 0x2a0
+} Target_82334FD0;
+
+typedef struct Node_82334FD0 {
+    char pad0[0x48];
+    void *object;                       // 0x48
+} Node_82334FD0;
+
+typedef struct NodeList_82334FD0 {
+    Node_82334FD0 **nodes;              // 0x00
+    char pad4[0xc];
+    int current;                        // 0x10
+} NodeList_82334FD0;
+
+typedef struct Camera_82334FD0 {
+    char pad0[0x1c];
+    NodeList_82334FD0 *list;            // 0x1c
+    char pad20[0x8];
+    void *context;                      // 0x28
+    char pad2c[0x54];
+    __vector4 position;                 // 0x80
+    __vector4 direction;                // 0x90
+    char padA0[0x198];
+    Target_82334FD0 *target;            // 0x238
+} Camera_82334FD0;
+
+typedef struct Self_82334FD0 {
+    char pad0[0x224];
+    int mode;                           // 0x224
+    float blendA;                       // 0x228
+    float blendB;                       // 0x22c
+    Camera_82334FD0 *camera;            // 0x230
+    char pad234[0x28];
+    int id;                             // 0x25c
+} Self_82334FD0;
+
+extern __vector4 lbl_821962C0;
+extern void *fn_82417F58(Target_82334FD0 *target);
+extern void fn_8241EE50(Target_82334FD0 *target, void *item);
+extern void fn_822AC918(void *object, void *context, __vector4 *position, __vector4 *direction);
+extern void fn_823352D8(Self_82334FD0 *self, int id, int flag);
+
+static __forceinline __vector4 Normalize4(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v1, v2, v8, v9, v10, v11, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (560))));
-    r30 = r3;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (568))));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11436))));
-    if (((r11) == (3))) goto L_82335010;
-    if (((r11) == (4))) goto L_82335010;
-    if (((r11) != (0))) goto L_8233513C;
-L_82335010:
-    r3 = r31;
-    r3 = (unsigned int)fn_82417F58(r3);
-    if (((r3) == (0))) goto L_82335034;
-    r3 = r31;
-    r3 = (unsigned int)fn_82417F58(r3);
-    r4 = r3;
-    r3 = r31;
-    fn_8241EE50(r3, r4);
-L_82335034:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = 428;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = r10 - r8;
-    r8 = r11 + (1);
-    r10 = (unsigned int)((int)r10 / (int)r9);
-    r9 = (r8 / r10);
-    r10 = (unsigned int)((int)r9 * (int)r10);
-    r10 = r8 - r10;
-    *(unsigned int *)(((char *)(r31) + (672))) = (unsigned int)(r10);
-    if (((r10) == (r11))) goto L_82335070;
-    r11 = 1;
-    *(unsigned int *)(((char *)(r31) + (668))) = (unsigned int)(r11);
-L_82335070:
-    r11 = 5;
-    r10 = (unsigned int)&lbl_821962C0;
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r11);
-    r11 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (560))));
-    r10 = (unsigned int)&lbl_821962C0;
-    r6 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r11) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (28))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (40))));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    r3 = (unsigned int)fn_822AC918(r3, r4, v1, v2);
-    r11 = ((unsigned int)stack) + (96);
-    v0 = __vspltisw(0x1);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (560))));
-    r8 = 128;
-    v12 = __vspltisw(0x0);
-    r7 = 144;
-    v9 = __vcfsx(v0, 0x1);
-    r5 = 1;
-    v10 = *(const __vector4 *)(r11);
-    r3 = r30;
-    v8 = __vmsum4fp(v10, v10);
-    v0 = *(const __vector4 *)(r10);
-    *(__vector4 *)(((const char *)(r9) + (128))) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (560))));
-    v0 = __vrsqrtefp(v8);
-    v11 = v8;
-    v13 = __vmulfp(v8, v9);
-    v8 = __vcmpeqfp(v8, v12);
-    v12 = __vmulfp(v0, v0);
-    v9 = __vnmsubfp(v13, v12, v9);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v10, v0);
-    v13 = __vsel(v0, v11, v8);
-    *(__vector4 *)(((const char *)(r11) + (144))) = v13;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (604))));
-    r3 = (unsigned int)fn_823352D8(r3, r4, r5);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = 11;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r30) + (552))) = (float)(f0);
-    *(float *)(((char *)(r30) + (556))) = (float)(f0);
-    *(unsigned int *)(((char *)(r30) + (548))) = (unsigned int)(r10);
-L_8233513C:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    d = __vmsum4fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_82334FD0(Self_82334FD0 *self)
+{
+    Target_82334FD0 *target = self->camera->target;
+    int mode = target->owner->mode;
+
+    if (mode == 3 || mode == 4 || mode == 0) {
+        NodeList_82334FD0 *list;
+        __vector4 position;
+        __vector4 direction;
+
+        if (fn_82417F58(target) != 0) {
+            fn_8241EE50(target, fn_82417F58(target));
+        }
+        target->next = (target->index + 1) % (unsigned int)(target->end - target->begin);
+        if (target->next != target->index) {
+            target->changed = 1;
+        }
+        target->state = 5;
+        position = lbl_821962C0;
+        list = self->camera->list;
+        fn_822AC918(list->nodes[list->current]->object, self->camera->context, &position, &direction);
+        {
+            __vector4 d = direction;
+            self->camera->position = position;
+            self->camera->direction = Normalize4(d);
+        }
+        fn_823352D8(self, self->id, 1);
+        self->blendA = 0.0f;
+        self->blendB = 0.0f;
+        self->mode = 11;
+    }
 }

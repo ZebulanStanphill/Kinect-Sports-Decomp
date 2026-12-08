@@ -1,188 +1,231 @@
-extern int fn_8228DD18();
-extern int fn_8245FE80();
-extern int fn_82460540();
-extern int fn_82460610();
-extern int fn_82460C90();
-extern int fn_824651F0();
-extern int fn_82465548();
-extern int fn_82469038();
-extern int fn_8246F9F0();
-extern int fn_8246FD00();
-extern int fn_82470E58();
-extern int fn_82534820();
-extern int fn_82536590();
-extern int fn_82672C20();
-extern unsigned int lbl_82193CC0;
-extern unsigned int lbl_82195634;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831C6B88;
-extern unsigned int lbl_831C6B8C;
-extern unsigned int lbl_831C6B98;
-extern unsigned int lbl_831C6C64;
-extern unsigned int lbl_831C6CA8;
+/* Acts on the gesture collected for a menu page once it has been held long enough: swipes turn the
+ * colour carousels, pushes confirm or leave the page, and the collected gesture is cleared. */
+typedef struct CarouselItem_8246F0F8 {
+    char pad00[0x20];
+    int sound; /* 0x20 */
+    int pad24;
+} CarouselItem_8246F0F8;
 
+typedef struct Carousel_8246F0F8 {
+    int pad00;
+    int mode;    /* 0x04 */
+    int sounds;  /* 0x08 */
+    float delay; /* 0x0c */
+    char pad10[0xc];
+    CarouselItem_8246F0F8 *first; /* 0x1c */
+    CarouselItem_8246F0F8 *last;  /* 0x20 */
+    char pad24[0x8];
+    int red;  /* 0x2c */
+    int blue; /* 0x30 */
+} Carousel_8246F0F8;
 
-void fn_8246F0F8(int param_1)
+typedef struct Indicator_8246F0F8 {
+    int colour;  /* 0x00 */
+    void *movie; /* 0x04 */
+} Indicator_8246F0F8;
 
+typedef struct Menu_8246F0F8 {
+    char pad00[0x28];
+    unsigned int *selection; /* 0x28 */
+} Menu_8246F0F8;
+
+typedef struct Settings_8246F0F8 {
+    char pad000[0x18];
+    float holdReset;  /* 0x018 */
+    float swipeDelay; /* 0x01c */
+    char pad020[0x8];
+    float carouselDelay; /* 0x028 */
+    char pad02c[0xc8];
+    float backDelay; /* 0x0f4 */
+    char pad0f8[0x40];
+    float confirmDelay; /* 0x138 */
+} Settings_8246F0F8;
+
+typedef struct Page_8246F0F8 {
+    char pad000[0x8];
+    Menu_8246F0F8 *menu; /* 0x008 */
+    int state;           /* 0x00c */
+    int pad010;
+    int side;          /* 0x014 */
+    float actionTimer; /* 0x018 */
+    char pad01c[0x60];
+    float swipeTimer; /* 0x07c */
+    char pad080[0xc];
+    Carousel_8246F0F8 *carousel; /* 0x08c */
+    char pad090[0x14];
+    int handles[0x20];  /* 0x0a4 */
+    int backSound;      /* 0x124 */
+    int confirmSound;   /* 0x128 */
+    unsigned int music; /* 0x12c */
+    char pad130[0x2e8];
+    void *avatars; /* 0x418 */
+    char pad41c[0xc];
+    int tutorial; /* 0x428 */
+    int pad42c;
+    int confirm; /* 0x430 */
+    int cancel;  /* 0x434 */
+    char pad438[0x8];
+    int sounds;                    /* 0x440 */
+    Indicator_8246F0F8 *indicator; /* 0x444 */
+    float holdTime;                /* 0x448 */
+    int pad44c;
+    int raised;         /* 0x450 */
+    unsigned int hands; /* 0x454 */
+    int pad458;
+    int swipe; /* 0x45c */
+    int push;  /* 0x460 */
+} Page_8246F0F8;
+
+extern Settings_8246F0F8 lbl_831C6B70;
+
+void fn_824651F0(int sounds, int *sound);
+void fn_8228DD18(int tutorial);
+void fn_82465548(int sounds);
+unsigned char fn_82534820(unsigned int sound);
+void fn_82536590(unsigned int *sound, int flags);
+void fn_8246F9F0(Page_8246F0F8 *self, int *handles);
+void fn_82672C20(void *movie, const char *method, void *arguments, int count);
+void fn_82469038(void *avatars, int state);
+void fn_82470E58(Page_8246F0F8 *self, unsigned int action);
+void fn_8246FD00(Page_8246F0F8 *self);
+void fn_82460540(Menu_8246F0F8 *menu);
+void fn_82460C90(Menu_8246F0F8 *menu, unsigned int *selection);
+void fn_82460610(Menu_8246F0F8 *menu, int action);
+void fn_8245FE80(Menu_8246F0F8 *menu);
+
+static __forceinline void StopMusic(int sounds, unsigned int *music)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  char cVar5;
-  int iVar4;
-  unsigned __int64 uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  iVar4 = *(int *)(param_1 + 0x450);
-  if ((((iVar4 == 0) && (*(int *)(param_1 + 0x45c) == 0)) && (*(int *)(param_1 + 0x460) == 0)) &&
-     ((*(int *)(param_1 + 0x430) == 0 && (*(int *)(param_1 + 0x434) == 0)))) {
-    return;
-  }
-  if (*(float *)(param_1 + 0x448) < lbl_82195634) {
-    return;
-  }
-  if (lbl_82193CC0 < *(float *)(param_1 + 0x448)) {
-    return;
-  }
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    if ((*(int *)(param_1 + 0x454) != 4) || (iVar4 == 0)) {
-      if (*(int *)(param_1 + 0x460) == 0) goto LAB_8246f538;
-      fn_82465548(*(unsigned int *)(param_1 + 0x440));
-      cVar5 = fn_82534820(*(unsigned int *)(param_1 + 300));
-      if (cVar5 != '\0') {
-        fn_82536590(param_1 + 300,0);
-      }
-LAB_8246f530:
-      fn_8245FE80(*(unsigned int *)(param_1 + 8));
-      goto LAB_8246f538;
+    fn_82465548(sounds);
+    if (fn_82534820(*music)) {
+        fn_82536590(music, 0);
     }
-    uVar6 = 1;
-LAB_8246f4f0:
-    iVar4 = *(int *)(param_1 + 8);
-LAB_8246f4f4:
-    fn_82460610(iVar4,uVar6);
-  }
-  else {
-    if (iVar1 != 3) {
-      if (iVar1 == 7) {
-        if (*(int *)(param_1 + 0x430) == 0) {
-          if (*(int *)(param_1 + 0x434) == 0) goto LAB_8246f538;
-LAB_8246f21c:
-          if (*(int *)(param_1 + 0x428) != 0) {
-            fn_8228DD18();
-          }
-          goto LAB_8246f530;
-        }
-        if (*(float *)(param_1 + 0x18) != ltcg_pool_0_0f) goto LAB_8246f538;
-        fn_824651F0(*(unsigned int *)(param_1 + 0x440),param_1 + 0x124);
-        uVar3 = lbl_831C6C64;
-      }
-      else {
-        if (iVar1 != 0xb) goto LAB_8246f538;
-        if (*(int *)(param_1 + 0x430) == 0) {
-          if (*(int *)(param_1 + 0x434) == 0) goto LAB_8246f538;
-          fn_82465548(*(unsigned int *)(param_1 + 0x440));
-          cVar5 = fn_82534820(*(unsigned int *)(param_1 + 300));
-          if (cVar5 != '\0') {
-            fn_82536590(param_1 + 300,0);
-          }
-          goto LAB_8246f21c;
-        }
-        if (*(float *)(param_1 + 0x18) != ltcg_pool_0_0f) goto LAB_8246f538;
-        fn_824651F0(*(unsigned int *)(param_1 + 0x440),param_1 + 0x128);
-        uVar3 = lbl_831C6CA8;
-      }
-      *(unsigned int *)(param_1 + 0x18) = uVar3;
-      if (*(int *)(param_1 + 0x428) != 0) {
-        fn_8228DD18();
-      }
-      goto LAB_8246f538;
-    }
-    if (*(int *)(param_1 + 0x45c) != 0) {
-      if (*(int *)(param_1 + 0x14) == 4) {
-        if (ltcg_pool_0_0f < *(float *)(param_1 + 0x7c)) goto LAB_8246f538;
-        iVar4 = *(int *)(param_1 + 0x8c);
-        if (*(int *)(iVar4 + 4) == 2) {
-          uVar7 = *(int *)(iVar4 + 0x30) + 1;
-          uVar8 = (*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c)) / 0x28 - 1;
-          *(unsigned int *)(iVar4 + 0x30) = uVar7 - (uVar7 / uVar8) * uVar8;
-          *(unsigned int *)(iVar4 + 0xc) = lbl_831C6B98;
-        }
-        fn_824651F0(*(unsigned int *)(iVar4 + 8),
-                          (unsigned __int64)*(unsigned int *)(iVar4 + 0x30) * 0x28 +
-                          (unsigned __int64)*(unsigned int *)(iVar4 + 0x1c) + 0x20);
-        *(unsigned int *)(param_1 + 0x7c) = lbl_831C6B8C;
-        fn_8246F9F0(param_1,param_1 + 0xa4);
-        piVar2 = *(int **)(param_1 + 0x444);
-        if (*piVar2 != 4) {
-          *piVar2 = 4;
-          fn_82672C20(piVar2[1],0xffffffff821bc3ac,0,0);
-        }
-        uVar6 = 2;
-      }
-      else {
-        if ((*(int *)(param_1 + 0x45c) == 0) || (*(int *)(param_1 + 0x14) != 3)) goto LAB_8246f430;
-        if (ltcg_pool_0_0f < *(float *)(param_1 + 0x7c)) goto LAB_8246f538;
-        iVar4 = *(int *)(param_1 + 0x8c);
-        if (*(int *)(iVar4 + 4) == 2) {
-          uVar7 = *(int *)(iVar4 + 0x2c) + 1;
-          uVar8 = (*(int *)(iVar4 + 0x20) - *(int *)(iVar4 + 0x1c)) / 0x28 - 1;
-          *(unsigned int *)(iVar4 + 0x2c) = uVar7 - (uVar7 / uVar8) * uVar8;
-          *(unsigned int *)(iVar4 + 0xc) = lbl_831C6B98;
-        }
-        fn_824651F0(*(unsigned int *)(iVar4 + 8),
-                          (unsigned __int64)*(unsigned int *)(iVar4 + 0x2c) * 0x28 +
-                          (unsigned __int64)*(unsigned int *)(iVar4 + 0x1c) + 0x20);
-        *(unsigned int *)(param_1 + 0x7c) = lbl_831C6B8C;
-        fn_8246F9F0(param_1,param_1 + 0xa4);
-        piVar2 = *(int **)(param_1 + 0x444);
-        if (*piVar2 != 3) {
-          *piVar2 = 3;
-          fn_82672C20(piVar2[1],0xffffffff821bc39c,0,0);
-        }
-        uVar6 = 1;
-      }
-      fn_82469038(*(unsigned int *)(param_1 + 0x418),uVar6);
-      goto LAB_8246f538;
-    }
-LAB_8246f430:
-    if (*(int *)(param_1 + 0x460) == 0) {
-LAB_8246f474:
-      if ((*(int *)(param_1 + 0x454) != 4) || (iVar4 == 0)) goto LAB_8246f538;
-      iVar4 = *(int *)(param_1 + 0x14);
-      if ((iVar4 == 2) || (iVar4 == 4)) {
-        fn_8246FD00(param_1);
-        iVar4 = *(int *)(param_1 + 8);
-        fn_82460540(iVar4);
-        fn_82460C90(iVar4,*(unsigned int *)(iVar4 + 0x28));
-        uVar6 = 4;
-        goto LAB_8246f4f4;
-      }
-      if (iVar4 != 3) goto LAB_8246f538;
-      fn_8246FD00(param_1);
-      uVar6 = 4;
-    }
-    else {
-      if (*(int *)(param_1 + 0x14) != 4) {
-        if ((*(int *)(param_1 + 0x460) != 0) && (*(int *)(param_1 + 0x14) == 3)) {
-          uVar6 = 3;
-          goto LAB_8246f4f0;
-        }
-        goto LAB_8246f474;
-      }
-      uVar6 = 3;
-    }
-    fn_82470E58(param_1,uVar6);
-  }
-LAB_8246f538:
-  *(unsigned int *)(param_1 + 0x448) = lbl_831C6B88;
-  *(unsigned int *)(param_1 + 0x450) = 0;
-  *(unsigned int *)(param_1 + 0x45c) = 0;
-  *(unsigned int *)(param_1 + 0x460) = 0;
-  *(unsigned int *)(param_1 + 0x430) = 0;
-  *(unsigned int *)(param_1 + 0x434) = 0;
-  return;
 }
 
+static __forceinline void PlayItem(Carousel_8246F0F8 *carousel, int index)
+{
+    fn_824651F0(carousel->sounds, &carousel->first[index].sound);
+}
+
+static __forceinline void SetColour(Indicator_8246F0F8 *indicator, int colour, const char *method)
+{
+    if (indicator->colour != colour) {
+        indicator->colour = colour;
+        fn_82672C20(indicator->movie, method, 0, 0);
+    }
+}
+
+void fn_8246F0F8(Page_8246F0F8 *self)
+{
+    int raised = self->raised;
+    unsigned int hands;
+
+    if (raised == 0 && self->swipe == 0 && self->push == 0 && self->confirm == 0 && self->cancel == 0) {
+        return;
+    }
+    if (self->holdTime < -0.001f) {
+        return;
+    }
+    if (self->holdTime > 0.001f) {
+        return;
+    }
+    hands = self->hands;
+    switch (self->state) {
+    case 11:
+        if (self->confirm != 0) {
+            if (self->actionTimer == 0.0f) {
+                fn_824651F0(self->sounds, &self->confirmSound);
+                self->actionTimer = lbl_831C6B70.confirmDelay;
+                if (self->tutorial != 0) {
+                    fn_8228DD18(self->tutorial);
+                }
+            }
+        } else if (self->cancel != 0) {
+            StopMusic(self->sounds, &self->music);
+            if (self->tutorial != 0) {
+                fn_8228DD18(self->tutorial);
+            }
+            fn_8245FE80(self->menu);
+        }
+        break;
+    case 7:
+        if (self->confirm != 0) {
+            if (self->actionTimer == 0.0f) {
+                fn_824651F0(self->sounds, &self->backSound);
+                self->actionTimer = lbl_831C6B70.backDelay;
+                if (self->tutorial != 0) {
+                    fn_8228DD18(self->tutorial);
+                }
+            }
+        } else if (self->cancel != 0) {
+            if (self->tutorial != 0) {
+                fn_8228DD18(self->tutorial);
+            }
+            fn_8245FE80(self->menu);
+        }
+        break;
+    case 3:
+        if (self->swipe != 0 && self->side == 4) {
+            if (!(self->swipeTimer > 0.0f)) {
+                Carousel_8246F0F8 *carousel = self->carousel;
+
+                if (carousel->mode == 2) {
+                    carousel->blue =
+                        (unsigned int)(carousel->blue + 1) % (carousel->last - carousel->first - 1);
+                    carousel->delay = lbl_831C6B70.carouselDelay;
+                }
+                fn_824651F0(carousel->sounds, &carousel->first[carousel->blue].sound);
+                self->swipeTimer = lbl_831C6B70.swipeDelay;
+                fn_8246F9F0(self, self->handles);
+                SetColour(self->indicator, 4, "_root.setBlue");
+                fn_82469038(self->avatars, 2);
+            }
+        } else if (self->swipe != 0 && self->side == 3) {
+            if (!(self->swipeTimer > 0.0f)) {
+                Carousel_8246F0F8 *carousel = self->carousel;
+
+                if (carousel->mode == 2) {
+                    carousel->red =
+                        (unsigned int)(carousel->red + 1) % (carousel->last - carousel->first - 1);
+                    carousel->delay = lbl_831C6B70.carouselDelay;
+                }
+                fn_824651F0(carousel->sounds, &carousel->first[carousel->red].sound);
+                self->swipeTimer = lbl_831C6B70.swipeDelay;
+                fn_8246F9F0(self, self->handles);
+                SetColour(self->indicator, 3, "_root.setRed");
+                fn_82469038(self->avatars, 1);
+            }
+        } else if (self->push != 0 && self->side == 4) {
+            fn_82470E58(self, 3);
+        } else if (self->push != 0 && self->side == 3) {
+            fn_82460610(self->menu, 3);
+        } else if (hands == 4 && raised != 0) {
+            if (self->side == 2 || self->side == 4) {
+                Menu_8246F0F8 *menu;
+
+                fn_8246FD00(self);
+                menu = self->menu;
+                fn_82460540(menu);
+                fn_82460C90(menu, menu->selection);
+                fn_82460610(menu, 4);
+            } else if (self->side == 3) {
+                fn_8246FD00(self);
+                fn_82470E58(self, 4);
+            }
+        }
+        break;
+    case 0:
+        if (hands == 4 && raised != 0) {
+            fn_82460610(self->menu, 1);
+        } else if (self->push != 0) {
+            StopMusic(self->sounds, &self->music);
+            fn_8245FE80(self->menu);
+        }
+        break;
+    }
+    self->holdTime = lbl_831C6B70.holdReset;
+    self->raised = 0;
+    self->swipe = 0;
+    self->push = 0;
+    self->confirm = 0;
+    self->cancel = 0;
+}

@@ -1,51 +1,61 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_82696330();
-extern int fn_826A1CC8();
-extern int fn_826B1688();
-extern int fn_826C35B8();
-extern int fn_82720700();
-extern unsigned int lbl_820131F8;
-extern unsigned int lbl_820131FC;
-extern unsigned int lbl_82013278;
-extern unsigned int lbl_820132D0;
-extern unsigned int uStack_38;
+typedef struct Value_8274BA80 {
+    unsigned char type;
+    char pad1[7];
+    union {
+        double number;
+        void *function;
+    } data; /* 0x08 */
+} Value_8274BA80;
 
+typedef struct PropFlags_8274BA80 {
+    unsigned char flags;
+} PropFlags_8274BA80;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct FunctionEntry_8274BA80 {
+    const char *name;
+    void *function;
+} FunctionEntry_8274BA80;
 
-unsigned int * fn_8274BA80(unsigned int *param_1,unsigned __int64 param_2)
+typedef struct Object_8274BA80 {
+    void *vt;
+    char pad4[0xc];
+    void *vt10; /* 0x10 */
+} Object_8274BA80;
 
+extern void fn_826C0C68(void);
+extern void fn_826C35B8(Object_8274BA80 *self, void *env, void (*constructor)(void));
+extern void fn_82720700(void *env, void *prototype);
+extern void fn_826B1688(void *prototype, void *env, void *functions, int flags);
+extern void fn_826A1CC8(void *prototype, void *env, const char *name, Value_8274BA80 *value,
+                        PropFlags_8274BA80 *flags);
+extern void fn_82696330(Value_8274BA80 *value);
+extern char lbl_82013240[];
+extern char lbl_82013278[];
+extern char lbl_820132D0[];
+extern FunctionEntry_8274BA80 lbl_820131F8[];
+
+static __forceinline void Init_8274BA80(void *prototype, void *env)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [8];
-  unsigned int uStack_38;
-  
-  fn_826C35B8(param_1,param_2,0xffffffff826c0c68);
-  *param_1 = &lbl_820132D0;
-  puVar4 = param_1 + 4;
-  param_1[4] = &lbl_82013278;
-  fn_82720700(param_2,puVar4);
-  fn_826B1688(puVar4,param_2,0xffffffff82013240,7);
-  iVar3 = 0;
-  if (lbl_820131F8 != 0) {
-    iVar2 = 0;
-    iVar1 = lbl_820131F8;
-    do {
-      auStack_50[0] = 7;
-      auStack_40[0] = 4;
-      uStack_38 = *(unsigned int *)(&lbl_820131FC + iVar2);
-      fn_826A1CC8(puVar4,param_2,iVar1,auStack_40,auStack_50);
-      fn_82696330(auStack_40);
-      iVar3 = iVar3 + 1;
-      iVar2 = iVar3 * 8;
-      iVar1 = *(int *)(&lbl_820131F8 + iVar2);
-    } while (iVar1 != 0);
-  }
-  return param_1;
+    int i;
+
+    fn_826B1688(prototype, env, lbl_82013240, 7);
+    for (i = 0; lbl_820131F8[i].name != 0; i++) {
+        Value_8274BA80 value;
+        PropFlags_8274BA80 flags;
+        flags.flags = 7;
+        value.type = 4;
+        value.data.function = lbl_820131F8[i].function;
+        fn_826A1CC8(prototype, env, lbl_820131F8[i].name, &value, &flags);
+        fn_82696330(&value);
+    }
 }
 
+Object_8274BA80 *fn_8274BA80(Object_8274BA80 *self, void *env)
+{
+    fn_826C35B8(self, env, fn_826C0C68);
+    self->vt = lbl_820132D0;
+    self->vt10 = lbl_82013278;
+    fn_82720700(env, &self->vt10);
+    Init_8274BA80(&self->vt10, env);
+    return self;
+}

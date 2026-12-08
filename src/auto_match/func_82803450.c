@@ -1,95 +1,45 @@
 #include "xdk/vectorintrinsics.h"
 
-void fn_82803450(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
-{
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0;
+typedef struct Image_82803450 {
+    char pad[0x10];
+    unsigned int pixels;
+    char pad14[4];
+    unsigned short x;
+    unsigned short y;
+    unsigned short pitch;
+} Image_82803450;
 
-    r28 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (28))));
-    r26 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r21 = r10;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r22 = r9;
-    r31 = (unsigned int)((int)r11 * (int)r28);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (24))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (26))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r30 = (unsigned int)((int)r5 * (int)r28);
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r29 = (unsigned int)((int)r29 * (int)r28);
-    r31 = r31 + r11;
-    r28 = (unsigned int)((int)r27 * (int)r28);
-    r30 = r30 + r11;
-    r29 = r29 + r11;
-    r11 = r28 + r11;
-    r27 = r31 + r10;
-    r25 = r6;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r30 = r30 + r10;
-    r24 = r7;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    r31 = r29 + r10;
-    r11 = r11 + r10;
-    r23 = r8;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r29 = r27 + r9;
-    r10 = r30 + r9;
-    *(unsigned int *)((r26)) = (unsigned int)(r29);
-    r31 = r31 + r9;
-    r11 = r11 + r9;
-    *(unsigned int *)((r25)) = (unsigned int)(r10);
-    *(unsigned int *)((r24)) = (unsigned int)(r31);
-    *(unsigned int *)((r23)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = ((r11 << 3) & 0x00000018u);
-    *(unsigned int *)((r22)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r11 = ((r11 << 3) & 0x00000018u);
-    *(unsigned int *)((r21)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r11 = ((r11 << 3) & 0x00000018u);
-    *(unsigned int *)((r4)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r23)));
-    r11 = ((r11 << 3) & 0x00000018u);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r11 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)((r25)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r11 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)((r24)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r23)));
-    r11 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)((r23)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r22)));
-    *(unsigned int *)(((char *)(r8) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    *(unsigned int *)(((char *)(r7) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    *(unsigned int *)(((char *)(r6) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    *(unsigned int *)(((char *)(r5) + (12))) = (unsigned int)(r11);
-    v0 = *(const __vector4 *)(r8);
-    v0 = __vspltb(v0, 0xf);
-    *(__vector4 *)(r8) = v0;
-    v0 = *(const __vector4 *)(r7);
-    v0 = __vspltb(v0, 0xf);
-    *(__vector4 *)(r7) = v0;
-    v0 = *(const __vector4 *)(r6);
-    v0 = __vspltb(v0, 0xf);
-    *(__vector4 *)(r6) = v0;
-    v0 = *(const __vector4 *)(r5);
-    v0 = __vspltb(v0, 0xf);
-    *(__vector4 *)(r5) = v0;
-    return;
+void fn_82803450(const Image_82803450 *image, const int *rows, unsigned int *p0, unsigned int *p1,
+                 unsigned int *p2, unsigned int *p3, unsigned int *s0, unsigned int *s1, unsigned int *s2,
+                 unsigned int *s3, __vector4 *v0, __vector4 *v1, __vector4 *v2, __vector4 *v3)
+{
+    unsigned int pitch = image->pitch;
+    unsigned int n0 = rows[0];
+    unsigned int n1 = rows[1];
+    unsigned int n2 = rows[2];
+    unsigned int x = image->x;
+    unsigned int n3 = rows[3];
+    unsigned int y = image->y;
+    unsigned int base = image->pixels;
+
+    *p0 = n0 * pitch + x + y + base;
+    *p1 = n1 * pitch + x + y + base;
+    *p2 = n2 * pitch + x + y + base;
+    *p3 = n3 * pitch + x + y + base;
+    *s0 = (*p0 & 3) << 3;
+    *s1 = (*p1 & 3) << 3;
+    *s2 = (*p2 & 3) << 3;
+    *s3 = (*p3 & 3) << 3;
+    *p0 &= ~3u;
+    *p1 &= ~3u;
+    *p2 &= ~3u;
+    *p3 &= ~3u;
+    v0->vector4_u32[3] = *s0;
+    v1->vector4_u32[3] = *s1;
+    v2->vector4_u32[3] = *s2;
+    v3->vector4_u32[3] = *s3;
+    *v0 = __vspltb(*v0, 15);
+    *v1 = __vspltb(*v1, 15);
+    *v2 = __vspltb(*v2, 15);
+    *v3 = __vspltb(*v3, 15);
 }

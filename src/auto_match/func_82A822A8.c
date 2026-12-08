@@ -1,30 +1,29 @@
-extern int fn_82A84B10();
-extern int fn_82A84B80();
-extern unsigned int lbl_8322344C;
+typedef struct Obj_82A822A8 {
+    int pad[5];
+    unsigned int f14;
+} Obj_82A822A8;
 
+extern Obj_82A822A8 *fn_82A84B10(void);
+extern unsigned char fn_82A84B80(Obj_82A822A8 *obj, unsigned int size, unsigned int ptr, int a, int b);
+extern void fn_82A2A370(int hr);
+extern unsigned char lbl_8322344C;
 
-unsigned __int64 fn_82A822A8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+int fn_82A822A8(int param_1, int param_2, unsigned int param_3, unsigned int param_4)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  char cVar3;
-  
-  if ((lbl_8322344C == '\0') || (iVar2 = fn_82A84B10(), *(int *)(iVar2 + 0x14) == 0)) {
-    uVar1 = 0xffffffff8000ffff;
-  }
-  else if (((param_4 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) < 0x2000)) {
-    uVar1 = 0xffffffff80070057;
-  }
-  else {
-    uVar1 = fn_82A84B10();
-    cVar3 = fn_82A84B80(uVar1,param_3,param_4,param_1,param_2);
-    if (cVar3 != '\0') {
-      return 0;
-    }
-    uVar1 = 0xffffffff80004005;
-  }
-  thunk_FUN_82a2b748(uVar1);
-  return 0x65b;
-}
+    int hr;
 
+    if (lbl_8322344C != 0 && fn_82A84B10()->f14 > 0) {
+        if (param_4 != 0 && param_3 >= 0x2000) {
+            if (fn_82A84B80(fn_82A84B10(), param_3, param_4, param_1, param_2) != 0) {
+                return 0;
+            }
+            hr = 0x80004005;
+        } else {
+            hr = 0x80070057;
+        }
+    } else {
+        hr = 0x8000FFFF;
+    }
+    fn_82A2A370(hr);
+    return 0x65b;
+}

@@ -1,77 +1,61 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SurfaceDesc_825F3C00 {
+    int f00[6];
+    int width;  /* 0x18 */
+    int height; /* 0x1c */
+} SurfaceDesc_825F3C00;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern int fn_82544528();
-extern int fn_8262FEC8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern void fn_8263B758();
-extern int fn_826438C0();
-extern void fn_82A93C18();
-extern void fn_82A93F08();
+typedef struct Surface_825F3C00 {
+    char pad0[0x20];
+    unsigned int address; /* 0x20 */
+} Surface_825F3C00;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Self_825F3C00 {
+    void *vertexShader; /* 0x00 */
+    void *pixelShader;  /* 0x04 */
+    int f08;            /* 0x08 */
+} Self_825F3C00;
 
-void fn_825F3C00(undefined4 *param_1)
+extern char lbl_831BFA10[];
+extern char lbl_832700F0[];
 
+extern void fn_82520158(const char *name, int *handle, int flags);
+extern void *fn_8251F720(int *handle, int flags);
+extern void fn_8251FA58(void *data);
+extern void *fn_82631830(void *data);
+extern void *fn_82631488(void *data);
+extern void *fn_82631BF8(void *decl);
+extern void fn_826438C0(void *shader, int a, void *layout, int *count, int b);
+extern void fn_8262FEC8(void *layout);
+extern Surface_825F3C00 *fn_82544528(void);
+extern void fn_8263B758(Surface_825F3C00 *surface, int level, SurfaceDesc_825F3C00 *desc);
+extern void fn_82A93C18(int, int, int, int, int, int, int, int, int, void *, int, int);
+extern void fn_82A93F08(void *texture, unsigned int address, int b);
+
+void fn_825F3C00(Self_825F3C00 *self)
 {
-  uint uVar1;
-  int iVar3;
-  undefined4 uVar4;
-  undefined8 uVar2;
-  void *pvVar5;
-  int in_stack_ffffff38;
-  int in_stack_ffffff3c;
-  int in_stack_ffffff40;
-  int in_stack_ffffff44;
-  undefined1 auStack_60 [4];
-  undefined4 auStack_5c [3];
-  undefined1 auStack_50 [24];
-  uint uStack_38;
-  uint uStack_34;
-  
-  fn_82520158(0xffffffff821ca3c4,auStack_60,0);
-  fn_82520158(0xffffffff821ca3e0,auStack_5c,0);
-  iVar3 = fn_8251F720(auStack_60,0);
-  uVar4 = fn_82631830();
-  *param_1 = uVar4;
-  fn_8251FA58(iVar3);
-  iVar3 = fn_8251F720(auStack_5c,0);
-  uVar4 = fn_82631488();
-  param_1[1] = uVar4;
-  fn_8251FA58(iVar3);
-  auStack_5c[0] = 8;
-  uVar2 = fn_82631BF8(0xffffffff831bfa10);
-  fn_826438C0(*param_1,0,uVar2,auStack_5c,0);
-  iVar3 = fn_8262FEC8((void *)uVar2);
-  pvVar5 = (void *)fn_82544528(iVar3);
-  fn_8263B758(pvVar5,0,auStack_50);
-  uVar1 = *(uint *)((int)pvVar5 + 0x20);
-  fn_82A93C18(uStack_38,uStack_34,1,0,0x18280186,0,0,0,in_stack_ffffff38,in_stack_ffffff3c,
-              in_stack_ffffff40,in_stack_ffffff44);
-  fn_82A93F08(-0x7cd8ff10,uVar1 & 0xfffff000,0);
-  param_1[2] = 0;
-  return;
+    int handles[2];
+    void *data;
+    void *layout;
+    Surface_825F3C00 *surface;
+    SurfaceDesc_825F3C00 desc;
+    unsigned int address;
+
+    fn_82520158("fxGhostBlocksVertexShader", &handles[0], 0);
+    fn_82520158("fxGhostBlocksPixelShader", &handles[1], 0);
+    data = fn_8251F720(&handles[0], 0);
+    self->vertexShader = fn_82631830(data);
+    fn_8251FA58(data);
+    data = fn_8251F720(&handles[1], 0);
+    self->pixelShader = fn_82631488(data);
+    fn_8251FA58(data);
+    handles[1] = 8;
+    layout = fn_82631BF8(lbl_831BFA10);
+    fn_826438C0(self->vertexShader, 0, layout, &handles[1], 0);
+    fn_8262FEC8(layout);
+    surface = fn_82544528();
+    fn_8263B758(surface, 0, &desc);
+    address = surface->address & 0xfffff000;
+    fn_82A93C18(desc.width, desc.height, 1, 0, 0x18280186, 0, 0, 0, desc.width * 4, lbl_832700F0, 0, 0);
+    fn_82A93F08(lbl_832700F0, address, 0);
+    self->f08 = 0;
 }

@@ -1,42 +1,17 @@
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_825174B8();
-extern int fn_828BAB98();
-extern int fn_828BACE8();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
-extern int fn_828EA268();
-extern unsigned int iStack_34;
-
-
-unsigned __int64 fn_828BB708(unsigned __int64 param_1,int param_2,unsigned __int64 param_3)
-
-{
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int auStack_40;
-  unsigned char auStack_38 [4];
-  int iStack_34;
-  
-  uVar1 = fn_828EA268((unsigned __int64)*(unsigned int *)(param_2 + 0x100) - 1);
-  iVar2 = fn_828E9DA8(param_3);
-  iVar3 = fn_828E9D90(param_3);
-  if (iVar2 - iVar3 < (int)uVar1) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = fn_828E9FF8(param_3,uVar1);
-  }
-  auStack_40 = **(unsigned int **)(param_2 + 0xfc);
-  fn_828BAB98(&auStack_40,uVar1);
-  fn_828BACE8(auStack_38,param_3);
-  fn_825174B8(param_1,(unsigned __int64)auStack_40 + 0x28,auStack_38);
-  if (iStack_34 != 0) {
-    fn_822315A0();
-  }
-  return param_1;
+extern int fn_828EA268(int); extern int fn_828E9DA8(void *); extern int fn_828E9D90(void *); extern int fn_828E9FF8(void *, int);
+extern void fn_828BAB98(void *, int); extern void fn_828BACE8(void *, void *); extern void *fn_825174B8(void *, int, void *); extern void fn_822315A0(void *);
+typedef struct S_828BB708 { int a; void *b; } S_828BB708;
+typedef struct O_828BB708 { char pad[0xfc]; int *tab; int n; } O_828BB708;
+void *fn_828BB708(void *out, O_828BB708 *o, void *r) {
+  int c, hi, lo, it; S_828BB708 s;
+  c = fn_828EA268(o->n - 1);
+  hi = fn_828E9DA8(r);
+  lo = fn_828E9D90(r);
+  if (c <= hi - lo) c = fn_828E9FF8(r, c); else c = 0;
+  it = *o->tab;
+  fn_828BAB98(&it, c);
+  fn_828BACE8(&s, r);
+  fn_825174B8(out, it + 0x28, &s);
+  if (s.b != 0) fn_822315A0(s.b);
+  return out;
 }
-

@@ -1,51 +1,42 @@
-#define true 1
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern int fn_826E7800();
-extern int fn_826E94D0();
-extern int fn_82F68CC0();
-extern unsigned int iStack_44;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
+typedef struct V_826E95F8 { void *a; unsigned b; int c; } V_826E95F8;
+typedef struct O_826E95F8 {
+  char pad0[0x15]; unsigned char m15; char pad16[0x16]; int m2c; int m30; char pad34[8]; unsigned char *m3c;
+} O_826E95F8;
+extern void *memcpy(void *, const void *, unsigned);
+extern void *fn_8267B890(void *, int, int);
+extern void fn_8267BE38(void *);
+extern void fn_826E7800(O_826E95F8 *, int);
+extern void fn_826E94D0(V_826E95F8 *, unsigned char *);
 
-
-unsigned __int64 fn_826E95F8(int param_1,unsigned __int64 param_2)
-
+void *fn_826E95F8(O_826E95F8 *s, void *heap)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  char acStack_50;
-  struct { unsigned int first; int second; } stack_pair_48;
-
-  unsigned int uStack_40;
-  
-  stack_pair_48.first = 0;
-  stack_pair_48.second = 0;
-  uStack_40 = 0;
-  *(unsigned char *)(param_1 + 0x15) = 0;
-  while( true ) {
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 1) {
-      fn_826E7800(param_1,1);
-    }
-    acStack_50 = *(char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-    if (acStack_50 == '\0') break;
-    fn_826E94D0(&stack_pair_48.first,&acStack_50);
+  V_826E95F8 v;
+  unsigned char c;
+  void *r;
+  void *src;
+  unsigned n;
+  v.a = 0;
+  v.b = 0;
+  v.c = 0;
+  s->m15 = 0;
+  for (;;) {
+    s->m15 = 0;
+    if (s->m30 - s->m2c < 1) fn_826E7800(s, 1);
+    c = s->m3c[s->m2c];
+    s->m2c = s->m2c + 1;
+    if (c == 0) break;
+    fn_826E94D0(&v, &c);
   }
-  acStack_50 = '\0';
-  fn_826E94D0(&stack_pair_48.first,&acStack_50);
-  iVar2 = stack_pair_48.second;
-  uVar1 = stack_pair_48.first;
-  if (stack_pair_48.second == 0) {
-    uVar3 = 0;
+  c = 0;
+  fn_826E94D0(&v, &c);
+  src = v.a;
+  n = v.b;
+  if (n == 0) {
+    r = 0;
+  } else {
+    r = fn_8267B890(heap, n, 0);
+    memcpy(r, src, n);
   }
-  else {
-    uVar3 = fn_8267B890(param_2,stack_pair_48.second,0);
-    fn_82F68CC0(uVar3,uVar1,iVar2);
-  }
-  fn_8267BE38(uVar1);
-  return uVar3;
+  fn_8267BE38(src);
+  return r;
 }
-

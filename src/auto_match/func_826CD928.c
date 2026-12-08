@@ -1,23 +1,17 @@
-extern int fn_826824B0();
+typedef struct { int pad[2]; unsigned refs; } Obj_826CD928;
+typedef struct { int pad[5]; Obj_826CD928 *p; } Holder_826CD928;
+extern void fn_826824B0(Obj_826CD928 *);
 
-
-unsigned int * fn_826CD928(unsigned int *param_1,int param_2,int param_3)
-
+Obj_826CD928 **fn_826CD928(Obj_826CD928 **out, Holder_826CD928 *h, Obj_826CD928 *n)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_2 + 0x14);
-  if (iVar1 != 0) {
-    *(unsigned int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1U & 0x8fffffff;
-  }
-  *param_1 = *(unsigned int *)(param_2 + 0x14);
-  if (param_3 != 0) {
-    *(unsigned int *)(param_3 + 8) = *(int *)(param_3 + 8) + 1U & 0x8fffffff;
-  }
-  if (*(int *)(param_2 + 0x14) != 0) {
-    fn_826824B0();
-  }
-  *(int *)(param_2 + 0x14) = param_3;
-  return param_1;
+    Obj_826CD928 *old = h->p;
+    if (old != 0)
+        old->refs = (old->refs + 1) & 0x8fffffff;
+    *out = h->p;
+    if (n != 0)
+        n->refs = (n->refs + 1) & 0x8fffffff;
+    if (h->p != 0)
+        fn_826824B0(h->p);
+    h->p = n;
+    return out;
 }
-

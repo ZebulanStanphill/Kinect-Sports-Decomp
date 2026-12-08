@@ -1,142 +1,187 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_82281308();
-extern int fn_82284118();
-extern int fn_822C5B18();
-extern void fn_82359C18();
-extern int fn_824816F0();
-extern int fn_82483238();
-extern int fn_82483488();
-extern int fn_82483570();
-extern void fn_824C1BF8();
-extern void fn_8265C9E0();
-extern unsigned int fn_828647D8();
-extern void fn_82864898();
-extern int fn_82864988();
-extern int fn_82A1EFC0();
-extern int fn_82BA02A8();
-extern unsigned int lbl_821A8C90;
-extern int memcpy();
+typedef struct Name {
+    char buf[40];
+} Name;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Handle {
+    void *ptr;
+} Handle;
 
-undefined4 *
-fn_8247E810(undefined4 *param_1,int *param_2,undefined4 param_3,undefined8 param_4,
-           undefined4 param_5)
+typedef struct Ref {
+    int words[6];
+} Ref;
 
+typedef struct Config {
+    int words[9];
+    Handle handle;
+    int words2[2];
+} Config;
+
+typedef struct Target {
+    int m0;
+    int value;
+} Target;
+
+void *fn_8265C9E0(unsigned int size);
+void fn_822C5B18(Ref *dst, Ref *src);
+void fn_82359C18(Ref *ref);
+void fn_824C1BF8(void *block);
+void *fn_82281308(void *mem, int a, void *owner, int b, int c, int d, Ref *ref, int e);
+void *fn_82284118(void *mem, Handle *handle, int flag);
+int fn_828647D8(Name *name);
+void fn_82864898(Name *name);
+Name *fn_82864988(Name *name, const char *text);
+void XMemSet(void *dst, int value, unsigned int size);
+void fn_824816F0(void);
+void fn_82BA02A8(void);
+void fn_82483238(void);
+void fn_82483488(void);
+void fn_82483570(void);
+extern void *lbl_821A8C90[];
+/* a second delegate vtable; the linker folds it into lbl_821A8C90 */
+extern void *DelegateVtbl_821A8C90[];
+
+typedef struct Frontend_8247E810 {
+    void **m0;
+    struct Frontend_8247E810 *m4;
+    void (*m8)(void);
+    void (*mc)(void);
+    void (*m10)(void);
+    void *m14;
+    Config cfg;
+    Target *m48;
+    int m4c;
+    int m50;
+    int m54;
+    int m58;
+    int m5c;
+    int m60;
+    int m64[4];
+    int m74;
+    int m78;
+    int m7c;
+    int m80;
+    int m84;
+    Ref m88;
+    int ma0;
+    int ma4;
+    int ma8;
+    int mac;
+    int mb0;
+    int mb4;
+    int mb8;
+    int mbc;
+    int mc0;
+    int mc4;
+    void *mc8;
+    int pad_cc[3];
+    void **md8;
+    struct Frontend_8247E810 *mdc;
+    void (*me0)(void);
+    void (*me4)(void);
+    void (*me8)(void);
+    int mec;
+    int mf0;
+    int mf4;
+    int mf8;
+    int mfc;
+    int m100;
+    float m104;
+    int m108;
+    int m10c;
+    int m110;
+    char m114[0x428];
+    char m53c[0x428];
+    int m964;
+} Frontend_8247E810;
+
+Frontend_8247E810 *fn_8247E810(Frontend_8247E810 *self, Config *cfg, Target *target, Ref *ref, int p5)
 {
-  int lVar1;
-  int uVar2;
-  undefined4 uVar4;
-  uint uVar3;
-  int iVar5;
-  uint uVar6;
-  int *piVar7;
-  undefined1 auStack_60 [40];
-  
-  param_1[5] = 0;
-  *param_1 = &lbl_821A8C90;
-  memcpy(param_1 + 6,param_2,0x30);
-  param_1[0x12] = param_3;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0;
-  param_1[0x1d] = 0;
-  param_1[0x1e] = 0;
-  param_1[0x1f] = 0;
-  param_1[0x20] = 0;
-  param_1[0x21] = 0;
-  fn_822C5B18(param_1 + 0x22,param_4);
-  param_1[0x28] = param_5;
-  param_1[0x29] = 0;
-  param_1[0x2a] = 0;
-  param_1[0x2d] = 0;
-  param_1[0x2e] = 0;
-  param_1[0x2f] = 0;
-  param_1[0x30] = 0;
-  param_1[0x31] = 0;
-  param_1[0x36] = &lbl_821A8C90;
-  param_1[0x41] = 0;
-  param_1[0x3b] = 0;
-  param_1[0x3c] = 0;
-  param_1[0x3d] = 1;
-  param_1[0x3e] = 0;
-  param_1[0x3f] = 0;
-  param_1[0x40] = 0;
-  fn_824C1BF8(param_1 + 0x45);
-  fn_824C1BF8(param_1 + 0x14f);
-  param_1[0x259] = 0;
-  param_1[0x2b] = 0;
-  param_1[1] = param_1;
-  param_1[0x2c] = 0;
-  piVar7 = (int *)(param_1[0x12] + 4);
-  param_1[2] = fn_824816F0;
-  param_1[3] = fn_82BA02A8;
-  param_1[4] = fn_82BA02A8;
-  if ((piVar7 == (int *)0x0) || (*piVar7 == 0)) {
-    *piVar7 = *param_2;
-  }
-  lVar1 = 0x68;
-  fn_8265C9E0(0x68);
-  if (lVar1 == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = param_1[0x28];
-    uVar2 = fn_822C5B18(auStack_60,param_1 + 0x22);
-    uVar4 = fn_82281308(lVar1,0,param_1,1,0,0,uVar2,uVar4);
-  }
-  param_1[5] = uVar4;
-  fn_82A1EFC0(param_1 + 0x19,0,0x10);
-  if ((param_1 + 0xf != (int *)0x0) && (param_1[0xf] != 0)) {
-    uVar3 = 0xd44;
-    fn_8265C9E0(0xd44);
-    if ((uVar3 & 0xffffffff) == 0) {
-      uVar4 = 0;
+    int ok;
+    void *mem;
+
+    self->m14 = 0;
+    self->m0 = lbl_821A8C90;
+    memcpy(&self->cfg, cfg, sizeof(Config));
+    self->m48 = target;
+    self->m4c = 0;
+    self->m50 = 0;
+    self->m54 = 0;
+    self->m58 = 0;
+    self->m5c = 0;
+    self->m60 = 0;
+    self->m74 = 0;
+    self->m78 = 0;
+    self->m7c = 0;
+    self->m80 = 0;
+    self->m84 = 0;
+    fn_822C5B18(&self->m88, ref);
+    self->ma0 = p5;
+    self->ma4 = 0;
+    self->ma8 = 0;
+    self->mb4 = 0;
+    self->mb8 = 0;
+    self->mbc = 0;
+    self->mc0 = 0;
+    self->mc4 = 0;
+    self->md8 = DelegateVtbl_821A8C90;
+    self->m104 = 0.0f;
+    self->mec = 0;
+    self->mf0 = 0;
+    self->mf4 = 1;
+    self->mf8 = 0;
+    self->mfc = 0;
+    self->m100 = 0;
+    fn_824C1BF8(self->m114);
+    fn_824C1BF8(self->m53c);
+    self->m964 = 0;
+    self->mac = 0;
+    self->m4 = self;
+    self->mb0 = 0;
+    self->m8 = fn_824816F0;
+    self->mc = fn_82BA02A8;
+    self->m10 = fn_82BA02A8;
+    {
+        int *value = &self->m48->value;
+        ok = 0;
+        if (value != 0)
+            ok = *value != 0;
+        if (!ok)
+            *value = cfg->words[0];
     }
-    else {
-      uVar4 = fn_82284118();
+    mem = fn_8265C9E0(0x68);
+    if (mem != 0) {
+        Ref copy;
+        int extra = self->ma0;
+        fn_822C5B18(&copy, &self->m88);
+        mem = fn_82281308(mem, 0, self, 1, 0, 0, &copy, extra);
+    } else {
+        mem = 0;
     }
-    param_1[0x32] = uVar4;
-  }
-  param_1[0x37] = param_1;
-  param_1[0x38] = fn_82483238;
-  param_1[0x39] = fn_82483488;
-  param_1[0x3a] = fn_82483570;
-  iVar5 = fn_82864988(auStack_60,0xffffffff821a7cd8);
-  uVar6 = fn_828647D8(iVar5);
-  param_1[0x42] = uVar6;
-  fn_82864898(auStack_60);
-  iVar5 = fn_82864988(auStack_60,0xffffffff821a7cfc);
-  uVar6 = fn_828647D8(iVar5);
-  param_1[0x43] = uVar6;
-  fn_82864898(auStack_60);
-  iVar5 = fn_82864988(auStack_60,0xffffffff821bd744);
-  uVar6 = fn_828647D8(iVar5);
-  param_1[0x44] = uVar6;
-  fn_82864898(auStack_60);
-  fn_82359C18((void *)param_4);
-  return param_1;
+    self->m14 = mem;
+    XMemSet(self->m64, 0, sizeof(self->m64));
+    ok = 0;
+    if (&self->cfg.handle != 0)
+        ok = self->cfg.handle.ptr != 0;
+    if (ok) {
+        mem = fn_8265C9E0(0xd44);
+        self->mc8 = mem ? fn_82284118(mem, &self->cfg.handle, 2) : 0;
+    }
+    self->mdc = self;
+    self->me0 = fn_82483238;
+    self->me4 = fn_82483488;
+    self->me8 = fn_82483570;
+    {
+        Name name;
+
+        self->m108 = fn_828647D8(fn_82864988(&name, "Play_sfx_ui_frontend_select_fadein"));
+        fn_82864898(&name);
+        self->m10c = fn_828647D8(fn_82864988(&name, "Stop_sfx_ui_frontend_select_fadein"));
+        fn_82864898(&name);
+        self->m110 = fn_828647D8(fn_82864988(&name, "Play_sfx_ui_live_guest_join"));
+        fn_82864898(&name);
+    }
+    fn_82359C18(ref);
+    return self;
 }

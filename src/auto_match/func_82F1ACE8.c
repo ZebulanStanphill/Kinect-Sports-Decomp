@@ -1,89 +1,71 @@
-unsigned __int64 fn_82F1ACE8(int param_1,unsigned __int64 param_2,int param_3,unsigned int param_4)
+typedef struct Decoder_82F1ACE8 {
+    char unknown000[0x2d0];
+    int widthInMacroblocks;  /* 0x2d0 */
+    int heightInMacroblocks; /* 0x2d4 */
+    char unknown2D8[0x600];
+    int *rowStartsSlice; /* 0x8d8 */
+    char unknown8DC[0x114];
+    short *lumaFlags; /* 0x9f0 */
+    int unknown9F4;
+    short *chromaFlags; /* 0x9f8 */
+} Decoder_82F1ACE8;
 
+int fn_82F1ACE8(Decoder_82F1ACE8 *decoder, int mbX, int mbY, int block)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  short *psVar12;
-  __int64 lVar13;
-  
-  iVar6 = (int)param_2;
-  if ((int)param_4 < 4) {
-    uVar1 = *(unsigned int *)(param_1 + 0x2d0);
-    iVar2 = *(int *)(param_1 + 0x9f0);
-    uVar7 = (unsigned __int64)param_4 & 1;
-    lVar9 = (param_2 & 0x7fffffff) * 2;
-    lVar13 = (__int64)(int)((param_4 & 2) + param_3 * 4) * (__int64)(int)uVar1 + uVar7 + lVar9;
-    iVar5 = (int)lVar13 * 2;
-    iVar3 = iVar5 + iVar2;
-    if (*(short *)(iVar5 + iVar2) == 0x4000) {
-      uVar4 = (unsigned __int64)uVar1 & 0x7fffffff;
-      if ((uVar7 + lVar9 == 0) || (lVar9 = 1, *(short *)(iVar3 + -2) != 0x4000)) {
-        lVar9 = 0;
-      }
-      uVar10 = lVar9 << 1 | 1;
-      if (((param_3 != 0) && (*(int *)(*(int *)(param_1 + 0x8d8) + param_3 * 4) == 0)) ||
-         (1 < (int)param_4)) {
-        uVar10 = (unsigned __int64)
-                 LZCOUNT(*(unsigned short *)((int)((lVar13 + uVar4 * -2 & 0xffffffff) << 1) + iVar2) -
-                         0x4000) >> 3 & 4 | uVar10;
-      }
-      if (((int)uVar10 != 7) ||
-         (lVar9 = 1,
-         *(short *)((int)(((lVar13 + uVar4 * -2) - 1 & 0xffffffff) << 1) + iVar2) != 0x4000)) {
-        lVar9 = 0;
-      }
-      if ((((int)(uVar1 - 1) <= iVar6) && ((int)uVar7 != 0)) ||
-         (lVar8 = 1, *(short *)(iVar3 + 2) != 0x4000)) {
-        lVar8 = 0;
-      }
-      if (((*(int *)(param_1 + 0x2d4) + -1 <= param_3) && ((param_4 & 2) != 0)) ||
-         (lVar11 = 1, *(short *)((int)((uVar4 * 2 + lVar13 & 0xffffffff) << 1) + iVar2) != 0x4000))
-      {
-        lVar11 = 0;
-      }
-      return lVar11 << 5 | lVar8 << 4 | lVar9 << 3 | uVar10;
-    }
-  }
-  else {
-    uVar1 = *(unsigned int *)(param_1 + 0x2d0);
-    iVar2 = *(int *)(param_1 + 0x9f8);
-    lVar9 = (__int64)(int)uVar1 * (__int64)param_3 + param_2;
-    iVar5 = (int)lVar9 * 2;
-    iVar3 = iVar5 + iVar2;
-    if (*(short *)(iVar5 + iVar2) == 0x4000) {
-      uVar7 = 1;
-      if ((iVar6 != 0) && (*(short *)(iVar3 + -2) == 0x4000)) {
-        uVar7 = 3;
-      }
-      if ((param_3 != 0) && (*(int *)(*(int *)(param_1 + 0x8d8) + param_3 * 4) == 0)) {
-        psVar12 = (short *)((int)((lVar9 - (unsigned __int64)uVar1 & 0xffffffff) << 1) + iVar2);
-        if (*psVar12 == 0x4000) {
-          uVar7 = uVar7 | 4;
-        }
-        if ((iVar6 != 0) && (psVar12[-1] == 0x4000)) {
-          uVar7 = uVar7 | 8;
-        }
-      }
-      if (((int)(uVar1 - 1) <= iVar6) || (lVar13 = 1, *(short *)(iVar3 + 2) != 0x4000)) {
-        lVar13 = 0;
-      }
-      if ((*(int *)(param_1 + 0x2d4) + -1 <= param_3) ||
-         (lVar8 = 1,
-         *(short *)((int)(((unsigned __int64)uVar1 + lVar9 & 0xffffffff) << 1) + iVar2) != 0x4000)) {
-        lVar8 = 0;
-      }
-      return lVar8 << 5 | lVar13 << 4 | uVar7;
-    }
-  }
-  return 0;
-}
+    if (block < 4) {
+        int stride = decoder->widthInMacroblocks;
+        short *flags = decoder->lumaFlags;
+        int index;
+        short *current;
+        int stride2;
+        int mask;
 
+        index = ((block & 2) + mbY * 4) * stride + (block & 1) + mbX * 2;
+        current = &flags[index];
+        if (*current == 0x4000) {
+            stride2 = stride * 2;
+            mask = ((((block & 1) + mbX * 2) != 0 && current[-1] == 0x4000) << 1) | 1;
+            if ((mbY != 0 && decoder->rowStartsSlice[mbY] == 0) || block > 1) {
+                mask = ((flags[index - stride2] == 0x4000) << 2) | mask;
+            }
+            mask = ((mask == 7 && flags[index - stride2 - 1] == 0x4000) << 3) | mask;
+            mask = (((mbX < stride - 1 || (block & 1) == 0) && current[1] == 0x4000) << 4) | mask;
+            mask = (((mbY < decoder->heightInMacroblocks - 1 || (block & 2) == 0) &&
+                     flags[index + stride2] == 0x4000)
+                    << 5) |
+                   mask;
+            return mask;
+        }
+    } else {
+        short *flags = decoder->chromaFlags;
+        int index;
+        short *current;
+        int mask;
+
+        index = decoder->widthInMacroblocks * mbY + mbX;
+        current = &flags[index];
+        if (*current == 0x4000) {
+            mask = 1;
+            if (mbX != 0 && current[-1] == 0x4000) {
+                mask = 3;
+            }
+            if (mbY != 0 && decoder->rowStartsSlice[mbY] == 0) {
+                short *above = &flags[index - decoder->widthInMacroblocks];
+
+                if (*above == 0x4000) {
+                    mask |= 4;
+                }
+                if (mbX != 0 && above[-1] == 0x4000) {
+                    mask |= 8;
+                }
+            }
+            mask = ((mbX < decoder->widthInMacroblocks - 1 && current[1] == 0x4000) << 4) | mask;
+            mask = ((mbY < decoder->heightInMacroblocks - 1 &&
+                     flags[decoder->widthInMacroblocks + index] == 0x4000)
+                    << 5) |
+                   mask;
+            return mask;
+        }
+    }
+    return 0;
+}

@@ -1,80 +1,70 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct ObjVt_82700E40 ObjVt_82700E40;
 
-extern void fn_826CD508();
-extern int fn_826F7A80();
-extern int fn_826FB5B0();
-extern int fn_826FBAE8();
-extern unsigned int lbl_831F12E0;
+typedef struct Obj_82700E40 {
+    ObjVt_82700E40 *vt;
+} Obj_82700E40;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+struct ObjVt_82700E40 {
+    void *pad[49];
+    void (*Update)(Obj_82700E40 *self, void *sub, unsigned char *result,
+                   unsigned char flag, unsigned char *tmp);
+};
 
-extern unsigned int lbl_831F12E1;
+typedef struct Item_82700E40 {
+    int key;
+    Obj_82700E40 *obj;
+} Item_82700E40;
 
-void fn_82700E40(int param_1,uint param_2)
+typedef struct Self_82700E40 {
+    char pad0[0x5c];
+    Item_82700E40 *items;   /* 0x5c */
+    int count;              /* 0x60 */
+    char pad1[0xac8 - 0x64];
+    unsigned char state;    /* 0xac8 */
+    char pad2[3];
+    char sub[4];            /* 0xacc */
+    int ad0;                /* 0xad0 */
+    char pad3[8];
+    int adc;                /* 0xadc */
+} Self_82700E40;
 
+extern void fn_826CD508(void *sub, int a);
+extern Obj_82700E40 *fn_826F7A80(Self_82700E40 *self);
+extern void fn_826FB5B0(void *sub, int a, int b, unsigned char c);
+extern void fn_826FBAE8(void *sub, int a, int b, unsigned char c);
+extern unsigned char lbl_831F12E0;
+extern unsigned char lbl_831F12E1;
+
+void fn_82700E40(Self_82700E40 *self, unsigned char flag)
 {
-  uint uVar1;
-  int *piVar2;
-  int iVar3;
-  uint uVar4;
-  char acStack_50 [16];
-  
-  if ((((param_2 & 0xff) != 0) && ((*(byte *)(param_1 + 0xac8) & 1) != 0)) &&
-     ((*(byte *)(param_1 + 0xac8) & 2) == 0)) {
-    fn_826CD508((void *)(param_1 + 0xacc),0);
-    *(undefined1 *)(param_1 + 0xac8) = 0;
-  }
-  if ((*(byte *)(param_1 + 0xac8) & 1) == 0) {
-    acStack_50[0] = '\0';
-    if ((*(int *)(param_1 + 0xadc) == 0) ||
-       (piVar2 = (int *)fn_826F7A80(param_1), piVar2 == (int *)0x0)) {
-      uVar1 = *(uint *)(param_1 + 0x60);
-      uVar4 = (ulonglong)uVar1;
-      if (0 < (int)uVar1) {
-        iVar3 = uVar1 << 3;
-        do {
-          piVar2 = *(int **)(*(int *)(param_1 + 0x5c) + iVar3 + -4);
-          acStack_50[1] = 0;
-          (**(code **)(*piVar2 + 0xc4))(piVar2,param_1 + 0xacc,acStack_50,param_2,acStack_50 + 1);
-          uVar4 = uVar4 - 1;
-          iVar3 = iVar3 + -8;
-        } while (0 < (longlong)uVar4);
-      }
+    unsigned char res[2];
+    Obj_82700E40 *obj;
+    int i;
+
+    if (flag != 0 && (self->state & 1) != 0 && (self->state & 2) == 0) {
+        fn_826CD508(self->sub, 0);
+        self->state = 0;
     }
-    else {
-      acStack_50[1] = 0;
-      (**(code **)(*piVar2 + 0xc4))(piVar2,param_1 + 0xacc,acStack_50,param_2,acStack_50 + 1);
+    if ((self->state & 1) == 0) {
+        res[0] = 0;
+        if (self->adc != 0 && (obj = fn_826F7A80(self)) != 0) {
+            res[1] = 0;
+            obj->vt->Update(obj, self->sub, &res[0], flag, &res[1]);
+        } else {
+            for (i = self->count; i > 0; i--) {
+                obj = self->items[i - 1].obj;
+                res[1] = 0;
+                obj->vt->Update(obj, self->sub, &res[0], flag, &res[1]);
+            }
+        }
+        if (res[0] != 0) {
+            fn_826FB5B0(self->sub, 0, self->ad0, lbl_831F12E1);
+        } else {
+            fn_826FBAE8(self->sub, 0, self->ad0, lbl_831F12E0);
+        }
+        self->state = 1;
+        if (flag != 0) {
+            self->state = 3;
+        }
     }
-    if (acStack_50[0] == '\0') {
-      fn_826FBAE8(param_1 + 0xacc,0,*(undefined4 *)(param_1 + 0xad0),lbl_831F12E0);
-    }
-    else {
-      fn_826FB5B0(lbl_831F12E1);
-    }
-    *(undefined1 *)(param_1 + 0xac8) = 1;
-    if ((param_2 & 0xff) != 0) {
-      *(undefined1 *)(param_1 + 0xac8) = 3;
-    }
-    return;
-  }
-  return;
 }

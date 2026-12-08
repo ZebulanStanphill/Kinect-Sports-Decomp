@@ -1,63 +1,44 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern __vector4 fn_82F534D8();
-extern int fn_82F59AE8();
-extern __vector4 fn_82F59F48(__vector4, __vector4);
-extern unsigned int lbl_821657F0[];
+typedef struct XMMATRIX {
+    __vector4 r[4];
+} XMMATRIX;
 
-double fn_82F50258(unsigned int r3, unsigned int r4, __vector4 v1)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+extern const __vector4 lbl_821657F0;
+
+extern __vector4 fn_82F59F48(__vector4 a, __vector4 b);
+extern __vector4 fn_82F534D8(float x, float y, float z, float w);
+extern XMMATRIX *fn_82F59AE8(XMMATRIX *result, __vector4 offset, __vector4 rotation);
+
+void fn_82F50258(void *self, __vector4 *points, __vector4 direction)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f31 = 0.0;
-    __vector4 v0, v2, v10, v11, v12, v13, v127;
-    unsigned int ctr = 0;
+    __vector4 axis;
+    __vector4 rotation;
+    __vector4 point;
+    __vector4 x;
+    __vector4 y;
+    __vector4 z;
+    __vector4 result;
+    XMMATRIX transform;
+    int i;
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821657F0;
-    v0 = v1;
-    r10 = ((unsigned int)stack) + (80);
-    r8 = ((unsigned int)stack) + (80);
-    r7 = ((unsigned int)stack) + (240);
-    r11 = (unsigned int)&lbl_821657F0;
-    *(__vector4 *)(r10) = v0;
-    r31 = r4;
-    *(float *)((stack + (92))) = (float)(f31);
-    v2 = *(const __vector4 *)(r8);
-    v1 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r7) = v0;
-    v1 = fn_82F59F48(v1, v2);
-    f2 = (double)(*(const float *)((stack + (252))));
-    f4 = f31;
-    f3 = f31;
-    v127 = v1;
-    f1 = f31;
-    v1 = fn_82F534D8(f1, f2, f3, f4);
-    v2 = v127;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82F59AE8(r3);
-    r10 = 20;
-    r11 = r31;
-    ctr = r10;
-L_82F502E0:
-    v12 = *(const __vector4 *)(r11);
-    r10 = ((unsigned int)stack) + (144);
-    r9 = ((unsigned int)stack) + (128);
-    v0 = __vspltw(v12, 0x2);
-    r8 = ((unsigned int)stack) + (112);
-    v13 = __vspltw(v12, 0x1);
-    r7 = ((unsigned int)stack) + (96);
-    v12 = __vspltw(v12, 0x0);
-    v11 = *(const __vector4 *)(r10);
-    v10 = *(const __vector4 *)(r9);
-    v0 = __vmaddfp(v0, v10, v11);
-    v11 = *(const __vector4 *)(r8);
-    v10 = *(const __vector4 *)(r7);
-    *(__vector4 *)(r11) = v0;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_82F502E0;
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    axis = direction;
+    axis.vector4_f32[3] = 0.0f;
+    rotation = fn_82F59F48(lbl_821657F0, axis);
+    fn_82F59AE8(&transform, fn_82F534D8(0.0f, direction.vector4_f32[3], 0.0f, 0.0f), rotation);
+    for (i = 0; i < 20; i++) {
+        point = points[i];
+        z = __vspltw(point, 2);
+        y = __vspltw(point, 1);
+        x = __vspltw(point, 0);
+        result = __vmaddfp(z, transform.r[2], transform.r[3]);
+        result = __vmaddfp(y, transform.r[1], result);
+        result = __vmaddfp(x, transform.r[0], result);
+        points[i] = result;
+    }
 }

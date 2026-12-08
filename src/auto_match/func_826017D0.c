@@ -1,104 +1,95 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XMemSet();
-extern int fn_825A2410();
-extern int fn_82601590();
-extern int fn_82601668();
-extern float ltcg_pool_0_0f;
+typedef __declspec(align(16)) struct Matrix_826017D0 {
+    __vector4 r[4];
+} Matrix_826017D0;
 
-__vector4 fn_826017D0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+
+extern float fn_82601590(void *self, int flags, void *query, __vector4 *closest);
+extern void *fn_825A2410(void *pool);
+extern void fn_82A1EFC0(void *p, int value, int size);
+extern void fn_82601668(void *contact, void *self, void *other, const __vector4 *position,
+                        const __vector4 *closest, float distance);
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_826017D0 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10, r11, r29, r30, r31;
-    double f0, f12, f13, f31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
+    __vector4 x, y, z, result;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r30 = r9;
-    v11 = __vspltisw(0x1);
-    r8 = r5;
-    v0 = *(const __vector4 *)(r7);
-    r10 = 16;
-    v3 = __vspltisw(0x0);
-    r9 = 48;
-    v4 = __vspltw(v0, 0x0);
-    r11 = 32;
-    v9 = __vspltw(v0, 0x2);
-    v5 = __vspltw(v0, 0x1);
-    v8 = __vcfsx(v11, 0x1);
-    v12 = *(const __vector4 *)(r8);
-    v7 = v67;
-    v0 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v13 = v12;
-    v10 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    r29 = r4;
-    v11 = *(const __vector4 *)(((const char *)(r8) + (32)));
-    r11 = ((unsigned int)stack) + (96);
-    v2 = __vmrghw(v0, v10);
-    v0 = v10;
-    v1 = __vmrghw(v12, v11);
-    v12 = v11;
-    v11 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v10 = v77;
-    r10 = ((unsigned int)stack) + (112);
-    f12 = f1;
-    r5 = r6;
-    v6 = __vmaddfp(v12, v9, v0);
-    v0 = __vmrghw(v1, v2);
-    r6 = ((unsigned int)stack) + (80);
-    r4 = 0;
-    r31 = r3;
-    v2 = __vmsum3fp(v0, v0);
-    v6 = __vmaddfp(v5, v11, v6);
-    v0 = __vrsqrtefp(v2);
-    v12 = __vmulfp(v2, v8);
-    v3 = __vcmpeqfp(v2, v3);
-    v13 = __vmaddfp(v4, v13, v6);
-    v11 = __vmulfp(v0, v0);
-    v4 = __vsel(v13, v10, v7);
-    *(__vector4 *)(r10) = v4;
-    v8 = __vnmsubfp(v12, v11, v8);
-    v0 = __vmaddfp(v0, v8, v0);
-    v0 = __vmulfp(v2, v0);
-    v13 = __vsel(v0, v2, v3);
-    *(__vector4 *)(r11) = v13;
-    r3 = (unsigned int)fn_82601590(r4, r5);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f31 = f1;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f1) == (f0))) goto L_8260192C;
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(float)(f0 * f12 + f1);
-    r10 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vsubfp(v4, v0);
-    f0 = (double)(float)(f0 * f0);
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r10) = v0;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) > (f0))) goto L_8260192C;
-    if (((r30) == (0))) goto L_82601924;
-    r3 = r30;
-    r3 = (unsigned int)fn_825A2410(r3, r4, r5);
-    r5 = 128;
-    r4 = 0;
-    r30 = r3;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r7 = ((unsigned int)stack) + (80);
-    r6 = ((unsigned int)stack) + (112);
-    f1 = f31;
-    r5 = r29;
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_82601668(r3, r4, r5);
-L_82601924:
-    r3 = 1;
-    goto L_82601930;
-L_8260192C:
-    r3 = 0;
-L_82601930:
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return v1;
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    h = __vspltisw(1);
+    d = __vmsum3fp(v, v);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    mask = __vcmpeqfp(d, zero);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 GetColumn0(Matrix_826017D0 m)
+{
+    __vector4 p0 = __vmrghw(m.r[0], m.r[2]);
+    __vector4 p1 = __vmrghw(m.r[1], m.r[3]);
+    return __vmrghw(p0, p1);
+}
+
+int fn_826017D0(void *self, void *other, const Matrix_826017D0 *matrix, void *query,
+                const __vector4 *point, float radius, void *pool)
+{
+    __vector4 position, scale, closest, delta;
+    __vector4 zero, mask;
+    float d, limit;
+
+    position = Transform3(*point, *matrix);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    position = __vsel(position, zero, mask);
+    scale = GetColumn0(*matrix);
+    scale = Length3(scale);
+    d = fn_82601590(self, 0, query, &closest);
+    if (d != 0.0f) {
+        limit = scale.vector4_f32[0] * radius + d;
+        delta = __vsubfp(position, closest);
+        delta = __vmsum3fp(delta, delta);
+        if (!(delta.vector4_f32[0] > limit * limit)) {
+            if (pool != 0) {
+                void *contact = fn_825A2410(pool);
+                fn_82A1EFC0(contact, 0, 0x80);
+                fn_82601668(contact, self, other, &position, &closest, d);
+            }
+            return 1;
+        }
+    }
+    return 0;
 }

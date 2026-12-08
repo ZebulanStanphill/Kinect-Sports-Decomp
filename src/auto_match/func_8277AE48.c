@@ -1,64 +1,70 @@
+typedef struct { float x, y; } Pt2_8277AE48;
+typedef struct { float x, y, z; } Pt3_8277AE48;
+
+typedef struct {
+    char pad[0x14];
+    Pt2_8277AE48 **map;
+} SrcCont_8277AE48;
+
+typedef struct {
+    SrcCont_8277AE48 *cont;
+    unsigned int count;
+    unsigned int offset;
+} Src_8277AE48;
+
+typedef struct {
+    unsigned int count;
+    int pad[2];
+    Pt3_8277AE48 **map;
+    unsigned char flag;
+} Path_8277AE48;
+
+typedef struct {
+    char pad[0x18];
+    Path_8277AE48 path;
+} Obj_8277AE48;
+
 extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_82779C60();
-extern int fn_82779CD8();
-extern int fn_8277A9E0();
-extern unsigned int lbl_8201545C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+extern void fn_82779C60(Path_8277AE48 *path, Pt3_8277AE48 *pt);
+extern void fn_82779CD8(Path_8277AE48 *path, int flag);
+extern void fn_8277A9E0(Obj_8277AE48 *o, int a3, unsigned char a4);
+extern float lbl_8201545C;
 
-
-void fn_8277AE48(int param_1,int *param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void fn_8277AE48(Obj_8277AE48 *o, Src_8277AE48 *src, int a3, unsigned char a4)
 {
-  unsigned int uVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  unsigned int *puVar5;
-  float *pfVar6;
-  float *pfVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  
-  *(unsigned int *)(param_1 + 0x18) = 0;
-  *(unsigned char *)(param_1 + 0x28) = 0;
-  puVar9 = (unsigned int *)(param_1 + 0x18);
-  uVar8 = 0;
-  if (param_2[1] != 0) {
-    uStack_58 = lbl_821AAD20;
-    do {
-      fVar4 = lbl_8201545C;
-      uVar1 = *puVar9;
-      puVar5 = (unsigned int *)
-               (*(int *)((uVar8 + param_2[2] >> 6 & 0x3fffffc) + *(int *)(*param_2 + 0x14)) +
-               ((uVar8 + param_2[2]) * 8 & 0x7f8));
-      uStack_60 = *puVar5;
-      uStack_5c = puVar5[1];
-      if (1 < uVar1) {
-        pfVar7 = (float *)(*(int *)((uVar1 - 2 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)) +
-                          (uVar1 - 2 & 0x3f) * 0xc);
-        pfVar6 = (float *)(*(int *)((uVar1 - 1 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)) +
-                          (uVar1 - 1 & 0x3f) * 0xc);
-        fVar2 = *pfVar6 - *pfVar7;
-        fVar3 = pfVar6[1] - pfVar7[1];
-        fVar2 = SQRT(fVar3 * fVar3 + fVar2 * fVar2);
-        pfVar7[2] = fVar2;
-        if ((fVar2 <= fVar4) && (*puVar9 != 0)) {
-          *puVar9 = *puVar9 - 1;
-        }
-      }
-      fn_82779C60(puVar9,&uStack_60);
-      uVar8 = uVar8 + 1;
-    } while (uVar8 < (unsigned int)param_2[1]);
-  }
-  fn_82779CD8(puVar9,(param_4 & 0xff) == 0);
-  fn_8277A9E0(param_1,param_3,param_4);
-  return;
-}
+    Path_8277AE48 *path;
+    unsigned int i;
+    Pt3_8277AE48 p;
 
+    o->path.count = 0;
+    o->path.flag = 0;
+    path = &o->path;
+    i = 0;
+    if (src->count != 0) {
+        p.z = 0.0f;
+        do {
+            unsigned int idx = src->offset + i;
+            Pt2_8277AE48 *e = &src->cont->map[idx >> 8][idx & 0xff];
+            unsigned int n = path->count;
+            p.x = e->x;
+            p.y = e->y;
+            if (n > 1) {
+                Pt3_8277AE48 *a = &path->map[(n - 1) >> 6][(n - 1) & 0x3f];
+                Pt3_8277AE48 *b = &path->map[(n - 2) >> 6][(n - 2) & 0x3f];
+                float dx = a->x - b->x;
+                float dy = a->y - b->y;
+                float d = (float)sqrt(dy * dy + dx * dx);
+                unsigned char far;
+                b->z = d;
+                far = d > lbl_8201545C;
+                if (!far && path->count != 0) {
+                    path->count--;
+                }
+            }
+            fn_82779C60(path, &p);
+            i++;
+        } while (i < src->count);
+    }
+    fn_82779CD8(path, a4 == 0);
+    fn_8277A9E0(o, a3, a4);
+}

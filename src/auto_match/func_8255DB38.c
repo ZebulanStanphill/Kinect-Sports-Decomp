@@ -1,37 +1,26 @@
-#include "xdk/vectorintrinsics.h"
+/* Axis-aligned bounds of the eight corners fn_8255DBB8 writes: per-component min/max with
+   __vminfp/__vmaxfp. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255DBB8();
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
+__vector4 __vminfp(__vector4 a, __vector4 b);
 
-unsigned int fn_8255DB38(unsigned int r3, unsigned int r4, unsigned int r5)
+extern void fn_8255DBB8(void *box, __vector4 *corners);
+
+void fn_8255DB38(void *box, __vector4 *mn, __vector4 *mx)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+    __vector4 corners[8];
+    int i;
 
-    r31 = r4;
-    r4 = ((unsigned int)stack) + (80);
-    r30 = r5;
-    r3 = (unsigned int)fn_8255DBB8(r4);
-    r9 = ((unsigned int)stack) + (80);
-    r10 = 7;
-    r11 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r9);
-    ctr = r10;
-    *(__vector4 *)(r31) = v0;
-    *(__vector4 *)(r30) = v0;
-L_8255DB78:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v13 = *(const __vector4 *)(r31);
-    v12 = *(const __vector4 *)(r30);
-    v13 = __vminfp(v13, v0);
-    v0 = __vmaxfp(v12, v0);
-    *(__vector4 *)(r31) = v13;
-    *(__vector4 *)(r30) = v0;
-    if (--ctr != 0) goto L_8255DB78;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return r3;
+    fn_8255DBB8(box, corners);
+    *mn = corners[0];
+    *mx = corners[0];
+    for (i = 1; i < 8; i++) {
+        __vector4 lo = __vminfp(*mn, corners[i]);
+        __vector4 hi = __vmaxfp(*mx, corners[i]);
+        *mn = lo;
+        *mx = hi;
+    }
 }

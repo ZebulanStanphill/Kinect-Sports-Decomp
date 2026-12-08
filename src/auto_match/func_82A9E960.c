@@ -1,123 +1,132 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Writes the <shaders> debug-info element: one <shader> per compiled shader record. */
+typedef struct ShaderRecord_82A9E960 {
+    char entryName[0x100];
+    union {
+        unsigned int token;
+        struct {
+            unsigned short type;
+            unsigned char major;
+            unsigned char minor;
+        } parts;
+    } version;
+    unsigned int pdbHint[3];
+    int field110;
+    char block114[0xc];
+    char block120[0xc];
+    char block12C[0xc];
+    char block138[0xc];
+    char block144[0xc];
+    char block150[0x10];
+    char block160[0xc];
+    char block16C[0xc];
+    char block178[0x14];
+    char block18C[0xc];
+    char block198[0xc];
+    char block1A4[0xc];
+    char block1B0[0xc];
+    char block1BC[0xc];
+    int fxlTechnique;
+    int fxlTechniqueName;
+    int fxlPass;
+    int fxlPassName;
+    int zPass;
+} ShaderRecord_82A9E960;
 
-extern void fn_82A99B70();
-extern void fn_82A99BC8();
-extern void fn_82A99C28();
-extern void fn_82A99D88();
-extern void fn_82A9A860();
-extern void fn_82A9AB78();
-extern void fn_82A9ACD0();
-extern void fn_82A9AEB0();
-extern void fn_82A9AFC0();
-extern int fn_82A9B120();
-extern void fn_82A9B2F0();
-extern void fn_82A9B498();
-extern void fn_82A9B7E0();
-extern int fn_82A9BA60();
-extern void fn_82A9C0D0();
-extern void fn_82A9C6B0();
-extern void fn_82A9C880();
-extern int fn_82F6DCE0();
-extern unsigned int lbl_8202CFA0;
-extern int memset();
+typedef struct ShaderList_82A9E960 {
+    int data;
+    unsigned int count;
+} ShaderList_82A9E960;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct ShaderDebugInfo_82A9E960 {
+    char pad0[0x10];
+    ShaderList_82A9E960 shaders;
+    char pad18[0x14];
+    char *stringTable;
+} ShaderDebugInfo_82A9E960;
 
-void fn_82A9E960(void *param_1,int param_2)
+extern char lbl_8202CFA0[];
+extern void fn_82A99BC8(void *writer);
+extern void fn_82A99B70(void *writer, const char *format, ...);
+extern void fn_82A9A860(void *writer);
+extern void fn_82A99C28(void *writer, const char *name);
+extern void fn_82A99D88(void *writer, const char *name, const char *value);
+extern int fn_82F6DCE0(char *buffer, unsigned int size, const char *format, ...);
+extern void fn_82A9C0D0(ShaderDebugInfo_82A9E960 *self, void *writer, ShaderRecord_82A9E960 *shader);
+extern void fn_82A9AB78(ShaderDebugInfo_82A9E960 *self, void *writer, void *block, int count);
+extern void fn_82A9C6B0(ShaderDebugInfo_82A9E960 *self, void *writer, void *a, void *b);
+extern void fn_82A9ACD0(ShaderDebugInfo_82A9E960 *self, void *writer, void *block, int count);
+extern void fn_82A9AEB0(ShaderDebugInfo_82A9E960 *self, void *writer, void *block);
+extern void fn_82A9C880(ShaderDebugInfo_82A9E960 *self, void *writer, void *block);
+extern void fn_82A9AFC0(ShaderDebugInfo_82A9E960 *self, void *writer, void *block, int count);
+extern void fn_82A9B120(ShaderDebugInfo_82A9E960 *self, void *writer, void *block, int count);
+extern void fn_82A9B2F0(ShaderDebugInfo_82A9E960 *self, void *writer, void *block);
+extern void fn_82A9B498(ShaderDebugInfo_82A9E960 *self, void *writer, void *a, void *b, void *c);
+extern void fn_82A9B7E0(ShaderDebugInfo_82A9E960 *self, void *writer, void *block);
+extern void fn_82A9BA60(ShaderDebugInfo_82A9E960 *self, void *writer, void *block);
 
+static __forceinline void Attribute_82A9E960(void *writer, const char *name, int value)
 {
-  uint uVar1;
-  void *pvVar2;
-  char *pcVar3;
-  uint uVar4;
-  char *pcVar5;
-  undefined1 uStack_b0;
-  undefined1 auStack_af [23];
-  
-  pvVar2 = (void *)param_2;
-  fn_82A99BC8(pvVar2);
-  uVar4 = 0xffffffff820d2da0;
-  fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff820d2da0);
-  fn_82A9A860((int)pvVar2);
-  pcVar5 = *(char **)((int)param_1 + 0x10);
-  if (pcVar5 < pcVar5 + *(int *)((int)param_1 + 0x14) * 0x1dc) {
-    do {
-      fn_82A99BC8(pvVar2);
-      fn_82A99B70(param_2,"<%s",0xffffffff820014b8);
-      uStack_b0 = 0;
-      memset(auStack_af,0,0xf);
-      if (*pcVar5 != '\0') {
-        fn_82A99D88(pvVar2,&lbl_8202CFA0,pcVar5);
-        uVar1 = *(uint *)(pcVar5 + 0x100) & 0xffff0000;
-        if (uVar1 == 0x46580000) {
-          pcVar3 = "fxl";
+    fn_82A99B70(writer, " %s=\"%d\"", name, value);
+}
+
+void fn_82A9E960(ShaderDebugInfo_82A9E960 *self, void *writer)
+{
+    ShaderRecord_82A9E960 *shader;
+
+    fn_82A99BC8(writer);
+    fn_82A99B70(writer, "<%s", "shaders");
+    fn_82A9A860(writer);
+    for (shader = (ShaderRecord_82A9E960 *)self->shaders.data;
+         shader < (ShaderRecord_82A9E960 *)self->shaders.data + self->shaders.count; shader++) {
+        char target[16] = "";
+        fn_82A99BC8(writer);
+        fn_82A99B70(writer, "<%s", "shader");
+        if (shader->entryName[0] != 0) {
+            const char *kind;
+            fn_82A99D88(writer, lbl_8202CFA0, shader->entryName);
+            switch (shader->version.token & 0xFFFF0000) {
+            case 0x46580000:
+                kind = "fxl";
+                break;
+            case 0xFFFE0000:
+                kind = "vs";
+                break;
+            case 0xFFFF0000:
+                kind = "ps";
+                break;
+            default:
+                kind = "???";
+                break;
+            }
+            fn_82F6DCE0(target, sizeof(target), "%s_%d_%d", kind, shader->version.parts.major,
+                        shader->version.parts.minor);
+            fn_82A99D88(writer, "target", target);
+            if (shader->fxlTechniqueName != -1) {
+                fn_82A99D88(writer, "FxlTechniqueName", self->stringTable + shader->fxlTechniqueName);
+                Attribute_82A9E960(writer, "FxlTechnique", shader->fxlTechnique);
+            }
+            if (shader->fxlPassName != -1) {
+                fn_82A99D88(writer, "FxlPassName", self->stringTable + shader->fxlPassName);
+                Attribute_82A9E960(writer, "FxlPass", shader->fxlPass);
+            }
         }
-        else if (uVar1 == 0xfffe0000) {
-          pcVar3 = "vs";
-        }
-        else {
-          pcVar3 = "???";
-          if (uVar1 == 0xffff0000) {
-            pcVar3 = "ps";
-          }
-        }
-        fn_82F6DCE0(&uStack_b0,0x10,0xffffffff820d2d38,pcVar3,pcVar5[0x102],pcVar5[0x103]);
-        fn_82A99D88(pvVar2,"target",&uStack_b0);
-        if (*(int *)(pcVar5 + 0x1cc) != -1) {
-          fn_82A99D88(pvVar2,"FxlTechniqueName",
-                      (void *)(*(int *)((int)param_1 + 0x2c) + *(int *)(pcVar5 + 0x1cc)));
-          fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff820d2d90,*(undefined4 *)(pcVar5 + 0x1c8))
-          ;
-        }
-        if (*(int *)(pcVar5 + 0x1d4) != -1) {
-          fn_82A99D88(pvVar2,"FxlPassName",
-                      (void *)(*(int *)((int)param_1 + 0x2c) + *(int *)(pcVar5 + 0x1d4)));
-          fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff820d2d64,*(undefined4 *)(pcVar5 + 0x1d0))
-          ;
-        }
-      }
-      fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff820d2d6c,*(undefined4 *)(pcVar5 + 0x1d8));
-      fn_82A99B70(param_2,0xffffffff820d2d74,*(undefined4 *)(pcVar5 + 0x104),
-                  *(undefined4 *)(pcVar5 + 0x108),*(undefined4 *)(pcVar5 + 0x10c));
-      fn_82A9A860((int)pvVar2);
-      fn_82A9C0D0(param_1,pvVar2,pcVar5);
-      fn_82A9AB78(param_1,pvVar2,pcVar5 + 0x114,*(void **)(pcVar5 + 0x110));
-      fn_82A9C6B0(param_1,pvVar2,pcVar5 + 0x144,pcVar5 + 0x150);
-      fn_82A9ACD0(param_1,pvVar2,pcVar5 + 0x120,*(void **)(pcVar5 + 0x110));
-      fn_82A9AEB0(param_1,pvVar2,pcVar5 + 0x160);
-      fn_82A9C880(param_1,pvVar2,pcVar5 + 0x178);
-      fn_82A9AFC0(param_1,pvVar2,pcVar5 + 0x16c,*(void **)(pcVar5 + 0x110));
-      fn_82A9B120(param_1,param_2,pcVar5 + 300,*(undefined4 *)(pcVar5 + 0x110));
-      fn_82A9B2F0(param_1,pvVar2,pcVar5 + 0x138);
-      fn_82A9B498(param_1,pvVar2,pcVar5 + 0x18c,pcVar5 + 0x198,pcVar5 + 0x1a4);
-      fn_82A9B7E0(param_1,pvVar2,pcVar5 + 0x1b0);
-      fn_82A9BA60(param_1,param_2,pcVar5 + 0x1bc);
-      fn_82A99C28((int)pvVar2,0xffffffff820014b8);
-      pcVar5 = pcVar5 + 0x1dc;
-    } while (pcVar5 < (char *)(*(int *)((int)param_1 + 0x14) * 0x1dc + *(int *)((int)param_1 + 0x10)
-                              ));
-    uVar4 = ZEXT48("shaders");
-  }
-  fn_82A99C28((int)pvVar2,uVar4);
-  return;
+        Attribute_82A9E960(writer, "ZPass", shader->zPass);
+        fn_82A99B70(writer, " pdbHint=\"%08x-%08x-%08x\"", shader->pdbHint[0], shader->pdbHint[1],
+                    shader->pdbHint[2]);
+        fn_82A9A860(writer);
+        fn_82A9C0D0(self, writer, shader);
+        fn_82A9AB78(self, writer, shader->block114, shader->field110);
+        fn_82A9C6B0(self, writer, shader->block144, shader->block150);
+        fn_82A9ACD0(self, writer, shader->block120, shader->field110);
+        fn_82A9AEB0(self, writer, shader->block160);
+        fn_82A9C880(self, writer, shader->block178);
+        fn_82A9AFC0(self, writer, shader->block16C, shader->field110);
+        fn_82A9B120(self, writer, shader->block12C, shader->field110);
+        fn_82A9B2F0(self, writer, shader->block138);
+        fn_82A9B498(self, writer, shader->block18C, shader->block198, shader->block1A4);
+        fn_82A9B7E0(self, writer, shader->block1B0);
+        fn_82A9BA60(self, writer, shader->block1BC);
+        fn_82A99C28(writer, "shader");
+    }
+    fn_82A99C28(writer, "shaders");
 }

@@ -1,100 +1,64 @@
-extern unsigned int fStack_38;
-extern unsigned int fStack_68;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_70;
-extern unsigned int fStack_78;
-extern unsigned int fStack_7c;
-extern unsigned int fStack_80;
-extern int fn_8301E1F8();
-extern int fn_8301E220();
-extern int fn_8301E2D8();
-extern int fn_8301E638();
-extern unsigned int lbl_83264610;
-extern unsigned int lbl_83264614;
-extern unsigned int lbl_83264618;
-extern unsigned int lbl_83264628;
-extern unsigned int lbl_8326462C;
-extern unsigned int lbl_83264630;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+typedef struct Vector_8301EC10 {
+    float x;
+    float y;
+    float z;
+} Vector_8301EC10;
 
+typedef struct Basis_8301EC10 {
+    Vector_8301EC10 x;
+    Vector_8301EC10 y;
+    Vector_8301EC10 z;
+} Basis_8301EC10;
 
-unsigned __int64 fn_8301EC10(unsigned int param_1,float *param_2)
+typedef struct Entry_8301EC10 {
+    Basis_8301EC10 basis;
+    char pad24[0x3c];
+    Basis_8301EC10 transformed;
+    char pad84[0xc];
+} Entry_8301EC10;
 
+extern Entry_8301EC10 lbl_83264610[8];
+extern Vector_8301EC10 lbl_831BC86C;
+extern float fn_8301E1F8(const Vector_8301EC10 *, const Vector_8301EC10 *);
+extern Vector_8301EC10 *fn_8301E220(Vector_8301EC10 *, const Vector_8301EC10 *, const Vector_8301EC10 *);
+extern void fn_8301E2D8(const Vector_8301EC10 *, const Basis_8301EC10 *, Basis_8301EC10 *);
+extern void fn_8301E638(Vector_8301EC10 *);
+
+int fn_8301EC10(unsigned int index, const Basis_8301EC10 *input)
 {
-  unsigned __int64 uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  double dVar4;
-  struct { float first; float second; } stack_pair_80;
+    Entry_8301EC10 *entry;
+    Vector_8301EC10 x;
+    Vector_8301EC10 y;
+    Vector_8301EC10 z;
+    Basis_8301EC10 basis;
+    const Vector_8301EC10 *cross;
+    float projection;
 
-  float fStack_78;
-  float fStack_70;
-  float fStack_6c;
-  float fStack_68;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  float fStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-
-  if (param_1 < 8) {
-    stack_pair_80.first = *param_2;
-    stack_pair_80.second = param_2[1];
-    fStack_78 = param_2[2];
-    iVar3 = param_1 * 0x90;
-    fStack_70 = param_2[3];
-    fStack_6c = param_2[4];
-    fStack_68 = param_2[5];
-    *(float *)(&lbl_83264628 + iVar3) = param_2[6];
-    *(float *)(&lbl_8326462C + iVar3) = param_2[7];
-    *(float *)(&lbl_83264630 + iVar3) = param_2[8];
-    dVar4 = (double)fn_8301E1F8(&stack_pair_80.first,&fStack_70);
-    stack_pair_80.first = -(float)((double)fStack_70 * dVar4 - (double)stack_pair_80.first);
-    stack_pair_80.second = -(float)((double)fStack_6c * dVar4 - (double)stack_pair_80.second);
-    fStack_78 = -(float)((double)fStack_68 * dVar4 - (double)fStack_78);
-    fn_8301E638(&stack_pair_80.first);
-    fn_8301E638(&fStack_70);
-    *(float *)(&lbl_83264610 + iVar3) = stack_pair_80.first;
-    *(float *)(&lbl_83264614 + iVar3) = stack_pair_80.second;
-    *(float *)(&lbl_83264618 + iVar3) = fStack_78;
-    *(float *)(iVar3 + -0x7cd9b9e4) = fStack_70;
-    *(float *)(iVar3 + -0x7cd9b9e0) = fStack_6c;
-    *(float *)(iVar3 + -0x7cd9b9dc) = fStack_68;
-    puVar2 = (unsigned int *)fn_8301E220(&uStack_60,&fStack_70,&stack_pair_80.first);
-    uStack_44 = *(unsigned int *)(iVar3 + -0x7cd9b9e4);
-    uStack_40 = *(unsigned int *)(iVar3 + -0x7cd9b9e0);
-    uStack_3c = *(unsigned int *)(iVar3 + -0x7cd9b9dc);
-    fStack_38 = *(float *)(&lbl_83264610 + iVar3);
-    uStack_60 = *puVar2;
-    uStack_34 = *(unsigned int *)(&lbl_83264614 + iVar3);
-    uStack_5c = puVar2[1];
-    uStack_30 = *(unsigned int *)(&lbl_83264618 + iVar3);
-    uStack_58 = puVar2[2];
-    uStack_50 = uStack_60;
-    uStack_4c = uStack_5c;
-    uStack_48 = uStack_58;
-    fn_8301E2D8(0xffffffff831bc86c,&uStack_50,iVar3 + -0x7cd9b990);
-    uVar1 = 1;
-  }
-  else {
-    uVar1 = 0x1f;
-  }
-  return uVar1;
+    if (index >= 8)
+        return 31;
+    entry = &lbl_83264610[index];
+    x = input->x;
+    y = input->y;
+    entry->basis.z = input->z;
+    projection = fn_8301E1F8(&x, &y);
+    x.x -= y.x * projection;
+    x.y -= y.y * projection;
+    x.z -= y.z * projection;
+    fn_8301E638(&x);
+    fn_8301E638(&y);
+    entry->basis.x = x;
+    entry->basis.y = y;
+    cross = fn_8301E220(&z, &y, &x);
+    z = *cross;
+    basis.y.x = entry->basis.y.x;
+    basis.y.y = entry->basis.y.y;
+    basis.y.z = entry->basis.y.z;
+    basis.z.x = entry->basis.x.x;
+    basis.z.y = entry->basis.x.y;
+    basis.z.z = entry->basis.x.z;
+    basis.x.x = z.x;
+    basis.x.y = z.y;
+    basis.x.z = z.z;
+    fn_8301E2D8(&lbl_831BC86C, &basis, &entry->transformed);
+    return 1;
 }

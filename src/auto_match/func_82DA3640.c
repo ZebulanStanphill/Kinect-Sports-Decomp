@@ -1,37 +1,57 @@
-#include "xdk/vectorintrinsics.h"
+// Havok: sets the rotation of the transform at +0xf0 from a quaternion (hkRotation::set), then
+// recomputes its translation as centre of mass minus the rotated local centre of mass
+// (hkVector4::_setRotatedDir, setSub4).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82CE6010();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_82DA3640(unsigned int r3)
+typedef struct Rotation_82DA3640 {
+    __vector4 col[3];
+} Rotation_82DA3640;
+
+typedef struct Transform_82DA3640 {
+    Rotation_82DA3640 rotation;      // 0x00
+    __vector4 translation;           // 0x30
+} Transform_82DA3640;
+
+typedef struct Body_82DA3640 {
+    char pad0[0xf0];
+    Transform_82DA3640 transform;    // 0xf0
+    char pad130[0x10];
+    __vector4 centerOfMass;          // 0x140
+    char pad150[0x20];
+    __vector4 centerOfMassLocal;     // 0x170
+} Body_82DA3640;
+
+extern void fn_82CE6010(Rotation_82DA3640 *self, const __vector4 *q);
+
+static __forceinline __vector4 RotateDir(const Rotation_82DA3640 *r, const __vector4 *v)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 c0 = r->col[0];
+    __vector4 c1 = r->col[1];
+    __vector4 c2 = r->col[2];
+    __vector4 x = __vspltw(*v, 0);
+    __vector4 y = __vspltw(*v, 1);
+    __vector4 z = __vspltw(*v, 2);
+    __vector4 result;
 
-    r31 = r3 + (240);
-    r30 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_82CE6010(r3);
-    r11 = r30 + (368);
-    v9 = *(const __vector4 *)(r31);
-    r10 = 16;
-    r9 = 32;
-    r8 = 320;
-    r7 = 48;
-    v0 = *(const __vector4 *)(r11);
-    v10 = __vspltw(v0, 0x0);
-    v11 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    v12 = __vspltw(v0, 0x1);
-    v13 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v0 = __vspltw(v0, 0x2);
-    v8 = *(const __vector4 *)(((const char *)(r30) + (320)));
-    v10 = __vmulfp(v9, v10);
-    v12 = __vmaddfp(v11, v12, v10);
-    v0 = __vmaddfp(v13, v0, v12);
-    v7 = __vsubfp(v8, v0);
-    *(__vector4 *)(((const char *)(r31) + (48))) = v7;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    result = __vmulfp(x, c0);
+    result = __vmaddfp(c1, y, result);
+    result = __vmaddfp(c2, z, result);
+    return result;
+}
+
+void fn_82DA3640(Body_82DA3640 *self, const __vector4 *q)
+{
+    Transform_82DA3640 *t = &self->transform;
+    __vector4 shift;
+
+    fn_82CE6010(&t->rotation, q);
+    shift = RotateDir(&t->rotation, &self->centerOfMassLocal);
+    t->translation = __vsubfp(self->centerOfMass, shift);
 }

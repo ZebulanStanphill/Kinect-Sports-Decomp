@@ -1,16 +1,26 @@
-extern int fn_825604A0();
-extern int fn_82566E58();
+typedef struct {
+    char pad[0x9b4];
+    void *key;
+} Owner_8238A7E0;
 
+typedef struct {
+    char pad0[8];
+    Owner_8238A7E0 *owner;
+    int unkC;
+    char sub[0x180];
+    void *res;
+} Self_8238A7E0;
 
-void fn_8238A7E0(int param_1)
+extern void fn_82566E58(void *res, void *key);
+extern void fn_825604A0(void *p);
 
+void fn_8238A7E0(Self_8238A7E0 *self)
 {
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  if (*(int *)(param_1 + 400) != 0) {
-    fn_82566E58(*(int *)(param_1 + 400),*(unsigned int *)(*(int *)(param_1 + 8) + 0x9b4));
-    *(unsigned int *)(param_1 + 400) = 0;
-    fn_825604A0(param_1 + 0x10);
-  }
-  return;
+    Owner_8238A7E0 *o = self->owner;
+    self->unkC = 0;
+    if (self->res != 0) {
+        fn_82566E58(self->res, o->key);
+        self->res = 0;
+        fn_825604A0(self->sub);
+    }
 }
-

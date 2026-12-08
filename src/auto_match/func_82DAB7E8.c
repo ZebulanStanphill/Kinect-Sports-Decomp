@@ -1,65 +1,55 @@
-extern int fn_82DAD000();
-extern int fn_82DAE118();
-extern unsigned int iStack_28;
-extern unsigned int iStack_30;
-extern unsigned int iStack_38;
-extern unsigned int iStack_3c;
-extern unsigned int iStack_4c;
-extern unsigned int uStack_20;
-extern unsigned int uStack_24;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_32;
-extern unsigned int uStack_33;
-extern unsigned int uStack_34;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
+extern void fn_82DAE118(void *, void *);
+extern void fn_82DAD000(void *, void *);
 
+typedef struct Message_82DAB7E8 {
+    int type;            /* 0x00 */
+    char *first;         /* 0x04 */
+    char *second;        /* 0x08 */
+    unsigned int owner;  /* 0x0c */
+    int zero;            /* 0x10 */
+    void *data;          /* 0x14 */
+    void *other;         /* 0x18 */
+    unsigned char flag0; /* 0x1c */
+    unsigned char flag1; /* 0x1d */
+    unsigned char flag2; /* 0x1e */
+    void *start;         /* 0x20 */
+    unsigned int arg;    /* 0x24 */
+    void *end;           /* 0x28 */
+    int zeroFirst;       /* 0x2c */
+    int zeroLast;        /* 0x30 */
+} Message_82DAB7E8;
 
-void fn_82DAB7E8(unsigned int param_1,int param_2,unsigned int param_3)
-
+void fn_82DAB7E8(unsigned int owner, char *self, unsigned int arg)
 {
-  struct { unsigned int first; int second; } stack_pair_50;
-
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  int iStack_3c;
-  int iStack_38;
-  unsigned char uStack_34;
-  unsigned char uStack_33;
-  unsigned char uStack_32;
-  int iStack_30;
-  unsigned int uStack_2c;
-  int iStack_28;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  
-  stack_pair_50.second = *(int *)(param_2 + 0xc);
-  uStack_48 = *(unsigned int *)(param_2 + 0x10);
-  iStack_3c = param_2 + 0x50;
-  iStack_30 = param_2 + 4;
-  iStack_38 = param_2 + 0x18;
-  uStack_32 = 0;
-  iStack_28 = param_2 + 0x2c;
-  uStack_34 = 0;
-  uStack_40 = 0;
-  stack_pair_50.first = 2;
-  uStack_33 = 0;
-  uStack_24 = 0;
-  uStack_20 = 0;
-  uStack_44 = param_1;
-  uStack_2c = param_3;
-  fn_82DAE118(*(unsigned int *)(stack_pair_50.second + 8),&stack_pair_50.first);
-  stack_pair_50.first = 0;
-  if (*(short *)(*(int *)(param_2 + 0xc) + 0x204) != 0) {
-    fn_82DAD000(*(int *)(param_2 + 0xc),&stack_pair_50.first);
-  }
-  stack_pair_50.first = 1;
-  if (*(short *)(*(int *)(param_2 + 0x10) + 0x204) != 0) {
-    fn_82DAD000(*(int *)(param_2 + 0x10),&stack_pair_50.first);
-  }
-  return;
+    Message_82DAB7E8 message;
+    char *first = *(char **)(self + 0xc);
+    char *second = *(char **)(self + 0x10);
+    void *data = self + 0x50;
+    void *start = self + 4;
+    void *other = self + 0x18;
+    void *end = self + 0x2c;
+    message.owner = owner;
+    message.arg = arg;
+    message.flag0 = 0;
+    message.first = first;
+    message.zero = 0;
+    message.start = start;
+    message.data = data;
+    message.flag2 = 0;
+    message.second = second;
+    message.type = 2;
+    message.flag1 = 0;
+    message.other = other;
+    message.end = end;
+    message.zeroFirst = 0;
+    message.zeroLast = 0;
+    fn_82DAE118(*(void **)(message.first + 8), &message);
+    message.type = 0;
+    if (*(unsigned short *)(*(char **)(self + 0xc) + 0x204) != 0) {
+        fn_82DAD000(*(void **)(self + 0xc), &message);
+    }
+    message.type = 1;
+    if (*(unsigned short *)(*(char **)(self + 0x10) + 0x204) != 0) {
+        fn_82DAD000(*(void **)(self + 0x10), &message);
+    }
 }
-

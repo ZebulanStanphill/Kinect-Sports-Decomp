@@ -1,122 +1,123 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <stddef.h>
 
-extern int KeBugCheckEx();
-extern int KeGetCurrentProcessType();
-extern int NtFreeVirtualMemory();
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern unsigned short * fn_82A26C08();
-extern int fn_82A27010();
-extern int fn_82A27C30();
-extern int func_0x82a29104();
+typedef struct ListEntry_82A28E60 {
+    struct ListEntry_82A28E60 *next;
+    struct ListEntry_82A28E60 *previous;
+} ListEntry_82A28E60;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct HeapEntry_82A28E60 {
+    unsigned short units;
+    unsigned short previousUnits;
+    unsigned char index;
+    unsigned char flags;
+    unsigned short reserved;
+    ListEntry_82A28E60 link;
+} HeapEntry_82A28E60;
 
-uint fn_82A28E60(int param_1,uint param_2,int param_3)
+typedef struct Heap_82A28E60 {
+    char pad00[0x14];
+    unsigned int flags;
+    unsigned int forceFlags;
+    char pad1c[0xc];
+    unsigned int decommitBlockThreshold;
+    unsigned int decommitTotalThreshold;
+    unsigned int freeUnits;
+    char pad34[0x12c];
+    unsigned int bitmap[4];
+    char pad170[0xb];
+    unsigned char processType;
+    char pad17c[4];
+    ListEntry_82A28E60 freeLists[128];
+    void *lock;
+    char pad584[0xc];
+    unsigned int allocationFlags;
+} Heap_82A28E60;
 
+extern HeapEntry_82A28E60 *fn_82A26C08(Heap_82A28E60 *, HeapEntry_82A28E60 *, unsigned int *, int);
+extern void fn_82A27010(Heap_82A28E60 *, HeapEntry_82A28E60 *, unsigned int);
+extern void fn_82A27C30(Heap_82A28E60 *, HeapEntry_82A28E60 *, unsigned int);
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void *_ReturnAddress(void);
+extern int KeGetCurrentProcessType(void);
+extern void KeBugCheckEx(unsigned int, void *, void *, unsigned int, void *);
+extern int NtFreeVirtualMemory(void **, unsigned int *, unsigned int, unsigned int);
+
+static __forceinline void InsertBefore(ListEntry_82A28E60 *where, HeapEntry_82A28E60 *entry)
 {
-  undefined4 *puVar1;
-  bool bVar2;
-  uint uVar3;
-  ushort *puVar4;
-  int iVar5;
-  int *piVar6;
-  undefined4 in_LR;
-  uint auStack_50 [4];
-  int iStack_40;
-  int iStack_3c;
-  
-  auStack_50[1] = 0;
-  auStack_50[2] = 1;
-  iStack_3c = param_1;
-  if (((*(uint *)(param_1 + 0x14) & 0x40000) != 0) &&
-     (uVar3 = KeGetCurrentProcessType(), *(byte *)(param_1 + 0x17b) != uVar3)) {
-    KeBugCheckEx(0xf4,param_1,in_LR,0x1150,param_3);
-  }
-  if (param_3 == 0) {
-    return 1;
-  }
-  bVar2 = ((*(uint *)(param_1 + 0x18) | param_2) & 1) == 0;
-  if (bVar2) {
-    RtlEnterCriticalSection(*(undefined4 *)(param_1 + 0x580));
-    auStack_50[1] = 1;
-  }
-  if ((*(byte *)(param_3 + -0xb) & 8) != 0) {
-    iStack_40 = param_3 + -0x30;
-    iVar5 = *(int *)(param_3 + -0x30);
-    piVar6 = *(int **)(param_3 + -0x2c);
-    *piVar6 = iVar5;
-    *(int **)(iVar5 + 4) = piVar6;
-    if (bVar2) {
-      RtlLeaveCriticalSection(*(undefined4 *)(param_1 + 0x580));
-      auStack_50[1] = 0;
+    ListEntry_82A28E60 *previous = where->previous;
+    entry->link.next = where;
+    entry->link.previous = previous;
+    previous->next = &entry->link;
+    where->previous = &entry->link;
+}
+
+unsigned int fn_82A28E60(Heap_82A28E60 *heap, unsigned int flags, void *memory)
+{
+    unsigned int result = 1;
+    unsigned int locked = 0;
+    HeapEntry_82A28E60 *entry;
+    unsigned int units;
+    ListEntry_82A28E60 *where;
+    HeapEntry_82A28E60 *candidate;
+
+    if ((heap->flags & 0x40000) && heap->processType != KeGetCurrentProcessType())
+        KeBugCheckEx(0xf4, heap, _ReturnAddress(), 0x1150, memory);
+    if (memory == 0)
+        return 1;
+
+    entry = (HeapEntry_82A28E60 *)((char *)memory - 16);
+    __try {
+        if (!((heap->forceFlags | flags) & 1)) {
+            RtlEnterCriticalSection(heap->lock);
+            locked = 1;
+        }
+
+        if (!(entry->flags & 8)) {
+            units = entry->units;
+            entry = fn_82A26C08(heap, entry, &units, 0);
+            if (units < 128) {
+                entry->flags &= 0x10;
+                where = &heap->freeLists[(unsigned short)units];
+                if (where->next == where)
+                    heap->bitmap[entry->units >> 5] |= 1u << (entry->units & 31);
+                InsertBefore(where, entry);
+                heap->freeUnits += units;
+            } else if (units >= heap->decommitBlockThreshold &&
+                       heap->freeUnits + units >= heap->decommitTotalThreshold) {
+                fn_82A27C30(heap, entry, units);
+            } else if (units <= 0xf000) {
+                ListEntry_82A28E60 *head = &heap->freeLists[0];
+                entry->flags &= 0x10;
+                for (where = head->next; where != head; where = where->next) {
+                    candidate = (HeapEntry_82A28E60 *)((char *)where - offsetof(HeapEntry_82A28E60, link));
+                    if ((unsigned short)units <= candidate->units)
+                        break;
+                }
+                InsertBefore(where, entry);
+                heap->freeUnits += units;
+            } else {
+                fn_82A27010(heap, entry, units);
+            }
+        } else {
+            void *base = (char *)entry - 0x20;
+            ListEntry_82A28E60 *link = base;
+            ListEntry_82A28E60 *next = link->next;
+            ListEntry_82A28E60 *previous = link->previous;
+            int status;
+            previous->next = next;
+            next->previous = previous;
+            if (locked) {
+                RtlLeaveCriticalSection(heap->lock);
+                locked = 0;
+            }
+            units = 0;
+            status = NtFreeVirtualMemory(&base, &units, 0x8000, heap->allocationFlags);
+            result = (unsigned int)status >> 31 ^ 1;
+        }
+    } __finally {
+        if (locked)
+            RtlLeaveCriticalSection(heap->lock);
     }
-    auStack_50[0] = 0;
-    iVar5 = NtFreeVirtualMemory(&iStack_40,auStack_50,0x8000,*(undefined4 *)(param_1 + 0x590));
-    auStack_50[2] = -(iVar5 >> 0x1f) - 1U & 1;
-    goto LAB_82a290c4;
-  }
-  auStack_50[0] = (uint)*(ushort *)(param_3 + -0x10);
-  puVar4 = fn_82A26C08(param_1,(ushort *)(param_3 + -0x10),auStack_50,0);
-  if (auStack_50[0] < 0x80) {
-    *(byte *)((int)puVar4 + 5) = *(byte *)((int)puVar4 + 5) & 0x10;
-    piVar6 = (int *)(((auStack_50[0] & 0xffff) + 0x30) * 8 + param_1);
-    if ((int *)*piVar6 == piVar6) {
-      iVar5 = ((*puVar4 >> 5) + 0x58) * 4;
-      *(uint *)(iVar5 + param_1) = 1 << (*puVar4 & 0x1f) | *(uint *)(iVar5 + param_1);
-    }
-    puVar1 = (undefined4 *)piVar6[1];
-    *(int **)(puVar4 + 4) = piVar6;
-    *(undefined4 **)(puVar4 + 6) = puVar1;
-    *puVar1 = puVar4 + 4;
-    piVar6[1] = (int)(puVar4 + 4);
-    iVar5 = *(int *)(param_1 + 0x30);
-  }
-  else {
-    if ((*(uint *)(param_1 + 0x28) <= auStack_50[0]) &&
-       (*(uint *)(param_1 + 0x2c) <= *(int *)(param_1 + 0x30) + auStack_50[0])) {
-      fn_82A27C30(param_1);
-      goto LAB_82a290c4;
-    }
-    if (0xf000 < auStack_50[0]) {
-      fn_82A27010(param_1);
-      goto LAB_82a290c4;
-    }
-    *(byte *)((int)puVar4 + 5) = *(byte *)((int)puVar4 + 5) & 0x10;
-    for (auStack_50[3] = *(int *)(param_1 + 0x180);
-        (param_1 + 0x180 != auStack_50[3] &&
-        (iStack_40 = auStack_50[3] + -8,
-        (uint)*(ushort *)(auStack_50[3] + -8) < (auStack_50[0] & 0xffff)));
-        auStack_50[3] = *(uint *)auStack_50[3]) {
-    }
-    puVar1 = *(undefined4 **)(auStack_50[3] + 4);
-    *(uint *)(puVar4 + 4) = auStack_50[3];
-    *(undefined4 **)(puVar4 + 6) = puVar1;
-    *puVar1 = puVar4 + 4;
-    *(ushort **)(auStack_50[3] + 4) = puVar4 + 4;
-    iVar5 = *(int *)(param_1 + 0x30);
-  }
-  *(uint *)(param_1 + 0x30) = iVar5 + auStack_50[0];
-LAB_82a290c4:
-  func_0x82a29104();
-  return auStack_50[2];
+    return result;
 }

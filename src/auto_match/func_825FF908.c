@@ -1,43 +1,45 @@
-extern int fn_82CE5410();
+typedef struct Alloc_825FF908 Alloc_825FF908;
+typedef struct AllocVt_825FF908 {
+  void *s0, *s1, *s2;
+  int (*alloc)(Alloc_825FF908 *, int *, int);
+  void (*release)(Alloc_825FF908 *, int, unsigned, int);
+} AllocVt_825FF908;
+struct Alloc_825FF908 { AllocVt_825FF908 *vt; };
+typedef struct Vec_825FF908 { int *data; int size; } Vec_825FF908;
+typedef struct Src_825FF908 { char pad[0x20]; Vec_825FF908 v; } Src_825FF908;
+typedef struct Obj_825FF908 { char pad[0x364]; Src_825FF908 *src; } Obj_825FF908;
+typedef struct Dst_825FF908 { int *data; int size; unsigned cap; } Dst_825FF908;
+typedef struct Mgr_825FF908 { char pad[0x10]; Alloc_825FF908 *alloc; } Mgr_825FF908;
+extern Mgr_825FF908 *fn_82CE5410(void);
 
-
-void fn_825FF908(int param_1,unsigned int *param_2,int *param_3)
-
+void fn_825FF908(Obj_825FF908 *o, Src_825FF908 **outSrc, Dst_825FF908 *d)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  int aiStack_30;
-  
-  *param_2 = *(unsigned int *)(param_1 + 0x364);
-  iVar1 = *(int *)(param_1 + 0x364);
-  iVar4 = fn_82CE5410();
-  uVar3 = param_3[2] & 0x3fffffff;
-  piVar2 = *(int **)(iVar4 + 0x10);
-  if ((int)uVar3 < *(int *)(iVar1 + 0x24)) {
-    if ((param_3[2] & 0x80000000U) == 0) {
-      (**(int (***)())(*piVar2 + 0x10))(piVar2,*param_3,uVar3,4);
-    }
-    aiStack_30 = *(int *)(iVar1 + 0x24);
-    iVar4 = (**(int (***)())(*piVar2 + 0xc))(piVar2,&aiStack_30,4);
-    *param_3 = iVar4;
-    param_3[2] = aiStack_30;
-  }
-  uVar3 = *(unsigned int *)(iVar1 + 0x24);
-  uVar6 = (unsigned __int64)uVar3;
-  puVar5 = (unsigned int *)*param_3;
-  param_3[1] = uVar3;
-  if (0 < (int)uVar3) {
-    iVar1 = *(int *)(iVar1 + 0x20) - (int)puVar5;
-    do {
-      *puVar5 = *(unsigned int *)(iVar1 + (int)puVar5);
-      puVar5 = puVar5 + 1;
-      uVar6 = uVar6 - 1;
-    } while (uVar6 != 0);
-  }
-  return;
-}
+  Vec_825FF908 *v;
+  Alloc_825FF908 *a;
+  unsigned n;
+  int i;
+  int n2;
+  int *p;
+  int cap;
+  int *s;
 
+  *outSrc = o->src;
+  v = &o->src->v;
+  a = fn_82CE5410()->alloc;
+  n = d->cap & 0x3fffffff;
+  if ((int)n < v->size) {
+    if ((d->cap & 0x80000000) == 0) {
+      a->vt->release(a, (int)d->data, n, 4);
+    }
+    cap = v->size;
+    d->data = (int *)a->vt->alloc(a, &cap, 4);
+    d->cap = cap;
+  }
+  n2 = v->size;
+  p = d->data;
+  d->size = n2;
+  s = v->data;
+  for (i = 0; i < n2; i++) {
+    p[i] = s[i];
+  }
+}

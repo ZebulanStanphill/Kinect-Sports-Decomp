@@ -1,61 +1,54 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef long HRESULT;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Clock_82F3C310 Clock_82F3C310;
 
-undefined8 fn_82F3C310(int param_1,undefined8 *param_2,longlong *param_3)
+typedef struct ClockVt_82F3C310 {
+    void *slot00[3];
+    HRESULT (*IsRunning)(Clock_82F3C310 *self, const void *id, unsigned int *running);  /* 0x0c */
+    void *slot10[7];
+    HRESULT (*GetTime)(Clock_82F3C310 *self, __int64 *time);                    /* 0x2c */
+} ClockVt_82F3C310;
 
+struct Clock_82F3C310 {
+    ClockVt_82F3C310 *vt;
+};
+
+typedef struct Obj_82F3C310 {
+    int pad00[3];
+    void *source;               /* 0x0c */
+    int pad10[4];
+    __int64 time;               /* 0x20 */
+    int pad28[11];
+    Clock_82F3C310 *clock;      /* 0x54 */
+} Obj_82F3C310;
+
+extern char lbl_8202E618[];
+
+HRESULT fn_82F3C310(Obj_82F3C310 *self, __int64 *latency, __int64 *time)
 {
-  int uVar1;
-  int aiStack_30 [2];
-  longlong lStack_28;
-  
-  if (*(int *)(param_1 + 0xc) == 0) {
-    uVar1 = 0xffffffffc00d36b6;
-  }
-  else {
-    lStack_28 = 0;
-    aiStack_30[0] = 0;
-    uVar1 = (**(code **)(**(int **)(param_1 + 0x54) + 0xc))
-                      (*(int **)(param_1 + 0x54),0xffffffff8202e618,aiStack_30);
-    if ((int)uVar1 >= 0) {
-      if (aiStack_30[0] == 0) {
-        lStack_28 = *(longlong *)(param_1 + 0x20);
-      }
-      else {
-        uVar1 = (**(code **)(**(int **)(param_1 + 0x54) + 0x2c))
-                          (*(int **)(param_1 + 0x54),&lStack_28);
-        if ((int)uVar1 < 0) {
-          return uVar1;
-        }
-        lStack_28 = lStack_28 + 0x1e;
-      }
-      if (param_2 != (undefined8 *)0x0) {
-        *param_2 = 0x1e;
-      }
-      if (param_3 != (longlong *)0x0) {
-        *param_3 = lStack_28;
-      }
-      *(longlong *)(param_1 + 0x20) = lStack_28;
+    HRESULT hr;
+    unsigned int running;
+    __int64 now;
+
+    if (self->source == 0)
+        return 0xC00D36B6;
+    now = 0;
+    running = 0;
+    hr = self->clock->vt->IsRunning(self->clock, lbl_8202E618, &running);
+    if (hr < 0)
+        return hr;
+    if (running != 0) {
+        hr = self->clock->vt->GetTime(self->clock, &now);
+        if (hr < 0)
+            return hr;
+        now += 30;
+    } else {
+        now = self->time;
     }
-  }
-  return uVar1;
+    if (latency != 0)
+        *latency = 30;
+    if (time != 0)
+        *time = now;
+    self->time = now;
+    return hr;
 }

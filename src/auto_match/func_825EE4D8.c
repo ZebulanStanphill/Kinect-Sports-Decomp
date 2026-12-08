@@ -1,43 +1,56 @@
-extern int fn_82622F28();
-extern int fn_82622F78();
-extern int fn_82623030();
-extern int fn_82638698();
-extern unsigned int lbl_82193CC0;
-extern unsigned int uStack_28;
-extern unsigned int uStack_78;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Device_825EE4D8 Device_825EE4D8;
 
-void fn_825EE4D8(int param_1,int param_2,__int64 param_3)
+typedef struct Context_825EE4D8 {
+    Device_825EE4D8 *device;
+} Context_825EE4D8;
 
+typedef struct Batch_825EE4D8 {
+    Context_825EE4D8 *context;
+    char pad04[0x8];
+    unsigned int frame; /* 0x0c */
+    __vector4 color; /* 0x10 */
+    char pad20[0x28];
+    unsigned int layer; /* 0x48 */
+    char pad4c[0x4];
+} Batch_825EE4D8;
+
+typedef struct Pass_825EE4D8 {
+    char pad00[0x78];
+    unsigned int stageFlags[2]; /* 0x78 */
+    unsigned int lastFrame;     /* 0x80 */
+    char pad84[0x4];
+    unsigned int layer; /* 0x88 */
+} Pass_825EE4D8;
+
+typedef struct Renderer_825EE4D8 {
+    char pad00[0x10];
+    int stage; /* 0x10 */
+} Renderer_825EE4D8;
+
+extern void fn_82638698(Device_825EE4D8 *device, unsigned int value);
+extern void fn_82622F78(Renderer_825EE4D8 *self, Pass_825EE4D8 *pass, Batch_825EE4D8 *batch);
+extern void fn_82622F28(Renderer_825EE4D8 *self, Pass_825EE4D8 *pass, Batch_825EE4D8 *batch);
+extern void fn_82623030(Renderer_825EE4D8 *self, Pass_825EE4D8 *pass, Batch_825EE4D8 *batch);
+
+void fn_825EE4D8(Renderer_825EE4D8 *self, Pass_825EE4D8 *pass, Batch_825EE4D8 *batch)
 {
-  unsigned __int64 *puVar1;
-  __int64 lVar2;
-  unsigned __int64 uStack_78;
-  unsigned int *apuStack_70 [18];
-  unsigned int uStack_28;
-  
-  if ((*(int *)(param_2 + 0x80) == 0) ||
-     (*(int *)(param_2 + 0x80) == ((unsigned int *)param_3)[3] + 1)) {
-    if ((*(unsigned int *)((*(int *)(param_1 + 0x10) + 0x1e) * 4 + param_2) & 0x2000) != 0) {
-      fn_82638698(*(unsigned int *)*(unsigned int *)param_3,lbl_82193CC0);
-    }
-    fn_82622F78(param_1,param_2,param_3);
-    puVar1 = &uStack_78;
-    param_3 = param_3 + -8;
-    lVar2 = 10;
-    do {
-      param_3 = param_3 + 8;
-      puVar1 = puVar1 + 1;
-      *puVar1 = *(unsigned __int64 *)param_3;
-      lVar2 = lVar2 + -1;
-    } while (lVar2 != 0);
-    uStack_28 = *(unsigned int *)(param_2 + 0x88);
-    fn_82622F28(param_1,param_2,apuStack_70);
-    if ((*(unsigned int *)((*(int *)(param_1 + 0x10) + 0x1e) * 4 + param_2) & 0x2000) != 0) {
-      fn_82638698(*apuStack_70[0],0);
-    }
-    fn_82623030(param_1,param_2,apuStack_70);
-  }
-  return;
-}
+    Batch_825EE4D8 copy;
+    float bias;
 
+    if (pass->lastFrame == 0 || pass->lastFrame == batch->frame + 1) {
+        if (pass->stageFlags[self->stage] & 0x2000) {
+            bias = 0.001f;
+            fn_82638698(batch->context->device, *(unsigned int *)&bias);
+        }
+        fn_82622F78(self, pass, batch);
+        copy = *batch;
+        copy.layer = pass->layer;
+        fn_82622F28(self, pass, &copy);
+        if (pass->stageFlags[self->stage] & 0x2000) {
+            fn_82638698(copy.context->device, 0);
+        }
+        fn_82623030(self, pass, &copy);
+    }
+}

@@ -1,243 +1,249 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern void fn_8234C188();
-extern void fn_8234C258();
-extern void fn_8234D330();
-extern int fn_8234D690();
-extern int fn_82560010();
-extern void fn_82564518();
-extern int fn_827EFC90();
-extern int memset();
-extern float lbl_821922C0;
-extern unsigned int lbl_8219627C[];
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_821AC494[];
-extern unsigned int lbl_821B1D00[];
-extern unsigned int lbl_821B1D08[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
 
-void fn_8234B5A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct String_8234B5A8 {
+    union {
+        char buffer[16];
+        char *pointer;
+    } text; /* 0x00 */
+
+    unsigned int size;     /* 0x10 */
+    unsigned int capacity; /* 0x14 */
+    int unknown18;         /* 0x18 */
+} String_8234B5A8;
+
+typedef struct Skeleton_8234B5A8 Skeleton_8234B5A8;
+
+typedef struct SkeletonVtable_8234B5A8 {
+    void *slots[5];
+    int (*FindBone)(Skeleton_8234B5A8 *self, int bone); /* 0x14 */
+} SkeletonVtable_8234B5A8;
+
+struct Skeleton_8234B5A8 {
+    SkeletonVtable_8234B5A8 *vtable; /* 0x00 */
+};
+
+typedef struct Avatar_8234B5A8 {
+    char pad0[0x1b4];
+    Skeleton_8234B5A8 *skeleton; /* 0x1b4 */
+} Avatar_8234B5A8;
+
+typedef struct Player_8234B5A8 {
+    char pad0[0x8c0];
+    Avatar_8234B5A8 *avatar; /* 0x8c0 */
+} Player_8234B5A8;
+
+typedef struct Hand_8234B5A8 {
+    __vector4 rotation;      /* 0x00 */
+    __vector4 scale;         /* 0x10 */
+    __vector4 unknown20;     /* 0x20 */
+    __vector4 position;      /* 0x30 */
+    int bone;                /* 0x40 */
+    float weight;            /* 0x44 */
+    float offset[3];         /* 0x48 */
+    float reach;             /* 0x54 */
+    float minimum;           /* 0x58 */
+    float velocity[3];       /* 0x5c */
+    float maximum;           /* 0x68 */
+    float speed;             /* 0x6c */
+    float blend;             /* 0x70 */
+    unsigned char active;    /* 0x74 */
+    unsigned char visible;   /* 0x75 */
+    Player_8234B5A8 *player; /* 0x78 */
+    char pad7c[0x4];
+} Hand_8234B5A8;
+
+typedef struct Pose_8234B5A8 {
+    void *sound;      /* 0x00 */
+    void *soundCount; /* 0x04 */
+    int value;        /* 0x08 */
+    void *source;     /* 0x0c */
+    int unknown10;    /* 0x10 */
+    int unknown14;    /* 0x14 */
+    int unknown18;    /* 0x18 */
+    void *bonesFirst; /* 0x1c */
+    void *bonesLast;  /* 0x20 */
+    void *bonesEnd;   /* 0x24 */
+    int unknown28;    /* 0x28 */
+} Pose_8234B5A8;
+
+typedef struct Sounds_8234B5A8 {
+    void *bank; /* 0x00 */
+} Sounds_8234B5A8;
+
+typedef struct Hands_8234B5A8 {
+    void *vtable;         /* 0x00 */
+    void *listenerVtable; /* 0x04 */
+    char pad8[0x8];
+    Hand_8234B5A8 left;      /* 0x10 */
+    Hand_8234B5A8 right;     /* 0x90 */
+    Player_8234B5A8 *player; /* 0x110 */
+    Sounds_8234B5A8 *sounds; /* 0x114 */
+    Pose_8234B5A8 poses[2];  /* 0x118 */
+} Hands_8234B5A8;
+
+extern char lbl_821B1D00[];
+extern char lbl_821B1D08[];
+extern const __vector4 lbl_82196750;
+extern const char lbl_8219627C[];
+extern const char lbl_821AC494[];
+
+extern void *memset(void *dest, int value, unsigned int size);
+extern void fn_827EFC90(void *bank, unsigned short id, void *data, void *context);
+extern int fn_82564518(void *bones, void *skeleton, unsigned int bone);
+extern void fn_8234D330(void *bones, const char *value);
+extern void fn_82230110(String_8234B5A8 *s, const char *text);
+extern String_8234B5A8 *fn_8234D690(String_8234B5A8 *result, const char *text, String_8234B5A8 *s);
+extern char *fn_82560010(void *bank, const char *name);
+extern void fn_82230300(String_8234B5A8 *s, int built, unsigned int new_size);
+extern void fn_8234C188(Hands_8234B5A8 *self, void *bank);
+extern void fn_8234C258(Hands_8234B5A8 *self, int index, String_8234B5A8 *name);
+
+static __forceinline int FindBone(Player_8234B5A8 *player, int bone)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v13, v71, v77;
-    unsigned int ctr = 0;
+    Skeleton_8234B5A8 *skeleton;
 
-    r11 = (unsigned int)&lbl_821B1D00;
-    r10 = (unsigned int)&lbl_821B1D08;
-    r11 = (unsigned int)&lbl_821B1D00;
-    r10 = (unsigned int)&lbl_821B1D08;
-    r27 = r3 + (16);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r10);
-    r29 = r4;
-    r25 = r5;
-    r5 = 128;
-    r4 = 0;
-    r3 = r27;
-    r30 = r6;
-    r23 = r31 + (4);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r26 = r31 + (144);
-    r5 = 128;
-    r4 = 0;
-    r3 = r26;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r9 = 2;
-    r10 = r31 + (280);
-    *(unsigned int *)(((char *)(r31) + (276))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (272))) = (unsigned int)(r29);
-    r30 = 0;
-    r11 = r10 + (-8);
-    r10 = r10 + (-44);
-    ctr = r9;
-L_8234B628:
-    *(unsigned int *)(((char *)(r10) + (44))) = (unsigned int)(r30);
-    r10 = (unsigned int)(((char *)(r10) + (44)));
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (24))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r30);
-    r11 = (unsigned int)(((char *)(r11) + (44)));
-    if (--ctr != 0) goto L_8234B628;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (2240))));
-    if (((r11) == (0))) goto L_8234B688;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    if (((r3) == (0))) goto L_8234B688;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 13;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r24 = r3;
-    goto L_8234B68C;
-L_8234B688:
-    r24 = -1;
-L_8234B68C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (2240))));
-    if (((r11) == (0))) goto L_8234B6C0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    if (((r3) == (0))) goto L_8234B6C0;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 12;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r28 = r3;
-    goto L_8234B6C4;
-L_8234B6C0:
-    r28 = -1;
-L_8234B6C4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (2240))));
-    r10 = 32;
-    v0 = v71;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)&lbl_821922C0;
-    v13 = v77;
-    r7 = (unsigned int)&lbl_82196750;
-    r21 = 160;
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r24);
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(unsigned char *)(((char *)(r31) + (132))) = (unsigned char)(r30);
-    r11 = (unsigned int)&lbl_821922C0;
-    *(unsigned int *)(((char *)(r31) + (136))) = (unsigned int)(r29);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned char *)(((char *)(r31) + (133))) = (unsigned char)(r30);
-    r8 = (unsigned int)&lbl_82196750;
-    r7 = 64;
-    f13 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r10 = 192;
-    f12 = (double)(*(const float *)(((char *)(r11) + (1180))));
-    r6 = r27;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r5 = r31;
-    f10 = (double)(*(const float *)(((char *)(r11) + (-16660))));
-    r4 = (r24 & 0xFFFFu);
-    f9 = (double)(*(const float *)(((char *)(r11) + (16))));
-    r3 = r25;
-    f11 = (double)(*(const float *)(((char *)(r11) + (592))));
-    *(float *)(((char *)(r31) + (100))) = (float)(f11);
-    *(float *)(((char *)(r31) + (120))) = (float)(f10);
-    *(float *)(((char *)(r31) + (124))) = (float)(f9);
-    *(float *)(((char *)(r31) + (84))) = (float)(f13);
-    *(float *)(((char *)(r31) + (88))) = (float)(f0);
-    *(float *)(((char *)(r31) + (92))) = (float)(f0);
-    *(float *)(((char *)(r31) + (96))) = (float)(f0);
-    *(float *)(((char *)(r31) + (104))) = (float)(f12);
-    *(float *)(((char *)(r31) + (108))) = (float)(f0);
-    *(float *)(((char *)(r31) + (112))) = (float)(f0);
-    *(float *)(((char *)(r31) + (116))) = (float)(f0);
-    *(float *)(((char *)(r31) + (128))) = (float)(f13);
-    v0 = *(const __vector4 *)(r8);
-    *(unsigned int *)(((char *)(r31) + (208))) = (unsigned int)(r28);
-    *(__vector4 *)(r27) = v0;
-    *(unsigned char *)(((char *)(r31) + (260))) = (unsigned char)(r30);
-    f11 = (double)(*(const float *)(((char *)(r11) + (20))));
-    *(unsigned int *)(((char *)(r31) + (264))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (212))) = (float)(f13);
-    *(unsigned char *)(((char *)(r31) + (261))) = (unsigned char)(r30);
-    *(float *)(((char *)(r31) + (216))) = (float)(f0);
-    *(float *)(((char *)(r31) + (220))) = (float)(f0);
-    *(float *)(((char *)(r31) + (224))) = (float)(f0);
-    *(float *)(((char *)(r31) + (232))) = (float)(f12);
-    *(float *)(((char *)(r31) + (228))) = (float)(f11);
-    *(float *)(((char *)(r31) + (236))) = (float)(f0);
-    *(float *)(((char *)(r31) + (240))) = (float)(f0);
-    *(float *)(((char *)(r31) + (244))) = (float)(f0);
-    *(float *)(((char *)(r31) + (248))) = (float)(f10);
-    *(float *)(((char *)(r31) + (252))) = (float)(f9);
-    *(float *)(((char *)(r31) + (256))) = (float)(f13);
-    *(__vector4 *)(((const char *)(r31) + (64))) = v13;
-    *(__vector4 *)(((const char *)(r31) + (160))) = v71;
-    v0 = *(const __vector4 *)(r8);
-    *(__vector4 *)(r26) = v0;
-    *(__vector4 *)(((const char *)(r31) + (192))) = v77;
-    r3 = (unsigned int)fn_827EFC90(r3, r4, r5);
-    r6 = r27;
-    r5 = r23;
-    r4 = 6;
-    r3 = r25;
-    r3 = (unsigned int)fn_827EFC90(r3, r4, r5);
-    r6 = r26;
-    r5 = r31;
-    r4 = (r28 & 0xFFFFu);
-    r3 = r25;
-    r3 = (unsigned int)fn_827EFC90(r3, r4, r5);
-    r6 = r26;
-    r5 = r23;
-    r4 = 34;
-    r3 = r25;
-    r3 = (unsigned int)fn_827EFC90(r3, r4, r5);
-    r30 = r31 + (308);
-    r4 = r22;
-    r3 = r30;
-    r5 = r24;
-    fn_82564518(r3, r4, r5);
-    r11 = (unsigned int)&lbl_8219627C;
-    r3 = r30;
-    r29 = (unsigned int)&lbl_8219627C;
-    r4 = r29;
-    fn_8234D330(r3, r4);
-    r30 = r31 + (352);
-    r5 = r28;
-    r3 = r30;
-    r4 = r22;
-    fn_82564518(r3, r4, r5);
-    r4 = r29;
-    r3 = r30;
-    fn_8234D330(r3, r4);
-    r11 = (unsigned int)&lbl_821AC494;
-    r3 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)&lbl_821AC494;
-    r3 = (unsigned int)fn_82230110(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_8234D690(r3, r4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (276))));
-    if (((r10) < (16))) goto L_8234B890;
-    r4 = (unsigned int)(*(const unsigned int *)((r3)));
-    goto L_8234B894;
-L_8234B890:
-    r4 = r3;
-L_8234B894:
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_82560010(r3, r4, r5);
-    r30 = r3;
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    if (((r30) == (0))) goto L_8234B8E4;
-    r4 = r25;
-    r3 = r31;
-    fn_8234C188(r3, r4);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = 0;
-    r3 = r31;
-    fn_8234C258(r3, r4);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = 1;
-    r3 = r31;
-    fn_8234C258(r3, r4);
-L_8234B8E4:
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    r3 = r31;
-    return;
+    if (player->avatar != 0) {
+        skeleton = player->avatar->skeleton;
+        if (skeleton != 0)
+            return skeleton->vtable->FindBone(skeleton, bone);
+    }
+    return -1;
+}
+
+static __forceinline void InitHand(Hand_8234B5A8 *hand, int bone, Player_8234B5A8 *player, float reach)
+{
+    hand->scale = __VMXGetReg(71);
+    hand->bone = bone;
+    hand->active = 0;
+    hand->player = player;
+    hand->visible = 0;
+    hand->weight = 1.0f;
+    hand->offset[0] = 0.0f;
+    hand->offset[1] = 0.0f;
+    hand->offset[2] = 0.0f;
+    hand->reach = reach;
+    hand->minimum = -25.0f;
+    hand->velocity[0] = 0.0f;
+    hand->velocity[1] = 0.0f;
+    hand->velocity[2] = 0.0f;
+    hand->maximum = 40.0f;
+    hand->speed = 10.0f;
+    hand->blend = 1.0f;
+    hand->rotation = lbl_82196750;
+    hand->position = __VMXGetReg(77);
+}
+
+static __forceinline const char *CStr(const String_8234B5A8 *s)
+{
+    return s->capacity >= 16 ? s->text.pointer : s->text.buffer;
+}
+
+static __forceinline void ZeroTail(int *tail)
+{
+    tail[0] = 0;
+    tail[1] = 0;
+    tail[2] = 0;
+    tail[3] = 0;
+    tail[4] = 0;
+    tail[5] = 0;
+    tail[6] = 0;
+    tail[7] = 0;
+    tail[8] = 0;
+}
+
+Hands_8234B5A8 *fn_8234B5A8(Hands_8234B5A8 *self, Player_8234B5A8 *player, void *bank,
+                            Sounds_8234B5A8 *sounds)
+{
+    String_8234B5A8 name;
+    String_8234B5A8 leftName;
+    int leftBone;
+    int rightBone;
+    Skeleton_8234B5A8 *skeleton;
+    char *found;
+    Sounds_8234B5A8 *soundBank;
+    String_8234B5A8 *joined;
+    int i;
+    __vector4 one;
+    __vector4 zero;
+    Pose_8234B5A8 *pose;
+
+    self->vtable = lbl_821B1D00;
+    self->listenerVtable = lbl_821B1D08;
+    memset(&self->left, 0, sizeof(self->left));
+    memset(&self->right, 0, sizeof(self->right));
+    self->sounds = sounds;
+    self->player = player;
+    pose = self->poses;
+    for (i = 2; i != 0; i--) {
+        pose->sound = 0;
+        ZeroTail((int *)&pose->soundCount);
+        pose++;
+    }
+    leftBone = FindBone(player, 0xd);
+    rightBone = FindBone(player, 0xc);
+    skeleton = player->avatar->skeleton;
+    one = __VMXGetReg(71);
+    zero = __VMXGetReg(77);
+    self->left.scale = one;
+    self->left.bone = leftBone;
+    self->left.active = 0;
+    self->left.player = player;
+    self->left.visible = 0;
+    self->left.weight = 1.0f;
+    self->left.offset[0] = 0.0f;
+    self->left.offset[1] = 0.0f;
+    self->left.offset[2] = 0.0f;
+    self->left.minimum = -25.0f;
+    self->left.reach = 15.0f;
+    self->left.velocity[0] = 0.0f;
+    self->left.velocity[1] = 0.0f;
+    self->left.velocity[2] = 0.0f;
+    self->left.maximum = 40.0f;
+    self->left.speed = 10.0f;
+    self->left.blend = 1.0f;
+    self->left.rotation = lbl_82196750;
+    self->left.position = zero;
+    self->right.scale = __VMXGetReg(71);
+    self->right.bone = rightBone;
+    self->right.active = 0;
+    self->right.player = player;
+    self->right.visible = 0;
+    self->right.weight = 1.0f;
+    self->right.offset[0] = 0.0f;
+    self->right.offset[1] = 0.0f;
+    self->right.offset[2] = 0.0f;
+    self->right.minimum = -25.0f;
+    self->right.reach = 20.0f;
+    self->right.velocity[0] = 0.0f;
+    self->right.velocity[1] = 0.0f;
+    self->right.velocity[2] = 0.0f;
+    self->right.maximum = 40.0f;
+    self->right.speed = 10.0f;
+    self->right.blend = 1.0f;
+    self->right.rotation = lbl_82196750;
+    self->right.position = __VMXGetReg(77);
+    fn_827EFC90(bank, (unsigned short)leftBone, self, &self->left);
+    fn_827EFC90(bank, 6, &self->listenerVtable, &self->left);
+    fn_827EFC90(bank, (unsigned short)rightBone, self, &self->right);
+    fn_827EFC90(bank, 0x22, &self->listenerVtable, &self->right);
+    fn_82564518(&self->poses[0].bonesFirst, skeleton, leftBone);
+    fn_8234D330(&self->poses[0].bonesFirst, lbl_8219627C);
+    fn_82564518(&self->poses[1].bonesFirst, skeleton, rightBone);
+    fn_8234D330(&self->poses[1].bonesFirst, lbl_8219627C);
+    fn_82230110(&name, lbl_821AC494);
+    joined = fn_8234D690(&leftName, "lefthand_", &name);
+    soundBank = self->sounds;
+    found = fn_82560010(soundBank->bank, CStr(joined));
+    fn_82230300(&leftName, 1, 0);
+    if (found != 0) {
+        fn_8234C188(self, bank);
+        fn_8234C258(self, 0, &name);
+        fn_8234C258(self, 1, &name);
+    }
+    fn_82230300(&name, 1, 0);
+    return self;
 }

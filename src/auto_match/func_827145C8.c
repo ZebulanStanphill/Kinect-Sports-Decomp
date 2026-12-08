@@ -1,128 +1,124 @@
-extern unsigned int *auStack_70;
-extern unsigned int fStack_44;
-extern unsigned int fStack_48;
-extern unsigned int fStack_4c;
-extern unsigned int fStack_50;
-extern unsigned int fStack_54;
-extern unsigned int fStack_58;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
-extern int fn_8267C498();
-extern int fn_82681B80();
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_82696330();
-extern int fn_82696AD0();
-extern int fn_826972E0();
-extern int fn_8269CEE0();
-extern int fn_82F68CC0();
-extern unsigned int lbl_82021544;
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
+typedef struct Character_827145C8 Character_827145C8;
 
-void fn_827145C8(int param_1)
+typedef struct CharacterVtbl_827145C8 {
+    void *pad0;
+    void (*invalidate)(Character_827145C8 *self); /* 0x04 */
+    void *pad8[3];
+    void (*setDirty)(Character_827145C8 *self, int flag); /* 0x14 */
+} CharacterVtbl_827145C8;
 
+typedef struct ColorTransform_827145C8 {
+    float m[4][2];
+} ColorTransform_827145C8;
+
+struct Character_827145C8 {
+    CharacterVtbl_827145C8 *vtbl; /* 0x00 */
+    int refs;                     /* 0x04 */
+    char pad8[0x1c];
+    ColorTransform_827145C8 cxform; /* 0x24 */
+};
+
+typedef struct CharacterRef_827145C8 {
+    Character_827145C8 *p;
+} CharacterRef_827145C8;
+
+typedef struct Value_827145C8 {
+    unsigned char type;
+    char pad1[0xf];
+} Value_827145C8;
+
+typedef struct Environment_827145C8 {
+    char pad0[0x78];
+    char stringContext[4]; /* 0x78 */
+} Environment_827145C8;
+
+typedef struct Call_827145C8 {
+    int pad0;
+    void *result;  /* 0x04 */
+    char *thisPtr; /* 0x08 */
+    char padc[0xc];
+    Environment_827145C8 *env; /* 0x18 */
+    int argCount;              /* 0x1c */
+} Call_827145C8;
+
+extern unsigned char fn_82695468(Call_827145C8 *call, int type);
+extern void fn_826954C0(Call_827145C8 *call, const char *name, int a, int b);
+extern void fn_8269CEE0(CharacterRef_827145C8 *out, void *weak);
+extern void fn_8267C498(Character_827145C8 *character);
+extern Value_827145C8 *fn_826957D0(Call_827145C8 *call, int index);
+extern void *fn_82696AD0(Value_827145C8 *value, Environment_827145C8 *env);
+extern unsigned char fn_82681B80(void *members, void *context, const char *name, Value_827145C8 *out);
+extern double fn_826972E0(Value_827145C8 *value, Environment_827145C8 *env);
+extern void fn_82696330(Value_827145C8 *value);
+
+void fn_827145C8(Call_827145C8 *call)
 {
-  unsigned int uVar1;
-  char cVar4;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  double dVar7;
-  double dVar8;
-  int *apiStack_80 [4];
-  unsigned char auStack_70 [16];
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
-  float fStack_54;
-  float fStack_50;
-  float fStack_4c;
-  float fStack_48;
-  float fStack_44;
-  
-  cVar4 = fn_82695468(param_1,0x15);
-  if (cVar4 == '\0') {
-    fn_826954C0(param_1,0xffffffff8200ef1c,0,0);
-  }
-  else {
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 8) == 0) {
-      uVar5 = 0;
-    }
-    if ((uVar5 & 0xffffffff) != 0) {
-      fn_8269CEE0(apiStack_80,uVar5 + 0x30);
-      if (apiStack_80[0] != (int *)0x0) {
-        apiStack_80[0][1] = apiStack_80[0][1] + 1;
-        fn_8267C498(apiStack_80[0]);
-      }
-      if (*(int *)(param_1 + 0x1c) < 1) {
-        if (apiStack_80[0] == (int *)0x0) {
-          return;
-        }
-      }
-      else {
-        if (apiStack_80[0] == (int *)0x0) {
-          return;
-        }
-        uVar1 = *(unsigned int *)(param_1 + 0x18);
-        uVar2 = fn_826957D0(param_1,0);
-        lVar3 = fn_82696AD0(uVar2,uVar1);
-        if (lVar3 != 0) {
-          fn_82F68CC0(&fStack_60,apiStack_80[0] + 9,0x20);
-          auStack_70[0] = 0;
-          lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18) + 0x78;
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4c0,auStack_70);
-          dVar8 = (double)lbl_82021544;
-          if (cVar4 != '\0') {
-            dVar7 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_50 = (float)((double)(float)dVar7 * dVar8);
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4bc,auStack_70);
-          if (cVar4 != '\0') {
-            dVar7 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_58 = (float)((double)(float)dVar7 * dVar8);
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4b8,auStack_70);
-          if (cVar4 != '\0') {
-            dVar7 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_60 = (float)((double)(float)dVar7 * dVar8);
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4b4,auStack_70);
-          if (cVar4 != '\0') {
-            dVar7 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_48 = (float)((double)(float)dVar7 * dVar8);
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4b0,auStack_70);
-          if (cVar4 != '\0') {
-            dVar8 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_4c = (float)dVar8;
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200f4ac,auStack_70);
-          if (cVar4 != '\0') {
-            dVar8 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_54 = (float)dVar8;
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff821c42ec,auStack_70);
-          if (cVar4 != '\0') {
-            dVar8 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_5c = (float)dVar8;
-          }
-          cVar4 = fn_82681B80(lVar3,lVar6,0xffffffff8200d784,auStack_70);
-          if (cVar4 != '\0') {
-            dVar8 = (double)fn_826972E0(auStack_70,*(unsigned int *)(param_1 + 0x18));
-            fStack_44 = (float)dVar8;
-          }
-          fn_82F68CC0(apiStack_80[0] + 9,&fStack_60,0x20);
-          (**(int (***)())(*apiStack_80[0] + 4))(apiStack_80[0]);
-          (**(int (***)())(*apiStack_80[0] + 0x14))(apiStack_80[0],0);
-          fn_82696330(auStack_70);
-        }
-      }
-      fn_8267C498(apiStack_80[0]);
-    }
-  }
-  return;
-}
+    char *color;
 
+    if (fn_82695468(call, 0x15) == 0) {
+        fn_826954C0(call, "Color", 0, 0);
+        return;
+    }
+    color = call->thisPtr ? call->thisPtr - 0x10 : 0;
+    if (color != 0) {
+        CharacterRef_827145C8 ref;
+        Character_827145C8 *target;
+
+        fn_8269CEE0(&ref, color + 0x30);
+        target = ref.p;
+        if (target != 0) {
+            target->refs++;
+            fn_8267C498(target);
+        }
+        if (call->argCount >= 1) {
+            void *object;
+
+            if (target == 0) {
+                return;
+            }
+            object = fn_82696AD0(fn_826957D0(call, 0), call->env);
+            if (object != 0) {
+                ColorTransform_827145C8 cxform;
+                Value_827145C8 value;
+                void *context;
+
+                cxform = target->cxform;
+                value.type = 0;
+                context = call->env->stringContext;
+                if (fn_82681B80(object, context, "ba", &value)) {
+                    cxform.m[2][0] = (float)fn_826972E0(&value, call->env) * 0.01f;
+                }
+                if (fn_82681B80(object, context, "ga", &value)) {
+                    cxform.m[1][0] = (float)fn_826972E0(&value, call->env) * 0.01f;
+                }
+                if (fn_82681B80(object, context, "ra", &value)) {
+                    cxform.m[0][0] = (float)fn_826972E0(&value, call->env) * 0.01f;
+                }
+                if (fn_82681B80(object, context, "aa", &value)) {
+                    cxform.m[3][0] = (float)fn_826972E0(&value, call->env) * 0.01f;
+                }
+                if (fn_82681B80(object, context, "bb", &value)) {
+                    cxform.m[2][1] = (float)fn_826972E0(&value, call->env);
+                }
+                if (fn_82681B80(object, context, "gb", &value)) {
+                    cxform.m[1][1] = (float)fn_826972E0(&value, call->env);
+                }
+                if (fn_82681B80(object, context, "rb", &value)) {
+                    cxform.m[0][1] = (float)fn_826972E0(&value, call->env);
+                }
+                if (fn_82681B80(object, context, "ab", &value)) {
+                    cxform.m[3][1] = (float)fn_826972E0(&value, call->env);
+                }
+                target->cxform = cxform;
+                target->vtbl->invalidate(target);
+                target->vtbl->setDirty(target, 0);
+                fn_82696330(&value);
+            }
+            fn_8267C498(target);
+        } else if (target != 0) {
+            fn_8267C498(target);
+        }
+    }
+}

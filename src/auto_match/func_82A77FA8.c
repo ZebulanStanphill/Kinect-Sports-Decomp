@@ -1,52 +1,42 @@
-extern int fn_82A774D8();
-extern int memcpy();
+typedef struct { unsigned f0; char pad[0x14]; unsigned f18; unsigned f1c; } Buf_82A77FA8;
+typedef struct { char pad0[4]; struct { char pad[0x214]; unsigned f214; } *f4; char pad8[0xb0]; Buf_82A77FA8 *buf; unsigned char *cur; unsigned fc0; char padc4[4]; long long total; } Obj_82A77FA8;
 
+extern int fn_82A774D8(Obj_82A77FA8 *);
+extern void *memcpy(void *, const void *, unsigned);
 
-unsigned __int64 fn_82A77FA8(int param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+unsigned fn_82A77FA8(Obj_82A77FA8 *o, unsigned size, unsigned char **dst)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0xb8);
-  uVar2 = *(unsigned int *)(param_1 + 0xbc);
-  uVar4 = 0;
-  if (((((unsigned __int64)puVar1[7] + (unsigned __int64)puVar1[6]) - (unsigned __int64)uVar2) + (unsigned __int64)*puVar1 &
-      0xffffffff) < (param_2 & 0xffffffff)) {
-    if (*param_3 == 0) {
-      *param_3 = *(unsigned int *)(*(int *)(param_1 + 4) + 0x214);
-    }
-    uVar3 = (unsigned __int64)*param_3;
-    while (((param_2 & 0xffffffff) != 0 && (*(int *)(param_1 + 0xc0) != 0))) {
-      puVar1 = *(unsigned int **)(param_1 + 0xb8);
-      uVar5 = (((unsigned __int64)puVar1[7] + (unsigned __int64)puVar1[6]) - (unsigned __int64)*(unsigned int *)(param_1 + 0xbc))
-              + (unsigned __int64)*puVar1;
-      if ((param_2 & 0xffffffff) < (uVar5 & 0xffffffff)) {
-        uVar5 = param_2;
-      }
-      memcpy(uVar3,(unsigned __int64)*(unsigned int *)(param_1 + 0xbc),uVar5);
-      param_2 = param_2 - uVar5;
-      *(int *)(param_1 + 0xbc) = *(int *)(param_1 + 0xbc) + (int)uVar5;
-      uVar4 = uVar5 + uVar4;
-      uVar3 = uVar5 + uVar3;
-      fn_82A774D8(param_1);
-    }
-  }
-  else {
-    if (*param_3 == 0) {
-      *param_3 = uVar2;
-    }
-    else {
-      memcpy(*param_3,(unsigned __int64)uVar2,param_2);
-    }
-    *(int *)(param_1 + 0xbc) = *(int *)(param_1 + 0xbc) + (int)param_2;
-    fn_82A774D8(param_1);
-    uVar4 = param_2;
-  }
-  *(unsigned __int64 *)(param_1 + 200) = (uVar4 & 0xffffffff) + *(__int64 *)(param_1 + 200);
-  return uVar4;
-}
+  Buf_82A77FA8 *b = o->buf;
+  unsigned char *cur = o->cur;
+  unsigned done = 0;
+  unsigned char *d;
+  unsigned n;
 
+  if (size > (b->f18 + b->f1c) - (unsigned)cur + b->f0) {
+    if (*dst == 0)
+      *dst = (unsigned char *)o->f4->f214;
+    d = *dst;
+    while (size != 0 && o->fc0 != 0) {
+      b = o->buf;
+      n = (b->f18 + b->f1c) - (unsigned)o->cur + b->f0;
+      if (size < n)
+        n = size;
+      memcpy(d, o->cur, n);
+      size = size - n;
+      o->cur = o->cur + n;
+      done = n + done;
+      d = d + n;
+      fn_82A774D8(o);
+    }
+  } else {
+    if (*dst != 0)
+      memcpy(*dst, cur, size);
+    else
+      *dst = cur;
+    done = size;
+    o->cur = o->cur + size;
+    fn_82A774D8(o);
+  }
+  o->total = o->total + done;
+  return done;
+}

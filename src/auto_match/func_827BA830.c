@@ -1,25 +1,6 @@
-extern int fn_827B4F80();
-extern int fn_827BA7C0();
-extern unsigned int uStack_14;
-extern unsigned int uStack_18;
-extern unsigned int uStack_1e;
-extern unsigned int uStack_20;
-
-
-void fn_827BA830(int param_1,unsigned short param_2,unsigned short param_3)
-
-{
-  unsigned short uStack_20;
-  unsigned short uStack_1e;
-  struct { unsigned int first; unsigned int second; } stack_pair_18;
-
-  
-  stack_pair_18.first = *(unsigned int *)(param_1 + 0x14);
-  stack_pair_18.second = 1;
-  uStack_20 = param_2;
-  uStack_1e = param_3;
-  fn_827B4F80(param_1 + 4,&stack_pair_18.first);
-  fn_827BA7C0(param_1 + 0x14,&uStack_20);
-  return;
-}
-
+extern int fn_827B4F80(); extern int fn_827BA7C0();
+typedef struct { int first; int second; } P18; typedef struct { unsigned short a; unsigned short b; } S20;
+typedef struct { char pad[4]; int f4; char pad2[12]; int f14; } O;
+static __forceinline void B(O *o, S20 s) { fn_827BA7C0(&o->f14, &s); }
+static __forceinline void A(O *o, int v) { P18 p; p.first = v; p.second = 1; fn_827B4F80(&o->f4, &p); }
+void fn_827BA830(O *o, unsigned short x, unsigned short y) { S20 s; s.a = x; s.b = y; A(o, o->f14); B(o, s); }

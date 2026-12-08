@@ -1,91 +1,80 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Input_83039958 {
+    float values[6];
+    unsigned int field18;
+    unsigned int field1C;
+    unsigned int field20;
+    unsigned int field24;
+    float scale;
+    float time;
+    unsigned char dirty;
+} Input_83039958;
 
-void fn_83039958(undefined4 *param_1,float *param_2)
+typedef struct Output_83039958 {
+    union {
+        float floats[8];
+        short shorts[16];
+        unsigned char bytes[32];
+    } values;
 
+    unsigned int field20;
+    unsigned int field24;
+    unsigned int field28;
+    unsigned int field2C;
+    char padding[0x14];
+    float time;
+    float scale;
+    unsigned char format;
+    unsigned char count;
+    unsigned char reserved;
+    unsigned char dirty;
+} Output_83039958;
+
+void fn_83039958(Output_83039958 *self, const Input_83039958 *input)
 {
-  char cVar1;
-  float fVar2;
-  float fVar3;
-  undefined2 *puVar4;
-  undefined4 *puVar5;
-  float *pfVar6;
-  uint uVar7;
-  undefined1 uVar8;
-  undefined2 uStack_a;
-  
-  cVar1 = *(char *)(param_1 + 0x13);
-  if ((((cVar1 == '\x04') || (cVar1 == '\x05')) || (cVar1 == '\x06')) || (cVar1 == '\a')) {
-    uVar7 = 0;
-    if (*(char *)((int)param_1 + 0x4d) != '\0') {
-      pfVar6 = param_2;
-      do {
-        fVar3 = *pfVar6 * 127.0 + 128.0;
-        if (255.0 < fVar3) {
-          fVar3 = 255.0;
+    unsigned int i;
+    unsigned char format = self->format;
+    unsigned char dirty;
+    float time;
+    if (format == 4 || format == 5 || format == 6 || format == 7) {
+        const float max = 255.0f;
+        const float bias = 128.0f;
+        const float factor = 127.0f;
+        for (i = 0; i < self->count; ++i) {
+            float value = input->values[i] * factor + bias;
+            if (value > max) {
+                value = max;
+            }
+            self->values.bytes[i] = (unsigned char)value;
         }
-        pfVar6 = pfVar6 + 1;
-        (*((unsigned char *)(&(uStack_a)) + 1)) = (undefined1)(longlong)fVar3;
-        *(undefined1 *)(uVar7 + (int)param_1) = (undefined1)uStack_a;
-        uVar7 = uVar7 + 1;
-      } while (uVar7 < *(byte *)((int)param_1 + 0x4d));
-    }
-  }
-  else if (((cVar1 == '\0') || (cVar1 == '\x01')) || ((cVar1 == '\x02' || (cVar1 == '\x03')))) {
-    uVar7 = 0;
-    if (*(char *)((int)param_1 + 0x4d) != '\0') {
-      puVar4 = (undefined2 *)((int)param_1 + -2);
-      pfVar6 = param_2;
-      do {
-        fVar3 = *pfVar6 * 32767.0;
-        if (((32767.0 <= fVar3) || (fVar2 = -32768.0, -32768.0 < fVar3)) &&
-           (fVar2 = fVar3, 32767.0 <= fVar3)) {
-          fVar2 = 32767.0;
+    } else if (format == 0 || format == 1 || format == 2 || format == 3) {
+        const float min = -32768.0f;
+        const float max = 32767.0f;
+        for (i = 0; i < self->count; ++i) {
+            float value = input->values[i] * max;
+            if (!(value < max) || value > min) {
+                value = value < max ? value : max;
+            } else if (value <= min) {
+                value = min;
+            } else {
+                value = max;
+            }
+            self->values.shorts[i] = (short)value;
         }
-        uStack_a = (undefined2)(int)fVar2;
-        uVar7 = uVar7 + 1;
-        puVar4 = puVar4 + 1;
-        *puVar4 = uStack_a;
-        pfVar6 = pfVar6 + 1;
-      } while (uVar7 < *(byte *)((int)param_1 + 0x4d));
+    } else if (format == 8 || format == 9 || format == 10 || format == 11) {
+        for (i = 0; i < self->count; ++i) {
+            self->values.floats[i] = input->values[i];
+        }
     }
-  }
-  else if (((((cVar1 == '\b') || (cVar1 == '\t')) || (cVar1 == '\n')) || (cVar1 == '\v')) &&
-          (uVar7 = 0, *(char *)((int)param_1 + 0x4d) != '\0')) {
-    puVar5 = param_1;
-    do {
-      uVar7 = uVar7 + 1;
-      *puVar5 = *(undefined4 *)(((int)param_2 - (int)param_1) + (int)puVar5);
-      puVar5 = puVar5 + 1;
-    } while (uVar7 < *(byte *)((int)param_1 + 0x4d));
-  }
-  param_1[8] = param_2[6];
-  uVar8 = 1;
-  param_1[9] = param_2[7];
-  param_1[10] = param_2[8];
-  param_1[0xb] = param_2[9];
-  param_1[0x12] = param_2[10];
-  if ((float)param_1[0x11] == param_2[0xb]) {
-    uVar8 = *(undefined1 *)(param_2 + 0xc);
-  }
-  *(undefined1 *)((int)param_1 + 0x4f) = uVar8;
-  return;
+    self->field20 = input->field18;
+    time = self->time;
+    self->field24 = input->field1C;
+    self->field28 = input->field20;
+    self->field2C = input->field24;
+    self->scale = input->scale;
+    if (time != input->time) {
+        dirty = 1;
+    } else {
+        dirty = input->dirty;
+    }
+    self->dirty = dirty;
 }

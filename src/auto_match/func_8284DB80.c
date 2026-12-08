@@ -1,42 +1,35 @@
-extern int fn_828387E0();
-extern int fn_82A94AA8();
+typedef struct Item_8284DB80 { char pad[0x24]; unsigned short w24; unsigned short w26; char pad28[8]; unsigned char b30; } Item_8284DB80;
+typedef struct Entry_8284DB80 { unsigned src; unsigned dst; unsigned x; } Entry_8284DB80;
+typedef struct Sub_8284DB80 { char pad[4]; unsigned short count; unsigned short pad2; Entry_8284DB80 e[1]; } Sub_8284DB80;
+typedef struct Rec_8284DB80 { unsigned short size; unsigned char type; unsigned char pad3; Sub_8284DB80 sub; } Rec_8284DB80;
+typedef struct Owner_8284DB80 { char pad[0x120]; Rec_8284DB80 **recs; } Owner_8284DB80;
+extern void fn_828387E0(Item_8284DB80 *, Item_8284DB80 *);
+extern unsigned fn_82A94AA8(unsigned short, unsigned short, int);
 
-
-void fn_8284DB80(int param_1,int *param_2)
-
+void fn_8284DB80(Owner_8284DB80 *o, Item_8284DB80 ***pp)
 {
-  int iVar1;
-  int iVar2;
-  unsigned short *puVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned short *puVar6;
-  
-  for (puVar6 = (unsigned short *)**(unsigned int **)(param_1 + 0x120); *(char *)(puVar6 + 1) != '\x1d';
-      puVar6 = (unsigned short *)((unsigned int)*puVar6 + (int)puVar6)) {
-    if (*(char *)(puVar6 + 1) == 'E') {
-      iVar1 = *param_2;
-      uVar5 = 0;
-      puVar3 = puVar6;
-      if (puVar6[4] != 0) {
+  Rec_8284DB80 *rec;
+  for (rec = *o->recs; rec->type != 0x1d; rec = (Rec_8284DB80 *)((char *)rec + rec->size)) {
+    if (rec->type == 0x45) {
+      Item_8284DB80 **tab = (Item_8284DB80 **)*pp;
+      unsigned i = 0;
+      Sub_8284DB80 *s = &rec->sub;
+      Entry_8284DB80 *e = s->e;
+      if (rec->sub.count != 0) {
         do {
-          iVar2 = *(int *)(*(int *)(puVar3 + 6) * 4 + iVar1);
-          if (iVar2 != 0) {
-            iVar4 = fn_82A94AA8(*(unsigned short *)(iVar2 + 0x24),*(unsigned short *)(iVar2 + 0x26),0);
-            if ((iVar4 == 0) || (*(char *)(iVar2 + 0x30) == '\x01')) {
-              *(int *)(*(int *)(puVar3 + 8) * 4 + iVar1) = iVar2;
-            }
-            iVar4 = *(int *)(*(int *)(puVar3 + 8) * 4 + iVar1);
-            if ((iVar4 != 0) && (*(char *)(iVar4 + 0x30) != *(char *)(iVar2 + 0x30))) {
-              fn_828387E0(iVar4,iVar2);
-            }
+          Item_8284DB80 *it = tab[e->src];
+          if (it != 0) {
+            Item_8284DB80 *d;
+            if (fn_82A94AA8(it->w24, it->w26, 0) == 0 || it->b30 == 1)
+              tab[e->dst] = it;
+            d = tab[e->dst];
+            if (d != 0 && d->b30 != it->b30)
+              fn_828387E0(d, it);
           }
-          uVar5 = uVar5 + 1;
-          puVar3 = puVar3 + 6;
-        } while (uVar5 < puVar6[4]);
+          i++;
+          e++;
+        } while (i < s->count);
       }
     }
   }
-  return;
 }
-

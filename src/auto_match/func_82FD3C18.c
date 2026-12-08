@@ -1,44 +1,26 @@
-void fn_82FD3C18(__int64 param_1,__int64 param_2,__int64 param_3,unsigned __int64 param_4)
+void __dcbt(int offset, const void *base);
 
+void fn_82FD3C18(char *start, char *current, char *end, unsigned int size)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  
-  if (0x3ff < (param_4 & 0xffffffff)) {
-    param_4 = 0x400;
-  }
-  uVar2 = param_3 - param_2;
-  if ((param_4 & 0xffffffff) <= (param_3 - param_2 & 0xffffffffU)) {
-    uVar2 = param_4;
-  }
-  lVar3 = 0;
-  if ((uVar2 & 0xffffffff) != 0) {
-    lVar1 = ((uVar2 - 1 & 0xffffffff) >> 7) + 1;
-    do {
-      dataCacheBlockTouch(lVar3 + param_2);
-      lVar3 = lVar3 + 0x80;
-      lVar1 = lVar1 + -1;
-    } while (lVar1 != 0);
-  }
-  if ((param_4 & 0xffffffff) <= (uVar2 & 0xffffffff)) {
-    return;
-  }
-  uVar4 = param_3 - param_1;
-  if ((param_4 - uVar2 & 0xffffffff) <= (param_3 - param_1 & 0xffffffffU)) {
-    uVar4 = param_4 - uVar2;
-  }
-  lVar3 = 0;
-  if ((uVar4 & 0xffffffff) == 0) {
-    return;
-  }
-  lVar1 = ((uVar4 - 1 & 0xffffffff) >> 7) + 1;
-  do {
-    dataCacheBlockTouch(lVar3 + param_2);
-    lVar3 = lVar3 + 0x80;
-    lVar1 = lVar1 + -1;
-  } while (lVar1 != 0);
-  return;
+    unsigned int count;
+    unsigned int offset;
+    if (size >= 1024) {
+        size = 1024;
+    }
+    count = (unsigned int)(end - current);
+    if (count >= size) {
+        count = size;
+    }
+    for (offset = 0; offset < count; offset += 128) {
+        __dcbt(offset, current);
+    }
+    if (count < size) {
+        unsigned int remaining = (unsigned int)(end - start);
+        if (remaining >= size - count) {
+            remaining = size - count;
+        }
+        for (offset = 0; offset < remaining; offset += 128) {
+            __dcbt(offset, current);
+        }
+    }
 }
-

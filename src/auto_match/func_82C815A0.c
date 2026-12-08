@@ -1,72 +1,61 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82C800C8();
-extern int fn_82C80400();
+typedef struct {
+  int f0;
+  int f4;
+  int f8;
+  int fc;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+  int f20;
+  int f24;
+  int f28;
+  int f2c;
+  int f30;
+  char pad34[0x128 - 0x34];
+  int f128;
+} Inner_82C815A0;
 
+typedef struct {
+  Inner_82C815A0 *in;
+} Obj_82C815A0;
 
-bool fn_82C815A0(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+extern int fn_82C800C8(int, int, int, ...);
+extern int fn_82C80400(Inner_82C815A0 *);
 
+unsigned char fn_82C815A0(Obj_82C815A0 *self, int a, int b, int c, int d, int e, int f, int g, int h)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int in_stack_00000054;
-  
-  iVar7 = (int)param_7;
-  iVar6 = (int)param_6;
-  iVar5 = (int)param_5;
-  param_1 = (int *)*param_1;
-  iVar2 = (int)param_2;
-  uVar1 = *(unsigned int *)(*param_1 + 0x10);
-  if ((((-1 < iVar2) && (iVar3 = (int)param_3, -1 < iVar3)) && (iVar4 = (int)param_4, 0 < iVar4)) &&
-     (((0 < iVar5 && (-1 < iVar6)) &&
-      ((-1 < iVar7 && ((iVar8 = (int)param_8, 0 < iVar8 && (0 < in_stack_00000054)))))))) {
-    iVar9 = param_1[9];
-    if (iVar9 < 1) {
-      iVar9 = -iVar9;
-    }
-    if (iVar2 + iVar4 <= iVar9) {
-      iVar9 = param_1[10];
-      if (iVar9 < 1) {
-        iVar9 = -iVar9;
-      }
-      if (iVar3 + iVar5 <= iVar9) {
-        iVar9 = param_1[0xb];
-        if (iVar9 < 1) {
-          iVar9 = -iVar9;
-        }
-        if (iVar6 + iVar8 <= iVar9) {
-          iVar9 = param_1[0xc];
-          if (iVar9 < 1) {
-            iVar9 = -iVar9;
-          }
-          if ((((iVar7 + in_stack_00000054 <= iVar9) &&
-               (iVar9 = fn_82C800C8(uVar1,param_4,param_5,param_1[0x4a]), iVar9 == 0)) &&
-              (iVar9 = fn_82C800C8(uVar1,param_8,in_stack_00000054), iVar9 == 0)) &&
-             ((iVar9 = fn_82C800C8(uVar1,param_2,param_3), iVar9 == 0 &&
-              (iVar9 = fn_82C800C8(uVar1,param_6,param_7), iVar9 == 0)))) {
-            param_1[1] = iVar2;
-            param_1[2] = iVar3;
-            param_1[5] = iVar6;
-            param_1[6] = iVar7;
-            param_1[3] = iVar4;
-            param_1[4] = iVar5;
-            param_1[7] = iVar8;
-            param_1[8] = in_stack_00000054;
-            iVar2 = fn_82C80400(param_1);
-            return iVar2 == 0;
+  Inner_82C815A0 *p = self->in;
+  int ctx = *(int *)((char *)p->f0 + 0x10);
+  int t;
+
+  if (a >= 0 && b >= 0 && c >= 1 && d >= 1 && e >= 0 && f >= 0 && g >= 1 && h >= 1) {
+    t = p->f24;
+    if (t <= 0) t = -t;
+    if (a + c <= t) {
+      t = p->f28;
+      if (t <= 0) t = -t;
+      if (b + d <= t) {
+        t = p->f2c;
+        if (t <= 0) t = -t;
+        if (e + g <= t) {
+          t = p->f30;
+          if (t <= 0) t = -t;
+          if (f + h <= t && fn_82C800C8(ctx, c, d, p->f128) == 0 && fn_82C800C8(ctx, g, h) == 0 &&
+              fn_82C800C8(ctx, a, b) == 0 && fn_82C800C8(ctx, e, f) == 0) {
+            p->f4 = a;
+            p->f8 = b;
+            p->f14 = e;
+            p->f18 = f;
+            p->fc = c;
+            p->f10 = d;
+            p->f1c = g;
+            p->f20 = h;
+            return fn_82C80400(p) == 0;
           }
         }
       }
     }
   }
-  return true;
+  return 1;
 }
-

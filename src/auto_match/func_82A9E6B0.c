@@ -2,54 +2,46 @@ extern int fn_82A9A4B8();
 extern int fn_82A9A548();
 extern int fn_82A9CFC8();
 
+typedef struct { char *data; unsigned int size; unsigned int cap; } Vec;
+typedef struct { int *data; unsigned int size; unsigned int cap; } VecI;
+typedef struct { unsigned int id; int pad[2]; Vec v; } E2;
+typedef struct { unsigned int id; int pad[3]; VecI v; } E3;
+typedef struct { char p[0x78]; Vec *v1; char q[0x14]; int status; } O;
 
-void fn_82A9E6B0(int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5)
-
+void fn_82A9E6B0(O *o, unsigned int i, unsigned int j, unsigned int k, int val)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar3;
-  
-  piVar1 = (int *)(param_1 + 0x90);
-  if (-1 < *(int *)(param_1 + 0x90)) {
-    iVar3 = *(int *)(param_1 + 0x78);
-    if (*(unsigned int *)(iVar3 + 4) <= param_2) {
-      uVar2 = param_2 + 1;
-      if (*(unsigned int *)(iVar3 + 8) < uVar2) {
-        fn_82A9A548(iVar3,uVar2,piVar1);
-      }
-      *(unsigned int *)(iVar3 + 4) = uVar2;
-      if (*piVar1 < 0) {
-        return;
-      }
+  int *st;
+  void *cur;
+  Vec *v2;
+  VecI *v3;
+  unsigned int n;
+  st = &o->status;
+  if (*st >= 0) {
+    cur = o->v1;
+    if (((Vec *)cur)->size <= i) {
+      n = i + 1;
+      if (n > ((Vec *)cur)->cap) fn_82A9A548(cur, n, st);
+      ((Vec *)cur)->size = n;
+      if (*st < 0) return;
     }
-    iVar3 = param_2 * 0x18 + **(int **)(param_1 + 0x78);
-    *(unsigned int *)(param_2 * 0x18 + **(int **)(param_1 + 0x78)) = param_2;
-    if (*(unsigned int *)(iVar3 + 0x10) <= param_3) {
-      uVar2 = param_3 + 1;
-      if (*(unsigned int *)(iVar3 + 0x14) < uVar2) {
-        fn_82A9A4B8(iVar3 + 0xc,uVar2,piVar1);
-      }
-      *(unsigned int *)(iVar3 + 0x10) = uVar2;
-      if (*piVar1 < 0) {
-        return;
-      }
+    cur = o->v1->data + i * 0x18;
+    ((E2 *)cur)->id = i;
+    if (((E2 *)cur)->v.size <= j) {
+      v2 = &((E2 *)cur)->v;
+      n = j + 1;
+      if (n > v2->cap) fn_82A9A4B8(v2, n, st);
+      v2->size = n;
+      if (*st < 0) return;
     }
-    iVar3 = *(int *)(iVar3 + 0xc);
-    *(unsigned int *)(param_3 * 0x1c + iVar3) = param_3;
-    iVar3 = param_3 * 0x1c + iVar3;
-    if (*(unsigned int *)(iVar3 + 0x14) <= param_4) {
-      uVar2 = param_4 + 1;
-      if (*(unsigned int *)(iVar3 + 0x18) < uVar2) {
-        fn_82A9CFC8(iVar3 + 0x10,uVar2,piVar1);
-      }
-      *(unsigned int *)(iVar3 + 0x14) = uVar2;
-      if (*piVar1 < 0) {
-        return;
-      }
+    cur = ((E2 *)cur)->v.data + j * 0x1c;
+    ((E3 *)cur)->id = j;
+    if (((E3 *)cur)->v.size <= k) {
+      v3 = &((E3 *)cur)->v;
+      n = k + 1;
+      if (n > v3->cap) fn_82A9CFC8(v3, n, st);
+      v3->size = n;
+      if (*st < 0) return;
     }
-    *(unsigned int *)(param_4 * 4 + *(int *)(iVar3 + 0x10)) = param_5;
+    ((E3 *)cur)->v.data[k] = val;
   }
-  return;
 }
-

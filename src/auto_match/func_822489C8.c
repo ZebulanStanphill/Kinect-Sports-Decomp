@@ -1,65 +1,75 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_822489C8 {
+    struct Node_822489C8 *next;
+    int pad4[3];
+    int key;                     /* 0x10 */
+} Node_822489C8;
 
-extern void fn_82381BC0();
-extern unsigned char fn_8288B760();
+typedef struct Set_822489C8 {
+    struct SetVt_822489C8 *vt;
+} Set_822489C8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct SetVt_822489C8 {
+    void *slots[14];
+    unsigned char (*contains)(Set_822489C8 *self, int key);   /* 0x38 */
+} SetVt_822489C8;
 
-longlong fn_822489C8(int param_1)
+typedef struct Profile_822489C8 {
+    char pad0[0x1ec];
+    Set_822489C8 unlocked;       /* 0x1ec */
+} Profile_822489C8;
 
+typedef struct Data_822489C8 {
+    char pad0[0x220];
+    Node_822489C8 *items;        /* 0x220 */
+} Data_822489C8;
+
+typedef struct Owner_822489C8 {
+    struct OwnerVt_822489C8 *vt;
+    int pad4[3];
+    Data_822489C8 *data;         /* 0x10 */
+} Owner_822489C8;
+
+typedef struct OwnerVt_822489C8 {
+    void *slots[2];
+    Profile_822489C8 *(*getProfile)(Owner_822489C8 *self);   /* 0x08 */
+} OwnerVt_822489C8;
+
+typedef struct Obj_822489C8 {
+    char pad0[0x38];
+    Owner_822489C8 *owner;       /* 0x38 */
+} Obj_822489C8;
+
+extern unsigned char fn_8288B760(Owner_822489C8 *o);
+extern void fn_82381BC0(Node_822489C8 **it);
+
+static __forceinline unsigned char Contains(Profile_822489C8 *p, Node_822489C8 *n)
 {
-  int *piVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  uchar uVar5;
-  int iVar4;
-  char cVar6;
-  longlong lVar7;
-  undefined4 *apuStack_30 [4];
-  
-  if ((*(int *)(param_1 + 0x38) == 0) ||
-     (uVar5 = fn_8288B760(*(int *)(param_1 + 0x38)), uVar5 == '\0')) {
-    lVar7 = 0;
-  }
-  else {
-    piVar1 = *(int **)(param_1 + 0x38);
-    lVar7 = 1;
-    puVar2 = *(undefined4 **)(piVar1[4] + 0x220);
-    apuStack_30[0] = (undefined4 *)*puVar2;
-    while (puVar3 = apuStack_30[0], apuStack_30[0] != puVar2) {
-      if (lVar7 == 0) {
-LAB_82248a48:
-        lVar7 = 0;
-      }
-      else {
-        iVar4 = (**(code **)(*piVar1 + 8))();
-        cVar6 = (**(code **)(*(int *)(iVar4 + 0x1ec) + 0x38))((int *)(iVar4 + 0x1ec),puVar3[4]);
-        lVar7 = 1;
-        if (cVar6 == '\0') goto LAB_82248a48;
-      }
-      fn_82381BC0(apuStack_30);
-      piVar1 = *(int **)(param_1 + 0x38);
-      puVar2 = *(undefined4 **)(piVar1[4] + 0x220);
+    Set_822489C8 *s = &p->unlocked;
+    return s->vt->contains(s, n->key);
+}
+
+unsigned char fn_822489C8(Obj_822489C8 *o)
+{
+    unsigned char ok;
+    Node_822489C8 *it;
+    Node_822489C8 *head;
+    Node_822489C8 *n;
+    Owner_822489C8 *w;
+
+    if ((int)o->owner == 0 || fn_8288B760(o->owner) == 0) {
+        return 0;
     }
-  }
-  return lVar7;
+    w = o->owner;
+    ok = 1;
+    head = w->data->items;
+    n = head->next;
+    it = n;
+    while (n != head) {
+        ok = ok && Contains(w->vt->getProfile(w), n);
+        fn_82381BC0(&it);
+        w = o->owner;
+        head = w->data->items;
+        n = it;
+    }
+    return ok;
 }

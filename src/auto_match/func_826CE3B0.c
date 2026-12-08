@@ -1,53 +1,69 @@
-extern int fn_8267C498();
-extern int fn_82699740();
-extern int fn_826BD928();
+typedef struct Obj Obj;
+typedef struct ObjVtbl {
+    void *f0;
+    void *f4;
+    int (*f8)(Obj *);
+    void (*fc)(Obj *);
+} ObjVtbl;
+struct Obj {
+    ObjVtbl *vt;
+};
+typedef struct Item {
+    int pad0;
+    int ref;
+    Obj *obj;
+} Item;
+typedef struct ItemVec {
+    int pad0[2];
+    Item **data;
+    unsigned int size;
+} ItemVec;
+typedef struct Elem {
+    char pad0[0x66];
+    unsigned char flags;
+    char pad1;
+    Obj sub;
+} Elem;
+typedef struct Thing {
+    char pad0[0xa8];
+    Elem **elems;
+    unsigned int count;
+    char pad1[0x1b4 - 0xb0];
+    ItemVec *items;
+} Thing;
 
+extern void fn_8267C498(Item *);
+extern void fn_82699740(void *, int);
+extern Thing *fn_826BD928(Obj *);
 
-void fn_826CE3B0(int param_1)
-
+static Item *copy_ref(Item *const *src)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  
-  iVar3 = *(int *)(param_1 + 0x1b4);
-  if (iVar3 != 0) {
-    uVar2 = 0;
-    if (*(int *)(iVar3 + 0xc) != 0) {
-      iVar4 = 0;
-      do {
-        iVar3 = *(int *)(iVar3 + 8);
-        iVar1 = *(int *)(iVar3 + iVar4);
-        if (iVar1 != 0) {
-          *(int *)(iVar1 + 4) = *(int *)(iVar1 + 4) + 1;
-        }
-        iVar3 = *(int *)(iVar3 + iVar4);
-        (**(int (***)())(**(int **)(iVar3 + 8) + 0xc))();
-        fn_8267C498(iVar3);
-        iVar3 = *(int *)(param_1 + 0x1b4);
-        uVar2 = uVar2 + 1;
-        iVar4 = iVar4 + 4;
-      } while (uVar2 < *(unsigned int *)(iVar3 + 0xc));
+    if ((int)*src != 0) {
+        (*src)->ref++;
     }
-    fn_82699740(iVar3 + 8,0);
-  }
-  uVar2 = 0;
-  if (*(int *)(param_1 + 0xac) != 0) {
-    iVar3 = 0;
-    do {
-      iVar4 = *(int *)(*(int *)(param_1 + 0xa8) + iVar3);
-      if ((*(unsigned char *)(iVar4 + 0x66) & 0x80) != 0) {
-        iVar1 = (**(int (***)())(*(int *)(iVar4 + 0x68) + 8))(iVar4 + 0x68);
-        if (iVar1 == 2) {
-          fn_826BD928(iVar4 + 0x68);
-          ((int (*)())fn_826CE3B0)();
-        }
-      }
-      uVar2 = uVar2 + 1;
-      iVar3 = iVar3 + 4;
-    } while (uVar2 < *(unsigned int *)(param_1 + 0xac));
-  }
-  return;
+    return *src;
 }
 
+void fn_826CE3B0(Thing *t)
+{
+    unsigned int i;
+    Item *it;
+    Elem *e;
+
+    if (t->items != 0) {
+        for (i = 0; i < t->items->size; i++) {
+            it = copy_ref(&t->items->data[i]);
+            it->obj->vt->fc(it->obj);
+            fn_8267C498(it);
+        }
+        fn_82699740(&t->items->data, 0);
+    }
+    for (i = 0; i < t->count; i++) {
+        e = t->elems[i];
+        if (e->flags & 0x80) {
+            if (e->sub.vt->f8(&e->sub) == 2) {
+                fn_826CE3B0(fn_826BD928(&e->sub));
+            }
+        }
+    }
+}

@@ -1,42 +1,66 @@
-#define true 1
-extern int fn_82AA66A8();
+typedef struct BitSet_82B41D68 {
+    unsigned int count;
+    unsigned int bits[1];
+} BitSet_82B41D68;
 
+typedef struct Value_82B41D68 {
+    char pad00[0x28];
+    BitSet_82B41D68 *dominators;
+    char pad2c[0x30 - 0x2c];
+    unsigned int id;
+} Value_82B41D68;
 
-int fn_82B41D68(unsigned __int64 param_1,int *param_2,int param_3,int param_4)
+typedef struct Def_82B41D68 {
+    char pad00[0x1c];
+    Value_82B41D68 *value;
+} Def_82B41D68;
 
+typedef struct Node_82B41D68 {
+    int pad00;
+    struct Node_82B41D68 *next;
+    char pad08[0xc - 8];
+    Def_82B41D68 *def;
+} Node_82B41D68;
+
+typedef struct List_82B41D68 {
+    Node_82B41D68 *head;
+} List_82B41D68;
+
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+
+static int TestBit_82B41D68(const BitSet_82B41D68 *set, unsigned int id)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  
-  iVar1 = *param_2;
-  iVar4 = 0;
-  iVar6 = 0;
-  while( true ) {
-    if (iVar1 == 0) {
-      return iVar4;
-    }
-    iVar2 = *(int *)(*(int *)(iVar1 + 0xc) + 0x1c);
-    uVar3 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x30) & 0x7ffff;
-    iVar5 = iVar4;
-    iVar7 = iVar6;
-    if ((((*(unsigned int *)(((int)(uVar3 >> 5) + 1) * 4 + *(int *)(param_3 + 0x28)) &
-          1 << ((unsigned int)uVar3 & 0x1f)) != 0) &&
-        (((iVar6 == 0 ||
-          (uVar3 = (unsigned __int64)*(unsigned int *)(iVar6 + 0x30) & 0x7ffff,
-          (*(unsigned int *)(((int)(uVar3 >> 5) + 1) * 4 + *(int *)(iVar2 + 0x28)) &
-          1 << ((unsigned int)uVar3 & 0x1f)) != 0)) && (iVar5 = iVar1, iVar7 = iVar2, iVar6 == iVar2)))) &&
-       ((iVar5 = param_4, iVar7 = iVar6, iVar1 != param_4 &&
-        (iVar5 = iVar1, iVar7 = iVar2, iVar4 != param_4)))) break;
-    iVar1 = *(int *)(iVar1 + 4);
-    iVar4 = iVar5;
-    iVar6 = iVar7;
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82AA66A8(param_1,0x12c0);
+    unsigned int index = id & 0x7ffff;
+
+    return set->bits[index >> 5] & (1 << (index & 31));
 }
 
+Node_82B41D68 *fn_82B41D68(void *ctx, List_82B41D68 *list, Value_82B41D68 *at, Node_82B41D68 *preferred)
+{
+    Node_82B41D68 *node = list->head;
+    Node_82B41D68 *best = 0;
+    Value_82B41D68 *bestValue = 0;
+
+    while (node != 0) {
+        Value_82B41D68 *value = node->def->value;
+
+        if (TestBit_82B41D68(at->dominators, value->id) &&
+            (bestValue == 0 || TestBit_82B41D68(value->dominators, bestValue->id))) {
+            if (bestValue == value) {
+                if (node == preferred) {
+                    best = preferred;
+                } else if (best == preferred) {
+                    best = node;
+                    bestValue = value;
+                } else {
+                    fn_82AA66A8(ctx, 0x12c0);
+                }
+            } else {
+                best = node;
+                bestValue = value;
+            }
+        }
+        node = node->next;
+    }
+    return best;
+}

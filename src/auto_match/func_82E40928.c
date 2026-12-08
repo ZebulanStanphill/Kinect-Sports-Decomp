@@ -1,122 +1,81 @@
-extern int fn_82E3BF28();
-extern int fn_82E40080();
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int lbl_8202E628;
-extern unsigned int lbl_8214C020;
-extern unsigned int lbl_8214C030;
-extern unsigned int lbl_8214C040;
-extern unsigned int uStack_48;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a8;
+#include <string.h>
 
+typedef struct Guid_82E40928 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82E40928;
 
-__int64 fn_82E40928(__int64 param_1,unsigned char *param_2,unsigned int param_3,int param_4)
+typedef struct Header_82E40928 {
+    Guid_82E40928 type;         /* 0x00 */
+    unsigned short id;          /* 0x10 */
+    unsigned char pad12[0x46];
+    unsigned int value;         /* 0x58 */
+} Header_82E40928;
 
+typedef struct IHandler_82E40928 IHandler_82E40928;
+
+typedef struct Vtbl_82E40928 {
+    void *slot0;
+    int (*Update)(IHandler_82E40928 *self, unsigned int value);
+} Vtbl_82E40928;
+
+struct IHandler_82E40928 {
+    Vtbl_82E40928 *vt;
+};
+
+typedef struct Owner_82E40928 {
+    unsigned char pad000[0x1ac];
+    unsigned char handlers[1]; /* 0x1ac */
+} Owner_82E40928;
+
+extern const Guid_82E40928 lbl_8202E618;
+extern const Guid_82E40928 lbl_8214C020;
+extern const Guid_82E40928 lbl_8214C030;
+
+extern int fn_82E3BF28(void *handlers, const Header_82E40928 *header, IHandler_82E40928 **handler,
+                       void *entry);
+extern int fn_82E40080(Owner_82E40928 *self, const Header_82E40928 *header, unsigned int value);
+
+int fn_82E40928(Owner_82E40928 *self, const Header_82E40928 *header, unsigned int size, int enable)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned __int64 *puVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  unsigned __int64 *puVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  int *apiStack_b0 [2];
-  unsigned __int64 uStack_a8;
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  unsigned int uStack_98;
-  unsigned int uStack_94;
-  unsigned short uStack_90;
-  unsigned int uStack_48;
-  
-  if ((param_2 == (unsigned char *)0x0) || (param_3 < 0x5c)) {
-    lVar8 = -0x7ff8ffa9;
-  }
-  else {
-    pbVar6 = (unsigned char *)&lbl_8202E618;
-    lVar8 = 0;
-    pbVar5 = param_2;
-    do {
-      bVar1 = *pbVar6;
-      bVar2 = *pbVar5;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-      pbVar6 = pbVar6 + 1;
-      pbVar5 = pbVar5 + 1;
-    } while (pbVar6 != &lbl_8202E628);
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-      apiStack_b0[0] = (int *)0x0;
-      iVar4 = fn_82E3BF28(param_1 + 0x1ac,param_2,apiStack_b0,&uStack_a8);
-      if (param_4 == iVar4) {
-        if (param_4 != 0) {
-          lVar8 = (**(int (***)())(*apiStack_b0[0] + 4))(apiStack_b0[0],*(unsigned int *)(param_2 + 0x58))
-          ;
-        }
-      }
-      else if (param_4 == 0) {
-        lVar8 = -0x7fffbfff;
-      }
-      else {
-        lVar8 = fn_82E40080(param_1,param_2,*(unsigned int *)(param_2 + 0x58));
-        if (-1 < lVar8) {
-          pbVar6 = &lbl_8214C020;
-          pbVar5 = param_2;
-          do {
-            bVar1 = *pbVar6;
-            bVar2 = *pbVar5;
-            if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-            pbVar6 = pbVar6 + 1;
-            pbVar5 = pbVar5 + 1;
-          } while (pbVar6 != &lbl_8214C030);
-          if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-            pbVar6 = &lbl_8214C030;
-            pbVar5 = param_2;
-            do {
-              bVar1 = *pbVar6;
-              bVar2 = *pbVar5;
-              if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-              pbVar6 = pbVar6 + 1;
-              pbVar5 = pbVar5 + 1;
-            } while (pbVar6 != &lbl_8214C040);
-            if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-              return lVar8;
-            }
-          }
-          apiStack_b0[0] = (int *)0x0;
-          lVar9 = 0xb;
-          puVar3 = &uStack_a8;
-          do {
-            puVar7 = puVar3;
-            puVar3 = puVar7 + 1;
-            *puVar3 = 0;
-            lVar9 = lVar9 + -1;
-          } while (lVar9 != 0);
-          *(unsigned int *)(puVar7 + 2) = 0;
-          uStack_90 = *(unsigned short *)(param_2 + 0x10);
-          uStack_a0 = lbl_8202E618;
-          uStack_9c = lbl_8202E61C;
-          uStack_98 = lbl_8202E620;
-          uStack_94 = lbl_8202E624;
-          uStack_48 = 1000;
-          iVar4 = fn_82E3BF28(param_1 + 0x1ac,&uStack_a0,apiStack_b0,&uStack_a8);
-          if (iVar4 == 0) {
-            lVar8 = fn_82E40080(param_1,&uStack_a0,uStack_48);
-          }
-        }
-      }
-    }
-    else {
-      lVar8 = -0x7fffbfff;
-    }
-  }
-  return lVar8;
-}
+    IHandler_82E40928 *handler;
+    unsigned int entry[2];
+    Header_82E40928 local;
+    void *handlers;
+    int hr;
 
+    if (header == 0 || size < sizeof(Header_82E40928)) {
+        return 0x80070057;
+    }
+    hr = 0;
+    if (memcmp(&lbl_8202E618, header, sizeof(Guid_82E40928)) != 0) {
+        return 0x80004001;
+    }
+    handlers = self->handlers;
+    handler = 0;
+    if (enable == fn_82E3BF28(handlers, header, &handler, entry)) {
+        if (enable != 0) {
+            hr = handler->vt->Update(handler, header->value);
+        }
+    } else if (enable != 0) {
+        hr = fn_82E40080(self, header, header->value);
+        if (hr >= 0) {
+            if (memcmp(&lbl_8214C020, header, sizeof(Guid_82E40928)) == 0
+                || memcmp(&lbl_8214C030, header, sizeof(Guid_82E40928)) == 0) {
+                handler = 0;
+                memset(&local, 0, sizeof(local));
+                local.type = lbl_8202E618;
+                local.id = header->id;
+                local.value = 1000;
+                if (fn_82E3BF28(handlers, &local, &handler, entry) == 0) {
+                    return fn_82E40080(self, &local, local.value);
+                }
+            }
+        }
+    } else {
+        hr = 0x80004001;
+    }
+    return hr;
+}

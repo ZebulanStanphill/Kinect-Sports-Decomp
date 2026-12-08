@@ -1,51 +1,59 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Elem_824B2EF8 {
+  unsigned char data[400];
+} Elem_824B2EF8;
 
-undefined8 fn_824B2EF8(int param_1)
+typedef struct Ring_824B2EF8 {
+  Elem_824B2EF8 *begin; /* 0x04 */
+  Elem_824B2EF8 *end;   /* 0x08 */
+  Elem_824B2EF8 *cur;   /* 0x0c */
+  int pad10;            /* 0x10 */
+  unsigned int count;   /* 0x14 */
+} Ring_824B2EF8;
 
+typedef struct State_824B2EF8 {
+  int pad00;               /* 0x00 */
+  Ring_824B2EF8 ring;      /* 0x04 */
+  int pad18;               /* 0x18 */
+  float f1c;               /* 0x1c */
+  int pad20;               /* 0x20 */
+  int i24;                 /* 0x24 */
+  int i28;                 /* 0x28 */
+  int pad2c[15];           /* 0x2c..0x67 */
+  float f68;               /* 0x68 */
+  float f6c;               /* 0x6c */
+  float f70;               /* 0x70 */
+  int i74;                 /* 0x74 */
+  int i78;                 /* 0x78 */
+} State_824B2EF8;
+
+typedef struct Obj_824B2EF8 {
+  int pad[15];             /* 0x00..0x3b */
+  State_824B2EF8 *state;   /* 0x3c */
+} Obj_824B2EF8;
+
+extern float lbl_821CC160;
+
+int fn_824B2EF8(Obj_824B2EF8 *o)
 {
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  
-  iVar1 = *(int *)(param_1 + 0x3c);
-  uVar3 = 0;
-  if (*(int *)(iVar1 + 0x14) != 0) {
-    do {
-      uVar3 = uVar3 + 1;
-      iVar2 = *(int *)(iVar1 + 0xc) + 400;
-      *(int *)(iVar1 + 0xc) = iVar2;
-      if (iVar2 == *(int *)(iVar1 + 8)) {
-        *(undefined4 *)(iVar1 + 0xc) = *(undefined4 *)(iVar1 + 4);
-      }
-    } while (uVar3 < *(uint *)(iVar1 + 0x14));
+  Ring_824B2EF8 *r = &o->state->ring;
+  unsigned int i;
+  float f;
+
+  for (i = 0; i < r->count; i++) {
+    r->cur++;
+    if (r->cur == r->end) {
+      r->cur = r->begin;
+    }
   }
-  *(undefined4 *)(iVar1 + 0x14) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x1c) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x24) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x28) = 1;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x68) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x6c) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x70) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x74) = 0;
-  *(undefined4 *)(*(int *)(param_1 + 0x3c) + 0x78) = 0;
+  r->count = 0;
+  f = lbl_821CC160;
+  o->state->f1c = f;
+  o->state->i24 = 0;
+  o->state->i28 = 1;
+  o->state->f68 = f;
+  o->state->f6c = f;
+  o->state->f70 = f;
+  o->state->i74 = 0;
+  o->state->i78 = 0;
   return 0;
 }

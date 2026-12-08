@@ -1,28 +1,12 @@
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_820151C0;
-extern unsigned int lbl_8201E104;
-
-
-double fn_82817360(double param_1,double param_2,double param_3,double param_4,double param_5)
-
+float fn_82817360(float time, float first, float second, float third, float fourth)
 {
-  double dVar1;
-  double dVar2;
-  double dVar3;
-  
-  dVar1 = (double)lbl_82002C5C;
-  dVar2 = (double)(float)(param_4 * dVar1);
-  dVar3 = (double)lbl_8201E104;
-  return (double)(float)((double)(float)((double)(float)((double)((float)(param_5 * dVar3 +
-                                                                         (double)(float)(param_3 * 
-                                                  dVar1 - dVar2)) - (float)(param_2 * dVar3)) *
-                                                  param_1 + (double)(float)((double)(float)((double)
-                                                  (float)(param_2 * dVar1) - param_3) + dVar2)) *
-                                         param_1 +
-                                        (double)(float)(dVar2 - (double)(float)(param_2 * dVar1))) *
-                         param_1 +
-                        (double)((float)(param_3 * (double)lbl_820151C0 +
-                                        (double)(float)(param_4 * dVar3)) + (float)(param_2 * dVar3)
-                                ));
+    float halfThird = third * 0.5f;
+    float halfFirst = first * 0.5f;
+    float scaledFirst = first * 0.1666666716337204f;
+    float scaledThird = third * 0.1666666716337204f;
+    float cubic = fourth * 0.1666666716337204f + (second * 0.5f - halfThird) - scaledFirst;
+    float quadratic = (halfFirst - second) + halfThird;
+    float linear = halfThird - halfFirst;
+    float constant = (second * 0.6666666865348816f + scaledThird) + scaledFirst;
+    return ((cubic * time + quadratic) * time + linear) * time + constant;
 }
-

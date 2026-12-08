@@ -1,70 +1,50 @@
-typedef unsigned char bool;
-#define false 0
-extern unsigned int *auStack_44;
-extern unsigned int *auStack_60;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822C1730();
-extern int fn_822C18B8();
-extern int fn_822CD140();
-extern int fn_825354B8();
-extern int fn_82535298();
-extern int fn_82536288();
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+typedef struct Str_82379958 { int w[7]; } Str_82379958;
+typedef struct Two_82379958 { Str_82379958 s1, s2; } Two_82379958;
+typedef struct Pair_82379958 { int a, b, c, d; } Pair_82379958;
+typedef struct Cfg_82379958 { char pad[0x84c]; int f84c; } Cfg_82379958;
+typedef struct Mid_82379958 { char pad[0x4c]; Cfg_82379958 *f4c; } Mid_82379958;
+typedef struct Sub_82379958 { int x; } Sub_82379958;
+typedef struct Obj_82379958 {
+    Mid_82379958 *f0;
+    char pad[0x1c];
+    Sub_82379958 sub;
+} Obj_82379958;
 
+extern void fn_82230110(char *s, const char *lit);
+extern void fn_82230300(char *s, int a, int b);
+extern void fn_822C1730(Pair_82379958 *p, char *s);
+extern int fn_82535298(int *it, int v, Pair_82379958 *a, Pair_82379958 *b);
+extern int fn_825354B8(int *it, Sub_82379958 *sub, int z, int v, Pair_82379958 *a, Pair_82379958 *b);
+extern void fn_82536288(int *it);
+extern void fn_822CD140(Pair_82379958 *p);
+extern void fn_822C18B8(Pair_82379958 *p);
 
-void fn_82379958(int *param_1,int *param_2)
-
+void fn_82379958(Obj_82379958 *o, int *p2)
 {
-  bool bVar1;
-  int aiStack_90;
-  struct { unsigned int first; unsigned int second; } stack_pair_80;
+    int ok;
+    int it;
+    Pair_82379958 pa;
+    Pair_82379958 pb;
+    Two_82379958 t;
 
-  unsigned int uStack_78;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
-
-  unsigned int uStack_68;
-  unsigned char auStack_60 [28];
-  unsigned char auStack_44 [36];
-
-  if (param_2 == (int *)0x0) {
-    bVar1 = false;
-  }
-  else {
-    bVar1 = *param_2 != 0;
-  }
-  if (bVar1) {
-    stack_pair_80.first = 0;
-    stack_pair_80.second = 0;
-    uStack_78 = 0;
-    fn_82230110(auStack_60,0xffffffff821acd0c);
-    fn_82230110(auStack_44,0xffffffff821acd04);
-    fn_822C1730(&stack_pair_80.first,auStack_60);
-    fn_82230300(auStack_44,1,0);
-    fn_82230300(auStack_60,1,0);
-    aiStack_90 = *param_2;
-    stack_pair_70.first = 0;
-    stack_pair_70.second = 0;
-    uStack_68 = 0;
-    if (param_1 + 8 == (int *)0x0) {
-      aiStack_90 =
-           fn_825354B8(&aiStack_90,*(unsigned int *)(*(int *)(*param_1 + 0x4c) + 0x84c),
-                             &stack_pair_70.first,&stack_pair_80.first);
+    Mid_82379958 *m;
+    ok = p2 ? (*p2 != 0) : 0;
+    if (ok) {
+        pa.a = 0; pa.b = 0; pa.c = 0;
+        fn_82230110((char *)&t.s1, "LFE_choice");
+        fn_82230110((char *)&t.s2, "LFE_on");
+        fn_822C1730(&pa, (char *)&t.s1);
+        fn_82230300((char *)&t.s2, 1, 0);
+        fn_82230300((char *)&t.s1, 1, 0);
+        m = o->f0;
+        it = *p2;
+        pb.a = 0; pb.b = 0; pb.c = 0;
+        if (&o->sub != 0)
+            it = fn_825354B8(&it, &o->sub, 0, m->f4c->f84c, &pb, &pa);
+        else
+            it = fn_82535298(&it, m->f4c->f84c, &pb, &pa);
+        fn_82536288(&it);
+        fn_822CD140(&pb);
+        fn_822C18B8(&pa);
     }
-    else {
-      aiStack_90 =
-           fn_82535298(&aiStack_90,param_1 + 8,0,
-                             *(unsigned int *)(*(int *)(*param_1 + 0x4c) + 0x84c),&stack_pair_70.first,
-                             &stack_pair_80.first);
-    }
-    fn_82536288(&aiStack_90);
-    fn_822CD140(&stack_pair_70.first);
-    fn_822C18B8(&stack_pair_80.first);
-  }
-  return;
 }

@@ -1,130 +1,72 @@
-typedef unsigned char bool;
-extern int fn_82250A18();
-extern int fn_82372F88();
-extern unsigned int iStack_44;
-extern unsigned int lbl_832975B0;
+typedef struct Rec {
+  char p0[8];
+  unsigned lo, hi, lo2, hi2;
+  char p18[0x14];
+  int f2c;
+  char p30[8];
+  int f38, f3c, f40, f44;
+  char p48[0x1c];
+  int f64;
+  char p68[0x20];
+} Rec;
+typedef struct Item { char p0[8]; unsigned cnt; char pc[0x14]; float f20; } Item;
+typedef struct Vec { Item **data; char p4[0xc]; int idx; } Vec;
+typedef struct Outer { Vec **vecs; } Outer;
+typedef struct Obj_82371F70 {
+  char p0[8];
+  Outer *outer;
+  char pc[0x208 - 0xc];
+  float f208;
+  char p20c[0xa14 - 0x20c];
+  Rec rec[1];
+} Obj;
+extern int fn_82372F88(void);
+extern char *fn_82250A18(void);
+extern char *lbl_832975B0;
 
-
-void fn_82371F70(int param_1)
-
+void fn_82371F70(Obj *o)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  bool bVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  __int64 lVar14;
-  int iStack_44;
-  
-  iVar6 = fn_82372F88();
-  bVar5 = iVar6 == 0;
-  iVar13 = iVar6 * 4;
-  piVar2 = *(int **)(iVar13 + **(int **)(param_1 + 8));
-  piVar3 = *(int **)((unsigned int)bVar5 * 4 + **(int **)(param_1 + 8));
-  iVar11 = (int)*(float *)(*(int *)(piVar2[4] * 4 + *piVar2) + 0x20);
-  iVar1 = (int)*(float *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x20);
-  iVar7 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar7 = fn_82250A18();
+  int team = fn_82372F88();
+  int other = team == 0;
+  Vec *va = o->outer->vecs[team];
+  Vec *vb = o->outer->vecs[other];
+  unsigned hiv = (int)va->data[va->idx]->f20;
+  unsigned lov = (int)vb->data[vb->idx]->f20;
+  char *g = lbl_832975B0;
+  Rec *r;
+  int i;
+  unsigned u;
+  unsigned d;
+  unsigned add;
+  if (g == 0) g = fn_82250A18();
+  r = o->rec;
+  if (g[4] != 0) {
+    for (i = 0; i < 2; i++) r[team * 2 + i].f3c++;
+    for (i = 0; i < 2; i++) r[other * 2 + i].f38++;
+  } else {
+    for (i = 0; i < 2; i++) r[team * 2 + i].f44++;
+    for (i = 0; i < 2; i++) r[other * 2 + i].f40++;
   }
-  iVar8 = param_1 + 0xa14;
-  iVar12 = 0;
-  iVar6 = iVar6 * 2;
-  lVar14 = 2;
-  if (*(char *)(iVar7 + 4) == '\0') {
-    do {
-      iVar7 = iVar6 + iVar12;
-      iVar12 = iVar12 + 1;
-      iVar7 = iVar7 * 0x88 + iVar8;
-      *(int *)(iVar7 + 0x44) = *(int *)(iVar7 + 0x44) + 1;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
-    iVar7 = 0;
-    lVar14 = 2;
-    do {
-      iVar12 = (unsigned int)bVar5 * 2 + iVar7;
-      iVar7 = iVar7 + 1;
-      iVar12 = iVar12 * 0x88 + iVar8;
-      *(int *)(iVar12 + 0x40) = *(int *)(iVar12 + 0x40) + 1;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
+  if (lov == 0) {
+    for (i = 0; i < 2; i++) r[team * 2 + i].f2c++;
   }
-  else {
-    do {
-      iVar7 = iVar6 + iVar12;
-      iVar12 = iVar12 + 1;
-      iVar7 = iVar7 * 0x88 + iVar8;
-      *(int *)(iVar7 + 0x3c) = *(int *)(iVar7 + 0x3c) + 1;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
-    iVar7 = 0;
-    lVar14 = 2;
-    do {
-      iVar12 = (unsigned int)bVar5 * 2 + iVar7;
-      iVar7 = iVar7 + 1;
-      iVar12 = iVar12 * 0x88 + iVar8;
-      *(int *)(iVar12 + 0x38) = *(int *)(iVar12 + 0x38) + 1;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
+  d = hiv - lov;
+  va = o->outer->vecs[team];
+  for (u = 0; u < va->data[va->idx]->cnt; u++) {
+    Rec *a = &r[team * 2 + u];
+    Rec *b = &r[other * 2 + u];
+    unsigned bd = b->hi2 - b->lo2;
+    if (d > a->hi - a->lo) {
+      a->hi = hiv;
+      a->lo = lov;
+    }
+    if (d > bd) {
+      b->hi2 = hiv;
+      b->lo2 = lov;
+    }
+    va = o->outer->vecs[team];
   }
-  if (iVar1 == 0) {
-    iVar7 = 0;
-    lVar14 = 2;
-    do {
-      iVar12 = iVar6 + iVar7;
-      iVar7 = iVar7 + 1;
-      iVar12 = iVar12 * 0x88 + iVar8;
-      *(int *)(iVar12 + 0x2c) = *(int *)(iVar12 + 0x2c) + 1;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
-  }
-  uVar9 = 0;
-  piVar2 = *(int **)(**(int **)(param_1 + 8) + iVar13);
-  if (*(int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8) != 0) {
-    do {
-      iVar4 = (iVar6 + uVar9) * 0x88 + param_1;
-      iVar10 = ((unsigned int)bVar5 * 2 + uVar9) * 0x88 + param_1;
-      iVar7 = *(int *)(iVar10 + 0xa28);
-      iVar12 = *(int *)(iVar10 + 0xa24);
-      if ((unsigned int)(*(int *)(iVar4 + 0xa20) - *(int *)(iVar4 + 0xa1c)) < (unsigned int)(iVar11 - iVar1)) {
-        *(int *)(iVar4 + 0xa20) = iVar11;
-        *(int *)(iVar4 + 0xa1c) = iVar1;
-      }
-      if ((unsigned int)(iVar12 - iVar7) < (unsigned int)(iVar11 - iVar1)) {
-        *(int *)(iVar10 + 0xa24) = iVar11;
-        *(int *)(iVar10 + 0xa28) = iVar1;
-      }
-      uVar9 = uVar9 + 1;
-      piVar2 = *(int **)(**(int **)(param_1 + 8) + iVar13);
-    } while (uVar9 < *(unsigned int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8));
-  }
-  iStack_44 = (int)(__int64)*(float *)(param_1 + 0x208);
-  iVar11 = 0;
-  lVar14 = 2;
-  do {
-    iVar1 = iVar6 + iVar11;
-    iVar11 = iVar11 + 1;
-    iVar1 = iVar1 * 0x88 + iVar8;
-    *(int *)(iVar1 + 100) = iStack_44 + *(int *)(iVar1 + 100);
-    lVar14 = lVar14 + -1;
-  } while (lVar14 != 0);
-  iVar11 = 0;
-  lVar14 = 2;
-  do {
-    iVar1 = (unsigned int)bVar5 * 2 + iVar11;
-    iVar11 = iVar11 + 1;
-    iVar1 = iVar1 * 0x88 + iVar8;
-    *(int *)(iVar1 + 100) = *(int *)(iVar1 + 100) + iStack_44;
-    lVar14 = lVar14 + -1;
-  } while (lVar14 != 0);
-  return;
+  add = (unsigned)(__int64)o->f208;
+  for (i = 0; i < 2; i++) r[team * 2 + i].f64 = add + r[team * 2 + i].f64;
+  for (i = 0; i < 2; i++) r[other * 2 + i].f64 = r[other * 2 + i].f64 + add;
 }
-

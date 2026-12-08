@@ -1,109 +1,115 @@
-extern int fn_82690258();
-extern int fn_826909B0();
-extern int fn_82690E00();
-extern int fn_8270BA30();
-extern unsigned int lbl_8200E1B0;
+typedef struct Pool_8270C010 {
+    char pad[0x1c];
+    char *base;              /* 0x1c */
+    unsigned int bits[1];    /* 0x20 */
+} Pool_8270C010;
 
+typedef struct Block_8270C010 {
+    unsigned int pad0;
+    unsigned int pad4;
+    Pool_8270C010 *pool;     /* 0x08 */
+    unsigned short count;    /* 0x0c */
+    unsigned short padE;
+    unsigned int bigCount;   /* 0x10 */
+} Block_8270C010;
 
-int fn_8270C010(unsigned int *param_1,unsigned int param_2,unsigned __int64 param_3,int *param_4)
+typedef struct Heap_8270C010 {
+    unsigned int shift;      /* 0x00 */
+    unsigned int pad4;
+    int list;                /* 0x08 */
+} Heap_8270C010;
 
+extern Block_8270C010 *fn_82690E00(int *list, unsigned int n, unsigned int shift, unsigned int mask);
+extern char *fn_82690258(Block_8270C010 *b, unsigned int mask);
+extern void fn_826909B0(int *list, Block_8270C010 *b);
+extern void fn_8270BA30(unsigned int *bits, int idx, unsigned int n, int lg);
+extern unsigned char lbl_8200E1B0[];
+
+static __forceinline void setCount_8270C010(Block_8270C010 *b, unsigned int cnt, unsigned int shift)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned __int64 uVar9;
-  int iVar13;
-  
-  uVar1 = *param_1;
-  param_1 = param_1 + 2;
-  iVar7 = fn_82690E00(param_1,param_2 >> (uVar1 & 0x3f),(unsigned __int64)uVar1,param_3 - 1);
-  if (iVar7 == 0) {
-    iVar8 = 0;
-  }
-  else {
-    iVar2 = *(int *)(iVar7 + 8);
-    iVar13 = iVar2 + 0x20;
-    iVar3 = *(int *)(iVar2 + 0x1c);
-    iVar8 = fn_82690258(iVar7,param_3 - 1);
-    uVar10 = (unsigned int)*(unsigned short *)(iVar7 + 0xc);
-    if (0x20 < *(unsigned short *)(iVar7 + 0xc)) {
-      uVar10 = *(unsigned int *)(iVar7 + 0x10);
+    char *end = (char *)b + (cnt << shift);
+    if (cnt < 0x21) {
+        ((unsigned short *)end)[-1] = (unsigned short)cnt;
+        b->count = (unsigned short)cnt;
+    } else {
+        ((unsigned short *)end)[-1] = 0x21;
+        b->count = 0x21;
+        ((unsigned int *)end)[-2] = cnt;
+        b->bigCount = cnt;
     }
-    uVar10 = (((uVar10 << (uVar1 & 0x3f)) - iVar8) - param_2) + iVar7;
-    if (iVar8 - iVar7 != 0) {
-      uVar5 = (unsigned int)(iVar8 - iVar7) >> (uVar1 & 0x3f);
-      iVar6 = (uVar5 << (uVar1 & 0x3f)) + iVar7;
-      if (uVar5 < 0x21) {
-        *(short *)(iVar6 + -2) = (short)uVar5;
-        *(short *)(iVar7 + 0xc) = (short)uVar5;
-      }
-      else {
-        *(unsigned short *)(iVar6 + -2) = 0x21;
-        *(unsigned short *)(iVar7 + 0xc) = 0x21;
-        *(unsigned int *)(iVar6 + -8) = uVar5;
-        *(unsigned int *)(iVar7 + 0x10) = uVar5;
-      }
-      *(int *)(iVar7 + 8) = iVar2;
-      fn_826909B0(param_1,iVar7);
-      uVar4 = iVar7 - iVar3 >> (uVar1 & 0x3f);
-      uVar12 = uVar4 >> 2 & 0x3ffffffc;
-      uVar11 = (uVar5 + uVar4) - 1;
-      *(unsigned int *)(uVar12 + iVar13) = *(unsigned int *)(uVar12 + iVar13) & ~(3 << ((uVar4 & 0xf) << 1));
-      uVar5 = uVar11 >> 2 & 0x3ffffffc;
-      *(unsigned int *)(uVar5 + iVar13) = *(unsigned int *)(uVar5 + iVar13) & ~(3 << (uVar11 * 2 & 0x1e));
-    }
-    if (uVar10 < 0x10) {
-      param_2 = uVar10 + param_2;
-    }
-    else {
-      uVar10 = uVar10 >> (uVar1 & 0x3f);
-      iVar6 = iVar8 + param_2;
-      iVar7 = (uVar10 << (uVar1 & 0x3f)) + iVar6;
-      if (uVar10 < 0x21) {
-        *(short *)(iVar7 + -2) = (short)uVar10;
-        *(short *)(iVar6 + 0xc) = (short)uVar10;
-      }
-      else {
-        *(unsigned short *)(iVar7 + -2) = 0x21;
-        *(unsigned short *)(iVar6 + 0xc) = 0x21;
-        *(unsigned int *)(iVar7 + -8) = uVar10;
-        *(unsigned int *)(iVar6 + 0x10) = uVar10;
-      }
-      *(int *)(iVar6 + 8) = iVar2;
-      fn_826909B0(param_1);
-      uVar5 = (int)((iVar8 - iVar3) + param_2) >> (uVar1 & 0x3f);
-      uVar4 = uVar5 >> 2 & 0x3ffffffc;
-      uVar12 = (uVar10 + uVar5) - 1;
-      *(unsigned int *)(uVar4 + iVar13) = *(unsigned int *)(uVar4 + iVar13) & ~(3 << ((uVar5 & 0xf) << 1));
-      uVar10 = uVar12 >> 2 & 0x3ffffffc;
-      *(unsigned int *)(uVar10 + iVar13) = *(unsigned int *)(uVar10 + iVar13) & ~(3 << (uVar12 * 2 & 0x1e));
-    }
-    if ((param_3 & 0xffff0000) == 0) {
-      if ((param_3 & 0xff00) == 0) {
-        uVar9 = (unsigned __int64)(unsigned char)(&lbl_8200E1B0)[(unsigned int)param_3 & 0xff];
-      }
-      else {
-        uVar9 = (unsigned __int64)(unsigned char)(&lbl_8200E1B0)[(unsigned int)param_3 >> 8 & 0xff] + 8;
-      }
-    }
-    else if ((param_3 & 0xff000000) == 0) {
-      uVar9 = (unsigned __int64)(unsigned char)(&lbl_8200E1B0)[(unsigned short)(param_3 >> 0x10) & 0xff] + 0x10;
-    }
-    else {
-      uVar9 = (unsigned __int64)(unsigned char)(&lbl_8200E1B0)[(unsigned char)(param_3 >> 0x18)] + 0x18;
-    }
-    fn_8270BA30(iVar13,iVar8 - iVar3 >> (uVar1 & 0x3f),param_2 >> (uVar1 & 0x3f),
-                  (uVar9 & 0xff) - (unsigned __int64)uVar1);
-    *param_4 = iVar2;
-  }
-  return iVar8;
 }
 
+static __forceinline void clearMark_8270C010(unsigned int *bits, unsigned int i)
+{
+    bits[i >> 4] &= ~(3 << ((i & 15) * 2));
+}
+
+static __forceinline unsigned char log2_8270C010(unsigned int x)
+{
+    unsigned char r;
+    if (x & 0xffff0000) {
+        if (x & 0xff000000)
+            r = lbl_8200E1B0[x >> 24] + 24;
+        else
+            r = lbl_8200E1B0[(x >> 16) & 0xff] + 16;
+    } else {
+        if (x & 0xff00)
+            r = lbl_8200E1B0[(x >> 8) & 0xff] + 8;
+        else
+            r = lbl_8200E1B0[x & 0xff];
+    }
+    return r;
+}
+
+char *fn_8270C010(Heap_8270C010 *heap, unsigned int size, unsigned int align, Pool_8270C010 **outPool)
+{
+    unsigned int shift = heap->shift;
+    int *list = &heap->list;
+    Block_8270C010 *b;
+
+    b = fn_82690E00(list, size >> shift, shift, align - 1);
+    if (b != 0) {
+        Pool_8270C010 *pool = b->pool;
+        unsigned int *bits = pool->bits;
+        char *base = pool->base;
+        char *r;
+        unsigned int front;
+        unsigned int n;
+        unsigned int tail;
+        unsigned char lg;
+
+        r = fn_82690258(b, align - 1);
+        front = (unsigned int)(r - (char *)b);
+        n = b->count;
+        if (n >= 0x21)
+            n = b->bigCount;
+        tail = (n << shift) - (unsigned int)r - size + (unsigned int)b;
+        if (front != 0) {
+            unsigned int cnt = front >> shift;
+            unsigned int idx;
+            setCount_8270C010(b, cnt, shift);
+            b->pool = pool;
+            fn_826909B0(list, b);
+            idx = (int)((char *)b - base) >> shift;
+            clearMark_8270C010(bits, idx);
+            clearMark_8270C010(bits, cnt + idx - 1);
+        }
+        if (tail >= 0x10) {
+            unsigned int cnt2 = tail >> shift;
+            unsigned int idx2;
+            setCount_8270C010((Block_8270C010 *)(r + size), cnt2, shift);
+            ((Block_8270C010 *)(r + size))->pool = pool;
+            fn_826909B0(list, (Block_8270C010 *)(r + size));
+            idx2 = (int)(r - base + size) >> shift;
+            clearMark_8270C010(bits, idx2);
+            clearMark_8270C010(bits, cnt2 + idx2 - 1);
+        } else {
+            size = tail + size;
+        }
+        lg = log2_8270C010(align);
+        fn_8270BA30(bits, (int)(r - base) >> shift, size >> shift, lg - shift);
+        *outPool = pool;
+        return r;
+    }
+    return 0;
+}

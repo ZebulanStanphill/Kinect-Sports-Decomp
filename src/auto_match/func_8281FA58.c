@@ -1,56 +1,60 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct VideoMode_8281FA58 {
+    unsigned long displayWidth;  /* 0x00 */
+    unsigned long displayHeight; /* 0x04 */
+    int isInterlaced;            /* 0x08 */
+    int isWideScreen;            /* 0x0c */
+    int isHiDef;                 /* 0x10 */
+    float refreshRate;           /* 0x14 */
+    unsigned long videoStandard; /* 0x18 */
+    unsigned long reserved[5];
+} VideoMode_8281FA58;
 
-extern int XGetVideoMode();
-extern void fn_8281F890();
-extern int fn_82A1EFC0();
-extern unsigned int lbl_821B9BC8;
-extern int memset();
+typedef struct Timer_8281FA58 {
+    void *vtable;                /* 0x00 */
+    int pad04;
+    char state[0x60];            /* 0x08 */
+    __int64 elapsed;             /* 0x68 */
+    __int64 accumulated;         /* 0x70 */
+    int frames;                  /* 0x78 */
+    float refreshRate;           /* 0x7c */
+    float frameTime;             /* 0x80 */
+    float frameScale;            /* 0x84 */
+    float speed;                 /* 0x88 */
+    int pad8C;
+    __int64 maxDelta;            /* 0x90 */
+    int mode;                    /* 0x98 */
+    unsigned char paused;        /* 0x9c */
+    unsigned char enabled;       /* 0x9d */
+} Timer_8281FA58;
 
-undefined4 * fn_8281FA58(undefined4 *param_1)
+extern char lbl_821B9BC8[];
+void *memset(void *dst, int value, unsigned int size);
+extern void *XMemSet(void *dst, int value, unsigned int size);
+extern void XGetVideoMode(VideoMode_8281FA58 *mode);
+extern void fn_8281F890(Timer_8281FA58 *self, unsigned char reset);
 
+Timer_8281FA58 *fn_8281FA58(Timer_8281FA58 *self)
 {
-  double dVar1;
-  undefined1 auStack_50 [20];
-  float fStack_3c;
-  
-  dVar1 = 1.0;
-  param_1[0x1f] = 0;
-  param_1[0x20] = 0;
-  param_1[0x21] = 0x3f800000;
-  param_1[0x22] = 0x3f800000;
-  *param_1 = &lbl_821B9BC8;
-  param_1[0x1e] = 0;
-  *(undefined8 *)(param_1 + 0x24) = 500000;
-  param_1[0x26] = 2;
-  *(undefined1 *)(param_1 + 0x27) = 0;
-  *(undefined1 *)((int)param_1 + 0x9d) = 1;
-  memset(param_1 + 2,0,0x70);
-  fn_82A1EFC0(auStack_50,0,0x30);
-  XGetVideoMode(auStack_50);
-  param_1[0x1f] = fStack_3c;
-  *(undefined8 *)(param_1 + 0x1a) = 0;
-  param_1[0x20] = (float)(dVar1 / (double)fStack_3c);
-  *(undefined8 *)(param_1 + 0x1c) = 0;
-  param_1[0x21] = (float)(dVar1 / (double)fStack_3c) * 60.0;
-  fn_8281F890(param_1,'\x01');
-  return param_1;
+    VideoMode_8281FA58 mode;
+
+    self->speed = 1.0f;
+    self->vtable = lbl_821B9BC8;
+    self->refreshRate = 0.0f;
+    self->frameScale = 1.0f;
+    { float *pFrameTime = &self->frameTime; *pFrameTime = 0.0f; }
+    self->mode = 2;
+    self->frames = 0;
+    self->maxDelta = 500000;
+    self->paused = 0;
+    self->enabled = 1;
+    memset(self->state, 0, 0x70);
+    XMemSet(&mode, 0, sizeof(mode));
+    XGetVideoMode(&mode);
+    self->refreshRate = mode.refreshRate;
+    self->elapsed = 0;
+    self->frameTime = 1.0f / mode.refreshRate;
+    self->accumulated = 0;
+    self->frameScale = self->frameTime * 60.0f;
+    fn_8281F890(self, 1);
+    return self;
 }

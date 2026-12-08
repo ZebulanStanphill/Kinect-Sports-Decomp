@@ -1,46 +1,41 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Function-local static singleton getter: guarded construction under a
+   source-location scope (fn_8251C390/fn_829E53B0), base ctor fn_828A0518, then the
+   derived vtable store, destructor registered with atexit. */
+typedef struct Scope_fn_828A0638 {
+    unsigned int words[4];
+} Scope_fn_828A0638;
 
-extern int atexit();
-extern void fn_8251C390();
-extern unsigned int * fn_828A0518();
-extern void fn_829E53B0();
-extern unsigned int lbl_82024338;
-extern unsigned int lbl_83213EE8;
+typedef struct Tag_fn_828A0638 {
+    unsigned char value;
+} Tag_fn_828A0638;
+
+typedef struct Machine_fn_828A0638 {
+    void *vtable;
+    unsigned int words[3];
+} Machine_fn_828A0638;
+
+extern int fn_8251C390(Scope_fn_828A0638 *scope, const char *file, int line);
+extern int fn_828A0518(Machine_fn_828A0638 *obj, Tag_fn_828A0638 *a, Tag_fn_828A0638 *b);
+extern int fn_829E53B0(Scope_fn_828A0638 *scope);
+extern int atexit(void (*fn)(void));
+extern void fn_83140948(void);
+extern char lbl_82024338[];
 extern unsigned int lbl_83213EF8;
+extern Machine_fn_828A0638 lbl_83213EE8;
 
-undefined8 fn_828A0638(void)
-
+Machine_fn_828A0638 *fn_828A0638(void)
 {
-  undefined1 auStack_30 [16];
-  undefined1 auStack_20 [16];
-  
-  fn_8251C390(auStack_20,0x82023cd0,0x2f0);
-  if ((lbl_83213EF8 & 1) == 0) {
-    lbl_83213EF8 = lbl_83213EF8 | 1;
-    auStack_30[0] = 0;
-    fn_828A0518(&lbl_83213EE8,(uint)auStack_30,(uint)auStack_30);
-    lbl_83213EE8 = &lbl_82024338;
-    atexit(0xffffffff83140948);
-  }
-  fn_829E53B0(auStack_20);
-  return 0xffffffff83213ee8;
+    Tag_fn_828A0638 tag;
+    Scope_fn_828A0638 scope;
+
+    fn_8251C390(&scope, ".\\GenericMachine.cpp", 0x2f0);
+    if ((lbl_83213EF8 & 1) == 0) {
+        lbl_83213EF8 = lbl_83213EF8 | 1;
+        tag.value = 0;
+        fn_828A0518(&lbl_83213EE8, &tag, &tag);
+        lbl_83213EE8.vtable = lbl_82024338;
+        atexit(fn_83140948);
+    }
+    fn_829E53B0(&scope);
+    return &lbl_83213EE8;
 }

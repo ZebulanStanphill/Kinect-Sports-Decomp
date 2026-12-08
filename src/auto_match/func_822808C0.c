@@ -1,179 +1,146 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Vec2_822808C0 {
+    float x;
+    float y;
+} Vec2_822808C0;
 
-extern int fn_8226A7C0();
-extern int fn_8226C610();
-extern int fn_82535298();
-extern void fn_82536288();
-extern void fn_8265C9E0();
-extern float fn_82809CB0();
-extern unsigned int fn_828647D8();
-extern void fn_82864898();
-extern int fn_82864988();
-extern float lbl_82193E50;
-extern double lbl_821954B0;
-extern unsigned int lbl_821A7E4C[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83296BC0[];
-extern unsigned int lbl_83296BD0[];
-extern float ltcg_pool_0_0f;
+typedef struct FlipParams_822808C0 {
+    unsigned char enabled; /* 0x00 */
+    float a;               /* 0x04 */
+    float b;               /* 0x08 */
+    float c;               /* 0x0C */
+    float d;               /* 0x10 */
+} FlipParams_822808C0;
 
-double fn_822808C0(unsigned int r3, unsigned int r4)
+typedef struct Flip_822808C0 {
+    void *vtable;               /* 0x00 */
+    FlipParams_822808C0 params; /* 0x04 */
+    int id;                     /* 0x18 */
+    Vec2_822808C0 pos;          /* 0x1C */
+    float span;                 /* 0x24 */
+    float speed;                /* 0x28 */
+    float damping;              /* 0x2C */
+    float time;                 /* 0x30 */
+} Flip_822808C0;
+
+typedef struct Board_822808C0 {
+    char pad0[0x48];
+    int count; /* 0x48 */
+} Board_822808C0;
+
+typedef struct Game_822808C0 {
+    char pad0[0x4C];
+    char *world; /* 0x4C */
+} Game_822808C0;
+
+typedef struct Self_822808C0 {
+    char pad0[0x18];
+    Game_822808C0 *game; /* 0x18 */
+    char pad1C[0x7C - 0x1C];
+    Board_822808C0 *board; /* 0x7C */
+    void *flip;            /* 0x80 */
+} Self_822808C0;
+
+typedef struct Sound_822808C0 {
+    void *vtable;    /* 0x00 */
+    char name[0x1C]; /* 0x04 */
+    int id;          /* 0x20 */
+} Sound_822808C0;
+
+extern float fn_82809CB0(float);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_8226A7C0(void *mem, Vec2_822808C0 *from, Vec2_822808C0 *dir, float span, float speed,
+                         float damping, FlipParams_822808C0 *params);
+extern void *fn_82864988(Sound_822808C0 *sound, const char *name);
+extern int fn_828647D8(void *sound);
+extern void fn_82864898(Sound_822808C0 *sound);
+extern void *fn_82535298(int *handle, int world, void *a, void *b);
+extern void fn_82536288(void **object);
+extern void fn_8226C610(Board_822808C0 *board, void *flip);
+extern char lbl_821A7E4C[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+
+void fn_822808C0(Self_822808C0 *self, Vec2_822808C0 *pos)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    float total;
+    float first;
+    float rest;
+    const char *sfx;
+    int id;
+    int world;
 
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (128))));
-    r29 = r3;
-    r30 = r4;
-    if (((r11) != (0))) goto L_82280B30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (124))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (88))));
-    r11 = (unsigned int)&lbl_82193E50;
-    r31 = (unsigned int)&lbl_82193E50;
-    f30 = ((double)(float)(f0));
-    f11 = (double)(*(const float *)((&lbl_82193E50)));
-    *(float *)((stack + (112))) = (float)(f11);
-    f0 = (double)(*(const float *)(((char *)(r31) + (-3808))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (-7840))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (-4316))));
-    *(float *)((stack + (100))) = (float)(f0);
-    *(float *)((stack + (104))) = (float)(f13);
-    *(float *)((stack + (108))) = (float)(f12);
-    if (((r4) == (0))) goto L_82280A1C;
-    r10 = 1;
-    f1 = (double)(*(const float *)((r4)));
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r10);
-    f1 = fn_82809CB0(f1);
-    f0 = (double)(*(const float *)((r30)));
-    f31 = f1;
-    f1 = (double)(float)(f30 - f0);
-    f1 = fn_82809CB0(f1);
-    r3 = 52;
-    f30 = f1;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82280A08;
-    r11 = 5;
-    r9 = -1;
-    r10 = ((unsigned int)stack) + (92);
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r9);
-    r9 = r3;
-    ctr = r11;
-L_8228097C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    if (--ctr != 0) goto L_8228097C;
-    r11 = (unsigned int)&lbl_821A7E4C;
-    f13 = (double)(float)(f31 - f30);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(*(const float *)(((char *)(r31) + (-7040))));
-    r11 = (unsigned int)&lbl_821A7E4C;
-    f11 = (double)(*(const float *)(((char *)(r31) + (-9852))));
-    r8 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r9 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r10 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = r11 + (40);
-    r7 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
-    r6 = (unsigned int)(*(const unsigned int *)((r30)));
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
-    f13 = (double)(*(const float *)(((char *)(r10) + (1308))));
-    r11 = r3;
-    r10 = (r7 | r8);
-    *(unsigned int *)(((char *)(r3) + (28))) = (unsigned int)(r6);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    *(float *)(((char *)(r3) + (40))) = (float)(f12);
-    f12 = (double)(*(const float *)(((const char *)(r9) + (int)(r10))));
-    *(unsigned int *)(((char *)(r3) + (32))) = (unsigned int)(r8);
-    f12 = (f12 >= 0.0) ? f31 : f30;
-    *(float *)(((char *)(r3) + (48))) = (float)(f0);
-    *(float *)(((char *)(r3) + (44))) = (float)(f11);
-    f0 = (double)(float)(f12 * f13);
-    *(float *)(((char *)(r3) + (36))) = (float)(f0);
-    goto L_82280A0C;
-L_82280A08:
-    r11 = 0;
-L_82280A0C:
-    *(unsigned int *)(((char *)(r29) + (128))) = (unsigned int)(r11);
-    goto L_82280AD0;
-L_82280A1C:
-    r10 = (unsigned int)&lbl_821CA45C;
-    r30 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r9 = 1;
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r9);
-    f1 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f10 = (double)(*(const float *)(((char *)(r10) + (4))));
-    *(float *)((stack + (88))) = (float)(f1);
-    *(float *)((stack + (92))) = (float)(f1);
-    *(float *)((stack + (84))) = (float)(f1);
-    *(float *)((stack + (80))) = (float)(f10);
-    f1 = fn_82809CB0(f1);
-    f31 = f1;
-    f1 = f30;
-    f1 = fn_82809CB0(f1);
-    r3 = 68;
-    f30 = f1;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_82280AC0;
-    f12 = (double)(float)(f31 - f30);
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_821954B0;
-    f3 = (double)(*(const float *)(((char *)(r31) + (-9852))));
-    r5 = ((unsigned int)stack) + (80);
-    f2 = (double)(*(const float *)(((char *)(r31) + (-7040))));
-    r10 = r11 + (40);
-    r4 = ((unsigned int)stack) + (88);
-    f13 = (double)(*(const float *)(((char *)(r11) + (1308))));
-    r8 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
-    r11 = (r8 | r11);
-    f0 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
-    f0 = (f0 >= 0.0) ? f31 : f30;
-    f1 = (double)(float)(f0 * f13);
-    r3 = (unsigned int)fn_8226A7C0(r3, r4, r5);
-    goto L_82280AC4;
-L_82280AC0:
-    r3 = 0;
-L_82280AC4:
-    *(unsigned int *)(((char *)(r29) + (128))) = (unsigned int)(r3);
-L_82280AD0:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82864988(r3, r4, r5);
-    r3 = (unsigned int)fn_828647D8(r3);
-    r31 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    fn_82864898(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    if (((r11) == (0))) goto L_82280B24;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r10 = (unsigned int)&lbl_83296BD0;
-    r9 = (unsigned int)&lbl_83296BC0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2124))));
-    r6 = (unsigned int)&lbl_83296BD0;
-    r5 = (unsigned int)&lbl_83296BC0;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82535298(r3, r4, r5);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    r3 = ((unsigned int)stack) + (80);
-    fn_82536288(r3);
-L_82280B24:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (128))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (124))));
-    r3 = (unsigned int)fn_8226C610(r3, r4, r5);
-L_82280B30:
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return f1;
+    if (self->flip == 0) {
+        total = (float)self->board->count;
+        if (pos != 0) {
+            FlipParams_822808C0 params;
+            Flip_822808C0 *flip;
+            Flip_822808C0 *mem;
+
+            params.enabled = 1;
+            params.a = 8.0f;
+            params.b = 0.7f;
+            params.c = 0.6f;
+            params.d = 3.14159274f;
+            first = fn_82809CB0(pos->x);
+            rest = fn_82809CB0(total - pos->x);
+            mem = (Flip_822808C0 *)fn_8265C9E0(0x34);
+            if (mem != 0) {
+                mem->id = -1;
+                mem->params = params;
+                mem->vtable = lbl_821A7E4C;
+                mem->pos = *pos;
+                mem->span = (first - rest >= 0.0f ? first : rest) * 1.33333337f;
+                mem->damping = 0.1f;
+                mem->speed = 10.0f;
+                mem->time = 0.0f;
+                flip = mem;
+            } else {
+                flip = 0;
+            }
+            self->flip = flip;
+            sfx = "Play_sfx_ui_frontend_cardflip_back";
+        } else {
+            FlipParams_822808C0 params;
+            Vec2_822808C0 from;
+            Vec2_822808C0 dir;
+            void *mem;
+
+            params.enabled = 1;
+            params.a = 8.0f;
+            params.b = 0.7f;
+            params.c = 0.6f;
+            params.d = 3.14159274f;
+            from.x = 0.0f;
+            from.y = 0.0f;
+            dir.x = 1.0f;
+            dir.y = 0.0f;
+            first = fn_82809CB0(0.0f);
+            rest = fn_82809CB0(total);
+            mem = fn_8265C9E0(0x44);
+            if (mem != 0) {
+                mem = fn_8226A7C0(mem, &from, &dir, (first - rest >= 0.0f ? first : rest) * 1.33333337f,
+                                  10.0f, 0.1f, &params);
+            } else {
+                mem = 0;
+            }
+            self->flip = mem;
+            sfx = "Play_sfx_ui_frontend_cardflip";
+        }
+        {
+            Sound_822808C0 sound;
+
+            id = fn_828647D8(fn_82864988(&sound, sfx));
+            fn_82864898(&sound);
+        }
+        world = (int)self->game->world;
+        if (world != 0) {
+            int handle;
+            void *object;
+
+            handle = id;
+            object = fn_82535298(&handle, *(int *)((char *)world + 0x84C), lbl_83296BC0, lbl_83296BD0);
+            fn_82536288(&object);
+        }
+        fn_8226C610(self->board, self->flip);
+    }
 }

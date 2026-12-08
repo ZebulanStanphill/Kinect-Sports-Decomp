@@ -1,33 +1,26 @@
-extern int fn_82D71488();
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
+struct Obj_func_82D5D898;
+typedef struct {
+  int pad[4];
+  unsigned (*f10)(struct Obj_func_82D5D898 *);
+} VT_func_82D5D898;
+typedef struct Obj_func_82D5D898 {
+  VT_func_82D5D898 *vt;
+} Obj_func_82D5D898;
 
+typedef struct {
+  Obj_func_82D5D898 **a;
+  Obj_func_82D5D898 **b;
+  unsigned r0, r1;
+  unsigned p5, p6, p7;
+} Args_func_82D5D898;
 
-void fn_82D5D898(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned int *param_4,
-                  unsigned int param_5,unsigned int param_6,unsigned int param_7)
+extern void fn_82D71488(void *, Args_func_82D5D898 *);
 
+void fn_82D5D898(int unused, void *p2, Obj_func_82D5D898 **a, Obj_func_82D5D898 **b, unsigned p5, unsigned p6, unsigned p7)
 {
-  int *piVar1;
-  unsigned int *puStack_40;
-  unsigned int *puStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned int uStack_28;
-  
-  piVar1 = (int *)*param_4;
-  puStack_40 = param_3;
-  puStack_3c = param_4;
-  uStack_30 = param_5;
-  uStack_2c = param_6;
-  uStack_28 = param_7;
-  uStack_38 = (**(int (***)())(*(int *)*param_3 + 0x10))();
-  uStack_34 = (**(int (***)())(*piVar1 + 0x10))(piVar1);
-  fn_82D71488(param_2,&puStack_40);
-  return;
+  Args_func_82D5D898 s;
+  Obj_func_82D5D898 *oa, *ob;
+  s.a = a; s.b = b; s.p5 = p5; s.p6 = p6; s.p7 = p7;
+  oa = *a; ob = *b; s.r0 = oa->vt->f10(oa); s.r1 = ob->vt->f10(ob);
+  fn_82D71488(p2, &s);
 }
-

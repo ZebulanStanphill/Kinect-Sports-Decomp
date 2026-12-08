@@ -1,49 +1,55 @@
-extern unsigned int *auStack_1030;
-extern unsigned int *auStack_1830;
-extern unsigned int *auStack_830;
-extern int fn_82299AC8();
-extern int fn_82299AC8();
-extern int fn_82358FD8();
-extern unsigned int lbl_82193880;
-extern unsigned int lbl_82193898;
+typedef unsigned short wchar_t;
 
+typedef struct Target_822A0AD8 {
+    char pad0[0x121c];
+    float t;        /* 0x121c */
+    int busy;       /* 0x1220 */
+} Target_822A0AD8;
 
-void fn_822A0AD8(double param_1,int param_2,unsigned int param_3)
+typedef struct Obj_822A0AD8 {
+    char pad0[0x1c];
+    int strings;    /* 0x1c */
+    char pad20[0x3c - 0x20];
+    Target_822A0AD8 *a;   /* 0x3c */
+    Target_822A0AD8 *b;   /* 0x40 */
+} Obj_822A0AD8;
 
+extern unsigned int lbl_82193880[];
+extern unsigned int lbl_82193898[];
+extern void fn_82358FD8(int strings, wchar_t *buf, int size, unsigned int id);
+extern void fn_82299AC8(Target_822A0AD8 *t, wchar_t *text);
+extern void fn_82299D40(Target_822A0AD8 *t, wchar_t *title, wchar_t *text);
+
+void fn_822A0AD8(Obj_822A0AD8 *o, int kind, float t)
 {
-  int iVar1;
-  unsigned char auStack_1830 [2000];
-  unsigned char auStack_1030 [2048];
-  unsigned char auStack_830 [2096];
+    Target_822A0AD8 *tg;
 
-  if (param_3 == 0) {
-    fn_82358FD8(*(unsigned int *)(param_2 + 0x1c),auStack_830,0x400,
-                      lbl_82193880);
-    iVar1 = *(int *)(param_2 + 0x3c);
-    if (*(int *)(iVar1 + 0x1220) != 0) {
-      return;
+    switch (kind) {
+    case 0: {
+        wchar_t text[0x400];
+        fn_82358FD8(o->strings, text, 0x400, lbl_82193880[0]);
+        tg = o->a;
+        if (tg->busy != 0)
+            return;
+        fn_82299AC8(tg, text);
+        break;
     }
-    fn_82299AC8(iVar1,auStack_830);
-  }
-  else {
-    if (5 < param_3) {
-      return;
+    case 1: case 2: case 3: case 4: case 5: {
+        wchar_t title[0x400];
+        wchar_t text[0x400];
+        fn_82358FD8(o->strings, title, 0x400, lbl_82193880[kind]);
+        fn_82358FD8(o->strings, text, 0x400, lbl_82193898[kind]);
+        if (kind == 1 || kind == 2)
+            tg = o->a;
+        else
+            tg = o->b;
+        if (tg->busy != 0)
+            return;
+        fn_82299D40(tg, title, text);
+        break;
     }
-    fn_82358FD8(*(unsigned int *)(param_2 + 0x1c),auStack_1830,0x400,
-                      (&lbl_82193880)[param_3]);
-    fn_82358FD8(*(unsigned int *)(param_2 + 0x1c),auStack_1030,0x400,
-                      (&lbl_82193898)[param_3]);
-    if ((param_3 == 1) || (param_3 == 2)) {
-      iVar1 = *(int *)(param_2 + 0x3c);
+    default:
+        return;
     }
-    else {
-      iVar1 = *(int *)(param_2 + 0x40);
-    }
-    if (*(int *)(iVar1 + 0x1220) != 0) {
-      return;
-    }
-    fn_82299AC8(iVar1,auStack_1830,auStack_1030);
-  }
-  *(float *)(iVar1 + 0x121c) = (float)param_1;
-  return;
+    tg->t = t;
 }

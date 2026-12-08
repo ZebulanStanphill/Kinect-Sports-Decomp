@@ -1,54 +1,68 @@
-unsigned __int64 fn_82C7B980(int param_1)
+typedef struct Decoder_82C7B980 {
+    char pad0[0x88];
+    unsigned int height; /* 0x88 */
+    unsigned int width;  /* 0x8c */
+    char pad90[0x2c];
+    unsigned int strideY; /* 0xbc */
+    char padC0[0x8];
+    unsigned int strideUV; /* 0xc8 */
+    int rowOffsetY;        /* 0xcc */
+    int rowOffsetUV;       /* 0xd0 */
+    char padD4[0x8];
+    int offsetY;  /* 0xdc */
+    int offsetUV; /* 0xe0 */
+    char padE4[0xc5c];
+    unsigned int scale; /* 0xd40 */
+    char padD44[0x1d8];
+    unsigned int scaledWidth;    /* 0xf1c */
+    unsigned int scaledHeight;   /* 0xf20 */
+    int zeroY;                   /* 0xf24 */
+    unsigned int scaledStrideY;  /* 0xf28 */
+    int zeroUV;                  /* 0xf2c */
+    unsigned int scaledStrideUV; /* 0xf30 */
+    int baseY;                   /* 0xf34 */
+    int baseUV;                  /* 0xf38 */
+    unsigned int fieldWidth;     /* 0xf3c */
+    unsigned int fullWidth;      /* 0xf40 */
+    unsigned int fullHeight;     /* 0xf44 */
+    unsigned int fieldStrideY;   /* 0xf48 */
+    unsigned int doubleStrideY;  /* 0xf4c */
+    unsigned int fieldStrideUV;  /* 0xf50 */
+    unsigned int doubleStrideUV; /* 0xf54 */
+    int fieldBaseY;              /* 0xf58 */
+    int fieldBaseUV;             /* 0xf5c */
+    char padF60[0x2c20];
+    int blockBytesY;  /* 0x3b80 */
+    int blockBytesUV; /* 0x3b84 */
+} Decoder_82C7B980;
 
+int fn_82C7B980(Decoder_82C7B980 *self)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  
-  uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd40);
-  uVar5 = *(unsigned int *)(param_1 + 0xbc) / uVar7;
-  uVar3 = *(unsigned int *)(param_1 + 200) / uVar7;
-  uVar1 = *(unsigned int *)(param_1 + 0x8c) / uVar7;
-  trapWord(6,uVar7,0);
-  uVar8 = *(unsigned int *)(param_1 + 0x88) / uVar7;
-  trapWord(6,uVar7,0);
-  *(unsigned int *)(param_1 + 0xf24) = 0;
-  trapWord(6,uVar7,0);
-  iVar6 = (int)uVar5;
-  *(int *)(param_1 + 0xf28) = iVar6;
-  trapWord(6,uVar7,0);
-  *(unsigned int *)(param_1 + 0xf2c) = 0;
-  iVar4 = (int)uVar3;
-  *(int *)(param_1 + 0xf30) = iVar4;
-  iVar2 = (int)uVar1;
-  *(int *)(param_1 + 0xf1c) = iVar2;
-  *(int *)(param_1 + 0xf20) = (int)uVar8;
-  *(int *)(param_1 + 0xf34) = *(int *)(param_1 + 0xdc);
-  *(int *)(param_1 + 0xf38) = *(int *)(param_1 + 0xe0);
-  if (1 < uVar7) {
-    *(int *)(param_1 + 0xf48) = iVar6;
-    *(int *)(param_1 + 0xf50) = iVar4;
-    *(int *)(param_1 + 0xf4c) = (int)(uVar5 << 1);
-    *(int *)(param_1 + 0xf54) = (int)(uVar3 << 1);
-    *(int *)(param_1 + 0xf3c) = iVar2;
-    *(int *)(param_1 + 0xf58) = *(int *)(param_1 + 0xcc) * iVar6 + *(int *)(param_1 + 0xdc);
-    *(int *)(param_1 + 0xf5c) = *(int *)(param_1 + 0xd0) * iVar4 + *(int *)(param_1 + 0xe0);
-    if (uVar7 == 4) {
-      *(int *)(param_1 + 0xf40) = (int)(uVar1 << 1);
-      *(int *)(param_1 + 0xf44) = (int)(uVar8 << 1);
+    self->zeroY = 0;
+    self->scaledStrideY = self->strideY / self->scale;
+    self->zeroUV = 0;
+    self->scaledStrideUV = self->strideUV / self->scale;
+    self->scaledWidth = self->width / self->scale;
+    self->scaledHeight = self->height / self->scale;
+    self->baseY = self->offsetY;
+    self->baseUV = self->offsetUV;
+    if (self->scale >= 2) {
+        self->fieldStrideY = self->scaledStrideY;
+        self->fieldStrideUV = self->scaledStrideUV;
+        self->doubleStrideY = self->scaledStrideY * 2;
+        self->doubleStrideUV = self->scaledStrideUV * 2;
+        self->fieldWidth = self->scaledWidth;
+        self->fieldBaseY = self->rowOffsetY * self->scaledStrideY + self->offsetY;
+        self->fieldBaseUV = self->rowOffsetUV * self->scaledStrideUV + self->offsetUV;
+        if (self->scale == 4) {
+            self->fullWidth = self->scaledWidth * 2;
+            self->fullHeight = self->scaledHeight * 2;
+        } else {
+            self->fullWidth = self->width;
+            self->fullHeight = self->height;
+        }
+        self->blockBytesY = self->rowOffsetY * self->scaledWidth * 16;
+        self->blockBytesUV = self->rowOffsetUV * self->scaledWidth * 8;
     }
-    else {
-      *(unsigned int *)(param_1 + 0xf40) = *(unsigned int *)(param_1 + 0x8c);
-      *(unsigned int *)(param_1 + 0xf44) = *(unsigned int *)(param_1 + 0x88);
-    }
-    *(int *)(param_1 + 0x3b80) = *(int *)(param_1 + 0xcc) * iVar2 * 0x10;
-    *(int *)(param_1 + 0x3b84) = *(int *)(param_1 + 0xd0) * iVar2 * 8;
-  }
-  return 0;
+    return 0;
 }
-

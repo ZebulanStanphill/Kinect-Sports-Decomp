@@ -1,43 +1,39 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Key_83088518 {
+  int pad;
+  signed char row;
+  signed char off;
+} Key_83088518;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Pair_83088518 {
+  Key_83088518 *a;
+  Key_83088518 *b;
+} Pair_83088518;
 
-void fn_83088518(int param_1,int *param_2,int param_3,int *param_4)
+typedef char *(*Test_83088518)(char *, void *, void *, void *);
+typedef void (*Run_83088518)(void *, void *);
 
+void fn_83088518(int param_1, Pair_83088518 *pairs, int count, int *sink)
 {
-  int *piVar1;
-  char *pcVar2;
-  undefined1 auStack_30 [8];
-  
-  while (param_3 = param_3 + -1, -1 < param_3) {
-    pcVar2 = (char *)(**(code **)(*param_4 + 4))
-                               (auStack_30,param_4,(int)*(char *)(*param_2 + 5) + *param_2,
-                                (int)*(char *)(param_2[1] + 5) + param_2[1]);
-    if (*pcVar2 != '\0') {
-      piVar1 = *(int **)((*(char *)(*param_2 + 4) * 8 + (int)*(char *)(param_2[1] + 4)) * 4 +
-                        param_1);
-      (**(code **)(*piVar1 + 4))(piVar1,param_2);
+  char buf[1];
+  char *r;
+  Key_83088518 *ka;
+  Key_83088518 *kb;
+  char *pa;
+  char *pb;
+  int *h;
+
+  count--;
+  while (count >= 0) {
+    ka = pairs->a;
+    kb = pairs->b;
+    pa = (char *)ka + ka->off;
+    pb = (char *)kb + kb->off;
+    r = (*(Test_83088518 *)(*sink + 4))(buf, sink, pa, pb);
+    if (*r != 0) {
+      h = *(int **)((pairs->a->row * 8 + pairs->b->row) * 4 + param_1);
+      (*(Run_83088518 *)(*h + 4))(h, pairs);
     }
-    param_2 = param_2 + 2;
+    pairs++;
+    count--;
   }
-  return;
 }

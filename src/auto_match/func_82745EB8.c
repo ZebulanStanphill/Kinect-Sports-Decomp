@@ -1,124 +1,107 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_30;
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696330();
-extern int fn_82696958();
-extern int fn_826972E0();
-extern int fn_82745028();
-extern int fn_827459D8();
-extern unsigned int lbl_82005710;
+typedef struct Value_82745EB8 {
+    unsigned char type; /* 0x0 */
+    char pad1[0xf];
+} Value_82745EB8;
 
+typedef struct Bounds_82745EB8 {
+    double left;   /* 0x00 */
+    double top;    /* 0x08 */
+    double right;  /* 0x10 */
+    double bottom; /* 0x18 */
+} Bounds_82745EB8;
 
-void fn_82745EB8(int param_1)
+typedef struct Env_82745EB8 Env_82745EB8;
 
+typedef struct FnCall_82745EB8 {
+    int pad0;
+    unsigned char *result; /* 0x04 */
+    char *thisPtr;         /* 0x08 */
+    char pad0C[0xc];
+    Env_82745EB8 *env; /* 0x18 */
+    int argCount;      /* 0x1c */
+} FnCall_82745EB8;
+
+extern unsigned char fn_82695468(FnCall_82745EB8 *fn, int kind);
+extern void fn_826954C0(FnCall_82745EB8 *fn, const char *name, int a, int b);
+extern void *fn_826957D0(FnCall_82745EB8 *fn, int index);
+extern void *fn_82696958(void *value, Env_82745EB8 *env);
+extern void fn_827459D8(char *rectangle, Env_82745EB8 *env, Bounds_82745EB8 *bounds);
+extern void fn_82745028(Env_82745EB8 *env, void *object, Value_82745EB8 *properties);
+extern double fn_826972E0(Value_82745EB8 *value, Env_82745EB8 *env);
+extern void fn_826959C8(unsigned char *value);
+extern void fn_82696330(Value_82745EB8 *value);
+
+static __forceinline unsigned char IsUndefined(const Value_82745EB8 *value)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  char cVar6;
-  __int64 lVar5;
-  double *pdVar7;
-  unsigned char uVar10;
-  unsigned char *puVar8;
-  unsigned char *puVar9;
-  __int64 lVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dStack_90;
-  double dStack_88;
-  double dStack_80;
-  double dStack_78;
-  char acStack_70 [16];
-  char acStack_60 [16];
-  char acStack_50 [16];
-  char acStack_40 [16];
-  unsigned char auStack_30 [24];
-  
-  if (0 < *(int *)(param_1 + 0x1c)) {
-    uVar1 = *(unsigned int *)(param_1 + 0x18);
-    uVar3 = fn_826957D0(param_1,0);
-    lVar4 = fn_82696958(uVar3,uVar1);
-    if (lVar4 != 0) {
-      cVar6 = fn_82695468(param_1,0x11);
-      if (cVar6 == '\0') {
-        fn_826954C0(param_1,0xffffffff8200eef4,0,0);
-      }
-      else {
-        lVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-        if ((unsigned __int64)*(unsigned int *)(param_1 + 8) == 0) {
-          lVar5 = 0;
-        }
-        pdVar7 = &dStack_80;
-        dStack_90 = lbl_82005710;
-        lVar11 = 4;
-        dStack_88 = lbl_82005710;
-        dStack_80 = lbl_82005710;
-        dStack_78 = lbl_82005710;
-        do {
-          pdVar7 = pdVar7 + 2;
-          *(unsigned char *)pdVar7 = 0;
-          lVar11 = lVar11 + -1;
-        } while (lVar11 != 0);
-        fn_827459D8(lVar5,*(unsigned int *)(param_1 + 0x18),&dStack_90);
-        fn_82745028(*(unsigned int *)(param_1 + 0x18),lVar4,acStack_70);
-        if ((acStack_70[0] == '\0') || (bVar2 = false, acStack_70[0] == '\n')) {
-          bVar2 = true;
-        }
-        if (!bVar2) {
-          if ((acStack_60[0] == '\0') || (bVar2 = false, acStack_60[0] == '\n')) {
-            bVar2 = true;
-          }
-          if (!bVar2) {
-            if ((acStack_50[0] == '\0') || (bVar2 = false, acStack_50[0] == '\n')) {
-              bVar2 = true;
-            }
-            if (!bVar2) {
-              if ((acStack_40[0] == '\0') || (bVar2 = false, acStack_40[0] == '\n')) {
-                bVar2 = true;
-              }
-              if (!bVar2) {
-                dVar12 = (double)fn_826972E0(acStack_40,*(unsigned int *)(param_1 + 0x18));
-                dVar13 = (double)fn_826972E0(acStack_50,*(unsigned int *)(param_1 + 0x18));
-                dVar14 = (double)fn_826972E0(acStack_60,*(unsigned int *)(param_1 + 0x18));
-                dVar15 = (double)fn_826972E0(acStack_70,*(unsigned int *)(param_1 + 0x18));
-                if ((((dStack_80 < dVar13 + dVar15) || (dStack_78 < dVar14 + dVar12)) ||
-                    (dVar15 < dStack_90)) || (uVar10 = 1, dVar14 < dStack_88)) {
-                  uVar10 = 0;
-                }
-                puVar9 = *(unsigned char **)(param_1 + 4);
-                fn_826959C8(puVar9);
-                puVar9[4] = uVar10;
-                puVar8 = auStack_30;
-                *puVar9 = 2;
-                lVar4 = 3;
-                do {
-                  puVar8 = puVar8 + -0x10;
-                  fn_82696330(puVar8);
-                  lVar4 = lVar4 + -1;
-                } while (-1 < lVar4);
-                return;
-              }
-            }
-          }
-        }
-        puVar9 = auStack_30;
-        lVar4 = 3;
-        do {
-          puVar9 = puVar9 + -0x10;
-          fn_82696330(puVar9);
-          lVar4 = lVar4 + -1;
-        } while (-1 < lVar4);
-      }
-    }
-  }
-  return;
+    return value->type == 0 || value->type == 10;
 }
 
+void fn_82745EB8(FnCall_82745EB8 *fn)
+{
+    void *object;
+    char *rectangle;
+    Bounds_82745EB8 bounds;
+    Value_82745EB8 properties[4];
+    unsigned char contains;
+    unsigned char *result;
+    Value_82745EB8 *value;
+    double x;
+    double y;
+    double width;
+    double height;
+    int i;
+
+    if (fn->argCount <= 0) {
+        return;
+    }
+    object = fn_82696958(fn_826957D0(fn, 0), fn->env);
+    if (object == 0) {
+        return;
+    }
+    if (fn_82695468(fn, 0x11) == 0) {
+        fn_826954C0(fn, "Rectangle", 0, 0);
+        return;
+    }
+    rectangle = fn->thisPtr ? fn->thisPtr - 0x10 : 0;
+    bounds.left = 0.0;
+    bounds.top = 0.0;
+    bounds.right = 0.0;
+    bounds.bottom = 0.0;
+    for (i = 0; i < 4; i++) {
+        properties[i].type = 0;
+    }
+    fn_827459D8(rectangle, fn->env, &bounds);
+    fn_82745028(fn->env, object, properties);
+    if (IsUndefined(&properties[0]) || IsUndefined(&properties[1]) || IsUndefined(&properties[2]) ||
+        IsUndefined(&properties[3])) {
+        value = properties + 4;
+        for (i = 3; i >= 0; i--) {
+            value--;
+            fn_82696330(value);
+        }
+        return;
+    }
+    height = fn_826972E0(&properties[3], fn->env);
+    width = fn_826972E0(&properties[2], fn->env);
+    y = fn_826972E0(&properties[1], fn->env);
+    x = fn_826972E0(&properties[0], fn->env);
+    {
+        Bounds_82745EB8 other;
+
+        other.left = x;
+        other.top = y;
+        other.right = x + width;
+        other.bottom = y + height;
+        contains = bounds.right >= other.right && bounds.bottom >= other.bottom && bounds.left <= other.left &&
+                   bounds.top <= other.top;
+    }
+    result = fn->result;
+    fn_826959C8(result);
+    result[0] = 2;
+    value = properties + 4;
+    result[4] = contains;
+    for (i = 3; i >= 0; i--) {
+        value--;
+        fn_82696330(value);
+    }
+}

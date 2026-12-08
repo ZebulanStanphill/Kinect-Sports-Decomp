@@ -1,43 +1,36 @@
-void fn_82E69048(int param_1)
+typedef struct BitWriter_82E69048 {
+    int pad00;
+    int written;         /* 0x04 */
+    char *out;           /* 0x08 */
+    union {
+        unsigned int bits; /* 0x0c */
+        char top;
+    } cache;
+    unsigned int free; /* 0x10 */
+} BitWriter_82E69048;
 
+void fn_82E69048(BitWriter_82E69048 *w)
 {
-  unsigned char bVar1;
-  unsigned char *pbVar2;
-  int iVar3;
-  unsigned char bVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned int uVar7;
-  
-  if (*(int *)(param_1 + 0x10) != 0x20) {
-    iVar3 = -*(int *)(param_1 + 0x10);
-    iVar6 = iVar3 + 0x20;
-    if (0 < iVar6) {
-      lVar5 = (unsigned __int64)(iVar3 + 0x1fU >> 3) + 1;
-      uVar7 = -iVar6;
-      do {
-        uVar7 = uVar7 + 8;
-        pbVar2 = *(unsigned char **)(param_1 + 8);
-        if (iVar6 < 8) {
-          bVar1 = *(unsigned char *)(param_1 + 0xc);
-          bVar4 = (unsigned char)((0xff >> (uVar7 & 0x3f)) << (uVar7 & 0x3f));
-          *pbVar2 = *pbVar2 & ~bVar4;
-          **(unsigned char **)(param_1 + 8) = bVar1 & bVar4 | **(unsigned char **)(param_1 + 8);
-          *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + 1;
-        }
-        else {
-          *pbVar2 = *(unsigned char *)(param_1 + 0xc);
-          *(int *)(param_1 + 8) = *(int *)(param_1 + 8) + 1;
-        }
-        iVar6 = iVar6 + -8;
-        *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 1;
-        *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) << 8;
-        lVar5 = lVar5 + -1;
-      } while (lVar5 != 0);
-    }
-  }
-  *(unsigned int *)(param_1 + 0x10) = 0x20;
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  return;
-}
+    int pending;
+    char mask;
+    int value;
 
+    if (w->free != 32) {
+        for (pending = 32 - w->free; pending > 0; pending -= 8) {
+            if (pending < 8) {
+                mask = (char)((0xff >> (8 - pending)) << (8 - pending));
+                value = w->cache.top & mask;
+                *w->out = *w->out & ~mask;
+                *w->out = value | *w->out;
+                w->out++;
+            } else {
+                *w->out = w->cache.top;
+                w->out++;
+            }
+            w->written++;
+            w->cache.bits <<= 8;
+        }
+    }
+    w->free = 32;
+    w->cache.bits = 0;
+}

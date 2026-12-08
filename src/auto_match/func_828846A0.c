@@ -1,103 +1,78 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_50;
-extern int fn_8265C9E0();
-extern int fn_8287FC28();
-extern int fn_8287FD98();
-extern int fn_82880270();
-extern int fn_82881D60();
-extern int fn_82883118();
-extern int fn_82883310();
-extern int fn_82883C18();
-extern int fn_82886800();
-extern int fn_82887EF0();
-extern int fn_82888170();
-extern int fn_8289F160();
-extern int fn_828D5330();
-extern int XMemSet();
-extern int memcpy();
-extern unsigned int iStack_4c;
-extern unsigned int lbl_82022FD4;
+extern int fn_8265C9E0(int);
+extern void fn_8287FC28(int, int);
+extern int fn_8287FD98(void);
+extern unsigned int fn_82880270(void *);
+extern void fn_82881D60(int);
+extern int **fn_82883118(int *, int *);
+extern void *fn_82883310(void *);
+extern void fn_82883C18(void *, void *);
+extern int fn_82886800(void);
+extern void fn_82887EF0(int);
+extern void fn_82888170(int, int, int, int);
+extern void fn_8289F160(int *, int *, int *);
+extern void *fn_828D5330(void *, void *);
+extern void *fn_82A1EFC0(void *, int, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
+typedef struct { int a, b, c, d; } Q4_828846A0;
+extern int lbl_83212A00[];
+extern int lbl_82022FD4[];
 extern unsigned int lbl_832129F8;
-extern unsigned int lbl_83212A04;
 
-
-void fn_828846A0(int *param_1,unsigned __int64 param_2)
-
+void fn_828846A0(int *p, int key)
 {
-  bool bVar1;
-  int iVar4;
-  int *piVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar8;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  int aiStack_48;
-  
-  iVar8 = (int)param_2;
-  bVar1 = false;
-  iStack_4c = iVar8;
-  fn_8289F160(&aiStack_48,0xffffffff83212a00,&iStack_4c);
-  if ((aiStack_48 == lbl_83212A04) || (*(int *)(aiStack_48 + 0x10) == 0)) {
-    iVar4 = fn_8265C9E0(0x14a8);
-    if (iVar4 == 0) {
-      piVar5 = (int *)0x0;
-    }
-    else {
-      piVar5 = (int *)fn_82883310();
-    }
-    *piVar5 = iVar8;
-    piVar5[0x2d] = 0;
-    piVar5[0x2e] = 0;
-    aiStack_48 = iVar8;
-    puVar6 = (unsigned int *)fn_82883118(0xffffffff83212a00,&aiStack_48);
-    bVar1 = true;
-    *puVar6 = piVar5;
-  }
-  aiStack_48 = iVar8;
-  piVar5 = (int *)fn_82883118(0xffffffff83212a00,&aiStack_48);
-  iVar8 = *piVar5;
-  uVar7 = fn_82886800();
-  *(unsigned int *)(iVar8 + 0xb4) = uVar7;
-  *(int *)(iVar8 + 0x24) = param_1[2];
-  *(int *)(iVar8 + 0x28) = param_1[3];
-  *(int *)(iVar8 + 0x2c) = param_1[4];
-  *(int *)(iVar8 + 0x30) = param_1[5];
-  memcpy(iVar8 + 0x34,param_1 + 6,0x24);
-  uVar2 = fn_82880270(iVar8 + 0x34);
-  *(unsigned __int64 *)(iVar8 + 0x58) = uVar2 & 0xffffffff;
-  fn_82883C18(iVar8 + 0x60,param_1 + 0xf);
-  *(unsigned char *)(iVar8 + 4) = *(unsigned char *)(param_1 + 1);
-  *(bool *)(iVar8 + 5) = *param_1 == 2;
-  *(bool *)(iVar8 + 6) = *param_1 == 1;
-  if ((*param_1 == 1) &&
-     (puVar6 = (unsigned int *)fn_8265C9E0(0x1c), puVar6 != (unsigned int *)0x0)) {
-    *puVar6 = &lbl_82022FD4;
-    fn_828D5330(puVar6 + 1,auStack_50);
-  }
-  else {
-    puVar6 = (unsigned int *)0x0;
-  }
-  *(unsigned int **)(iVar8 + 0x20) = puVar6;
-  *(unsigned int *)(iVar8 + 0xb0) = 0;
-  *(unsigned int *)(iVar8 + 8) = 0xffffffff;
-  fn_82881D60(param_2);
-  if (*(int *)(iVar8 + 0xb8) == 0) {
-    uVar3 = fn_8265C9E0(lbl_832129F8);
-    *(int *)(iVar8 + 0xb8) = (int)uVar3;
-                    /* WARNING: Subroutine does not return */
-    XMemSet(uVar3,0,lbl_832129F8);
-  }
-  fn_82887EF0(param_2);
-  fn_82888170(param_2,2,0x1f,1);
-  if (bVar1) {
-    uVar3 = fn_8287FD98();
-    fn_8287FC28(uVar3,param_2);
-  }
-  return;
-}
+    unsigned char created;
+    struct { int local; unsigned k; unsigned it; } L;
+    int *mem;
+    int *o;
+    char *obj;
+    void *sub;
+    void *m2;
 
+    created = 0;
+    L.k = key;
+    fn_8289F160((int *)&L.it, lbl_83212A00, (int *)&L.k);
+    if (L.it == (unsigned)lbl_83212A00[1] || *(unsigned *)(L.it + 0x10) == 0) {
+        mem = (int *)fn_8265C9E0(0x14a8);
+        if (mem != 0) {
+            o = (int *)fn_82883310(mem);
+        } else {
+            o = 0;
+        }
+        *o = key;
+        L.it = key;
+        o[0x2d] = 0;
+        o[0x2e] = 0;
+        *fn_82883118(lbl_83212A00, (int *)&L.it) = (int *)o;
+        created = 1;
+    }
+    L.it = key;
+    obj = (char *)*fn_82883118(lbl_83212A00, (int *)&L.it);
+    *(int *)(obj + 0xb4) = fn_82886800();
+    *(Q4_828846A0 *)(obj + 0x24) = *(Q4_828846A0 *)(p + 2);
+    memcpy(obj + 0x34, p + 6, 0x24);
+    *(unsigned __int64 *)(obj + 0x58) = (unsigned __int64)fn_82880270(obj + 0x34);
+    fn_82883C18(obj + 0x60, p + 0xf);
+    obj[4] = ((unsigned char *)p)[4];
+    obj[5] = p[0] == 2;
+    obj[6] = p[0] == 1;
+    if (p[0] == 1 && (m2 = (void *)fn_8265C9E0(0x1c)) != 0) {
+        *(int **)m2 = lbl_82022FD4;
+        fn_828D5330((int *)m2 + 1, &L.local);
+        sub = m2;
+    } else {
+        sub = 0;
+    }
+    *(void **)(obj + 0x20) = sub;
+    *(int *)(obj + 0xb0) = 0;
+    *(int *)(obj + 8) = -1;
+    fn_82881D60(key);
+    if (*(unsigned *)(obj + 0xb8) == 0) {
+        *(int *)(obj + 0xb8) = fn_8265C9E0(lbl_832129F8);
+        fn_82A1EFC0(*(void **)(obj + 0xb8), 0, lbl_832129F8);
+    }
+    fn_82887EF0(key);
+    fn_82888170(key, 2, 0x1f, 1);
+    if (created) {
+        fn_8287FC28(fn_8287FD98(), key);
+    }
+}

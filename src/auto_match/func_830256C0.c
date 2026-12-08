@@ -1,125 +1,87 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_82F6A534();
-extern int fn_82F6A580();
-extern int fn_8301E550();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_8200571C;
-extern unsigned int lbl_820570E0;
-extern unsigned int lbl_8217C590;
-extern unsigned int lbl_821AAD20;
+#include <math.h>
 
+typedef struct SpeakerGains_830256C0 {
+    float frontLeft;
+    float frontRight;
+    float center;
+    float rearLeft;
+    float rearRight;
+    float lowFrequency;
+} SpeakerGains_830256C0;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern float fn_8301E550(float x);
+static const float kSilenceDb = -97.0f;
+extern const float kHalfPowerDb;
 
-void fn_830256C0(unsigned __int64 param_1,double param_2,double param_3)
-
+void fn_830256C0(float x, float y, float z, SpeakerGains_830256C0 *out)
 {
-  float fVar1;
-  float fVar2;
-  float *in_r6;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  
-  dVar4 = (double)fn_82F6A534();
-  dVar6 = (double)lbl_821AAD20;
-  in_r6[5] = lbl_821AAD20;
-  fVar2 = lbl_8217C590;
-  fVar1 = lbl_820570E0;
-  dVar5 = (double)SQRT((float)(dVar4 * dVar4 + (double)(float)(param_2 * param_2)));
-  if (dVar5 == dVar6) {
-    in_r6[2] = lbl_8217C590;
-    *in_r6 = fVar1;
-    in_r6[1] = fVar1;
-    in_r6[3] = fVar1;
-    in_r6[4] = fVar1;
-  }
-  else {
-    dVar3 = (double)lbl_82002AE0;
-    dVar5 = (double)(float)(dVar3 / dVar5);
-    dVar7 = (double)lbl_8217C590;
-    in_r6[2] = lbl_8217C590;
-    dVar11 = (double)(float)(dVar5 * dVar4);
-    dVar5 = (double)(float)(dVar5 * param_2);
-    if (dVar4 <= dVar6) {
-      if (dVar6 < param_2) {
-        dVar4 = (double)fn_8301E550(dVar5);
-        in_r6[1] = (float)dVar7;
-        dVar5 = (double)lbl_8200571C;
-        *in_r6 = (float)(dVar4 * dVar5);
-        dVar4 = (double)fn_8301E550(-dVar11);
-        in_r6[3] = (float)(dVar4 * dVar5);
-        in_r6[4] = (float)dVar7;
-        goto code_r0x830258e4;
-      }
-      *in_r6 = fVar2;
-      in_r6[1] = fVar2;
-      dVar4 = (double)fn_8301E550(-dVar11);
-      dVar6 = (double)lbl_8200571C;
-      in_r6[3] = (float)(dVar4 * dVar6);
+    float length;
+
+    out->lowFrequency = 0.0f;
+    length = sqrtf(x * x + y * y);
+    if (length == 0.0f) {
+        float half = kHalfPowerDb;
+        out->center = kSilenceDb;
+        out->frontLeft = half;
+        out->frontRight = half;
+        out->rearLeft = half;
+        out->rearRight = half;
     }
     else {
-      if (dVar6 < param_2) {
-        if (param_3 <= dVar6) {
-          dVar4 = (double)fn_8301E550(dVar5);
-          dVar5 = (double)lbl_8200571C;
-          *in_r6 = (float)(dVar4 * dVar5);
-          dVar4 = (double)fn_8301E550(dVar11);
-          in_r6[1] = (float)(dVar4 * dVar5);
-          in_r6[3] = (float)dVar7;
-          in_r6[4] = (float)dVar7;
+        float scale = 1.0f / length;
+        float nx;
+        float ny;
+        out->center = kSilenceDb;
+        nx = scale * x;
+        ny = scale * y;
+        if (x > 0.0f) {
+            if (y > 0.0f) {
+                if (z > 0.0f) {
+                    float rest = 1.0f - z;
+                    float spread = nx * nx * 2.0f - 1.0f;
+                    float spread2 = spread * spread;
+                    float restRoot = sqrtf(rest);
+                    out->center = fn_8301E550(sqrtf(1.0f - spread2) * sqrtf(z)) * 20.0f;
+                    if (x > y) {
+                        out->frontLeft = fn_8301E550(restRoot * ny) * 20.0f;
+                        out->frontRight = fn_8301E550(sqrtf(rest * nx * nx + spread2 * z)) * 20.0f;
+                        out->rearLeft = kSilenceDb;
+                        out->rearRight = kSilenceDb;
+                    }
+                    else {
+                        out->frontLeft = fn_8301E550(sqrtf(rest * ny * ny + spread2 * z)) * 20.0f;
+                        out->frontRight = fn_8301E550(restRoot * nx) * 20.0f;
+                        out->rearLeft = kSilenceDb;
+                        out->rearRight = kSilenceDb;
+                    }
+                }
+                else {
+                    out->frontLeft = fn_8301E550(ny) * 20.0f;
+                    out->frontRight = fn_8301E550(nx) * 20.0f;
+                    out->rearLeft = kSilenceDb;
+                    out->rearRight = kSilenceDb;
+                }
+            }
+            else {
+                out->frontLeft = kSilenceDb;
+                out->rearLeft = kSilenceDb;
+                out->frontRight = fn_8301E550(nx) * 20.0f;
+                out->rearRight = fn_8301E550(-ny) * 20.0f;
+            }
         }
         else {
-          dVar10 = (double)(float)(dVar3 - param_3);
-          fVar1 = (float)((double)(float)(dVar11 * dVar11) * (double)lbl_82005344 - dVar3);
-          dVar8 = (double)(float)SQRT(dVar10);
-          dVar9 = (double)(fVar1 * fVar1);
-          dVar6 = (double)fn_8301E550((double)(SQRT((float)(dVar3 - dVar9)) *
-                                                  (float)SQRT(param_3)));
-          dVar3 = (double)lbl_8200571C;
-          in_r6[2] = (float)(dVar6 * dVar3);
-          if (dVar4 <= param_2) {
-            dVar4 = (double)fn_8301E550((double)SQRT((float)((double)(float)(dVar10 * dVar5) *
-                                                                 dVar5 + (double)(float)(dVar9 * 
-                                                  param_3))));
-            *in_r6 = (float)(dVar4 * dVar3);
-            dVar4 = (double)fn_8301E550((double)(float)(dVar8 * dVar11));
-            in_r6[1] = (float)(dVar4 * dVar3);
-            in_r6[3] = (float)dVar7;
-            in_r6[4] = (float)dVar7;
-          }
-          else {
-            dVar4 = (double)fn_8301E550((double)(float)(dVar8 * dVar5));
-            *in_r6 = (float)(dVar4 * dVar3);
-            dVar4 = (double)fn_8301E550((double)SQRT((float)((double)(float)(dVar10 * dVar11) *
-                                                                 dVar11 + (double)(float)(dVar9 * 
-                                                  param_3))));
-            in_r6[3] = (float)dVar7;
-            in_r6[4] = (float)dVar7;
-            in_r6[1] = (float)(dVar4 * dVar3);
-          }
+            if (y > 0.0f) {
+                out->frontRight = kSilenceDb;
+                out->frontLeft = fn_8301E550(ny) * 20.0f;
+                out->rearLeft = fn_8301E550(-nx) * 20.0f;
+                out->rearRight = kSilenceDb;
+            }
+            else {
+                out->frontLeft = kSilenceDb;
+                out->frontRight = kSilenceDb;
+                out->rearLeft = fn_8301E550(-nx) * 20.0f;
+                out->rearRight = fn_8301E550(-ny) * 20.0f;
+            }
         }
-        goto code_r0x830258e4;
-      }
-      *in_r6 = fVar2;
-      dVar4 = (double)fn_8301E550(dVar11);
-      in_r6[3] = (float)dVar7;
-      dVar6 = (double)lbl_8200571C;
-      in_r6[1] = (float)(dVar4 * dVar6);
     }
-    dVar4 = (double)fn_8301E550(-dVar5);
-    in_r6[4] = (float)(dVar4 * dVar6);
-  }
-code_r0x830258e4:
-  fn_82F6A580();
-  return;
 }
-

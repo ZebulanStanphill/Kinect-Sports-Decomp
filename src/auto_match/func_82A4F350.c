@@ -1,45 +1,55 @@
-extern int fn_82A49AC8();
-extern int fn_82A4ED78();
-extern int fn_82A5ED20();
+typedef struct WaveFormat_82A4F350 {
+    unsigned short formatTag;
+    unsigned short channels;        /* 0x02 */
+    unsigned int samplesPerSec;     /* 0x04 */
+    unsigned int avgBytesPerSec;
+    unsigned short blockAlign;
+    unsigned short bitsPerSample;   /* 0x0e */
+    unsigned short size;            /* 0x10 */
+    unsigned short validBits;       /* 0x12 */
+    unsigned int channelMask;       /* 0x14 */
+} WaveFormat_82A4F350;
 
+typedef struct FormatRef_82A4F350 {
+    WaveFormat_82A4F350 *format;
+    int x4;
+} FormatRef_82A4F350;
 
-void fn_82A4F350(int param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4,int *param_5)
+typedef struct Obj_82A4F350 {
+    char pad0[0xcc];
+    unsigned int rateKHz;       /* 0xcc */
+    char padd0[0xf0 - 0xd0];
+    int xf0;
+    int xf4;
+} Obj_82A4F350;
 
+extern int fn_82A5ED20(Obj_82A4F350 *self, int a, FormatRef_82A4F350 *in, int b);
+extern unsigned short fn_82A49AC8(const WaveFormat_82A4F350 *format);
+extern void fn_82A4ED78(Obj_82A4F350 *self, unsigned int type, unsigned int inChannels,
+                        unsigned int outChannels, unsigned int bytesPerSample, unsigned int validBits,
+                        unsigned int inMask, unsigned int outMask, int extra);
+
+void fn_82A4F350(Obj_82A4F350 *p, int unused, FormatRef_82A4F350 *in, int unused2, FormatRef_82A4F350 *out)
 {
-  unsigned short uVar1;
-  short sVar2;
-  short sVar3;
-  short *psVar4;
-  short *psVar5;
-  int iVar6;
-  unsigned short uVar7;
-  unsigned short uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  
-  uVar1 = *(unsigned short *)(*param_3 + 0xe);
-  iVar6 = fn_82A5ED20(param_1,1,param_3,1);
-  if (-1 < iVar6) {
-    psVar4 = (short *)*param_3;
-    uVar10 = 0;
-    uVar9 = 0;
-    uVar8 = uVar1;
-    if (*psVar4 == -2) {
-      uVar10 = *(unsigned int *)(psVar4 + 10);
-      uVar8 = psVar4[9];
-    }
-    psVar5 = (short *)*param_5;
-    if (*psVar5 == -2) {
-      uVar9 = *(unsigned int *)(psVar5 + 10);
-    }
-    sVar2 = psVar5[1];
-    sVar3 = psVar4[1];
-    uVar7 = fn_82A49AC8();
-    fn_82A4ED78(param_1,uVar7,sVar3,sVar2,uVar1 >> 3,uVar8,uVar10,uVar9);
-    *(unsigned int *)(param_1 + 0xf0) = 0;
-    *(unsigned int *)(param_1 + 0xf4) = 0;
-    *(unsigned int *)(param_1 + 0xcc) = *(unsigned int *)(*param_5 + 4) / 1000;
-  }
-  return;
-}
+    unsigned int bits = in->format->bitsPerSample;
+    unsigned int valid = bits;
 
+    if (fn_82A5ED20(p, 1, in, 1) >= 0) {
+        WaveFormat_82A4F350 *inFormat = in->format;
+        WaveFormat_82A4F350 *outFormat;
+        unsigned int inMask = 0;
+        unsigned int outMask = 0;
+        if (inFormat->formatTag == 0xfffe) {
+            inMask = inFormat->channelMask;
+            valid = inFormat->validBits;
+        }
+        outFormat = out->format;
+        if (outFormat->formatTag == 0xfffe)
+            outMask = outFormat->channelMask;
+        fn_82A4ED78(p, fn_82A49AC8(inFormat), inFormat->channels, outFormat->channels, bits >> 3, valid,
+                    inMask, outMask, in->x4);
+        p->xf0 = 0;
+        p->xf4 = 0;
+        p->rateKHz = out->format->samplesPerSec / 1000;
+    }
+}

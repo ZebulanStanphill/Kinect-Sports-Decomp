@@ -1,46 +1,63 @@
-extern unsigned int lbl_8315D960;
+typedef struct Stream_82A49C98 {
+    unsigned int bytesPerSec;
+    unsigned int sampleRate;
+    unsigned int loopStart;
+    unsigned int loopEnd;
+    unsigned char subframe;
+    unsigned char channels;
+    unsigned short channelMask;
+} Stream_82A49C98;
 
+typedef struct Format_82A49C98 {
+    unsigned short tag;
+    unsigned short channels;
+    unsigned short f04;
+    unsigned short f06;
+    unsigned short numStreams;
+    unsigned short f0a;
+    union {
+        Stream_82A49C98 streams[1];
+        struct {
+            unsigned int f0c;
+            unsigned int f10;
+            unsigned int channelMask;
+        } ext;
+    } u;
+} Format_82A49C98;
 
-unsigned int fn_82A49C98(short *param_1)
+extern unsigned int lbl_8315D964[9];
 
+static __forceinline unsigned int DefaultMask(unsigned int count)
 {
-  short sVar1;
-  unsigned short uVar2;
-  unsigned int uVar3;
-  unsigned short *puVar4;
-  int iVar5;
-  
-  sVar1 = *param_1;
-  uVar3 = 0;
-  if (sVar1 == 0x165) {
-    iVar5 = 0;
-    if ((unsigned short)param_1[4] == 0) {
-      return uVar3;
+    unsigned int result = 0;
+
+    if (count >= 1 && count <= 8) {
+        result = lbl_8315D964[count - 1];
     }
-    puVar4 = (unsigned short *)(param_1 + 5);
-    do {
-      puVar4 = puVar4 + 10;
-      iVar5 = iVar5 + 1;
-      uVar3 = *puVar4 & 0xff | (unsigned int)(*puVar4 >> 8) | uVar3;
-    } while (iVar5 < (int)(unsigned int)(unsigned short)param_1[4]);
-    return uVar3;
-  }
-  if ((sVar1 == 0x166) || (sVar1 == -2)) {
-    return *(unsigned int *)(param_1 + 10);
-  }
-  uVar2 = param_1[1];
-  if (uVar2 == 1) {
-    return 4;
-  }
-  if (uVar2 == 2) {
-    return 3;
-  }
-  if (uVar2 == 0) {
-    return 0;
-  }
-  if (8 < uVar2) {
-    return 0;
-  }
-  return *(unsigned int *)(&lbl_8315D960 + (unsigned int)uVar2 * 4);
+    return result;
 }
 
+static __forceinline int IsExtensible(Format_82A49C98 *f)
+{
+    if (f->tag == 0x166 || f->tag == 0xfffe) return 1;
+    return 0;
+}
+
+unsigned int fn_82A49C98(Format_82A49C98 *fmt)
+{
+    unsigned int mask = 0;
+    int i;
+
+    if (fmt->tag == 0x165) {
+        for (i = 0; i < fmt->numStreams; i++) {
+            mask |= (fmt->u.streams[i].channelMask & 0xff) | (fmt->u.streams[i].channelMask >> 8);
+        }
+        return mask;
+    }
+    if (IsExtensible(fmt)) {
+        return fmt->u.ext.channelMask;
+    }
+    if (fmt->channels == 1) return 4;
+    if (fmt->channels == 2) return 3;
+    return DefaultMask(fmt->channels);
+}

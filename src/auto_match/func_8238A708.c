@@ -1,65 +1,77 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Actor_8238A708 {
+    char pad00[0x28];
+    int sound; /* 0x28 */
+} Actor_8238A708;
 
-extern int fn_82278B40();
-extern void fn_822AF138();
-extern void fn_823807F0();
-extern int fn_824C97F0();
+typedef struct Listener_8238A708 {
+    Actor_8238A708 *actor; /* 0x00 */
+    int pad04;
+} Listener_8238A708;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Listeners_8238A708 {
+    Listener_8238A708 *begin; /* 0x00 */
+    Listener_8238A708 *end;   /* 0x04 */
+} Listeners_8238A708;
 
-void fn_8238A708(int param_1)
+typedef struct Pitch_8238A708 {
+    char pad000[0x154];
+    int side; /* 0x154 */
+} Pitch_8238A708;
 
+typedef struct Match_8238A708 {
+    char pad000[0xc];
+    int *teams; /* 0x00c */
+    char pad010[0x98];
+    Listeners_8238A708 *listeners; /* 0x0a8 */
+    char pad0AC[0x16c];
+    int side; /* 0x218 */
+    char pad21C[0x44];
+    Pitch_8238A708 *pitch; /* 0x260 */
+    char pad264[0xc];
+    float directions[5]; /* 0x270 */
+    char pad284[0x3e0];
+    int commentary; /* 0x664 */
+    char pad668[0x338];
+    float clock[1]; /* 0x9a0 */
+} Match_8238A708;
+
+typedef struct Self_8238A708 {
+    char pad000[8];
+    Match_8238A708 *match; /* 0x008 */
+    int state;             /* 0x00c */
+    char pad010[0x184];
+    int field194; /* 0x194 */
+    int field198; /* 0x198 */
+} Self_8238A708;
+
+extern const float lbl_82192730[7];
+extern void fn_82278B40(float *clock);
+extern void fn_822AF138(int team, int state);
+extern void fn_823807F0(int commentary, int line);
+extern void fn_824C97F0(int sound, const char *event);
+
+void fn_8238A708(Self_8238A708 *self)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int *piVar4;
-  float *pfVar5;
-  float *pfVar6;
-  int *piVar7;
-  longlong lVar8;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  iVar2 = *(int *)(iVar1 + 0x260);
-  fn_82278B40((void *)(iVar1 + 0x9a0));
-  fn_822AF138((void *)**(undefined4 **)(iVar1 + 0xc),6);
-  fn_822AF138(*(void **)(*(int *)(iVar1 + 0xc) + 4),6);
-  pfVar6 = (float *)(iVar1 + 0x26c);
-  lVar8 = 5;
-  *(undefined4 *)(iVar1 + 0x218) = *(undefined4 *)(iVar2 + 0x154);
-  do {
-    pfVar5 = pfVar6 + 1;
-    pfVar6 = pfVar6 + 1;
-    *pfVar6 = *pfVar5 * -1.0;
-    lVar8 = lVar8 + -1;
-  } while (lVar8 != 0);
-  *(undefined4 *)(param_1 + 0x194) = 0;
-  *(undefined4 *)(param_1 + 0xc) = 1;
-  *(undefined4 *)(param_1 + 0x198) = 0;
-  fn_823807F0(*(void **)(iVar1 + 0x664),5);
-  puVar3 = *(undefined4 **)(*(int *)(param_1 + 8) + 0xa8);
-  piVar4 = (int *)puVar3[1];
-  for (piVar7 = (int *)*puVar3; piVar7 != piVar4; piVar7 = piVar7 + 2) {
-    fn_824C97F0(*(void **)(*piVar7 + 0x28),"ChangeEnds");
-  }
-  return;
+    Match_8238A708 *match;
+    Pitch_8238A708 *pitch;
+    Listener_8238A708 *it;
+    Listener_8238A708 *end;
+    int i;
+
+    match = self->match;
+    pitch = match->pitch;
+    fn_82278B40(match->clock);
+    fn_822AF138(match->teams[0], 6);
+    fn_822AF138(match->teams[1], 6);
+    match->side = pitch->side;
+    for (i = 0; i < 5; i++) {
+        match->directions[i] *= lbl_82192730[1];
+    }
+    self->field194 = 0;
+    self->state = 1;
+    self->field198 = 0;
+    fn_823807F0(match->commentary, 5);
+    for (it = self->match->listeners->begin, end = self->match->listeners->end; it != end; it++) {
+        fn_824C97F0(it->actor->sound, "ChangeEnds");
+    }
 }

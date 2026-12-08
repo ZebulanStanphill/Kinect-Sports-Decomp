@@ -1,76 +1,85 @@
-extern int fn_8268AFB0();
-extern int fn_8268AFD8();
-extern int fn_8268B120();
-extern int fn_8268B190();
-extern int fn_8278D038();
-extern unsigned int iStack_4c;
-extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_50;
+typedef struct Tok_827A5970 { int type; unsigned int ptr; unsigned int len; } Tok_827A5970;
+typedef struct Toks_827A5970 { Tok_827A5970 *data; unsigned int count; } Toks_827A5970;
+typedef struct Out_827A5970 { void **data; unsigned int count; } Out_827A5970;
+typedef struct Str_827A5970 { char *first; unsigned int len; int pad[6]; } Str_827A5970;
+extern char lbl_82196582[];
+extern int *lbl_831E7E64;
+extern void fn_8268AFB0(Str_827A5970 *, int *);
+extern void fn_8268AFD8(Str_827A5970 *);
+extern void fn_8268B120(Str_827A5970 *, int);
+extern void fn_8268B190(Str_827A5970 *, unsigned int, unsigned int);
+extern void fn_8278D038(void *, const char *, unsigned int);
 
-
-void fn_827A5970(unsigned __int64 param_1,int *param_2,int *param_3)
-
+void fn_827A5970(int unused, Out_827A5970 *out, Toks_827A5970 *toks)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  struct { unsigned int first; int second; } stack_pair_50;
+  unsigned int n;
+  unsigned int i;
+  unsigned int j;
+  unsigned int k;
+  int off;
+  int q;
+  int t;
+  unsigned int a;
+  unsigned int b;
+  Tok_827A5970 *tk;
+  char *p;
+  int koff;
+  Str_827A5970 s;
 
-  
-  uVar5 = param_3[1];
-  fn_8268AFB0(&stack_pair_50.first,lbl_831E7E64);
-  uVar6 = 0;
-  if (uVar5 != 0) {
+  n = toks->count;
+  fn_8268AFB0(&s, lbl_831E7E64);
+  i = 0;
+  if (n != 0) {
     do {
-      if (stack_pair_50.second != 0) {
-        fn_8268B120(&stack_pair_50.first,0x2c);
+      if (s.len != 0) {
+        fn_8268B120(&s, 0x2c);
       }
-      uVar7 = uVar6;
-      if (*(int *)(uVar6 * 0xc + *param_3) == 2) {
-        uVar7 = uVar6 + 1;
-        if (uVar5 < uVar6 + 2) goto LAB_827a5aa4;
+      j = i;
+      if (toks->data[i].type == 2) {
+        j = i + 1;
+        if (n < j + 1) {
+          goto fin;
+        }
       }
-      iVar4 = uVar7 * 0xc;
-      piVar3 = (int *)(*param_3 + iVar4);
-      iVar8 = *piVar3;
-      if ((iVar8 != 0) && ((iVar8 != 1 || ((unsigned int)piVar3[2] < 3)))) goto LAB_827a5aa4;
-      uVar1 = (unsigned __int64)(unsigned int)piVar3[1];
-      uVar2 = (unsigned __int64)(unsigned int)piVar3[2];
-      if (iVar8 == 1) {
-        uVar1 = uVar1 + 2;
-        uVar2 = uVar2 - 2;
+      off = j * 12;
+      tk = (Tok_827A5970 *)((char *)toks->data + off);
+      t = tk->type;
+      if (t != 0 && (t != 1 || tk->len <= 2)) {
+        goto fin;
       }
-      fn_8268B190(&stack_pair_50.first,uVar1,uVar2);
+      a = tk->ptr;
+      b = tk->len;
+      if (t == 1) {
+        a = a + 2;
+        b = b - 2;
+      }
+      fn_8268B190(&s, a, b);
+      q = off;
       do {
-        if (uVar5 <= uVar7) goto LAB_827a5a54;
-        uVar7 = uVar7 + 1;
-        piVar3 = (int *)(iVar4 + *param_3);
-        iVar4 = iVar4 + 0xc;
-      } while (*piVar3 != 5);
-      uVar6 = uVar7;
-    } while (uVar7 < uVar5);
+        if (j >= n) {
+          goto phase2;
+        }
+        j = j + 1;
+        t = *(int *)(q + (char *)toks->data);
+        q = q + 12;
+      } while (t != 5);
+      i = j;
+    } while (j < n);
   }
-LAB_827a5a54:
-  uVar5 = 0;
-  if (param_2[1] != 0) {
-    iVar8 = 0;
+phase2:
+  k = 0;
+  if (out->count > 0) {
+    koff = 0;
     do {
-      uVar1 = (unsigned __int64)stack_pair_50.first;
-      if ((unsigned __int64)stack_pair_50.first == 0) {
-        uVar1 = 0xffffffff82196582;
+      p = s.first;
+      if (p == 0) {
+        p = lbl_82196582;
       }
-      fn_8278D038(*(unsigned int *)(iVar8 + *param_2),uVar1,0xffffffffffffffff);
-      uVar5 = uVar5 + 1;
-      iVar8 = iVar8 + 4;
-    } while (uVar5 < (unsigned int)param_2[1]);
+      fn_8278D038(*(void **)(koff + (char *)out->data), p, 0xffffffff);
+      k = k + 1;
+      koff = koff + 4;
+    } while (k < out->count);
   }
-LAB_827a5aa4:
-  fn_8268AFD8(&stack_pair_50.first);
-  return;
+fin:
+  fn_8268AFD8(&s);
 }
-

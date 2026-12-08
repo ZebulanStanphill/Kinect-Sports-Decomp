@@ -1,173 +1,222 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XMemSet();
-extern void fn_824106F8();
-extern void fn_82536288();
-extern int fn_825735B8();
-extern int fn_82573868();
-extern int fn_82575DF0();
-extern double lbl_821954B0;
-extern unsigned int lbl_821962C0[];
-extern float ltcg_pool_0_0f;
+typedef struct Node_8240E9B8 {
+    char pad000[0x190];
+    int visible; /* 0x190 */
+} Node_8240E9B8;
 
-void fn_8240E9B8(unsigned int r3)
+typedef struct Locator_8240E9B8 {
+    char pad0[0x4];
+    Node_8240E9B8 *node; /* 0x4 */
+} Locator_8240E9B8;
+
+typedef struct Model_8240E9B8 {
+    char pad000[0x128];
+    char locators[0x10]; /* 0x128 */
+} Model_8240E9B8;
+
+typedef struct Effects_8240E9B8 {
+    char pad000[0x93c];
+    void *trails; /* 0x93c */
+} Effects_8240E9B8;
+
+typedef struct Ball_8240E9B8 {
+    char pad000[0x4c];
+    Effects_8240E9B8 *effects; /* 0x04c */
+    char pad050[0x8c0 - 0x50];
+    Model_8240E9B8 *model; /* 0x8c0 */
+} Ball_8240E9B8;
+
+typedef struct Tuning_8240E9B8 {
+    char pad000[0x2ac];
+    float fastSpeed; /* 0x2ac */
+    float slowSpeed; /* 0x2b0 */
+    char pad2b4[0xcb8 - 0x2b4];
+    int fast; /* 0xcb8 */
+} Tuning_8240E9B8;
+
+typedef struct Listener_8240E9B8 Listener_8240E9B8;
+
+typedef struct ListenerVtbl_8240E9B8 {
+    void (*Release)(Listener_8240E9B8 *self); /* 0x0 */
+} ListenerVtbl_8240E9B8;
+
+struct Listener_8240E9B8 {
+    ListenerVtbl_8240E9B8 *vt; /* 0x0 */
+};
+
+typedef struct Segment_8240E9B8 {
+    __vector4 point; /* 0x00 */
+    int valid;       /* 0x10 */
+    char pad14[0xc];
+} Segment_8240E9B8;
+
+typedef struct Trail_8240E9B8 {
+    char pad000[0xc];
+    int state;                   /* 0x00c */
+    float time;                  /* 0x010 */
+    float duration;              /* 0x014 */
+    Listener_8240E9B8 *listener; /* 0x018 */
+    int listenerData;            /* 0x01c */
+    int listenerFlags;           /* 0x020 */
+    Tuning_8240E9B8 **tuning;    /* 0x024 */
+    Ball_8240E9B8 *ball;         /* 0x028 */
+    int phase;                   /* 0x02c */
+    char pad030[0x34 - 0x30];
+    int hits;            /* 0x034 */
+    int bounces;         /* 0x038 */
+    int spins;           /* 0x03c */
+    int mode;            /* 0x040 */
+    int flags;           /* 0x044 */
+    float height;        /* 0x048 */
+    float distance;      /* 0x04c */
+    __vector4 lastPoint; /* 0x050 */
+    float minHeight;     /* 0x060 */
+    float maxHeight;     /* 0x064 */
+    float speed;         /* 0x068 */
+    float targetSpeed;   /* 0x06c */
+    float spin;          /* 0x070 */
+    int count;           /* 0x074 */
+    int first;           /* 0x078 */
+    int last;            /* 0x07c */
+    int enabled;         /* 0x080 */
+    int fading;          /* 0x084 */
+    int faded;           /* 0x088 */
+    float fade;          /* 0x08c */
+    float fadeTime;      /* 0x090 */
+    float alpha;         /* 0x094 */
+    char pad098[0xd8 - 0x98];
+    int timer; /* 0x0d8 */
+    char pad0dc[0xe0 - 0xdc];
+    Segment_8240E9B8 segments[4]; /* 0x0e0 */
+    __vector4 start;              /* 0x160 */
+    int startValid;               /* 0x170 */
+    int startSize;                /* 0x174 */
+    int startEnabled;             /* 0x178 */
+    int startFlags;               /* 0x17c */
+    __vector4 end;                /* 0x180 */
+    float endTime;                /* 0x190 */
+    int endValid;                 /* 0x194 */
+    char pad198[0x1a0 - 0x198];
+    __vector4 spinAxis;    /* 0x1a0 */
+    int spinValid;         /* 0x1b0 */
+    float spinTime;        /* 0x1b4 */
+    int spinCount;         /* 0x1b8 */
+    float spinAngle;       /* 0x1bc */
+    __vector4 bouncePoint; /* 0x1c0 */
+    int bounceValid;       /* 0x1d0 */
+    char pad1d4[0x1e0 - 0x1d4];
+    __vector4 landPoint; /* 0x1e0 */
+    char history[0x68];  /* 0x1f0 */
+    int historyCount;    /* 0x258 */
+    float historyTime;   /* 0x25c */
+    int historyIndex;    /* 0x260 */
+    void *effect;        /* 0x264 */
+    char pad268[0x280 - 0x268];
+    int effectFlags; /* 0x280 */
+} Trail_8240E9B8;
+
+extern __vector4 lbl_821962C0;
+
+extern Locator_8240E9B8 *fn_825735B8(void *locators, const char *name);
+extern void fn_82536288(Listener_8240E9B8 **listener);
+extern void fn_82573868(Ball_8240E9B8 *ball, void *history);
+extern void *XMemSet(void *data, int value, unsigned int size);
+extern void fn_82575DF0(void *trails, void *effect);
+extern void fn_824106F8(Trail_8240E9B8 *self, int flags, Effects_8240E9B8 *effects);
+
+static __forceinline float GetSpeed(Trail_8240E9B8 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0;
-    unsigned int ctr = 0;
+    if ((*self->tuning)->fast != 0) {
+        return (*self->tuning)->fastSpeed;
+    }
+    return (*self->tuning)->slowSpeed;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r30 = 0;
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (44))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    r3 = r11 + (296);
-    if (((r3) == (0))) goto L_8240E9FC;
-    r3 = (unsigned int)fn_825735B8(r3, r4);
-    if (((r3) == (0))) goto L_8240E9FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned int *)(((char *)(r11) + (400))) = (unsigned int)(r30);
-L_8240E9FC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r29 = r31 + (24);
-    if (((r3) == (0))) goto L_8240EA1C;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_8240EA1C:
-    r3 = r29;
-    fn_82536288(r3);
-    r11 = (unsigned int)&lbl_821962C0;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r30);
-    r11 = (unsigned int)&lbl_821962C0;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r30);
-    r8 = 80;
-    r7 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r10 = (unsigned int)&lbl_821954B0;
-    *(float *)(((char *)(r31) + (16))) = (float)(f0);
-    *(float *)(((char *)(r31) + (20))) = (float)(f0);
-    *(float *)(((char *)(r31) + (72))) = (float)(f0);
-    *(float *)(((char *)(r31) + (76))) = (float)(f0);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r31) + (80))) = v0;
-    f13 = (double)(*(const float *)(((char *)(r10) + (128))));
-    *(float *)(((char *)(r31) + (96))) = (float)(f0);
-    *(float *)(((char *)(r31) + (100))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)((r9)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (3256))));
-    if (((r8) == (0))) goto L_8240EA8C;
-    f13 = (double)(*(const float *)(((char *)(r10) + (684))));
-    goto L_8240EA90;
-L_8240EA8C:
-    f13 = (double)(*(const float *)(((char *)(r10) + (688))));
-L_8240EA90:
-    *(float *)(((char *)(r31) + (104))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)((r9)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (3256))));
-    if (((r9) == (0))) goto L_8240EAAC;
-    f13 = (double)(*(const float *)(((char *)(r10) + (684))));
-    goto L_8240EAB0;
-L_8240EAAC:
-    f13 = (double)(*(const float *)(((char *)(r10) + (688))));
-L_8240EAB0:
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r30);
-    r10 = 1;
-    r9 = 2;
-    *(float *)(((char *)(r31) + (108))) = (float)(f13);
-    *(float *)(((char *)(r31) + (112))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r9);
-    *(float *)(((char *)(r31) + (140))) = (float)(f0);
-    *(float *)(((char *)(r31) + (144))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (148))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (216))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (116))) = (unsigned int)(r30);
-    r8 = 224;
-    *(unsigned int *)(((char *)(r31) + (120))) = (unsigned int)(r30);
-    r7 = 256;
-    *(unsigned int *)(((char *)(r31) + (124))) = (unsigned int)(r30);
-    r6 = 288;
-    *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r10);
-    r5 = 320;
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r30);
-    r4 = 352;
-    *(unsigned int *)(((char *)(r31) + (136))) = (unsigned int)(r30);
-    r3 = 24;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r30);
-    r9 = 384;
-    r29 = 416;
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (600))));
-    r28 = 448;
-    r27 = 480;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (240))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (224))) = v0;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (272))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (256))) = v0;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (304))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (288))) = v0;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (336))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (320))) = v0;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (376))) = (unsigned int)(r10);
-    *(__vector4 *)(((const char *)(r31) + (352))) = v0;
-    *(unsigned int *)(((char *)(r31) + (372))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r31) + (368))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (380))) = (unsigned int)(r30);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r31) + (384))) = v0;
-    *(unsigned int *)(((char *)(r31) + (404))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (400))) = (float)(f0);
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (432))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (416))) = v0;
-    *(unsigned int *)(((char *)(r31) + (640))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (436))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (440))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (444))) = (float)(f0);
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (464))) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (448))) = v0;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (608))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (604))) = (float)(f0);
-    *(__vector4 *)(((const char *)(r31) + (480))) = v0;
-    if (((r26) == (0))) goto L_8240EBCC;
-    r4 = r31 + (496);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r3 = (unsigned int)fn_82573868(r3, r4, r5);
-L_8240EBCC:
-    r5 = 104;
-    r4 = 0;
-    r3 = r31 + (496);
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (612))));
-    *(unsigned int *)(((char *)(r31) + (600))) = (unsigned int)(r30);
-    if (((r4) == (0))) goto L_8240EC00;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2364))));
-    r3 = (unsigned int)fn_82575DF0(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (612))) = (unsigned int)(r30);
-L_8240EC00:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    if (((r5) == (0))) goto L_8240EC1C;
-    r4 = 0;
-    r3 = r31;
-    fn_824106F8(r3, r4, r5);
-L_8240EC1C:
-    return;
+void fn_8240E9B8(Trail_8240E9B8 *self)
+{
+    void *locators;
+
+    self->phase = 0;
+    locators = self->ball->model->locators;
+    if (locators != 0) {
+        Locator_8240E9B8 *locator = fn_825735B8(locators, "trailLocator1");
+
+        if (locator != 0) {
+            locator->node->visible = 0;
+        }
+    }
+    if (self->listener != 0) {
+        self->listener->vt->Release(self->listener);
+    }
+    fn_82536288(&self->listener);
+    self->listenerData = 0;
+    self->state = 0;
+    self->listenerFlags = 0;
+    self->time = 0.0f;
+    self->duration = 0.0f;
+    self->height = 0.0f;
+    self->distance = 0.0f;
+    self->lastPoint = lbl_821962C0;
+    self->minHeight = 0.0f;
+    self->maxHeight = 3.402823466e+38f;
+    self->speed = GetSpeed(self);
+    self->targetSpeed = GetSpeed(self);
+    self->hits = 0;
+    self->spin = 0.0f;
+    self->bounces = 0;
+    self->mode = 2;
+    self->fade = 0.0f;
+    self->fadeTime = 0.0f;
+    self->spins = 0;
+    self->alpha = 0.0f;
+    self->timer = 0;
+    self->count = 0;
+    self->first = 0;
+    self->last = 0;
+    self->enabled = 1;
+    self->fading = 0;
+    self->faded = 0;
+    self->flags = 0;
+    self->segments[0].valid = 0;
+    self->segments[0].point = lbl_821962C0;
+    self->segments[1].valid = 0;
+    self->segments[1].point = lbl_821962C0;
+    self->segments[2].valid = 0;
+    self->segments[2].point = lbl_821962C0;
+    self->segments[3].valid = 0;
+    self->segments[3].point = lbl_821962C0;
+    self->startEnabled = 1;
+    self->start = lbl_821962C0;
+    self->startSize = 0x18;
+    self->startValid = 0;
+    self->startFlags = 0;
+    self->endValid = 0;
+    self->end = lbl_821962C0;
+    self->endTime = 0.0f;
+    self->spinValid = 0;
+    self->spinAxis = lbl_821962C0;
+    self->effectFlags = 0;
+    self->spinTime = 0.0f;
+    self->spinCount = 0;
+    self->spinAngle = 0.0f;
+    self->bounceValid = 0;
+    self->bouncePoint = lbl_821962C0;
+    self->historyIndex = 0;
+    self->landPoint = lbl_821962C0;
+    self->historyTime = 0.0f;
+    if (self->historyCount != 0) {
+        fn_82573868(self->ball, self->history);
+    }
+    XMemSet(self->history, 0, sizeof(self->history));
+    self->historyCount = 0;
+    if (self->effect != 0) {
+        fn_82575DF0(self->ball->effects->trails, self->effect);
+        self->effect = 0;
+    }
+    if (self->ball->effects != 0) {
+        fn_824106F8(self, 0, self->ball->effects);
+    }
 }

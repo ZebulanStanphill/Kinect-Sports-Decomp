@@ -1,106 +1,110 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_825279F8();
-extern int fn_82528948();
-extern int fn_825319C0();
-extern unsigned int lbl_82192730[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-void fn_82331480(unsigned int r3, double f1, __vector4 v1)
+typedef struct Matrix_82331480 {
+    __vector4 r[4];
+} Matrix_82331480;
+
+typedef struct Frame_82331480 {
+    char pad0[0x50];
+    Matrix_82331480 world; /* 0x50 */
+} Frame_82331480;
+
+typedef struct Mover_82331480 {
+    char pad0[0x60];
+    __vector4 previous; /* 0x60 */
+    __vector4 target;   /* 0x70 */
+    char pad80[0xf0];
+    int moving; /* 0x170 */
+    char pad174[0x44];
+    Frame_82331480 *frame; /* 0x1b8 */
+} Mover_82331480;
+
+typedef struct Vec2_82331480 {
+    float x;
+    float y;
+} Vec2_82331480;
+
+typedef struct Self_82331480 {
+    char pad0[0x10];
+    Mover_82331480 *mover; /* 0x10 */
+    char pad14[0x74 - 0x14];
+    int index; /* 0x74 */
+    char pad78[0xA0 - 0x78];
+    float scale;            /* 0xA0 */
+    Vec2_82331480 position; /* 0xA4 */
+    Vec2_82331480 velocity; /* 0xAC */
+    float minX;             /* 0xB4 */
+    float maxX;             /* 0xB8 */
+    float minY;             /* 0xBC */
+    float maxY;             /* 0xC0 */
+} Self_82331480;
+
+extern __vector4 fn_825319C0(Vec2_82331480 *position, float scale, int index);
+extern int fn_825279F8(Mover_82331480 *self);
+extern void fn_82528948(Mover_82331480 *self);
+
+static __forceinline __vector4 Vector3Transform(__vector4 v, Matrix_82331480 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77, v127;
+    __vector4 x, y, z, result;
 
-    f13 = (double)(*(const float *)(((char *)(r3) + (164))));
-    r31 = r3;
-    f0 = (double)(*(const float *)(((char *)(r3) + (172))));
-    r10 = (unsigned int)&lbl_82192730;
-    f0 = (double)(float)(f1 * f0 + f13);
-    r11 = r3 + (172);
-    r9 = (unsigned int)&lbl_82192730;
-    *(float *)((stack + (80))) = (float)(f0);
-    r3 = r3 + (164);
-    f12 = (double)(*(const float *)(((char *)(r31) + (168))));
-    r10 = 0;
-    f13 = (double)(*(const float *)(((char *)(r31) + (176))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (180))));
-    f13 = (double)(float)(f13 * f1 + f12);
-    f12 = (double)(*(const float *)(((char *)(r9) + (4))));
-    *(float *)((stack + (84))) = (float)(f13);
-    if (((f0) < (f11))) goto L_823314EC;
-    f11 = (double)(*(const float *)(((char *)(r31) + (184))));
-    if (((f0) <= (f11))) goto L_823314FC;
-L_823314EC:
-    f0 = (double)(*(const float *)((r11)));
-    r10 = 1;
-    f0 = (double)(float)(f0 * f12);
-    *(float *)((r11)) = (float)(f0);
-L_823314FC:
-    f0 = (double)(*(const float *)(((char *)(r31) + (188))));
-    if (((f13) < (f0))) goto L_82331514;
-    f0 = (double)(*(const float *)(((char *)(r31) + (192))));
-    if (((f13) <= (f0))) goto L_82331524;
-L_82331514:
-    f0 = (double)(*(const float *)(((char *)(r31) + (176))));
-    r10 = 1;
-    f0 = (double)(float)(f0 * f12);
-    *(float *)(((char *)(r31) + (176))) = (float)(f0);
-L_82331524:
-    if (((r10) == (0))) goto L_8233154C;
-    f13 = (double)(*(const float *)((r3)));
-    f0 = (double)(*(const float *)((r11)));
-    f0 = (double)(float)(f1 * f0 + f13);
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (4))));
-    f13 = (double)(float)(f12 * f1 + f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    *(float *)((stack + (84))) = (float)(f13);
-L_8233154C:
-    r11 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    f1 = (double)(*(const float *)(((char *)(r31) + (160))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (116))));
-    *(unsigned __int64 *)((r3)) = (unsigned __int64)(r11);
-    r3 = (unsigned int)fn_825319C0(r3, r5);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v127 = v1;
-    r3 = r31;
-    r3 = (unsigned int)fn_825279F8(r3);
-    if (((r3) == (0))) goto L_823315D4;
-    if (((r3) == (3))) goto L_823315D4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (440))));
-    r10 = 48;
-    r9 = 32;
-    v7 = __vspltw(v127, 0x2);
-    r8 = r11 + (80);
-    v6 = __vspltw(v127, 0x1);
-    r7 = 16;
-    v8 = __vspltw(v127, 0x0);
-    v12 = v67;
-    r11 = r31 + (112);
-    v0 = v77;
-    v13 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v11 = *(const __vector4 *)(((const char *)(r8) + (32)));
-    v13 = __vmaddfp(v11, v7, v13);
-    v10 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v9 = *(const __vector4 *)(r8);
-    v13 = __vmaddfp(v6, v10, v13);
-    v13 = __vmaddfp(v8, v9, v13);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(r11) = v12;
-    goto L_823315DC;
-L_823315D4:
-    r11 = r31 + (112);
-    *(__vector4 *)(r11) = v127;
-L_823315DC:
-    r10 = 96;
-    v0 = *(const __vector4 *)(r11);
-    r11 = 0;
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (368))) = (unsigned int)(r11);
-    *(__vector4 *)(((const char *)(r31) + (96))) = v0;
-    r3 = (unsigned int)fn_82528948(r3, r5);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
+}
+
+static __forceinline void Step(Vec2_82331480 *result, const Vec2_82331480 *position,
+                               const Vec2_82331480 *velocity, float dt)
+{
+    result->x = dt * velocity->x + position->x;
+    result->y = velocity->y * dt + position->y;
+}
+
+void fn_82331480(Self_82331480 *self, float dt)
+{
+    Vec2_82331480 next;
+    int bounced;
+    __vector4 target;
+    Mover_82331480 *mover;
+    int state;
+
+    Step(&next, &self->position, &self->velocity, dt);
+    bounced = 0;
+    if (next.x < self->minX || next.x > self->maxX) {
+        bounced = 1;
+        self->velocity.x *= -1.0f;
+    }
+    if (next.y < self->minY || next.y > self->maxY) {
+        bounced = 1;
+        self->velocity.y *= -1.0f;
+    }
+    if (bounced) {
+        Step(&next, &self->position, &self->velocity, dt);
+    }
+    self->position = next;
+    target = fn_825319C0(&self->position, self->scale, self->index);
+    mover = self->mover;
+    state = fn_825279F8(mover);
+    if (state != 0 && state != 3) {
+        __vector4 v, zero, mask;
+        v = Vector3Transform(target, mover->frame->world);
+        mask = __VMXGetReg(67);
+        zero = __VMXGetReg(77);
+        mover->target = __vsel(v, zero, mask);
+    } else {
+        mover->target = target;
+    }
+    mover->previous = mover->target;
+    mover->moving = 0;
+    fn_82528948(mover);
 }

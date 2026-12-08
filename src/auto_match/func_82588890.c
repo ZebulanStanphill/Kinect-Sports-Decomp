@@ -1,60 +1,62 @@
-#define true 1
-extern unsigned int fStack_70;
-extern int fn_825889E0();
-extern int fn_8263FB88();
-extern unsigned int lbl_8320A898;
-extern unsigned int uStack00000038;
+typedef struct Device_82588890 {
+    char pad0[0x30];
+    int primitive; /* 0x30 */
+    char pad34[0x3554 - 0x34];
+    int defaultPrimitive; /* 0x3554 */
+} Device_82588890;
 
+typedef struct Vertex_82588890 Vertex_82588890;
 
-void fn_82588890(double param_1,unsigned __int64 param_2,short *param_3,short *param_4,float *param_5,
-                  unsigned int *param_6,unsigned __int64 param_7,unsigned __int64 param_8,unsigned __int64 param_9)
+typedef struct Color_82588890 {
+    unsigned int top;
+    unsigned int bottom;
+} Color_82588890;
 
+extern Device_82588890 *lbl_8320A898;
+extern Vertex_82588890 *fn_8263FB88(Device_82588890 *device, int primitive, int count, int stride);
+extern void fn_825889E0(unsigned short character, int font, float scale, Color_82588890 *color, float *x,
+                        float *y, unsigned short previous, int flags, Vertex_82588890 **vertices);
+
+void fn_82588890(const unsigned short *text, const unsigned short *end, float *x, float *y,
+                 float spaceAdvance, Color_82588890 color, int font, float scale, int flags)
 {
-  unsigned int uVar1;
-  short sVar2;
-  __int64 lVar3;
-  short *psVar4;
-  int iVar5;
-  double dVar6;
-  unsigned __int64 uStack00000038;
-  float fStack_70;
-  
-  iVar5 = 0;
-  psVar4 = param_3;
-  if (*param_3 != 0) {
-    do {
-      if (param_4 <= psVar4) break;
-      if (*psVar4 != 0x20) {
-        iVar5 = iVar5 + 1;
-      }
-      psVar4 = psVar4 + 1;
-    } while (*psVar4 != 0);
-    if (iVar5 != 0) {
-      fStack_70 = *param_5;
-      dVar6 = (double)fStack_70;
-      uVar1 = *param_6;
-      uStack00000038 = param_8;
-      lVar3 = fn_8263FB88(lbl_8320A898,0xd,iVar5 << 2,0x14);
-      if (-1 < (__int64)-(unsigned __int64)(lVar3 == 0)) {
-        sVar2 = *param_3;
-        while( true ) {
-          if ((sVar2 == 0) || (param_4 <= param_3)) break;
-          if (sVar2 == 0x20) {
-            fStack_70 = (float)(dVar6 + param_1);
-          }
-          else {
-            fn_825889E0(param_2,sVar2,param_9);
-          }
-          dVar6 = (double)fStack_70;
-          param_3 = param_3 + 1;
-          sVar2 = *param_3;
-        }
-        *(unsigned int *)(lbl_8320A898 + 0x30) = *(unsigned int *)(lbl_8320A898 + 0x3554);
-      }
-      *param_5 = (float)dVar6;
-      *param_6 = uVar1;
-    }
-  }
-  return;
-}
+    const unsigned short *p = text;
+    int count = 0;
 
+    if (*p != 0) {
+        do {
+            if (p >= end) {
+                break;
+            }
+            if (*p != ' ') {
+                count++;
+            }
+            p++;
+        } while (*p != 0);
+    }
+    if (count != 0) {
+        float penX = *x;
+        float penY = *y;
+        unsigned short previous = 0;
+        Vertex_82588890 *vertices = fn_8263FB88(lbl_8320A898, 0xd, count * 4, 0x14);
+        int hr = vertices ? 0 : 0x8007000e;
+        if (hr >= 0) {
+            unsigned short character;
+            while ((character = *text) != 0) {
+                if (text >= end) {
+                    break;
+                }
+                if (character != ' ') {
+                    fn_825889E0(character, font, scale, &color, &penX, &penY, previous, flags, &vertices);
+                } else {
+                    penX = penX + spaceAdvance;
+                }
+                previous = *text;
+                text++;
+            }
+            lbl_8320A898->primitive = lbl_8320A898->defaultPrimitive;
+        }
+        *x = penX;
+        *y = penY;
+    }
+}

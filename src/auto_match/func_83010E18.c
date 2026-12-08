@@ -1,124 +1,136 @@
-#include "xdk/vectorintrinsics.h"
+struct Res_83010E18;
+typedef struct ResVt_83010E18 {
+    int pad0[2];
+    void (*release)(struct Res_83010E18 *);                 /* 0x08 */
+    int padc[7];
+    void (*f28)(struct Res_83010E18 *, void *);             /* 0x28 */
+} ResVt_83010E18;
 
-extern int fn_82FA5190();
-extern void fn_82FF5198();
-extern int fn_83019E38();
-extern int fn_83032FE8();
-extern unsigned int lbl_831BC768[];
-extern unsigned int lbl_83264304[];
+typedef struct Res_83010E18 {
+    ResVt_83010E18 *vt;
+    char pad4[0xc];
+    int group;        /* 0x10 */
+    unsigned typ;     /* 0x14 */
+} Res_83010E18;
 
-void fn_83010E18(unsigned int r3, unsigned int r4)
+struct Ent_83010E18;
+typedef struct EntVt_83010E18 {
+    void (*dtor)(struct Ent_83010E18 *, int);
+} EntVt_83010E18;
+
+typedef struct Ent_83010E18 {
+    EntVt_83010E18 *vt;
+    int p4;
+    Res_83010E18 *res;   /* 0x08 */
+    char padc[8];
+    int time;            /* 0x14 */
+    char pad18[0x10];
+    unsigned key;        /* 0x28 */
+    char pad2c[4];
+    int refs;            /* 0x30 */
+} Ent_83010E18;
+
+typedef struct Node_83010E18 {
+    struct Node_83010E18 *next;
+    int p4;
+    Ent_83010E18 *ent;
+} Node_83010E18;
+
+typedef struct It2_83010E18 {
+    Node_83010E18 *n;
+    Node_83010E18 *prev;
+} It2_83010E18;
+
+typedef struct List_83010E18 {
+    Node_83010E18 *head;   /* 0x00 */
+    Node_83010E18 *tail;   /* 0x04 */
+    Node_83010E18 *free;   /* 0x08 */
+    int pad[2];
+    int count;             /* 0x14 */
+} List_83010E18;
+
+typedef struct Obj_83010E18 {
+    char pad[0x50];
+    List_83010E18 list;    /* 0x50 */
+    char pad68[8];
+    Node_83010E18 *map;    /* 0x70 */
+    char pad74[0x1c];
+    int now;               /* 0x90 */
+} Obj_83010E18;
+
+extern int fn_83019E38(void *map, int key, Ent_83010E18 **item);
+extern void fn_82FF5198(unsigned, int);
+extern void fn_83032FE8(void *);
+extern void fn_82FA5190(void *, void *);
+extern unsigned lbl_83264304;
+extern void *lbl_831BC768;
+
+static __forceinline It2_83010E18 erase_83010E18(List_83010E18 *l, It2_83010E18 it)
 {
-    __declspec(align(16)) unsigned char stack[272];
-    unsigned int r5, r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    It2_83010E18 r;
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (112))));
-    r23 = r3;
-    r22 = r4;
-    r21 = r3 + (112);
-    r20 = 0x05010000u;
-    if (((r10) == (0))) goto L_83010E78;
-L_83010E40:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    if (((r9) != (r22))) goto L_83010E6C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(0) + (20))));
-    r8 = (r9 & 0xFFFFFF00u);
-    if (((r8) == (r20))) goto L_83010E6C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (48))));
-    r9 = r9 + (1);
-    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r9);
-L_83010E6C:
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    if (((r10) != (0))) goto L_83010E40;
-L_83010E78:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (80))));
-    r26 = 0;
-    r28 = r23 + (80);
-    r27 = r26;
-    if (((r30) == (0))) goto L_83010FD8;
-    r25 = (unsigned int)&lbl_831BC768;
-    r24 = (unsigned int)&lbl_83264304;
-L_83010E98:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r10) != (r22))) goto L_83010FC8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r9 = (r10 & 0xFFFFFF00u);
-    if (((r9) == (r20))) goto L_83010FC8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (144))));
-    r5 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r3 = r21;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r26);
-    r3 = (unsigned int)fn_83019E38(r3, r4, r5);
-    if (((r3) == (1))) goto L_83010F68;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r11 = (r11 >> 8);
-    if (((r11) == (16401))) goto L_83010F08;
-    if (((r11) != (20497))) goto L_83010F20;
-    r3 = (unsigned int)fn_83032FE8(r3);
-L_83010F08:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-L_83010F20:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    fn_82FF5198(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r3 = r31;
-    r8 = (unsigned int)(*(const unsigned int *)((r9)));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r31;
-    r3 = r29;
-    r3 = (unsigned int)fn_82FA5190(r3, r4);
-L_83010F68:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    if (((r30) != (r10))) goto L_83010F88;
-    *(unsigned int *)((r28)) = (unsigned int)(r11);
-    goto L_83010F8C;
-L_83010F88:
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-L_83010F8C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    if (((r30) != (r11))) goto L_83010F9C;
-    *(unsigned int *)(((char *)(r28) + (4))) = (unsigned int)(r27);
-L_83010F9C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    r9 = r11 + (-1);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    *(unsigned int *)(((char *)(r28) + (8))) = (unsigned int)(r30);
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)(((char *)(r28) + (20))) = (unsigned int)(r9);
-    goto L_83010FD0;
-L_83010FC8:
-    r27 = r30;
-    r30 = (unsigned int)(*(const unsigned int *)((r30)));
-L_83010FD0:
-    if (((r30) != (0))) goto L_83010E98;
-L_83010FD8:
-    return;
+    r.n = it.n->next;
+    r.prev = it.prev;
+    if (it.n == l->head) {
+        l->head = r.n;
+    } else {
+        it.prev->next = r.n;
+    }
+    if (it.n == l->tail) {
+        l->tail = it.prev;
+    }
+    it.n->next = l->free;
+    l->free = it.n;
+    l->count--;
+    return r;
+}
+
+void fn_83010E18(Obj_83010E18 *o, unsigned key)
+{
+    Node_83010E18 *n;
+    Ent_83010E18 *e;
+    Res_83010E18 *r = 0;
+    It2_83010E18 it;
+
+    for (n = o->map; n != 0; n = n->next) {
+        e = n->ent;
+        if (e->key == key && (r->typ & 0xffffff00) != 0x5010000) {
+            e->refs++;
+        }
+    }
+    it.n = o->list.head;
+    it.prev = 0;
+    while (it.n != 0) {
+        e = it.n->ent;
+        r = e->res;
+        if (e->key == key && (r->typ & 0xffffff00) != 0x5010000) {
+            {
+                Ent_83010E18 *tmp = e;
+                e->refs = 0;
+                e->time = o->now;
+                if (fn_83019E38(&o->map, r->group, &tmp) != 1) {
+                    int buf[18];
+                    int t;
+                    buf[0] = 0;
+                    t = e->res->typ >> 8;
+                    if (t == 0x4011 || t == 0x5011) {
+                        if (t != 0x4011)
+                            fn_83032FE8(e->res);
+                        e->res->vt->f28(e->res, buf);
+                    }
+                    fn_82FF5198(lbl_83264304, e->key);
+                    e->res->vt->release(e->res);
+                    {
+                        void *heap = lbl_831BC768;
+                        e->vt->dtor(e, 0);
+                        fn_82FA5190(heap, e);
+                    }
+                }
+            }
+            it = erase_83010E18(&o->list, it);
+        } else {
+            it.prev = it.n;
+            it.n = it.n->next;
+        }
+    }
 }

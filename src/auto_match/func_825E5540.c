@@ -1,39 +1,18 @@
-extern unsigned int *auStack_38;
-extern int fn_825E67C8();
-extern int fn_825E68F0();
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct {
+  char pad[0x4a4];
+  void *slots[3];  /* 0x4a4 */
+} Owner_825E5540;
+extern int fn_825E67C8(void *slot, int a, int b);
+extern void fn_825E68F0(void *slot, int b, unsigned int *x, unsigned int *y, unsigned int *z);
 
-
-unsigned __int64 fn_825E5540(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+unsigned int fn_825E5540(Owner_825E5540 *self, int a, int b)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int auStack_38 [14];
-  
-  uVar4 = 0;
-  puVar3 = (unsigned int *)(param_1 + 0x4a4);
-  do {
-    iVar2 = fn_825E67C8(*puVar3,param_2,param_3);
-    if (iVar2 != 0) break;
-    uVar4 = uVar4 + 1;
-    puVar3 = puVar3 + 1;
-  } while ((int)uVar4 < 3);
-  if ((int)uVar4 < 3) {
-    fn_825E68F0(*(unsigned int *)((uVar4 + 0x129) * 4 + param_1),param_3,&uStack_40,&uStack_3c,
-                    auStack_38);
-    uVar1 = ((((unsigned __int64)uVar4 & 0xff) << 8 | (unsigned __int64)uStack_40 & 0xffffffff000000ff) << 8 |
-            (unsigned __int64)uStack_3c & 0xffffffff000000ff) << 8 |
-            (unsigned __int64)auStack_38[0] & 0xffffffff000000ff;
+  int i;
+  unsigned int c[3];
+  for (i = 0; i < 3; i++) {
+    if (fn_825E67C8(self->slots[i], a, b) != 0) break;
   }
-  else {
-    uVar1 = 0xffffffffffffffff;
-  }
-  return uVar1;
+  if (i >= 3) return 0xffffffff;
+  fn_825E68F0(self->slots[i], b, &c[0], &c[1], &c[2]);
+  return (((((i & 0xff) << 8) | (c[0] & 0xff)) << 8 | (c[1] & 0xff)) << 8) | (c[2] & 0xff);
 }
-

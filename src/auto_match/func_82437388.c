@@ -1,88 +1,94 @@
-extern int fn_8225F160();
-extern int fn_822ABA88();
-extern int fn_82436130();
-extern float lbl_82005748;
-extern unsigned int lbl_8328D41C;
+typedef struct Result_82437388 {
+    int value;
+    int pad[3];
+} Result_82437388;
 
+extern int *fn_8225F160(void);
+extern void *fn_822ABA88(void *p, int flag);
+extern void fn_82436130(Result_82437388 *out, void *self, void *item);
+extern int lbl_8328D41C;
 
-void fn_82437388(int param_1)
-
+static __forceinline char *Select_82437388(unsigned int *sel)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  unsigned int uVar6;
-  int *piVar7;
-  int iVar8;
-  int iVar9;
-  int aiStack_40;
-  
-  iVar5 = *(int *)(param_1 + 0x40);
-  uVar6 = 0;
-  iVar1 = *(int *)(iVar5 + 0x114);
-  puVar2 = *(unsigned int **)(*(int *)(*(int *)(iVar5 + 4) + 0x40) + 0x208);
-  uVar3 = *puVar2;
-  if (uVar3 == 0) {
-    uVar6 = puVar2[1];
-  }
-  else if (uVar3 == 1) {
-    uVar6 = puVar2[2];
-  }
-  else if (uVar3 < 3) {
-    uVar6 = puVar2[3];
-  }
-  else if (uVar3 == 3) {
-    uVar6 = puVar2[4];
-  }
-  if (iVar1 == 1) {
-    uVar6 = uVar6 + 0x34;
-  }
-  else if (iVar1 == 2) {
-    uVar6 = uVar6 + 0x5c;
-  }
-  else if (iVar1 == 3) {
-    uVar6 = uVar6 + 0xc4;
-  }
-  else if (iVar1 == 4) {
-    uVar6 = uVar6 + 0xa4;
-  }
-  else if (iVar1 == 5) {
-    uVar6 = uVar6 + 0x84;
-  }
-  *(int *)(iVar5 + 0x118) = (int)(*(float *)(uVar6 + 4) * lbl_82005748);
-  iVar5 = fn_8225F160();
-  if (((*(int *)(iVar5 + 0x14) == 2) || (iVar5 = fn_8225F160(), *(int *)(iVar5 + 0x14) == 3))
-     || (iVar5 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 4) + 0x40),
-        (*(int *)(iVar5 + 0x1c8) - *(int *)(iVar5 + 0x1c4) & 0xfffffffcU) == 4)) {
-    piVar7 = *(int **)(param_1 + 0x40);
-    iVar8 = 0;
-    iVar1 = *piVar7;
-    iVar5 = piVar7[0x46];
-    if (0 < *(int *)(*(int *)(iVar1 + 0x174) + 0xbc)) {
-      iVar9 = 0;
-      do {
-        piVar7 = *(int **)(**(int **)(iVar1 + 8) + iVar9);
-        uVar4 = fn_822ABA88(*(unsigned int *)(piVar7[4] * 4 + *piVar7),0);
-        fn_82436130(&aiStack_40,param_1,uVar4);
-        if (aiStack_40 != lbl_8328D41C) {
-          if (*(int *)(*(int *)(param_1 + 0x40) + 0xf8) == 0) {
-            if (iVar5 < aiStack_40) goto LAB_82437524;
-          }
-          else if (aiStack_40 < iVar5) {
-LAB_82437524:
-            iVar5 = aiStack_40;
-          }
-        }
-        piVar7 = *(int **)(param_1 + 0x40);
-        iVar8 = iVar8 + 1;
-        iVar9 = iVar9 + 4;
-        iVar1 = *piVar7;
-      } while (iVar8 < *(int *)(*(int *)(iVar1 + 0x174) + 0xbc));
+    char *base = 0;
+
+    switch (sel[0]) {
+    case 0:
+        base = (char *)sel[1];
+        break;
+    case 1:
+        base = (char *)sel[2];
+        break;
+    case 2:
+        base = (char *)sel[3];
+        break;
+    case 3:
+        base = (char *)sel[4];
+        break;
     }
-    piVar7[0x46] = iVar5;
-  }
-  return;
+    return base;
 }
 
+void fn_82437388(char *self)
+{
+    char *ctx;
+    int mode;
+    unsigned int *sel;
+    char *base;
+    char *top;
+    char *vec;
+    int best;
+    int i;
+    char *item;
+    Result_82437388 r;
+
+    ctx = *(char **)(self + 0x40);
+    mode = *(int *)(ctx + 0x114);
+    base = Select_82437388(*(unsigned int **)(*(char **)(*(char **)(ctx + 4) + 0x40) + 0x208));
+    switch (mode) {
+    case 1:
+        base += 0x34;
+        break;
+    case 2:
+        base += 0x5c;
+        break;
+    case 3:
+        base += 0xc4;
+        break;
+    case 4:
+        base += 0xa4;
+        break;
+    case 5:
+        base += 0x84;
+        break;
+    }
+    *(int *)(ctx + 0x118) = (int)(*(float *)(base + 4) * 100.0f);
+    if (fn_8225F160()[5] == 2 || fn_8225F160()[5] == 3) {
+        goto scan;
+    }
+    vec = *(char **)(*(char **)(*(char **)(self + 0x40) + 4) + 0x40);
+    if ((*(int **)(vec + 0x1c8) - *(int **)(vec + 0x1c4)) != 1) {
+        return;
+    }
+scan:
+    ctx = *(char **)(self + 0x40);
+    top = *(char **)ctx;
+    best = *(int *)(ctx + 0x118);
+    for (i = 0; i < *(int *)(*(char **)(top + 0x174) + 0xbc); i++) {
+        item = (**(char ****)(top + 8))[i];
+
+        fn_82436130(&r, self, fn_822ABA88((*(void ***)item)[*(int *)(item + 0x10)], 0));
+        if (r.value != lbl_8328D41C) {
+            if (*(int *)(*(char **)(self + 0x40) + 0xf8) != 0) {
+                if (r.value < best) {
+                    best = r.value;
+                }
+            } else if (r.value > best) {
+                best = r.value;
+            }
+        }
+        ctx = *(char **)(self + 0x40);
+        top = *(char **)ctx;
+    }
+    *(int *)(ctx + 0x118) = best;
+}

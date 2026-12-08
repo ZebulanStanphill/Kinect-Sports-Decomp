@@ -1,44 +1,49 @@
-extern unsigned int *auStack_28;
-extern int fn_82FB3830();
-extern int fn_82FF82A8();
+typedef struct Node_82FB34A0 {
+    struct Node_82FB34A0 *next;
+    int value;
+} Node_82FB34A0;
 
+typedef struct Iterator_82FB34A0 {
+    Node_82FB34A0 *node;
+    Node_82FB34A0 *previous;
+} Iterator_82FB34A0;
 
-__int64 fn_82FB34A0(int param_1,int *param_2)
+extern Iterator_82FB34A0 *fn_82FB3830(Iterator_82FB34A0 *, Node_82FB34A0 **, const Iterator_82FB34A0 *,
+                                      const int *);
+extern int *fn_82FF82A8(Node_82FB34A0 **, const int *);
 
+int *fn_82FB34A0(void *object, const int *value)
 {
-  __int64 lVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int *puStack_30;
-  unsigned int *puStack_2c;
-  unsigned char auStack_28 [16];
-  
-  puStack_30 = *(unsigned int **)(param_1 + 4);
-  puVar3 = (unsigned int *)(param_1 + 4);
-  puStack_2c = (unsigned int *)0x0;
-  if (puStack_30 != (unsigned int *)0x0) {
-    puVar4 = (unsigned int *)0x0;
-    do {
-      puStack_2c = puStack_30;
-      if (*param_2 < (int)puStack_2c[1]) {
-        puStack_30 = puStack_2c;
-        puStack_2c = puVar4;
-        piVar2 = (int *)fn_82FB3830(auStack_28,puVar3,&puStack_30,param_2);
-        if (*piVar2 == 0) {
-          return 0;
-        }
-        if ((puVar4 == (unsigned int *)0x0) && (puVar4 = (unsigned int *)*puVar3, puVar4 == (unsigned int *)0x0)) {
-          return 4;
-        }
-        return (unsigned __int64)*puVar4 + 4;
-      }
-      puVar4 = puStack_2c;
-      puStack_30 = (unsigned int *)*puStack_2c;
-    } while ((unsigned int *)*puStack_2c != (unsigned int *)0x0);
-    puStack_30 = (unsigned int *)0x0;
-  }
-  lVar1 = fn_82FF82A8(puVar3);
-  return lVar1;
-}
+    Node_82FB34A0 **head = (Node_82FB34A0 **)((char *)object + 4);
+    Iterator_82FB34A0 position;
+    Iterator_82FB34A0 result;
+    Node_82FB34A0 *node = *head;
+    Node_82FB34A0 *previous = 0;
 
+    int *out;
+
+    position.node = node;
+    position.previous = previous;
+    for (; node != 0; node = node->next) {
+        if (*value < node->value) {
+            position.node = node;
+            position.previous = previous;
+            if (fn_82FB3830(&result, head, &position, value)->node != 0) {
+                Node_82FB34A0 *next;
+                if (previous != 0 || (previous = *head) != 0) {
+                    next = previous->next;
+                } else {
+                    next = 0;
+                }
+                out = &next->value;
+            } else {
+                out = 0;
+            }
+            return out;
+        }
+        previous = node;
+    }
+    position.node = node;
+    position.previous = previous;
+    return fn_82FF82A8(head, value);
+}

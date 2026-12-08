@@ -1,14 +1,39 @@
-__int64 fn_82ED2218(int param_1)
+typedef struct Entry_82ED2218 {
+    unsigned char data[0x402c];
+} Entry_82ED2218;
 
+typedef struct Ring_82ED2218 {
+    char pad0[0x18];
+    Entry_82ED2218 *entries;
+    int capacity;
+    char pad20[8];
+    int first;
+    int last;
+    int current;
+} Ring_82ED2218;
+
+static int CurrentIndex(Ring_82ED2218 *ring)
 {
-  unsigned __int64 uVar1;
-  
-  if ((-1 < (int)*(unsigned int *)(param_1 + 0x2c)) &&
-     (((uVar1 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30), -1 < (int)*(unsigned int *)(param_1 + 0x30) ||
-       (uVar1 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x2c) - (unsigned __int64)*(unsigned int *)(param_1 + 0x28)) + 1,
-       -1 < (__int64)uVar1)) || (uVar1 = *(unsigned int *)(param_1 + 0x1c) + uVar1, -1 < (int)uVar1)))) {
-    return uVar1 * 0x402c + (unsigned __int64)*(unsigned int *)(param_1 + 0x18);
-  }
-  return 0;
+    int i;
+    if (ring->last < 0) {
+        return -1;
+    }
+    i = ring->current;
+    if (i >= 0) {
+        return i;
+    }
+    i = ring->last - ring->first + 1;
+    if (i < 0) {
+        i += ring->capacity;
+    }
+    return i;
 }
 
+Entry_82ED2218 *fn_82ED2218(Ring_82ED2218 *ring)
+{
+    int i = CurrentIndex(ring);
+    if (i < 0) {
+        return 0;
+    }
+    return &ring->entries[i];
+}

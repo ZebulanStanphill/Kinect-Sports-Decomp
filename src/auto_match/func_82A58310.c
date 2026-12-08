@@ -1,65 +1,53 @@
-unsigned __int64 fn_82A58310(int param_1, int param_2, int param_3, unsigned int param_4, int param_5, unsigned int param_6, int param_7, __int64 param_8, int in_stack_00000054, int in_stack_0000005c)
-
+unsigned short fn_82A58310(int format, int tiled, int mipmapped, unsigned int size, int cube, unsigned int type,
+                           int packed, int linear, int sampled, unsigned int quality)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
+    unsigned short flags;
+    unsigned int level;
 
-
-  
-  if (param_6 < 3) {
-    uVar1 = 1;
-    if (param_1 != 1) {
-      uVar1 = 0x20;
-    }
-    if (param_2 != 0) {
-      uVar1 = uVar1 | 2;
-    }
-    if (param_3 != 0) {
-      uVar3 = 0;
-      uVar4 = param_4;
-      if (param_5 == 0) {
-        while (1 < uVar4) {
-          uVar3 = uVar3 + 1;
-          uVar4 = param_4 >> (uVar3 & 0x3f);
+    if (type < 3) {
+        flags = 1;
+        if (format != 1) {
+            flags = 0x20;
         }
-        return ((unsigned __int64)(uVar3 + 0xfffd) & 0x1fff) << 3 | uVar1 | 4;
-      }
-      while (1 < uVar4) {
-        uVar3 = uVar3 + 1;
-        uVar4 = param_4 >> (uVar3 & 0x3f);
-      }
-      return ((unsigned __int64)(uVar3 + 0xffff) & 0x1fff) << 3 | uVar1 | 4;
+        if (tiled != 0) {
+            flags |= 2;
+        }
+        if (mipmapped != 0) {
+            flags |= 4;
+            level = 0;
+            if (cube == 0) {
+                while ((size >> level) > 1) {
+                    level++;
+                }
+                return (unsigned short)(((level - 3) << 3) | flags);
+            }
+            while ((size >> level) > 1) {
+                level++;
+            }
+            return (unsigned short)(((level - 1) << 3) | flags);
+        }
+    } else if (type == 3) {
+        flags = 0;
+        if (packed != 0 && quality == 100) {
+            flags = 1;
+        } else {
+            if (linear == 0) {
+                flags = 0x40;
+            }
+            if (sampled != 0) {
+                flags |= 0x80;
+            }
+        }
+        level = 0;
+        while ((size >> level) > 1) {
+            level++;
+        }
+        flags = (unsigned short)((level << 3) | flags);
+        if (flags & 1) {
+            flags |= 0x100;
+        }
+    } else {
+        flags = 0;
     }
-  }
-  else if (param_6 == 3) {
-    uVar2 = 0;
-    if ((param_7 == 0) || (in_stack_0000005c != 100)) {
-      if (param_8 == 0) {
-        uVar2 = 0x40;
-      }
-      if (in_stack_00000054 != 0) {
-        uVar2 = uVar2 | 0x80;
-      }
-    }
-    else {
-      uVar2 = 1;
-    }
-    uVar4 = 0;
-    uVar3 = param_4;
-    while (1 < uVar3) {
-      uVar4 = uVar4 + 1;
-      uVar3 = param_4 >> (uVar4 & 0x3f);
-    }
-    uVar1 = ((unsigned __int64)uVar4 & 0x1fff) << 3 | uVar2;
-    if ((uVar2 & 1) != 0) {
-      return uVar1 | 0x100;
-    }
-  }
-  else {
-    uVar1 = 0;
-  }
-  return uVar1;
+    return flags;
 }
-

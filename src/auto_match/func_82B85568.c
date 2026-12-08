@@ -1,129 +1,110 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82B85568 {
+    unsigned int flags;
+    struct Node_82B85568 *next;
+    int unk8;
+    int value;
+} Node_82B85568;
 
-extern void fn_82AEFC28();
-extern unsigned char fn_82B81938();
-extern int fn_82B83188();
+typedef struct Obj_82B85568 {
+    Node_82B85568 *head;
+    int unk4;
+    unsigned int flags;
+    int unkC[8];
+    Node_82B85568 *items[8];
+} Obj_82B85568;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Bits_82B85568 {
+    unsigned int word;
+    unsigned int unk4;
+} Bits_82B85568;
 
-undefined8 fn_82B85568(int *param_1,undefined4 *param_2,void *param_3)
+extern void fn_82AF07E8(void);
+extern void fn_82AEFC28(Bits_82B85568 *bits, unsigned int count, void *fn, int arg);
+extern unsigned char fn_82B81938(Node_82B85568 *a, Node_82B85568 *b);
+extern unsigned char fn_82B83188(Bits_82B85568 *bits, unsigned int first, unsigned int last);
 
+static __forceinline int notNull_82B85568(Node_82B85568 *p)
 {
-  int iVar1;
-  uint *puVar2;
-  uint uVar3;
-  uint *puVar4;
-  bool bVar5;
-  uint uVar6;
-  uint uVar7;
-  undefined8 uVar8;
-  uchar uVar9;
-  char cVar10;
-  uint *puVar11;
-  ulonglong uVar12;
-  uint uVar13;
-  uint uVar14;
-  undefined4 *puVar15;
-  uint auStack_60 [2];
-  
-  if (((param_2[2] ^ param_1[2]) & 0x380000U) == 0) {
-    uVar12 = 0;
-    for (iVar1 = *param_1; iVar1 != 0; iVar1 = *(int *)(iVar1 + 4)) {
-      uVar12 = uVar12 + 1;
-    }
-    fn_82AEFC28(auStack_60,(uint)uVar12,-0x7d50f818,param_3);
-    for (puVar2 = (uint *)*param_2; puVar2 != (uint *)0x0; puVar2 = (uint *)puVar2[1]) {
-      uVar3 = *puVar2;
-      bVar5 = false;
-      uVar14 = puVar2[3];
-      uVar13 = 1;
-      uVar6 = uVar3 >> 0x19 & 7;
-      for (puVar4 = (uint *)*param_1; puVar4 != (uint *)0x0; puVar4 = (uint *)puVar4[1]) {
-        if (((*puVar4 >> 0x1e & 1) == (uVar3 >> 0x1e & 1)) && ((*puVar4 >> 0x19 & 7) == uVar6)) {
-          if (uVar6 == 0) {
-            if (puVar4[3] == uVar14) goto LAB_82b85648;
-          }
-          else {
-            uVar9 = fn_82B81938(puVar4,puVar2);
-            if (uVar9 != '\0') {
-LAB_82b85648:
-              puVar11 = (uint *)(auStack_60[0] + 4);
-              if ((~auStack_60[0] & 1) == 0) {
-                puVar11 = auStack_60;
-              }
-              uVar7 = uVar13 >> 3 & 0x1ffffffc;
-              bVar5 = true;
-              *(uint *)(uVar7 + (int)puVar11) =
-                   1 << (uVar13 & 0x1f) | *(uint *)(uVar7 + (int)puVar11);
+    if (p)
+        return 1;
+    return 0;
+}
+
+unsigned char fn_82B85568(Obj_82B85568 *param_1, Obj_82B85568 *param_2, int param_3)
+{
+    Bits_82B85568 bits;
+    Node_82B85568 *n1;
+    Node_82B85568 *n2;
+    unsigned int count;
+    unsigned int i;
+    unsigned int k;
+    unsigned char pair;
+
+    if (((param_2->flags ^ param_1->flags) & 0x380000) != 0)
+        return 0;
+
+    count = 0;
+    for (n1 = param_1->head; notNull_82B85568(n1); n1 = n1->next)
+        count++;
+
+    fn_82AEFC28(&bits, count, (void *)fn_82AF07E8, param_3);
+
+    for (n2 = param_2->head; notNull_82B85568(n2); n2 = n2->next) {
+        unsigned int flags = n2->flags;
+        unsigned char found = 0;
+        unsigned int val = n2->value;
+        unsigned int idx = 1;
+        unsigned char a = (unsigned char)((flags >> 30) & 1);
+        unsigned int t = (flags >> 25) & 7;
+
+        for (n1 = param_1->head; notNull_82B85568(n1); n1 = n1->next, idx++) {
+            if (((n1->flags >> 30) & 1) == a && ((n1->flags >> 25) & 7) == t) {
+                if (t != 0) {
+                    if (fn_82B81938(n1, n2) != 0)
+                        goto set;
+                } else if ((unsigned int)n1->value == val) {
+                    unsigned int *p;
+set:
+                    p = (~bits.word & 1) ? (unsigned int *)(bits.word + 4) : &bits.word;
+                    found = 1;
+                    p[idx >> 5] |= 1u << (idx & 31);
+                }
             }
-          }
         }
-        uVar13 = uVar13 + 1;
-      }
-      if (!bVar5) goto LAB_82b85594;
+        if (found == 0)
+            return 0;
     }
-    if ((uVar12 & 0xffffffff) != 0) {
-      cVar10 = fn_82B83188(auStack_60,0,uVar12 - 1);
-      if (cVar10 != '\0') goto LAB_82b85594;
-      uVar14 = 0;
-      uVar3 = (uint)param_1[2] >> 7 & 0x7f;
-      if ((uVar3 == 0) ||
-         ((((5 < uVar3 && (uVar3 != 8)) && (uVar3 != 0xc)) && ((uVar3 < 0x10 || (0x12 < uVar3))))))
-      {
-        bVar5 = false;
-      }
-      else {
-        bVar5 = true;
-      }
-      if (bVar5) {
-        uVar14 = 2;
-        uVar9 = fn_82B81938((void *)param_1[0xb],(void *)param_2[0xb]);
-        if (((uVar9 == '\0') ||
-            (uVar9 = fn_82B81938((void *)param_1[0xc],(void *)param_2[0xc]), uVar9 == '\0')) &&
-           ((uVar9 = fn_82B81938((void *)param_1[0xc],(void *)param_2[0xb]), uVar9 == '\0' ||
-            (uVar9 = fn_82B81938((void *)param_1[0xb],(void *)param_2[0xc]), uVar9 == '\0'))))
-        goto LAB_82b85594;
-      }
-      if (uVar14 < ((uint)param_1[2] >> 0x13 & 7)) {
-        puVar15 = param_2 + uVar14 + 0xb;
-        do {
-          puVar2 = *(uint **)(((int)param_1 - (int)param_2) + (int)puVar15);
-          if ((*puVar2 & 0xe000000) == 0) {
-            if (puVar2[3] != *(uint *)((int)*puVar15 + 0xc)) goto LAB_82b85594;
-          }
-          else {
-            uVar9 = fn_82B81938(puVar2,(void *)*puVar15);
-            if (uVar9 == '\0') goto LAB_82b85594;
-          }
-          uVar14 = uVar14 + 1;
-          puVar15 = puVar15 + 1;
-        } while (uVar14 < ((uint)param_1[2] >> 0x13 & 7));
-      }
+
+    if (count != 0) {
+        if (fn_82B83188(&bits, 0, count - 1) != 0)
+            return 0;
+
+        i = 0;
+        k = (param_1->flags >> 7) & 0x7f;
+        if (k == 0 || (5 < k && k != 8 && k != 0xc && (k <= 0xf || 0x12 < k)))
+            pair = 0;
+        else
+            pair = 1;
+
+        if (pair) {
+            i = 2;
+            if ((fn_82B81938(param_1->items[0], param_2->items[0]) == 0 ||
+                 fn_82B81938(param_1->items[1], param_2->items[1]) == 0) &&
+                (fn_82B81938(param_1->items[1], param_2->items[0]) == 0 ||
+                 fn_82B81938(param_1->items[0], param_2->items[1]) == 0))
+                return 0;
+        }
+
+        for (; i < ((param_1->flags >> 19) & 7); i++) {
+            Node_82B85568 *x = param_1->items[i];
+            Node_82B85568 *y = param_2->items[i];
+            if ((x->flags & 0xe000000) != 0) {
+                if (fn_82B81938(x, y) == 0)
+                    return 0;
+            } else if (x->value != y->value) {
+                return 0;
+            }
+        }
     }
-    uVar8 = 1;
-  }
-  else {
-LAB_82b85594:
-    uVar8 = 0;
-  }
-  return uVar8;
+    return 1;
 }

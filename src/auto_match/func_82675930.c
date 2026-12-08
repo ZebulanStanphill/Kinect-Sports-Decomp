@@ -1,36 +1,53 @@
-extern int fn_82639380();
-extern int fn_82639528();
+typedef struct FetchConstant_82675930 {
+    unsigned int hi : 16;
+    unsigned int magFilter : 3;
+    unsigned int minFilter : 3;
+    unsigned int lo : 10;
+    unsigned int w[5];
+} FetchConstant_82675930;
 
+typedef union Device_82675930 {
+    FetchConstant_82675930 fetch[1];
+    struct {
+        char pad[0x18];
+        unsigned __int64 pending;
+    } s;
+} Device_82675930;
 
-void fn_82675930(int param_1,int param_2,int param_3)
+typedef struct Obj_82675930 {
+    char pad[0xd8];
+    Device_82675930 *device;
+} Obj_82675930;
 
+extern void fn_82639380(Device_82675930 *device, unsigned int sampler, int flag);
+extern void fn_82639528(Device_82675930 *device, unsigned int sampler, int flag);
+
+static __forceinline void SetPending_82675930(Device_82675930 *device, unsigned int index)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  if (param_3 == 1) {
-    iVar1 = *(int *)(param_1 + 0xd8);
-    iVar3 = (param_2 + 0x30) * 0x18;
-    *(unsigned int *)(iVar3 + iVar1) = *(unsigned int *)(iVar3 + iVar1) & 0xffffe3ff | 0x800;
-    uVar2 = 0x8000000000000000 >> (param_2 + 0x20U & 0x7f);
-    *(unsigned __int64 *)(iVar1 + 0x18) = *(unsigned __int64 *)(iVar1 + 0x18) | uVar2;
-    iVar1 = *(int *)(param_1 + 0xd8);
-    *(unsigned int *)(iVar3 + iVar1) = *(unsigned int *)(iVar3 + iVar1) & 0xffff1fff | 0x4000;
-    *(unsigned __int64 *)(iVar1 + 0x18) = *(unsigned __int64 *)(iVar1 + 0x18) | uVar2;
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 0xd8);
-    iVar3 = (param_2 + 0x30) * 0x18;
-    *(unsigned int *)(iVar3 + iVar1) = *(unsigned int *)(iVar3 + iVar1) & 0xffffe3ff;
-    uVar2 = 0x8000000000000000 >> (param_2 + 0x20U & 0x7f);
-    *(unsigned __int64 *)(iVar1 + 0x18) = uVar2 | *(unsigned __int64 *)(iVar1 + 0x18);
-    iVar1 = *(int *)(param_1 + 0xd8);
-    *(unsigned int *)(iVar3 + iVar1) = *(unsigned int *)(iVar3 + iVar1) & 0xffff1fff;
-    *(unsigned __int64 *)(iVar1 + 0x18) = *(unsigned __int64 *)(iVar1 + 0x18) | uVar2;
-  }
-  fn_82639380(*(unsigned int *)(param_1 + 0xd8),param_2,1);
-  fn_82639528(*(unsigned int *)(param_1 + 0xd8),param_2,1);
-  return;
+    device->s.pending |= 0x8000000000000000ULL >> index;
 }
 
+static __forceinline void SetMinFilter_82675930(Device_82675930 *device, unsigned int sampler, unsigned int value)
+{
+    device->fetch[sampler + 48].minFilter = value;
+    SetPending_82675930(device, sampler + 32);
+}
+
+static __forceinline void SetMagFilter_82675930(Device_82675930 *device, unsigned int sampler, unsigned int value)
+{
+    device->fetch[sampler + 48].magFilter = value;
+    SetPending_82675930(device, sampler + 32);
+}
+
+void fn_82675930(Obj_82675930 *o, unsigned int sampler, int mode)
+{
+    if (mode == 1) {
+        SetMinFilter_82675930(o->device, sampler, 2);
+        SetMagFilter_82675930(o->device, sampler, 2);
+    } else {
+        SetMinFilter_82675930(o->device, sampler, 0);
+        SetMagFilter_82675930(o->device, sampler, 0);
+    }
+    fn_82639380(o->device, sampler, 1);
+    fn_82639528(o->device, sampler, 1);
+}

@@ -1,65 +1,59 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822315A0();
-extern int fn_82250A18();
-extern int fn_822EFBF0();
-extern int fn_823D1440();
-extern void fn_823F2BF0(unsigned int, unsigned int, unsigned int, unsigned int, __vector4);
-extern int fn_8255C820();
-extern unsigned int lbl_832975B0[];
+typedef struct Shared_823D1358 {
+    void **object; /* 0x00 */
+    void *control; /* 0x04 */
+} Shared_823D1358;
 
-__vector4 fn_823D1358(unsigned int r3)
+extern int fn_8255C820(__vector4 *position, void *bounds);
+extern char *fn_82250A18(void);
+extern Shared_823D1358 *fn_822EFBF0(Shared_823D1358 *output, void *owner);
+extern void fn_823F2BF0(void *self, unsigned char inside, int index, int mode, __vector4 position);
+extern void fn_823D1440(void *self, unsigned char inside, int index, int mode, __vector4 position);
+extern void fn_822315A0(void *control);
+extern char *lbl_832975B0;
+
+static __forceinline char *settings_823D1358(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v1, v127;
+    if (lbl_832975B0 != 0) {
+        return lbl_832975B0;
+    }
+    return fn_82250A18();
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (2464))));
-    r10 = 128;
-    r9 = ((unsigned int)stack) + (96);
-    r31 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    v127 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    *(__vector4 *)(r9) = v127;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r11 = r30 + (163);
-    r11 = (r11 << 2);
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    r3 = (unsigned int)fn_8255C820(r3, r4);
-    r11 = (unsigned int)&lbl_832975B0;
-    r10 = r3 + (-1);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_832975B0)));
-    if (((r11) != (0))) goto L_823D13C0;
-    r3 = (unsigned int)fn_82250A18(r3, r4);
-    r11 = r3;
-L_823D13C0:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    if (((r11) == (0))) goto L_823D1414;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (132))));
-    if (((r4) == (0))) goto L_823D142C;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822EFBF0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    v1 = v127;
-    r6 = r29;
-    r5 = r30;
-    r4 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r11 + (3504);
-    fn_823F2BF0(r3, r4, r5, r6, v1);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_823D142C;
-    fn_822315A0(r3);
-    goto L_823D142C;
-L_823D1414:
-    v1 = v127;
-    r6 = r29;
-    r5 = r30;
-    r4 = r28;
-    r3 = r31;
-    r3 = (unsigned int)fn_823D1440(r3, r4, r5);
-L_823D142C:
-    return v1;
+typedef struct State_823D1358 {
+    char pad[0x28]; /* 0x00 */
+    int mode; /* 0x28 */
+    int index; /* 0x2c */
+    char pad30[0x50]; /* 0x30 */
+    __vector4 position; /* 0x80 */
+} State_823D1358;
+
+void fn_823D1358(char *self)
+{
+    Shared_823D1358 shared;
+    State_823D1358 *state = *(State_823D1358 **)(self + 0x9a0);
+    __vector4 current = state->position;
+    int index;
+    int mode = state->mode;
+    __vector4 position = current;
+    unsigned char inside;
+    char *settings;
+    Shared_823D1358 *result;
+    index = state->index;
+    inside = fn_8255C820(&position, ((void **)self)[index + 0xa3]) != 0;
+    settings = settings_823D1358();
+    if ((unsigned char)settings[4] != 0) {
+        if (*(void **)(self + 0x84) != 0) {
+            result = fn_822EFBF0(&shared, *(void **)(self + 0x84));
+            fn_823F2BF0((char *)*result->object + 0xdb0, inside, index, mode, current);
+            if (shared.control != 0) {
+                fn_822315A0(shared.control);
+            }
+        }
+    } else {
+        fn_823D1440(self, inside, index, mode, current);
+    }
 }

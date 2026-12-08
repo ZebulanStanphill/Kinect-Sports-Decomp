@@ -1,110 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Options_8252A940 {
+    unsigned char pad00[0x34];
+    void **entries;
+} Options_8252A940;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Settings_8252A940 {
+    unsigned char pad00[8];
+    unsigned int flags;
+    unsigned char pad0c[4];
+    Options_8252A940 *options;
+} Settings_8252A940;
 
-void fn_8252A940(int param_1)
+typedef struct Provider_8252A940 Provider_8252A940;
 
+typedef struct Vtable_8252A940 {
+    void *reserved[7];
+    Settings_8252A940 *(*getSettings)(Provider_8252A940 *);
+} Vtable_8252A940;
+
+struct Provider_8252A940 {
+    const Vtable_8252A940 *vtable;
+    unsigned char pad04[0x98];
+    int count;
+};
+
+typedef struct __declspec(align(8)) Color_8252A940 {
+    float red;
+    float green;
+    float blue;
+    float alpha;
+} Color_8252A940;
+
+typedef struct Config_8252A940 {
+    unsigned char pad00[8];
+    int active;
+    unsigned char pad0c[4];
+    unsigned int flags[2];
+} Config_8252A940;
+
+typedef struct State_8252A940 {
+    unsigned char pad000[0x1d0];
+    Config_8252A940 config;
+    unsigned char pad1e8[8];
+    Color_8252A940 colors[2];
+    float weights[2];
+    unsigned char pad218[0x6a8];
+    Provider_8252A940 *provider;
+} State_8252A940;
+
+static __forceinline Settings_8252A940 *GetSettings(State_8252A940 *self)
 {
-  int *piVar1;
-  int iVar2;
-  longlong lVar3;
-  float *pfVar4;
-  uint *puVar5;
-  undefined8 *puVar6;
-  double dVar7;
-  
-  puVar5 = (uint *)(param_1 + 0x1e0);
-  *(undefined4 *)(param_1 + 0x1d8) = 0xffffffff;
-  pfVar4 = (float *)(param_1 + 0x210);
-  puVar6 = (undefined8 *)(param_1 + 0x1f0);
-  dVar7 = 0.0;
-  lVar3 = 2;
-  do {
-    *puVar6 = 0x3f8000003f800000;
-    puVar6[1] = 0x3f8000003f800000;
-    *pfVar4 = (float)dVar7;
-    if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-      iVar2 = 0;
-    }
-    else {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-    }
-    if (iVar2 != 0) {
-      if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-        iVar2 = 0;
-      }
-      else {
-        iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-      }
-      if ((*(uint *)(iVar2 + 8) & 2) != 0) {
-        *puVar5 = *puVar5 | 0x80;
-      }
-    }
-    if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-      iVar2 = 0;
-    }
-    else {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-    }
-    if (iVar2 != 0) {
-      if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-        iVar2 = 0;
-      }
-      else {
-        iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-      }
-      if ((*(uint *)(iVar2 + 8) & 4) != 0) {
-        *puVar5 = *puVar5 | 0x400000;
-      }
-    }
-    if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-      iVar2 = 0;
-    }
-    else {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-    }
-    if (iVar2 == 0) {
-LAB_8252aae8:
-      *puVar5 = *puVar5 | 0x80000;
-    }
-    else {
-      if (*(int **)(param_1 + 0x8c0) == (int *)0x0) {
-        iVar2 = 0;
-      }
-      else {
-        iVar2 = (**(code **)(**(int **)(param_1 + 0x8c0) + 0x1c))();
-      }
-      piVar1 = *(int **)(*(int *)(iVar2 + 0x10) + 0x34);
-      if ((piVar1 != (int *)0x0) && (*piVar1 != 0)) goto LAB_8252aae8;
-    }
-    if ((*(int *)(param_1 + 0x8c0) != 0) && (0 < *(int *)(*(int *)(param_1 + 0x8c0) + 0x9c))) {
-      *puVar5 = *puVar5 | 0x20000;
-    }
-    lVar3 = lVar3 + -1;
-    puVar6 = puVar6 + 2;
-    pfVar4 = pfVar4 + 1;
-    puVar5 = puVar5 + 1;
-    if (lVar3 == 0) {
-      return;
-    }
-  } while( true );
+    Provider_8252A940 *provider = self->provider;
+    return provider != 0 ? provider->vtable->getSettings(provider) : 0;
+}
+
+void fn_8252A940(State_8252A940 *self)
+{
+    Config_8252A940 *config = &self->config;
+    unsigned int *flags = config->flags;
+    Color_8252A940 color = {1.0f, 1.0f, 1.0f, 1.0f};
+    Color_8252A940 *out = self->colors;
+    float *weight = self->weights;
+    int count = 2;
+
+    config->active = -1;
+    do {
+        void **entries;
+        *out = color;
+        *weight = 0.0f;
+        if (GetSettings(self) != 0 && (GetSettings(self)->flags & 2) != 0)
+            *flags |= 0x80;
+        if (GetSettings(self) != 0 && (GetSettings(self)->flags & 4) != 0)
+            *flags |= 0x400000;
+        if (GetSettings(self) == 0 || ((entries = GetSettings(self)->options->entries) != 0 && *entries != 0))
+            *flags |= 0x80000;
+        if ((int)self->provider != 0 && self->provider->count > 0)
+            *flags |= 0x20000;
+        ++out;
+        ++weight;
+        ++flags;
+    } while (--count != 0);
 }

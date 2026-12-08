@@ -1,43 +1,44 @@
-extern int fn_8267BE38();
-extern int fn_8267C498();
-extern int fn_826C6368();
+typedef struct Elem_827A9620 {
+    char pad0[6];
+    unsigned short flags;
+} Elem_827A9620;
 
+typedef struct Obj_827A9620 {
+    int refs;
+} Obj_827A9620;
 
-void fn_827A9620(int param_1,__int64 param_2,int param_3)
+extern void fn_826C6368(Obj_827A9620 *o);
+extern void fn_8267BE38(Obj_827A9620 *o);
+extern void fn_8267C498(int h);
 
+static __forceinline unsigned char GetBit(Elem_827A9620 *e, int n)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned short *puVar3;
-  unsigned int *puVar4;
-  
-  if ((int)param_2 != 0) {
-    puVar3 = (unsigned short *)(param_1 + 6);
-    puVar4 = (unsigned int *)(param_3 + -4);
-    do {
-      if ((*puVar3 >> 0xe & 1) != 0) {
-        if ((*puVar3 >> 0xd & 1) != 0) {
-          puVar1 = (unsigned int *)puVar4[1];
-          uVar2 = *puVar1;
-          *puVar1 = (unsigned int)((unsigned __int64)uVar2 - 1);
-          if ((unsigned __int64)uVar2 - 1 == 0) {
-            fn_826C6368(puVar1);
-            fn_8267BE38(puVar1);
-          }
-          puVar4 = puVar4 + 1;
-        }
-        if ((*puVar3 >> 0xc & 1) != 0) {
-          puVar4 = puVar4 + 1;
-        }
-        if ((*puVar3 >> 0xb & 1) != 0) {
-          puVar4 = puVar4 + 1;
-          fn_8267C498(*puVar4);
-        }
-      }
-      param_2 = param_2 + -1;
-      puVar3 = puVar3 + 4;
-    } while (param_2 != 0);
-  }
-  return;
+    return (unsigned char)((e->flags >> n) & 1);
 }
 
+void fn_827A9620(Elem_827A9620 *elems, unsigned int count, int *data)
+{
+    int *p;
+    Elem_827A9620 *e;
+    if (count == 0)
+        return;
+    e = elems;
+    p = data - 1;
+    do {
+        if (GetBit(e, 14)) {
+            if (GetBit(e, 13)) {
+                Obj_827A9620 *o = (Obj_827A9620 *)p[1];
+                p++;
+                if (--o->refs == 0) {
+                    fn_826C6368(o);
+                    fn_8267BE38(o);
+                }
+            }
+            if (GetBit(e, 12))
+                p++;
+            if (GetBit(e, 11))
+                fn_8267C498(*++p);
+        }
+        e++;
+    } while (--count != 0);
+}

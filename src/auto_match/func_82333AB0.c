@@ -1,50 +1,50 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern int fn_82230110();
-extern int fn_82230218();
-extern int fn_82230300();
-extern int fn_822315A0();
-extern int fn_8223DFF0();
-extern int fn_82240378();
-extern int fn_822C7578();
+extern char lbl_821ADAE0[];
+extern char lbl_821ADAE8[];
 
+extern unsigned int strlen(const char *s);
 
-void fn_82333AB0(int param_1,unsigned __int64 param_2,unsigned int *param_3,int param_4)
+extern void *fn_82230110(void *dst, const char *s);
+extern void *fn_8223DFF0(void *str, const char *s, unsigned int len);
+extern void fn_82240378(void *dst, void *src);
+extern void fn_82230300(void *obj, int flag, int arg);
+extern void *fn_822C7578(void *container, void *key);
+extern void fn_82230218(void *dst, void *src, int pos, int count);
+extern void fn_822315A0(void *p);
 
+typedef struct Str_82333AB0 {
+    unsigned char data[28];
+} Str_82333AB0;
+
+typedef struct Entry_82333AB0 {
+    char pad[0x40];
+    char name[0x60];
+} Entry_82333AB0;
+
+typedef struct Owner_82333AB0 {
+    int base;
+    void *extra;
+} Owner_82333AB0;
+
+void fn_82333AB0(Entry_82333AB0 *entries, unsigned int count, Owner_82333AB0 *owner, int flag)
 {
-  char cVar1;
-  unsigned __int64 uVar2;
-  char *pcVar3;
-  char *pcVar4;
-  unsigned char auStack_80 [32];
-  unsigned char auStack_60 [48];
-  
-  if ((param_2 & 0xffffffff) != 0) {
-    pcVar4 = (char *)(param_1 + 0x40);
-    do {
-      uVar2 = 0xffffffff821adae0;
-      if (param_4 == 0) {
-        uVar2 = 0xffffffff821adae8;
-      }
-      uVar2 = fn_82230110(auStack_60,uVar2);
-      pcVar3 = pcVar4;
-      do {
-        cVar1 = *pcVar3;
-        pcVar3 = pcVar3 + 1;
-      } while (cVar1 != '\0');
-      uVar2 = fn_8223DFF0(uVar2,pcVar4,pcVar3 + (-1 - (int)pcVar4));
-      fn_82240378(auStack_80,uVar2);
-      fn_82230300(auStack_60,1,0);
-      uVar2 = fn_822C7578((unsigned __int64)*param_3 + 0x40,auStack_80);
-      fn_82230218(uVar2,auStack_80,0,0xffffffffffffffff);
-      fn_82230300(auStack_80,1,0);
-      param_2 = param_2 - 1;
-      pcVar4 = pcVar4 + 0xa0;
-    } while (param_2 != 0);
-  }
-  if (param_3[1] != 0) {
-    fn_822315A0();
-  }
-  return;
-}
+    Str_82333AB0 tmp80;
+    Str_82333AB0 tmp60;
+    unsigned int i;
 
+    for (i = 0; i < count; i++) {
+        void *r;
+        char *name;
+
+        r = fn_82230110(&tmp60, flag == 0 ? lbl_821ADAE8 : lbl_821ADAE0);
+        name = entries[i].name;
+        r = fn_8223DFF0(r, name, strlen(name));
+        fn_82240378(&tmp80, r);
+        fn_82230300(&tmp60, 1, 0);
+        r = fn_822C7578((void *)(owner->base + 0x40), &tmp80);
+        fn_82230218(r, &tmp80, 0, -1);
+        fn_82230300(&tmp80, 1, 0);
+    }
+    if (owner->extra != 0) {
+        fn_822315A0(owner->extra);
+    }
+}

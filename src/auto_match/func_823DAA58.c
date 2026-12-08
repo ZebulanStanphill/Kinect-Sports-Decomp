@@ -1,197 +1,128 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Player_823DAA58 {
+    int pad0;
+    int pad4;
+    unsigned int best8;
+    int score;
+    int total10;
+    int total14;
+    int pad18;
+    int total1C;
+    int total20;
+    int total24;
+    unsigned int flag28;
+    int total2C;
+    int pad30;
+    int pad34;
+    int total38;
+    int pad3C;
+    int total40;
+    int pad44;
+    int total48;
+    unsigned int best4C;
+    char pad50[0x10];
+    float ratio;
+    int pad64;
+    unsigned int marks[7];
+} Player_823DAA58;
 
-extern int LZCOUNT();
+typedef struct Stats_823DAA58 {
+    char pad0[0x100];
+    unsigned int *counters;
+} Stats_823DAA58;
 
-/* WARNING: Inlined function: __savegprlr_26 */
-
-void fn_823DAA58(double param_1,int param_2,int param_3,int param_4,int param_5,undefined8 param_6,
-                int param_7)
-
+void fn_823DAA58(Player_823DAA58 *players, Stats_823DAA58 *stats, int index, int mode, float time, int flag)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  longlong lVar8;
-  ulonglong uVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  longlong lVar13;
-  undefined4 uStack_3c;
-  
-  if (param_5 == 1) {
-    lVar8 = 0x1cb;
-  }
-  else if (param_5 == 2) {
-    lVar8 = 0x1ea;
-  }
-  else if (param_5 == 3) {
-    lVar8 = 0x209;
-  }
-  else {
-    lVar8 = 0x1ac;
-  }
-  iVar4 = (int)lVar8;
-  iVar10 = (iVar4 + 6) * 4;
-  iVar7 = param_4 * 0x84 + param_2;
-  uVar1 = *(uint *)(((uint)LZCOUNT(param_4) >> 5) * 0x84 + param_2 + 0xc);
-  iVar6 = (iVar4 + 0x1b) * 4;
-  uVar2 = *(uint *)(iVar7 + 0xc);
-  *(int *)(iVar10 + *(int *)(param_3 + 0x100)) = *(int *)(iVar10 + *(int *)(param_3 + 0x100)) + 1;
-  uVar9 = (ulonglong)uVar2 - (ulonglong)uVar1;
-  *(int *)(iVar6 + *(int *)(param_3 + 0x100)) =
-       (int)param_1 + *(int *)(iVar6 + *(int *)(param_3 + 0x100));
-  iVar10 = (int)uVar9;
-  if ((longlong)uVar9 < 1) {
-    iVar6 = (iVar4 + 0x1e) * 4;
-    if ((ulonglong)*(uint *)(iVar6 + *(int *)(param_3 + 0x100)) < (-uVar9 & 0xffffffff)) {
-      *(int *)(iVar6 + *(int *)(param_3 + 0x100)) = (int)-uVar9;
+    Player_823DAA58 *player;
+    int opponentScore;
+    int score;
+    int lead;
+    unsigned int percent;
+    unsigned int count;
+    int i;
+    int base;
+
+    switch (mode) {
+    case 1:
+        base = 0x1cb;
+        break;
+    case 2:
+        base = 0x1ea;
+        break;
+    case 3:
+        base = 0x209;
+        break;
+    default:
+        base = 0x1ac;
+        break;
     }
-  }
-  else {
-    iVar6 = (int)(lVar8 << 2);
-    if ((ulonglong)*(uint *)(iVar6 + *(int *)(param_3 + 0x100)) < (uVar9 & 0xffffffff)) {
-      *(int *)(iVar6 + *(int *)(param_3 + 0x100)) = iVar10;
+
+    opponentScore = players[index == 0].score;
+    player = &players[index];
+    score = player->score;
+    stats->counters[base + 6]++;
+    stats->counters[base + 0x1b] += (int)time;
+    lead = score - opponentScore;
+    if (lead > 0) {
+        if (stats->counters[base] < (unsigned int)lead)
+            stats->counters[base] = lead;
+    } else {
+        if (stats->counters[base + 0x1e] < (unsigned int)-lead)
+            stats->counters[base + 0x1e] = -lead;
     }
-  }
-  iVar6 = (iVar4 + 3) * 4;
-  if ((ulonglong)*(uint *)(iVar6 + *(int *)(param_3 + 0x100)) < (ulonglong)uVar1) {
-    *(uint *)(iVar6 + *(int *)(param_3 + 0x100)) = uVar1;
-  }
-  iVar6 = (iVar4 + 4) * 4;
-  if ((ulonglong)*(uint *)(iVar6 + *(int *)(param_3 + 0x100)) < (ulonglong)uVar2) {
-    *(uint *)(iVar6 + *(int *)(param_3 + 0x100)) = uVar2;
-  }
-  if (uVar1 == 0) {
-    iVar6 = (iVar4 + 7) * 4;
-    *(int *)(iVar6 + *(int *)(param_3 + 0x100)) = *(int *)(iVar6 + *(int *)(param_3 + 0x100)) + 1;
-  }
-  iVar6 = (iVar4 + 10) * 4;
-  iVar12 = (iVar4 + 0xc) * 4;
-  iVar11 = (iVar4 + 0xb) * 4;
-  iVar3 = (iVar4 + 0xe) * 4;
-  *(uint *)(iVar6 + *(int *)(param_3 + 0x100)) = *(int *)(iVar6 + *(int *)(param_3 + 0x100)) + uVar2
-  ;
-  iVar6 = (iVar4 + 0xd) * 4;
-  iVar5 = (iVar4 + 1) * 4;
-  *(int *)(iVar11 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x10) + *(int *)(iVar11 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar12 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x14) + *(int *)(iVar12 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar6 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x20) + *(int *)(iVar6 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar3 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x1c) + *(int *)(iVar3 + *(int *)(param_3 + 0x100));
-  uVar9 = (ulonglong)(*(float *)(iVar7 + 0x60) * 100.0);
-  uStack_3c = (uint)uVar9;
-  if ((*(uint *)(iVar5 + *(int *)(param_3 + 0x100)) < uStack_3c) &&
-     ((ulonglong)*(uint *)(iVar5 + *(int *)(param_3 + 0x100)) != (uVar9 & 0xffffffff))) {
-    *(uint *)(iVar5 + *(int *)(param_3 + 0x100)) = uStack_3c;
-  }
-  iVar6 = (iVar4 + 0xf) * 4;
-  lVar13 = 7;
-  iVar12 = 0;
-  iVar11 = 0;
-  *(int *)(iVar6 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x24) + *(int *)(iVar6 + *(int *)(param_3 + 0x100));
-  do {
-    if (2 < *(uint *)((param_4 * 0x21 + 0x1a + iVar11) * 4 + param_2)) {
-      iVar12 = iVar12 + 1;
+    if (stats->counters[base + 3] < opponentScore)
+        stats->counters[base + 3] = opponentScore;
+    if (stats->counters[base + 4] < score)
+        stats->counters[base + 4] = score;
+    if (opponentScore == 0)
+        stats->counters[base + 7]++;
+    stats->counters[base + 0xa] += score;
+    stats->counters[base + 0xb] += player->total10;
+    stats->counters[base + 0xc] += player->total14;
+    stats->counters[base + 0xd] += player->total20;
+    stats->counters[base + 0xe] += player->total1C;
+    percent = (unsigned int)(player->ratio * 100.0f);
+    if (percent > stats->counters[base + 1] && stats->counters[base + 1] != percent)
+        stats->counters[base + 1] = percent;
+    stats->counters[base + 0xf] += player->total24;
+
+    count = 0;
+    for (i = 0; i < 7; i++) {
+        if (players[index].marks[i] >= 3)
+            count++;
     }
-    iVar11 = iVar11 + 1;
-    lVar13 = lVar13 + -1;
-  } while (lVar13 != 0);
-  if (iVar12 != 0) {
-    iVar6 = (iVar4 + 0x11) * 4;
-    *(int *)(iVar6 + *(int *)(param_3 + 0x100)) =
-         *(int *)(iVar6 + *(int *)(param_3 + 0x100)) + iVar12;
-  }
-  if (param_7 == 0) {
-    if (0 < iVar10) {
-      lVar13 = lVar8 + 0x17;
-LAB_823dace4:
-      iVar10 = (int)(lVar13 << 2);
-      *(int *)(iVar10 + *(int *)(param_3 + 0x100)) =
-           *(int *)(iVar10 + *(int *)(param_3 + 0x100)) + 1;
-      if (*(int *)(iVar7 + 0x28) == 0) goto LAB_823dad54;
-      lVar13 = lVar8 + 0x1d;
-      goto LAB_823dad40;
+    if (count != 0)
+        stats->counters[base + 0x11] += count;
+
+    if (flag == 0) {
+        if (lead > 0) {
+            stats->counters[base + 0x17]++;
+            if (player->flag28 != 0)
+                stats->counters[base + 0x1d]++;
+        } else if (lead < 0) {
+            stats->counters[base + 0x16]++;
+        } else {
+            stats->counters[base + 0x15]++;
+        }
+    } else {
+        if (lead > 0) {
+            stats->counters[base + 0x14]++;
+            if (player->flag28 != 0)
+                stats->counters[base + 0x1d]++;
+        } else if (lead < 0) {
+            stats->counters[base + 0x13]++;
+        } else {
+            stats->counters[base + 0x12]++;
+        }
     }
-    iVar6 = *(int *)(param_3 + 0x100);
-    if (iVar10 < 0) {
-      lVar13 = lVar8 + 0x16;
-    }
-    else {
-      lVar13 = lVar8 + 0x15;
-    }
-  }
-  else {
-    if (0 < iVar10) {
-      lVar13 = lVar8 + 0x14;
-      goto LAB_823dace4;
-    }
-    lVar13 = lVar8 + 0x13;
-    if (-1 < iVar10) {
-      lVar13 = lVar8 + 0x12;
-    }
-LAB_823dad40:
-    iVar6 = *(int *)(param_3 + 0x100);
-  }
-  iVar10 = (int)(lVar13 << 2);
-  *(int *)(iVar10 + iVar6) = *(int *)(iVar10 + iVar6) + 1;
-LAB_823dad54:
-  iVar10 = (iVar4 + 0x19) * 4;
-  iVar6 = (iVar4 + 0x18) * 4;
-  iVar11 = (iVar4 + 8) * 4;
-  iVar12 = (iVar4 + 0x1a) * 4;
-  iVar3 = (iVar4 + 2) * 4;
-  *(int *)(iVar10 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x2c) + *(int *)(iVar10 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar6 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x38) + *(int *)(iVar6 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar11 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x40) + *(int *)(iVar11 + *(int *)(param_3 + 0x100));
-  *(int *)(iVar12 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x48) + *(int *)(iVar12 + *(int *)(param_3 + 0x100));
-  uVar1 = *(uint *)(iVar7 + 0x4c);
-  if ((*(uint *)(iVar3 + *(int *)(param_3 + 0x100)) < uVar1) &&
-     (*(uint *)(iVar3 + *(int *)(param_3 + 0x100)) != uVar1)) {
-    *(uint *)(iVar3 + *(int *)(param_3 + 0x100)) = uVar1;
-  }
-  iVar10 = (iVar4 + 9) * 4;
-  iVar6 = (iVar4 + 5) * 4;
-  *(int *)(iVar10 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 0x4c) + *(int *)(iVar10 + *(int *)(param_3 + 0x100));
-  uVar1 = *(uint *)(iVar7 + 8);
-  if ((*(uint *)(*(int *)(param_3 + 0x100) + iVar6) < uVar1) &&
-     (*(uint *)(*(int *)(param_3 + 0x100) + iVar6) != uVar1)) {
-    *(uint *)(*(int *)(param_3 + 0x100) + iVar6) = uVar1;
-  }
-  iVar10 = (iVar4 + 0x1c) * 4;
-  *(int *)(iVar10 + *(int *)(param_3 + 0x100)) =
-       *(int *)(iVar7 + 8) + *(int *)(iVar10 + *(int *)(param_3 + 0x100));
-  return;
+
+    stats->counters[base + 0x19] += player->total2C;
+    stats->counters[base + 0x18] += player->total38;
+    stats->counters[base + 8] += player->total40;
+    stats->counters[base + 0x1a] += player->total48;
+    if (player->best4C > stats->counters[base + 2] && stats->counters[base + 2] != player->best4C)
+        stats->counters[base + 2] = player->best4C;
+    stats->counters[base + 9] += player->best4C;
+    if (player->best8 > stats->counters[base + 5] && stats->counters[base + 5] != player->best8)
+        stats->counters[base + 5] = player->best8;
+    stats->counters[base + 0x1c] += player->best8;
 }

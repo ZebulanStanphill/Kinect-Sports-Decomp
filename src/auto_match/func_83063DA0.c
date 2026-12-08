@@ -1,98 +1,117 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8265CA60();
-extern int fn_8265CAA0();
-extern int fn_82F68CC0();
-extern int fn_8305C3F0();
-extern int fn_83063A88();
-extern int fn_83065E70();
-extern int fn_830670A8();
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int lbl_8217E698;
+typedef struct Node_83063DA0 {
+    unsigned char data[0x1c];
+    struct Node_83063DA0 *parent; /* 0x1c */
+    struct Node_83063DA0 *left;   /* 0x20 */
+    struct Node_83063DA0 *right;  /* 0x24 */
+    int value;                    /* 0x28 */
+    int index;                    /* 0x2c */
+} Node_83063DA0;
 
+typedef struct Elem_83063DA0 {
+    int hdr[4];
+    unsigned char data[0x1c];       /* 0x10 */
+    struct Elem_83063DA0 *parent;   /* 0x2c */
+    struct Elem_83063DA0 *left;     /* 0x30 */
+    struct Elem_83063DA0 *right;    /* 0x34 */
+    int value;                      /* 0x38 */
+} Elem_83063DA0;
 
-void fn_83063DA0(int param_1,int param_2,int param_3)
+typedef struct Iter_83063DA0 Iter_83063DA0;
 
+typedef struct IterVt_83063DA0 {
+    void *f0;
+    Node_83063DA0 *(*next)(Iter_83063DA0 *, Node_83063DA0 *);
+} IterVt_83063DA0;
+
+struct Iter_83063DA0 {
+    IterVt_83063DA0 *vt;
+    Node_83063DA0 *root;
+    Node_83063DA0 *cur;
+};
+
+typedef struct Src_83063DA0 {
+    int f0;
+    int f4;
+    float f8;
+} Src_83063DA0;
+
+typedef struct Owner_83063DA0 {
+    unsigned char pad[0x24];
+    unsigned char flag;       /* 0x24 */
+    unsigned char pad2[3];
+    void *ctx;                /* 0x28 */
+    Elem_83063DA0 *root;      /* 0x2c */
+    float f30;                /* 0x30 */
+} Owner_83063DA0;
+
+extern IterVt_83063DA0 lbl_8217E698;
+extern void fn_83063A88(Owner_83063DA0 *p);
+extern void *fn_830670A8(void);
+extern Node_83063DA0 *fn_8305C3F0(Src_83063DA0 *src);
+extern Elem_83063DA0 **fn_8265CA60(unsigned int size);
+extern void fn_8265CAA0(void *p);
+extern Elem_83063DA0 *fn_83065E70(void);
+void *memcpy(void *dst, const void *src, unsigned int n);
+
+static __forceinline unsigned char isLeaf_83063DA0(Node_83063DA0 *n)
 {
-  int iVar1;
-  bool bVar2;
-  __int64 lVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  unsigned char **ppuStack_50;
-  int iStack_4c;
-  int iStack_48;
-  
-  fn_83063A88();
-  if (param_3 == 0) {
-    param_3 = fn_830670A8();
-  }
-  *(int *)(param_1 + 0x28) = param_3;
-  *(unsigned int *)(param_1 + 0x30) = *(unsigned int *)(param_2 + 8);
-  iStack_48 = 0;
-  ppuStack_50 = &lbl_8217E698;
-  *(unsigned char *)(param_1 + 0x24) = 1;
-  uVar8 = 0;
-  iStack_4c = fn_8305C3F0(param_2);
-  iStack_48 = iStack_4c;
-  if (iStack_4c != 0) {
-    do {
-      *(int *)(iStack_48 + 0x2c) = (int)uVar8;
-      uVar8 = uVar8 + 1;
-      iStack_48 = (*(int (**)())ppuStack_50[1])(&ppuStack_50,iStack_48);
-    } while (iStack_48 != 0);
-    iStack_48 = 0;
-    if (0x3fffffff < (uVar8 & 0xffffffff)) {
-      lVar3 = -1;
-      goto LAB_83063e5c;
-    }
-  }
-  lVar3 = (uVar8 & 0x3fffffff) << 2;
-LAB_83063e5c:
-  puVar4 = (unsigned int *)fn_8265CA60(lVar3);
-  if (0 < (int)uVar8) {
-    puVar7 = puVar4 + -1;
-    do {
-      uVar5 = fn_83065E70();
-      uVar8 = uVar8 - 1;
-      puVar7 = puVar7 + 1;
-      *puVar7 = uVar5;
-    } while (uVar8 != 0);
-  }
-  iStack_4c = fn_8305C3F0(param_2);
-  iVar6 = iStack_4c;
-  while (iStack_48 = iVar6, iVar6 != 0) {
-    iVar1 = puVar4[*(int *)(iVar6 + 0x2c)];
-    if ((*(int *)(iVar6 + 0x20) != 0) || (bVar2 = true, *(int *)(iVar6 + 0x24) != 0)) {
-      bVar2 = false;
-    }
-    if (!bVar2) {
-      fn_82F68CC0(iVar1 + 0x10,iVar6,0x1c);
-    }
-    if (*(int *)(iVar6 + 0x1c) != 0) {
-      *(unsigned int *)(iVar1 + 0x2c) = puVar4[*(int *)(*(int *)(iVar6 + 0x1c) + 0x2c)];
-    }
-    if (*(int *)(iVar6 + 0x20) != 0) {
-      *(unsigned int *)(iVar1 + 0x30) = puVar4[*(int *)(*(int *)(iVar6 + 0x20) + 0x2c)];
-    }
-    if (*(int *)(iVar6 + 0x24) != 0) {
-      *(unsigned int *)(iVar1 + 0x34) = puVar4[*(int *)(*(int *)(iVar6 + 0x24) + 0x2c)];
-    }
-    *(unsigned int *)(iVar1 + 0x38) = *(unsigned int *)(iVar6 + 0x28);
-    iVar6 = (*(int (**)())ppuStack_50[1])(&ppuStack_50,iStack_48);
-  }
-  *(unsigned int *)(param_1 + 0x2c) = *puVar4;
-  iStack_4c = fn_8305C3F0(param_2);
-  for (iStack_48 = iStack_4c; iStack_48 != 0;
-      iStack_48 = (*(int (**)())ppuStack_50[1])(&ppuStack_50,iStack_48)) {
-    *(unsigned int *)(iStack_48 + 0x2c) = 0;
-  }
-  fn_8265CAA0(puVar4);
-  return;
+    return n->left == 0 && n->right == 0;
 }
 
+void fn_83063DA0(Owner_83063DA0 *self, Src_83063DA0 *src, void *ctx)
+{
+    Iter_83063DA0 it;
+    Elem_83063DA0 **arr;
+    Node_83063DA0 *node;
+    unsigned int size;
+    int count;
+    int i;
+
+    fn_83063A88(self);
+    self->ctx = ctx ? ctx : fn_830670A8();
+    self->f30 = src->f8;
+    it.cur = 0;
+    it.vt = &lbl_8217E698;
+    self->flag = 1;
+    count = 0;
+    for (it.root = it.cur = fn_8305C3F0(src); it.cur != 0;
+         it.cur = it.vt->next(&it, it.cur)) {
+        it.cur->index = count++;
+    }
+    if ((unsigned int)count <= 0x3fffffff) {
+        size = count * 4;
+    } else {
+        size = (unsigned int)-1;
+    }
+    arr = fn_8265CA60(size);
+    for (i = 0; i < count; i++) {
+        arr[i] = fn_83065E70();
+    }
+    node = fn_8305C3F0(src);
+    it.root = node;
+    while (it.cur = node, node != 0) {
+        Elem_83063DA0 *e = arr[node->index];
+        if (!isLeaf_83063DA0(node)) {
+            memcpy(e->data, node, 0x1c);
+        }
+        if (node->parent != 0) {
+            e->parent = arr[node->parent->index];
+        }
+        if (node->left != 0) {
+            e->left = arr[node->left->index];
+        }
+        if (node->right != 0) {
+            e->right = arr[node->right->index];
+        }
+        e->value = node->value;
+        node = it.vt->next(&it, it.cur);
+    }
+    self->root = arr[0];
+    node = fn_8305C3F0(src);
+    it.root = node;
+    while (it.cur = node, node != 0) {
+        node->index = 0;
+        node = it.vt->next(&it, it.cur);
+    }
+    fn_8265CAA0(arr);
+}

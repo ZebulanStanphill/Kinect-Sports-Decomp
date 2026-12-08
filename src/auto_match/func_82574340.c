@@ -1,70 +1,71 @@
-#include "xdk/vectorintrinsics.h"
+// Takes the point (x +0x10, y +0x20, z +0x30) of a node, transforms it by the bone matrix that
+// fn_82532C90 fills when the node has a bone index (+0x02 >= 0) and then by the optional world
+// matrix, each time with w cleared (XMVector3Transform + XMVectorSelect against v77/v67).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82532C90();
-extern float ltcg_pool_0_0f;
+typedef __declspec(align(16)) struct Matrix_82574340 {
+    __vector4 r[4];
+} Matrix_82574340;
 
-void fn_82574340(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, unsigned int mask, unsigned int rotate);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
+
+typedef struct Node_82574340 {
+    char pad0[0x2];
+    short bone;             // 0x02
+    char pad4[0xc];
+    float x;                // 0x10
+    char pad14[0xc];
+    float y;                // 0x20
+    char pad24[0xc];
+    float z;                // 0x30
+} Node_82574340;
+
+void fn_82532C90(Matrix_82574340 *out, int skeleton, int bone);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
+    __vector4 vx, vy, vz, vw;
 
-    r27 = 32;
-    r28 = 16;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r29 = 48;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __lvlx((const void *)(r3), (int)(32));
-    r30 = r4;
-    v9 = __lvlx((const void *)(r3), (int)(16));
-    r4 = r5;
-    v9 = __vrlimi(v9, v0, 0x4, 3);
-    r31 = r6;
-    v0 = __lvlx((const void *)(r3), (int)(48));
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v9 = __vrlimi(v9, v0, 0x3, 2);
-    *(__vector4 *)(r6) = v9;
-    r5 = (unsigned int)(*(const short *)(((char *)(r3) + (2))));
-    if (((int)(r5) < (int)(0))) goto L_825743E8;
-    r3 = ((unsigned int)stack) + (80);
-    fn_82532C90(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (128);
-    r10 = ((unsigned int)stack) + (112);
-    v8 = __vspltw(v9, 0x2);
-    v7 = __vspltw(v9, 0x1);
-    r9 = ((unsigned int)stack) + (96);
-    v11 = __vspltw(v9, 0x0);
-    r8 = ((unsigned int)stack) + (80);
-    v12 = v67;
-    v10 = *(const __vector4 *)(r11);
-    v0 = v77;
-    v13 = *(const __vector4 *)(r10);
-    v9 = __vmaddfp(v13, v8, v10);
-    v10 = *(const __vector4 *)(r9);
-    v10 = __vmaddfp(v7, v10, v9);
-    v13 = *(const __vector4 *)(r8);
-    v13 = __vmaddfp(v11, v13, v10);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(r31) = v12;
-L_825743E8:
-    if (((r30) == (0))) goto L_8257442C;
-    v0 = *(const __vector4 *)(r31);
-    v9 = v67;
-    v12 = *(const __vector4 *)(((const char *)(r30) + (int)(r29)));
-    v6 = __vspltw(v0, 0x2);
-    v11 = *(const __vector4 *)(((const char *)(r30) + (int)(r27)));
-    v7 = __vspltw(v0, 0x1);
-    v10 = *(const __vector4 *)(((const char *)(r30) + (int)(r28)));
-    v8 = __vspltw(v0, 0x0);
-    v13 = *(const __vector4 *)(r30);
-    v0 = v77;
-    v12 = __vmaddfp(v11, v6, v12);
-    v12 = __vmaddfp(v7, v10, v12);
-    v13 = __vmaddfp(v8, v13, v12);
-    v12 = __vsel(v13, v0, v9);
-    *(__vector4 *)(r31) = v12;
-L_8257442C:
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 TransformW0(__vector4 v, Matrix_82574340 m)
+{
+    __vector4 x, y, z, result, zero, mask;
+
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(result, zero, mask);
+}
+
+void fn_82574340(const Node_82574340 *node, const Matrix_82574340 *world, int skeleton, __vector4 *out)
+{
+    Matrix_82574340 boneMatrix;
+
+    *out = VectorSet(node->x, node->y, node->z, 0.0f);
+    if (node->bone >= 0) {
+        fn_82532C90(&boneMatrix, skeleton, node->bone);
+        *out = TransformW0(*out, boneMatrix);
+    }
+    if (world != 0)
+        *out = TransformW0(*out, *world);
 }

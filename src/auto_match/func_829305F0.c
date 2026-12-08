@@ -1,54 +1,53 @@
-#define true 1
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F0C8;
-
-
-int fn_829305F0(int *param_1)
-
+extern char lbl_8202F0C8[];
+struct Node_829305F0;
+typedef struct Vt_829305F0 { int p0; unsigned (*clone)(struct Node_829305F0 *); } Vt_829305F0;
+typedef struct Node_829305F0 {
+    Vt_829305F0 *vt;
+    int kind;
+    unsigned child;
+    struct Node_829305F0 *next;
+    int val;
+} Node_829305F0;
+extern int *fn_82934160(void);
+extern void *fn_829301D0(int, int, int);
+unsigned fn_829305F0(Node_829305F0 *src)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int *piVar3;
-  int aiStack_30 [1];
-  
-  aiStack_30[0] = 0;
-  piVar3 = aiStack_30;
-  while( true ) {
-    if (param_1 == (int *)0x0) {
-      return aiStack_30[0];
+    unsigned head;
+    unsigned *pp;
+    head = 0;
+    pp = &head;
+    while (src != 0) {
+        Node_829305F0 *n;
+        Node_829305F0 *mem;
+        if (src->kind == 1) {
+            mem = fn_829301D0(*fn_82934160(), 0x14, 0x10);
+            if (mem != 0) {
+                mem->vt = (Vt_829305F0 *)lbl_8202F0C8;
+                mem->child = 0;
+                mem->kind = 1;
+                mem->next = 0;
+                mem->val = 0;
+                n = mem;
+            } else {
+                n = 0;
+            }
+            *pp = (unsigned)n;
+            if (n == 0) return head;
+            n->val = src->val;
+            if (src->child != 0) {
+                unsigned r = ((Node_829305F0 *)src->child)->vt->clone((Node_829305F0 *)src->child);
+                ((Node_829305F0 *)*pp)->child = r;
+                if (r == 0) {
+                    *pp = 0;
+                    return head;
+                }
+            }
+            src = src->next;
+            pp = &((Node_829305F0 *)*pp)->next;
+        } else {
+            *pp = src->vt->clone(src);
+            return head;
+        }
     }
-    if (param_1[1] != 1) break;
-    puVar1 = (unsigned int *)fn_82934160();
-    puVar1 = (unsigned int *)fn_829301D0(*puVar1,0x14,0x10);
-    if (puVar1 == (unsigned int *)0x0) {
-      puVar1 = (unsigned int *)0x0;
-    }
-    else {
-      *puVar1 = &lbl_8202F0C8;
-      puVar1[2] = 0;
-      puVar1[1] = 1;
-      puVar1[3] = 0;
-      puVar1[4] = 0;
-    }
-    *piVar3 = (int)puVar1;
-    if (puVar1 == (unsigned int *)0x0) {
-      return aiStack_30[0];
-    }
-    puVar1[4] = param_1[4];
-    if ((int *)param_1[2] != (int *)0x0) {
-      iVar2 = (**(int (***)())(*(int *)param_1[2] + 4))();
-      *(int *)(*piVar3 + 8) = iVar2;
-      if (iVar2 == 0) {
-        *piVar3 = 0;
-        return aiStack_30[0];
-      }
-    }
-    param_1 = (int *)param_1[3];
-    piVar3 = (int *)(*piVar3 + 0xc);
-  }
-  iVar2 = (**(int (***)())(*param_1 + 4))(param_1);
-  *piVar3 = iVar2;
-  return aiStack_30[0];
+    return head;
 }
-

@@ -1,104 +1,152 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Handle_82412040 {
+    int value;
+} Handle_82412040;
 
-extern int fn_82410670();
-extern unsigned char fn_825200A8();
-extern int fn_82536590();
-extern float fn_82539560();
-extern float lbl_82196288;
+typedef struct Source_82412040 Source_82412040;
+typedef struct SourceVtbl_82412040 {
+    void *slots[8];
+    Handle_82412040 *(*GetHandle)(Source_82412040 *self); /* 0x20 */
+} SourceVtbl_82412040;
+struct Source_82412040 {
+    const SourceVtbl_82412040 *vt;
+};
+
+typedef struct SourceRef_82412040 {
+    int unk0;
+    Source_82412040 *source; /* 0x4 */
+} SourceRef_82412040;
+
+typedef struct Actor_82412040 {
+    char pad0[0x8bc];
+    SourceRef_82412040 sourceRef; /* 0x8bc */
+} Actor_82412040;
+
+typedef struct Contact_82412040 {
+    char pad0[0x94];
+    Actor_82412040 *actor; /* 0x94 */
+    char pad98[0xd0 - 0x98];
+} Contact_82412040;
+
+typedef struct Model_82412040 {
+    char pad0[0x380];
+    Contact_82412040 *contactsBegin; /* 0x380 */
+    Contact_82412040 *contactsEnd;   /* 0x384 */
+} Model_82412040;
+
+typedef struct Slot_82412040 {
+    char pad0[0x14];
+    unsigned int level; /* 0x14 */
+    char pad18[0x1ac - 0x18];
+} Slot_82412040;
+
+typedef struct Player_82412040 Player_82412040;
+
+typedef struct Game_82412040 {
+    char pad0[0x730];
+    int soundEnabled; /* 0x730 */
+    char pad734[0xc0c - 0x734];
+    int active; /* 0xc0c */
+    char padC10[0xcb8 - 0xc10];
+    int unkCB8;              /* 0xcb8 */
+    Handle_82412040 handle;  /* 0xcbc */
+    char padCC0[0xd8c - 0xcc0];
+    char sound[4];           /* 0xd8c */
+    char padD90[0x2b20 - 0xd90];
+    Player_82412040 *localPlayer; /* 0x2b20 */
+} Game_82412040;
+
+struct Player_82412040 {
+    Game_82412040 *game;   /* 0x0 */
+    char pad4[0x8 - 0x4];
+    Slot_82412040 *slots;  /* 0x8 */
+    char padC[0x18 - 0xc];
+    int slotIndex;         /* 0x18 */
+};
+
+typedef struct Rules_82412040 {
+    char pad0[0xcc];
+    int resetScore; /* 0xcc */
+    char padD0[0xdc - 0xd0];
+    int resetBonus; /* 0xdc */
+    char padE0[0xec - 0xe0];
+    int useCurve;   /* 0xec */
+    float curve[3]; /* 0xf0 */
+} Rules_82412040;
+
+typedef struct Ball_82412040 {
+    char pad0[0x24];
+    Player_82412040 *player; /* 0x24 */
+    Model_82412040 *model;   /* 0x28 */
+    char pad2C[0x84 - 0x2c];
+    int hit; /* 0x84 */
+    char pad88[0x17c - 0x88];
+    int unk17C; /* 0x17c */
+    char pad180[0x194 - 0x180];
+    int unk194; /* 0x194 */
+    char pad198[0x1b0 - 0x198];
+    int curved;     /* 0x1b0 */
+    float strength; /* 0x1b4 */
+    int bonus;      /* 0x1b8 */
+    char pad1BC[0x274 - 0x1bc];
+    Rules_82412040 *rules; /* 0x274 */
+} Ball_82412040;
+
+extern Handle_82412040 lbl_82196288;
 extern unsigned int lbl_83297698;
+extern unsigned char fn_825200A8(Handle_82412040 *a, Handle_82412040 *b);
+extern float fn_82410670(Ball_82412040 *ball);
+extern float fn_82539560(float x, float a, float b, float c, float d);
+extern void fn_82536590(void *sound, int flags);
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-void fn_82412040(int param_1)
-
+static Handle_82412040 *GetHandle_82412040(SourceRef_82412040 *ref)
 {
-  uint uVar1;
-  undefined4 *puVar2;
-  uchar uVar3;
-  undefined4 uVar4;
-  ulonglong uVar5;
-  int *piVar6;
-  int iVar7;
-  uint uVar8;
-  double dVar9;
-  float fVar10;
-  
-  if (*(int *)(param_1 + 0x84) == 0) {
-    uVar8 = *(uint *)(*(int *)(param_1 + 0x28) + 0x380);
-    uVar1 = *(uint *)(*(int *)(param_1 + 0x28) + 900);
-    if (uVar8 < uVar1) {
-      do {
-        if (*(int *)(uVar8 + 0x94) != 0) {
-          piVar6 = *(int **)(*(int *)(uVar8 + 0x94) + 0x8c0);
-          puVar2 = &lbl_82196288;
-          if (piVar6 != (int *)0x0) {
-            puVar2 = (undefined4 *)(**(code **)(*piVar6 + 0x20))();
-          }
-          if (puVar2 != (undefined4 *)0x0) {
-            uVar5 = ZEXT48(*(int **)(param_1 + 0x24));
-            uVar3 = fn_825200A8(puVar2,(void *)(**(int **)(param_1 + 0x24) + 0xcbc));
-            if (uVar3 != '\0') {
-              iVar7 = *(int *)(param_1 + 0x274);
-              *(undefined4 *)(param_1 + 0x84) = 1;
-              if (*(int *)(iVar7 + 0xcc) != 0) {
-                uVar4 = 0;
-                *(undefined4 *)(param_1 + 0x194) = 0;
-                *(undefined4 *)(param_1 + 0x17c) = 0;
-                dVar9 = (double)fn_82410670(param_1);
-                if ((*(int *)(iVar7 + 0xec) != 0) && ((double)*(float *)(iVar7 + 0xf0) < dVar9)) {
-                  *(undefined4 *)(param_1 + 0x1b0) = 1;
-                  fVar10 = fn_82539560((float)dVar9,*(float *)(iVar7 + 0xf0),1.0,
-                                       *(float *)(iVar7 + 0xf4),*(float *)(iVar7 + 0xf8));
-                  *(float *)(param_1 + 0x1b4) = fVar10;
-                }
-                if (*(int *)(iVar7 + 0xdc) != 0) {
-                  *(undefined4 *)(param_1 + 0x1b8) = uVar4;
-                }
-              }
-              piVar6 = (int *)uVar5;
-              iVar7 = *piVar6;
-              if ((uVar5 & 0xffffffff) != (ulonglong)*(uint *)(iVar7 + 0x2b20)) {
-                return;
-              }
-              if (*(int *)(iVar7 + 0xc0c) == 0) {
-                return;
-              }
-              if (*(int *)(iVar7 + 0xcb8) == 0) {
-                return;
-              }
-              if (*(int *)(iVar7 + 0x730) == 0) {
-                return;
-              }
-              if (*(uint *)(piVar6[6] * 0x1ac + piVar6[2] + 0x14) < lbl_83297698) {
-                return;
-              }
-              fn_82536590(iVar7 + 0xd8c,0);
-              return;
+    if (ref->source != 0)
+        return ref->source->vt->GetHandle(ref->source);
+    return &lbl_82196288;
+}
+
+void fn_82412040(Ball_82412040 *self)
+{
+    Contact_82412040 *it;
+    Contact_82412040 *end;
+    Handle_82412040 *handle;
+    Player_82412040 *player;
+    Game_82412040 *game;
+    Rules_82412040 *rules;
+    float speed;
+
+    if (self->hit != 0)
+        return;
+    it = self->model->contactsBegin;
+    end = self->model->contactsEnd;
+    for (; it < end; it++) {
+        if (it->actor == 0)
+            continue;
+        handle = GetHandle_82412040(&it->actor->sourceRef);
+        if (handle == 0)
+            continue;
+        player = self->player;
+        if (!fn_825200A8(handle, &player->game->handle))
+            continue;
+        rules = self->rules;
+        self->hit = 1;
+        if (rules->resetScore != 0) {
+            self->unk194 = 0;
+            self->unk17C = 0;
+            speed = fn_82410670(self);
+            if (rules->useCurve != 0 && speed > rules->curve[0]) {
+                self->curved = 1;
+                self->strength = fn_82539560(speed, rules->curve[0], 1.0f, rules->curve[1], rules->curve[2]);
             }
-          }
+            if (rules->resetBonus != 0)
+                self->bonus = 0;
         }
-        uVar8 = uVar8 + 0xd0;
-      } while (uVar8 < uVar1);
+        game = player->game;
+        if (player == game->localPlayer && game->active != 0 && game->unkCB8 != 0 &&
+            game->soundEnabled != 0 &&
+            player->slots[player->slotIndex].level >= lbl_83297698) {
+            fn_82536590(game->sound, 0);
+        }
+        return;
     }
-  }
-  return;
 }

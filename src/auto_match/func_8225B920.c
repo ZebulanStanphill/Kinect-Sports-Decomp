@@ -1,28 +1,29 @@
-typedef unsigned char bool;
-extern int fn_82522ED8();
-extern int fn_825231B8();
-extern int XMemCpy();
-extern unsigned int lbl_83265A38;
+typedef struct {
+    int a;
+    int b;
+} Entry_8225B920;
 
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+} Buf_8225B920;
 
-bool fn_8225B920(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4)
+extern void fn_82522ED8(Buf_8225B920 *p);
+extern Buf_8225B920 *fn_825231B8(void);
+extern void XMemCpy(int dst, int src, unsigned int size);
+extern Entry_8225B920 lbl_83265A2C[];
 
+int fn_8225B920(int param_1, int idx, int src, int n)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar2 = (int)((param_2 & 0xffffffff) << 3);
-  bVar1 = *(int *)((int)&lbl_83265A38 + iVar2) <= param_4 << 3;
-  if (bVar1) {
-    iVar3 = fn_825231B8();
-    XMemCpy(*(unsigned int *)(iVar3 + 8),param_3,
-                      ((unsigned __int64)*(unsigned int *)((int)&lbl_83265A38 + iVar2) + 7 & 0xffffffff) >> 3);
-    XMemCpy(*(unsigned int *)
-                       (*(int *)((int)((param_2 + 0x3c & 0xffffffff) << 2) + param_1) + 8),
-                      *(unsigned int *)(iVar3 + 8),*(unsigned int *)(iVar3 + 4));
-    fn_82522ED8(iVar3);
-  }
-  return bVar1;
-}
+    Buf_8225B920 *p;
 
+    if (n * 8 < lbl_83265A2C[idx + 1].b) {
+        return 0;
+    }
+    p = fn_825231B8();
+    XMemCpy(p->f8, src, (unsigned int)(lbl_83265A2C[idx + 1].b + 7) >> 3);
+    XMemCpy(*(int *)(((int *)param_1)[idx + 0x3c] + 8), p->f8, p->f4);
+    fn_82522ED8(p);
+    return 1;
+}

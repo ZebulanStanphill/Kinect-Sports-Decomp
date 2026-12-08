@@ -1,83 +1,97 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+struct Base_82726BA8;
+typedef struct BaseVT_82726BA8 {
+    int pad[2];
+    int (*f8)(struct Base_82726BA8 *);
+} BaseVT_82726BA8;
+typedef struct Base_82726BA8 {
+    BaseVT_82726BA8 *vt;
+} Base_82726BA8;
+typedef struct Target_82726BA8 {
+    char pad[0x18];
+    int f18;
+    int f1c;
+} Target_82726BA8;
+typedef struct Link_82726BA8 {
+    char pad[8];
+    Target_82726BA8 *target;
+} Link_82726BA8;
+typedef struct Obj_82726BA8 {
+    void *vt;
+    char pad0[0xa0 - 4];
+    Link_82726BA8 *fa0;
+    char pad1[0xd0 - 0xa4];
+    int *fd0;
+} Obj_82726BA8;
+typedef struct Item_82726BA8 {
+    char pad0[0x10];
+    Base_82726BA8 base;
+    char pad1[0x30 - 0x14];
+    char f30[0x5c - 0x30];
+    char f5c[4];
+} Item_82726BA8;
+typedef struct Self_82726BA8 {
+    char pad0[8];
+    Base_82726BA8 *base;
+    char pad1[0x18 - 0xc];
+    int val;
+    int count;
+} Self_82726BA8;
+typedef struct Msg_82726BA8 {
+    void *vt;
+    char pad[0x1c];
+} Msg_82726BA8;
 
-extern void fn_8267C488();
-extern int fn_826957D0();
-extern int fn_82696958();
-extern void fn_826FDF58();
-extern void fn_8278B290();
-extern int fn_8278C528();
-extern int fn_8278D3F0();
-extern void fn_82794C90();
-extern void fn_82794D68();
-extern unsigned int lbl_82010C6C;
+extern void *fn_826957D0(Self_82726BA8 *, int);
+extern Item_82726BA8 *fn_82696958(void *, int);
+extern void *fn_8278D3F0(void *, int, void *);
+extern void *fn_8278C528(void *, int, void *);
+extern void fn_82794C90(Target_82726BA8 *, void *);
+extern void fn_82794D68(Target_82726BA8 *, void *);
+extern void fn_826FDF58(void *);
+extern void fn_8278B290(void *);
+extern void fn_8267C488(void *);
+extern char lbl_82010C6C[];
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-void fn_82726BA8(int param_1)
-
+void fn_82726BA8(Self_82726BA8 *self)
 {
-  undefined4 uVar1;
-  int iVar2;
-  bool bVar3;
-  int iVar5;
-  undefined8 uVar4;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
-  undefined **appuStack_80 [8];
-  undefined1 auStack_60 [56];
-  
-  if (*(int **)(param_1 + 8) != (int *)0x0) {
-    iVar5 = (**(code **)(**(int **)(param_1 + 8) + 8))();
-    if (iVar5 == 4) {
-      iVar5 = *(int *)(param_1 + 8) + -0x68;
-      if (*(int *)(param_1 + 8) == 0) {
-        iVar5 = 0;
-      }
-      if ((*(int **)(iVar5 + 0xd0) == (int *)0x0) || (bVar3 = true, **(int **)(iVar5 + 0xd0) == 0))
-      {
-        bVar3 = false;
-      }
-      if ((!bVar3) && (0 < *(int *)(param_1 + 0x1c))) {
-        uVar1 = *(undefined4 *)(param_1 + 0x18);
-        uVar4 = fn_826957D0(param_1,0);
-        iVar6 = fn_82696958(uVar4,uVar1);
-        if ((iVar6 != 0) &&
-           (iVar7 = (**(code **)(*(int *)(iVar6 + 0x10) + 8))(iVar6 + 0x10), iVar7 == 0x1e)) {
-          iVar7 = *(int *)(iVar5 + 0xa0);
-          iVar2 = *(int *)(iVar7 + 8);
-          uVar1 = *(undefined4 *)(iVar2 + 0x18);
-          uVar8 = fn_8278D3F0(auStack_60,*(undefined4 *)(iVar2 + 0x1c),iVar6 + 0x30);
-          fn_82794C90(*(int *)(iVar7 + 8),uVar8);
-          fn_826FDF58(auStack_60);
-          iVar5 = *(int *)(iVar5 + 0xa0);
-          iVar6 = fn_8278C528(appuStack_80,uVar1,iVar6 + 0x5c);
-          fn_82794D68(*(int *)(iVar5 + 8),iVar6);
-          appuStack_80[0] = &lbl_82010C6C;
-          fn_8278B290((int)appuStack_80);
-          fn_8267C488(appuStack_80);
+    if (self->base != 0) {
+        if (self->base->vt->f8(self->base) == 4) {
+            Obj_82726BA8 *o;
+            unsigned char ok;
+            int v;
+            Item_82726BA8 *item;
+            Link_82726BA8 *link;
+            Target_82726BA8 *target;
+            int a;
+            int b;
+            Msg_82726BA8 msg2;
+            char msg1[48];
+
+            if (self->base != 0)
+                o = (Obj_82726BA8 *)((char *)self->base - 0x68);
+            else
+                o = 0;
+            if (o->fd0 == 0 || *o->fd0 == 0)
+                ok = 0;
+            else
+                ok = 1;
+            if (ok == 0 && self->count >= 1) {
+                v = self->val;
+                item = fn_82696958(fn_826957D0(self, 0), v);
+                if (item != 0 && item->base.vt->f8(&item->base) == 0x1e) {
+                    link = o->fa0;
+                    target = link->target;
+                    a = target->f1c;
+                    b = target->f18;
+                    fn_82794C90(link->target, fn_8278D3F0(msg1, a, item->f30));
+                    fn_826FDF58(msg1);
+                    link = o->fa0;
+                    fn_82794D68(link->target, fn_8278C528(&msg2, b, item->f5c));
+                    msg2.vt = lbl_82010C6C;
+                    fn_8278B290(&msg2);
+                    fn_8267C488(&msg2);
+                }
+            }
         }
-      }
     }
-  }
-  return;
 }

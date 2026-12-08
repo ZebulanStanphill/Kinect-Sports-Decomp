@@ -1,38 +1,42 @@
-extern int fn_82698C48();
-extern int fn_826997B0();
+typedef struct Item_82699A08 {
+  char pad[0x14];
+  int key;
+} Item_82699A08;
 
+typedef struct Obj_82699A08 {
+  int items;
+  unsigned int count;
+  int f8;
+  int fc;
+} Obj_82699A08;
 
-unsigned __int64 fn_82699A08(int *param_1,int param_2)
+extern unsigned int fn_82698C48(Obj_82699A08 *, int, unsigned int, int *, void *);
+extern void fn_82698C28(void);
+extern void fn_826997B0(Obj_82699A08 *);
 
+int fn_82699A08(Obj_82699A08 *o, Item_82699A08 *it)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int aiStack_30;
-  
-  iVar1 = *(int *)(param_2 + 0x14);
-  uVar2 = param_1[1];
-  aiStack_30 = iVar1;
-  uVar4 = fn_82698C48(param_1,0,uVar2,&aiStack_30,0xffffffff82698c28);
-  if (uVar4 < uVar2) {
-    iVar6 = uVar4 * 4;
-    iVar3 = *(int *)(*param_1 + iVar6);
-    uVar5 = uVar4;
-    while ((((iVar3 != 0 && (uVar5 = uVar5 + 1, iVar3 != param_2)) &&
-            (iVar1 == *(int *)(iVar3 + 0x14))) && (uVar5 < uVar2))) {
-      iVar6 = iVar6 + 4;
-      uVar4 = uVar4 + 1;
-      iVar3 = *(int *)(iVar6 + *param_1);
+  int key = it->key;
+  unsigned int n = o->count;
+  unsigned int idx;
+  int off;
+  Item_82699A08 *p;
+  int k = key;
+
+  idx = fn_82698C48(o, 0, n, &k, fn_82698C28);
+  if (idx < n) {
+    off = idx * 4;
+    p = *(Item_82699A08 **)(o->items + off);
+    while (p != 0 && p != it && key == p->key && idx + 1 < n) {
+      off = off + 4;
+      idx = idx + 1;
+      p = *(Item_82699A08 **)(off + o->items);
     }
-    if ((uVar4 < uVar2) && (iVar3 == param_2)) {
-      fn_826997B0(param_1);
-      param_1[3] = 0;
+    if (idx < n && p == it) {
+      fn_826997B0(o);
+      o->fc = 0;
       return 1;
     }
   }
   return 0;
 }
-

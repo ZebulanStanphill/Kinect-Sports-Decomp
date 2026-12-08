@@ -1,82 +1,44 @@
-#define NAN(x) ((x) != (x))
-extern unsigned int fStack_18;
-extern unsigned int fStack_1c;
-extern unsigned int fStack_20;
-extern unsigned int fStack_28;
-extern unsigned int fStack_2c;
-extern unsigned int fStack_30;
-extern int fn_823AC278();
-extern unsigned int lbl_821954D8;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831D2C68;
-extern unsigned int lbl_831D2CB8;
-extern unsigned int lbl_831D2CF8;
-extern unsigned int lbl_831D2D38;
+#include <math.h>
 
+typedef struct Object_823AC5D8 {
+    char pad00[0x50];
+    int mode50; /* 0x50 */
+    int mode54; /* 0x54 */
+} Object_823AC5D8;
 
-double fn_823AC5D8(int param_1)
+typedef struct Bounds_823AC5D8 {
+    float minimum[4]; /* 0x00 */
+    float maximum[4]; /* 0x10 */
+} Bounds_823AC5D8;
 
+extern const float lbl_831D2C60[0x3a];
+
+extern void fn_823AC278(Bounds_823AC5D8 *bounds, Object_823AC5D8 *object);
+
+static __forceinline float Max(float a, float b)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  float fStack_30;
-  float fStack_2c;
-  float fStack_28;
-  float fStack_20;
-  float fStack_1c;
-  float fStack_18;
-  
-  if (lbl_831D2C68 == 0) {
-    if (*(int *)(param_1 + 0x50) == 0) {
-      if (*(int *)(param_1 + 0x54) == 0) {
-        dVar4 = (double)lbl_831D2CB8;
-      }
-      else {
-        dVar4 = (double)lbl_831D2CF8;
-      }
-    }
-    else {
-      dVar4 = (double)lbl_831D2D38;
-    }
-  }
-  else {
-    fn_823AC278(&fStack_30);
-    fVar1 = (float)(ABS((double)fStack_30) - ABS((double)fStack_20));
-    fVar2 = (float)(ABS((double)fStack_2c) - ABS((double)fStack_1c));
-    fVar3 = (float)(ABS((double)fStack_28) - ABS((double)fStack_18));
-    dVar6 = ABS((double)fStack_2c);
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((fVar2 < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN(fVar2) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      dVar6 = ABS((double)fStack_1c);
-    }
-    dVar5 = ABS((double)fStack_28);
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((fVar3 < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN(fVar3) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      dVar5 = ABS((double)fStack_18);
-    }
-    dVar4 = ABS((double)fStack_30);
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((fVar1 < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN(fVar1) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      dVar4 = ABS((double)fStack_20);
-    }
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)(((float)(dVar6 - dVar5) < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN((float)(dVar6 - dVar5)) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      dVar6 = dVar5;
-    }
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)(((float)(dVar4 - dVar6) < ltcg_pool_0_0f) << 2) |
-                  (unsigned int)(NAN((float)(dVar4 - dVar6)) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-      dVar4 = dVar6;
-    }
-  }
-  return dVar4;
+    return a - b >= 0.0f ? a : b;
 }
 
+float fn_823AC5D8(Object_823AC5D8 *object)
+{
+    Bounds_823AC5D8 bounds;
+    float x;
+    float y;
+    float z;
+
+    if (*(const int *)&lbl_831D2C60[2] != 0) {
+        fn_823AC278(&bounds, object);
+        x = Max(fabsf(bounds.minimum[0]), fabsf(bounds.maximum[0]));
+        y = Max(fabsf(bounds.minimum[1]), fabsf(bounds.maximum[1]));
+        z = Max(fabsf(bounds.minimum[2]), fabsf(bounds.maximum[2]));
+        return Max(x, Max(y, z));
+    }
+    if (object->mode50 != 0) {
+        return lbl_831D2C60[54];
+    }
+    if (object->mode54 != 0) {
+        return lbl_831D2C60[38];
+    }
+    return lbl_831D2C60[22];
+}

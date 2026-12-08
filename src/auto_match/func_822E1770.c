@@ -1,41 +1,56 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern void fn_822CF300();
-extern int fn_822E13D0();
+extern const float lbl_821917A8[];
+extern float lbl_821CA45C[];
 extern unsigned int lbl_83265A28;
 
-void fn_822E1770(int param_1)
+typedef struct Body_822E1770 {
+    char pad0[0x24];
+    int active; /* 0x24 */
+    char pad28[0x108 - 0x28];
+    float speed; /* 0x108 */
+} Body_822E1770;
 
+typedef struct Info_822E1770 {
+    char pad0[0x54];
+    unsigned int kind; /* 0x54 */
+} Info_822E1770;
+
+typedef struct Actor_822E1770 {
+    char pad0[0x10];
+    Info_822E1770 *info; /* 0x10 */
+    Body_822E1770 *body; /* 0x14 */
+    char pad18[0x48 - 0x18];
+    int counter; /* 0x48 */
+    char pad4c[0x50 - 0x4c];
+    float savedSpeed; /* 0x50 */
+} Actor_822E1770;
+
+extern void fn_822E13D0(Actor_822E1770 *self);
+extern void fn_822CF300(Body_822E1770 *body, int flag);
+
+static __forceinline float rnd(void)
 {
-  fn_822E13D0();
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  if (*(int *)((int)*(void **)(param_1 + 0x14) + 0x24) == 0) {
-    fn_822CF300(*(void **)(param_1 + 0x14),0);
-  }
-  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x108);
-  if (*(int *)(*(int *)(param_1 + 0x10) + 0x54) == 0xb) {
+    union {
+        unsigned int i;
+        float f;
+    } value;
+
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    *(float *)(*(int *)(param_1 + 0x14) + 0x108) =
-         ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) * 1.5 + 1.5;
-  }
-  return;
+    value.i = lbl_83265A28 & 0x7fffff | 0x3f800000;
+    return value.f - lbl_821CA45C[1];
+}
+
+void fn_822E1770(Actor_822E1770 *self)
+{
+    Body_822E1770 *body;
+
+    fn_822E13D0(self);
+    body = self->body;
+    self->counter = 0;
+    if (body->active == 0) {
+        fn_822CF300(body, 0);
+    }
+    self->savedSpeed = self->body->speed;
+    if (self->info->kind == 11) {
+        self->body->speed = rnd() * 1.5f + lbl_821917A8[2];
+    }
 }

@@ -1,92 +1,74 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_823850E0();
-extern float lbl_8218E8E8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, int element);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __VMXGetReg(int n);
 
-void fn_82386098(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, __vector4 v1)
+void *memset(void *, int, unsigned int);
+
+typedef struct Panel_82386098 {
+    int id;           /* 0x0 */
+    float lift;       /* 0x4 */
+    float widthFrom;  /* 0x8 */
+    float widthTo;    /* 0xc */
+    float heightFrom; /* 0x10 */
+    float heightTo;   /* 0x14 */
+    char pad18[0x128];
+} Panel_82386098;
+
+typedef struct Layout_82386098 {
+    char pad0[0x18];
+    float lift; /* 0x18 */
+    char pad1c[0x260];
+    Panel_82386098 panels[1]; /* 0x27c */
+} Layout_82386098;
+
+float fn_823850E0(float scale, int raw);
+
+static __forceinline float Lerp(float from, float to, float t)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v13, v72, v127;
+    return (to - from) * t + from;
+}
 
-    *(double *)((stack + (-56))) = (double)(f29);
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)((int)r4 * (320));
-    f13 = (double)(*(const float *)(((char *)(r3) + (24))));
-    v0 = v72;
-    f12 = f1;
-    r11 = r11 + r3;
-    r10 = ((unsigned int)stack) + (80);
-    r30 = r7;
-    r9 = ((unsigned int)stack) + (112);
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r11) + (640))));
-    r29 = (unsigned int)&lbl_8218E8E8;
-    f0 = (double)(float)(f0 + f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    v127 = __vspltw(v13, 0x0);
-    f10 = (double)(*(const float *)(((char *)(r11) + (652))));
-    v127 = __vmaddfp(v127, v0, v1);
-    f13 = (double)(*(const float *)(((char *)(r11) + (656))));
-    r10 = (unsigned int)&lbl_821954B0;
-    f8 = (double)(float)(f13 - f10);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f11 = (double)(*(const float *)(((char *)(r11) + (644))));
-    r10 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (648))));
-    r11 = r11 + (636);
-    f9 = (double)(float)(f0 - f11);
-    r7 = (unsigned int)&lbl_821CA45C;
-    r31 = r6;
-    r10 = r10 + (40);
-    r7 = (unsigned int)&lbl_821CA45C;
-    r6 = (unsigned int)&lbl_8218E8E8;
-    r4 = r8;
-    f30 = (double)(float)(f8 * f12 + f10);
-    *(__vector4 *)(r9) = v127;
-    f12 = (double)(*(const float *)((stack + (120))));
-    r9 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
-    f0 = (double)(*(const float *)(((char *)(r7) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r6) + (15948))));
-    f1 = (double)(float)(f9 * f1 + f11);
-    r11 = (r9 | r11);
-    f12 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
-    f29 = (f12 >= 0.0) ? f0 : f13;
-    f1 = fn_823850E0(f1, r3);
-    r8 = ((unsigned int)stack) + (112);
-    f13 = (double)(float)(f1 * f0);
-    r10 = ((unsigned int)stack) + (124);
-    f0 = (double)(float)(f30 * f0);
-    r9 = ((unsigned int)stack) + (108);
-    *(float *)((stack + (116))) = (float)(f0);
-    r7 = ((unsigned int)stack) + (96);
-    r11 = 0;
-    *(float *)((stack + (120))) = (float)(f31);
-    *(float *)((stack + (104))) = (float)(f31);
-    f13 = (double)(float)(f13 * f29);
-    *(float *)((stack + (96))) = (float)(f13);
-    f0 = (-f0);
-    *(float *)((stack + (100))) = (float)(f0);
-    *(unsigned int *)((r9)) = (unsigned int)(r11);
-    f0 = (-f13);
-    *(float *)((stack + (112))) = (float)(f0);
-    *(unsigned int *)((r10)) = (unsigned int)(r11);
-    v0 = *(const __vector4 *)(r7);
-    v0 = __vaddfp(v127, v0);
-    v13 = *(const __vector4 *)(r8);
-    v13 = __vaddfp(v127, v13);
-    *(__vector4 *)(r31) = v13;
-    *(__vector4 *)(r30) = v0;
-    f29 = (double)(*(const double *)((stack + (-56))));
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+static __forceinline __vector4 Replicate(float s)
+{
+    return __vspltw(__lvlx(&s, 0), 0);
+}
+
+void fn_82386098(Layout_82386098 *self, int index, float t, __vector4 *cornerA, __vector4 *cornerB, int raw,
+                 __vector4 origin)
+{
+    Panel_82386098 *panel;
+    __vector4 centre;
+    __vector4 up;
+    __vector4 low;
+    __vector4 high;
+    float height;
+    float width;
+    float sign;
+    float halfHeight;
+
+    panel = &self->panels[index];
+    up = __VMXGetReg(72);
+    centre = __vmaddfp(up, Replicate(self->lift + panel->lift), origin);
+    height = Lerp(panel->heightFrom, panel->heightTo, t);
+    width = Lerp(panel->widthFrom, panel->widthTo, t);
+    sign = centre.vector4_f32[2] >= 0.0f ? 1.0f : -1.0f;
+    width = fn_823850E0(width, raw);
+    t = width * 0.5f;
+    halfHeight = height * 0.5f;
+    low.vector4_f32[0] = t * sign;
+    low.vector4_f32[1] = -halfHeight;
+    low.vector4_f32[2] = 0.0f;
+    memset(&low.vector4_f32[3], 0, 4);
+    high.vector4_f32[0] = -(t * sign);
+    high.vector4_f32[1] = halfHeight;
+    high.vector4_f32[2] = 0.0f;
+    memset(&high.vector4_f32[3], 0, 4);
+    *cornerA = __vaddfp(centre, high);
+    *cornerB = __vaddfp(centre, low);
 }

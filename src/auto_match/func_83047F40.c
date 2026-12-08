@@ -1,65 +1,89 @@
-extern int fn_8304D650();
+typedef struct Format_83047F40 {
+    char pad0[0x20];
+    unsigned int f20;        /* 0x20 */
+    unsigned int sampleRate; /* 0x24 */
+} Format_83047F40;
 
+typedef struct Voice_83047F40 {
+    char pad0[0x8];
+    unsigned int flags; /* 0x8 */
+    char padC[0x6c - 0xc];
+    Format_83047F40 *format; /* 0x6c */
+} Voice_83047F40;
 
-void fn_83047F40(int param_1,int *param_2)
+typedef struct Stream_83047F40 {
+    char pad0[0x8];
+    Voice_83047F40 *voice; /* 0x8 */
+    char padC[0x1c - 0xc];
+    unsigned short loops; /* 0x1c */
+    char pad1e[0x28 - 0x1e];
+    unsigned int position;     /* 0x28 */
+    unsigned int loopStart;    /* 0x2c */
+    unsigned int end;          /* 0x30 */
+    unsigned int length;       /* 0x34 */
+    unsigned int start;        /* 0x38 */
+    unsigned short blockAlign; /* 0x3c */
+} Stream_83047F40;
 
+typedef struct Packet_83047F40 {
+    unsigned int position; /* 0x0 */
+    unsigned int rate;     /* 0x4 */
+    char pad8[0x4];
+    unsigned short count;  /* 0xc */
+    unsigned short count2; /* 0xe */
+    char pad10[0x8];
+    unsigned int block; /* 0x18 */
+    char pad1c[0x4];
+    unsigned int blockCount; /* 0x20 */
+    unsigned int f24;        /* 0x24 */
+    char pad28[0x340 - 0x28];
+    int status; /* 0x340 */
+} Packet_83047F40;
+
+extern void fn_8304D650(Stream_83047F40 *stream, Packet_83047F40 *packet, unsigned int block, int flags);
+
+void fn_83047F40(Stream_83047F40 *stream, Packet_83047F40 *packet)
 {
-  unsigned short uVar1;
-  short sVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned short uVar6;
-  int iVar5;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  
-  uVar6 = *(unsigned short *)(param_2 + 3);
-  uVar1 = *(unsigned short *)(param_1 + 0x3c);
-  uVar8 = (unsigned int)uVar6 * (unsigned int)uVar1;
-  iVar5 = *(int *)(*(int *)(param_1 + 8) + 0x6c);
-  uVar3 = *(unsigned int *)(iVar5 + 0x24);
-  if (*(short *)(param_1 + 0x1c) == 1) {
-    iVar7 = *(int *)(param_1 + 0x38) + *(int *)(param_1 + 0x34);
-  }
-  else {
-    iVar7 = *(int *)(param_1 + 0x30);
-  }
-  uVar4 = iVar7 - *(int *)(param_1 + 0x28);
-  if (uVar4 < uVar8) {
-    trapWord(6,(unsigned __int64)uVar1,0);
-    uVar6 = (unsigned short)(uVar4 / uVar1);
-    uVar8 = uVar4;
-  }
-  *param_2 = *(int *)(param_1 + 0x28);
-  *(unsigned short *)(param_2 + 3) = uVar6;
-  *(unsigned short *)((int)param_2 + 0xe) = uVar6;
-  param_2[1] = uVar3 >> 0xe;
-  uVar9 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x28) - (unsigned __int64)*(unsigned int *)(param_1 + 0x38) & 0xffffffff)
-          / (unsigned __int64)*(unsigned short *)(param_1 + 0x3c);
-  trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-  fn_8304D650(param_1,param_2,uVar9,0);
-  if ((*(unsigned int *)(*(int *)(param_1 + 8) + 8) & 0x10000) != 0) {
-    iVar5 = *(int *)(iVar5 + 0x20);
-    param_2[6] = (int)uVar9;
-    param_2[9] = iVar5;
-    trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-    param_2[8] = *(unsigned int *)(param_1 + 0x34) / (unsigned int)*(unsigned short *)(param_1 + 0x3c);
-  }
-  iVar5 = *(int *)(param_1 + 0x28) + uVar8;
-  *(int *)(param_1 + 0x28) = iVar5;
-  if (iVar5 == iVar7) {
-    sVar2 = *(short *)(param_1 + 0x1c);
-    if (sVar2 == 1) {
-      param_2[0xd0] = 0x11;
-      return;
-    }
-    *(unsigned int *)(param_1 + 0x28) = *(unsigned int *)(param_1 + 0x2c);
-    if (sVar2 != 0) {
-      *(short *)(param_1 + 0x1c) = sVar2 + -1;
-    }
-  }
-  param_2[0xd0] = 0x2d;
-  return;
-}
+    int result = 0x2d;
+    unsigned short count = packet->count;
+    unsigned int bytes = count * stream->blockAlign;
+    Format_83047F40 *format = stream->voice->format;
+    unsigned int rate = format->sampleRate >> 14;
+    unsigned int end;
+    unsigned int available;
+    unsigned int block;
 
+    if (stream->loops != 1) {
+        end = stream->end;
+    } else {
+        end = stream->start + stream->length;
+    }
+    available = end - stream->position;
+    if (bytes > available) {
+        count = available / stream->blockAlign;
+        bytes = available;
+    }
+    packet->position = stream->position;
+    packet->count = count;
+    packet->count2 = count;
+    packet->rate = rate;
+    block = (stream->position - stream->start) / stream->blockAlign;
+    fn_8304D650(stream, packet, block, 0);
+    if (stream->voice->flags & 0x10000) {
+        packet->f24 = format->f20;
+        packet->block = block;
+        packet->blockCount = stream->length / stream->blockAlign;
+    }
+    stream->position += bytes;
+    if (stream->position == end) {
+        if (stream->loops != 1) {
+            stream->position = stream->loopStart;
+            if (stream->loops != 0) {
+                stream->loops--;
+            }
+        } else {
+            result = 0x11;
+        }
+    }
+    packet->status = result;
+}

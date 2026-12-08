@@ -1,106 +1,125 @@
-extern unsigned int *auStack_170;
-extern unsigned int *auStack_4c;
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E7C870();
-extern int fn_82EF0F88();
-extern int fn_82EF1830();
-extern int fn_82EF19C0();
-extern int fn_82EF1A70();
-extern int fn_82EF1AA8();
-extern int fn_82EF1CA0();
-extern int fn_82EF27F0();
-extern unsigned int uStack_178;
-extern unsigned int uStack_180;
-extern unsigned int uStack_188;
-extern unsigned int uStack_18c;
-extern unsigned int uStack_190;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
+typedef struct Iface_82E7D348 Iface_82E7D348;
+typedef struct IfaceVt_82E7D348 {
+    void *slot0;
+    void *slot1;
+    unsigned int (*Release)(Iface_82E7D348 *self);
+} IfaceVt_82E7D348;
+struct Iface_82E7D348 {
+    IfaceVt_82E7D348 *vt;
+};
+typedef struct Sink_82E7D348 Sink_82E7D348;
+typedef struct SinkVt_82E7D348 {
+    void *slots[26];
+    int (*Write)(Sink_82E7D348 *self, void *key, void *data, unsigned int size);
+} SinkVt_82E7D348;
+struct Sink_82E7D348 {
+    SinkVt_82E7D348 *vt;
+};
+typedef struct Buf_82E7D348 {
+    int a;
+    void *data;
+    int b;
+    unsigned int size;
+} Buf_82E7D348;
+typedef struct Writer_82E7D348 {
+    char pad[0x124];
+    Buf_82E7D348 buf;
+} Writer_82E7D348;
+extern char lbl_8214C140[];
+extern void fn_82EF19C0(Writer_82E7D348 *w);
+extern void fn_82EF1830(Writer_82E7D348 *w);
+extern int fn_82E7C870(void *src, Iface_82E7D348 **out);
+extern int fn_82EF1CA0(Iface_82E7D348 *p, unsigned int *count);
+extern int fn_82EF1A70(Buf_82E7D348 *b, unsigned int size);
+extern int fn_82EF27F0(Iface_82E7D348 *p, unsigned int i, unsigned __int64 *b, unsigned __int64 *c,
+                       unsigned int *a, void *buf, unsigned int *len);
+extern void fn_82E4FE40(void *p);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern int fn_82EF0F88(Buf_82E7D348 *b, void *data, unsigned int size);
+extern int fn_82EF1AA8(Buf_82E7D348 *b, unsigned __int64 v);
 
-
-__int64 fn_82E7D348(unsigned __int64 param_1,int *param_2)
-
+int fn_82E7D348(void *src, Sink_82E7D348 *sink)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  struct { unsigned int first; unsigned int second; } stack_pair_190;
+    unsigned int count = 0;
+    unsigned int len = 0;
+    unsigned __int64 b = 0;
+    unsigned __int64 c = 0;
+    unsigned int a = 0;
+    Iface_82E7D348 *iface = 0;
+    int hr = 0;
+    void *buf = 0;
+    Writer_82E7D348 w;
+    unsigned int i;
+    int hr2;
+    unsigned int size;
+    Iface_82E7D348 *p;
 
-  unsigned int uStack_188;
-  int *piStack_184;
-  unsigned __int64 uStack_180;
-  unsigned __int64 uStack_178;
-  unsigned char auStack_170 [292];
-  unsigned char auStack_4c [4];
-  unsigned int uStack_48;
-  unsigned int uStack_40;
-  
-  stack_pair_190.second = 0;
-  stack_pair_190.first = 0;
-  uStack_180 = 0;
-  lVar5 = 0;
-  uStack_178 = 0;
-  uVar4 = 0;
-  uStack_188 = 0;
-  piStack_184 = (int *)0x0;
-  fn_82EF19C0(auStack_170);
-  iVar2 = fn_82E7C870(param_1,&piStack_184);
-  piVar1 = piStack_184;
-  if (iVar2 >= 0) {
-    lVar5 = fn_82EF1CA0(piStack_184,&stack_pair_190.second);
-    if (lVar5 >= 0) {
-      lVar5 = fn_82EF1A70(auStack_4c,stack_pair_190.second);
-      if (lVar5 >= 0) {
-        uVar3 = 0;
-        if (stack_pair_190.second != 0) {
-          do {
-            stack_pair_190.first = 0;
-            lVar5 = fn_82EF27F0(piVar1,uVar3,&uStack_180,&uStack_178,&uStack_188,0,&stack_pair_190.first
-                                     );
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            if ((uVar4 & 0xffffffff) != 0) {
-              fn_82E4FE40(uVar4);
-            }
-            lVar5 = ((unsigned __int64)stack_pair_190.first & 0x7fffffff) << 1;
-            if (stack_pair_190.first >= 0x80000000) {
-              lVar5 = -1;
-            }
-            uVar4 = fn_82E50BE8(lVar5,0,0,0,0);
-            if (uVar4 == 0) {
-              lVar5 = -0x7ff8fff2;
-              goto LAB_82e7d51c;
-            }
-            lVar5 = fn_82EF27F0(piVar1,uVar3,&uStack_180,&uStack_178,&uStack_188,uVar4,
-                                      &stack_pair_190.first);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            lVar5 = fn_82EF1A70(auStack_4c,stack_pair_190.first << 1);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            lVar5 = fn_82EF0F88(auStack_4c,uVar4,stack_pair_190.first << 1);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            lVar5 = fn_82EF1AA8(auStack_4c,uStack_178);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            lVar5 = fn_82EF1AA8(auStack_4c,uStack_188);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            lVar5 = fn_82EF1AA8(auStack_4c,uStack_180);
-            if (lVar5 < 0) goto LAB_82e7d51c;
-            uVar3 = uVar3 + 1;
-          } while ((uVar3 & 0xffffffff) < (unsigned __int64)stack_pair_190.second);
-        }
-        lVar5 = (**(int (***)())(*param_2 + 0x68))(param_2,0xffffffff8214c140,uStack_48,uStack_40);
-      }
+    fn_82EF19C0(&w);
+    hr2 = fn_82E7C870(src, &iface);
+    p = iface;
+    if (hr2 < 0) {
+        goto done;
     }
-  }
-LAB_82e7d51c:
-  if (piVar1 != (int *)0x0) {
-    (**(int (***)())(*piVar1 + 8))(piVar1);
-  }
-  if ((uVar4 & 0xffffffff) != 0) {
-    fn_82E4FE40(uVar4);
-  }
-  fn_82EF1830(auStack_170);
-  return lVar5;
+    hr = fn_82EF1CA0(p, &count);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82EF1A70(&w.buf, count);
+    if (hr < 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        len = 0;
+        hr = fn_82EF27F0(p, i, &b, &c, &a, 0, &len);
+        if (hr < 0) {
+            goto done;
+        }
+        if (buf != 0) {
+            fn_82E4FE40(buf);
+        }
+        size = len * 2;
+        if (len > 0x7fffffff) {
+            size = 0xffffffff;
+        }
+        buf = fn_82E50BE8(size, 0, 0, 0, 0);
+        if (buf == 0) {
+            hr = 0x8007000e;
+            goto done;
+        }
+        hr = fn_82EF27F0(p, i, &b, &c, &a, buf, &len);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EF1A70(&w.buf, len * 2);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EF0F88(&w.buf, buf, len * 2);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EF1AA8(&w.buf, c);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EF1AA8(&w.buf, a);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82EF1AA8(&w.buf, b);
+        if (hr < 0) {
+            goto done;
+        }
+    }
+    hr = sink->vt->Write(sink, lbl_8214C140, w.buf.data, w.buf.size);
+done:
+    if (p != 0) {
+        p->vt->Release(p);
+    }
+    if (buf != 0) {
+        fn_82E4FE40(buf);
+    }
+    fn_82EF1830(&w);
+    return hr;
 }
 

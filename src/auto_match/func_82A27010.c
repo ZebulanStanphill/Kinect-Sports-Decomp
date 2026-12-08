@@ -1,84 +1,95 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct ListEntry_82A27010 {
+    struct ListEntry_82A27010 *next; /* 0x0 */
+    struct ListEntry_82A27010 *prev; /* 0x4 */
+} ListEntry_82A27010;
 
-void fn_82A27010(unsigned int r3, unsigned int r4, unsigned int r5)
+/* A free block: the sizes count 16-byte units. */
+typedef struct FreeBlock_82A27010 {
+    unsigned short size;         /* 0x0 */
+    unsigned short previousSize; /* 0x2 */
+    unsigned char segmentIndex;  /* 0x4 */
+    unsigned char flags;         /* 0x5 */
+    unsigned char pad6[2];       /* 0x6 */
+    ListEntry_82A27010 link;     /* 0x8 */
+} FreeBlock_82A27010;
+
+typedef struct Segment_82A27010 {
+    char pad00[0x2c];
+    FreeBlock_82A27010 *lastValidEntry; /* 0x2c */
+} Segment_82A27010;
+
+typedef struct Heap_82A27010 {
+    char pad000[0x30];
+    unsigned int totalFreeSize;         /* 0x030 */
+    char pad034[0x2c];                  /* 0x034 */
+    Segment_82A27010 *segments[0x40];   /* 0x060 */
+    unsigned int freeListsInUse[8];     /* 0x160 */
+    ListEntry_82A27010 freeLists[0x80]; /* 0x180: [0] holds the large blocks, sorted by size */
+} Heap_82A27010;
+
+/* Cuts a run of free space into blocks of at most 0xf000 units and puts each
+   on its free list. */
+void fn_82A27010(Heap_82A27010 *heap, FreeBlock_82A27010 *block, unsigned int freeSize)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned short previousSize;
+    unsigned short size;
+    unsigned char flags;
+    unsigned char segmentIndex;
+    Segment_82A27010 *segment;
+    ListEntry_82A27010 *head;
+    ListEntry_82A27010 *next;
+    ListEntry_82A27010 *prev;
+    ListEntry_82A27010 *entry;
 
-    r31 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
-    r10 = r31;
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (2))));
-    r11 = r11 + r5;
-    r29 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (5))));
-    r10 = r10 + (24);
-    r10 = (r10 << 2);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r3))));
-    *(unsigned int *)(((char *)(r3) + (48))) = (unsigned int)(r11);
-    goto L_82A2712C;
-L_82A27044:
-    if (((r5) <= (61440))) goto L_82A27068;
-    r6 = -4096;
-    if (((r5) != (61441))) goto L_82A2705C;
-    r6 = -4112;
-L_82A2705C:
-    r11 = 0;
-    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r11);
-    goto L_82A27070;
-L_82A27068:
-    r6 = (r5 & 0xFFFFu);
-    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r29);
-L_82A27070:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (5))));
-    r10 = (r6 & 0xFFFFu);
-    *(unsigned short *)(((char *)(r4) + (2))) = (unsigned short)(r7);
-    r11 = (r11 & 0xFFFFFFF8u);
-    *(unsigned char *)(((char *)(r4) + (4))) = (unsigned char)(r31);
-    *(unsigned short *)((r4)) = (unsigned short)(r6);
-    *(unsigned char *)(((char *)(r4) + (5))) = (unsigned char)(r11);
-    if (((r10) >= (128))) goto L_82A270D4;
-    r11 = r10 + (48);
-    r11 = (r11 << 3);
-    r11 = r11 + r3;
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r9) != (r11))) goto L_82A270F8;
-    r9 = (r10 >> 5);
-    r7 = 1;
-    r9 = r9 + (88);
-    r8 = (r10 & 0x1Fu);
-    r9 = (r9 << 2);
-    r8 = (r7 << (r8 & 31));
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r3))));
-    r8 = (r8 | r7);
-    *(unsigned int *)(((const char *)(r9) + (int)(r3))) = (unsigned int)(r8);
-    goto L_82A270F8;
-L_82A270D4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (384))));
-    r9 = r3 + (384);
-    goto L_82A270F0;
-L_82A270E0:
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-8))));
-    if (((r10) <= (r8))) goto L_82A270F8;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-L_82A270F0:
-    if (((r9) != (r11))) goto L_82A270E0;
-L_82A270F8:
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = r4 + (8);
-    r8 = (r10 << 4);
-    *(unsigned int *)(((char *)(r4) + (8))) = (unsigned int)(r11);
-    r7 = r6;
-    r5 = r5 - r10;
-    *(unsigned int *)(((char *)(r4) + (12))) = (unsigned int)(r28);
-    r4 = r8 + r4;
-    *(unsigned int *)((r28)) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    if (((r4) >= (r11))) goto L_82A27140;
-L_82A2712C:
-    if (((r5) != (0))) goto L_82A27044;
-    r11 = (r29 & 0x00000010u);
-    if (((r11) != (0))) goto L_82A27140;
-    *(unsigned short *)(((char *)(r4) + (2))) = (unsigned short)(r7);
-L_82A27140:
-    return;
+    previousSize = block->previousSize;
+    segmentIndex = block->segmentIndex;
+    segment = heap->segments[segmentIndex];
+    flags = block->flags;
+    heap->totalFreeSize += freeSize;
+    while (freeSize != 0) {
+        if (freeSize > 0xf000) {
+            size = 0xf000;
+            if (freeSize == 0xf001) {
+                size -= 0x10;
+            }
+            block->flags = 0;
+        } else {
+            size = (unsigned short)freeSize;
+            block->flags = flags;
+        }
+        block->previousSize = previousSize;
+        block->segmentIndex = segmentIndex;
+        block->size = size;
+        block->flags &= ~7;
+        if (size < 0x80) {
+            next = &heap->freeLists[size];
+            if (next->next == next) {
+                heap->freeListsInUse[size >> 5] |= 1 << (size & 0x1f);
+            }
+        } else {
+            head = &heap->freeLists[0];
+            next = head->next;
+            while (head != next) {
+                if (size <= ((FreeBlock_82A27010 *)((char *)next - 8))->size) {
+                    break;
+                }
+                next = next->next;
+            }
+        }
+        entry = &block->link;
+        prev = next->prev;
+        entry->next = next;
+        entry->prev = prev;
+        prev->next = entry;
+        next->prev = entry;
+        previousSize = size;
+        freeSize -= size;
+        block = block + size;
+        if (block >= segment->lastValidEntry) {
+            return;
+        }
+    }
+    if (!(flags & 0x10)) {
+        block->previousSize = previousSize;
+    }
 }

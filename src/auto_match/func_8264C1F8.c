@@ -1,72 +1,96 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82645110();
+typedef union Flags_8264C1F8 {
+    unsigned char byte;
 
+    struct {
+        unsigned char padding : 2;
+        unsigned char compareTargets : 1;
+        unsigned char useSavedTargets : 1;
+        unsigned char depthActive : 1;
+        unsigned char stencilActive : 1;
+        unsigned char unknown : 1;
+        unsigned char enabled : 1;
+    } bits;
+} Flags_8264C1F8;
 
-void fn_8264C1F8(int param_1,int param_2,int param_3)
+typedef struct TileState_8264C1F8 {
+    char pad0[0x6c];
+    unsigned int flags;
+} TileState_8264C1F8;
 
+typedef struct Device_8264C1F8 {
+    unsigned int pad0[0xc];
+    unsigned int *cursor;
+    unsigned int pad34;
+    unsigned int *limit;
+    unsigned char padx[0x2ab4 - 0x3c];
+    unsigned int predication;
+    unsigned int predicationCount;
+    Flags_8264C1F8 flags;
+    unsigned char pad2abd[0x304b - 0x2abd];
+    unsigned char suspended;
+    unsigned char pad304c[0x3148 - 0x304c];
+    unsigned int targets[5];
+    unsigned char pad315c[0x3254 - 0x315c];
+    unsigned int tile;
+    unsigned int tileCount;
+    unsigned int tiling;
+    unsigned int pad3260[2];
+    unsigned int savedTargets[5];
+    unsigned int pad327c[(0x35a0 - 0x327c) / 4];
+    TileState_8264C1F8 *tileState;
+} Device_8264C1F8;
+
+extern unsigned int *fn_82645110(Device_8264C1F8 *);
+
+void fn_8264C1F8(Device_8264C1F8 *device, unsigned int tile, unsigned int count)
 {
-  unsigned char bVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  unsigned char bVar4;
-  
-  *(unsigned int *)(*(int *)(param_1 + 0x35a0) + 0x6c) = *(unsigned int *)(*(int *)(param_1 + 0x35a0) + 0x6c) | 0x40
-  ;
-  if ((param_2 != 0) || (param_3 != 0)) {
-    *(int *)(param_1 + 0x3254) = param_2;
-    *(unsigned int *)(param_1 + 0x325c) = 1;
-    *(int *)(param_1 + 0x3258) = param_3;
-    *(unsigned char *)(param_1 + 0x2abc) = *(unsigned char *)(param_1 + 0x2abc) & 0xfe;
-    goto LAB_8264c338;
-  }
-  bVar1 = *(unsigned char *)(param_1 + 0x2abc);
-  *(unsigned int *)(param_1 + 0x325c) = 0;
-  if ((((bVar1 & 8) == 0) && ((bVar1 & 4) == 0)) && (*(char *)(param_1 + 0x304b) == '\0')) {
-    if ((bVar1 & 0x10) == 0) {
-      if (((((bVar1 & 0x20) == 0) ||
-           ((*(int *)(param_1 + 0x3268) != *(int *)(param_1 + 0x3148) &&
-            (*(int *)(param_1 + 0x3148) != 0)))) ||
-          ((*(int *)(param_1 + 0x326c) != *(int *)(param_1 + 0x314c) &&
-           (*(int *)(param_1 + 0x314c) != 0)))) ||
-         ((((*(int *)(param_1 + 0x3270) != *(int *)(param_1 + 0x3150) &&
-            (*(int *)(param_1 + 0x3150) != 0)) ||
-           ((*(int *)(param_1 + 0x3274) != *(int *)(param_1 + 0x3154) &&
-            (*(int *)(param_1 + 0x3154) != 0)))) ||
-          ((*(int *)(param_1 + 0x3278) != *(int *)(param_1 + 0x3158) &&
-           (*(int *)(param_1 + 0x3158) != 0)))))) {
-        bVar2 = false;
-      }
-      else {
-        bVar2 = true;
-      }
-    }
-    else {
-      bVar2 = true;
-    }
-    bVar4 = 1;
-    if (!bVar2) goto LAB_8264c300;
-  }
-  else {
-LAB_8264c300:
-    bVar4 = 0;
-  }
-  *(unsigned int *)(param_1 + 0x3258) = 0;
-  *(unsigned char *)(param_1 + 0x2abc) = bVar4 | bVar1 & 0xfe;
-  *(unsigned int *)(param_1 + 0x3254) = 0xffffffff;
-LAB_8264c338:
-  uVar3 = *(unsigned int *)(param_1 + 0x30);
-  *(int *)(param_1 + 0x2ab4) = param_2;
-  *(int *)(param_1 + 0x2ab8) = param_3;
-  if (*(unsigned int *)(param_1 + 0x38) < uVar3) {
-    uVar3 = fn_82645110(param_1);
-  }
-  *(unsigned int *)(uVar3 + 4) = 0xc0006000;
-  *(unsigned int *)(uVar3 + 8) = *(unsigned int *)(param_1 + 0x3254);
-  *(unsigned int *)(uVar3 + 0xc) = 0xc0006100;
-  *(unsigned int *)(uVar3 + 0x10) = *(unsigned int *)(param_1 + 0x3258);
-  *(unsigned int **)(param_1 + 0x30) = (unsigned int *)(uVar3 + 0x10);
-  return;
-}
+    Flags_8264C1F8 flags;
+    unsigned char targetsUnchanged;
+    unsigned int enabled;
+    unsigned int *cursor;
 
+    device->tileState->flags |= 0x40;
+    if (tile != 0 || count != 0) {
+        device->tile = tile;
+        device->tiling = 1;
+        device->tileCount = count;
+        device->flags.byte &= 0xfe;
+    } else {
+        flags = device->flags;
+        device->tiling = 0;
+        if (flags.bits.depthActive == 0 && flags.bits.stencilActive == 0 && device->suspended == 0) {
+            if (flags.bits.useSavedTargets != 0) {
+                targetsUnchanged = 1;
+            } else {
+                targetsUnchanged =
+                    !(flags.bits.compareTargets == 0 ||
+                      (device->savedTargets[0] != device->targets[0] && device->targets[0] != 0) ||
+                      (device->savedTargets[1] != device->targets[1] && device->targets[1] != 0) ||
+                      (device->savedTargets[2] != device->targets[2] && device->targets[2] != 0) ||
+                      (device->savedTargets[3] != device->targets[3] && device->targets[3] != 0) ||
+                      (device->savedTargets[4] != device->targets[4] && device->targets[4] != 0));
+            }
+            enabled = 1;
+            if (!(unsigned char)targetsUnchanged) {
+                enabled = 0;
+            }
+        } else {
+            enabled = 0;
+        }
+        device->tileCount = 0;
+        flags.bits.enabled = enabled;
+        device->flags = flags;
+        device->tile = 0xffffffff;
+    }
+    cursor = device->cursor;
+    device->predication = tile;
+    device->predicationCount = count;
+    if (cursor > device->limit) {
+        cursor = fn_82645110(device);
+    }
+    *++cursor = 0xc0006000;
+    *++cursor = device->tile;
+    *++cursor = 0xc0006100;
+    *++cursor = device->tileCount;
+    device->cursor = cursor;
+}

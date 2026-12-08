@@ -1,57 +1,80 @@
-extern int fn_822B83D0();
-extern int fn_825200A8();
-extern int fn_8255FD70();
-extern int fn_8265CA20();
-extern unsigned int lbl_821CA460;
+typedef union Bits_822FB3B8 {
+    unsigned int u;
+    float f;
+} Bits_822FB3B8;
+
+typedef struct Clip_822FB3B8 {
+    char pad00[0x40];
+    unsigned int id;            /* 0x40 */
+} Clip_822FB3B8;
+
+typedef struct ClipList_822FB3B8 {
+    Clip_822FB3B8 **begin;      /* 0x00 */
+    Clip_822FB3B8 **end;        /* 0x04 */
+} ClipList_822FB3B8;
+
+typedef struct String_822FB3B8 {
+    union {
+        char buffer[16];
+        char *pointer;
+    } text;                     /* 0x00 */
+    unsigned int size;          /* 0x10 */
+    unsigned int reserved;      /* 0x14 */
+} String_822FB3B8;
+
+typedef struct Player_822FB3B8 {
+    char pad00[0x54];
+    void *target;               /* 0x54 */
+    void **library;             /* 0x58 */
+    String_822FB3B8 name;       /* 0x5c */
+    char pad74[0x94 - 0x74];
+    int elapsed;                /* 0x94 */
+    unsigned int current;       /* 0x98 */
+} Player_822FB3B8;
+
 extern unsigned int lbl_83265A28;
-extern unsigned int uStack_40;
+extern float lbl_821CA45C[];
+extern void fn_8255FD70(ClipList_822FB3B8 *out, void *library, const char *name);
+extern int fn_825200A8(unsigned int *slot, unsigned int *candidate);
+extern void fn_822B83D0(void *target, Clip_822FB3B8 *clip);
+extern void fn_8265CA20(void *p);
 
-
-void fn_822FB3B8(int param_1)
-
+static __forceinline const char *CStr(const String_822FB3B8 *s)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int *puVar6;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  double dVar10;
-  double dVar11;
-  unsigned __int64 uStack_40;
-  
-  puVar6 = (unsigned int *)(param_1 + 0x5c);
-  if (0xf < *(unsigned int *)(param_1 + 0x70)) {
-    puVar6 = (unsigned int *)*puVar6;
-  }
-  fn_8255FD70(&uStack_40,**(unsigned int **)(param_1 + 0x58),puVar6);
-  uVar5 = 0xffffffff83260000;
-  uVar8 = (unsigned __int64)lbl_83265A28;
-  iVar3 = (((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF);
-  uVar2 = (((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF) - (((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) >> 2;
-  dVar11 = (double)(__int64)(int)uVar2;
-  dVar10 = (double)lbl_821CA460;
-  do {
-    uVar8 = (__int64)(int)uVar8 * 0x19660d + 0x3c6ef35f;
-    *(unsigned int *)((int)uVar5 + 0x5a28) = (unsigned int)uVar8;
-    iVar4 = (int)((double)(float)((double)(float)((unsigned int)uVar8 & 0x7fffff | 0x3f800000) - dVar10) *
-                 dVar11);
-    uStack_40 = (__int64)iVar4;
-    uVar7 = (unsigned __int64)*(unsigned int *)(iVar4 * 4 + iVar3);
-    lVar9 = uVar7 + 0x40;
-    iVar4 = fn_825200A8((unsigned int *)(param_1 + 0x98),lVar9);
-    if (iVar4 == 0) break;
-  } while (1 < uVar2);
-  fn_822B83D0(*(unsigned int *)(param_1 + 0x54),uVar7);
-  uVar1 = *(unsigned int *)lVar9;
-  *(unsigned int *)(param_1 + 0x94) = 0;
-  *(unsigned int *)(param_1 + 0x98) = uVar1;
-  if (iVar3 != 0) {
-    fn_8265CA20(iVar3);
-  }
-  return;
+    return s->reserved < 16 ? s->text.buffer : s->text.pointer;
 }
 
+void fn_822FB3B8(Player_822FB3B8 *self)
+{
+    Clip_822FB3B8 **clips;
+    Clip_822FB3B8 *clip;
+    unsigned int count;
+    unsigned int id;
+    float range;
+
+    {
+        ClipList_822FB3B8 list;
+
+        void **library = self->library;
+
+        fn_8255FD70(&list, *library, CStr(&self->name));
+        clips = list.begin;
+        count = list.end - list.begin;
+    }
+    range = (float)(int)count;
+    do {
+        Bits_822FB3B8 r;
+
+        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+        r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+        clip = clips[(int)((r.f - lbl_821CA45C[1]) * range)];
+        if (fn_825200A8(&self->current, &clip->id) == 0)
+            break;
+    } while (count > 1);
+    fn_822B83D0(self->target, clip);
+    id = clip->id;
+    self->elapsed = 0;
+    self->current = id;
+    if (clips != 0)
+        fn_8265CA20(clips);
+}

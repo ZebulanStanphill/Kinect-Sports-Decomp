@@ -1,45 +1,67 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
-extern int fn_82ABE190();
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+extern unsigned char fn_82ABE190(unsigned *);
 
-
-unsigned __int64 fn_82AC89B0(int *param_1,unsigned int param_2)
-
+int fn_82AC89B0(unsigned **param_1, unsigned param_2)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  char cVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  puVar1 = (unsigned int *)*param_1;
-  do {
-    if (puVar1 == (unsigned int *)0x0) {
-      return 0;
-    }
-    cVar3 = fn_82ABE190(puVar1);
-    if (cVar3 != '\0') {
-      uVar2 = *puVar1;
-      uVar6 = uVar2 >> 0xd & 0xfff;
-      if ((((uVar6 ^ param_2) & 0xfffffff0) == 0) && ((uVar6 & param_2 & 0xf) != 0)) {
-        uVar6 = uVar2 >> 0x19 & 7;
-        uVar4 = 0;
-        uVar7 = 0;
-        if (uVar6 != 0) {
-          uVar5 = 0;
+  unsigned *p;
+  unsigned w;
+  unsigned m;
+  unsigned n;
+  unsigned i;
+  unsigned s;
+  unsigned bits;
+  int ok;
+
+  p = *param_1;
+  for (;;) {
+    if (p != 0) ok = 1; else ok = 0;
+    if (!ok) break;
+    if (fn_82ABE190(p) != 0) {
+      w = *p;
+      m = w >> 0xd & 0xfff;
+      if ((((m ^ param_2) & 0xfffffff0) == 0) && ((m & param_2 & 0xf) != 0)) {
+        n = w >> 0x19 & 7;
+        bits = 0;
+        i = 0;
+        if (n != 0) {
+          s = 0;
           do {
-            uVar7 = uVar7 + 1;
-            uVar4 = 1 << ((uVar2 >> 5 & 0xff) >> (uVar5 & 0x3f) & 3) | uVar4;
-            uVar5 = uVar5 + 2;
-          } while (uVar7 < uVar6);
+            i = i + 1;
+            bits = 1 << ((unsigned char)(w >> 5) >> s & 3) | bits;
+            s = s + 2;
+          } while (i < n);
         }
-        if ((uVar4 & param_2 & 0xf) != 0) {
+        if ((bits & param_2 & 0xf) != 0) {
           return 1;
         }
       }
     }
-    puVar1 = (unsigned int *)puVar1[1];
-  } while( true );
+    p = (unsigned *)p[1];
+  }
+  return 0;
 }
-

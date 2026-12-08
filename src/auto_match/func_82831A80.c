@@ -1,61 +1,76 @@
-extern int fn_828184A8();
-extern int fn_82820EF8();
-extern int fn_828252D0();
-extern int fn_82827750();
-extern int fn_82F672D8();
-extern int fwrite();
+#include <stdio.h>
+#include <string.h>
 
+extern void *fn_828252D0(unsigned int size);
+extern void fn_82820EF8(void *value, unsigned int size);
+extern unsigned int fn_828184A8(const char *data, unsigned int length);
+extern unsigned char fn_82827750(void *file);
 
-__int64 fn_82831A80(int param_1,unsigned __int64 param_2)
+typedef struct Entry_82831A80 {
+    char data[32];
+} Entry_82831A80;
 
+typedef struct EntryVector_82831A80 {
+    Entry_82831A80 *begin;
+    Entry_82831A80 *end;
+} EntryVector_82831A80;
+
+typedef struct NameVector_82831A80 {
+    char **begin;
+    char **end;
+} NameVector_82831A80;
+
+typedef struct Header_82831A80 {
+    char magic[4];
+    char version[16];
+    unsigned int checksum;
+    unsigned __int64 timestamp;
+    int entryCount;
+    unsigned int nameCount;
+    int namesSize;
+    char pad2c[0x38 - 0x2C];
+} Header_82831A80;
+
+/* The 64-bit timestamp sits at offset 0x14, so the owner is 4-byte packed. */
+#pragma pack(push, 4)
+typedef struct SaveFile_82831A80 {
+    char pad0[0x14];
+    unsigned __int64 timestamp;
+    char pad1c[0x80 - 0x1C];
+    Header_82831A80 header;
+    char padB8[0x388 - 0xB8];
+    EntryVector_82831A80 *entries;
+    char pad38c[0x3BC - 0x38C];
+    NameVector_82831A80 *names;
+    char pad3c0[0x3C4 - 0x3C0];
+    int *nameLengths;
+} SaveFile_82831A80;
+#pragma pack(pop)
+
+/* Fills in and writes the save file header; returns non-zero on failure. */
+int fn_82831A80(SaveFile_82831A80 *save, FILE *stream)
 {
-  char *pcVar1;
-  unsigned int uVar3;
-  char cVar4;
-  __int64 lVar2;
-  unsigned int uVar5;
-  char *pcVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  
-  iVar9 = param_1 + 0x80;
-  fn_82F672D8(iVar9,0xffffffff8201f094,4);
-  fn_82F672D8(param_1 + 0x84,0xffffffff8201f09c,0x10);
-  *(unsigned int *)(param_1 + 0x94) = 0;
-  *(int *)(param_1 + 0xa0) = (*(int **)(param_1 + 0x388))[1] - **(int **)(param_1 + 0x388) >> 5;
-  uVar5 = (*(int **)(param_1 + 0x3bc))[1] - **(int **)(param_1 + 0x3bc) >> 2;
-  *(unsigned int *)(param_1 + 0xa8) = 0;
-  *(unsigned int *)(param_1 + 0xa4) = uVar5;
-  if (*(int *)(param_1 + 0x3c4) == 0) {
-    uVar3 = fn_828252D0(((unsigned __int64)uVar5 & 0x3fffffff) << 2);
-    *(unsigned int *)(param_1 + 0x3c4) = uVar3;
-  }
-  uVar5 = 0;
-  if (*(int *)(param_1 + 0xa4) != 0) {
-    iVar8 = 0;
-    do {
-      pcVar1 = *(char **)(**(int **)(param_1 + 0x3bc) + iVar8);
-      pcVar6 = pcVar1;
-      do {
-        cVar4 = *pcVar6;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar4 != '\0');
-      iVar7 = (int)pcVar6 - (int)pcVar1;
-      uVar5 = uVar5 + 1;
-      *(int *)(*(int *)(param_1 + 0x3c4) + iVar8) = iVar7;
-      iVar8 = iVar8 + 4;
-      *(int *)(param_1 + 0xa8) = iVar7 + *(int *)(param_1 + 0xa8);
-    } while (uVar5 < *(unsigned int *)(param_1 + 0xa4));
-  }
-  *(unsigned __int64 *)(param_1 + 0x98) = *(unsigned __int64 *)(param_1 + 0x14);
-  cVar4 = fn_82827750(param_1);
-  if (cVar4 != '\0') {
-    fn_82820EF8(param_1 + 0x98,4);
-  }
-  uVar3 = fn_828184A8(iVar9,0x38);
-  *(unsigned int *)(param_1 + 0x94) = uVar3;
-  lVar2 = fwrite(iVar9,0x38,1,param_2);
-  return (lVar2 + -1) - (lVar2 + -2 + (unsigned __int64)(lVar2 + -1 == 0));
-}
+    unsigned int i;
 
+    strncpy(save->header.magic, "SAFF", 4);
+    strncpy(save->header.version, "08.11.07.0040", 16);
+    save->header.checksum = 0;
+    save->header.entryCount = save->entries->end - save->entries->begin;
+    save->header.nameCount = save->names->end - save->names->begin;
+    save->header.namesSize = 0;
+    if (save->nameLengths == 0) {
+        save->nameLengths = (int *)fn_828252D0(save->header.nameCount * sizeof(int));
+    }
+    for (i = 0; i < save->header.nameCount; i++) {
+        int length = strlen(save->names->begin[i]) + 1;
+
+        save->nameLengths[i] = length;
+        save->header.namesSize += length;
+    }
+    save->header.timestamp = save->timestamp;
+    if (fn_82827750(save)) {
+        fn_82820EF8(&save->header.timestamp, 4);
+    }
+    save->header.checksum = fn_828184A8((const char *)&save->header, sizeof(Header_82831A80));
+    return fwrite(&save->header, sizeof(Header_82831A80), 1, stream) != 1;
+}

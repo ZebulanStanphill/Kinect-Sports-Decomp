@@ -1,96 +1,123 @@
-extern int fn_82643D58();
+typedef struct Device_82643E10 {
+    char pad00[0x30];
+    unsigned int start;     /* 0x0030 */
+    unsigned int nextStart; /* 0x0034 */
+    char pad38[0x2a86];
+    unsigned char flags; /* 0x2abe */
+    char pad2abf[0x9a1];
+    unsigned int limit;      /* 0x3460 */
+    unsigned int limitEpoch; /* 0x3464 */
+    char pad3468[0x6a4];
+    unsigned int base;       /* 0x3b0c */
+    unsigned int end;        /* 0x3b10 */
+    unsigned int preferred;  /* 0x3b14 */
+    unsigned int cursor;     /* 0x3b18 */
+    unsigned int epoch;      /* 0x3b1c */
+    unsigned int wrapCursor; /* 0x3b20 */
+    unsigned int wrapEnd;    /* 0x3b24 */
+    char pad3b28[4];
+    unsigned int wrapLimit; /* 0x3b2c */
+} Device_82643E10;
 
+extern void fn_82643D58(Device_82643E10 *self, unsigned int minimum, unsigned int position);
 
-unsigned __int64 fn_82643E10(int param_1,unsigned __int64 param_2,unsigned int *param_3,__int64 param_4)
-
+unsigned int fn_82643E10(Device_82643E10 *self, unsigned int flags, unsigned int *size,
+                         unsigned int alignment)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  
-  uVar4 = (unsigned __int64)(*param_3 >> 2);
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3b18);
-  if ((param_2 & 1) == 0) {
-    if (uVar6 == 0) {
-      uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30) + 4;
-    }
-    uVar6 = uVar6 + 0x1f & 0xffffffe0;
-    if (uVar4 == 0) {
-      uVar4 = 0x38;
-    }
-    uVar3 = (unsigned __int64)(*(unsigned int *)(param_1 + 0x3b14) >> 2);
-    if (uVar3 < uVar4) {
-      uVar3 = uVar4;
-    }
-    uVar8 = uVar3 * 4 + uVar6;
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 0x3b10) < (uVar8 & 0xffffffff)) {
-      uVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3b10);
-    }
-    uVar7 = (unsigned __int64)((int)uVar8 - (int)uVar6 >> 2);
-    uVar5 = (int)((~uVar7 & 0xffffffff) >> 0x1f) + (unsigned int)(uVar4 <= uVar7) & 1;
-    if (*(unsigned int *)(param_1 + 0x3b2c) <
-        (unsigned int)(((int)(*(unsigned int *)(param_1 + 0x3b20) - *(int *)(param_1 + 0x3b0c)) >> 2) << 2)) {
-      uVar5 = 1;
-    }
-    if (uVar5 != 0) {
-      uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3b20) + 0x1f & 0xffffffe0;
-      *(int *)(param_1 + 0x3b20) = *(int *)(param_1 + 0x3b0c);
-      *(int *)(param_1 + 0x3b1c) = *(int *)(param_1 + 0x3b1c) + 1;
-      uVar8 = uVar3 * 4 + uVar6;
-      *(unsigned char *)(param_1 + 0x2abe) = *(unsigned char *)(param_1 + 0x2abe) | 4;
-    }
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3460);
-    if (uVar3 != 0) {
-      iVar1 = *(int *)(param_1 + 0x3464);
-      iVar2 = *(int *)(param_1 + 0x3b1c);
-      if ((iVar1 - iVar2 == -1) || ((iVar1 == iVar2 && (uVar3 < (uVar8 & 0xffffffff))))) {
-        if (iVar2 != iVar1) {
-          return 0;
-        }
-        uVar8 = uVar3;
-        if ((int)(*(unsigned int *)(param_1 + 0x3460) - (int)uVar6) >> 2 < (int)uVar4) {
-          return 0;
-        }
-      }
-    }
-    fn_82643D58(param_1,uVar8,*(unsigned int *)(param_1 + 0x3b1c));
-    *param_3 = ((int)uVar8 - (int)uVar6 >> 2) << 2;
-    return uVar6;
-  }
-  if (uVar6 == 0) {
-    uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x34) + 0x44;
-  }
-  uVar5 = *(unsigned int *)(param_1 + 0x3b1c);
-  uVar3 = (unsigned __int64)uVar5;
-  uVar8 = (uVar6 + param_4) - 1 & ~(param_4 - 1U);
-  uVar6 = uVar4 * 4 + uVar8;
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 0x3b10) < (uVar6 & 0xffffffff)) {
-    uVar8 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x3b20) + param_4) - 1 & ~(param_4 - 1U);
-    uVar6 = uVar4 * 4 + uVar8;
-    if ((((unsigned __int64)*(unsigned int *)(param_1 + 0x3460) == 0) ||
-        ((*(unsigned int *)(param_1 + 0x3464) != uVar5 &&
-         ((*(unsigned int *)(param_1 + 0x3464) - uVar5 != 1 ||
-          ((uVar6 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(param_1 + 0x3460))))))) &&
-       ((uVar6 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(param_1 + 0x3b24))) {
-      uVar3 = uVar3 + 1;
-      *(int *)(param_1 + 0x3b20) = (int)uVar6;
-      goto LAB_82643f04;
-    }
-  }
-  else if (((unsigned __int64)*(unsigned int *)(param_1 + 0x3460) == 0) ||
-          ((*(unsigned int *)(param_1 + 0x3464) - uVar5 != -1 &&
-           ((*(unsigned int *)(param_1 + 0x3464) != uVar5 ||
-            ((uVar6 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(param_1 + 0x3460))))))) {
-    *(int *)(param_1 + 0x3b18) = (int)uVar6;
-LAB_82643f04:
-    fn_82643D58(param_1,uVar6,uVar3);
-    return uVar8;
-  }
-  return 0;
-}
+    unsigned int words = *size >> 2;
+    unsigned int start;
+    unsigned int end;
+    unsigned int epoch;
+    unsigned int limit;
+    int delta;
+    unsigned int limitEpoch;
 
+    if (flags & 1) {
+        start = self->cursor;
+        if (start == 0) {
+            start = self->nextStart + 0x44;
+        }
+        start += alignment;
+        epoch = self->epoch;
+        start = (start - 1) & ~(alignment - 1);
+        end = start + words * 4;
+        if (end <= self->end) {
+            limit = self->limit;
+            if (limit != 0) {
+                delta = self->limitEpoch - epoch;
+                if (delta == -1 || (delta == 0 && limit < end)) {
+                    return 0;
+                }
+            }
+            self->cursor = end;
+        } else {
+            start = (self->wrapCursor + alignment - 1) & ~(alignment - 1);
+            limit = self->limit;
+            end = start + words * 4;
+            if (limit != 0) {
+                delta = self->limitEpoch - epoch - 1;
+                if (delta == -1 || (delta == 0 && limit < end)) {
+                    return 0;
+                }
+            }
+            if (end > self->wrapEnd) {
+                return 0;
+            }
+            ++epoch;
+            self->wrapCursor = end;
+        }
+        fn_82643D58(self, end, epoch);
+        return start;
+    } else {
+        unsigned int preferred;
+        unsigned int base;
+        unsigned int wrapCursor;
+        int wrap;
+
+        start = self->cursor;
+        if (start == 0) {
+            start = self->start + 4;
+        }
+        start = (start + 31) & ~31u;
+        if (words == 0) {
+            words = 56;
+        }
+        preferred = self->preferred >> 2;
+        if (words > preferred) {
+            preferred = words;
+        }
+        end = start + preferred * 4;
+        if (end > self->end) {
+            end = self->end;
+        }
+
+        base = self->base;
+        wrapCursor = self->wrapCursor;
+        wrap = ((int)(end - start) >> 2) < (int)words;
+        if ((unsigned int)(((int)(wrapCursor - base) >> 2) * 4) > self->wrapLimit) {
+            wrap = 1;
+        }
+        if (wrap) {
+            start = (wrapCursor + 31) & ~31u;
+            self->wrapCursor = base;
+            ++self->epoch;
+            end = start + preferred * 4;
+            self->flags |= 4;
+        }
+        limit = self->limit;
+        if (limit != 0) {
+            limitEpoch = self->limitEpoch;
+            epoch = self->epoch;
+            delta = limitEpoch - epoch;
+            if (delta == -1 || (delta == 0 && limit < end)) {
+                end = limit;
+                if (epoch != limitEpoch || ((int)(end - start) >> 2) < (int)words) {
+                    return 0;
+                }
+            }
+        }
+        fn_82643D58(self, end, self->epoch);
+        *size = ((int)(end - start) >> 2) * 4;
+        return start;
+    }
+}

@@ -1,23 +1,30 @@
-extern unsigned int *auStack_80;
-extern int fn_82D1EB20();
-extern int fn_82D2D400();
+typedef struct Node_82D25C48 {
+    int pad0[2];
+    int a;
+    int b;
+    int c;
+    int z0;
+    int z1;
+    int z2;
+    int sub[4];
+    int index;
+} Node_82D25C48;
 
+extern Node_82D25C48 *fn_82D2D400(int pool, void *buffer);
+extern void fn_82D1EB20(int self, int a, int b, int c, int *out, int flag);
 
-int fn_82D25C48(__int64 param_1,__int64 param_2,__int64 param_3,__int64 param_4)
-
+Node_82D25C48 *fn_82D25C48(int self, int a, int b, int c)
 {
-  int iVar1;
-  unsigned char auStack_80 [80];
-  
-  iVar1 = fn_82D2D400(param_1 + 0x20,auStack_80);
-  *(unsigned int *)(iVar1 + 0x30) = 0xffffffff;
-  *(unsigned int *)(iVar1 + 0x14) = 0;
-  *(unsigned int *)(iVar1 + 0x18) = 0;
-  *(unsigned int *)(iVar1 + 0x1c) = 0;
-  *(int *)(iVar1 + 8) = (int)param_2;
-  *(int *)(iVar1 + 0xc) = (int)param_3;
-  *(int *)(iVar1 + 0x10) = (int)param_4;
-  fn_82D1EB20(param_1,param_2 + 0x10,param_3 + 0x10,param_4 + 0x10,iVar1 + 0x20,1);
-  return iVar1;
-}
+    unsigned char buffer[80];
+    Node_82D25C48 *node = fn_82D2D400(self + 0x20, buffer);
 
+    node->index = -1;
+    node->z0 = 0;
+    node->z1 = 0;
+    node->z2 = 0;
+    node->a = a;
+    node->b = b;
+    node->c = c;
+    fn_82D1EB20(self, a + 0x10, b + 0x10, c + 0x10, node->sub, 1);
+    return node;
+}

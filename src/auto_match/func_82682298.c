@@ -1,115 +1,143 @@
-extern int fn_8267BE38();
-extern int fn_82681F28();
-extern int fn_82681F88();
-extern int fn_826820F0();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Item_82682298 Item_82682298;
+typedef struct Vt_82682298 { void (*f0)(Item_82682298 *, int); void (*f4)(Item_82682298 *); } Vt_82682298;
+struct Item_82682298 { Vt_82682298 *vt; unsigned int pad4; unsigned int state; int key; };
+typedef struct Node_82682298 { Vt_82682298 *vt; struct Node_82682298 *next; } Node_82682298;
+typedef struct Out_82682298 { unsigned int a; unsigned int b; } Out_82682298;
+typedef struct Obj_82682298 {
+  unsigned int count;
+  int pad4[2];
+  Item_82682298 ***pages;
+  int mark;
+  Node_82682298 *list;
+  unsigned char flagb;
+} Obj_82682298;
+extern void fn_8267BE38(void *);
+extern void fn_82681F28(Obj_82682298 *, unsigned int);
+extern void fn_82681F88(Item_82682298 *);
+extern void fn_826820F0(Item_82682298 *);
 
-
-unsigned __int64 fn_82682298(unsigned int *param_1,unsigned int *param_2)
-
+static __forceinline Item_82682298 **slot_82682298(Obj_82682298 *o, unsigned int i)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  int iVar13;
-  unsigned __int64 uVar14;
-  
-  if (((param_1[6] & 0x1000000) == 0) && (uVar11 = (unsigned __int64)*param_1, uVar11 != 0)) {
-    uVar10 = 0;
-    uVar9 = 0;
-    do {
-      uVar12 = 0;
-      uVar10 = uVar11 + uVar10;
-      uVar14 = 0;
-      if (uVar11 != 0) {
-        do {
-          uVar8 = (unsigned int)(uVar14 >> 8) & 0xfffffc;
-          uVar5 = (unsigned int)((uVar14 & 0xffffffff) << 2) & 0xffc;
-          puVar3 = *(unsigned int **)(*(int *)(param_1[3] + uVar8) + uVar5);
-          if (((unsigned int)puVar3 & 1) == 0) {
-            uVar1 = puVar3[2];
-            if ((uVar1 & 0x70000000) == 0x30000000) {
-              puVar3[2] = uVar1 & 0x8fffffff | 0x10000000;
-              (**(int (***)())*puVar3)(puVar3,1);
-            }
-            else {
-              puVar3[3] = 0xffffffff;
-              puVar3[2] = uVar1 & 0x7fffffff;
-            }
-            uVar1 = (unsigned int)uVar12;
-            uVar4 = uVar12 & 0xffffffff;
-            uVar12 = uVar12 + 1;
-            *(unsigned int *)
-             (*(int *)((uVar1 >> 8 & 0xfffffc) + param_1[3]) + ((unsigned int)(uVar4 << 2) & 0xffc)) =
-                 *(unsigned int *)(*(int *)(param_1[3] + uVar8) + uVar5);
-          }
-          uVar14 = uVar14 + 1;
-        } while ((uVar14 & 0xffffffff) < uVar11);
-      }
-      fn_82681F28(param_1,uVar12);
-      uVar11 = 0;
-      if ((uVar12 & 0xffffffff) != 0) {
-        do {
-          if (*(int *)(*(int *)(((unsigned int)(uVar11 >> 8) & 0xfffffc) + param_1[3]) +
-                      ((unsigned int)((uVar11 & 0xffffffff) << 2) & 0xffc)) != 0) {
-            fn_82681F88();
-          }
-          uVar11 = uVar11 + 1;
-        } while ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff));
-      }
-      uVar11 = 0;
-      if ((uVar12 & 0xffffffff) != 0) {
-        do {
-          iVar13 = *(int *)(*(int *)(((unsigned int)(uVar11 >> 8) & 0xfffffc) + param_1[3]) +
-                           ((unsigned int)((uVar11 & 0xffffffff) << 2) & 0xffc));
-          if (iVar13 != 0) {
-            *(unsigned int *)(iVar13 + 0xc) = 0xffffffff;
-            *(unsigned int *)(iVar13 + 8) = *(unsigned int *)(iVar13 + 8) & 0x7fffffff;
-            fn_826820F0();
-          }
-          uVar11 = uVar11 + 1;
-        } while ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff));
-      }
-      fn_82681F28(param_1,0);
-      iVar13 = 0;
-      param_1[4] = 0xffffffff;
-      piVar6 = (int *)param_1[5];
-      while (piVar6 != (int *)0x0) {
-        piVar2 = (int *)piVar6[1];
-        (**(int (***)())(*piVar6 + 4))(piVar6);
-        fn_8267BE38(piVar6);
-        iVar13 = iVar13 + 1;
-        piVar6 = piVar2;
-      }
-      uVar11 = (unsigned __int64)*param_1;
-      uVar9 = iVar13 + uVar9;
-      param_1[5] = 0;
-    } while (uVar11 != 0);
-    if (param_2 != (unsigned int *)0x0) {
-      *param_2 = (unsigned int)uVar10;
-      uVar8 = (unsigned int)uVar10;
-      if ((unsigned __int64)uVar9 <= (uVar10 & 0xffffffff)) {
-        uVar8 = uVar9;
-      }
-      param_2[1] = uVar8;
-    }
-    uVar7 = 1;
-  }
-  else {
-    if (param_2 != (unsigned int *)0x0) {
-      *param_2 = 0;
-      param_2[1] = 0;
-    }
-    uVar7 = 0;
-  }
-  return uVar7;
+  return (Item_82682298 **)((int)o->pages[i >> 10] + ((i << 2) & 0xffc));
 }
 
+int fn_82682298(Obj_82682298 *o, Out_82682298 *out)
+{
+  unsigned int n;
+  unsigned int i;
+  unsigned int w;
+  unsigned int total;
+  unsigned int freed;
+  unsigned int cnt;
+  Item_82682298 *it;
+  Node_82682298 *nd;
+  Node_82682298 *nx;
+  unsigned int r;
+
+  if ((o->flagb & 1) == 0 && (n = o->count) != 0) {
+    total = 0;
+    freed = 0;
+    do {
+      w = 0;
+      total = n + total;
+      i = 0;
+      if (n != 0) {
+        do {
+          Item_82682298 *t = *slot_82682298(o, i);
+          if (((unsigned int)t & 1) == 0) {
+            unsigned int st = t->state;
+            if ((st & 0x70000000) == 0x30000000) {
+              t->state = (st & 0x8fffffff) | 0x10000000;
+              t->vt->f0(t, 1);
+            }
+            else {
+              t->key = -1;
+              t->state = st & 0x7fffffff;
+            }
+            *slot_82682298(o, w) = *slot_82682298(o, i);
+            w++;
+          }
+          i++;
+        } while (i < n);
+      }
+      fn_82681F28(o, w);
+      i = 0;
+      if (w != 0) {
+        do {
+          it = *slot_82682298(o, i);
+          if (it != 0) {
+            fn_82681F88(it);
+          }
+          i++;
+        } while (i < w);
+      }
+      i = 0;
+      if (w != 0) {
+        do {
+          it = *slot_82682298(o, i);
+          if (it != 0) {
+            it->key = -1;
+            it->state = it->state & 0x7fffffff;
+            fn_826820F0(it);
+          }
+          i++;
+        } while (i < w);
+      }
+      fn_82681F28(o, 0);
+      cnt = 0;
+      o->mark = -1;
+      nd = o->list;
+      while (nd != 0) {
+        nx = nd->next;
+        nd->vt->f4((Item_82682298 *)nd);
+        fn_8267BE38(nd);
+        cnt++;
+        nd = nx;
+      }
+      n = o->count;
+      freed = cnt + freed;
+      o->list = 0;
+    } while (n != 0);
+    if (out != 0) {
+      out->a = total;
+      r = total;
+      if (!(freed > total)) {
+        r = freed;
+      }
+      out->b = r;
+    }
+    return 1;
+  }
+  if (out != 0) {
+    out->a = 0;
+    out->b = 0;
+  }
+  return 0;
+}

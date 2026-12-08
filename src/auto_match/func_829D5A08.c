@@ -1,99 +1,140 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_829D3750();
-extern unsigned int fn_829D55E0();
-extern int fn_829D58D8();
-extern void fn_829E0218();
-extern int fn_82A1E810();
-extern unsigned int fn_82A1F2F8();
-extern unsigned int lbl_832179FC;
-extern int memset();
+typedef struct PortStatus_829D5A08 {
+    int busy;
+    char pad04[0x14];
+} PortStatus_829D5A08;
 
-/* WARNING: Inlined function: __savegprlr_17 */
+typedef struct Slot_829D55E0 {
+    char pad00000[0x11f20];
+    unsigned int stamp;
+    unsigned int port;
+    unsigned char report[0x84];
+    char pad11fac[4];
+} Slot_829D55E0;
 
-undefined8
-fn_829D5A08(int param_1,void *param_2,int param_3,undefined8 param_4,undefined8 param_5,
-           undefined8 param_6,ulonglong param_7,int param_8)
+typedef struct Device_829D55E0 {
+    PortStatus_829D5A08 ports[8];
+    char padC0[0x950];
+    Slot_829D55E0 slots[2];
+    char pad24970[6];
+    unsigned char paused;
+    unsigned char busy;
+} Device_829D55E0;
 
+typedef struct Ent_829D36D8 {
+    int command;
+    unsigned int flags;
+    int active;
+    int argument;
+    int result;
+    int value;
+    int extra;
+    unsigned int key;
+    unsigned int timestamp;
+    unsigned int slot;
+    char pad28[0xc];
+    unsigned int state;
+    unsigned int pending;
+    char pad3C[4];
+    unsigned int options;
+    unsigned int reserved44;
+    unsigned int reserved48;
+    unsigned int port;
+    char pad50[8];
+} Ent_829D36D8;
+
+typedef struct Request_829D5A08 {
+    char pad00[0x140];
+    unsigned int port;
+} Request_829D5A08;
+
+typedef struct Worker_829D5A08 {
+    char pad00[0x8f4b8];
+    void *event;
+    char pad8F4BC[0x18];
+    unsigned int flags;
+} Worker_829D5A08;
+
+extern Worker_829D5A08 *lbl_832179FC;
+extern Ent_829D36D8 *fn_829D3750(Device_829D55E0 *self, unsigned int key);
+extern unsigned int fn_829D55E0(Device_829D55E0 *self, unsigned int port);
+extern int fn_829D58D8(Device_829D55E0 *self, Ent_829D36D8 *entry, unsigned int port, int argument,
+                       unsigned int flags);
+extern void fn_829E0218(Slot_829D55E0 *slot);
+extern unsigned int fn_82A1F2F8(void);
+extern int SetEvent(void *event);
+
+int fn_829D5A08(int command, Device_829D55E0 *self, Request_829D5A08 *request, unsigned int port,
+                unsigned int key, int argument, unsigned int flags, int value, int extra)
 {
-  int *piVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  undefined8 uVar5;
-  int in_stack_00000054;
-  
-  uVar5 = 0;
-  iVar3 = -2;
-  if ((*(char *)((int)param_2 + 0x24977) != '\0') ||
-     (piVar1 = (int *)fn_829D3750(param_2,param_5), piVar1 == (int *)0x0)) {
-    return 0xffffffff800700aa;
-  }
-  if (*(char *)((int)param_2 + 0x24976) == '\0') {
-    uVar2 = fn_829D55E0(param_2,(uint)param_4);
-    memset((int)param_2 + uVar2 * 0x11fb0 + 0x12938,0,0x84);
-    if (param_1 == 1) {
-      fn_829E0218((void *)((int)param_2 + uVar2 * 0x11fb0 + 0xa10));
-      if (*(uint *)(param_3 + 0x140) < 8) {
-        *(undefined4 *)(*(uint *)(param_3 + 0x140) * 0x18 + (int)param_2) = 1;
-      }
-LAB_829d5b70:
-      *(undefined4 *)(param_3 + 0x140) = 0xfffffffc;
-      *piVar1 = param_1;
-      piVar1[3] = (int)param_6;
-      piVar1[4] = iVar3;
-      piVar1[1] = (int)param_7;
-      piVar1[2] = 1;
-      piVar1[5] = param_8;
-      piVar1[6] = in_stack_00000054;
-      piVar1[7] = (int)param_5;
-      uVar4 = fn_82A1F2F8();
-      piVar1[8] = uVar4;
-      piVar1[0xe] = 0;
-      piVar1[0xd] = 0;
-      piVar1[0x10] = *(uint *)(lbl_832179FC + 0x8f4d4) >> 4 & 2;
-      piVar1[0x11] = 0;
-      piVar1[0x12] = 0;
-      piVar1[9] = uVar2;
-      piVar1[0x13] = (uint)param_4;
-      fn_82A1E810(*(undefined4 *)(lbl_832179FC + 0x8f4b8));
-      return 0xffffffff8000000a;
+    int result = 0;
+    int status = -2;
+    Ent_829D36D8 *entry;
+    Slot_829D55E0 *slot;
+    unsigned int index;
+    int active;
+
+    if (self->busy) {
+        return (int)0x800700aa;
     }
-    if (param_1 == 2) {
-      iVar3 = fn_829D58D8(param_2,piVar1,param_4,param_6,param_7);
-      if (iVar3 == -2) {
-        uVar5 = 0xffffffff83010006;
-      }
-      else if (((param_7 & 1) != 0) &&
-              ((7 < *(uint *)(param_3 + 0x140) || (((param_7 & 0xffffffff) >> 5 & 1) != 0))))
-      goto LAB_829d5b70;
+
+    entry = fn_829D3750(self, key);
+    if (!entry)
+        return (int)0x800700aa;
+    if (self->paused) {
+        result = (int)0x800700aa;
+    clear:
+        memset(entry, 0, sizeof(*entry));
+    done:
+        return result;
     }
-    else {
-      uVar5 = 0xffffffff8000ffff;
+
+    index = fn_829D55E0(self, port);
+    slot = &self->slots[index];
+    memset(slot->report, 0, sizeof(slot->report));
+    active = 1;
+
+    switch (command) {
+    case 2:
+        status = fn_829D58D8(self, entry, port, argument, flags);
+        if (status == -2) {
+            result = (int)0x83010006;
+            goto clear;
+        }
+        if (!(flags & 1))
+            goto clear;
+        if (request->port < 8 && !(unsigned char)((flags >> 5) & 1))
+            goto clear;
+        break;
+    case 1:
+        fn_829E0218(slot);
+        if (request->port < 8)
+            self->ports[request->port].busy = active;
+        break;
+    default:
+        result = (int)0x8000ffff;
+        goto clear;
     }
-  }
-  else {
-    uVar5 = 0xffffffff800700aa;
-  }
-  memset(piVar1,0,0x58);
-  return uVar5;
+
+    request->port = (unsigned int)-4;
+    result = (int)0x8000000a;
+    entry->command = command;
+    entry->argument = argument;
+    entry->result = status;
+    entry->flags = flags;
+    entry->active = active;
+    entry->value = value;
+    entry->extra = extra;
+    entry->key = key;
+    entry->timestamp = fn_82A1F2F8();
+    entry->pending = 0;
+    entry->state = 0;
+    entry->options = (lbl_832179FC->flags >> 4) & 2;
+    entry->reserved44 = 0;
+    entry->reserved48 = 0;
+    entry->slot = index;
+    entry->port = port;
+    SetEvent(lbl_832179FC->event);
+    goto done;
 }

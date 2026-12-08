@@ -1,48 +1,24 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Tmp_82382090 { int w[4]; int f10; } Tmp_82382090;
+typedef struct Obj_82382090 Obj_82382090;
+typedef struct Vt_82382090 { void *s[19]; char *(*get)(Obj_82382090 *self); } Vt_82382090;
+struct Obj_82382090 { Vt_82382090 *vt; int pad[33]; void *p88; };
 
-extern void fn_82329730();
-extern void fn_82359C18();
-extern void fn_82383300();
-extern void fn_8238EBF8();
+extern void fn_82329730(void *a, Tmp_82382090 *t);
+extern void fn_82383300(void *a, Tmp_82382090 *t);
+extern void fn_82359C18(Tmp_82382090 *t);
+extern void fn_8238EBF8(void *p);
 
-void fn_82382090(int *param_1)
-
+void fn_82382090(Obj_82382090 *o)
 {
-  int iVar1;
-  undefined1 auStack_30 [16];
-  undefined4 uStack_20;
-  
-  uStack_20 = 0;
-  iVar1 = (**(code **)(*param_1 + 0x4c))();
-  fn_82329730((void *)(iVar1 + 0x348),auStack_30);
-  fn_82359C18(auStack_30);
-  uStack_20 = 0;
-  iVar1 = (**(code **)(*param_1 + 0x4c))(param_1);
-  fn_82329730((void *)(iVar1 + 0x3c0),auStack_30);
-  fn_82359C18(auStack_30);
-  uStack_20 = 0;
-  iVar1 = (**(code **)(*param_1 + 0x4c))(param_1);
-  fn_82383300(iVar1 + 0x430,auStack_30);
-  fn_82359C18(auStack_30);
-  fn_8238EBF8((void *)param_1[0x22]);
-  return;
+    Tmp_82382090 t;
+    t.f10 = 0;
+    fn_82329730(o->vt->get(o) + 0x348, &t);
+    fn_82359C18(&t);
+    t.f10 = 0;
+    fn_82329730(o->vt->get(o) + 0x3c0, &t);
+    fn_82359C18(&t);
+    t.f10 = 0;
+    fn_82383300(o->vt->get(o) + 0x430, &t);
+    fn_82359C18(&t);
+    fn_8238EBF8(o->p88);
 }

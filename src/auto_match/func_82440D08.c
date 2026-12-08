@@ -1,47 +1,48 @@
-#include "xdk/vectorintrinsics.h"
+// Returns the rotation (0, yaw, 0) that faces along the direction fn_82440DA8 computes for the
+// given position and the n-th step (step size from the owner's settings at +4).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82440DA8();
-extern int fn_82559FF0(__vector4, unsigned int);
-extern float ltcg_pool_0_0f;
+typedef struct Angles_82440D08 {
+    float x;
+    float y;
+    float z;
+} Angles_82440D08;
 
-__vector4 fn_82440D08(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Settings_82440D08 {
+    int pad0;
+    float step;     // 0x04
+} Settings_82440D08;
+
+typedef struct Owner_82440D08 {
+    Settings_82440D08 *settings;    // 0x00
+} Owner_82440D08;
+
+extern const float ltcg_pool_0_0f;
+
+// fn_82440DA8 writes the direction through its first argument (and returns that pointer; this
+// caller re-derives the address, so it is declared as an out-parameter here).
+void fn_82440DA8(__vector4 *direction, Owner_82440D08 *owner, float t, float distance, int mode);
+int fn_82559FF0(float *angle, __vector4 direction);
+
+// Best so far 82.1%. The original keeps the zero in f31 from a single load (a constant the
+// compiler knows, pooled as ltcg_pool_0_0f), stores yaw = 0 after loading the direction and
+// copies the temporary to the result in x, z, y order.
+Angles_82440D08 *fn_82440D08(Angles_82440D08 *result, Owner_82440D08 *owner, float t, unsigned char n, int mode)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v1;
+    __vector4 direction;
+    Angles_82440D08 angles;
+    float yaw;
+    float zero;
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    r11 = (r6 & 0xFFu);
-    r10 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r3 = ((unsigned int)stack) + (96);
-    f0 = ((double)(float)(f0));
-    f13 = (double)(*(const float *)(((char *)(r10) + (4))));
-    f2 = (double)(float)(f13 * f0);
-    r3 = (unsigned int)fn_82440DA8(r3);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (80);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v1 = *(const __vector4 *)(r10);
-    *(float *)((stack + (80))) = (float)(f31);
-    r3 = (unsigned int)fn_82559FF0(v1, r3);
-    *(float *)((stack + (104))) = (float)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    *(float *)((stack + (96))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    *(float *)((stack + (100))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    fn_82440DA8(&direction, owner, t, owner->settings->step * (float)n, mode);
+    zero = ltcg_pool_0_0f;
+    yaw = zero;
+    fn_82559FF0(&yaw, direction);
+    angles.y = yaw;
+    angles.x = zero;
+    angles.z = zero;
+    *result = angles;
+    return result;
 }

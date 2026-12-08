@@ -1,188 +1,171 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Guid_82E24E78 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82E24E78;
 
-extern int fn_82E24AA8();
-extern int fn_82E24DB8();
-extern int fn_82E25818();
-extern int fn_82E25B20();
-extern void fn_82E49060();
-extern int memmove();
-extern unsigned int lbl_82153458[];
+typedef struct BitmapHeader_82E24E78 {
+    int size;
+    int width;
+    int height;
+    unsigned short planes;
+    unsigned short bitCount;
+    unsigned int compression;
+    unsigned int sizeImage;
+    int xPelsPerMeter;
+    int yPelsPerMeter;
+    unsigned int clrUsed;
+    unsigned int clrImportant;
+} BitmapHeader_82E24E78;
 
-void fn_82E24E78(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct Buffer_82E24E78 Buffer_82E24E78;
+
+typedef struct BufferVtbl_82E24E78 {
+    long (*QueryInterface)(Buffer_82E24E78 *self, const Guid_82E24E78 *iid, void **out);
+    unsigned long (*AddRef)(Buffer_82E24E78 *self);
+    unsigned long (*Release)(Buffer_82E24E78 *self);
+    long (*Lock)(Buffer_82E24E78 *self, unsigned char **data, unsigned int *maxLength,
+                 unsigned int *currentLength);
+    long (*Unlock)(Buffer_82E24E78 *self);
+    long (*GetCurrentLength)(Buffer_82E24E78 *self, unsigned int *length);
+    long (*SetCurrentLength)(Buffer_82E24E78 *self, unsigned int length);
+} BufferVtbl_82E24E78;
+
+struct Buffer_82E24E78 {
+    BufferVtbl_82E24E78 *vt;
+};
+
+typedef struct Sample_82E24E78 Sample_82E24E78;
+
+typedef struct SampleVtbl_82E24E78 {
+    long (*QueryInterface)(Sample_82E24E78 *self, const Guid_82E24E78 *iid, void **out);
+    unsigned long (*AddRef)(Sample_82E24E78 *self);
+    unsigned long (*Release)(Sample_82E24E78 *self);
+    void *pad0C[18];
+    long (*SetUINT32)(Sample_82E24E78 *self, const Guid_82E24E78 *key, unsigned int value); /* 0x54 */
+    void *pad58[14];
+    long (*SetSampleTime)(Sample_82E24E78 *self, __int64 time); /* 0x90 */
+    void *pad94[5];
+    long (*AddBuffer)(Sample_82E24E78 *self, Buffer_82E24E78 *buffer); /* 0xa8 */
+} SampleVtbl_82E24E78;
+
+struct Sample_82E24E78 {
+    SampleVtbl_82E24E78 *vt;
+};
+
+typedef struct Decoder_82E24E78 {
+    unsigned int magic;
+    void *decoder;
+    int pad08[2];
+    unsigned char *frame; /* 0x10 */
+    int pad14[13];
+    unsigned int frameCount; /* 0x48 */
+    int pad4C;
+    __int64 lastTime; /* 0x50 */
+} Decoder_82E24E78;
+
+extern const Guid_82E24E78 lbl_82153458;
+
+int fn_82E25818(void *decoder, BitmapHeader_82E24E78 *inFormat, void *src, void *dst, int *outSize,
+                BitmapHeader_82E24E78 *outFormat, int arg7, unsigned char arg8, __int64 time,
+                unsigned char arg10, unsigned char arg11, int arg12, unsigned char arg13, int *width,
+                int *height, int arg16, unsigned char *done);
+long fn_82E49060(Sample_82E24E78 **sample);
+long fn_82E24DB8(int size, Buffer_82E24E78 **buffer);
+void fn_82E25B20(void *decoder, int *isKeyFrame);
+long fn_82E24AA8(Decoder_82E24E78 *self, Sample_82E24E78 *sample, int kind);
+void *memset(void *dst, int value, unsigned int size);
+void *memmove(void *dst, const void *src, unsigned int size);
+
+long fn_82E24E78(Decoder_82E24E78 *self, void *src, int unused3, int unused4, int width, int height,
+                 int keyFrame, __int64 time)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    Sample_82E24E78 *sample = 0;
+    Buffer_82E24E78 *created = 0;
+    Buffer_82E24E78 *buffer = 0;
+    unsigned char finished;
+    int outSize;
+    long hr;
+    BitmapHeader_82E24E78 format;
+    unsigned char *data;
+    int isKeyFrame;
 
-    r31 = 0;
-    r30 = r3;
-    r5 = r4;
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r31);
-    r27 = r10;
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r31);
-    r28 = r31;
-    if (((r3) == (0))) goto L_82E24F98;
-    r11 = 0x476F0000u;
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = r11 | 0x6F64u;
-    if (((r10) != (r11))) goto L_82E24F98;
-    r11 = ((unsigned int)stack) + (192);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
-    r6 = 0x32590000u;
-    *(unsigned char *)((stack + (160))) = (unsigned char)(r31);
-    r4 = 40;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r31);
-    r8 = (unsigned int)(-(int)r8);
-    r3 = 32;
-    *(unsigned __int64 *)((r11)) = (unsigned __int64)(r31);
-    r6 = r6 | 0x5559u;
-    *(unsigned __int64 *)(((char *)(r11) + (8))) = (unsigned __int64)(r31);
-    r26 = 1;
-    *(unsigned __int64 *)(((char *)(r11) + (16))) = (unsigned __int64)(r31);
-    r29 = r31;
-    *(unsigned __int64 *)(((char *)(r11) + (24))) = (unsigned __int64)(r31);
-    *(unsigned __int64 *)(((char *)(r11) + (32))) = (unsigned __int64)(r31);
-    *(unsigned int *)((stack + (192))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r8);
-    *(unsigned short *)((stack + (204))) = (unsigned short)(r26);
-    *(unsigned short *)((stack + (206))) = (unsigned short)(r3);
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (216))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (220))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (224))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (228))) = (unsigned int)(r31);
-    if (((r10) != (0))) goto L_82E24F34;
-    r9 = 1;
-L_82E24F34:
-    r11 = r9 + (-1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r8 = ((unsigned int)stack) + (160);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r8);
-    r10 = 0;
-    r9 = 0;
-    *(unsigned char *)((stack + (119))) = (unsigned char)(r11);
-    r8 = 0;
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r31);
-    r7 = ((unsigned int)stack) + (168);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r31);
-    r4 = ((unsigned int)stack) + (192);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r31);
-    *(unsigned char *)((stack + (103))) = (unsigned char)(r31);
-    *(unsigned char *)((stack + (95))) = (unsigned char)(r31);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r31);
-    r3 = (unsigned int)fn_82E25818(r3, r4, r5);
-    if (((r3) == (0))) goto L_82E24FA4;
-    r29 = 0x80000000u;
-    r29 = r29 | 0x4005u;
-    goto L_82E250F4;
-L_82E24F98:
-    r29 = 0x80000000u;
-    r29 = r29 | 0xFFFFu;
-    goto L_82E25130;
-L_82E24FA4:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    if (((int)(r11) <= (int)(1))) goto L_82E250F4;
-    r3 = ((unsigned int)stack) + (164);
-    fn_82E49060();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r4 = ((unsigned int)stack) + (172);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    r3 = (unsigned int)fn_82E24DB8(r3, r4);
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (172))));
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r31);
-    r6 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (176);
-    r3 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r3 = (unsigned int)memmove(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = r28;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r4 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (168))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r4 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (144))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r4 = ((unsigned int)stack) + (180);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r3 = (unsigned int)fn_82E25B20(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r11 = (unsigned int)&lbl_82153458;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (180))));
-    r4 = (unsigned int)&lbl_82153458;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (84))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F4;
-    r5 = 2;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r3 = r30;
-    r3 = (unsigned int)fn_82E24AA8(r3, r4, r5);
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82E250F0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (72))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r30) + (72))) = (unsigned int)(r11);
-L_82E250F0:
-    *(unsigned __int64 *)(((char *)(r30) + (80))) = (unsigned __int64)(r27);
-L_82E250F4:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    if (((r3) == (0))) goto L_82E25114;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r31);
-L_82E25114:
-    if (((r28) == (0))) goto L_82E25130;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82E25130:
-    r3 = r29;
-    return;
+    if (self != 0 && self->magic == 0x476f6f64) {
+        hr = 0;
+        finished = 0;
+        outSize = 0;
+        memset(&format, 0, sizeof(format));
+        format.size = sizeof(format);
+        format.width = width;
+        format.height = -height;
+        format.planes = 1;
+        format.bitCount = 32;
+        format.compression = 0x32595559;
+        format.sizeImage = 0;
+        format.xPelsPerMeter = 0;
+        format.yPelsPerMeter = 0;
+        format.clrUsed = 0;
+        format.clrImportant = 0;
+        if (self->frameCount == 0) {
+            keyFrame = 1;
+        }
+        if (fn_82E25818(self->decoder, &format, src, self->frame, &outSize, 0, 0, 0, 0, 0, 0, 0, keyFrame != 0,
+                        0, 0, 0, &finished) != 0) {
+            hr = 0x80004005;
+        } else if (outSize > 1) {
+            hr = fn_82E49060(&sample);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            hr = fn_82E24DB8(outSize, &created);
+            buffer = created;
+            if (hr < 0) {
+                goto cleanup;
+            }
+            data = 0;
+            hr = buffer->vt->Lock(buffer, &data, 0, 0);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            memmove(data, self->frame, outSize);
+            hr = buffer->vt->Unlock(buffer);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            hr = buffer->vt->SetCurrentLength(buffer, outSize);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            hr = sample->vt->AddBuffer(sample, buffer);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            hr = sample->vt->SetSampleTime(sample, time);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            fn_82E25B20(self->decoder, &isKeyFrame);
+            hr = sample->vt->SetUINT32(sample, &lbl_82153458, isKeyFrame == 0);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            hr = fn_82E24AA8(self, sample, 2);
+            if (hr >= 0) {
+                self->frameCount++;
+            }
+            self->lastTime = time;
+        }
+    cleanup:
+        if (sample != 0) {
+            sample->vt->Release(sample);
+            sample = 0;
+        }
+        if (buffer != 0) {
+            buffer->vt->Release(buffer);
+        }
+    } else {
+        hr = 0x8000ffff;
+    }
+    return hr;
 }

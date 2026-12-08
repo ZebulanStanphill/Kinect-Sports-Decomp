@@ -1,155 +1,127 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Elem_82940CD8 {
+    int pad00;
+    unsigned int type;
+    unsigned int a;
+    unsigned int b;
+    char pad10[0x5c];
+    unsigned int usage;
+} Elem_82940CD8;
 
-extern int trapWord();
+typedef struct TypeInfo_82940CD8 {
+    int pad00;
+    unsigned int flags;
+} TypeInfo_82940CD8;
 
-/* WARNING: Inlined function: __savegprlr_21 */
+typedef struct Desc_82940CD8 {
+    unsigned int header;
+    unsigned int size;
+    unsigned int *indices;
+} Desc_82940CD8;
 
-int fn_82940CD8(int *param_1,uint *param_2,uint *param_3)
+typedef struct Obj_82940CD8 Obj_82940CD8;
+typedef struct ObjVtbl_82940CD8 {
+    void *slot[0x1c];
+    unsigned int (*Classify)(Obj_82940CD8 *self, unsigned int usage);
+} ObjVtbl_82940CD8;
 
+struct Obj_82940CD8 {
+    ObjVtbl_82940CD8 *vt;
+    int pad04[3];
+    TypeInfo_82940CD8 **types;
+    Elem_82940CD8 **elems;
+    int pad18[0x19];
+    unsigned int clsA;
+    unsigned int clsB;
+    int pad84;
+    unsigned int clsC;
+    int pad8c[2];
+    unsigned int clsD;
+};
+
+int fn_82940CD8(Obj_82940CD8 *self, Desc_82940CD8 *desc, unsigned int *out)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  int lVar5;
-  int uVar6;
-  int iVar7;
-  uint uVar8;
-  int lVar9;
-  uint uVar10;
-  uint uVar11;
-  int lVar12;
-  uint uVar13;
-  int lVar14;
-  uint auStack_100 [20];
-  uint auStack_b0 [20];
-  
-  if (param_2 == (uint *)0x0) {
-LAB_82940cf8:
-    uVar6 = 1;
-  }
-  else {
-    uVar13 = *param_2;
-    uVar11 = uVar13 & 0xfff00000;
-    if (((uVar13 & 0xfff00000) != 0) && (uVar11 != 0x20700000)) {
-      uVar4 = (ulonglong)uVar13;
-      uVar10 = (ulonglong)param_2[1] / (uVar4 & 0xfffff);
-      trapWord(6,uVar4 & 0xfffff,0);
-      if ((uVar11 == 0x70500000) || ((uVar11 == 0x70600000 || (uVar11 == 0x70700000)))) {
-        uVar10 = 2;
-      }
-      if (1 < uVar10) {
-        iVar1 = param_1[0x20];
-        iVar7 = param_1[0x22];
-        iVar2 = param_1[0x1f];
-        iVar3 = param_1[0x25];
-        lVar14 = 0;
-        auStack_100[iVar1] = 0;
-        auStack_100[iVar7] = 0;
-        auStack_100[iVar2] = 0;
-        auStack_b0[iVar1] = 1;
-        uVar13 = 0;
-        auStack_b0[iVar7] = 3;
-        auStack_b0[iVar2] = 1;
-        uVar11 = 0;
-        auStack_100[iVar3] = 0;
-        auStack_b0[iVar3] = 1;
-        if (uVar10 != 0) {
-          lVar5 = (uVar4 & 0xfffff) * 4;
-          lVar12 = 0;
-          do {
-            iVar1 = *(int *)(*(int *)((int)lVar12 + param_2[2]) * 4 + param_1[5]);
-            iVar7 = *(int *)(*(int *)(iVar1 + 4) * 4 + param_1[4]);
-            if ((*(int *)(iVar1 + 0x6c) != 0x11) || ((*(uint *)(iVar7 + 4) & 0x10) == 0)) {
-              uVar8 = *(uint *)(iVar7 + 4);
-              if (((uVar8 & 0x200) == 0) || ((uVar8 & 0x80) != 0)) {
-                if ((uVar8 & 0x80) == 0) {
-                  if ((((uVar8 & 0x10) == 0) || ((uVar8 & 0x200) != 0)) ||
-                     (iVar7 = (**(code **)(*param_1 + 0x70))(param_1), iVar7 == 0xffff)) {
-                    iVar7 = param_1[0x22];
-                  }
-                  else {
-                    iVar7 = param_1[0x20];
-                  }
-                }
-                else {
-                  iVar7 = param_1[0x25];
-                }
-              }
-              else {
-                iVar7 = param_1[0x1f];
-              }
-              uVar8 = 0;
-              if (uVar11 != 0) {
-                lVar9 = 0;
-                do {
-                  iVar2 = *(int *)(*(int *)((int)lVar9 + param_2[2]) * 4 + param_1[5]);
-                  if (((*(int *)(iVar1 + 4) == *(int *)(iVar2 + 4)) &&
-                      (*(int *)(iVar1 + 8) == *(int *)(iVar2 + 8))) &&
-                     (*(int *)(iVar1 + 0xc) == *(int *)(iVar2 + 0xc))) break;
-                  uVar8 = uVar8 + 1;
-                  lVar9 = lVar5 + lVar9;
-                } while (uVar8 < uVar11);
-              }
-              if (uVar8 == uVar11) {
-                uVar8 = auStack_100[iVar7];
-                auStack_100[iVar7] = uVar8 + 1;
-                if (uVar8 + 1 <= auStack_b0[iVar7]) goto LAB_82940f0c;
-              }
-              else {
-LAB_82940f0c:
-                if ((param_1[0x1f] != iVar7) || (uVar13 = uVar13 + 1, uVar13 < 3))
-                goto LAB_82940f24;
-              }
-              if (param_3 != (uint *)0x0) {
-                *param_3 = uVar11;
-              }
-              goto LAB_82940cf8;
-            }
-LAB_82940f24:
-            uVar11 = uVar11 + 1;
-            lVar12 = lVar5 + lVar12;
-          } while (uVar11 < uVar10);
-        }
-        uVar13 = 0;
-        if (uVar10 != 0) {
-          do {
-            if ((*param_2 & 0xf0000000) == 0x60000000) {
-              iVar1 = *(int *)(*(int *)(param_2[2] + (int)lVar14) * 4 + param_1[5]);
-              iVar7 = (**(code **)(*param_1 + 0x70))(param_1,*(undefined4 *)(iVar1 + 0x6c));
-              if ((iVar7 == 0x12) && (*(int *)(iVar1 + 4) == param_1[0x20])) {
-                if (param_3 != (uint *)0x0) {
-                  *param_3 = uVar13;
-                }
-                goto LAB_82940cf8;
-              }
-            }
-            uVar13 = uVar13 + 1;
-            lVar14 = lVar14 + (uVar4 & 0xfffff) * 4;
-          } while (uVar13 < uVar10);
-        }
-      }
+    unsigned int counts[20];
+    unsigned int limits[20];
+    unsigned int kind;
+    unsigned int stride;
+    unsigned int n;
+    unsigned int i;
+    unsigned int k;
+
+    if (desc == 0) {
+        return 1;
     }
-    uVar6 = 0;
-  }
-  return uVar6;
+    kind = desc->header & 0xfff00000;
+    if (kind == 0 || kind == 0x20700000) {
+        return 0;
+    }
+    stride = desc->header & 0xfffff;
+    n = desc->size / stride;
+    if (kind == 0x70500000 || kind == 0x70600000 || kind == 0x70700000) {
+        n = 2;
+    }
+    if (n <= 1) {
+        return 0;
+    }
+    counts[self->clsB] = 0;
+    counts[self->clsC] = 0;
+    counts[self->clsA] = 0;
+    limits[self->clsB] = 1;
+    limits[self->clsC] = 3;
+    limits[self->clsA] = 1;
+    k = 0;
+    counts[self->clsD] = 0;
+    limits[self->clsD] = 1;
+    for (i = 0; i < n; i++) {
+        Elem_82940CD8 *e = self->elems[desc->indices[i * stride]];
+        TypeInfo_82940CD8 *t = self->types[e->type];
+        unsigned int cls;
+        unsigned int flags;
+        unsigned int j;
+        if (e->usage == 0x11 && (t->flags & 0x10)) {
+            continue;
+        }
+        flags = t->flags;
+        if ((flags & 0x200) && !(flags & 0x80)) {
+            cls = self->clsA;
+        } else if (flags & 0x80) {
+            cls = self->clsD;
+        } else if ((flags & 0x10) && !(flags & 0x200) && self->vt->Classify(self, e->usage) != 0xffff) {
+            cls = self->clsB;
+        } else {
+            cls = self->clsC;
+        }
+        for (j = 0; j < i; j++) {
+            Elem_82940CD8 *e2 = self->elems[desc->indices[j * stride]];
+            if (e->type == e2->type && e->a == e2->a && e->b == e2->b) {
+                break;
+            }
+        }
+        if (j == i) {
+            if (++counts[cls] > limits[cls]) {
+                goto fail;
+            }
+        }
+        if (self->clsA == cls && ++k > 2) {
+            goto fail;
+        }
+        continue;
+fail:
+        if (out != 0) {
+            *out = i;
+        }
+        return 1;
+    }
+    for (i = 0; i < n; i++) {
+        if ((desc->header & 0xf0000000) == 0x60000000) {
+            Elem_82940CD8 *e = self->elems[desc->indices[i * stride]];
+            if (self->vt->Classify(self, e->usage) == 0x12 && self->clsB == e->type) {
+                if (out != 0) {
+                    *out = i;
+                }
+                return 1;
+            }
+        }
+    }
+    return 0;
 }

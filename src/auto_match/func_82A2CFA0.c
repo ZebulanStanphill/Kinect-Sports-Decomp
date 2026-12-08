@@ -1,74 +1,73 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct LE_82A2CFA0 { struct LE_82A2CFA0 *flink; struct LE_82A2CFA0 *blink; } LE_82A2CFA0;
+typedef struct Dev_82A2CFA0 { char pad[0x18]; void *f18; } Dev_82A2CFA0;
+typedef struct Loc_82A2CFA0 { unsigned char code; char pad[0x13]; Dev_82A2CFA0 *dev; } Loc_82A2CFA0;
+typedef struct Irp_82A2CFA0 {
+  char pad[0x10];
+  int status;
+  char pad14[0x1c];
+  LE_82A2CFA0 link;
+  char pad38[0x18];
+  Loc_82A2CFA0 *loc;
+  void (*fn)(void *, void *);
+} Irp_82A2CFA0;
+typedef struct Obj_82A2CFA0 {
+  char pad[4];
+  unsigned lock;
+  LE_82A2CFA0 head;
+  char pad10[0x10];
+  unsigned stop;
+} Obj_82A2CFA0;
+extern void KeWaitForSingleObject(void *, int, int, int, void *);
+extern unsigned KfAcquireSpinLock(void *);
+extern void KfReleaseSpinLock(void *, unsigned);
+extern void IoCompleteRequest(void *, int);
+extern void (*lbl_8315D344[])(void *, void *);
+extern unsigned lbl_83219D04;
 
-extern int IoCompleteRequest();
-extern int KeWaitForSingleObject();
-extern int KfAcquireSpinLock();
-extern int KfReleaseSpinLock();
-extern unsigned int lbl_8315D344;
-extern unsigned int lbl_83219D04;
+#define IRP(e) ((Irp_82A2CFA0 *)((char *)(e) - 0x30))
 
-/* WARNING: Inlined function: __savegprlr_25 */
-
-void fn_82A2CFA0(int param_1)
-
+void fn_82A2CFA0(Obj_82A2CFA0 *o)
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  undefined8 uVar4;
-  int iVar5;
-  
-  if (*(int *)(param_1 + 0x20) == 0) {
+  LE_82A2CFA0 *e, *prev, *next;
+  unsigned irql;
+  Loc_82A2CFA0 *loc;
+  void (**tab)(void *, void *);
+  void (*fn)(void *, void *);
+  Irp_82A2CFA0 *irp;
+  tab = lbl_8315D344;
+  if (o->stop == 0) {
     do {
-      KeWaitForSingleObject(param_1 + 0x10,0,0,0,0);
-      while( true ) {
-        uVar4 = KfAcquireSpinLock(param_1 + 4);
-        piVar1 = *(int **)(param_1 + 8);
-        piVar2 = (int *)piVar1[1];
-        iVar5 = *piVar1;
-        *piVar2 = iVar5;
-        *(int **)(iVar5 + 4) = piVar2;
-        KfReleaseSpinLock(param_1 + 4,uVar4);
-        if (piVar1 == (int *)(param_1 + 8)) break;
+      KeWaitForSingleObject((char *)o + 0x10, 0, 0, 0, 0);
+      for (;;) {
+        irql = KfAcquireSpinLock(&o->lock);
+        e = o->head.flink;
+        prev = e->blink;
+        next = e->flink;
+        prev->flink = next;
+        next->blink = prev;
+        KfReleaseSpinLock(&o->lock, irql);
+        if (e == &o->head)
+          break;
+        loc = IRP(e)->loc;
         lbl_83219D04 = lbl_83219D04 + 1;
-        (**(code **)(&lbl_8315D344 + (uint)*(byte *)piVar1[8] * 4))
-                  (*(undefined4 *)(*(int *)((byte *)piVar1[8] + 0x14) + 0x18),piVar1 + -0xc);
+        tab[loc->code](loc->dev->f18, IRP(e));
       }
-    } while (*(int *)(param_1 + 0x20) == 0);
+    } while (o->stop == 0);
   }
-  iVar5 = param_1 + 4;
-  uVar4 = KfAcquireSpinLock(iVar5);
-  piVar1 = *(int **)(param_1 + 8);
-  while( true ) {
-    piVar2 = (int *)piVar1[1];
-    iVar3 = *piVar1;
-    *piVar2 = iVar3;
-    *(int **)(iVar3 + 4) = piVar2;
-    KfReleaseSpinLock(iVar5,uVar4);
-    if (piVar1 == (int *)(param_1 + 8)) break;
-    piVar1[-8] = -0x3ffffd92;
-    IoCompleteRequest(piVar1 + -0xc,1);
-    uVar4 = KfAcquireSpinLock(iVar5);
-    piVar1 = *(int **)(param_1 + 8);
+  irql = KfAcquireSpinLock(&o->lock);
+  e = o->head.flink;
+  for (;;) {
+    prev = e->blink;
+    next = e->flink;
+    prev->flink = next;
+    next->blink = prev;
+    KfReleaseSpinLock(&o->lock, irql);
+    if (e == &o->head)
+      break;
+    irp = IRP(e);
+    irp->status = 0xc000026e;
+    IoCompleteRequest(irp, 1);
+    irql = KfAcquireSpinLock(&o->lock);
+    e = o->head.flink;
   }
-  return;
 }

@@ -1,76 +1,95 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_28;
-extern int fn_822315A0();
-extern int fn_823F2E20();
-extern int fn_82517978();
-extern int fn_82520158();
-extern int fn_8256E1D8();
-extern int fn_8266EC60();
-extern int fn_8266EE08();
-extern int fn_8266F6A8();
-extern int fn_82673A28();
-extern int fn_82673BC0();
-extern unsigned int iStack_24;
-extern unsigned int iStack_2c;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_83276534;
-extern unsigned int lbl_832845F8;
-extern unsigned int lbl_832845FC;
-extern unsigned int uStack_30;
+typedef struct Rep_82299948 {
+    void *vt;
+    int uses;
+} Rep_82299948;
 
+typedef struct SharedPtr_82299948 {
+    void *ptr;
+    Rep_82299948 *rep;
+} SharedPtr_82299948;
 
-unsigned int * fn_82299948(unsigned int *param_1,unsigned int param_2,unsigned int param_3)
+typedef struct Name_82299948 {
+    int a;
+    int b;
+} Name_82299948;
 
+typedef struct Obj_82299948 {
+    void *ptr;
+    Rep_82299948 *rep;
+    int id;
+    char pad[0x120c - 0xc];
+    int f120c;
+    int f1210;
+    int f1214;
+    int f1218;
+    float f121c;
+    int f1220;
+    int f1224;
+    int f1228;
+    int f122c;
+} Obj_82299948;
+
+extern SharedPtr_82299948 lbl_832845F8;
+extern int lbl_83276534;
+extern float lbl_821CC160;
+
+extern void fn_82520158(const char *name, Name_82299948 *out, int flag);
+extern void *fn_8266EC60(void);
+extern SharedPtr_82299948 *fn_8266EE08(SharedPtr_82299948 *out, void *mgr, Name_82299948 *name, int a, int b, int c);
+extern void fn_823F2E20(Obj_82299948 *dst, SharedPtr_82299948 *src);
+extern void fn_822315A0(Rep_82299948 *rep);
+extern void fn_8266F6A8(void *p, int v);
+extern void fn_8256E1D8(SharedPtr_82299948 *w, void *p, Rep_82299948 *rep);
+extern void fn_82517978(SharedPtr_82299948 *out, void *p, Rep_82299948 *rep, int flag);
+extern void fn_82673A28(void *p, void (*cb)(void), void *ctx);
+extern void fn_82673BC0(void *p, void (*cb)(void), void *ctx);
+extern void fn_8229A2F8(void);
+extern void fn_8229A4C8(void);
+
+static __forceinline unsigned char expired_82299948(SharedPtr_82299948 *w)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  bool bVar3;
-  struct { unsigned int first; int second; } stack_pair_30;
-
-  unsigned char auStack_28 [4];
-  int iStack_24;
-  
-  param_1[0x484] = param_2;
-  param_1[0x486] = param_3;
-  *param_1 = 0;
-  uVar1 = ltcg_pool_0_0f;
-  param_1[1] = 0;
-  param_1[0x487] = uVar1;
-  param_1[0x483] = 0;
-  param_1[0x485] = 0;
-  param_1[2] = lbl_83276534;
-  lbl_83276534 = lbl_83276534 + 1;
-  param_1[0x488] = 0;
-  param_1[0x489] = 0;
-  param_1[0x48a] = 0;
-  param_1[0x48b] = 0;
-  if ((lbl_832845FC == 0) || (bVar3 = false, *(int *)(lbl_832845FC + 4) == 0)) {
-    bVar3 = true;
-  }
-  if (bVar3) {
-    fn_82520158(0xffffffff821aac84,&stack_pair_30.first,0);
-    uVar2 = fn_8266EC60();
-    uVar2 = fn_8266EE08(auStack_28,uVar2,&stack_pair_30.first,0,1,0);
-    fn_823F2E20(param_1,uVar2);
-    if (iStack_24 != 0) {
-      fn_822315A0();
-    }
-    fn_8266F6A8(*param_1,8);
-    fn_8256E1D8(0xffffffff832845f8,*param_1,param_1[1]);
-  }
-  else {
-    stack_pair_30.first = 0;
-    stack_pair_30.second = 0;
-    fn_82517978(&stack_pair_30.first,lbl_832845F8,lbl_832845FC,0);
-    fn_823F2E20(param_1,&stack_pair_30.first);
-    if (stack_pair_30.second != 0) {
-      fn_822315A0();
-    }
-  }
-  fn_82673A28(*param_1,0xffffffff8229a2f8,param_1);
-  fn_82673BC0(*param_1,0xffffffff8229a4c8,param_1);
-  return param_1;
+    return w->rep == 0 || w->rep->uses == 0;
 }
 
+Obj_82299948 *fn_82299948(Obj_82299948 *p, int a2, int a3)
+{
+    int id;
+
+    p->f1210 = a2;
+    p->f1218 = a3;
+    id = lbl_83276534;
+    p->ptr = 0;
+    p->rep = 0;
+    p->f121c = lbl_821CC160;
+    p->f120c = 0;
+    p->f1214 = 0;
+    p->id = id;
+    p->f1220 = 0;
+    p->f1224 = 0;
+    p->f1228 = 0;
+    p->f122c = 0;
+    lbl_83276534 = id + 1;
+    if (expired_82299948(&lbl_832845F8)) {
+        Name_82299948 name;
+        SharedPtr_82299948 tmp;
+        fn_82520158("ui_captions", &name, 0);
+        fn_823F2E20(p, fn_8266EE08(&tmp, fn_8266EC60(), &name, 0, 1, 0));
+        if (tmp.rep != 0) {
+            fn_822315A0(tmp.rep);
+        }
+        fn_8266F6A8(p->ptr, 8);
+        fn_8256E1D8(&lbl_832845F8, p->ptr, p->rep);
+    } else {
+        SharedPtr_82299948 sp;
+        sp.ptr = 0;
+        sp.rep = 0;
+        fn_82517978(&sp, lbl_832845F8.ptr, lbl_832845F8.rep, 0);
+        fn_823F2E20(p, &sp);
+        if (sp.rep != 0) {
+            fn_822315A0(sp.rep);
+        }
+    }
+    fn_82673A28(p->ptr, fn_8229A2F8, p);
+    fn_82673BC0(p->ptr, fn_8229A4C8, p);
+    return p;
+}

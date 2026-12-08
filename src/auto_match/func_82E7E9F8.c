@@ -1,164 +1,136 @@
-typedef unsigned char bool;
-extern int fn_82F65AC0();
-extern int fn_82F6ADA8();
+#include <string.h>
 
+#pragma intrinsic(memcmp)
 
-unsigned __int64 fn_82E7E9F8(unsigned short *param_1,unsigned short *param_2,int *param_3)
+typedef struct Guid_82E7E9F8 {
+    unsigned long data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82E7E9F8;
 
+typedef struct FileTime_82E7E9F8 {
+    unsigned long low;
+    unsigned long high;
+} FileTime_82E7E9F8;
+
+typedef struct PropVariant_82E7E9F8 {
+    unsigned short vt;
+    unsigned short reserved1;
+    unsigned short reserved2;
+    unsigned short reserved3;
+    union {
+        char cVal;
+        unsigned char bVal;
+        short iVal;
+        unsigned short uiVal;
+        long lVal;
+        unsigned long ulVal;
+        __int64 hVal;
+        unsigned __int64 uhVal;
+        float fltVal;
+        double dblVal;
+        unsigned short boolVal;
+        void *punkVal;
+        char *pszVal;
+        unsigned short *pwszVal;
+        Guid_82E7E9F8 *puuid;
+        FileTime_82E7E9F8 filetime;
+    } u;
+} PropVariant_82E7E9F8;
+
+int stricmp(const char *a, const char *b);
+extern int fn_82F6ADA8(const unsigned short *a, const unsigned short *b);
+
+long fn_82E7E9F8(PropVariant_82E7E9F8 *self, PropVariant_82E7E9F8 *other, int *result)
 {
-  char cVar1;
-  char cVar2;
-  unsigned short uVar3;
-  int iVar4;
-  char *pcVar5;
-  __int64 lVar6;
-  char *pcVar8;
-  unsigned int uVar9;
-  unsigned __int64 uVar7;
-  char *pcVar11;
-  unsigned int uVar12;
-  unsigned __int64 uVar10;
-  unsigned short *puVar13;
-  bool bVar14;
-  unsigned char bVar15;
-  
-  lVar6 = 0;
-  if (((param_2 == (unsigned short *)0x0) || (param_3 == (int *)0x0)) || (param_1 == param_2)) {
-    return 0xffffffff80004003;
-  }
-  *param_3 = 0;
-  uVar3 = *param_1;
-  if ((uVar3 & 0x1000) != 0) {
-    return 0xffffffffc00d36eb;
-  }
-  if (*param_2 != uVar3) {
-    return 0xffffffffc00d36e7;
-  }
-  switch(uVar3 & 0xfff) {
-  case 0:
-  case 1:
-    goto switchD_82e7eaa4_caseD_0;
-  case 2:
-    uVar10 = (unsigned __int64)(short)param_2[4];
-    uVar7 = (unsigned __int64)(short)param_1[4];
-    break;
-  case 3:
-  case 10:
-  case 0x16:
-    uVar10 = (unsigned __int64)*(unsigned int *)(param_2 + 4);
-    uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 4);
-    break;
-  case 4:
-    if (*(float *)(param_2 + 4) < *(float *)(param_1 + 4)) goto LAB_82e7eb3c;
-    bVar15 = (*(float *)(param_1 + 4) < *(float *)(param_2 + 4)) << 2;
-    goto LAB_82e7ebb0;
-  case 5:
-  case 7:
-    if (*(double *)(param_1 + 4) <= *(double *)(param_2 + 4)) {
-      bVar15 = (*(double *)(param_1 + 4) < *(double *)(param_2 + 4)) << 2;
-      goto LAB_82e7ebb0;
-    }
-    goto LAB_82e7eb3c;
-  case 6:
-  case 0x14:
-    bVar15 = (*(__int64 *)(param_2 + 4) < *(__int64 *)(param_1 + 4)) << 3 |
-             (*(__int64 *)(param_1 + 4) < *(__int64 *)(param_2 + 4)) << 2;
-    goto LAB_82e7ebac;
-  case 8:
-  case 0x1f:
-    iVar4 = fn_82F6ADA8(*(unsigned int *)(param_2 + 4),*(unsigned int *)(param_1 + 4));
-    goto LAB_82e7eabc;
-  case 9:
-  case 0xd:
-    uVar12 = *(unsigned int *)(param_2 + 4);
-    uVar9 = *(unsigned int *)(param_1 + 4);
-    goto LAB_82e7eb18;
-  case 0xb:
-    uVar12 = (unsigned int)param_2[4];
-    uVar9 = (unsigned int)param_1[4];
-LAB_82e7eb18:
-    bVar14 = uVar9 == uVar12;
-    goto LAB_82e7eb04;
-  default:
-    return 0xffffffffc00d36e8;
-  case 0x10:
-    uVar10 = (unsigned __int64)*(char *)(param_2 + 4);
-    uVar7 = (unsigned __int64)*(char *)(param_1 + 4);
-    break;
-  case 0x11:
-    uVar12 = (unsigned int)*(unsigned char *)(param_2 + 4);
-    uVar9 = (unsigned int)*(unsigned char *)(param_1 + 4);
-    goto LAB_82e7eb60;
-  case 0x12:
-    uVar12 = (unsigned int)param_2[4];
-    uVar9 = (unsigned int)param_1[4];
-    goto LAB_82e7eb60;
-  case 0x13:
-  case 0x17:
-    uVar12 = *(unsigned int *)(param_2 + 4);
-    uVar9 = *(unsigned int *)(param_1 + 4);
-LAB_82e7eb60:
-    if (uVar9 <= uVar12) {
-      bVar14 = uVar12 <= uVar9;
-LAB_82e7eb04:
-      iVar4 = -(unsigned int)!bVar14;
-      goto LAB_82e7eb08;
-    }
-    goto LAB_82e7eb3c;
-  case 0x15:
-    bVar15 = (*(unsigned __int64 *)(param_2 + 4) < *(unsigned __int64 *)(param_1 + 4)) << 3 |
-             (*(unsigned __int64 *)(param_1 + 4) < *(unsigned __int64 *)(param_2 + 4)) << 2;
-LAB_82e7ebac:
-    if (!(bool)(bVar15 >> 3)) {
-LAB_82e7ebb0:
-      iVar4 = -1;
-      if (!(bool)(bVar15 >> 2 & 1)) {
-        iVar4 = 0;
-      }
-      goto LAB_82e7eb08;
-    }
-    goto LAB_82e7eb3c;
-  case 0x1e:
-    iVar4 = fn_82F65AC0(*(unsigned int *)(param_2 + 4),*(unsigned int *)(param_1 + 4));
-LAB_82e7eabc:
-    *param_3 = iVar4;
-    return 0;
-  case 0x40:
-    puVar13 = param_2 + 4;
-    param_1 = param_1 + 4;
-    do {
-      lVar6 = (unsigned __int64)*(unsigned char *)puVar13 - (unsigned __int64)*(unsigned char *)param_1;
-      if (lVar6 != 0) break;
-      puVar13 = (unsigned short *)((int)puVar13 + 1);
-      param_1 = (unsigned short *)((int)param_1 + 1);
-    } while (puVar13 != param_2 + 8);
-    goto switchD_82e7eaa4_caseD_0;
-  case 0x48:
-    pcVar11 = *(char **)(param_2 + 4);
-    pcVar8 = *(char **)(param_1 + 4);
-    pcVar5 = pcVar11 + 0x10;
-    do {
-      cVar1 = *pcVar11;
-      cVar2 = *pcVar8;
-      if (cVar1 != cVar2) break;
-      pcVar11 = pcVar11 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (pcVar11 != pcVar5);
-    bVar14 = cVar1 == cVar2;
-    goto LAB_82e7eb04;
-  }
-  if ((int)uVar10 < (int)uVar7) {
-LAB_82e7eb3c:
-    iVar4 = -1;
-  }
-  else {
-    iVar4 = -((int)uVar10 >> 0x1f) - ((unsigned int)(uVar7 < uVar10) - ((int)uVar7 >> 0x1f));
-  }
-LAB_82e7eb08:
-  *param_3 = iVar4;
-  return 0;
-switchD_82e7eaa4_caseD_0:
-  *param_3 = (int)lVar6;
-  return 0;
-}
+    long hr = 0;
 
+    if (other == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    if (result == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    if (self == other) {
+        hr = 0x80004003;
+        goto done;
+    }
+    *result = 0;
+    if (self->vt & 0x1000) {
+        hr = 0xC00D36EB;
+        goto done;
+    }
+    if (other->vt != self->vt) {
+        hr = 0xC00D36E7;
+        goto done;
+    }
+    switch (self->vt & 0xfff) {
+    case 0:
+    case 1:
+        *result = 0;
+        break;
+    case 30:
+        *result = stricmp(other->u.pszVal, self->u.pszVal);
+        break;
+    case 8:
+    case 31:
+        *result = fn_82F6ADA8(other->u.pwszVal, self->u.pwszVal);
+        break;
+    case 72:
+        *result = memcmp(other->u.puuid, self->u.puuid, sizeof(Guid_82E7E9F8)) != 0 ? -1 : 0;
+        break;
+    case 11:
+        *result = other->u.boolVal != self->u.boolVal ? -1 : 0;
+        break;
+    case 16:
+        *result = other->u.cVal < self->u.cVal ? -1 : (other->u.cVal > self->u.cVal ? -1 : 0);
+        break;
+    case 17:
+        *result = other->u.bVal < self->u.bVal ? -1 : (other->u.bVal > self->u.bVal ? -1 : 0);
+        break;
+    case 2:
+        *result = other->u.iVal < self->u.iVal ? -1 : (other->u.iVal > self->u.iVal ? -1 : 0);
+        break;
+    case 18:
+        *result = other->u.uiVal < self->u.uiVal ? -1 : (other->u.uiVal > self->u.uiVal ? -1 : 0);
+        break;
+    case 3:
+    case 10:
+    case 22:
+        *result = other->u.lVal < self->u.lVal ? -1 : (other->u.lVal > self->u.lVal ? -1 : 0);
+        break;
+    case 19:
+    case 23:
+        *result = other->u.ulVal < self->u.ulVal ? -1 : (other->u.ulVal > self->u.ulVal ? -1 : 0);
+        break;
+    case 6:
+    case 20:
+        *result = other->u.hVal < self->u.hVal ? -1 : (other->u.hVal > self->u.hVal ? -1 : 0);
+        break;
+    case 21:
+        *result = other->u.uhVal < self->u.uhVal ? -1 : (other->u.uhVal > self->u.uhVal ? -1 : 0);
+        break;
+    case 4:
+        *result = other->u.fltVal < self->u.fltVal ? -1 : (other->u.fltVal > self->u.fltVal ? -1 : 0);
+        break;
+    case 5:
+    case 7:
+        *result = other->u.dblVal < self->u.dblVal ? -1 : (other->u.dblVal > self->u.dblVal ? -1 : 0);
+        break;
+    case 64:
+        *result = memcmp(&other->u.filetime, &self->u.filetime, sizeof(FileTime_82E7E9F8));
+        break;
+    case 9:
+    case 13:
+        *result = other->u.punkVal != self->u.punkVal ? -1 : 0;
+        break;
+    default:
+        hr = 0xC00D36E8;
+        break;
+    }
+done:
+    return hr;
+}

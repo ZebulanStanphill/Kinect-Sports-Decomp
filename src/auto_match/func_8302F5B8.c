@@ -1,234 +1,259 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned __int64 U64;
 
-extern int fn_82FAB9C0();
-extern void fn_82FF5140();
-extern int * fn_83004208();
-extern int fn_8300CAF0();
-extern void fn_8301AE78();
-extern char fn_8301AEF8();
-extern int fn_83031170();
-extern int fn_83032B40();
-extern void fn_83032D88();
-extern void fn_83033910();
-extern int fn_830339D8();
-extern int fn_83033B60();
-extern unsigned int * fn_83033C00();
-extern int fn_83033C70();
-extern int fn_83033D28();
-extern int fn_83033DC8();
-extern unsigned int lbl_832642E0;
-extern unsigned int lbl_832642EC;
-extern unsigned int lbl_83264304;
-extern int memcpy();
+typedef struct Ctx_8302F5B8 {
+    int a[4];
+    void *ptr;              /* 0x10 */
+    int b[3];
+} Ctx_8302F5B8;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Blk_8302F5B8 {
+    U64 a, b, c;
+} Blk_8302F5B8;
 
-int fn_8302F5B8(uint param_1,int *param_2)
+typedef struct Event_8302F5B8 {
+    int type;               /* 0x00 */
+    int f4;
+    int f8;                 /* 0x08 */
+    int fc;
+    Blk_8302F5B8 blk;       /* 0x10 */
+    unsigned char data[0x48]; /* 0x28 */
+    int f70;                /* 0x70 */
+    int f74;
+    Ctx_8302F5B8 *f78;      /* 0x78 */
+    unsigned int f7c;       /* 0x7c */
+    int f80;
+    int f84;
+} Event_8302F5B8;
 
+typedef struct Args_8302F5B8 {
+    Blk_8302F5B8 x;         /* 0x00 */
+    int y;                  /* 0x18 */
+    unsigned char z[0x48];  /* 0x1c */
+    int w;                  /* 0x64 */
+} Args_8302F5B8;
+
+typedef struct Vec_8302F5B8 {
+    unsigned int *begin;
+    unsigned int *end;
+} Vec_8302F5B8;
+
+typedef struct VNode_8302F5B8 {
+    struct VNode_8302F5B8 *next;
+    unsigned int key;
+    Vec_8302F5B8 value;
+} VNode_8302F5B8;
+
+typedef struct Info_8302F5B8 {
+    int a;
+    int b;
+    unsigned char f0 : 1;
+    unsigned char f1 : 1;
+    unsigned char f2 : 1;
+    unsigned char skip : 1;
+    unsigned char excl : 1;
+    unsigned char rest : 3;
+    unsigned char pad[3];
+} Info_8302F5B8;
+
+typedef struct INode_8302F5B8 {
+    struct INode_8302F5B8 *next;
+    unsigned int key;
+    Info_8302F5B8 value;
+} INode_8302F5B8;
+
+typedef struct Obj_8302F5B8 {
+    void **vt;              /* 0x00 */
+    int f4;
+    int f8;
+    int fc;                 /* 0x0c */
+    char pad10[0x2e];
+    unsigned char flags3e;  /* 0x3e */
+    char pad3f[0xa8 - 0x3f];
+    char subA8[0x10];       /* 0xa8 */
+    int fb8;                /* 0xb8 */
+    int fbc;                /* 0xbc */
+    unsigned int fc0;       /* 0xc0 */
+    VNode_8302F5B8 *mapC4;  /* 0xc4 */
+    char padC8[0x1c];
+    INode_8302F5B8 *mapE4;  /* 0xe4 */
+    char padE8[0x1c];
+    char sub104[4];         /* 0x104 */
+} Obj_8302F5B8;
+
+typedef struct Handler_8302F5B8 {
+    void **vt;
+} Handler_8302F5B8;
+
+typedef struct Pair_8302F5B8 {
+    unsigned int first;
+    int second;
+} Pair_8302F5B8;
+
+extern void *memcpy(void *, const void *, unsigned int);
+extern Handler_8302F5B8 *fn_82FAB9C0(char *);
+extern void fn_82FF5140(int, int);
+extern void fn_83004208(void **, void *);
+extern unsigned int fn_8300CAF0(void *, int, int, int);
+extern void fn_8301AE78(Pair_8302F5B8 *, int, int, int);
+extern void fn_8301AEF8(int, int, int, Pair_8302F5B8 *);
+extern unsigned int fn_83031170(void *, Args_8302F5B8 *);
+extern void *fn_83032B40(void);
+extern void fn_83032D88(void *);
+extern void fn_83033910(Ctx_8302F5B8 *);
+extern void fn_830339D8(Ctx_8302F5B8 *, Ctx_8302F5B8 *);
+extern int fn_83033B60(Obj_8302F5B8 *, Ctx_8302F5B8 *, Event_8302F5B8 *, void **);
+extern void fn_83033C00(void **, Event_8302F5B8 *, Obj_8302F5B8 *);
+extern void *fn_83033C70(Obj_8302F5B8 *, void *);
+extern int fn_83033D28(Obj_8302F5B8 *, void *);
+extern int fn_83033DC8(Obj_8302F5B8 *, Event_8302F5B8 *);
+extern char *lbl_832642E0;
+extern int lbl_832642EC;
+extern int lbl_83264304;
+
+static __forceinline Vec_8302F5B8 *FindVec_8302F5B8(VNode_8302F5B8 *n, unsigned int key)
 {
-  bool bVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int *piVar4;
-  bool bVar5;
-  void *pvVar6;
-  undefined4 uVar7;
-  int iVar8;
-  int iVar9;
-  int *piVar10;
-  uint uVar11;
-  void *pvVar12;
-  int iVar13;
-  uint *puVar14;
-  int *piVar15;
-  undefined4 *puVar16;
-  byte bVar17;
-  uint *puVar18;
-  void *apvStack_130 [2];
-  int iStack_128;
-  int iStack_124;
-  undefined4 uStack_120;
-  undefined4 uStack_11c;
-  undefined4 uStack_118;
-  undefined1 auStack_110 [16];
-  void *apvStack_100 [4];
-  int uStack_f0;
-  int uStack_e8;
-  int uStack_e0;
-  int iStack_d8;
-  undefined1 auStack_d4 [72];
-  int iStack_8c;
-  undefined1 *puStack_78;
-  int iStack_74;
-  
-  iVar2 = *param_2;
-  piVar4 = (int *)param_1;
-  iVar13 = 2;
-  iVar8 = fn_8300CAF0(piVar4 + 0x2a,param_2[2],(void *)piVar4[0x2f],piVar4[0x2e]);
-  if ((*(byte *)((int)piVar4 + 0x3e) & 0x40) != 0) {
-    iStack_8c = param_2[0x1c];
-    iStack_d8 = param_2[2];
-    uStack_f0 = *(undefined8 *)(param_2 + 4);
-    uStack_e8 = *(undefined8 *)(param_2 + 6);
-    uStack_e0 = *(undefined8 *)(param_2 + 8);
-    memcpy(auStack_d4,param_2 + 10,0x48);
-    iVar9 = fn_83031170(param_1 + 0x104,&uStack_f0);
-    if (iVar9 == 0) {
-      return 2;
+    for (; n != 0; n = n->next) {
+        if (n->key == key)
+            return &n->value;
     }
-    fn_82FF5140((ulonglong)lbl_83264304,param_2[8]);
-    (**(code **)(*piVar4 + 0x94))(param_1,3);
-  }
-  fn_83033C00(apvStack_130,param_2,param_1);
-  iVar9 = 0;
-  puVar16 = (undefined4 *)piVar4[0x31];
-  for (puVar3 = puVar16; puVar3 != (undefined4 *)0x0; puVar3 = (undefined4 *)*puVar3) {
-    if (puVar3[1] == iVar8) {
-      piVar15 = puVar3 + 2;
-      if (piVar15 != (int *)0x0) goto LAB_8302f714;
-      break;
+    return 0;
+}
+
+static __forceinline Info_8302F5B8 *FindInfo_8302F5B8(INode_8302F5B8 *n, unsigned int key)
+{
+    for (; n != 0; n = n->next) {
+        if (n->key == key)
+            return &n->value;
     }
-  }
-  iVar8 = piVar4[0x30];
-  for (; puVar16 != (undefined4 *)0x0; puVar16 = (undefined4 *)*puVar16) {
-    if (puVar16[1] == iVar8) {
-      piVar15 = puVar16 + 2;
-      if (piVar15 != (int *)0x0) goto LAB_8302f714;
-      break;
+    return 0;
+}
+
+int fn_8302F5B8(Obj_8302F5B8 *self, Event_8302F5B8 *p2)
+{
+    unsigned char isOne;
+    unsigned char first;
+    int r;
+    unsigned int key;
+    unsigned int count;
+    void *holder;
+    Pair_8302F5B8 pair;
+    Info_8302F5B8 info;
+    Ctx_8302F5B8 ctx;
+    union {
+        Args_8302F5B8 a;
+        Event_8302F5B8 ev;
+    } u;
+    Vec_8302F5B8 *vec;
+    Vec_8302F5B8 *prev;
+    unsigned int *it;
+
+    isOne = p2->type == 1;
+    r = 2;
+    key = fn_8300CAF0(self->subA8, p2->f8, self->fbc, self->fb8);
+    if (self->flags3e & 0x40) {
+        u.a.w = p2->f70;
+        u.a.y = p2->f8;
+        u.a.x = p2->blk;
+        memcpy(u.a.z, p2->data, 0x48);
+        if (fn_83031170(self->sub104, &u.a) == 0)
+            return 2;
+        fn_82FF5140(lbl_83264304, *(int *)&p2->blk.c);
+        ((void (*)(Obj_8302F5B8 *, int))self->vt[0x94 / 4])(self, 3);
     }
-  }
-  goto LAB_8302f9d8;
-LAB_8302f714:
-  fn_8301AE78(&iStack_128,lbl_832642EC,(void *)param_2[2],piVar4[3]);
-  for (puVar16 = (undefined4 *)piVar4[0x31]; puVar16 != (undefined4 *)0x0;
-      puVar16 = (undefined4 *)*puVar16) {
-    if (puVar16[1] == iStack_128) {
-      puVar16 = puVar16 + 2;
-      goto LAB_8302f758;
+    fn_83033C00(&holder, p2, self);
+    count = 0;
+    vec = FindVec_8302F5B8(self->mapC4, key);
+    if (vec == 0) {
+        key = self->fc0;
+        vec = FindVec_8302F5B8(self->mapC4, key);
+        if (vec == 0)
+            goto done;
     }
-  }
-  puVar16 = (undefined4 *)0x0;
-LAB_8302f758:
-  if (iStack_128 == iVar8) {
-    iStack_124 = iStack_124 + 1;
-  }
-  else {
-    iStack_124 = 1;
-    iStack_128 = iVar8;
-  }
-  bVar5 = iStack_124 == 1;
-  fn_8301AEF8((ulonglong)lbl_832642EC,param_2[2],(ulonglong)(uint)piVar4[3],&iStack_128);
-  puVar18 = (uint *)*piVar15;
-  if (puVar18 != (uint *)piVar15[1]) {
-    do {
-      memcpy(&uStack_f0,param_2,0x88);
-      uVar11 = *puVar18;
-      for (puVar3 = (undefined4 *)piVar4[0x39]; puVar3 != (undefined4 *)0x0;
-          puVar3 = (undefined4 *)*puVar3) {
-        if (puVar3[1] == uVar11) {
-          if (puVar3 + 2 != (undefined4 *)0x0) {
-            uStack_120 = puVar3[2];
-            uStack_11c = puVar3[3];
-            (*((unsigned char *)(&(uStack_118)) + 0)) = (byte)((uint)puVar3[4] >> 0x18);
-            uVar7 = puVar3[4];
-            bVar17 = (*((unsigned char *)(&(uStack_118)) + 0));
-            goto LAB_8302f7f4;
-          }
-          break;
+    fn_8301AE78(&pair, lbl_832642EC, p2->f8, self->fc);
+    prev = FindVec_8302F5B8(self->mapC4, pair.first);
+    if (pair.first == key) {
+        pair.second++;
+    } else {
+        pair.second = 1;
+        pair.first = key;
+    }
+    first = pair.second == 1;
+    fn_8301AEF8(lbl_832642EC, p2->f8, self->fc, &pair);
+    for (it = vec->begin; it != vec->end; it++) {
+        Info_8302F5B8 *ip;
+        Handler_8302F5B8 *obj;
+        unsigned int id;
+
+        memcpy(&u.ev, p2, 0x88);
+        id = *it;
+        ip = FindInfo_8302F5B8(self->mapE4, id);
+        if (ip != 0) {
+            info = *ip;
+        } else {
+            info.f0 = 0;
+            info.f1 = 0;
+            info.f2 = 0;
+            info.skip = 0;
+            info.excl = 0;
         }
-      }
-      uVar7 = uStack_118;
-      bVar17 = 0;
-LAB_8302f7f4:
-      uStack_118 = uVar7;
-      if (((*(byte *)((int)piVar4 + 0x3e) & 0x40) == 0) || ((bVar17 & 8) == 0)) {
-LAB_8302f884:
-        if ((((bVar5) || ((bVar17 & 0x10) == 0)) && ((iStack_74 == 0 || (iVar9 == 0)))) &&
-           (piVar10 = (int *)fn_82FAB9C0(lbl_832642E0 + 4,uVar11), piVar10 != (int *)0x0)) {
-          if (iVar2 == 1) {
-            fn_830339D8(auStack_110,puStack_78);
-            if ((piVar15[1] - *piVar15 & 0xfffffffcU) == 4) {
-              uVar11 = fn_83033C70(param_1,*(undefined4 *)(puStack_78 + 0x10));
-              fn_83004208(apvStack_100,uVar11);
-LAB_8302f97c:
-              puStack_78 = auStack_110;
-              iVar13 = (**(code **)(*piVar10 + 0x18))(piVar10,&uStack_f0);
+        if ((self->flags3e & 0x40) && info.excl) {
+            unsigned char inPrev = 0;
+            if (prev != 0) {
+                unsigned int *q;
+                for (q = prev->begin; q != prev->end; q++) {
+                    if (*q == id) {
+                        inPrev = 1;
+                        break;
+                    }
+                }
             }
-            else {
-              pvVar12 = (void *)fn_83032B40();
-              pvVar6 = apvStack_100[0];
-              bVar1 = apvStack_100[0] != (void *)0x0;
-              apvStack_100[0] = pvVar12;
-              if (bVar1) {
-                fn_83032D88(pvVar6);
-              }
-              if (apvStack_100[0] == (void *)0x0) {
-                iVar13 = 0x34;
-              }
-              else {
-                iVar13 = fn_83033B60((int)piVar4,auStack_110,&uStack_f0,apvStack_130);
-                if (iVar13 == 1) goto LAB_8302f97c;
-              }
-            }
-            fn_83033910(auStack_110);
-          }
-          else {
-            iVar13 = (**(code **)(*piVar10 + 0x18))(piVar10,&uStack_f0);
-          }
-          if (iVar13 == 1) {
-            iVar9 = iVar9 + 1;
-          }
-          (**(code **)(*piVar10 + 8))(piVar10);
+            if (inPrev)
+                continue;
         }
-      }
-      else {
-        bVar1 = false;
-        if (puVar16 != (undefined4 *)0x0) {
-          for (puVar14 = (uint *)*puVar16; puVar14 != (uint *)puVar16[1]; puVar14 = puVar14 + 1) {
-            if (*puVar14 == uVar11) {
-              bVar1 = true;
-              break;
+        if (!first && info.skip)
+            continue;
+        if (u.ev.f7c != 0 && count != 0)
+            continue;
+        obj = fn_82FAB9C0(lbl_832642E0 + 4);
+        if (obj == 0)
+            continue;
+        if (!isOne) {
+            r = ((int (*)(Handler_8302F5B8 *, Event_8302F5B8 *))obj->vt[0x18 / 4])(obj, &u.ev);
+        } else {
+            fn_830339D8(&ctx, u.ev.f78);
+            if (vec->end - vec->begin == 1) {
+                fn_83004208(&ctx.ptr, fn_83033C70(self, u.ev.f78->ptr));
+            } else {
+                void *n = fn_83032B40();
+                void *old = ctx.ptr;
+                ctx.ptr = n;
+                if (old != 0)
+                    fn_83032D88(old);
+                if (ctx.ptr == 0) {
+                    r = 0x34;
+                    goto ctx_done;
+                }
+                r = fn_83033B60(self, &ctx, &u.ev, &holder);
+                if (r != 1)
+                    goto ctx_done;
             }
-          }
+            u.ev.f78 = &ctx;
+            r = ((int (*)(Handler_8302F5B8 *, Event_8302F5B8 *))obj->vt[0x18 / 4])(obj, &u.ev);
+ctx_done:
+            fn_83033910(&ctx);
         }
-        if (!bVar1) goto LAB_8302f884;
-      }
-      puVar18 = puVar18 + 1;
-    } while (puVar18 != (uint *)piVar15[1]);
-  }
-LAB_8302f9d8:
-  if (iVar2 == 1) {
-    if ((iVar9 == 0) && ((*(byte *)((int)piVar4 + 0x3e) & 0x40) == 0)) {
-      iVar13 = fn_83033DC8(piVar4,(int)param_2);
+        if (r == 1)
+            count++;
+        ((void (*)(Handler_8302F5B8 *))obj->vt[8 / 4])(obj);
     }
-    else {
-      if (apvStack_130[0] == (void *)0x0) {
-        return iVar13;
-      }
-      iVar13 = fn_83033D28((int)piVar4,(uint)apvStack_130[0]);
+done:
+    if (isOne) {
+        if (count == 0 && (self->flags3e & 0x40) == 0)
+            r = fn_83033DC8(self, p2);
+        else if (holder != 0)
+            r = fn_83033D28(self, holder);
     }
-  }
-  if (apvStack_130[0] != (void *)0x0) {
-    fn_83032D88(apvStack_130[0]);
-  }
-  return iVar13;
+    if (holder != 0)
+        fn_83032D88(holder);
+    return r;
 }

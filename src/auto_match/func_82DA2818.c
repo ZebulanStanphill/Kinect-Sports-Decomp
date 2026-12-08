@@ -1,49 +1,67 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+struct Elem_82DA2818;
+struct Sub_82DA2818;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef void (*Handler_82DA2818)(struct Sub_82DA2818 *sub, struct Elem_82DA2818 *elem, struct Table_82DA2818 **ctx,
+                                 void *arg);
 
-void fn_82DA2818(int param_1,int param_2,int *param_3)
+typedef struct Entry_82DA2818 {
+    Handler_82DA2818 handler;
+    char pad4[0x10];
+} Entry_82DA2818;
 
+typedef struct Table_82DA2818 {
+    char pad0[0x1a0];
+    unsigned char types[0x40][0x20];
+    char pad9a0[8];
+    Entry_82DA2818 entries[1];
+} Table_82DA2818;
+
+typedef struct Kind_82DA2818 {
+    char pad0[0xc];
+    int row;
+} Kind_82DA2818;
+
+typedef struct Sub_82DA2818 {
+    Kind_82DA2818 *kind;
+} Sub_82DA2818;
+
+typedef struct ElemHdr_82DA2818 {
+    char pad0[0xc];
+    int column;
+} ElemHdr_82DA2818;
+
+typedef struct Elem_82DA2818 {
+    ElemHdr_82DA2818 *hdr;
+} Elem_82DA2818;
+
+typedef struct Mid_82DA2818 {
+    char pad0[0x78];
+    Table_82DA2818 **ctx;
+} Mid_82DA2818;
+
+typedef struct Self_82DA2818 {
+    int pad0;
+    int pad4;
+    Mid_82DA2818 *mid;
+    int pad0c;
+    Sub_82DA2818 sub;
+    char pad14[0x160 - 0x14];
+    Elem_82DA2818 **elems;
+    int count;
+} Self_82DA2818;
+
+void fn_82DA2818(Self_82DA2818 *self, void *arg, Table_82DA2818 **ctx)
 {
-  int iVar1;
-  int *piVar2;
-  int lVar3;
-  uint uVar4;
-  
-  if (param_3 == (int *)0x0) {
-    param_3 = *(int **)(*(int *)(param_1 + 8) + 0x78);
-  }
-  iVar1 = *param_3;
-  uVar4 = (ulonglong)*(uint *)(param_1 + 0x164) - 1;
-  if (-1 < uVar4) {
-    lVar3 = (uVar4 & 0x3fffffff) << 2;
-    do {
-      piVar2 = *(int **)(*(int *)(param_1 + 0x160) + (int)lVar3);
-      (**(code **)((uint)*(byte *)((*(int *)(*(int *)(param_1 + 0x10) + 0xc) + 0xd) * 0x20 +
-                                   *(int *)(*piVar2 + 0xc) + iVar1) * 0x14 + iVar1 + 0x9a8))
-                ((int *)(param_1 + 0x10),piVar2,param_3,param_2);
-      uVar4 = uVar4 - 1;
-      lVar3 = lVar3 + -4;
-    } while (-1 < (longlong)uVar4);
-  }
-  return;
+    Table_82DA2818 *table;
+    int i;
+
+    if (ctx == 0) {
+        ctx = self->mid->ctx;
+    }
+    table = *ctx;
+    for (i = self->count - 1; i >= 0; i--) {
+        Elem_82DA2818 *elem = self->elems[i];
+        unsigned char type = table->types[self->sub.kind->row][elem->hdr->column];
+        table->entries[type].handler(&self->sub, elem, ctx, arg);
+    }
 }

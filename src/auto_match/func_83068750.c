@@ -1,69 +1,81 @@
-#define true 1
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_e0;
-extern int fn_8305D7C8();
-extern int fn_8305E0F8();
-extern int fn_8305EC98();
-extern int fn_8305F258();
-extern int fn_8305F2E8();
-extern int fn_8305F320();
-extern int fn_83066810();
-extern int fn_83068418();
+typedef struct Polygon_83068750 {
+    char data[0x50];
+} Polygon_83068750;
 
+typedef struct Plane_83068750 {
+    char data[0x20];
+} Plane_83068750;
 
-void fn_83068750(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  int (**param_5)(),int (**param_6)(),unsigned __int64 param_7)
+typedef struct BspNode_83068750 BspNode_83068750;
 
+struct BspNode_83068750 {
+    char padding[0x10];
+    Plane_83068750 plane;    /* 0x10 */
+    BspNode_83068750 *front; /* 0x30 */
+    BspNode_83068750 *back;  /* 0x34 */
+};
+
+typedef void (*LeafCallback_83068750)(BspNode_83068750 *node, Polygon_83068750 *polygon, void *context);
+
+extern unsigned char fn_83068418(BspNode_83068750 *node);
+extern int fn_83066810(Plane_83068750 *plane, Polygon_83068750 *polygon, float epsilon, int flags);
+extern void fn_8305F2E8(Polygon_83068750 *polygon);
+extern void *fn_8305D7C8(Polygon_83068750 *polygon);
+extern void fn_8305E0F8(Polygon_83068750 *polygon, void *pool);
+extern void fn_8305EC98(Polygon_83068750 *polygon, Polygon_83068750 *source);
+extern void fn_8305F320(Polygon_83068750 *polygon, Plane_83068750 *plane, Polygon_83068750 *front,
+                        Polygon_83068750 *back, float epsilon);
+extern void fn_8305F258(Polygon_83068750 *polygon);
+
+void fn_83068750(BspNode_83068750 *node, Polygon_83068750 *polygon, float epsilon,
+                 LeafCallback_83068750 onFront, LeafCallback_83068750 onBack, void *context)
 {
-  int iVar2;
-  char cVar3;
-  unsigned __int64 uVar1;
-  int iVar4;
-  unsigned char auStack_e0 [80];
-  unsigned char auStack_90 [144];
-  
-  do {
-    while( true ) {
-      iVar4 = param_2;
-      cVar3 = fn_83068418(iVar4);
-      if (cVar3 != '\0') goto LAB_830687e4;
-      iVar2 = fn_83066810(param_1,iVar4 + 0x10,param_3);
-      if (iVar2 == 2) break;
-      if (iVar2 != 1) {
-        if (iVar2 != 3) {
-          return;
-        }
-        fn_8305F2E8(auStack_e0);
-        fn_8305F2E8(auStack_90);
-        uVar1 = fn_8305D7C8(param_3);
-        fn_8305E0F8(auStack_e0,uVar1);
-        uVar1 = fn_8305D7C8(param_3);
-        fn_8305E0F8(auStack_90,uVar1);
-        fn_8305EC98(auStack_e0,param_3);
-        fn_8305EC98(auStack_90,param_3);
-        fn_8305F320(param_1,param_3,iVar4 + 0x10,auStack_e0,auStack_90);
-        if (*(int *)(iVar4 + 0x34) == 0) {
-          if (param_6 != (int (**)())0x0) {
-            (*param_6)(iVar4,auStack_e0,param_7);
-          }
-        }
-        else {
-          ((int (*)())fn_83068750)(param_1,*(int *)(iVar4 + 0x34),auStack_e0);
-        }
-        ((int (*)())fn_83068750)(param_1,*(unsigned int *)(iVar4 + 0x30),auStack_90);
-        fn_8305F258(auStack_90);
-        fn_8305F258(auStack_e0);
-        return;
-      }
-      param_2 = *(int *)(iVar4 + 0x30);
-    }
-    param_2 = *(int *)(iVar4 + 0x34);
-  } while (*(int *)(iVar4 + 0x34) != 0);
-  param_5 = param_6;
-  if (param_6 != (int (**)())0x0) {
-LAB_830687e4:
-    (*param_5)(iVar4,param_3,param_7);
-  }
-  return;
-}
+    Polygon_83068750 backPart;
+    Polygon_83068750 frontPart;
+    int side;
 
+    for (;;) {
+        if (fn_83068418(node)) {
+            onFront(node, polygon, context);
+            return;
+        }
+        side = fn_83066810(&node->plane, polygon, epsilon, 0);
+        if (side == 2) {
+            if (node->back == 0) {
+                if (onBack != 0) {
+                    onBack(node, polygon, context);
+                }
+                return;
+            }
+            node = node->back;
+        } else if (side == 1) {
+            node = node->front;
+        } else {
+            if (side == 3) {
+                fn_8305F2E8(&backPart);
+                fn_8305F2E8(&frontPart);
+                fn_8305E0F8(&backPart, fn_8305D7C8(polygon));
+                fn_8305E0F8(&frontPart, fn_8305D7C8(polygon));
+                fn_8305EC98(&backPart, polygon);
+                fn_8305EC98(&frontPart, polygon);
+                fn_8305F320(polygon, &node->plane, &backPart, &frontPart, epsilon);
+                if (node->back != 0) {
+                    fn_83068750(node->back, &backPart, epsilon, onFront, onBack, context);
+                    fn_83068750(node->front, &frontPart, epsilon, onFront, onBack, context);
+                    fn_8305F258(&frontPart);
+                    fn_8305F258(&backPart);
+                } else {
+                    if (onBack != 0) {
+                        onBack(node, &backPart, context);
+                    }
+                    fn_83068750(node->front, &frontPart, epsilon, onFront, onBack, context);
+                    fn_8305F258(&frontPart);
+                    fn_8305F258(&backPart);
+                }
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+}

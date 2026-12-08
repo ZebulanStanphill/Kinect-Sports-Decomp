@@ -1,327 +1,196 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct TypeDesc_8291AA40 {
+    unsigned short typeClass; /* 0x0 */
+    unsigned short baseType;  /* 0x2 */
+    unsigned short rows;        /* 0x4 */
+    unsigned short columns;     /* 0x6 */
+    unsigned short elements;    /* 0x8 */
+    unsigned short memberCount; /* 0xa */
+} TypeDesc_8291AA40;
 
-extern int fn_829191A0();
-extern unsigned int lbl_8202E370;
-extern unsigned int lbl_8202E380;
-extern int trapWord();
+typedef struct Constant_8291AA40 Constant_8291AA40;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef int (*SetConstants_8291AA40)(void *device, unsigned int start, const unsigned int *data,
+                                     unsigned int *scratch, unsigned int count);
 
-uint fn_8291AA40(int param_1,undefined8 param_2,int *param_3,ulonglong param_4,longlong param_5)
+struct Constant_8291AA40 {
+    char pad00[0x8];
+    unsigned short padding;       /* 0x08 */
+    unsigned short registerIndex; /* 0x0a */
+    unsigned short registerCount; /* 0x0c */
+    char pad0E[0xa];
+    TypeDesc_8291AA40 *type;   /* 0x18 */
+    SetConstants_8291AA40 set; /* 0x1c */
+    unsigned int *scratch;     /* 0x20 */
+    char pad24[0x8];
+    int registersPerElement;     /* 0x2c */
+    unsigned int size;           /* 0x30 */
+    unsigned int elementSize;    /* 0x34 */
+    Constant_8291AA40 **members; /* 0x38 */
+};
 
+int fn_829191A0(Constant_8291AA40 *self, void *device, const unsigned int *data, unsigned int count,
+                unsigned int offset);
+
+extern unsigned int lbl_8202E370[4];
+extern unsigned int lbl_8202E380[4];
+
+int fn_8291AA40(Constant_8291AA40 *self, void *device, const unsigned int *const *matrices,
+                unsigned int count, unsigned int offset)
 {
-  ushort uVar1;
-  ushort uVar2;
-  ushort *puVar3;
-  void *pvVar4;
-  float *pfVar5;
-  ulonglong uVar6;
-  uint uVar7;
-  ulonglong uVar8;
-  uint uVar9;
-  undefined *puVar10;
-  uint uVar11;
-  longlong lVar12;
-  longlong lVar13;
-  ulonglong uVar14;
-  longlong lVar15;
-  uint uVar18;
-  undefined4 uVar19;
-  undefined4 *puVar20;
-  int *piVar21;
-  uint *puVar22;
-  ulonglong uVar16;
-  ulonglong uVar17;
-  uint uVar23;
-  ulonglong uVar24;
-  void *pvVar25;
-  int iVar26;
-  
-  puVar3 = *(ushort **)(param_1 + 0x18);
-  pvVar25 = *(void **)(param_1 + 0x20);
-  uVar1 = *puVar3;
-  if (uVar1 == 0) {
-    param_4 = (param_4 & 0xfffffff) << 4;
-    if (puVar3[4] < param_4) {
-      param_4 = (ulonglong)puVar3[4];
-    }
-    uVar11 = 0;
-    if (param_4 != 0) {
-      puVar20 = (undefined4 *)((int)pvVar25 + -4);
-      uVar24 = param_4;
-      do {
-        uVar9 = uVar11 & 3;
-        uVar18 = uVar11 >> 2;
-        uVar23 = uVar11 >> 2;
-        uVar11 = uVar11 + 1;
-        puVar20 = puVar20 + 1;
-        *puVar20 = *(undefined4 *)
-                    ((uVar9 * 4 + (uVar18 & 3)) * 4 + *(int *)((uVar23 & 0x3ffffffc) + (int)param_3)
-                    );
-        uVar24 = uVar24 - 1;
-      } while (uVar24 != 0);
-    }
-  }
-  else if (uVar1 == 1) {
-    param_4 = (param_4 & 0x3fffffff) << 2;
-    if (puVar3[4] < param_4) {
-      param_4 = (ulonglong)puVar3[4];
-    }
-    uVar24 = 0;
-    if (param_4 != 0) {
-      uVar11 = (uint)puVar3[3];
-      puVar20 = (undefined4 *)((int)pvVar25 + -4);
-      do {
-        uVar23 = 0;
-        if (uVar11 != 0) {
-          lVar15 = 0;
-          do {
-            if (uVar23 < 5) {
-              uVar19 = *(undefined4 *)
-                        (*(int *)(((uint)uVar24 & 0xfffffffc) + (int)param_3) +
-                        (int)(((uVar24 & 3) + lVar15 & 0xffffffff) << 2));
-            }
-            else {
-              uVar19 = 0;
-            }
-            puVar20 = puVar20 + 1;
-            *puVar20 = uVar19;
-            uVar23 = uVar23 + 1;
-            lVar15 = lVar15 + 4;
-            uVar11 = (uint)puVar3[3];
-          } while (uVar23 < uVar11);
+    TypeDesc_8291AA40 *type = self->type;
+    unsigned int *scratch = self->scratch;
+    const unsigned int *values;
+    unsigned int elements;
+    unsigned int element;
+    unsigned int width;
+    unsigned int height;
+    unsigned int padded;
+    unsigned int rowCount;
+    unsigned int total;
+    unsigned int row;
+    unsigned int col;
+    unsigned int i;
+    unsigned int k;
+    const unsigned int *fill;
+    unsigned int *out;
+    int hr;
+
+    switch (type->typeClass) {
+    case 0:
+        elements = count * 16;
+        if (elements > type->elements) {
+            elements = type->elements;
         }
-        uVar24 = uVar24 + 1;
-      } while ((uVar24 & 0xffffffff) < param_4);
-    }
-  }
-  else if (uVar1 < 3) {
-    if ((ulonglong)puVar3[4] < (param_4 & 0xffffffff)) {
-      param_4 = (ulonglong)puVar3[4];
-    }
-    if ((param_4 & 0xffffffff) != 0) {
-      puVar20 = (undefined4 *)((int)pvVar25 + -4);
-      uVar24 = param_4;
-      do {
-        uVar11 = 0;
-        if (puVar3[2] != 0) {
-          uVar23 = (uint)puVar3[3];
-          do {
-            uVar18 = 0;
-            if (uVar23 != 0) {
-              iVar26 = uVar11 << 2;
-              do {
-                if ((uVar11 < 5) && (uVar18 < 5)) {
-                  uVar19 = *(undefined4 *)(*param_3 + iVar26);
-                }
-                else {
-                  uVar19 = 0;
-                }
-                uVar18 = uVar18 + 1;
-                puVar20 = puVar20 + 1;
-                *puVar20 = uVar19;
-                uVar23 = (uint)puVar3[3];
-                iVar26 = iVar26 + 0x10;
-              } while (uVar18 < uVar23);
-            }
-            uVar11 = uVar11 + 1;
-          } while (uVar11 < puVar3[2]);
+        out = scratch;
+        for (i = 0; i < elements; i++) {
+            *out++ = matrices[i / 16][(i % 4) * 4 + i / 4 % 4];
         }
-        param_3 = param_3 + 1;
-        uVar24 = uVar24 - 1;
-      } while (uVar24 != 0);
-    }
-  }
-  else {
-    if (uVar1 != 3) {
-      if (uVar1 != 5) {
+        break;
+    case 1:
+        elements = count * 4;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        out = scratch;
+        for (element = 0; element < elements; element++) {
+            for (col = 0; col < type->columns; col++) {
+                *out++ = col > 4 ? 0 : matrices[element / 4][element % 4 + col * 4];
+            }
+        }
+        break;
+    case 2:
+        elements = count;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        out = scratch;
+        for (element = 0; element < elements; element++) {
+            for (row = 0; row < type->rows; row++) {
+                for (col = 0; col < type->columns; col++) {
+                    *out++ = (row > 4 || col > 4) ? 0 : matrices[element][col * 4 + row];
+                }
+            }
+        }
+        break;
+    case 3:
+        elements = count;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        out = scratch;
+        for (element = 0; element < elements; element++) {
+            for (col = 0; col < type->columns; col++) {
+                for (row = 0; row < type->rows; row++) {
+                    *out++ = (row > 4 || col > 4) ? 0 : matrices[element][col * 4 + row];
+                }
+            }
+        }
+        break;
+    case 5:
+        elements = count * 16 / self->elementSize;
+        if (elements > type->elements) {
+            elements = type->elements;
+        }
+        total = self->elementSize * elements;
+        out = scratch;
+        for (i = 0; i < total; i++) {
+            *out++ = matrices[i / 16][(i % 4) * 4 + i / 4 % 4];
+        }
+        values = scratch;
+        for (element = 0; element < elements; element++) {
+            for (i = 0; i < type->memberCount; i++) {
+                Constant_8291AA40 *member = self->members[i];
+
+                hr = fn_829191A0(member, device, values, member->size, offset);
+                if (hr < 0) {
+                    return hr;
+                }
+                values += member->size;
+            }
+        }
+        return 0;
+    default:
         return 0x80004001;
-      }
-      uVar11 = *(uint *)(param_1 + 0x34);
-      uVar24 = ((param_4 & 0xfffffff) << 4) / (ulonglong)uVar11;
-      uVar23 = (uint)uVar24;
-      trapWord(6,(ulonglong)uVar11,0);
-      if (puVar3[4] < uVar24) {
-        uVar23 = (uint)puVar3[4];
-      }
-      lVar15 = (longlong)(int)uVar11 * (longlong)(int)uVar23;
-      uVar11 = 0;
-      if (lVar15 != 0) {
-        puVar20 = (undefined4 *)((int)pvVar25 + -4);
-        do {
-          uVar7 = uVar11 & 3;
-          uVar9 = uVar11 >> 2;
-          uVar18 = uVar11 >> 2;
-          uVar11 = uVar11 + 1;
-          puVar20 = puVar20 + 1;
-          *puVar20 = *(undefined4 *)
-                      ((uVar7 * 4 + (uVar9 & 3)) * 4 +
-                      *(int *)((uVar18 & 0x3ffffffc) + (int)param_3));
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-      }
-      uVar11 = 0;
-      if (uVar23 != 0) {
-        do {
-          uVar18 = 0;
-          if (puVar3[5] != 0) {
-            iVar26 = 0;
-            do {
-              pvVar4 = *(void **)(*(int *)(param_1 + 0x38) + iVar26);
-              uVar9 = fn_829191A0(pvVar4,(void *)param_2,pvVar25,*(uint *)((int)pvVar4 + 0x30),
-                                  (uint)param_5);
-              if ((int)uVar9 < 0) {
-                return uVar9;
-              }
-              uVar18 = uVar18 + 1;
-              iVar26 = iVar26 + 4;
-              pvVar25 = (void *)(*(int *)((int)pvVar4 + 0x30) * 4 + (int)pvVar25);
-            } while (uVar18 < puVar3[5]);
-          }
-          uVar11 = uVar11 + 1;
-        } while (uVar11 < uVar23);
-      }
-      return 0;
     }
-    if ((ulonglong)puVar3[4] < (param_4 & 0xffffffff)) {
-      param_4 = (ulonglong)puVar3[4];
-    }
-    if ((param_4 & 0xffffffff) != 0) {
-      puVar20 = (undefined4 *)((int)pvVar25 + -4);
-      uVar24 = param_4;
-      do {
-        uVar11 = 0;
-        if (puVar3[3] != 0) {
-          uVar18 = (uint)puVar3[2];
-          uVar23 = 0;
-          do {
-            uVar9 = 0;
-            if (uVar18 != 0) {
-              do {
-                if ((uVar9 < 5) && (uVar23 < 0x11)) {
-                  uVar19 = *(undefined4 *)((uVar9 + uVar23) * 4 + *param_3);
-                }
-                else {
-                  uVar19 = 0;
-                }
-                uVar9 = uVar9 + 1;
-                puVar20 = puVar20 + 1;
-                *puVar20 = uVar19;
-                uVar18 = (uint)puVar3[2];
-              } while (uVar9 < uVar18);
+
+    if (type->baseType != 3) {
+        total = self->elementSize * elements;
+        switch (type->baseType) {
+        case 1:
+            for (i = 0; i < total; i++) {
+                scratch[i] = ((const float *)scratch)[i] != 0.0f;
             }
-            uVar11 = uVar11 + 1;
-            uVar23 = uVar23 + 4;
-          } while (uVar11 < puVar3[3]);
+            break;
+        case 2:
+            for (i = 0; i < total; i++) {
+                ((int *)scratch)[i] = (int)((const float *)scratch)[i];
+            }
+            break;
         }
-        param_3 = param_3 + 1;
-        uVar24 = uVar24 - 1;
-      } while (uVar24 != 0);
     }
-  }
-  uVar1 = puVar3[1];
-  iVar26 = (int)param_4;
-  if (uVar1 != 3) {
-    uVar24 = (longlong)*(int *)(param_1 + 0x34) * (longlong)iVar26;
-    if (uVar1 == 1) {
-      if ((uVar24 & 0xffffffff) != 0) {
-        puVar22 = (uint *)((int)pvVar25 + -4);
-        do {
-          pfVar5 = (float *)(puVar22 + 1);
-          puVar22 = puVar22 + 1;
-          *puVar22 = (uint)(*pfVar5 != 0.0);
-          uVar24 = uVar24 - 1;
-        } while (uVar24 != 0);
-      }
+
+    if (self->padding != 0) {
+        if (type->typeClass != 3) {
+            width = type->columns;
+            height = type->rows;
+        } else {
+            width = type->rows;
+            height = type->columns;
+        }
+        if ((width & 3) != 0) {
+            if (self->padding == 1) {
+                fill = lbl_8202E380;
+            } else {
+                fill = lbl_8202E370;
+            }
+            padded = (width + 3) & ~3;
+            rowCount = height * elements;
+            if (rowCount != 0) {
+                do {
+                    rowCount--;
+                    for (k = padded; k > width;) {
+                        k--;
+                        scratch[rowCount * padded + k] = fill[k & 3];
+                    }
+                    for (k = width; k != 0;) {
+                        k--;
+                        scratch[rowCount * padded + k] = scratch[rowCount * width + k];
+                    }
+                } while (rowCount != 0);
+            }
+        }
     }
-    else if ((uVar1 == 2) && ((uVar24 & 0xffffffff) != 0)) {
-      piVar21 = (int *)((int)pvVar25 + -4);
-      do {
-        pfVar5 = (float *)(piVar21 + 1);
-        piVar21 = piVar21 + 1;
-        *piVar21 = (int)*pfVar5;
-        uVar24 = uVar24 - 1;
-      } while (uVar24 != 0);
+
+    count = self->registersPerElement * elements;
+    if (count > self->registerCount) {
+        count = self->registerCount;
     }
-  }
-  if (*(short *)(param_1 + 8) != 0) {
-    if (*puVar3 == 3) {
-      uVar1 = puVar3[2];
-      uVar2 = puVar3[3];
+    if (self->set == 0) {
+        return 0x80004005;
     }
-    else {
-      uVar1 = puVar3[3];
-      uVar2 = puVar3[2];
+    hr = self->set(device, self->registerIndex + offset, scratch, scratch, count);
+    if (hr < 0) {
+        return hr;
     }
-    uVar24 = (ulonglong)uVar1;
-    if ((uVar1 & 3) != 0) {
-      if (*(short *)(param_1 + 8) == 1) {
-        puVar10 = &lbl_8202E380;
-      }
-      else {
-        puVar10 = &lbl_8202E370;
-      }
-      uVar14 = (longlong)(int)(uint)uVar2 * (longlong)iVar26;
-      uVar6 = uVar24 + 3 & 0xfffffffc;
-      if (uVar14 != 0) {
-        lVar13 = (longlong)(int)uVar14 * (longlong)(int)uVar6;
-        lVar15 = (longlong)(int)uVar14 * (longlong)(int)(uint)uVar1;
-        do {
-          uVar14 = uVar14 - 1;
-          lVar15 = lVar15 - uVar24;
-          lVar13 = lVar13 - uVar6;
-          uVar17 = uVar24;
-          uVar8 = uVar24;
-          if ((uint)uVar1 < uVar6) {
-            lVar12 = uVar6 - uVar24;
-            uVar16 = uVar6;
-            do {
-              uVar16 = uVar16 - 1;
-              *(undefined4 *)((int)((uVar16 + lVar13 & 0xffffffff) << 2) + (int)pvVar25) =
-                   *(undefined4 *)(puVar10 + ((uint)((uVar16 & 0xffffffff) << 2) & 0xc));
-              lVar12 = lVar12 + -1;
-            } while (lVar12 != 0);
-          }
-          for (; uVar8 != 0; uVar8 = uVar8 - 1) {
-            uVar17 = uVar17 - 1;
-            *(undefined4 *)((int)((uVar17 + lVar13 & 0xffffffff) << 2) + (int)pvVar25) =
-                 *(undefined4 *)((int)((uVar17 + lVar15 & 0xffffffff) << 2) + (int)pvVar25);
-          }
-        } while ((uVar14 & 0xffffffff) != 0);
-      }
-    }
-  }
-  uVar24 = (longlong)*(int *)(param_1 + 0x2c) * (longlong)iVar26;
-  if ((ulonglong)*(ushort *)(param_1 + 0xc) < (uVar24 & 0xffffffff)) {
-    uVar24 = (ulonglong)*(ushort *)(param_1 + 0xc);
-  }
-  if (*(code **)(param_1 + 0x1c) == (code *)0x0) {
-    uVar11 = 0x80004005;
-  }
-  else {
-    uVar11 = (**(code **)(param_1 + 0x1c))
-                       (param_2,(ulonglong)*(ushort *)(param_1 + 10) + param_5,pvVar25,pvVar25,
-                        uVar24);
-    uVar11 = (int)uVar11 >> 0x1f & uVar11;
-  }
-  return uVar11;
+    return 0;
 }

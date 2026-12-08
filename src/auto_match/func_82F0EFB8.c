@@ -1,158 +1,117 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Decoder_82F0EFB8 {
+    unsigned char pad0000[0x2d0];
+    unsigned int width; /* 0x2d0 */
+    unsigned char pad02d4[0x564 - 0x2d4];
+    int lumaStride;   /* 0x564 */
+    int chromaStride; /* 0x568 */
+    unsigned char pad056c[0x8d8 - 0x56c];
+    int *rowReady; /* 0x8d8 */
+    unsigned char pad08dc[0x8e0 - 0x8dc];
+    int incremental; /* 0x8e0 */
+    unsigned char pad08e4[0x4a94 - 0x8e4];
+    unsigned char *luma;     /* 0x4a94 */
+    unsigned char *chromaU;  /* 0x4a98 */
+    unsigned char *chromaV;  /* 0x4a9c */
+    unsigned char pad4aa0[0x6de4 - 0x4aa0];
+    int border; /* 0x6de4 */
+} Decoder_82F0EFB8;
 
-extern void fn_82F23F28();
+typedef struct Output_82F0EFB8 {
+    unsigned int pad000;
+    int partial; /* 0x004 */
+    unsigned char pad008[0xd4 - 0x8];
+    unsigned char *luma; /* 0x0d4 */
+    unsigned int pad0d8;
+    unsigned char *chromaU; /* 0x0dc */
+    unsigned int pad0e0;
+    unsigned char *chromaV; /* 0x0e4 */
+    unsigned char pad0e8[0x108 - 0xe8];
+    unsigned int firstRow; /* 0x108 */
+    unsigned int endRow;   /* 0x10c */
+} Output_82F0EFB8;
 
-void fn_82F0EFB8(unsigned int r3, unsigned int r4)
+void fn_82F23F28(Decoder_82F0EFB8 *self, unsigned char *luma, unsigned char *chromaU,
+                 unsigned char *chromaV, int rows, unsigned char *dstLuma, unsigned char *dstU,
+                 unsigned char *dstV);
+
+static unsigned int NextReadyRow_82F0EFB8(Decoder_82F0EFB8 *self, unsigned int row, unsigned int end)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    if (row < end) {
+        row++;
+        while (row < end && self->rowReady[row] == 0) {
+            row++;
+        }
+    }
+    return row;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (2272))));
-    r31 = r3;
-    r28 = r4;
-    if (((r11) == (0))) goto L_82F0F14C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (720))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (264))));
-    r9 = r10 + (1);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1384))));
-    r6 = r10 + (3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1380))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (268))));
-    r20 = (r9 & 0xFFFFFFFEu);
-    r19 = (r6 >> 2);
-    r18 = (r10 << 2);
-    r21 = (r7 << 2);
-    r29 = r11;
-    if (((r11) >= (r8))) goto L_82F0F014;
-    r29 = r11 + (1);
-L_82F0F014:
-    if (((r29) >= (r8))) goto L_82F0F040;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2264))));
-    r9 = (r29 << 2);
-L_82F0F024:
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r7))));
-    if (((r6) != (0))) goto L_82F0F040;
-    r29 = r29 + (1);
-    r9 = r9 + (4);
-    if (((r29) < (r8))) goto L_82F0F024;
-L_82F0F040:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1384))));
-    r8 = (unsigned int)((int)r10 >> 1);
-    r3 = (unsigned int)((int)r10 * (int)r11);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28132))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19092))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19096))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19100))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (212))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (220))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (228))));
-    r10 = (unsigned int)((int)r11 * (int)r9);
-    r7 = r9;
-    r9 = (unsigned int)((int)r9 >> 1);
-    r7 = (unsigned int)((int)r8 * (int)r30);
-    r10 = (r10 << 3);
-    r9 = (unsigned int)((int)r9 * (int)r30);
-    r8 = (r3 << 4);
-    r30 = r29 - r11;
-    r11 = r9 + r10;
-    r10 = r7 + r8;
-    r23 = r6 + r11;
-    r24 = r10 + r5;
-    r22 = r4 + r11;
-    if (((r30) == (0))) goto L_82F0F210;
-L_82F0F0A0:
-    r10 = r25;
-    r9 = r26;
-    r8 = r27;
-    r7 = (r30 << 1);
-    r6 = r22 + r21;
-    r5 = r23 + r21;
-    r4 = r24 + r18;
-    r3 = r31;
-    fn_82F23F28(r3, r4, r5, r6, r7, r8, r9, r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1384))));
-    r11 = (unsigned int)((int)r30 * (int)r20);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (268))));
-    r6 = (unsigned int)((int)r30 * (int)r9);
-    r5 = (unsigned int)((int)r30 * (int)r7);
-    r10 = (unsigned int)((int)r30 * (int)r19);
-    r27 = r11 + r27;
-    r11 = (r5 << 3);
-    r9 = (r6 << 4);
-    r26 = r10 + r26;
-    r25 = r10 + r25;
-    r24 = r9 + r24;
-    r23 = r11 + r23;
-    r22 = r11 + r22;
-    r10 = r29;
-    if (((r29) >= (r8))) goto L_82F0F13C;
-    r29 = r29 + (1);
-    if (((r29) >= (r8))) goto L_82F0F13C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2264))));
-    r11 = (r29 << 2);
-L_82F0F120:
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    if (((r7) != (0))) goto L_82F0F13C;
-    r29 = r29 + (1);
-    r11 = r11 + (4);
-    if (((r29) < (r8))) goto L_82F0F120;
-L_82F0F13C:
-    r30 = r29 - r10;
-    if (((r30) != (0))) goto L_82F0F0A0;
-    return;
-L_82F0F14C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r3 = r31;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19100))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (268))));
-    if (((r11) != (0))) goto L_82F0F1A0;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1384))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28132))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
-    r5 = (unsigned int)((int)r7 >> 1);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19092))));
-    r11 = (unsigned int)((int)r5 * (int)r29);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19096))));
-    r27 = (unsigned int)((int)r30 >> 1);
-    r31 = (r7 << 2);
-    r7 = (unsigned int)((int)r27 * (int)r29);
-    r11 = r11 + r31;
-    r4 = r7 + r4;
-    r31 = (r30 << 2);
-    r7 = (r26 << 1);
-    goto L_82F0F1F4;
-L_82F0F1A0:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (264))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1384))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1380))));
-    r11 = (r29 << 4);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28132))));
-    r30 = (unsigned int)((int)r9 >> 1);
-    r11 = r11 + (4);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19096))));
-    r24 = (unsigned int)((int)r8 >> 1);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (19092))));
-    r10 = (r29 << 3);
-    r30 = (unsigned int)((int)r30 * (int)r4);
-    r7 = (unsigned int)((int)r11 * (int)r8);
-    r4 = (unsigned int)((int)r24 * (int)r4);
-    r25 = r10 + (4);
-    r4 = r7 + r4;
-    r11 = (unsigned int)((int)r25 * (int)r9);
-    r7 = r26 - r29;
-    r27 = r9;
-    r11 = r11 + r30;
-    r7 = (r7 << 1);
-L_82F0F1F4:
-    r6 = r6 + r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (228))));
-    r5 = r5 + r11;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (220))));
-    r4 = r4 + r31;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (212))));
-    fn_82F23F28(r3, r4, r5, r6, r7, r8, r9, r10);
-L_82F0F210:
-    return;
+void fn_82F0EFB8(Decoder_82F0EFB8 *self, Output_82F0EFB8 *out)
+{
+    unsigned int row;
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int end;
+    int lumaStride;
+    int chromaStride;
+    unsigned char *luma;
+    unsigned char *chromaU;
+    unsigned char *chromaV;
+    unsigned char *dstLuma;
+    unsigned char *dstU;
+    unsigned char *dstV;
+    unsigned int lumaPitch;
+    unsigned int chromaPitch;
+    int lumaSkip;
+    int chromaSkip;
+    int chromaOffset;
+    int rows;
+
+    if (self->incremental != 0) {
+        unsigned int width = self->width;
+
+        row = out->firstRow;
+        lumaPitch = (width + 1) & ~1;
+        chromaPitch = (width + 3) >> 2;
+        lumaSkip = self->lumaStride * 4;
+        chromaSkip = self->chromaStride * 4;
+        next = NextReadyRow_82F0EFB8(self, row, out->endRow);
+        dstLuma = out->luma;
+        dstU = out->chromaU;
+        dstV = out->chromaV;
+        luma = self->luma + (self->lumaStride >> 1) * self->border + self->lumaStride * row * 16;
+        chromaOffset = (self->chromaStride >> 1) * self->border + self->chromaStride * row * 8;
+        chromaU = self->chromaU + chromaOffset;
+        chromaV = self->chromaV + chromaOffset;
+        count = next - row;
+        while (count != 0) {
+            fn_82F23F28(self, luma + lumaSkip, chromaU + chromaSkip, chromaV + chromaSkip, count * 2,
+                        dstLuma, dstU, dstV);
+            dstLuma += count * lumaPitch;
+            dstU += count * chromaPitch;
+            dstV += count * chromaPitch;
+            luma += count * self->lumaStride * 16;
+            chromaU += count * self->chromaStride * 8;
+            chromaV += count * self->chromaStride * 8;
+            prev = next;
+            next = NextReadyRow_82F0EFB8(self, next, out->endRow);
+            count = next - prev;
+        }
+        return;
+    }
+    end = out->endRow;
+    lumaStride = self->lumaStride;
+    chromaStride = self->chromaStride;
+    if (out->partial == 0) {
+        luma = self->luma + (lumaStride >> 1) * self->border + lumaStride * 4;
+        chromaOffset = (chromaStride >> 1) * self->border + chromaStride * 4;
+        rows = end * 2;
+    } else {
+        row = out->firstRow;
+        luma = self->luma + (row * 16 + 4) * lumaStride + (lumaStride >> 1) * self->border;
+        chromaOffset = (row * 8 + 4) * chromaStride + (chromaStride >> 1) * self->border;
+        rows = (end - row) * 2;
+    }
+    fn_82F23F28(self, luma, self->chromaU + chromaOffset, self->chromaV + chromaOffset, rows,
+                out->luma, out->chromaU, out->chromaV);
 }

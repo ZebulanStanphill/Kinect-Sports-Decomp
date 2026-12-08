@@ -1,120 +1,163 @@
-#define true 1
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82B16C28();
+typedef struct Value_82B19998 {
+    int pad0;
+    struct Value_82B19998 *next;
+} Value_82B19998;
 
+typedef struct Use_82B19998 {
+    unsigned int flags;
+    int pad4;
+    struct Use_82B19998 *next;
+    int padC;
+    void *value;
+} Use_82B19998;
 
-unsigned char fn_82B19998(unsigned __int64 param_1,int param_2,int param_3)
+typedef struct Inst_82B19998 {
+    Value_82B19998 *values;
+    Use_82B19998 *uses;
+    unsigned top : 2;
+    unsigned paired : 1;
+    unsigned f26 : 3;
+    unsigned f25 : 1;
+    unsigned f22 : 3;
+    unsigned count : 3;
+    unsigned f17 : 2;
+    unsigned f14 : 3;
+    unsigned opcode : 7;
+    unsigned f6 : 1;
+    unsigned f5 : 1;
+    unsigned f0 : 5;
+    int padC;
+    int pad10;
+    unsigned int flags14;
+    char pad18[8];
+    struct Inst_82B19998 *partner;
+    int pad24;
+    struct Inst_82B19998 *next;
+    void *operands[1];
+} Inst_82B19998;
 
+typedef struct List_82B19998 {
+    int pad0;
+    Inst_82B19998 *first;
+} List_82B19998;
+
+extern int fn_82ABDD90(void *ctx, unsigned int opcode, unsigned int a, unsigned int b);
+extern void fn_82AA66A8(void *ctx, int error);
+extern unsigned char fn_82B16C28(void *ctx, void *a, void *b);
+
+#define IS_END(p) (((unsigned int)(p) & 1) != 0)
+
+static Inst_82B19998 *First_82B19998(List_82B19998 *list)
 {
-  int *piVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  char cVar10;
-  unsigned int uVar11;
-  unsigned char bVar12;
-  int *piVar13;
-  
-  piVar1 = *(int **)(param_2 + 4);
-  bVar12 = 1;
-  while( true ) {
-    if ((((unsigned int)piVar1 & 1) != 0) || (piVar1 == (int *)0x0)) {
-      if (bVar12 != 0) {
-        uVar11 = *(unsigned int *)(param_3 + 4);
-        if ((uVar11 & 1) == 0) {
-          bVar12 = -((*(unsigned int *)(param_2 + 4) & 1) == 0) & bVar12;
-        }
-        if (((uVar11 & 1) == 0) && (uVar11 != 0)) {
-          while ((*(unsigned int *)(uVar11 + 8) & 0x20000000) != 0) {
-            uVar11 = *(unsigned int *)((uVar11 & 0xfffffffe) + 0x28);
-            if ((uVar11 & 1) != 0) {
-              return bVar12;
-            }
-            if (uVar11 == 0) {
-              return bVar12;
-            }
-          }
-          bVar12 = 0;
-        }
-      }
-      return bVar12;
-    }
-    piVar2 = *(int **)(param_3 + 4);
-    bVar12 = -(((unsigned int)piVar2 & 1) == 0) & bVar12;
-    if ((((unsigned int)piVar2 & 1) == 0) && (piVar2 != (int *)0x0)) break;
-LAB_82b19bf4:
-    piVar1 = *(int **)(((unsigned int)piVar1 & 0xfffffffe) + 0x28);
-  }
-  do {
-    uVar11 = piVar2[2];
-    if ((uVar11 & 0x20000000) == 0) {
-      uVar3 = piVar1[2];
-      uVar8 = uVar3 >> 7 & 0x7f;
-      if ((((uVar8 == (uVar11 >> 7 & 0x7f)) && (((uVar3 ^ uVar11) >> 0x19 & 1) == 0)) &&
-          (uVar7 = uVar3 >> 5 & 1, uVar7 == (uVar11 >> 5 & 1))) &&
-         ((((uVar3 ^ uVar11) & 0x380000) == 0 && (((piVar2[5] ^ piVar1[5]) & 1U) == 0)))) {
-        if ((uVar8 == 0x75) &&
-           ((iVar9 = fn_82ABDD90(param_1,0x75,0,0),
-            (*(unsigned int *)((int)piVar1 + iVar9 + -0x10) & 7) != 0 ||
-            ((*(unsigned int *)((int)piVar2 + iVar9 + -0x10) & 7) != 0)))) {
-          bVar12 = 0;
-        }
-        else {
-          if (uVar7 != 0) {
-            for (puVar4 = (unsigned int *)piVar1[1];
-                (puVar4 != (unsigned int *)0x0 && ((puVar4[4] == 0 || ((*puVar4 & 0xe000000) == 0))));
-                puVar4 = (unsigned int *)puVar4[2]) {
-            }
-            for (puVar5 = (unsigned int *)piVar2[1];
-                (puVar5 != (unsigned int *)0x0 && ((puVar5[4] == 0 || ((*puVar5 & 0xe000000) == 0))));
-                puVar5 = (unsigned int *)puVar5[2]) {
-            }
-            if ((puVar4 == (unsigned int *)0x0) || (puVar5 == (unsigned int *)0x0)) {
-                    /* WARNING: Subroutine does not return */
-              fn_82AA66A8(param_1,0x12c0);
-            }
-            if (((*puVar5 ^ *puVar4) & 0x1ffe000) != 0) goto LAB_82b19bac;
-          }
-          piVar13 = piVar2 + 0xb;
-          for (uVar11 = 0; uVar11 < ((unsigned int)piVar1[2] >> 0x13 & 7); uVar11 = uVar11 + 1) {
-            iVar9 = *(int *)(((int)piVar1 - (int)piVar2) + (int)piVar13);
-            cVar10 = fn_82B16C28(param_1,iVar9,*piVar13);
-            if (cVar10 == '\0') {
-              bVar12 = 0;
-              if (iVar9 != 0) goto LAB_82b19bac;
-              break;
-            }
-            piVar13 = piVar13 + 1;
-          }
-          for (iVar9 = *piVar1; iVar9 != 0; iVar9 = *(int *)(iVar9 + 4)) {
-            iVar6 = *piVar2;
-            while( true ) {
-              if (iVar6 == 0) {
-                bVar12 = 0;
-                goto LAB_82b19bac;
-              }
-              cVar10 = fn_82B16C28(param_1,iVar9,iVar6);
-              if (cVar10 != '\0') break;
-              iVar6 = *(int *)(iVar6 + 4);
-            }
-          }
-          piVar1[8] = (int)piVar2;
-          piVar1[2] = piVar1[2] | 0x20000000;
-          piVar2[8] = (int)piVar1;
-          piVar2[2] = piVar2[2] | 0x20000000;
-        }
-        goto LAB_82b19bf4;
-      }
-    }
-LAB_82b19bac:
-    piVar2 = *(int **)(((unsigned int)piVar2 & 0xfffffffe) + 0x28);
-    if ((((unsigned int)piVar2 & 1) != 0) || (piVar2 == (int *)0x0)) goto LAB_82b19bf4;
-  } while( true );
+    Inst_82B19998 *first = list->first;
+
+    if (IS_END(first))
+        return 0;
+    return first;
 }
 
+static Inst_82B19998 *Next_82B19998(Inst_82B19998 *inst)
+{
+    Inst_82B19998 *next = ((Inst_82B19998 *)((unsigned int)inst & ~1))->next;
+
+    if (IS_END(next))
+        return 0;
+    return next;
+}
+
+static int NotNull_82B19998(void *p)
+{
+    if (p)
+        return 1;
+    return 0;
+}
+
+unsigned char fn_82B19998(void *ctx, List_82B19998 *list, List_82B19998 *other)
+{
+    unsigned char result = 1;
+    Inst_82B19998 *a;
+    Inst_82B19998 *b;
+    Use_82B19998 *useA;
+    Use_82B19998 *useB;
+    Value_82B19998 *va;
+    Value_82B19998 *vb;
+    unsigned int i;
+    void *operand;
+    int offset;
+    unsigned int hasUses;
+
+    for (a = First_82B19998(list); a != 0; a = Next_82B19998(a)) {
+        if (IS_END(other->first))
+            result = 0;
+        for (b = First_82B19998(other); b != 0; b = Next_82B19998(b)) {
+            if (b->paired)
+                continue;
+            if (a->opcode != b->opcode || a->f25 != b->f25)
+                continue;
+            hasUses = a->f5;
+            if (hasUses != b->f5 || a->count != b->count || ((a->flags14 ^ b->flags14) & 1) != 0)
+                continue;
+            if (a->opcode == 0x75) {
+                offset = fn_82ABDD90(ctx, 0x75, 0, 0);
+                if ((*(unsigned int *)((char *)a + offset - 0x10) & 7) != 0 ||
+                    (*(unsigned int *)((char *)b + offset - 0x10) & 7) != 0) {
+                    result = 0;
+                    break;
+                }
+            }
+            if (hasUses) {
+                for (useA = a->uses; NotNull_82B19998(useA); useA = useA->next) {
+                    if (useA->value != 0 && (useA->flags & 0x0e000000) != 0)
+                        break;
+                }
+                for (useB = b->uses; NotNull_82B19998(useB); useB = useB->next) {
+                    if (useB->value != 0 && (useB->flags & 0x0e000000) != 0)
+                        break;
+                }
+                if (useA == 0 || useB == 0) {
+                    fn_82AA66A8(ctx, 0x12c0);
+                    return 0;
+                }
+                if (((useB->flags ^ useA->flags) & 0x1ffe000) != 0)
+                    continue;
+            }
+            for (i = 0; i < a->count; i++) {
+                operand = a->operands[i];
+                if (!fn_82B16C28(ctx, operand, b->operands[i])) {
+                    result = 0;
+                    if (operand != 0)
+                        goto next;
+                    break;
+                }
+            }
+            for (va = a->values; NotNull_82B19998(va); va = va->next) {
+                for (vb = b->values; NotNull_82B19998(vb); vb = vb->next) {
+                    if (fn_82B16C28(ctx, va, vb))
+                        break;
+                }
+                if (vb == 0) {
+                    result = 0;
+                    goto next;
+                }
+            }
+            a->partner = b;
+            a->paired = 1;
+            b->partner = a;
+            b->paired = 1;
+            break;
+        next:;
+        }
+    }
+
+    if (result) {
+        if (!IS_END(other->first) && IS_END(list->first))
+            result = 0;
+        for (b = First_82B19998(other); b != 0; b = Next_82B19998(b)) {
+            if (!b->paired) {
+                result = 0;
+                break;
+            }
+        }
+    }
+    return result;
+}

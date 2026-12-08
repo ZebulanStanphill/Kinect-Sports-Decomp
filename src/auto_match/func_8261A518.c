@@ -1,140 +1,154 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define NAN(x) ((x) != (x))
-extern unsigned int *auStack_40;
-extern int fn_82552720();
-extern int fn_825529B0();
-extern int fn_82552B50();
-extern unsigned int lbl_8218E8FC;
-extern float lbl_82191564;
-extern unsigned int lbl_821916FC;
-extern unsigned int lbl_821917B0;
-extern unsigned int lbl_82191FC4;
-extern unsigned int lbl_82191FC8;
-extern unsigned int lbl_82192D74;
-extern unsigned int lbl_821954D8;
-extern float lbl_82195B44;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+
+typedef struct Owner_8261A518 {
+    char pad000[0xa0];
+    __vector4 position; /* 0x0a0 */
+    char pad0b0[0x190 - 0xb0];
+    int sparking; /* 0x190 */
+} Owner_8261A518;
+
+typedef struct Target_8261A518 {
+    int unk0;
+    Owner_8261A518 *owner; /* 0x04 */
+} Target_8261A518;
+
+typedef struct SoundDef_8261A518 {
+    char pad00[0x1c];
+    char cue[1]; /* 0x1c */
+} SoundDef_8261A518;
+
+typedef struct World_8261A518 {
+    char pad000[0xb8];
+    SoundDef_8261A518 *soundDef; /* 0x0b8 */
+    char pad0bc[0x84c - 0xbc];
+    char sounds[1]; /* 0x84c */
+} World_8261A518;
+
+typedef struct Sparks_8261A518 {
+    int unk00;
+    Owner_8261A518 *owner; /* 0x04 */
+    char pad08[0x14 - 0x08];
+    int intermittent;        /* 0x14 */
+    World_8261A518 *world;   /* 0x18 */
+    unsigned char active;    /* 0x1c */
+    Target_8261A518 *target; /* 0x20 */
+    float phase;             /* 0x24 */
+    float intensity;         /* 0x28 */
+    float offsetsA[8];       /* 0x2c */
+    float offsetsB[8];       /* 0x4c */
+    float burstTime;         /* 0x6c */
+    float pauseTime;         /* 0x70 */
+    float burstAge;          /* 0x74 */
+    float cycle;             /* 0x78 */
+    char sound[1];           /* 0x7c */
+} Sparks_8261A518;
+
 extern unsigned int lbl_83265A28;
-extern V16 loadVectorLeftIndexed128();
-extern V16 vectorAddFloatingPoint();
 
+extern int fn_825529B0(void *sound);
+extern void fn_82552B50(void *sound, int fade);
+extern int fn_82552720(void *sounds, void *sound, void *cue, void *a, int b, void *position, void *c);
 
-unsigned char fn_8261A518(double param_1,int param_2)
-
+static __forceinline unsigned int NextRandom(void)
 {
-  float fVar1;
-  unsigned int uVar2;
-  float *pfVar3;
-  float fVar4;
-  float fVar5;
-  int in_r0;
-  int iVar6;
-  float *pfVar7;
-  unsigned char uVar8;
-  __int64 lVar9;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs44 [16];
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float in_register_000100d0;
-  float in_register_000100d4;
-  float in_register_000100d8;
-  float in_vr13;
-  unsigned char auStack_40 [64];
-  
-  fVar11 = ltcg_pool_0_0f;
-  fVar10 = lbl_821CA460;
-  if (*(int *)(param_2 + 0x20) != 0) {
-    if ((*(int *)(param_2 + 0x14) == 0) || (ltcg_pool_0_0f < *(float *)(param_2 + 0x6c))) {
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(float *)(param_2 + 0x24) = (float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460;
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      fVar12 = ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - fVar10) * lbl_82195B44 +
-               lbl_82191FC8;
-      *(float *)(param_2 + 0x28) = fVar12;
-      if (*(int *)(param_2 + 0x14) != 0) {
-        fVar1 = (float)((double)*(float *)(param_2 + 0x74) + param_1);
-        *(float *)(param_2 + 0x74) = fVar1;
-        fVar4 = fVar1 - *(float *)(param_2 + 0x6c);
-        fVar5 = *(float *)(param_2 + 0x6c);
-        if (*(float *)(&lbl_821954D8 +
-                      ((unsigned int)(unsigned char)((fVar4 < fVar11) << 2) | (unsigned int)(NAN(fVar4) || NAN(fVar11)) << 2)
-                      ) < 0.0) {
-          fVar5 = fVar1;
-        }
-        fVar1 = fVar5 * lbl_82191FC4 - fVar10;
-        fVar4 = fVar10;
-        if (*(float *)(&lbl_821954D8 +
-                      ((unsigned int)(unsigned char)((fVar1 < fVar11) << 2) | (unsigned int)(NAN(fVar1) || NAN(fVar11)) << 2)
-                      ) < 0.0) {
-          fVar4 = fVar5 * lbl_82191FC4;
-        }
-        *(float *)(param_2 + 0x28) = fVar4 * fVar12;
-      }
-      fVar11 = lbl_821916FC;
-      pfVar7 = (float *)(param_2 + 0x48);
-      lVar9 = 8;
-      do {
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        pfVar7[-7] = ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - fVar10) * fVar11 - fVar10;
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        pfVar7 = pfVar7 + 1;
-        *pfVar7 = ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - fVar10) * fVar11 - fVar10;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
-      fVar11 = (float)(param_1 * (double)lbl_821917B0 + (double)*(float *)(param_2 + 0x78));
-      *(float *)(param_2 + 0x78) = fVar11;
-      if (fVar10 <= fVar11) {
-        *(float *)(param_2 + 0x78) = fVar11 - fVar10;
-      }
-      uVar8 = 1;
-      *(unsigned int *)(*(int *)(param_2 + 4) + 400) = 1;
-      *(float *)(param_2 + 0x6c) = (float)((double)*(float *)(param_2 + 0x6c) - param_1);
-    }
-    else {
-      if (param_1 < (double)*(float *)(param_2 + 0x70)) {
-        *(float *)(param_2 + 0x70) = (float)((double)*(float *)(param_2 + 0x70) - param_1);
-        iVar6 = fn_825529B0(param_2 + 0x7c);
-        if (iVar6 != 0) {
-          fn_82552B50(param_2 + 0x7c,1);
-        }
-      }
-      else {
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        *(float *)(param_2 + 0x6c) =
-             ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) * lbl_82191564 +
-             lbl_82192D74;
-        fVar12 = lbl_8218E8FC;
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        uVar2 = lbl_83265A28 & 0x7fffff;
-        lVar9 = (unsigned __int64)*(unsigned int *)(param_2 + 0x18) + 0x84c;
-        *(float *)(param_2 + 0x74) = fVar11;
-        *(float *)(param_2 + 0x70) = ((float)(uVar2 | 0x3f800000) - fVar10) * fVar12 + fVar10;
-        if (lVar9 != 0) {
-          iVar6 = fn_825529B0(param_2 + 0x7c);
-          if (iVar6 == 0) {
-            pfVar7 = (float *)(*(int *)(param_2 + 4) + 0xa0U & 0xfffffff0);
-            fVar10 = pfVar7[1];
-            fVar11 = pfVar7[2];
-            fVar12 = pfVar7[3];
-            loadVectorLeftIndexed128(0xffffffff821917a8,0xffffffffffffd140);
-            uVar2 = *(unsigned int *)(*(int *)(param_2 + 0x18) + 0xb8);
-            vectorAddFloatingPoint(in_vs32,in_vs44);
-            pfVar3 = (float *)((unsigned int)(auStack_40 + in_r0) & 0xfffffff0);
-            *pfVar3 = *pfVar7 * in_register_000100d0;
-            pfVar3[1] = fVar10 * in_register_000100d4;
-            pfVar3[2] = fVar11 * in_register_000100d8;
-            pfVar3[3] = fVar12 * in_vr13;
-            fn_82552720(lVar9,param_2 + 0x7c,(unsigned __int64)uVar2 + 0x1c,0,0,auStack_40,0);
-          }
-        }
-      }
-      uVar8 = 0;
-    }
-    *(unsigned char *)(param_2 + 0x1c) = uVar8;
-  }
-  return *(unsigned char *)(param_2 + 0x1c);
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    return lbl_83265A28;
 }
 
+static __forceinline float RandomUnit(void)
+{
+    union {
+        unsigned int bits;
+        float value;
+    } random;
+
+    random.bits = (NextRandom() & 0x7fffff) | 0x3f800000;
+    return random.value - 1.0f;
+}
+
+static __forceinline float RandomRange(float lo, float hi)
+{
+    return lo + RandomUnit() * (hi - lo);
+}
+
+static __forceinline __vector4 Replicate(float s)
+{
+    return __vspltw(__lvlx(&s, 0), 0);
+}
+
+static __forceinline float Min(float a, float b)
+{
+    return b - a >= 0.0f ? a : b;
+}
+
+static __forceinline float ClampOne(float v)
+{
+    return v - 1.0f >= 0.0f ? 1.0f : v;
+}
+
+unsigned char fn_8261A518(Sparks_8261A518 *self, float dt)
+{
+    unsigned char active;
+    char *sounds;
+    char *cue;
+    __vector4 position;
+    float intensity;
+    float cycle;
+    float pause;
+    int i;
+
+    if (self->target != 0) {
+        if (self->intermittent == 0 || self->burstTime > 0.0f) {
+            self->phase = RandomUnit();
+            intensity = RandomRange(0.3f, 0.7f);
+            self->intensity = intensity;
+            if (self->intermittent != 0) {
+                self->burstAge = self->burstAge + dt;
+                self->intensity = ClampOne(Min(self->burstTime, self->burstAge) * 6.0f) * intensity;
+            }
+            for (i = 0; i < 8; i++) {
+                self->offsetsA[i] = RandomRange(-1.0f, 1.0f);
+                self->offsetsB[i] = RandomRange(-1.0f, 1.0f);
+            }
+            cycle = dt * 1.5f + self->cycle;
+            self->cycle = cycle;
+            if (cycle >= 1.0f) {
+                self->cycle = cycle - 1.0f;
+            }
+            active = 1;
+            self->owner->sparking = 1;
+            self->burstTime = self->burstTime - dt;
+        } else {
+            if (!(self->pauseTime > dt)) {
+                self->burstTime = RandomRange(0.6f, 2.0f);
+                pause = RandomRange(1.0f, 5.0f);
+                sounds = self->world->sounds;
+                self->burstAge = 0.0f;
+                self->pauseTime = pause;
+                if (sounds != 0) {
+                    if (fn_825529B0(self->sound) == 0) {
+                        cue = self->world->soundDef->cue;
+                        position = __vmulfp(__vaddfp(self->owner->position, self->target->owner->position),
+                                            Replicate(0.5f));
+                        fn_82552720(sounds, self->sound, cue, 0, 0, &position, 0);
+                    }
+                }
+            } else {
+                self->pauseTime = self->pauseTime - dt;
+                if (fn_825529B0(self->sound) != 0) {
+                    fn_82552B50(self->sound, 1);
+                }
+            }
+            active = 0;
+        }
+        self->active = active;
+    }
+    return self->active;
+}

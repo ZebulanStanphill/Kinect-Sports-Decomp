@@ -1,44 +1,54 @@
-extern unsigned int *auStack_20;
-extern int fn_82E78690();
+typedef unsigned char Packet_82E79588;
 
+typedef struct Stream_82E79588 {
+    unsigned char pad0[0x146];
+    unsigned short count;
+    unsigned int position;
+    unsigned char pad14c[0x168 - 0x14c];
+    unsigned int offset;
+    unsigned char pad16c[0x178 - 0x16c];
+    unsigned char entries[0x68];
+    unsigned int storedCount;
+} Stream_82E79588;
 
-unsigned __int64 fn_82E79588(int param_1)
+extern int fn_82E78690(void *entries, unsigned int index, Packet_82E79588 **out);
 
+static __forceinline Packet_82E79588 *GetPacket(void *entries, unsigned int index)
 {
-  __int64 lVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int auStack_20 [2];
-  
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 0x1e0) != (unsigned __int64)*(unsigned short *)(param_1 + 0x146)) {
-    return 1;
-  }
-  lVar1 = fn_82E78690(param_1 + 0x178,(unsigned __int64)*(unsigned short *)(param_1 + 0x146) - 1,auStack_20);
-  uVar2 = -(unsigned int)(lVar1 != 0) & auStack_20[0];
-  if (uVar2 != 0) {
-    if (*(int *)(uVar2 + 300) != 0) {
-      if ((int)(*(unsigned short *)(param_1 + 0x146) - 1) < (int)(unsigned int)*(unsigned char *)(uVar2 + 0x130)) {
-        return 0xffffffffc00d36bb;
-      }
-      lVar1 = fn_82E78690(param_1 + 0x178,
-                            ((unsigned __int64)*(unsigned short *)(param_1 + 0x146) -
-                            (unsigned __int64)*(unsigned char *)(uVar2 + 0x130)) + -1,auStack_20);
-      uVar2 = -(unsigned int)(lVar1 != 0) & auStack_20[0];
-    }
-    if (uVar2 != 0) {
-      if (*(int *)(uVar2 + 300) == 0) {
-        iVar3 = *(int *)(uVar2 + 0x17);
-      }
-      else {
-        iVar3 = *(int *)(uVar2 + 0x134);
-      }
-      iVar3 = iVar3 + *(int *)(uVar2 + 0x13);
-      if (*(int *)(param_1 + 0x168) + iVar3 != *(int *)(param_1 + 0x148)) {
-        *(int *)(param_1 + 0x168) = *(int *)(param_1 + 0x148) - iVar3;
-      }
-      return 0;
-    }
-  }
-  return 0xffffffffc00d36bb;
+    Packet_82E79588 *found;
+
+    return fn_82E78690(entries, index, &found) ? found : 0;
 }
 
+int fn_82E79588(Stream_82E79588 *self)
+{
+    Packet_82E79588 *packet;
+    unsigned int length;
+
+    if (self->storedCount != self->count) {
+        return 1;
+    }
+    packet = GetPacket(self->entries, self->count - 1);
+    if (packet == 0) {
+        return 0xc00d36bb;
+    }
+    if (*(int *)(packet + 0x12c)) {
+        if (packet[0x130] > self->count - 1) {
+            return 0xc00d36bb;
+        }
+        packet = GetPacket(self->entries, self->count - packet[0x130] - 1);
+    }
+    if (packet == 0) {
+        return 0xc00d36bb;
+    }
+    if (!*(int *)(packet + 0x12c)) {
+        length = *(unsigned int *)(packet + 0x17);
+    } else {
+        length = *(unsigned int *)(packet + 0x134);
+    }
+    length += *(unsigned int *)(packet + 0x13);
+    if (self->offset + length != self->position) {
+        self->offset = self->position - length;
+    }
+    return 0;
+}

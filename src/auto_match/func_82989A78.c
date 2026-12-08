@@ -1,75 +1,85 @@
-extern int fn_82930318();
-extern int fn_829304E0();
-extern int fn_82932B38();
-extern int fn_82933088();
-extern int fn_82980C18();
-extern int fn_829891B8();
+typedef struct Function_82989A78 {
+    char pad0[0x28];
+    void *returnType; /* 0x28 */
+    char pad2C[8];
+    void *conversion; /* 0x34 */
+} Function_82989A78;
 
+typedef struct Name_82989A78 {
+    char pad0[0x14];
+    const char *text; /* 0x14 */
+} Name_82989A78;
 
-unsigned __int64 fn_82989A78(int param_1,unsigned __int64 param_2)
+typedef struct Context_82989A78 {
+    char pad0[0x14];
+    Name_82989A78 *name; /* 0x14 */
+    char pad18[8];
+    Function_82989A78 *function; /* 0x20 */
+    char pad24[4];
+    char location[0x48]; /* 0x28 */
+    int serial;          /* 0x70 */
+} Context_82989A78;
 
+typedef struct Node_82989A78 {
+    char pad0[0x10];
+    int kind;         /* 0x10 */
+    void *expression; /* 0x14 */
+    void *statements; /* 0x18 */
+    char pad1C[0x14];
+    unsigned int serial; /* 0x30 */
+} Node_82989A78;
+
+extern void *fn_82930318(unsigned int size);
+extern Node_82989A78 *fn_82932B38(void *memory);
+extern void *fn_82933088(void *, int, int, int, int, int, void *);
+extern void *fn_829304E0(void *, Node_82989A78 *, int, const char *);
+extern void fn_82980C18(Context_82989A78 *, void *, int, const char *, ...);
+extern void *fn_829891B8(Context_82989A78 *, int, void *, void *, int, int);
+
+void *fn_82989A78(Context_82989A78 *self, void *expression)
 {
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar1;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  
-  if (*(int *)(param_1 + 0x20) == 0) {
+    Node_82989A78 *node;
+    void *memory;
+    void *result;
+    void *statements;
+    Function_82989A78 *function;
+    int line;
+    const char *message;
+    if (self->function != 0) {
+        memory = fn_82930318(0x34);
+        node = memory ? fn_82932B38(memory) : 0;
+        if (node != 0) {
+            node->kind = 1;
+            node->serial = self->serial;
+            self->serial++;
+            function = self->function;
+            if (expression == 0) {
+                if (function->returnType == 0) {
+                    goto build;
+                }
+                line = 0xc08;
+                message = "'%s': function must return a value";
+            } else {
+                if (function->returnType != 0) {
+                    node->expression = fn_829891B8(self, 0x1b, function->conversion, expression, 1, 0);
+                    goto build;
+                }
+                line = 0xc07;
+                message = "'%s': void functions cannot return a value";
+            }
+            fn_82980C18(self, self->location, line, message, self->name->text);
+        build:
+            memory = fn_82930318(0x50);
+            statements = memory ? fn_82933088(memory, 0, 0, 0, 0, 1, self->location) : 0;
+            if (statements != 0) {
+                node->statements = statements;
+                memory = fn_82930318(0x14);
+                result = memory ? fn_829304E0(memory, node, 0, "Stmts") : 0;
+                if (result != 0) {
+                    return result;
+                }
+            }
+        }
+    }
     return 0;
-  }
-  iVar2 = fn_82930318(0x34);
-  if (iVar2 == 0) {
-    iVar2 = 0;
-  }
-  else {
-    iVar2 = fn_82932B38();
-  }
-  if (iVar2 == 0) {
-    return 0;
-  }
-  *(unsigned int *)(iVar2 + 0x10) = 1;
-  *(unsigned int *)(iVar2 + 0x30) = *(unsigned int *)(param_1 + 0x70);
-  *(int *)(param_1 + 0x70) = *(int *)(param_1 + 0x70) + 1;
-  iVar4 = *(int *)(param_1 + 0x20);
-  if ((param_2 & 0xffffffff) == 0) {
-    if (*(int *)(iVar4 + 0x28) == 0) goto LAB_82989b54;
-    uVar5 = 0xc08;
-    uVar6 = 0xffffffff8202dfcc;
-  }
-  else {
-    if (*(int *)(iVar4 + 0x28) != 0) {
-      uVar3 = fn_829891B8(param_1,0x1b,*(unsigned int *)(iVar4 + 0x34),param_2,1,0);
-      *(unsigned int *)(iVar2 + 0x14) = uVar3;
-      goto LAB_82989b54;
-    }
-    uVar5 = 0xc07;
-    uVar6 = 0xffffffff8204e9e0;
-  }
-  fn_82980C18(param_1,param_1 + 0x28,uVar5,uVar6,*(unsigned int *)(*(int *)(param_1 + 0x14) + 0x14))
-  ;
-LAB_82989b54:
-  uVar1 = fn_82930318(0x50);
-  if ((uVar1 & 0xffffffff) == 0) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = fn_82933088(uVar1,0,0,0,0,1,param_1 + 0x28);
-  }
-  if (iVar4 != 0) {
-    *(int *)(iVar2 + 0x18) = iVar4;
-    uVar1 = fn_82930318(0x14);
-    if ((uVar1 & 0xffffffff) == 0) {
-      uVar1 = 0;
-    }
-    else {
-      uVar1 = fn_829304E0(uVar1,iVar2,0,0xffffffff8202df2c);
-    }
-    if ((uVar1 & 0xffffffff) != 0) {
-      return uVar1;
-    }
-  }
-  return 0;
 }
-

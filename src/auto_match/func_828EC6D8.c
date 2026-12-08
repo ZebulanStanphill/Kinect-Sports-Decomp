@@ -1,118 +1,97 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_82A1F470();
-extern unsigned int fn_82CE1258();
-extern int memcpy();
+typedef struct Name_828EC6D8 {
+    char text[8];
+} Name_828EC6D8;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+typedef struct Options_828EC6D8 {
+    unsigned char flags[8];
+    int width;
+    int height;
+} Options_828EC6D8;
 
-void fn_828EC6D8(int param_1,uint param_2,int param_3,undefined8 param_4,undefined8 param_5,
-                char param_6,char param_7,char param_8)
+typedef struct Stream_828EC6D8 {
+    char pad00[8];
+    int state;            /* 0x008 */
+    int id;               /* 0x00c */
+    int opened;           /* 0x010 */
+    Name_828EC6D8 name;   /* 0x014 */
+    char header[0x24];    /* 0x01c */
+    char format[0x10];    /* 0x040 */
+    char pad50[8];        /* 0x050 */
+    int handle;           /* 0x058 */
+    int slots[7];         /* 0x05c */
+    char pad78[0x12c - 0x78];
+    int error;            /* 0x12c */
+    int detail;           /* 0x130 */
+    char pad134[2];
+    unsigned char requested[8]; /* 0x136 */
+    int requestedWidth;   /* 0x140 */
+    int requestedHeight;  /* 0x144 */
+    Options_828EC6D8 options; /* 0x148 */
+    char pad158[0x1e0 - 0x158];
+    unsigned char busy;   /* 0x1e0 */
+    unsigned char paused; /* 0x1e1 */
+    unsigned char ended;  /* 0x1e2 */
+    char pad1e3[0x228 - 0x1e3];
+    unsigned char loop;   /* 0x228 */
+    unsigned char mute;   /* 0x229 */
+} Stream_828EC6D8;
 
+extern unsigned int fn_82CE1258(unsigned int flags, int id, int width, int height, void *info, char *name, int reserved,
+                       int *handle);
+extern int fn_82A1F470(void);
+
+void fn_828EC6D8(Stream_828EC6D8 *self, int id, const Name_828EC6D8 *name, const void *format, const void *header,
+                 unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned char e,
+                 unsigned char f, unsigned char g, unsigned char h, int width, int height, unsigned char loop,
+                 unsigned char mute)
 {
-  uint uVar1;
-  int iVar2;
-  undefined1 *puVar3;
-  undefined1 *puVar4;
-  undefined4 *puVar5;
-  longlong lVar6;
-  char in_stack_00000057;
-  char in_stack_0000005f;
-  byte in_stack_00000067;
-  char in_stack_0000006f;
-  byte in_stack_00000077;
-  uint in_stack_0000007c;
-  uint in_stack_00000084;
-  undefined1 in_stack_0000008f;
-  undefined1 in_stack_00000097;
-  
-  if (*(int *)(param_1 + 8) == 0) {
-    *(undefined1 *)(param_1 + 0x1e1) = 0;
-    puVar4 = (undefined1 *)(param_3 + -1);
-    *(undefined1 *)(param_1 + 0x1e2) = 0;
-    puVar3 = (undefined1 *)(param_1 + 0x13);
-    *(undefined1 *)(param_1 + 0x1e0) = 0;
-    lVar6 = 8;
-    do {
-      puVar4 = puVar4 + 1;
-      puVar3 = puVar3 + 1;
-      *puVar3 = *puVar4;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    memcpy(param_1 + 0x40,param_4,0x10);
-    memcpy(param_1 + 0x1c,param_5,0x24);
-    *(undefined4 *)(param_1 + 300) = 0;
-    puVar5 = (undefined4 *)(param_1 + 0x58);
-    *(undefined4 *)(param_1 + 0x130) = 0;
-    lVar6 = 7;
-    do {
-      puVar5 = puVar5 + 1;
-      *puVar5 = 0;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    uVar1 = fn_82CE1258(-(uint)(in_stack_00000077 != 0) & 0x400 |
-                        (uint)in_stack_00000077 +
-                        (-(uint)(in_stack_0000006f != '\0') - (uint)in_stack_00000077) & 0x200 |
-                        (uint)in_stack_00000067 +
-                        (-(uint)(in_stack_00000067 != 0) - (uint)in_stack_00000067) & 0x100 |
-                        (uint)in_stack_00000067 +
-                        (-(uint)(param_6 != '\0') - (uint)in_stack_00000067) & 2 |
-                        -(uint)(param_7 != '\0') & 4 | 0x100 - ((param_8 != '\0') + 0x100) & 8 |
-                        -(uint)(in_stack_00000057 != '\0') & 0x10 |
-                        -(uint)(in_stack_0000005f != '\0') & 0x20,param_2,in_stack_0000007c,
-                        in_stack_00000084,(void *)(param_1 + 0x50),(void *)(param_1 + 0x14),
-                        (void *)0x0,(void *)(param_1 + 0x58));
-    if (uVar1 == 0) {
-      *(uint *)(param_1 + 0xc) = param_2;
-      *(undefined4 *)(param_1 + 8) = 4;
-      *(undefined4 *)(param_1 + 0x10) = 1;
-      *(char *)(param_1 + 0x148) = param_6;
-      *(char *)(param_1 + 0x149) = param_7;
-      *(char *)(param_1 + 0x14a) = param_8;
-      *(char *)(param_1 + 0x14b) = in_stack_0000005f;
-      *(char *)(param_1 + 0x14c) = in_stack_00000057;
-      *(byte *)(param_1 + 0x14d) = in_stack_00000067;
-      *(char *)(param_1 + 0x14e) = in_stack_0000006f;
-      *(byte *)(param_1 + 0x14f) = in_stack_00000077;
-      *(uint *)(param_1 + 0x150) = in_stack_0000007c;
-      *(uint *)(param_1 + 0x154) = in_stack_00000084;
-      *(char *)(param_1 + 0x136) = param_6;
-      *(char *)(param_1 + 0x137) = param_7;
-      *(char *)(param_1 + 0x138) = param_8;
-      *(char *)(param_1 + 0x139) = in_stack_0000005f;
-      *(char *)(param_1 + 0x13a) = in_stack_00000057;
-      *(byte *)(param_1 + 0x13b) = in_stack_00000067;
-      *(char *)(param_1 + 0x13c) = in_stack_0000006f;
-      *(byte *)(param_1 + 0x13d) = in_stack_00000077;
-      *(uint *)(param_1 + 0x140) = in_stack_0000007c;
-      *(uint *)(param_1 + 0x144) = in_stack_00000084;
-      *(undefined1 *)(param_1 + 0x228) = in_stack_0000008f;
-      *(undefined1 *)(param_1 + 0x229) = in_stack_00000097;
+    unsigned int result;
+
+    if (self->state != 0) {
+        return;
     }
-    else {
-      *(uint *)(param_1 + 300) = uVar1;
-      iVar2 = fn_82A1F470();
-      *(int *)(param_1 + 0x130) = iVar2;
+    self->paused = 0;
+    self->ended = 0;
+    self->busy = 0;
+    self->name = *name;
+    memcpy(self->format, format, sizeof(self->format));
+    memcpy(self->header, header, sizeof(self->header));
+    self->error = 0;
+    self->detail = 0;
+    memset(self->slots, 0, sizeof(self->slots));
+    result = fn_82CE1258((h ? 0x400 : 0) | (g ? 0x200 : 0) | (f ? 0x100 : 0) | (a ? 2 : 0) | (b ? 4 : 0) |
+                             (c ? 8 : 0) | (d ? 0x10 : 0) | (e ? 0x20 : 0),
+                         id, width, height, self->pad50, self->name.text, 0, &self->handle);
+    if (result == 0) {
+        self->id = id;
+        self->state = 4;
+        self->opened = 1;
+        self->options.flags[0] = a;
+        self->options.flags[1] = b;
+        self->options.flags[2] = c;
+        self->options.flags[3] = e;
+        self->options.flags[4] = d;
+        self->options.flags[5] = f;
+        self->options.flags[6] = g;
+        self->options.flags[7] = h;
+        self->options.width = width;
+        self->options.height = height;
+        self->requested[0] = a;
+        self->requested[1] = b;
+        self->requested[2] = c;
+        self->requested[3] = e;
+        self->requested[4] = d;
+        self->requested[5] = f;
+        self->requested[6] = g;
+        self->requested[7] = h;
+        self->requestedWidth = width;
+        self->requestedHeight = height;
+        self->loop = loop;
+        self->mute = mute;
+    } else {
+        self->error = result;
+        self->detail = fn_82A1F470();
     }
-  }
-  return;
 }

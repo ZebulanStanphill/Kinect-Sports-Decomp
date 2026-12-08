@@ -1,135 +1,149 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct NuiUser_829D5BF8 {
+    int state; /* 0x00 */
+    int pad04[5];
+} NuiUser_829D5BF8;
 
-extern int KeSetEvent();
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_829D3750();
-extern int fn_829D3FE8();
-extern int fn_829D4038();
-extern unsigned int fn_829D55E0();
-extern int fn_829D58D8();
-extern void fn_829E0218();
-extern unsigned int fn_82A1F2F8();
-extern unsigned int lbl_832179FC;
-extern int memset();
+typedef struct NuiPlayer_829D5BF8 {
+    char pad0[0x140];
+    int userIndex; /* 0x140 */
+    char pad144[0xc];
+} NuiPlayer_829D5BF8;
 
-/* WARNING: Inlined function: __savegprlr_21 */
+typedef struct NuiSession_829D5BF8 {
+    int type;            /* 0x00 */
+    int param4;          /* 0x04 */
+    int active;          /* 0x08 */
+    int param3;          /* 0x0c */
+    int stream;          /* 0x10 */
+    int pad14[2];        /* 0x14 */
+    unsigned int id;     /* 0x1c */
+    unsigned int time;   /* 0x20 */
+    int slot;            /* 0x24 */
+    int pad28[3];        /* 0x28 */
+    int unk34;           /* 0x34 */
+    int unk38;           /* 0x38 */
+    int pad3c;           /* 0x3c */
+    unsigned int flags;  /* 0x40 */
+    int unk44;           /* 0x44 */
+    int unk48;           /* 0x48 */
+    int player;          /* 0x4c */
+    int pad50;           /* 0x50 */
+    int userIndex;       /* 0x54 */
+} NuiSession_829D5BF8;
 
-int fn_829D5BF8(int param_1,int param_2,int param_3,int param_4)
+typedef struct NuiSlot_829D5BF8 {
+    char data[0x11f28];
+    char state[0x84]; /* 0x11f28 */
+    char pad11fac[4];
+} NuiSlot_829D5BF8;
 
+typedef struct NuiContext_829D5BF8 {
+    NuiUser_829D5BF8 users[8];          /* 0x00000 */
+    NuiPlayer_829D5BF8 players[6];      /* 0x000c0 */
+    NuiSession_829D5BF8 sessions[2];    /* 0x008a0 */
+    char pad950[0xc0];
+    NuiSlot_829D5BF8 slots[2]; /* 0x00a10 */
+    char pad24970[6];
+    unsigned char busy; /* 0x24976 */
+    char pad24977[9];
+    char lock[0x1c]; /* 0x24980 */
+    char pad2499c[0x8f4c4 - 0x2499c];
+    void *event; /* 0x8f4c4 */
+    char pad8f4c8[0xc];
+    unsigned int options; /* 0x8f4d4 */
+} NuiContext_829D5BF8;
+
+extern NuiContext_829D5BF8 *lbl_832179FC;
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern int KeSetEvent(void *event, int increment, unsigned char wait);
+extern void *memset(void *dst, int value, unsigned int size);
+extern NuiSession_829D5BF8 *fn_829D3750(NuiContext_829D5BF8 *context, unsigned int id);
+extern unsigned char fn_829D3FE8(unsigned int id, NuiContext_829D5BF8 *context, int *player);
+extern int fn_829D4038(NuiContext_829D5BF8 *context, NuiSession_829D5BF8 *session, int flag);
+extern int fn_829D55E0(NuiContext_829D5BF8 *context, int player);
+extern int fn_829D58D8(NuiContext_829D5BF8 *context, NuiSession_829D5BF8 *session, int player, int param3,
+                       int param4);
+extern void fn_829E0218(NuiSlot_829D5BF8 *slot);
+extern unsigned int fn_82A1F2F8(void);
+
+int fn_829D5BF8(int type, unsigned int id, int param3, int param4)
 {
-  void *pvVar1;
-  uint uVar3;
-  int uVar2;
-  int *piVar4;
-  int iVar5;
-  uint uVar6;
-  int iVar7;
-  int uVar8;
-  int lVar9;
-  uint auStack_70 [4];
-  
-  uVar8 = 0;
-  iVar7 = (int)lbl_832179FC + 0x24980;
-  RtlEnterCriticalSection(iVar7);
-  pvVar1 = lbl_832179FC;
-  auStack_70[0] = 0;
-  uVar3 = fn_829D3FE8((uint)param_2,lbl_832179FC,auStack_70);
-  if ((uVar3 & 0xff) == 0) {
-    uVar8 = 0xffffffff83010008;
-  }
-  else {
-    piVar4 = (int *)((int)pvVar1 + 0x8a0);
-    lVar9 = 2;
-    do {
-      if (*piVar4 != 0) {
-        if (-1 < piVar4[1]) {
-          uVar2 = fn_829D4038(pvVar1,piVar4,1);
-          if ((int)uVar2 < 0) {
-            uVar8 = uVar2;
-          }
-        }
-      }
-      lVar9 = lVar9 + -1;
-      piVar4 = piVar4 + 0x16;
-    } while (lVar9 != 0);
-    if (-1 < (int)uVar8) {
-      if (*(char *)((int)pvVar1 + 0x24976) != '\0') {
-        uVar8 = 0xffffffff800700aa;
-      }
-      if (-1 < (int)uVar8) {
-        piVar4 = (int *)fn_829D3750(pvVar1,param_2);
-        uVar3 = auStack_70[0];
-        if (piVar4 == (int *)0x0) {
-          uVar8 = 0xffffffff800700aa;
-        }
-        if (-1 < (int)uVar8) {
-          if (param_1 == 2) {
-            iVar5 = fn_829D58D8(pvVar1,piVar4,auStack_70[0],param_3,param_4);
-            piVar4[4] = iVar5;
-            if (iVar5 == -2) {
-              uVar8 = 0xffffffff83010006;
+    void *lock = lbl_832179FC->lock;
+    NuiContext_829D5BF8 *context;
+    NuiSession_829D5BF8 *session;
+    NuiPlayer_829D5BF8 *player;
+    int playerIndex;
+    int index;
+    int hr = 0;
+    int result;
+    int i;
+
+    RtlEnterCriticalSection(lock);
+    playerIndex = 0;
+    context = lbl_832179FC;
+    if (!fn_829D3FE8(id, context, &playerIndex)) {
+        hr = 0x83010008;
+    } else {
+        for (i = 0; i < 2; i++) {
+            session = &context->sessions[i];
+            if (session->type != 0 && (unsigned int)session->param4 >> 31 == 0) {
+                result = fn_829D4038(context, session, 1);
+                if (result < 0)
+                    hr = result;
             }
-          }
-          if (-1 < (int)uVar8) {
-            *piVar4 = param_1;
-            piVar4[3] = (int)param_3;
-            piVar4[1] = (int)param_4;
-            piVar4[7] = (uint)param_2;
-            uVar6 = fn_82A1F2F8(param_1,param_2,param_3,param_4);
-            piVar4[8] = uVar6;
-            piVar4[2] = 1;
-            uVar6 = fn_829D55E0(pvVar1,uVar3);
-            piVar4[9] = uVar6;
-            piVar4[0xe] = 0;
-            piVar4[0xd] = 0;
-            piVar4[0x10] = *(uint *)((int)lbl_832179FC + 0x8f4d4) >> 4 & 2;
-            piVar4[0x11] = 0;
-            piVar4[0x12] = 0;
-            piVar4[0x13] = uVar3;
-            memset((int)pvVar1 + uVar6 * 0x11fb0 + 0x12938,0,0x84);
-            if (param_1 != 2) {
-              piVar4[4] = -2;
-              fn_829E0218((void *)((int)pvVar1 + piVar4[9] * 0x11fb0 + 0xa10));
-            }
-            if (param_1 == 6) {
-              piVar4[0x15] = *(int *)((int)pvVar1 + uVar3 * 0x150 + 0x200);
-              uVar6 = *(uint *)((int)pvVar1 + uVar3 * 0x150 + 0x200);
-              if (uVar6 < 8) {
-                *(undefined4 *)(uVar6 * 0x18 + (int)pvVar1) = 3;
-              }
-            }
-            *(undefined4 *)((int)pvVar1 + uVar3 * 0x150 + 0x200) = 0xfffffffc;
-            KeSetEvent(*(undefined4 *)((int)lbl_832179FC + 0x8f4c4),0,0);
-            goto LAB_829d5e4c;
-          }
         }
-        if (piVar4 != (int *)0x0) {
-          memset(piVar4,0,0x58);
+        if (hr >= 0) {
+            if (context->busy != 0)
+                hr = 0x800700aa;
+            if (hr >= 0) {
+                session = fn_829D3750(context, id);
+                if (session == 0)
+                    hr = 0x800700aa;
+                if (hr >= 0) {
+                    index = playerIndex;
+                    if (type == 2) {
+                        result = fn_829D58D8(context, session, index, param3, param4);
+                        session->stream = result;
+                        if (result == -2)
+                            hr = 0x83010006;
+                    }
+                    if (hr >= 0) {
+                        session->type = type;
+                        session->param3 = param3;
+                        session->param4 = param4;
+                        session->id = id;
+                        session->time = fn_82A1F2F8();
+                        session->active = 1;
+                        session->slot = fn_829D55E0(context, index);
+                        session->unk38 = 0;
+                        session->unk34 = 0;
+                        session->flags = (lbl_832179FC->options >> 4) & 2;
+                        session->unk44 = 0;
+                        session->unk48 = 0;
+                        session->player = index;
+                        memset(context->slots[session->slot].state, 0, 0x84);
+                        if (type != 2) {
+                            session->stream = -2;
+                            fn_829E0218(&context->slots[session->slot]);
+                        }
+                        player = &context->players[index];
+                        if (type == 6) {
+                            session->userIndex = player->userIndex;
+                            if ((unsigned int)player->userIndex < 8)
+                                context->users[player->userIndex].state = 3;
+                        }
+                        player->userIndex = -4;
+                        KeSetEvent(lbl_832179FC->event, 0, 0);
+                        goto done;
+                    }
+                }
+                if (session != 0)
+                    memset(session, 0, 0x58);
+            }
         }
-      }
     }
-  }
-LAB_829d5e4c:
-  RtlLeaveCriticalSection(iVar7);
-  return uVar8;
+done:
+    RtlLeaveCriticalSection(lock);
+    return hr;
 }

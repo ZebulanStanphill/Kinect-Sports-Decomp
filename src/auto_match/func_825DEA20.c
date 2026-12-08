@@ -1,140 +1,122 @@
-#include "xdk/vectorintrinsics.h"
+// Body update by state: while slow and in state 1 it integrates the velocity, eases the position
+// towards the target and keeps part of the old height; in state 0 it runs the free update; in
+// state 1 it moves the position towards the target (y scaled) and derives the velocity from the
+// step. Finally the position is copied to the output.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_825395B8();
-extern int fn_825DE8C0();
-extern int fn_825DEC18();
-extern int fn_825E05A0();
-extern unsigned int lbl_82191100[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_825DEA20(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+typedef struct Motion_825DEA20 {
+    __vector4 velocity;     // 0x00
+    char pad10[0x10];
+    __vector4 position;     // 0x20
+} Motion_825DEA20;
+
+typedef struct State_825DEA20 {
+    char pad0[0x28];
+    unsigned char state;    // 0x28
+} State_825DEA20;
+
+typedef struct Ref_825DEA20 {
+    char pad0[0x20];
+    __vector4 position;     // 0x20
+} Ref_825DEA20;
+
+typedef struct Params_825DEA20 {
+    char pad0[0x54];
+    float speed;            // 0x54
+    char pad58[0x2a4];
+    float yScale;           // 0x2fc
+} Params_825DEA20;
+
+typedef struct Flags_825DEA20 {
+    char pad0[0x84];
+    int mode;               // 0x84
+} Flags_825DEA20;
+
+typedef struct Output_825DEA20 {
+    char pad0[0x30];
+    __vector4 position;     // 0x30
+} Output_825DEA20;
+
+typedef struct Body_825DEA20 {
+    __vector4 *target;      // 0x00
+    Motion_825DEA20 *motion; // 0x04
+    char pad08[0x18];
+    State_825DEA20 *state;  // 0x20
+    char pad24[8];
+    Ref_825DEA20 *ref;      // 0x2c
+    Params_825DEA20 *params; // 0x30
+    char pad34[0xc];
+    Flags_825DEA20 *flags;  // 0x40
+    char pad44[4];
+    Output_825DEA20 *output; // 0x48
+} Body_825DEA20;
+
+extern const float lbl_82191100[];
+extern const float lbl_821CA45C[];
+
+float fn_825395B8(float speed);
+void fn_825DE8C0(Body_825DEA20 *body, float dt);
+void fn_825DEC18(Body_825DEA20 *body, void *context, float dt);
+void fn_825E05A0(void *owner, Body_825DEA20 *body);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v9, v10, v11, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)&lbl_82191100;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (32))));
-    *(float *)((stack + (172))) = (float)(f1);
-    r8 = (unsigned int)&lbl_82191100;
-    f31 = f1;
-    r30 = r3;
-    r31 = r4;
-    f1 = (double)(*(const float *)(((char *)(r10) + (84))));
-    r29 = 32;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (40))));
-    f0 = (double)(*(const float *)(((char *)(r8) + (24))));
-    if (((f1) >= (f0))) goto L_825DEB1C;
-    r10 = (r11 & 0xFFu);
-    if (((r10) != (1))) goto L_825DEB1C;
-    r3 = (unsigned int)fn_825395B8();
-    r10 = ((unsigned int)stack) + (172);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    r3 = r31;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(float *)((stack + (80))) = (float)(f1);
-    r11 = r11 + (32);
-    f1 = f31;
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    v12 = __vspltw(v13, 0x0);
-    v0 = *(const __vector4 *)(r9);
-    v13 = *(const __vector4 *)(r11);
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r11) = v0;
-    r3 = (unsigned int)fn_825DE8C0(r3);
-    r11 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = -1;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = r31;
-    r3 = r30;
-    r7 = r8;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v12 = *(const __vector4 *)(r9);
-    v13 = __vspltw(v0, 0x0);
-    f0 = (double)(*(const float *)(((char *)(r8) + (36))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v12 = __vsubfp(v12, v0);
-    v0 = __vmaddfp(v12, v13, v0);
-    *(__vector4 *)(((const char *)(r8) + (int)(r29))) = v0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r9) + (764))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (36))));
-    f12 = (double)(float)(f12 - f0);
-    f0 = (double)(float)(f12 * f13 + f0);
-    *(float *)(((char *)(r11) + (36))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    *(unsigned int *)(((char *)(r11) + (132))) = (unsigned int)(r10);
-    r3 = (unsigned int)fn_825E05A0(r3, r4);
-    goto L_825DEBF4;
-L_825DEB1C:
-    r11 = (r11 & 0xFFu);
-    if (((r11) != (0))) goto L_825DEB48;
-    r4 = r5;
-    f1 = f31;
-    r3 = r31;
-    r3 = (unsigned int)fn_825DEC18(r3, r4);
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_825E05A0(r3, r4);
-    r11 = 0;
-    goto L_825DEBEC;
-L_825DEB48:
-    if (((r11) != (1))) goto L_825DEBF4;
-    r3 = r31;
-    f1 = f31;
-    r3 = (unsigned int)fn_825DE8C0(r3, r4);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r9 = 4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)&lbl_821CA45C;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = r11 + (32);
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = 764;
-    v13 = __lvlx((const void *)(r10), (int)(4));
-    r6 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    v11 = v13;
-    v12 = v13;
-    v0 = *(const __vector4 *)(r11);
-    f0 = (double)(float)(f0 / f31);
-    r4 = r31;
-    v9 = __lvlx((const void *)(r5), (int)(764));
-    r3 = r30;
-    v12 = __vrlimi(v12, v9, 0x4, 3);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    v13 = __lvlx((const void *)(r7), (int)(0));
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    *(float *)((stack + (80))) = (float)(f0);
-    v10 = __lvlx((const void *)(r6), (int)(0));
-    v10 = __vspltw(v10, 0x0);
-    v13 = *(const __vector4 *)(r10);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    v13 = __vsubfp(v13, v0);
-    v13 = __vmulfp(v13, v10);
-    *(__vector4 *)(r11) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(__vector4 *)(r11) = v13;
-    r3 = (unsigned int)fn_825E05A0(r3, r4, r5);
-    r11 = 1;
-L_825DEBEC:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    *(unsigned int *)(((char *)(r10) + (132))) = (unsigned int)(r11);
-L_825DEBF4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = 48;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    *(__vector4 *)(((const char *)(r9) + (48))) = v0;
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+void fn_825DEA20(void *owner, Body_825DEA20 *body, void *context, float dt)
+{
+    float speed = body->params->speed;
+    unsigned char state = body->state->state;
+
+    if (speed < lbl_82191100[6] && state == 1) {
+        float k = fn_825395B8(speed);
+        __vector4 *p = &body->ref->position;
+        float y;
+        *p = __vmaddfp(body->motion->velocity, __vspltw(__lvlx(&dt, 0), 0), *p);
+        fn_825DE8C0(body, dt);
+        y = body->motion->position.vector4_f32[1];
+        body->motion->position = __vmaddfp(__vsubfp(*body->target, body->ref->position),
+                                           __vspltw(__lvlx(&k, 0), 0), body->ref->position);
+        body->motion->position.vector4_f32[1] =
+            (body->motion->position.vector4_f32[1] - y) * body->params->yScale + y;
+        body->flags->mode = -1;
+        fn_825E05A0(owner, body);
+    } else if (state == 0) {
+        fn_825DEC18(body, context, dt);
+        fn_825E05A0(owner, body);
+        body->flags->mode = 0;
+    } else if (state == 1) {
+        __vector4 scale, delta, inv;
+        float r;
+        float one;
+        Params_825DEA20 *params = body->params;
+        fn_825DE8C0(body, dt);
+        scale = VectorSet(lbl_821CA45C[1], params->yScale, lbl_821CA45C[1], 0.0f);
+        r = lbl_821CA45C[1] / dt;
+        inv = __vspltw(__lvlx(&r, 0), 0);
+        delta = __vsubfp(*body->target, body->motion->position);
+        body->motion->position = __vmaddfp(delta, scale, body->motion->position);
+        body->motion->velocity = __vmulfp(delta, inv);
+        fn_825E05A0(owner, body);
+        body->flags->mode = 1;
+    }
+    body->output->position = body->motion->position;
 }

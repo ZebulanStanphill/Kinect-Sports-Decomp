@@ -1,14 +1,14 @@
-typedef unsigned char bool;
+typedef struct {
+    int unk0;
+    unsigned int *first;
+    unsigned int *last;
+} Vec_8303E6A8;
 
-
-bool fn_8303E6A8(int param_1,int param_2)
-
+int fn_8303E6A8(Vec_8303E6A8 *v, unsigned int x)
 {
-  int *piVar1;
-  
-  for (piVar1 = *(int **)(param_1 + 4); (piVar1 != *(int **)(param_1 + 8) && (*piVar1 != param_2));
-      piVar1 = piVar1 + 1) {
-  }
-  return *(int **)(param_1 + 8) != piVar1;
+    unsigned int *it = v->first;
+    while (it != v->last && *it != x) {
+        it++;
+    }
+    return it != v->last;
 }
-

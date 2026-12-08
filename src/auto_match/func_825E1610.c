@@ -1,127 +1,106 @@
+// Checks whether the tracked object has stopped against the course: casts from the point it
+// looks at back to its position; counts the frames it stays further than the settings' distance
+// from the hit point and reports (1) once that lasts long enough, or at once when required.
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_8255A1C8();
-extern int fn_8261EAE8();
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Object_825E1610 {
+    char pad00[0x20];
+    __vector4 position;             // 0x20
+    float yaw;                      // 0x30
+    float pitch;                    // 0x34
+    float range;                    // 0x38
+} Object_825E1610;
 
-__vector4 fn_825E1610(unsigned int r3, unsigned int r4, double f1)
+typedef struct Settings_825E1610 {
+    char pad000[0x110];
+    int enabled;                    // 0x110
+    unsigned int frames;            // 0x114
+    float distance;                 // 0x118
+    int immediate;                  // 0x11c
+    int flagStuck;                  // 0x120
+} Settings_825E1610;
+
+typedef struct State_825E1610 {
+    char pad00[0x54];
+    int stopped;                    // 0x54
+    float gap;                      // 0x58
+    unsigned int frames;            // 0x5c
+    unsigned char stuck;            // 0x60
+} State_825E1610;
+
+typedef struct Context_825E1610 {
+    char pad00[4];
+    Object_825E1610 *object;        // 0x04
+    char pad08[0x1c];
+    Settings_825E1610 *settings;    // 0x24
+    char pad28[0xc];
+    State_825E1610 *state;          // 0x34
+} Context_825E1610;
+
+typedef struct Course_825E1610 {
+    char pad000[0x4d0];
+    char collision[1];              // 0x4d0
+} Course_825E1610;
+
+extern __vector4 fn_8255A1C8(__vector4 origin, float yaw, float pitch, float range);
+extern int fn_8261EAE8(void *collision, const __vector4 *from, __vector4 to, int a, __vector4 *hit, int b,
+                       int c, float radius);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f2, f3, f12, f13, f31;
-    __vector4 v0, v1, v8, v9, v10, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    r7 = (unsigned int)&lbl_821CA45C;
-    f31 = f1;
-    r11 = (unsigned int)&lbl_821954B0;
-    r29 = r3;
-    f12 = (double)(*(const float *)(((char *)(r10) + (280))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r31 = r4;
-    f13 = (double)(*(const float *)(((char *)(r7) + (4))));
-    r11 = r11 + (40);
-    f13 = (double)(float)(f12 - f13);
-    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f12 >= 0.0) ? f13 : f0;
-    *(float *)(((char *)(r8) + (88))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (272))));
-    if (((r11) == (0))) goto L_825E17D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r30 = 32;
-    v1 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    f1 = (double)(*(const float *)(((char *)(r11) + (48))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (52))));
-    f3 = (double)(*(const float *)(((char *)(r11) + (56))));
-    r3 = (unsigned int)fn_8255A1C8();
-    r11 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = 0;
-    f1 = f31;
-    r8 = 0;
-    r7 = ((unsigned int)stack) + (112);
-    r6 = 0;
-    *(__vector4 *)(r11) = v1;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r29 + (1232);
-    v1 = *(const __vector4 *)(((const char *)(r10) + (int)(r30)));
-    r3 = (unsigned int)fn_8261EAE8(r3, r4);
-    if (((r3) == (0))) goto L_825E17C8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = ((unsigned int)stack) + (112);
-    v0 = __vspltisw(0x1);
-    r9 = ((unsigned int)stack) + (112);
-    v12 = __vspltisw(0x0);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    v10 = __vcfsx(v0, 0x1);
-    v13 = *(const __vector4 *)(r10);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    v0 = __vsubfp(v0, v13);
-    f13 = (double)(*(const float *)(((char *)(r8) + (280))));
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r9) = v13;
-    f0 = (double)(*(const float *)((stack + (112))));
-    f0 = (double)(float)(f0 - f31);
-    if (((f0) < (f13))) goto L_825E1794;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (92))));
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (92))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (92))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (276))));
-    if (((r10) >= (r9))) goto L_825E1778;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (284))));
-    if (((r11) == (0))) goto L_825E17D8;
-L_825E1778:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r10 = 1;
-    r3 = 1;
-    *(float *)(((char *)(r11) + (88))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    *(unsigned int *)(((char *)(r11) + (84))) = (unsigned int)(r10);
-    goto L_825E17DC;
-L_825E1794:
-    r10 = 0;
-    *(unsigned int *)(((char *)(r11) + (92))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (284))));
-    if (((r10) != (0))) goto L_825E17D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (288))));
-    if (((r11) == (0))) goto L_825E17D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r10 = 1;
-    *(unsigned char *)(((char *)(r11) + (96))) = (unsigned char)(r10);
-    goto L_825E17D8;
-L_825E17C8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (92))));
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (92))) = (unsigned int)(r10);
-L_825E17D8:
-    r3 = 0;
-L_825E17DC:
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return v1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_825E1610(Course_825E1610 *self, Context_825E1610 *context, float radius)
+{
+    float gap = context->settings->distance - 1.0f;
+    Object_825E1610 *object;
+    float yaw;
+    float pitch;
+    float range;
+    __vector4 from;
+    __vector4 hit;
+    __vector4 length;
+
+    context->state->gap = gap >= 0.0f ? gap : 0.0f;
+    if (context->settings->enabled != 0) {
+        object = context->object;
+        yaw = object->yaw;
+        pitch = object->pitch;
+        range = object->range;
+        from = fn_8255A1C8(object->position, yaw, pitch, range);
+        if (fn_8261EAE8(self->collision, &from, context->object->position, 0, &hit, 0, 0, radius) != 0) {
+            length = Length3(__vsubfp(context->object->position, hit));
+            gap = length.vector4_f32[0] - radius;
+            if (gap >= context->settings->distance) {
+                context->state->frames++;
+                if (context->state->frames >= context->settings->frames || context->settings->immediate != 0) {
+                    context->state->gap = gap;
+                    context->state->stopped = 1;
+                    return 1;
+                }
+            } else {
+                context->state->frames = 0;
+                if (context->settings->immediate == 0 && context->settings->flagStuck != 0) {
+                    context->state->stuck = 1;
+                }
+            }
+        } else {
+            context->state->frames++;
+        }
+    }
+    return 0;
 }

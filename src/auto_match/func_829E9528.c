@@ -1,61 +1,65 @@
-extern unsigned int *auStack_48;
-extern int fn_8265C940();
-extern int fn_829EC420();
-extern int fn_829EC538();
-extern int fn_82A1E658();
-extern int fn_82A29DE8();
-extern int fn_82A2A108();
-extern int fn_82A2B4B8();
+typedef union Size_829E9528 {
+  struct {
+    int hi;
+    unsigned int lo;
+  } s;
+  __int64 q;
+} Size_829E9528;
 
+typedef struct Obj_829E9528 {
+  char pad0[0xc];
+  int result;
+  void *buf;
+  __int64 size;
+} Obj_829E9528;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+extern int fn_82A29DE8(int, unsigned int, int, int, int, int, int);
+extern int fn_82A2B4B8(int, Size_829E9528 *);
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern int fn_82A2A108(int, void *, unsigned int, unsigned int *, int);
+extern int fn_829EC420(int, void *, __int64, int);
+extern void fn_829EC538(void **);
+extern void fn_82A1E658(int);
 
-unsigned __int64 fn_829E9528(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+int fn_829E9528(Obj_829E9528 *param_1, int param_2, int param_3)
 {
-  __int64 lVar1;
-  int iVar3;
-  __int64 lVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  int aiStack_50 [2];
-  unsigned int auStack_48 [18];
-  
-  uVar5 = 0;
-  lVar1 = fn_82A29DE8(param_2,0xffffffff80000000,0,0,3,0,0);
-  if ((lVar1 == 0) || ((int)lVar1 == -1)) {
-    uVar5 = 0xffffffff80070057;
-  }
-  auStack_48[0] = 0;
-  if (-1 < (int)uVar5) {
-    iVar3 = fn_82A2B4B8(lVar1,auStack_48);
-    if ((iVar3 != 1) || (0 < (int)auStack_48[0])) {
-      uVar5 = 0xffffffff80070057;
-    }
-    if (-1 < (int)uVar5) {
-      lVar2 = fn_8265C940(0,0x209d0000);
-      *(int *)(param_1 + 0x10) = (int)lVar2;
-      if (lVar2 == 0) {
-        uVar5 = 0xffffffff8007000e;
-      }
-      if (-1 < (int)uVar5) {
-        iVar3 = fn_82A2A108(lVar1,lVar2,0,aiStack_50,0);
-        if ((iVar3 != 1) || (aiStack_50[0] != 0)) {
-          uVar5 = 0xffffffff80004005;
-        }
-        if (-1 < (int)uVar5) {
-          *(unsigned __int64 *)(param_1 + 0x18) = (unsigned __int64)auStack_48[0] << 0x20;
-          uVar4 = fn_829EC420(param_2,*(unsigned int *)(param_1 + 0x10),
-                                    (unsigned __int64)auStack_48[0] << 0x20,param_3);
-          *(unsigned int *)(param_1 + 0xc) = uVar4;
-          goto LAB_829e9650;
-        }
-      }
-    }
-  }
-  fn_829EC538(param_1 + 0x10);
-LAB_829e9650:
-  fn_82A1E658(lVar1);
-  return uVar5;
-}
+  int hr;
+  int h;
+  Size_829E9528 sz;
+  unsigned int got;
+  void *buf;
 
+  hr = 0;
+  h = fn_82A29DE8(param_2, 0x80000000, 0, 0, 3, 0, 0);
+  if (h == 0 || h == -1) {
+    hr = 0x80070057;
+  }
+  sz.s.hi = 0;
+  sz.s.lo = 0;
+  if (hr >= 0) {
+    if (fn_82A2B4B8(h, &sz) != 1 || sz.s.hi > 0) {
+      hr = 0x80070057;
+    }
+    if (hr >= 0) {
+      buf = fn_8265C940(sz.s.lo, 0x209d0000);
+      param_1->buf = buf;
+      if (buf == 0) {
+        hr = 0x8007000e;
+      }
+      if (hr >= 0) {
+        if (fn_82A2A108(h, buf, sz.s.lo, &got, 0) != 1 || got != sz.s.lo) {
+          hr = 0x80004005;
+        }
+        if (hr >= 0) {
+          param_1->size = sz.q;
+          param_1->result = fn_829EC420(param_2, param_1->buf, sz.q, param_3);
+          goto done;
+        }
+      }
+    }
+  }
+  fn_829EC538(&param_1->buf);
+done:
+  fn_82A1E658(h);
+  return hr;
+}

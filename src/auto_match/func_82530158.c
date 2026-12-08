@@ -1,55 +1,42 @@
-#define NAN(x) ((x) != (x))
-extern unsigned int lbl_8218EC10;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_83296818;
+typedef struct Channel_82530158 {
+    float rate;       /* 0x00 */
+    float level;      /* 0x04 */
+    float target;     /* 0x08 */
+    float delta;      /* 0x0c */
+    float value;      /* 0x10 */
+    float goal;       /* 0x14 */
+    float change;     /* 0x18 */
+    float pad1C;      /* 0x1c */
+    int elapsed;      /* 0x20 */
+    char pad24[0x2c - 0x24];
+} Channel_82530158;
 
+typedef struct Mixer_82530158 {
+    char pad0[0xa0];
+    Channel_82530158 channels[2]; /* 0xa0 */
+} Mixer_82530158;
 
-void fn_82530158(double param_1,double param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  int param_6)
+typedef struct Settings_82530158 {
+    char pad0[0x60];
+    float volume; /* 0x60 */
+    char pad64[0x68 - 0x64];
+} Settings_82530158;
 
+extern Settings_82530158 lbl_832967B8[2];
+
+void fn_82530158(Mixer_82530158 *self, float value, float duration, int index)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  
-  if ((-1 < param_6) && (param_6 < 2)) {
-    dVar4 = (double)ltcg_pool_0_0f;
-    dVar8 = (double)lbl_821CA460;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((param_1 < dVar4) << 2) | (unsigned int)(NAN(param_1) || NAN(dVar4)) << 2))
-        < 0.0) {
-      param_1 = dVar4;
-    }
-    dVar7 = (double)lbl_8218EC10;
-    dVar5 = (double)(float)(dVar7 - param_2);
-    iVar3 = param_6 * 0x2c + param_3;
-    fVar1 = *(float *)(&lbl_83296818 + param_6 * 0x68);
-    fVar2 = *(float *)((param_6 + 4) * 0x2c + param_3);
-    *(unsigned int *)(iVar3 + 0xc0) = 0;
-    dVar6 = dVar8;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)(((double)(float)(param_1 - dVar8) < dVar4) << 2) |
-                  (unsigned int)(NAN((double)(float)(param_1 - dVar8)) || NAN(dVar4)) << 2)) < 0.0) {
-      dVar6 = param_1;
-    }
-    *(float *)(iVar3 + 0xb4) = (float)dVar6;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar5 < dVar4) << 2) | (unsigned int)(NAN(dVar5) || NAN(dVar4)) << 2)) <
-        0.0) {
-      dVar7 = param_2;
-    }
-    *(float *)(iVar3 + 0xa8) = (float)((double)fVar1 * dVar6);
-    *(float *)(iVar3 + 0xa0) = (float)(dVar8 / dVar7);
-    *(float *)(iVar3 + 0xb8) = (float)(dVar6 - (double)fVar2);
-    *(float *)(iVar3 + 0xac) = (float)((double)fVar1 * dVar6) - *(float *)(iVar3 + 0xa4);
-  }
-  return;
-}
+    Channel_82530158 *channel;
 
+    if (index >= 0 && index < 2) {
+        value = value >= 0.0f ? value : 0.0f;
+        value = value - 1.0f >= 0.0f ? 1.0f : value;
+        duration = 0.00001f - duration >= 0.0f ? 0.00001f : duration;
+        self->channels[index].target = lbl_832967B8[index].volume * value;
+        self->channels[index].elapsed = 0;
+        self->channels[index].goal = value;
+        self->channels[index].rate = 1.0f / duration;
+        self->channels[index].change = value - self->channels[index].value;
+        self->channels[index].delta = self->channels[index].target - self->channels[index].level;
+    }
+}

@@ -1,44 +1,59 @@
-extern int fn_82F68CC0();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+extern void *memcpy(void *, const void *, unsigned);
 
+typedef struct Arr_82CFC5C0 {
+  int *data;
+  int n;
+} Arr_82CFC5C0;
 
-void fn_82CFC5C0(__int64 param_1,__int64 param_2,__int64 param_3,int param_4,
-                  unsigned int *param_5,int *param_6)
+typedef struct Str_82CFC5C0 {
+  char *data;
+  int len;
+} Str_82CFC5C0;
 
+void fn_82CFC5C0(char *dst, char *src, int total, Str_82CFC5C0 *sa, Str_82CFC5C0 *sb, Arr_82CFC5C0 *arr)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  
-  uVar1 = param_5[1];
-  lVar4 = (unsigned __int64)*(unsigned int *)(param_4 + 4) - 1;
-  iVar3 = param_6[1];
-  lVar6 = 0;
-  lVar5 = 0;
-  iVar8 = 0;
-  if (0 < iVar3) {
-    do {
-      if (iVar8 == 0) {
-        uVar7 = (unsigned __int64)*(unsigned int *)*param_6;
-      }
-      else {
-        puVar2 = (unsigned int *)(iVar8 * 4 + *param_6);
-        uVar7 = ((unsigned __int64)*puVar2 - (unsigned __int64)puVar2[-1]) - lVar4;
-      }
-      fn_82F68CC0(lVar5 + param_1,lVar6 + param_2,uVar7);
-      lVar6 = uVar7 + lVar4 + lVar6;
-      fn_82F68CC0(uVar7 + lVar5 + param_1,*param_5,(unsigned __int64)uVar1 - 1);
-      iVar3 = param_6[1];
-      iVar8 = iVar8 + 1;
-      lVar5 = ((unsigned __int64)uVar1 - 1) + uVar7 + lVar5;
-    } while (iVar8 < iVar3);
+  int a = sa->len - 1;
+  int b = sb->len - 1;
+  int i;
+  int sp = 0;
+  int dp = 0;
+  for (i = 0; i < arr->n; i++) {
+    int seg;
+    if (i == 0)
+      seg = arr->data[0];
+    else
+      seg = arr->data[i] - arr->data[i - 1] - a;
+    memcpy(dst + dp, src + sp, seg);
+    dp += seg;
+    sp = seg + a + sp;
+    memcpy(dst + dp, sb->data, b);
+    dp = b + dp;
   }
-  fn_82F68CC0(lVar5 + param_1,lVar6 + param_2,
-               (param_3 - (unsigned __int64)*(unsigned int *)(iVar3 * 4 + *param_6 + -4)) - lVar4);
-  return;
+  memcpy(dst + dp, src + sp, total - arr->data[arr->n - 1] - a);
 }
-

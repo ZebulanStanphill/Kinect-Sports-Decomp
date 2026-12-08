@@ -1,98 +1,113 @@
-extern int fn_82930318();
-extern int fn_829304E0();
-extern int fn_829306F0();
+typedef struct Declaration_8297F280 {
+    void *vt;
+    int kind;
+    void *context;
+    struct Declaration_8297F280 *previous;
+    const char *label;
+} Declaration_8297F280;
 
+typedef struct Node_8297F280 {
+    void *vt;
+    int kind;
+    struct Node_8297F280 *left;
+    struct Node_8297F280 *right;
+    const char *name;
+    Declaration_8297F280 *declarations;
+} Node_8297F280;
 
-unsigned __int64 fn_8297F280(unsigned __int64 param_1,int param_2,int param_3)
+typedef struct Name_8297F280 {
+    char pad0[0x18];
+    const char *text;
+} Name_8297F280;
 
+typedef struct Source_8297F280 {
+    char pad0[0x14];
+    Name_8297F280 *name;
+} Source_8297F280;
+
+typedef struct Tree_8297F280 {
+    char pad0[0x1c];
+    Node_8297F280 *root;
+} Tree_8297F280;
+
+extern int strcmp(const char *, const char *);
+extern void *fn_82930318(unsigned int);
+extern Node_8297F280 *fn_829306F0(Node_8297F280 *, const char *, Node_8297F280 *, Node_8297F280 *,
+                                  Declaration_8297F280 *);
+extern Declaration_8297F280 *fn_829304E0(Declaration_8297F280 *, void *, Declaration_8297F280 *,
+                                         const char *);
+
+int fn_8297F280(void *self, Tree_8297F280 *tree, Source_8297F280 *source)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  int iVar8;
-  unsigned char *pbVar9;
-  int *piVar10;
-  unsigned char *pbVar11;
-  int *piVar12;
-  
-  iVar7 = *(int *)(param_3 + 0x14);
-  piVar12 = (int *)(param_2 + 0x1c);
-  if (*(int *)(param_2 + 0x1c) != 0) {
-    do {
-      iVar3 = *piVar12;
-      pbVar9 = *(unsigned char **)(iVar3 + 0x10);
-      pbVar11 = *(unsigned char **)(iVar7 + 0x18);
-      do {
-        bVar1 = *pbVar11;
-        bVar2 = *pbVar9;
-        iVar8 = (unsigned int)bVar1 - (unsigned int)bVar2;
-        if (bVar1 == 0) break;
-        pbVar11 = pbVar11 + 1;
-        pbVar9 = pbVar9 + 1;
-      } while ((unsigned int)bVar1 == (unsigned int)bVar2);
-      if (iVar8 < 0) {
-        piVar12 = (int *)(iVar3 + 8);
-      }
-      else {
-        if (iVar8 < 1) break;
-        piVar12 = (int *)(iVar3 + 0xc);
-      }
-    } while (*piVar12 != 0);
-    if (*piVar12 != 0) goto LAB_8297f350;
-  }
-  uVar6 = fn_82930318(0x18);
-  if ((uVar6 & 0xffffffff) == 0) {
-    iVar7 = 0;
-  }
-  else {
-    iVar7 = fn_829306F0(uVar6,*(unsigned int *)(iVar7 + 0x18),0,0,0);
-  }
-  *piVar12 = iVar7;
-  if (iVar7 == 0) {
-    return 0xffffffff8007000e;
-  }
-LAB_8297f350:
-  uVar6 = fn_82930318(0x14);
-  if ((uVar6 & 0xffffffff) == 0) {
-    iVar7 = 0;
-  }
-  else {
-    iVar7 = fn_829304E0(uVar6,param_3,*(unsigned int *)(*piVar12 + 0x14),0xffffffff8204dcf4);
-  }
-  *(int *)(*piVar12 + 0x14) = iVar7;
-  if (iVar7 == 0) {
-    return 0xffffffff8007000e;
-  }
-  if (*(int *)(*(int *)(*piVar12 + 0x14) + 0xc) == 0) {
-    uVar6 = 0;
-    piVar10 = piVar12;
-    for (iVar7 = *piVar12; iVar7 != 0; iVar7 = *(int *)(iVar7 + 0xc)) {
-      while ((iVar7 = *piVar10, iVar7 != 0 && (iVar3 = *(int *)(iVar7 + 8), iVar3 != 0))) {
-        uVar4 = *(unsigned int *)(iVar3 + 0xc);
-        *(int *)(iVar3 + 0xc) = iVar7;
-        *(unsigned int *)(iVar7 + 8) = uVar4;
-        *piVar10 = iVar3;
-      }
-      piVar10 = (int *)(iVar7 + 0xc);
-      uVar6 = uVar6 + 1;
-    }
-    while (uVar6 = (uVar6 & 0xffffffff) >> 1, uVar5 = uVar6, piVar10 = piVar12, uVar6 != 0) {
-      for (; uVar5 != 0; uVar5 = uVar5 - 1) {
-        iVar7 = *piVar10;
-        if ((iVar7 != 0) && (iVar3 = *(int *)(iVar7 + 0xc), iVar3 != 0)) {
-          uVar4 = *(unsigned int *)(iVar3 + 8);
-          *(int *)(iVar3 + 8) = iVar7;
-          *(unsigned int *)(iVar7 + 0xc) = uVar4;
-          *piVar10 = iVar3;
-        }
-        piVar10 = (int *)(*piVar10 + 0xc);
-      }
-    }
-  }
-  return 0;
-}
+    Name_8297F280 *name = source->name;
+    Node_8297F280 **link = &tree->root;
+    Declaration_8297F280 *decl;
 
+    if (*link == 0)
+        goto insert;
+    {
+        const char *key = name->text;
+        do {
+            Node_8297F280 *node = *link;
+            int comparison = strcmp(key, node->name);
+            if (comparison < 0)
+                link = &node->left;
+            else if (comparison > 0)
+                link = &node->right;
+            else
+                break;
+        } while (*link);
+    }
+    if (*link)
+        goto inserted;
+insert:
+    {
+        Node_8297F280 *node = fn_82930318(sizeof(*node));
+        *link = node ? fn_829306F0(node, name->text, 0, 0, 0) : 0;
+        if (!*link)
+            return (int)0x8007000e;
+    }
+inserted:
+    decl = fn_82930318(sizeof(*decl));
+    decl = decl ? fn_829304E0(decl, source, (*link)->declarations, "DeclStmts") : 0;
+    (*link)->declarations = decl;
+    if (decl == 0)
+        return (int)0x8007000e;
+    if ((*link)->declarations->previous == 0) {
+        unsigned int count = 0;
+        Node_8297F280 **cursor = link;
+        if (*cursor) {
+            do {
+                Node_8297F280 *node = *cursor;
+                Node_8297F280 *child;
+                if (node && (child = node->left)) {
+                    Node_8297F280 *middle = child->right;
+                    child->right = node;
+                    node->left = middle;
+                    *cursor = child;
+                } else {
+                    cursor = &node->right;
+                    ++count;
+                    if (!*cursor)
+                        break;
+                }
+            } while (1);
+        }
+        while ((count >>= 1) != 0) {
+            unsigned int i;
+            cursor = link;
+            for (i = 0; i < count; ++i) {
+                Node_8297F280 *node = *cursor;
+                Node_8297F280 *child;
+                if (node && (child = node->right)) {
+                    Node_8297F280 *middle = child->left;
+                    child->left = node;
+                    node->right = middle;
+                    *cursor = child;
+                }
+                cursor = &(*cursor)->right;
+            }
+        }
+    }
+    return 0;
+}

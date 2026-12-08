@@ -1,254 +1,107 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Emitter_826156A8 {
+    char pad0[0x90];
+    unsigned int colour; /* 0x90 */
+    int flags;           /* 0x94 */
+    float fade;          /* 0x98 */
+} Emitter_826156A8;
 
-extern int __restfpr_25();
-extern int fn_825D6278();
-extern void fn_825D6BD8();
-extern int fn_825F1300();
-extern float lbl_821916FC;
-extern unsigned int lbl_82192950[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_821CACBC[];
-extern float ltcg_pool_0_0f;
+typedef struct Layer_826156A8 {
+    float period; /* 0x00 */
+} Layer_826156A8;
 
-void fn_826156A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+typedef struct Config_826156A8 {
+    int field0;
+    float period0; /* 0x04 */
+    char pad8[0x28 - 8];
+    unsigned char red;   /* 0x28 */
+    unsigned char green; /* 0x29 */
+    unsigned char blue;  /* 0x2a */
+    unsigned char pad2B;
+    unsigned int texture0; /* 0x2c */
+    unsigned int mask0;    /* 0x30 */
+    float period1;         /* 0x34 */
+    char pad38[0x5c - 0x38];
+    unsigned int texture1; /* 0x5c */
+    float period2;         /* 0x60 */
+    char pad64[0x80 - 0x64];
+    unsigned int texture2; /* 0x80 */
+    float period3;         /* 0x84 */
+    char pad88[0xb0 - 0x88];
+    int soundA; /* 0xb0 */
+    int soundB; /* 0xb4 */
+} Config_826156A8;
+
+typedef struct Effect_826156A8 {
+    void *vtable;                  /* 0x00 */
+    void *owner;                   /* 0x04 */
+    Config_826156A8 *config;       /* 0x08 */
+    float timers[6];               /* 0x0c */
+    float rates[4];                /* 0x24 */
+    Emitter_826156A8 *emitters[3]; /* 0x34 */
+    void *sound;                   /* 0x40 */
+} Effect_826156A8;
+
+extern char lbl_821CACBC[];
+
+extern Emitter_826156A8 *fn_825D6278(void *scene, int blend, int additive, int sorted, int a4, int a5,
+                                     int capacity, int rate, float size, int b0, int b1, float c0, float c1,
+                                     float c2, float c3, int d0, int d1, float e0, float e1, float e2,
+                                     float e3, int f0, int f1, float g0, float g1, float g2, float g3,
+                                     float h0, float h1, float h2, float h3, int i0, int i1, float j0, int k0,
+                                     int k1, float l0);
+extern void fn_825D6BD8(Emitter_826156A8 *emitter, unsigned int *texture, unsigned int *mask);
+extern void *fn_825F1300(int *a, int *b);
+
+static __forceinline float Rate(float period)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    if (period > 0.0f) {
+        return 1.0f / period;
+    }
+    return 1.0f;
+}
 
-    r12 = ((unsigned int)stack) + (-32);
-    r11 = (unsigned int)&lbl_821CACBC;
-    *(float *)(((char *)(r3) + (32))) = (float)(f1);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)(((char *)(r3) + (28))) = (float)(f1);
-    r11 = (unsigned int)&lbl_821CACBC;
-    *(float *)(((char *)(r3) + (24))) = (float)(f1);
-    *(float *)(((char *)(r3) + (20))) = (float)(f1);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r4);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(float *)(((char *)(r3) + (16))) = (float)(f1);
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r5);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f29 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r3) + (12))) = (float)(f1);
-    r30 = r3;
-    f0 = (double)(*(const float *)(((char *)(r5) + (4))));
-    r29 = r7;
-    f31 = (double)(*(const float *)(((char *)(r11) + (4))));
-    if (((f0) <= (f29))) goto L_82615718;
-    f0 = (double)(float)(f31 / f0);
-    goto L_8261571C;
-L_82615718:
-    f0 = f31;
-L_8261571C:
-    *(float *)(((char *)(r30) + (36))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r5) + (52))));
-    if (((f0) <= (f29))) goto L_82615734;
-    f0 = (double)(float)(f31 / f0);
-    goto L_82615738;
-L_82615734:
-    f0 = f31;
-L_82615738:
-    *(float *)(((char *)(r30) + (40))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r5) + (96))));
-    if (((f0) <= (f29))) goto L_82615750;
-    f0 = (double)(float)(f31 / f0);
-    goto L_82615754;
-L_82615750:
-    f0 = f31;
-L_82615754:
-    *(float *)(((char *)(r30) + (44))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r5) + (132))));
-    if (((f0) <= (f29))) goto L_8261576C;
-    f0 = (double)(float)(f31 / f0);
-    goto L_82615770;
-L_8261576C:
-    f0 = f31;
-L_82615770:
-    r11 = (unsigned int)&lbl_82192950;
-    *(float *)(((char *)(r30) + (48))) = (float)(f0);
-    r31 = 0;
-    *(float *)((stack + (308))) = (float)(f31);
-    r11 = (unsigned int)&lbl_82192950;
-    *(float *)((stack + (236))) = (float)(f31);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r31);
-    r10 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r31);
-    r6 = (unsigned int)&lbl_821916FC;
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r31);
-    r5 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r31);
-    r10 = 200;
-    f30 = (double)(*(const float *)(((char *)(r11) + (-2440))));
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r31);
-    *(float *)((stack + (284))) = (float)(f30);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r31);
-    f25 = (double)(*(const float *)((&lbl_821916FC)));
-    f27 = (double)(*(const float *)(((char *)(r5) + (604))));
-    r9 = 2000;
-    f26 = (double)(*(const float *)(((char *)(r11) + (-4508))));
-    r8 = 0;
-    r7 = 0;
-    f28 = (double)(*(const float *)(((char *)(r11) + (96))));
-    r6 = 1;
-    *(float *)((stack + (260))) = (float)(f28);
-    r5 = 1;
-    *(float *)((stack + (252))) = (float)(f28);
-    r4 = 1;
-    *(float *)((stack + (244))) = (float)(f28);
-    r3 = r29;
-    f13 = f29;
-    f7 = f29;
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r31);
-    f12 = f30;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    f11 = f30;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    f1 = f27;
-    f10 = f30;
-    f8 = f26;
-    f9 = f25;
-    f6 = f31;
-    f5 = f31;
-    f4 = f29;
-    f3 = f29;
-    f2 = f31;
-    r3 = (unsigned int)fn_825D6278(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (52))) = (unsigned int)(r3);
-    *(float *)((stack + (284))) = (float)(f30);
-    f12 = f30;
-    *(float *)((stack + (308))) = (float)(f31);
-    f11 = f30;
-    *(float *)((stack + (260))) = (float)(f28);
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r31);
-    *(float *)((stack + (252))) = (float)(f28);
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r31);
-    *(float *)((stack + (244))) = (float)(f28);
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r31);
-    *(float *)((stack + (236))) = (float)(f31);
-    f13 = f29;
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r31);
-    f10 = f30;
-    r10 = 200;
-    f8 = f26;
-    r9 = 2000;
-    f1 = f27;
-    r8 = 0;
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r31);
-    r7 = 0;
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r31);
-    r6 = 1;
-    f9 = f31;
-    r5 = 0;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r31);
-    r4 = 2;
-    f7 = f29;
-    r3 = r29;
-    f6 = f31;
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r31);
-    f5 = f31;
-    f4 = f29;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    f3 = f29;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    f2 = f31;
-    r3 = (unsigned int)fn_825D6278(r3, r4, r5);
-    *(float *)((stack + (284))) = (float)(f30);
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r31);
-    *(float *)((stack + (308))) = (float)(f31);
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r31);
-    *(float *)((stack + (236))) = (float)(f31);
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r31);
-    *(float *)((stack + (260))) = (float)(f28);
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r31);
-    *(float *)((stack + (244))) = (float)(f28);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (56))) = (unsigned int)(r3);
-    r10 = 200;
-    r9 = 2000;
-    *(float *)((stack + (252))) = (float)(f28);
-    r8 = 0;
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r31);
-    r7 = 0;
-    f12 = f30;
-    r6 = 1;
-    f11 = f30;
-    r5 = 1;
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r31);
-    r4 = 0;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r31);
-    r3 = r29;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    f13 = f29;
-    f10 = f30;
-    f9 = f25;
-    f8 = f26;
-    f7 = f29;
-    f6 = f31;
-    f5 = f31;
-    f4 = f29;
-    f3 = f29;
-    f2 = f31;
-    f1 = f27;
-    r3 = (unsigned int)fn_825D6278(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (60))) = (unsigned int)(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r4 = r11 + (180);
-    r3 = r11 + (176);
-    r3 = (unsigned int)fn_825F1300(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r3);
-    if (((r11) == (0))) goto L_826159E4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r3 = r11;
-    r5 = r10 + (48);
-    r4 = r10 + (44);
-    fn_825D6BD8(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r11 = 0xFFFF0000u;
-    *(unsigned int *)(((char *)(r10) + (148))) = (unsigned int)(r31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    *(float *)(((char *)(r10) + (152))) = (float)(f29);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (41))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (42))));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (40))));
-    r11 = (r11 & 0xFFFF00FFu) | ((((r9 << 8) | (r9 >> 24))) & 0x0000FF00u);
-    r11 = (r11 | r8);
-    r11 = (r11 << 8);
-    r11 = (r11 | r7);
-    *(unsigned int *)(((char *)(r10) + (144))) = (unsigned int)(r11);
-L_826159E4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (56))));
-    if (((r3) == (0))) goto L_82615A10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r5 = 0;
-    r4 = r11 + (92);
-    fn_825D6BD8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (56))));
-    *(unsigned int *)(((char *)(r11) + (148))) = (unsigned int)(r31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (56))));
-    *(float *)(((char *)(r11) + (152))) = (float)(f31);
-L_82615A10:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
-    if (((r3) == (0))) goto L_82615A3C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r5 = 0;
-    r4 = r11 + (128);
-    fn_825D6BD8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
-    *(unsigned int *)(((char *)(r11) + (148))) = (unsigned int)(r31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
-    *(float *)(((char *)(r11) + (152))) = (float)(f31);
-L_82615A3C:
-    r3 = r30;
-    r12 = ((unsigned int)stack) + (-32);
-    r3 = (unsigned int)__restfpr_25(r3, r4, r5);
-    return;
+Effect_826156A8 *fn_826156A8(Effect_826156A8 *self, void *owner, Config_826156A8 *config, float time,
+                             void *scene)
+{
+    self->vtable = lbl_821CACBC;
+    self->owner = owner;
+    self->config = config;
+    self->timers[5] = time;
+    self->timers[4] = time;
+    self->timers[3] = time;
+    self->timers[2] = time;
+    self->timers[1] = time;
+    self->timers[0] = time;
+    self->rates[0] = Rate(config->period0);
+    self->rates[1] = Rate(config->period1);
+    self->rates[2] = Rate(config->period2);
+    self->rates[3] = Rate(config->period3);
+    self->emitters[0] = fn_825D6278(scene, 1, 1, 1, 0, 0, 2000, 200, 128.0f, 0, 0, 1.0f, 0.0f, 0.0f, 1.0f, 0,
+                                    0, 1.0f, 0.0f, 0.25f, 2.0f, 0, 0, 0.3f, 0.3f, 0.3f, 0.0f, 1.0f, 0.05f,
+                                    0.05f, 0.05f, 0, 0, 0.3f, 0, 0, 1.0f);
+    self->emitters[1] = fn_825D6278(scene, 2, 0, 1, 0, 0, 2000, 200, 128.0f, 0, 0, 1.0f, 0.0f, 0.0f, 1.0f, 0,
+                                    0, 1.0f, 0.0f, 0.25f, 1.0f, 0, 0, 0.3f, 0.3f, 0.3f, 0.0f, 1.0f, 0.05f,
+                                    0.05f, 0.05f, 0, 0, 0.3f, 0, 0, 1.0f);
+    self->emitters[2] = fn_825D6278(scene, 0, 1, 1, 0, 0, 2000, 200, 128.0f, 0, 0, 1.0f, 0.0f, 0.0f, 1.0f, 0,
+                                    0, 1.0f, 0.0f, 0.25f, 2.0f, 0, 0, 0.3f, 0.3f, 0.3f, 0.0f, 1.0f, 0.05f,
+                                    0.05f, 0.05f, 0, 0, 0.3f, 0, 0, 1.0f);
+    self->sound = fn_825F1300(&self->config->soundA, &self->config->soundB);
+    if (self->emitters[0] != 0) {
+        fn_825D6BD8(self->emitters[0], &self->config->texture0, &self->config->mask0);
+        self->emitters[0]->flags = 0;
+        self->emitters[0]->fade = 0.0f;
+        self->emitters[0]->colour =
+            (((0xff << 8 | self->config->red) << 8 | self->config->green) << 8) | self->config->blue;
+    }
+    if (self->emitters[1] != 0) {
+        fn_825D6BD8(self->emitters[1], &self->config->texture1, 0);
+        self->emitters[1]->flags = 0;
+        self->emitters[1]->fade = 1.0f;
+    }
+    if (self->emitters[2] != 0) {
+        fn_825D6BD8(self->emitters[2], &self->config->texture2, 0);
+        self->emitters[2]->flags = 0;
+        self->emitters[2]->fade = 1.0f;
+    }
+    return self;
 }

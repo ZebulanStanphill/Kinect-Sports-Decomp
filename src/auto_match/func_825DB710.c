@@ -1,143 +1,92 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255CFD0();
-extern int fn_825DBA60();
-extern int fn_8261DCB8();
-extern int fn_8261E158();
-extern int fn_8261E600();
-extern float fn_8261FD18();
-extern int fn_82620218();
-extern unsigned int lbl_82192438[];
-extern unsigned int lbl_831BF528[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_825DB710(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct Owner_825DB710 {
+    char pad00[0x5c];
+    int dirty;   /* 0x5C */
+    int pending; /* 0x60 */
+} Owner_825DB710;
+
+typedef struct Body_825DB710 {
+    char pad000[0x1c0];
+    int locked;             /* 0x1C0 */
+    char pad1C4[0x5c];
+    int mode;               /* 0x220 */
+    char pad224[0x4];
+    int tracking;           /* 0x228 */
+    char pad22C[0x14];
+    char state[0x50];       /* 0x240 */
+    __vector4 restOffset;   /* 0x290 */
+    __vector4 restTarget;   /* 0x2A0 */
+    char pad2B0[0x60];
+    unsigned int flags;     /* 0x310 */
+    char pad314[0x1c];
+    int attached;           /* 0x330 */
+    char pad334[0xbc];
+    __vector4 position;     /* 0x3F0 */
+    __vector4 velocity;     /* 0x400 */
+    __vector4 target;       /* 0x410 */
+    __vector4 goal;         /* 0x420 */
+    __vector4 force;        /* 0x430 */
+    char pad440[0x8];
+    float pitch;            /* 0x448 */
+    float yaw;              /* 0x44C */
+    char pad450[0x10];
+    char motion[0x10];      /* 0x460 */
+} Body_825DB710;
+
+extern char lbl_831BF528[];
+extern void fn_8261E600(Body_825DB710 *body, void *desc);
+extern void fn_8255CFD0(void *input, void *state);
+extern float fn_8261FD18(void *source);
+extern void fn_825DBA60(Owner_825DB710 *owner, Body_825DB710 *body, void *source, float dt, void *input,
+                        void *motion, __vector4 *position, __vector4 *goal, void *context, int *outA,
+                        int *outB);
+extern void fn_82620218(void *motion, __vector4 *position, __vector4 *velocity, void *input, void *context,
+                        float dt, int a, int b);
+extern __vector4 fn_8261DCB8(__vector4 from, __vector4 to);
+extern void fn_8261E158(Body_825DB710 *body, float *yaw, float *pitch, unsigned int fast, void *source,
+                        float dt, float range, float speed, float limit);
+
+static __forceinline int IsFree(Body_825DB710 *body)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f2, f3, f4, f30, f31;
-    __vector4 v0, v1, v2, v77;
+    return (body->flags & 0x100) ? 1 : body->mode == 2;
+}
 
-    *(double *)((stack + (-88))) = (double)(f30);
-    *(double *)((stack + (-80))) = (double)(f31);
-    r31 = r4;
-    f31 = f1;
-    r11 = (unsigned int)&lbl_831BF528;
-    r27 = r3;
-    r4 = (unsigned int)&lbl_831BF528;
-    r3 = r31;
-    r24 = r5;
-    r25 = r7;
-    r26 = r8;
-    r3 = (unsigned int)fn_8261E600(r3, r4);
-    r4 = r31 + (576);
-    r3 = r26;
-    r3 = (unsigned int)fn_8255CFD0(r3, r4);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r24) == (0))) goto L_825DB794;
-    r3 = r24;
-    f1 = fn_8261FD18(r3);
-    if (((f1) == (f30))) goto L_825DB794;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (96))));
-    if (((r11) == (0))) goto L_825DB794;
-    r11 = 0;
-    r10 = 1;
-    *(unsigned int *)(((char *)(r27) + (96))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r27) + (92))) = (unsigned int)(r10);
-L_825DB794:
-    r8 = ((unsigned int)stack) + (116);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r26);
-    r29 = r31 + (1056);
-    f1 = f31;
-    r30 = r31 + (1008);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r8);
-    r28 = r31 + (1120);
-    r11 = ((unsigned int)stack) + (112);
-    r10 = r29;
-    r9 = r30;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r8 = r28;
-    r7 = r25;
-    r5 = r24;
-    r4 = r31;
-    r3 = r27;
-    r3 = (unsigned int)fn_825DBA60(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (448))));
-    r27 = 1040;
-    if (((r11) != (0))) goto L_825DB844;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (784))));
-    r11 = ((r11) & 0x00000100u);
-    if (((r11) != (0))) goto L_825DB808;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (544))));
-    r11 = r11 + (-2);
-    r11 = ((r11 >> 5) & 0x00000001u);
-    if (((r11) == (0))) goto L_825DB814;
-L_825DB808:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (552))));
-    if (((r11) != (0))) goto L_825DB844;
-L_825DB814:
-    r11 = ((unsigned int)stack) + (128);
-    f1 = f31;
-    r10 = 1;
-    r9 = 0;
-    r7 = r26;
-    r6 = r25;
-    *(__vector4 *)(r11) = v77;
-    r5 = ((unsigned int)stack) + (128);
-    r4 = r30;
-    r3 = r28;
-    r3 = (unsigned int)fn_82620218(r3, r4, r5);
-    goto L_825DB868;
-L_825DB844:
-    r11 = 1024;
-    v0 = v77;
-    r10 = 1072;
-    v2 = *(const __vector4 *)(r29);
-    v1 = *(const __vector4 *)(r30);
-    *(__vector4 *)(((const char *)(r31) + (1024))) = v0;
-    *(__vector4 *)(((const char *)(r31) + (1072))) = v77;
-    r3 = (unsigned int)fn_8261DCB8(r3, r4, r5);
-    *(__vector4 *)(((const char *)(r31) + (int)(r27))) = v1;
-L_825DB868:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (784))));
-    r10 = ((r11) & 0x00000100u);
-    if (((r10) != (0))) goto L_825DB888;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (544))));
-    r10 = r10 + (-2);
-    r10 = ((r10 >> 5) & 0x00000001u);
-    if (((r10) == (0))) goto L_825DB8F0;
-L_825DB888:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (816))));
-    if (((r10) == (0))) goto L_825DB8F0;
-    r10 = ((r11) & 0x00000040u);
-    if (((r10) != (0))) goto L_825DB8F0;
-    r10 = 656;
-    r6 = ((r11) & 0x00000020u);
-    r11 = (unsigned int)&lbl_82192438;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (656)));
-    *(__vector4 *)(r30) = v0;
-    r11 = (unsigned int)&lbl_82192438;
-    if (((r6) == (0))) goto L_825DB8C0;
-    f2 = (double)(*(const float *)(((char *)(r11) + (-3644))));
-    goto L_825DB8C4;
-L_825DB8C0:
-    f2 = f30;
-L_825DB8C4:
-    r7 = r24;
-    f4 = (double)(*(const float *)(((char *)(r11) + (-17264))));
-    r5 = r31 + (1096);
-    f3 = (double)(*(const float *)(((char *)(r11) + (80))));
-    r4 = r31 + (1100);
-    f1 = f31;
-    r3 = r31;
-    r3 = (unsigned int)fn_8261E158(r3, r4, r5);
-    r11 = 672;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (672)));
-    *(__vector4 *)(((const char *)(r31) + (int)(r27))) = v0;
-L_825DB8F0:
-    f30 = (double)(*(const double *)((stack + (-88))));
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return v1;
+void fn_825DB710(Owner_825DB710 *owner, Body_825DB710 *body, void *source, float dt, void *input,
+                 void *context)
+{
+    int outA;
+    int outB;
+    unsigned int flags;
+
+    fn_8261E600(body, lbl_831BF528);
+    fn_8255CFD0(context, body->state);
+    if (source != 0 && fn_8261FD18(source) != 0.0f && owner->pending != 0) {
+        owner->pending = 0;
+        owner->dirty = 1;
+    }
+    fn_825DBA60(owner, body, source, dt, input, body->motion, &body->position, &body->goal, context, &outB,
+                &outA);
+    if (body->locked == 0 && (!IsFree(body) || body->tracking == 0)) {
+        __vector4 velocity = __VMXGetReg(77);
+
+        fn_82620218(body->motion, &body->position, &velocity, input, context, dt, 0, 1);
+    } else {
+        __vector4 zero = __VMXGetReg(77);
+
+        body->velocity = zero;
+        body->force = __VMXGetReg(77);
+        body->target = fn_8261DCB8(body->position, body->goal);
+    }
+    flags = body->flags;
+    if (IsFree(body) && body->attached != 0 && (flags & 0x40) == 0) {
+        body->position = body->restOffset;
+        fn_8261E158(body, &body->yaw, &body->pitch, flags & 0x20, source, dt, (flags & 0x20) ? 75.0f : 0.0f,
+                    60.0f, 160.0f);
+        body->target = body->restTarget;
+    }
 }

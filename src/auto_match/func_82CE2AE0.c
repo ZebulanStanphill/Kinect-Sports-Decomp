@@ -1,43 +1,68 @@
-extern int fn_82CE2988();
-extern int fn_82CE3440();
+typedef struct Table_82CE2AE0 Table_82CE2AE0;
 
+typedef struct Buffer_82CE2AE0 {
+    unsigned int addr;
+    unsigned int width0;
+    unsigned int width1;
+    unsigned int reserved;
+    unsigned int flag;
+} Buffer_82CE2AE0;
 
-__int64 fn_82CE2AE0(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int param_4,
-                      unsigned int param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct View_82CE2AE0 {
+    Buffer_82CE2AE0 buffer;
+    Table_82CE2AE0 *table;
+} View_82CE2AE0;
 
+typedef struct Entry_82CE2AE0 {
+    int a;
+    int b;
+    __int64 c;
+} Entry_82CE2AE0;
+
+typedef struct Stream_82CE2AE0 {
+    Table_82CE2AE0 *table;
+    int f4;
+    Buffer_82CE2AE0 buffer;
+    View_82CE2AE0 view;
+    int pad34;
+    Entry_82CE2AE0 entries[64];
+    int f438;
+} Stream_82CE2AE0;
+
+extern int fn_82CE2988(View_82CE2AE0 *view, Table_82CE2AE0 *table, unsigned int index, int first);
+extern void fn_82CE3440(Buffer_82CE2AE0 *buffer, unsigned int addr, unsigned int width0,
+                        unsigned int width1, unsigned int flag);
+
+int fn_82CE2AE0(Stream_82CE2AE0 *s, Table_82CE2AE0 *table, unsigned int index, int f438, int f4,
+                unsigned int addr, unsigned int width, unsigned int flag)
 {
-  __int64 lVar1;
-  __int64 lVar2;
-  
-  *param_1 = (int)param_2;
-  param_1[1] = param_5;
-  lVar1 = fn_82CE2988(param_1 + 7,param_2,param_3,1);
-  if (lVar1 < 0) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[0x10e] = 0;
-  }
-  else {
-    param_1[0x10e] = param_4;
-    fn_82CE3440(param_1 + 2,param_6,param_7,param_7,param_8);
-    param_1 = param_1 + 0xe;
-    lVar2 = 0x40;
-    do {
-      *param_1 = 0;
-      param_1[1] = 0;
-      *(unsigned __int64 *)(param_1 + 2) = 0;
-      param_1 = param_1 + 4;
-      lVar2 = lVar2 + -1;
-    } while (lVar2 != 0);
-  }
-  return lVar1;
-}
+    int hr;
+    int i;
+    View_82CE2AE0 *view = &s->view;
 
+    s->table = table;
+    s->f4 = f4;
+    hr = fn_82CE2988(view, table, index, 1);
+    if (hr < 0) {
+        s->table = 0;
+        s->f4 = 0;
+        view->buffer.addr = 0;
+        view->buffer.width0 = 0;
+        view->buffer.width1 = 0;
+        view->buffer.reserved = 0;
+        s->buffer.addr = 0;
+        s->buffer.width0 = 0;
+        s->buffer.width1 = 0;
+        s->buffer.reserved = 0;
+        s->f438 = 0;
+    } else {
+        s->f438 = f438;
+        fn_82CE3440(&s->buffer, addr, width, width, flag);
+        for (i = 0; i < 64; i++) {
+            s->entries[i].a = 0;
+            s->entries[i].b = 0;
+            s->entries[i].c = 0;
+        }
+    }
+    return hr;
+}

@@ -1,26 +1,22 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82AF87E0();
+typedef struct E_82B50D00 { unsigned x; unsigned y; } E_82B50D00;
+typedef struct Hdr_82B50D00 { char pad[8]; unsigned count; unsigned cap; E_82B50D00 data[1]; } Hdr_82B50D00;
+typedef struct Vec_82B50D00 { unsigned tagged; unsigned flags; } Vec_82B50D00;
+extern Hdr_82B50D00 *fn_82AF87E0(Vec_82B50D00 *, int);
 
-
-void fn_82B50D00(unsigned int *param_1,unsigned int param_2,unsigned int param_3)
-
+void fn_82B50D00(Vec_82B50D00 *v, unsigned a, unsigned b)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  
-  if ((param_1[1] & 1) == 0) {
-    uVar2 = *param_1 & 0xfffffffe;
-    iVar3 = uVar2 - 4;
-    if (iVar3 != 0) {
-      if (*(int *)(uVar2 + 4) + 1U <= *(unsigned int *)(uVar2 + 8)) goto LAB_82b50d50;
-    }
+  E_82B50D00 e;
+  Hdr_82B50D00 *h;
+  unsigned n;
+  E_82B50D00 *slot;
+  e.x = b;
+  e.y = a;
+  if ((v->flags & 1) == 0 && (h = (Hdr_82B50D00 *)((v->tagged & 0xfffffffe) - 4)) != 0 && h->count + 1 <= h->cap) {
+  } else {
+    h = fn_82AF87E0(v, 1);
   }
-  iVar3 = fn_82AF87E0(param_1,1);
-LAB_82b50d50:
-  iVar1 = *(int *)(iVar3 + 8);
-  *(int *)(iVar3 + 8) = iVar1 + 1;
-  *(unsigned __int64 *)((iVar1 + 2) * 8 + iVar3) = CONCAT44(param_3,param_2);
-  return;
+  n = h->count;
+  slot = &h->data[n];
+  h->count = n + 1;
+  *slot = e;
 }
-

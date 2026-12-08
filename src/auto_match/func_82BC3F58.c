@@ -1,40 +1,25 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern void fn_82BA0690();
-extern int fn_82BC33B0();
-extern unsigned int lbl_820E46F8;
-
-undefined8 fn_82BC3F58(undefined8 param_1,undefined8 param_2,int param_3)
-
-{
-  undefined4 *puVar1;
-  
-  puVar1 = (undefined4 *)fn_82BC33B0(param_1,0x86);
-  *puVar1 = &lbl_820E46F8;
-  puVar1[4] = 1;
-  puVar1[5] = 2;
-  puVar1[0x20] = 0x1010101;
-  puVar1[4] = 0;
-  puVar1[0x39] = puVar1[0x39] | 0x18;
-  fn_82BA0690(*(int *)(param_3 + 0xab0),(uint)puVar1);
-  return param_1;
+typedef struct {
+ void *vtable;
+ unsigned int pad[3];
+ unsigned int a, b;
+ unsigned int gap[26];
+ unsigned int f80;
+ unsigned int gap2[24];
+ unsigned int flags;
+} Object_82BC3F58;
+extern Object_82BC3F58 *fn_82BC33B0(void *, int);
+extern void fn_82BA0690(void *, Object_82BC3F58 *);
+extern char lbl_820E46F8[];
+extern unsigned int lbl_820E3B0C;
+static __forceinline void set_flags(unsigned int *flags) { *flags |= 0x18; }
+void *fn_82BC3F58(void *self, void *unused, char *owner) {
+ Object_82BC3F58 *o = fn_82BC33B0(self, 0x86);
+ o->vtable = lbl_820E46F8;
+ o->a = 1;
+ o->b = 2;
+ o->f80 = lbl_820E3B0C;
+ set_flags(&o->flags);
+ o->a = 0;
+ fn_82BA0690(*(void **)(owner + 0xab0), o);
+ return self;
 }

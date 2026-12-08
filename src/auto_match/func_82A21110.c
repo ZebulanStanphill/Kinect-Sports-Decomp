@@ -1,81 +1,106 @@
-extern unsigned int *__imp__XexExecutableModuleHandle;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82A1F888();
-extern int fn_82A1F950();
-extern unsigned int lbl_8315D2EC;
-extern unsigned int lbl_83219B8C;
+typedef struct Hdr_82A21110 { unsigned int magic; int version; int arg; int title; } Hdr_82A21110;
+typedef struct Ops_82A21110 { void *f0; void (*close)(int h); } Ops_82A21110;
+typedef struct Table_82A21110 { void *map; int pad[3]; char cs[0x1c]; } Table_82A21110;
+typedef struct Global_82A21110 { Ops_82A21110 *ops; Table_82A21110 table; } Global_82A21110;
+typedef struct Self_82A21110 {
+  char cs[0x1c];
+  void **items;
+  unsigned int count;
+  int f24;
+  int *handle;
+  int f2c;
+  int f30;
+  int written;
+  int dirty;
+} Self_82A21110;
+typedef struct Module_82A21110 { char pad[0x58]; void *hdr; } Module_82A21110;
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern int RtlNtStatusToDosError(int status);
+extern int *RtlImageXexHeaderField(void *hdr, unsigned int key);
+extern Module_82A21110 **__imp_XexExecutableModuleHandle;
+extern int fn_82A1F888(int *h, int a);
+extern int fn_82A1F950(int *h, void *data, unsigned int idx);
+extern void *fn_8265C940(unsigned int size, int heap);
+extern void fn_8265C990(void *p, int heap);
+extern int lbl_8315D2EC;
+extern Global_82A21110 lbl_83219B8C;
 
-
-unsigned __int64 fn_82A21110(int param_1,unsigned int param_2)
-
+static __forceinline void Table_lock(Table_82A21110 *t)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  
-  uVar5 = 0;
-  uVar6 = 0;
-  RtlEnterCriticalSection(0xffffffff83219ba0);
-  RtlEnterCriticalSection(param_1);
-  if (*(int *)(param_1 + 0x38) == 0) goto LAB_82a212a0;
-  uVar6 = fn_82A1F888(*(unsigned int *)(param_1 + 0x28),1);
-  if ((__int64)uVar6 < 0) goto LAB_82a212a0;
-  if (*(int *)(param_1 + 0x34) == 0) {
-    puVar1 = (unsigned int *)fn_8265C940(0x1000,lbl_8315D2EC);
-    if (puVar1 == (unsigned int *)0x0) {
-      uVar5 = 8;
-    }
-    else {
-      puVar1[2] = param_2;
-      *puVar1 = 0xfadebac4;
-      puVar1[1] = 3;
-      if (*__imp__XexExecutableModuleHandle == 0) {
-LAB_82a211f4:
-        uVar4 = 0;
-      }
-      else {
-        iVar2 = RtlImageXexHeaderField
-                          (*(unsigned int *)(*__imp__XexExecutableModuleHandle + 0x58),0x40006);
-        if ((__int64)-(unsigned __int64)(iVar2 == 0) < 0) goto LAB_82a211f4;
-        uVar4 = *(unsigned int *)(iVar2 + 4);
-      }
-      puVar1[3] = uVar4;
-      uVar6 = fn_82A1F950(*(unsigned int *)(param_1 + 0x28),puVar1,0);
-      fn_8265C990(puVar1,lbl_8315D2EC);
-      if (-1 < (int)uVar6) {
-        *(unsigned int *)(param_1 + 0x34) = 1;
-        goto LAB_82a2122c;
-      }
-    }
-  }
-  else {
-LAB_82a2122c:
-    uVar3 = 0;
-    if (*(int *)(param_1 + 0x20) != 0) {
-      iVar2 = 0;
-      do {
-        uVar3 = uVar3 + 1;
-        uVar6 = fn_82A1F950(*(unsigned int *)(param_1 + 0x28),
-                                  *(unsigned int *)(iVar2 + *(int *)(param_1 + 0x1c)),uVar3);
-        if ((uVar6 & 0xc0000000) == 0xc0000000) break;
-        iVar2 = iVar2 + 4;
-      } while ((uVar3 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x20));
-    }
-    *(unsigned int *)(param_1 + 0x38) = 0;
-  }
-  puVar1 = *(unsigned int **)(param_1 + 0x28);
-  (**(int (***)())(lbl_83219B8C + 4))(*puVar1);
-  *puVar1 = 0xffffffff;
-LAB_82a212a0:
-  RtlLeaveCriticalSection(param_1);
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  if ((uVar6 & 0xc0000000) == 0xc0000000) {
-    uVar5 = RtlNtStatusToDosError(uVar6);
-  }
-  return uVar5;
+  RtlEnterCriticalSection(t->cs);
 }
 
+static __forceinline void Table_unlock(Table_82A21110 *t)
+{
+  RtlLeaveCriticalSection(t->cs);
+}
+
+static __forceinline int Xex_status(int *f)
+{
+  return f == 0 ? (int)0xc0000225 : 0;
+}
+static __forceinline int Xex_title(void)
+{
+  int *f;
+  Module_82A21110 *m = *__imp_XexExecutableModuleHandle;
+  if (m != 0 && Xex_status(f = RtlImageXexHeaderField(m->hdr, 0x40006)) >= 0) {
+    return f[1];
+  }
+  return 0;
+}
+
+int fn_82A21110(Self_82A21110 *s, int arg)
+{
+  Global_82A21110 *g = &lbl_83219B8C;
+  int err = 0;
+  int status = 0;
+  Table_lock(&g->table);
+  RtlEnterCriticalSection(s->cs);
+  if (s->dirty != 0) {
+    status = fn_82A1F888(s->handle, 1);
+    if (status >= 0) {
+      if (s->written == 0) {
+        Hdr_82A21110 *h = (Hdr_82A21110 *)fn_8265C940(0x1000, lbl_8315D2EC);
+        if (h == 0) {
+          err = 8;
+          goto close;
+        }
+        h->arg = arg;
+        h->magic = 0xfadebac4;
+        h->version = 3;
+        {
+          h->title = Xex_title();
+        }
+        status = fn_82A1F950(s->handle, h, 0);
+        fn_8265C990(h, lbl_8315D2EC);
+        if (status < 0) {
+          goto close;
+        }
+        s->written = 1;
+      }
+      {
+        unsigned int i;
+        for (i = 0; i < s->count; i++) {
+          status = fn_82A1F950(s->handle, s->items[i], i + 1);
+          if ((status & 0xc0000000) == 0xc0000000) {
+            break;
+          }
+        }
+      }
+      s->dirty = err;
+close:
+      {
+        int *hp = s->handle;
+        g->ops->close(*hp);
+        *hp = -1;
+      }
+    }
+  }
+  RtlLeaveCriticalSection(s->cs);
+  Table_unlock(&g->table);
+  if ((status & 0xc0000000) == 0xc0000000) {
+    err = RtlNtStatusToDosError(status);
+  }
+  return err;
+}

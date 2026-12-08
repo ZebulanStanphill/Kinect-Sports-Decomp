@@ -1,20 +1,31 @@
-void fn_82250D10(unsigned int *param_1)
+typedef struct Set_82250D10 {
+    int count;
+    int items[7];
+} Set_82250D10;
 
+typedef struct Obj_82250D10 {
+    Set_82250D10 a;
+    Set_82250D10 b;
+    int f40;
+    int f44;
+    unsigned int f48;
+} Obj_82250D10;
+
+static __forceinline void InitSet(Set_82250D10 *s)
 {
-  unsigned int *puVar1;
-  
-  *param_1 = 0;
-  puVar1 = param_1;
-  while (puVar1 = puVar1 + 1, puVar1 != param_1 + 8) {
-    *puVar1 = 0xffffffff;
-  }
-  param_1[8] = 0;
-  for (puVar1 = param_1 + 9; puVar1 != param_1 + 0x10; puVar1 = puVar1 + 1) {
-    *puVar1 = 0xffffffff;
-  }
-  param_1[0x10] = 0xffffffff;
-  param_1[0x11] = 0xffffffff;
-  param_1[0x12] = 0xffffffff;
-  return;
+    int *p;
+
+    s->count = 0;
+    for (p = s->items; p != s->items + 7; p++) {
+        *p = -1;
+    }
 }
 
+void fn_82250D10(Obj_82250D10 *self)
+{
+    InitSet(&self->a);
+    InitSet(&self->b);
+    self->f40 = -1;
+    self->f44 = -1;
+    self->f48 = 0xffffffff;
+}

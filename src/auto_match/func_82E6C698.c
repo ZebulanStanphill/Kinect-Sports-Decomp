@@ -1,119 +1,122 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_83248A10;
+extern double fabs(double value);
+extern float lbl_83248A10[];
 
+typedef struct QuantizerLimits_82E6C698 {
+    char pad00[0x38];
+    int maximum;
+} QuantizerLimits_82E6C698;
 
-unsigned __int64 fn_82E6C698(int *param_1,int *param_2)
+typedef struct Quantizer_82E6C698 {
+    QuantizerLimits_82E6C698 *limits;
+    char pad04[0x77c0];
+    int overflow;
+    int scale;
+} Quantizer_82E6C698;
 
+typedef struct Input_82E6C698 {
+    char pad00[0x24];
+    int count;
+} Input_82E6C698;
+
+typedef struct Buffer_82E6C698 {
+    Input_82E6C698 *input;
+    char pad04[0x58];
+    const float *samples;
+    char pad60[0x58];
+    int *output;
+    const int *runs;
+    char padc0[0x14];
+    int used;
+} Buffer_82E6C698;
+
+int fn_82E6C698(Quantizer_82E6C698 *self, Buffer_82E6C698 *buffer)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  bool bVar10;
-  float fVar11;
-  float fVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  unsigned int uVar17;
-  int iVar18;
-  int iVar19;
-  int *piVar20;
-  int *piVar21;
-  
-  fVar12 = lbl_821AAD20;
-  fVar11 = lbl_82002C5C;
-  iVar19 = param_1[0x1df2];
-  iVar3 = param_2[0x17];
-  iVar4 = *(int *)(*param_2 + 0x24);
-  if (0x101 < iVar19) {
-    iVar19 = 0x101;
-  }
-  piVar5 = (int *)param_2[0x2e];
-  iVar14 = *(int *)(param_2[0x2f] + -4);
-  iVar15 = 0;
-  iVar6 = *(int *)(*param_1 + 0x38);
-  iVar13 = 0;
-  fVar1 = (float)(&lbl_83248A10)[iVar19];
-  iVar19 = 0;
-  iVar18 = 0;
-  fVar7 = fVar1 * lbl_82002C5C;
-  fVar8 = lbl_82002AE0 / fVar1;
-  if (0 < iVar14) {
-    piVar21 = (int *)(param_2[0x2f] + -8);
-    piVar20 = piVar5;
-    iVar15 = 0;
-    iVar19 = 0;
-    do {
-      piVar21 = piVar21 + 2;
-      iVar14 = iVar14 + -2;
-      iVar13 = *piVar21 + iVar13;
-      iVar18 = *piVar21 + iVar18;
-      iVar16 = iVar19;
-      if (iVar4 <= iVar13) goto LAB_82e6c7fc;
-      fVar2 = *(float *)(iVar13 * 4 + iVar3);
-      fVar9 = ABS(fVar2);
-      if (fVar7 <= fVar9) {
-        if (fVar7 + fVar1 <= fVar9) {
-          uVar17 = 0x80000000;
-          if (fVar2 <= fVar12) {
-            uVar17 = 0;
-          }
-          fVar9 = fVar9 * fVar8;
-          if (fVar12 <= fVar9) {
-            fVar9 = fVar9 + fVar11;
-          }
-          else {
-            fVar9 = fVar9 - fVar11;
-          }
-          if (iVar6 < (int)fVar9) {
-            param_1[0x1df1] = 1;
-            return 0;
-          }
-          uVar17 = (int)fVar9 | uVar17;
-        }
-        else {
-          uVar17 = 0x80000000;
-          if (fVar2 <= fVar12) {
-            uVar17 = 0;
-          }
-          uVar17 = uVar17 | 1;
-        }
-        *piVar20 = iVar18;
-        iVar15 = 1;
-        piVar20[1] = uVar17;
-        bVar10 = false;
-        iVar18 = 0;
-        piVar20 = piVar20 + 2;
-        iVar19 = iVar19 + 2;
-      }
-      else {
-        bVar10 = true;
-        iVar18 = iVar18 + 1;
-      }
-      iVar13 = iVar13 + 1;
-    } while (0 < iVar14);
-    iVar16 = iVar19;
-    if (bVar10) {
-LAB_82e6c7fc:
-      iVar19 = iVar16 + 2;
-      piVar5[iVar16] = iVar18;
-      piVar5[iVar16 + 1] = 0;
-    }
-  }
-  param_2[0x35] = iVar15;
-  piVar5[-1] = iVar19;
-  return 0;
-}
+    int scale = self->scale;
+    const float *samples = buffer->samples;
+    int count = buffer->input->count;
+    const int *runs;
+    int remaining;
+    int *output;
+    int maximum;
+    float step;
+    float threshold;
+    float reciprocal;
+    float nextThreshold;
+    int position;
+    int skipped;
+    int index;
+    int used;
 
+    if (scale > 257) {
+        scale = 257;
+    }
+    runs = buffer->runs;
+    output = buffer->output;
+    remaining = runs[-1];
+    maximum = self->limits->maximum;
+    used = 0;
+    position = 0;
+    step = lbl_83248A10[scale];
+    index = 0;
+    skipped = 0;
+    threshold = step * 0.5f;
+    reciprocal = 1.0f / step;
+    nextThreshold = threshold + step;
+    if (remaining > 0) {
+        int *entry = output;
+        int trailing;
+        do {
+            int run = *runs;
+            float sample;
+            float magnitude;
+            unsigned int value;
+            runs += 2;
+            remaining -= 2;
+            position += run;
+            skipped += run;
+            if (position >= count) {
+                goto endRun;
+            }
+            sample = samples[position];
+            magnitude = (float)fabs(sample);
+            if (magnitude < threshold) {
+                trailing = 1;
+                ++skipped;
+            } else {
+                if (magnitude < nextThreshold) {
+                    value = (sample > 0.0f ? 0x80000000u : 0u) | 1u;
+                } else {
+                    unsigned int sign = sample > 0.0f ? 0x80000000u : 0u;
+                    float scaled = magnitude * reciprocal;
+                    int rounded;
+                    if (scaled >= 0.0f) {
+                        rounded = (int)(scaled + 0.5f);
+                    } else {
+                        rounded = (int)(scaled - 0.5f);
+                    }
+                    if (rounded > maximum) {
+                        self->overflow = 1;
+                        return 0;
+                    }
+                    value = rounded | sign;
+                }
+                entry[0] = skipped;
+                used = 1;
+                entry[1] = value;
+                trailing = 0;
+                skipped = 0;
+                entry += 2;
+                index += 2;
+            }
+            ++position;
+        } while (remaining > 0);
+        if (trailing) {
+        endRun:
+            output[index++] = skipped;
+            output[index++] = 0;
+        }
+    }
+    buffer->used = used;
+    output[-1] = index;
+    return 0;
+}

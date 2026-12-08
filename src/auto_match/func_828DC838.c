@@ -1,36 +1,24 @@
-extern unsigned int lbl_82024D24;
+extern int lbl_82024D24[];
+typedef unsigned short U16;
 
-
-unsigned int * fn_828DC838(int param_1,int param_2,unsigned int *param_3)
-
+int *fn_828DC838(char *first, char *last, int *dst)
 {
-  unsigned short *puVar1;
-  unsigned short *puVar2;
-  int iVar3;
-  int iVar4;
-  __int64 lVar5;
-  
-  if (param_1 != param_2) {
-    iVar4 = param_1 + 8;
+  U16 *sp, *s, *d;
+  int n;
+  if (first != last) {
+    sp = (U16 *)(first + 8);
     do {
-      if (param_3 != (unsigned int *)0x0) {
-        *param_3 = &lbl_82024D24;
-        puVar2 = (unsigned short *)(iVar4 + -2);
-        param_3[1] = *(unsigned int *)(iVar4 + -4);
-        puVar1 = (unsigned short *)((int)param_3 + 6);
-        lVar5 = 0x15;
-        do {
-          puVar2 = puVar2 + 1;
-          puVar1 = puVar1 + 1;
-          *puVar1 = *puVar2;
-          lVar5 = lVar5 + -1;
-        } while (lVar5 != 0);
+      if (dst != 0) {
+        dst[0] = (int)lbl_82024D24;
+        dst[1] = *(int *)((char *)sp - 4);
+        s = sp - 1;
+        d = (U16 *)(dst + 2) - 1;
+        n = 0x15;
+        do { s++; d++; *d = *s; n--; } while (n != 0);
       }
-      param_3 = param_3 + 0xd;
-      iVar3 = iVar4 + 0x2c;
-      iVar4 = iVar4 + 0x34;
-    } while (iVar3 != param_2);
+      dst = dst + 0xd;
+      sp = (U16 *)((char *)sp + 0x34);
+    } while ((char *)sp - 8 != last);
   }
-  return param_3;
+  return dst;
 }
-

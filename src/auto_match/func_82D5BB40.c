@@ -1,96 +1,112 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct CdBody_82D5BB40 {
+    const void *shape;                    /* 0x0 */
+    unsigned int shapeKey;                /* 0x4 */
+    const void *motion;                   /* 0x8 */
+    const struct CdBody_82D5BB40 *parent; /* 0xc */
+} CdBody_82D5BB40;
 
-/* WARNING: Inlined function: __savegprlr_21 */
+typedef struct ShapeBuffer_82D5BB40 {
+    __declspec(align(16)) char data[512];
+} ShapeBuffer_82D5BB40;
 
-undefined8
-fn_82D5BB40(undefined8 param_1,int param_2,int *param_3,int *param_4,undefined8 param_5,
-           undefined8 param_6,undefined8 param_7,undefined8 param_8,byte *param_9)
+typedef struct Container_82D5BB40 Container_82D5BB40;
 
+typedef struct ContainerVtbl_82D5BB40 {
+    void *slots[5];
+    const void *(*getChildShape)(const Container_82D5BB40 *self, unsigned int key,
+                                 ShapeBuffer_82D5BB40 *buffer); /* 0x14 */
+} ContainerVtbl_82D5BB40;
+
+struct Container_82D5BB40 {
+    ContainerVtbl_82D5BB40 *vt;
+};
+
+typedef struct Shape_82D5BB40 {
+    char pad0[0xc];
+    int type; /* 0x0c */
+    char pad10[0x4];
+    Container_82D5BB40 container; /* 0x14 */
+} Shape_82D5BB40;
+
+typedef struct KeyPath_82D5BB40 {
+    unsigned char keys[4][2]; /* 0x0 */
+    unsigned char countA;     /* 0x8 */
+    unsigned char countB;     /* 0x9 */
+} KeyPath_82D5BB40;
+
+typedef struct Agent_82D5BB40 Agent_82D5BB40;
+
+typedef struct AgentVtbl_82D5BB40 {
+    void *slots[7];
+    int (*process)(Agent_82D5BB40 *self, const CdBody_82D5BB40 *bodyA, const CdBody_82D5BB40 *bodyB,
+                   void *input, void *output, float tolerance, void *collector, const KeyPath_82D5BB40 *path,
+                   void *arg9, void *arg10); /* 0x1c */
+} AgentVtbl_82D5BB40;
+
+struct Agent_82D5BB40 {
+    AgentVtbl_82D5BB40 *vt;
+};
+
+typedef struct Dispatch_82D5BB40 {
+    char pad0[0xc];
+    Agent_82D5BB40 *agent; /* 0x0c */
+    unsigned char failed;  /* 0x10 */
+} Dispatch_82D5BB40;
+
+int fn_82D5BB40(Dispatch_82D5BB40 *self, const CdBody_82D5BB40 *bodyA, const CdBody_82D5BB40 *bodyB,
+                void *input, void *output, float tolerance, void *collector, const KeyPath_82D5BB40 *path,
+                void *arg9, void *arg10)
 {
-  byte bVar1;
-  byte bVar2;
-  int iVar3;
-  undefined8 uVar4;
-  int iVar5;
-  byte *pbVar6;
-  uint uVar7;
-  int *piVar8;
-  int *piVar9;
-  undefined4 in_stack_00000054;
-  int iStack_290;
-  uint uStack_28c;
-  int iStack_288;
-  int *piStack_284;
-  int iStack_280;
-  uint uStack_27c;
-  int iStack_278;
-  int *piStack_274;
-  undefined1 auStack_270 [528];
-  
-  iVar3 = *param_3;
-  piVar8 = param_3;
-  if (*(int *)(iVar3 + 0xc) == 0x17) {
-    iVar5 = 1;
-    bVar1 = *param_9;
-    pbVar6 = param_9;
-    if (1 < param_9[8]) {
-      do {
-        if ((uint)pbVar6[2] != (uint)bVar1) goto LAB_82d5bccc;
-        iVar5 = iVar5 + 1;
-        pbVar6 = pbVar6 + 2;
-      } while (iVar5 < (int)(uint)param_9[8]);
-    }
-    iStack_280 = (**(code **)(*(int *)(iVar3 + 0x14) + 0x14))(iVar3 + 0x14,bVar1,auStack_270);
-    iStack_278 = param_3[2];
-    piVar8 = &iStack_280;
-    uStack_27c = (uint)bVar1;
-    piStack_274 = param_3;
-  }
-  iVar3 = *param_4;
-  piVar9 = param_4;
-  if (*(int *)(iVar3 + 0xc) == 0x17) {
-    bVar1 = param_9[8];
-    uVar7 = bVar1 + 1;
-    bVar2 = param_9[(uint)bVar1 * 2];
-    if (uVar7 < (uint)param_9[9] + (uint)bVar1) {
-      pbVar6 = param_9 + uVar7 * 2;
-      do {
-        if ((uint)*pbVar6 != (uint)bVar2) {
-LAB_82d5bccc:
-          *(undefined1 *)(param_2 + 0x10) = 1;
-          return 1;
+    const CdBody_82D5BB40 *a;
+    const CdBody_82D5BB40 *b;
+    const Shape_82D5BB40 *shape;
+    const void *child;
+    int key;
+    int first;
+    int end;
+    int i;
+    CdBody_82D5BB40 childB;
+    CdBody_82D5BB40 childA;
+    ShapeBuffer_82D5BB40 buffer;
+
+    a = bodyA;
+    b = bodyB;
+    shape = (const Shape_82D5BB40 *)bodyA->shape;
+    if (shape->type == 0x17) {
+        key = path->keys[0][0];
+        for (i = 1; i < path->countA; i++) {
+            if (path->keys[i][0] != key) {
+                goto mixed;
+            }
         }
-        uVar7 = uVar7 + 1;
-        pbVar6 = pbVar6 + 2;
-      } while ((int)uVar7 < (int)((uint)param_9[9] + (uint)bVar1));
+        child = shape->container.vt->getChildShape(&shape->container, key, &buffer);
+        childA.parent = bodyA;
+        childA.shape = child;
+        childA.shapeKey = key;
+        childA.motion = bodyA->motion;
+        a = &childA;
     }
-    iStack_290 = (**(code **)(*(int *)(iVar3 + 0x14) + 0x14))(iVar3 + 0x14,bVar2,auStack_270);
-    iStack_288 = param_4[2];
-    piVar9 = &iStack_290;
-    uStack_28c = (uint)bVar2;
-    piStack_284 = param_4;
-  }
-  uVar4 = (**(code **)(**(int **)(param_2 + 0xc) + 0x1c))
-                    (param_1,*(int **)(param_2 + 0xc),piVar8,piVar9,param_5,param_6,
-                     in_stack_00000054,param_8,param_9);
-  return uVar4;
+    shape = (const Shape_82D5BB40 *)bodyB->shape;
+    if (shape->type == 0x17) {
+        first = path->countA;
+        key = path->keys[first][0];
+        end = first + path->countB;
+        for (i = first + 1; i < end; i++) {
+            if (path->keys[i][0] != key) {
+                goto mixed;
+            }
+        }
+        child = shape->container.vt->getChildShape(&shape->container, key, &buffer);
+        childB.parent = bodyB;
+        childB.shape = child;
+        childB.shapeKey = key;
+        childB.motion = bodyB->motion;
+        b = &childB;
+    }
+    return self->agent->vt->process(self->agent, a, b, input, output, tolerance, collector, path, arg9,
+                                    arg10);
+
+mixed:
+    self->failed = 1;
+    return 1;
 }

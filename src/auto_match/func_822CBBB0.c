@@ -1,143 +1,103 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern void fn_82273C88();
-extern void fn_82273CD8();
-extern int fn_823F2E20();
-extern int fn_8266EC60();
-extern int fn_8266EF20();
-extern void fn_8266F628();
-extern void fn_8266F640();
-extern void fn_8266F6A8();
-extern int fn_82672C20();
-extern void fn_82673A28();
-extern int fn_82673C58();
-extern unsigned int fn_822CBE50[];
-extern unsigned int fn_822CBFB8[];
-extern unsigned int fn_822CC118[];
-extern unsigned int fn_822CC178[];
+typedef struct Ref_822CBBB0 {
+    void *p;
+    void *rc;
+} Ref_822CBBB0;
 
-void fn_822CBBB0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Var_822CBBB0 {
+    int a;
+    int b;
+    union {
+        double d;
+        int i;
+    } u;
+} Var_822CBBB0;
+
+typedef struct Overhead_822CBBB0 {
+    Ref_822CBBB0 icon;
+    char pad8[0x10 - 0x8];
+    __vector4 iconPosition;
+    int iconVisible;
+    Ref_822CBBB0 label;
+    char pad2c[0x30 - 0x2c];
+    __vector4 labelPosition;
+    int labelVisible;
+    int player;
+    char pad48[0x50 - 0x48];
+    __vector4 offset;
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+} Overhead_822CBBB0;
+
+extern void fn_82273CD8(Var_822CBBB0 *var, int type);
+extern void fn_82273C88(Var_822CBBB0 *var);
+extern void *fn_8266EC60(void);
+extern Ref_822CBBB0 *fn_8266EF20(Ref_822CBBB0 *out, void *player, const char *name, int arg3, int arg4,
+                                 unsigned int flags);
+extern void fn_823F2E20(Ref_822CBBB0 *dst, Ref_822CBBB0 *src);
+extern void fn_822315A0(void *rc);
+extern void fn_8266F6A8(void *clip, int depth);
+extern void fn_82672C20(void *clip, const char *path, Var_822CBBB0 *args, int count);
+extern void fn_8266F640(void *clip, int value);
+extern void fn_8266F628(void *clip, int value);
+extern void fn_82673A28(void *clip, void (*callback)(void), void *context);
+extern void fn_82673C58(void *clip, void (*callback)(void), void *context, int arg3);
+extern void fn_822CBE50(void);
+extern void fn_822CC118(void);
+extern void fn_822CBFB8(void);
+extern void fn_822CC178(void);
+
+Overhead_822CBBB0 *fn_822CBBB0(Overhead_822CBBB0 *self, const char *labelName, const char *iconName,
+                               int player, int text)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r8, r10, r11, r27, r28, r29, r30, r31;
-    __vector4 v0, v77;
+    Var_822CBBB0 arg;
+    Ref_822CBBB0 labelRef;
+    Ref_822CBBB0 iconRef;
+    __vector4 zero;
 
-    r31 = r3;
-    r11 = 0;
-    r10 = 1;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r29 = r4;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r11);
-    r30 = r3 + (36);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r10);
-    r4 = 5;
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r11);
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r11);
-    r28 = r5;
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r10);
-    r27 = r7;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r31) + (96))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (100))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (104))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (108))) = (unsigned int)(r11);
-    fn_82273CD8(r3, r4);
-    r11 = 80;
-    r10 = 48;
-    v0 = v77;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r27);
-    *(__vector4 *)(((const char *)(r31) + (80))) = v0;
-    *(__vector4 *)(((const char *)(r31) + (48))) = v77;
-    r3 = (unsigned int)fn_8266EC60(r3, r4);
-    r8 = 0x18280000u;
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r5 = r29;
-    r6 = 0;
-    r7 = 0;
-    r8 = r8 | 0x143u;
-    r3 = (unsigned int)fn_8266EF20(r3, r4, r5);
-    r4 = r3;
-    r3 = r30;
-    r3 = (unsigned int)fn_823F2E20(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_822CBC70;
-    fn_822315A0(r3);
-L_822CBC70:
-    r4 = 4;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_8266F6A8(r3, r4);
-    r6 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r29;
-    r3 = (unsigned int)fn_82672C20(r3, r4, r5);
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_8266F640(r3, r4);
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_8266F628(r3, r4);
-    r11 = (unsigned int)&fn_822CBE50;
-    r5 = r31;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r4 = (unsigned int)&fn_822CBE50;
-    fn_82673A28(r3, r4, r5);
-    r11 = (unsigned int)&fn_822CC118;
-    r6 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r31;
-    r4 = (unsigned int)&fn_822CC118;
-    r3 = (unsigned int)fn_82673C58(r3, r4, r5);
-    r11 = 16;
-    *(__vector4 *)(((const char *)(r31) + (16))) = v77;
-    r3 = (unsigned int)fn_8266EC60(r3, r4, r5);
-    r8 = 0x18280000u;
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (88);
-    r5 = r28;
-    r6 = 0;
-    r7 = 0;
-    r8 = r8 | 0x143u;
-    r3 = (unsigned int)fn_8266EF20(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_823F2E20(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    if (((r3) == (0))) goto L_822CBD24;
-    fn_822315A0(r3);
-L_822CBD24:
-    r4 = 4;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    fn_8266F6A8(r3, r4);
-    r4 = r29;
-    r6 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82672C20(r3, r4, r5);
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    fn_8266F640(r3, r4);
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    fn_8266F628(r3, r4);
-    r11 = (unsigned int)&fn_822CBFB8;
-    r5 = r31;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = (unsigned int)&fn_822CBFB8;
-    fn_82673A28(r3, r4, r5);
-    r11 = (unsigned int)&fn_822CC178;
-    r6 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = r31;
-    r4 = (unsigned int)&fn_822CC178;
-    r3 = (unsigned int)fn_82673C58(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (96);
-    fn_82273C88(r3);
-    r3 = r31;
-    return;
+    self->icon.p = 0;
+    self->icon.rc = 0;
+    self->iconVisible = 1;
+    self->label.p = 0;
+    self->label.rc = 0;
+    self->labelVisible = 1;
+    self->player = player;
+    self->f60 = 0;
+    self->f64 = 0;
+    self->f68 = 0;
+    arg.a = 0;
+    arg.b = 0;
+    self->f6c = 0;
+    fn_82273CD8(&arg, 5);
+    arg.u.i = text;
+    zero = __VMXGetReg(77);
+    self->offset = zero;
+    self->labelPosition = __VMXGetReg(77);
+    fn_823F2E20(&self->label,
+                fn_8266EF20(&labelRef, fn_8266EC60(), labelName, 0, 0, 0x18280143));
+    if (labelRef.rc) {
+        fn_822315A0(labelRef.rc);
+    }
+    fn_8266F6A8(self->label.p, 4);
+    fn_82672C20(self->label.p, "_root.mc_overheadicon.setTextfield", &arg, 1);
+    fn_8266F640(self->label.p, 1);
+    fn_8266F628(self->label.p, 1);
+    fn_82673A28(self->label.p, fn_822CBE50, self);
+    fn_82673C58(self->label.p, fn_822CC118, self, 0);
+    self->iconPosition = __VMXGetReg(77);
+    fn_823F2E20(&self->icon, fn_8266EF20(&iconRef, fn_8266EC60(), iconName, 0, 0, 0x18280143));
+    if (iconRef.rc) {
+        fn_822315A0(iconRef.rc);
+    }
+    fn_8266F6A8(self->icon.p, 4);
+    fn_82672C20(self->icon.p, "_root.mc_overheadicon.setTextfield", &arg, 1);
+    fn_8266F640(self->icon.p, 1);
+    fn_8266F628(self->icon.p, 1);
+    fn_82673A28(self->icon.p, fn_822CBFB8, self);
+    fn_82673C58(self->icon.p, fn_822CC178, self, 0);
+    fn_82273C88(&arg);
+    return self;
 }

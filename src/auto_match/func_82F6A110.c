@@ -1,152 +1,136 @@
-#define true 1
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int fn_82F704C8();
-extern unsigned int lbl_831BBCA8;
+struct Locale_82F6A110 {
+    char padding[0xac];
+    int multibyte; /* 0xac */
+    char paddingB0[0x18];
+    unsigned short *classification; /* 0xc8 */
+};
 
+struct LocaleRef_82F6A110 {
+    struct Locale_82F6A110 *info; /* 0x00 */
+    void *multibyteInfo;      /* 0x04 */
+};
 
-unsigned __int64 fn_82F6A110(unsigned char *param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned int param_4)
+extern struct LocaleRef_82F6A110 lbl_831BBCA8;
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern int fn_82F704C8(int character, unsigned int mask, void *locale);
 
+unsigned long fn_82F6A110(const char *text, const char **end, int base, int flags)
 {
-  unsigned char bVar1;
-  unsigned short uVar2;
-  unsigned char *pbVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned char *puVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  int iVar11;
-  unsigned char *pbVar12;
-  unsigned int uVar13;
-  char cVar14;
-  
-  if (param_2 != (unsigned int *)0x0) {
-    *param_2 = param_1;
-  }
-  if ((param_1 == (unsigned char *)0x0) ||
-     ((iVar11 = (int)param_3, iVar11 != 0 && ((iVar11 < 2 || (0x24 < iVar11)))))) {
-    puVar4 = (unsigned int *)fn_82F68240();
-    *puVar4 = 0x16;
-    fn_82F63BA0();
-    return 0;
-  }
-  bVar1 = *param_1;
-  uVar10 = 0;
-  pbVar3 = param_1;
-  puVar7 = lbl_831BBCA8;
-  while( true ) {
-    uVar13 = (unsigned int)bVar1;
-    pbVar12 = pbVar3 + 1;
-    if (*(int *)(puVar7 + 0xac) < 2) {
-      uVar5 = *(unsigned short *)((unsigned int)bVar1 * 2 + *(int *)(puVar7 + 200)) & 8;
-    }
-    else {
-      uVar5 = fn_82F704C8(uVar13,8,0xffffffff831bbca8);
-      puVar7 = lbl_831BBCA8;
-    }
-    if (uVar5 == 0) break;
-    bVar1 = *pbVar12;
-    pbVar3 = pbVar12;
-  }
-  if (bVar1 == 0x2d) {
-    param_4 = param_4 | 2;
-LAB_82f6a1e8:
-    uVar13 = (unsigned int)*pbVar12;
-    pbVar12 = pbVar3 + 2;
-  }
-  else if (bVar1 == 0x2b) goto LAB_82f6a1e8;
-  if (((iVar11 < 0) || (iVar11 == 1)) || (0x24 < iVar11)) {
-    if (param_2 != (unsigned int *)0x0) {
-      *param_2 = param_1;
-    }
-    return 0;
-  }
-  if (iVar11 == 0) {
-    if ((char)uVar13 != '0') {
-      param_3 = 10;
-      goto LAB_82f6a280;
-    }
-    if ((*pbVar12 != 0x78) && (*pbVar12 != 0x58)) {
-      param_3 = 8;
-      goto LAB_82f6a280;
-    }
-    param_3 = 0x10;
-  }
-  else if (iVar11 != 0x10) goto LAB_82f6a280;
-  if (((char)uVar13 == '0') && ((*pbVar12 == 0x78 || (*pbVar12 == 0x58)))) {
-    uVar13 = (unsigned int)pbVar12[1];
-    pbVar12 = pbVar12 + 2;
-  }
-LAB_82f6a280:
-  trapWord(6,param_3,0);
-  uVar6 = 0xffffffff / (param_3 & 0xffffffff);
-  do {
-    uVar2 = *(unsigned short *)(uVar13 * 2 + *(int *)(puVar7 + 200));
-    cVar14 = (char)uVar13;
-    if ((uVar2 & 4) == 0) {
-      if ((uVar2 & 0x103) == 0) {
-LAB_82f6a314:
-        pbVar12 = pbVar12 + -1;
-        if ((param_4 & 8) == 0) {
-          if (param_2 != (unsigned int *)0x0) {
-            pbVar12 = param_1;
-          }
-          uVar10 = 0;
-        }
-        else if (((param_4 & 4) != 0) ||
-                (((param_4 & 1) == 0 &&
-                 ((((param_4 & 2) != 0 && (0x80000000 < (uVar10 & 0xffffffff))) ||
-                  (((param_4 & 2) == 0 && (0x7fffffff < (uVar10 & 0xffffffff))))))))) {
-          puVar4 = (unsigned int *)fn_82F68240();
-          *puVar4 = 0x22;
-          if ((param_4 & 1) == 0) {
-            uVar10 = 0xffffffff80000000;
-            if ((param_4 & 2) == 0) {
-              uVar10 = 0x7fffffff;
-            }
-          }
-          else {
-            uVar10 = 0xffffffffffffffff;
-          }
-        }
-        if (param_2 != (unsigned int *)0x0) {
-          *param_2 = pbVar12;
-        }
-        if ((param_4 & 2) != 0) {
-          return -uVar10;
-        }
-        return uVar10;
-      }
-      lVar9 = (__int64)cVar14;
-      if (('`' < cVar14) && (cVar14 < '{')) {
-        lVar9 = lVar9 + -0x20;
-      }
-      uVar8 = lVar9 - 0x37;
-    }
-    else {
-      uVar8 = (__int64)cVar14 - 0x30;
-    }
-    if ((param_3 & 0xffffffff) <= (uVar8 & 0xffffffff)) goto LAB_82f6a314;
-    uVar5 = param_4 | 8;
-    if (((uVar10 & 0xffffffff) < uVar6) ||
-       (((uVar10 & 0xffffffff) == uVar6 &&
-        (trapWord(6,param_3,0),
-        (uVar8 & 0xffffffff) <=
-        (-((__int64)(int)(0xffffffff / (param_3 & 0xffffffff)) * (__int64)(int)param_3) - 1U &
-        0xffffffff))))) {
-      uVar10 = (__int64)(int)uVar10 * (__int64)(int)param_3 + uVar8;
-    }
-    else {
-      param_4 = param_4 | 0xc;
-      uVar5 = param_4;
-      if (param_2 == (unsigned int *)0x0) goto LAB_82f6a314;
-    }
-    uVar13 = (unsigned int)*pbVar12;
-    pbVar12 = pbVar12 + 1;
-    param_4 = uVar5;
-  } while( true );
-}
+    struct LocaleRef_82F6A110 *locale;
+    const char *p;
+    unsigned long value;
+    unsigned long limit;
+    unsigned int digit;
+    int kind;
+    int whitespace;
+    char c;
 
+    if (end != 0) {
+        *end = text;
+    }
+    if (text == 0) {
+        *_errno() = 0x16;
+        _invalid_parameter_noinfo();
+        return 0;
+    }
+    if (base != 0 && (base < 2 || base > 36)) {
+        *_errno() = 0x16;
+        _invalid_parameter_noinfo();
+        return 0;
+    }
+    locale = &lbl_831BBCA8;
+    c = *text;
+    value = 0;
+    p = text + 1;
+    for (;;) {
+        if (locale->info->multibyte > 1) {
+            whitespace = fn_82F704C8((unsigned char)c, 8, &lbl_831BBCA8);
+            locale = &lbl_831BBCA8;
+        } else {
+            whitespace = locale->info->classification[(unsigned char)c] & 8;
+        }
+        if (whitespace == 0) {
+            break;
+        }
+        c = *p++;
+    }
+    if (c == '-') {
+        flags |= 2;
+        c = *p++;
+    } else if (c == '+') {
+        c = *p++;
+    }
+    if (base < 0 || base == 1 || base > 36) {
+        if (end != 0) {
+            *end = text;
+        }
+        return 0;
+    }
+    if (base == 0) {
+        if (c != '0') {
+            base = 10;
+        } else if (*p == 'x' || *p == 'X') {
+            base = 16;
+        } else {
+            base = 8;
+        }
+    }
+    if (base == 16 && c == '0' && (*p == 'x' || *p == 'X')) {
+        ++p;
+        c = *p++;
+    }
+    limit = 0xffffffffUL / (unsigned int)base;
+    for (;;) {
+        kind = locale->info->classification[(unsigned char)c];
+        if (kind & 4) {
+            digit = c - '0';
+        } else if (kind & 0x103) {
+            digit = c;
+            if (c >= 'a' && c <= 'z') {
+                digit -= 0x20;
+            }
+            digit -= 0x37;
+        } else {
+            break;
+        }
+        if (digit >= (unsigned int)base) {
+            break;
+        }
+        flags |= 8;
+        if (value < limit || (value == limit && digit <= 0xffffffffUL % (unsigned int)base)) {
+            value = value * base + digit;
+        } else {
+            flags |= 4;
+            if (end == 0) {
+                break;
+            }
+        }
+        c = *p++;
+    }
+    --p;
+    if (!(flags & 8)) {
+        if (end != 0) {
+            p = text;
+        }
+        value = 0;
+    } else if ((flags & 4) ||
+               (!(flags & 1) && (((flags & 2) && value > 0x80000000UL) ||
+                                 (!(flags & 2) && value > 0x7fffffffUL)))) {
+        *_errno() = 0x22;
+        if (flags & 1) {
+            value = 0xffffffffUL;
+        } else if (flags & 2) {
+            value = 0x80000000UL;
+        } else {
+            value = 0x7fffffffUL;
+        }
+    }
+    if (end != 0) {
+        *end = p;
+    }
+    if (flags & 2) {
+        value = (unsigned long)(-(long)value);
+    }
+    return value;
+}

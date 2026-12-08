@@ -1,59 +1,53 @@
-extern int select();
-extern int recv();
-extern int WSAGetLastError();
-extern int __WSAFDIsSet();
-extern unsigned int uStack_12c;
-extern unsigned int uStack_130;
-extern unsigned int uStack_23c;
-extern unsigned int uStack_240;
+typedef struct FdSet_830B3990 {
+  unsigned int count;
+  unsigned int fd[64];
+} FdSet_830B3990;
 
+extern int select(int, FdSet_830B3990 *, FdSet_830B3990 *, FdSet_830B3990 *, void *);
+extern int recv(unsigned int, char *, unsigned int, int);
+extern int WSAGetLastError(void);
+extern int __WSAFDIsSet(unsigned int, FdSet_830B3990 *);
 
-unsigned __int64
-fn_830B3990(unsigned __int64 param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             int *param_5)
-
+int fn_830B3990(void *self, unsigned int *ps, char *buf, unsigned int len, int *out)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uStack_240;
-  unsigned int uStack_23c;
-  struct { unsigned int first; unsigned int second; } stack_pair_130;
+  FdSet_830B3990 rd;
+  FdSet_830B3990 ex;
+  int r;
+  int n;
+  unsigned int err;
 
-  
-  if ((param_4 & 0xffffffff) == 0) {
-LAB_830b39b4:
-    uVar1 = 1;
-    *param_5 = 0;
+  if (len == 0) {
+    *out = 0;
+    return 1;
   }
-  else {
-    uStack_23c = *param_2;
-    uStack_240 = 1;
-    stack_pair_130.first = 1;
-    stack_pair_130.second = uStack_23c;
-    iVar2 = select(0,&uStack_240,0,&stack_pair_130.first,0);
-    if (iVar2 != -1) {
-      if (iVar2 == 0) {
-LAB_830b3a60:
-        *param_5 = 0;
-        return 1;
-      }
-      if (iVar2 == 1) {
-        iVar2 = __WSAFDIsSet(*param_2,&uStack_240);
-        if (iVar2 == 0) goto LAB_830b39b4;
-        iVar2 = recv(*param_2,param_3,param_4,0);
-        if (iVar2 != 0) {
-          if (iVar2 != -1) {
-            *param_5 = iVar2;
-            return 1;
-          }
-          uVar3 = WSAGetLastError();
-          if ((0x2732 < uVar3) && ((uVar3 < 0x2735 || (uVar3 == 0x2747)))) goto LAB_830b3a60;
-        }
-      }
-    }
-    uVar1 = 0;
+  rd.count = 1;
+  rd.fd[0] = *ps;
+  ex.count = 1;
+  ex.fd[0] = *ps;
+  r = select(0, &rd, 0, &ex, 0);
+  if (r == -1)
+    return 0;
+  if (r == 0) {
+    *out = 0;
+    return 1;
   }
-  return uVar1;
+  if (r != 1)
+    return 0;
+  if (__WSAFDIsSet(*ps, &rd) == 0) {
+    *out = 0;
+    return 1;
+  }
+  n = recv(*ps, buf, len, 0);
+  if (n == 0)
+    return 0;
+  if (n != -1) {
+    *out = n;
+    return 1;
+  }
+  err = WSAGetLastError();
+  if (err >= 0x2733 && (err <= 0x2734 || err == 0x2747)) {
+    *out = 0;
+    return 1;
+  }
+  return 0;
 }
-

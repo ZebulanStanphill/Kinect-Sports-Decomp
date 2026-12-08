@@ -1,39 +1,32 @@
-extern unsigned int *auStack_30;
-extern int fn_82687270();
-extern int fn_826DC448();
-extern int fn_826F3210();
-extern unsigned int iStack_24;
-extern unsigned int iStack_28;
+typedef unsigned char bool_t_826DCEE0;
 
+typedef struct Pair_826DCEE0 {
+    int owned;
+    void *ptr;
+} Pair_826DCEE0;
 
-unsigned __int64 fn_826DCEE0(int param_1,unsigned int *param_2,unsigned __int64 param_3)
+extern void fn_82687270(void *p);
+extern unsigned char fn_826DC448(unsigned int a, Pair_826DCEE0 *out, unsigned int *key);
+extern void fn_826F3210(int dst, void *p, int arg);
 
+int fn_826DCEE0(int param_1, unsigned int *param_2, int param_3)
 {
-  int iVar1;
-  char cVar3;
-  unsigned __int64 uVar2;
-  unsigned int auStack_30 [2];
-  struct { int first; int second; } stack_pair_28;
+    Pair_826DCEE0 pr;
+    unsigned int key;
 
-  
-  auStack_30[0] = *param_2;
-  stack_pair_28.first = 0;
-  stack_pair_28.second = 0;
-  cVar3 = fn_826DC448(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x20),&stack_pair_28.first,auStack_30);
-  iVar1 = stack_pair_28.second;
-  if (cVar3 == '\0') {
-    if ((stack_pair_28.first == 0) && (stack_pair_28.second != 0)) {
-      fn_82687270();
+    key = *param_2;
+    pr.owned = 0;
+    pr.ptr = 0;
+    if (fn_826DC448(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x20), &pr, &key)) {
+        void *v = pr.ptr;
+        fn_826F3210(param_1 + 0x18, v, param_3);
+        if (pr.owned == 0 && v != 0) {
+            fn_82687270(v);
+        }
+        return 1;
     }
-    uVar2 = 0;
-  }
-  else {
-    fn_826F3210(param_1 + 0x18,stack_pair_28.second,param_3);
-    if ((stack_pair_28.first == 0) && (iVar1 != 0)) {
-      fn_82687270(iVar1);
+    if (pr.owned == 0 && pr.ptr != 0) {
+        fn_82687270(pr.ptr);
     }
-    uVar2 = 1;
-  }
-  return uVar2;
+    return 0;
 }
-

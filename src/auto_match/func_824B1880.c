@@ -1,39 +1,39 @@
-void fn_824B1880(int *param_1,unsigned __int64 *param_2)
+typedef struct Elem_824B1880 {
+    unsigned __int64 v[4];
+} Elem_824B1880;
 
+typedef struct Ring_824B1880 {
+    Elem_824B1880 *beg;
+    Elem_824B1880 *end;
+    Elem_824B1880 *rd;
+    Elem_824B1880 *wr;
+    unsigned int cnt;
+} Ring_824B1880;
+
+void fn_824B1880(Ring_824B1880 *r, Elem_824B1880 *item)
 {
-  unsigned __int64 *puVar1;
-  int iVar2;
-  
-  if (param_1[1] - *param_1 >> 5 != param_1[4]) {
-    puVar1 = (unsigned __int64 *)param_1[3];
-    if (puVar1 != (unsigned __int64 *)0x0) {
-      *puVar1 = *param_2;
-      puVar1[1] = param_2[1];
-      puVar1[2] = param_2[2];
-      puVar1[3] = param_2[3];
-    }
-    iVar2 = param_1[3];
-    param_1[3] = iVar2 + 0x20;
-    if (iVar2 + 0x20 == param_1[1]) {
-      param_1[3] = *param_1;
-    }
-    param_1[4] = param_1[4] + 1;
-    return;
-  }
-  if (param_1[4] == 0) {
-    return;
-  }
-  puVar1 = (unsigned __int64 *)param_1[3];
-  *puVar1 = *param_2;
-  puVar1[1] = param_2[1];
-  puVar1[2] = param_2[2];
-  puVar1[3] = param_2[3];
-  iVar2 = param_1[3];
-  param_1[3] = iVar2 + 0x20;
-  if (iVar2 + 0x20 == param_1[1]) {
-    param_1[3] = *param_1;
-  }
-  param_1[2] = param_1[3];
-  return;
-}
+    if ((unsigned int)(r->end - r->beg) == r->cnt) {
+        if (r->cnt != 0) {
+            *r->wr = *item;
+            {
+                Elem_824B1880 **pw = &r->wr;
+                *pw += 1;
+                if (*pw == r->end)
+                    *pw = r->beg;
+            }
 
+            r->rd = r->wr;
+        }
+    } else {
+        if (r->wr != 0)
+            *r->wr = *item;
+        {
+            Elem_824B1880 **pw = &r->wr;
+            *pw += 1;
+            if (*pw == r->end)
+                *pw = r->beg;
+        }
+
+        r->cnt++;
+    }
+}

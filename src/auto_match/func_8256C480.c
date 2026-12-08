@@ -1,93 +1,71 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Shared_8256C480 {
+    void *object;
+    void *rep;
+} Shared_8256C480;
 
-extern void fn_822315A0();
-extern void fn_82517978();
-extern int fn_8256D528();
-extern int fn_8256DCE0();
-extern void fn_82599418();
-extern int fn_8259A230();
-extern int fn_827D59F0();
-extern int fn_827D7270();
-extern int fn_82A1BB18();
+typedef struct Owner_8256C480 {
+    char pad0[0x2c4];
+    unsigned char *parent;
+} Owner_8256C480;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+extern Shared_8256C480 *fn_8256DCE0(Shared_8256C480 *, unsigned char *, const unsigned int *,
+                                    const unsigned int *, const unsigned int *, void *, const unsigned int *);
+extern void fn_82517978(Shared_8256C480 *, void *, void *, int);
+extern void fn_827D7270(Owner_8256C480 *, Shared_8256C480 *, int, int, int, int);
+extern void fn_827D59F0(Owner_8256C480 *, Shared_8256C480 *, int, int, int, int);
+extern void fn_8256D528(void *, Shared_8256C480 *);
+extern void fn_822315A0(void *);
+extern unsigned int fn_8259A230(void);
+extern void fn_82599418(void);
+extern void fn_82A1BB18(void);
 
-undefined8
-fn_8256C480(undefined8 param_1,void *param_2,int param_3,int param_4,ulonglong param_5,int param_6,
-           int param_7)
-
+int fn_8256C480(void *source, Owner_8256C480 *self, int a, int b, void *out, Shared_8256C480 *arg,
+                unsigned int key)
 {
-  unsigned int stack0x00000000 = 0;
+    Shared_8256C480 owned;
+    Shared_8256C480 forward;
+    Shared_8256C480 made;
+    unsigned int forwardedKey = key;
+    Shared_8256C480 *result;
+    void *rep;
+    void *object;
 
-  undefined4 *puVar1;
-  int iVar2;
-  void *pvVar3;
-  void *pvVar4;
-  int iStack00000044;
-  undefined1 auStack_70 [8];
-  undefined1 auStack_68 [8];
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined1 auStack_58 [4];
-  void *pvStack_54;
-  
-  uStack_60 = 0;
-  iStack00000044 = param_7;
-  puVar1 = (undefined4 *)
-           fn_8256DCE0(&stack0x00000000 + -0x58,*(undefined4 *)((int)param_2 + 0x2c4),
-                       &stack0x00000000 + -0x60,&stack0x00000000 + -0x68,&stack0x00000000 + -0x70,
-                       param_1,&stack0x00000000 + 0x44);
-  pvVar3 = (void *)0x0;
-  pvVar4 = (void *)0x0;
-  if ((undefined4 *)(&stack0x00000000 + -0x60) != puVar1) {
-    pvVar4 = (void *)puVar1[1];
-    puVar1[1] = 0;
-    pvVar3 = (void *)*puVar1;
-    *puVar1 = 0;
-  }
-  if (pvStack_54 != (void *)0x0) {
-    fn_822315A0(pvStack_54);
-  }
-  iVar2 = fn_82A1BB18();
-  iVar2 = fn_8259A230(iVar2);
-  uStack_60 = 0;
-  uStack_5c = 0;
-  if (iVar2 == 1) {
-    fn_82517978(&uStack_60,pvVar3,pvVar4,'\0');
-    fn_827D7270(param_2,(int)&uStack_60,param_7,param_3,param_4,(void *)0x0);
-  }
-  else {
-    fn_82517978(&uStack_60,pvVar3,pvVar4,'\0');
-    fn_827D59F0(param_2,(int)&uStack_60,param_7,param_3,param_4,(void *)0x0);
-  }
-  fn_82599418();
-  if ((param_5 & 0xffffffff) != 0) {
-    fn_8256D528(param_5,&stack0x00000000 + -0x68);
-  }
-  if (pvVar4 != (void *)0x0) {
-    fn_822315A0(pvVar4);
-  }
-  if (*(void **)(param_6 + 4) != (void *)0x0) {
-    fn_822315A0(*(void **)(param_6 + 4));
-  }
-  return 1;
+    {
+        unsigned int four = 4;
+        unsigned int two = 2;
+        unsigned int zero = 0;
+        result = fn_8256DCE0(&made, self->parent, &zero, &four, &two, source, &key);
+    }
+    object = 0;
+    rep = 0;
+    if (&forward != result) {
+        rep = result->rep;
+        result->rep = 0;
+        object = result->object;
+        result->object = 0;
+    }
+    owned.rep = rep;
+    owned.object = object;
+    if (made.rep != 0)
+        fn_822315A0(made.rep);
+    fn_82A1BB18();
+    if (fn_8259A230() == 1) {
+        forward.object = 0;
+        forward.rep = 0;
+        fn_82517978(&forward, object, rep, 0);
+        fn_827D7270(self, &forward, forwardedKey, a, b, 0);
+    } else {
+        forward.object = 0;
+        forward.rep = 0;
+        fn_82517978(&forward, object, rep, 0);
+        fn_827D59F0(self, &forward, forwardedKey, a, b, 0);
+    }
+    fn_82599418();
+    if (out != 0)
+        fn_8256D528(out, &owned);
+    if (rep != 0)
+        fn_822315A0(rep);
+    if (arg->rep != 0)
+        fn_822315A0(arg->rep);
+    return 1;
 }

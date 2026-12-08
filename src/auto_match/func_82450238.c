@@ -1,46 +1,79 @@
-extern int fn_822ABA88();
-extern int fn_8242C410();
-extern int fn_8243E700();
+typedef struct Entry_82450238 {
+    struct HandleMap_82450238 **handles;
+    char pad04[12];
+    int selected;
+} Entry_82450238;
 
+typedef struct List_82450238 {
+    char pad00[8];
+    Entry_82450238 ***entries;
+} List_82450238;
 
-unsigned __int64 fn_82450238(int param_1,int param_2)
+typedef struct Slot_82450238 {
+    int entry;
+    char pad04[20];
+} Slot_82450238;
 
+typedef struct Context_82450238 {
+    List_82450238 *list;
+    char pad04[0x134];
+    Slot_82450238 *slots;
+    char pad13c[12];
+    int active;
+} Context_82450238;
+
+typedef struct Scores_82450238 {
+    float threshold;
+    char pad04[0xb4];
+    Slot_82450238 *slots;
+} Scores_82450238;
+
+typedef struct State_82450238 {
+    char pad00[0x40];
+    Context_82450238 *context;
+    Scores_82450238 *scores;
+} State_82450238;
+
+typedef struct Player_82450238 {
+    char pad00[0x2c];
+    int index;
+    char pad30[0x170];
+    const float *score;
+} Player_82450238;
+
+extern unsigned int fn_822ABA88(struct HandleMap_82450238 *map, unsigned int key);
+extern int fn_8242C410(List_82450238 *list);
+extern unsigned int fn_8243E700(Slot_82450238 *slot, int index, int mode);
+
+unsigned int fn_82450238(State_82450238 *self, Player_82450238 *player)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  double dVar8;
-  
-  dVar8 = (double)**(float **)(param_2 + 0x1a0);
-  if (((dVar8 <= (double)**(float **)(param_1 + 0x44)) ||
-      (*(int *)(*(int *)(param_2 + 0x2c) * 0x18 + (int)(*(float **)(param_1 + 0x44))[0x2e]) == 0))
-     || (uVar2 = fn_8243E700((unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x40) + 0x148) * 0x18 +
-                                   (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x40) + 0x138),
-                                   *(int *)(param_2 + 0x2c),0), (uVar2 & 0xffffffff) == 0)) {
-    uVar2 = 1;
-    lVar5 = 0;
-    uVar6 = (unsigned __int64)**(unsigned int **)(param_1 + 0x40);
-    iVar3 = fn_8242C410(uVar6);
-    if (0 < iVar3) {
-      uVar4 = (unsigned __int64)*(unsigned int *)(param_2 + 0x2c);
-      lVar7 = 0;
-      do {
-        piVar1 = *(int **)(**(int **)((int)uVar6 + 8) + (int)lVar7);
-        iVar3 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),0);
-        if (((int)uVar4 != *(int *)(iVar3 + 0x2c)) && (dVar8 < (double)**(float **)(iVar3 + 0x1a0)))
-        {
-          uVar2 = uVar2 + 1;
+    float score = *player->score;
+    Scores_82450238 *scores = self->scores;
+    unsigned int rank;
+    List_82450238 *list;
+    int index;
+    if (score > scores->threshold && scores->slots[player->index].entry != 0) {
+        Context_82450238 *context = self->context;
+        rank = fn_8243E700(&context->slots[context->active], player->index, 0);
+        if (rank != 0) {
+            return rank;
         }
-        lVar5 = lVar5 + 1;
-        lVar7 = lVar7 + 4;
-        iVar3 = fn_8242C410(uVar6);
-      } while ((int)lVar5 < iVar3);
     }
-  }
-  return uVar2;
-}
 
+    list = self->context->list;
+    rank = 1;
+    index = 0;
+    if (fn_8242C410(list) > 0) {
+        int playerIndex = player->index;
+        do {
+            Entry_82450238 **entries = *list->entries;
+            Entry_82450238 *entry = entries[index];
+            Player_82450238 *other = (Player_82450238 *)fn_822ABA88(entry->handles[entry->selected], 0);
+            if (playerIndex != other->index && *other->score > score) {
+                ++rank;
+            }
+            ++index;
+        } while (index < fn_8242C410(list));
+    }
+    return rank;
+}

@@ -1,57 +1,27 @@
-void fn_82F42B58(int param_1,unsigned char *param_2,unsigned int *param_3,unsigned int param_4)
-
+void fn_82F42B58(unsigned char *output, const unsigned char *input, int *samples, int width)
 {
-  unsigned char *pbVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  __int64 lVar8;
-  int iVar9;
-  unsigned int uVar10;
-  
-  iVar9 = 2;
-  *param_3 = (int)(((unsigned int)*param_2 * 0xf + (unsigned int)param_2[1] * 0xe + (unsigned int)param_2[2]) * 5 +
-                   ((unsigned int)param_2[3] + (unsigned int)param_2[1]) * -0xb + 0x40) >> 7;
-  if (2 < (int)(param_4 - 2)) {
-    lVar8 = (unsigned __int64)(param_4 - 5 >> 1) + 1;
-    puVar7 = param_3;
-    do {
-      pbVar1 = param_2 + iVar9;
-      iVar2 = iVar9 + 1;
-      iVar5 = iVar9 + -1;
-      iVar3 = iVar9 + 2;
-      iVar6 = iVar9 + -2;
-      iVar4 = iVar9 + 3;
-      iVar9 = iVar9 + 2;
-      puVar7 = puVar7 + 2;
-      *puVar7 = (int)((((unsigned int)param_2[iVar2] + (unsigned int)*pbVar1) * 0xe + (unsigned int)param_2[iVar5] +
-                      (unsigned int)param_2[iVar3]) * 5 +
-                      ((unsigned int)param_2[iVar6] + (unsigned int)param_2[iVar4]) * -0xb + 0x40) >> 7;
-      lVar8 = lVar8 + -1;
-    } while (lVar8 != 0);
-  }
-  iVar9 = 0;
-  param_3[param_4 - 2] =
-       (int)(((unsigned int)param_2[param_4 - 1] * 0xf + (unsigned int)param_2[param_4 - 2] * 0xe +
-             (unsigned int)param_2[param_4 - 3]) * 5 +
-             ((unsigned int)param_2[param_4 - 4] + (unsigned int)param_2[param_4 - 2]) * -0xb + 0x40) >> 7;
-  if (0 < (int)param_4) {
-    lVar8 = (((unsigned __int64)param_4 - 1 & 0xffffffff) >> 1) + 1;
-    do {
-      uVar10 = *param_3;
-      if (0xff < uVar10) {
-        uVar10 = 0xffffffffU - ((int)uVar10 >> 0x1f) & 0xff;
-      }
-      *(unsigned char *)(param_1 + 1 + iVar9) = 0;
-      param_3 = param_3 + 2;
-      *(char *)(iVar9 + param_1) = (char)uVar10;
-      iVar9 = iVar9 + 2;
-      lVar8 = lVar8 + -1;
-    } while (lVar8 != 0);
-  }
-  return;
-}
+    int i;
+    int last = width - 2;
+    const unsigned char *end;
 
+    samples[0] =
+        (5 * (14 * (input[0] + input[1]) + input[2] + input[0]) - 11 * (input[3] + input[1]) + 64) >> 7;
+    for (i = 2; i < last; i += 2) {
+        samples[i] = (5 * (14 * (input[i] + input[i + 1]) + input[i - 1] + input[i + 2]) -
+                      11 * (input[i - 2] + input[i + 3]) + 64) >>
+                     7;
+    }
+    end = input + width;
+    samples[last] =
+        (5 * (14 * ((input + width)[-1] + end[-2]) + end[-3] + end[-1]) - 11 * (end[-4] + end[-2]) + 64) >> 7;
+
+    for (i = 0; i < width; i += 2) {
+        int sample = *samples;
+
+        if ((unsigned int)sample > 255)
+            sample = sample < 0 ? 0 : 255;
+        output[i + 1] = 0;
+        samples += 2;
+        output[i] = (unsigned char)sample;
+    }
+}

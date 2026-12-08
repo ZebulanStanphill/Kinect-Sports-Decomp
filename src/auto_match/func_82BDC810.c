@@ -1,66 +1,83 @@
-extern int fn_8265C940();
-extern int fn_82BDBB60();
-extern int fn_82BDC680();
-extern int fn_82F68CC0();
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern int fn_82BDBB60(void *table);
+extern void fn_82BDC680(void *table);
 
+typedef struct Entry_82BDC810 {
+    int words[6];
+} Entry_82BDC810;
 
-__int64 fn_82BDC810(unsigned int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                      unsigned int param_5,unsigned int *param_6)
+typedef struct Slot_82BDC810 {
+    Entry_82BDC810 *entry;
+    int unk4;
+} Slot_82BDC810;
 
+typedef struct Table_82BDC810 {
+    int unk0;
+    int unk4;
+    int unk8;
+    unsigned int rows;
+    char pad10[0x50 - 0x10];
+    int ids[2];
+    Slot_82BDC810 *slots[9];
+    Entry_82BDC810 *entries[3];
+    unsigned int count;
+    char pad8C[0xa0 - 0x8c];
+} Table_82BDC810;
+
+int fn_82BDC810(int unk0, int unk4, unsigned int rows, const int *ids, unsigned int count,
+                Table_82BDC810 **out)
 {
-  unsigned int *puVar2;
-  int iVar3;
-  __int64 lVar1;
-  int iVar4;
-  int iVar5;
-  int *piVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  
-  puVar2 = (unsigned int *)fn_8265C940(0xa0,0x618a800d);
-  if (puVar2 == (unsigned int *)0x0) {
-LAB_82bdc928:
-    lVar1 = -0x7ff8fff2;
-  }
-  else {
-    puVar2[3] = (int)param_3;
-    puVar2[0x22] = param_5;
-    *puVar2 = param_1;
-    puVar2[1] = param_2;
-    fn_82F68CC0(puVar2 + 0x14,param_4,param_5 & 0x3fffffff);
-    if (param_5 != 0) {
-      piVar6 = puVar2 + param_5 + 0x16;
-      do {
-        param_5 = param_5 - 1;
-        piVar7 = piVar6 + -1;
-        iVar3 = fn_8265C940(param_3 * 0x18,0x618a0009);
-        piVar6[8] = iVar3;
-        if (iVar3 == 0) goto LAB_82bdc928;
-        iVar3 = fn_8265C940((param_3 & 0x1fffffff) << 3,0x618a0003);
-        *piVar7 = iVar3;
-        if (iVar3 == 0) goto LAB_82bdc928;
-        if ((param_3 & 0xffffffff) != 0) {
-          iVar3 = 0;
-          iVar5 = 0;
-          uVar8 = param_3;
-          do {
-            iVar4 = piVar6[8] + iVar5;
-            iVar5 = iVar5 + 0x18;
-            *(int *)(*piVar7 + iVar3) = iVar4;
-            iVar3 = iVar3 + 8;
-            uVar8 = uVar8 - 1;
-          } while (uVar8 != 0);
-        }
-        piVar6 = piVar7;
-      } while (param_5 != 0);
-    }
-    lVar1 = fn_82BDBB60(puVar2);
-    if (-1 < lVar1) goto code_r0x82bdc918;
-  }
-  fn_82BDC680(puVar2);
-  puVar2 = (unsigned int *)0x0;
-code_r0x82bdc918:
-  *param_6 = puVar2;
-  return lVar1;
-}
+    Table_82BDC810 *table;
+    Slot_82BDC810 **slot;
+    int hr;
+    unsigned int i;
+    int offset;
+    int slotOffset;
 
+    table = (Table_82BDC810 *)fn_8265C940(sizeof(Table_82BDC810), 0x618a800d);
+    if (table == 0) {
+    fail:
+        hr = 0x8007000e;
+    } else {
+        table->rows = rows;
+        table->count = count;
+        table->unk0 = unk0;
+        table->unk4 = unk4;
+        memcpy(table->ids, ids, count * 4);
+        if (count != 0) {
+            slot = &table->slots[count];
+            do {
+                count--;
+                slot--;
+                slot[9] = (Slot_82BDC810 *)fn_8265C940(rows * sizeof(Entry_82BDC810), 0x618a0009);
+                if (slot[9] == 0) {
+                    goto fail;
+                }
+                *slot = (Slot_82BDC810 *)fn_8265C940(rows * sizeof(Slot_82BDC810), 0x618a0003);
+                if (*slot == 0) {
+                    goto fail;
+                }
+                if (rows != 0) {
+                    slotOffset = 0;
+                    offset = 0;
+                    for (i = 0; i < rows; i++) {
+                        *(Entry_82BDC810 **)((char *)*slot + slotOffset) =
+                            (Entry_82BDC810 *)((char *)slot[9] + offset);
+                        offset += sizeof(Entry_82BDC810);
+                        slotOffset += sizeof(Slot_82BDC810);
+                    }
+                }
+            } while (count != 0);
+        }
+        hr = fn_82BDBB60(table);
+        if (hr >= 0) {
+            goto done;
+        }
+    }
+    fn_82BDC680(table);
+    table = 0;
+done:
+    *out = table;
+    return hr;
+}

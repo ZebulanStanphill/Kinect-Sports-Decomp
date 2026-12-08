@@ -1,48 +1,27 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern unsigned int lbl_821550CC;
-extern unsigned int lbl_82162B24;
-extern unsigned int lbl_82162B38;
-
-void fn_82F36C18(undefined4 *param_1)
-
+typedef struct L_82F36C18 { int n; struct L_82F36C18 *next; struct L_82F36C18 *prev; } L_82F36C18;
+typedef struct { void *vt; } B_82F36C18;
+typedef struct {
+  void *vt0; B_82F36C18 b; int a; int bb; int c[4]; unsigned __int64 q;
+  L_82F36C18 l[2]; int e; unsigned char f;
+} Obj_82F36C18;
+extern char lbl_821550CC[], lbl_82162B24[], lbl_82162B38[];
+extern int lbl_8202E618[];
+static void List_82F36C18(L_82F36C18 *l) { l->prev = (L_82F36C18 *)&l->next; l->next = (L_82F36C18 *)&l->next; l->n = 0; }
+void fn_82F36C18(Obj_82F36C18 *p)
 {
-  param_1[1] = &lbl_821550CC;
-  *param_1 = &lbl_82162B38;
-  param_1[1] = &lbl_82162B24;
-  param_1[0xc] = param_1 + 0xb;
-  param_1[0xb] = param_1 + 0xb;
-  param_1[10] = 0;
-  param_1[0xf] = param_1 + 0xe;
-  param_1[0xe] = param_1 + 0xe;
-  param_1[0xd] = 0;
-  param_1[0x10] = 0;
-  param_1[2] = 1;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  *(undefined8 *)(param_1 + 8) = 0x18;
-  param_1[3] = 0;
-  *(undefined1 *)(param_1 + 0x11) = 0;
-  param_1[7] = 0;
-  return;
+  int t;
+  B_82F36C18 *q = &p->b;
+  L_82F36C18 *s = p->l;
+  q->vt = lbl_821550CC; p->vt0 = lbl_82162B38; p->b.vt = lbl_82162B24;
+  List_82F36C18(s); List_82F36C18(s + 1);
+  p->e = 0;
+  p->a = 1;
+  p->c[0] = lbl_8202E618[0];
+  p->c[1] = lbl_8202E618[1];
+  p->c[2] = lbl_8202E618[2];
+  t = lbl_8202E618[3];
+  p->q = 0x18;
+  p->bb = 0;
+  p->f = 0;
+  p->c[3] = t;
 }

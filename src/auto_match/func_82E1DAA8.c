@@ -1,58 +1,106 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F65AC0();
+extern int stricmp(const char *, const char *);
+extern char lbl_8214B914[];
 
-
-bool fn_82E1DAA8(unsigned __int64 param_1,unsigned __int64 param_2)
-
+unsigned char fn_82E1DAA8(void *unused, const char *s)
 {
-  int iVar1;
-  bool bVar2;
-  
-  if ((param_2 & 0xffffffff) == 0) {
-    bVar2 = false;
+  if (s == 0) {
+    return 0;
   }
-  else {
-    iVar1 = fn_82F65AC0(param_2,0xffffffff8214b994);
-    if ((((((((iVar1 == 0) || (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b988), iVar1 == 0)) ||
-            (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7bc), iVar1 == 0)) ||
-           (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b97c), iVar1 == 0 ||
-             (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b964), iVar1 == 0)) ||
-            ((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b958), iVar1 == 0 ||
-             ((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7b0), iVar1 == 0 ||
-              (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7a8), iVar1 == 0)))))))) ||
-          (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b940), iVar1 == 0)) ||
-         ((((((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7e4), iVar1 == 0 ||
-              (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b934), iVar1 == 0)) ||
-             (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b928), iVar1 == 0)) ||
-            ((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b91c), iVar1 == 0 ||
-             (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b914), iVar1 == 0)))) ||
-           (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b90c), iVar1 == 0)) ||
-          (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b904), iVar1 == 0 ||
-            (iVar1 = fn_82F65AC0(param_2,0xffffffff82197420), iVar1 == 0)) ||
-           (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8f8), iVar1 == 0 ||
-             (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8f0), iVar1 == 0 ||
-               (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8e4), iVar1 == 0)) ||
-              (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8d4), iVar1 == 0)))) ||
-            (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8c8), iVar1 == 0 ||
-              (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8bc), iVar1 == 0)) ||
-             (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b8ac), iVar1 == 0)))))))))) ||
-        (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b89c), iVar1 == 0 ||
-          (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b894), iVar1 == 0)) ||
-         ((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b880), iVar1 == 0 ||
-          (((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7f0), iVar1 == 0 ||
-            (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b878), iVar1 == 0)) ||
-           (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b86c), iVar1 == 0)))))))) ||
-       ((iVar1 = fn_82F65AC0(param_2,0xffffffff8214b85c), iVar1 == 0 ||
-        (iVar1 = fn_82F65AC0(param_2,0xffffffff8214b7c4), iVar1 == 0)))) {
-      bVar2 = true;
-    }
-    else {
-      iVar1 = fn_82F65AC0(param_2,0xffffffff8214b848);
-      bVar2 = iVar1 == 0;
-    }
+  if (stricmp(s, "AutoUpload") == 0) {
+    return 1;
   }
-  return bVar2;
+  if (stricmp(s, "BufferSize") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "Build") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "CompressLog") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "DeleteLogAfterUpload") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "EncryptLog") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "EventOff") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "EventOn") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "GameTimeSaveInterval") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "LoadIniFile") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "LogBuffered") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "LogFileBase") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "LogFolder") == 0) {
+    return 1;
+  }
+  if (stricmp(s, lbl_8214B914) == 0) {
+    return 1;
+  }
+  if (stricmp(s, "Project") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "Retail") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "Session") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "ThreadSafe") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "TitleID") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UnicodeLog") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UploadaspxPage") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UploadUrl") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UploadCPU") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UploadOnInit") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UploadWebServer") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "UseLSP") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "ValidateSettings") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "VinceFolder") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "WebPort") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "WriteAsync") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "WriteAsyncCPU") == 0) {
+    return 1;
+  }
+  if (stricmp(s, "DisableGameTimer") == 0) {
+    return 1;
+  }
+  return stricmp(s, "DeleteOrphanFiles") == 0;
 }
-

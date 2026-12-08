@@ -1,196 +1,190 @@
-extern int fn_82CFF8D0();
-extern int fn_82CFF928();
+typedef struct Collector_82D83008 Collector_82D83008;
 
+typedef struct CollectorVtbl_82D83008 {
+    void *slot00;
+    void *slot04;
+    void *slot08;
+    void (*addChildObject)(Collector_82D83008 *self, const char *name, void *object, int flags);
+    void *slot10;
+    void (*addChunk)(Collector_82D83008 *self, int kind, const char *name, void *data, int used,
+                     int allocated);
+    void (*pushDir)(Collector_82D83008 *self, const char *name);
+    void (*popDir)(Collector_82D83008 *self);
+} CollectorVtbl_82D83008;
 
-void fn_82D83008(int param_1,int *param_2)
+struct Collector_82D83008 {
+    CollectorVtbl_82D83008 *vt;
+    int pad04;
+    void *clientData;
+};
 
+typedef struct Array_82D83008 {
+    void *data;
+    int size;
+    int capacityAndFlags;
+} Array_82D83008;
+
+typedef struct OpQueue_82D83008 {
+    unsigned char pad00[0x10];
+    Array_82D83008 islandMerges;
+    Array_82D83008 bodyOperations;
+} OpQueue_82D83008;
+
+typedef struct PendingQueue_82D83008 {
+    Array_82D83008 *pending;
+    int pad04;
+    struct PendingQueue_82D83008 *next;
+} PendingQueue_82D83008;
+
+typedef struct CollisionInput_82D83008 {
+    unsigned char pad00[0x70];
+    void *config;
+} CollisionInput_82D83008;
+
+typedef struct World_82D83008 {
+    unsigned char pad00[0x08];
+    void *simulation;
+    unsigned char pad0C[0x14];
+    void *fixedIsland;
+    int pad24;
+    Array_82D83008 activeIslands;
+    Array_82D83008 inactiveIslands;
+    Array_82D83008 dirtyIslands;
+    void *maintenanceMgr;
+    unsigned char pad50[0x08];
+    void *broadPhase;
+    unsigned char pad5C[0x08];
+    void *bpDispatch64;
+    void *bpDispatch68;
+    void *bpDispatch6C;
+    void *bpDispatch70;
+    void *jobData;
+    CollisionInput_82D83008 *collisionInput;
+    void *collisionFilter;
+    void *dispatcher;
+    void *convexListFilter;
+    OpQueue_82D83008 *opQueue;
+    unsigned char pad8C[0x14];
+    PendingQueue_82D83008 *pendingQueues;
+    unsigned char padA4[0x14];
+    void *modifyConstraintCriticalSection;
+    int padBC;
+    void *islandDirtyListCriticalSection;
+    void *propertyMasterLock;
+    unsigned char padC8[0x4C];
+    Array_82D83008 phantoms;
+    unsigned char pad120[0x0C];
+    Array_82D83008 entityListeners;
+    Array_82D83008 phantomListeners;
+    Array_82D83008 constraintListeners;
+    Array_82D83008 worldDeletionListeners;
+    Array_82D83008 islandActivationListeners;
+    Array_82D83008 worldPostSimulationListeners;
+    Array_82D83008 worldPostIntegrateListeners;
+    Array_82D83008 worldPostCollideListeners;
+    Array_82D83008 islandPostIntegrateListeners;
+    Array_82D83008 islandPostCollideListeners;
+    Array_82D83008 collisionListeners;
+    unsigned char pad1B0[0x0C];
+    void *broadPhaseBorder;
+} World_82D83008;
+
+extern int fn_82CFF8D0(void *data, int size);
+extern void fn_82CFF928(Collector_82D83008 *collector, const char *name, void *object, int size,
+                        int allocated);
+
+enum {
+    DONT_DEALLOCATE_FLAG_82D83008 = 0x80000000,
+    CAPACITY_MASK_82D83008 = 0x3fffffff
+};
+
+static void addArray_82D83008(Collector_82D83008 *collector, const char *name, Array_82D83008 *array,
+                              int elementSize)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  
-  param_2[2] = *(int *)(param_1 + 0x78);
-  if ((*(unsigned int *)(param_1 + 0x30) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x28),*(unsigned int *)(param_1 + 0x30) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141338,*(unsigned int *)(param_1 + 0x28),
-               *(int *)(param_1 + 0x2c) << 2,uVar3);
-  }
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2c) - 1;
-  if (-1 < (__int64)uVar6) {
-    lVar4 = (uVar6 & 0x3fffffff) << 2;
-    do {
-      (**(int (***)())(*param_2 + 0xc))
-                (param_2,0xffffffff82141330,*(unsigned int *)(*(int *)(param_1 + 0x28) + (int)lVar4),0
-                );
-      uVar6 = uVar6 - 1;
-      lVar4 = lVar4 + -4;
-    } while (-1 < (__int64)uVar6);
-  }
-  if ((*(unsigned int *)(param_1 + 0x3c) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x34),*(unsigned int *)(param_1 + 0x3c) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141320,*(unsigned int *)(param_1 + 0x34),
-               *(int *)(param_1 + 0x38) << 2,uVar3);
-  }
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x38) - 1;
-  if (-1 < (__int64)uVar6) {
-    lVar4 = (uVar6 & 0x3fffffff) << 2;
-    do {
-      (**(int (***)())(*param_2 + 0xc))
-                (param_2,0xffffffff82141314,*(unsigned int *)(*(int *)(param_1 + 0x34) + (int)lVar4),0
-                );
-      uVar6 = uVar6 - 1;
-      lVar4 = lVar4 + -4;
-    } while (-1 < (__int64)uVar6);
-  }
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff8214130c,*(unsigned int *)(param_1 + 0x20),0);
-  if ((*(unsigned int *)(param_1 + 0x11c) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x114),*(unsigned int *)(param_1 + 0x11c) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141300,*(unsigned int *)(param_1 + 0x114),
-               *(int *)(param_1 + 0x118) << 2,uVar3);
-  }
-  iVar5 = 0;
-  if (0 < *(int *)(param_1 + 0x118)) {
-    iVar7 = 0;
-    do {
-      (**(int (***)())(*param_2 + 0xc))
-                (param_2,0xffffffff821412f4,*(unsigned int *)(iVar7 + *(int *)(param_1 + 0x114)),0);
-      iVar5 = iVar5 + 1;
-      iVar7 = iVar7 + 4;
-    } while (iVar5 < *(int *)(param_1 + 0x118));
-  }
-  fn_82CFF928(param_2,0xffffffff8213d524,*(unsigned int *)(param_1 + 0xb8),0x1c,0);
-  fn_82CFF928(param_2,0xffffffff8213d4f8,*(unsigned int *)(param_1 + 0xc0),0x1c,0);
-  fn_82CFF928(param_2,0xffffffff8213d4e4,*(unsigned int *)(param_1 + 0xc4),0x1c,0);
-  fn_82CFF928(param_2,0xffffffff8213d6d4,*(unsigned int *)(param_1 + 0x74),0x100,0);
-  for (iVar5 = *(int *)(param_1 + 0xa0); iVar5 != 0; iVar5 = *(int *)(iVar5 + 8)) {
-    fn_82CFF928(param_2,0xffffffff8213d5ac,*(unsigned int *)(param_1 + 0xa0),0x10,0);
-    puVar1 = (unsigned int *)**(int **)(param_1 + 0xa0);
-    if ((puVar1 != (unsigned int *)0x0) && (uVar2 = puVar1[2], (uVar2 & 0x80000000) == 0)) {
-      uVar3 = fn_82CFF8D0(*puVar1,(((unsigned __int64)uVar2 & 0x3fffffff) +
-                                         ((unsigned __int64)uVar2 & 0x3fffffff) * 4 & 0x3fffffff) << 2);
-      (**(int (***)())(*param_2 + 0x14))
-                (param_2,3,0xffffffff821412d8,*puVar1,
-                 ((unsigned __int64)(unsigned int)puVar1[1] + ((unsigned __int64)(unsigned int)puVar1[1] & 0x3fffffff) * 4 &
-                 0x3fffffff) << 2,uVar3);
+    if ((array->capacityAndFlags & DONT_DEALLOCATE_FLAG_82D83008) == 0) {
+        int allocated =
+            fn_82CFF8D0(array->data, (array->capacityAndFlags & CAPACITY_MASK_82D83008) * elementSize);
+        collector->vt->addChunk(collector, 3, name, array->data, array->size * elementSize, allocated);
     }
-  }
-  (**(int (***)())(*param_2 + 0x18))(param_2,0xffffffff82011028);
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff821412cc,*(unsigned int *)(param_1 + 8),0);
-  if ((*(unsigned int *)(param_1 + 0x48) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x40),*(unsigned int *)(param_1 + 0x48) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821412c0,*(unsigned int *)(param_1 + 0x40),
-               *(int *)(param_1 + 0x44) << 2,uVar3);
-  }
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff821412b4,*(unsigned int *)(param_1 + 0x4c),0);
-  fn_82CFF928(param_2,0xffffffff821412ac,*(unsigned int *)(param_1 + 0x88),0x28,0);
-  (**(int (***)())(*param_2 + 0x18))(param_2,0xffffffff821412ac);
-  iVar5 = *(int *)(param_1 + 0x88);
-  uVar2 = *(unsigned int *)(iVar5 + 0x18);
-  if ((uVar2 & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(iVar5 + 0x10),
-                              (((unsigned __int64)uVar2 & 0x3fffffff) + ((unsigned __int64)uVar2 & 0x3fffffff) * 4
-                              & 0x3fffffff) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff8214129c,*(unsigned int *)(iVar5 + 0x10),
-               ((unsigned __int64)*(unsigned int *)(iVar5 + 0x14) +
-                ((unsigned __int64)*(unsigned int *)(iVar5 + 0x14) & 0x3fffffff) * 4 & 0x3fffffff) << 2,uVar3);
-  }
-  iVar5 = *(int *)(param_1 + 0x88);
-  if ((*(unsigned int *)(iVar5 + 0x24) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(iVar5 + 0x1c),*(unsigned int *)(iVar5 + 0x24) << 4);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff8214128c,*(unsigned int *)(iVar5 + 0x1c),
-               *(int *)(iVar5 + 0x20) << 4,uVar3);
-  }
-  (**(int (***)())(*param_2 + 0x1c))(param_2);
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff8213d130,*(unsigned int *)(param_1 + 0x1bc),0);
-  (**(int (***)())(*param_2 + 0x18))(param_2,0xffffffff8213322c);
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff821333bc,*(unsigned int *)(param_1 + 0x58),0);
-  fn_82CFF928(param_2,0xffffffff82141280,*(unsigned int *)(param_1 + 100),0x10c,0);
-  fn_82CFF928(param_2,0xffffffff82141280,*(unsigned int *)(param_1 + 0x6c),0x10,0);
-  fn_82CFF928(param_2,0xffffffff82141280,*(unsigned int *)(param_1 + 0x68),0xc,0);
-  fn_82CFF928(param_2,0xffffffff82141280,*(unsigned int *)(param_1 + 0x70),0xc,0);
-  fn_82CFF928(param_2,0xffffffff82141274,*(unsigned int *)(param_1 + 0x78),0x80,0);
-  if (*(int *)(param_1 + 0x78) != 0) {
-    fn_82CFF928(param_2,0xffffffff8214125c,*(unsigned int *)(*(int *)(param_1 + 0x78) + 0x70),
-                      0x10,0);
-  }
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff82141254,*(unsigned int *)(param_1 + 0x7c),0);
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff8213d68c,*(unsigned int *)(param_1 + 0x84),0);
-  (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff82141248,*(unsigned int *)(param_1 + 0x80),0);
-  (**(int (***)())(*param_2 + 0x1c))(param_2);
-  (**(int (***)())(*param_2 + 0x1c))(param_2);
-  (**(int (***)())(*param_2 + 0x18))(param_2,0xffffffff8214123c);
-  if ((*(unsigned int *)(param_1 + 0x134) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 300),*(unsigned int *)(param_1 + 0x134) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141230,*(unsigned int *)(param_1 + 300),
-               *(int *)(param_1 + 0x130) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x140) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x138),*(unsigned int *)(param_1 + 0x140) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141224,*(unsigned int *)(param_1 + 0x138),
-               *(int *)(param_1 + 0x13c) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x14c) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x144),*(unsigned int *)(param_1 + 0x14c) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141214,*(unsigned int *)(param_1 + 0x144),
-               *(int *)(param_1 + 0x148) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x158) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x150),*(unsigned int *)(param_1 + 0x158) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff82141204,*(unsigned int *)(param_1 + 0x150),
-               *(int *)(param_1 + 0x154) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x164) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x15c),*(unsigned int *)(param_1 + 0x164) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411f4,*(unsigned int *)(param_1 + 0x15c),
-               *(int *)(param_1 + 0x160) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x170) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x168),*(unsigned int *)(param_1 + 0x170) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411e4,*(unsigned int *)(param_1 + 0x168),
-               *(int *)(param_1 + 0x16c) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x17c) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x174),*(unsigned int *)(param_1 + 0x17c) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411d4,*(unsigned int *)(param_1 + 0x174),
-               *(int *)(param_1 + 0x178) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x188) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x180),*(unsigned int *)(param_1 + 0x188) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411c4,*(unsigned int *)(param_1 + 0x180),
-               *(int *)(param_1 + 0x184) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x194) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x18c),*(unsigned int *)(param_1 + 0x194) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411d4,*(unsigned int *)(param_1 + 0x18c),
-               *(int *)(param_1 + 400) << 2,uVar3);
-  }
-  if ((*(unsigned int *)(param_1 + 0x1ac) & 0x80000000) == 0) {
-    uVar3 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x1a4),*(unsigned int *)(param_1 + 0x1ac) << 2);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff821411b8,*(unsigned int *)(param_1 + 0x1a4),
-               *(int *)(param_1 + 0x1a8) << 2,uVar3);
-  }
-  (**(int (***)())(*param_2 + 0x1c))(param_2);
-  param_2[2] = 0;
-  return;
 }
 
+void fn_82D83008(World_82D83008 *world, Collector_82D83008 *collector)
+{
+    int i;
+    PendingQueue_82D83008 *queue;
+
+    collector->clientData = world->collisionInput;
+
+    addArray_82D83008(collector, "activeIslands", &world->activeIslands, 4);
+    for (i = world->activeIslands.size - 1; i >= 0; i--)
+        collector->vt->addChildObject(collector, "Active", ((void **)world->activeIslands.data)[i], 0);
+
+    addArray_82D83008(collector, "inactiveIslands", &world->inactiveIslands, 4);
+    for (i = world->inactiveIslands.size - 1; 0 <= i; i--)
+        collector->vt->addChildObject(collector, "Inactive", ((void **)world->inactiveIslands.data)[i], 0);
+
+    collector->vt->addChildObject(collector, "Fixed", world->fixedIsland, 0);
+
+    addArray_82D83008(collector, "PhantomPtrs", &world->phantoms, 4);
+    for (i = 0; i < world->phantoms.size; i++)
+        collector->vt->addChildObject(collector, "Phantoms", ((void **)world->phantoms.data)[i], 0);
+
+    fn_82CFF928(collector, "modifyConstraintCriticalSection", world->modifyConstraintCriticalSection, 0x1c,
+                0);
+    fn_82CFF928(collector, "islandDirtyListCriticalSection", world->islandDirtyListCriticalSection, 0x1c, 0);
+    fn_82CFF928(collector, "propertyMasterLock", world->propertyMasterLock, 0x1c, 0);
+    fn_82CFF928(collector, "multithreadedSimulationJobData", world->jobData, 0x100, 0);
+
+    if (world->pendingQueues != 0) {
+        queue = world->pendingQueues;
+        do {
+            fn_82CFF928(collector, "pendingOperationQueues", world->pendingQueues, 0x10, 0);
+            if (world->pendingQueues->pending != 0)
+                addArray_82D83008(collector, "pendingOperationQueuesArray", world->pendingQueues->pending,
+                                  20);
+            queue = queue->next;
+        } while (queue != 0);
+    }
+
+    collector->vt->pushDir(collector, "Internal");
+    collector->vt->addChildObject(collector, "Simulation", world->simulation, 0);
+    addArray_82D83008(collector, "DirtyIslPtr", &world->dirtyIslands, 4);
+    collector->vt->addChildObject(collector, "MaintnceMgr", world->maintenanceMgr, 0);
+
+    fn_82CFF928(collector, "OpQueue", world->opQueue, 0x28, 0);
+    collector->vt->pushDir(collector, "OpQueue");
+    addArray_82D83008(collector, "IslandMerges", &world->opQueue->islandMerges, 20);
+    addArray_82D83008(collector, "BodyOperations", &world->opQueue->bodyOperations, 16);
+    collector->vt->popDir(collector);
+
+    collector->vt->addChildObject(collector, "broadPhaseBorder", world->broadPhaseBorder, 0);
+    collector->vt->pushDir(collector, "Collide");
+    collector->vt->addChildObject(collector, "Broadphase", world->broadPhase, 0);
+    fn_82CFF928(collector, "BpDispatch", world->bpDispatch64, 0x10c, 0);
+    fn_82CFF928(collector, "BpDispatch", world->bpDispatch6C, 0x10, 0);
+    fn_82CFF928(collector, "BpDispatch", world->bpDispatch68, 0xc, 0);
+    fn_82CFF928(collector, "BpDispatch", world->bpDispatch70, 0xc, 0);
+    fn_82CFF928(collector, "CollInput", world->collisionInput, 0x80, 0);
+    if (world->collisionInput != 0)
+        fn_82CFF928(collector, "collisionAgentConfig", world->collisionInput->config, 0x10, 0);
+    collector->vt->addChildObject(collector, "Filter", world->collisionFilter, 0);
+    collector->vt->addChildObject(collector, "convexListFilter", world->convexListFilter, 0);
+    collector->vt->addChildObject(collector, "Dispatcher", world->dispatcher, 0);
+    collector->vt->popDir(collector);
+    collector->vt->popDir(collector);
+
+    collector->vt->pushDir(collector, "Listeners");
+    addArray_82D83008(collector, "EntLisPtr", &world->entityListeners, 4);
+    addArray_82D83008(collector, "PhantLisPtr", &world->phantomListeners, 4);
+    addArray_82D83008(collector, "ConstrLisPtr", &world->constraintListeners, 4);
+    addArray_82D83008(collector, "WldDelLisPtr", &world->worldDeletionListeners, 4);
+    addArray_82D83008(collector, "IslActLisPtr", &world->islandActivationListeners, 4);
+    addArray_82D83008(collector, "PstSimLisPtr", &world->worldPostSimulationListeners, 4);
+    addArray_82D83008(collector, "PstIntLisPtr", &world->worldPostIntegrateListeners, 4);
+    addArray_82D83008(collector, "PstColLisPtr", &world->worldPostCollideListeners, 4);
+    addArray_82D83008(collector, "PstIntLisPtr", &world->islandPostIntegrateListeners, 4);
+    addArray_82D83008(collector, "CollLisPtr", &world->collisionListeners, 4);
+    collector->vt->popDir(collector);
+
+    collector->clientData = 0;
+}

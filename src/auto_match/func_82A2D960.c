@@ -1,102 +1,98 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Page_82A2D960 {
+    unsigned int offset;      /* 0x0 */
+    unsigned char references; /* 0x4 */
+    unsigned char next;       /* 0x5 */
+    unsigned char previous;   /* 0x6 */
+    unsigned char valid : 1;  /* 0x7 */
+    unsigned char locked : 1;
+    unsigned char alternate : 1;
+    unsigned char state : 3;
+    unsigned char kind : 2;
+} Page_82A2D960;
 
-extern int XeCryptSha();
-extern void fn_82A2B900();
-extern unsigned int fn_82A2C990();
-extern int fn_82A2CE70();
-extern void fn_82A2D260();
-extern unsigned int fn_82A2D890();
-extern int trapWord();
+typedef struct Cache_82A2D960 {
+    unsigned char pad0[0x20];
+    unsigned __int64 dataOffset; /* 0x20 */
+    unsigned char pad28[0xc];
+    unsigned char *memory; /* 0x34 */
+    unsigned char pad38[0x74];
+    unsigned int firstBlock; /* 0xac */
+} Cache_82A2D960;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Digest_82A2D960 {
+    unsigned char hash[0x14]; /* 0x0 */
+    unsigned int info;        /* 0x14 */
+} Digest_82A2D960;
 
-uint fn_82A2D960(void *param_1,ulonglong param_2,uint param_3,byte *param_4,undefined4 *param_5,
-                undefined4 *param_6)
+extern int fn_82A2D890(Cache_82A2D960 *cache, unsigned int *index, Page_82A2D960 **page);
+extern unsigned int fn_82A2C990(Cache_82A2D960 *cache, unsigned int offset, unsigned int level);
+extern int fn_82A2CE70(Cache_82A2D960 *cache, unsigned char *buffer, unsigned int size,
+                       unsigned __int64 position);
+extern void fn_82A2D260(Cache_82A2D960 *cache, int status);
+extern void fn_82A2B900(Cache_82A2D960 *cache, unsigned int index, unsigned int state);
+extern void XeCryptSha(const void *data1, unsigned int size1, const void *data2, unsigned int size2,
+                       const void *data3, unsigned int size3, void *digest, unsigned int digestSize);
+extern const unsigned int lbl_82089378[3];
+int memcmp(const void *a, const void *b, unsigned int size);
 
+int fn_82A2D960(Cache_82A2D960 *cache, unsigned int offset, unsigned int kind, Digest_82A2D960 *digest,
+                unsigned char **memory, Page_82A2D960 **page)
 {
-  byte bVar1;
-  byte bVar2;
-  uint uVar4;
-  longlong lVar3;
-  byte *pbVar5;
-  byte *pbVar6;
-  ulonglong uVar7;
-  longlong lVar8;
-  uint uStack_80;
-  uint *apuStack_7c [3];
-  byte abStack_70 [24];
-  
-  uVar4 = fn_82A2D890((int)param_1,&uStack_80,apuStack_7c);
-  if (-1 < (int)uVar4) {
-    if ((param_3 == 0) || (3 < param_3)) {
-      uVar7 = 0;
+    Page_82A2D960 *entry;
+    unsigned int index;
+    unsigned char hash[0x14];
+    unsigned int alternate;
+    unsigned int block;
+    unsigned char *data;
+    unsigned int pageIndex;
+    Page_82A2D960 *pageEntry;
+    int result;
+    unsigned __int64 position;
+    unsigned int i;
+    int difference;
+
+    result = fn_82A2D890(cache, &index, &entry);
+    if (result < 0) {
+        return result;
     }
-    else {
-      uVar7 = (ulonglong)(*(uint *)(param_4 + 0x14) >> 0x1e) & 1;
-      uVar4 = *(uint *)("LNI_DET_MEDIA" + param_3 * 4 + 0xb);
-      trapWord(6,(ulonglong)uVar4,0);
-      param_2 = (longlong)(int)((param_2 & 0xffffffff) / (ulonglong)uVar4) * (longlong)(int)uVar4;
+    if (kind >= 1 && kind <= 3) {
+        alternate = (digest->info >> 30) & 1;
+        offset -= offset % lbl_82089378[kind - 1];
+    } else {
+        alternate = 0;
     }
-    if (param_3 == 0) {
-      lVar3 = *(uint *)((int)param_1 + 0xac) + param_2;
+    if (kind == 0) {
+        block = cache->firstBlock + offset;
+    } else {
+        block = fn_82A2C990(cache, offset, kind - 1);
     }
-    else {
-      uVar4 = fn_82A2C990(param_1,(uint)param_2,param_3 - 1);
-      lVar3 = (longlong)(int)uVar4;
+    pageIndex = index;
+    data = cache->memory + pageIndex * 4096;
+    position = (unsigned __int64)(block + alternate) * 4096 + cache->dataOffset;
+    result = fn_82A2CE70(cache, data, 0x1000, position);
+    if (result < 0) {
+        fn_82A2D260(cache, result);
+        return result;
     }
-    lVar8 = ((ulonglong)uStack_80 & 0xfffff) * 0x1000 + (ulonglong)*(uint *)((int)param_1 + 0x34);
-    uVar4 = fn_82A2CE70(param_1,lVar8,0x1000,
-                        ((lVar3 + uVar7) * 0x1000 & 0xffffffff000) +
-                        *(longlong *)((int)param_1 + 0x20));
-    if ((int)uVar4 < 0) {
-      fn_82A2D260((int)param_1,uVar4);
-    }
-    else {
-      if (param_4 != (byte *)0x0) {
-        XeCryptSha(lVar8,0x1000,0,0,0,0,abStack_70,0x14);
-        pbVar6 = abStack_70;
-        pbVar5 = param_4 + 0x14;
-        do {
-          bVar1 = *param_4;
-          bVar2 = *pbVar6;
-          if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-          param_4 = param_4 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (param_4 != pbVar5);
-        if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
-          fn_82A2D260((int)param_1,-0x3fffffce);
-          return 0xc0000032;
+    if (digest != 0) {
+        XeCryptSha(data, 0x1000, 0, 0, 0, 0, hash, 0x14);
+        if (memcmp(digest->hash, hash, 0x14) != 0) {
+            fn_82A2D260(cache, 0xc0000032);
+            return 0xc0000032;
         }
-      }
-      *param_5 = (int)lVar8;
-      *param_6 = apuStack_7c[0];
-      fn_82A2B900(param_1,uStack_80,1);
-      *apuStack_7c[0] = (uint)param_2;
-      uVar4 = 0;
-      *(byte *)((int)apuStack_7c[0] + 7) =
-           (byte)(uVar7 << 5) | 0x80 | *(byte *)((int)apuStack_7c[0] + 7) & 0xdc | (byte)param_3 & 3
-      ;
-      *(undefined1 *)(apuStack_7c[0] + 1) = 1;
     }
-  }
-  return uVar4;
+    pageEntry = entry;
+    *memory = data;
+    *page = pageEntry;
+    fn_82A2B900(cache, pageIndex, 1);
+    pageEntry->offset = offset;
+    pageEntry->kind = kind;
+    pageEntry->alternate = alternate;
+    pageEntry->valid = 1;
+    {
+        unsigned char *references = &pageEntry->references;
+
+        *references = 1;
+    }
+    return 0;
 }

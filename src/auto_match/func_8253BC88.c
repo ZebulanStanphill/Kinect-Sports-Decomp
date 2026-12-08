@@ -1,134 +1,93 @@
+/* Rotation matrix about the x axis (XMMatrixRotationX shape): sine and cosine of the reduced angle come from
+   dot products of the powers of x with the polynomial coefficient tables; the rows are permutes of the
+   identity row (0, 0, 0, 1) and of the vector (sin, -sin, cos, 0). */
 #include "xdk/vectorintrinsics.h"
 
-extern float lbl_82193E2C;
-extern double lbl_821954B0;
-extern unsigned int lbl_82195FE0[];
-extern unsigned int lbl_82195FF0[];
-extern unsigned int lbl_82196000[];
-extern unsigned int lbl_82196010[];
-extern unsigned int lbl_82196020[];
-extern unsigned int lbl_82196030[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+#define VPACK_NORMSHORT2 1
 
-void fn_8253BC88(unsigned int r3, double f1)
+double fabs(double);
+
+extern const __vector4 lbl_82195FE0; /* sine coefficients 0 */
+extern const __vector4 lbl_82195FF0; /* sine coefficients 1 */
+extern const __vector4 lbl_82196000; /* sine coefficients 2 */
+extern const __vector4 lbl_82196010; /* cosine coefficients 0 */
+extern const __vector4 lbl_82196020; /* cosine coefficients 1 */
+extern const __vector4 lbl_82196030; /* cosine coefficients 2 */
+
+typedef struct XMMATRIX {
+    __vector4 r[4];
+} XMMATRIX;
+
+typedef union Vec_8253BC88 {
+    __vector4 v;
+    float f[4];
+} Vec_8253BC88;
+
+static __forceinline float GetX(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
+    Vec_8253BC88 u;
+    u.v = v;
+    return u.f[0];
+}
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r10 = (unsigned int)&lbl_82193E2C;
-    v0 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&lbl_82193E2C;
-    r11 = (unsigned int)&lbl_821954B0;
-    r7 = (unsigned int)&lbl_821CA45C;
-    v0 = __vupkd3d(v0, 0x4);
-    f10 = (double)(*(const float *)((&lbl_82193E2C)));
-    r10 = r11 + (40);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r9) + (36))));
-    r9 = ((unsigned int)stack) + (-80);
-    f9 = (double)(float)(f1 + f0);
-    f11 = (double)(*(const float *)(((char *)(r11) + (224))));
-    r11 = (unsigned int)&lbl_821CA45C;
-    v10 = __vpermwi(v0, 234);
-    r7 = (unsigned int)&lbl_82195FE0;
-    v0 = __vpermwi(v0, 171);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r8 = (unsigned int)&lbl_82196010;
-    *(float *)((stack + (-52))) = (float)(f13);
-    r6 = (unsigned int)&lbl_82195FF0;
-    r8 = (unsigned int)&lbl_82196010;
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)&lbl_82195FE0;
-    *(float *)((stack + (-80))) = (float)(f12);
-    r7 = (unsigned int)&lbl_82195FF0;
-    r6 = (unsigned int)&lbl_82196020;
-    *(__vector4 *)(r3) = v10;
-    r5 = ((unsigned int)stack) + (-32);
-    f12 = (f9 < 0.0 ? -f9 : f9);
-    v13 = *(const __vector4 *)(r8);
-    f13 = (double)(float)(f12 * f11);
-    r4 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
-    v12 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)&lbl_82196020;
-    v11 = *(const __vector4 *)(r7);
-    r8 = (r4 | r8);
-    r4 = 48;
-    r6 = ((unsigned int)stack) + (-80);
-    r7 = ((unsigned int)stack) + (-48);
-    v10 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (-48);
-    f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r8))));
-    r10 = 16;
-    *(__vector4 *)(((const char *)(r3) + (48))) = v0;
-    r8 = 32;
-    r31 = (unsigned int)&lbl_82196000;
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(-(f13 * f10 - f12));
-    f0 = (double)(float)(f13 - f0);
-    f13 = (-f0);
-    f0 = (f11 >= 0.0) ? f0 : f13;
-    *(float *)((stack + (-76))) = (float)(f0);
-    f13 = (double)(float)(f0 * f0);
-    *(float *)((stack + (-72))) = (float)(f13);
-    f0 = (double)(float)(f13 * f0);
-    *(float *)((stack + (-68))) = (float)(f0);
-    v0 = *(const __vector4 *)(r9);
-    v9 = __vmulfp(v0, v0);
-    v8 = __vspltw(v0, 0x1);
-    v13 = __vmsum4fp(v9, v13);
-    v7 = __vspltw(v9, 0x3);
-    v0 = __vspltw(v0, 0x2);
-    v8 = __vmulfp(v9, v8);
-    v0 = __vmulfp(v7, v0);
-    *(__vector4 *)(r5) = v13;
-    v13 = __vmsum4fp(v8, v12);
-    v12 = __vmulfp(v8, v0);
-    v9 = __vmulfp(v9, v0);
-    v11 = __vmsum4fp(v12, v11);
-    *(__vector4 *)(r7) = v13;
-    v13 = __vmulfp(v12, v0);
-    v12 = __vmsum4fp(v9, v10);
-    v10 = __vmulfp(v9, v0);
-    *(__vector4 *)(r6) = v11;
-    r9 = (unsigned int)&lbl_82196030;
-    f13 = (double)(*(const float *)((stack + (-48))));
-    *(__vector4 *)(r11) = v12;
-    r11 = (unsigned int)&lbl_82196000;
-    r9 = (unsigned int)&lbl_82196030;
-    f11 = (double)(*(const float *)((stack + (-32))));
-    r7 = ((unsigned int)stack) + (-32);
-    f0 = (double)(*(const float *)((stack + (-80))));
-    r6 = ((unsigned int)stack) + (-32);
-    f12 = (double)(*(const float *)((stack + (-48))));
-    r5 = ((unsigned int)stack) + (-64);
-    v0 = *(const __vector4 *)(r9);
-    v12 = __vmsum4fp(v10, v0);
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vmsum4fp(v13, v0);
-    *(__vector4 *)(r7) = v12;
-    f10 = (double)(*(const float *)((stack + (-32))));
-    *(__vector4 *)(r6) = v0;
-    f9 = (double)(*(const float *)((stack + (-32))));
-    f0 = (double)(float)(f9 + f0);
-    f0 = (double)(float)(f0 + f13);
-    *(float *)((stack + (-64))) = (float)(f0);
-    f13 = (double)(float)(f10 + f12);
-    f0 = (-f0);
-    *(float *)((stack + (-60))) = (float)(f0);
-    f0 = (double)(float)(f13 + f11);
-    *(float *)((stack + (-56))) = (float)(f0);
-    v0 = *(const __vector4 *)(r5);
-    v13 = __vpermwi(v0, 227);
-    v0 = __vpermwi(v0, 219);
-    *(__vector4 *)(((const char *)(r3) + (16))) = v13;
-    *(__vector4 *)(((const char *)(r3) + (32))) = v0;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+static __forceinline float ModAngle(float value)
+{
+    float t;
+    value = value + 3.14159274f;
+    t = (float)fabs(value);
+    t = t - 6.28318548f * (float)(__int64)(t * 0.159154937f);
+    t = t - 3.14159274f;
+    return value >= 0.0f ? t : -t;
+}
+
+static __forceinline void SinCos(float *s, float *c, float value)
+{
+    Vec_8253BC88 p;
+    __vector4 v0123, v0246, v1, v2, v6, v1357, v8, v9, v8b, v17, v16;
+    float c0, s0, s1, c1, s2, c2;
+    value = ModAngle(value);
+    p.f[0] = 1.0f;
+    p.f[1] = value;
+    p.f[2] = value * value;
+    p.f[3] = value * value * value;
+    v0123 = p.v;
+    v2 = __vspltw(v0123, 2);
+    v0246 = __vmulfp(v0123, v0123);
+    c0 = GetX(__vmsum4fp(v0246, lbl_82196010));
+    v1 = __vspltw(v0123, 1);
+    v6 = __vspltw(v0246, 3);
+    v1357 = __vmulfp(v0246, v1);
+    v8 = __vmulfp(v6, v2);
+    v9 = __vmulfp(v1357, v8);
+    v17 = __vmulfp(v9, v8);
+    v8b = __vmulfp(v0246, v8);
+    s0 = GetX(__vmsum4fp(v1357, lbl_82195FE0));
+    s1 = GetX(__vmsum4fp(v9, lbl_82195FF0));
+    s2 = GetX(__vmsum4fp(v17, lbl_82196000));
+    v16 = __vmulfp(v8b, v8);
+    c1 = GetX(__vmsum4fp(v8b, lbl_82196020));
+    c2 = GetX(__vmsum4fp(v16, lbl_82196030));
+    *s = s2 + s1 + s0;
+    *c = c2 + c1 + c0;
+}
+
+XMMATRIX fn_8253BC88(float angle)
+{
+    XMMATRIX m;
+    Vec_8253BC88 sc;
+    __vector4 w;
+    float s;
+    float c;
+
+    w = __vupkd3d(__vspltisw(0), VPACK_NORMSHORT2);
+    SinCos(&s, &c, angle);
+    sc.f[0] = s;
+    sc.f[1] = -s;
+    sc.f[2] = c;
+    sc.f[3] = 0.0f;
+    m.r[3] = __vpermwi(w, 171);
+    m.r[0] = __vpermwi(w, 234);
+    m.r[1] = __vpermwi(sc.v, 227);
+    m.r[2] = __vpermwi(sc.v, 219);
+    return m;
 }

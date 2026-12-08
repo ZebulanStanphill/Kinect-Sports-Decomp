@@ -1,109 +1,120 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct VtA_823525D0 VtA_823525D0;
+typedef struct A_823525D0 A_823525D0;
+typedef struct VtB_823525D0 VtB_823525D0;
+typedef struct B_823525D0 B_823525D0;
+typedef struct Got_823525D0 Got_823525D0;
+typedef struct Obj_823525D0 Obj_823525D0;
+typedef struct Param_823525D0 Param_823525D0;
 
-extern unsigned int DAT_831d12d0;
-extern void fn_822315A0();
-extern void fn_82247000();
-extern void fn_822471C8();
-extern int fn_82350888();
-extern int fn_82511928();
-extern int fn_825138E0();
-extern int fn_82522588();
-extern void fn_828AAF70();
-extern void fn_828AB870();
-extern unsigned char fn_828ACCE8();
-extern int fn_828AD740();
-extern unsigned int lbl_83297810;
+struct VtA_823525D0 {
+    void *s0;
+    void *s4;
+    Got_823525D0 *(*Get)(A_823525D0 *self);
+};
+struct A_823525D0 {
+    VtA_823525D0 *vt;
+};
+struct VtB_823525D0 {
+    void *s[15];
+    unsigned char (*f3c)(B_823525D0 *self);
+};
+struct B_823525D0 {
+    VtB_823525D0 *vt;
+};
+struct Got_823525D0 {
+    char pad0[0x48];
+    char m48[0x144 - 0x48];
+    B_823525D0 m144;
+};
+struct Obj_823525D0 {
+    char pad0[8];
+    void *m8;
+    char pad1[0x2c];
+    A_823525D0 *m38;
+};
+struct Param_823525D0 {
+    char pad0[0x434];
+    int m434;
+};
 
-void fn_823525D0(int param_1)
+typedef struct {
+    void *p;
+    void *c;
+} Handle_823525D0;
 
+typedef struct {
+    Obj_823525D0 *p;
+    void *c;
+} Shared_823525D0;
+
+extern void *lbl_83297810;
+extern int lbl_831D1298[];
+
+extern void *fn_82511928(void);
+extern void fn_825138E0(Handle_823525D0 *h, void *src, int flag);
+extern void fn_82522588(Shared_823525D0 *sp, Handle_823525D0 *h);
+extern unsigned char fn_828ACCE8(void *p);
+extern unsigned char fn_828AD740(void *p);
+extern void fn_82350888(Param_823525D0 *p, int v);
+extern int fn_82247000(A_823525D0 *a);
+extern void fn_822471C8(A_823525D0 *a, int v);
+extern void fn_828AAF70(void *p, int v);
+extern void fn_828AB870(void *p, int v);
+extern void fn_822315A0(void *c);
+
+static __forceinline void *GetInst_823525D0(void)
 {
-  int *piVar1;
-  uint uVar3;
-  uchar uVar5;
-  char cVar6;
-  int iVar4;
-  uint uVar2;
-  bool bVar7;
-  int iStack_30;
-  void *pvStack_2c;
-  undefined1 auStack_28 [4];
-  void *pvStack_24;
-  
-  uVar3 = lbl_83297810;
-  if (lbl_83297810 == 0) {
-    uVar3 = fn_82511928();
-  }
-  fn_825138E0(auStack_28,uVar3);
-  fn_82522588(&iStack_30,auStack_28);
-  if (iStack_30 != 0) {
-    uVar5 = fn_828ACCE8(*(int *)(iStack_30 + 8));
-    if (uVar5 != '\0') goto LAB_82352650;
-  }
-  DAT_831d12d0 = 1;
-  fn_82350888(param_1,0x10);
-LAB_82352650:
-  cVar6 = fn_828AD740(*(undefined4 *)(iStack_30 + 8));
-  if (cVar6 != '\0') {
-    uVar5 = fn_828ACCE8(*(int *)(iStack_30 + 8));
-    if (uVar5 != '\0') {
-      if (*(int **)(iStack_30 + 0x38) == (int *)0x0) {
-        cVar6 = '\0';
-      }
-      else {
-        iVar4 = (**(code **)(**(int **)(iStack_30 + 0x38) + 8))();
-        cVar6 = (**(code **)(*(int *)(iVar4 + 0x144) + 0x3c))();
-      }
-      if (cVar6 == '\0') {
-        uVar2 = ZEXT48(*(void **)(iStack_30 + 0x38));
-        if (uVar2 == 0) {
-          bVar7 = false;
-        }
-        else {
-          fn_82247000(*(void **)(iStack_30 + 0x38));
-          bVar7 = uVar2 != 0;
-        }
-        if (bVar7) {
-          if (*(int *)(param_1 + 0x434) == 0) {
-            piVar1 = *(int **)(iStack_30 + 0x38);
-            if (piVar1 != (int *)0x0) {
-              iVar4 = (**(code **)(*piVar1 + 8))(piVar1);
-              fn_828AAF70((void *)(iVar4 + 0x144),'\x01');
-              iVar4 = (**(code **)(*piVar1 + 8))(piVar1);
-              fn_828AB870((void *)(iVar4 + 0x48),0);
-            }
-            *(undefined4 *)(param_1 + 0x434) = 1;
-          }
-        }
-        else {
-          fn_822471C8(*(void **)(iStack_30 + 0x38),'\x01');
-        }
-      }
+    void *p = lbl_83297810;
+    return p ? p : fn_82511928();
+}
+
+static __forceinline unsigned char IsBusy_823525D0(Obj_823525D0 *o)
+{
+    B_823525D0 *b;
+    if (o->m38 == 0)
+        return 0;
+    b = &o->m38->vt->Get(o->m38)->m144;
+    return b->vt->f3c(b);
+}
+
+static __forceinline unsigned char IsReady_823525D0(Obj_823525D0 *o)
+{
+    if (o->m38 == 0)
+        return 0;
+    return fn_82247000(o->m38) != 0;
+}
+
+void fn_823525D0(Param_823525D0 *param_1)
+{
+    Handle_823525D0 h;
+    Shared_823525D0 sp;
+    Obj_823525D0 *o;
+
+    fn_825138E0(&h, GetInst_823525D0(), 1);
+    fn_82522588(&sp, &h);
+    o = sp.p;
+    if (o == 0 || fn_828ACCE8(o->m8) == 0) {
+        lbl_831D1298[14] = 1;
+        fn_82350888(param_1, 0x10);
     }
-  }
-  if (pvStack_2c != (void *)0x0) {
-    fn_822315A0(pvStack_2c);
-  }
-  if (pvStack_24 != (void *)0x0) {
-    fn_822315A0(pvStack_24);
-  }
-  return;
+    if (fn_828AD740(o->m8) != 0 && fn_828ACCE8(o->m8) != 0) {
+        if (!IsBusy_823525D0(o)) {
+            if (!IsReady_823525D0(o)) {
+                fn_822471C8(o->m38, 1);
+            } else if (param_1->m434 == 0) {
+                A_823525D0 *a = o->m38;
+                if (a != 0) {
+                    fn_828AAF70(&a->vt->Get(a)->m144, 1);
+                    fn_828AB870(a->vt->Get(a)->m48, 0);
+                }
+                param_1->m434 = 1;
+            }
+        }
+    }
+    if (sp.c != 0) {
+        fn_822315A0(sp.c);
+    }
+    if (h.c != 0) {
+        fn_822315A0(h.c);
+    }
 }

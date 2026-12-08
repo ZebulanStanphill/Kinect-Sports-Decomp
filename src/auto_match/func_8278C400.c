@@ -1,26 +1,53 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
-extern int fn_8278B4F8();
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+extern unsigned char fn_8278B4F8(unsigned, unsigned);
 
+typedef struct Entry_8278C400 {
+  int next;
+  unsigned hash;
+  unsigned key;
+} Entry_8278C400;
 
-int fn_8278C400(int *param_1,unsigned int *param_2,int param_3)
+typedef struct Table_8278C400 {
+  unsigned count;
+  unsigned mask;
+} Table_8278C400;
 
+int fn_8278C400(Table_8278C400 **ph, unsigned *pk, unsigned idx)
 {
-  char cVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar2 = param_3 * 0xc + *param_1;
-  if ((*(int *)(iVar2 + 8) != -2) && (iVar3 = param_3, *(int *)(iVar2 + 0xc) == param_3)) {
-    while( true ) {
-      if ((*(int *)(iVar2 + 0xc) == param_3) &&
-         (cVar1 = fn_8278B4F8(*(unsigned int *)(iVar2 + 0x10),*param_2), cVar1 != '\0')) {
-        return iVar3;
-      }
-      iVar3 = *(int *)(iVar2 + 8);
-      if (iVar3 == -1) break;
-      iVar2 = iVar3 * 0xc + *param_1;
+  Entry_8278C400 *e = (Entry_8278C400 *)(*ph + 1) + idx;
+  unsigned cur = idx;
+  if (e->next != -2 && e->hash == idx) {
+    for (;;) {
+      if (e->hash == idx && fn_8278B4F8(e->key, *pk) != 0) return cur;
+      cur = e->next;
+      if (cur == 0xffffffff) break;
+      e = (Entry_8278C400 *)(*ph + 1) + cur;
     }
   }
   return -1;
 }
-

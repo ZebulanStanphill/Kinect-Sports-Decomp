@@ -1,115 +1,114 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Format_83039CE0 {
+    unsigned int sampleRate;
+    unsigned int layout; /* channel mask << 14, bits per sample << 8, block shift << 3 */
+} Format_83039CE0;
 
-extern int trapWord();
+typedef struct Stream_83039CE0 {
+    char pad0[0x18];
+    unsigned int position;   /* 0x18 */
+    unsigned int offset;     /* 0x1c */
+    unsigned int pitch;      /* 0x20 */
+    unsigned int played;     /* 0x24 */
+    unsigned int queued;     /* 0x28 */
+    unsigned int loops;      /* 0x2c */
+    unsigned int frameRatio; /* 0x30 */
+    char pad34[0xc];
+    unsigned int pending;   /* 0x40 */
+    float rateScale;        /* 0x44 */
+    float volume;           /* 0x48 */
+    unsigned char format;   /* 0x4c */
+    unsigned char channels; /* 0x4d */
+    unsigned char shift;    /* 0x4e */
+    unsigned char active;   /* 0x4f */
+} Stream_83039CE0;
 
-undefined8 fn_83039CE0(int param_1,uint *param_2,ulonglong param_3)
-
+int fn_83039CE0(Stream_83039CE0 *self, Format_83039CE0 *format, unsigned int rate)
 {
-  uint uVar1;
-  byte bVar2;
-  uint uVar3;
-  
-  trapWord(6,param_3,0);
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0x10000;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  bVar2 = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = 0;
-  *(undefined4 *)(param_1 + 0x2c) = 0;
-  *(undefined1 *)(param_1 + 0x4f) = 1;
-  *(int *)(param_1 + 0x30) = (int)(48000 / (param_3 & 0xffffffff));
-  *(float *)(param_1 + 0x44) = (float)*param_2 / (float)(param_3 & 0xffffffff);
-  for (uVar3 = param_2[1] >> 0xe; uVar3 != 0; uVar3 = uVar3 - 1 & uVar3) {
-    bVar2 = bVar2 + 1;
-  }
-  uVar3 = (uint)bVar2;
-  *(byte *)(param_1 + 0x4d) = bVar2;
-  *(byte *)(param_1 + 0x4e) = (byte)(param_2[1] >> 3) & 0x1f;
-  uVar1 = param_2[1] >> 8 & 0x3f;
-  if (uVar1 == 8) {
-    if (uVar3 - 1 < 6) {
-      if (uVar3 == 2) {
-        *(undefined4 *)(param_1 + 0x40) = 0;
-        *(undefined1 *)(param_1 + 0x4c) = 5;
-        return 1;
-      }
-      if ((uVar3 != 3) && (uVar3 != 4)) {
-        if ((uVar3 != 5) && (uVar3 == 1)) {
-          *(undefined4 *)(param_1 + 0x40) = 0;
-          *(undefined1 *)(param_1 + 0x4c) = 4;
-          return 1;
+    int count = 0;
+    unsigned int mask;
+
+    self->shift = (format->layout >> 3) & 0x1f;
+    self->volume = 0.0f;
+    self->offset = 0;
+    self->position = 0;
+    self->played = 0;
+    self->queued = 0;
+    self->loops = 0;
+    self->active = 1;
+    self->frameRatio = 48000 / rate;
+    self->rateScale = (float)format->sampleRate / (float)rate;
+    for (mask = format->layout >> 14; mask != 0; mask &= mask - 1) {
+        count++;
+    }
+    self->channels = (unsigned char)count;
+    self->pitch = 0x10000;
+    switch ((format->layout >> 8) & 0x3f) {
+    case 32:
+        switch (self->channels) {
+        case 1:
+            self->pending = 0;
+            self->format = 8;
+            return 1;
+        case 2:
+            self->pending = 0;
+            self->format = 9;
+            return 1;
+        case 3:
+        case 4:
+            self->pending = 0;
+            self->format = 10;
+            return 1;
+        case 5:
+        case 6:
+            self->pending = 0;
+            self->format = 11;
+            return 1;
         }
-        *(undefined4 *)(param_1 + 0x40) = 0;
-        *(undefined1 *)(param_1 + 0x4c) = 7;
-        return 1;
-      }
-      *(undefined4 *)(param_1 + 0x40) = 0;
-      *(undefined1 *)(param_1 + 0x4c) = 6;
-      return 1;
-    }
-  }
-  else if (uVar1 == 0x10) {
-    if (uVar3 - 1 < 6) {
-      if (uVar3 == 2) {
-        *(undefined1 *)(param_1 + 0x4c) = 1;
-        *(undefined4 *)(param_1 + 0x40) = 0;
-        return 1;
-      }
-      if ((uVar3 != 3) && (uVar3 != 4)) {
-        if ((uVar3 != 5) && (uVar3 == 1)) {
-          *(undefined1 *)(param_1 + 0x4c) = 0;
-          *(undefined4 *)(param_1 + 0x40) = 0;
-          return 1;
+        break;
+    case 16:
+        switch (self->channels) {
+        case 1:
+            self->format = 0;
+            self->pending = 0;
+            return 1;
+        case 2:
+            self->format = 1;
+            self->pending = 0;
+            return 1;
+        case 3:
+        case 4:
+            self->pending = 0;
+            self->format = 2;
+            return 1;
+        case 5:
+        case 6:
+            self->pending = 0;
+            self->format = 3;
+            return 1;
         }
-        *(undefined4 *)(param_1 + 0x40) = 0;
-        *(undefined1 *)(param_1 + 0x4c) = 3;
-        return 1;
-      }
-      *(undefined4 *)(param_1 + 0x40) = 0;
-      *(undefined1 *)(param_1 + 0x4c) = 2;
-      return 1;
+        break;
+    case 8:
+        switch (self->channels) {
+        case 1:
+            self->pending = 0;
+            self->format = 4;
+            return 1;
+        case 2:
+            self->pending = 0;
+            self->format = 5;
+            return 1;
+        case 3:
+        case 4:
+            self->pending = 0;
+            self->format = 6;
+            return 1;
+        case 5:
+        case 6:
+            self->pending = 0;
+            self->format = 7;
+            return 1;
+        }
+        break;
     }
-  }
-  else if ((uVar1 == 0x20) && (uVar3 - 1 < 6)) {
-    if (uVar3 == 2) {
-      *(undefined4 *)(param_1 + 0x40) = 0;
-      *(undefined1 *)(param_1 + 0x4c) = 9;
-      return 1;
-    }
-    if ((uVar3 != 3) && (uVar3 != 4)) {
-      if ((uVar3 != 5) && (uVar3 == 1)) {
-        *(undefined4 *)(param_1 + 0x40) = 0;
-        *(undefined1 *)(param_1 + 0x4c) = 8;
-        return 1;
-      }
-      *(undefined4 *)(param_1 + 0x40) = 0;
-      *(undefined1 *)(param_1 + 0x4c) = 0xb;
-      return 1;
-    }
-    *(undefined4 *)(param_1 + 0x40) = 0;
-    *(undefined1 *)(param_1 + 0x4c) = 10;
-    return 1;
-  }
-  return 2;
+    return 2;
 }

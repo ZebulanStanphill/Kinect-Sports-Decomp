@@ -1,63 +1,69 @@
-extern int fn_82BFA4D0();
-extern unsigned int lbl_8322FCFC;
-extern unsigned int lbl_8322FD08;
-extern unsigned int lbl_8322FD0C;
-extern unsigned int lbl_8322FD18;
-extern unsigned int lbl_8322FD1C;
-extern unsigned int lbl_8322FD1E;
-extern unsigned int lbl_8322FD20;
-extern unsigned int lbl_8322FD22;
-extern unsigned int lbl_8322FD24;
-extern unsigned int lbl_8322FD26;
-extern unsigned int lbl_8322FD2C;
-extern unsigned int lbl_8322FD30;
-extern unsigned int lbl_8322FD38;
-extern unsigned int lbl_8322FD3C;
-extern unsigned int lbl_8322FD40;
+typedef struct Page_82BFA778 {
+    struct Page_82BFA778 *prev; /* 0x00 */
+    struct Page_82BFA778 *next; /* 0x04 */
+    unsigned short id;          /* 0x08 */
+} Page_82BFA778;
 
+typedef struct Cache_82BFA778 {
+    Page_82BFA778 *prev;  /* 0x00 */
+    Page_82BFA778 *next;  /* 0x04 */
+    char fileSize[0x8];   /* 0x08 */
+    void *file;           /* 0x10 */
+    unsigned short count; /* 0x14 */
+    unsigned short first; /* 0x16 */
+    unsigned short used;  /* 0x18 */
+    unsigned short head;  /* 0x1a */
+    unsigned short tail;  /* 0x1c */
+    unsigned short dirty; /* 0x1e */
+    char pad20[0x4];
+    unsigned short current; /* 0x24 */
+    char pad26[0x1];
+    unsigned char pending; /* 0x27 */
+    unsigned char busy;    /* 0x28 */
+} Cache_82BFA778;
 
-unsigned __int64 fn_82BFA778(void)
+typedef struct Slot_82BFA778 {
+    char pad0[0x4];
+    unsigned short id; /* 0x04 */
+} Slot_82BFA778;
 
+extern Cache_82BFA778 lbl_8322FD08;
+extern Page_82BFA778 lbl_8322FD38;
+extern Slot_82BFA778 lbl_8322FCF8;
+extern unsigned short lbl_8322BCF8[];
+extern char lbl_83231D48[];
+
+extern unsigned int CurlOpenTitleBackingFile(void **file, void *size);
+extern void RtlInitializeCriticalSection(void *lock);
+extern int fn_82BFA4D0(void);
+
+unsigned int fn_82BFA778(void)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned short *puVar3;
-  __int64 lVar4;
-  
-  if (lbl_8322FD18 == 0) {
-    uVar1 = CurlOpenTitleBackingFile(0xffffffff8322fd18,0xffffffff8322fd10);
-    if ((uVar1 & 0xffffffff) == 0) {
-      RtlInitializeCriticalSection(0xffffffff83231d48);
-      lbl_8322FD2C = 0xffff;
-      lbl_8322FD38 = &lbl_8322FD08;
-      lbl_8322FD08 = &lbl_8322FD38;
-      lbl_8322FD0C = &lbl_8322FD38;
-      lbl_8322FD3C = &lbl_8322FD08;
-      lbl_8322FD40 = 0xffff;
-      lbl_8322FCFC = 0xffff;
-      lbl_8322FD30 = 0;
-      iVar2 = fn_82BFA4D0();
-      if (iVar2 == 0) {
-        lbl_8322FD22 = 0xffff;
-        lbl_8322FD24 = 0xffff;
-        lbl_8322FD1C = 0xffe;
-        lbl_8322FD1E = 0;
-        lVar4 = 0xffe;
-        lbl_8322FD20 = 0;
-        lbl_8322FD26 = 0;
-        puVar3 = (unsigned short *)0x8322bcf6;
-        do {
-          puVar3 = puVar3 + 1;
-          *puVar3 = 0xffff;
-          lVar4 = lVar4 + -1;
-        } while (lVar4 != 0);
-      }
-      uVar1 = 0;
-    }
-  }
-  else {
-    uVar1 = 0x8001;
-  }
-  return uVar1;
-}
+    unsigned int result;
+    int i;
+    Cache_82BFA778 *cache = &lbl_8322FD08;
 
+    if (cache->file != 0) {
+        return 0x8001;
+    }
+    result = CurlOpenTitleBackingFile(&cache->file, cache->fileSize);
+    if (result == 0) {
+        RtlInitializeCriticalSection(lbl_83231D48);
+        lbl_8322FD38.next = lbl_8322FD38.prev = (Page_82BFA778 *)cache;
+        cache->next = cache->prev = &lbl_8322FD38;
+        cache->current = 0xffff;
+        lbl_8322FD38.id = lbl_8322FCF8.id = 0xffff;
+        cache->busy = 0;
+        if (fn_82BFA4D0() == 0) {
+            cache->count = 0xffe;
+            cache->used = cache->dirty = 0;
+            cache->tail = cache->head = 0xffff;
+            cache->first = 0;
+            for (i = 0; i < 0xffe; i++) {
+                lbl_8322BCF8[i] = 0xffff;
+            }
+        }
+        result = 0;
+    }
+    return result;
+}

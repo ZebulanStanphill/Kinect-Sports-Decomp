@@ -1,34 +1,63 @@
-extern int fn_8302B6E0();
+typedef struct Node_8302D178 {
+    char pad0[0xc];
+    unsigned char flag;
+    unsigned char padd;
+    unsigned short index;
+} Node_8302D178;
 
+typedef struct List_8302D178 List_8302D178;
 
-void fn_8302D178(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct ListVt_8302D178 {
+    void *f0;
+    void *f4;
+    void *f8;
+    unsigned int (*Count)(List_8302D178 *self);
+} ListVt_8302D178;
 
+struct List_8302D178 {
+    ListVt_8302D178 *vt;
+};
+
+typedef struct Map_8302D178 {
+    int w[0x20];
+} Map_8302D178;
+
+typedef struct State_8302D178 {
+    char pad0[0x88];
+    List_8302D178 *list;
+    Map_8302D178 map;
+    Node_8302D178 *node;
+    char pad110[0x11f - 0x110];
+    unsigned char flags;
+} State_8302D178;
+
+extern Node_8302D178 *fn_8302B6E0(Map_8302D178 *map, unsigned int key);
+
+void fn_8302D178(State_8302D178 *s, Node_8302D178 *src, unsigned int key)
 {
-  char cVar1;
-  int iVar2;
-  int iVar3;
-  short sVar4;
-  
-  if ((*(unsigned char *)(param_1 + 0x11f) & 1) == 0) {
-    iVar2 = fn_8302B6E0(param_1 + 0x8c,param_3);
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 0x10c);
-  }
-  cVar1 = *(char *)(param_2 + 0xc);
-  *(char *)(iVar2 + 0xc) = cVar1;
-  sVar4 = *(short *)(param_2 + 0xe) + -1;
-  if (cVar1 == '\0') {
-    sVar4 = *(short *)(param_2 + 0xe) + 1;
-  }
-  *(short *)(iVar2 + 0xe) = sVar4;
-  iVar3 = (**(int (***)())(**(int **)(param_1 + 0x88) + 0xc))();
-  if ((sVar4 + 1 == iVar3) && ((*(unsigned char *)(param_1 + 0x11f) & 4) == 0)) {
-    *(unsigned short *)(iVar2 + 0xe) = 0xffff;
-  }
-  else if ((sVar4 == 0) && (*(char *)(iVar2 + 0xc) == '\0')) {
-    *(unsigned char *)(iVar2 + 0xc) = 1;
-  }
-  return;
-}
+    Node_8302D178 *node;
+    unsigned char flag;
+    int n;
+    short index;
 
+    if (s->flags & 1) {
+        node = s->node;
+    } else {
+        node = fn_8302B6E0(&s->map, key);
+    }
+    flag = src->flag;
+    node->flag = flag;
+    n = src->index - 1;
+    if (flag == 0) {
+        n = src->index + 1;
+    }
+    { unsigned short *pIndex = &node->index; *pIndex = n; }
+    index = node->index;
+    if (index + 1 == s->list->vt->Count(s->list) && (s->flags & 4) == 0) {
+        node->index = -1;
+        return;
+    }
+    if (index == 0 && node->flag == 0) {
+        node->flag = 1;
+    }
+}

@@ -1,59 +1,78 @@
-#include "xdk/vectorintrinsics.h"
+// Havok: runs the object's query (vtable slot 8) into a local result; on success rotates the
+// result's first vector by the body's rotation (hkVector4::setRotatedDir, inlined) and reports
+// it to the collector. Same as fn_82D4CC40, which calls the out-of-line rotate fn_82CE5110.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D44090(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef struct Rotation_82D44090 {
+    __vector4 col[3];
+} Rotation_82D44090;
+
+typedef struct T_82D44090 {
+    __vector4 normal;       // 0x00
+    float f10;              // 0x10
+    int a14;                // 0x14
+    char pad18[8];
+    unsigned a20;           // 0x20
+    char pad24[0x1c];
+    int a40;                // 0x40
+    char pad44[0xc];
+} T_82D44090;
+typedef struct R_82D44090 {
+    char ok;
+    char pad[15];
+} R_82D44090;
+typedef struct Obj_82D44090 Obj_82D44090;
+typedef struct Vt_82D44090 {
+    char pad[0x20];
+    void (*slot20)(R_82D44090 *, Obj_82D44090 *, int, T_82D44090 *);
+} Vt_82D44090;
+struct Obj_82D44090 {
+    Vt_82D44090 *vt;
+};
+typedef struct Body_82D44090 {
+    int pad[2];
+    Rotation_82D44090 *rotation;    // 0x08
+} Body_82D44090;
+typedef struct Dst_82D44090 Dst_82D44090;
+typedef struct DVt_82D44090 {
+    void (*slot0)(Dst_82D44090 *, Body_82D44090 *, T_82D44090 *);
+} DVt_82D44090;
+struct Dst_82D44090 {
+    DVt_82D44090 *vt;
+    float f4;
+};
+
+static __forceinline void RotatedDir(__vector4 *self, const Rotation_82D44090 *r, const __vector4 *b)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    __vector4 b0 = __vspltw(*b, 0);
+    __vector4 r0 = __vmulfp(r->col[0], b0);
+    __vector4 b1 = __vspltw(*b, 1);
+    __vector4 b2 = __vspltw(*b, 2);
+    __vector4 r1 = __vmaddfp(r->col[1], b1, r0);
+    *self = __vmaddfp(r->col[2], b2, r1);
+}
 
-    r11 = -1;
-    f0 = (double)(*(const float *)(((char *)(r6) + (4))));
-    r10 = 0;
-    *(float *)((stack + (112))) = (float)(f0);
-    r9 = -1;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r10);
-    r30 = r5;
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r9);
-    r5 = r4;
-    r8 = (unsigned int)(*(const unsigned int *)((r3)));
-    r31 = r6;
-    r4 = r3;
-    r6 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (80);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (32))));
-    ctr = r7;
-    r3 = ((unsigned int (*)())ctr)();
-    r6 = (unsigned int)(*(const unsigned char *)((stack + (80))));
-    if (((r6) == (0))) goto L_82D44154;
-    r11 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r9 = 16;
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r7 = 32;
-    r6 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r11);
-    r4 = r30;
-    v11 = __vspltw(v0, 0x0);
-    v9 = *(const __vector4 *)(r10);
-    v10 = __vspltw(v0, 0x1);
-    v12 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    v0 = __vspltw(v0, 0x2);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    r11 = (unsigned int)(*(const unsigned int *)((r8)));
-    r3 = r31;
-    v11 = __vmulfp(v9, v11);
-    ctr = r11;
-    v12 = __vmaddfp(v12, v10, v11);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r6) = v0;
-    r3 = ((unsigned int (*)())ctr)();
-L_82D44154:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+void fn_82D44090(Obj_82D44090 *self, int p2, Body_82D44090 *body, Dst_82D44090 *dst)
+{
+    T_82D44090 t;
+
+    t.f10 = dst->f4;
+    t.a14 = -1;
+    t.a40 = 0;
+    t.a20 = -1;
+    {
+        R_82D44090 r;
+
+        self->vt->slot20(&r, self, p2, &t);
+        if (r.ok != 0) {
+            RotatedDir(&t.normal, body->rotation, &t.normal);
+            dst->vt->slot0(dst, body, &t);
+        }
+    }
 }

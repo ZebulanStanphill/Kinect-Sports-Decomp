@@ -1,95 +1,92 @@
-#include "xdk/vectorintrinsics.h"
+/* Builds the list {"_tired_", "_table_"} and hands it to the object (same shape as
+   func_822EBCD0); then, unless the current name is empty, refreshes it and clears it again when
+   the tracked position has moved further than the threshold from the anchor. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_82230360();
-extern int fn_822BD338();
-extern void fn_822DB5D0();
-extern int fn_822EC058();
-extern double fn_822EC378();
-extern int fn_822EC480();
-extern void fn_822EC698();
-extern unsigned int lbl_82196582[];
-extern float lbl_831CD138;
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-double fn_822EBDA0(unsigned int r3)
+typedef struct { int a, b, c; } V3_822EBDA0;
+typedef struct { char c[32]; } B32_822EBDA0;
+
+typedef struct Body_822EBDA0 {
+    char pad0[0x80];
+    __vector4 position;          /* 0x80 */
+} Body_822EBDA0;
+
+typedef struct Self_822EBDA0 {
+    char pad0[0xc];
+    Body_822EBDA0 *body;         /* 0x0c */
+    char pad10[0x18];
+    B32_822EBDA0 name;           /* 0x28 */
+} Self_822EBDA0;
+
+extern const char lbl_82196582[];
+extern float lbl_831CD138[];
+
+extern void fn_822EC698(V3_822EBDA0 *, B32_822EBDA0 *);
+extern void fn_822EC058(void *, V3_822EBDA0 *);
+extern void fn_822DB5D0(V3_822EBDA0 *);
+extern void fn_82230110(B32_822EBDA0 *, const char *);
+extern void fn_82230300(B32_822EBDA0 *, int, int);
+extern unsigned char fn_822BD338(const B32_822EBDA0 *, const char *);
+extern void fn_822EC378(B32_822EBDA0 *);
+typedef struct Point_822EBDA0 {
+    __vector4 v;
+} Point_822EBDA0;
+
+extern Point_822EBDA0 fn_822EC480(Self_822EBDA0 *);
+extern void fn_82230360(B32_822EBDA0 *, const char *, unsigned int);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = 0;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r31 = r3;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r3 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82230110(r3);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = ((unsigned int)stack) + (80);
-    fn_822EC698(r3, r4);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (144);
-    r3 = (unsigned int)fn_82230110(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (144);
-    r3 = ((unsigned int)stack) + (80);
-    fn_822EC698(r3, r4);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (144);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    r3 = r31;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822EC058(r3, r4, r5);
-    r11 = (unsigned int)&lbl_82196582;
-    r30 = r31 + (40);
-    r29 = (unsigned int)&lbl_82196582;
-    r3 = r30;
-    r4 = r29;
-    r3 = (unsigned int)fn_822BD338(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_822EBED0;
-    r3 = r30;
-    f1 = fn_822EC378(r3);
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_822EC480(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v0 = __vspltisw(0x1);
-    r9 = 128;
-    v11 = __vspltisw(0x0);
-    r8 = (unsigned int)&lbl_831CD138;
-    r7 = ((unsigned int)stack) + (96);
-    v10 = __vcfsx(v0, 0x1);
-    v13 = *(const __vector4 *)(r10);
-    r8 = (unsigned int)&lbl_831CD138;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    v0 = __vsubfp(v13, v0);
-    f0 = (double)(*(const float *)(((char *)(r8) + (24))));
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r7) = v12;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) <= (f0))) goto L_822EBED0;
-    r4 = r29;
-    r5 = 0;
-    r3 = r30;
-    r3 = (unsigned int)fn_82230360(r3, r4, r5);
-L_822EBED0:
-    r3 = ((unsigned int)stack) + (80);
-    fn_822DB5D0(r3);
-    return f1;
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    d = __vmsum3fp(v, v);
+    rsq = __vrsqrtefp(d);
+    mask = __vcmpeqfp(d, zero);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_822EBDA0(Self_822EBDA0 *self)
+{
+    V3_822EBDA0 v;
+    B32_822EBDA0 a, b;
+    __vector4 p;
+
+    v.a = 0; v.b = 0; v.c = 0;
+    fn_82230110(&a, "_tired_");
+    fn_822EC698(&v, &a);
+    fn_82230300(&a, 1, 0);
+    fn_82230110(&b, "_table_");
+    fn_822EC698(&v, &b);
+    fn_82230300(&b, 1, 0);
+    fn_822EC058(self, &v);
+    if (!fn_822BD338(&self->name, lbl_82196582)) {
+        fn_822EC378(&self->name);
+        p = fn_822EC480(self).v;
+        p = Length3(__vsubfp(p, self->body->position));
+        if (p.vector4_f32[0] > lbl_831CD138[6]) {
+            fn_82230360(&self->name, lbl_82196582, 0);
+        }
+    }
+    fn_822DB5D0(&v);
 }

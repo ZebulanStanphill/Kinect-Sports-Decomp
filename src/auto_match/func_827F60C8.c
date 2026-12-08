@@ -1,39 +1,56 @@
-extern unsigned int *auStack_280;
-extern unsigned int *auStack_290;
-extern unsigned int *auStack_34;
-extern int fn_827F9C90();
-extern int fn_827FEAF8();
-extern int fn_827FECF0();
-extern int fn_827FF330();
+typedef struct Item_827F60C8 {
+    char data[0x10];
+} Item_827F60C8;
 
+typedef struct Contact_827F60C8 {
+    int unk0;
+    unsigned int index; /* 0x4 */
+    int unk8;
+} Contact_827F60C8;
 
-void fn_827F60C8(int param_1)
+typedef struct Shape_827F60C8 {
+    char pad0[0x20];
+    Item_827F60C8 *items; /* 0x20 */
+} Shape_827F60C8;
 
+struct Handler_827F60C8;
+typedef struct HandlerVt_827F60C8 {
+    void *unk0;
+    void (*handle)(struct Handler_827F60C8 *self, Shape_827F60C8 **shape, Contact_827F60C8 *contact,
+                   Item_827F60C8 *item);
+} HandlerVt_827F60C8;
+typedef struct Handler_827F60C8 {
+    HandlerVt_827F60C8 *vt;
+} Handler_827F60C8;
+
+typedef struct Obj_827F60C8 {
+    char pad0[0x20];
+    Handler_827F60C8 *handler; /* 0x20 */
+    char state[0xa4];          /* 0x24 */
+    char unkc8[0x5c];          /* 0xc8 */
+    Shape_827F60C8 *shape;     /* 0x124 */
+} Obj_827F60C8;
+
+void fn_827F9C90(void *state);
+void fn_827FF330(void *state);
+void fn_827FECF0(Shape_827F60C8 **shape, void *arg);
+void fn_827FEAF8(Shape_827F60C8 **shape, Contact_827F60C8 *contacts, int *count);
+
+void fn_827F60C8(Obj_827F60C8 *self)
 {
-  int *piVar1;
-  unsigned char *puVar2;
-  __int64 lVar3;
-  unsigned char auStack_290 [16];
-  unsigned char auStack_280 [524];
-  unsigned char auStack_34 [52];
-  
-  fn_827F9C90(param_1 + 0x24);
-  fn_827FF330(param_1 + 0x24);
-  piVar1 = (int *)(param_1 + 0x124);
-  if (*(int *)(param_1 + 0x124) != 0) {
-    fn_827FECF0(piVar1,param_1 + 200);
-    fn_827FEAF8(piVar1,auStack_280,auStack_290);
-    lVar3 = 0x31;
-    puVar2 = auStack_34;
-    do {
-      (**(int (***)())(**(int **)(param_1 + 0x20) + 4))
-                (*(int **)(param_1 + 0x20),piVar1,puVar2,
-                 ((unsigned __int64)*(unsigned int *)(puVar2 + 4) & 0xfffffff) * 0x10 +
-                 (unsigned __int64)*(unsigned int *)(*piVar1 + 0x20));
-      lVar3 = lVar3 + -1;
-      puVar2 = puVar2 + -0xc;
-    } while (-1 < lVar3);
-  }
-  return;
+    fn_827F9C90(self->state);
+    fn_827FF330(self->state);
+    if (self->shape != 0) {
+        Shape_827F60C8 **shape = &self->shape;
+        Contact_827F60C8 contacts[50];
+        int count;
+        int i;
+        fn_827FECF0(shape, self->unkc8);
+        count = 50;
+        fn_827FEAF8(shape, contacts, &count);
+        for (i = count - 1; i >= 0; i--) {
+            Contact_827F60C8 *c = &contacts[i];
+            self->handler->vt->handle(self->handler, shape, c, &(*shape)->items[c->index]);
+        }
+    }
 }
-

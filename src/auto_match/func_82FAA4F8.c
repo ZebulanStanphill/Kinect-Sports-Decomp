@@ -1,87 +1,112 @@
-extern unsigned int *auStack_50;
-extern int fn_82FA7848();
-extern int fn_82FA8948();
-extern int fn_82FA8A88();
-extern int fn_82FA8F30();
-extern int fn_82FA9208();
-extern int fn_82FA9DC8();
-extern unsigned int lbl_83264230;
+typedef struct Res_82FAA4F8 {
+    char pad[0xc];
+    int length;
+    int handle;
+    unsigned int flags;
+} Res_82FAA4F8;
 
+typedef struct Event_82FAA4F8 {
+    int time;
+    int kind;
+    Res_82FAA4F8 *res;
+} Event_82FAA4F8;
 
-void fn_82FAA4F8(int param_1,__int64 param_2,__int64 param_3)
+typedef struct EventVec_82FAA4F8 {
+    Event_82FAA4F8 *first;
+    Event_82FAA4F8 *last;
+    unsigned int cap;
+} EventVec_82FAA4F8;
 
+typedef struct Queue_82FAA4F8 {
+    char pad[0x14];
+    EventVec_82FAA4F8 events;
+    int start;
+    int request[3];
+    unsigned short busy;
+    unsigned short state;
+    int stop;
+    int stopRequest[2];
+    int voice;
+} Queue_82FAA4F8;
+
+extern void fn_82FA7848(void *, Res_82FAA4F8 *, int);
+extern void fn_82FA8948(int, int *, int);
+extern void fn_82FA8A88(int, int *, int);
+extern void fn_82FA8F30(int, int *, int);
+extern void fn_82FA9208(unsigned int);
+extern void fn_82FA9DC8(Queue_82FAA4F8 *, int);
+extern void *lbl_83264230;
+
+static void Erase_82FAA4F8(EventVec_82FAA4F8 *v, Event_82FAA4F8 *e)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int auStack_50 [20];
-  
-  iVar3 = (int)param_3;
-  if (*(int *)(param_1 + 0x40) != 0) {
-    lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x20) + param_2;
-    if ((-1 < lVar2) && ((int)lVar2 < iVar3)) {
-      if (*(short *)(param_1 + 0x30) == 0) {
-        fn_82FA8948(*(int *)(param_1 + 0x40),param_1 + 0x24);
-      }
-      else {
-        *(unsigned short *)(param_1 + 0x32) = *(unsigned short *)(param_1 + 0x32) | 0x8000;
-      }
+    if ((unsigned int)(v->last - v->first) > 1) {
+        *e = v->last[-1];
     }
-    lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x34) + param_2;
-    if ((-1 < lVar2) && ((int)lVar2 < iVar3)) {
-      fn_82FA8A88(*(unsigned int *)(param_1 + 0x40),param_1 + 0x38);
-    }
-  }
-  piVar4 = *(int **)(param_1 + 0x14);
-  if (piVar4 != *(int **)(param_1 + 0x18)) {
-    do {
-      if (*piVar4 + (int)param_2 < iVar3) {
-        if (piVar4[1] == 0) {
-          auStack_50[0] = 0;
-          iVar1 = *(int *)(piVar4[2] + 0x10);
-          if ((*(unsigned int *)(piVar4[2] + 0x14) & 0x80000000) == 0) {
-            fn_82FA8F30(iVar1,auStack_50);
-            iVar1 = piVar4[2];
-            *piVar4 = *(int *)(iVar1 + 0xc) + *piVar4;
-            *(unsigned int *)(iVar1 + 0x14) = *(unsigned int *)(iVar1 + 0x14) | 0x80000000;
-            goto LAB_82faa6bc;
-          }
-          if (iVar1 != 0) {
-            fn_82FA8A88(iVar1,auStack_50);
-            iVar1 = *(int *)(piVar4[2] + 0x10);
-            *(unsigned int *)(piVar4[2] + 0x10) = 0;
-            if (iVar1 != 0) {
-              fn_82FA9208();
-            }
-          }
-          *(unsigned int *)(piVar4[2] + 0x14) = *(unsigned int *)(piVar4[2] + 0x14) & 0x7fffffff;
-          iVar1 = *(int *)(param_1 + 0x18);
-          if (1 < (unsigned int)((iVar1 - *(int *)(param_1 + 0x14)) / 0xc)) {
-            *piVar4 = *(int *)(iVar1 + -0xc);
-            piVar4[1] = *(int *)(iVar1 + -8);
-            piVar4[2] = *(int *)(iVar1 + -4);
-          }
-LAB_82faa684:
-          *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + -0xc;
-        }
-        else if (piVar4[1] == 1) {
-          fn_82FA7848(lbl_83264230,piVar4[2]);
-          iVar1 = *(int *)(param_1 + 0x18);
-          if ((unsigned int)((iVar1 - *(int *)(param_1 + 0x14)) / 0xc) < 2) goto LAB_82faa684;
-          *piVar4 = *(int *)(iVar1 + -0xc);
-          piVar4[1] = *(int *)(iVar1 + -8);
-          piVar4[2] = *(int *)(iVar1 + -4);
-          *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + -0xc;
-        }
-      }
-      else {
-LAB_82faa6bc:
-        piVar4 = piVar4 + 3;
-      }
-    } while (piVar4 != *(int **)(param_1 + 0x18));
-  }
-  fn_82FA9DC8(param_1,param_3 - param_2);
-  return;
+    v->last = v->last - 1;
 }
 
+void fn_82FAA4F8(Queue_82FAA4F8 *self, int from, int to)
+{
+    Event_82FAA4F8 *e;
+    int t;
+
+    if (self->voice != 0) {
+        t = self->start + from;
+        if (t >= 0 && t < to) {
+            if (self->busy == 0) {
+                fn_82FA8948(self->voice, self->request, t);
+            } else {
+                self->state |= 0x8000;
+            }
+        }
+        t = self->stop + from;
+        if (t >= 0 && t < to) {
+            fn_82FA8A88(self->voice, self->stopRequest, t);
+        }
+    }
+    e = self->events.first;
+    if (e != self->events.last) {
+        do {
+            t = e->time + from;
+            if (t < to) {
+                switch (e->kind) {
+                case 0: {
+                    int req;
+                    Res_82FAA4F8 *res;
+                    req = 0;
+                    res = e->res;
+                    if (res->flags & 0x80000000) {
+                        if (res->handle != 0) {
+                            unsigned int old;
+                            fn_82FA8A88(res->handle, &req, t);
+                            old = e->res->handle;
+                            e->res->handle = 0;
+                            if (old != 0) {
+                                fn_82FA9208(old);
+                            }
+                            e->res->flags &= 0x7fffffff;
+                            Erase_82FAA4F8(&self->events, e);
+                        } else {
+                            e->res->flags &= 0x7fffffff;
+                            Erase_82FAA4F8(&self->events, e);
+                        }
+                    } else {
+                        fn_82FA8F30(res->handle, &req, t);
+                        e->time += e->res->length;
+                        e->res->flags |= 0x80000000;
+                        e = e + 1;
+                    }
+                    break;
+                }
+                case 1:
+                    fn_82FA7848(lbl_83264230, e->res, t);
+                    Erase_82FAA4F8(&self->events, e);
+                    break;
+                }
+            } else {
+                e = e + 1;
+            }
+        } while (e != self->events.last);
+    }
+    fn_82FA9DC8(self, to - from);
+}

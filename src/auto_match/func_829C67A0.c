@@ -1,39 +1,31 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 { float vector4_f32[4]; } __vector4;
 
-extern int XamNuiCameraTiltGetStatus();
-extern __vector4 fn_829C5C78();
-extern unsigned int lbl_83214DB0[];
+typedef struct Camera_829C67A0 {
+    unsigned char pad0[0x150];
+    unsigned int size;          /* 0x150 */
+    unsigned int magic;         /* 0x154 */
+    unsigned char pad158[0x18];
+    int tilt[3];                /* 0x170 */
+    unsigned char rest[0x200 - 0x17c];
+} Camera_829C67A0;
 
-__vector4 fn_829C67A0(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+extern Camera_829C67A0 lbl_83214DB0;
+extern long XamNuiCameraTiltGetStatus(void *status);
+extern __vector4 fn_829C5C78(int *v);
+
+long fn_829C67A0(__vector4 *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v1;
+    long hr;
 
-    r11 = (unsigned int)&lbl_83214DB0;
-    r31 = r3;
-    r30 = (unsigned int)&lbl_83214DB0;
-    r11 = 0x58740000u;
-    r10 = 80;
-    r11 = r11 | 0x5373u;
-    *(float *)((r31)) = (float)(f0);
-    r3 = r30 + (336);
-    *(float *)(((char *)(r31) + (4))) = (float)(f13);
-    *(float *)(((char *)(r31) + (8))) = (float)(f0);
-    *(float *)(((char *)(r31) + (12))) = (float)(f0);
-    *(unsigned int *)(((char *)(r30) + (340))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (336))) = (unsigned int)(r10);
-    r3 = (unsigned int)XamNuiCameraTiltGetStatus(r3);
-    r4 = r3;
-    if (((int)(r3) < (int)(0))) goto L_829C6814;
-    r3 = r30 + (368);
-    v1 = fn_829C5C78(r3);
-    *(__vector4 *)(r31) = v1;
-L_829C6814:
-    r3 = r4;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    out->vector4_f32[0] = 0.0f;
+    out->vector4_f32[1] = 1.0f;
+    out->vector4_f32[2] = 0.0f;
+    out->vector4_f32[3] = 0.0f;
+    lbl_83214DB0.magic = 0x58745373;
+    lbl_83214DB0.size = 0x50;
+    hr = XamNuiCameraTiltGetStatus(&lbl_83214DB0.size);
+    if (hr >= 0) {
+        *out = fn_829C5C78(lbl_83214DB0.tilt);
+    }
+    return hr;
 }

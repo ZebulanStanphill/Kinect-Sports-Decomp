@@ -1,90 +1,140 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82AA6648();
-extern int fn_82AA66A8();
-extern int fn_82ABE250();
-extern int fn_82AD35E8();
-extern int fn_82AD6090();
-extern int fn_82B4A218();
-extern int fn_82B4BAA8();
-extern int fn_82B85298();
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+typedef struct Link_82B42A78 {
+    unsigned int previous; /* 0x00 */
+    unsigned int next;     /* 0x04 */
+} Link_82B42A78;
 
+typedef struct QueueBlock_82B42A78 {
+    Link_82B42A78 link;
+    unsigned int size;       /* 0x08 */
+    unsigned int capacity;   /* 0x0c */
+    unsigned int entries[1]; /* 0x10, trailing storage */
+} QueueBlock_82B42A78;
 
-void fn_82B42A78(unsigned __int64 param_1,unsigned int param_2,unsigned __int64 param_3,int param_4)
+typedef struct Binding_82B42A78 {
+    unsigned int node; /* 0x00 */
+    char pad04[4];
+    struct Binding_82B42A78 *next; /* 0x08 */
+} Binding_82B42A78;
 
+typedef struct Material_82B42A78 {
+    char pad00[0xc];
+    Binding_82B42A78 *bindings; /* 0x0c */
+    char pad10[0x20];
+    unsigned int flags;               /* 0x30 */
+    struct Material_82B42A78 *parent; /* 0x34 */
+} Material_82B42A78;
+
+typedef struct Edge_82B42A78 {
+    char pad00[4];
+    Material_82B42A78 *material; /* 0x04 */
+    char pad08[4];
+    struct Edge_82B42A78 *next; /* 0x0c */
+} Edge_82B42A78;
+
+typedef struct Node_82B42A78 {
+    char pad00[8];
+    Edge_82B42A78 *edges; /* 0x08 */
+    char pad0c[0xc];
+    char data[4]; /* 0x18 */
+} Node_82B42A78;
+
+typedef struct Pair_82B42A78 {
+    unsigned int handle;
+    unsigned int flags;
+} Pair_82B42A78;
+
+extern void fn_82AA6648(void *context, void *memory, unsigned int size);
+extern __declspec(noreturn) void fn_82AA66A8(void *context, unsigned int error);
+extern void *fn_82ABE250(void *context, unsigned int amount, int group);
+extern unsigned int fn_82AD35E8(void *context, unsigned int node, void *list, void *left, void *right);
+extern QueueBlock_82B42A78 *fn_82AD6090(Link_82B42A78 *queue, unsigned int count);
+extern Pair_82B42A78 *fn_82B4A218(unsigned int node, unsigned int slot, void *context);
+extern void *fn_82B4BAA8(void *context, Pair_82B42A78 *ref);
+extern Pair_82B42A78 *fn_82B85298(Pair_82B42A78 *out, void *context, unsigned int node, unsigned int slot,
+                                  int index);
+
+void fn_82B42A78(void *context, unsigned int node, unsigned int slot, int index)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar6;
-  unsigned __int64 uVar5;
-  int iVar7;
-  unsigned int *puVar8;
-  unsigned int uVar9;
-  int iVar10;
-  struct { unsigned int first; unsigned int second; } stack_pair_60;
+    Link_82B42A78 *queue = fn_82ABE250(context, sizeof(*queue), 6);
+    unsigned int *tail = &queue->next;
+    queue->next = (unsigned int)queue | 1;
+    queue->previous = (unsigned int)tail | 1;
 
-  
-  puVar6 = (unsigned int *)fn_82ABE250(param_1,8,6);
-  puVar4 = puVar6 + 1;
-  puVar6[1] = (unsigned int)puVar6 | 1;
-  *puVar6 = (unsigned int)puVar4 | 1;
-  do {
-    for (iVar1 = *(int *)(param_2 + 8); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0xc)) {
-      iVar10 = *(int *)(iVar1 + 4);
-      puVar2 = *(unsigned int **)(iVar10 + 0xc);
-      while( true ) {
-        if (puVar2 == (unsigned int *)0x0) goto LAB_82b42c58;
-        uVar9 = *puVar2;
-        if (uVar9 != param_2) break;
-        puVar2 = (unsigned int *)puVar2[2];
-      }
-      if (uVar9 == 0) {
-LAB_82b42c58:
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0x12c0);
-      }
-      fn_82B85298(&stack_pair_60.first,param_1,uVar9,param_3,param_4);
-      uVar5 = fn_82B4BAA8(param_1,&stack_pair_60.first);
-      stack_pair_60.first = fn_82AD35E8(param_1,uVar9,uVar9 + 0x18,uVar5,uVar5);
-      stack_pair_60.second = stack_pair_60.second & 0x10000 | 1;
-      iVar7 = fn_82B4A218(uVar9,param_3,param_1);
-      *(unsigned __int64 *)(iVar7 + param_4 * 8) = CONCAT44(stack_pair_60.first,stack_pair_60.second);
-      do {
-        if ((*(unsigned int *)(iVar10 + 0x30) >> 0x13 & 1) != 0) break;
-        iVar10 = *(int *)(iVar10 + 0x34);
-      } while (iVar10 != 0);
-      if (iVar10 != 0) {
-        if ((*puVar4 & 1) == 0) {
-          uVar9 = *puVar6 & 0xfffffffe;
-          iVar7 = uVar9 - 4;
-          if ((iVar7 == 0) || (*(unsigned int *)(uVar9 + 8) < *(int *)(uVar9 + 4) + 1U)) goto LAB_82b42bb0;
+    for (;;) {
+        Edge_82B42A78 *edge = ((Node_82B42A78 *)node)->edges;
+        QueueBlock_82B42A78 *block;
+        unsigned int tagged;
+        unsigned int count;
+        unsigned int item;
+        for (;;) {
+            Material_82B42A78 *material;
+            Binding_82B42A78 *binding;
+            unsigned int neighbor;
+            Pair_82B42A78 ref;
+            Pair_82B42A78 *table;
+            void *value;
+            if (edge == 0)
+                break;
+            material = edge->material;
+            binding = material->bindings;
+            for (;;) {
+                if (binding == 0)
+                    goto invalid;
+                neighbor = binding->node;
+                if (neighbor != node)
+                    break;
+                binding = binding->next;
+            }
+            if (neighbor == 0)
+                goto invalid;
+            fn_82B85298(&ref, context, neighbor, slot, index);
+            value = fn_82B4BAA8(context, &ref);
+            ref.handle = fn_82AD35E8(context, neighbor, ((Node_82B42A78 *)neighbor)->data, value, value);
+            ref.flags = (ref.flags & 0x10000) | 1;
+            table = fn_82B4A218(neighbor, slot, context);
+            table[index] = ref;
+
+            {
+                Material_82B42A78 *ancestor = material;
+                do {
+                    if ((unsigned char)((ancestor->flags >> 19) & 1))
+                        break;
+                    ancestor = ancestor->parent;
+                } while (ancestor != 0);
+                if (ancestor != 0) {
+                    if (*tail & 1) {
+                        block = fn_82AD6090(queue, 1);
+                    } else {
+                        block = (QueueBlock_82B42A78 *)((queue->previous & ~1u) - 4);
+                        if (block == 0 || block->size + 1 > block->capacity)
+                            block = fn_82AD6090(queue, 1);
+                    }
+                    count = block->size;
+                    block->size = count + 1;
+                    block->entries[count] = (unsigned int)ancestor;
+                }
+            }
+            edge = edge->next;
         }
-        else {
-LAB_82b42bb0:
-          iVar7 = fn_82AD6090(puVar6,1);
+
+        tagged = *tail;
+        if ((tagged & 1) || tagged == 0)
+            break;
+
+        block = (QueueBlock_82B42A78 *)((queue->previous & ~1u) - 4);
+        count = block->size;
+        item = block->entries[count - 1];
+        block->size = --count;
+        if (count == 0) {
+            Link_82B42A78 *link = (Link_82B42A78 *)((unsigned int)block & ~1u);
+            *(unsigned int *)(link->next & ~1u) = link->previous;
+            *(unsigned int *)(link->previous & ~1u) = link->next;
+            fn_82AA6648(queue, block, (block->capacity + 4) * 4);
         }
-        iVar3 = *(int *)(iVar7 + 8);
-        *(int *)(iVar7 + 8) = iVar3 + 1;
-        *(int *)((iVar3 + 4) * 4 + iVar7) = iVar10;
-      }
+        node = item;
     }
-    if (((*puVar4 & 1) != 0) || (*puVar4 == 0)) {
-      return;
-    }
-    puVar2 = (unsigned int *)(*puVar6 & 0xfffffffe);
-    puVar8 = puVar2 + -1;
-    uVar9 = puVar2[1] - 1;
-    param_2 = puVar8[puVar2[1] + 3];
-    puVar2[1] = uVar9;
-    if (uVar9 == 0) {
-      *(unsigned int *)(*puVar2 & 0xfffffffe) = *puVar8;
-      *(unsigned int *)(*puVar8 & 0xfffffffe) = *puVar2;
-      fn_82AA6648(puVar6,puVar8,((unsigned __int64)puVar2[2] + 4 & 0x3fffffff) << 2);
-    }
-  } while( true );
+    return;
+
+invalid:
+    fn_82AA66A8(context, 0x12c0);
 }
-

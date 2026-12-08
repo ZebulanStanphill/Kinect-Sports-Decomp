@@ -1,116 +1,103 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Peer_8251AF48 {
+    char pad0[0x9c];
+    unsigned char connected; /* 0x9C */
+    unsigned char local;     /* 0x9D */
+    unsigned char pending;   /* 0x9E */
+} Peer_8251AF48;
 
-extern int fn_828B62F0();
-extern void fn_828B6380();
-extern int fn_828B6458();
-extern int fn_828B6720();
-extern void fn_828B6758();
-extern void fn_828B6768();
-extern int fn_828B7DC0();
-extern unsigned char fn_828B8F48();
-extern unsigned char fn_828B8F90();
-extern int fn_828C3D70();
-extern unsigned int fn_828C4360();
+typedef struct PeerRef_8251AF48 {
+    Peer_8251AF48 *peer;
+    void *counter;
+} PeerRef_8251AF48;
 
-void fn_8251AF48(int param_1)
+typedef struct Session_8251AF48 Session_8251AF48;
 
+typedef struct SessionRef_8251AF48 {
+    Session_8251AF48 *session;
+} SessionRef_8251AF48;
+
+typedef struct Owner_8251AF48 {
+    char pad0[8];
+    void *session; /* 0x08 */
+} Owner_8251AF48;
+
+typedef struct Match_8251AF48 {
+    char pad0[4];
+    Owner_8251AF48 *owner; /* 0x04 */
+    char pad8[4];
+    int result; /* 0x0C */
+    int mode;   /* 0x10 */
+    char pad14[0x3c];
+    unsigned int phase; /* 0x50 */
+    int state;          /* 0x54 */
+} Match_8251AF48;
+
+extern void fn_828C3D70(SessionRef_8251AF48 *ref, void *session);
+extern unsigned char fn_828B62F0(SessionRef_8251AF48 *ref);
+extern Session_8251AF48 *fn_828C4360(SessionRef_8251AF48 *ref);
+extern unsigned char fn_828B6458(Session_8251AF48 *session);
+extern PeerRef_8251AF48 **fn_828B6758(PeerRef_8251AF48 **out, Session_8251AF48 *session);
+extern PeerRef_8251AF48 **fn_828B6768(PeerRef_8251AF48 **out, Session_8251AF48 *session);
+extern PeerRef_8251AF48 **fn_828B7DC0(PeerRef_8251AF48 **out, Session_8251AF48 *session,
+                                      PeerRef_8251AF48 **where);
+extern unsigned char fn_828B8F48(Peer_8251AF48 *peer);
+extern unsigned char fn_828B8F90(Peer_8251AF48 *peer);
+extern void *fn_828B6720(Session_8251AF48 *session);
+extern void fn_828B6380(SessionRef_8251AF48 *ref);
+
+void fn_8251AF48(Match_8251AF48 *self)
 {
-  bool bVar1;
-  uint uVar2;
-  void *pvVar3;
-  undefined1 *puVar4;
-  undefined4 *puVar5;
-  uchar uVar7;
-  int iVar6;
-  undefined4 uVar8;
-  int *piStack_30;
-  undefined1 auStack_2c [4];
-  undefined4 uStack_28;
-  undefined1 auStack_24 [4];
-  undefined1 auStack_20 [8];
-  
-  fn_828C3D70(auStack_2c,*(undefined4 *)(*(int *)(param_1 + 4) + 8));
-  uVar2 = fn_828B62F0(auStack_2c);
-  if ((uVar2 & 0xff) == 0) {
-    if (*(int *)(param_1 + 0x10) != 0) {
-      if (*(int *)(param_1 + 0x50) != 2) {
-        *(undefined4 *)(param_1 + 0xc) = 5;
-        *(undefined4 *)(param_1 + 0x54) = 2;
-      }
-      goto LAB_8251b098;
-    }
-LAB_8251b090:
-    uVar8 = 4;
-  }
-  else {
-    pvVar3 = (void *)fn_828C4360(auStack_2c);
-    uVar2 = fn_828B6458(pvVar3);
-    if ((uVar2 & 0xff) == 0) goto LAB_8251b098;
-    if (*(int *)(param_1 + 0x10) == 2) {
-      uVar8 = 1;
-    }
-    else {
-      bVar1 = true;
-      uVar2 = fn_828C4360(auStack_2c);
-      fn_828B6758(&piStack_30,uVar2);
-      while( true ) {
-        uVar2 = fn_828C4360(auStack_2c);
-        puVar5 = &uStack_28;
-        fn_828B6768(puVar5,uVar2);
-        if (piStack_30 == (int *)*puVar5) break;
-        iVar6 = *piStack_30;
-        if (*(char *)(iVar6 + 0x9c) == '\0') {
-          if (*(char *)(iVar6 + 0x9e) == '\0') {
-            bVar1 = false;
-            break;
-          }
-LAB_8251b0bc:
-          piStack_30 = piStack_30 + 2;
+    SessionRef_8251AF48 session;
+    PeerRef_8251AF48 *it;
+    PeerRef_8251AF48 *end;
+    PeerRef_8251AF48 *next;
+    PeerRef_8251AF48 *rest;
+    Peer_8251AF48 *peer;
+    unsigned char ready;
+
+    fn_828C3D70(&session, self->owner->session);
+    if (fn_828B62F0(&session) == 0) {
+        if (self->mode != 0) {
+            if (self->phase != 2) {
+                self->result = 5;
+                self->state = 2;
+            }
+        } else {
+            self->state = 4;
         }
-        else {
-          if (*(char *)(iVar6 + 0x9d) == '\0') {
-            uVar2 = fn_828C4360(auStack_2c);
-            puVar4 = auStack_24;
-          }
-          else {
-            uVar7 = fn_828B8F48(iVar6);
-            if ((uVar7 != '\0') && (uVar7 = fn_828B8F90(*piStack_30), uVar7 != '\0'))
-            goto LAB_8251b0bc;
-            uVar2 = fn_828C4360(auStack_2c);
-            puVar4 = auStack_20;
-          }
-          puVar5 = (undefined4 *)fn_828B7DC0(puVar4,uVar2,&piStack_30);
-          piStack_30 = (int *)*puVar5;
+    } else {
+        if (fn_828B6458(fn_828C4360(&session)) == 0) {
+        } else if (self->mode == 2) {
+            self->state = 1;
+        } else {
+            ready = 1;
+            fn_828B6758(&it, fn_828C4360(&session));
+            while (it != *fn_828B6768(&end, fn_828C4360(&session))) {
+                peer = it->peer;
+                if (peer->connected != 0) {
+                    if (peer->local == 0) {
+                        it = *fn_828B7DC0(&next, fn_828C4360(&session), &it);
+                    } else if (fn_828B8F48(peer) != 0 && fn_828B8F90(it->peer) != 0) {
+                        it++;
+                    } else {
+                        it = *fn_828B7DC0(&rest, fn_828C4360(&session), &it);
+                    }
+                } else {
+                    if (peer->pending == 0) {
+                        ready = 0;
+                        break;
+                    }
+                    it++;
+                }
+            }
+            if (ready != 0) {
+                if (fn_828B6720(fn_828C4360(&session)) != 0) {
+                    self->state = 5;
+                } else {
+                    self->state = 4;
+                }
+            }
         }
-      }
-      if (!bVar1) goto LAB_8251b098;
-      uVar2 = fn_828C4360(auStack_2c);
-      iVar6 = fn_828B6720(uVar2);
-      uVar8 = 5;
-      if (iVar6 == 0) goto LAB_8251b090;
     }
-  }
-  *(undefined4 *)(param_1 + 0x54) = uVar8;
-LAB_8251b098:
-  fn_828B6380(auStack_2c);
-  return;
+    fn_828B6380(&session);
 }

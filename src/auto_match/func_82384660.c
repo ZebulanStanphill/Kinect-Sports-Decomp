@@ -1,62 +1,60 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_30;
-extern int fn_82535298();
-extern int fn_82536070();
-extern int fn_82536288();
-extern int fn_8255AEF0();
-extern unsigned int lbl_821B3ED0;
-extern unsigned int lbl_821B3F50;
+typedef struct Bank_82384660 {
+    unsigned char pad0[0x81c];
+    int state;
+    unsigned char pad820[0x84c - 0x820];
+    void *listener;
+} Bank_82384660;
 
+typedef struct Score_82384660 {
+    Bank_82384660 *bank;
+    int pad4;
+    int cue;
+    int key;
+    int serviceChange;
+    int matchPoint;
+    unsigned int score1;
+    unsigned int score2;
+} Score_82384660;
 
-void fn_82384660(unsigned int *param_1)
+extern const char *lbl_821B3ED0[];
+extern const char *lbl_821B3F50[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
 
+extern int fn_8255AEF0(int *state, int *key);
+extern void fn_82536070(const char *group, const char *value);
+extern int fn_82535298(int *handle, void *listener, void *position, void *velocity);
+extern void fn_82536288(int *handle);
+
+void fn_82384660(Score_82384660 *self)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int uVar8;
-  unsigned __int64 uVar7;
-  unsigned int auStack_30 [12];
-  
-  iVar3 = fn_8255AEF0((unsigned __int64)*param_1 + 0x81c,param_1 + 3);
-  if ((iVar3 != 0) && ((uVar1 = param_1[6], uVar1 < 0x1f || (param_1[7] < 0x1f)))) {
-    uVar6 = uVar1;
-    if (0x1d < (int)uVar1) {
-      uVar6 = 0x1e;
-    }
-    uVar2 = param_1[7];
-    uVar8 = uVar2;
-    if (0x1d < (int)uVar2) {
-      uVar8 = 0x1e;
-    }
-    if (uVar1 == uVar2) {
-      fn_82536070(0xffffffff821b3fcc,(&lbl_821B3F50)[uVar6]);
-      uVar4 = 0xffffffff821b3d30;
-    }
-    else {
-      fn_82536070(0xffffffff821b3fcc,(&lbl_821B3ED0)[uVar6]);
-      uVar4 = ZEXT48((&lbl_821B3ED0)[uVar8]);
-    }
-    fn_82536070(0xffffffff821b3fe8,uVar4);
-    uVar7 = 0xffffffff821b4008;
-    uVar5 = uVar7;
-    if (param_1[4] != 0) {
-      uVar5 = 0xffffffff821b4004;
-    }
-    fn_82536070(0xffffffff821b4010,uVar5);
-    if (param_1[5] != 0) {
-      uVar7 = 0xffffffff821b4030;
-    }
-    fn_82536070(0xffffffff821b4038,uVar7);
-    auStack_30[0] = param_1[2];
-    auStack_30[0] =
-         fn_82535298(auStack_30,*(unsigned int *)(*param_1 + 0x84c),0xffffffff83296bc0,
-                           0xffffffff83296bd0);
-    fn_82536288(auStack_30);
-  }
-  return;
-}
+    unsigned int score1;
+    unsigned int score2;
+    int index1;
+    int index2;
+    const char *second;
+    const char *point;
+    int handle;
 
+    if (fn_8255AEF0(&self->bank->state, &self->key) == 0)
+        return;
+    score1 = self->score1;
+    if (score1 > 30 && self->score2 > 30)
+        return;
+    index1 = (int)score1 < 30 ? score1 : 30;
+    score2 = self->score2;
+    index2 = (int)score2 < 30 ? score2 : 30;
+    if (score1 != score2) {
+        fn_82536070("volleyball_score_number1", lbl_821B3ED0[index1]);
+        second = lbl_821B3ED0[index2];
+    } else {
+        fn_82536070("volleyball_score_number1", lbl_821B3F50[index1]);
+        second = "all";
+    }
+    fn_82536070("volleyball_score_number2", second);
+    fn_82536070("volleyball_score_servicechange", self->serviceChange != 0 ? "is" : "isnt");
+    fn_82536070("volleyball_score_importantpoint", self->matchPoint != 0 ? "match" : "isnt");
+    handle = self->cue;
+    handle = fn_82535298(&handle, self->bank->listener, lbl_83296BC0, lbl_83296BD0);
+    fn_82536288(&handle);
+}

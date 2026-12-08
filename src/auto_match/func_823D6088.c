@@ -1,88 +1,65 @@
-#define true 1
-extern int fn_822509A0();
-extern int fn_82359C18();
-extern int fn_823D5BA8();
+extern void fn_822509A0(void *it);
+extern void fn_82359C18(void *p);
+extern void fn_823D5BA8(void *p);
 
+typedef struct E_823D6088 { char obj[0x10]; int f; int pad; } E_823D6088;
+typedef struct P_823D6088 { E_823D6088 a; E_823D6088 b; } P_823D6088;
+struct Node_823D6088;
+typedef struct Node_823D6088 { struct Node_823D6088 *next; struct Node_823D6088 *prev; char pad[0x10]; P_823D6088 p; } Node_823D6088;
+typedef struct List_823D6088 { void *f0; struct Node_823D6088 *head; } List_823D6088;
+typedef struct Obj_823D6088 {
+  char pre[0x80];
+  List_823D6088 l;
+  char pad[8];
+  P_823D6088 pairs[13];
+} Obj_823D6088;
+typedef struct It_823D6088 { Node_823D6088 *n; } It_823D6088;
 
-void fn_823D6088(int param_1)
-
+static __inline void Clear(P_823D6088 *p)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int *apuStack_40 [16];
-  
-  fn_823D5BA8();
-  fn_823D5BA8(param_1 + 0x10);
-  fn_823D5BA8(param_1 + 0x20);
-  fn_823D5BA8(param_1 + 0x30);
-  fn_823D5BA8(param_1 + 0x40);
-  fn_823D5BA8(param_1 + 0x50);
-  fn_823D5BA8(param_1 + 0x60);
-  fn_823D5BA8(param_1 + 0x70);
-  puVar1 = *(unsigned int **)(param_1 + 0x84);
-  apuStack_40[0] = (unsigned int *)*puVar1;
-  while( true ) {
-    puVar2 = apuStack_40[0];
-    if (apuStack_40[0] == puVar1) break;
-    fn_82359C18(apuStack_40[0] + 6);
-    puVar2[10] = 0;
-    fn_82359C18(puVar2 + 0xc);
-    puVar2[0x10] = 0;
-    fn_822509A0(apuStack_40);
-    puVar1 = *(unsigned int **)(param_1 + 0x84);
-  }
-  fn_82359C18(param_1 + 0x90);
-  *(unsigned int *)(param_1 + 0xa0) = 0;
-  fn_82359C18(param_1 + 0xa8);
-  *(unsigned int *)(param_1 + 0xb8) = 0;
-  fn_82359C18(param_1 + 0xc0);
-  *(unsigned int *)(param_1 + 0xd0) = 0;
-  fn_82359C18(param_1 + 0xd8);
-  *(unsigned int *)(param_1 + 0xe8) = 0;
-  fn_82359C18(param_1 + 0xf0);
-  *(unsigned int *)(param_1 + 0x100) = 0;
-  fn_82359C18(param_1 + 0x108);
-  *(unsigned int *)(param_1 + 0x118) = 0;
-  fn_82359C18(param_1 + 0x120);
-  *(unsigned int *)(param_1 + 0x130) = 0;
-  fn_82359C18(param_1 + 0x138);
-  *(unsigned int *)(param_1 + 0x148) = 0;
-  fn_82359C18(param_1 + 0x150);
-  *(unsigned int *)(param_1 + 0x160) = 0;
-  fn_82359C18(param_1 + 0x168);
-  *(unsigned int *)(param_1 + 0x178) = 0;
-  fn_82359C18(param_1 + 0x180);
-  *(unsigned int *)(param_1 + 400) = 0;
-  fn_82359C18(param_1 + 0x198);
-  *(unsigned int *)(param_1 + 0x1a8) = 0;
-  fn_82359C18(param_1 + 0x1b0);
-  *(unsigned int *)(param_1 + 0x1c0) = 0;
-  fn_82359C18(param_1 + 0x1c8);
-  *(unsigned int *)(param_1 + 0x1d8) = 0;
-  fn_82359C18(param_1 + 0x1e0);
-  *(unsigned int *)(param_1 + 0x1f0) = 0;
-  fn_82359C18(param_1 + 0x1f8);
-  *(unsigned int *)(param_1 + 0x208) = 0;
-  fn_82359C18(param_1 + 0x210);
-  *(unsigned int *)(param_1 + 0x220) = 0;
-  fn_82359C18(param_1 + 0x228);
-  *(unsigned int *)(param_1 + 0x238) = 0;
-  fn_82359C18(param_1 + 0x240);
-  *(unsigned int *)(param_1 + 0x250) = 0;
-  fn_82359C18(param_1 + 600);
-  *(unsigned int *)(param_1 + 0x268) = 0;
-  fn_82359C18(param_1 + 0x270);
-  *(unsigned int *)(param_1 + 0x280) = 0;
-  fn_82359C18(param_1 + 0x288);
-  *(unsigned int *)(param_1 + 0x298) = 0;
-  fn_82359C18(param_1 + 0x2a0);
-  *(unsigned int *)(param_1 + 0x2b0) = 0;
-  fn_82359C18(param_1 + 0x2b8);
-  *(unsigned int *)(param_1 + 0x2c8) = 0;
-  fn_82359C18(param_1 + 0x2d0);
-  *(unsigned int *)(param_1 + 0x2e0) = 0;
-  fn_82359C18(param_1 + 0x2e8);
-  *(unsigned int *)(param_1 + 0x2f8) = 0;
-  return;
+  fn_82359C18(&p->a);
+  p->a.f = 0;
+  fn_82359C18(&p->b);
+  p->b.f = 0;
 }
 
+void fn_823D6088(Obj_823D6088 *o)
+{
+  It_823D6088 it;
+  List_823D6088 *l;
+  Node_823D6088 *n;
+  fn_823D5BA8(o);
+  fn_823D5BA8((char *)o + 0x10);
+  fn_823D5BA8((char *)o + 0x20);
+  fn_823D5BA8((char *)o + 0x30);
+  fn_823D5BA8((char *)o + 0x40);
+  fn_823D5BA8((char *)o + 0x50);
+  fn_823D5BA8((char *)o + 0x60);
+  fn_823D5BA8((char *)o + 0x70);
+  l = &o->l;
+  n = l->head->next;
+  it.n = n;
+  while (n != l->head) {
+    P_823D6088 *p;
+    p = &n->p;
+    fn_82359C18(&p->a);
+    n->p.a.f = 0;
+    fn_82359C18(&p->b);
+    n->p.b.f = 0;
+    fn_822509A0(&it);
+    n = it.n;
+  }
+  Clear(&o->pairs[0]);
+  Clear(&o->pairs[1]);
+  Clear(&o->pairs[2]);
+  Clear(&o->pairs[3]);
+  Clear(&o->pairs[4]);
+  Clear(&o->pairs[5]);
+  Clear(&o->pairs[6]);
+  Clear(&o->pairs[7]);
+  Clear(&o->pairs[8]);
+  Clear(&o->pairs[9]);
+  Clear(&o->pairs[10]);
+  Clear(&o->pairs[11]);
+  Clear(&o->pairs[12]);
+}

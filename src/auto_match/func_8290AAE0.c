@@ -1,353 +1,310 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_f0;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82902360();
-extern int fn_82902688();
-extern int fn_82904138();
-extern int fn_82904258();
-extern int fn_82904370();
-extern int fn_829083F0();
-extern int fn_829088E0();
-extern int fn_82913308();
-extern int fn_82914750();
-extern int memcpy();
-extern unsigned int iStack00000034;
-extern unsigned int iStack_104;
-extern unsigned int iStack_e4;
-extern unsigned int iStack_fc;
-extern unsigned int lbl_82005710;
-extern unsigned int uStack0000001c;
-extern unsigned int uStack_100;
-extern unsigned int uStack_110;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_f4;
-extern unsigned int uStack_f8;
+typedef struct Range_8290AAE0 {
+    double lo;
+    double hi;
+} Range_8290AAE0;
 
+typedef struct Var_8290AAE0 {
+    unsigned int flags;
+    unsigned int owner;
+    unsigned char pad08[0x18];
+    double lo;
+    double hi;
+} Var_8290AAE0;
 
-/* WARNING: Type propagation algorithm not settling */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Program_8290AAE0 {
+    unsigned char pad00[0x08];
+    unsigned int a;
+    unsigned int b;
+    unsigned char pad10[0x04];
+    Var_8290AAE0 **vars;
+    unsigned char pad18[0x5C];
+    unsigned int owner;
+} Program_8290AAE0;
 
-__int64 fn_8290AAE0(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                      int param_5,int *param_6)
+typedef struct Info_8290AAE0 {
+    unsigned char pad00[0x1C];
+    unsigned int count;
+} Info_8290AAE0;
 
+typedef struct Ctx_8290AAE0 {
+    unsigned char pad00[0x04];
+    Info_8290AAE0 *info;
+    Program_8290AAE0 *program;
+    unsigned char pad0C[0x0C];
+    unsigned int *map;
+    unsigned char pad1C[0x04];
+    int target;
+    unsigned char pad24[0x28];
+    int changed4C;
+    int changed50;
+    int changed54;
+    int done58;
+    int restart5C;
+    unsigned char pad60[0x48];
+    double defaultLo;
+    double defaultHi;
+} Ctx_8290AAE0;
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_8265C990(void *p, unsigned int tag);
+extern int fn_82902360(Ctx_8290AAE0 *ctx, int index, Range_8290AAE0 *range);
+extern int fn_82902688(Ctx_8290AAE0 *ctx, int index, Range_8290AAE0 *range);
+extern void fn_82904138(Ctx_8290AAE0 *ctx, unsigned int a, unsigned int b, unsigned int *map);
+extern void fn_82904258(Ctx_8290AAE0 *ctx, int where, int code, const char *fmt, ...);
+extern int fn_82904370(Ctx_8290AAE0 *ctx, void *block, unsigned int kind, unsigned int *first, int *last, int *out,
+                       int count);
+extern int fn_829083F0(Ctx_8290AAE0 *ctx, int at, unsigned int iteration, int *first, int *last);
+extern int fn_829088E0(Ctx_8290AAE0 *ctx, void *block, int target, void *other, int a, int b);
+extern int fn_82913308(Ctx_8290AAE0 *ctx, void *block, int flags);
+extern int fn_82914750(Ctx_8290AAE0 *ctx, void *block, int *out, int flags);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+int fn_8290AAE0(Ctx_8290AAE0 *ctx, int where, void *prologue, void *body, void *epilogue, unsigned int *outMap)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  bool bVar7;
-  double dVar8;
-  int *piVar10;
-  double *pdVar11;
-  int iVar12;
-  __int64 lVar9;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  unsigned int uVar16;
-  unsigned int uVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  double *pdVar21;
-  int *piVar22;
-  double dVar23;
-  double dVar24;
-  double dVar25;
-  unsigned int uStack0000001c;
-  int iStack00000034;
-  unsigned int uStack_110;
-  int *piStack_10c;
-  double *pdStack_108;
-  int iStack_104;
-  struct { unsigned int first; int second; } stack_pair_100;
+    int savedDone = ctx->done58;
+    int savedRestart = ctx->restart5C;
+    unsigned int *savedMap = ctx->map;
+    unsigned int count = ctx->info->count;
+    unsigned int size = count * 4;
+    unsigned int *map = 0;
+    unsigned int *map2 = 0;
+    unsigned int *spare = 0;
+    Range_8290AAE0 *ranges = 0;
+    Range_8290AAE0 *ranges2 = 0;
+    unsigned int *masks = 0;
+    unsigned int *masks2 = 0;
+    unsigned int i;
+    unsigned int mask;
+    double lo;
+    double hi;
+    unsigned int iteration;
+    int hr;
+    int changed;
+    int check;
+    int at;
+    int first;
+    int last;
+    int target;
+    int target2;
+    double k;
+    double rlo;
+    double rhi;
+    Range_8290AAE0 range;
+    Range_8290AAE0 r;
 
-  unsigned int uStack_f8;
-  unsigned int uStack_f4;
-  unsigned int auStack_f0 [3];
-  int iStack_e4;
-  unsigned int uStack_e0;
-  double dStack_d0;
-  double dStack_c8;
-  double dStack_c0;
-  double dStack_b8;
-  
-  dVar8 = dStack_d0;
-  uStack_e0 = *(unsigned int *)(param_1 + 0x58);
-  uStack_f8 = *(unsigned int *)(param_1 + 0x5c);
-  auStack_f0[2] = *(unsigned int *)(param_1 + 0x18);
-  uVar16 = *(unsigned int *)(*(int *)(param_1 + 4) + 0x1c);
-  uVar18 = (unsigned __int64)uVar16;
-  pdVar11 = (double *)0x0;
-  iVar15 = uVar16 << 2;
-  piStack_10c = (int *)0x0;
-  iVar12 = 0;
-  iStack_e4 = 0;
-  pdStack_108 = (double *)0x0;
-  iStack_104 = 0;
-  uStack0000001c = param_2;
-  iStack00000034 = param_5;
-  piVar10 = (int *)fn_8265C940(iVar15,0x24810000);
-  if ((piVar10 != (int *)0x0) &&
-     (piStack_10c = (int *)fn_8265C940(iVar15,0x24810000), piStack_10c != (int *)0x0)) {
-    pdVar11 = (double *)fn_8265C940(uVar16 << 4,0x24810000);
-    if (((pdVar11 != (double *)0x0) &&
-        (((pdStack_108 = (double *)fn_8265C940(uVar16 << 4,0x24810000),
-          pdStack_108 != (double *)0x0 &&
-          (iVar12 = fn_8265C940(iVar15,0x24810000), iVar12 != 0)) &&
-         (iStack_104 = fn_8265C940(iVar15,0x24810000), iStack_104 != 0)))) &&
-       (iStack_e4 = fn_8265C940(iVar15,0x24810000), iStack_e4 != 0)) {
-      *(unsigned int *)(param_1 + 0x5c) = 0;
-      if ((param_3 & 0xffffffff) == 0) {
-LAB_8290ac40:
-        memcpy(piVar10,*(unsigned int *)(param_1 + 0x18),iVar15);
-        memcpy(param_6,*(unsigned int *)(param_1 + 0x18),iVar15);
-        if (uVar18 != 0) {
-          iVar14 = 0;
-          uVar20 = uVar18;
-          pdVar21 = pdVar11;
-          do {
-            iVar13 = *(int *)(*(int *)(param_1 + 0x18) + iVar14);
-            if ((iVar13 == -1) || (iVar13 = fn_82902688(param_1,iVar13,pdVar21), iVar13 < 0)) {
-              *pdVar21 = *(double *)(param_1 + 0xa8);
-              pdVar21[1] = *(double *)(param_1 + 0xb0);
-            }
-            iVar13 = *(int *)(*(int *)(param_1 + 0x18) + iVar14);
-            if ((iVar13 == -1) ||
-               (puVar4 = *(unsigned int **)(*(int *)(*(int *)(param_1 + 8) + 0x14) + iVar13 * 4),
-               *(unsigned int *)(*(int *)(param_1 + 8) + 0x74) == puVar4[1])) {
-              uVar17 = 0x1f;
-            }
-            else {
-              uVar17 = *puVar4 & 0x1f;
-            }
-            *(unsigned int *)(iVar14 + iVar12) = uVar17;
-            uVar20 = uVar20 - 1;
-            pdVar21 = pdVar21 + 2;
-            iVar14 = iVar14 + 4;
-          } while (uVar20 != 0);
-        }
-        stack_pair_100.first = *(unsigned int *)(param_1 + 0x20);
-        bVar7 = false;
-        auStack_f0[0] = 0xffffffff;
-        stack_pair_100.second = 1;
-        uVar20 = 0;
-        auStack_f0[1] = 0xffffffff;
-        dVar25 = lbl_82005710;
-        uStack_f4 = stack_pair_100.first;
-        do {
-          uVar1 = *(unsigned int *)(*(int *)(param_1 + 8) + 8);
-          uVar2 = *(unsigned int *)(*(int *)(param_1 + 8) + 0xc);
-          memcpy(piStack_10c,piVar10,iVar15);
-          memcpy(pdStack_108,pdVar11,uVar16 << 4);
-          memcpy(iStack_104,iVar12,iVar15);
-          uStack_110 = 0xffffffff;
-          if ((param_4 & 0xffffffff) != 0) {
-            *(int **)(param_1 + 0x18) = piVar10;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            uStack_110 = 0xffffffff;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-            lVar9 = fn_82914750(param_1,param_4,&uStack_110,0);
-            if ((lVar9 < 0) ||
-               (lVar9 = fn_82904370(param_1,param_4,0x20500001,&uStack_f4,&uStack_f4,&uStack_110,
-                                      0x17), lVar9 < 0)) goto LAB_8290b298;
-            *(int **)(param_1 + 0x18) = param_6;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-            uStack_110 = 0xffffffff;
-            lVar9 = fn_82914750(param_1,param_4,&uStack_110,0);
-            if ((lVar9 < 0) ||
-               (lVar9 = fn_82904370(param_1,param_4,0x20500001,&stack_pair_100.first,&stack_pair_100.first,&uStack_110
-                                      ,0x17), lVar9 < 0)) goto LAB_8290b298;
-            if ((*(int *)(param_1 + 0x58) == 0) &&
-               ((*(int *)(param_1 + 0x50) != 0 || (*(int *)(param_1 + 0x54) != 0)))) break;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-          }
-          iVar14 = fn_82902360(param_1,stack_pair_100.first,&dStack_c0);
-          if (iVar14 < 0) {
-            dStack_c0 = *(double *)(param_1 + 0xb0);
-            dStack_b8 = *(double *)(param_1 + 0xa8);
-          }
-          if ((dVar25 < dStack_c0) || (dStack_b8 < dVar25)) {
-            bVar7 = true;
-          }
-          dVar23 = dStack_b8;
-          dVar24 = dStack_c0;
-          if (uVar18 != 0) {
-            uVar19 = uVar18;
-            piVar22 = param_6;
-            pdVar21 = pdVar11;
-            do {
-              if (*piVar22 != -1) {
-                iVar14 = fn_82902360(param_1,*piVar22,&dStack_d0);
-                if (iVar14 < 0) {
-                  dStack_d0 = *(double *)(param_1 + 0xa8);
-                  dStack_c8 = *(double *)(param_1 + 0xb0);
-                }
-                if (bVar7) {
-                  pdVar21[1] = dStack_c8;
-                  *pdVar21 = dVar8;
-                  uVar17 = **(unsigned int **)(*piVar22 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14)) & 0x1f
-                  ;
-                }
-                else {
-                  if (dStack_d0 < *pdVar21) {
-                    *pdVar21 = dStack_d0;
-                  }
-                  if (pdVar21[1] < dStack_c8) {
-                    pdVar21[1] = dStack_c8;
-                  }
-                  uVar17 = **(unsigned int **)(*piVar22 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14)) &
-                           *(unsigned int *)((iVar12 - (int)param_6) + (int)piVar22);
-                }
-                *(unsigned int *)((iVar12 - (int)param_6) + (int)piVar22) = uVar17;
-              }
-              uVar19 = uVar19 - 1;
-              pdVar21 = pdVar21 + 2;
-              piVar22 = piVar22 + 1;
-            } while (uVar19 != 0);
-          }
-          if ((dVar24 == dVar25) && (dVar23 == dVar25)) break;
-          if ((dVar24 <= dVar25) && (dVar25 <= dVar23)) {
-            *(unsigned int *)(param_1 + 0x58) = 1;
-          }
-          if (stack_pair_100.second != 0) {
-            if ((bVar7) ||
-               (iVar14 = fn_829083F0(param_1,uStack_110,uVar20,auStack_f0,auStack_f0 + 1),
-               iVar14 == 0)) {
-              stack_pair_100.second = 0;
-            }
-            else {
-              stack_pair_100.second = 1;
-            }
-          }
-          iVar14 = iStack00000034;
-          if (uVar18 != 0) {
-            uVar19 = uVar18;
-            piVar22 = piVar10;
-            do {
-              iVar13 = *piVar22;
-              iVar5 = *(int *)((int)param_6 + ((int)piVar22 - (int)piVar10));
-              if ((iVar13 != iVar5) && (iVar13 != -1)) {
-                iVar3 = *(int *)(*(int *)(param_1 + 8) + 0x14);
-                puVar4 = *(unsigned int **)(iVar13 * 4 + iVar3);
-                puVar6 = *(unsigned int **)(iVar5 * 4 + iVar3);
-                uVar17 = *puVar4;
-                *puVar4 = uVar17 & 0xfffffe60;
-                *puVar4 = *puVar6 & 0x19f | uVar17 & 0xfffffe60;
-                *(unsigned __int64 *)(puVar4 + 8) = *(unsigned __int64 *)(puVar6 + 8);
-                *(unsigned __int64 *)(puVar4 + 10) = *(unsigned __int64 *)(puVar6 + 10);
-              }
-              piVar22 = piVar22 + 1;
-              uVar19 = uVar19 - 1;
-            } while (uVar19 != 0);
-          }
-          if (iStack00000034 != 0) {
-            *(int **)(param_1 + 0x18) = piVar10;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-            lVar9 = fn_829088E0(param_1,param_4,stack_pair_100.first,iStack00000034,0,0);
-            if (lVar9 < 0) goto LAB_8290b298;
-            *(int **)(param_1 + 0x18) = param_6;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-            lVar9 = fn_82913308(param_1,iVar14,0);
-            if (lVar9 < 0) goto LAB_8290b298;
-            if ((*(int *)(param_1 + 0x58) == 0) &&
-               ((*(int *)(param_1 + 0x50) != 0 || (*(int *)(param_1 + 0x54) != 0)))) break;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-          }
-          iVar14 = iStack_104;
-          pdVar21 = pdStack_108;
-          piVar22 = piStack_10c;
-          if (*(int *)(param_1 + 0x5c) != 0) {
-            piStack_10c = piVar10;
-            pdStack_108 = pdVar11;
-            iStack_104 = iVar12;
-            fn_82904138(param_1,uVar1,uVar2,piVar22);
-            *(unsigned int *)(param_1 + 0x4c) = 0;
-            *(unsigned int *)(param_1 + 0x50) = 0;
-            *(unsigned int *)(param_1 + 0x54) = 0;
-            iVar12 = iVar14;
-            pdVar11 = pdVar21;
-            piVar10 = piVar22;
-            if ((uVar20 & 0xffffffff) == 0) {
-              uStack_f8 = 1;
-            }
-            break;
-          }
-          uVar20 = uVar20 + 1;
-        } while ((uVar20 & 0xffffffff) <= 0x3ff);
-        if ((uVar20 & 0xffffffff) == 0x400) {
-          fn_82904258(param_1,uStack0000001c,0xdb7,0xffffffff8202dd80,0x400);
-        }
-        else {
-          if (uVar18 != 0) {
-            pdVar21 = pdVar11;
-            piVar22 = piVar10;
-            do {
-              if (*piVar22 != -1) {
-                puVar4 = *(unsigned int **)(*piVar22 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-                *(double *)(puVar4 + 8) = *pdVar21;
-                *(double *)(puVar4 + 10) = pdVar21[1];
-                uVar16 = *(unsigned int *)((iVar12 - (int)piVar10) + (int)piVar22) & 0xfffffe7f;
-                *puVar4 = uVar16;
-                if (*(double *)(puVar4 + 8) == *(double *)(puVar4 + 10)) {
-                  uVar16 = uVar16 | 0x80;
-                }
-                else {
-                  uVar16 = uVar16 | 0x100;
-                }
-                *puVar4 = uVar16;
-              }
-              pdVar21 = pdVar21 + 2;
-              piVar22 = piVar22 + 1;
-              uVar18 = uVar18 - 1;
-            } while (uVar18 != 0);
-          }
-          *(unsigned int *)(param_1 + 0x18) = auStack_f0[2];
-          memcpy(auStack_f0[2],piVar10,iVar15);
-          if (((((uVar20 & 0xffffffff) == 0) || (stack_pair_100.second == 0)) || (*(int *)(param_1 + 0x50) != 0)
-              ) || ((*(int *)(param_1 + 0x54) != 0 ||
-                    (iVar15 = fn_82904370(param_1,param_4,0x10000001,
-                                            ((unsigned __int64)auStack_f0[0] & 0x3fffffff) * 4 +
-                                            (unsigned __int64)*(unsigned int *)(param_1 + 0x18),auStack_f0 + 1,0,0)
-                    , iVar15 >= 0)))) goto LAB_8290b288;
-        }
-        lVar9 = -0x7fffbffb;
-      }
-      else {
-        lVar9 = fn_82913308(param_1,param_3,0);
-        if (lVar9 < 0) goto LAB_8290b298;
-        if (*(int *)(param_1 + 0x5c) != 0) {
-          uStack_f8 = 1;
-        }
-        if ((*(int *)(param_1 + 0x50) == 0) && (*(int *)(param_1 + 0x54) == 0)) goto LAB_8290ac40;
-LAB_8290b288:
-        lVar9 = 0;
-      }
-      goto LAB_8290b298;
+    if ((map = (unsigned int *)fn_8265C940(size, 0x24810000)) == 0
+        || (map2 = (unsigned int *)fn_8265C940(size, 0x24810000)) == 0
+        || (ranges = (Range_8290AAE0 *)fn_8265C940(count * 16, 0x24810000)) == 0
+        || (ranges2 = (Range_8290AAE0 *)fn_8265C940(count * 16, 0x24810000)) == 0
+        || (masks = (unsigned int *)fn_8265C940(size, 0x24810000)) == 0
+        || (masks2 = (unsigned int *)fn_8265C940(size, 0x24810000)) == 0
+        || (spare = (unsigned int *)fn_8265C940(size, 0x24810000)) == 0) {
+        hr = 0x8007000e;
+        goto done;
     }
-  }
-  lVar9 = -0x7ff8fff2;
-LAB_8290b298:
-  *(unsigned int *)(param_1 + 0x18) = auStack_f0[2];
-  fn_8265C990(piVar10,0x24810000);
-  fn_8265C990(piStack_10c,0x24810000);
-  fn_8265C990(iStack_e4,0x24810000);
-  fn_8265C990(pdVar11,0x24810000);
-  fn_8265C990(pdStack_108,0x24810000);
-  fn_8265C990(iVar12,0x24810000);
-  fn_8265C990(iStack_104,0x24810000);
-  *(unsigned int *)(param_1 + 0x58) = uStack_e0;
-  *(unsigned int *)(param_1 + 0x5c) = uStack_f8;
-  return lVar9;
-}
 
+    ctx->restart5C = 0;
+    if (prologue != 0) {
+        hr = fn_82913308(ctx, prologue, 0);
+        if (hr < 0)
+            goto done;
+        if (ctx->restart5C != 0)
+            savedRestart = 1;
+        if (ctx->changed50 != 0 || ctx->changed54 != 0)
+            goto ok;
+    }
+
+    memcpy(map, ctx->map, size);
+    memcpy(outMap, ctx->map, size);
+    for (i = 0; i < count; i++) {
+        if (ctx->map[i] == -1 || fn_82902688(ctx, ctx->map[i], &ranges[i]) < 0) {
+            ranges[i].lo = ctx->defaultLo;
+            ranges[i].hi = ctx->defaultHi;
+        }
+        if (ctx->map[i] == -1 || ctx->program->owner == ctx->program->vars[ctx->map[i]]->owner)
+            mask = 0x1f;
+        else
+            mask = ctx->program->vars[ctx->map[i]]->flags & 0x1f;
+        masks[i] = mask;
+    }
+
+    target2 = ctx->target;
+    changed = 0;
+    first = -1;
+    check = 1;
+    iteration = 0;
+    last = -1;
+    target = target2;
+    k = 0.0;
+    do {
+        unsigned int a = ctx->program->a;
+        unsigned int b = ctx->program->b;
+        memcpy(map2, map, size);
+        memcpy(ranges2, ranges, count * 16);
+        memcpy(masks2, masks, size);
+        at = -1;
+        if (body != 0) {
+            ctx->map = map;
+            ctx->changed50 = 0;
+            at = -1;
+            ctx->changed54 = 0;
+            hr = fn_82914750(ctx, body, &at, 0);
+            if (hr < 0)
+                goto done;
+            hr = fn_82904370(ctx, body, 0x20500001, &target2, &target2, &at, 0x17);
+            if (hr < 0)
+                goto done;
+            ctx->map = outMap;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+            at = -1;
+            hr = fn_82914750(ctx, body, &at, 0);
+            if (hr < 0)
+                goto done;
+            hr = fn_82904370(ctx, body, 0x20500001, &target, &target, &at, 0x17);
+            if (hr < 0)
+                goto done;
+            if (ctx->done58 == 0 && (ctx->changed50 != 0 || ctx->changed54 != 0))
+                break;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+        }
+
+        if (fn_82902360(ctx, target, &range) < 0) {
+            lo = ctx->defaultHi;
+            hi = ctx->defaultLo;
+            range.lo = lo;
+            range.hi = hi;
+        } else {
+            hi = range.hi;
+            lo = range.lo;
+        }
+        if (lo > k || hi < k)
+            changed = 1;
+
+        for (i = 0; i < count; i++) {
+            if (outMap[i] != -1) {
+                if (fn_82902360(ctx, outMap[i], &r) < 0) {
+                    rlo = ctx->defaultLo;
+                    rhi = ctx->defaultHi;
+                    r.lo = rlo;
+                    r.hi = rhi;
+                } else {
+                    rhi = r.hi;
+                    rlo = r.lo;
+                }
+                if (changed) {
+                    ranges[i] = r;
+                    masks[i] = ctx->program->vars[outMap[i]]->flags & 0x1f;
+                } else {
+                    if (ranges[i].lo > rlo)
+                        ranges[i].lo = rlo;
+                    if (ranges[i].hi < rhi)
+                        ranges[i].hi = rhi;
+                    masks[i] = ctx->program->vars[outMap[i]]->flags & masks[i];
+                }
+            }
+        }
+
+        if (lo == k && hi == k)
+            break;
+        if (lo <= k && hi >= k)
+            ctx->done58 = 1;
+
+        if (check) {
+            if (changed || fn_829083F0(ctx, at, iteration, &first, &last) == 0)
+                check = 0;
+            else
+                check = 1;
+        }
+
+        for (i = 0; i < count; i++) {
+            if (map[i] != outMap[i] && map[i] != -1) {
+                Var_8290AAE0 *dst = ctx->program->vars[map[i]];
+                Var_8290AAE0 *src = ctx->program->vars[outMap[i]];
+                dst->flags = dst->flags & ~0x19f;
+                dst->flags = (src->flags & 0x19f) | dst->flags;
+                dst->lo = src->lo;
+                dst->hi = src->hi;
+            }
+        }
+
+        if (epilogue != 0) {
+            ctx->map = map;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+            hr = fn_829088E0(ctx, body, target, epilogue, 0, 0);
+            if (hr < 0)
+                goto done;
+            ctx->map = outMap;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+            hr = fn_82913308(ctx, epilogue, 0);
+            if (hr < 0)
+                goto done;
+            if (ctx->done58 == 0 && (ctx->changed50 != 0 || ctx->changed54 != 0))
+                break;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+        }
+
+        if (ctx->restart5C != 0) {
+            unsigned int *tmpMap = map;
+            Range_8290AAE0 *tmpRanges = ranges;
+            unsigned int *tmpMasks = masks;
+            map = map2;
+            map2 = tmpMap;
+            ranges = ranges2;
+            ranges2 = tmpRanges;
+            masks = masks2;
+            masks2 = tmpMasks;
+            fn_82904138(ctx, a, b, map);
+            ctx->changed4C = 0;
+            ctx->changed50 = 0;
+            ctx->changed54 = 0;
+            if (iteration == 0)
+                savedRestart = 1;
+            break;
+        }
+        iteration++;
+    } while (iteration < 0x400);
+
+    if (iteration == 0x400) {
+        fn_82904258(ctx, where, 0xdb7, "loop does not appear to terminate in a timely manner (%d iterations)", 0x400);
+        goto fail;
+    }
+    for (i = 0; i < count; i++) {
+        if (map[i] != -1) {
+            Var_8290AAE0 *v = ctx->program->vars[map[i]];
+            v->lo = ranges[i].lo;
+            v->hi = ranges[i].hi;
+            v->flags = masks[i] & ~0x180;
+            if (v->lo == v->hi)
+                v->flags |= 0x80;
+            else
+                v->flags |= 0x100;
+        }
+    }
+    ctx->map = savedMap;
+    memcpy(savedMap, map, size);
+    if (iteration != 0 && check && ctx->changed50 == 0 && ctx->changed54 == 0
+        && fn_82904370(ctx, body, 0x10000001, &ctx->map[first], &last, 0, 0) < 0) {
+fail:
+        hr = 0x80004005;
+        goto done;
+    }
+ok:
+    hr = 0;
+done:
+    ctx->map = savedMap;
+    fn_8265C990(map, 0x24810000);
+    fn_8265C990(map2, 0x24810000);
+    fn_8265C990(spare, 0x24810000);
+    fn_8265C990(ranges, 0x24810000);
+    fn_8265C990(ranges2, 0x24810000);
+    fn_8265C990(masks, 0x24810000);
+    fn_8265C990(masks2, 0x24810000);
+    ctx->done58 = savedDone;
+    ctx->restart5C = savedRestart;
+    return hr;
+}

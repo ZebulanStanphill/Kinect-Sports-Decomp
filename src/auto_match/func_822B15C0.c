@@ -1,62 +1,83 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
-extern int fn_8236A928();
-extern int fn_8236BA88();
+/* Picks the player to take over: when the other team has a player in state 20, the last of our
+   players in state 8 is handed over; otherwise the current one simply continues. */
+typedef struct Info_822B15C0 {
+    char pad0[0x1c];
+    unsigned int state; /* 0x1c */
+} Info_822B15C0;
 
+typedef struct Player_822B15C0 {
+    char pad0[0x110];
+    Info_822B15C0 *info; /* 0x110 */
+} Player_822B15C0;
 
-void fn_822B15C0(int param_1)
+typedef struct Entry_822B15C0 {
+    char pad0[0x8];
+    unsigned int count; /* 0x08 */
+    char padC[0x4];
+    int side; /* 0x10 */
+} Entry_822B15C0;
 
+typedef struct List_822B15C0 {
+    Entry_822B15C0 **items; /* 0x0 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_822B15C0;
+
+typedef struct Lists_822B15C0 {
+    List_822B15C0 **lists; /* 0x0 */
+} Lists_822B15C0;
+
+typedef struct Match_822B15C0 {
+    char pad0[0x8];
+    Lists_822B15C0 *teams; /* 0x8 */
+} Match_822B15C0;
+
+typedef struct Self_822B15C0 {
+    char pad0[0xc];
+    List_822B15C0 *team;  /* 0x0c */
+    Match_822B15C0 *match; /* 0x10 */
+} Self_822B15C0;
+
+extern Player_822B15C0 *fn_822ABA88(Entry_822B15C0 *entry, unsigned int key);
+extern void fn_8236A928(Match_822B15C0 *match, Player_822B15C0 *player, int reason);
+extern void fn_8236BA88(List_822B15C0 *team);
+
+static __forceinline Entry_822B15C0 *Current(List_822B15C0 *list)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  
-  piVar1 = *(int **)(param_1 + 0xc);
-  uVar9 = ZEXT48(piVar1);
-  iVar10 = 0;
-  iVar2 = *(int *)(param_1 + 0x10);
-  uVar6 = 0;
-  uVar5 = 0;
-  piVar1 = *(int **)(((unsigned int)LZCOUNT(*(unsigned int *)(*(int *)(piVar1[4] * 4 + *piVar1) + 0x10)) >> 3
-                     & 4) + **(int **)(iVar2 + 8));
-  uVar3 = *(unsigned int *)(piVar1[4] * 4 + *piVar1);
-  uVar8 = (unsigned __int64)uVar3;
-  uVar7 = (unsigned __int64)*(unsigned int *)(uVar3 + 8);
-  if (uVar7 != 0) {
-    do {
-      iVar4 = fn_822ABA88(uVar8);
-      if (*(int *)(*(int *)(iVar4 + 0x110) + 0x1c) == 0x14) {
-        uVar6 = 1;
-        break;
-      }
-      uVar5 = uVar5 + 1;
-    } while ((uVar5 & 0xffffffff) < (uVar7 & 0xffffffff));
-  }
-  piVar1 = (int *)uVar9;
-  uVar5 = 0;
-  uVar7 = (unsigned __int64)*(unsigned int *)(*(int *)(piVar1[4] * 4 + *piVar1) + 8);
-  if (uVar7 != 0) {
-    uVar8 = (unsigned __int64)*(unsigned int *)(piVar1[4] * 4 + *piVar1);
-    do {
-      iVar4 = fn_822ABA88(uVar8);
-      if (((int)uVar6 != 0) && (*(int *)(*(int *)(iVar4 + 0x110) + 0x1c) == 8)) {
-        iVar10 = iVar4;
-      }
-      uVar5 = uVar5 + 1;
-    } while ((uVar5 & 0xffffffff) < (uVar7 & 0xffffffff));
-    if (iVar10 != 0) {
-      fn_8236A928(iVar2,iVar10,6);
-      return;
-    }
-  }
-  fn_8236BA88(uVar9);
-  return;
+    return list->items[list->current];
 }
 
+void fn_822B15C0(Self_822B15C0 *self)
+{
+    List_822B15C0 *team = self->team;
+    Match_822B15C0 *match = self->match;
+    Player_822B15C0 *chosen = 0;
+    Entry_822B15C0 *entry;
+    List_822B15C0 *other;
+    Player_822B15C0 *player;
+    unsigned int count;
+    unsigned int i;
+    int waiting = 0;
+
+    other = match->teams->lists[Current(team)->side == 0];
+    entry = Current(other);
+    count = entry->count;
+    for (i = 0; i < count; i++) {
+        if (fn_822ABA88(entry, i)->info->state == 20) {
+            waiting = 1;
+            break;
+        }
+    }
+    count = Current(team)->count;
+    for (i = 0; i < count; i++) {
+        player = fn_822ABA88(Current(team), i);
+        if (waiting != 0 && player->info->state == 8) {
+            chosen = player;
+        }
+    }
+    if (chosen != 0) {
+        fn_8236A928(match, chosen, 6);
+    } else {
+        fn_8236BA88(team);
+    }
+}

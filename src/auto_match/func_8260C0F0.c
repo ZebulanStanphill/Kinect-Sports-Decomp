@@ -1,54 +1,41 @@
-#include "xdk/vectorintrinsics.h"
+#include <string.h>
+extern const char lbl_821CAA5C[];
 
-extern void fn_8256A790();
-extern int fn_8265BF48();
-extern unsigned int lbl_821CAA5C[];
+typedef struct Entry_8260C0F0 {
+    int pad;
+    const char *name;
+    int pad8;
+    int offset;
+} Entry_8260C0F0;
 
-void fn_8260C0F0(unsigned int r3)
+typedef struct Table_8260C0F0 {
+    Entry_8260C0F0 *entries;
+    unsigned int count;
+} Table_8260C0F0;
+
+typedef struct Owner_8260C0F0 {
+    char pad[0x24];
+    Table_8260C0F0 *table;
+    char *data;
+} Owner_8260C0F0;
+
+extern void *fn_8265BF48(void *, int);
+extern void fn_8256A790(void **, int *);
+
+void fn_8260C0F0(Owner_8260C0F0 *self)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r4, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    unsigned int index;
+    for (index = 0; index < self->table->count; index++) {
+        Entry_8260C0F0 *entry = &self->table->entries[index];
+        if (strcmp(entry->name, lbl_821CAA5C) == 0) {
+            struct {
+                void *texture;
+                int empty;
+            } result;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r30 = r3;
-    r29 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r10) <= (0))) goto L_8260C1A0;
-    r10 = (unsigned int)&lbl_821CAA5C;
-    r31 = 0;
-    r28 = (unsigned int)&lbl_821CAA5C;
-L_8260C120:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r28;
-    r9 = r11 + r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-L_8260C130:
-    r8 = (unsigned int)(*(const unsigned char *)((r11)));
-    r7 = (unsigned int)(*(const unsigned char *)((r10)));
-    r8 = r8 - r7;
-    if (((r8) == (0))) goto L_8260C154;
-    r11 = r11 + (1);
-    r10 = r10 + (1);
-    if (((r8) == (0))) goto L_8260C130;
-L_8260C154:
-    if (((r8) != (0))) goto L_8260C188;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    r3 = r11 + r10;
-    r3 = (unsigned int)fn_8265BF48(r3, r4);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    r11 = 0;
-    r4 = ((unsigned int)stack) + (84);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    fn_8256A790(r3, r4);
-L_8260C188:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r29 = r29 + (1);
-    r31 = r31 + (16);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r29) < (r10))) goto L_8260C120;
-L_8260C1A0:
-    return;
+            result.texture = fn_8265BF48(self->data + entry->offset, 0);
+            result.empty = 0;
+            fn_8256A790(&result.texture, &result.empty);
+        }
+    }
 }

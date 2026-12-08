@@ -1,151 +1,113 @@
-#include "xdk/vectorintrinsics.h"
+/* XMA playback creation: lays out the playback object (header, stream contexts, then the stream
+ * buffers) in caller memory or a new allocation, flushes the buffers from the data cache, sets up
+ * each stream's hardware context fields and, unless deferred, creates the hardware contexts. */
+typedef struct Stream_8307E7A8 {
+    unsigned int sampleRate;     /* 0x0 */
+    unsigned int subframes;      /* 0x4 */
+    unsigned char channels;      /* 0x8 */
+    unsigned char loopSubframes; /* 0x9 */
+    unsigned char pad[2];
+} Stream_8307E7A8;
 
-void __dcbf(int offset, const void *base);
+typedef struct Entry_8307E7A8 {
+    unsigned int word0hi : 5;     /* 0x00 */
+    unsigned int outputSize : 5;  /* output buffer size in 128-byte blocks */
+    unsigned int word0lo : 22;
+    unsigned int valid : 1;       /* 0x04 */
+    unsigned int word1b30 : 1;
+    unsigned int stereo : 1;
+    unsigned int sampleRate : 2;
+    unsigned int word1mid : 3;
+    unsigned int loopSubframes : 4;
+    unsigned int word1lo : 20;
+    unsigned int pad08[5];
+    unsigned int inputBuffer; /* 0x1c: physical address */
+    unsigned int outBuffer;   /* 0x20: physical address */
+    unsigned int pad24[8];
+    void *input;              /* 0x44 */
+    void *output;             /* 0x48 */
+    unsigned int pad4c[5];
+} Entry_8307E7A8; /* 0x60 */
 
-extern int MmGetPhysicalAddress();
-extern int fn_82A1D9A8();
-extern unsigned int fn_8307DBA0();
-extern int fn_8307DC58();
-extern int fn_8307DD20();
-extern void fn_8307E9D8();
-extern void fn_8307E9E8();
-extern unsigned int lbl_832654D4[];
+typedef struct Playback_8307E7A8 {
+    unsigned int count;        /* 0x0 */
+    unsigned int flags;        /* 0x4 */
+    Entry_8307E7A8 *entries;   /* 0x8 */
+    unsigned int padC;
+    Entry_8307E7A8 storage[1]; /* 0x10 */
+} Playback_8307E7A8;
 
-void fn_8307E7A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+extern char lbl_832654D4[];
+extern unsigned int fn_8307DBA0(unsigned int count, Stream_8307E7A8 *streams);
+extern void *fn_8307E9D8(void *heap, unsigned int size, unsigned int tag);
+extern void fn_8307E9E8(void *heap, void *p, unsigned int tag);
+extern long fn_8307DC58(Playback_8307E7A8 *pb);
+extern int fn_8307DD20(Playback_8307E7A8 *pb);
+extern void *fn_82A1D9A8(void *dst, int value, unsigned int size);
+extern unsigned int MmGetPhysicalAddress(void *p);
+void __dcbf(int offset, void const *base);
+
+long fn_8307E7A8(unsigned int count, Stream_8307E7A8 *streams, unsigned int flags, Playback_8307E7A8 **out,
+                 void *memory)
 {
-    unsigned int r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    unsigned int size = fn_8307DBA0(count, streams);
+    unsigned int header;
+    unsigned int dataSize;
+    unsigned int offset;
+    unsigned int i;
+    unsigned int rate;
+    unsigned char *data;
+    Playback_8307E7A8 *pb;
+    long hr;
 
-    r31 = r3;
-    r27 = r4;
-    r24 = r5;
-    r22 = r6;
-    r26 = r7;
-    r3 = (unsigned int)fn_8307DBA0(r3, r4);
-    r11 = (unsigned int)&lbl_832654D4;
-    r30 = r3;
-    r23 = (unsigned int)&lbl_832654D4;
-    if (((r26) != (0))) goto L_8307E810;
-    r5 = 0xA7820000u;
-    r3 = r23;
-    r5 = r5 | 0x7u;
-    r4 = r30;
-    fn_8307E9D8(r3, r4, r5);
-    r26 = r3;
-    if (((r3) != (0))) goto L_8307E810;
-    r3 = 0x80070000u;
-    r3 = r3 | 0xEu;
-    return;
-L_8307E810:
-    r11 = (r31 << 1);
-    r5 = r30;
-    r11 = r31 + r11;
-    r4 = 0;
-    r11 = (r11 << 5);
-    r3 = r26;
-    r10 = r11 + (143);
-    r29 = (r10 & 0xFFFFFF80u);
-    r30 = r30 - r29;
-    r3 = (unsigned int)fn_82A1D9A8(r3, r4, r5);
-    r9 = r26 + (16);
-    *(unsigned int *)((r26)) = (unsigned int)(r31);
-    r29 = r29 + r26;
-    r11 = 0;
-    *(unsigned int *)(((char *)(r26) + (8))) = (unsigned int)(r9);
-    if (((r30) == (0))) goto L_8307E870;
-    r10 = r30 + (-1);
-    r10 = (r10 >> 7);
-    r10 = r10 + (1);
-    ctr = r10;
-L_8307E864:
-    __dcbf((int)(r29), (const void *)(r11));
-    r11 = r11 + (128);
-    if (--ctr != 0) goto L_8307E864;
-L_8307E870:
-    r11 = r24 | 0x30000u;
-    *(unsigned int *)(((char *)(r26) + (4))) = (unsigned int)(r11);
-    if (((r31) == (0))) goto L_8307E970;
-    r11 = 0x00000000u;
-    r30 = r27 + (8);
-    r28 = 0;
-    r27 = r31;
-    r25 = r11 | 0xAC44u;
-L_8307E894:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (8))));
-    r31 = r28 + r11;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-8))));
-    if (((r11) > (24000))) goto L_8307E8B4;
-    r11 = 0;
-    goto L_8307E8D4;
-L_8307E8B4:
-    if (((r11) > (32000))) goto L_8307E8C4;
-    r11 = 1;
-    goto L_8307E8D4;
-L_8307E8C4:
-    r11 = (r10 & 0x1u);
-    r11 = r11 + (2);
-L_8307E8D4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = r29;
-    r10 = (r10 & 0xE7FFFFFFu) | ((((r11 << 27) | (r11 >> 5))) & 0x18000000u);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned char *)((r30)));
-    r9 = r11 + (-1);
-    r10 = (r10 & 0xDFFFFFFFu) | ((((r9 << 29) | (r9 >> 3))) & 0x20000000u);
-    r8 = r10;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (1))));
-    r8 = (r8 & 0xFF0FFFFFu) | ((((r7 << 20) | (r7 >> 12))) & 0x00F00000u);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r8);
-    r3 = (unsigned int)MmGetPhysicalAddress(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r3);
-    r6 = (unsigned int)(*(const unsigned char *)((r30)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-4))));
-    r4 = (unsigned int)((int)r6 * (int)r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = r11 | 0x80000000u;
-    r3 = (r3 & 0xF83FFFFFu) | ((((r4 << 15) | (r4 >> 17))) & 0x07C00000u);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    r9 = (unsigned int)(*(const unsigned char *)((r30)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-4))));
-    r7 = (unsigned int)((int)r9 * (int)r8);
-    r11 = (r7 << 1);
-    r29 = r11 + r29;
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r29);
-    r3 = r29;
-    r3 = (unsigned int)MmGetPhysicalAddress(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r3);
-    r6 = (unsigned int)(*(const unsigned char *)((r30)));
-    r27 = r27 + (-1);
-    r29 = r11 + r29;
-    r28 = r28 + (96);
-    r30 = r30 + (12);
-    if (((r27) != (0))) goto L_8307E894;
-L_8307E970:
-    r11 = (r24 & 0x1u);
-    if (((r11) != (0))) goto L_8307E9C8;
-    r3 = r26;
-    r3 = (unsigned int)fn_8307DC58(r3);
-    r31 = r3;
-    if (((int)(r3) >= (int)(0))) goto L_8307E9C8;
-    r3 = r26;
-    r3 = (unsigned int)fn_8307DD20(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r10 = ((r11) & 0x00000002u);
-    if (((r10) != (0))) goto L_8307E9BC;
-    r5 = 0xA7820000u;
-    r3 = r23;
-    r5 = r5 | 0x7u;
-    r4 = r26;
-    fn_8307E9E8(r3, r4, r5);
-L_8307E9BC:
-    r3 = r31;
-    return;
-L_8307E9C8:
-    *(unsigned int *)((r22)) = (unsigned int)(r26);
-    r3 = 0;
-    return;
+    pb = (Playback_8307E7A8 *)memory;
+    if (pb == 0) {
+        pb = (Playback_8307E7A8 *)fn_8307E9D8(lbl_832654D4, size, 0xa7820007);
+        if (pb == 0) {
+            return 0x8007000e;
+        }
+    }
+    header = (count * sizeof(Entry_8307E7A8) + 0x8f) & ~0x7f;
+    dataSize = size - header;
+    fn_82A1D9A8(pb, 0, size);
+    pb->count = count;
+    data = (unsigned char *)pb + header;
+    pb->entries = pb->storage;
+    for (offset = 0; offset < dataSize; offset += 0x80) {
+        __dcbf(offset, data);
+    }
+    pb->flags = flags | 0x30000;
+    for (i = 0; i < count; i++) {
+        Entry_8307E7A8 *e = &pb->entries[i];
+        e->input = data;
+        if (streams[i].sampleRate <= 24000) {
+            rate = 0;
+        } else if (streams[i].sampleRate <= 32000) {
+            rate = 1;
+        } else {
+            rate = (streams[i].sampleRate > 44100) + 2;
+        }
+        e->sampleRate = rate;
+        e->stereo = streams[i].channels - 1;
+        e->loopSubframes = streams[i].loopSubframes;
+        e->inputBuffer = MmGetPhysicalAddress(data);
+        e->outputSize = (streams[i].channels * streams[i].subframes) >> 7;
+        e->valid = 1;
+        data += streams[i].channels * streams[i].subframes * 2;
+        e->output = data;
+        e->outBuffer = MmGetPhysicalAddress(data);
+        data += streams[i].channels * 256;
+    }
+    if (!(flags & 1)) {
+        hr = fn_8307DC58(pb);
+        if (hr < 0) {
+            fn_8307DD20(pb);
+            if (!(pb->flags & 2)) {
+                fn_8307E9E8(lbl_832654D4, pb, 0xa7820007);
+            }
+            return hr;
+        }
+    }
+    *out = pb;
+    return 0;
 }

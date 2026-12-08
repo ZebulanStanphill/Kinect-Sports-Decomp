@@ -1,63 +1,52 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Hdr_82AC55A0 { char pad[0x1c]; unsigned int count; } Hdr_82AC55A0;
+typedef struct Ent_82AC55A0 { unsigned int w; unsigned int w2; } Ent_82AC55A0;
+typedef struct Ctx_82AC55A0 {
+  Hdr_82AC55A0 *hdr;
+  unsigned char *tbl;
+  char pad0[0x44 - 8];
+  int start;
+  unsigned int len;
+  char pad1[0x54 - 0x4c];
+  unsigned int limit;
+} Ctx_82AC55A0;
 
-
-unsigned __int64 fn_82AC55A0(unsigned int *param_1,int *param_2)
-
+int fn_82AC55A0(unsigned int *p, Ctx_82AC55A0 *c)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  
-  uVar1 = *(unsigned int *)(*param_2 + 0x1c);
-  if ((param_1 < (unsigned int *)param_2[0x11]) ||
-     ((unsigned int *)(param_2[0x12] + param_2[0x11]) < param_1 + uVar1)) {
-    return 0xffffffff80004005;
-  }
-  bVar4 = false;
-  uVar5 = 0;
-  uVar6 = 0;
-  if (uVar1 != 0) {
-    do {
-      uVar2 = *param_1;
-      uVar3 = uVar2 & 0xfff;
-      if (uVar3 <= uVar6) {
-        return 0xffffffff80004005;
-      }
-      if ((unsigned int)param_2[0x15] <= (uVar2 & 0xfff) << 1) {
-        return 0xffffffff80004005;
-      }
-      if ((unsigned int)param_2[(uVar3 + 0xb) * 2] >> 0x1e == 1) {
-        return 0xffffffff80004005;
-      }
-      if ((unsigned int)param_2[(uVar3 + 0xb) * 2] >> 0x1e == 2) {
-        return 0xffffffff80004005;
-      }
-      if ((*(unsigned int *)(uVar3 * 0xc + param_2[1]) & 0x1f) != 0) {
-        return 0xffffffff80004005;
-      }
-      uVar6 = uVar2 >> 0x14 & 3;
-      if (uVar6 == 1) {
-        if (bVar4) {
-          return 0xffffffff80004005;
+  unsigned int count = c->hdr->count;
+  if (p >= (unsigned int *)c->start &&
+      (unsigned long long)(unsigned int)p + ((unsigned long long)count << 2) <= (unsigned long long)c->len + (long long)c->start) goto body;
+fail:
+  return 0x80004005;
+body:
+  {
+    unsigned int prev = 0;
+    int bad = 0;
+    unsigned int i = 0;
+    if (count != 0) {
+      do {
+        unsigned int w = *p;
+        unsigned int idx = w & 0xfff;
+        int k;
+        unsigned int k2;
+        if (idx <= prev) goto fail;
+        if ((w & 0xfff) * 2ULL >= c->limit) goto fail;
+        k = ((unsigned int *)c)[(idx + 0xb) * 2] >> 30;
+        if (k == 1) goto fail;
+        if (k == 2) goto fail;
+        if ((*(unsigned int *)(c->tbl + idx * 0xc) & 0x1f) != 0) goto fail;
+        k2 = (w >> 0x14) & 3;
+        if (k2 == 1) {
+          if (bad) goto fail;
+          bad = 1;
+        } else if (k2 != 0) {
+          if (!bad) goto fail;
+          bad = 0;
         }
-        bVar4 = true;
-      }
-      else if (uVar6 != 0) {
-        if (!bVar4) {
-          return 0xffffffff80004005;
-        }
-        bVar4 = false;
-      }
-      uVar5 = uVar5 + 1;
-      param_1 = param_1 + 1;
-      uVar6 = uVar3;
-    } while (uVar5 < uVar1);
+        i++;
+        prev = idx;
+        p++;
+      } while (i < count);
+    }
+    return 0;
   }
-  return 0;
 }
-

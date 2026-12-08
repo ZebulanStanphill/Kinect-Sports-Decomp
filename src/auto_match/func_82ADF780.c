@@ -1,89 +1,100 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ADDE40();
-extern int fn_82ADE7E8();
-extern int fn_82ADEE50();
-extern int fn_82ADF288();
-extern int fn_82ADF598();
-extern int fn_82AE5AC8();
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
+typedef struct Device_82ADF780 Device_82ADF780;
 
+typedef struct Slot_82ADF780 {
+    Device_82ADF780 *device; /* 0x00 */
+    int pad4;                /* 0x04 */
+    __int64 bits[4];         /* 0x08 */
+} Slot_82ADF780;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Block_82ADF780 Block_82ADF780;
 
-unsigned __int64 fn_82ADF780(int param_1,int param_2,unsigned __int64 param_3,int param_4)
+struct Device_82ADF780 {
+    char pad0[0x2a4];
+    unsigned __int64 *usage; /* 0x2a4 */
+    char pad2a8[0x318 - 0x2a8];
+    unsigned int slotBits; /* 0x318 */
+};
 
+typedef struct Node_82ADF780 {
+    char pad0[0xc0];
+    unsigned int flags; /* 0xc0: low 3 bits = component count, 0x40000000 = shared */
+} Node_82ADF780;
+
+extern unsigned char fn_82ADF598(Device_82ADF780 *device, Node_82ADF780 *node, int stage, int index,
+                                 unsigned int component);
+extern void fn_82AE5AC8(Slot_82ADF780 *slot, unsigned int first, unsigned int count);
+extern Block_82ADF780 *fn_82ADE7E8(Device_82ADF780 *device);
+extern void fn_82ADEE50(Device_82ADF780 *device, Block_82ADF780 *block, int stage, int index, int flag);
+extern int fn_82ADF288(Device_82ADF780 *device, Node_82ADF780 *node, Block_82ADF780 *block, unsigned int mask,
+                       unsigned int count, int a, int b, Slot_82ADF780 *slot, unsigned int *result);
+extern void fn_82ADDE40(Device_82ADF780 *device, Block_82ADF780 *block);
+
+static __forceinline unsigned char IsUsed(Device_82ADF780 *device, int index)
 {
-  bool bVar1;
-  char cVar4;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar6;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  int aiStack_60 [2];
-  unsigned __int64 uStack_58;
-  unsigned __int64 uStack_50;
-  unsigned __int64 uStack_48;
-  unsigned __int64 uStack_40;
-  
-  uVar6 = *(unsigned int *)(param_2 + 0xc0);
-  uVar5 = (unsigned __int64)uVar6 & 7;
-  uVar7 = 0;
-  if ((uVar6 & 7) != 0) {
-    do {
-      cVar4 = fn_82ADF598(param_1,param_2,param_3,param_4,uVar7);
-      if (cVar4 != '\0') goto LAB_82adf8f8;
-      uVar6 = *(unsigned int *)(param_2 + 0xc0);
-      uVar7 = uVar7 + 1;
-      uVar5 = (unsigned __int64)uVar6 & 7;
-    } while ((uVar7 & 0xffffffff) < uVar5);
-  }
-  if (uVar5 == 4) {
-    uVar2 = 0;
-  }
-  else {
-    if ((uVar6 & 0x40000000) != 0) {
-      uVar6 = 0;
-      do {
-        if (*(__int64 *)((param_4 * 5 + uVar6 + 1) * 8 + *(int *)(param_1 + 0x2a4)) != 0) {
-          bVar1 = true;
-          goto LAB_82adf830;
+    unsigned int i;
+
+    for (i = 0; i < 4; i++) {
+        if (device->usage[index * 5 + i + 1] != 0) {
+            return 1;
         }
-        uVar6 = uVar6 + 1;
-      } while (uVar6 < 4);
-      bVar1 = false;
-LAB_82adf830:
-      if (bVar1) {
-        uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x318);
-        uStack_58 = 0;
-        uStack_50 = 0;
-        uStack_48 = 0;
-        uStack_40 = 0;
-        if (uVar5 == 0) {
-          uVar5 = 0x20;
-        }
-        aiStack_60[0] = param_1;
-        if (uVar5 < 0x40) {
-          fn_82AE5AC8(aiStack_60,uVar5,0x40 - uVar5);
-        }
-        uVar2 = fn_82ADE7E8(param_1);
-        fn_82ADEE50(param_1,uVar2,param_3,param_4,1);
-        uVar6 = *(unsigned int *)(param_2 + 0xc0) & 7;
-        iVar3 = fn_82ADF288(param_1,param_2,uVar2,uVar6,uVar6 + 1,0,0,aiStack_60);
-        fn_82ADDE40(param_1,uVar2);
-        if (iVar3 == -1) {
-          return 0;
-        }
-      }
     }
-LAB_82adf8f8:
-    uVar2 = 1;
-  }
-  return uVar2;
+    return 0;
 }
 
+static __forceinline void ClearBits(__int64 *bits)
+{
+    bits[0] = 0;
+    bits[1] = 0;
+    bits[2] = 0;
+    bits[3] = 0;
+}
+
+static __forceinline void InitSlot(Slot_82ADF780 *slot, Device_82ADF780 *device)
+{
+    slot->device = device;
+    ClearBits(slot->bits);
+}
+
+static __forceinline void Clear(unsigned int *value)
+{
+    *value = 0;
+}
+
+unsigned char fn_82ADF780(Device_82ADF780 *device, Node_82ADF780 *node, int stage, int index)
+{
+    unsigned int i;
+    Slot_82ADF780 slot;
+    unsigned int first;
+    Block_82ADF780 *block;
+    unsigned int result;
+    unsigned int count;
+    int status;
+
+    for (i = 0; i < (node->flags & 7); i++) {
+        if (fn_82ADF598(device, node, stage, index, i)) {
+            return 1;
+        }
+    }
+    if ((node->flags & 7) == 4) {
+        return 0;
+    }
+    if (node->flags & 0x40000000) {
+        if (IsUsed(device, index)) {
+            InitSlot(&slot, device);
+            first = device->slotBits ? device->slotBits : 0x20;
+            if (first < 0x40) {
+                fn_82AE5AC8(&slot, first, 0x40 - first);
+            }
+            block = fn_82ADE7E8(device);
+            fn_82ADEE50(device, block, stage, index, 1);
+            result = 0;
+            count = node->flags & 7;
+            status = fn_82ADF288(device, node, block, count | result, count + 1, 0, 0, &slot, &result);
+            fn_82ADDE40(device, block);
+            if (status == -1) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

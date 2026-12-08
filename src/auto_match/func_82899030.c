@@ -1,42 +1,43 @@
-extern int fn_8265C9E0();
-extern int fn_82897ED8();
-extern int memcpy();
+typedef struct Src_82899030 {
+    int pad0;
+    int type;
+    void *vals[4];
+    unsigned int size;
+} Src_82899030;
+
+typedef struct Obj_82899030 {
+    void *vt;
+    int type;
+    void *data;
+    unsigned int size;
+} Obj_82899030;
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82897ED8(void **dst, void **src);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern unsigned int lbl_82197140;
 
-
-unsigned int * fn_82899030(unsigned int *param_1,__int64 param_2,__int64 param_3)
-
+Obj_82899030 *fn_82899030(Obj_82899030 *obj, Src_82899030 *src, int i)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  
-  *param_1 = &lbl_82197140;
-  puVar4 = param_1 + 2;
-  iVar2 = (int)param_2;
-  param_1[1] = *(unsigned int *)(iVar2 + 4);
-  param_1[2] = 0;
-  uVar1 = *(unsigned int *)(iVar2 + 0x18);
-  param_1[3] = uVar1;
-  if (param_1[1] == 7) {
-    if (4 < uVar1) {
-      uVar3 = fn_8265C9E0();
-      *puVar4 = (int)uVar3;
-      if (*(unsigned int *)(iVar2 + 0x18) < 5) {
-        memcpy(uVar3,(param_3 + 2U & 0x3fffffff) * 4 + param_2,param_1[3]);
-        return param_1;
-      }
-      memcpy(uVar3,*(unsigned int *)((int)((param_3 + 2U & 0xffffffff) << 2) + iVar2),param_1[3]
-                  );
-      return param_1;
-    }
-  }
-  else if (*(int *)(iVar2 + 4) == 8) {
-    fn_82897ED8(puVar4,(param_3 + 2U & 0x3fffffff) * 4 + param_2);
-    return param_1;
-  }
-  *puVar4 = *(unsigned int *)((int)((param_3 + 2U & 0xffffffff) << 2) + iVar2);
-  return param_1;
-}
+    void **pdata;
 
+    obj->vt = &lbl_82197140;
+    obj->type = src->type;
+    pdata = &obj->data;
+    *pdata = 0;
+    obj->size = src->size;
+    if (obj->type == 7) {
+        if (obj->size > 4) {
+            *pdata = fn_8265C9E0(obj->size);
+            memcpy(*pdata,
+                   src->size <= 4 ? (void *)&src->vals[i] : src->vals[i],
+                   obj->size);
+            return obj;
+        }
+    } else if (src->type == 8) {
+        fn_82897ED8(pdata, &src->vals[i]);
+        return obj;
+    }
+    *pdata = src->vals[i];
+    return obj;
+}

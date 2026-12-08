@@ -1,28 +1,47 @@
-extern int fn_82FB63E0();
-extern unsigned int lbl_8216D5A4;
-extern unsigned int lbl_8216D5B0;
-extern unsigned int lbl_8217C940;
+typedef struct {
+  void *vt;              /* 0xac */
+  int a1;                /* 0xb0 */
+  int a2;                /* 0xb4 */
+  short pad;             /* 0xb8 */
+  short a3;              /* 0xba */
+  int a4, a5, a6, a7, a8;/* 0xbc..0xcc */
+  unsigned char b0;      /* 0xd0 */
+  unsigned char b1;
+  unsigned char b2;
+  unsigned char pad2;
+  short h;               /* 0xd4 */
+} Sub_82FB28F0;
+typedef struct {
+  void *vt;
+  char pad4[0x18];
+  void *vt1c;
+  char pad20[0x8c];
+  Sub_82FB28F0 s;
+} Obj_82FB28F0;
+extern void fn_82FB63E0(void *);
+extern char lbl_8216D5A4[];
+extern char lbl_8216D5B0[];
+extern char lbl_8217C940[];
 
-
-unsigned int * fn_82FB28F0(unsigned int *param_1)
-
+Obj_82FB28F0 *fn_82FB28F0(Obj_82FB28F0 *p)
 {
-  fn_82FB63E0();
-  *param_1 = &lbl_8216D5B0;
-  param_1[7] = &lbl_8217C940;
-  param_1[0x2c] = 0;
-  param_1[0x2b] = &lbl_8216D5A4;
-  param_1[0x2d] = 0;
-  *(unsigned short *)((int)param_1 + 0xba) = 0x32;
-  param_1[0x2f] = 0;
-  param_1[0x30] = 0;
-  param_1[0x31] = 0;
-  param_1[0x32] = 0;
-  param_1[0x33] = 0;
-  *(unsigned char *)(param_1 + 0x34) = 0;
-  *(unsigned char *)((int)param_1 + 0xd1) = 1;
-  *(unsigned char *)((int)param_1 + 0xd2) = 0;
-  *(unsigned short *)(param_1 + 0x35) = 0;
-  return param_1;
+  Sub_82FB28F0 *q;
+  fn_82FB63E0(p);
+  p->vt = lbl_8216D5B0;
+  p->vt1c = lbl_8217C940;
+  q = &p->s;
+  q->a1 = 0;
+  q->vt = lbl_8216D5A4;
+  q->a2 = 0;
+  q->a3 = 0x32;
+  q->a4 = 0;
+  q->a5 = 0;
+  q->a6 = 0;
+  q->a7 = 0;
+  q->a8 = 0;
+  q->b0 = 0;
+  q->b1 = 1;
+  q->b2 = 0;
+  q->h = 0;
+  return p;
 }
-

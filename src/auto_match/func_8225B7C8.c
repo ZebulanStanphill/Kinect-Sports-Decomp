@@ -1,58 +1,48 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct BitSet_8225B7C8 {
+    unsigned int *bits;         /* 0x00 */
+    unsigned int count;         /* 0x04 */
+} BitSet_8225B7C8;
 
-extern unsigned int DAT_83265a38;
-extern unsigned int DAT_83265a40;
-extern unsigned int DAT_83265a48;
-extern int fn_8225B610();
-extern void fn_82522D98();
-extern int fn_82A1DD38();
-extern int fn_82A1EFC0();
-extern unsigned int lbl_832760AC;
-extern unsigned int lbl_832767BC;
+typedef struct Sets_8225B7C8 {
+    char pad0[0x8];
+    BitSet_8225B7C8 first;      /* 0x08 */
+    BitSet_8225B7C8 second;     /* 0x10 */
+    BitSet_8225B7C8 third;      /* 0x18 */
+    char pad20[0x8];
+} Sets_8225B7C8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Counter_8225B7C8 {
+    unsigned int count;         /* 0x00 */
+    int pad4;
+} Counter_8225B7C8;
 
-char fn_8225B7C8(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
+typedef struct Words_8225B7C8 {
+    unsigned int count;         /* 0x00 */
+    int pad4[2];
+} Words_8225B7C8;
 
+extern Sets_8225B7C8 lbl_83265A2C;
+extern Counter_8225B7C8 lbl_832760AC;
+extern Words_8225B7C8 lbl_832767BC;
+extern void *fn_82522D98(unsigned int size);
+extern void *XMemSet(void *dest, int value, unsigned int size);
+extern void *XMemCpy(void *dest, const void *src, unsigned int size);
+extern unsigned char fn_8225B610(void *source, void *buffer);
+
+int fn_8225B7C8(void *source, void **buffer, void **backup)
 {
-  ulonglong uVar1;
-  char cVar2;
-  ulonglong uVar3;
-  
-  uVar3 = (((ulonglong)DAT_83265a48 + 7 & 0xffffffff) >> 3) +
-          (((ulonglong)DAT_83265a40 + 7 & 0xffffffff) >> 3) +
-          (((ulonglong)DAT_83265a38 + 7 & 0xffffffff) >> 3) +
-          (((ulonglong)lbl_832760AC + 7 & 0xffffffff) >> 3) +
-          ((ulonglong)lbl_832767BC + 7 & 0x3fffffff) * 4;
-  uVar1 = uVar3;
-  fn_82522D98(uVar3);
-  *param_2 = (int)uVar1;
-  uVar1 = uVar3;
-  fn_82522D98(uVar3);
-  *param_3 = (int)uVar1;
-  fn_82A1EFC0(*param_2,0,uVar3);
-  cVar2 = fn_8225B610(param_1,*param_2);
-  if (cVar2 != '\0') {
-    fn_82A1DD38(*param_3,*param_2,uVar3);
-  }
-  return cVar2;
+    unsigned int size = (lbl_832767BC.count + 7) * 4 + ((lbl_832760AC.count + 7) >> 3) +
+                        ((lbl_83265A2C.first.count + 7) >> 3) +
+                        ((lbl_83265A2C.second.count + 7) >> 3) +
+                        ((lbl_83265A2C.third.count + 7) >> 3);
+    unsigned char loaded;
+
+    *buffer = fn_82522D98(size);
+    *backup = fn_82522D98(size);
+    XMemSet(*buffer, 0, size);
+    loaded = fn_8225B610(source, *buffer);
+    if (loaded) {
+        XMemCpy(*backup, *buffer, size);
+    }
+    return loaded;
 }

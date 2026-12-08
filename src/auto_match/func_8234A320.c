@@ -1,36 +1,13 @@
-extern int fn_824A73D8();
-extern int fn_824CCFC8();
-extern int fn_824CD030();
-
-
-unsigned __int64 fn_8234A320(int param_1)
-
+extern int fn_824CCFC8(unsigned);
+extern int fn_824CD030(unsigned);
+extern int fn_824A73D8(unsigned);
+int fn_8234A320(int param_1)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  if (*(char *)(*(int *)(param_1 + 0x10) + 0x11) == '\0') {
-    iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x24);
-    if ((iVar1 == 0) || (iVar3 = fn_824CCFC8(iVar1), iVar3 == 0)) {
-      uVar2 = 0;
-    }
-    else {
-      iVar3 = fn_824CD030(iVar1);
-      if (iVar3 != 0) {
-        iVar1 = *(int *)(*(int *)(iVar1 + 0xfc) + 0x20);
-        iVar3 = fn_824A73D8(iVar1);
-        if ((iVar3 != 0) &&
-           (iVar1 = *(int *)(iVar1 + 0x3c), *(float *)(iVar1 + 0x20) < *(float *)(iVar1 + 0x28))) {
-          return 1;
-        }
-      }
-      uVar2 = 0;
-    }
-  }
-  else {
-    uVar2 = 1;
-  }
-  return uVar2;
+  unsigned q, e, m;
+  unsigned char r;
+  if (*(unsigned char *)(*(int *)(param_1 + 0x10) + 0x11) != 0) return 1;
+  q = *(unsigned *)(**(int **)(param_1 + 0xc) + 0x24);
+  if (q == 0 || fn_824CCFC8(q) == 0) return 0;
+  r = fn_824CD030(q) != 0 && (e = *(unsigned *)(*(int *)(q + 0xfc) + 0x20), fn_824A73D8(e) != 0) && (m = *(unsigned *)(e + 0x3c), *(float *)(m + 0x28) > *(float *)(m + 0x20));
+  return r;
 }
-

@@ -1,114 +1,54 @@
-#include "xdk/vectorintrinsics.h"
+// Video decoder motion compensation: copy an 8x8 block (wide == 0, 8-byte rows) or a 16x16 /
+// 16x8 block (unaligned 16-byte loads, aligned stores; half != 0 stops after 8 rows).
+// r7..r9 are unused slots of the shared function-pointer signature; half is the 9th argument.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_830EABE0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vor(__vector4 a, __vector4 b);
+
+static __forceinline __vector4 LoadUnaligned(const unsigned char *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r31 = 0;
-    __vector4 v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 l = __lvlx(p, 0);
+    __vector4 r = __lvrx(p, 16);
+    return __vor(l, r);
+}
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r7 = r3;
-    r9 = (r4 << 1);
-    r8 = (r6 << 1);
-    if (((r10) != (0))) goto L_830EAC44;
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r3)));
-    *(unsigned __int64 *)((r5)) = (unsigned __int64)(r11);
-L_830EAC38:
-    r3 = 0;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
-L_830EAC44:
-    r11 = 16;
-    v63 = __lvlx((const void *)(r7), (int)(0));
-    r3 = r7 + r4;
-    v62 = __lvlx((const void *)(r7), (int)(r4));
-    r10 = r9 + r7;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    v61 = __lvrx((const void *)(r11), (int)(r7));
-    r7 = r8 + r5;
-    v60 = __lvrx((const void *)(r11), (int)(r3));
-    v59 = __vor(v63, v61);
-    r3 = r10 + r4;
-    v58 = __vor(v62, v60);
-    *(__vector4 *)(r5) = v59;
-    *(__vector4 *)(((const char *)(r5) + (int)(r6))) = v58;
-    v57 = __lvrx((const void *)(r11), (int)(r3));
-    v56 = __lvlx((const void *)(r10), (int)(0));
-    v55 = __lvrx((const void *)(r11), (int)(r10));
-    v54 = __vor(v56, v55);
-    v53 = __lvlx((const void *)(r10), (int)(r4));
-    r10 = r9 + r10;
-    v52 = __vor(v53, v57);
-    *(__vector4 *)(r7) = v54;
-    r5 = r10 + r4;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v52;
-    r7 = r8 + r7;
-    v51 = __lvlx((const void *)(r10), (int)(r4));
-    v47 = __lvrx((const void *)(r11), (int)(r5));
-    v50 = __lvrx((const void *)(r11), (int)(r10));
-    v49 = __lvlx((const void *)(r10), (int)(0));
-    r10 = r9 + r10;
-    v48 = __vor(v49, v50);
-    r5 = r10 + r4;
-    v46 = __vor(v51, v47);
-    *(__vector4 *)(r7) = v48;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v46;
-    r7 = r8 + r7;
-    v45 = __lvlx((const void *)(r10), (int)(r4));
-    v44 = __lvrx((const void *)(r11), (int)(r5));
-    v43 = __lvrx((const void *)(r11), (int)(r10));
-    v42 = __lvlx((const void *)(r10), (int)(0));
-    v41 = __vor(v42, v43);
-    v40 = __vor(v45, v44);
-    *(__vector4 *)(r7) = v41;
-    r10 = r9 + r10;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v40;
-    r7 = r8 + r7;
-    if (((r31) != (0))) goto L_830EAC38;
-    r5 = r10 + r4;
-    v39 = __lvlx((const void *)(r10), (int)(0));
-    v38 = __lvrx((const void *)(r11), (int)(r10));
-    r10 = r9 + r10;
-    v37 = __vor(v39, v38);
-    r3 = 0;
-    v36 = __lvlx((const void *)(r5), (int)(0));
-    v35 = __lvrx((const void *)(r11), (int)(r5));
-    r5 = r10 + r4;
-    v34 = __vor(v36, v35);
-    *(__vector4 *)(r7) = v37;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v34;
-    r7 = r8 + r7;
-    v32 = __lvrx((const void *)(r11), (int)(r10));
-    v62 = __lvlx((const void *)(r5), (int)(0));
-    v63 = __lvlx((const void *)(r10), (int)(0));
-    r10 = r9 + r10;
-    v33 = __lvrx((const void *)(r11), (int)(r5));
-    v60 = __vor(v62, v33);
-    r5 = r10 + r4;
-    v61 = __vor(v63, v32);
-    *(__vector4 *)(r7) = v61;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v60;
-    r7 = r8 + r7;
-    r8 = r8 + r7;
-    v58 = __lvlx((const void *)(r5), (int)(0));
-    v56 = __lvlx((const void *)(r10), (int)(0));
-    v55 = __lvrx((const void *)(r11), (int)(r10));
-    v54 = __vor(v56, v55);
-    v59 = __lvrx((const void *)(r11), (int)(r5));
-    r10 = r9 + r10;
-    v57 = __vor(v58, v59);
-    *(__vector4 *)(r7) = v54;
-    r9 = r10 + r4;
-    *(__vector4 *)(((const char *)(r7) + (int)(r6))) = v57;
-    v53 = __lvlx((const void *)(r10), (int)(0));
-    v52 = __lvrx((const void *)(r11), (int)(r9));
-    v51 = __lvlx((const void *)(r10), (int)(r4));
-    v50 = __vor(v51, v52);
-    v49 = __lvrx((const void *)(r11), (int)(r10));
-    v48 = __vor(v53, v49);
-    *(__vector4 *)(r8) = v48;
-    *(__vector4 *)(((const char *)(r8) + (int)(r6))) = v50;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+int fn_830EABE0(const unsigned char *src, int srcStride, unsigned char *dst, int dstStride,
+                int unused5, int unused6, int unused7, int wide, int half)
+{
+    int s2 = srcStride * 2;
+    int d2 = dstStride * 2;
+    int i;
+
+    if (wide == 0) {
+        for (i = 0; i < 4; i++) {
+            *(__int64 *)dst = *(const __int64 *)src;
+            *(__int64 *)(dst + dstStride) = *(const __int64 *)(src + srcStride);
+            src += s2;
+            dst += d2;
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            __vector4 a = LoadUnaligned(src);
+            __vector4 b = LoadUnaligned(src + srcStride);
+            *(__vector4 *)dst = a;
+            *(__vector4 *)(dst + dstStride) = b;
+            src += s2;
+            dst += d2;
+        }
+        if (half == 0) {
+            for (i = 0; i < 4; i++) {
+                __vector4 a = LoadUnaligned(src);
+                __vector4 b = LoadUnaligned(src + srcStride);
+                *(__vector4 *)dst = a;
+                *(__vector4 *)(dst + dstStride) = b;
+                src += s2;
+                dst += d2;
+            }
+        }
+    }
+    return 0;
 }

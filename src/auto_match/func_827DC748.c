@@ -1,66 +1,96 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_827D9DF0();
-extern int fn_827E0658();
-extern int fn_827E1220();
+struct Res_827DC748;
+typedef struct VT_827DC748 {
+  struct Res_827DC748 *(*dtor)(struct Res_827DC748 *, int);
+  void *s1, *s2;
+  int (*equal)(struct Res_827DC748 *, struct Res_827DC748 *);
+  unsigned (*key)(struct Res_827DC748 *);
+} VT_827DC748;
+typedef struct Res_827DC748 {
+  VT_827DC748 *vt;
+} Res_827DC748;
+typedef struct Node_827DC748 {
+  struct Node_827DC748 *next;
+  int pad[2];
+  Res_827DC748 *res;
+} Node_827DC748;
+typedef struct Pair_827DC748 {
+  unsigned key;
+  Res_827DC748 *res;
+} Pair_827DC748;
+typedef struct Mgr_827DC748 {
+  char pad0[0xb5c];
+  Node_827DC748 *first;
+  Node_827DC748 *end;
+  char pad1[0xbfc - 0xb64];
+  char cs[1];
+} Mgr_827DC748;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern void fn_827D9DF0(Res_827DC748 *r);
+extern void fn_827E0658(Node_827DC748 **out, void *map, unsigned *key);
+extern void fn_827E1220(void *out, void *map, Pair_827DC748 *p);
 
-int * fn_827DC748(int param_1,int *param_2)
-
+Res_827DC748 *fn_827DC748(Mgr_827DC748 *m, Res_827DC748 *r)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 auStack_50 [2];
-  undefined4 *puStack_48;
-  int *piStack_44;
-  
-  if (param_2 == (int *)0x0) {
-    param_2 = (int *)0x0;
+  Node_827DC748 *n;
+  Res_827DC748 *found;
+
+  if (r == 0) {
+    return 0;
   }
-  else {
-    iVar3 = param_1 + 0xbfc;
-    RtlEnterCriticalSection(iVar3);
-    auStack_50[0] = (**(code **)(*param_2 + 0x10))(param_2);
-    fn_827E0658(&puStack_48,param_1 + 0xb5c,auStack_50);
-    for (; puStack_48 != *(undefined4 **)(param_1 + 0xb60); puStack_48 = (undefined4 *)*puStack_48)
-    {
-      piVar1 = (int *)puStack_48[3];
-      iVar2 = (**(code **)(*piVar1 + 0xc))(piVar1,param_2);
-      if (iVar2 != 0) {
-        fn_827D9DF0(piVar1);
-        RtlLeaveCriticalSection(iVar3);
-        (**(code **)*param_2)(param_2,1);
-        return piVar1;
+  RtlEnterCriticalSection(m->cs);
+  {
+    unsigned key;
+    Node_827DC748 *it;
+    key = r->vt->key(r);
+    fn_827E0658(&it, &m->first, &key);
+    for (n = it; n != m->end; n = n->next) {
+      found = n->res;
+      if (found->vt->equal(found, r) != 0) {
+        fn_827D9DF0(found);
+        RtlLeaveCriticalSection(m->cs);
+        r->vt->dtor(r, 1);
+        return found;
       }
     }
-    fn_827D9DF0(param_2);
-    puStack_48 = (undefined4 *)(**(code **)(*param_2 + 0x10))(param_2);
-    piStack_44 = param_2;
-    fn_827E1220(auStack_50,param_1 + 0xb5c,&puStack_48);
-    RtlLeaveCriticalSection(iVar3);
   }
-  return param_2;
+  fn_827D9DF0(r);
+  {
+    Pair_827DC748 pair;
+    char out[8];
+    pair.key = r->vt->key(r);
+    pair.res = r;
+    fn_827E1220(out, &m->first, &pair);
+  }
+  RtlLeaveCriticalSection(m->cs);
+  return r;
 }

@@ -1,101 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+#define MAX_VALUE(a, b) ((unsigned char)(a) > (unsigned char)(b) ? (a) : (b))
+#define MIN_VALUE(a, b) ((unsigned char)(a) < (unsigned char)(b) ? (a) : (b))
 
-void fn_829DDFF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct ColorHistogram_829DDFF8 {
+    __int64 bins[7][5][5]; /* hue, saturation, value */
+    __int64 total;         /* 0x578 */
+} ColorHistogram_829DDFF8;
+
+void fn_829DDFF8(ColorHistogram_829DDFF8 *hist, int red, int green, int blue)
 {
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    int maxValue;
+    int minValue;
+    int delta;
+    int saturation;
+    int value;
+    int hue;
+    int bucket;
+    unsigned char r8_;
+    unsigned char g8_;
+    unsigned char b8_;
 
-    r8 = (r5 & 0xFFu);
-    r7 = (r6 & 0xFFu);
-    r11 = r4;
-    r4 = (r4 & 0xFFu);
-    r10 = r5;
-    if (((r8) > (r7))) goto L_829DE018;
-    r10 = r6;
-L_829DE018:
-    r10 = (r10 & 0xFFu);
-    if (((r4) <= (r10))) goto L_829DE02C;
-    r10 = r11;
-    goto L_829DE03C;
-L_829DE02C:
-    r10 = r5;
-    if (((r8) > (r7))) goto L_829DE03C;
-    r10 = r6;
-L_829DE03C:
-    r10 = (r10 & 0xFFu);
-    r9 = r5;
-    if (((r8) < (r7))) goto L_829DE050;
-    r9 = r6;
-L_829DE050:
-    r9 = (r9 & 0xFFu);
-    if (((r4) < (r9))) goto L_829DE06C;
-    r11 = r5;
-    if (((r8) < (r7))) goto L_829DE06C;
-    r11 = r6;
-L_829DE06C:
-    r11 = (r11 & 0xFFu);
-    r9 = (unsigned int)((int)r10 * (5));
-    r11 = r10 - r11;
-    r6 = r10 + (1);
-    r5 = (unsigned int)((int)r11 * (5));
-    r9 = (unsigned int)((int)r9 >> 8);
-    r6 = (unsigned int)((int)r5 / (int)r6);
-    if (((r11) == (0))) goto L_829DE144;
-    if (((r4) != (r10))) goto L_829DE0B0;
-    r10 = r8 - r7;
-    r10 = (unsigned int)((int)r10 * (60));
-    r11 = (unsigned int)((int)r10 / (int)r11);
-    r11 = r11 + (45);
-    if (((int)(r11) >= (int)(0))) goto L_829DE0DC;
-    r11 = r11 + (360);
-    goto L_829DE0DC;
-L_829DE0B0:
-    if (((r8) != (r10))) goto L_829DE0CC;
-    r10 = r7 - r4;
-    r10 = (unsigned int)((int)r10 * (60));
-    r11 = (unsigned int)((int)r10 / (int)r11);
-    r11 = r11 + (165);
-    goto L_829DE0DC;
-L_829DE0CC:
-    r10 = r4 - r8;
-    r10 = (unsigned int)((int)r10 * (60));
-    r11 = (unsigned int)((int)r10 / (int)r11);
-    r11 = r11 + (285);
-L_829DE0DC:
-    if (((int)(r11) > (int)(315))) goto L_829DE144;
-    if (((int)(r11) < (int)(20))) goto L_829DE144;
-    if (((int)(r11) >= (int)(50))) goto L_829DE0FC;
-    r11 = 1;
-    goto L_829DE148;
-L_829DE0FC:
-    if (((int)(r11) >= (int)(75))) goto L_829DE10C;
-    r11 = 2;
-    goto L_829DE148;
-L_829DE10C:
-    if (((int)(r11) >= (int)(155))) goto L_829DE11C;
-    r11 = 3;
-    goto L_829DE148;
-L_829DE11C:
-    if (((int)(r11) >= (int)(195))) goto L_829DE12C;
-    r11 = 4;
-    goto L_829DE148;
-L_829DE12C:
-    if (((int)(r11) >= (int)(275))) goto L_829DE13C;
-    r11 = 5;
-    goto L_829DE148;
-L_829DE13C:
-    r11 = 6;
-    goto L_829DE148;
-L_829DE144:
-    r11 = 0;
-L_829DE148:
-    r10 = (unsigned int)((int)r11 * (5));
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r3) + (1400))));
-    r10 = r10 + r6;
-    r8 = r11 + (1);
-    r11 = (unsigned int)((int)r10 * (5));
-    *(unsigned __int64 *)(((char *)(r3) + (1400))) = (unsigned __int64)(r8);
-    r11 = r11 + r9;
-    r11 = (r11 << 3);
-    r10 = r10 + (1);
-    return;
+    r8_ = red;
+    g8_ = green;
+    b8_ = blue;
+    maxValue = (unsigned char)MAX_VALUE(red, MAX_VALUE(green, blue));
+    minValue = (unsigned char)MIN_VALUE(red, MIN_VALUE(green, blue));
+    value = maxValue * 5 >> 8;
+    delta = maxValue - minValue;
+    saturation = delta * 5 / (maxValue + 1);
+    if (delta != 0) {
+        if (r8_ == maxValue) {
+            hue = (g8_ - b8_) * 60 / delta + 45;
+            if (hue < 0) {
+                hue += 360;
+            }
+        } else if (g8_ == maxValue) {
+            hue = (b8_ - r8_) * 60 / delta + 165;
+        } else {
+            hue = (r8_ - g8_) * 60 / delta + 285;
+        }
+        if (hue <= 315 && hue >= 20) {
+            if (hue < 50) {
+                bucket = 1;
+            } else if (hue < 75) {
+                bucket = 2;
+            } else if (hue < 155) {
+                bucket = 3;
+            } else if (hue < 195) {
+                bucket = 4;
+            } else if (hue < 275) {
+                bucket = 5;
+            } else {
+                bucket = 6;
+            }
+            goto done;
+        }
+    }
+    bucket = 0;
+done:
+    hist->total++;
+    hist->bins[bucket][saturation][value]++;
 }

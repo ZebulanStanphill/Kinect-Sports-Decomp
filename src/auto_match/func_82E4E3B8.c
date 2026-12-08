@@ -1,87 +1,85 @@
-void fn_82E4E3B8(int param_1,int param_2,int param_3,int param_4,__int64 param_5,__int64 param_6
-                  ,int param_7)
+typedef struct Converter_82E4E3B8 {
+    char pad0[0x388c];
+    int width; /* 0x388c */
+    char pad3890[0x14];
+    int lumaOffset;    /* 0x38a4 */
+    int chromaUOffset; /* 0x38a8 */
+    int chromaVOffset; /* 0x38ac */
+    char pad38b0[0xc];
+    int sourcePitch;   /* 0x38bc */
+    int sourceRowStep; /* 0x38c0 */
+    int sourceOffset;  /* 0x38c4 */
+    char pad38c8[0x5c];
+    int lumaPitch; /* 0x3924 */
+} Converter_82E4E3B8;
 
+void fn_82E4E3B8(unsigned char *source, unsigned char *luma, unsigned char *chromaU, unsigned char *chromaV,
+                 int firstRow, int lastRow, Converter_82E4E3B8 *converter)
 {
-  unsigned char uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned char *puVar4;
-  unsigned char *puVar5;
-  unsigned char *puVar6;
-  unsigned char *puVar7;
-  unsigned int uVar8;
-  unsigned char *puVar9;
-  __int64 lVar10;
-  unsigned char *puVar11;
-  int iVar12;
-  int iVar13;
-  
-  uVar2 = *(unsigned int *)(param_7 + 0x3924);
-  uVar8 = uVar2 * (int)param_5;
-  iVar3 = ((int)uVar8 >> 2) + (unsigned int)((int)uVar8 < 0 && (uVar8 & 3) != 0);
-  iVar12 = ((int)uVar2 >> 1) + (unsigned int)((int)uVar2 < 0 && (uVar2 & 1) != 0);
-  param_1 = *(int *)(param_7 + 0x38bc) * (int)param_5 + *(int *)(param_7 + 0x38c4) + param_1;
-  param_2 = *(int *)(param_7 + 0x38a4) + uVar8 + param_2;
-  param_3 = *(int *)(param_7 + 0x38a8) + iVar3 + param_3;
-  param_4 = *(int *)(param_7 + 0x38ac) + iVar3 + param_4;
-  if (0 < param_6 - param_5) {
-    iVar3 = *(int *)(param_7 + 0x388c);
-    iVar13 = -2 - param_2;
-    lVar10 = (((param_6 - param_5) - 1U & 0xffffffff) >> 1) + 1;
-    do {
-      if (0 < iVar3) {
-        puVar7 = (unsigned char *)(*(int *)(param_7 + 0x38bc) + param_1 + -1);
-        puVar9 = (unsigned char *)(param_2 + 2);
-        puVar4 = (unsigned char *)(param_3 + -2);
-        puVar11 = (unsigned char *)(param_1 + -1);
-        puVar5 = (unsigned char *)(param_4 + 3);
-        puVar6 = (unsigned char *)(*(int *)(param_7 + 0x3924) + param_2 + -1);
-        do {
-          uVar1 = puVar11[1];
-          puVar4[3] = uVar1;
-          puVar4[2] = uVar1;
-          puVar9[-2] = puVar11[2];
-          uVar1 = puVar11[3];
-          puVar5[-2] = uVar1;
-          puVar5[-3] = uVar1;
-          puVar9[-1] = puVar11[4];
-          uVar1 = puVar11[5];
-          puVar5[param_3 - param_4] = uVar1;
-          puVar4 = puVar4 + 4;
-          *puVar4 = uVar1;
-          *puVar9 = puVar11[6];
-          uVar1 = puVar11[7];
-          *puVar5 = uVar1;
-          puVar5[-1] = uVar1;
-          puVar5 = puVar5 + 4;
-          puVar9[1] = puVar11[8];
-          puVar9[2] = puVar11[9];
-          puVar9[3] = puVar11[10];
-          puVar9[4] = puVar11[0xb];
-          puVar11 = puVar11 + 0xc;
-          puVar9[5] = *puVar11;
-          puVar9 = puVar9 + 8;
-          puVar6[1] = puVar7[2];
-          puVar6[2] = puVar7[4];
-          puVar6[3] = puVar7[6];
-          puVar6[4] = puVar7[8];
-          puVar6[5] = puVar7[9];
-          puVar6[6] = puVar7[10];
-          puVar6[7] = puVar7[0xb];
-          puVar7 = puVar7 + 0xc;
-          puVar6 = puVar6 + 8;
-          *puVar6 = *puVar7;
-          iVar3 = *(int *)(param_7 + 0x388c);
-        } while ((int)(puVar9 + iVar13) < iVar3);
-      }
-      param_2 = uVar2 * 2 + param_2;
-      iVar13 = uVar2 * -2 + iVar13;
-      param_1 = param_1 + *(int *)(param_7 + 0x38c0);
-      param_3 = iVar12 + param_3;
-      param_4 = iVar12 + param_4;
-      lVar10 = lVar10 + -1;
-    } while (lVar10 != 0);
-  }
-  return;
-}
+    int lumaPitch = converter->lumaPitch;
+    int chromaOffset = lumaPitch * firstRow / 4;
+    int chromaPitch = lumaPitch / 2;
+    int row;
+    int x;
+    unsigned char *src0;
+    unsigned char *src1;
+    unsigned char *luma0;
+    unsigned char *luma1;
+    unsigned char *u;
+    unsigned char *v;
+    unsigned char sample;
 
+    source += converter->sourcePitch * firstRow + converter->sourceOffset;
+    luma += converter->lumaOffset + lumaPitch * firstRow;
+    chromaU += converter->chromaUOffset + chromaOffset;
+    chromaV += converter->chromaVOffset + chromaOffset;
+    lumaPitch *= 2;
+    for (row = 0; row < lastRow - firstRow; row += 2) {
+        src0 = source;
+        src1 = source + converter->sourcePitch;
+        luma0 = luma;
+        luma1 = luma + converter->lumaPitch;
+        u = chromaU;
+        v = chromaV;
+        for (x = 0; x < converter->width; x += 8) {
+            sample = src0[0];
+            u[1] = sample;
+            u[0] = sample;
+            luma0[0] = src0[1];
+            sample = src0[2];
+            v[1] = sample;
+            v[0] = sample;
+            luma0[1] = src0[3];
+            sample = src0[4];
+            u[3] = sample;
+            u[2] = sample;
+            luma0[2] = src0[5];
+            sample = src0[6];
+            v[3] = sample;
+            v[2] = sample;
+            luma0[3] = src0[7];
+            luma0[4] = src0[8];
+            luma0[5] = src0[9];
+            luma0[6] = src0[10];
+            luma0[7] = src0[11];
+            luma1[0] = src1[1];
+            luma1[1] = src1[3];
+            luma1[2] = src1[5];
+            luma1[3] = src1[7];
+            luma1[4] = src1[8];
+            luma1[5] = src1[9];
+            luma1[6] = src1[10];
+            luma1[7] = src1[11];
+            src0 += 12;
+            src1 += 12;
+            luma0 += 8;
+            luma1 += 8;
+            u += 4;
+            v += 4;
+        }
+        luma += lumaPitch;
+        source += converter->sourceRowStep;
+        chromaU += chromaPitch;
+        chromaV += chromaPitch;
+    }
+}

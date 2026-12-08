@@ -1,121 +1,159 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vector_82313DA0 {
+    const int *begin;
+    const int *end;
+} Vector_82313DA0;
 
-extern int fn_823CC7A0();
-extern int fn_823E2450();
-extern int fn_82520780();
+typedef struct Selection_82313DA0 {
+    char pad00[0x2c];
+    int index;
+} Selection_82313DA0;
+
+typedef struct Entry_82313DA0 {
+    char name[64];
+    char pad40[4];
+    float scale;
+    char pad48[0x28];
+    float value;
+} Entry_82313DA0;
+
+typedef struct Node_82313DA0 {
+    struct Node_82313DA0 *left;
+    struct Node_82313DA0 *parent;
+    struct Node_82313DA0 *right;
+    unsigned int key;
+    Entry_82313DA0 entry;
+} Node_82313DA0;
+
+typedef struct Tree_82313DA0 {
+    char pad00[8];
+    Node_82313DA0 *sentinel;
+} Tree_82313DA0;
+
+typedef struct Choice_82313DA0 {
+    int id;
+    int enabled;
+    unsigned char kind;
+} Choice_82313DA0;
+
+typedef struct Result_82313DA0 {
+    unsigned int id;
+    int type;
+    unsigned char flag;
+    float first;
+    float second;
+} Result_82313DA0;
+
+typedef struct Slot_82313DA0 {
+    float normal;
+    char pad04[0xa8];
+    float alternate;
+    char padb0[0x7c];
+} Slot_82313DA0;
+
+typedef struct Context_82313DA0 {
+    char pad00[0x20];
+    Vector_82313DA0 **vectors;
+    char pad24[0x478];
+    Tree_82313DA0 *tree;
+    char pad4a0[0xa4];
+    Slot_82313DA0 slots[1];
+} Context_82313DA0;
+
+typedef struct Output_82313DA0 {
+    char pad00[0x10];
+    int type;
+    unsigned char enabled;
+    char pad15[0x1b];
+    int mode;
+    unsigned char flag;
+    float value;
+    char pad3c[0x1c];
+    char name[64];
+    float scale;
+    char pad9c[0x34];
+    float first;
+    float second;
+} Output_82313DA0;
+
 extern unsigned int lbl_83265A28;
+extern unsigned int fn_823CC7A0(void);
+extern int fn_82520780(unsigned int *seed, float chance);
+extern int fn_823E2450(Tree_82313DA0 *tree, const Choice_82313DA0 *choice, const void *request,
+                       const Selection_82313DA0 *selection, Result_82313DA0 *result);
 
-/* WARNING: Inlined function: __savegprlr_27 */
-/* WARNING: Type propagation algorithm not settling */
-
-undefined8 fn_82313DA0(int param_1,int param_2,int param_3,ulonglong param_4)
-
+unsigned char fn_82313DA0(Output_82313DA0 *out, Context_82313DA0 *context,
+                          const Selection_82313DA0 *selection, const void *request)
 {
-  char cVar1;
-  float fVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  int iVar6;
-  undefined4 *puVar7;
-  int *piVar8;
-  char *pcVar9;
-  int iStack_70;
-  int aiStack_6c [3];
-  undefined1 uStack_60;
-  uint uStack_50;
-  int iStack_4c;
-  undefined1 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  
-  if ((param_4 & 0xffffffff) != 0) {
-    piVar8 = *(int **)(*(int *)(param_3 + 0x2c) * 4 + *(int *)(param_2 + 0x20));
-    if (piVar8[1] - *piVar8 >> 2 == 0) {
-      iVar4 = fn_823CC7A0();
-      fVar2 = *(float *)(iVar4 * 300 + param_2 + 0x544);
+    Choice_82313DA0 choice;
+    Result_82313DA0 result;
+    Vector_82313DA0 *vector;
+    float chance;
+    Node_82313DA0 *sentinel;
+    Node_82313DA0 *node;
+    Node_82313DA0 *found;
+    Node_82313DA0 *end;
+    Entry_82313DA0 *entry;
+
+    if (request == 0) {
+        return 0;
     }
-    else {
-      iVar4 = fn_823CC7A0();
-      fVar2 = *(float *)(iVar4 * 300 + param_2 + 0x5f0);
+    vector = context->vectors[selection->index];
+    if (vector->end - vector->begin != 0) {
+        chance = context->slots[fn_823CC7A0()].alternate;
+    } else {
+        chance = context->slots[fn_823CC7A0()].normal;
     }
-    iVar4 = fn_82520780(&lbl_83265A28,fVar2);
-    aiStack_6c[1] = 0;
-    aiStack_6c[2] = (int)(iVar4 != 0);
-    uStack_50 = 0;
-    uStack_60 = 0x83;
-    uStack_48 = 0;
-    iStack_4c = 2;
-    uStack_44 = 0;
-    uStack_40 = 0;
-    iVar4 = fn_823E2450(*(undefined4 *)(param_2 + 0x49c),aiStack_6c + 1,param_4,param_3,&uStack_50);
-    if (iVar4 != 0) {
-      *(undefined4 *)(param_1 + 0x10) = 1;
-      *(undefined4 *)(param_1 + 0x30) = 5;
-      *(undefined1 *)(param_1 + 0x14) = 0;
-      *(undefined1 *)(param_1 + 0x34) = uStack_48;
-      if (iStack_4c == 1) {
-        *(undefined4 *)(param_1 + 0x10) = 3;
-        *(undefined4 *)(param_1 + 0x30) = 4;
-      }
-      iVar4 = *(int *)(param_2 + 0x49c);
-      puVar3 = (undefined4 *)(*(undefined4 **)(iVar4 + 8))[1];
-      puVar5 = *(undefined4 **)(iVar4 + 8);
-      while (puVar7 = puVar3, *(char *)((int)puVar7 + 0x85) == '\0') {
-        if ((uint)puVar7[3] < uStack_50) {
-          puVar3 = (undefined4 *)puVar7[2];
+    choice.enabled = fn_82520780(&lbl_83265A28, chance) != 0;
+    choice.id = 0;
+    choice.kind = 0x83;
+    result.id = 0;
+    result.type = 2;
+    result.flag = 0;
+    result.first = 0.0f;
+    result.second = 0.0f;
+    if (!fn_823E2450(context->tree, &choice, request, selection, &result)) {
+        return 0;
+    }
+    out->type = 1;
+    out->mode = 5;
+    out->enabled = 0;
+    out->flag = result.flag;
+    if (result.type == 1) {
+        out->type = 3;
+        out->mode = 4;
+    }
+    sentinel = context->tree->sentinel;
+    found = sentinel;
+    node = sentinel->parent;
+    while (*((const unsigned char *)node + 0x85) == 0) {
+        if (node->key < result.id) {
+            node = node->right;
+        } else {
+            found = node;
+            node = node->left;
         }
-        else {
-          puVar3 = (undefined4 *)*puVar7;
-          puVar5 = puVar7;
-        }
-      }
-      if ((puVar5 == *(undefined4 **)(iVar4 + 8)) || (uStack_50 < (uint)puVar5[3])) {
-        piVar8 = aiStack_6c;
-      }
-      else {
-        piVar8 = &iStack_70;
-      }
-      iVar6 = *piVar8 + 0x10;
-      if (*piVar8 == *(int *)(iVar4 + 8)) {
-        iVar6 = 0;
-      }
-      pcVar9 = (char *)(param_1 + 0x58);
-      *(undefined4 *)(param_1 + 0x38) = *(undefined4 *)(iVar6 + 0x70);
-      *(undefined4 *)(param_1 + 0x98) = *(undefined4 *)(iVar6 + 0x44);
-      iVar6 = iVar6 - (int)pcVar9;
-      do {
-        if ((char *)(param_1 + 0x98) <= pcVar9) break;
-        cVar1 = pcVar9[iVar6];
-        *pcVar9 = cVar1;
-        pcVar9 = pcVar9 + 1;
-      } while (cVar1 != '\0');
-      if (pcVar9 == (char *)(param_1 + 0x98)) {
-        pcVar9[-1] = '\0';
-      }
-      *(undefined4 *)(param_1 + 0xd0) = uStack_44;
-      *(undefined4 *)(param_1 + 0xd4) = uStack_40;
-      return 1;
     }
-  }
-  return 0;
+    end = sentinel;
+    node = (found == end || result.id < found->key) ? end : found;
+    entry = node == sentinel ? 0 : &node->entry;
+    out->value = entry->value;
+    out->scale = entry->scale;
+    {
+        char *dest = out->name;
+        char *end = dest + sizeof(out->name);
+        const char *source = entry->name;
+        while (dest < end) {
+            char next = *source++;
+            *dest++ = next;
+            if (next == 0) {
+                break;
+            }
+        }
+        if (dest == end) {
+            dest[-1] = 0;
+        }
+    }
+    out->first = result.first;
+    out->second = result.second;
+    return 1;
 }

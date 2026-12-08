@@ -1,71 +1,86 @@
-void fn_830178D8(int param_1,int param_2)
+typedef struct Item_830178D8 { struct Item_830178D8 *next; unsigned int id; } Item_830178D8;
+typedef struct Pool_830178D8 {
+  Item_830178D8 *head;
+  Item_830178D8 *tail;
+  Item_830178D8 *freelist;
+  int pad[2];
+  int count;
+} Pool_830178D8;
+typedef struct Block_830178D8 {
+  struct Block_830178D8 *next;
+  int pad[5];
+  Pool_830178D8 pool;
+} Block_830178D8;
+typedef struct Obj_830178D8 {
+  char pad[0x6c0];
+  Pool_830178D8 pool;
+  char pad2[0x6e0 - 0x6c0 - sizeof(Pool_830178D8)];
+  Block_830178D8 *blocks;
+  char pad3[0x3c];
+  char cs[0x20];
+} Obj_830178D8;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
 
+void fn_830178D8(Obj_830178D8 *o, unsigned int id)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int *piVar4;
-  int *piVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  int iVar8;
-  
-  iVar8 = param_1 + 0x720;
-  RtlEnterCriticalSection(iVar8);
-  puVar6 = *(unsigned int **)(param_1 + 0x6c0);
-  puVar3 = (unsigned int *)0x0;
-  while (puVar2 = puVar6, puVar2 != (unsigned int *)0x0) {
-    if (puVar2[1] == param_2) {
-      if (puVar2 == *(unsigned int **)(param_1 + 0x6c0)) {
-        *(unsigned int *)(param_1 + 0x6c0) = *puVar2;
+  Item_830178D8 *it;
+  Item_830178D8 *cur;
+  Item_830178D8 *prev;
+  Block_830178D8 *b;
+  void *cs;
+
+  cs = o->cs;
+  RtlEnterCriticalSection(cs);
+  cur = o->pool.head;
+  prev = 0;
+  while ((it = cur) != 0) {
+    if (it->id == id) {
+      if (it == o->pool.head) {
+        o->pool.head = it->next;
+      } else {
+        prev->next = it->next;
       }
-      else {
-        *puVar3 = *puVar2;
+      if (it == o->pool.tail) {
+        o->pool.tail = prev;
       }
-      if (puVar2 == *(unsigned int **)(param_1 + 0x6c4)) {
-        *(unsigned int **)(param_1 + 0x6c4) = puVar3;
-      }
-      *puVar2 = *(unsigned int *)(param_1 + 0x6c8);
-      *(unsigned int **)(param_1 + 0x6c8) = puVar2;
-      *(int *)(param_1 + 0x6d4) = *(int *)(param_1 + 0x6d4) + -1;
-      RtlLeaveCriticalSection(iVar8);
+      it->next = o->pool.freelist;
+      o->pool.freelist = it;
+      o->pool.count = o->pool.count - 1;
+      RtlLeaveCriticalSection(cs);
       return;
     }
-    puVar3 = puVar2;
-    puVar6 = (unsigned int *)*puVar2;
+    prev = it;
+    cur = it->next;
   }
-  piVar1 = *(int **)(param_1 + 0x6e0);
-  if (piVar1 == (int *)0x0) {
-LAB_83017a1c:
-    RtlLeaveCriticalSection(iVar8);
-  }
-  else {
+  b = o->blocks;
+  if (b == 0) {
+done:
+    RtlLeaveCriticalSection(cs);
+  } else {
     do {
-      piVar7 = (int *)piVar1[6];
-      piVar5 = (int *)0x0;
-      while (piVar4 = piVar7, piVar4 != (int *)0x0) {
-        if (piVar4[1] == param_2) {
-          if (piVar4 == (int *)piVar1[6]) {
-            piVar1[6] = *piVar4;
+      cur = b->pool.head;
+      prev = 0;
+      while ((it = cur) != 0) {
+        if (it->id == id) {
+          if (it == b->pool.head) {
+            b->pool.head = it->next;
+          } else {
+            prev->next = it->next;
           }
-          else {
-            *piVar5 = *piVar4;
+          if (it == b->pool.tail) {
+            b->pool.tail = prev;
           }
-          if (piVar4 == (int *)piVar1[7]) {
-            piVar1[7] = (int)piVar5;
-          }
-          *piVar4 = piVar1[8];
-          piVar1[8] = (int)piVar4;
-          piVar1[0xb] = piVar1[0xb] + -1;
-          goto LAB_83017a1c;
+          it->next = b->pool.freelist;
+          b->pool.freelist = it;
+          b->pool.count = b->pool.count - 1;
+          goto done;
         }
-        piVar5 = piVar4;
-        piVar7 = (int *)*piVar4;
+        prev = it;
+        cur = it->next;
       }
-      piVar1 = (int *)*piVar1;
-    } while (piVar1 != (int *)0x0);
-    RtlLeaveCriticalSection(iVar8);
+      b = b->next;
+    } while (b != 0);
+    RtlLeaveCriticalSection(cs);
   }
-  return;
 }
-

@@ -1,106 +1,108 @@
-extern int fn_8267BE38();
-extern int fn_826C8C70();
-extern int fn_826E7438();
-extern int fn_826E7990();
-extern int fn_826E8780();
-extern int fn_8276E0C8();
+typedef struct Reader Reader;
+typedef struct Font_8276E0C8 Font_8276E0C8;
+typedef struct Stream_8276E0C8 Stream_8276E0C8;
 
+typedef struct StyleBits_8276E270 {
+    unsigned int reserved : 22;
+    unsigned int codePage : 2;
+    unsigned int other : 8;
+} StyleBits_8276E270;
 
-void fn_8276E270(int param_1,int param_2,int param_3)
+typedef union Style_8276E270 {
+    unsigned int word;
+    StyleBits_8276E270 parts;
+} Style_8276E270;
 
+typedef struct Font_8276E270 {
+    char padding[0x14];
+    Style_8276E270 style;
+    char *name;
+} Font_8276E270;
+
+typedef struct Stream_8276E270 {
+    char padding[0x15];
+    unsigned char bitCount;
+    char padding16[6];
+    void *heap;
+    char padding20[0xc];
+    int position;
+    int end;
+    char padding34[8];
+    const unsigned char *buffer;
+} Stream_8276E270;
+
+extern void fn_8267BE38(unsigned int handle);
+extern void fn_826C8C70(int id, int arg, ...);
+extern unsigned int fn_826E7438(int stream);
+extern void fn_826E7990(Stream_8276E270 *stream);
+extern char *fn_826E8780(Reader *r, void *heap);
+extern void fn_8276E0C8(Font_8276E0C8 *font, Stream_8276E0C8 *in);
+
+static __forceinline unsigned char ReadByte(Stream_8276E270 *stream)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  char cVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned char uVar8;
-  
-  uVar8 = 0;
-  if (*(int *)(param_1 + 0x18) != 0) {
-    fn_8267BE38();
-    *(unsigned int *)(param_1 + 0x18) = 0;
-  }
-  uVar2 = fn_826E8780(param_2,*(unsigned int *)(param_2 + 0x1c));
-  *(unsigned int *)(param_1 + 0x18) = uVar2;
-  *(unsigned char *)(param_2 + 0x15) = 0;
-  if (*(int *)(param_2 + 0x30) - *(int *)(param_2 + 0x2c) < 1) {
-    fn_826E7990(param_2);
-  }
-  iVar6 = *(int *)(param_2 + 0x2c) + 1;
-  bVar1 = *(unsigned char *)(*(int *)(param_2 + 0x2c) + *(int *)(param_2 + 0x3c));
-  *(int *)(param_2 + 0x2c) = iVar6;
-  if (param_3 == 0x3e) {
-    *(unsigned char *)(param_2 + 0x15) = 0;
-    if (*(int *)(param_2 + 0x30) - iVar6 < 1) {
-      fn_826E7990(param_2);
-    }
-    uVar8 = *(unsigned char *)(*(int *)(param_2 + 0x2c) + *(int *)(param_2 + 0x3c));
-    *(int *)(param_2 + 0x2c) = *(int *)(param_2 + 0x2c) + 1;
-  }
-  if ((bVar1 & 0x10) == 0) {
-    if ((bVar1 & 8) == 0) {
-      uVar7 = *(unsigned int *)(param_1 + 0x14) & 0xfffffcff;
-    }
-    else {
-      uVar7 = *(unsigned int *)(param_1 + 0x14) & 0xfffffcff | 0x100;
-    }
-  }
-  else {
-    uVar7 = *(unsigned int *)(param_1 + 0x14) & 0xfffffcff | 0x200;
-  }
-  *(unsigned int *)(param_1 + 0x14) = uVar7;
-  if ((bVar1 & 4) == 0) {
-    uVar7 = *(unsigned int *)(param_1 + 0x14) & 0xfffffffe;
-  }
-  else {
-    uVar7 = *(unsigned int *)(param_1 + 0x14) | 1;
-  }
-  *(unsigned int *)(param_1 + 0x14) = uVar7;
-  if ((bVar1 & 2) == 0) {
-    uVar7 = *(unsigned int *)(param_1 + 0x14) & 0xfffffffd;
-  }
-  else {
-    uVar7 = *(unsigned int *)(param_1 + 0x14) | 2;
-  }
-  *(unsigned int *)(param_1 + 0x14) = uVar7;
-  if ((bVar1 & 1) == 0) {
-    uVar7 = uVar7 & 0xffffbfff;
-  }
-  else {
-    uVar7 = uVar7 | 0x4000;
-  }
-  *(unsigned int *)(param_1 + 0x14) = uVar7;
-  cVar3 = fn_826E7438(param_2);
-  if (cVar3 != '\0') {
-    if (param_3 == 0xd) {
-      uVar4 = 0xffffffff82015108;
-    }
-    else {
-      uVar4 = 0xffffffff820150ec;
-    }
-    fn_826C8C70(param_2,uVar4);
-    uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18);
-    if (uVar5 == 0) {
-      uVar5 = 0xffffffff82015030;
-    }
-    fn_826C8C70(param_2,0xffffffff820150dc,uVar5);
-    uVar4 = 0xffffffff82015010;
-    uVar7 = *(unsigned int *)(param_1 + 0x14);
-    if ((uVar7 & 0x300) == 0x200) {
-      uVar4 = 0xffffffff82015004;
-    }
-    else if ((uVar7 & 0x300) == 0x100) {
-      uVar4 = 0xffffffff82014ffc;
-    }
-    fn_826C8C70(param_2,0xffffffff820150b0,uVar4,uVar7 & 1,uVar7 >> 1 & 1);
-    if (param_3 == 0x3e) {
-      fn_826C8C70(param_2,0xffffffff82014fac,uVar8);
-    }
-  }
-  fn_8276E0C8(param_1,param_2);
-  return;
+    unsigned char value;
+    stream->bitCount = 0;
+    if (stream->end - stream->position < 1)
+        fn_826E7990(stream);
+    value = stream->buffer[stream->position++];
+    return value;
 }
 
+void fn_8276E270(Font_8276E270 *font, Stream_8276E270 *stream, int tag)
+{
+    unsigned char flags;
+    unsigned char language = 0;
+    if (font->name) {
+        fn_8267BE38((unsigned int)font->name);
+        font->name = 0;
+    }
+
+    font->name = fn_826E8780((Reader *)stream, stream->heap);
+    flags = ReadByte(stream);
+    if (tag == 0x3e)
+        language = ReadByte(stream);
+
+    if (flags & 0x10)
+        font->style.parts.codePage = 2;
+    else if (flags & 8)
+        font->style.parts.codePage = 1;
+    else
+        font->style.parts.codePage = 0;
+    if (flags & 4)
+        font->style.word |= 1;
+    else
+        font->style.word &= ~1u;
+    if (flags & 2)
+        font->style.word |= 2;
+    else
+        font->style.word &= ~2u;
+    font->style.word = flags & 1 ? font->style.word | 0x4000 : font->style.word & ~0x4000u;
+
+    if ((unsigned char)fn_826E7438((int)stream)) {
+        const char *name;
+        const char *codePage;
+        unsigned int style;
+
+        if (tag == 0xd)
+            fn_826C8C70((int)stream, (int)"reading DefineFontInfo\n");
+        else
+            fn_826C8C70((int)stream, (int)"reading DefineFontInfo2\n");
+        name = font->name;
+        if (!name)
+            name = "(none)";
+        fn_826C8C70((int)stream, (int)"  Name = %s\n", name);
+
+        codePage = "Unicode";
+        style = font->style.word;
+        if ((int)(style & 0x300) == 0x200)
+            codePage = "ShiftJIS";
+        else if ((int)(style & 0x300) == 0x100)
+            codePage = "ANSI";
+        fn_826C8C70((int)stream, (int)"  CodePage = %s, Italic = %d, Bold = %d\n", codePage, style & 1,
+                    (style >> 1) & 1);
+
+        if (tag == 0x3e)
+            fn_826C8C70((int)stream, (int)"  LangCode = %d\n", language);
+    }
+    fn_8276E0C8((Font_8276E0C8 *)font, (Stream_8276E0C8 *)stream);
+}

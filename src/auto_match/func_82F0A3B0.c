@@ -1,184 +1,93 @@
-#define true 1
+#define TRANSFORM_EIGHT()                                                                                    \
+    int even23 = (short)(x4 + x7);                                                                           \
+    int even45 = (short)(x5 + x6);                                                                           \
+    int sum23 = even23 + even45;                                                                             \
+    int diff23 = even23 - even45;                                                                            \
+    int even03 = (short)(x0 + x3);                                                                           \
+    int even12 = (short)(x1 + x2);                                                                           \
+    int sum03 = even03 + even12;                                                                             \
+    int diff03 = even03 - even12;                                                                            \
+    int diff12 = (short)(x1 - x2);                                                                           \
+    int diff30 = (short)(x0 - x3);                                                                           \
+    int diff47 = (short)(x4 - x7);                                                                           \
+    int diff56 = (short)(x5 - x6);                                                                           \
+    int odd0 = (short)(x0 - x7);                                                                             \
+    int odd1 = (short)(x3 - x4);                                                                             \
+    int odd2 = (short)(x2 - x5);                                                                             \
+    int odd3 = (short)(x1 - x6);                                                                             \
+    int y0 = (short)(sum23 * 12 + sum03 * 12);                                                               \
+    int y1 = (short)((odd0 * 4 + odd1) * 4 + odd2 * 9 + (odd3 * 16 - odd3));                                 \
+    int y2 = (short)((diff56 * -6 - diff47 * 16) + (short)(diff30 * 16 + diff12 * 6));                       \
+    int y3 = (short)((odd1 * -9 - (odd2 * 4 + odd3) * 4) + (odd0 * 16 - odd0));                              \
+    int y4 = (short)(diff23 * 12 + diff03 * 12);                                                             \
+    int y5 = (short)((odd2 - odd3 * 4) * 4 + (odd1 * 16 - odd1) + odd0 * 9);                                 \
+    int y6 = (short)((diff56 * 16 - diff47 * 6) + (diff30 * 6 - diff12 * 16));                               \
+    int y7 = (short)((odd0 - odd1 * 4) * 4 + (odd2 * 16 - odd2) - odd3 * 9)
 
-
-void fn_82F0A3B0(short *param_1,unsigned __int64 param_2,int param_3)
-
+void fn_82F0A3B0(const unsigned short *input, int stride, short *output)
 {
-  short sVar1;
-  short sVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  short sVar6;
-  short sVar7;
-  short sVar8;
-  unsigned __int64 uVar9;
-  short *psVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  short sVar14;
-  unsigned __int64 uVar13;
-  short sVar15;
-  unsigned short *puVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  unsigned __int64 uVar22;
-  unsigned int uVar23;
-  unsigned __int64 uVar24;
-  short sVar25;
-  __int64 lVar26;
-  int aiStack_150 [12];
-  short asStack_120 [15];
-  short sStack_102;
-  short asStack_100 [8];
-  short asStack_f0 [8];
-  short asStack_e0 [112];
-  
-  aiStack_150[9] = 0;
-  aiStack_150[0] = 0;
-  aiStack_150[1] = 1;
-  aiStack_150[3] = 1;
-  aiStack_150[5] = 0xc99;
-  lVar26 = 8;
-  aiStack_150[4] = 0xca4;
-  aiStack_150[6] = 0xc8e;
-  aiStack_150[8] = 0xc6d;
-  aiStack_150[10] = 0xc4c;
-  aiStack_150[7] = 0xc78;
-  aiStack_150[2] = 3;
-  psVar10 = asStack_120;
-  uVar9 = param_2 * 0xe;
-  while( true ) {
-    sVar15 = *(short *)((int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0x3fffffff) << 2) +
-                       (int)param_1);
-    sVar7 = *(short *)((int)uVar9 + (int)param_1);
-    sVar25 = *(short *)((int)((param_2 & 0xffffffff) << 1) + (int)param_1);
-    sVar14 = *(short *)((int)((param_2 & 0xffffffff) << 2) + (int)param_1);
-    sVar1 = *(short *)((int)((param_2 & 0xffffffff) << 3) + (int)param_1);
-    sVar2 = *(short *)((int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 1) +
-                      (int)param_1);
-    sVar6 = *(short *)((int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 1) +
-                      (int)param_1);
-    sVar8 = *param_1;
-    uVar24 = (unsigned __int64)(short)(sVar25 - sVar14);
-    uVar19 = (__int64)(short)(sVar1 + sVar7) + (__int64)(short)(sVar2 + sVar15);
-    uVar17 = (__int64)(short)(sVar1 + sVar7) - (__int64)(short)(sVar2 + sVar15);
-    uVar20 = (__int64)(short)(sVar8 + sVar6) + (__int64)(short)(sVar25 + sVar14);
-    uVar18 = (__int64)(short)(sVar8 + sVar6) - (__int64)(short)(sVar25 + sVar14);
-    uVar21 = (unsigned __int64)(short)(sVar8 - sVar6);
-    uVar22 = (unsigned __int64)(short)(sVar1 - sVar7);
-    sVar8 = sVar8 - sVar7;
-    sVar6 = sVar6 - sVar1;
-    uVar11 = (unsigned __int64)sVar8;
-    sVar14 = sVar14 - sVar2;
-    sVar25 = sVar25 - sVar15;
-    uVar9 = (unsigned __int64)sVar6;
-    uVar12 = (unsigned __int64)sVar14;
-    uVar13 = (unsigned __int64)sVar25;
-    *psVar10 = (short)((short)((short)((uVar19 + (uVar19 & 0x7fffffff) * 2 & 0xffffffff) << 2) +
-                              (short)((uVar20 + (uVar20 & 0x7fffffff) * 2 & 0xffffffff) << 2)) + 4
-                      >> 5);
-    psVar10[1] = (short)((short)((short)(((uVar11 & 0x3fffffff) * 4 + uVar9 & 0xffffffff) << 2) +
-                                 sVar14 + (short)((uVar12 & 0xffffffff) << 3) +
-                                ((short)((uVar13 & 0xffffffff) << 4) - sVar25)) + 4 >> 5);
-    psVar10[2] = (short)((short)(((sVar2 - sVar15) * -6 - (short)((uVar22 & 0xffffffff) << 4)) +
-                                (short)((uVar21 & 0xffffffff) << 4) +
-                                (short)((uVar24 + (uVar24 & 0x7fffffff) * 2 & 0xffffffff) << 1)) + 4
-                        >> 5);
-    psVar10[3] = (short)((short)((sVar6 * -9 -
-                                 (short)(((uVar12 & 0x3fffffff) * 4 + uVar13 & 0xffffffff) << 2)) +
-                                ((short)((uVar11 & 0xffffffff) << 4) - sVar8)) + 4 >> 5);
-    psVar10[4] = (short)((short)((short)((uVar17 + (uVar17 & 0x7fffffff) * 2 & 0xffffffff) << 2) +
-                                (short)((uVar18 + (uVar18 & 0x7fffffff) * 2 & 0xffffffff) << 2)) + 4
-                        >> 5);
-    psVar10[5] = (short)((short)((short)((uVar12 + (uVar13 & 0x3fffffff) * -4 & 0xffffffff) << 2) +
-                                 ((short)((uVar9 & 0xffffffff) << 4) - sVar6) +
-                                sVar8 + (short)((uVar11 & 0xffffffff) << 3)) + 4 >> 5);
-    psVar10[6] = (short)((short)(((sVar2 - sVar15) * 0x10 -
-                                 (short)((uVar22 + (uVar22 & 0x7fffffff) * 2 & 0xffffffff) << 1)) +
-                                ((short)((uVar21 + (uVar21 & 0x7fffffff) * 2 & 0xffffffff) << 1) -
-                                (short)((uVar24 & 0xffffffff) << 4))) + 4 >> 5);
-    param_1 = param_1 + 1;
-    psVar10[7] = (short)((short)(((short)((uVar11 + (uVar9 & 0x3fffffff) * -4 & 0xffffffff) << 2) +
-                                 ((short)((uVar12 & 0xffffffff) << 4) - sVar14)) -
-                                (sVar25 + (short)((uVar13 & 0xffffffff) << 3))) + 4 >> 5);
-    psVar10 = psVar10 + 8;
-    lVar26 = lVar26 + -1;
-    if (lVar26 == 0) break;
-    uVar9 = param_2 * 0xe & 0xffffffff;
-  }
-  lVar26 = 8;
-  uVar23 = 0;
-  psVar10 = &sStack_102;
-  puVar16 = (unsigned short *)(param_3 + 0x30);
-  do {
-    sVar25 = *(short *)(((int)asStack_f0 - param_3) + (int)puVar16);
-    sVar8 = psVar10[-0xf];
-    sVar15 = psVar10[-7];
-    sVar14 = *(short *)(((int)asStack_100 - param_3) + (int)puVar16);
-    psVar10 = psVar10 + 1;
-    sVar7 = *psVar10;
-    sVar1 = *(short *)((int)asStack_120 + (0x10 - param_3) + (int)puVar16);
-    sVar2 = *(short *)(((int)asStack_e0 - param_3) + (int)puVar16);
-    sVar6 = *(short *)(((int)asStack_120 - param_3) + (int)puVar16);
-    uVar24 = (unsigned __int64)(short)(sVar15 - sVar7);
-    uVar19 = (__int64)(short)(sVar1 + sVar2) + (__int64)(short)(sVar14 + sVar25);
-    uVar17 = (__int64)(short)(sVar1 + sVar2) - (__int64)(short)(sVar14 + sVar25);
-    uVar20 = (__int64)(short)(sVar8 + sVar6) + (__int64)(short)(sVar15 + sVar7);
-    uVar18 = (__int64)(short)(sVar8 + sVar6) - (__int64)(short)(sVar15 + sVar7);
-    uVar21 = (unsigned __int64)(short)(sVar8 - sVar6);
-    uVar22 = (unsigned __int64)(short)(sVar1 - sVar2);
-    sVar7 = sVar7 - sVar14;
-    sVar15 = sVar15 - sVar25;
-    sVar8 = sVar8 - sVar2;
-    sVar6 = sVar6 - sVar1;
-    uVar11 = (unsigned __int64)sVar7;
-    uVar12 = (unsigned __int64)sVar15;
-    uVar13 = (unsigned __int64)sVar8;
-    uVar9 = (unsigned __int64)sVar6;
-    iVar5 = aiStack_150[uVar23 & 3];
-    iVar3 = aiStack_150[iVar5 + 4];
-    iVar4 = aiStack_150[iVar5 + 5];
-    iVar5 = aiStack_150[iVar5 + 7];
-    puVar16[-0x18] =
-         (short)((short)((short)((uVar19 + (uVar19 & 0x7fffffff) * 2 & 0xffffffff) << 2) +
-                        (short)((uVar20 + (uVar20 & 0x7fffffff) * 2 & 0xffffffff) << 2)) * iVar3 +
-                 0x1000 >> 0xd);
-    puVar16[-0x10] =
-         (short)((short)((short)(((uVar13 & 0x3fffffff) * 4 + uVar9 & 0xffffffff) << 2) +
-                         sVar7 + (short)((uVar11 & 0xffffffff) << 3) +
-                        ((short)((uVar12 & 0xffffffff) << 4) - sVar15)) * iVar4 + 0x1000 >> 0xd);
-    *puVar16 = (short)((short)((sVar6 * -9 -
-                               (short)(((uVar11 & 0x3fffffff) * 4 + uVar12 & 0xffffffff) << 2)) +
-                              ((short)((uVar13 & 0xffffffff) << 4) - sVar8)) * iVar4 + 0x1000 >> 0xd
-                      );
-    puVar16[8] = (short)((short)((short)((uVar17 + (uVar17 & 0x7fffffff) * 2 & 0xffffffff) << 2) +
-                                (short)((uVar18 + (uVar18 & 0x7fffffff) * 2 & 0xffffffff) << 2)) *
-                         iVar3 + 0x1000 >> 0xd);
-    puVar16[0x10] =
-         (short)((short)((short)((uVar11 + (uVar12 & 0x3fffffff) * -4 & 0xffffffff) << 2) +
-                         ((short)((uVar9 & 0xffffffff) << 4) - sVar6) +
-                        sVar8 + (short)((uVar13 & 0xffffffff) << 3)) * iVar4 + 0x1000 >> 0xd);
-    puVar16[0x20] =
-         (short)((short)(((short)((uVar13 + (uVar9 & 0x3fffffff) * -4 & 0xffffffff) << 2) +
-                         ((short)((uVar11 & 0xffffffff) << 4) - sVar7)) -
-                        (sVar15 + (short)((uVar12 & 0xffffffff) << 3))) * iVar4 + 0x1000 >> 0xd);
-    puVar16[-8] = (short)((short)(((sVar14 - sVar25) * -6 - (short)((uVar22 & 0xffffffff) << 4)) +
-                                 (short)((uVar21 & 0xffffffff) << 4) +
-                                 (short)((uVar24 + (uVar24 & 0x7fffffff) * 2 & 0xffffffff) << 1)) *
-                          iVar5 + 0x1000 >> 0xd);
-    uVar23 = uVar23 + 1;
-    puVar16[0x18] =
-         (short)((short)(((sVar14 - sVar25) * 0x10 -
-                         (short)((uVar22 + (uVar22 & 0x7fffffff) * 2 & 0xffffffff) << 1)) +
-                        ((short)((uVar21 + (uVar21 & 0x7fffffff) * 2 & 0xffffffff) << 1) -
-                        (short)((uVar24 & 0xffffffff) << 4))) * iVar5 + 0x1000 >> 0xd);
-    puVar16 = puVar16 + 1;
-    lVar26 = lVar26 + -1;
-  } while (lVar26 != 0);
-  return;
-}
+    int scale[11];
+    short transform[8][8];
+    short (*column)[8] = transform;
+    int i;
 
+    scale[9] = 0;
+    scale[0] = 0;
+    scale[1] = 1;
+    scale[3] = 1;
+    scale[5] = 0xc99;
+    scale[4] = 0xca4;
+    scale[6] = 0xc8e;
+    scale[8] = 0xc6d;
+    scale[10] = 0xc4c;
+    scale[7] = 0xc78;
+    scale[2] = 3;
+
+    for (i = 0; i < 8; ++i) {
+        int x6 = (short)input[6 * stride];
+        int x7 = (short)input[7 * stride];
+        int x1 = (short)input[stride];
+        int x2 = (short)input[2 * stride];
+        int x4 = (short)input[4 * stride];
+        int x5 = (short)input[5 * stride];
+        int x3 = (short)input[3 * stride];
+        int x0 = (short)input[0];
+        TRANSFORM_EIGHT();
+
+        (*column)[0] = (short)((y0 + 4) >> 5);
+        (*column)[1] = (short)((y1 + 4) >> 5);
+        (*column)[2] = (short)((y2 + 4) >> 5);
+        (*column)[3] = (short)((y3 + 4) >> 5);
+        (*column)[4] = (short)((y4 + 4) >> 5);
+        (*column)[5] = (short)((y5 + 4) >> 5);
+        (*column)[6] = (short)((y6 + 4) >> 5);
+        (*column)[7] = (short)((y7 + 4) >> 5);
+        ++input;
+        ++column;
+    }
+
+    for (i = 0; i < 8; ++i) {
+        int x6 = transform[6][i];
+        int x0 = transform[0][i];
+        int x1 = transform[1][i];
+        int x5 = transform[5][i];
+        int x2 = transform[2][i];
+        int x4 = transform[4][i];
+        int x7 = transform[7][i];
+        int x3 = transform[3][i];
+        TRANSFORM_EIGHT();
+        int phase = scale[i & 3];
+        int even = scale[4 + phase];
+        int odd = scale[5 + phase];
+        int paired = scale[7 + phase];
+        output[0] = (short)((y0 * even + 0x1000) >> 13);
+        output[8] = (short)((y1 * odd + 0x1000) >> 13);
+        output[24] = (short)((y3 * odd + 0x1000) >> 13);
+        output[32] = (short)((y4 * even + 0x1000) >> 13);
+        output[40] = (short)((y5 * odd + 0x1000) >> 13);
+        output[56] = (short)((y7 * odd + 0x1000) >> 13);
+        output[16] = (short)((y2 * paired + 0x1000) >> 13);
+        output[48] = (short)((y6 * paired + 0x1000) >> 13);
+        ++output;
+    }
+}

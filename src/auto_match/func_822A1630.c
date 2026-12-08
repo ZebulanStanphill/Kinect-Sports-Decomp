@@ -1,75 +1,49 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned short wchar16;
 
-extern unsigned int DAT_831ce90c;
-extern int _CountLeadingZeros();
-extern void fn_82299AC8();
-extern void fn_82299D40();
-extern int fn_82358FD8();
-extern unsigned int lbl_82193834;
-extern unsigned int lbl_82193850;
+typedef struct Text_822A1630 {
+  char pad0[0x121c];
+  float alpha;
+  int busy;
+} Text_822A1630;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Obj_822A1630 {
+  char pad0[0x1c];
+  void *strings;
+  char pad20[0x14];
+  Text_822A1630 *text34;
+  Text_822A1630 *text38;
+} Obj_822A1630;
 
-void fn_822A1630(int param_1,int param_2)
+extern const char *lbl_82193850[];
+extern const char *lbl_82193834[];
+extern float lbl_831CE908[];
+extern void fn_82358FD8(void *p, wchar16 *buf, int len, const char *key);
+extern void fn_82299AC8(Text_822A1630 *t, const wchar16 *s);
+extern void fn_82299D40(Text_822A1630 *t, const wchar16 *a, const wchar16 *b);
 
+void fn_822A1630(Obj_822A1630 *o, int n)
 {
-  int iVar1;
-  uint uVar2;
-  void *pvVar3;
-  double dVar4;
-  undefined1 auStack_1030 [2048];
-  undefined1 auStack_830 [2056];
-  
-  iVar1 = param_2 * 4;
-  uVar2 = (param_2 + -5 == 0);
-  dVar4 = (double)DAT_831ce90c;
-  if ((*(char **)(&lbl_82193850 + iVar1) == (char *)0x0) ||
-     (**(char **)(&lbl_82193850 + iVar1) == '\0')) {
-    fn_82358FD8(*(void **)(param_1 + 0x1c),(int)auStack_1030,0x400,*(int *)(&lbl_82193834 + iVar1));
-    if (uVar2 == 0) {
-      pvVar3 = *(void **)(param_1 + 0x34);
-    }
-    else {
-      pvVar3 = *(void **)(param_1 + 0x38);
-    }
-    if (*(int *)((int)pvVar3 + 0x1220) != 0) {
+  wchar16 first[0x400];
+  wchar16 second[0x400];
+  int five = n == 5;
+  float alpha = lbl_831CE908[1];
+  Text_822A1630 *t;
+
+  if (lbl_82193850[n] != 0 && *lbl_82193850[n] != 0) {
+    fn_82358FD8(o->strings, first, 0x400, lbl_82193834[n]);
+    fn_82358FD8(o->strings, second, 0x400, lbl_82193850[n]);
+    t = five ? o->text38 : o->text34;
+    if (t->busy != 0) {
       return;
     }
-    fn_82299AC8(pvVar3,auStack_1030);
-  }
-  else {
-    fn_82358FD8(*(void **)(param_1 + 0x1c),(int)auStack_1030,0x400,*(int *)(&lbl_82193834 + iVar1));
-    fn_82358FD8(*(void **)(param_1 + 0x1c),(int)auStack_830,0x400,*(int *)(&lbl_82193850 + iVar1));
-    if (uVar2 == 0) {
-      pvVar3 = *(void **)(param_1 + 0x34);
-    }
-    else {
-      pvVar3 = *(void **)(param_1 + 0x38);
-    }
-    if (*(int *)((int)pvVar3 + 0x1220) != 0) {
+    fn_82299D40(t, first, second);
+  } else {
+    fn_82358FD8(o->strings, first, 0x400, lbl_82193834[n]);
+    t = five ? o->text38 : o->text34;
+    if (t->busy != 0) {
       return;
     }
-    fn_82299D40(pvVar3,(int)auStack_1030,(int)auStack_830);
+    fn_82299AC8(t, first);
   }
-  *(float *)((int)pvVar3 + 0x121c) = (float)dVar4;
-  return;
+  t->alpha = alpha;
 }

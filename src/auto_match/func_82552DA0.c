@@ -1,77 +1,63 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82552DA0 {
+    int prev;                       /* Node_82552DA0 *, tested as int */
+    int next;                       /* 0x04, Node_82552DA0 * */
+    int priority;                   /* 0x08 */
+    int fc;                         /* 0x0c */
+    int name;                       /* 0x10 */
+} Node_82552DA0;
 
-extern void fn_82522D98();
-extern void fn_82526A70();
+typedef struct List_82552DA0 {
+    int f0;
+    Node_82552DA0 anchor;           /* 0x04: prev = first node, next = unused */
+} List_82552DA0;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Obj_82552DA0 {
+    char pad0[0x84c];
+    List_82552DA0 list;             /* 0x84c */
+} Obj_82552DA0;
 
-undefined8 fn_82552DA0(int param_1,undefined4 param_2,void *param_3)
+extern Node_82552DA0 *fn_82522D98(unsigned int size);
+extern void fn_82526A70(int *dst, const char *src);
 
+int fn_82552DA0(Obj_82552DA0 *self, int priority, const char *name)
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  longlong lVar4;
-  undefined4 *puVar5;
-  undefined8 uVar6;
-  
-  lVar4 = 0x14;
-  uVar6 = 0;
-  fn_82522D98(0x14);
-  if (lVar4 != 0) {
-    puVar3 = (undefined4 *)lVar4;
-    *puVar3 = 0;
-    puVar3[1] = 0;
-    puVar3[2] = param_2;
-    puVar3[3] = 0;
-    puVar3[4] = 0;
-    if (param_3 != (void *)0x0) {
-      fn_82526A70(puVar3 + 4,param_3);
-    }
-    uVar6 = 1;
-    puVar2 = *(undefined4 **)(param_1 + 0x850);
-    puVar5 = (undefined4 *)(param_1 + 0x850);
-    while (puVar1 = puVar2, puVar1 != (undefined4 *)0x0) {
-      puVar5 = puVar1;
-      puVar2 = (undefined4 *)*puVar1;
-    }
-    if ((undefined4 *)puVar5[1] != (undefined4 *)0x0) {
-      puVar2 = (undefined4 *)puVar5[1];
-      do {
-        puVar5 = puVar2;
-        if (((int)puVar5[2] <= (int)puVar3[2]) && ((int)puVar5[2] < (int)puVar3[2])) {
-          puVar5 = (undefined4 *)*puVar5;
-          break;
+    List_82552DA0 *list = &self->list;
+    int result = 0;
+    Node_82552DA0 *node = fn_82522D98(0x14);
+    Node_82552DA0 *cur;
+    Node_82552DA0 *next;
+    int n;
+
+    if (node != 0) {
+        node->prev = 0;
+        node->next = 0;
+        node->priority = priority;
+        node->fc = 0;
+        node->name = 0;
+        if (name != 0)
+            fn_82526A70(&node->name, name);
+        result = 1;
+        cur = &list->anchor;
+        while (cur->prev != 0)
+            cur = (Node_82552DA0 *)cur->prev;
+        if (cur->next != 0) {
+            for (;;) {
+                cur = (Node_82552DA0 *)cur->next;
+                if (node->priority < cur->priority) {
+                } else if (node->priority > cur->priority) {
+                    cur = (Node_82552DA0 *)cur->prev;
+                    break;
+                }
+                if (cur->next == 0)
+                    break;
+            }
         }
-        puVar2 = (undefined4 *)puVar5[1];
-      } while ((undefined4 *)puVar5[1] != (undefined4 *)0x0);
+        next = (Node_82552DA0 *)cur->next;
+        cur->next = (int)node;
+        node->prev = (int)cur;
+        node->next = (int)next;
+        if (next != 0)
+            next->prev = (int)node;
     }
-    puVar2 = (undefined4 *)puVar5[1];
-    puVar5[1] = puVar3;
-    *puVar3 = puVar5;
-    puVar3[1] = puVar2;
-    if (puVar2 != (undefined4 *)0x0) {
-      *puVar2 = puVar3;
-    }
-  }
-  return uVar6;
+    return result;
 }

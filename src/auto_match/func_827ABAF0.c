@@ -1,43 +1,43 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8267BE38();
-extern int fn_827A9760();
-extern int fn_827ABA70();
+typedef struct Vec_827ABAF0 {
+  void **data;
+  unsigned size;
+} Vec_827ABAF0;
+extern void fn_8267BE38(void *p);
+extern void fn_827A9760(void *p);
+extern void fn_827ABA70(Vec_827ABAF0 *v, int start, unsigned count);
 
-
-void fn_827ABAF0(int *param_1,unsigned int param_2,unsigned __int64 param_3)
-
+void fn_827ABAF0(Vec_827ABAF0 *v, int start, unsigned count)
 {
-  int iVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  uVar3 = 0;
-  if ((param_3 & 0xffffffff) != 0) {
-    iVar4 = param_2 << 2;
-    uVar5 = param_2;
-    do {
-      if (((param_1 == (int *)0x0) || ((unsigned int)param_1[1] <= uVar5)) ||
-         (bVar2 = false, (int)uVar5 < 0)) {
-        bVar2 = true;
-      }
-      if (bVar2) break;
-      iVar1 = *(int *)(iVar4 + *param_1);
-      if (iVar1 != 0) {
-        fn_827A9760(iVar1);
-        fn_8267BE38(iVar1);
-      }
-      if (uVar5 < (unsigned int)param_1[1]) {
-        uVar5 = uVar5 + 1;
-        iVar4 = iVar4 + 4;
-      }
-      uVar3 = uVar3 + 1;
-    } while ((uVar3 & 0xffffffff) < (param_3 & 0xffffffff));
-  }
-  fn_827ABA70(param_1,param_2,param_3);
-  return;
-}
+  unsigned i;
+  int idx;
+  int off;
+  void *e;
+  unsigned char bad;
 
+  idx = start;
+  i = 0;
+  if (count != 0) {
+    off = start << 2;
+    do {
+      if (v == 0 || (unsigned)idx >= v->size || idx < 0) {
+        bad = 1;
+      } else {
+        bad = 0;
+      }
+      if (bad) {
+        break;
+      }
+      e = *(void **)((char *)v->data + off);
+      if (e != 0) {
+        fn_827A9760(e);
+        fn_8267BE38(e);
+      }
+      if ((unsigned)idx < v->size) {
+        idx++;
+        off += 4;
+      }
+      i++;
+    } while (i < count);
+  }
+  fn_827ABA70(v, start, count);
+}

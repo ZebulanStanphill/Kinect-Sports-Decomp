@@ -1,83 +1,91 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82415090();
+typedef struct Roll_82426D20 {
+    unsigned int pins; /* 0x0 */
+    int pad04;
+    int completed; /* 0x8 */
+} Roll_82426D20;
 
+typedef struct Frame_82426D20 {
+    int pad00;
+    Roll_82426D20 *first;  /* 0x4 */
+    Roll_82426D20 *second; /* 0x8 */
+} Frame_82426D20;
 
-__int64 fn_82426D20(int param_1)
+typedef struct Game_82426D20 {
+    int pad00;
+    Frame_82426D20 **frames; /* 0x04 */
+    char pad08[0x1c];
+    Frame_82426D20 *lastFrame; /* 0x24 */
+} Game_82426D20;
 
+extern int fn_82415090(Frame_82426D20 *frame);
+
+static __forceinline unsigned char IsStrike(Roll_82426D20 *roll)
 {
-  bool bVar1;
-  int *piVar2;
-  __int64 lVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  
-  lVar7 = 0;
-  uVar6 = 0;
-  do {
-    lVar3 = fn_82415090(*(unsigned int *)(uVar6 + *(int *)(param_1 + 4)));
-    uVar6 = uVar6 + 4;
-    lVar7 = lVar3 + lVar7;
-  } while (uVar6 < 0x28);
-  piVar2 = *(int **)(*(int *)(param_1 + 0x24) + 4);
-  iVar5 = *(int *)(*(int *)(param_1 + 4) + 0x20);
-  if (piVar2 == (int *)0x0) {
-    piVar2 = *(int **)(iVar5 + 4);
-    lVar3 = lVar7 + 0x1e;
-    if ((piVar2 == (int *)0x0) || (bVar1 = true, *piVar2 != 10)) {
-      bVar1 = false;
-    }
-    if (bVar1) {
-      piVar4 = *(int **)(*(int *)(*(int *)(param_1 + 4) + 0x1c) + 4);
-      lVar7 = lVar7 + 0x3c;
-      bVar1 = piVar4 == (int *)0x0;
-LAB_82426dac:
-      if ((bVar1) || (bVar1 = true, *piVar4 != 10)) {
-        bVar1 = false;
-      }
-      if (bVar1) {
-        lVar7 = lVar7 + 0x1e;
-      }
-      return lVar7;
-    }
-    if ((piVar2 != (int *)0x0) && (*(int **)(iVar5 + 8) != (int *)0x0)) {
-      iVar5 = **(int **)(iVar5 + 8) + *piVar2;
-LAB_82426e34:
-      bVar1 = true;
-      if (iVar5 == 10) goto LAB_82426e44;
-    }
-  }
-  else {
-    piVar4 = *(int **)(*(int *)(param_1 + 0x24) + 8);
-    if (piVar4 != (int *)0x0) {
-      if (piVar4[2] != 0) {
-        return lVar7;
-      }
-      if ((*piVar2 == 10) && (*piVar4 == 10)) {
-        return lVar7 + 0x1e;
-      }
-      return lVar7 + 0x14;
-    }
-    piVar4 = *(int **)(iVar5 + 4);
-    bVar1 = piVar4 == (int *)0x0;
-    if (*piVar2 == 10) {
-      lVar7 = lVar7 + 0x1e;
-      goto LAB_82426dac;
-    }
-    lVar3 = lVar7 + 0x14;
-    if (!bVar1) {
-      iVar5 = *piVar4;
-      goto LAB_82426e34;
-    }
-  }
-  bVar1 = false;
-LAB_82426e44:
-  if (!bVar1) {
-    return lVar3;
-  }
-  return lVar3 + 0x14;
+    return roll != 0 && roll->pins == 10;
 }
 
+static __forceinline unsigned char IsStrikeFrame(Frame_82426D20 *frame)
+{
+    return frame->first != 0 && frame->first->pins == 10;
+}
+
+static __forceinline unsigned char IsSpare(Frame_82426D20 *frame)
+{
+    Frame_82426D20 *spare = frame;
+
+    return spare->first != 0 && spare->second != 0 && spare->first->pins + spare->second->pins == 10;
+}
+
+static __forceinline unsigned char IsCompleted(Roll_82426D20 *roll)
+{
+    if (roll->completed != 0)
+        return 1;
+    return 0;
+}
+
+int fn_82426D20(Game_82426D20 *self)
+{
+    int total;
+    unsigned int i;
+    int score;
+    Frame_82426D20 *last;
+    Frame_82426D20 *eighth;
+    Frame_82426D20 *ninth;
+
+    total = 0;
+    for (i = 0; i < 10; i++) {
+        Frame_82426D20 **frames = self->frames;
+
+        total += fn_82415090(frames[i]);
+    }
+    last = self->lastFrame;
+    eighth = self->frames[7];
+    ninth = self->frames[8];
+    score = total;
+    if (last->first == 0) {
+        score = total + 30;
+        if (IsStrikeFrame(ninth)) {
+            score += 30;
+            if (IsStrikeFrame(eighth))
+                score += 30;
+        } else if (IsSpare(ninth)) {
+            score += 20;
+        }
+    } else if (last->second == 0) {
+        if (IsStrike(last->first)) {
+            score = total + 30;
+            if (IsStrikeFrame(ninth))
+                score += 30;
+        } else {
+            score = total + 20;
+            if (IsStrikeFrame(ninth))
+                score += 20;
+        }
+    } else if (!IsCompleted(last->second)) {
+        if (IsStrike(last->first) && IsStrike(last->second))
+            score = total + 30;
+        else
+            score = total + 20;
+    }
+    return score;
+}

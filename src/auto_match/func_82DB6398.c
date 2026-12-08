@@ -1,67 +1,84 @@
-extern int fn_82CE5410();
-extern int fn_82CE63B0();
-extern int fn_83080BC0();
-extern int fn_83089E78();
-extern unsigned int iStack_5c;
-extern unsigned int iStack_60;
-extern unsigned int uStack_58;
+typedef struct Pair_82DB6398 {
+    unsigned char *a;
+    unsigned char *b;
+} Pair_82DB6398;
 
+typedef struct PairArr_82DB6398 {
+    Pair_82DB6398 *data;
+    int count;
+    int cap;
+} PairArr_82DB6398;
 
-void fn_82DB6398(unsigned __int64 param_1,__int64 param_2,int param_3,unsigned __int64 param_4,int *param_5,
-                  int *param_6)
+typedef struct Vec_82DB6398 {
+    void **data;
+    int size;
+    int cap;
+} Vec_82DB6398;
 
+typedef struct AllocObj_82DB6398 AllocObj_82DB6398;
+
+typedef struct AllocVt_82DB6398 {
+    void *slots[4];
+    void (*Free)(AllocObj_82DB6398 *self, void *p, int n, int align);
+} AllocVt_82DB6398;
+
+struct AllocObj_82DB6398 {
+    AllocVt_82DB6398 *vt;
+};
+
+typedef struct Alloc_82DB6398 {
+    char pad[0x10];
+    AllocObj_82DB6398 *obj;
+} Alloc_82DB6398;
+
+extern Alloc_82DB6398 *fn_82CE5410(void);
+extern void fn_82CE63B0(AllocObj_82DB6398 *alloc, Vec_82DB6398 *v, int elemSize);
+extern void fn_83080BC0(void *a, float f, void *b);
+extern void fn_83089E78(void *src, PairArr_82DB6398 *out);
+
+static __forceinline int TrySet_82DB6398(unsigned char *flags, unsigned short idx)
 {
-  unsigned short uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int *piVar6;
-  struct { int first; int second; } stack_pair_60;
-
-  unsigned int uStack_58;
-  
-  stack_pair_60.first = 0;
-  stack_pair_60.second = 0;
-  uStack_58 = 0x80000000;
-  fn_83089E78(param_2 + 0x10,&stack_pair_60.first);
-  iVar4 = 0;
-  if (0 < stack_pair_60.second) {
-    iVar5 = 0;
-    do {
-      piVar6 = (int *)(iVar5 + stack_pair_60.first);
-      if (param_3 <= (int)(unsigned int)*(unsigned char *)(*piVar6 + 0xc)) {
-        iVar3 = (int)*(char *)(piVar6[1] + 0x10) + piVar6[1];
-        if (*(char *)(iVar3 + 0xe8) != '\x05') {
-          uVar1 = *(unsigned short *)(iVar3 + 0xa8);
-          iVar2 = *param_5;
-          if (7 < *(unsigned char *)((unsigned int)uVar1 + iVar2)) goto LAB_82db64b0;
-          if (*(char *)(iVar3 + 0xe8) != '\x05') {
-            if (*(char *)((unsigned int)uVar1 + iVar2) == '\0') {
-              *(unsigned char *)((unsigned int)uVar1 + iVar2) = 1;
-              fn_83080BC0(param_1,iVar3 + 0x130);
-            }
-          }
-        }
-        iVar3 = fn_82CE5410();
-        if (param_6[1] == (param_6[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-          fn_82CE63B0(*(unsigned int *)(iVar3 + 0x10),param_6,4);
-        }
-        *(int *)(param_6[1] * 4 + *param_6) = *piVar6;
-        param_6[1] = param_6[1] + 1;
-      }
-LAB_82db64b0:
-      iVar4 = iVar4 + 1;
-      iVar5 = iVar5 + 8;
-    } while (iVar4 < stack_pair_60.second);
-  }
-  iVar4 = fn_82CE5410();
-  stack_pair_60.second = 0;
-  if ((uStack_58 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar4 + 0x10) + 0x10))
-              (*(int **)(iVar4 + 0x10),stack_pair_60.first,uStack_58 & 0x3fffffff,8);
-  }
-  return;
+    if (flags[idx] != 0)
+        return 0;
+    flags[idx] = 1;
+    return 1;
 }
 
+void fn_82DB6398(char *self, int level, float f, unsigned char **flags,
+                 Vec_82DB6398 *out)
+{
+    PairArr_82DB6398 arr;
+    AllocObj_82DB6398 *obj;
+    int i;
+
+    arr.data = 0;
+    arr.count = 0;
+    arr.cap = (int)0x80000000;
+    fn_83089E78(self + 0x10, &arr);
+    for (i = 0; i < arr.count; i++) {
+        Pair_82DB6398 *pr = &arr.data[i];
+        if (level <= pr->a[0xc]) {
+            unsigned char *e = pr->b + *(signed char *)(pr->b + 0x10);
+            if (e[0xe8] != 5) {
+                if ((*flags)[*(unsigned short *)(e + 0xa8)] >= 8)
+                    continue;
+            }
+            if (e[0xe8] != 5) {
+                if (TrySet_82DB6398(*flags, *(unsigned short *)(e + 0xa8))) {
+                    unsigned char *s = e + 0xf0;
+                    fn_83080BC0(s + 0x40, f, s);
+                }
+            }
+            if (out->size == (out->cap & 0x3fffffff)) {
+                fn_82CE63B0(fn_82CE5410()->obj, out, 4);
+            }
+            out->data[out->size] = pr->a;
+            out->size = out->size + 1;
+        }
+    }
+    obj = fn_82CE5410()->obj;
+    arr.count = 0;
+    if ((arr.cap & (int)0x80000000) == 0) {
+        obj->vt->Free(obj, arr.data, arr.cap & 0x3fffffff, 8);
+    }
+}

@@ -1,55 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ref_8229D728 {
+    void *object;
+    void *count;
+} Ref_8229D728;
 
-extern void fn_822315A0();
-extern int fn_823F2E20();
-extern int fn_8266EC60();
-extern int fn_8266EF20();
-extern unsigned int lbl_821AB494;
+typedef struct Inner_8229D728 {
+    void *handle; /* 0x4 */
+    int f08;      /* 0x8 */
+    int value;    /* 0xc */
+    int f10;      /* 0x10 */
+    float f14;    /* 0x14 */
+    int f18;      /* 0x18 */
+    int f1c;      /* 0x1c */
+    int f20;      /* 0x20 */
+} Inner_8229D728;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Obj_8229D728 {
+    void *vtable;      /* 0x0 */
+    Inner_8229D728 in; /* 0x4 */
+    int f24;           /* 0x24 */
+} Obj_8229D728;
 
-undefined4 * fn_8229D728(undefined4 *param_1,undefined8 param_2,int param_3)
+typedef struct Settings_8229D728 {
+    char pad0[0x8c0];
+    int value; /* 0x8c0 */
+} Settings_8229D728;
 
+typedef struct Holder_8229D728 {
+    char pad0[0x4];
+    Settings_8229D728 *settings; /* 0x4 */
+} Holder_8229D728;
+
+typedef struct Game_8229D728 {
+    char pad0[0x2f4];
+    Holder_8229D728 *holder; /* 0x2f4 */
+} Game_8229D728;
+
+extern void fn_822315A0(void *p);
+extern void fn_823F2E20(void **dst, Ref_8229D728 *src);
+extern void *fn_8266EC60(void);
+extern Ref_8229D728 *fn_8266EF20(Ref_8229D728 *out, void *owner, void *name, int a, int b, unsigned int c);
+extern char lbl_821AB494[];
+
+static __forceinline void Inner_init(Inner_8229D728 *in)
 {
-  undefined8 uVar1;
-  undefined1 auStack_30 [4];
-  void *pvStack_2c;
-  
-  *param_1 = &lbl_821AB494;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[5] = 0xbf800000;
-  param_1[4] = 1;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[3] = *(undefined4 *)(*(int *)(*(int *)(param_3 + 0x2f4) + 4) + 0x8c0);
-  uVar1 = fn_8266EC60();
-  uVar1 = fn_8266EF20(auStack_30,uVar1,param_2,0,0,0x18280143);
-  fn_823F2E20(param_1 + 1,uVar1);
-  if (pvStack_2c != (void *)0x0) {
-    fn_822315A0(pvStack_2c);
-  }
-  param_1[9] = 0;
-  return param_1;
+    in->handle = 0;
+    in->value = 0;
+    in->f10 = 1;
+    in->f08 = 0;
+    in->f14 = -1.0f;
+    in->f18 = 0;
+    in->f1c = 0;
+    in->f20 = 0;
+}
+
+Obj_8229D728 *fn_8229D728(Obj_8229D728 *self, void *name, Game_8229D728 *game)
+{
+    Ref_8229D728 tmp;
+
+    self->vtable = lbl_821AB494;
+    Inner_init(&self->in);
+    self->in.value = game->holder->settings->value;
+    fn_823F2E20(&self->in.handle, fn_8266EF20(&tmp, fn_8266EC60(), name, 0, 0, 0x18280143));
+    if (tmp.count != 0) {
+        fn_822315A0(tmp.count);
+    }
+    self->f24 = 0;
+    return self;
 }

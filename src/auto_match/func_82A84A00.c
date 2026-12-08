@@ -1,57 +1,66 @@
-extern unsigned int *auStack_1fc0;
-extern int fn_82A83D28();
-extern int fn_82A83E00();
-extern int fn_82A83F30();
-extern int fn_82A84058();
-extern int fn_82A84188();
-extern int fn_82A842B8();
-extern int fn_82A84308();
-extern int fn_82A86BE8();
-extern int fn_82F68CC0();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_1b3c;
-extern unsigned int uStack_1b40;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Entry_82A84A00 {
+    char data[0x60];
+} Entry_82A84A00;
 
-void fn_82A84A00(double param_1,double param_2,unsigned int *param_3,char param_4)
+typedef struct Set_82A84A00 {
+    int count;
+    Entry_82A84A00 *entries;
+} Set_82A84A00;
 
+typedef struct Source_82A84A00 {
+    int count;
+    Entry_82A84A00 *entries;
+    int pad[2];
+    Entry_82A84A00 inlineEntries[0x48];
+} Source_82A84A00;
+
+extern Source_82A84A00 *fn_82A86BE8(Source_82A84A00 *source);
+extern void fn_82A842B8(__vector4 *targets);
+extern void fn_82A84308(__vector4 *targets);
+extern void fn_82A83E00(__vector4 *targets);
+extern void fn_82A84058(__vector4 *targets);
+extern void fn_82A83F30(__vector4 *targets);
+extern void fn_82A84188(__vector4 *targets);
+extern void fn_82A83D28(const __vector4 *targets, Set_82A84A00 *set, float amount);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+void fn_82A84A00(Set_82A84A00 *set, unsigned char mode, float second, float first)
 {
-  double dVar1;
-  unsigned char auStack_1fc0 [1152];
-  unsigned int uStack_1b40;
-  unsigned int uStack_1b3c;
-  
-  fn_82A86BE8(&uStack_1b40);
-  *param_3 = uStack_1b40;
-  fn_82F68CC0(param_3[1],uStack_1b3c,(unsigned __int64)uStack_1b40 * 0x60);
-  dVar1 = (double)lbl_821AAD20;
-  if (param_2 < dVar1) {
-    fn_82A84308(-param_2,auStack_1fc0,param_3);
-  }
-  else {
-    fn_82A842B8(param_2);
-  }
-  fn_82A83D28();
-  if (param_4 == '\x01') {
-    if (param_1 < dVar1) {
-      fn_82A84058(-param_1,auStack_1fc0,param_3);
-    }
-    else {
-      fn_82A83E00(param_1);
-    }
-  }
-  else {
-    if (param_4 != '\x02') {
-      return;
-    }
-    if (dVar1 < param_1) {
-      fn_82A83F30(param_1);
-    }
-    else {
-      fn_82A84188(-param_1,auStack_1fc0,param_3);
-    }
-  }
-  fn_82A83D28();
-  return;
-}
+    __vector4 targets[0x48];
+    Source_82A84A00 source;
+    float amount;
 
+    fn_82A86BE8(&source);
+    set->count = source.count;
+    memcpy(set->entries, source.entries, source.count * sizeof(Entry_82A84A00));
+    if (first >= 0.0f) {
+        amount = first;
+        fn_82A842B8(targets);
+    } else {
+        amount = -first;
+        fn_82A84308(targets);
+    }
+    fn_82A83D28(targets, set, amount);
+    if (mode == 1) {
+        if (second >= 0.0f) {
+            amount = second;
+            fn_82A83E00(targets);
+        } else {
+            amount = -second;
+            fn_82A84058(targets);
+        }
+    } else if (mode == 2) {
+        if (second > 0.0f) {
+            amount = second;
+            fn_82A83F30(targets);
+        } else {
+            amount = -second;
+            fn_82A84188(targets);
+        }
+    } else {
+        return;
+    }
+    fn_82A83D28(targets, set, amount);
+}

@@ -1,53 +1,69 @@
-extern unsigned int fStack_1c;
-extern unsigned int fStack_20;
-extern int fn_829C7AA8();
-extern int fn_829C7FC8();
-extern int fn_829C8848();
-extern unsigned int lbl_82028800;
-extern unsigned int lbl_820570E0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_83217B18;
-extern unsigned int lbl_83217B20;
+typedef struct Calibration_829DB5F0 {
+    char pad0[0x10];
+    float low;
+    float high;
+    float upperMargin;
+    float lowerMargin;
+} Calibration_829DB5F0;
 
+extern int fn_829C7AA8(int, unsigned int);
+extern int fn_829C7FC8(int, unsigned int, unsigned int, float *);
+extern int fn_829C8848(int, unsigned int);
+extern const float lbl_82028800;
+extern const float lbl_820570E0;
+extern Calibration_829DB5F0 lbl_83217B08;
 
-__int64 fn_829DB5F0(void)
-
+int fn_829DB5F0(void)
 {
-  __int64 lVar1;
-  float fStack_20;
-  float fStack_1c;
-  float afStack_18 [2];
-  
-  fn_829C7AA8(0,1);
-  lVar1 = fn_829C7FC8(0,1,6,&fStack_1c);
-  if (((lVar1 < 0) || (lVar1 = fn_829C7FC8(0,1,7,&fStack_20), lVar1 < 0)) ||
-     (lVar1 = fn_829C7FC8(0,1,8,afStack_18), lVar1 < 0)) goto LAB_829db718;
-  lbl_83217B18 = ((((unsigned __int64)(lbl_83217B18)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(fStack_1c - fStack_20)) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-  lbl_83217B18 = ((((unsigned __int64)(lbl_83217B18)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(afStack_18[0] - fStack_20)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-  if ((((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF) < lbl_821AAD20) {
-    if (lbl_821AAD20 <= (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF)) {
-      lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(lbl_82028800 - (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(lbl_820570E0 - (((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-      goto LAB_829db718;
-    }
-    lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(lbl_82028800)) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    if ((((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF) < (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF)) {
-      lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(lbl_820570E0 - (((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-      goto LAB_829db718;
-    }
-  }
-  else {
-    lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(lbl_820570E0)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-    if ((((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF) < (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF)) {
-      lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(lbl_82028800 - (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-      goto LAB_829db718;
-    }
-    lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(lbl_82028800 - (((unsigned __int64)(lbl_83217B18) >> 0) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-    if (lbl_821AAD20 <= (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF)) goto LAB_829db718;
-  }
-  lbl_83217B20 = ((((unsigned __int64)(lbl_83217B20)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)(lbl_820570E0 - (((unsigned __int64)(lbl_83217B18) >> 32) & 0xFFFFFFFF))) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-LAB_829db718:
-  fn_829C8848(0,1);
-  return lVar1;
-}
+    float lowValue;
+    float origin;
+    float highValue;
+    float low;
+    float high;
+    float upperMargin;
+    float lowerMargin;
+    int status;
 
+    fn_829C7AA8(0, 1);
+    status = fn_829C7FC8(0, 1, 6, &lowValue);
+    if (status < 0)
+        goto done;
+    status = fn_829C7FC8(0, 1, 7, &origin);
+    if (status < 0)
+        goto done;
+    status = fn_829C7FC8(0, 1, 8, &highValue);
+    if (status < 0)
+        goto done;
+
+    low = lowValue - origin;
+    high = highValue - origin;
+    if (low < 0.0f) {
+        if (high < 0.0f) {
+            upperMargin = lbl_82028800;
+            lowerMargin = lbl_820570E0;
+            if (high > low)
+                lowerMargin -= low;
+            else
+                lowerMargin -= high;
+        } else {
+            upperMargin = lbl_82028800 - high;
+            lowerMargin = lbl_820570E0 - low;
+        }
+    } else if (low < high) {
+        upperMargin = lbl_82028800 - high;
+        lowerMargin = lbl_820570E0;
+    } else {
+        upperMargin = lbl_82028800 - low;
+        lowerMargin = lbl_820570E0;
+        if (high < 0.0f)
+            lowerMargin -= high;
+    }
+    lbl_83217B08.low = low;
+    lbl_83217B08.high = high;
+    lbl_83217B08.upperMargin = upperMargin;
+    lbl_83217B08.lowerMargin = lowerMargin;
+
+done:
+    fn_829C8848(0, 1);
+    return status;
+}

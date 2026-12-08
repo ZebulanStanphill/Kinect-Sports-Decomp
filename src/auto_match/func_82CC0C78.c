@@ -1,37 +1,44 @@
-extern int fn_82CC0A18();
-extern unsigned int lbl_83177398;
-extern unsigned int lbl_8317739C;
-extern unsigned int lbl_831773A0;
-extern unsigned int lbl_8317741C;
+typedef struct Settings_82CC0C78 {
+    int f00;
+    int f04;
+    int f08;
+    int f0c;
+    int f10;
+    int f14;
+    int f18;
+} Settings_82CC0C78;
 
+typedef struct Self_82CC0C78 {
+    char pad0[0x54c8];
+    int mode; /* 0x54c8 */
+    char pad54cc[0x5520 - 0x54cc];
+    Settings_82CC0C78 settings; /* 0x5520 */
+} Self_82CC0C78;
 
-void fn_82CC0C78(int param_1,int param_2)
+extern Settings_82CC0C78 lbl_83177398[3][4];
 
+extern int fn_82CC0A18(Self_82CC0C78 *self, int level);
+
+void fn_82CC0C78(Self_82CC0C78 *self, int level)
 {
-  if (3 < param_2) {
-    param_2 = 3;
-  }
-  if (*(int *)(param_1 + 0x54c8) == 0) {
-    param_2 = param_2 * 0x1c;
-    *(unsigned int *)(param_1 + 0x5520) = *(unsigned int *)(&lbl_83177398 + param_2);
-    *(unsigned int *)(param_1 + 0x5524) = *(unsigned int *)(&lbl_8317739C + param_2);
-    *(unsigned int *)(param_1 + 0x5528) = *(unsigned int *)(&lbl_831773A0 + param_2);
-    *(unsigned int *)(param_1 + 0x552c) = *(unsigned int *)(param_2 + -0x7ce88c5c);
-    *(unsigned int *)(param_1 + 0x5530) = *(unsigned int *)(param_2 + -0x7ce88c58);
-    *(unsigned int *)(param_1 + 0x5534) = *(unsigned int *)(param_2 + -0x7ce88c54);
-    *(unsigned int *)(param_1 + 0x5538) = *(unsigned int *)(param_2 + -0x7ce88c50);
-  }
-  else {
-    param_2 = param_2 * 0x1c;
-    *(unsigned int *)(param_1 + 0x5520) = *(unsigned int *)(param_2 + -0x7ce88bf8);
-    *(unsigned int *)(param_1 + 0x5524) = *(unsigned int *)(param_2 + -0x7ce88bf4);
-    *(unsigned int *)(param_1 + 0x5528) = *(unsigned int *)(param_2 + -0x7ce88bf0);
-    *(unsigned int *)(param_1 + 0x552c) = *(unsigned int *)(param_2 + -0x7ce88bec);
-    *(unsigned int *)(param_1 + 0x5530) = *(unsigned int *)(param_2 + -0x7ce88be8);
-    *(unsigned int *)(param_1 + 0x5534) = *(unsigned int *)(&lbl_8317741C + param_2);
-    *(unsigned int *)(param_1 + 0x5538) = *(unsigned int *)(param_2 + -0x7ce88be0);
-  }
-  fn_82CC0A18();
-  return;
+    if (level > 3)
+        level = 3;
+    if (self->mode == 0) {
+        self->settings.f00 = lbl_83177398[0][level].f00;
+        self->settings.f04 = lbl_83177398[0][level].f04;
+        self->settings.f08 = lbl_83177398[0][level].f08;
+        self->settings.f0c = lbl_83177398[0][level].f0c;
+        self->settings.f10 = lbl_83177398[0][level].f10;
+        self->settings.f14 = lbl_83177398[0][level].f14;
+        self->settings.f18 = lbl_83177398[0][level].f18;
+    } else {
+        self->settings.f00 = lbl_83177398[1][level].f00;
+        self->settings.f04 = lbl_83177398[1][level].f04;
+        self->settings.f08 = lbl_83177398[1][level].f08;
+        self->settings.f0c = lbl_83177398[1][level].f0c;
+        self->settings.f10 = lbl_83177398[1][level].f10;
+        self->settings.f14 = lbl_83177398[1][level].f14;
+        self->settings.f18 = lbl_83177398[1][level].f18;
+    }
+    fn_82CC0A18(self, level);
 }
-

@@ -1,99 +1,119 @@
-extern unsigned int *auStack_60;
-extern int fn_8262FEC8();
-extern int fn_8263A1B8();
-extern int fn_8263A508();
-extern int fn_8263C7F0();
-extern int fn_8263C910();
-extern int fn_82F68CC0();
-extern unsigned int lbl_8320A88C;
-extern unsigned int lbl_8320A890;
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8320A89C;
-extern unsigned int lbl_8320A8A0;
-extern unsigned int lbl_8320A8A4;
-extern unsigned int lbl_8320A8A8;
-extern unsigned int lbl_8320A8B0;
-extern unsigned int lbl_8320A8B4;
-extern unsigned int lbl_8320A8B8;
-extern unsigned int uRam8320a840;
-extern unsigned int uStack_58;
+/* Sets up predicated tiling for the given screen tiles: keeps a copy of the tiles, sizes the EDRAM
+   render target and depth buffer for the largest tile and recreates the two resolve textures. */
+#include <string.h>
 
+typedef struct TileRect_828373B8 {
+    int x1;
+    int y1;
+    int x2;
+    int y2;
+} TileRect_828373B8;
 
-void fn_828373B8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned int param_6)
+typedef struct Surface_828373B8 {
+    char pad00[0x2c];
+    unsigned int size;
+} Surface_828373B8;
 
+typedef struct SurfaceParams_828373B8 {
+    unsigned int base;
+    unsigned int hierZBase;
+    int colorExpBias;
+    int pad0c;
+} SurfaceParams_828373B8;
+
+typedef struct Tiling_828373B8 {
+    TileRect_828373B8 tiles[9];
+    int textureFormat;
+    char pad94[0xdc - 0x94];
+    unsigned int textureHeight;
+    unsigned int textureWidth;
+    int pade4;
+    void *device; /* read through its own symbol, lbl_8320A898 */
+    int tileCount;
+    Surface_828373B8 *renderTarget;
+    Surface_828373B8 *depthStencil;
+    void *textures[2];
+    int flags;
+    int enabled;
+    int frame;
+} Tiling_828373B8;
+
+extern Tiling_828373B8 lbl_8320A7B0;
+extern void *lbl_8320A898;
+
+extern unsigned int fn_8262FEC8(void *resource);
+extern void fn_8263A1B0(void *device, int index, Surface_828373B8 *surface);
+extern void fn_8263A508(void *device, Surface_828373B8 *surface);
+extern Surface_828373B8 *fn_8263C910(unsigned int width, unsigned int height, int format,
+                                     unsigned int multisample, SurfaceParams_828373B8 *params);
+extern void *fn_8263C7F0(unsigned int width, unsigned int height, int levels, int usage, int format,
+                         int textureFormat, int pool, int flags);
+
+void fn_828373B8(TileRect_828373B8 *tiles, int count, int colorFormat, int depthFormat,
+                 unsigned int multisample, int flags)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned char auStack_60 [8];
-  unsigned __int64 uStack_58;
-  
-  if (lbl_8320A8B4 == 0) {
-    return;
-  }
-  fn_8263A1B8(lbl_8320A898,0,0);
-  fn_8263A508(lbl_8320A898,0);
-  fn_82F68CC0(0xffffffff8320a7b0,param_1,(param_2 & 0xfffffff) << 4);
-  lbl_8320A89C = (int)param_2;
-  uVar2 = 0;
-  uVar3 = 0;
-  if (0 < lbl_8320A89C) {
-    piVar4 = (int *)(param_1 + 0xc);
-    do {
-      if ((int)uVar3 < piVar4[-1] - piVar4[-3]) {
-        uVar3 = piVar4[-1] - piVar4[-3];
-      }
-      if ((int)uVar2 < *piVar4 - piVar4[-2]) {
-        uVar2 = *piVar4 - piVar4[-2];
-      }
-      piVar4 = piVar4 + 4;
-      param_2 = param_2 - 1;
-    } while (param_2 != 0);
-  }
-  if ((param_5 & 0xffffffff) == 0) {
-    uVar2 = uVar2 + 0xf & 0xfffffff0;
-  }
-  else {
-    if ((param_5 & 0xffffffff) != 1) {
-      if ((param_5 & 0xffffffff) < 3) {
-        uVar2 = uVar2 + 7 & 0xfffffff8;
-        uVar3 = uVar3 + 0x27 & 0xffffffd8;
-      }
-      goto LAB_828374c4;
-    }
-    uVar2 = uVar2 + 7 & 0xfffffff8;
-  }
-  uVar3 = uVar3 + 0x4f & 0xffffffb0;
-LAB_828374c4:
-  uVar3 = uVar3 + 0x1f & 0xffffffe0;
-  uVar2 = uVar2 + 0x1f & 0xffffffe0;
-  if (lbl_8320A8A0 != 0) {
-    fn_8262FEC8();
-    lbl_8320A8A0 = 0;
-  }
-  uStack_58 = 0;
-  lbl_8320A8A0 = fn_8263C910(uVar3,uVar2,param_3,param_5,auStack_60);
-  fn_8263A1B8(lbl_8320A898,0);
-  if (lbl_8320A8A4 != 0) {
-    fn_8262FEC8();
-    lbl_8320A8A4 = 0;
-  }
-  lbl_8320A8A4 = fn_8263C910(uVar3,uVar2,param_4,param_5,auStack_60);
-  fn_8263A508(lbl_8320A898);
-  piVar4 = (int *)&lbl_8320A8A8;
-  do {
-    if (*piVar4 != 0) {
-      fn_8262FEC8();
-      *piVar4 = 0;
-    }
-    iVar1 = fn_8263C7F0(lbl_8320A890,lbl_8320A88C,1,1,0,uRam8320a840,0,3);
-    *piVar4 = iVar1;
-    piVar4 = piVar4 + 1;
-  } while ((int)piVar4 < -0x7cdf5750);
-  lbl_8320A8B8 = 0;
-  lbl_8320A8B0 = param_6;
-  return;
-}
+    Tiling_828373B8 *tiling = &lbl_8320A7B0;
+    int i;
+    int maxHeight;
+    int maxWidth;
+    unsigned int width;
+    unsigned int height;
+    SurfaceParams_828373B8 params;
 
+    if (tiling->enabled == 0)
+        return;
+    fn_8263A1B0(lbl_8320A898, 0, 0);
+    fn_8263A508(lbl_8320A898, 0);
+    memcpy(tiling, tiles, count * sizeof(TileRect_828373B8));
+    maxHeight = 0;
+    tiling->tileCount = count;
+    maxWidth = 0;
+    for (i = 0; i < count; i++) {
+        if (tiles[i].x2 - tiles[i].x1 > maxWidth)
+            maxWidth = tiles[i].x2 - tiles[i].x1;
+        if (tiles[i].y2 - tiles[i].y1 > maxHeight)
+            maxHeight = tiles[i].y2 - tiles[i].y1;
+    }
+    switch (multisample) {
+    case 0:
+        maxWidth = (maxWidth + 79) & ~79;
+        maxHeight = (maxHeight + 15) & ~15;
+        break;
+    case 1:
+        maxHeight = (maxHeight + 7) & ~7;
+        maxWidth = (maxWidth + 79) & ~79;
+        break;
+    case 2:
+        maxWidth = (maxWidth + 39) & ~39;
+        maxHeight = (maxHeight + 7) & ~7;
+        break;
+    }
+    width = (maxWidth + 31) & ~31;
+    height = (maxHeight + 31) & ~31;
+    if (tiling->renderTarget != 0) {
+        fn_8262FEC8(tiling->renderTarget);
+        tiling->renderTarget = 0;
+    }
+    memset(&params, 0, sizeof(params));
+    params.base = 0;
+    tiling->renderTarget = fn_8263C910(width, height, colorFormat, multisample, &params);
+    fn_8263A1B0(lbl_8320A898, 0, tiling->renderTarget);
+    if (tiling->depthStencil != 0) {
+        fn_8262FEC8(tiling->depthStencil);
+        tiling->depthStencil = 0;
+    }
+    params.base = tiling->renderTarget->size / 0x1400;
+    params.hierZBase = 0;
+    tiling->depthStencil = fn_8263C910(width, height, depthFormat, multisample, &params);
+    fn_8263A508(lbl_8320A898, tiling->depthStencil);
+    for (i = 0; i < 2; i++) {
+        if (tiling->textures[i] != 0) {
+            fn_8262FEC8(tiling->textures[i]);
+            tiling->textures[i] = 0;
+        }
+        tiling->textures[i] = fn_8263C7F0(tiling->textureWidth, tiling->textureHeight, 1, 1, 0,
+                                          tiling->textureFormat, 0, 3);
+    }
+    tiling->flags = flags;
+    tiling->frame = 0;
+}

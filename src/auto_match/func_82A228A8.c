@@ -1,162 +1,122 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct CacheEntry_82A228A8 {
+    struct CacheEntry_82A228A8 *next;
+    struct CacheEntry_82A228A8 *prev;
+    unsigned int size;
+    unsigned int reserved;
+    unsigned int timestamp;
+    unsigned int reserved14;
+    unsigned char priority;
+    unsigned char reserved19;
+    unsigned char samples;
+    unsigned char reserved1b;
+    unsigned int flags;
+} CacheEntry_82A228A8;
 
-extern void fn_82A1E228();
-extern void fn_82A20618();
-extern int fn_82A22760();
-extern unsigned int lbl_8315D2F0[];
-extern unsigned int lbl_83219B90[];
+typedef struct CacheDirectory_82A228A8 {
+    char lock[0x2c];
+    CacheEntry_82A228A8 list;
+} CacheDirectory_82A228A8;
 
-unsigned int fn_82A228A8(void)
+typedef struct CacheState_82A228A8 {
+    unsigned int reserved;
+    CacheDirectory_82A228A8 *directory;
+    char pad08[0x120];
+    unsigned int pending;
+    unsigned int reserved12c;
+    unsigned int scanStart;
+    unsigned int gracePeriod;
+    unsigned int bytesPerSecond;
+} CacheState_82A228A8;
+
+extern CacheState_82A228A8 lbl_83219B90;
+extern unsigned __int64 lbl_8315D2F0;
+extern void fn_82A1E228(unsigned __int64 *);
+extern void fn_82A20618(unsigned int);
+extern unsigned int fn_82A22760(__int64, __int64 *, unsigned char, int, int);
+
+void fn_82A228A8(void)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    union {
+        unsigned __int64 clock;
+        __int64 bytes;
+    } total;
 
-    r3 = ((unsigned int)stack) + (80);
-    r26 = 0;
-    r27 = 0;
-    r30 = 0;
-    r28 = 0;
-    r29 = 0;
-    fn_82A1E228();
-    r11 = (unsigned int)&lbl_83219B90;
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    r10 = (unsigned int)&lbl_8315D2F0;
-    r31 = (unsigned int)&lbl_83219B90;
-    r11 = 0x00980000u;
-    r9 = r11 | 0x9680u;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r6 + (44);
-    r10 = (unsigned int)(*(const unsigned __int64 *)((&lbl_8315D2F0)));
-    r8 = (r10 & 0xFFFFFFFFu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (44))));
-    r11 = (r9 & 0xFFFFFFFFu);
-    r5 = r11 - r8;
-    if (((r10) == (r11))) goto L_82A229EC;
-    r3 = -1;
-L_82A22914:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (28))));
-    r9 = ((r11) & 0x00000080u);
-    if (((r9) != (0))) goto L_82A229D4;
-    r8 = ((r11) & 0x00000040u);
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (26))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r11 = (r11 >> 8);
-    r7 = (r9 >> 10);
-    r11 = (r11 / r4);
-    if (((r8) == (0))) goto L_82A229A0;
-    r8 = r11 + r28;
-    if (((r8) < (r28))) goto L_82A22958;
-    r28 = r8;
-    if (((r8) >= (r11))) goto L_82A2295C;
-L_82A22958:
-    r28 = r3;
-L_82A2295C:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (24))));
-    if (((r11) < (20))) goto L_82A229C0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (312))));
-    r25 = -1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r30 = r7 + r30;
-    r9 = (r9 / r8);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (308))));
-    r11 = r9 + r11;
-    r11 = r11 + r8;
-    r11 = r25;
-    if (((r11) == (0))) goto L_82A229C0;
-    r27 = r7 + r27;
-    goto L_82A229C0;
-L_82A229A0:
-    r9 = r11 + r29;
-    if (((r9) < (r29))) goto L_82A229B8;
-    r29 = r9;
-    if (((r9) >= (r11))) goto L_82A229BC;
-L_82A229B8:
-    r29 = r3;
-L_82A229BC:
-    r26 = r7 + r26;
-L_82A229C0:
-    if (((r4) >= (255))) goto L_82A229D4;
-    r11 = r4 + (1);
-    *(unsigned char *)(((char *)(r10) + (26))) = (unsigned char)(r11);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-L_82A229D4:
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r11 = r6 + (44);
-    if (((r10) != (r11))) goto L_82A22914;
-    if (((r27) != (0))) goto L_82A229F4;
-L_82A229EC:
-    r11 = 1;
-    goto L_82A229F8;
-L_82A229F4:
-    r11 = r27;
-L_82A229F8:
-    r10 = (r30 >> 2);
-    if (((r27) < (r10))) goto L_82A22B14;
-    r10 = (r26 << 8);
-    r11 = (r10 / r11);
-    r9 = (r28 >> 8);
-    r11 = (r29 / r11);
-    if (((r11) <= (r9))) goto L_82A22B14;
-    r11 = 0;
-    r10 = 3;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    r7 = 0;
-    r11 = (r27 / r10);
-    r6 = 1;
-    r3 = (r11 << 10);
-    r5 = 20;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82A22760(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r31) + (296))) = (unsigned int)(r3);
-    r9 = 0;
-    r8 = r10 + (44);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (304))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (48))));
-    if (((r11) == (r8))) goto L_82A22ACC;
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-L_82A22A70:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r8 = ((r7) & 0x00000080u);
-    if (((r8) != (0))) goto L_82A22ABC;
-    r8 = ((r7) & 0x00000040u);
-    if (((r8) != (0))) goto L_82A22ABC;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r11) > (r8))) goto L_82A22ABC;
-    r4 = ((r7) & 0x00000002u);
-    if (((r4) != (0))) goto L_82A22ABC;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    if (((r4) < (r5))) goto L_82A22ABC;
-    r10 = r7 | 0x2u;
-    r9 = r8 + r9;
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r10);
-    if (((r4) >= (r5))) goto L_82A22ACC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-L_82A22ABC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r8 = r10 + (44);
-    if (((r11) != (r8))) goto L_82A22A70;
-L_82A22ACC:
-    r3 = 2;
-    fn_82A20618(r3);
-    r11 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r31) + (304))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (44))));
-    goto L_82A22B08;
-L_82A22AE8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r8 = ((r10) & 0x00000080u);
-    if (((r8) != (0))) goto L_82A22B04;
-    r10 = (r10 & 0x800000FFu) | ((((r10 << 31) | (r10 >> 1))) & 0x7FFFFF00u);
-    r10 = (r10 & 0x7FFFFFFFu);
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-L_82A22B04:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-L_82A22B08:
-    r10 = r9 + (44);
-    if (((r11) != (r10))) goto L_82A22AE8;
-L_82A22B14:
-    return r3;
+    unsigned int inactiveSize = 0;
+    unsigned int eligibleSize = 0;
+    unsigned int activeSize = 0;
+    unsigned int activeWeight = 0;
+    unsigned int inactiveWeight = 0;
+    unsigned int elapsed;
+    unsigned int divisor;
+    CacheEntry_82A228A8 *entry;
+    CacheDirectory_82A228A8 *directory;
+
+    fn_82A1E228(&total.clock);
+    elapsed = (unsigned int)(total.clock / 10000000) - (unsigned int)lbl_8315D2F0;
+    directory = lbl_83219B90.directory;
+    entry = directory->list.next;
+    while (entry != &directory->list) {
+        unsigned int flags = entry->flags;
+        if (!(flags & 0x80)) {
+            unsigned char samples = entry->samples;
+            unsigned int size = entry->size;
+            unsigned int kilobytes = size >> 10;
+            unsigned int weight = (flags >> 8) / samples;
+            if (flags & 0x40) {
+                unsigned int sum = weight + activeWeight;
+                activeWeight = sum < activeWeight || sum < weight ? ~0u : sum;
+                if (entry->priority >= 20) {
+                    unsigned int age = size / lbl_83219B90.bytesPerSecond;
+                    activeSize += kilobytes;
+                    if (age + entry->timestamp + lbl_83219B90.gracePeriod <= elapsed)
+                        eligibleSize += kilobytes;
+                }
+            } else {
+                unsigned int sum = weight + inactiveWeight;
+                inactiveWeight = sum < inactiveWeight || sum < weight ? ~0u : sum;
+                inactiveSize += kilobytes;
+            }
+            if (samples < 255) {
+                entry->samples = samples + 1;
+                directory = lbl_83219B90.directory;
+            }
+        }
+        entry = entry->next;
+    }
+
+    divisor = eligibleSize ? eligibleSize : 1;
+    if (eligibleSize >= activeSize / 4 &&
+        inactiveWeight / ((inactiveSize << 8) / divisor) > activeWeight >> 8) {
+        unsigned int marked = 0;
+        unsigned int scanStart;
+        total.bytes = 0;
+        lbl_83219B90.pending = fn_82A22760((eligibleSize / 3) << 10, &total.bytes, 20, 1, 0);
+        directory = lbl_83219B90.directory;
+        scanStart = lbl_83219B90.scanStart;
+        entry = directory->list.prev;
+        while (entry != &directory->list) {
+            unsigned int flags = entry->flags;
+            if (!(flags & 0x80) && !(flags & 0x40) && entry->size <= total.bytes && !(flags & 2) &&
+                entry->timestamp >= scanStart) {
+                entry->flags = flags | 2;
+                marked += entry->size;
+                if (marked >= total.bytes)
+                    break;
+                directory = lbl_83219B90.directory;
+            }
+            entry = entry->prev;
+        }
+        fn_82A20618(2);
+        lbl_83219B90.scanStart = 0;
+        directory = lbl_83219B90.directory;
+        entry = directory->list.next;
+        while (entry != &directory->list) {
+            unsigned int flags = entry->flags;
+            if (!(flags & 0x80)) {
+                entry->flags = ((flags >> 1) & 0x7fffff00) | (flags & 0xff);
+                directory = lbl_83219B90.directory;
+            }
+            entry = entry->next;
+        }
+    }
 }

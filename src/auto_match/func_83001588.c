@@ -1,39 +1,26 @@
-extern int fn_83005030();
-extern int fn_83005078();
-extern int fn_83005090();
+typedef struct { char pad[0x32]; unsigned short s32; char pad34[0x38]; unsigned short s6c; unsigned short s6e; } Obj;
+extern void fn_83005030(Obj *, int);
+extern void fn_83005078(Obj *, int, int);
+extern void fn_83005090(Obj *, int);
 
-
-unsigned __int64 fn_83001588(int param_1,unsigned int *param_2)
-
+int fn_83001588(Obj *o, unsigned char **cur)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  unsigned short uVar6;
-  unsigned char *pbVar7;
-  
-  pbVar7 = (unsigned char *)*param_2;
-  bVar1 = *pbVar7;
-  *param_2 = pbVar7 + 1;
-  bVar2 = pbVar7[1];
-  *param_2 = pbVar7 + 2;
-  uVar6 = *(unsigned short *)(pbVar7 + 2);
-  *param_2 = pbVar7 + 4;
-  *(unsigned short *)(param_1 + 0x32) = uVar6;
-  pbVar7 = (unsigned char *)*param_2;
-  bVar3 = *pbVar7;
-  *param_2 = pbVar7 + 1;
-  bVar4 = pbVar7[1];
-  *param_2 = pbVar7 + 2;
-  bVar5 = pbVar7[2];
-  *param_2 = pbVar7 + 3;
-  *(unsigned short *)(param_1 + 0x6c) = (unsigned short)bVar1;
-  fn_83005030(param_1,bVar2 != 0);
-  *(unsigned short *)(param_1 + 0x6e) = (unsigned short)bVar3;
-  fn_83005078(param_1,bVar4 != 0,bVar3);
-  fn_83005090(param_1,bVar5 != 0);
+  unsigned char a, b, e;
+  int d;
+  unsigned c;
+  unsigned short s;
+  a = *(*cur)++;
+  b = *(*cur)++;
+  s = *(unsigned short *)*cur;
+  *cur += 2;
+  o->s32 = s;
+  c = *(*cur)++;
+  d = *(*cur)++;
+  e = *(*cur)++;
+  o->s6c = a;
+  fn_83005030(o, b != 0);
+  o->s6e = c;
+  fn_83005078(o, d != 0, o->s6e);
+  fn_83005090(o, e != 0);
   return 1;
 }
-

@@ -1,25 +1,26 @@
-extern int fn_8265C940();
+typedef struct Block_82A3F7B8 {
+    void *data;
+    int size;
+    unsigned int freeMask;
+} Block_82A3F7B8;
 
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
 
-unsigned __int64 fn_82A3F7B8(int *param_1,unsigned __int64 param_2,int param_3,unsigned int param_4)
-
+int fn_82A3F7B8(Block_82A3F7B8 *self, int unused, int size, unsigned int count)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  
-  iVar2 = fn_8265C940((__int64)param_3 * (__int64)(int)param_4,0x24970000);
-  *param_1 = iVar2;
-  if (iVar2 == 0) {
-    iVar2 = 0;
-    uVar1 = 0xffffffff8007000e;
-    param_1[1] = 0;
-  }
-  else {
-    param_1[1] = param_3;
-    uVar1 = 0;
-    iVar2 = (1 << (param_4 & 0x3f)) + -1;
-  }
-  param_1[2] = iVar2;
-  return uVar1;
-}
+    unsigned int mask;
+    int hr;
 
+    self->data = fn_8265C940(size * count, 0x24970000);
+    if (self->data != 0) {
+        self->size = size;
+        hr = 0;
+        mask = (unsigned int)((unsigned __int64)1 << count) - 1;
+    } else {
+        hr = 0x8007000e;
+        mask = 0;
+        self->size = 0;
+    }
+    self->freeMask = mask;
+    return hr;
+}

@@ -1,106 +1,117 @@
-extern int fn_82BA02A8();
-extern int fn_82BB1E38();
-extern int fn_82BBBFB8();
-extern unsigned int lbl_820E7F98;
+typedef struct LinkageInfo_82BBC8E8 {
+    char pad0[0x380];
+    unsigned char locked[16];              /* 0x380 */
+    struct Node_82BBC8E8 *nodes[16];       /* 0x390 */
+    int types[16];                         /* 0x3D0 */
+    int indices[16];                       /* 0x410 */
+    int masks[16][4];                      /* 0x450 */
+    int swizzles[16][4];                   /* 0x550 */
+    int components[16][4];                 /* 0x650 */
+    char pad750[0x754 - 0x750];
+    void *log;                             /* 0x754 */
+} LinkageInfo_82BBC8E8;
 
+typedef struct NodeVtbl_82BBC8E8 {
+    void *slots[12];
+    unsigned int (*isInterpolated)(struct Node_82BBC8E8 *self); /* 0x30 */
+} NodeVtbl_82BBC8E8;
 
-void fn_82BBC8E8(__int64 param_1,int param_2,int param_3,__int64 param_4)
+typedef struct Node_82BBC8E8 {
+    NodeVtbl_82BBC8E8 *vtbl;
+    char pad4[0x8 - 0x4];
+    struct Node_82BBC8E8 *next; /* 0x08 */
+    char padC[0x10 - 0xC];
+    int input;                  /* 0x10 */
+    int output;                 /* 0x14 */
+    char pad18[0x38 - 0x18];
+    int slot;                   /* 0x38 */
+    char pad3C[0x50 - 0x3C];
+    int component;              /* 0x50 */
+    char pad54[0xE4 - 0x54];
+    unsigned int flags;         /* 0xE4 */
+} Node_82BBC8E8;
 
+typedef struct NodeList_82BBC8E8 {
+    char pad0[0x1C];
+    Node_82BBC8E8 *head; /* 0x1C */
+} NodeList_82BBC8E8;
+
+typedef struct Program_82BBC8E8 {
+    char pad0[0xA4];
+    NodeList_82BBC8E8 *nodes;  /* 0xA4 */
+    char padA8[0x818 - 0xA8];
+    unsigned char pending;     /* 0x818 */
+    unsigned char pending2;    /* 0x819 */
+    char pad81A[0x81C - 0x81A];
+    int pendingCount;          /* 0x81C */
+    char pad820[0x824 - 0x820];
+    int interpolatorCount;     /* 0x824 */
+} Program_82BBC8E8;
+
+static void SetInterpolator(Node_82BBC8E8 *node, int slot, int component)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  __int64 lVar14;
-  __int64 lVar15;
-  
-  iVar4 = (int)param_4;
-  iVar5 = (int)param_1;
-  if (*(char *)(iVar4 + iVar5 + 0x380) == '\0') {
-    fn_82BA02A8(*(unsigned int *)(iVar5 + 0x754),0xffffffff820e0de4,param_4,
-                 (&lbl_820E7F98)[param_3 * 3]);
-    if (iVar4 < 0xf) {
-      lVar14 = 0xf - param_4;
-      lVar10 = (param_4 + 0xe4U & 0x3fffffff) * 4 + param_1;
-      do {
-        puVar6 = (unsigned int *)lVar10;
-        lVar8 = 0;
-        puVar6[0x10] = puVar6[0x11];
-        puVar6[0x20] = puVar6[0x21];
-        lVar15 = 4;
-        *puVar6 = puVar6[1];
-        do {
-          uVar9 = (-0x278 - param_1) + lVar10 + lVar8;
-          uVar13 = (-0x27c - param_1) + lVar10 + lVar8;
-          uVar12 = (-0x23c - param_1) + lVar10 + lVar8;
-          uVar11 = (-0x1fc - param_1) + lVar10 + lVar8;
-          uVar2 = *(unsigned int *)
-                   ((int)(((-0x238 - param_1) + lVar10 + lVar8 & 0xffffffffU) << 2) + iVar5);
-          uVar3 = *(unsigned int *)
-                   ((int)(((-0x1f8 - param_1) + lVar10 + lVar8 & 0xffffffffU) << 2) + iVar5);
-          lVar8 = lVar8 + 1;
-          *(unsigned int *)((int)((uVar13 & 0xffffffff) << 2) + iVar5) =
-               *(unsigned int *)((int)((uVar9 & 0xffffffff) << 2) + iVar5);
-          *(unsigned int *)((int)((uVar12 & 0xffffffff) << 2) + iVar5) = uVar2;
-          *(unsigned int *)((int)((uVar11 & 0xffffffff) << 2) + iVar5) = uVar3;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-        lVar14 = lVar14 + -1;
-        lVar10 = lVar10 + 4;
-      } while (lVar14 != 0);
-    }
-    *(unsigned int *)(iVar5 + 0x3cc) = 0;
-    *(unsigned int *)(iVar5 + 0x40c) = 0;
-    lVar10 = param_1 + 0x73c;
-    *(unsigned int *)(iVar5 + 0x44c) = 0xf;
-    lVar14 = 4;
-    do {
-      *(unsigned int *)((int)lVar10 + -0x1fc) = 0;
-      *(unsigned int *)((int)lVar10 + -0xfc) = 0x13;
-      lVar10 = lVar10 + 4;
-      *(unsigned int *)lVar10 = 0;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
-    if ((*(char *)(param_2 + 0x818) == '\0') || (param_3 == 0x12)) {
-      if ((*(char *)(param_2 + 0x818) == '\0') || (param_3 != 0x12)) {
-        uVar9 = (unsigned __int64)*(unsigned int *)(param_2 + 0x824) - 1;
-        *(int *)(param_2 + 0x824) = (int)uVar9;
-      }
-      else {
-        uVar9 = (unsigned __int64)*(unsigned int *)(param_2 + 0x824);
-        *(unsigned char *)(param_2 + 0x818) = 0;
-        *(unsigned char *)(param_2 + 0x819) = 0;
-        *(unsigned int *)(param_2 + 0x81c) = 0;
-      }
-      fn_82BB1E38(param_2,uVar9);
-    }
-    else {
-      *(int *)(param_2 + 0x824) = *(int *)(param_2 + 0x824) + -1;
-      fn_82BB1E38(param_2);
-      *(int *)(param_2 + 0x81c) = *(int *)(param_2 + 0x81c) + -1;
-    }
-    for (piVar1 = *(int **)(*(int *)(param_2 + 0xa4) + 0x1c); piVar1[2] != 0;
-        piVar1 = (int *)piVar1[2]) {
-      if ((piVar1[0x39] & 1U) != 0) {
-        iVar7 = (**(int (***)())(*piVar1 + 0x30))(piVar1);
-        if ((((iVar7 != 0) && (piVar1[4] != 0)) && (piVar1[5] == 0)) && (iVar4 < piVar1[0xe])) {
-          piVar1[0xe] = piVar1[0xe] + -1;
-          piVar1[0x14] = piVar1[0x14];
-        }
-      }
-    }
-    fn_82BA02A8(*(unsigned int *)(iVar5 + 0x754),0xffffffff820e0dc4);
-    fn_82BBBFB8(param_1);
-  }
-  return;
+    node->slot = slot;
+    node->component = component;
 }
 
+extern const char *lbl_820E7F98[][3];
+
+extern void fn_82BA02A8(void *log, const char *format, ...);
+extern void fn_82BB1E38(Program_82BBC8E8 *program, int count);
+extern void fn_82BBBFB8(LinkageInfo_82BBC8E8 *self);
+
+void fn_82BBC8E8(LinkageInfo_82BBC8E8 *self, Program_82BBC8E8 *program, int type, int slot)
+{
+    Node_82BBC8E8 *node;
+    int i;
+    int j;
+
+    if (self->locked[slot])
+        return;
+
+    fn_82BA02A8(self->log, "Interpolator number %d of type %s requirement removed:\n", slot,
+                lbl_820E7F98[type][0]);
+
+    for (i = slot; i < 15; i++) {
+        self->nodes[i] = self->nodes[i + 1];
+        self->types[i] = self->types[i + 1];
+        self->indices[i] = self->indices[i + 1];
+        for (j = 0; j < 4; j++) {
+            self->masks[i][j] = self->masks[i + 1][j];
+            self->swizzles[i][j] = self->swizzles[i + 1][j];
+            self->components[i][j] = self->components[i + 1][j];
+        }
+    }
+    self->nodes[15] = 0;
+    self->types[15] = 0;
+    self->indices[15] = 15;
+    for (j = 0; j < 4; j++) {
+        self->masks[15][j] = 0;
+        self->swizzles[15][j] = 0x13;
+        self->components[15][j] = 0;
+    }
+
+    if (program->pending && type != 0x12) {
+        fn_82BB1E38(program, program->interpolatorCount--);
+        program->pendingCount--;
+    } else {
+        if (program->pending && type == 0x12) {
+            program->pending = 0;
+            program->pending2 = 0;
+            program->pendingCount = 0;
+            fn_82BB1E38(program, program->interpolatorCount);
+        } else {
+            fn_82BB1E38(program, --program->interpolatorCount);
+        }
+    }
+
+    for (node = program->nodes->head; node->next != 0; node = node->next) {
+        if ((node->flags & 1) && node->vtbl->isInterpolated(node) && node->input != 0 &&
+            node->output == 0 && node->slot > slot) {
+            SetInterpolator(node, node->slot - 1, node->component);
+        }
+    }
+
+    fn_82BA02A8(self->log, "New InterpolatorAssignments:\n");
+    fn_82BBBFB8(self);
+}

@@ -1,57 +1,57 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_8265C9E0();
-extern unsigned int lbl_821B5EBC[];
-extern unsigned int lbl_821B5EF4[];
-extern unsigned int lbl_821C7FB8[];
+extern void *fn_8265C9E0(unsigned int size);
+extern char lbl_821B5EBC[];
+extern char lbl_821B5EF4[];
+extern char lbl_821C7FB8[];
 
-void fn_823BD1D0(unsigned int r3, unsigned int r4)
+typedef struct Vt_823BD1D0 { void (*del)(void *, int); } Vt_823BD1D0;
+
+typedef struct Sub_823BD1D0 {
+    void *vt;
+    int value;
+    int pad[2];
+    __vector4 a;
+    __vector4 b;
+} Sub_823BD1D0;
+
+typedef struct Obj_823BD1D0 {
+    Vt_823BD1D0 *vt;
+    int pad[3];
+    Sub_823BD1D0 sub;
+} Obj_823BD1D0;
+
+static __forceinline void Sub_Copy(Sub_823BD1D0 *d, Sub_823BD1D0 *s)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0;
-    unsigned int ctr = 0;
+    d->vt = lbl_821C7FB8;
+    d->value = s->value;
+    d->vt = lbl_821B5EBC;
+    d->a = s->a;
+    d->b = s->b;
+}
+static __forceinline Obj_823BD1D0 *Obj_Ctor(Obj_823BD1D0 *o, Sub_823BD1D0 *s)
+{
+    o->vt = (Vt_823BD1D0 *)lbl_821B5EF4;
+    Sub_Copy(&o->sub, s);
+    return o;
+}
+Obj_823BD1D0 **fn_823BD1D0(Obj_823BD1D0 **out, Sub_823BD1D0 *src)
+{
+    Obj_823BD1D0 *n;
+    Obj_823BD1D0 *old;
 
-    r30 = r3;
-    r3 = 64;
-    r31 = r4;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_823BD248;
-    r11 = (unsigned int)&lbl_821B5EF4;
-    r10 = (unsigned int)&lbl_821C7FB8;
-    r11 = (unsigned int)&lbl_821B5EF4;
-    r8 = (unsigned int)&lbl_821B5EBC;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r7 = (unsigned int)&lbl_821C7FB8;
-    r9 = 16;
-    r11 = r3 + (16);
-    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r7);
-    r10 = 32;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r8 = (unsigned int)&lbl_821B5EBC;
-    *(unsigned int *)(((char *)(r3) + (20))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r8);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    *(__vector4 *)(((const char *)(r11) + (16))) = v0;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    *(__vector4 *)(((const char *)(r11) + (32))) = v0;
-    goto L_823BD24C;
-L_823BD248:
-    r3 = 0;
-L_823BD24C:
-    r11 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    if (((r3) == (0))) goto L_823BD274;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_823BD274:
-    r3 = r30;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    n = (Obj_823BD1D0 *)fn_8265C9E0(0x40);
+    if (n != 0) {
+        Obj_Ctor(n, src);
+    } else {
+        n = 0;
+    }
+    old = *out;
+    *out = n;
+    if (old != 0) {
+        old->vt->del(old, 1);
+    }
+    return out;
 }

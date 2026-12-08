@@ -1,18 +1,24 @@
-char fn_82483CC0(int param_1)
+typedef struct Obj_82483CC0 {
+    char pad[0x5c];
+    int f5c;
+    int f60;
+    char pad64[0x20];
+    int f84;
+    int f88;
+} Obj_82483CC0;
 
+int fn_82483CC0(Obj_82483CC0 *p)
 {
-  unsigned int uVar1;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x5c);
-  if (*(int *)(param_1 + 0x60) == 0) {
-    uVar1 = -(unsigned int)(*(int *)(param_1 + 0x88) == 0) & uVar1;
-  }
-  if (uVar1 != 0) {
-    if (*(int *)(param_1 + 0x84) != 0) {
-      return '\x05';
-    }
-    return (-(*(int *)(param_1 + 0x60) != 0) & 4U) + 6;
-  }
-  return '\0';
-}
+    int a = p->f5c;
 
+    if (p->f60 == 0) {
+        a = p->f88 == 0 ? a : 0;
+    }
+    if (a != 0) {
+        if (p->f84 != 0) {
+            return 5;
+        }
+        return p->f60 != 0 ? 10 : 6;
+    }
+    return 0;
+}

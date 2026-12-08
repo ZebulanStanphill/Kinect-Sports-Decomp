@@ -1,126 +1,180 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Value_8249B9D0 {
+    int object;          /* 0x00 */
+    int type;            /* 0x04 */
+    unsigned char value; /* 0x08 */
+} Value_8249B9D0;
 
-extern void fn_82273C88();
-extern void fn_82273CD8();
-extern int fn_82298280();
-extern void fn_8249BC10();
-extern void fn_8266DA38();
-extern void fn_8266DAA0();
-extern int fn_8266EC60();
-extern int fn_82672C20();
-extern void fn_828AAF70();
+typedef struct Hud_8249B9D0 {
+    int movie; /* 0x00 */
+    char pad4[0x48];
+    int visible; /* 0x4C */
+    char pad50[0xc];
+    int locked; /* 0x5C */
+} Hud_8249B9D0;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Widget_8249B9D0 Widget_8249B9D0;
 
-void fn_8249B9D0(void *param_1,int param_2)
+typedef struct WidgetVt_8249B9D0 {
+    char pad0[0x78];
+    void (*Show)(Widget_8249B9D0 *self); /* 0x78 */
+    void (*Hide)(Widget_8249B9D0 *self); /* 0x7C */
+} WidgetVt_8249B9D0;
 
+struct Widget_8249B9D0 {
+    WidgetVt_8249B9D0 *vt;
+};
+
+typedef struct Source_8249B9D0 Source_8249B9D0;
+
+typedef struct SourceVt_8249B9D0 {
+    char pad0[8];
+    char *(*GetPlayer)(Source_8249B9D0 *self); /* 0x08 */
+} SourceVt_8249B9D0;
+
+struct Source_8249B9D0 {
+    SourceVt_8249B9D0 *vt;
+};
+
+typedef struct Screen_8249B9D0 {
+    char pad0[0x18];
+    Widget_8249B9D0 *widget; /* 0x18 */
+    char pad1C[0x3d8];
+    Source_8249B9D0 *source; /* 0x3F4 */
+} Screen_8249B9D0;
+
+typedef struct Frontend_8249B9D0 {
+    char pad0[0x14];
+    Screen_8249B9D0 *screen; /* 0x14 */
+    int busy;                /* 0x18 */
+} Frontend_8249B9D0;
+
+typedef struct Game_8249B9D0 {
+    char pad0[0xd54];
+    Frontend_8249B9D0 *frontend; /* 0xD54 */
+} Game_8249B9D0;
+
+typedef struct Settings_8249B9D0 {
+    char pad0[0x24];
+    void *trouble; /* 0x24 */
+} Settings_8249B9D0;
+
+typedef struct Tracker_8249B9D0 {
+    char pad0[8];
+    int mode;     /* 0x008 */
+    int previous; /* 0x00C */
+    int resume;   /* 0x010 */
+    char pad14[0x3c];
+    int time; /* 0x050 */
+    char pad54[4];
+    int startTime; /* 0x058 */
+    char pad5C[0x14];
+    Game_8249B9D0 *game; /* 0x070 */
+    int paused;          /* 0x074 */
+    char pad78[0xc];
+    int f84; /* 0x084 */
+    int f88; /* 0x088 */
+    char pad8C[0x24];
+    Hud_8249B9D0 *hud; /* 0x0B0 */
+    char padB4[0x5c];
+    Settings_8249B9D0 *settings; /* 0x110 */
+} Tracker_8249B9D0;
+
+extern void fn_82298280(Hud_8249B9D0 *hud);
+extern void fn_82273CD8(Value_8249B9D0 *value, int type);
+extern void fn_82273C88(Value_8249B9D0 *value);
+extern void fn_82672C20(int movie, const char *path, Value_8249B9D0 *args, int count);
+extern void *fn_8266EC60(void);
+extern void fn_8266DAA0(void *self, int paused);
+extern void fn_8266DA38(void *self, int paused);
+extern void fn_828AAF70(void *self, unsigned char enable);
+extern void fn_8249BC10(Tracker_8249B9D0 *self);
+
+void fn_8249B9D0(Tracker_8249B9D0 *self, int mode)
 {
-  undefined4 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int *piVar4;
-  void *pvVar5;
-  int iVar6;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined1 uStack_48;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined1 uStack_38;
-  
-  iVar6 = *(int *)((int)param_1 + 8);
-  if (iVar6 != param_2) {
-    if (iVar6 == 1) {
-      *(undefined4 *)((int)param_1 + 0x84) = 0;
+    int previous;
+    Frontend_8249B9D0 *frontend;
+    Screen_8249B9D0 *screen;
+    Hud_8249B9D0 *hud;
+    Hud_8249B9D0 *target;
+    Source_8249B9D0 *source;
+    Value_8249B9D0 hide;
+    Value_8249B9D0 show;
+
+    if (self->mode == mode) {
+        return;
     }
-    else if (iVar6 == 2) {
-      if (*(int *)((int)param_1 + 0xb0) != 0) {
-        *(undefined4 *)(*(int *)((int)param_1 + 0xb0) + 0x4c) = 0;
-        fn_82298280();
-        uStack_50 = 0;
-        uStack_4c = 0;
-        puVar1 = *(undefined4 **)((int)param_1 + 0xb0);
-        fn_82273CD8(&uStack_50,2);
-        uStack_48 = 0;
-        fn_82672C20(*puVar1,0xffffffff821aa9d4,&uStack_50,1);
-        fn_82273C88(&uStack_50);
-      }
-      if (*(int *)((int)param_1 + 0x74) != 0) {
-        pvVar5 = (void *)fn_8266EC60();
-        fn_8266DAA0(pvVar5,(void *)0x0);
-        pvVar5 = (void *)fn_8266EC60();
-        fn_8266DA38(pvVar5,(void *)0x0);
-        *(undefined4 *)((int)param_1 + 0x74) = 0;
-      }
-    }
-    uVar2 = *(undefined4 *)((int)param_1 + 8);
-    *(int *)((int)param_1 + 8) = param_2;
-    *(undefined4 *)((int)param_1 + 0xc) = uVar2;
-    if (param_2 == 1) {
-      if (*(int *)((int)param_1 + 0x70) != 0) {
-        iVar6 = *(int *)(*(int *)((int)param_1 + 0x70) + 0xd54);
-        iVar3 = *(int *)(iVar6 + 0x14);
-        if ((iVar3 != 0) && (*(int *)(iVar6 + 0x18) == 0)) {
-          piVar4 = *(int **)(iVar3 + 0x18);
-          if (piVar4 != (int *)0x0) {
-            (**(code **)(*piVar4 + 0x7c))();
-          }
+    switch (self->mode) {
+    case 2:
+        hud = self->hud;
+        if (hud != 0) {
+            hud->visible = 0;
+            fn_82298280(hud);
+            hide.object = 0;
+            hide.type = 0;
+            target = self->hud;
+            fn_82273CD8(&hide, 2);
+            hide.value = 0;
+            fn_82672C20(target->movie, "_root.SetShowTroubleShooterText", &hide, 1);
+            fn_82273C88(&hide);
         }
-      }
-      *(undefined4 *)((int)param_1 + 0x58) = *(undefined4 *)((int)param_1 + 0x50);
-      *(undefined4 *)((int)param_1 + 0x10) = *(undefined4 *)((int)param_1 + 0xc);
-      fn_8249BC10(param_1);
-    }
-    else if (param_2 == 2) {
-      if ((*(int *)((int)param_1 + 0x88) == 0) &&
-         (puVar1 = *(undefined4 **)((int)param_1 + 0xb0), puVar1[0x17] == 0)) {
-        uStack_40 = 0;
-        uStack_3c = 0;
-        fn_82273CD8(&uStack_40,2);
-        uStack_38 = 1;
-        fn_82672C20(*puVar1,0xffffffff821aa9d4,&uStack_40,1);
-        fn_82273C88(&uStack_40);
-      }
-      if (*(int *)(*(int *)((int)param_1 + 0x110) + 0x24) != 0) {
-        pvVar5 = (void *)fn_8266EC60();
-        fn_8266DAA0(pvVar5,(void *)0x1);
-        pvVar5 = (void *)fn_8266EC60();
-        fn_8266DA38(pvVar5,(void *)0x1);
-        *(undefined4 *)((int)param_1 + 0x74) = 1;
-      }
-    }
-    else if ((param_2 == 3) && (*(int *)((int)param_1 + 0x70) != 0)) {
-      iVar6 = *(int *)(*(int *)((int)param_1 + 0x70) + 0xd54);
-      iVar3 = *(int *)(iVar6 + 0x14);
-      if ((iVar3 != 0) && (*(int *)(iVar6 + 0x18) == 0)) {
-        if (*(int **)(iVar3 + 0x18) != (int *)0x0) {
-          (**(code **)(**(int **)(iVar3 + 0x18) + 0x78))();
+        if (self->paused != 0) {
+            fn_8266DAA0(fn_8266EC60(), 0);
+            fn_8266DA38(fn_8266EC60(), 0);
+            self->paused = 0;
         }
-        if (*(int **)(iVar3 + 0x3f4) != (int *)0x0) {
-          iVar6 = (**(code **)(**(int **)(iVar3 + 0x3f4) + 8))();
-          fn_828AAF70((void *)(iVar6 + 0x150),'\x01');
-        }
-      }
+        break;
+    case 1:
+        self->f84 = 0;
+        break;
     }
-  }
-  return;
+    previous = self->mode;
+    self->mode = mode;
+    self->previous = previous;
+    switch (mode) {
+    case 3:
+        if (self->game != 0) {
+            frontend = self->game->frontend;
+            screen = frontend->screen;
+            if (screen != 0 && frontend->busy == 0) {
+                if (screen->widget != 0) {
+                    screen->widget->vt->Show(screen->widget);
+                }
+                source = screen->source;
+                if (source != 0) {
+                    fn_828AAF70(source->vt->GetPlayer(source) + 0x150, 1);
+                }
+            }
+        }
+        break;
+    case 2:
+        if (self->f88 == 0) {
+            target = self->hud;
+            if (target->locked == 0) {
+                show.object = 0;
+                show.type = 0;
+                fn_82273CD8(&show, 2);
+                show.value = 1;
+                fn_82672C20(target->movie, "_root.SetShowTroubleShooterText", &show, 1);
+                fn_82273C88(&show);
+            }
+        }
+        if (self->settings->trouble != 0) {
+            fn_8266DAA0(fn_8266EC60(), 1);
+            fn_8266DA38(fn_8266EC60(), 1);
+            self->paused = 1;
+        }
+        break;
+    case 1:
+        if (self->game != 0) {
+            frontend = self->game->frontend;
+            screen = frontend->screen;
+            if (screen != 0 && frontend->busy == 0 && screen->widget != 0) {
+                screen->widget->vt->Hide(screen->widget);
+            }
+        }
+        self->startTime = self->time;
+        self->resume = self->previous;
+        fn_8249BC10(self);
+        break;
+    }
 }

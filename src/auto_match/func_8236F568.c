@@ -1,51 +1,78 @@
-extern int fn_822B7900();
-extern int fn_8235A170();
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_8251FBA8();
-extern int fn_82536690();
-extern int fn_8265C9E0();
-extern int fn_8265CA60();
-extern int fn_8265CAA0();
-extern int XMemCpy();
+typedef struct Triple_8236F568 {
+    int a;
+    int b;
+    int c;
+} Triple_8236F568;
 
+typedef struct Table_8236F568 {
+    int *entries;
+} Table_8236F568;
 
-unsigned __int64 fn_8236F568(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct Obj_8236F568 {
+    char pad0[8];
+    Table_8236F568 *table;
+    char padC[0x14];
+    char list[4];
+} Obj_8236F568;
 
+typedef struct Locals_8236F568 {
+    Triple_8236F568 *triple;
+    Obj_8236F568 *owner;
+} Locals_8236F568;
+
+typedef struct Buf_8236F568 {
+    char pad0[0x24];
+    int entry;
+    Triple_8236F568 *triple;
+    Obj_8236F568 **owner;
+} Buf_8236F568;
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82536690(void *list, Triple_8236F568 **item);
+extern void *fn_8251F720(int name, int flags);
+extern unsigned int fn_8251FBA8(void *s);
+extern Buf_8236F568 *fn_8265CA60(unsigned int size);
+extern void XMemCpy(void *dst, void *src, unsigned int n);
+extern void fn_8251FA58(void *s);
+extern void fn_8265CAA0(void *p);
+extern int fn_8235A170(void);
+extern int fn_822B7900(int ctx, Buf_8236F568 *buf);
+
+int fn_8236F568(Obj_8236F568 *self, int name, int index)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int *puStack_40;
-  int aiStack_3c [1];
-  
-  puStack_40 = (unsigned int *)fn_8265C9E0(0x10);
-  iVar3 = 0;
-  if (puStack_40 == (unsigned int *)0x0) {
-    puStack_40 = (unsigned int *)0x0;
-  }
-  else {
-    *puStack_40 = 0;
-    puStack_40[1] = 0;
-    puStack_40[2] = 0;
-  }
-  fn_82536690(param_1 + 0x20,&puStack_40);
-  uVar1 = fn_8251F720(param_2,0);
-  if (uVar1 != 0) {
-    uVar2 = fn_8251FBA8(uVar1);
-    iVar3 = fn_8265CA60();
-    XMemCpy(iVar3,uVar1,uVar2);
-  }
-  *(unsigned int *)(iVar3 + 0x24) = *(unsigned int *)(**(int **)(param_1 + 8) + param_3 * 4);
-  *(unsigned int **)(iVar3 + 0x28) = puStack_40;
-  *(int **)(iVar3 + 0x2c) = aiStack_3c;
-  aiStack_3c[0] = param_1;
-  uVar2 = fn_8235A170();
-  uVar2 = fn_822B7900(uVar2,iVar3);
-  fn_8265CAA0(iVar3);
-  if ((uVar1 & 0xffffffff) != 0) {
-    fn_8251FA58(uVar1);
-  }
-  return uVar2;
-}
+    Locals_8236F568 l;
+    Triple_8236F568 *p;
+    Buf_8236F568 *buf = 0;
+    void *s;
+    int result;
 
+    p = (Triple_8236F568 *)fn_8265C9E0(0x10);
+    if (p != 0) {
+        l.triple = p;
+        p->a = 0;
+        p->b = 0;
+        p->c = 0;
+    } else {
+        l.triple = 0;
+    }
+    fn_82536690(self->list, &l.triple);
+    s = fn_8251F720(name, 0);
+    if (s != 0) {
+        unsigned int n = fn_8251FBA8(s);
+        buf = fn_8265CA60(n);
+        XMemCpy(buf, s, n);
+    }
+    {
+        Triple_8236F568 *t = l.triple;
+        Obj_8236F568 **o = &l.owner;
+        l.owner = self;
+        buf->entry = self->table->entries[index];
+        buf->owner = o;
+        buf->triple = t;
+    }
+    result = fn_822B7900(fn_8235A170(), buf);
+    fn_8265CAA0(buf);
+    if (s != 0)
+        fn_8251FA58(s);
+    return result;
+}

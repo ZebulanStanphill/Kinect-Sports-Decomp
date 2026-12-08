@@ -1,100 +1,65 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82964180();
-extern int fn_8296CF68();
-extern int fn_8296D7F0();
-extern int fn_82BA02A8();
-extern int fn_82F691F0();
-
-
-bool fn_82971580(int param_1)
-
+struct It_82971580 { unsigned f0; unsigned f4; };
+struct B_82971580 { unsigned f0; unsigned f4; char p8[0x20]; int f28; char p2c[4]; int f30; char p34[0x14]; int f48; char p4c[8]; int f54; };
+struct IT_82971580 { char p0[4]; unsigned flags; char p8[0x20]; int f28; };
+struct O_82971580 { char p0[4]; unsigned nA; unsigned nB; char pc[4]; struct IT_82971580 **A; struct B_82971580 **B; };
+extern void fn_8296CF68(void *);
+extern void fn_8296D7F0(void *);
+extern void fn_82BA02A8(void *);
+extern void fn_82964180(void *);
+extern void *memset(void *, int, unsigned);
+int fn_82971580(struct O_82971580 *o)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  
-  bVar3 = false;
-  fn_8296CF68();
-  uVar5 = 0;
-  if (*(int *)(param_1 + 4) != 0) {
-    iVar6 = 0;
-    bVar3 = false;
-    do {
-      iVar8 = *(int *)(iVar6 + *(int *)(param_1 + 0x10));
-      if (((*(unsigned int *)(iVar8 + 4) & 0x400) != 0) && (*(int *)(iVar8 + 0x28) == -1)) {
-        bVar3 = true;
-        *(unsigned int *)(iVar8 + 4) = *(unsigned int *)(iVar8 + 4) & 0xfffffbff;
-      }
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 4;
-    } while (uVar5 < *(unsigned int *)(param_1 + 4));
+  int changed = 0;
+  unsigned i, k, n;
+  struct IT_82971580 *it;
+  struct B_82971580 *b;
+  unsigned v;
+  fn_8296CF68(o);
+  for (i = 0; i < o->nA; i++) {
+    it = o->A[i];
+    if ((it->flags & 0x400) != 0 && it->f28 == -1) {
+      changed = 1;
+      it->flags = it->flags & 0xfffffbff;
+    }
   }
-  uVar5 = 0;
-  uVar4 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar6 = 0;
-    do {
-      puVar1 = *(unsigned int **)(*(int *)(param_1 + 0x14) + iVar6);
-      if (puVar1[0x15] == 0xffffffff) {
-        if ((*puVar1 & 0x10000000) != 0) {
-LAB_82971648:
-          uVar7 = *puVar1 | 0x10000000;
-          puVar1[0x15] = 1;
-          goto LAB_82971660;
-        }
-        uVar7 = *(unsigned int *)(*(int *)(puVar1[1] * 4 + *(int *)(param_1 + 0x10)) + 4);
-        if (((uVar7 & 0x300) != 0) && ((uVar7 & 0x800) != 0)) goto LAB_82971648;
+  k = 0;
+  for (i = 0; i < o->nB; i++) {
+    b = o->B[i];
+    if (b->f54 == -1) {
+      if ((b->f0 & 0x10000000) != 0) goto set;
+      v = o->A[b->f4]->flags;
+      if ((v & 0x300) != 0 && (v & 0x800) != 0) {
+set:
+        v = b->f0 | 0x10000000;
+        b->f54 = 1;
+        goto store;
       }
-      else {
-        uVar7 = *puVar1 & 0xefffffff;
-LAB_82971660:
-        *puVar1 = uVar7;
-      }
-      if ((puVar1[0x15] == 0xffffffff) && (puVar1[0x12] == 0xffffffff)) {
-        puVar1[0xc] = 0xffffffff;
-      }
-      else {
-        puVar1[0xc] = uVar5;
-        uVar5 = uVar5 + 1;
-      }
-      uVar4 = uVar4 + 1;
-      iVar6 = iVar6 + 4;
-    } while (uVar4 < *(unsigned int *)(param_1 + 8));
+    } else {
+      v = b->f0 & 0xefffffff;
+store:
+      b->f0 = v;
+    }
+    if (b->f54 == -1 && b->f48 == -1) {
+      b->f30 = -1;
+    } else {
+      b->f30 = k;
+      k++;
+    }
   }
-  if (uVar5 == *(unsigned int *)(param_1 + 8)) {
-    return !bVar3;
+  if (k == o->nB) return changed == 0;
+  fn_8296D7F0(o);
+  n = 0;
+  for (i = 0; i < o->nB; i++) {
+    b = o->B[i];
+    if (b->f54 == -1 && b->f48 == -1) {
+      fn_82BA02A8(b);
+      fn_82964180(b);
+    } else {
+      o->B[n] = b;
+      n++;
+    }
   }
-  fn_8296D7F0(param_1);
-  uVar9 = 0;
-  uVar5 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar6 = 0;
-    iVar8 = 0;
-    do {
-      iVar2 = *(int *)(iVar8 + *(int *)(param_1 + 0x14));
-      if ((*(int *)(iVar2 + 0x54) == -1) && (*(int *)(iVar2 + 0x48) == -1)) {
-        fn_82BA02A8(iVar2);
-        fn_82964180(iVar2);
-      }
-      else {
-        *(int *)(iVar6 + *(int *)(param_1 + 0x14)) = iVar2;
-        uVar9 = uVar9 + 1;
-        iVar6 = iVar6 + 4;
-      }
-      uVar5 = uVar5 + 1;
-      iVar8 = iVar8 + 4;
-    } while (uVar5 < *(unsigned int *)(param_1 + 8));
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0((uVar9 & 0x3fffffff) * 4 + (unsigned __int64)*(unsigned int *)(param_1 + 0x14),0,
-               (*(unsigned int *)(param_1 + 8) - uVar9 & 0x3fffffff) << 2);
+  memset(o->B + n, 0, (o->nB - n) * 4);
+  o->nB = n;
+  return 0;
 }
-

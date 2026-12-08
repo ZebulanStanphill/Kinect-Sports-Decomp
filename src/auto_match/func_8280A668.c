@@ -1,71 +1,81 @@
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_8201EB08;
-extern unsigned int lbl_8201EB10;
-extern unsigned int lbl_8201EB18;
-extern unsigned int lbl_8201EB24;
-extern unsigned int lbl_8201EB28;
-extern unsigned int lbl_8201EB2C;
-extern unsigned int lbl_8201EB30;
-extern unsigned int lbl_8201EB38;
-extern unsigned int lbl_8201EB40;
-extern unsigned int lbl_8201EB48;
-extern unsigned int lbl_8201EB50;
-extern unsigned int lbl_8201EB58;
-extern unsigned int lbl_8201EB60;
-extern unsigned int lbl_8201EB68;
-extern unsigned int lbl_8201EB70;
-extern unsigned int lbl_8201EB78;
+extern const double lbl_8201EB08; /* 1 / pi */
+extern const double lbl_8201EB10; /* largest reducible angle */
+extern const double lbl_8201EB18; /* quiet NaN */
+extern const float lbl_8201EB24;  /* 1.0f */
+extern const float lbl_8201EB28;  /* -1.0f */
+extern const float lbl_8201EB2C;  /* 0.5f */
+extern const double lbl_8201EB30; /* pi, high part */
+extern const double lbl_8201EB38; /* pi, low part */
+extern const double lbl_8201EB40;
+extern const double lbl_8201EB48;
+extern const double lbl_8201EB50;
+extern const double lbl_8201EB58;
+extern const double lbl_8201EB60;
+extern const double lbl_8201EB68;
+extern const double lbl_8201EB70;
+extern const double lbl_8201EB78;
+extern double fabs(double);
+extern double __fctid(double);
+extern double __fcfid(double);
+extern double __fsel(double, double, double);
 
-
-void fn_8280A668(unsigned __int64 param_1,float *param_2,float *param_3)
-
+static __forceinline double Polynomial(double square)
 {
-  double dVar1;
-  double dVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  
-  dVar2 = (double)fn_82F6A548();
-  dVar1 = ABS(dVar2);
-  dVar7 = (double)lbl_8201EB24;
-  dVar8 = dVar7;
-  if (dVar2 < 0.0) {
-    dVar8 = (double)lbl_8201EB28;
-  }
-  dVar5 = (double)(__int64)(lbl_8201EB08 * dVar1);
-  dVar9 = -(lbl_8201EB38 * dVar5 - -(lbl_8201EB30 * dVar5 - dVar1));
-  dVar6 = -(lbl_8201EB38 * (dVar5 - (double)lbl_8201EB2C) -
-           -(lbl_8201EB30 * (dVar5 - (double)lbl_8201EB2C) - dVar1));
-  dVar4 = dVar9 * dVar9;
-  dVar3 = dVar6 * dVar6;
-  dVar9 = (dVar7 + (((((((lbl_8201EB78 * dVar4 + lbl_8201EB70) * dVar4 + lbl_8201EB68) * dVar4 +
-                       lbl_8201EB60) * dVar4 + lbl_8201EB58) * dVar4 + lbl_8201EB50) * dVar4 +
-                    lbl_8201EB48) * dVar4 + lbl_8201EB40) * dVar4) * dVar9;
-  dVar6 = (dVar7 + (((((((lbl_8201EB78 * dVar3 + lbl_8201EB70) * dVar3 + lbl_8201EB68) * dVar3 +
-                       lbl_8201EB60) * dVar3 + lbl_8201EB58) * dVar3 + lbl_8201EB50) * dVar3 +
-                    lbl_8201EB48) * dVar3 + lbl_8201EB40) * dVar3) * dVar6;
-  if (((__int64)dVar5 & 1U) != 0) {
-    dVar9 = -dVar9;
-    dVar6 = -dVar6;
-  }
-  dVar3 = lbl_8201EB18;
-  dVar7 = lbl_8201EB18;
-  if (dVar1 - lbl_8201EB10 < 0.0) {
-    dVar3 = dVar9 * dVar8;
-    dVar7 = dVar6;
-  }
-  if (dVar1 == 0.0) {
-    dVar3 = dVar2;
-  }
-  *param_2 = (float)dVar3;
-  *param_3 = (float)dVar7;
-  fn_82F6A594();
-  return;
+    return (((((((lbl_8201EB78 * square + lbl_8201EB70) * square + lbl_8201EB68) * square + lbl_8201EB60) *
+                   square +
+               lbl_8201EB58) *
+                  square +
+              lbl_8201EB50) *
+                 square +
+             lbl_8201EB48) *
+                square +
+            lbl_8201EB40) *
+           square;
 }
 
+void fn_8280A668(double angle, float *sine, float *cosine)
+{
+    union {
+        double magnitude;
+        __int64 bits;
+    } input;
+
+    double turns;
+    double cosineTurns;
+    double sign;
+    double reduced;
+    double cosineReduced;
+    double square;
+    double cosineSquare;
+    double value;
+    double cosineValue;
+    double sineResult;
+    double cosineResult;
+    double excess;
+
+    input.magnitude = fabs(angle);
+    sign = __fsel(angle, lbl_8201EB24, lbl_8201EB28);
+    turns = __fcfid(__fctid(lbl_8201EB08 * input.magnitude));
+    cosineTurns = turns - lbl_8201EB2C;
+    reduced = input.magnitude - lbl_8201EB30 * turns;
+    cosineReduced = input.magnitude - lbl_8201EB30 * cosineTurns;
+    reduced -= lbl_8201EB38 * turns;
+    cosineReduced -= lbl_8201EB38 * cosineTurns;
+    square = reduced * reduced;
+    cosineSquare = cosineReduced * cosineReduced;
+    value = (lbl_8201EB24 + Polynomial(square)) * reduced;
+    cosineValue = (lbl_8201EB24 + Polynomial(cosineSquare)) * cosineReduced;
+    if (((__int64)turns & 1) != 0) {
+        value = -value;
+        cosineValue = -cosineValue;
+    }
+    value *= sign;
+    excess = input.magnitude - lbl_8201EB10;
+    cosineResult = __fsel(excess, lbl_8201EB18, cosineValue);
+    sineResult = __fsel(excess, lbl_8201EB18, value);
+    if (input.bits == 0) {
+        sineResult = angle;
+    }
+    *sine = (float)sineResult;
+    *cosine = (float)cosineResult;
+}

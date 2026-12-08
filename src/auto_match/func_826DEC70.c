@@ -1,152 +1,121 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Log_826DEC70 { char pad[0x2c]; unsigned f2c; unsigned f30; unsigned f34; char pad2[0x248 - 0x38]; unsigned f248; } Log_826DEC70;
+typedef struct Mov_826DEC70 {
+  char pad[0x28]; Log_826DEC70 inl;
+  char pad3[0x2e8 - 0x28 - sizeof(Log_826DEC70)]; int f2e8; char pad4[0x30c - 0x2ec]; int f30c; int pad5; Log_826DEC70 *f314;
+} Mov_826DEC70;
+typedef struct S20_826DEC70 { char pad[0x7c]; int f7c; int f80; } S20_826DEC70;
+typedef struct Sink_826DEC70 { char pad[0x20]; S20_826DEC70 *f20; } Sink_826DEC70;
+typedef struct Ldr_826DEC70 {
+  char pad[0x24]; int f24; unsigned f28; char pad2[4]; char f30[0x10]; float f40; int f44;
+  char pad3[0x78 - 0x48]; unsigned state; unsigned char abort; char pad4[3]; int count; int f84;
+  char pad5[0xd4 - 0x88]; char cs[0x1c]; char f_f0[0xc]; char f_fc[0xc];
+} Ldr_826DEC70;
+typedef struct Tag_826DEC70 { char pad[8]; int size; } Tag_826DEC70;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_8267C8D8();
-extern void fn_8267CB10();
-extern void fn_8267D9C0();
-extern int fn_82683D70();
-extern void fn_826C8C70();
-extern void fn_826C8EB8();
-extern void fn_826D6CF0();
-extern void fn_826D78C0();
-extern int fn_826D8DA0();
-extern void fn_826D9318();
-extern int fn_826DDDA0();
-extern void fn_826E7BA8();
-extern int fn_826E8858();
-extern void fn_826E9248();
-extern int fn_826E9378();
-extern void fn_826F4F68();
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void fn_8267C8D8(unsigned);
+extern void fn_8267CB10(unsigned);
+extern void fn_8267D9C0(unsigned);
+extern unsigned char fn_82683D70(int, void **);
+extern void fn_826C8C70(Log_826DEC70 *, const char *, ...);
+extern void fn_826C8EB8(Mov_826DEC70 *, void *, void *, int);
+extern void fn_826D6CF0(Ldr_826DEC70 *, unsigned, int);
+extern void fn_826D78C0(Log_826DEC70 *, const char *);
+extern unsigned char fn_826D8DA0(Ldr_826DEC70 *, Mov_826DEC70 *, int);
+extern void fn_826D9318(void *, int);
+extern void fn_826DDDA0(void *);
+extern void fn_826E7BA8(Log_826DEC70 *);
+extern int fn_826E8858(Log_826DEC70 *, void *);
+extern void fn_826E9248(Log_826DEC70 *, void *);
+extern void fn_826E9378(Log_826DEC70 *);
+extern void fn_826F4F68(Mov_826DEC70 *);
 
-/* WARNING: Inlined function: __savegprlr_20 */
-
-void fn_826DEC70(int param_1,void *param_2,int param_3)
-
+void fn_826DEC70(Ldr_826DEC70 *ldr, Mov_826DEC70 *mov, Sink_826DEC70 *sink)
 {
-  bool bVar1;
-  uint uVar2;
-  uint uVar3;
-  char cVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  void *pvVar8;
-  code *apcStack_90 [4];
-  undefined1 auStack_80 [8];
-  int iStack_78;
-  
-  pvVar8 = *(void **)((int)param_2 + 0x314);
-  if (pvVar8 == (void *)0x0) {
-    pvVar8 = (void *)((int)param_2 + 0x28);
-  }
-  RtlEnterCriticalSection(param_1 + 0xd4);
-  fn_826D9318((void *)(param_1 + 0xf0),*(uint *)(param_1 + 0x44));
-  fn_826D9318((void *)(param_1 + 0xfc),*(uint *)(param_1 + 0x44));
-  RtlLeaveCriticalSection(param_1 + 0xd4);
-  fn_826E9248((uint)pvVar8,(void *)(param_1 + 0x30));
-  fn_826C8C70(pvVar8,0xffffffff8200c800,(double)*(float *)(param_1 + 0x40),
-              *(undefined4 *)(param_1 + 0x44));
-  uVar5 = *(uint *)(param_1 + 0x28) / 0x1e;
-  iVar6 = 0;
-  *(undefined4 *)(param_1 + 0x80) = 0;
-  bVar1 = false;
-  if (uVar5 < 0x2000) {
-    uVar5 = 0x2000;
-  }
-  if ((uint)((*(int *)((int)pvVar8 + 0x34) - *(int *)((int)pvVar8 + 0x30)) +
-            *(int *)((int)pvVar8 + 0x2c)) < *(uint *)((int)param_2 + 0x270)) {
+  Log_826DEC70 *log;
+  int limit;
+  int pos;
+  unsigned char flag;
+  int type;
+  void *handler;
+  struct { char buf[8]; int size; } tag;
+  void (*fp)(Mov_826DEC70 *, void *);
+  int state;
+  int s2;
+  unsigned t;
+  void *cs;
+  S20_826DEC70 *s20;
+  Log_826DEC70 *inl;
+
+  log = mov->f314;
+  if (log == 0)
+    log = &mov->inl;
+  cs = ldr->cs;
+  RtlEnterCriticalSection(cs);
+  fn_826D9318(ldr->f_f0, ldr->f44);
+  fn_826D9318(ldr->f_fc, ldr->f44);
+  RtlLeaveCriticalSection(cs);
+  fn_826E9248(log, ldr->f30);
+  fn_826C8C70(log, "Note: SWF Frame Rate = %f, Frames = %d\n", (double)ldr->f40, ldr->f44);
+  limit = ldr->f28 / 0x1e;
+  inl = &mov->inl;
+  pos = 0;
+  ldr->count = 0;
+  flag = 0;
+  if (limit < 0x2000)
+    limit = 0x2000;
+  if ((log->f34 - log->f30) + log->f2c < mov->inl.f248) {
     do {
-      if (*(char *)(param_1 + 0x7c) != '\0') {
-        fn_826F4F68(param_2);
-        if ((param_3 != 0) && (iVar6 = *(int *)(param_3 + 0x20), iVar6 != 0)) {
-          iVar7 = *(int *)(iVar6 + 0x80) + 8;
-          fn_8267C8D8(iVar7);
-          *(undefined4 *)(iVar6 + 0x7c) = 3;
-          fn_8267CB10(*(int *)(iVar6 + 0x80) + 0x1c);
-          fn_8267D9C0(iVar7);
+      if (ldr->abort != 0) {
+        fn_826F4F68(mov);
+        if (sink != 0 && (s20 = sink->f20) != 0) {
+          t = (unsigned)s20->f80 + 8;
+          fn_8267C8D8(t);
+          s20->f7c = 3;
+          fn_8267CB10((unsigned)s20->f80 + 0x1c);
+          fn_8267D9C0(t);
         }
-        uVar5 = 3;
-        goto LAB_826def78;
+        fn_826D6CF0(ldr, ldr->state, 3);
+        return;
       }
-      uVar2 = fn_826E8858(pvVar8,auStack_80);
-      iVar6 = iStack_78 + iVar6;
-      if ((bVar1) &&
-         (((*(int *)(param_1 + 0x78) == 1 || ((int)uVar5 < iVar6)) || (0x2000 < iStack_78)))) {
-        fn_8267CB10(*(int *)(param_1 + 0x84) + 0x1c);
-        bVar1 = false;
-        iVar6 = 0;
+      type = fn_826E8858(log, &tag);
+      pos = tag.size + pos;
+      if (flag && (ldr->state == 1 || pos > limit || tag.size > 0x2000)) {
+        fn_8267CB10((unsigned)ldr->f84 + 0x1c);
+        flag = 0;
+        pos = 0;
       }
-      fn_826C8EB8(param_2,(void *)(param_1 + 0x24),auStack_80,0);
-      apcStack_90[0] = (code *)0x0;
-      if (uVar2 != 1) {
-        uVar3 = fn_82683D70(uVar2,apcStack_90);
-        if ((uVar3 & 0xff) == 0) {
-          fn_826C8C70(pvVar8,0xffffffff8200bfe0,uVar2);
-          fn_826E9378(pvVar8);
-        }
-        else {
-          (*apcStack_90[0])(param_2,auStack_80);
+      fn_826C8EB8(mov, &ldr->f24, &tag, 0);
+      handler = 0;
+      if (type != 1) {
+        if (fn_82683D70(type, &handler) != 0) {
+          ((void (*)(Mov_826DEC70 *, void *))handler)(mov, &tag);
+        } else {
+          fn_826C8C70(log, "*** no tag loader for type %d\n", type);
+          fn_826E9378(log);
         }
       }
-      fn_826E7BA8(pvVar8);
-      *(int *)(param_1 + 0x80) = *(int *)(param_1 + 0x80) + 1;
-      if (uVar2 == 1) {
-        cVar4 = fn_826D8DA0(param_1,param_2,0);
-        if (cVar4 == '\0') {
+      fn_826E7BA8(log);
+      ldr->count = ldr->count + 1;
+      if (type == 1) {
+        if (fn_826D8DA0(ldr, mov, 0) == 0)
           return;
-        }
-        bVar1 = true;
-        fn_826C8C70(pvVar8,0xffffffff8200c7f0);
-        if (param_3 != 0) {
-          fn_826DDDA0(param_3);
-        }
-      }
-      else if ((uVar2 == 0) &&
-              ((*(int *)((int)pvVar8 + 0x34) - *(int *)((int)pvVar8 + 0x30)) +
-               *(int *)((int)pvVar8 + 0x2c) != *(int *)((int)param_2 + 0x270))) {
-        fn_826D78C0(pvVar8,0xffffffff8200c788);
+        flag = 1;
+        fn_826C8C70(log, "  ShowFrame\n");
+        if (sink != 0)
+          fn_826DDDA0(sink);
+      } else if (type == 0 && (log->f34 - log->f30) + log->f2c != inl->f248) {
+        fn_826D78C0(log, "Warning: GFxLoader - GFxStream-end tag hit, but not at the end of the file yet; stopping for safety\n");
         break;
       }
-    } while ((uint)((*(int *)((int)pvVar8 + 0x34) - *(int *)((int)pvVar8 + 0x30)) +
-                   *(int *)((int)pvVar8 + 0x2c)) < *(uint *)((int)param_2 + 0x270));
+    } while ((log->f34 - log->f30) + log->f2c < inl->f248);
   }
-  if ((*(int *)((*(int *)((int)param_2 + 0x2e8) + 0x3f) * 0xc + (int)param_2) == 0) &&
-     ((*(int *)((int)param_2 + 0x2e8) != 0 || (*(int *)((int)param_2 + 0x30c) == 0)))) {
-    bVar1 = false;
+  if (*(int *)((char *)mov + (mov->f2e8 + 0x3f) * 0xc) == 0 && (mov->f2e8 != 0 || mov->f30c == 0)) {
+    fn_826D6CF0(ldr, ldr->state, 2);
+  } else {
+    fn_826D8DA0(ldr, mov, 1);
+    if (sink != 0)
+      fn_826DDDA0(sink);
   }
-  else {
-    bVar1 = true;
-  }
-  if (bVar1) {
-    fn_826D8DA0(param_1,param_2,1);
-    if (param_3 != 0) {
-      fn_826DDDA0(param_3);
-    }
-  }
-  else {
-    uVar5 = 2;
-LAB_826def78:
-    fn_826D6CF0(param_1,*(uint *)(param_1 + 0x78),uVar5);
-  }
-  return;
 }

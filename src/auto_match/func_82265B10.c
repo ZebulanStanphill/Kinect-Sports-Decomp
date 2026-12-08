@@ -1,66 +1,113 @@
-extern int fn_82265680();
-extern int fn_82266360();
-extern int fn_82266628();
-extern int fn_82266AE8();
-extern int fn_82517978();
-extern int fn_8252D370();
-extern int fn_8252D6E0();
-extern int fn_8266F2D0();
-extern int fn_82A1C098();
-extern int fn_82F691F0();
-extern unsigned int ltcg_pool_0_0f;
+#include <string.h>
+
+typedef struct PtrBase_82517978 {
+    void *pointer;
+    void *owner;
+} PtrBase_82517978;
+
+typedef struct Movie_82265B10 Movie_82265B10;
+
+typedef struct MovieVTable_82265B10 {
+    void *unused[3];
+    void (*stop)(Movie_82265B10 *);
+    void *unused10;
+    int (*ready)(Movie_82265B10 *);
+} MovieVTable_82265B10;
+
+struct Movie_82265B10 {
+    MovieVTable_82265B10 *vtable;
+};
+
+typedef struct UI_82265B10 {
+    char padding[0x8c0];
+    Movie_82265B10 *movie;
+} UI_82265B10;
+
+typedef struct State_82265B10 {
+    char padding[0xdc];
+    UI_82265B10 *ui;
+    char paddingE0[0x20];
+    char *layout;
+    unsigned int overlapped[7];
+    char request[0x3ec];
+    int phase;
+    int result;
+    int next;
+    char padding518[0xc];
+    void *selection;
+    void *owner;
+    char padding52c[0xc];
+    int failed;
+    char padding53c[0xf0];
+    unsigned int requestHandle;
+    int needsRetry;
+} State_82265B10;
+
+typedef struct XOverlapped_82A1C098 XOverlapped_82A1C098;
+
+extern unsigned int fn_82A1C098(XOverlapped_82A1C098 *ov);
+extern unsigned int fn_82A81AF0(unsigned int handle, unsigned int request, unsigned int overlapped);
+extern void fn_82265680(State_82265B10 *self);
+extern void fn_82266360(State_82265B10 *self, float dt);
+extern void fn_82266628(State_82265B10 *self, int mode, int phase);
+extern void fn_82266AE8(int self);
+extern void fn_8252D370(UI_82265B10 *ui);
+extern void fn_8252D6E0(char *ui, char *layout);
+extern void fn_82517978(PtrBase_82517978 *self, void *ptr, void *rep, unsigned char doThrow);
+extern void fn_8266F2D0(Movie_82265B10 *movie, PtrBase_82517978 *selection, int assign, float value,
+                        int *map);
 extern unsigned int lbl_83265A28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+extern const float ltcg_pool_0_0f;
 
-
-void fn_82265B10(unsigned __int64 param_1,int param_2)
-
+static __forceinline void SetPhase(int *phase, int value)
 {
-  int *piVar1;
-  int iVar2;
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
-
-  
-  if (*(int *)(param_2 + 0x50c) == 0) {
-    if (*(int *)(param_2 + 0x104) != 0x3e5) {
-      if (*(int *)(param_2 + 0x630) != 0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(param_2 + 0x104,0,0x1c);
-      }
-      iVar2 = fn_82A1C098(param_2 + 0x104);
-      if (iVar2 < 0) {
-        *(unsigned int *)(param_2 + 0x510) = 3;
-        *(unsigned int *)(param_2 + 0x514) = 3;
-        *(unsigned int *)(param_2 + 0x538) = 1;
-      }
-      fn_82265680(param_2);
-    }
-  }
-  else if (*(int *)(param_2 + 0x50c) == 2) {
-    piVar1 = *(int **)(*(int *)(param_2 + 0xdc) + 0x8c0);
-    iVar2 = (**(int (***)())(*piVar1 + 0x14))(piVar1);
-    if (iVar2 == 0) {
-      (**(int (***)())(*piVar1 + 0xc))(piVar1);
-    }
-    else {
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      fn_82266628(param_2,3,2);
-      fn_8252D370(*(unsigned int *)(param_2 + 0xdc));
-      fn_8252D6E0(*(unsigned int *)(param_2 + 0xdc),*(unsigned int *)(param_2 + 0x100));
-      fn_82266AE8(param_2);
-      *(unsigned int *)(param_2 + 0x50c) = 3;
-      if ((*(int *)(param_2 + 0x524) != 0) &&
-         (iVar2 = *(int *)(*(int *)(param_2 + 0xdc) + 0x8c0), iVar2 != 0)) {
-        stack_pair_30.first = 0;
-        stack_pair_30.second = 0;
-        fn_82517978(&stack_pair_30.first,*(unsigned int *)(param_2 + 0x524),
-                          *(unsigned int *)(param_2 + 0x528),0);
-        fn_8266F2D0((double)ltcg_pool_0_0f,iVar2,&stack_pair_30.first,0);
-      }
-    }
-  }
-  fn_82266360(param_1,param_2);
-  return;
+    *phase = value;
 }
 
+void fn_82265B10(State_82265B10 *self, float dt)
+{
+    Movie_82265B10 *movie;
+    switch (self->phase) {
+    case 0:
+        if (self->overlapped[0] != 997) {
+            if (self->needsRetry) {
+                memset(self->overlapped, 0, sizeof(self->overlapped));
+                fn_82A81AF0(self->requestHandle, (unsigned int)self->request, (unsigned int)self->overlapped);
+                self->needsRetry = 0;
+            } else {
+                int error = fn_82A1C098((XOverlapped_82A1C098 *)self->overlapped);
+                if (error < 0) {
+                    self->result = 3;
+                    self->next = 3;
+                    self->failed = 1;
+                    fn_82265680(self);
+                } else {
+                    fn_82265680(self);
+                }
+            }
+        }
+        break;
+    case 2:
+        movie = self->ui->movie;
+        if (movie->vtable->ready(movie) == 0) {
+            movie->vtable->stop(movie);
+        } else {
+            lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+            fn_82266628(self, 3, 2);
+            fn_8252D370(self->ui);
+            fn_8252D6E0((char *)self->ui, self->layout);
+            fn_82266AE8((int)self);
+            SetPhase(&self->phase, 3);
+            if (self->selection) {
+                movie = self->ui->movie;
+                if (movie) {
+                    PtrBase_82517978 selection = {0, 0};
+                    fn_82517978(&selection, self->selection, self->owner, 0);
+                    fn_8266F2D0(movie, &selection, 0, ltcg_pool_0_0f, 0);
+                }
+            }
+        }
+        break;
+    }
+    fn_82266360(self, dt);
+}

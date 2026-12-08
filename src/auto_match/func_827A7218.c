@@ -1,70 +1,77 @@
-#define true 1
-extern int fn_827A53E8();
-extern int fn_827A5B60();
-extern int fn_827A6A50();
+typedef struct Key_827A7218 {
+    int a;
+    int b;
+    unsigned int hash;
+} Key_827A7218;
 
+typedef struct Entry_827A7218 {
+    int next;
+    Key_827A7218 key;
+    int value;
+} Entry_827A7218;
 
-void fn_827A7218(unsigned int *param_1,int param_2)
+typedef struct Table_827A7218 {
+    int count;
+    unsigned int mask;
+    Entry_827A7218 entries[1];
+} Table_827A7218;
 
+typedef struct Map_827A7218 {
+    Table_827A7218 *table;
+} Map_827A7218;
+
+extern unsigned char fn_827A53E8(Key_827A7218 *k);
+extern void fn_827A5B60(Key_827A7218 *k, int flag);
+extern void fn_827A6A50(Entry_827A7218 *dst, Entry_827A7218 *src);
+
+void fn_827A7218(Map_827A7218 *map, Key_827A7218 *key)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  char cVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  
-  uVar7 = (unsigned __int64)*param_1;
-  if (uVar7 != 0) {
-    uVar1 = *(unsigned int *)(*param_1 + 4);
-    uVar3 = *(unsigned int *)(param_2 + 8) & uVar1;
-    uVar8 = (unsigned __int64)uVar3;
-    lVar10 = uVar8 * 0x14 + uVar7;
-    if ((*(int *)((int)lVar10 + 8) != -2) && ((*(unsigned int *)((int)lVar10 + 0x14) & uVar1) == uVar8)) {
-      uVar5 = uVar8;
-      uVar11 = 0xffffffffffffffff;
-      while( true ) {
-        uVar9 = uVar5;
-        lVar13 = lVar10 + 8;
-        puVar4 = (unsigned int *)lVar13;
-        if ((puVar4[3] & uVar1) == uVar8) {
-          lVar10 = lVar10 + 0xc;
-          cVar6 = fn_827A53E8(lVar10);
-          if (cVar6 != '\0') {
-            if (uVar3 == (unsigned int)uVar9) {
-              if (*puVar4 != 0xffffffff) {
-                lVar12 = (unsigned __int64)*puVar4 * 0x14 + uVar7 + 8;
-                fn_827A5B60(lVar10,0);
-                *puVar4 = 0xfffffffe;
-                fn_827A6A50(lVar13,lVar12);
-                lVar13 = lVar12;
-              }
-            }
-            else {
-              *(unsigned int *)((int)uVar11 * 0x14 + (int)uVar7 + 8) = *puVar4;
-            }
-            fn_827A5B60(lVar13 + 4,0);
-            *(unsigned int *)lVar13 = 0xfffffffe;
-            *(int *)*param_1 = *(int *)*param_1 + -1;
-            return;
-          }
-        }
-        uVar2 = *puVar4;
-        if (uVar2 == 0xffffffff) break;
-        lVar10 = (unsigned __int64)uVar2 * 0x14 + uVar7;
-        uVar5 = (unsigned __int64)uVar2;
-        uVar11 = uVar9;
-      }
-      return;
-    }
-  }
-  return;
-}
+    Table_827A7218 *t;
+    Entry_827A7218 *e;
+    Entry_827A7218 *n;
+    unsigned int mask;
+    int cur;
+    int natural;
+    int prev;
 
+    t = map->table;
+    if (t == 0) {
+        return;
+    }
+    mask = t->mask;
+    cur = key->hash & mask;
+    e = &t->entries[cur];
+    if (e->next == -2) {
+        return;
+    }
+    if ((e->key.hash & mask) != (unsigned int)cur) {
+        return;
+    }
+    natural = cur;
+    prev = -1;
+    for (;;) {
+        if ((e->key.hash & mask) == (unsigned int)natural && fn_827A53E8(&e->key) != 0) {
+            break;
+        }
+        prev = cur;
+        cur = e->next;
+        if (cur == -1) {
+            return;
+        }
+        e = &t->entries[cur];
+    }
+    if (natural == cur) {
+        if (e->next != -1) {
+            n = &t->entries[e->next];
+            fn_827A5B60(&e->key, 0);
+            e->next = -2;
+            fn_827A6A50(e, n);
+            e = n;
+        }
+    } else {
+        t->entries[prev].next = e->next;
+    }
+    fn_827A5B60(&e->key, 0);
+    e->next = -2;
+    map->table->count--;
+}

@@ -1,40 +1,12 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern void fn_82810328();
-extern void fn_82810558();
-extern float fn_82810BE8();
-
-/* WARNING: Inlined function: __savegprlr_29 */
-
-void fn_8305F6F0(void *param_1,void *param_2,float *param_3)
-
-{
-  void *pvVar1;
-  float fVar2;
-  
-  pvVar1 = param_2;
-  fn_82810328((void *)((int)param_1 + 0xc),param_1,param_2);
-  fVar2 = fn_82810BE8(param_2);
-  *param_3 = fVar2 * 0.5;
-  fn_82810558(param_2,param_1,0.5,pvVar1);
-  return;
+extern void fn_82810328(void *, void *, void *);
+extern float fn_82810BE8(void *);
+extern void fn_82810558(void *, void *, float, void *);
+extern float lbl_82002C5C;
+void fn_8305F6F0(char *a, void *b, float *out) {
+ float length, scale;
+ fn_82810328(a+0xc,a,b);
+ length=fn_82810BE8(b);
+ scale=lbl_82002C5C;
+ *out=length*scale;
+ fn_82810558(b,a,scale,b);
 }

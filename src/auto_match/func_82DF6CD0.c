@@ -1,74 +1,68 @@
-typedef unsigned char bool;
+typedef struct Context_82DF6CD0 {
+    unsigned char *entries; /* 0x50-byte entries; the type handle is at +0x16dc */
+} Context_82DF6CD0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern int fn_82DF6BF0(unsigned int handle);
+extern unsigned char *fn_82D5B188(unsigned char *header, unsigned char *body);
+extern int fn_82DF7AF8(unsigned char *body, Context_82DF6CD0 *ctx, void *arg);
 
-unsigned __int64
-fn_82DF6CD0(unsigned char *param_1,char param_2,int *param_3,unsigned int *param_4,unsigned int *param_5,
-           unsigned int *param_6,unsigned __int64 param_7)
-
+int fn_82DF6CD0(unsigned char *header, char native, Context_82DF6CD0 *ctx, unsigned int *elemSize,
+                int *typeOut, unsigned char **bodyOut, void *arg)
 {
-  bool bVar1;
-  __int64 lVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  int iVar5;
-  unsigned char *puVar6;
-  
-  *param_6 = 0;
-  switch(*param_1) {
-  case 0:
-  case 1:
-    *param_4 = 0x10;
-  default:
-switchD_82df6d18_caseD_7:
-    break;
-  case 2:
-  case 3:
-  case 10:
-  case 0xb:
-    iVar5 = (-(unsigned int)(param_2 != '\0') & 0x10) + 0x10;
-    goto LAB_82df6d90;
-  case 4:
-  case 5:
-  case 0xc:
-  case 0xd:
-    iVar5 = (-(unsigned int)(param_2 != '\0') & 0x10) + 0x20;
-LAB_82df6d90:
-    puVar6 = param_1 + iVar5;
-    lVar2 = fn_82DF6BF0(*(unsigned int *)((unsigned int)(unsigned char)param_1[1] * 0x50 + *param_3 + 0x16dc));
-    uVar4 = (unsigned int)lVar2;
-    *param_5 = uVar4;
-    if (8 < (lVar2 - 1U & 0xffffffff)) {
-__restgprlr_26:
-      return 1;
+    unsigned char *body;
+    int type;
+
+    *bodyOut = 0;
+    switch (header[0]) {
+    case 6:
+    case 14:
+        return 1;
+    case 4:
+    case 5:
+    case 12:
+    case 13:
+        body = header + (native ? 0x30 : 0x20);
+        break;
+    case 2:
+    case 3:
+    case 10:
+    case 11:
+        body = header + (native ? 0x20 : 0x10);
+        break;
+    case 0:
+    case 1:
+        *elemSize = 0x10;
+        return 0;
+    default:
+        return 0;
     }
-    bVar1 = (int)(lVar2 - 1U) != 0;
-    if (((lVar2 != 2 || !bVar1) && (lVar2 != 3 || !bVar1)) && (lVar2 != 4 || !bVar1)) {
-      if (lVar2 == 5 && bVar1) {
-        *param_5 = uVar4;
-        *param_4 = (unsigned int)(unsigned char)param_1[3];
-        if ((puVar6[0xb] & 0x20) == 0) {
-          uVar3 = fn_82D5B188(param_1,puVar6);
-          *param_6 = (int)uVar3;
-          uVar3 = fn_82DF7AF8(uVar3,param_3,param_7);
-          return uVar3;
+    type = fn_82DF6BF0(*(unsigned int *)(ctx->entries + header[1] * 0x50 + 0x16dc));
+    *typeOut = type;
+    switch (type) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        *typeOut = type;
+        *elemSize = header[3];
+        return 0;
+    case 5:
+        *typeOut = type;
+        *elemSize = header[3];
+        if (body[0xb] & 0x20) {
+            return 0;
         }
-        goto switchD_82df6d18_caseD_7;
-      }
-      if (((lVar2 == 6 && bVar1) || (lVar2 == 7 && bVar1)) || ((lVar2 == 8 && bVar1 || (bVar1)))) {
-        *param_4 = (unsigned int)(unsigned char)param_1[3];
-        *param_5 = uVar4;
-        *param_6 = puVar6;
-        uVar3 = fn_82DF7AF8(puVar6,param_3,param_7);
-        return uVar3;
-      }
+        *bodyOut = fn_82D5B188(header, body);
+        return fn_82DF7AF8(*bodyOut, ctx, arg);
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        *elemSize = header[3];
+        *typeOut = type;
+        *bodyOut = body;
+        return fn_82DF7AF8(body, ctx, arg);
+    default:
+        return 1;
     }
-    *param_5 = uVar4;
-    *param_4 = (unsigned int)(unsigned char)param_1[3];
-    break;
-  case 6:
-  case 0xe:
-    goto __restgprlr_26;
-  }
-  return 0;
 }

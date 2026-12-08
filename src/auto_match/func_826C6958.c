@@ -1,54 +1,44 @@
-extern int fn_8267C498();
-extern int fn_826BD928();
-extern int fn_826C52C8();
-
-
-void fn_826C6958(int param_1)
-
+struct VT_826C6958 { int p0[2]; int (*f8)(void *); int p3[7]; void (*f28)(void *, float); };
+struct VO_826C6958 { struct VT_826C6958 *vt; };
+struct Item_826C6958 { int p0; int refs; struct VO_826C6958 *obj; };
+struct List_826C6958 { int p0[2]; int items; unsigned count; };
+struct Sub_826C6958 { char p0[0x66]; unsigned char flags; char p1; struct VO_826C6958 vo; };
+struct Obj_826C6958 { char p0[0xa8]; int subs; unsigned nsubs; char p1[0x104]; struct List_826C6958 *list; };
+extern float fn_826C52C8(void);
+extern void *fn_826BD928(void *);
+extern void fn_8267C498(void *);
+void fn_826C6958(struct Obj_826C6958 *p)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  
-  if (*(int *)(param_1 + 0x1b4) != 0) {
-    uVar5 = fn_826C52C8();
-    iVar3 = *(int *)(param_1 + 0x1b4);
-    uVar2 = 0;
-    if (*(int *)(iVar3 + 0xc) != 0) {
-      iVar4 = 0;
+  unsigned i;
+  int off;
+  if (p->list != 0) {
+    float f = fn_826C52C8();
+    i = 0;
+    if (p->list->count > 0) {
+      off = 0;
       do {
-        iVar3 = *(int *)(iVar3 + 8);
-        iVar1 = *(int *)(iVar3 + iVar4);
-        if (iVar1 != 0) {
-          *(int *)(iVar1 + 4) = *(int *)(iVar1 + 4) + 1;
-        }
-        iVar3 = *(int *)(iVar3 + iVar4);
-        (**(int (***)())(**(int **)(iVar3 + 8) + 0x28))(uVar5);
-        fn_8267C498(iVar3);
-        iVar3 = *(int *)(param_1 + 0x1b4);
-        uVar2 = uVar2 + 1;
-        iVar4 = iVar4 + 4;
-      } while (uVar2 < *(unsigned int *)(iVar3 + 0xc));
+        int items = p->list->items;
+        int e = *(int *)(items + off);
+        struct Item_826C6958 *it;
+        if (e != 0) ((struct Item_826C6958 *)e)->refs++;
+        it = *(struct Item_826C6958 **)(items + off);
+        it->obj->vt->f28(it->obj, f);
+        fn_8267C498(it);
+        i++;
+        off += 4;
+      } while (i < p->list->count);
     }
-    uVar2 = 0;
-    if (*(int *)(param_1 + 0xac) != 0) {
-      iVar3 = 0;
+    i = 0;
+    if (p->nsubs > 0) {
+      off = 0;
       do {
-        iVar4 = *(int *)(*(int *)(param_1 + 0xa8) + iVar3);
-        if ((*(unsigned char *)(iVar4 + 0x66) & 0x80) != 0) {
-          iVar1 = (**(int (***)())(*(int *)(iVar4 + 0x68) + 8))(iVar4 + 0x68);
-          if (iVar1 == 2) {
-            fn_826BD928(iVar4 + 0x68);
-            ((int (*)())fn_826C6958)();
-          }
+        struct Sub_826C6958 *s = *(struct Sub_826C6958 **)(p->subs + off);
+        if (s->flags & 0x80) {
+          if (s->vo.vt->f8(&s->vo) == 2) fn_826C6958(fn_826BD928(&s->vo));
         }
-        uVar2 = uVar2 + 1;
-        iVar3 = iVar3 + 4;
-      } while (uVar2 < *(unsigned int *)(param_1 + 0xac));
+        i++;
+        off += 4;
+      } while (i < p->nsubs);
     }
   }
-  return;
 }
-

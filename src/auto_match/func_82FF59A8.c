@@ -1,107 +1,95 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Obj_82FF59A8 Obj_82FF59A8;
 
-extern unsigned int fn_82FA5060();
-extern int fn_82FA5190();
-extern int fn_82FF5CB8();
-extern void fn_8302A9F8();
-extern unsigned char fn_8302AA50();
-extern void fn_8302AB88();
-extern void fn_8302ABC0();
-extern int fn_8302AC18();
-extern unsigned int lbl_831BC768;
-extern unsigned int lbl_832642E4;
+typedef struct ObjVtbl_82FF59A8 {
+    void (*dtor)(Obj_82FF59A8 *self, int flags);
+} ObjVtbl_82FF59A8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+struct Obj_82FF59A8 {
+    ObjVtbl_82FF59A8 *vt;   /* 0x00 */
+    int pad04[6];           /* 0x04 */
+    float f1c;              /* 0x1c */
+    float f20;              /* 0x20 */
+    int pad24[4];           /* 0x24 */
+    int f34;                /* 0x34 */
+    int pad38;              /* 0x38 */
+};
 
-uint fn_82FF59A8(int param_1,void *param_2,char param_3,int param_4)
+typedef struct Vec_82FF59A8 {
+    Obj_82FF59A8 **begin;   /* 0x0 */
+    Obj_82FF59A8 **end;     /* 0x4 */
+    unsigned int cap;       /* 0x8 */
+} Vec_82FF59A8;
 
+typedef struct Owner_82FF59A8 {
+    int pad00;              /* 0x00 */
+    unsigned int max;       /* 0x04 */
+    Vec_82FF59A8 b;         /* 0x08 */
+    Vec_82FF59A8 a;         /* 0x14 */
+} Owner_82FF59A8;
+
+typedef struct Globals_82FF59A8 {
+    char pad[0x90];
+    int f90;
+} Globals_82FF59A8;
+
+extern void *fn_82FA5060(int heap, int size);
+extern void fn_82FA5190(int heap, void *p);
+extern void fn_82FF5CB8(Vec_82FF59A8 *v, Obj_82FF59A8 *o);
+extern Obj_82FF59A8 *fn_8302A9F8(void *mem);
+extern void fn_8302AA50(Obj_82FF59A8 *o, int a);
+extern void fn_8302AB88(Obj_82FF59A8 *o);
+extern void fn_8302ABC0(Obj_82FF59A8 *o);
+extern int fn_8302AC18(Obj_82FF59A8 *o, int a, int b);
+extern int lbl_831BC768;
+extern Globals_82FF59A8 *lbl_832642E4;
+
+Obj_82FF59A8 *fn_82FF59A8(Owner_82FF59A8 *self, int arg, unsigned char flag, int which)
 {
-  float fVar1;
-  float fVar2;
-  undefined4 *puVar3;
-  dword dVar4;
-  void *pvVar5;
-  int iVar6;
-  uint *puVar8;
-  int *piVar9;
-  uint uVar10;
-  undefined4 *puVar7;
-  
-  piVar9 = (int *)(param_1 + 0x14);
-  if (param_4 != 1) {
-    piVar9 = (int *)(param_1 + 8);
-  }
-  uVar10 = 0;
-  if ((uint)(piVar9[1] - *piVar9 >> 2) < *(uint *)(param_1 + 4)) {
-    pvVar5 = (void *)fn_82FA5060(lbl_831BC768,0x3c);
-    uVar10 = (ulonglong)(int)pvVar5;
-    if (pvVar5 == (void *)0x0) {
-      uVar10 = 0;
+    Vec_82FF59A8 *v;
+    Obj_82FF59A8 *obj;
+    Obj_82FF59A8 **it;
+    Obj_82FF59A8 **p;
+    void *mem;
+    float best;
+    int heap;
+
+    v = (which == 1) ? &self->a : &self->b;
+    obj = 0;
+    if ((unsigned int)(v->end - v->begin) < self->max) {
+        mem = fn_82FA5060(lbl_831BC768, 0x3c);
+        obj = mem ? fn_8302A9F8(mem) : 0;
     }
-    else {
-      fn_8302A9F8(pvVar5);
-      if ((uVar10 & 0xffffffff) != 0) goto LAB_82ff5a84;
+    if (obj == 0) {
+        best = 0.0f;
+        for (it = v->begin; it != v->end; it++) {
+            if ((*it)->f20 > best) {
+                obj = *it;
+                best = (*it)->f20;
+            }
+        }
+        if (obj == 0)
+            return 0;
+        obj->f1c = 0.0f;
+        fn_8302AA50(obj, 0);
+        fn_8302AB88(obj);
+        fn_82FF5CB8(v, obj);
     }
-  }
-  puVar8 = (uint *)*piVar9;
-  fVar1 = 0.0;
-  if (puVar8 == (uint *)piVar9[1]) {
-    return uVar10;
-  }
-  do {
-    fVar2 = *(float *)(*puVar8 + 0x20);
-    if (fVar1 < fVar2) {
-      uVar10 = (ulonglong)*puVar8;
-      fVar1 = fVar2;
+    if (fn_8302AC18(obj, arg, lbl_832642E4->f90) != 2 &&
+        (unsigned int)(v->end - v->begin) < v->cap) {
+        p = v->end;
+        v->end = p + 1;
+        if (p != 0) {
+            *p = obj;
+            if (flag)
+                obj->f34 = 1;
+            return obj;
+        }
     }
-    puVar8 = puVar8 + 1;
-  } while (puVar8 != (uint *)piVar9[1]);
-  if ((uVar10 & 0xffffffff) == 0) {
-    return uVar10;
-  }
-  pvVar5 = (void *)uVar10;
-  *(undefined4 *)((int)pvVar5 + 0x1c) = 0;
-  fn_8302AA50(pvVar5,0);
-  fn_8302AB88(pvVar5);
-  fn_82FF5CB8(piVar9,uVar10);
-LAB_82ff5a84:
-  puVar7 = (undefined4 *)uVar10;
-  iVar6 = fn_8302AC18(puVar7,param_2,*(uint *)(lbl_832642E4 + 0x90));
-  if (((iVar6 == 2) ||
-      (puVar3 = (undefined4 *)piVar9[1], (uint)piVar9[2] <= (uint)((int)puVar3 - *piVar9 >> 2))) ||
-     (piVar9[1] = (int)(puVar3 + 1), puVar3 == (undefined4 *)0x0)) {
-    fn_8302ABC0((int)puVar7);
-    dVar4 = lbl_831BC768;
-    if ((uVar10 & 0xffffffff) != 0) {
-      (**(code **)*puVar7)(uVar10,0);
-      fn_82FA5190(dVar4,puVar7);
+    fn_8302ABC0(obj);
+    heap = lbl_831BC768;
+    if (obj != 0) {
+        obj->vt->dtor(obj, 0);
+        fn_82FA5190(heap, obj);
     }
-    uVar10 = 0;
-  }
-  else {
-    *puVar3 = puVar7;
-    if (param_3 != '\0') {
-      puVar7[0xd] = 1;
-    }
-  }
-  return uVar10;
+    return 0;
 }

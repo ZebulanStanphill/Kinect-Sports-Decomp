@@ -1,28 +1,25 @@
-extern unsigned int lbl_82002AE0;
+typedef struct ReverbTap_82FDFF78 {
+    float gain;
+    float unused[2];
+} ReverbTap_82FDFF78;
+
+typedef struct Reverb_82FDFF78 {
+    char pad0[0x4C];
+    ReverbTap_82FDFF78 taps[6];
+    char pad94[0xC8 - 0x94];
+    unsigned int sampleRate;
+    char padCC[0x194 - 0xCC];
+    float decayTime;
+} Reverb_82FDFF78;
+
 extern float lbl_82015468;
 
-
-void fn_82FDFF78(int param_1)
-
+void fn_82FDFF78(Reverb_82FDFF78 *reverb)
 {
-  float fVar1;
-  float fVar2;
-  
-  fVar2 = lbl_82015468;
-  fVar1 = lbl_82002AE0;
-  *(float *)(param_1 + 0x4c) =
-       lbl_82002AE0 - (*(float *)(param_1 + 0x194) * lbl_82015468) / (float)*(unsigned int *)(param_1 + 200)
-  ;
-  *(float *)(param_1 + 0x58) =
-       fVar1 - (*(float *)(param_1 + 0x194) * fVar2) / (float)*(unsigned int *)(param_1 + 200);
-  *(float *)(param_1 + 100) =
-       fVar1 - (*(float *)(param_1 + 0x194) * fVar2) / (float)*(unsigned int *)(param_1 + 200);
-  *(float *)(param_1 + 0x70) =
-       fVar1 - (*(float *)(param_1 + 0x194) * fVar2) / (float)*(unsigned int *)(param_1 + 200);
-  *(float *)(param_1 + 0x7c) =
-       fVar1 - (*(float *)(param_1 + 0x194) * fVar2) / (float)*(unsigned int *)(param_1 + 200);
-  *(float *)(param_1 + 0x88) =
-       fVar1 - (*(float *)(param_1 + 0x194) * fVar2) / (float)*(unsigned int *)(param_1 + 200);
-  return;
-}
+    float scale = lbl_82015468;
+    int i;
 
+    for (i = 0; i < 6; i++) {
+        reverb->taps[i].gain = 1.0f - (reverb->decayTime * scale) / (float)reverb->sampleRate;
+    }
+}

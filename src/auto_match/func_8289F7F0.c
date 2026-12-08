@@ -1,71 +1,88 @@
-extern int fn_82880A10();
-extern int fn_8289E440();
-extern int fn_8289EE00();
-extern int fn_8289F160();
+extern void *fn_8289F160(void *, void *, void *);
+extern void fn_8289E440(void *, void *);
+extern unsigned int fn_8289EE00(void *);
+extern void fn_82880A10(void *, void *, unsigned int, int);
 
+typedef struct Tree_8289F7F0 {
+    int pad;
+    unsigned int head;
+    int pad2[2];
+} Tree_8289F7F0;
 
-void fn_8289F7F0(int param_1,int *param_2,unsigned int param_3)
+typedef struct Vt_8289F7F0 {
+    void *s0, *s1, *s2;
+    unsigned int (*get)(void *);
+} Vt_8289F7F0;
 
+typedef struct Obj_8289F7F0 {
+    Vt_8289F7F0 *vt;
+    int pad[2];
+    unsigned int key;
+} Obj_8289F7F0;
+
+typedef struct Owner_8289F7F0 {
+    char pad[0x1fc];
+    Tree_8289F7F0 t1;
+    Tree_8289F7F0 t3;
+    Tree_8289F7F0 t2;
+    Tree_8289F7F0 t4;
+} Owner_8289F7F0;
+
+typedef struct Pair_8289F7F0 {
+    int first;
+    unsigned int second;
+} Pair_8289F7F0;
+
+typedef struct Node_8289F7F0 {
+    int pad[3];
+    Pair_8289F7F0 val;
+} Node_8289F7F0;
+
+void fn_8289F7F0(Owner_8289F7F0 *o, Obj_8289F7F0 *obj, int val)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  int aiStack_50 [2];
-  int aiStack_48 [18];
-  
-  iVar4 = param_2[3];
-  iVar5 = param_1 + 0x1fc;
-  aiStack_50[0] = iVar4;
-  fn_8289F160(aiStack_48,iVar5,aiStack_50);
-  if (aiStack_48[0] != *(int *)(param_1 + 0x200)) {
-    fn_8289E440(aiStack_48,iVar5);
-    iVar1 = fn_8289EE00(iVar5);
-    if ((unsigned int *)(iVar1 + 0xc) != (unsigned int *)0x0) {
-      *(unsigned int *)(iVar1 + 0xc) = param_3;
-      *(int **)(iVar1 + 0x10) = param_2;
-    }
-    fn_82880A10(aiStack_48,iVar5,iVar1,0);
-  }
-  iVar5 = param_1 + 0x21c;
-  aiStack_48[0] = iVar4;
-  piVar2 = (int *)fn_8289F160(aiStack_50,iVar5,aiStack_48);
-  if (*piVar2 != *(int *)(param_1 + 0x220)) {
-    fn_8289E440(aiStack_48,iVar5);
-    iVar1 = fn_8289EE00(iVar5);
-    if ((unsigned int *)(iVar1 + 0xc) != (unsigned int *)0x0) {
-      *(unsigned int *)(iVar1 + 0xc) = param_3;
-      *(int **)(iVar1 + 0x10) = param_2;
-    }
-    fn_82880A10(aiStack_48,iVar5,iVar1,0);
-  }
-  iVar5 = param_1 + 0x20c;
-  aiStack_48[0] = iVar4;
-  fn_8289F160(aiStack_50,iVar5,aiStack_48);
-  if (aiStack_50[0] != *(int *)(param_1 + 0x210)) {
-    fn_8289E440(aiStack_48,iVar5);
-    uVar3 = (**(int (***)())(*param_2 + 0xc))(param_2);
-    iVar1 = fn_8289EE00(iVar5);
-    if ((unsigned int *)(iVar1 + 0xc) != (unsigned int *)0x0) {
-      *(unsigned int *)(iVar1 + 0xc) = param_3;
-      *(unsigned int *)(iVar1 + 0x10) = uVar3;
-    }
-    fn_82880A10(aiStack_48,iVar5,iVar1,0);
-  }
-  iVar5 = param_1 + 0x22c;
-  aiStack_48[0] = iVar4;
-  piVar2 = (int *)fn_8289F160(aiStack_50,iVar5,aiStack_48);
-  if (*piVar2 != *(int *)(param_1 + 0x230)) {
-    fn_8289E440(aiStack_48,iVar5);
-    uVar3 = (**(int (***)())(*param_2 + 0xc))(param_2);
-    iVar4 = fn_8289EE00(iVar5);
-    if ((unsigned int *)(iVar4 + 0xc) != (unsigned int *)0x0) {
-      *(unsigned int *)(iVar4 + 0xc) = param_3;
-      *(unsigned int *)(iVar4 + 0x10) = uVar3;
-    }
-    fn_82880A10(aiStack_48,iVar5,iVar4,0);
-  }
-  return;
-}
+    struct { unsigned int a; unsigned int pad; unsigned int b; } L;
+    unsigned int key = obj->key;
+    unsigned int *r;
+    Node_8289F7F0 *n;
+    Pair_8289F7F0 *pp;
+    unsigned int s;
 
+    L.a = key;
+    fn_8289F160(&L.b, &o->t1, &L.a);
+    if (L.b != o->t1.head) {
+        fn_8289E440(&L.b, &o->t1);
+        n = (Node_8289F7F0 *)fn_8289EE00(&o->t1);
+        pp = &n->val;
+        if (pp != 0) { pp->first = val; pp->second = (unsigned int)obj; }
+        fn_82880A10(&L.b, &o->t1, (unsigned int)n, 0);
+    }
+    L.b = key;
+    r = (unsigned int *)fn_8289F160(&L.a, &o->t2, &L.b);
+    if (*r != o->t2.head) {
+        fn_8289E440(&L.b, &o->t2);
+        n = (Node_8289F7F0 *)fn_8289EE00(&o->t2);
+        pp = &n->val;
+        if (pp != 0) { pp->first = val; pp->second = (unsigned int)obj; }
+        fn_82880A10(&L.b, &o->t2, (unsigned int)n, 0);
+    }
+    L.b = key;
+    fn_8289F160(&L.a, &o->t3, &L.b);
+    if (L.a != o->t3.head) {
+        fn_8289E440(&L.b, &o->t3);
+        s = obj->vt->get(obj);
+        n = (Node_8289F7F0 *)fn_8289EE00(&o->t3);
+        pp = &n->val;
+        if (pp != 0) { pp->first = val; pp->second = s; }
+        fn_82880A10(&L.b, &o->t3, (unsigned int)n, 0);
+    }
+    L.b = key;
+    r = (unsigned int *)fn_8289F160(&L.a, &o->t4, &L.b);
+    if (*r != o->t4.head) {
+        fn_8289E440(&L.b, &o->t4);
+        s = obj->vt->get(obj);
+        n = (Node_8289F7F0 *)fn_8289EE00(&o->t4);
+        pp = &n->val;
+        if (pp != 0) { pp->first = val; pp->second = s; }
+        fn_82880A10(&L.b, &o->t4, (unsigned int)n, 0);
+    }
+}

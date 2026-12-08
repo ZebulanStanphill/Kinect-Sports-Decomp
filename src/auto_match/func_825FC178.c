@@ -1,61 +1,69 @@
-extern int fn_825FCE80();
-extern int fn_82624F40();
+/* Creates an instance for a descriptor in the first free slot of its list and returns it; the
+ * handle (list << 8 | slot) is remembered as the current one. */
+typedef struct Object_825FC178 {
+    void *vt;           /* 0x0 */
+    int type;           /* 0x4 */
+    unsigned char list; /* 0x8 */
+    char pad9;
+    unsigned short kind; /* 0xa */
+    char params[4];      /* 0xc */
+} Object_825FC178;
 
+typedef struct Variant_825FC178 {
+    char pad0[0x14];
+    int count; /* 0x14 */
+} Variant_825FC178;
 
-unsigned int
-fn_825FC178(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef struct List_825FC178 {
+    int count;    /* 0x0 */
+    void **items; /* 0x4 */
+} List_825FC178;
 
+typedef struct Self_825FC178 {
+    List_825FC178 *lists[6]; /* 0x0 */
+    int current;             /* 0x18 */
+} Self_825FC178;
+
+extern Variant_825FC178 *fn_825FCE80(Object_825FC178 *obj, int type);
+extern void *fn_82624F40(Self_825FC178 *self, int owner, void *params, unsigned short kind, int a, int b);
+
+void *fn_825FC178(Self_825FC178 *self, Object_825FC178 *desc, int owner, int a, int b)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  
-  iVar2 = fn_825FCE80(param_2,0x1f4f,param_4);
-  if (iVar2 == 0) {
-    iVar2 = 1;
-  }
-  else {
-    lVar4 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x14) - 1;
-    iVar2 = (int)lVar4 - ((*(unsigned int *)(iVar2 + 0x14) - 2) + (unsigned int)(lVar4 == 0));
-  }
-  uVar5 = (unsigned __int64)*(unsigned char *)(param_2 + 8);
-  if (iVar2 != 0) {
-    uVar5 = uVar5 + 3;
-  }
-  uVar6 = 0;
-  piVar1 = *(int **)((int)(uVar5 << 2) + param_1);
-  if (0 < *piVar1) {
-    iVar2 = 0;
-    do {
-      if (*(int *)(iVar2 + piVar1[1]) == 0) goto LAB_825fc218;
-      uVar6 = uVar6 + 1;
-      iVar2 = iVar2 + 4;
-    } while ((int)uVar6 < *piVar1);
-  }
-  uVar6 = 0xffffffffffffffff;
-LAB_825fc218:
-  if ((int)uVar6 == -1) {
-    uVar5 = 0xffffffffffffffff;
-  }
-  else {
-    uVar3 = fn_82624F40(param_1,param_3,param_2 + 0xc,*(unsigned short *)(param_2 + 10),param_4,
-                              param_5);
-    *(unsigned int *)((int)((uVar6 & 0xffffffff) << 2) + piVar1[1]) = uVar3;
-    uVar5 = (uVar5 & 0xff) << 8 | uVar6 & 0xff;
-  }
-  iVar2 = (int)uVar5;
-  *(int *)(param_1 + 0x18) = iVar2;
-  if (iVar2 == -1) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = *(unsigned int *)
-             (*(int *)(*(int *)((iVar2 >> 8 & 0xffU) * 4 + param_1) + 4) +
-             ((unsigned int)((uVar5 & 0xffffffff) << 2) & 0x3fc));
-  }
-  return uVar3;
-}
+    Variant_825FC178 *variant = fn_825FCE80(desc, 0x1f4f);
+    int shared;
+    int list;
+    List_825FC178 *items;
+    int slot;
+    int handle;
+    unsigned short kind;
 
+    if (variant != 0) {
+        shared = variant->count != 1;
+    } else {
+        shared = 1;
+    }
+    kind = desc->kind;
+    list = desc->list;
+    if (shared) {
+        list += 3;
+    }
+    items = self->lists[list];
+    for (slot = 0; slot < items->count; slot++) {
+        if (items->items[slot] == 0) {
+            goto found;
+        }
+    }
+    slot = -1;
+found:
+    if (slot != -1) {
+        items->items[slot] = fn_82624F40(self, owner, desc->params, kind, a, b);
+        handle = (unsigned short)((unsigned char)slot | (unsigned short)(unsigned char)list << 8);
+    } else {
+        handle = -1;
+    }
+    self->current = handle;
+    if (handle == -1) {
+        return 0;
+    }
+    return self->lists[(unsigned char)(handle >> 8)]->items[(unsigned char)handle];
+}

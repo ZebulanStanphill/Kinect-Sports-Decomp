@@ -1,48 +1,56 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _uStack_20 ((*(unsigned __int64*)&uStack_20))
-extern unsigned int *auStack_28;
-extern int fn_82A2F3F0();
-extern int fn_82A2F578();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_30;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
+typedef struct Entry_82A2F770 {
+    unsigned char pad[7];
+    unsigned char flags;
+} Entry_82A2F770;
 
+typedef struct Obj_82A2F770 {
+    char pad0[0x30];
+    Entry_82A2F770 *entries;      /* 0x30 */
+    char pad1[0xa0 - 0x34];
+    int a0;                       /* 0xa0 */
+    int a4;                       /* 0xa4 */
+    char pad2[0xc8 - 0xa8];
+    unsigned char count;          /* 0xc8 */
+    char pad3;
+    unsigned char mode;           /* 0xca */
+    char pad4;
+    unsigned char busy;           /* 0xcc */
+} Obj_82A2F770;
 
-void fn_82A2F770(int param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int param_4)
+typedef struct Pair_82A2F770 {
+    int a;
+    int b;
+} Pair_82A2F770;
 
+extern int fn_82A2F3F0(Obj_82A2F770 *o, int p2, int *x, int *y,
+                       Pair_82A2F770 *t, Pair_82A2F770 *s);
+extern int fn_82A2F578(Obj_82A2F770 *o, int p2, unsigned char mode, int *x,
+                       int *y, Pair_82A2F770 *t, Pair_82A2F770 *s);
+
+void fn_82A2F770(Obj_82A2F770 *o, int param_2, int param_3, int param_4)
 {
-  unsigned char *pbVar1;
-  unsigned char *pbVar2;
-  unsigned __int64 uVar3;
-  int iStack_30;
-  int iStack_2c;
-  unsigned char auStack_28 [8];
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  *(unsigned char *)(param_1 + 0xcc) = 1;
-  _uStack_20 = CONCAT44(param_3,param_4);
-  if (*(char *)(param_1 + 0xca) == '\0') {
-    fn_82A2F3F0(param_1,param_2,&iStack_30,&iStack_2c,auStack_28,&uStack_20);
-  }
-  else {
-    fn_82A2F578(param_1,param_2,*(char *)(param_1 + 0xca),&iStack_30,&iStack_2c,auStack_28,
-                  &uStack_20);
-  }
-  uVar3 = (unsigned __int64)*(unsigned char *)(param_1 + 200);
-  *(unsigned char *)(param_1 + 0xcc) = 0;
-  if (uVar3 != 0) {
-    pbVar2 = (unsigned char *)(*(int *)(param_1 + 0x30) + -1);
-    do {
-      pbVar1 = pbVar2 + 8;
-      pbVar2 = pbVar2 + 8;
-      *pbVar2 = *pbVar1 & 0xf7;
-      uVar3 = uVar3 - 1;
-    } while (uVar3 != 0);
-  }
-  *(int *)(param_1 + 0xa4) = iStack_30 + *(int *)(param_1 + 0xa4);
-  *(int *)(param_1 + 0xa0) = iStack_2c + *(int *)(param_1 + 0xa0);
-  return;
-}
+    int x;
+    int y;
+    Pair_82A2F770 t;
+    Pair_82A2F770 s = {0};
+    unsigned int n;
+    unsigned int i;
+    Entry_82A2F770 *e;
 
+    o->busy = 1;
+    s.a = param_3;
+    s.b = param_4;
+    if (o->mode == 0) {
+        fn_82A2F3F0(o, param_2, &x, &y, &t, &s);
+    } else {
+        fn_82A2F578(o, param_2, o->mode, &x, &y, &t, &s);
+    }
+    n = o->count;
+    e = o->entries;
+    o->busy = 0;
+    for (i = 0; i < n; i++) {
+        e[i].flags &= 0xf7;
+    }
+    o->a4 = x + o->a4;
+    o->a0 = y + o->a0;
+}

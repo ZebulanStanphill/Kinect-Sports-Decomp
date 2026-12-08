@@ -1,56 +1,88 @@
-extern int fn_82A3FF60();
-extern int fn_82A4F4E0();
-extern int fn_82A598F0();
-extern int fn_82A5D580();
+typedef struct Lock_82A4C068 Lock_82A4C068;
+typedef struct LockVT_82A4C068 {
+    void *pad0[2];
+    void (*lock)(Lock_82A4C068 *self);          /* 0x08 */
+    void *pad1[2];
+    void (*unlock)(Lock_82A4C068 *self);        /* 0x14 */
+} LockVT_82A4C068;
+struct Lock_82A4C068 {
+    LockVT_82A4C068 *vt;
+};
 
+typedef struct Base_82A4C068 Base_82A4C068;
+typedef struct BaseVT_82A4C068 {
+    void (*release)(Base_82A4C068 *self, int flags);
+} BaseVT_82A4C068;
+struct Base_82A4C068 {
+    BaseVT_82A4C068 *vt;
+};
 
-__int64 fn_82A4C068(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                      unsigned __int64 param_5,unsigned int *param_6)
+typedef struct Obj_82A4C068 Obj_82A4C068;
+typedef struct ObjVT_82A4C068 {
+    void *pad0;
+    int (*init)(Obj_82A4C068 *self, void *a, int b, void *c, unsigned int rate, void *d);
+} ObjVT_82A4C068;
+struct Obj_82A4C068 {
+    ObjVT_82A4C068 *vt;
+    Base_82A4C068 base;
+};
 
+typedef struct Format_82A4C068 {
+    char pad0[0x64];
+    unsigned int f64;
+    unsigned int f68;
+} Format_82A4C068;
+
+typedef struct Self_82A4C068 {
+    char pad0[0xc];
+    int fc;
+    char pad1[0x1c - 0x10];
+    Lock_82A4C068 lock;                         /* 0x01c */
+    char pad2[0x48 - 0x20];
+    Format_82A4C068 *format;                    /* 0x048 */
+    char pad3[0x154 - 0x4c];
+    int list;                                   /* 0x154 */
+    char pad4[0x17c - 0x158];
+    int state;                                  /* 0x17c */
+} Self_82A4C068;
+
+extern char lbl_83219D50[];
+extern void *fn_82A3FF60(void *heap, int size, int tag, int flags);
+extern Obj_82A4C068 *fn_82A5D580(void *mem, Lock_82A4C068 *lock, int *owner);
+extern void *fn_82A598F0(int *list, Obj_82A4C068 *obj);
+extern void fn_82A4F4E0(void);
+int fn_82A4C068(Self_82A4C068 *self, void *a, void *unused, void *c, void *d, Obj_82A4C068 **out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  int iVar4;
-  int *piVar5;
-  __int64 lVar6;
-  
-  piVar5 = (int *)(param_1 + 0x1c);
-  (**(int (***)())(*(int *)(param_1 + 0x1c) + 8))(piVar5);
-  if (*(int *)(param_1 + 0x17c) == 2) {
-    uVar2 = fn_82A3FF60(0xffffffff83219d50,0x50,0x20970006,0);
-    if ((uVar2 & 0xffffffff) == 0) {
-      piVar3 = (int *)0x0;
-    }
-    else {
-      piVar3 = (int *)fn_82A5D580(uVar2,piVar5,param_1 + 0xc);
-    }
-    if (piVar3 != (int *)0x0) {
-      uVar1 = *(unsigned int *)(*(int *)(param_1 + 0x48) + 0x68);
-      uVar2 = (unsigned __int64)uVar1;
-      trapDoubleWordImmediate(6,uVar2,0);
-      lVar6 = (**(int (***)())(*piVar3 + 4))
-                        (piVar3,param_2,0,param_4,
-                         ((unsigned __int64)(uVar1 >> 1) +
-                         (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x48) + 100) * 1000) / uVar2 &
-                         0xffffffff,param_5,*(int (***)())(*piVar3 + 4),uVar2);
-      if (-1 < lVar6) {
-        iVar4 = fn_82A598F0(param_1 + 0x154,piVar3);
-        if (iVar4 != 0) {
-          lVar6 = 0;
-          *param_6 = piVar3;
-          goto LAB_82a4c198;
-        }
-        lVar6 = -0x7ff8fff2;
-      }
-      (**(int (***)())piVar3[1])(piVar3 + 1,0);
-      fn_82A4F4E0();
-      goto LAB_82a4c198;
-    }
-  }
-  lVar6 = -0x7ff8fff2;
-LAB_82a4c198:
-  (**(int (***)())(*piVar5 + 0x14))(piVar5);
-  return lVar6;
-}
+    Lock_82A4C068 *lock = &self->lock;
+    Obj_82A4C068 *obj;
+    void *mem;
+    int hr;
 
+    lock->vt->lock(lock);
+    if (self->state != 2)
+        goto fail;
+    mem = fn_82A3FF60(lbl_83219D50, 0x50, 0x20970006, 0);
+    obj = mem != 0 ? fn_82A5D580(mem, lock, &self->fc) : 0;
+    if (obj == 0) {
+fail:
+        hr = 0x8007000e;
+    } else {
+        unsigned __int64 rate = self->format->f64;
+        unsigned int block = self->format->f68;
+        hr = obj->vt->init(obj, a, 0, c,
+                           (unsigned int)(((unsigned __int64)block / 2 + rate * 1000) / block), d);
+        if (hr >= 0) {
+            if (fn_82A598F0(&self->list, obj) != 0) {
+                hr = 0;
+                *out = obj;
+                goto done;
+            }
+            hr = 0x8007000e;
+        }
+        obj->base.vt->release(&obj->base, 0);
+        fn_82A4F4E0();
+    }
+done:
+    lock->vt->unlock(lock);
+    return hr;
+}

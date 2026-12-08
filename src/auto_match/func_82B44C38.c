@@ -1,124 +1,120 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ACAC38();
-extern int fn_82AEFC28();
-extern int fn_82B41E50();
-extern int fn_82B43A00();
-extern int fn_82B43A78();
-extern int fn_82F691F0();
+typedef struct { unsigned int n; unsigned int words[1]; } BitsLarge_82B44C38;
+typedef struct { unsigned int x; } Bits_82B44C38;
 
+typedef struct Block_82B44C38 Block_82B44C38;
+typedef struct Edge_82B44C38 {
+  Block_82B44C38 *from;
+  int pad4;
+  struct Edge_82B44C38 *next;
+} Edge_82B44C38;
 
-void fn_82B44C38(int param_1,__int64 param_2)
+struct Block_82B44C38 {
+  int pad0[3];
+  Edge_82B44C38 *preds;
+  char pad10[0x30 - 0x10];
+  unsigned int flags;
+  Block_82B44C38 *parent;
+  Block_82B44C38 *child;
+  Block_82B44C38 *sibling;
+  char pad40[0x54 - 0x40];
+  Bits_82B44C38 set;
+};
 
+typedef struct {
+  int pad0;
+  unsigned int root;
+  char pad8[0x60 - 0x8];
+  Block_82B44C38 **blocks;
+} Func_82B44C38;
+
+void *memset(void *, int, unsigned int);
+extern void fn_82AF07E8(void);
+extern void fn_82ACAC38(Bits_82B44C38 *, Bits_82B44C38 *);
+extern void fn_82AEFC28(Bits_82B44C38 *, int, void *, Func_82B44C38 *);
+extern unsigned int fn_82B41E50(Bits_82B44C38 *, unsigned int);
+extern void fn_82B43A00(Bits_82B44C38 *, Bits_82B44C38 *);
+extern unsigned char fn_82B43A78(Bits_82B44C38 *, Bits_82B44C38 *);
+
+static unsigned int bitsSize(Bits_82B44C38 *b)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  char cVar6;
-  int iVar7;
-  int **ppiVar8;
-  unsigned __int64 uVar9;
-  int *piVar10;
-  unsigned int uVar11;
-  unsigned int *puVar12;
-  int *apiStack_50 [20];
-  
-  fn_82AEFC28(apiStack_50,param_2 + 1,0xffffffff82af07e8,param_1);
-  piVar10 = apiStack_50[0];
-  do {
-    bVar4 = false;
-    uVar11 = -(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4);
-    uVar5 = *(unsigned int *)(uVar11 + 0x38);
-    while (uVar3 = uVar5, uVar3 != 0) {
-      uVar11 = uVar3;
-      uVar5 = *(unsigned int *)(uVar3 + 0x38);
-    }
-    do {
-      if ((~(unsigned int)piVar10 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(piVar10 + 1,0,*piVar10 << 2);
-      }
-      piVar10 = (int *)0x1;
-      apiStack_50[0] = (int *)0x1;
-      for (piVar1 = *(int **)(uVar11 + 0xc); piVar1 != (int *)0x0; piVar1 = (int *)piVar1[2]) {
-        iVar2 = *piVar1;
-        if ((*(unsigned int *)(iVar2 + 0x34) != uVar11) && ((*(unsigned int *)(iVar2 + 0x30) >> 0x13 & 1) == 0)) {
-          ppiVar8 = (int **)(piVar10 + 1);
-          if ((~(unsigned int)piVar10 & 1) == 0) {
-            ppiVar8 = apiStack_50;
-          }
-          uVar9 = ((unsigned __int64)*(unsigned int *)(iVar2 + 0x30) & 0x7ffff) + 1;
-          uVar5 = (unsigned int)(uVar9 >> 3) & 0x1ffffffc;
-          *(unsigned int *)(uVar5 + (int)ppiVar8) =
-               1 << ((unsigned int)uVar9 & 0x1f) | *(unsigned int *)(uVar5 + (int)ppiVar8);
-          fn_82B43A00(apiStack_50,iVar2 + 0x54);
-          piVar10 = apiStack_50[0];
-        }
-      }
-      for (iVar2 = *(int *)(uVar11 + 0x38); iVar2 != 0; iVar2 = *(int *)(iVar2 + 0x3c)) {
-        if ((*(unsigned int *)(iVar2 + 0x30) >> 0x13 & 1) == 0) {
-          puVar12 = (unsigned int *)(iVar2 + 0x54);
-          iVar7 = 0;
-          do {
-            uVar5 = fn_82B41E50(puVar12,iVar7);
-            while( true ) {
-              if ((~*puVar12 & 1) == 0) {
-                iVar7 = 0x1f;
-              }
-              else {
-                iVar7 = *(int *)*puVar12 * 0x20 + -1;
-              }
-              if (iVar7 - 1U < uVar5) goto LAB_82b44e34;
-              iVar7 = *(int *)(uVar5 * 4 + *(int *)(param_1 + 0x60) + -4);
-              if (*(unsigned int *)(iVar7 + 0x34) != uVar11) {
-                ppiVar8 = (int **)(piVar10 + 1);
-                if ((~(unsigned int)piVar10 & 1) == 0) {
-                  ppiVar8 = apiStack_50;
-                }
-                uVar9 = ((unsigned __int64)*(unsigned int *)(iVar7 + 0x30) & 0x7ffff) + 1;
-                uVar3 = (unsigned int)(uVar9 >> 3) & 0x1ffffffc;
-                *(unsigned int *)(uVar3 + (int)ppiVar8) =
-                     1 << ((unsigned int)uVar9 & 0x1f) | *(unsigned int *)(uVar3 + (int)ppiVar8);
-                fn_82B43A00(apiStack_50,iVar7 + 0x54);
-                piVar10 = apiStack_50[0];
-              }
-              if ((~*puVar12 & 1) == 0) {
-                iVar7 = 0x1f;
-              }
-              else {
-                iVar7 = *(int *)*puVar12 * 0x20 + -1;
-              }
-              if (uVar5 != iVar7 - 1U) break;
-              uVar5 = 0xffffffff;
-            }
-            iVar7 = uVar5 + 1;
-          } while( true );
-        }
-LAB_82b44e34:;}
-      cVar6 = fn_82B43A78(uVar11 + 0x54,apiStack_50);
-      if (cVar6 == '\0') {
-        fn_82ACAC38(uVar11 + 0x54,apiStack_50);
-        bVar4 = true;
-      }
-      uVar5 = *(unsigned int *)(uVar11 + 0x3c);
-      if (uVar5 == 0) {
-        uVar11 = *(unsigned int *)(uVar11 + 0x34);
-      }
-      else {
-        uVar3 = *(unsigned int *)(uVar5 + 0x38);
-        uVar11 = uVar5;
-        while (uVar5 = uVar3, uVar5 != 0) {
-          uVar11 = uVar5;
-          uVar3 = *(unsigned int *)(uVar5 + 0x38);
-        }
-      }
-    } while (uVar11 != 0);
-    if (!bVar4) {
-      return;
-    }
-  } while( true );
+  if ((b->x & 1) != 0)
+    return 0x1f;
+  return ((BitsLarge_82B44C38 *)b->x)->n * 32 - 1;
 }
 
+static void bitsReset(Bits_82B44C38 *b)
+{
+  if ((b->x & 1) != 0)
+    b->x = 1;
+  else
+    memset(((BitsLarge_82B44C38 *)b->x)->words, 0, ((BitsLarge_82B44C38 *)b->x)->n * 4);
+}
+
+static void bitsSet(Bits_82B44C38 *b, unsigned int i)
+{
+  unsigned int *w;
+  if ((b->x & 1) != 0)
+    w = &b->x;
+  else
+    w = ((BitsLarge_82B44C38 *)b->x)->words;
+  w[i >> 5] |= 1 << (i & 0x1f);
+}
+
+static Block_82B44C38 *leftmost(Block_82B44C38 *b)
+{
+  while (b->child != 0)
+    b = b->child;
+  return b;
+}
+
+static void addBlock(Bits_82B44C38 *bv, Block_82B44C38 *p)
+{
+  bitsSet(bv, (p->flags & 0x7ffff) + 1);
+  fn_82B43A00(bv, &p->set);
+}
+
+void fn_82B44C38(Func_82B44C38 *f, int n)
+{
+  Bits_82B44C38 bv;
+  unsigned char changed;
+
+  fn_82AEFC28(&bv, n + 1, fn_82AF07E8, f);
+  do {
+    Block_82B44C38 *b;
+    changed = 0;
+    b = leftmost((f->root & 1) == 0 ? (Block_82B44C38 *)f->root : 0);
+    do {
+      Edge_82B44C38 *e;
+      Block_82B44C38 *c;
+      bitsReset(&bv);
+      for (e = b->preds; e != 0; e = e->next) {
+        Block_82B44C38 *p = e->from;
+        if (p->parent != b && (p->flags >> 19 & 1) == 0)
+          addBlock(&bv, p);
+      }
+      for (c = b->child; c != 0; c = c->sibling) {
+        if ((c->flags >> 19 & 1) == 0) {
+          Bits_82B44C38 *s = &c->set;
+          unsigned int i = fn_82B41E50(s, 0);
+          while (i <= bitsSize(s) - 1) {
+            Block_82B44C38 *t = f->blocks[i - 1];
+            if (t->parent != b)
+              addBlock(&bv, t);
+            if (i == bitsSize(s) - 1)
+              i = (unsigned int)-1;
+            else
+              i = fn_82B41E50(s, i + 1);
+          }
+        }
+      }
+      if (!fn_82B43A78(&b->set, &bv)) {
+        fn_82ACAC38(&b->set, &bv);
+        changed = 1;
+      }
+      if (b->sibling != 0)
+        b = leftmost(b->sibling);
+      else
+        b = b->parent;
+    } while (b != 0);
+  } while (changed);
+}

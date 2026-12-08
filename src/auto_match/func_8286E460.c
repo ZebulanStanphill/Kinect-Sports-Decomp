@@ -1,72 +1,64 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Elem_8286E460 {
+    int data[9];
+} Elem_8286E460;
 
-extern unsigned char fn_828647C0();
-extern void fn_82864898();
-extern int fn_82864988();
-extern int fn_82865170();
-extern unsigned char fn_82866418();
+typedef struct Vec_8286E460 {
+    Elem_8286E460 *begin;
+    Elem_8286E460 *end;
+} Vec_8286E460;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Obj_8286E460 Obj_8286E460;
 
-int fn_8286E460(int *param_1,uint *param_2,int param_3)
+typedef struct Vtbl_8286E460 {
+    void *f0;
+    void *f1;
+    void *f2;
+    int (*Load)(Obj_8286E460 *self, Elem_8286E460 *e, int arg);
+} Vtbl_8286E460;
 
+struct Obj_8286E460 {
+    Vtbl_8286E460 *vt;
+};
+
+typedef struct Name_8286E460 {
+    unsigned char buf[0x30];
+} Name_8286E460;
+
+extern unsigned char fn_828647C0(Elem_8286E460 *e, int name);
+extern void fn_82864898(Name_8286E460 *n);
+extern int fn_82864988(Name_8286E460 *n, const char *s);
+extern void fn_82865170();
+extern void fn_82866418();
+
+unsigned int fn_8286E460(Obj_8286E460 *self, Vec_8286E460 *v, int arg)
 {
-  bool bVar1;
-  int iVar3;
-  uchar uVar4;
-  int uVar2;
-  uint uVar5;
-  uint uVar7;
-  uint uVar6;
-  undefined1 auStack_70 [48];
-  
-  uVar7 = *param_2;
-  uVar5 = param_2[1];
-  bVar1 = false;
-  iVar3 = fn_82864988(auStack_70,0xffffffff82021750);
-  for (; uVar7 != uVar5; uVar7 = uVar7 + 0x24) {
-    uVar4 = fn_828647C0(uVar7,iVar3);
-    if (uVar4 != '\0') break;
-  }
-  fn_82864898(auStack_70);
-  uVar5 = param_2[1];
-  if ((uVar7 == uVar5) || (uVar7 == *param_2)) {
-    for (uVar6 = (ulonglong)*param_2; (uVar6 & 0xffffffff) != (ulonglong)uVar5; uVar6 = uVar6 + 0x24
-        ) {
-      iVar3 = (**(code **)(*param_1 + 0xc))(param_1,uVar6,param_3);
-      if (iVar3 < 0) {
-        iVar3 = fn_82865170(param_1,param_2,param_3);
-        fn_82866418(iVar3);
-        bVar1 = true;
-      }
-      uVar5 = param_2[1];
+    Elem_8286E460 *it = v->begin;
+    Elem_8286E460 *end = v->end;
+    unsigned char failed = 0;
+    Name_8286E460 name;
+    int key;
+    unsigned int hr;
+
+    key = fn_82864988(&name, "Init.bnk");
+    for (; it != end; it++) {
+        if (fn_828647C0(it, key) != 0)
+            break;
     }
-    uVar2 = 0xffffffffa0100000;
-    if (!bVar1) {
-      uVar2 = 0x20100000;
+    fn_82864898(&name);
+
+    if (it == v->end || it == v->begin) {
+        for (it = v->begin; it != v->end; it++) {
+            if (self->vt->Load(self, it, arg) < 0) {
+                fn_82865170();
+                fn_82866418();
+                failed = 1;
+            }
+        }
+        hr = 0xA0100000;
+        if (failed != 1)
+            hr = 0x20100000;
+    } else {
+        hr = 0xA0100000;
     }
-  }
-  else {
-    uVar2 = 0xffffffffa0100000;
-  }
-  return uVar2;
+    return hr;
 }

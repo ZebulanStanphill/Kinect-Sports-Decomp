@@ -1,68 +1,48 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Context_8237C400 {
+    char pad0[0x93c];
+    unsigned int manager;
+} Context_8237C400;
 
-extern int fn_82560100();
-extern unsigned char fn_82575DF0();
+typedef struct Scene_8237C400 {
+    char pad0[0x4c];
+    Context_8237C400 *context;
+    char position[16]; /* 0x50 */
+} Scene_8237C400;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Player_8237C400 {
+    Scene_8237C400 *scene;
+    char pad4[0x1d0 - 4];
+    unsigned int handles[3];
+} Player_8237C400;
 
-uint * fn_8237C400(uint *param_1,int *param_2,int *param_3)
+extern unsigned char fn_82575DF0(unsigned int manager, unsigned int handle);
+extern unsigned int fn_82560100(Context_8237C400 *, void *, void *, float, void *, int, int, int);
 
+void fn_8237C400(Player_8237C400 *self, void **targets, void **last)
 {
-  undefined4 uVar1;
-  uchar uVar3;
-  uint *puVar2;
-  longlong lVar4;
-  uint *puVar5;
-  uint *puVar6;
-  undefined8 uVar7;
-  
-  puVar6 = param_1 + 0x74;
-  lVar4 = 3;
-  uVar1 = *(undefined4 *)(*param_1 + 0x4c);
-  puVar2 = param_1;
-  puVar5 = puVar6;
-  do {
-    if (*puVar5 != 0) {
-      uVar3 = fn_82575DF0(*(int *)(*(int *)(*param_1 + 0x4c) + 0x93c),*puVar5);
-      puVar2 = (uint *)(int)(char)uVar3;
-      *puVar5 = 0;
-    }
-    lVar4 = lVar4 + -1;
-    puVar5 = puVar5 + 1;
-  } while (lVar4 != 0);
-  lVar4 = 3;
-  uVar7 = 0xbff0000000000000;
-  do {
-    if (*param_2 != 0) {
-      puVar2 = (uint *)fn_82560100(uVar7,uVar1,param_2,(ulonglong)*param_1 + 0x50);
-      *puVar6 = (uint)puVar2;
-    }
-    lVar4 = lVar4 + -1;
-    param_2 = param_2 + 1;
-    puVar6 = puVar6 + 1;
-  } while (lVar4 != 0);
-  if (*param_3 != 0) {
-    puVar2 = (uint *)fn_82560100(0x3ff0000000000000,uVar1,param_3,(ulonglong)*param_1 + 0x50,
-                                 0xffffffff821ca45c,0,0,0,0);
-  }
-  return puVar2;
+    unsigned int *handles = self->handles;
+    int count = 3;
+    Context_8237C400 *context = self->scene->context;
+    unsigned int *slot = handles;
+    float blend;
+
+    do {
+        if (*slot != 0) {
+            fn_82575DF0(self->scene->context->manager, *slot);
+            *slot = 0;
+        }
+        count--;
+        slot++;
+    } while (count != 0);
+    count = 3;
+    blend = -1.0f;
+    do {
+        if (*targets != 0)
+            *handles = fn_82560100(context, targets, self->scene->position, blend, 0, 0, 0, 0);
+        count--;
+        targets++;
+        handles++;
+    } while (count != 0);
+    if (*last != 0)
+        fn_82560100(context, last, self->scene->position, 1.0f, 0, 0, 0, 0);
 }

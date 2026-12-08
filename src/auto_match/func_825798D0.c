@@ -1,131 +1,85 @@
+#include <math.h>
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_20();
-extern int fn_82579808();
-extern int tan();
-extern float lbl_8218EC10;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+#pragma intrinsic(sqrtf)
 
-void fn_825798D0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3)
+typedef struct Frame_825798D0 {
+    float minNear;
+    float minFar;
+    char pad08[0x14 - 0x08];
+    float distance;
+    float extent;
+    float a;
+    float b;
+    float c;
+    float e;
+} Frame_825798D0;
+
+extern float fn_82579808(float fovX, float fovY, float distance, float clip, float *out);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f4 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f20 = 0.0, f21 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v11, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    r12 = ((unsigned int)stack) + (-64);
-    f0 = (double)(*(const float *)(((char *)(r3) + (20))));
-    r30 = r3;
-    f26 = (double)(float)(f0 + f1);
-    r29 = r7;
-    f30 = f2;
-    r28 = r8;
-    f29 = f3;
-    r27 = r9;
-    r26 = r10;
-    f31 = f2;
-    f1 = f2;
-    r3 = (unsigned int)tan();
-    f28 = ((double)(float)(f1));
-    f1 = f31;
-    r3 = (unsigned int)tan(r3);
-    f27 = ((double)(float)(f1));
-    f25 = f29;
-    f1 = f29;
-    r3 = (unsigned int)tan(r3);
-    f24 = ((double)(float)(f1));
-    f1 = f29;
-    r3 = (unsigned int)tan(r3);
-    f0 = ((double)(float)(f1));
-    r11 = (unsigned int)&lbl_8218EC10;
-    f11 = (double)(float)(f28 * f26);
-    f12 = (double)(*(const float *)((r30)));
-    f13 = (double)(float)(f27 * f26);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = (double)(float)(f24 * f26);
-    r9 = (unsigned int)&lbl_821954B0;
-    r25 = (unsigned int)&ltcg_pool_0_0f;
-    f2 = f29;
-    f27 = (double)(*(const float *)((&lbl_8218EC10)));
-    r31 = (unsigned int)&lbl_821954B0;
-    r7 = ((unsigned int)stack) + (80);
-    f1 = f31;
-    f28 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = r31 + (40);
-    *(float *)((stack + (80))) = (float)(f28);
-    f3 = f26;
-    f0 = (double)(float)(f0 * f26);
-    f13 = (double)(float)(f13 * f11);
-    f0 = (double)(float)(f0 * f10 + f13);
-    f0 = (double)(float)(f0 + f27);
-    f13 = (double)(float)(f12 - f0);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f24 = (f13 >= 0.0) ? f12 : f0;
-    f4 = f24;
-    r3 = (unsigned int)fn_82579808(r3);
-    f23 = f1;
-    f1 = f31;
-    r3 = (unsigned int)tan(r3);
-    f22 = ((double)(float)(f1));
-    f1 = f31;
-    r3 = (unsigned int)tan(r3);
-    f21 = ((double)(float)(f1));
-    f1 = f29;
-    r3 = (unsigned int)tan(r3);
-    f20 = ((double)(float)(f1));
-    f1 = f29;
-    r3 = (unsigned int)tan(r3);
-    f31 = (double)(*(const float *)((stack + (80))));
-    f0 = ((double)(float)(f1));
-    f13 = (double)(float)(f21 * f31);
-    f12 = (double)(*(const float *)(((char *)(r30) + (4))));
-    f11 = (double)(float)(f22 * f31);
-    r7 = ((unsigned int)stack) + (80);
-    f10 = (double)(float)(f20 * f31);
-    r11 = r31 + (40);
-    f2 = f29;
-    f1 = f30;
-    f3 = f31;
-    f0 = (double)(float)(f0 * f31);
-    f13 = (double)(float)(f13 * f11);
-    f0 = (double)(float)(f0 * f10 + f13);
-    f0 = (double)(float)(f0 + f27);
-    f13 = (double)(float)(f12 - f0);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f30 = (f13 >= 0.0) ? f12 : f0;
-    f4 = f30;
-    r3 = (unsigned int)fn_82579808(r3);
-    f0 = (-f23);
-    r11 = ((unsigned int)stack) + (80);
-    f13 = (-f1);
-    r10 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f0 - f26);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    f0 = (double)(float)(f13 - f31);
-    v13 = __lvlx((const void *)(r25), (int)(0));
-    v12 = v13;
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    *(float *)((stack + (80))) = (float)(f0);
-    v11 = __lvlx((const void *)(r10), (int)(0));
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    *(float *)((r28)) = (float)(f24);
-    v13 = v12;
-    *(float *)((r26)) = (float)(f30);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    v13 = __vrlimi(v13, v0, 0x3, 2);
-    *(__vector4 *)(r27) = v12;
-    *(__vector4 *)(r29) = v13;
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restfpr_20(r3);
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline float Max(float a, float b)
+{
+    return a - b >= 0.0f ? a : b;
+}
+
+static __forceinline float Extent(float fovX, float fovY, float d)
+{
+    float a;
+    float b;
+    float c;
+    float e;
+
+    a = (float)tan(fovX);
+    b = (float)tan(fovX);
+    c = (float)tan(fovY);
+    e = (float)tan(fovY);
+    return sqrtf((b * d) * (a * d) + (e * d) * (c * d)) + 0.00001f;
+}
+
+void fn_825798D0(Frame_825798D0 *self, float offset, float fovX, float fovY, __vector4 *nearPoint,
+                 float *nearClip, __vector4 *farPoint, float *farClip)
+{
+    float distance;
+    float extent;
+    float a;
+    float b;
+    float c;
+    float e;
+    float depth;
+    float farDistance;
+    float nearValue;
+    float farValue;
+    float nearDepth;
+    float farDepth;
+
+    distance = self->distance + offset;
+    extent = Extent(fovX, fovY, distance);
+    nearValue = Max(self->minNear, extent);
+    depth = 0.0f;
+    nearDepth = fn_82579808(fovX, fovY, distance, nearValue, &depth);
+    a = (float)tan(fovX);
+    b = (float)tan(fovX);
+    c = (float)tan(fovY);
+    e = (float)tan(fovY);
+    farDistance = depth;
+    extent = sqrtf((b * farDistance) * (a * farDistance) + (e * farDistance) * (c * farDistance)) + 0.00001f;
+    farValue = Max(self->minFar, extent);
+    farDepth = fn_82579808(fovX, fovY, farDistance, farValue, &depth);
+    *nearClip = nearValue;
+    *farClip = farValue;
+    *farPoint = VectorSet(0.0f, 0.0f, -farDepth - farDistance, 0.0f);
+    *nearPoint = VectorSet(0.0f, 0.0f, -nearDepth - distance, 0.0f);
 }

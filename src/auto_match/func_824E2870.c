@@ -1,22 +1,12 @@
-extern int fn_822750C8();
-extern int fn_823AB478();
-extern int fn_82A1C0E8();
+extern int fn_822750C8(void);
+extern int fn_823AB478(void *p);
+extern int fn_82A1C0E8(int a, int b, int c, int d, int e, int f, int g);
 
-
-__int64 fn_824E2870(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                      unsigned __int64 param_5,unsigned __int64 param_6)
-
+int fn_824E2870(void *p, int a, int b, int c, int d, int e)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = 0;
-  if (param_1 != 0) {
-    uVar3 = fn_823AB478();
-  }
-  uVar1 = fn_822750C8();
-  lVar2 = fn_82A1C0E8(uVar1,uVar3,param_2,param_3,param_4,param_5,param_6);
-  return (lVar2 + -5) - (lVar2 + -6 + (unsigned __int64)(lVar2 + -5 == 0));
+    int h = 0;
+    if (p != 0) {
+        h = fn_823AB478(p);
+    }
+    return fn_82A1C0E8(fn_822750C8(), h, a, b, c, d, e) != 5;
 }
-

@@ -1,41 +1,46 @@
-extern int fn_82775758();
-extern unsigned int lbl_821AAD20;
+typedef struct Element_82776840 {
+    float start;
 
+    struct {
+        float y, z, w, a, b, c, d;
+    } rest;
 
-void fn_82776840(int *param_1,unsigned int param_2)
+    int extra;
+} Element_82776840;
 
+typedef struct Vector_82776840 {
+    Element_82776840 *data;
+    unsigned int size;
+} Vector_82776840;
+
+extern void fn_82775758(void *self, void *source, unsigned int size);
+
+void fn_82776840(Vector_82776840 *self, unsigned int size)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  
-  uVar1 = param_1[1];
-  fn_82775758(param_1,param_1,param_2);
-  uVar2 = lbl_821AAD20;
-  if (uVar1 < param_2) {
-    puVar4 = (unsigned int *)(uVar1 * 0x24 + *param_1);
-    uVar3 = 0;
-    if (param_2 != uVar1) {
-      puVar5 = puVar4 + 6;
-      do {
-        if (puVar4 != (unsigned int *)0x0) {
-          *puVar4 = uVar2;
-          puVar5[-5] = uVar2;
-          puVar5[-4] = uVar2;
-          puVar5[-3] = uVar2;
-          puVar5[-2] = uVar2;
-          puVar5[-1] = uVar2;
-          *puVar5 = uVar2;
-          puVar5[1] = uVar2;
-        }
-        uVar3 = uVar3 + 1;
-        puVar4 = puVar4 + 9;
-        puVar5 = puVar5 + 9;
-      } while (uVar3 < param_2 - uVar1);
-    }
-  }
-  return;
-}
+    unsigned int oldSize = self->size;
 
+    fn_82775758(self, self, size);
+    if (size > oldSize) {
+        Element_82776840 *element = self->data + oldSize;
+        unsigned int count = size - oldSize;
+        unsigned int index = 0;
+        if (count != 0) {
+            Element_82776840 *tail = element;
+            do {
+                if (element != 0) {
+                    element->start = 0.0f;
+                    tail->rest.y = 0.0f;
+                    tail->rest.z = 0.0f;
+                    tail->rest.w = 0.0f;
+                    tail->rest.a = 0.0f;
+                    tail->rest.b = 0.0f;
+                    tail->rest.c = 0.0f;
+                    tail->rest.d = 0.0f;
+                }
+                index++;
+                element++;
+                tail++;
+            } while (index < count);
+        }
+    }
+}

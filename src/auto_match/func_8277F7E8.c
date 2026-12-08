@@ -1,132 +1,157 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Entry_8277F7E8 {
+    unsigned int key; /* 0x0 */
+    void *value;      /* 0x4 */
+} Entry_8277F7E8;
 
-extern int fn_8277D1C8();
-extern int fn_8277F4F0();
-extern int fn_8277F5D8();
-extern unsigned int fn_8277BA68[];
+typedef struct EntryArray_8277F7E8 {
+    unsigned int size;      /* 0x0 */
+    unsigned int pageCount; /* 0x4 */
+    unsigned int maxPages;  /* 0x8 */
+    Entry_8277F7E8 **pages; /* 0xc */
+} EntryArray_8277F7E8;
 
-void fn_8277F7E8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Range_8277F7E8 {
+    int unknown0;           /* 0x00 */
+    void *value;            /* 0x04 */
+    unsigned int key;       /* 0x08 */
+    unsigned int endKey;    /* 0x0c */
+    unsigned int index;     /* 0x10 */
+    unsigned int remaining; /* 0x14 */
+    int unknown18;          /* 0x18 */
+} Range_8277F7E8;
+
+typedef struct RangeArray_8277F7E8 {
+    unsigned int size;      /* 0x0 */
+    unsigned int pageCount; /* 0x4 */
+    unsigned int maxPages;  /* 0x8 */
+    Range_8277F7E8 **pages; /* 0xc */
+} RangeArray_8277F7E8;
+
+typedef struct Iter_8277F7E8 {
+    EntryArray_8277F7E8 *table; /* 0x00 */
+    unsigned int index;         /* 0x04 */
+    unsigned int remaining;     /* 0x08 */
+    unsigned int endKey;        /* 0x0c */
+    Entry_8277F7E8 *cur;        /* 0x10 */
+    unsigned int key;           /* 0x14 */
+    unsigned int nextKey;       /* 0x18 */
+    void *value;                /* 0x1c */
+    unsigned char done;         /* 0x20 */
+} Iter_8277F7E8;
+
+typedef struct Info_8277F7E8 {
+    char pad0[0x10];
+    void *owner;           /* 0x10 */
+    Range_8277F7E8 *range; /* 0x14 */
+} Info_8277F7E8;
+
+typedef struct Node_8277F7E8 {
+    int unknown0;
+    Info_8277F7E8 *info; /* 0x4 */
+} Node_8277F7E8;
+
+typedef struct Builder_8277F7E8 {
+    char pad0[0x134];
+    RangeArray_8277F7E8 ranges;  /* 0x134 */
+    EntryArray_8277F7E8 entries; /* 0x144 */
+} Builder_8277F7E8;
+
+extern unsigned char fn_8277D1C8(Iter_8277F7E8 *it, int (*get)(Entry_8277F7E8 *entry));
+extern int fn_8277BA68(Entry_8277F7E8 *entry);
+extern void fn_8277F4F0(Builder_8277F7E8 *self, void *value, unsigned int key);
+extern void *fn_8277F5D8(Builder_8277F7E8 *self, void *owner);
+
+static __forceinline void Start(Iter_8277F7E8 *it, Entry_8277F7E8 **pages, Entry_8277F7E8 *cur,
+                                unsigned int index, unsigned int remaining, void *value, unsigned int key,
+                                unsigned int endKey)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int nextKey = pages[index >> 4][index & 15].key;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r10 = 0;
-    r9 = 1;
-    r23 = r3 + (324);
-    *(unsigned char *)((stack + (128))) = (unsigned char)(r9);
-    r26 = ((unsigned int)stack) + (80);
-    r31 = r3;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r23);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r28 = r4;
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r24 = r5;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (336))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r9 = (((r10 << 30) | (r10 >> 2)) & 0x3FFFFFFCu);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r11))));
-    r9 = ((r10 << 3) & 0x00000078u);
-    r25 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r26);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r10);
-    goto L_8277F88C;
-L_8277F880:
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-L_8277F88C:
-    if (((r29) == (r25))) goto L_8277F95C;
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (128))));
-    if (((r11) == (0))) goto L_8277F8D8;
-    r5 = r25;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F4F0(r3, r4, r5);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-L_8277F8B4:
-    if (((r24) == (-1))) goto L_8277F95C;
-    r5 = r24 | 0x40000000u;
-    r4 = r29;
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F4F0(r3, r4, r5);
-    r5 = (r24 & 0xBFFFFFFFu);
-    r4 = r29;
-    goto L_8277F954;
-L_8277F8D8:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    if (((r11) != (r22))) goto L_8277F8F0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    if (((r11) != (0))) goto L_8277F934;
-L_8277F8F0:
-    r4 = r22;
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F5D8(r3, r4);
-    r27 = r3;
-    *(unsigned int *)(((char *)(r26) + (4))) = (unsigned int)(r3);
-    if (((r29) == (-1))) goto L_8277F91C;
-    r4 = r3;
-    r5 = r29 | 0x40000000u;
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F4F0(r3, r4, r5);
-L_8277F91C:
-    if (((r25) == (-1))) goto L_8277F934;
-    r5 = (r25 & 0xBFFFFFFFu);
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F4F0(r3, r4, r5);
-L_8277F934:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    if (((r11) == (0))) goto L_8277F948;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    goto L_8277F8B4;
-L_8277F948:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r5 = r24 | 0x40000000u;
-    *(unsigned int *)(((char *)(r28) + (4))) = (unsigned int)(r4);
-L_8277F954:
-    r3 = r31;
-    r3 = (unsigned int)fn_8277F4F0(r3, r4, r5);
-L_8277F95C:
-    r11 = (unsigned int)&fn_8277BA68;
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)&fn_8277BA68;
-    r3 = (unsigned int)fn_8277D1C8(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_8277F880;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (308))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (320))));
-    r11 = r11 + (-1);
-    r9 = (((r11 << 30) | (r11 >> 2)) & 0x3FFFFFFCu);
-    r11 = (r11 & 0xFu);
-    r11 = (unsigned int)((int)r11 * (28));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    r11 = r10 + r11;
-    if (((r30) != (r11))) goto L_8277F9C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r23)));
-    if (((r11) >= (r10))) goto L_8277F9B0;
-    *(unsigned int *)((r23)) = (unsigned int)(r11);
-L_8277F9B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (308))));
-    if (((r11) == (0))) goto L_8277F9C4;
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (308))) = (unsigned int)(r11);
-L_8277F9C4:
-    return;
+    it->cur = cur;
+    it->remaining = remaining;
+    it->key = key;
+    it->value = value;
+    it->endKey = endKey;
+    it->nextKey = nextKey;
+    it->index = index;
+}
+
+static __forceinline Range_8277F7E8 *LastRange(RangeArray_8277F7E8 *array)
+{
+    return &array->pages[(array->size - 1) >> 4][(array->size - 1) & 15];
+}
+
+static __forceinline void PopRange(RangeArray_8277F7E8 *array)
+{
+    if (array->size != 0) {
+        array->size--;
+    }
+}
+
+static __forceinline void CutEntries(EntryArray_8277F7E8 *array, unsigned int size)
+{
+    if (size < array->size) {
+        array->size = size;
+    }
+}
+
+void fn_8277F7E8(Builder_8277F7E8 *self, Node_8277F7E8 *node, unsigned int target)
+{
+    Iter_8277F7E8 it;
+    Entry_8277F7E8 first;
+    Info_8277F7E8 *info;
+    Range_8277F7E8 *range;
+    void *owner;
+    Entry_8277F7E8 *cur;
+    unsigned int key;
+    unsigned int nextKey;
+    void *value;
+
+    it.done = 1;
+    it.table = &self->entries;
+    info = node->info;
+    range = info->range;
+    owner = info->owner;
+    info->range = 0;
+    first.key = range->key;
+    first.value = node->info;
+    Start(&it, self->entries.pages, &first, range->index, range->remaining, range->value, range->key,
+          range->endKey);
+    do {
+        nextKey = it.nextKey;
+        key = it.key;
+        cur = it.cur;
+        if (key != nextKey) {
+            if (it.done) {
+                fn_8277F4F0(self, node->info, nextKey);
+                value = node->info;
+                goto emit;
+            }
+            if (it.value != owner || cur->value == 0) {
+                value = fn_8277F5D8(self, owner);
+                cur->value = value;
+                if (key != 0xffffffff) {
+                    fn_8277F4F0(self, value, key | 0x40000000);
+                }
+                if (nextKey != 0xffffffff) {
+                    fn_8277F4F0(self, value, nextKey & ~0x40000000);
+                }
+            }
+            if (it.remaining != 0) {
+                value = cur->value;
+            emit:
+                if (target != 0xffffffff) {
+                    fn_8277F4F0(self, value, target | 0x40000000);
+                    fn_8277F4F0(self, value, target & ~0x40000000);
+                }
+            } else {
+                node->info = cur->value;
+                fn_8277F4F0(self, cur->value, target | 0x40000000);
+            }
+        }
+    } while (fn_8277D1C8(&it, fn_8277BA68));
+    if (range == LastRange(&self->ranges)) {
+        CutEntries(&self->entries, range->index);
+        PopRange(&self->ranges);
+    }
 }

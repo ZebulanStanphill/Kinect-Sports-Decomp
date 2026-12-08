@@ -1,149 +1,126 @@
-extern unsigned int *auStack_60;
-extern int fn_82F68CC0();
+extern void *memcpy(void *, const void *, unsigned int);
+typedef struct Item_829533F0 {
+  char pad0[4];
+  int id;
+  char pad8[0x40];
+  unsigned f48;
+  char pad4c[4];
+  unsigned f50;
+  unsigned f54;
+  unsigned f58;
+  unsigned f5c;
+} Item_829533F0;
+typedef struct Pool_829533F0 {
+  unsigned f0;
+  unsigned n;
+  unsigned *ids;
+  unsigned fc;
+} Pool_829533F0;
+typedef struct Req_829533F0 {
+  char pad0[4];
+  unsigned na;
+  unsigned *aIds;
+  unsigned nb;
+  unsigned *bIds;
+} Req_829533F0;
+typedef struct Ctx_829533F0 {
+  char pad0[0x14];
+  Item_829533F0 **items;
+  Pool_829533F0 **pools;
+  char pad1c[0x6c];
+  int f88;
+} Ctx_829533F0;
 
-
-unsigned int * fn_829533F0(int param_1,unsigned int param_2,int param_3,unsigned int *param_4,int param_5,int param_6)
-
+Pool_829533F0 *fn_829533F0(Ctx_829533F0 *c, unsigned key, Req_829533F0 *req, unsigned *out, int a5, int a6)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  unsigned int *puVar12;
-  unsigned int uVar13;
-  unsigned int *puVar14;
-  unsigned int auStack_60 [24];
-  
-  iVar10 = *(int *)(**(int **)(param_3 + 0x10) * 4 + *(int *)(param_1 + 0x14));
-  uVar1 = *(unsigned int *)(iVar10 + 0x54);
-  uVar8 = *(unsigned int *)(iVar10 + 0x48);
-  if (uVar1 != 0xffffffff) {
-    uVar13 = 0;
-    if (*(unsigned int *)(param_3 + 4) != 0) {
-      iVar10 = 0;
+  Item_829533F0 *it;
+  Pool_829533F0 *pool;
+  unsigned pidx, lo, v, cnt, n, i, j, m, t;
+  unsigned tmp[8];
+  it = c->items[req->bIds[0]];
+  pidx = it->f54;
+  lo = it->f48;
+  if (pidx == 0xffffffff)
+    return 0;
+  for (i = 0; i < req->na; i++) {
+    it = c->items[req->aIds[i]];
+    if (c->f88 == it->id && lo < it->f50 && it->f50 < pidx)
+      return 0;
+  }
+  pool = c->pools[pidx];
+  v = pool->f0;
+  if (key != v)
+    return 0;
+  for (i = 0; i < req->nb; i++) {
+    int x;
+    it = c->items[req->bIds[i]];
+    if (it->f54 != pidx)
+      return 0;
+    if (it->f58 != pidx)
+      return 0;
+    x = a6;
+    if (req->nb == 1)
+      x = (key & 0xfffff) * a6;
+    if (it->f5c != x)
+      return 0;
+  }
+  cnt = v & 0xfffff;
+  if (pool->fc != cnt)
+    return 0;
+  n = pool->n;
+  if (n > cnt * a5)
+    return 0;
+  for (i = 0; i < n; i++) {
+    it = c->items[pool->ids[i]];
+    if (c->f88 == it->id && it->f48 > lo)
+      return 0;
+  }
+  for (m = 0; m < n; m++) {
+    if (pool->ids[m] == req->bIds[0])
+      break;
+  }
+  if (m == n)
+    return 0;
+  if (m >= cnt && cnt != 0) {
+    unsigned off = 0, off2 = cnt * 4, k = cnt;
+    do {
+      unsigned x = *(unsigned *)(off + (unsigned)pool->ids);
+      *(unsigned *)(off + (unsigned)pool->ids) = *(unsigned *)(off2 + (unsigned)pool->ids);
+      off += 4;
+      *(unsigned *)(off2 + (unsigned)pool->ids) = x;
+      off2 += 4;
+      k--;
+    } while (k != 0);
+  }
+  if (req->nb > 1) {
+    unsigned *p = req->aIds;
+    unsigned *end = p + req->na;
+    if (p < end) {
       do {
-        iVar11 = *(int *)(*(int *)(iVar10 + *(int *)(param_3 + 8)) * 4 + *(int *)(param_1 + 0x14));
-        if (((*(int *)(param_1 + 0x88) == *(int *)(iVar11 + 4)) &&
-            (uVar2 = *(unsigned int *)(iVar11 + 0x50), uVar8 < uVar2)) && (uVar2 < uVar1)) {
-          return (unsigned int *)0x0;
-        }
-        uVar13 = uVar13 + 1;
-        iVar10 = iVar10 + 4;
-      } while (uVar13 < *(unsigned int *)(param_3 + 4));
-    }
-    puVar3 = *(unsigned int **)(uVar1 * 4 + *(int *)(param_1 + 0x18));
-    uVar13 = *puVar3;
-    if (param_2 == uVar13) {
-      uVar2 = *(unsigned int *)(param_3 + 0xc);
-      uVar6 = 0;
-      if (uVar2 != 0) {
-        iVar10 = 0;
-        do {
-          iVar11 = *(int *)(*(int *)(iVar10 + *(int *)(param_3 + 0x10)) * 4 +
-                           *(int *)(param_1 + 0x14));
-          if (*(unsigned int *)(iVar11 + 0x54) != uVar1) {
-            return (unsigned int *)0x0;
-          }
-          if (*(unsigned int *)(iVar11 + 0x58) != uVar1) {
-            return (unsigned int *)0x0;
-          }
-          iVar5 = param_6;
-          if (uVar2 == 1) {
-            iVar5 = (param_2 & 0xfffff) * param_6;
-          }
-          if (*(int *)(iVar11 + 0x5c) != iVar5) {
-            return (unsigned int *)0x0;
-          }
-          uVar6 = uVar6 + 1;
-          iVar10 = iVar10 + 4;
-        } while (uVar6 < uVar2);
-      }
-      uVar2 = uVar13 & 0xfffff;
-      if ((puVar3[3] == uVar2) && (uVar6 = puVar3[1], uVar6 <= uVar2 * param_5)) {
-        uVar9 = 0;
-        if (uVar6 != 0) {
-          iVar10 = 0;
+        if (cnt != 0) {
+          unsigned *src = p;
+          unsigned left = cnt;
           do {
-            iVar11 = *(int *)(*(int *)(iVar10 + puVar3[2]) * 4 + *(int *)(param_1 + 0x14));
-            if ((*(int *)(param_1 + 0x88) == *(int *)(iVar11 + 4)) &&
-               (uVar8 < *(unsigned int *)(iVar11 + 0x48))) {
-              return (unsigned int *)0x0;
-            }
-            uVar9 = uVar9 + 1;
-            iVar10 = iVar10 + 4;
-          } while (uVar9 < uVar6);
-        }
-        uVar8 = 0;
-        if (uVar6 != 0) {
-          iVar10 = 0;
-          do {
-            if (*(int *)(iVar10 + puVar3[2]) == **(int **)(param_3 + 0x10)) break;
-            uVar8 = uVar8 + 1;
-            iVar10 = iVar10 + 4;
-          } while (uVar8 < uVar6);
-        }
-        if (uVar8 != uVar6) {
-          if ((uVar2 <= uVar8) && ((uVar13 & 0xfffff) != 0)) {
-            iVar11 = 0;
-            iVar10 = (uVar13 & 0xfffff) << 2;
-            uVar8 = uVar2;
+            unsigned q = 0;
+            unsigned off = 0;
             do {
-              uVar6 = puVar3[2];
-              uVar4 = *(unsigned int *)(iVar11 + uVar6);
-              *(unsigned int *)(iVar11 + uVar6) = *(unsigned int *)(iVar10 + uVar6);
-              iVar11 = iVar11 + 4;
-              *(unsigned int *)(iVar10 + puVar3[2]) = uVar4;
-              iVar10 = iVar10 + 4;
-              uVar8 = uVar8 - 1;
-            } while (uVar8 != 0);
-          }
-          if (1 < *(unsigned int *)(param_3 + 0xc)) {
-            puVar14 = *(unsigned int **)(param_3 + 8);
-            puVar12 = puVar14 + *(int *)(param_3 + 4);
-            if (puVar14 < puVar12) {
-              do {
-                if ((uVar13 & 0xfffff) != 0) {
-                  uVar8 = puVar3[2];
-                  iVar10 = *(int *)(param_3 + 0x10);
-                  puVar7 = puVar14;
-                  uVar6 = uVar2;
-                  do {
-                    uVar9 = 0;
-                    iVar11 = 0;
-                    do {
-                      if (*(int *)(iVar11 + iVar10) ==
-                          *(int *)((uVar8 - (int)puVar14) + (int)puVar7)) {
-                        auStack_60[uVar9] = *puVar7;
-                        break;
-                      }
-                      uVar9 = uVar9 + 1;
-                      iVar11 = iVar11 + 4;
-                    } while (uVar9 < uVar2);
-                    puVar7 = puVar7 + 1;
-                    uVar6 = uVar6 - 1;
-                  } while (uVar6 != 0);
-                }
-                fn_82F68CC0(puVar14,auStack_60,(uVar13 & 0xfffff) * 4);
-                puVar14 = puVar14 + (uVar13 & 0xfffff);
-              } while (puVar14 < puVar12);
-            }
-          }
-          if (param_4 != (unsigned int *)0x0) {
-            *param_4 = uVar1;
-            return puVar3;
-          }
-          return puVar3;
+              if (*(unsigned *)(off + (unsigned)req->bIds) == *(unsigned *)(((unsigned)pool->ids - (unsigned)p) + (unsigned)src)) {
+                tmp[q] = *src;
+                break;
+              }
+              q++;
+              off += 4;
+            } while (q < cnt);
+            src++;
+            left--;
+          } while (left != 0);
         }
-      }
+        memcpy(p, tmp, cnt * 4);
+        p += cnt;
+      } while (p < end);
     }
   }
-  return (unsigned int *)0x0;
+  if (out != 0)
+    *out = pidx;
+  return pool;
 }
-

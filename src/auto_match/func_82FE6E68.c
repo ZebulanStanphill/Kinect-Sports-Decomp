@@ -1,41 +1,36 @@
-extern unsigned int *auStack_40;
-extern int fn_8300F200();
-extern int fn_8300F208();
-extern unsigned int lbl_832642E4;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
-extern unsigned int uStack_24;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_3e;
+// Kinect Sports retail 4D5308C9, function 0x82FE6E68 (100 bytes).
+// Posts message type 0x24 through fn_8300F208 (fn_82FE6A00 family).
 
+typedef struct {
+    unsigned short unk0;
+    unsigned short type;
+    int handle;
+    unsigned value;
+    unsigned lo, hi;
+    unsigned unk14;
+    unsigned unk18;
+    unsigned first;
+    unsigned second;
+    unsigned flag;
+    unsigned char reserved[0x10];
+} Message_82FE6E68;
 
-void fn_82FE6E68(unsigned int param_1,unsigned int param_2,unsigned int param_3)
+extern unsigned fn_8300F200(void);
+extern void fn_8300F208(unsigned, Message_82FE6E68 *, unsigned short);
+extern unsigned lbl_832642E4;
 
+void fn_82FE6E68(unsigned a, unsigned b, unsigned c)
 {
-  unsigned short uVar1;
-  unsigned char auStack_40 [2];
-  unsigned short uStack_3e;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned __int64 uStack_34;
-  unsigned int uStack_2c;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  uStack_2c = 0;
-  uStack_3e = 0x24;
-  uStack_1c = 1;
-  uStack_3c = 0xffffffff;
-  uStack_34 = 0;
-  uStack_38 = param_3;
-  uStack_24 = param_1;
-  uStack_20 = param_2;
-  uVar1 = fn_8300F200();
-  fn_8300F208(lbl_832642E4,auStack_40,uVar1);
-  return;
+    Message_82FE6E68 m;
+    unsigned short id;
+    m.unk14 = 0;
+    m.type = 0x24;
+    m.flag = 1;
+    m.handle = -1;
+    m.lo = 0; m.hi = 0;
+    m.value = c;
+    m.first = a;
+    m.second = b;
+    id = fn_8300F200();
+    fn_8300F208(lbl_832642E4, &m, id);
 }
-

@@ -1,69 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Resource_825D6AD8 {
+    int unk0[6];
+    unsigned int base;
+    unsigned int size;
+} Resource_825D6AD8;
 
-extern int fn_8251FA58();
-extern int fn_82522ED8();
-extern int fn_8262F8D8();
-extern void fn_8262FBD8();
-extern int fn_8262FEC8();
+typedef struct Self_825D6AD8 {
+    int unk0[69];
+    int unk114;
+    int unk118;
+    int unk11C;
+    void *buf120;
+    int unk124;
+    int unk128;
+    void *buf12C;
+    int unk130;
+    Resource_825D6AD8 *res;
+    int unk138;
+    void *buf13C;
+    int unk140;
+    int unk144[11];
+    int unk170;
+    int unk174;
+    int unk178;
+} Self_825D6AD8;
 
-void fn_825D6AD8(int param_1)
+extern void fn_8251FA58(void *p);
+extern void fn_82522ED8(void *p);
+extern int fn_8262F8D8(Resource_825D6AD8 *res, int a1, int a2, unsigned int a3, int a4,
+                       unsigned int a5, unsigned int a6, int a7, unsigned int a8);
+extern void fn_8262FBD8(Resource_825D6AD8 *res, unsigned int base, int a2);
+extern void fn_8262FEC8(Resource_825D6AD8 *res);
 
+void fn_825D6AD8(Self_825D6AD8 *self)
 {
-  int iVar1;
-  uint uVar2;
-  undefined4 uVar3;
-  
-  if (*(int *)(param_1 + 0x120) != 0) {
-    fn_8251FA58(*(int *)(param_1 + 0x120));
-    *(undefined4 *)(param_1 + 0x120) = 0;
-    *(undefined4 *)(param_1 + 0x124) = 0;
-  }
-  if (*(int *)(param_1 + 300) != 0) {
-    fn_8251FA58(*(int *)(param_1 + 300));
-    *(undefined4 *)(param_1 + 300) = 0;
-    *(undefined4 *)(param_1 + 0x130) = 0;
-  }
-  iVar1 = *(int *)(param_1 + 0x134);
-  *(undefined4 *)(param_1 + 0x118) = 0;
-  *(undefined4 *)(param_1 + 0x114) = 0;
-  if (iVar1 != 0) {
-    uVar2 = *(uint *)(iVar1 + 0x18) & 0xfffffffc;
-    uVar3 = fn_8262F8D8(iVar1,10,0,uVar2,0,uVar2,*(uint *)(iVar1 + 0x1c) & 0x3fffffc,0);
-    *(undefined4 *)(param_1 + 0x138) = uVar3;
-    fn_8262FBD8(*(void **)(param_1 + 0x134),
-                *(uint *)((int)*(void **)(param_1 + 0x134) + 0x18) & 0xfffffffc,0);
-    fn_8262FEC8(*(void **)(param_1 + 0x134));
-    *(undefined4 *)(param_1 + 0x134) = 0;
-    *(undefined4 *)(param_1 + 0x138) = 0;
-  }
-  *(undefined4 *)(param_1 + 0x138) = 0;
-  if (*(int *)(param_1 + 0x13c) != 0) {
-    fn_82522ED8();
-    *(undefined4 *)(param_1 + 0x13c) = 0;
-  }
-  *(undefined4 *)(param_1 + 0x140) = 0;
-  *(undefined4 *)(param_1 + 0x170) = 0;
-  *(undefined4 *)(param_1 + 0x174) = 0;
-  *(undefined4 *)(param_1 + 0x178) = 0;
-  fn_82522ED8(param_1);
-  return;
+    unsigned int base;
+
+    if (self->buf120 != 0) {
+        fn_8251FA58(self->buf120);
+        self->buf120 = 0;
+        self->unk124 = 0;
+    }
+    if (self->buf12C != 0) {
+        fn_8251FA58(self->buf12C);
+        self->buf12C = 0;
+        self->unk130 = 0;
+    }
+    self->unk118 = 0;
+    self->unk114 = 0;
+    if (self->res != 0) {
+        base = self->res->base & ~3u;
+        self->unk138 = fn_8262F8D8(self->res, 10, 0, base, 0, base, self->res->size & 0x3fffffc, 0,
+                                   0x3000000);
+        fn_8262FBD8(self->res, self->res->base & ~3u, 0);
+        fn_8262FEC8(self->res);
+        self->res = 0;
+        self->unk138 = 0;
+    }
+    self->unk138 = 0;
+    if (self->buf13C != 0) {
+        fn_82522ED8(self->buf13C);
+        self->buf13C = 0;
+        self->unk140 = 0;
+    }
+    self->unk170 = 0;
+    self->unk174 = 0;
+    self->unk178 = 0;
+    fn_82522ED8(self);
 }

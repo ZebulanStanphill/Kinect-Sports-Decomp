@@ -1,104 +1,89 @@
-#include "xdk/vectorintrinsics.h"
+#include <string.h>
 
-extern void fn_828222B8();
-extern void fn_828222C8();
-extern int memset();
-extern unsigned int fn_828189C8[];
-extern unsigned int fn_82818AB8[];
-extern unsigned int fn_82818AF0[];
-extern unsigned int fn_82818B40[];
-extern unsigned int fn_82818B80[];
-extern unsigned int lbl_8320A5DC[];
-extern unsigned int lbl_8320A5E8[];
-extern unsigned int lbl_8320A5EC[];
+typedef struct List_82819110 {
+    void *head;
+    void *tail;
+    int initialized; /* 0x8 */
+} List_82819110;
 
-void fn_82819110(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Stream_82819110 {
+    void *next;            /* 0x0 */
+    void *prev;            /* 0x4 */
+    unsigned int magic;    /* 0x8 */
+    unsigned int flags;    /* 0xc */
+    int f10;
+    void *read;            /* 0x14 */
+    void *write;           /* 0x18 */
+    void *seek;            /* 0x1c */
+    void *tell;            /* 0x20 */
+    void *close;           /* 0x24 */
+    int handle;            /* 0x28 */
+    char pad2c[0x34 - 0x2c];
+    int handle2;           /* 0x34 */
+    char pad38[0x44 - 0x38];
+    int f44;               /* 0x44 */
+    char pad48[0x50 - 0x48];
+    int f50;               /* 0x50 */
+    int f54;               /* 0x54 */
+    char pad58[0x64 - 0x58];
+    int f64;               /* 0x64 */
+    char pad68[0x6c - 0x68];
+    int f6c;               /* 0x6c */
+    int f70;               /* 0x70 */
+    char f74;
+    char f75;              /* 0x75 */
+    char pad76[2];
+    int bufferSize;        /* 0x78 */
+} Stream_82819110;
+
+extern List_82819110 lbl_8320A5DC;
+extern int lbl_8320A5E8;
+extern int lbl_8320A5EC;
+
+extern void fn_828222B8(void *entry);
+extern void fn_828222C8(List_82819110 *list, Stream_82819110 *item);
+extern void fn_828189C8(void);
+extern void fn_82818AB8(void);
+extern void fn_82818AF0(void);
+extern void fn_82818B40(void);
+extern void fn_82818B80(void);
+
+void fn_82819110(Stream_82819110 *stream, int handle, unsigned int flags)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-
-    r10 = (unsigned int)&lbl_8320A5EC;
-    r11 = (unsigned int)&lbl_8320A5DC;
-    r30 = (unsigned int)&lbl_8320A5EC;
-    r27 = (unsigned int)&lbl_8320A5DC;
-    r31 = r3;
-    r26 = r4;
-    r29 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-8))));
-    r28 = 0;
-    if (((r11) != (0))) goto L_82819164;
-    r3 = r27;
-    fn_828222B8(r3);
-    r9 = (unsigned int)&lbl_8320A5E8;
-    r10 = 1;
-    r11 = r28;
-    *(unsigned int *)(((char *)(r30) + (-8))) = (unsigned int)(r10);
-    *(unsigned int *)((&lbl_8320A5E8)) = (unsigned int)(r28);
-L_82819164:
-    r5 = 124;
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = 0x49460000u;
-    r10 = (r29 & 0x00000020u);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r29);
-    r11 = r11 | 0x4251u;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((r10) == (0))) goto L_82819194;
-    r11 = r29 | 0x2u;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-L_82819194:
-    r11 = (r29 & 0x00000040u);
-    if (((r11) == (0))) goto L_828191A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 | 0x4u;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-L_828191A8:
-    r11 = (r29 & 0x00000010u);
-    if (((r11) == (0))) goto L_828191EC;
-    r11 = (unsigned int)&fn_828189C8;
-    r10 = (unsigned int)&fn_82818AB8;
-    r11 = (unsigned int)&fn_828189C8;
-    r10 = (unsigned int)&fn_82818AB8;
-    r9 = (unsigned int)&fn_82818AF0;
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    r8 = (unsigned int)&fn_82818B40;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r10);
-    r7 = (unsigned int)&fn_82818B80;
-    r9 = (unsigned int)&fn_82818AF0;
-    r11 = (unsigned int)&fn_82818B40;
-    r10 = (unsigned int)&fn_82818B80;
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r10);
-L_828191EC:
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = -1;
-    r9 = 2;
-    *(unsigned int *)(((char *)(r31) + (112))) = (unsigned int)(r28);
-    r8 = -1;
-    *(unsigned int *)(((char *)(r31) + (100))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (108))) = (unsigned int)(r11);
-    *(unsigned char *)(((char *)(r31) + (117))) = (unsigned char)(r9);
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r28);
-    if (((r10) == (0))) goto L_8281922C;
-    *(unsigned int *)(((char *)(r31) + (120))) = (unsigned int)(r10);
-    r10 = r28;
-    *(unsigned int *)((r30)) = (unsigned int)(r28);
-    goto L_82819234;
-L_8281922C:
-    r10 = 32;
-    *(unsigned int *)(((char *)(r31) + (120))) = (unsigned int)(r10);
-L_82819234:
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r26);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r26);
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r11);
-    fn_828222B8(r3);
-    r3 = r27;
-    r4 = r31;
-    fn_828222C8(r3, r4);
-    return;
+    if (lbl_8320A5DC.initialized == 0) {
+        fn_828222B8(&lbl_8320A5DC);
+        lbl_8320A5DC.initialized = 1;
+        lbl_8320A5E8 = 0;
+    }
+    memset(stream, 0, sizeof(Stream_82819110));
+    stream->flags = flags;
+    stream->magic = 0x49464251;
+    if (flags & 0x20)
+        stream->flags |= 2;
+    if (flags & 0x40)
+        stream->flags |= 4;
+    if (flags & 0x10) {
+        stream->read = (void *)fn_828189C8;
+        stream->write = (void *)fn_82818AB8;
+        stream->seek = (void *)fn_82818AF0;
+        stream->tell = (void *)fn_82818B40;
+        stream->close = (void *)fn_82818B80;
+    }
+    stream->f70 = 0;
+    stream->f64 = -1;
+    stream->f6c = -1;
+    stream->f75 = 2;
+    stream->f50 = -1;
+    stream->f54 = 0;
+    if (lbl_8320A5EC != 0) {
+        stream->bufferSize = lbl_8320A5EC;
+        lbl_8320A5EC = 0;
+    } else {
+        stream->bufferSize = 0x20;
+    }
+    stream->handle = handle;
+    stream->handle2 = handle;
+    stream->f44 = -1;
+    fn_828222B8(stream);
+    fn_828222C8(&lbl_8320A5DC, stream);
 }

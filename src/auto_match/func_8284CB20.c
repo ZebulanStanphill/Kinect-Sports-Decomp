@@ -1,149 +1,157 @@
-#define CARRY8(a,b) ((((unsigned __int64)(a)) + ((unsigned __int64)(b))) < ((unsigned __int64)(a)))
-extern unsigned int *auStack_120;
-extern unsigned int *auStack_130;
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_e0;
-extern int fn_8263C620();
-extern int fn_8263C700();
-extern int fn_82837DF0();
-extern int fn_8284C428();
-extern int fn_8284C528();
-extern int fn_8284C5C8();
-extern int fn_8284C628();
-extern int fn_8284C6E0();
-extern int fn_82A94368();
-extern int fn_82A947A0();
-extern int fn_82A94AA8();
-extern int fn_82A94F60();
-extern int fn_82A98408();
-extern int fn_82A98F18();
-extern unsigned int iStack_14c;
-extern unsigned int iStack_150;
-extern unsigned int uStack_118;
-extern unsigned int uStack_11c;
-extern unsigned int uStack_138;
-extern unsigned int uStack_13c;
-extern unsigned int uStack_148;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_f4;
+/* Converts the six faces of every mip level of the cube texture in place (state 2 of
+   the loader), locking each face around the optional endian swap and fn_82837DF0. */
+typedef struct Format_8284CB20 {
+    unsigned int type;          /* 0x00 */
+    unsigned int blockWidth;    /* 0x04 */
+    unsigned int blockHeight;   /* 0x08 */
+    unsigned int bytesPerBlock; /* 0x0c */
+} Format_8284CB20;
 
+typedef struct SurfaceDesc_8284CB20 {
+    unsigned int resourceType;   /* 0x00 */
+    unsigned int width;          /* 0x04 */
+    unsigned int height;         /* 0x08 */
+    unsigned int depth;          /* 0x0c */
+    unsigned int format;         /* 0x10 */
+    unsigned int rowPitch;       /* 0x14 */
+    unsigned int slicePitch;     /* 0x18 */
+    unsigned int bitsPerPixel;   /* 0x1c */
+    unsigned int widthInBlocks;  /* 0x20 */
+    unsigned int heightInBlocks; /* 0x24 */
+    unsigned int depthInBlocks;  /* 0x28 */
+    unsigned int bytesPerBlock;  /* 0x2c */
+    unsigned int pad30[4];       /* 0x30 */
+} SurfaceDesc_8284CB20;
 
-void fn_8284CB20(int param_1,int param_2)
+typedef struct Texture_8284CB20 {
+    char pad00[0x20];
+    unsigned int baseAddress; /* 0x20 */
+    char pad24[0x8];
+    unsigned int levelInfo; /* 0x2c: bits 6-9 = last mip level */
+} Texture_8284CB20;
 
+typedef struct Loader_8284CB20 {
+    char pad00[0x18];
+    unsigned int format; /* 0x18: bit 8 = needs endian swap */
+    char pad1C[0x8];
+    unsigned short width;  /* 0x24 */
+    unsigned short height; /* 0x26 */
+    char pad28[0xc];
+    Texture_8284CB20 *texture; /* 0x34 */
+} Loader_8284CB20;
+
+typedef struct LockedRect_8284CB20 {
+    int pitch;
+    void *bits;
+} LockedRect_8284CB20;
+
+extern const int lbl_83157388[6]; /* cube face of each face slot */
+
+extern void fn_8263C700(Texture_8284CB20 *texture, int face, int level, LockedRect_8284CB20 *locked,
+                        void *rect, unsigned int flags);
+extern void fn_8263C620(Texture_8284CB20 *texture, int face, int level);
+extern int fn_82A94AA8(unsigned int width, unsigned int height, int border);
+extern void fn_82A94798(Texture_8284CB20 *texture, int level, SurfaceDesc_8284CB20 *desc);
+extern void fn_82A947A0(Texture_8284CB20 *texture, SurfaceDesc_8284CB20 *desc);
+extern void fn_8284C5C8(unsigned int format, Format_8284CB20 *info);
+extern void fn_8284C428(unsigned int width, unsigned int height, int level, unsigned int *levelWidth,
+                        unsigned int *levelHeight);
+extern int fn_82A94F60(unsigned int width, unsigned int height, int depth, int level, unsigned int format,
+                       unsigned int packed, int flags);
+extern int fn_8284C6E0(unsigned int width, unsigned int height, Format_8284CB20 *info, int level);
+extern unsigned int fn_8284C528(unsigned int width, Format_8284CB20 *info, int level);
+extern int fn_8284C628(unsigned int width, unsigned int height, Format_8284CB20 *info, int levels);
+extern void fn_82A98F18(unsigned int dst, unsigned int dstPitch, int point, unsigned int src,
+                        unsigned int width, unsigned int height, int flags, unsigned int bytesPerBlock);
+extern void fn_82A98CB8(unsigned int dst, unsigned int width, unsigned int height, int point,
+                        unsigned int src, unsigned int srcPitch, int flags, unsigned int bytesPerBlock);
+extern void fn_82837DF0(unsigned int dst, unsigned int format, unsigned int widthInBlocks,
+                        unsigned int heightInBlocks, unsigned int pitch, int phase);
+
+void fn_8284CB20(Loader_8284CB20 *self, int mode)
 {
-  __int64 lVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  unsigned int *puVar8;
-  __int64 lVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  __int64 lVar14;
-  unsigned __int64 uVar15;
-  unsigned __int64 uVar16;
-  int iStack_150;
-  int iStack_14c;
-  unsigned int uStack_148;
-  unsigned char auStack_140 [4];
-  unsigned int uStack_13c;
-  unsigned int uStack_138;
-  unsigned char auStack_130 [16];
-  unsigned char auStack_120 [4];
-  unsigned int uStack_11c;
-  unsigned int uStack_118;
-  unsigned int uStack_f4;
-  unsigned char auStack_e0 [20];
-  unsigned int uStack_cc;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  
-  iStack_14c = 0;
-  lVar4 = 0;
-  iStack_150 = 0;
-  iVar5 = 0;
-  uStack_148 = 0;
-  uVar6 = 0;
-  if (param_2 == 1) {
-    iVar5 = 1;
-  }
-  else if (param_2 == 2) {
-    iVar5 = (*(unsigned int *)(*(int *)(param_1 + 0x34) + 0x2c) >> 6 & 0xf) + 1;
-  }
-  lVar1 = fn_82A94AA8(*(unsigned short *)(param_1 + 0x24),*(unsigned short *)(param_1 + 0x26),0);
-  fn_82A94368(*(unsigned int *)(param_1 + 0x34),0,auStack_120);
-  fn_82A947A0(*(unsigned int *)(param_1 + 0x34),auStack_e0);
-  fn_8284C5C8(*(unsigned int *)(param_1 + 0x18),auStack_140);
-  lVar9 = 0;
-  if (iVar5 != 0) {
-    do {
-      iVar3 = 0;
-      puVar8 = (unsigned int *)0x83157388;
-      do {
-        fn_8284C428(uStack_11c,uStack_118,lVar9,&iStack_14c,&iStack_150);
-        if ((*(unsigned int *)(*(int *)(param_1 + 0x34) + 0x2c) & 0x3c0) != 0) {
-          lVar4 = fn_82A94F60(*(unsigned short *)(param_1 + 0x24),*(unsigned short *)(param_1 + 0x26),1,
-                                  lVar9,*(unsigned int *)(param_1 + 0x18) & 0x3f,
-                                  *(unsigned int *)(param_1 + 0x18) >> 8 & 1,0);
-        }
-        iVar7 = (int)lVar1;
-        iVar10 = (int)lVar9;
-        if (iVar10 < iVar7) {
-          iVar2 = fn_8284C6E0(uStack_11c,uStack_118,auStack_140,lVar9);
-          lVar14 = (__int64)iVar2 * (__int64)iVar3;
-          fn_8263C700(*(unsigned int *)(param_1 + 0x34),*puVar8,lVar9,auStack_130,0,0);
-          uVar16 = fn_8284C528(uStack_11c,auStack_140,lVar9);
-          uVar12 = (uVar16 & 0xffffffff) / (unsigned __int64)uStack_f4;
-          uVar11 = (unsigned __int64)((uStack_138 + iStack_150) - 1 & ~(uStack_138 - 1)) /
-                   (unsigned __int64)uStack_138;
-          uVar13 = uVar12;
-          uVar15 = uVar11;
-        }
-        else {
-          iVar2 = fn_8284C6E0(uStack_11c,uStack_118,auStack_140,lVar1);
-          lVar14 = (__int64)iVar2 * (__int64)iVar3;
-          fn_8263C700(*(unsigned int *)(param_1 + 0x34),*puVar8,lVar1,auStack_130,0,0);
-          uVar12 = (unsigned __int64)uStack_c0;
-          uVar11 = (unsigned __int64)uStack_bc;
-          uVar16 = (unsigned __int64)uStack_cc;
-          uVar13 = (unsigned __int64)((uStack_13c + iStack_14c) - 1 & ~(uStack_13c - 1)) /
-                   (unsigned __int64)uStack_13c;
-          uVar15 = (unsigned __int64)((uStack_138 + iStack_150) - 1 & ~(uStack_138 - 1)) /
-                   (unsigned __int64)uStack_138;
-        }
-        lVar14 = ((unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x34) + 0x20) & 0xfffff000) +
-                 (unsigned __int64)uStack_148 + lVar14;
-        if ((*(unsigned int *)(param_1 + 0x18) & 0x100) != 0) {
-          fn_82A98F18(lVar14,uVar16,0,lVar14,uVar12,uVar11,0,uStack_f4);
-        }
-        fn_82837DF0(lVar14 + lVar4,*(unsigned int *)(param_1 + 0x18),uVar13,uVar15,uVar16,uVar6);
-        if ((*(unsigned int *)(param_1 + 0x18) & 0x100) != 0) {
-          fn_82A98408(lVar14,uVar12,uVar11,0,lVar14,uVar16,0,uStack_f4);
-        }
-        lVar14 = lVar1;
-        if (iVar10 < iVar7) {
-          lVar14 = lVar9;
-        }
-        fn_8263C620(*(unsigned int *)(param_1 + 0x34),*puVar8,lVar14);
-        puVar8 = puVar8 + 1;
-        iVar3 = iVar3 + 1;
-      } while ((int)puVar8 < -0x7cea8c60);
-      if (iVar10 < iVar7) {
-        iVar3 = fn_8284C628(uStack_11c,uStack_118,auStack_140,lVar9 + 1);
-        uStack_148 = iVar3 * 6;
-      }
-      uVar6 = uVar6 + 1;
-      lVar9 = lVar9 + 1;
-      uVar6 = -(unsigned __int64)!CARRY8(8 - uVar6,uVar6 ^ 0x80000000) & uVar6;
-    } while ((int)lVar9 < iVar5);
-  }
-  return;
-}
+    unsigned int levelWidth = 0;
+    int offset = 0;
+    unsigned int levelHeight = 0;
+    int levels;
+    unsigned int levelOffset = 0;
+    int phase = 0;
+    int tailLevel;
+    int level;
+    int face;
+    unsigned int address;
+    unsigned int pitch;
+    unsigned int surfaceWidth;
+    unsigned int surfaceHeight;
+    unsigned int copyWidth;
+    unsigned int copyHeight;
+    unsigned int blockWidth;
+    unsigned int blockHeight;
+    unsigned int blocksWide;
+    Format_8284CB20 info;
+    LockedRect_8284CB20 locked;
+    SurfaceDesc_8284CB20 desc;
+    SurfaceDesc_8284CB20 tail;
 
+    levels = 0;
+
+    if (mode == 1) {
+        levels = 1;
+    } else if (mode == 2) {
+        levels = ((self->texture->levelInfo >> 6) & 0xf) + 1;
+    }
+    tailLevel = fn_82A94AA8(self->width, self->height, 0);
+    fn_82A94798(self->texture, 0, &desc);
+    fn_82A947A0(self->texture, &tail);
+    fn_8284C5C8(self->format, &info);
+    level = 0;
+    if (level < levels) {
+        blockHeight = info.blockHeight;
+        blockWidth = info.blockWidth;
+        do {
+            for (face = 0; face < 6; face++) {
+                fn_8284C428(desc.width, desc.height, level, &levelWidth, &levelHeight);
+                if (self->texture->levelInfo & 0x3c0) {
+                    offset = fn_82A94F60(self->width, self->height, 1, level, self->format & 0x3f,
+                                         (self->format >> 8) & 1, 0);
+                }
+                if (level >= tailLevel) {
+                    address = fn_8284C6E0(desc.width, desc.height, &info, tailLevel) * face;
+                    fn_8263C700(self->texture, lbl_83157388[face], tailLevel, &locked, 0, 0);
+                    copyWidth = ((levelWidth + blockWidth - 1) & ~(blockWidth - 1)) / blockWidth;
+                    copyHeight = ((levelHeight + blockHeight - 1) & ~(blockHeight - 1)) / blockHeight;
+                    surfaceWidth = tail.widthInBlocks;
+                    surfaceHeight = tail.heightInBlocks;
+                    pitch = tail.rowPitch;
+                } else {
+                    address = fn_8284C6E0(desc.width, desc.height, &info, level) * face;
+                    fn_8263C700(self->texture, lbl_83157388[face], level, &locked, 0, 0);
+                    pitch = fn_8284C528(desc.width, &info, level);
+                    blocksWide = pitch / desc.bytesPerBlock;
+                    copyWidth = blocksWide;
+                    surfaceWidth = blocksWide;
+                    copyHeight = ((levelHeight + blockHeight - 1) & ~(blockHeight - 1)) / blockHeight;
+                    surfaceHeight = copyHeight;
+                }
+                address = (self->texture->baseAddress & ~0xfff) + levelOffset + address;
+                if (self->format & 0x100) {
+                    fn_82A98F18(address, pitch, 0, address, surfaceWidth, surfaceHeight, 0,
+                                desc.bytesPerBlock);
+                }
+                fn_82837DF0(address + offset, self->format, copyWidth, copyHeight, pitch, phase);
+                if (self->format & 0x100) {
+                    fn_82A98CB8(address, surfaceWidth, surfaceHeight, 0, address, pitch, 0,
+                                desc.bytesPerBlock);
+                }
+                fn_8263C620(self->texture, lbl_83157388[face], level < tailLevel ? level : tailLevel);
+            }
+            if (level < tailLevel) {
+                levelOffset = fn_8284C628(desc.width, desc.height, &info, level + 1) * 6;
+            }
+            phase++;
+            if (phase > 8) {
+                phase = 0;
+            }
+        } while (++level < levels);
+    }
+}

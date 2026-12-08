@@ -1,36 +1,50 @@
-#define true 1
-extern int fn_826738F0();
-extern unsigned int iStack_c;
-extern unsigned int uStack_10;
+typedef struct Pair_82673C58 {
+    unsigned int first;
+    unsigned int second;
+} Pair_82673C58;
 
+typedef struct Vec_82673C58 {
+    Pair_82673C58 *first;
+    Pair_82673C58 *last;
+    Pair_82673C58 *end;
+    int pad;
+} Vec_82673C58;
 
-unsigned __int64 fn_82673C58(int param_1,unsigned int param_2,int param_3,int param_4)
+typedef struct Obj_82673C58 {
+    char pad[0x34];
+    Vec_82673C58 a;
+    Vec_82673C58 b;
+} Obj_82673C58;
 
+extern void fn_826738F0(Vec_82673C58 *v, Pair_82673C58 *p);
+
+int fn_82673C58(Obj_82673C58 *o, unsigned int key, unsigned int val, int flag)
 {
-  int iVar1;
-  struct { unsigned int first; int second; } stack_pair_10;
+    Vec_82673C58 *v;
+    Vec_82673C58 *b;
+    Pair_82673C58 *it;
+    Pair_82673C58 *end;
+    Pair_82673C58 p;
 
-  
-  for (iVar1 = *(int *)(param_1 + 0x34); iVar1 != *(int *)(param_1 + 0x38); iVar1 = iVar1 + 8) {
-    if (*(int *)(iVar1 + 4) == param_3) {
-      return 0;
+    v = &o->a;
+    end = v->last;
+    for (it = v->first; it != end; it++) {
+        if (it->second == val) {
+            return 0;
+        }
     }
-  }
-  iVar1 = *(int *)(param_1 + 0x44);
-  while( true ) {
-    if (iVar1 == *(int *)(param_1 + 0x48)) {
-      iVar1 = param_1 + 0x34;
-      if (param_4 == 0) {
-        iVar1 = param_1 + 0x44;
-      }
-      stack_pair_10.first = param_2;
-      stack_pair_10.second = param_3;
-      fn_826738F0(iVar1,&stack_pair_10.first);
-      return 1;
+    b = &o->b;
+    end = b->last;
+    for (it = b->first; it != end; it++) {
+        if (it->second == val) {
+            return 0;
+        }
     }
-    if (*(int *)(iVar1 + 4) == param_3) break;
-    iVar1 = iVar1 + 8;
-  }
-  return 0;
+    p.first = key;
+    p.second = val;
+    if (flag == 0) {
+        v = b;
+    }
+    fn_826738F0(v, &p);
+    return 1;
 }
-

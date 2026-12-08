@@ -1,115 +1,123 @@
-extern unsigned int *auStack_68;
-extern int fn_828F0170();
-extern int fn_82930318();
-extern int fn_82930458();
-extern int fn_829304E0();
-extern int fn_82931D88();
-extern int fn_82933088();
-extern int fn_829334D8();
-extern int fn_82980C18();
-extern int fn_82983380();
-extern int fn_8298DDE0();
-extern unsigned int iStack_70;
-extern unsigned int uStack_64;
+typedef struct Item_8298EA48 {
+    char pad0[8];
+    void *value; /* 0x8 */
+} Item_8298EA48;
 
+typedef struct Node_8298EA48 {
+    char pad0[0x10];
+    void *type;          /* 0x10 */
+    char pad14[0xc];     /* 0x14 */
+    union {
+        void *f20;
+        Item_8298EA48 *items;
+    };                   /* 0x20 */
+    void *f24;           /* 0x24 */
+    int pad28;           /* 0x28 */
+    int f2c;             /* 0x2c */
+} Node_8298EA48;
 
-int fn_8298EA48(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                 unsigned int param_5,__int64 param_6)
+typedef struct Entry_8298EA48 {
+    const char *name;
+    unsigned int value;
+    unsigned int flags;
+} Entry_8298EA48;
 
+typedef struct Location_8298EA48 {
+    int f0;
+    int f4;
+    const char *name; /* 0x8 */
+} Location_8298EA48;
+
+typedef struct Target_8298EA48 {
+    char pad0[0x10];
+    Location_8298EA48 location; /* 0x10 */
+} Target_8298EA48;
+
+extern int fn_828F0170(const char *key, unsigned int mask, Entry_8298EA48 *out);
+extern void fn_82980C18(void *ctx, Location_8298EA48 *location, int code, const char *fmt, ...);
+extern void *fn_82930318(unsigned int size);
+extern Node_8298EA48 *fn_82933088(void *memory, int a, int b, int c, int d, int e, Location_8298EA48 *location);
+extern void *fn_82931D88(void *memory, int a, int b, int c, int d, int e, int f);
+extern void *fn_82930458(Target_8298EA48 *target);
+extern void *fn_8298DDE0(void *ctx, void *a, void *b, int c);
+extern Item_8298EA48 *fn_829304E0(void *memory, void *a, int b, const char *name);
+extern void *fn_829334D8(void *memory, int a, Node_8298EA48 *node, Location_8298EA48 *location);
+extern void fn_82983380(void *ctx, Node_8298EA48 *node);
+
+Node_8298EA48 *fn_8298EA48(void *ctx, Target_8298EA48 *target, void *a, void *b, int c, int shadow)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iStack_70;
-  unsigned char auStack_68 [4];
-  unsigned int uStack_64;
-  
-  if ((param_2 != 0) && ((param_3 & 0xffffffff) != 0)) {
-    iVar5 = param_2 + 0x10;
-    iVar2 = fn_828F0170(*(unsigned int *)(param_2 + 0x18),2,auStack_68);
-    if (iVar2 < 0) {
-      fn_82980C18(param_1,iVar5,0xbe1,0xffffffff8204f780,*(unsigned int *)(param_2 + 0x18));
-    }
-    else {
-      if ((uStack_64 & 0xffff0000) == 0xfffe0000) {
-        iStack_70 = (-(unsigned int)(param_6 != 0) & 3) + 0x2b;
-      }
-      else if ((uStack_64 & 0xffff0000) == 0xffff0000) {
-        iStack_70 = (-(unsigned int)(param_6 != 0) & 3) + 0x2a;
-      }
-      uVar1 = fn_82930318(0x50);
-      if ((uVar1 & 0xffffffff) == 0) {
-        iVar2 = 0;
-      }
-      else {
-        iVar2 = fn_82933088(uVar1,0,0x22,0,0,1,iVar5);
-      }
-      if (iVar2 != 0) {
-        uVar1 = fn_82930318(0x28);
-        if ((uVar1 & 0xffffffff) == 0) {
-          iVar3 = 0;
-        }
-        else {
-          iVar3 = fn_82931D88(uVar1,3,iStack_70,0,1,1,0x200);
-        }
-        *(int *)(iVar2 + 0x10) = iVar3;
-        if (iVar3 != 0) {
-          iVar3 = fn_82930458(param_2);
-          *(int *)(iVar2 + 0x20) = iVar3;
-          if (iVar3 != 0) {
-            iVar3 = fn_8298DDE0(param_1,param_3,param_4,1);
-            *(int *)(iVar2 + 0x24) = iVar3;
-            if (iVar3 != 0) {
-              *(unsigned int *)(iVar2 + 0x2c) = param_5;
-              uVar1 = fn_82930318(0x50);
-              if ((uVar1 & 0xffffffff) == 0) {
-                iVar3 = 0;
-              }
-              else {
-                iVar3 = fn_82933088(uVar1,0,0,0,0,1,iVar5);
-              }
-              if (iVar3 != 0) {
-                uVar1 = fn_82930318(0x28);
-                if ((uVar1 & 0xffffffff) == 0) {
-                  iVar4 = 0;
-                }
-                else {
-                  iVar4 = fn_82931D88(uVar1,3,iStack_70,0,1,1,0x200);
-                }
-                *(int *)(iVar3 + 0x10) = iVar4;
-                if (iVar4 != 0) {
-                  uVar1 = fn_82930318(0x14);
-                  if ((uVar1 & 0xffffffff) == 0) {
-                    iVar4 = 0;
-                  }
-                  else {
-                    iVar4 = fn_829304E0(uVar1,0,0,0xffffffff8204e390);
-                  }
-                  *(int *)(iVar3 + 0x20) = iVar4;
-                  if (iVar4 != 0) {
-                    uVar1 = fn_82930318(0x40);
-                    if ((uVar1 & 0xffffffff) == 0) {
-                      iVar2 = 0;
-                    }
-                    else {
-                      iVar2 = fn_829334D8(uVar1,4,iVar2,iVar5);
-                    }
-                    *(int *)(*(int *)(iVar3 + 0x20) + 8) = iVar2;
-                    if (iVar2 != 0) {
-                      fn_82983380(param_1,iVar3);
-                      return iVar3;
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return 0;
-}
+    Location_8298EA48 *location;
+    int kind;
+    Entry_8298EA48 entry;
+    void *memory;
+    Node_8298EA48 *func;
+    Node_8298EA48 *node;
+    void *type;
+    Item_8298EA48 *item;
+    void *ref;
 
+    if (target == 0 || a == 0)
+        return 0;
+    location = &target->location;
+    if (fn_828F0170(target->location.name, 2, &entry) < 0) {
+        fn_82980C18(ctx, location, 0xbe1, "unsupported compiler target '%s'", location->name);
+        return 0;
+    }
+    switch (entry.value & 0xffff0000) {
+    case 0xffff0000:
+        kind = shadow ? 0x2d : 0x2a;
+        break;
+    case 0xfffe0000:
+        kind = shadow ? 0x2e : 0x2b;
+        break;
+    }
+    memory = fn_82930318(0x50);
+    if (memory != 0)
+        func = fn_82933088(memory, 0, 0x22, 0, 0, 1, location);
+    else
+        func = 0;
+    if (func == 0)
+        return 0;
+    memory = fn_82930318(0x28);
+    if (memory != 0)
+        type = fn_82931D88(memory, 3, kind, 0, 1, 1, 0x200);
+    else
+        type = 0;
+    func->type = type;
+    if (type == 0)
+        return 0;
+    func->f20 = fn_82930458(target);
+    if (func->f20 == 0)
+        return 0;
+    func->f24 = fn_8298DDE0(ctx, a, b, 1);
+    if (func->f24 == 0)
+        return 0;
+    func->f2c = c;
+    memory = fn_82930318(0x50);
+    if (memory != 0)
+        node = fn_82933088(memory, 0, 0, 0, 0, 1, location);
+    else
+        node = 0;
+    if (node == 0)
+        return 0;
+    memory = fn_82930318(0x28);
+    if (memory != 0)
+        type = fn_82931D88(memory, 3, kind, 0, 1, 1, 0x200);
+    else
+        type = 0;
+    node->type = type;
+    if (type == 0)
+        return 0;
+    memory = fn_82930318(0x14);
+    item = memory != 0 ? fn_829304E0(memory, 0, 0, "Value") : 0;
+    node->items = item;
+    if (item == 0)
+        return 0;
+    memory = fn_82930318(0x40);
+    ref = memory != 0 ? fn_829334D8(memory, 4, func, location) : 0;
+    node->items->value = ref;
+    if (ref == 0)
+        return 0;
+    fn_82983380(ctx, node);
+    return node;
+}

@@ -1,166 +1,213 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned short u16;
 
-extern void fn_82CE5410();
+typedef struct Src_82DC5A18 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    u16 s10;
+    unsigned char flags;
+    unsigned char pad13;
+    u16 s14;
+    u16 pad16;
+    u16 s18;
+    u16 pad1a;
+    int f1c;
+    u16 s20;
+} Src_82DC5A18;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef __declspec(align(8)) struct Elem_82DC5A18 {
+    Src_82DC5A18 *src;
+    u16 a;
+    u16 b;
+} Elem_82DC5A18;
 
-void fn_82DC5A18(int param_1,undefined4 *param_2,undefined4 *param_3,int *param_4,int *param_5,
-                int *param_6,int *param_7,int *param_8)
+typedef struct ElemArr_82DC5A18 {
+    Elem_82DC5A18 *data;
+    int count;
+} ElemArr_82DC5A18;
 
+typedef struct Entry_82DC5A18 {
+    int c;
+    int f0;
+    int f1c;
+    int f4;
+    int f8;
+    u16 s10;
+    u16 s20;
+    u16 a;
+    u16 b;
+} Entry_82DC5A18;
+
+typedef struct Rec_82DC5A18 {
+    Elem_82DC5A18 e;
+    Entry_82DC5A18 *entry;
+    int pad;
+} Rec_82DC5A18;
+
+typedef struct RecArr_82DC5A18 {
+    Rec_82DC5A18 *data;
+    int count;
+} RecArr_82DC5A18;
+
+typedef struct Node1_82DC5A18 {
+    struct Node1_82DC5A18 *next;
+    int owner;
+    int f8;
+    int fc;
+    int f10;
+    int count;
+    Entry_82DC5A18 entries[1];
+} Node1_82DC5A18;
+
+typedef struct List_82DC5A18 {
+    Node1_82DC5A18 *first;
+    int count;
+} List_82DC5A18;
+
+typedef struct Node2_82DC5A18 {
+    struct Node2_82DC5A18 *next;
+    int owner;
+    int f8;
+    int fc;
+    unsigned int f10;
+    int f14;
+    unsigned int f18;
+    unsigned char b1c;
+    unsigned char pad1d;
+    u16 s1e;
+    struct Node2_82DC5A18 *f20;
+} Node2_82DC5A18;
+
+struct Alloc_82DC5A18;
+typedef struct AllocVt_82DC5A18 {
+    void *f0;
+    void *(*alloc)(struct Alloc_82DC5A18 *self, unsigned int size);
+} AllocVt_82DC5A18;
+
+typedef struct Alloc_82DC5A18 {
+    AllocVt_82DC5A18 *vt;
+} Alloc_82DC5A18;
+
+typedef struct Mgr_82DC5A18 {
+    int pad[4];
+    Alloc_82DC5A18 *alloc;
+} Mgr_82DC5A18;
+
+extern Mgr_82DC5A18 *fn_82CE5410(void);
+
+static __forceinline Node1_82DC5A18 *Node1_init(Node1_82DC5A18 *p)
 {
-  short sVar1;
-  undefined2 uVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  undefined4 *puVar6;
-  undefined4 uVar7;
-  undefined4 *puVar8;
-  undefined4 *puVar9;
-  uint uVar10;
-  undefined8 *puVar11;
-  int iVar12;
-  undefined8 *puVar13;
-  uint uVar14;
-  uint *in_stack_00000054;
-  int *in_stack_0000005c;
-  int *in_stack_00000064;
-  int in_stack_0000006c;
-  int *in_stack_00000074;
-  char in_stack_0000007f;
-  char in_stack_00000087;
-  int *in_stack_0000008c;
-  
-  iVar3 = *param_8;
-  uVar4 = *in_stack_00000054;
-  iVar12 = param_1;
-  fn_82CE5410();
-  puVar9 = (undefined4 *)
-           (**(code **)(**(int **)(iVar12 + 0x10) + 4))(*(int **)(iVar12 + 0x10),0x1000);
-  if (puVar9 == (undefined4 *)0x0) {
-    puVar9 = (undefined4 *)0x0;
-  }
-  else {
-    puVar9[5] = 0;
-    puVar9[4] = 0;
-    *puVar9 = 0;
-  }
-  if ((undefined4 *)*param_4 == (undefined4 *)0x0) {
-    if (in_stack_0000007f == '\0') {
-      *param_2 = puVar9;
-      param_2[1] = 0;
-    }
-  }
-  else {
-    *(undefined4 *)*param_4 = puVar9;
-    *(int *)(*param_4 + 0x10) = *param_8;
-  }
-  param_2[1] = param_2[1] + 1;
-  puVar9[1] = param_1;
-  puVar9[5] = in_stack_0000005c[1];
-  puVar9[2] = *(undefined4 *)(param_1 + 0x30);
-  puVar9[3] = iVar3;
-  uVar14 = (ulonglong)(uint)in_stack_0000005c[1];
-  if (0 < in_stack_0000005c[1]) {
-    iVar12 = 0;
-    puVar6 = puVar9;
-    do {
-      puVar13 = (undefined8 *)(*in_stack_0000005c + iVar12);
-      puVar8 = *(undefined4 **)(*in_stack_0000005c + iVar12);
-      if ((*(byte *)((int)puVar8 + 0x12) & 0xb) != 0) {
-        iVar5 = in_stack_0000008c[1];
-        in_stack_0000008c[1] = iVar5 + 1;
-        puVar11 = (undefined8 *)(iVar5 * 0x10 + *in_stack_0000008c);
-        uVar10 = *puVar13;
-        *(undefined4 **)(puVar11 + 1) = puVar6 + 6;
-        *puVar11 = uVar10;
-      }
-      iVar12 = iVar12 + 8;
-      puVar6[6] = puVar8[3];
-      *(undefined2 *)(puVar6 + 0xb) = *(undefined2 *)(puVar8 + 4);
-      puVar6[7] = *puVar8;
-      puVar6[8] = puVar8[7];
-      *(undefined2 *)((int)puVar6 + 0x2e) = *(undefined2 *)(puVar8 + 8);
-      sVar1 = *(short *)((int)puVar13 + 4);
-      *(short *)((int)puVar6 + 0x32) = *(short *)((int)puVar13 + 6) + 1;
-      *(short *)(puVar6 + 0xc) = sVar1 + 1;
-      puVar6[9] = puVar8[1] + 0xf0;
-      puVar6[10] = puVar8[2] + 0xf0;
-      *param_8 = (uint)*(ushort *)(puVar8 + 5) + *param_8;
-      *in_stack_00000054 = (uint)*(ushort *)(puVar8 + 6) * 4 + *in_stack_00000054;
-      uVar14 = uVar14 - 1;
-      puVar6 = puVar6 + 7;
-    } while (uVar14 != 0);
-  }
-  in_stack_0000005c[1] = 0;
-  iVar12 = *param_8;
-  *param_8 = iVar12 + 0x10;
-  puVar9[4] = iVar12 + 0x10;
-  *in_stack_00000054 = *in_stack_00000054 + 0xf & 0xfffffff0;
-  *param_4 = (int)puVar9;
-  if (in_stack_00000087 != '\0') {
-    fn_82CE5410();
-    puVar9 = (undefined4 *)
-             (**(code **)(*(int *)in_stack_0000005c[4] + 4))((int *)in_stack_0000005c[4],0x30);
-    if (puVar9 == (undefined4 *)0x0) {
-      puVar9 = (undefined4 *)0x0;
-    }
-    else {
-      *puVar9 = 0;
-      *(undefined1 *)(puVar9 + 7) = 0;
-      *(undefined2 *)((int)puVar9 + 0x1e) = 0;
-      puVar9[8] = 0;
-    }
-    if ((undefined4 *)*param_5 != (undefined4 *)0x0) {
-      *(undefined4 *)*param_5 = puVar9;
-    }
-    if (in_stack_0000006c != *in_stack_00000064) {
-      if (in_stack_0000006c == 0) {
-        *param_3 = puVar9;
-      }
-      *in_stack_00000064 = in_stack_0000006c;
-      if (*param_5 != 0) {
-        uVar2 = *(undefined2 *)*in_stack_00000074;
-        for (puVar6 = (undefined4 *)*param_6;
-            (puVar6 != (undefined4 *)0x0 && (puVar6 != (undefined4 *)*param_7));
-            puVar6 = (undefined4 *)*puVar6) {
-          *(undefined2 *)((int)puVar6 + 0x1e) = uVar2;
-          puVar6[8] = *param_7;
+    p->count = 0;
+    p->f10 = 0;
+    p->next = 0;
+    return p;
+}
+
+static __forceinline Node2_82DC5A18 *Node2_init(Node2_82DC5A18 *p)
+{
+    p->next = 0;
+    p->b1c = 0;
+    p->s1e = 0;
+    p->f20 = 0;
+    return p;
+}
+
+void fn_82DC5A18(int p1, List_82DC5A18 *p2, Node2_82DC5A18 **p3, Node1_82DC5A18 **p4,
+                 Node2_82DC5A18 **p5, Node2_82DC5A18 **p6, Node2_82DC5A18 **p7, int *p8,
+                 unsigned int *p9, ElemArr_82DC5A18 *p10, int *p11, int p12,
+                 u16 **p13, char p14, char p15, RecArr_82DC5A18 *p16)
+{
+    int start8;
+    unsigned int start9;
+    Mgr_82DC5A18 *m;
+    Node1_82DC5A18 *mem;
+    Node1_82DC5A18 *node;
+    int i;
+    int n;
+
+    start8 = *p8;
+    start9 = *p9;
+    m = fn_82CE5410();
+    mem = (Node1_82DC5A18 *)m->alloc->vt->alloc(m->alloc, 0x1000);
+    node = mem ? Node1_init(mem) : 0;
+    if (*p4 == 0) {
+        if (p14 == 0) {
+            p2->first = node;
+            p2->count = 0;
         }
-        *(undefined1 *)(*param_5 + 0x1c) = 1;
-        *in_stack_00000074 = *param_5 + 0x1e;
-      }
-      *param_6 = *param_7;
-      *param_7 = (int)puVar9;
+    } else {
+        (*p4)->next = node;
+        (*p4)->f10 = *p8;
     }
-    *(short *)*in_stack_00000074 = *(short *)*in_stack_00000074 + 1;
-    puVar9[1] = param_1;
-    uVar7 = *(undefined4 *)(param_1 + 0x30);
-    puVar9[4] = uVar4;
-    puVar9[3] = iVar3;
-    puVar9[2] = uVar7;
-    puVar9[5] = *param_8 - iVar3;
-    puVar9[6] = *in_stack_00000054 - uVar4;
-    *param_5 = (int)puVar9;
-  }
-  return;
+    p2->count = p2->count + 1;
+    node->owner = p1;
+    node->count = p10->count;
+    node->f8 = *(int *)(p1 + 0x30);
+    node->fc = start8;
+    n = p10->count;
+    for (i = 0; i < n; i++) {
+        Elem_82DC5A18 *el = &p10->data[i];
+        Src_82DC5A18 *s = el->src;
+        Entry_82DC5A18 *e = &node->entries[i];
+        u16 a;
+        if ((s->flags & 0xb) != 0) {
+            Rec_82DC5A18 *r = &p16->data[p16->count++];
+            r->e = *el;
+            r->entry = e;
+        }
+        e->c = s->fc;
+        e->s10 = s->s10;
+        e->f0 = s->f0;
+        e->f1c = s->f1c;
+        e->s20 = s->s20;
+        a = el->a + 1;
+        e->b = el->b + 1;
+        e->a = a;
+        e->f4 = s->f4 + 0xf0;
+        e->f8 = s->f8 + 0xf0;
+        *p8 = s->s14 + *p8;
+        *p9 = s->s18 * 4 + *p9;
+    }
+    p10->count = 0;
+    *p8 = *p8 + 0x10;
+    node->f10 = *p8;
+    *p9 = (*p9 + 0xf) & 0xfffffff0;
+    *p4 = node;
+    if (p15 != 0) {
+        Node2_82DC5A18 *mem2;
+        Node2_82DC5A18 *n2;
+        m = fn_82CE5410();
+        mem2 = (Node2_82DC5A18 *)m->alloc->vt->alloc(m->alloc, 0x30);
+        n2 = mem2 ? Node2_init(mem2) : 0;
+        if (*p5 != 0) {
+            (*p5)->next = n2;
+        }
+        if (p12 != *p11) {
+            if (p12 == 0) {
+                *p3 = n2;
+            }
+            *p11 = p12;
+            if (*p5 != 0) {
+                u16 v = **p13;
+                Node2_82DC5A18 *q;
+                for (q = *p6; q != 0 && q != *p7; q = q->next) {
+                    q->s1e = v;
+                    q->f20 = *p7;
+                }
+                (*p5)->b1c = 1;
+                *p13 = &(*p5)->s1e;
+            }
+            *p6 = *p7;
+            *p7 = n2;
+        }
+        **p13 = **p13 + 1;
+        n2->owner = p1;
+        n2->f8 = *(int *)(p1 + 0x30);
+        n2->fc = start8;
+        n2->f10 = start9;
+        n2->f14 = *p8 - start8;
+        n2->f18 = *p9 - start9;
+        *p5 = n2;
+    }
 }

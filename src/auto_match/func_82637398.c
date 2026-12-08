@@ -1,46 +1,62 @@
-extern int fn_82637550();
-extern int fn_82645110();
+typedef struct Extent_82637398 {
+    int unused0 : 1;
+    int y : 15;
+    int unused1 : 1;
+    int x : 15;
+} Extent_82637398;
 
+typedef struct Device_82637398 {
+    unsigned __int64 dirty[5]; /* 0x00 */
+    char pad28[0x30 - 0x28];
+    unsigned int *cur; /* 0x30 */
+    int pad34;         /* 0x34 */
+    unsigned int *end; /* 0x38 */
+    char pad3c[0x28c4 - 0x3c];
+    Extent_82637398 origin; /* 0x28c4 */
+    Extent_82637398 size;   /* 0x28c8 */
+    char pad28cc[0x2aa4 - 0x28cc];
+    unsigned int state; /* 0x2aa4 */
+    char pad2aa8[0x3254 - 0x2aa8];
+    unsigned int resolveA; /* 0x3254 */
+    unsigned int resolveB; /* 0x3258 */
+} Device_82637398;
 
-void fn_82637398(unsigned __int64 *param_1,int param_2)
+extern unsigned int *fn_82645110(Device_82637398 *device);
+extern void fn_82637550(Device_82637398 *device, int x, int y, int width, int height);
 
+void fn_82637398(Device_82637398 *device, int skipResolve)
 {
-  unsigned int uVar1;
-  
-  if (param_2 == 0) {
-    uVar1 = *(unsigned int *)(param_1 + 6);
-    if (*(unsigned int *)(param_1 + 7) < uVar1) {
-      uVar1 = fn_82645110(param_1);
-    }
-    *(unsigned int *)(uVar1 + 4) = 0xc0006000;
-    *(unsigned int *)(uVar1 + 8) = *(unsigned int *)((int)param_1 + 0x3254);
-    *(unsigned int *)(uVar1 + 0xc) = 0xc0006200;
-    *(unsigned int *)(uVar1 + 0x10) = 0xffffffff;
-    *(unsigned int *)(uVar1 + 0x14) = 0xc0006100;
-    *(unsigned int *)(uVar1 + 0x18) = *(unsigned int *)(param_1 + 0x64b);
-    *(unsigned int *)(uVar1 + 0x1c) = 0xc0006300;
-    *(unsigned int *)(uVar1 + 0x20) = 0;
-    *(unsigned int **)(param_1 + 6) = (unsigned int *)(uVar1 + 0x20);
-  }
-  uVar1 = *(unsigned int *)(param_1 + 0x519);
-  fn_82637550(param_1,(*(int *)((int)param_1 + 0x28c4) << 0x11) >> 0x11,
-                    (*(int *)((int)param_1 + 0x28c4) << 1) >> 0x11,
-                    (int)(uVar1 << 0x11 | uVar1 >> 0xf) >> 0x11,(int)(uVar1 << 1) >> 0x11);
-  uVar1 = *(unsigned int *)(param_1 + 6);
-  *(unsigned int *)((int)param_1 + 0x2aa4) = *(unsigned int *)((int)param_1 + 0x2aa4);
-  if (*(unsigned int *)(param_1 + 7) < uVar1) {
-    uVar1 = fn_82645110(param_1);
-  }
-  *(unsigned int *)(uVar1 + 4) = 0x5c8;
-  *(unsigned int *)(uVar1 + 8) = 0x20000;
-  *(unsigned int *)(uVar1 + 0xc) = 0xf01;
-  *(unsigned int *)(uVar1 + 0x10) = *(unsigned int *)((int)param_1 + 0x2aa4);
-  *(unsigned int **)(param_1 + 6) = (unsigned int *)(uVar1 + 0x10);
-  *param_1 = 0xffffffffffffffff;
-  param_1[1] = 0xffffffffffffffff;
-  param_1[2] = 0xffffffffffffffff;
-  param_1[3] = 0xffffffffffffffff;
-  param_1[4] = 0xffffffffffffffff;
-  return;
-}
+    unsigned int *p;
 
+    if (skipResolve == 0) {
+        p = device->cur;
+        if (p > device->end) {
+            p = fn_82645110(device);
+        }
+        *++p = 0xc0006000;
+        *++p = device->resolveA;
+        *++p = 0xc0006200;
+        *++p = 0xffffffff;
+        *++p = 0xc0006100;
+        *++p = device->resolveB;
+        *++p = 0xc0006300;
+        *++p = 0;
+        device->cur = p;
+    }
+    fn_82637550(device, device->origin.x, device->origin.y, device->size.x, device->size.y);
+    device->state = device->state;
+    p = device->cur;
+    if (p > device->end) {
+        p = fn_82645110(device);
+    }
+    *++p = 0x5c8;
+    *++p = 0x20000;
+    *++p = 0xf01;
+    *++p = device->state;
+    device->cur = p;
+    device->dirty[0] = 0xffffffffffffffff;
+    device->dirty[1] = 0xffffffffffffffff;
+    device->dirty[2] = 0xffffffffffffffff;
+    device->dirty[3] = 0xffffffffffffffff;
+    device->dirty[4] = 0xffffffffffffffff;
+}

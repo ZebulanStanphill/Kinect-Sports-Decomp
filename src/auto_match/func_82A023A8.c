@@ -1,30 +1,27 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82A023A8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Light_82A023A8 {
+    __vector4 position; /* 0x00 */
+    char pad10[0x50];
+    unsigned int flags; /* 0x60 */
+    char pad64[0x18c];
+} Light_82A023A8;
+
+typedef struct Renderer_82A023A8 {
+    __vector4 constants[0x49];  /* 0x0000 */
+    Light_82A023A8 lights[31];  /* 0x0490 */
+    char pad40a0[0x50];
+    int types[1];               /* 0x40f0 */
+} Renderer_82A023A8;
+
+void fn_82A023A8(Renderer_82A023A8 *r, int slot, int index)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v63;
-
-    r11 = (unsigned int)((int)r5 * (496));
-    r11 = r11 + r3;
-    r10 = 1168;
-    r9 = (r4 << 4);
-    v63 = *(const __vector4 *)(((const char *)(r11) + (1168)));
-    *(__vector4 *)(((const char *)(r9) + (int)(r3))) = v63;
-    f13 = (double)(*(const float *)(((char *)(r11) + (1180))));
-    if (((f13) != (f0))) goto L_82A023E8;
-    r11 = r4 + (4156);
-    r10 = 0;
-    r9 = (r11 << 2);
-    *(unsigned int *)(((const char *)(r9) + (int)(r3))) = (unsigned int)(r10);
-    return;
-L_82A023E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1264))));
-    r10 = r4 + (4156);
-    r9 = (r11 & 0x3u);
-    r8 = (r10 << 2);
-    r11 = r11 + (1);
-    *(unsigned int *)(((const char *)(r8) + (int)(r3))) = (unsigned int)(r11);
-    return;
+    r->constants[slot] = r->lights[index].position;
+    if (r->lights[index].position.vector4_f32[3] == 0.0f) {
+        r->types[slot] = 0;
+    } else {
+        r->types[slot] = ((r->lights[index].flags & 3) == 0) + 1;
+    }
 }

@@ -1,87 +1,85 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Compiler_8295D848 Compiler_8295D848;
 
-extern long fn_828F6FA8();
-extern int fn_828FC450();
-extern int fn_828FCDE0();
-extern int fn_829548C8();
-extern int fn_8295A330();
-extern int fn_8295D0A8();
+typedef struct CompilerVtbl_8295D848 {
+    void *pad[0x134 / 4];
+    int (*EndInstruction)(Compiler_8295D848 *self);                                              /* 0x134 */
+    int (*AddRegister)(Compiler_8295D848 *self, unsigned int reg, unsigned int mask, int flags); /* 0x138 */
+} CompilerVtbl_8295D848;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Constant_8295D848 {
+    char pad0[0xc];
+    int type;       /* 0x0c */
+    float value[4]; /* 0x10 */
+} Constant_8295D848;
 
-int fn_8295D848(int *param_1,uint param_2,int *param_3)
+struct Compiler_8295D848 {
+    CompilerVtbl_8295D848 *vtbl; /* 0x000 */
+    char pad4[0x158];
+    int deferred; /* 0x15c */
+    char pad160[0x58];
+    char constants[0x40]; /* 0x1b8 */
+    int constantCount;    /* 0x1f8 */
+};
 
+extern int fn_828F6FA8(char *buffer, int size, const char *format, ...);
+extern int fn_828FCDE0(void *table, const char *name, unsigned int reg, int flags);
+extern Constant_8295D848 *fn_828FC450(void *table, const char *name);
+extern int fn_8295D0A8(Compiler_8295D848 *self, int opcode);
+extern int fn_8295A330(Compiler_8295D848 *self, unsigned int bits);
+extern int fn_829548C8(Compiler_8295D848 *self);
+
+int fn_8295D848(Compiler_8295D848 *self, unsigned int reg, const float *values)
 {
-  int iVar1;
-  undefined1 auStack_50 [40];
-  
-  if (param_1[0x57] == 0) {
-    iVar1 = fn_8295D0A8(param_1,0x30);
-    if (iVar1 < 0) {
-      return iVar1;
+    char name[0x20];
+    int hr;
+    Constant_8295D848 *constant;
+
+    if (self->deferred == 0) {
+        hr = fn_8295D0A8(self, 0x30);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = self->vtbl->AddRegister(self, (reg & 0x7ff) | 0xf0000000, 0xf0000, 0);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295A330(self, *(const unsigned int *)&values[0]);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295A330(self, *(const unsigned int *)&values[1]);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295A330(self, *(const unsigned int *)&values[2]);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295A330(self, *(const unsigned int *)&values[3]);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = self->vtbl->EndInstruction(self);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_829548C8(self);
+        if (hr < 0) {
+            return hr;
+        }
+    } else {
+        fn_828F6FA8(name, 0x20, "i_$zz%d", reg);
+        hr = fn_828FCDE0(self->constants, name, reg, 1);
+        if (hr < 0) {
+            return hr;
+        }
+        constant = fn_828FC450(self->constants, name);
+        constant->type = 1;
+        constant->value[0] = values[0];
+        constant->value[1] = values[1];
+        constant->value[2] = values[2];
+        constant->value[3] = values[3];
+        self->constantCount++;
     }
-    iVar1 = (**(code **)(*param_1 + 0x138))
-                      (param_1,param_2 & 0xffffffff000007ff | 0xf0000000,0xf0000,0);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_8295A330(param_1,*param_3);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_8295A330(param_1,param_3[1]);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_8295A330(param_1,param_3[2]);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_8295A330(param_1,param_3[3]);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = (*(code *)(*param_1 + 0x134))(param_1);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_829548C8(param_1);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-  }
-  else {
-    fn_828F6FA8(auStack_50,0x20,0xffffffff82038338,param_2);
-    iVar1 = fn_828FCDE0(param_1 + 0x6e,auStack_50,(uint)param_2,1);
-    if (iVar1 < 0) {
-      return iVar1;
-    }
-    iVar1 = fn_828FC450(param_1 + 0x6e,auStack_50);
-    *(undefined4 *)(iVar1 + 0xc) = 1;
-    *(int *)(iVar1 + 0x10) = *param_3;
-    *(int *)(iVar1 + 0x14) = param_3[1];
-    *(int *)(iVar1 + 0x18) = param_3[2];
-    *(int *)(iVar1 + 0x1c) = param_3[3];
-    param_1[0x7e] = param_1[0x7e] + 1;
-  }
-  return 0;
+    return 0;
 }

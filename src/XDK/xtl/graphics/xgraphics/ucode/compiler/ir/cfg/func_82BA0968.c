@@ -1,76 +1,58 @@
-extern int fn_82B7BD28();
-extern int fn_82BA03B8();
-extern int fn_82BBFE28();
-extern int fn_82BC0088();
-extern int fn_82BC7368();
-extern unsigned int uStack_144;
-
-
-unsigned int fn_82BA0968(int param_1)
-
+typedef unsigned int uint;
+extern unsigned *fn_82B7BD28(unsigned, unsigned);
+extern void fn_82BA03B8(unsigned *, unsigned);
+extern int fn_82BBFE28(void *);
+extern int *fn_82BC0088(void *, unsigned);
+extern int fn_82BC7368(void *);
+typedef struct { char pad[0x1c]; int n; } Tab;
+typedef struct { char p0[0x550]; Tab *tab; char p554[0x58]; unsigned k5ac; unsigned k5b0; } Ctx;
+typedef struct { char p0[4]; int f4; int f8; char p0c[0x28]; int f34; } Node;
+typedef struct { int pad[1]; unsigned f4; } Bk;
+typedef struct { char p0[0xc]; Ctx *ctx; char p10[0x70]; char l80[8]; Node *head; char p8c[0x14]; int *out; } Self;
+int *fn_82BA0968(Self *s)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  unsigned int uStack_144;
-  int aiStack_140 [80];
-  
-  iVar5 = 0;
-  if (-1 < *(int *)(*(int *)(*(int *)(param_1 + 0xc) + 0x550) + 0x1c)) {
-    puVar8 = &uStack_144;
+  Bk *a[64];
+  int i = 0, j;
+  Node *nd;
+  int cnt;
+  int *pp;
+  if (s->ctx->tab->n >= 0) {
+    Bk **p = a - 1;
     do {
-      uVar6 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0);
-      puVar3 = (unsigned int *)fn_82B7BD28(uVar6,0x14);
-      puVar9 = puVar3 + 1;
-      *puVar3 = uVar6;
-      if (puVar9 == (unsigned int *)0x0) {
-        puVar9 = (unsigned int *)0x0;
-      }
-      else {
-        fn_82BA03B8(puVar9,*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0));
-      }
-      iVar7 = *(int *)(param_1 + 0xc);
-      iVar5 = iVar5 + 1;
-      puVar8 = puVar8 + 1;
-      *puVar8 = puVar9;
-    } while (iVar5 <= *(int *)(*(int *)(iVar7 + 0x550) + 0x1c));
+      unsigned k = s->ctx->k5b0;
+      unsigned *q = fn_82B7BD28(k, 0x14);
+      unsigned *r = q + 1;
+      *q = k;
+      if (r != 0) fn_82BA03B8(r, s->ctx->k5b0);
+      else r = 0;
+      i++;
+      *++p = (Bk *)r;
+    } while (i <= s->ctx->tab->n);
   }
-  for (iVar5 = *(int *)(param_1 + 0x88); *(int *)(iVar5 + 8) != 0; iVar5 = *(int *)(iVar5 + 8)) {
-    piVar4 = (int *)fn_82BC0088(aiStack_140[*(int *)(iVar5 + 0x34)],
-                                      *(unsigned int *)(aiStack_140[*(int *)(iVar5 + 0x34)] + 4));
-    *piVar4 = iVar5;
+  for (nd = (Node *)s->head; nd->f8 != 0; nd = (Node *)nd->f8) {
+    int *t = fn_82BC0088(a[nd->f34], a[nd->f34]->f4);
+    *t = (int)nd;
   }
-  iVar5 = fn_82BBFE28(param_1 + 0x80);
-  uVar6 = fn_82B7BD28(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5ac),iVar5 + 1U & 0x3fffffff
-                           );
-  iVar5 = iVar5 + -1;
-  *(unsigned int *)(param_1 + 0xa0) = uVar6;
-  iVar7 = 0;
-  if (-1 < *(int *)(*(int *)(*(int *)(param_1 + 0xc) + 0x550) + 0x1c)) {
-    piVar4 = aiStack_140;
+  cnt = fn_82BBFE28(s->l80);
+  s->out = (int *)fn_82B7BD28(s->ctx->k5ac, (cnt + 1) * 4);
+  cnt = cnt - 1;
+  j = 0;
+  if (s->ctx->tab->n >= 0) {
+    Bk **pa = a;
     do {
-      iVar1 = *piVar4;
-      if (*(int *)(iVar1 + 4) != 0) {
-        iVar10 = iVar5 << 2;
+      Bk *b = *pa;
+      if (b->f4 != 0) {
+        int off = cnt << 2;
         do {
-          uVar6 = fn_82BC7368(iVar1);
-          iVar2 = *piVar4;
-          iVar5 = iVar5 + -1;
-          *(unsigned int *)(iVar10 + *(int *)(param_1 + 0xa0)) = uVar6;
-          iVar10 = iVar10 + -4;
-        } while (*(int *)(iVar2 + 4) != 0);
+          int v = fn_82BC7368(b);
+          cnt--;
+          *(int *)(off + (int)s->out) = v;
+          off -= 4;
+        } while ((*pa)->f4 != 0);
       }
-      iVar7 = iVar7 + 1;
-      piVar4 = piVar4 + 1;
-    } while (iVar7 <= *(int *)(*(int *)(*(int *)(param_1 + 0xc) + 0x550) + 0x1c));
+      j++;
+      pa++;
+    } while (j <= s->ctx->tab->n);
   }
-  return *(unsigned int *)(param_1 + 0xa0);
+  return s->out;
 }
-

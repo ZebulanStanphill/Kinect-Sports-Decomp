@@ -1,51 +1,63 @@
-extern int fn_82F35400();
-extern unsigned int uStack_60;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Obj { struct ObjVt *vt; } Obj;
+struct ObjVt { void *f0, *f4, *f8; void (*fc)(Obj *, unsigned); void (*f10)(Obj *, unsigned *); void (*f14)(void); void (*f18)(Obj *, __int64 *); };
+typedef struct {
+  int pad0[3]; void *mc; int pad10[4]; unsigned __int64 m20; char pad28[0x34]; char sub[0x68]; unsigned mc4; char pad130[0x68]; unsigned m130;
+} Self;
+extern void fn_82F35400(void *, unsigned, Obj ***);
 
-
-unsigned __int64 fn_82F35BF0(int param_1,unsigned __int64 *param_2,unsigned __int64 *param_3)
-
+int fn_82F35BF0(Self *self, unsigned __int64 *outSize, unsigned __int64 *outTotal)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  unsigned int uStack_60;
-  int *piStack_5c;
-  __int64 alStack_58;
-  
-  if (*(int *)(param_1 + 0xc) == 0) {
-    uVar3 = 0xffffffffc00d36b6;
+  __int64 total;
+  unsigned i;
+  unsigned __int64 sz;
+  if (self->mc == 0) return 0xC00D36B6;
+  total = 0;
+  sz = (unsigned)(self->m130 * 4 + 0x22);
+  for (i = 0; i < self->mc4; i++) {
+    Obj **pp;
+    Obj *o;
+    fn_82F35400(self->sub, i, &pp);
+    o = *pp;
+    if (o != 0) {
+      unsigned fl = 0;
+      __int64 v;
+      o->vt->f10(o, &fl);
+      o->vt->fc(o, fl | 1);
+      v = 0;
+      o->vt->f18(o, &v);
+      total = v + total;
+      o->vt->fc(o, fl);
+    }
   }
-  else {
-    lVar5 = 0;
-    uVar4 = 0;
-    uVar2 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x130) & 0x3fffffff) * 4 + 0x22 & 0xffffffff;
-    if (*(int *)(param_1 + 0xc4) != 0) {
-      do {
-        fn_82F35400(param_1 + 0x5c,uVar4,&piStack_5c);
-        piVar1 = (int *)*piStack_5c;
-        if (piVar1 != (int *)0x0) {
-          uStack_60 = 0;
-          (**(int (***)())(*piVar1 + 0x10))(piVar1,&uStack_60);
-          (**(int (***)())(*piVar1 + 0xc))(piVar1,uStack_60 | 1);
-          alStack_58 = 0;
-          (**(int (***)())(*piVar1 + 0x18))(piVar1,&alStack_58);
-          lVar5 = alStack_58 + lVar5;
-          (**(int (***)())(*piVar1 + 0xc))(piVar1,uStack_60);
-        }
-        uVar4 = uVar4 + 1;
-      } while ((uVar4 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0xc4));
-    }
-    *(unsigned __int64 *)(param_1 + 0x20) = lVar5 + uVar2;
-    if (param_2 != (unsigned __int64 *)0x0) {
-      *param_2 = uVar2;
-    }
-    if (param_3 != (unsigned __int64 *)0x0) {
-      *param_3 = *(unsigned __int64 *)(param_1 + 0x20);
-    }
-    uVar3 = 0;
-  }
-  return uVar3;
+  self->m20 = sz + total;
+  if (outSize != 0) *outSize = sz;
+  if (outTotal != 0) *outTotal = self->m20;
+  return 0;
 }
-

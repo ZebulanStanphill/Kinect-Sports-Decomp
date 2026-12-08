@@ -1,161 +1,142 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned char U8;
 
-extern int RtlInitializeCriticalSection();
-extern void fn_8265C9E0();
-extern void fn_8265CA60();
-extern void fn_8289DB78();
-extern int fn_82A1E6A0();
-extern int fn_82E1D550();
-extern unsigned int fn_82E1DE08();
-extern int fn_82E1DE88();
-extern unsigned int fn_82E1DF00();
-extern void fn_82E1EB30();
-extern void fn_82E1F010();
-extern int fn_82E1F690();
-extern void fn_82E200A0();
-extern int fn_82E20350();
-extern void fn_82E20660();
-extern void fn_82E20690();
-extern void fn_82E206E0();
-extern int fn_82E20C70();
-extern void fn_82E20E58();
-extern int fn_82E21028();
-extern unsigned int lbl_8214B914;
+typedef struct Cfg_82E1F2C8 {
+    int pad0;
+    int pad4;
+    void *config;
+} Cfg_82E1F2C8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Out_82E1F2C8 {
+    unsigned char compress;
+    unsigned char encrypt;
+    unsigned char retail;
+} Out_82E1F2C8;
 
-void fn_82E1F2C8(undefined4 *param_1)
+typedef struct Log_82E1F2C8 {
+    int state;                  /* 0x00 */
+    int session;                /* 0x04 */
+    unsigned char initialized;  /* 0x08 */
+    unsigned char enabled;      /* 0x09 */
+    unsigned char pad0a;        /* 0x0a */
+    unsigned char autoUpload;   /* 0x0b */
+    unsigned char buffered;     /* 0x0c */
+    unsigned char unicode;      /* 0x0d */
+    unsigned char threadSafe;   /* 0x0e */
+    unsigned char writeAsync;   /* 0x0f */
+    int pad10[4];               /* 0x10 */
+    int cs[7];                  /* 0x20 */
+    int f3c;                    /* 0x3c */
+    unsigned int bufferSize;    /* 0x40 */
+    int pad44;                  /* 0x44 */
+    void *writer;               /* 0x48 */
+    void *buffer;               /* 0x4c */
+    int pad50;                  /* 0x50 */
+    Out_82E1F2C8 *out;          /* 0x54 */
+} Log_82E1F2C8;
 
+extern char lbl_8214B914[];
+extern char lbl_82196582[];
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_8265CA60(unsigned int size);
+extern void fn_8289DB78(Out_82E1F2C8 *o, const char *s);
+extern int fn_82A1E6A0(int a, int b, int c, int d);
+extern Cfg_82E1F2C8 *fn_82E1D550(void);
+extern const char *fn_82E1DE08(void *cfg, const char *key, const char *def);
+extern unsigned int fn_82E1DE88(void *cfg, const char *key, int def);
+extern unsigned char fn_82E1DF00(void *cfg, const char *key, int def);
+extern void fn_82E1EB30(Log_82E1F2C8 *self, unsigned int cpu);
+extern void fn_82E1F010(Log_82E1F2C8 *self);
+extern int fn_82E1F690(const char *s);
+extern void fn_82E200A0(const char *s);
+extern int fn_82E20350(void);
+extern Out_82E1F2C8 *fn_82E20660(void *mem);
+extern void fn_82E20690(Out_82E1F2C8 *o);
+extern void fn_82E206E0(Out_82E1F2C8 *o, int v);
+extern void fn_82E20C70(Out_82E1F2C8 *o);
+extern void fn_82E20E58(Out_82E1F2C8 *o);
+extern void *fn_82E21028(void *mem, int count, unsigned char unicode);
+extern void RtlInitializeCriticalSection(void *cs);
+
+static __forceinline unsigned int StrLen_82E1F2C8(const char *s)
 {
-  char cVar1;
-  void *pvVar2;
-  int iVar4;
-  uint uVar5;
-  char *pcVar6;
-  undefined4 uVar7;
-  ulonglong uVar3;
-  char *pcVar8;
-  void *pvVar9;
-  
-  if (*(char *)(param_1 + 2) == '\0') {
-    iVar4 = fn_82E1D550();
-    pvVar2 = *(void **)(iVar4 + 8);
-    uVar5 = fn_82E1DF00(pvVar2,&lbl_8214B914,1);
-    *(char *)((int)param_1 + 9) = (char)uVar5;
-    if ((uVar5 & 0xff) != 0) {
-      pcVar6 = (char *)fn_82E1DE08((int)pvVar2,-0x7deb46e4,0x82196582);
-      pcVar8 = pcVar6;
-      do {
-        cVar1 = *pcVar8;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 != '\0');
-      if ((int)pcVar8 - (int)pcVar6 != 1) {
-        fn_82E200A0((int)pcVar6);
-      }
-      uVar7 = fn_82A1E6A0(0,1,1,0);
-      param_1[0xf] = uVar7;
-      uVar3 = 0x1c;
-      fn_8265C9E0(0x1c);
-      pvVar9 = (void *)uVar3;
-      if ((uVar3 & 0xffffffff) == 0) {
-        pvVar9 = (void *)0x0;
-      }
-      else {
-        fn_82E20660(pvVar9);
-      }
-      param_1[0x15] = pvVar9;
-      uVar5 = fn_82E1DF00(pvVar2,"CompressLog",0);
-      if ((undefined1 *)param_1[0x15] != (undefined1 *)0x0) {
-        *(undefined1 *)param_1[0x15] = (char)uVar5;
-      }
-      uVar5 = fn_82E1DF00(pvVar2,"EncryptLog",0);
-      if (param_1[0x15] != 0) {
-        *(char *)(param_1[0x15] + 1) = (char)uVar5;
-      }
-      uVar5 = fn_82E1DF00(pvVar2,"Retail",0);
-      if (param_1[0x15] != 0) {
-        *(char *)(param_1[0x15] + 2) = (char)uVar5;
-      }
-      uVar5 = fn_82E1DF00(pvVar2,"UnicodeLog",0);
-      *(char *)((int)param_1 + 0xd) = (char)uVar5;
-      uVar5 = fn_82E1DF00(pvVar2,"ThreadSafe",1);
-      *(char *)((int)param_1 + 0xe) = (char)uVar5;
-      RtlInitializeCriticalSection(param_1 + 8);
-      uVar5 = fn_82E1DF00(pvVar2,"WriteAsync",0);
-      *(char *)((int)param_1 + 0xf) = (char)uVar5;
-      if ((uVar5 & 0xff) != 0) {
-        iVar4 = fn_82E1DE88(pvVar2,"WriteAsyncCPU",-1);
-        fn_82E1EB30((int)param_1,iVar4);
-      }
-      uVar3 = 0x14;
-      fn_8265C9E0(0x14);
-      if ((uVar3 & 0xffffffff) == 0) {
-        uVar7 = 0;
-      }
-      else {
-        uVar7 = fn_82E21028();
-      }
-      param_1[0x12] = uVar7;
-      uVar5 = fn_82E1DE08((int)pvVar2,-0x7deb46d8,0x821a676c);
-      fn_8289DB78(param_1[0x15],uVar5);
-      if (*(char *)(param_1[0x15] + 2) == '\0') {
-        uVar5 = fn_82E20350();
-      }
-      else {
-        uVar5 = fn_82E1F690(0xffffffff821a6774);
-      }
-      fn_82E206E0(param_1[0x15],uVar5);
-      uVar5 = fn_82E1DE08((int)pvVar2,-0x7de68be0,0x821a6774);
-      uVar7 = fn_82E1F690(uVar5);
-      param_1[1] = uVar7;
-      uVar5 = fn_82E1DF00(pvVar2,"LogBuffered",0);
-      *(char *)(param_1 + 3) = (char)uVar5;
-      if ((uVar5 & 0xff) == 0) {
-        param_1[0x13] = 0;
-      }
-      else {
-        uVar5 = fn_82E1DE88(pvVar2,"BufferSize",20000);
-        param_1[0x10] = uVar5;
-        if (uVar5 < 0x400) {
-          param_1[0x10] = 0x400;
+    const char *p = s;
+    while (*p++ != 0)
+        ;
+    return (unsigned int)(p - s - 1);
+}
+
+void fn_82E1F2C8(Log_82E1F2C8 *self)
+{
+    void *cfg;
+    unsigned char c;
+    const char *folder;
+    void *mem;
+    unsigned int size;
+
+    if (self->initialized != 0)
+        return;
+
+    cfg = fn_82E1D550()->config;
+    c = fn_82E1DF00(cfg, lbl_8214B914, 1);
+    self->enabled = c;
+    if (c != 0) {
+        folder = fn_82E1DE08(cfg, "LogFolder", lbl_82196582);
+        if (StrLen_82E1F2C8(folder) != 0) {
+            fn_82E200A0(folder);
         }
-        iVar4 = param_1[0x10];
-        fn_8265CA60(iVar4);
-        param_1[0x13] = iVar4;
-      }
-      uVar5 = fn_82E1DF00(pvVar2,"AutoUpload",0);
-      *(char *)((int)param_1 + 0xb) = (char)uVar5;
-      if ((uVar5 & 0xff) != 0) {
-        fn_82E20690((void *)param_1[0x15]);
-      }
-      fn_82E20C70((void *)param_1[0x15]);
-      uVar5 = fn_82E1DF00(pvVar2,"UploadOnInit",1);
-      if ((uVar5 & 0xff) != 0) {
-        fn_82E20E58((void *)param_1[0x15]);
-      }
-      *param_1 = 0;
-      fn_82E1F010(param_1);
+        self->f3c = fn_82A1E6A0(0, 1, 1, 0);
+        mem = fn_8265C9E0(0x1c);
+        self->out = mem ? fn_82E20660(mem) : 0;
+
+        c = fn_82E1DF00(cfg, "CompressLog", 0);
+        if (self->out != 0)
+            self->out->compress = c;
+        c = fn_82E1DF00(cfg, "EncryptLog", 0);
+        if (self->out != 0)
+            self->out->encrypt = c;
+        c = fn_82E1DF00(cfg, "Retail", 0);
+        if (self->out != 0)
+            self->out->retail = c;
+
+        self->unicode = fn_82E1DF00(cfg, "UnicodeLog", 0);
+        self->threadSafe = fn_82E1DF00(cfg, "ThreadSafe", 1);
+        RtlInitializeCriticalSection(self->cs);
+
+        c = fn_82E1DF00(cfg, "WriteAsync", 0);
+        self->writeAsync = c;
+        if (c != 0) {
+            fn_82E1EB30(self, fn_82E1DE88(cfg, "WriteAsyncCPU", -1));
+        }
+
+        mem = fn_8265C9E0(0x14);
+        self->writer = mem ? fn_82E21028(mem, 500, self->unicode) : 0;
+
+        fn_8289DB78(self->out, fn_82E1DE08(cfg, "LogFileBase", "Vince"));
+        fn_82E206E0(self->out, self->out->retail ? fn_82E1F690("Unknown") : fn_82E20350());
+        self->session = fn_82E1F690(fn_82E1DE08(cfg, "Session", "Unknown"));
+
+        c = fn_82E1DF00(cfg, "LogBuffered", 0);
+        self->buffered = c;
+        if (c != 0) {
+            size = fn_82E1DE88(cfg, "BufferSize", 20000);
+            self->bufferSize = size;
+            if (size < 0x400)
+                self->bufferSize = 0x400;
+            self->buffer = fn_8265CA60(self->bufferSize);
+        } else {
+            self->buffer = 0;
+        }
+
+        c = fn_82E1DF00(cfg, "AutoUpload", 0);
+        self->autoUpload = c;
+        if (c != 0)
+            fn_82E20690(self->out);
+        fn_82E20C70(self->out);
+        if (fn_82E1DF00(cfg, "UploadOnInit", 1) != 0)
+            fn_82E20E58(self->out);
+        self->state = 0;
+        fn_82E1F010(self);
     }
-    *(undefined1 *)(param_1 + 2) = 1;
-  }
-  return;
+    self->initialized = 1;
 }

@@ -1,88 +1,51 @@
-typedef unsigned char bool;
-#define NAN(x) ((x) != (x))
-extern int fn_8254EDB0();
-extern int fn_8254EEB8();
-extern unsigned int lbl_82005748;
-extern unsigned int lbl_821954D8;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Voice_82414D28 {
+    char pad0[0x4];
+    void *playing; /* 0x4 */
+} Voice_82414D28;
 
+typedef struct Crowd_82414D28 {
+    Voice_82414D28 *voice; /* 0x0 */
+    char pad4[0xc0];
+    int enabled; /* 0xc4 */
+    char padC8[0x4];
+    float levelsB[5]; /* 0xcc */
+    float deltas[5]; /* 0xe0 */
+    float levelsA[5]; /* 0xf4 */
+    char pad108[0x4];
+    float level;  /* 0x10c */
+    float target; /* 0x110 */
+    float rate;   /* 0x114 */
+} Crowd_82414D28;
 
-void fn_82414D28(int *param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5,
-                  int param_6)
+extern void fn_8254EDB0(Voice_82414D28 *voice, int cue, float volume, float pitch);
+extern void fn_8254EEB8(Voice_82414D28 *voice, int level, float volume, float pitch, float pan);
 
+static __forceinline float Clamp(float value)
 {
-  bool bVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  float fVar5;
-  float fVar6;
-  unsigned __int64 uVar7;
-  bool bVar8;
-  
-  fVar2 = ltcg_pool_0_0f;
-  fVar6 = lbl_82005748;
-  if (param_1[0x31] == 0) {
-    fn_8254EDB0(*param_1);
-  }
-  else {
-    if (param_5 == 0) {
-      uVar7 = param_2 + 0x3d;
-      if (param_6 == 0) {
-        uVar7 = param_2 + 0x33;
-      }
-      fVar2 = *(float *)((int)((uVar7 & 0xffffffff) << 2) + (int)param_1);
-      param_1[0x43] = (int)fVar2;
-      fVar3 = ltcg_pool_0_0f;
-      fVar6 = lbl_82005748;
-      bVar1 = NAN(ltcg_pool_0_0f);
-      bVar8 = fVar2 < ltcg_pool_0_0f;
-      param_1[0x45] = (int)ltcg_pool_0_0f;
-      if (*(float *)(&lbl_821954D8 + ((unsigned int)(unsigned char)(bVar8 << 2) | (unsigned int)(NAN(fVar2) || bVar1) << 2))
-          < 0.0) {
-        fVar2 = fVar3;
-      }
-      fVar5 = fVar2 - fVar6;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar5 < fVar3) << 2) | (unsigned int)(NAN(fVar5) || NAN(fVar3)) << 2)) <
-          0.0) {
-        fVar6 = fVar2;
-      }
-      param_1[0x44] = (int)fVar6;
-    }
-    else {
-      iVar4 = (int)((param_2 + 0x38U & 0xffffffff) << 2);
-      fVar3 = *(float *)(iVar4 + (int)param_1) + (float)param_1[0x44];
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar3 < ltcg_pool_0_0f) << 2) |
-                    (unsigned int)(NAN(fVar3) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-        fVar3 = ltcg_pool_0_0f;
-      }
-      fVar5 = lbl_82005748;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar3 - lbl_82005748 < ltcg_pool_0_0f) << 2) |
-                    (unsigned int)(NAN(fVar3 - lbl_82005748) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-        fVar5 = fVar3;
-      }
-      param_1[0x44] = (int)fVar5;
-      fVar3 = *(float *)(iVar4 + (int)param_1) + (float)param_1[0x43];
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar3 < fVar2) << 2) | (unsigned int)(NAN(fVar3) || NAN(fVar2)) << 2)) <
-          0.0) {
-        fVar3 = fVar2;
-      }
-      fVar5 = fVar3 - fVar6;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((fVar5 < fVar2) << 2) | (unsigned int)(NAN(fVar5) || NAN(fVar2)) << 2)) <
-          0.0) {
-        fVar6 = fVar3;
-      }
-    }
-    param_1[0x43] = (int)fVar6;
-    if (*(int *)(*param_1 + 4) != 0) {
-      fn_8254EEB8(*param_1,(int)fVar6);
-    }
-  }
-  return;
+    value = value >= 0.0f ? value : 0.0f;
+    return value - 100.0f >= 0.0f ? 100.0f : value;
 }
 
+void fn_82414D28(Crowd_82414D28 *self, int cue, float volume, float pitch, int additive, int alternate)
+{
+    float level;
+
+    if (self->enabled != 0) {
+        if (additive != 0) {
+            self->target = Clamp(self->target + self->deltas[cue]);
+            level = Clamp(self->level + self->deltas[cue]);
+        } else {
+            level = alternate != 0 ? self->levelsA[cue] : self->levelsB[cue];
+            self->level = level;
+            self->rate = 0.0f;
+            level = Clamp(level);
+            self->target = level;
+        }
+        self->level = level;
+        if (self->voice->playing != 0) {
+            fn_8254EEB8(self->voice, (int)level, volume, pitch, 0.0f);
+        }
+    } else {
+        fn_8254EDB0(self->voice, cue, volume, pitch);
+    }
+}

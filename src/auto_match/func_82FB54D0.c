@@ -1,93 +1,119 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82FB54D0 Node_82FB54D0;
 
-extern unsigned int fn_82FA5060();
-extern int fn_82FA9410();
-extern int fn_82FAB710();
-extern unsigned int fn_82FABE80();
-extern int fn_82FAD510();
-extern void * fn_82FB40B0();
-extern void fn_82FB4990();
-extern int fn_82FB6240();
+struct Node_82FB54D0 {
+    int data;               /* 0x00 */
+    Node_82FB54D0 *next;    /* 0x04 */
+};
+
+typedef struct Chain_82FB54D0 {
+    Node_82FB54D0 *head;    /* 0x00 */
+    Node_82FB54D0 *stop;    /* 0x04 */
+} Chain_82FB54D0;
+
+typedef struct Position_82FB54D0 {
+    Node_82FB54D0 *current; /* 0x00 */
+    Node_82FB54D0 *previous; /* 0x04 */
+} Position_82FB54D0;
+
+typedef struct Source_82FB54D0 {
+    int offset;             /* 0x00 */
+    int base;               /* 0x04 */
+    char pad08[4];
+    unsigned char flags;    /* 0x0c */
+} Source_82FB54D0;
+
+typedef struct Handler_82FB54D0 Handler_82FB54D0;
+
+typedef struct HandlerVtbl_82FB54D0 {
+    void *slot0;
+    void *slot1;
+    void *slot2;
+    Handler_82FB54D0 *(*resolve)(Handler_82FB54D0 *self, int key, Node_82FB54D0 **head, int *out);
+} HandlerVtbl_82FB54D0;
+
+struct Handler_82FB54D0 {
+    HandlerVtbl_82FB54D0 *vt; /* 0x00 */
+    char pad04[0xc];
+    unsigned char resolved;   /* 0x10 */
+    char pad11[3];
+    int key;                  /* 0x14 */
+};
+
+typedef struct Track_82FB54D0 {
+    char pad00[0xc];
+    int state;                /* 0x0c */
+} Track_82FB54D0;
+
+typedef struct Owner_82FB54D0 {
+    char pad00[0x38];
+    void *mixer;              /* 0x38 */
+    char pad3c[0x54 - 0x3c];
+    int streams;              /* 0x54 */
+} Owner_82FB54D0;
+
+extern void *fn_82FA5060(unsigned int heap, int size);
+extern int fn_82FA9410(Node_82FB54D0 *stop, int offset);
+extern char *fn_82FB40B0(void *mem, int start, Owner_82FB54D0 *owner, int stream, int flags);
+extern void fn_82FB4990(char *node);
+extern char **fn_82FB6240(int *list);
+extern Track_82FB54D0 *fn_82FABE80(int stream);
+extern void fn_82FAD510(Handler_82FB54D0 **result, Node_82FB54D0 *head, Position_82FB54D0 *position,
+                        char *node);
+extern void fn_82FAB710(void *mixer, Node_82FB54D0 *stop, Handler_82FB54D0 *handler, int id);
 extern unsigned int lbl_831BC768;
 
-/* WARNING: Inlined function: __savegprlr_25 */
-
-void * fn_82FB54D0(int param_1,int *param_2,void *param_3,int *param_4)
-
+char *fn_82FB54D0(Owner_82FB54D0 *owner, Chain_82FB54D0 *chain, int stream, Source_82FB54D0 *source)
 {
-  uchar uVar1;
-  void *pvVar2;
-  int iVar3;
-  void *pvVar4;
-  undefined4 *puVar5;
-  uint uVar6;
-  int *piVar7;
-  int iVar8;
-  int *piStack_60;
-  int iStack_5c;
-  undefined1 auStack_58 [8];
-  int iStack_50;
-  int iStack_4c;
-  
-  pvVar2 = (void *)param_2[1];
-  iVar3 = fn_82FA9410(pvVar2,*param_4);
-  iVar8 = param_4[1];
-  uVar1 = *(uchar *)(param_4 + 3);
-  pvVar4 = (void *)fn_82FA5060(lbl_831BC768,0x54);
-  if (pvVar4 != (void *)0x0) {
-    pvVar4 = fn_82FB40B0(pvVar4,iVar3,param_1,param_3,uVar1);
-    if (pvVar4 == (void *)0x0) {
-      return (void *)0x0;
+    Node_82FB54D0 *stop = chain->stop;
+    int start = fn_82FA9410(stop, source->offset);
+    int end = source->base + start;
+    int flags = source->flags;
+    void *mem = fn_82FA5060(lbl_831BC768, 0x54);
+    char *node;
+    char **slot;
+    Track_82FB54D0 *track;
+    Node_82FB54D0 *head;
+    Position_82FB54D0 position;
+    Handler_82FB54D0 *result;
+    Handler_82FB54D0 *handler;
+    int out;
+
+    if (mem != 0) {
+        node = fn_82FB40B0(mem, start, owner, stream, flags);
+        if (node == 0) {
+            return node;
+        }
+        slot = fn_82FB6240(&owner->streams);
+        if (slot != 0) {
+            *slot = node;
+            *(int *)(node + 0x48) = end;
+            track = fn_82FABE80(stream);
+            if (track != 0) {
+                track->state = 0;
+            }
+            head = chain->head;
+            position.current = head->next;
+            position.previous = 0;
+            while (position.current != 0) {
+                if (position.current == chain->stop) {
+                    break;
+                }
+                position.previous = position.current;
+                position.current = position.current->next;
+            }
+            fn_82FAD510(&result, head, &position, node);
+            handler = 0;
+            if (result != 0) {
+                if (result->resolved != 0) {
+                    handler = result;
+                } else {
+                    handler = result->vt->resolve(result, result->key, &head, &out);
+                }
+            }
+            fn_82FAB710(owner->mixer, stop, handler, *(int *)(node + 0xc));
+            return node;
+        }
+        fn_82FB4990(node);
     }
-    puVar5 = (undefined4 *)fn_82FB6240((void *)(param_1 + 0x54));
-    if (puVar5 != (undefined4 *)0x0) {
-      *puVar5 = pvVar4;
-      *(int *)((int)pvVar4 + 0x48) = iVar8 + iVar3;
-      uVar6 = fn_82FABE80(param_3);
-      if (uVar6 != 0) {
-        *(undefined4 *)(uVar6 + 0xc) = 0;
-      }
-      iStack_5c = *param_2;
-      iStack_50 = *(int *)(iStack_5c + 4);
-      iStack_4c = 0;
-      if (iStack_50 != 0) {
-        do {
-          iVar8 = iStack_50;
-          iStack_50 = iVar8;
-          if (iVar8 == param_2[1]) break;
-          iStack_50 = *(int *)(iVar8 + 4);
-          iStack_4c = iVar8;
-        } while (iStack_50 != 0);
-      }
-      fn_82FAD510(&piStack_60,iStack_5c,&iStack_50,pvVar4);
-      piVar7 = (int *)0x0;
-      if ((piStack_60 != (int *)0x0) && (piVar7 = piStack_60, *(char *)(piStack_60 + 4) == '\0')) {
-        piVar7 = (int *)(**(code **)(*piStack_60 + 0xc))
-                                  (piStack_60,piStack_60[5],&iStack_5c,auStack_58);
-      }
-      fn_82FAB710(*(undefined4 *)(param_1 + 0x38),pvVar2,piVar7,*(undefined4 *)((int)pvVar4 + 0xc));
-      return pvVar4;
-    }
-    fn_82FB4990(pvVar4);
-  }
-  return (void *)0x0;
+    return 0;
 }

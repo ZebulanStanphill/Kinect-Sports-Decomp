@@ -1,51 +1,53 @@
-extern unsigned int *auStack_68;
-extern int fn_8263AB38();
-extern unsigned int lbl_821CBFB1;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct FormatInfo_8263B230 {
+    unsigned char flags;
+    unsigned char bitsPerPixel;
+} FormatInfo_8263B230;
 
+extern const FormatInfo_8263B230 lbl_821CBFB0[];
+extern void fn_8263AB38(unsigned int format, unsigned int *blockWidth, unsigned int *blockHeight);
 
-__int64 fn_8263B230(unsigned __int64 param_1,int param_2,int param_3,int param_4,int param_5,int param_6
-                      ,int param_7,unsigned int *param_8)
-
+static __forceinline unsigned int Log2Ceiling(unsigned int value)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *in_stack_00000054;
-  int *in_stack_0000005c;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int auStack_68 [26];
-  
-  auStack_68[2] = 0;
-  auStack_68[3] = 0;
-  auStack_68[4] = 0;
-  bVar1 = (&lbl_821CBFB1)[param_7 * 2];
-  fn_8263AB38(param_7,&uStack_70,&uStack_6c);
-  uVar2 = -(unsigned int)(0x20U - LZCOUNT(param_3 + -1) < 0x20U - LZCOUNT(param_2 + -1)) & 1;
-  if ((param_1 & 0xffffffff) < 3) {
-    auStack_68[uVar2 + 2] = 0x10 >> ((unsigned int)param_1 & 0x3f);
-  }
-  else {
-    uVar3 = uVar2 * 4 ^ 4;
-    uVar2 = *(unsigned int *)((int)auStack_68 + uVar3) >> ((unsigned int)param_1 - 2 & 0x3f);
-    *(unsigned int *)((int)auStack_68 + uVar3 + 8) = uVar2;
-    if (uVar2 < 4) {
-      param_1 = (0x20 - LZCOUNT(param_4 + -1)) - param_1;
-      if ((param_1 & 0xffffffff) < 2) {
-        param_1 = 1;
-      }
-      auStack_68[4] = (unsigned int)((param_1 & 0xffffffff) << 2);
-    }
-  }
-  trapWord(6,(unsigned __int64)uStack_70,0);
-  *param_8 = auStack_68[2] / uStack_70;
-  *in_stack_00000054 = auStack_68[3] / uStack_6c;
-  *in_stack_0000005c = auStack_68[4];
-  trapWord(6,(unsigned __int64)uStack_6c,0);
-  return (((__int64)(int)(uStack_70 * bVar1) * (__int64)(int)auStack_68[2] & 0xffffffffU) >> 3) +
-         (__int64)(int)auStack_68[3] * (__int64)param_5 +
-         (__int64)(int)auStack_68[4] * (__int64)param_6;
+    return 32 - _CountLeadingZeros(value - 1);
 }
 
+unsigned int fn_8263B230(unsigned int level, unsigned int width, unsigned int height, unsigned int depth,
+                         unsigned int rowPitch, unsigned int slicePitch, unsigned int format, unsigned int *x,
+                         unsigned int *y, unsigned int *z)
+{
+    unsigned int blockWidth;
+    unsigned int blockHeight;
+    unsigned int size[2];
+    unsigned int offset[3] = {0};
+    unsigned int bitsPerPixel;
+    unsigned int log2Width;
+    unsigned int log2Height;
+    unsigned int log2Depth;
+    unsigned int index;
+
+    bitsPerPixel = lbl_821CBFB0[format].bitsPerPixel;
+    fn_8263AB38(format, &blockWidth, &blockHeight);
+    log2Width = Log2Ceiling(width);
+    log2Height = Log2Ceiling(height);
+    log2Depth = Log2Ceiling(depth);
+    index = log2Height < log2Width;
+    size[0] = 1 << log2Width;
+    size[1] = 1 << log2Height;
+    if (level < 3) {
+        offset[index] = 16 >> level;
+    } else {
+        offset[index ^ 1] = size[index ^ 1] >> (level - 2);
+        if (offset[index ^ 1] < 4) {
+            unsigned int slices = log2Depth - level;
+
+            if (slices <= 1) {
+                slices = 1;
+            }
+            offset[2] = slices << 2;
+        }
+    }
+    *x = offset[0] / blockWidth;
+    *y = offset[1] / blockHeight;
+    *z = offset[2];
+    return ((blockWidth * bitsPerPixel * offset[0]) >> 3) + offset[1] * rowPitch + offset[2] * slicePitch;
+}

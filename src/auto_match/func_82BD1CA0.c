@@ -1,75 +1,89 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82B7BD28();
+extern void *fn_82B7BD28(void *ctx, int size);
 
+typedef struct Node_82BD1CA0 {
+  int key;
+  int idx;
+  int f8;
+  int fc;
+  struct Node_82BD1CA0 *next;
+  struct Node_82BD1CA0 *parent;
+  int f18;
+  int f1c;
+  int f20;
+} Node_82BD1CA0;
+typedef struct Owner_82BD1CA0 { char pad[0x14]; Node_82BD1CA0 *head; } Owner_82BD1CA0;
+typedef struct Ctx_82BD1CA0 { char pad[0x5b0]; void *alloc; } Ctx_82BD1CA0;
+typedef struct Self_82BD1CA0 {
+  Owner_82BD1CA0 *owner;
+  int a;
+  int b;
+  Ctx_82BD1CA0 *ctx;
+} Self_82BD1CA0;
 
-int * fn_82BD1CA0(int *param_1,int param_2)
-
+Owner_82BD1CA0 *fn_82BD1CA0(Self_82BD1CA0 *param_1, char *param_2)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  unsigned int *puVar4;
-  int *piVar5;
-  int iVar6;
-  int iVar7;
-  char *pcVar8;
-  int iVar9;
-  int *piVar10;
-  
-  if (param_1[2] < param_1[1]) {
-    return (int *)*param_1;
-  }
-  piVar5 = *(int **)(*param_1 + 0x14);
-  piVar10 = (int *)0x0;
-  do {
-    piVar1 = piVar5;
-    iVar9 = *piVar1;
-    iVar7 = 0;
-    pcVar8 = (char *)(iVar9 * 0xc + param_2);
-    iVar6 = (param_1[1] * 0xc + param_2) - (int)pcVar8;
-    do {
-      if (*pcVar8 != pcVar8[iVar6]) {
-        bVar3 = false;
-        goto LAB_82bd1d18;
-      }
-      iVar7 = iVar7 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (iVar7 < 0xc);
-    bVar3 = true;
-LAB_82bd1d18:
-    if (bVar3) {
-      uVar2 = *(unsigned int *)(param_1[3] + 0x5b0);
-      puVar4 = (unsigned int *)fn_82B7BD28(uVar2,0x28);
-      piVar5 = puVar4 + 1;
-      *puVar4 = uVar2;
-      if (piVar5 == (int *)0x0) {
-        piVar5 = (int *)0x0;
-      }
-      else {
-        puVar4[3] = 0;
-        puVar4[7] = 0;
-        puVar4[2] = 0x40000000;
-        puVar4[8] = 0;
-      }
-      *piVar5 = iVar9;
-      iVar9 = (iVar9 - param_1[1]) + param_1[2];
-      piVar5[1] = iVar9;
-      piVar5[4] = piVar1[4];
-      piVar5[8] = 0;
-      piVar5[5] = (int)piVar1;
-      *piVar1 = iVar9 + 1;
-      piVar1[4] = 0;
-      if (piVar10 == (int *)0x0) {
-        *(int **)(*param_1 + 0x14) = piVar5;
-        return piVar5;
-      }
-      piVar10[4] = (int)piVar5;
-      return piVar5;
-    }
-    piVar5 = (int *)piVar1[4];
-    piVar10 = piVar1;
-  } while( true );
-}
+  Node_82BD1CA0 *node;
+  Node_82BD1CA0 *prev;
+  Node_82BD1CA0 *n;
+  int *mem;
+  void *ctx;
+  int key;
+  int i;
+  char *p;
+  char *q;
+  int off;
+  unsigned char eq;
 
+  if (param_1->a > param_1->b) {
+    return param_1->owner;
+  }
+  node = param_1->owner->head;
+  prev = 0;
+  q = param_2 + param_1->a * 12;
+  for (;;) {
+    key = node->key;
+    i = 0;
+    p = param_2 + key * 12;
+    off = q - p;
+    do {
+      if (*p != p[off]) {
+        eq = 0;
+        goto done;
+      }
+      i++;
+      p++;
+    } while (i < 12);
+    eq = 1;
+done:
+    if (eq) {
+      break;
+    }
+    prev = node;
+    node = node->next;
+  }
+  ctx = param_1->ctx->alloc;
+  mem = (int *)fn_82B7BD28(ctx, 0x28);
+  n = (Node_82BD1CA0 *)(mem + 1);
+  mem[0] = (int)ctx;
+  if (n != 0) {
+    n->f8 = 0;
+    n->f18 = 0;
+    n->idx = 0x40000000;
+    n->f1c = 0;
+  } else {
+    n = 0;
+  }
+  n->key = key;
+  n->idx = (key - param_1->a) + param_1->b;
+  n->next = node->next;
+  n->f20 = 0;
+  n->parent = node;
+  node->key = n->idx + 1;
+  node->next = 0;
+  if (prev == 0) {
+    param_1->owner->head = n;
+  } else {
+    prev->next = n;
+  }
+  return (Owner_82BD1CA0 *)n;
+}

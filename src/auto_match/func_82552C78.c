@@ -1,39 +1,30 @@
-extern unsigned int *auStack_30;
-extern int fn_822CD140();
-extern int fn_82535298();
-extern int fn_825354B8();
-extern int fn_82536288();
-extern unsigned int uStack_18;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
+typedef struct Self_82552C78 { char pad[0x84c]; int f84c; } Self_82552C78;
+typedef struct Vec3_82552C78 { float x; float y; float z; } Vec3_82552C78;
+/* 16 bytes, three pointers zeroed: a std::vector-like container */
+typedef struct List_82552C78 { int first; int last; int end; unsigned char alloc; } List_82552C78;
+extern int fn_82535298(int *h, int ctx, List_82552C78 *list, int arg);
+extern int fn_825354B8(int *h, void *a, const Vec3_82552C78 *pos, int ctx, List_82552C78 *list, int arg);
+extern void fn_82536288(int *h);
+extern void fn_822CD140(List_82552C78 *list);
 
-
-void fn_82552C78(int param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
+void fn_82552C78(Self_82552C78 *self, int *src, void *a, const Vec3_82552C78 *pos, int arg)
 {
-  unsigned int auStack_30;
-  struct { unsigned int first; unsigned int second; } stack_pair_20;
+  int h;
+  List_82552C78 list;
 
-  unsigned int uStack_18;
-  
-  stack_pair_20.first = 0;
-  stack_pair_20.second = 0;
-  auStack_30 = *param_2;
-  uStack_18 = 0;
-  if ((param_3 & 0xffffffff) == 0) {
-    auStack_30 =
-         fn_82535298(&auStack_30,*(unsigned int *)(param_1 + 0x84c),&stack_pair_20.first,param_5);
-  }
-  else {
-    if ((param_4 & 0xffffffff) == 0) {
-      param_4 = 0;
+  list.first = 0;
+  list.last = 0;
+  list.end = 0;
+  h = *src;
+  if (a != 0) {
+    if (pos == 0) {
+      h = fn_825354B8(&h, a, 0, self->f84c, &list, arg);
+    } else {
+      h = fn_825354B8(&h, a, pos, self->f84c, &list, arg);
     }
-    auStack_30 =
-         fn_825354B8(&auStack_30,param_3,param_4,*(unsigned int *)(param_1 + 0x84c),&stack_pair_20.first);
+  } else {
+    h = fn_82535298(&h, self->f84c, &list, arg);
   }
-  fn_82536288(&auStack_30);
-  fn_822CD140(&stack_pair_20.first);
-  return;
+  fn_82536288(&h);
+  fn_822CD140(&list);
 }
-

@@ -1,121 +1,133 @@
-#include "xdk/vectorintrinsics.h"
+// Avatar: height of a reference point on the avatar described by a manifest. Builds the
+// skeleton for the manifest's body type (fn_82A84A00, with two proportions from fn_82A83B18 /
+// fn_82A83B00) into a local buffer, then carries the point lbl_820AA9A0 from joint 0x13 up the
+// parent chain to the root, applying each joint's scaled rotation (XMMatrixRotationQuaternion
+// rows times the joint scale) and translation, and returns its y. A null manifest gives 0.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XamAvatarManifestGetBodyType();
-extern void fn_828E0268();
-extern float fn_82A83B00();
-extern float fn_82A83B18();
-extern int fn_82A84A00();
-extern unsigned int lbl_820AA9A0[];
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vupkd3d(__vector4 v, int type);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vmrglw(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-double fn_82A81DA8(unsigned int r3)
+typedef struct Pose_82A81DA8 {
+    __vector4 translation;    /* 0x00 */
+    __vector4 rotation;       /* 0x10 */
+    float scale[3];           /* 0x20 */
+    char pad2c[4];
+} Pose_82A81DA8;
+
+typedef struct Joint_82A81DA8 {
+    unsigned int parent;      /* 0x00 */
+    char pad4[0x2c];
+    Pose_82A81DA8 pose;       /* 0x30 */
+} Joint_82A81DA8;
+
+typedef struct Skeleton_82A81DA8 {
+    int count;
+    Joint_82A81DA8 *joints;
+    int pad8[2];
+    char buffer[0x1b00];
+} Skeleton_82A81DA8;
+
+typedef struct Manifest_82A81DA8 {
+    const void *manifest;
+} Manifest_82A81DA8;
+
+extern const __vector4 lbl_820AA9A0;
+
+void fn_828E0268(Manifest_82A81DA8 *out, const void *manifest);
+int XamAvatarManifestGetBodyType(const void *manifest);
+float fn_82A83B18(const Manifest_82A81DA8 *m);
+float fn_82A83B00(const Manifest_82A81DA8 *m);
+void fn_82A84A00(Skeleton_82A81DA8 *skeleton, int bodyType, float a, float b);
+
+static __forceinline __vector4 Replicate(float x)
 {
-    __declspec(align(16)) unsigned char stack_buf[7232];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r31;
-    double f0, f1, f2, f31;
-    __vector4 v0, v8, v9, v10, v11, v13, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 v;
+    v.vector4_f32[0] = x;
+    v.vector4_f32[1] = x;
+    v.vector4_f32[2] = x;
+    v.vector4_f32[3] = x;
+    return v;
+}
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
-    r31 = r3;
-    if (((r3) != (0))) goto L_82A81DD8;
-    goto L_82A81F4C;
-L_82A81DD8:
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (80);
-    fn_828E0268(r3, r4);
-    r3 = r31;
-    r3 = (unsigned int)XamAvatarManifestGetBodyType(r3, r4);
-    r31 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    f1 = fn_82A83B18(r3);
-    r3 = ((unsigned int)stack) + (80);
-    f31 = f1;
-    f1 = fn_82A83B00(r3);
-    r11 = 0;
-    r10 = ((unsigned int)stack) + (160);
-    f2 = f1;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r11);
-    r4 = r31;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r10);
-    r3 = ((unsigned int)stack) + (144);
-    f1 = f31;
-    r3 = (unsigned int)fn_82A84A00(r3, r4);
-    v63 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_820AA9A0;
-    r10 = 19;
-    r11 = (unsigned int)&lbl_820AA9A0;
-    v62 = __vupkd3d(v63, 0x4);
-    v61 = __vpermwi(v62, 254);
-    v63 = *(const __vector4 *)(r11);
-L_82A81E44:
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    r11 = (unsigned int)((int)r10 * (96));
-    v10 = __vspltw(v63, 0x2);
-    v9 = __vspltw(v63, 0x1);
-    v8 = __vspltw(v63, 0x0);
-    r11 = r11 + r9;
-    r8 = 16;
-    r9 = r11 + (48);
-    r7 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)(((char *)(r11) + (84))));
-    r6 = ((unsigned int)stack) + (112);
-    *(float *)((stack + (128))) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    v63 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v60 = __vaddfp(v63, v63);
-    *(float *)((stack + (132))) = (float)(f0);
-    v58 = __vspltw(v63, 0x3);
-    *(float *)((stack + (136))) = (float)(f0);
-    v59 = __vpermwi(v63, 7);
-    *(float *)((stack + (140))) = (float)(f0);
-    v57 = *(const __vector4 *)(r7);
-    f0 = (double)(*(const float *)(((char *)(r11) + (88))));
-    *(float *)((stack + (112))) = (float)(f0);
-    *(float *)((stack + (116))) = (float)(f0);
-    *(float *)((stack + (120))) = (float)(f0);
-    *(float *)((stack + (124))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (80))));
-    *(float *)((stack + (96))) = (float)(f0);
-    *(float *)((stack + (100))) = (float)(f0);
-    v63 = __vmulfp(v63, v60);
-    v55 = __vpermwi(v60, 155);
-    v60 = __vpermwi(v60, 99);
-    *(float *)((stack + (104))) = (float)(f0);
-    *(float *)((stack + (108))) = (float)(f0);
-    v56 = *(const __vector4 *)(r6);
-    v59 = __vmulfp(v59, v55);
-    v0 = *(const __vector4 *)(r9);
-    v60 = __vmulfp(v58, v60);
-    v58 = *(const __vector4 *)(r5);
-    v55 = __vpermwi(v63, 64);
-    v63 = __vpermwi(v63, 164);
-    v55 = __vsubfp(v61, v55);
-    v54 = __vaddfp(v59, v60);
-    v60 = __vsubfp(v59, v60);
-    v63 = __vsubfp(v55, v63);
-    v59 = __vpermwi(v54, 66);
-    v55 = __vsldoi(v60, v54, 8);
-    v59 = __vrlimi(v59, v60, 0x6, 3);
-    v60 = __vpermwi(v55, 136);
-    v63 = __vrlimi(v63, v62, 0x1, 3);
-    v60 = __vrlimi(v60, v63, 0x3, 0);
-    v55 = __vpermwi(v63, 7);
-    v63 = __vrlimi(v63, v59, 0x6, 3);
-    v13 = __vmulfp(v60, v56);
-    v55 = __vmrglw(v59, v55);
-    v11 = __vmulfp(v55, v57);
-    v0 = __vmaddfp(v13, v10, v0);
-    v63 = __vmulfp(v63, v58);
-    v0 = __vmaddfp(v9, v11, v0);
-    v63 = __vmaddfp(v63, v8, v0);
-    if (((r10) != (255))) goto L_82A81E44;
-    r11 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v63;
-    f1 = (double)(*(const float *)((stack + (100))));
-L_82A81F4C:
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+static __forceinline float GetY(__vector4 v)
+{
+    return v.vector4_f32[1];
+}
+
+float fn_82A81DA8(const void *manifest)
+{
+    Manifest_82A81DA8 info;
+    Skeleton_82A81DA8 skeleton;
+    int bodyType;
+    float a, b;
+    __vector4 zo, c1110, p;
+    unsigned int i;
+
+    if (manifest == 0) {
+        return 0.0f;
+    }
+    fn_828E0268(&info, manifest);
+    bodyType = XamAvatarManifestGetBodyType(manifest);
+    a = fn_82A83B18(&info);
+    b = fn_82A83B00(&info);
+    skeleton.count = 0;
+    skeleton.joints = (Joint_82A81DA8 *)skeleton.buffer;
+    fn_82A84A00(&skeleton, bodyType, a, b);
+    zo = __vupkd3d(__vspltisw(0), 1);
+    c1110 = __vpermwi(zo, 254);
+    p = lbl_820AA9A0;
+    i = 0x13;
+    do {
+        const Joint_82A81DA8 *j = &skeleton.joints[i];
+        const Pose_82A81DA8 *t = &j->pose;
+        __vector4 q, q0, q1, v0, v1, v2, r0, r1, r2, x, y, z;
+        i = j->parent;
+        z = __vspltw(p, 2);
+        y = __vspltw(p, 1);
+        x = __vspltw(p, 0);
+        q = t->rotation;
+        q0 = __vaddfp(q, q);
+        q1 = __vmulfp(q, q0);
+        v0 = __vpermwi(q1, 64);
+        v0 = __vsubfp(c1110, v0);
+        v1 = __vpermwi(q1, 164);
+        r0 = __vsubfp(v0, v1);
+        r0 = __vrlimi(r0, zo, 1, 3);
+        v0 = __vpermwi(q, 7);
+        v1 = __vpermwi(q0, 155);
+        v0 = __vmulfp(v0, v1);
+        v1 = __vspltw(q, 3);
+        v2 = __vpermwi(q0, 99);
+        v1 = __vmulfp(v1, v2);
+        r1 = __vaddfp(v0, v1);
+        r2 = __vsubfp(v0, v1);
+        v0 = __vpermwi(r1, 66);
+        v0 = __vrlimi(v0, r2, 6, 3);
+        v1 = __vsldoi(r2, r1, 8);
+        v1 = __vpermwi(v1, 136);
+        v1 = __vrlimi(v1, r0, 3, 0);
+        v2 = __vpermwi(r0, 7);
+        r0 = __vrlimi(r0, v0, 6, 3);
+        r1 = __vmrglw(v0, v2);
+        r2 = v1;
+        r0 = __vmulfp(r0, Replicate(t->scale[0]));
+        r1 = __vmulfp(r1, Replicate(t->scale[1]));
+        r2 = __vmulfp(r2, Replicate(t->scale[2]));
+        p = __vmaddfp(r2, z, t->translation);
+        p = __vmaddfp(y, r1, p);
+        p = __vmaddfp(x, r0, p);
+    } while (i != 0xff);
+    return GetY(p);
 }

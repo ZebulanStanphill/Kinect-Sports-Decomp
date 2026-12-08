@@ -1,49 +1,78 @@
-extern unsigned int *auStack_30;
-extern int fn_8223A9E0();
-extern int fn_8223C478();
-extern int fn_8232A988();
-extern int fn_828E9F18();
+extern void fn_8232A988(void *bits, unsigned __int64 value, unsigned __int64 offset, unsigned __int64 count);
+extern unsigned __int64 fn_8223A9E0(void *bits, unsigned __int64 offset, unsigned __int64 count);
+extern void fn_8223C478(void *stream, int value, int flags);
+extern void fn_828E9F18(void *stream, unsigned __int64 value, int bits);
 
+typedef union DoubleBits_82429A78 {
+    double d;
+    unsigned __int64 u;
+} DoubleBits_82429A78;
 
-void fn_82429A78(unsigned __int64 param_1,unsigned __int64 param_2,float *param_3)
-
+static __forceinline unsigned __int64 SignOf(double value)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned char auStack_30 [8];
-  double dStack_28;
-  
-  dStack_28 = (double)*param_3;
-  uVar2 = (unsigned __int64)dStack_28 & 0xfffffffffffff;
-  uVar3 = (unsigned __int64)dStack_28 >> 0x34 & 0x7ff;
-  if ((((unsigned __int64)dStack_28 & 0x8000000000000000) == 0) && (uVar3 != 0)) {
-    uVar3 = uVar3 - 0x3fc;
-    if (0 < (__int64)uVar3) {
-      if (uVar3 < 8) {
-        fn_8232A988(auStack_30,uVar3,0,3);
-        uVar2 = uVar2 >> 0x2f;
-      }
-      else {
-        fn_8232A988(auStack_30,7,0,3);
-        uVar2 = 0x1f;
-      }
-      goto LAB_82429b4c;
-    }
-    if (-uVar3 < 0x40) {
-      fn_8232A988(auStack_30,0,0,3);
-      uVar2 = ((uVar2 | 0x10000000000000) >> (-uVar3 + 1 & 0x7f)) >> 0x2f;
-      goto LAB_82429b4c;
-    }
-  }
-  fn_8232A988(auStack_30,0,0,3);
-  uVar2 = 0;
-LAB_82429b4c:
-  fn_8232A988(auStack_30,uVar2,3,5);
-  fn_8223C478(param_2,8,0);
-  lVar1 = fn_8223A9E0(auStack_30,0,3);
-  uVar2 = fn_8223A9E0(auStack_30,3,5);
-  fn_828E9F18(param_2,lVar1 << 5 | uVar2,8);
-  return;
+    DoubleBits_82429A78 v;
+
+    v.d = value;
+    return v.u & 0x8000000000000000ULL;
 }
 
+static __forceinline unsigned __int64 MantissaOf(double value)
+{
+    DoubleBits_82429A78 v;
+
+    v.d = value;
+    return v.u & 0xfffffffffffffULL;
+}
+
+static __forceinline __int64 ExponentOf(double value)
+{
+    DoubleBits_82429A78 v;
+
+    v.d = value;
+    return (v.u >> 52) & 0x7ff;
+}
+
+/* Writes a non-negative float as eight bits: a three-bit exponent and a five-bit mantissa. */
+void fn_82429A78(void *self, void *stream, const float *value)
+{
+    unsigned __int64 mantissa = MantissaOf(*value);
+    __int64 exponent = ExponentOf(*value);
+    unsigned __int64 shift;
+    unsigned __int64 high;
+    unsigned char bits[1];
+
+    if (SignOf(*value) != 0) {
+        fn_8232A988(bits, 0, 0, 3);
+        mantissa = 0;
+    } else if (exponent == 0) {
+        if (mantissa == 0) {
+            fn_8232A988(bits, 0, 0, 3);
+            mantissa = 0;
+        } else {
+            fn_8232A988(bits, 0, 0, 3);
+            mantissa = 0;
+        }
+    } else {
+        exponent -= 0x3fc;
+        if (exponent <= 0) {
+            shift = -exponent;
+            if (shift < 0x40) {
+                fn_8232A988(bits, 0, 0, 3);
+                mantissa = ((mantissa | 0x10000000000000ULL) >> (shift + 1)) >> 47;
+            } else {
+                fn_8232A988(bits, 0, 0, 3);
+                mantissa = 0;
+            }
+        } else if ((unsigned __int64)exponent > 7) {
+            fn_8232A988(bits, 7, 0, 3);
+            mantissa = 0x1f;
+        } else {
+            fn_8232A988(bits, exponent, 0, 3);
+            mantissa >>= 47;
+        }
+    }
+    fn_8232A988(bits, mantissa, 3, 5);
+    fn_8223C478(stream, 8, 0);
+    high = fn_8223A9E0(bits, 0, 3) << 5;
+    fn_828E9F18(stream, high | fn_8223A9E0(bits, 3, 5), 8);
+}

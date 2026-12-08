@@ -1,163 +1,131 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vec_82434960 { void **items; int pad[3]; int cur; } Vec_82434960;
+typedef struct Pair_82434960 { void *a; void *b; } Pair_82434960;
+typedef struct Res_82434960 { char pad[0x28]; void *f28; char pad2[0x54 - 0x2c]; int f54; } Res_82434960;
+typedef struct Gfx_82434960 {
+  char pad[0xc]; void *fc;
+  char pad2[0x20 - 0x10]; void *f20;
+  char pad3[0x48 - 0x24]; Res_82434960 *f48;
+  void *f4c; void *f50; void *f54; void *f58; void *f5c; void *f60; void *f64; void *f68; void *f6c; void *f70;
+} Gfx_82434960;
+typedef struct Svc_82434960 { struct SVT_82434960 *vt; } Svc_82434960;
+typedef struct SVT_82434960 { void *s0; void *s1; void (*f8)(void *); } SVT_82434960;
+typedef struct Main_82434960 Main_82434960;
+typedef struct Sub8c_82434960 { char pad[0x1a8]; char *f1a8; } Sub8c_82434960;
+typedef struct Sub9_82434960 { char pad[0x9c]; Sub8c_82434960 *f9c; } Sub9_82434960;
+typedef struct Info_82434960 { char pad[0x60]; } Info_82434960;
+struct Main_82434960 {
+  char pad[8]; struct { Vec_82434960 **f0; } *f8;
+  char pad1[0x90 - 0xc]; struct { char pad[0x510]; int f510; } *f90;
+  char pad2[0xac - 0x94]; int fac;
+  char pad3[0xb4 - 0xb0]; int fb4;
+  char pad4[0xd4 - 0xb8]; Gfx_82434960 *fd4;
+  char pad5[0x174 - 0xd8]; Sub9_82434960 *f174; int f178;
+};
+typedef struct Mid_82434960 {
+  Main_82434960 *f0; struct { char pad[0x40]; struct { char pad[0x1dc]; Svc_82434960 f1dc; } *f40; } *f4; unsigned char f8;
+  char pad[0xf0 - 9];
+  unsigned ff0; int pad1; int ff8;
+  char pad2[0x18c - 0xfc]; float f18c;
+  char pad3[0x1ac - 0x190]; int f1ac;
+  char pad4[0x1c0 - 0x1b0]; int f1c0;
+} Mid_82434960;
+typedef struct Obj_82434960 {
+  char pad[0x14]; int f14; int f18; char pad1[0x40 - 0x1c]; Mid_82434960 *f40;
+} Obj_82434960;
+extern void fn_82437EC8(void *, int);
+extern void fn_8229A000(void *);
+extern void fn_8229F618(void *);
+extern void fn_82292268(void *);
+extern void fn_8229AAF8(void *);
+extern void fn_8242D468(void *);
+extern void fn_82435F38(void *);
+extern void fn_8242D0B8(void *, int);
+extern int fn_8242C410(void *);
+extern void *fn_822ABA88(void *, int);
+extern void fn_82340AF0(void *, int, int);
+extern void fn_822AF138(void *, int);
+extern void *fn_8249ABC0(void);
+extern void fn_8249D980(void *, int);
+extern void fn_8249D128(void *, int);
+extern void fn_82359928(void *, int);
+extern void fn_824329A8(void *, int);
+extern void fn_82672C20(void *, const char *, int, int);
+extern void fn_82273C88(void *);
+extern float lbl_821CA45C[];
 
-extern void fn_82273C88();
-extern void fn_82292268();
-extern void fn_8229A000();
-extern void fn_8229AAF8();
-extern void fn_8229F618();
-extern unsigned int fn_822ABA88();
-extern void fn_822AF138();
-extern void fn_82340AF0();
-extern int fn_82359928();
-extern int fn_8242C410();
-extern void fn_8242D0B8();
-extern void fn_8242D468();
-extern int fn_824329A8();
-extern void fn_82435F38();
-extern int fn_82437EC8();
-extern int fn_8249ABC0();
-extern void fn_8249D128();
-extern void fn_8249D980();
-extern int fn_82672C20();
-
-/* WARNING: Inlined function: __savegprlr_26 */
-
-void fn_82434960(int param_1)
-
+void fn_82434960(Obj_82434960 *o)
 {
-  void *pvVar1;
-  int *piVar2;
-  bool bVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  int iVar10;
-  undefined4 *puVar11;
-  int iVar12;
-  longlong lVar13;
-  int iStack_5c;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  
-  if ((*(int *)(param_1 + 0x18) == *(int *)(param_1 + 0x14)) ||
-     (bVar3 = true, *(int *)(param_1 + 0x18) == 0)) {
-    bVar3 = false;
+  unsigned char ok = 1;
+  Gfx_82434960 *g;
+  Main_82434960 *m;
+  Mid_82434960 *mid;
+  int i;
+  if (o->f18 == o->f14 || o->f18 == 0) ok = 0;
+  if (!ok) fn_82437EC8(o, 1);
+  g = o->f40->f0->fd4;
+  fn_8229A000(g->f4c);
+  fn_8229A000(g->f58);
+  g = o->f40->f0->fd4;
+  fn_8229A000(g->f50);
+  fn_8229A000(g->f5c);
+  g = o->f40->f0->fd4;
+  fn_8229A000(g->f54);
+  fn_8229A000(g->f60);
+  fn_8229A000(o->f40->f0->fd4->f64);
+  fn_8229A000(o->f40->f0->fd4->f6c);
+  fn_8229A000(o->f40->f0->fd4->f70);
+  fn_8229A000(o->f40->f0->fd4->f68);
+  fn_8229F618(o->f40->f0->fd4->fc);
+  fn_82292268(o->f40->f0->fd4);
+  fn_8229AAF8(o->f40->f0->fd4);
+  fn_8242D468(o->f40->f0);
+  {
+    float *q = (float *)(o->f40->f0->f174->f9c->f1a8 + 0xc);
+    for (i = 0; i < 2; i++) { q += 0x7c; *q = lbl_821CA45C[1]; }
   }
-  if (!bVar3) {
-    fn_82437EC8(param_1,1);
-  }
-  iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-  fn_8229A000(*(void **)(iVar4 + 0x4c));
-  fn_8229A000(*(void **)(iVar4 + 0x58));
-  iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-  fn_8229A000(*(void **)(iVar4 + 0x50));
-  fn_8229A000(*(void **)(iVar4 + 0x5c));
-  iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-  fn_8229A000(*(void **)(iVar4 + 0x54));
-  fn_8229A000(*(void **)(iVar4 + 0x60));
-  fn_8229A000(*(void **)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 100));
-  fn_8229A000(*(void **)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0x6c));
-  fn_8229A000(*(void **)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0x70));
-  fn_8229A000(*(void **)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0x68));
-  fn_8229F618(*(void **)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0xc));
-  fn_82292268(*(void **)(**(int **)(param_1 + 0x40) + 0xd4));
-  fn_8229AAF8(*(int *)(**(int **)(param_1 + 0x40) + 0xd4));
-  fn_8242D468(**(int **)(param_1 + 0x40));
-  lVar13 = 2;
-  puVar11 = (undefined4 *)
-            (*(int *)(*(int *)(*(int *)(**(int **)(param_1 + 0x40) + 0x174) + 0x9c) + 0x1a8) + 0xc);
-  do {
-    puVar11 = puVar11 + 0x7c;
-    *puVar11 = 0x3f800000;
-    lVar13 = lVar13 + -1;
-  } while (lVar13 != 0);
-  if (*(int *)(*(int *)(param_1 + 0x40) + 0xf0) != 0) {
-    fn_82435F38(param_1);
-  }
-  iVar4 = *(int *)(*(int *)(*(int *)(param_1 + 0x40) + 4) + 0x40);
-  (**(code **)(*(int *)(iVar4 + 0x1dc) + 8))(iVar4 + 0x1dc);
-  fn_8242D0B8((void *)**(undefined4 **)(param_1 + 0x40),'\0');
-  uVar8 = ZEXT48(*(undefined4 **)(param_1 + 0x40));
-  iVar12 = 0;
-  pvVar1 = (void *)**(undefined4 **)(param_1 + 0x40);
-  uVar9 = ZEXT48(pvVar1);
-  iVar4 = fn_8242C410(pvVar1);
-  iVar10 = (int)uVar9;
-  iVar7 = (int)uVar8;
-  if (0 < iVar4) {
-    iVar4 = 0;
+  if (o->f40->ff0 != 0) fn_82435F38(o);
+  o->f40->f4->f40->f1dc.vt->f8(&o->f40->f4->f40->f1dc);
+  fn_8242D0B8(o->f40->f0, 0);
+  mid = o->f40;
+  m = mid->f0;
+  i = 0;
+  if (fn_8242C410(m) > 0) {
     do {
-      iVar7 = (int)uVar8;
-      piVar2 = *(int **)(**(int **)((int)uVar9 + 8) + iVar4);
-      uVar5 = fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),0);
-      iStack_5c = (int)(longlong)*(float *)(iVar7 + 0x18c);
-      fn_82340AF0((void *)(*(int *)(uVar5 + 0x1a0) + 0x194),0x23,iStack_5c);
-      fn_822AF138(*(void **)(uVar5 + 0x110),1);
-      uVar8 = ZEXT48(*(undefined4 **)(param_1 + 0x40));
-      iVar12 = iVar12 + 1;
-      iVar4 = iVar4 + 4;
-      pvVar1 = (void *)**(undefined4 **)(param_1 + 0x40);
-      uVar9 = ZEXT48(pvVar1);
-      iVar6 = fn_8242C410(pvVar1);
-      iVar10 = (int)uVar9;
-      iVar7 = (int)uVar8;
-    } while (iVar12 < iVar6);
+      Vec_82434960 *e = ((Vec_82434960 **)*(void **)m->f8)[i];
+      char *it = (char *)fn_822ABA88(e->items[e->cur], 0);
+      fn_82340AF0(*(char **)(it + 0x1a0) + 0x194, 0x23, (unsigned)mid->f18c);
+      fn_822AF138(*(void **)(it + 0x110), 1);
+      mid = o->f40;
+      m = mid->f0;
+      i++;
+    } while (i < fn_8242C410(m));
   }
-  if (*(int *)(iVar7 + 0xf8) == 0) {
-    fn_8229A000(*(void **)(*(int *)(iVar10 + 0xd4) + 0x20));
-  }
-  iVar4 = **(int **)(param_1 + 0x40);
-  if (*(int *)(iVar4 + 0xac) != 1) {
-    iVar7 = fn_8249ABC0();
-    if (*(uint *)(iVar4 + 0xb4) != 0xffffffff) {
-      fn_8249D980(*(void **)(iVar7 + 0x110),*(uint *)(iVar4 + 0xb4));
-      *(undefined4 *)(iVar4 + 0xb4) = 0xffffffff;
+  if (mid->ff8 == 0) fn_8229A000(*(void **)((char *)m->fd4 + 0x20));
+  m = o->f40->f0;
+  if (m->fac != 1) {
+    void *r = fn_8249ABC0();
+    if (m->fb4 != -1) {
+      fn_8249D980(*(void **)((char *)r + 0x110), m->fb4);
+      m->fb4 = -1;
     }
-    *(undefined4 *)(iVar4 + 0xac) = 1;
+    m->fac = 1;
   }
-  fn_82359928(**(undefined4 **)(param_1 + 0x40),1);
-  *(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0x90) + 0x510) = 0;
-  if (*(int *)(*(int *)(param_1 + 0x40) + 0x1ac) != -1) {
-    iVar4 = *(int *)(param_1 + 0x40);
-    iVar7 = fn_8249ABC0();
-    fn_8249D128(*(void **)(iVar7 + 0xec),*(uint *)(iVar4 + 0x1ac));
-    *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x1ac) = 0xffffffff;
+  fn_82359928(o->f40->f0, 1);
+  o->f40->f0->f90->f510 = 0;
+  if (o->f40->f1ac != -1) {
+    mid = o->f40;
+    fn_8249D128(*(void **)((char *)fn_8249ABC0() + 0xec), mid->f1ac);
+    o->f40->f1ac = -1;
   }
-  if (*(int *)(**(int **)(param_1 + 0x40) + 0x178) == 0) {
-    fn_824329A8((ulonglong)*(uint *)(**(int **)(param_1 + 0x40) + 0x174) + 0x60,1);
+  if (o->f40->f0->f178 == 0) fn_824329A8((char *)o->f40->f0->f174 + 0x60, 1);
+  g = o->f40->f0->fd4;
+  if (g->f48->f54 != 0 && g->f48->f28 != 0) {
+    Pair_82434960 pr;
+    pr.a = 0; pr.b = 0;
+    fn_82672C20(g->f48->f28, "_root.hideAllConfigurations", 0, 0);
+    g->f48->f54 = 0;
+    fn_82273C88(&pr);
   }
-  iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-  if ((*(int *)(*(int *)(iVar4 + 0x48) + 0x54) != 0) &&
-     (*(int *)(*(int *)(iVar4 + 0x48) + 0x28) != 0)) {
-    uStack_50 = 0;
-    uStack_4c = 0;
-    fn_82672C20(*(undefined4 *)(*(int *)(iVar4 + 0x48) + 0x28),0xffffffff821ac32c,0,0);
-    *(undefined4 *)(*(int *)(iVar4 + 0x48) + 0x54) = 0;
-    fn_82273C88(&uStack_50);
-  }
-  *(undefined4 *)(*(int *)(param_1 + 0x40) + 0x1c0) = 0;
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 8) = 0;
-  return;
+  o->f40->f1c0 = 0;
+  o->f40->f8 = 0;
 }

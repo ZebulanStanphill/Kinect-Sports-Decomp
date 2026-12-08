@@ -1,68 +1,63 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
 
-extern void fn_82CE5410();
-extern int fn_82CE6310();
-extern unsigned int lbl_831BCF54;
+typedef union Elem_83095A68 {
+    U32 w;
+    struct {
+        U16 a;
+        U16 b;
+    } h;
+} Elem_83095A68;
 
-void fn_83095A68(undefined4 *param_1,int param_2,int *param_3)
+typedef struct Array_83095A68 {
+    Elem_83095A68 *data;
+    int count;
+    U32 cap;
+} Array_83095A68;
 
+typedef struct Alloc_83095A68 {
+    int pad[4];
+    int heap;
+} Alloc_83095A68;
+
+extern Alloc_83095A68 *fn_82CE5410(void);
+extern int fn_82CE6310(int heap, void *arr, int newcap, int elemSize);
+extern char *lbl_831BCF54[];
+
+void fn_83095A68(Array_83095A68 *param_1, int param_2, int *param_3)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  int lVar4;
-  ushort *puVar5;
-  ushort *puVar6;
-  undefined4 *puVar7;
-  
-  puVar6 = (ushort *)*param_1;
-  puVar7 = (undefined4 *)0x0;
-  puVar2 = param_1;
-  if (puVar6 < puVar6 + param_1[1] * 2) {
-    puVar5 = puVar6 + -1;
-    lVar4 = (ulonglong)((uint)((int)(puVar6 + param_1[1] * 2) + (-1 - (int)puVar6)) >> 2) + 1;
-    do {
-      iVar1 = *(int *)((uint)puVar6[1] * 4 + *param_3);
-      if (-1 < iVar1) {
-        *(undefined4 *)(puVar5 + 1) = *(undefined4 *)puVar6;
-        puVar5 = puVar5 + 2;
-        *puVar5 = (ushort)iVar1;
-        *(short *)(*(int *)(&lbl_831BCF54 + (*puVar6 & 1) * 4) + iVar1 * 0x10 + param_2) =
-             (short)puVar7;
-        puVar2 = puVar7;
-        puVar7 = (undefined4 *)((int)puVar7 + 1);
-      }
-      puVar6 = puVar6 + 2;
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
-  }
-  fn_82CE5410();
-  if ((int)(param_1[2] & 0x3fffffff) < (int)puVar7) {
-    puVar3 = (undefined4 *)((param_1[2] & 0x3fffffff) << 1);
-    if ((int)puVar3 <= (int)puVar7) {
-      puVar3 = puVar7;
+    Elem_83095A68 *src;
+    Elem_83095A68 *end;
+    Elem_83095A68 *dst;
+    int n;
+    int idx;
+    int heap;
+    int cap;
+    int newcap;
+
+    n = 0;
+    src = param_1->data;
+    end = src + param_1->count;
+    dst = src;
+    for (; src < end; src++) {
+        idx = ((int *)*param_3)[src->h.b];
+        if (idx >= 0) {
+            dst->w = src->w;
+            dst->h.b = (U16)idx;
+            dst++;
+            *(short *)(lbl_831BCF54[src->h.a & 1] + idx * 16 + param_2) = (short)n;
+            n++;
+        }
     }
-    fn_82CE6310(puVar2[4],param_1,puVar3,4);
-  }
-  param_1[1] = puVar7;
-  return;
+    heap = fn_82CE5410()->heap;
+    cap = (int)(param_1->cap & 0x3fffffff);
+    if (cap < n) {
+        newcap = cap * 2;
+        if (n >= newcap) {
+            newcap = n;
+        }
+        fn_82CE6310(heap, param_1, newcap, 4);
+    }
+    param_1->count = n;
 }

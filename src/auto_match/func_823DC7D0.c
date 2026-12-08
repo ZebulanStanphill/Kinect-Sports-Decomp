@@ -1,114 +1,94 @@
-#include "xdk/vectorintrinsics.h"
+/* Intersection of the segment a-b with a vertical cylinder (circle in the x/z plane)
+   around center: returns 0 (miss), 1 (one point, stored in out0) or 2 (entry and exit
+   points in out0/out1). The parameters t of the hits are clamped to [0, 1]. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82193C20[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_823DC7D0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+extern double sqrt(double);
+extern const float lbl_821CA45C[];
+extern const float lbl_82193C20[];
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11;
-    double f0, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    v13 = *(const __vector4 *)(r5);
-    r11 = ((unsigned int)stack) + (-32);
-    v10 = *(const __vector4 *)(r3);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v6 = *(const __vector4 *)(r4);
-    v0 = __vsubfp(v10, v13);
-    v13 = __vsubfp(v6, v13);
-    r9 = ((unsigned int)stack) + (-16);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(__vector4 *)(r9) = v0;
-    v9 = __vsubfp(v13, v0);
-    *(__vector4 *)(r11) = v9;
-    f0 = (double)(*(const float *)((stack + (-32))));
-    f12 = (double)(float)(f0 * f0);
-    f0 = (double)(*(const float *)((stack + (-24))));
-    f11 = (double)(float)(f0 * f0 + f12);
-    if (((f11) == (f13))) goto L_823DC974;
-    v12 = __vmsum3fp(v9, v9);
-    v0 = __vspltisw(0x1);
-    v7 = __vspltisw(0x0);
-    r11 = ((unsigned int)stack) + (-16);
-    f12 = (double)(*(const float *)((stack + (-8))));
-    f0 = (double)(*(const float *)((stack + (-16))));
-    v8 = __vcfsx(v0, 0x1);
-    f10 = (double)(float)(f0 * f0);
-    f10 = (double)(float)(f12 * f12 + f10);
-    v0 = __vrsqrtefp(v12);
-    v11 = v12;
-    v13 = __vmulfp(v12, v8);
-    v7 = __vcmpeqfp(v12, v7);
-    f10 = (double)(float)(-(f1 * f1 - f10));
-    v12 = __vmulfp(v0, v0);
-    v8 = __vnmsubfp(v13, v12, v8);
-    v0 = __vmaddfp(v0, v8, v0);
-    v0 = __vmulfp(v9, v0);
-    v13 = __vsel(v0, v11, v7);
-    *(__vector4 *)(r11) = v13;
-    f9 = (double)(*(const float *)((stack + (-8))));
-    f8 = (double)(*(const float *)((stack + (-16))));
-    f0 = (double)(float)(f0 * f8);
-    f0 = (double)(float)(f12 * f9 + f0);
-    f12 = (double)(float)(f0 * f0 - f10);
-    if (((f12) <= (f13))) goto L_823DC974;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f9 = (-f0);
-    f0 = (double)(float)(f10 - f0);
-    f8 = (double)(float)(f12 / f11);
-    f10 = (double)(float)(f9 - f10);
-    f11 = (double)(float)(f0 * f8);
-    *(float *)((stack + (-44))) = (float)(f11);
-    f0 = (double)(float)(f10 * f8);
-    *(float *)((stack + (-48))) = (float)(f0);
-    if (((f0) >= (f13))) goto L_823DC8C8;
-    if (((f11) < (f13))) goto L_823DC974;
-L_823DC8C8:
-    if (((f0) <= (f12))) goto L_823DC8D8;
-    if (((f11) > (f12))) goto L_823DC974;
-L_823DC8D8:
-    if (((f0) >= (f13))) goto L_823DC8E8;
-    *(float *)((stack + (-48))) = (float)(f13);
-    f0 = f13;
-L_823DC8E8:
-    if (((f11) <= (f12))) goto L_823DC8F8;
-    *(float *)((stack + (-44))) = (float)(f12);
-    f11 = f12;
-L_823DC8F8:
-    r11 = (unsigned int)&lbl_82193C20;
-    f13 = (double)(*(const float *)(((char *)(r11) + (160))));
-    f12 = (double)(float)(f11 - f13);
-    if (((f0) < (f12))) goto L_823DC93C;
-    f13 = (double)(float)(f11 + f13);
-    if (((f0) > (f13))) goto L_823DC93C;
-    r11 = ((unsigned int)stack) + (-48);
-    v0 = __vsubfp(v6, v10);
-    r3 = 1;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v0 = __vmaddfp(v0, v13, v10);
-    *(__vector4 *)(r7) = v0;
-    return;
-L_823DC93C:
-    r11 = ((unsigned int)stack) + (-48);
-    v11 = __vsubfp(v6, v10);
-    r10 = ((unsigned int)stack) + (-44);
-    v13 = __vsubfp(v6, v10);
-    r3 = 2;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v9 = __lvlx((const void *)(r10), (int)(0));
-    v12 = __vspltw(v0, 0x0);
-    v0 = __vspltw(v9, 0x0);
-    v12 = __vmaddfp(v11, v12, v10);
-    v0 = __vmaddfp(v13, v0, v10);
-    *(__vector4 *)(r7) = v12;
-    *(__vector4 *)(r8) = v0;
-    return;
-L_823DC974:
-    r3 = 0;
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Replicate(const float *p)
+{
+    return __vspltw(__lvlx(p, 0), 0);
+}
+
+static __forceinline __vector4 Lerp(__vector4 a, __vector4 b, float t)
+{
+    return __vmaddfp(__vsubfp(b, a), __vspltw(__lvlx(&t, 0), 0), a);
+}
+
+int fn_823DC7D0(const __vector4 *a, const __vector4 *b, const __vector4 *center, float radius,
+                __vector4 *out0, __vector4 *out1)
+{
+    __vector4 f, d, n;
+    float lenSq, c, proj, disc, root, inv, t0, t1, one, eps;
+
+    f = __vsubfp(*a, *center);
+    d = __vsubfp(__vsubfp(*b, *center), f);
+    lenSq = d.vector4_f32[0] * d.vector4_f32[0] + d.vector4_f32[2] * d.vector4_f32[2];
+    if (lenSq != 0.0f) {
+        n = Normalize3(d);
+        c = f.vector4_f32[0] * f.vector4_f32[0] + f.vector4_f32[2] * f.vector4_f32[2] - radius * radius;
+        proj = f.vector4_f32[0] * n.vector4_f32[0] + f.vector4_f32[2] * n.vector4_f32[2];
+        disc = proj * proj - c;
+        if (disc > 0.0f) {
+            root = (float)sqrt(disc);
+            one = lbl_821CA45C[1];
+            inv = one / (float)sqrt(lenSq);
+            t1 = (root - proj) * inv;
+            t0 = (-proj - root) * inv;
+            if ((t0 >= 0.0f || t1 >= 0.0f) && (t0 <= one || t1 <= one)) {
+                if (t0 < 0.0f)
+                    t0 = 0.0f;
+                if (t1 > one)
+                    t1 = one;
+                eps = lbl_82193C20[40];
+                if (t0 >= t1 - eps && t0 <= t1 + eps) {
+                    *out0 = Lerp(*a, *b, t0);
+                    return 1;
+                }
+                {
+                    __vector4 p0 = Lerp(*a, *b, t0);
+                    __vector4 p1 = Lerp(*a, *b, t1);
+                    *out0 = p0;
+                    *out1 = p1;
+                }
+                return 2;
+            }
+        }
+    }
+    return 0;
 }

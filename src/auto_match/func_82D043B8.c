@@ -1,32 +1,23 @@
-#define true 1
+/* Case-insensitive prefix test: compares the object's string with the given one up to the end of the shorter
+ * and returns 1 when they agree. */
+typedef struct String_82D043B8 {
+    const char *str;
+} String_82D043B8;
 
-
-unsigned __int64 fn_82D043B8(unsigned int *param_1,char *param_2)
-
+static __forceinline char toLower(char c)
 {
-  char cVar1;
-  char *pcVar2;
-  char cVar3;
-  char cVar4;
-  
-  pcVar2 = (char *)*param_1;
-  cVar4 = *pcVar2;
-  while( true ) {
-    if ((cVar4 == '\0') || (cVar4 = *param_2, cVar4 == '\0')) {
-      return 1;
-    }
-    cVar1 = *pcVar2;
-    if ((cVar1 < 'A') || (cVar3 = cVar1 + ' ', 'Z' < cVar1)) {
-      cVar3 = cVar1;
-    }
-    if (('@' < cVar4) && (cVar4 < '[')) {
-      cVar4 = cVar4 + ' ';
-    }
-    if (cVar3 != cVar4) break;
-    pcVar2 = pcVar2 + 1;
-    cVar4 = *pcVar2;
-    param_2 = param_2 + 1;
-  }
-  return 0;
+    return (c >= 'A' && c <= 'Z') ? c + ('a' - 'A') : c;
 }
 
+int fn_82D043B8(String_82D043B8 *s, const char *b)
+{
+    const char *a = s->str;
+
+    while (*a != 0 && *b != 0) {
+        if (toLower(*a) != toLower(*b))
+            return 0;
+        a++;
+        b++;
+    }
+    return 1;
+}

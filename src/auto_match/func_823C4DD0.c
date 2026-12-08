@@ -1,34 +1,37 @@
-extern unsigned int *auStack_10;
-extern int fn_82535298();
-extern int fn_82536288();
+typedef struct Obj_823C4DD0 {
+    char pad0000[0xfe0];
+    unsigned int *source;      /* 0x0FE0 */
+    char pad0FE4[0x1014 - 0xfe4];
+    unsigned int handles[4];   /* 0x1014 */
+    int pad1024;
+    unsigned int selected;     /* 0x1028 */
+} Obj_823C4DD0;
 
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+extern unsigned int fn_82535298(unsigned int *handle, unsigned int source, void *a, void *b);
+extern void fn_82536288(unsigned int *handle);
 
-void fn_823C4DD0(int param_1)
-
+void fn_823C4DD0(Obj_823C4DD0 *self)
 {
-  unsigned int uVar1;
-  unsigned int auStack_10;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x1028);
-  if (uVar1 == 0) {
-    auStack_10 = *(unsigned int *)(param_1 + 0x1014);
-  }
-  else if (uVar1 == 1) {
-    auStack_10 = *(unsigned int *)(param_1 + 0x1018);
-  }
-  else if (uVar1 < 3) {
-    auStack_10 = *(unsigned int *)(param_1 + 0x101c);
-  }
-  else {
-    if (uVar1 != 3) {
-      return;
-    }
-    auStack_10 = *(unsigned int *)(param_1 + 0x1020);
-  }
-  auStack_10 =
-       fn_82535298(&auStack_10,**(unsigned int **)(param_1 + 0xfe0),0xffffffff83296bc0,
-                         0xffffffff83296bd0);
-  fn_82536288(&auStack_10);
-  return;
-}
+    unsigned int handle;
 
+    switch (self->selected) {
+    case 0:
+        handle = self->handles[0];
+        break;
+    case 1:
+        handle = self->handles[1];
+        break;
+    case 2:
+        handle = self->handles[2];
+        break;
+    case 3:
+        handle = self->handles[3];
+        break;
+    default:
+        return;
+    }
+    handle = fn_82535298(&handle, *self->source, lbl_83296BC0, lbl_83296BD0);
+    fn_82536288(&handle);
+}

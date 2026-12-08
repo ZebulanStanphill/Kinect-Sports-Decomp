@@ -1,35 +1,43 @@
-extern int fn_82631578();
-extern int fn_82631920();
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8327F8B0;
-extern unsigned int uRam831c1cfc;
-extern unsigned int uRam8327f958;
+typedef struct Device_82545098 {
+    char pad0000[0x10];
+    unsigned __int64 dirty; /* 0x0010 */
+    char pad0018[0x291c];
+    unsigned int f2934;     /* 0x2934 */
+    char pad2938[0x10];
+    unsigned int f2948;     /* 0x2948 */
+    char pad294c[0x58c];
+    unsigned int f2ed8;     /* 0x2ed8 */
+    char pad2edc[0x38];
+    unsigned int f2f14;     /* 0x2f14 */
+} Device_82545098;
 
+extern Device_82545098 *lbl_8320A898;
+extern unsigned int lbl_831C1CE8[];
+extern unsigned int lbl_8327F940[];
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern void fn_82631920(Device_82545098 *device, unsigned int value);
+extern void fn_82631578(Device_82545098 *device, unsigned int value);
 
-void fn_82545098(void)
-
+static __forceinline void SetDirty(unsigned __int64 *p, unsigned __int64 m)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  iVar2 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2948) = *(unsigned int *)(lbl_8320A898 + 0x2948) & 0xfffffff8;
-  *(unsigned __int64 *)(iVar2 + 0x10) = *(unsigned __int64 *)(iVar2 + 0x10) | 0x40;
-  iVar2 = lbl_8320A898;
-  puVar1 = (unsigned int *)(lbl_8320A898 + 0x2934);
-  *(unsigned int *)(lbl_8320A898 + 0x2f14) = 0;
-  *(unsigned int *)(iVar2 + 0x2934) = *puVar1 & 0xfffffffd;
-  uVar3 = *(unsigned __int64 *)(iVar2 + 0x10);
-  *(unsigned __int64 *)(iVar2 + 0x10) = uVar3 | 0x800;
-  *(unsigned __int64 *)(iVar2 + 0x10) = uVar3 | 0x20800;
-  iVar2 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2ed8) = uRam831c1cfc;
-  *(unsigned __int64 *)(iVar2 + 0x10) = *(unsigned __int64 *)(iVar2 + 0x10) | 0x80000;
-  fn_82631920(lbl_8320A898,lbl_8327F8B0);
-                    /* WARNING: Subroutine does not return */
-  fn_82631578(lbl_8320A898,uRam8327f958);
+    *p |= m;
 }
 
+void fn_82545098(void)
+{
+    Device_82545098 *d;
+
+    d = lbl_8320A898;
+    d->f2948 &= ~7u;
+    SetDirty(&d->dirty, 0x40);
+    d = lbl_8320A898;
+    d->f2f14 = 0;
+    d->f2934 &= ~2u;
+    SetDirty(&d->dirty, 0x800);
+    SetDirty(&d->dirty, 0x20000);
+    d = lbl_8320A898;
+    d->f2ed8 = lbl_831C1CE8[5];
+    SetDirty(&d->dirty, 0x80000);
+    fn_82631920(lbl_8320A898, lbl_8327F940[-0x24]);
+    fn_82631578(lbl_8320A898, lbl_8327F940[6]);
+}

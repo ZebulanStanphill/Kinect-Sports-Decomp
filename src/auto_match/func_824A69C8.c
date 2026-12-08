@@ -1,65 +1,84 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Input_824A69C8 {
+    char pad00[0x44];
+    int mode;      /* 0x44 */
+    float range;   /* 0x48 */
+    int target;    /* 0x4c */
+} Input_824A69C8;
 
-extern void fn_824A7710();
-extern void fn_8265C9E0();
-extern int fn_82F53A20();
-extern unsigned int lbl_821BF828;
-extern unsigned int lbl_821BF850;
+typedef struct Base_824A69C8 {
+    void *vtable; /* 0x00 */
+    char pad04[0x3c - 0x4];
+} Base_824A69C8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Ring_824A69C8 {
+    void *first;        /* 0x00 */
+    void *end;          /* 0x04 */
+    void *begin;        /* 0x08 */
+    void *last;         /* 0x0c */
+    unsigned int count; /* 0x10 */
+} Ring_824A69C8;
 
-undefined4 * fn_824A69C8(undefined4 *param_1,int param_2)
+typedef struct Tracker_824A69C8 {
+    void *vtable;       /* 0x00 */
+    Ring_824A69C8 ring; /* 0x04 */
+    int pad18;          /* 0x18 */
+    float weight;       /* 0x1c */
+    float range;        /* 0x20 */
+    float x;            /* 0x24 */
+    float y;            /* 0x28 */
+    float z;            /* 0x2c */
+    int target;         /* 0x30 */
+    int frames;         /* 0x34 */
+    int misses;         /* 0x38 */
+    int enabled;        /* 0x3c */
+} Tracker_824A69C8;
 
+typedef struct Detector_824A69C8 {
+    Base_824A69C8 base;        /* 0x00 */
+    Tracker_824A69C8 *tracker; /* 0x3c */
+} Detector_824A69C8;
+
+extern char lbl_821BF828[];
+extern char lbl_821BF850[];
+
+extern Base_824A69C8 *fn_82F53A20(Base_824A69C8 *self, Input_824A69C8 *input);
+extern void *fn_8265C9E0(int size);
+extern void fn_824A7710(Ring_824A69C8 *ring);
+
+static __forceinline void ConstructRing(Ring_824A69C8 *ring)
 {
-  longlong lVar1;
-  undefined4 *puVar2;
-  
-  fn_82F53A20();
-  lVar1 = 0x40;
-  *param_1 = &lbl_821BF828;
-  fn_8265C9E0(0x40);
-  if (lVar1 == 0) {
-    puVar2 = (undefined4 *)0x0;
-  }
-  else {
-    puVar2 = (undefined4 *)lVar1;
-    *puVar2 = &lbl_821BF850;
-    puVar2[1] = 0;
-    puVar2[2] = 0;
-    puVar2[3] = 0;
-    puVar2[4] = 0;
-    puVar2[5] = 0;
-    fn_824A7710(puVar2 + 1);
-    puVar2[7] = 0x3f4ccccd;
-    puVar2[8] = *(undefined4 *)(param_2 + 0x48);
-    puVar2[9] = 0;
-    puVar2[10] = 0;
-    puVar2[0xb] = 0;
-    puVar2[0xc] = *(undefined4 *)(param_2 + 0x4c);
-    puVar2[7] = 0x3f19999a;
-    puVar2[0xd] = 0;
-    puVar2[0xe] = 0;
-    puVar2[0xf] = 1;
-  }
-  param_1[0xf] = puVar2;
-  return param_1;
+    ring->first = 0;
+    ring->end = 0;
+    ring->begin = 0;
+    ring->last = 0;
+    ring->count = 0;
+    fn_824A7710(ring);
+}
+
+static __forceinline Tracker_824A69C8 *ConstructTracker(Tracker_824A69C8 *tracker, Input_824A69C8 *input)
+{
+    tracker->vtable = lbl_821BF850;
+    ConstructRing(&tracker->ring);
+    tracker->weight = 0.8f;
+    tracker->range = input->range;
+    tracker->x = 0.0f;
+    tracker->y = 0.0f;
+    tracker->z = 0.0f;
+    tracker->target = input->target;
+    tracker->weight = 0.6f;
+    tracker->frames = 0;
+    tracker->misses = 0;
+    tracker->enabled = 1;
+    return tracker;
+}
+
+Detector_824A69C8 *fn_824A69C8(Detector_824A69C8 *self, Input_824A69C8 *input)
+{
+    Tracker_824A69C8 *memory;
+
+    fn_82F53A20(&self->base, input);
+    self->base.vtable = lbl_821BF828;
+    memory = (Tracker_824A69C8 *)fn_8265C9E0(0x40);
+    self->tracker = memory != 0 ? ConstructTracker(memory, input) : 0;
+    return self;
 }

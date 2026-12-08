@@ -1,55 +1,39 @@
-extern unsigned int *auStack_4c;
-extern int fn_82C2A820();
-extern int fn_82C2AC98();
-extern int fn_82C2AE18();
-extern int fn_82C2B040();
-
-
-void fn_82C2B108(int param_1,unsigned __int64 param_2,int *param_3,unsigned int *param_4,unsigned __int64 *param_5)
-
+typedef unsigned __int64 U64;
+typedef struct Rec_82C2B108 { unsigned f0; unsigned f4; U64 f8; } Rec_82C2B108;
+typedef struct Hold_82C2B108 { Rec_82C2B108 *r; } Hold_82C2B108;
+typedef struct P_82C2B108 { char pad[0x28]; U64 f28; U64 f30; U64 f38; int f40; } P_82C2B108;
+typedef struct S_82C2B108 { char pad[0x2c]; P_82C2B108 *f2c; } S_82C2B108;
+extern int fn_82C2B040(S_82C2B108 *, unsigned);
+extern int fn_82C2AE18(S_82C2B108 *, U64);
+extern int fn_82C2AC98(S_82C2B108 *, U64, Hold_82C2B108 **, int *);
+extern int fn_82C2A820(S_82C2B108 *);
+void fn_82C2B108(S_82C2B108 *s, unsigned want, int *o3, unsigned *o4, U64 *o5)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  __int64 lVar5;
-  int *piStack_50;
-  unsigned int auStack_4c;
-  
-  *param_4 = 0;
-  *param_5 = 0;
-  *param_3 = 0;
-  iVar1 = *(int *)(param_1 + 0x2c);
-  piStack_50 = (int *)0x0;
-  auStack_4c = 0;
-  iVar4 = fn_82C2B040();
-  if ((-1 < iVar4) &&
-     ((*(int *)(iVar1 + 0x40) == 0 ||
-      ((iVar4 = fn_82C2AE18(param_1,*(unsigned __int64 *)(iVar1 + 0x38)), -1 < iVar4 &&
-       (iVar4 = fn_82C2B040(param_1,param_2), -1 < iVar4)))))) {
-    lVar5 = *(__int64 *)(iVar1 + 0x28);
-    iVar4 = fn_82C2AC98(param_1,lVar5,&piStack_50,&auStack_4c);
-    piVar3 = piStack_50;
-    if (-1 < iVar4) {
-      if ((lVar5 != *(__int64 *)(*piStack_50 + 8)) || (iVar4 = fn_82C2A820(param_1), -1 < iVar4))
-      {
-        iVar4 = *piVar3;
-        uVar2 = *(unsigned int *)(iVar4 + 4);
-        lVar5 = *(__int64 *)(iVar4 + 8);
-        if (((unsigned __int64)uVar2 - *(__int64 *)(iVar1 + 0x28)) + lVar5 < (param_2 & 0xffffffff)) {
-          *param_4 = ((int)lVar5 - (int)*(__int64 *)(iVar1 + 0x28)) + uVar2;
+  P_82C2B108 *p;
+  Hold_82C2B108 *h;
+  Hold_82C2B108 *hh;
+  int a4;
+  Rec_82C2B108 *r;
+  *o5 = 0;
+  p = s->f2c;
+  *o3 = 0;
+  *o4 = 0;
+  a4 = 0;
+  h = 0;
+  if (fn_82C2B040(s, want) >= 0) {
+    if (p->f40 == 0 || (fn_82C2AE18(s, p->f38) >= 0 && fn_82C2B040(s, want) >= 0)) {
+      if (fn_82C2AC98(s, p->f28, &h, &a4) >= 0) {
+        hh = h;
+        if (p->f28 != hh->r->f8 || fn_82C2A820(s) >= 0) {
+          r = hh->r;
+          if ((r->f4 - p->f28) + r->f8 >= (U64)want) *o4 = want;
+          else *o4 = ((unsigned)r->f8 - (unsigned)p->f28) + r->f4;
+          r = hh->r;
+          *o3 = ((unsigned)p->f28 - (unsigned)r->f8) + r->f0;
+          *o5 = p->f28;
+          p->f28 = (U64)*o4 + p->f28;
         }
-        else {
-          *param_4 = (unsigned int)param_2;
-        }
-        piVar3 = (int *)*piVar3;
-        *param_3 = ((int)*(unsigned __int64 *)(iVar1 + 0x28) - (int)*(unsigned __int64 *)(piVar3 + 2)) + *piVar3
-        ;
-        *param_5 = *(unsigned __int64 *)(iVar1 + 0x28);
-        *(unsigned __int64 *)(iVar1 + 0x28) = (unsigned __int64)*param_4 + *(__int64 *)(iVar1 + 0x28);
       }
     }
   }
-  return;
 }
-

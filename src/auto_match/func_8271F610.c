@@ -1,124 +1,136 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Name_8271F610 {
+    int a;
+    int b;
+    int refcount; /* 0x08 */
+} Name_8271F610;
 
-extern int fn_82681728();
-extern void fn_826826A8();
-extern void fn_82683270();
-extern void fn_826944C8();
-extern int fn_82695520();
-extern int fn_82695DA0();
-extern void fn_82696330();
-extern int fn_82696958();
-extern unsigned char fn_82720748();
+typedef struct Elem_8271F610 {
+    unsigned char type;  /* 0x00 */
+    Name_8271F610 *name; /* 0x04 */
+    int number;          /* 0x08 */
+    int w;
+} Elem_8271F610;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Stack_8271F610 {
+    Elem_8271F610 *cur;  /* 0x00 */
+    Elem_8271F610 *base; /* 0x04 */
+    Elem_8271F610 *end;  /* 0x08 */
+    int pad[2];          /* 0x0c */
+    int count;           /* 0x14 */
+} Stack_8271F610;
 
-void fn_8271F610(void *param_1,ulonglong param_2,ulonglong param_3)
+typedef struct Env_8271F610 Env_8271F610;
+typedef struct Object_8271F610 Object_8271F610;
 
+typedef struct ObjectVt_8271F610 {
+    void *pad0[11];
+    unsigned char (*GetMember)(Object_8271F610 *self, Env_8271F610 *env, void *name,
+                               Elem_8271F610 *out); /* 0x2c */
+} ObjectVt_8271F610;
+
+struct Object_8271F610 {
+    ObjectVt_8271F610 *vt; /* 0x00 */
+};
+
+typedef struct Global_8271F610 {
+    char pad0[0x10];
+    Object_8271F610 object; /* 0x10 */
+} Global_8271F610;
+
+typedef struct Ctx_8271F610 {
+    char pad0[0x5c];
+    char focusName[4]; /* 0x5c */
+    char pad60[0x254 - 0x60];
+    char names[0x4c];        /* 0x254 */
+    Global_8271F610 *global; /* 0x2a0 */
+} Ctx_8271F610;
+
+struct Env_8271F610 {
+    Ctx_8271F610 *ctx; /* 0x00 */
+};
+
+typedef struct Obj_8271F610 {
+    char pad0[8];
+    Stack_8271F610 stack; /* 0x08 */
+    char pad1[0x58];
+    Env_8271F610 env; /* 0x78 */
+} Obj_8271F610;
+
+extern void fn_82681728(Name_8271F610 **out, void *table, const char *name);
+extern void fn_826826A8(Stack_8271F610 *s);
+extern void fn_82683270(Stack_8271F610 *s, int count);
+extern void fn_826944C8(Name_8271F610 *n);
+extern Elem_8271F610 *fn_82695520(Elem_8271F610 *dst, void *character);
+extern void fn_82695DA0(Elem_8271F610 *dst, const Elem_8271F610 *src);
+extern void fn_82696330(Elem_8271F610 *value);
+extern char *fn_82696958(Elem_8271F610 *value, Obj_8271F610 *self);
+extern void fn_82720748(Obj_8271F610 *o, void *target, Name_8271F610 **name, int a, int b);
+
+static __forceinline Elem_8271F610 *Push_8271F610(Stack_8271F610 *s)
 {
-  undefined1 *puVar1;
-  int iVar2;
-  char cVar5;
-  int iVar4;
-  undefined8 uVar3;
-  longlong lVar6;
-  uint uVar7;
-  void *pvVar8;
-  uint *puVar9;
-  int aiStack_70 [4];
-  undefined1 auStack_60 [16];
-  undefined1 auStack_50 [16];
-  
-  pvVar8 = (void *)0x0;
-  auStack_60[0] = 0;
-  iVar4 = *(int *)(*(int *)((int)param_1 + 0x78) + 0x2a0);
-  cVar5 = (**(code **)(*(int *)(iVar4 + 0x10) + 0x2c))
-                    (iVar4 + 0x10,(uint *)((int)param_1 + 0x78),*(int *)((int)param_1 + 0x78) + 0x5c
-                     ,auStack_60);
-  if (cVar5 != '\0') {
-    iVar4 = fn_82696958(auStack_60,param_1);
-    if (iVar4 != 0) {
-      pvVar8 = (void *)(iVar4 + 0x10);
+    Elem_8271F610 *cur = s->cur + 1;
+
+    s->cur = cur;
+    if (cur >= s->end) {
+        fn_826826A8(s);
     }
-    if (pvVar8 != (void *)0x0) {
-      if ((param_3 & 0xffffffff) == 0) {
-        uVar7 = *(int *)((int)param_1 + 8) + 0x10;
-        *(uint *)((int)param_1 + 8) = uVar7;
-        if (*(uint *)((int)param_1 + 0x10) <= uVar7) {
-          fn_826826A8((undefined4 *)((int)param_1 + 8));
+    return s->cur;
+}
+
+static __forceinline void PushCharacter_8271F610(Obj_8271F610 *self, void *character)
+{
+    Elem_8271F610 *cur;
+
+    if (character != 0) {
+        Elem_8271F610 argument;
+        Elem_8271F610 *pushed = fn_82695520(&argument, character);
+
+        cur = Push_8271F610(&self->stack);
+        if (cur != 0) {
+            fn_82695DA0(cur, pushed);
         }
-        puVar1 = *(undefined1 **)((int)param_1 + 8);
-        if (puVar1 != (undefined1 *)0x0) {
-          *puVar1 = 1;
+        fn_82696330(&argument);
+    } else {
+        cur = Push_8271F610(&self->stack);
+        if (cur != 0) {
+            cur->type = 1;
         }
-      }
-      else {
-        uVar3 = fn_82695520(auStack_50,param_3);
-        uVar7 = *(int *)((int)param_1 + 8) + 0x10;
-        *(uint *)((int)param_1 + 8) = uVar7;
-        if (*(uint *)((int)param_1 + 0x10) <= uVar7) {
-          fn_826826A8((int *)((int)param_1 + 8));
-        }
-        iVar4 = *(int *)((int)param_1 + 8);
-        if (iVar4 != 0) {
-          fn_82695DA0(iVar4,uVar3);
-        }
-        fn_82696330(auStack_50);
-      }
-      puVar9 = (uint *)((int)param_1 + 8);
-      if ((param_2 & 0xffffffff) == 0) {
-        uVar7 = *puVar9;
-        *puVar9 = uVar7 + 0x10;
-        if (*(uint *)((int)param_1 + 0x10) <= uVar7 + 0x10) {
-          fn_826826A8(puVar9);
-        }
-        if ((undefined1 *)*puVar9 != (undefined1 *)0x0) {
-          *(undefined1 *)*puVar9 = 1;
-        }
-      }
-      else {
-        uVar3 = fn_82695520(auStack_50,param_2);
-        uVar7 = *puVar9;
-        *puVar9 = uVar7 + 0x10;
-        if (*(uint *)((int)param_1 + 0x10) <= uVar7 + 0x10) {
-          fn_826826A8(puVar9);
-        }
-        if (*puVar9 != 0) {
-          fn_82695DA0(*puVar9,uVar3);
-        }
-        fn_82696330(auStack_50);
-      }
-      iVar4 = *(int *)((int)param_1 + 0xc);
-      uVar7 = *puVar9;
-      iVar2 = *(int *)((int)param_1 + 0x1c);
-      fn_82681728(aiStack_70,(ulonglong)*(uint *)((int)param_1 + 0x78) + 0x254,0xffffffff8200ec78);
-      fn_82720748(param_1,pvVar8,aiStack_70,2,((int)(uVar7 - iVar4) >> 4) + iVar2 * 0x20 + -0x20);
-      lVar6 = (ulonglong)*(uint *)(aiStack_70[0] + 8) - 1;
-      *(int *)(aiStack_70[0] + 8) = (int)lVar6;
-      if (lVar6 == 0) {
-        fn_826944C8(aiStack_70[0]);
-      }
-      fn_82683270(puVar9,2);
     }
-  }
-  fn_82696330(auStack_60);
-  return;
+}
+
+void fn_8271F610(Obj_8271F610 *self, void *oldFocus, void *newFocus)
+{
+    Elem_8271F610 listener;
+    Name_8271F610 *event;
+    char *object;
+    void *target;
+    int idx;
+    Global_8271F610 *global;
+
+    target = 0;
+    listener.type = 0;
+    global = self->env.ctx->global;
+    if (global->object.vt->GetMember(&global->object, &self->env, self->env.ctx->focusName, &listener)) {
+        object = fn_82696958(&listener, self);
+        target = object != 0 ? object + 0x10 : 0;
+        if (target != 0) {
+            PushCharacter_8271F610(self, newFocus);
+            PushCharacter_8271F610(self, oldFocus);
+            {
+                Stack_8271F610 *s = &self->stack;
+
+                idx = (int)(s->cur - s->base) + s->count * 32 - 32;
+            }
+            fn_82681728(&event, self->env.ctx->names, "onSetFocus");
+            fn_82720748(self, target, &event, 2, idx);
+            {
+                Name_8271F610 *n = event;
+                if (--n->refcount == 0) {
+                    fn_826944C8(n);
+                }
+            }
+            fn_82683270(&self->stack, 2);
+        }
+    }
+    fn_82696330(&listener);
 }

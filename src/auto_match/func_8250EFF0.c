@@ -1,93 +1,121 @@
-#include "xdk/vectorintrinsics.h"
+/* Builds a shape descriptor for a resource: looks the resource up (fn_8251F720), measures it
+   with a temporary bounds object (fn_827FA000 / fn_827FA140), and stores the scale, the
+   length of the scaled centre and its direction; releases the resource reference afterwards. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern void fn_827FA000();
-extern float fn_827FA140();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-__vector4 fn_8250EFF0(unsigned int r3, unsigned int r4, unsigned int r5)
+extern const float lbl_821CA45C[2];
+void *memset(void *, int, unsigned int);
+
+typedef struct Bounds_8250EFF0 {
+    char pad0[0xc8];
+    float centerX;               /* 0xc8 */
+    float centerY;               /* 0xcc */
+    float centerZ;               /* 0xd0 */
+    char padD4[0x100 - 0xd4];
+} Bounds_8250EFF0;
+
+typedef struct Shape_8250EFF0 {
+    float direction[4];          /* 0x00 */
+    float length;                /* 0x10 */
+    float scale;                 /* 0x14 */
+    unsigned int id;             /* 0x18 */
+    unsigned int kind;           /* 0x1c */
+} Shape_8250EFF0;
+
+extern void *fn_8251F720(unsigned int *id, int flags);
+extern void fn_827FA000(Bounds_8250EFF0 *bounds, void *resource);
+extern float fn_827FA140(Bounds_8250EFF0 *bounds);
+extern void fn_8251FA58(void *resource);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[400];
-    unsigned int r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f1;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    r11 = 0;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r10 = r4;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r11);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r29 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)(((char *)(r3) + (16))) = (float)(f0);
-    *(float *)(((char *)(r3) + (20))) = (float)(f0);
-    r3 = r10;
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_8251F720(r3, r4);
-    r30 = r3;
-    r3 = ((unsigned int)stack) + (112);
-    r4 = r30;
-    fn_827FA000(r3, r4);
-    r3 = ((unsigned int)stack) + (112);
-    f1 = fn_827FA140(r3);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = ((unsigned int)stack) + (80);
-    *(float *)(((char *)(r31) + (20))) = (float)(f1);
-    r11 = (unsigned int)&lbl_821CA45C;
-    v0 = __vspltisw(0x1);
-    r9 = ((unsigned int)stack) + (316);
-    v8 = __vspltisw(0x0);
-    r8 = ((unsigned int)stack) + (312);
-    r7 = ((unsigned int)stack) + (320);
-    v0 = __vcfsx(v0, 0x1);
-    r6 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f0 / f1);
-    *(float *)((stack + (80))) = (float)(f0);
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v13 = __lvlx((const void *)(r7), (int)(0));
-    v10 = __lvlx((const void *)(r29), (int)(0));
-    v13 = __vrlimi(v13, v10, 0x4, 3);
-    v11 = __vrlimi(v11, v13, 0x3, 2);
-    v12 = __vspltw(v12, 0x0);
-    v2 = __vmulfp(v11, v12);
-    v1 = __vmsum3fp(v2, v2);
-    v13 = __vrsqrtefp(v1);
-    v12 = __vrsqrtefp(v1);
-    v4 = __vcmpeqfp(v1, v8);
-    v5 = __vcmpeqfp(v1, v8);
-    v9 = __vmulfp(v1, v0);
-    v7 = __vmulfp(v1, v0);
-    v8 = __vmulfp(v13, v13);
-    v6 = __vmulfp(v12, v12);
-    v3 = __vnmsubfp(v9, v8, v0);
-    v0 = __vnmsubfp(v7, v6, v0);
-    v13 = __vmaddfp(v13, v3, v13);
-    v0 = __vmaddfp(v12, v0, v12);
-    v13 = __vmulfp(v1, v13);
-    v0 = __vmulfp(v2, v0);
-    v12 = __vsel(v13, v1, v4);
-    v13 = __vsel(v0, v1, v5);
-    *(__vector4 *)(r6) = v12;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)(((char *)(r31) + (16))) = (float)(f0);
-    *(__vector4 *)(r31) = v13;
-    if (((r30) == (0))) goto L_8250F124;
-    r3 = r30;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_8250F124:
-    r3 = r31;
-    return v1;
+static __forceinline __vector4 Replicate(float value)
+{
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+Shape_8250EFF0 *fn_8250EFF0(Shape_8250EFF0 *shape, unsigned int *id, unsigned int *kind)
+{
+    void *resource;
+    Bounds_8250EFF0 bounds;
+    __vector4 center, length;
+
+    memset(shape->direction, 0, sizeof(shape->direction));
+    shape->length = 0.0f;
+    shape->scale = 0.0f;
+    shape->id = *id;
+    shape->kind = *kind;
+    resource = fn_8251F720(id, 0);
+    fn_827FA000(&bounds, resource);
+    shape->scale = fn_827FA140(&bounds);
+    center = VectorSet(bounds.centerX, bounds.centerY, bounds.centerZ, 0.0f);
+    center = __vmulfp(center, Replicate(lbl_821CA45C[1] / shape->scale));
+    length = Length3(center);
+    shape->length = length.vector4_f32[0];
+    *(__vector4 *)shape->direction = Normalize3(center);
+    if (resource != 0) {
+        fn_8251FA58(resource);
+    }
+    return shape;
 }

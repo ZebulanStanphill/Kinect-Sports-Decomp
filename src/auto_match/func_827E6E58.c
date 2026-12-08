@@ -1,35 +1,58 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern int fn_827D50B8();
 extern int fn_827D50C0();
 extern int fn_827D9DD8();
 
 
-unsigned __int64 fn_827E6E58(int param_1,int param_2)
+typedef struct { char p0[8]; int f8; char pc[8]; int f14; char p18[0x1c]; int f34; int f38; int f3c; } A_827E6E58;
+typedef struct { char p[0x20]; int f20; } B_827E6E58;
 
+int fn_827E6E58(A_827E6E58 *a, B_827E6E58 *b)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  
-  if (*(int *)(param_2 + 0x20) == 0) {
-    if (*(int *)(param_1 + 0x34) <= *(int *)(param_1 + 0x3c)) {
-      fn_827D9DD8(*(unsigned int *)(param_1 + 8));
-      iVar2 = fn_827D50B8(*(unsigned int *)(param_1 + 0x14));
-      if ((iVar2 != 0x3e5) &&
-         (iVar2 = fn_827D50B8(*(unsigned int *)(param_1 + 0x14)), iVar2 != 0x3e4)) {
-        uVar1 = fn_827D50B8(*(unsigned int *)(param_1 + 0x14));
-        return uVar1;
+  int n;
+  if (b->f20 == 0) {
+    if (a->f3c >= a->f34) {
+      fn_827D9DD8(a->f8);
+      if (fn_827D50B8(a->f14) != 0x3e5 && fn_827D50B8(a->f14) != 0x3e4) {
+        return fn_827D50B8(a->f14);
       }
       return 0;
     }
   }
   else {
-    fn_827D50C0(*(unsigned int *)(param_1 + 0x14));
-    iVar2 = (*(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x38)) + *(int *)(param_1 + 0x3c);
-    *(int *)(param_1 + 0x3c) = iVar2;
-    if (*(int *)(param_1 + 0x34) <= iVar2) {
-      fn_827D9DD8(*(unsigned int *)(param_1 + 8));
-      return (unsigned __int64)*(unsigned int *)(param_2 + 0x20);
+    fn_827D50C0(a->f14);
+    n = (a->f34 - a->f38) + a->f3c;
+    a->f3c = n;
+    if (n >= a->f34) {
+      fn_827D9DD8(a->f8);
+      return b->f20;
     }
   }
   return 0x3e5;
 }
-

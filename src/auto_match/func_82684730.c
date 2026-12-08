@@ -1,179 +1,168 @@
-#include "xdk/vectorintrinsics.h"
+/* Scaleform image creator: builds an image-info object for a create request, either from an
+   existing image (type 1), from a file loaded through the file opener (type 2), or empty. When
+   textures are wanted, the image is first uploaded through the render config's renderer. */
+typedef struct Image_82684730 {
+    void *vtable;         /* 0x0 */
+    int refCount;         /* 0x4 */
+    char data[4];         /* 0x8 */
+    unsigned int width;   /* 0xc */
+    unsigned int height;  /* 0x10 */
+} Image_82684730;
 
-extern void fn_82670230();
-extern int fn_8267B890();
-extern void fn_8267C498();
-extern void fn_8267C4F0();
-extern int fn_82684338();
-extern void fn_826895E8();
-extern void fn_82689650();
-extern int fn_826896B8();
-extern unsigned int lbl_831E7E64[];
+typedef struct Texture_82684730 Texture_82684730;
+typedef struct {
+    void *f0;
+    void *f4;
+    unsigned char (*InitTexture)(Texture_82684730 *self, void *image, int flags);
+} TextureVt_82684730;
+struct Texture_82684730 {
+    TextureVt_82684730 *vt;
+};
 
-void fn_82684730(unsigned int r3, unsigned int r4)
+typedef struct Renderer_82684730 Renderer_82684730;
+typedef struct {
+    void *f0;
+    void *f4;
+    Texture_82684730 *(*CreateTexture)(Renderer_82684730 *self);
+} RendererVt_82684730;
+struct Renderer_82684730 {
+    RendererVt_82684730 *vt;
+};
+
+typedef struct RenderConfig_82684730 {
+    char pad0[0xc];
+    Renderer_82684730 *renderer; /* 0xc */
+    char pad10[0x1c - 0x10];
+    unsigned int flags; /* 0x1c */
+} RenderConfig_82684730;
+
+typedef struct FileOpener_82684730 FileOpener_82684730;
+typedef struct {
+    void *f0;
+    void *(*OpenFile)(FileOpener_82684730 *self, const char *url, int flags, int mode);
+} FileOpenerVt_82684730;
+struct FileOpener_82684730 {
+    FileOpenerVt_82684730 *vt;
+};
+
+typedef struct Source_82684730 {
+    char pad0[0x8];
+    int format;            /* 0x8 */
+    char padc[0x10 - 0xc];
+    unsigned int url;      /* 0x10 */
+    unsigned short width;  /* 0x14 */
+    unsigned short height; /* 0x16 */
+} Source_82684730;
+
+typedef struct CreateInfo_82684730 {
+    int type;                          /* 0x0 */
+    int use;                           /* 0x4 */
+    char pad8[0x10 - 0x8];
+    void *source;                      /* 0x10 */
+    FileOpener_82684730 *fileOpener;   /* 0x14 */
+    RenderConfig_82684730 *renderConfig; /* 0x18 */
+    int arg1c;                         /* 0x1c */
+    int arg20;                         /* 0x20 */
+    int arg24;                         /* 0x24 */
+    void *heap;                        /* 0x28 */
+    unsigned char keepData;            /* 0x2c */
+} CreateInfo_82684730;
+
+typedef struct Creator_82684730 {
+    char pad0[0xc];
+    unsigned char keepImage; /* 0xc */
+} Creator_82684730;
+
+extern void *lbl_831E7E64;
+
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void *fn_826895E8(void *self, int width, int height);
+extern void *fn_82689650(void *self, Image_82684730 *image, unsigned int width, unsigned int height, int keepData);
+extern void *fn_826896B8(void *self, Texture_82684730 *texture, unsigned int width, unsigned int height);
+extern Image_82684730 *fn_82684338(void *file, int format, int use, int arg1c, int arg20, int arg24, void *heap);
+extern void fn_8267C4F0(void *file);
+extern void fn_8267C498(Image_82684730 *image);
+extern void fn_82670230(Texture_82684730 *texture);
+
+void *fn_82684730(Creator_82684730 *self, CreateInfo_82684730 *info)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    void *heap = info->heap ? info->heap : lbl_831E7E64;
+    Image_82684730 *image;
+    unsigned int width;
+    unsigned int height;
+    void *mem;
+    void *result;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
-    r27 = r3;
-    r31 = r4;
-    if (((r11) == (0))) goto L_82684758;
-    r26 = r11;
-    goto L_82684760;
-L_82684758:
-    r11 = (unsigned int)&lbl_831E7E64;
-    r26 = (unsigned int)(*(const unsigned int *)((&lbl_831E7E64)));
-L_82684760:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (1))) goto L_8268481C;
-    if (((r11) == (2))) goto L_8268479C;
-    r5 = 0;
-    r4 = 36;
-    r3 = r26;
-    r3 = (unsigned int)fn_8267B890(r3, r4);
-    if (((r3) == (0))) goto L_8268498C;
-    r5 = 0;
-    r4 = 0;
-    fn_826895E8(r3, r4, r5);
-    goto L_82684990;
-L_8268479C:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r6 = 438;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r5 = 33;
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (r11 & 0xFFFFFFFCu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r4 = r11 + (8);
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    if (((r30) == (0))) goto L_8268498C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = r30;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r3 = (unsigned int)fn_82684338(r3, r4, r5);
-    r28 = r3;
-    r3 = r30;
-    if (((r28) != (0))) goto L_82684808;
-    fn_8267C4F0(r3);
-    goto L_8268498C;
-L_82684808:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r30 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (20))));
-    r29 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (22))));
-    fn_8267C4F0(r3);
-    goto L_82684840;
-L_8268481C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    if (((r11) == (0))) goto L_82684834;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-L_82684834:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r28 = r11;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-L_82684840:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r27) + (12))));
-    if (((r11) == (0))) goto L_82684894;
-L_8268484C:
-    r5 = 0;
-    r4 = 36;
-    r3 = r26;
-    r3 = (unsigned int)fn_8267B890(r3, r4);
-    if (((r3) == (0))) goto L_8268487C;
-    r7 = 0;
-L_82684868:
-    r6 = r29;
-    r5 = r30;
-    r4 = r28;
-    fn_82689650(r3, r4, r5, r6, r7);
-    goto L_82684880;
-L_8268487C:
-    r3 = 0;
-L_82684880:
-    r31 = r3;
-L_82684884:
-    r3 = r28;
-    fn_8267C498(r3);
-    r3 = r31;
-    goto L_82684990;
-L_82684894:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    if (((r11) == (0))) goto L_82684984;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r3) == (0))) goto L_82684984;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    r10 = (r11 & 0x00010000u);
-    if (((r10) != (0))) goto L_8268484C;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (44))));
-    if (((r10) == (0))) goto L_826848EC;
-    r11 = (r11 & 0x00100000u);
-    if (((r11) != (0))) goto L_826848EC;
-    r5 = 0;
-    r4 = 36;
-    r3 = r26;
-    r3 = (unsigned int)fn_8267B890(r3, r4);
-    if (((r3) == (0))) goto L_8268487C;
-    r7 = 1;
-    goto L_82684868;
-L_826848EC:
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((r31) == (0))) goto L_8268497C;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r28 + (8);
-    r5 = 1;
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82684974;
-    r5 = 0;
-    r4 = 36;
-    r3 = r26;
-    r3 = (unsigned int)fn_8267B890(r3, r4);
-    if (((r3) == (0))) goto L_82684958;
-    r6 = r29;
-    r5 = r30;
-    r4 = r31;
-    r3 = (unsigned int)fn_826896B8(r3, r4, r5);
-    r30 = r3;
-    goto L_8268495C;
-L_82684958:
-    r30 = 0;
-L_8268495C:
-    r3 = r31;
-    fn_82670230(r3);
-    r3 = r28;
-    fn_8267C498(r3);
-    r3 = r30;
-    goto L_82684990;
-L_82684974:
-    r3 = r31;
-    fn_82670230(r3);
-L_8268497C:
-    r31 = 0;
-    goto L_82684884;
-L_82684984:
-    r3 = r28;
-    fn_8267C498(r3);
-L_8268498C:
-    r3 = 0;
-L_82684990:
-    return;
+    switch (info->type) {
+    case 1:
+            image = (Image_82684730 *)info->source;
+            if (image != 0) {
+                image->refCount++;
+            }
+            width = image->width;
+            height = image->height;
+        break;
+    default:
+            mem = fn_8267B890(heap, 0x24, 0);
+            if (mem != 0) {
+                return fn_826895E8(mem, 0, 0);
+            }
+            return 0;
+    
+    case 2: {
+            Source_82684730 *source = (Source_82684730 *)info->source;
+            void *file = info->fileOpener->vt->OpenFile(info->fileOpener, (const char *)(source->url & ~3) + 8,
+                                                        0x21, 0x1b6);
+            if (file == 0) {
+                return 0;
+            }
+            image = fn_82684338(file, ((Source_82684730 *)info->source)->format, info->use, info->arg1c,
+                                info->arg20, info->arg24, info->heap);
+            if (image == 0) {
+                fn_8267C4F0(file);
+                return 0;
+            }
+            width = ((Source_82684730 *)info->source)->width;
+            height = ((Source_82684730 *)info->source)->height;
+            fn_8267C4F0(file);
+        break;
+    }
+    }
+
+    if (self->keepImage != 0) {
+    create:
+        mem = fn_8267B890(heap, 0x24, 0);
+        result = mem ? fn_82689650(mem, image, width, height, 0) : 0;
+    } else {
+        RenderConfig_82684730 *config = info->renderConfig;
+        Renderer_82684730 *renderer;
+        Texture_82684730 *texture;
+
+        if (config == 0 || (renderer = config->renderer) == 0) {
+            fn_8267C498(image);
+            return 0;
+        }
+        if ((config->flags & 0x10000) != 0) {
+            goto create;
+        }
+        if (info->keepData != 0 && (config->flags & 0x100000) == 0) {
+            mem = fn_8267B890(heap, 0x24, 0);
+            result = mem ? fn_82689650(mem, image, width, height, 1) : 0;
+        } else {
+            texture = renderer->vt->CreateTexture(renderer);
+            if (texture != 0) {
+                if (texture->vt->InitTexture(texture, image->data, 1)) {
+                    mem = fn_8267B890(heap, 0x24, 0);
+                    result = mem ? fn_826896B8(mem, texture, width, height) : 0;
+                    fn_82670230(texture);
+                    fn_8267C498(image);
+                    return result;
+                }
+                fn_82670230(texture);
+            }
+            result = 0;
+        }
+    }
+    fn_8267C498(image);
+    return result;
 }

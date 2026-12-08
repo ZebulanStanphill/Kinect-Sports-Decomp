@@ -1,44 +1,53 @@
-extern int fn_8289EEE0();
-extern int fn_828A31C0();
-extern int fn_828AECC0();
-extern int fn_828B0488();
-extern int fn_828B0528();
-extern int fn_828B1468();
-extern int fn_82A4AAA8();
+typedef struct Object_828D8EF8 Object_828D8EF8;
 
+typedef struct ObjectVtbl_828D8EF8 {
+    void (*destroy)(Object_828D8EF8 *object, int flags); /* 0x00 */
+    void *slot04;                                         /* 0x04 */
+    void *slot08;                                         /* 0x08 */
+    Object_828D8EF8 *(*create)(Object_828D8EF8 *object);  /* 0x0c */
+} ObjectVtbl_828D8EF8;
 
-void fn_828D8EF8(int param_1)
+struct Object_828D8EF8 {
+    ObjectVtbl_828D8EF8 *vtable; /* 0x00 */
+};
 
+typedef struct Request_828D8EF8 {
+    char pad00[0x14];
+    void *session; /* 0x14 */
+} Request_828D8EF8;
+
+extern unsigned char fn_828B0528(void *session);
+extern void fn_828B1468(Request_828D8EF8 *request, int state);
+extern unsigned int fn_828B0488(Request_828D8EF8 *request);
+extern Object_828D8EF8 *fn_8289EEE0(void *session);
+extern void fn_828A31C0(void *session, Object_828D8EF8 *source, unsigned int id);
+extern int fn_82A4AAA8(void);
+extern void fn_828AECC0(Object_828D8EF8 *object, int mode);
+
+void fn_828D8EF8(Request_828D8EF8 *request)
 {
-  char cVar5;
-  unsigned __int64 uVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  
-  cVar5 = fn_828B0528(*(unsigned int *)(param_1 + 0x14));
-  if (cVar5 == '\0') {
-    fn_828B1468(param_1,7);
-  }
-  else {
-    uVar1 = fn_828B0488(param_1);
-    if ((uVar1 & 0xffffffff) == 0) {
-      fn_828B1468(param_1,7);
-    }
-    else {
-      piVar2 = (int *)fn_8289EEE0(*(unsigned int *)(param_1 + 0x14));
-      fn_828A31C0(*(unsigned int *)(param_1 + 0x14),piVar2,uVar1);
-      puVar3 = (unsigned int *)(**(int (***)())(*piVar2 + 0xc))(piVar2);
-      iVar4 = fn_82A4AAA8();
-      if (iVar4 != 2) {
-        fn_828AECC0(puVar3,2);
-      }
-      if (puVar3 != (unsigned int *)0x0) {
-        (**(int (***)())*puVar3)(puVar3,1);
-      }
-      fn_828B1468(param_1,2);
-    }
-  }
-  return;
-}
+    Request_828D8EF8 *self = request;
+    unsigned int id;
+    Object_828D8EF8 *source;
+    Object_828D8EF8 *object;
 
+    if (fn_828B0528(self->session) == 0) {
+        fn_828B1468(self, 7);
+        return;
+    }
+    id = fn_828B0488(self);
+    if (id == 0) {
+        fn_828B1468(self, 7);
+        return;
+    }
+    source = fn_8289EEE0(self->session);
+    fn_828A31C0(self->session, source, id);
+    object = source->vtable->create(source);
+    if (fn_82A4AAA8() != 2) {
+        fn_828AECC0(object, 2);
+    }
+    if (object != 0) {
+        object->vtable->destroy(object, 1);
+    }
+    fn_828B1468(self, 2);
+}

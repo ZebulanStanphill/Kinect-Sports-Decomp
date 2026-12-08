@@ -1,72 +1,52 @@
-extern int fn_82F65FE0();
+typedef struct Table_82631D78 {
+    unsigned int count;     /* 0x00 */
+    unsigned int items[1];  /* 0x04 */
+} Table_82631D78;
 
+extern void fn_82F65FE0(void *base, unsigned int count, unsigned int size,
+                        int (*compare)(const void *, const void *));
+void *memset(void *dst, int value, unsigned int size);
+extern int fn_82631E68(const void *a, const void *b);
 
-unsigned __int64 fn_82631D78(unsigned int *param_1,char param_2)
-
+int fn_82631D78(Table_82631D78 *table, unsigned char keep)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned char abStack_40 [64];
-  
-  if (param_2 == '\0') {
-    fn_82F65FE0(param_1 + 1,*param_1,4,0xffffffff82631e68);
-  }
-  uVar2 = 1;
-  uVar9 = 0;
-  uVar3 = 0;
-  abStack_40[0] = 0xff;
-  abStack_40[1] = 0xff;
-  abStack_40[2] = 0xff;
-  abStack_40[3] = 0xff;
-  abStack_40[4] = 0xff;
-  abStack_40[5] = 0xff;
-  abStack_40[6] = 0xff;
-  abStack_40[7] = 0xff;
-  uVar4 = 0;
-  abStack_40[8] = 0xff;
-  abStack_40[9] = 0xff;
-  abStack_40[10] = 0xff;
-  abStack_40[0xb] = 0xff;
-  abStack_40[0xc] = 0xff;
-  abStack_40[0xd] = 0xff;
-  abStack_40[0xe] = 0xff;
-  abStack_40[0xf] = 0xff;
-  uVar5 = 0;
-  puVar6 = param_1;
-  if (*param_1 != 0) {
-    do {
-      uVar1 = puVar6[1];
-      uVar8 = uVar1 >> 0x14 & 0xf;
-      uVar7 = (unsigned int)abStack_40[uVar8];
-      if (uVar7 == 0xff) {
-        uVar7 = uVar8;
-        if (param_2 == '\0') {
-          uVar7 = uVar9;
-          uVar9 = uVar9 + 1;
-        }
-        abStack_40[uVar8] = (unsigned char)uVar7;
-        if (uVar8 < 0x10) {
-          uVar3 = 1 << uVar8 | uVar3;
-        }
-        if (uVar7 < 0x10) {
-          uVar4 = 1 << (uVar7 & 0x3f) | uVar4;
-        }
-      }
-      uVar5 = uVar5 + 1;
-      puVar6[1] = (uVar7 & 0xf) << 0x10 | uVar1 & 0xfff0ffff;
-      puVar6 = puVar6 + 1;
-    } while (uVar5 < *param_1);
-  }
-  if ((param_2 == '\0') && (uVar3 != uVar4)) {
-    uVar2 = 0;
-  }
-  return uVar2;
-}
+    unsigned char map[16];
+    int result;
+    unsigned int next;
+    unsigned int usedOld;
+    unsigned int usedNew;
+    unsigned int i;
+    unsigned int item;
+    unsigned int old;
+    unsigned int slot;
 
+    if (keep == 0) {
+        fn_82F65FE0(table->items, table->count, 4, fn_82631E68);
+    }
+    next = 0;
+    memset(map, 0xff, sizeof(map));
+    usedOld = 0;
+    usedNew = 0;
+    for (i = 0; i < table->count; i++) {
+        item = table->items[i];
+        old = (item >> 20) & 0xf;
+        slot = map[old];
+        if (slot == 0xff) {
+            if (keep != 0) {
+                slot = old;
+            } else {
+                slot = next;
+                next++;
+            }
+            map[old] = (unsigned char)slot;
+            if (old < 16) {
+                usedOld |= 1 << old;
+            }
+            if (slot < 16) {
+                usedNew |= 1 << slot;
+            }
+        }
+        table->items[i] = (item & 0xfff0ffff) | ((slot & 0xf) << 16);
+    }
+    return keep != 0 || usedOld == usedNew;
+}

@@ -1,67 +1,50 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_827AFDE0();
+typedef struct { unsigned int start; unsigned int len; int f8; unsigned int fc; unsigned int f10; char pad[0x28 - 0x14]; } Ent_827AFEE8;
+typedef struct { Ent_827AFEE8 *items; unsigned int count; int f8; int fc; int f10; int f14; char f18; char f19; } List_827AFEE8;
+typedef struct { unsigned int start; unsigned int len; } Range_827AFEE8;
+extern void fn_827AFDE0(List_827AFEE8 *, Range_827AFEE8 *);
 
-
-void fn_827AFEE8(int *param_1,unsigned int *param_2)
-
+void fn_827AFEE8(List_827AFEE8 *l, Range_827AFEE8 *r)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  
-  uVar8 = (unsigned __int64)(unsigned int)param_1[1];
-  bVar2 = false;
-  uVar3 = param_2[1] + *param_2;
-  if (uVar8 != 0) {
-    iVar10 = 0;
+  unsigned char found = 0;
+  unsigned int end = r->len + r->start;
+  unsigned int n = l->count;
+  if (n != 0) {
+    int off = 0;
     do {
-      uVar6 = *param_2;
-      puVar9 = (unsigned int *)(iVar10 + *param_1);
-      uVar1 = *puVar9;
-      uVar7 = puVar9[1];
-      uVar5 = uVar1 + uVar7;
-      if ((uVar6 < uVar1) || (uVar5 < uVar6)) {
-        if ((uVar6 < uVar1) && (uVar1 < uVar3)) {
-          bVar2 = true;
-          uVar4 = *puVar9 - (uVar1 - uVar6);
-          uVar7 = uVar7 + (uVar1 - uVar6);
-          *puVar9 = uVar4;
-          puVar9[3] = uVar4;
-          puVar9[1] = uVar7;
-          puVar9[4] = uVar7;
-          *(unsigned char *)(param_1 + 6) = 0;
-          *(unsigned char *)((int)param_1 + 0x19) = 0;
-          if (uVar5 <= uVar3) {
-            uVar6 = (puVar9[1] - uVar5) + uVar3;
-            puVar9[1] = uVar6;
-            puVar9[4] = uVar6;
+      Ent_827AFEE8 *e = (Ent_827AFEE8 *)(off + (int)l->items);
+      unsigned int len = e->len;
+      unsigned int start = e->start;
+      unsigned int eend = start + len;
+      unsigned int rs = r->start;
+      if (rs < start || rs > eend) {
+        if (start > rs && start < end) {
+          unsigned int d = start - rs;
+          unsigned int ns;
+          found = 1;
+          ns = ((Ent_827AFEE8 *)(off + (int)l->items))->start - d;
+          len = len + d;
+          e->start = ns;
+          e->fc = ns;
+          e->len = len;
+          e->f10 = len;
+          l->f18 = 0;
+          l->f19 = 0;
+          if (eend <= end) {
+            unsigned int nl = (e->len - eend) + end;
+            e->len = nl;
+            e->f10 = nl;
           }
         }
+      } else if (end > eend) {
+        unsigned int nl = (len - eend) + end;
+        found = 1;
+        e->len = nl;
+        e->f10 = nl;
+        l->f18 = 0;
+        l->f19 = 0;
       }
-      else if (uVar5 < uVar3) {
-        bVar2 = true;
-        uVar6 = (uVar7 - uVar5) + uVar3;
-        puVar9[1] = uVar6;
-        puVar9[4] = uVar6;
-        *(unsigned char *)(param_1 + 6) = 0;
-        *(unsigned char *)((int)param_1 + 0x19) = 0;
-      }
-      iVar10 = iVar10 + 0x28;
-      uVar8 = uVar8 - 1;
-    } while (uVar8 != 0);
+      off += 0x28;
+    } while (--n != 0);
   }
-  if (!bVar2) {
-    fn_827AFDE0();
-  }
-  return;
+  if (!found) fn_827AFDE0(l, r);
 }
-

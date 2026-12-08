@@ -1,35 +1,24 @@
-extern int fn_828177C8();
+typedef struct Header_8285C228 {
+    char pad0[0xb];
+    char version[0x15];
+    unsigned int offset;    /* 0x20 */
+    unsigned int size;      /* 0x24 */
+    int count;              /* 0x28 */
+} Header_8285C228;
 
+extern int strcmp(const char *, const char *);
+extern unsigned int fn_828177C8(unsigned int value, const char *section);
 
-__int64 fn_8285C228(int param_1)
-
+unsigned int fn_8285C228(Header_8285C228 *h)
 {
-  char cVar1;
-  char cVar2;
-  __int64 lVar3;
-  int iVar4;
-  char *pcVar5;
-  char *pcVar6;
-  
-  pcVar6 = (char *)(param_1 + 0xb);
-  pcVar5 = "04.05.05.0032";
-  do {
-    cVar1 = *pcVar6;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-    pcVar6 = pcVar6 + 1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    lVar3 = (__int64)*(int *)(param_1 + 0x28) * (__int64)*(int *)(param_1 + 0x24) +
-            (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
-  }
-  else {
-    lVar3 = fn_828177C8(*(unsigned int *)(param_1 + 0x20),0xffffffff8201f854);
-    iVar4 = fn_828177C8(*(unsigned int *)(param_1 + 0x24),0xffffffff8201f85c);
-    lVar3 = (__int64)*(int *)(param_1 + 0x28) * (__int64)(int)(iVar4 + 3U & 0xfffffffc) +
-            (lVar3 + 3U & 0xfffffffc);
-  }
-  return lVar3;
+    if (strcmp(h->version, "04.05.05.0032") == 0) {
+        return h->count * h->size + h->offset;
+    }
+    {
+        unsigned int offset = fn_828177C8(h->offset, ".data");
+        unsigned int size = fn_828177C8(h->size, ".data");
+        offset = (offset + 3) & ~3;
+        size = (size + 3) & ~3;
+        return h->count * size + offset;
+    }
 }
-

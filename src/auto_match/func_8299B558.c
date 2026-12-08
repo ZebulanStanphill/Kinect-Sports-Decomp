@@ -1,325 +1,257 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_829632A0();
-extern unsigned __int64 fn_829632F0();
-extern int fn_82963998();
-extern void fn_829639F0();
-extern int fn_82963A30();
-extern int fn_829644B8();
-extern int fn_82964628();
-extern int fn_82964868();
-extern int fn_82969030();
-extern unsigned __int64 fn_82996970();
-extern int fn_8299A410();
-extern void fn_82BA02A8();
+typedef struct Instr_8299B558 {
+    unsigned int op;    /* type in the top 12 bits, operand count in the low 20 */
+    unsigned int numSrc;
+    unsigned int *src;
+} Instr_8299B558;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+typedef struct Reg_8299B558 {
+    char pad00[4];
+    unsigned int space; /* 0x04 */
+    char pad08[8];
+    unsigned int index; /* 0x10 */
+    char pad14[0x28];
+    unsigned int flags; /* 0x3c */
+    char pad40[0x2c];
+    union {
+        unsigned int word;
+        struct {
+            unsigned char pad[2];
+            unsigned char bank; /* 0x6e */
+            unsigned char kind; /* 0x6f */
+        } b;
+    } loc; /* 0x6c */
+} Reg_8299B558;
 
-uint fn_8299B558(void *param_1)
+typedef struct Space_8299B558 {
+    char pad00[4];
+    unsigned int flags; /* 0x04 */
+} Space_8299B558;
 
+typedef struct Group_8299B558 {
+    char pad00[8];
+    unsigned int *items; /* 0x08 */
+    char pad0c[4];
+    unsigned int *regs;  /* 0x10 */
+} Group_8299B558;
+
+typedef struct Shader_8299B558 {
+    char pad00[0xc];
+    unsigned int count;             /* 0x0c */
+    Space_8299B558 **spaces;        /* 0x10 */
+    Reg_8299B558 **regs;            /* 0x14 */
+    Instr_8299B558 **instrs;        /* 0x18 */
+    char pad1c[0x64];
+    unsigned int constSpace;        /* 0x80 */
+    char pad84[4];
+    unsigned int tempSpace;         /* 0x88 */
+} Shader_8299B558;
+
+extern double lbl_82005710;
+
+extern void *fn_82963998(unsigned int size);
+extern Group_8299B558 *fn_829632A0(void *mem);
+extern int fn_82963A30(Group_8299B558 *group, unsigned int op, unsigned int a, unsigned int b, int c);
+extern int fn_82964628(Shader_8299B558 *shader, unsigned int space, unsigned int bank, unsigned int index,
+                       double weight);
+extern int fn_8299A410(Shader_8299B558 *shader, Instr_8299B558 **instrs, unsigned int count, int kind,
+                       unsigned int bank, unsigned int n, unsigned int *regs);
+extern int fn_829644B8(Shader_8299B558 *shader, Group_8299B558 *group);
+extern void fn_82BA02A8(Group_8299B558 *group);
+extern void fn_829639F0(Group_8299B558 *group);
+extern int fn_82996970(unsigned int type);
+extern int fn_82964868(Shader_8299B558 *shader, Instr_8299B558 *instr);
+extern int fn_829632F0(Group_8299B558 *group, Instr_8299B558 *instr);
+extern int fn_82969030(Shader_8299B558 *shader);
+
+static __forceinline Group_8299B558 *NewGroup(void)
 {
-  uint uVar1;
-  undefined4 *puVar2;
-  uint uVar3;
-  int iVar4;
-  void *pvVar5;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
-  uint uVar9;
-  uint uVar10;
-  int lVar11;
-  uint uVar12;
-  uint uVar13;
-  uint uVar14;
-  uint uVar15;
-  uint *puVar16;
-  uint uVar17;
-  uint uVar18;
-  int *piVar19;
-  uint uVar20;
-  uint uVar21;
-  int iVar22;
-  double dVar23;
-  uint auStack_a0 [10];
-  
-  uVar15 = (ulonglong)*(uint *)((int)param_1 + 0xc);
-  auStack_a0[0] = 0;
-  auStack_a0[1] = 0;
-  auStack_a0[2] = 0;
-  auStack_a0[3] = 0;
-  auStack_a0[4] = 0;
-  auStack_a0[5] = 0;
-  if (uVar15 != 0) {
-    piVar19 = *(int **)((int)param_1 + 0x18);
-    uVar17 = uVar15;
-    do {
-      puVar16 = (uint *)*piVar19;
-      if ((puVar16 != (uint *)0x0) && (uVar18 = *puVar16, uVar18 != 0)) {
-        uVar21 = puVar16[1];
-        uVar20 = 0;
-        if (uVar21 != 0) {
-          uVar10 = (ulonglong)puVar16[2];
-          lVar11 = 0;
-          uVar9 = (ulonglong)*(uint *)((int)param_1 + 0x14);
-          uVar8 = (ulonglong)*(uint *)((int)param_1 + 0x80);
-          do {
-            iVar4 = *(int *)(*(int *)((int)uVar10 + (int)lVar11) * 4 + (int)uVar9);
-            if ((ulonglong)*(uint *)(iVar4 + 4) == (uVar8 & 0xffffffff)) {
-              uVar13 = (ulonglong)*(byte *)(iVar4 + 0x6e);
-              if (5 < uVar13) break;
-              if (*(char *)(iVar4 + 0x6f) == '\x03') {
-                uVar12 = (ulonglong)uVar18 & 0xfff00000;
-                uVar3 = fn_82996970((uint)uVar12);
-                if (((int)uVar3 == 0) && ((uVar12 & 0xffffffff) != 0x11000000)) {
-                  iVar6 = (int)((uVar13 & 0xffffffff) << 2);
-                  uVar14 = *(int *)(iVar4 + 0x10) + 1;
-                  if (*(uint *)((int)auStack_a0 + iVar6) < uVar14) {
-                    *(uint *)((int)auStack_a0 + iVar6) = uVar14;
-                  }
+    void *mem = fn_82963998(0x74);
+    return mem ? fn_829632A0(mem) : 0;
+}
+
+static __forceinline unsigned int FirstSrc(Instr_8299B558 *instr)
+{
+    unsigned int type = instr->op & 0xfff00000;
+    unsigned int n = instr->op & 0xfffff;
+    return type != 0x11000000 ? n : 0;
+}
+
+static __forceinline void DeleteGroup(Group_8299B558 *group)
+{
+    fn_82BA02A8(group);
+    fn_829639F0(group);
+}
+
+int fn_8299B558(Shader_8299B558 *shader)
+{
+    unsigned int counts[6];
+    double weight;
+    unsigned int count;
+    Instr_8299B558 **instrs;
+    Instr_8299B558 *instr;
+    Group_8299B558 *group;
+    unsigned int i, j, k, n, op, type, start;
+    int hr;
+
+    count = shader->count;
+    memset(counts, 0, sizeof(counts));
+    for (i = 0; i < count; i++) {
+        instr = shader->instrs[i];
+        if (instr != 0 && (op = instr->op) != 0) {
+            unsigned int numSrc = instr->numSrc;
+            for (j = 0; j < numSrc; j++) {
+                Reg_8299B558 *reg = shader->regs[instr->src[j]];
+                if (reg->space == shader->constSpace) {
+                    unsigned char bank = reg->loc.b.bank;
+                    if (bank > 5)
+                        break;
+                    if (reg->loc.b.kind == 3) {
+                        type = op & 0xfff00000;
+                        if (fn_82996970(type) == 0 && type != 0x11000000) {
+                            if (reg->index + 1 > counts[bank])
+                                counts[bank] = reg->index + 1;
+                        } else {
+                            if (reg->index + 1 > counts[bank] && reg->flags != 0)
+                                counts[bank] = reg->index + 1;
+                        }
+                    }
                 }
-                else {
-                  iVar6 = (int)((uVar13 & 0xffffffff) << 2);
-                  uVar14 = *(int *)(iVar4 + 0x10) + 1;
-                  if ((*(uint *)((int)auStack_a0 + iVar6) < uVar14) && (*(int *)(iVar4 + 0x3c) != 0)
-                     ) {
-                    *(uint *)((int)auStack_a0 + iVar6) = uVar14;
-                  }
-                }
-              }
             }
-            uVar20 = uVar20 + 1;
-            lVar11 = lVar11 + 4;
-          } while (uVar20 < uVar21);
         }
-      }
-      uVar17 = uVar17 - 1;
-      piVar19 = piVar19 + 1;
-    } while (uVar17 != 0);
-  }
-  uVar18 = 0;
-  puVar16 = auStack_a0;
-  dVar23 = 0.0;
-  do {
-    uVar21 = *puVar16;
-    if (uVar21 != 0) {
-      iVar4 = fn_82963998(0x74);
-      if (iVar4 == 0) {
-        pvVar5 = (void *)0x0;
-      }
-      else {
-        pvVar5 = (void *)fn_829632A0();
-      }
-      if (pvVar5 == (void *)0x0) {
-        return 0xffffffff8007000e;
-      }
-      iVar4 = fn_82963A30(pvVar5,uVar21 & 0xfffff | 0x72100000,uVar21,uVar21,0);
-      if ((longlong)iVar4 < 0) {
-        return (longlong)iVar4;
-      }
-      uVar20 = 0;
-      if (uVar21 != 0) {
-        iVar4 = 0;
-        do {
-          iVar6 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x88),0,uVar20,dVar23);
-          *(int *)(*(int *)((int)pvVar5 + 0x10) + iVar4) = iVar6;
-          if (*(int *)(*(int *)((int)pvVar5 + 0x10) + iVar4) == -1) {
-            fn_82BA02A8();
-            fn_829639F0((uint)pvVar5);
-            return 0xffffffff8007000e;
-          }
-          uVar20 = uVar20 + 1;
-          iVar4 = iVar4 + 4;
-        } while (uVar20 < *puVar16);
-      }
-      iVar4 = fn_8299A410(param_1,*(void **)((int)param_1 + 0x18),*(uint *)((int)param_1 + 0xc),3,
-                          uVar18,uVar21,*(void **)((int)pvVar5 + 0x10));
-      if ((longlong)iVar4 < 0) {
-        fn_82BA02A8();
-        fn_829639F0((uint)pvVar5);
-        return (longlong)iVar4;
-      }
-      uVar20 = 0;
-      if (uVar21 != 0) {
-        iVar4 = 0;
-        do {
-          iVar6 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x80),uVar18,uVar20,dVar23);
-          if (iVar6 == -1) {
-            fn_82BA02A8();
-            fn_829639F0((uint)pvVar5);
-            return 0xffffffff8007000e;
-          }
-          uVar21 = *puVar16;
-          uVar20 = uVar20 + 1;
-          iVar22 = *(int *)(iVar6 * 4 + *(int *)((int)param_1 + 0x14));
-          *(uint *)(iVar22 + 0x6c) = uVar18 << 8 | 3;
-          *(undefined4 *)(iVar22 + 0x3c) = 0;
-          *(int *)(*(int *)((int)pvVar5 + 8) + iVar4) = iVar6;
-          iVar4 = iVar4 + 4;
-        } while (uVar20 < uVar21);
-      }
-      iVar4 = fn_829644B8(param_1,pvVar5);
-      if ((longlong)iVar4 < 0) {
-        return (longlong)iVar4;
-      }
     }
-    uVar18 = uVar18 + 1;
-    puVar16 = puVar16 + 1;
-  } while (uVar18 < 6);
-  uVar17 = 0;
-  if (uVar15 != 0) {
-    iVar4 = 0;
-    do {
-      puVar16 = *(uint **)(iVar4 + *(int *)((int)param_1 + 0x18));
-      uVar18 = *puVar16;
-      uVar8 = (ulonglong)uVar18 & 0xfff00000;
-      uVar21 = uVar18 & 0xfffff;
-      uVar9 = fn_82996970((uint)uVar8);
-      if (((int)uVar9 != 0) || ((uVar8 & 0xffffffff) == 0x11000000)) {
-        if ((uVar8 & 0xffffffff) == 0x11000000) {
-          iVar6 = *(int *)(*(int *)puVar16[2] * 4 + *(int *)((int)param_1 + 0x14));
-        }
-        else {
-          iVar6 = *(int *)(((int *)puVar16[2])[uVar21] * 4 + *(int *)((int)param_1 + 0x14));
-        }
-        if (((*(uint *)(iVar6 + 0x3c) & 0x1f0000) != 0) &&
-           (*(int *)(iVar6 + 4) == *(int *)((int)param_1 + 0x88))) {
-          iVar6 = fn_82963998(0x74);
-          if (iVar6 == 0) {
-            pvVar5 = (void *)0x0;
-          }
-          else {
-            pvVar5 = (void *)fn_829632A0();
-          }
-          if (pvVar5 == (void *)0x0) {
-            return 0xffffffff8007000e;
-          }
-          iVar6 = fn_82963A30(pvVar5,uVar21 | 0x10000000,uVar21,uVar21,0);
-          if ((longlong)iVar6 < 0) {
-            return (longlong)iVar6;
-          }
-          if ((uVar18 & 0xfffff) != 0) {
-            iVar22 = 0;
-            iVar6 = (-(uint)((*puVar16 & 0xfff00000) != 0x11000000) & *puVar16 & 0xfffff) << 2;
-            do {
-              iVar7 = *(int *)(*(int *)(iVar6 + puVar16[2]) * 4 + *(int *)((int)param_1 + 0x14));
-              *(int *)(iVar22 + *(int *)((int)pvVar5 + 8)) = *(int *)(iVar6 + puVar16[2]);
-              iVar7 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x88),0,
-                                  *(int *)(iVar7 + 0x10),dVar23);
-              uVar21 = uVar21 - 1;
-              *(int *)(iVar22 + *(int *)((int)pvVar5 + 0x10)) = iVar7;
-              iVar22 = iVar22 + 4;
-              *(int *)(iVar6 + puVar16[2]) = iVar7;
-              iVar6 = iVar6 + 4;
-            } while (uVar21 != 0);
-          }
-          iVar6 = fn_829644B8(param_1,pvVar5);
-          if ((longlong)iVar6 < 0) {
-            return (longlong)iVar6;
-          }
-        }
-      }
-      uVar17 = uVar17 + 1;
-      iVar4 = iVar4 + 4;
-    } while ((uVar17 & 0xffffffff) < uVar15);
-  }
-  uVar17 = 0;
-  if (uVar15 != 0) {
-    iVar4 = 0;
-    do {
-      iVar6 = fn_82964868((int)param_1,*(int *)(iVar4 + *(int *)((int)param_1 + 0x18)));
-      if ((longlong)iVar6 < 0) {
-        return (longlong)iVar6;
-      }
-      uVar17 = uVar17 + 1;
-      puVar2 = (undefined4 *)(iVar4 + *(int *)((int)param_1 + 0x18));
-      iVar4 = iVar4 + 4;
-      *(undefined4 *)*puVar2 = 0;
-    } while ((uVar17 & 0xffffffff) < uVar15);
-  }
-  uVar18 = *(uint *)((int)param_1 + 0xc);
-  uVar21 = 0;
-  if (uVar18 != 0) {
-    iVar4 = 0;
-    do {
-      puVar16 = *(uint **)(iVar4 + *(int *)((int)param_1 + 0x18));
-      uVar20 = *puVar16;
-      if (uVar20 != 0) {
-        uVar15 = (ulonglong)uVar20 & 0xfff00000;
-        uVar14 = uVar20 & 0xfffff;
-        uVar17 = fn_82996970((uint)uVar15);
-        if (((int)uVar17 != 0) || ((uVar15 & 0xffffffff) == 0x11000000)) {
-          iVar22 = (-(uint)(uVar15 != 0x11000000) & uVar14) * 4;
-          iVar6 = *(int *)(*(int *)(iVar22 + puVar16[2]) * 4 + *(int *)((int)param_1 + 0x14));
-          uVar1 = *(uint *)(*(int *)(*(int *)(iVar6 + 4) * 4 + *(int *)((int)param_1 + 0x10)) + 4);
-          if (((uVar1 & 0x200) != 0) ||
-             (((uVar1 & 0x10) != 0 && (*(char *)(iVar6 + 0x6f) == '\x01')))) {
-            iVar6 = fn_82963998(0x74);
-            if (iVar6 == 0) {
-              pvVar5 = (void *)0x0;
+
+    weight = lbl_82005710;
+    for (k = 0; k < 6; k++) {
+        n = counts[k];
+        if (n != 0) {
+            group = NewGroup();
+            if (group == 0) {
+                hr = 0x8007000E;
+                goto Cleanup;
             }
-            else {
-              pvVar5 = (void *)fn_829632A0();
-            }
-            if (pvVar5 == (void *)0x0) {
-              return 0xffffffff8007000e;
-            }
-            iVar6 = fn_82963A30(pvVar5,uVar20 & 0xfffff | 0x10000000,uVar14,uVar14,0);
-            if ((longlong)iVar6 < 0) {
-              return (longlong)iVar6;
-            }
-            uVar15 = fn_829632F0((int)pvVar5,(uint)puVar16);
-            if ((longlong)uVar15 < 0) {
-              return uVar15;
-            }
-            uVar20 = 0;
-            if (uVar14 != 0) {
-              uVar1 = puVar16[2];
-              iVar6 = 0;
-              do {
-                *(undefined4 *)(iVar6 + *(int *)((int)pvVar5 + 8)) = *(undefined4 *)(iVar22 + uVar1)
-                ;
-                iVar7 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x88),0,uVar20,dVar23);
-                *(int *)(*(int *)((int)pvVar5 + 0x10) + iVar6) = iVar7;
-                *(int *)(puVar16[2] + iVar22) = iVar7;
-                uVar1 = puVar16[2];
-                if (*(int *)(iVar22 + uVar1) == -1) {
-                  return 0xffffffff8007000e;
+            hr = fn_82963A30(group, 0x72100000 | (n & 0xfffff), n, n, 0);
+            if (hr < 0)
+                goto Cleanup;
+            for (j = 0; j < counts[k]; j++) {
+                group->regs[j] = fn_82964628(shader, shader->tempSpace, 0, j, weight);
+                if (group->regs[j] == -1) {
+                    DeleteGroup(group);
+                    hr = 0x8007000E;
+                    goto Cleanup;
                 }
-                uVar20 = uVar20 + 1;
-                iVar6 = iVar6 + 4;
-                iVar22 = iVar22 + 4;
-              } while (uVar20 < uVar14);
             }
-            fn_829644B8(param_1,pvVar5);
-          }
+            hr = fn_8299A410(shader, shader->instrs, shader->count, 3, k, n, group->regs);
+            if (hr < 0) {
+                DeleteGroup(group);
+                goto Cleanup;
+            }
+            for (j = 0; j < counts[k]; j++) {
+                Reg_8299B558 *reg;
+                int index = fn_82964628(shader, shader->constSpace, k, j, weight);
+                if (index == -1) {
+                    DeleteGroup(group);
+                    return 0x8007000E;
+                }
+                reg = shader->regs[index];
+                reg->loc.word = (k << 8) | 3;
+                reg->flags = 0;
+                group->items[j] = index;
+            }
+            hr = fn_829644B8(shader, group);
+            if (hr < 0)
+                goto Cleanup;
         }
-        fn_82964868((int)param_1,(int)puVar16);
-        *puVar16 = 0;
-      }
-      uVar21 = uVar21 + 1;
-      iVar4 = iVar4 + 4;
-    } while (uVar21 < uVar18);
-  }
-  iVar4 = fn_82969030(param_1);
-  return (longlong)iVar4;
+    }
+
+    for (i = 0; i < count; i++) {
+        Reg_8299B558 *reg;
+        instr = shader->instrs[i];
+        op = instr->op;
+        type = op & 0xfff00000;
+        n = op & 0xfffff;
+        if (fn_82996970(type) != 0 || type == 0x11000000) {
+            if (type == 0x11000000)
+                reg = shader->regs[instr->src[0]];
+            else
+                reg = shader->regs[instr->src[n]];
+            if ((reg->flags & 0x1f0000) != 0 && reg->space == shader->tempSpace) {
+                group = NewGroup();
+                if (group == 0) {
+                    hr = 0x8007000E;
+                    goto Cleanup;
+                }
+                hr = fn_82963A30(group, (0x100 << 20) | (n & 0xfffff), n, n, 0);
+                if (hr < 0)
+                    goto Cleanup;
+                start = FirstSrc(instr);
+                for (j = 0; j < n; j++) {
+                    int index;
+                    reg = shader->regs[instr->src[start + j]];
+                    group->items[j] = instr->src[start + j];
+                    index = fn_82964628(shader, shader->tempSpace, 0, reg->index, weight);
+                    group->regs[j] = index;
+                    instr->src[start + j] = index;
+                }
+                hr = fn_829644B8(shader, group);
+                if (hr < 0)
+                    goto Cleanup;
+            }
+        }
+    }
+
+    for (i = 0; i < count; i++) {
+        hr = fn_82964868(shader, shader->instrs[i]);
+        if (hr < 0)
+            goto Cleanup;
+        shader->instrs[i]->op = 0;
+    }
+
+    count = shader->count;
+    for (i = 0; i < count; i++) {
+        instr = shader->instrs[i];
+        if (instr->op != 0) {
+            op = instr->op;
+            type = op & 0xfff00000;
+            n = op & 0xfffff;
+            if (fn_82996970(type) != 0 || type == 0x11000000) {
+                Reg_8299B558 *reg;
+                unsigned int sflags;
+                start = type != 0x11000000 ? n : 0;
+                reg = shader->regs[instr->src[start]];
+                sflags = shader->spaces[reg->space]->flags;
+                if ((sflags & 0x200) != 0 || ((sflags & 0x10) != 0 && reg->loc.b.kind == 1)) {
+                    group = NewGroup();
+                    if (group == 0) {
+                        hr = 0x8007000E;
+                        goto Cleanup;
+                    }
+                    hr = fn_82963A30(group, (0x100 << 20) | (n & 0xfffff), n, n, 0);
+                    if (hr < 0)
+                        goto Cleanup;
+                    hr = fn_829632F0(group, instr);
+                    if (hr < 0)
+                        goto Cleanup;
+                    for (j = 0; j < n; j++) {
+                        int index;
+                        group->items[j] = instr->src[start + j];
+                        index = fn_82964628(shader, shader->tempSpace, 0, j, weight);
+                        group->regs[j] = index;
+                        instr->src[start + j] = index;
+                        if (instr->src[start + j] == -1) {
+                            hr = 0x8007000E;
+                            goto Cleanup;
+                        }
+                    }
+                    fn_829644B8(shader, group);
+                }
+            }
+            fn_82964868(shader, instr);
+            instr->op = 0;
+        }
+    }
+    hr = fn_82969030(shader);
+Cleanup:
+    return hr;
 }

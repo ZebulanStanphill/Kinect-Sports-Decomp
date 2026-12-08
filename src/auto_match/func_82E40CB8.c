@@ -1,113 +1,123 @@
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_c8;
-extern int fn_82E3AB90();
-extern int fn_82E3AFE8();
-extern int fn_82E3F410();
-extern int fn_82E3F480();
-extern int fn_82E40928();
-extern int fn_82E5C7D8();
-extern int fn_82E7E7E0();
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int uStack_58;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_d0;
+#include <string.h>
 
+typedef struct Guid_82E40CB8 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82E40CB8;
 
-__int64 fn_82E40CB8(int param_1,int *param_2,int param_3)
+typedef struct Header_82E40CB8 {
+    Guid_82E40CB8 type;         /* 0x00 */
+    unsigned short id;          /* 0x10 */
+    unsigned char pad12[0x46];
+    unsigned int value;         /* 0x58 */
+} Header_82E40CB8;
 
+typedef struct Variant_82E40CB8 {
+    unsigned short type;
+    unsigned short reserved[3];
+    __int64 value;
+} Variant_82E40CB8;
+
+typedef struct IUnk_82E40CB8 IUnk_82E40CB8;
+
+typedef struct Vtbl_82E40CB8 {
+    int (*QueryInterface)(IUnk_82E40CB8 *self, const void *iid, void **out);
+    unsigned long (*AddRef)(IUnk_82E40CB8 *self);
+    unsigned long (*Release)(IUnk_82E40CB8 *self);
+    int (*GetCount)(IUnk_82E40CB8 *self, const void *key, unsigned int *count);
+    int (*GetItem)(IUnk_82E40CB8 *self, const void *key, unsigned int index, IUnk_82E40CB8 **out);
+} Vtbl_82E40CB8;
+
+struct IUnk_82E40CB8 {
+    Vtbl_82E40CB8 *vt;
+};
+
+typedef struct Owner_82E40CB8 {
+    unsigned char pad00[0x68];
+    unsigned int flags; /* 0x68 */
+} Owner_82E40CB8;
+
+extern const unsigned char lbl_82154B18[];
+extern const Guid_82E40CB8 lbl_8202E618;
+
+extern int fn_82E3AFE8(Owner_82E40CB8 *self, IUnk_82E40CB8 *source);
+extern int fn_82E3AB90(Owner_82E40CB8 *self, IUnk_82E40CB8 *source, int *found);
+extern int fn_82E5C7D8(IUnk_82E40CB8 *item, unsigned short *id);
+extern int fn_82E3F410(Owner_82E40CB8 *self, unsigned short id);
+extern int fn_82E40928(Owner_82E40CB8 *self, const Header_82E40CB8 *header, unsigned int size, int enable);
+extern int fn_82E3F480(Owner_82E40CB8 *self, IUnk_82E40CB8 *source);
+extern void fn_82E72FB8(Variant_82E40CB8 *value);
+
+int fn_82E40CB8(Owner_82E40CB8 *self, IUnk_82E40CB8 *source, void *context)
 {
-  unsigned int uVar1;
-  unsigned short uVar2;
-  unsigned __int64 *puVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned __int64 *puVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned int uStack_d0;
-  int *piStack_cc;
-  unsigned int auStack_c8 [2];
-  unsigned char auStack_c0 [8];
-  unsigned __int64 uStack_b8;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  unsigned int uStack_a8;
-  unsigned int uStack_a4;
-  unsigned short uStack_a0;
-  unsigned int uStack_58;
-  
-  if ((param_2 == (int *)0x0) || (param_3 == 0)) {
-    lVar4 = -0x7fffbffd;
-  }
-  else {
-    piStack_cc = (int *)0x0;
-    uStack_b8 = 0;
-    lVar4 = fn_82E3AFE8();
-    if (-1 < lVar4) {
-      uStack_d0 = 0;
-      lVar4 = fn_82E3AB90(param_1,param_2,&uStack_d0);
-      if (-1 < lVar4) {
-        if (uStack_d0 == 0) {
-          *(unsigned int *)(param_1 + 0x68) = *(unsigned int *)(param_1 + 0x68) | 2;
-        }
-        auStack_c8[0] = 0;
-        lVar4 = (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff82154b18,auStack_c8);
-        if (-1 < lVar4) {
-          uVar7 = 0;
-          if (auStack_c8[0] != 0) {
-            do {
-              lVar4 = (**(int (***)())(*param_2 + 0x10))(param_2,0xffffffff82154b18,uVar7,&piStack_cc);
-              if (lVar4 < 0) goto LAB_82e40e8c;
-              uStack_d0 = uStack_d0 & 0xffff;
-              lVar4 = fn_82E5C7D8(piStack_cc,&uStack_d0);
-              if (lVar4 < 0) goto LAB_82e40e8c;
-              lVar8 = 0xb;
-              puVar3 = &uStack_b8;
-              do {
-                puVar6 = puVar3;
-                puVar3 = puVar6 + 1;
-                *puVar3 = 0;
-                lVar8 = lVar8 + -1;
-              } while (lVar8 != 0);
-              uVar1 = *(unsigned int *)(param_1 + 0x68);
-              uVar2 = (((unsigned __int64)(uStack_d0) >> 0) & 0xFFFF);
-              *(unsigned int *)(puVar6 + 2) = 0;
-              if (((uVar1 & 2) != 0) || (iVar5 = fn_82E3F410(param_1,(((unsigned __int64)(uStack_d0) >> 0) & 0xFFFF)), iVar5 != 0)
-                 ) {
-                uStack_b0 = lbl_8202E618;
-                uStack_ac = lbl_8202E61C;
-                uStack_a8 = lbl_8202E620;
-                uStack_a4 = lbl_8202E624;
-                uStack_a0 = uVar2;
-                uStack_58 = 1000;
-                lVar4 = fn_82E40928(param_1,&uStack_b0,0x5c,1);
-              }
-              if ((int)lVar4 < 0) goto LAB_82e40e8c;
-              if (piStack_cc != (int *)0x0) {
-                (**(int (***)())(*piStack_cc + 8))();
-                piStack_cc = (int *)0x0;
-              }
-              uVar7 = uVar7 + 1;
-            } while ((uVar7 & 0xffffffff) < (unsigned __int64)auStack_c8[0]);
-          }
-          lVar4 = fn_82E3F480(param_1,param_2);
-        }
-      }
-    }
-LAB_82e40e8c:
-    fn_82E7E7E0(auStack_c0);
-    if (piStack_cc != (int *)0x0) {
-      (**(int (***)())(*piStack_cc + 8))();
-    }
-  }
-  return lVar4;
-}
+    IUnk_82E40CB8 *item;
+    Variant_82E40CB8 value;
+    Header_82E40CB8 header;
+    unsigned int count;
+    unsigned int i;
+    int hr;
 
+    if (source == 0 || context == 0) {
+        return 0x80004003;
+    }
+    item = 0;
+    memset(&value, 0, sizeof(value));
+    hr = fn_82E3AFE8(self, source);
+    if (hr < 0) {
+        goto done;
+    }
+    {
+        int found = 0;
+
+        hr = fn_82E3AB90(self, source, &found);
+        if (hr < 0) {
+            goto done;
+        }
+        if (found == 0) {
+            self->flags |= 2;
+        }
+    }
+    count = 0;
+    hr = source->vt->GetCount(source, lbl_82154B18, &count);
+    if (hr < 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        unsigned short id;
+        unsigned short streamId;
+
+        hr = source->vt->GetItem(source, lbl_82154B18, i, &item);
+        if (hr < 0) {
+            goto done;
+        }
+        id = 0;
+        hr = fn_82E5C7D8(item, &id);
+        if (hr < 0) {
+            goto done;
+        }
+        memset(&header, 0, sizeof(header));
+        streamId = id;
+        if ((self->flags & 2) != 0 || fn_82E3F410(self, streamId) != 0) {
+            header.type = lbl_8202E618;
+            header.id = streamId;
+            header.value = 1000;
+            hr = fn_82E40928(self, &header, sizeof(header), 1);
+        }
+        if (hr < 0) {
+            goto done;
+        }
+        if (item != 0) {
+            item->vt->Release(item);
+            item = 0;
+        }
+    }
+    hr = fn_82E3F480(self, source);
+done:
+    fn_82E72FB8(&value);
+    if (item != 0) {
+        item->vt->Release(item);
+    }
+    return hr;
+}

@@ -1,71 +1,68 @@
+typedef struct Info_83010868 { char pad[0x10]; unsigned f10; unsigned f14; char pad2[0x84]; int f9c; } Info_83010868;
+typedef struct Item_83010868 { char pad[8]; Info_83010868 *info; char pad2[8]; unsigned f14; char pad3[0x18]; int f30; } Item_83010868;
+typedef struct Node_83010868 { struct Node_83010868 *next; int pad; Item_83010868 *item; } Node_83010868;
+typedef struct List_83010868 { Node_83010868 *head; Node_83010868 *tail; Node_83010868 *free; int pad[2]; int count; } List_83010868;
+typedef struct Ctx_83010868 { char pad[0x50]; List_83010868 l; char pad2[0x70 - 0x50 - sizeof(List_83010868)]; Node_83010868 *head2; char pad3[0x1c]; unsigned f90; } Ctx_83010868;
 extern int fn_8300F2C0();
 extern int fn_8300F848();
 extern int fn_83019E38();
 
-
-unsigned __int64 fn_83010868(int param_1,int param_2)
-
+int fn_83010868(Ctx_83010868 *c, Item_83010868 *target)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  int iVar7;
-  int aiStack_40 [4];
-  
-  if (param_2 != 0) {
-    puVar5 = *(unsigned int **)(param_1 + 0x50);
-    puVar2 = (unsigned int *)0x0;
-    while (puVar4 = puVar5, puVar4 != (unsigned int *)0x0) {
-      iVar1 = puVar4[2];
-      iVar6 = *(int *)(iVar1 + 8);
-      if (iVar1 == param_2) {
-        iVar7 = 0;
-        if ((*(unsigned int *)(iVar6 + 0x14) & 0xffffff00) == 0x501100) {
-          iVar7 = *(int *)(iVar6 + 0x9c) + -1;
-          *(unsigned int *)(iVar6 + 0x9c) = 0;
+  List_83010868 *l;
+  Node_83010868 *n, *prev, *n2;
+  Item_83010868 *it;
+  Info_83010868 *info;
+  int v; unsigned u;
+  Item_83010868 *arr[4];
+
+  if (target != 0) {
+    l = &c->l;
+    prev = 0;
+    for (n = l->head; n != 0; n = n->next) {
+      it = n->item;
+      info = it->info;
+      if (it == target) {
+        v = 0;
+        if ((info->f14 & 0xffffff00) == 0x501100) {
+          v = info->f9c - 1;
+          info->f9c = 0;
         }
-        uVar3 = *(unsigned int *)(iVar6 + 0x10);
-        *(unsigned int *)(iVar1 + 0x14) = *(unsigned int *)(param_1 + 0x90);
-        *(int *)(iVar1 + 0x30) = iVar7;
-        aiStack_40[0] = iVar1;
-        iVar6 = fn_83019E38(param_1 + 0x70,uVar3,aiStack_40);
-        if (iVar6 != 1) {
-          fn_8300F848(param_1,iVar1,0);
-          fn_8300F2C0(param_1,iVar1);
+        u = info->f10;
+        arr[0] = it;
+        it->f14 = c->f90;
+        it->f30 = v;
+        if (fn_83019E38(&c->head2, u, arr) != 1) {
+          fn_8300F848(c, it, 0);
+          fn_8300F2C0(c, it);
         }
-        if (puVar4 == *(unsigned int **)(param_1 + 0x50)) {
-          *(unsigned int *)(param_1 + 0x50) = *puVar4;
+        if (n == l->head) {
+          l->head = n->next;
+        } else {
+          prev->next = n->next;
         }
-        else {
-          *puVar2 = *puVar4;
+        if (n == l->tail) {
+          l->tail = prev;
         }
-        if (puVar4 == *(unsigned int **)(param_1 + 0x54)) {
-          *(unsigned int **)(param_1 + 0x54) = puVar2;
-        }
-        *puVar4 = *(unsigned int *)(param_1 + 0x58);
-        *(unsigned int **)(param_1 + 0x58) = puVar4;
-        *(int *)(param_1 + 100) = *(int *)(param_1 + 100) + -1;
+        n->next = l->free;
+        l->free = n;
+        l->count = l->count - 1;
         return 1;
       }
-      puVar2 = puVar4;
-      puVar5 = (unsigned int *)*puVar4;
+      prev = n;
     }
-    for (puVar2 = *(unsigned int **)(param_1 + 0x70); puVar2 != (unsigned int *)0x0;
-        puVar2 = (unsigned int *)*puVar2) {
-      iVar1 = puVar2[2];
-      if (iVar1 == param_2) {
-        if ((*(unsigned int *)(*(int *)(iVar1 + 8) + 0x14) & 0xffffff00) == 0x501100) {
-          *(int *)(iVar1 + 0x30) = *(int *)(*(int *)(iVar1 + 8) + 0x9c) + *(int *)(iVar1 + 0x30);
+    for (n2 = c->head2; n2 != 0; n2 = n2->next) {
+      it = n2->item;
+      info = it->info;
+      if (it == target) {
+        if ((info->f14 & 0xffffff00) == 0x501100) {
+          it->f30 = info->f9c + it->f30;
           return 1;
         }
-        *(int *)(iVar1 + 0x30) = *(int *)(iVar1 + 0x30) + 1;
-        return 1;
+        it->f30 = it->f30 + 1;
+        break;
       }
     }
   }
   return 1;
 }
-

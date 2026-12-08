@@ -1,219 +1,187 @@
-#include "xdk/vectorintrinsics.h"
+/* Loads a JPEG into an L8 or A8R8G8B8 image through the D3DX copy of IJG libjpeg 6b. That build uses
+   an int boolean (decompress struct 0x1d8 bytes), so the fields used here are declared locally.
+   The setjmp call must be written as _setjmp (see func_826EA070). */
+typedef __declspec(align(16)) double jmp_buf[168];
+int _setjmp(jmp_buf env);
 
-extern void d3dx_jpeg_std_error();
-extern void fn_8265C940();
-extern void fn_829AB3C8();
-extern void fn_829AB4E0();
-extern int fn_829AB850();
-extern int fn_829AB9A8();
-extern int fn_829ABB28();
-extern int fn_829ABC28();
-extern int memcpy();
-extern int setjmp();
-extern unsigned int fn_8291C7B0[];
-extern unsigned int fn_8291C7E8[];
-extern unsigned int fn_8291C818[];
-extern unsigned int fn_8291C838[];
-extern unsigned int fn_829ADBC8[];
-extern unsigned int fn_82BA02A8[];
+typedef int boolean;
+typedef unsigned char JSAMPLE;
+typedef JSAMPLE *JSAMPROW;
+typedef JSAMPROW *JSAMPARRAY;
+typedef struct Cinfo_8291E560 *j_decompress_ptr;
 
-void fn_8291E560(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct ErrorMgr_8291E560 {
+    void (*error_exit)(j_decompress_ptr cinfo);                  /* 0x00 */
+    void (*emit_message)(j_decompress_ptr cinfo, int msg_level); /* 0x04 */
+    void (*output_message)(j_decompress_ptr cinfo);              /* 0x08 */
+    char pad0C[0x78];
+} ErrorMgr_8291E560;
+
+typedef struct MemoryMgr_8291E560 {
+    void *(*alloc_small)(j_decompress_ptr cinfo, int pool_id, unsigned int size); /* 0x00 */
+    void *(*alloc_large)(j_decompress_ptr cinfo, int pool_id, unsigned int size); /* 0x04 */
+    JSAMPARRAY (*alloc_sarray)(j_decompress_ptr cinfo, int pool_id, unsigned int samplesperrow,
+                               unsigned int numrows); /* 0x08 */
+} MemoryMgr_8291E560;
+
+typedef struct Source_8291E560 {
+    const unsigned char *next_input_byte;                              /* 0x00 */
+    unsigned int bytes_in_buffer;                                      /* 0x04 */
+    void (*init_source)(j_decompress_ptr cinfo);                       /* 0x08 */
+    boolean (*fill_input_buffer)(j_decompress_ptr cinfo);              /* 0x0c */
+    void (*skip_input_data)(j_decompress_ptr cinfo, long num_bytes);   /* 0x10 */
+    boolean (*resync_to_restart)(j_decompress_ptr cinfo, int desired); /* 0x14 */
+    void (*term_source)(j_decompress_ptr cinfo);                       /* 0x18 */
+    const void *data;                                                  /* 0x1c */
+    unsigned int size;                                                 /* 0x20 */
+} Source_8291E560;
+
+struct Cinfo_8291E560 {
+    ErrorMgr_8291E560 *err;  /* 0x00 */
+    MemoryMgr_8291E560 *mem; /* 0x04 */
+    char pad08[0x10];
+    Source_8291E560 *src; /* 0x18 */
+    char pad1C[0x2c];
+    int dct_method; /* 0x48 */
+    char pad4C[0x24];
+    unsigned int output_width;  /* 0x70 */
+    unsigned int output_height; /* 0x74 */
+    int out_color_components;   /* 0x78 */
+    int output_components;      /* 0x7c */
+    char pad80[0xc];
+    unsigned int output_scanline; /* 0x8c */
+    char pad90[0x148];
+};
+
+typedef struct ErrorHandler_8291E560 {
+    ErrorMgr_8291E560 pub;
+    jmp_buf setjmp_buffer;
+} ErrorHandler_8291E560;
+
+typedef struct Image_8291E560 {
+    int format;          /* 0x00 */
+    unsigned char *bits; /* 0x04 */
+    char pad08[0x4];
+    unsigned int width;  /* 0x0c */
+    unsigned int height; /* 0x10 */
+    unsigned int depth;  /* 0x14 */
+    char pad18[0x18];
+    unsigned int pitch;   /* 0x30 */
+    unsigned int palette; /* 0x34 */
+    unsigned int levels;  /* 0x38 */
+    char pad3C[0x4];
+    int loadBits; /* 0x40 */
+} Image_8291E560;
+
+extern ErrorMgr_8291E560 *d3dx_jpeg_std_error(ErrorMgr_8291E560 *err);
+extern void fn_829AB3C8(j_decompress_ptr cinfo, int version,
+                        unsigned int structsize);                      /* jpeg_CreateDecompress */
+extern int fn_829AB9A8(j_decompress_ptr cinfo, boolean require_image); /* jpeg_read_header */
+extern boolean fn_829ABC28(j_decompress_ptr cinfo);                    /* jpeg_start_decompress */
+extern unsigned int fn_829ABB28(j_decompress_ptr cinfo, JSAMPARRAY scanlines,
+                                unsigned int max_lines);         /* jpeg_read_scanlines */
+extern boolean fn_829AB850(j_decompress_ptr cinfo);              /* jpeg_finish_decompress */
+extern void fn_829AB4E0(j_decompress_ptr cinfo);                 /* jpeg_destroy_decompress */
+extern boolean fn_829ADBC8(j_decompress_ptr cinfo, int desired); /* jpeg_resync_to_restart */
+extern void fn_8291C7B0(j_decompress_ptr cinfo);
+extern void fn_8291C7E8(j_decompress_ptr cinfo);
+extern boolean fn_8291C818(j_decompress_ptr cinfo);
+extern void fn_8291C838(j_decompress_ptr cinfo, long num_bytes);
+extern void fn_82BA02A8();
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+int fn_8291E560(Image_8291E560 *image, const void *data, unsigned int size)
 {
-    __declspec(align(16)) unsigned char stack[2112];
-    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    unsigned int ctr;
+    struct Cinfo_8291E560 cinfo;
+    ErrorHandler_8291E560 jerr;
+    Source_8291E560 *src;
+    JSAMPARRAY buffer;
+    unsigned char *row;
+    unsigned int *pixel;
+    unsigned int *rowEnd;
+    const JSAMPLE *sample;
+    int hr;
+    unsigned int tag;
 
-    *(unsigned int *)((stack + (2132))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (2140))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (2148))) = (unsigned int)(r5);
-    if (((r4) == (0))) goto L_8291E84C;
-    if (((r5) == (0))) goto L_8291E84C;
-    r3 = ((unsigned int)stack) + (576);
-    d3dx_jpeg_std_error(r3);
-    r11 = (unsigned int)&fn_8291C7B0;
-    r10 = (unsigned int)&fn_82BA02A8;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r3);
-    r11 = (unsigned int)&fn_8291C7B0;
-    r10 = (unsigned int)&fn_82BA02A8;
-    r3 = ((unsigned int)stack) + (720);
-    *(unsigned int *)((stack + (576))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (584))) = (unsigned int)(r10);
-    r3 = (unsigned int)setjmp(r3);
-    if (((r3) != (0))) goto L_8291E690;
-    r5 = 472;
-    r4 = 62;
-    r3 = ((unsigned int)stack) + (96);
-    fn_829AB3C8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r5 = 36;
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r7 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (2148))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (2140))));
-    r8 = (unsigned int)&fn_82BA02A8;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r3);
-    r11 = r3;
-    r6 = (unsigned int)&fn_8291C818;
-    r5 = (unsigned int)&fn_8291C838;
-    *(unsigned int *)(((char *)(r7) + (32))) = (unsigned int)(r10);
-    r10 = (unsigned int)&fn_82BA02A8;
-    r4 = (unsigned int)&fn_829ADBC8;
-    *(unsigned int *)(((char *)(r7) + (28))) = (unsigned int)(r9);
-    r3 = (unsigned int)&fn_82BA02A8;
-    *(unsigned int *)(((char *)(r7) + (8))) = (unsigned int)(r10);
-    r11 = (unsigned int)&fn_829ADBC8;
-    r10 = (unsigned int)&fn_82BA02A8;
-    r28 = 0;
-    *(unsigned int *)(((char *)(r7) + (20))) = (unsigned int)(r11);
-    r9 = (unsigned int)&fn_8291C818;
-    *(unsigned int *)(((char *)(r7) + (24))) = (unsigned int)(r10);
-    r8 = (unsigned int)&fn_8291C838;
-    *(unsigned int *)(((char *)(r7) + (4))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r7) + (12))) = (unsigned int)(r9);
-    r4 = 1;
-    *(unsigned int *)(((char *)(r7) + (16))) = (unsigned int)(r8);
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((r7)) = (unsigned int)(r28);
-    r3 = (unsigned int)fn_829AB9A8(r3, r4);
-    r11 = (unsigned int)&fn_8291C7E8;
-    r30 = 1;
-    r11 = (unsigned int)&fn_8291C7E8;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r30);
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (584))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_829ABC28(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (220))));
-    r10 = 0x28000000u;
-    r29 = r10 | 0x2u;
-    if (((r11) == (1))) goto L_8291E6BC;
-    if (((r11) == (3))) goto L_8291E69C;
-L_8291E690:
-    r31 = 0x80000000u;
-    r31 = r31 | 0x4005u;
-    goto L_8291E83C;
-L_8291E69C:
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (2132))));
-    r10 = 0x28280000u;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r10 = r10 | 0x86u;
-    r9 = (r11 << 2);
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r9);
-    goto L_8291E6CC;
-L_8291E6BC:
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (2132))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    *(unsigned int *)((r31)) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-L_8291E6CC:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (212))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r10);
-    if (((r9) == (0))) goto L_8291E838;
-    r11 = 0x24810000u;
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r30);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r4 = 0x24810000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r3 = (unsigned int)((int)r9 * (int)r10);
-    fn_8265C940(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_8291E744;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r6 = 1;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (220))));
-    r4 = 1;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r3 = ((unsigned int)stack) + (96);
-    r5 = (unsigned int)((int)r9 * (int)r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    if (((r30) != (0))) goto L_8291E750;
-L_8291E744:
-    r31 = 0x80070000u;
-    r31 = r31 | 0xEu;
-    goto L_8291E83C;
-L_8291E750:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = ((r11) & 0xFFFFFE3Fu);
-    if (((r11) != (r29))) goto L_8291E7A4;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    goto L_8291E790;
-L_8291E768:
-    r5 = 1;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_829ABB28(r3, r4, r5);
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r31 = r31 + r11;
-L_8291E790:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (212))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (236))));
-    if (((r11) < (r10))) goto L_8291E768;
-    goto L_8291E830;
-L_8291E7A4:
-    r10 = 0x28280000u;
-    r10 = r10 | 0x6u;
-    if (((r11) != (r10))) goto L_8291E830;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    goto L_8291E820;
-L_8291E7BC:
-    r5 = 1;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_829ABB28(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r9 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 << 2);
-    r11 = r11 + r31;
-    if (((r31) >= (r11))) goto L_8291E820;
-    r10 = r11 - r31;
-    r11 = r9 + (-3);
-    r10 = r10 + (-1);
-    r10 = (r10 >> 2);
-    r10 = r10 + (1);
-    ctr = r10;
-L_8291E7FC:
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (3))));
-    r11 = (unsigned int)(((char *)(r11) + (3)));
-    r9 = (r9 & 0xFFFF00FFu) | ((((r10 << 8) | (r10 >> 24))) & 0x0000FF00u);
-    r10 = (r9 & 0xFFFFu);
-    r8 = (r8 & 0x000000FFu) | ((((r10 << 8) | (r10 >> 24))) & 0xFFFFFF00u);
-    *(unsigned int *)((r31)) = (unsigned int)(r8);
-    r31 = r31 + (4);
-    if (--ctr != 0) goto L_8291E7FC;
-L_8291E820:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (212))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (236))));
-    if (((r11) < (r10))) goto L_8291E7BC;
-L_8291E830:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_829AB850(r3);
-L_8291E838:
-    r31 = r28;
-L_8291E83C:
-    r3 = ((unsigned int)stack) + (96);
-    fn_829AB4E0();
-    r3 = r31;
-    goto L_8291E854;
-L_8291E84C:
-    r3 = 0x80000000u;
-    r3 = r3 | 0x4005u;
-L_8291E854:
-    return;
+    if (data == 0 || size == 0) {
+        return 0x80004005;
+    }
+    cinfo.err = d3dx_jpeg_std_error(&jerr.pub);
+    jerr.pub.error_exit = fn_8291C7B0;
+    jerr.pub.output_message = (void (*)(j_decompress_ptr))fn_82BA02A8;
+    if (_setjmp(jerr.setjmp_buffer)) {
+        goto failed;
+    }
+    fn_829AB3C8(&cinfo, 0x3e, sizeof(cinfo));
+    cinfo.src = (Source_8291E560 *)cinfo.mem->alloc_small(&cinfo, 0, sizeof(Source_8291E560));
+    src = cinfo.src;
+    src->size = size;
+    src->data = data;
+    src->init_source = (void (*)(j_decompress_ptr))fn_82BA02A8;
+    src->resync_to_restart = fn_829ADBC8;
+    src->term_source = (void (*)(j_decompress_ptr))fn_82BA02A8;
+    src->bytes_in_buffer = 0;
+    src->fill_input_buffer = fn_8291C818;
+    src->skip_input_data = fn_8291C838;
+    src->next_input_byte = 0;
+    fn_829AB9A8(&cinfo, 1);
+    cinfo.dct_method = 1;
+    jerr.pub.output_message = fn_8291C7E8;
+    fn_829ABC28(&cinfo);
+    switch (cinfo.output_components) {
+    case 1:
+        image->format = 0x28000002;
+        image->pitch = cinfo.output_width;
+        break;
+    case 3:
+        image->format = 0x28280086;
+        image->pitch = cinfo.output_width * 4;
+        break;
+    default:
+    failed:
+        hr = 0x80004005;
+        goto done;
+    }
+    image->palette = 0;
+    image->width = cinfo.output_width;
+    image->depth = 1;
+    image->height = cinfo.output_height;
+    if (image->loadBits != 0) {
+        image->levels = 1;
+        tag = 0x24810000;
+        image->bits = (unsigned char *)fn_8265C940(image->pitch * cinfo.output_height, tag);
+        if (image->bits == 0) {
+            goto outOfMemory;
+        }
+        buffer = cinfo.mem->alloc_sarray(&cinfo, 1, cinfo.output_width * cinfo.output_components, 1);
+        if (buffer == 0) {
+        outOfMemory:
+            hr = 0x8007000e;
+            goto done;
+        }
+        if ((image->format & ~0x1c0) == 0x28000002) {
+            row = image->bits;
+            while (cinfo.output_scanline < cinfo.output_height) {
+                fn_829ABB28(&cinfo, buffer, 1);
+                memcpy(row, buffer[0], cinfo.output_width);
+                row += cinfo.output_width;
+            }
+        } else if ((image->format & ~0x1c0) == 0x28280006) {
+            pixel = (unsigned int *)image->bits;
+            while (cinfo.output_scanline < cinfo.output_height) {
+                fn_829ABB28(&cinfo, buffer, 1);
+                sample = buffer[0];
+                for (rowEnd = pixel + cinfo.output_width; pixel < rowEnd; pixel++) {
+                    *pixel = (sample[0] << 16) | (sample[1] << 8) | sample[2];
+                    sample += 3;
+                }
+            }
+        }
+        fn_829AB850(&cinfo);
+    }
+    hr = 0;
+done:
+    fn_829AB4E0(&cinfo);
+    return hr;
 }

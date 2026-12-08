@@ -1,25 +1,19 @@
-extern int fn_82FACB48();
-extern int fn_82FAE140();
-
-
-void fn_82FACCE8(int param_1,__int64 param_2,char param_3)
-
+typedef struct Obj_82FACCE8 { char pad[0x5c]; int x5c; int x60; int pad64; int x68; } Obj_82FACCE8;
+extern int fn_82FAE140(int);
+extern int fn_82FACB48(Obj_82FACCE8 *, int);
+void fn_82FACCE8(Obj_82FACCE8 *o, int amount, unsigned char neg)
 {
-  __int64 lVar1;
-  int iVar2;
-  
-  lVar1 = fn_82FAE140(*(unsigned int *)(param_1 + 0x60));
-  if (param_3 == '\0') {
-    if ((int)param_2 < 0) {
-      param_2 = 0;
+    int cur = fn_82FAE140(o->x60);
+    int v = amount;
+    int r;
+    if (!neg) {
+        if (v < 0)
+            v = 0;
+    } else if (amount < -cur) {
+        v = -cur;
     }
-  }
-  else if ((int)param_2 < (int)-lVar1) {
-    param_2 = -lVar1;
-  }
-  iVar2 = fn_82FACB48(param_1,lVar1 + param_2);
-  *(int *)(param_1 + 0x68) = iVar2;
-  *(int *)(param_1 + 0x5c) = -(iVar2 - (int)param_2);
-  return;
+    r = fn_82FACB48(o, cur + v);
+    o->x68 = r;
+    { int t = cur + v; o->x5c = amount - (r - t + amount); }
 }
 

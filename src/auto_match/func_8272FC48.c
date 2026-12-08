@@ -1,74 +1,104 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*VFn)();
 
-extern int __u64tod();
-extern int fn_8269D300();
-extern int fn_8272C1E0();
-extern void fn_8272C480();
-extern void fn_8272F9D8();
-extern int fn_827A4360();
+typedef struct Bits_8272FC48 {
+  unsigned short b15 : 1;
+  unsigned short b14 : 1;
+  unsigned short b13 : 1;
+  unsigned short b12 : 1;
+  unsigned short rest : 12;
+} Bits_8272FC48;
 
-void fn_8272FC48(int *param_1,char param_2)
+typedef union Flags_8272FC48 {
+  unsigned short w;
+  Bits_8272FC48 b;
+} Flags_8272FC48;
 
+typedef struct ThirdBits_8272FC48 {
+  unsigned short hi : 10;
+  unsigned short b5 : 1;
+  unsigned short mid : 4;
+  unsigned short b0 : 1;
+} ThirdBits_8272FC48;
+
+typedef struct Third_8272FC48 {
+  char pad0[0x68];
+  ThirdBits_8272FC48 f68;
+} Third_8272FC48;
+
+typedef struct Sub_8272FC48 {
+  char pad0[0x114];
+  int f114;
+  char pad118[0x27];
+  unsigned char f13f;
+} Sub_8272FC48;
+
+typedef struct Owner_8272FC48 {
+  char pad0[0x130];
+  unsigned __int64 f130;
+  char pad138[0x9c8];
+  unsigned int fb00;
+} Owner_8272FC48;
+
+typedef struct Node_8272FC48 {
+  char pad0[8];
+  char f8[8];
+} Node_8272FC48;
+
+typedef struct Obj_8272FC48 {
+  char *vt;
+  char pad4[0x88];
+  unsigned int f8c;
+  char pad90[0x10];
+  int fa0;
+  char pada4[0x24];
+  Flags_8272FC48 fc8;
+  char padca[2];
+  unsigned int fcc;
+  char padd0[8];
+  char fd8[8];
+} Obj_8272FC48;
+
+extern unsigned char fn_8269D300(Owner_8272FC48 *o, Obj_8272FC48 *p);
+extern void fn_8272C1E0(Obj_8272FC48 *p);
+extern void fn_8272C480(void *p);
+extern void fn_8272F9D8(Obj_8272FC48 *p, Owner_8272FC48 *o);
+extern void fn_827A4360(Third_8272FC48 *t, double v);
+extern double lbl_82011630;
+
+void fn_8272FC48(Obj_8272FC48 *p, unsigned char param_2)
 {
-  int iVar1;
-  ulonglong uVar2;
-  void *pvVar3;
-  uint uVar4;
-  ushort uVar5;
-  double dVar6;
-  
-  uVar2 = (**(code **)(*param_1 + 0xa8))();
-  if (((uVar2 & 3) != 0) && (iVar1 = param_1[0x28], iVar1 != 0)) {
-    *(byte *)(iVar1 + 0x13f) = *(byte *)(iVar1 + 0x13f) | 2;
-    fn_8272C480((int)(param_1 + 0x36));
-    (**(code **)(*param_1 + 0x1ac))
-              (param_1,((ulonglong)(uint)param_1[0x33] & 0xfffffffc) + 8,
-               *(ushort *)(param_1 + 0x32) >> 0xc & 1,1);
+  int s;
+  Owner_8272FC48 *o;
+  Third_8272FC48 *t;
+
+  if (((*(VFn *)(p->vt + 0xa8))(p) & 3) != 0) {
+    s = p->fa0;
+    if (s != 0) {
+      ((Sub_8272FC48 *)s)->f13f = ((Sub_8272FC48 *)s)->f13f | 2;
+      fn_8272C480(p->fd8);
+      (*(VFn *)(p->vt + 0x1ac))(p, ((Node_8272FC48 *)(p->fcc & ~3u))->f8,
+                                p->fc8.b.b12, 1);
+    }
   }
-  param_1[0x23] = param_1[0x23] & 0xfffcffff;
-  if ((*(ushort *)(param_1 + 0x32) >> 0xe & 1) != 0) {
-    *(ushort *)(param_1 + 0x32) = *(ushort *)(param_1 + 0x32) & 0xbfff;
-    pvVar3 = (void *)(**(code **)(*param_1 + 0x40))(param_1);
-    fn_8272F9D8(param_1,pvVar3);
+  p->f8c = p->f8c & 0xfffcffff;
+  if ((unsigned char)p->fc8.b.b14) {
+    p->fc8.w = p->fc8.w & 0xbfff;
+    fn_8272F9D8(p, (Owner_8272FC48 *)(*(VFn *)(p->vt + 0x40))(p));
   }
-  if (param_2 == '\0') {
-    uVar5 = *(ushort *)(param_1 + 0x32) & 0xffbf;
+  if (param_2) {
+    fn_8272C1E0(p);
+    p->fc8.w = p->fc8.w | 0x40;
+  } else {
+    p->fc8.w = p->fc8.w & 0xffbf;
   }
-  else {
-    fn_8272C1E0(param_1);
-    uVar5 = *(ushort *)(param_1 + 0x32) | 0x40;
-  }
-  *(ushort *)(param_1 + 0x32) = uVar5;
-  if (*(int *)(param_1[0x28] + 0x114) != 0) {
-    pvVar3 = (void *)(**(code **)(*param_1 + 0x40))(param_1);
-    iVar1 = *(int *)(param_1[0x28] + 0x114);
-    uVar4 = fn_8269D300(pvVar3,param_1);
-    if (((uVar4 & 0xff) != 0) || ((*(ushort *)(iVar1 + 0x68) >> 5 & 1) != 0)) {
-      dVar6 = (double)__u64tod(*(undefined8 *)((int)pvVar3 + 0x130));
-      fn_827A4360(dVar6 * 0.001,iVar1);
-      if ((*(ushort *)(iVar1 + 0x68) & 1) == 0) {
-        *(uint *)((int)pvVar3 + 0xb00) = *(uint *)((int)pvVar3 + 0xb00) | 0x400;
+  if (((Sub_8272FC48 *)p->fa0)->f114 != 0) {
+    o = (Owner_8272FC48 *)(*(VFn *)(p->vt + 0x40))(p);
+    t = (Third_8272FC48 *)((Sub_8272FC48 *)p->fa0)->f114;
+    if (fn_8269D300(o, p) || (unsigned char)t->f68.b5) {
+      fn_827A4360(t, (double)o->f130 * lbl_82011630);
+      if (!t->f68.b0) {
+        o->fb00 = o->fb00 | 0x400;
       }
     }
   }
-  return;
 }

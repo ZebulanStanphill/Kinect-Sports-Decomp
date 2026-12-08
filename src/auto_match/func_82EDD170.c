@@ -1,67 +1,30 @@
-extern int fn_82EDBD48();
-extern int fn_82EDC118();
+typedef struct Pri_82EDD170 { int pad0; struct { char pad[0x10]; int f10; } *f4; int f8, fc, f10, f14, f18, f1c, f20, f24; int f28, f2c, f30, f34; char pad[0x120]; int f158; } Pri_82EDD170;
+typedef struct Obj_82EDD170 { Pri_82EDD170 *p; } Obj_82EDD170;
+extern int fn_82EDBD48(int a, int b, int c, ...);
+extern int fn_82EDC118(Pri_82EDD170 *p);
 
-
-unsigned __int64 fn_82EDD170(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
-
+int fn_82EDD170(Obj_82EDD170 *o, int x, int y, int w, int h, int x2, int y2, int w2, int h2)
 {
-  int iVar1;
-  unsigned int uVar2;
-  __int64 lVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int in_stack_00000054;
-  
-  iVar1 = *param_1;
-  iVar4 = (int)param_2;
-  if ((((-1 < iVar4) && (iVar5 = (int)param_3, -1 < iVar5)) && (iVar6 = (int)param_4, 0 < iVar6)) &&
-     (((0 < (int)param_5 && (iVar8 = (int)param_6, -1 < iVar8)) &&
-      ((iVar9 = (int)param_7, -1 < iVar9 &&
-       ((iVar10 = (int)param_8, 0 < iVar10 && (0 < in_stack_00000054)))))))) {
-    iVar11 = *(int *)(iVar1 + 0x28);
-    if (iVar11 < 1) {
-      iVar11 = -iVar11;
-    }
-    if (iVar4 + iVar6 <= iVar11) {
-      iVar11 = *(int *)(iVar1 + 0x2c);
-      if (iVar11 < 1) {
-        iVar11 = -iVar11;
-      }
-      if (iVar5 + (int)param_5 <= iVar11) {
-        iVar11 = *(int *)(iVar1 + 0x30);
-        if (iVar11 < 1) {
-          iVar11 = -iVar11;
-        }
-        if (iVar8 + iVar10 <= iVar11) {
-          iVar11 = *(int *)(iVar1 + 0x34);
-          if (iVar11 < 1) {
-            iVar11 = -iVar11;
-          }
-          if (iVar9 + in_stack_00000054 <= iVar11) {
-            uVar2 = *(unsigned int *)(*(int *)(iVar1 + 4) + 0x10);
-            iVar11 = fn_82EDBD48(uVar2,param_4,param_5,*(unsigned int *)(iVar1 + 0x158));
-            uVar7 = (unsigned int)param_5;
-            if ((((iVar11 == 0) &&
-                 (iVar11 = fn_82EDBD48(uVar2,param_8,in_stack_00000054), iVar11 == 0)) &&
-                (iVar11 = fn_82EDBD48(uVar2,param_2,param_3), iVar11 == 0)) &&
-               (iVar11 = fn_82EDBD48(uVar2,param_6,param_7), iVar11 == 0)) {
-              *(int *)(iVar1 + 8) = iVar4;
-              *(int *)(iVar1 + 0xc) = iVar5;
-              *(int *)(iVar1 + 0x18) = iVar8;
-              *(int *)(iVar1 + 0x1c) = iVar9;
-              *(int *)(iVar1 + 0x10) = iVar6;
-              *(unsigned int *)(iVar1 + 0x14) = uVar7;
-              *(int *)(iVar1 + 0x20) = iVar10;
-              *(int *)(iVar1 + 0x24) = in_stack_00000054;
-              lVar3 = fn_82EDC118(iVar1);
-              return -(unsigned __int64)(lVar3 == 0) & 0xffffffff80004005;
+  Pri_82EDD170 *d = o->p;
+  int v;
+  int a;
+  if (x >= 0 && y >= 0 && w >= 1 && h >= 1 && x2 >= 0 && y2 >= 0 && w2 >= 1 && h2 >= 1) {
+    v = d->f28; if (v <= 0) v = -v;
+    if (x + w <= v) {
+      v = d->f2c; if (v <= 0) v = -v;
+      if (y + h <= v) {
+        v = d->f30; if (v <= 0) v = -v;
+        if (x2 + w2 <= v) {
+          v = d->f34; if (v <= 0) v = -v;
+          if (y2 + h2 <= v) {
+            a = d->f4->f10;
+            if (fn_82EDBD48(a, w, h, d->f158) == 0 &&
+                fn_82EDBD48(a, w2, h2) == 0 &&
+                fn_82EDBD48(a, x, y) == 0 &&
+                fn_82EDBD48(a, x2, y2) == 0) {
+              d->f8 = x; d->fc = y; d->f18 = x2; d->f1c = y2;
+              d->f10 = w; d->f14 = h; d->f20 = w2; d->f24 = h2;
+              return fn_82EDC118(d) == 0 ? (int)0x80004005 : 0;
             }
           }
         }
@@ -70,4 +33,3 @@ unsigned __int64 fn_82EDD170(int *param_1,unsigned __int64 param_2,unsigned __in
   }
   return 1;
 }
-

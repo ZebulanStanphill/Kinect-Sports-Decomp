@@ -1,86 +1,53 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Sound_82432868 {
+    char pad0[0x1b8];
+    float volume; /* 0x1b8 */
+    char pad1bc[0xc];
+    int enabled;  /* 0x1c8 */
+} Sound_82432868;
 
-extern void fn_8254F190();
-extern float lbl_82193AD8;
-extern double lbl_821954B0;
-extern float lbl_8327F880;
-extern float ltcg_pool_0_0f;
+typedef struct Fade_82432868 {
+    char pad0[0x4];
+    float volume;          /* 0x04 */
+    float target;          /* 0x08 */
+    Sound_82432868 *sound; /* 0x0c */
+    char pad10[0x6c];
+    int delaying;          /* 0x7c */
+    int fading;            /* 0x80 */
+    float delay;           /* 0x84 */
+} Fade_82432868;
 
-double fn_82432868(unsigned int r3)
+typedef struct Self_82432868 {
+    char pad0[0x4];
+    Fade_82432868 *fade; /* 0x04 */
+} Self_82432868;
+
+extern float lbl_8327F880[8]; /* frame timing; [5] is the frame time */
+extern void fn_8254F190(Sound_82432868 *sound, float volume);
+
+void fn_82432868(Self_82432868 *self)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f1 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    float volume;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (124))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r11) == (0))) goto L_824328E0;
-    r10 = (unsigned int)&lbl_8327F880;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)&lbl_8327F880;
-    f12 = (double)(*(const float *)(((char *)(r11) + (132))));
-    f13 = (double)(*(const float *)(((char *)(r10) + (20))));
-    f13 = (double)(float)(f12 - f13);
-    *(float *)(((char *)(r11) + (132))) = (float)(f13);
-    if (((f13) >= (f0))) goto L_824328E0;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r9 = 0;
-    r11 = 1;
-    *(float *)(((char *)(r10) + (132))) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned int *)(((char *)(r10) + (124))) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned int *)(((char *)(r10) + (128))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    *(unsigned int *)(((char *)(r10) + (456))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    f13 = (double)(*(const float *)(((char *)(r10) + (440))));
-    *(float *)(((char *)(r11) + (4))) = (float)(f13);
-L_824328E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (128))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)&lbl_82193AD8;
-    r10 = (unsigned int)&lbl_82193AD8;
-    f13 = (double)(*(const float *)(((char *)(r11) + (8))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (8))));
-    f11 = (double)(float)(f13 - f12);
-    if (((f13) <= (f12))) goto L_82432920;
-    f13 = (double)(*(const float *)(((char *)(r10) + (-10644))));
-    goto L_82432924;
-L_82432920:
-    f13 = (double)(*(const float *)(((char *)(r10) + (24))));
-L_82432924:
-    f13 = (double)(float)(f11 * f13 + f12);
-    *(float *)(((char *)(r11) + (4))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r8 = r10;
-    f12 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r11 = (unsigned int)&lbl_821954B0;
-    r6 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (r6 | r10);
-    r7 = r11 + (40);
-    r11 = r11 + (40);
-    f11 = (double)(*(const float *)(((const char *)(r7) + (int)(r10))));
-    f12 = (f11 >= 0.0) ? f12 : f0;
-    f11 = (double)(float)(f12 - f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f0 >= 0.0) ? f13 : f12;
-    *(float *)(((char *)(r8) + (4))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    f1 = (double)(*(const float *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    fn_8254F190(r3, f1);
-    return;
-    return f1;
+    if (self->fade->delaying != 0) {
+        if ((self->fade->delay -= lbl_8327F880[5]) < 0.0f) {
+            self->fade->delay = 0.0f;
+            self->fade->delaying = 0;
+            self->fade->fading = 1;
+            self->fade->sound->enabled = 1;
+            self->fade->volume = self->fade->sound->volume;
+        }
+    }
+    if (self->fade->fading == 0) {
+        return;
+    }
+    if (self->fade->target > self->fade->volume) {
+        self->fade->volume = (self->fade->target - self->fade->volume) * 0.08f + self->fade->volume;
+    } else {
+        self->fade->volume = (self->fade->target - self->fade->volume) * 0.01f + self->fade->volume;
+    }
+    volume = self->fade->volume;
+    volume = volume >= 0.0f ? volume : 0.0f;
+    volume = volume - 100.0f >= 0.0f ? 100.0f : volume;
+    self->fade->volume = volume;
+    fn_8254F190(self->fade->sound, self->fade->volume);
 }

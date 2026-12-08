@@ -1,37 +1,71 @@
-extern int fn_82F65350();
-extern unsigned int lbl_82006848;
-extern unsigned int lbl_82015CF0;
+typedef struct Range_82FE6210 {
+    float pad0;
+    float base;
+    float lo;
+    float hi;
+} Range_82FE6210;
 
+typedef struct Obj_82FE6210 Obj_82FE6210;
 
-unsigned __int64
-fn_82FE6210(int param_1,unsigned __int64 param_2,int *param_3,int param_4,unsigned int *param_5)
+typedef struct ObjVt_82FE6210 {
+    void *slot0;
+    short (*getValue)(Obj_82FE6210 *self);
+} ObjVt_82FE6210;
 
+struct Obj_82FE6210 {
+    ObjVt_82FE6210 *vt;
+};
+
+typedef struct Desc_82FE6210 {
+    int value;
+    unsigned int flags;
+} Desc_82FE6210;
+
+typedef struct Self_82FE6210 {
+    int pad0;
+    int value;
+    unsigned int mode;
+    int padC;
+    float current;
+    short id;
+    short pad16;
+    float total;
+    Range_82FE6210 *range;
+    Obj_82FE6210 *obj;
+} Self_82FE6210;
+
+extern int fn_82F65350(void);
+extern float lbl_82006848;
+extern float lbl_82015CF0;
+
+static __forceinline float frand_82FE6210(void)
 {
-  float fVar1;
-  float fVar2;
-  unsigned short uVar4;
-  int iVar3;
-  double dVar5;
-  double dVar6;
-  
-  *(int **)(param_1 + 0x20) = param_3;
-  *(unsigned int *)(param_1 + 4) = *param_5;
-  *(unsigned int *)(param_1 + 8) = (unsigned int)param_5[1] >> 0xb & 7;
-  uVar4 = (**(int (***)())(*param_3 + 4))(param_3);
-  *(unsigned short *)(param_1 + 0x14) = uVar4;
-  *(int *)(param_1 + 0x1c) = param_4;
-  dVar6 = (double)*(float *)(param_4 + 0xc);
-  dVar5 = (double)*(float *)(param_4 + 8);
-  iVar3 = fn_82F65350();
-  fVar2 = lbl_82006848;
-  fVar1 = (float)((double)((float)(__int64)iVar3 * lbl_82015CF0) * (double)(float)(dVar6 - dVar5) +
-                 dVar5);
-  *(float *)(param_1 + 0x10) = fVar1;
-  fVar1 = *(float *)(*(int *)(param_1 + 0x1c) + 4) + fVar1;
-  *(float *)(param_1 + 0x18) = fVar1;
-  if (fVar1 < fVar2) {
-    *(float *)(param_1 + 0x18) = fVar2;
-  }
-  return 1;
+    return (float)fn_82F65350() * lbl_82015CF0;
 }
 
+int fn_82FE6210(Self_82FE6210 *self, int unused, Obj_82FE6210 *obj,
+                Range_82FE6210 *range, Desc_82FE6210 *desc)
+{
+    float hi;
+    float lo;
+    float r;
+    float v;
+    float t;
+
+    self->obj = obj;
+    self->value = desc->value;
+    self->mode = (desc->flags >> 11) & 7;
+    self->id = obj->vt->getValue(obj);
+    self->range = range;
+    hi = range->hi;
+    lo = range->lo;
+    r = frand_82FE6210();
+    v = r * (hi - lo) + lo;
+    self->current = v;
+    t = self->range->base + v;
+    self->total = t;
+    if (t < lbl_82006848) {
+        self->total = lbl_82006848;
+    }
+    return 1;
+}

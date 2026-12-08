@@ -1,119 +1,146 @@
-extern int fn_82A58478();
-extern int fn_82A58520();
-extern int fn_82A58620();
-extern int fn_82A586A8();
-extern int fn_82A58730();
-extern int fn_82A751F8();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_82005CCC;
+typedef struct Source_82A590E0 {
+    unsigned int bytes;
+    unsigned int frames;
+    unsigned int loop;
+} Source_82A590E0;
 
+typedef struct Options_82A590E0 {
+    int streaming;
+    int looping;
+    int custom;
+    int limitA;
+    int limitB;
+    unsigned int quality;
+    int pad18;
+    int wide;
+    int pad20;
+    int fixed;
+} Options_82A590E0;
 
-unsigned __int64
-fn_82A590E0(unsigned __int64 param_1,int param_2,unsigned int *param_3,int *param_4,unsigned int *param_5,
-             short *param_6)
+#pragma pack(1)
+typedef struct Format_82A590E0 {
+    unsigned int rate;
+    unsigned char channels;
+    unsigned short blocks;
+    unsigned char depth;
+    char pad8[8];
+    unsigned int quality;
+    unsigned char lanes;
+    unsigned int bits;
+} Format_82A590E0;
+#pragma pack()
 
+typedef struct Packet_82A590E0 {
+    unsigned short type;
+    unsigned short frames;
+    unsigned int bytes;
+    unsigned int blockSize;
+    unsigned short rowSize;
+    unsigned short lanes;
+    unsigned int loop;
+    unsigned short count;
+    unsigned short pad16;
+    unsigned int rate;
+    unsigned int bytesPerSec;
+    unsigned int depth;
+    unsigned int shift;
+    unsigned int blocks;
+    unsigned int channels;
+    unsigned int flag;
+    int stream;
+} Packet_82A590E0;
+
+extern float lbl_82005CCC;
+
+extern unsigned int fn_82A58478(unsigned int bytes, unsigned int frames, Format_82A590E0 *format,
+                                  unsigned int mode, Options_82A590E0 *options);
+extern unsigned int fn_82A751F8(unsigned int bytes, unsigned int rate, unsigned int mode,
+                                unsigned int count);
+extern unsigned int fn_82A586A8(unsigned int bytes, unsigned int frames, Format_82A590E0 *format,
+                                int streaming, unsigned int mode, unsigned int count);
+extern unsigned int fn_82A58620(unsigned int bytes, unsigned int frames, unsigned int rate,
+                                unsigned int depth, unsigned int mode, unsigned int count);
+extern unsigned short fn_82A58520(unsigned int bytes, unsigned int frames, unsigned int rate,
+                                  unsigned int depth, unsigned int mode, unsigned int count);
+extern int fn_82A58730(unsigned int mode, Source_82A590E0 *source, Options_82A590E0 *options,
+                       Format_82A590E0 *format, Packet_82A590E0 *packet);
+
+int fn_82A590E0(unsigned int mode, int stream, Source_82A590E0 *source, Options_82A590E0 *options,
+                Format_82A590E0 *format, Packet_82A590E0 *packet)
 {
-  float fVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  short sVar4;
-  unsigned int uVar5;
-  
-  if (((*param_4 != 0) && (param_4[1] != 0)) && (param_4[5] == 100)) {
-    return 0;
-  }
-  uVar2 = fn_82A58478(*param_3,param_3[1],param_5,param_1,param_4);
-  param_6[10] = (short)uVar2;
-  param_6[0xb] = 0;
-  uVar3 = *param_5;
-  *(unsigned int *)(param_6 + 0xc) = uVar3;
-  uVar3 = fn_82A751F8(*param_3,uVar3,param_1,uVar2);
-  *(unsigned int *)(param_6 + 0xe) = uVar3;
-  *(unsigned int *)(param_6 + 0x16) = (unsigned int)*(unsigned char *)(param_5 + 1);
-  if ((*param_4 == 0) && (param_4[9] != 0)) {
-    param_6[0x14] = 0;
-    param_6[0x15] = 1;
-    param_6[0x10] = 0;
-    param_6[0x11] = 1;
-    param_6[0x12] = 0;
-    param_6[0x13] = 1;
-  }
-  else {
-    *(unsigned int *)(param_6 + 0x14) = (unsigned int)*(unsigned short *)((int)param_5 + 5);
-    *(unsigned int *)(param_6 + 0x10) = (unsigned int)*(unsigned char *)((int)param_5 + 7);
-    if (param_4[2] != 0) {
-      uVar3 = fn_82A586A8(*param_3,param_3[1],param_5,*param_4,param_1,param_6[10]);
-      *(unsigned int *)(param_6 + 0x10) = uVar3;
-    }
-    if (((*param_4 != 0) && (param_4[1] == 0)) && ((param_4[4] != 0 || (param_4[3] != 0)))) {
-      uVar5 = *(unsigned int *)(param_6 + 0x10);
-      if (4 < uVar5) {
-        uVar5 = 4;
-      }
-      *(unsigned int *)(param_6 + 0x10) = uVar5;
-    }
-    if ((param_1 & 0xffffffff) < 3) {
-      param_6[0x12] = 0;
-      param_6[0x13] = 0xf;
-    }
-    else {
-      fVar1 = lbl_82005CCC;
-      if ((float)(__int64)(int)(lbl_82005344 / ((float)*(unsigned int *)(param_6 + 0xe) / (float)*param_3))
-          - lbl_82002AE0 <= lbl_82005CCC) {
-        fVar1 = (float)(__int64)
-                       (int)(lbl_82005344 / ((float)*(unsigned int *)(param_6 + 0xe) / (float)*param_3)) -
-                lbl_82002AE0;
-      }
-      *(int *)(param_6 + 0x12) = (int)(__int64)fVar1;
-    }
-  }
-  if ((param_1 & 0xffffffff) == 1) {
-    sVar4 = 0x160;
-  }
-  else if ((param_1 & 0xffffffff) == 2) {
-    sVar4 = 0x161;
-  }
-  else {
-    if ((param_1 & 0xffffffff) != 3) {
-      return 0;
-    }
-    if ((param_6[10] & 1U) == 0) {
-      *param_6 = (-(unsigned short)(param_4[7] != 0) & 2) + 0x162;
-      goto LAB_82a59340;
-    }
-    sVar4 = 0x163;
-  }
-  *param_6 = sVar4;
-LAB_82a59340:
-  if (param_2 != 0) {
-    *param_6 = *param_6 + 4;
-  }
-  *(unsigned int *)(param_6 + 2) = *param_3;
-  param_6[1] = (short)param_3[1];
-  *(unsigned int *)(param_6 + 8) = param_3[2];
-  param_6[7] = (unsigned short)*(unsigned char *)(param_5 + 5);
-  uVar3 = fn_82A58620(*param_3,param_3[1],*(unsigned int *)(param_6 + 0xc),
-                        *(unsigned int *)(param_6 + 0x10),param_1,param_6[10]);
-  *(unsigned int *)(param_6 + 4) = uVar3;
-  sVar4 = fn_82A58520(*param_3,param_3[1],*(unsigned int *)(param_6 + 0xc),
-                        *(unsigned int *)(param_6 + 0x10),param_1,param_6[10]);
-  param_6[6] = sVar4;
-  if (param_4[7] != 0) {
-    sVar4 = (short)*(int *)(param_6 + 0xe) << 2;
-    if (*(int *)(param_6 + 0xe) == 0x1000) {
-      sVar4 = 0x2000;
-    }
-    param_6[6] = sVar4;
-  }
-  *(unsigned int *)(param_6 + 0x18) = *(unsigned int *)((int)param_5 + 0x15) >> 2 & 1;
-  if (((*param_4 != 0) && (param_4[1] == 0)) && (param_4[5] == 0)) {
-    param_4[5] = param_5[4];
-  }
-  *(int *)(param_6 + 0x1a) = param_2;
-  *(unsigned int *)(param_6 + 0x14) =
-       (*(unsigned int *)(param_6 + 0x14) / *(unsigned int *)(param_6 + 0x10)) * *(unsigned int *)(param_6 + 0x10);
-  uVar2 = fn_82A58730(param_1,param_3,param_4,param_5,param_6);
-  return uVar2;
-}
+    unsigned int count;
 
+    if (options->streaming != 0 && options->looping != 0 && options->quality == 100) {
+        return 0;
+    }
+    count = fn_82A58478(source->bytes, source->frames, format, mode, options);
+    packet->count = count;
+    packet->pad16 = 0;
+    packet->rate = format->rate;
+    packet->bytesPerSec = fn_82A751F8(source->bytes, packet->rate, mode, count);
+    packet->channels = format->channels;
+    if (options->streaming == 0 && options->fixed != 0) {
+        packet->blocks = 1;
+        packet->depth = 1;
+        packet->shift = 1;
+    } else {
+        packet->blocks = format->blocks;
+        packet->depth = format->depth;
+        if (options->custom != 0) {
+            packet->depth = fn_82A586A8(source->bytes, source->frames, format, options->streaming,
+                                        mode, packet->count);
+        }
+        if (options->streaming != 0 && options->looping == 0 &&
+            (options->limitB != 0 || options->limitA != 0)) {
+            packet->depth = packet->depth > 4 ? 4 : packet->depth;
+        }
+        if (mode <= 2) {
+            packet->shift = 15;
+        } else {
+            float shift = (float)(int)(2.0f / ((float)packet->bytesPerSec / (float)source->bytes)) - 1.0f;
+            packet->shift = (unsigned int)(shift > lbl_82005CCC
+                                               ? lbl_82005CCC
+                                               : (float)(int)(2.0f / ((float)packet->bytesPerSec /
+                                                                       (float)source->bytes)) -
+                                                     1.0f);
+        }
+    }
+    switch (mode) {
+    case 1:
+        packet->type = 0x160;
+        break;
+    case 2:
+        packet->type = 0x161;
+        break;
+    case 3:
+        if (packet->count & 1) {
+            packet->type = 0x163;
+        } else {
+            packet->type = options->wide != 0 ? 0x164 : 0x162;
+        }
+        break;
+    default:
+        return 0;
+    }
+    if (stream != 0) {
+        packet->type += 4;
+    }
+    packet->bytes = source->bytes;
+    packet->frames = source->frames;
+    packet->loop = source->loop;
+    packet->lanes = format->lanes;
+    packet->blockSize = fn_82A58620(source->bytes, source->frames, packet->rate, packet->depth, mode,
+                                    packet->count);
+    packet->rowSize = fn_82A58520(source->bytes, source->frames, packet->rate, packet->depth, mode,
+                                  packet->count);
+    if (options->wide != 0) {
+        packet->rowSize = packet->bytesPerSec != 0x1000 ? (unsigned short)(packet->bytesPerSec * 4) : 0x2000;
+    }
+    packet->flag = (format->bits >> 2) & 1;
+    if (options->streaming != 0 && options->looping == 0 && options->quality == 0) {
+        options->quality = format->quality;
+    }
+    packet->stream = stream;
+    packet->blocks -= packet->blocks % packet->depth;
+    return fn_82A58730(mode, source, options, format, packet);
+}

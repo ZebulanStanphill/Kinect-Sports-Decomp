@@ -1,89 +1,114 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_6c;
-extern int fn_82758D20();
-extern int fn_8275EC80();
-extern int memcpy();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
+#include <string.h>
 
+typedef struct Rect_82758E40 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_82758E40;
 
-void fn_82758E40(int param_1,unsigned int param_2,unsigned int *param_3,unsigned __int64 param_4,
-                  unsigned int param_5,unsigned __int64 param_6)
+typedef struct Parameters_82758E40 {
+    unsigned char bytes[32];
+} Parameters_82758E40;
 
+typedef struct Request_82758E40 {
+    unsigned int kind;
+    int reserved04;
+    int reserved08;
+    float transform[6];
+    Parameters_82758E40 parameters;
+    unsigned int flags;
+    int reserved48;
+    int reserved4C;
+} Request_82758E40;
+
+typedef struct Shape_82758E40 Shape_82758E40;
+
+typedef struct ShapeVtable_82758E40 {
+    void *beforeBounds[5];
+    void (*getBounds)(Shape_82758E40 *, Rect_82758E40 *);
+    void *beforeSet[5];
+    void (*set)(Shape_82758E40 *, Request_82758E40 *);
+} ShapeVtable_82758E40;
+
+struct Shape_82758E40 {
+    ShapeVtable_82758E40 *vtable;
+    Rect_82758E40 bounds;
+    char pad14[0x10];
+    unsigned char flags;
+    char pad25[0x2f];
+    void *first;
+    char pad58[8];
+    void *second;
+};
+
+typedef struct Owner_82758E40 {
+    char pad00[8];
+    Shape_82758E40 *shape;
+} Owner_82758E40;
+
+extern void fn_82758D20(Owner_82758E40 *, int);
+extern void fn_8275EC80(Shape_82758E40 *, Request_82758E40 *, void *, int);
+
+void fn_82758E40(Owner_82758E40 *self, unsigned int kind, const float *transform,
+                 const Parameters_82758E40 *parameters, unsigned int flags, void *context)
 {
-  int *piVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  unsigned int uStack_98;
-  unsigned int uStack_94;
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
+    Rect_82758E40 bounds;
+    Request_82758E40 request;
+    Shape_82758E40 *shape;
+    unsigned char empty;
+    float left;
+    float top;
+    float right;
+    float bottom;
+    float value0;
+    float value1;
+    float value2;
+    float value3;
+    float value4;
+    float value5;
 
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned char auStack_6c [32];
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  
-  fn_82758D20(param_1,0);
-  piVar1 = *(int **)(param_1 + 8);
-  if ((piVar1[0x15] != 0) || (bVar3 = true, piVar1[0x18] != 0)) {
-    bVar3 = false;
-  }
-  if (!bVar3) {
-    if ((*(unsigned char *)(piVar1 + 9) & 0x10) == 0) {
-      uStack_a0 = lbl_821AAD20;
-      uStack_9c = lbl_821AAD20;
-      uStack_98 = lbl_821AAD20;
-      uStack_94 = lbl_821AAD20;
-      (**(int (***)())(*piVar1 + 0x14))(piVar1,&uStack_a0);
-      iVar2 = *(int *)(param_1 + 8);
-      *(unsigned int *)(iVar2 + 4) = uStack_a0;
-      *(unsigned int *)(iVar2 + 8) = uStack_9c;
-      *(unsigned int *)(iVar2 + 0xc) = uStack_98;
-      *(unsigned int *)(iVar2 + 0x10) = uStack_94;
-      *(unsigned char *)(*(int *)(param_1 + 8) + 0x24) = *(unsigned char *)(*(int *)(param_1 + 8) + 0x24) | 0x10;
+    fn_82758D20(self, 0);
+    shape = self->shape;
+    empty = shape->first == 0 && shape->second == 0;
+    if (!empty) {
+        if (!(shape->flags & 0x10)) {
+            bounds.left = 0.0f;
+            bounds.top = 0.0f;
+            bounds.right = 0.0f;
+            bounds.bottom = 0.0f;
+            shape->vtable->getBounds(shape, &bounds);
+            shape = self->shape;
+            left = bounds.left;
+            bottom = bounds.bottom;
+            right = bounds.right;
+            top = bounds.top;
+            shape->bounds.left = left;
+            shape->bounds.top = top;
+            shape->bounds.right = right;
+            shape->bounds.bottom = bottom;
+            self->shape->flags |= 0x10;
+        }
+        value0 = transform[0];
+        value1 = transform[1];
+        value2 = transform[2];
+        value3 = transform[3];
+        value4 = transform[4];
+        value5 = transform[5];
+        request.kind = kind;
+        request.reserved04 = 0;
+        request.reserved08 = 0;
+        request.transform[0] = value0;
+        request.transform[1] = value1;
+        request.transform[2] = value2;
+        request.transform[3] = value3;
+        request.transform[4] = value4;
+        request.transform[5] = value5;
+        request.flags = flags;
+        request.parameters = *parameters;
+        request.reserved48 = 0;
+        request.reserved4C = 0;
+        self->shape->vtable->set(self->shape, &request);
+        fn_8275EC80(self->shape, &request, context, 0);
     }
-    uStack_84 = *param_3;
-    uStack_80 = param_3[1];
-    uStack_7c = param_3[2];
-    uStack_78 = param_3[3];
-    uStack_74 = param_3[4];
-    stack_pair_90.second = 0;
-    uStack_70 = param_3[5];
-    uStack_88 = 0;
-    stack_pair_90.first = param_2;
-    memcpy(auStack_6c,param_4,0x20);
-    uStack_48 = 0;
-    uStack_44 = 0;
-    uStack_4c = param_5;
-    (**(int (***)())(**(int **)(param_1 + 8) + 0x2c))(*(int **)(param_1 + 8),&stack_pair_90.first);
-    fn_8275EC80(*(unsigned int *)(param_1 + 8),&stack_pair_90.first,param_6,0);
-  }
-  return;
 }
-

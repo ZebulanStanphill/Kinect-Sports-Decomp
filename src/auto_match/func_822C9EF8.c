@@ -1,34 +1,34 @@
-void fn_822C9EF8(unsigned int *param_1,unsigned int *param_2)
+typedef struct Storage_822C9EF8 { unsigned __int64 words[3]; } Storage_822C9EF8;
+typedef struct Functor_822C9EF8 { unsigned int handler, pad; Storage_822C9EF8 storage; } Functor_822C9EF8;
+typedef void Manager_822C9EF8(Storage_822C9EF8 *, Storage_822C9EF8 *, int);
 
+static void clear(Functor_822C9EF8 *self)
 {
-  unsigned int uVar1;
-  
-  if (param_2 != param_1) {
-    uVar1 = *param_2;
-    if (uVar1 == 0) {
-      uVar1 = *param_1;
-      if (uVar1 != 0) {
-        if ((uVar1 & 1) == 0) {
-          if (*(int (***)())(uVar1 & 0xfffffffe) != (int (**)())0x0) {
-            (**(int (***)())(uVar1 & 0xfffffffe))(param_1 + 2,param_1 + 2,2);
-          }
+    unsigned int handler = self->handler;
+    if (handler) {
+        if (!(handler & 1)) {
+            Manager_822C9EF8 *manager = *(Manager_822C9EF8 **)(handler & ~1U);
+            if (manager)
+                manager(&self->storage, &self->storage, 2);
         }
-        *param_1 = 0;
-      }
+        self->handler = 0;
     }
-    else {
-      *param_1 = uVar1;
-      if ((uVar1 & 1) == 0) {
-        (**(int (***)())(uVar1 & 0xfffffffe))(param_2 + 2,param_1 + 2,1);
-      }
-      else {
-        *(unsigned __int64 *)(param_1 + 2) = *(unsigned __int64 *)(param_2 + 2);
-        *(unsigned __int64 *)(param_1 + 4) = *(unsigned __int64 *)(param_2 + 4);
-        *(unsigned __int64 *)(param_1 + 6) = *(unsigned __int64 *)(param_2 + 6);
-      }
-      *param_2 = 0;
-    }
-  }
-  return;
 }
 
+void fn_822C9EF8(Functor_822C9EF8 *self, Functor_822C9EF8 *src)
+{
+    unsigned int handler;
+    if (src == self)
+        return;
+    handler = src->handler;
+    if (handler) {
+        self->handler = handler;
+        if (handler & 1)
+            self->storage = src->storage;
+        else
+            (**(Manager_822C9EF8 **)(handler & ~1U))(&src->storage, &self->storage, 1);
+        src->handler = 0;
+    } else {
+        clear(self);
+    }
+}

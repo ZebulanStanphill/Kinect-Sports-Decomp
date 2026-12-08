@@ -1,23 +1,21 @@
 extern int fn_8278CF00();
 
+typedef struct Obj_8278D368 {
+  char pad[0x28];
+  unsigned char b28;
+  char pad29;
+  short h2a;
+} Obj_8278D368;
 
-void fn_8278D368(int param_1,unsigned char param_2)
-
+void fn_8278D368(Obj_8278D368 *o, unsigned char v)
 {
-  unsigned char bVar1;
-  
-  if (((*(unsigned short *)(param_1 + 0x2a) >> 0xb & 1) != 0) &&
-     ((*(unsigned char *)(param_1 + 0x28) >> 1 & 1) != param_2)) {
+  if (((o->h2a >> 11) & 1) != 0 && ((o->b28 >> 1) & 1) != v) {
     fn_8278CF00();
   }
-  if (param_2 == 0) {
-    bVar1 = *(unsigned char *)(param_1 + 0x28) & 0xfd;
+  if (v == 0) {
+    o->b28 = o->b28 & 0xfd;
+  } else {
+    o->b28 = o->b28 | 2;
   }
-  else {
-    bVar1 = *(unsigned char *)(param_1 + 0x28) | 2;
-  }
-  *(unsigned char *)(param_1 + 0x28) = bVar1;
-  *(unsigned short *)(param_1 + 0x2a) = *(unsigned short *)(param_1 + 0x2a) | 0x20;
-  return;
+  o->h2a = o->h2a | 0x20;
 }
-

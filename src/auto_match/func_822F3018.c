@@ -1,86 +1,105 @@
-#include "xdk/vectorintrinsics.h"
+// Builds the vector (0, 0, distance, 0) with the distance blended between two limits when the
+// controller's virtual query succeeds, scales x and z when the owner's mode word is 0, lets
+// fn_822E5DE0 adjust it (again after fn_822FAC58 when fn_82397F30 accepts the handle) and returns it
+// through the result pointer.
+// The vector is built the way XNA Math's XMVectorSet does (four lvlx loads merged with vrlimi).
+// The 0.0f literals are the game's LTCG-pooled zero: the unit needs the pool alias
+// __real@00000000=ltcg_pool_0_0f (objects.json "pool_aliases").
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822E5DE0();
-extern int fn_822FAC58();
-extern int fn_82397F30();
-extern unsigned int lbl_82192730[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, unsigned int mask, unsigned int rotate);
 
-__vector4 fn_822F3018(unsigned int r3, unsigned int r4)
+typedef struct Owner_822F3018 {
+    char pad0[0x2c];
+    int mode;               // 0x2c
+} Owner_822F3018;
+
+typedef struct Query_822F3018 Query_822F3018;
+typedef struct QueryVtbl_822F3018 {
+    void *slots[15];
+    void *(*getActive)(Query_822F3018 *self);   // 0x3c
+} QueryVtbl_822F3018;
+struct Query_822F3018 {
+    QueryVtbl_822F3018 *vt;
+};
+
+typedef struct Blend_822F3018 {
+    char pad0[0x178];
+    float t;                // 0x178
+} Blend_822F3018;
+
+typedef struct Controller_822F3018 {
+    char pad0[0x1e4];
+    Blend_822F3018 *blend;  // 0x1e4
+    char pad1e8[0xf8];
+    Query_822F3018 *query;  // 0x2e0
+} Controller_822F3018;
+
+typedef struct Limits_822F3018 {
+    char pad0[0x14];
+    float base;             // 0x14
+    char pad18[0x4];
+    float low;              // 0x1c
+    float high;             // 0x20
+} Limits_822F3018;
+
+typedef struct Obj_822F3018 {
+    char pad0[0xc];
+    Owner_822F3018 *owner;  // 0x0c
+    Controller_822F3018 *controller;   // 0x10
+    Limits_822F3018 *limits;           // 0x14
+} Obj_822F3018;
+
+extern float lbl_82192730[];
+
+int fn_82397F30(Controller_822F3018 *handle);
+__vector4 fn_822FAC58(Owner_822F3018 *owner, __vector4 v);
+void fn_822E5DE0(__vector4 *out, Owner_822F3018 *owner, __vector4 v);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v13;
-    unsigned int ctr = 0;
+    __vector4 vx, vy, vz, vw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (16))));
-    r30 = r3;
-    r31 = r4;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (736))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r3) != (0))) goto L_822F3060;
-    f0 = (double)(*(const float *)(((char *)(r11) + (20))));
-    goto L_822F307C;
-L_822F3060:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (28))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (32))));
-    f13 = (double)(float)(f13 - f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (484))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (376))));
-    f0 = (double)(float)(f13 * f12 + f0);
-L_822F307C:
-    r11 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (80))) = (float)(f0);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r9 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (44))));
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    v1 = v13;
-    v1 = __vrlimi(v1, v13, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v1 = __vrlimi(v1, v0, 0x3, 2);
-    *(__vector4 *)(r9) = v1;
-    if (((r11) != (0))) goto L_822F30E8;
-    r11 = (unsigned int)&lbl_82192730;
-    f13 = (double)(*(const float *)((stack + (96))));
-    r10 = ((unsigned int)stack) + (96);
-    f12 = (double)(*(const float *)((stack + (104))));
-    r11 = (unsigned int)&lbl_82192730;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(float)(f13 * f0);
-    *(float *)((stack + (96))) = (float)(f13);
-    f0 = (double)(float)(f12 * f0);
-    *(float *)((stack + (104))) = (float)(f0);
-    v1 = *(const __vector4 *)(r10);
-L_822F30E8:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_822E5DE0(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_82397F30(r3);
-    r11 = ((unsigned int)stack) + (96);
-    if (((r3) == (0))) goto L_822F3120;
-    r3 = r4;
-    v1 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_822FAC58(r3, r4);
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)fn_822E5DE0(r3, r4);
-    r11 = ((unsigned int)stack) + (96);
-L_822F3120:
-    v0 = *(const __vector4 *)(r11);
-    r3 = r30;
-    *(__vector4 *)(r30) = v0;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+__vector4 *fn_822F3018(__vector4 *result, Obj_822F3018 *self)
+{
+    __vector4 v;
+    Owner_822F3018 *owner;
+    Query_822F3018 *query;
+    Limits_822F3018 *limits;
+    float z, k;
+    int mode;
+
+    query = self->controller->query;
+    if (query->vt->getActive(query) == 0) {
+        z = self->limits->base;
+    } else {
+        limits = self->limits;
+        z = (limits->high - limits->low) * self->controller->blend->t + limits->low;
+    }
+    owner = self->owner;
+    mode = owner->mode;
+    v = VectorSet(0.0f, 0.0f, z, 0.0f);
+    if (mode == 0) {
+        k = lbl_82192730[1];
+        v.vector4_f32[0] *= k;
+        v.vector4_f32[2] *= k;
+    }
+    fn_822E5DE0(&v, owner, v);
+    if (fn_82397F30(self->controller) != 0) {
+        fn_822E5DE0(&v, self->owner, fn_822FAC58(owner, v));
+    }
+    *result = v;
+    return result;
 }

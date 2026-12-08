@@ -1,83 +1,101 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ref_823AB980 Ref_823AB980;
 
-extern void fn_822315A0();
-extern unsigned int * fn_82365BD8();
-extern int fn_8239FF60();
-extern int fn_8256D470();
+typedef struct Item_823AB980 {
+    unsigned int id; /* 0x0 */
+    int pad4;
+    unsigned char active; /* 0x8 */
+} Item_823AB980;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct ItemPtr_823AB980 {
+    Item_823AB980 *px;
+    Ref_823AB980 *rep;
+} ItemPtr_823AB980;
 
-undefined8 fn_823AB980(int *param_1,int param_2,ulonglong param_3)
+typedef struct ItemVec_823AB980 {
+    ItemPtr_823AB980 *first;
+    ItemPtr_823AB980 *last;
+    ItemPtr_823AB980 *end;
+    int pad;
+} ItemVec_823AB980;
 
+typedef struct Manager_823AB980 Manager_823AB980;
+
+typedef struct ManagerVtbl_823AB980 {
+    void *slots[33];
+    int (*Contains)(Manager_823AB980 *self, unsigned int id); /* 0x84 */
+} ManagerVtbl_823AB980;
+
+struct Manager_823AB980 {
+    ManagerVtbl_823AB980 *vt; /* 0x00 */
+    int state;                /* 0x04 */
+    char pad8[0x6c - 0x8];
+    ItemVec_823AB980 pending; /* 0x6c */
+    ItemVec_823AB980 queued;  /* 0x7c */
+    float timer;              /* 0x8c */
+    char pad90[0x9c - 0x90];
+    int current; /* 0x9c */
+};
+
+typedef struct Context_823AB980 {
+    char pad0[0x2dc];
+    void *audio; /* 0x2dc */
+} Context_823AB980;
+
+extern ItemPtr_823AB980 *fn_82365BD8(ItemPtr_823AB980 *out, ItemPtr_823AB980 *src);
+extern void fn_822315A0(Ref_823AB980 *rep);
+extern ItemPtr_823AB980 **fn_8256D470(ItemPtr_823AB980 **out, ItemVec_823AB980 *v, ItemPtr_823AB980 *where);
+extern void fn_8239FF60(void *audio, int sound);
+
+int fn_823AB980(Manager_823AB980 *self, Context_823AB980 *context, unsigned int id)
 {
-  int iVar1;
-  int *piVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined1 auStack_50 [8];
-  int iStack_48;
-  void *pvStack_44;
-  
-  iVar1 = (**(code **)(*param_1 + 0x84))(param_1,param_3);
-  if (iVar1 == 0) {
-    return 1;
-  }
-  for (puVar4 = (undefined4 *)param_1[0x1b];
-      (puVar4 != (undefined4 *)param_1[0x1c] &&
-      ((ulonglong)*(uint *)*puVar4 != (param_3 & 0xffffffff))); puVar4 = puVar4 + 2) {
-  }
-  piVar2 = param_1 + 0x1f;
-  for (puVar3 = (undefined4 *)param_1[0x1f];
-      (puVar3 != (undefined4 *)param_1[0x20] &&
-      ((ulonglong)*(uint *)*puVar3 != (param_3 & 0xffffffff))); puVar3 = puVar3 + 2) {
-  }
-  if (puVar4 == (undefined4 *)param_1[0x1c]) {
-    if (puVar3 == (undefined4 *)param_1[0x20]) {
-      return 0;
+    ItemPtr_823AB980 *pending;
+    ItemPtr_823AB980 *queued;
+    ItemPtr_823AB980 item;
+    ItemPtr_823AB980 *next;
+
+    if (self->vt->Contains(self, id) == 0) {
+        return 1;
     }
-    fn_82365BD8(&iStack_48,puVar3);
-    if (*(char *)(iStack_48 + 8) != '\0') {
-      if (pvStack_44 == (void *)0x0) {
-        return 0;
-      }
-      fn_822315A0(pvStack_44);
-      return 0;
+    for (pending = self->pending.first; pending != self->pending.last; pending++) {
+        if (pending->px->id == id) {
+            break;
+        }
     }
-  }
-  else {
-    fn_82365BD8(&iStack_48,puVar4);
-    if (*(char *)(iStack_48 + 8) == '\0') goto LAB_823aba7c;
-    param_1[0x27] = 0;
-    fn_8239FF60(*(undefined4 *)(param_2 + 0x2dc),0x1b);
-    piVar2 = param_1 + 0x1b;
-    puVar3 = puVar4;
-  }
-  fn_8256D470(auStack_50,piVar2,puVar3);
-  if ((float)param_1[0x23] <= 0.0) {
-    param_1[1] = 2;
-  }
-LAB_823aba7c:
-  if (pvStack_44 != (void *)0x0) {
-    fn_822315A0(pvStack_44);
-  }
-  return 1;
+    for (queued = self->queued.first; queued != self->queued.last; queued++) {
+        if (queued->px->id == id) {
+            break;
+        }
+    }
+    if (pending != self->pending.last) {
+        fn_82365BD8(&item, pending);
+        if (item.px->active) {
+            self->current = 0;
+            fn_8239FF60(context->audio, 0x1b);
+            fn_8256D470(&next, &self->pending, pending);
+            if (self->timer <= 0.0f) {
+                self->state = 2;
+            }
+        }
+        if (item.rep != 0) {
+            fn_822315A0(item.rep);
+        }
+        return 1;
+    }
+    if (queued != self->queued.last) {
+        fn_82365BD8(&item, queued);
+        if (!item.px->active) {
+            fn_8256D470(&next, &self->queued, queued);
+            if (self->timer <= 0.0f) {
+                self->state = 2;
+            }
+            if (item.rep != 0) {
+                fn_822315A0(item.rep);
+            }
+            return 1;
+        }
+        if (item.rep != 0) {
+            fn_822315A0(item.rep);
+        }
+    }
+    return 0;
 }

@@ -1,48 +1,33 @@
-extern int fn_822315A0();
-extern int fn_82517978();
-extern int fn_8265C9E0();
-extern int fn_827DE858();
-extern unsigned int iStack_3c;
-extern unsigned int lbl_821CA75C;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
-
-
-unsigned int * fn_8259B070(int param_1,unsigned __int64 param_2)
-
+typedef struct { unsigned first; unsigned second; } Pair_8259B070;
+typedef struct { int pad[1]; unsigned a; unsigned b; char pad2[0x88]; int f94; } Src_8259B070;
+extern int fn_822315A0(unsigned);
+extern int fn_82517978(Pair_8259B070 *, unsigned, unsigned, int);
+extern void *fn_8265C9E0(int);
+extern int fn_827DE858(void *, Pair_8259B070 *, unsigned);
+extern int lbl_821CA75C;
+unsigned *fn_8259B070(Src_8259B070 *src, unsigned param_2)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  struct { unsigned int first; int second; } stack_pair_40;
-
-  struct { unsigned int first; unsigned int second; } stack_pair_38;
-
-
-  puVar3 = (unsigned int *)fn_8265C9E0(0x44);
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
+  unsigned *o;
+  Pair_8259B070 p1, p2;
+  unsigned s2;
+  unsigned flag;
+  o = (unsigned *)fn_8265C9E0(0x44);
+  if (o != 0) {
+    p1.first = 0; p1.second = 0;
+    fn_82517978(&p1, src->a, src->b, 1);
+    p2.first = 0; p2.second = 0;
+    flag = src->f94 == 2;
+    s2 = p1.second;
+    fn_82517978(&p2, p1.first, s2, 0);
+    fn_827DE858(o, &p2, param_2);
+    o[0xf] = flag;
+    o[5] = 0;
+    o[9] = 0;
+    o[0] = (unsigned)&lbl_821CA75C;
+    o[0xd] = 0;
+    o[0x10] = 0;
+    if (s2 != 0) fn_822315A0(s2);
+    return o;
   }
-  else {
-    stack_pair_40.first = 0;
-    stack_pair_40.second = 0;
-    fn_82517978(&stack_pair_40.first,*(unsigned int *)(param_1 + 4),*(unsigned int *)(param_1 + 8),1);
-    iVar2 = stack_pair_40.second;
-    stack_pair_38.first = 0;
-    stack_pair_38.second = 0;
-    iVar1 = *(int *)(param_1 + 0x94);
-    fn_82517978(&stack_pair_38.first,stack_pair_40.first,stack_pair_40.second,0);
-    fn_827DE858(puVar3,&stack_pair_38.first,param_2);
-    puVar3[0xf] = (unsigned int)LZCOUNT(iVar1 + -2) >> 5;
-    puVar3[5] = 0;
-    puVar3[9] = 0;
-    *puVar3 = &lbl_821CA75C;
-    puVar3[0xd] = 0;
-    puVar3[0x10] = 0;
-    if (iVar2 != 0) {
-      fn_822315A0(iVar2);
-    }
-  }
-  return puVar3;
+  return 0;
 }

@@ -1,161 +1,118 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255D288();
-extern int fn_825D4FE8();
-extern int fn_8263C7F0();
-extern unsigned int lbl_82191EA0[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_821CB8A4[];
-extern float ltcg_pool_0_0f;
+typedef struct Matrix_8262AA30 {
+    __vector4 rows[4];
+} Matrix_8262AA30;
 
-void fn_8262AA30(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Source_8262AA30 {
+    char pad000[0x4c];
+    void *body;             /* 0x04C */
+    __vector4 offset;       /* 0x050 */
+    char pad060[0x90];
+    Matrix_8262AA30 transform; /* 0x0F0 */
+    char pad130[0x790];
+    void *skeleton;         /* 0x8C0 */
+} Source_8262AA30;
+
+typedef struct Attachment_8262AA30 {
+    Matrix_8262AA30 transform; /* 0x00 */
+    void *skeleton;         /* 0x40 */
+    int bone;               /* 0x44 */
+    float weight;           /* 0x48 */
+    int parent;             /* 0x4C */
+    int child;              /* 0x50 */
+} Attachment_8262AA30;
+
+typedef struct Effect_8262AA30 {
+    void *vtable;                    /* 0x0000 */
+    char pad0004[0x14];
+    float size;                      /* 0x0018 */
+    char pad001C[0x4];
+    __vector4 offset;                /* 0x0020 */
+    int visible;                     /* 0x0030 */
+    int enabled;                     /* 0x0034 */
+    char pad0038[0x8];
+    unsigned int flags;              /* 0x0040 */
+    char pad0044[0xc];
+    void *texture;                   /* 0x0050 */
+    float radius;                    /* 0x0054 */
+    char pad0058[0xc808];
+    float fade;                      /* 0xC860 */
+    float spread;                    /* 0xC864 */
+    float time;                      /* 0xC868 */
+    char padC86C[0x4];
+    Attachment_8262AA30 attachment;  /* 0xC870 */
+    char padC8D0[0x17a0];
+    int attached;                    /* 0xE070 */
+    char padE074[0x3c];
+    char bounds[0x10];               /* 0xE0B0 */
+    char extents[0x4];               /* 0xE0C0 */
+    float delay;                     /* 0xE0C4 */
+    Source_8262AA30 *source;         /* 0xE0C8 */
+    int owner;                       /* 0xE0CC */
+    unsigned char started;           /* 0xE0D0 */
+    unsigned char finished;          /* 0xE0D1 */
+    unsigned char looping;           /* 0xE0D2 */
+    char padE0D3[0x21];
+    unsigned char paused;            /* 0xE0F4 */
+    char padE0F5[0x3];
+    void *first;                     /* 0xE0F8 */
+    void *last;                      /* 0xE0FC */
+    void *end;                       /* 0xE100 */
+} Effect_8262AA30;
+
+extern char lbl_821CB8A4[];
+extern void fn_825D4FE8(Effect_8262AA30 *self, void *scene, int kind);
+extern void *fn_8263C7F0(int width, int height, int levels, int usage, int a, int format, int b, int pool);
+extern void fn_8255D288(Source_8262AA30 *source, void *bounds, void *out);
+
+Effect_8262AA30 *fn_8262AA30(Effect_8262AA30 *self, void *scene, Source_8262AA30 *source, int owner,
+                             int once)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v11, v12, v13;
+    fn_825D4FE8(self, scene, 3);
+    self->delay = 0.0f;
+    self->owner = owner;
+    self->source = source;
+    self->started = 0;
+    self->vtable = lbl_821CB8A4;
+    self->finished = 0;
+    self->looping = once == 0;
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    self->texture = fn_8263C7F0(0x80, 0x80, 1, 1, 0, 0x18280186, 0, 3);
+    fn_8255D288(source, self->bounds, &self->size);
+    self->size = self->size * 3.0f;
+    if (source != 0) {
+        Attachment_8262AA30 *attachment = &self->attachment;
+        int attached;
 
-    *(double *)((stack + (-80))) = (double)(f31);
-    r30 = r5;
-    r5 = 3;
-    r31 = r3;
-    r29 = r7;
-    r3 = (unsigned int)fn_825D4FE8(r5);
-    r11 = 0x00000000u;
-    r27 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = 0x00000000u;
-    r11 = r11 | 0xE0C4u;
-    r9 = r9 | 0xE0CCu;
-    r10 = 0x00000000u;
-    r5 = 0x00000000u;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r10 = r10 | 0xE0C8u;
-    r4 = 0x00000000u;
-    *(float *)(((const char *)(r31) + (int)(r11))) = (float)(f31);
-    r3 = 0x00000000u;
-    *(unsigned int *)(((const char *)(r31) + (int)(r9))) = (unsigned int)(r6);
-    r8 = 0x00000000u;
-    r7 = 0x00000000u;
-    r28 = 0x00000000u;
-    *(unsigned int *)(((const char *)(r31) + (int)(r10))) = (unsigned int)(r30);
-    r11 = r5 | 0xE0D2u;
-    r5 = r4 | 0xE0F8u;
-    r8 = r8 | 0xE0D0u;
-    r6 = r3 | 0xE0FCu;
-    r7 = r7 | 0xE0D1u;
-    r4 = r28 | 0xE100u;
-    r26 = (unsigned int)&lbl_821CB8A4;
-    r29 = 0;
-    r10 = (unsigned int)&lbl_821CB8A4;
-    *(unsigned char *)(((const char *)(r31) + (int)(r8))) = (unsigned char)(r29);
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    r8 = 0x18280000u;
-    *(unsigned char *)(((const char *)(r31) + (int)(r7))) = (unsigned char)(r29);
-    r10 = 3;
-    *(unsigned char *)(((const char *)(r31) + (int)(r11))) = (unsigned char)(r9);
-    r9 = 0;
-    *(unsigned int *)(((const char *)(r31) + (int)(r5))) = (unsigned int)(r29);
-    r8 = r8 | 0x186u;
-    *(unsigned int *)(((const char *)(r31) + (int)(r6))) = (unsigned int)(r29);
-    r7 = 0;
-    *(unsigned int *)(((const char *)(r31) + (int)(r4))) = (unsigned int)(r29);
-    r6 = 1;
-    r5 = 1;
-    r4 = 128;
-    r3 = 128;
-    r3 = (unsigned int)fn_8263C7F0(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r3);
-    r26 = r31 + (65536);
-    r27 = r31 + (24);
-    r26 = r26 + (-8016);
-    r5 = r27;
-    r4 = r26;
-    r3 = r30;
-    r3 = (unsigned int)fn_8255D288(r3, r4, r5);
-    r11 = (unsigned int)&lbl_82191EA0;
-    f13 = (double)(*(const float *)(((char *)(r31) + (24))));
-    r24 = 1;
-    r25 = (unsigned int)&lbl_82191EA0;
-    f0 = (double)(*(const float *)(((char *)(r25) + (1892))));
-    f0 = (double)(float)(f13 * f0);
-    *(float *)(((char *)(r31) + (24))) = (float)(f0);
-    if (((r30) == (0))) goto L_8262ABFC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (76))));
-    r11 = r31 + (65536);
-    r28 = 32;
-    r11 = r11 + (-14224);
-    if (((r10) == (0))) goto L_8262ABC8;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (2240))));
-    if (((r7) == (0))) goto L_8262ABC8;
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r11) + (64))) = (unsigned int)(r7);
-    r6 = r30 + (240);
-    r8 = 16;
-    r9 = 48;
-    r5 = (unsigned int)&lbl_821CA45C;
-    r10 = -1;
-    v0 = *(const __vector4 *)(r6);
-    r7 = r24;
-    v13 = *(const __vector4 *)(((const char *)(r6) + (16)));
-    v12 = *(const __vector4 *)(((const char *)(r6) + (32)));
-    v11 = *(const __vector4 *)(((const char *)(r6) + (48)));
-    *(unsigned int *)(((char *)(r11) + (68))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r5) + (4))));
-    *(unsigned int *)(((char *)(r11) + (76))) = (unsigned int)(r10);
-    *(float *)(((char *)(r11) + (72))) = (float)(f0);
-    *(unsigned int *)(((char *)(r11) + (80))) = (unsigned int)(r10);
-    *(__vector4 *)(r11) = v0;
-    *(__vector4 *)(((const char *)(r11) + (16))) = v13;
-    *(__vector4 *)(((const char *)(r11) + (32))) = v12;
-    *(__vector4 *)(((const char *)(r11) + (48))) = v11;
-    goto L_8262ABCC;
-L_8262ABC8:
-    r7 = r29;
-L_8262ABCC:
-    r11 = 0x00000000u;
-    r5 = r31 + (65536);
-    r11 = r11 | 0xE070u;
-    r4 = r26;
-    r5 = r5 + (-8000);
-    r3 = r30;
-    *(unsigned int *)(((const char *)(r31) + (int)(r11))) = (unsigned int)(r7);
-    r3 = (unsigned int)fn_8255D288(r3, r4, r5);
-    r11 = 80;
-    v0 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    *(__vector4 *)(((const char *)(r31) + (int)(r28))) = v0;
-    goto L_8262AC08;
-L_8262ABFC:
-    r11 = 0x00000000u;
-    r11 = r11 | 0xE070u;
-    *(unsigned int *)(((const char *)(r31) + (int)(r11))) = (unsigned int)(r29);
-L_8262AC08:
-    r11 = 0x00000000u;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r9 = 0x00000000u;
-    f12 = (double)(*(const float *)((r27)));
-    r8 = 0x00000000u;
-    f11 = (double)(*(const float *)(((char *)(r31) + (36))));
-    r7 = 0x00000000u;
-    f0 = (double)(*(const float *)(((char *)(r25) + (-1776))));
-    r11 = r11 | 0xE0F4u;
-    f13 = (double)(*(const float *)(((char *)(r25) + (272))));
-    r9 = r9 | 0xC868u;
-    f0 = (double)(float)(f12 * f0 + f11);
-    r8 = r8 | 0xC860u;
-    f13 = (double)(float)(f12 * f13);
-    r7 = r7 | 0xC864u;
-    *(float *)(((char *)(r31) + (84))) = (float)(f0);
-    r10 = r10 | 0x6u;
-    *(unsigned char *)(((const char *)(r31) + (int)(r11))) = (unsigned char)(r29);
-    r11 = r31 + (48);
-    *(float *)(((const char *)(r31) + (int)(r9))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r10);
-    *(float *)(((const char *)(r31) + (int)(r8))) = (float)(f31);
-    r3 = r31;
-    *(float *)(((const char *)(r31) + (int)(r7))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r24);
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r24);
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return;
+        if (source->body != 0 && source->skeleton != 0) {
+            attachment->skeleton = source->skeleton;
+            attachment->bone = -1;
+            attachment->parent = -1;
+            attachment->weight = 1.0f;
+            attachment->child = -1;
+            attachment->transform = source->transform;
+            attached = 1;
+        } else {
+            attached = 0;
+        }
+        self->attached = attached;
+        fn_8255D288(source, self->bounds, self->extents);
+        self->offset = source->offset;
+    } else {
+        self->attached = 0;
+    }
+    self->radius = self->size * 1.5f + *(float *)((char *)self + 0x24);
+    self->paused = 0;
+    self->time = 0.0f;
+    self->flags |= 6;
+    self->fade = 0.0f;
+    self->spread = self->size * 0.7f;
+    self->visible = 1;
+    self->enabled = 1;
+    return self;
 }

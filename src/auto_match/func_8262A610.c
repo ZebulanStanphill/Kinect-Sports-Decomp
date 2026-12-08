@@ -1,52 +1,101 @@
-extern int fn_82631578();
-extern int fn_82631920();
-extern int fn_82637B30();
-extern int fn_82637BC0();
-extern int fn_82637C50();
-extern int fn_82637CE0();
-extern int fn_82637D70();
-extern int fn_82637DE0();
-extern int fn_82637E50();
-extern unsigned int lbl_82195B90;
-extern unsigned int lbl_8327F8B0;
-extern unsigned int uRam831c1d74;
-extern unsigned int uRam8327f958;
+typedef struct Device_8262A610 {
+    char pad0[0x10];
+    unsigned __int64 dirty;     /* 0x10 */
+    unsigned __int64 dirtyHigh; /* 0x18 */
+    char pad20[0x480 - 0x20];
+    unsigned int blendControl; /* 0x480 */
+    char pad484[0x2904 - 0x484];
+    float alphaRef; /* 0x2904 */
+    char pad2908[0x2934 - 0x2908];
+    unsigned int depthControl; /* 0x2934 */
+    char pad2938[0x293C - 0x2938];
+    unsigned int colorControl; /* 0x293c */
+    char pad2940[0x2948 - 0x2940];
+    unsigned int cullMode; /* 0x2948 */
+    char pad294C[0x2ED8 - 0x294C];
+    unsigned int viewportFlags; /* 0x2ed8 */
+} Device_8262A610;
 
+typedef struct Context_8262A610 {
+    Device_8262A610 *device; /* 0x0 */
+} Context_8262A610;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Self_8262A610 {
+    char pad0[0x96C];
+    void *batcher; /* 0x96c */
+} Self_8262A610;
 
-void fn_8262A610(unsigned __int64 param_1,unsigned int *param_2)
+typedef struct Settings_8262A610 {
+    char pad0[0x8C];
+    unsigned int viewportFlags; /* 0x8c */
+} Settings_8262A610;
 
+typedef struct Shaders_8262A610 {
+    char pad0[0x18];
+    void *pixelShader; /* 0x18 */
+} Shaders_8262A610;
+
+extern void *lbl_8327F8B0;
+extern Shaders_8262A610 lbl_8327F940;
+extern Settings_8262A610 lbl_831C1CE8;
+
+extern void fn_82637B30(Device_8262A610 *device, int enable);
+extern void fn_82637BC0(Device_8262A610 *device, unsigned int value);
+extern void fn_82637C50(Device_8262A610 *device, unsigned int value);
+extern void fn_82637CE0(Device_8262A610 *device, unsigned int value);
+extern void fn_82637D70(Device_8262A610 *device, unsigned int value);
+extern void fn_82637DE0(Device_8262A610 *device, unsigned int value);
+extern void fn_82637E50(Device_8262A610 *device, unsigned int value);
+extern void fn_82631920(Device_8262A610 *device, void *shader);
+extern void fn_82631578(Device_8262A610 *device, void *shader);
+extern void fn_82547F50(void *batcher, int flags, Device_8262A610 *device);
+extern void fn_82540FA0(Context_8262A610 *context, int flags);
+
+static __forceinline void ClearFlags(unsigned int *flags, unsigned int mask)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  
-  iVar1 = *(int *)*param_2;
-  *(unsigned int *)(iVar1 + 0x2934) = *(unsigned int *)(iVar1 + 0x2934) & 0xfffffffb;
-  *(unsigned __int64 *)(iVar1 + 0x10) = *(unsigned __int64 *)(iVar1 + 0x10) | 0x800;
-  uVar3 = fn_82637B30(iVar1,1);
-  uVar2 = lbl_82195B90;
-  *(unsigned int *)(iVar1 + 0x293c) = *(unsigned int *)(iVar1 + 0x293c) | 8;
-  *(unsigned __int64 *)(iVar1 + 0x10) = *(unsigned __int64 *)(iVar1 + 0x10) | 0x40200;
-  *(unsigned int *)(iVar1 + 0x2904) = uVar2;
-  *(unsigned __int64 *)(iVar1 + 0x10) = *(unsigned __int64 *)(iVar1 + 0x10) | 0x8000000;
-  uVar3 = fn_82637BC0(uVar3,0);
-  uVar3 = fn_82637C50(uVar3,6);
-  uVar3 = fn_82637CE0(uVar3,7);
-  *(unsigned int *)(iVar1 + 0x2948) = *(unsigned int *)(iVar1 + 0x2948) & 0xfffffff8;
-  *(unsigned __int64 *)(iVar1 + 0x10) = *(unsigned __int64 *)(iVar1 + 0x10) | 0x40;
-  uVar3 = fn_82637D70(uVar3,0);
-  uVar3 = fn_82637DE0(uVar3,0xc);
-  uVar3 = fn_82637E50(uVar3,7);
-  *(unsigned int *)(iVar1 + 0x480) = *(unsigned int *)(iVar1 + 0x480) & 0xffffe3ff;
-  *(unsigned __int64 *)(iVar1 + 0x18) = *(unsigned __int64 *)(iVar1 + 0x18) | 0x80000000;
-  *(unsigned int *)(iVar1 + 0x480) = *(unsigned int *)(iVar1 + 0x480) & 0xffff1fff;
-  *(unsigned __int64 *)(iVar1 + 0x18) = *(unsigned __int64 *)(iVar1 + 0x18) | 0x80000000;
-  fn_82631920(uVar3,lbl_8327F8B0);
-  *(unsigned int *)(iVar1 + 0x2ed8) = uRam831c1d74;
-  *(unsigned __int64 *)(iVar1 + 0x10) = *(unsigned __int64 *)(iVar1 + 0x10) | 0x80000;
-                    /* WARNING: Subroutine does not return */
-  fn_82631578(iVar1,uRam8327f958);
+    *flags &= ~mask;
 }
 
+static __forceinline void SetFlags(unsigned int *flags, unsigned int mask)
+{
+    *flags |= mask;
+}
+
+static __forceinline void SetDirty(unsigned __int64 *dirty, unsigned __int64 mask)
+{
+    *dirty |= mask;
+}
+
+void fn_8262A610(Self_8262A610 *self, Context_8262A610 **contextRef)
+{
+    Context_8262A610 *context;
+    Device_8262A610 *device;
+
+    context = *contextRef;
+    device = context->device;
+    ClearFlags(&device->depthControl, 4);
+    SetDirty(&device->dirty, 0x800);
+    fn_82637B30(device, 1);
+    SetFlags(&device->colorControl, 8);
+    SetDirty(&device->dirty, 0x40200);
+    device->alphaRef = 0.019607844f;
+    SetDirty(&device->dirty, 0x8000000);
+    fn_82637BC0(device, 0);
+    fn_82637C50(device, 6);
+    fn_82637CE0(device, 7);
+    ClearFlags(&device->cullMode, 7);
+    SetDirty(&device->dirty, 0x40);
+    fn_82637D70(device, 0);
+    fn_82637DE0(device, 0xC);
+    fn_82637E50(device, 7);
+    ClearFlags(&device->blendControl, 0x1C00);
+    SetDirty(&device->dirtyHigh, 0x80000000);
+    ClearFlags(&device->blendControl, 0xE000);
+    SetDirty(&device->dirtyHigh, 0x80000000);
+    fn_82631920(device, lbl_8327F8B0);
+    device->viewportFlags = lbl_831C1CE8.viewportFlags;
+    SetDirty(&device->dirty, 0x80000);
+    fn_82631578(device, lbl_8327F940.pixelShader);
+    fn_82547F50(self->batcher, 0, device);
+    fn_82540FA0(context, 0);
+}

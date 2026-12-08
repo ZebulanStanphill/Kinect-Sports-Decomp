@@ -1,39 +1,32 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct E_82759708 { unsigned char a; char pad[3]; unsigned int b; } E_82759708;
+typedef struct S_82759708 {
+  char pad[8];
+  unsigned char f8;
+  unsigned char f9;
+  unsigned short n;
+  E_82759708 *e;
+  float f;
+} S_82759708;
 
-
-unsigned __int64 fn_82759708(int param_1,int param_2)
-
+static int eq(E_82759708 *x, E_82759708 *y)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  uVar2 = (unsigned int)*(unsigned short *)(param_1 + 10);
-  if ((((uVar2 != *(unsigned short *)(param_2 + 10)) || (*(char *)(param_1 + 9) != *(char *)(param_2 + 9)))
-      || (*(float *)(param_1 + 0x10) != *(float *)(param_2 + 0x10))) ||
-     (*(char *)(param_1 + 8) != *(char *)(param_2 + 8))) {
+  return x->a == y->a && x->b == y->b;
+}
+
+int fn_82759708(S_82759708 *p1, S_82759708 *p2)
+{
+  S_82759708 *q1 = p1, *q2 = p2;
+  unsigned int i;
+  unsigned int n = q1->n;
+  if (n != q2->n || q1->f9 != q2->f9 || q1->f != q2->f || q1->f8 != q2->f8) {
     return 0;
   }
-  uVar3 = 0;
-  if (uVar2 != 0) {
-    iVar4 = 0;
-    do {
-      if ((*(char *)(iVar4 + *(int *)(param_1 + 0xc)) != *(char *)(iVar4 + *(int *)(param_2 + 0xc)))
-         || (bVar1 = true,
-            *(int *)(iVar4 + *(int *)(param_1 + 0xc) + 4) !=
-            *(int *)(iVar4 + *(int *)(param_2 + 0xc) + 4))) {
-        bVar1 = false;
-      }
-      if (!bVar1) {
-        return 0;
-      }
-      uVar3 = uVar3 + 1;
-      iVar4 = iVar4 + 8;
-    } while (uVar3 < uVar2);
+  for (i = 0; i < n; i++) {
+    unsigned char ok;
+    ok = (q1->e[i].a == q2->e[i].a && q1->e[i].b == q2->e[i].b);
+    if (!ok) {
+      return 0;
+    }
   }
   return 1;
 }
-

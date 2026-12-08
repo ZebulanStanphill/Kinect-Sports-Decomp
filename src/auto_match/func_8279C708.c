@@ -1,47 +1,64 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Col_8279C708 {
+    unsigned char a;
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+} Col_8279C708;
 
-extern void fn_8279C5F0();
+typedef struct Prop_8279C708 {
+    Col_8279C708 value;   /* +0x00 (obj +0x18) */
+    int pad4;             /* +0x04 */
+    int pad8;             /* +0x08 */
+    unsigned char lo : 4; /* +0x0C (obj +0x24) */
+    unsigned char has : 1;
+    unsigned char hi : 3;
+} Prop_8279C708;
 
-void fn_8279C708(void *param_1,int param_2)
+typedef struct Obj_8279C708 {
+    char pad[0x18];
+    Prop_8279C708 prop;
+} Obj_8279C708;
 
+typedef struct Dirty_8279C708 {
+    char pad[0x18];
+    unsigned char d0;
+    unsigned char d1;
+} Dirty_8279C708;
+
+typedef struct Self_8279C708 {
+    char pad[0x14];
+    Dirty_8279C708 *dirty;
+} Self_8279C708;
+
+extern Obj_8279C708 *fn_8279C5F0(void);
+
+static __forceinline Col_8279C708 *GetProp_8279C708(Col_8279C708 *out, Prop_8279C708 *p)
 {
-  int iVar1;
-  void *pvVar2;
-  undefined4 uStack_20;
-  
-  pvVar2 = param_1;
-  fn_8279C5F0(param_1);
-  if ((*(byte *)((int)pvVar2 + 0x24) & 8) == 0) {
-    uStack_20 = 0;
-  }
-  else {
-    uStack_20 = *(int *)((int)pvVar2 + 0x18);
-  }
-  if (uStack_20 != param_2) {
-    *(int *)((int)pvVar2 + 0x18) = param_2;
-    *(byte *)((int)pvVar2 + 0x24) = *(byte *)((int)pvVar2 + 0x24) | 8;
-    iVar1 = *(int *)((int)param_1 + 0x14);
-    *(undefined1 *)(iVar1 + 0x18) = 0;
-    *(undefined1 *)(iVar1 + 0x19) = 0;
-  }
-  return;
+    if (p->has) {
+        *out = p->value;
+    } else {
+        out->r = 0;
+        out->g = 0;
+        out->b = 0;
+        out->a = 0;
+    }
+    return out;
+}
+
+void fn_8279C708(Self_8279C708 *param_1, unsigned int param_2)
+{
+    Obj_8279C708 *o;
+    Prop_8279C708 *p;
+    Col_8279C708 tmp;
+    Dirty_8279C708 *d;
+
+    o = fn_8279C5F0();
+    p = &o->prop;
+    if (*(unsigned int *)GetProp_8279C708(&tmp, p) != param_2) {
+        *(unsigned int *)&p->value = param_2;
+        p->has = 1;
+        d = param_1->dirty;
+        d->d0 = 0;
+        d->d1 = 0;
+    }
 }

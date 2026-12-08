@@ -1,67 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+// When the owner's current target (+0x24 of the owner at +0x0c) changed, resets the target's
+// scale (+0x140) to (1, 1, 1, 0), raises its flag (+0x160) and places it at the owner's position
+// (+0x80) minus an offset built from the owner's rotated axis (fn_822B69A0) and its cross product
+// with the axis in v72, weighted by the target's scaled size (+0x150 * +0x140) x and z.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B69A0();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, unsigned int mask, unsigned int rotate);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __VMXGetReg(int n);
 
-void fn_82306678(unsigned int r3)
+typedef struct Target_82306678 {
+    char pad0[0x130];
+    __vector4 position;     // 0x130
+    __vector4 scale;        // 0x140
+    __vector4 size;         // 0x150
+    int placed;             // 0x160
+} Target_82306678;
+
+typedef struct Owner_82306678 {
+    char pad0[0x24];
+    Target_82306678 *target; // 0x24
+    char pad28[0x58];
+    __vector4 position;     // 0x80
+} Owner_82306678;
+
+typedef struct Obj_82306678 {
+    char pad0[0xc];
+    Owner_82306678 *owner;  // 0x0c
+    char pad10[0x4];
+    Target_82306678 *placedTarget; // 0x14
+} Obj_82306678;
+
+extern const float lbl_821CA45C[2];
+
+__vector4 *fn_822B69A0(__vector4 *out, const Owner_82306678 *obj);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11;
-    __vector4 v0, v9, v10, v11, v12, v13, v31, v72;
+    __vector4 vx, vy, vz, vw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r9 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r10) == (0))) goto L_8230675C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    if (((r11) == (r10))) goto L_8230675C;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r7 = 4;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r6 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = r10 + (320);
-    r6 = (unsigned int)&ltcg_pool_0_0f;
-    r5 = 128;
-    v0 = __lvlx((const void *)(r11), (int)(4));
-    r3 = ((unsigned int)stack) + (96);
-    v13 = v0;
-    v12 = v0;
-    v11 = __lvlx((const void *)(r6), (int)(0));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(r8) = v13;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    v31 = *(const __vector4 *)(((const char *)(r4) + (128)));
-    r3 = (unsigned int)fn_822B69A0(r3, r4, r5);
-    r11 = 336;
-    v0 = *(const __vector4 *)(r8);
-    r8 = ((unsigned int)stack) + (80);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (336)));
-    r7 = ((unsigned int)stack) + (80);
-    v11 = __vmulfp(v13, v0);
-    v10 = *(const __vector4 *)(r3);
-    v9 = __vpermwi(v72, 135);
-    r6 = ((unsigned int)stack) + (88);
-    v12 = __vpermwi(v10, 99);
-    r5 = 304;
-    v0 = __vpermwi(v10, 135);
-    r11 = 1;
-    v13 = __vpermwi(v72, 99);
-    *(unsigned int *)(((char *)(r10) + (352))) = (unsigned int)(r11);
-    v12 = __vmulfp(v12, v9);
-    *(__vector4 *)(r8) = v11;
-    v11 = __lvlx((const void *)(r7), (int)(0));
-    v9 = __lvlx((const void *)(r6), (int)(0));
-    v9 = __vspltw(v9, 0x0);
-    v12 = __vnmsubfp(v0, v13, v12);
-    v11 = __vspltw(v11, 0x0);
-    v0 = __vmulfp(v10, v9);
-    v0 = __vmaddfp(v12, v11, v0);
-    v0 = __vsubfp(v31, v0);
-    *(__vector4 *)(((const char *)(r10) + (304))) = v0;
-    *(unsigned int *)(((char *)(r9) + (20))) = (unsigned int)(r10);
-L_8230675C:
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    return __vspltw(__lvlx(&value, 0), 0);
+}
+
+static __forceinline __vector4 Cross3Axis72(__vector4 a)
+{
+    __vector4 a99, b135, a135, b99, r;
+    b99 = __vpermwi(__VMXGetReg(72), 99);
+    a99 = __vpermwi(a, 99);
+    b135 = __vpermwi(__VMXGetReg(72), 135);
+    a135 = __vpermwi(a, 135);
+    r = __vmulfp(b135, a99);
+    return __vnmsubfp(a135, b99, r);
+}
+
+void fn_82306678(Obj_82306678 *self)
+{
+    Target_82306678 *target = self->owner->target;
+    __vector4 fwd, forward, side, size, base, sx, sz, a99, b135, a135, b99, r;
+
+    if (target == 0 || self->placedTarget == target)
+        return;
+    target->scale = VectorSet(lbl_821CA45C[1], lbl_821CA45C[1], lbl_821CA45C[1], 0.0f);
+    base = self->owner->position;
+    forward = *fn_822B69A0(&fwd, self->owner);
+    size = __vmulfp(target->size, target->scale);
+    b99 = __vpermwi(__VMXGetReg(72), 99);
+    a99 = __vpermwi(forward, 99);
+    b135 = __vpermwi(__VMXGetReg(72), 135);
+    a135 = __vpermwi(forward, 135);
+    r = __vmulfp(b135, a99);
+    side = __vnmsubfp(a135, b99, r);
+    target->placed = 1;
+    sx = __vspltw(__lvlx(&size.vector4_f32[0], 0), 0);
+    sz = __vspltw(__lvlx(&size.vector4_f32[2], 0), 0);
+    r = __vmulfp(forward, sz);
+    r = __vmaddfp(side, sx, r);
+    target->position = __vsubfp(base, r);
+    self->placedTarget = target;
 }

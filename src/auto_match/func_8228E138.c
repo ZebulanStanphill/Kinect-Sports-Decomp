@@ -1,111 +1,109 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SharedPtr_8228E138 {
+    void *px;
+    int *rep;
+} SharedPtr_8228E138;
 
-extern void fn_822315A0();
-extern void fn_82246748();
-extern void fn_82248B90();
-extern void fn_82279D28();
-extern int fn_8228E578();
-extern void fn_8229E090();
-extern int fn_82511928();
-extern int fn_825138E0();
-extern int fn_82522588();
-extern void fn_828AE818();
-extern unsigned int lbl_83297810;
+typedef struct Node_8228E138 {
+    struct Node_8228E138 *left;     /* 0x00 */
+    struct Node_8228E138 *parent;   /* 0x04 */
+    struct Node_8228E138 *right;    /* 0x08 */
+} Node_8228E138;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Manager_8228E138 {
+    char pad00[8];
+    Node_8228E138 *head;            /* 0x08 */
+} Manager_8228E138;
 
-void fn_8228E138(int param_1,void *param_2)
+typedef struct Entry_8228E138 {
+    char pad00[4];
+    int state;                      /* 0x04 */
+    void *player;                   /* 0x08 */
+} Entry_8228E138;
 
+typedef struct Screen_8228E138 {
+    char pad000[0x170];
+    int *counterA;                  /* 0x170 */
+    int *counterB;                  /* 0x174 */
+    void *popup;                    /* 0x178 */
+    char pad17c[0x18c - 0x17c];
+    int shown;                      /* 0x18c */
+} Screen_8228E138;
+
+extern Manager_8228E138 *lbl_83297810;
+extern Manager_8228E138 *fn_82511928(void);
+extern void fn_825138E0(SharedPtr_8228E138 *out, Manager_8228E138 *manager, int id);
+extern void fn_82522588(SharedPtr_8228E138 *out, SharedPtr_8228E138 *in);
+extern void fn_82246748(void *session, int flag);
+extern SharedPtr_8228E138 *fn_8228E578(SharedPtr_8228E138 *out, Node_8228E138 **it);
+extern void fn_828AE818(void *player, int flag);
+extern void fn_82248B90(Node_8228E138 **it);
+extern void fn_8229E090(void *popup, int a, int b);
+extern void fn_82279D28(Screen_8228E138 *self, int a, int b);
+extern void fn_822315A0(int *rep);
+
+static __forceinline Manager_8228E138 *GetManager(void)
 {
-  uint uVar1;
-  int *piVar2;
-  longlong lVar3;
-  void *pvStack_40;
-  void *pvStack_3c;
-  int iStack_38;
-  void *pvStack_34;
-  undefined1 auStack_30 [4];
-  void *pvStack_2c;
-  undefined1 auStack_28 [4];
-  void *pvStack_24;
-  
-  if (param_1 == 0) {
-    if (*(void **)((int)param_2 + 0x178) != (void *)0x0) {
-      fn_8229E090(*(void **)((int)param_2 + 0x178),0,1);
-      *(undefined4 *)((int)param_2 + 0x178) = 0;
-    }
-  }
-  else if (param_1 == 1) {
-    if (*(void **)((int)param_2 + 0x178) != (void *)0x0) {
-      fn_8229E090(*(void **)((int)param_2 + 0x178),0,1);
-      *(undefined4 *)((int)param_2 + 0x178) = 0;
-    }
-    if (*(int *)((int)param_2 + 0x18c) == 0) {
-      fn_82279D28(param_2,1,1);
-      *(undefined4 *)((int)param_2 + 0x18c) = 1;
-    }
-    uVar1 = lbl_83297810;
-    **(undefined4 **)((int)param_2 + 0x170) = 0;
-    **(undefined4 **)((int)param_2 + 0x174) = 0;
-    if (uVar1 == 0) {
-      uVar1 = fn_82511928();
-    }
-    fn_825138E0(&iStack_38,uVar1);
-    if (iStack_38 != 0) {
-      fn_82522588(&pvStack_40,&iStack_38);
-      fn_82246748(pvStack_40,0);
-      if (pvStack_3c != (void *)0x0) {
-        fn_822315A0(pvStack_3c);
-      }
-    }
-    uVar1 = lbl_83297810;
-    if (lbl_83297810 == 0) {
-      uVar1 = fn_82511928();
-    }
-    pvStack_40 = (void *)**(int **)(uVar1 + 8);
-    while( true ) {
-      uVar1 = lbl_83297810;
-      if (lbl_83297810 == 0) {
-        uVar1 = fn_82511928();
-      }
-      if (pvStack_40 == *(void **)(uVar1 + 8)) break;
-      piVar2 = (int *)fn_8228E578(auStack_30,&pvStack_40);
-      uVar1 = *(uint *)(*piVar2 + 4);
-      lVar3 = (ulonglong)uVar1 - 1;
-      if (pvStack_2c != (void *)0x0) {
-        fn_822315A0(pvStack_2c);
-      }
-      if ((lVar3 - (((ulonglong)uVar1 - 2) + (ulonglong)(lVar3 == 0)) & 0xff) != 0) {
-        piVar2 = (int *)fn_8228E578(auStack_28,&pvStack_40);
-        fn_828AE818(*(void **)(*piVar2 + 8),0);
-        if (pvStack_24 != (void *)0x0) {
-          fn_822315A0(pvStack_24);
+    return lbl_83297810 != 0 ? lbl_83297810 : fn_82511928();
+}
+
+void fn_8228E138(unsigned int event, Screen_8228E138 *self)
+{
+    switch (event) {
+    case 0:
+        if (self->popup != 0) {
+            fn_8229E090(self->popup, 0, 1);
+            self->popup = 0;
         }
-      }
-      fn_82248B90(&pvStack_40);
+        break;
+    case 1: {
+        SharedPtr_8228E138 found;
+        Manager_8228E138 *manager;
+
+        if (self->popup != 0) {
+            fn_8229E090(self->popup, 0, 1);
+            self->popup = 0;
+        }
+        if (self->shown == 0) {
+            fn_82279D28(self, 1, 1);
+            self->shown = 1;
+        }
+        manager = lbl_83297810;
+        *self->counterA = 0;
+        *self->counterB = 0;
+        fn_825138E0(&found, manager != 0 ? manager : fn_82511928(), 1);
+        if (found.px != 0) {
+            SharedPtr_8228E138 session;
+
+            fn_82522588(&session, &found);
+            fn_82246748(session.px, 0);
+            if (session.rep != 0)
+                fn_822315A0(session.rep);
+        }
+        {
+            Node_8228E138 *it;
+
+            for (it = GetManager()->head->left; it != GetManager()->head; fn_82248B90(&it)) {
+                unsigned char waiting;
+
+                {
+                    SharedPtr_8228E138 entry;
+
+                    waiting = ((Entry_8228E138 *)fn_8228E578(&entry, &it)->px)->state != 1;
+                    if (entry.rep != 0)
+                        fn_822315A0(entry.rep);
+                }
+                if (waiting) {
+                    SharedPtr_8228E138 entry;
+
+                    fn_828AE818(((Entry_8228E138 *)fn_8228E578(&entry, &it)->px)->player, 0);
+                    if (entry.rep != 0)
+                        fn_822315A0(entry.rep);
+                }
+            }
+        }
+        if (found.rep != 0)
+            fn_822315A0(found.rep);
+        break;
     }
-    if (pvStack_34 != (void *)0x0) {
-      fn_822315A0(pvStack_34);
     }
-  }
-  return;
 }

@@ -1,58 +1,55 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D1EDA8(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
+
+typedef struct Vertex_82D1EDA8 {
+    struct Vertex_82D1EDA8 *next;   /* 0x00 */
+    char pad4[0xc];
+    __vector4 position;             /* 0x10 */
+    char pad20[0x10];
+    float distances[1];             /* 0x30 */
+} Vertex_82D1EDA8;
+
+typedef struct Hull_82D1EDA8 {
+    char pad0[0x14];
+    Vertex_82D1EDA8 *vertices;      /* 0x14 */
+    char pad18[0x7d4 - 0x18];
+    float tolerance;                /* 0x7d4 */
+} Hull_82D1EDA8;
+
+static __forceinline float GetReal(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r31;
-    double f0;
-    __vector4 v0, v10, v11, v12, v13;
+    float r;
+    __stvewx(v, &r, 0);
+    return r;
+}
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r31 = 0;
-    r6 = 0;
-    if (((r11) == (0))) goto L_82D1EE40;
-    r10 = r5 + (12);
-    r7 = (r10 << 2);
-    r8 = r3 + (2004);
-    r10 = 16;
-    r9 = ((unsigned int)stack) + (-16);
-L_82D1EDDC:
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    v12 = __vspltw(v0, 0x3);
-    v11 = __vmsum3fp(v0, v13);
-    v10 = __vaddfp(v11, v12);
-    __stvewx(v10, (void *)(r9), (int)(0));
-    f12 = (double)(*(const float *)((r8)));
-    f0 = (double)(*(const float *)((stack + (-16))));
-    f11 = (double)(float)(f0 * f0);
-    if (((f11) > (f12))) goto L_82D1EE0C;
-    f0 = f13;
-L_82D1EE0C:
-    *(float *)(((const char *)(r7) + (int)(r11))) = (float)(f0);
-    if (((f0) >= (f13))) goto L_82D1EE20;
-    r31 = 1;
-    goto L_82D1EE2C;
-L_82D1EE20:
-    if (((f0) <= (f13))) goto L_82D1EE2C;
-    r6 = 1;
-L_82D1EE2C:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = 16;
-    r9 = ((unsigned int)stack) + (-16);
-    if (((r11) != (0))) goto L_82D1EDDC;
-L_82D1EE40:
-    r11 = (r6 & 0xFFu);
-    r3 = 0;
-    if (((r11) == (0))) goto L_82D1EE54;
-    r3 = 1;
-L_82D1EE54:
-    r11 = (r31 & 0xFFu);
-    if (((r11) == (0))) goto L_82D1EE64;
-    r3 = r3 + (2);
-L_82D1EE64:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+int fn_82D1EDA8(Hull_82D1EDA8 *self, const __vector4 *plane, int index)
+{
+    Vertex_82D1EDA8 *v;
+    unsigned char below = 0;
+    unsigned char above = 0;
+    int result;
+
+    for (v = self->vertices; v != 0; v = v->next) {
+        float d = GetReal(__vaddfp(__vspltw(*plane, 3), __vmsum3fp(*plane, v->position)));
+        if (d * d <= self->tolerance)
+            d = 0.0f;
+        v->distances[index] = d;
+        if (d < 0.0f)
+            below = 1;
+        else if (d > 0.0f)
+            above = 1;
+    }
+    result = 0;
+    if (above)
+        result = 1;
+    if (below)
+        result += 2;
+    return result;
 }

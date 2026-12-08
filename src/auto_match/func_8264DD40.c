@@ -1,46 +1,40 @@
-#define CONCAT22(h,l) ((unsigned int)((((unsigned short)(h)) << 16) | ((unsigned short)(l))))
-extern int fn_82643A48();
+/* Writes the commands that load a gamma ramp: a header, then for each pair of ramp entries the
+   red, green and blue values packed two to a word with their register setup around them. */
+typedef struct GammaRamp_8264DD40 {
+    unsigned short red[256];   /* 0x000 */
+    unsigned short green[256]; /* 0x200 */
+    unsigned short blue[256];  /* 0x400 */
+} GammaRamp_8264DD40;
 
+typedef struct Device_8264DD40 {
+    char pad00[0x30];
+    unsigned int *cursor; /* 0x30 */
+} Device_8264DD40;
 
-void fn_8264DD40(int param_1,int param_2)
+extern unsigned int *fn_82643A48(Device_8264DD40 *device, unsigned int count);
 
+void fn_8264DD40(Device_8264DD40 *device, const GammaRamp_8264DD40 *ramp)
 {
-  unsigned short *puVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned short *puVar5;
-  __int64 lVar6;
-  
-  iVar2 = fn_82643A48(param_1,0x585);
-  *(unsigned int *)(iVar2 + 4) = 0x11921;
-  iVar3 = 0;
-  puVar5 = (unsigned short *)(param_2 + 0x3fe);
-  *(unsigned int *)(iVar2 + 8) = 1;
-  lVar6 = 0x80;
-  *(unsigned int *)(iVar2 + 0xc) = 0;
-  *(unsigned int *)(iVar2 + 0x10) = 0x1927;
-  piVar4 = (int *)(iVar2 + 0x14);
-  *piVar4 = 7;
-  do {
-    piVar4[1] = 0x29924;
-    piVar4[2] = CONCAT22(puVar5[-0x1fe],puVar5[-0x1ff]);
-    iVar3 = iVar3 + 1;
-    piVar4[3] = CONCAT22(puVar5[-0xfe],puVar5[-0xff]);
-    puVar1 = puVar5 + 1;
-    puVar5 = puVar5 + 2;
-    piVar4[4] = CONCAT22(*puVar5,*puVar1);
-    piVar4[5] = -0x3ffabb00;
-    piVar4[6] = 7;
-    piVar4[7] = 0x1924;
-    piVar4[8] = 0;
-    piVar4[9] = -1;
-    piVar4[10] = 0x1922;
-    piVar4 = piVar4 + 0xb;
-    *piVar4 = iVar3;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  *(int **)(param_1 + 0x30) = piVar4;
-  return;
-}
+    unsigned int *out = fn_82643A48(device, 0x585);
+    int i;
 
+    *++out = 0x11921;
+    *++out = 1;
+    *++out = 0;
+    *++out = 0x1927;
+    *++out = 7;
+    for (i = 0; i < 128; i++) {
+        *++out = 0x29924;
+        *++out = (ramp->red[i * 2 + 1] << 16) | ramp->red[i * 2];
+        *++out = (ramp->green[i * 2 + 1] << 16) | ramp->green[i * 2];
+        *++out = (ramp->blue[i * 2 + 1] << 16) | ramp->blue[i * 2];
+        *++out = 0xc0054500;
+        *++out = 7;
+        *++out = 0x1924;
+        *++out = 0;
+        *++out = 0xffffffff;
+        *++out = 0x1922;
+        *++out = i + 1;
+    }
+    device->cursor = out;
+}

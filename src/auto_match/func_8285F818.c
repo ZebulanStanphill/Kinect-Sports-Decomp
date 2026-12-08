@@ -1,120 +1,140 @@
-#define true 1
-extern float fRam832115dc;
-extern float fRam832115f0;
-extern int fn_827EB2B0();
-extern int fn_827EB518();
-extern int fn_828114A8();
-extern int fn_82859DF0();
-extern int fn_82859EF0();
-extern int fn_82859FD8();
-extern int fn_8285F548();
-extern int fn_8285F670();
-extern int fn_82F68CC0();
-extern int iRam832115e0;
-extern int iRam8321161c;
-extern int iRam83211624;
-extern int iRam8321162c;
-extern unsigned int uRam831573a0;
-extern unsigned int uRam831574a0;
-extern unsigned int uRam832115d0;
-extern unsigned int uRam832115d4;
-extern unsigned int uRam832115d8;
-extern unsigned int uRam8321160c;
-extern unsigned int uRam83211610;
-extern unsigned int uRam83211614;
-extern unsigned int uRam83211620;
+#include <string.h>
 
+typedef struct Cell_8285F818 {
+    char data[0x2c];
+} Cell_8285F818;
 
-void fn_8285F818(unsigned int param_1)
+typedef struct Node_8285F818 {
+    unsigned int pad00 : 1;
+    unsigned int leaf : 1;
+    unsigned int pad02 : 30;
+    char pad04[0x18];
+    union {
+        unsigned short octants[8];    /* 0x1c */
+        struct {
+            unsigned int *items;      /* 0x1c */
+            unsigned short itemCount; /* 0x20 */
+        } leaf;
+    } u;
+} Node_8285F818;
 
+typedef struct Stack_8285F818 {
+    Node_8285F818 *items[64];
+    int top; /* 0x100 */
+} Stack_8285F818;
+
+typedef struct Query_8285F818 {
+    Cell_8285F818 *cells;  /* 0x00 */
+    int level;             /* 0x04 */
+    int lod;               /* 0x08 */
+    float distance;        /* 0x0c */
+    unsigned int mode;     /* 0x10 */
+    char sphere[0xc];      /* 0x14 */
+    float radius;          /* 0x20 */
+    char box[0xc];         /* 0x24 */
+    char extent[0xc];      /* 0x30 */
+    void *output;          /* 0x3c */
+    void *culler;          /* 0x40 */
+    int occlusion;         /* 0x44 */
+    char pad48[4];
+    unsigned int occluded; /* 0x4c */
+    unsigned char *state;  /* 0x50 */
+    int depth;             /* 0x54 */
+    char pad58[4];
+    unsigned int stride;   /* 0x5c */
+} Query_8285F818;
+
+extern Stack_8285F818 lbl_831573A0;
+extern Query_8285F818 lbl_832115D0;
+
+extern unsigned char **fn_82859DF0(Node_8285F818 *node, int level);
+extern void fn_82859EF0(Node_8285F818 *node, int lod, float distance, void *sphere);
+extern void fn_82859FD8(Node_8285F818 *node, int lod, float distance, void *box);
+extern int fn_8285F548(unsigned char *state, unsigned char *occlusion, unsigned char *bounds);
+extern int fn_827EB2B0(void *culler, unsigned char *state, void *sphere, float radius, unsigned char *bounds);
+extern int fn_827EB518(void *culler, unsigned char *state, void *box, void *extent, unsigned char *bounds);
+extern void fn_828114A8(void *output, unsigned int item);
+extern void fn_8285F670(Cell_8285F818 *cell);
+
+static __forceinline int IsOccluded_8285F818(unsigned char *state, unsigned char *bounds)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int iVar7;
-  __int64 lVar6;
-  unsigned int *puVar8;
-  
-  uVar5 = 0;
-  uRam831573a0 = param_1;
-  do {
-    uRam831574a0 = (int)uVar5 - 1;
-    puVar8 = *(unsigned int **)((int)(uVar5 << 2) + -0x7cea8c60);
-    puVar3 = (unsigned int *)fn_82859DF0(puVar8,uRam832115d4);
-    iRam83211624 = iRam83211624 + 1;
-    uRam83211620 = iRam8321162c + uRam83211620;
-    fn_82F68CC0();
-    if (iRam832115e0 == 0) {
-      fn_82859EF0((double)fRam832115dc,puVar8,uRam832115d8);
-    }
-    else if (iRam832115e0 == 1) {
-      fn_82859FD8((double)fRam832115dc,puVar8,uRam832115d8);
-    }
-    uVar2 = uRam83211620;
-    uVar1 = *puVar3;
-    if ((iRam8321161c == 0) ||
-       (iVar4 = fn_8285F548((unsigned __int64)uRam83211620 + 1,
-                              (unsigned __int64)uRam83211614 + (unsigned __int64)uRam83211620 + 1,
-                              (unsigned __int64)uVar1 + 1), iVar4 == 0)) {
-      if (iRam832115e0 == 0) {
-        iVar4 = fn_827EB2B0((double)fRam832115f0,uRam83211610,uVar2,0xffffffff832115e4);
-LAB_8285f948:
-        if (iVar4 == 0) goto LAB_8285fa30;
-      }
-      else {
-        if (iRam832115e0 == 1) {
-          iVar4 = fn_827EB518(uRam83211610,uVar2,0xffffffff832115f4,0xffffffff83211600,
-                                    (unsigned __int64)uVar1);
-          goto LAB_8285f948;
-        }
-        iVar4 = 2;
-      }
-      uVar1 = uRam832115d0;
-      if ((*puVar8 & 0x40000000) == 0) {
-        puVar8 = puVar8 + 7;
-        if (iVar4 == 2) {
-          lVar6 = 8;
-          do {
-            if (*(unsigned short *)puVar8 != 0) {
-              fn_8285F670((unsigned __int64)*(unsigned short *)puVar8 * 0x2c + (unsigned __int64)uRam832115d0);
-            }
-            lVar6 = lVar6 + -1;
-            puVar8 = (unsigned int *)((int)puVar8 + 2);
-          } while (lVar6 != 0);
-        }
-        else if (iVar4 == 1) {
-          lVar6 = 8;
-          do {
-            if (*(unsigned short *)puVar8 != 0) {
-              uRam831574a0 = uRam831574a0 + 1;
-              *(unsigned int *)(uRam831574a0 * 4 + -0x7cea8c60) = (unsigned int)*(unsigned short *)puVar8 * 0x2c + uVar1;
-            }
-            puVar8 = (unsigned int *)((int)puVar8 + 2);
-            lVar6 = lVar6 + -1;
-          } while (lVar6 != 0);
-        }
-      }
-      else if ((*puVar8 & 0x40000000) == 0x40000000) {
-        iVar4 = 0;
-        if (*(short *)(puVar8 + 8) != 0) {
-          iVar7 = 0;
-          do {
-            fn_828114A8(uRam8321160c,*(unsigned int *)(puVar8[7] + iVar7));
-            iVar4 = iVar4 + 1;
-            iVar7 = iVar7 + 4;
-          } while (iVar4 < (int)(unsigned int)*(unsigned short *)(puVar8 + 8));
-        }
-      }
-    }
-LAB_8285fa30:
-    iRam83211624 = iRam83211624 + -1;
-    uRam83211620 = uRam83211620 - iRam8321162c;
-    uVar5 = (unsigned __int64)uRam831574a0;
-    if (uVar5 == 0xffffffffffffffff) {
-      return;
-    }
-  } while( true );
+    return lbl_832115D0.occluded != 0 && fn_8285F548(state + 1, state + lbl_832115D0.occlusion + 1, bounds + 1) != 0;
 }
 
+void fn_8285F818(Node_8285F818 *root)
+{
+    Node_8285F818 *node;
+    unsigned char *bounds;
+    unsigned char **info;
+    unsigned char *state;
+    unsigned char *previous;
+    int visible;
+    int i;
+
+    lbl_831573A0.items[0] = root;
+    lbl_831573A0.top = 0;
+    do {
+        node = lbl_831573A0.items[lbl_831573A0.top--];
+        info = fn_82859DF0(node, lbl_832115D0.level);
+        previous = lbl_832115D0.state;
+        lbl_832115D0.depth++;
+        lbl_832115D0.state = previous + lbl_832115D0.stride;
+        memcpy(lbl_832115D0.state, previous, lbl_832115D0.stride);
+        switch (lbl_832115D0.mode) {
+        case 0:
+            fn_82859EF0(node, lbl_832115D0.lod, lbl_832115D0.distance, lbl_832115D0.sphere);
+            break;
+        case 1:
+            fn_82859FD8(node, lbl_832115D0.lod, lbl_832115D0.distance, lbl_832115D0.box);
+            break;
+        }
+        bounds = *info;
+        state = lbl_832115D0.state;
+        if (IsOccluded_8285F818(state, bounds)) {
+            goto next;
+        }
+        switch (lbl_832115D0.mode) {
+        case 0:
+            visible = fn_827EB2B0(lbl_832115D0.culler, state, lbl_832115D0.sphere, lbl_832115D0.radius, bounds);
+            if (visible == 0) {
+                goto next;
+            }
+            break;
+        case 1:
+            visible = fn_827EB518(lbl_832115D0.culler, state, lbl_832115D0.box, lbl_832115D0.extent, bounds);
+            if (visible == 0) {
+                goto next;
+            }
+            break;
+        default:
+            visible = 2;
+            break;
+        }
+        switch (node->leaf) {
+        case 1:
+            for (i = 0; i < node->u.leaf.itemCount; i++) {
+                fn_828114A8(lbl_832115D0.output, node->u.leaf.items[i]);
+            }
+            break;
+        case 0:
+            if (visible == 2) {
+                for (i = 0; i < 8; i++) {
+                    if (node->u.octants[i] != 0) {
+                        fn_8285F670(&lbl_832115D0.cells[node->u.octants[i]]);
+                    }
+                }
+            } else if (visible == 1) {
+                for (i = 0; i < 8; i++) {
+                    if (node->u.octants[i] != 0) {
+                        lbl_831573A0.items[++lbl_831573A0.top] =
+                            (Node_8285F818 *)&lbl_832115D0.cells[node->u.octants[i]];
+                    }
+                }
+            }
+            break;
+        }
+    next:
+        lbl_832115D0.depth--;
+        lbl_832115D0.state -= lbl_832115D0.stride;
+    } while (lbl_831573A0.top >= 0);
+}

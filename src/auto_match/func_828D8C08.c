@@ -1,95 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Player_828D8C08 Player_828D8C08;
 
-extern void fn_82381BC0();
-extern unsigned int fn_823AA970();
-extern void fn_8265C9E0();
-extern void fn_82886518();
-extern unsigned int fn_82897BD0();
-extern int fn_8289F2E0();
-extern int fn_8289F350();
-extern void fn_828AECC0();
-extern int fn_828B1340();
-extern int fn_828BE158();
-extern unsigned int * fn_828C8008();
-extern unsigned int fn_82A4AAA8();
-extern unsigned int fn_82F65350();
+typedef struct Slot_828D8C08 Slot_828D8C08;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct SlotVtable_828D8C08 {
+    void *slots[3];
+    Player_828D8C08 *(*GetPlayer)(Slot_828D8C08 *self); /* 0xc */
+} SlotVtable_828D8C08;
 
-undefined8 fn_828D8C08(void *param_1,int param_2,int param_3,undefined8 param_4)
+struct Slot_828D8C08 {
+    SlotVtable_828D8C08 *vtable;
+};
 
+typedef struct TreeNode_828D8C08 {
+    struct TreeNode_828D8C08 *left;   /* 0x00 */
+    struct TreeNode_828D8C08 *parent; /* 0x04 */
+    struct TreeNode_828D8C08 *right;  /* 0x08 */
+    int key;                          /* 0x0c */
+    void *value;                      /* 0x10 */
+    unsigned char color;              /* 0x14 */
+    unsigned char isNil;              /* 0x15 */
+} TreeNode_828D8C08;
+
+typedef struct Session_828D8C08 {
+    unsigned char pad0[0x230];
+    TreeNode_828D8C08 *peers; /* 0x230: tree head */
+} Session_828D8C08;
+
+extern unsigned char fn_828B1340(Session_828D8C08 *self);
+extern Slot_828D8C08 *fn_8289F2E0(Session_828D8C08 *self, int id);
+extern Slot_828D8C08 *fn_8289F350(Session_828D8C08 *self, int id);
+extern int fn_82A4AAA8(Player_828D8C08 *player);
+extern int fn_823AA970(Player_828D8C08 *player);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_828C8008(void *memory, int type, int id, int code);
+extern void fn_82886518(void *message, int a, int b);
+extern int fn_82897BD0(void *peer);
+extern void fn_828BE158(Session_828D8C08 *self, void *message, int target, int flags);
+extern void fn_82381BC0(TreeNode_828D8C08 **iterator);
+extern void fn_828AECC0(Player_828D8C08 *player, int state);
+extern int fn_82F65350(void);
+
+unsigned char fn_828D8C08(Session_828D8C08 *self, int firstId, int remote, int secondId)
 {
-  int iVar1;
-  uint uVar4;
-  undefined8 uVar2;
-  int *piVar5;
-  void *pvVar6;
-  void *pvVar7;
-  ulonglong uVar3;
-  int aiStack_40 [4];
-  
-  uVar4 = fn_828B1340(param_1);
-  if ((uVar4 & 0xff) == 0) {
-    piVar5 = (int *)fn_8289F2E0((int)param_1,param_2);
-    pvVar6 = (void *)(**(code **)(*piVar5 + 0xc))();
-    if ((param_3 == 0) && (piVar5 = (int *)fn_8289F350(param_1,param_4), piVar5 != (int *)0x0)) {
-      pvVar7 = (void *)(**(code **)(*piVar5 + 0xc))();
-      if ((pvVar7 != (void *)0x0) &&
-         (((pvVar6 == (void *)0x0 || (uVar4 = fn_82A4AAA8((int)pvVar6), uVar4 != 2)) &&
-          (uVar4 = fn_82A4AAA8((int)pvVar7), uVar4 != 2)))) {
-        if (pvVar6 != (void *)0x0) {
-          uVar4 = fn_82F65350();
-          if ((longlong)(int)uVar4 ==
-              ((longlong)((int)uVar4 >> 1) + (ulonglong)((int)uVar4 < 0 && (uVar4 & 1) != 0) &
-              0x7fffffff) << 1) {
-            pvVar7 = pvVar6;
-          }
-        }
-        aiStack_40[0] = **(int **)((int)param_1 + 0x230);
-        if ((int *)aiStack_40[0] != *(int **)((int)param_1 + 0x230)) {
-          do {
-            uVar3 = 0x90;
-            iVar1 = *(int *)(aiStack_40[0] + 0x10);
-            fn_8265C9E0(0x90);
-            if ((uVar3 & 0xffffffff) == 0) {
-              pvVar6 = (void *)0x0;
-            }
-            else {
-              uVar4 = fn_823AA970((int)pvVar7);
-              pvVar6 = fn_828C8008((void *)uVar3,3,uVar4,0x16);
-            }
-            fn_82886518(pvVar6,-1,-1);
-            uVar4 = fn_82897BD0(iVar1);
-            fn_828BE158(param_1,pvVar6,uVar4,0);
-            fn_82381BC0(aiStack_40);
-          } while (aiStack_40[0] != *(int *)((int)param_1 + 0x230));
-        }
-        fn_828AECC0(pvVar7,2);
-      }
+    Player_828D8C08 *first;
+    Player_828D8C08 *second;
+    Player_828D8C08 *target;
+    Slot_828D8C08 *slot;
+    TreeNode_828D8C08 *it;
+
+    if (fn_828B1340(self)) {
+        return 0;
     }
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = 0;
-  }
-  return uVar2;
+    slot = fn_8289F2E0(self, firstId);
+    first = slot->vtable->GetPlayer(slot);
+    if (remote == 0) {
+        slot = fn_8289F350(self, secondId);
+        if (slot != 0) {
+            second = slot->vtable->GetPlayer(slot);
+            if (second != 0 && (first == 0 || fn_82A4AAA8(first) != 2) && fn_82A4AAA8(second) != 2) {
+                target = second;
+                if (first != 0 && fn_82F65350() % 2 == 0) {
+                    target = first;
+                }
+                for (it = self->peers->left; it != self->peers; fn_82381BC0(&it)) {
+                    void *peer = it->value;
+                    void *memory = fn_8265C9E0(0x90);
+                    void *message;
+                    if (memory != 0) {
+                        message = fn_828C8008(memory, 3, fn_823AA970(target), 0x16);
+                    } else {
+                        message = 0;
+                    }
+                    fn_82886518(message, -1, -1);
+                    fn_828BE158(self, message, fn_82897BD0(peer), 0);
+                }
+                fn_828AECC0(target, 2);
+            }
+        }
+    }
+    return 1;
 }

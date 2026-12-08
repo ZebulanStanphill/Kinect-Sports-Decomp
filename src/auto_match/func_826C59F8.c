@@ -1,40 +1,44 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-int fn_826C59F8(int param_1)
-
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+struct Child_826C59F8;
+typedef struct VT_826C59F8 { int s0, s1; int (*f8)(struct Child_826C59F8 *); } VT_826C59F8;
+typedef struct Child_826C59F8 { VT_826C59F8 *vt; } Child_826C59F8;
+typedef struct Aux_826C59F8 { char pad[0x74]; unsigned f74; } Aux_826C59F8;
+typedef struct Obj_826C59F8 { int a, b; Child_826C59F8 *child; char pad[0xc]; Aux_826C59F8 *aux; } Obj_826C59F8;
+unsigned fn_826C59F8(Obj_826C59F8 *o)
 {
-  int iVar1;
-  ulonglong uVar2;
-  
-  uVar2 = 0;
-  if (*(int **)(param_1 + 8) == (int *)0x0) {
-    uVar2 = (ulonglong)*(uint *)(*(int *)(param_1 + 0x18) + 0x74);
+  unsigned r = 0;
+  Child_826C59F8 *c = o->child;
+  if (c == 0) {
+    r = o->aux->f74;
+  } else if (c->vt->f8(c) == 2) {
+    Child_826C59F8 *d = o->child;
+    if (d != 0) r = (unsigned)d - 0x68;
   }
-  else {
-    iVar1 = (**(code **)(**(int **)(param_1 + 8) + 8))();
-    if ((iVar1 == 2) &&
-       (uVar2 = (ulonglong)*(uint *)(param_1 + 8) - 0x68, (ulonglong)*(uint *)(param_1 + 8) == 0)) {
-      uVar2 = 0;
-    }
-  }
-  return uVar2;
+  return r;
 }

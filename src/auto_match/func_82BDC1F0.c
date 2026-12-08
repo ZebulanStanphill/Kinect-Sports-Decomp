@@ -1,223 +1,211 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Packet_82BDC1F0 {
+    int state;           /* 0x00 */
+    unsigned int size;   /* 0x04 */
+    unsigned char *data; /* 0x08 */
+    unsigned int length; /* 0x0c */
+    int pad10;
+    int format;          /* 0x14 */
+    unsigned int users;  /* 0x18 */
+} Packet_82BDC1F0;
 
-extern int fn_82A1EFC0();
-extern unsigned int fn_82A1F2F8();
-extern int fn_82BD7B10();
-extern int fn_82BDA7C0();
-extern int fn_82BDBD58();
-extern int fn_82BDBE00();
-extern void fn_82BDBFE0();
-extern void fn_82BDC0B0();
-extern unsigned int lbl_83171E48;
-extern int memcpy();
+typedef struct Node_82BDC1F0 {
+    Packet_82BDC1F0 *packet;    /* 0x00 */
+    struct Node_82BDC1F0 *next; /* 0x04 */
+} Node_82BDC1F0;
 
-/* WARNING: Inlined function: __savegprlr_15 */
+typedef struct Queue_82BDC1F0 {
+    Node_82BDC1F0 *head; /* 0x00 */
+    Node_82BDC1F0 *tail; /* 0x04 */
+} Queue_82BDC1F0;
 
-int fn_82BDC1F0(int *param_1)
+typedef struct Buffer_82BDC1F0 {
+    int pad0[2];
+    unsigned char *data; /* 0x08 */
+    unsigned int length; /* 0x0c */
+    int pad10[2];
+    unsigned int users;  /* 0x18 */
+} Buffer_82BDC1F0;
 
+typedef struct Ref_82BDC1F0 {
+    Buffer_82BDC1F0 *buffer; /* 0x00 */
+    int pad4;
+} Ref_82BDC1F0;
+
+typedef struct Element_82BDC1F0 {
+    char pad[0x18];
+} Element_82BDC1F0;
+
+typedef struct VoiceInfo_82BDC1F0 {
+    int pad0[3];
+    int channel; /* 0x0c */
+} VoiceInfo_82BDC1F0;
+
+typedef struct Voice_82BDC1F0 {
+    int pad0[2];
+    void *buffers[2];          /* 0x08 */
+    int states[2];             /* 0x10 */
+    VoiceInfo_82BDC1F0 *info;  /* 0x18 */
+} Voice_82BDC1F0;
+
+typedef struct Engine_82BDC1F0 {
+    unsigned int *settings;        /* 0x00 */
+    int *mode;                     /* 0x04 */
+    int pad08;
+    unsigned int count;            /* 0x0c */
+    unsigned int lastTime;         /* 0x10 */
+    int budget;                    /* 0x14 */
+    char decoder[0x38];            /* 0x18 */
+    Voice_82BDC1F0 *voices[2];     /* 0x50 */
+    Ref_82BDC1F0 *refs[3];         /* 0x58 */
+    Queue_82BDC1F0 queues[3];      /* 0x64 */
+    Element_82BDC1F0 *elements[2]; /* 0x7c */
+    Packet_82BDC1F0 *packets;      /* 0x84 */
+    unsigned int numQueues;        /* 0x88 */
+    int pad8c;
+    int mirror;                    /* 0x90 */
+} Engine_82BDC1F0;
+
+extern short lbl_83171E48[];
+
+extern void XMemSet(void *dst, int value, unsigned int size);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern unsigned int fn_82A1F2F8(void);
+extern int fn_82BD7B10(Voice_82BDC1F0 *voice, unsigned int a, unsigned int b);
+extern void fn_82BDA7C0(int channels, unsigned char *dst, unsigned char *src, unsigned int size, void *decoder);
+extern int fn_82BDBD58(Engine_82BDC1F0 *engine, Packet_82BDC1F0 *packet);
+extern void fn_82BDBE00(Engine_82BDC1F0 *engine, Packet_82BDC1F0 *packet, int done);
+extern void fn_82BDBFE0(Engine_82BDC1F0 *engine, void *item);
+extern void fn_82BDC0B0(Engine_82BDC1F0 *engine, unsigned int index, Ref_82BDC1F0 *ref);
+
+static __forceinline int IsPlaying_82BDC1F0(Voice_82BDC1F0 *voice)
 {
-  uint uVar1;
-  undefined2 uVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  int *piVar7;
-  byte *pbVar8;
-  undefined2 *puVar9;
-  int *piVar11;
-  int lVar10;
-  int uVar12;
-  byte bVar13;
-  int lVar14;
-  int lVar15;
-  uint uVar16;
-  uint uVar17;
-  uint uVar18;
-  int *piVar19;
-  int *piVar20;
-  uint uVar21;
-  
-  uVar12 = 0;
-  uVar21 = 0;
-  bVar13 = 0;
-  uVar5 = fn_82A1F2F8();
-  puVar3 = (undefined4 *)param_1[0x1d];
-  piVar20 = param_1 + 0x1d;
-  param_1[5] = param_1[5] + (uVar5 - param_1[4]);
-  while (puVar3 != (undefined4 *)0x0) {
-    piVar11 = (int *)*puVar3;
-    if ((((*piVar11 == 0x103) || (piVar11[6] != 0)) || ((uint)param_1[3] <= uVar21)) ||
-       (param_1[5] < 0x14)) break;
-    iVar6 = piVar11[5];
-    if (*piVar11 == 0) {
-      if (iVar6 == 1) {
-        uVar16 = (ulonglong)(uint)piVar11[2];
-        uVar1 = piVar11[3] << 1;
-        uVar17 = uVar1 | (uint)piVar11[3] >> 0x1f;
-        uVar18 = (longlong)((int)uVar17 >> 2) + (ulonglong)((int)uVar17 < 0 && (uVar1 & 2) != 0);
-        lVar15 = uVar18 * 3 + uVar16;
-        memcpy(lVar15,uVar16,uVar18);
-        lVar14 = uVar18 * 7 + uVar16;
-        memcpy(lVar14,uVar18 + uVar16,uVar18);
-        lVar10 = (uVar18 & 0x7fffffff) << 1;
-        fn_82BDA7C0(1,lVar15,uVar16,lVar10,param_1 + 6);
-        fn_82BDA7C0(1,lVar14,(uVar18 & 0x3fffffff) * 4 + uVar16,lVar10,param_1 + 6);
-LAB_82bdc398:
-        piVar11[5] = 0;
-        iVar6 = piVar11[3] << 2;
-        piVar11[3] = iVar6;
-        goto LAB_82bdc3a8;
-      }
-      if (iVar6 == 2) {
-        iVar6 = piVar11[3];
-        pbVar8 = (byte *)(piVar11[2] + iVar6);
-        puVar9 = (undefined2 *)(iVar6 * 4 + piVar11[2]);
-        for (; iVar6 != 0; iVar6 = iVar6 + -1) {
-          pbVar8 = pbVar8 + -1;
-          uVar2 = *(undefined2 *)(&lbl_83171E48 + (uint)*pbVar8 * 2);
-          puVar9[-1] = uVar2;
-          puVar9 = puVar9 + -2;
-          *puVar9 = uVar2;
-        }
-        goto LAB_82bdc398;
-      }
+    unsigned int i;
+    for (i = 0; i < 2; i++) {
+        if (voice->buffers[i] != 0 && voice->states[i] == 1)
+            return 1;
     }
-    else {
-      if ((iVar6 == 1) || (iVar6 == 2)) {
-        piVar11[5] = 0;
-        piVar11[3] = piVar11[3] << 2;
-      }
-      fn_82A1EFC0(piVar11[2],0,piVar11[3]);
-      iVar6 = piVar11[3];
-      bVar13 = 1;
-      *piVar11 = 0;
-LAB_82bdc3a8:
-      piVar11[1] = iVar6;
+    return 0;
+}
+
+static __forceinline void Pop_82BDC1F0(Queue_82BDC1F0 *queue)
+{
+    Node_82BDC1F0 *node = queue->head;
+    if (node != 0) {
+        if (node == queue->tail)
+            queue->tail = 0;
+        queue->head = node->next;
+        node->next = 0;
     }
-    iVar6 = fn_82BDBD58(param_1,piVar11);
-    bVar13 = -(iVar6 == 0) & bVar13;
-    fn_82BDBE00(param_1,piVar11,bVar13);
-    if ((param_1[0x24] == 1) && (uVar17 = 0, param_1[0x22] != 0)) {
-      piVar7 = param_1 + 0x16;
-      do {
-        uVar1 = ((int)piVar11 - param_1[0x21]) / 0x1c;
-        if (uVar1 < (uint)param_1[3]) {
-          piVar19 = (int *)(uVar1 * 8 + *piVar7);
+}
+
+int fn_82BDC1F0(Engine_82BDC1F0 *engine)
+{
+    int hr = 0;
+    unsigned int processed = 0;
+    int done = 0;
+    unsigned int now;
+    Node_82BDC1F0 *node;
+    Packet_82BDC1F0 *packet;
+    unsigned int i;
+
+    now = fn_82A1F2F8();
+    engine->budget += now >= engine->lastTime ? now - engine->lastTime : now - engine->lastTime;
+    for (node = engine->queues[2].head; node != 0; node = engine->queues[2].head) {
+        packet = node->packet;
+        if (packet->state == 0x103 || packet->users != 0 || processed >= engine->count || engine->budget < 20)
+            break;
+        if (packet->state != 0) {
+            if (packet->format == 1 || packet->format == 2) {
+                packet->format = 0;
+                packet->length <<= 2;
+            }
+            XMemSet(packet->data, 0, packet->length);
+            done = 1;
+            packet->state = 0;
+            packet->size = packet->length;
+        } else if (packet->format == 1) {
+            void *decoder = engine->decoder;
+            unsigned char *data = packet->data;
+            int half = (int)(packet->length * 2) / 4;
+            unsigned char *first = data + half * 3;
+            unsigned char *second;
+            memcpy(first, data, half);
+            second = data + half * 7;
+            memcpy(second, data + half, half);
+            fn_82BDA7C0(1, first, data, half * 2, decoder);
+            fn_82BDA7C0(1, second, data + half * 4, half * 2, decoder);
+            packet->format = 0;
+            packet->length <<= 2;
+            packet->size = packet->length;
+        } else if (packet->format == 2) {
+            unsigned int length = packet->length;
+            unsigned char *src = packet->data + length;
+            short *dst = (short *)(packet->data + length * 4);
+            for (i = 0; i < length; i++) {
+                short sample = lbl_83171E48[*--src];
+                *--dst = sample;
+                *--dst = sample;
+            }
+            packet->format = 0;
+            packet->length <<= 2;
+            packet->size = packet->length;
         }
-        else {
-          piVar19 = (int *)0x0;
+        if (fn_82BDBD58(engine, packet) != 0)
+            done = 0;
+        fn_82BDBE00(engine, packet, done);
+        if (engine->mirror == 1) {
+            for (i = 0; i < engine->numQueues; i++) {
+                unsigned int index = packet - engine->packets;
+                Ref_82BDC1F0 *ref = index >= engine->count ? 0 : &engine->refs[i][index];
+                Buffer_82BDC1F0 *buffer = ref->buffer;
+                XMemSet(buffer, 0, 0x18);
+                buffer->data = packet->data;
+                buffer->length = packet->length;
+                fn_82BDC0B0(engine, i, ref);
+                packet->users++;
+            }
         }
-        iVar6 = *piVar19;
-        fn_82A1EFC0(iVar6,0,0x18);
-        *(int *)(iVar6 + 8) = piVar11[2];
-        *(int *)(iVar6 + 0xc) = piVar11[3];
-        fn_82BDC0B0(param_1,uVar17,piVar19);
-        uVar17 = uVar17 + 1;
-        piVar7 = piVar7 + 1;
-        piVar11[6] = piVar11[6] + 1;
-      } while (uVar17 < (uint)param_1[0x22]);
+        Pop_82BDC1F0(&engine->queues[2]);
+        if (packet->users == 0)
+            fn_82BDBFE0(engine, node);
+        processed++;
+        engine->lastTime = now;
+        engine->budget -= 20;
+        if (engine->budget < 0)
+            engine->budget = 0;
     }
-    iVar6 = *piVar20;
-    if (iVar6 != 0) {
-      if (iVar6 == param_1[0x1e]) {
-        param_1[0x1e] = 0;
-      }
-      *piVar20 = *(int *)(iVar6 + 4);
-      *(undefined4 *)(iVar6 + 4) = 0;
+    for (i = 0; i < engine->numQueues; i++) {
+        Voice_82BDC1F0 *voice = engine->voices[i];
+        int channel = *engine->mode * 3 + voice->info->channel;
+        unsigned int left = engine->settings[channel + 0x56];
+        hr = fn_82BD7B10(voice, left, engine->settings[channel + 0x4a]);
+        if (!IsPlaying_82BDC1F0(engine->voices[i]))
+            engine->mirror = 0;
     }
-    if (piVar11[6] == 0) {
-      fn_82BDBFE0(param_1,puVar3);
+    if (hr < 0)
+        return hr;
+    for (i = 0; i < engine->numQueues; i++) {
+        Queue_82BDC1F0 *queue = &engine->queues[i];
+        for (;;) {
+            unsigned int index;
+            Ref_82BDC1F0 *ref;
+            Buffer_82BDC1F0 *buffer;
+            node = queue->head;
+            if (node == 0)
+                break;
+            packet = node->packet;
+            if (i == 2)
+                index = packet - engine->packets;
+            else
+                index = (Element_82BDC1F0 *)packet - engine->elements[i];
+            ref = index >= engine->count ? 0 : &engine->refs[2][index];
+            buffer = ref->buffer;
+            if (packet->state == 0x103 || buffer->users == 0)
+                break;
+            Pop_82BDC1F0(queue);
+            if (--buffer->users == 0)
+                fn_82BDBFE0(engine, ref);
+        }
     }
-    uVar17 = param_1[5];
-    uVar21 = uVar21 + 1;
-    param_1[4] = uVar5;
-    param_1[5] = (int)((ulonglong)uVar17 - 0x14);
-    if ((longlong)((ulonglong)uVar17 - 0x14) < 0) {
-      param_1[5] = 0;
-    }
-    puVar3 = (undefined4 *)*piVar20;
-  }
-  uVar21 = 0;
-  if (param_1[0x22] != 0) {
-    piVar20 = param_1 + 0x14;
-    do {
-      iVar6 = *(int *)param_1[1] * 3 + *(int *)(*(int *)(*piVar20 + 0x18) + 0xc);
-      uVar12 = fn_82BD7B10(*piVar20,*(undefined4 *)((iVar6 + 0x56) * 4 + *param_1),
-                           *(undefined4 *)((iVar6 + 0x4a) * 4 + *param_1));
-      uVar5 = 0;
-      piVar11 = (int *)(*piVar20 + 0x10);
-      do {
-        if ((piVar11[-2] != 0) && (*piVar11 == 1)) goto LAB_82bdc568;
-        uVar5 = uVar5 + 1;
-        piVar11 = piVar11 + 1;
-      } while (uVar5 < 2);
-      param_1[0x24] = 0;
-LAB_82bdc568:
-      uVar21 = uVar21 + 1;
-      piVar20 = piVar20 + 1;
-    } while (uVar21 < (uint)param_1[0x22]);
-    if ((int)uVar12 < 0) {
-      return uVar12;
-    }
-  }
-  uVar21 = 0;
-  if (param_1[0x22] != 0) {
-    do {
-      piVar11 = param_1 + uVar21 * 2 + 0x19;
-      piVar20 = (int *)param_1[uVar21 * 2 + 0x19];
-      while (piVar20 != (int *)0x0) {
-        piVar20 = (int *)*piVar20;
-        if (uVar21 == 2) {
-          uVar5 = ((int)piVar20 - param_1[0x21]) / 0x1c;
-        }
-        else {
-          uVar5 = ((int)piVar20 - param_1[uVar21 + 0x1f]) / 0x18;
-        }
-        if (uVar5 < (uint)param_1[3]) {
-          piVar7 = (int *)(uVar5 * 8 + param_1[0x18]);
-        }
-        else {
-          piVar7 = (int *)0x0;
-        }
-        iVar6 = *piVar7;
-        if ((*piVar20 == 0x103) || (*(int *)(iVar6 + 0x18) == 0)) break;
-        iVar4 = *piVar11;
-        if (iVar4 != 0) {
-          if (iVar4 == param_1[uVar21 * 2 + 0x1a]) {
-            param_1[uVar21 * 2 + 0x1a] = 0;
-          }
-          *piVar11 = *(int *)(iVar4 + 4);
-          *(undefined4 *)(iVar4 + 4) = 0;
-        }
-        lVar10 = (ulonglong)*(uint *)(iVar6 + 0x18) - 1;
-        *(int *)(iVar6 + 0x18) = (int)lVar10;
-        if (lVar10 == 0) {
-          fn_82BDBFE0(param_1,piVar7);
-        }
-        piVar20 = (int *)*piVar11;
-      }
-      uVar21 = uVar21 + 1;
-    } while (uVar21 < (uint)param_1[0x22]);
-  }
-  return uVar12;
+    return hr;
 }

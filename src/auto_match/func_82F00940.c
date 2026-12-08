@@ -1,44 +1,62 @@
-void fn_82F00940(int param_1,__int64 param_2,__int64 param_3)
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern int abs(int);
 
+typedef struct Obj_82F00940 {
+  char pad0[0x1a90];
+  unsigned char *cur;
+  char pad1a94[0x52e8 - 0x1a94];
+  unsigned char *out;
+  char pad52ec[0x5308 - 0x52ec];
+  unsigned char *prev;
+} Obj_82F00940;
+
+void fn_82F00940(Obj_82F00940 *o, int w, int h)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned char *pbVar4;
-  unsigned char *pbVar5;
-  int iVar6;
-  __int64 lVar7;
-  
-  pbVar5 = *(unsigned char **)(param_1 + 0x1a90);
-  pbVar4 = *(unsigned char **)(param_1 + 0x5308);
-  iVar2 = (int)param_2 * 2;
-  iVar6 = 0;
-  if (0 < (int)param_3) {
-    do {
-      if (0 < (int)param_2) {
-        lVar7 = param_2;
-        do {
-          uVar3 = ((((((unsigned int)pbVar5[iVar2] - (unsigned int)pbVar4[iVar2]) - (unsigned int)pbVar4[iVar2 + 1]) +
-                    (unsigned int)pbVar5[iVar2 + 1]) - (unsigned int)*pbVar4) - (unsigned int)pbVar4[1]) + (unsigned int)*pbVar5 +
-                  (unsigned int)pbVar5[1];
-          uVar1 = (int)uVar3 >> 0x1f;
-          if ((int)((uVar3 ^ uVar1) - uVar1) < 8) {
-            *(unsigned char *)(*(int *)(param_1 + 0x52e8) + iVar6) = 1;
-          }
-          else {
-            *(unsigned char *)(*(int *)(param_1 + 0x52e8) + iVar6) = 0;
-          }
-          pbVar5 = pbVar5 + 2;
-          pbVar4 = pbVar4 + 2;
-          iVar6 = iVar6 + 1;
-          lVar7 = lVar7 + -1;
-        } while (lVar7 != 0);
+  unsigned char *a = o->cur;
+  unsigned char *b = o->prev;
+  int stride = w * 2;
+  int idx = 0;
+  int y;
+  for (y = 0; y < h; y++) {
+    int x;
+    for (x = 0; x < w; x++) {
+      int d = a[stride] - b[stride] - b[stride + 1] + a[stride + 1] - b[0] - b[1] + a[0] + a[1];
+      if (abs(d) < 8) {
+        o->out[idx] = 1;
+      } else {
+        o->out[idx] = 0;
       }
-      param_3 = param_3 + -1;
-      pbVar5 = pbVar5 + iVar2;
-      pbVar4 = pbVar4 + iVar2;
-    } while (param_3 != 0);
+      a += 2;
+      b += 2;
+      idx++;
+    }
+    a += stride;
+    b += stride;
   }
-  return;
 }
-

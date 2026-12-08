@@ -1,132 +1,145 @@
-#define true 1
-extern int fn_82BE5240();
-extern int fn_82BE52B8();
-extern int fn_82BE5340();
-extern int fn_82BE5350();
-extern int fn_82BE5378();
-extern int fn_82BE5478();
-extern int fn_82BE5C30();
-extern int fn_82BE5C78();
-extern int fn_82BE5CC0();
-extern int fn_82BE5F40();
-extern int fn_82BEB628();
-extern int fn_82BF6230();
-extern int fn_82BFAFD8();
-extern unsigned int iStack_68;
-extern unsigned int uStack_64;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct List_82BF6540 {
+    void *head;         /* 0x0 */
+    void *tail;         /* 0x4 */
+    unsigned int count; /* 0x8 */
+    unsigned int flags; /* 0xC */
+} List_82BF6540;
 
+typedef struct Reader_82BF6540 {
+    char pad0[0x10];
+    int ok;             /* 0x10 */
+    char pad14[0xc];
+    unsigned int pos;   /* 0x20 */
+    char pad24[0x3c];
+    List_82BF6540 *assets; /* 0x60 */
+} Reader_82BF6540;
 
-unsigned __int64 fn_82BF6540(int param_1)
+typedef struct Asset_82BF6540 {
+    char pad0[0x10];
+    int valid; /* 0x10 */
+} Asset_82BF6540;
 
+typedef struct Item_82BF6540 {
+    char pad0[0x4c];
+    void *orderBlock; /* 0x4C */
+} Item_82BF6540;
+
+extern unsigned char fn_82BE5C30(Reader_82BF6540 *self);
+extern unsigned int fn_82BE5CC0(Reader_82BF6540 *self);
+extern unsigned short fn_82BE5C78(Reader_82BF6540 *self);
+extern int fn_82BE5F40(Reader_82BF6540 *self, unsigned char tag);
+extern Asset_82BF6540 *fn_82BF6230(Reader_82BF6540 *self);
+extern void *fn_82BE56B0(unsigned int size);
+extern void *fn_82BEB628(void *mem, Asset_82BF6540 *asset);
+extern int fn_82BE52B8(List_82BF6540 *list, void *node);
+extern void fn_82BE5240(Reader_82BF6540 *self, int code, const char *format, ...);
+extern void *fn_82BFAFD8(void *mem, unsigned int id, unsigned int flags);
+extern void fn_82BE5340(List_82BF6540 *list);
+extern Item_82BF6540 *fn_82BE5378(List_82BF6540 *list);
+extern void fn_82BE5350(List_82BF6540 *list);
+extern void fn_82BE54C0(List_82BF6540 *list);
+
+void *fn_82BF6540(Reader_82BF6540 *self)
 {
-  unsigned int uVar3;
-  unsigned __int64 uVar1;
-  int iVar4;
-  int iVar5;
-  short sVar7;
-  unsigned __int64 uVar2;
-  int iVar6;
-  short sVar9;
-  char cVar10;
-  unsigned int uVar8;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
+    List_82BF6540 nodes;
+    unsigned char found;
+    unsigned int flags;
+    unsigned int id;
+    unsigned short expected;
+    unsigned short added;
+    unsigned int length;
+    unsigned int start;
+    unsigned char tag;
+    Asset_82BF6540 *asset;
+    void *memory;
+    void *node;
+    void *block;
+    Item_82BF6540 *item;
 
-  int iStack_68;
-  unsigned int uStack_64;
-  
-  stack_pair_70.first = 0;
-  cVar10 = '\0';
-  stack_pair_70.second = 0;
-  uVar12 = 0;
-  iStack_68 = 0;
-  uVar11 = 0;
-  uStack_64 = 0;
-  sVar7 = 0;
-  uVar3 = fn_82BE5CC0();
-  iVar6 = *(int *)(param_1 + 0x20);
-  uVar8 = 0;
-  sVar9 = 0;
-  do {
-    if (uVar3 <= uVar8) {
-      if ((cVar10 == '\x02') && (sVar7 == sVar9)) {
-        uVar2 = thunk_FUN_82be5550(0x24);
-        if ((uVar2 & 0xffffffff) == 0) {
-          uVar2 = 0;
-        }
-        else {
-          uVar2 = fn_82BFAFD8(uVar2,uVar12,uVar11);
-        }
-        if ((uVar2 & 0xffffffff) != 0) {
-          fn_82BE5340();
-          while (iStack_68 != 0) {
-            iVar6 = fn_82BE5378(&stack_pair_70.first);
-            if (iVar6 != 0) {
-              *(int *)(iVar6 + 0x4c) = (int)uVar2;
+    nodes.head = 0;
+    found = 0;
+    nodes.tail = 0;
+    id = 0;
+    nodes.count = 0;
+    flags = 0;
+    nodes.flags = 0;
+    expected = 0;
+    length = fn_82BE5CC0(self);
+    start = self->pos;
+    added = 0;
+    while (self->pos - start < length) {
+        tag = fn_82BE5C30(self);
+        switch (tag) {
+        case 1:
+            expected = fn_82BE5C78(self);
+            found++;
+            break;
+        case 3:
+            flags = fn_82BE5CC0(self);
+            break;
+        case 0x13:
+            id = fn_82BE5CC0(self);
+            found++;
+            break;
+        case 0xde:
+            asset = fn_82BF6230(self);
+            if (asset == 0 || asset->valid == 0) {
+                goto fail;
             }
-            fn_82BE5350(&stack_pair_70.first);
-          }
-          fn_82BE5478();
-          return uVar2;
+            memory = fn_82BE56B0(0xc);
+            if (memory != 0) {
+                node = fn_82BEB628(memory, asset);
+            } else {
+                node = 0;
+            }
+            if (node == 0) {
+                goto error;
+            }
+            fn_82BE52B8(self->assets, node);
+            memory = fn_82BE56B0(0xc);
+            if (memory != 0) {
+                node = fn_82BEB628(memory, asset);
+            } else {
+                node = 0;
+            }
+            if (node == 0) {
+                goto error;
+            }
+            fn_82BE52B8(&nodes, node);
+            added++;
+            break;
+        default:
+            if (fn_82BE5F40(self, tag) == 0) {
+                goto fail;
+            }
+            break;
         }
-      }
-LAB_82bf65d0:
-      fn_82BE5478(&stack_pair_70.first);
-      return 0;
     }
-    uVar1 = fn_82BE5C30(param_1);
-    uVar8 = (unsigned int)uVar1 & 0xff;
-    if (uVar8 == 1) {
-      sVar7 = fn_82BE5C78(param_1,uVar1);
-LAB_82bf6690:
-      cVar10 = cVar10 + '\x01';
-    }
-    else if (uVar8 == 3) {
-      uVar11 = fn_82BE5CC0();
-    }
-    else {
-      if (uVar8 == 0x13) {
-        uVar12 = fn_82BE5CC0();
-        goto LAB_82bf6690;
-      }
-      if (uVar8 == 0xde) {
-        iVar4 = fn_82BF6230();
-        if ((iVar4 != 0) && (*(int *)(iVar4 + 0x10) != 0)) {
-          uVar2 = thunk_FUN_82be5550(0xc);
-          if ((uVar2 & 0xffffffff) == 0) {
-            iVar5 = 0;
-          }
-          else {
-            iVar5 = fn_82BEB628(uVar2,iVar4);
-          }
-          if (iVar5 != 0) {
-            fn_82BE52B8(*(unsigned int *)(param_1 + 0x60));
-            uVar2 = thunk_FUN_82be5550(0xc);
-            if ((uVar2 & 0xffffffff) == 0) {
-              iVar4 = 0;
-            }
-            else {
-              iVar4 = fn_82BEB628(uVar2,iVar4);
-            }
-            if (iVar4 != 0) {
-              fn_82BE52B8(&stack_pair_70.first);
-              sVar9 = sVar9 + 1;
-              goto LAB_82bf669c;
-            }
-          }
-          fn_82BE5240(param_1,0x65,0xffffffff820ebb38);
-          *(unsigned int *)(param_1 + 0x10) = 0;
+    if (found == 2 && expected == added) {
+        memory = fn_82BE56B0(0x24);
+        if (memory != 0) {
+            block = fn_82BFAFD8(memory, id, flags);
+        } else {
+            block = 0;
         }
-        goto LAB_82bf65d0;
-      }
-      iVar4 = fn_82BE5F40();
-      if (iVar4 == 0) goto LAB_82bf65d0;
+        if (block != 0) {
+            fn_82BE5340(&nodes);
+            while (nodes.count != 0) {
+                item = fn_82BE5378(&nodes);
+                if (item != 0) {
+                    item->orderBlock = block;
+                }
+                fn_82BE5350(&nodes);
+            }
+            fn_82BE54C0(&nodes);
+            return block;
+        }
     }
-LAB_82bf669c:
-    uVar8 = *(int *)(param_1 + 0x20) - iVar6;
-  } while( true );
+    goto fail;
+error:
+    fn_82BE5240(self, 0x65, "CMassiveListNode for asset in ReadOrderBlock()");
+    self->ok = 0;
+fail:
+    fn_82BE54C0(&nodes);
+    return 0;
 }
-

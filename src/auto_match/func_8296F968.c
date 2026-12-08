@@ -1,273 +1,214 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82963400();
-extern int fn_82965280();
-extern int fn_82965528();
-extern int fn_8296CF68();
-extern int fn_8296D7F0();
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
+typedef struct Instr_8296F968 {
+    unsigned int op;
+    unsigned int numValues;
+    char pad8[4];
+    unsigned int numOutputs;
+    unsigned int *outputs;
+} Instr_8296F968;
 
+typedef struct Node_8296F968 {
+    char pad0[4];
+    unsigned int owner;
+    int parent;
+    char padc[0x14 - 0xc];
+    unsigned int format;
+    int swizzle;
+    char pad1c[0x30 - 0x1c];
+    unsigned int root;
+    char pad34[0x40 - 0x34];
+    unsigned int hash;
+    char pad44[4];
+    unsigned int instr;
+    char pad4c[0x54 - 0x4c];
+    unsigned int firstUse;
+} Node_8296F968;
 
-unsigned __int64 fn_8296F968(int param_1)
+typedef struct Owner_8296F968 {
+    char pad0[4];
+    unsigned int flags;
+} Owner_8296F968;
 
+typedef struct Graph_8296F968 {
+    char pad0[8];
+    unsigned int numNodes;
+    char padc[4];
+    Owner_8296F968 **owners;
+    Node_8296F968 **nodes;
+    Instr_8296F968 **instrs;
+} Graph_8296F968;
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_8265C990(void *block, unsigned int tag);
+extern int fn_82963400(Instr_8296F968 *instr);
+extern void fn_82965240(void);
+extern void fn_82965280(void (*compare)(void), unsigned int *list, unsigned int count, Graph_8296F968 *graph);
+extern unsigned int fn_82965528(Graph_8296F968 *graph, Instr_8296F968 *instr, unsigned int value,
+                                unsigned int output, int layout);
+extern void fn_8296CF68(Graph_8296F968 *graph);
+extern void fn_8296D7F0(Graph_8296F968 *graph);
+
+int fn_8296F968(Graph_8296F968 *graph)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int *piVar5;
-  bool bVar6;
-  int *piVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  int iVar13;
-  unsigned int uVar14;
-  int iVar15;
-  unsigned int uVar16;
-  int *piVar17;
-  unsigned int *puVar18;
-  int *piVar19;
-  unsigned __int64 uVar20;
-  int iVar21;
-  unsigned int uVar22;
-  unsigned __int64 uVar23;
-  unsigned __int64 uVar24;
-  unsigned int uVar25;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  
-  piVar7 = (int *)fn_8265C940(*(int *)(param_1 + 8) << 2,0x24810000);
-  if (piVar7 != (int *)0x0) {
-    iVar15 = 0;
-    do {
-      uVar24 = 0;
-      bVar6 = false;
-      uStack_c0 = 0;
-      fn_8296CF68(param_1);
-      uVar14 = 0;
-      uVar16 = 0;
-      if (*(int *)(param_1 + 8) != 0) {
-        iVar13 = 0;
-        do {
-          piVar17 = (int *)(*(int *)(param_1 + 0x14) + iVar13);
-          iVar13 = iVar13 + 4;
-          *(unsigned int *)(*piVar17 + 0x30) = uVar14;
-          uVar14 = uVar14 + 1;
-          uVar16 = *(unsigned int *)(param_1 + 8);
-        } while (uVar14 < uVar16);
-      }
-      uVar14 = 0;
-      if (uVar16 != 0) {
-        iVar13 = 0;
-        puVar18 = (unsigned int *)(piVar7 + -1);
-        do {
-          iVar21 = *(int *)(*(int *)(param_1 + 0x14) + iVar13);
-          if ((((*(int *)(iVar21 + 8) == -1) && (*(int *)(iVar21 + 0x48) != -1)) &&
-              (uVar16 = *(unsigned int *)(*(int *)(*(int *)(iVar21 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4)
-              , (uVar16 & 2) != 0)) && ((uVar16 & 0x20) == 0)) {
-            puVar3 = *(unsigned int **)(*(int *)(iVar21 + 0x48) * 4 + *(int *)(param_1 + 0x18));
-            uVar16 = *puVar3;
-            if (((uVar16 & 0xf0000000) >= 0x10000000) && ((uVar16 & 0xf0000000) <= 0x40000000)) {
-              uVar25 = uVar16 & 0xfff00000;
-              if (uVar25 <= 0x11400000) {
-                if ((((uVar25 != 0x11400000) && (uVar25 != 0x10f00000)) && (uVar25 != 0x11100000))
-                   && (uVar25 != 0x11200000)) {
-                  uVar22 = 0x11300000;
-LAB_8296fae0:
-                  if (uVar25 != uVar22) {
-                    uVar20 = 0;
-                    if ((unsigned __int64)puVar3[3] != 0) {
-                      iVar8 = 0;
-                      do {
-                        if (uVar14 == *(unsigned int *)(puVar3[4] + iVar8)) break;
-                        uVar20 = uVar20 + 1;
-                        iVar8 = iVar8 + 4;
-                      } while ((uVar20 & 0xffffffff) < (unsigned __int64)puVar3[3]);
-                    }
-                    uVar23 = (unsigned __int64)puVar3[1] / ((unsigned __int64)uVar16 & 0xfffff);
-                    trapWord(6,(unsigned __int64)uVar16 & 0xfffff,0);
-                    fn_82963400(puVar3);
-                    uVar12 = 0;
-                    if (uVar23 != 0) {
-                      do {
-                        iVar8 = fn_82965528(param_1,puVar3,uVar12,uVar20);
-                        uVar12 = uVar12 + 1;
-                        uVar25 = iVar8 + uVar25 * 0x83f;
-                      } while ((uVar12 & 0xffffffff) < uVar23);
-                    }
-                    *(unsigned int *)(iVar21 + 0x40) = uVar25;
-                    uVar24 = uVar24 + 1;
-                    puVar18 = puVar18 + 1;
-                    *puVar18 = uVar14;
-                  }
-                }
-              }
-              else if (((uVar25 != 0x11500000) && (uVar25 != 0x20700000)) && (uVar25 != 0x20800000))
-              {
-                uVar22 = 0x20900000;
-                goto LAB_8296fae0;
-              }
-            }
-          }
-          uVar14 = uVar14 + 1;
-          iVar13 = iVar13 + 4;
-        } while (uVar14 < *(unsigned int *)(param_1 + 8));
-        uStack_c0 = (unsigned int)uVar24;
-      }
-      fn_82965280(0xffffffff82965240,piVar7,uVar24,param_1);
-      if ((uVar24 & 0xffffffff) == 0) goto LAB_8296ff38;
-      uVar20 = 1;
-      uStack_ac = (unsigned int)uVar24;
-      uStack_bc = 1;
-      piVar17 = piVar7;
-      do {
-        iVar13 = *(int *)(*piVar17 * 4 + *(int *)(param_1 + 0x14));
-        puVar18 = *(unsigned int **)(*(int *)(iVar13 + 0x48) * 4 + *(int *)(param_1 + 0x18));
-        if ((*(int *)(iVar13 + 0x30) == *piVar17) &&
-           (uStack_b0 = (unsigned int)uVar20, piVar5 = piVar17,
-           (uVar20 & 0xffffffff) < (uVar24 & 0xffffffff))) {
-          do {
-            iVar21 = piVar5[1];
-            iVar8 = *(int *)(iVar21 * 4 + *(int *)(param_1 + 0x14));
-            if (*(int *)(iVar13 + 0x40) != *(int *)(iVar8 + 0x40)) break;
-            if (((*(int *)(iVar8 + 0x30) == iVar21) &&
-                (*(int *)(iVar13 + 0x48) != *(int *)(iVar8 + 0x48))) &&
-               ((*(int *)(iVar13 + 4) == *(int *)(iVar8 + 4) &&
-                (((*(int *)(iVar13 + 0x14) == *(int *)(iVar8 + 0x14) &&
-                  (*(int *)(iVar13 + 0x18) == *(int *)(iVar8 + 0x18))) &&
-                 (((**(unsigned int **)(*(int *)(iVar8 + 0x48) * 4 + *(int *)(param_1 + 0x18)) ^ *puVar18) &
-                  0xfff00000) == 0)))))) {
-              uVar24 = (unsigned __int64)*puVar18 & 0xfffff;
-              uVar20 = puVar18[1] / uVar24;
-              trapWord(6,uVar24,0);
-              fn_82963400(puVar18);
-              iVar21 = *(int *)(param_1 + 0x18);
-              uVar16 = 0;
-LAB_8296fca8:
-              if (uVar16 == 0) {
-                uVar14 = *(unsigned int *)(iVar13 + 0x48);
-                iVar1 = *(int *)(iVar8 + 0x48);
-              }
-              else {
-                uVar14 = *(unsigned int *)(iVar8 + 0x48);
-                iVar1 = *(int *)(iVar13 + 0x48);
-              }
-              uVar22 = 0;
-              puVar4 = *(unsigned int **)(iVar1 * 4 + iVar21);
-              iVar1 = *(int *)(uVar14 * 4 + iVar21);
-              uVar25 = puVar4[3];
-              if (uVar25 != 0) {
-                iVar11 = *(int *)(param_1 + 0x14);
-                piVar19 = (int *)puVar4[4];
-                do {
-                  if (*(unsigned int *)(*(int *)(*piVar19 * 4 + iVar11) + 0x54) <= uVar14) break;
-                  uVar2 = *(unsigned int *)(iVar1 + 0xc);
-                  uVar24 = 0;
-                  if (uVar2 != 0) {
-                    do {
-                      uVar12 = 0;
-                      if (uVar20 != 0) {
-                        do {
-                          iVar9 = fn_82965528(param_1,iVar1,uVar12,uVar24);
-                          iVar10 = fn_82965528(param_1,puVar4);
-                          if (iVar9 != iVar10) break;
-                          uVar12 = uVar12 + 1;
-                        } while ((uVar12 & 0xffffffff) < uVar20);
-                      }
-                    } while (((uVar12 & 0xffffffff) != uVar20) &&
-                            (uVar24 = uVar24 + 1, (uVar24 & 0xffffffff) < (unsigned __int64)uVar2));
-                  }
-                  if ((uVar24 & 0xffffffff) == (unsigned __int64)uVar2) break;
-                  uVar22 = uVar22 + 1;
-                  piVar19 = piVar19 + 1;
-                } while (uVar22 < (unsigned int)puVar4[3]);
-              }
-              if (uVar22 < uVar25) goto code_r0x8296fda4;
-              uVar24 = 0;
-              if (uVar25 != 0) {
-                iVar21 = 0;
-                do {
-                  uVar16 = *(unsigned int *)(iVar1 + 0xc);
-                  uVar14 = 0;
-                  if (uVar16 != 0) {
-                    do {
-                      uVar12 = 0;
-                      if (uVar20 != 0) {
-                        do {
-                          iVar8 = fn_82965528(param_1,puVar4,uVar12,uVar24);
-                          iVar11 = fn_82965528(param_1,iVar1);
-                          if (iVar11 != iVar8) break;
-                          uVar12 = uVar12 + 1;
-                        } while ((uVar12 & 0xffffffff) < uVar20);
-                      }
-                    } while (((uVar12 & 0xffffffff) != uVar20) &&
-                            (uVar14 = uVar14 + 1, uVar14 < uVar16));
-                  }
-                  uVar24 = uVar24 + 1;
-                  piVar19 = (int *)(puVar4[4] + iVar21);
-                  iVar21 = iVar21 + 4;
-                  *(unsigned int *)(*(int *)(*piVar19 * 4 + *(int *)(param_1 + 0x14)) + 0x30) =
-                       *(unsigned int *)(uVar14 * 4 + *(int *)(iVar1 + 0x10));
-                } while ((uVar24 & 0xffffffff) < (unsigned __int64)(unsigned int)puVar4[3]);
-              }
-              bVar6 = true;
-              *puVar4 = 0;
-LAB_8296fe74:
-              uVar24 = (unsigned __int64)uStack_c0;
-              uVar20 = (unsigned __int64)uStack_bc;
-            }
-            uStack_b0 = uStack_b0 + 1;
-            piVar5 = piVar5 + 1;
-          } while ((unsigned __int64)uStack_b0 < (uVar24 & 0xffffffff));
-        }
-        uVar12 = (unsigned __int64)uStack_ac;
-        uVar20 = uVar20 + 1;
-        piVar17 = piVar17 + 1;
-        uStack_bc = (unsigned int)uVar20;
-        uStack_ac = (unsigned int)(uVar12 - 1);
-      } while (uVar12 - 1 != 0);
-      if (!bVar6) goto LAB_8296ff38;
-      uVar16 = 0;
-      if (*(int *)(param_1 + 8) != 0) {
-        iVar13 = *(int *)(param_1 + 0x14);
-        iVar21 = 0;
-        do {
-          iVar8 = *(int *)(iVar13 + iVar21);
-          while (*(int *)(iVar8 + 0x30) !=
-                 *(int *)(*(int *)(*(int *)(iVar8 + 0x30) * 4 + iVar13) + 0x30)) {
-            *(unsigned int *)(iVar8 + 0x30) =
-                 *(unsigned int *)(*(int *)(*(int *)(iVar8 + 0x30) * 4 + iVar13) + 0x30);
-            iVar13 = *(int *)(param_1 + 0x14);
-          }
-          uVar16 = uVar16 + 1;
-          iVar21 = iVar21 + 4;
-        } while (uVar16 < *(unsigned int *)(param_1 + 8));
-      }
-      fn_8296D7F0(param_1);
-      iVar15 = iVar15 + 1;
-    } while( true );
-  }
-  uVar24 = 0xffffffff8007000e;
-LAB_8296ff44:
-  fn_8265C990(piVar7,0x24810000);
-  return uVar24;
-code_r0x8296fda4:
-  uVar16 = uVar16 + 1;
-  if (uVar16 >= 2) goto LAB_8296fe74;
-  goto LAB_8296fca8;
-LAB_8296ff38:
-  uVar24 = (unsigned __int64)(iVar15 == 0);
-  goto LAB_8296ff44;
-}
+    int hr;
+    unsigned int *list;
+    unsigned int pass;
 
+    list = (unsigned int *)fn_8265C940(graph->numNodes * sizeof(unsigned int), 0x24810000);
+    if (list == 0) {
+        hr = 0x8007000e;
+        goto done;
+    }
+    for (pass = 0;; pass++) {
+        int merged = 0;
+        unsigned int count = 0;
+        unsigned int i;
+        unsigned int j;
+
+        fn_8296CF68(graph);
+        for (i = 0; i < graph->numNodes; i++) {
+            graph->nodes[i]->root = i;
+        }
+        for (i = 0; i < graph->numNodes; i++) {
+            Node_8296F968 *node = graph->nodes[i];
+            unsigned int flags;
+            Instr_8296F968 *instr;
+            unsigned int op;
+            unsigned int hash;
+
+            if (node->parent != -1 || node->instr == -1) {
+                continue;
+            }
+            flags = graph->owners[node->owner]->flags;
+            if (!(flags & 2) || (flags & 0x20)) {
+                continue;
+            }
+            instr = graph->instrs[node->instr];
+            op = instr->op;
+            if ((op & 0xf0000000) < 0x10000000 || (op & 0xf0000000) > 0x40000000) {
+                continue;
+            }
+            switch (op & 0xfff00000) {
+            case 0x10f00000:
+            case 0x11100000:
+            case 0x11200000:
+            case 0x11300000:
+            case 0x11400000:
+            case 0x11500000:
+            case 0x20700000:
+            case 0x20800000:
+            case 0x20900000:
+                break;
+            default: {
+                unsigned int output;
+                unsigned int numValues;
+                unsigned int v;
+                int layout;
+
+                for (output = 0; output < instr->numOutputs; output++) {
+                    if (i == instr->outputs[output]) {
+                        break;
+                    }
+                }
+                numValues = instr->numValues / (op & 0xfffff);
+                layout = fn_82963400(instr);
+                hash = op & 0xfff00000;
+                for (v = 0; v < numValues; v++) {
+                    hash = fn_82965528(graph, instr, v, output, layout) + hash * 0x83f;
+                }
+                node->hash = hash;
+                list[count++] = i;
+                break;
+            }
+            }
+        }
+        fn_82965280(fn_82965240, list, count, graph);
+        for (i = 0; i < count; i++) {
+            Node_8296F968 *a = graph->nodes[list[i]];
+            Instr_8296F968 *instrA = graph->instrs[a->instr];
+
+            if (a->root != list[i]) {
+                continue;
+            }
+            for (j = i + 1; j < count; j++) {
+                Node_8296F968 *b = graph->nodes[list[j]];
+                unsigned int numValues;
+                int layout;
+                unsigned int side;
+
+                if (a->hash != b->hash) {
+                    break;
+                }
+                if (b->root != list[j] || a->instr == b->instr || a->owner != b->owner ||
+                    a->format != b->format || a->swizzle != b->swizzle ||
+                    ((graph->instrs[b->instr]->op ^ instrA->op) & 0xfff00000) != 0) {
+                    continue;
+                }
+                numValues = instrA->numValues / (instrA->op & 0xfffff);
+                layout = fn_82963400(instrA);
+                for (side = 0; side < 2; side++) {
+                    unsigned int keep = side ? b->instr : a->instr;
+                    unsigned int drop = side ? a->instr : b->instr;
+                    Instr_8296F968 *dropInstr = graph->instrs[drop];
+                    Instr_8296F968 *keepInstr = graph->instrs[keep];
+                    unsigned int numDrop = dropInstr->numOutputs;
+                    unsigned int k;
+                    unsigned int m;
+                    unsigned int v;
+
+                    for (k = 0; k < dropInstr->numOutputs; k++) {
+                        if (graph->nodes[dropInstr->outputs[k]]->firstUse <= keep) {
+                            break;
+                        }
+                        for (m = 0; m < keepInstr->numOutputs; m++) {
+                            for (v = 0; v < numValues; v++) {
+                                if (fn_82965528(graph, keepInstr, v, m, layout) !=
+                                    fn_82965528(graph, dropInstr, v, k, layout)) {
+                                    break;
+                                }
+                            }
+                            if (v == numValues) {
+                                break;
+                            }
+                        }
+                        if (m == keepInstr->numOutputs) {
+                            break;
+                        }
+                    }
+                    if (k >= numDrop) {
+                        for (k = 0; k < dropInstr->numOutputs; k++) {
+                            for (m = 0; m < keepInstr->numOutputs; m++) {
+                                for (v = 0; v < numValues; v++) {
+                                    if (fn_82965528(graph, dropInstr, v, k, layout) !=
+                                        fn_82965528(graph, keepInstr, v, m, layout)) {
+                                        break;
+                                    }
+                                }
+                                if (v == numValues) {
+                                    break;
+                                }
+                            }
+                            graph->nodes[dropInstr->outputs[k]]->root = keepInstr->outputs[m];
+                        }
+                        merged = 1;
+                        dropInstr->op = 0;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!merged) {
+            break;
+        }
+        for (i = 0; i < graph->numNodes; i++) {
+            Node_8296F968 *node = graph->nodes[i];
+            while (node->root != graph->nodes[node->root]->root) {
+                node->root = graph->nodes[node->root]->root;
+            }
+        }
+        fn_8296D7F0(graph);
+    }
+    hr = pass == 0;
+done:
+    fn_8265C990(list, 0x24810000);
+    return hr;
+}

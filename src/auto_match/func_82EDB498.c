@@ -1,94 +1,84 @@
-extern int fn_82F2EFA8();
-extern int fn_82F338B8();
-extern unsigned int lbl_82005710;
+typedef struct BitmapHeader_82EDB498 {
+    unsigned int size;          /* 0x00 */
+    int width;                  /* 0x04 */
+    int height;                 /* 0x08 */
+    unsigned short planes;      /* 0x0c */
+    unsigned short bitCount;    /* 0x0e */
+    unsigned int compression;   /* 0x10 */
+} BitmapHeader_82EDB498;
 
+typedef struct Converter_82EDB498 {
+    char pad0[4];
+    BitmapHeader_82EDB498 *header; /* 0x04 */
+    char pad8[0x20 - 0x8];
+    int width;  /* 0x20 */
+    int height; /* 0x24 */
+    char pad28[0x40 - 0x28];
+    char copier[0xcc - 0x40]; /* 0x40 */
+    char scaler[0x154 - 0xcc]; /* 0xcc */
+    int scale;      /* 0x154 */
+    int interlaced; /* 0x158 */
+} Converter_82EDB498;
 
-unsigned __int64
-fn_82EDB498(int param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int *param_4,unsigned __int64 param_5,
-             unsigned int param_6,unsigned int *param_7)
+extern const double lbl_82005710;
 
+extern int fn_82F2EFA8(void *copier, BitmapHeader_82EDB498 *header, unsigned char *dst, unsigned char *src,
+                       int width, int height);
+extern void fn_82F338B8(void *scaler, unsigned char *dstY, unsigned char *dstU, unsigned char *dstV,
+                        unsigned char *srcY, unsigned char *srcU, unsigned char *srcV, double scaleX,
+                        double offsetX, double scaleY, double offsetY, unsigned int format);
+
+int fn_82EDB498(Converter_82EDB498 *conv, unsigned char *dst, unsigned int dstSize, unsigned int *dstLength,
+                unsigned char *src, unsigned int srcSize, unsigned int *srcLength)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  
-  if (((param_4 != (unsigned int *)0x0) && (param_7 != (unsigned int *)0x0)) && (param_1 != 0)) {
-    uVar6 = *(unsigned int *)(param_1 + 0x24);
-    uVar7 = (unsigned __int64)uVar6;
-    if (*(int *)(param_1 + 0x158) != 0) {
-      uVar7 = (__int64)((int)uVar6 >> 1) + (unsigned __int64)((int)uVar6 < 0 && (uVar6 & 1) != 0);
-    }
-    iVar3 = *(int *)(*(int *)(param_1 + 4) + 0x10);
-    iVar8 = (int)uVar7;
-    if (((iVar3 == 0x56555949) || (iVar3 == 0x30323449)) || (iVar3 == 0x32315659)) {
-      uVar6 = *(int *)(*(int *)(param_1 + 4) + 8) * *(int *)(*(int *)(param_1 + 4) + 4) * 3;
-      *param_4 = ((int)uVar6 >> 1) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 1) != 0);
-      uVar6 = *(int *)(param_1 + 0x20) * iVar8 * 3;
-      uVar6 = ((int)uVar6 >> 1) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 1) != 0);
-    }
-    else {
-      iVar3 = *(int *)(param_1 + 4);
-      uVar6 = (unsigned int)*(unsigned short *)(iVar3 + 0xe) * *(int *)(iVar3 + 4);
-      uVar6 = ((int)uVar6 >> 3) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 7) != 0) + 3;
-      *param_4 = (((int)uVar6 >> 2) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 3) != 0)) *
-                 *(int *)(iVar3 + 8) * 4;
-      uVar6 = (unsigned int)*(unsigned short *)(*(int *)(param_1 + 4) + 0xe) * *(int *)(param_1 + 0x20);
-      uVar6 = ((int)uVar6 >> 3) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 7) != 0) + 3;
-      uVar6 = (((int)uVar6 >> 2) + (unsigned int)((int)uVar6 < 0 && (uVar6 & 3) != 0)) * iVar8 * 4;
-    }
-    *param_7 = uVar6;
-    if ((param_6 < uVar6) || (param_3 < *param_4)) {
-      *param_4 = 0;
-      *param_7 = 0;
-      return 0xffffffff80004005;
-    }
-    if (((param_2 & 0xffffffff) != 0) && ((param_5 & 0xffffffff) != 0)) {
-      if (*(int *)(param_1 + 0x154) == 0) {
-        iVar3 = fn_82F2EFA8(param_1 + 0x40,*(unsigned int *)(param_1 + 4),param_2,param_5,
-                                  *(unsigned int *)(param_1 + 0x20),uVar7);
-        if (iVar3 == 0) {
-          return 0xffffffff80004005;
-        }
-      }
-      else {
-        iVar3 = *(int *)(param_1 + 4);
-        iVar1 = *(int *)(iVar3 + 4);
-        iVar2 = *(int *)(param_1 + 0x20);
-        uVar7 = (__int64)iVar2 * (__int64)iVar8;
-        if (*(int *)(iVar3 + 0x10) != 0x50343232) {
-          uVar5 = (__int64)iVar1 * (__int64)*(int *)(iVar3 + 8);
-          uVar6 = (int)uVar7 + (int)((uVar7 & 0xffffffff) << 2);
-          uVar4 = (int)uVar5 + (int)((uVar5 & 0xffffffff) << 2);
-          fn_82F338B8((double)(__int64)iVar1 / (double)(__int64)iVar2,lbl_82005710,
-                            (double)(__int64)*(int *)(iVar3 + 8) / (double)(__int64)iVar8,
-                            param_1 + 0xcc,param_2,uVar5 + param_2,
-                            (__int64)((int)uVar4 >> 2) +
-                            (unsigned __int64)((int)uVar4 < 0 && (uVar4 & 3) != 0) + param_2,param_5,
-                            uVar7 + param_5,
-                            (__int64)((int)uVar6 >> 2) +
-                            (unsigned __int64)((int)uVar6 < 0 && (uVar6 & 3) != 0) + param_5);
-          return 0;
-        }
-        uVar5 = (__int64)iVar1 * (__int64)*(int *)(iVar3 + 8);
-        uVar6 = (int)uVar7 + (int)((uVar7 & 0xffffffff) << 1);
-        uVar4 = (int)uVar5 + (int)((uVar5 & 0xffffffff) << 1);
-        fn_82F338B8((double)(__int64)iVar1 / (double)(__int64)iVar2,lbl_82005710,
-                          (double)(__int64)*(int *)(iVar3 + 8) / (double)(__int64)iVar8,
-                          param_1 + 0xcc,param_2,uVar5 + param_2,
-                          (__int64)((int)uVar4 >> 1) +
-                          (unsigned __int64)((int)uVar4 < 0 && (uVar4 & 1) != 0) + param_2,param_5,
-                          uVar7 + param_5,
-                          (__int64)((int)uVar6 >> 1) +
-                          (unsigned __int64)((int)uVar6 < 0 && (uVar6 & 1) != 0) + param_5);
-      }
-      return 0;
-    }
-  }
-  return 1;
-}
+    BitmapHeader_82EDB498 *header;
+    unsigned int format;
+    int height;
+    int dstPixels;
+    int srcPixels;
+    int length;
 
+    if (dstLength == 0 || srcLength == 0 || conv == 0) {
+        return 1;
+    }
+    height = conv->height;
+    if (conv->interlaced != 0) {
+        height /= 2;
+    }
+    format = conv->header->compression;
+    if (format == 0x56555949 || format == 0x30323449 || format == 0x32315659) {
+        *dstLength = conv->header->width * conv->header->height * 3 / 2;
+        length = conv->width * height * 3 / 2;
+    } else {
+        *dstLength = (conv->header->bitCount * conv->header->width / 8 + 3) / 4 * conv->header->height * 4;
+        length = (conv->header->bitCount * conv->width / 8 + 3) / 4 * height * 4;
+    }
+    *srcLength = length;
+    if (srcSize < length || dstSize < *dstLength) {
+        *dstLength = 0;
+        *srcLength = 0;
+        return 0x80004005;
+    }
+    if (dst == 0 || src == 0) {
+        return 1;
+    }
+    if (conv->scale != 0) {
+        header = conv->header;
+        srcPixels = conv->width * height;
+        dstPixels = header->width * header->height;
+        if (header->compression == 0x50343232) {
+            fn_82F338B8(conv->scaler, dst, dst + dstPixels, dst + dstPixels * 3 / 2, src, src + srcPixels,
+                        src + srcPixels * 3 / 2, (double)header->width / (double)conv->width, lbl_82005710,
+                        (double)header->height / (double)height, lbl_82005710, header->compression);
+        } else {
+            fn_82F338B8(conv->scaler, dst, dst + dstPixels, dst + dstPixels * 5 / 4, src, src + srcPixels,
+                        src + srcPixels * 5 / 4, (double)header->width / (double)conv->width, lbl_82005710,
+                        (double)header->height / (double)height, lbl_82005710, header->compression);
+        }
+        return 0;
+    }
+    if (fn_82F2EFA8(conv->copier, conv->header, dst, src, conv->width, height) != 0) {
+        return 0;
+    }
+    return 0x80004005;
+}

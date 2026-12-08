@@ -1,74 +1,87 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B69A0();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __VMXGetReg(int n);
 
-void fn_8230F100(unsigned int r3)
+typedef struct Target_8230F100 {
+    char pad0[0x130];
+    __vector4 anchor;       /* 0x130 */
+    __vector4 scale;        /* 0x140 */
+    __vector4 offset;       /* 0x150 */
+    int attached;           /* 0x160 */
+} Target_8230F100;
+
+typedef struct Body_8230F100 {
+    char pad0[0x24];
+    Target_8230F100 *target;    /* 0x24 */
+    char pad28[0x58];
+    __vector4 position;         /* 0x80 */
+} Body_8230F100;
+
+typedef struct Self_8230F100 {
+    char pad0[0xc];
+    Body_8230F100 *body;        /* 0xc */
+    char pad10[0x13c];
+    Target_8230F100 *attached;  /* 0x14c */
+} Self_8230F100;
+
+extern const float lbl_821CA45C[2];
+extern __vector4 *fn_822B69A0(__vector4 *out, const Body_8230F100 *body);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11;
-    __vector4 v0, v9, v10, v11, v12, v13, v31, v72;
+    __vector4 vx, vy, vz, vw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r9 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r10) == (0))) goto L_8230F1F8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (332))));
-    if (((r11) != (r10))) goto L_8230F138;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (352))));
-    if (((r11) != (0))) goto L_8230F1F8;
-L_8230F138:
-    r11 = (unsigned int)&lbl_821CA45C;
-    r7 = 4;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r6 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = r10 + (320);
-    r6 = (unsigned int)&ltcg_pool_0_0f;
-    r5 = 128;
-    v0 = __lvlx((const void *)(r11), (int)(4));
-    r3 = ((unsigned int)stack) + (96);
-    v13 = v0;
-    v12 = v0;
-    v11 = __lvlx((const void *)(r6), (int)(0));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(r8) = v13;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    v31 = *(const __vector4 *)(((const char *)(r4) + (128)));
-    r3 = (unsigned int)fn_822B69A0(r3, r4, r5);
-    r11 = 336;
-    v0 = *(const __vector4 *)(r8);
-    r8 = ((unsigned int)stack) + (80);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (336)));
-    r7 = ((unsigned int)stack) + (80);
-    v11 = __vmulfp(v13, v0);
-    v10 = *(const __vector4 *)(r3);
-    v9 = __vpermwi(v72, 135);
-    r6 = ((unsigned int)stack) + (88);
-    v12 = __vpermwi(v10, 99);
-    r5 = 304;
-    v0 = __vpermwi(v10, 135);
-    r11 = 1;
-    v13 = __vpermwi(v72, 99);
-    r3 = 1;
-    *(unsigned int *)(((char *)(r10) + (352))) = (unsigned int)(r11);
-    v12 = __vmulfp(v12, v9);
-    *(__vector4 *)(r8) = v11;
-    v11 = __lvlx((const void *)(r7), (int)(0));
-    v9 = __lvlx((const void *)(r6), (int)(0));
-    v9 = __vspltw(v9, 0x0);
-    v12 = __vnmsubfp(v0, v13, v12);
-    v11 = __vspltw(v11, 0x0);
-    v0 = __vmulfp(v10, v9);
-    v0 = __vmaddfp(v12, v11, v0);
-    v0 = __vsubfp(v31, v0);
-    *(__vector4 *)(((const char *)(r10) + (304))) = v0;
-    *(unsigned int *)(((char *)(r9) + (332))) = (unsigned int)(r10);
-    goto L_8230F1FC;
-L_8230F1F8:
-    r3 = 0;
-L_8230F1FC:
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 Vector3Cross(__vector4 a, __vector4 b)
+{
+    __vector4 a99, a135, b99, b135, r;
+
+    b135 = __vpermwi(b, 135);
+    a99 = __vpermwi(a, 99);
+    a135 = __vpermwi(a, 135);
+    b99 = __vpermwi(b, 99);
+    r = __vmulfp(a99, b135);
+    return __vnmsubfp(a135, b99, r);
+}
+
+int fn_8230F100(Self_8230F100 *self)
+{
+    Target_8230F100 *target = self->body->target;
+    __vector4 position;
+    __vector4 forward;
+    __vector4 scaled;
+    __vector4 right;
+    __vector4 tmp;
+
+    if (target != 0 && (self->attached != target || target->attached == 0)) {
+        target->scale = VectorSet(lbl_821CA45C[1], lbl_821CA45C[1], lbl_821CA45C[1], 0.0f);
+        position = self->body->position;
+        forward = *fn_822B69A0(&tmp, self->body);
+        scaled = __vmulfp(target->offset, target->scale);
+        right = Vector3Cross(forward, __VMXGetReg(72));
+        target->attached = 1;
+        target->anchor = __vsubfp(position, __vmaddfp(right, __vspltw(__lvlx(&scaled.vector4_f32[0], 0), 0),
+                                                      __vmulfp(forward, __vspltw(__lvlx(&scaled.vector4_f32[2], 0), 0))));
+        self->attached = target;
+        return 1;
+    }
+    return 0;
 }

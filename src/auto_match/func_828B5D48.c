@@ -1,61 +1,81 @@
-extern int fn_8223C478();
-extern int fn_8288B4F0();
-extern int fn_8288DD10();
-extern int fn_828A12E8();
-extern int fn_828E9DB8();
-extern int fn_82F622E0();
+typedef struct Ent_828B5D48 {
+  unsigned short id;
+  unsigned short val;
+} Ent_828B5D48;
 
+typedef struct Vec_828B5D48 {
+  Ent_828B5D48 *begin;
+  Ent_828B5D48 *end;
+} Vec_828B5D48;
 
-void fn_828B5D48(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct Obj_828B5D48 {
+  int pad0;
+  Vec_828B5D48 v;
+  char pad1[8];
+  unsigned short hdr;
+} Obj_828B5D48;
 
+typedef struct Rec_828B5D48 {
+  char pad[0x20];
+  unsigned short bits;
+  unsigned short val;
+} Rec_828B5D48;
+
+extern void fn_8223C478(void *, unsigned int, int);
+extern void fn_828E9DB8(void *, unsigned int, unsigned int);
+extern void *fn_828A12E8(void *);
+extern void fn_8288B4F0(void *, unsigned int, void *);
+extern Rec_828B5D48 *fn_8288DD10(void *, unsigned int);
+extern __declspec(noreturn) void fn_82F622E0(const char *);
+
+static __forceinline unsigned int size(Vec_828B5D48 *v)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned short *puVar7;
-  
-  uVar1 = *(unsigned short *)(param_1 + 0x14);
-  fn_8223C478(param_3,2,0);
-  fn_828E9DB8(param_3,uVar1,2);
-  uVar5 = 0xffffffffffffffff;
-  uVar6 = 0;
-  if (*(int *)(param_1 + 8) - *(int *)(param_1 + 4) >> 2 != 0) {
-    do {
-      fn_8223C478(param_3,1,0);
-      fn_828E9DB8(param_3,1,1);
-      iVar4 = *(int *)(param_1 + 4);
-      if ((unsigned int)(*(int *)(param_1 + 8) - iVar4 >> 2) <= uVar6) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F622E0(0xffffffff821ae698);
-      }
-      puVar7 = (unsigned short *)(uVar6 * 4 + iVar4);
-      if (uVar6 == 0) {
-LAB_828b5e2c:
-        uVar2 = *puVar7;
-        uVar3 = fn_828A12E8(param_2);
-        fn_8288B4F0(uVar3,uVar2,param_3);
-      }
-      else {
-        uVar2 = *puVar7;
-        fn_8223C478(param_3,1,0);
-        fn_828E9DB8(param_3,uVar2 != uVar5,1);
-        if (uVar2 != uVar5) goto LAB_828b5e2c;
-      }
-      uVar5 = (unsigned __int64)*puVar7;
-      uVar3 = fn_828A12E8(param_2);
-      iVar4 = fn_8288DD10(uVar3,uVar5);
-      uVar2 = puVar7[1];
-      uVar1 = *(unsigned short *)(iVar4 + 0x20);
-      fn_8223C478(param_3,uVar1,0);
-      fn_828E9DB8(param_3,uVar2,uVar1);
-      uVar6 = uVar6 + 1;
-    } while (uVar6 < (unsigned int)(*(int *)(param_1 + 8) - *(int *)(param_1 + 4) >> 2));
-  }
-  fn_8223C478(param_3,1,0);
-  fn_828E9DB8(param_3,0,1);
-  return;
+  return ((int)v->end - (int)v->begin) >> 2;
 }
 
+void fn_828B5D48(Obj_828B5D48 *param_1, void *param_2, void *param_3)
+{
+  unsigned short h;
+  unsigned int last;
+  unsigned int i;
+  unsigned char diff;
+  Ent_828B5D48 *e;
+  Rec_828B5D48 *rec;
+  unsigned short bits;
+  unsigned short val;
+  Vec_828B5D48 *v;
+
+  h = param_1->hdr;
+  fn_8223C478(param_3, 2, 0);
+  fn_828E9DB8(param_3, h, 2);
+  v = &param_1->v;
+  last = 0xffffffff;
+  for (i = 0; i < size(v); i++) {
+    {
+      fn_8223C478(param_3, 1, 0);
+      fn_828E9DB8(param_3, 1, 1);
+      if (size(v) <= i) {
+        fn_82F622E0("invalid vector<T> subscript");
+      }
+      e = &v->begin[i];
+      if (i == 0) {
+        fn_8288B4F0(fn_828A12E8(param_2), e->id, param_3);
+      } else {
+        diff = last != e->id;
+        fn_8223C478(param_3, 1, 0);
+        fn_828E9DB8(param_3, diff != 0, 1);
+        if (diff) {
+          fn_8288B4F0(fn_828A12E8(param_2), e->id, param_3);
+        }
+      }
+      last = e->id;
+      rec = fn_8288DD10(fn_828A12E8(param_2), e->id);
+      val = e->val;
+      bits = rec->bits;
+      fn_8223C478(param_3, bits, 0);
+      fn_828E9DB8(param_3, val, bits);
+    }
+  }
+  fn_8223C478(param_3, 1, 0);
+  fn_828E9DB8(param_3, 0, 1);
+}

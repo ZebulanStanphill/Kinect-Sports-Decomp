@@ -1,94 +1,45 @@
-extern int fn_8280CB70();
-extern int fn_8280CD18();
-extern int fn_8284E9E0();
-
-
-void fn_8284EF60(unsigned __int64 param_1,int *param_2)
-
+typedef struct Blob_8284EF60 { unsigned __int64 q[8]; } Blob_8284EF60;
+typedef struct Def_8284EF60 { char pad0[0x18]; int *f18; int f1c; int *f20; int f24; char pad28[0x3c]; } Def_8284EF60;
+typedef struct Tmpl_8284EF60 { char pad0[8]; int count; Def_8284EF60 *defs; } Tmpl_8284EF60;
+typedef struct Inst_8284EF60 { char pad0[0x40]; char sub[0x5c]; int f9c; void *fa0; int fa4; int fa8; int fac; char pad_b0[0x40]; } Inst_8284EF60;
+typedef struct Obj_8284EF60 { Tmpl_8284EF60 *tmpl; char *base; Inst_8284EF60 *insts; char pad0c[0x1c]; struct Obj_8284EF60 **kids; int nkids; } Obj_8284EF60;
+typedef void (*CB_8284EF60)(Def_8284EF60 *, Obj_8284EF60 *, Inst_8284EF60 *, float, int);
+extern void fn_8284E9E0(void);
+extern void fn_8280CD18(void *, void *);
+extern void fn_8280CB70(void *, void *, void *);
+void fn_8284EF60(Obj_8284EF60 *o, float dt)
 {
-  int *piVar1;
-  unsigned __int64 *puVar2;
-  int iVar3;
-  int (**pcVar4)();
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 *puVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  __int64 lVar13;
-  
-  iVar11 = *param_2;
-  iVar9 = 0;
-  if (0 < *(int *)(iVar11 + 8)) {
-    iVar12 = 0;
-    iVar10 = 0;
-    do {
-      pcVar4 = *(int (***)())(param_2[2] + iVar10 + 0xa0);
-      if (pcVar4 == (int (**)())0x0) {
-        pcVar4 = fn_8284E9E0;
+  int i, k, n;
+  Tmpl_8284EF60 *t;
+  Def_8284EF60 *d;
+  CB_8284EF60 cb;
+  char *b;
+  t = o->tmpl;
+  for (i = 0; i < t->count; i++) {
+    cb = (CB_8284EF60)o->insts[i].fa0;
+    if (cb == 0) cb = (CB_8284EF60)fn_8284E9E0;
+    cb(t->defs + i, o, o->insts + i, dt, o->insts[i].f9c);
+    t = o->tmpl;
+    d = t->defs + i;
+    if (d->f1c != 0) {
+      b = (char *)(*(int *)d->f18 + (int)o->base);
+      fn_8280CD18(o->insts + i, b);
+      if (o->insts[i].fac == 0) fn_8280CB70(o->insts[i].sub - 0x0, b, b);
+      t = o->tmpl;
+      d = t->defs + i;
+      for (k = 1; k < d->f1c; k++) {
+        *(Blob_8284EF60 *)(d->f18[k] + o->base) = *(Blob_8284EF60 *)b;
+        t = o->tmpl;
+        d = t->defs + i;
       }
-      (*pcVar4)(param_1,*(int *)(iVar11 + 0xc) + iVar12,param_2);
-      iVar11 = *param_2;
-      iVar7 = *(int *)(iVar11 + 0xc) + iVar12;
-      if (*(int *)(iVar7 + 0x1c) != 0) {
-        iVar5 = **(int **)(iVar7 + 0x18) + param_2[1];
-        fn_8280CD18(param_2[2] + iVar10,iVar5);
-        if (*(int *)(param_2[2] + iVar10 + 0xac) == 0) {
-          fn_8280CB70(param_2[2] + iVar10 + 0x40,iVar5,iVar5);
-        }
-        iVar11 = *param_2;
-        iVar3 = 1;
-        iVar7 = *(int *)(iVar11 + 0xc) + iVar12;
-        if (1 < *(int *)(iVar7 + 0x1c)) {
-          iVar6 = 4;
-          do {
-            puVar2 = (unsigned __int64 *)(iVar5 + -8);
-            lVar13 = 8;
-            puVar8 = (unsigned __int64 *)(*(int *)(*(int *)(iVar7 + 0x18) + iVar6) + param_2[1] + -8);
-            do {
-              puVar2 = puVar2 + 1;
-              puVar8 = puVar8 + 1;
-              *puVar8 = *puVar2;
-              lVar13 = lVar13 + -1;
-            } while (lVar13 != 0);
-            iVar11 = *param_2;
-            iVar3 = iVar3 + 1;
-            iVar6 = iVar6 + 4;
-            iVar7 = *(int *)(iVar11 + 0xc) + iVar12;
-          } while (iVar3 < *(int *)(iVar7 + 0x1c));
-        }
-      }
-      iVar5 = 0;
-      if (0 < *(int *)(iVar7 + 0x24)) {
-        iVar3 = 0;
-        do {
-          iVar5 = iVar5 + 1;
-          piVar1 = (int *)(*(int *)(iVar7 + 0x20) + iVar3);
-          iVar3 = iVar3 + 4;
-          *(char *)(*piVar1 + param_2[1]) = (char)*(unsigned int *)(param_2[2] + iVar10 + 0xa4);
-          iVar11 = *param_2;
-          iVar7 = *(int *)(iVar11 + 0xc) + iVar12;
-        } while (iVar5 < *(int *)(iVar7 + 0x24));
-      }
-      iVar9 = iVar9 + 1;
-      iVar10 = iVar10 + 0xf0;
-      iVar12 = iVar12 + 100;
-    } while (iVar9 < *(int *)(iVar11 + 8));
+    }
+    for (k = 0; k < d->f24; k++) {
+      *(char *)(d->f20[k] + o->base) = (char)o->insts[i].fa4;
+      t = o->tmpl;
+      d = t->defs + i;
+    }
   }
-  iVar11 = 0;
-  if (0 < param_2[0xb]) {
-    iVar9 = 0;
-    do {
-      if (*(int *)(param_2[10] + iVar9) != 0) {
-        fn_8284EF60(param_1,*(int *)(param_2[10] + iVar9));
-      }
-      iVar11 = iVar11 + 1;
-      iVar9 = iVar9 + 4;
-    } while (iVar11 < param_2[0xb]);
+  for (i = 0; i < o->nkids; i++) {
+    if (o->kids[i] != 0) fn_8284EF60(o->kids[i], dt);
   }
-  return;
 }
-

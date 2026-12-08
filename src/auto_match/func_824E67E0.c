@@ -1,36 +1,45 @@
-extern int fn_82576478();
-extern int fn_8265C9E0();
-extern unsigned int lbl_821C1474;
-extern unsigned int lbl_821CA460;
+extern void *fn_8265C9E0(int size);
+extern void fn_82576478(void *p);
+extern char lbl_821C1474[];
+extern float lbl_821CA45C[];
 
+typedef struct Src_824E67E0 { int first; } Src_824E67E0;
+typedef struct New_824E67E0 {
+  void *vt;
+  Src_824E67E0 *src;
+  int f8;
+  int fc;
+  int f10;
+  float f14;
+} New_824E67E0;
+typedef struct Self_824E67E0 { char pad[0x93c]; Src_824E67E0 *src; } Self_824E67E0;
+typedef struct Holder_824E67E0 { char pad[0x14]; New_824E67E0 *cached; } Holder_824E67E0;
 
-unsigned int fn_824E67E0(int param_1,int param_2)
-
+New_824E67E0 *fn_824E67E0(Self_824E67E0 *param_1, Holder_824E67E0 *param_2)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  
-  if (*(int *)(param_2 + 0x14) == 0) {
-    puVar1 = *(unsigned int **)(param_1 + 0x93c);
-    puVar2 = (unsigned int *)fn_8265C9E0(0x80);
-    if (puVar2 == (unsigned int *)0x0) {
-      puVar2 = (unsigned int *)0x0;
-    }
-    else {
-      puVar2[1] = puVar1;
-      *puVar2 = &lbl_821C1474;
-      puVar2[5] = lbl_821CA460;
-      if (puVar1 == (unsigned int *)0x0) {
-        puVar2[2] = 0;
-      }
-      else {
-        puVar2[2] = *puVar1;
-      }
-      puVar2[3] = 0;
-    }
-    *(unsigned int **)(param_2 + 0x14) = puVar2;
-    fn_82576478(puVar1);
-  }
-  return *(unsigned int *)(param_2 + 0x14);
-}
+  Src_824E67E0 *src;
+  New_824E67E0 *o;
+  New_824E67E0 *mem;
 
+  if (param_2->cached == 0) {
+    src = param_1->src;
+    mem = (New_824E67E0 *)fn_8265C9E0(0x80);
+    if (mem != 0) {
+      mem->src = src;
+      mem->vt = lbl_821C1474;
+      mem->f14 = lbl_821CA45C[1];
+      if (src != 0) {
+        mem->f8 = src->first;
+      } else {
+        mem->f8 = 0;
+      }
+      mem->fc = 0;
+      o = mem;
+    } else {
+      o = 0;
+    }
+    param_2->cached = o;
+    fn_82576478(src);
+  }
+  return param_2->cached;
+}

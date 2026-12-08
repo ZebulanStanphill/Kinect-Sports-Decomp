@@ -1,74 +1,70 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Rep_8238C880 Rep_8238C880;
 
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern int fn_82374520();
-extern float ltcg_pool_0_0f;
+typedef struct Ptr_8238C880 {
+    void *ptr;
+    Rep_8238C880 *rep;
+} Ptr_8238C880;
 
-void fn_8238C880(unsigned int r3, double f1)
+typedef struct Item_8238C880 {
+    void **maps;
+    int pad4[3];
+    int index;
+} Item_8238C880;
+
+typedef struct Player_8238C880 {
+    unsigned char pad0[0x300];
+    int busy;
+} Player_8238C880;
+
+typedef struct Game_8238C880 {
+    unsigned char pad0[8];
+    Item_8238C880 ***teams;
+} Game_8238C880;
+
+typedef struct Phase_8238C880 Phase_8238C880;
+
+typedef struct PhaseVtbl_8238C880 {
+    void *slots[28];
+    float (*remaining)(Phase_8238C880 *self);
+} PhaseVtbl_8238C880;
+
+struct Phase_8238C880 {
+    PhaseVtbl_8238C880 *vt;
+    int pad4;
+    Game_8238C880 *game;
+    unsigned int count;
+    int pad10;
+    unsigned int limit;
+    float delay;
+    unsigned char pad1C[0x28 - 0x1c];
+    unsigned int players;
+};
+
+extern void fn_822315A0(Rep_8238C880 *rep);
+extern Player_8238C880 *fn_822ABA88(void *map, unsigned int key);
+extern Ptr_8238C880 *fn_82374520(Ptr_8238C880 *out, Game_8238C880 *game);
+
+int fn_8238C880(Phase_8238C880 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r7, r8, r9, r10, r11, r30, r31;
-    double f0, f31;
-    unsigned int ctr;
+    Ptr_8238C880 current;
+    unsigned char active;
+    Item_8238C880 *item;
+    unsigned int i;
+    unsigned int players;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r31 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (112))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f1) <= (f31))) goto L_8238C95C;
-    r3 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r3 = (unsigned int)fn_82374520(r3, r4);
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = r10 + (-1);
-    if (((r11) == (0))) goto L_8238C8E8;
-    r3 = r11;
-    fn_822315A0(r3);
-L_8238C8E8:
-    r11 = (r30 & 0xFFu);
-    if (((r11) == (0))) goto L_8238C8F8;
-L_8238C8F0:
-    r3 = 0;
-    goto L_8238C970;
-L_8238C8F8:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r4 = 0;
-    if (((r8) == (0))) goto L_8238C948;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-L_8238C928:
-    r3 = r7;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (768))));
-    if (((r11) != (0))) goto L_8238C8F0;
-    r4 = r4 + (1);
-    if (((r4) < (r8))) goto L_8238C928;
-L_8238C948:
-    f0 = (double)(*(const float *)(((char *)(r31) + (24))));
-    r3 = 1;
-    if (((f0) <= (f31))) goto L_8238C970;
-    goto L_8238C8F0;
-L_8238C95C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = -1;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = r10;
-L_8238C970:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    if (self->vt->remaining(self) > 0.0f) {
+        active = fn_82374520(&current, self->game)->ptr != 0;
+        if (current.rep != 0)
+            fn_822315A0(current.rep);
+        if (active)
+            return 0;
+        players = self->players;
+        for (i = 0; i < players; i++) {
+            item = (*self->game->teams)[1];
+            if (fn_822ABA88(item->maps[item->index], i)->busy != 0)
+                return 0;
+        }
+        return self->delay <= 0.0f;
+    }
+    return self->count >= self->limit;
 }

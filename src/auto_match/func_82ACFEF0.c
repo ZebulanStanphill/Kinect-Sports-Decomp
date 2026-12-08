@@ -1,61 +1,83 @@
-unsigned __int64 fn_82ACFEF0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,
-                       unsigned int param_5,unsigned int *param_6)
+unsigned int _CountLeadingZeros(unsigned int value);
+unsigned int _rotr(unsigned int value, int shift);
 
+typedef struct Target_82ACFEF0 {
+    int pad0;           /* 0x00 */
+    int pad4;           /* 0x04 */
+    unsigned int flags; /* 0x08 */
+} Target_82ACFEF0;
+
+typedef struct Binding_82ACFEF0 {
+    unsigned int flags;      /* 0x00 */
+    int pad4;                /* 0x04 */
+    int pad8;                /* 0x08 */
+    Target_82ACFEF0 *target; /* 0x0c */
+} Binding_82ACFEF0;
+
+typedef struct Source_82ACFEF0 {
+    int pad0;           /* 0x00 */
+    int pad4;           /* 0x04 */
+    unsigned int flags; /* 0x08 */
+    char padC[0x2c - 0xc];
+    Binding_82ACFEF0 *bindings[7]; /* 0x2c */
+} Source_82ACFEF0;
+
+unsigned int fn_82ACFEF0(void *device, unsigned int mask, unsigned int excluded, Source_82ACFEF0 *source,
+                         Target_82ACFEF0 *target, unsigned int *swizzleOut)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  
-  uVar6 = param_2 & 0xf;
-  uVar10 = (unsigned __int64)(*(unsigned int *)(param_5 + 8) >> 1) & 0xf;
-  uVar5 = *(unsigned int *)(param_4 + 8) >> 0x13 & 7;
-  uVar7 = 0;
-  uVar12 = 0;
-  uVar11 = 0;
-  uVar8 = uVar10;
-  if (uVar5 != 0) {
-    piVar9 = (int *)(param_4 + 0x2c);
-    do {
-      uVar2 = uVar6 & ~(uVar6 - 1);
-      uVar6 = uVar6 - uVar2;
-      if (((unsigned int *)*piVar9)[3] == param_5) {
-        uVar7 = uVar2 | uVar7;
-        uVar4 = *(unsigned int *)*piVar9 >> 5 & 3;
-        iVar1 = uVar4 << 1;
-        uVar8 = uVar8 & ~(unsigned __int64)(unsigned int)(1 << uVar4);
-        uVar12 = 0x1f - (int)LZCOUNT((int)uVar2) << iVar1 | uVar12 & ~(3 << iVar1);
-      }
-      uVar11 = uVar11 + 1;
-      piVar9 = piVar9 + 1;
-    } while (uVar11 < uVar5);
-  }
-  uVar6 = uVar6 & ~param_3;
-  for (; uVar8 != 0; uVar8 = uVar8 - uVar2) {
-    uVar2 = uVar8 & ~(uVar8 - 1);
-    uVar3 = uVar6 & ~(uVar6 - 1);
-    uVar5 = (unsigned int)((0x1fU - LZCOUNT((int)uVar2) & 0xffffffff) << 1);
-    uVar6 = uVar6 - uVar3;
-    uVar12 = 0x1f - (int)LZCOUNT((int)uVar3) << (uVar5 & 0x3e) | uVar12 & ~(3 << (uVar5 & 0x3e));
-    uVar7 = uVar3 | uVar7;
-  }
-  uVar5 = 0;
-  do {
-    uVar6 = 0x20U - (LZCOUNT((int)uVar10) + 1) & 0x1f;
-    uVar6 = 0x100000001 << uVar6 | 0x100000001U >> 0x40 - uVar6;
-    uVar10 = uVar10 - (uVar6 & 0xffffffff);
-    uVar5 = uVar5 << 2 |
-            uVar12 >> ((unsigned int)((0x1fU - LZCOUNT((int)uVar6) & 0xffffffff) << 1) & 0x3e) & 3;
-  } while (uVar10 != 0);
-  *param_6 = uVar5;
-  return param_2 & 0xfffffff0 | uVar7 & 0xffffffff0000000f;
-}
+    unsigned int available;
+    unsigned int needed;
+    unsigned int remaining;
+    unsigned int count;
+    unsigned int used;
+    unsigned int swizzle;
+    unsigned int i;
+    unsigned int bit;
+    unsigned int slot;
+    unsigned int need;
+    unsigned int shift;
+    unsigned int result;
+    Binding_82ACFEF0 *binding;
 
+    available = mask & 0xf;
+    needed = (target->flags >> 1) & 0xf;
+    count = (source->flags >> 19) & 7;
+    used = 0;
+    remaining = needed;
+    swizzle = 0;
+    i = 0;
+    if (count != 0) {
+        do {
+            bit = available & ~(available - 1);
+            available -= bit;
+            binding = source->bindings[i];
+            if (binding->target == target) {
+                used |= bit;
+                slot = (binding->flags >> 5) & 3;
+                remaining &= ~(1 << slot);
+                swizzle = (31 - _CountLeadingZeros(bit)) << (slot * 2) | swizzle & ~(3 << (slot * 2));
+            }
+            i++;
+        } while (i < count);
+    }
+    available &= ~excluded;
+    while (remaining != 0) {
+        need = remaining & ~(remaining - 1);
+        bit = available & ~(available - 1);
+        shift = (31 - _CountLeadingZeros(need)) * 2;
+        remaining -= need;
+        swizzle = (31 - _CountLeadingZeros(bit)) << shift | swizzle & ~(3 << shift);
+        available -= bit;
+        used |= bit;
+    }
+    result = 0;
+    remaining = needed;
+    used = mask & 0xfffffff0 | used & 0xf;
+    do {
+        need = _rotr(1, _CountLeadingZeros(remaining) + 1);
+        remaining -= need;
+        result = result << 2 | (swizzle >> ((31 - _CountLeadingZeros(need)) * 2)) & 3;
+    } while (remaining != 0);
+    *swizzleOut = result;
+    return used;
+}

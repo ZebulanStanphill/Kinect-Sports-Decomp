@@ -1,167 +1,218 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82271B78();
-extern int fn_82271C18();
-extern void fn_82272938();
-extern int fn_82279C58();
-extern void fn_8228C2C8();
-extern int fn_8266C6D8();
-extern int fn_8266C708();
-extern int fn_8266EC60();
-extern unsigned int lbl_820E975C[];
-extern unsigned int lbl_8326B370[];
+typedef struct Actor_82272268 {
+    char pad0[0x510];
+    __vector4 position; /* 0x510 */
+    float speed;        /* 0x520 */
+    char pad524[0x10];
+    int moving; /* 0x534 */
+    char pad538[0xc];
+    int visible; /* 0x544 */
+    int hidden;  /* 0x548 */
+    int locked;  /* 0x54c */
+} Actor_82272268;
 
-void fn_82272268(unsigned int r3)
+typedef struct Spawn_82272268 {
+    char pad0[0x10];
+    __vector4 position; /* 0x10 */
+    float speed;        /* 0x20 */
+    Actor_82272268 *actor; /* 0x24 */
+    char pad28[0x8];
+} Spawn_82272268;
+
+typedef struct SpawnList_82272268 {
+    Spawn_82272268 *begin; /* 0x00 */
+    Spawn_82272268 *end;   /* 0x04 */
+} SpawnList_82272268;
+
+typedef struct Registry_82272268 {
+    char pad0[0xc];
+    void **begin; /* 0x0c */
+    void **end;   /* 0x10 */
+} Registry_82272268;
+
+typedef struct Mode_82272268 {
+    char pad0[0x14];
+    int enabled; /* 0x14 */
+} Mode_82272268;
+
+typedef struct StageInfo_82272268 {
+    unsigned int id;     /* 0x00 */
+    int mode;        /* 0x04 */
+    char pad08[0x18];
+    int startId; /* 0x20 */
+    char pad24[0x4];
+    int side; /* 0x28 */
+    char pad2C[0x1084];
+    void *texture; /* 0x10b0 */
+    void *source; /* 0x10b4 */
+} StageInfo_82272268;
+
+typedef struct Stage_82272268 {
+    char pad0[0x8];
+    StageInfo_82272268 info; /* 0x08 */
+} Stage_82272268;
+
+typedef struct Level_82272268 {
+    char pad0[0x4];
+    Stage_82272268 *stage; /* 0x04 */
+} Level_82272268;
+
+typedef struct Panel_82272268 {
+    char pad0[0x19c];
+    void *leftTexture;  /* 0x19c */
+    void *rightTexture; /* 0x1a0 */
+    void *texture;      /* 0x1a4 */
+} Panel_82272268;
+
+typedef struct Defaults_82272268 {
+    char pad0[0x24];
+    void *texture; /* 0x24 */
+} Defaults_82272268;
+
+typedef struct SharedPtr_82272268 {
+    void *ptr;
+    void *rep;
+} SharedPtr_82272268;
+
+typedef struct Self_82272268 {
+    Panel_82272268 *panel; /* 0x00 */
+    char pad4[0x48];
+    Registry_82272268 *registry; /* 0x4c */
+    void *selected;              /* 0x50 */
+    char pad54[0x8];
+    SpawnList_82272268 *spawns; /* 0x5c */
+    char pad60[0x38];
+    int resetPending; /* 0x98 */
+    char pad9C[0x4];
+    int result; /* 0xa0 */
+    char padA4[0x4];
+    Level_82272268 *level; /* 0xa8 */
+    char padAC[0x10];
+    int side;      /* 0xbc */
+    int leftSide;  /* 0xc0 */
+    int lastSide;  /* 0xc4 */
+    int leftValue; /* 0xc8 */
+    int rightValue; /* 0xcc */
+    int counter;   /* 0xd0 */
+    char padD4[0x4];
+    void *source; /* 0xd8 */
+    unsigned int sourceId; /* 0xdc */
+    char padE0[0x30];
+    int leftLabel; /* 0x110 */
+    char pad114[0x4];
+    int rightLabel; /* 0x118 */
+} Self_82272268;
+
+extern Defaults_82272268 lbl_8326B370;
+extern char lbl_820E975C[];
+
+extern void *fn_8266EC60(void);
+extern void fn_8266C6D8(void *device, int state, int value);
+extern void fn_8266C708(void *device, int state, int value);
+extern SharedPtr_82272268 *fn_82279C58(SharedPtr_82272268 *ret, Mode_82272268 *mode);
+extern void fn_82271B78(Self_82272268 *self, SharedPtr_82272268 *mode, int left, int apply, int value);
+extern void fn_82272938(Self_82272268 *self, void *source, unsigned int id);
+extern void fn_8228C2C8(void *label, const char *text);
+extern void fn_82271C18(Self_82272268 *self, int id, unsigned int a, int b);
+
+static __forceinline unsigned char Contains(Registry_82272268 *registry, void *value)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0;
+    void **p = registry->begin;
+    void **end = registry->end;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (152))));
-    r31 = r3;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (160))));
-    r28 = 0;
-    if (((r11) == (0))) goto L_82272478;
-    r3 = (unsigned int)fn_8266EC60();
-    r4 = 32;
-    r5 = 0;
-    r3 = (unsigned int)fn_8266C6D8(r3, r4, r5);
-    r3 = (unsigned int)fn_8266EC60(r3, r4, r5);
-    r4 = 32;
-    r5 = 0;
-    r3 = (unsigned int)fn_8266C708(r3, r4, r5);
-    r11 = (unsigned int)&lbl_8326B370;
-    r30 = (unsigned int)&lbl_8326B370;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (168))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r29 = r11 + (8);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r4) == (0))) goto L_822722FC;
-    r3 = ((unsigned int)stack) + (80);
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (40))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (188))));
-    r3 = (unsigned int)fn_82279C58(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r5 = ((r11 >> 5) & 0x00000001u);
-    r6 = 1;
-    r7 = r26;
-    fn_82271B78(r3, r4, r5, r6, r7);
-    goto L_82272350;
-L_822722FC:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4272))));
-    if (((r9) == (0))) goto L_82272350;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (40))));
-    if (((r11) == (0))) goto L_82272350;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (188))));
-    if (((r8) != (0))) goto L_8227233C;
-    *(unsigned int *)(((char *)(r11) + (412))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r9) + (416))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (200))) = (unsigned int)(r10);
-    goto L_82272350;
-L_8227233C:
-    *(unsigned int *)(((char *)(r11) + (416))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r9) + (412))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (204))) = (unsigned int)(r10);
-L_82272350:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4276))));
-    if (((r4) == (0))) goto L_82272378;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (40))));
-    if (((r11) == (0))) goto L_82272378;
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r29)));
-    fn_82272938(r3, r4, r5);
-    goto L_822723A0;
-L_82272378:
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r10) == (0))) goto L_822723A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (216))));
-    if (((r11) == (0))) goto L_8227239C;
-    *(unsigned int *)(((char *)(r31) + (216))) = (unsigned int)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    *(unsigned int *)(((char *)(r10) + (420))) = (unsigned int)(r11);
-L_8227239C:
-    *(unsigned int *)(((char *)(r31) + (220))) = (unsigned int)(r28);
-L_822723A0:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (92))));
-    r10 = (unsigned int)(*(const unsigned int *)((r9)));
-    goto L_822723F8;
-L_822723AC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    if (((r11) == (0))) goto L_822723F4;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1356))));
-    if (((r8) != (0))) goto L_822723F4;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1352))));
-    if (((r8) != (0))) goto L_822723F4;
-    r8 = 16;
-    f0 = (double)(*(const float *)(((char *)(r10) + (32))));
-    r7 = 1296;
-    v0 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    *(unsigned int *)(((char *)(r11) + (1348))) = (unsigned int)(r28);
-    *(float *)(((char *)(r11) + (1312))) = (float)(f0);
-    *(unsigned int *)(((char *)(r11) + (1352))) = (unsigned int)(r28);
-    *(__vector4 *)(((const char *)(r11) + (1296))) = v0;
-    *(unsigned int *)(((char *)(r11) + (1332))) = (unsigned int)(r28);
-L_822723F4:
-    r10 = r10 + (48);
-L_822723F8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    if (((r10) != (r11))) goto L_822723AC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (188))));
-    r11 = (unsigned int)&lbl_820E975C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (272))));
-    *(unsigned int *)(((char *)(r31) + (208))) = (unsigned int)(r28);
-    r9 = ((r9 >> 5) & 0x00000001u);
-    *(unsigned int *)(((char *)(r31) + (196))) = (unsigned int)(r10);
-    r30 = (unsigned int)&lbl_820E975C;
-    *(unsigned int *)(((char *)(r31) + (192))) = (unsigned int)(r9);
-    if (((r3) == (0))) goto L_82272438;
-    r4 = r30;
-    fn_8228C2C8(r3, r4);
-L_82272438:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (280))));
-    if (((r3) == (0))) goto L_8227244C;
-    r4 = r30;
-    fn_8228C2C8(r3, r4);
-L_8227244C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r6 = r28;
-    if (((r11) == (0))) goto L_82272468;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r10 = r11 + (-1);
-L_82272468:
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r29)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
-    r3 = (unsigned int)fn_82271C18(r3, r4, r5);
-L_82272478:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    goto L_8227249C;
-L_8227248C:
-    r8 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r8) == (r9))) goto L_822724C4;
-    r11 = r11 + (4);
-L_8227249C:
-    if (((r11) != (r10))) goto L_8227248C;
-    r11 = r28;
-L_822724A8:
-    r11 = (r11 & 0xFFu);
-    if (((r11) != (0))) goto L_822724B8;
-    r27 = 2;
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r28);
-L_822724B8:
-    r3 = r27;
-    return;
-L_822724C4:
-    r11 = 1;
-    goto L_822724A8;
+    while (p != end) {
+        if (*p == value) {
+            return 1;
+        }
+        p++;
+    }
+    return 0;
+}
+
+int fn_82272268(Self_82272268 *self)
+{
+    int result = self->result;
+    void *selected;
+
+    if (self->resetPending != 0) {
+        StageInfo_82272268 *info;
+        SpawnList_82272268 *spawns;
+        Spawn_82272268 *spawn;
+        int enabled;
+
+        fn_8266C6D8(fn_8266EC60(), 0x20, 0);
+        fn_8266C708(fn_8266EC60(), 0x20, 0);
+        info = &self->level->stage->info;
+        if (info->mode != 0) {
+            SharedPtr_82272268 mode;
+
+            fn_82271B78(self, fn_82279C58(&mode, (Mode_82272268 *)info->mode), self->side == 0, 1,
+                        info->side);
+        } else {
+            void *texture = info->texture;
+
+            if (texture != 0) {
+                int side = info->side;
+                Panel_82272268 *panel = self->panel;
+
+                if (panel != 0) {
+                    if (self->side == 0) {
+                        panel->leftTexture = texture;
+                        self->panel->rightTexture = lbl_8326B370.texture;
+                        self->leftValue = side;
+                    } else {
+                        panel->rightTexture = texture;
+                        self->panel->leftTexture = lbl_8326B370.texture;
+                        self->rightValue = side;
+                    }
+                }
+            }
+        }
+        if (info->source != 0 && info->side != 0) {
+            fn_82272938(self, info->source, info->id);
+        } else {
+            Panel_82272268 *panel = self->panel;
+
+            if (panel != 0) {
+                if (self->source != 0) {
+                    self->source = 0;
+                    panel->texture = lbl_8326B370.texture;
+                }
+                self->sourceId = 0;
+            }
+        }
+        spawns = self->spawns;
+        for (spawn = spawns->begin; spawn != spawns->end; spawn++) {
+            Actor_82272268 *actor = spawn->actor;
+
+            if (actor != 0 && actor->locked == 0 && actor->hidden == 0) {
+                actor->speed = spawn->speed;
+                actor->position = spawn->position;
+                actor->visible = 0;
+                actor->moving = 0;
+                actor->hidden = 0;
+            }
+        }
+        self->counter = 0;
+        self->lastSide = self->side;
+        self->leftSide = self->side == 0;
+        if (self->leftLabel != 0) {
+            fn_8228C2C8((void *)self->leftLabel, lbl_820E975C);
+        }
+        if (self->rightLabel != 0) {
+            fn_8228C2C8((void *)self->rightLabel, lbl_820E975C);
+        }
+        enabled = 0;
+        if (info->mode != 0) {
+            enabled = ((Mode_82272268 *)info->mode)->enabled != 0;
+        }
+        fn_82271C18(self, info->startId, info->id, enabled);
+    }
+    selected = self->selected;
+    if (!Contains(self->registry, selected)) {
+        result = 2;
+        self->selected = 0;
+    }
+    return result;
 }

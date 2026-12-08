@@ -1,67 +1,67 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok 2-angular jacobian: angular[0] = rotA * axis, angular[1] = rotB * -axis, then
+   angular[0].w = 1 / (dot3(ang0^2 * invMassA + ang1^2 * invMassB, 1) + FLT_EPSILON), also returned in *out.
+   lbl_8209AB20 is the sign mask, lbl_82132D10 Havok's one vector. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_82132D10[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_8309FC40(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern const __vector4 lbl_8209AB20;
+extern const __vector4 lbl_82132D10;
+
+typedef struct Rotation_8309FC40 {
+    __vector4 col[3];
+} Rotation_8309FC40;
+
+typedef struct Accumulator_8309FC40 {
+    char pad0[0x30];
+    __vector4 invMasses;            /* 0x30 */
+    char pad40[0x10];
+    Rotation_8309FC40 rotation;     /* 0x50 */
+} Accumulator_8309FC40;
+
+typedef struct QueryIn_8309FC40 {
+    char pad0[0x30];
+    const Accumulator_8309FC40 *bodyA;  /* 0x30 */
+    const Accumulator_8309FC40 *bodyB;  /* 0x34 */
+} QueryIn_8309FC40;
+
+typedef struct Jacobian_8309FC40 {
+    __vector4 angular[2];
+} Jacobian_8309FC40;
+
+static __forceinline void SetRotatedDir(__vector4 *out, const Rotation_8309FC40 *r, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r30, r31;
-    double f0, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31;
+    __vector4 t;
 
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
-    v8 = *(const __vector4 *)(r3);
-    v7 = __vspltw(v8, 0x0);
-    r7 = 16;
-    r11 = r9 + (80);
-    v11 = __vspltw(v8, 0x1);
-    r10 = r4;
-    v9 = __vspltw(v8, 0x2);
-    r4 = 32;
-    r3 = (unsigned int)&lbl_8209AB20;
-    r31 = r5;
-    v6 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)&lbl_8209AB20;
-    v12 = __vmulfp(v6, v7);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v10 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (52))));
-    r5 = 48;
-    r10 = r8 + (80);
-    v0 = *(const __vector4 *)(r3);
-    r11 = (unsigned int)&lbl_82132D10;
-    v5 = __vxor(v8, v0);
-    r30 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)&lbl_82132D10;
-    v4 = __vspltw(v5, 0x0);
-    v8 = __vspltw(v5, 0x1);
-    v0 = __vspltw(v5, 0x2);
-    v13 = __vmaddfp(v13, v11, v12);
-    v13 = __vmaddfp(v10, v9, v13);
-    *(__vector4 *)(r31) = v13;
-    v13 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    v11 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    v3 = *(const __vector4 *)(r10);
-    v12 = __vmulfp(v3, v4);
-    v13 = __vmaddfp(v13, v8, v12);
-    v2 = *(const __vector4 *)(r31);
-    v0 = __vmaddfp(v11, v0, v13);
-    *(__vector4 *)(((const char *)(r31) + (16))) = v0;
-    v1 = __vmulfp(v0, v0);
-    v13 = *(const __vector4 *)(((const char *)(r9) + (48)));
-    v0 = *(const __vector4 *)(r3);
-    v31 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v12 = __vmulfp(v1, v31);
-    v11 = __vmulfp(v2, v2);
-    v13 = __vmaddfp(v11, v13, v12);
-    v30 = __vmsum3fp(v13, v0);
-    __stvewx(v30, (void *)(r30), (int)(0));
-    f13 = (double)(*(const float *)((stack + (-48))));
-    f12 = (double)(float)(f13 + f0);
-    f11 = (double)(float)(f0 / f12);
-    *(float *)(((char *)(r31) + (12))) = (float)(f11);
-    *(float *)((r6)) = (float)(f11);
-    return v1;
+    t = __vmulfp(r->col[0], __vspltw(v, 0));
+    t = __vmaddfp(r->col[1], __vspltw(v, 1), t);
+    *out = __vmaddfp(r->col[2], __vspltw(v, 2), t);
+}
+
+void fn_8309FC40(const __vector4 *axis, const QueryIn_8309FC40 *in, Jacobian_8309FC40 *jac, float *out)
+{
+    const Accumulator_8309FC40 *bodyA = in->bodyA;
+    const Accumulator_8309FC40 *bodyB = in->bodyB;
+    __vector4 dir, neg, a0, a1, sum;
+    float diag, inv;
+
+    dir = *axis;
+    neg = __vxor(dir, lbl_8209AB20);
+    SetRotatedDir(&jac->angular[0], &bodyA->rotation, dir);
+    SetRotatedDir(&jac->angular[1], &bodyB->rotation, neg);
+    a0 = __vmulfp(jac->angular[0], jac->angular[0]);
+    a1 = __vmulfp(jac->angular[1], jac->angular[1]);
+    a1 = __vmulfp(a1, bodyB->invMasses);
+    sum = __vmaddfp(a0, bodyA->invMasses, a1);
+    __stvewx(__vmsum3fp(sum, lbl_82132D10), &diag, 0);
+    inv = 1.0f / (diag + 1.1920929e-07f);
+    jac->angular[0].vector4_f32[3] = inv;
+    *out = inv;
 }

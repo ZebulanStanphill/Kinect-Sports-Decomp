@@ -1,90 +1,62 @@
-void fn_82F004D8(int param_1,unsigned int param_2,unsigned int param_3)
+typedef struct Picture_82F004D8 {
+    char pad0[0x31C];
+    int width;               /* 0x31C */
+    int height;              /* 0x320 */
+    char pad324[0x1798];
+    unsigned char *planeY;   /* 0x1ABC */
+    unsigned char *planeU;   /* 0x1AC0 */
+    unsigned char *planeV;   /* 0x1AC4 */
+    char pad1ac8[0x5D58];
+    int lumaScale;           /* 0x7820 */
+    int chromaScale;         /* 0x7824 */
+} Picture_82F004D8;
 
+/* Rescales the picture's samples around 128 from the stored luma and chroma scales to new ones. */
+void fn_82F004D8(Picture_82F004D8 *picture, int lumaScale, int chromaScale)
 {
-  int iVar1;
-  char cVar2;
-  int iVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  __int64 lVar9;
-  
-  lVar4 = (__int64)*(int *)(param_1 + 800) * (__int64)*(int *)(param_1 + 0x31c);
-  iVar1 = (int)lVar4 >> 2;
-  lVar9 = (__int64)iVar1;
-  if (*(unsigned int *)(param_1 + 0x7820) != param_2) {
-    uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x7820) + 8;
-    iVar3 = 0;
-    if (0 < (int)lVar4) {
-      do {
-        trapWord(6,uVar7,0);
-        lVar5 = (__int64)(int)(*(unsigned char *)(iVar3 + *(int *)(param_1 + 0x1abc)) - 0x80) *
-                (__int64)(int)(param_2 + 8);
-        uVar6 = lVar5 + ((int)uVar7 >> 1);
-        trapWord(5,uVar7 & ~(((uVar6 & 0x7fffffff) << 1 | (uVar6 & 0xffffffff) >> 0x1f) - 1),0xffff)
-        ;
-        cVar2 = (char)((int)uVar6 / (int)uVar7);
-        if (lVar5 < 0) {
-          cVar2 = cVar2 + '\x7f';
-        }
-        else {
-          cVar2 = cVar2 + -0x80;
-        }
-        *(char *)(iVar3 + *(int *)(param_1 + 0x1abc)) = cVar2;
-        iVar3 = iVar3 + 1;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-    }
-  }
-  if (*(unsigned int *)(param_1 + 0x7824) != param_3) {
-    uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x7824) + 8;
-    iVar8 = (int)uVar7;
-    iVar3 = 0;
-    lVar4 = lVar9;
-    if (0 < iVar1) {
-      do {
-        trapWord(6,uVar7,0);
-        lVar5 = (__int64)(int)(*(unsigned char *)(*(int *)(param_1 + 0x1ac0) + iVar3) - 0x80) *
-                (__int64)(int)(param_3 + 8);
-        uVar6 = lVar5 + (iVar8 >> 1);
-        cVar2 = (char)((int)uVar6 / iVar8);
-        if (lVar5 < 0) {
-          cVar2 = cVar2 + '\x7f';
-        }
-        else {
-          cVar2 = cVar2 + -0x80;
-        }
-        *(char *)(*(int *)(param_1 + 0x1ac0) + iVar3) = cVar2;
-        iVar3 = iVar3 + 1;
-        trapWord(5,uVar7 & ~(((uVar6 & 0x7fffffff) << 1 | (uVar6 & 0xffffffff) >> 0x1f) - 1),0xffff)
-        ;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-    }
-    iVar3 = 0;
-    if (0 < iVar1) {
-      do {
-        trapWord(6,uVar7,0);
-        lVar4 = (__int64)(int)(*(unsigned char *)(*(int *)(param_1 + 0x1ac4) + iVar3) - 0x80) *
-                (__int64)(int)(param_3 + 8);
-        uVar6 = lVar4 + (iVar8 >> 1);
-        cVar2 = (char)((int)uVar6 / iVar8);
-        if (lVar4 < 0) {
-          cVar2 = cVar2 + '\x7f';
-        }
-        else {
-          cVar2 = cVar2 + -0x80;
-        }
-        *(char *)(*(int *)(param_1 + 0x1ac4) + iVar3) = cVar2;
-        iVar3 = iVar3 + 1;
-        trapWord(5,uVar7 & ~(((uVar6 & 0x7fffffff) << 1 | (uVar6 & 0xffffffff) >> 0x1f) - 1),0xffff)
-        ;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
-    }
-  }
-  return;
-}
+    int size = picture->height * picture->width;
+    int chromaSize = size >> 2;
+    int divisor;
+    int half;
+    int i;
+    int value;
+    int scaled;
 
+    if (picture->lumaScale != lumaScale) {
+        divisor = picture->lumaScale + 8;
+        lumaScale += 8;
+        half = divisor >> 1;
+        for (i = 0; i < size; i++) {
+            value = (picture->planeY[i] - 0x80) * lumaScale;
+            scaled = (value + half) / divisor;
+            if (value < 0) {
+                picture->planeY[i] = scaled + 0x7F;
+            } else {
+                picture->planeY[i] = scaled + 0x80;
+            }
+        }
+    }
+    if (picture->chromaScale != chromaScale) {
+        divisor = picture->chromaScale + 8;
+        chromaScale += 8;
+        half = divisor >> 1;
+        for (i = 0; i < chromaSize; i++) {
+            value = (picture->planeU[i] - 0x80) * chromaScale;
+            scaled = (value + half) / divisor;
+            if (value < 0) {
+                picture->planeU[i] = scaled + 0x7F;
+            } else {
+                picture->planeU[i] = scaled + 0x80;
+            }
+        }
+        for (i = 0; i < chromaSize; i++) {
+            value = (picture->planeV[i] - 0x80) * chromaScale;
+            scaled = (value + half) / divisor;
+            if (value < 0) {
+                picture->planeV[i] = scaled + 0x7F;
+            } else {
+                picture->planeV[i] = scaled + 0x80;
+            }
+        }
+    }
+}

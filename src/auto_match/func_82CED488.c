@@ -1,33 +1,22 @@
-extern int fn_82CE5338();
-extern int fn_82CE5410();
-extern int fn_82CED330();
-extern unsigned int lbl_8323B430;
-
-
-unsigned int * fn_82CED488(unsigned int *param_1,unsigned __int64 param_2)
-
+typedef struct Ctx_82CED488 { char pad[0x10]; unsigned f10; } Ctx_82CED488;
+extern Ctx_82CED488 *fn_82CE5410(void);
+extern void fn_82CE5338(unsigned, unsigned);
+extern int fn_82CED330(unsigned);
+extern unsigned lbl_8323B430;
+unsigned *fn_82CED488(unsigned *out, unsigned p)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  
-  uVar4 = lbl_8323B430;
-  uVar3 = (unsigned __int64)lbl_8323B430;
-  uVar1 = (unsigned __int64)lbl_8323B430;
-  *param_1 = lbl_8323B430;
-  if ((uVar1 & 0xfffffffe) != (param_2 & 0xffffffff)) {
-    if ((uVar4 & 1) == 1) {
-      iVar2 = fn_82CE5410();
-      fn_82CE5338(*(unsigned int *)(iVar2 + 0x10),uVar3 - 1);
-      uVar4 = lbl_8323B430;
+  unsigned v;
+  v = lbl_8323B430;
+  *out = v;
+  if ((v & 0xfffffffe) != p) {
+    if ((v & 1) == 1) {
+      fn_82CE5338(fn_82CE5410()->f10, lbl_8323B430 - 1);
     }
-    if ((param_2 & 0xffffffff) != 0) {
-      iVar2 = fn_82CED330(param_2);
-      uVar4 = iVar2 + 1;
+    v = lbl_8323B430;
+    if (p != 0) {
+      v = fn_82CED330(p) + 1;
     }
-    *param_1 = uVar4;
+    *out = v;
   }
-  return param_1;
+  return out;
 }
-

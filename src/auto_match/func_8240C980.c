@@ -1,108 +1,184 @@
-extern int fn_822B17A8();
-extern int fn_8240BCE8();
-extern int fn_8240C498();
-extern int fn_824569A8();
-extern int fn_8288B760();
-extern int fn_828AB870();
-extern int fn_828B00A0();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Elem_8240C980 {
+    int pad[8];
+    float value; /* 0x20 */
+} Elem_8240C980;
 
+typedef struct List_8240C980 {
+    Elem_8240C980 **items; /* 0x00 */
+    int pad[3];
+    int cur;               /* 0x10 */
+} List_8240C980;
 
-void fn_8240C980(int param_1,int param_2)
+typedef struct ListTab_8240C980 {
+    List_8240C980 **lists;
+} ListTab_8240C980;
 
+typedef struct Mgr_8240C980 {
+    int pad[2];
+    ListTab_8240C980 *tab; /* 0x08 */
+} Mgr_8240C980;
+
+typedef struct Leaf_8240C980 {
+    int pad[13];
+    void *target; /* 0x34 */
+} Leaf_8240C980;
+
+typedef struct Info_8240C980 {
+    char pad0[0x24];
+    Leaf_8240C980 *leaf; /* 0x24 */
+    int pad28;
+    int index;           /* 0x2c */
+    char pad30[0x7a0 - 0x30];
+    int flag7a0;         /* 0x7a0 */
+} Info_8240C980;
+
+struct Inner_8240C980;
+typedef struct InnerVt_8240C980 {
+    void *slots[15];
+    void *(*query)(struct Inner_8240C980 *self); /* 0x3c */
+} InnerVt_8240C980;
+
+typedef struct Inner_8240C980 {
+    InnerVt_8240C980 *vt;
+} Inner_8240C980;
+
+struct Actor_8240C980;
+typedef struct ActorVt_8240C980 {
+    void *slot0;
+    char *(*get4)(struct Actor_8240C980 *self); /* 0x04 */
+    char *(*get8)(struct Actor_8240C980 *self); /* 0x08 */
+} ActorVt_8240C980;
+
+typedef struct Actor_8240C980 {
+    ActorVt_8240C980 *vt;
+    int pad[3];
+    char *data; /* 0x10 */
+} Actor_8240C980;
+
+typedef struct Player_8240C980 {
+    char pad[0x168];
+    Actor_8240C980 *actor; /* 0x168 */
+} Player_8240C980;
+
+typedef struct Side_8240C980 {
+    int score;   /* 0x00 */
+    int count;   /* 0x04 */
+    float time;  /* 0x08 */
+    int state;   /* 0x0c */
+    int mode;    /* 0x10 */
+    int pad14;
+} Side_8240C980;
+
+struct Sub_8240C980;
+typedef struct SubVt_8240C980 {
+    void *slots[3];
+    Info_8240C980 *(*getInfo)(struct Sub_8240C980 *self, Player_8240C980 *p); /* 0x0c */
+} SubVt_8240C980;
+
+typedef struct Sub_8240C980 {
+    SubVt_8240C980 *vt;          /* 0x44 */
+    Player_8240C980 *owner;      /* 0x48 */
+    Side_8240C980 a;             /* 0x4c */
+    Side_8240C980 b;             /* 0x64 */
+} Sub_8240C980;
+
+typedef struct Cam_8240C980 {
+    char pad[0x2c];
+    float t;   /* 0x2c */
+    int id;    /* 0x30 */
+} Cam_8240C980;
+
+typedef struct Main_8240C980 {
+    int pad0;
+    Mgr_8240C980 *mgr;   /* 0x04 */
+    int pad8[5];
+    int add1c;           /* 0x1c */
+    int pad20[2];
+    Cam_8240C980 *cam;   /* 0x28 */
+    int pad2c[5];
+    int f40;             /* 0x40 */
+    Sub_8240C980 sub;    /* 0x44 */
+    char pad7c[0xe8 - 0x7c];
+    unsigned int limit;  /* 0xe8 */
+    int fec;             /* 0xec */
+    int padf0;
+    void *hf4;           /* 0xf4 */
+    int ff8;             /* 0xf8 */
+} Main_8240C980;
+
+extern void fn_822B17A8(void *p, int a, int b);
+extern void fn_8240BCE8(Main_8240C980 *self, int a, int b, int c);
+extern void fn_8240C498(Main_8240C980 *self, Info_8240C980 *info);
+extern void fn_824569A8(void *p);
+extern unsigned char fn_8288B760(Actor_8240C980 *a);
+extern void fn_828AB870(char *p, int v);
+extern int fn_828B00A0(char *p);
+extern float lbl_821CA45C[];
+extern float lbl_821CC160;
+
+static __forceinline Side_8240C980 *mySide(Sub_8240C980 *s, Player_8240C980 *p)
 {
-  int *piVar1;
-  int iVar4;
-  unsigned __int64 uVar2;
-  char cVar5;
-  __int64 lVar3;
-  int *piVar6;
-  int *piVar7;
-  double dVar8;
-  
-  piVar7 = (int *)(param_1 + 0x44);
-  iVar4 = param_1 + 0x4c;
-  if (*(int *)(param_1 + 0x48) != param_2) {
-    iVar4 = param_1 + 100;
-  }
-  *(int *)(iVar4 + 4) = *(int *)(iVar4 + 4) + 1;
-  piVar6 = (int *)(param_1 + 100);
-  if (*(int *)(param_1 + 0x48) != param_2) {
-    piVar6 = (int *)(param_1 + 0x4c);
-  }
-  *piVar6 = *(int *)(param_1 + 0x1c) + *piVar6;
-  piVar6 = *(int **)(param_2 + 0x168);
-  if (*(int *)(param_1 + 0xec) != 0) {
-    iVar4 = (**(int (***)())(*piVar7 + 0xc))(piVar7,param_2);
-    piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 4) + 8) + *(int *)(iVar4 + 0x2c) * 4);
-    iVar4 = *(int *)(piVar1[4] * 4 + *piVar1);
-    *(float *)(iVar4 + 0x20) = *(float *)(iVar4 + 0x20) + lbl_821CA460;
-  }
-  iVar4 = param_1 + 0x4c;
-  if (*(int *)(param_1 + 0x48) != param_2) {
-    iVar4 = param_1 + 100;
-  }
-  if (*(int *)(iVar4 + 4) == *(int *)(param_1 + 0xe8)) {
-    if (piVar6 == (int *)0x0) {
-      uVar2 = (**(int (***)())(*piVar7 + 0xc))(piVar7,param_2);
-      fn_8240C498(param_1,uVar2);
-    }
-    else {
-      cVar5 = fn_8288B760(piVar6);
-      if (cVar5 != '\0') {
-        uVar2 = fn_828B00A0((unsigned __int64)(unsigned int)piVar6[4] + 0x278);
-        lVar3 = (**(int (***)())(*piVar6 + 8))(piVar6);
-        fn_828AB870(lVar3 + 0x49c,uVar2);
-      }
-    }
-  }
-  iVar4 = param_1 + 0x4c;
-  if (*(int *)(param_1 + 0x48) != param_2) {
-    iVar4 = param_1 + 100;
-  }
-  dVar8 = (double)ltcg_pool_0_0f;
-  *(float *)(iVar4 + 8) = ltcg_pool_0_0f;
-  iVar4 = (**(int (***)())(*piVar7 + 0xc))(piVar7,param_2);
-  if (*(int *)(iVar4 + 0x7a0) == 0) {
-    if (piVar6 != (int *)0x0) {
-      iVar4 = (**(int (***)())(*piVar6 + 4))(piVar6);
-      iVar4 = (**(int (***)())(*(int *)(iVar4 + 0x49c) + 0x3c))();
-      if (iVar4 != 0) goto LAB_8240cbdc;
-    }
-    iVar4 = param_1 + 0x4c;
-    if (*(int *)(param_1 + 0x48) != param_2) {
-      iVar4 = param_1 + 100;
-    }
-    *(unsigned int *)(iVar4 + 0xc) = 1;
-    iVar4 = *(int *)(param_1 + 0x28);
-    *(unsigned int *)(param_1 + 0xf8) = 0;
-    *(float *)(iVar4 + 0x2c) = (float)dVar8;
-    *(unsigned int *)(iVar4 + 0x30) = 0xffffffff;
-  }
-  else if (piVar6 == (int *)0x0) {
-    iVar4 = param_1 + 100;
-    if (*(int *)(param_1 + 0x48) != param_2) {
-      iVar4 = param_1 + 0x4c;
-    }
-    *(unsigned int *)(iVar4 + 0xc) = 0;
-    fn_824569A8(*(unsigned int *)(param_1 + 0xf4));
-    if (*(int *)(param_1 + 0x40) == 0) {
-      fn_8240BCE8(param_1,6,0,0);
-    }
-  }
-LAB_8240cbdc:
-  iVar4 = param_1 + 0x4c;
-  if (*(int *)(param_1 + 0x48) != param_2) {
-    iVar4 = param_1 + 100;
-  }
-  if (*(int *)(iVar4 + 0x10) == 3) {
-    iVar4 = (**(int (***)())(*piVar7 + 0xc))(piVar7,param_2);
-    if ((*(int *)(iVar4 + 0x24) != 0) &&
-       (iVar4 = *(int *)(*(int *)(iVar4 + 0x24) + 0x34), iVar4 != 0)) {
-      fn_822B17A8(iVar4,0x15,0);
-    }
-  }
-  return;
+    return s->owner == p ? &s->a : &s->b;
 }
 
+static __forceinline Side_8240C980 *otherSide(Sub_8240C980 *s, Player_8240C980 *p)
+{
+    return s->owner == p ? &s->b : &s->a;
+}
+
+void fn_8240C980(Main_8240C980 *self, Player_8240C980 *player)
+{
+    Sub_8240C980 *sub = &self->sub;
+    Actor_8240C980 *actor;
+    Info_8240C980 *info;
+    Side_8240C980 *side;
+    float t;
+
+    mySide(sub, player)->count++;
+    otherSide(sub, player)->score += self->add1c;
+    actor = player->actor;
+    if (self->fec != 0) {
+        List_8240C980 *l;
+        info = sub->vt->getInfo(sub, player);
+        l = self->mgr->tab->lists[info->index];
+        l->items[l->cur]->value += lbl_821CA45C[1];
+    }
+    if ((unsigned int)mySide(sub, player)->count == self->limit) {
+        if (actor == 0) {
+            fn_8240C498(self, sub->vt->getInfo(sub, player));
+        } else if (fn_8288B760(actor)) {
+            int v = fn_828B00A0(actor->data + 0x278);
+            fn_828AB870(actor->vt->get8(actor) + 0x49c, v);
+        }
+    }
+    side = mySide(sub, player);
+    t = lbl_821CC160;
+    side->time = t;
+    info = sub->vt->getInfo(sub, player);
+    if (info->flag7a0 == 0) {
+        Inner_8240C980 *in;
+        if (actor == 0 ||
+            (in = (Inner_8240C980 *)(actor->vt->get4(actor) + 0x49c), in->vt->query(in) == 0)) {
+            Cam_8240C980 *cam;
+            mySide(sub, player)->state = 1;
+            cam = self->cam;
+            self->ff8 = 0;
+            cam->t = t;
+            cam->id = -1;
+        }
+    } else if (actor == 0) {
+        otherSide(sub, player)->state = 0;
+        fn_824569A8(self->hf4);
+        if (self->f40 == 0) {
+            fn_8240BCE8(self, 6, 0, 0);
+        }
+    }
+    if (mySide(sub, player)->mode == 3) {
+        Leaf_8240C980 *leaf;
+        info = sub->vt->getInfo(sub, player);
+        leaf = info->leaf;
+        if (leaf != 0 && leaf->target != 0) {
+            fn_822B17A8(leaf->target, 0x15, 0);
+        }
+    }
+}

@@ -1,76 +1,74 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ACA920();
-extern int fn_82AD1978();
-extern int fn_82AD19D8();
-extern int fn_82AD20C0();
-extern int fn_82AF9DC8();
-extern int fn_82AFC3B8();
-extern int fn_82B841E8();
-extern int fn_82B8AC10();
+typedef struct { unsigned prev; unsigned tag; unsigned val; } Link_82B004A8;
+typedef struct { int pad[2]; unsigned : 18; unsigned kind : 7; unsigned : 7; } Hdr_82B004A8;
+typedef struct Node_82B004A8 {
+    char pad0[4];
+    struct Node_82B004A8 *next;
+    char pad8[4];
+    Hdr_82B004A8 *hdr;
+    unsigned int *list;
+} Node_82B004A8;
+typedef struct { char pad[0xc]; int f0c; } Ctx_82B004A8;
 
+extern Ctx_82B004A8 *fn_82ACA920(void *a, Ctx_82B004A8 *c, int v);
+extern Node_82B004A8 *fn_82AFC3B8(void *a, void *b, Ctx_82B004A8 *x, void *c, Ctx_82B004A8 *y, int z,
+                                  unsigned h, int s);
+extern unsigned fn_82AD19D8(unsigned h, Hdr_82B004A8 *hdr, void *a);
+extern void fn_82AD20C0(unsigned h, unsigned v, void *a);
+extern unsigned fn_82B841E8(void *a, int z, int x, int k, int y, int w);
+extern void fn_82AD1978(unsigned r, Node_82B004A8 *n);
+extern unsigned char fn_82AF9DC8(void *a, void *b, Ctx_82B004A8 *c, void *d, Ctx_82B004A8 *e, unsigned h, int s);
+extern void fn_82B8AC10(void *a, unsigned r, int x, int y);
 
-bool fn_82B004A8(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,int param_4,unsigned __int64 param_5,
-                  int param_6,int param_7,unsigned int param_8)
-
+static __forceinline void linkInsert(unsigned *h, unsigned r)
 {
-  int iVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar7;
-  char cVar9;
-  unsigned __int64 uVar6;
-  unsigned int uVar8;
-  unsigned int *puVar10;
-  int *piVar11;
-  unsigned __int64 uVar12;
-  int *in_stack_00000054;
-  unsigned int *in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  unsigned int in_stack_0000006c;
-  
-  uVar4 = fn_82ACA920(param_1,param_3,*(unsigned int *)(param_3 + 0xc));
-  uVar5 = fn_82ACA920(param_1,param_6,*(unsigned int *)(param_6 + 0xc));
-  iVar7 = fn_82AFC3B8(param_1,param_2,uVar4,param_5,uVar5,*(unsigned int *)(param_8 + 0x1c),
-                            param_8,in_stack_00000064);
-  uVar12 = 0;
-  uVar3 = *(unsigned int *)(*(int *)(iVar7 + 0xc) + 8) >> 7 & 0x7f;
-  if ((uVar3 == 0) || (bVar2 = true, 0x66 < uVar3)) {
-    bVar2 = false;
-  }
-  if (bVar2) {
-    uVar12 = fn_82AD19D8(param_8,*(int *)(iVar7 + 0xc),param_1);
-  }
-  uVar4 = fn_82B841E8(param_1,*(unsigned int *)(param_8 + 0x1c),0,0x75,0,0);
-  uVar3 = (unsigned int)uVar4 & 0xfffffffe;
-  puVar10 = (unsigned int *)((param_8 & 0xfffffffe) + 0x24);
-  *(unsigned int *)(uVar3 + 0x24) = *puVar10;
-  *(unsigned int *)(*puVar10 & 0xfffffffe) = uVar3;
-  *(unsigned int *)(uVar3 + 0x28) = param_8 & 0xfffffffe;
-  *puVar10 = uVar3 + 0x28;
-  fn_82AD1978(uVar4,iVar7);
-  cVar9 = fn_82AF9DC8(param_1,param_2,param_4,param_5,param_7,param_8,in_stack_0000006c);
-  if (cVar9 != '\0') {
-    uVar5 = fn_82ACA920(param_1,param_4,*(unsigned int *)(param_4 + 0xc));
-    uVar6 = fn_82ACA920(param_1,param_7,*(unsigned int *)(param_7 + 0xc));
-    uVar8 = fn_82AFC3B8(param_1,param_2,uVar5,param_5,uVar6,*(unsigned int *)(param_8 + 0x1c),
-                              param_8,in_stack_0000006c);
-    *in_stack_00000054 = iVar7;
-    *in_stack_0000005c = uVar8;
-  }
-  if ((uVar12 & 0xffffffff) != 0) {
-    fn_82AD20C0(param_8,uVar12,param_1);
-  }
-  piVar11 = *(int **)(iVar7 + 0x10);
-  for (iVar1 = *piVar11; iVar1 != iVar7; iVar1 = *(int *)(iVar1 + 4)) {
-    piVar11 = (int *)(iVar1 + 4);
-  }
-  *piVar11 = *(int *)(iVar7 + 4);
-  *(unsigned int *)(iVar7 + 0x10) = 0;
-  fn_82B8AC10(param_1,uVar4,0,1);
-  return cVar9 != '\0';
+    Link_82B004A8 *l = (Link_82B004A8 *)((r & 0xfffffffe) + 0x24);
+    l->prev = *h;
+    *(unsigned *)(*h & 0xfffffffe) = (unsigned)l - 0x24;
+    l->tag = (unsigned)h - 0x24;
+    *h = (unsigned)&l->tag;
 }
 
+int fn_82B004A8(void *a, void *b, Ctx_82B004A8 *c3, Ctx_82B004A8 *c4, void *c5, Ctx_82B004A8 *c6,
+                Ctx_82B004A8 *c7, unsigned h, Node_82B004A8 **out1, unsigned *out2, int s11, int s12)
+{
+    Ctx_82B004A8 *x;
+    Ctx_82B004A8 *y;
+    Node_82B004A8 *n;
+    unsigned v;
+    unsigned r;
+    int ok;
+    unsigned kind;
+    unsigned char good;
+    unsigned *pp;
+    Node_82B004A8 *t;
+
+    x = fn_82ACA920(a, c3, c3->f0c);
+    y = fn_82ACA920(a, c6, c6->f0c);
+    n = fn_82AFC3B8(a, b, x, c5, y, *(int *)(h + 0x1c), h, s11);
+    v = 0;
+    kind = n->hdr->kind;
+    good = kind >= 1 && kind <= 0x66;
+    if (good)
+        v = fn_82AD19D8(h, n->hdr, a);
+    r = fn_82B841E8(a, *(int *)(h + 0x1c), 0, 0x75, 0, 0);
+    linkInsert((unsigned *)((h & 0xfffffffe) + 0x24), r);
+    fn_82AD1978(r, n);
+    ok = 0;
+    if (fn_82AF9DC8(a, b, c4, c5, c7, h, s12)) {
+        x = fn_82ACA920(a, c4, c4->f0c);
+        y = fn_82ACA920(a, c7, c7->f0c);
+        t = fn_82AFC3B8(a, b, x, c5, y, *(int *)(h + 0x1c), h, s12);
+        *out1 = n;
+        *out2 = (unsigned)t;
+        ok = 1;
+    }
+    if (v != 0)
+        fn_82AD20C0(h, v, a);
+    pp = (unsigned *)n->list;
+    for (t = (Node_82B004A8 *)*pp; t != n; t = t->next)
+        pp = (unsigned *)&t->next;
+    *pp = (unsigned)n->next;
+    n->list = 0;
+    fn_82B8AC10(a, r, 0, 1);
+    return ok;
+}

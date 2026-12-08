@@ -1,122 +1,132 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Info_82B2B690 {
+  unsigned int flags;
+  int f4;
+  int f8;
+  unsigned int key;
+} Info_82B2B690;
 
-extern void fn_82AD17B0();
-extern void fn_82AD18C0();
-extern unsigned int * fn_82AD1918();
-extern unsigned int fn_82AD1978();
-extern void fn_82AD20C0();
-extern int fn_82AF7710();
-extern int fn_82B25248();
-extern int fn_82B28530();
-extern int fn_82B82D28();
-extern unsigned int fn_82B84350();
-extern void fn_82B8A3A0();
+struct Node_82B2B690;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+typedef struct Elem_82B2B690 {
+  int f0;
+  int f4;
+  struct Elem_82B2B690 *next;
+  struct Node_82B2B690 *owner;
+} Elem_82B2B690;
 
-void fn_82B2B690(ulonglong param_1,void *param_2,undefined8 param_3,ulonglong param_4,uint param_5,
-                ulonglong param_6,undefined8 param_7)
+typedef struct Node_82B2B690 {
+  int f0;
+  Elem_82B2B690 *head;
+  int f8;
+  int fc;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+  int f20;
+  unsigned int f24;
+  unsigned int f28;
+  Elem_82B2B690 *f2c;
+  Info_82B2B690 *f30;
+} Node_82B2B690;
 
+typedef struct Link_82B2B690 {
+  unsigned int a;
+  unsigned int b;
+} Link_82B2B690;
+
+typedef struct Ctx_82B2B690 {
+  char pad[0x28c];
+  int f28c;
+} Ctx_82B2B690;
+
+extern int fn_82AD17B0(Ctx_82B2B690 *ctx, Node_82B2B690 *n);
+extern int fn_82AD18C0(Ctx_82B2B690 *ctx, int a, int b);
+extern int fn_82AD1918(Ctx_82B2B690 *ctx, unsigned int a, int b, int c);
+extern int fn_82AD1978(Node_82B2B690 *n, int v);
+extern void fn_82AD20C0(Node_82B2B690 *n, Info_82B2B690 *i, Ctx_82B2B690 *ctx);
+extern Node_82B2B690 *fn_82AF7710(Ctx_82B2B690 *ctx, int a, Node_82B2B690 *n, int b, int c);
+extern void fn_82B25248(Ctx_82B2B690 *ctx, Node_82B2B690 *n, int a);
+extern void fn_82B28530(Ctx_82B2B690 *ctx, Node_82B2B690 *n, int a, Node_82B2B690 *e,
+                        int b, int c, int d, int f);
+extern void fn_82B82D28(Elem_82B2B690 *a, int b, Node_82B2B690 **pn, int *pi, unsigned int *buf,
+                        int c, Node_82B2B690 *n, int d);
+extern Node_82B2B690 *fn_82B84350(Ctx_82B2B690 *ctx, int a, int b, unsigned int count);
+extern int fn_82B8A3A0(Ctx_82B2B690 *ctx, int a, float x, float y, float z, float w);
+
+void fn_82B2B690(Ctx_82B2B690 *ctx, Node_82B2B690 *param_2, int param_3, unsigned int param_4,
+                 int param_5, int param_6, int param_7)
 {
-  int iVar1;
-  uint uVar2;
-  ulonglong uVar3;
-  void *pvVar6;
-  ulonglong uVar4;
-  uint uVar7;
-  uint uVar8;
-  void *pvVar9;
-  int iVar10;
-  int *piVar11;
-  uint *puVar12;
-  uint uVar13;
-  uint *puVar14;
-  void *pvStack_90;
-  uint uStack_8c;
-  undefined1 auStack_88 [16];
-  void *pvVar5;
-  
-  puVar14 = *(uint **)((int)param_2 + 0x30);
-  pvStack_90 = param_2;
-  uStack_8c = (uint)param_3;
-  while ((ulonglong)puVar14[3] != (param_4 & 0xffffffff)) {
-    fn_82B82D28(*(undefined4 *)((int)pvStack_90 + 0x2c),uStack_8c,&pvStack_90,&uStack_8c,auStack_88,
-                0,param_2,0);
-    puVar14 = *(uint **)((int)pvStack_90 + 0x30);
+  Node_82B2B690 *node;
+  int idx;
+  unsigned int buf[2];
+  Info_82B2B690 *info;
+  int r;
+  unsigned int count;
+  Node_82B2B690 *n;
+  Node_82B2B690 *newn;
+  Link_82B2B690 *ol;
+  Link_82B2B690 *nl;
+  int i;
+  unsigned int shift;
+  int *dst;
+  int v;
+  int x;
+  int b;
+  int c;
+  Node_82B2B690 *e;
+  Elem_82B2B690 *t;
+  Elem_82B2B690 **pp;
+  Elem_82B2B690 *q;
+
+  node = param_2;
+  idx = param_3;
+  info = param_2->f30;
+  while (info->key != param_4) {
+    fn_82B82D28(node->f2c, idx, &node, &idx, buf, 0, param_2, 0);
+    info = node->f30;
   }
-  pvVar5 = (void *)param_1;
-  uVar3 = param_1;
-  fn_82B8A3A0(pvVar5,1,0.0,0.0,0.0,0.0);
-  pvVar9 = pvStack_90;
-  uVar2 = *puVar14 >> 0x19 & 7;
-  pvVar6 = (void *)fn_82B84350((uint)pvVar5,*(uint *)((int)pvStack_90 + 0x1c),(void *)0x0,uVar2);
-  uVar8 = (uint)pvVar6 & 0xfffffffe;
-  puVar12 = (uint *)(((uint)pvVar9 & 0xfffffffe) + 0x24);
-  uVar13 = 0;
-  *(uint *)(uVar8 + 0x24) = *puVar12;
-  *(uint *)(*puVar12 & 0xfffffffe) = uVar8;
-  *(uint *)(uVar8 + 0x28) = (uint)pvVar9 & 0xfffffffe;
-  *puVar12 = uVar8 + 0x28;
-  if (uVar2 != 0) {
-    uVar8 = 0;
-    puVar12 = (uint *)((int)pvVar6 + 0x2c);
-    do {
-      if (uVar13 == uStack_8c) {
-        uVar4 = param_1;
-        fn_82AD18C0(param_1,uVar3,0);
-        pvVar9 = (void *)uVar4;
-      }
-      else {
-        pvVar9 = fn_82AD1918(param_1,param_4,(*puVar14 >> 5 & 0xff) >> (uVar8 & 0x3f) & 3,param_6);
-      }
-      uVar7 = fn_82AD1978(pvVar6,(uint)pvVar9);
-      uVar13 = uVar13 + 1;
-      *puVar12 = uVar7;
-      puVar12 = puVar12 + 1;
-      uVar8 = uVar8 + 2;
-    } while (uVar13 < uVar2);
+  r = fn_82B8A3A0(ctx, 1, 0.0f, 0.0f, 0.0f, 0.0f);
+  count = (info->flags >> 25) & 7;
+  n = node;
+  newn = fn_82B84350(ctx, n->f1c, 0, count);
+  ol = (Link_82B2B690 *)(((unsigned int)n & ~1u) + 0x24);
+  nl = (Link_82B2B690 *)(((unsigned int)newn & ~1u) + 0x24);
+  nl->a = ol->a;
+  *(unsigned int *)(ol->a & ~1u) = (unsigned int)nl - 0x24;
+  nl->b = (unsigned int)ol - 0x24;
+  ol->a = (unsigned int)&nl->b;
+  for (i = 0; i < count; i++) {
+    if (i == 0) {
+      shift = 0;
+      dst = (int *)&newn->f2c;
+    }
+    if (i == idx) {
+      v = fn_82AD18C0(ctx, r, 0);
+    } else {
+      v = fn_82AD1918(ctx, param_4, ((info->flags >> 5) & 0xff) >> shift & 3, param_6);
+    }
+    *dst = fn_82AD1978(newn, v);
+    dst++;
+    shift += 2;
   }
-  uVar3 = param_1;
-  fn_82AD17B0((uint)pvVar5,pvVar6);
-  pvVar9 = pvStack_90;
-  puVar14 = (uint *)((int)pvStack_90 + 0x30);
-  fn_82AD20C0(pvStack_90,*(void **)((int)pvStack_90 + 0x30),pvVar5);
-  uVar8 = fn_82AD1978(pvVar9,(uint)uVar3);
-  *puVar14 = uVar8;
-  pvVar9 = fn_82AD1918(param_1,param_4,param_5,param_6);
-  uVar3 = param_1;
-  fn_82AD18C0(param_1,ZEXT48(pvStack_90),(uint)param_3);
-  iVar10 = fn_82AF7710(param_1,1,param_2,uVar3,pvVar9);
-  fn_82B28530(param_1,param_2,param_3,iVar10,0,0,*(undefined4 *)((int)pvVar5 + 0x28c),param_7);
-  iVar10 = *(int *)(iVar10 + 0x2c);
-  piVar11 = (int *)(*(int *)(iVar10 + 0xc) + 4);
-  for (iVar1 = *piVar11; iVar1 != iVar10; iVar1 = *(int *)(iVar1 + 8)) {
-    piVar11 = (int *)(iVar1 + 8);
+  x = fn_82AD17B0(ctx, newn);
+  n = node;
+  fn_82AD20C0(n, n->f30, ctx);
+  n->f30 = (Info_82B2B690 *)fn_82AD1978(n, x);
+  b = fn_82AD1918(ctx, param_4, param_5, param_6);
+  c = fn_82AD18C0(ctx, (int)node, param_3);
+  e = fn_82AF7710(ctx, 1, param_2, c, b);
+  fn_82B28530(ctx, param_2, param_3, e, 0, 0, ctx->f28c, param_7);
+  t = e->f2c;
+  pp = &t->owner->head;
+  for (q = *pp; q != t; q = q->next) {
+    pp = &q->next;
   }
-  *piVar11 = *(int *)(iVar10 + 8);
-  *(undefined4 *)(iVar10 + 8) = *(undefined4 *)((int)param_2 + 4);
-  *(int *)((int)param_2 + 4) = iVar10;
-  *(void **)(iVar10 + 0xc) = param_2;
-  fn_82B25248(param_1,pvVar6,*(undefined4 *)((int)pvVar5 + 0x28c));
-  fn_82B25248(param_1,pvStack_90,*(undefined4 *)((int)pvVar5 + 0x28c));
-  return;
+  *pp = t->next;
+  t->next = param_2->head;
+  param_2->head = t;
+  t->owner = param_2;
+  fn_82B25248(ctx, newn, ctx->f28c);
+  fn_82B25248(ctx, node, ctx->f28c);
 }

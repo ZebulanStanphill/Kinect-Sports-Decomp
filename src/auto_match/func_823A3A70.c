@@ -1,54 +1,39 @@
-extern int fn_822ABA88();
-extern int fn_8288B760();
-
-
-unsigned __int64 fn_823A3A70(int param_1)
-
+typedef struct Item_823A3A70 { char pad0[0x24]; int f24; char pad28[0x140]; unsigned f168; int f16c; char pad170[0x108]; int f278; } Item_823A3A70;
+typedef struct Inner_823A3A70 { int p0; int p4; unsigned count; } Inner_823A3A70;
+typedef struct Elem_823A3A70 { Inner_823A3A70 **arr; int p4; int p8; int pc; int idx; } Elem_823A3A70;
+typedef struct Vec_823A3A70 { Elem_823A3A70 **begin; Elem_823A3A70 **end; } Vec_823A3A70;
+typedef struct A_823A3A70 { int p0; int p4; Vec_823A3A70 *vec; } A_823A3A70;
+typedef struct Self_823A3A70 { int p0; int p4; A_823A3A70 *a; } Self_823A3A70;
+extern Item_823A3A70 *fn_822ABA88(Inner_823A3A70 *, unsigned);
+extern unsigned char fn_8288B760(unsigned);
+int fn_823A3A70(Self_823A3A70 *self)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  iVar4 = 0;
-  piVar3 = *(int **)(*(int *)(param_1 + 8) + 8);
-  if ((piVar3[1] - *piVar3 & 0xfffffffcU) != 0) {
-    iVar5 = 0;
+  int i = 0;
+  int off = 0;
+  unsigned j;
+  Item_823A3A70 *o;
+  int u;
+  Elem_823A3A70 **b;
+  Vec_823A3A70 *v = self->a->vec;
+  if (v->end - v->begin > 0) {
     do {
-      iVar1 = *piVar3;
-      uVar6 = 0;
-      if (*(int *)(*(int *)((*(int **)(iVar5 + iVar1))[4] * 4 + **(int **)(iVar5 + iVar1)) + 8) != 0
-         ) {
+      b = v->begin;
+      j = 0;
+      if (b[i]->arr[b[i]->idx]->count > 0) {
         do {
-          iVar1 = fn_822ABA88(*(unsigned int *)
-                                ((*(int **)(iVar5 + iVar1))[4] * 4 + **(int **)(iVar5 + iVar1)),
-                               uVar6);
-          if ((*(int *)(iVar1 + 0x278) == 0) && (*(int *)(iVar1 + 0x24) != 0)) {
-            if (*(int *)(iVar1 + 0x168) == 0) {
-              uVar2 = *(unsigned int *)(iVar1 + 0x16c);
-            }
-            else {
-              uVar2 = fn_8288B760();
-              uVar2 = uVar2 & 0xff;
-            }
-            if (uVar2 != 0) {
-              return 1;
-            }
+          o = fn_822ABA88(b[i]->arr[b[i]->idx], j);
+          if (o->f278 == 0 && o->f24 != 0) {
+            if (o->f168 != 0) u = fn_8288B760(o->f168); else u = o->f16c;
+            if (u != 0) return 1;
           }
-          uVar6 = uVar6 + 1;
-          piVar3 = *(int **)(*(int *)(param_1 + 8) + 8);
-          iVar1 = *piVar3;
-        } while ((uVar6 & 0xffffffff) <
-                 (unsigned __int64)
-                 *(unsigned int *)(*(int *)((*(int **)(iVar5 + iVar1))[4] * 4 + **(int **)(iVar5 + iVar1)) +
-                          8));
+          j++;
+          v = self->a->vec;
+          b = v->begin;
+        } while (j < (*(Elem_823A3A70 **)((char *)b + off))->arr[(*(Elem_823A3A70 **)((char *)b + off))->idx]->count);
       }
-      iVar4 = iVar4 + 1;
-      iVar5 = iVar5 + 4;
-    } while (iVar4 < piVar3[1] - *piVar3 >> 2);
+      i++;
+      off += 4;
+    } while (i < v->end - v->begin);
   }
   return 0;
 }
-

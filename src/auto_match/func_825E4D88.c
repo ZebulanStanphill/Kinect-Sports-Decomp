@@ -1,86 +1,48 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82545160();
-extern int fn_8257F5C0();
-extern void fn_828389E0();
-extern int fn_8284C850();
-extern int fn_8284C858();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Origin_825E4D88 {
+    float x;
+    float y;
+    float z;
+} Origin_825E4D88;
 
-__vector4 fn_825E4D88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct Matrix_825E4D88 {
+    __vector4 rows[4];
+} Matrix_825E4D88;
+
+extern const float lbl_821CA45C[2];
+extern const float ltcg_pool_0_0f;
+extern int fn_8284C850(void *);
+extern int fn_8284C858(void *);
+extern void fn_828389E0(void *, unsigned int, unsigned int);
+extern void fn_8257F5C0(Matrix_825E4D88 *, Origin_825E4D88, __vector4, __vector4);
+extern void fn_82545160(void *, const Matrix_825E4D88 *);
+
+void fn_825E4D88(void *view, const float *angles, const float *scale, float angle, void *output,
+                 unsigned int pass)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v10, v11, v12, v13;
+    Origin_825E4D88 origin;
+    Matrix_825E4D88 matrix;
+    __vector4 rotation;
+    __vector4 position;
+    __vector4 zero;
+    __vector4 homogeneous;
+    float x;
+    float y;
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)((stack + (100))) = (float)(f1);
-    r31 = r3;
-    r30 = r4;
-    r29 = r5;
-    r28 = r7;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r27 = r8;
-    *(float *)((stack + (96))) = (float)(f0);
-    r26 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)((stack + (104))) = (float)(f0);
-    r3 = (unsigned int)fn_8284C858(r3);
-    r11 = r3;
-    f0 = (double)(*(const float *)(((char *)(r29) + (4))));
-    r10 = (unsigned int)&lbl_8218E8E8;
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (88))));
-    r3 = r31;
-    f13 = ((double)(float)(f13));
-    f31 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f0 = (double)(float)(f13 * f0);
-    f0 = (double)(float)(f0 * f31);
-    *(float *)((stack + (80))) = (float)(f0);
-    r3 = (unsigned int)fn_8284C850(r3);
-    r11 = r3;
-    f0 = (double)(*(const float *)((r29)));
-    r10 = ((unsigned int)stack) + (88);
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (88))));
-    r11 = 4;
-    f13 = ((double)(float)(f13));
-    v13 = __lvlx((const void *)(r30), (int)(4));
-    v0 = __lvlx((const void *)(r30), (int)(0));
-    r9 = (unsigned int)&lbl_821CA45C;
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    r8 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r3 = ((unsigned int)stack) + (112);
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
-    v1 = v0;
-    v13 = __lvlx((const void *)(r8), (int)(0));
-    f0 = (double)(float)(f13 * f0);
-    f0 = (double)(float)(f0 * f31);
-    *(float *)((stack + (88))) = (float)(f0);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v12 = __lvlx((const void *)(r9), (int)(4));
-    v11 = __lvlx((const void *)(r26), (int)(0));
-    v10 = v11;
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x4, 3);
-    v10 = __vrlimi(v10, v11, 0x4, 3);
-    v2 = v0;
-    v1 = __vrlimi(v1, v10, 0x3, 2);
-    v2 = __vrlimi(v2, v12, 0x3, 2);
-    r3 = (unsigned int)fn_8257F5C0(r3, r4);
-    r5 = r27;
-    r4 = 0;
-    r3 = r31;
-    fn_828389E0(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r28;
-    r3 = (unsigned int)fn_82545160(r3, r4, r5);
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return v1;
+    origin.y = angle;
+    origin.x = ltcg_pool_0_0f;
+    origin.z = ltcg_pool_0_0f;
+    y = (float)fn_8284C858(view) * scale[1] * 0.5f;
+    x = (float)fn_8284C850(view) * scale[0] * 0.5f;
+
+    rotation = __vrlimi(__lvlx(angles, 0), __lvlx(angles, 4), 4, 3);
+    position = __vrlimi(__lvlx(&x, 0), __lvlx(&y, 0), 4, 3);
+    zero = __lvlx(&ltcg_pool_0_0f, 0);
+    homogeneous = __vrlimi(__lvlx(lbl_821CA45C, 4), zero, 4, 3);
+    rotation = __vrlimi(rotation, __vrlimi(zero, zero, 4, 3), 3, 2);
+    position = __vrlimi(position, homogeneous, 3, 2);
+    fn_8257F5C0(&matrix, origin, rotation, position);
+    fn_828389E0(view, 0, pass);
+    fn_82545160(output, &matrix);
 }

@@ -1,45 +1,33 @@
-unsigned __int64 fn_8245D150(int param_1,unsigned int *param_2,unsigned int *param_3)
+typedef struct { int a0; int a4; int pri; int ac; int p10[2]; int a18; int p1c; } E;
+typedef struct { char p[4]; E *e; char q[8]; unsigned int count; } Obj;
 
+unsigned int fn_8245D150(Obj *o, int *out0, int *out4)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  
-  uVar5 = 0;
-  if (param_2 != (unsigned int *)0x0) {
-    *param_2 = 0;
-  }
-  if (param_3 != (unsigned int *)0x0) {
-    *param_3 = 0;
-  }
-  uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x10);
-  iVar1 = -1;
-  uVar2 = uVar4;
-  if (uVar4 != 0) {
-    iVar3 = 0;
-    do {
-      iVar6 = iVar3 + *(int *)(param_1 + 4);
-      if ((*(int *)(iVar6 + 0xc) != 0) && (*(int *)(iVar6 + 0x18) == 0)) {
-        if (iVar1 < *(int *)(iVar6 + 8)) {
-          uVar2 = uVar5;
-          iVar1 = *(int *)(iVar6 + 8);
-        }
-      }
-      uVar5 = uVar5 + 1;
-      iVar3 = iVar3 + 0x20;
-    } while ((uVar5 & 0xffffffff) < uVar4);
-  }
-  if ((uVar2 & 0xffffffff) < uVar4) {
-    if (param_2 != (unsigned int *)0x0) {
-      *param_2 = *(unsigned int *)((int)((uVar2 & 0xffffffff) << 5) + *(int *)(param_1 + 4));
-    }
-    if (param_3 != (unsigned int *)0x0) {
-      *param_3 = *(unsigned int *)((int)((uVar2 & 0xffffffff) << 5) + *(int *)(param_1 + 4) + 4);
-    }
-  }
-  return uVar2;
-}
+  unsigned int i;
+  unsigned int best;
+  unsigned int n;
+  int bestPri;
+  E *e;
 
+  if (out0 != 0) *out0 = 0;
+  if (out4 != 0) *out4 = 0;
+  n = o->count;
+  bestPri = -1;
+  best = n;
+  if (n != 0) {
+    i = 0;
+    do {
+      e = &o->e[i];
+      if (e->ac != 0 && e->a18 == 0 && e->pri > bestPri) {
+        best = i;
+        bestPri = e->pri;
+      }
+      i++;
+    } while (i < n);
+  }
+  if (best < n) {
+    if (out0 != 0) *out0 = o->e[best].a0;
+    if (out4 != 0) *out4 = o->e[best].a4;
+  }
+  return best;
+}

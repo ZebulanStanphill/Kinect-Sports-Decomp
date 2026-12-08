@@ -1,115 +1,68 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_82539560();
-extern double fn_8306E7E8();
-extern float fn_8306E890();
-extern float fn_8306EB40(__vector4, __vector4, __vector4, __vector4);
-extern __vector4 fn_8306EC70(__vector4, __vector4, double);
-extern float fn_8306EEF8(__vector4, __vector4);
-extern void fn_83075A68();
-extern void fn_83075D30(__vector4, unsigned int, unsigned int);
-extern void fn_83075D80(unsigned int, unsigned int, __vector4);
-extern void fn_83075DB8(unsigned int, unsigned int, __vector4);
-extern float lbl_820145B8;
-extern float lbl_82186E30;
-extern float lbl_82186E68;
+typedef struct Entry_83070F70 {
+    __vector4 position;
+    __vector4 velocity;
+} Entry_83070F70;
 
-__vector4 fn_83070F70(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct State_83070F70 {
+    Entry_83070F70 samples[2];
+    int current; /* 0x40 */
+} State_83070F70;
+
+typedef struct Context_83070F70 {
+    char pad00[0xd08];
+    unsigned char enabled; /* 0xd08 */
+    char padD09[0x17];
+    float gain;   /* 0xd20 */
+    int tracking; /* 0xd24 */
+} Context_83070F70;
+
+extern const float lbl_820145B8;
+extern const float lbl_82186E30;
+extern const float lbl_82186E68;
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern double fn_8306E7E8(double a, double b);
+extern float fn_8306E890(float x, float t);
+extern float fn_8306EB40(__vector4 *out, __vector4 start, __vector4 end, __vector4 point);
+extern __vector4 fn_8306EC70(__vector4 a, __vector4 b, float t);
+extern float fn_8306EEF8(__vector4 a, __vector4 b);
+extern void fn_83075A68(Entry_83070F70 *state, const Entry_83070F70 *target, float positionGain,
+                        float velocityGain, float snapDistance, float dt);
+extern void fn_83075D30(__vector4 *out, Entry_83070F70 *entries, int index);
+extern void fn_83075D80(Entry_83070F70 *entries, int index, __vector4 v);
+extern void fn_83075DB8(char *entries, int index, __vector4 delta);
+
+void fn_83070F70(Context_83070F70 *self, const __vector4 *pose, Entry_83070F70 *entries, int index, int other,
+                 State_83070F70 *state, float dt)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f2, f3, f4, f5, f29, f30, f31;
-    __vector4 v1, v2, v3, v4, v63, v127;
+    __vector4 projected;
+    __vector4 position;
+    __vector4 input = pose[index + 2];
+    float distance = fn_8306EB40(&projected, pose[4], pose[2], input);
+    int current = state->current;
+    Entry_83070F70 *sample = &state->samples[current];
+    Entry_83070F70 *previous = &state->samples[1 - current];
 
-    *(double *)((stack + (-88))) = (double)(f29);
-    *(double *)((stack + (-80))) = (double)(f30);
-    *(double *)((stack + (-72))) = (double)(f31);
-    r11 = r6 + (2);
-    f31 = f1;
-    r10 = 32;
-    r11 = (r11 << 4);
-    r9 = 64;
-    r28 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    v2 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    r27 = r5;
-    v127 = *(const __vector4 *)(((const char *)(r11) + (int)(r4)));
-    r29 = r6;
-    v3 = v127;
-    v1 = *(const __vector4 *)(((const char *)(r4) + (64)));
-    r25 = r7;
-    r30 = r8;
-    f1 = fn_8306EB40(v1, v2, v3, v4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r5 = r29;
-    f30 = f1;
-    r11 = (r11 << 5);
-    r4 = r27;
-    r10 = r30 - r11;
-    r3 = ((unsigned int)stack) + (80);
-    r31 = r11 + r30;
-    r26 = r10 + (32);
-    fn_83075D30(v1, r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    v63 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r31) = v63;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r28) + (3336))));
-    if (((r11) == (0))) goto L_8307110C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (3364))));
-    if (((r11) == (0))) goto L_8307110C;
-    f2 = f31;
-    f1 = fn_8306E890(f1, f2);
-    f29 = f1;
-    f2 = f31;
-    f1 = fn_8306E890(f1, f2);
-    f2 = f1;
-    r4 = r26;
-    f4 = f31;
-    r3 = r31;
-    f1 = f29;
-    f3 = (double)(float)(f31 * f0);
-    fn_83075A68(r3, r4, f1, f2, f3, f4);
-    r11 = ((unsigned int)stack) + (96);
-    v1 = v127;
-    v2 = *(const __vector4 *)(r11);
-    f1 = fn_8306EEF8(v1, v2);
-    f0 = (double)(*(const float *)(((char *)(r28) + (3360))));
-    f31 = (double)(float)(f1 * f0);
-    f1 = (double)(*(const float *)(((char *)(r31) + (8))));
-    f2 = (double)(*(const float *)((stack + (88))));
-    f1 = fn_8306E7E8(f1, f2);
-    *(float *)(((char *)(r31) + (8))) = (float)(f1);
-    f1 = f31;
-    r9 = (unsigned int)&lbl_82186E30;
-    r8 = (unsigned int)&lbl_820145B8;
-    f3 = (double)(*(const float *)((&lbl_82186E30)));
-    f2 = (double)(*(const float *)((&lbl_820145B8)));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    if (((f30) <= (f0))) goto L_8307110C;
-    r11 = (unsigned int)&lbl_82186E68;
-    f0 = (double)(*(const float *)((&lbl_82186E68)));
-    if (((f30) >= (f0))) goto L_8307110C;
-    r11 = ((unsigned int)stack) + (80);
-    v2 = *(const __vector4 *)(r31);
-    v1 = *(const __vector4 *)(r11);
-    v1 = fn_8306EC70(v1, v2, f1);
-    r4 = r29;
-    v127 = v1;
-    r3 = r27;
-    fn_83075D80(r3, r4, v1);
-    r11 = ((unsigned int)stack) + (80);
-    r4 = r25;
-    r3 = r27;
-    v63 = *(const __vector4 *)(r11);
-    v1 = __vsubfp(v127, v63);
-    fn_83075DB8(r3, r4, v1);
-L_8307110C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r11 = (unsigned int)(1 - (int)r11);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r11);
-    f29 = (double)(*(const double *)((stack + (-88))));
-    f30 = (double)(*(const double *)((stack + (-80))));
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return v1;
+    fn_83075D30(&position, entries, index);
+    sample->position = position;
+    if (self->enabled && self->tracking) {
+        float positionGain = fn_8306E890(0.08f, dt);
+        float velocityGain = fn_8306E890(0.06f, dt);
+        float blend;
+        float correction;
+        __vector4 adjusted;
+
+        fn_83075A68(sample, previous, positionGain, velocityGain, dt * 1.5f, dt);
+        correction = fn_8306EEF8(input, projected) * self->gain;
+        sample->position.vector4_f32[2] =
+            (float)fn_8306E7E8(sample->position.vector4_f32[2], position.vector4_f32[2]);
+        blend = fn_82539560(correction, lbl_820145B8, lbl_82186E30, 1.0f, 0.0f);
+        if (distance > -0.5f && distance < lbl_82186E68) {
+            adjusted = fn_8306EC70(position, sample->position, blend);
+            fn_83075D80(entries, index, adjusted);
+            fn_83075DB8((char *)entries, other, __vsubfp(adjusted, position));
+        }
+    }
+    state->current = 1 - state->current;
 }

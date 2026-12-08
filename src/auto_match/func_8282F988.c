@@ -1,85 +1,107 @@
-extern int fn_828252D0();
-extern int fn_828252D8();
-extern int fn_8282F458();
-extern int fn_8282F700();
-extern int fn_8282F920();
-extern int fread();
-extern int fclose();
+typedef struct File_8282F988 File_8282F988;
 
+typedef struct Header_8282F988 {
+    char pad0[0x18];
+    __int64 signature;
+    unsigned int recordCount;
+    unsigned int offsetCount;
+    unsigned int stringBytes;
+    unsigned int symbolCount;
+    unsigned int rangeCount;
+} Header_8282F988;
 
-void fn_8282F988(int param_1)
+typedef struct Database_8282F988 {
+    char pad0[0x14];
+    unsigned int signature[2];
+    char pad1c[0xc];
+    unsigned int indexCount;
+    char pad2c[0x54];
+    Header_8282F988 header;
+    char padb8[0x1c];
+    char *fileName;
+    char padd8[0x34];
+    char *ranges;
+    char *rangeEnds;
+    char pad114[0xc];
+    char *records;
+    int *offsets;
+    char *strings;
+    void *index;
+    unsigned int error;
+} Database_8282F988;
 
+extern void *fn_828252D0(unsigned int);
+extern void fn_828252D8(void *);
+extern unsigned int fn_8282F458(Header_8282F988 *, File_8282F988 *);
+extern void fn_8282F700(Database_8282F988 *, File_8282F988 **);
+extern void fn_8282F920(Database_8282F988 *, char *, void *);
+extern unsigned int fread(void *, unsigned int, unsigned int, File_8282F988 *);
+extern int fclose(File_8282F988 *);
+
+void fn_8282F988(Database_8282F988 *self)
 {
-  int iVar1;
-  int iVar5;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar6;
-  int *piVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int aiStack_40 [16];
-  
-  *(unsigned int *)(param_1 + 0x120) = 0;
-  *(unsigned int *)(param_1 + 0x124) = 0;
-  *(unsigned int *)(param_1 + 0x128) = 0;
-  *(unsigned int *)(param_1 + 300) = 0;
-  if (*(int *)(param_1 + 0xd4) == 0) {
-    return;
-  }
-  fn_8282F700(param_1,aiStack_40);
-  if (aiStack_40[0] == 0) {
-    *(unsigned int *)(param_1 + 0x130) = 1;
-    return;
-  }
-  iVar5 = fn_8282F458(param_1 + 0x80,aiStack_40[0]);
-  *(int *)(param_1 + 0x130) = iVar5;
-  if (iVar5 == 0) {
-    if (*(__int64 *)(param_1 + 0x14) == *(__int64 *)(param_1 + 0x98)) {
-      uVar9 = ((unsigned __int64)*(unsigned int *)(param_1 + 0xac) * 5 +
-               ((unsigned __int64)*(unsigned int *)(param_1 + 0xa0) & 0x1fffffff) * 8 +
-               (unsigned __int64)*(unsigned int *)(param_1 + 0xa4) & 0x3fffffff) * 4 +
-              (unsigned __int64)*(unsigned int *)(param_1 + 0xa8);
-      lVar2 = fn_828252D0(uVar9);
-      uVar3 = fread(lVar2,1,uVar9,aiStack_40[0]);
-      if ((uVar3 & 0xffffffff) == (uVar9 & 0xffffffff)) {
-        *(int *)(param_1 + 0x120) = (int)lVar2;
-        lVar2 = ((unsigned __int64)*(unsigned int *)(param_1 + 0xa0) & 0x7ffffff) * 0x20 + lVar2;
-        lVar6 = ((unsigned __int64)*(unsigned int *)(param_1 + 0xa4) & 0x3fffffff) * 4 + lVar2;
-        *(int *)(param_1 + 0x124) = (int)lVar2;
-        *(int *)(param_1 + 0x128) = (int)lVar6;
-        lVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa8) + lVar6;
-        uVar4 = fn_828252D0(*(int *)(param_1 + 0x28) << 2);
-        *(int *)(param_1 + 300) = (int)uVar4;
-        fn_8282F920(param_1,lVar6,uVar4);
-        uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa4);
-        iVar5 = 0;
-        if (uVar3 != 0) {
-          piVar7 = (int *)(*(int *)(param_1 + 0x124) + -4);
-          do {
-            iVar1 = piVar7[1];
-            piVar7 = piVar7 + 1;
-            *piVar7 = iVar5;
-            iVar5 = iVar1 + iVar5;
-            uVar3 = uVar3 - 1;
-          } while (uVar3 != 0);
-        }
-        iVar5 = *(int *)(param_1 + 0xac) * 0x14 + (int)lVar6;
-        *(int *)(param_1 + 0x10c) = iVar5;
-        *(int *)(param_1 + 0x110) = *(int *)(param_1 + 0xb0) * 8 + iVar5;
-        goto LAB_8282faf8;
-      }
-      fn_828252D8(lVar2);
-      uVar8 = 5;
-    }
-    else {
-      uVar8 = 2;
-    }
-    *(unsigned int *)(param_1 + 0x130) = uVar8;
-  }
-LAB_8282faf8:
-  fclose(aiStack_40[0]);
-  return;
-}
+    unsigned int name = (unsigned int)self->fileName;
+    File_8282F988 *opened;
+    File_8282F988 *file;
+    Header_8282F988 *header;
+    unsigned int bytes;
+    char *data;
+    char *symbols;
+    int *offsets;
+    char *strings;
+    void *index;
+    unsigned int i;
+    unsigned int count;
+    int zero = 0;
+    int offset;
 
+    self->records = (char *)zero;
+    self->offsets = (int *)zero;
+    self->strings = (char *)zero;
+    self->index = (void *)zero;
+    if (name == 0)
+        return;
+    fn_8282F700(self, &opened);
+    file = opened;
+    if (file != 0) {
+        header = &self->header;
+        if ((self->error = fn_8282F458(header, file)) == 0) {
+            if (*(__int64 *)self->signature == self->header.signature) {
+                bytes = (header->symbolCount * 5 + header->recordCount * 8 + header->offsetCount) * 4 +
+                        header->stringBytes;
+                data = fn_828252D0(bytes);
+                if (fread(data, 1, bytes, file) == bytes) {
+                    offsets = (int *)(data + self->header.recordCount * 32);
+                    strings = (char *)(offsets + self->header.offsetCount);
+                    self->records = data;
+                    self->offsets = offsets;
+                    self->strings = strings;
+                    symbols = strings + self->header.stringBytes;
+                    index = fn_828252D0(self->indexCount * 4);
+                    self->index = index;
+                    fn_8282F920(self, symbols, index);
+
+                    count = self->header.offsetCount;
+                    offsets = self->offsets;
+                    offset = zero;
+                    for (i = 0; i < count; ++i) {
+                        int delta = *offsets;
+                        *offsets++ = offset;
+                        offset += delta;
+                    }
+
+                    self->ranges = symbols + self->header.symbolCount * 20;
+                    self->rangeEnds = self->ranges + self->header.rangeCount * 8;
+                } else {
+                    fn_828252D8(data);
+                    self->error = 5;
+                }
+            } else {
+                self->error = 2;
+            }
+        }
+        fclose(file);
+    } else {
+        self->error = 1;
+    }
+}

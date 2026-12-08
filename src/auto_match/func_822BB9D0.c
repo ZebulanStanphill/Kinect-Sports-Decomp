@@ -1,59 +1,47 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Data_822BB9D0 {
+    char pad0[0x614];
+    float f614;
+    char pad618[0x2b24 - 0x618];
+    float f2b24;
+    char pad2b28[0x2b30 - 0x2b28];
+    int f2b30;
+    char pad2b34[0x2bb8 - 0x2b34];
+    float f2bb8;
+} Data_822BB9D0;
 
-extern int fn_822BD338();
-extern int fn_822C72E0();
+typedef struct Sub_822BB9D0 {
+    char pad0[0x20];
+    char *f20;
+} Sub_822BB9D0;
 
-uint fn_822BB9D0(uint param_1)
+typedef struct Obj_822BB9D0 {
+    char pad0[0x114];
+    Sub_822BB9D0 *f114;
+    char pad118[0x238 - 0x118];
+    Data_822BB9D0 **f238;
+    char pad23c[0x410 - 0x23c];
+    int f410;
+} Obj_822BB9D0;
 
+extern unsigned char fn_822BD338(char *a, const char *name);
+extern void fn_822C72E0(char *a, const char *name);
+extern float lbl_821CC160;
+
+static __forceinline int check_822BB9D0(Obj_822BB9D0 *p, float zero)
 {
-  int iVar1;
-  double dVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  bool bVar5;
-  double dVar6;
-  
-  iVar1 = **(int **)(param_1 + 0x238);
-  dVar6 = 0.0;
-  if (*(int *)(iVar1 + 0x2b30) == 0) {
-    bVar5 = 0.0 < *(float *)(iVar1 + 0x2bb8);
-  }
-  else {
-    bVar5 = *(float *)(iVar1 + 0x614) < *(float *)(iVar1 + 0x2bb8);
-  }
-  if ((((bVar5) || (uVar3 = param_1, 0.0 < *(float *)(iVar1 + 0x2b24))) &&
-      (uVar3 = fn_822BD338((void *)(*(int *)(*(int *)(param_1 + 0x114) + 0x20) + 4),"celebrate_mild"
-                          ), (uVar3 & 0xff) == 0)) && (*(int *)(param_1 + 0x410) == 0)) {
-    uVar3 = fn_822C72E0(*(void **)(*(int *)(param_1 + 0x114) + 0x20),"celebrate_mild");
-  }
-  iVar1 = **(int **)(param_1 + 0x238);
-  dVar2 = dVar6;
-  if (*(int *)(iVar1 + 0x2b30) != 0) {
-    dVar2 = (double)*(float *)(iVar1 + 0x614);
-  }
-  if ((dVar2 < (double)*(float *)(iVar1 + 0x2bb8)) ||
-     (uVar4 = 0, dVar6 < (double)*(float *)(iVar1 + 0x2b24))) {
-    uVar4 = 1;
-  }
-  *(undefined4 *)(param_1 + 0x410) = uVar4;
-  return uVar3;
+    Data_822BB9D0 *d = *p->f238;
+    float t = d->f2b30 ? d->f614 : zero;
+    return d->f2bb8 > t || d->f2b24 > zero;
+}
+
+void fn_822BB9D0(Obj_822BB9D0 *p)
+{
+    float zero = lbl_821CC160;
+
+    if (check_822BB9D0(p, zero) &&
+        fn_822BD338(p->f114->f20 + 4, "celebrate_mild") == 0 &&
+        p->f410 == 0) {
+        fn_822C72E0(p->f114->f20, "celebrate_mild");
+    }
+    p->f410 = check_822BB9D0(p, zero);
 }

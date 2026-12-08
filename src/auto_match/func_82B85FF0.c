@@ -1,57 +1,56 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AD17B0();
-extern int fn_82B47B90();
-extern int fn_82B81A98();
+typedef struct Operand_82B85FF0 {
+    unsigned int pad0 : 4; /* 0x0 */
+    unsigned int count : 3;
+    unsigned int pad7 : 12;
+    unsigned int swizzle : 8;
+    unsigned int modifiers : 5;
+    int pad4;
+    int pad8;
+    void *node; /* 0xc */
+} Operand_82B85FF0;
 
+extern void *fn_82B47B90(void *context, Operand_82B85FF0 *a, Operand_82B85FF0 *b);
+extern Operand_82B85FF0 *fn_82AD17B0(void *context, void *value);
+extern void fn_82B81A98(void *context, void *node, unsigned int count, unsigned int modifiers,
+                        unsigned int swizzle);
 
-void fn_82B85FF0(unsigned __int64 param_1,unsigned int *param_2,unsigned __int64 param_3)
-
+static __forceinline unsigned int Combine(unsigned int modifiers, unsigned int extra)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  
-  uVar1 = *param_2;
-  if ((uVar1 & 0x18) == 0) {
-LAB_82b86028:
-    if ((uVar1 & 2) != 0) {
-      if ((param_3 & 1) != 0) goto LAB_82b86020;
+    if ((modifiers & 4) != 0 && (extra & 2) != 0) {
+        modifiers -= 4;
     }
-    if ((uVar1 & 4) != 0) {
-      bVar2 = false;
-      if ((param_3 & 1) != 0) goto LAB_82b86050;
+    if ((modifiers & extra & 4) != 0) {
+        modifiers -= 4;
+        extra -= 4;
     }
-    bVar2 = true;
-  }
-  else {
-    if ((param_3 & 0x18) == 0) goto LAB_82b86028;
-LAB_82b86020:
-    bVar2 = false;
-  }
-LAB_82b86050:
-  puVar4 = param_2;
-  if (!bVar2) {
-    uVar3 = fn_82B47B90(param_1,param_2,param_2);
-    puVar4 = (unsigned int *)fn_82AD17B0(param_1,uVar3);
-    *puVar4 = *param_2 & 0xe000000 | *puVar4 & 0xf1ffffff;
-  }
-  uVar1 = *puVar4;
-  uVar5 = (unsigned __int64)uVar1 & 0x1f;
-  if (((uVar1 & 4) != 0) && ((param_3 & 2) != 0)) {
-    uVar5 = uVar5 - 4;
-  }
-  if ((uVar5 & param_3 & 4) != 0) {
-    uVar5 = uVar5 - 4;
-    param_3 = param_3 - 4;
-  }
-  if (((uVar5 & 1) != 0) && ((param_3 & 2) != 0)) {
-    param_3 = param_3 - 2;
-  }
-  fn_82B81A98(param_1,puVar4[3],uVar1 >> 0x19 & 7,uVar5 | param_3,uVar1 >> 5 & 0xff);
-  return;
+    if ((modifiers & 1) != 0 && (extra & 2) != 0) {
+        extra -= 2;
+    }
+    return modifiers | extra;
 }
 
+static __forceinline unsigned char CanCombine(unsigned int modifiers, unsigned int extra)
+{
+    if ((modifiers & 0x18) != 0 && (extra & 0x18) != 0) {
+        return 0;
+    }
+    if ((modifiers & 2) != 0 && (extra & 1) != 0) {
+        return 0;
+    }
+    if ((modifiers & 4) != 0 && (extra & 1) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void fn_82B85FF0(void *context, Operand_82B85FF0 *operand, unsigned int extra)
+{
+    Operand_82B85FF0 *copy;
+
+    if (!CanCombine(operand->modifiers, extra)) {
+        copy = fn_82AD17B0(context, fn_82B47B90(context, operand, operand));
+        copy->count = operand->count;
+        operand = copy;
+    }
+    fn_82B81A98(context, operand->node, operand->count, Combine(operand->modifiers, extra), operand->swizzle);
+}

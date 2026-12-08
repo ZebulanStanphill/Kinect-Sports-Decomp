@@ -1,92 +1,75 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct TextureInfo_825C8418 {
+    unsigned char pad00[0x18];
+    unsigned int width;
+    unsigned int height;
+} TextureInfo_825C8418;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern int fn_82544528();
-extern int fn_8262FEC8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern void fn_8263B758();
-extern int fn_826438C0();
-extern void fn_82A93C18();
-extern void fn_82A93F08();
+typedef struct Device_825C8418 {
+    char pad00[0x20];
+    unsigned int address;
+} Device_825C8418;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Shader_825C8418 {
+    void *vertex;
+    void *pixel;
+    void *perturbation;
+    unsigned int slots[4];
+    float phase;
+    float strength;
+} Shader_825C8418;
 
-void fn_825C8418(undefined4 *param_1)
+extern const unsigned char lbl_831C02E0[];
+extern unsigned char lbl_8327009C[];
 
+extern void fn_82520158(const char *name, void *id, int flags);
+extern void *fn_8251F720(const void *id, int flags);
+extern void fn_8251FA58(void *asset);
+extern void *fn_82631830(void *asset);
+extern void *fn_82631488(void *asset);
+extern void *fn_82631BF8(const void *declaration);
+extern void fn_826438C0(void *shader, unsigned int slot, void *declaration, const unsigned int *usage,
+                        unsigned int flags);
+extern void fn_8262FEC8(void *declaration);
+extern Device_825C8418 *fn_82544528(void);
+extern void fn_8263B758(Device_825C8418 *device, int level, TextureInfo_825C8418 *info);
+extern void fn_82A93C18(unsigned int width, unsigned int height, unsigned int depth, unsigned int levels,
+                        unsigned int format, unsigned int type, unsigned int flags, unsigned int usage,
+                        unsigned int pitch, void *header, unsigned int base, unsigned int reserved);
+extern void fn_82A93F08(void *header, unsigned int base, unsigned int mip);
+
+void fn_825C8418(Shader_825C8418 *self)
 {
-  uint uVar1;
-  int iVar3;
-  undefined4 uVar4;
-  undefined8 uVar2;
-  void *pvVar5;
-  undefined4 *puVar6;
-  longlong lVar7;
-  int in_stack_ffffff38;
-  int in_stack_ffffff3c;
-  int in_stack_ffffff40;
-  int in_stack_ffffff44;
-  undefined1 auStack_60 [4];
-  undefined1 auStack_5c [4];
-  undefined4 auStack_58 [2];
-  undefined1 auStack_50 [24];
-  uint uStack_38;
-  uint uStack_34;
-  
-  fn_82520158(0xffffffff821c915c,auStack_60,0);
-  fn_82520158(0xffffffff821c9174,auStack_5c,0);
-  fn_82520158(0xffffffff821c918c,auStack_58,0);
-  iVar3 = fn_8251F720(auStack_60,0);
-  uVar4 = fn_82631830();
-  *param_1 = uVar4;
-  fn_8251FA58(iVar3);
-  iVar3 = fn_8251F720(auStack_5c,0);
-  uVar4 = fn_82631488();
-  param_1[1] = uVar4;
-  fn_8251FA58(iVar3);
-  uVar4 = fn_8251F720(auStack_58,0);
-  param_1[2] = uVar4;
-  auStack_58[0] = 8;
-  uVar2 = fn_82631BF8(0xffffffff831c02e0);
-  fn_826438C0(*param_1,0,uVar2,auStack_58,0);
-  iVar3 = fn_8262FEC8((void *)uVar2);
-  pvVar5 = (void *)fn_82544528(iVar3);
-  fn_8263B758(pvVar5,0,auStack_50);
-  uVar1 = *(uint *)((int)pvVar5 + 0x20);
-  fn_82A93C18(uStack_38,uStack_34,1,0,0x18280186,0,0,0,in_stack_ffffff38,in_stack_ffffff3c,
-              in_stack_ffffff40,in_stack_ffffff44);
-  fn_82A93F08(-0x7cd8ff64,uVar1 & 0xfffff000,0);
-  puVar6 = param_1 + 4;
-  lVar7 = 2;
-  do {
-    puVar6[-1] = 0;
-    puVar6 = puVar6 + 1;
-    *puVar6 = 0;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  param_1[7] = 0;
-  param_1[8] = 0;
-  return;
+    unsigned int ids[3];
+    __declspec(align(16)) TextureInfo_825C8418 info;
+    void *asset;
+    void *declaration;
+    Device_825C8418 *device;
+    unsigned int base;
+    unsigned int i;
+
+    fn_82520158("fxChameleonVertexShader", &ids[0], 0);
+    fn_82520158("fxChameleonPixelShader", &ids[1], 0);
+    fn_82520158("fxChameleonPerturbationTexture", &ids[2], 0);
+    asset = fn_8251F720(&ids[0], 0);
+    self->vertex = fn_82631830(asset);
+    fn_8251FA58(asset);
+    asset = fn_8251F720(&ids[1], 0);
+    self->pixel = fn_82631488(asset);
+    fn_8251FA58(asset);
+    self->perturbation = fn_8251F720(&ids[2], 0);
+    ids[2] = 8;
+    declaration = fn_82631BF8(lbl_831C02E0);
+    fn_826438C0(self->vertex, 0, declaration, &ids[2], 0);
+    fn_8262FEC8(declaration);
+    device = fn_82544528();
+    fn_8263B758(device, 0, &info);
+    base = device->address & ~0xfffu;
+    fn_82A93C18(info.width, info.height, 1, 0, 0x18280186, 0, 0, 0, info.width * 4, lbl_8327009C, 0, 0);
+    fn_82A93F08(lbl_8327009C, base, 0);
+    for (i = 0; i < 2; ++i) {
+        self->slots[i] = 0;
+        self->slots[i + 2] = 0;
+    }
+    self->phase = 0.0f;
+    self->strength = 0.0f;
 }

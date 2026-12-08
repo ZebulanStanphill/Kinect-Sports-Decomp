@@ -1,71 +1,88 @@
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82EEDD00();
-extern int fn_82EEE070();
-extern int fn_82EEE258();
-extern int fn_82F41728();
-extern int fn_82F41758();
-extern int fn_82F41920();
-extern unsigned int uStack_50;
+typedef struct Vtbl_82EEEFF8 {
+    void *pad[9];
+    int (*f24)(void *self, int code, void *obj);
+} Vtbl_82EEEFF8;
 
+typedef struct Obj_82EEEFF8 {
+    Vtbl_82EEEFF8 *vt;
+    int pad[0x1b];
+    unsigned int count; /* 0x70 */
+} Obj_82EEEFF8;
 
-__int64 fn_82EEEFF8(int *param_1)
+extern void fn_82E4FE40(void *buf);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern int fn_82EEDD00(Obj_82EEEFF8 *p, unsigned int i, void **out);
+extern int fn_82EEE070(Obj_82EEEFF8 *p, void *obj, void *buf, unsigned int size, int a, int b, int c);
+extern int fn_82EEE258(Obj_82EEEFF8 *p, void *obj);
+extern void fn_82F41728(void *obj, void *buf, unsigned int *size);
+extern void fn_82F41758(void *obj);
+extern void fn_82F41920(void *obj);
 
+int fn_82EEEFF8(Obj_82EEEFF8 *p)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned int uStack_50;
-  int aiStack_4c [19];
-  
-  uVar1 = param_1[0x1c];
-  lVar4 = 0;
-  aiStack_4c[0] = 0;
-  uStack_50 = 0;
-  uVar3 = 0;
-  if (uVar1 != 0) {
-    while (lVar4 = fn_82EEDD00(param_1,uVar3,aiStack_4c), iVar5 = aiStack_4c[0], -1 < lVar4) {
-      if (aiStack_4c[0] == 0) goto LAB_82eef1f0;
-      fn_82F41920(aiStack_4c[0]);
-      uStack_50 = 0;
-      fn_82F41728(iVar5,0,&uStack_50);
-      lVar4 = (**(int (***)())(*param_1 + 0x24))(param_1,0x20201,iVar5);
-      fn_82F41920(iVar5);
-      if ((int)lVar4 < 0) break;
-      uVar2 = fn_82E50BE8(uStack_50,0,0,0,0);
-      if (uVar2 == 0) {
-        lVar4 = -0x7ff8fff2;
-LAB_82eef1a8:
-        if ((uVar2 & 0xffffffff) != 0) {
-          fn_82E4FE40(uVar2);
-        }
-        break;
-      }
-      fn_82F41728(iVar5,uVar2,&uStack_50);
-      lVar4 = (**(int (***)())(*param_1 + 0x24))(param_1,0x20201,iVar5);
-      fn_82F41920(iVar5);
-      fn_82F41758(iVar5);
-      if ((int)lVar4 < 0) goto LAB_82eef1a8;
-      lVar4 = (**(int (***)())(*param_1 + 0x24))(param_1,0x20800,iVar5);
-      if ((int)lVar4 == -0x3ff2c172) {
-        lVar4 = 0;
-      }
-      else if ((((int)lVar4 < 0) || (lVar4 = fn_82EEE258(param_1,iVar5), lVar4 < 0)) ||
-              (lVar4 = fn_82EEE070(param_1,iVar5,uVar2,uStack_50,0,0,1), lVar4 < 0))
-      goto LAB_82eef1a8;
-      fn_82E4FE40(uVar2);
-      uVar3 = uVar3 + 1;
-      if ((unsigned __int64)uVar1 <= (uVar3 & 0xffffffff)) break;
-    }
-    iVar5 = (int)lVar4;
-    if (((iVar5 == -0x7ff8ffa9) || (iVar5 == -0x3ff2c94f)) ||
-       ((iVar5 == -0x3ff2c172 || (iVar5 == -0x3ff2c171)))) {
-LAB_82eef1f0:
-      lVar4 = -0x7fff0001;
-    }
-  }
-  return lVar4;
-}
+    unsigned int size;
+    void *obj;
+    unsigned int n = p->count;
+    int hr = 0;
+    unsigned int i;
+    void *o;
+    void *buf;
 
+    obj = 0;
+    size = 0;
+    i = 0;
+    if (n != 0) {
+        do {
+            hr = fn_82EEDD00(p, i, &obj);
+            if (hr < 0)
+                goto check;
+            o = obj;
+            if (o == 0)
+                goto fail;
+            fn_82F41920(o);
+            size = 0;
+            fn_82F41728(o, 0, &size);
+            hr = p->vt->f24(p, 0x20201, o);
+            fn_82F41920(o);
+            if (hr < 0)
+                goto check;
+            buf = fn_82E50BE8(size, 0, 0, 0, 0);
+            if (buf == 0) {
+                hr = (int)0x8007000E;
+                goto cleanup;
+            }
+            fn_82F41728(o, buf, &size);
+            hr = p->vt->f24(p, 0x20201, o);
+            fn_82F41920(o);
+            fn_82F41758(o);
+            if (hr < 0)
+                goto cleanup;
+            hr = p->vt->f24(p, 0x20800, o);
+            if (hr == (int)0xC00D3E8E) {
+                hr = 0;
+            } else {
+                if (hr < 0)
+                    goto cleanup;
+                hr = fn_82EEE258(p, o);
+                if (hr < 0)
+                    goto cleanup;
+                hr = fn_82EEE070(p, o, buf, size, 0, 0, 1);
+                if (hr < 0)
+                    goto cleanup;
+            }
+            fn_82E4FE40(buf);
+            i++;
+        } while (i < n);
+        goto check;
+cleanup:
+        if (buf != 0)
+            fn_82E4FE40(buf);
+check:
+        if (hr == (int)0x80070057 || hr == (int)0xC00D36B1 ||
+            hr == (int)0xC00D3E8E || hr == (int)0xC00D3E8F) {
+fail:
+            hr = (int)0x8000FFFF;
+        }
+    }
+    return hr;
+}

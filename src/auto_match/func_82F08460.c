@@ -1,116 +1,52 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_150;
-extern unsigned int iStack_158;
-extern unsigned int iStack_15c;
-extern unsigned int iStack_160;
-extern unsigned int iStack_164;
-extern unsigned int iStack_168;
-extern unsigned int iStack_16c;
-extern unsigned int iStack_170;
-extern unsigned int uStack_154;
+typedef union BitMask_82F08460 {
+    unsigned __int64 value;
+    unsigned int words[2];
+} BitMask_82F08460;
 
-
-void fn_82F08460(unsigned __int64 param_1,unsigned __int64 *param_2,int param_3,unsigned __int64 param_4)
-
+static __forceinline unsigned __int64 MakeMask_82F08460(int bit)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned int uVar8;
-  __int64 lVar7;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  int iStack_170;
-  int iStack_16c;
-  int iStack_168;
-  int iStack_164;
-  int iStack_160;
-  int iStack_15c;
-  int iStack_158;
-  unsigned int uStack_154;
-  unsigned int auStack_150 [84];
-  
-  uVar8 = 0;
-  iVar5 = (int)param_4;
-  if (0 < iVar5) {
-    piVar6 = (int *)(param_3 + -4);
-    uVar10 = param_4;
-    do {
-      piVar6 = piVar6 + 1;
-      auStack_150[*piVar6] = uVar8;
-      uVar8 = uVar8 + 1;
-      uVar10 = uVar10 - 1;
-    } while (uVar10 != 0);
-  }
-  lVar7 = (__int64)(iVar5 >> 2) + (unsigned __int64)(iVar5 < 0 && (param_4 & 3) != 0);
-  if (0 < lVar7) {
-    puVar4 = &uStack_154;
-    do {
-      uVar8 = puVar4[1];
-      if ((int)uVar8 < 0x20) {
-        iStack_168 = 1 << (uVar8 & 0x3f);
-        iStack_164 = 0;
-      }
-      else {
-        iStack_168 = 0;
-        iStack_164 = 1 << (uVar8 - 0x20 & 0x3f);
-      }
-      uVar8 = puVar4[2];
-      if ((int)uVar8 < 0x20) {
-        iStack_158 = 1 << (uVar8 & 0x3f);
-        uStack_154 = 0;
-      }
-      else {
-        iStack_158 = 0;
-        uStack_154 = 1 << (uVar8 - 0x20 & 0x3f);
-      }
-      uVar8 = puVar4[3];
-      if ((int)uVar8 < 0x20) {
-        iStack_170 = 1 << (uVar8 & 0x3f);
-        iStack_16c = 0;
-      }
-      else {
-        iStack_170 = 0;
-        iStack_16c = 1 << (uVar8 - 0x20 & 0x3f);
-      }
-      puVar4 = puVar4 + 4;
-      uVar8 = *puVar4;
-      if ((int)uVar8 < 0x20) {
-        iStack_160 = 1 << (uVar8 & 0x3f);
-        iStack_15c = 0;
-      }
-      else {
-        iStack_160 = 0;
-        iStack_15c = 1 << (uVar8 - 0x20 & 0x3f);
-      }
-      uVar1 = CONCAT44(iStack_168,iStack_164);
-      *param_2 = 0;
-      uVar3 = CONCAT44(iStack_158,uStack_154);
-      uVar10 = CONCAT44(iStack_170,iStack_16c);
-      uVar2 = CONCAT44(iStack_160,iStack_15c);
-      param_2[1] = uVar1;
-      param_2[2] = uVar3;
-      uVar9 = uVar2 | uVar10;
-      param_2[3] = uVar3 | uVar1;
-      param_2[4] = uVar10;
-      param_2[5] = uVar10 | uVar1;
-      param_2[6] = uVar10 | uVar3;
-      param_2[7] = uVar10 | uVar3 | uVar1;
-      param_2[8] = uVar2;
-      param_2[9] = uVar2 | uVar1;
-      param_2[10] = uVar2 | uVar3;
-      param_2[0xb] = uVar2 | uVar3 | uVar1;
-      param_2[0xc] = uVar9;
-      param_2[0xd] = uVar9 | uVar1;
-      param_2[0xe] = uVar9 | uVar3;
-      param_2[0xf] = uVar9 | uVar3 | uVar1;
-      param_2 = param_2 + 0x10;
-      lVar7 = lVar7 + -1;
-    } while (lVar7 != 0);
-  }
-  return;
+    BitMask_82F08460 mask;
+
+    if (bit < 32) {
+        mask.words[1] = 0;
+        mask.words[0] = 1 << bit;
+    } else {
+        mask.words[0] = 0;
+        mask.words[1] = 1 << (bit - 32);
+    }
+    return mask.value;
 }
 
+void fn_82F08460(void *self, unsigned __int64 *table, int *positions, int count)
+{
+    int order[64];
+    int i;
+    int *cursor = order;
+
+    for (i = 0; i < count; i++) {
+        order[positions[i]] = i;
+    }
+    for (i = 0; i < count / 4; i++) {
+        unsigned __int64 m0 = MakeMask_82F08460(*cursor++);
+        unsigned __int64 m1 = MakeMask_82F08460(*cursor++);
+        unsigned __int64 m2 = MakeMask_82F08460(*cursor++);
+        unsigned __int64 m3 = MakeMask_82F08460(*cursor++);
+
+        *table++ = 0;
+        *table++ = m0;
+        *table++ = m1;
+        *table++ = m1 | m0;
+        *table++ = m2;
+        *table++ = m2 | m0;
+        *table++ = m2 | m1;
+        *table++ = m2 | m1 | m0;
+        *table++ = m3;
+        *table++ = m3 | m0;
+        *table++ = m3 | m1;
+        *table++ = m3 | m1 | m0;
+        *table++ = m3 | m2;
+        *table++ = m3 | m2 | m0;
+        *table++ = m3 | m2 | m1;
+        *table++ = m3 | m2 | m1 | m0;
+    }
+}

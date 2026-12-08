@@ -1,84 +1,113 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_82CE5458();
-extern float lbl_8201DFEC;
+typedef struct Body_82DAC508 {
+    char pad[0x90];
+    float friction;
+    float restitution;
+} Body_82DAC508;
 
+typedef struct Counts_82DAC508 {
+    char pad[8];
+    unsigned char first;
+    unsigned char second;
+} Counts_82DAC508;
 
-int fn_82DAC508(int param_1,int param_2,int param_3,unsigned int param_4,int param_5)
+typedef struct Contact_82DAC508 {
+    char pad[0x3c];
+    Counts_82DAC508 *counts;
+    char pad40[0x18];
+    Body_82DAC508 *bodyA;
+    Body_82DAC508 *bodyB;
+} Contact_82DAC508;
 
+typedef struct Hit_82DAC508 {
+    int reserved;
+    unsigned int key;
+    int pad;
+    struct Hit_82DAC508 *parent;
+    signed char bodyOffset;
+} Hit_82DAC508;
+
+typedef struct Output_82DAC508 {
+    char pad[0xc];
+    unsigned char friction;
+    unsigned char restitution;
+    unsigned char flags;
+    char padf[6];
+    unsigned int keys[1];
+} Output_82DAC508;
+
+float __fsqrts(float);
+extern const float lbl_8201DFEC;
+extern void fn_82CE5458(unsigned char *result, const float *value);
+
+Body_82DAC508 *fn_82DAC508(Contact_82DAC508 *contact, Hit_82DAC508 *first, Hit_82DAC508 *second, int capacity,
+                           Output_82DAC508 *out)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int *puVar10;
-  int iVar11;
-  int iVar12;
-  float afStack_50;
-  
-  iVar11 = *(int *)(param_1 + 0x58);
-  iVar5 = *(int *)(param_1 + 0x5c);
-  afStack_50 = SQRT(*(float *)(iVar5 + 0x90) * *(float *)(iVar11 + 0x90));
-  fn_82CE5458(param_5 + 0xc,&afStack_50);
-  fVar3 = *(float *)(iVar5 + 0x94);
-  fVar4 = *(float *)(iVar11 + 0x94);
-  *(unsigned char *)(param_5 + 0xe) = 0;
-  *(char *)(param_5 + 0xd) = (char)(int)(SQRT(fVar3 * fVar4) * lbl_8201DFEC);
-  iVar12 = *(int *)(param_2 + 0xc);
-  iVar7 = param_2;
-  while (iVar6 = iVar12, iVar6 != 0) {
-    iVar7 = iVar6;
-    iVar12 = *(int *)(iVar6 + 0xc);
-  }
-  bVar1 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + 8);
-  iVar7 = *(char *)(iVar7 + 0x10) + iVar7;
-  bVar2 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + 9);
-  if ((unsigned int)bVar2 + (unsigned int)bVar1 != 0) {
-    iVar12 = param_3;
-    if (iVar7 == iVar11) {
-      iVar5 = iVar7;
-      iVar12 = param_2;
-      param_2 = param_3;
-    }
-    iVar7 = iVar5;
-    uVar9 = (unsigned int)bVar1;
-    if ((int)param_4 <= (int)(unsigned int)bVar1) {
-      uVar9 = param_4;
-    }
-    uVar8 = (unsigned int)bVar2;
-    if ((int)(param_4 - uVar9) <= (int)(unsigned int)bVar2) {
-      uVar8 = param_4 - uVar9;
-    }
-    iVar11 = 0;
-    if (iVar12 != 0) {
-      puVar10 = (unsigned int *)(param_5 + 0x10);
-      do {
-        if ((int)uVar9 <= iVar11) break;
-        iVar11 = iVar11 + 1;
-        puVar10 = puVar10 + 1;
-        *puVar10 = *(unsigned int *)(iVar12 + 4);
-        iVar12 = *(int *)(iVar12 + 0xc);
-      } while (iVar12 != 0);
-    }
-    iVar11 = 0;
-    if (param_2 != 0) {
-      puVar10 = (unsigned int *)((uVar9 + 5) * 4 + param_5 + -4);
-      do {
-        if ((int)uVar8 <= iVar11) {
-          return iVar7;
-        }
-        iVar11 = iVar11 + 1;
-        puVar10 = puVar10 + 1;
-        *puVar10 = *(unsigned int *)(param_2 + 4);
-        param_2 = *(int *)(param_2 + 0xc);
-      } while (param_2 != 0);
-    }
-  }
-  return iVar7;
-}
+    Body_82DAC508 *a = contact->bodyA;
+    Body_82DAC508 *b = contact->bodyB;
+    float restitutionA;
+    float restitutionB;
+    Hit_82DAC508 *root = first;
+    Body_82DAC508 *body;
+    Counts_82DAC508 *counts;
+    int firstCount;
+    int secondCount;
 
+    {
+        float friction = __fsqrts(b->friction * a->friction);
+        fn_82CE5458(&out->friction, &friction);
+    }
+    restitutionB = b->restitution;
+    restitutionA = a->restitution;
+    out->flags = 0;
+    out->restitution = (unsigned char)(int)(__fsqrts(restitutionB * restitutionA) * lbl_8201DFEC);
+    {
+        Hit_82DAC508 *parent = root->parent;
+        while (parent != 0) {
+            root = parent;
+            parent = parent->parent;
+        }
+    }
+
+    counts = contact->counts;
+    body = (Body_82DAC508 *)((char *)root + root->bodyOffset);
+    firstCount = counts->first;
+    secondCount = counts->second;
+    if (firstCount + secondCount != 0) {
+        Hit_82DAC508 *hit;
+        Hit_82DAC508 *other;
+        int i;
+        unsigned int *firstKey;
+        unsigned int *secondKey;
+        if (body == a) {
+            hit = first;
+            other = second;
+        } else {
+            body = b;
+            hit = second;
+            other = first;
+        }
+        if (firstCount >= capacity) {
+            firstCount = capacity;
+        }
+        if (secondCount >= capacity - firstCount) {
+            secondCount = capacity - firstCount;
+        }
+        firstKey = out->keys;
+        secondKey = out->keys + firstCount;
+        for (i = 0; hit != 0; hit = hit->parent) {
+            if (i >= firstCount) {
+                break;
+            }
+            ++i;
+            *firstKey++ = hit->key;
+        }
+        for (i = 0; other != 0; other = other->parent) {
+            if (i >= secondCount) {
+                break;
+            }
+            ++i;
+            *secondKey++ = other->key;
+        }
+    }
+    return body;
+}

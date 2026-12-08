@@ -1,86 +1,107 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822606B0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, __vector4, double, __vector4);
-extern unsigned int fn_822ABA88();
-extern unsigned int lbl_831C996C[];
-extern float ltcg_pool_0_0f;
+typedef struct Item_823993D0 {
+    char pad0[0x24];
+    int white; /* 0x24 */
+    int f28;   /* 0x28 */
+    char pad2c[0x1e8];
+    int f214; /* 0x214 */
+    char pad218[0x2c];
+    int f244; /* 0x244 */
+} Item_823993D0;
 
-__vector4 fn_823993D0(unsigned int r3, unsigned int r4)
+typedef struct Entry_823993D0 {
+    char pad0[0x10];
+    int f10; /* 0x10 */
+} Entry_823993D0;
+
+typedef struct Player_823993D0 {
+    Entry_823993D0 **items; /* 0x0 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} Player_823993D0;
+
+typedef struct PlayerList_823993D0 {
+    Player_823993D0 **players;
+} PlayerList_823993D0;
+
+typedef struct Match_823993D0 Match_823993D0;
+
+typedef struct MatchVtbl_823993D0 {
+    char pad0[0x3c];
+    int (*f3c)(Match_823993D0 *self);
+    char pad40[0x3c];
+    int (*currentPlayer)(Match_823993D0 *self); /* 0x7c */
+    int (*f80)(Match_823993D0 *self);           /* 0x80 */
+} MatchVtbl_823993D0;
+
+struct Match_823993D0 {
+    MatchVtbl_823993D0 *vt;
+};
+
+typedef struct Game_823993D0 {
+    char pad0[0x8];
+    PlayerList_823993D0 *list; /* 0x8 */
+    char padc[0x16c];
+    int state; /* 0x178 */
+    char pad17c[0x164];
+    Match_823993D0 *match; /* 0x2e0 */
+} Game_823993D0;
+
+typedef struct Shot_823993D0 {
+    char pad0[0x10];
+    __vector4 v10; /* 0x10 */
+    char pad20[0x248];
+    float spin;  /* 0x268 */
+    float speed; /* 0x26c */
+    char pad270[0x20];
+    __vector4 v290; /* 0x290 */
+} Shot_823993D0;
+
+extern Item_823993D0 *fn_822ABA88(Entry_823993D0 *item, int flags);
+extern void fn_822606B0(int matchCounter, int shotCounter, int c, int d, int white, int f, int g,
+                        const char *spin, double speed, __vector4 a, __vector4 b);
+extern int lbl_831C996C;
+double fabs(double x);
+
+void fn_823993D0(Game_823993D0 *self, Shot_823993D0 *shot)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v126, v127;
-    unsigned int ctr = 0;
+    Player_823993D0 *player;
+    Entry_823993D0 *entry;
+    Item_823993D0 *item;
+    const char *spin;
+    int flags;
+    int index;
+    int matchCounter;
+    float speed;
+    int white;
+    int f214;
+    int f28;
+    int f10;
+    int f244;
 
-    *(double *)((stack + (-72))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (376))));
-    r30 = r3;
-    r31 = r4;
-    if (((r11) == (2))) goto L_82399514;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (736))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (124))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (736))));
-    r10 = (r3 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r3 = r11;
-    r8 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)((r9)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (128))));
-    r29 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r4 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (r11 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = r8;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r31) + (616))));
-    r11 = r3;
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f0) <= (f13))) goto L_82399488;
-    goto L_82399498;
-L_82399488:
-    if (((f0) >= (f13))) goto L_82399498;
-L_82399498:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (736))));
-    r10 = 656;
-    r7 = 16;
-    f31 = (double)(*(const float *)(((char *)(r31) + (620))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r6 = (unsigned int)&lbl_831C996C;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (532))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r5 = r9 + (-1);
-    r4 = (unsigned int)(*(const unsigned int *)((r3)));
-    v127 = *(const __vector4 *)(((const char *)(r31) + (656)));
-    v126 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (580))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (16))));
-    r30 = (unsigned int)(*(const unsigned int *)((&lbl_831C996C)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    v1 = v126;
-    r4 = r3;
-    v2 = v127;
-    r3 = r30;
-    r5 = r26;
-    f1 = (f31 < 0.0 ? -f31 : f31);
-    r6 = r27;
-    r7 = r25;
-    r8 = r28;
-    r9 = r31;
-    r10 = r29;
-    fn_822606B0(r3, r4, r5, r6, r7, r8, r9, r10, v1, f1, v2);
-L_82399514:
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return v1;
+    if (self->state != 2) {
+        index = self->match->vt->currentPlayer(self->match);
+        player = self->list->players[index];
+        flags = self->match->vt->f80(self->match);
+        entry = player->items[player->current];
+        item = fn_822ABA88(entry, flags);
+        spin = "Normal";
+        if (shot->spin > 0.0f) {
+            spin = "TopSpin";
+        } else if (shot->spin < 0.0f) {
+            spin = "BackSpin";
+        }
+        speed = shot->speed;
+        white = item->white;
+        f214 = item->f214;
+        f28 = item->f28;
+        f10 = entry->f10;
+        f244 = item->f244;
+        matchCounter = lbl_831C996C;
+        fn_822606B0(matchCounter, self->match->vt->f3c(self->match), f10, f28, white != 0, f214, f244, spin,
+                    fabs(speed), shot->v10, shot->v290);
+    }
 }

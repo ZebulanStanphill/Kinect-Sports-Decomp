@@ -1,50 +1,66 @@
-extern unsigned int *auStack_30;
-extern int fn_82A49B60();
-extern int fn_82A77548();
-extern int fn_82A77D58();
-extern int fn_82A77FA8();
-extern int fn_82A77E00();
-
-
-unsigned __int64 fn_82A78740(int param_1,unsigned __int64 param_2)
-
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Owner_82A78740 { char pad[0x214]; unsigned f214; } Owner_82A78740;
+typedef struct Obj_82A78740 { int a; Owner_82A78740 *owner; char pad1[0x70]; int f78; char pad2[0x3c]; unsigned fb8; unsigned fbc; unsigned fc0; } Obj_82A78740;
+extern void fn_82A49B60(unsigned, unsigned, int);
+extern void fn_82A77548(Obj_82A78740 *);
+extern void fn_82A77D58(Obj_82A78740 *);
+extern unsigned fn_82A77FA8(Obj_82A78740 *, unsigned, unsigned *);
+extern unsigned fn_82A77E00(Obj_82A78740 *, unsigned, unsigned *);
+unsigned fn_82A78740(Obj_82A78740 *o, unsigned n)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int auStack_30;
-
-  uVar3 = 0;
-  auStack_30 = 0;
-  uVar2 = 0;
-  if ((param_2 & 0xffffffff) == 0) {
-    uVar2 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 4) + 0x214);
-  }
-  else {
+  unsigned total = 0;
+  unsigned tmp = 0;
+  unsigned first = 0;
+  if (n == 0) {
+    first = o->owner->f214;
+  } else {
     do {
-      if ((*(int *)(param_1 + 0xb8) == 0) && (fn_82A77D58(param_1), *(int *)(param_1 + 0xb8) == 0)
-         ) {
-        if ((uVar3 & 0xffffffff) == 0) {
-          uVar2 = (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 4) + 0x214);
-          uVar3 = uVar2;
+      unsigned r;
+      if (o->fb8 == 0) {
+        fn_82A77D58(o);
+        if (o->fb8 == 0) {
+          if (total == 0) {
+            total = o->owner->f214;
+            first = total;
+          }
+          fn_82A49B60(total, n, o->f78);
+          break;
         }
-        fn_82A49B60(uVar3,param_2,*(unsigned int *)(param_1 + 0x78));
-        break;
       }
-      if (*(int *)(param_1 + 0xc0) == 0) {
-        lVar1 = fn_82A77FA8(param_1,param_2,&auStack_30);
-      }
-      else {
-        lVar1 = fn_82A77E00();
-      }
-      if (uVar2 == 0) {
-        uVar2 = (unsigned __int64)auStack_30;
-      }
-      uVar3 = lVar1 + (unsigned __int64)auStack_30;
-      param_2 = param_2 - lVar1;
-      auStack_30 = (unsigned int)uVar3;
-    } while (param_2 != 0);
+      if (o->fc0 != 0) r = fn_82A77FA8(o, n, &tmp);
+      else r = fn_82A77E00(o, n, &tmp);
+      if (first == 0) first = tmp;
+      total = r + tmp;
+      n -= r;
+      tmp = total;
+    } while (n != 0);
   }
-  fn_82A77548(param_1);
-  return uVar2;
+  fn_82A77548(o);
+  return first;
 }

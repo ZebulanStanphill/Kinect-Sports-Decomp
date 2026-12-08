@@ -1,50 +1,59 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82D33BC0();
-extern int fn_82D33E78();
+typedef struct Pair_82D34CD0 {
+    __vector4 first;  /* 0x0 */
+    __vector4 second; /* 0x10 */
+} Pair_82D34CD0;
 
-void fn_82D34CD0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Entry_82D34CD0 {
+    Pair_82D34CD0 value; /* 0x0 */
+    int field20;         /* 0x20 */
+    int field24;         /* 0x24 */
+    unsigned int link;   /* 0x28 */
+    int field2C;         /* 0x2c */
+} Entry_82D34CD0;
+
+typedef struct Heap_82D34CD0 {
+    char pad0[0x14];
+    unsigned int last;       /* 0x14 */
+    int field18;             /* 0x18 */
+    Entry_82D34CD0 *entries; /* 0x1c */
+} Heap_82D34CD0;
+
+typedef struct Removed_82D34CD0 {
+    unsigned int index;
+    int data[3];
+} Removed_82D34CD0;
+
+extern void fn_82D33E78(Heap_82D34CD0 *self, unsigned int index, Removed_82D34CD0 *out);
+extern void fn_82D33BC0(Heap_82D34CD0 *self, unsigned int last, unsigned int index, unsigned int removed);
+
+static __forceinline void SetPair(Pair_82D34CD0 *dst, const Pair_82D34CD0 *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v13;
+    dst->second = src->second;
+    dst->first = src->first;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r30 = r3;
-    r31 = r4;
-    r29 = r5;
-    if (((r11) != (r4))) goto L_82D34D24;
-    r10 = (r4 << 1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r11 = 16;
-    r10 = r4 + r10;
-    r10 = (r10 << 4);
-    r10 = r10 + r9;
-    v0 = *(const __vector4 *)(((const char *)(r5) + (16)));
-    *(__vector4 *)(((const char *)(r10) + (16))) = v0;
-    v13 = *(const __vector4 *)(r5);
-    *(__vector4 *)(r10) = v13;
-    return;
-L_82D34D24:
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_82D33E78(r3, r4, r5);
-    r10 = (r31 << 1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = 16;
-    r10 = r31 + r10;
-    v13 = *(const __vector4 *)(r29);
-    r5 = r31;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = (r10 << 4);
-    r3 = r30;
-    r10 = r10 + r9;
-    v0 = *(const __vector4 *)(((const char *)(r29) + (16)));
-    *(__vector4 *)(r10) = v13;
-    *(__vector4 *)(((const char *)(r10) + (16))) = v0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r3 = (unsigned int)fn_82D33BC0(r3, r4, r5);
-    return;
+static __forceinline void CopyPair(Pair_82D34CD0 *dst, const Pair_82D34CD0 *src)
+{
+    __vector4 first = src->first;
+    __vector4 second = src->second;
+
+    dst->first = first;
+    dst->second = second;
+}
+
+void fn_82D34CD0(Heap_82D34CD0 *self, unsigned int index, Pair_82D34CD0 *value)
+{
+    Removed_82D34CD0 removed;
+
+    if (self->last == index) {
+        SetPair(&self->entries[index].value, value);
+    } else {
+        fn_82D33E78(self, index, &removed);
+        CopyPair(&self->entries[index].value, value);
+        fn_82D33BC0(self, self->last, index, removed.index);
+    }
 }

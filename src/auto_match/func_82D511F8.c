@@ -1,58 +1,55 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_821CA820[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
 
-__vector4 fn_82D511F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+extern const __vector4 lbl_821CA820;   /* 0x7fffffff x4: abs mask */
+extern const __vector4 lbl_8209AB20;   /* 0x80000000 x4: sign mask */
+
+typedef struct Transform_82D511F8 {
+    __vector4 col[3];
+    __vector4 translation;
+} Transform_82D511F8;
+
+typedef struct Aabb_82D511F8 {
+    __vector4 min;
+    __vector4 max;
+} Aabb_82D511F8;
+
+typedef struct Shape_82D511F8 Shape_82D511F8;
+
+typedef struct ShapeVtbl_82D511F8 {
+    void *slots[12];
+    void (*setAabb)(Shape_82D511F8 *self, const Aabb_82D511F8 *aabb, void *arg);   // 0x30
+} ShapeVtbl_82D511F8;
+
+struct Shape_82D511F8 {
+    const ShapeVtbl_82D511F8 *vt;
+};
+
+void fn_82D511F8(Shape_82D511F8 *self, const Transform_82D511F8 *t, const __vector4 *halfExtents,
+                 float tolerance, void *arg)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
+    __vector4 he = *halfExtents;
+    __vector4 tmp;
+    __vector4 x, y, z, tol, ext;
+    Aabb_82D511F8 aabb;
 
-    r11 = 32;
-    v0 = *(const __vector4 *)(r5);
-    r10 = 16;
-    v13 = __vspltw(v0, 0x2);
-    v12 = __vspltw(v0, 0x1);
-    v11 = *(const __vector4 *)(r4);
-    v10 = __vspltw(v0, 0x0);
-    r9 = (unsigned int)&lbl_821CA820;
-    r8 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (80))) = (float)(f1);
-    v9 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    r5 = (unsigned int)&lbl_821CA820;
-    v8 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    v7 = __vmulfp(v13, v9);
-    v6 = __vmulfp(v12, v8);
-    r11 = (unsigned int)&lbl_8209AB20;
-    v5 = __vmulfp(v10, v11);
-    r10 = 48;
-    v4 = *(const __vector4 *)(r8);
-    v3 = __vspltw(v4, 0x0);
-    v0 = *(const __vector4 *)(r5);
-    r9 = (unsigned int)&lbl_8209AB20;
-    v1 = __vand(v7, v0);
-    v2 = *(const __vector4 *)(((const char *)(r4) + (48)));
-    v31 = __vand(v6, v0);
-    r8 = ((unsigned int)stack) + (96);
-    v30 = __vand(v5, v0);
-    r11 = ((unsigned int)stack) + (80);
-    r6 = (unsigned int)(*(const unsigned int *)((r3)));
-    r5 = r7;
-    v29 = __vaddfp(v1, v3);
-    v13 = *(const __vector4 *)(r9);
-    r4 = ((unsigned int)stack) + (80);
-    v28 = __vaddfp(v30, v31);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (48))));
-    ctr = r6;
-    v27 = __vaddfp(v28, v29);
-    v26 = __vxor(v27, v13);
-    v25 = __vaddfp(v27, v2);
-    v24 = __vaddfp(v26, v2);
-    *(__vector4 *)(r8) = v25;
-    *(__vector4 *)(r11) = v24;
-    r3 = ((unsigned int (*)())ctr)();
-    return v1;
+    z = __vmulfp(__vspltw(he, 2), t->col[2]);
+    y = __vmulfp(__vspltw(he, 1), t->col[1]);
+    x = __vmulfp(__vspltw(he, 0), t->col[0]);
+    tmp.vector4_f32[0] = tolerance;
+    tol = __vspltw(tmp, 0);
+    z = __vand(z, lbl_821CA820);
+    y = __vand(y, lbl_821CA820);
+    x = __vand(x, lbl_821CA820);
+    ext = __vaddfp(__vaddfp(x, y), __vaddfp(z, tol));
+    aabb.max = __vaddfp(ext, t->translation);
+    aabb.min = __vaddfp(__vxor(ext, lbl_8209AB20), t->translation);
+    self->vt->setAabb(self, &aabb, arg);
 }

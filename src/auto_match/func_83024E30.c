@@ -1,78 +1,79 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float values[4];
+} Vector_83015740;
 
-extern int fn_83015740();
-extern float fn_8301E4B8();
-extern float fn_830251B0();
-extern float fn_830251D0();
-extern unsigned int lbl_83264300[];
+Vector_83015740 __lvlx(const void *, int);
+Vector_83015740 __vspltw(Vector_83015740, unsigned int);
 
-double fn_83024E30(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+static __forceinline Vector_83015740 Replicate_83015740(float value)
 {
-    __declspec(align(16)) unsigned char stack[144];
-    unsigned int r8, r9, r10, r11, r29, r30, r31;
-    double f0, f1, f13;
-    __vector4 v63;
-    unsigned int ctr;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (116))));
-    r31 = r3;
-    if (((r11) == (1))) goto L_83024F14;
-    r30 = r3 + (112);
-    r3 = r30;
-    f1 = fn_830251B0(r3);
-    *(float *)(((char *)(r31) + (20))) = (float)(f1);
-    r29 = r31 + (4);
-    f1 = fn_8301E4B8(f1);
-    *(float *)(((char *)(r31) + (4))) = (float)(f1);
-    r3 = r30;
-    f1 = fn_830251D0(r3);
-    *(float *)(((char *)(r31) + (24))) = (float)(f1);
-    f1 = fn_8301E4B8(f1);
-    *(float *)(((char *)(r31) + (16))) = (float)(f1);
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    f0 = f1;
-    *(float *)(((char *)(r31) + (8))) = (float)(f13);
-    *(float *)(((char *)(r31) + (12))) = (float)(f1);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (364))));
-    if (((r5) == (0))) goto L_83024ED8;
-    r11 = (unsigned int)&lbl_83264300;
-    r3 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)((&lbl_83264300)));
-    r3 = (unsigned int)fn_83015740(r3, r4, r5);
-    r9 = 6;
-    r10 = r31 + (332);
-    r11 = r3 + (-4);
-    ctr = r9;
-L_83024EB8:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_83024EB8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (368))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (368))) = (unsigned int)(r11);
-    return f1;
-L_83024ED8:
-    r8 = ((unsigned int)stack) + (80);
-    r6 = ((unsigned int)stack) + (96);
-    r9 = 6;
-    r11 = ((unsigned int)stack) + (76);
-    r10 = r31 + (332);
-    v63 = __lvlx((const void *)(r7), (int)(0));
-    v63 = __vspltw(v63, 0x0);
-    ctr = r9;
-    *(__vector4 *)(r6) = v63;
-    *(__vector4 *)(r8) = v63;
-L_83024F08:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_83024F08;
-L_83024F14:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (368))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (368))) = (unsigned int)(r11);
-    return f1;
+typedef struct Value_83015740 {
+    float values[6];
+} Value_83015740;
+
+typedef struct Ref_83024E30 {
+    void *obj;
+} Ref_83024E30;
+
+typedef struct Gains_83024E30 {
+    float startLinear; /* 0x0 */
+    float currentA;    /* 0x4 */
+    float currentB;    /* 0x8 */
+    float endLinear;   /* 0xc */
+} Gains_83024E30;
+
+typedef struct Voice_83024E30 {
+    int pad0;
+    Gains_83024E30 gains; /* 0x4 */
+    float startDecibels;  /* 0x14 */
+    float endDecibels;    /* 0x18 */
+    char pad1c[0x54];
+    Ref_83024E30 source; /* 0x70 */
+    int state;           /* 0x74 */
+    char pad78[0xd8];
+    Value_83015740 mix; /* 0x150 */
+    int pad168;
+    unsigned int mixKey; /* 0x16c */
+    int version;         /* 0x170 */
+} Voice_83024E30;
+
+extern void *lbl_83264300;
+extern float fn_830251B0(Ref_83024E30 *source);
+extern float fn_830251D0(Ref_83024E30 *source);
+extern float fn_8301E4B8(float decibels);
+extern Value_83015740 *fn_83015740(Value_83015740 *out, void *table, unsigned int key);
+
+void fn_83024E30(Voice_83024E30 *voice)
+{
+    if (voice->state != 1) {
+        Gains_83024E30 *gains;
+        float decibels;
+
+        decibels = fn_830251B0(&voice->source);
+        voice->startDecibels = decibels;
+        gains = &voice->gains;
+        gains->startLinear = fn_8301E4B8(decibels);
+        decibels = fn_830251D0(&voice->source);
+        voice->endDecibels = decibels;
+        gains->endLinear = fn_8301E4B8(decibels);
+        gains->currentA = gains->startLinear;
+        gains->currentB = gains->endLinear;
+        if (voice->mixKey != 0) {
+            Value_83015740 value;
+
+            voice->mix = *fn_83015740(&value, lbl_83264300, voice->mixKey);
+        } else {
+            union {
+                Value_83015740 value;
+                Vector_83015740 vectors[2];
+            } one;
+
+            one.vectors[0] = one.vectors[1] = Replicate_83015740(1.0f);
+            voice->mix = one.value;
+        }
+    }
+    voice->version++;
 }

@@ -1,58 +1,72 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82B1A538();
-extern unsigned int iStack_38;
-extern unsigned int iStack_40;
-extern unsigned int iStack_48;
-extern unsigned int iStack_50;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_4c;
+typedef unsigned int uint;
 
+struct Node_82B24030 {
+  int f0;
+  int f4;
+  uint count;
+};
 
-unsigned char fn_82B24030(unsigned __int64 param_1,int param_2,int param_3,int *param_4)
+struct Iter_82B24030 {
+  int owner;
+  uint node;
+  uint idx;
+};
 
+struct Elem_82B24030 {
+  uint a;
+  int b;
+  uint c;
+};
+
+struct Elem_82B24030 *fn_82B1A538(struct Iter_82B24030 *it);
+
+static __forceinline unsigned char IsEnd_82B24030(uint node, uint idx)
 {
-  bool bVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int uVar5;
-  struct { int first; unsigned int second; } stack_pair_50;
-
-  int iStack_48;
-  int iStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  
-  iStack_48 = 0;
-  iStack_38 = 0;
-  uStack_3c = -(unsigned int)((*(unsigned int *)(param_2 + 4) & 1) == 0) & *(unsigned int *)(param_2 + 4);
-  stack_pair_50.second = -(unsigned int)((*(unsigned int *)(param_3 + 4) & 1) == 0) & *(unsigned int *)(param_3 + 4);
-  uVar5 = uStack_3c;
-  iVar4 = 0;
-  stack_pair_50.first = param_3;
-  iStack_40 = param_2;
-  do {
-    do {
-      if ((stack_pair_50.second == 0) || (bVar1 = false, iStack_48 == *(int *)(stack_pair_50.second + 8))) {
-        bVar1 = true;
-      }
-      if (bVar1) {
-        if ((uVar5 != 0) && (iVar4 != *(int *)(uVar5 + 8))) {
-          return 0;
-        }
-        return 1;
-      }
-      piVar2 = (int *)fn_82B1A538(&stack_pair_50.first);
-    } while ((((param_4 != (int *)0x0) && (*piVar2 == *param_4)) && (piVar2[1] == param_4[1])) &&
-            (piVar2[2] == param_4[2]));
-    if ((uVar5 == 0) || (bVar1 = false, iVar4 == *(int *)(uVar5 + 8))) {
-      bVar1 = true;
-    }
-  } while (((!bVar1) && (piVar3 = (int *)fn_82B1A538(&iStack_40), *piVar3 == *piVar2)) &&
-          ((piVar3[1] == piVar2[1] && (uVar5 = uStack_3c, iVar4 = iStack_38, piVar3[2] == piVar2[2])
-           )));
+  if (node == 0 || idx == ((struct Node_82B24030 *)node)->count) {
+    return 1;
+  }
   return 0;
 }
 
+unsigned char fn_82B24030(int param_1, int param_2, int param_3,
+                          struct Elem_82B24030 *param_4)
+{
+  struct Iter_82B24030 it3;
+  struct Iter_82B24030 it2;
+  struct Elem_82B24030 *e;
+  struct Elem_82B24030 *e2;
+  uint n2;
+  uint n3;
+  uint node2;
+  uint idx2;
+
+  n2 = *(uint *)(param_2 + 4);
+  n3 = *(uint *)(param_3 + 4);
+  it3.idx = 0;
+  idx2 = 0;
+  it2.idx = idx2;
+  it2.owner = param_2;
+  it3.owner = param_3;
+  node2 = (n2 & 1) == 0 ? n2 : 0;
+  it2.node = node2;
+  it3.node = (n3 & 1) == 0 ? n3 : 0;
+  for (;;) {
+    if (IsEnd_82B24030(it3.node, it3.idx)) {
+      return IsEnd_82B24030(node2, idx2) != 0;
+    }
+    e = fn_82B1A538(&it3);
+    if (param_4 != 0 && e->a == param_4->a && e->b == param_4->b &&
+        e->c == param_4->c) {
+      continue;
+    }
+    if (IsEnd_82B24030(node2, idx2)) {
+      return 0;
+    }
+    e2 = fn_82B1A538(&it2);
+    if (e2->a != e->a || e2->b != e->b || e2->c != e->c) {
+      return 0;
+    }
+    idx2 = it2.idx;
+    node2 = it2.node;
+  }
+}

@@ -1,82 +1,98 @@
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern int fn_8277DB10();
-extern int fn_8277F4F0();
-extern int fn_8277FB80();
-extern int fn_8277FDC0();
-extern int fn_8277FF98();
+typedef struct {
+    int index;
+    float y;
+} Edge_827804A8;
 
+typedef struct {
+    unsigned char pad0[0x110];
+    Edge_827804A8 **edges; /* 0x110 */
+    unsigned char pad1[0x5c];
+    Edge_827804A8 **active; /* 0x170 */
+} Raster_827804A8;
 
-void fn_827804A8(int param_1,int param_2,float *param_3)
+typedef struct {
+    unsigned int flags;
+    int index; /* 0x04 */
+    unsigned char pad[0x0c];
+    unsigned int pending; /* 0x14 */
+} Path_827804A8;
 
+typedef struct {
+    unsigned int flags;
+    Path_827804A8 *path; /* 0x04 */
+} Cursor_827804A8;
+
+typedef struct {
+    float y;
+    unsigned int reserved;
+    int right; /* 0x08 */
+    int left;  /* 0x0c */
+    unsigned int flags;
+    unsigned int done; /* 0x14 */
+} Scan_827804A8;
+
+extern void fn_8277DB10(Raster_827804A8 *, Path_827804A8 *);
+extern void fn_8277F4F0(Raster_827804A8 *, Path_827804A8 *, int);
+extern void fn_8277FF98(Raster_827804A8 *, Cursor_827804A8 *, Scan_827804A8 *);
+extern void fn_8277FB80(Raster_827804A8 *, Cursor_827804A8 *, Scan_827804A8 *, int);
+extern void fn_8277FDC0(Raster_827804A8 *, Cursor_827804A8 *, Scan_827804A8 *, int);
+
+static __forceinline int ActiveEdge(Raster_827804A8 *self, const Cursor_827804A8 *cursor)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  float fVar5;
-  
-  if ((param_2 == 0) || (*(int *)(param_2 + 4) == 0)) goto LAB_8278061c;
-  uVar1 = *(unsigned int *)(*(int *)(param_2 + 4) + 4);
-  uVar3 = 0xffffffffffffffff;
-  if (uVar1 == 0xffffffff) {
-    uVar4 = 0xffffffffffffffff;
-  }
-  else {
-    uVar4 = (unsigned __int64)
-            *(unsigned int *)(*(int *)((uVar1 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x170)) +
-                     (uVar1 & 0x3ff) * 8);
-  }
-  uVar2 = 0;
-  param_3[2] = -(_seed_nan);
-  param_3[3] = -(_seed_nan);
-  do {
-    fVar5 = (float)uVar4;
-    if ((fVar5 == -(_seed_nan)) ||
-       (*(float *)(*(int *)(((unsigned int)(uVar4 >> 8) & 0xbffffc) + *(int *)(param_1 + 0x110)) +
-                   ((unsigned int)((uVar4 & 0xbfffffff) << 3) & 0x1ff8) + 4) < *param_3)) break;
-    if ((uVar4 & 0x40000000) == 0) {
-      param_3[3] = fVar5;
-    }
-    else {
-      param_3[2] = (float)((unsigned int)fVar5 & 0xbfffffff);
-    }
-    fn_8277DB10(param_1,*(unsigned int *)(param_2 + 4));
-    uVar1 = *(unsigned int *)(*(int *)(param_2 + 4) + 4);
-    uVar4 = uVar3;
-    if (uVar1 != 0xffffffff) {
-      uVar4 = (unsigned __int64)
-              *(unsigned int *)(*(int *)((uVar1 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x170)) +
-                       (uVar1 & 0x3ff) * 8);
-    }
-    uVar2 = uVar2 + 1;
-  } while ((uVar2 & 0xffffffff) < 2);
-  if (*(int *)(*(int *)(param_2 + 4) + 0x14) != 0) {
-    fn_8277FF98(param_1,param_2,param_3);
-    return;
-  }
-  if ((int)uVar4 == -1) {
-    fVar5 = param_3[3];
-    if (fVar5 == -(_seed_nan)) {
-      fVar5 = param_3[2];
-      if (fVar5 == -(_seed_nan)) goto LAB_827805f4;
-      param_3[2] = (float)uVar3;
-    }
-    else {
-      param_3[3] = (float)uVar3;
-    }
-    uVar4 = (unsigned __int64)(unsigned int)fVar5;
-    fn_8277F4F0(param_1,*(unsigned int *)(param_2 + 4));
-  }
-LAB_827805f4:
-  if ((uVar4 & 0x40000000) == 0) {
-    fn_8277FDC0(param_1,param_2,param_3,uVar4);
-  }
-  else {
-    fn_8277FB80();
-  }
-LAB_8278061c:
-  param_3[5] = 0.0;
-  return;
+    int index = cursor->path->index;
+
+    if (index != -1)
+        return self->active[(unsigned int)index >> 10][index & 0x3ff].index;
+    return -1;
 }
 
+void fn_827804A8(Raster_827804A8 *self, Cursor_827804A8 *cursor, Scan_827804A8 *scan)
+{
+    int edge;
+    unsigned int i;
+    int index;
+
+    if (cursor != 0 && cursor->path != 0) {
+        edge = ActiveEdge(self, cursor);
+        scan->right = -1;
+        scan->left = -1;
+        i = 0;
+        do {
+            if (edge == -1)
+                break;
+            index = edge & ~0x40000000;
+            if (self->edges[(unsigned int)index >> 10][index & 0x3ff].y < scan->y)
+                break;
+            if (edge & 0x40000000)
+                scan->right = index;
+            else
+                scan->left = edge;
+            fn_8277DB10(self, cursor->path);
+            edge = ActiveEdge(self, cursor);
+            ++i;
+        } while (i < 2);
+        if (cursor->path->pending != 0) {
+            fn_8277FF98(self, cursor, scan);
+            return;
+        }
+        if (edge == -1) {
+            int saved = scan->left;
+            if (saved != -1) {
+                scan->left = -1;
+            } else {
+                saved = scan->right;
+                if (saved == -1)
+                    goto setup;
+                scan->right = -1;
+            }
+            edge = saved;
+            fn_8277F4F0(self, cursor->path, saved);
+        }
+    setup:
+        if ((edge & 0x40000000) != 0)
+            fn_8277FB80(self, cursor, scan, edge & ~0x40000000);
+        else
+            fn_8277FDC0(self, cursor, scan, edge);
+    }
+    scan->done = 0;
+}

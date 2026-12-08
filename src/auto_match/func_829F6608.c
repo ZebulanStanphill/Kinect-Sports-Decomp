@@ -1,129 +1,129 @@
-#include "xdk/vectorintrinsics.h"
+// Builds the 80x60 grid of depth points: every 8th pixel of every 8th row is unprojected into a
+// camera-space point (scaled), and flagged by its distance to the floor plane when one is known.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82A0D760();
-extern float lbl_82010E78;
-extern float lbl_8201546C;
-extern float lbl_82057270;
-extern float lbl_8207A320;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vcmpeqfpR(__vector4 a, __vector4 b, unsigned int *cr);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_829F6608(unsigned int r3)
+typedef struct DepthPoint_829F6608 {
+    float x, y, z;
+    unsigned short state;       /* 0x0c */
+    unsigned short flags;       /* 0x0e */
+} DepthPoint_829F6608;
+
+typedef struct DepthGrid_829F6608 {
+    unsigned short *depth;              /* 0x00 */
+    char pad4[0xc];
+    DepthPoint_829F6608 points[60][80]; /* 0x10 */
+    int hasFloor;                       /* 0x12c10 */
+    char pad12c14[0xc];
+    __vector4 floor;                    /* 0x12c20 */
+} DepthGrid_829F6608;
+
+extern const float lbl_8207A320;
+extern const float lbl_82057270;
+extern const float lbl_82010E78;
+extern const float lbl_8201546C;
+
+void fn_82A0D760(DepthPoint_829F6608 *point);
+
+static __forceinline int Vector3NotEqual(__vector4 a, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f9, f10, f11, f12, f13, f30, f31;
-    __vector4 v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int cr6;
+    unsigned int cr;
+    __vcmpeqfpR(__vpermwi(a, 24), __vpermwi(b, 24), &cr);
+    return (cr & 0x80) != 0x80;
+}
 
-    *(double *)((stack + (-128))) = (double)(f30);
-    *(double *)((stack + (-120))) = (double)(f31);
-    r21 = r3 + (65536);
-    v63 = __vspltisw(0x0);
-    r24 = (unsigned int)(*(const unsigned int *)((r3)));
-    r20 = 0;
-    r21 = r21 + (11296);
-    r31 = r3 + (16);
-    v62 = __vpermwi(v63, 24);
-    v61 = *(const __vector4 *)(r21);
-    v60 = __vpermwi(v61, 24);
-    v59 = __vcmpeqfpR(v60, v62, &cr6);
-    r25 = r3 + (65536);
-    r10 = (~(r11 | r11));
-    r25 = r25 + (11280);
-    r9 = ((r10 >> 7) & 0x00000001u);
-    r7 = (unsigned int)&lbl_8201546C;
-    r11 = (unsigned int)&lbl_8207A320;
-    *(unsigned int *)((r25)) = (unsigned int)(r9);
-    r10 = (unsigned int)&lbl_82010E78;
-    r9 = (unsigned int)&lbl_82057270;
-    r29 = r20;
-    f31 = (double)(*(const float *)((&lbl_8201546C)));
-    r19 = 264;
-    r22 = 8;
-    r23 = 1;
-    r28 = (unsigned int)&lbl_8207A320;
-    r27 = (unsigned int)&lbl_82010E78;
-    r26 = (unsigned int)&lbl_82057270;
-L_829F6694:
-    r30 = r20;
-L_829F6698:
-    r3 = r31;
-    r3 = (unsigned int)fn_82A0D760(r3);
-    r11 = (unsigned int)(*(const unsigned short *)((r24)));
-    if (((r11) == (0))) goto L_829F67A4;
-    r10 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r9 = ((unsigned int)stack) + (80);
-    v58 = __lvlx((const void *)(r28), (int)(0));
-    r8 = r30 + (4);
-    v57 = __lvlx((const void *)(r26), (int)(0));
-    r7 = r29 + (4);
-    v56 = __lvlx((const void *)(r27), (int)(0));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r8);
-    r6 = ((unsigned int)stack) + (84);
-    v55 = __lvlx((const void *)(r10), (int)(0));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r7);
-    v54 = __lvlx((const void *)(r9), (int)(0));
-    r11 = r31 + (4);
-    r10 = r31 + (8);
-    v53 = __lvlx((const void *)(r6), (int)(0));
-    v52 = __vcfsx(v53, 0x0);
-    v51 = __vcfsx(v55, 0x0);
-    v50 = __vspltw(v52, 0x0);
-    v49 = __vcfsx(v54, 0x0);
-    v48 = __vmulfp(v58, v52);
-    v47 = __vsubfp(v51, v57);
-    v46 = __vsubfp(v56, v49);
-    v45 = __vmulfp(v47, v48);
-    v44 = __vmulfp(v46, v48);
-    v43 = __vspltw(v45, 0x0);
-    v42 = __vspltw(v44, 0x0);
-    __stvewx(v43, (void *)(r31), (int)(0));
-    __stvewx(v42, (void *)(r11), (int)(0));
-    __stvewx(v50, (void *)(r10), (int)(0));
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (8))));
-    f0 = (double)(*(const float *)((r31)));
-    f9 = (double)(float)(f0 * f31);
-    f11 = (double)(float)(f12 * f31);
-    *(float *)((r31)) = (float)(f9);
-    f10 = (double)(float)(f13 * f31);
-    *(float *)(((char *)(r31) + (4))) = (float)(f10);
-    *(float *)(((char *)(r31) + (8))) = (float)(f11);
-    r5 = (unsigned int)(*(const unsigned int *)((r25)));
-    if (((r5) == (0))) goto L_829F679C;
-    r11 = ((unsigned int)stack) + (96);
-    v63 = *(const __vector4 *)(r21);
-    v41 = *(const __vector4 *)(r31);
-    r10 = ((unsigned int)stack) + (84);
-    v40 = __vmsum3fp(v63, v41);
-    r9 = ((unsigned int)stack) + (112);
-    *(__vector4 *)(r11) = v63;
-    f0 = (double)(*(const float *)((stack + (108))));
-    *(float *)((stack + (84))) = (float)(f0);
-    v39 = __lvlx((const void *)(r10), (int)(0));
-    v38 = __vspltw(v39, 0x0);
-    v37 = __vaddfp(v40, v38);
-    *(__vector4 *)(r9) = v37;
-    f13 = (double)(*(const float *)((stack + (112))));
-    if (((f13) >= (f30))) goto L_829F679C;
-    *(unsigned short *)(((char *)(r31) + (14))) = (unsigned short)(r19);
-    goto L_829F67AC;
-L_829F679C:
-    *(unsigned short *)(((char *)(r31) + (14))) = (unsigned short)(r20);
-    goto L_829F67AC;
-L_829F67A4:
-    *(unsigned short *)(((char *)(r31) + (14))) = (unsigned short)(r22);
-    *(unsigned short *)(((char *)(r31) + (12))) = (unsigned short)(r23);
-L_829F67AC:
-    r30 = r30 + (8);
-    r31 = r31 + (16);
-    r24 = r24 + (2);
-    if (((r30) < (640))) goto L_829F6698;
-    r29 = r29 + (8);
-    r24 = r24 + (96);
-    if (((r29) < (480))) goto L_829F6694;
-    f30 = (double)(*(const double *)((stack + (-128))));
-    f31 = (double)(*(const double *)((stack + (-120))));
-    return;
+static __forceinline __vector4 LoadInt(const unsigned int *p)
+{
+    return __lvlx(p, 0);
+}
+
+static __forceinline __vector4 LoadFloat(const float *p)
+{
+    return __lvlx(p, 0);
+}
+
+static __forceinline void StoreFloat(float *p, __vector4 v)
+{
+    __stvewx(__vspltw(v, 0), p, 0);
+}
+
+static __forceinline __vector4 IntToFloat(unsigned int i)
+{
+    return __vcfsx(__lvlx(&i, 0), 0);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    return __vspltw(__lvlx(&value, 0), 0);
+}
+
+static __forceinline void DepthToPoint(DepthPoint_829F6608 *point, unsigned int x, unsigned int y, unsigned int depth)
+{
+    __vector4 vd, vx, vy, k, cx, cy, px, py;
+
+    cx = LoadFloat(&lbl_82057270);
+    cy = LoadFloat(&lbl_82010E78);
+    k = LoadFloat(&lbl_8207A320);
+    vx = IntToFloat(x);
+    vy = IntToFloat(y);
+    vd = __vcfsx(__lvlx(&depth, 0), 0);
+    k = __vmulfp(k, vd);
+    px = __vmulfp(__vsubfp(vx, cx), k);
+    py = __vmulfp(__vsubfp(cy, vy), k);
+    StoreFloat(&point->x, px);
+    StoreFloat(&point->y, py);
+    StoreFloat(&point->z, vd);
+}
+
+void fn_829F6608(DepthGrid_829F6608 *self)
+{
+    unsigned short *depth = self->depth;
+    DepthPoint_829F6608 *point = &self->points[0][0];
+    unsigned int x, y;
+
+    self->hasFloor = Vector3NotEqual(self->floor, __vspltisw(0));
+    for (y = 0; y < 0x1e0; y += 8) {
+        for (x = 0; x < 0x280; x += 8) {
+            unsigned short d;
+
+            fn_82A0D760(point);
+            d = *depth;
+            if (d != 0) {
+                DepthToPoint(point, x + 4, y + 4, d);
+                point->x *= 0.125f;
+                point->y *= 0.125f;
+                point->z *= 0.125f;
+                if (self->hasFloor != 0) {
+                    __vector4 plane = self->floor;
+                    float w = plane.vector4_f32[3];
+                    __vector4 dist = __vaddfp(__vmsum3fp(plane, *(__vector4 *)point), __vspltw(__lvlx(&w, 0), 0));
+                    if (dist.vector4_f32[0] < 20.0f)
+                        point->flags = 0x108;
+                    else
+                        point->flags = 0;
+                } else {
+                    point->flags = 0;
+                }
+            } else {
+                point->flags = 8;
+                point->state = 1;
+            }
+            point++;
+            depth++;
+        }
+        depth += 0x30;
+    }
 }

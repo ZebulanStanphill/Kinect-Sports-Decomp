@@ -1,146 +1,194 @@
-extern int fn_82A2A288();
-extern int fn_82A3F758();
-extern int fn_82E4FE08();
-extern int fn_82E7E7E0();
-extern int fn_82F68CC0();
+typedef struct Unknown_82E7F108 Unknown_82E7F108;
 
+typedef struct UnknownVtbl_82E7F108 {
+    long (*QueryInterface)(Unknown_82E7F108 *self, const void *iid, void **object);
+    unsigned long (*AddRef)(Unknown_82E7F108 *self);
+    unsigned long (*Release)(Unknown_82E7F108 *self);
+} UnknownVtbl_82E7F108;
 
-unsigned __int64 fn_82E7F108(unsigned short *param_1,unsigned short param_2,int param_3,unsigned __int64 param_4)
+struct Unknown_82E7F108 {
+    const UnknownVtbl_82E7F108 *vtbl;
+};
 
+typedef struct Variant_82E7F108 {
+    unsigned short vt;
+    unsigned short reserved[3];
+    union {
+        short boolVal;
+        unsigned short *wideString;
+        void *uuid;
+        Unknown_82E7F108 *unknown;
+        struct {
+            unsigned long size;
+            unsigned char *data;
+        } blob;
+    } value;
+} Variant_82E7F108;
+
+extern void *fn_82E4FE08(unsigned long size);
+extern long fn_82E7E7E0(Variant_82E7F108 *variant);
+extern int fn_82A2A288(unsigned int codePage, unsigned long flags, const char *source, int sourceLength,
+                       unsigned short *dest, int destLength);
+extern unsigned long fn_82A1F470(void);
+extern long fn_82A3F758(unsigned short *dest, unsigned long destCount, const unsigned short *source);
+extern void *memcpy(void *dest, const void *source, unsigned int size);
+
+#define TYPE_MASK 0xfff
+
+static __inline long CopyWide_82E7F108(unsigned short *dest, unsigned long destCount,
+                                       const unsigned short *source)
 {
-  unsigned short uVar1;
-  unsigned short *puVar3;
-  unsigned short *puVar4;
-  __int64 lVar2;
-  int iVar5;
-  unsigned short uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  
-  uVar8 = 0;
-  uVar6 = 0;
-  if (param_3 == 0) {
-    return 0xffffffff80004003;
-  }
-  if (*param_1 != 0) {
-    return 0xffffffffc00d36ea;
-  }
-  *param_1 = param_2;
-  if ((param_2 & 0x1000) != 0) {
-    return 0xffffffffc00d36eb;
-  }
-  if (((param_4 & 0xffffffff) == 0) && (param_2 != 0)) {
-    return 0xffffffff80070057;
-  }
-  uVar7 = param_4;
-  if (param_2 == 0xb) {
-    do {
-      if ((uVar7 & 0xffffffff) == 0) goto LAB_82e7f1c0;
-      uVar7 = uVar7 - 1;
-    } while (*(char *)((int)uVar7 + param_3) == '\0');
-    uVar6 = 0xffff;
-  }
-LAB_82e7f1c0:
-  if (param_2 == 8) {
-    *param_1 = 0x1f;
-  }
-  uVar1 = *param_1 & 0xfff;
-  if (uVar1 < 0x18) {
-    if (uVar1 < 0x10) {
-      if (1 < uVar1) {
-        if ((3 < uVar1) && (uVar1 != 9)) {
-          if (uVar1 == 0xb) {
-            param_1[4] = uVar6;
-            goto LAB_82e7f230;
-          }
-          if (uVar1 != 0xd) {
-            if ((uVar1 == 0xe) && (puVar3 = param_1, (param_4 & 0xffffffff) == 0x10)) {
-LAB_82e7f224:
-              param_4 = 0x10;
-              goto LAB_82e7f228;
-            }
-            goto LAB_82e7f30c;
-          }
-        }
-        goto LAB_82e7f2e8;
-      }
+    long hr;
+
+    if (destCount > 0x7fffffff) {
+        hr = 0x80070057;
+    } else {
+        hr = fn_82A3F758(dest, destCount, source);
     }
-    else {
-LAB_82e7f2e8:
-      if ((param_4 & 0xffffffff) < 9) {
-        puVar3 = param_1 + 4;
-        goto LAB_82e7f228;
-      }
-    }
-LAB_82e7f30c:
-    uVar8 = 0xffffffff80070057;
-LAB_82e7f3ec:
-    fn_82E7E7E0(param_1);
-    return uVar8;
-  }
-  if (uVar1 == 0x1e) {
-    lVar9 = (param_4 & 0x7fffffff) << 1;
-    lVar2 = fn_82E4FE08(lVar9);
-    *(int *)(param_1 + 4) = (int)lVar2;
-    if (lVar2 == 0) goto LAB_82e7f2bc;
-    *param_1 = 0x1f;
-    iVar5 = fn_82A2A288(0,0,param_3,param_4,lVar2,param_4);
-    if (iVar5 == 0) {
-      uVar8 = thunk_FUN_82a2b798();
-      if (0 < (int)uVar8) {
-        uVar8 = uVar8 & 0xffff | 0x80070000;
-      }
-      if (-1 < (int)uVar8) {
-        uVar8 = 0xffffffff8000ffff;
-      }
-      goto LAB_82e7f3ec;
-    }
-    *(unsigned short *)((int)lVar9 + *(int *)(param_1 + 4) + -2) = 0;
-LAB_82e7f3e4:
-    if (-1 < (int)uVar8) goto LAB_82e7f230;
-    goto LAB_82e7f3ec;
-  }
-  if (uVar1 == 0x1f) {
-    if (((param_4 & 1) != 0) || ((param_4 & 0xffffffff) < 2)) goto LAB_82e7f30c;
-    puVar4 = (unsigned short *)fn_82E4FE08(param_4);
-    *(unsigned short **)(param_1 + 4) = puVar4;
-    if (puVar4 == (unsigned short *)0x0) goto LAB_82e7f2bc;
-    *puVar4 = 0;
-    uVar8 = (param_4 & 0xffffffff) >> 1;
-    if (uVar8 < 0x80000000) {
-      uVar8 = fn_82A3F758(*(unsigned int *)(param_1 + 4),uVar8,param_3);
-    }
-    else {
-      uVar8 = 0xffffffff80070057;
-    }
-    if ((int)uVar8 < 0) goto LAB_82e7f3ec;
-    goto LAB_82e7f3e4;
-  }
-  if (uVar1 == 0x40) goto LAB_82e7f2e8;
-  if (uVar1 != 0x41) {
-    if ((uVar1 != 0x48) || ((param_4 & 0xffffffff) != 0x10)) goto LAB_82e7f30c;
-    puVar3 = (unsigned short *)fn_82E4FE08(0x10);
-    *(unsigned short **)(param_1 + 4) = puVar3;
-    if (puVar3 != (unsigned short *)0x0) goto LAB_82e7f224;
-LAB_82e7f2bc:
-    uVar8 = 0xffffffff8007000e;
-    goto LAB_82e7f3ec;
-  }
-  puVar3 = (unsigned short *)fn_82E4FE08(param_4);
-  *(unsigned short **)(param_1 + 6) = puVar3;
-  if (puVar3 == (unsigned short *)0x0) goto LAB_82e7f2bc;
-  *(int *)(param_1 + 4) = (int)param_4;
-LAB_82e7f228:
-  fn_82F68CC0(puVar3,param_3,param_4);
-LAB_82e7f230:
-  if (((*param_1 & 0xfff) != 9) && ((*param_1 & 0xfff) != 0xd)) {
-    return uVar8;
-  }
-  if (*(int **)(param_1 + 4) == (int *)0x0) {
-    return uVar8;
-  }
-  (**(int (***)())(**(int **)(param_1 + 4) + 4))();
-  return uVar8;
+    return hr;
 }
 
+/* Fills an empty variant of the given type from a raw byte buffer. */
+long fn_82E7F108(Variant_82E7F108 *variant, unsigned short type, const unsigned char *data, unsigned long size)
+{
+    long hr = 0;
+    short boolValue = 0;
+    unsigned long count;
+    unsigned long error;
+
+    if (data == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    if (variant->vt != 0) {
+        hr = 0xC00D36EA;
+        goto done;
+    }
+    variant->vt = type;
+    if (type & 0x1000) {
+        hr = 0xC00D36EB;
+        goto done;
+    }
+    if (size == 0 && type != 0) {
+        hr = 0x80070057;
+        goto done;
+    }
+    if (type == 11) {
+        count = size;
+        while (count != 0) {
+            count--;
+            if (data[count] != 0) {
+                boolValue = -1;
+                break;
+            }
+        }
+    }
+    if (type == 8) {
+        variant->vt = 31;
+    }
+    switch (variant->vt & TYPE_MASK) {
+    case 14:
+        if (size == 16) {
+            memcpy(variant, data, 16);
+        } else {
+            hr = 0x80070057;
+        }
+        break;
+    case 11:
+        variant->value.boolVal = boolValue;
+        break;
+    case 72:
+        if (size == 16) {
+            variant->value.uuid = fn_82E4FE08(16);
+            if (variant->value.uuid == 0) {
+                hr = 0x8007000E;
+                break;
+            }
+            memcpy(variant->value.uuid, data, 16);
+        } else {
+            hr = 0x80070057;
+        }
+        break;
+    case 65:
+        variant->value.blob.data = fn_82E4FE08(size);
+        if (variant->value.blob.data == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        variant->value.blob.size = size;
+        memcpy(variant->value.blob.data, data, size);
+        break;
+    case 2:
+    case 3:
+    case 9:
+    case 13:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 64:
+        if (size <= 8) {
+            memcpy(&variant->value, data, size);
+        } else {
+            hr = 0x80070057;
+        }
+        break;
+    default:
+        hr = 0x80070057;
+        break;
+    case 31:
+        if ((size & 1) != 0 || size < 2) {
+            hr = 0x80070057;
+            break;
+        }
+        variant->value.wideString = fn_82E4FE08(size);
+        if (variant->value.wideString == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        variant->value.wideString[0] = 0;
+        hr = CopyWide_82E7F108(variant->value.wideString, size / 2, (const unsigned short *)data);
+        if (hr < 0) {
+            goto cleanup;
+        }
+        break;
+    case 30:
+        variant->value.wideString = fn_82E4FE08(size * 2);
+        if (variant->value.wideString == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        variant->vt = 31;
+        if (fn_82A2A288(0, 0, (const char *)data, size, variant->value.wideString, size) == 0) {
+            error = fn_82A1F470();
+            hr = (long)error <= 0 ? (long)error : (long)((error & 0xffff) | 0x80070000);
+            if (hr >= 0) {
+                hr = 0x8000FFFF;
+            }
+            break;
+        }
+        variant->value.wideString[size - 1] = 0;
+        break;
+    }
+    if (hr < 0) {
+        goto cleanup;
+    }
+    switch (variant->vt & TYPE_MASK) {
+    case 9:
+    case 13:
+        if (variant->value.unknown != 0) {
+            variant->value.unknown->vtbl->AddRef(variant->value.unknown);
+        }
+        break;
+    }
+done:
+    return hr;
+
+cleanup:
+    fn_82E7E7E0(variant);
+    return hr;
+}

@@ -1,63 +1,94 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82312830();
-extern int fn_823694F8();
-extern int fn_8236A6E8();
-extern int fn_823E0DA0();
+/* v77 is the game's reserved zero vector, read with __VMXGetReg (/QVMXReserve). */
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_823129A8(unsigned int r3)
+typedef struct Target_823129A8 {
+    char pad0[0x50];
+    __vector4 color; /* 0x50 */
+    char pad60[0xbd0 - 0x60];
+    __vector4 tint; /* 0xbd0 */
+    char padBE0[0xc30 - 0xbe0];
+    __vector4 offset; /* 0xc30 */
+} Target_823129A8;
+
+typedef struct Entry_823129A8 {
+    char pad0[0x88];
+    int enabled; /* 0x88 */
+} Entry_823129A8;
+
+typedef struct View_823129A8 {
+    char pad0[0x44];
+    unsigned int key; /* 0x44 */
+    char pad48[0x50 - 0x48];
+    int height;         /* 0x50 */
+    unsigned int width; /* 0x54 */
+} View_823129A8;
+
+typedef struct Game_823129A8 {
+    char pad0[0x4a0];
+    void *entries; /* 0x4a0 */
+    char pad4a4[0xd90 - 0x4a4];
+    View_823129A8 view; /* 0xd90 */
+    char padDE8[0xe10 - 0xde8];
+    Target_823129A8 *target; /* 0xe10 */
+} Game_823129A8;
+
+typedef struct Mode_823129A8 {
+    char pad0[0x28];
+    unsigned int width; /* 0x28 */
+    int height;         /* 0x2c */
+    char pad30[0x240 - 0x30];
+    int dirty; /* 0x240 */
+    char pad244[0x25c - 0x244];
+    int changed; /* 0x25c */
+} Mode_823129A8;
+
+typedef struct Self_823129A8 {
+    char pad0[0xc];
+    Mode_823129A8 *mode; /* 0xc */
+    Game_823129A8 *game; /* 0x10 */
+    char pad14[0x110 - 0x14];
+    int ready; /* 0x110 */
+} Self_823129A8;
+
+extern Entry_823129A8 *fn_823E0DA0(void *entries, unsigned int key);
+extern void fn_823694F8(Game_823129A8 *game, int pass);
+extern void fn_8236A6E8(Game_823129A8 *game, int pass, __vector4 color, __vector4 tint);
+extern void fn_82312830(Self_823129A8 *self);
+
+void fn_823129A8(Self_823129A8 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v77, v126, v127;
+    Game_823129A8 *game;
+    View_823129A8 *view;
+    Target_823129A8 *target;
+    Entry_823129A8 *entry;
+    __vector4 tint;
+    __vector4 color;
+    __vector4 zero;
+    int enabled;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r31 = r3;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r30 = 1;
-    r10 = r11 + (3472);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3556))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (40))));
-    if (((r7) != (r8))) goto L_82312A88;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (44))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (80))));
-    if (((r9) != (r8))) goto L_82312A88;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3600))));
-    r9 = 3024;
-    r7 = 80;
-    v0 = v77;
-    r5 = 3120;
-    r11 = r8;
-    r6 = r30;
-    v126 = *(const __vector4 *)(((const char *)(r8) + (3024)));
-    v127 = *(const __vector4 *)(((const char *)(r8) + (80)));
-    *(__vector4 *)(((const char *)(r8) + (3024))) = v0;
-    *(__vector4 *)(((const char *)(r8) + (3120))) = v77;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (68))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1184))));
-    r3 = (unsigned int)fn_823E0DA0(r3, r4, r5);
-    if (((r3) == (0))) goto L_82312A48;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (136))));
-L_82312A48:
-    r3 = r7;
-    r4 = r11 + (4);
-    r3 = (unsigned int)fn_823694F8(r3, r4, r5);
-    v2 = v126;
-    v1 = v127;
-    r4 = 4;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_8236A6E8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = r31;
-    *(unsigned int *)(((char *)(r11) + (576))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (604))) = (unsigned int)(r30);
-    fn_82312830(r3);
-L_82312A88:
-    *(unsigned int *)(((char *)(r31) + (272))) = (unsigned int)(r30);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    game = self->game;
+    view = &game->view;
+    if (self->mode->width == game->view.width && self->mode->height == view->height) {
+        target = game->target;
+        zero = __VMXGetReg(77);
+        tint = target->tint;
+        color = target->color;
+        target->tint = zero;
+        target->offset = __VMXGetReg(77);
+        enabled = 1;
+        entry = fn_823E0DA0(self->game->entries, view->key);
+        if (entry != 0) {
+            enabled = entry->enabled;
+        }
+        fn_823694F8(self->game, (enabled == 0) + 4);
+        fn_8236A6E8(self->game, 4, color, tint);
+        self->mode->dirty = 1;
+        self->mode->changed = 1;
+        fn_82312830(self);
+    }
+    self->ready = 1;
 }

@@ -1,95 +1,98 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern void fn_82606610();
-extern void fn_826066A0();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA878[];
-extern unsigned int lbl_821CE890[];
-extern unsigned int lbl_831BF6F0[];
-extern float ltcg_pool_0_0f;
+typedef struct Tuning_82604E98 {
+    char pad00[0x30];
+    float scale;   /* 0x30 */
+    float rate;    /* 0x34 */
+    float damping; /* 0x38 */
+    char pad3c[0x1c];
+} Tuning_82604E98;
 
-void fn_82604E98(unsigned int r3)
+typedef struct Tracker_82604E98 {
+    const void *vtable;   /* 0x000 */
+    char pad004[0xc];
+    int f010;             /* 0x010 */
+    char pad014[0xc];
+    __vector4 boxMin;     /* 0x020 */
+    __vector4 boxMax;     /* 0x030 */
+    int f040;             /* 0x040 */
+    int f044;             /* 0x044 */
+    int f048;             /* 0x048 */
+    int f04c;             /* 0x04c */
+    int f050;             /* 0x050 */
+    char pad054[0x14];
+    int f068;             /* 0x068 */
+    char pad06c[0x14];
+    int f080;             /* 0x080 */
+    char pad084[4];
+    float scale;          /* 0x088 */
+    float damping;        /* 0x08c */
+    __vector4 v090;       /* 0x090 */
+    char pad0a0[0x14];
+    int f0b4;             /* 0x0b4 */
+    char pad0b8[0x5c];
+    float f114[5];        /* 0x114 */
+    char pad128[8];
+    __vector4 v130;       /* 0x130 */
+    int f140;             /* 0x140 */
+    int f144;             /* 0x144 */
+    int f148[6];          /* 0x148 */
+    char buffer[0x100];   /* 0x160 */
+} Tracker_82604E98;
+
+extern const char lbl_821CA878[];
+extern const __vector4 lbl_821CE890;
+extern Tuning_82604E98 lbl_831BF6F0;
+
+extern void fn_82606610(Tracker_82604E98 *self);
+extern void fn_826066A0(Tracker_82604E98 *self);
+extern void *XMemSet(void *dest, int c, unsigned int count);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f13;
-    __vector4 v0, v11, v12, v13, v77;
-    unsigned int ctr;
+    __vector4 vx, vy, vz, vw;
 
-    r11 = (unsigned int)&lbl_821CA878;
-    r28 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821CA878;
-    r30 = 0;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (104))) = (unsigned int)(r30);
-    r11 = (unsigned int)&lbl_8218E8E8;
-    *(unsigned int *)(((char *)(r3) + (128))) = (unsigned int)(r30);
-    r9 = 216;
-    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r30);
-    r11 = (unsigned int)&lbl_8218E8E8;
-    r8 = 32;
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    r10 = r11 + (15360);
-    r7 = 48;
-    r29 = 1;
-    r31 = r3;
-    v13 = __lvlx((const void *)(r10), (int)(216));
-    v12 = v13;
-    v11 = v13;
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (32))) = v12;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v12 = v13;
-    v11 = v13;
-    *(unsigned int *)(((char *)(r3) + (64))) = (unsigned int)(r30);
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    *(unsigned int *)(((char *)(r3) + (68))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (72))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r3) + (76))) = (unsigned int)(r30);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    *(unsigned int *)(((char *)(r3) + (80))) = (unsigned int)(r30);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (48))) = v12;
-    fn_82606610(r3);
-    r3 = r31;
-    fn_826066A0(r3);
-    r11 = (unsigned int)&lbl_831BF6F0;
-    r10 = (unsigned int)&lbl_821CE890;
-    r8 = (unsigned int)&lbl_831BF6F0;
-    r9 = (unsigned int)&lbl_821CE890;
-    r11 = 6;
-    r7 = 144;
-    r6 = 304;
-    f13 = (double)(*(const float *)(((char *)(r8) + (48))));
-    r10 = r31 + (328);
-    *(float *)(((char *)(r31) + (136))) = (float)(f13);
-    v0 = *(const __vector4 *)(r9);
-    ctr = r11;
-    r9 = r30;
-    r11 = r10 + (-4);
-    f13 = (double)(*(const float *)(((char *)(r8) + (56))));
-    *(unsigned int *)(((char *)(r31) + (180))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (140))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (320))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (276))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (324))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (280))) = (float)(f0);
-    *(float *)(((char *)(r31) + (284))) = (float)(f0);
-    *(float *)(((char *)(r31) + (288))) = (float)(f0);
-    *(float *)(((char *)(r31) + (292))) = (float)(f0);
-    *(__vector4 *)(((const char *)(r31) + (144))) = v0;
-    *(__vector4 *)(((const char *)(r31) + (304))) = v77;
-L_82604FB0:
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    if (--ctr != 0) goto L_82604FB0;
-    r5 = 256;
-    r4 = 0;
-    r3 = r31 + (352);
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r3 = r31;
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+Tracker_82604E98 *fn_82604E98(Tracker_82604E98 *self)
+{
+    int i;
+
+    self->vtable = lbl_821CA878;
+    self->f068 = 0;
+    { int *pF080 = &self->f080; *pF080 = 0; }
+    self->f010 = 0;
+    self->boxMin = VectorSet(-0.5f, -0.5f, -0.5f, 0.0f);
+    self->boxMax = VectorSet(0.5f, 0.5f, 0.5f, 0.0f);
+    self->f040 = 0;
+    self->f044 = 0;
+    self->f048 = 1;
+    self->f04c = 0;
+    self->f050 = 0;
+    fn_82606610(self);
+    fn_826066A0(self);
+    self->damping = lbl_831BF6F0.damping;
+    self->f114[3] = 0.0f;
+    self->v090 = lbl_821CE890;
+    { float *pScale = &self->scale; *pScale = lbl_831BF6F0.scale; }
+    self->f114[0] = 0.0f;
+    self->f114[1] = 0.0f;
+    self->f144 = 1;
+    self->f0b4 = 0;
+    self->f114[4] = 0.0f;
+    self->f114[2] = 0.0f;
+    { int *pF140 = &self->f140; *pF140 = 1; }
+    self->v130 = __VMXGetReg(77);
+    for (i = 0; i < 6; i++) {
+        self->f148[i] = 0;
+    }
+    XMemSet(self->buffer, 0, sizeof(self->buffer));
+    return self;
 }

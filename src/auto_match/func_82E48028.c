@@ -1,84 +1,68 @@
-typedef unsigned char bool;
-extern int fn_82E47870();
-extern int fn_82F64D08();
-
-
-unsigned __int64 fn_82E48028(__int64 param_1,unsigned __int64 param_2,short *param_3,unsigned int *param_4)
-
+#include <string.h>
+typedef struct {
+  unsigned short vt;
+  unsigned short pad;
+  unsigned int pad1;
+  union {
+    double dblVal;
+    unsigned __int64 uhVal;
+    unsigned int ulVal;
+    char *pszVal;
+    unsigned char *puuid;
+    struct { unsigned int cElems; unsigned char *pElems; } caub;
+  } u;
+} Prop_82E48028;
+typedef struct { char pad[4]; char cs[0x1c]; } Store_82E48028;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern Prop_82E48028 *fn_82E47870(Store_82E48028 *, void *);
+extern int __ascii_stricmp(const char *, const char *);
+int fn_82E48028(Store_82E48028 *self, void *key, Prop_82E48028 *value, int *equal)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  short sVar3;
-  short *psVar4;
-  int iVar5;
-  __int64 lVar6;
-  unsigned char *pbVar7;
-  unsigned char *pbVar8;
-  unsigned int uVar9;
-  unsigned char *pbVar10;
-  bool bVar11;
-  
-  RtlEnterCriticalSection(param_1 + 4);
-  psVar4 = (short *)fn_82E47870(param_1,param_2);
-  if ((psVar4 == (short *)0x0) || (sVar3 = *psVar4, *param_3 != sVar3)) {
-LAB_82e48180:
-    uVar9 = 0;
+  Prop_82E48028 *cur;
+  int same;
+  RtlEnterCriticalSection(self->cs);
+  cur = fn_82E47870(self, key);
+  if (cur == 0 || value->vt != cur->vt)
+    goto differ;
+  switch (cur->vt) {
+  default:
+    same = 1;
+    break;
+  case 0xd:
+    same = 1;
+    break;
+  case 0x1011:
+    if (cur->u.caub.cElems != value->u.caub.cElems) goto differ;
+    if (memcmp(cur->u.caub.pElems, value->u.caub.pElems, cur->u.caub.cElems) != 0) goto differ;
+    same = 1;
+    break;
+  case 0x48:
+    if (memcmp(cur->u.puuid, value->u.puuid, 16) != 0) goto differ;
+    same = 1;
+    break;
+  case 0x1f:
+    if (__ascii_stricmp(cur->u.pszVal, value->u.pszVal) != 0) goto differ;
+    same = 1;
+    break;
+  case 0x15:
+    if (cur->u.uhVal != value->u.uhVal) goto differ;
+    same = 1;
+    break;
+  case 0x13:
+    if (cur->u.ulVal != value->u.ulVal) goto differ;
+    same = 1;
+    break;
+  case 5:
+    if (cur->u.dblVal != value->u.dblVal) goto differ;
+    same = 1;
+    break;
   }
-  else {
-    if (sVar3 == 5) {
-      bVar11 = *(double *)(psVar4 + 4) == *(double *)(param_3 + 4);
-joined_r0x82e48100:
-      if (!bVar11) goto LAB_82e48180;
-    }
-    else if (sVar3 != 0xd) {
-      if (sVar3 == 0x13) {
-        bVar11 = *(int *)(psVar4 + 4) == *(int *)(param_3 + 4);
-      }
-      else if (sVar3 == 0x15) {
-        bVar11 = *(__int64 *)(psVar4 + 4) == *(__int64 *)(param_3 + 4);
-      }
-      else if (sVar3 == 0x1f) {
-        iVar5 = fn_82F64D08(*(unsigned int *)(psVar4 + 4),*(unsigned int *)(param_3 + 4));
-        bVar11 = iVar5 == 0;
-      }
-      else if (sVar3 == 0x48) {
-        pbVar7 = *(unsigned char **)(psVar4 + 4);
-        pbVar10 = *(unsigned char **)(param_3 + 4);
-        pbVar8 = pbVar7 + 0x10;
-        do {
-          bVar1 = *pbVar7;
-          bVar2 = *pbVar10;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar7 = pbVar7 + 1;
-          pbVar10 = pbVar10 + 1;
-        } while (pbVar7 != pbVar8);
-        bVar11 = (int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0;
-      }
-      else {
-        if (sVar3 != 0x1011) goto LAB_82e480ac;
-        iVar5 = *(int *)(psVar4 + 4);
-        if (iVar5 != *(int *)(param_3 + 4)) goto LAB_82e48180;
-        pbVar7 = *(unsigned char **)(param_3 + 6);
-        lVar6 = 0;
-        pbVar10 = *(unsigned char **)(psVar4 + 6);
-        if (iVar5 != 0) {
-          pbVar8 = pbVar10 + iVar5;
-          do {
-            lVar6 = (unsigned __int64)*pbVar10 - (unsigned __int64)*pbVar7;
-            if (lVar6 != 0) break;
-            pbVar10 = pbVar10 + 1;
-            pbVar7 = pbVar7 + 1;
-          } while (pbVar10 != pbVar8);
-        }
-        bVar11 = (int)lVar6 == 0;
-      }
-      goto joined_r0x82e48100;
-    }
-LAB_82e480ac:
-    uVar9 = 1;
-  }
-  *param_4 = uVar9;
-  RtlLeaveCriticalSection(param_1 + 4);
+  goto done;
+differ:
+  same = 0;
+done:
+  *equal = same;
+  RtlLeaveCriticalSection(self->cs);
   return 0;
 }
-

@@ -1,58 +1,76 @@
-extern int fn_8268E490();
-extern int fn_8268E490();
-extern int fn_8268E5C8();
-extern int fn_8268E7C0();
-extern int fn_8268F0E8();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct N_8268F148 { struct N_8268F148 *next; struct N_8268F148 *prev; char pad[0x1c]; unsigned f24; } N_8268F148;
+typedef struct H_8268F148 { unsigned shift; unsigned p4; unsigned f8; char list[4]; char l10[4]; unsigned f14; } H_8268F148;
+extern void fn_8268E408(void *, N_8268F148 *);
+extern void fn_8268E490(void *, N_8268F148 *);
+extern void fn_8268E5C8(void *, N_8268F148 *);
+extern N_8268F148 *fn_8268E7C0(void *, ...);
+extern N_8268F148 *fn_8268F0E8();
 
-
-int * fn_8268F148(unsigned int *param_1,int param_2,unsigned int param_3)
-
+N_8268F148 *fn_8268F148(H_8268F148 *h, int count, unsigned align)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
+  unsigned shift;
+  unsigned d;
+  N_8268F148 *nx;
+  N_8268F148 *n;
+  N_8268F148 *start;
+  N_8268F148 *pv;
+  unsigned a;
 
-  if (param_1[2] < param_3) {
-    puVar7 = param_1 + 3;
-    piVar3 = (int *)fn_8268E7C0(puVar7);
-    piVar2 = (int *)0x0;
-    if (piVar3 != (int *)0x0) {
-      uVar1 = *param_1;
-      piVar4 = piVar3;
-      do {
-        uVar5 = (int)piVar3 + param_3 & ~param_3;
-        for (uVar6 = uVar5 - (int)piVar3; (uVar6 != 0 && (uVar6 < 0x40));
-            uVar6 = param_3 + 1 + uVar6) {
-          uVar5 = param_3 + 1 + uVar5;
-        }
-        if (uVar5 + (param_2 << uVar1) <=
-            (unsigned int)((piVar3[9] << uVar1) + (int)piVar3)) {
-          piVar2 = (int *)*piVar3;
-          if (piVar2 == piVar3) {
-            fn_8268E490(puVar7,piVar3);
-          }
-          else {
-            piVar4 = (int *)piVar3[1];
-            *piVar4 = (int)piVar2;
-            piVar2[1] = (int)piVar4;
-            fn_8268E490(puVar7,piVar3);
-          }
-          fn_8268E5C8(param_1 + 4,piVar3);
-          param_1[5] = param_1[5] - piVar3[9];
-          return piVar3;
-        }
-        piVar3 = (int *)piVar3[1];
-      } while ((piVar3 != piVar4) ||
-              (piVar3 = (int *)fn_8268E7C0(puVar7,(unsigned __int64)(unsigned int)piVar3[9] + 1),
-              piVar2 = (int *)0x0, piVar4 = piVar3, piVar3 != (int *)0x0));
-    }
+  if (align <= h->f8) {
+    return fn_8268F0E8();
   }
-  else {
-    piVar2 = (int *)fn_8268F0E8();
+  n = fn_8268E7C0(h->list);
+  start = n;
+  if (n != 0) {
+    shift = h->shift;
+    do {
+      a = ((unsigned)n + align) & ~align;
+      for (d = a - (unsigned)n; d != 0 && d < 0x40; d = align + 1 + d) {
+        a = align + 1 + a;
+      }
+      if (a + (count << shift) <= (n->f24 << shift) + (unsigned)n) {
+        nx = n->next;
+        if (nx != n) {
+          pv = n->prev;
+          nx->prev = pv;
+          pv->next = nx;
+          fn_8268E408(h->list, n);
+        } else {
+          fn_8268E490(h->list, n);
+        }
+        fn_8268E5C8(h->l10, n);
+        h->f14 = h->f14 - n->f24;
+        return n;
+      }
+      n = n->prev;
+    } while (n != start || (n = fn_8268E7C0(h->list, n->f24 + 1), start = n, n != 0));
   }
-  return piVar2;
+  return n;
 }

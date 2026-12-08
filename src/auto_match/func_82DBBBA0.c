@@ -1,75 +1,110 @@
-extern int fn_82CE5410();
-extern int fn_82D8E878();
-extern int fn_82DA0180();
-extern unsigned int lbl_82142544;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Node_82DBBBA0 Node_82DBBBA0;
+struct Node_82DBBBA0 {
+  unsigned short id;
+  char pad2[0xe];
+  unsigned short m10;
+  unsigned short m12;
+  Node_82DBBBA0 *next;
+};
+typedef struct { int m0; int pad0[2]; Node_82DBBBA0 *m0c; unsigned short m10; unsigned short pad1; unsigned short m14; } Rec_82DBBBA0;
+typedef struct Obj_82DBBBA0 Obj_82DBBBA0;
+struct Obj_82DBBBA0 { struct { int pad[6]; void (*f18)(Obj_82DBBBA0 *); } *vt; int pad[2]; int m0c; };
+typedef struct { char pad[0xd2]; unsigned char md2; } Flags_82DBBBA0;
+typedef struct {
+  int pad0[4];
+  Node_82DBBBA0 *head;
+  Flags_82DBBBA0 *m14;
+  Flags_82DBBBA0 *m18;
+  int pad1[(0x30 - 0x1c) / 4];
+  Rec_82DBBBA0 *rec;
+} Self_82DBBBA0;
+typedef struct Iface_82DBBBA0 Iface_82DBBBA0;
+struct Iface_82DBBBA0 { struct { int pad[2]; void (*f8)(Iface_82DBBBA0 *, void *, int); } *vt; };
+typedef struct { int pad[4]; Iface_82DBBBA0 *m10; } Glob_82DBBBA0;
+extern Glob_82DBBBA0 *fn_82CE5410(void);
+extern void fn_82D8E878(Obj_82DBBBA0 *, int, void *);
+extern void fn_82DA0180(Node_82DBBBA0 *, void *, unsigned char *);
+extern unsigned short lbl_82142544[];
 
-
-void fn_82DBBBA0(int param_1,int *param_2,unsigned int param_3)
-
+void fn_82DBBBA0(Self_82DBBBA0 *s, Obj_82DBBBA0 *o, int id)
 {
-  unsigned short uVar1;
-  unsigned int *puVar2;
-  unsigned short *puVar3;
-  int iVar4;
-  unsigned short *puVar5;
-  unsigned char abStack_50 [16];
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  (**(int (***)())(*param_2 + 0x18))(param_2);
-  puVar5 = *(unsigned short **)(param_1 + 0x10);
-  if (puVar5 != (unsigned short *)0x0) {
-    puVar2 = *(unsigned int **)(param_1 + 0x30);
-    if (*puVar5 == param_3) {
-      puVar3 = *(unsigned short **)(puVar5 + 10);
-      if (puVar2 != (unsigned int *)0x0) {
-        puVar2[3] = puVar3;
-        *(unsigned short *)(puVar2 + 4) = puVar5[9];
+  Node_82DBBBA0 *node;
+  Node_82DBBBA0 *prev;
+  Node_82DBBBA0 *cur;
+  Rec_82DBBBA0 *rec;
+  unsigned short h;
+  unsigned char flags;
+  struct { int a, b, c, d; } loc;
+  o->vt->f18(o);
+  node = s->head;
+  if (node != 0) {
+    rec = (Rec_82DBBBA0 *)s->rec;
+    if (node->id == id) {
+      cur = node->next;
+      if (rec != 0) {
+        rec->m0c = cur;
+        rec->m10 = node->m12;
       }
-      *(unsigned int *)(param_1 + 0x10) = 0x17 - ((0x16 < *puVar3) + 0x17) & (unsigned int)puVar3;
-LAB_82dbbc6c:
-      if (puVar2 != (unsigned int *)0x0) {
-        uStack_40 = 0;
-        uStack_3c = 0;
-        uStack_38 = 0;
-        uStack_34 = 0;
-        abStack_50[0] = 0;
-        fn_82DA0180(puVar5,&uStack_40,abStack_50);
-        abStack_50[0] =
-             (*(unsigned char *)(*(int *)(param_1 + 0x18) + 0xd2) |
-             *(unsigned char *)(*(int *)(param_1 + 0x14) + 0xd2)) & abStack_50[0];
-        uVar1 = *(unsigned short *)(&lbl_82142544 + (abStack_50[0] & 7) * 2);
-        param_2[3] = (unsigned int)uVar1 + param_2[3];
-        *(unsigned short *)(*(int *)(param_1 + 0x30) + 0x14) =
-             *(short *)(*(int *)(param_1 + 0x30) + 0x14) + uVar1;
-        fn_82D8E878(param_2,*puVar2,&uStack_40);
-      }
-      uVar1 = puVar5[8];
-      iVar4 = fn_82CE5410();
-      (**(int (***)())(**(int **)(iVar4 + 0x10) + 8))(*(int **)(iVar4 + 0x10),puVar5,uVar1);
-    }
-    else {
-      uVar1 = **(unsigned short **)(puVar5 + 10);
-      puVar3 = puVar5;
-      puVar5 = *(unsigned short **)(puVar5 + 10);
-      while (0x16 < uVar1) {
-        if (uVar1 == param_3) {
-          *(unsigned int *)(puVar3 + 10) = *(unsigned int *)(puVar5 + 10);
-          puVar3[9] = puVar5[9];
-          goto LAB_82dbbc6c;
+      s->head = (Node_82DBBBA0 *)((0x17u - ((cur->id >= 0x17u) + 0x17u)) & (unsigned)cur);
+    } else {
+      prev = node;
+      node = node->next;
+      while (node->id >= 0x17) {
+        if (node->id == id) {
+          prev->next = node->next;
+          prev->m12 = node->m12;
+          goto found;
         }
-        uVar1 = **(unsigned short **)(puVar5 + 10);
-        puVar3 = puVar5;
-        puVar5 = *(unsigned short **)(puVar5 + 10);
+        prev = node;
+        node = node->next;
       }
+      return;
+    }
+found:
+    if (rec != 0) {
+      loc.a = 0;
+      loc.b = 0;
+      loc.c = 0;
+      loc.d = 0;
+      flags = 0;
+      fn_82DA0180(node, &loc, &flags);
+      flags = (s->m18->md2 | s->m14->md2) & flags;
+      h = lbl_82142544[flags & 7];
+      o->m0c = h + o->m0c;
+      s->rec->m14 = s->rec->m14 + h;
+      fn_82D8E878(o, rec->m0, &loc);
+    }
+    {
+      unsigned short sz = node->m10;
+      Iface_82DBBBA0 *ifc = fn_82CE5410()->m10;
+      ifc->vt->f8(ifc, node, sz);
     }
   }
-  return;
 }
-

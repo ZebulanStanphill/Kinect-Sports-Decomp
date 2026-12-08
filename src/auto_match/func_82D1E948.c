@@ -1,25 +1,42 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D1E948(unsigned int r3, unsigned int r4)
+__vector4 __vminfp(__vector4 a, __vector4 b);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
+
+typedef struct Aabb_82D1E948 {
+    __vector4 min;
+    __vector4 max;
+} Aabb_82D1E948;
+
+typedef struct Node_82D1E948 {
+    struct Node_82D1E948 *next;
+    int pad4[3];
+    __vector4 position;
+} Node_82D1E948;
+
+typedef struct Owner_82D1E948 {
+    int pad0[5];
+    Node_82D1E948 *first;   /* 0x14 */
+} Owner_82D1E948;
+void fn_82D1E948(Aabb_82D1E948 *aabb, Owner_82D1E948 *owner)
 {
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v12, v13;
-
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (20))));
-    r10 = 16;
-    r9 = r3 + (16);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    *(__vector4 *)(r3) = v0;
-    *(__vector4 *)(r9) = v0;
-    v13 = v0;
-L_82D1E96C:
-    r10 = r11 + (16);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    v12 = *(const __vector4 *)(r10);
-    v0 = __vminfp(v0, v12);
-    v13 = __vmaxfp(v13, v12);
-    if (((r11) != (0))) goto L_82D1E96C;
-    *(__vector4 *)(r3) = v0;
-    *(__vector4 *)(r9) = v13;
-    return;
+    Node_82D1E948 *node = owner->first;
+    const __vector4 *first = &node->position;
+    __vector4 lo, hi;
+    aabb->min = *first;
+    aabb->max = *first;
+    if (node == 0)
+        return;
+    lo = aabb->min;
+    hi = aabb->max;
+    do {
+        const __vector4 *p = &node->position;
+        node = node->next;
+        lo = __vminfp(lo, *p);
+        hi = __vmaxfp(hi, *p);
+    } while (node != 0);
+    aabb->min = lo;
+    aabb->max = hi;
 }

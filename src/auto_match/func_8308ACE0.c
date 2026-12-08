@@ -1,17 +1,36 @@
-unsigned __int64 fn_8308ACE0(int param_1,int *param_2,int *param_3)
+typedef union Corner_8308ACE0 {
+    unsigned int packed;
+    struct {
+        unsigned short x;
+        unsigned short y;
+    } xy;
+} Corner_8308ACE0;
 
+typedef struct Box_8308ACE0 {
+    Corner_8308ACE0 min;   /* 0x0 */
+    Corner_8308ACE0 max;   /* 0x4 */
+    unsigned short minZ;   /* 0x8 */
+    unsigned short maxZ;   /* 0xa */
+    int padc;
+} Box_8308ACE0;
+
+typedef struct Scene_8308ACE0 {
+    char pad0[0xa0];
+    Box_8308ACE0 *boxes; /* 0xa0 */
+} Scene_8308ACE0;
+
+int fn_8308ACE0(Scene_8308ACE0 *scene, int *indexA, int *indexB)
 {
-  int *piVar1;
-  int *piVar2;
-  
-  piVar2 = (int *)(*param_2 * 0x10 + *(int *)(param_1 + 0xa0));
-  piVar1 = (int *)(*param_3 * 0x10 + *(int *)(param_1 + 0xa0));
-  if ((((*(short *)((int)piVar2 + 10) - *(short *)(piVar1 + 2) |
-         *(short *)((int)piVar1 + 10) - *(short *)(piVar2 + 2) |
-         *(short *)(piVar2 + 1) - *(short *)piVar1 | *(short *)(piVar1 + 1) - *(short *)piVar2) &
-       0x8000U) == 0) && (((piVar2[1] - *piVar1 | piVar1[1] - *piVar2) & 0x80008000U) == 0)) {
-    return 1;
-  }
-  return 0;
-}
+    Box_8308ACE0 *a;
+    Box_8308ACE0 *b;
 
+    a = &scene->boxes[*indexA];
+    b = &scene->boxes[*indexB];
+    if ((((a->maxZ - b->minZ) | (b->maxZ - a->minZ) | (a->max.xy.x - b->min.xy.x) |
+          (b->max.xy.x - a->min.xy.x)) &
+         0x8000U) == 0 &&
+        (((a->max.packed - b->min.packed) | (b->max.packed - a->min.packed)) & 0x80008000U) == 0) {
+        return 1;
+    }
+    return 0;
+}

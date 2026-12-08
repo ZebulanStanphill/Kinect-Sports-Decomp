@@ -1,108 +1,112 @@
-extern int fn_82A3FF60();
-extern int fn_82A59718();
-extern int fn_82A598F0();
-extern int fn_82A761A0();
-extern int fn_82A76C60();
-extern int fn_82A81840();
+typedef struct Node_82A76E78 {
+    unsigned char *object;      /* 0x00 */
+    struct Node_82A76E78 *next; /* 0x04 */
+} Node_82A76E78;
 
+typedef struct List_82A76E78 {
+    unsigned char padding0[0x18];
+    Node_82A76E78 *head; /* 0x18 */
+    unsigned char padding1[0x0c];
+} List_82A76E78;
 
-__int64 fn_82A76E78(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,
-                      unsigned __int64 param_5,unsigned int *param_6)
+typedef struct State_82A76E78 {
+    unsigned int unused;
+    void *lookup; /* 0x04 */
+    unsigned char padding0[8];
+    List_82A76E78 first;  /* 0x10 */
+    List_82A76E78 second; /* 0x38 */
+    unsigned char padding1[0x18];
+    unsigned char **firstArray;  /* 0x78 */
+    unsigned char **secondArray; /* 0x7c */
+} State_82A76E78;
 
+extern unsigned char lbl_83219D50[];
+extern int fn_82A81840(State_82A76E78 *, const void *);
+extern unsigned char *fn_82A59718(void *, int);
+extern Node_82A76E78 *fn_82A598F0(List_82A76E78 *, unsigned char *);
+extern void fn_82A761A0(unsigned char *);
+extern int fn_82A76C60(State_82A76E78 *);
+extern void *fn_82A3FF60(void *, unsigned int, unsigned int, unsigned int);
+
+int fn_82A76E78(State_82A76E78 *state, const void *params, unsigned int firstCount, const int *first,
+                unsigned int secondCount, const int *second)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  int *piVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  lVar1 = fn_82A81840();
-  uVar6 = 0;
-  if ((param_3 & 0xffffffff) != 0) {
-    do {
-      if ((int)lVar1 < 0) break;
-      uVar2 = fn_82A59718(*(unsigned int *)(param_1 + 4),*param_4);
-      iVar3 = fn_82A598F0(param_1 + 0x10,uVar2);
-      lVar1 = -0x7ff8fff2;
-      if (iVar3 != 0) {
-        fn_82A761A0(uVar2);
-        lVar1 = 0;
-      }
-      uVar6 = uVar6 + 1;
-      param_4 = param_4 + 1;
-    } while ((uVar6 & 0xffffffff) < (param_3 & 0xffffffff));
-  }
-  uVar6 = 0;
-  if ((param_5 & 0xffffffff) != 0) {
-    do {
-      if ((int)lVar1 < 0) {
-        return lVar1;
-      }
-      uVar2 = fn_82A59718(*(unsigned int *)(param_1 + 4),*param_6);
-      iVar3 = fn_82A598F0(param_1 + 0x38,uVar2);
-      lVar1 = -0x7ff8fff2;
-      if (iVar3 != 0) {
-        fn_82A761A0(uVar2);
-        lVar1 = 0;
-      }
-      uVar6 = uVar6 + 1;
-      param_6 = param_6 + 1;
-    } while ((uVar6 & 0xffffffff) < (param_5 & 0xffffffff));
-  }
-  if ((-1 < (int)lVar1) && (lVar1 = fn_82A76C60(param_1), -1 < lVar1)) {
-    lVar1 = (param_3 & 0x3fffffff) << 2;
-    if (0x3fffffff < (param_3 & 0xffffffff)) {
-      lVar1 = -1;
-    }
-    iVar3 = fn_82A3FF60(0xffffffff83219d50,lVar1,0x20970006,0);
-    *(int *)(param_1 + 0x78) = iVar3;
-    if (iVar3 != 0) {
-      lVar1 = (param_5 & 0x3fffffff) << 2;
-      if (0x3fffffff < (param_5 & 0xffffffff)) {
-        lVar1 = -1;
-      }
-      iVar3 = fn_82A3FF60(0xffffffff83219d50,lVar1,0x20970006,0);
-      *(int *)(param_1 + 0x7c) = iVar3;
-      if (iVar3 != 0) {
-        piVar4 = *(int **)(param_1 + 0x28);
-        if ((param_3 & 0xffffffff) != 0) {
-          iVar3 = 0;
-          do {
-            if (piVar4 == (int *)0x0) {
-              iVar5 = 0;
-            }
-            else {
-              iVar5 = *piVar4;
-              piVar4 = (int *)piVar4[1];
-            }
-            *(int *)(*(int *)(param_1 + 0x78) + iVar3) = iVar5 + 0x38;
-            iVar3 = iVar3 + 4;
-            param_3 = param_3 - 1;
-          } while (param_3 != 0);
-        }
-        piVar4 = *(int **)(param_1 + 0x50);
-        if ((param_5 & 0xffffffff) == 0) {
-          return 0;
-        }
-        iVar3 = 0;
-        do {
-          if (piVar4 == (int *)0x0) {
-            iVar5 = 0;
-          }
-          else {
-            iVar5 = *piVar4;
-            piVar4 = (int *)piVar4[1];
-          }
-          *(int *)(iVar3 + *(int *)(param_1 + 0x7c)) = iVar5 + 0x38;
-          iVar3 = iVar3 + 4;
-          param_5 = param_5 - 1;
-        } while (param_5 != 0);
-        return 0;
-      }
-    }
-    lVar1 = -0x7ff8fff2;
-  }
-  return lVar1;
-}
+    int result = fn_82A81840(state, params);
+    const int noMemory = (int)0x8007000e;
+    unsigned int i;
+    Node_82A76E78 *node;
 
+    for (i = 0; i < firstCount; ++i) {
+        unsigned char *object;
+
+        if (result < 0) {
+            break;
+        }
+        object = fn_82A59718(state->lookup, first[i]);
+        if (fn_82A598F0(&state->first, object) != 0) {
+            result = 0;
+            fn_82A761A0(object);
+        } else {
+            result = noMemory;
+        }
+    }
+    for (i = 0; i < secondCount; ++i) {
+        unsigned char *object;
+
+        if (result < 0) {
+            return result;
+        }
+        object = fn_82A59718(state->lookup, second[i]);
+        if (fn_82A598F0(&state->second, object) != 0) {
+            result = 0;
+            fn_82A761A0(object);
+        } else {
+            result = noMemory;
+        }
+    }
+    if (result >= 0) {
+        result = fn_82A76C60(state);
+    }
+    if (result < 0) {
+        goto done;
+    }
+    state->firstArray =
+        fn_82A3FF60(lbl_83219D50, firstCount <= 0x3fffffff ? firstCount * 4 : -1, 0x20970006, 0);
+    if (state->firstArray == 0) {
+        result = noMemory;
+        goto done;
+    }
+    state->secondArray =
+        fn_82A3FF60(lbl_83219D50, secondCount <= 0x3fffffff ? secondCount * 4 : -1, 0x20970006, 0);
+    if (state->secondArray == 0) {
+        result = noMemory;
+        goto done;
+    }
+    node = state->first.head;
+    result = 0;
+    for (i = 0; i < firstCount; ++i) {
+        unsigned char *object;
+
+        if (node != 0) {
+            object = node->object;
+            node = node->next;
+        } else {
+            object = 0;
+        }
+        state->firstArray[i] = object + 0x38;
+    }
+    node = state->second.head;
+    for (i = 0; i < secondCount; ++i) {
+        unsigned char *object;
+
+        if (node != 0) {
+            object = node->object;
+            node = node->next;
+        } else {
+            object = 0;
+        }
+        state->secondArray[i] = object + 0x38;
+    }
+done:
+    return result;
+}

@@ -1,46 +1,60 @@
-extern unsigned int *auStack_50;
-extern int fn_82924628();
-extern unsigned int lbl_8316E320;
+typedef struct Stream_82B8FC58 Stream_82B8FC58;
+typedef struct VT_82B8FC58 {
+  void *slot0;
+  void (*fn4)(Stream_82B8FC58 *, int, int, void *);
+  void (*fn8)(Stream_82B8FC58 *, int, int, void *);
+} VT_82B8FC58;
 
+struct Stream_82B8FC58 {
+  VT_82B8FC58 *vt;
+  char pad04[0x4];
+  unsigned int state;
+  char pad0c[0xc];
+  int e18;
+  char pad1c[0x4];
+  int e20;
+  int e24[4];
+  int e34;
+  char pad38[0x1c];
+  int e54;
+  int e58;
+  char pad5c[0xc];
+  int e68;
+  char pad6c[0x8];
+  int e74;
+  int e78;
+};
 
-void fn_82B8FC58(int *param_1)
+extern void fn_82924628(Stream_82B8FC58 *s, int *values);
+extern char lbl_8316E320[];
 
+void fn_82B8FC58(Stream_82B8FC58 *s)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned char auStack_50 [80];
-  
-  iVar1 = param_1[0x1a];
-  iVar2 = param_1[0x1d];
-  iVar3 = param_1[8];
-  iVar4 = param_1[0xd];
-  iVar5 = param_1[6];
-  param_1[0x1a] = 1;
-  param_1[0x1d] = param_1[0x1e];
-  param_1[8] = (int)auStack_50;
-  param_1[0xd] = (int)&lbl_8316E320;
-  param_1[6] = 0;
-  if ((param_1[2] != 1) && (param_1[2] != 4)) {
-    iVar7 = param_1[0x15];
-    iVar6 = param_1[0x16];
-    param_1[0x16] = (int)(param_1 + 9);
-    param_1[0x15] = 1;
-    fn_82924628();
-    param_1[0x15] = iVar7;
-    param_1[0x16] = iVar6;
+  char buf[16];
+  int a = s->e68;
+  int b = s->e74;
+  int c = s->e20;
+  int d = s->e34;
+  int e = s->e18;
+  s->e68 = 1;
+  s->e74 = s->e78;
+  s->e20 = (int)buf;
+  s->e34 = (int)lbl_8316E320;
+  s->e18 = 0;
+  if (s->state != 1 && s->state != 4) {
+    int g = s->e58;
+    int f = s->e54;
+    s->e58 = (int)s->e24;
+    s->e54 = 1;
+    fn_82924628(s, s->e24);
+    s->e54 = f;
+    s->e58 = g;
   }
-  (**(int (***)())(*param_1 + 8))(param_1,0,0,param_1 + 9);
-  (**(int (***)())(*param_1 + 4))(param_1,0,0,param_1 + 9);
-  param_1[0x1a] = iVar1;
-  param_1[0x1d] = iVar2;
-  param_1[8] = iVar3;
-  param_1[0xd] = iVar4;
-  param_1[6] = iVar5;
-  return;
+  s->vt->fn8(s, 0, 0, s->e24);
+  s->vt->fn4(s, 0, 0, s->e24);
+  s->e68 = a;
+  s->e74 = b;
+  s->e20 = c;
+  s->e34 = d;
+  s->e18 = e;
 }
-

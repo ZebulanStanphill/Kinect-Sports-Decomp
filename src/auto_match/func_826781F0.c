@@ -1,80 +1,57 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Key_826781F0 {
+    unsigned char bytes[32];
+} Key_826781F0;
 
-extern int memcpy();
+typedef struct Desc_826781F0 {
+    int id;          /* 0x00 */
+    float values[6]; /* 0x04 */
+    int extraA;      /* 0x1c */
+    int extraB;      /* 0x20 */
+} Desc_826781F0;
 
-void fn_826781F0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Request_826781F0 {
+    int state;             /* 0x00 */
+    int owner;             /* 0x04 */
+    int result;            /* 0x08 */
+    Key_826781F0 key; /* 0x0c */
+    Desc_826781F0 primary; /* 0x2c */
+    Desc_826781F0 secondary; /* 0x50 */
+} Request_826781F0;
+
+static __forceinline void CopyDesc(Desc_826781F0 *dst, const Desc_826781F0 *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    dst->id = src->id;
+    dst->values[0] = src->values[0];
+    dst->values[1] = src->values[1];
+    dst->values[2] = src->values[2];
+    dst->values[3] = src->values[3];
+    dst->values[4] = src->values[4];
+    dst->values[5] = src->values[5];
+    dst->extraA = src->extraA;
+    dst->extraB = src->extraB;
+}
 
-    r29 = r4;
-    r31 = r3;
-    r11 = r5;
-    r30 = r6;
-    r4 = r8;
-    if (((r5) != (0))) goto L_8267824C;
-    if (((r6) != (0))) goto L_82678240;
-    if (((r7) != (0))) goto L_82678240;
-    r3 = r3 + (12);
-    r5 = 32;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r11);
-    goto L_82678304;
-L_82678240:
-    if (((r11) != (0))) goto L_8267824C;
-    r11 = r30;
-L_8267824C:
-    r10 = 2;
-    r9 = -1;
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    r3 = r31 + (12);
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r5 = 32;
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    *(float *)(((char *)(r31) + (48))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (8))));
-    *(float *)(((char *)(r31) + (52))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (12))));
-    *(float *)(((char *)(r31) + (56))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r31) + (60))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (20))));
-    *(float *)(((char *)(r31) + (64))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (24))));
-    *(float *)(((char *)(r31) + (68))) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r9);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    if (((r30) == (0))) goto L_82678304;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = r31 + (80);
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r30) + (4))));
-    *(float *)(((char *)(r31) + (84))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r30) + (8))));
-    *(float *)(((char *)(r31) + (88))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r30) + (12))));
-    *(float *)(((char *)(r31) + (92))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r30) + (16))));
-    *(float *)(((char *)(r31) + (96))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r30) + (20))));
-    *(float *)(((char *)(r31) + (100))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r30) + (24))));
-    *(float *)(((char *)(r31) + (104))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    *(unsigned int *)(((char *)(r31) + (108))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    *(unsigned int *)(((char *)(r31) + (112))) = (unsigned int)(r11);
-L_82678304:
-    r11 = 3;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r29);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    return;
+void fn_826781F0(Request_826781F0 *request, int owner, const Desc_826781F0 *primary,
+                 const Desc_826781F0 *secondary, const void *other, const Key_826781F0 *key)
+{
+    if (primary == 0 && secondary == 0 && other == 0) {
+        request->key = *key;
+        request->primary.id = 0;
+    } else {
+        const Desc_826781F0 *source = primary;
+
+        if (source == 0) {
+            source = secondary;
+        }
+
+        request->state = 2;
+        CopyDesc(&request->primary, source);
+        request->result = -1;
+        request->key = *key;
+        if (secondary != 0) {
+            CopyDesc(&request->secondary, secondary);
+        }
+    }
+    request->owner = owner;
+    request->state = 3;
 }

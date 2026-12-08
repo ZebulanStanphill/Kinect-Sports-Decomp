@@ -1,65 +1,76 @@
-extern int fn_82230300();
-extern int fn_8225C590();
-extern int fn_8225D168();
-extern int fn_8251FA58();
-extern int fn_82529320();
+typedef struct {
+  char pad0[0x400];
+  char tail[1];
+} Sub_824844E0;
 
+typedef struct {
+  char pad0[0x18dc];
+  unsigned int f18dc;
+  unsigned int f18e0;
+  unsigned int f18e4;
+  char pad18e8[0x18f0 - 0x18e8];
+  unsigned int p[8];
+} Obj_824844E0;
 
-void fn_824844E0(int param_1)
+extern void fn_8251FA58(unsigned int);
+extern void *fn_8225C590(void);
+extern void fn_8225D168(void *, unsigned int);
+extern void fn_82529320(unsigned int, int);
+extern void fn_82230300(void *, int, int);
 
+void fn_824844E0(Obj_824844E0 *self)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  
-  if (*(int *)(param_1 + 0x18dc) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x18dc) = 0;
-  }
-  uVar1 = fn_8225C590();
-  fn_8225D168(uVar1,*(unsigned int *)(param_1 + 0x18e0));
-  if (*(int *)(param_1 + 0x18e4) != 0) {
-    fn_82529320(*(int *)(param_1 + 0x18e4),0);
-    *(unsigned int *)(param_1 + 0x18e4) = 0;
-  }
-  if (*(int *)(param_1 + 0x18f0) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x18f0) = 0;
-  }
-  if (*(int *)(param_1 + 0x18f4) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x18f4) = 0;
-  }
-  if (*(int *)(param_1 + 0x18f8) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x18f8) = 0;
-  }
-  if (*(int *)(param_1 + 0x18fc) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x18fc) = 0;
-  }
-  if (*(int *)(param_1 + 0x1900) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x1900) = 0;
-  }
-  if (*(int *)(param_1 + 0x1904) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x1904) = 0;
-  }
-  if (*(int *)(param_1 + 0x1908) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x1908) = 0;
-  }
-  if (*(int *)(param_1 + 0x190c) != 0) {
-    fn_8251FA58();
-    *(unsigned int *)(param_1 + 0x190c) = 0;
-  }
-  lVar2 = 3;
-  param_1 = param_1 + 0x1cb8;
-  do {
-    param_1 = param_1 + -0x420;
-    fn_82230300(param_1,1,0);
-    lVar2 = lVar2 + -1;
-  } while (-1 < lVar2);
-  return;
-}
+  int i;
+  void *v;
+  char *q;
+  Sub_824844E0 *s;
 
+  if (self->f18dc != 0) {
+    fn_8251FA58(self->f18dc);
+    self->f18dc = 0;
+  }
+  v = fn_8225C590();
+  fn_8225D168(v, self->f18e0);
+  if (self->f18e4 != 0) {
+    fn_82529320(self->f18e4, 0);
+    self->f18e4 = 0;
+  }
+  if (self->p[0] != 0) {
+    fn_8251FA58(self->p[0]);
+    self->p[0] = 0;
+  }
+  if (self->p[1] != 0) {
+    fn_8251FA58(self->p[1]);
+    self->p[1] = 0;
+  }
+  if (self->p[2] != 0) {
+    fn_8251FA58(self->p[2]);
+    self->p[2] = 0;
+  }
+  if (self->p[3] != 0) {
+    fn_8251FA58(self->p[3]);
+    self->p[3] = 0;
+  }
+  if (self->p[4] != 0) {
+    fn_8251FA58(self->p[4]);
+    self->p[4] = 0;
+  }
+  if (self->p[5] != 0) {
+    fn_8251FA58(self->p[5]);
+    self->p[5] = 0;
+  }
+  if (self->p[6] != 0) {
+    fn_8251FA58(self->p[6]);
+    self->p[6] = 0;
+  }
+  if (self->p[7] != 0) {
+    fn_8251FA58(self->p[7]);
+    self->p[7] = 0;
+  }
+  s = (Sub_824844E0 *)((char *)self + 0x18b8);
+  q = s->tail;
+  for (i = 3; i >= 0; i--) {
+    q -= 0x420;
+    fn_82230300(q, 1, 0);
+  }
+}

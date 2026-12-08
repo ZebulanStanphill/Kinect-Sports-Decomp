@@ -1,112 +1,108 @@
-extern unsigned int *auStack_6c;
-extern unsigned int *auStack_80;
-extern int fn_82E5E1F0();
-extern int fn_82E5E288();
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int lbl_8214C2B0;
-extern unsigned int lbl_8214C2B8;
-extern unsigned int lbl_821537B8;
-extern unsigned int lbl_821537C8;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
 
+typedef struct { U64 a, b; } Key_82E5E390;
+typedef struct { U32 w[4]; } Guid_82E5E390;
+typedef struct Obj_82E5E390 { void **vt; } Obj_82E5E390;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern Guid_82E5E390 lbl_8202E618;
+extern Key_82E5E390 lbl_8214C2B0;
+extern Key_82E5E390 lbl_8214C290;
+extern Key_82E5E390 lbl_8214C2A0;
+extern unsigned char lbl_821537B8[];
 
-__int64 fn_82E5E390(int *param_1)
+extern int fn_82E5E288(Obj_82E5E390 *obj, const Key_82E5E390 *key);
+extern int fn_82E5E1F0(Obj_82E5E390 *obj, const Key_82E5E390 *key, U32 *out, int flags);
 
+typedef void (*ReleaseFn_82E5E390)(Obj_82E5E390 *);
+typedef int (*GetCountFn_82E5E390)(Obj_82E5E390 *, U32 *);
+typedef int (*GetItemFn_82E5E390)(Obj_82E5E390 *, U32, U16 *, Obj_82E5E390 **);
+typedef int (*GetSubFn_82E5E390)(Obj_82E5E390 *, Obj_82E5E390 **);
+typedef int (*GetGuidFn_82E5E390)(Obj_82E5E390 *, Guid_82E5E390 *);
+typedef int (*SetFn_82E5E390)(Obj_82E5E390 *, Key_82E5E390, int, int, int);
+
+static __forceinline int Cmp16_82E5E390(const unsigned char *p, const unsigned char *q)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  __int64 lVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  unsigned char *pbVar6;
-  unsigned char *pbVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned short auStack_80 [2];
-  int *piStack_7c;
-  int *piStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int auStack_6c [3];
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  
-  auStack_6c[0] = 0;
-  uStack_60 = lbl_8202E618;
-  piStack_7c = (int *)0x0;
-  uStack_5c = lbl_8202E61C;
-  uStack_58 = lbl_8202E620;
-  auStack_80[0] = 0;
-  piStack_78 = (int *)0x0;
-  uStack_54 = lbl_8202E624;
-  uStack_74 = 0;
-  uStack_70 = 0;
-  lVar3 = (**(int (***)())(*param_1 + 0x84))(param_1,auStack_6c);
-  if ((-1 < lVar3) && (uVar8 = 0, auStack_6c[0] != 0)) {
+    const unsigned char *e = p + 16;
+    int d;
     do {
-      if (piStack_7c != (int *)0x0) {
-        (**(int (***)())(*piStack_7c + 8))();
-        piStack_7c = (int *)0x0;
-      }
-      lVar3 = (**(int (***)())(*param_1 + 0x88))(param_1,uVar8,auStack_80,&piStack_7c);
-      if (lVar3 < 0) break;
-      iVar5 = fn_82E5E288(piStack_7c,0xffffffff8214c2b0);
-      if (iVar5 == 0) {
-        if (piStack_78 != (int *)0x0) {
-          (**(int (***)())(*piStack_78 + 8))();
-          piStack_78 = (int *)0x0;
-        }
-        lVar3 = (**(int (***)())(*piStack_7c + 0x90))(piStack_7c,&piStack_78);
-        if (lVar3 < 0) break;
-        lVar3 = (**(int (***)())(*piStack_78 + 0x84))(piStack_78,&uStack_60);
-        if (lVar3 < 0) break;
-        pbVar6 = (unsigned char *)&uStack_60;
-        pbVar7 = &lbl_821537B8;
-        do {
-          bVar1 = *pbVar7;
-          bVar2 = *pbVar6;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar7 = pbVar7 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (pbVar7 != &lbl_821537C8);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-          uVar4 = fn_82E5E1F0(piStack_7c,0xffffffff8214c290,&uStack_74,0);
-          uVar9 = ((uVar4 & 0xffffffff) >> 0x1f) - 1 & (unsigned __int64)uStack_74;
-          uStack_74 = (unsigned int)uVar9;
-          uVar4 = fn_82E5E1F0(piStack_7c,0xffffffff8214c2a0,&uStack_70,0);
-          uVar4 = ((uVar4 & 0xffffffff) >> 0x1f) - 1 & (unsigned __int64)uStack_70;
-          uStack_70 = (unsigned int)uVar4;
-          if (uVar4 < uVar9) {
-            uVar4 = uVar9;
-          }
-          if ((99999 < uVar4) || (uVar4 == 0)) {
-            lVar3 = (**(int (***)())(*piStack_7c + 0xa0))(piStack_7c,lbl_8214C2B0,lbl_8214C2B8,2,0,0);
-            if (lVar3 < 0) break;
-          }
-        }
-      }
-      uVar8 = uVar8 + 1;
-    } while ((uVar8 & 0xffffffff) < (unsigned __int64)auStack_6c[0]);
-  }
-  if (piStack_7c != (int *)0x0) {
-    (**(int (***)())(*piStack_7c + 8))();
-    piStack_7c = (int *)0x0;
-  }
-  if (piStack_78 != (int *)0x0) {
-    (**(int (***)())(*piStack_78 + 8))();
-  }
-  return lVar3;
+        d = *p - *q;
+        if (d != 0)
+            break;
+        p++;
+        q++;
+    } while ((int)p != (int)e);
+    return d;
 }
 
+int fn_82E5E390(Obj_82E5E390 *self)
+{
+    Guid_82E5E390 guid;
+    U16 kind;
+    Obj_82E5E390 *item;
+    Obj_82E5E390 *sub;
+    U32 a;
+    U32 b;
+    U32 count;
+    U32 ta;
+    U32 tb;
+    U32 m;
+    U32 i;
+    int hr;
+
+    count = 0;
+    guid = lbl_8202E618;
+    item = 0;
+    kind = 0;
+    sub = 0;
+    a = 0;
+    b = 0;
+    hr = ((GetCountFn_82E5E390)self->vt[0x84 / 4])(self, &count);
+    if (hr >= 0) {
+        for (i = 0; i < count; i++) {
+            if (item != 0) {
+                ((ReleaseFn_82E5E390)item->vt[2])(item);
+                item = 0;
+            }
+            hr = ((GetItemFn_82E5E390)self->vt[0x88 / 4])(self, i, &kind, &item);
+            if (hr < 0)
+                break;
+            if (fn_82E5E288(item, &lbl_8214C2B0) == 0) {
+                if (sub != 0) {
+                    ((ReleaseFn_82E5E390)sub->vt[2])(sub);
+                    sub = 0;
+                }
+                hr = ((GetSubFn_82E5E390)item->vt[0x90 / 4])(item, &sub);
+                if (hr < 0)
+                    break;
+                hr = ((GetGuidFn_82E5E390)sub->vt[0x84 / 4])(sub, &guid);
+                if (hr < 0)
+                    break;
+                if (Cmp16_82E5E390(lbl_821537B8, (const unsigned char *)&guid) == 0) {
+                    ta = (((U32)fn_82E5E1F0(item, &lbl_8214C290, &a, 0) >> 31) - 1) & a;
+                    a = ta;
+                    tb = (((U32)fn_82E5E1F0(item, &lbl_8214C2A0, &b, 0) >> 31) - 1) & b;
+                    b = tb;
+                    m = tb;
+                    if (ta > m)
+                        m = ta;
+                    if (m >= 100000 || m == 0) {
+                        hr = ((SetFn_82E5E390)item->vt[0xa0 / 4])(item, lbl_8214C2B0, 2, 0, 0);
+                        if (hr < 0)
+                            break;
+                    }
+                }
+            }
+        }
+    }
+    if (item != 0) {
+        ((ReleaseFn_82E5E390)item->vt[2])(item);
+        item = 0;
+    }
+    if (sub != 0) {
+        ((ReleaseFn_82E5E390)sub->vt[2])(sub);
+    }
+    return hr;
+}

@@ -1,129 +1,90 @@
 #include "xdk/vectorintrinsics.h"
 
-extern __vector4 fn_829F4D00();
-extern float lbl_82006848;
+typedef struct Owner_82A03D08 {
+    char pad0[0x40e8];
+    float scale;
+} Owner_82A03D08;
 
-void fn_82A03D08(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
+extern const float lbl_82006848; /* 0.001 */
+
+__vector4 fn_829F4D00(void);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v125, v126, v127;
-    unsigned int cr6 = 0;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    f13 = (double)(*(const float *)(((char *)(r4) + (16616))));
-    r10 = ((unsigned int)stack) + (272);
-    v125 = v1;
-    r9 = ((unsigned int)stack) + (112);
-    v126 = v2;
-    r30 = r3;
-    v127 = v4;
-    r31 = r4 + (16616);
-    *(__vector4 *)(r10) = v3;
-    *(__vector4 *)(r9) = v3;
-    if (((f13) == (f0))) goto L_82A03EFC;
-    v1 = fn_829F4D00();
-    v63 = __vspltisw(0x0);
-    r11 = ((unsigned int)stack) + (96);
-    v62 = __vpermwi(v1, 24);
-    v61 = __vpermwi(v63, 24);
-    *(__vector4 *)(r11) = v1;
-    v60 = __vcmpeqfpR(v62, v61, &cr6);
-    r9 = (unsigned int)&lbl_82006848;
-    f13 = (double)(*(const float *)((stack + (108))));
-    r8 = (~(r10 | r10));
-    f0 = (double)(*(const float *)((&lbl_82006848)));
-    f12 = (double)(float)(f13 * f0);
-    *(float *)((stack + (108))) = (float)(f12);
-    if (((r7) == (0))) goto L_82A03E48;
-    v59 = __vspltisw(0x1);
-    r10 = ((unsigned int)stack) + (96);
-    v58 = __lvlx((const void *)(r31), (int)(0));
-    r8 = ((unsigned int)stack) + (96);
-    v8 = __vspltw(v58, 0x0);
-    v10 = __vcfsx(v59, 0x1);
-    r6 = ((unsigned int)stack) + (80);
-    v57 = *(const __vector4 *)(r10);
-    v56 = __lvlx((const void *)(r9), (int)(0));
-    v57 = __vrlimi(v57, v56, 0x1, 1);
-    v55 = __vmsum3fp(v127, v57);
-    *(__vector4 *)(r8) = v55;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)((stack + (80))) = (float)(f0);
-    v54 = __lvlx((const void *)(r5), (int)(0));
-    v53 = __lvlx((const void *)(r6), (int)(0));
-    v52 = __vspltw(v53, 0x0);
-    v51 = __vmulfp(v127, v52);
-    v50 = __vspltw(v54, 0x0);
-    v49 = __vmulfp(v57, v50);
-    v48 = __vsubfp(v127, v51);
-    v47 = __vsubfp(v48, v49);
-    v46 = __vmsum3fp(v47, v47);
-    v0 = __vrsqrtefp(v46);
-    v11 = v46;
-    v13 = __vmulfp(v46, v10);
-    v9 = __vcmpeqfp(v46, v63);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v47, v0);
-    v13 = __vsel(v0, v11, v9);
-    v0 = v8;
-    goto L_82A03EF0;
-L_82A03E48:
-    v45 = __vsubfp(v125, v126);
-    v44 = __vspltisw(0x1);
-    r11 = ((unsigned int)stack) + (96);
-    v43 = __lvlx((const void *)(r31), (int)(0));
-    r9 = ((unsigned int)stack) + (80);
-    v9 = __vspltw(v43, 0x0);
-    v0 = __vcfsx(v44, 0x1);
-    v42 = __vmsum3fp(v45, v45);
-    v13 = __vrsqrtefp(v42);
-    v12 = v42;
-    v11 = __vmulfp(v42, v0);
-    v8 = __vcmpeqfp(v42, v63);
-    v10 = __vmulfp(v13, v13);
-    v7 = __vnmsubfp(v11, v10, v0);
-    v13 = __vmaddfp(v13, v7, v13);
-    v13 = __vmulfp(v45, v13);
-    v11 = __vsel(v13, v12, v8);
-    v41 = __vmsum3fp(v127, v11);
-    *(__vector4 *)(r11) = v41;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)((stack + (80))) = (float)(f0);
-    v40 = __lvlx((const void *)(r8), (int)(0));
-    v39 = __lvlx((const void *)(r9), (int)(0));
-    v38 = __vspltw(v39, 0x0);
-    v37 = __vmulfp(v127, v38);
-    v36 = __vspltw(v40, 0x0);
-    v35 = __vmulfp(v11, v36);
-    v34 = __vsubfp(v127, v37);
-    v33 = __vsubfp(v34, v35);
-    v32 = __vmsum3fp(v33, v33);
-    v13 = __vrsqrtefp(v32);
-    v12 = v32;
-    v10 = __vmulfp(v32, v0);
-    v8 = __vcmpeqfp(v32, v63);
-    v11 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v10, v11, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v33, v0);
-    v13 = __vsel(v0, v12, v8);
-    v0 = v9;
-L_82A03EF0:
-    v0 = __vmaddfp(v0, v13, v126);
-    r11 = ((unsigned int)stack) + (112);
-    *(__vector4 *)(r11) = v0;
-L_82A03EFC:
-    r11 = ((unsigned int)stack) + (112);
-    f0 = (double)(*(const float *)((stack + (284))));
-    *(float *)((stack + (124))) = (float)(f0);
-    r3 = r30;
-    v63 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r30) = v63;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline __vector4 ReplicateP(const float *p)
+{
+    return __vspltw(__lvlx(p, 0), 0);
+}
+
+static __forceinline int Vector3Equal(__vector4 a, __vector4 b)
+{
+    unsigned int cr;
+
+    a = __vpermwi(a, 24);
+    b = __vpermwi(b, 24);
+    __vcmpeqfpR(a, b, &cr);
+    return (cr & 0x80) != 0;
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Deflect(__vector4 d, __vector4 axis)
+{
+    __vector4 dot = __vmsum3fp(d, axis);
+    float t = dot.vector4_f32[0];
+    __vector4 side = __vsubfp(__vsubfp(d, __vmulfp(d, ReplicateP(&t))), __vmulfp(axis, Replicate(0.5f)));
+
+    return Normalize3(side);
+}
+
+__vector4 *fn_82A03D08(__vector4 *result, Owner_82A03D08 *self, __vector4 a, __vector4 b,
+                       __vector4 c, __vector4 d)
+{
+    __vector4 plane;
+    __vector4 r = c;
+
+    if (self->scale != 0.0f) {
+        __vector4 dir;
+        __vector4 speed;
+        int valid;
+
+        plane = fn_829F4D00();
+        valid = !Vector3Equal(plane, __vspltisw(0));
+        plane.vector4_f32[3] *= lbl_82006848;
+        if (valid) {
+            float one = 1.0f;
+            __vector4 axis = __vrlimi(plane, __lvlx(&one, 0), 1, 1);
+
+            dir = Deflect(d, axis);
+            speed = ReplicateP(&self->scale);
+        } else {
+            __vector4 axis = Normalize3(__vsubfp(a, b));
+
+            dir = Deflect(d, axis);
+            speed = ReplicateP(&self->scale);
+        }
+        r = __vmaddfp(dir, speed, b);
+    }
+    r.vector4_f32[3] = c.vector4_f32[3];
+    *result = r;
+    return result;
 }

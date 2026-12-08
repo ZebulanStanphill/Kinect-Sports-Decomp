@@ -1,88 +1,103 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Unknown_82A43A98 Unknown_82A43A98;
+typedef struct UnknownVt_82A43A98 {
+    void *QueryInterface;
+    void *AddRef;
+    unsigned long (*Release)(Unknown_82A43A98 *self);
+} UnknownVt_82A43A98;
+struct Unknown_82A43A98 {
+    UnknownVt_82A43A98 *vt;
+};
 
-extern void fn_82A403E8();
-extern int fn_82A43118();
-extern unsigned __int64 fn_82A4FA30();
-extern int fn_82A507C0();
-extern int fn_82A51730();
+typedef struct Target_82A43A98 Target_82A43A98;
+typedef struct TargetVt_82A43A98 {
+    long (*Bind)(Target_82A43A98 *self, unsigned int key);
+} TargetVt_82A43A98;
+struct Target_82A43A98 {
+    TargetVt_82A43A98 *vt;
+};
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Device_82A43A98 Device_82A43A98;
+typedef struct DeviceVt_82A43A98 {
+    void *f0[0x2c / 4];
+    long (*Attach)(Device_82A43A98 *self, int id, unsigned int key);   /* 0x2c */
+} DeviceVt_82A43A98;
+struct Device_82A43A98 {
+    DeviceVt_82A43A98 *vt;
+};
 
-uint fn_82A43A98(void *param_1,int param_2)
+typedef struct Desc_82A43A98 {
+    int f0;
+    int id;
+} Desc_82A43A98;
 
+typedef struct State_82A43A98 {
+    int x0;
+    unsigned int value;
+    unsigned int pending;
+} State_82A43A98;
+
+typedef struct Obj_82A43A98 {
+    int f0;
+    int shared;                 /* 0x04 */
+    char pad8[0x30 - 0x8];
+    int context;                /* 0x30 */
+    void *source;               /* 0x34 */
+    unsigned int flags;         /* 0x38 */
+    State_82A43A98 state;       /* 0x3c */
+    char pad48[0x78 - 0x48];
+    Desc_82A43A98 *desc;        /* 0x78 */
+    char pad7c[0x84 - 0x7c];
+    Target_82A43A98 *target;    /* 0x84 */
+    char pad88[0x8c - 0x88];
+    Device_82A43A98 *device;    /* 0x8c */
+} Obj_82A43A98;
+
+extern int fn_82A51730(Obj_82A43A98 *self);
+extern long fn_82A4FA30(void *source);
+extern void fn_82A403E8(int context, void *object);
+extern long fn_82A43118(Unknown_82A43A98 **out);
+extern long fn_82A507C0(Obj_82A43A98 *self, Unknown_82A43A98 *src, Device_82A43A98 *device, int w, int h,
+                        Target_82A43A98 **out);
+
+long fn_82A43A98(Obj_82A43A98 *p, unsigned int value)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  uint uVar3;
-  int *apiStack_30 [2];
-  
-  uVar3 = 0;
-  if (param_2 != *(int *)((int)param_1 + 0x40)) {
-    if ((*(uint *)((int)param_1 + 0x38) & 4) == 0) {
-      *(int *)((int)param_1 + 0x44) = param_2;
-      *(int *)((int)param_1 + 0x40) = param_2;
-      *(undefined4 *)((int)param_1 + 0x3c) = *(undefined4 *)((int)param_1 + 0x3c);
-      iVar2 = fn_82A51730(param_1);
-      uVar3 = (ulonglong)iVar2;
-      if ((longlong)uVar3 >= 0) {
-        if (*(int *)((int)param_1 + 0x34) == 0) {
-          uVar3 = 0;
-        }
-        else {
-          uVar3 = fn_82A4FA30();
-        }
-        if ((int)uVar3 >= 0) {
-          if ((*(uint *)((int)param_1 + 0x38) & 8) != 0) {
-            fn_82A403E8(*(int *)((int)param_1 + 0x30));
-            *(undefined4 *)((int)param_1 + 0x84) = 0;
-            apiStack_30[0] = (int *)0x0;
-            iVar2 = fn_82A43118(apiStack_30);
-            if ((longlong)iVar2 < 0) {
-              return (longlong)iVar2;
+    long hr = 0;
+
+    if (value != p->state.value) {
+        if (p->flags & 4) {
+            hr = (long)0x88960001;
+        } else {
+            State_82A43A98 state;
+            state.x0 = p->state.x0;
+            state.pending = value;
+            state.value = value;
+            p->state = state;
+            hr = fn_82A51730(p);
+            if (hr >= 0) {
+                hr = p->source != 0 ? fn_82A4FA30(p->source) : 0;
+                if (hr >= 0) {
+                    if (p->flags & 8) {
+                        Unknown_82A43A98 *src;
+                        fn_82A403E8(p->context, p->target);
+                        p->target = 0;
+                        src = 0;
+                        hr = fn_82A43118(&src);
+                        if (hr >= 0) {
+                            Desc_82A43A98 *desc;
+                            desc = p->desc;
+                            hr = fn_82A507C0(p, src, p->device, p->desc->id, desc->id, &p->target);
+                            src->vt->Release(src);
+                            if (hr >= 0) {
+                                if (p->shared == 0)
+                                    hr = p->target->vt->Bind(p->target, 0x1337f001);
+                            }
+                        }
+                    }
+                    if (hr >= 0)
+                        hr = p->device->vt->Attach(p->device, p->desc->id, 0x1337f001);
+                }
             }
-            iVar2 = *(int *)(*(int *)((int)param_1 + 0x78) + 4);
-            iVar2 = fn_82A507C0(param_1,(int)apiStack_30[0],*(int *)((int)param_1 + 0x8c),iVar2,
-                                iVar2,(int)param_1 + 0x84);
-            uVar3 = (ulonglong)iVar2;
-            (**(code **)(*apiStack_30[0] + 8))(apiStack_30[0]);
-            if (iVar2 < 0) {
-              return uVar3;
-            }
-            if (*(int *)((int)param_1 + 4) == 0) {
-              puVar1 = *(undefined4 **)((int)param_1 + 0x84);
-              uVar3 = (**(code **)*puVar1)(puVar1,0x1337f001);
-            }
-          }
-          if ((int)uVar3 >= 0) {
-            uVar3 = (**(code **)(**(int **)((int)param_1 + 0x8c) + 0x2c))
-                              (*(int **)((int)param_1 + 0x8c),
-                               *(undefined4 *)(*(int *)((int)param_1 + 0x78) + 4),0x1337f001);
-          }
         }
-      }
     }
-    else {
-      uVar3 = 0xffffffff88960001;
-    }
-  }
-  return uVar3;
+    return hr;
 }

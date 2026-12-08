@@ -1,172 +1,105 @@
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_d0;
-extern int fn_822AB0C8();
-extern int fn_82536690();
-extern int fn_8265C9E0();
-extern int fn_82F68CC0();
-extern unsigned int uStack_b0;
+typedef struct Desc_822AA108 {
+    int w[21];
+} Desc_822AA108;
 
+typedef struct Vec_822AA108 {
+    Desc_822AA108 *begin;
+    Desc_822AA108 *end;
+} Vec_822AA108;
 
-unsigned int *
-fn_822AA108(unsigned __int64 param_1,unsigned int *param_2,unsigned int param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+typedef struct Src_822AA108 {
+    int *pairs[14];
+    int *single;
+    int value;
+    int *a[4];
+    int *b[4];
+} Src_822AA108;
 
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_822AB0C8(void *mem, int a, int b, int c, int d, float f, int e,
+                         Desc_822AA108 *desc);
+extern void fn_82536690(int *self, void **item);
+
+static __forceinline int IsSet_822AA108(int *p)
 {
-  int *piVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned int uVar9;
-  unsigned int *in_stack_00000054;
-  int *in_stack_0000005c;
-  unsigned int auStack_d0 [4];
-  unsigned int auStack_c0 [4];
-  unsigned int uStack_b0;
-  
-  *param_2 = 0;
-  param_2[1] = 0;
-  piVar1 = (int *)*in_stack_0000005c;
-  param_2[2] = 0;
-  param_2[4] = 0;
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa19c:
-    param_2[5] = 0;
-    param_2[6] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[1];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa19c;
-    param_2[5] = *piVar1;
-    param_2[6] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[2];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa1f0:
-    param_2[7] = 0;
-    param_2[8] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[3];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa1f0;
-    param_2[7] = *piVar1;
-    param_2[8] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[4];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa244:
-    param_2[9] = 0;
-    param_2[10] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[5];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa244;
-    param_2[9] = *piVar1;
-    param_2[10] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[6];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa298:
-    param_2[0xb] = 0;
-    param_2[0xc] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[7];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa298;
-    param_2[0xb] = *piVar1;
-    param_2[0xc] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[8];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa2ec:
-    param_2[0xd] = 0;
-    param_2[0xe] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[9];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa2ec;
-    param_2[0xd] = *piVar1;
-    param_2[0xe] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[10];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-LAB_822aa340:
-    param_2[0xf] = 0;
-    param_2[0x10] = 0;
-  }
-  else {
-    piVar2 = (int *)in_stack_0000005c[0xb];
-    if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) goto LAB_822aa340;
-    param_2[0xf] = *piVar1;
-    param_2[0x10] = *piVar2;
-  }
-  piVar1 = (int *)in_stack_0000005c[0xc];
-  if ((piVar1 != (int *)0x0) && (*piVar1 != 0)) {
-    piVar2 = (int *)in_stack_0000005c[0xd];
-    if ((piVar2 != (int *)0x0) && (*piVar2 != 0)) {
-      param_2[0x11] = *piVar1;
-      param_2[0x12] = *piVar2;
-      goto LAB_822aa39c;
-    }
-  }
-  param_2[0x11] = 0;
-  param_2[0x12] = 0;
-LAB_822aa39c:
-  piVar1 = (int *)in_stack_0000005c[0xe];
-  if ((piVar1 == (int *)0x0) || (*piVar1 == 0)) {
-    param_2[0x13] = 0;
-    param_2[0x14] = 0;
-    param_2[0x15] = 0;
-    param_2[0x16] = 0;
-  }
-  else {
-    param_2[0x13] = *piVar1;
-    param_2[0x14] = *piVar1;
-    param_2[0x15] = *piVar1;
-    param_2[0x16] = *piVar1;
-  }
-  uVar9 = 0;
-  puVar3 = (unsigned int *)in_stack_0000005c[0x10];
-  puVar4 = (unsigned int *)in_stack_0000005c[0x11];
-  puVar5 = (unsigned int *)in_stack_0000005c[0x12];
-  puVar6 = (unsigned int *)in_stack_0000005c[0x13];
-  param_2[0x1b] = in_stack_0000005c[0xf];
-  param_2[0x17] = *puVar3;
-  puVar3 = (unsigned int *)in_stack_0000005c[0x14];
-  param_2[0x18] = *puVar4;
-  puVar4 = (unsigned int *)in_stack_0000005c[0x15];
-  param_2[0x19] = *puVar5;
-  puVar5 = (unsigned int *)in_stack_0000005c[0x16];
-  param_2[0x1a] = *puVar6;
-  puVar6 = (unsigned int *)in_stack_0000005c[0x17];
-  param_2[0x24] = *puVar3;
-  param_2[0x25] = *puVar4;
-  param_2[0x26] = *puVar5;
-  param_2[0x27] = *puVar6;
-  param_2[0x23] = 0;
-  if (param_3 != 0) {
-    lVar8 = 0;
-    do {
-      auStack_c0[0] = 0;
-      uStack_b0 = 0;
-      if (uVar9 < (unsigned int)((int)(in_stack_00000054[1] - *in_stack_00000054) / 0x54)) {
-        fn_82F68CC0(auStack_c0,lVar8 + (unsigned __int64)*in_stack_00000054,0x54);
-      }
-      uVar7 = fn_8265C9E0(0x128);
-      if ((uVar7 & 0xffffffff) == 0) {
-        auStack_d0[0] = 0;
-      }
-      else {
-        auStack_d0[0] = fn_822AB0C8(param_1,uVar7,param_4,param_5,param_6,param_7);
-      }
-      fn_82536690(param_2,auStack_d0);
-      uVar9 = uVar9 + 1;
-      lVar8 = lVar8 + 0x54;
-    } while (uVar9 < param_3);
-  }
-  return param_2;
+    return *p != 0;
 }
 
+static __forceinline void SetPair_822AA108(int *dst, int **pp)
+{
+    int *a = pp[0];
+    if (a != 0 && IsSet_822AA108(a)) {
+        int *b = pp[1];
+        if (b != 0 && IsSet_822AA108(b)) {
+            dst[0] = *a;
+            dst[1] = *b;
+            return;
+        }
+    }
+    dst[0] = 0;
+    dst[1] = 0;
+}
+
+int *fn_822AA108(int *self, unsigned int count, int a, int b, int c, int d,
+                 float f, int e, Vec_822AA108 *vec, Src_822AA108 *src)
+{
+    unsigned int i;
+    int *p;
+    void *mem;
+    void *item;
+    Desc_822AA108 desc;
+
+    self[0] = 0;
+    self[1] = 0;
+    self[2] = 0;
+    self[4] = 0;
+
+    SetPair_822AA108(&self[5], &src->pairs[0]);
+    SetPair_822AA108(&self[7], &src->pairs[2]);
+    SetPair_822AA108(&self[9], &src->pairs[4]);
+    SetPair_822AA108(&self[11], &src->pairs[6]);
+    SetPair_822AA108(&self[13], &src->pairs[8]);
+    SetPair_822AA108(&self[15], &src->pairs[10]);
+    SetPair_822AA108(&self[17], &src->pairs[12]);
+
+    p = src->single;
+    if (p != 0 && IsSet_822AA108(p)) {
+        self[0x13] = *p;
+        self[0x14] = *p;
+        self[0x15] = *p;
+        self[0x16] = *p;
+    } else {
+        self[0x13] = 0;
+        self[0x14] = 0;
+        self[0x15] = 0;
+        self[0x16] = 0;
+    }
+
+    self[0x1b] = src->value;
+    self[0x17] = *src->a[0];
+    self[0x18] = *src->a[1];
+    self[0x19] = *src->a[2];
+    self[0x1a] = *src->a[3];
+    self[0x24] = *src->b[0];
+    self[0x25] = *src->b[1];
+    self[0x26] = *src->b[2];
+    self[0x27] = *src->b[3];
+    self[0x23] = 0;
+
+    for (i = 0; i < count; i++) {
+        desc.w[0] = 0;
+        desc.w[4] = 0;
+        if (i < (unsigned int)(vec->end - vec->begin)) {
+            memcpy(&desc, &vec->begin[i], 0x54);
+        }
+        mem = fn_8265C9E0(0x128);
+        if (mem != 0) {
+            item = fn_822AB0C8(mem, a, b, c, d, f, e, &desc);
+        } else {
+            item = 0;
+        }
+        fn_82536690(self, &item);
+    }
+    return self;
+}

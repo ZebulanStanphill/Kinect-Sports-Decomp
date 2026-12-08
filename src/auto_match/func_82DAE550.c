@@ -1,106 +1,122 @@
-#define TBLr 0
-extern int fn_82D80C18();
-extern int fn_82D80C30();
-extern int fn_82DAD528();
-extern int fn_82DAD5A8();
-extern unsigned int lbl_82132BC4;
+extern unsigned __int64 __mftb();
+
+typedef struct {
+    const char *name;
+    unsigned time;
+    unsigned unused;
+} TimerEntry_82DAE550;
+
+typedef struct {
+    void *pad;
+    char *current;
+    void *pad2;
+    char *end;
+} TimerStream_82DAE550;
+
+extern TimerStream_82DAE550 *KeTlsGetValue(unsigned int);
 extern unsigned int lbl_8323B4A0;
 
+typedef struct Listener_82DAE550 Listener_82DAE550;
 
-void fn_82DAE550(int param_1,int param_2)
+typedef struct ListenerVt_82DAE550 {
+    void *v0;
+    void (*onSlice)(Listener_82DAE550 *self, void *arg);
+    void (*onEntity)(Listener_82DAE550 *self, void *arg);
+} ListenerVt_82DAE550;
 
+struct Listener_82DAE550 {
+    ListenerVt_82DAE550 *vt;
+};
+
+typedef struct ListA_82DAE550 {
+    Listener_82DAE550 **items;
+    unsigned int count;
+} ListA_82DAE550;
+
+typedef struct ListB_82DAE550 {
+    Listener_82DAE550 **items;
+    unsigned short count;
+} ListB_82DAE550;
+
+typedef struct Entity_82DAE550 {
+    char pad[0x214];
+    ListB_82DAE550 *listeners;
+} Entity_82DAE550;
+
+typedef struct Slice_82DAE550 {
+    char pad[0x48];
+    Entity_82DAE550 **entities;
+    int count;
+} Slice_82DAE550;
+
+typedef struct Owner_82DAE550 {
+    char pad8c[0x8c];
+    int f8c;
+    int f90;
+    unsigned int depth;
+    char pad98[4];
+    unsigned char f9c;
+    char pad9d[7];
+    int fa4;
+    char pada8[0x15c - 0xa8];
+    ListA_82DAE550 slice;
+} Owner_82DAE550;
+
+extern void fn_82DAD5A8(ListA_82DAE550 *list);
+extern void fn_82DAD528(ListB_82DAE550 *list);
+extern void fn_82D80C18(Owner_82DAE550 *self);
+extern void fn_82D80C30(Owner_82DAE550 *self);
+
+static void profBegin(const char *name)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  __int64 lVar8;
-  int *piVar9;
-  
-  piVar9 = (int *)(param_1 + 0x15c);
-  *(int *)(param_1 + 0x94) = *(int *)(param_1 + 0x94) + 1;
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0x160) - 1;
-  if (-1 < (__int64)uVar6) {
-    lVar8 = (uVar6 & 0x3fffffff) << 2;
-    do {
-      if (*(int *)((int)lVar8 + *piVar9) != 0) {
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = "TtislActCb";
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-        piVar2 = *(int **)((int)lVar8 + *piVar9);
-        (**(int (***)())(*piVar2 + 4))(piVar2,param_2);
-        iVar4 = KeTlsGetValue(lbl_8323B4A0);
-        puVar1 = *(unsigned int **)(iVar4 + 4);
-        if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-          *puVar1 = &lbl_82132BC4;
-          uVar3 = TBLr;
-          puVar1[1] = (int)uVar3;
-          *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-        }
-      }
-      uVar6 = uVar6 - 1;
-      lVar8 = lVar8 + -4;
-    } while (-1 < (__int64)uVar6);
-  }
-  fn_82DAD5A8(piVar9);
-  iVar4 = 0;
-  if (0 < *(int *)(param_2 + 0x4c)) {
-    iVar7 = 0;
-    do {
-      piVar9 = *(int **)(*(int *)(*(int *)(param_2 + 0x48) + iVar7) + 0x214);
-      if (piVar9 != (int *)0x0) {
-        uVar6 = (unsigned __int64)*(unsigned short *)(piVar9 + 1) - 1;
-        if (-1 < (__int64)uVar6) {
-          lVar8 = (uVar6 & 0x3fffffff) << 2;
-          do {
-            if (*(int *)((int)lVar8 + *piVar9) != 0) {
-              iVar5 = KeTlsGetValue(lbl_8323B4A0);
-              puVar1 = *(unsigned int **)(iVar5 + 4);
-              if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-                *puVar1 = "TtentActCb";
-                uVar3 = TBLr;
-                puVar1[1] = (int)uVar3;
-                *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-              }
-              piVar2 = *(int **)((int)lVar8 + *piVar9);
-              (**(int (***)())(*piVar2 + 8))(piVar2,*(unsigned int *)(*(int *)(param_2 + 0x48) + iVar7));
-              iVar5 = KeTlsGetValue(lbl_8323B4A0);
-              puVar1 = *(unsigned int **)(iVar5 + 4);
-              if (puVar1 < *(unsigned int **)(iVar5 + 0xc)) {
-                *puVar1 = &lbl_82132BC4;
-                uVar3 = TBLr;
-                puVar1[1] = (int)uVar3;
-                *(unsigned int **)(iVar5 + 4) = puVar1 + 3;
-              }
-            }
-            uVar6 = uVar6 - 1;
-            lVar8 = lVar8 + -4;
-          } while (-1 < (__int64)uVar6);
-        }
-        fn_82DAD528(piVar9);
-      }
-      iVar4 = iVar4 + 1;
-      iVar7 = iVar7 + 4;
-    } while (iVar4 < *(int *)(param_2 + 0x4c));
-  }
-  lVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x94) - 1;
-  *(int *)(param_1 + 0x94) = (int)lVar8;
-  if ((lVar8 == 0) && (*(char *)(param_1 + 0x9c) == '\0')) {
-    if (*(int *)(param_1 + 0x8c) != 0) {
-      fn_82D80C18(param_1);
+    TimerStream_82DAE550 *s = KeTlsGetValue(lbl_8323B4A0);
+    if (s->current < s->end) {
+        TimerEntry_82DAE550 *e = (TimerEntry_82DAE550 *)s->current;
+        e->name = name;
+        e->time = (unsigned)__mftb();
+        s->current = (char *)(e + 1);
     }
-    if ((*(int *)(param_1 + 0xa4) == 1) && (*(int *)(param_1 + 0x90) != 0)) {
-      fn_82D80C30(param_1);
-    }
-  }
-  return;
 }
 
+void fn_82DAE550(Owner_82DAE550 *self, Slice_82DAE550 *slice)
+{
+    int i, j;
+    ListA_82DAE550 *list;
+
+    list = &self->slice;
+    {
+        unsigned int *depth = &self->depth;
+
+        *depth = *depth + 1;
+    }
+    for (i = list->count - 1; i >= 0; i--) {
+        if (list->items[i] != 0) {
+            profBegin("TtislActCb");
+            list->items[i]->vt->onSlice(list->items[i], slice);
+            profBegin("Et");
+        }
+    }
+    fn_82DAD5A8(list);
+    for (j = 0; j < slice->count; j++) {
+        ListB_82DAE550 *l = slice->entities[j]->listeners;
+        if (l != 0) {
+            for (i = l->count - 1; i >= 0; i--) {
+                if (l->items[i] != 0) {
+                    profBegin("TtentActCb");
+                    l->items[i]->vt->onEntity(l->items[i], slice->entities[j]);
+                    profBegin("Et");
+                }
+            }
+            fn_82DAD528(l);
+        }
+    }
+    self->depth = self->depth - 1;
+    if (self->depth == 0 && self->f9c == 0) {
+        if (self->f8c != 0) {
+            fn_82D80C18(self);
+        }
+        if (self->fa4 == 1 && self->f90 != 0) {
+            fn_82D80C30(self);
+        }
+    }
+}

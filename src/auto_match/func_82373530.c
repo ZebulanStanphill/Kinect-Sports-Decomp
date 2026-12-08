@@ -1,40 +1,43 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82373530 {
+    char pad0[0x24];
+    int active; /* 0x24 */
+} Item_82373530;
 
-extern unsigned int fn_822ABA88();
+typedef struct Group_82373530 {
+    char pad0[0x8];
+    unsigned int count; /* 0x08 */
+} Group_82373530;
 
-uint fn_82373530(int param_1)
+typedef struct List_82373530 {
+    Group_82373530 **groups; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_82373530;
 
+typedef struct ListVec_82373530 {
+    List_82373530 **begin; /* 0x00 */
+} ListVec_82373530;
+
+typedef struct Obj_82373530 {
+    char pad0[0x8];
+    ListVec_82373530 *lists; /* 0x008 */
+    char padC[0x1e4 - 0xc];
+    int list;   /* 0x1e4 */
+    int result; /* 0x1e8 */
+} Obj_82373530;
+
+extern unsigned int fn_822ABA88(Group_82373530 *group, unsigned int index);
+
+int fn_82373530(Obj_82373530 *self)
 {
-  uint uVar1;
-  uint uVar2;
-  int *piVar3;
-  
-  piVar3 = *(int **)(*(int *)(param_1 + 0x1e4) * 4 + **(int **)(param_1 + 8));
-  if (1 < *(uint *)(*(int *)(piVar3[4] * 4 + *piVar3) + 8)) {
-    uVar1 = fn_822ABA88(*(void **)(piVar3[4] * 4 + *piVar3),0);
-    uVar2 = fn_822ABA88(*(void **)(piVar3[4] * 4 + *piVar3),1);
-    if ((*(int *)(uVar1 + 0x24) != 0) != (*(int *)(uVar2 + 0x24) != 0)) {
-      return (uint)(*(int *)(uVar1 + 0x24) == 0);
+    List_82373530 *list = self->lists->begin[self->list];
+
+    if (list->groups[list->current]->count > 1) {
+        int i = list->current;
+        Item_82373530 *a = (Item_82373530 *)fn_822ABA88(list->groups[i], 0);
+        Item_82373530 *b = (Item_82373530 *)fn_822ABA88(list->groups[list->current], 1);
+        if ((a->active != 0) != (b->active != 0))
+            return a->active == 0;
     }
-  }
-  return *(uint *)(param_1 + 0x1e8);
+    return self->result;
 }

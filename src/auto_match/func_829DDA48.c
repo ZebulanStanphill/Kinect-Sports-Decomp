@@ -1,43 +1,41 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int fn_829DD528();
-extern int fn_829DD5D0();
-extern void fn_829DD770(__vector4, __vector4, unsigned int, unsigned int);
+typedef struct Queue_829DDA48 {
+    unsigned char bytes[0x260];
+} Queue_829DDA48;
 
-double fn_829DDA48(unsigned int r3, unsigned int r4, __vector4 v1)
+typedef struct Accumulator_829DDA48 {
+    __vector4 sum;            /* 0x00 */
+    int count;                /* 0x10 */
+    unsigned int lastQueue;   /* 0x14 */
+    Queue_829DDA48 queues[1]; /* 0x18 */
+} Accumulator_829DDA48;
+
+typedef struct Frame_829DDA48 {
+    char pad0[0x30];
+    __vector4 axis; /* 0x30 */
+} Frame_829DDA48;
+
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+
+extern void fn_829DD770(__vector4 direction, __vector4 axis, float *outDot, float *outZ);
+extern unsigned int fn_829DD528(float value);
+extern unsigned char fn_829DD5D0(Queue_829DDA48 *self, const void *entry);
+
+void fn_829DDA48(Accumulator_829DDA48 *self, Frame_829DDA48 *frame, __vector4 direction)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0;
-    __vector4 v2, v63, v127;
+    float z;
+    float dot;
+    unsigned int queue;
 
-    v127 = v1;
-    r11 = r4;
-    r9 = 48;
-    r31 = r3;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int)stack) + (84);
-    *(float *)((stack + (80))) = (float)(f0);
-    v2 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    *(float *)((stack + (84))) = (float)(f0);
-    fn_829DD770(v1, v2, r3, r4);
-    f1 = (double)(*(const float *)((stack + (80))));
-    r3 = (unsigned int)fn_829DD528(f1);
-    r11 = (unsigned int)((int)r3 * (608));
-    r11 = r11 + r31;
-    r30 = r3;
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r11 + (24);
-    r3 = (unsigned int)fn_829DD5D0(r3, r4);
-    v63 = *(const __vector4 *)(r31);
-    v63 = __vaddfp(v63, v127);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r30);
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    *(__vector4 *)(r31) = v63;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    z = 0.0f;
+    dot = 0.0f;
+    fn_829DD770(direction, frame->axis, &dot, &z);
+    queue = fn_829DD528(z);
+    fn_829DD5D0(&self->queues[queue], &dot);
+    self->sum = __vaddfp(self->sum, direction);
+    self->lastQueue = queue;
+    self->count++;
 }

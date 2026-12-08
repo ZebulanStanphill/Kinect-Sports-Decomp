@@ -1,43 +1,61 @@
-extern int fn_822315A0();
-extern int fn_8223C478();
-extern int fn_8260D428();
-extern int fn_828A1958();
-extern int fn_828BB820();
-extern int fn_828E9DB8();
-extern int fn_828EA268();
+extern void fn_822315A0(void *);
+extern void fn_8223C478(void *a, unsigned int b, int c);
+extern void fn_828E9DB8(void *a, unsigned int n, unsigned int b);
+extern void fn_828BB820(void *a, void *b);
+extern unsigned int fn_828EA268(unsigned int n);
 
+typedef struct Str {
+  union { char buf[16]; char *ptr; } bx;
+  unsigned int size;
+  unsigned int res;
+} Str;
 
-void fn_828BBA90(int param_1,unsigned int *param_2,unsigned int *param_3,unsigned __int64 param_4)
+extern int fn_8260D428(Str *s, unsigned int off, unsigned int n0, const char *p, unsigned int count);
 
+typedef struct Node {
+  struct Node *left;
+  struct Node *parent;
+  struct Node *right;
+  Str str;
+} Node;
+
+typedef struct Tree { int alloc; Node *head; unsigned int size; } Tree;
+typedef struct Self { char pad[0xf8]; Tree tree; } Self;
+
+typedef struct It { Node *p; } It;
+extern void fn_828A1958(It *it);
+
+typedef struct SP { void *ptr; void *rep; } SP;
+
+static const char *myptr(Str *s)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int *puVar3;
-  __int64 lVar4;
-  int aiStack_40;
-  
-  lVar4 = 0;
-  aiStack_40 = **(int **)(param_1 + 0xfc);
-  if ((int *)aiStack_40 != *(int **)(param_1 + 0xfc)) {
-    do {
-      puVar3 = param_2;
-      if (0xf < (unsigned int)param_2[5]) {
-        puVar3 = (unsigned int *)*param_2;
-      }
-      iVar2 = fn_8260D428(aiStack_40 + 0xc,0,*(unsigned int *)(aiStack_40 + 0x1c),puVar3,
-                           param_2[4]);
-      if (iVar2 == 0) break;
-      lVar4 = lVar4 + 1;
-      fn_828A1958(&aiStack_40);
-    } while (aiStack_40 != *(int *)(param_1 + 0xfc));
-  }
-  uVar1 = fn_828EA268((unsigned __int64)*(unsigned int *)(param_1 + 0x100) - 1);
-  fn_8223C478(param_4,uVar1,0);
-  fn_828E9DB8(param_4,lVar4,uVar1);
-  fn_828BB820(*param_3,param_4);
-  if (param_3[1] != 0) {
-    fn_822315A0();
-  }
-  return;
+  return 0x10 <= s->res ? s->bx.ptr : s->bx.buf;
 }
 
+static unsigned int str_size(Str *s)
+{
+  return s->size;
+}
+
+static int str_compare(Str *s, Str *r)
+{
+  return fn_8260D428(s, 0, s->size, myptr(r), str_size(r));
+}
+
+void fn_828BBA90(Self *self, Str *key, SP *sp, void *out)
+{
+  unsigned int n = 0;
+  unsigned int k;
+  It it;
+  for (it.p = self->tree.head->left; it.p != self->tree.head; fn_828A1958(&it)) {
+    if (str_compare(&it.p->str, key) == 0) break;
+    n++;
+  }
+  k = fn_828EA268(self->tree.size - 1);
+  fn_8223C478(out, k, 0);
+  fn_828E9DB8(out, n, k);
+  fn_828BB820(sp->ptr, out);
+  if (sp->rep != 0) {
+    fn_822315A0(sp->rep);
+  }
+}

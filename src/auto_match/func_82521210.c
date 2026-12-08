@@ -1,112 +1,118 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned short wchar16;
 
-extern unsigned int DAT_83265a5c;
-extern unsigned int DAT_83265a6c;
-extern unsigned int DAT_83265a88;
-extern int (*DAT_83266098)();
-extern unsigned int DAT_8326609c;
-extern unsigned int DAT_832660a0;
-extern unsigned int DAT_832660bc;
-extern unsigned int DAT_832660c0;
-extern unsigned int DAT_832660c4;
-extern unsigned int DAT_832660c8;
-extern unsigned int DAT_832660d0;
-extern int (*DAT_832660d4)();
-extern unsigned int DAT_832660d8;
-extern unsigned int DAT_832660dc;
-extern unsigned int DAT_832660e0;
-extern unsigned int DAT_832660e8;
-extern unsigned int DAT_832660f0;
-extern unsigned int DAT_832660f4;
-extern unsigned int DAT_832660f8;
-extern unsigned int DAT_832660fc;
-extern unsigned int DAT_8327f894;
-extern unsigned int fn_823AB478();
-extern void fn_82521468();
-extern unsigned int fn_82A1C098();
-extern void fn_82A1EF80();
-extern unsigned int fn_82A1EF88();
-extern unsigned int lbl_83265A58;
+typedef struct Overlapped_82521210 {
+  unsigned int InternalLow;
+  unsigned int InternalHigh;
+  unsigned int InternalContext;
+  void *hEvent;
+  void *pCompletionRoutine;
+  unsigned int dwCompletionContext;
+  unsigned int dwExtendedError;
+} Overlapped_82521210;
+
+typedef struct Globals_82521210 {
+  int state;                              /* 0x000 */
+  unsigned int busy;                      /* 0x004 */
+  char pad008[0xc];                       /* 0x008 */
+  Overlapped_82521210 kbOverlapped;       /* 0x014 */
+  unsigned int kbUser;                    /* 0x030 */
+  unsigned int kbFlags;                   /* 0x034 */
+  wchar16 kbDefault[0x100];               /* 0x038 */
+  wchar16 kbTitle[0x100];                 /* 0x238 */
+  wchar16 kbDescription[0x100];           /* 0x438 */
+  wchar16 *kbResult;                      /* 0x638 */
+  unsigned int kbResultLength;            /* 0x63c */
+  void (*kbDone)(int ok, void *context);  /* 0x640 */
+  void *kbContext;                        /* 0x644 */
+  Overlapped_82521210 uiOverlapped;       /* 0x648 */
+  unsigned int uiArg0;                    /* 0x664 */
+  unsigned int uiArg1;                    /* 0x668 */
+  unsigned int uiArg2;                    /* 0x66c */
+  unsigned __int64 uiArg3;                /* 0x670 */
+  unsigned int uiArg4;                    /* 0x678 */
+  int (*uiShow)(unsigned int, unsigned int, unsigned int, unsigned __int64, unsigned int,
+                         Overlapped_82521210 *); /* 0x67c */
+  unsigned int mpUser;                    /* 0x680 */
+  unsigned int mpEntryPoint;              /* 0x684 */
+  unsigned __int64 mpOfferId;             /* 0x688 */
+  unsigned int mpCategories;              /* 0x690 */
+  int pad694;                             /* 0x694 */
+  unsigned char timing;                   /* 0x698 */
+  float elapsed;                          /* 0x69c */
+  int shortCount;                         /* 0x6a0 */
+  int longCount;                          /* 0x6a4 */
+} Globals_82521210;
+
+extern Globals_82521210 lbl_83265A58;
+extern float lbl_8327F880[];
+extern float lbl_82191EA0[];
+extern unsigned int fn_823AB478(unsigned int user);
+extern int fn_82A1EF80(unsigned int user, unsigned int flags, wchar16 *def, wchar16 *title,
+                                wchar16 *desc, wchar16 *result, unsigned int length, Overlapped_82521210 *ov);
+extern int fn_82A1EF88(unsigned int userIndex, unsigned int entryPoint, unsigned __int64 offerId, unsigned int e);
+extern int fn_82A1C098(Overlapped_82521210 *ov);
+extern void fn_82521468(int state);
 
 void fn_82521210(void)
-
 {
-  bool bVar1;
-  undefined4 uVar2;
-  uint uVar3;
-  int iVar4;
-  
-  uVar2 = DAT_8326609c;
-  if (lbl_83265A58 == 2) {
-    uVar3 = fn_823AB478(DAT_83265a88);
-    fn_82A1EF80();
-    if ((uVar3 == 5) || (lbl_83265A58 == 3)) goto LAB_82521364;
-    iVar4 = 3;
-  }
-  else if (lbl_83265A58 == 3) {
-    if (DAT_83265a6c == 0x3e5) goto LAB_82521364;
-    uVar3 = fn_82A1C098(&DAT_83265a6c);
-    (*DAT_83266098)(uVar3 == 0,uVar2);
-    bVar1 = lbl_83265A58 == 0;
-LAB_82521294:
-    if (bVar1) goto LAB_82521364;
-    iVar4 = 0;
-  }
-  else if (lbl_83265A58 == 4) {
-    iVar4 = (*DAT_832660d4)(DAT_832660bc,DAT_832660c0,DAT_832660c4,DAT_832660c8,DAT_832660d0,
-                            0xffffffff832660a0);
-    if ((iVar4 == 0) || (lbl_83265A58 == 5)) goto LAB_82521364;
-    iVar4 = 5;
-  }
-  else {
-    if (lbl_83265A58 == 5) {
-      bVar1 = DAT_832660a0 == 0x3e5;
-      goto LAB_82521294;
-    }
-    if (lbl_83265A58 != 6) goto LAB_82521364;
-    uVar3 = fn_823AB478(DAT_832660d8);
-    uVar3 = fn_82A1EF88(uVar3,DAT_832660dc,DAT_832660e0,DAT_832660e8);
-    if ((uVar3 != 0) || (lbl_83265A58 == 7)) goto LAB_82521364;
-    iVar4 = 7;
-  }
-  fn_82521468(iVar4);
-LAB_82521364:
-  if (DAT_832660f0 == '\0') {
-    if ((lbl_83265A58 == 1) || (DAT_83265a5c != 0)) {
-      DAT_832660f0 = '\x01';
-      DAT_832660f4 = 0.0;
-    }
-  }
-  else {
-    DAT_832660f4 = DAT_8327f894 + DAT_832660f4;
-    if ((lbl_83265A58 != 1) && (DAT_83265a5c == 0)) {
-      if (DAT_832660f4 <= 6.0) {
-        DAT_832660f8 = DAT_832660f8 + 1;
+  unsigned int user;
+  int state;
+
+  switch (lbl_83265A58.state) {
+  case 2:
+    user = fn_823AB478(lbl_83265A58.kbUser);
+    if (fn_82A1EF80(user, lbl_83265A58.kbFlags, lbl_83265A58.kbDefault,
+                    lbl_83265A58.kbTitle, lbl_83265A58.kbDescription, lbl_83265A58.kbResult,
+                    lbl_83265A58.kbResultLength, &lbl_83265A58.kbOverlapped) != 5) {
+      if (lbl_83265A58.state != 3) {
+        fn_82521468(3);
       }
-      else {
-        DAT_832660fc = DAT_832660fc + 1;
-      }
-      DAT_832660f0 = '\0';
     }
+    break;
+  case 3:
+    if (lbl_83265A58.kbOverlapped.InternalLow != 0x3e5) {
+      lbl_83265A58.kbDone(fn_82A1C098(&lbl_83265A58.kbOverlapped) == 0, lbl_83265A58.kbContext);
+      if (lbl_83265A58.state != 0) {
+        fn_82521468(0);
+      }
+    }
+    break;
+  case 4:
+    if (lbl_83265A58.uiShow(lbl_83265A58.uiArg0, lbl_83265A58.uiArg1, lbl_83265A58.uiArg2,
+                            lbl_83265A58.uiArg3, lbl_83265A58.uiArg4, &lbl_83265A58.uiOverlapped) != 0) {
+      if (lbl_83265A58.state != 5) {
+        fn_82521468(5);
+      }
+    }
+    break;
+  case 5:
+    if (lbl_83265A58.uiOverlapped.InternalLow != 0x3e5) {
+      fn_82521468(0);
+    }
+    break;
+  case 6:
+    user = fn_823AB478(lbl_83265A58.mpUser);
+    if (fn_82A1EF88(user, lbl_83265A58.mpEntryPoint, lbl_83265A58.mpOfferId,
+                    lbl_83265A58.mpCategories) == 0) {
+      if (lbl_83265A58.state != 7) {
+        fn_82521468(7);
+      }
+    }
+    break;
   }
-  return;
+  state = lbl_83265A58.state;
+  if (lbl_83265A58.timing) {
+    lbl_83265A58.elapsed = lbl_83265A58.elapsed + lbl_8327F880[5];
+    if (state != 1 && lbl_83265A58.busy == 0) {
+      if (lbl_83265A58.elapsed > lbl_82191EA0[0x124 / 4]) {
+        lbl_83265A58.longCount++;
+      } else {
+        lbl_83265A58.shortCount++;
+      }
+      lbl_83265A58.timing = 0;
+    }
+  } else if (state == 1 || lbl_83265A58.busy != 0) {
+    lbl_83265A58.timing = 1;
+    lbl_83265A58.elapsed = 0.0f;
+  }
 }

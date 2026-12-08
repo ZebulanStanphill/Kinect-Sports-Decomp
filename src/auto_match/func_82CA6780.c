@@ -1,71 +1,85 @@
-extern int fn_82C4E5E8();
-extern int fn_82CA4F58();
+typedef struct BitReader_82CA6780 {
+    unsigned __int64 bits;
+    int remaining;
+} BitReader_82CA6780;
 
+extern void fn_82C4E5E8(BitReader_82CA6780 *reader);
 
-unsigned __int64 fn_82CA6780(int param_1,unsigned int *param_2)
-
+static __forceinline unsigned int ReadBits(BitReader_82CA6780 *reader, unsigned int count)
 {
-  unsigned __int64 *puVar1;
-  unsigned char uVar3;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  
-  if (*(unsigned int *)(param_1 + 0xfc4) == 0) {
-    if (*(int *)(param_1 + 0x1dc) == 0) {
-      uVar3 = fn_82CA4F58(param_1,0);
-      *(unsigned char *)(param_2 + 1) = uVar3;
-    }
-    else {
-      puVar1 = *(unsigned __int64 **)(param_1 + 0x54);
-      uVar7 = 1;
-      lVar6 = 0;
-      uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-      uVar5 = uVar4 + 0x10;
-      if ((uVar5 & 0xffffffff) == 0) {
+    unsigned int result = 0;
+    int remaining = reader->remaining;
+    unsigned int available = remaining + 16;
+    if (available < count) {
         do {
-          if ((uVar5 & 0xffffffff) == 0) break;
-          uVar7 = uVar7 - uVar5;
-          *(int *)(puVar1 + 1) = (int)(uVar4 - uVar5);
-          lVar6 = (unsigned __int64)(unsigned int)((int)(*puVar1 >> (0x40 - uVar5 & 0x7f)) << ((unsigned int)uVar7 & 0x3f))
-                  + lVar6;
-          *puVar1 = *puVar1 << (uVar5 & 0x7f);
-          if ((__int64)(uVar4 - uVar5) < 0) {
-            fn_82C4E5E8(puVar1);
-          }
-          uVar4 = (unsigned __int64)*(unsigned int *)(puVar1 + 1);
-          uVar5 = uVar4 + 0x10;
-        } while ((uVar5 & 0xffffffff) < (uVar7 & 0xffffffff));
-      }
-      uVar5 = *puVar1;
-      *(int *)(puVar1 + 1) = (int)(uVar4 - uVar7);
-      *puVar1 = uVar5 << (uVar7 & 0x7f);
-      if ((__int64)(uVar4 - uVar7) < 0) {
-        fn_82C4E5E8(puVar1);
-      }
-      if (((uVar5 >> (0x40 - uVar7 & 0x7f) & 0xffffffff) + lVar6 & 0xffffffff) == 0) {
-        *(char *)(param_2 + 1) =
-             (char)*(unsigned int *)(param_1 + 0xf8) * '\x02' + (char)*(unsigned int *)(param_1 + 0xfc)
-             + -1;
-      }
-      else {
-        *(char *)(param_2 + 1) = (char)*(unsigned int *)(param_1 + 0xfcc) * '\x02' + -1;
-      }
+            unsigned __int64 bits;
+            unsigned int chunk;
+            if (available == 0)
+                break;
+            bits = reader->bits;
+            count -= available;
+            chunk = (unsigned int)(bits >> (64 - available));
+            remaining -= available;
+            reader->remaining = remaining;
+            result += chunk << count;
+            reader->bits = bits << available;
+            if (remaining < 0)
+                fn_82C4E5E8(reader);
+            remaining = reader->remaining;
+            available = remaining + 16;
+        } while (count > available);
     }
-  }
-  else if ((*param_2 >> 0xc & *(unsigned int *)(param_1 + 0xfc4) & 0xf) == 0) {
-    *(char *)(param_2 + 1) =
-         (char)*(unsigned int *)(param_1 + 0xf8) * '\x02' + (char)*(unsigned int *)(param_1 + 0xfc) + -1
-    ;
-  }
-  else {
-    *(char *)(param_2 + 1) = (char)*(unsigned int *)(param_1 + 0xfcc) * '\x02' + -1;
-  }
-  if ((*(unsigned char *)(param_2 + 1) == 0) || (uVar2 = 0, 0x3e < *(unsigned char *)(param_2 + 1))) {
-    uVar2 = 1;
-  }
-  return uVar2;
+    {
+        unsigned __int64 bits = reader->bits;
+        unsigned int chunk = (unsigned int)(bits >> (64 - count));
+        remaining -= count;
+        reader->remaining = remaining;
+        result += chunk;
+        reader->bits = bits << count;
+        if (remaining < 0)
+            fn_82C4E5E8(reader);
+    }
+    return result;
 }
 
+typedef struct Decoder_82CA6780 {
+    char pad00[0x54];
+    BitReader_82CA6780 *reader;
+    char pad58[0xa0];
+    int group;
+    int subGroup;
+    char pad100[0xdc];
+    int useBits;
+    char pad1e0[0xde4];
+    int mask;
+    char padfc8[4];
+    int alternate;
+} Decoder_82CA6780;
+
+typedef struct Output_82CA6780 {
+    unsigned int flags;
+    unsigned char index;
+} Output_82CA6780;
+
+extern unsigned char fn_82CA4F58(Decoder_82CA6780 *decoder, int mode);
+
+int fn_82CA6780(Decoder_82CA6780 *decoder, Output_82CA6780 *output)
+{
+    if (decoder->mask != 0) {
+        if (((output->flags >> 12) & decoder->mask & 15) != 0)
+            output->index = decoder->alternate * 2 + 255;
+        else
+            output->index = decoder->group * 2 + decoder->subGroup + 255;
+    } else if (decoder->useBits != 0) {
+        if (ReadBits(decoder->reader, 1) != 0) {
+            int index = decoder->alternate * 2 - 1;
+            *(char *)&output->index = index;
+        } else {
+            int index = decoder->group * 2 + decoder->subGroup - 1;
+            *(char *)&output->index = index;
+        }
+    } else {
+        output->index = fn_82CA4F58(decoder, 0);
+    }
+    return output->index < 1 || output->index > 62;
+}

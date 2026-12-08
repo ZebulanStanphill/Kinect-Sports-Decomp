@@ -1,57 +1,70 @@
-void fn_82F2EC80(int param_1,__int64 param_2,__int64 param_3)
+typedef struct ImageInfo_82F2EC80 {
+    int pad0;             /* 0x00 */
+    int width;            /* 0x04 */
+    char pad8[6];         /* 0x08 */
+    unsigned short depth; /* 0x0E: bits per pixel */
+} ImageInfo_82F2EC80;
 
+typedef struct Scaler_82F2EC80 {
+    char pad0[0x60];
+    int width; /* 0x60 */
+    char pad64[0x10];
+    ImageInfo_82F2EC80 *info; /* 0x74 */
+    unsigned char *source;    /* 0x78 */
+    char pad7C[8];
+    unsigned char *dest; /* 0x84 */
+} Scaler_82F2EC80;
+
+void fn_82F2EC80(Scaler_82F2EC80 *self, int firstRow, int endRow)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  
-  iVar5 = (int)param_2;
-  uVar1 = *(unsigned int *)(param_1 + 0x60);
-  uVar9 = (unsigned __int64)uVar1;
-  trapWord(6,uVar9,0);
-  uVar2 = *(unsigned int *)(*(int *)(param_1 + 0x74) + 4);
-  uVar7 = (unsigned int)*(unsigned short *)(*(int *)(param_1 + 0x74) + 0xe);
-  uVar10 = (uVar2 - 1) * uVar1;
-  iVar3 = (int)(uVar7 * uVar1 + 0x1f & 0xffffffe0) >> 3;
-  uVar1 = (int)(((unsigned __int64)uVar2 & 0x1ffffff) << 7) / (int)uVar1;
-  iVar4 = (int)(uVar7 * uVar2 + 0x1f & 0xffffffe0) >> 3;
-  trapWord(6,(unsigned __int64)uVar2,0);
-  trapWord(5,uVar9 & ~((((unsigned __int64)uVar2 & 0xffffff) << 8 | ((unsigned __int64)uVar2 & 0x1ffffff) >> 0x18)
-                      - 1),0xffff);
-  trapWord(5,(unsigned __int64)uVar2 &
-             ~((((unsigned __int64)uVar10 & 0x7fffffff) << 1 | (unsigned __int64)(uVar10 >> 0x1f)) - 1),0xffff);
-  iVar6 = iVar4 * iVar5 + *(int *)(param_1 + 0x78);
-  lVar8 = (__int64)iVar3 * (__int64)iVar5 + (unsigned __int64)*(unsigned int *)(param_1 + 0x84);
-  if (iVar5 < (int)param_3) {
-    param_3 = param_3 - param_2;
-    do {
-      uVar7 = 0;
-      iVar5 = 0;
-      if (0 < *(int *)(param_1 + 0x60)) {
-        do {
-          if ((0x80 - (uVar7 & 0x7f) < (uVar7 & 0x7f)) && (iVar5 < (int)uVar10 / (int)uVar2)) {
-            *(unsigned char *)lVar8 = *(unsigned char *)(((int)uVar7 >> 7) + iVar6 + 1);
-          }
-          else {
-            *(unsigned char *)lVar8 = *(unsigned char *)(((int)uVar7 >> 7) + iVar6);
-          }
-          iVar5 = iVar5 + 1;
-          lVar8 = lVar8 + 1;
-          uVar7 = uVar7 + (0xffffffffU - ((int)uVar1 >> 0x1f) & uVar1);
-        } while (iVar5 < *(int *)(param_1 + 0x60));
-      }
-      lVar8 = lVar8 + ((__int64)iVar3 - uVar9);
-      iVar6 = iVar6 + iVar4;
-      param_3 = param_3 + -1;
-    } while (param_3 != 0);
-  }
-  return;
-}
+    int width;
+    int sourceWidth;
+    int depth;
+    int destPitch;
+    int sourcePitch;
+    int step;
+    int lastColumn;
+    int destSkip;
+    int index;
+    unsigned char *source;
+    unsigned char *dest;
+    int row;
+    int x;
+    int position;
+    unsigned int fraction;
 
+    width = self->width;
+    sourceWidth = self->info->width;
+    depth = self->info->depth;
+    destPitch = ((depth * width + 31) & ~31) / 8;
+    sourcePitch = ((depth * sourceWidth + 31) & ~31) / 8;
+    step = (sourceWidth << 7) / self->width;
+    lastColumn = (sourceWidth - 1) * width / sourceWidth;
+    destSkip = destPitch - width;
+    if (step < 0) {
+        step = 0;
+    }
+    source = self->source + sourcePitch * firstRow;
+    dest = self->dest + destPitch * firstRow;
+    for (row = firstRow; row < endRow; row++) {
+        position = 0;
+        x = 0;
+        while (x < self->width) {
+            fraction = position & 0x7f;
+            index = position >> 7;
+            if (fraction > 0x80 - fraction && x < lastColumn) {
+                *dest = source[index + 1];
+                x++;
+                dest++;
+                position += step;
+            } else {
+                *dest = source[index];
+                x++;
+                dest++;
+                position += step;
+            }
+        }
+        dest += destSkip;
+        source += sourcePitch;
+    }
+}

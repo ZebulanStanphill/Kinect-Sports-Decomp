@@ -1,41 +1,25 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-
-
-bool fn_82415198(int param_1)
-
+typedef struct Inner_82415198 {
+    int pad[2];
+    int value;
+} Inner_82415198;
+typedef struct Node_82415198 {
+    unsigned int kind;
+    int pad;
+    int data;
+} Node_82415198;
+typedef struct Self_82415198 {
+    int pad;
+    Node_82415198 *a;
+    Node_82415198 *b;
+} Self_82415198;
+static __forceinline int IsA10(Self_82415198 *s) { return s->a != 0 && s->a->kind == 10; }
+static __forceinline int IsSum10(Self_82415198 *s) { return s->a != 0 && s->b != 0 && s->a->kind + s->b->kind == 10; }
+static __forceinline int HasBoth(Self_82415198 *s) { return s->a != 0 && s->b != 0; }
+unsigned char fn_82415198(Self_82415198 *self)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  
-  piVar1 = *(int **)(param_1 + 4);
-  if (piVar1 == (int *)0x0) {
-    return false;
-  }
-  if (*piVar1 == 10) {
-    if (piVar1[2] == 0) {
-      return false;
-    }
-    iVar2 = *(int *)(piVar1[2] + 8);
-  }
-  else {
-    if (piVar1 == (int *)0x0) {
-      return false;
-    }
-    piVar3 = *(int **)(param_1 + 8);
-    if ((piVar3 != (int *)0x0) && (*piVar3 + *piVar1 == 10)) {
-      return piVar3[2] != 0;
-    }
-    if (piVar1 == (int *)0x0) {
-      return false;
-    }
-    iVar2 = *(int *)(param_1 + 8);
-  }
-  if (iVar2 == 0) {
-    return false;
-  }
-  return true;
+    if (IsA10(self))
+        return self->a->data != 0 && ((Inner_82415198 *)self->a->data)->value != 0;
+    if (IsSum10(self))
+        return self->b->data != 0;
+    return HasBoth(self);
 }
-

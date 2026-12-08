@@ -1,73 +1,61 @@
-extern int fn_82ACA5E0();
-extern int fn_82B09C40();
-extern int fn_82B83718();
-
-
-unsigned __int64 fn_82B0AE08(unsigned __int64 param_1,unsigned int param_2)
-
+extern unsigned char fn_82ACA5E0(unsigned);
+extern unsigned fn_82B09C40(int, unsigned);
+extern void fn_82B83718(int, unsigned);
+#define W(p, o) (*(unsigned *)((p) + (o)))
+static int lt_82B0AE08(unsigned a, unsigned b) { if (a < b) return 1; return 0; }
+static int nz_82B0AE08(unsigned a) { if (a != 0) return 1; return 0; }
+int fn_82B0AE08(int p1, unsigned obj)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  char cVar5;
-  int iVar4;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  int *piVar10;
-  
-LAB_82b0ae1c:
-  uVar6 = 0;
-  iVar7 = 0x2c;
-LAB_82b0ae24:
-  uVar8 = (unsigned __int64)*(unsigned int *)(param_2 + 8);
-  if ((*(unsigned int *)(param_2 + 8) >> 0x13 & 7) <= uVar6) {
-    return 0;
-  }
-  iVar3 = *(int *)(iVar7 + param_2);
-  iVar1 = *(int *)(iVar3 + 0xc);
-  cVar5 = fn_82ACA5E0(iVar1);
-  if ((cVar5 != '\0') && ((*(unsigned int *)(iVar1 + 8) & 0x1c000) < 0x10000)) {
-    uVar9 = 0;
-    for (piVar10 = (int *)(param_2 + 0x2c);
-        ((uVar9 & 0xffffffff) < (uVar8 >> 0x13 & 7) && (*piVar10 != iVar3)); piVar10 = piVar10 + 1)
-    {
-      if (*(int *)(*piVar10 + 0xc) != iVar1) {
-        iVar4 = fn_82B09C40(param_1,iVar1);
-        if (iVar4 != 0) {
-          fn_82B83718(param_1,*(unsigned int *)(param_2 + 0x1c));
-          return 1;
+  unsigned i;
+  unsigned off;
+  unsigned flags;
+  unsigned s;
+  unsigned item;
+  unsigned j;
+  unsigned q;
+  unsigned c;
+  unsigned *pp;
+restart:
+  i = 0;
+  off = 0x2c;
+  for (;;) {
+    flags = W(obj, 8);
+    if (i >= ((flags >> 0x13) & 7)) return 0;
+    s = W(obj + off, 0);
+    item = W(s, 0xc);
+    if (fn_82ACA5E0(item) != 0 && (W(item, 8) & 0x1c000) < 0x10000) {
+      j = 0;
+      pp = (unsigned *)(obj + 0x2c);
+      while (lt_82B0AE08(j, (flags >> 0x13) & 7) && *pp != s) {
+        if (W(*pp, 0xc) != item) {
+          if (fn_82B09C40(p1, item) != 0) {
+            fn_82B83718(p1, W(obj, 0x1c));
+            return 1;
+          }
+          flags = W(obj, 8);
+          if ((flags & 0x3f80) == 0x3980) {
+            q = W(item, 4);
+            while (nz_82B0AE08(q)) {
+              c = W(q, 0x10);
+              if (c != 0 && (W(c, 8) & 0x3f80) == 0x3700 && (W(q, 0) & 0xe000000) != 0) {
+                obj = c;
+                goto chk;
+              }
+              q = W(q, 8);
+            }
+            obj = 0;
+chk:
+            if (obj != 0) goto restart;
+            goto tail;
+          }
         }
-        uVar8 = (unsigned __int64)*(unsigned int *)(param_2 + 8);
-        if ((*(unsigned int *)(param_2 + 8) & 0x3f80) == 0x3980) {
-          puVar2 = *(unsigned int **)(iVar1 + 4);
-          goto LAB_82b0aec0;
-        }
+        j++;
+        pp++;
       }
-      uVar9 = uVar9 + 1;
+tail:
+      if (obj == 0) return 0;
     }
-    goto LAB_82b0af0c;
+    i++;
+    off += 4;
   }
-  goto LAB_82b0af14;
-LAB_82b0aec0:
-  if (puVar2 == (unsigned int *)0x0) goto LAB_82b0af00;
-  param_2 = puVar2[4];
-  if (((param_2 != 0) && ((*(unsigned int *)(param_2 + 8) & 0x3f80) == 0x3700)) &&
-     ((*puVar2 & 0xe000000) != 0)) goto LAB_82b0af04;
-  puVar2 = (unsigned int *)puVar2[2];
-  goto LAB_82b0aec0;
-LAB_82b0af00:
-  param_2 = 0;
-LAB_82b0af04:
-  if (param_2 != 0) goto LAB_82b0ae1c;
-LAB_82b0af0c:
-  if (param_2 == 0) {
-    return 0;
-  }
-LAB_82b0af14:
-  uVar6 = uVar6 + 1;
-  iVar7 = iVar7 + 4;
-  goto LAB_82b0ae24;
 }
-

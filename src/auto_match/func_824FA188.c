@@ -1,89 +1,101 @@
-extern float fRam831c3140;
-extern float fRam831c3148;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831C3120;
-extern unsigned int lbl_831E4E38;
+typedef struct Tuning_824FA188 {
+    char pad0[0x10];
+    float speed; /* 0x10 */
+    float pad14;
+    float rotation; /* 0x18 */
+} Tuning_824FA188;
 
+typedef struct Limit_824FA188 {
+    float x; /* 0x00 */
+    float y; /* 0x04 */
+    char pad8[8];
+} Limit_824FA188;
 
-void fn_824FA188(int param_1,int param_2)
+typedef struct State_824FA188 {
+    char pad0[0x70];
+    int mode; /* 0x70 */
+    char pad74[0x1a4];
+    float x;     /* 0x218 */
+    float y;     /* 0x21c */
+    float speed; /* 0x220 */
+    char pad224[0x94];
+    Limit_824FA188 limits[2]; /* 0x2b8 */
+    int selected;             /* 0x2d8 */
+    float rotation;           /* 0x2dc */
+} State_824FA188;
 
+extern const int lbl_831C3100[9];
+extern const float lbl_831C3124[13];
+extern const Tuning_824FA188 lbl_831D42F8;
+extern const Tuning_824FA188 lbl_831D4378;
+extern float lbl_831E4E38;
+
+void fn_824FA188(State_824FA188 *self, int mode)
 {
-  float fVar1;
-  float fVar2;
-  float *pfVar3;
-  int iVar5;
-  unsigned int uVar6;
-  __int64 lVar4;
-  
-  if ((lbl_831C3120 == 4) || (lbl_831C3120 == 5)) {
-    iVar5 = -0x7ce2bd08;
-code_r0x824fa1cc:
-    fVar1 = *(float *)(iVar5 + 0x10);
-    fVar2 = *(float *)(iVar5 + 0x18);
-  }
-  else {
-    fVar1 = fRam831c3140;
-    fVar2 = fRam831c3148;
-    if (lbl_831C3120 == 6) {
-      iVar5 = -0x7ce2bc88;
-      goto code_r0x824fa1cc;
-    }
-  }
-  if (param_2 == 0) {
-    param_2 = 1;
-    *(unsigned int *)(param_1 + 0x2d8) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x218) = lbl_831E4E38;
-    goto code_r0x824fa2fc;
-  }
-  if (param_2 == 2) {
-    *(unsigned int *)(param_1 + 0x2d8) = 0xffffffff;
-    goto code_r0x824fa2fc;
-  }
-  if (param_2 != 3) goto code_r0x824fa2fc;
-  *(unsigned int *)(param_1 + 0x2d8) = 0xffffffff;
-  if (*(float *)(param_1 + 0x220) <= ltcg_pool_0_0f) {
-    *(float *)(param_1 + 0x220) = -fVar1;
-    lVar4 = 1;
-    pfVar3 = (float *)(param_1 + 0x2c8);
-    do {
-      if (*(int *)(param_1 + 0x2d8) != -1) break;
-      if (*pfVar3 <= *(float *)(param_1 + 0x218)) {
-        *(int *)(param_1 + 0x2d8) = (int)lVar4;
-      }
-      lVar4 = lVar4 + -1;
-      pfVar3 = pfVar3 + -4;
-    } while (-1 < lVar4);
-    if (*(int *)(param_1 + 0x2d8) == -1) {
-      uVar6 = 1;
-      goto code_r0x824fa2a4;
-    }
-  }
-  else {
-    *(float *)(param_1 + 0x220) = fVar1;
-    iVar5 = 0;
-    pfVar3 = (float *)(param_1 + 0x2b8);
-    do {
-      if (*(int *)(param_1 + 0x2d8) != -1) break;
-      if (*(float *)(param_1 + 0x218) <= *pfVar3) {
-        *(int *)(param_1 + 0x2d8) = iVar5;
-      }
-      iVar5 = iVar5 + 1;
-      pfVar3 = pfVar3 + 4;
-    } while (iVar5 < 2);
-    if (*(int *)(param_1 + 0x2d8) == -1) {
-      uVar6 = 0;
-code_r0x824fa2a4:
-      *(unsigned int *)(param_1 + 0x2d8) = uVar6;
-    }
-  }
-  if (*(float *)(param_1 + 0x21c) <= *(float *)(*(int *)(param_1 + 0x2d8) * 0x10 + param_1 + 700)) {
-    *(float *)(param_1 + 0x2dc) = fVar2;
-  }
-  else {
-    *(float *)(param_1 + 0x2dc) = -fVar2;
-  }
-code_r0x824fa2fc:
-  *(int *)(param_1 + 0x70) = param_2;
-  return;
-}
+    float speed;
+    float rotation;
+    const Tuning_824FA188 *tuning;
+    int setting = lbl_831C3100[8];
 
+    if (setting == 4 || setting == 5) {
+        tuning = &lbl_831D42F8;
+        goto useTuning;
+    } else if (setting != 6) {
+        speed = lbl_831C3124[7];
+        rotation = lbl_831C3124[9];
+    } else {
+        tuning = &lbl_831D4378;
+    useTuning:
+        speed = tuning->speed;
+        rotation = tuning->rotation;
+    }
+
+    switch (mode) {
+    case 3:
+        self->selected = -1;
+        if (self->speed > 0.0f) {
+            int i;
+            self->speed = speed;
+            for (i = 0; i < 2; ++i) {
+                if (self->selected != -1) {
+                    break;
+                }
+                if (!(self->limits[i].x < self->x)) {
+                    self->selected = i;
+                }
+            }
+            if (self->selected == -1) {
+                self->selected = 0;
+            }
+        } else {
+            int i;
+            self->speed = -speed;
+            for (i = 1; i >= 0; --i) {
+                if (self->selected != -1) {
+                    break;
+                }
+                if (!(self->limits[i].x > self->x)) {
+                    self->selected = i;
+                }
+            }
+            if (self->selected == -1) {
+                self->selected = 1;
+            }
+        }
+        if (self->y > self->limits[self->selected].y) {
+            self->rotation = -rotation;
+        } else {
+            self->rotation = rotation;
+        }
+        break;
+    case 2:
+        self->selected = -1;
+        break;
+    case 0:
+        self->selected = -1;
+        mode = 1;
+        self->x = lbl_831E4E38;
+        break;
+    }
+    self->mode = mode;
+}

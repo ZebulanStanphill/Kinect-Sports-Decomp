@@ -1,72 +1,63 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <math.h>
 
-extern int ABS();
-extern unsigned int DAT_820155b4;
-extern unsigned int DAT_820155b8;
+typedef struct Point_82788C30 {
+    float x;
+    float y;
+} Point_82788C30;
 
-/* WARNING: Inlined function: __savefpr_27 */
-/* WARNING: Inlined function: __restfpr_27 */
+typedef struct Vertex_82788C30 {
+    Point_82788C30 pos;
+    int flags;
+} Vertex_82788C30;
 
-void fn_82788C30(int param_1,float *param_2,int param_3,int param_4,float *param_5)
+typedef struct Mesh_82788C30 {
+    char pad0[0xC];
+    Vertex_82788C30 **vertexBlocks;
+} Mesh_82788C30;
 
+typedef struct Triangle_82788C30 {
+    int pad0[3];
+    unsigned int vertices[3];
+} Triangle_82788C30;
+
+/* Corner successor table: {0, 1, 2, 0, 1, 2}. */
+extern const int lbl_820155B0[6];
+
+static __inline const Vertex_82788C30 *GetVertex_82788C30(const Mesh_82788C30 *mesh, unsigned int index)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  uint uVar9;
-  uint uVar10;
-  float fVar11;
-  float *pfVar12;
-  float *pfVar13;
-  
-  fVar1 = param_5[1];
-  fVar2 = *param_5;
-  uVar9 = *(uint *)(((&DAT_820155b4)[param_4] + 3) * 4 + param_3);
-  uVar10 = *(uint *)(((&DAT_820155b8)[param_4] + 3) * 4 + param_3);
-  pfVar13 = (float *)(*(int *)((uVar9 >> 6 & 0x3fffffc) + *(int *)(param_1 + 0xc)) +
-                     (uVar9 & 0xff) * 0xc);
-  fVar3 = *pfVar13;
-  pfVar12 = (float *)(*(int *)((uVar10 >> 6 & 0x3fffffc) + *(int *)(param_1 + 0xc)) +
-                     (uVar10 & 0xff) * 0xc);
-  fVar4 = pfVar12[1];
-  fVar5 = *pfVar12;
-  if (-0.1 <= (fVar5 - fVar3) * (pfVar13[1] - fVar1) - (fVar3 - fVar2) * (fVar4 - pfVar13[1])) {
-    fVar6 = param_2[1];
-    fVar7 = *param_2;
-    fVar8 = pfVar13[1];
-    fVar11 = (fVar4 - fVar8) * (fVar2 - fVar7) - (fVar5 - fVar3) * (fVar1 - fVar6);
-    if ((ABS(fVar7 - fVar2) + ABS(fVar6 - fVar1) + ABS(fVar3 - fVar5) + ABS(fVar8 - fVar4)) * 0.01
-        <= ABS(fVar11)) {
-      fVar11 = ((fVar6 - fVar8) * (fVar5 - fVar3) - (fVar7 - fVar3) * (fVar4 - fVar8)) / fVar11;
-      fVar2 = (fVar2 - fVar7) * fVar11 + fVar7;
-      fVar1 = (fVar1 - fVar6) * fVar11 + fVar6;
-      param_5[1] = (fVar6 - fVar1) * 0.25 + fVar1;
-      *param_5 = (fVar7 - fVar2) * 0.25 + fVar2;
+    return &mesh->vertexBlocks[index >> 8][index & 0xFF];
+}
+
+/* Intersects line a-b with line c-d; near-parallel lines give the average of the four points and fail. */
+static __forceinline unsigned char IntersectLines_82788C30(const Point_82788C30 *a, const Point_82788C30 *b, const Point_82788C30 *c,
+                                   const Point_82788C30 *d, Point_82788C30 *out)
+{
+    float den = (d->y - c->y) * (b->x - a->x) - (d->x - c->x) * (b->y - a->y);
+    float t;
+
+    if (fabsf(den) < (fabsf(a->x - b->x) + fabsf(a->y - b->y) + fabsf(c->x - d->x) + fabsf(c->y - d->y)) * 0.01f) {
+        out->x = (a->x + b->x + c->x + d->x) * 0.25f;
+        out->y = (a->y + b->y + c->y + d->y) * 0.25f;
+        return 0;
     }
-  }
-  return;
+    t = ((a->y - c->y) * (d->x - c->x) - (a->x - c->x) * (d->y - c->y)) / den;
+    out->x = (b->x - a->x) * t + a->x;
+    out->y = (b->y - a->y) * t + a->y;
+    return 1;
+}
+
+/* Pulls point toward where line anchor-point crosses the triangle edge opposite the given corner. */
+void fn_82788C30(const Mesh_82788C30 *mesh, const Point_82788C30 *anchor, const Triangle_82788C30 *triangle,
+                 int corner, Point_82788C30 *point)
+{
+    const Vertex_82788C30 *v1 = GetVertex_82788C30(mesh, triangle->vertices[lbl_820155B0[corner + 1]]);
+    const Vertex_82788C30 *v2 = GetVertex_82788C30(mesh, triangle->vertices[lbl_820155B0[corner + 2]]);
+    Point_82788C30 hit;
+
+    if ((v2->pos.x - v1->pos.x) * (v1->pos.y - point->y) - (v1->pos.x - point->x) * (v2->pos.y - v1->pos.y) >= -0.1) {
+        if (IntersectLines_82788C30(anchor, point, &v1->pos, &v2->pos, &hit)) {
+            point->y = (anchor->y - hit.y) * 0.25f + hit.y;
+            point->x = (anchor->x - hit.x) * 0.25f + hit.x;
+        }
+    }
 }

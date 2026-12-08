@@ -1,52 +1,54 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-void fn_823A69A8(int param_1)
+typedef struct { char pad[0x20]; float f20; } Leaf_823A69A8;
+typedef struct { Leaf_823A69A8 **tab; int p1; int p2; int p3; int idx; } X_823A69A8;
+typedef struct { char pad[0x94]; float f94; } Cam_823A69A8;
+typedef struct {
+  char pad[0xa0];
+  unsigned int maxA;
+  unsigned int maxB;
+  unsigned int minC;
+  unsigned int cnt;
+  unsigned int sum;
+} Stats_823A69A8;
+typedef struct {
+  char pad0[8];
+  X_823A69A8 ***f8;
+  char pad_c[0x2e0 - 0xc];
+  Cam_823A69A8 *f2e0;
+  char pad_2e4[0x878 - 0x2e4];
+  float f878;
+  char pad_87c[0x8d4 - 0x87c];
+  Stats_823A69A8 st;
+} W_823A69A8;
+typedef struct { char pad[8]; W_823A69A8 *w; } Obj_823A69A8;
 
+void fn_823A69A8(Obj_823A69A8 *o)
 {
-  uint uVar1;
-  int iVar2;
-  uint uVar3;
-  uint uStack_c;
-  
-  iVar2 = *(int *)(param_1 + 8);
-  uVar1 = (uint)*(float *)(*(int *)((*(int **)**(undefined4 **)(iVar2 + 8))[4] * 4 +
-                                   **(int **)**(undefined4 **)(iVar2 + 8)) + 0x20);
-  if (*(uint *)(iVar2 + 0x974) < uVar1) {
-    *(uint *)(iVar2 + 0x974) = uVar1;
+  unsigned int v;
+  unsigned int u;
+  unsigned int t;
+  Stats_823A69A8 *s;
+
+  s = &o->w->st;
+  v = (int)(**o->w->f8)->tab[(**o->w->f8)->idx]->f20;
+  if (v > s->maxA) {
+    s->maxA = v;
   }
-  if (uVar1 != 0) {
-    uVar3 = *(uint *)(*(int *)(param_1 + 8) + 0x97c);
-    if ((uVar1 < uVar3) || (uVar3 == 0)) {
-      *(uint *)(*(int *)(param_1 + 8) + 0x97c) = uVar1;
+  if (v != 0) {
+    t = o->w->st.minC;
+    if (v < t || t == 0) {
+      o->w->st.minC = v;
     }
   }
-  *(int *)(*(int *)(param_1 + 8) + 0x980) = *(int *)(*(int *)(param_1 + 8) + 0x980) + 1;
-  iVar2 = *(int *)(param_1 + 8);
-  uStack_c = (uint)(longlong)(*(float *)(*(int *)(iVar2 + 0x2e0) + 0x94) * 100.0);
-  if (*(uint *)(iVar2 + 0x978) < uStack_c) {
-    *(uint *)(iVar2 + 0x978) = uStack_c;
+  s = &o->w->st;
+  s->cnt = s->cnt + 1;
+  s = &o->w->st;
+  t = s->maxB;
+  u = (unsigned int)(o->w->f2e0->f94 * 100.0f);
+  if (u > t) {
+    s->maxB = u;
   }
-  iVar2 = *(int *)(param_1 + 8);
-  uStack_c = (uint)(longlong)*(float *)(iVar2 + 0x878);
-  *(uint *)(iVar2 + 0x984) = uStack_c + *(int *)(iVar2 + 0x984);
-  return;
+  s = &o->w->st;
+  u = (unsigned int)o->w->f878;
+  o->w->st.sum = u + o->w->st.sum;
 }

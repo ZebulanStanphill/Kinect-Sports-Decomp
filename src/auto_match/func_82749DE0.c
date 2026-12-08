@@ -1,25 +1,15 @@
-extern int fn_82681728();
-extern int fn_826944C8();
-
-
-int * fn_82749DE0(int *param_1,unsigned int *param_2)
-
+typedef struct { int pad0; int pad4; int count; } Rc;
+extern void fn_82681728(Rc **out, int a, const char *name);
+extern void fn_826944C8(Rc *r);
+static __forceinline void Rel(Rc *r) { int n = r->count - 1; r->count = n; if (n == 0) fn_826944C8(r); }
+static __forceinline void Add(Rc **dst, Rc *r) { int n = r->count + 1; *dst = r; r->count = n; }
+Rc **fn_82749DE0(Rc **param_1, unsigned int *param_2)
 {
-  int iVar1;
-  unsigned int uVar3;
-  __int64 lVar2;
-  int aiStack_20 [4];
-  
-  fn_82681728(aiStack_20,(unsigned __int64)*param_2 + 0x254,0xffffffff8200c060);
-  iVar1 = *(int *)(aiStack_20[0] + 8);
-  *param_1 = aiStack_20[0];
-  uVar3 = iVar1 + 1;
-  *(unsigned int *)(aiStack_20[0] + 8) = uVar3;
-  lVar2 = (unsigned __int64)uVar3 - 1;
-  *(int *)(aiStack_20[0] + 8) = (int)lVar2;
-  if (lVar2 == 0) {
-    fn_826944C8();
-  }
+  Rc *tmp[4];
+  Rc *r;
+  fn_82681728(tmp, *param_2 + 0x254, "XBOX360 8,0,0,0");
+  r = tmp[0];
+  Add(param_1, r);
+  Rel(r);
   return param_1;
 }
-

@@ -1,68 +1,69 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822BFBD0();
-extern int fn_82321D30();
-extern int fn_82409F90();
-extern void fn_8240A638();
+typedef struct Context_82409E10 {
+    int m0;     /* 0x0 */
+    int active; /* 0x4 */
+} Context_82409E10;
 
-__vector4 fn_82409E10(unsigned int r3)
+typedef struct Body_82409E10 {
+    char pad0[0x80];
+    __vector4 position;         /* 0x80 */
+    char pad90[0x5b0 - 0x90];
+    Context_82409E10 *context;  /* 0x5b0 */
+} Body_82409E10;
+
+typedef struct Pair_82409E10 Pair_82409E10;
+
+typedef struct PairVtbl_82409E10 {
+    void *slot0;
+    Body_82409E10 *(*GetFirst)(Pair_82409E10 *self);
+    Body_82409E10 *(*GetSecond)(Pair_82409E10 *self);
+} PairVtbl_82409E10;
+
+struct Pair_82409E10 {
+    const PairVtbl_82409E10 *vt;
+};
+
+typedef struct State_82409E10 {
+    char pad0[0x1d0];
+    int dirty; /* 0x1d0 */
+} State_82409E10;
+
+typedef struct Obj_82409E10 {
+    char pad0[0x14];
+    Pair_82409E10 *pair;     /* 0x14 */
+    char pad18[0x54 - 0x18];
+    State_82409E10 **state;  /* 0x54 */
+} Obj_82409E10;
+
+extern void fn_8240A638(Obj_82409E10 *self);
+extern void fn_822BFBD0(Body_82409E10 *body);
+extern void fn_82409F90(Obj_82409E10 *self, int arg);
+__vector4 *fn_82321D30(__vector4 *out, Context_82409E10 *context, Body_82409E10 *body, __vector4 v);
+
+static __forceinline void Activate_82409E10(Body_82409E10 *body)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1;
-    unsigned int ctr = 0;
+    Context_82409E10 *context = body->context;
+    __vector4 tmp;
 
-    r29 = r3;
-    fn_8240A638(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    fn_822BFBD0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    fn_822BFBD0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r5 = r3;
-    r30 = 1;
-    r31 = r3 + (128);
-    r3 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1456))));
-    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r30);
-    v1 = *(const __vector4 *)(r31);
-    r3 = (unsigned int)fn_82321D30(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r31) = v0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r5 = r3;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1456))));
-    r31 = r5 + (128);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r30);
-    v1 = *(const __vector4 *)(r31);
-    r3 = (unsigned int)fn_82321D30(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    r4 = 0;
-    *(__vector4 *)(r31) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r29;
-    *(unsigned int *)(((char *)(r11) + (464))) = (unsigned int)(r30);
-    r3 = (unsigned int)fn_82409F90(r3, r4, r5);
-    return v1;
+    context->active = 1;
+    fn_82321D30(&tmp, context, body, body->position);
+    body->position = tmp;
+}
+
+void fn_82409E10(Obj_82409E10 *self)
+{
+    Body_82409E10 *body;
+
+    fn_8240A638(self);
+    fn_822BFBD0(self->pair->vt->GetFirst(self->pair));
+    fn_822BFBD0(self->pair->vt->GetSecond(self->pair));
+    body = self->pair->vt->GetFirst(self->pair);
+    Activate_82409E10(body);
+    body = self->pair->vt->GetSecond(self->pair);
+    Activate_82409E10(body);
+    (*self->state)->dirty = 1;
+    fn_82409F90(self, 0);
 }

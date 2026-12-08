@@ -1,82 +1,88 @@
-extern unsigned int *auStack_60;
-extern int fn_82230218();
-extern int fn_82230300();
-extern int fn_822C1928();
-extern int fn_8260D428();
-extern int fn_82F65AC0();
-extern int fn_82F65B18();
-extern unsigned int uStack_50;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_8c;
+typedef struct String_8245A098 {
+    union {
+        char text[16];
+        char *allocation;
+    } storage;
+    unsigned int size;
+    unsigned int capacity;
+} String_8245A098;
 
+typedef struct Line_8245A098 {
+    String_8245A098 text;
+    int pad18;
+} Line_8245A098;
 
-void fn_8245A098(int param_1)
+typedef struct Lines_8245A098 {
+    Line_8245A098 *first;
+    Line_8245A098 *last;
+} Lines_8245A098;
 
+typedef struct Request_8245A098 {
+    char pad00[0x84];
+    int state;
+    char pad88[0x44];
+    Lines_8245A098 lines;
+    char padd4[0x420];
+    int length;
+    int remaining;
+} Request_8245A098;
+
+extern void fn_82230300(String_8245A098 *self, int release, int capacity);
+extern void fn_82230218(String_8245A098 *self, const String_8245A098 *source,
+                        unsigned int start, unsigned int count);
+extern unsigned int fn_822C1928(const String_8245A098 *self, const char *text,
+                                unsigned int start, unsigned int count);
+extern int fn_8260D428(String_8245A098 *self, unsigned int start, unsigned int count,
+                       const char *text, unsigned int textLength);
+extern int stricmp(const char *left, const char *right);
+extern int fn_82F65B18(const char *text);
+
+static __forceinline const char *Data_8245A098(const String_8245A098 *text)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int ***pppuVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  unsigned int **appuStack_a0 [5];
-  unsigned int uStack_8c;
-  unsigned int **appuStack_80 [5];
-  unsigned int uStack_6c;
-  unsigned char auStack_60 [16];
-  unsigned int uStack_50;
-  
-  puVar8 = (unsigned int *)(param_1 + 0xcc);
-  uVar2 = fn_822C1928(*(unsigned int *)(param_1 + 0xcc),0xffffffff821aa89c,0,1);
-  uVar5 = *(unsigned int *)(param_1 + 0xcc);
-  fn_82230300(auStack_60,0,0);
-  fn_82230218(auStack_60,uVar5,uVar2,5);
-  iVar3 = fn_8260D428(auStack_60,0,uStack_50,0xffffffff821bab74,5);
-  if (iVar3 == 0) {
-    uVar7 = 0;
-    if ((int)(*(int *)(param_1 + 0xd0) - *puVar8) / 0x1c != 0) {
-      lVar6 = 0;
-      do {
-        uVar1 = *puVar8;
-        fn_82230300(appuStack_a0,0,0);
-        fn_82230218(appuStack_a0,lVar6 + (unsigned __int64)uVar1,0,0x10);
-        pppuVar4 = (unsigned int ***)appuStack_a0[0];
-        if (uStack_8c < 0x10) {
-          pppuVar4 = appuStack_a0;
-        }
-        iVar3 = fn_82F65AC0(pppuVar4,0xffffffff821bab7c);
-        fn_82230300(appuStack_a0,1,0);
-        if (iVar3 == 0) {
-          uVar1 = *puVar8;
-          fn_82230300(appuStack_80,0,0);
-          fn_82230218(appuStack_80,uVar7 * 0x1c + (unsigned __int64)uVar1,0x10,0xffffffffffffffff);
-          if (uStack_6c < 0x10) {
-            appuStack_80[0] = appuStack_80;
-          }
-          uVar5 = fn_82F65B18(appuStack_80[0]);
-          *(unsigned int *)(param_1 + 0x4f4) = uVar5;
-          fn_82230300(appuStack_80,1,0);
-          *(int *)(param_1 + 0x4f8) = *(int *)(param_1 + 0x4f4);
-          if (*(int *)(param_1 + 0x4f4) < 1) {
-            uVar5 = 10;
-          }
-          else {
-            uVar5 = 7;
-          }
-          goto LAB_8245a1c8;
-        }
-        uVar7 = uVar7 + 1;
-        lVar6 = lVar6 + 0x1c;
-      } while ((uVar7 & 0xffffffff) <
-               (unsigned __int64)(unsigned int)((int)(*(int *)(param_1 + 0xd0) - *puVar8) / 0x1c));
+    const char *data = text->storage.allocation;
+    if (text->capacity < 16) {
+        data = text->storage.text;
     }
-  }
-  uVar5 = 0x10;
-LAB_8245a1c8:
-  *(unsigned int *)(param_1 + 0x84) = uVar5;
-  fn_82230300(auStack_60,1,0);
-  return;
+    return data;
 }
 
+void fn_8245A098(Request_8245A098 *self)
+{
+    Lines_8245A098 *lines = &self->lines;
+    unsigned int start = fn_822C1928(&self->lines.first->text, " ", 0, 1);
+    Line_8245A098 *first = self->lines.first;
+    String_8245A098 status;
+    int state;
+    fn_82230300(&status, 0, 0);
+    fn_82230218(&status, &first->text, start, 5);
+    if (fn_8260D428(&status, 0, status.size, " 200 ", 5) == 0) {
+        unsigned int i = 0;
+        if (lines->last - lines->first != 0) {
+            do {
+                const String_8245A098 *line = &lines->first[i].text;
+                String_8245A098 prefix;
+                unsigned int match;
+                fn_82230300(&prefix, 0, 0);
+                fn_82230218(&prefix, line, 0, 16);
+                match = stricmp(Data_8245A098(&prefix), "CONTENT-LENGTH: ") == 0;
+                fn_82230300(&prefix, 1, 0);
+                if (match != 0) {
+                    String_8245A098 value;
+                    line = &lines->first[i].text;
+                    fn_82230300(&value, 0, 0);
+                    fn_82230218(&value, line, 16, (unsigned int)-1);
+                    self->length = fn_82F65B18(Data_8245A098(&value));
+                    fn_82230300(&value, 1, 0);
+                    self->remaining = self->length;
+                    state = self->length > 0 ? 7 : 10;
+                    goto finish;
+                }
+                ++i;
+            } while (i < (unsigned int)(lines->last - lines->first));
+        }
+    }
+    state = 16;
+finish:
+    self->state = state;
+    fn_82230300(&status, 1, 0);
+}

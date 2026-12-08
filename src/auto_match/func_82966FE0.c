@@ -1,123 +1,69 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct {
+    unsigned char pad[0x2c];
+    unsigned int key; /* 0x2c */
+} Item_82966FE0;
 
-void fn_82966FE0(unsigned int r3, unsigned int r4)
+typedef struct {
+    unsigned char pad[0x18];
+    Item_82966FE0 **items; /* 0x18 */
+} List_82966FE0;
+
+static __forceinline void Reverse(List_82966FE0 *self, unsigned int first, unsigned int last)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int count = (last - first) >> 1;
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r31 = (r4 << 2);
-    r6 = r3;
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r31))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (44))));
-    r11 = (r9 & 0x1u);
-    if (((r11) != (0))) goto L_82967008;
-L_82967000:
-    r3 = 0;
-    goto L_82967180;
-L_82967008:
-    r8 = r4;
-    if (((r4) == (0))) goto L_82967038;
-    r11 = r31;
-L_82967018:
-    r7 = r11 + r10;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (-4))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (44))));
-    if (((r9) >= (r7))) goto L_82967038;
-    r8 = r8 + (-1);
-    r11 = r11 + (-4);
-    if (((r8) != (0))) goto L_82967018;
-L_82967038:
-    r11 = r4 - r8;
-    r10 = (r11 >> 1);
-    if (((r10) == (0))) goto L_8296707C;
-    ctr = r10;
-    r11 = (r8 << 2);
-    r10 = r31;
-L_82967050:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r7 = r10 + r9;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (-4))));
-    *(unsigned int *)(((const char *)(r11) + (int)(r9))) = (unsigned int)(r7);
-    r11 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r9 = r10 + r9;
-    r10 = r10 + (-4);
-    *(unsigned int *)(((char *)(r9) + (-4))) = (unsigned int)(r3);
-    if (--ctr != 0) goto L_82967050;
-L_8296707C:
-    r7 = r8;
-    if (((r8) == (0))) goto L_829670D0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r11 = (r8 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (44))));
-    r5 = r11 + r10;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (-4))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (44))));
-    if (((r9) <= (r5))) goto L_829670B0;
-    r7 = r8 + (-1);
-    goto L_82967114;
-L_829670B0:
-    r5 = r11 + r10;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (-4))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (44))));
-    if (((r9) != (r5))) goto L_829670D0;
-    r7 = r7 + (-1);
-    r11 = r11 + (-4);
-    if (((r7) != (0))) goto L_829670B0;
-L_829670D0:
-    r11 = r8 - r7;
-    r10 = (r11 >> 1);
-    if (((r10) == (0))) goto L_82967114;
-    ctr = r10;
-    r11 = (r7 << 2);
-    r10 = (r8 << 2);
-L_829670E8:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r5 = r10 + r9;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (-4))));
-    *(unsigned int *)(((const char *)(r11) + (int)(r9))) = (unsigned int)(r5);
-    r11 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r9 = r10 + r9;
-    r10 = r10 + (-4);
-    *(unsigned int *)(((char *)(r9) + (-4))) = (unsigned int)(r3);
-    if (--ctr != 0) goto L_829670E8;
-L_82967114:
-    if (((r7) == (r8))) goto L_82967000;
-    r11 = r4 - r7;
-    r10 = (r11 >> 1);
-    if (((r10) == (0))) goto L_82967160;
-    ctr = r10;
-    r11 = (r7 << 2);
-    r10 = r31;
-L_82967134:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r8 = r10 + r9;
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (-4))));
-    *(unsigned int *)(((const char *)(r11) + (int)(r9))) = (unsigned int)(r8);
-    r11 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r9 = r10 + r9;
-    r10 = r10 + (-4);
-    *(unsigned int *)(((char *)(r9) + (-4))) = (unsigned int)(r7);
-    if (--ctr != 0) goto L_82967134;
-L_82967160:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r3 = 1;
-    r11 = r31 + r11;
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-4))));
-    *(unsigned int *)(((char *)(r11) + (-4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    *(unsigned int *)(((const char *)(r31) + (int)(r11))) = (unsigned int)(r9);
-L_82967180:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+    if (count != 0) {
+        do {
+            Item_82966FE0 *item = self->items[first];
+            Item_82966FE0 **end = &self->items[last];
+            self->items[first] = end[-1];
+            ++first;
+            end = &self->items[last];
+            --last;
+            end[-1] = item;
+        } while (--count != 0);
+    }
+}
+
+int fn_82966FE0(List_82966FE0 *self, unsigned int index)
+{
+    Item_82966FE0 *item = self->items[index];
+    unsigned int key = item->key;
+    unsigned int first;
+    unsigned int equal;
+    Item_82966FE0 **slot;
+    Item_82966FE0 *swap;
+
+    if ((key & 1) == 0)
+        return 0;
+    first = index;
+    if (index != 0) {
+        do {
+            if (key >= self->items[first - 1]->key)
+                break;
+        } while (--first != 0);
+    }
+    Reverse(self, first, index);
+    equal = first;
+    if (equal != 0) {
+        key = item->key;
+        if (key > self->items[equal - 1]->key) {
+            --equal;
+            goto reinsert;
+        }
+        do {
+            if (key != self->items[equal - 1]->key)
+                break;
+        } while (--equal != 0);
+    }
+    Reverse(self, equal, first);
+reinsert:
+    if (equal == first)
+        return 0;
+    Reverse(self, equal, index);
+    slot = &self->items[index];
+    swap = slot[-1];
+    slot[-1] = *slot;
+    self->items[index] = swap;
+    return 1;
 }

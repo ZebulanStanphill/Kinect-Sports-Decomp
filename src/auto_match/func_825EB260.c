@@ -1,76 +1,108 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Handler_825EB260 Handler_825EB260;
 
-extern void fn_8254A870();
-extern void fn_82553008();
+typedef struct HandlerVtable_825EB260 {
+    void *pad0;
+    void (*Update)(Handler_825EB260 *, int, void *, int, unsigned int, int, int, float, float, float);
+    void *pad8;
+    void (*Reset)(Handler_825EB260 *, int);
+} HandlerVtable_825EB260;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+struct Handler_825EB260 {
+    HandlerVtable_825EB260 *vt;
+};
 
-void fn_825EB260(int param_1,undefined8 param_2,longlong param_3)
+typedef union Range_825EB260 {
+    float values[4];
+    unsigned __int64 pairs[2];
+} Range_825EB260;
 
+typedef struct Actor_825EB260 {
+    char pad0[0x20];
+    char control[0x10];
+    float output[4];
+    Range_825EB260 range;
+    char pad50[0x158];
+    Handler_825EB260 *handler;
+} Actor_825EB260;
+
+typedef union Data_825EB260 {
+    struct {
+        Actor_825EB260 *actor;
+        int field4;
+        int id;
+    } header;
+
+    Range_825EB260 ranges[1];
+    unsigned int words[1];
+} Data_825EB260;
+
+typedef struct Item_825EB260 {
+    Data_825EB260 *data;
+    int field4;
+    int active[4];
+} Item_825EB260;
+
+typedef struct Config_825EB260 {
+    char pad0[0xae0];
+    float scale;
+} Config_825EB260;
+
+typedef union Slot_825EB260 {
+    int count;
+    Item_825EB260 *items;
+} Slot_825EB260;
+
+typedef struct State_825EB260 {
+    int field0;
+    Config_825EB260 *config;
+    Slot_825EB260 *slots;
+    int fieldC;
+    int index;
+    char pad14[0x24];
+    float strength;
+} State_825EB260;
+
+extern void fn_82553008(void *, const Range_825EB260 *);
+extern void fn_8254A870(float, float, float, float *, float *, float *, Range_825EB260 *);
+
+void fn_825EB260(State_825EB260 *self)
 {
-  int *piVar1;
-  uint uVar2;
-  void *pvVar3;
-  int *piVar4;
-  void *pvVar5;
-  int iVar6;
-  float *pfVar7;
-  ulonglong uVar8;
-  int iVar9;
-  int *piVar10;
-  undefined8 uVar11;
-  
-  uVar2 = *(uint *)((*(int *)(param_1 + 0x10) + 1) * 4 + *(int *)(param_1 + 8));
-  uVar8 = (ulonglong)uVar2;
-  if (0 < (int)uVar2) {
-    iVar9 = 0;
-    uVar11 = 0;
-    do {
-      pvVar5 = (void *)param_3;
-      iVar6 = *(int *)(param_1 + 0x10) + 3;
-      piVar10 = (int *)(*(int *)(iVar6 * 4 + *(int *)(param_1 + 8)) + iVar9);
-      if ((((piVar10[2] != 0) || (piVar10[3] != 0)) || (piVar10[4] != 0)) || (piVar10[5] != 0)) {
-        piVar4 = (int *)*piVar10 + iVar6 * 4;
-        pvVar3 = (void *)(*(int *)*piVar10 + 0x20);
-        fn_82553008(pvVar3,piVar4);
-        piVar1 = (int *)*piVar10;
-        if ((piVar1[*(int *)(param_1 + 0x10) + 0x1e] & 0x1000U) != 0) {
-          iVar6 = *piVar1;
-          pfVar7 = (float *)(piVar1 + (*(int *)(param_1 + 0x10) + 5) * 4);
-          *(undefined8 *)(iVar6 + 0x40) = *(undefined8 *)pfVar7;
-          *(undefined8 *)(iVar6 + 0x48) = *(undefined8 *)(pfVar7 + 2);
-          fn_8254A870(*pfVar7,pfVar7[1],pfVar7[2],pvVar3,piVar4,pvVar5);
-        }
-        (**(code **)(**(int **)(*(int *)*piVar10 + 0x1a8) + 0xc))
-                  (*(int **)(*(int *)*piVar10 + 0x1a8),*(undefined4 *)(param_1 + 0x10));
-        param_3 = ((ulonglong)*(uint *)(param_1 + 0x10) & 0x7fffff) * 0x200 +
-                  (ulonglong)*(uint *)(param_1 + 4) + 0x50;
-        (**(code **)(**(int **)(*(int *)*piVar10 + 0x1a8) + 4))
-                  ((double)*(float *)(*(uint *)(param_1 + 4) + 0xae0),
-                   (double)*(float *)(param_1 + 0x38),uVar11);
-      }
-      uVar8 = uVar8 - 1;
-      iVar9 = iVar9 + 0x18;
-    } while (uVar8 != 0);
-  }
-  return;
+    int count;
+    int limit = self->slots[self->index + 1].count;
+    int i;
+    const float zero = 0.0f;
+
+    if (limit > 0) {
+        count = limit;
+        i = 0;
+        do {
+            int slot = self->index + 3;
+            Item_825EB260 *item = &self->slots[slot].items[i];
+            if (item->active[0] || item->active[1] || item->active[2] || item->active[3]) {
+                Data_825EB260 *data = item->data;
+                Handler_825EB260 *handler;
+                unsigned int flags;
+
+                fn_82553008(data->header.actor->control, &data->ranges[slot]);
+                data = item->data;
+                if (data->words[self->index + 0x1e] & 0x1000) {
+                    Actor_825EB260 *actor = data->header.actor;
+                    Range_825EB260 *range = &data->ranges[self->index + 5];
+                    actor->range = *range;
+                    fn_8254A870(range->values[0], range->values[1], range->values[2], &actor->output[0],
+                                &actor->output[1], &actor->output[2], &actor->range);
+                }
+
+                handler = item->data->header.actor->handler;
+                handler->vt->Reset(handler, self->index);
+                data = item->data;
+                handler = data->header.actor->handler;
+                flags = data->words[self->index + 0x1e];
+                handler->vt->Update(handler, self->index, (char *)self->config + self->index * 0x200 + 0x50,
+                                    data->header.id, flags, 0, (flags & 0x100) == 0 ? -1 : 0,
+                                    self->config->scale, self->strength, zero);
+            }
+            ++i;
+        } while (--count != 0);
+    }
 }

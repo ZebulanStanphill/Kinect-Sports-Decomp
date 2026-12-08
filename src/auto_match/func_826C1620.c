@@ -1,116 +1,150 @@
-extern int fn_826824B0();
-extern int fn_826959C8();
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_826964E0();
-extern int fn_826BFF48();
-extern int fn_826C06A0();
-extern int fn_826C3378();
-extern int fn_826C3768();
-extern unsigned int iStack_6c;
-extern unsigned int iStack_70;
-extern unsigned int iStack_7c;
-extern unsigned int iStack_80;
-extern unsigned int uStack_5f;
-extern unsigned int uStack_60;
+typedef struct Value_826C1620 {
+    unsigned char type;  /* 0x0 */
+    unsigned char flags; /* 0x1 */
+    char data[14];
+} Value_826C1620;
 
+typedef struct Ref_826C1620 {
+    char pad00[8];
+    unsigned int count; /* 0x8 */
+} Ref_826C1620;
 
-unsigned __int64
-fn_826C1620(int param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned char *param_5,
-             char param_6)
+typedef struct Pair_826C1620 {
+    Ref_826C1620 *first;  /* 0x0 */
+    Ref_826C1620 *second; /* 0x4 */
+    unsigned char flags;  /* 0x8 */
+} Pair_826C1620;
 
+typedef struct Owner_826C1620 {
+    int reserved;
+    Pair_826C1620 current; /* 0x4 */
+    Pair_826C1620 cached;  /* 0x10 */
+} Owner_826C1620;
+
+typedef struct Key_826C1620 {
+    int reserved;
+    unsigned char type; /* 0x4 */
+} Key_826C1620;
+
+typedef struct Fallback_826C1620 Fallback_826C1620;
+
+typedef struct FallbackVtable_826C1620 {
+    void (*reserved[11])(void);
+    int (*lookup)(Fallback_826C1620 *, Key_826C1620 *, void *, Value_826C1620 *);
+} FallbackVtable_826C1620;
+
+struct Fallback_826C1620 {
+    const FallbackVtable_826C1620 *vtable;
+};
+
+typedef struct Proxy_826C1620 {
+    char pad00[0x10];
+    Fallback_826C1620 fallback; /* 0x10 */
+} Proxy_826C1620;
+
+typedef struct Context_826C1620 {
+    char pad00[0x14];
+    Proxy_826C1620 *proxy; /* 0x14 */
+    char table[4];         /* 0x18 */
+} Context_826C1620;
+
+extern void fn_826824B0(Ref_826C1620 *);
+extern void fn_826959C8(Value_826C1620 *);
+extern void fn_82695FA0(Value_826C1620 *, const Value_826C1620 *);
+extern void fn_82696330(Value_826C1620 *);
+extern void fn_826964E0(Value_826C1620 *, Pair_826C1620 *);
+extern unsigned char fn_826BFF48(void *, void *, Value_826C1620 *);
+extern unsigned char fn_826C06A0(void *, void *, Value_826C1620 *);
+extern void fn_826C3378(Pair_826C1620 *, Ref_826C1620 *, unsigned char);
+extern void fn_826C3768(Pair_826C1620 *, const Pair_826C1620 *);
+
+static __forceinline void Release(Pair_826C1620 *pair)
 {
-  int iVar1;
-  char cVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iStack_80;
-  int iStack_7c;
-  unsigned char bStack_78;
-  struct { int first; int second; } stack_pair_70;
-
-  unsigned char bStack_68;
-  unsigned char uStack_60;
-  unsigned char uStack_5f;
-  char acStack_50 [48];
-  
-  uStack_60 = 0;
-  uStack_5f = 0;
-  acStack_50[0] = '\n';
-  if (*(unsigned char *)(param_3 + 4) < 7) {
-    cVar2 = fn_826C06A0(param_2 + 0x18,param_4,&uStack_60);
-  }
-  else {
-    cVar2 = fn_826BFF48();
-  }
-  if (cVar2 != '\0') {
-    fn_82695FA0(acStack_50,&uStack_60);
-  }
-  if (acStack_50[0] == '\n') {
-    bStack_78 = 0;
-    iStack_80 = 0;
-    iStack_7c = 0;
-    if (param_6 == '\0') {
-      stack_pair_70.first = *(int *)(param_1 + 4);
-      bStack_68 = 0;
-      if (stack_pair_70.first != 0) {
-        uVar3 = *(int *)(stack_pair_70.first + 8) + 1;
-        *(unsigned int *)(stack_pair_70.first + 8) = uVar3;
-        *(unsigned int *)(stack_pair_70.first + 8) = uVar3 & 0x8fffffff;
-      }
-      stack_pair_70.second = 0;
-      if (*(int *)(param_1 + 8) != 0) {
-        fn_826C3378(&stack_pair_70.first,*(int *)(param_1 + 8),*(unsigned char *)(param_1 + 0xc) & 1);
-      }
-      fn_826C3768(&iStack_80,&stack_pair_70.first);
-      if (((bStack_68 & 2) == 0) && (stack_pair_70.first != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_70.first = 0;
-      if (((bStack_68 & 1) == 0) && (stack_pair_70.second != 0)) {
-        fn_826824B0();
-      }
-      stack_pair_70.second = 0;
+    if ((pair->flags & 2) == 0 && pair->first) {
+        fn_826824B0(pair->first);
     }
-    else {
-      fn_826C3768(&iStack_80,param_1 + 0x10);
+    pair->first = 0;
+    if ((pair->flags & 1) == 0 && pair->second) {
+        fn_826824B0(pair->second);
     }
-    if (iStack_80 == 0) {
-      fn_826959C8();
-      *param_5 = 0;
-      iVar1 = *(int *)(param_2 + 0x14);
-      if (iVar1 != 0) {
-        uVar4 = (**(int (***)())(*(int *)(iVar1 + 0x10) + 0x2c))(iVar1 + 0x10,param_3,param_4,param_5);
-        if (((bStack_78 & 2) == 0) && (iStack_80 != 0)) {
-          fn_826824B0();
-        }
-        iStack_80 = 0;
-        if (((bStack_78 & 1) == 0) && (iStack_7c != 0)) {
-          fn_826824B0();
-        }
-        iStack_7c = 0;
-        goto LAB_826c17f4;
-      }
-    }
-    else {
-      fn_826964E0(param_5,&iStack_80);
-    }
-    if (((bStack_78 & 2) == 0) && (iStack_80 != 0)) {
-      fn_826824B0();
-    }
-    iStack_80 = 0;
-    if (((bStack_78 & 1) == 0) && (iStack_7c != 0)) {
-      fn_826824B0();
-    }
-    iStack_7c = 0;
-  }
-  else {
-    fn_82695FA0(param_5,acStack_50);
-  }
-  uVar4 = 1;
-LAB_826c17f4:
-  fn_82696330(acStack_50);
-  fn_82696330(&uStack_60);
-  return uVar4;
+    pair->second = 0;
 }
 
+static __forceinline void AddReference(unsigned int *count)
+{
+    ++*count;
+}
+
+static __forceinline void ClearFlags(unsigned int *count)
+{
+    *count &= 0x8fffffff;
+}
+
+int fn_826C1620(Owner_826C1620 *self, Context_826C1620 *context, Key_826C1620 *key, void *name,
+                Value_826C1620 *out, unsigned char cached)
+{
+    Pair_826C1620 value;
+    Pair_826C1620 current;
+    Value_826C1620 found;
+    Value_826C1620 resolved;
+    unsigned char result;
+    int status;
+
+    found.type = 0;
+    found.flags = 0;
+    resolved.type = 10;
+    if (key->type > 6) {
+        result = fn_826BFF48(context->table, name, &found);
+    } else {
+        result = fn_826C06A0(context->table, name, &found);
+    }
+    if (result) {
+        fn_82695FA0(&resolved, &found);
+    }
+    if (resolved.type != 10) {
+        fn_82695FA0(out, &resolved);
+        goto success;
+    }
+    {
+        value.flags = 0;
+        value.first = 0;
+        value.second = 0;
+        if (cached) {
+            fn_826C3768(&value, &self->cached);
+        } else {
+            Ref_826C1620 *ref = self->current.first;
+            current.flags = 0;
+            current.first = ref;
+            if (ref) {
+                AddReference(&ref->count);
+                ClearFlags(&ref->count);
+            }
+            current.second = 0;
+            if (self->current.second) {
+                fn_826C3378(&current, self->current.second, self->current.flags & 1);
+            }
+            fn_826C3768(&value, &current);
+            Release(&current);
+        }
+        if (!value.first) {
+            Proxy_826C1620 *proxy;
+            fn_826959C8(out);
+            out->type = 0;
+            proxy = context->proxy;
+            if (proxy) {
+                status = proxy->fallback.vtable->lookup(&proxy->fallback, key, name, out);
+                Release(&value);
+                goto done;
+            }
+        } else {
+            fn_826964E0(out, &value);
+        }
+        Release(&value);
+    }
+success:
+    status = 1;
+done:
+    fn_82696330(&resolved);
+    fn_82696330(&found);
+    return status;
+}

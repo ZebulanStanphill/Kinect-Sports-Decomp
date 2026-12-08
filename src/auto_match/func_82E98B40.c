@@ -1,302 +1,223 @@
-#define true 1
-extern int fn_82E95538();
-extern int fn_82F02410();
-extern int fn_82F19D30();
-extern unsigned int lbl_8215F7C0;
-extern unsigned int lbl_8215F7E0;
-extern unsigned int lbl_8215F7F8;
-extern unsigned int lbl_82162870;
-extern unsigned int lbl_82162874;
+typedef struct BitplaneCtx_82E98B40 {
+    unsigned char pad0[0x2d0];
+    int mbWidth;
+    int mbHeight;
+    int mbTotal;
+    unsigned char pad2dc[0x570];
+    int f84c;
+    unsigned char pad850[0x74];
+    int mode0;
+    int mode1;
+    int pad8cc;
+    int mode3;
+    unsigned char pad8d4[0x11b4];
+    char *bp1;
+    unsigned char pad1a8c[0xf8];
+    char *bp0;
+    unsigned char pad1b88[0x314];
+    char *bp3;
+    unsigned char pad1ea0[0x1c];
+    void *bs;
+    unsigned char pad1ec0[0x33d0];
+    char *bp2;
+    unsigned char pad5294[0x1c64];
+    int mode4;
+    int mode2;
+    char *bp4;
+    int mode5;
+    char *bp5;
+    unsigned char pad6f0c[0x7d0];
+    int f76dc;
+} BitplaneCtx_82E98B40;
 
+extern void fn_82E95538(BitplaneCtx_82E98B40 *ctx);
+extern void fn_82F02410(void *bs, int bits, int count);
+extern void fn_82F19D30(BitplaneCtx_82E98B40 *ctx, int plane);
+extern int lbl_82162870[128];
+extern int lbl_8215F7C0[8];
+extern int lbl_8215F7E0[4];
+extern int lbl_8215F7F8[4];
 
-void fn_82E98B40(int param_1,int param_2)
+void fn_82E98B40(BitplaneCtx_82E98B40 *ctx, int plane) {
+    char *bp;
+    int mode;
+    int total;
+    int i;
+    int x;
+    int y;
+    int left;
+    int top;
+    int idx;
+    int code;
 
-{
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar3;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned char *puVar11;
-  unsigned int uVar13;
-  __int64 lVar12;
-  
-  if (*(int *)(param_1 + 0x76dc) == 0) {
-    fn_82F19D30();
-    return;
-  }
-  puVar11 = *(unsigned char **)(param_1 + 0x1b84);
-  uVar13 = *(unsigned int *)(param_1 + 0x8c4);
-  if (param_2 == 1) {
-    puVar11 = *(unsigned char **)(param_1 + 0x1a88);
-    uVar13 = *(unsigned int *)(param_1 + 0x8c8);
-  }
-  else if (param_2 == 2) {
-    puVar11 = *(unsigned char **)(param_1 + 0x5290);
-    uVar13 = *(unsigned int *)(param_1 + 0x6efc);
-  }
-  if ((*(int *)(param_1 + 0x84c) < 1) || (param_2 != 3)) {
-    if (param_2 == 4) {
-      puVar11 = *(unsigned char **)(param_1 + 0x6f00);
-      uVar13 = *(unsigned int *)(param_1 + 0x6ef8);
+    if (ctx->f76dc == 0) {
+        fn_82F19D30(ctx, plane);
+    } else {
+
+    bp = ctx->bp0;
+    mode = ctx->mode0;
+    if (plane == 1) {
+        bp = ctx->bp1;
+        mode = ctx->mode1;
+    } else if (plane == 2) {
+        bp = ctx->bp2;
+        mode = ctx->mode2;
     }
-    else if (param_2 == 5) {
-      puVar11 = *(unsigned char **)(param_1 + 0x6f08);
-      uVar13 = *(unsigned int *)(param_1 + 0x6f04);
+    if (ctx->f84c > 0 && plane == 3) {
+        bp = ctx->bp3;
+        mode = ctx->mode3;
+    } else if (plane == 4) {
+        bp = ctx->bp4;
+        mode = ctx->mode4;
+    } else if (plane == 5) {
+        bp = ctx->bp5;
+        mode = ctx->mode5;
     }
-  }
-  else {
-    puVar11 = *(unsigned char **)(param_1 + 0x1e9c);
-    uVar13 = *(unsigned int *)(param_1 + 0x8d0);
-  }
-  iVar10 = *(int *)(param_1 + 0x2d8);
-  fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),uVar13 & 1,1);
-  lVar12 = (__int64)((int)uVar13 >> 1);
-  fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),lVar12,3);
-  if (6 < (lVar12 - 1U & 0xffffffff)) {
-    return;
-  }
-  if ((int)(lVar12 - 1U) == 0) {
-LAB_82e98c34:
-    if ((*(unsigned int *)(param_1 + 0x2d8) & 1) != 0) {
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar11,1);
-    }
-    uVar13 = *(unsigned int *)(param_1 + 0x2d8) & 1;
-    if ((int)uVar13 < (int)*(unsigned int *)(param_1 + 0x2d8)) {
-      do {
-        iVar10 = ((char)puVar11[uVar13 + 1] * 2 + (int)(char)puVar11[uVar13]) * 4;
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*(unsigned int *)(&lbl_8215F7F8 + iVar10),
-                          *(unsigned int *)(&lbl_8215F7E0 + iVar10));
-        uVar13 = uVar13 + 2;
-      } while ((int)uVar13 < *(int *)(param_1 + 0x2d8));
-    }
-    return;
-  }
-  if (lVar12 == 2) {
-    puVar11 = puVar11 + iVar10;
-    goto LAB_82e98c34;
-  }
-  if (lVar12 != 3) {
-    if (lVar12 != 4) {
-      if (lVar12 == 5) {
-        iVar10 = 0;
-        if (*(int *)(param_1 + 0x2d4) < 1) {
-          return;
+
+    total = ctx->mbTotal;
+    fn_82F02410(ctx->bs, mode & 1, 1);
+    mode >>= 1;
+    fn_82F02410(ctx->bs, mode, 3);
+
+    switch (mode) {
+    case 2:
+        bp += total;
+        /* fallthrough */
+    case 1:
+        if ((ctx->mbTotal & 1U) != 0) {
+            fn_82F02410(ctx->bs, bp[0], 1);
         }
-        do {
-          iVar4 = *(int *)(param_1 + 0x2d0);
-          iVar6 = 0;
-          if (0 < iVar4) {
-            iVar5 = iVar4 * iVar10;
-            do {
-              if (puVar11[iVar5] != '\0') break;
-              iVar6 = iVar6 + 1;
-              iVar5 = iVar4 * iVar10 + iVar6;
-            } while (iVar6 < iVar4);
-          }
-          if (iVar6 == iVar4) {
-            fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),0,1);
-          }
-          else {
-            fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),1,1);
-            iVar4 = *(int *)(param_1 + 0x2d0);
-            iVar6 = 0;
-            if (0 < iVar4) {
-              do {
-                fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),puVar11[iVar4 * iVar10 + iVar6],
-                                  1);
-                iVar4 = *(int *)(param_1 + 0x2d0);
-                iVar6 = iVar6 + 1;
-              } while (iVar6 < iVar4);
-            }
-          }
-          iVar10 = iVar10 + 1;
-          if (*(int *)(param_1 + 0x2d4) <= iVar10) {
-            return;
-          }
-        } while( true );
-      }
-      if (lVar12 != 6) {
-        fn_82E95538(param_1);
-        return;
-      }
-      iVar10 = *(int *)(param_1 + 0x2d0);
-      iVar4 = 0;
-      if (iVar10 < 1) {
-        return;
-      }
-      do {
-        iVar6 = *(int *)(param_1 + 0x2d4);
-        iVar5 = 0;
-        if (0 < iVar6) {
-          do {
-            if (puVar11[iVar10 * iVar5 + iVar4] != '\0') break;
-            iVar5 = iVar5 + 1;
-          } while (iVar5 < iVar6);
+        for (i = ctx->mbTotal & 1; i < ctx->mbTotal; i += 2) {
+            int code = bp[i + 1] * 2 + bp[i];
+            fn_82F02410(ctx->bs, lbl_8215F7F8[code], lbl_8215F7E0[code]);
         }
-        if (iVar5 == iVar6) {
-          fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),0,1);
-        }
-        else {
-          fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),1,1);
-          iVar10 = 0;
-          if (0 < *(int *)(param_1 + 0x2d4)) {
-            do {
-              fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                                puVar11[*(int *)(param_1 + 0x2d0) * iVar10 + iVar4],1);
-              iVar10 = iVar10 + 1;
-            } while (iVar10 < *(int *)(param_1 + 0x2d4));
-          }
-        }
-        iVar10 = *(int *)(param_1 + 0x2d0);
-        iVar4 = iVar4 + 1;
-        if (iVar10 <= iVar4) {
-          return;
-        }
-      } while( true );
-    }
-    puVar11 = puVar11 + iVar10;
-  }
-  uVar13 = *(unsigned int *)(param_1 + 0x2d4);
-  uVar7 = 0;
-  if ((unsigned __int64)uVar13 == ((unsigned __int64)uVar13 / 3) * 3) {
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d0);
-    if (uVar3 != (uVar3 / 3) * 3) {
-      uVar8 = *(unsigned int *)(param_1 + 0x2d0) & 1;
-      iVar10 = 0;
-      if (0 < (int)uVar13) {
-        do {
-          uVar13 = uVar8;
-          if ((int)uVar8 < (int)uVar3) {
-            do {
-              iVar4 = *(int *)(param_1 + 0x2d0);
-              iVar6 = iVar4 * iVar10 + uVar13;
-              iVar5 = iVar4 + iVar6;
-              iVar4 = ((char)puVar11[iVar4 + iVar5 + 1] * 2 + (int)(char)puVar11[iVar4 + iVar5]) *
-                      0x10 + ((char)puVar11[iVar5 + 1] * 2 + (int)(char)puVar11[iVar5]) * 4 +
-                             (char)puVar11[iVar6 + 1] * 2 + (int)(char)puVar11[iVar6];
-              iVar6 = iVar4 * 2;
-              iVar4 = iVar4 * 8;
-              fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                                *(unsigned int *)(&lbl_82162870 + iVar4),
-                                *(unsigned int *)(&lbl_82162874 + iVar4));
-              if (*(int *)(&lbl_82162874 + iVar4) == 5) {
-                uVar1 = iVar6 >> 1;
-                if (*(int *)(&lbl_8215F7C0 + (uVar1 & 7) * 4) +
-                    *(int *)(&lbl_8215F7C0 + (iVar6 >> 4) * 4) == 3) {
-                  uVar2 = 5;
-                  uVar1 = uVar1 & 0x1f;
+        break;
+
+    case 5:
+        for (y = 0; y < ctx->mbHeight; y++) {
+            for (x = 0; x < ctx->mbWidth; x++) {
+                if (bp[y * ctx->mbWidth + x] != 0) {
+                    break;
                 }
-                else {
-                  iVar4 = (uVar1 << 1 ^ 0x7e) * 4;
-                  uVar2 = *(unsigned int *)(&lbl_82162874 + iVar4);
-                  uVar1 = *(unsigned int *)(&lbl_82162870 + iVar4);
+            }
+            if (x == ctx->mbWidth) {
+                fn_82F02410(ctx->bs, 0, 1);
+            } else {
+                fn_82F02410(ctx->bs, 1, 1);
+                for (x = 0; x < ctx->mbWidth; x++) {
+                    fn_82F02410(ctx->bs, bp[y * ctx->mbWidth + x], 1);
                 }
-                fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),uVar1,uVar2);
-              }
-              uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d0);
-              uVar13 = uVar13 + 2;
-            } while ((int)uVar13 < (int)*(unsigned int *)(param_1 + 0x2d0));
-          }
-          iVar10 = iVar10 + 3;
-        } while (iVar10 < *(int *)(param_1 + 0x2d4));
-      }
-      goto LAB_82e99104;
-    }
-  }
-  uVar1 = *(unsigned int *)(param_1 + 0x2d0);
-  uVar7 = uVar13 & 1;
-  uVar8 = uVar1 % 3;
-  uVar9 = uVar7;
-  if ((int)uVar7 < (int)uVar13) {
-    do {
-      uVar13 = uVar8;
-      if ((int)uVar8 < (int)uVar1) {
-        do {
-          iVar10 = *(int *)(param_1 + 0x2d0) * uVar9 + uVar13;
-          iVar4 = *(int *)(param_1 + 0x2d0) + iVar10;
-          iVar10 = (((char)puVar11[iVar4 + 2] * 2 + (int)(char)puVar11[iVar4 + 1]) * 2 +
-                   (int)(char)puVar11[iVar4]) * 8 +
-                   ((char)puVar11[iVar10 + 2] * 2 + (int)(char)puVar11[iVar10 + 1]) * 2 +
-                   (int)(char)puVar11[iVar10];
-          iVar4 = iVar10 * 2;
-          iVar10 = iVar10 * 8;
-          fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                            *(unsigned int *)(&lbl_82162870 + iVar10),
-                            *(unsigned int *)(&lbl_82162874 + iVar10));
-          if (*(int *)(&lbl_82162874 + iVar10) == 5) {
-            uVar1 = iVar4 >> 1;
-            if (*(int *)(&lbl_8215F7C0 + (uVar1 & 7) * 4) +
-                *(int *)(&lbl_8215F7C0 + (iVar4 >> 4) * 4) == 3) {
-              uVar2 = 5;
-              uVar1 = uVar1 & 0x1f;
             }
-            else {
-              iVar10 = (uVar1 << 1 ^ 0x7e) * 4;
-              uVar2 = *(unsigned int *)(&lbl_82162874 + iVar10);
-              uVar1 = *(unsigned int *)(&lbl_82162870 + iVar10);
-            }
-            fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),uVar1,uVar2);
-          }
-          uVar1 = *(unsigned int *)(param_1 + 0x2d0);
-          uVar13 = uVar13 + 3;
-        } while ((int)uVar13 < (int)uVar1);
-      }
-      uVar9 = uVar9 + 2;
-    } while ((int)uVar9 < *(int *)(param_1 + 0x2d4));
-  }
-LAB_82e99104:
-  iVar10 = 0;
-  if (uVar8 != 0) {
-    do {
-      iVar4 = *(int *)(param_1 + 0x2d4);
-      iVar6 = 0;
-      if (0 < iVar4) {
-        do {
-          if (puVar11[*(int *)(param_1 + 0x2d0) * iVar6 + iVar10] != '\0') break;
-          iVar6 = iVar6 + 1;
-        } while (iVar6 < iVar4);
-      }
-      if (iVar6 == iVar4) {
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),0,1);
-      }
-      else {
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),1,1);
-        iVar4 = 0;
-        if (0 < *(int *)(param_1 + 0x2d4)) {
-          do {
-            fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                              puVar11[*(int *)(param_1 + 0x2d0) * iVar4 + iVar10],1);
-            iVar4 = iVar4 + 1;
-          } while (iVar4 < *(int *)(param_1 + 0x2d4));
         }
-      }
-      iVar10 = iVar10 + 1;
-    } while (iVar10 < (int)uVar8);
-  }
-  if (uVar7 == 0) {
-    return;
-  }
-  for (uVar13 = uVar8; ((int)uVar13 < (int)*(unsigned int *)(param_1 + 0x2d0) && (puVar11[uVar13] == '\0'));
-      uVar13 = uVar13 + 1) {
-  }
-  if (uVar13 != *(unsigned int *)(param_1 + 0x2d0)) {
-    fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),1,1);
-    if (*(int *)(param_1 + 0x2d0) <= (int)uVar8) {
-      return;
+        break;
+
+    case 6:
+        for (x = 0; x < ctx->mbWidth; x++) {
+            for (y = 0; y < ctx->mbHeight; y++) {
+                if (bp[y * ctx->mbWidth + x] != 0) {
+                    break;
+                }
+            }
+            if (y == ctx->mbHeight) {
+                fn_82F02410(ctx->bs, 0, 1);
+            } else {
+                fn_82F02410(ctx->bs, 1, 1);
+                for (y = 0; y < ctx->mbHeight; y++) {
+                    fn_82F02410(ctx->bs, bp[y * ctx->mbWidth + x], 1);
+                }
+            }
+        }
+        break;
+
+    case 4:
+        bp += total;
+        /* fallthrough */
+    case 3:
+        top = 0;
+        if (((unsigned int)ctx->mbHeight % 3) == 0 && ((unsigned int)ctx->mbWidth % 3) != 0) {
+            left = ctx->mbWidth & 1;
+            for (y = 0; y < ctx->mbHeight; y += 3) {
+                for (x = left; x < ctx->mbWidth; x += 2) {
+                    idx = y * ctx->mbWidth + x;
+                    code = bp[idx + 1] * 2 + bp[idx];
+                    idx += ctx->mbWidth;
+                    code += (bp[idx + 1] * 2 + bp[idx]) << 2;
+                    idx += ctx->mbWidth;
+                    code += (bp[idx + 1] * 2 + bp[idx]) << 4;
+                    code <<= 1;
+                    fn_82F02410(ctx->bs, lbl_82162870[code], lbl_82162870[code + 1]);
+                    if (lbl_82162870[code + 1] == 5) {
+                        code >>= 1;
+                        if (lbl_8215F7C0[code & 7] + lbl_8215F7C0[code >> 3] == 3) {
+                            fn_82F02410(ctx->bs, code & 0x1f, 5);
+                        } else {
+                            int inv = (code ^ 63) * 2;
+                            fn_82F02410(ctx->bs, lbl_82162870[inv], lbl_82162870[inv + 1]);
+                        }
+                    }
+                }
+            }
+        } else {
+            top = ctx->mbHeight & 1;
+            left = (unsigned int)ctx->mbWidth % 3;
+            for (y = top; y < ctx->mbHeight; y += 2) {
+                for (x = left; x < ctx->mbWidth; x += 3) {
+                    int idx = y * ctx->mbWidth + x;
+                    int r0 = (bp[idx + 2] * 2 + bp[idx + 1]) * 2 + bp[idx];
+                    int r1;
+                    int code;
+                    idx += ctx->mbWidth;
+                    r1 = (bp[idx + 2] * 2 + bp[idx + 1]) * 2 + bp[idx];
+                    code = (r1 << 3) + r0;
+                    code <<= 1;
+                    fn_82F02410(ctx->bs, lbl_82162870[code], lbl_82162870[code + 1]);
+                    if (lbl_82162870[code + 1] == 5) {
+                        code >>= 1;
+                        if (lbl_8215F7C0[code & 7] + lbl_8215F7C0[code >> 3] == 3) {
+                            fn_82F02410(ctx->bs, code & 0x1f, 5);
+                        } else {
+                            int inv = (code ^ 63) * 2;
+                            fn_82F02410(ctx->bs, lbl_82162870[inv], lbl_82162870[inv + 1]);
+                        }
+                    }
+                }
+            }
+        }
+        for (x = 0; x < left; x++) {
+            for (y = 0; y < ctx->mbHeight; y++) {
+                if (bp[y * ctx->mbWidth + x] != 0) {
+                    break;
+                }
+            }
+            if (y == ctx->mbHeight) {
+                fn_82F02410(ctx->bs, 0, 1);
+            } else {
+                fn_82F02410(ctx->bs, 1, 1);
+                for (y = 0; y < ctx->mbHeight; y++) {
+                    fn_82F02410(ctx->bs, bp[y * ctx->mbWidth + x], 1);
+                }
+            }
+        }
+        if (top != 0) {
+            for (x = left; x < ctx->mbWidth; x++) {
+                if (bp[x] != 0) {
+                    break;
+                }
+            }
+            if (x == ctx->mbWidth) {
+                fn_82F02410(ctx->bs, 0, 1);
+            } else {
+                fn_82F02410(ctx->bs, 1, 1);
+                for (x = left; x < ctx->mbWidth; x++) {
+                    fn_82F02410(ctx->bs, bp[x], 1);
+                }
+            }
+        }
+        break;
+
+    case 7:
+        fn_82E95538(ctx);
+        break;
     }
-    do {
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),puVar11[uVar8],1);
-      uVar8 = uVar8 + 1;
-    } while ((int)uVar8 < *(int *)(param_1 + 0x2d0));
-    return;
-  }
-  fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),0,1);
-  return;
+    }
 }
-

@@ -1,107 +1,181 @@
-#define true 1
-extern int fn_82A1F2F8();
-extern int fn_82A23760();
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219B9C;
-extern unsigned int lbl_83219C04;
-extern unsigned int lbl_83219C08;
+typedef struct ListEntry_82A23CB0 {
+    struct ListEntry_82A23CB0 *Flink;
+    struct ListEntry_82A23CB0 *Blink;
+} ListEntry_82A23CB0;
 
+typedef struct CritSec_82A23CB0 {
+    int x[7];
+} CritSec_82A23CB0;
+
+typedef struct Obj_82A23CB0 {
+    int x0;
+    int x4;
+    unsigned int size;
+} Obj_82A23CB0;
+
+typedef struct File_82A23CB0 {
+    Obj_82A23CB0 *obj;
+    int x4;
+    int handle;
+} File_82A23CB0;
+
+typedef struct Req_82A23CB0 Req_82A23CB0;
+typedef struct Buf_82A23CB0 Buf_82A23CB0;
+
+struct Buf_82A23CB0 {
+    int x0;
+    int x4;
+    Req_82A23CB0 *req;
+    Obj_82A23CB0 *obj;
+    __int64 offset;
+    void *data;
+    unsigned int size;
+    int x20;
+    unsigned int len;
+    int x28;
+    int x2c;
+    unsigned int inuse;
+};
+
+struct Req_82A23CB0 {
+    ListEntry_82A23CB0 link;
+    unsigned int busy;
+    File_82A23CB0 *file;
+    void (*cb)(Req_82A23CB0 *);
+    int status;
+    int x18;
+    int x1c;
+    Buf_82A23CB0 *buf;
+    int x24;
+    __int64 offset;
+};
+
+typedef struct Pool_82A23CB0 {
+    Buf_82A23CB0 **items;
+    unsigned int count;
+    int x8;
+    CritSec_82A23CB0 cs;
+} Pool_82A23CB0;
+
+typedef struct Ops_82A23CB0 {
+    int x0;
+    int x4;
+    int x8;
+    int xc;
+    unsigned int (*read)(int handle, int a, unsigned int cb, int b, int *status,
+                         void *data, unsigned int len, __int64 *offset);
+} Ops_82A23CB0;
+
+typedef struct Sub_82A23CB0 {
+    int x0;
+    int x4;
+    int x8;
+    Pool_82A23CB0 *pool;
+    CritSec_82A23CB0 cs;
+    int pad[18];
+    ListEntry_82A23CB0 lists[1];
+} Sub_82A23CB0;
+
+typedef struct G_82A23CB0 {
+    Ops_82A23CB0 *ops;
+    Sub_82A23CB0 sub;
+} G_82A23CB0;
+
+extern G_82A23CB0 lbl_83219B8C;
+extern void RtlEnterCriticalSection(CritSec_82A23CB0 *cs);
+extern void RtlLeaveCriticalSection(CritSec_82A23CB0 *cs);
+extern int fn_82A23760(Req_82A23CB0 *req);
+extern int fn_82A1F2F8(void);
+extern void fn_82A20678(void);
 
 void fn_82A23CB0(void)
-
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  int iVar9;
-  unsigned __int64 uVar10;
-  int *piVar11;
-  
-LAB_82a23cc4:
-  while( true ) {
-    RtlEnterCriticalSection(0xffffffff83219ba0);
-    iVar4 = 0;
-    puVar8 = &lbl_83219C04;
-    while ((unsigned int *)*puVar8 == puVar8) {
-      puVar8 = puVar8 + 2;
-      iVar4 = iVar4 + 1;
-      if ((unsigned int *)((int)&lbl_83219C08 + 3) < puVar8) goto LAB_82a23ed0;
-    }
-    piVar11 = &lbl_83219C04 + iVar4 * 2;
-    piVar2 = (int *)(&lbl_83219C04)[iVar4 * 2];
-    iVar4 = *piVar2;
-    piVar1 = (int *)piVar2[1];
-    *piVar1 = iVar4;
-    *(int **)(iVar4 + 4) = piVar1;
-    if (piVar2 == (int *)0x0) goto LAB_82a23ed0;
-    iVar4 = fn_82A23760(piVar2);
-    piVar1 = lbl_83219B9C;
-    if (iVar4 == 0) break;
-    if (piVar2[2] == 0) {
-      iVar4 = piVar2[8];
-      if (iVar4 != 0) goto LAB_82a23de8;
-      piVar11 = lbl_83219B9C + 3;
-      RtlEnterCriticalSection(piVar11);
-      uVar6 = piVar1[1];
-      uVar7 = 0;
-      if (uVar6 != 0) {
-        iVar9 = 0;
-        do {
-          iVar3 = *(int *)(iVar9 + *piVar1);
-          if (*(int *)(iVar3 + 0x30) == 0) {
-            *(unsigned int *)(iVar3 + 0x30) = 1;
-            iVar4 = iVar3;
-            break;
-          }
-          uVar7 = uVar7 + 1;
-          iVar9 = iVar9 + 4;
-        } while (uVar7 < uVar6);
-      }
-      RtlLeaveCriticalSection(piVar11);
-      if (iVar4 != 0) goto LAB_82a23de8;
-      RtlLeaveCriticalSection(0xffffffff83219ba0);
-      piVar2[5] = -0x3fffffff;
-      goto LAB_82a23ea8;
-    }
-    RtlLeaveCriticalSection(0xffffffff83219ba0);
-  }
-  iVar4 = *piVar11;
-  piVar2[1] = (int)piVar11;
-  *piVar2 = iVar4;
-  *(int **)(iVar4 + 4) = piVar2;
-  *piVar11 = (int)piVar2;
-LAB_82a23ed0:
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  return;
-LAB_82a23de8:
-  uVar10 = (unsigned __int64)*(unsigned int *)(iVar4 + 0x1c);
-  iVar9 = *(int *)piVar2[3];
-  uVar6 = *(unsigned int *)(iVar9 + 8);
-  if ((__int64)(unsigned __int64)uVar6 < (__int64)(uVar10 + *(unsigned __int64 *)(piVar2 + 10))) {
-    uVar10 = (unsigned __int64)uVar6 - (*(unsigned __int64 *)(piVar2 + 10) & 0xffffffff);
-  }
-  *(int **)(iVar4 + 8) = piVar2;
-  *(unsigned __int64 *)(iVar4 + 0x10) = *(unsigned __int64 *)(piVar2 + 10);
-  uVar5 = fn_82A1F2F8();
-  *(unsigned int *)(iVar4 + 0x28) = uVar5;
-  *(unsigned int *)(iVar4 + 0x2c) = 0;
-  *(int *)(iVar4 + 0x24) = (int)uVar10;
-  *(int *)(iVar4 + 0xc) = iVar9;
-  piVar2[8] = iVar4;
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  uVar6 = (**(int (***)())(lbl_83219B8C + 0x10))
-                    (*(unsigned int *)(piVar2[3] + 8),0,0xffffffff82a20679,0,piVar2 + 5,
-                     *(unsigned int *)(piVar2[8] + 0x18),uVar10 + 0x7ff & 0xfffff800,piVar2 + 10);
-  if ((uVar6 & 0xc0000000) == 0xc0000000) {
-    piVar2[5] = uVar6;
-LAB_82a23ea8:
-    (*(int (**)())piVar2[4])(piVar2);
-  }
-  goto LAB_82a23cc4;
-}
+    int i;
+    ListEntry_82A23CB0 *head;
+    ListEntry_82A23CB0 *flink;
+    ListEntry_82A23CB0 *blink;
+    Req_82A23CB0 *req;
+    Buf_82A23CB0 *buf;
+    Pool_82A23CB0 *pool;
+    Obj_82A23CB0 *obj;
+    unsigned int len;
+    unsigned int n;
+    unsigned int j;
+    unsigned int hr;
 
+    for (;;) {
+        RtlEnterCriticalSection(&lbl_83219B8C.sub.cs);
+        req = 0;
+        for (i = 0; i < 1; i++) {
+            if (lbl_83219B8C.sub.lists[i].Flink != &lbl_83219B8C.sub.lists[i]) {
+                break;
+            }
+        }
+        if (i < 1) {
+            head = &lbl_83219B8C.sub.lists[i];
+            req = (Req_82A23CB0 *)head->Flink;
+            flink = req->link.Flink;
+            blink = req->link.Blink;
+            blink->Flink = flink;
+            flink->Blink = blink;
+        }
+        if (req == 0) {
+            break;
+        }
+        if (fn_82A23760(req) == 0) {
+            flink = head->Flink;
+            req->link.Blink = head;
+            req->link.Flink = flink;
+            flink->Blink = &req->link;
+            head->Flink = &req->link;
+            break;
+        }
+        if (req->busy != 0) {
+            RtlLeaveCriticalSection(&lbl_83219B8C.sub.cs);
+            continue;
+        }
+        buf = req->buf;
+        if (buf == 0) {
+            pool = lbl_83219B8C.sub.pool;
+            RtlEnterCriticalSection(&pool->cs);
+            n = pool->count;
+            for (j = 0; j < n; j++) {
+                Buf_82A23CB0 *b = pool->items[j];
+                if (b->inuse == 0) {
+                    buf = b;
+                    b->inuse = 1;
+                    break;
+                }
+            }
+            RtlLeaveCriticalSection(&pool->cs);
+            if (buf == 0) {
+                RtlLeaveCriticalSection(&lbl_83219B8C.sub.cs);
+                req->status = 0xC0000001;
+                req->cb(req);
+                continue;
+            }
+        }
+        len = buf->size;
+        obj = req->file->obj;
+        if (req->offset + len > obj->size) {
+            len = (unsigned int)(obj->size - req->offset);
+        }
+        buf->req = req;
+        buf->offset = req->offset;
+        buf->x28 = fn_82A1F2F8();
+        buf->x2c = 0;
+        buf->len = len;
+        buf->obj = obj;
+        req->buf = buf;
+        RtlLeaveCriticalSection(&lbl_83219B8C.sub.cs);
+        hr = lbl_83219B8C.ops->read(req->file->handle, 0,
+                                    (unsigned int)fn_82A20678 | 1, 0,
+                                    &req->status, req->buf->data,
+                                    (len + 0x7ff) & ~0x7ffu, &req->offset);
+        if ((hr & 0xC0000000) == 0xC0000000) {
+            req->status = hr;
+            req->cb(req);
+        }
+    }
+    RtlLeaveCriticalSection(&lbl_83219B8C.sub.cs);
+}

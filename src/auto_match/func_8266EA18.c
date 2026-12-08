@@ -1,57 +1,30 @@
-extern int fn_822315A0();
-extern int fn_8266D9F0();
-extern int fn_8266DF80();
-extern int fn_8266E458();
-extern int fn_8266F680();
-extern int fn_8266F688();
-extern int fn_8266F6A0();
-extern int fn_8266F6B0();
-extern int fn_826735B0();
-extern unsigned int iStack_6c;
-extern unsigned int iStack_70;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-
-
-void fn_8266EA18(int param_1,unsigned __int64 param_2,int param_3,int param_4,float param_5)
-
-{
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  double dVar6;
-  struct { int first; int second; } stack_pair_70;
-
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  
-  fn_8266E458(&uStack_60,param_1 + 0xd8);
-  uVar5 = (unsigned __int64)uStack_60;
-  if (uVar5 != uStack_5c) {
-    do {
-      fn_8266D9F0(&stack_pair_70.first,uVar5);
-      iVar1 = stack_pair_70.first;
-      if ((((stack_pair_70.first != 0) &&
-           ((iVar2 = fn_8266F688(stack_pair_70.first), param_3 == 0 ||
-            (iVar3 = fn_8266F680(iVar1), iVar3 != 0)))) &&
-          ((iVar2 == 0 || ((iVar2 == param_4 || (param_4 == 0)))))) &&
-         ((iVar2 = fn_8266F6A0(iVar1), iVar2 == 0 &&
-          (uVar4 = fn_8266F6B0(iVar1), (uVar4 & *(unsigned int *)(param_1 + 0x1dc)) == 0)))) {
-        dVar6 = param_5;
-        if (*(int *)(param_1 + 0x1e0) != *(int *)(param_1 + 0x1e4)) {
-          dVar6 = (double)*(float *)(*(int *)(param_1 + 0x1e4) + -4);
-        }
-        fn_826735B0(dVar6,iVar1);
-      }
-      if (stack_pair_70.second != 0) {
-        fn_822315A0();
-      }
-      uVar5 = uVar5 + 0xc;
-    } while ((uVar5 & 0xffffffff) != (unsigned __int64)uStack_5c);
+typedef struct Ref_8266EA18 Ref_8266EA18;
+typedef struct { void *object; Ref_8266EA18 *refs; } Shared_8266EA18;
+typedef struct { char *begin,*end; int other[2]; } Range_8266EA18;
+extern void fn_8266E458(Range_8266EA18 *,void *);
+extern void fn_8266D9F0(Shared_8266EA18 *,void *);
+extern void fn_8266DF80(Range_8266EA18 *);
+extern unsigned fn_8266F688(void *);
+extern int fn_8266F680(void *);
+extern int fn_8266F6A0(void *);
+extern unsigned fn_8266F6B0(void *);
+extern void fn_826735B0(void *,float);
+extern void fn_822315A0(Ref_8266EA18 *);
+void fn_8266EA18(char *self,float time,int required,unsigned type) {
+ Range_8266EA18 range; Shared_8266EA18 item; char *it; char *end;
+ fn_8266E458(&range,self+0xd8);
+ it=range.begin; end=range.end;
+ for(;it!=end;it+=12) {
+  void *p; unsigned id; float t;
+  fn_8266D9F0(&item,it);p=item.object;
+  if(p) {
+   id=fn_8266F688(p);
+   if((!required || fn_8266F680(p)) && (!id || id==type || !type) && !fn_8266F6A0(p) && !(fn_8266F6B0(p)&*(unsigned *)(self+0x1dc))) {
+    if(*(float **)(self+0x1e4)==*(float **)(self+0x1e0))t=time;else t=(*(float **)(self+0x1e4))[-1];
+    fn_826735B0(p,t);
+   }
   }
-  fn_8266DF80(&uStack_60);
-  return;
+  if(item.refs)fn_822315A0(item.refs);
+ }
+ fn_8266DF80(&range);
 }
-

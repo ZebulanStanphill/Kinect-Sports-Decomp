@@ -1,115 +1,129 @@
-extern unsigned int *auStack_a0;
-extern int fn_82273C88();
-extern int fn_8267BE38();
-extern int fn_82681D00();
-extern int fn_82682D30();
-extern int fn_82683770();
-extern int fn_82683928();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696330();
-extern int fn_82696CB8();
-extern int fn_826A7398();
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
-extern unsigned int iStack_54;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
-extern unsigned int uStack_48;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_a8;
+typedef struct Value_82683990 {
+    unsigned char type;
+    char data[15];
+} Value_82683990;
 
+typedef struct Variant_82683990 {
+    unsigned int value;
+    int flags;
+    unsigned int data[2];
+} Variant_82683990;
 
-void fn_82683990(int param_1,int param_2)
+typedef struct Array_82683990 {
+    Variant_82683990 *data;
+    int size;
+    int capacity;
+} Array_82683990;
 
+typedef struct Source_82683990 {
+    void *pad0;
+    unsigned int key;
+    const Value_82683990 *value;
+    char padc[0xc];
+    void *context;
+    int count;
+} Source_82683990;
+
+typedef struct Arguments_82683990 {
+    Variant_82683990 *result;
+    int context;
+    Variant_82683990 *value;
+    Variant_82683990 *first;
+    Variant_82683990 *rest;
+    int count;
+    int flags;
+} Arguments_82683990;
+
+typedef struct Handler_82683990 Handler_82683990;
+
+typedef struct HandlerOps_82683990 {
+    void *pad0;
+    void (*invoke)(Handler_82683990 *, Arguments_82683990 *);
+} HandlerOps_82683990;
+
+struct Handler_82683990 {
+    const HandlerOps_82683990 *ops;
+};
+
+typedef struct Job_82683990 {
+    char pad0[0x30];
+    Handler_82683990 *handler;
+    int flags;
+} Job_82683990;
+
+extern void fn_82273C88(Variant_82683990 *);
+extern void fn_8267BE38(unsigned int);
+extern void fn_82681D00(int, Variant_82683990 *, unsigned int);
+extern void fn_82682D30(int, void *, const Value_82683990 *, Variant_82683990 *);
+extern void fn_82683770(Variant_82683990 *, int);
+extern void fn_82683928(Array_82683990 *, const Variant_82683990 *);
+extern const Value_82683990 *fn_826957D0(Source_82683990 *, int);
+extern void fn_826959C8(Value_82683990 *);
+extern void fn_82696330(Value_82683990 *);
+extern void fn_82696CB8(Value_82683990 *, const Value_82683990 *);
+extern int fn_826A7398(void *);
+
+void fn_82683990(Job_82683990 *self, Source_82683990 *source)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  struct { int first; int second; } stack_pair_b0;
+    Array_82683990 values;
+    Value_82683990 first;
+    Variant_82683990 result;
+    Variant_82683990 value;
+    Arguments_82683990 args;
+    Variant_82683990 *data;
+    int count;
+    int i;
+    void *context = source->context;
 
-  unsigned int uStack_a8;
-  unsigned char auStack_a0 [16];
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
+    values.data = 0;
+    values.size = 0;
+    values.capacity = 0;
+    value.value = 0;
+    value.flags = 0;
+    result.value = 0;
+    result.flags = 0;
+    first.type = 0;
+    if (source->value != 0) {
+        fn_82696CB8(&first, source->value);
+    } else {
+        fn_826959C8(&first);
+        first.type = 1;
+    }
+    fn_82682D30(fn_826A7398(context), context, &first, &value);
+    fn_82683928(&values, &value);
 
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int *puStack_60;
-  unsigned int uStack_5c;
-  unsigned int *puStack_58;
-  int iStack_54;
-  int iStack_50;
-  int iStack_4c;
-  unsigned int uStack_48;
+    for (i = 0; i < source->count; ++i) {
+        Variant_82683990 item;
+        const Value_82683990 *input;
 
-  stack_pair_b0.first = 0;
-  stack_pair_b0.second = 0;
-  uVar1 = *(unsigned int *)(param_2 + 0x18);
-  uStack_a8 = 0;
-  uStack_80 = 0;
-  uStack_7c = 0;
-  stack_pair_90.first = 0;
-  stack_pair_90.second = 0;
-  auStack_a0[0] = 0;
-  if (*(int *)(param_2 + 8) == 0) {
-    fn_826959C8(auStack_a0);
-    auStack_a0[0] = 1;
-  }
-  else {
-    fn_82696CB8();
-  }
-  uVar5 = fn_826A7398(uVar1);
-  fn_82682D30(uVar5,uVar1,auStack_a0,&uStack_80);
-  fn_82683928(&stack_pair_b0.first,&uStack_80);
-  lVar7 = 0;
-  if (0 < *(int *)(param_2 + 0x1c)) {
-    do {
-      uStack_70 = 0;
-      uStack_6c = 0;
-      uVar5 = fn_826957D0(param_2,lVar7);
-      uVar6 = fn_826A7398(uVar1);
-      fn_82682D30(uVar6,uVar1,uVar5,&uStack_70);
-      fn_82683928(&stack_pair_b0.first,&uStack_70);
-      fn_82273C88(&uStack_70);
-      lVar7 = lVar7 + 1;
-    } while ((int)lVar7 < *(int *)(param_2 + 0x1c));
-  }
-  uStack_5c = fn_826A7398(uVar1);
-  iVar4 = stack_pair_b0.second;
-  iVar3 = stack_pair_b0.first;
-  puStack_60 = &stack_pair_90.first;
-  puStack_58 = &uStack_80;
-  if (*(int *)(param_2 + 0x1c) < 1) {
-    iStack_50 = 0;
-  }
-  else {
-    iStack_50 = stack_pair_b0.first + 0x10;
-  }
-  uStack_48 = *(unsigned int *)(param_1 + 0x34);
-  iStack_54 = stack_pair_b0.first;
-  iStack_4c = stack_pair_b0.second + -1;
-  (**(int (***)())(**(int **)(param_1 + 0x30) + 4))(*(int **)(param_1 + 0x30),&puStack_60);
-  if ((stack_pair_90.second & 0x8f) != 0) {
-    uVar2 = *(unsigned int *)(param_2 + 4);
-    uVar5 = fn_826A7398(uVar1);
-    fn_82681D00(uVar5,&stack_pair_90.first,uVar2);
-  }
-  fn_82696330(auStack_a0);
-  fn_82273C88(&stack_pair_90.first);
-  fn_82273C88(&uStack_80);
-  fn_82683770(iVar3,iVar4);
-  fn_8267BE38(iVar3);
-  return;
+        item.value = 0;
+        item.flags = 0;
+        input = fn_826957D0(source, i);
+        fn_82682D30(fn_826A7398(context), context, input, &item);
+        fn_82683928(&values, &item);
+        fn_82273C88(&item);
+    }
+
+    args.context = fn_826A7398(context);
+    args.result = &result;
+    data = values.data;
+    args.value = &value;
+    if (source->count > 0)
+        args.rest = data + 1;
+    else
+        args.rest = 0;
+    args.flags = self->flags;
+    count = values.size;
+    args.first = data;
+    args.count = count - 1;
+    self->handler->ops->invoke(self->handler, &args);
+    if ((result.flags & 0x8f) != 0) {
+        unsigned int key = source->key;
+        fn_82681D00(fn_826A7398(context), &result, key);
+    }
+    fn_82696330(&first);
+    fn_82273C88(&result);
+    fn_82273C88(&value);
+    fn_82683770(data, count);
+    fn_8267BE38((unsigned int)data);
 }

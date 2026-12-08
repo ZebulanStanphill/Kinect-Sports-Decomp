@@ -1,19 +1,24 @@
-extern int fn_82CF9B00();
+typedef struct Buffer_82CF9C60 {
+    char *begin;
+    char *cur;
+    char *end;
+    char *limit;
+    unsigned char owned;
+} Buffer_82CF9C60;
 
+extern void fn_82CF9B00(Buffer_82CF9C60 *self);
 
-void fn_82CF9C60(int *param_1,int param_2,int param_3)
-
+void fn_82CF9C60(Buffer_82CF9C60 *self, char *buffer, int size)
 {
-  if (*(char *)(param_1 + 4) != '\0') {
-    if (param_1[2] != *param_1) {
-      fn_82CF9B00();
+    if (self->owned && self->end - self->begin != 0) {
+        fn_82CF9B00(self);
     }
-  }
-  *(unsigned char *)(param_1 + 4) = 0;
-  *param_1 = param_2;
-  param_1[1] = param_2;
-  param_1[2] = param_2 + param_3;
-  param_1[3] = param_2 + param_3 + -0x20;
-  return;
+    {
+        unsigned char *o = &self->owned;
+        *o = 0;
+    }
+    self->begin = buffer;
+    self->cur = buffer;
+    self->end = buffer + size;
+    self->limit = buffer + size - 0x20;
 }
-

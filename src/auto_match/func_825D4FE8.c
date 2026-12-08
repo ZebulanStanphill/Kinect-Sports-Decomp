@@ -1,49 +1,81 @@
-extern unsigned int lbl_821956B4;
-extern unsigned int lbl_821C9844;
-extern unsigned int lbl_831E4D44;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Link_825D4FE8 {
+    struct Link_825D4FE8 *prev;
+    struct Link_825D4FE8 *next;
+} Link_825D4FE8;
 
-void fn_825D4FE8(unsigned int *param_1,int param_2,unsigned int param_3)
+typedef struct Pair_825D4FE8 {
+    int a;
+    int b;
+} Pair_825D4FE8;
 
+typedef struct Owner_825D4FE8 {
+    char pad[0x120];
+    Link_825D4FE8 list;
+} Owner_825D4FE8;
+
+typedef struct OwnerRef_825D4FE8 {
+    int f0;
+    Owner_825D4FE8 *owner;
+} OwnerRef_825D4FE8;
+
+typedef struct Parent_825D4FE8 {
+    char pad[0xb8];
+    OwnerRef_825D4FE8 *ref;
+} Parent_825D4FE8;
+
+typedef struct Obj_825D4FE8 {
+    const void *vt;
+    char pad4[0xc];
+    Link_825D4FE8 link;
+    float f18;
+    float f1c;
+    __vector4 v20;
+    Pair_825D4FE8 p30;
+    int f38;
+    Parent_825D4FE8 *parent;
+    int f40;
+    int f44;
+    unsigned char f48;
+    unsigned char f49;
+} Obj_825D4FE8;
+
+extern const char lbl_821C9844[];
+extern const float lbl_821954B0[];
+extern float lbl_831E4D44;
+
+static __forceinline void InitPair_825D4FE8(Pair_825D4FE8 *p)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int in_register_000104d0;
-  unsigned int in_register_000104d4;
-  unsigned int in_register_000104d8;
-  unsigned int in_vr77;
-  
-  param_1[0xe] = param_3;
-  param_1[0xf] = param_2;
-  uVar4 = lbl_831E4D44;
-  uVar3 = lbl_821956B4;
-  *param_1 = &lbl_821C9844;
-  param_1[6] = uVar3;
-  param_1[0x10] = 0;
-  param_1[7] = uVar4;
-  param_1[0x11] = 0;
-  param_1[0xc] = 1;
-  param_1[0xd] = 1;
-  *(unsigned char *)(param_1 + 0x12) = 0;
-  *(unsigned char *)((int)param_1 + 0x49) = 0;
-  puVar2 = (unsigned int *)((unsigned int)(param_1 + 8) & 0xfffffff0);
-  *puVar2 = in_register_000104d0;
-  puVar2[1] = in_register_000104d4;
-  puVar2[2] = in_register_000104d8;
-  puVar2[3] = in_vr77;
-  iVar1 = *(int *)(*(int *)(param_2 + 0xb8) + 4);
-  param_1[4] = 0;
-  param_1[5] = 0;
-  puVar2 = *(unsigned int **)(iVar1 + 0x124);
-  *(unsigned int **)(iVar1 + 0x124) = param_1 + 4;
-  param_1[4] = iVar1 + 0x120;
-  param_1[5] = puVar2;
-  if (puVar2 == (unsigned int *)0x0) {
-    return;
-  }
-  *puVar2 = param_1 + 4;
-  return;
+    p->a = 1;
+    p->b = 1;
 }
 
+static __forceinline void LinkInit_825D4FE8(Link_825D4FE8 *node, Owner_825D4FE8 *owner)
+{
+    Link_825D4FE8 *old;
+    node->prev = 0;
+    node->next = 0;
+    old = owner->list.next;
+    owner->list.next = node;
+    node->prev = &owner->list;
+    node->next = old;
+    if (old != 0)
+        old->prev = node;
+}
+
+void fn_825D4FE8(Obj_825D4FE8 *self, Parent_825D4FE8 *parent, int arg)
+{
+    self->f38 = arg;
+    self->parent = parent;
+    self->f18 = lbl_821954B0[0x81];
+    self->f40 = 0;
+    self->vt = lbl_821C9844;
+    self->f1c = lbl_831E4D44;
+    self->f44 = 0;
+    InitPair_825D4FE8(&self->p30);
+    self->f48 = 0;
+    self->f49 = 0;
+    self->v20 = __VMXGetReg(77);
+    LinkInit_825D4FE8(&self->link, parent->ref->owner);
+}

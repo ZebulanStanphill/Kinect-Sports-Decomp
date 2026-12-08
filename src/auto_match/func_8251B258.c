@@ -1,63 +1,102 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_40;
-extern int fn_82250928();
-extern int fn_822509A0();
-extern int fn_82517978();
-extern int fn_8288A398();
-extern int fn_828BB4B8();
-extern int fn_828BCC48();
-extern int fn_828C2BD8();
-extern int fn_828EA820();
-extern unsigned int lbl_83265988;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Node_8251B258 {
+  struct Node_8251B258 *next;
+  int pad4[2];
+  char key[0x1c];
+  int f28, f2c;
+} Node_8251B258;
+typedef struct Inner_8251B258 {
+  char pad[8];
+  void *ctx;
+} Inner_8251B258;
+typedef struct Mid_8251B258 { char pad[8]; void *f8; } Mid_8251B258;
+typedef struct Obj_8251B258 {
+  int f0;
+  Mid_8251B258 *mid;
+  char pad[0x10];
+  Node_8251B258 *list1;
+  char pad2[0xc];
+  Node_8251B258 *list2;
+} Obj_8251B258;
+typedef struct Pair_8251B258 { int first, second; } Pair_8251B258;
+typedef struct Scene_8251B258 { char pad[0x28]; int f28; char pad2[0xc]; int f38; } Scene_8251B258;
 
+extern unsigned lbl_83265988;
+extern char lbl_8329EA78[];
+extern char lbl_8329EA5C[];
+extern char lbl_83296028[];
+extern char lbl_8329EA94[];
+extern void *fn_828EA820(unsigned v);
+extern Scene_8251B258 *fn_8288A398(void);
+extern void *fn_828BB4B8(Pair_8251B258 *out, int v);
+extern void fn_828BCC48(void *a, void *b, void *c, void *d);
+extern void fn_828C2BD8(void *a, void *b, void *c, void *d);
+extern void fn_82517978(Pair_8251B258 *p, int a, int b, int c);
+extern void fn_82250928(Node_8251B258 **it);
+extern void fn_822509A0(Node_8251B258 **it);
 
-void fn_8251B258(int param_1)
-
+void fn_8251B258(Obj_8251B258 *o)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  unsigned int auStack_40;
-  struct { unsigned int first; unsigned int second; } stack_pair_38;
+  Scene_8251B258 *sc;
+  Node_8251B258 *n;
+  void *ctx;
+  void *a;
+  Node_8251B258 *l;
+  Pair_8251B258 pr;
+  Node_8251B258 *it;
 
-  
   if (lbl_83265988 != 0) {
-    uVar4 = fn_828EA820();
-    iVar6 = fn_8288A398();
-    uVar1 = *(unsigned int *)(*(int *)(param_1 + 4) + 8);
-    uVar5 = fn_828BB4B8(&stack_pair_38.first,*(unsigned int *)(iVar6 + 0x38));
-    fn_828BCC48(uVar1,uVar4,0xffffffff8329ea78,uVar5);
-    iVar6 = *(int *)(*(int *)(param_1 + 4) + 8);
-    uVar5 = fn_828BB4B8(&stack_pair_38.first,*(unsigned int *)(iVar6 + 0x28));
-    fn_828BCC48(iVar6,uVar4,0xffffffff8329ea5c,uVar5);
-    fn_828C2BD8(*(unsigned int *)(*(int *)(param_1 + 4) + 8),uVar4,0xffffffff83296028,
-                      0xffffffff8329ea94);
-    auStack_40 = **(int **)(param_1 + 0x18);
-    if ((int *)auStack_40 != *(int **)(param_1 + 0x18)) {
+    ctx = fn_828EA820(lbl_83265988);
+    sc = fn_8288A398();
+    a = o->mid->f8;
+    fn_828BCC48(a, ctx, lbl_8329EA78, fn_828BB4B8(&pr, sc->f38));
+    a = o->mid->f8;
+    fn_828BCC48(a, ctx, lbl_8329EA5C, fn_828BB4B8(&pr, ((Scene_8251B258 *)a)->f28));
+    fn_828C2BD8(o->mid->f8, ctx, lbl_83296028, lbl_8329EA94);
+    n = o->list1->next;
+    it = n;
+    if (n != o->list1) {
       do {
-        uVar3 = auStack_40;
-        stack_pair_38.first = 0;
-        stack_pair_38.second = 0;
-        fn_82517978(&stack_pair_38.first,*(unsigned int *)(auStack_40 + 0x28),
-                          *(unsigned int *)(auStack_40 + 0x2c),0);
-        fn_828BCC48(*(unsigned int *)(*(int *)(param_1 + 4) + 8),uVar4,uVar3 + 0xc,&stack_pair_38.first);
-        fn_82250928(&auStack_40);
-      } while (auStack_40 != *(unsigned int *)(param_1 + 0x18));
+        pr.first = 0;
+        pr.second = 0;
+        fn_82517978(&pr, n->f28, n->f2c, 0);
+        fn_828BCC48(o->mid->f8, ctx, n->key, &pr);
+        fn_82250928(&it);
+        n = it;
+      } while (n != o->list1);
     }
-    puVar2 = *(unsigned int **)(param_1 + 0x28);
-    auStack_40 = *puVar2;
-    while (uVar7 = (unsigned __int64)auStack_40, uVar7 != ZEXT48(puVar2)) {
-      fn_828C2BD8(*(unsigned int *)(*(int *)(param_1 + 4) + 8),uVar4,uVar7 + 0xc,uVar7 + 0x28);
-      fn_822509A0(&auStack_40);
-      puVar2 = *(unsigned int **)(param_1 + 0x28);
+    l = o->list2;
+    it = l->next;
+    while (it != l) {
+      fn_828C2BD8(o->mid->f8, ctx, it->key, &it->f28);
+      fn_822509A0(&it);
+      l = o->list2;
     }
   }
-  return;
 }
-

@@ -1,60 +1,60 @@
-extern int fn_8268CEC0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Xform_82678428 {
+    float m[6];
+} Xform_82678428;
 
+typedef struct Device_82678428 {
+    unsigned __int64 dirty; /* 0x000 */
+    char pad8[0x780 - 0x8];
+    float vertexConstants[256][4]; /* 0x780 */
+} Device_82678428;
 
-void fn_82678428(int param_1)
+typedef struct Renderer_82678428 {
+    char pad0[0xd8];
+    Device_82678428 *device; /* 0xd8 */
+    char padDC[0x104 - 0xdc];
+    Xform_82678428 viewMatrix; /* 0x104 */
+} Renderer_82678428;
 
+extern void fn_8268CEC0(Xform_82678428 *m, const Xform_82678428 *other);
+
+static __forceinline void Xform_Copy_82678428(Xform_82678428 *d, const Xform_82678428 *s)
 {
-  unsigned __int64 *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
-
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  stack_pair_30.first = *(unsigned int *)(param_1 + 0x104);
-  stack_pair_30.second = *(unsigned int *)(param_1 + 0x108);
-  uStack_28 = *(unsigned int *)(param_1 + 0x10c);
-  uStack_24 = *(unsigned int *)(param_1 + 0x110);
-  uStack_20 = *(unsigned int *)(param_1 + 0x114);
-  uStack_1c = *(unsigned int *)(param_1 + 0x118);
-  fn_8268CEC0(&stack_pair_30.first);
-  uVar3 = lbl_821AAD20;
-  uVar2 = lbl_82002AE0;
-  puVar1 = *(unsigned __int64 **)(param_1 + 0xd8);
-  *(unsigned int *)(puVar1 + 0xf0) = stack_pair_30.first;
-  *(unsigned int *)(puVar1 + 0xf1) = uVar3;
-  *(unsigned int *)((int)puVar1 + 0x784) = stack_pair_30.second;
-  *(unsigned int *)((int)puVar1 + 0x78c) = uStack_28;
-  *puVar1 = *puVar1 | 0x8000000000000000;
-  puVar1 = *(unsigned __int64 **)(param_1 + 0xd8);
-  *(unsigned int *)(puVar1 + 0xf2) = uStack_24;
-  *(unsigned int *)((int)puVar1 + 0x794) = uStack_20;
-  *(unsigned int *)(puVar1 + 0xf3) = uVar3;
-  *(unsigned int *)((int)puVar1 + 0x79c) = uStack_1c;
-  *puVar1 = *puVar1 | 0x8000000000000000;
-  puVar1 = *(unsigned __int64 **)(param_1 + 0xd8);
-  *(unsigned int *)(puVar1 + 0xf4) = uVar3;
-  *(unsigned int *)((int)puVar1 + 0x7a4) = uVar3;
-  *(unsigned int *)(puVar1 + 0xf5) = uVar2;
-  *(unsigned int *)((int)puVar1 + 0x7ac) = uVar3;
-  *puVar1 = *puVar1 | 0x8000000000000000;
-  puVar1 = *(unsigned __int64 **)(param_1 + 0xd8);
-  *(unsigned int *)(puVar1 + 0xf6) = uVar3;
-  *(unsigned int *)((int)puVar1 + 0x7b4) = uVar3;
-  *(unsigned int *)(puVar1 + 0xf7) = uVar3;
-  *(unsigned int *)((int)puVar1 + 0x7bc) = uVar2;
-  *puVar1 = *puVar1 | 0x8000000000000000;
-  return;
+    d->m[0] = s->m[0];
+    d->m[1] = s->m[1];
+    d->m[2] = s->m[2];
+    d->m[3] = s->m[3];
+    d->m[4] = s->m[4];
+    d->m[5] = s->m[5];
 }
 
+static __forceinline void SetVertexConstant(Device_82678428 *device, int reg, float x, float y, float z, float w)
+{
+    float *c = device->vertexConstants[reg];
+
+    c[0] = x;
+    c[1] = y;
+    c[2] = z;
+    c[3] = w;
+    device->dirty |= 0x8000000000000000ULL >> (reg >> 2);
+}
+
+void fn_82678428(Renderer_82678428 *self, const Xform_82678428 *matrix)
+{
+    Xform_82678428 m;
+    float rows[2][4];
+
+    Xform_Copy_82678428(&m, &self->viewMatrix);
+    fn_8268CEC0(&m, matrix);
+    rows[0][0] = m.m[0];
+    rows[0][1] = m.m[1];
+    rows[0][2] = 0.0f;
+    rows[0][3] = m.m[2];
+    rows[1][0] = m.m[3];
+    rows[1][1] = m.m[4];
+    rows[1][2] = 0.0f;
+    rows[1][3] = m.m[5];
+    SetVertexConstant(self->device, 0, rows[0][0], rows[0][1], rows[0][2], rows[0][3]);
+    SetVertexConstant(self->device, 1, rows[1][0], rows[1][1], rows[1][2], rows[1][3]);
+    SetVertexConstant(self->device, 2, 0.0f, 0.0f, 1.0f, 0.0f);
+    SetVertexConstant(self->device, 3, 0.0f, 0.0f, 0.0f, 1.0f);
+}

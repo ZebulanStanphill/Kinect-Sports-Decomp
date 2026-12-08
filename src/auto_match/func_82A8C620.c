@@ -1,71 +1,52 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82F69148();
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_3d;
-extern unsigned int uStack_3e;
-extern unsigned int uStack_3f;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
+extern void _blkmov(void *dest, const void *src, unsigned int size);
 
-
-void fn_82A8C620(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned char *param_4)
-
+void fn_82A8C620(const unsigned int *src, unsigned int bit, unsigned int length, unsigned char *out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned int uStack_44;
-  unsigned char uStack_40;
-  unsigned char uStack_3f;
-  unsigned char uStack_3e;
-  unsigned char uStack_3d;
-  
-  uVar2 = ZEXT48(&stack0x00000000);
-  if ((param_3 & 0xffffffff) == 0) {
-    *param_4 = 0;
-    param_4[1] = 0;
-    param_4[2] = 0;
-    param_4[3] = 0;
-  }
-  else {
-    uVar8 = (((param_2 & 0x1f) + param_3) - 1 & 0xffffffff) >> 5;
-    uVar1 = (param_2 + param_3) - 1 & 0x1f;
-    fn_82F69148(uVar2 - 0x40,((param_2 & 0xffffffff) >> 3 & 0x1ffffffc) + param_1,(uVar8 + 1) * 4);
-    lVar4 = -(uVar8 + 1);
-    if (-1 < (int)lVar4 + 1) {
-      lVar3 = (uVar8 + 1) * 4 + uVar2 + -0x44;
-      for (lVar4 = lVar4 + 2; lVar4 != 0; lVar4 = lVar4 + -1) {
-        lVar3 = lVar3 + 4;
-        *(unsigned int *)lVar3 = 0;
-      }
-    }
-    if (uVar1 < 0x1f) {
-      iVar7 = (int)(uVar8 + 1);
-      (&uStack_44)[iVar7] = (&uStack_44)[iVar7] & ~(-1 << (int)uVar1 + 1);
-    }
-    lVar4 = uVar2 - 0x40;
-    puVar5 = (unsigned int *)lVar4;
-    iVar7 = (int)(param_2 & 0x1f);
-    if (-1 < (__int64)(uVar8 - 1)) {
-      do {
-        puVar6 = (unsigned int *)lVar4;
-        lVar4 = lVar4 + 4;
-        puVar5 = (unsigned int *)lVar4;
-        *puVar6 = puVar6[1] << (0x20U - iVar7 & 0x3f) | *puVar6 >> iVar7;
-        uVar8 = uVar8 - 1;
-      } while (uVar8 != 0);
-    }
-    *puVar5 = *puVar5 >> iVar7;
-    param_4[3] = uStack_3d;
-    *param_4 = uStack_40;
-    param_4[1] = uStack_3f;
-    param_4[2] = uStack_3e;
-  }
-  return;
-}
+    if (length < 1) {
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
+    } else {
+        unsigned int words[2];
+        unsigned int shift = bit & 31;
+        int lastWord = (shift + length - 1) >> 5;
+        int count = lastWord + 1;
+        unsigned int last = (bit + length - 1) & 31;
+        unsigned int *cursor = words;
+        int index;
+        unsigned char *bytes = (unsigned char *)words;
 
+        if (count - 1 >= 0) {
+            int copied = (count - 1) + 1;
+            _blkmov(words, src + (bit >> 5), copied * sizeof(*words));
+            cursor = words + copied;
+        }
+        {
+            int missing = 1 - count;
+            if (missing >= 0) {
+                for (index = missing + 1; index != 0; --index) {
+                    *cursor++ = 0;
+                }
+            }
+        }
+        if (last < 31) {
+            words[count - 1] &= ~(~0u << (last + 1));
+        }
+        cursor = words;
+        index = count - 2;
+        if (index >= 0) {
+            ++index;
+            do {
+                unsigned int carry = (unsigned int)((unsigned __int64)cursor[1] << (32 - shift));
+                *cursor = carry | (*cursor >> shift);
+                ++cursor;
+            } while (--index != 0);
+        }
+        *cursor >>= shift;
+        out[3] = bytes[3];
+        out[0] = bytes[0];
+        out[1] = bytes[1];
+        out[2] = bytes[2];
+    }
+}

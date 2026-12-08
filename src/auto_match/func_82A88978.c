@@ -1,31 +1,16 @@
-extern int fn_82A87148();
-extern int fn_82A884C0();
-
-
-void fn_82A88978(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,__int64 param_4,
-                  __int64 param_5)
-
+extern void fn_82A884C0(int, int, int, int, int);
+extern void fn_82A87148(int, unsigned, unsigned, char *);
+void fn_82A88978(int param_1, int param_2, int param_3, unsigned param_4, char *param_5)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  
-  uVar1 = *(unsigned int *)(param_2 + 0x30);
-  uVar2 = *(unsigned int *)(param_2 + 0x2c);
-  uVar3 = *(unsigned int *)(param_2 + 0x28);
-  uVar4 = *(unsigned int *)(param_2 + 0x34);
-  uVar5 = *(unsigned int *)(param_2 + 0x40);
-  uVar6 = *(unsigned int *)(param_2 + 0x4c);
-  uVar7 = *(unsigned int *)(param_2 + 0x58);
-  fn_82A884C0();
-  param_4 = (unsigned __int64)uVar6 + (unsigned __int64)uVar5 + (unsigned __int64)uVar4 +
-            (unsigned __int64)uVar1 + (unsigned __int64)uVar2 + (unsigned __int64)uVar3 + (unsigned __int64)uVar7 + param_4;
-  fn_82A87148(param_3,param_4 + 0x40,0x10,param_5 + 0x24);
-  fn_82A87148(param_3,param_4 + 0x50,0x10,param_5 + 0x26);
-  return;
+  unsigned b = *(unsigned *)(param_2 + 0x34);
+  unsigned a = *(unsigned *)(param_2 + 0x30) + *(unsigned *)(param_2 + 0x2c) + *(unsigned *)(param_2 + 0x28);
+  unsigned c = *(unsigned *)(param_2 + 0x40);
+  unsigned d = *(unsigned *)(param_2 + 0x4c);
+  unsigned e = *(unsigned *)(param_2 + 0x58);
+  char *q; unsigned t;
+  fn_82A884C0(param_1, param_2, param_3, param_4, (int)param_5);
+  q = param_5 + 0x24;
+  t = d + c + b + a + e + param_4 + 0x40;
+  fn_82A87148(param_3, t, 0x10, q);
+  fn_82A87148(param_3, t + 0x10, 0x10, q + 2);
 }
-

@@ -1,206 +1,194 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Movie root: sets the variable at a path to an array built from a C array of ints, doubles,
+   floats, strings, wide strings or values, reusing the array already stored there when there is
+   one. Returns whether the variable was set. */
+typedef struct StringNode_82708D18 {
+    const char *text; /* 0x0 */
+    int pad4;         /* 0x4 */
+    int refs;         /* 0x8 */
+} StringNode_82708D18;
 
-extern int fn_8267B890();
-extern int fn_82681D00();
-extern int fn_826824B0();
-extern void fn_826944C8();
-extern int fn_82694700();
-extern int fn_82694738();
-extern void fn_82696330();
-extern int fn_82696958();
-extern void fn_82696BC8();
-extern void fn_826A1F38();
-extern unsigned int * fn_826A2AB8();
-extern int fn_826A2CB0();
-extern int fn_826B44A0();
-extern int fn_826B4808();
-extern int fn_82705520();
+typedef struct Value_82708D18 {
+    unsigned char type; /* 0x0 */
+    char pad1[3];
+    union {
+        StringNode_82708D18 *node;
+        void *object;
+    } u; /* 0x4 */
+    union {
+        double number;
+        int integer;
+    } v; /* 0x8 */
+} Value_82708D18;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct ArrayVtbl_82708D18 {
+    void *slot0;
+    void *slot1;
+    int (*GetObjectType)(void *self);
+} ArrayVtbl_82708D18;
 
-uint fn_82708D18(int param_1,uint param_2,undefined8 param_3,int param_4,undefined4 *param_5,
-                uint param_6,undefined8 param_7)
+typedef struct Array_82708D18 {
+    char pad0[0x8];
+    unsigned int refs;         /* 0x08 */
+    char padc[0x4];
+    ArrayVtbl_82708D18 *vt10;  /* 0x10 */
+    char pad14[0x24];
+    unsigned int size;         /* 0x38 */
+} Array_82708D18;
 
+typedef struct Global_82708D18 {
+    char pad0[0x254];
+    char strings[4]; /* 0x254 */
+} Global_82708D18;
+
+typedef struct ASRoot_82708D18 {
+    char pad0[0x78];
+    Global_82708D18 *global; /* 0x78 */
+} ASRoot_82708D18;
+
+typedef struct ViewVtbl_82708D18 {
+    char pad0[0x5c];
+    ASRoot_82708D18 *(*GetASRoot)(void *self); /* 0x5c */
+} ViewVtbl_82708D18;
+
+typedef struct View_82708D18 {
+    ViewVtbl_82708D18 *vt;
+} View_82708D18;
+
+typedef struct Movie_82708D18 {
+    char pad0[0x14];
+    void *heap;                 /* 0x14 */
+    char pad18[0x50];
+    View_82708D18 *view;        /* 0x68 */
+    char pad6c[0x9e4 - 0x6c];
+    Global_82708D18 *global;    /* 0x9e4 */
+} Movie_82708D18;
+
+extern StringNode_82708D18 *fn_82694700(char *strings, const char *text);
+extern StringNode_82708D18 *fn_82694738(char *strings, const unsigned short *text);
+extern void fn_826944C8(StringNode_82708D18 *node);
+extern unsigned char fn_826B44A0(ASRoot_82708D18 *root, StringNode_82708D18 **path, Value_82708D18 *value,
+                                 int a, int b, int c, int d);
+extern Array_82708D18 *fn_82696958(Value_82708D18 *value, ASRoot_82708D18 *root);
+extern void *fn_8267B890(void *heap, int size, int flags);
+extern Array_82708D18 *fn_826A2AB8(void *memory, ASRoot_82708D18 *root);
+extern void fn_826A2CB0(Array_82708D18 *array, unsigned int size);
+extern void fn_826A1F38(Array_82708D18 *array, unsigned int index, Value_82708D18 *value);
+extern void fn_82696330(Value_82708D18 *value);
+extern void fn_82681D00(Movie_82708D18 *self, const void *source, Value_82708D18 *value);
+extern void fn_82696BC8(Value_82708D18 *value, Array_82708D18 *array);
+extern unsigned char fn_826B4808(ASRoot_82708D18 *root, StringNode_82708D18 **path, Value_82708D18 *value,
+                                 int a, unsigned char overwrite);
+extern void fn_82705520(Movie_82708D18 *self, StringNode_82708D18 **path, Value_82708D18 *value, int setType);
+extern void fn_826824B0(Array_82708D18 *array);
+
+static __forceinline void ReleaseString_82708D18(StringNode_82708D18 *node)
 {
-  int iVar1;
-  char cVar5;
-  void *pvVar2;
-  void *pvVar3;
-  uint uVar4;
-  longlong lVar6;
-  float *pfVar7;
-  undefined8 *puVar8;
-  int aiStack_f0 [4];
-  undefined1 auStack_e0 [16];
-  char acStack_d0 [16];
-  undefined1 auStack_c0 [4];
-  int iStack_bc;
-  undefined1 auStack_b0 [8];
-  double dStack_a8;
-  undefined1 auStack_a0 [16];
-  undefined1 auStack_90 [8];
-  undefined8 uStack_88;
-  undefined1 auStack_80 [4];
-  int iStack_7c;
-  undefined1 auStack_70 [8];
-  undefined4 uStack_68;
-  
-  if (*(int *)(param_1 + 0x68) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    iVar1 = (**(code **)(**(int **)(param_1 + 0x68) + 0x5c))();
-    aiStack_f0[0] = fn_82694700((ulonglong)*(uint *)(iVar1 + 0x78) + 0x254,param_3);
-    *(int *)(aiStack_f0[0] + 8) = *(int *)(aiStack_f0[0] + 8) + 1;
-    acStack_d0[0] = '\0';
-    cVar5 = fn_826B44A0(iVar1,aiStack_f0,acStack_d0,0,0,0,0);
-    if ((((cVar5 == '\0') || (acStack_d0[0] != '\x06')) ||
-        (pvVar2 = (void *)fn_82696958(acStack_d0,iVar1), pvVar2 == (void *)0x0)) ||
-       (iVar1 = (**(code **)(*(int *)((int)pvVar2 + 0x10) + 8))((int)pvVar2 + 0x10), iVar1 != 7)) {
-      pvVar2 = (void *)fn_8267B890(*(void **)(param_1 + 0x14),0x48);
-      if (pvVar2 == (void *)0x0) {
-        pvVar2 = (void *)0x0;
-      }
-      else {
-        iVar1 = (**(code **)(**(int **)(param_1 + 0x68) + 0x5c))();
-        pvVar2 = fn_826A2AB8(pvVar2,iVar1);
-      }
+    if (--node->refs == 0)
+        fn_826944C8(node);
+}
+
+unsigned char fn_82708D18(Movie_82708D18 *self, unsigned int type, const char *pathText, unsigned int index,
+                          const void *data, unsigned int count, int setType)
+{
+    ASRoot_82708D18 *root;
+    StringNode_82708D18 *path;
+    Value_82708D18 oldValue;
+    Value_82708D18 newValue;
+    Value_82708D18 intValue;
+    Value_82708D18 doubleValue;
+    Value_82708D18 floatValue;
+    Value_82708D18 stringValue;
+    Value_82708D18 wideValue;
+    Value_82708D18 value;
+    Array_82708D18 *found;
+    Array_82708D18 *array;
+    unsigned char result;
+    unsigned int i;
+
+    if (self->view == 0)
+        return 0;
+    root = self->view->vt->GetASRoot(self->view);
+    path = fn_82694700(root->global->strings, pathText);
+    path->refs++;
+    oldValue.type = 0;
+    if (fn_826B44A0(root, &path, &oldValue, 0, 0, 0, 0) && oldValue.type == 6 &&
+        (found = fn_82696958(&oldValue, root)) != 0 && found->vt10->GetObjectType(&found->vt10) == 7) {
+        found->refs = (found->refs + 1) & 0x8fffffff;
+        array = found;
+    } else {
+        void *memory = fn_8267B890(self->heap, 0x48, 0);
+
+        array = memory != 0 ? fn_826A2AB8(memory, self->view->vt->GetASRoot(self->view)) : 0;
     }
-    else {
-      *(uint *)((int)pvVar2 + 8) = *(int *)((int)pvVar2 + 8) + 1U & 0x8fffffff;
+    if (index + count > array->size)
+        fn_826A2CB0(array, index + count);
+    switch (type) {
+    case 0:
+        for (i = 0; i < count; i++) {
+            intValue.type = 4;
+            intValue.v.integer = ((const int *)data)[i];
+            fn_826A1F38(array, index + i, &intValue);
+            fn_82696330(&intValue);
+        }
+        break;
+    case 1:
+        for (i = 0; i < count; i++) {
+            doubleValue.type = 3;
+            doubleValue.v.number = ((const double *)data)[i];
+            fn_826A1F38(array, index + i, &doubleValue);
+            fn_82696330(&doubleValue);
+        }
+        break;
+    case 2:
+        for (i = 0; i < count; i++) {
+            floatValue.type = 3;
+            floatValue.v.number = ((const float *)data)[i];
+            fn_826A1F38(array, index + i, &floatValue);
+            fn_82696330(&floatValue);
+        }
+        break;
+    case 3:
+        for (i = 0; i < count; i++) {
+            StringNode_82708D18 *text = fn_82694700(self->global->strings, ((const char *const *)data)[i]);
+            text->refs++;
+            stringValue.type = 5;
+            stringValue.u.node = text;
+            text->refs++;
+            fn_826A1F38(array, index + i, &stringValue);
+            fn_82696330(&stringValue);
+            ReleaseString_82708D18(text);
+        }
+        break;
+    case 4:
+        for (i = 0; i < count; i++) {
+            StringNode_82708D18 *text =
+                fn_82694738(self->global->strings, ((const unsigned short *const *)data)[i]);
+            text->refs++;
+            wideValue.type = 5;
+            wideValue.u.node = text;
+            text->refs++;
+            fn_826A1F38(array, index + i, &wideValue);
+            fn_82696330(&wideValue);
+            ReleaseString_82708D18(text);
+        }
+        break;
+    case 5:
+        for (i = 0; i < count; i++) {
+            value.type = 0;
+            fn_82681D00(self, (const char *)data + i * 16, &value);
+            fn_826A1F38(array, index + i, &value);
+            fn_82696330(&value);
+        }
+        break;
     }
-    if (*(uint *)((int)pvVar2 + 0x38) < param_4 + param_6) {
-      fn_826A2CB0(pvVar2);
-    }
-    if (param_2 == 0) {
-      uVar4 = 0;
-      if (param_6 != 0) {
-        param_5 = param_5 + -1;
-        do {
-          param_5 = param_5 + 1;
-          uStack_68 = *param_5;
-          auStack_70[0] = 4;
-          fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_70);
-          fn_82696330(auStack_70);
-          uVar4 = uVar4 + 1;
-        } while (uVar4 < param_6);
-      }
-    }
-    else if (param_2 == 1) {
-      uVar4 = 0;
-      if (param_6 != 0) {
-        puVar8 = (undefined8 *)(param_5 + -2);
-        do {
-          puVar8 = puVar8 + 1;
-          uStack_88 = *puVar8;
-          auStack_90[0] = 3;
-          fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_90);
-          fn_82696330(auStack_90);
-          uVar4 = uVar4 + 1;
-        } while (uVar4 < param_6);
-      }
-    }
-    else if (param_2 < 3) {
-      uVar4 = 0;
-      if (param_6 != 0) {
-        pfVar7 = (float *)(param_5 + -1);
-        do {
-          pfVar7 = pfVar7 + 1;
-          dStack_a8 = (double)*pfVar7;
-          auStack_b0[0] = 3;
-          fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_b0);
-          fn_82696330(auStack_b0);
-          uVar4 = uVar4 + 1;
-        } while (uVar4 < param_6);
-      }
-    }
-    else if (param_2 == 3) {
-      uVar4 = 0;
-      if (param_6 != 0) {
-        do {
-          iVar1 = fn_82694700((ulonglong)*(uint *)(param_1 + 0x9e4) + 0x254,*param_5);
-          *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-          auStack_80[0] = 5;
-          *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-          iStack_7c = iVar1;
-          fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_80);
-          fn_82696330(auStack_80);
-          lVar6 = (ulonglong)*(uint *)(iVar1 + 8) - 1;
-          *(int *)(iVar1 + 8) = (int)lVar6;
-          if (lVar6 == 0) {
-            fn_826944C8(iVar1);
-          }
-          uVar4 = uVar4 + 1;
-          param_5 = param_5 + 1;
-        } while (uVar4 < param_6);
-      }
-    }
-    else if (param_2 < 5) {
-      uVar4 = 0;
-      if (param_6 != 0) {
-        do {
-          iVar1 = fn_82694738((void *)(*(int *)(param_1 + 0x9e4) + 0x254),(void *)*param_5);
-          *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-          auStack_c0[0] = 5;
-          *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-          iStack_bc = iVar1;
-          fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_c0);
-          fn_82696330(auStack_c0);
-          lVar6 = (ulonglong)*(uint *)(iVar1 + 8) - 1;
-          *(int *)(iVar1 + 8) = (int)lVar6;
-          if (lVar6 == 0) {
-            fn_826944C8(iVar1);
-          }
-          uVar4 = uVar4 + 1;
-          param_5 = param_5 + 1;
-        } while (uVar4 < param_6);
-      }
-    }
-    else if ((param_2 == 5) && (uVar4 = 0, param_6 != 0)) {
-      do {
-        auStack_a0[0] = 0;
-        fn_82681D00(param_1,param_5,auStack_a0);
-        fn_826A1F38((int)pvVar2,uVar4 + param_4,(int)auStack_a0);
-        fn_82696330(auStack_a0);
-        uVar4 = uVar4 + 1;
-        param_5 = param_5 + 4;
-      } while (uVar4 < param_6);
-    }
-    auStack_e0[0] = 0;
-    fn_82696BC8(auStack_e0,pvVar2);
-    pvVar3 = (void *)(**(code **)(**(int **)(param_1 + 0x68) + 0x5c))();
-    iVar1 = (int)param_7;
-    uVar4 = fn_826B4808(pvVar3,aiStack_f0,(int)auStack_e0,0,iVar1 == 0);
-    if ((((uVar4 & 0xff) == 0) && (iVar1 != 0)) || (iVar1 == 2)) {
-      fn_82705520(param_1,aiStack_f0,auStack_e0,param_7);
-    }
-    fn_82696330(auStack_e0);
-    fn_82696330(acStack_d0);
-    fn_826824B0(pvVar2);
-    lVar6 = (ulonglong)*(uint *)(aiStack_f0[0] + 8) - 1;
-    *(int *)(aiStack_f0[0] + 8) = (int)lVar6;
-    if (lVar6 == 0) {
-      fn_826944C8(aiStack_f0[0]);
-    }
-  }
-  return uVar4;
+    newValue.type = 0;
+    fn_82696BC8(&newValue, array);
+    result = fn_826B4808(self->view->vt->GetASRoot(self->view), &path, &newValue, 0, setType == 0);
+    if ((result == 0 && setType != 0) || setType == 2)
+        fn_82705520(self, &path, &newValue, setType);
+    fn_82696330(&newValue);
+    fn_82696330(&oldValue);
+    fn_826824B0(array);
+    ReleaseString_82708D18(path);
+    return result;
 }

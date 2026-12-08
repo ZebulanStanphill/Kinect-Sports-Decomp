@@ -1,39 +1,32 @@
-extern int fn_82A9A4B8();
-extern int fn_82A9A548();
-
-
-int fn_82A9E3F8(int param_1,unsigned int param_2,unsigned __int64 param_3)
-
+typedef struct { unsigned *data; unsigned size; unsigned cap; } Sub_82A9E3F8;
+typedef struct { unsigned idx; unsigned pad4, pad8; Sub_82A9E3F8 sub; } Elem_82A9E3F8;
+typedef struct { Elem_82A9E3F8 *data; unsigned size; unsigned cap; } Vec_82A9E3F8;
+typedef struct { char pad[0x78]; Vec_82A9E3F8 *vec; char pad7c[0x14]; int hr; } Obj_82A9E3F8;
+extern void fn_82A9A548(Vec_82A9E3F8 *, unsigned, int *);
+extern void fn_82A9A4B8(Sub_82A9E3F8 *, unsigned, int *);
+int fn_82A9E3F8(Obj_82A9E3F8 *o, unsigned idx, unsigned n)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  unsigned int uVar4;
-  
-  piVar3 = (int *)(param_1 + 0x90);
-  iVar1 = *(int *)(param_1 + 0x90);
-  if (-1 < iVar1) {
-    iVar1 = *(int *)(param_1 + 0x78);
-    if (*(unsigned int *)(iVar1 + 4) <= param_2) {
-      uVar4 = param_2 + 1;
-      if (*(unsigned int *)(iVar1 + 8) < uVar4) {
-        fn_82A9A548(iVar1,uVar4,piVar3);
-      }
-      *(unsigned int *)(iVar1 + 4) = uVar4;
-      if (*piVar3 < 0) {
-        return *piVar3;
-      }
+  int hr;
+  int *phr = &o->hr;
+  hr = *phr;
+  if (hr >= 0) {
+    Vec_82A9E3F8 *v = o->vec;
+    Elem_82A9E3F8 *e;
+    Sub_82A9E3F8 *s;
+    if (v->size <= idx) {
+      unsigned ns = idx + 1;
+      if (ns > v->cap) fn_82A9A548(v, ns, phr);
+      v->size = ns;
+      if (*phr < 0) return *phr;
     }
-    puVar2 = (unsigned int *)(param_2 * 0x18 + **(int **)(param_1 + 0x78));
-    *puVar2 = param_2;
-    if ((unsigned __int64)puVar2[4] <= (param_3 & 0xffffffff)) {
-      if ((unsigned __int64)puVar2[5] < (param_3 & 0xffffffff)) {
-        fn_82A9A4B8(puVar2 + 3,param_3,piVar3);
-      }
-      puVar2[4] = (unsigned int)param_3;
+    e = o->vec->data + idx;
+    e->idx = idx;
+    if (e->sub.size <= n) {
+      s = &e->sub;
+      if (n > s->cap) fn_82A9A4B8(s, n, phr);
+      s->size = n;
     }
-    iVar1 = *piVar3;
+    hr = *phr;
   }
-  return iVar1;
+  return hr;
 }
-

@@ -1,140 +1,129 @@
-extern char *pcRam83263404;
-extern char *pcRam83263408;
-extern char *pcRam83263410;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int _invalid_parameter_noinfo();
-extern int _errno();
-extern int fn_82F6CDE8();
-extern int _getptd_noexit();
-extern int fn_82F717A8();
-extern int _lock();
-extern unsigned int iStack00000014;
-extern unsigned int iStack_48;
-extern unsigned int lbl_8216AA70;
-extern unsigned int lbl_8216AA74;
-extern unsigned int lbl_8216AA7C;
-extern unsigned int lbl_8326340C;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef void (*SignalHandler_82F71500)(int);
 
+typedef struct ExceptionAction_82F71500 {
+    unsigned long code;            /* 0x00 */
+    int signal;                    /* 0x04 */
+    SignalHandler_82F71500 action; /* 0x08 */
+} ExceptionAction_82F71500;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct ThreadData_82F71500 {
+    char pad0[0x5c];
+    ExceptionAction_82F71500 *actions; /* 0x5c */
+    void *exceptionPointers;           /* 0x60 */
+    int fpeCode;                       /* 0x64 */
+} ThreadData_82F71500;
 
-unsigned __int64 fn_82F71500(int param_1)
+extern SignalHandler_82F71500 lbl_83263404[4];
+extern int lbl_8216AA70;
+extern int lbl_8216AA74;
+extern int lbl_8216AA7C;
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern ThreadData_82F71500 *_getptd_noexit(void);
+extern void fn_82F6CDE8(int code);
+extern void _lock(int lock);
+extern void _unlock(int lock);
 
+int fn_82F71500(int signal)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int (**pcVar5)();
-  int iVar6;
-  int iStack00000014;
-  int iStack_48;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
+    SignalHandler_82F71500 action;
+    SignalHandler_82F71500 *slot;
+    ExceptionAction_82F71500 *entry;
+    ThreadData_82F71500 *thread;
+    void *oldExceptionPointers;
+    int oldFpeCode;
+    int locked;
+    int index;
 
-  bVar2 = false;
-  iStack_48 = 0;
-  iStack00000014 = param_1;
-  if (param_1 < 0xc) {
-    if (param_1 != 0xb) {
-      if (param_1 == 2) {
-        puVar3 = (unsigned int *)0x83263404;
-        pcVar5 = pcRam83263404;
-        goto LAB_82f71640;
-      }
-      if (param_1 != 4) {
-        if (param_1 == 6) goto LAB_82f71608;
-        if (param_1 != 8) goto LAB_82f715f4;
-      }
-    }
-    iStack_48 = _getptd_noexit();
-    if (iStack_48 == 0) {
-      return 0xffffffffffffffff;
-    }
-    uVar1 = *(unsigned int *)(iStack_48 + 0x5c);
-    uVar4 = uVar1;
-    do {
-      if (*(int *)(uVar4 + 4) == param_1) break;
-      uVar4 = uVar4 + 0xc;
-    } while (uVar4 < lbl_8216AA7C * 0xc + uVar1);
-    if ((lbl_8216AA7C * 0xc + uVar1 <= uVar4) || (*(int *)(uVar4 + 4) != param_1)) {
-      uVar4 = 0;
-    }
-    puVar3 = (unsigned int *)(uVar4 + 8);
-    pcVar5 = *(int (***)())(uVar4 + 8);
-  }
-  else {
-    if (param_1 == 0xf) {
-      puVar3 = (unsigned int *)0x83263410;
-      pcVar5 = pcRam83263410;
-    }
-    else if (param_1 == 0x15) {
-      puVar3 = (unsigned int *)0x83263408;
-      pcVar5 = pcRam83263408;
-    }
-    else {
-      if (param_1 != 0x16) {
-LAB_82f715f4:
-        puVar3 = (unsigned int *)_errno();
-        *puVar3 = 0x16;
+    locked = 0;
+    thread = 0;
+    switch (signal) {
+    case 2:
+        slot = &lbl_83263404[0];
+        action = *slot;
+        locked = 1;
+        break;
+    case 0x15:
+        slot = &lbl_83263404[1];
+        action = *slot;
+        locked = 1;
+        break;
+    case 6:
+    case 0x16:
+        slot = &lbl_83263404[2];
+        action = *slot;
+        locked = 1;
+        break;
+    case 0xf:
+        slot = &lbl_83263404[3];
+        action = *slot;
+        locked = 1;
+        break;
+    case 4:
+    case 8:
+    case 0xb:
+        thread = _getptd_noexit();
+        if (thread == 0) {
+            return -1;
+        }
+        entry = thread->actions;
+        do {
+            if (entry->signal == signal) {
+                break;
+            }
+            entry++;
+        } while (entry < thread->actions + lbl_8216AA7C);
+        if (entry >= thread->actions + lbl_8216AA7C || entry->signal != signal) {
+            entry = 0;
+        }
+        slot = &entry->action;
+        action = *slot;
+        break;
+    default:
+        *_errno() = 0x16;
         _invalid_parameter_noinfo();
-        return 0xffffffffffffffff;
-      }
-LAB_82f71608:
-      puVar3 = &lbl_8326340C;
-      pcVar5 = lbl_8326340C;
+        return -1;
     }
-LAB_82f71640:
-    bVar2 = true;
-  }
-  if (pcVar5 == (int (**)())0x1) {
+    if (action == (SignalHandler_82F71500)1) {
+        return 0;
+    }
+    if (action == 0) {
+        fn_82F6CDE8(3);
+    }
+    if (locked) {
+        _lock(0);
+    }
+    __try {
+        if (signal == 8 || signal == 0xb || signal == 4) {
+            oldExceptionPointers = thread->exceptionPointers;
+            thread->exceptionPointers = 0;
+            if (signal == 8) {
+                oldFpeCode = thread->fpeCode;
+                thread->fpeCode = 0x8c;
+            }
+        }
+        if (signal == 8) {
+            for (index = lbl_8216AA70; index < lbl_8216AA74 + lbl_8216AA70; index++) {
+                thread->actions[index].action = 0;
+            }
+        } else {
+            *slot = 0;
+        }
+    } __finally {
+        if (locked) {
+            _unlock(0);
+        }
+    }
+    if (signal == 8) {
+        ((void (*)(int, int))action)(8, thread->fpeCode);
+    } else {
+        action(signal);
+    }
+    if (signal == 8 || signal == 0xb || signal == 4) {
+        thread->exceptionPointers = oldExceptionPointers;
+        if (signal == 8) {
+            thread->fpeCode = oldFpeCode;
+        }
+    }
     return 0;
-  }
-  if (pcVar5 == (int (**)())0x0) {
-    fn_82F6CDE8(3);
-  }
-  if (bVar2) {
-    _lock(0);
-  }
-  if (((param_1 == 8) || (param_1 == 0xb)) || (param_1 == 4)) {
-    uStack_40 = *(unsigned int *)(iStack_48 + 0x60);
-    *(unsigned int *)(iStack_48 + 0x60) = 0;
-    if (param_1 == 8) {
-      uStack_3c = *(unsigned int *)(iStack_48 + 100);
-      *(unsigned int *)(iStack_48 + 100) = 0x8c;
-      goto LAB_82f716b8;
-    }
-  }
-  else {
-LAB_82f716b8:
-    iVar6 = lbl_8216AA70;
-    if (param_1 == 8) {
-      for (; iVar6 < lbl_8216AA74 + lbl_8216AA70; iVar6 = iVar6 + 1) {
-        *(unsigned int *)(iVar6 * 0xc + *(int *)(iStack_48 + 0x5c) + 8) = 0;
-      }
-      goto LAB_82f7170c;
-    }
-  }
-  *puVar3 = 0;
-LAB_82f7170c:
-  fn_82F717A8();
-  iVar6 = iStack00000014;
-  if (iStack00000014 == 8) {
-    (*pcVar5)(8,*(unsigned int *)(iStack_48 + 100));
-  }
-  else {
-    (*pcVar5)(iStack00000014);
-    if ((iVar6 != 0xb) && (iVar6 != 4)) {
-      return 0;
-    }
-  }
-  *(unsigned int *)(iStack_48 + 0x60) = uStack_40;
-  if (iVar6 == 8) {
-    *(unsigned int *)(iStack_48 + 100) = uStack_3c;
-  }
-  return 0;
 }

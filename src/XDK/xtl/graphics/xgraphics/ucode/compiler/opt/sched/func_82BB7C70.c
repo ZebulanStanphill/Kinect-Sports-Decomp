@@ -1,163 +1,113 @@
-extern int fn_82BC0088();
-extern int fn_82BD3128();
-extern int fn_82BD3260();
-extern unsigned int lbl_82005758;
+extern void *fn_82BC0088(void *, unsigned);
+extern void fn_82BD3128(void *, int);
+extern unsigned char fn_82BD3260(int);
+extern double lbl_82005758;
 
+typedef struct Vec_82BB7C70 { int f0; unsigned size; void **data; } Vec_82BB7C70;
+typedef struct Cfg_82BB7C70 { char pad[0x10]; int f10; int f14; int f18; } Cfg_82BB7C70;
+typedef struct Child_82BB7C70 { char pad[0xc]; int fc; char pad2[4]; int f14; char pad3[0xc]; int f24; int f28; } Child_82BB7C70;
+typedef struct Kid_82BB7C70 { int f0; Child_82BB7C70 *child; int f8; int fc; } Kid_82BB7C70;
+struct Node_82BB7C70;
+typedef struct Link_82BB7C70 { struct Node_82BB7C70 *target; int f4; int f8; } Link_82BB7C70;
+typedef struct Node_82BB7C70 {
+  char pad[0xc]; int fc; float f10; int f14; int f18; char pad2[0xc]; int f28; char pad3[4];
+  Vec_82BB7C70 *kids; Vec_82BB7C70 *links; int f38; int f3c;
+} Node_82BB7C70;
+typedef struct Obj_82BB7C70 {
+  char pad[8]; Cfg_82BB7C70 *cfg; char pad2[0xc]; Vec_82BB7C70 *nodes; char pad3[0x50]; int f6c;
+} Obj_82BB7C70;
 
-void fn_82BB7C70(int param_1)
-
+static void **At(Vec_82BB7C70 *v, unsigned i)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  char cVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned __int64 uVar13;
-  double dVar14;
-  
-  *(unsigned int *)(param_1 + 0x6c) = 0;
-  uVar1 = *(unsigned int *)(*(int *)(param_1 + 0x18) + 4);
-  uVar11 = (unsigned __int64)uVar1 - 1;
-  if (-1 < (__int64)uVar11) {
-    lVar10 = (uVar11 & 0x3fffffff) << 2;
-    do {
-      iVar12 = *(int *)(param_1 + 0x18);
-      if ((uVar11 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar12 + 4)) {
-        piVar2 = (int *)(*(int *)(iVar12 + 8) + (int)lVar10);
-      }
-      else {
-        piVar2 = (int *)fn_82BC0088(iVar12,uVar11);
-      }
-      iVar12 = *piVar2;
-      uVar13 = 0;
-      iVar9 = *(int *)(*(int *)(iVar12 + 0x30) + 4);
-      if (0 < iVar9) {
-        iVar7 = 0;
-        do {
-          iVar6 = *(int *)(iVar12 + 0x30);
-          if ((uVar13 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar6 + 4)) {
-            piVar2 = (int *)(*(int *)(iVar6 + 8) + iVar7);
-          }
-          else {
-            piVar2 = (int *)fn_82BC0088(iVar6,uVar13);
-          }
-          iVar6 = *(int *)(*piVar2 + 4);
-          *(int *)(iVar6 + 0x24) = *(int *)(iVar6 + 0x24) + 1;
-          iVar8 = *(int *)(iVar12 + 0x30);
-          if ((uVar13 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar8 + 4)) {
-            piVar2 = (int *)(*(int *)(iVar8 + 8) + iVar7);
-          }
-          else {
-            piVar2 = (int *)fn_82BC0088(iVar8,uVar13);
-          }
-          iVar5 = *(int *)(iVar6 + 0x14) + *(int *)(*piVar2 + 0xc);
-          iVar8 = *(int *)(iVar12 + 0x14);
-          if (*(int *)(iVar12 + 0x14) < iVar5) {
-            iVar8 = iVar5;
-          }
-          *(int *)(iVar12 + 0x14) = iVar8;
-          cVar3 = fn_82BD3260(*(unsigned int *)(iVar6 + 0x28));
-          iVar6 = *(int *)(iVar6 + 0xc);
-          if (cVar3 != '\0') {
-            iVar6 = iVar6 + 1;
-          }
-          iVar8 = *(int *)(iVar12 + 0xc);
-          if (*(int *)(iVar12 + 0xc) < iVar6) {
-            iVar8 = iVar6;
-          }
-          uVar13 = uVar13 + 1;
-          *(int *)(iVar12 + 0xc) = iVar8;
-          iVar7 = iVar7 + 4;
-        } while ((int)uVar13 < iVar9);
-      }
-      fn_82BD3128(*(unsigned int *)(param_1 + 8),*(unsigned int *)(iVar12 + 0x28));
-      iVar9 = *(int *)(param_1 + 8);
-      iVar7 = *(int *)(iVar9 + 0x10);
-      if (*(int *)(iVar9 + 0x14) < iVar7) {
-        iVar9 = *(int *)(iVar9 + 0x18);
-      }
-      else {
-        uVar4 = *(int *)(iVar9 + 0x14) + iVar7;
-        iVar7 = *(int *)(iVar9 + 0x18);
-        iVar9 = ((int)uVar4 >> 1) + (unsigned int)((int)uVar4 < 0 && (uVar4 & 1) != 0);
-      }
-      uVar13 = 0;
-      *(int *)(iVar12 + 0x18) = iVar9 + iVar7;
-      iVar9 = *(int *)(*(int *)(iVar12 + 0x34) + 4);
-      if (0 < iVar9) {
-        iVar7 = 0;
-        do {
-          iVar6 = *(int *)(iVar12 + 0x34);
-          if ((uVar13 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar6 + 4)) {
-            piVar2 = (int *)(*(int *)(iVar6 + 8) + iVar7);
-          }
-          else {
-            piVar2 = (int *)fn_82BC0088(iVar6,uVar13);
-          }
-          if (((int *)*piVar2)[2] == 0) {
-            iVar6 = *(int *)*piVar2;
-            *(int *)(iVar6 + 0x3c) = *(int *)(iVar6 + 0x3c) + 1;
-          }
-          uVar13 = uVar13 + 1;
-          iVar7 = iVar7 + 4;
-        } while ((int)uVar13 < iVar9);
-      }
-      iVar9 = *(int *)(param_1 + 0x6c);
-      if (*(int *)(param_1 + 0x6c) < *(int *)(iVar12 + 0x14)) {
-        iVar9 = *(int *)(iVar12 + 0x14);
-      }
-      uVar11 = uVar11 - 1;
-      *(int *)(param_1 + 0x6c) = iVar9;
-      lVar10 = lVar10 + -4;
-    } while (-1 < (__int64)uVar11);
-  }
-  uVar11 = 0;
-  if (0 < (int)uVar1) {
-    iVar12 = 0;
-    dVar14 = lbl_82005758;
-    do {
-      iVar9 = *(int *)(param_1 + 0x18);
-      if ((uVar11 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar9 + 4)) {
-        piVar2 = (int *)(*(int *)(iVar9 + 8) + iVar12);
-      }
-      else {
-        piVar2 = (int *)fn_82BC0088(iVar9,uVar11);
-      }
-      iVar9 = *piVar2;
-      uVar13 = 0;
-      iVar7 = *(int *)(*(int *)(iVar9 + 0x34) + 4);
-      if (0 < iVar7) {
-        iVar6 = 0;
-        do {
-          iVar8 = *(int *)(iVar9 + 0x34);
-          if ((uVar13 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar8 + 4)) {
-            piVar2 = (int *)(*(int *)(iVar8 + 8) + iVar6);
-          }
-          else {
-            piVar2 = (int *)fn_82BC0088(iVar8,uVar13);
-          }
-          if ((((int *)*piVar2)[2] == 0) && (iVar8 = *(int *)(*(int *)*piVar2 + 0x3c), 0 < iVar8)) {
-            *(float *)(iVar9 + 0x10) =
-                 (float)(dVar14 / (double)(__int64)iVar8) + *(float *)(iVar9 + 0x10);
-          }
-          uVar13 = uVar13 + 1;
-          iVar6 = iVar6 + 4;
-        } while ((int)uVar13 < iVar7);
-      }
-      if (0 < *(int *)(iVar9 + 0x3c)) {
-        *(float *)(iVar9 + 0x10) = (float)((double)*(float *)(iVar9 + 0x10) - dVar14);
-      }
-      uVar11 = uVar11 + 1;
-      iVar12 = iVar12 + 4;
-    } while ((int)uVar11 < (int)uVar1);
-  }
-  return;
+  if (i < v->size) return v->data + i;
+  return (void **)fn_82BC0088(v, i);
 }
 
+void fn_82BB7C70(Obj_82BB7C70 *o)
+{
+  int n, i, j, k, cnt, t, m, a, b;
+  Node_82BB7C70 *nd;
+  Child_82BB7C70 *ch;
+  Link_82BB7C70 *lk;
+  Cfg_82BB7C70 *cfg;
+  double c;
+  unsigned char fl;
+  int x;
+  Vec_82BB7C70 *lv;
+  Kid_82BB7C70 *kp;
+  Node_82BB7C70 *tg;
+  int f8;
+  o->f6c = 0;
+  n = o->nodes->size;
+  for (i = n - 1; i >= 0; i--) {
+    nd = (Node_82BB7C70 *)*At(o->nodes, i);
+    j = 0;
+    cnt = nd->kids->size;
+    if (cnt > 0) {
+      do {
+        ch = ((Kid_82BB7C70 *)*At(nd->kids, j))->child;
+        ch->f24 = ch->f24 + 1;
+        kp = (Kid_82BB7C70 *)*At(nd->kids, j);
+        t = ch->f14 + kp->fc;
+        m = nd->f14;
+        if (m < t) m = t;
+        nd->f14 = m;
+        fl = fn_82BD3260(ch->f28);
+        t = ch->fc;
+        m = nd->fc;
+        if (fl) t = t + 1;
+        if (m < t) m = t;
+        j = j + 1;
+        nd->fc = m;
+      } while (j < cnt);
+    }
+    fn_82BD3128(o->cfg, nd->f28);
+    cfg = o->cfg;
+    a = cfg->f10;
+    b = cfg->f14;
+    if (a > b) {
+      x = cfg->f18 + a;
+    } else {
+      x = (a + b) / 2 + cfg->f18;
+    }
+    lv = nd->links;
+    k = 0;
+    nd->f18 = x;
+    cnt = lv->size;
+    if (cnt > 0) {
+      do {
+        lk = (Link_82BB7C70 *)*At(nd->links, k);
+        if (lk->f8 == 0) {
+          tg = lk->target;
+          tg->f3c = tg->f3c + 1;
+        }
+        k = k + 1;
+      } while (k < cnt);
+    }
+    m = o->f6c;
+    if (m < nd->f14) m = nd->f14;
+    o->f6c = m;
+  }
+  i = 0;
+  if (n > 0) {
+    c = lbl_82005758;
+    do {
+      nd = (Node_82BB7C70 *)*At(o->nodes, i);
+      k = 0;
+      cnt = nd->links->size;
+      if (cnt > 0) {
+        do {
+          lk = (Link_82BB7C70 *)*At(nd->links, k);
+          f8 = lk->f8;
+          tg = lk->target;
+          if (f8 == 0 && (t = tg->f3c) > 0) {
+            nd->f10 = (float)(c / (double)t) + nd->f10;
+          }
+          k = k + 1;
+        } while (k < cnt);
+      }
+      if (nd->f3c > 0) nd->f10 = (float)((double)nd->f10 - c);
+      i = i + 1;
+    } while (i < n);
+  }
+}

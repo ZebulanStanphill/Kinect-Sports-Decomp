@@ -1,90 +1,110 @@
-extern int fn_82AB15D0();
-extern int fn_82AB6EC0();
-extern int fn_82AB71F0();
-extern int fn_82B69A00();
-extern unsigned int lbl_820DD670;
-extern unsigned int lbl_820DD8B0;
-extern unsigned int lbl_8316E4F8;
-extern unsigned int lbl_8316E60C;
+typedef void (*Print_82B9CF38)(void *ctx, const char *fmt, ...);
 
+typedef struct StateDesc_82B9CF38 {
+    const char *name;   /* 0x00 */
+    int format;         /* 0x04 */
+    int sign;           /* 0x08 */
+    int normalize;      /* 0x0c */
+    int clamp;          /* 0x10 */
+    const int *signMap; /* 0x14 */
+} StateDesc_82B9CF38;
 
-unsigned __int64
-fn_82B9CF38(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4,
-             int (**param_5)(),unsigned __int64 param_6)
+typedef struct StateTables_82B9CF38 {
+    char head[0x14];
+    StateDesc_82B9CF38 tables[2][24]; /* 0x14 */
+} StateTables_82B9CF38;
 
+typedef struct SamplerState_82B9CF38 {
+    int valid;     /* 0x00 */
+    int clamp;     /* 0x04 */
+    int normalize; /* 0x08 */
+    int reserved0; /* 0x0c */
+    int reserved1; /* 0x10 */
+    int sign;      /* 0x14 */
+    int reserved2; /* 0x18 */
+    int filterMin; /* 0x1c */
+    int filterMag; /* 0x20 */
+    int filterMip; /* 0x24 */
+} SamplerState_82B9CF38;
+
+extern const StateTables_82B9CF38 lbl_820DD65C;
+extern const char *lbl_8316E480[];
+
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern unsigned int fn_82AB6EC0(void *obj, int key);
+extern unsigned int fn_82AB71F0(void *obj, int key, int stage);
+extern unsigned int fn_82B69A00(void *pSt, int key);
+
+#define COMPILERTOSSM_ASSERT(e, line)                                                                   \
+    if (!(e))                                                                                           \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                  \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"       \
+                "statecompiler\\compilertossm.cpp",                                                     \
+                line)
+
+int fn_82B9CF38(void *pAS_Object, int stage, SamplerState_82B9CF38 *out, void *pSt, Print_82B9CF38 print,
+                void *ctx)
 {
-  int iVar1;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar2;
-  int iVar8;
-  unsigned char *puVar9;
-  
-  if ((param_1 & 0xffffffff) == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d2ff0,0xffffffff820ddb08,0xb97);
-  }
-  if ((int)param_2 == -1) {
-    iVar5 = 0x17;
-    iVar8 = 0;
-    uVar6 = 0;
-    uVar3 = fn_82AB6EC0(param_1,0x3a0);
-    uVar4 = fn_82AB6EC0(param_1,0x39f);
-    uVar7 = 0xffffffff;
-  }
-  else {
-    iVar5 = fn_82AB71F0(param_1,0x2b,param_2);
-    iVar8 = fn_82AB71F0(param_1,0x2d,param_2);
-    uVar6 = fn_82AB71F0(param_1,0x2e,param_2);
-    uVar3 = fn_82AB71F0(param_1,0x2a,param_2);
-    uVar4 = fn_82AB71F0(param_1,0x29,param_2);
-    uVar7 = fn_82AB71F0(param_1,0x28,param_2);
-  }
-  if ((param_4 & 0xffffffff) < 2) {
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = fn_82B69A00(param_4,8);
-  }
-  if ((uVar2 & 0xffffffff) == 0) {
-    puVar9 = &lbl_820DD8B0;
-  }
-  else {
-    puVar9 = &lbl_820DD670;
-  }
-  *param_3 = 1;
-  iVar1 = *(int *)(puVar9 + iVar5 * 0x18 + 0x10);
-  param_3[1] = iVar1;
-  if (iVar1 == -1) {
-    param_3[1] = (unsigned int)LZCOUNT(iVar8 + -1) >> 5;
-  }
-  iVar8 = *(int *)(puVar9 + iVar5 * 0x18 + 0xc);
-  param_3[2] = iVar8;
-  if (iVar8 == -1) {
-    param_3[2] = (unsigned int)LZCOUNT(uVar6) >> 5;
-  }
-  param_3[3] = 0;
-  param_3[4] = 0;
-  iVar8 = *(int *)(puVar9 + iVar5 * 0x18 + 8);
-  param_3[5] = iVar8;
-  if (iVar8 == -1) {
-    iVar8 = fn_82AB71F0(param_1,0x2c,param_2);
-    param_3[5] = *(unsigned int *)(*(int *)(puVar9 + iVar5 * 0x18 + 0x14) + iVar8 * 4);
-  }
-  if (param_3[5] == -1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820ddb08,0xbe8);
-  }
-  param_3[7] = uVar3;
-  param_3[8] = uVar4;
-  param_3[6] = 0;
-  param_3[9] = uVar7;
-  if ((param_5 != (int (**)())0x0) && ((param_6 & 0xffffffff) != 0)) {
-    (*param_5)(param_6,0xffffffff820ddb84,lbl_8316E4F8,0x1e,param_2,
-               *param_3,param_3[1],param_3[2]);
-    (*param_5)(param_6,0xffffffff820ddaf8,lbl_8316E60C,99,uVar2);
-  }
-  return 1;
-}
+    unsigned int format;
+    unsigned int clampMode;
+    unsigned int normalizeMode;
+    unsigned int filterMin;
+    unsigned int filterMag;
+    unsigned int filterMip;
+    unsigned int signed_;
+    const StateDesc_82B9CF38 *desc;
+    const StateDesc_82B9CF38 *table;
 
+    COMPILERTOSSM_ASSERT(pAS_Object, 0xb97);
+    if (stage == -1) {
+        format = 0x17;
+        clampMode = 0;
+        normalizeMode = 0;
+        filterMin = fn_82AB6EC0(pAS_Object, 0x3a0);
+        filterMag = fn_82AB6EC0(pAS_Object, 0x39f);
+        filterMip = (unsigned int)-1;
+    } else {
+        format = fn_82AB71F0(pAS_Object, 0x2b, stage);
+        clampMode = fn_82AB71F0(pAS_Object, 0x2d, stage);
+        normalizeMode = fn_82AB71F0(pAS_Object, 0x2e, stage);
+        filterMin = fn_82AB71F0(pAS_Object, 0x2a, stage);
+        filterMag = fn_82AB71F0(pAS_Object, 0x29, stage);
+        filterMip = fn_82AB71F0(pAS_Object, 0x28, stage);
+    }
+    signed_ = (unsigned int)pSt > 1 ? fn_82B69A00(pSt, 8) : 1;
+    if (signed_ != 0) {
+        table = lbl_820DD65C.tables[0];
+    } else {
+        table = lbl_820DD65C.tables[1];
+    }
+    desc = &table[format];
+    out->valid = 1;
+    out->clamp = desc->clamp;
+    if (out->clamp == -1) {
+        out->clamp = clampMode == 1;
+    }
+    out->normalize = desc->normalize;
+    if (out->normalize == -1) {
+        out->normalize = normalizeMode == 0;
+    }
+    out->reserved0 = 0;
+    out->reserved1 = 0;
+    out->sign = desc->sign;
+    if (out->sign == -1) {
+        out->sign = desc->signMap[fn_82AB71F0(pAS_Object, 0x2c, stage)];
+    }
+    if (out->sign == -1) {
+        COMPILERTOSSM_ASSERT(0, 0xbe8);
+    }
+    out->filterMin = filterMin;
+    out->filterMag = filterMag;
+    out->reserved2 = 0;
+    out->filterMip = filterMip;
+    if (print != 0 && ctx != 0) {
+        print(ctx, "%s (%d) %d : %d, %d, %d, %d, %d, %d, %d, %d, %d, %d\n", lbl_8316E480[30], 30, stage,
+              out->valid, out->clamp, out->normalize, out->reserved0, out->reserved1, out->sign, out->reserved2,
+              out->filterMin, out->filterMag, out->filterMip);
+        print(ctx, "%s (%d) : %d\n", lbl_8316E480[99], 99, signed_);
+    }
+    return 1;
+}

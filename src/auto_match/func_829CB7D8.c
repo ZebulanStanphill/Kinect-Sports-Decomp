@@ -1,37 +1,36 @@
-extern unsigned int lbl_83217324;
-extern unsigned int lbl_83217328;
-extern unsigned int lbl_83217334;
+#define __sync() __emit(0x7C0004AC)
 
+typedef struct {
+    unsigned char pad[0x34];
+    unsigned int pending;
+} Client_829CB7D8;
 
-unsigned __int64 fn_829CB7D8(int param_1)
+extern unsigned char lbl_83215000[];
+extern unsigned char KfAcquireSpinLock(void *lock);
+extern void KfReleaseSpinLock(void *lock, unsigned char irql);
 
+#define CLIENTS ((Client_829CB7D8 **)(lbl_83215000 + 0x2324))
+#define LOCK (lbl_83215000 + 0x232c)
+#define SHUTDOWN (*(int *)(lbl_83215000 + 0x2334))
+
+int fn_829CB7D8(int shutdown)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  
-  uVar2 = KfAcquireSpinLock(0xffffffff8321732c);
-  uVar4 = 1;
-  if (param_1 != 0) {
-    lbl_83217334 = 1;
-  }
-  piVar3 = &lbl_83217324;
-  lVar5 = 2;
-  do {
-    iVar1 = *piVar3;
-    if ((iVar1 != 0) && (*(int *)(iVar1 + 0x34) == 0)) {
-      *(unsigned int *)(iVar1 + 0x34) = 1;
+    int result;
+    int i;
+    unsigned char irql = KfAcquireSpinLock(LOCK);
+    result = 1;
+    if (shutdown != 0)
+        SHUTDOWN = 1;
+    for (i = 0; i < 2; i++) {
+        Client_829CB7D8 *c = CLIENTS[i];
+        if (c != 0 && c->pending == 0)
+            c->pending = 1;
     }
-    piVar3 = piVar3 + 1;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  sync(0);
-  if ((lbl_83217324 == 0) && (lbl_83217328 == 0)) {
-    uVar4 = 0;
-  }
-  KfReleaseSpinLock(0xffffffff8321732c,uVar2);
-  return uVar4;
+    __sync();
+    if (CLIENTS[0] != 0 || CLIENTS[1] != 0)
+        result = 1;
+    else
+        result = 0;
+    KfReleaseSpinLock(LOCK, irql);
+    return result;
 }
-

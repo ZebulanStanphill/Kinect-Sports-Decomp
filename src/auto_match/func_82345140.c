@@ -1,97 +1,194 @@
-extern int fn_822C72E0();
-extern int fn_822C8C08();
-extern int fn_82337B90();
-extern int fn_82338F48();
-extern int fn_82341BF0();
-extern int fn_82349F78();
-extern int fn_824CD030();
-extern int fn_827F57E8();
-extern unsigned int lbl_8218E8FC;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Owner_82341BF0 Owner_82341BF0;
+typedef struct Self_82337B90 Self_82337B90;
+typedef struct Self_824CD030 Self_824CD030;
+typedef struct Child_823427C0 Child_823427C0;
 
+typedef struct Tween_827F57E8 {
+    char pad[0x108];
+    float previous;
+    float current;
+} Tween_827F57E8;
 
-void fn_82345140(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct TweenOwner_823427C0 {
+    char pad[0x10];
+    Tween_827F57E8 *tween;
+} TweenOwner_823427C0;
 
+typedef struct Selected_823427C0 {
+    char pad[0xf0];
+    void *item;
+} Selected_823427C0;
+
+typedef struct Entry_823427C0 {
+    char pad[0x40];
+    Selected_823427C0 *selected;
+} Entry_823427C0;
+
+typedef struct List_823427C0 {
+    char pad[0x1c4];
+    Entry_823427C0 **entries;
+    char pad2[0xc];
+    int index;
+} List_823427C0;
+
+typedef struct Group_823427C0 {
+    char pad[0x40];
+    List_823427C0 *list;
+} Group_823427C0;
+
+typedef struct Panel_823427C0 {
+    char pad[0x1c];
+    Group_823427C0 group;
+} Panel_823427C0;
+
+typedef struct Window_823427C0 {
+    char pad[0x174];
+    Panel_823427C0 *panel;
+} Window_823427C0;
+
+typedef struct View_823427C0 {
+    char pad[0xc];
+    Window_823427C0 *window;
+    char pad2[0xc];
+    int stopped;
+} View_823427C0;
+
+typedef struct State_823427C0 {
+    char pad[0x78];
+    int active;
+} State_823427C0;
+
+typedef struct ChildVt_823427C0 {
+    char pad[0x24];
+    void (*reset)(Child_823427C0 *);
+} ChildVt_823427C0;
+
+struct Child_823427C0 {
+    ChildVt_823427C0 *vt;
+    char pad[0x38];
+    State_823427C0 *state;
+};
+
+typedef struct Control_823427C0 {
+    Child_823427C0 *child;
+    char pad[0x60];
+    int mode;
+} Control_823427C0;
+
+struct Self_824CD030 {
+    char pad[0xfc];
+    Control_823427C0 *control;
+};
+
+struct Self_82337B90 {
+    char pad[0x24];
+    Self_824CD030 *overlay;
+    char pad2[0xf0];
+    TweenOwner_823427C0 *animation;
+    char pad3[0x84];
+    View_823427C0 *view;
+};
+
+typedef struct Link_823427C0 {
+    Self_82337B90 *controller;
+    char pad[0xc];
+    int mode;
+} Link_823427C0;
+
+struct Owner_82341BF0 {
+    char pad[8];
+    struct Audio_82345140 *audio;
+    Link_823427C0 *link;
+};
+
+extern int fn_82337B90(Self_82337B90 *);
+extern void fn_82341BF0(Owner_82341BF0 *);
+extern void fn_82349F78(Owner_82341BF0 *, int, int);
+extern int fn_824CD030(Self_824CD030 *);
+extern void fn_827F57E8(Tween_827F57E8 *, float, float);
+
+static __forceinline Entry_823427C0 *SelectedEntry(Group_823427C0 *group)
 {
-  float fVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  
-  fn_82349F78();
-  iVar2 = fn_82337B90(**(unsigned int **)(param_1 + 0xc));
-  if (iVar2 == 0) {
-    return;
-  }
-  if (param_3 == 3) {
-    iVar2 = *(int *)(*(int *)(*(int *)(**(int **)(param_1 + 0xc) + 0x1a0) + 0xc) + 0x174);
-    if (*(int *)(*(int *)(iVar2 + 0x5c) + 0x1d4) == -1) {
-      iVar2 = 0;
+    if (group->list->index == -1) {
+        return 0;
     }
-    else {
-      iVar2 = *(int *)(iVar2 + 0x5c);
-      iVar2 = *(int *)(*(int *)(iVar2 + 0x1d4) * 4 + *(int *)(iVar2 + 0x1c4));
-    }
-    if (*(int *)(*(int *)(iVar2 + 0x40) + 0xf0) == 0) {
-      fn_822C8C08(*(unsigned int *)(param_1 + 8),0xffffffff821aca8c);
-      fn_82341BF0(param_1);
-      return;
-    }
-    iVar2 = *(int *)(**(int **)(param_1 + 0xc) + 0x118);
-    fVar1 = ltcg_pool_0_0f;
-LAB_82345330:
-    fn_827F57E8((double)fVar1,(double)lbl_8218E8FC,*(unsigned int *)(iVar2 + 0x10));
-    *(unsigned int *)(*(int *)(iVar2 + 0x10) + 0x108) =
-         *(unsigned int *)(*(int *)(iVar2 + 0x10) + 0x10c);
-    return;
-  }
-  if (param_3 == 4) {
-    iVar2 = *(int *)(**(int **)(param_1 + 0xc) + 0x118);
-    fVar1 = lbl_821CA460;
-    goto LAB_82345330;
-  }
-  if (param_3 == 9) {
-    uVar4 = 0;
-    goto LAB_82345294;
-  }
-  if (0xb < param_3) {
-    if (0xd < param_3) {
-      if (param_3 == 0xe) {
-        *(unsigned int *)(*(int *)(**(int **)(param_1 + 0xc) + 0x1a0) + 0x1c) = 0;
-        fn_822C72E0(*(unsigned int *)(*(int *)(param_1 + 8) + 0x20),0xffffffff821b0f54);
-        iVar2 = *(int *)(**(int **)(param_1 + 0xc) + 0x24);
-        if (iVar2 == 0) {
-          return;
-        }
-        (*(int **)(param_1 + 0xc))[4] = 2;
-        iVar3 = fn_824CD030(iVar2);
-        if (iVar3 != 0) {
-          (**(int (***)())(*(int *)**(unsigned int **)(iVar2 + 0xfc) + 0x24))();
-          *(unsigned int *)(*(int *)(**(int **)(iVar2 + 0xfc) + 0x3c) + 0x78) = 0;
-        }
-        goto LAB_8234527c;
-      }
-      if (param_3 != 0xf) goto LAB_823451a4;
-    }
-    uVar4 = 1;
-LAB_82345294:
-    fn_82338F48(**(unsigned int **)(param_1 + 0xc),uVar4);
-    return;
-  }
-LAB_823451a4:
-  iVar2 = *(int *)(**(int **)(param_1 + 0xc) + 0x24);
-  if (iVar2 == 0) {
-    return;
-  }
-  (*(int **)(param_1 + 0xc))[4] = 2;
-  iVar3 = fn_824CD030(iVar2);
-  if (iVar3 != 0) {
-    (**(int (***)())(*(int *)**(unsigned int **)(iVar2 + 0xfc) + 0x24))();
-    *(unsigned int *)(*(int *)(**(int **)(iVar2 + 0xfc) + 0x3c) + 0x78) = 0;
-  }
-LAB_8234527c:
-  *(unsigned int *)(*(int *)(iVar2 + 0xfc) + 100) = 2;
-  return;
+    return group->list->entries[group->list->index];
 }
 
+struct Audio_82345140 {
+    char pad[0x20];
+    void *manager;
+};
+
+extern void fn_82338F48(int controller, unsigned int show);
+extern int fn_822C72E0(void *manager, const char *event);
+extern void fn_822C8C08(void *context, const char *event);
+
+void fn_82345140(Owner_82341BF0 *self, int previousMode, int mode)
+{
+    Self_824CD030 *overlay;
+    TweenOwner_823427C0 *animation;
+    float target;
+
+    fn_82349F78(self, previousMode, mode);
+    if (!fn_82337B90(self->link->controller)) {
+        return;
+    }
+    switch (mode) {
+    case 3: {
+        Self_82337B90 *controller = self->link->controller;
+        Entry_823427C0 *entry = SelectedEntry(&controller->view->window->panel->group);
+        if (entry->selected->item) {
+            animation = controller->animation;
+            target = 0.0f;
+            goto animate;
+        }
+        goto idle;
+    }
+    case 4:
+        animation = self->link->controller->animation;
+        target = 1.0f;
+        goto animate;
+    case 9:
+        fn_82338F48((int)self->link->controller, 0);
+        return;
+    case 12:
+    case 13:
+    case 15:
+        fn_82338F48((int)self->link->controller, 1);
+        return;
+    case 14:
+        self->link->controller->view->stopped = 0;
+        fn_822C72E0(self->audio->manager, "JavelinStop");
+        overlay = self->link->controller->overlay;
+        if (overlay) {
+            self->link->mode = 2;
+            if (fn_824CD030(overlay)) {
+                overlay->control->child->vt->reset(overlay->control->child);
+                overlay->control->child->state->active = 0;
+            }
+            goto reset;
+        }
+        return;
+    }
+    overlay = self->link->controller->overlay;
+    if (overlay) {
+        self->link->mode = 2;
+        if (fn_824CD030(overlay)) {
+            overlay->control->child->vt->reset(overlay->control->child);
+            overlay->control->child->state->active = 0;
+        }
+    reset:
+        overlay->control->mode = 2;
+    }
+    return;
+
+animate:
+    fn_827F57E8(animation->tween, target, 4.0f);
+    animation->tween->previous = animation->tween->current;
+    return;
+
+idle:
+    fn_822C8C08(self->audio, "idle");
+    fn_82341BF0(self);
+}

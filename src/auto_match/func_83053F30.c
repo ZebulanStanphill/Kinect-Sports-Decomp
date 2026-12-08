@@ -1,58 +1,77 @@
-extern unsigned int lbl_830530C0;
+typedef unsigned __int64 U64_83053F30;
+typedef struct Node_83053F30 {
+  U64_83053F30 end;
+  void *owner;
+  struct Node_83053F30 *next;
+  U64_83053F30 off;
+  unsigned int len;
+  int z1c;
+  int arg;
+  void (*cb)(void);
+  struct Node_83053F30 *self;
+  int z2c;
+  struct { unsigned int top : 4; unsigned int rest : 28; } f30;
+} Node_83053F30;
+typedef struct { char pad[0x10]; char cs[0x88]; Node_83053F30 *freelist; } Pool_83053F30;
+typedef struct { char pad[0xc]; struct Node_83053F30 *next; } Link_83053F30;
+typedef struct Obj_83053F30 {
+  char pad0[0x18];
+  U64_83053F30 base;
+  int n20;
+  char pad1[0x3c];
+  Pool_83053F30 *pool;
+  char pad2[8];
+  int n6c;
+  char pad3[0x30];
+  Node_83053F30 *head;
+  Node_83053F30 *tail;
+  int count;
+} Obj_83053F30;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void fn_830530C0(void);
 
-
-__int64 fn_83053F30(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned int param_4,char param_5,
-                      unsigned int *param_6,unsigned char *param_7)
-
+Node_83053F30 *fn_83053F30(Obj_83053F30 *o, int arg, U64_83053F30 off, unsigned int len,
+                            unsigned char flag, unsigned int *outLen, unsigned char *outFlag)
 {
-  int iVar1;
-  unsigned __int64 *puVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  
-  uVar3 = param_4 + param_3;
-  uVar4 = ((__int64)*(int *)(param_1 + 0x6c) * (__int64)*(int *)(param_1 + 0x20) & 0xffffffffU) +
-          *(__int64 *)(param_1 + 0x18);
-  if ((uVar4 < uVar3) && (param_5 == '\0')) {
-    *param_6 = (int)uVar4 - (int)param_3;
-    *param_7 = 1;
-    uVar3 = uVar4;
+  Pool_83053F30 *pool;
+  Node_83053F30 *n;
+  U64_83053F30 end = len + off;
+  U64_83053F30 lim = (unsigned int)(o->n6c * o->n20) + o->base;
+  if (lim < end && flag == 0) {
+    *outLen = (unsigned int)lim - (unsigned int)off;
+    *outFlag = 1;
+    end = lim;
+  } else {
+    *outLen = len;
+    *outFlag = 0;
   }
-  else {
-    *param_6 = param_4;
-    *param_7 = 0;
+  pool = o->pool;
+  RtlEnterCriticalSection(&pool->cs[-0x0]);
+  n = pool->freelist;
+  if (n != 0) {
+    if (n->next == 0)
+      pool->freelist = 0;
+    else
+      pool->freelist = ((Link_83053F30 *)n)->next;
   }
-  iVar1 = *(int *)(param_1 + 0x60);
-  RtlEnterCriticalSection(iVar1 + 0x10);
-  puVar2 = *(unsigned __int64 **)(iVar1 + 0x98);
-  if (puVar2 != (unsigned __int64 *)0x0) {
-    if (*(int *)((int)puVar2 + 0xc) == 0) {
-      *(unsigned int *)(iVar1 + 0x98) = 0;
-    }
-    else {
-      *(unsigned int *)(iVar1 + 0x98) = *(unsigned int *)((int)puVar2 + 0xc);
-    }
-  }
-  RtlLeaveCriticalSection(iVar1 + 0x10);
-  *puVar2 = uVar3;
-  *(int *)(puVar2 + 1) = param_1;
-  *(unsigned int *)(puVar2 + 4) = param_2;
-  *(unsigned int *)(puVar2 + 3) = param_4;
-  *(unsigned __int64 **)(puVar2 + 5) = puVar2;
-  puVar2[2] = param_3;
-  *(unsigned int *)((int)puVar2 + 0x1c) = 0;
-  *(unsigned char **)((int)puVar2 + 0x24) = &lbl_830530C0;
-  *(unsigned int *)((int)puVar2 + 0x2c) = 0;
-  *(unsigned int *)((int)puVar2 + 0xc) = 0;
-  *(unsigned int *)(puVar2 + 6) = *(unsigned int *)(puVar2 + 6) & 0xfffffff;
-  if (*(int *)(param_1 + 0xa4) == 0) {
-    *(unsigned __int64 **)(param_1 + 0xa0) = puVar2;
-  }
-  else {
-    *(unsigned __int64 **)(*(int *)(param_1 + 0xa4) + 0xc) = puVar2;
-  }
-  *(unsigned __int64 **)(param_1 + 0xa4) = puVar2;
-  *(int *)(param_1 + 0xa8) = *(int *)(param_1 + 0xa8) + 1;
-  return (__int64)(int)puVar2 + 0x10;
+  RtlLeaveCriticalSection(&pool->cs[-0x0]);
+  n->end = end;
+  n->owner = o;
+  n->arg = arg;
+  n->len = len;
+  n->self = n;
+  n->off = off;
+  n->z1c = 0;
+  n->cb = fn_830530C0;
+  n->z2c = 0;
+  n->next = 0;
+  n->f30.top = 0;
+  if (o->tail == 0)
+    o->head = n;
+  else
+    o->tail->next = n;
+  o->tail = n;
+  o->count = o->count + 1;
+  return (Node_83053F30 *)((char *)n + 0x10);
 }
-

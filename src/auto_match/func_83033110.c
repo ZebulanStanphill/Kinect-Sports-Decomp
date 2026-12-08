@@ -1,32 +1,30 @@
-extern int fn_82FF5750();
-extern int fn_82FF5B50();
+typedef struct Obj_83033110 {
+    char pad0[0x24];
+    void *buffer;
+    unsigned char bit7 : 1;
+    unsigned char owned : 1;
+    unsigned char rest : 6;
+    char pad29[0x94 - 0x29];
+    unsigned int context;
+} Obj_83033110;
+
+extern void fn_82FF5750(unsigned int heap, void *buffer, unsigned int context);
+extern int fn_82FF5B50(unsigned int heap, void *buffer, unsigned int context);
 extern unsigned int lbl_832642F4;
 
-
-unsigned __int64 fn_83033110(int param_1,unsigned __int64 param_2,unsigned char param_3,__int64 param_4)
-
+int fn_83033110(Obj_83033110 *self, void *buffer, unsigned char owned, unsigned int context)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  
-  *(int *)(param_1 + 0x94) = (int)param_4;
-  if ((*(int *)(param_1 + 0x24) != 0) && ((int)param_4 != 0)) {
-    fn_82FF5750(lbl_832642F4,*(int *)(param_1 + 0x24),param_4 + 4);
-  }
-  lVar2 = 0;
-  *(unsigned int *)(param_1 + 0x24) = 0;
-  *(unsigned char *)(param_1 + 0x28) = *(unsigned char *)(param_1 + 0x28) & 0xbf;
-  if ((param_2 & 0xffffffff) != 0) {
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 0x94) != 0) {
-      lVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x94) + 4;
+    self->context = context;
+    if (self->buffer != 0 && context != 0)
+        fn_82FF5750(lbl_832642F4, self->buffer, context + 4);
+    self->buffer = 0;
+    self->owned = 0;
+    if (buffer != 0) {
+        int r = fn_82FF5B50(lbl_832642F4, buffer, self->context ? self->context + 4 : 0);
+        if (r != 1)
+            return r;
     }
-    uVar1 = fn_82FF5B50(lbl_832642F4,param_2,lVar2);
-    if ((int)uVar1 != 1) {
-      return uVar1;
-    }
-  }
-  *(int *)(param_1 + 0x24) = (int)param_2;
-  *(unsigned char *)(param_1 + 0x28) = (param_3 & 1) << 6 | *(unsigned char *)(param_1 + 0x28) & 0xbf;
-  return 1;
+    self->buffer = buffer;
+    self->owned = owned;
+    return 1;
 }
-

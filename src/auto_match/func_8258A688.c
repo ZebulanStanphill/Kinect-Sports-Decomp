@@ -1,81 +1,121 @@
-extern int fn_82522DF8();
-extern int fn_8259A230();
-extern int fn_825E7EE8();
-extern int fn_825E8140();
-extern int fn_825E8288();
-extern int fn_82A1BB18();
-extern int fn_82BFE128();
-extern unsigned int lbl_8218ED2C;
-extern unsigned int lbl_83296E18;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+#define __sync() __emit(0x7C0004AC)
+#define __lwsync() __emit(0x7C2004AC)
+extern void __emit(unsigned int);
 
+typedef struct Obj_8258A688 {
+  char pad0[0x10];
+  int count;
+  char pad1[0x24 - 0x14];
+  int *a;
+  int f28;
+  int f2c;
+  char *tabs;
+} Obj_8258A688;
+extern void fn_825E7EE8(int);
+extern void fn_825E8288(int, int *, void *);
+extern void fn_825E8140(int);
+extern int *fn_82522DF8(int);
+extern void fn_82A1BB18(void);
+extern int fn_8259A230(void);
+extern void fn_82BFE128(int, int *);
+extern int lbl_8218ED2C[];
+extern int lbl_83296E18[];
 
-void fn_8258A688(int param_1)
-
+void fn_8258A688(Obj_8258A688 *o)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  
-  if (*(int *)(param_1 + 0x28) == 0) {
-    fn_825E7EE8(*(unsigned int *)(param_1 + 0xbab8));
+  int i;
+  int off;
+  int elem;
+  int n;
+  int off8;
+  char *t;
+  int *ent;
+  char *flags;
+  unsigned int cnt;
+  int *p;
+  int *msg;
+  int k;
+
+  if (o->f28 == 0) {
+    fn_825E7EE8(*(int *)((char *)o + 0xbab8));
   }
-  fn_825E8288(*(unsigned int *)(param_1 + 0x2c),*(unsigned int *)(param_1 + 0x24),param_1 + 0xb9ec
-                   );
-  iVar7 = *(int *)(param_1 + 0x30);
-  iVar4 = 0;
-  *(unsigned int *)(iVar7 + 4) = 0;
-  iVar5 = 0xc;
-  *(unsigned int *)(iVar7 + 8) = 0;
+  fn_825E8288(o->f2c, o->a, (char *)o + 0xb9ec);
+  t = o->tabs;
+  i = 0;
+  *(int *)(t + 4) = 0;
+  off = 0xc;
+  flags = (char *)o + 0xbaa4;
+  *(int *)(t + 8) = 0;
   do {
-    if (*(int *)(param_1 + 0x10) <= iVar4) break;
-    if (*(int *)(param_1 + 0xbaa4 + iVar5) != 0) {
-      iVar4 = iVar4 + 1;
-      iVar7 = *(int *)((*(int *)(*(int *)(param_1 + 0x24) + 0x40) + 0x22c) * 4 +
-                      *(int *)(param_1 + 0x24));
-      uVar8 = (unsigned __int64)*(unsigned int *)(iVar7 + 0x1a0000);
-      if (0 < (int)*(unsigned int *)(iVar7 + 0x1a0000)) {
-        iVar6 = iVar5 + -8;
+    if (i >= o->count) {
+      break;
+    }
+    if (*(int *)(flags + off) != 0) {
+      i++;
+      elem = ((int *)o->a)[*(int *)((char *)o->a + 0x40) + 0x22c];
+      n = *(int *)(elem + 0x1a0000);
+      if (n > 0) {
+        off8 = off - 8;
+        cnt = n;
         do {
-          iVar1 = *(int *)(param_1 + 0x30);
-          uVar8 = uVar8 - 1;
-          piVar9 = (int *)(*(int *)(iVar5 + iVar1) + *(int *)(iVar6 + iVar1) * 0x18);
-          *piVar9 = iVar7;
-          iVar7 = iVar7 + 0x90;
-          *(unsigned short *)(piVar9 + 1) = 0;
-          piVar9[2] = 0;
-          piVar9[3] = 0;
-          piVar9[4] = 0;
-          piVar9[5] = 0;
-          *(int *)(iVar6 + iVar1) = *(int *)(iVar6 + iVar1) + 1;
-        } while (uVar8 != 0);
+          t = o->tabs;
+          cnt--;
+          ent = (int *)(*(int *)(off + t) + *(int *)(off8 + t) * 0x18);
+          ent[0] = elem;
+          elem += 0x90;
+          *(short *)(ent + 1) = 0;
+          ent[2] = 0;
+          ent[3] = 0;
+          ent[4] = 0;
+          ent[5] = 0;
+          *(int *)(off8 + t) = *(int *)(off8 + t) + 1;
+        } while (cnt != 0);
       }
     }
-    iVar5 = iVar5 + 4;
-  } while (iVar5 < 0x14);
-  sync(0);
-  if (*(int *)(param_1 + 0x28) == 0) {
-    fn_825E8140(*(unsigned int *)(param_1 + 0xbab8));
+    off += 4;
+  } while (off < 0x14);
+  __sync();
+  if (o->f28 == 0) {
+    fn_825E8140(*(int *)((char *)o + 0xbab8));
   }
-  piVar9 = &lbl_8218ED2C;
+  p = lbl_8218ED2C;
   do {
-    iVar7 = *piVar9;
-    puVar2 = (unsigned int *)fn_82522DF8(0x40);
-    *puVar2 = 9;
+    k = *p;
+    msg = fn_82522DF8(0x40);
+    msg[0] = 9;
     fn_82A1BB18();
-    uVar3 = fn_8259A230();
-    puVar2[1] = uVar3;
-    puVar2[2] = iVar7;
-    puVar2[3] = *(unsigned int *)(param_1 + 0xbab8);
-    sync(1);
-    fn_82BFE128((&lbl_83296E18)[iVar7],puVar2);
-    piVar9 = piVar9 + 1;
-  } while ((int)piVar9 < -0x7de712cc);
-  return;
+    msg[1] = fn_8259A230();
+    msg[2] = k;
+    msg[3] = *(int *)((char *)o + 0xbab8);
+    __lwsync();
+    fn_82BFE128(lbl_83296E18[k], msg);
+    p++;
+  } while ((int)p < (int)(lbl_8218ED2C + 2));
 }
-

@@ -1,9 +1,10 @@
-unsigned __int64 fn_8267E620(int param_1)
+typedef struct Range_8267E620 {
+    int pad0;
+    int end;
+    int position;
+} Range_8267E620;
 
+int fn_8267E620(Range_8267E620 *self)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = (unsigned __int64)*(unsigned int *)(param_1 + 4) - (unsigned __int64)*(unsigned int *)(param_1 + 8);
-  return (-uVar1 & ~uVar1 & 0xffffffff) >> 0x1f;
+    return self->end - self->position > 0;
 }
-

@@ -1,82 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Zone_823E8798 {
+    unsigned int map[3];      /* 0x00: std::map, size at 0x08 */
+    char padc[0x3c];
+    void *label;              /* 0x48 */
+} Zone_823E8798;
 
-extern unsigned int fn_822ABA88();
-extern int fn_822ACB68();
-extern void fn_822AF138();
-extern int fn_823D2A18();
-extern int fn_82526C70();
+typedef struct ZoneSet_823E8798 {
+    Zone_823E8798 **zones;    /* 0x00 */
+    char pad4[0xc];
+    int current;              /* 0x10 */
+} ZoneSet_823E8798;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Player_823E8798 {
+    char pad0[0x110];
+    void *state;              /* 0x110 */
+    char pad114[0xd8];
+    int active;               /* 0x1ec */
+} Player_823E8798;
 
-void fn_823E8798(int *param_1,int *param_2,int *param_3,int param_4)
+typedef struct Team_823E8798 {
+    int id;                   /* 0x00 */
+    int players[7];           /* 0x04 */
+} Team_823E8798;
 
+typedef struct Match_823E8798 {
+    Team_823E8798 teams[2];   /* 0x00 */
+    unsigned int captain[2];  /* 0x40 */
+    int servingTeam;          /* 0x48 */
+} Match_823E8798;
+
+typedef struct Slot_823E8798 {
+    char pad0[0x20];
+    int player;               /* 0x20 */
+    char pad24[0xc];
+} Slot_823E8798;
+
+typedef struct ZoneSetList_823E8798 {
+    ZoneSet_823E8798 **items;
+} ZoneSetList_823E8798;
+
+typedef struct ObjectList_823E8798 {
+    void **items;
+} ObjectList_823E8798;
+
+extern void fn_822AF138(void *obj, unsigned int state);
+extern const char *fn_823D2A18(int key);
+extern int fn_82526C70(char *buf, int size, const char *fmt, ...);
+extern void fn_822ACB68(void *label, const char *name);
+extern unsigned int fn_822ABA88(void *map, unsigned int key);
+
+void fn_823E8798(Match_823E8798 *self, ZoneSetList_823E8798 *zoneSets, ObjectList_823E8798 *objects,
+                 Slot_823E8798 *slots)
 {
-  int *piVar1;
-  void *pvVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  int iVar6;
-  int *piVar7;
-  uint uVar8;
-  undefined1 auStack_f0 [136];
-  
-  iVar6 = 0;
-  do {
-    if (iVar6 == 0) {
-      uVar5 = param_1[0x10];
-      piVar7 = param_1;
-    }
-    else {
-      uVar5 = param_1[0x11];
-      piVar7 = param_1 + 8;
-    }
-    piVar1 = *(int **)(*param_2 + iVar6 * 4);
-    fn_822AF138(*(void **)(iVar6 * 4 + *param_3),0xf);
-    iVar3 = fn_823D2A18(*piVar7);
-    fn_82526C70(auStack_f0,0x80,0xffffffff821b6ba4,iVar3);
-    fn_822ACB68(*(void **)(*(int *)(piVar1[4] * 4 + *piVar1) + 0x48),auStack_f0);
-    uVar8 = 0;
-    pvVar2 = *(void **)(piVar1[4] * 4 + *piVar1);
-    if (*(int *)((int)pvVar2 + 8) != 0) {
-      do {
-        piVar7 = piVar7 + 1;
-        uVar4 = fn_822ABA88(pvVar2,uVar8);
-        *(int *)((iVar6 * 7 + uVar8) * 0x30 + param_4 + 0x20) = *piVar7;
-        if (uVar5 == uVar8) {
-          iVar3 = 0x13;
-          if (param_1[0x12] == iVar6) {
-            iVar3 = 0x1f;
-          }
+    char name[0x80];
+    int side;
+    unsigned int j;
+    unsigned int captain;
+    Team_823E8798 *team;
+    ZoneSet_823E8798 *zoneSet;
+    Player_823E8798 *player;
+    int state;
+
+    for (side = 0; side < 2; side++) {
+        if (side == 0) {
+            captain = self->captain[0];
+            team = &self->teams[0];
+        } else {
+            captain = self->captain[1];
+            team = &self->teams[1];
         }
-        else {
-          iVar3 = (-(uint)(*(int *)(uVar4 + 0x1ec) != 0) & 0xfffffff2) + 0x16;
+        zoneSet = zoneSets->items[side];
+        fn_822AF138(objects->items[side], 0xf);
+        fn_82526C70(name, 0x80, "default_zone%sattack", fn_823D2A18(team->id));
+        fn_822ACB68(zoneSet->zones[zoneSet->current]->label, name);
+        for (j = 0; j < zoneSet->zones[zoneSet->current]->map[2]; j++) {
+            player = (Player_823E8798 *)fn_822ABA88(zoneSet->zones[zoneSet->current], j);
+            slots[side * 7 + j].player = team->players[j];
+            if (captain == j) {
+                state = 0x13;
+                if (self->servingTeam == side) {
+                    state = 0x1f;
+                }
+            } else {
+                state = player->active != 0 ? 8 : 0x16;
+            }
+            fn_822AF138(player->state, state);
         }
-        fn_822AF138(*(void **)(uVar4 + 0x110),iVar3);
-        uVar8 = uVar8 + 1;
-        pvVar2 = *(void **)(piVar1[4] * 4 + *piVar1);
-      } while (uVar8 < *(uint *)((int)pvVar2 + 8));
     }
-    iVar6 = iVar6 + 1;
-  } while (iVar6 < 2);
-  return;
 }

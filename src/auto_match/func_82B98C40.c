@@ -1,106 +1,110 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Box_82B98C40 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+    unsigned int front;
+    unsigned int back;
+} Box_82B98C40;
 
-extern int fn_82B8F788();
-extern int fn_82BBECA8();
-extern int fn_82BBEEF0();
-extern int fn_82BBEF70();
-extern int fn_82BBF178();
-extern int fn_82BBF2C0();
-extern int fn_82BBF428();
-extern int fn_82BBFC10();
-extern int fn_82BBFC70();
-extern int fn_82BBFCD0();
-extern int fn_82BBFCE8();
-extern unsigned int lbl_820DC938;
-extern int memcpy();
+typedef struct Desc_82B98C40 {
+    char pad0[0x10];
+    Box_82B98C40 box;      /* 0x10 */
+    char pad28[0x40 - 0x28];
+    unsigned int flags;    /* 0x40 */
+} Desc_82B98C40;
 
-undefined4 * fn_82B98C40(undefined4 *param_1,int param_2)
+typedef void (*BlockFunc_82B98C40)(void);
 
+typedef struct Codec_82B98C40 {
+    const void *vtable;              /* 0x0 */
+    unsigned int format;             /* 0x4 */
+    char pad8[0x3C - 0x8];
+    Box_82B98C40 surfaceBox;         /* 0x3C */
+    char pad54[0x88 - 0x54];
+    unsigned int blockSize;          /* 0x88 */
+    BlockFunc_82B98C40 decodeBlock;  /* 0x8C */
+    BlockFunc_82B98C40 encodeBlock;  /* 0x90 */
+    Box_82B98C40 box;                /* 0x94 */
+    Box_82B98C40 alignedBox;         /* 0xAC */
+    Box_82B98C40 alignedSurfaceBox;  /* 0xC4 */
+    unsigned int blocksWide;         /* 0xDC */
+    unsigned int blocksHigh;         /* 0xE0 */
+    unsigned int depth;              /* 0xE4 */
+    int cachedX;                     /* 0xE8 */
+    int cachedY;                     /* 0xEC */
+    unsigned int cacheF0;            /* 0xF0 */
+    unsigned int cacheF4;            /* 0xF4 */
+    unsigned int cacheF8;            /* 0xF8 */
+    unsigned int flags;              /* 0xFC */
+} Codec_82B98C40;
+
+extern const void *lbl_820DC938[4];
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void fn_82B8F788(Codec_82B98C40 *self, const Desc_82B98C40 *desc, int a, int b);
+extern void fn_82BBECA8(void);
+extern void fn_82BBEEF0(void);
+extern void fn_82BBEF70(void);
+extern void fn_82BBF178(void);
+extern void fn_82BBF2C0(void);
+extern void fn_82BBF428(void);
+extern void fn_82BBFC10(void);
+extern void fn_82BBFC70(void);
+extern void fn_82BBFCD0(void);
+extern void fn_82BBFCE8(void);
+
+Codec_82B98C40 *fn_82B98C40(Codec_82B98C40 *self, const Desc_82B98C40 *desc)
 {
-  uint uVar1;
-  uint uVar2;
-  undefined4 uVar3;
-  code *pcVar4;
-  ulonglong uVar5;
-  code *pcVar6;
-  
-  fn_82B8F788(param_1,param_2,0,1);
-  *param_1 = &lbl_820DC938;
-  uVar5 = (CONCAT44(param_1[1],param_1[1]) & 0xfffffffffffffeff) - 0x1a200052;
-  if (uVar5 == 0) {
-    pcVar6 = fn_82BBF178;
-    pcVar4 = fn_82BBECA8;
-LAB_82b98d10:
-    uVar3 = 8;
-  }
-  else if ((uVar5 & 0xffffffff) == 1) {
-    uVar3 = 0x10;
-    pcVar6 = fn_82BBFCD0;
-    pcVar4 = fn_82BBFC10;
-  }
-  else {
-    if ((uVar5 & 0xffffffff) != 2) {
-      if ((uVar5 & 0xffffffff) == 0x28) {
-        pcVar6 = fn_82BBF2C0;
-        pcVar4 = fn_82BBEEF0;
-      }
-      else {
-        if ((uVar5 & 0xffffffff) != 0x29) goto LAB_82b98d20;
-        pcVar6 = fn_82BBF428;
-        pcVar4 = fn_82BBEF70;
-      }
-      goto LAB_82b98d10;
+    fn_82B8F788(self, desc, 0, 1);
+    self->vtable = lbl_820DC938;
+    switch (self->format & ~0x100) {
+    case 0x1A200052:
+        self->blockSize = 8;
+        self->encodeBlock = fn_82BBF178;
+        self->decodeBlock = fn_82BBECA8;
+        break;
+    case 0x1A200053:
+        self->blockSize = 16;
+        self->encodeBlock = fn_82BBFCD0;
+        self->decodeBlock = fn_82BBFC10;
+        break;
+    case 0x1A200054:
+        self->blockSize = 16;
+        self->encodeBlock = fn_82BBFCE8;
+        self->decodeBlock = fn_82BBFC70;
+        break;
+    case 0x1A20007A:
+        self->blockSize = 8;
+        self->encodeBlock = fn_82BBF2C0;
+        self->decodeBlock = fn_82BBEEF0;
+        break;
+    case 0x1A20007B:
+        self->blockSize = 8;
+        self->encodeBlock = fn_82BBF428;
+        self->decodeBlock = fn_82BBEF70;
+        break;
     }
-    uVar3 = 0x10;
-    pcVar6 = fn_82BBFCE8;
-    pcVar4 = fn_82BBFC70;
-  }
-  param_1[0x22] = uVar3;
-  param_1[0x24] = pcVar6;
-  param_1[0x23] = pcVar4;
-LAB_82b98d20:
-  memcpy(param_1 + 0x25,param_2 + 0x10,0x18);
-  param_1[0x3a] = 0xffffffff;
-  param_1[0x3b] = 0xffffffff;
-  uVar1 = param_1[0x12] + 3 & 0xfffffffc;
-  param_1[0x31] = param_1[0xf] & 0xfffffffc;
-  uVar2 = param_1[0x11] + 3 & 0xfffffffc;
-  param_1[0x3c] = 0;
-  param_1[0x3d] = 0;
-  param_1[0x3e] = 0;
-  param_1[0x34] = uVar1;
-  param_1[0x33] = uVar2;
-  param_1[0x32] = param_1[0x10] & 0xfffffffc;
-  param_1[0x37] = uVar2 - (param_1[0xf] & 0xfffffffc) >> 2;
-  param_1[0x38] = uVar1 - (param_1[0x10] & 0xfffffffc) >> 2;
-  param_1[0x35] = param_1[0x13];
-  param_1[0x39] = param_1[0x14] - param_1[0x13];
-  param_1[0x36] = param_1[0x14];
-  param_1[0x2d] = param_1[0x27] + 3 & 0xfffffffc;
-  param_1[0x2b] = param_1[0x25] & 0xfffffffc;
-  param_1[0x2c] = param_1[0x26] & 0xfffffffc;
-  param_1[0x2f] = param_1[0x29];
-  param_1[0x2e] = param_1[0x28] + 3 & 0xfffffffc;
-  param_1[0x30] = param_1[0x2a];
-  param_1[0x3f] = *(undefined4 *)(param_2 + 0x40);
-  return param_1;
+    memcpy(&self->box, &desc->box, sizeof(Box_82B98C40));
+    self->cachedX = -1;
+    self->cachedY = -1;
+    self->cacheF0 = 0;
+    self->cacheF4 = 0;
+    self->cacheF8 = 0;
+    self->alignedSurfaceBox.left = self->surfaceBox.left & ~3;
+    self->alignedSurfaceBox.top = self->surfaceBox.top & ~3;
+    self->alignedSurfaceBox.right = (self->surfaceBox.right + 3) & ~3;
+    self->alignedSurfaceBox.bottom = (self->surfaceBox.bottom + 3) & ~3;
+    self->blocksWide = (self->alignedSurfaceBox.right - self->alignedSurfaceBox.left) >> 2;
+    self->blocksHigh = (self->alignedSurfaceBox.bottom - self->alignedSurfaceBox.top) >> 2;
+    self->alignedSurfaceBox.front = self->surfaceBox.front;
+    self->alignedSurfaceBox.back = self->surfaceBox.back;
+    self->depth = self->alignedSurfaceBox.back - self->alignedSurfaceBox.front;
+    self->alignedBox.left = self->box.left & ~3;
+    self->alignedBox.top = self->box.top & ~3;
+    self->alignedBox.right = (self->box.right + 3) & ~3;
+    self->alignedBox.bottom = (self->box.bottom + 3) & ~3;
+    self->alignedBox.front = self->box.front;
+    self->alignedBox.back = self->box.back;
+    self->flags = desc->flags;
+    return self;
 }

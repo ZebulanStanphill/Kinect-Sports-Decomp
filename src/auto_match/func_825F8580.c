@@ -1,28 +1,18 @@
-extern int fn_82536008();
-extern int fn_82536288();
-extern int fn_825F84F0();
-extern int fn_825F8A48();
-
-
-unsigned __int64 fn_825F8580(int param_1,int param_2)
-
-{
-  unsigned char uVar1;
-  unsigned char uVar2;
-  int iVar3;
-  int iVar4;
-  
-  iVar4 = *(int *)(*(int *)(param_2 + 0x18) * 4 + param_2 + -4) * 0x2c + param_1;
-  uVar1 = *(unsigned char *)(iVar4 + 0x2a);
-  uVar2 = *(unsigned char *)(iVar4 + 0x2b);
-  fn_82536008(*(unsigned int *)(iVar4 + 8));
-  fn_82536288(iVar4 + 8);
-  iVar3 = (*(int *)(param_2 + 0x18) + -1) * 4;
-  iVar4 = *(int *)(iVar3 + param_2);
-  *(unsigned int *)(iVar3 + param_2) = 0xffffffff;
-  *(int *)(param_2 + 0x18) = *(int *)(param_2 + 0x18) + -1;
-  fn_825F84F0(iVar4 * 0x2c + param_1 + 4);
-  fn_825F8A48(param_1,uVar1,uVar2);
-  return 0xffffffffffffffff;
+typedef struct { int f0; int f4; char pad[0x1e]; unsigned char b26, b27; int pad2; } Entry_825F8580;
+typedef struct { int pad; Entry_825F8580 e[1]; } Pool_825F8580;
+typedef struct { int idx[6]; int count; } Stack_825F8580;
+extern void fn_82536008(int); extern void fn_82536288(void *); extern void fn_825F84F0(void *); extern void fn_825F8A48(void *, unsigned char, unsigned char);
+int fn_825F8580(Pool_825F8580 *o, Stack_825F8580 *s) {
+  Entry_825F8580 *e = &o->e[s->idx[s->count - 1]];
+  unsigned char a = e->b26, b = e->b27;
+  int n, i;
+  fn_82536008(e->f4);
+  fn_82536288(&e->f4);
+  n = s->count - 1;
+  i = s->idx[n];
+  s->idx[n] = -1;
+  s->count = s->count - 1;
+  fn_825F84F0(&o->e[i]);
+  fn_825F8A48(o, a, b);
+  return -1;
 }
-

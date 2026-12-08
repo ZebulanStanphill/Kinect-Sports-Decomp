@@ -1,77 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+/* hkpMoppBvTreeShape::castRay: raises the shape-key level of the output, builds a temporary
+   hkpMoppCode on the (16-byte realigned) stack from the shape's code info copy and MOPP data,
+   runs the long-ray MOPP query (fn_82DCC2C0) on a stack virtual machine, then lowers the level
+   again and clears the key when the ray hit. Wrapped in the "TtrcMopp" timer scope. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int KeTlsGetValue();
-extern int fn_82DCC2C0();
-extern unsigned int lbl_8323B4A0[];
+unsigned __int64 __mftb(void);
 
-void fn_82D4BCB0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct ProfTls_82D4BCB0 {
+    int unk0;
+    void **cur;
+    int unk8;
+    void **end;
+} ProfTls_82D4BCB0;
+
+typedef struct MoppCode_82D4BCB0 {
+    char header[0x10];
+    __vector4 offset;               /* 0x10 m_info.m_offset */
+    const unsigned char *data;      /* 0x20 m_data */
+    int size;                       /* 0x24 */
+    int capacity;                   /* 0x28 */
+    int pad2c;
+} MoppCode_82D4BCB0;
+
+typedef struct Shape_82D4BCB0 {
+    char pad0[0x18];
+    const unsigned char *moppData;  /* 0x18 */
+    int moppDataSize;               /* 0x1c */
+    __vector4 codeInfoCopy;         /* 0x20 */
+    char pad30[4];
+    char *childShape;               /* 0x34 */
+} Shape_82D4BCB0;
+
+typedef struct RayOutput_82D4BCB0 {
+    char pad0[0x20];
+    unsigned int shapeKeys[8];      /* 0x20 */
+    int shapeKeyIndex;              /* 0x40 */
+} RayOutput_82D4BCB0;
+
+typedef struct VirtualMachine_82D4BCB0 {
+    char pad0[0x40];
+    int unk40;
+    int unk44;
+    char pad48[0x28];
+} VirtualMachine_82D4BCB0;
+
+extern unsigned int lbl_8323B4A0;
+void *KeTlsGetValue(unsigned int index);
+extern void fn_82DCC2C0(unsigned char *result, VirtualMachine_82D4BCB0 *vm, const void *container,
+                        const MoppCode_82D4BCB0 *code, const void *input, RayOutput_82D4BCB0 *output);
+
+static __forceinline void Timer(const char *name)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0;
+    ProfTls_82D4BCB0 *t = (ProfTls_82D4BCB0 *)KeTlsGetValue(lbl_8323B4A0);
+    void **p = t->cur;
+    if (p < t->end) {
+        p[0] = (void *)name;
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
+}
 
-    r26 = (unsigned int)&lbl_8323B4A0;
-    r29 = r3;
-    r30 = r4;
-    r27 = r5;
-    r31 = r6;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D4BD04;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D4BD04:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r10 = ((unsigned int)stack) + (207);
-    r9 = 32;
-    r8 = r11 + (1);
-    r6 = (r10 & 0xFFFFFFF0u);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r8);
-    r7 = 16;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r28 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    v0 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r28);
-    *(__vector4 *)(((const char *)(r6) + (16))) = v0;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r6) + (36))) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r6) + (40))) = (unsigned int)(r5);
-    r5 = r11 + (16);
-    *(unsigned int *)(((char *)(r6) + (32))) = (unsigned int)(r4);
-    if (((r11) != (0))) goto L_82D4BD5C;
-    r5 = r28;
-L_82D4BD5C:
-    r8 = r31;
-    r7 = r27;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r29;
-    r3 = (unsigned int)fn_82DCC2C0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned char *)((r29)));
-    if (((r10) == (0))) goto L_82D4BD94;
-    r11 = r11 + (8);
-    r10 = (r11 << 2);
-    *(unsigned int *)(((const char *)(r10) + (int)(r31))) = (unsigned int)(r28);
-L_82D4BD94:
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r10 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r9))) goto L_82D4BDCC;
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    r5 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
-L_82D4BDCC:
-    r3 = r29;
-    return;
+unsigned char *fn_82D4BCB0(unsigned char *result, const Shape_82D4BCB0 *self, const void *input,
+                           RayOutput_82D4BCB0 *output)
+{
+    char buffer[0x40];
+    MoppCode_82D4BCB0 *code;
+    VirtualMachine_82D4BCB0 vm;
+
+    Timer("TtrcMopp");
+    code = (MoppCode_82D4BCB0 *)(((unsigned int)buffer + 15) & ~15);
+
+    code->data = self->moppData;
+    output->shapeKeyIndex++;
+    code->size = self->moppDataSize;
+    code->offset = self->codeInfoCopy;
+    code->capacity = self->moppDataSize;
+    vm.unk40 = 0;
+    vm.unk44 = 0;
+
+    fn_82DCC2C0(result, &vm, self->childShape ? self->childShape + 0x10 : 0, code, input, output);
+
+    output->shapeKeyIndex--;
+    if (*result)
+        output->shapeKeys[output->shapeKeyIndex] = 0;
+
+    Timer("Et");
+    return result;
 }

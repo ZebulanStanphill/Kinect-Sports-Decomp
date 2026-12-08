@@ -1,43 +1,35 @@
-void fn_826EBBE0(unsigned int *param_1,unsigned int *param_2)
-
+void fn_826EBBE0(float *dest, const float *source)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  __int64 lVar7;
-  
-  *param_1 = *param_2;
-  puVar6 = param_1 + 7;
-  lVar7 = 9;
-  puVar4 = param_2 + -8;
-  puVar5 = param_2;
-  do {
-    uVar1 = puVar5[4];
-    uVar2 = puVar5[3];
-    uVar3 = puVar5[2];
-    puVar4 = puVar4 + 9;
-    puVar6[-6] = *puVar4;
-    puVar6[-5] = uVar3;
-    puVar6[-4] = uVar2;
-    puVar6[-3] = uVar1;
-    uVar1 = puVar5[8];
-    uVar3 = *(unsigned int *)(((int)param_2 - (int)param_1) + (int)puVar6);
-    uVar2 = puVar5[6];
-    puVar6[-2] = puVar5[5];
-    puVar6[-1] = uVar2;
-    *puVar6 = uVar3;
-    puVar6[1] = uVar1;
-    puVar5 = puVar5 + 9;
-    puVar6[2] = *puVar5;
-    puVar6 = puVar6 + 9;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  param_1[0x52] = param_2[0x52];
-  param_1[0x53] = param_2[0x53];
-  param_1[0x54] = param_2[0x54];
-  return;
+    float *out;
+    const float *first;
+    const float *in;
+    int count;
+    dest[0] = source[0];
+    out = dest + 7;
+    count = 9;
+    first = source - 8;
+    in = source;
+    do {
+        float fourth = in[4];
+        float third = in[3];
+        float second = in[2];
+        first += 9;
+        out[-6] = *first;
+        out[-5] = second;
+        out[-4] = third;
+        out[-3] = fourth;
+        fourth = in[8];
+        third = *(const float *)((const char *)out + ((const char *)source - (char *)dest));
+        second = in[6];
+        out[-2] = in[5];
+        out[-1] = second;
+        out[0] = third;
+        out[1] = fourth;
+        in += 9;
+        *(unsigned int *)(out + 2) = *(const unsigned int *)in;
+        out += 9;
+    } while (--count != 0);
+    ((unsigned int *)dest)[82] = ((const unsigned int *)source)[82];
+    ((unsigned int *)dest)[83] = ((const unsigned int *)source)[83];
+    ((unsigned int *)dest)[84] = ((const unsigned int *)source)[84];
 }
-

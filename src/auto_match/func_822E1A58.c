@@ -1,91 +1,143 @@
-extern float fRam831cd458;
-extern float fRam831cd45c;
-extern int fn_822AA770();
-extern int fn_822AA7E0();
-extern int fn_822CF300();
-extern int fn_822CFA38();
-extern int fn_822D14B8();
-extern int fn_822E2D18();
-extern int fn_822E2E30();
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831DCD58;
+typedef struct Flags_822E1A58 {
+    char pad0[0x1d4];
+    unsigned char active1d4;
+    char pad1d5[0x254 - 0x1d5];
+    unsigned char active254;
+} Flags_822E1A58;
+
+typedef struct Entry_822E1A58 {
+    char pad0[0x10];
+    int isHome;
+} Entry_822E1A58;
+
+typedef struct Table_822E1A58 {
+    Entry_822E1A58 **entries;
+    char pad4[0xc];
+    int current;
+} Table_822E1A58;
+
+typedef struct Game_822E1A58 {
+    char pad0[0x1c];
+    Table_822E1A58 *table;
+    char pad20[4];
+    int state24;
+    char pad28[0x118 - 0x28];
+    Flags_822E1A58 *flags;
+    char pad11c[0x270 - 0x11c];
+    int f270;
+    char pad274[0x2e0 - 0x274];
+    int mode;
+} Game_822E1A58;
+
+typedef struct Sides_822E1A58 {
+    void **pair;
+} Sides_822E1A58;
+
+typedef struct Players_822E1A58 {
+    char pad0[8];
+    Sides_822E1A58 *sides;
+} Players_822E1A58;
+
+typedef struct Result_822E1A58 {
+    char pad0[0x28];
+    int value;
+} Result_822E1A58;
+
+typedef struct Self_822E1A58 {
+    char pad0[0x10];
+    Players_822E1A58 *players;
+    Game_822E1A58 *game;
+    char pad18[0x2c - 0x18];
+    float delay;
+    int kind;
+    char pad34[4];
+    int f38;
+    char pad3c[4];
+    float f40;
+    int value;
+    int f48;
+    char pad4c[0x54 - 0x4c];
+    float f54;
+    char sub58[4];
+} Self_822E1A58;
+
 extern unsigned int lbl_83265A28;
+extern float lbl_831CD458[];
+extern float lbl_821CA45C[];
+extern int lbl_831DCD58[];
+extern void fn_822E2D18(Self_822E1A58 *self, int arg);
+extern int fn_822CFA38(Game_822E1A58 *game, int arg);
+extern unsigned int fn_822AA7E0(void *player);
+extern Result_822E1A58 *fn_822AA770(void *player);
+extern Result_822E1A58 *fn_822D14B8(Self_822E1A58 *self);
+extern void fn_822CF300(Game_822E1A58 *game, int arg);
+extern void fn_822E2E30(void *sub);
 
-
-void fn_822E1A58(int param_1)
-
+static __forceinline float RandRange_822E1A58(float lo, float hi)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  double dVar9;
-  
-  fVar5 = fRam831cd458;
-  fVar4 = lbl_821CA460;
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  uVar8 = lbl_83265A28 & 0x7fffff;
-  fVar3 = fRam831cd45c - fRam831cd458;
-  *(unsigned int *)(param_1 + 0x38) = 0xffffffff;
-  *(float *)(param_1 + 0x2c) = fVar3 * ((float)(uVar8 | 0x3f800000) - fVar4) + fVar5;
-  fn_822E2D18(param_1,1);
-  iVar6 = *(int *)(*(int *)(param_1 + 0x14) + 0x118);
-  *(unsigned char *)(iVar6 + 0x1d4) = 0;
-  *(unsigned char *)(iVar6 + 0x254) = 0;
-  iVar6 = *(int *)(*(int *)(param_1 + 0x14) + 0x2e0);
-  if ((0x17 < iVar6) || (*(int *)(&lbl_831DCD58 + iVar6 * 4) != 0)) {
-    iVar6 = fn_822CFA38(*(int *)(param_1 + 0x14),6);
-    if (iVar6 == 0) {
-      uVar7 = fn_822CFA38(*(unsigned int *)(param_1 + 0x14),5);
-      iVar6 = ((unsigned int)LZCOUNT(uVar7) >> 5) + 1;
-    }
-    else {
-      iVar6 = 0;
-    }
-  }
-  *(int *)(param_1 + 0x30) = iVar6;
-  if (iVar6 == 0) {
-    piVar1 = *(int **)(*(int *)(param_1 + 0x14) + 0x1c);
-    puVar2 = (unsigned int *)**(int **)(*(int *)(param_1 + 0x10) + 8);
-    if (*(int *)(*(int *)(piVar1[4] * 4 + *piVar1) + 0x10) == 0) {
-      uVar7 = puVar2[1];
-    }
-    else {
-      uVar7 = *puVar2;
-    }
-    iVar6 = fn_822AA7E0(uVar7);
-    if (iVar6 != 1) {
-      if (iVar6 == 2) {
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        uVar8 = (-lbl_83265A28 & ~lbl_83265A28) >> 0x1f;
-        goto LAB_822e1bbc;
-      }
-      goto LAB_822e1bb0;
-    }
-    iVar6 = fn_822AA770(uVar7);
-    if (iVar6 == 0) goto LAB_822e1bb0;
-  }
-  else {
-LAB_822e1bb0:
-    iVar6 = fn_822D14B8(param_1);
-  }
-  uVar8 = *(unsigned int *)(iVar6 + 0x28);
-LAB_822e1bbc:
-  *(unsigned int *)(param_1 + 0x44) = uVar8;
-  *(unsigned int *)(param_1 + 0x48) = 1;
-  dVar9 = (double)ltcg_pool_0_0f;
-  *(float *)(param_1 + 0x54) = ltcg_pool_0_0f;
-  *(unsigned int *)(*(int *)(param_1 + 0x14) + 0x270) = 0;
-  if (*(int *)(*(int *)(param_1 + 0x14) + 0x24) == 0) {
-    fn_822CF300(*(int *)(param_1 + 0x14),5);
-  }
-  fn_822E2E30(param_1 + 0x58);
-  *(float *)(param_1 + 0x40) = (float)dVar9;
-  return;
+    union {
+        unsigned int u;
+        float f;
+    } cv;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    cv.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return (hi - lo) * (cv.f - lbl_821CA45C[1]) + lo;
 }
 
+void fn_822E1A58(Self_822E1A58 *self)
+{
+    int kind;
+    unsigned int type;
+    void *player;
+    Result_822E1A58 *result;
+    Table_822E1A58 *table;
+    void **pair;
+    int value;
+    Flags_822E1A58 *flags;
+
+    self->delay = RandRange_822E1A58(lbl_831CD458[0], lbl_831CD458[1]);
+    self->f38 = -1;
+    fn_822E2D18(self, 1);
+    flags = self->game->flags;
+    flags->active1d4 = 0;
+    flags->active254 = 0;
+    kind = self->game->mode;
+    if (kind >= 0x18 || lbl_831DCD58[kind] != 0) {
+        if (fn_822CFA38(self->game, 6) != 0)
+            kind = 0;
+        else
+            kind = (fn_822CFA38(self->game, 5) == 0) + 1;
+    }
+    self->kind = kind;
+    if (kind == 0) {
+        table = self->game->table;
+        pair = self->players->sides->pair;
+        if (table->entries[table->current]->isHome == 0)
+            player = pair[1];
+        else
+            player = pair[0];
+        type = fn_822AA7E0(player);
+        if (type == 1) {
+            result = fn_822AA770(player);
+            if (result != 0)
+                goto have_result;
+        } else if (type == 2) {
+            lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+            value = (int)lbl_83265A28 > 0;
+            goto store;
+        }
+    }
+    result = fn_822D14B8(self);
+have_result:
+    value = result->value;
+store:
+    self->value = value;
+    self->f48 = 1;
+    self->f54 = 0.0f;
+    self->game->f270 = 0;
+    if (self->game->state24 == 0)
+        fn_822CF300(self->game, 5);
+    fn_822E2E30(self->sub58);
+    self->f40 = 0.0f;
+}

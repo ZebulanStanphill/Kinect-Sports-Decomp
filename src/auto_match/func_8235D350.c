@@ -1,82 +1,75 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Spot_8235D350 {
+    char name[0x40];  /* 0x00 */
+    int type;         /* 0x40 */
+    int away;         /* 0x44 */
+    int home;         /* 0x48 */
+} Spot_8235D350;
 
-extern void fn_8257A9F0();
-extern void fn_8265CA20();
-extern unsigned int lbl_82196582;
+typedef struct Game_8235D350 {
+    char pad0[0x1ba4];
+    Spot_8235D350 *spots;    /* 0x1ba4 */
+    unsigned int spotCount;  /* 0x1ba8 */
+} Game_8235D350;
+
+typedef struct Indices_8235D350 {
+    unsigned int *first;
+    unsigned int *last;
+    unsigned int *end;
+    char allocator[4];
+} Indices_8235D350;
+
 extern unsigned int lbl_83265A28;
+extern void fn_8257A9F0(Indices_8235D350 *indices, const unsigned int *value);
+extern void fn_8265CA20(void *block);
 
-/* WARNING: Inlined function: __savegprlr_26 */
-
-byte * fn_8235D350(int param_1,int param_2,int param_3,int param_4,int param_5)
-
+static __forceinline int RandomIndex_8235D350(int size)
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  byte *pbVar5;
-  undefined8 uStack_60;
-  int iStack_50;
-  int iStack_4c;
-  undefined4 uStack_48;
-  
-  uVar1 = *(uint *)(param_1 + 0x1ba8);
-  uVar4 = 0;
-  iVar2 = *(int *)(param_1 + 0x1ba4);
-  iStack_4c = 0;
-  uStack_48 = 0;
-  iStack_50 = 0;
-  uStack_60 = (ulonglong)(*((unsigned int *)(&(uStack_60)) + 1));
-  if (uVar1 != 0) {
-    do {
-      iVar3 = uVar4 * 0x4c + iVar2;
-      if ((*(int *)(iVar3 + 0x40) == param_2) &&
-         (((param_3 == 0 && (*(int *)(iVar3 + 0x48) != 0)) ||
-          ((param_3 == 1 && (*(int *)(iVar3 + 0x44) != 0)))))) {
-        fn_8257A9F0(&iStack_50,&uStack_60);
-        uVar4 = (*((unsigned int *)(&(uStack_60)) + 0));
-      }
-      uVar4 = uVar4 + 1;
-      uStack_60 = CONCAT44(uVar4,(*((unsigned int *)(&(uStack_60)) + 1)));
-    } while (uVar4 < uVar1);
-  }
-  iVar3 = iStack_4c - iStack_50 >> 2;
-  if (iVar3 == 0) {
-    if (iStack_50 != 0) {
-      fn_8265CA20(iStack_50);
+    union {
+        unsigned int u;
+        float f;
+    } random;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    random.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return (int)((random.f - 1.0f) * (float)size);
+}
+
+/* Picks a spot of the given type for one side: the given one, or a random one. Returns its name. */
+const char *fn_8235D350(Game_8235D350 *game, int type, int side, int useIndex, int index)
+{
+    unsigned int count = game->spotCount;
+    Spot_8235D350 *spots = game->spots;
+    Indices_8235D350 matches;
+    int size;
+    const char *name;
+    matches.last = 0;
+    matches.end = 0;
+    matches.first = 0;
+    {
+        unsigned int i;
+
+        for (i = 0; i < count; i++) {
+            Spot_8235D350 *spot = &spots[i];
+
+            if (spot->type == type && ((side == 0 && spot->home != 0) || (side == 1 && spot->away != 0))) {
+                fn_8257A9F0(&matches, &i);
+            }
+        }
     }
-    pbVar5 = &lbl_82196582;
-  }
-  else {
-    if (param_4 == 0) {
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      param_5 = (int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) * (float)(longlong)iVar3
-                     );
-      uStack_60 = (ulonglong)param_5;
+    size = matches.last - matches.first;
+    if (size == 0) {
+        if (matches.first != 0) {
+            fn_8265CA20(matches.first);
+        }
+        return "";
     }
-    pbVar5 = (byte *)(*(int *)(param_5 * 4 + iStack_50) * 0x4c + iVar2);
-    if (iStack_50 != 0) {
-      fn_8265CA20(iStack_50);
+    if (useIndex != 0) {
+        name = spots[matches.first[index]].name;
+    } else {
+        name = spots[matches.first[RandomIndex_8235D350(size)]].name;
     }
-  }
-  return pbVar5;
+    if (matches.first != 0) {
+        fn_8265CA20(matches.first);
+    }
+    return name;
 }

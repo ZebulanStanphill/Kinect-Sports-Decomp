@@ -1,123 +1,118 @@
-extern int fn_82D11CD0();
-extern int fn_82D11E18();
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Link_82D13560 Link_82D13560;
+struct Link_82D13560 { Link_82D13560 *prev; Link_82D13560 *next; };
+typedef struct { Link_82D13560 link; char pad[0x28]; int rc; } Vert_82D13560;
+typedef struct {
+  Link_82D13560 link;     /* 0 */
+  Vert_82D13560 *v[3];    /* 8 */
+  unsigned nb[3];         /* 0x14 */
+  int n20, n24, n28, p2c;
+  __int64 d;              /* 0x30 */
+  char pad38[8];
+  int stamp;              /* 0x40 */
+} Tri_82D13560;
+typedef struct { unsigned ptr; unsigned tag; } Edge_82D13560;
+typedef struct { Tri_82D13560 *tri; unsigned idx; } Ref_82D13560;
+typedef struct { char pad[0x20]; int n20, n24, n28; } Pl_82D13560;
+typedef struct { char pad[0xc]; Link_82D13560 *tail; int count; } List_82D13560;
+typedef struct {
+  char pad0[0x18];
+  List_82D13560 vlist;      /* 0x18 */
+  char pad2c[4];
+  List_82D13560 tlist;      /* 0x30 */
+  char pad44[0x168];
+  int stamp;                /* 0x1ac */
+} Self_82D13560;
+extern void fn_82D11CD0(List_82D13560 *, Vert_82D13560 *);
+extern void fn_82D11E18(List_82D13560 *, Tri_82D13560 *);
 
-
-void fn_82D13560(int param_1,int param_2,int *param_3,int *param_4)
-
+static __forceinline void Unlink(List_82D13560 *l, Link_82D13560 *n)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  __int64 lVar5;
-  int *piVar6;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  struct { unsigned int first; unsigned int second; } stack_pair_40;
-
-  
-  iVar4 = *param_3;
-  if ((iVar4 != 0) && (*(int *)(iVar4 + 0x40) != *(int *)(param_1 + 0x1ac))) {
-    *(int *)(iVar4 + 0x40) = *(int *)(param_1 + 0x1ac);
-    iVar4 = *param_3;
-    if ((__int64)*(int *)(iVar4 + 0x28) * (__int64)*(int *)(param_2 + 0x28) +
-        (__int64)*(int *)(iVar4 + 0x24) * (__int64)*(int *)(param_2 + 0x24) +
-        (__int64)*(int *)(param_2 + 0x20) * (__int64)*(int *)(iVar4 + 0x20) +
-        *(__int64 *)(iVar4 + 0x30) < 0) {
-      *param_4 = *param_3;
-      param_4[1] = param_3[1];
-    }
-    else {
-      uStack_50 = *(unsigned int *)((param_3[1] + 5) * 4 + iVar4);
-      uStack_4c = uStack_50 & 3;
-      uStack_50 = uStack_50 & 0xfffffffc;
-      fn_82D13560(param_1,param_2,&uStack_50,param_4);
-      uStack_48 = *(unsigned int *)(((-(unsigned int)(param_3[1] != 2) & param_3[1] + 1U) + 5) * 4 + *param_3);
-      uStack_44 = uStack_48 & 3;
-      uStack_48 = uStack_48 & 0xfffffffc;
-      fn_82D13560(param_1,param_2,&uStack_48,param_4);
-      if (param_3[1] == 0) {
-        iVar4 = 2;
-      }
-      else {
-        iVar4 = param_3[1] + -1;
-      }
-      stack_pair_40.first = *(unsigned int *)((iVar4 + 5) * 4 + *param_3);
-      stack_pair_40.second = stack_pair_40.first & 3;
-      stack_pair_40.first = stack_pair_40.first & 0xfffffffc;
-      fn_82D13560(param_1,param_2,&stack_pair_40.first,param_4);
-      uVar3 = *(unsigned int *)((param_3[1] + 5) * 4 + *param_3);
-      if ((uVar3 & 0xfffffffc) != 0) {
-        *(unsigned int *)(((uVar3 & 3) + 5) * 4 + (uVar3 & 0xfffffffc)) = 0;
-      }
-      *(unsigned int *)((param_3[1] + 5) * 4 + *param_3) = 0;
-      iVar4 = *param_3;
-      iVar1 = ((-(unsigned int)(param_3[1] != 2) & param_3[1] + 1U) + 5) * 4;
-      uVar3 = *(unsigned int *)(iVar1 + iVar4);
-      if ((uVar3 & 0xfffffffc) != 0) {
-        *(unsigned int *)(((uVar3 & 3) + 5) * 4 + (uVar3 & 0xfffffffc)) = 0;
-      }
-      *(unsigned int *)(iVar1 + iVar4) = 0;
-      if (param_3[1] == 0) {
-        iVar4 = 2;
-      }
-      else {
-        iVar4 = param_3[1] + -1;
-      }
-      iVar1 = *param_3;
-      iVar4 = (iVar4 + 5) * 4;
-      uVar3 = *(unsigned int *)(iVar4 + iVar1);
-      if ((uVar3 & 0xfffffffc) != 0) {
-        *(unsigned int *)(((uVar3 & 3) + 5) * 4 + (uVar3 & 0xfffffffc)) = 0;
-      }
-      *(unsigned int *)(iVar4 + iVar1) = 0;
-      lVar5 = 3;
-      param_3 = (int *)*param_3;
-      piVar6 = param_3 + 2;
-      do {
-        *(int *)(*piVar6 + 0x30) = *(int *)(*piVar6 + 0x30) + -1;
-        piVar2 = (int *)*piVar6;
-        if (piVar2[0xc] == 0) {
-          iVar4 = *piVar2;
-          piVar2 = (int *)piVar2[1];
-          if (iVar4 != 0) {
-            *(int **)(iVar4 + 4) = piVar2;
-          }
-          if (piVar2 == (int *)0x0) {
-            *(int *)(param_1 + 0x24) = iVar4;
-          }
-          else {
-            *piVar2 = iVar4;
-          }
-          *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + -1;
-          fn_82D11CD0();
-        }
-        lVar5 = lVar5 + -1;
-        piVar6 = piVar6 + 1;
-      } while (lVar5 != 0);
-      iVar4 = *param_3;
-      piVar6 = (int *)param_3[1];
-      if (iVar4 != 0) {
-        *(int **)(iVar4 + 4) = piVar6;
-      }
-      if (piVar6 == (int *)0x0) {
-        *(int *)(param_1 + 0x3c) = iVar4;
-      }
-      else {
-        *piVar6 = iVar4;
-      }
-      *(int *)(param_1 + 0x40) = *(int *)(param_1 + 0x40) + -1;
-      fn_82D11E18(param_1 + 0x30,param_3);
-    }
+  Link_82D13560 *p = n->prev;
+  Link_82D13560 *nx = n->next;
+  if (p != 0) {
+    p->next = nx;
   }
-  return;
+  if (nx != 0) {
+    nx->prev = p;
+  } else {
+    l->tail = p;
+  }
+  l->count--;
 }
 
+static __forceinline unsigned nextIdx(unsigned i)
+{
+  return i != 2 ? i + 1 : 0;
+}
+
+static __forceinline void Clear(Tri_82D13560 *t, unsigned i)
+{
+  unsigned u = t->nb[i];
+  if ((u & ~3u) != 0) {
+    ((Tri_82D13560 *)(u & ~3u))->nb[u & 3] = 0;
+  }
+  t->nb[i] = 0;
+}
+
+void fn_82D13560(Self_82D13560 *self, Pl_82D13560 *pl, Ref_82D13560 *h, Ref_82D13560 *out)
+{
+  Tri_82D13560 *t = h->tri;
+  Edge_82D13560 e0, e1, e2;
+  unsigned s;
+  unsigned nx, pv;
+  Tri_82D13560 *tri;
+  Vert_82D13560 **pvx;
+  int k;
+  if ((int)t != 0 && t->stamp != self->stamp) {
+    t->stamp = self->stamp;
+    t = h->tri;
+    if ((__int64)t->n28 * pl->n28 + (__int64)t->n24 * pl->n24 + (__int64)pl->n20 * t->n20 + t->d >= 0) {
+      s = h->tri->nb[h->idx];
+      e0.tag = s & 3;
+      e0.ptr = s & ~3u;
+      fn_82D13560(self, pl, (Ref_82D13560 *)&e0, out);
+      s = h->tri->nb[nextIdx(h->idx)];
+      e1.tag = s & 3;
+      e1.ptr = s & ~3u;
+      fn_82D13560(self, pl, (Ref_82D13560 *)&e1, out);
+      if (h->idx == 0) {
+        pv = 2;
+      } else {
+        pv = h->idx - 1;
+      }
+      s = h->tri->nb[pv];
+      e2.tag = s & 3;
+      e2.ptr = s & ~3u;
+      fn_82D13560(self, pl, (Ref_82D13560 *)&e2, out);
+      s = h->tri->nb[h->idx];
+      if ((s & ~3u) != 0) {
+        ((Tri_82D13560 *)(s & ~3u))->nb[s & 3] = 0;
+      }
+      h->tri->nb[h->idx] = 0;
+      Clear(h->tri, nextIdx(h->idx));
+      if (h->idx == 0) {
+        pv = 2;
+      } else {
+        pv = h->idx - 1;
+      }
+      Clear(h->tri, pv);
+      k = 3;
+      tri = h->tri;
+      pvx = &tri->v[0];
+      do {
+        (*pvx)->rc--;
+        if ((*pvx)->rc == 0) {
+          Unlink(&self->vlist, &(*pvx)->link);
+          fn_82D11CD0(&self->vlist, *pvx);
+        }
+        k--;
+        pvx++;
+      } while (k != 0);
+      Unlink(&self->tlist, &tri->link);
+      fn_82D11E18(&self->tlist, tri);
+    } else {
+      out->tri = h->tri;
+      out->idx = h->idx;
+    }
+  }
+}

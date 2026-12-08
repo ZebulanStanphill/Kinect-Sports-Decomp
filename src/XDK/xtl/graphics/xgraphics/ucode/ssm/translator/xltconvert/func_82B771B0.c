@@ -1,94 +1,112 @@
-#define true 1
-extern int fn_82AB15D0();
-extern int fn_82B7FAF0();
-extern int fn_82B9FA18();
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
+extern void fn_82B9FA18(void *writer, unsigned int reg, unsigned int value);
+extern void fn_82B7FAF0(void *program, int unit, unsigned int index, unsigned int format, unsigned int usageIndex,
+                        unsigned int swizzle, int isDefault, int a, int b, int c, int d);
 
+#define XLT_ASSERT(e, line) \
+    if (!(e)) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, \
+        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator\\xltconvert.cpp", line)
 
-void fn_82B771B0(int param_1,unsigned __int64 param_2)
+typedef struct Input_82B771B0 {
+    unsigned int usage;
+    unsigned int pad4[4];
+    unsigned int value;
+    unsigned int pad18;
+} Input_82B771B0;
 
+typedef struct Context_82B771B0 {
+    unsigned int isPixelShader;                 /* 0x0000 */
+    char pad4[0x3090 - 0x4];
+    Input_82B771B0 inputs[20];                  /* 0x3090 */
+    char pad32c0[0x41a0 - 0x32c0];
+    unsigned int usageIndices[25][64];          /* 0x41a0 */
+    unsigned int programSize;                   /* 0x5aa0 */
+} Context_82B771B0;
+
+typedef struct Translator_82B771B0 {
+    char pad0[0x10];
+    void *program;                              /* 0x0010 */
+    char pad14[0x8];
+    Context_82B771B0 *ctx;                      /* 0x001c */
+    char pad20[0x664 - 0x20];
+    unsigned int usesKill;                      /* 0x0664 */
+    unsigned int regCount;                      /* 0x0668 */
+    unsigned int killEnable;                    /* 0x066c */
+    unsigned int pad670;
+    unsigned int pixelValue674;                 /* 0x0674 */
+    unsigned int vertexValue678;                /* 0x0678 */
+    unsigned int pad67c;
+    unsigned int vertexValue680;                /* 0x0680 */
+    unsigned int pixelValue684;                 /* 0x0684 */
+    unsigned int value688;                      /* 0x0688 */
+    unsigned int value68c;                      /* 0x068c */
+    unsigned int pad690[3];
+    unsigned int pixelValue69c;                 /* 0x069c */
+} Translator_82B771B0;
+
+void fn_82B771B0(Translator_82B771B0 *self, void *writer)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned __int64 uVar7;
-  
-  piVar1 = *(int **)(param_1 + 0x1c);
-  if (*(int *)(param_1 + 0x664) == 0) {
-    *(unsigned int *)(param_1 + 0x66c) = 0;
-  }
-  else {
-    *(unsigned int *)(param_1 + 0x66c) = 1;
-  }
-  if (*piVar1 == 0) {
-    fn_82B9FA18(param_2,0x7ba,piVar1[0x16a8]);
-    fn_82B9FA18(param_2,0x7c0,(unsigned __int64)*(unsigned int *)(param_1 + 0x668) - 1);
-    fn_82B9FA18(param_2,0x7c3,*(unsigned int *)(param_1 + 0x678));
-    fn_82B9FA18(param_2,0x7c1,*(unsigned int *)(param_1 + 0x680));
-    uVar2 = *(unsigned int *)(param_1 + 0x66c);
-    uVar3 = 0x7bc;
-  }
-  else {
-    fn_82B9FA18(param_2,0x7bb,piVar1[0x16a8]);
-    fn_82B9FA18(param_2,0x7c2,*(unsigned int *)(param_1 + 0x684));
-    fn_82B9FA18(param_2,0x7bf,*(unsigned int *)(param_1 + 0x674));
-    fn_82B9FA18(param_2,0x7bd,*(unsigned int *)(param_1 + 0x66c));
-    uVar2 = *(unsigned int *)(param_1 + 0x69c);
-    uVar3 = 0x7c7;
-  }
-  fn_82B9FA18(param_2,uVar3,uVar2);
-  fn_82B9FA18(param_2,0x7c8,*(unsigned int *)(param_1 + 0x688));
-  fn_82B9FA18(param_2,0x7c9,*(unsigned int *)(param_1 + 0x68c));
-  uVar7 = 0;
-  puVar6 = (unsigned int *)(piVar1 + 0xc24);
-  do {
-    uVar4 = *puVar6;
-    if (uVar4 < 0x19) {
-      uVar5 = 0xff;
-      if (uVar4 == 0xf) {
-        uVar3 = 8;
-      }
-      else if (uVar4 == 0x10) {
-        uVar3 = 5;
-      }
-      else if (uVar4 == 0x11) {
-        uVar3 = 2;
-      }
-      else if (uVar4 == 0x12) {
-        uVar3 = 3;
-      }
-      else if (uVar4 == 0x13) {
-        uVar3 = 4;
-      }
-      else if (uVar4 == 0x16) {
-        uVar3 = 0xc;
-      }
-      else {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x39f3);
-        uVar3 = 1;
-      }
-      uVar4 = 0;
-      do {
-        if ((unsigned __int64)(unsigned int)piVar1[*puVar6 * 0x40 + uVar4 + 0x1068] == (uVar7 & 0xffffffff)) {
-          uVar5 = uVar4;
-          if (uVar4 != 0xff) goto LAB_82b773b8;
-          break;
-        }
-        uVar4 = uVar4 + 1;
-      } while (uVar4 < 0x14);
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820daa80,0xffffffff820da3b8,0x3a03);
-      uVar4 = uVar5;
-LAB_82b773b8:
-      fn_82B7FAF0(*(unsigned int *)(param_1 + 0x10),0,uVar7,uVar3,uVar4,0x1010101,puVar6[5] == 0,0
-                     );
-    }
-    uVar7 = uVar7 + 1;
-    puVar6 = puVar6 + 7;
-    if (0x13 < (uVar7 & 0xffffffff)) {
-      return;
-    }
-  } while( true );
-}
+    Context_82B771B0 *ctx = self->ctx;
+    unsigned int i;
+    unsigned int j;
+    unsigned int format;
+    unsigned int usageIndex;
 
+    if (self->usesKill > 0) {
+        self->killEnable = 1;
+    } else {
+        self->killEnable = 0;
+    }
+    if (ctx->isPixelShader == 0) {
+        fn_82B9FA18(writer, 0x7ba, ctx->programSize);
+        fn_82B9FA18(writer, 0x7c0, self->regCount - 1);
+        fn_82B9FA18(writer, 0x7c3, self->vertexValue678);
+        fn_82B9FA18(writer, 0x7c1, self->vertexValue680);
+        fn_82B9FA18(writer, 0x7bc, self->killEnable);
+    } else {
+        fn_82B9FA18(writer, 0x7bb, ctx->programSize);
+        fn_82B9FA18(writer, 0x7c2, self->pixelValue684);
+        fn_82B9FA18(writer, 0x7bf, self->pixelValue674);
+        fn_82B9FA18(writer, 0x7bd, self->killEnable);
+        fn_82B9FA18(writer, 0x7c7, self->pixelValue69c);
+    }
+    fn_82B9FA18(writer, 0x7c8, self->value688);
+    fn_82B9FA18(writer, 0x7c9, self->value68c);
+    for (i = 0; i < 20; i++) {
+        if (ctx->inputs[i].usage < 25) {
+            usageIndex = 0xff;
+            switch (ctx->inputs[i].usage) {
+            case 0xf:
+                format = 8;
+                break;
+            case 0x10:
+                format = 5;
+                break;
+            case 0x11:
+                format = 2;
+                break;
+            case 0x12:
+                format = 3;
+                break;
+            case 0x13:
+                format = 4;
+                break;
+            case 0x16:
+                format = 0xc;
+                break;
+            default:
+                XLT_ASSERT(0, 0x39f3);
+                format = 1;
+                break;
+            }
+            for (j = 0; j < 20; j++) {
+                if (ctx->usageIndices[ctx->inputs[i].usage][j] == i) {
+                    usageIndex = j;
+                    break;
+                }
+            }
+            XLT_ASSERT(usageIndex != 0xff, 0x3a03);
+            fn_82B7FAF0(self->program, 0, i, format, usageIndex, 0x1010101, ctx->inputs[i].value == 0, 0, 0, 0, 0);
+        }
+    }
+}

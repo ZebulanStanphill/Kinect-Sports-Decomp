@@ -1,324 +1,266 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Stk_82BD1358 {
+  int pad0;
+  unsigned int n;
+} Stk_82BD1358;
 
-extern unsigned int fn_82B7BD28();
-extern void fn_82B7BEB0();
-extern void fn_82BA02A8();
-extern int fn_82BA03B8();
-extern int fn_82BA0FD8();
-extern int fn_82BB1BB8();
-extern void fn_82BB1BE8();
-extern void fn_82BB1D38();
-extern unsigned int fn_82BB53C0();
-extern unsigned int fn_82BC0088();
-extern unsigned int fn_82BC7368();
-extern void fn_82BD11A0();
-extern int fn_82F6C420();
-extern unsigned int lbl_83223EC0;
-extern unsigned int lbl_83223EC4;
+typedef struct Vec_82BD1358 {
+  int pad0;
+  unsigned int size;
+  char *data;
+} Vec_82BD1358;
 
-/* WARNING: Inlined function: __savegprlr_15 */
+typedef struct Node_82BD1358 {
+  int f0;
+  int f4;
+  int f8;
+  int c;
+  struct Node_82BD1358 *f10;
+} Node_82BD1358;
 
-void fn_82BD1358(void *param_1)
+typedef struct Chunk_82BD1358 {
+  int e[7];
+  struct Chunk_82BD1358 *next;
+} Chunk_82BD1358;
 
+typedef struct RA_82BD1358 {
+  char pad0[0x820];
+  int top;
+} RA_82BD1358;
+
+typedef struct Regs_82BD1358 {
+  int pad0;
+  int n;
+} Regs_82BD1358;
+
+typedef struct Ctx_82BD1358 {
+  char pad0[0x10];
+  char obj10[0x540];
+  Regs_82BD1358 *regs;
+  int f554;
+  char pad558[0x5ac - 0x558];
+  int heapA;
+  int heapB;
+  char pad5b4[0xab0 - 0x5b4];
+  RA_82BD1358 *ra;
+} Ctx_82BD1358;
+
+typedef struct G_82BD1358 {
+  int pad0;
+  Vec_82BD1358 *vec;
+  Ctx_82BD1358 *ctx;
+  int base;
+  int count;
+} G_82BD1358;
+
+extern int *lbl_83223EC0;
+extern int *lbl_83223EC4;
+
+extern int *fn_82B7BD28(int, int);
+extern int fn_82B7BEB0(int, void *);
+extern int fn_82BA02A8(Ctx_82BD1358 *, const char *, int);
+extern int fn_82BA03B8(void *, int);
+extern unsigned int *fn_82BA0FD8(int, int);
+extern unsigned char fn_82BB1BB8(RA_82BD1358 *, int);
+extern int fn_82BB1BE8(RA_82BD1358 *, int);
+extern int fn_82BB1D38(RA_82BD1358 *);
+extern int fn_82BB53C0(unsigned int *);
+extern int *fn_82BC0088(void *, unsigned int);
+extern int fn_82BC7368(void *);
+extern int fn_82BD11A0(G_82BD1358 *, int, void *, int);
+extern void fn_82F6C420(void *, int);
+
+static __forceinline int **At(Vec_82BD1358 *v, unsigned int i)
 {
-  void *pvVar1;
-  void *pvVar2;
-  uint uVar3;
-  bool bVar4;
-  undefined4 *puVar5;
-  int *piVar6;
-  uint *puVar7;
-  uint uVar8;
-  uint uVar9;
-  int *piVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  uint *puVar14;
-  int iVar15;
-  int iVar16;
-  undefined4 *puVar17;
-  int iVar18;
-  undefined4 *puVar19;
-  int iVar20;
-  uint uStack_a0;
-  
-  iVar18 = *(int *)((int)param_1 + 0xc);
-  if (iVar18 < 1) {
-    iVar18 = 1;
+  if (i < v->size) {
+    return (int **)(v->data + i * 4);
   }
-  pvVar1 = *(void **)(*(int *)((int)param_1 + 8) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(pvVar1,0x14);
-  puVar19 = puVar5 + 1;
-  *puVar5 = pvVar1;
-  if (puVar19 == (undefined4 *)0x0) {
-    puVar19 = (undefined4 *)0x0;
+  return (int **)fn_82BC0088(v, i);
+}
+
+void fn_82BD1358(G_82BD1358 *g)
+{
+  int limit;
+  int *p;
+  Stk_82BD1358 *s1;
+  Stk_82BD1358 *s2;
+  int h;
+  int n;
+  int i;
+  int loops;
+  int prefs;
+  int v;
+  int nregs;
+  unsigned int *bits;
+  unsigned int *w;
+  int j;
+  int k;
+  int idx;
+  int color;
+  unsigned char found;
+  unsigned int u;
+  Node_82BD1358 *node;
+  Chunk_82BD1358 *chunk;
+  int cnt;
+  Node_82BD1358 *l;
+  int c;
+  RA_82BD1358 *ra;
+  int **e;
+
+  if (g->base > 0) limit = g->base; else limit = 1;
+  h = g->ctx->heapB;
+  p = fn_82B7BD28(h, 0x14);
+  s1 = (Stk_82BD1358 *)(p + 1);
+  *p = h;
+  if (s1 != 0) {
+    fn_82BA03B8(s1, g->ctx->heapB);
+  } else {
+    s1 = 0;
   }
-  else {
-    fn_82BA03B8(puVar19,*(undefined4 *)(*(int *)((int)param_1 + 8) + 0x5b0));
+  h = g->ctx->heapB;
+  p = fn_82B7BD28(h, 0x14);
+  s2 = (Stk_82BD1358 *)(p + 1);
+  *p = h;
+  if (s2 != 0) {
+    fn_82BA03B8(s2, g->ctx->heapB);
+  } else {
+    s2 = 0;
   }
-  pvVar1 = *(void **)(*(int *)((int)param_1 + 8) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(pvVar1,0x14);
-  puVar17 = puVar5 + 1;
-  *puVar5 = pvVar1;
-  if (puVar17 == (undefined4 *)0x0) {
-    puVar17 = (undefined4 *)0x0;
+  n = 0;
+  lbl_83223EC0 = fn_82B7BD28(g->ctx->heapA, g->count << 2);
+  for (i = 0; i < g->count; i++) {
+    v = i;
+    if (i >= g->base) {
+      v = -1;
+    }
+    lbl_83223EC0[i] = v;
   }
-  else {
-    fn_82BA03B8(puVar17,*(undefined4 *)(*(int *)((int)param_1 + 8) + 0x5b0));
+  for (i = g->base; i < g->count; i++) {
+    if (i == lbl_83223EC4[i]) {
+      n++;
+      e = At(g->vec, i);
+      (*At(g->vec, i))[3] = (*e)[1];
+      if ((*At(g->vec, i))[3] == 0) {
+        *fn_82BC0088(s2, s2->n) = i;
+      } else {
+        if ((*At(g->vec, i))[3] >= limit) continue;
+        *fn_82BC0088(s1, s1->n) = i;
+      }
+    }
   }
-  iVar20 = 0;
-  lbl_83223EC0 = fn_82B7BD28(*(void **)(*(int *)((int)param_1 + 8) + 0x5ac),
-                             *(int *)((int)param_1 + 0x10) << 2);
-  iVar13 = 0;
-  iVar16 = *(int *)((int)param_1 + 0x10);
-  if (0 < iVar16) {
-    iVar11 = 0;
+  loops = 0;
+  while ((int)s2->n != n) {
+    loops++;
+    while (s1->n != 0) {
+      v = fn_82BC7368(s1);
+      *fn_82BC0088(s2, s2->n) = v;
+      (*At(g->vec, v))[3] = 0;
+      fn_82BD11A0(g, v, s1, limit);
+    }
+    if ((int)s2->n == n) break;
+    limit++;
+    for (i = g->base; i < g->count; i++) {
+      if (i == lbl_83223EC4[i]) {
+        if ((*At(g->vec, i))[3] == limit - 1) {
+          *fn_82BC0088(s1, s1->n) = i;
+        }
+      }
+    }
+  }
+  prefs = 0;
+  ra = g->ctx->ra;
+  nregs = g->ctx->regs->n;
+  bits = fn_82BA0FD8(nregs, g->ctx->heapB);
+  if (s2->n != 0) {
     do {
-      iVar16 = iVar13;
-      if (*(int *)((int)param_1 + 0xc) <= iVar13) {
-        iVar16 = -1;
+      for (u = 0; u < bits[0]; u++) {
+        bits[u + 2] = 0;
       }
-      iVar13 = iVar13 + 1;
-      *(int *)(iVar11 + lbl_83223EC0) = iVar16;
-      iVar16 = *(int *)((int)param_1 + 0x10);
-      iVar11 = iVar11 + 4;
-    } while (iVar13 < iVar16);
-  }
-  uVar9 = *(uint *)((int)param_1 + 0xc);
-  iVar13 = 0;
-  if ((int)uVar9 < iVar16) {
-    iVar16 = uVar9 << 2;
-    do {
-      if (uVar9 == *(uint *)(iVar16 + lbl_83223EC4)) {
-        pvVar1 = *(void **)((int)param_1 + 4);
-        iVar20 = iVar20 + 1;
-        if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-          piVar10 = (int *)(*(int *)((int)pvVar1 + 8) + iVar16);
+      for (k = 0; k < nregs; k++) {
+        if (fn_82BB1BB8(ra, k) == 0) {
+          idx = ((unsigned int)k >> 5) + 2;
+          bits[idx] = (1 << (k & 0x1f)) | bits[idx];
         }
-        else {
-          piVar10 = (int *)fn_82BC0088(pvVar1,uVar9);
-        }
-        pvVar1 = *(void **)((int)param_1 + 4);
-        if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-          piVar6 = (int *)(*(int *)((int)pvVar1 + 8) + iVar16);
-        }
-        else {
-          piVar6 = (int *)fn_82BC0088(pvVar1,uVar9);
-        }
-        *(undefined4 *)(*piVar6 + 0xc) = *(undefined4 *)(*piVar10 + 4);
-        pvVar1 = *(void **)((int)param_1 + 4);
-        if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-          piVar10 = (int *)(*(int *)((int)pvVar1 + 8) + iVar16);
-        }
-        else {
-          piVar10 = (int *)fn_82BC0088(pvVar1,uVar9);
-        }
-        if (*(int *)(*piVar10 + 0xc) == 0) {
-          uVar8 = puVar17[1];
-          puVar5 = puVar17;
-        }
-        else {
-          pvVar1 = *(void **)((int)param_1 + 4);
-          if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-            piVar10 = (int *)(*(int *)((int)pvVar1 + 8) + iVar16);
-          }
-          else {
-            piVar10 = (int *)fn_82BC0088(pvVar1,uVar9);
-          }
-          if (iVar18 <= *(int *)(*piVar10 + 0xc)) goto LAB_82bd156c;
-          uVar8 = puVar19[1];
-          puVar5 = puVar19;
-        }
-        puVar7 = (uint *)fn_82BC0088(puVar5,uVar8);
-        *puVar7 = uVar9;
       }
-LAB_82bd156c:
-      uVar9 = uVar9 + 1;
-      iVar16 = iVar16 + 4;
-      iVar13 = iVar20;
-    } while ((int)uVar9 < *(int *)((int)param_1 + 0x10));
-  }
-  while (iVar16 = iVar18, puVar17[1] != iVar13) {
-    while (puVar19[1] != 0) {
-      uVar9 = fn_82BC7368((int)puVar19);
-      puVar7 = (uint *)fn_82BC0088(puVar17,puVar17[1]);
-      *puVar7 = uVar9;
-      pvVar1 = *(void **)((int)param_1 + 4);
-      if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-        piVar10 = (int *)(*(int *)((int)pvVar1 + 8) + uVar9 * 4);
-      }
-      else {
-        piVar10 = (int *)fn_82BC0088(pvVar1,uVar9);
-      }
-      *(undefined4 *)(*piVar10 + 0xc) = 0;
-      fn_82BD11A0(param_1,uVar9,puVar19,iVar16);
-    }
-    if (puVar17[1] == iVar13) break;
-    uVar9 = *(uint *)((int)param_1 + 0xc);
-    iVar18 = iVar16 + 1;
-    if ((int)uVar9 < *(int *)((int)param_1 + 0x10)) {
-      iVar20 = uVar9 << 2;
-      do {
-        if (uVar9 == *(uint *)(iVar20 + lbl_83223EC4)) {
-          pvVar1 = *(void **)((int)param_1 + 4);
-          if (uVar9 < *(uint *)((int)pvVar1 + 4)) {
-            piVar10 = (int *)(*(int *)((int)pvVar1 + 8) + iVar20);
+      v = fn_82BC7368(s2);
+      node = (Node_82BD1358 *)*At(g->vec, v);
+      {
+        int ci;
+        ci = -1;
+        chunk = (Chunk_82BD1358 *)node->f8;
+        for (j = 0; j < node->f4; j++) {
+          ci++;
+          if (ci == 7) {
+            chunk = chunk->next;
+            ci = 0;
           }
-          else {
-            piVar10 = (int *)fn_82BC0088(pvVar1,uVar9);
-          }
-          if (*(int *)(*piVar10 + 0xc) == iVar16) {
-            puVar7 = (uint *)fn_82BC0088(puVar19,puVar19[1]);
-            *puVar7 = uVar9;
+          c = lbl_83223EC0[chunk->e[ci]];
+          if (c >= 0) {
+            idx = ((unsigned int)c >> 5) + 2;
+            bits[idx] = (1 << (c & 0x1f)) | bits[idx];
           }
         }
-        uVar9 = uVar9 + 1;
-        iVar20 = iVar20 + 4;
-      } while ((int)uVar9 < *(int *)((int)param_1 + 0x10));
-    }
-  }
-  iVar18 = *(int *)((int)param_1 + 8);
-  iVar13 = 0;
-  pvVar1 = *(void **)(iVar18 + 0xab0);
-  iVar16 = *(int *)(*(int *)(iVar18 + 0x550) + 4);
-  puVar7 = (uint *)fn_82BA0FD8(iVar16,*(undefined4 *)(iVar18 + 0x5b0));
-  iVar18 = puVar17[1];
-  do {
-    if (iVar18 == 0) {
-      if (puVar7 != (uint *)0x0) {
-        fn_82B7BEB0((void *)puVar7[-1],puVar7 + -1);
       }
-      fn_82BB1D38((int)pvVar1);
-      fn_82BA02A8();
-      if (0 < iVar13) {
-        fn_82BA02A8();
-      }
-      fn_82BA02A8();
-      iVar18 = *(int *)((int)param_1 + 0xc);
-      if (iVar18 < *(int *)((int)param_1 + 0x10)) {
-        iVar16 = iVar18 << 2;
-        do {
-          iVar18 = iVar18 + 1;
-          *(undefined4 *)(iVar16 + lbl_83223EC0) =
-               *(undefined4 *)(*(int *)(iVar16 + lbl_83223EC4) * 4 + lbl_83223EC0);
-          iVar16 = iVar16 + 4;
-        } while (iVar18 < *(int *)((int)param_1 + 0x10));
-      }
-      return;
-    }
-    uVar9 = 0;
-    if (*puVar7 != 0) {
-      puVar14 = puVar7 + 1;
-      do {
-        puVar14 = puVar14 + 1;
-        *puVar14 = 0;
-        uVar9 = uVar9 + 1;
-      } while (uVar9 < *puVar7);
-    }
-    uVar9 = 0;
-    if (0 < iVar16) {
-      do {
-        uVar8 = fn_82BB1BB8(pvVar1,uVar9);
-        if ((uVar8 & 0xff) == 0) {
-          iVar18 = (uVar9 >> 5) + 2;
-          puVar7[iVar18] = 1 << (uVar9 & 0x1f) | puVar7[iVar18];
-        }
-        uVar9 = uVar9 + 1;
-      } while ((int)uVar9 < iVar16);
-    }
-    uVar9 = fn_82BC7368((int)puVar17);
-    pvVar2 = *(void **)((int)param_1 + 4);
-    if (uVar9 < *(uint *)((int)pvVar2 + 4)) {
-      piVar10 = (int *)(*(int *)((int)pvVar2 + 8) + uVar9 * 4);
-    }
-    else {
-      piVar10 = (int *)fn_82BC0088(pvVar2,uVar9);
-    }
-    iVar18 = *piVar10;
-    iVar15 = -1;
-    iVar11 = 0;
-    iVar20 = *(int *)(iVar18 + 8);
-    if (0 < *(int *)(iVar18 + 4)) {
-      do {
-        iVar15 = iVar15 + 1;
-        if (iVar15 == 7) {
-          iVar20 = *(int *)(iVar20 + 0x1c);
-          iVar15 = 0;
-        }
-        uVar8 = *(uint *)(*(int *)(iVar15 * 4 + iVar20) * 4 + lbl_83223EC0);
-        if (-1 < (int)uVar8) {
-          iVar12 = (uVar8 >> 5) + 2;
-          puVar7[iVar12] = 1 << (uVar8 & 0x1f) | puVar7[iVar12];
-        }
-        iVar11 = iVar11 + 1;
-      } while (iVar11 < *(int *)(iVar18 + 4));
-    }
-    pvVar2 = *(void **)((int)param_1 + 4);
-    bVar4 = false;
-    if (uVar9 < *(uint *)((int)pvVar2 + 4)) {
-      piVar10 = (int *)(*(int *)((int)pvVar2 + 8) + uVar9 * 4);
-    }
-    else {
-      piVar10 = (int *)fn_82BC0088(pvVar2,uVar9);
-    }
-    uVar8 = 0;
-    iVar18 = *(int *)(*(int *)(*piVar10 + 0x10) + 4);
-    if (0 < iVar18) {
-      iVar20 = 0;
-      do {
-        pvVar2 = *(void **)((int)param_1 + 4);
-        if (uVar9 < *(uint *)((int)pvVar2 + 4)) {
-          piVar10 = (int *)(*(int *)((int)pvVar2 + 8) + uVar9 * 4);
-        }
-        else {
-          piVar10 = (int *)fn_82BC0088(pvVar2,uVar9);
-        }
-        pvVar2 = *(void **)(*piVar10 + 0x10);
-        if (uVar8 < *(uint *)((int)pvVar2 + 4)) {
-          puVar5 = (undefined4 *)(*(int *)((int)pvVar2 + 8) + iVar20);
-        }
-        else {
-          puVar5 = (undefined4 *)fn_82BC0088(pvVar2,uVar8);
-        }
-        uVar3 = *(uint *)(*(int *)*puVar5 * 4 + lbl_83223EC0);
-        if ((-1 < (int)uVar3) && ((puVar7[(uVar3 >> 5) + 2] >> (uVar3 & 0x1f) & 1) == 0)) {
-          bVar4 = true;
-          iVar13 = iVar13 + 1;
-          uStack_a0 = uVar3;
+      found = 0;
+      node = (Node_82BD1358 *)*At(g->vec, v);
+      l = node->f10;
+      cnt = l->f4;
+      for (j = 0; j < cnt; j++) {
+        node = (Node_82BD1358 *)*At(g->vec, v);
+        color = lbl_83223EC0[**(int **)At((Vec_82BD1358 *)node->f10, j)];
+        if (color >= 0 && ((bits[((unsigned int)color >> 5) + 2] >> (color & 0x1f)) & 1) == 0) {
+          found = 1;
+          prefs++;
           break;
         }
-        uVar8 = uVar8 + 1;
-        iVar20 = iVar20 + 4;
-      } while ((int)uVar8 < iVar18);
-    }
-    if ((!bVar4) && (uStack_a0 = fn_82BB53C0((int)puVar7), uStack_a0 == 0xffffffff)) {
-      iVar18 = *(int *)((int)param_1 + 8);
-      *(undefined4 *)(iVar18 + 0x554) = 0x16;
-      fn_82F6C420(iVar18 + 0x10,1);
-      return;
-    }
-    *(uint *)(uVar9 * 4 + lbl_83223EC0) = uStack_a0;
-    fn_82BB1BE8(pvVar1,uStack_a0);
-    iVar18 = puVar17[1];
-  } while( true );
+      }
+      if (!found) {
+        color = fn_82BB53C0(bits);
+        if (color == -1) {
+          g->ctx->f554 = 0x16;
+          fn_82F6C420(g->ctx->obj10, 1);
+        }
+      }
+      lbl_83223EC0[v] = color;
+      fn_82BB1BE8(ra, color);
+    } while (s2->n != 0);
+  }
+  if (bits != 0) {
+    fn_82B7BEB0(bits[-1], bits - 1);
+  }
+  fn_82BB1D38(ra);
+  fn_82BA02A8(g->ctx, "Register allocation : ColorGraph -> selects %d additional color(s)", ra->top - g->base + 1);
+  if (prefs > 0) {
+    fn_82BA02A8(g->ctx, "Register allocation : ColorGraph -> %d preference(s) assigned", prefs);
+  }
+  fn_82BA02A8(g->ctx, "Register allocation : ColorGraph -> requires %d simplify loop(s)", loops);
+  for (i = g->base; i < g->count; i++) {
+    lbl_83223EC0[i] = lbl_83223EC0[lbl_83223EC4[i]];
+  }
 }

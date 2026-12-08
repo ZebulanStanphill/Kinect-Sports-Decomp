@@ -1,173 +1,118 @@
-extern int fn_82695608();
-extern int fn_826972E0();
-extern int fn_82697700();
-extern int fn_826A7380();
-extern int fn_826C1BA0();
-extern int fn_826D6630();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005CCC;
-extern unsigned int lbl_82011638;
-extern unsigned int uStack_1c;
+#include <string.h>
 
+typedef union Color_827506D8 {
+    unsigned int argb;
 
-unsigned __int64 fn_827506D8(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4)
+    struct {
+        unsigned char alpha;
+        unsigned char rgb[3];
+    } channels;
+} Color_827506D8;
 
+typedef struct GlowFilter_827506D8 {
+    char pad0[0x20];
+    unsigned char flags;    /* 0x20 */
+    unsigned char blurX;    /* 0x21 */
+    unsigned char blurY;    /* 0x22 */
+    unsigned char strength; /* 0x23 */
+    char pad24[4];
+    Color_827506D8 color; /* 0x28 */
+} GlowFilter_827506D8;
+
+typedef struct GlowFilterObject_827506D8 {
+    char pad0[0x10];
+    GlowFilter_827506D8 filter; /* 0x10 */
+} GlowFilterObject_827506D8;
+
+typedef struct Value_827506D8 Value_827506D8;
+
+typedef struct Name_827506D8 {
+    const char *text;
+} Name_827506D8;
+
+extern const char lbl_821C81EC[]; /* "alpha" */
+extern const char lbl_820063E8[]; /* "blurX" */
+extern const char lbl_820063E0[]; /* "blurY" */
+extern const char lbl_821CDAE4[]; /* "color" */
+extern const char lbl_82013900[]; /* "inner" */
+extern const char lbl_820138B8[]; /* "knockout" */
+extern const char lbl_820138B0[]; /* "quality" */
+extern const char lbl_82013864[]; /* "strength" */
+extern float lbl_82005CCC;
+extern float lbl_82011638;
+
+extern double fn_826972E0(const Value_827506D8 *value, void *env);
+extern unsigned int fn_82697700(const Value_827506D8 *value, void *env);
+extern unsigned char fn_82695608(const Value_827506D8 *value, void *env);
+extern char *fn_826A7380(void *env);
+extern void fn_826D6630(void *log, const char *fmt, ...);
+extern int fn_826C1BA0(GlowFilter_827506D8 *self, void *env, Name_827506D8 **name,
+                       const Value_827506D8 *value, int flags);
+
+int fn_827506D8(GlowFilter_827506D8 *self, void *env, Name_827506D8 **name, const Value_827506D8 *value,
+                int flags)
 {
-  char cVar1;
-  unsigned char uVar2;
-  unsigned int uVar4;
-  unsigned __int64 uVar3;
-  char cVar5;
-  unsigned __int64 uVar6;
-  char *pcVar7;
-  char *pcVar8;
-  unsigned char bVar10;
-  char *pcVar9;
-  double dVar11;
-  unsigned int uStack_1c;
-  
-  pcVar7 = "alpha";
-  pcVar9 = *(char **)*param_3;
-  pcVar8 = pcVar9;
-  do {
-    cVar5 = *pcVar8;
-    cVar1 = *pcVar7;
-    if (cVar5 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar5 == cVar1);
-  if (cVar5 == cVar1) {
-    dVar11 = (double)fn_826972E0();
-    uStack_1c = ((((unsigned __int64)(uStack_1c)) & (~(((unsigned __int64)0xFF) << 24))) | ((((unsigned __int64)((unsigned char)(__int64)((float)dVar11 * lbl_82005CCC))) & ((unsigned __int64)0xFF)) << 24));
-    *(unsigned char *)(param_1 + 0x28) = (unsigned char)uStack_1c;
-    return 1;
-  }
-  pcVar7 = "blurX";
-  pcVar8 = pcVar9;
-  do {
-    cVar5 = *pcVar8;
-    cVar1 = *pcVar7;
-    if (cVar5 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar5 == cVar1);
-  if (cVar5 == cVar1) {
-    dVar11 = (double)fn_826972E0();
-    uStack_1c = (unsigned int)(__int64)((float)dVar11 * lbl_82011638 + lbl_82002C5C);
-    if (0xfe < uStack_1c) {
-      uStack_1c = 0xff;
-    }
-    *(char *)(param_1 + 0x21) = (char)uStack_1c;
-    return 1;
-  }
-  pcVar7 = "blurY";
-  pcVar8 = pcVar9;
-  do {
-    cVar5 = *pcVar8;
-    cVar1 = *pcVar7;
-    if (cVar5 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar5 == cVar1);
-  if (cVar5 == cVar1) {
-    dVar11 = (double)fn_826972E0();
-    uStack_1c = (unsigned int)(__int64)((float)dVar11 * lbl_82011638 + lbl_82002C5C);
-    if (0xfe < uStack_1c) {
-      uStack_1c = 0xff;
-    }
-    *(char *)(param_1 + 0x22) = (char)uStack_1c;
-    return 1;
-  }
-  pcVar7 = "color";
-  pcVar8 = pcVar9;
-  do {
-    cVar5 = *pcVar8;
-    cVar1 = *pcVar7;
-    if (cVar5 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar5 == cVar1);
-  if (cVar5 == cVar1) {
-    uVar4 = fn_82697700();
-    uVar2 = *(unsigned char *)(param_1 + 0x28);
-    *(unsigned int *)(param_1 + 0x28) = uVar4;
-    *(unsigned char *)(param_1 + 0x28) = uVar2;
-    return 1;
-  }
-  pcVar7 = "inner";
-  pcVar8 = pcVar9;
-  do {
-    cVar5 = *pcVar8;
-    cVar1 = *pcVar7;
-    if (cVar5 == '\0') break;
-    pcVar8 = pcVar8 + 1;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar5 == cVar1);
-  if (cVar5 == cVar1) {
-    uVar3 = fn_826A7380(param_2);
-    if ((uVar3 & 0xffffffff) == 0) {
-      return 1;
-    }
-    uVar6 = 0xffffffff82013ac8;
-  }
-  else {
-    pcVar7 = "knockout";
-    pcVar8 = pcVar9;
-    do {
-      cVar5 = *pcVar8;
-      cVar1 = *pcVar7;
-      if (cVar5 == '\0') break;
-      pcVar8 = pcVar8 + 1;
-      pcVar7 = pcVar7 + 1;
-    } while (cVar5 == cVar1);
-    if (cVar5 == cVar1) {
-      cVar5 = fn_82695608();
-      if (cVar5 == '\0') {
-        bVar10 = *(unsigned char *)(param_1 + 0x20) & 0xdf;
-      }
-      else {
-        bVar10 = *(unsigned char *)(param_1 + 0x20) | 0x20;
-      }
-      *(unsigned char *)(param_1 + 0x20) = bVar10;
-      return 1;
-    }
-    pcVar7 = "quality";
-    pcVar8 = pcVar9;
-    do {
-      cVar5 = *pcVar8;
-      cVar1 = *pcVar7;
-      if (cVar5 == '\0') break;
-      pcVar8 = pcVar8 + 1;
-      pcVar7 = pcVar7 + 1;
-    } while (cVar5 == cVar1);
-    if (cVar5 != cVar1) {
-      pcVar8 = "strength";
-      do {
-        cVar5 = *pcVar9;
-        cVar1 = *pcVar8;
-        if (cVar5 == '\0') break;
-        pcVar9 = pcVar9 + 1;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar5 == cVar1);
-      if (cVar5 != cVar1) {
-        uVar6 = fn_826C1BA0(param_1,param_2,param_3,param_4);
-        return uVar6;
-      }
-      dVar11 = (double)fn_826972E0();
-      uStack_1c = (unsigned int)(__int64)((float)dVar11 * lbl_82011638 + lbl_82002C5C);
-      if (0xfe < uStack_1c) {
-        uStack_1c = 0xff;
-      }
-      *(char *)(param_1 + 0x23) = (char)uStack_1c;
-      return 1;
-    }
-    uVar3 = fn_826A7380(param_2);
-    if ((uVar3 & 0xffffffff) == 0) {
-      return 1;
-    }
-    uVar6 = 0xffffffff82013a90;
-  }
-  fn_826D6630(uVar3 + 0xc,uVar6);
-  return 1;
-}
+    const char *s = (*name)->text;
+    char *log;
+    unsigned int v;
 
+    if (strcmp(s, lbl_821C81EC) == 0) {
+        self->color.channels.alpha = (unsigned char)((float)fn_826972E0(value, env) * lbl_82005CCC);
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E8) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->blurX = (unsigned char)v;
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E0) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->blurY = (unsigned char)v;
+        return 1;
+    }
+    if (strcmp(s, lbl_821CDAE4) == 0) {
+        unsigned int rgb = fn_82697700(value, env);
+        unsigned char alpha = self->color.channels.alpha;
+        GlowFilterObject_827506D8 *object = (GlowFilterObject_827506D8 *)((char *)self - 0x10);
+
+        object->filter.color.argb = rgb;
+        object->filter.color.channels.alpha = alpha;
+        return 1;
+    }
+    if (strcmp(s, lbl_82013900) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: GlowFilter.inner property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B8) == 0) {
+        GlowFilterObject_827506D8 *object = (GlowFilterObject_827506D8 *)((char *)self - 0x10);
+
+        if (fn_82695608(value, env)) {
+            object->filter.flags |= 0x20;
+        } else {
+            object->filter.flags &= ~0x20;
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B0) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: GlowFilter.quality property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_82013864) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->strength = (unsigned char)v;
+        return 1;
+    }
+    return fn_826C1BA0(self, env, name, value, flags);
+}

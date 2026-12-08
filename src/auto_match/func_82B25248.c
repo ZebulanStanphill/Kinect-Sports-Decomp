@@ -1,27 +1,18 @@
-extern int fn_82AD6090();
+typedef struct Node { unsigned int pad0, pad1, count, cap; unsigned int items[1]; } Node;
+typedef struct Cont { unsigned int tail, head; } Cont;
+typedef struct Item { unsigned int a, b; unsigned int pad : 5; unsigned int flag : 1; unsigned int rest : 26; } Item;
+extern Node *fn_82AD6090(Cont *c, int n);
 
-
-void fn_82B25248(unsigned __int64 param_1,int param_2,unsigned int *param_3)
-
+void fn_82B25248(int unused, Item *it, Cont *c)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  
-  if ((*(unsigned int *)(param_2 + 8) >> 0x1a & 1) != 0) {
-    return;
+  Node *n;
+  if ((unsigned char)it->flag) return;
+  it->flag = 1;
+  if ((c->head & 1) == 0) {
+    n = (Node *)((c->tail & 0xfffffffe) - 4);
+    if (n != 0 && n->count + 1 <= n->cap) goto ok;
   }
-  *(unsigned int *)(param_2 + 8) = *(unsigned int *)(param_2 + 8) | 0x4000000;
-  if ((param_3[1] & 1) == 0) {
-    uVar2 = *param_3 & 0xfffffffe;
-    iVar3 = uVar2 - 4;
-    if ((iVar3 != 0) && (*(unsigned int *)(uVar2 + 8) >= *(int *)(uVar2 + 4) + 1U)) goto LAB_82b252b0;
-  }
-  iVar3 = fn_82AD6090(param_3,1);
-LAB_82b252b0:
-  iVar1 = *(int *)(iVar3 + 8);
-  *(int *)(iVar3 + 8) = iVar1 + 1;
-  *(int *)((iVar1 + 4) * 4 + iVar3) = param_2;
-  return;
+  n = fn_82AD6090(c, 1);
+ok:
+  { unsigned int i = n->count; n->count = i + 1; ((unsigned int *)n)[i + 4] = (unsigned int)it; }
 }
-

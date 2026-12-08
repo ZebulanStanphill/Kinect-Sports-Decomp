@@ -1,84 +1,82 @@
-extern int fn_82518FF0();
-extern int fn_82820EF8();
-extern int fn_828223C8();
-extern int fn_82827750();
-extern int fn_8282D818();
-extern unsigned int iStack_4c;
+typedef struct It_82833780 { struct It_82833780 *next; int pad; int f8; int fc; unsigned int f10; unsigned int f14; unsigned int f18; unsigned char f1c; unsigned char f1d; unsigned short f1e; } It_82833780;
+typedef struct List_82833780 { It_82833780 *first; } List_82833780;
+typedef struct E_82833780 { int pad0; List_82833780 *list; unsigned int count; } E_82833780;
+typedef struct P_82833780 { char pad[0xc]; unsigned int f0c; } P_82833780;
+typedef struct Node_82833780 { char pad[0x24]; P_82833780 *p; E_82833780 *e; } Node_82833780;
+typedef struct Out8_82833780 { unsigned int a; unsigned int b; } Out8_82833780;
+typedef struct Out10_82833780 { unsigned int a; unsigned int b; unsigned int c; unsigned char d; unsigned char e; unsigned short f; } Out10_82833780;
+typedef struct Snap_82833780 {
+  char pad[0x4c];
+  unsigned int total;
+  char pad50[3];
+  unsigned char count;
+} Snap_82833780;
+extern void fn_828223C8(void *, Node_82833780 **);
+extern void fn_8282D818(void *, void *, int, int);
+extern unsigned char fn_82827750(void *);
+extern void fn_82820EF8(void *, int);
+extern void fn_82518FF0(It_82833780 **);
 
-
-void fn_82833780(int param_1)
-
+void fn_82833780(Snap_82833780 *t)
 {
-  int *piVar1;
-  int iVar2;
-  char cVar4;
-  int iVar3;
-  char cVar5;
-  int iVar6;
-  int *piVar7;
-  unsigned int *puStack_50;
-  int iStack_4c;
-  unsigned int *puStack_48;
-  int aiStack_44;
-  
-  cVar5 = '\0';
-  iVar6 = 0;
-  iVar2 = param_1 + 0x2f4;
-  while (fn_828223C8(iVar2,&iStack_4c), iVar2 = iStack_4c, iVar3 = param_1 + 0x2f4, iStack_4c != 0)
-  {
-    iVar3 = *(int *)(*(int *)(iStack_4c + 0x28) + 8);
-    if (iVar3 != 0) {
-      fn_8282D818(param_1,&puStack_48,8,1);
-      cVar5 = cVar5 + '\x01';
-      puStack_48[1] = iVar3;
-      *puStack_48 = *(unsigned int *)(*(int *)(iVar2 + 0x24) + 0xc);
-      cVar4 = fn_82827750(param_1);
-      iVar2 = iStack_4c;
-      if (cVar4 != '\0') {
-        fn_82820EF8(puStack_48 + 1,4);
-        fn_82820EF8(puStack_48,4);
-        iVar2 = iStack_4c;
+  struct { Out10_82833780 *o10; Node_82833780 *node; Out8_82833780 *o8; It_82833780 *it; } L;
+  void *cur;
+  unsigned char cnt;
+  unsigned int total;
+  unsigned int n;
+  Node_82833780 *node;
+  E_82833780 **pe;
+  List_82833780 *l;
+  cnt = 0;
+  total = 0;
+  L.node = (Node_82833780 *)((char *)t + 0x2f4);
+  while (fn_828223C8(L.node, &L.node), L.node != 0) {
+    node = L.node;
+    n = node->e->count;
+    if (n != 0) {
+      fn_8282D818(t, &L.o8, 8, 1);
+      cnt = cnt + 1;
+      L.o8->b = n;
+      L.o8->a = node->p->f0c;
+      if (fn_82827750(t)) {
+        fn_82820EF8(&L.o8->b, 4);
+        fn_82820EF8(L.o8, 4);
       }
     }
   }
-  while (fn_828223C8(iVar3,&iStack_4c), iStack_4c != 0) {
-    piVar7 = (int *)(iStack_4c + 0x28);
-    iVar2 = *(int *)(*(int *)(iStack_4c + 0x28) + 8);
-    iVar3 = iStack_4c;
-    if (iVar2 != 0) {
-      piVar1 = *(int **)(*(int *)(iStack_4c + 0x28) + 4);
-      iVar6 = iVar2 + iVar6;
-      aiStack_44 = *piVar1;
-      if ((int *)aiStack_44 != piVar1) {
+  L.node = (Node_82833780 *)((char *)t + 0x2f4);
+  while (fn_828223C8(L.node, &L.node), L.node != 0) {
+    node = L.node;
+    pe = &node->e;
+    n = (*pe)->count;
+    if (n != 0) {
+      l = (*pe)->list;
+      total = n + total;
+      L.it = l->first;
+      if (L.it != (It_82833780 *)l) {
         do {
-          iVar2 = aiStack_44;
-          fn_8282D818(param_1,&puStack_50,0x10,1);
-          *(unsigned short *)((int)puStack_50 + 0xe) = *(unsigned short *)(iVar2 + 0x1e);
-          *puStack_50 = *(unsigned int *)(iVar2 + 0x14);
-          puStack_50[1] = *(unsigned int *)(iVar2 + 0x10);
-          *(unsigned char *)(puStack_50 + 3) = *(unsigned char *)(iVar2 + 0x1c);
-          *(unsigned char *)((int)puStack_50 + 0xd) = *(unsigned char *)(iVar2 + 0x1d);
-          puStack_50[2] = *(unsigned int *)(iVar2 + 0x18);
-          cVar4 = fn_82827750(param_1);
-          if (cVar4 != '\0') {
-            fn_82820EF8((int)puStack_50 + 0xe,2);
-            fn_82820EF8(puStack_50,4);
-            fn_82820EF8(puStack_50 + 1,4);
-            fn_82820EF8(puStack_50 + 2,4);
+          fn_8282D818(t, &L.o10, 0x10, 1);
+          L.o10->f = L.it->f1e;
+          L.o10->a = L.it->f14;
+          L.o10->b = L.it->f10;
+          L.o10->d = L.it->f1c;
+          L.o10->e = L.it->f1d;
+          L.o10->c = L.it->f18;
+          if (fn_82827750(t)) {
+            fn_82820EF8(&L.o10->f, 2);
+            fn_82820EF8(L.o10, 4);
+            fn_82820EF8(&L.o10->b, 4);
+            fn_82820EF8(&L.o10->c, 4);
           }
-          fn_82518FF0(&aiStack_44);
-          iVar3 = iStack_4c;
-        } while (aiStack_44 != *(int *)(*piVar7 + 4));
+          fn_82518FF0(&L.it);
+        } while (L.it != (It_82833780 *)(*pe)->list);
       }
     }
   }
-  *(char *)(param_1 + 0x53) = cVar5;
-  *(int *)(param_1 + 0x4c) = iVar6;
-  cVar5 = fn_82827750(param_1);
-  if (cVar5 != '\0') {
-    fn_82820EF8(param_1 + 0x4c,4);
-    fn_82820EF8(param_1 + 0x53,1);
+  t->count = cnt;
+  t->total = total;
+  if (fn_82827750(t)) {
+    fn_82820EF8(&t->total, 4);
+    fn_82820EF8(&t->count, 1);
   }
-  return;
 }
-

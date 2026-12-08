@@ -1,32 +1,27 @@
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82F68CC0();
+typedef unsigned int size_t;
+size_t strlen(const char *s);
+void *memcpy(void *d, const void *s, size_t n);
 
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
 
-unsigned __int64 fn_82968EF8(int param_1,char *param_2)
+typedef struct Obj_82968EF8 {
+    char pad[0xd0];
+    char *str;
+} Obj_82968EF8;
 
+int fn_82968EF8(Obj_82968EF8 *o, const char *s)
 {
-  char cVar1;
-  char *pcVar2;
-  int iVar3;
-  __int64 lVar4;
-  
-  lVar4 = 0;
-  pcVar2 = param_2;
-  if (param_2 != (char *)0x0) {
-    do {
-      cVar1 = *pcVar2;
-      pcVar2 = pcVar2 + 1;
-    } while (cVar1 != '\0');
-    iVar3 = (int)pcVar2 - (int)param_2;
-    lVar4 = fn_8265C940(iVar3,0x24810000);
-    if (lVar4 == 0) {
-      return 0xffffffff8007000e;
+    char *p = 0;
+    if (s != 0) {
+        unsigned int n = strlen(s) + 1;
+        p = (char *)fn_8265C940(n, 0x24810000);
+        if (p == 0) {
+            return 0x8007000E;
+        }
+        memcpy(p, s, n);
     }
-    fn_82F68CC0(lVar4,param_2,iVar3);
-  }
-  fn_8265C990(*(unsigned int *)(param_1 + 0xd0),0x24810000);
-  *(int *)(param_1 + 0xd0) = (int)lVar4;
-  return 0;
+    fn_8265C990(o->str, 0x24810000);
+    o->str = p;
+    return 0;
 }
-

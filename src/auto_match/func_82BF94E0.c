@@ -1,43 +1,41 @@
-extern int fn_82BF9498();
-extern unsigned int lbl_8322BCF8;
-extern unsigned int lbl_8322ECF8;
-extern unsigned int lbl_8322F4F8;
-extern unsigned int lbl_8322FD1C;
-extern unsigned int lbl_8322FD22;
+typedef struct Pool_82BF94E0 {
+    char pad[0x14];
+    unsigned short available; /* 0x14 */
+    char pad16[4];
+    unsigned short head; /* 0x1a */
+} Pool_82BF94E0;
 
+extern Pool_82BF94E0 lbl_8322FD08;
+extern unsigned short lbl_8322BCF8[0x2000];
+extern void fn_82BF9498(unsigned int index);
 
-unsigned __int64 fn_82BF94E0(unsigned int param_1)
-
+unsigned int fn_82BF94E0(unsigned int requested)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  
-  uVar3 = (unsigned int)lbl_8322FD1C;
-  uVar2 = (unsigned int)lbl_8322FD22;
-  uVar4 = uVar3;
-  uVar6 = uVar2;
-  if (uVar3 < param_1) {
-    do {
-      if (uVar6 == 0xffff) {
-        return 0;
-      }
-      iVar5 = 0;
-      for (uVar1 = (&lbl_8322ECF8)[uVar6]; uVar1 != 0xfffe; uVar1 = (&lbl_8322BCF8)[uVar1]) {
-        iVar5 = iVar5 + 1;
-      }
-      uVar4 = iVar5 + uVar4;
-      uVar6 = (unsigned int)(unsigned short)(&lbl_8322F4F8)[uVar6];
-    } while (uVar4 < param_1);
-    if (uVar3 < param_1) {
-      while (fn_82BF9498(uVar2), lbl_8322FD1C < param_1) {
-        uVar2 = (unsigned int)lbl_8322FD22;
-      }
+    unsigned int available = lbl_8322FD08.available;
+    unsigned int head = lbl_8322FD08.head;
+    unsigned int total = available;
+    unsigned int index = head;
+    if (requested > total) {
+        do {
+            int count;
+            unsigned short next;
+            if (index == 0xffff) {
+                goto failed;
+            }
+            count = 0;
+            for (next = lbl_8322BCF8[0x1800 + index]; next != 0xfffe; next = lbl_8322BCF8[next]) {
+                count++;
+            }
+            total += count;
+            index = lbl_8322BCF8[0x1c00 + index];
+        } while (requested > total);
+        if (requested > lbl_8322FD08.available) {
+            while (fn_82BF9498((unsigned short)head), requested > lbl_8322FD08.available) {
+                head = lbl_8322FD08.head;
+            }
+        }
     }
-  }
-  return 1;
+    return 1;
+failed:
+    return 0;
 }
-

@@ -1,45 +1,37 @@
-extern int fn_82CFF8D0();
+struct Vis_82D717C8;
+typedef struct VisVT_82D717C8 {
+    void *f0, *f4, *f8;
+    void (*fc)(struct Vis_82D717C8 *, const char *, unsigned int, int);
+    void *f10;
+    void (*f14)(struct Vis_82D717C8 *, int, const char *, void *, int, int);
+} VisVT_82D717C8;
+typedef struct Vis_82D717C8 { VisVT_82D717C8 *vt; } Vis_82D717C8;
+typedef struct Obj_82D717C8 { unsigned int size; unsigned char **chunks; int count; int flags; } Obj_82D717C8;
+extern int fn_82CFF8D0(void *p, int n);
 
-
-void fn_82D717C8(int *param_1,int *param_2)
-
+void fn_82D717C8(Obj_82D717C8 *o, Vis_82D717C8 *v)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned char *puVar4;
-  unsigned char *puVar5;
-  
-  if ((param_1[3] & 0x80000000U) == 0) {
-    uVar1 = fn_82CFF8D0(param_1[1],param_1[3] << 2);
-    (**(int (***)())(*param_2 + 0x14))(param_2,3,0xffffffff82139c0c,param_1[1],param_1[2] << 2,uVar1);
-  }
-  iVar3 = 0;
-  if (0 < param_1[2]) {
-    iVar2 = 0;
-    do {
-      iVar3 = iVar3 + 1;
-      puVar5 = *(unsigned char **)(iVar2 + param_1[1]);
-      iVar2 = iVar2 + 4;
-      if (iVar3 == param_1[2]) {
-        puVar4 = puVar5 + *param_1;
-      }
-      else {
-        puVar4 = puVar5 + 0x200;
-      }
-      for (; puVar5 < puVar4; puVar5 = puVar5 + (unsigned char)puVar5[3]) {
-        switch(*puVar5) {
-        case 2:
-        case 4:
-        case 6:
-        case 10:
-        case 0xc:
-        case 0xe:
-          (**(int (***)())(*param_2 + 0xc))(param_2,0xffffffff82139bf8,*(unsigned int *)(puVar5 + 8),0);
-        }
-      }
-    } while (iVar3 < param_1[2]);
-  }
-  return;
+    int i;
+    unsigned char *p, *end;
+    if ((o->flags & (int)0x80000000) == 0) {
+        int h = fn_82CFF8D0(o->chunks, o->flags << 2);
+        v->vt->f14(v, 3, "Sectors", o->chunks, o->count << 2, h);
+    }
+    i = 0;
+    if (o->count > 0) {
+        do {
+            p = o->chunks[i];
+            i++;
+            if (i == o->count)
+                end = p + o->size;
+            else
+                end = p + 0x200;
+            for (; p < end; p += p[3]) {
+                switch (*p) {
+                case 2: case 4: case 6: case 10: case 12: case 14:
+                    v->vt->fc(v, "ContactMgr", *(unsigned int *)(p + 8), 0);
+                }
+            }
+        } while (i < o->count);
+    }
 }
-

@@ -1,154 +1,169 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern void fn_82A2C4A8();
-extern int fn_82A2C520();
-extern int fn_82A2C660();
-extern int fn_82A2C7D8();
-extern void fn_82A2CB08();
-extern int fn_82A2E9B0();
-extern int fn_82A2F770();
-extern int fn_82A30690();
-extern int fn_82A30700();
-extern int memcpy();
+typedef struct ListEntry_82A31960 {
+    struct ListEntry_82A31960 *next;
+    struct ListEntry_82A31960 *previous;
+} ListEntry_82A31960;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct File_82A31960 {
+    ListEntry_82A31960 children;
+    struct File_82A31960 *parent;
+    char pad0c[0x28];
+    unsigned char length;
+    unsigned char flags;
+    char pad36[0x12];
+    ListEntry_82A31960 peers;
+    char name[40];
+} File_82A31960;
 
-int fn_82A31960(void *param_1,int param_2,int *param_3,char *param_4)
+typedef struct Lookup_82A31960 {
+    char pad00[8];
+    File_82A31960 *directory;
+} Lookup_82A31960;
 
+typedef struct Name_82A31960 {
+    unsigned short length;
+    unsigned short capacity;
+    const char *text;
+} Name_82A31960;
+
+typedef struct Query_82A31960 {
+    unsigned char replace;
+    char pad01[7];
+    Name_82A31960 name;
+} Query_82A31960;
+
+typedef struct Request_82A31960 {
+    char pad00[0xc];
+    Lookup_82A31960 *root;
+} Request_82A31960;
+
+typedef struct OpenFile_82A31960 {
+    char pad00[0x50];
+    Request_82A31960 *request;
+} OpenFile_82A31960;
+
+typedef struct Entry_82A31960 {
+    char pad00[0x28];
+    unsigned char flags;
+    char pad29[3];
+    unsigned char count[3];
+    unsigned char first[3];
+    char pad32[0xe];
+    unsigned int offset;
+} Entry_82A31960;
+
+typedef struct Volume_82A31960 {
+    char pad00[0x78];
+    ListEntry_82A31960 specialFiles;
+} Volume_82A31960;
+
+extern void fn_82A2C4A8(File_82A31960 *);
+extern void fn_82A2C520(File_82A31960 *, unsigned int);
+extern unsigned int fn_82A2C660(File_82A31960 *, Name_82A31960 *);
+extern unsigned int fn_82A2C7D8(Name_82A31960 *);
+extern void fn_82A2CB08(Volume_82A31960 *, unsigned int, void *, unsigned int);
+extern int fn_82A2E9B0(Volume_82A31960 *, File_82A31960 *, Name_82A31960 *, unsigned int *, Entry_82A31960 *);
+extern void fn_82A2F770(Volume_82A31960 *, unsigned int, unsigned int, unsigned int);
+extern int fn_82A30690(Volume_82A31960 *, unsigned int, Entry_82A31960 **, unsigned int *, void **,
+                       unsigned int *);
+extern int fn_82A30700(Volume_82A31960 *, File_82A31960 *, unsigned int);
+
+int fn_82A31960(Volume_82A31960 *volume, OpenFile_82A31960 *open, File_82A31960 *file, Query_82A31960 *query)
 {
-  byte bVar1;
-  uint uVar2;
-  undefined2 uVar3;
-  int iVar4;
-  int iVar5;
-  char *pcVar6;
-  int *piVar7;
-  int *piVar8;
-  char *pcVar9;
-  int *piVar10;
-  int iStack_a0;
-  void *pvStack_9c;
-  void *apvStack_98 [2];
-  uint uStack_90;
-  char *pcStack_8c;
-  undefined1 auStack_80 [40];
-  byte bStack_58;
-  byte bStack_54;
-  byte bStack_53;
-  byte bStack_52;
-  byte bStack_51;
-  byte bStack_50;
-  byte bStack_4f;
-  uint uStack_40;
-  
-  iVar5 = *(int *)(param_2 + 0x50);
-  if (*(ushort *)(param_4 + 8) == 0) {
-    return -0x3ffffff3;
-  }
-  pcVar6 = *(char **)(param_4 + 0xc) + *(ushort *)(param_4 + 8);
-  pcVar9 = pcVar6;
-  if (pcVar6[-1] == '\\') {
-    pcVar9 = pcVar6 + -1;
-    pcVar6 = pcVar6 + -1;
-  }
-  do {
-    if (pcVar9 <= *(char **)(param_4 + 0xc)) {
-LAB_82a319dc:
-      uVar3 = (undefined2)((int)pcVar6 - (int)pcVar9);
-      uVar2 = (int)pcVar6 - (int)pcVar9 & 0xffff;
-      uStack_90 = CONCAT22(uVar3,uVar3);
-      pcStack_8c = pcVar9;
-      iVar4 = fn_82A2C7D8(&uStack_90);
-      if (iVar4 == 0) {
-        return -0x3fffffcd;
-      }
-      if (*(int *)(iVar5 + 0xc) == 0) {
-        piVar8 = (int *)param_3[2];
-      }
-      else {
-        piVar8 = *(int **)(*(int *)(iVar5 + 0xc) + 8);
-        if (((*(byte *)((int)piVar8 + 0x35) & 4) == 0) &&
-           (((*(byte *)((int)param_3 + 0x35) ^ *(byte *)((int)piVar8 + 0x35)) & 1) != 0)) {
-          return -0x3fffffde;
+    Entry_82A31960 *entry;
+    unsigned int scratch;
+    void *page;
+
+    union {
+        Name_82A31960 name;
+        unsigned int index;
+    } target;
+
+    Entry_82A31960 existing;
+    Request_82A31960 *request = open->request;
+    const char *end;
+    const char *leaf;
+    unsigned short length;
+    File_82A31960 *directory;
+    int status;
+
+    if (query->name.length == 0)
+        return (int)0xc000000d;
+    end = query->name.length + query->name.text;
+    if (end[-1] == '\\')
+        end--;
+    leaf = end;
+    while (leaf > query->name.text) {
+        if (*leaf == '\\') {
+            leaf++;
+            break;
         }
-      }
-      if ((int *)*param_3 != param_3) {
-        return -0x3fffffde;
-      }
-      iVar5 = fn_82A2E9B0(param_1,piVar8,&uStack_90,0,auStack_80);
-      if (iVar5 < 0) {
-        if (iVar5 != -0x3fffffcc) {
-          return iVar5;
-        }
-      }
-      else {
-        if ((*param_4 == '\0') || ((bStack_58 & 0x80) != 0)) {
-          return -0x3fffffcb;
-        }
-        iVar5 = fn_82A2C660(piVar8,&uStack_90);
-        if (iVar5 != 0) {
-          return -0x3fffffde;
-        }
-        iVar5 = fn_82A30690(param_1,uStack_40,&iStack_a0,&uStack_90,apvStack_98,&pvStack_9c);
-        if (iVar5 < 0) {
-          return iVar5;
-        }
-        *(byte *)(iStack_a0 + 0x28) = *(byte *)(iStack_a0 + 0x28) & 0xc0;
-        fn_82A2CB08(param_1,uStack_90,apvStack_98[0],pvStack_9c);
-        if (((ulonglong)bStack_52 * 0x100 + (ulonglong)bStack_53) * 0x100 + (ulonglong)bStack_54 !=
-            0) {
-          fn_82A2F770(param_1,((ulonglong)bStack_4f * 0x100 + (ulonglong)bStack_50) * 0x100 +
-                              (ulonglong)bStack_51,0,0);
-        }
-      }
-      memcpy(param_3 + 0x14,pcVar9,uVar2);
-      *(char *)(param_3 + 0xd) = (char)uVar2;
-      if ((int *)param_3[2] != piVar8) {
-        iVar5 = param_3[0x12];
-        piVar10 = param_3 + 0x12;
-        piVar7 = (int *)param_3[0x13];
-        *piVar7 = iVar5;
-        *(int **)(iVar5 + 4) = piVar7;
-        fn_82A2C4A8(param_3[2]);
-        bVar1 = *(byte *)((int)piVar8 + 0x35);
-        param_3[2] = (int)piVar8;
-        fn_82A2C520(piVar8,bVar1 & 1);
-        if (((bVar1 & 1) != 0) ||
-           (piVar7 = (int *)((int)param_1 + 0x78), (*(byte *)((int)piVar8 + 0x35) & 4) == 0)) {
-          piVar7 = piVar8;
-        }
-        iVar5 = *piVar7;
-        param_3[0x13] = (int)piVar7;
-        *piVar10 = iVar5;
-        *(int **)(iVar5 + 4) = piVar10;
-        *piVar7 = (int)piVar10;
-      }
-      iVar5 = fn_82A30700(param_1,param_3,0);
-      return iVar5;
+        leaf--;
     }
-    if (*pcVar9 == '\\') {
-      pcVar9 = pcVar9 + 1;
-      goto LAB_82a319dc;
+    length = (unsigned short)(end - leaf);
+    target.name.text = leaf;
+    target.name.length = length;
+    target.name.capacity = length;
+    if (!fn_82A2C7D8(&target.name))
+        return (int)0xc0000033;
+
+    if (request->root != 0) {
+        directory = request->root->directory;
+        if (!(directory->flags & 4) && ((file->flags ^ directory->flags) & 1))
+            return (int)0xc0000022;
+    } else {
+        directory = file->parent;
     }
-    pcVar9 = pcVar9 + -1;
-  } while( true );
+    if (file->children.next != &file->children)
+        return (int)0xc0000022;
+
+    status = fn_82A2E9B0(volume, directory, &target.name, 0, &existing);
+    if (status >= 0) {
+        if (!query->replace || (existing.flags & 0x80))
+            return (int)0xc0000035;
+        if (fn_82A2C660(directory, &target.name))
+            return (int)0xc0000022;
+        status = fn_82A30690(volume, existing.offset, &entry, &target.index, &page, &scratch);
+        if (status < 0)
+            return status;
+        {
+            Entry_82A31960 *found = entry;
+            unsigned int savedScratch = scratch;
+            void *savedPage = page;
+            unsigned int savedIndex = target.index;
+            found->flags &= 0xc0;
+            fn_82A2CB08(volume, savedIndex, savedPage, savedScratch);
+        }
+        if ((existing.count[2] * 256 + existing.count[1]) * 256 + existing.count[0] != 0) {
+            unsigned int first = (existing.first[2] * 256 + existing.first[1]) * 256 + existing.first[0];
+            fn_82A2F770(volume, first, 0, 0);
+        }
+    } else if (status != (int)0xc0000034) {
+        return status;
+    }
+    memcpy(file->name, leaf, length);
+    file->length = (unsigned char)length;
+    if (file->parent != directory) {
+        ListEntry_82A31960 *next = file->peers.next;
+        ListEntry_82A31960 *previous = file->peers.previous;
+        ListEntry_82A31960 *head;
+        unsigned int directoryMode;
+        previous->next = next;
+        next->previous = previous;
+        fn_82A2C4A8(file->parent);
+        directoryMode = directory->flags & 1;
+        file->parent = directory;
+        fn_82A2C520(directory, directoryMode);
+        if (directoryMode == 0 && (directory->flags & 4))
+            head = &volume->specialFiles;
+        else
+            head = &directory->children;
+        next = head->next;
+        file->peers.previous = head;
+        file->peers.next = next;
+        next->previous = &file->peers;
+        head->next = &file->peers;
+    }
+    return fn_82A30700(volume, file, 0);
 }

@@ -1,35 +1,25 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_830DCDB0();
-extern int fn_830DD210();
+__vector4 __vspltish(int value);
+__vector4 __vsubshs(__vector4 a, __vector4 b);
+__vector4 __vaddshs(__vector4 a, __vector4 b);
+__vector4 __vrlh(__vector4 a, __vector4 b);
 
-__vector4 fn_830DE3C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Tables_830DE3C8 {
+    char pad0[0x460];
+    __vector4 bias; /* 0x460 */
+} Tables_830DE3C8;
+
+extern void fn_830DCDB0(const unsigned char *src, int stride, __vector4 *rows, int count, int size, int mode,
+                        __vector4 shift, __vector4 rounding);
+extern int fn_830DD210(__vector4 *rows, int size, int unused, __vector4 shift, __vector4 rounding);
+
+void fn_830DE3C8(const unsigned char *src, int stride, __vector4 *rows, Tables_830DE3C8 *tables, int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2;
-
-    v0 = __vspltish(0x4);
-    r9 = 1120;
-    r29 = ((unsigned int)stack) + (112);
-    v1 = __vspltish(0x1);
-    r10 = r3 - r4;
-    r11 = (r7 << 1);
-    r8 = 0;
-    v2 = *(const __vector4 *)(((const char *)(r6) + (1120)));
-    r6 = r11 + (3);
-    r3 = r10 + (-1);
-    r31 = r5;
-    v0 = __vsubshs(v0, v2);
-    r30 = r7;
-    *(__vector4 *)(r29) = v0;
-    r3 = (unsigned int)fn_830DCDB0(r3);
-    r5 = 0;
-    v2 = *(const __vector4 *)(r29);
-    r4 = r30;
-    v1 = __vspltish(0x7);
-    r3 = r31;
-    r3 = (unsigned int)fn_830DD210(r3, r4, r5);
-    return v1;
+    __vector4 four = __vspltish(4);
+    __vector4 rounding = __vsubshs(__vrlh(four, four), tables->bias);
+    fn_830DCDB0(src - stride - 1, stride, rows, size * 2 + 3, size, 0, __vspltish(1), tables->bias);
+    fn_830DD210(rows, size, 0, __vspltish(7), rounding);
 }

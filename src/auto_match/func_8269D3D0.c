@@ -1,46 +1,49 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Iface_8269D3D0 {
+    void *vt;
+} Iface_8269D3D0;
 
-extern void fn_8268CC00();
-extern void fn_8268D758();
-extern unsigned int lbl_82005700;
-extern unsigned int lbl_82006850;
-extern unsigned int lbl_820069EC;
+typedef struct Obj_8269D3D0 {
+    void *vt;               /* 0x00 */
+    int refCount;           /* 0x04 */
+    int f8;                 /* 0x08 */
+    Iface_8269D3D0 iface;   /* 0x0c */
+    int f10;                /* 0x10 */
+    int f14;                /* 0x14 */
+    int f18;                /* 0x18 */
+    float f1c;              /* 0x1c */
+    int f20;                /* 0x20 */
+    unsigned char a[0x20];  /* 0x24 */
+    unsigned char b[0x20];  /* 0x44 */
+    short f64;              /* 0x64 */
+    unsigned char f66;      /* 0x66 */
+} Obj_8269D3D0;
 
-undefined4 * fn_8269D3D0(undefined4 *param_1,undefined4 param_2,undefined4 *param_3)
+extern void fn_8268CC00(void *p);
+extern void fn_8268D758(void *p);
+extern char lbl_82005700[];
+extern char lbl_82006850[];
+extern char lbl_820069EC[];
 
+static __forceinline void Iface_ctor_8269D3D0(Iface_8269D3D0 *i)
 {
-  param_1[2] = 0;
-  param_1[1] = 1;
-  param_1[3] = &lbl_82005700;
-  *param_1 = &lbl_82006850;
-  param_1[3] = &lbl_820069EC;
-  param_1[4] = *param_3;
-  param_1[7] = 0;
-  param_1[5] = 0xffffffff;
-  param_1[6] = 0;
-  param_1[8] = param_2;
-  fn_8268D758(param_1 + 9);
-  fn_8268CC00(param_1 + 0x11);
-  *(undefined2 *)(param_1 + 0x19) = 0;
-  *(undefined1 *)((int)param_1 + 0x66) = 0;
-  return param_1;
+    i->vt = lbl_82005700;
+}
+
+Obj_8269D3D0 *fn_8269D3D0(Obj_8269D3D0 *p, int param_2, int *param_3)
+{
+    p->f8 = 0;
+    p->refCount = 1;
+    Iface_ctor_8269D3D0(&p->iface);
+    p->vt = lbl_82006850;
+    p->iface.vt = lbl_820069EC;
+    p->f10 = *param_3;
+    p->f1c = 0.0f;
+    p->f14 = -1;
+    p->f18 = 0;
+    p->f20 = param_2;
+    fn_8268D758(p->a);
+    fn_8268CC00(p->b);
+    p->f64 = 0;
+    p->f66 = 0;
+    return p;
 }

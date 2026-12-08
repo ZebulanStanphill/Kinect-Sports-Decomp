@@ -1,109 +1,123 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_88;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a0;
-extern int fn_828114A8();
-extern int fn_828116B8();
-extern int fn_8285A7E8();
-extern int fn_8285A818();
-extern int fn_8285C968();
-extern int fn_8285CBC8();
-extern int fn_8285CD58();
-extern int fn_8285D840();
-extern int fn_8285DF00();
-extern int fn_82862C60();
-extern int fn_82862D20();
-extern int fn_82862E08();
-extern int fn_828632A8();
-extern int fn_828632B8();
-extern unsigned int lbl_8321157C;
-extern unsigned int lbl_83211588;
-extern unsigned int lbl_83211590;
-extern unsigned int lbl_83211594;
-extern unsigned int lbl_83211598;
-extern unsigned int lbl_832115A5;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
+typedef struct Geometry_8285DCF0 {
+    int id;
+    float first[2];  /* 0x04 */
+    float second[2]; /* 0x0c */
+} Geometry_8285DCF0;
 
+typedef struct Link_8285DCF0 {
+    char pad00[0x3c];
+    unsigned int id; /* 0x3c */
+} Link_8285DCF0;
 
-void fn_8285DCF0(int param_1,int param_2,unsigned char *param_3,unsigned char *param_4,
-                  unsigned char *param_5)
+typedef struct Node_8285DCF0 {
+    int id;
+    char pad04[0x2c];
+    Link_8285DCF0 **links; /* 0x30 */
+} Node_8285DCF0;
 
+typedef struct Camera_8285DCF0 {
+    char pad00[0x80];
+    float projection[16]; /* 0x80 */
+    char padc0[0x14c];
+    float scale[2];  /* 0x20c */
+    float offset[2]; /* 0x214 */
+    char pad21c[0x10];
+    float bounds[4]; /* 0x22c */
+    int filter;      /* 0x23c */
+    char pad240[8];
+    unsigned short count; /* 0x248 */
+    char pad24a[6];
+    void *vertices;       /* 0x250 */
+    float *points;        /* 0x254 */
+    unsigned char *table; /* 0x258 */
+    char pad25c[9];
+    unsigned char valid; /* 0x265 */
+} Camera_8285DCF0;
+
+extern Camera_8285DCF0 lbl_83211340;
+extern unsigned char fn_828116B8(int table, unsigned int id);
+extern void fn_828114A8(unsigned char *table, unsigned int id);
+extern Geometry_8285DCF0 *fn_8285A7E8(Link_8285DCF0 *link, int filter);
+extern int *fn_8285A818(Link_8285DCF0 *link, int filter);
+extern void fn_8285C968(Node_8285DCF0 *self, Link_8285DCF0 *link, int *base, Node_8285DCF0 **other,
+                        unsigned char **side, int *first, int *total);
+extern void fn_8285CBC8(float plane, unsigned short *count);
+extern void fn_8285CD58(void *vertices, float *projection, float *offset, float *scale, float *points);
+extern int fn_8285D840(Node_8285DCF0 *self, Link_8285DCF0 *link, unsigned char *side, Node_8285DCF0 *owner,
+                       int first, int total);
+extern void fn_8285DF00(Node_8285DCF0 *self, float *position, float *a, float *b, char enable);
+extern void fn_82862C60(float *points, unsigned short count, float *minimum, float *maximum);
+extern unsigned char fn_82862D20(float *a, float *b, float *min, float *max, float *outA, float *outB,
+                                 unsigned char *flags);
+extern void fn_82862E08(float *a, float *b, unsigned char flags, float *src, float *scale, float *mid,
+                        float *dst);
+extern unsigned char fn_828632A8(void);
+extern void fn_828632B8(Link_8285DCF0 *link, float *position, float *a, float *b);
+
+void fn_8285DCF0(int index, Node_8285DCF0 *self, float *position, float *a, float *b)
 {
-  int iVar1;
-  bool bVar2;
-  int *piVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  char cVar7;
-  unsigned char auStack_a0 [2];
-  short sStack_9e;
-  int *piStack_9c;
-  unsigned int uStack_98;
-  unsigned int uStack_94;
-  unsigned int auStack_90 [2];
-  unsigned char auStack_88 [8];
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [112];
-  
-  bVar2 = false;
-  piStack_9c = (int *)0x0;
-  iVar1 = *(int *)(*(int *)(param_2 + 0x30) + param_1 * 4);
-  auStack_90[0] = 0;
-  uStack_94 = 0;
-  uStack_98 = 0;
-  sStack_9e = 0;
-  lVar4 = fn_8285A7E8(iVar1,lbl_8321157C);
-  uVar5 = fn_8285A818(iVar1,lbl_8321157C);
-  fn_8285C968(param_2,iVar1,uVar5,&piStack_9c,auStack_90,&uStack_94,&uStack_98);
-  piVar3 = piStack_9c;
-  if ((lbl_832115A5 != '\0') && (iVar6 = fn_8285D840(piStack_9c), iVar6 != 0)) {
-    if (iVar6 == 2) {
-      iVar6 = fn_828632A8();
-      if ((iVar6 != 0) && (*piVar3 == -1)) {
-        bVar2 = true;
-      }
-      if (bVar2) {
-        fn_828632B8(iVar1,param_3,param_4,param_5);
-      }
-    }
-    else {
-      iVar6 = fn_828116B8(lbl_83211598,*(unsigned int *)(iVar1 + 0x3c));
-      if (iVar6 == 0) {
-        uVar5 = fn_828114A8(lbl_83211598,*(unsigned int *)(iVar1 + 0x3c));
-        fn_8285CBC8((double)*(float *)(param_3 + 0x10),uVar5,&sStack_9e);
-        if (sStack_9e == 0) {
-          return;
-        }
-        lbl_83211588 = sStack_9e;
-        fn_8285CD58(lbl_83211590,0xffffffff832113c0,0xffffffff83211554,0xffffffff8321154c,
-                      lbl_83211594);
-        fn_82862C60(lbl_83211594,lbl_83211588,lVar4 + 4,lVar4 + 0xc);
-      }
-      cVar7 = fn_82862D20(param_4,param_5,lVar4 + 4,lVar4 + 0xc,auStack_80,auStack_88,auStack_a0);
-      if (cVar7 == '\0') {
-        return;
-      }
-      fn_82862E08(auStack_80,auStack_88,auStack_a0[0],param_3,0xffffffff8321156c,0xffffffff83211554
-                   ,auStack_70);
-      iVar6 = fn_828632A8();
-      if ((iVar6 != 0) && (*piVar3 == -1)) {
-        bVar2 = true;
-      }
-      if (bVar2) {
-        fn_828632B8(iVar1,auStack_70,auStack_80,auStack_88);
-      }
-      param_5 = auStack_88;
-      param_4 = auStack_80;
-      param_3 = auStack_70;
-    }
-    fn_8285DF00(piVar3,param_3,param_4,param_5,1);
-  }
-  return;
-}
+    Link_8285DCF0 *link = self->links[index];
+    Camera_8285DCF0 *camera = &lbl_83211340;
+    Node_8285DCF0 *other;
+    unsigned char *side;
+    int first;
+    int total;
 
+    struct {
+        unsigned char flags;
+        unsigned short count;
+    } clip;
+
+    unsigned char draw;
+    Geometry_8285DCF0 *geometry;
+    int result;
+    int *base;
+    float clippedB[2];
+    float clippedA[2];
+    float clippedPosition[6];
+
+    draw = 0;
+    other = 0;
+    side = 0;
+    first = 0;
+    total = 0;
+    clip.count = 0;
+    geometry = fn_8285A7E8(link, camera->filter);
+    base = fn_8285A818(link, camera->filter);
+    fn_8285C968(self, link, base, &other, &side, &first, &total);
+    if (!camera->valid) {
+        return;
+    }
+    result = fn_8285D840(other, link, side, self, first, total);
+    if (!result) {
+        return;
+    }
+    if (result == 2) {
+        draw = fn_828632A8() && other->id == -1;
+        if (draw) {
+            fn_828632B8(link, position, a, b);
+        }
+        fn_8285DF00(other, position, a, b, 1);
+    } else {
+        if (!fn_828116B8((int)camera->table, link->id)) {
+            fn_828114A8(camera->table, link->id);
+            fn_8285CBC8(position[4], &clip.count);
+            if (!clip.count) {
+                return;
+            }
+            camera->count = clip.count;
+            fn_8285CD58(camera->vertices, camera->projection, camera->offset, camera->scale, camera->points);
+            fn_82862C60(camera->points, camera->count, geometry->first, geometry->second);
+        }
+        if (!fn_82862D20(a, b, geometry->first, geometry->second, clippedA, clippedB, &clip.flags)) {
+            return;
+        }
+        fn_82862E08(clippedA, clippedB, clip.flags, position, camera->bounds, camera->offset,
+                    clippedPosition);
+        draw = fn_828632A8() && other->id == -1;
+        if (draw) {
+            fn_828632B8(link, clippedPosition, clippedA, clippedB);
+        }
+        fn_8285DF00(other, clippedPosition, clippedA, clippedB, 1);
+    }
+}

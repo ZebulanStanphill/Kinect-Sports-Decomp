@@ -1,50 +1,50 @@
-unsigned __int64 fn_830C6540(int param_1,int param_2)
+typedef struct Sampling_830C6540 {
+    char pad00[0x3e];
+    unsigned short width;  /* 0x03e */
+    unsigned short height; /* 0x040 */
+    char pad42[0x516];
+    int phase; /* 0x558 */
+    char pad55c[0x64];
+    const short *firstTables[2];  /* 0x5c0 */
+    const short *secondTables[2]; /* 0x5c8 */
+} Sampling_830C6540;
 
+static __forceinline int Clamp(int sample, int lo, int hi)
 {
-  unsigned short uVar1;
-  int iVar2;
-  short sVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  
-  sVar3 = (short)param_2;
-  uVar7 = (__int64)sVar3 + 0x100;
-  uVar4 = (param_2 >> 0x11) + 0x40;
-  if (((uVar7 & 0xffffffff) >> 2 | (unsigned __int64)uVar4) < 0x80) {
-    return (unsigned __int64)*(unsigned short *)(*(int *)(param_1 + 0x5c0) + uVar4 * 2) << 0x10 |
-           (__int64)*(short *)(*(int *)(param_1 + 0x5c4) + (int)((uVar7 & 0xffffffff) << 1)) &
-           0xffffffff0000ffffU;
-  }
-  if ((uVar7 & 0xffffffff) < 0x200) {
-    uVar7 = (unsigned __int64)*(short *)(*(int *)(param_1 + 0x5c4) + (int)((uVar7 & 0xffffffff) << 1));
-  }
-  else {
-    uVar1 = *(unsigned short *)(param_1 + 0x3e);
-    uVar7 = (unsigned __int64)uVar1 - 1;
-    uVar5 = (int)sVar3 + (unsigned int)uVar1;
-    uVar6 = (int)sVar3 - (int)uVar7 ^ uVar5;
-    uVar7 = uVar7 & ~(__int64)((int)(uVar6 | uVar5) >> 0x1f) |
-            (__int64)((int)uVar5 >> 0x1f) & -(unsigned __int64)uVar1 |
-            (__int64)((int)uVar6 >> 0x1f) & (__int64)sVar3;
-  }
-  if (0x7f < uVar4) {
-    uVar9 = 1 - (unsigned __int64)*(unsigned short *)(param_1 + 0x40);
-    uVar10 = ((unsigned __int64)(unsigned int)(param_2 >> 0x11) & 0x7fffffff) * 2 +
-             ((unsigned __int64)*(unsigned int *)(param_1 + 0x558) & 0x7fffffff) * -2 + 1;
-    uVar8 = (unsigned __int64)*(unsigned short *)(param_1 + 0x40) - 1;
-    iVar2 = (int)uVar10;
-    uVar4 = iVar2 - (int)uVar9;
-    uVar5 = iVar2 - (int)uVar8 ^ uVar4;
-    return ((uVar8 & ~(__int64)((int)(uVar5 | uVar4) >> 0x1f) |
-             (__int64)((int)uVar4 >> 0x1f) & uVar9 | (__int64)((int)uVar5 >> 0x1f) & uVar10) &
-           0xffff) << 0x10 | uVar7 & 0xffffffff0000ffff;
-  }
-  return (unsigned __int64)*(unsigned short *)(*(int *)(param_1 + 0x5c0) + uVar4 * 2) << 0x10 |
-         uVar7 & 0xffffffff0000ffff;
+    int below = sample - lo;
+    int outside = (sample - hi) ^ below;
+    int insideMask = outside >> 31;
+    int belowMask = below >> 31;
+    return (hi & ~(insideMask | belowMask)) | (lo & belowMask) | (sample & insideMask);
 }
 
+static __forceinline unsigned int Pack(int x, int y)
+{
+    return ((unsigned int)y << 16) | ((unsigned short)x);
+}
+
+unsigned int fn_830C6540(const Sampling_830C6540 *self, int packed)
+{
+    int x = (short)packed;
+    unsigned int col = x + 256;
+    int adjustment = 1 - 2 * self->phase;
+    int row = packed >> 17;
+    unsigned int rowIndex = row + 64;
+    int y;
+
+    if (((col >> 2) | rowIndex) >= 128) {
+        if (col >= 512) {
+            int width = self->width;
+            x = Clamp(x, -width, width - 1);
+        } else {
+            x = self->firstTables[1][col];
+        }
+        if (rowIndex >= 128) {
+            y = Clamp(2 * row + adjustment, 1 - self->height, self->height - 1);
+        } else {
+            y = self->firstTables[0][rowIndex];
+        }
+        return Pack(x, y);
+    }
+    return Pack(self->firstTables[1][col], self->firstTables[0][rowIndex]);
+}

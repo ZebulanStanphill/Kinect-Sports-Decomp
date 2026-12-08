@@ -1,85 +1,51 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-unsigned int fn_8308A2F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+__vector4 __vcmpgtuh(__vector4 a, __vector4 b);
+__vector4 __vadduhm(__vector4 a, __vector4 b);
+__vector4 __vsubuhm(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+
+typedef union Halves_8308A2F8 {
+    unsigned short u16[8];
+    unsigned int u32[4];
+    __vector4 v;
+} Halves_8308A2F8;
+
+void fn_8308A2F8(void *self, __vector4 *data, int count, const unsigned short *limits)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r30, r31;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    Halves_8308A2F8 lo, hi, mask;
+    unsigned short a0, a1, a2, a3, a4, a5;
+    __vector4 *p;
+    __vector4 *end;
 
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r7 = 0x00000000u;
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (10))));
-    r11 = 0x00000000u;
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (4))));
-    r9 = r7 | 0xFFFFu;
-    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (6))));
-    r30 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (8))));
-    r10 = r11 | 0xFFFEu;
-    r7 = (unsigned int)(*(const unsigned short *)((r6)));
-    r11 = -1;
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (2))));
-    r30 = r30 + r9;
-    r7 = r7 + r9;
-    r6 = r6 + r9;
-    r8 = r8 + r10;
-    r3 = r3 + r10;
-    r31 = r31 + r10;
-    r9 = (r7 & 0xFFFFu);
-    r10 = (r5 << 4);
-    r7 = (r6 & 0xFFFFu);
-    *(unsigned short *)((stack + (-64))) = (unsigned short)(r9);
-    r5 = (r30 & 0xFFFFu);
-    *(unsigned short *)((stack + (-60))) = (unsigned short)(r9);
-    r6 = (r8 & 0xFFFFu);
-    *(unsigned short *)((stack + (-62))) = (unsigned short)(r7);
-    *(unsigned short *)((stack + (-56))) = (unsigned short)(r5);
-    r10 = r10 + r4;
-    *(unsigned short *)((stack + (-54))) = (unsigned short)(r5);
-    r5 = (r3 & 0xFFFFu);
-    *(unsigned short *)((stack + (-58))) = (unsigned short)(r7);
-    r7 = r11;
-    *(unsigned short *)((stack + (-40))) = (unsigned short)(r6);
-    r3 = (r31 & 0xFFFFu);
-    *(unsigned short *)((stack + (-38))) = (unsigned short)(r6);
-    r6 = 0;
-    r9 = r11;
-    *(unsigned short *)((stack + (-48))) = (unsigned short)(r5);
-    r8 = r11;
-    *(unsigned short *)((stack + (-44))) = (unsigned short)(r5);
-    r11 = r4;
-    *(unsigned short *)((stack + (-46))) = (unsigned short)(r3);
-    *(unsigned short *)((stack + (-42))) = (unsigned short)(r3);
-    *(unsigned int *)((stack + (-32))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (-28))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (-24))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (-20))) = (unsigned int)(r6);
-    if (((r4) >= (r10))) goto L_8308A410;
-    r10 = r10 - r4;
-    r9 = ((unsigned int)stack) + (-48);
-    r10 = r10 + (-1);
-    r8 = ((unsigned int)stack) + (-32);
-    r10 = (r10 >> 4);
-    r10 = r10 + (1);
-    v12 = *(const __vector4 *)(r9);
-    v11 = *(const __vector4 *)(r8);
-    ctr = r10;
-    r10 = ((unsigned int)stack) + (-64);
-    v13 = *(const __vector4 *)(r10);
-L_8308A3EC:
-    v0 = *(const __vector4 *)(r11);
-    v10 = __vcmpgtuh(v0, v12);
-    v9 = __vcmpgtuh(v0, v13);
-    v8 = __vadduhm(v9, v10);
-    v7 = __vand(v8, v11);
-    v6 = __vsubuhm(v0, v7);
-    *(__vector4 *)(r11) = v6;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_8308A3EC;
-L_8308A410:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return r3;
+    a0 = limits[0] - 1;
+    a4 = limits[4] - 1;
+    a1 = limits[1] - 1;
+    a5 = limits[5] - 2;
+    a2 = limits[2] - 2;
+    a3 = limits[3] - 2;
+    lo.u16[0] = a0;
+    lo.u16[2] = a0;
+    lo.u16[4] = a4;
+    lo.u16[5] = a4;
+    lo.u16[1] = a1;
+    lo.u16[3] = a1;
+    hi.u16[4] = a5;
+    hi.u16[5] = a5;
+    hi.u16[0] = a2;
+    hi.u16[2] = a2;
+    hi.u16[1] = a3;
+    hi.u16[3] = a3;
+    mask.u32[0] = 0xffffffff;
+    mask.u32[1] = 0xffffffff;
+    mask.u32[2] = 0xffffffff;
+    mask.u32[3] = 0;
+    end = data + count;
+    for (p = data; p < end; p++) {
+        __vector4 v = *p;
+        __vector4 over = __vadduhm(__vcmpgtuh(v, lo.v), __vcmpgtuh(v, hi.v));
+        *p = __vsubuhm(v, __vand(over, mask.v));
+    }
 }

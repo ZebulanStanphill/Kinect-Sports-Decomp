@@ -1,25 +1,29 @@
-int fn_827A8350(double param_1,int *param_2)
+typedef struct Item_827A8350 {
+    unsigned int flags; /* 0x00 */
+    char pad[12];
+    int start : 32; /* 0x10 */
+    unsigned short unused14;
+    unsigned short childDuration; /* 0x16 */
+    int duration;                 /* 0x18 */
+    unsigned char unused1c;
+    signed char childAdjustment; /* 0x1d */
+    char pad1e[10];
+    short adjustment; /* 0x28 */
+} Item_827A8350;
 
+int fn_827A8350(Item_827A8350 *item, float time)
 {
-  unsigned int uVar1;
-  int iVar2;
-  double dVar3;
-  
-  dVar3 = (double)(__int64)param_2[4];
-  if (dVar3 <= param_1) {
-    if (*param_2 < 0) {
-      uVar1 = (unsigned int)*(unsigned short *)((int)param_2 + 0x16);
-      iVar2 = (int)*(char *)((int)param_2 + 0x1d);
+    unsigned char child = (unsigned char)(item->flags >> 31);
+    float start = (float)item->start;
+    if (time >= start) {
+        int duration = child ? item->childDuration : item->duration;
+        int adjustment = child ? item->childAdjustment : item->adjustment;
+        float end = (float)adjustment;
+        end += (float)duration;
+        end += start;
+        if (time < end) {
+            return 0;
+        }
     }
-    else {
-      uVar1 = param_2[6];
-      iVar2 = (int)*(short *)(param_2 + 10);
-    }
-    if (param_1 < (double)(float)((double)((float)(__int64)iVar2 + (float)(__int64)(int)uVar1) +
-                                 dVar3)) {
-      return 0;
-    }
-  }
-  return (int)(dVar3 - param_1);
+    return (int)(start - time);
 }
-

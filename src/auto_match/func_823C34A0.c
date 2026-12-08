@@ -1,105 +1,80 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
 
-extern int fn_822AA718();
-extern int fn_823C4D40();
-extern void fn_823CE438(unsigned int, unsigned int, __vector4);
-extern void fn_823CEF08(unsigned int, unsigned int, __vector4);
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Tuning_823C34A0 {
+    char pad0[0x50];
+    __vector4 center;
+    char pad60[0xa0 - 0x60];
+    float sizeA;
+    char padA4[4];
+    float sizeB;
+    char padAC[0x280 - 0xac];
+    float margin;
+    char pad284[0x8bc - 0x284];
+    float scale;
+} Tuning_823C34A0;
+typedef struct Lane_823C34A0 {
+    __vector4 origin;
+    char pad10[8];
+    float lo;
+    char pad1c[0x38 - 0x1c];
+    float hi;
+} Lane_823C34A0;
+typedef struct LaneRef_823C34A0 { int pad0; Lane_823C34A0 *lane; } LaneRef_823C34A0;
+typedef struct Table_823C34A0 { void **items; } Table_823C34A0;
+typedef struct Self_823C34A0 {
+    char pad0[8];
+    Table_823C34A0 *table;
+    char padc[0x1c - 0xc];
+    LaneRef_823C34A0 *laneRef;
+    char pad20[0xd50 - 0x20];
+    unsigned char flag50;
+    unsigned char flag51;
+    unsigned char flag52;
+    char padd53[0xe10 - 0xd53];
+    Tuning_823C34A0 *tuning;
+} Self_823C34A0;
 
-__vector4 fn_823C34A0(unsigned int r3)
+extern int fn_823C4D40(Self_823C34A0 *self);
+extern void fn_822AA718(__vector4 *out, void *item);
+extern void fn_823CEF08(Self_823C34A0 *self, int first, __vector4 center);
+extern void fn_823CE438(Self_823C34A0 *self, int first, __vector4 center);
+
+int fn_823C34A0(Self_823C34A0 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v13, v127;
-
-    *(double *)((stack + (-48))) = (double)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3600))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = 80;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r11 = (unsigned int)&lbl_821954B0;
-    r6 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r10) + (2236))));
-    r31 = r3;
-    f13 = (double)(*(const float *)(((char *)(r10) + (168))));
-    r11 = r11 + (40);
-    f12 = (double)(*(const float *)(((char *)(r10) + (160))));
-    f11 = (double)(float)(f13 * f0);
-    f0 = (double)(float)(f12 * f0);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f10 = (double)(*(const float *)(((char *)(r10) + (640))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    v127 = *(const __vector4 *)(((const char *)(r10) + (80)));
-    r28 = 0;
-    *(__vector4 *)(r6) = v127;
-    f13 = (double)(*(const float *)(((char *)(r8) + (56))));
-    f12 = (double)(*(const float *)(((char *)(r8) + (24))));
-    f9 = (double)(float)(f0 - f11);
-    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r9 | r10);
-    f9 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f9 >= 0.0) ? f0 : f11;
-    f0 = (double)(float)(f0 * f10);
-    if (((f12) > (f13))) goto L_823C3558;
-    f11 = (double)(float)(f12 - f0);
-    f12 = (double)(*(const float *)((stack + (88))));
-    if (((f12) < (f11))) goto L_823C3578;
-    f0 = (double)(float)(f13 + f0);
-    goto L_823C3570;
-L_823C3558:
-    f11 = (double)(float)(f13 - f0);
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) < (f11))) goto L_823C3578;
-    f0 = (double)(float)(f12 + f0);
-L_823C3570:
-    r11 = 1;
-    if (((f13) < (f0))) goto L_823C357C;
-L_823C3578:
-    r11 = r28;
-L_823C357C:
-    r10 = r11 + (-1);
-    r29 = (r11 & 0xFFu);
-    if (((r29) != (0))) goto L_823C3618;
-    r3 = r31;
-    r3 = (unsigned int)fn_823C4D40(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r30 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r10 = (r30 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822AA718(r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    v13 = *(const __vector4 *)(r11);
-    r11 = 1;
-    v13 = __vsubfp(v127, v13);
-    v0 = __vmsum3fp(v0, v13);
-    *(__vector4 *)(r10) = v0;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) > (f31))) goto L_823C35E8;
-    r11 = r28;
-L_823C35E8:
-    r11 = (r11 & 0xFFu);
-    *(unsigned char *)(((char *)(r31) + (3409))) = (unsigned char)(r28);
-    *(unsigned char *)(((char *)(r31) + (3410))) = (unsigned char)(r28);
-    *(unsigned char *)(((char *)(r31) + (3408))) = (unsigned char)(r28);
-    v1 = v127;
-    r3 = r31;
-    if (((r11) == (0))) goto L_823C3614;
-    fn_823CEF08(r3, r4, v1);
-    goto L_823C3618;
-L_823C3614:
-    fn_823CE438(r3, r4, v1);
-L_823C3618:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
+    Tuning_823C34A0 *t = self->tuning;
+    Lane_823C34A0 *lane = self->laneRef->lane;
+    float hi = lane->hi;
+    float lo = lane->lo;
+    float a = t->sizeB * t->scale;
+    float b = t->sizeA * t->scale;
+    float margin = t->margin;
+    __vector4 center = t->center;
+    __vector4 pos = center;
+    float w = (b - a >= 0.0f ? b : a) * margin;
+    int within;
+    unsigned char inside;
+    if (lo <= hi)
+        within = !(pos.vector4_f32[2] < lo - w) && pos.vector4_f32[2] < w + hi;
+    else
+        within = !(pos.vector4_f32[2] < hi - w) && pos.vector4_f32[2] < w + lo;
+    inside = within != 0;
+    if (!inside) {
+        int idx = fn_823C4D40(self);
+        unsigned char ahead;
+        fn_822AA718(&pos, self->table->items[idx]);
+        pos = __vmsum3fp(pos, __vsubfp(center, self->laneRef->lane->origin));
+        ahead = pos.vector4_f32[0] > 0.0f;
+        self->flag51 = 0;
+        self->flag52 = 0;
+        self->flag50 = 0;
+        if (ahead)
+            fn_823CEF08(self, idx == 0, center);
+        else
+            fn_823CE438(self, idx == 0, center);
+    }
+    return !inside;
 }

@@ -1,61 +1,74 @@
-extern int fn_82642670();
-extern int fn_82642740();
-
-
-void fn_826427F8(int param_1,unsigned __int64 param_2,unsigned int *param_3,int param_4)
-
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef union Ent_826427F8 { unsigned w; struct { unsigned char b0, b1, b2, key; } b; } Ent_826427F8;
+extern void fn_82642670(void *, void *, Ent_826427F8 *);
+extern void fn_82642740(void *, void *, Ent_826427F8 *, Ent_826427F8 *);
+typedef struct A_826427F8 { char pad[0x14]; unsigned flags; int f18; int f1c; } A_826427F8;
+typedef struct B_826427F8 { char pad[0x14]; unsigned flags; } B_826427F8;
+void fn_826427F8(A_826427F8 *a, void *ctx, unsigned *out, B_826427F8 *b)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned int *puVar8;
-  
-  if (((*(unsigned int *)(param_1 + 0x14) & 0x40000) == 0) &&
-     ((param_4 == 0 || ((*(unsigned int *)(param_4 + 0x14) & 0x20000) == 0)))) {
-    uVar4 = (unsigned __int64)(*(unsigned int *)(param_1 + 0x14) >> 5) & 0x1f;
-    uVar6 = 0;
-    puVar8 = (unsigned int *)((*(int *)(param_1 + 0x1c) + *(int *)(param_1 + 0x18) + 9) * 4 + param_1);
-    if (param_4 == 0) {
-      puVar5 = (unsigned int *)0x0;
-      uVar2 = 0;
-      uVar3 = 0;
+  if ((a->flags & 0x40000) == 0 && (b == 0 || (b->flags & 0x20000) == 0)) {
+    unsigned na = (a->flags >> 5) & 0x1f;
+    unsigned i = 0;
+    Ent_826427F8 *pa = (Ent_826427F8 *)a + (a->f1c + a->f18 + 9);
+    Ent_826427F8 *pb;
+    unsigned nb, low;
+    if (b != 0) {
+      unsigned f = b->flags;
+      pb = (Ent_826427F8 *)b + 8;
+      low = f & 0x1f;
+      nb = (f >> 5) & 0x1f;
+      if ((f & 0x1f) != 0) low--;
+    } else {
+      pb = 0;
+      nb = 0;
+      low = 0;
     }
-    else {
-      uVar1 = *(unsigned int *)(param_4 + 0x14);
-      puVar5 = (unsigned int *)(param_4 + 0x20);
-      uVar3 = uVar1 & 0x1f;
-      uVar2 = (unsigned __int64)(uVar1 >> 5) & 0x1f;
-      if ((uVar1 & 0x1f) != 0) {
-        uVar3 = uVar3 - 1;
+    for (; nb != 0; nb--) {
+      unsigned char key = pb->b.key;
+      for (; i < na; pa++) {
+        if (!(pa->b.key < key)) break;
+        fn_82642670(a, ctx, pa);
+        i++;
       }
+      if (((pa->w ^ pb->w) & 0xf00) != 0) fn_82642740(a, ctx, pa, pb);
+      pa++;
+      pb++;
+      i++;
     }
-    for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-      uVar1 = *puVar5;
-      for (; ((uVar6 & 0xffffffff) < uVar4 && ((unsigned char)*puVar8 < (unsigned char)uVar1)); puVar8 = puVar8 + 1) {
-        fn_82642670(param_1,param_2,puVar8);
-        uVar6 = uVar6 + 1;
-      }
-      if (((*puVar8 ^ *puVar5) & 0xf00) != 0) {
-        fn_82642740(param_1,param_2,puVar8,puVar5);
-      }
-      puVar8 = puVar8 + 1;
-      puVar5 = puVar5 + 1;
-      uVar6 = uVar6 + 1;
-    }
-    if ((uVar6 & 0xffffffff) < uVar4) {
-      lVar7 = uVar4 - uVar6;
+    if (i < na) {
+      unsigned n = na - i;
       do {
-        fn_82642670(param_1,param_2,puVar8);
-        lVar7 = lVar7 + -1;
-        puVar8 = puVar8 + 1;
-      } while (lVar7 != 0);
+        fn_82642670(a, ctx, pa);
+        pa++;
+        n--;
+      } while (n != 0);
     }
-    *param_3 = (uVar3 & 0xf) << 0x14 | *param_3 & 0xff0fffff;
+    *out = (low & 0xf) << 20 | (*out & 0xff0fffff);
   }
-  return;
 }
-

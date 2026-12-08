@@ -1,97 +1,171 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82B8BD80();
-extern int fn_82B8D5B0();
+typedef struct Instr_82AC9FE8 Instr_82AC9FE8;
 
+typedef struct Operand_82AC9FE8 {
+    unsigned int pad0 : 1;
+    unsigned int pinned : 1;
+    unsigned int pad2 : 2;
+    unsigned int type : 3;
+    unsigned int opcode : 8;
+    unsigned int rest : 17;
+    struct Operand_82AC9FE8 *nextUser;
+    struct Operand_82AC9FE8 *nextOperand;
+    Instr_82AC9FE8 *def;
+    Instr_82AC9FE8 *target;
+} Operand_82AC9FE8;
 
-void fn_82AC9FE8(int param_1)
+struct Instr_82AC9FE8 {
+    Operand_82AC9FE8 *users;
+    Operand_82AC9FE8 *operands;
+    unsigned int pad8 : 5;
+    unsigned int marked : 1;
+    unsigned int pad8b : 12;
+    unsigned int kind : 7;
+    unsigned int pad8c : 1;
+    unsigned int hasOperands : 1;
+    unsigned int pad8d : 5;
+    char padC[0x28 - 0xc];
+    unsigned int next;
+};
 
+typedef struct Link_82AC9FE8 {
+    unsigned int prev;
+    unsigned int next;
+} Link_82AC9FE8;
+
+typedef struct Block_82AC9FE8 {
+    int pad0;
+    unsigned int next;
+    char pad8[8];
+    Link_82AC9FE8 instrs[2];
+} Block_82AC9FE8;
+
+typedef struct Function_82AC9FE8 {
+    Link_82AC9FE8 blocks;
+} Function_82AC9FE8;
+
+extern void fn_82B8BD80(Function_82AC9FE8 *func, Instr_82AC9FE8 *instr, int a, int b);
+extern void fn_82B8D5B0(Function_82AC9FE8 *func, Operand_82AC9FE8 *user, int a);
+
+static __forceinline Block_82AC9FE8 *FirstBlock(Link_82AC9FE8 *list)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  
-  for (uVar1 = *(unsigned int *)(param_1 + 4); ((uVar1 & 1) == 0 && (uVar1 != 0));
-      uVar1 = *(unsigned int *)((uVar1 & 0xfffffffe) + 4)) {
-    if ((*(unsigned int *)(uVar1 + 0x14) & 1) == 0) {
-      uVar7 = *(unsigned int *)(uVar1 + 0x14);
-      iVar6 = uVar1 + 0x10;
+    if (list->next & 1) {
+        return 0;
     }
-    else {
-      uVar7 = *(unsigned int *)(uVar1 + 0x1c);
-      iVar6 = uVar1 + 0x18;
-    }
-    uVar7 = -(unsigned int)((uVar7 & 1) == 0) & uVar7;
-    if (uVar7 != 0) {
-LAB_82aca044:
-      do {
-        *(unsigned int *)(uVar7 + 8) = *(unsigned int *)(uVar7 + 8) & 0xfbffffff;
-        uVar7 = *(unsigned int *)((uVar7 & 0xfffffffe) + 0x28);
-        if ((uVar7 & 1) == 0) {
-          if (uVar7 != 0) goto LAB_82aca044;
-        }
-        if (((iVar6 == uVar1 + 0x18) || (uVar7 = *(unsigned int *)(uVar1 + 0x1c), (uVar7 & 1) != 0)) ||
-           (iVar6 = uVar1 + 0x18, uVar7 == 0)) break;
-      } while( true );
-    }
-  }
-  uVar1 = *(unsigned int *)(param_1 + 4);
-  do {
-    if (((uVar1 & 1) != 0) || (uVar1 == 0)) {
-      return;
-    }
-    for (piVar2 = *(int **)(uVar1 + 0x1c); (((unsigned int)piVar2 & 1) == 0 && (piVar2 != (int *)0x0));
-        piVar2 = *(int **)(((unsigned int)piVar2 & 0xfffffffe) + 0x28)) {
-      uVar7 = piVar2[2];
-      uVar5 = uVar7 >> 7 & 0x7f;
-      if (uVar5 == 0x53) {
-LAB_82aca210:
-        piVar2[2] = uVar7 | 0x4000000;
-        fn_82B8BD80(param_1,piVar2,0,0);
-      }
-      else {
-        if ((uVar5 < 0x5b) || (bVar4 = true, 0x5e < uVar5)) {
-          bVar4 = false;
-        }
-        if (bVar4) goto LAB_82aca210;
-        if ((uVar7 >> 5 & 1) != 0) {
-          for (puVar3 = (unsigned int *)piVar2[1]; (puVar3 != (unsigned int *)0x0 && ((*puVar3 & 0xe000000) == 0));
-              puVar3 = (unsigned int *)puVar3[2]) {
-          }
-          uVar5 = *puVar3 >> 0x11 & 0xff;
-          if ((0x1f < uVar5) && ((uVar5 < 0x26 || ((0x3d < uVar5 && (uVar5 < 0x40)))))) {
-            piVar2[2] = uVar7 | 0x4000000;
-            fn_82B8BD80(param_1,piVar2,0,0);
-            for (puVar3 = (unsigned int *)*piVar2; puVar3 != (unsigned int *)0x0; puVar3 = (unsigned int *)puVar3[1]) {
-              if (((*puVar3 & 0x40000000) != 0) || (bVar4 = true, (*puVar3 & 0xe000000) != 0)) {
-                bVar4 = false;
-              }
-              if (!bVar4) {
-                fn_82B8D5B0(param_1,puVar3,0);
-              }
-            }
-            for (puVar3 = (unsigned int *)piVar2[1]; puVar3 != (unsigned int *)0x0; puVar3 = (unsigned int *)puVar3[2]) {
-              uVar7 = puVar3[4];
-              if (uVar7 != 0) {
-                if (((*puVar3 & 0xe000000) == 0) ||
-                   (bVar4 = true, (*(unsigned int *)(puVar3[3] + 8) >> 5 & 1) == 0)) {
-                  bVar4 = false;
-                }
-                if (bVar4) {
-                  *(unsigned int *)(uVar7 + 8) = *(unsigned int *)(uVar7 + 8) | 0x4000000;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    uVar1 = *(unsigned int *)((uVar1 & 0xfffffffe) + 4);
-  } while( true );
+    return (Block_82AC9FE8 *)list->next;
 }
 
+static __forceinline Block_82AC9FE8 *NextBlock(Block_82AC9FE8 *block)
+{
+    unsigned int next = ((Block_82AC9FE8 *)((unsigned int)block & ~1u))->next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Block_82AC9FE8 *)next;
+}
+
+static __forceinline Instr_82AC9FE8 *FirstInstr(Link_82AC9FE8 *list)
+{
+    if (list->next & 1) {
+        return 0;
+    }
+    return (Instr_82AC9FE8 *)list->next;
+}
+
+static __forceinline Instr_82AC9FE8 *NextInstr(Instr_82AC9FE8 *instr)
+{
+    unsigned int next = ((Instr_82AC9FE8 *)((unsigned int)instr & ~1u))->next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Instr_82AC9FE8 *)next;
+}
+
+static __forceinline int NotNull(Operand_82AC9FE8 *op)
+{
+    if (op) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char HasOperands(Instr_82AC9FE8 *instr)
+{
+    return instr->hasOperands;
+}
+
+static __forceinline unsigned char IsSpecialKind(unsigned int kind)
+{
+    return kind >= 0x5b && kind <= 0x5e;
+}
+
+static __forceinline unsigned char IsPlainUser(Operand_82AC9FE8 *user)
+{
+    return !user->pinned && user->type == 0;
+}
+
+static __forceinline unsigned char HasLiveDef(Operand_82AC9FE8 *op)
+{
+    return op->type != 0 && HasOperands(op->def);
+}
+
+void fn_82AC9FE8(Function_82AC9FE8 *func)
+{
+    Block_82AC9FE8 *block;
+    Instr_82AC9FE8 *instr;
+    Link_82AC9FE8 *list;
+    Operand_82AC9FE8 *op;
+    unsigned int value;
+
+    for (block = FirstBlock(&func->blocks); block != 0; block = NextBlock(block)) {
+        if (block->instrs[0].next & 1) {
+            instr = (Instr_82AC9FE8 *)block->instrs[1].next;
+            list = &block->instrs[1];
+        } else {
+            instr = (Instr_82AC9FE8 *)block->instrs[0].next;
+            list = &block->instrs[0];
+        }
+        instr = ((unsigned int)instr & 1) ? 0 : instr;
+        while (instr != 0) {
+            instr->marked = 0;
+            instr = NextInstr(instr);
+            if (instr != 0) {
+                continue;
+            }
+            if (list == &block->instrs[1]) {
+                break;
+            }
+            list = &block->instrs[1];
+            instr = FirstInstr(list);
+        }
+    }
+    for (block = FirstBlock(&func->blocks); block != 0; block = NextBlock(block)) {
+        for (instr = FirstInstr(&block->instrs[1]); instr != 0; instr = NextInstr(instr)) {
+            if (instr->kind == 0x53 || IsSpecialKind(instr->kind)) {
+                instr->marked = 1;
+                fn_82B8BD80(func, instr, 0, 0);
+            } else if (HasOperands(instr)) {
+                for (op = instr->operands; NotNull(op) && op->type == 0; op = op->nextOperand) {
+                }
+                value = op->opcode;
+                if (value >= 0x20 && (value <= 0x25 || (value > 0x3d && value <= 0x3f))) {
+                    instr->marked = 1;
+                    fn_82B8BD80(func, instr, 0, 0);
+                    for (op = instr->users; NotNull(op); op = op->nextUser) {
+                        if (!IsPlainUser(op)) {
+                            fn_82B8D5B0(func, op, 0);
+                        }
+                    }
+                    for (op = instr->operands; NotNull(op); op = op->nextOperand) {
+                        Instr_82AC9FE8 *target = op->target;
+
+                        if (target != 0 && HasLiveDef(op)) {
+                            target->marked = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

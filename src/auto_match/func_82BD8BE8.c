@@ -1,82 +1,123 @@
-extern unsigned int *auStack_50;
-extern int fn_82A1F2F8();
-extern int fn_82BD8360();
-extern int fn_82BD8488();
-extern int fn_82BD8558();
-extern int fn_82BD8628();
-extern int fn_82F68CC0();
+typedef struct Packet_82BD8BE8 {
+    int reserved;
+    unsigned int length;
+    void *buffer;
+    unsigned char pad0c[0xc];
+    unsigned __int64 timestamp; /* 0x18 */
+} Packet_82BD8BE8;
 
+typedef struct Node_82BD8BE8 {
+    Packet_82BD8BE8 *packet;
+    struct Node_82BD8BE8 *next;
+} Node_82BD8BE8;
 
-__int64 fn_82BD8BE8(int param_1,unsigned short *param_2,unsigned __int64 param_3)
+typedef struct Queue_82BD8BE8 {
+    Node_82BD8BE8 *head;
+    Node_82BD8BE8 *tail;
+} Queue_82BD8BE8;
 
+typedef struct State_82BD8BE8 {
+    unsigned char pad00[0x10];
+    __int64 pending;
+    __int64 total;
+    short phase;
+    unsigned char pad22[0x2a];
+    int initialized;
+    unsigned char pad50[0xe0];
+    int received;
+    unsigned char stream;
+    unsigned char pad135[3];
+    int ignored;
+    unsigned char pad13c[0x3c];
+    unsigned int limit;
+    unsigned int size;
+    Queue_82BD8BE8 freeList;
+} State_82BD8BE8;
+
+extern unsigned int fn_82A1F2F8(void);
+extern unsigned int fn_82BD8360(State_82BD8BE8 *, unsigned short, unsigned __int64 *);
+extern void fn_82BD8558(State_82BD8BE8 *, unsigned short);
+extern void fn_82BD8628(State_82BD8BE8 *);
+extern int fn_82BD8488(State_82BD8BE8 *, Node_82BD8BE8 *);
+extern void *memcpy(void *, const void *, unsigned int);
+
+static __forceinline Node_82BD8BE8 *Pop(Queue_82BD8BE8 *list)
 {
-  unsigned short uVar1;
-  int *piVar2;
-  unsigned char bVar3;
-  unsigned short uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  __int64 lVar6;
-  unsigned __int64 auStack_50 [10];
-  
-  uVar1 = *param_2;
-  uVar4 = uVar1 >> 1 & 0x7ff;
-  bVar3 = (unsigned char)(uVar1 >> 0xc);
-  if (*(int *)(param_1 + 0x4c) == 0) {
-    uVar5 = fn_82A1F2F8();
-    *(unsigned char *)(param_1 + 0x134) = bVar3;
-    *(unsigned short *)(param_1 + 0x20) = uVar4;
-    *(unsigned __int64 *)(param_1 + 0x18) = uVar5 & 0xffffffff;
-    *(unsigned __int64 *)(param_1 + 0x10) = 0;
-    *(unsigned int *)(param_1 + 0x4c) = 1;
-  }
-  if (uVar1 >> 0xc != (unsigned short)*(unsigned char *)(param_1 + 0x134)) {
-    fn_82BD8628(param_1);
-    *(unsigned char *)(param_1 + 0x134) = bVar3;
-  }
-  uVar7 = fn_82BD8360(param_1,uVar4,auStack_50);
-  *(int *)(param_1 + 0x130) = *(int *)(param_1 + 0x130) + 1;
-  if (uVar7 != 0) {
-    if (uVar7 == 1) {
-      if (uVar1 >> 0xc == (unsigned short)*(unsigned char *)(param_1 + 0x134)) {
-        *(int *)(param_1 + 0x138) = *(int *)(param_1 + 0x138) + 1;
-        return 1;
-      }
-      return 1;
+    Node_82BD8BE8 *node = list->head;
+    if (node != 0) {
+        if (node == list->tail)
+            list->tail = 0;
+        list->head = node->next;
+        node->next = 0;
     }
-    if (2 < uVar7) {
-      return 0;
-    }
-    if (*(unsigned int *)(param_1 + 0x178) <= *(unsigned int *)(param_1 + 0x17c)) {
-      return 1;
-    }
-    fn_82BD8558(param_1);
-    fn_82BD8360();
-  }
-  piVar2 = *(int **)(param_1 + 0x180);
-  if (piVar2 != (int *)0x0) {
-    if (piVar2 == *(int **)(param_1 + 0x184)) {
-      *(unsigned int *)(param_1 + 0x184) = 0;
-    }
-    *(int *)(param_1 + 0x180) = piVar2[1];
-    piVar2[1] = 0;
-    *(unsigned __int64 *)(*piVar2 + 0x18) = auStack_50[0];
-    fn_82F68CC0(*(unsigned int *)(*piVar2 + 8),param_2,param_3);
-    *(int *)(*piVar2 + 4) = (int)param_3;
-    lVar6 = fn_82BD8488(param_1,piVar2);
-    if (-1 < lVar6) {
-      return lVar6;
-    }
-    piVar2[1] = 0;
-    if (*(int *)(param_1 + 0x184) == 0) {
-      *(int *)(param_1 + 0x180) = (int)piVar2;
-    }
-    else {
-      *(int **)(*(int *)(param_1 + 0x184) + 4) = piVar2;
-    }
-    *(int **)(param_1 + 0x184) = piVar2;
-    *(int *)(param_1 + 0x130) = *(int *)(param_1 + 0x130) + -1;
-  }
-  return 1;
+    return node;
 }
 
+static __forceinline void Push(Queue_82BD8BE8 *list, Node_82BD8BE8 *node)
+{
+    node->next = 0;
+    if (list->tail != 0)
+        list->tail->next = node;
+    else
+        list->head = node;
+    list->tail = node;
+}
+
+int fn_82BD8BE8(State_82BD8BE8 *self, const unsigned short *data, unsigned int length)
+{
+    unsigned short header = *data;
+    __int64 zero = 0;
+    int result = (int)zero;
+    unsigned short sequence = (header >> 1) & 0x7ff;
+    unsigned int stream = header >> 12;
+    unsigned __int64 timestamp;
+    unsigned int disposition;
+    Node_82BD8BE8 *node;
+
+    if (self->initialized == 0) {
+        unsigned int now = fn_82A1F2F8();
+        self->stream = stream;
+        self->phase = sequence;
+        self->total = now;
+        self->pending = zero;
+        self->initialized = 1;
+    }
+    if ((unsigned char)stream != self->stream) {
+        fn_82BD8628(self);
+        self->stream = stream;
+    }
+    disposition = fn_82BD8360(self, sequence, &timestamp);
+    ++self->received;
+    switch (disposition) {
+    case 2:
+        if (self->size >= self->limit)
+            goto accepted;
+        fn_82BD8558(self, sequence);
+        fn_82BD8360(self, sequence, &timestamp);
+        /* fall through */
+    case 0:
+        node = Pop(&self->freeList);
+        if (node == 0)
+            goto accepted;
+        node->packet->timestamp = timestamp;
+        memcpy(node->packet->buffer, data, length);
+        node->packet->length = length;
+        result = fn_82BD8488(self, node);
+        if (result >= 0)
+            goto done;
+        Push(&self->freeList, node);
+        --self->received;
+        goto accepted;
+    case 1:
+        result = 1;
+        if ((unsigned char)stream == self->stream)
+            ++self->ignored;
+        break;
+    }
+    goto done;
+
+accepted:
+    result = 1;
+done:
+    return result;
+}

@@ -1,56 +1,99 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Link_824994F8 {
+    struct Link_824994F8 *next;
+    struct Link_824994F8 *previous;
+} Link_824994F8;
 
-extern int fn_8248F890();
-extern void fn_82497430();
-extern unsigned int lbl_821BEBB8;
-extern unsigned int lbl_821BEFDC;
+typedef struct Vector_824994F8 {
+    void *begin;
+    void *end;
+    void *capacity;
+} Vector_824994F8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct List_824994F8 {
+    unsigned short allocator;
+    Link_824994F8 *head;
+    unsigned int size;
+    unsigned int reserved;
+    Vector_824994F8 buckets;
+    char reserved44[12];
+    float loadFactor;
+} List_824994F8;
 
-undefined4 * fn_824994F8(undefined4 *param_1)
+typedef struct State_824994F8 {
+    int status;
+    int index;
+    int count;
+    char pad0c[4];
+    unsigned char visible;
+    unsigned char active;
+    unsigned char pending;
+} State_824994F8;
 
+typedef struct Secondary_824994F8 {
+    const void *vtable; /* 0x00 */
+    void *context;      /* 0x04 */
+    char pad08[0x48];
+    State_824994F8 state; /* 0x50 */
+} Secondary_824994F8;
+
+typedef struct Layer_824994F8 {
+    const void *vtable; /* 0x00 */
+    char pad04[0xc];
+    Secondary_824994F8 secondary; /* 0x10 */
+    char pad74[0x1c];
+    List_824994F8 elements; /* 0x90 */
+} Layer_824994F8;
+
+extern const char lbl_821BEBB8[];
+extern const char lbl_821BEFDC[];
+extern void *fn_8248F890(unsigned int size);
+extern void fn_82497430(List_824994F8 *list, unsigned int count);
+
+static __forceinline void InitVector(Vector_824994F8 *vector)
 {
-  int iVar1;
-  undefined2 uStack_30;
-  
-  *param_1 = &lbl_821BEFDC;
-  param_1[5] = 0;
-  param_1[4] = &lbl_821BEBB8;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  *(undefined1 *)(param_1 + 0x1c) = 0;
-  *(undefined1 *)((int)param_1 + 0x71) = 0;
-  *(undefined1 *)((int)param_1 + 0x72) = 0;
-  *(undefined2 *)(param_1 + 0x24) = uStack_30;
-  param_1[0x26] = 0;
-  iVar1 = fn_8248F890(0xa0);
-  param_1[0x25] = iVar1;
-  *(int *)iVar1 = iVar1;
-  *(undefined4 *)(param_1[0x25] + 4) = param_1[0x25];
-  param_1[0x28] = 0;
-  param_1[0x29] = 0;
-  param_1[0x2a] = 0;
-  param_1[0x2e] = 0x3f800000;
-  fn_82497430(param_1 + 0x24,8);
-  return param_1;
+    vector->begin = 0;
+    vector->end = 0;
+    vector->capacity = 0;
+}
+
+static __forceinline void SetupList(List_824994F8 *list, const unsigned short *allocator)
+{
+    Link_824994F8 *head;
+
+    list->allocator = *allocator;
+    list->size = 0;
+    head = fn_8248F890(0xa0);
+    list->head = head;
+    head->next = head;
+    list->head->previous = list->head;
+    InitVector(&list->buckets);
+    list->loadFactor = 1.0f;
+    fn_82497430(list, 8);
+}
+
+static __forceinline void InitState(State_824994F8 *state)
+{
+    state->status = 0;
+    state->index = 0;
+    state->count = 0;
+    state->visible = 0;
+    state->active = 0;
+    state->pending = 0;
+}
+
+static __forceinline void InitSecondary(Secondary_824994F8 *secondary)
+{
+    secondary->context = 0;
+    secondary->vtable = lbl_821BEBB8;
+    InitState(&secondary->state);
+}
+
+Layer_824994F8 *fn_824994F8(Layer_824994F8 *self)
+{
+    unsigned short allocator;
+
+    self->vtable = lbl_821BEFDC;
+    InitSecondary(&self->secondary);
+    SetupList(&self->elements, &allocator);
+    return self;
 }

@@ -1,54 +1,69 @@
-extern unsigned int *auStack_20;
-extern int fn_8267BED0();
+typedef struct Sub {
+    short g, h, i, j;
+} Sub;
 
+typedef struct Elem {
+    int a, b, c, d, e, f;
+    Sub s;
+    short x, y;
+} Elem;
 
-void fn_827B86F8(unsigned int *param_1,unsigned int *param_2)
+typedef struct Block {
+    Elem e[127];
+    struct Block *next;
+} Block;
 
+typedef struct Pool {
+    Block *head;
+    Block *cur;
+    unsigned int used;
+    Elem *free;
+    int heap;
+} Pool;
+
+extern Block *fn_8267BED0(int, int, int *);
+
+void fn_827B86F8(Pool *pool, Elem *src)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int auStack_20 [2];
-  
-  puVar3 = (unsigned int *)param_1[3];
-  if (puVar3 == (unsigned int *)0x0) {
-    uVar2 = param_1[2];
-    if (uVar2 < 0x7f) {
-      iVar4 = uVar2 + 1;
-      puVar3 = (unsigned int *)(uVar2 * 0x24 + param_1[1]);
-    }
-    else {
-      auStack_20[0] = 0xc3;
-      puVar3 = (unsigned int *)fn_8267BED0(param_1[4],0x11e0,auStack_20);
-      puVar3[0x477] = 0;
-      if (param_1[1] == 0) {
-        *param_1 = puVar3;
-      }
-      else {
-        *(unsigned int **)(param_1[1] + 0x11dc) = puVar3;
-      }
-      iVar4 = 1;
-      param_1[1] = puVar3;
-    }
-    param_1[2] = iVar4;
-  }
-  else {
-    param_1[3] = *puVar3;
-  }
-  *puVar3 = *param_2;
-  puVar3[1] = param_2[1];
-  puVar3[2] = param_2[2];
-  puVar3[3] = param_2[3];
-  puVar3[4] = param_2[4];
-  puVar3[5] = param_2[5];
-  *(unsigned short *)(puVar3 + 6) = *(unsigned short *)(param_2 + 6);
-  *(unsigned short *)((int)puVar3 + 0x1a) = *(unsigned short *)((int)param_2 + 0x1a);
-  *(unsigned short *)(puVar3 + 7) = *(unsigned short *)(param_2 + 7);
-  *(unsigned short *)((int)puVar3 + 0x1e) = *(unsigned short *)((int)param_2 + 0x1e);
-  uVar1 = *(unsigned short *)((int)param_2 + 0x22);
-  *(unsigned short *)(puVar3 + 8) = *(unsigned short *)(param_2 + 8);
-  *(unsigned short *)((int)puVar3 + 0x22) = uVar1;
-  return;
-}
+    Elem *e;
+    Block *b;
+    unsigned int n;
+    unsigned int used;
+    int tag;
 
+    e = pool->free;
+    if (e != 0) {
+        pool->free = *(Elem **)e;
+    } else {
+        used = pool->used;
+        if (used < 127) {
+            e = pool->cur->e;
+            n = used + 1;
+            e += used;
+        } else {
+            tag = 0xc3;
+            e = (Elem *)fn_8267BED0(pool->heap, 0x11e0, &tag);
+            ((Block *)e)->next = 0;
+            if (pool->cur != 0) {
+                pool->cur->next = (Block *)e;
+            } else {
+                pool->head = (Block *)e;
+            }
+            n = 1;
+            pool->cur = (Block *)e;
+        }
+        pool->used = n;
+    }
+    e->a = src->a;
+    e->b = src->b;
+    e->c = src->c;
+    e->d = src->d;
+    e->e = src->e;
+    e->f = src->f;
+    e->s = src->s;
+    {
+        short t = src->y;
+        e->x = src->x;
+        e->y = t;
+    }
+}

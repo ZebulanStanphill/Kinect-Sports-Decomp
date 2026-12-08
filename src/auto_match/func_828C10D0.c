@@ -1,62 +1,60 @@
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_50;
-extern int fn_822315A0();
-extern int fn_828A17A0();
-extern int fn_828C01A0();
-extern int fn_828D0BE0();
-extern int fn_82F68CC0();
-extern unsigned int iStack_4c;
-extern unsigned int lbl_83213FC8;
-extern unsigned int stack0x00000000;
+extern void *memcpy(void *, const void *, unsigned int);
+typedef struct Pair_828C10D0 { unsigned p0; unsigned p1; } Pair_828C10D0;
+typedef struct Tmp_828C10D0 { unsigned a; unsigned b; Pair_828C10D0 c; } Tmp_828C10D0;
+typedef struct Cb_828C10D0 { struct CbVt_828C10D0 *vt; } Cb_828C10D0;
+typedef struct CbVt_828C10D0 { void *s0, *s4, *s8; void (*sc)(Cb_828C10D0 *, int); } CbVt_828C10D0;
+typedef struct Src_828C10D0 { unsigned char b[0x54]; } Src_828C10D0;
+typedef struct Arg_828C10D0 { char pad[0x10]; Cb_828C10D0 *f10; } Arg_828C10D0;
+typedef struct Obj_828C10D0 { char pad[0x70]; unsigned f70; unsigned f74; unsigned f78; } Obj_828C10D0;
+extern void fn_822315A0(unsigned);
+extern unsigned fn_828A17A0(void);
+extern void fn_828C01A0(void *, Arg_828C10D0 *);
+extern Pair_828C10D0 *fn_828D0BE0(Tmp_828C10D0 *, unsigned, int, void *, void *, void *);
+extern unsigned lbl_83213FC8;
 
-
-int fn_828C10D0(int param_1,unsigned int param_2,__int64 param_3,int *param_4)
-
+static __inline unsigned Take_828C10D0(unsigned *p)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  unsigned int auStack_48 [18];
-  
-  fn_82F68CC0(param_1,param_3,0x54);
-  fn_828C01A0(param_1 + 0x58,param_4);
-  *(unsigned int *)(param_1 + 0x70) = 0;
-  *(unsigned int *)(param_1 + 0x74) = 0;
-  *(unsigned int *)(param_1 + 0x78) = param_2;
-  uVar5 = (unsigned __int64)lbl_83213FC8;
-  if (uVar5 == 0) {
-    uVar5 = fn_828A17A0();
-  }
-  puVar3 = (unsigned int *)
-           fn_828D0BE0(&stack0x00000000 + -0x50,uVar5,0,param_3 + 0x1c,param_3 + 0x14,
-                             param_3 + 0x40);
-  uVar4 = 0;
-  uVar6 = 0;
-  if ((unsigned int *)(&stack0x00000000 + -0x48) != puVar3) {
-    uVar6 = puVar3[1];
-    puVar3[1] = 0;
-    uVar4 = *puVar3;
-    *puVar3 = 0;
-  }
-  iVar1 = *(int *)(param_1 + 0x74);
-  *(unsigned int *)(param_1 + 0x74) = uVar6;
-  *(unsigned int *)(param_1 + 0x70) = uVar4;
-  if (iVar1 != 0) {
-    fn_822315A0();
-  }
-  if (iStack_4c != 0) {
-    fn_822315A0();
-  }
-  piVar2 = (int *)param_4[4];
-  if (piVar2 != (int *)0x0) {
-    (**(int (***)())(*piVar2 + 0xc))(piVar2,param_4 != piVar2);
-    param_4[4] = 0;
-  }
-  return param_1;
+  unsigned v = *p;
+  *p = 0;
+  return v;
 }
 
+static __inline void Assign_828C10D0(Pair_828C10D0 *p, unsigned a, unsigned b)
+{
+  unsigned old = p->p1;
+  p->p1 = b;
+  p->p0 = a;
+  if (old != 0)
+    fn_822315A0(old);
+}
+
+Obj_828C10D0 *fn_828C10D0(Obj_828C10D0 *o, unsigned a2, unsigned char *src, Arg_828C10D0 *arg)
+{
+  Tmp_828C10D0 tmp;
+  Pair_828C10D0 *r;
+  Pair_828C10D0 *pr;
+  unsigned key, n0, n1;
+  Cb_828C10D0 *cb;
+  memcpy(o, src, 0x54);
+  fn_828C01A0((char *)o + 0x58, arg);
+  pr = (Pair_828C10D0 *)&o->f70;
+  pr->p0 = 0;
+  pr->p1 = 0;
+  o->f78 = a2;
+  r = fn_828D0BE0(&tmp, lbl_83213FC8 ? lbl_83213FC8 : fn_828A17A0(), 0, src + 0x1c, src + 0x14, src + 0x40);
+  n0 = 0;
+  n1 = 0;
+  if (&tmp.c != r) {
+    n1 = Take_828C10D0(&r->p1);
+    n0 = Take_828C10D0(&r->p0);
+  }
+  Assign_828C10D0(pr, n0, n1);
+  if (tmp.b != 0)
+    fn_822315A0(tmp.b);
+  cb = arg->f10;
+  if (cb != 0) {
+    cb->vt->sc(cb, (Arg_828C10D0 *)cb != arg);
+    arg->f10 = 0;
+  }
+  return o;
+}

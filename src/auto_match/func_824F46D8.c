@@ -1,156 +1,146 @@
-#include "xdk/vectorintrinsics.h"
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
-extern int fn_824F5798();
-extern int fn_8262FE50();
-extern void fn_82631578();
-extern void fn_82631920();
-extern void fn_82639EA8();
-extern int fn_8263A1B8();
-extern int fn_8263A508();
-extern int fn_8263CBB0();
-extern int fn_8263E9F0();
-extern int fn_8263FB88();
-extern int memcpy();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8320A898[];
-extern float ltcg_pool_0_0f;
+typedef struct Viewport_824F46D8 {
+    unsigned int x;
+    unsigned int y;
+    unsigned int width;
+    unsigned int height;
+    float minDepth;
+    float maxDepth;
+} Viewport_824F46D8;
 
-double fn_824F46D8(unsigned int r3)
+typedef struct Device_824F46D8 {
+    char pad00[0x10];
+    unsigned __int64 dirty; /* 0x0010 */
+    char pad18[0x18];
+    int vertexCursor; /* 0x0030 */
+    char pad34[0x2ea4];
+    unsigned int state; /* 0x2ed8 */
+    char pad2edc[0x26c];
+    void *target; /* 0x3148 */
+    char pad314c[0xc];
+    void *depthStencil; /* 0x3158 */
+    char pad315c[0xbc];
+    float viewport[6]; /* 0x3218 */
+    char pad3230[0x324];
+    int vertexStart; /* 0x3554 */
+} Device_824F46D8;
+
+typedef struct Texture_824F46D8 {
+    char pad00[0x8];
+    void *resource; /* 0x08 */
+} Texture_824F46D8;
+
+typedef struct Node_824F46D8 {
+    Texture_824F46D8 *texture;  /* 0x00 */
+    struct Node_824F46D8 *next; /* 0x04 */
+} Node_824F46D8;
+
+typedef struct Vertex_824F46D8 {
+    float x;
+    float y;
+    float u;
+    float v;
+} Vertex_824F46D8;
+
+typedef struct Draw_824F46D8 {
+    char pad00[0xc];
+    Node_824F46D8 *nodes; /* 0x0c */
+    char pad10[0xc];
+    void *vertexShader; /* 0x1c */
+    void *pixelShader;  /* 0x20 */
+    char pad24[0x10];
+    void *copyShader; /* 0x34 */
+    void *target;     /* 0x38 */
+} Draw_824F46D8;
+
+extern Device_824F46D8 *lbl_8320A898;
+extern void fn_8262FE50(void *resource);
+extern void fn_8263A1B8(Device_824F46D8 *device, unsigned int index, void *target);
+extern void fn_8263A508(Device_824F46D8 *device, void *depthStencil);
+extern void fn_82631920(Device_824F46D8 *device, void *shader);
+extern void fn_82631578(Device_824F46D8 *device, void *shader);
+extern void fn_8263CBB0(Device_824F46D8 *device, unsigned int index, void *resource, unsigned __int64 mask);
+extern Vertex_824F46D8 *fn_8263FB88(Device_824F46D8 *device, int primitive, int count, int stride);
+extern void fn_8263E9F0(Device_824F46D8 *device, int b, int c, int d, int e, void *resource, int g, int h,
+                        int i, int j, float k, int l, int m);
+extern void fn_824F5798(Texture_824F46D8 *texture);
+extern void fn_82639EA8(Device_824F46D8 *device, const Viewport_824F46D8 *viewport);
+
+static __forceinline void EndVertices(Device_824F46D8 *device)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    device->vertexCursor = device->vertexStart;
+}
 
-    *(double *)((stack + (-96))) = (double)(f29);
-    *(double *)((stack + (-88))) = (double)(f30);
-    *(double *)((stack + (-80))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r29 = r3;
-    if (((r11) == (0))) goto L_824F491C;
-    r31 = (unsigned int)&lbl_8320A898;
-    r26 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    r10 = r11;
-    *(unsigned int *)(((char *)(r11) + (11992))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (16))));
-    r11 = r11 | 0x80000u;
-    *(unsigned __int64 *)(((char *)(r10) + (16))) = (unsigned __int64)(r11);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    fn_82631920(r3, r4);
-    f0 = (double)(*(const float *)(((char *)(r3) + (12832))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12616))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (12836))));
-    *(double *)((stack + (128))) = (double)(f0);
-    f12 = (double)(*(const float *)(((char *)(r3) + (12824))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    f0 = (double)(*(const float *)(((char *)(r3) + (12828))));
-    *(double *)((stack + (136))) = (double)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    *(double *)((stack + (136))) = (double)(f0);
-    *(double *)((stack + (128))) = (double)(f12);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    f0 = (double)(*(const float *)(((char *)(r3) + (12840))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (12844))));
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r11);
-    *(float *)((stack + (160))) = (float)(f0);
-    *(float *)((stack + (164))) = (float)(f13);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r8);
-    if (((r25) == (0))) goto L_824F47A8;
-    r3 = r25;
-    r3 = (unsigned int)fn_8262FE50(r3);
-L_824F47A8:
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12632))));
-    if (((r24) == (0))) goto L_824F47C0;
-    r3 = r24;
-    r3 = (unsigned int)fn_8262FE50(r3);
-L_824F47C0:
-    r4 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (56))));
-    r3 = (unsigned int)fn_8263A1B8(r3, r4, r5);
-    r4 = 0;
-    r3 = (unsigned int)fn_8263A508(r3, r4, r5);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    if (((r30) == (0))) goto L_824F48F4;
-    r11 = (unsigned int)&lbl_82192730;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_82192730;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_821CA45C;
-    f29 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f31 = (double)(*(const float *)(((char *)(r10) + (4))));
-L_824F4804:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r11) == (0))) goto L_824F48E8;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (52))));
-    fn_82631578(r3, r4);
-    r6 = 0;
-    r4 = 0;
-    r6 = r6 | 0x80000000u;
-    r28 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
-    r6 = 16;
-    *(float *)((stack + (176))) = (float)(f29);
-    r5 = 3;
-    *(float *)((stack + (180))) = (float)(f31);
-    r4 = 8;
-    *(float *)((stack + (184))) = (float)(f30);
-    *(float *)((stack + (188))) = (float)(f30);
-    *(float *)((stack + (192))) = (float)(f31);
-    *(float *)((stack + (196))) = (float)(f31);
-    *(float *)((stack + (200))) = (float)(f31);
-    *(float *)((stack + (204))) = (float)(f30);
-    *(float *)((stack + (208))) = (float)(f29);
-    *(float *)((stack + (212))) = (float)(f29);
-    *(float *)((stack + (216))) = (float)(f30);
-    *(float *)((stack + (220))) = (float)(f31);
-    r3 = r27;
-    r3 = (unsigned int)fn_8263FB88(r3, r4, r5);
-    if (((r3) == (0))) goto L_824F489C;
-    r5 = 48;
-    r4 = ((unsigned int)stack) + (176);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (13652))));
-    *(unsigned int *)(((char *)(r27) + (48))) = (unsigned int)(r11);
-L_824F489C:
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r26);
-    r10 = 0;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r26);
-    r9 = 0;
-    r7 = 0;
-    r6 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r5 = 0;
-    f1 = f31;
-    r4 = 0;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r26);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r26);
-    r3 = (unsigned int)fn_8263E9F0(r3, r4, r5);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
-    fn_82631578(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)fn_824F5798(r3, r4, r5);
-L_824F48E8:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r30) != (0))) goto L_824F4804;
-L_824F48F4:
-    r5 = r25;
-    r4 = 0;
-    r3 = (unsigned int)fn_8263A1B8(r3, r4, r5);
-    r4 = r24;
-    r3 = (unsigned int)fn_8263A508(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (144);
-    fn_82639EA8(r3, r4);
-L_824F491C:
-    f29 = (double)(*(const double *)((stack + (-96))));
-    f30 = (double)(*(const double *)((stack + (-88))));
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return f1;
+static __forceinline void DrawVertices(Device_824F46D8 *device, int primitive, int count,
+                                       const Vertex_824F46D8 *src, int stride)
+{
+    Vertex_824F46D8 *dst = fn_8263FB88(device, primitive, count, stride);
+
+    if (dst != 0) {
+        memcpy(dst, src, count * stride);
+        EndVertices(device);
+    }
+}
+
+void fn_824F46D8(const Draw_824F46D8 *self)
+{
+    if (self->nodes != 0) {
+        Viewport_824F46D8 viewport;
+        Device_824F46D8 *device = lbl_8320A898;
+        void *target;
+        void *depthStencil;
+        Node_824F46D8 *node;
+
+        device->state = 0;
+        device->dirty |= 0x80000;
+        fn_82631920(lbl_8320A898, self->vertexShader);
+        device = lbl_8320A898;
+        viewport.x = (unsigned int)device->viewport[0];
+        viewport.y = (unsigned int)device->viewport[1];
+        viewport.width = (unsigned int)device->viewport[2];
+        target = device->target;
+        viewport.height = (unsigned int)device->viewport[3];
+        viewport.minDepth = device->viewport[4];
+        viewport.maxDepth = device->viewport[5];
+
+        if (target != 0) {
+            fn_8262FE50(target);
+        }
+        depthStencil = lbl_8320A898->depthStencil;
+        if (depthStencil != 0) {
+            fn_8262FE50(depthStencil);
+        }
+        fn_8263A1B8(lbl_8320A898, 0, self->target);
+        fn_8263A508(lbl_8320A898, 0);
+        for (node = self->nodes; node != 0; node = node->next) {
+            if (node->texture != 0) {
+                Texture_824F46D8 *texture;
+                Vertex_824F46D8 quad[3];
+
+                fn_82631578(lbl_8320A898, self->copyShader);
+                texture = node->texture;
+                fn_8263CBB0(lbl_8320A898, 0, texture->resource, 0x80000000);
+                quad[0].u = 0.0f;
+                quad[0].x = -1.0f;
+                quad[0].y = 1.0f;
+                quad[0].v = 0.0f;
+                quad[1].x = 1.0f;
+                quad[1].y = 1.0f;
+                quad[1].u = 1.0f;
+                quad[1].v = 0.0f;
+                quad[2].x = -1.0f;
+                quad[2].y = -1.0f;
+                quad[2].u = 0.0f;
+                quad[2].v = 1.0f;
+                DrawVertices(lbl_8320A898, 8, 3, quad, sizeof(Vertex_824F46D8));
+                fn_8263E9F0(lbl_8320A898, 0, 0, 0, 0, texture->resource, 0, 0, 0, 0, 1.0f, 0, 0);
+                fn_82631578(lbl_8320A898, self->pixelShader);
+                fn_824F5798(node->texture);
+            }
+        }
+        fn_8263A1B8(lbl_8320A898, 0, target);
+        fn_8263A508(lbl_8320A898, depthStencil);
+        fn_82639EA8(lbl_8320A898, &viewport);
+    }
 }

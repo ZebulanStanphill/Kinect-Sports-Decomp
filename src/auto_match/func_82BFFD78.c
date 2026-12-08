@@ -1,72 +1,94 @@
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_82630040();
-extern int fn_82630168();
-extern int fn_82630218();
-extern int fn_82630260();
-extern int fn_82631BF8();
-extern int fn_82648B08();
-extern unsigned int iStack_44;
-extern unsigned int lbl_820EBEE0;
-extern unsigned int lbl_820EBEE4;
-extern unsigned int uStack_58;
+typedef struct XVIDEO_MODE {
+    unsigned int dwDisplayWidth;  /* 0x00 */
+    unsigned int dwDisplayHeight; /* 0x04 */
+    int fIsInterlaced;            /* 0x08 */
+    int fIsWideScreen;            /* 0x0c */
+    int fIsHiDef;                 /* 0x10 */
+    float RefreshRate;            /* 0x14 */
+    unsigned int VideoStandard;   /* 0x18 */
+    unsigned int Reserved[5];     /* 0x1c */
+} XVIDEO_MODE;
 
+typedef struct Size_82BFFD78 {
+    unsigned int width;
+    unsigned int height;
+    unsigned int reserved[2];
+} Size_82BFFD78;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+struct Renderer_82BFFD78;
 
-void fn_82BFFD78(int *param_1)
+typedef struct RendererVtbl_82BFFD78 {
+    void *slots[24];
+    void (*Finish)(struct Renderer_82BFFD78 *self); /* 0x60 */
+} RendererVtbl_82BFFD78;
 
+typedef struct Renderer_82BFFD78 {
+    const RendererVtbl_82BFFD78 *vtbl; /* 0x00 */
+    char pad04[0x34];
+    void *surface;       /* 0x38 */
+    void *indexBuffer;   /* 0x3c */
+    void *vertexBuffer;  /* 0x40 */
+    void *shader;        /* 0x44 */
+    char pad48[0x3c];
+    float width;         /* 0x84 */
+    float height;        /* 0x88 */
+    float aspectScale;   /* 0x8c */
+} Renderer_82BFFD78;
+
+#include <string.h>
+
+extern float lbl_820EBEE0;
+extern float lbl_820EBEE4;
+extern unsigned char lbl_83175B34[];
+
+extern void XGetVideoMode(XVIDEO_MODE *mode);
+extern void fn_82648B08(void *surface, int level, Size_82BFFD78 *size);
+extern void *fn_82630168(unsigned int size, int usage, int format, int pool);
+extern unsigned short *fn_82630218(void *buffer, int offset, int size, int flags);
+extern void fn_82630260(void *buffer);
+extern void *fn_82630040(unsigned int size, int usage, int pool);
+extern void *fn_82631BF8(const void *code);
+
+static long AllocationResult(const void *object)
 {
-  float fVar1;
-  unsigned short *puVar2;
-  unsigned __int64 *puVar3;
-  __int64 lVar4;
-  unsigned char auStack_60 [8];
-  unsigned __int64 uStack_58;
-  unsigned char auStack_50 [12];
-  int iStack_44;
-  
-  puVar3 = &uStack_58;
-  lVar4 = 6;
-  do {
-    puVar3 = puVar3 + 1;
-    *puVar3 = 0;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  XGetVideoMode(auStack_50);
-  uStack_58 = 0;
-  fn_82648B08(param_1[0xe],0,auStack_60);
-  param_1[0x21] = 0;
-  param_1[0x22] = 0;
-  fVar1 = lbl_820EBEE0;
-  if (iStack_44 != 0) {
-    fVar1 = lbl_820EBEE4;
-  }
-  param_1[0x23] = (int)(fVar1 / -(_seed_nan));
-  lVar4 = fn_82630168(0xc,0,1,0);
-  param_1[0xf] = (int)lVar4;
-  if (-1 < (int)-(unsigned int)(lVar4 == 0)) {
-    puVar2 = (unsigned short *)fn_82630218(param_1[0xf],0,0,0);
-    *puVar2 = 0;
-    puVar2[5] = 5;
-    puVar2[1] = 1;
-    puVar2[3] = 3;
-    puVar2[2] = 2;
-    puVar2[4] = 4;
-    fn_82630260(param_1[0xf]);
-    lVar4 = fn_82630040(0x78,0);
-    param_1[0x10] = (int)lVar4;
-    if (-1 < (int)-(unsigned int)(lVar4 == 0)) {
-      lVar4 = fn_82631BF8(0xffffffff83175b34);
-      param_1[0x11] = (int)lVar4;
-      if (-1 < (int)-(unsigned int)(lVar4 == 0)) {
-        (**(int (***)())(*param_1 + 0x60))(param_1);
-      }
-    }
-  }
-  return;
+    return object != 0 ? 0 : (long)0x8007000EL;
 }
 
+void fn_82BFFD78(Renderer_82BFFD78 *self)
+{
+    XVIDEO_MODE mode;
+    Size_82BFFD78 size;
+    unsigned short *indices;
+    float scale;
+    long hr;
+
+    memset(&mode, 0, sizeof(mode));
+    XGetVideoMode(&mode);
+    memset(&size, 0, sizeof(size));
+    fn_82648B08(self->surface, 0, &size);
+    self->width = (float)size.width;
+    self->height = (float)size.height;
+    scale = mode.fIsWideScreen ? lbl_820EBEE4 : lbl_820EBEE0;
+    self->aspectScale = scale / (self->width / self->height);
+    self->indexBuffer = fn_82630168(0xc, 0, 1, 0);
+    hr = AllocationResult(self->indexBuffer);
+    if (hr >= 0) {
+        indices = fn_82630218(self->indexBuffer, 0, 0, 0);
+        indices[0] = 0;
+        indices[1] = 1;
+        indices[2] = 2;
+        indices[3] = 3;
+        indices[4] = 4;
+        indices[5] = 5;
+        fn_82630260(self->indexBuffer);
+        self->vertexBuffer = fn_82630040(0x78, 0, 0);
+        hr = AllocationResult(self->vertexBuffer);
+        if (hr >= 0) {
+            self->shader = fn_82631BF8(lbl_83175B34);
+            hr = AllocationResult(self->shader);
+            if (hr >= 0) {
+                self->vtbl->Finish(self);
+            }
+        }
+    }
+}

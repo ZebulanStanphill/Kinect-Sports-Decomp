@@ -1,60 +1,101 @@
-typedef unsigned char bool;
-extern int fn_822ABA88();
-extern int fn_8242C410();
-extern unsigned int lbl_821CA460;
+typedef struct Range_82439488 {
+    char pad0[0x8];
+    int low;  /* 0x08 */
+    int high; /* 0x0c */
+} Range_82439488;
+
+typedef struct Ranges_82439488 {
+    unsigned int level;      /* 0x00 */
+    Range_82439488 *easy;    /* 0x04 */
+    Range_82439488 *normal;  /* 0x08 */
+    Range_82439488 *hard;    /* 0x0c */
+    Range_82439488 *expert;  /* 0x10 */
+} Ranges_82439488;
+
+typedef struct Item_82439488 Item_82439488;
+
+typedef struct Team_82439488 {
+    Item_82439488 **items; /* 0x00 */
+    char pad4[0x10 - 0x4];
+    int current;           /* 0x10 */
+} Team_82439488;
+
+typedef struct Roster_82439488 {
+    char pad0[0x8];
+    Team_82439488 ***teams; /* 0x08 */
+} Roster_82439488;
+
+typedef struct Flags_82439488 {
+    char pad0[0x24];
+    int active; /* 0x24 */
+} Flags_82439488;
+
+typedef struct Player_82439488 {
+    char pad0[0x1a0];
+    Flags_82439488 *flags; /* 0x1a0 */
+} Player_82439488;
+
+typedef struct Game_82439488 {
+    char pad0[0x1d8];
+    Roster_82439488 *roster;  /* 0x1d8 */
+    char pad1dc[0x208 - 0x1dc];
+    Ranges_82439488 *ranges;  /* 0x208 */
+} Game_82439488;
+
+typedef struct Mode_82439488 {
+    char pad0[0x40];
+    Game_82439488 *game; /* 0x40 */
+} Mode_82439488;
+
 extern unsigned int lbl_83265A28;
+extern const float lbl_821CA45C[2];
+extern int fn_8242C410(Roster_82439488 *roster);
+/* fn_822ABA88 looks a key up in a std::map<unsigned int, unsigned int> and returns its value. */
+extern unsigned int fn_822ABA88(Item_82439488 *map, unsigned int key);
 
-
-void fn_82439488(unsigned __int64 param_1)
-
+static __forceinline float Random(void)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  bool bVar10;
-  
-  uVar9 = 0;
-  puVar1 = *(unsigned int **)(*(int *)((int)param_1 + 0x40) + 0x208);
-  uVar2 = *puVar1;
-  if (uVar2 == 0) {
-    uVar9 = puVar1[1];
-  }
-  else if (uVar2 == 1) {
-    uVar9 = puVar1[2];
-  }
-  else if (uVar2 < 3) {
-    uVar9 = puVar1[3];
-  }
-  else if (uVar2 == 3) {
-    uVar9 = puVar1[4];
-  }
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  lVar7 = 2;
-  uVar8 = (unsigned __int64)*(unsigned int *)(*(int *)((int)param_1 + 0x40) + 0x1d8);
-  uVar5 = (unsigned __int64)
-          (unsigned int)(int)((float)(__int64)((*(int *)(uVar9 + 0xc) + 1) - *(int *)(uVar9 + 8)) *
-                      ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) +
-                     (float)(__int64)*(int *)(uVar9 + 8));
-  iVar4 = fn_8242C410(uVar8);
-  if (2 < iVar4) {
-    lVar6 = 8;
-    do {
-      bVar10 = lVar7 - 2U < uVar5;
-      piVar3 = *(int **)(**(int **)((int)uVar8 + 8) + (int)lVar6);
-      iVar4 = fn_822ABA88(*(unsigned int *)(piVar3[4] * 4 + *piVar3),0);
-      lVar7 = lVar7 + 1;
-      lVar6 = lVar6 + 4;
-      *(unsigned int *)(*(int *)(iVar4 + 0x1a0) + 0x24) = -(unsigned int)bVar10 & 1;
-      uVar8 = (unsigned __int64)*(unsigned int *)(*(int *)((int)param_1 + 0x40) + 0x1d8);
-      iVar4 = fn_8242C410(uVar8);
-    } while ((int)lVar7 < iVar4);
-  }
-  return;
+    union {
+        unsigned int bits;
+        float f;
+    } u;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return u.f - lbl_821CA45C[1];
 }
 
+void fn_82439488(Mode_82439488 *self)
+{
+    Ranges_82439488 *ranges = self->game->ranges;
+    Range_82439488 *range = 0;
+    int count;
+    float low;
+    float span;
+    int i;
+    Team_82439488 *team;
+    Player_82439488 *player;
+
+    switch (ranges->level) {
+    case 0:
+        range = ranges->easy;
+        break;
+    case 1:
+        range = ranges->normal;
+        break;
+    case 2:
+        range = ranges->hard;
+        break;
+    case 3:
+        range = ranges->expert;
+        break;
+    }
+    low = (float)range->low;
+    span = (float)(range->high + 1 - range->low);
+    count = (int)(span * Random() + low);
+    for (i = 2; i < fn_8242C410(self->game->roster); i++) {
+        team = (*self->game->roster->teams)[i];
+        player = (Player_82439488 *)fn_822ABA88(team->items[team->current], 0);
+        player->flags->active = (unsigned int)(i - 2) < (unsigned int)count;
+    }
+}

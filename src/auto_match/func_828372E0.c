@@ -1,35 +1,34 @@
-extern int fn_82631920();
-extern int fn_82648158();
-extern int fn_82648160();
-extern int fn_82648988();
-extern unsigned int lbl_8320A87C;
-extern unsigned int lbl_8320A880;
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8320A8A8;
-extern unsigned int lbl_8320A8B4;
-extern unsigned int lbl_8320A8B8;
+typedef struct State_828372E0 {
+    void *first;
+    unsigned char active;
+    char padding[0x27];
+    void *buffers[3];
+    int enabled;
+    int selected;
+} State_828372E0;
 
+extern int lbl_8320A8B8[2];
+#define state (*(State_828372E0 *)((char *)lbl_8320A8B8 - 0x3c))
+
+extern void *lbl_8320A898;
+extern void fn_82648158(void *);
+extern void fn_82631920(void *, int);
+extern void fn_82648160(void *, void *, int);
+extern void fn_82648988(void *);
 
 void fn_828372E0(void)
-
 {
-  if (lbl_8320A880 == '\0') {
-    if (lbl_8320A8B4 == 0) {
-      fn_82648988(lbl_8320A898);
+    if (state.active) {
+        fn_82648158(lbl_8320A898);
+        fn_82631920(lbl_8320A898, 0);
+        fn_82648160(lbl_8320A898, state.first, 0);
+        state.first = 0;
+    } else if (state.enabled != 0) {
+        fn_82648158(lbl_8320A898);
+        fn_82631920(lbl_8320A898, 0);
+        fn_82648160(lbl_8320A898, state.buffers[state.selected], 0);
+        state.selected = state.selected == 0;
+    } else {
+        fn_82648988(lbl_8320A898);
     }
-    else {
-      fn_82648158(lbl_8320A898);
-      fn_82631920(lbl_8320A898,0);
-      fn_82648160(lbl_8320A898,*(unsigned int *)(&lbl_8320A8A8 + lbl_8320A8B8 * 4),0);
-      lbl_8320A8B8 = (unsigned int)LZCOUNT(lbl_8320A8B8) >> 5;
-    }
-  }
-  else {
-    fn_82648158(lbl_8320A898);
-    fn_82631920(lbl_8320A898,0);
-    fn_82648160(lbl_8320A898,lbl_8320A87C,0);
-    lbl_8320A87C = 0;
-  }
-  return;
 }
-

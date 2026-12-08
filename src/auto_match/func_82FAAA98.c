@@ -1,52 +1,72 @@
-extern int fn_82FA9208();
-extern int fn_82FAB920();
-extern int fn_82FAE150();
-extern int fn_82FAE168();
+typedef struct Node_82FAAA98 {
+    char pad0[0x2c];
+    int refs;         /* 0x2c */
+    char pad30[0x30];
+    void *stream;     /* 0x60 */
+} Node_82FAAA98;
 
+typedef struct Source_82FAAA98 {
+    unsigned int id;        /* 0x00 */
+    unsigned int type;      /* 0x04 */
+    unsigned int pad8;
+    unsigned int count;     /* 0x0c */
+    unsigned int dataSize;  /* 0x10 */
+} Source_82FAAA98;
 
-unsigned int *
-fn_82FAAA98(__int64 param_1,unsigned int *param_2,int param_3,int param_4,char param_5)
+typedef struct EntryFlags_82FAAA98 {
+    unsigned int detached : 1;
+    unsigned int hasData : 1;
+    unsigned int rest : 30;
+} EntryFlags_82FAAA98;
 
+typedef struct Entry_82FAAA98 {
+    unsigned int id;          /* 0x00 */
+    unsigned int type;        /* 0x04 */
+    unsigned int size;        /* 0x08 */
+    unsigned int offset;      /* 0x0c */
+    Node_82FAAA98 *node;      /* 0x10 */
+    EntryFlags_82FAAA98 flags; /* 0x14 */
+} Entry_82FAAA98;
+
+extern Entry_82FAAA98 *fn_82FAB920(void *list);
+extern int fn_82FAE150(void *stream);
+extern int fn_82FAE168(void *stream);
+extern void fn_82FA9208(Node_82FAAA98 *node);
+
+Entry_82FAAA98 *fn_82FAAA98(char *self, Source_82FAAA98 *source, Node_82FAAA98 *node, int offset,
+                            unsigned char withData)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  puVar2 = (unsigned int *)fn_82FAB920(param_1 + 0x2c);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    *puVar2 = *param_2;
-    puVar2[1] = param_2[1];
-    puVar2[2] = param_2[3] * 0x30;
-    if (param_3 == 0) {
-      uVar5 = puVar2[5] | 0x80000000;
-      puVar2[3] = 0xffffffff;
-    }
-    else {
-      uVar1 = *(unsigned int *)(param_3 + 0x60);
-      iVar3 = fn_82FAE150(uVar1);
-      iVar4 = fn_82FAE168(uVar1);
-      uVar5 = puVar2[5] & 0x7fffffff;
-      puVar2[3] = iVar3 + iVar4 + param_4;
-    }
-    puVar2[5] = uVar5;
-    if (param_3 != 0) {
-      *(int *)(param_3 + 0x2c) = *(int *)(param_3 + 0x2c) + 1;
-    }
-    iVar3 = puVar2[4];
-    puVar2[4] = param_3;
-    if (iVar3 != 0) {
-      fn_82FA9208();
-    }
-    if ((param_5 == '\0') || (iVar3 = 1, param_2[4] == 0)) {
-      iVar3 = 0;
-    }
-    puVar2[5] = iVar3 << 0x1e | puVar2[5] & 0xbfffffff;
-  }
-  return puVar2;
-}
+    Entry_82FAAA98 *entry;
+    Node_82FAAA98 *oldNode;
+    void *stream;
+    EntryFlags_82FAAA98 flags;
 
+    entry = fn_82FAB920(self + 0x2c);
+    if (entry != 0) {
+        entry->id = source->id;
+        entry->type = source->type;
+        entry->size = source->count * 0x30;
+        if (node != 0) {
+            stream = node->stream;
+            entry->offset = fn_82FAE150(stream) + fn_82FAE168(stream) + offset;
+            flags = entry->flags;
+            flags.detached = 0;
+        } else {
+            entry->offset = 0xffffffff;
+            flags = entry->flags;
+            flags.detached = 1;
+        }
+        entry->flags = flags;
+        if (node != 0) {
+            node->refs++;
+        }
+        oldNode = entry->node;
+        entry->node = node;
+        if (oldNode != 0) {
+            fn_82FA9208(oldNode);
+        }
+        entry->flags.hasData = withData && source->dataSize > 0;
+        return entry;
+    }
+    return 0;
+}

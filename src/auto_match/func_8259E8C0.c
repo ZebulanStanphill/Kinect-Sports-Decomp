@@ -1,130 +1,104 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Source_8259E8C0 {
+    int id;
 
-extern void fn_82543BE0();
-extern void fn_82543C70();
-extern int fn_8263CBB0();
-extern unsigned int lbl_8326F48C[];
-extern unsigned int lbl_8326F758[];
-extern unsigned int lbl_8326F7E8[];
+    struct {
+        int type;
+        int selector;
+        unsigned short group;
+        unsigned short slot;
+        int flags;
+        char padding[8];
+    } entries[20]; /* 0x04 */
+} Source_8259E8C0;
 
-void fn_8259E8C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Group_8259E8C0 {
+    char pad00[0x20];
+    unsigned int count;
+    char pad24[8];
+} Group_8259E8C0;
+
+typedef struct Slot_8259E8C0 {
+    unsigned int flags;
+    char pad04[0x14];
+} Slot_8259E8C0;
+
+typedef struct State_8259E8C0 {
+    char pad00[0x18];
+    unsigned __int64 changed;
+    char pad20[0x480 - 0x20];
+    Slot_8259E8C0 slots[32]; /* 0x480 */
+} State_8259E8C0;
+
+typedef struct Output_8259E8C0 {
+    int reserved;
+    char *table;
+} Output_8259E8C0;
+
+extern const unsigned char lbl_8326F48C[];
+extern const unsigned char lbl_8326F758[];
+extern const unsigned char lbl_8326F7E8[];
+extern void fn_82543BE0(State_8259E8C0 **, int, const void *, int);
+extern void fn_82543C70(State_8259E8C0 **, int, const void *, int);
+extern void fn_8263CBB0(State_8259E8C0 *, int, void *, unsigned __int64);
+
+void fn_8259E8C0(Output_8259E8C0 *out, State_8259E8C0 **statePtr, int index, const Source_8259E8C0 *source,
+                 const Group_8259E8C0 *groups, const unsigned int *offsets)
 {
-    unsigned int r9, r10, r11, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    State_8259E8C0 *state = *statePtr;
+    int id = source->id;
+    const unsigned char *table1 = lbl_8326F7E8;
+    const unsigned char *table3 = lbl_8326F48C;
+    const unsigned char *table2 = lbl_8326F758;
+    int i;
 
-    r11 = (unsigned int)&lbl_8326F7E8;
-    r29 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (unsigned int)&lbl_8326F48C;
-    r24 = (unsigned int)(*(const unsigned int *)((r6)));
-    r9 = (unsigned int)&lbl_8326F758;
-    r28 = r3;
-    r26 = r4;
-    r27 = r5;
-    r23 = r7;
-    r25 = r8;
-    r31 = r6 + (12);
-    r20 = 20;
-    r22 = (unsigned int)&lbl_8326F7E8;
-    r19 = (unsigned int)&lbl_8326F48C;
-    r21 = (unsigned int)&lbl_8326F758;
-L_8259E908:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-8))));
-    if (((r11) == (1))) goto L_8259E964;
-    if (((r11) == (2))) goto L_8259E940;
-    if (((r11) != (3))) goto L_8259EA90;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-4))));
-    r6 = 1;
-    r5 = r31;
-    r3 = r26;
-    r4 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r19))));
-    fn_82543C70(r3, r4, r5, r6);
-    goto L_8259EA90;
-L_8259E940:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-4))));
-    r6 = 1;
-    r5 = r31;
-    r11 = (unsigned int)((int)r11 * (5));
-    r11 = r11 + r24;
-    r3 = r26;
-    r4 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r21))));
-    fn_82543BE0(r3, r4, r5, r6);
-    goto L_8259EA90;
-L_8259E964:
-    r7 = (unsigned int)(*(const unsigned short *)((r31)));
-    r11 = 0;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-4))));
-    r10 = (unsigned int)((int)r7 * (44));
-    r10 = r10 + r23;
-    if (((r6) == (7))) goto L_8259E9C0;
-    if (((r6) == (8))) goto L_8259E9B8;
-    if (((r6) == (9))) goto L_8259E9B0;
-    if (((r6) == (10))) goto L_8259E9A8;
-    if (((r6) != (12))) goto L_8259E9C4;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    goto L_8259E9C4;
-L_8259E9A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (16))));
-    goto L_8259E9C4;
-L_8259E9B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (12))));
-    goto L_8259E9C4;
-L_8259E9B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (8))));
-    goto L_8259E9C4;
-L_8259E9C0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-L_8259E9C4:
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    r8 = (unsigned int)((int)r27 * (18));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (2))));
-    r8 = r8 + r7;
-    r8 = (r8 << 4);
-    r11 = (r7 & r11);
-    r11 = r8 + r11;
-    r11 = (unsigned int)((int)r11 * (52));
-    r11 = r11 + r9;
-    r5 = r11 + (8448);
-    if (((r10) != (65535))) goto L_8259EA0C;
-    r11 = (unsigned int)((int)r6 * (5));
-    r11 = r11 + r24;
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r22))));
-L_8259EA0C:
-    r30 = (r10 & 0xFFFFu);
-    r11 = 1;
-    r10 = r30 + (32);
-    r11 = (unsigned int)((unsigned __int64)r11 << 63);
-    r10 = (r10 & 0xFFFFFFFFu);
-    r4 = r30;
-    r18 = (unsigned int)((unsigned __int64)r11 >> (r10 & 63));
-    r6 = r18;
-    r3 = r29;
-    r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
-    r11 = r30 + (48);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)((int)r11 * (24));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r10 = (r10 << 1);
-    r10 = (~(r10 | r10));
-    r9 = (r9 & 0xFFFFF7FFu) | ((((r10 << 10) | (r10 >> 22))) & 0x00000800u);
-    r10 = ((r9) & 0xFFFFFBFFu);
-    r10 = ((r10) & 0xFFFFEFFFu);
-    *(unsigned int *)(((const char *)(r11) + (int)(r29))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r29) + (24))));
-    r10 = (r10 | r18);
-    *(unsigned __int64 *)(((char *)(r29) + (24))) = (unsigned __int64)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = (~(r9 | r9));
-    r10 = (r10 & 0xFFFFBFFFu) | ((((r9 << 13) | (r9 >> 19))) & 0x00004000u);
-    r10 = ((r10) & 0xFFFFDFFFu);
-    r10 = ((r10) & 0xFFFF7FFFu);
-    *(unsigned int *)(((const char *)(r11) + (int)(r29))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r29) + (24))));
-    r11 = (r11 | r18);
-    *(unsigned __int64 *)(((char *)(r29) + (24))) = (unsigned __int64)(r11);
-L_8259EA90:
-    r20 = r20 + (-1);
-    r31 = r31 + (24);
-    if (((r20) != (0))) goto L_8259E908;
-    return;
+    for (i = 0; i < 20; ++i) {
+        switch (source->entries[i].type) {
+        case 3:
+            fn_82543C70(statePtr, table3[source->entries[i].selector], &source->entries[i].group, 1);
+            break;
+        case 2:
+            fn_82543BE0(statePtr, table2[source->entries[i].selector * 5 + id], &source->entries[i].group, 1);
+            break;
+        case 1: {
+            unsigned int group = source->entries[i].group;
+            int selector = source->entries[i].selector;
+            unsigned int slot;
+            unsigned int offset = 0;
+            unsigned __int64 changed;
+            Slot_8259E8C0 *entry;
+            char *record;
+            switch (selector) {
+            case 7:
+                offset = offsets[1];
+                break;
+            case 8:
+                offset = offsets[2];
+                break;
+            case 9:
+                offset = offsets[3];
+                break;
+            case 10:
+                offset = offsets[4];
+                break;
+            case 12:
+                offset = offsets[0];
+                break;
+            }
+            offset = offset < groups[group].count ? offset : 0;
+            record = out->table + 0x2100 + ((index * 18 + group) * 16 + offset) * 0x34;
+            slot = source->entries[i].slot;
+            if (slot == 0xffff) {
+                slot = table1[selector * 5 + id];
+            }
+            changed = 0x8000000000000000ULL >> (slot + 32);
+            fn_8263CBB0(state, slot, record, changed);
+            entry = &state->slots[slot];
+            entry->flags = (entry->flags & ~0x3800U) | ((~source->entries[i].flags & 1U) << 11);
+            state->changed |= changed;
+            entry->flags = (entry->flags & ~0x1c000U) | ((~source->entries[i].flags & 2U) << 13);
+            state->changed |= changed;
+            break;
+        }
+        }
+    }
 }

@@ -1,26 +1,22 @@
-extern unsigned int lbl_8215F560;
-extern unsigned int lbl_8215F5C0;
+extern unsigned char lbl_8215F5C0[];
 
+typedef struct Ctx_82E857C0 {
+    char pad[0x7b3c];
+    int wideRange; /* 0x7b3c */
+} Ctx_82E857C0;
 
-__int64 fn_82E857C0(int param_1,unsigned int param_2,unsigned int param_3)
-
+int fn_82E857C0(Ctx_82E857C0 *ctx, int value, unsigned short scale)
 {
-  unsigned char *puVar1;
-  int iVar2;
-  
-  iVar2 = (param_2 ^ (int)param_2 >> 0x1f) - ((int)param_2 >> 0x1f);
-  if (*(int *)(param_1 + 0x7b3c) == 0) {
-    if (0x1f < iVar2) {
-      iVar2 = 0x1f;
+    int n = (value ^ (value >> 31)) - (value >> 31);
+    const unsigned char *t;
+    unsigned short v;
+    if (ctx->wideRange != 0) {
+        if (n > 0x5f) n = 0x5f;
+        t = lbl_8215F5C0 - 0x60;
+    } else {
+        if (n > 0x1f) n = 0x1f;
+        t = lbl_8215F5C0;
     }
-    puVar1 = &lbl_8215F5C0;
-  }
-  else {
-    if (0x5f < iVar2) {
-      iVar2 = 0x5f;
-    }
-    puVar1 = &lbl_8215F560;
-  }
-  return (__int64)(int)(param_3 & 0xffff) * (__int64)(int)(unsigned int)(unsigned char)puVar1[iVar2] * 2;
+    v = t[n];
+    return scale * v * 2;
 }
-

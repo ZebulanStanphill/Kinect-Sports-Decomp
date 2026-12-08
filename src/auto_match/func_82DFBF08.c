@@ -1,49 +1,78 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82D89BD8();
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82DFBF08(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+typedef struct Motion_82DFBF08 Motion_82DFBF08;
+
+typedef struct MotionVtbl_82DFBF08 {
+    void *slots[17];
+    void (*setVelocity)(Motion_82DFBF08 *self, const __vector4 *velocity); /* 0x44 */
+} MotionVtbl_82DFBF08;
+
+struct Motion_82DFBF08 {
+    const MotionVtbl_82DFBF08 *vt;
+};
+
+typedef struct Body_82DFBF08 {
+    char pad000[0xe0];
+    Motion_82DFBF08 motion; /* 0x0e0 */
+    char pad0e4[0x1c0 - 0xe4];
+    __vector4 velocity; /* 0x1c0 */
+} Body_82DFBF08;
+
+typedef struct Info_82DFBF08 {
+    char pad00[0x18];
+    Body_82DFBF08 *body; /* 0x18 */
+} Info_82DFBF08;
+
+typedef struct Action_82DFBF08 {
+    char pad00[8];
+    float slowDamping; /* 0x08 */
+    float fastDamping; /* 0x0c */
+    float speedLimit;  /* 0x10 */
+} Action_82DFBF08;
+
+void fn_82D89BD8(Body_82DFBF08 *body);
+
+static __forceinline float GetX(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r31;
-    double f0, f10, f11, f12, f13;
-    __vector4 v0, v11, v12, v13;
-    unsigned int ctr;
+    float x;
 
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (24))));
-    r11 = 448;
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (448)));
-    v13 = __vmsum3fp(v0, v0);
-    __stvewx(v13, (void *)(r10), (int)(0));
-    f0 = (double)(*(const float *)((stack + (80))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (16))));
-    f12 = (double)(float)(f13 * f13);
-    if (((f0) <= (f12))) goto L_82DFBF58;
-    f13 = (double)(*(const float *)(((char *)(r3) + (12))));
-    goto L_82DFBF5C;
-L_82DFBF58:
-    f13 = (double)(*(const float *)(((char *)(r3) + (8))));
-L_82DFBF5C:
-    f12 = (double)(float)(-(f13 * f1 - f0));
-    r11 = ((unsigned int)stack) + (80);
-    r10 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    f11 = (-f12);
-    f10 = (f11 >= 0.0) ? f0 : f12;
-    *(float *)((stack + (80))) = (float)(f10);
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v12 = __vspltw(v13, 0x0);
-    v11 = __vmulfp(v0, v12);
-    *(__vector4 *)(r10) = v11;
-    fn_82D89BD8(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r3 = r31 + (224);
-    r4 = ((unsigned int)stack) + (96);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (68))));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    __stvewx(v, &x, 0);
+    return x;
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    __vector4 v;
+
+    v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
+
+void fn_82DFBF08(Action_82DFBF08 *self, float timeStep, Info_82DFBF08 *info)
+{
+    Body_82DFBF08 *body;
+    __vector4 velocity;
+    __vector4 damped;
+    float damping;
+    float factor;
+
+    body = info->body;
+    velocity = body->velocity;
+    if (GetX(__vmsum3fp(velocity, velocity)) > self->speedLimit * self->speedLimit) {
+        factor = 1.0f - self->fastDamping * timeStep;
+    } else {
+        factor = 1.0f - self->slowDamping * timeStep;
+    }
+    factor = -factor >= 0.0f ? 0.0f : factor;
+    damped = __vmulfp(velocity, Replicate(factor));
+    fn_82D89BD8(body);
+    body->motion.vt->setVelocity(&body->motion, &damped);
 }

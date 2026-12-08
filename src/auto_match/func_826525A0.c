@@ -1,40 +1,33 @@
-extern int fn_826561B0();
+typedef struct Obj_826525A0 {
+  int pad;
+  unsigned char kind;
+} Obj_826525A0;
 
+extern void fn_826561B0(Obj_826525A0 *);
+extern int sprintf(char *, const char *, ...);
 
-unsigned __int64 fn_826525A0(int param_1,char *param_2)
-
+int fn_826525A0(Obj_826525A0 *param_1, char *param_2)
 {
-  unsigned char bVar1;
-  
-  if (param_2 == (char *)0x0) {
-    return 0xffffffff82da0017;
+  if (param_2 == 0) {
+    return 0x82da0017;
   }
-  bVar1 = *(unsigned char *)(param_1 + 4);
-  if (bVar1 < 0x6c) {
-    if ((bVar1 != 0x6b) && (bVar1 != 0x61)) {
-      if (bVar1 < 99) {
-        return 0x2da0000;
-      }
-      if (100 < bVar1) {
-        if (bVar1 < 0x66) {
-          return 0x2da0000;
-        }
-        if (0x67 < bVar1) {
-          return 0x2da0000;
-        }
-      }
-    }
+  switch (param_1->kind) {
+  case 0x61:
+  case 0x63:
+  case 0x64:
+  case 0x66:
+  case 0x67:
+  case 0x6b:
+    sprintf(param_2, "PIX!NO");
+    break;
+  case 0x6d:
+    fn_826561B0(param_1);
+    break;
+  case 0x74:
+    sprintf(param_2, "PIX!NO");
+    break;
+  default:
+    break;
   }
-  else {
-    if (bVar1 == 0x6d) {
-      fn_826561B0(param_1);
-      return 0x2da0000;
-    }
-    if (bVar1 != 0x74) {
-      return 0x2da0000;
-    }
-  }
-  xboxkrnl_sprintf(param_2,"PIX!NO");
   return 0x2da0000;
 }
-

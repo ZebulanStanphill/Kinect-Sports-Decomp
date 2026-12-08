@@ -1,79 +1,100 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Task_83052288 Task_83052288;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82FA5190();
-extern unsigned int lbl_831BC978;
+typedef struct TaskVtbl_83052288 {
+    void (*Destroy)(Task_83052288 *self, int flags); /* 0x00 */
+    unsigned char (*IsDone)(Task_83052288 *self);    /* 0x04 */
+    void *slot8;                                     /* 0x08 */
+    void (*Start)(Task_83052288 *self);              /* 0x0c */
+} TaskVtbl_83052288;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+struct Task_83052288 {
+    TaskVtbl_83052288 *vtbl; /* 0x00 */
+    int pad4;                /* 0x04 */
+    int pad8;                /* 0x08 */
+    Task_83052288 *next;     /* 0x0c */
+    char pad10[0x70 - 0x10];
+    signed char priority; /* 0x70 */
+    char pad71[3];
+    unsigned int unused0 : 4; /* 0x74 */
+    unsigned int finished : 1;
+    unsigned int unused5 : 2;
+    unsigned int ready : 1;
+    unsigned int unused8 : 24;
+};
 
-void fn_83052288(int param_1,char param_2,char param_3)
+typedef struct TaskIter_83052288 {
+    Task_83052288 *node;
+    Task_83052288 *prev;
+} TaskIter_83052288;
 
+typedef struct TaskList_83052288 {
+    Task_83052288 *head;
+} TaskList_83052288;
+
+typedef struct Queue_83052288 {
+    char pad0[0x58];
+    TaskList_83052288 tasks;    /* 0x58 */
+    char criticalSection[0x1c]; /* 0x5c */
+} Queue_83052288;
+
+extern void *lbl_831BC978;
+
+extern void RtlEnterCriticalSection(void *criticalSection);
+extern void RtlLeaveCriticalSection(void *criticalSection);
+extern int fn_82FA5190(void *heap, void *block);
+
+static __forceinline TaskIter_83052288 EraseTask(TaskList_83052288 *list, TaskIter_83052288 where)
 {
-  int *piVar1;
-  int *piVar2;
-  dword dVar3;
-  char cVar4;
-  int *piVar5;
-  int *piVar6;
-  
-  RtlEnterCriticalSection(param_1 + 0x5c);
-  piVar5 = (int *)0x0;
-  piVar6 = (int *)0x0;
-  piVar1 = *(int **)(param_1 + 0x58);
-  if (piVar1 != (int *)0x0) {
-    do {
-      if (((uint)piVar1[0x1d] >> 0x1b & 1) == 0) {
-        if (((param_2 != '\0') &&
-            (((piVar5 == (int *)0x0 || (*(char *)(piVar1 + 0x1c) < *(char *)(piVar5 + 0x1c))) &&
-             (*(char *)(piVar1 + 0x1c) < param_3)))) && (((uint)piVar1[0x1d] >> 0x18 & 1) != 0)) {
-          piVar5 = piVar1;
-        }
-LAB_830523dc:
-        piVar2 = (int *)piVar1[3];
-        piVar6 = piVar1;
-      }
-      else {
-        cVar4 = (**(code **)(*piVar1 + 4))(piVar1);
-        if (cVar4 == '\0') goto LAB_830523dc;
-        piVar2 = (int *)piVar1[3];
-        if (piVar1 == *(int **)(param_1 + 0x58)) {
-          *(int **)(param_1 + 0x58) = piVar2;
-        }
-        else {
-          piVar6[3] = (int)piVar2;
-        }
-        dVar3 = lbl_831BC978;
-        if (piVar1 != (int *)0x0) {
-          (**(code **)*piVar1)(piVar1,0);
-          fn_82FA5190(dVar3,piVar1);
-        }
-      }
-      piVar1 = piVar2;
-    } while (piVar2 != (int *)0x0);
-    if (piVar5 != (int *)0x0) {
-      (**(code **)(*piVar5 + 0xc))(piVar5);
+    TaskIter_83052288 next;
+
+    next.node = where.node->next;
+    next.prev = where.prev;
+    if (where.node == list->head) {
+        list->head = next.node;
+    } else {
+        where.prev->next = next.node;
     }
-  }
-  RtlLeaveCriticalSection(param_1 + 0x5c);
-  return;
+    return next;
+}
+
+static __forceinline void DeleteTask(Task_83052288 *task)
+{
+    void *heap;
+
+    heap = lbl_831BC978;
+    if (task != 0) {
+        task->vtbl->Destroy(task, 0);
+        fn_82FA5190(heap, task);
+    }
+}
+
+void fn_83052288(Queue_83052288 *self, unsigned char allowStart, signed char maxPriority)
+{
+    Task_83052288 *best;
+    Task_83052288 *task;
+    TaskIter_83052288 it;
+
+    RtlEnterCriticalSection(self->criticalSection);
+    best = 0;
+    it.prev = 0;
+    it.node = self->tasks.head;
+    while (it.node != 0) {
+        if ((unsigned char)it.node->finished) {
+            if (it.node->vtbl->IsDone(it.node)) {
+                task = it.node;
+                it = EraseTask(&self->tasks, it);
+                DeleteTask(task);
+                continue;
+            }
+        } else if (allowStart && (best == 0 || it.node->priority < best->priority) &&
+                   it.node->priority < maxPriority && (unsigned char)it.node->ready) {
+            best = it.node;
+        }
+        it.prev = it.node;
+        it.node = it.node->next;
+    }
+    if (best != 0) {
+        best->vtbl->Start(best);
+    }
+    RtlLeaveCriticalSection(self->criticalSection);
 }

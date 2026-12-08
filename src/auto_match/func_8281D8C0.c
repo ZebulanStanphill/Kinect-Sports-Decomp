@@ -1,43 +1,47 @@
-extern unsigned int fStack_30;
-extern unsigned int fStack_34;
-extern unsigned int fStack_38;
-extern unsigned int fStack_3c;
-extern unsigned int fStack_40;
-extern int fn_8280A668();
-extern int fn_82810B78();
-extern unsigned int lbl_82002AE0;
+typedef struct Axis_8281D8C0 {
+    float x;
+    float y;
+    float z;
+} Axis_8281D8C0;
 
+extern void fn_8280A668(float angle, float *sine, float *cosine);
+extern void fn_82810B78(const Axis_8281D8C0 *axis, Axis_8281D8C0 *out);
 
-void fn_8281D8C0(float *param_1,unsigned __int64 param_2)
-
+void fn_8281D8C0(float out[3][3], const Axis_8281D8C0 *axis, float angle)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  double dVar4;
-  double dVar5;
-  float fStack_40;
-  float fStack_3c;
-  struct { float first; float second; } stack_pair_38;
+    float cosine;
+    float sine;
+    Axis_8281D8C0 unit;
+    float scale;
+    float xx, yy, zz, xy, xz, yz, sx, sy, sz;
+    float x, y, z;
 
-  float fStack_30;
-  
-  fn_8280A668(param_1,&fStack_3c,&fStack_40);
-  dVar5 = (double)(lbl_82002AE0 - fStack_40);
-  fn_82810B78(param_2,&stack_pair_38.first);
-  dVar4 = (double)fStack_40;
-  param_1[4] = (float)((double)(stack_pair_38.second * stack_pair_38.second) * dVar5 + dVar4);
-  fVar1 = (float)((double)(stack_pair_38.second * stack_pair_38.first) * dVar5);
-  fVar2 = (float)((double)(fStack_30 * stack_pair_38.first) * dVar5);
-  fVar3 = (float)((double)(fStack_30 * stack_pair_38.second) * dVar5);
-  *param_1 = (float)((double)(stack_pair_38.first * stack_pair_38.first) * dVar5 + dVar4);
-  param_1[8] = (float)((double)(fStack_30 * fStack_30) * dVar5 + dVar4);
-  param_1[3] = fVar1 - fStack_30 * fStack_3c;
-  param_1[6] = stack_pair_38.second * fStack_3c + fVar2;
-  param_1[1] = fStack_30 * fStack_3c + fVar1;
-  param_1[2] = fVar2 - stack_pair_38.second * fStack_3c;
-  param_1[7] = fVar3 - stack_pair_38.first * fStack_3c;
-  param_1[5] = stack_pair_38.first * fStack_3c + fVar3;
-  return;
+    fn_8280A668(angle, &sine, &cosine);
+    scale = 1.0f - cosine;
+    fn_82810B78(axis, &unit);
+
+    y = unit.y;
+    x = unit.x;
+    z = unit.z;
+    yy = y * y;
+    xy = y * x;
+    xz = z * x;
+    yz = z * y;
+    sz = z * sine;
+    sx = x * sine;
+    xx = x * x;
+    zz = z * z;
+    out[1][1] = yy * scale + cosine;
+    xy *= scale;
+    sy = y * sine;
+    yz *= scale;
+    xz *= scale;
+    out[0][0] = xx * scale + cosine;
+    out[2][2] = zz * scale + cosine;
+    out[1][0] = xy - sz;
+    out[1][2] = sx + yz;
+    out[0][1] = sz + xy;
+    out[0][2] = xz - sy;
+    out[2][1] = yz - sx;
+    out[2][0] = sy + xz;
 }
-

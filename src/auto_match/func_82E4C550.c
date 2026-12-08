@@ -1,100 +1,68 @@
-extern int fn_82E4BE68();
-extern int fn_82E867F0();
-extern int fn_82E91590();
-extern int fn_82E92218();
-extern int fn_82EC7BB0();
-extern unsigned int lbl_82005710;
-extern unsigned int uStack00000020;
-extern unsigned int uStack00000028;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-
-
-unsigned __int64 fn_82E4C550(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5)
-
+extern void fn_82E4BE68(void *, void *, int);
+extern void fn_82E867F0(void *, int, int);
+extern int fn_82E91590(void *, void *);
+extern int fn_82E92218(void *, int, int);
+extern void fn_82EC7BB0(void *, int, int, int, double *);
+extern double lbl_82005710;
+typedef struct V_82E4C550 { unsigned int x; int y; } V;
+typedef struct Item_82E4C550 { int f0; int f4; char pad[0x58]; int f60; } Item;
+typedef struct Mgr_82E4C550 { char pad[0x10]; int f10; } Mgr;
+typedef struct Self_82E4C550 {
+  char pad0[0xc]; void *fc; char pad[0x50]; int f60; char pad2[0xa4]; int f108; char pad3[0xc]; int f118;
+  char pad4[0x10c]; unsigned char f228; char pad5[7]; Mgr *f230; void *f234; int f238;
+} Self;
+static __inline void Touch(Self *s, Item *it)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uStack00000020;
-  unsigned __int64 uStack00000028;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned int *apuStack_60 [2];
-  double dStack_58;
-  double dStack_50;
-  double dStack_48;
-  double adStack_40;
-  
-  uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x108);
-  uStack00000020 = param_2;
-  uStack00000028 = param_3;
-  uStack00000030 = param_4;
-  uStack00000038 = param_5;
-  if (*(char *)(param_1 + 0x228) != '\0') {
-    if (param_5 >> 0x20 != 0) {
-      return param_5 >> 0x20;
-    }
-    uStack00000028 = ((((unsigned __int64)(uStack00000028)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((int)param_3)) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-    if ((((unsigned __int64)(uStack00000028) >> 32) & 0xFFFFFFFF) != 0) {
-      return 0;
-    }
-    if (*(int *)(param_1 + 0x118) == 1) {
-      return 0;
-    }
-    if (0 < (int)*(unsigned int *)(param_1 + 0x108)) {
-      iVar4 = fn_82E92218(*(unsigned int *)(param_1 + 0x234),
-                              (*(unsigned int *)(param_1 + 0x238) - uVar5) + -2,0);
-      while ((iVar4 == 3 && ((int)uVar5 != 0))) {
-        uVar5 = uVar5 - 1;
-        iVar4 = fn_82E92218(*(unsigned int *)(param_1 + 0x234),
-                                (*(unsigned int *)(param_1 + 0x238) - uVar5) + -2,0);
-      }
-    }
+  if (it->f60 == 0) {
+    fn_82E867F0(s->fc, it->f0, it->f4);
+    it->f60 = 1;
   }
-  if (*(int *)(param_1 + 0x60) != 0) {
-    dStack_58 = lbl_82005710;
-    dStack_50 = lbl_82005710;
-    dStack_48 = lbl_82005710;
-    adStack_40 = lbl_82005710;
-    iVar4 = *(int *)(*(int *)(param_1 + 0x230) + 0x10);
-    if ((((iVar4 != 0) && (*(int *)(param_1 + 0x238) + -1 <= iVar4 + -1)) &&
-        (iVar4 = fn_82E91590(*(int *)(param_1 + 0x230),apuStack_60), iVar4 != 0)) &&
-       (apuStack_60[0] != (unsigned int *)0x0)) {
-      if (apuStack_60[0][0x18] == 0) {
-        fn_82E867F0(*(unsigned int *)(param_1 + 0xc),*apuStack_60[0],apuStack_60[0][1]);
-        apuStack_60[0][0x18] = 1;
-      }
-      uVar1 = apuStack_60[0][1];
-      fn_82E4BE68(param_1,apuStack_60,(unsigned __int64)*(unsigned int *)(param_1 + 0x238) - 2);
-      if (apuStack_60[0] != (unsigned int *)0x0) {
-        if (apuStack_60[0][0x18] == 0) {
-          fn_82E867F0(*(unsigned int *)(param_1 + 0xc),*apuStack_60[0],apuStack_60[0][1]);
-          apuStack_60[0][0x18] = 1;
-        }
-        uVar2 = apuStack_60[0][1];
-        fn_82E4BE68(param_1,apuStack_60,(unsigned __int64)*(unsigned int *)(param_1 + 0x238) - 3);
-        if (apuStack_60[0] != (unsigned int *)0x0) {
-          if (apuStack_60[0][0x18] == 0) {
-            fn_82E867F0(*(unsigned int *)(param_1 + 0xc),*apuStack_60[0],apuStack_60[0][1]);
-            apuStack_60[0][0x18] = 1;
-          }
-          uVar3 = apuStack_60[0][1];
-          fn_82EC7BB0(*(unsigned int *)(param_1 + 0xc),uVar2,uVar1,0,&dStack_58);
-          fn_82EC7BB0(*(unsigned int *)(param_1 + 0xc),uVar3,uVar2,0,&dStack_50);
-          fn_82EC7BB0(*(unsigned int *)(param_1 + 0xc),uVar3,uVar1,0,&adStack_40);
-          fn_82EC7BB0(*(unsigned int *)(param_1 + 0xc),uVar2,uVar1,uVar3,&dStack_48);
-          uVar5 = 0;
-          if (adStack_40 + dStack_48 <= dStack_50 + dStack_58) {
-            uVar5 = 1;
-          }
-        }
-      }
-    }
-  }
-  return uVar5;
 }
-
+int fn_82E4C550(Self *s, V a, V b, V c, V d)
+{
+  int n = s->f108;
+  Item *item;
+  double d58, d60, d68, d70;
+  int v1, v2, v3;
+  if (s->f228 != 0) {
+    if (d.x != 0) return d.x;
+    if (b.y != 0) return 0;
+    if (s->f118 == 1) return 0;
+    if (n > 0) {
+      int r = fn_82E92218(s->f234, s->f238 - n - 2, 0);
+      while (r == 3 && n != 0) {
+        n = n - 1;
+        r = fn_82E92218(s->f234, s->f238 - n - 2, 0);
+      }
+    }
+  }
+  if (s->f60 != 0) {
+    int cnt;
+    d58 = lbl_82005710;
+    d60 = lbl_82005710;
+    d68 = lbl_82005710;
+    d70 = lbl_82005710;
+    cnt = s->f230->f10;
+    if (cnt != 0 && s->f238 - 1 <= cnt - 1 && fn_82E91590(s->f230, &item) != 0 && item != 0) {
+      Touch(s, item);
+      v1 = item->f4;
+      fn_82E4BE68(s, &item, s->f238 - 2);
+      if (item != 0) {
+        Touch(s, item);
+        v2 = item->f4;
+        fn_82E4BE68(s, &item, s->f238 - 3);
+        if (item != 0) {
+          Touch(s, item);
+          v3 = item->f4;
+          fn_82EC7BB0(s->fc, v2, v1, 0, &d58);
+          fn_82EC7BB0(s->fc, v3, v2, 0, &d60);
+          fn_82EC7BB0(s->fc, v3, v1, 0, &d70);
+          fn_82EC7BB0(s->fc, v2, v1, v3, &d68);
+          n = 0;
+          if (d70 + d68 <= d60 + d58) n = 1;
+        }
+      }
+    }
+  }
+  return n;
+}

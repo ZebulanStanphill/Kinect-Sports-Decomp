@@ -1,45 +1,41 @@
-extern int fn_8265C9E0();
-extern unsigned int lbl_821B5A7C;
-extern unsigned int lbl_821B5A8C;
+extern void *fn_8265C9E0(int);
+extern char lbl_821B5A7C[];
+extern char lbl_821B5A8C[];
 
+typedef struct { int a, b, c; } Obj_823B3AE8;
+typedef struct { void *vt; int uses; int weak; Obj_823B3AE8 obj; } Rep_823B3AE8;
+typedef struct { Obj_823B3AE8 *p0; Rep_823B3AE8 *r0; Obj_823B3AE8 *p1; Rep_823B3AE8 *r1; } Pair_823B3AE8;
 
-unsigned int * fn_823B3AE8(unsigned int *param_1)
-
+static __forceinline Rep_823B3AE8 *Make(void *vt)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_8265C9E0(0x1c);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[1] = 1;
-    puVar1[2] = 1;
-    *puVar1 = &lbl_821B5A7C;
-    if (puVar1 + 3 != (unsigned int *)0x0) {
-      puVar1[3] = 0;
-      puVar1[4] = 0;
-      puVar1[5] = 0;
+  void *mem = fn_8265C9E0(0x1c);
+  Rep_823B3AE8 *r;
+  if (mem != 0) {
+    Obj_823B3AE8 *o;
+    r = (Rep_823B3AE8 *)mem;
+    r->uses = 1;
+    r->weak = 1;
+    r->vt = vt;
+    o = &r->obj;
+    if (o != 0) {
+      o->a = 0;
+      o->b = 0;
+      o->c = 0;
     }
+  } else {
+    r = 0;
   }
-  param_1[1] = puVar1;
-  *param_1 = puVar1 + 3;
-  puVar1 = (unsigned int *)fn_8265C9E0(0x1c);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
-  }
-  else {
-    puVar1[1] = 1;
-    puVar1[2] = 1;
-    *puVar1 = &lbl_821B5A8C;
-    if (puVar1 + 3 != (unsigned int *)0x0) {
-      puVar1[3] = 0;
-      puVar1[4] = 0;
-      puVar1[5] = 0;
-    }
-  }
-  param_1[3] = puVar1;
-  param_1[2] = puVar1 + 3;
-  return param_1;
+  return r;
 }
 
+Pair_823B3AE8 *fn_823B3AE8(Pair_823B3AE8 *self)
+{
+  Rep_823B3AE8 *r;
+  r = Make(lbl_821B5A7C);
+  self->r0 = r;
+  self->p0 = &r->obj;
+  r = Make(lbl_821B5A8C);
+  self->r1 = r;
+  self->p1 = &r->obj;
+  return self;
+}

@@ -1,107 +1,83 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Cxform_827148C8 {
+  float m[4][2];
+} Cxform_827148C8;
 
-extern void fn_8267C498();
-extern int fn_82695468();
-extern void fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826972E0();
-extern int fn_8269CEE0();
-extern int memcpy();
+typedef struct Char_827148C8 Char_827148C8;
+typedef struct CharVt_827148C8 {
+  void *pad0;
+  void (*invalidate)(Char_827148C8 *);
+  void *pad8[3];
+  void (*setDirty)(Char_827148C8 *, int);
+} CharVt_827148C8;
 
-void fn_827148C8(unsigned int r3, double f1)
+struct Char_827148C8 {
+  CharVt_827148C8 *vt;
+  int refs;
+  char pad8[0x1c];
+  Cxform_827148C8 cxform;
+};
+
+typedef struct Ptr_827148C8 {
+  Char_827148C8 *p;
+} Ptr_827148C8;
+
+typedef struct Obj_827148C8 {
+  unsigned pad;
+  void *result;
+  unsigned buffer;
+  unsigned padc[3];
+  unsigned context;
+  int count;
+} Obj_827148C8;
+
+extern unsigned char fn_82695468(Obj_827148C8 *, unsigned);
+extern void fn_826954C0(Obj_827148C8 *, const char *, unsigned, unsigned);
+extern unsigned fn_826957D0(Obj_827148C8 *, unsigned);
+extern double fn_826972E0(unsigned, unsigned);
+extern void fn_8269CEE0(Ptr_827148C8 *out, void *target);
+extern void fn_8267C498(Char_827148C8 *c);
+extern void *memcpy(void *, const void *, unsigned int);
+
+void fn_827148C8(Obj_827148C8 *o)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r4, r5, r6, r10, r11, r29, r30, r31;
-    double f0, f11, f12, f13;
-    unsigned int ctr;
-
-    r4 = 21;
-    r30 = r3;
-    r3 = (unsigned int)fn_82695468(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_82714904;
-    r6 = 0;
-    r5 = 0;
-    r3 = r30;
-    fn_826954C0(r3, r4);
-    goto L_82714A44;
-L_82714904:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r11 = r11 + (-16);
-    if (((r11) != (0))) goto L_82714918;
-    r11 = 0;
-L_82714918:
-    if (((r11) == (0))) goto L_82714A44;
-    r4 = r11 + (48);
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_8269CEE0(r3, r4, r5);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r31) == (0))) goto L_8271494C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = r31;
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    fn_8267C498(r3);
-L_8271494C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    if (((int)(r11) < (int)(1))) goto L_82714A34;
-    if (((r31) == (0))) goto L_82714A44;
-    r4 = 0;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-    r3 = r30;
-    r3 = (unsigned int)fn_826957D0(r3, r4, r5);
-    r4 = r29;
-    r3 = (unsigned int)fn_826972E0(r3, r4, r5);
-    r30 = r31 + (36);
-    f0 = (double)(int)(f1);
-    r3 = ((unsigned int)stack) + (96);
-    r4 = r30;
-    *(double *)((stack + (80))) = (double)(f0);
-    r5 = 32;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = ((r29 >> 16) & 0x000000FFu);
-    r10 = ((r29 >> 8) & 0x000000FFu);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r11 = (r29 & 0xFFu);
-    f13 = (double)(__int64)(f13);
-    f11 = (double)(__int64)(f0);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f12 = (double)(*(const double *)((stack + (80))));
-    f12 = (double)(__int64)(f12);
-    f12 = ((double)(float)(f12));
-    *(float *)((stack + (116))) = (float)(f12);
-    r4 = ((unsigned int)stack) + (96);
-    r5 = 32;
-    r3 = r30;
-    *(float *)((stack + (112))) = (float)(f0);
-    *(float *)((stack + (104))) = (float)(f0);
-    *(float *)((stack + (96))) = (float)(f0);
-    f0 = ((double)(float)(f11));
-    *(float *)((stack + (108))) = (float)(f0);
-    f0 = ((double)(float)(f13));
-    *(float *)((stack + (100))) = (float)(f0);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_82714A3C;
-L_82714A34:
-    if (((r31) == (0))) goto L_82714A44;
-L_82714A3C:
-    r3 = r31;
-    fn_8267C498(r3);
-L_82714A44:
-    return;
+  if (!fn_82695468(o, 0x15)) {
+    fn_826954C0(o, "Color", 0, 0);
+  } else {
+    unsigned base = o->buffer ? o->buffer - 16 : 0;
+    if (base) {
+      Char_827148C8 *c;
+      {
+        Ptr_827148C8 tmp;
+        fn_8269CEE0(&tmp, (void *)(base + 0x30));
+        c = tmp.p;
+        if (c != 0) {
+          c->refs++;
+          fn_8267C498(c);
+        }
+      }
+      if (o->count >= 1) {
+        unsigned context;
+        unsigned rgb;
+        Cxform_827148C8 cx;
+        if (c == 0) {
+          return;
+        }
+        context = o->context;
+        rgb = (unsigned)fn_826972E0(fn_826957D0(o, 0), context);
+        memcpy(&cx, &c->cxform, 0x20);
+        cx.m[0][1] = (float)((rgb >> 16) & 0xff);
+        cx.m[1][1] = (float)((rgb >> 8) & 0xff);
+        cx.m[2][0] = 0.0f;
+        cx.m[1][0] = 0.0f;
+        cx.m[0][0] = 0.0f;
+        cx.m[2][1] = (float)(rgb & 0xff);
+        memcpy(&c->cxform, &cx, 0x20);
+        c->vt->invalidate(c);
+        c->vt->setDirty(c, 0);
+      } else if (c == 0) {
+        return;
+      }
+      fn_8267C498(c);
+    }
+  }
 }

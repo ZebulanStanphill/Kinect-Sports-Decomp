@@ -1,7 +1,5 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-extern unsigned int *auStack_60;
 extern int fn_8225F160();
-extern int fn_823AB478();
+extern unsigned char fn_823AB478(void *);
 extern int fn_8245AE18();
 extern int fn_8245AF50();
 extern int fn_8245AFC0();
@@ -10,63 +8,58 @@ extern int fn_8245B100();
 extern int fn_8245B168();
 extern int fn_8245B1F0();
 extern int fn_824B70F0();
-extern int fn_82512508();
-extern int fn_828EA5F8();
-extern int fn_828EA610();
+extern unsigned char fn_82512508(void *);
+extern unsigned char fn_828EA5F8(void *);
+extern unsigned char fn_828EA610(void *);
 
+typedef struct { char pad[0x14]; int f14; int f18; int f1c; int f20; int f24; int f28; } A_824B7728;
+typedef struct { char pad[0x14]; int f14; } W_824B7728;
 
-void fn_824B7728(unsigned __int64 param_1,unsigned int param_2,unsigned int param_3,__int64 param_4,unsigned int param_5,
-                  unsigned short param_6,unsigned short param_7,unsigned short param_8)
-
+void fn_824B7728(void *param_1, unsigned int param_2, int param_3, int param_4, unsigned int param_5,
+                 unsigned short param_6, unsigned short param_7, unsigned short param_8)
 {
-  int iVar1;
-  char cVar3;
+  A_824B7728 *a;
+  W_824B7728 *w;
   int iVar2;
-  unsigned char uVar4;
   unsigned int uVar5;
-  unsigned short auStack_60 [48];
-  
+  unsigned short buf;
+
   uVar5 = 4;
-  if ((int)param_3 < 2) {
+  if (param_3 <= 1) {
     uVar5 = param_2;
   }
-  iVar1 = fn_8225F160();
-  *(unsigned int *)(iVar1 + 0x18) = 1;
-  *(unsigned int *)(iVar1 + 0x1c) = 0;
-  *(unsigned int *)(iVar1 + 0x28) = uVar5;
-  *(unsigned int *)(iVar1 + 0x20) = param_5;
-  *(unsigned int *)(iVar1 + 0x24) = 0;
-  cVar3 = fn_828EA610(param_1);
-  if (cVar3 == '\0') {
-    cVar3 = fn_828EA5F8(param_1);
-    if ((cVar3 != '\0') && (cVar3 = fn_82512508(param_1), cVar3 != '\0')) {
-      iVar1 = fn_8245AE18();
+  a = (A_824B7728 *)fn_8225F160();
+  a->f18 = 1;
+  a->f1c = 0;
+  a->f28 = uVar5;
+  a->f20 = param_5;
+  a->f24 = 0;
+  if (fn_828EA610(param_1) == 0) {
+    if (fn_828EA5F8(param_1) != 0 && fn_82512508(param_1) != 0) {
+      w = (W_824B7728 *)fn_8245AE18();
       iVar2 = fn_8245B1F0();
       if (iVar2 != 0) {
-        fn_8245AF50(iVar1,0x10);
-        if (*(int *)(iVar1 + 0x14) == 0) {
-          *(unsigned int *)(iVar1 + 0x14) = 1;
+        fn_8245AF50(w, 0x10);
+        if (w->f14 == 0) {
+          w->f14 = 1;
         }
-        uVar4 = fn_823AB478(param_1);
-        fn_8245B050(iVar1,uVar4,4);
-        fn_8245B050(iVar1,uVar5 & 0xff,4);
-        fn_8245B050(iVar1,param_3 & 0xff,4);
-        fn_8245B100(iVar1);
-        auStack_60[0] = CONCAT11('\x01' - (param_4 == 0),(unsigned char)auStack_60[0]);
-        fn_8245B168(iVar1,auStack_60,1);
-        auStack_60[0] = (unsigned short)param_5;
-        fn_8245B168(iVar1,auStack_60,2);
-        auStack_60[0] = param_6;
-        fn_8245B168(iVar1,auStack_60,2);
-        auStack_60[0] = param_7;
-        fn_8245B168(iVar1,auStack_60,2);
-        auStack_60[0] = param_8;
-        fn_8245B168(iVar1,auStack_60,2);
+        fn_8245B050(w, fn_823AB478(param_1), 4);
+        fn_8245B050(w, uVar5 & 0xff, 4);
+        fn_8245B050(w, param_3 & 0xff, 4);
+        fn_8245B100(w);
+        *(unsigned char *)&buf = param_4 != 0;
+        fn_8245B168(w, &buf, 1);
+        buf = (unsigned short)param_5;
+        fn_8245B168(w, &buf, 2);
+        buf = param_6;
+        fn_8245B168(w, &buf, 2);
+        buf = param_7;
+        fn_8245B168(w, &buf, 2);
+        buf = param_8;
+        fn_8245B168(w, &buf, 2);
         fn_824B70F0();
-        fn_8245AFC0(iVar1,0,0);
+        fn_8245AFC0(w, 0, 0);
       }
     }
   }
-  return;
 }
-

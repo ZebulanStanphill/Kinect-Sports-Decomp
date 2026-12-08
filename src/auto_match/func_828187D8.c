@@ -1,11 +1,7 @@
-extern int fn_8281C448();
+extern void fn_8281C448(const char *fmt, ...);
 
-
-void fn_828187D8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_828187D8(void *a, void *b, int c)
 {
-  fn_8281C448(0xffffffff8201e698,param_1,param_2,param_3);
-  fn_8281C448(0xffffffff8201e6ac);
-  return;
+    fn_8281C448("free: (%p %p %d)", a, b, c);
+    fn_8281C448("\n");
 }
-

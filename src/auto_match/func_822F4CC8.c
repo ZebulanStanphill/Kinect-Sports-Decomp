@@ -1,65 +1,84 @@
-#define NAN(x) ((x) != (x))
-extern unsigned int *auStack_30;
-extern int fn_822315A0();
-extern int fn_822F9B78();
-extern int fn_824CCFC8();
-extern unsigned int iStack_2c;
-extern unsigned int lbl_821916FC;
-extern unsigned int lbl_82192734;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_831CCE10;
+typedef struct Obj_822F4CC8 Obj_822F4CC8;
 
+typedef struct VT_822F4CC8 {
+    int pad[3];
+    float (*fc)(Obj_822F4CC8 *self);  /* 0x0c */
+    int pad10;
+    float (*f14)(Obj_822F4CC8 *self); /* 0x14 */
+} VT_822F4CC8;
 
-double fn_822F4CC8(int param_1,int param_2)
+struct Obj_822F4CC8 {
+    VT_822F4CC8 *vt;
+};
 
+typedef struct Track_822F4CC8 {
+    char pad0[0x100];
+    Obj_822F4CC8 *second; /* 0x100 */
+    Obj_822F4CC8 *first;  /* 0x104 */
+} Track_822F4CC8;
+
+typedef struct Flags_822F4CC8 {
+    char pad0[0x24];
+    Track_822F4CC8 *track; /* 0x24 */
+} Flags_822F4CC8;
+
+typedef struct Rep_822F4CC8 Rep_822F4CC8;
+
+typedef struct SP_822F4CC8 {
+    Obj_822F4CC8 *ptr;
+    Rep_822F4CC8 *rep;
+} SP_822F4CC8;
+
+typedef struct Top_822F4CC8 {
+    int f0;
+    int f4;
+    int f8;
+    Flags_822F4CC8 *flags; /* 0x0c */
+    int f10;
+    int f14;
+    void *weak;            /* 0x18 */
+} Top_822F4CC8;
+
+typedef struct Tuning_822F4CC8 {
+    char pad0[0x68];
+    float scale; /* 0x68 */
+} Tuning_822F4CC8;
+
+extern Tuning_822F4CC8 lbl_831CCDA8;
+extern SP_822F4CC8 *fn_822F9B78(SP_822F4CC8 *out, void *weak);
+extern void fn_822315A0(Rep_822F4CC8 *r);
+extern int fn_824CCFC8(Track_822F4CC8 *t);
+
+float fn_822F4CC8(Top_822F4CC8 *p, int which)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  unsigned char auStack_30 [4];
-  int iStack_2c;
-  
-  iVar2 = *(int *)(*(int *)(param_1 + 0xc) + 0x24);
-  if (iVar2 == 0) {
-    puVar3 = (unsigned int *)fn_822F9B78(auStack_30,*(unsigned int *)(param_1 + 0x18));
-    dVar7 = (double)(**(int (***)())(*(int *)*puVar3 + 0xc))();
-    if (iStack_2c != 0) {
-      fn_822315A0();
-    }
-  }
-  else {
-    if (param_2 == 0) {
-      piVar1 = *(int **)(iVar2 + 0x104);
-    }
-    else {
-      piVar1 = *(int **)(iVar2 + 0x100);
-    }
-    dVar5 = (double)ltcg_pool_0_0f;
-    dVar7 = (double)lbl_821CA460;
-    dVar6 = dVar5;
-    if ((piVar1 != (int *)0x0) && (iVar2 = fn_824CCFC8(), dVar6 = dVar5, iVar2 != 0)) {
-      dVar5 = (double)(**(int (***)())(*piVar1 + 0x14))(piVar1);
-      dVar5 = (double)(float)(dVar5 * (double)lbl_821916FC - dVar7);
-    }
-    dVar4 = (double)(float)((double)(float)(dVar5 * (double)lbl_831CCE10) - (double)lbl_82192734);
-    dVar5 = (double)(float)(dVar5 * (double)lbl_831CCE10);
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar4 < dVar6) << 2) | (unsigned int)(NAN(dVar4) || NAN(dVar6)) << 2)) <
-        0.0) {
-      dVar5 = (double)lbl_82192734;
-    }
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)(((double)(float)(dVar5 - dVar7) < dVar6) << 2) |
-                  (unsigned int)(NAN((double)(float)(dVar5 - dVar7)) || NAN(dVar6)) << 2)) < 0.0) {
-      dVar7 = dVar5;
-    }
-  }
-  return dVar7;
-}
+    Track_822F4CC8 *t;
+    Obj_822F4CC8 *o;
+    float value;
+    float r;
 
+    t = p->flags->track;
+    if (t != 0) {
+        if (which != 0) {
+            o = t->second;
+        } else {
+            o = t->first;
+        }
+        if (o != 0 && fn_824CCFC8(t) != 0) {
+            value = o->vt->f14(o) * 2.0f - 1.0f;
+        } else {
+            value = 0.0f;
+        }
+        value = lbl_831CCDA8.scale * value;
+        value = value - -1.0f >= 0.0f ? value : -1.0f;
+        return value - 1.0f >= 0.0f ? 1.0f : value;
+    } else {
+        SP_822F4CC8 sp;
+
+        o = fn_822F9B78(&sp, p->weak)->ptr;
+        r = o->vt->fc(o);
+        if (sp.rep != 0) {
+            fn_822315A0(sp.rep);
+        }
+    }
+    return r;
+}

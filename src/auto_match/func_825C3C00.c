@@ -1,82 +1,71 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int fn_82520158();
-extern int fn_82575FA8();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821C8EA8[];
+typedef struct Desc_825BBAC0 {
+    __vector4 position;  /* 0x00 */
+    __vector4 direction; /* 0x10 */
+    char pad20[0x70];
+    __vector4 position2;  /* 0x90 */
+    __vector4 direction2; /* 0xa0 */
+    char padb0[0x20];
+    unsigned char flagA; /* 0xd0 */
+    unsigned char flagB; /* 0xd1 */
+    unsigned char padd2;
+    unsigned char flagC; /* 0xd3 */
+    char padd4[0x14];
+    int index;          /* 0xe8 */
+    int extra;          /* 0xec */
+    unsigned int color; /* 0xf0 */
+    char padf4[0xc];
+} Desc_825BBAC0;
 
-double fn_825C3C00(unsigned int r3, unsigned int r4)
+typedef struct Settings_825C3C00 {
+    char pad0[0x828];
+    float scale;
+    float weight;
+} Settings_825C3C00;
+
+typedef struct Effects_825C3C00 {
+    Settings_825C3C00 *settings;
+} Effects_825C3C00;
+
+typedef struct Plankton_825C3C00 {
+    const void *vtable;
+    Effects_825C3C00 *effects;
+    void *effect1[2];
+    void *effect2[2];
+} Plankton_825C3C00;
+
+extern const void *lbl_821C8EA8[];
+extern const float lbl_82192730[7];
+extern void fn_82520158(const char *name, unsigned int *hash, int flags);
+extern void XMemSet(void *dst, int value, unsigned int size);
+extern void *fn_82575FA8(Effects_825C3C00 *effects, unsigned int *name, Desc_825BBAC0 *desc, int a, int id,
+                         float scale, int b, float c, int d, int e);
+
+Plankton_825C3C00 *fn_825C3C00(Plankton_825C3C00 *self, Effects_825C3C00 *effects)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f1, f2, f30, f31;
-    __vector4 v72;
+    Desc_825BBAC0 desc;
+    unsigned int name1;
+    unsigned int name2;
+    float scale;
+    float weight;
+    int i;
+    Settings_825C3C00 *settings;
 
-    *(double *)((stack + (-64))) = (double)(f30);
-    *(double *)((stack + (-56))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821C8EA8;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r4);
-    r31 = r4;
-    r11 = (unsigned int)&lbl_821C8EA8;
-    r27 = r3;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r5 = 256;
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = ((unsigned int)stack) + (112);
-    f30 = (double)(*(const float *)(((char *)(r11) + (2088))));
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r11 = 0x0FEE0000u;
-    r10 = ((unsigned int)stack) + (272);
-    r11 = r11 | 0xB1E0u;
-    r9 = 1;
-    *(unsigned int *)((stack + (352))) = (unsigned int)(r11);
-    r5 = 0;
-    *(__vector4 *)(r10) = v72;
-    *(unsigned char *)((stack + (320))) = (unsigned char)(r9);
-    r4 = ((unsigned int)stack) + (100);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r11 = (unsigned int)&lbl_82192730;
-    r28 = r27 + (12);
-    r11 = (unsigned int)&lbl_82192730;
-    r29 = 2;
-    r30 = 0;
-    f31 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_825C3CA0:
-    r9 = 0;
-    f2 = f31;
-    r7 = 0;
-    f1 = f30;
-    r6 = 1;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    r5 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r4 = ((unsigned int)stack) + (100);
-    r3 = r31;
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r28) + (-4))) = (unsigned int)(r3);
-    r9 = 0;
-    f2 = f31;
-    r7 = 0;
-    f1 = f30;
-    r6 = 1;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    r5 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    r29 = r29 + (-1);
-    *(unsigned int *)(((char *)(r28) + (4))) = (unsigned int)(r3);
-    r28 = (unsigned int)(((char *)(r28) + (4)));
-    if (((r29) != (0))) goto L_825C3CA0;
-    r3 = r27;
-    f30 = (double)(*(const double *)((stack + (-64))));
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return f1;
+    self->effects = effects;
+    self->vtable = lbl_821C8EA8;
+    settings = effects->settings;
+    scale = settings->scale;
+    XMemSet(&desc, 0, sizeof(desc));
+    desc.color = 0x0feeb1e0;
+    desc.direction2 = __VMXGetReg(72);
+    desc.flagA = 1;
+    fn_82520158("fxPlankton1Effect", &name1, 0);
+    fn_82520158("fxPlankton2Effect", &name2, 0);
+    weight = lbl_82192730[1];
+    for (i = 0; i < 2; i++) {
+        self->effect1[i] = fn_82575FA8(effects, &name1, &desc, 1, 0, scale, 0, weight, 0, 0);
+        self->effect2[i] = fn_82575FA8(effects, &name2, &desc, 1, 0, scale, 0, weight, 0, 0);
+    }
+    return self;
 }

@@ -1,40 +1,52 @@
-extern unsigned int *auStack_2c;
-extern int fn_82A2BAF0();
-extern int fn_82A2DC18();
-extern unsigned int iStack_30;
+typedef struct Entry_82A2EBA0 {
+    unsigned char pad0[0x14];
+    unsigned int link; /* 0x14: low 24 bits = next entry, 0xffffff = end */
+} Entry_82A2EBA0;
 
+typedef struct PageInfo_82A2EBA0 {
+    int pad0;
+    unsigned char locks; /* 0x04 */
+    unsigned char pad5[3];
+} PageInfo_82A2EBA0;
 
-unsigned __int64 fn_82A2EBA0(int param_1,unsigned __int64 param_2,int param_3,int *param_4)
+typedef struct Table_82A2EBA0 {
+    unsigned char pad0[0x30];
+    PageInfo_82A2EBA0 *pages; /* 0x30 */
+    char *base;               /* 0x34 */
+} Table_82A2EBA0;
 
+extern void *fn_82A2BAF0(Table_82A2EBA0 *table, unsigned int index, int lock, Entry_82A2EBA0 **page,
+                         int *outSlot);
+extern int fn_82A2DC18(Table_82A2EBA0 *table, unsigned int index, int flags, Entry_82A2EBA0 **page);
+
+unsigned int fn_82A2EBA0(Table_82A2EBA0 *table, unsigned int index, int load, int *outCount)
 {
-  int iVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned int uVar4;
-  int iStack_30;
-  unsigned char auStack_2c [44];
-  
-  iVar3 = fn_82A2BAF0(param_1,param_2,1,&iStack_30,auStack_2c);
-  if ((iVar3 == 0) &&
-     ((param_3 == 0 || (iVar3 = fn_82A2DC18(param_1,param_2,0,&iStack_30), iVar3 < 0)))) {
-    uVar2 = 0xffffffffffffffff;
-  }
-  else {
-    uVar2 = param_2 + ((param_2 & 0xffffffff) / 0xaa) * -0xaa;
-    iVar3 = 0;
-    while ((uVar2 = (unsigned __int64)*(unsigned int *)((int)uVar2 * 0x18 + iStack_30 + 0x14) & 0xffffff,
-           uVar2 != 0xffffff && (uVar2 / 0xaa == (param_2 & 0xffffffff) / 0xaa))) {
-      iVar3 = iVar3 + 1;
-      uVar2 = uVar2 % 0xaa;
-    }
-    uVar4 = iStack_30 - *(int *)(param_1 + 0x34);
-    iVar1 = (((int)uVar4 >> 0xc) + (unsigned int)((int)uVar4 < 0 && (uVar4 & 0xfff) != 0)) * 8 +
-            *(int *)(param_1 + 0x30);
-    *(char *)(iVar1 + 4) = *(char *)(iVar1 + 4) + -1;
-    if (param_4 != (int *)0x0) {
-      *param_4 = iVar3;
-    }
-  }
-  return uVar2;
-}
+    Entry_82A2EBA0 *page;
+    int unusedSlot;
+    unsigned int next;
+    unsigned int slot;
+    int count;
 
+    if (fn_82A2BAF0(table, index, 1, &page, &unusedSlot) == 0) {
+        if (load == 0) {
+            return -1;
+        }
+        if (fn_82A2DC18(table, index, 0, &page) < 0) {
+            return -1;
+        }
+    }
+    slot = index % 170;
+    count = 0;
+    while ((next = page[slot].link & 0xffffff) != 0xffffff) {
+        if (next / 170 != index / 170) {
+            break;
+        }
+        count++;
+        slot = next % 170;
+    }
+    table->pages[((char *)page - table->base) / 4096].locks--;
+    if (outCount != 0) {
+        *outCount = count;
+    }
+    return next;
+}

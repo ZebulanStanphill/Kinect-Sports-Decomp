@@ -1,89 +1,87 @@
-extern unsigned int *auStack_34;
-extern int fn_82A26920();
-extern int fn_82A26C08();
-extern int fn_82A27010();
-extern int RtlpInitializeHeapSegment();
-extern unsigned int iStack_3c;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
+typedef struct HeapSegment_82A279F0 {
+    char reserved[0x1c];
+    unsigned int largestRange;
+    char pad20[8];
+    void *firstEntry;
+    unsigned int end;
+    unsigned int uncommittedPages;
+} HeapSegment_82A279F0;
 
+typedef struct Heap_82A279F0 {
+    char reserved[0x14];
+    unsigned int flags;
+    char pad18[8];
+    unsigned int reserveSize;
+    unsigned int commitSize;
+    char pad28[0x38];
+    HeapSegment_82A279F0 *segments[64];
+    char pad160[0x430];
+    unsigned int allocationFlags;
+} Heap_82A279F0;
 
-unsigned __int64 fn_82A279F0(int param_1,int param_2)
+extern void *fn_82A26920(Heap_82A279F0 *, HeapSegment_82A279F0 *, unsigned int *, void *);
+extern void *fn_82A26C08(Heap_82A279F0 *, void *, unsigned int *, int);
+extern void fn_82A27010(Heap_82A279F0 *, void *, unsigned int);
+extern unsigned char RtlpInitializeHeapSegment(Heap_82A279F0 *, HeapSegment_82A279F0 *, unsigned char,
+                                               unsigned int, void *, void *, void *);
+extern int NtAllocateVirtualMemory(HeapSegment_82A279F0 **, unsigned int *, unsigned int, unsigned int,
+                                   unsigned int);
+extern int NtFreeVirtualMemory(HeapSegment_82A279F0 **, unsigned int *, unsigned int, unsigned int);
 
+void *fn_82A279F0(Heap_82A279F0 *heap, unsigned int size)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uStack_40;
-  int iStack_3c;
-  unsigned int uStack_38;
-  unsigned int auStack_34;
-  
-  uVar6 = param_2 + 0xffffU >> 0x10;
-  uVar4 = 0x40;
-  uStack_38 = uVar6 << 0x10;
-  uVar5 = 0;
-  do {
-    iStack_3c = *(int *)((uVar5 + 0x18) * 4 + param_1);
-    if (iStack_3c == 0) {
-      if (uVar4 == 0x40) {
-        uVar4 = uVar5;
-      }
-    }
-    else if (((uVar6 <= *(unsigned int *)(iStack_3c + 0x30)) && (uStack_38 <= *(unsigned int *)(iStack_3c + 0x1c)))
-            && (lVar1 = fn_82A26920(param_1,iStack_3c,&uStack_38,0), lVar1 != 0)) {
-      uStack_38 = uStack_38 >> 4;
-      uVar2 = fn_82A26C08(param_1,lVar1,&uStack_38,0);
-      fn_82A27010(param_1,uVar2,uStack_38);
-      return uVar2;
-    }
-    uVar5 = uVar5 + 1 & 0xff;
-  } while (uVar5 < 0x40);
-  if ((uVar4 != 0x40) && ((*(unsigned int *)(param_1 + 0x14) & 2) != 0)) {
-    uVar6 = param_2 + 0x10000;
-    iStack_3c = 0;
-    uStack_40 = uVar6;
-    if (uVar6 <= *(unsigned int *)(param_1 + 0x20)) {
-      uStack_40 = *(unsigned int *)(param_1 + 0x20);
-    }
-    iVar3 = NtAllocateVirtualMemory
-                      (&iStack_3c,&uStack_40,0x60002000,4,*(unsigned int *)(param_1 + 0x590));
-    if (iVar3 < 0) {
-      do {
-        if (uStack_40 == uVar6) break;
-        uStack_40 = uStack_40 >> 1;
-        if (uStack_40 < uVar6) {
-          uStack_40 = uVar6;
-        }
-        iVar3 = NtAllocateVirtualMemory
-                          (&iStack_3c,&uStack_40,0x60002000,4,*(unsigned int *)(param_1 + 0x590));
-      } while (iVar3 < 0);
-      if (iVar3 < 0) {
-        return 0;
-      }
-    }
-    *(unsigned int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + uStack_40;
-    auStack_34 = uVar6;
-    if (uVar6 <= *(unsigned int *)(param_1 + 0x24)) {
-      auStack_34 = *(unsigned int *)(param_1 + 0x24);
-    }
-    lVar1 = NtAllocateVirtualMemory
-                      (&iStack_3c,&auStack_34,0x60001000,4,*(unsigned int *)(param_1 + 0x590));
-    if (-1 < lVar1) {
-      iVar3 = RtlpInitializeHeapSegment(param_1,iStack_3c,uVar4,0,iStack_3c,auStack_34 + iStack_3c,
-                            uStack_40 + iStack_3c);
-      if (iVar3 == 0) {
-        lVar1 = -0x3fffffe9;
-      }
-      if (-1 < (int)lVar1) {
-        return (unsigned __int64)*(unsigned int *)(iStack_3c + 0x28);
-      }
-    }
-    NtFreeVirtualMemory(&iStack_3c,&uStack_40,0x8000,*(unsigned int *)(param_1 + 0x590));
-  }
-  return 0;
-}
+    unsigned int reserve;
+    HeapSegment_82A279F0 *segment;
+    unsigned int commit;
+    unsigned int initialCommit;
+    unsigned int pages = (size + 0xffff) >> 16;
+    unsigned int empty = 64;
+    unsigned char index = 0;
+    int status;
 
+    commit = pages << 16;
+    do {
+        segment = heap->segments[index];
+        if (segment != 0) {
+            if (pages <= segment->uncommittedPages && commit <= segment->largestRange) {
+                void *entry = fn_82A26920(heap, segment, &commit, 0);
+                if (entry != 0) {
+                    commit >>= 4;
+                    entry = fn_82A26C08(heap, entry, &commit, 0);
+                    fn_82A27010(heap, entry, commit);
+                    return entry;
+                }
+            }
+        } else if (empty == 64) {
+            empty = index;
+        }
+        index++;
+    } while (index < 64);
+
+    if (empty != 64 && (heap->flags & 2) != 0) {
+        unsigned int minimum = size + 0x10000;
+        segment = 0;
+        reserve = minimum > heap->reserveSize ? minimum : heap->reserveSize;
+        status = NtAllocateVirtualMemory(&segment, &reserve, 0x60002000, 4, heap->allocationFlags);
+        while (status < 0) {
+            if (reserve == minimum)
+                return 0;
+            reserve >>= 1;
+            if (reserve < minimum)
+                reserve = minimum;
+            status = NtAllocateVirtualMemory(&segment, &reserve, 0x60002000, 4, heap->allocationFlags);
+        }
+        heap->reserveSize += reserve;
+        initialCommit = minimum > heap->commitSize ? minimum : heap->commitSize;
+        status = NtAllocateVirtualMemory(&segment, &initialCommit, 0x60001000, 4, heap->allocationFlags);
+        if (status >= 0) {
+            if (!RtlpInitializeHeapSegment(heap, segment, empty, 0, segment, (char *)segment + initialCommit,
+                                           (char *)segment + reserve))
+                status = (int)0xc0000017;
+            if (status >= 0)
+                return segment->firstEntry;
+        }
+        NtFreeVirtualMemory(&segment, &reserve, 0x8000, heap->allocationFlags);
+    }
+    return 0;
+}

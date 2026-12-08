@@ -1,68 +1,86 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern float lbl_8218E8E8;
-extern unsigned int lbl_8219572C;
-extern unsigned int lbl_82195730;
-extern unsigned int lbl_831D11BC;
-extern unsigned int lbl_831D11C0;
-extern unsigned int lbl_831D11C4;
-extern unsigned int lbl_831D11C8;
-extern unsigned int lbl_8326B430;
-extern unsigned int lbl_8326B434;
-extern unsigned int uStack_28;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
+/* Updates a widget's screen quad: the four corners are its base corners pushed out by the
+   margin (scaled to the screen), and the vertical range runs from its centre at its top to its
+   centre at its bottom, clamped so that it is never inverted. */
+typedef struct Vec2_8227F578 {
+    float x;
+    float y;
+} Vec2_8227F578;
 
+typedef struct Quad_8227F578 {
+    Vec2_8227F578 corners[4]; /* 0x00 */
+    Vec2_8227F578 low;        /* 0x20 */
+    Vec2_8227F578 high;       /* 0x28 */
+} Quad_8227F578;
 
-void fn_8227F578(int param_1)
+typedef struct Corners_8227F578 {
+    Vec2_8227F578 corners[4];
+} Corners_8227F578;
 
+typedef struct Widget_8227F578 {
+    char pad00[0x1c];
+    Vec2_8227F578 position; /* 0x1C */
+    Vec2_8227F578 size;     /* 0x24 */
+    char pad2C[0x40];
+    unsigned int flags;     /* 0x6C */
+    Quad_8227F578 *quad;    /* 0x70 */
+    Vec2_8227F578 base[4];  /* 0x74 */
+} Widget_8227F578;
+
+typedef struct Screen_8227F578 {
+    char pad00[0xc0];
+    int height; /* 0xC0 */
+    int width;  /* 0xC4 */
+} Screen_8227F578;
+
+typedef struct Margins_8227F578 {
+    char pad00[0x64];
+    Vec2_8227F578 small; /* 0x64 */
+    Vec2_8227F578 large; /* 0x6C */
+} Margins_8227F578;
+
+extern Screen_8227F578 lbl_8326B370;
+extern Margins_8227F578 lbl_831D1158;
+
+void fn_8227F578(Widget_8227F578 *self)
 {
-  float fVar1;
-  float fVar2;
-  unsigned __int64 *puVar3;
-  int iVar4;
-  float fVar5;
-  float fVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uStack_40;
-  unsigned __int64 uStack_38;
-  unsigned __int64 uStack_28;
-  
-  uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 32))) | ((((unsigned __int64)((float)*(unsigned __int64 *)(param_1 + 0x1c))) & ((unsigned __int64)0xFFFFFFFF)) << 32));
-  uStack_40 = ((((unsigned __int64)(uStack_40)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)((float)((unsigned __int64)*(unsigned __int64 *)(param_1 + 0x1c) >> 0x20))) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-  fVar5 = (*(float *)(param_1 + 0x24) + (((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF) + (((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF)) * lbl_8218E8E8;
-  uStack_38 = CONCAT44(fVar5,(((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF));
-  uVar8 = uStack_38;
-  uStack_40 = CONCAT44(fVar5,*(float *)(param_1 + 0x28) + (((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF));
-  uVar7 = uStack_40;
-  fVar5 = lbl_831D11C8;
-  fVar6 = lbl_831D11C4;
-  if ((*(unsigned int *)(param_1 + 0x6c) & 8) != 0) {
-    fVar5 = lbl_831D11C0;
-    fVar6 = lbl_831D11BC;
-  }
-  fVar5 = fVar5 * (float)(__int64)lbl_8326B434 * lbl_82195730;
-  fVar1 = *(float *)(param_1 + 0x84);
-  fVar6 = fVar6 * (float)(__int64)lbl_8326B430 * lbl_8219572C;
-  fVar2 = *(float *)(param_1 + 0x88);
-  puVar3 = *(unsigned __int64 **)(param_1 + 0x70);
-  uStack_38 = CONCAT44(*(float *)(param_1 + 0x74) - fVar6,*(float *)(param_1 + 0x78) - fVar5);
-  uStack_28 = CONCAT44(*(float *)(param_1 + 0x7c) + fVar6,*(float *)(param_1 + 0x80) - fVar5);
-  uStack_40 = CONCAT44(*(float *)(param_1 + 0x8c) - fVar6,*(float *)(param_1 + 0x90) + fVar5);
-  puVar3[1] = uStack_28;
-  puVar3[2] = CONCAT44(fVar1 + fVar6,fVar2 + fVar5);
-  puVar3[3] = uStack_40;
-  *puVar3 = uStack_38;
-  iVar4 = *(int *)(param_1 + 0x70);
-  *(unsigned __int64 *)(iVar4 + 0x28) = uVar7;
-  *(unsigned __int64 *)(iVar4 + 0x20) = uVar8;
-  if (*(float *)(iVar4 + 0x28) < *(float *)(iVar4 + 0x20)) {
-    *(float *)(iVar4 + 0x20) = *(float *)(iVar4 + 0x28);
-  }
-  if (*(float *)(iVar4 + 0x2c) < *(float *)(iVar4 + 0x24)) {
-    *(float *)(iVar4 + 0x24) = *(float *)(iVar4 + 0x2c);
-    return;
-  }
-  return;
-}
+    Vec2_8227F578 low = self->position;
+    Vec2_8227F578 high = self->position;
+    Vec2_8227F578 end;
+    Vec2_8227F578 margin;
+    Corners_8227F578 corners;
+    float scaleX = (float)lbl_8326B370.width * 0.00078125f;
+    float scaleY = (float)lbl_8326B370.height * 0.0013888889f;
+    Quad_8227F578 *quad;
 
+    end.x = self->size.x + high.x;
+    end.y = self->size.y + high.y;
+    high = end;
+    low.x = (high.x + low.x) * 0.5f;
+    high.x = low.x;
+    if (self->flags & 8) {
+        margin = lbl_831D1158.small;
+    } else {
+        margin = lbl_831D1158.large;
+    }
+    margin.x = margin.x * scaleY;
+    margin.y = margin.y * scaleX;
+    corners.corners[0].x = self->base[0].x - margin.x;
+    corners.corners[0].y = self->base[0].y - margin.y;
+    corners.corners[1].x = self->base[1].x + margin.x;
+    corners.corners[1].y = self->base[1].y - margin.y;
+    corners.corners[2].x = self->base[2].x + margin.x;
+    corners.corners[2].y = self->base[2].y + margin.y;
+    corners.corners[3].x = self->base[3].x - margin.x;
+    corners.corners[3].y = self->base[3].y + margin.y;
+    quad = self->quad;
+    *(Corners_8227F578 *)quad->corners = corners;
+    quad = self->quad;
+    quad->high = high;
+    quad->low = low;
+    if (quad->low.x > quad->high.x) {
+        quad->low.x = quad->high.x;
+    }
+    if (quad->low.y > quad->high.y) {
+        quad->low.y = quad->high.y;
+    }
+}

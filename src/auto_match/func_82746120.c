@@ -1,65 +1,66 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_826972E0();
-extern int fn_827451A8();
-extern int fn_827459D8();
-extern unsigned int lbl_82005710;
+typedef struct Obj_82746120 {
+    unsigned char flag;
+    unsigned char pad[15];
+} Obj_82746120;
 
+typedef struct Rect_82746120 {
+    double v[4];
+} Rect_82746120;
 
-void fn_82746120(int param_1)
+typedef struct Self_82746120 {
+    int f0;
+    int f4;
+    unsigned int f8;
+    int fC;
+    int f10;
+    int f14;
+    int f18;
+    int f1C;
+} Self_82746120;
 
+extern unsigned char fn_82695468(Self_82746120 *self, int id);
+extern void fn_826954C0(Self_82746120 *self, const char *name, int a, int b);
+extern int fn_826957D0(Self_82746120 *self, int index);
+extern void fn_82695FA0(Obj_82746120 *o, int v);
+extern void fn_82696330(Obj_82746120 *o);
+extern double fn_826972E0(Obj_82746120 *o, int v);
+extern void fn_827451A8(int target, int v, Rect_82746120 *r);
+extern void fn_827459D8(int target, int v, Rect_82746120 *r);
+extern double lbl_82005710;
+
+void fn_82746120(Self_82746120 *self)
 {
-  unsigned __int64 uVar1;
-  char cVar2;
-  __int64 lVar3;
-  double dVar4;
-  double dVar5;
-  unsigned char auStack_60;
-  unsigned char auStack_50 [16];
-  double dStack_40;
-  double dStack_38;
-  double dStack_30;
-  double dStack_28;
-  
-  lVar3 = 0;
-  auStack_50[0] = 0;
-  auStack_60 = 0;
-  if (0 < *(int *)(param_1 + 0x1c)) {
-    uVar1 = fn_826957D0(param_1,0);
-    fn_82695FA0(auStack_50,uVar1);
-    if (1 < *(int *)(param_1 + 0x1c)) {
-      uVar1 = fn_826957D0(param_1,1);
-      fn_82695FA0(&auStack_60,uVar1);
-    }
-  }
-  cVar2 = fn_82695468(param_1,0x11);
-  if (cVar2 == '\0') {
-    fn_826954C0(param_1,0xffffffff8200eef4,0,0);
-  }
-  else {
-    if ((unsigned __int64)*(unsigned int *)(param_1 + 8) != 0) {
-      lVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 8) - 0x10;
-    }
-    dStack_40 = lbl_82005710;
-    dStack_38 = lbl_82005710;
-    dStack_30 = lbl_82005710;
-    dStack_28 = lbl_82005710;
-    fn_827459D8(lVar3,*(unsigned int *)(param_1 + 0x18),&dStack_40);
-    dVar4 = (double)fn_826972E0(&auStack_60,*(unsigned int *)(param_1 + 0x18));
-    dVar5 = (double)fn_826972E0(auStack_50,*(unsigned int *)(param_1 + 0x18));
-    dStack_38 = dStack_38 - dVar4;
-    dStack_40 = dStack_40 - dVar5;
-    dStack_28 = dVar4 + dStack_28;
-    dStack_30 = dStack_30 + dVar5;
-    fn_827451A8(lVar3,*(unsigned int *)(param_1 + 0x18),&dStack_40);
-  }
-  fn_82696330(&auStack_60);
-  fn_82696330(auStack_50);
-  return;
-}
+    Obj_82746120 a;
+    Obj_82746120 b;
+    Rect_82746120 r;
+    double db;
+    double da;
 
+    a.flag = 0;
+    b.flag = 0;
+    if (self->f1C > 0) {
+        fn_82695FA0(&a, fn_826957D0(self, 0));
+        if (self->f1C > 1) {
+            fn_82695FA0(&b, fn_826957D0(self, 1));
+        }
+    }
+    if (fn_82695468(self, 0x11) == 0) {
+        fn_826954C0(self, "Rectangle", 0, 0);
+    } else {
+        int target = self->f8 ? (int)(self->f8 - 0x10) : 0;
+        r.v[0] = lbl_82005710;
+        r.v[1] = lbl_82005710;
+        r.v[2] = lbl_82005710;
+        r.v[3] = lbl_82005710;
+        fn_827459D8(target, self->f18, &r);
+        db = fn_826972E0(&b, self->f18);
+        da = fn_826972E0(&a, self->f18);
+        r.v[1] = r.v[1] - db;
+        r.v[0] = r.v[0] - da;
+        r.v[2] = r.v[2] + da;
+        r.v[3] = db + r.v[3];
+        fn_827451A8(target, self->f18, &r);
+    }
+    fn_82696330(&b);
+    fn_82696330(&a);
+}

@@ -1,26 +1,24 @@
-unsigned __int64 fn_82917CA0(int param_1,int *param_2)
-
+typedef struct Hdr_82917CA0 { unsigned f0, off, f8, fc; } Hdr_82917CA0;
+typedef struct Blob_82917CA0 { int f0, f4; Hdr_82917CA0 *hdr; unsigned size; } Blob_82917CA0;
+typedef struct Out_82917CA0 { char *p; unsigned a, b; } Out_82917CA0;
+int fn_82917CA0(Blob_82917CA0 *s, Out_82917CA0 *out)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  
-  if (param_2 == (int *)0x0) {
-    return 0xffffffff8876086c;
+  Hdr_82917CA0 *h;
+  char *r;
+  if (out == 0) return 0x8876086c;
+  if (s->size >= 0x1c && s->hdr->f0 >= 0x1c && s->hdr->off < s->size) {
+    h = s->hdr;
+  r = 0;
+  out->p = 0;
+  out->a = 0;
+  out->b = 0;
+  if (h->off != 0) {
+    r = (char *)s->hdr + h->off;
   }
-  if (((*(unsigned int *)(param_1 + 0xc) >= 0x1c) && (puVar1 = *(unsigned int **)(param_1 + 8), *puVar1 >= 0x1c)) &&
-     (puVar1[1] < *(unsigned int *)(param_1 + 0xc))) {
-    iVar2 = 0;
-    *param_2 = 0;
-    param_2[1] = 0;
-    param_2[2] = 0;
-    if (puVar1[1] != 0) {
-      iVar2 = *(int *)(param_1 + 8) + puVar1[1];
-    }
-    *param_2 = iVar2;
-    param_2[1] = puVar1[2];
-    param_2[2] = puVar1[3];
-    return 0;
+  out->p = r;
+  out->a = h->f8;
+  out->b = h->fc;
+  return 0;
   }
-  return 0xffffffff88760b59;
+  return 0x88760b59;
 }
-

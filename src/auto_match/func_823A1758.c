@@ -1,38 +1,62 @@
-extern unsigned int *auStack_20;
-extern int fn_822A0C98();
-extern int fn_82359698();
-extern int fn_82535298();
-extern int fn_82536288();
+typedef struct Handle_823A1758 {
+    void *p;
+} Handle_823A1758;
 
+typedef struct Audio_823A1758 {
+    char pad0[0x84c];
+    void *ctx; /* 0x84c */
+} Audio_823A1758;
 
-void fn_823A1758(int param_1,float param_2)
+typedef struct Game_823A1758 {
+    char pad0[0x54];
+    void *expected; /* 0x54 */
+    void *current;  /* 0x58 */
+    char pad5C[0x78];
+    void *flow; /* 0xd4 */
+    char padD8[0x9c];
+    Audio_823A1758 *audio; /* 0x174 */
+} Game_823A1758;
 
+typedef struct Outro_823A1758 {
+    char pad0[0x8];
+    Game_823A1758 *game; /* 0x08 */
+    char padC[0x4];
+    Handle_823A1758 sound; /* 0x10 */
+    int played;            /* 0x14 */
+    float duration;        /* 0x18 */
+    float time;            /* 0x1c */
+} Outro_823A1758;
+
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+extern void *fn_82535298(Handle_823A1758 *h, void *ctx, void *a, void *b);
+extern void fn_82536288(Handle_823A1758 *h);
+extern int fn_822A0C98(void *flow);
+extern void fn_82359698(Game_823A1758 *game, int state);
+
+static __forceinline void PlaySound_823A1758(Outro_823A1758 *self, Game_823A1758 *game)
 {
-  float fVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int auStack_20 [4];
-  
-  iVar2 = *(int *)(param_1 + 8);
-  if ((*(int *)(iVar2 + 0x58) == *(int *)(iVar2 + 0x54)) || (*(int *)(iVar2 + 0x58) == 0)) {
-    fVar1 = (float)((double)*(float *)(param_1 + 0x1c) + param_2);
-    *(float *)(param_1 + 0x1c) = fVar1;
-    if (*(float *)(param_1 + 0x18) <= fVar1) {
-      if ((*(int *)(param_1 + 0x10) != 0) && (*(int *)(param_1 + 0x14) == 0)) {
-        auStack_20[0] = *(unsigned int *)(param_1 + 0x10);
-        auStack_20[0] =
-             fn_82535298(auStack_20,*(unsigned int *)(*(int *)(iVar2 + 0x174) + 0x84c),
-                               0xffffffff83296bc0,0xffffffff83296bd0);
-        fn_82536288(auStack_20);
-        *(unsigned int *)(param_1 + 0x14) = 1;
-      }
-      uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-      iVar2 = fn_822A0C98(*(unsigned int *)(*(unsigned int *)(param_1 + 8) + 0xd4));
-      if (iVar2 == 0) {
-        fn_82359698(uVar3,8);
-      }
-    }
-  }
-  return;
+    Handle_823A1758 tmp;
+
+    tmp = self->sound;
+    tmp.p = fn_82535298(&tmp, game->audio->ctx, lbl_83296BC0, lbl_83296BD0);
+    fn_82536288(&tmp);
 }
 
+void fn_823A1758(Outro_823A1758 *self, float dt)
+{
+    Game_823A1758 *game = self->game;
+
+    if (game->current != game->expected && game->current != 0)
+        return;
+    self->time += dt;
+    if (self->time < self->duration)
+        return;
+    if (self->sound.p != 0 && self->played == 0) {
+        PlaySound_823A1758(self, game);
+        self->played = 1;
+    }
+    game = self->game;
+    if (fn_822A0C98(game->flow) == 0)
+        fn_82359698(game, 8);
+}

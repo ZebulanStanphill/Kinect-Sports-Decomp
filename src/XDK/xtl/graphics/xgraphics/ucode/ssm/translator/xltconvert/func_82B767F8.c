@@ -1,482 +1,388 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AB15D0();
-extern int memcpy();
-extern unsigned int iStack_25c;
-extern unsigned int lbl_821B597C;
-extern unsigned int uStack_230;
-extern unsigned int uStack_234;
-extern unsigned int uStack_238;
-extern unsigned int uStack_23c;
-extern unsigned int uStack_240;
-extern unsigned int uStack_254;
-extern unsigned int uStack_258;
+#include <string.h>
 
+#pragma pack(push, 2)
+typedef union {
+    struct {
+        unsigned short addr : 12;
+        unsigned short count : 4;
+        unsigned int serialize : 12;
+        unsigned int yield : 6;
+        unsigned int pad : 10;
+        unsigned int opcode : 4;
+    } exec;
+    struct {
+        unsigned short size : 4;
+        unsigned short pad0 : 12;
+        unsigned int pad1 : 25;
+        unsigned int type : 2;
+        unsigned int pad2 : 1;
+        unsigned int opcode : 4;
+    } alloc;
+    struct {
+        unsigned short target : 13;
+        unsigned short cond : 1;
+        unsigned short pad0 : 2;
+        unsigned int loopId : 5;
+        unsigned int pad1 : 12;
+        unsigned int pred : 1;
+        unsigned int boolAddr : 8;
+        unsigned int opcode : 6;
+    } branch;
+    struct {
+        unsigned short target : 13;
+        unsigned short pad0 : 3;
+        unsigned int loopId : 5;
+        unsigned int pad1 : 12;
+        unsigned int dir : 1;
+        unsigned int count2 : 2;
+        unsigned int pad2 : 6;
+        unsigned int opcode : 6;
+    } loopEnd;
+    struct {
+        unsigned short pad0;
+        unsigned int pad1 : 27;
+        unsigned int opcode5 : 5;
+    } ctrl;
+    struct {
+        unsigned short w0;
+        unsigned int w1;
+    } raw;
+} CFInst;
+#pragma pack(pop)
 
-void fn_82B767F8(unsigned int *param_1)
+typedef struct {
+    unsigned int w[3];
+} AluInst;
 
+typedef struct ListNode {
+    unsigned int flags;
+    unsigned int aluPos;
+    unsigned int arg1;
+    unsigned int arg2;
+    unsigned int endPos;
+    struct ListNode *next;
+} ListNode;
+
+typedef struct {
+    ListNode *head;
+    ListNode *tail;
+    unsigned int count;
+    unsigned int f0c;
+} NodeList;
+
+typedef struct {
+    unsigned int pad00[3];
+    unsigned int aluCount;   /* 0x000c */
+    AluInst aluCache[900];   /* 0x0010..0x2a3f */
+    unsigned int pad2a40;    /* 0x2a40 */
+    unsigned int texCount;   /* 0x2a44 */
+    AluInst texCache[100];   /* 0x2a48..0x2ef7 */
+    unsigned int pad2ef8;       /* 0x2ef8 */
+    unsigned int f2efc;         /* 0x2efc */
+    char pad2f00[0x188];        /* 0x2f00..0x3087 */
+    void *outputCache;          /* 0x3088 */
+    unsigned int outputSize;    /* 0x308c */
+    char pad3090[0x2d0];        /* 0x3090..0x335f */
+    NodeList list;              /* 0x3360 */
+} CtxAssm;
+
+typedef struct {
+    void *hClient;
+    void *allocFn;
+    void (*freeFn)(void *, void *);
+    void *pad0c[4];
+    CtxAssm *pCtxAssm;
+} Converter;
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, unsigned int);
+
+#define XLT_FILE                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"     \
+    "translator\\xltconvert.cpp"
+
+static __forceinline unsigned int PopNode(Converter *conv, NodeList *list, ListNode *out)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned short *puVar5;
-  int iVar6;
-  bool bVar7;
-  bool bVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  unsigned __int64 uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  int iVar17;
-  unsigned short *puVar20;
-  int iVar21;
-  unsigned __int64 uVar18;
-  unsigned int *puVar22;
-  __int64 lVar19;
-  unsigned short *puVar25;
-  unsigned short uVar27;
-  __int64 lVar23;
-  unsigned int *puVar26;
-  __int64 lVar24;
-  unsigned __int64 uVar28;
-  int *piVar29;
-  int *piVar30;
-  unsigned __int64 uVar31;
-  int *piVar32;
-  unsigned __int64 uVar33;
-  unsigned __int64 uVar34;
-  unsigned __int64 uVar35;
-  unsigned __int64 uVar36;
-  unsigned __int64 uVar37;
-  unsigned int *puVar38;
-  unsigned __int64 uVar39;
-  unsigned int *puStack00000014;
-  int iStack_25c;
-  unsigned int uStack_258;
-  unsigned int uStack_254;
-  struct { unsigned int first; unsigned int second; } stack_pair_240;
-
-  unsigned int uStack_238;
-  unsigned int uStack_234;
-  unsigned int uStack_230;
-  int aiStack_220 [32];
-  int aiStack_1a0 [1];
-  int aiStack_120 [72];
-  
-  uVar2 = param_1[7];
-  uVar35 = (unsigned __int64)uVar2;
-  uVar39 = 0;
-  bVar7 = false;
-  bVar8 = false;
-  iStack_25c = -1;
-  puStack00000014 = param_1;
-  if (*(int *)(uVar2 + 0x3088) == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820daa68,0xffffffff820da3b8,0x2fd7);
-  }
-  uVar3 = *(unsigned int *)(uVar2 + 0x3088);
-  uVar34 = (unsigned __int64)uVar3;
-  uVar14 = ((unsigned __int64)*(unsigned int *)(uVar2 + 0x2efc) + (unsigned __int64)*(unsigned int *)(uVar2 + 0x2a44) +
-            (unsigned __int64)*(unsigned int *)(uVar2 + 0x336c) & 0x7fffffff) * 2 +
-           ((unsigned __int64)*(unsigned int *)(uVar2 + 0xc) + 5 & 0xffffffff) / 6;
-  uStack_254 = (unsigned int)uVar14;
-  if ((uVar14 & 1) != 0) {
-    uVar14 = uVar14 + 1;
-    uStack_254 = (unsigned int)uVar14;
-  }
-  uStack_258 = 0;
-  uVar14 = (uVar14 + 1 & 0xffffffff) >> 1;
-  piVar29 = (int *)(uVar2 + 0x3360);
-  *(unsigned int *)(uVar2 + 0x308c) = *(unsigned int *)(uVar2 + 0xc) + *(unsigned int *)(uVar2 + 0x2a44) + (int)uVar14;
-  uVar33 = 0;
-  iVar17 = *(int *)(uVar2 + 0x3360);
-  bVar1 = *(int *)(uVar2 + 0x3368) != 0;
-  if (bVar1) {
-    memcpy(&stack_pair_240.first,iVar17,0x18);
-    *piVar29 = *(int *)(iVar17 + 0x14);
-    (*(int (**)())param_1[2])(*param_1,iVar17);
-  }
-  uVar28 = (unsigned __int64)uStack_234;
-  piVar32 = aiStack_1a0;
-  uVar31 = (unsigned __int64)uStack_238;
-  *(int *)(uVar2 + 0x3368) = *(int *)(uVar2 + 0x3368) + -1;
-  piVar30 = aiStack_120;
-  do {
-    if (bVar1) {
-      uVar36 = (unsigned __int64)stack_pair_240.second;
-      if ((uVar33 & 0xffffffff) == uVar36) {
-        iVar17 = (int)uVar39;
-        if ((stack_pair_240.first & 1) != 0) {
-          puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-          *puVar25 = (unsigned short)(uVar28 << 0xc) | *puVar25 & 0xfff;
-          uVar15 = (unsigned int)(uVar31 << 5) & 0x60 | *(unsigned int *)(puVar25 + 1) & 0xffffff90 | 0xc;
-          goto LAB_82b76c2c;
-        }
-        if ((stack_pair_240.first & 0x80000000) == 0) {
-          if ((stack_pair_240.first & 0x8000) == 0) {
-            if (((stack_pair_240.first & 2) == 0) && ((stack_pair_240.first & 0x10000) == 0)) {
-              if ((stack_pair_240.first & 4) == 0) {
-                if ((stack_pair_240.first & 8) == 0) {
-                  if ((stack_pair_240.first & 0x10) == 0) {
-                    if ((stack_pair_240.first & 0x20) == 0) {
-                      if ((stack_pair_240.first & 0x80) != 0) {
-                        iVar17 = *(int *)((int)aiStack_220 + (int)(uVar28 << 2));
-                        goto LAB_82b76b88;
-                      }
-                      if ((stack_pair_240.first & 0x40) == 0) {
-                        if ((stack_pair_240.first & 0x400) != 0) {
-                          puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                          uVar15 = *(unsigned int *)(puVar25 + 1) & 0xffff8000 | 0xb;
-                          *puVar25 = *puVar25 | 4;
-                          iStack_25c = iVar17;
-                          goto LAB_82b76bec;
-                        }
-                        if ((stack_pair_240.first & 0x100) == 0) {
-                          if ((stack_pair_240.first & 0x200) != 0) {
-                            piVar30 = piVar30 + -1;
-                            piVar32 = piVar32 + -1;
-                            puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                            iVar21 = *piVar32 * 6;
-                            *puVar25 = (short)*piVar30 << 3 | *puVar25 & 7;
-                            *(unsigned int *)(puVar25 + 1) =
-                                 *(unsigned int *)(puVar25 + 1) & 0x3ffcfc0 | (unsigned int)(uVar31 << 0x1b) | 0x28;
-                            uVar27 = (unsigned short)((uVar39 + 1 & 0xffffffff) << 3) |
-                                     *(unsigned short *)(iVar21 + uVar3) & 7;
-                            goto LAB_82b76c8c;
-                          }
-                          fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",&lbl_821B597C,
-                                            "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator\\xltconvert.cpp"
-                                            ,0x316f);
-                          goto LAB_82b76e58;
-                        }
-                        *piVar32 = iVar17;
-                        puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                        *piVar30 = iVar17 + 1;
-                        piVar32 = piVar32 + 1;
-                        piVar30 = piVar30 + 1;
-                        uVar15 = (unsigned int)(uVar31 << 0x1b) | *(unsigned int *)(puVar25 + 1) & 0x7ffffe0 | 7;
-                      }
-                      else {
-                        puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                        uVar15 = *(unsigned int *)(puVar25 + 1) & 0xffffffe0 | 10;
-                      }
-LAB_82b76c2c:
-                      uVar39 = uVar39 + 1;
-                      *(unsigned int *)(puVar25 + 1) = uVar15;
-                    }
-                    else {
-                      puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                      uVar15 = *(unsigned int *)(puVar25 + 1);
-                      *(unsigned int *)(puVar25 + 1) = uVar15 & 0xffffffc0 | 0x29;
-                      if ((int)uVar31 == -1) {
-                        uVar15 = uVar15 & 0xffffc000 | 0x29;
-                        uVar27 = *puVar25 | 4;
-                      }
-                      else {
-                        uVar27 = *puVar25 & 0xfffb;
-                        uVar15 = (unsigned int)((uVar31 - 0x80 & 0xffffffff) << 6) & 0x3fc0 |
-                                 uVar15 & 0xffffc000 | 0x29;
-                      }
-                      *(unsigned int *)(puVar25 + 1) = uVar15;
-                      *puVar25 = uVar27;
-                      *(int *)((int)aiStack_220 + (int)(uVar28 << 2)) = iVar17;
-                      uVar39 = uVar39 + 1;
-                    }
-                  }
-                  else {
-                    piVar4 = piVar32 + -1;
-                    piVar30 = piVar30 + -1;
-                    piVar32 = piVar32 + -1;
-                    iVar17 = *piVar4;
-LAB_82b76b88:
-                    *(unsigned short *)(iVar17 * 6 + uVar3) =
-                         (unsigned short)((uVar39 & 0xffffffff) << 3) | *(unsigned short *)(iVar17 * 6 + uVar3) & 7;
-                  }
-                }
-                else {
-                  iVar21 = piVar32[-1];
-                  piVar32[-1] = iVar17;
-                  puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                  iVar21 = iVar21 * 6;
-                  *puVar25 = *puVar25 & 0xfffb;
-                  *(unsigned int *)(puVar25 + 1) =
-                       (unsigned int)((uVar31 - 0x80 & 0xffffffff) << 6) & 0x3fc0 |
-                       *(unsigned int *)(puVar25 + 1) & 0xffff8000 | 0x402b;
-                  uVar27 = (unsigned short)((uVar39 & 0xffffffff) << 3) | *(unsigned short *)(iVar21 + uVar3) & 7;
-LAB_82b76c8c:
-                  uVar39 = uVar39 + 1;
-                  *(unsigned short *)(iVar21 + uVar3) = uVar27;
-                }
-              }
-              else {
-                *piVar32 = iVar17;
-                puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-                piVar30 = piVar30 + 1;
-                piVar32 = piVar32 + 1;
-                *puVar25 = *puVar25 & 0xfffb;
-                uVar15 = (unsigned int)((uVar31 - 0x80 & 0xffffffff) << 6) & 0x3fc0 |
-                         *(unsigned int *)(puVar25 + 1) & 0xffff8000 | 0x400b;
-LAB_82b76bec:
-                uVar39 = uVar39 + 1;
-                *(unsigned int *)(puVar25 + 1) = uVar15;
-              }
-            }
-            else {
-              uVar9 = 0;
-              bVar7 = true;
-              lVar24 = (uStack_230 - uVar36) + uVar28;
-              if (lVar24 != 0) {
-                uVar37 = (unsigned __int64)uStack_258;
-                lVar12 = uVar33 * 0xc + uVar35 + 0x10;
-                lVar13 = uVar14 * 0xc;
-                lVar23 = uVar39 * 6 + uVar34 + 2;
-                lVar11 = (uVar37 + 0x386) * 0xc + uVar35;
-                lVar19 = lVar24;
-                do {
-                  uVar10 = uVar9 + ((uVar9 & 0xffffffff) / 6) * -6;
-                  puVar38 = (unsigned int *)lVar23;
-                  if (uVar10 == 0) {
-                    uVar27 = (unsigned short)((uVar14 & 0xfffffff) << 4);
-                    *(unsigned short *)((int)puVar38 + -2) = uVar27 | *(unsigned short *)((int)puVar38 + -2) & 0xf;
-                    *puVar38 = *puVar38 & 0xffff0 | 1;
-                    if ((lVar24 - uVar9 & 0xffffffff) < 6) {
-                      uVar27 = (unsigned short)(lVar24 - uVar9) & 0xf | uVar27;
-                    }
-                    else {
-                      uVar27 = uVar27 | 6;
-                    }
-                    *(unsigned short *)((int)puVar38 + -2) = uVar27;
-                  }
-                  uVar18 = uVar9 + uVar36;
-                  if (((uVar18 & 0xffffffff) < uVar31) ||
-                     ((uVar28 + uVar31 & 0xffffffff) <= (uVar18 & 0xffffffff))) {
-                    uVar33 = uVar33 + 1;
-                    *puVar38 = *puVar38 & 0xfffff |
-                               (2 << ((unsigned int)((uVar10 & 0xffffffff) << 1) & 0x3e)) << 0x14 |
-                               *puVar38 & 0xfff00000;
-                    puVar26 = (unsigned int *)lVar12;
-                    puVar22 = (unsigned int *)((int)lVar13 + *(int *)(uVar2 + 0x3088));
-                    *puVar22 = *puVar26;
-                    puVar22[1] = puVar26[1];
-                    uVar16 = puVar26[2];
-                    lVar12 = lVar12 + 0xc;
-                  }
-                  else {
-                    uVar15 = (unsigned int)((uVar10 & 0xffffffff) << 1);
-                    if ((uVar18 & 0xffffffff) == uVar31) {
-                      iVar17 = 3 << (uVar15 & 0x3e);
-                    }
-                    else {
-                      iVar17 = 1 << (uVar15 & 0x3e);
-                    }
-                    *puVar38 = *puVar38 & 0xfffff | iVar17 << 0x14 | *puVar38 & 0xfff00000;
-                    if ((stack_pair_240.first & 0x10000) != 0) {
-                      *puVar38 = (1 << ((unsigned int)uVar10 & 0x3f) & 0x3fU) << 0xe | *puVar38;
-                    }
-                    uVar37 = uVar37 + 1;
-                    puVar26 = (unsigned int *)lVar11;
-                    puVar22 = (unsigned int *)((int)lVar13 + *(int *)(uVar2 + 0x3088));
-                    *puVar22 = *puVar26;
-                    puVar22[1] = puVar26[1];
-                    uVar16 = puVar26[2];
-                    lVar11 = lVar11 + 0xc;
-                  }
-                  puVar22[2] = uVar16;
-                  lVar13 = lVar13 + 0xc;
-                  uVar14 = uVar14 + 1;
-                  if (((uVar10 & 0xffffffff) == 5) ||
-                     ((uVar9 & 0xffffffff) == (lVar24 - 1U & 0xffffffff))) {
-                    uVar39 = uVar39 + 1;
-                    lVar23 = lVar23 + 6;
-                  }
-                  lVar19 = lVar19 + -1;
-                  uVar9 = uVar9 + 1;
-                } while (lVar19 != 0);
-                uStack_258 = (unsigned int)uVar37;
-              }
-            }
-          }
-          else {
-            puVar25 = (unsigned short *)(iVar17 * 6 + uVar3);
-            *puVar25 = *puVar25 & 0xfff;
-            puVar20 = (unsigned short *)((iVar17 + 1) * 6 + uVar3);
-            *(unsigned int *)(puVar25 + 1) = *(unsigned int *)(puVar25 + 1) & 0xfffffffc | 0x6c;
-            iVar17 = (int)uVar33 * 0xc + uVar2;
-            *puVar20 = (unsigned short)((uVar14 & 0xffffffff) << 4) | 2;
-            iVar6 = (int)uVar14 * 0xc;
-            uVar39 = uVar39 + 2;
-            uVar33 = uVar33 + 2;
-            uVar14 = uVar14 + 2;
-            *(unsigned int *)(puVar20 + 1) = *(unsigned int *)(puVar20 + 1) & 0xffff0 | 1;
-            iVar21 = *(int *)(uVar2 + 0x3088) + iVar6;
-            *(unsigned int *)(*(int *)(uVar2 + 0x3088) + iVar6) = *(unsigned int *)(iVar17 + 0x10);
-            *(unsigned int *)(iVar21 + 4) = *(unsigned int *)(iVar17 + 0x14);
-            *(unsigned int *)(iVar21 + 8) = *(unsigned int *)(iVar17 + 0x18);
-            iVar6 = *(int *)(uVar2 + 0x3088) + iVar6;
-            *(unsigned int *)(iVar6 + 0xc) = *(unsigned int *)(iVar17 + 0x1c);
-            *(unsigned int *)(iVar6 + 0x10) = *(unsigned int *)(iVar17 + 0x20);
-            *(unsigned int *)(iVar6 + 0x14) = *(unsigned int *)(iVar17 + 0x24);
-          }
-        }
-        else {
-          iVar17 = iStack_25c;
-          if (iStack_25c != -1) goto LAB_82b76b88;
-        }
-LAB_82b76e58:
-        iVar17 = *piVar29;
-        bVar1 = *(int *)(uVar2 + 0x3368) != 0;
-        if (bVar1) {
-          memcpy(&stack_pair_240.first,iVar17,0x18);
-          *piVar29 = *(int *)(iVar17 + 0x14);
-          (*(int (**)())puStack00000014[2])(*puStack00000014,iVar17);
-          uVar28 = (unsigned __int64)uStack_234;
-          uVar31 = (unsigned __int64)uStack_238;
-        }
-        *(int *)(uVar2 + 0x3368) = *(int *)(uVar2 + 0x3368) + -1;
-      }
-      else {
-        uVar36 = uVar36 - uVar33;
-        uVar9 = 0;
-        if (uVar36 != 0) {
-          lVar24 = uVar14 * 0xc;
-          lVar19 = uVar33 * 0xc + uVar35 + 0x10;
-          lVar11 = uVar39 * 6 + uVar34 + 2;
-          uVar33 = uVar36 + uVar33;
-          do {
-            uVar37 = uVar9 + ((uVar9 & 0xffffffff) / 6) * -6;
-            puVar38 = (unsigned int *)lVar11;
-            if (uVar37 == 0) {
-              uVar27 = (unsigned short)((uVar14 & 0xfffffff) << 4);
-              *(unsigned short *)((int)puVar38 + -2) = uVar27 | *(unsigned short *)((int)puVar38 + -2) & 0xf;
-              *puVar38 = *puVar38 & 0xffff0 | 1;
-              if ((uVar36 - uVar9 & 0xffffffff) < 6) {
-                uVar27 = (unsigned short)(uVar36 - uVar9) & 0xf | uVar27;
-              }
-              else {
-                uVar27 = uVar27 | 6;
-              }
-              *(unsigned short *)((int)puVar38 + -2) = uVar27;
-            }
-            if (bVar7) {
-              if ((uVar9 & 0xffffffff) != 0) {
-                fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","i == 0",
-                                  "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator\\xltconvert.cpp"
-                                  ,0x3197);
-              }
-              iVar17 = 2;
-              bVar7 = false;
-            }
-            else {
-              iVar17 = 0;
-            }
-            uVar14 = uVar14 + 1;
-            *puVar38 = *puVar38 & 0xfffff |
-                       (iVar17 << ((unsigned int)((uVar37 & 0xffffffff) << 1) & 0x3e)) << 0x14 |
-                       *puVar38 & 0xfff00000;
-            puVar22 = (unsigned int *)lVar19;
-            puVar26 = (unsigned int *)(*(int *)(uVar2 + 0x3088) + (int)lVar24);
-            lVar24 = lVar24 + 0xc;
-            *puVar26 = *puVar22;
-            puVar26[1] = puVar22[1];
-            lVar19 = lVar19 + 0xc;
-            puVar26[2] = puVar22[2];
-            if (((uVar37 & 0xffffffff) == 5) || ((uVar9 & 0xffffffff) == (uVar36 - 1 & 0xffffffff)))
-            {
-              uVar39 = uVar39 + 1;
-              lVar11 = lVar11 + 6;
-            }
-            uVar9 = uVar9 + 1;
-          } while ((uVar9 & 0xffffffff) < (uVar36 & 0xffffffff));
-        }
-      }
+    ListNode *head = list->head;
+    unsigned int ok = 0;
+    if (list->count != 0) {
+        memcpy(out, head, sizeof(ListNode));
+        list->head = head->next;
+        conv->freeFn(conv->hClient, head);
+        ok = 1;
     }
-    else {
-      uVar36 = 0;
-      uVar9 = *(unsigned int *)(uVar2 + 0xc) - uVar33;
-      if (uVar9 != 0) {
-        lVar24 = uVar14 * 0xc;
-        lVar19 = uVar33 * 0xc + uVar35 + 0x10;
-        lVar11 = uVar39 * 6 + uVar34 + 2;
-        uVar33 = uVar9 + uVar33;
-        do {
-          uVar37 = uVar36 + ((uVar36 & 0xffffffff) / 6) * -6;
-          puVar38 = (unsigned int *)lVar11;
-          if (uVar37 == 0) {
-            uVar10 = uVar9 - uVar36;
-            uVar15 = *puVar38;
-            uVar27 = (unsigned short)((uVar14 & 0xfffffff) << 4);
-            *puVar38 = uVar15 & 0xfffff;
-            *(unsigned short *)((int)puVar38 + -2) = uVar27 | *(unsigned short *)((int)puVar38 + -2) & 0xf;
-            if ((uVar10 & 0xffffffff) < 7) {
-              uVar15 = uVar15 & 0xffff0 | 2;
-              bVar8 = true;
-            }
-            else {
-              uVar15 = uVar15 & 0xffff0 | 1;
-            }
-            *puVar38 = uVar15;
-            if ((uVar10 & 0xffffffff) < 6) {
-              *(unsigned short *)((int)puVar38 + -2) = (unsigned short)uVar10 & 0xf | uVar27;
-            }
-            else {
-              *(unsigned short *)((int)puVar38 + -2) = uVar27 | 6;
-            }
-          }
-          if (bVar7) {
-            if ((uVar36 & 0xffffffff) != 0) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","i == 0",
-                                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator\\xltconvert.cpp"
-                                ,0x31e5);
-            }
-            iVar17 = 2;
-            bVar7 = false;
-          }
-          else {
-            iVar17 = 0;
-          }
-          uVar14 = uVar14 + 1;
-          *puVar38 = *puVar38 & 0xfffff |
-                     (iVar17 << ((unsigned int)((uVar37 & 0xffffffff) << 1) & 0x3e)) << 0x14 |
-                     *puVar38 & 0xfff00000;
-          puVar22 = (unsigned int *)lVar19;
-          puVar26 = (unsigned int *)(*(int *)(uVar2 + 0x3088) + (int)lVar24);
-          lVar24 = lVar24 + 0xc;
-          *puVar26 = *puVar22;
-          puVar26[1] = puVar22[1];
-          lVar19 = lVar19 + 0xc;
-          puVar26[2] = puVar22[2];
-          if (((uVar37 & 0xffffffff) == 5) || ((uVar36 & 0xffffffff) == (uVar9 - 1 & 0xffffffff))) {
-            uVar39 = uVar39 + 1;
-            lVar11 = lVar11 + 6;
-          }
-          uVar36 = uVar36 + 1;
-        } while ((uVar36 & 0xffffffff) < (uVar9 & 0xffffffff));
-      }
-    }
-    if ((unsigned __int64)*(unsigned int *)(uVar2 + 0xc) <= (uVar33 & 0xffffffff)) {
-      if (!bVar8) {
-        puVar5 = (unsigned short *)((int)uVar39 * 6 + uVar3);
-        uVar39 = uVar39 + 1;
-        *puVar5 = (short)((uVar14 & 0xffffffff) << 4);
-        *(unsigned int *)(puVar5 + 1) = *(unsigned int *)(puVar5 + 1) & 0xffff0 | 2;
-      }
-      if ((uVar39 & 0xffffffff) < (unsigned __int64)uStack_254) {
-        lVar19 = uStack_254 - uVar39;
-        lVar24 = uVar39 * 6 + uVar34 + -4;
-        do {
-          iVar17 = (int)lVar24;
-          lVar24 = lVar24 + 6;
-          *(unsigned int *)lVar24 = *(unsigned int *)(iVar17 + 6) & 0xfffffff0;
-          lVar19 = lVar19 + -1;
-        } while (lVar19 != 0);
-      }
-      return;
-    }
-  } while( true );
+    list->count--;
+    return ok;
 }
 
+void fn_82B767F8(Converter *param_1)
+{
+    CtxAssm *pCtxAssm = param_1->pCtxAssm;
+    CFInst *cfBuf;
+    unsigned int cfIdx = 0;
+    unsigned int needSync = 0;
+    unsigned int emittedEnd = 0;
+    int retIdx = -1;
+    unsigned int cfLimit;
+    unsigned int outAluIdx;
+    unsigned int texIdx = 0;
+    unsigned int aluIdx = 0;
+    ListNode node;
+    unsigned int hasNode;
+    unsigned int labelStack[32];
+    unsigned int branchStack[32];
+    unsigned int loopStack[32];
+    unsigned int *branchPtr = branchStack;
+    unsigned int *loopPtr = loopStack;
+
+    if (pCtxAssm->outputCache == 0) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "pCtxAssm->outputCache", XLT_FILE,
+                    0x2fd7);
+    }
+    cfBuf = (CFInst *)pCtxAssm->outputCache;
+
+    cfLimit = (pCtxAssm->f2efc + pCtxAssm->texCount + pCtxAssm->list.f0c) * 2 +
+              (pCtxAssm->aluCount + 5) / 6;
+    if (cfLimit & 1) {
+        cfLimit++;
+    }
+    outAluIdx = (cfLimit + 1) >> 1;
+    pCtxAssm->outputSize = pCtxAssm->aluCount + pCtxAssm->texCount + outAluIdx;
+
+    hasNode = PopNode(param_1, &pCtxAssm->list, &node);
+
+    do {
+        if (hasNode) {
+            if (aluIdx == node.aluPos) {
+                if (node.flags & 1) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    cf->alloc.size = node.arg2;
+                    cf->alloc.type = node.arg1;
+                    cf->alloc.opcode = 0xc;
+                    cfIdx++;
+                } else if (node.flags & 0x80000000) {
+                    if (retIdx != -1) {
+                        cfBuf[retIdx].branch.target = cfIdx;
+                    }
+                } else if (node.flags & 0x8000) {
+                    CFInst *cf0 = &cfBuf[cfIdx];
+                    CFInst *cf1 = &cfBuf[cfIdx + 1];
+                    AluInst *outAlu;
+                    cf0->alloc.size = 0;
+                    cf0->raw.w1 = (cf0->raw.w1 & ~3u) | 0x6c;
+                    cf1->exec.addr = outAluIdx;
+                    cf1->exec.count = 2;
+                    cf1->exec.serialize = 0;
+                    cf1->exec.opcode = 1;
+                    outAlu = &((AluInst *)pCtxAssm->outputCache)[outAluIdx];
+                    outAlu[0] = pCtxAssm->aluCache[aluIdx];
+                    outAlu = &((AluInst *)pCtxAssm->outputCache)[outAluIdx];
+                    outAlu[1] = pCtxAssm->aluCache[aluIdx + 1];
+                    cfIdx += 2;
+                    aluIdx += 2;
+                    outAluIdx += 2;
+                } else if ((node.flags & 2) || (node.flags & 0x10000)) {
+                    unsigned int total = (node.endPos - node.aluPos) + node.arg2;
+                    unsigned int i;
+                    needSync = 1;
+                    for (i = 0; i < total; i++) {
+                        unsigned int slot = i % 6;
+                        CFInst *cf = &cfBuf[cfIdx];
+                        if (slot == 0) {
+                            unsigned int rem = total - i;
+                            cf->exec.addr = outAluIdx;
+                            cf->exec.serialize = 0;
+                            cf->exec.opcode = 1;
+                            if (rem < 6) {
+                                cf->exec.count = rem;
+                            } else {
+                                cf->exec.count = 6;
+                            }
+                        }
+                        if (i + node.aluPos >= node.arg1 &&
+                            i + node.aluPos < node.arg1 + node.arg2) {
+                            unsigned int sync = (i + node.aluPos == node.arg1) ? 3 : 1;
+                            cf->exec.serialize |= sync << (slot * 2);
+                            if (node.flags & 0x10000) {
+                                cf->exec.yield |= 1u << slot;
+                            }
+                            ((AluInst *)pCtxAssm->outputCache)[outAluIdx] =
+                                pCtxAssm->texCache[texIdx];
+                            texIdx++;
+                        } else {
+                            cf->exec.serialize |= 2u << (slot * 2);
+                            ((AluInst *)pCtxAssm->outputCache)[outAluIdx] =
+                                pCtxAssm->aluCache[aluIdx];
+                            aluIdx++;
+                        }
+                        outAluIdx++;
+                        if (slot == 5 || i == total - 1) {
+                            cfIdx++;
+                        }
+                    }
+                } else if (node.flags & 4) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    *branchPtr++ = cfIdx;
+                    loopPtr++;
+                    cf->branch.cond = 0;
+                    cf->branch.boolAddr = node.arg1 - 0x80;
+                    cf->branch.pred = 1;
+                    cf->branch.opcode = 0xb;
+                    cfIdx++;
+                } else if (node.flags & 8) {
+                    unsigned int prev = branchPtr[-1];
+                    CFInst *cf = &cfBuf[cfIdx];
+                    branchPtr[-1] = cfIdx;
+                    cf->branch.cond = 0;
+                    cf->branch.boolAddr = node.arg1 - 0x80;
+                    cf->branch.pred = 1;
+                    cf->branch.opcode = 0x2b;
+                    cfBuf[prev].branch.target = cfIdx;
+                    cfIdx++;
+                } else if (node.flags & 0x10) {
+                    unsigned int prev = *--branchPtr;
+                    loopPtr--;
+                    cfBuf[prev].branch.target = cfIdx;
+                } else if (node.flags & 0x20) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    cf->branch.opcode = 0x29;
+                    if ((int)node.arg1 == -1) {
+                        cf->branch.cond = 1;
+                        cf->branch.boolAddr = 0;
+                    } else {
+                        cf->branch.cond = 0;
+                        cf->branch.boolAddr = node.arg1 - 0x80;
+                    }
+                    labelStack[node.arg2] = cfIdx;
+                    cfIdx++;
+                } else if (node.flags & 0x80) {
+                    cfBuf[labelStack[node.arg2]].branch.target = cfIdx;
+                } else if (node.flags & 0x40) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    cf->ctrl.opcode5 = 0xa;
+                    cfIdx++;
+                } else if (node.flags & 0x400) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    retIdx = (int)cfIdx;
+                    cf->branch.cond = 1;
+                    cf->branch.pred = 0;
+                    cf->branch.boolAddr = 0;
+                    cf->branch.opcode = 0xb;
+                    cfIdx++;
+                } else if (node.flags & 0x100) {
+                    CFInst *cf = &cfBuf[cfIdx];
+                    *branchPtr++ = cfIdx;
+                    *loopPtr++ = cfIdx + 1;
+                    cf->branch.loopId = node.arg1;
+                    cf->ctrl.opcode5 = 7;
+                    cfIdx++;
+                } else if (node.flags & 0x200) {
+                    unsigned int loopTarget = *--loopPtr;
+                    unsigned int branchTarget = *--branchPtr;
+                    CFInst *cf = &cfBuf[cfIdx];
+                    cf->loopEnd.target = loopTarget;
+                    cf->loopEnd.loopId = node.arg1;
+                    cf->loopEnd.dir = 0;
+                    cf->loopEnd.count2 = 0;
+                    cf->loopEnd.opcode = 0x28;
+                    cfBuf[branchTarget].branch.target = cfIdx + 1;
+                    cfIdx++;
+                } else {
+                    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "0", XLT_FILE, 0x316f);
+                }
+                hasNode = PopNode(param_1, &pCtxAssm->list, &node);
+            } else {
+                unsigned int count = node.aluPos - aluIdx;
+                unsigned int i;
+                for (i = 0; i < count; i++) {
+                    unsigned int slot = i % 6;
+                    CFInst *cf = &cfBuf[cfIdx];
+                    unsigned int sync;
+                    if (slot == 0) {
+                        unsigned int rem = count - i;
+                        cf->exec.addr = outAluIdx;
+                        cf->exec.serialize = 0;
+                        cf->exec.opcode = 1;
+                        if (rem < 6) {
+                            cf->exec.count = rem;
+                        } else {
+                            cf->exec.count = 6;
+                        }
+                    }
+                    if (needSync) {
+                        if (i != 0) {
+                            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "i == 0",
+                                        XLT_FILE, 0x3197);
+                        }
+                        sync = 2;
+                        needSync = 0;
+                    } else {
+                        sync = 0;
+                    }
+                    cf->exec.serialize |= sync << (slot * 2);
+                    ((AluInst *)pCtxAssm->outputCache)[outAluIdx] =
+                        pCtxAssm->aluCache[aluIdx];
+                    aluIdx++;
+                    outAluIdx++;
+                    if (slot == 5 || i == count - 1) {
+                        cfIdx++;
+                    }
+                }
+            }
+        } else {
+            unsigned int count = pCtxAssm->aluCount - aluIdx;
+            unsigned int i;
+            for (i = 0; i < count; i++) {
+                unsigned int slot = i % 6;
+                CFInst *cf = &cfBuf[cfIdx];
+                unsigned int sync;
+                if (slot == 0) {
+                    unsigned int rem = count - i;
+                    cf->exec.addr = outAluIdx;
+                    cf->exec.serialize = 0;
+                    if (rem <= 6) {
+                        cf->exec.opcode = 2;
+                        emittedEnd = 1;
+                    } else {
+                        cf->exec.opcode = 1;
+                    }
+                    if (rem < 6) {
+                        cf->exec.count = rem;
+                    } else {
+                        cf->exec.count = 6;
+                    }
+                }
+                if (needSync) {
+                    if (i != 0) {
+                        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "i == 0", XLT_FILE,
+                                    0x31e5);
+                    }
+                    sync = 2;
+                    needSync = 0;
+                } else {
+                    sync = 0;
+                }
+                cf->exec.serialize |= sync << (slot * 2);
+                ((AluInst *)pCtxAssm->outputCache)[outAluIdx] =
+                    pCtxAssm->aluCache[aluIdx];
+                aluIdx++;
+                outAluIdx++;
+                if (slot == 5 || i == count - 1) {
+                    cfIdx++;
+                }
+            }
+        }
+    } while (aluIdx < pCtxAssm->aluCount);
+
+    if (!emittedEnd) {
+        CFInst *cf = &cfBuf[cfIdx];
+        cf->exec.addr = outAluIdx;
+        cf->exec.count = 0;
+        cf->exec.serialize = 0;
+        cf->exec.opcode = 2;
+        cfIdx++;
+    }
+    while (cfIdx < cfLimit) {
+        cfBuf[cfIdx].exec.opcode = 0;
+        cfIdx++;
+    }
+}

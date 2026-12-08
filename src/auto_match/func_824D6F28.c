@@ -1,71 +1,52 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Trigger_824D6F28 {
+    char padding[0x44];
+    int pending; // 0x44
+    float value; // 0x48
+} Trigger_824D6F28;
 
-extern int ABS();
+typedef struct Object_824D6F28 {
+    char padding[0x100];
+    Trigger_824D6F28 *first;  // 0x100
+    Trigger_824D6F28 *second; // 0x104
+} Object_824D6F28;
 
-undefined8 fn_824D6F28(int param_1,float *param_2)
+double fabs(double x);
 
+static __forceinline float GetValue(Trigger_824D6F28 *trigger)
 {
-  float fVar1;
-  int iVar2;
-  int iVar3;
-  float fVar4;
-  bool bVar5;
-  bool bVar6;
-  
-  iVar2 = *(int *)(param_1 + 0x100);
-  iVar3 = *(int *)(param_1 + 0x104);
-  bVar5 = false;
-  bVar6 = false;
-  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x44) != 0)) {
-    bVar5 = true;
-    *(undefined4 *)(iVar2 + 0x44) = 0;
-  }
-  if ((iVar3 != 0) && (*(int *)(iVar3 + 0x44) != 0)) {
-    bVar6 = true;
-    *(undefined4 *)(iVar3 + 0x44) = 0;
-  }
-  if ((!bVar5) && (!bVar6)) {
-    return 0;
-  }
-  fVar1 = 0.0;
-  fVar4 = fVar1;
-  if (*(int *)(param_1 + 0x100) != 0) {
-    fVar4 = *(float *)(*(int *)(param_1 + 0x100) + 0x48);
-  }
-  if (*(int *)(param_1 + 0x104) != 0) {
-    fVar1 = *(float *)(*(int *)(param_1 + 0x104) + 0x48);
-  }
-  if (bVar5) {
-    if (!bVar6) {
-      *param_2 = fVar4;
-      return 1;
+    return trigger != 0 ? trigger->value : 0.0f;
+}
+
+int fn_824D6F28(Object_824D6F28 *self, float *out)
+{
+    Trigger_824D6F28 *first = self->first;
+    Trigger_824D6F28 *second = self->second;
+    int firstPending = 0;
+    int secondPending = 0;
+    float firstValue;
+    float secondValue;
+
+    if (first != 0 && first->pending != 0) {
+        firstPending = 1;
+        first->pending = 0;
     }
-    if (ABS(fVar1) < ABS(fVar4)) {
-      fVar1 = fVar4;
+    if (second != 0 && second->pending != 0) {
+        secondPending = 1;
+        second->pending = 0;
     }
-  }
-  else if (!bVar6) {
+    if (!firstPending && !secondPending) {
+        return 0;
+    }
+    firstValue = GetValue(self->first);
+    secondValue = GetValue(self->second);
+    if (firstPending) {
+        if (secondPending) {
+            *out = fabs(firstValue) > fabs(secondValue) ? firstValue : secondValue;
+        } else {
+            *out = firstValue;
+        }
+    } else if (secondPending) {
+        *out = secondValue;
+    }
     return 1;
-  }
-  *param_2 = fVar1;
-  return 1;
 }

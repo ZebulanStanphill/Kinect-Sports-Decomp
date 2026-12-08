@@ -1,38 +1,41 @@
-#include "xdk/vectorintrinsics.h"
+// Copies a contact (position xyz + distance in w) to the output and picks its normal by
+// mode: a fixed normal, the output point scaled by the distance plus an offset, or a default.
+// Not matched: 85.34% at /O2 /QVMXReserve. Same instructions and registers; in the scaled branch the
+// original has `li; lvx in; vspltw; lvx out; li; lvx offset`, ours `lvx in; li; lvx out; li; vspltw; lvx
+// offset` whatever the source form (Havok /O2 ordering blocker).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82DD4A88(unsigned int r3, unsigned int r4, unsigned int r5)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef struct Source_82DD4A88 {
+    int useFixed;            // 0x00
+    int useScaled;           // 0x04
+    char pad08[0x18];
+    __vector4 fixed;         // 0x20
+    char pad30[0x70];
+    __vector4 offset;        // 0xa0
+    char padB0[0x80];
+    __vector4 fallback;      // 0x130
+} Source_82DD4A88;
+
+typedef struct Output_82DD4A88 {
+    __vector4 position;      // 0x00
+    __vector4 normal;        // 0x10
+    float distance;          // 0x20
+} Output_82DD4A88;
+
+void fn_82DD4A88(const Source_82DD4A88 *self, const __vector4 *in, Output_82DD4A88 *out)
 {
-    unsigned int r10, r11;
-    double f0;
-    __vector4 v0, v12, v13;
-
-    f0 = (double)(*(const float *)(((char *)(r4) + (12))));
-    *(float *)(((char *)(r5) + (32))) = (float)(f0);
-    v0 = *(const __vector4 *)(r4);
-    *(__vector4 *)(r5) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    if (((r11) != (1))) goto L_82DD4AB8;
-    r11 = 32;
-    r10 = 16;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    *(__vector4 *)(((const char *)(r5) + (16))) = v0;
-    return;
-L_82DD4AB8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) != (1))) goto L_82DD4AE8;
-    r11 = 160;
-    v0 = *(const __vector4 *)(r4);
-    v0 = __vspltw(v0, 0x3);
-    v12 = *(const __vector4 *)(r5);
-    r10 = 16;
-    v13 = *(const __vector4 *)(((const char *)(r3) + (160)));
-    v0 = __vmaddfp(v12, v0, v13);
-    *(__vector4 *)(((const char *)(r5) + (16))) = v0;
-    return;
-L_82DD4AE8:
-    r11 = 304;
-    r10 = 16;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (304)));
-    *(__vector4 *)(((const char *)(r5) + (16))) = v0;
-    return;
+    out->distance = in->vector4_f32[3];
+    out->position = *in;
+    if (self->useFixed == 1) {
+        out->normal = self->fixed;
+    } else if (self->useScaled == 1) {
+        out->normal = __vmaddfp(out->position, __vspltw(*in, 3), self->offset);
+    } else {
+        out->normal = self->fallback;
+    }
 }

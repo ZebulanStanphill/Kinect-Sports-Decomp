@@ -1,91 +1,91 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_829C62A8 {
+    unsigned int flags;
+    char pad04[0x1c];
+} Entry_829C62A8;
 
-extern unsigned int DAT_83214ddc;
-extern unsigned int DAT_83214e00;
-extern unsigned int DAT_83214f50;
-extern unsigned int DAT_83214f58;
-extern unsigned int DAT_83214f5c;
-extern unsigned int DAT_83214f80;
-extern unsigned int DAT_83215060;
-extern void fn_829C5BD8();
-extern int fn_829C6000();
-extern unsigned int fn_82A1F2F8();
+typedef struct Request_829C62A8 {
+    int reserved;
+    unsigned int count; /* 0x04 */
+    char pad08[0x18];
+    Entry_829C62A8 entries[6]; /* 0x20 */
+} Request_829C62A8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct State_829C62A8 {
+    char pad00[0x2c];
+    int available; /* 0x2c */
+    char pad30[0x20];
+    void *busy; /* 0x50 */
+    char pad54[0x1a0 - 0x54];
+    int pending; /* 0x1a0 */
+    int reserved;
+    unsigned int lastTime; /* 0x1a8 */
+    unsigned int retries;  /* 0x1ac */
+    char pad1b0[0x20];
+    unsigned int flags; /* 0x1d0 */
+} State_829C62A8;
 
-undefined8 fn_829C62A8(double param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
+typedef struct Status_829C62A8 {
+    char pad00[0x60];
+    int busy; /* 0x60 */
+} Status_829C62A8;
 
+extern State_829C62A8 lbl_83214DB0;
+extern Status_829C62A8 lbl_83215000;
+extern const float lbl_82006848;
+extern const double lbl_820570B0;
+extern unsigned int fn_82A1F2F8(void);
+extern void fn_829C5BD8(void);
+extern int fn_829C6000(unsigned int, float, float, float, const Request_829C62A8 *, void *);
+
+int fn_829C62A8(unsigned int flags, float rate, float first, float second, const Request_829C62A8 *request,
+                void *result)
 {
-  uint uVar1;
-  uint uVar3;
-  undefined8 uVar2;
-  uint *in_r7;
-  uint uVar4;
-  uint uVar5;
-  
-  uVar3 = fn_82A1F2F8();
-  if ((((param_4 & 0x18) == 0x18) || (0.5 < (float)(param_1 * 0.0010000000474974513))) ||
-     ((float)(param_1 * 0.0010000000474974513) < -0.15)) {
-LAB_829c632c:
-    uVar2 = 0x57;
-  }
-  else {
-    if (in_r7 != (uint *)0x0) {
-      uVar1 = in_r7[1];
-      if (6 < uVar1) goto LAB_829c632c;
-      if (uVar1 != 0) {
-        uVar4 = 0;
-        uVar5 = 0;
-        do {
-          in_r7 = in_r7 + 8;
-          if (((*in_r7 & 0x40000000) != 0) && (uVar4 = uVar4 + 1, 1 < uVar4)) goto LAB_829c632c;
-          uVar5 = uVar5 + 1;
-        } while (uVar5 < uVar1);
-      }
+    unsigned int now = fn_82A1F2F8();
+    unsigned int elapsed;
+    unsigned int retries;
+    unsigned int i;
+    unsigned int found;
+    float scale;
+    State_829C62A8 *state = &lbl_83214DB0;
+
+    if ((flags & 0x18) == 0x18) {
+        return 87;
     }
-    if (DAT_83214e00 == 0) {
-      if (20000 < uVar3 - DAT_83214f58) {
-        DAT_83214f5c = 0;
-      }
-      if (((DAT_83215060 == 0) && (DAT_83214ddc != 0)) &&
-         ((999 < uVar3 - DAT_83214f58 || ((param_4 & 0x20) != 0)))) {
-        if ((DAT_83214f5c < 0x10) || ((param_4 & 0x20) != 0)) {
-          DAT_83214f80 = (undefined4)param_4;
-          fn_829C5BD8();
-          DAT_83214f50 = 0;
-          uVar2 = fn_829C6000(param_1,param_2,param_3,param_4);
+    scale = lbl_82006848 * rate;
+    if (scale > 0.5f || scale < lbl_820570B0) {
+        return 87;
+    }
+    if (request != 0) {
+        unsigned int count = request->count;
+        if (count > 6) {
+            return 87;
         }
-        else {
-          uVar2 = 0x38;
-          DAT_83214f58 = uVar3;
+        found = 0;
+        for (i = 0; i < count; ++i) {
+            if ((request->entries[i].flags & 0x40000000) != 0 && ++found > 1) {
+                return 87;
+            }
         }
-      }
-      else {
-        uVar2 = 0x4d5;
-      }
     }
-    else {
-      uVar2 = 0xaa;
+    if (state->busy == 0) {
+        elapsed = now - state->lastTime;
+        if (elapsed > 20000) {
+            retries = 0;
+            state->retries = retries;
+        } else {
+            retries = state->retries;
+        }
+        if (lbl_83215000.busy || !state->available || (elapsed < 1000 && !(flags & 0x20))) {
+            return 1237;
+        }
+        if (retries > 15 && !(flags & 0x20)) {
+            state->lastTime = now;
+            return 56;
+        }
+        state->flags = flags;
+        fn_829C5BD8();
+        state->pending = 0;
+        return fn_829C6000(flags, rate, first, second, request, result);
     }
-  }
-  return uVar2;
+    return 170;
 }

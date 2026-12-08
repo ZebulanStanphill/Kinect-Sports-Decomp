@@ -1,84 +1,104 @@
-extern unsigned int fStack_38;
-extern int fn_83029A58();
-extern int fn_83029E20();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_40;
+typedef struct Vec3_83029EE0 {
+    float x;
+    float y;
+    float z;
+} Vec3_83029EE0;
 
+typedef struct PathPoint_83029EE0 {
+    Vec3_83029EE0 position;
+    unsigned int frames;
+    Vec3_83029EE0 next;
+} PathPoint_83029EE0;
 
-unsigned __int64 fn_83029EE0(int param_1,unsigned int param_2)
+typedef struct Path_83029EE0 {
+    PathPoint_83029EE0 *points;
+    int count;
+    float spreadX;
+    float spreadZ;
+} Path_83029EE0;
 
+typedef struct Mover_83029EE0 {
+    char pad0[4];
+    int active;
+    char pad8[8];
+    Path_83029EE0 *path;
+    char pad14[4];
+    unsigned short index;
+    char pad1A[6];
+    unsigned char started;
+    char pad21[0x34 - 0x21];
+    unsigned int startTime;
+    unsigned int endTime;
+    unsigned int duration;
+    float rate;
+    float offset;
+    char pad48[4];
+    Vec3_83029EE0 position;
+    Vec3_83029EE0 delta;
+} Mover_83029EE0;
+
+extern void fn_83029A58(Mover_83029EE0 *mover, Vec3_83029EE0 *position);
+extern void fn_83029E20(Mover_83029EE0 *mover);
+
+int fn_83029EE0(Mover_83029EE0 *mover, unsigned int time)
 {
-  float fVar1;
-  int *piVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  float *pfVar10;
-  unsigned __int64 uStack_40;
-  float fStack_38;
-  float fVar2;
-  float fVar3;
-  
-  piVar4 = *(int **)(param_1 + 0x10);
-  uVar8 = 2;
-  if (piVar4 != (int *)0x0) {
-    uVar8 = 0x25;
-    *(unsigned char *)(param_1 + 0x20) = 1;
-    if (0 < piVar4[1]) {
-      *(unsigned short *)(param_1 + 0x18) = 0;
-      pfVar10 = (float *)(param_1 + 0x4c);
-      puVar5 = (unsigned int *)*piVar4;
-      *(unsigned short *)(param_1 + 0x18) = 1;
-      *(unsigned int *)(param_1 + 0x4c) = *puVar5;
-      *(unsigned int *)(param_1 + 0x50) = puVar5[1];
-      *(unsigned int *)(param_1 + 0x54) = puVar5[2];
-      uVar9 = (puVar5[3] + 0x14) / 0x15;
-      if (uVar9 == 0) {
-        uVar9 = 1;
-      }
-      *(unsigned int *)(param_1 + 0x3c) = uVar9;
-      uVar7 = lbl_821AAD20;
-      if (piVar4[1] < 2) {
-        *(unsigned int *)(param_1 + 0x58) = lbl_821AAD20;
-        *(unsigned int *)(param_1 + 0x5c) = uVar7;
-        *(unsigned int *)(param_1 + 0x60) = uVar7;
-      }
-      else {
-        iVar6 = *piVar4;
-        uStack_40 = *(unsigned __int64 *)(iVar6 + 0x10);
-        fStack_38 = *(float *)(iVar6 + 0x18);
-        if ((((*pfVar10 == *(float *)(iVar6 + 0x10)) &&
-             (*(float *)(param_1 + 0x50) == *(float *)(iVar6 + 0x14))) &&
-            (*(float *)(param_1 + 0x54) == fStack_38)) && (piVar4[1] < 3)) {
-          fn_83029A58(param_1,pfVar10);
-          fVar1 = *(float *)(param_1 + 0x54);
-          fVar2 = *pfVar10;
-          fVar3 = *(float *)(param_1 + 0x50);
-        }
-        else {
-          fn_83029A58(param_1,pfVar10);
-          fn_83029A58(param_1,&uStack_40);
-          fVar1 = fStack_38;
-          fVar2 = (((unsigned __int64)(uStack_40) >> 0) & 0xFFFFFFFF);
-          fVar3 = (((unsigned __int64)(uStack_40) >> 32) & 0xFFFFFFFF);
-        }
-        *(float *)(param_1 + 0x58) = fVar2 - *pfVar10;
-        *(float *)(param_1 + 0x5c) = fVar3 - *(float *)(param_1 + 0x50);
-        *(float *)(param_1 + 0x60) = fVar1 - *(float *)(param_1 + 0x54);
-      }
-      fn_83029E20(param_1);
-      uVar8 = 1;
-      *(unsigned int *)(param_1 + 0x34) = param_2;
-      *(unsigned int *)(param_1 + 4) = 1;
-      *(unsigned int *)(param_1 + 0x38) = *(unsigned int *)(param_1 + 0x3c) + param_2;
-      fVar1 = lbl_82002AE0 / (float)*(unsigned int *)(param_1 + 0x3c);
-      *(float *)(param_1 + 0x40) = fVar1;
-      *(float *)(param_1 + 0x44) = -((float)param_2 * fVar1);
-    }
-  }
-  return uVar8;
-}
+    Path_83029EE0 *path = mover->path;
+    int result = 2;
 
+    if (path != 0) {
+        result = 0x25;
+        mover->started = 1;
+        if (path->count > 0) {
+            PathPoint_83029EE0 *point;
+            unsigned int duration;
+            float rate;
+
+            mover->index = 0;
+            point = &path->points[mover->index++];
+            mover->position.x = point->position.x;
+            mover->position.y = point->position.y;
+            mover->position.z = point->position.z;
+            duration = (point->frames + 20) / 21;
+            if (duration == 0) {
+                duration = 1;
+            }
+            mover->duration = duration;
+            if (path->count > 1) {
+                Vec3_83029EE0 next = path->points[0].next;
+                float x;
+                float y;
+                float z;
+
+                if (mover->position.x == next.x && mover->position.y == next.y &&
+                    mover->position.z == next.z && path->count <= 2) {
+                    fn_83029A58(mover, &mover->position);
+                    x = mover->position.x;
+                    y = mover->position.y;
+                    z = mover->position.z;
+                } else {
+                    fn_83029A58(mover, &mover->position);
+                    fn_83029A58(mover, &next);
+                    z = next.z;
+                    y = next.y;
+                    x = next.x;
+                }
+                mover->delta.x = x - mover->position.x;
+                mover->delta.y = y - mover->position.y;
+                mover->delta.z = z - mover->position.z;
+            } else {
+                mover->delta.x = 0.0f;
+                mover->delta.y = 0.0f;
+                mover->delta.z = 0.0f;
+            }
+            fn_83029E20(mover);
+            result = 1;
+            mover->startTime = time;
+            mover->active = 1;
+            mover->endTime = mover->duration + time;
+            rate = 1.0f / (float)mover->duration;
+            mover->rate = rate;
+            mover->offset = -((float)time * rate);
+        }
+    }
+    return result;
+}

@@ -1,101 +1,116 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Src_82FA4758 {
+    int f0;
+    float f4;
+    float f8;
+    int fc;
+    float f10;
+    float f14;
+} Src_82FA4758;
 
-extern int fn_82A1EFC0();
-extern int fn_82F98E98();
-extern void fn_82F9AD50();
-extern void fn_82FE1178();
+struct Pkt_82FA4758;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Obj_82FA4758 {
+    int f0;                                                         /* 0x000 */
+    void (*fn)(struct Obj_82FA4758 *, struct Pkt_82FA4758 *);       /* 0x004 */
+    Src_82FA4758 *src;                                              /* 0x008 */
+    float fc;                                                       /* 0x00c */
+    float f10;                                                      /* 0x010 */
+    int f14;                                                        /* 0x014 */
+    float f18;                                                      /* 0x018 */
+    float f1c;                                                      /* 0x01c */
+    int f20;                                                        /* 0x020 */
+    unsigned int f24;                                               /* 0x024 */
+    char pad28[0x6c - 0x28];
+    float f6c;                                                      /* 0x06c */
+    float f70;                                                      /* 0x070 */
+    char pad74[0x84 - 0x74];
+    float f84;                                                      /* 0x084 */
+    float f88;                                                      /* 0x088 */
+    char pad8c[0x20c - 0x8c];
+    float f20c;                                                     /* 0x20c */
+    float f210;                                                     /* 0x210 */
+    unsigned int f214;                                              /* 0x214 */
+    unsigned int f218;                                              /* 0x218 */
+    unsigned int f21c;                                              /* 0x21c */
+    unsigned char f220;                                             /* 0x220 */
+    unsigned char f221;                                             /* 0x221 */
+} Obj_82FA4758;
 
-void fn_82FA4758(void *param_1,void *param_2)
+typedef struct Pkt_82FA4758 {
+    int f0;
+    unsigned int flags;
+    int type;
+    unsigned short fc;
+    unsigned short fe;
+} Pkt_82FA4758;
 
+extern void *fn_82A1EFC0(void *dst, int val, unsigned int size);
+extern void *fn_82F98E98(Pkt_82FA4758 *p);
+extern void fn_82F9AD50(Obj_82FA4758 *o);
+extern void fn_82FE1178(Obj_82FA4758 *o, Pkt_82FA4758 *p, unsigned int n);
+extern double lbl_82005758;
+
+void fn_82FA4758(Obj_82FA4758 *o, Pkt_82FA4758 *p)
 {
-  float fVar1;
-  ushort uVar2;
-  int iVar3;
-  uint uVar4;
-  bool bVar5;
-  float fVar6;
-  float fVar7;
-  undefined8 uVar8;
-  bool bVar9;
-  uint uVar10;
-  
-  if (((*(char *)((int)param_1 + 0x220) == '\0') || ((*(uint *)((int)param_2 + 4) & 8) == 0)) ||
-     (bVar9 = true, *(int *)((int)param_1 + 0x24) != 0)) {
-    bVar9 = false;
-  }
-  if (bVar9) {
-    uVar2 = *(ushort *)((int)param_2 + 0xe);
-    uVar8 = fn_82F98E98(param_2);
-    fn_82A1EFC0(uVar8,0,(ulonglong)uVar2 << 2);
-  }
-  if (*(int *)((int)param_1 + 0x21c) != 0) {
-    iVar3 = *(int *)((int)param_1 + 8);
-    bVar9 = false;
-    fVar1 = *(float *)(iVar3 + 4);
-    *(float *)((int)param_1 + 0xc) = fVar1;
-    *(undefined4 *)((int)param_1 + 0x10) = *(undefined4 *)(iVar3 + 8);
-    *(undefined4 *)((int)param_1 + 0x18) = *(undefined4 *)(iVar3 + 0x10);
-    *(undefined4 *)((int)param_1 + 0x1c) = *(undefined4 *)(iVar3 + 0x14);
-    if ((fVar1 != *(float *)((int)param_1 + 0x6c)) ||
-       (*(float *)((int)param_1 + 0x10) != *(float *)((int)param_1 + 0x70))) {
-      fn_82F9AD50(param_1);
-      bVar9 = true;
-      fVar1 = *(float *)((int)param_1 + 0xc);
-      *(float *)((int)param_1 + 0x6c) = fVar1;
-      *(float *)((int)param_1 + 0x70) = *(float *)((int)param_1 + 0x10);
-      fVar6 = 1.0 / *(float *)((int)param_1 + 0x10);
-      fVar6 = (1.0 - fVar6) / (fVar6 + 1.0);
-      fVar7 = 1.0 / (1.0 - fVar6);
-      *(float *)((int)param_1 + 0x84) = fVar7;
-      *(float *)((int)param_1 + 0x88) = -(fVar7 * fVar6);
+    unsigned char clear;
+    unsigned char changed;
+    unsigned char isData;
+    Src_82FA4758 *s;
+    float a;
+    double d1;
+    double d2;
+    double d3;
+    unsigned int rem;
+    unsigned int n;
+
+    clear = o->f220 != 0 && (p->flags & 8) != 0 && o->f24 == 0;
+    if (clear) {
+        fn_82A1EFC0(fn_82F98E98(p), 0, p->fe * 4);
     }
-    if (*(char *)((int)param_1 + 0x220) != '\0') {
-      *(undefined4 *)((int)param_1 + 0x20c) = 0;
-      *(undefined4 *)((int)param_1 + 0x18) = 0;
+    if (o->f21c != 0) {
+        s = o->src;
+        changed = 0;
+        a = s->f4;
+        o->fc = a;
+        o->f10 = s->f8;
+        o->f18 = s->f10;
+        o->f1c = s->f14;
+        if (a != o->f6c || o->f10 != o->f70) {
+            fn_82F9AD50(o);
+            changed = 1;
+            a = o->fc;
+            o->f6c = a;
+            o->f70 = o->f10;
+            d1 = lbl_82005758 / o->f10;
+            d2 = (lbl_82005758 - d1) / (d1 + lbl_82005758);
+            d3 = lbl_82005758 / (lbl_82005758 - d2);
+            o->f84 = (float)d3;
+            o->f88 = (float)-(d3 * d2);
+        }
+        if (o->f220 != 0) {
+            o->f20c = 0.0f;
+            o->f18 = 0.0f;
+        }
+        isData = p->type == 0x11;
+        if (isData) {
+            if (changed || o->f221 == 0) {
+                o->f218 = (unsigned int)((float)o->f214 * a);
+            }
+            rem = o->f218;
+            n = p->fc - p->fe;
+            if (rem < n) {
+                n = rem;
+            }
+            o->f218 = rem - n;
+            fn_82FE1178(o, p, n);
+            p->fe += n;
+            if (o->f218 > 0) {
+                p->type = 0x2d;
+            }
+        }
+        o->f221 = isData;
+        o->fn(o, p);
+        o->f20c = o->f18;
+        o->f210 = o->f1c;
     }
-    bVar5 = *(int *)((int)param_2 + 8) == 0x11;
-    if (bVar5) {
-      if ((bVar9) || (*(char *)((int)param_1 + 0x221) == '\0')) {
-        *(int *)((int)param_1 + 0x218) =
-             (int)(longlong)((float)*(uint *)((int)param_1 + 0x214) * fVar1);
-      }
-      uVar4 = *(uint *)((int)param_1 + 0x218);
-      uVar10 = (uint)*(ushort *)((int)param_2 + 0xc) - (uint)*(ushort *)((int)param_2 + 0xe);
-      if (uVar4 < uVar10) {
-        uVar10 = uVar4;
-      }
-      *(uint *)((int)param_1 + 0x218) = uVar4 - uVar10;
-      fn_82FE1178(param_1,param_2,uVar10);
-      *(short *)((int)param_2 + 0xe) = *(short *)((int)param_2 + 0xe) + (short)uVar10;
-      if (*(int *)((int)param_1 + 0x218) != 0) {
-        *(undefined4 *)((int)param_2 + 8) = 0x2d;
-      }
-    }
-    *(bool *)((int)param_1 + 0x221) = bVar5;
-    (**(code **)((int)param_1 + 4))(param_1,param_2);
-    *(undefined4 *)((int)param_1 + 0x20c) = *(undefined4 *)((int)param_1 + 0x18);
-    *(undefined4 *)((int)param_1 + 0x210) = *(undefined4 *)((int)param_1 + 0x1c);
-  }
-  return;
 }

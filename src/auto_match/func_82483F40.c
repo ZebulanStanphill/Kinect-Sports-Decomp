@@ -1,103 +1,119 @@
-extern unsigned int *auStack_80;
-extern int fn_8225F160();
-extern int fn_82270B70();
-extern int fn_822A1CA8();
-extern int fn_82484618();
-extern int fn_824867B8();
-extern int fn_8251CF80();
-extern int fn_82536590();
-extern int fn_828647D8();
-extern int fn_82864898();
-extern int fn_82864988();
-extern unsigned int iStack_4c;
-extern unsigned int lbl_821BC758;
-extern unsigned int lbl_821BDAAC;
-extern unsigned int lbl_82460270;
-extern unsigned int lbl_831D1318;
-extern unsigned int lbl_831D131C;
-extern unsigned int lbl_831D1324;
-extern unsigned int uStack_68;
+typedef struct Functor_82483F40 {
+    void *vt;
+    void *data;
+    int pad[2];
+    struct Functor_82483F40 *self;
+} Functor_82483F40;
 
+typedef struct SoundName_82483F40 {
+    int v[4];
+} SoundName_82483F40;
 
-/* WARNING: Removing unreachable block (ram,0x82483fd4) */
+typedef struct Node_82483F40 {
+    struct Node_82483F40 *next;
+    int pad4;
+    unsigned int key;
+    int pad0c[5];
+    int f20;
+    int pad24[0x424];
+    int f10b4;
+} Node_82483F40;
+
+typedef struct Args_82483F40 {
+    int a;
+    int b;
+    int c;
+} Args_82483F40;
+
+extern int fn_82484618(int obj);
+extern int *fn_8225F160(void);
+extern char *fn_82270B70(void);
+extern void fn_822A1CA8(Functor_82483F40 *a, Functor_82483F40 *b);
+extern int fn_824867B8(int obj);
+extern void fn_8251CF80(int handle, int flags, Args_82483F40 *args);
+extern void fn_82536590(int *id, int flags);
+extern int fn_828647D8(SoundName_82483F40 *name);
+extern void fn_82864898(SoundName_82483F40 *name);
+extern SoundName_82483F40 *fn_82864988(SoundName_82483F40 *name, const char *str);
+extern void fn_82460270(void);
+extern char lbl_821BC758[];
+extern char lbl_821BDAAC[];
+extern int lbl_831D1298[];
 
 void fn_82483F40(int param_1)
-
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  char cVar6;
-  char cVar8;
-  unsigned int *puVar7;
-  char *pcVar9;
-  unsigned int auStack_80 [4];
-  unsigned char **ppuStack_70;
-  unsigned char *puStack_6c;
-  unsigned int uStack_68;
-  unsigned char ***pppuStack_60;
-  unsigned char **ppuStack_50;
-  int iStack_4c;
-  unsigned char ***pppuStack_40;
-  
-  uVar2 = fn_82484618(*(unsigned int *)(param_1 + 0x10));
-  iVar5 = *(int *)(param_1 + 0x10);
-  cVar6 = 'p';
-  pcVar9 = (char *)(iVar5 + 0x34);
-  cVar8 = *(char *)(iVar5 + 0x34);
-  if (cVar8 == 'p') {
-    iVar3 = (int)"partymode" - (int)pcVar9;
-    cVar8 = 'p';
-    do {
-      pcVar9 = pcVar9 + 1;
-      if (cVar8 == '\0') goto LAB_82483fb0;
-      cVar6 = pcVar9[iVar3];
-      cVar8 = *pcVar9;
-    } while (cVar8 == cVar6);
-  }
-  if (cVar8 == cVar6) {
-LAB_82483fb0:
-    iVar5 = *(int *)(iVar5 + 0x18ec);
-    lbl_831D1318 = 2;
-    puStack_6c = &lbl_82460270;
-    pppuStack_60 = &ppuStack_70;
-    ppuStack_70 = &lbl_821BC758;
-    pppuStack_40 = &ppuStack_50;
-    ppuStack_50 = &lbl_821BDAAC;
-    iStack_4c = param_1;
-    fn_822A1CA8(&ppuStack_50,&ppuStack_70);
-    iVar3 = fn_8225F160();
-    *(unsigned int *)(iVar3 + 4) = 5;
-    if (iVar5 != 0) {
-      iVar3 = fn_82270B70();
-      puVar7 = *(unsigned int **)(iVar3 + 0xa8);
-      for (puVar1 = (unsigned int *)*puVar7; puVar1 != puVar7; puVar1 = (unsigned int *)*puVar1) {
-        if ((puVar1[2] == iVar5) && (puVar1[0x42d] == 0)) {
-          puVar1[8] = 0;
-        }
-        puVar7 = *(unsigned int **)(iVar3 + 0xa8);
-      }
-    }
-  }
-  else {
-    fn_82864988(&ppuStack_50,0xffffffff821bda5c);
-    auStack_80[0] = fn_828647D8();
-    fn_82864898(&ppuStack_50);
-    fn_82536590(auStack_80,0);
-    uVar4 = fn_824867B8(*(unsigned int *)(param_1 + 0x10));
-    iVar5 = fn_8225F160();
-    *(unsigned int *)(iVar5 + 0x34) = uVar4;
-    iVar5 = fn_8225F160();
-    lbl_831D131C = *(unsigned int *)(iVar5 + 0x34);
-    iVar5 = fn_8225F160();
-    lbl_831D1324 = *(unsigned int *)(iVar5 + 0xc);
-  }
-  ppuStack_70 = (unsigned char **)0x0;
-  puStack_6c = (unsigned char *)0x0;
-  uStack_68 = 0;
-  fn_8251CF80(uVar2,0,&ppuStack_70);
-  return;
-}
+    int handle;
+    char *obj;
+    const unsigned char *s;
+    unsigned char c1;
+    unsigned char c2;
+    int id;
 
+    handle = fn_82484618(*(int *)(param_1 + 0x10));
+    obj = *(char **)(param_1 + 0x10);
+    s = (const unsigned char *)(obj + 0x34);
+    c2 = 'p';
+    c1 = *s;
+    if (c1 == 'p') {
+        int d = (const unsigned char *)"partymode" - s;
+        do {
+            s++;
+            if (c1 == 0)
+                goto match;
+            c2 = s[d];
+            c1 = *s;
+        } while (c1 == c2);
+    }
+    if (c1 - c2 == 0) {
+        unsigned int key;
+match:
+        key = *(unsigned int *)(obj + 0x18ec);
+        lbl_831D1298[0x20] = 2;
+        {
+            Functor_82483F40 f1;
+            Functor_82483F40 f2;
+            void (*fn)(void) = fn_82460270;
+            if (fn == 0) {
+                f1.self = 0;
+            } else {
+                f1.data = (void *)fn;
+                f1.self = &f1;
+                f1.vt = lbl_821BC758;
+            }
+            f2.data = (void *)param_1;
+            f2.self = &f2;
+            f2.vt = lbl_821BDAAC;
+            fn_822A1CA8(&f2, &f1);
+        }
+        fn_8225F160()[1] = 5;
+        if (key != 0) {
+            char *mgr = fn_82270B70();
+            Node_82483F40 *n;
+            for (n = (*(Node_82483F40 **)(mgr + 0xa8))->next;
+                 n != *(Node_82483F40 **)(mgr + 0xa8); n = n->next) {
+                if (n->key == key && n->f10b4 == 0) {
+                    n->f20 = 0;
+                }
+            }
+        }
+    } else {
+        int v;
+        {
+            SoundName_82483F40 name;
+            id = fn_828647D8(fn_82864988(&name, "Play_speech_frontend_host_start_game"));
+            fn_82864898(&name);
+        }
+        fn_82536590(&id, 0);
+        v = fn_824867B8(*(int *)(param_1 + 0x10));
+        fn_8225F160()[0xd] = v;
+        lbl_831D1298[0x21] = fn_8225F160()[0xd];
+        lbl_831D1298[0x23] = fn_8225F160()[3];
+    }
+    {
+        Args_82483F40 args;
+        args.a = 0;
+        args.b = 0;
+        args.c = 0;
+        fn_8251CF80(handle, 0, &args);
+    }
+}

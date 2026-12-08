@@ -1,71 +1,47 @@
-extern int fn_8251E370();
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_8251FBA8();
-extern int fn_82520158();
-extern int fn_82522DF8();
+extern void *fn_82522DF8(int);
+extern void fn_8251E370(void *, int, int);
+extern int fn_82520158(const char *, unsigned *, int);
+extern int *fn_8251F720(unsigned *, int);
+extern unsigned fn_8251FBA8(int *);
+extern void fn_8251FA58(int *);
 
-
-unsigned int * fn_8257DAA0(unsigned int param_1)
-
+int *fn_8257DAA0(int param_1)
 {
-  int *piVar1;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned __int64 uVar2;
-  unsigned int *puVar6;
-  int aiStack_20 [2];
-  
-  puVar3 = (unsigned int *)fn_82522DF8(0x84);
-  *puVar3 = param_1;
-  uVar4 = fn_82522DF8(0x134);
-  puVar3[1] = uVar4;
-  fn_8251E370(puVar3 + 2,8,0x40);
-  iVar5 = fn_82520158(0xffffffff821c5514,aiStack_20,0);
-  if (iVar5 != 0) {
-    uVar4 = fn_8251F720(aiStack_20,0);
-    puVar3[0xb] = uVar4;
+  int *o;
+  unsigned out[2];
+  int *q;
+  unsigned n;
+  unsigned i;
+  o = (int *)fn_82522DF8(0x84);
+  o[0] = param_1;
+  o[1] = (int)fn_82522DF8(0x134);
+  fn_8251E370(o + 2, 8, 0x40);
+  if (fn_82520158("iceoverlay", out, 0) != 0) {
+    o[0xb] = (int)fn_8251F720(out, 0);
   }
-  iVar5 = fn_82520158(0xffffffff821c5520,aiStack_20,0);
-  if (iVar5 != 0) {
-    uVar4 = fn_8251F720(aiStack_20,0);
-    puVar3[0xc] = uVar4;
+  if (fn_82520158("icenormalmap", out, 0) != 0) {
+    o[0xc] = (int)fn_8251F720(out, 0);
   }
-  iVar5 = fn_82520158(0xffffffff821c5530,aiStack_20,0);
-  if (iVar5 != 0) {
-    uVar4 = fn_8251F720(aiStack_20,0);
-    puVar3[0xd] = uVar4;
+  if (fn_82520158("rustoverlay", out, 0) != 0) {
+    o[0xd] = (int)fn_8251F720(out, 0);
   }
-  iVar5 = fn_82520158(0xffffffff821c553c,aiStack_20,0);
-  if (iVar5 != 0) {
-    uVar4 = fn_8251F720(aiStack_20,0);
-    puVar3[0xe] = uVar4;
+  if (fn_82520158("rustnormalmap", out, 0) != 0) {
+    o[0xe] = (int)fn_8251F720(out, 0);
   }
-  iVar5 = fn_82520158(0xffffffff821c554c,aiStack_20,0);
-  if (iVar5 != 0) {
-    uVar4 = fn_8251F720(aiStack_20,0);
-    puVar3[0xf] = uVar4;
+  if (fn_82520158("empbolt", out, 0) != 0) {
+    o[0xf] = (int)fn_8251F720(out, 0);
   }
-  fn_82520158(0xffffffff821c5554,aiStack_20,0);
-  if (aiStack_20[0] != 0) {
-    iVar5 = fn_8251F720(aiStack_20,0);
-    if (iVar5 != 0) {
-      uVar2 = fn_8251FBA8(iVar5);
-      uVar2 = (uVar2 & 0xffffffff) >> 3;
-      if (uVar2 != 0) {
-        puVar6 = (unsigned int *)(iVar5 + -4);
-        do {
-          piVar1 = puVar6 + 1;
-          puVar6 = puVar6 + 2;
-          puVar3[*piVar1 + 7] = *puVar6;
-          uVar2 = uVar2 - 1;
-        } while (uVar2 != 0);
+  fn_82520158("effect_sfx", out, 0);
+  if (out[0] != 0) {
+    q = fn_8251F720(out, 0);
+    if (q != 0) {
+      n = fn_8251FBA8(q) >> 3;
+      for (i = 0; i < n; i++) {
+        o[q[i * 2] + 7] = q[i * 2 + 1];
       }
-      fn_8251FA58(iVar5);
+      fn_8251FA58(q);
     }
   }
-  puVar3[0x20] = 0;
-  return puVar3;
+  o[0x20] = 0;
+  return o;
 }
-

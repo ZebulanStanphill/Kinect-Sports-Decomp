@@ -1,16 +1,26 @@
-unsigned __int64 fn_82965190(int param_1,int param_2,int param_3)
+typedef struct Entry_82965190 {
+    unsigned int key;
+    int a;
+    int b;
+} Entry_82965190;
 
+typedef struct Table_82965190 {
+    char pad[0x58];
+    Entry_82965190 *entries;
+} Table_82965190;
+
+typedef struct Ctx_82965190 {
+    char pad[0xbc];
+    Table_82965190 *table;
+} Ctx_82965190;
+
+int fn_82965190(int i, int j, Ctx_82965190 *ctx)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  iVar1 = *(int *)(*(int *)(param_3 + 0xbc) + 0x58);
-  uVar2 = *(unsigned int *)(param_1 * 0xc + iVar1);
-  uVar3 = *(unsigned int *)(param_2 * 0xc + iVar1);
-  if (uVar3 < uVar2) {
-    return 0xffffffffffffffff;
-  }
-  return -(unsigned __int64)(uVar2 < uVar3) & 1;
+    Entry_82965190 *e = ctx->table->entries;
+    unsigned int x = e[i].key;
+    unsigned int y = e[j].key;
+    if (y < x) {
+        return -1;
+    }
+    return x < y;
 }
-

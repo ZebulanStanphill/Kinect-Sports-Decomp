@@ -1,99 +1,77 @@
-typedef unsigned char bool;
-extern int fn_828FA8D8();
-extern unsigned int lbl_821AC4B4;
+typedef struct Token_82935E28 {
+    int pad0[2];
+    const char *text; /* 0x8 */
+} Token_82935E28;
 
+typedef struct Parser_82935E28 {
+    void *context; /* 0x0 */
+    char pad4[0x34 - 0x4];
+    int failed; /* 0x34 */
+} Parser_82935E28;
 
-unsigned int fn_82935E28(unsigned int *param_1,int param_2)
+extern char lbl_821AC4B4[];
+extern int strcmp(const char *a, const char *b);
+extern void fn_828FA8D8(void *context, Token_82935E28 *token, int code, const char *format, ...);
 
+unsigned int fn_82935E28(Parser_82935E28 *parser, Token_82935E28 *token)
 {
-  bool bVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned char *pbVar6;
-  unsigned char *pbVar7;
-  unsigned int uVar8;
-  unsigned char *pbVar9;
-  int iVar10;
-  
-  pbVar6 = *(unsigned char **)(param_2 + 8);
-  if ((pbVar6 == (unsigned char *)0x0) || (*pbVar6 == 0)) {
-    uVar5 = 0x8d1;
-  }
-  else {
-    pbVar7 = &lbl_821AC4B4;
-    pbVar9 = pbVar6;
-    do {
-      bVar2 = *pbVar9;
-      bVar3 = *pbVar7;
-      if (bVar2 == 0) break;
-      pbVar9 = pbVar9 + 1;
-      pbVar7 = pbVar7 + 1;
-    } while (bVar2 == bVar3);
-    if (bVar2 == bVar3) {
-      uVar5 = 0xfff;
-    }
-    else {
-      uVar5 = 0;
-      uVar8 = 0;
-      do {
-        if (0xb < uVar8) goto LAB_82935f60;
-        bVar2 = *pbVar6;
-        if (bVar2 < 0x68) {
-          if (bVar2 == 0x67) {
-LAB_82935f34:
-            iVar10 = 2;
-          }
-          else if (bVar2 == 0x30) {
-            iVar10 = 5;
-          }
-          else if (bVar2 == 0x31) {
-            iVar10 = 6;
-          }
-          else {
-            if (bVar2 != 0x5f) {
-              if (bVar2 != 0x61) {
-                bVar1 = bVar2 == 0x62;
-                goto LAB_82935f28;
-              }
-              goto LAB_82935f3c;
-            }
-            iVar10 = 7;
-          }
-LAB_82935eec:
-          uVar4 = iVar10 << (uVar8 & 0x3f);
-        }
-        else {
-          if (bVar2 != 0x72) {
-            if (bVar2 == 0x77) {
-LAB_82935f3c:
-              iVar10 = 4;
-            }
-            else {
-              if (bVar2 == 0x78) goto LAB_82935f44;
-              if (bVar2 == 0x79) goto LAB_82935f34;
-              bVar1 = bVar2 == 0x7a;
-LAB_82935f28:
-              if (!bVar1) {
-LAB_82935f60:
-                fn_828FA8D8(*param_1,param_2,0x7d3,0xffffffff8202c54c);
-                param_1[0xd] = 1;
-                return 0;
-              }
-              iVar10 = 3;
-            }
-            goto LAB_82935eec;
-          }
-LAB_82935f44:
-          uVar4 = 1 << (uVar8 & 0x3f);
-        }
-        uVar5 = uVar4 | uVar5;
-        pbVar6 = pbVar6 + 1;
-        uVar8 = uVar8 + 3;
-      } while (*pbVar6 != 0);
-    }
-  }
-  return uVar5;
-}
+    const char *text;
+    const char *p;
+    unsigned int mask;
+    unsigned int shift;
+    unsigned int bits;
 
+    text = token->text;
+    if (text == 0 || *text == 0) {
+        return 0x8d1;
+    }
+    if (strcmp(text, lbl_821AC4B4) == 0) {
+        return 0xfff;
+    }
+    mask = 0;
+    shift = 0;
+    p = text;
+    do {
+        if (shift >= 12) {
+            goto invalid;
+        }
+        switch (*p) {
+        case 'x':
+        case 'r':
+            bits = 1 << shift;
+            break;
+        case '_':
+            bits = 7 << shift;
+            break;
+        case 'z':
+        case 'b':
+            bits = 3 << shift;
+            break;
+        case 'w':
+        case 'a':
+            bits = 4 << shift;
+            break;
+        case '0':
+            bits = 5 << shift;
+            break;
+        case '1':
+            bits = 6 << shift;
+            break;
+        case 'y':
+        case 'g':
+            bits = 2 << shift;
+            break;
+        default:
+            goto invalid;
+        }
+        mask |= bits;
+        p++;
+        shift += 3;
+    } while (*p != 0);
+    return mask;
+
+invalid:
+    fn_828FA8D8(parser->context, token, 0x7d3, "invalid mask '%s'", text);
+    parser->failed = 1;
+    return 0;
+}

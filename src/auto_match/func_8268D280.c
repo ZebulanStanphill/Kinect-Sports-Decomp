@@ -1,119 +1,57 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Matrix_8268D280 {
+    float m[2][3];
+} Matrix_8268D280;
 
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+typedef struct Rect_8268D280 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_8268D280;
 
-void fn_8268D280(float *param_1,float *param_2,float *param_3)
+typedef struct Point_8268D280 {
+    float x;
+    float y;
+} Point_8268D280;
 
+static __forceinline Point_8268D280 MakePoint(float x, float y)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  
-  fVar1 = param_3[1];
-  fVar2 = param_1[1];
-  fVar3 = *param_3;
-  fVar4 = param_3[2];
-  fVar5 = param_1[4];
-  fVar6 = *param_1;
-  fVar7 = param_1[3];
-  fVar8 = param_3[3];
-  fVar9 = param_1[2];
-  fVar10 = param_1[5];
-  fVar11 = fVar6 * fVar3 + fVar2 * fVar1 + fVar9;
-  *param_2 = fVar11;
-  fVar12 = fVar6 * fVar4 + fVar2 * fVar1 + fVar9;
-  param_2[2] = fVar11;
-  fVar13 = fVar5 * fVar8 + fVar7 * fVar4 + fVar10;
-  fVar14 = fVar7 * fVar3 + fVar5 * fVar1 + fVar10;
-  param_2[1] = fVar14;
-  param_2[3] = fVar14;
-  fVar15 = fVar7 * fVar4 + fVar5 * fVar1 + fVar10;
-  fVar1 = fVar2 * fVar8 + fVar6 * fVar3 + fVar9;
-  fVar9 = fVar2 * fVar8 + fVar6 * fVar4 + fVar9;
-  fVar10 = fVar5 * fVar8 + fVar7 * fVar3 + fVar10;
-  fVar2 = fVar12;
-  if (fVar11 < fVar12) {
-    fVar2 = fVar11;
-  }
-  *param_2 = fVar2;
-  fVar3 = fVar15;
-  if (fVar14 < fVar15) {
-    fVar3 = fVar14;
-  }
-  param_2[1] = fVar3;
-  if (fVar11 <= fVar12) {
-    fVar11 = fVar12;
-  }
-  param_2[2] = fVar11;
-  if (fVar15 < fVar14) {
-    fVar15 = fVar14;
-  }
-  param_2[3] = fVar15;
-  fVar4 = fVar9;
-  if (fVar2 < fVar9) {
-    fVar4 = fVar2;
-  }
-  *param_2 = fVar4;
-  fVar2 = fVar13;
-  if (fVar3 < fVar13) {
-    fVar2 = fVar3;
-  }
-  param_2[1] = fVar2;
-  if (fVar11 <= fVar9) {
-    fVar11 = fVar9;
-  }
-  param_2[2] = fVar11;
-  if (fVar15 <= fVar13) {
-    fVar15 = fVar13;
-  }
-  param_2[3] = fVar15;
-  if (fVar1 <= fVar4) {
-    fVar4 = fVar1;
-  }
-  *param_2 = fVar4;
-  if (fVar10 <= fVar2) {
-    fVar2 = fVar10;
-  }
-  param_2[1] = fVar2;
-  if (fVar11 <= fVar1) {
-    fVar11 = fVar1;
-  }
-  param_2[2] = fVar11;
-  if (fVar10 < fVar15) {
-    fVar10 = fVar15;
-  }
-  param_2[3] = fVar10;
-  return;
+    Point_8268D280 p;
+
+    p.x = x;
+    p.y = y;
+    return p;
+}
+
+static __forceinline Point_8268D280 Transform(const Matrix_8268D280 *m, Point_8268D280 p)
+{
+    Point_8268D280 result;
+
+    result.x = m->m[0][0] * p.x + (m->m[0][1] * p.y + m->m[0][2]);
+    result.y = m->m[1][0] * p.x + (m->m[1][1] * p.y + m->m[1][2]);
+    return result;
+}
+
+static __forceinline void ExpandToPoint(Rect_8268D280 *r, Point_8268D280 p)
+{
+    r->left = r->left < p.x ? r->left : p.x;
+    r->top = r->top < p.y ? r->top : p.y;
+    r->right = p.x < r->right ? r->right : p.x;
+    r->bottom = p.y < r->bottom ? r->bottom : p.y;
+}
+
+void fn_8268D280(const Matrix_8268D280 *m, Rect_8268D280 *out, const Rect_8268D280 *r)
+{
+    Point_8268D280 p0 = Transform(m, MakePoint(r->left, r->top));
+    Point_8268D280 p1 = Transform(m, MakePoint(r->right, r->top));
+    Point_8268D280 p2 = Transform(m, MakePoint(r->right, r->bottom));
+    Point_8268D280 p3 = Transform(m, MakePoint(r->left, r->bottom));
+
+    out->left = p0.x;
+    out->right = p0.x;
+    out->top = p0.y;
+    out->bottom = p0.y;
+    ExpandToPoint(out, p1);
+    ExpandToPoint(out, p2);
+    ExpandToPoint(out, p3);
 }

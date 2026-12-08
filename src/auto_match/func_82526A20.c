@@ -1,28 +1,24 @@
-#define true 1
+#include <stdint.h>
 
-
-__int64 fn_82526A20(unsigned char *param_1,int param_2)
-
+int fn_82526A20(unsigned char *a, unsigned char *b)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  
-  param_2 = param_2 - (int)param_1;
-  while( true ) {
-    uVar2 = (unsigned __int64)*param_1;
-    if (0x20 < uVar2) {
-      uVar2 = uVar2 & 0xdf;
-    }
-    uVar1 = (unsigned __int64)param_1[param_2];
-    if (0x20 < uVar1) {
-      uVar1 = uVar1 & 0xdf;
-    }
-    if (uVar2 != uVar1) break;
-    param_1 = param_1 + 1;
-    if (uVar2 == 0) {
-      return 0;
-    }
-  }
-  return uVar2 - uVar1;
-}
+    unsigned int c1;
+    unsigned int c2;
+    uintptr_t offset;
 
+    offset = (uintptr_t)b - (uintptr_t)a;
+    while (1) {
+        c1 = *a;
+        if (c1 > 0x20)
+            c1 = c1 & 0xdf;
+        c2 = *(const unsigned char *)(offset + (uintptr_t)a);
+        if (c2 > 0x20)
+            c2 = c2 & 0xdf;
+        if ((unsigned char)c1 != (unsigned char)c2)
+            break;
+        a++;
+        if ((unsigned char)c1 == 0)
+            return 0;
+    }
+    return (unsigned char)c1 - (unsigned char)c2;
+}

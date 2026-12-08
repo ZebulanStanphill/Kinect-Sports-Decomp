@@ -1,57 +1,53 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_825F8BB0 { int value; int key; } Item_825F8BB0;
+typedef struct Data_825F8BB0 {
+  int id;
+  int count;
+  int pad8;
+  float weight;
+  int zero;
+  int pad14;
+  int param;
+  Item_825F8BB0 items[1];
+} Data_825F8BB0;
+typedef struct Entry_825F8BB0 {
+  int pad0;
+  int pad4;
+  Data_825F8BB0 *data;
+  int rest[8];
+} Entry_825F8BB0;
+typedef struct Obj_825F8BB0 {
+  int pad0;
+  Entry_825F8BB0 entries[13];
+  int pad;
+} Obj_825F8BB0;
+extern void *fn_82522DF8(int size);
+extern int fn_825F8418(void *obj, int *key, float f, int flag);
+extern float lbl_821CA45C[];
+extern float lbl_821CC160;
 
-extern int fn_82522DF8();
-extern int fn_825F8418();
-
-/* WARNING: Inlined function: __savegprlr_28 */
-
-void fn_825F8BB0(int param_1,undefined4 *param_2,int param_3,undefined4 param_4)
-
+void fn_825F8BB0(int *obj, int *key, int value, int param)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int lVar4;
-  int *piVar5;
-  
-  iVar1 = (int)param_1;
-  if ((0 < *(int *)(iVar1 + 0x248)) &&
-     (lVar4 = (ulonglong)*(uint *)((*(int *)(iVar1 + 0x248) + 0x8b) * 4 + iVar1) * 0x2c + param_1,
-     lVar4 != -4)) {
-    piVar5 = (int *)((int)lVar4 + 0xc);
-    if (*piVar5 != 0) goto LAB_825f8c68;
+  float w;
+  int count = obj[0x92];
+  Entry_825F8BB0 *e;
+  Data_825F8BB0 **pd;
+  if (count > 0) {
+    e = (Entry_825F8BB0 *)((char *)obj + obj[count + 0x8b] * 0x2c + 4);
+    if (e != 0) {
+      pd = &e->data;
+      if (*pd != 0) goto have;
+    }
   }
-  iVar2 = fn_825F8418(0x3ff0000000000000,param_1,param_2,param_3,0);
-  iVar1 = iVar2 * 0x2c + iVar1;
-  puVar3 = (undefined4 *)fn_82522DF8(0x4c);
-  *(undefined4 **)(iVar1 + 0xc) = puVar3;
-  *puVar3 = 0xffffffff;
-  piVar5 = (int *)(iVar1 + 0xc);
-  *(undefined4 *)(*(int *)(iVar1 + 0xc) + 0x10) = 0;
-  *(undefined4 *)(*(int *)(iVar1 + 0xc) + 0x18) = param_4;
-  *(undefined4 *)(*(int *)(iVar1 + 0xc) + 0xc) = 0;
-LAB_825f8c68:
-  *(int *)(*(int *)(*piVar5 + 4) * 8 + *piVar5 + 0x1c) = (int)param_3;
-  *(undefined4 *)((*(int *)(*piVar5 + 4) + 4) * 8 + *piVar5) = *param_2;
-  *(int *)(*piVar5 + 4) = *(int *)(*piVar5 + 4) + 1;
-  return;
+  e = (Entry_825F8BB0 *)((char *)obj + fn_825F8418(obj, key, lbl_821CA45C[1], 0) * 0x2c + 4);
+  e->data = (Data_825F8BB0 *)fn_82522DF8(0x4c);
+  e->data->id = -1;
+  pd = &e->data;
+  e->data->zero = 0;
+  w = lbl_821CC160;
+  e->data->param = param;
+  e->data->weight = w;
+have:
+  (*pd)->items[(*pd)->count].value = value;
+  (*pd)->items[(*pd)->count].key = *key;
+  (*pd)->count++;
 }

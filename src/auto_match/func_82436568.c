@@ -1,20 +1,17 @@
-extern int fn_82250A18();
-extern unsigned int lbl_832975B0;
+typedef struct Inst { int pad0; unsigned char flag; } Inst;
+extern Inst *fn_82250A18(void);
+extern Inst *lbl_832975B0;
 
+typedef struct Sub { char pad[0x168]; int count; char pad2[0x1a0 - 0x16c]; int val; } Sub;
+typedef struct Obj { char pad[0x40]; Sub *sub; } Obj;
 
-void fn_82436568(int param_1,int param_2)
-
+void fn_82436568(Obj *o, int v)
 {
-  int iVar1;
-  
-  iVar1 = lbl_832975B0;
-  *(int *)(*(int *)(param_1 + 0x40) + 0x1a0) = param_2;
-  if (iVar1 == 0) {
-    iVar1 = fn_82250A18();
+  Inst *p = lbl_832975B0;
+  Inst *q;
+  o->sub->val = v;
+  q = p ? p : fn_82250A18();
+  if (q->flag && v != 0) {
+    o->sub->count--;
   }
-  if ((*(char *)(iVar1 + 4) != '\0') && (param_2 != 0)) {
-    *(int *)(*(int *)(param_1 + 0x40) + 0x168) = *(int *)(*(int *)(param_1 + 0x40) + 0x168) + -1;
-  }
-  return;
 }
-

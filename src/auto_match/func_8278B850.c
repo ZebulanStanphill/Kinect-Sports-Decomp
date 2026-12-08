@@ -1,20 +1,29 @@
-unsigned __int64 fn_8278B850(int param_1,int param_2)
+typedef struct N_8278B850 {
+    char pad0[8]; unsigned int f8; char pad1[0x10]; unsigned int f1c; char pad2[8];
+    unsigned char pad28 : 6; unsigned char x1 : 1; unsigned char x0 : 1;
+    char pad3;
+    unsigned short pad2a : 4; unsigned short fb : 1; unsigned short pad2b : 8; unsigned short fa : 1; unsigned short pad2c : 2;
+} N_8278B850;
+extern int fn_8268AE50(unsigned int, unsigned int);
 
+static int cmpName(N_8278B850 *a, N_8278B850 *b)
 {
-  int iVar1;
-  
-  if (((((*(unsigned short *)(param_1 + 0x2a) >> 2 & 1) != 0) &&
-       ((*(unsigned short *)(param_2 + 0x2a) >> 2 & 1) != 0)) &&
-      (iVar1 = thunk_FUN_82f65ac0(((unsigned __int64)*(unsigned int *)(param_1 + 8) & 0xfffffffc) + 8,
-                                  ((unsigned __int64)*(unsigned int *)(param_2 + 8) & 0xfffffffc) + 8), iVar1 == 0)
-      ) || ((((*(unsigned short *)(param_1 + 0x2a) >> 0xb & 1) != 0 &&
-             ((*(unsigned short *)(param_2 + 0x2a) >> 0xb & 1) != 0)) &&
-            (*(int *)(param_1 + 0x1c) == *(int *)(param_2 + 0x1c))))) {
-    if ((((*(unsigned char *)(param_1 + 0x28) ^ *(unsigned char *)(param_2 + 0x28)) & 1) == 0) &&
-       (((*(unsigned char *)(param_1 + 0x28) ^ *(unsigned char *)(param_2 + 0x28)) & 2) == 0)) {
-      return 1;
-    }
-  }
-  return 0;
+    unsigned int y = (b->f8 & ~3U) + 8;
+    unsigned int x = (a->f8 & ~3U) + 8;
+    return fn_8268AE50(x, y);
 }
-
+unsigned char fn_8278B850(N_8278B850 *a, N_8278B850 *b)
+{
+    int r;
+    if (((unsigned char)a->fa != 0 && (unsigned char)b->fa != 0 && cmpName(a, b) == 0) ||
+        ((unsigned char)a->fb != 0 && (unsigned char)b->fb != 0 && a->f1c == b->f1c)) {
+        if (a->x0 == b->x0 && a->x1 == b->x1) {
+            r = 1;
+        } else {
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}

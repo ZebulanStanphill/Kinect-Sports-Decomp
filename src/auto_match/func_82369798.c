@@ -1,102 +1,87 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_822B6A58();
-extern int fn_823696E8();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_8329EA20[];
-extern float ltcg_pool_0_0f;
+typedef struct Player_82369798 {
+    char pad0[0x50];
+    __vector4 position;  /* 0x50 */
+    char pad60[0xbd0 - 0x60];
+    __vector4 direction; /* 0xbd0 */
+} Player_82369798;
 
-void fn_82369798(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+extern const float lbl_8218E8E8;
+extern __vector4 lbl_8329EA20;
+extern __vector4 *fn_822B6A58(__vector4 *out, void *source, int index);
+extern __vector4 *fn_823696E8(__vector4 *out, void *source);
+
+static __forceinline __vector4 Replicate(const float *value)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r8, r9, r10, r11, r29, r30, r31;
-    __vector4 v0, v11, v12, v13, v77;
+    return __vspltw(__lvlx(value, 0), 0);
+}
 
-    r29 = r4;
-    r31 = r6;
-    r30 = r7;
-    if (((r3) == (0))) goto L_823698E8;
-    r11 = 80;
-    r10 = 3024;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (80)));
-    v13 = *(const __vector4 *)(((const char *)(r3) + (3024)));
-    *(__vector4 *)(r6) = v0;
-    *(__vector4 *)(r7) = v13;
-    if (((r5) == (1))) goto L_82369884;
-    if (((r5) == (2))) goto L_82369868;
-    if (((r5) == (3))) goto L_8236981C;
-    if (((r5) == (4))) goto L_82369814;
-    if (((r5) != (5))) goto L_823698E0;
-    r5 = 33;
-L_823697FC:
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    goto L_82369878;
-L_82369814:
-    r5 = 32;
-    goto L_823697FC;
-L_8236981C:
-    r5 = 13;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r5 = 12;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = ((unsigned int)stack) + (96);
-    r9 = (unsigned int)&lbl_8218E8E8;
-    v13 = *(const __vector4 *)(r11);
-    v0 = *(const __vector4 *)(r10);
-    v13 = __vsubfp(v13, v0);
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vspltw(v12, 0x0);
-    v0 = __vmaddfp(v13, v12, v0);
-    goto L_82369878;
-L_82369868:
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_823696E8(r3, r4, r5);
-    v0 = *(const __vector4 *)(r3);
-L_82369878:
-    *(__vector4 *)(r30) = v77;
-    *(__vector4 *)(r31) = v0;
-    goto L_823698E0;
-L_82369884:
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_823696E8(r3, r4, r5);
-    r11 = 4;
-    r10 = (unsigned int)&lbl_8329EA20;
-    r9 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_8329EA20;
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v13 = __lvlx((const void *)(r31), (int)(4));
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v11 = __lvlx((const void *)(r30), (int)(4));
-    v13 = __vspltw(v13, 0x0);
-    v0 = *(const __vector4 *)(r9);
-    v12 = *(const __vector4 *)(r10);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r31) = v12;
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    v13 = v0;
-    v12 = v0;
-    v13 = __vrlimi(v13, v11, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(r30) = v13;
-L_823698E0:
-    r3 = 1;
-    goto L_823698F4;
-L_823698E8:
-    *(__vector4 *)(r31) = v77;
-    r3 = 0;
-    *(__vector4 *)(r30) = v77;
-L_823698F4:
-    return;
+static __forceinline __vector4 Set(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+int fn_82369798(Player_82369798 *player, void *source, int mode, __vector4 *position, __vector4 *direction)
+{
+    __vector4 near;
+    __vector4 far;
+    __vector4 root;
+    __vector4 mask;
+    __vector4 height;
+    __vector4 half;
+    __vector4 heading;
+    __vector4 start;
+    __vector4 facing;
+
+    if (player != 0) {
+        start = player->position;
+        facing = player->direction;
+        *position = start;
+        *direction = facing;
+        switch (mode) {
+        case 1:
+            fn_823696E8(&far, source);
+            height = Replicate(&position->vector4_f32[1]);
+            heading = Set(0.0f, direction->vector4_f32[1], 0.0f, 0.0f);
+            mask = lbl_8329EA20;
+            *position = __vsel(far, height, mask);
+            *direction = heading;
+            break;
+        case 2:
+            root = *fn_823696E8(&root, source);
+            *direction = __VMXGetReg(77);
+            *position = root;
+            break;
+        case 3:
+            fn_822B6A58(&far, source, 13);
+            fn_822B6A58(&near, source, 12);
+            half = Replicate(&lbl_8218E8E8);
+            near = __vsubfp(near, far);
+            *direction = __VMXGetReg(77);
+            *position = __vmaddfp(near, half, far);
+            break;
+        case 5:
+            fn_822B6A58(&near, source, 33);
+            *direction = __VMXGetReg(77);
+            *position = near;
+            break;
+        case 4:
+            fn_822B6A58(&near, source, 32);
+            *direction = __VMXGetReg(77);
+            *position = near;
+            break;
+        }
+        return 1;
+    }
+    *position = __VMXGetReg(77);
+    *direction = __VMXGetReg(77);
+    return 0;
 }

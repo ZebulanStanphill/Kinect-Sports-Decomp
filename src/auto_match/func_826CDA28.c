@@ -1,55 +1,43 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_826CDA28 {
+    struct Node_826CDA28 *next;
+    struct Node_826CDA28 **prev;
+    int unk8;
+    int key;
+} Node_826CDA28;
 
-extern int fn_826C8E20();
-extern int fn_826CBCB0();
-extern void fn_826CD7D0();
+typedef struct Table_826CDA28 {
+    int unk0;
+    int count;
+} Table_826CDA28;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Obj_826CDA28 {
+    char pad0[0x14];
+    Table_826CDA28 table;
+    char pad1c[8];
+    Node_826CDA28 *head;
+} Obj_826CDA28;
 
-undefined4 * fn_826CDA28(int param_1,undefined4 param_2)
+extern Node_826CDA28 *fn_826CBCB0(Obj_826CDA28 *self);
+extern int fn_826C8E20(Table_826CDA28 *table, int start, int count, int *key, void *compare);
+extern void fn_826CD7D0(Table_826CDA28 *table, int index, Node_826CDA28 **node);
+extern void fn_826C5190(void);
 
+Node_826CDA28 *fn_826CDA28(Obj_826CDA28 *self, int key)
 {
-  unsigned int stack0x0000001c = 0;
-
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  uint uVar3;
-  undefined4 *apuStack_30 [2];
-  
-  puVar2 = (undefined4 *)fn_826CBCB0();
-  if (puVar2 == (undefined4 *)0x0) {
-    puVar2 = (undefined4 *)0x0;
-  }
-  else {
-    uVar1 = *(undefined4 *)(param_1 + 0x24);
-    puVar2[1] = param_1 + 0x24;
-    *puVar2 = uVar1;
-    *(undefined4 **)(*(int *)(param_1 + 0x24) + 4) = puVar2;
-    *(undefined4 **)(param_1 + 0x24) = puVar2;
-    puVar2[3] = param_2;
-    apuStack_30[0] = puVar2;
-    uVar3 = fn_826C8E20((void *)(param_1 + 0x14),0,*(int *)(param_1 + 0x18),&param_2,
-                        -0x7d93ae70);
-    fn_826CD7D0((void *)(param_1 + 0x14),uVar3,apuStack_30);
-  }
-  return puVar2;
+    int value = key;
+    Node_826CDA28 *node = fn_826CBCB0(self);
+    Node_826CDA28 *added = node;
+    if (node != 0) {
+        Node_826CDA28 *head = self->head;
+        int index;
+        node->prev = &self->head;
+        node->next = head;
+        self->head->prev = &node->next;
+        self->head = node;
+        node->key = value;
+        index = fn_826C8E20(&self->table, 0, self->table.count, &key, fn_826C5190);
+        fn_826CD7D0(&self->table, index, &added);
+        return node;
+    }
+    return 0;
 }

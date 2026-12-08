@@ -1,80 +1,99 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_822ABA88();
-extern int fn_822CFA38();
-extern int fn_823737B8();
-extern int fn_82375CA8();
-extern int fn_823814C0();
-extern int fn_82381548();
-extern int fn_823815D0();
-extern int fn_82381B20();
-extern unsigned int lbl_831CB188;
+typedef struct Info_82381948 {
+    int f0;
+    int f4;
+    int f8;
+    int fC;
+} Info_82381948;
 
+typedef struct Entry_82381948 {
+    void **items;
+    int pad4[3];
+    int index;
+} Entry_82381948;
 
-unsigned __int64
-fn_82381948(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
+typedef struct List_82381948 {
+    Entry_82381948 **entries;
+} List_82381948;
 
+typedef struct Ctx_82381948 {
+    int pad0[2];
+    List_82381948 *list;
+} Ctx_82381948;
+
+typedef struct Self_82381948 {
+    int pad0;
+    Ctx_82381948 *ctx;
+} Self_82381948;
+
+typedef struct Found_82381948 {
+    char pad0[0x28];
+    int value;
+} Found_82381948;
+
+typedef struct Item_82381948 {
+    char pad0[0x2c];
+    int id;
+} Item_82381948;
+
+extern Info_82381948 lbl_831CB180[];
+extern int fn_823814C0(Self_82381948 *self, int slot);
+extern Found_82381948 *fn_823737B8(Ctx_82381948 *ctx);
+extern int fn_82381B20(Self_82381948 *self, int slot, int arg);
+extern int fn_82381548(Self_82381948 *self, int slot);
+extern Item_82381948 *fn_822ABA88(void *item, int value);
+extern int fn_82375CA8(Ctx_82381948 *ctx, int id, int flag);
+extern int fn_822CFA38(Item_82381948 *item, int kind);
+extern void fn_823815D0(Self_82381948 *self, int slot, int value, int state);
+
+int fn_82381948(Self_82381948 *self, int slot, int other, int arg, int flag)
 {
-  int *piVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar4;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  
-  iVar5 = fn_823814C0(param_1,param_3);
-  iVar5 = *(int *)(&lbl_831CB188 + iVar5 * 0x10);
-  iVar6 = fn_823814C0(param_1,param_2);
-  if (iVar6 == 3) {
-    return 0;
-  }
-  iVar8 = *(int *)(param_1 + 4);
-  iVar7 = fn_823737B8(iVar8);
-  if ((iVar6 == 0xf) || (bVar2 = false, iVar6 == 0x10)) {
-    bVar2 = true;
-  }
-  if ((iVar7 == 0) || (bVar2)) {
-    uVar9 = fn_82381B20(param_1,param_2,param_4);
-    bVar3 = false;
-    if ((bVar2) && (uVar4 = fn_82381548(param_1,param_2), (int)uVar9 != (int)uVar4)) {
-      piVar1 = *(int **)(**(int **)(iVar8 + 8) + (int)((param_2 & 0xffffffff) << 2));
-      iVar6 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),uVar4);
-      iVar6 = fn_82375CA8(iVar8,*(unsigned int *)(iVar6 + 0x2c),1);
-      if (iVar6 != 0) {
-        bVar3 = true;
-        uVar9 = uVar4;
-      }
-    }
-    piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 4) + 8) + (int)((param_2 & 0xffffffff) << 2));
-    iVar6 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),uVar9);
-    if ((param_5 == 0) || (iVar8 = fn_822CFA38(iVar6,0xb), iVar8 == 0)) {
-      if (bVar3) {
-        fn_82375CA8(*(unsigned int *)(param_1 + 4),*(unsigned int *)(iVar6 + 0x2c),1);
-      }
-      if (!bVar2) {
-        return 0;
-      }
-      fn_823815D0(param_1,param_2,0xffffffffffffffff,3);
-      return 0;
-    }
-    uVar10 = 0xe;
-    if (iVar5 == 0) {
-      uVar10 = 0xd;
-    }
-  }
-  else {
-    if (iVar5 == 0) {
-      return 1;
-    }
-    uVar9 = (unsigned __int64)*(unsigned int *)(iVar7 + 0x28);
-    uVar10 = 0xe;
-  }
-  fn_823815D0(param_1,param_2,uVar9,uVar10);
-  return 1;
-}
+    int info = lbl_831CB180[fn_823814C0(self, other)].f8;
+    int kind = fn_823814C0(self, slot);
+    Ctx_82381948 *ctx;
+    Found_82381948 *found;
+    Entry_82381948 *e;
+    Item_82381948 *item;
+    int special;
+    int changed;
+    int value;
 
+    if (kind == 3)
+        return 0;
+    ctx = self->ctx;
+    found = fn_823737B8(ctx);
+    if (kind == 0xf || kind == 0x10)
+        special = 1;
+    else
+        special = 0;
+    if (found != 0 && !special) {
+        if (info != 0)
+            fn_823815D0(self, slot, found->value, 0xe);
+        return 1;
+    }
+    value = fn_82381B20(self, slot, arg);
+    changed = 0;
+    if (special) {
+        int alt = fn_82381548(self, slot);
+        if (value != alt) {
+            e = ctx->list->entries[slot];
+            if (fn_82375CA8(ctx, fn_822ABA88(e->items[e->index], alt)->id, 1) != 0) {
+                value = alt;
+                changed = 1;
+            }
+        }
+    }
+    e = self->ctx->list->entries[slot];
+    item = fn_822ABA88(e->items[e->index], value);
+    if (flag != 0 && fn_822CFA38(item, 0xb) != 0) {
+        if (info != 0)
+            fn_823815D0(self, slot, value, 0xe);
+        else
+            fn_823815D0(self, slot, value, 0xd);
+        return 1;
+    }
+    if (changed)
+        fn_82375CA8(self->ctx, item->id, 1);
+    if (special)
+        fn_823815D0(self, slot, -1, 3);
+    return 0;
+}

@@ -1,28 +1,30 @@
-extern int fn_82BE19A0();
-extern int fn_82BE5240();
-extern int fn_82BEA1F8();
-extern int fn_82BEA230();
-extern int fn_82F6D460();
-extern unsigned int lbl_8322B1DC;
+typedef struct Entry_82BE7850 {
+    unsigned int address;
+    int f4;
+    void *server;
+} Entry_82BE7850;
 
+extern void *lbl_8322B1DC;
+extern char lbl_8322B1EC[];
+extern Entry_82BE7850 lbl_83175248[16];
+extern const char lbl_82196582[];
+extern void fn_82BEA1F8(void *lock, const char *where);
+extern void fn_82BEA230(void *lock, const char *where);
+extern unsigned int fn_82F6D460(const char *s, int max);
+extern void *fn_82BE19A0(const char *s);
+extern void fn_82BE5240(void *mgr, int code, const char *text);
 
-void fn_82BE7850(unsigned int param_1,unsigned int param_2,unsigned __int64 param_3)
-
+void fn_82BE7850(unsigned int index, unsigned int address, const char *name)
 {
-  int iVar1;
-  
-  if ((lbl_8322B1DC != 0) && (param_1 < 0x10)) {
-    fn_82BEA1F8(0xffffffff8322b1ec,0xffffffff820e99e8);
-    *(unsigned int *)(param_1 * 0xc + -0x7ce8adb8) = param_2;
-    if (((param_3 & 0xffffffff) != 0) && (iVar1 = fn_82F6D460(param_3,0x100), iVar1 != 0)) {
-      iVar1 = fn_82BE19A0(param_3);
-      *(int *)(param_1 * 0xc + -0x7ce8adb0) = iVar1;
-      if (iVar1 == 0) {
-        fn_82BE5240(lbl_8322B1DC,0x65,0xffffffff82196582);
-      }
+    if (lbl_8322B1DC != 0 && index <= 15) {
+        fn_82BEA1F8(lbl_8322B1EC, "CNetworkManager::SetServerAddress");
+        lbl_83175248[index].address = address;
+        if (name != 0 && fn_82F6D460(name, 0x100) != 0) {
+            lbl_83175248[index].server = fn_82BE19A0(name);
+            if (lbl_83175248[index].server == 0) {
+                fn_82BE5240(lbl_8322B1DC, 0x65, lbl_82196582);
+            }
+        }
+        fn_82BEA230(lbl_8322B1EC, "CNetworkManager::SetServerAddress");
     }
-    fn_82BEA230(0xffffffff8322b1ec,0xffffffff820e99e8);
-  }
-  return;
 }
-

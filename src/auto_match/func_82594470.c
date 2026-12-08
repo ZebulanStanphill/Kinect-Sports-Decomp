@@ -1,67 +1,68 @@
-typedef unsigned char bool;
-#define NAN(x) ((x) != (x))
-extern int fn_825C2EB8();
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821954EC;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Wave_82594470 {
+    float weight; /* 0x00 */
+    float offset; /* 0x04 */
+    float phase;  /* 0x08 */
+    float scale;  /* 0x0c */
+    float pad10;  /* 0x10 */
+} Wave_82594470;
 
+typedef struct Track_82594470 {
+    float keys[20];
+    char pad50[8];
+    float turnRate; /* 0x58 */
+    char pad5C[0x68 - 0x5c];
+    float driftRate; /* 0x68 */
+} Track_82594470;
 
-bool fn_82594470(double param_1,__int64 param_2)
+typedef struct Animation_82594470 {
+    float duration;           /* 0x00 */
+    Track_82594470 tracks[2]; /* 0x04 */
+} Animation_82594470;
 
+typedef struct Owner_82594470 {
+    Wave_82594470 waves[2];        /* 0x00 */
+    Animation_82594470 *animation; /* 0x28 */
+    float time;                    /* 0x2c */
+} Owner_82594470;
+
+extern float fn_825C2EB8(float t, const float *keys);
+
+static __forceinline float Clamp01(float value)
 {
-  float fVar1;
-  float *pfVar2;
-  float *pfVar3;
-  __int64 lVar4;
-  int iVar5;
-  unsigned int uVar6;
-  double dVar7;
-  double dVar8;
-  double extraout_f1;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  
-  iVar5 = 0;
-  uVar6 = 0;
-  dVar9 = (double)lbl_821954EC;
-  lVar4 = param_2 + 4;
-  dVar10 = (double)lbl_821CA460;
-  dVar11 = (double)ltcg_pool_0_0f;
-  do {
-    pfVar2 = *(float **)((int)param_2 + 0x28);
-    fVar1 = *(float *)((int)param_2 + 0x2c);
-    if (*pfVar2 <= fVar1) {
-      iVar5 = iVar5 + 1;
-    }
-    else {
-      pfVar3 = pfVar2 + 1;
-      if ((uVar6 & 0xffff) != 0) {
-        pfVar3 = pfVar2 + 0x1c;
-      }
-      param_2 = fn_825C2EB8((double)(fVar1 / *pfVar2),param_2,pfVar3);
-      dVar7 = extraout_f1;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((extraout_f1 < dVar11) << 2) |
-                    (unsigned int)(NAN(extraout_f1) || NAN(dVar11)) << 2)) < 0.0) {
-        dVar7 = dVar11;
-      }
-      dVar8 = dVar10;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)(((double)(float)(dVar7 - dVar10) < dVar11) << 2) |
-                    (unsigned int)(NAN((double)(float)(dVar7 - dVar10)) || NAN(dVar11)) << 2)) < 0.0) {
-        dVar8 = dVar7;
-      }
-      pfVar3 = (float *)lVar4;
-      pfVar3[-1] = (float)dVar8;
-      pfVar3[1] = (float)((double)(float)((double)pfVar2[(uVar6 & 0xffff) * 0x1b + 0x17] * dVar9) *
-                          param_1 + (double)pfVar3[1]);
-      *pfVar3 = (float)((double)pfVar2[(uVar6 & 0xffff) * 0x1b + 0x1b] * param_1 + (double)*pfVar3);
-    }
-    uVar6 = uVar6 + 1;
-    lVar4 = lVar4 + 0x14;
-  } while ((int)uVar6 < 2);
-  return iVar5 == 2;
+    value = value >= 0.0f ? value : 0.0f;
+    return value - 1.0f >= 0.0f ? 1.0f : value;
 }
 
+static __forceinline void UpdateWave(Wave_82594470 *wave, Animation_82594470 *animation, unsigned int index,
+                                     float time, float dt)
+{
+    float t = time / animation->duration;
+    const float *keys = animation->tracks[0].keys;
+    Track_82594470 *track;
+    unsigned short i = (unsigned short)index;
+
+    if (i != 0)
+        keys = animation->tracks[1].keys;
+    wave->weight = Clamp01(fn_825C2EB8(t, keys));
+    track = &animation->tracks[i];
+    wave->phase += (track->turnRate * 0.017453292f) * dt;
+    wave->offset += track->driftRate * dt;
+}
+
+int fn_82594470(Owner_82594470 *self, float dt)
+{
+    int finished;
+    int i;
+    Animation_82594470 *animation;
+
+    finished = 0;
+    for (i = 0; i < 2; i++) {
+        animation = self->animation;
+        if (self->time < animation->duration) {
+            UpdateWave(&self->waves[i], animation, i, self->time, dt);
+        } else {
+            finished++;
+        }
+    }
+    return finished == 2;
+}

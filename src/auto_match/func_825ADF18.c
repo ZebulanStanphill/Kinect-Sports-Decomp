@@ -1,53 +1,77 @@
-extern int fn_825AD738();
-extern int fn_825AE310();
-extern int fn_8265CA20();
-extern int fn_82830D60();
+typedef struct Node_825ADF18 {
+    struct Node_825ADF18 *left;   /* 0x00 */
+    struct Node_825ADF18 *parent; /* 0x04 */
+    struct Node_825ADF18 *right;  /* 0x08 */
+    unsigned int key;             /* 0x0c */
+    int alloc;                    /* 0x10 inner tree allocator */
+    void **head;                  /* 0x14 inner tree head */
+    int size;                     /* 0x18 */
+    int pad;                      /* 0x1c */
+    unsigned char color;          /* 0x20 */
+    unsigned char isnil;          /* 0x21 */
+} Node_825ADF18;
 
+typedef struct Tree_825ADF18 {
+    int alloc;
+    Node_825ADF18 *head;
+    int size;
+} Tree_825ADF18;
 
-unsigned int * fn_825ADF18(unsigned int *param_1,int param_2,int param_3)
+typedef struct Result_825ADF18 {
+    Node_825ADF18 *it;
+    unsigned char ok;
+} Result_825ADF18;
 
+extern Node_825ADF18 **fn_825AE310(Node_825ADF18 **res, Tree_825ADF18 *tree,
+                                   unsigned char addleft, Node_825ADF18 *where,
+                                   Node_825ADF18 *node);
+extern void fn_82830D60(Node_825ADF18 **it);
+extern void fn_825AD738(void *res, void *tree, void *first, void *last);
+extern void fn_8265CA20(void *p);
+
+Result_825ADF18 *fn_825ADF18(Result_825ADF18 *ret, Tree_825ADF18 *tree,
+                             Node_825ADF18 *node)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned char bVar3;
-  unsigned int *apuStack_50 [20];
-  
-  puVar2 = *(unsigned int **)(param_2 + 4);
-  bVar3 = 1;
-  if (*(char *)((int)puVar2[1] + 0x21) == '\0') {
-    puVar1 = (unsigned int *)puVar2[1];
-    do {
-      puVar2 = puVar1;
-      bVar3 = -(*(unsigned int *)(param_3 + 0xc) < (unsigned int)puVar2[3]) & 1;
-      if (bVar3 == 0) {
-        puVar1 = (unsigned int *)puVar2[2];
-      }
-      else {
-        puVar1 = (unsigned int *)*puVar2;
-      }
-    } while (*(char *)((int)puVar1 + 0x21) == '\0');
-  }
-  apuStack_50[0] = puVar2;
-  if (bVar3 != 0) {
-    if (puVar2 == (unsigned int *)**(unsigned int **)(param_2 + 4)) {
-      bVar3 = 1;
-      goto LAB_825adfa8;
-    }
-    fn_82830D60(apuStack_50);
-  }
-  puVar1 = apuStack_50[0];
-  if (*(unsigned int *)(param_3 + 0xc) <= (unsigned int)apuStack_50[0][3]) {
-    fn_825AD738(apuStack_50,param_3 + 0x10,**(unsigned int **)(param_3 + 0x14));
-    fn_8265CA20(*(unsigned int *)(param_3 + 0x14));
-    fn_8265CA20(param_3);
-    *param_1 = puVar1;
-    *(unsigned char *)(param_1 + 1) = 0;
-    return param_1;
-  }
-LAB_825adfa8:
-  puVar2 = (unsigned int *)fn_825AE310(apuStack_50,param_2,bVar3,puVar2,param_3);
-  *(unsigned char *)(param_1 + 1) = 1;
-  *param_1 = *puVar2;
-  return param_1;
-}
+    Node_825ADF18 *trynode;
+    Node_825ADF18 *wherenode;
+    Node_825ADF18 *where;
+    Node_825ADF18 *w;
+    Node_825ADF18 **res;
+    unsigned char addleft;
 
+    wherenode = tree->head;
+    addleft = 1;
+    trynode = wherenode->parent;
+    while (trynode->isnil == 0) {
+        wherenode = trynode;
+        addleft = node->key < trynode->key;
+        trynode = addleft ? trynode->left : trynode->right;
+    }
+
+    where = wherenode;
+    w = wherenode;
+    if (addleft) {
+        if (wherenode == (*(Node_825ADF18 ***)&tree->head)[0]) {
+            res = fn_825AE310(&where, tree, 1, wherenode, node);
+            ret->ok = 1;
+            ret->it = *res;
+            return ret;
+        }
+        fn_82830D60(&where);
+        w = where;
+    }
+
+    if (w->key < node->key) {
+        res = fn_825AE310(&where, tree, addleft, wherenode, node);
+        ret->ok = 1;
+        ret->it = *res;
+        return ret;
+    }
+
+    fn_825AD738(&where, &node->alloc, *node->head, node->head);
+    fn_8265CA20(node->head);
+    fn_8265CA20(node);
+    ret->it = w;
+    ret->ok = 0;
+    return ret;
+}

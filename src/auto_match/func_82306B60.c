@@ -1,86 +1,101 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82250A18();
-extern int fn_822B6908();
-extern int fn_822C40E8();
-extern int fn_82306C88();
-extern int fn_82306E90();
-extern unsigned int lbl_832975B0[];
+typedef struct Vec4_82306B60 {
+    __vector4 v;
+} Vec4_82306B60;
 
-__vector4 fn_82306B60(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Vector_82306B60 {
+    int *begin; /* 0x0 */
+    int *end;   /* 0x4 */
+} Vector_82306B60;
+
+typedef struct Lists_82306B60 {
+    Vector_82306B60 *first;  /* 0x0 */
+    Vector_82306B60 *second; /* 0x4 */
+} Lists_82306B60;
+
+typedef struct Lock_82306B60 {
+    int enabled; /* 0x00 */
+    char pad04[0x1c];
+    __vector4 point; /* 0x20 */
+    char pad30[0x10];
+    int valid; /* 0x40 */
+} Lock_82306B60;
+
+typedef struct World_82306B60 {
+    char pad0[0x20];
+    Lists_82306B60 *lists; /* 0x20 */
+    char pad24[0x9a0 - 0x24];
+    Lock_82306B60 lock; /* 0x9a0 */
+} World_82306B60;
+
+typedef struct Self_82306B60 {
+    char pad0[0x10];
+    World_82306B60 *world; /* 0x10 */
+} Self_82306B60;
+
+typedef struct Player_82306B60 {
+    char pad0[0x120];
+    int locking; /* 0x120 */
+} Player_82306B60;
+
+typedef struct Target_82306B60 {
+    __vector4 position; /* 0x00 */
+    __vector4 aim;      /* 0x10 */
+    int locked;         /* 0x20 */
+} Target_82306B60;
+
+typedef struct Settings_82306B60 {
+    int pad0;
+    unsigned char enabled; /* 0x4 */
+} Settings_82306B60;
+
+extern Settings_82306B60 *lbl_832975B0;
+extern Settings_82306B60 *fn_82250A18(void);
+extern Vec4_82306B60 fn_822B6908(Player_82306B60 *player);
+extern Vec4_82306B60 fn_822C40E8(Player_82306B60 *player, World_82306B60 *world, int flags,
+                                 __vector4 position);
+extern int fn_82306C88(Self_82306B60 *self, Player_82306B60 *player, Target_82306B60 *out);
+extern int fn_82306E90(Self_82306B60 *self, Player_82306B60 *player, Target_82306B60 *out);
+
+static __forceinline Settings_82306B60 *GetSettings(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1;
+    if (lbl_832975B0 == 0) {
+        return fn_82250A18();
+    }
+    return lbl_832975B0;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r30 = r3;
-    r29 = r4;
-    r31 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r10 = r9 - r10;
-    r10 = (unsigned int)((int)r10 >> 2);
-    if (((r10) == (0))) goto L_82306C6C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = r10 - r11;
-    r11 = (unsigned int)((int)r11 >> 2);
-    if (((r11) == (0))) goto L_82306C6C;
-    r11 = (unsigned int)&lbl_832975B0;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_832975B0)));
-    if (((r3) != (0))) goto L_82306BC4;
-    r3 = (unsigned int)fn_82250A18(r3);
-L_82306BC4:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (4))));
-    r4 = r29;
-    if (((r11) == (0))) goto L_82306C5C;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822B6908(r3);
-    r11 = 0;
-    v0 = *(const __vector4 *)(r3);
-    *(__vector4 *)(r31) = v0;
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (288))));
-    if (((r11) == (0))) goto L_82306C2C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r11 = r11 + (2464);
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r10) == (0))) goto L_82306C2C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    if (((r10) == (0))) goto L_82306C2C;
-    r10 = 32;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    r11 = 1;
-    *(__vector4 *)(r31) = v0;
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-L_82306C2C:
-    r6 = 1;
-    v1 = *(const __vector4 *)(r31);
-    r4 = r29;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_822C40E8(r3, r4, r5);
-    r11 = r3;
-    r10 = 16;
-    r3 = 1;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r31) + (16))) = v0;
-    goto L_82306C7C;
-L_82306C5C:
-    r5 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_82306C88(r3, r4, r5);
-    goto L_82306C7C;
-L_82306C6C:
-    r5 = r31;
-    r4 = r29;
-    r3 = r30;
-    r3 = (unsigned int)fn_82306E90(r3, r4, r5);
-L_82306C7C:
-    return v1;
+static __forceinline unsigned int Count(Vector_82306B60 *v)
+{
+    return v->end - v->begin;
+}
+
+int fn_82306B60(Self_82306B60 *self, Player_82306B60 *player, Target_82306B60 *out)
+{
+    Lists_82306B60 *lists;
+    Settings_82306B60 *settings;
+    Lock_82306B60 *lock;
+
+    lists = self->world->lists;
+    if (Count(lists->first) == 0 || Count(lists->second) == 0) {
+        return fn_82306E90(self, player, out);
+    }
+    settings = GetSettings();
+    if (settings->enabled != 0) {
+        out->position = fn_822B6908(player).v;
+        out->locked = 0;
+        if (player->locking != 0) {
+            lock = &self->world->lock;
+            if (lock->enabled != 0 && lock->valid != 0) {
+                out->position = lock->point;
+                out->locked = 1;
+            }
+        }
+        out->aim = fn_822C40E8(player, self->world, 1, out->position).v;
+        return 1;
+    }
+    return fn_82306C88(self, player, out);
 }

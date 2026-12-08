@@ -1,85 +1,108 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Runs the pose modifiers whose mask matches over one pose of a double-buffered pose set: the input set is copied
+   into both buffers, each modifier that reports a change flips the buffers, and the buffer holding the final
+   result becomes the current one and is returned. With no modifiers (or when disabled) the input is returned. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82A1DDC0();
-extern int fn_82F5BB80();
-extern int fn_82F5C290();
-extern int loadVectorLeftIndexed128();
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Pose_82F5C708 {
+    char data[0x1c0];
+} Pose_82F5C708;
 
-int fn_82F5C708(double param_1,int param_2,int param_3,int param_4,undefined8 param_5,uint param_6)
+typedef struct PoseSet_82F5C708 {
+    char header[0x30];
+    Pose_82F5C708 poses[6];     /* 0x30 */
+} PoseSet_82F5C708;
 
+typedef struct Blender_82F5C708 {
+    char data[0x3f0];
+} Blender_82F5C708;
+
+typedef struct Context_82F5C708 {
+    Blender_82F5C708 *blender;  /* 0x0 */
+    void *weights;              /* 0x4 */
+    PoseSet_82F5C708 *input;    /* 0x8 */
+} Context_82F5C708;
+
+typedef struct Modifier_82F5C708 Modifier_82F5C708;
+
+typedef struct ModifierVtbl_82F5C708 {
+    void *slot0[4];
+    int (*Apply)(Modifier_82F5C708 *self, Context_82F5C708 *context, Pose_82F5C708 *src, Pose_82F5C708 *dst,
+                 float t);  /* 0x10 */
+} ModifierVtbl_82F5C708;
+
+struct Modifier_82F5C708 {
+    ModifierVtbl_82F5C708 *vt;
+};
+
+typedef struct Entry_82F5C708 {
+    unsigned int mask;
+    Modifier_82F5C708 *modifier;
+} Entry_82F5C708;
+
+typedef struct Self_82F5C708 {
+    PoseSet_82F5C708 buffers[2];        /* 0x0000 */
+    PoseSet_82F5C708 *current;          /* 0x1560 */
+    Entry_82F5C708 *entriesBegin;       /* 0x1564 */
+    Entry_82F5C708 *entriesEnd;         /* 0x1568 */
+    char pad156c[0x14];
+    Blender_82F5C708 blender;           /* 0x1580 */
+    char weights[0xc];                  /* 0x1970 */
+    int enabled;                        /* 0x197c */
+} Self_82F5C708;
+
+void fn_82F5BB80(Blender_82F5C708 *blender, Pose_82F5C708 *pose);
+void fn_82F5C290(Blender_82F5C708 *blender, __vector4 t);
+void *fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+
+static __forceinline __vector4 Replicate(float value)
 {
-  unsigned int stack0x00000000 = 0;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-  int *piVar1;
-  undefined8 in_r0;
-  int iVar2;
-  uint *puVar3;
-  int iVar4;
-  int iVar5;
-  longlong lVar6;
-  uint uVar7;
-  int iVar8;
-  float fStack0000002c;
-  
-  fStack0000002c = (float)param_1;
-  iVar4 = *(int *)(param_2 + 0x1568) - *(int *)(param_2 + 0x1564) >> 3;
-  lVar6 = (longlong)iVar4;
-  if ((lVar6 == 0) || (*(int *)(param_2 + 0x197c) == 0)) {
-    *(undefined4 *)(param_2 + 0x1560) = 0;
-  }
-  else {
-    fn_82F5BB80(param_2 + 0x1580,param_4 * 0x1c0 + param_3 + 0x30);
-    loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) + 0x2c);
-    fn_82F5C290();
-    uVar7 = 0;
-    iVar8 = param_2 + 0xab0;
-    fn_82A1DDC0(param_2,param_3,0xab0);
-    fn_82A1DDC0(iVar8,param_2,0xab0);
-    param_3 = param_2;
-    if (iVar4 != 0) {
-      iVar4 = 0;
-      do {
-        puVar3 = (uint *)(iVar4 + *(int *)(param_2 + 0x1564));
-        if ((param_6 & *puVar3) != 0) {
-          piVar1 = (int *)puVar3[1];
-          iVar5 = param_4 * 0x1c0 + 0x30;
-          iVar2 = (**(code **)(*piVar1 + 0x10))
-                            (param_1,piVar1,ZEXT48(&stack0x00000000) - 0x70,iVar5 + param_3,
-                             iVar5 + iVar8);
-          if (iVar2 != 0) {
-            uVar7 = uVar7 - 1 & 1;
-            param_3 = uVar7 * 0xab0 + param_2;
-            iVar8 = (uVar7 - 1 & 1) * 0xab0 + param_2;
-            fn_82A1DDC0(iVar8,param_3,0xab0);
-            fn_82F5BB80(param_2 + 0x1580,iVar5 + param_3);
-          }
-        }
-        lVar6 = lVar6 + -1;
-        iVar4 = iVar4 + 8;
-      } while (lVar6 != 0);
+PoseSet_82F5C708 *fn_82F5C708(Self_82F5C708 *self, PoseSet_82F5C708 *input, int index, float t, unsigned int mask)
+{
+    unsigned int count = self->entriesEnd - self->entriesBegin;
+    Blender_82F5C708 *blender;
+    Context_82F5C708 context;
+    PoseSet_82F5C708 *src;
+    PoseSet_82F5C708 *dst;
+    unsigned int cur;
+    unsigned int i;
+
+    if (count == 0 || self->enabled == 0) {
+        self->current = 0;
+        return input;
     }
-    *(int *)(param_2 + 0x1560) = param_3;
-  }
-  return param_3;
+    blender = &self->blender;
+    fn_82F5BB80(blender, &input->poses[index]);
+    fn_82F5C290(blender, Replicate(t));
+    context.blender = blender;
+    context.weights = self->weights;
+    context.input = input;
+    cur = 0;
+    src = &self->buffers[0];
+    dst = &self->buffers[1];
+    fn_82A1DDC0(src, input, sizeof(PoseSet_82F5C708));
+    fn_82A1DDC0(dst, src, sizeof(PoseSet_82F5C708));
+    for (i = 0; i < count; i++) {
+        Entry_82F5C708 *e = &self->entriesBegin[i];
+        if (mask & e->mask) {
+            Modifier_82F5C708 *m = e->modifier;
+            if (m->vt->Apply(m, &context, &src->poses[index], &dst->poses[index], t) != 0) {
+                cur = (cur - 1) & 1;
+                src = &self->buffers[cur];
+                dst = &self->buffers[(cur - 1) & 1];
+                fn_82A1DDC0(dst, src, sizeof(PoseSet_82F5C708));
+                fn_82F5BB80(blender, &src->poses[index]);
+            }
+        }
+    }
+    self->current = src;
+    return src;
 }

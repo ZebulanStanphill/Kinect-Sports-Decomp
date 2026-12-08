@@ -1,33 +1,39 @@
-unsigned int fn_829DDF00(int param_1,unsigned int *param_2,int param_3,unsigned int *param_4)
+typedef struct {
+    int unk0;
+    int width;
+    int height;
+} Bounds_829DDF00;
 
+unsigned int fn_829DDF00(Bounds_829DDF00 *b, int *r, int margin, unsigned int *flags)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  uVar1 = *param_2;
-  uVar2 = -((unsigned int)(param_2[1] < param_2[3]) - ((int)param_2[1] >> 0x1f)) - ((int)param_2[3] >> 0x1f)
-          & -((unsigned int)(uVar1 < param_2[2]) - ((int)uVar1 >> 0x1f)) - ((int)param_2[2] >> 0x1f) & 1;
-  if (((int)uVar1 < param_3) && (*param_4 = *param_4 | 0x80, (int)*param_2 < 0)) {
-    uVar2 = 0;
-    *param_2 = 0;
-  }
-  if ((int)param_2[1] < 0) {
-    uVar2 = 0;
-    *param_4 = *param_4 | 0x200;
-    param_2[1] = 0;
-  }
-  if (*(int *)(param_1 + 4) - param_3 < (int)param_2[2]) {
-    *param_4 = *param_4 | 0x100;
-    if ((int)*(unsigned int *)(param_1 + 4) < (int)param_2[2]) {
-      param_2[2] = *(unsigned int *)(param_1 + 4);
-      uVar2 = 0;
-    }
-  }
-  if ((int)*(unsigned int *)(param_1 + 8) <= (int)param_2[3]) {
-    param_2[3] = *(unsigned int *)(param_1 + 8);
-    uVar2 = 0;
-    *param_4 = *param_4 | 0x400;
-  }
-  return uVar2;
-}
+    int ok = 1;
 
+    ok &= r[0] < r[2];
+    ok &= r[1] < r[3];
+
+    if (r[0] < margin) {
+        *flags |= 0x80;
+        if (r[0] < 0) {
+            ok = 0;
+            r[0] = 0;
+        }
+    }
+    if (r[1] < 0) {
+        ok = 0;
+        *flags |= 0x200;
+        r[1] = 0;
+    }
+    if (r[2] > b->width - margin) {
+        *flags |= 0x100;
+        if (r[2] > b->width) {
+            r[2] = b->width;
+            ok = 0;
+        }
+    }
+    if (r[3] >= b->height) {
+        r[3] = b->height;
+        ok = 0;
+        *flags |= 0x400;
+    }
+    return ok;
+}

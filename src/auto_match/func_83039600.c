@@ -1,110 +1,133 @@
-typedef unsigned char bool;
-extern int fn_82FAB9C0();
-extern int fn_83032B40();
-extern int fn_83032D88();
-extern unsigned int iStack_5c;
-extern unsigned int iStack_e0;
-extern unsigned int iStack_e8;
-extern unsigned int lbl_832642E0;
-extern unsigned int lbl_832643DC;
-extern unsigned int uStack_4f;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
+typedef struct Obj_83039600 Obj_83039600;
+typedef struct Handle_83039600 Handle_83039600;
 
+typedef struct Header_83039600 {
+    __int64 a; /* 0x00 */
+    __int64 b; /* 0x08 */
+    __int64 c; /* 0x10 */
+} Header_83039600;
 
-unsigned __int64 fn_83039600(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct Binding_83039600 {
+    int value; /* 0x00 */
+    int kind;  /* 0x04 */
+} Binding_83039600;
 
+typedef struct Info_83039600 {
+    int a;                   /* 0x00 */
+    int b;                   /* 0x04 */
+    void *owner;             /* 0x08 */
+    unsigned char bit7;      /* 0x0c */
+    unsigned char bit6;      /* 0x0d */
+    Handle_83039600 *handle; /* 0x10 */
+    int extra;               /* 0x14 */
+} Info_83039600;
+
+typedef struct Desc_83039600 {
+    int kind;                  /* 0x00 */
+    int target;                /* 0x04 */
+    int size;                  /* 0x08 */
+    Binding_83039600 *binding; /* 0x0c */
+    Header_83039600 header;    /* 0x10 */
+    int payloadStart;          /* 0x28 */
+    char pad2c[0x6c - 0x2c];
+    int payloadEnd;      /* 0x6c */
+    int flags;           /* 0x70 */
+    int offset;          /* 0x74 */
+    Info_83039600 *info; /* 0x78 */
+    int extra;           /* 0x7c */
+    unsigned char done;  /* 0x80 */
+    unsigned char valid; /* 0x81 */
+} Desc_83039600;
+
+typedef struct {
+    void *s0;
+    void *s1;
+    void (*Release)(Obj_83039600 *self);
+    void *pad[3];
+    int (*Submit)(Obj_83039600 *self, Desc_83039600 *desc);
+} Vt_83039600;
+
+struct Obj_83039600 {
+    Vt_83039600 *vt;
+};
+
+typedef struct Ctx_83039600 {
+    char pad0[0x40];
+    Header_83039600 header; /* 0x40 */
+    int a;                  /* 0x58 */
+    int b;                  /* 0x5c */
+    unsigned char bit7 : 1; /* 0x60 */
+    unsigned char bit6 : 1;
+    char pad61[0x64 - 0x61];
+    int extra; /* 0x64 */
+    char pad68[0x70 - 0x68];
+    int size; /* 0x70 */
+    char pad74[0xd9 - 0x74];
+    unsigned char flagsd9; /* 0xd9 */
+    char padda[0x130 - 0xda];
+    int infoExtra; /* 0x130 */
+    char pad134[0x17c - 0x134];
+    int owner; /* 0x17c */
+    char pad180[0x1d4 - 0x180];
+    int target; /* 0x1d4 */
+} Ctx_83039600;
+
+extern Obj_83039600 *fn_82FAB9C0(int id, unsigned int key);
+extern Handle_83039600 *fn_83032B40(void);
+extern void fn_83032D88(Handle_83039600 *handle);
+extern int lbl_832642E0;
+extern int lbl_832643DC;
+
+int fn_83039600(Ctx_83039600 *ctx, unsigned int key, int index)
 {
-  bool bVar1;
-  int iVar2;
-  int *piVar4;
-  unsigned __int64 uVar3;
-  int iVar5;
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  int iStack_e8;
-  unsigned char bStack_e4;
-  unsigned char bStack_e3;
-  int iStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  unsigned int uStack_d4;
-  struct { unsigned int first; unsigned int second; } stack_pair_d0;
+    Obj_83039600 *p;
+    Handle_83039600 *created;
+    Handle_83039600 *old;
+    Info_83039600 info;
+    Binding_83039600 binding;
+    Desc_83039600 d;
+    int hr;
 
-  unsigned int uStack_c8;
-  unsigned int *puStack_c4;
-  unsigned __int64 uStack_c0;
-  unsigned __int64 uStack_b8;
-  unsigned __int64 uStack_b0;
-  unsigned int uStack_a8;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  int iStack_5c;
-  unsigned int *puStack_58;
-  unsigned int uStack_54;
-  unsigned char uStack_50;
-  unsigned char uStack_4f;
-  
-  piVar4 = (int *)fn_82FAB9C0((unsigned __int64)lbl_832642E0 + 4);
-  if (piVar4 == (int *)0x0) {
-    uVar3 = 2;
-  }
-  else {
-    iStack_e8 = param_1 + 0x17c;
-    uStack_f0 = *(unsigned int *)(param_1 + 0x58);
-    uStack_ec = *(unsigned int *)(param_1 + 0x5c);
-    bStack_e4 = *(unsigned char *)(param_1 + 0x60) >> 7;
-    uStack_dc = *(unsigned int *)(param_1 + 0x130);
-    bStack_e3 = *(unsigned char *)(param_1 + 0x60) >> 6 & 1;
-    iStack_e0 = 0;
-    iVar5 = fn_83032B40();
-    iVar2 = iStack_e0;
-    bVar1 = iStack_e0 != 0;
-    iStack_e0 = iVar5;
-    if (bVar1) {
-      fn_83032D88(iVar2);
+    p = fn_82FAB9C0(lbl_832642E0 + 4, key);
+    if (p == 0) {
+        return 2;
     }
-    stack_pair_d0.second = *(unsigned int *)(param_1 + 0x1d4);
-    uStack_c0 = *(unsigned __int64 *)(param_1 + 0x40);
-    uStack_b8 = *(unsigned __int64 *)(param_1 + 0x48);
-    uStack_b0 = *(unsigned __int64 *)(param_1 + 0x50);
-    uStack_c8 = *(unsigned int *)(param_1 + 0x70);
-    iStack_5c = param_3 * 0x30;
-    uStack_54 = *(unsigned int *)(param_1 + 100);
-    puStack_58 = &uStack_f0;
-    puStack_c4 = &uStack_d8;
-    stack_pair_d0.first = 2;
-    uStack_64 = 0;
-    uStack_50 = 0;
-    uStack_a8 = 0;
-    uStack_d8 = 0;
-    uStack_d4 = 9;
-    uStack_60 = 0;
-    uStack_4f = 0;
-    uVar3 = (**(int (***)())(*piVar4 + 0x18))(piVar4,&stack_pair_d0.first);
-    if ((*(unsigned char *)(param_1 + 0xd9) & 0x20) != 0) {
-      *(unsigned char *)(param_1 + 0xd9) = *(unsigned char *)(param_1 + 0xd9) | 0x10;
+    info.handle = 0;
+    info.owner = &ctx->owner;
+    info.a = ctx->a;
+    info.b = ctx->b;
+    info.bit7 = ctx->bit7;
+    info.extra = ctx->infoExtra;
+    info.bit6 = ctx->bit6;
+    created = fn_83032B40();
+    old = info.handle;
+    info.handle = created;
+    if (old != 0) {
+        fn_83032D88(old);
     }
-    (**(int (***)())(*piVar4 + 8))(piVar4);
-    lbl_832643DC = lbl_832643DC + 1;
-    if (iStack_e0 != 0) {
-      fn_83032D88();
+    d.target = ctx->target;
+    d.kind = 2;
+    d.payloadEnd = 0;
+    d.done = 0;
+    d.payloadStart = 0;
+    d.header = ctx->header;
+    binding.value = 0;
+    binding.kind = 9;
+    d.flags = 0;
+    d.size = ctx->size;
+    d.offset = index * 0x30;
+    d.extra = ctx->extra;
+    d.valid = 0;
+    d.binding = &binding;
+    d.info = &info;
+    hr = p->vt->Submit(p, &d);
+    if (ctx->flagsd9 & 0x20) {
+        ctx->flagsd9 |= 0x10;
     }
-  }
-  return uVar3;
+    p->vt->Release(p);
+    lbl_832643DC++;
+    if (info.handle != 0) {
+        fn_83032D88(info.handle);
+    }
+    return hr;
 }
-

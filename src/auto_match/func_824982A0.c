@@ -1,10 +1,37 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern int fn_8248F890();
 extern int fn_824983A0();
 extern int fn_82F622A8();
 extern unsigned int lbl_821BEBB0;
 
 
-unsigned __int64 fn_824982A0(unsigned __int64 param_1,int param_2,int *param_3)
+unsigned int fn_824982A0(unsigned int param_1,int param_2,int *param_3)
 
 {
   int iVar1;
@@ -28,14 +55,14 @@ unsigned __int64 fn_824982A0(unsigned __int64 param_1,int param_2,int *param_3)
     piVar3[9] = param_3[7];
     piVar3[10] = param_3[8];
   }
-  if (*(int *)(param_2 + 8) == 0x71c71c6) {
+  if ((0x71c71c6U - *(unsigned *)(param_2+8)) < 1) {
                     /* WARNING: Subroutine does not return */
-    fn_82F622A8(0xffffffff8219852c);
+    fn_82F622A8("list<T> too long");
   }
   *(int *)(param_2 + 8) = *(int *)(param_2 + 8) + 1;
   *(int **)(iVar1 + 4) = piVar3;
   *(int **)piVar3[1] = piVar3;
-  fn_824983A0(param_1,param_2,(unsigned __int64)**(unsigned int **)(param_2 + 4) + 8);
+  fn_824983A0(param_1,param_2,**(unsigned **)(param_2+4)+8,**(unsigned **)(param_2+4));
   return param_1;
 }
 

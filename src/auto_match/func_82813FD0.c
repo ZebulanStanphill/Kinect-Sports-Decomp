@@ -1,81 +1,58 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82813428();
-extern int fn_82813CB8();
-extern int fn_82A1E6A0();
-extern unsigned int iStack_38;
-extern unsigned int uStack_40;
-extern unsigned __int64 storeWordConditionalIndexed();
+extern unsigned char fn_82813AE0(void *self, void *out);
+extern void fn_82813680(void *self, void *node);
+extern void fn_82813720(void *self);
+extern char *fn_82813CB8(void *self, unsigned int size);
+extern void fn_82813428(void *operation);
+extern long _InterlockedIncrement(long *value);
+#define __lwsync() __emit(0x7C2004AC)
 
+typedef struct Operation_82813FD0 {
+    unsigned __int64 value;        /* 0x00 */
+    void *node;                    /* 0x08 */
+    unsigned __int64 *destination; /* 0x0c */
+} Operation_82813FD0;
 
-__int64 fn_82813FD0(__int64 param_1,char param_2)
+typedef struct NodeState_82813FD0 {
+    int value;       /* 0x00 */
+    long references; /* 0x04 */
+} NodeState_82813FD0;
 
+static __forceinline void Initialize_82813FD0(NodeState_82813FD0 *state)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar5;
-  __int64 lVar4;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  unsigned __int64 uStack_40;
-  int iStack_38;
-  unsigned int *puStack_34;
-  
-  puVar5 = (unsigned int *)param_1;
-  *puVar5 = 0;
-  do {
-    puVar7 = (unsigned int *)(param_1 + 4);
-    if (in_RESERVE != '\0') {
-      uVar2 = storeWordConditionalIndexed((unsigned __int64)*puVar7 + 1,0,param_1 + 4);
-      *puVar7 = uVar2;
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-  puVar5[2] = 0;
-  do {
-    puVar7 = (unsigned int *)(param_1 + 0xc);
-    if (in_RESERVE != '\0') {
-      uVar2 = storeWordConditionalIndexed((unsigned __int64)*puVar7 + 1,0,param_1 + 0xc);
-      *puVar7 = uVar2;
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-  *(unsigned __int64 *)(puVar5 + 4) = 0;
-  puVar5[6] = 0;
-  sync(0);
-  *(unsigned char *)(puVar5 + 0xc) = 0;
-  puVar5[0xd] = 0;
-  puVar5[0xe] = 0;
-  lVar4 = fn_82813CB8(param_1,0x10);
-  bVar1 = lVar4 == 0;
-  iVar3 = (int)lVar4;
-  if (!bVar1) {
-    *(unsigned int *)(iVar3 + 8) = 0;
-    do {
-      puVar7 = (unsigned int *)(lVar4 + 0xc);
-      if (in_RESERVE != '\0') {
-        uVar2 = storeWordConditionalIndexed((unsigned __int64)*puVar7 + 1,0,lVar4 + 0xc);
-        *puVar7 = uVar2;
-        bVar1 = true;
-      }
-    } while (!bVar1);
-  }
-  uStack_40 = *(unsigned __int64 *)(puVar5 + 8);
-  puStack_34 = puVar5 + 8;
-  iStack_38 = iVar3;
-  fn_82813428(&uStack_40);
-  puStack_34 = puVar5 + 10;
-  uStack_40 = *(unsigned __int64 *)(puVar5 + 10);
-  iStack_38 = iVar3;
-  fn_82813428(&uStack_40);
-  if (param_2 != '\0') {
-    uVar6 = fn_82A1E6A0(0,1,0,0);
-    puVar5[0xe] = uVar6;
-  }
-  sync(0);
-  return param_1;
+    state->value = 0;
+    _InterlockedIncrement(&state->references);
 }
 
+#define __sync() __emit(0x7C0004AC)
+extern void *fn_82A1E6A0(void *security, int manualReset, int initialState, const char *name);
+
+char *fn_82813FD0(char *self, unsigned char asynchronous)
+{
+    Operation_82813FD0 operation;
+    char *node;
+    Initialize_82813FD0((NodeState_82813FD0 *)self);
+    Initialize_82813FD0((NodeState_82813FD0 *)(self + 8));
+    *(__int64 *)(self + 0x10) = 0;
+    *(int *)(self + 0x18) = 0;
+    __sync();
+    *(unsigned char *)(self + 0x30) = 0;
+    *(int *)(self + 0x34) = 0;
+    *(void **)(self + 0x38) = 0;
+    node = fn_82813CB8(self, 16);
+    if (node != 0) {
+        Initialize_82813FD0((NodeState_82813FD0 *)(node + 8));
+    }
+    operation.node = node;
+    operation.destination = (unsigned __int64 *)(self + 0x20);
+    operation.value = *(unsigned __int64 *)(self + 0x20);
+    fn_82813428(&operation);
+    operation.destination = (unsigned __int64 *)(self + 0x28);
+    operation.value = *(unsigned __int64 *)(self + 0x28);
+    operation.node = node;
+    fn_82813428(&operation);
+    if (asynchronous) {
+        *(void **)(self + 0x38) = fn_82A1E6A0(0, 1, 0, 0);
+    }
+    __sync();
+    return self;
+}

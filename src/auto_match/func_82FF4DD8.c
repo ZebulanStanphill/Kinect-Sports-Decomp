@@ -1,81 +1,38 @@
-extern int fn_82A1E7D8();
-extern int SetEvent();
-extern int fn_82FA5190();
-extern unsigned int iStack_58;
-extern unsigned int iStack_5c;
-extern unsigned int iStack_60;
-extern unsigned int lbl_831BC770;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-
-
-void fn_82FF4DD8(int param_1,int *param_2,unsigned short *param_3)
-
-{
-  int iVar1;
-  int (**pcVar2)();
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int *piVar8;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  int iStack_60;
-  int iStack_5c;
-  int iStack_58;
-  
-  piVar8 = (int *)*param_2;
-  if (piVar8 != (int *)0x0) {
-    uVar6 = 0;
-    if (*param_3 != 0) {
-      iVar7 = param_1 + 0x88;
+extern void RtlEnterCriticalSection(void *); extern void RtlLeaveCriticalSection(void *);
+extern void fn_82A1E7D8(int); extern void SetEvent(int); extern void fn_82FA5190(void *, void *); extern void *lbl_831BC770;
+typedef struct Obj_82FF4DD8 { char pad[0x50]; unsigned key; } Obj_82FF4DD8;
+typedef struct Item_82FF4DD8 { Obj_82FF4DD8 *obj; int pad4; int a8, ac, a10; } Item_82FF4DD8;
+typedef struct Ent_82FF4DD8 { int e0, e4; int e8; int ec; char pad[0x10]; void (*cb)(int, void *); int e24; unsigned flags; } Ent_82FF4DD8;
+typedef struct Node_82FF4DD8 { struct Node_82FF4DD8 *next; int pad; unsigned key; int pad2; Ent_82FF4DD8 ent; } Node_82FF4DD8;
+typedef struct Msg_82FF4DD8 { int a70, a74, a78, a7c, a80, a84, a88; } Msg_82FF4DD8;
+typedef struct T_82FF4DD8 { char pad[8]; Node_82FF4DD8 *buckets[0x20]; char cs[0x1c]; int lock; } T_82FF4DD8;
+void fn_82FF4DD8(T_82FF4DD8 *t, Item_82FF4DD8 **items, unsigned short *count) {
+  Item_82FF4DD8 *it; unsigned i; Obj_82FF4DD8 *obj; unsigned key; Node_82FF4DD8 *n; Ent_82FF4DD8 *e; Msg_82FF4DD8 m;
+  void (*cb)(int, void *);
+  it = *items;
+  if (it != 0) {
+    i = 0;
+    if (*count != 0) {
       do {
-        iVar1 = *piVar8;
-        RtlEnterCriticalSection(iVar7);
-        uVar5 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x50);
-        uVar3 = uVar5 * 0x8421085 >> 0x20;
-        uVar3 = ((uVar5 - uVar3 & 0xffffffff) >> 1) + uVar3 >> 4;
-        for (puVar4 = *(unsigned int **)
-                       ((int)(((uVar5 - ((uVar3 & 0x7ffffff) * 0x20 - uVar3)) + 2 & 0xffffffff) << 2
-                             ) + param_1); puVar4 != (unsigned int *)0x0;
-            puVar4 = (unsigned int *)*puVar4) {
-          if ((unsigned int)puVar4[2] == uVar5) {
-            puVar4 = puVar4 + 4;
-            goto LAB_82ff4e7c;
-          }
+        obj = it->obj;
+        RtlEnterCriticalSection(t->cs);
+        key = obj->key;
+        for (n = t->buckets[key % 31]; n != 0; n = n->next) { if (n->key == key) break; }
+        e = n ? &n->ent : 0;
+        if ((e->flags & 4) == 0 || (cb = e->cb) == 0) {
+          RtlLeaveCriticalSection(t->cs);
+        } else {
+          int v0 = e->e24, v1 = e->ec, v2 = e->e8, v3 = it->a8, v4 = it->ac, v5 = it->a10;
+          m.a70 = v0; m.a78 = key; m.a74 = v1; m.a7c = v2; m.a80 = v3; m.a84 = v4; m.a88 = v5;
+          fn_82A1E7D8(t->lock);
+          RtlLeaveCriticalSection(t->cs);
+          cb(4, &m);
+          SetEvent(t->lock);
         }
-        puVar4 = (unsigned int *)0x0;
-LAB_82ff4e7c:
-        if (((puVar4[10] & 4) == 0) || (pcVar2 = (int (**)())puVar4[8], pcVar2 == (int (**)())0x0)) {
-          RtlLeaveCriticalSection(iVar7);
-        }
-        else {
-          uStack_70 = puVar4[9];
-          uStack_6c = puVar4[3];
-          uStack_64 = puVar4[2];
-          iStack_60 = piVar8[2];
-          iStack_5c = piVar8[3];
-          iStack_58 = piVar8[4];
-          uStack_68 = *(unsigned int *)(iVar1 + 0x50);
-          fn_82A1E7D8(*(unsigned int *)(param_1 + 0xa4));
-          RtlLeaveCriticalSection(iVar7);
-          (*pcVar2)(4,&uStack_70);
-          SetEvent(*(unsigned int *)(param_1 + 0xa4));
-        }
-        uVar6 = uVar6 + 1;
-        piVar8 = piVar8 + 5;
-      } while (uVar6 < *param_3);
+        i++; it++;
+      } while (i < *count);
     }
-    fn_82FA5190(lbl_831BC770,*param_2);
-    *param_2 = 0;
-    *param_3 = 0;
+    fn_82FA5190(lbl_831BC770, *items);
+    *items = 0; *count = 0;
   }
-  return;
 }
-

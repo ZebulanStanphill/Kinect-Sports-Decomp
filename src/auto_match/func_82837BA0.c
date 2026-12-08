@@ -1,60 +1,65 @@
-extern int fn_8284C760();
-extern int fn_8284D400();
-extern int fn_82A93C18();
-extern int fn_82A93D70();
-extern int fn_82A93DE0();
-extern int fn_82A93EA8();
+typedef struct Texture_82837BA0 {
+    char pad00[0x18];
+    int mode;
+    unsigned int type;
+    int pad20;
+    unsigned short width;
+    unsigned short height;
+    int format;
+    int stride;
+    unsigned char flags;
+    int *levels;
+    unsigned int count;
+    int *sizes;
+    int *pitches;
+    unsigned int *widths;
+    unsigned int *heights;
+    int *formats;
+} Texture_82837BA0;
 
+extern void fn_82A93C18(unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, int, int,
+                        int, int);
+extern void fn_82A93D70(unsigned int, unsigned int, unsigned int, int, int, int, int, int, int, int);
+extern void fn_82A93EA8(unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, int, int,
+                        int, int);
+extern void fn_82A93DE0(unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, int, int,
+                        int, int, int);
+extern int fn_8284C760(void);
+extern void fn_8284D400(Texture_82837BA0 *, int);
 
-unsigned __int64 fn_82837BA0(unsigned __int64 param_1,int param_2)
-
+int fn_82837BA0(const char *name, Texture_82837BA0 *texture)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  
-  iVar2 = *(int *)(param_2 + 0x1c);
-  if (iVar2 == 0) {
-    fn_82A93C18(*(unsigned short *)(param_2 + 0x24),*(unsigned short *)(param_2 + 0x26),
-                      *(unsigned char *)(param_2 + 0x30),0,*(unsigned int *)(param_2 + 0x18),0,
-                      *(unsigned int *)(param_2 + 0x28),*(unsigned int *)(param_2 + 0x2c));
-  }
-  else if (iVar2 == 2) {
-    fn_82A93D70(*(unsigned short *)(param_2 + 0x24),*(unsigned char *)(param_2 + 0x30),0,
-                      *(unsigned int *)(param_2 + 0x18),1,*(unsigned int *)(param_2 + 0x28),
-                      *(unsigned int *)(param_2 + 0x2c),*(unsigned int *)(param_2 + 0x34));
-  }
-  else if (iVar2 == 3) {
-    fn_82A93EA8(*(unsigned short *)(param_2 + 0x24),*(unsigned short *)(param_2 + 0x26),
-                    *(unsigned int *)(param_2 + 0x38),*(unsigned char *)(param_2 + 0x30),0,
-                    *(unsigned int *)(param_2 + 0x18),0,*(unsigned int *)(param_2 + 0x28));
-  }
-  else if (iVar2 == 4) {
-    uVar3 = 0;
-    if (*(int *)(param_2 + 0x38) != 0) {
-      iVar2 = 0;
-      do {
-        fn_82A93C18(*(unsigned int *)(iVar2 + *(int *)(param_2 + 0x44)),
-                          *(unsigned int *)(iVar2 + *(int *)(param_2 + 0x48)),
-                          *(unsigned int *)(iVar2 + *(int *)(param_2 + 0x4c)),0,
-                          *(unsigned int *)(param_2 + 0x18),0,
-                          *(unsigned int *)(iVar2 + *(int *)(param_2 + 0x3c)),
-                          *(unsigned int *)(iVar2 + *(int *)(param_2 + 0x40)));
-        uVar3 = uVar3 + 1;
-        iVar2 = iVar2 + 4;
-      } while (uVar3 < *(unsigned int *)(param_2 + 0x38));
-    }
-  }
-  else if (iVar2 == 5) {
-    fn_82A93DE0(*(unsigned short *)(param_2 + 0x24),*(unsigned short *)(param_2 + 0x26),
-                      *(unsigned int *)(param_2 + 0x38),*(unsigned char *)(param_2 + 0x30),0,
-                      *(unsigned int *)(param_2 + 0x18),0,*(unsigned int *)(param_2 + 0x28));
-  }
-  iVar2 = fn_8284C760();
-  if (iVar2 != 0) {
-    uVar1 = fn_8284C760();
-    fn_8284D400(param_2,uVar1);
-  }
-  return 0;
-}
+    Texture_82837BA0 *self = texture;
+    int result = 0;
+    unsigned int i;
 
+    switch (texture->type) {
+    case 5:
+        fn_82A93DE0(self->width, self->height, self->count, self->flags, 0, self->mode, 0, self->format,
+                    self->stride, 0, (int)self->levels, (int)&result, 0);
+        break;
+    case 4:
+        for (i = 0; i < self->count; ++i) {
+            fn_82A93C18(texture->widths[i], self->heights[i], texture->formats[i], 0, self->mode, 0,
+                        self->sizes[i], self->pitches[i], 0, self->levels[i], 0, 0);
+        }
+        break;
+    case 3:
+        fn_82A93EA8(self->width, self->height, self->count, self->flags, 0, self->mode, 0, self->format,
+                    self->stride, (int)self->levels, (int)&result, 0);
+        break;
+    case 2:
+        fn_82A93D70(self->width, self->flags, 0, self->mode, 1, self->format, self->stride, (int)self->levels,
+                    (int)&result, 0);
+        break;
+    case 0:
+        fn_82A93C18(self->width, self->height, self->flags, 0, self->mode, 0, self->format, self->stride, 0,
+                    (int)self->levels, (int)&result, 0);
+        break;
+    }
+
+    if (fn_8284C760() != 0) {
+        fn_8284D400(self, fn_8284C760());
+    }
+    return 0;
+}

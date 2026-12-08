@@ -1,64 +1,40 @@
-extern int fn_823DC1D0();
-extern int fn_823DC240();
-extern int fn_823DC330();
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
+typedef __declspec(passinreg) union __vector4 { float f[4]; unsigned int u[4]; } __vector4;
+extern int fn_823DC1D0(const __vector4 *arr, unsigned int n, __vector4 v);
+extern void fn_823DC240(const __vector4 *a, const __vector4 *b, unsigned int *out);
+extern int fn_823DC330(const __vector4 *a, unsigned int na, const __vector4 *b, unsigned int nb, unsigned int *out);
 
-
-unsigned __int64
-fn_823DC098(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
-
+int fn_823DC098(const __vector4 *a, unsigned int na, const __vector4 *b, unsigned int nb, unsigned int *out)
 {
-  unsigned int uVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned int *puVar4;
-  struct { unsigned int first; unsigned int second; } stack_pair_20;
-
-  
-  iVar3 = (int)param_4;
-  if (((param_2 & 0xffffffff) == 0) || (iVar3 == 0)) {
-    uVar1 = 0;
+  unsigned int tmp[2];
+  if (na == 0 || nb == 0) return 0;
+  if (na == 1) {
+    out[1] = fn_823DC1D0(b, nb, *a);
+    out[0] = 0;
+    return 1;
   }
-  else if ((param_2 & 0xffffffff) == 1) {
-    uVar2 = fn_823DC1D0(param_3,param_4);
-    ((unsigned int *)param_5)[1] = uVar2;
-    uVar1 = 1;
-    *(unsigned int *)param_5 = 0;
+  if (nb == 1) {
+    out[0] = fn_823DC1D0(a, na, *b);
+    out[1] = 0;
+    return 1;
   }
-  else {
-    puVar4 = (unsigned int *)param_5;
-    if (iVar3 == 1) {
-      uVar2 = fn_823DC1D0();
-      *puVar4 = uVar2;
-      uVar1 = 1;
-      puVar4[1] = 0;
-    }
-    else {
-      if ((param_2 & 0xffffffff) != (param_4 & 0xffffffff)) {
-        if ((param_2 & 0xffffffff) == 2) {
-          if (iVar3 == 3) {
-            fn_823DC240(param_1,param_3,&stack_pair_20.first);
-            *puVar4 = 0;
-            puVar4[2] = 1;
-            puVar4[1] = stack_pair_20.first;
-            puVar4[3] = stack_pair_20.second;
-            return 2;
-          }
-        }
-        else if (((param_2 & 0xffffffff) == 3) && (iVar3 == 2)) {
-          fn_823DC240(param_3,param_1,&stack_pair_20.first);
-          puVar4[1] = 0;
-          puVar4[3] = 1;
-          *puVar4 = stack_pair_20.first;
-          puVar4[2] = stack_pair_20.second;
-          return 2;
-        }
+  if (na != nb) {
+    if (na == 2) {
+      if (nb == 3) {
+        fn_823DC240(a, b, tmp);
+        out[0] = 0;
+        out[2] = 1;
+        out[1] = tmp[0];
+        out[3] = tmp[1];
+        return 2;
       }
-      uVar1 = fn_823DC330(param_1,param_2,param_3,iVar3,param_5);
+    } else if (na == 3 && nb == 2) {
+      fn_823DC240(b, a, tmp);
+      out[1] = 0;
+      out[3] = 1;
+      out[0] = tmp[0];
+      out[2] = tmp[1];
+      return 2;
     }
   }
-  return uVar1;
+  return fn_823DC330(a, na, b, nb, out);
 }
-

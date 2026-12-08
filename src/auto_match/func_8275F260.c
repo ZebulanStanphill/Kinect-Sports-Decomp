@@ -1,37 +1,55 @@
-extern int fn_8275D158();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { unsigned pad0; unsigned *blk; unsigned short used; } Obj_8275F260;
+extern void fn_8275D158(Obj_8275F260 *, unsigned, unsigned);
 
-
-void fn_8275F260(int param_1,int param_2,unsigned int param_3,int param_4)
-
+void fn_8275F260(Obj_8275F260 *o, unsigned size, unsigned a1, unsigned a2)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar6 = param_3 * 3;
-  uVar2 = iVar6 + param_2 + 1;
-  uVar3 = uVar2;
-  if (param_2 != 0) {
-    iVar1 = *(int *)(param_1 + 4);
-    iVar5 = 0;
-    if (iVar1 != 0) {
-      uVar4 = (*(int *)(iVar1 + 4) - (unsigned int)*(unsigned short *)(param_1 + 8)) + iVar1 + 9;
-      uVar3 = param_3 - 1 & uVar4;
-      iVar5 = ((uVar3 + param_3) - 1 & ~(param_3 - 1)) - uVar3;
-      uVar3 = iVar6 + uVar4 + iVar5 & param_4 - 1U;
-      iVar5 = (((uVar3 + param_4) - 1 & ~(param_4 - 1U)) - uVar3) + iVar5;
+  unsigned *blk;
+  unsigned t3, u4, u2, u3, pad, v6;
+  v6 = a1 * 3;
+  u2 = v6 + size + 1;
+  u3 = u2;
+  if (size != 0) {
+    blk = o->blk;
+    pad = 0;
+    if (blk != 0) {
+      u4 = (blk[1] - o->used) + (unsigned)blk + 9;
+      u3 = (a1 - 1) & u4;
+      pad = (((u3 + a1) - 1) & ~(a1 - 1)) - u3;
+      u3 = (v6 + u4 + pad) & (a2 - 1);
+      pad = (((u3 + a2) - 1) & ~(a2 - 1)) - u3 + pad;
     }
-    uVar3 = iVar5 + uVar2;
-    if ((iVar1 == 0) || (*(unsigned short *)(param_1 + 8) < uVar3)) {
-      iVar5 = ((((param_3 & ~(param_3 - 1)) + iVar6 + param_4) - 1 & ~(param_4 - 1U)) - uVar2) +
-              param_2;
+    u3 = pad + u2;
+    if (blk == 0 || o->used < u3) {
+      pad = ((((a1 & ~(a1 - 1)) + v6 + a2) - 1) & ~(a2 - 1)) - u2 + size;
     }
-    uVar2 = iVar5 + uVar2;
+    u2 = pad + u2;
   }
-  fn_8275D158(param_1,uVar3,uVar2);
-  return;
+  fn_8275D158(o, u3, u2);
 }
-

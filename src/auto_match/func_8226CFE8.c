@@ -1,114 +1,101 @@
-#include "xdk/vectorintrinsics.h"
+/* Projects a world point to 1280x720 screen coordinates through the camera's view and projection
+   matrices; returns 0 for points behind the camera. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_82539560();
-extern unsigned int lbl_82192730[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+__vector4 __vmrglw(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
 
-double fn_8226CFE8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Vec3_8226CFE8 {
+    float x;
+    float y;
+    float z;
+} Vec3_8226CFE8;
+
+typedef __declspec(align(16)) struct Float4_8226CFE8 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Float4_8226CFE8;
+
+typedef struct Point_8226CFE8 {
+    float x;
+    float y;
+} Point_8226CFE8;
+
+typedef struct Matrix_8226CFE8 {
+    __vector4 r[4];
+} Matrix_8226CFE8;
+
+typedef struct Camera_8226CFE8 {
+    char pad000[0xc0];
+    Matrix_8226CFE8 view;       /* 0x0c0 */
+    Matrix_8226CFE8 projection; /* 0x100 */
+} Camera_8226CFE8;
+
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+
+static __forceinline Matrix_8226CFE8 Transpose(const Matrix_8226CFE8 *m)
 {
-    __declspec(align(16)) unsigned char stack_buf[240];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r31;
-    double f0, f1, f2, f3, f4, f5, f10, f11, f12, f13;
-    __vector4 v0, v9, v10, v11, v12, v13;
+    Matrix_8226CFE8 p;
+    Matrix_8226CFE8 t;
 
-    r10 = r3 + (192);
-    f0 = (double)(*(const float *)((r4)));
-    r7 = 32;
-    f13 = (double)(*(const float *)(((char *)(r4) + (4))));
-    r8 = 48;
-    f12 = (double)(*(const float *)(((char *)(r4) + (8))));
-    r9 = 16;
-    *(float *)((stack + (80))) = (float)(f0);
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(float *)((stack + (84))) = (float)(f13);
-    v0 = *(const __vector4 *)(r10);
-    r6 = ((unsigned int)stack) + (80);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    r4 = (unsigned int)&lbl_821CA45C;
-    v12 = *(const __vector4 *)(((const char *)(r10) + (48)));
-    r31 = ((unsigned int)stack) + (80);
-    v11 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    v10 = __vmrghw(v0, v13);
-    v13 = __vmrglw(v0, v13);
-    *(float *)((stack + (88))) = (float)(f12);
-    v9 = __vmrghw(v11, v12);
-    r11 = (unsigned int)&lbl_821954B0;
-    v12 = __vmrglw(v11, v12);
-    f3 = (double)(*(const float *)(((char *)(r4) + (4))));
-    *(float *)((stack + (92))) = (float)(f3);
-    r10 = (unsigned int)&lbl_821954B0;
-    v0 = *(const __vector4 *)(r6);
-    v11 = __vmrghw(v10, v9);
-    v10 = __vmrglw(v10, v9);
-    v9 = __vmrghw(v13, v12);
-    v13 = __vmrglw(v13, v12);
-    f0 = (double)(*(const float *)(((char *)(r10) + (280))));
-    v12 = __vmsum4fp(v0, v11);
-    v11 = __vmsum4fp(v0, v10);
-    v10 = __vmsum4fp(v0, v9);
-    v0 = __vmsum4fp(v0, v13);
-    v13 = __vmrghw(v12, v10);
-    v0 = __vmrghw(v11, v0);
-    v0 = __vmrghw(v13, v0);
-    *(__vector4 *)(r31) = v0;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) <= (f0))) goto L_8226D0AC;
-    r3 = 0;
-    goto L_8226D16C;
-L_8226D0AC:
-    r11 = r3 + (256);
-    r6 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)&ltcg_pool_0_0f;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r7)));
-    v13 = *(const __vector4 *)(r11);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r8)));
-    v9 = __vmrghw(v13, v12);
-    v13 = __vmrglw(v13, v12);
-    f11 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v12 = __vmrghw(v10, v11);
-    v11 = __vmrglw(v10, v11);
-    v10 = __vmrghw(v9, v12);
-    v12 = __vmrglw(v9, v12);
-    v9 = __vmrghw(v13, v11);
-    v13 = __vmrglw(v13, v11);
-    v11 = __vmsum4fp(v0, v10);
-    v12 = __vmsum4fp(v0, v12);
-    v10 = __vmsum4fp(v0, v9);
-    v0 = __vmsum4fp(v0, v13);
-    v13 = __vmrghw(v11, v10);
-    v0 = __vmrghw(v12, v0);
-    v0 = __vmrghw(v13, v0);
-    *(__vector4 *)(r6) = v0;
-    f0 = (double)(*(const float *)((stack + (92))));
-    if (((f0) == (f11))) goto L_8226D130;
-    f0 = (double)(float)(f3 / f0);
-    f13 = (double)(*(const float *)((stack + (80))));
-    f12 = (double)(*(const float *)((stack + (84))));
-    f1 = (double)(float)(f0 * f13);
-    f10 = (double)(float)(f0 * f12);
-    goto L_8226D138;
-L_8226D130:
-    f1 = f11;
-    f10 = f11;
-L_8226D138:
-    r11 = (unsigned int)&lbl_82192730;
-    f5 = (double)(*(const float *)(((char *)(r10) + (1104))));
-    f4 = f11;
-    r11 = (unsigned int)&lbl_82192730;
-    f2 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    *(float *)((r5)) = (float)(f1);
-    f5 = f11;
-    f4 = (double)(*(const float *)(((char *)(r10) + (1108))));
-    f1 = f10;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    *(float *)(((char *)(r5) + (4))) = (float)(f1);
-    r3 = 1;
-L_8226D16C:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    p.r[0] = __vmrghw(m->r[0], m->r[2]);
+    p.r[1] = __vmrghw(m->r[1], m->r[3]);
+    p.r[2] = __vmrglw(m->r[0], m->r[2]);
+    p.r[3] = __vmrglw(m->r[1], m->r[3]);
+    t.r[0] = __vmrghw(p.r[0], p.r[1]);
+    t.r[1] = __vmrglw(p.r[0], p.r[1]);
+    t.r[2] = __vmrghw(p.r[2], p.r[3]);
+    t.r[3] = __vmrglw(p.r[2], p.r[3]);
+    return t;
+}
+
+static __forceinline __vector4 Transform(__vector4 v, const Matrix_8226CFE8 *m)
+{
+    Matrix_8226CFE8 t = Transpose(m);
+    __vector4 x, y, z, w;
+
+    x = __vmsum4fp(v, t.r[0]);
+    y = __vmsum4fp(v, t.r[1]);
+    z = __vmsum4fp(v, t.r[2]);
+    w = __vmsum4fp(v, t.r[3]);
+    return __vmrghw(__vmrghw(x, z), __vmrghw(y, w));
+}
+
+int fn_8226CFE8(Camera_8226CFE8 *camera, const Vec3_8226CFE8 *position, Point_8226CFE8 *screen)
+{
+    __vector4 v;
+    float sx;
+    float sy;
+
+    {
+        Float4_8226CFE8 point;
+
+        point.x = position->x;
+        point.y = position->y;
+        point.z = position->z;
+        point.w = 1.0f;
+        v = *(__vector4 *)&point;
+    }
+    v = Transform(v, &camera->view);
+    if (v.vector4_f32[2] > -1.0e-05f) {
+        return 0;
+    }
+    v = Transform(v, &camera->projection);
+    if (v.vector4_f32[3] != 0.0f) {
+        float scale = 1.0f / v.vector4_f32[3];
+
+        sx = scale * v.vector4_f32[0];
+        sy = scale * v.vector4_f32[1];
+    } else {
+        sx = 0.0f;
+        sy = 0.0f;
+    }
+    screen->x = fn_82539560(sx, -1.0f, 1.0f, 0.0f, 1280.0f);
+    screen->y = fn_82539560(sy, -1.0f, 1.0f, 720.0f, 0.0f);
+    return 1;
 }

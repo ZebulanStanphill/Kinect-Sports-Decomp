@@ -1,101 +1,134 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_8277D1C8();
-extern int fn_8277F4F0();
-extern int fn_8277F5D8();
-extern unsigned int iStack_64;
-extern unsigned int uStack_60;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
+typedef struct Entry_8277F9D0 {
+    unsigned int key; /* 0x0 */
+    void *value;      /* 0x4 */
+} Entry_8277F9D0;
 
+/* A paged array: 16 entries per block. */
+typedef struct EntryTable_8277F9D0 {
+    unsigned int size;       /* 0x0 */
+    int unk4;                /* 0x4 */
+    int unk8;                /* 0x8 */
+    Entry_8277F9D0 **blocks; /* 0xc */
+} EntryTable_8277F9D0;
 
-void fn_8277F9D0(int param_1,int param_2,unsigned __int64 param_3)
+typedef struct Chain_8277F9D0 {
+    int unk00;             /* 0x00 */
+    void *owner;           /* 0x04 */
+    unsigned int firstKey; /* 0x08 */
+    unsigned int lastKey;  /* 0x0c */
+    unsigned int start;    /* 0x10: index of its first entry */
+    unsigned int count;    /* 0x14 */
+    int unk18;             /* 0x18 */
+} Chain_8277F9D0;
 
+typedef struct ChainTable_8277F9D0 {
+    unsigned int size;       /* 0x0 */
+    int unk4;                /* 0x4 */
+    int unk8;                /* 0x8 */
+    Chain_8277F9D0 **blocks; /* 0xc */
+} ChainTable_8277F9D0;
+
+typedef struct Link_8277F9D0 {
+    char pad00[0x10];
+    void *owner;           /* 0x10 */
+    Chain_8277F9D0 *chain; /* 0x14 */
+} Link_8277F9D0;
+
+typedef struct Node_8277F9D0 {
+    int unk0;            /* 0x0 */
+    Link_8277F9D0 *link; /* 0x4 */
+} Node_8277F9D0;
+
+/* The iterator that fn_8277D1C8 advances. */
+typedef struct Iter_8277F9D0 {
+    EntryTable_8277F9D0 *table; /* 0x00 */
+    unsigned int index;         /* 0x04 */
+    unsigned int remaining;     /* 0x08 */
+    unsigned int endKey;        /* 0x0c */
+    Entry_8277F9D0 *cur;        /* 0x10 */
+    unsigned int key;           /* 0x14 */
+    unsigned int nextKey;       /* 0x18 */
+    void *value;                /* 0x1c */
+    unsigned char done;         /* 0x20 */
+} Iter_8277F9D0;
+
+typedef struct Builder_8277F9D0 {
+    char pad000[0x134];
+    ChainTable_8277F9D0 chains;  /* 0x134 */
+    EntryTable_8277F9D0 entries; /* 0x144 */
+} Builder_8277F9D0;
+
+extern void fn_8277BA68(void);
+extern unsigned char fn_8277D1C8(Iter_8277F9D0 *it, void *get);
+extern void fn_8277F4F0(Builder_8277F9D0 *self, void *target, unsigned int key);
+extern void *fn_8277F5D8(Builder_8277F9D0 *self, void *owner);
+
+static __forceinline void InitIter(Iter_8277F9D0 *it, EntryTable_8277F9D0 *table, unsigned int nextKey,
+                                   unsigned int index, unsigned int remaining, void *value, unsigned int key,
+                                   unsigned int endKey)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  char cVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
-
-  unsigned int *puStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int *puStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  int iStack_64;
-  unsigned char uStack_60;
-  
-  iVar1 = *(int *)(param_2 + 4);
-  puStack_70 = &stack_pair_90.first;
-  puVar11 = (unsigned int *)(param_1 + 0x144);
-  iVar2 = *(int *)(iVar1 + 0x14);
-  iVar3 = *(int *)(iVar1 + 0x10);
-  *(unsigned int *)(iVar1 + 0x14) = 0;
-  stack_pair_90.second = *(unsigned int *)(param_2 + 4);
-  stack_pair_90.first = *(unsigned int *)(iVar2 + 8);
-  uStack_74 = *(unsigned int *)(iVar2 + 0xc);
-  uStack_6c = *(unsigned int *)(iVar2 + 8);
-  iStack_64 = *(int *)(iVar2 + 4);
-  uStack_78 = *(unsigned int *)(iVar2 + 0x14);
-  uStack_7c = *(unsigned int *)(iVar2 + 0x10);
-  uStack_68 = *(unsigned int *)(*(int *)((uStack_7c >> 2 & 0x3ffffffc) + *(int *)(param_1 + 0x150)) +
-                       (uStack_7c & 0xf) * 8);
-  uStack_60 = 1;
-  puStack_80 = puVar11;
-  fn_8277F4F0();
-  uVar8 = *(unsigned int *)(param_2 + 4);
-  uVar9 = param_3;
-  do {
-    fn_8277F4F0(param_1,uVar8,uVar9);
-    do {
-      do {
-        cVar7 = fn_8277D1C8(&puStack_80,0xffffffff8277ba68);
-        uVar5 = uStack_68;
-        uVar10 = uStack_6c;
-        puVar4 = puStack_70;
-        if (cVar7 == '\0') {
-          uVar10 = *(int *)(param_1 + 0x134) - 1;
-          if (iVar2 == *(int *)((uVar10 >> 2 & 0x3ffffffc) + *(int *)(param_1 + 0x140)) +
-                       (uVar10 & 0xf) * 0x1c) {
-            if (*(unsigned int *)(iVar2 + 0x10) < *puVar11) {
-              *puVar11 = *(unsigned int *)(iVar2 + 0x10);
-            }
-            if (*(int *)(param_1 + 0x134) != 0) {
-              *(int *)(param_1 + 0x134) = *(int *)(param_1 + 0x134) + -1;
-            }
-          }
-          return;
-        }
-      } while (uStack_6c == uStack_68);
-      if ((iStack_64 != iVar3) || (puStack_70[1] == 0)) {
-        uVar6 = fn_8277F5D8(param_1,iVar3);
-        puVar4[1] = (int)uVar6;
-        if (uVar10 != 0xffffffff) {
-          fn_8277F4F0(param_1,uVar6,uVar10 | 0x40000000);
-        }
-        if (uVar5 != 0xffffffff) {
-          fn_8277F4F0(param_1,uVar6,CONCAT44(uVar5,uVar5) & 0xffffffffbfffffff);
-        }
-      }
-      uVar8 = puVar4[1];
-    } while ((int)param_3 == -1);
-    fn_8277F4F0(param_1,uVar8,param_3 | 0x40000000);
-    uVar9 = param_3 << 0x20 | param_3 & 0xbfffffff;
-  } while( true );
+    it->table = table;
+    it->done = 1;
+    it->index = index;
+    it->nextKey = nextKey;
+    it->remaining = remaining;
+    it->endKey = endKey;
+    it->key = key;
+    it->value = value;
 }
 
+void fn_8277F9D0(Builder_8277F9D0 *self, Node_8277F9D0 *node, unsigned int style)
+{
+    Iter_8277F9D0 it;
+    Entry_8277F9D0 first;
+    Link_8277F9D0 *link = node->link;
+    Chain_8277F9D0 *chain = link->chain;
+    void *owner = link->owner;
+    EntryTable_8277F9D0 *entries = &self->entries;
+    Entry_8277F9D0 *entry;
+    unsigned int key;
+    unsigned int nextKey;
+    unsigned int last;
+    void *target;
+
+    link->chain = 0;
+    first.value = node->link;
+    first.key = chain->firstKey;
+    it.cur = &first;
+    InitIter(&it, entries, entries->blocks[chain->start >> 4][chain->start & 15].key, chain->start,
+             chain->count, chain->owner, chain->firstKey, chain->lastKey);
+    fn_8277F4F0(self, first.value, it.nextKey);
+    fn_8277F4F0(self, node->link, style);
+    while (fn_8277D1C8(&it, fn_8277BA68)) {
+        if (it.key == it.nextKey) {
+            continue;
+        }
+        key = it.key;
+        nextKey = it.nextKey;
+        entry = it.cur;
+        if (it.value != owner || entry->value == 0) {
+            target = fn_8277F5D8(self, owner);
+            entry->value = target;
+            if (key != 0xffffffff) {
+                fn_8277F4F0(self, target, key | 0x40000000);
+            }
+            if (nextKey != 0xffffffff) {
+                fn_8277F4F0(self, target, nextKey & ~0x40000000);
+            }
+        }
+        target = entry->value;
+        if (style != 0xffffffff) {
+            fn_8277F4F0(self, target, style | 0x40000000);
+            fn_8277F4F0(self, target, style & ~0x40000000);
+        }
+    }
+    last = self->chains.size - 1;
+    if (chain == &self->chains.blocks[last >> 4][last & 15]) {
+        if (chain->start < entries->size) {
+            entries->size = chain->start;
+        }
+        if (self->chains.size != 0) {
+            self->chains.size--;
+        }
+    }
+}

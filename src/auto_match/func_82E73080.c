@@ -1,20 +1,14 @@
-extern unsigned int uStack_18;
-extern unsigned int uStack_20;
-
-
-void fn_82E73080(int param_1)
-
-{
-  int iVar1;
-  unsigned __int64 uStack_20;
-  unsigned __int64 uStack_18;
-  
-  iVar1 = (**(int (***)())(**(int **)(param_1 + 0x1d8) + 0x34))();
-  if (-1 < iVar1) {
-    uStack_20 = 0;
-    uStack_18 = (unsigned __int64)*(unsigned int *)(param_1 + 4);
-    (**(int (***)())(**(int **)(param_1 + 0x1d8) + 0x14))(*(int **)(param_1 + 0x1d8),&uStack_20);
-  }
-  return;
+typedef struct { unsigned a,b,c,d; } State_82E73080;
+typedef struct Obj_82E73080 Obj_82E73080;
+struct Obj_82E73080 { int (**vt)(); };
+typedef struct { unsigned pad0; unsigned value; char pad[0x1d0]; Obj_82E73080 *obj; } Owner_82E73080;
+extern void *memset(void *,int,unsigned);
+void fn_82E73080(Owner_82E73080 *self) {
+ if (self->obj->vt[13](self->obj) >= 0) {
+  State_82E73080 state;
+  memset(&state,0,sizeof state);
+  state.a=0;
+  state.d=self->value;
+  self->obj->vt[5](self->obj,&state);
+ }
 }
-

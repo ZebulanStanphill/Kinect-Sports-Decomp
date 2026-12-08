@@ -1,47 +1,87 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_8280CE38(unsigned int r3, unsigned int r4)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vcfsx(__vector4 v, int shift);
+void __stvewx(__vector4 v, void *base, int offset);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vupkd3d(__vector4 v, int type);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vmrglw(__vector4 a, __vector4 b);
+
+typedef struct Float4_8280CE38 {
+    float x, y, z, w;
+} Float4_8280CE38;
+
+typedef struct Matrix_8280CE38 {
+    __vector4 r[4];
+} Matrix_8280CE38;
+
+static __forceinline __vector4 LoadFloat4(const Float4_8280CE38 *src)
 {
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13;
+    __vector4 vl, vr;
 
-    r11 = 16;
-    v0 = __lvlx((const void *)(r4), (int)(0));
-    v13 = __vspltisw(0x0);
-    r9 = 48;
-    r10 = 32;
-    v12 = __lvrx((const void *)(r11), (int)(r4));
-    v13 = __vupkd3d(v13, 0x4);
-    v0 = __vor(v0, v12);
-    v8 = __vpermwi(v13, 171);
-    v11 = __vaddfp(v0, v0);
-    v9 = __vspltw(v0, 0x3);
-    v10 = __vpermwi(v0, 7);
-    v12 = __vpermwi(v13, 254);
-    *(__vector4 *)(((const char *)(r3) + (48))) = v8;
-    v0 = __vmulfp(v0, v11);
-    v8 = __vpermwi(v11, 155);
-    v11 = __vpermwi(v11, 99);
-    v10 = __vmulfp(v10, v8);
-    v11 = __vmulfp(v9, v11);
-    v9 = __vpermwi(v0, 64);
-    v0 = __vpermwi(v0, 164);
-    v12 = __vsubfp(v12, v9);
-    v9 = __vaddfp(v10, v11);
-    v11 = __vsubfp(v10, v11);
-    v0 = __vsubfp(v12, v0);
-    v12 = __vpermwi(v9, 66);
-    v10 = __vsldoi(v11, v9, 8);
-    v12 = __vrlimi(v12, v11, 0x6, 3);
-    v11 = __vpermwi(v10, 136);
-    v0 = __vrlimi(v0, v13, 0x1, 3);
-    v10 = __vpermwi(v0, 7);
-    v13 = v0;
-    v11 = __vrlimi(v11, v0, 0x3, 0);
-    v0 = __vmrglw(v12, v10);
-    v13 = __vrlimi(v13, v12, 0x6, 3);
-    *(__vector4 *)(((const char *)(r3) + (32))) = v11;
-    *(__vector4 *)(r3) = v13;
-    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
-    return;
+    vl = __lvlx(src, 0);
+    vr = __lvrx(src, 16);
+    return __vor(vl, vr);
+}
+
+Matrix_8280CE38 fn_8280CE38(const Float4_8280CE38 *quaternion)
+{
+    Matrix_8280CE38 M;
+    __vector4 q = LoadFloat4(quaternion);
+    __vector4 q0, q1, v0, v1, v2, r0, r1, r2, zo, c1110;
+
+    q0 = __vaddfp(q, q);
+    q1 = __vmulfp(q, q0);
+
+    zo = __vupkd3d(__vspltisw(0), 1);
+    c1110 = __vpermwi(zo, 254);
+
+    v0 = __vpermwi(q1, 64);
+    v1 = __vpermwi(q1, 164);
+    r0 = __vsubfp(c1110, v0);
+    r0 = __vsubfp(r0, v1);
+    r0 = __vrlimi(r0, zo, 1, 3);
+
+    v0 = __vpermwi(q, 7);
+    v1 = __vpermwi(q0, 155);
+    v0 = __vmulfp(v0, v1);
+
+    v1 = __vspltw(q, 3);
+    v2 = __vpermwi(q0, 99);
+    v1 = __vmulfp(v1, v2);
+
+    r1 = __vaddfp(v0, v1);
+    r2 = __vsubfp(v0, v1);
+
+    v0 = __vpermwi(r1, 66);
+    v1 = __vsldoi(r2, r1, 8);
+    v2 = __vpermwi(r0, 7);
+    v0 = __vrlimi(v0, r2, 6, 3);
+    v1 = __vpermwi(v1, 136);
+    M.r[0] = __vrlimi(r0, v0, 6, 3);
+    M.r[1] = __vmrglw(v0, v2);
+    M.r[2] = __vrlimi(v1, r0, 3, 0);
+    M.r[3] = __vpermwi(zo, 171);
+    return M;
 }

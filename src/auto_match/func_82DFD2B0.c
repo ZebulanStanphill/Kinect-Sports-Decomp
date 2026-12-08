@@ -1,45 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+// Havok: forwards a (linear, angular) pair to the embedded motion object at owner+0xe0: the
+// angular part (+0x20) is first rotated by the motion's rotation (hkVector4::setRotatedDir,
+// inlined) and applied through vtable slot 17, then the linear part (+0x10) through slot 16.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82DFD2B0(unsigned int r3, unsigned int r4)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef struct Rotation_82DFD2B0 {
+    __vector4 col[3];
+} Rotation_82DFD2B0;
+
+typedef struct Motion_82DFD2B0 Motion_82DFD2B0;
+typedef struct MotionVtbl_82DFD2B0 {
+    void *pad[16];
+    void (*setLinear)(Motion_82DFD2B0 *self, const __vector4 *v);     // slot 16
+    void (*setAngular)(Motion_82DFD2B0 *self, const __vector4 *v);    // slot 17
+} MotionVtbl_82DFD2B0;
+struct Motion_82DFD2B0 {
+    MotionVtbl_82DFD2B0 *vt;        // 0x00
+    char pad04[0xc];
+    Rotation_82DFD2B0 rotation;     // 0x10
+};
+
+typedef struct Owner_82DFD2B0 {
+    char pad[0xe0];
+    Motion_82DFD2B0 motion;         // 0xe0
+} Owner_82DFD2B0;
+
+typedef struct Obj_82DFD2B0 {
+    char pad[0x18];
+    Owner_82DFD2B0 *owner;          // 0x18
+} Obj_82DFD2B0;
+
+typedef struct Pair_82DFD2B0 {
+    __vector4 pad00;
+    __vector4 linear;               // 0x10
+    __vector4 angular;              // 0x20
+} Pair_82DFD2B0;
+
+static __forceinline void RotatedDir(__vector4 *self, const Rotation_82DFD2B0 *r, const __vector4 *b)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    __vector4 b0 = __vspltw(*b, 0);
+    __vector4 r0 = __vmulfp(r->col[0], b0);
+    __vector4 b1 = __vspltw(*b, 1);
+    __vector4 b2 = __vspltw(*b, 2);
+    __vector4 r1 = __vmaddfp(r->col[1], b1, r0);
+    *self = __vmaddfp(r->col[2], b2, r1);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r10 = r4 + (32);
-    r9 = 16;
-    r31 = r11 + (224);
-    r8 = 32;
-    r11 = r31 + (16);
-    v0 = *(const __vector4 *)(r10);
-    r7 = ((unsigned int)stack) + (80);
-    v13 = __vspltw(v0, 0x0);
-    r30 = r4;
-    v12 = __vspltw(v0, 0x1);
-    r4 = ((unsigned int)stack) + (80);
-    v0 = __vspltw(v0, 0x2);
-    r3 = r31;
-    v11 = *(const __vector4 *)(r11);
-    v10 = __vmulfp(v11, v13);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v13 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v12 = __vmaddfp(v11, v12, v10);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r7) = v0;
-    r6 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (68))));
-    ctr = r5;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r30 + (16);
-    r3 = r31;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+void fn_82DFD2B0(Obj_82DFD2B0 *self, const Pair_82DFD2B0 *pair)
+{
+    Motion_82DFD2B0 *motion = &self->owner->motion;
+    __vector4 angular;
+
+    RotatedDir(&angular, &motion->rotation, &pair->angular);
+    motion->vt->setAngular(motion, &angular);
+    motion->vt->setLinear(motion, &pair->linear);
 }

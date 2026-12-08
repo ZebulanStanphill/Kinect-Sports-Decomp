@@ -1,88 +1,115 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Manager_82360D00 {
+    char pad0[0x4];
+    unsigned char paused; /* 0x04 */
+} Manager_82360D00;
 
-extern void fn_822315A0();
-extern int fn_82250A18();
-extern unsigned int * fn_822EFBF0();
-extern void fn_823831D8();
-extern unsigned char fn_8288B760();
-extern unsigned int lbl_832975B0;
+typedef struct State_82360D00 {
+    char pad0[0x24];
+    int busy; /* 0x024 */
+    char pad28[0x168 - 0x28];
+    void *input; /* 0x168 */
+    int ready;   /* 0x16c */
+} State_82360D00;
 
-undefined4 fn_823A5188(int param_1)
+typedef struct Body_823A5188 {
+    char pad0[0x278];
+    char tracker[1]; /* 0x278 */
+} Body_823A5188;
 
+typedef struct Player_823A5188 {
+    Body_823A5188 *body; /* 0x00 */
+    char pad04[0x40 - 0x04];
+    int active; /* 0x40 */
+} Player_823A5188;
+
+/* A locked weak reference: the object and its reference count block. */
+typedef struct SharedPtr_822EFBF0 {
+    Player_823A5188 *object; /* 0x0 */
+    void *count;             /* 0x4 */
+} SharedPtr_822EFBF0;
+
+typedef struct Owner_823A5188 {
+    char pad0[0x84];
+    void *player; /* 0x84 */
+    char pad88[0x1f8 - 0x88];
+    State_82360D00 *state; /* 0x1f8 */
+    char pad1fc[0x208 - 0x1fc];
+    float level; /* 0x208 */
+} Owner_823A5188;
+
+typedef struct Self_823A5188 {
+    char pad0[0x8];
+    Owner_823A5188 *owner; /* 0x08 */
+    char padc[0x50 - 0xc];
+    int enabled; /* 0x50 */
+} Self_823A5188;
+
+extern Manager_82360D00 *lbl_832975B0;
+extern const float lbl_821924E8[];
+extern Manager_82360D00 *fn_82250A18(void);
+extern unsigned char fn_8288B760(void *input);
+extern SharedPtr_822EFBF0 *fn_822EFBF0(SharedPtr_822EFBF0 *out, void *player);
+extern void fn_822315A0(void *count);
+extern void fn_823831D8(void *tracker);
+
+static __forceinline Manager_82360D00 *GetManager(void)
 {
-  int iVar1;
-  bool bVar2;
-  byte bVar6;
-  int iVar3;
-  undefined4 *puVar4;
-  int *piVar5;
-  uint uVar7;
-  undefined1 auStack_30 [4];
-  void *pvStack_2c;
-  undefined1 auStack_28 [4];
-  void *pvStack_24;
-  
-  iVar3 = *(int *)(*(int *)(param_1 + 8) + 0x1f8);
-  if ((*(int *)(param_1 + 0x50) == 0) && (iVar3 != 0)) {
-    iVar1 = *(int *)(*(int *)(param_1 + 8) + 0x84);
-    if (*(int *)(iVar3 + 0x168) == 0) {
-      uVar7 = *(uint *)(iVar3 + 0x16c);
+    if (lbl_832975B0 == 0) {
+        return fn_82250A18();
     }
-    else {
-      bVar6 = fn_8288B760(*(int *)(iVar3 + 0x168));
-      uVar7 = (uint)bVar6;
+    return lbl_832975B0;
+}
+
+int fn_823A5188(Self_823A5188 *self)
+{
+    State_82360D00 *state = self->owner->state;
+    void *player;
+    int ready;
+    Manager_82360D00 *manager;
+    int busy;
+    int paused;
+    int enabled;
+    SharedPtr_822EFBF0 tracked;
+    SharedPtr_822EFBF0 locked;
+
+    if (self->enabled == 0 && state != 0) {
+        player = self->owner->player;
+        if (state->input != 0) {
+            ready = fn_8288B760(state->input);
+        } else {
+            ready = state->ready;
+        }
+        if (ready != 0) {
+            Owner_823A5188 *owner;
+            int invalid;
+
+            manager = GetManager();
+            paused = manager->paused != 0;
+            owner = self->owner;
+            invalid = owner->state == 0 || owner->state->busy == 0;
+            if (invalid) {
+                busy = 0;
+            } else {
+                busy = 1;
+            }
+            if (owner->level < lbl_821924E8[10] || busy == 0 || paused == 0) {
+                enabled = 0;
+            } else {
+                enabled = 1;
+            }
+            self->enabled = enabled;
+            if (player != 0 && enabled != 0) {
+                fn_823831D8(fn_822EFBF0(&tracked, player)->object->body->tracker);
+                if (tracked.count != 0) {
+                    fn_822315A0(tracked.count);
+                }
+            }
+        } else if (player != 0) {
+            self->enabled = fn_822EFBF0(&locked, player)->object->active;
+            if (locked.count != 0) {
+                fn_822315A0(locked.count);
+            }
+        }
     }
-    if (uVar7 == 0) {
-      if (iVar1 == 0) goto LAB_823a52d0;
-      piVar5 = fn_822EFBF0(auStack_28,iVar1);
-      *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(*piVar5 + 0x40);
-    }
-    else {
-      iVar3 = lbl_832975B0;
-      if (lbl_832975B0 == 0) {
-        iVar3 = fn_82250A18();
-      }
-      bVar6 = *(byte *)(iVar3 + 4);
-      iVar3 = *(int *)(*(int *)(param_1 + 8) + 0x1f8);
-      if ((iVar3 == 0) || (*(int *)(iVar3 + 0x24) == 0)) {
-        bVar2 = false;
-      }
-      else {
-        bVar2 = true;
-      }
-      if (((*(float *)(*(int *)(param_1 + 8) + 0x208) < 15.0) || (!bVar2)) ||
-         (iVar3 = 1, (uint)bVar6 + (-(uint)(bVar6 == 0) - (bVar6 - 1)) == 0)) {
-        iVar3 = 0;
-      }
-      *(int *)(param_1 + 0x50) = iVar3;
-      if ((iVar1 == 0) || (iVar3 == 0)) goto LAB_823a52d0;
-      puVar4 = fn_822EFBF0(auStack_30,iVar1);
-      fn_823831D8((void *)(*(int *)*puVar4 + 0x278));
-      pvStack_24 = pvStack_2c;
-    }
-    if (pvStack_24 != (void *)0x0) {
-      fn_822315A0(pvStack_24);
-    }
-  }
-LAB_823a52d0:
-  return *(undefined4 *)(param_1 + 0x50);
+    return self->enabled;
 }

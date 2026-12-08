@@ -1,123 +1,77 @@
-extern unsigned int iStack00000028;
-extern unsigned int iStack0000002c;
-extern unsigned int iStack00000030;
-extern unsigned int iStack00000034;
+typedef struct { int x; int y; } Pt_829F2AA0;
 
-
-void fn_829F2AA0(int param_1,int param_2,unsigned short param_3,__int64 param_4,__int64 param_5,
-                  int param_6)
-
+void fn_829F2AA0(unsigned short *g, int w, unsigned short type, Pt_829F2AA0 a, Pt_829F2AA0 b, int *f)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  int iVar5;
-  int iStack00000028;
-  int iStack0000002c;
-  int iStack00000030;
-  int iStack00000034;
-  
-  iStack00000030 = (int)((unsigned __int64)param_5 >> 0x20);
-  if (param_5 < 0) {
-    return;
-  }
-  if (0x4f < iStack00000030) {
-    return;
-  }
-  iStack00000034 = (int)param_5;
-  if (iStack00000034 < 0) {
-    return;
-  }
-  if (0x3b < iStack00000034) {
-    return;
-  }
-  iStack00000028 = (int)((unsigned __int64)param_4 >> 0x20);
-  if (param_4 < 0) {
-    return;
-  }
-  if (0xb < iStack00000028) {
-    return;
-  }
-  iStack0000002c = (int)param_4;
-  if (iStack0000002c < 0) {
-    return;
-  }
-  if (0xb < iStack0000002c) {
-    return;
-  }
-  iVar4 = (iStack00000034 * param_2 + iStack00000030) * 2;
-  iVar5 = iVar4 + param_1;
-  uVar2 = (unsigned int)(*(unsigned short *)(iVar4 + param_1) >> 3);
-  if ((0 < iStack00000030) && (0 < iStack00000028)) {
-    if ((0 < iStack00000034) &&
-       ((((0 < iStack0000002c &&
-          (iVar4 = iStack0000002c * 0xc + iStack00000028,
-          *(int *)((iVar4 + -0xd) * 4 + param_6) != 0)) &&
-         (uVar1 = *(unsigned short *)(((iStack00000034 + -1) * param_2 + iStack00000030) * 2 + param_1 + -2)
-         , (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) < 0x50)) && ((uVar1 & 7) == param_3))))
-    goto LAB_829f2d5c;
-    iVar4 = iStack0000002c * 0xc + iStack00000028;
-    puVar3 = (unsigned int *)(iVar4 * 4 + param_6);
-    if ((((puVar3[-1] != 0) &&
-         (uVar1 = *(unsigned short *)(iVar5 + -2), (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) < 0x50)) &&
-        ((uVar1 & 7) == param_3)) ||
-       (((iStack00000034 < 0x3b && (iStack0000002c < 0xb)) &&
-        ((*(int *)((iVar4 + 0xb) * 4 + param_6) != 0 &&
-         ((uVar1 = *(unsigned short *)(((iStack00000034 + 1) * param_2 + iStack00000030) * 2 + param_1 + -2)
-          , (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) < 0x50 && ((uVar1 & 7) == param_3))))))))
-    goto LAB_829f2e08;
-  }
-  if (((iStack00000034 < 1) ||
-      ((((iStack0000002c < 1 ||
-         (iVar4 = iStack0000002c * 0xc + iStack00000028, *(int *)((iVar4 + -0xc) * 4 + param_6) == 0
-         )) || (uVar1 = *(unsigned short *)
-                         (((iStack00000034 + -1) * param_2 + iStack00000030) * 2 + param_1),
-               0x4f < (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)))) || ((uVar1 & 7) != param_3)))) &&
-     (((0x3a < iStack00000034 || (10 < iStack0000002c)) ||
-      ((iVar4 = iStack0000002c * 0xc + iStack00000028, *(int *)((iVar4 + 0xc) * 4 + param_6) == 0 ||
-       ((uVar1 = *(unsigned short *)(((iStack00000034 + 1) * param_2 + iStack00000030) * 2 + param_1),
-        0x4f < (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) || ((uVar1 & 7) != param_3)))))))) {
-    if (0x4e < iStack00000030) {
-      return;
-    }
-    if (10 < iStack00000028) {
-      return;
-    }
-    if ((((iStack00000034 < 1) || (iStack0000002c < 1)) ||
-        (iVar4 = iStack0000002c * 0xc + iStack00000028, *(int *)((iVar4 + -0xb) * 4 + param_6) == 0)
-        ) || ((uVar1 = *(unsigned short *)
-                        (((iStack00000034 + -1) * param_2 + iStack00000030 + 1) * 2 + param_1),
-              0x4f < (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) || ((uVar1 & 7) != param_3)))) {
-      iStack00000028 = iStack0000002c * 0xc + iStack00000028;
-      puVar3 = (unsigned int *)(iStack00000028 * 4 + param_6);
-      if ((puVar3[1] == 0) ||
-         ((uVar1 = *(unsigned short *)(iVar5 + 2), 0x4f < (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3)) ||
-          ((uVar1 & 7) != param_3)))) {
-        if (0x3a < iStack00000034) {
-          return;
-        }
-        if (10 < iStack0000002c) {
-          return;
-        }
-        if (*(int *)((iStack00000028 + 0xd) * 4 + param_6) == 0) {
-          return;
-        }
-        uVar1 = *(unsigned short *)(((iStack00000034 + 1) * param_2 + iStack00000030 + 1) * 2 + param_1);
-        if (0x4f < (int)(uVar2 - ((int)(unsigned int)uVar1 >> 3))) {
-          return;
-        }
-        if ((uVar1 & 7) != param_3) {
-          return;
-        }
-      }
-LAB_829f2e08:
-      *puVar3 = 1;
-      return;
-    }
-  }
-LAB_829f2d5c:
-  *(unsigned int *)(iVar4 * 4 + param_6) = 1;
-  return;
-}
+    int u;
+    unsigned h;
+    int k;
+    int *fp;
+    unsigned short *cell;
 
+    if (b.x < 0)
+        return;
+    if (b.x > 0x4f)
+        return;
+    if (b.y < 0)
+        return;
+    if (b.y > 0x3b)
+        return;
+    if (a.x < 0)
+        return;
+    if (a.x > 0xb)
+        return;
+    if (a.y < 0)
+        return;
+    if (a.y > 0xb)
+        return;
+    cell = g + (b.y * w + b.x);
+    h = *cell >> 3;
+    if (b.x > 0 && a.x > 0) {
+        if (b.y > 0 && a.y > 0) {
+            k = a.y * 12 + a.x;
+            if (f[k - 0xd] != 0) {
+                u = g[(b.y - 1) * w + b.x - 1];
+                if ((int)(h - (u >> 3)) < 0x50 && (u & 7) == type)
+                    goto set_k;
+            }
+        }
+        k = a.y * 12 + a.x;
+        fp = f + k;
+        if ((fp[-1] != 0 && (u = cell[-1], (int)(h - (u >> 3)) < 0x50 && (u & 7) == type)) ||
+            ((b.y < 0x3b && a.y < 0xb) && f[k + 0xb] != 0 &&
+             (u = g[(b.y + 1) * w + b.x - 1], (int)(h - (u >> 3)) < 0x50 && (u & 7) == type)))
+            goto set_fp;
+    }
+    if (((b.y <= 0 || a.y <= 0 || f[a.y * 12 + a.x - 0xc] == 0 ||
+          (u = g[(b.y - 1) * w + b.x], (int)(h - (u >> 3)) >= 0x50) || (u & 7) != type)) &&
+        ((b.y >= 0x3b || a.y >= 0xb || f[a.y * 12 + a.x + 0xc] == 0 ||
+          (u = g[(b.y + 1) * w + b.x], (int)(h - (u >> 3)) >= 0x50) || (u & 7) != type))) {
+        if (b.x >= 0x4f)
+            return;
+        if (a.x >= 0xb)
+            return;
+        if (b.y <= 0 || a.y <= 0 || f[a.y * 12 + a.x - 0xb] == 0 ||
+            (u = g[(b.y - 1) * w + b.x + 1], (int)(h - (u >> 3)) >= 0x50) || (u & 7) != type) {
+            k = a.y * 12 + a.x;
+            fp = f + k;
+            if (fp[1] == 0 || (u = cell[1], (int)(h - (u >> 3)) >= 0x50) || (u & 7) != type) {
+                if (b.y >= 0x3b)
+                    return;
+                if (a.y >= 0xb)
+                    return;
+                if (f[k + 0xd] == 0)
+                    return;
+                u = g[(b.y + 1) * w + b.x + 1];
+                if ((int)(h - (u >> 3)) >= 0x50)
+                    return;
+                if ((u & 7) != type)
+                    return;
+            }
+set_fp:
+            *fp = 1;
+            return;
+        }
+    }
+set_k:
+    f[a.y * 12 + a.x] = 1;
+}

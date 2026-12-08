@@ -1,70 +1,66 @@
-extern int fn_8267BE38();
-extern int fn_827A7D90();
-extern int fn_827A7DF8();
-extern int fn_827AE240();
+typedef struct Loader_827AE340 {
+    char pad0[0x8];
+    int wide;               /* 0x08 */
+    unsigned short *buffer; /* 0x0c */
+    int size;               /* 0x10 */
+} Loader_827AE340;
 
+typedef struct Movie_827AE340 {
+    char pad0[0x30];
+    char names[0x10]; /* 0x30 */
+} Movie_827AE340;
 
-void fn_827AE340(int param_1,unsigned __int64 param_2,__int64 param_3)
+extern void *fn_827A7D90(void *names, const void *text, int size);
+extern void *fn_827A7DF8(void *names, const void *text, int size);
+extern void fn_8267BE38(void *memory);
+extern void fn_827AE240(Movie_827AE340 *movie, void *target, void *name);
 
+void fn_827AE340(Loader_827AE340 *self, void *target, Movie_827AE340 *movie)
 {
-  unsigned int uVar1;
-  unsigned short *puVar2;
-  unsigned short *puVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned short *puVar6;
-  unsigned __int64 uVar7;
-  
-  puVar6 = *(unsigned short **)(param_1 + 0xc);
-  if (puVar6 == (unsigned short *)0x0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar1 = *(unsigned int *)(param_1 + 0x10);
-    uVar5 = (unsigned __int64)uVar1;
-    if (*puVar6 == 0xfffe) {
-      puVar3 = puVar6 + 1;
-      uVar5 = ((__int64)((int)uVar1 >> 1) + (unsigned __int64)((int)uVar1 < 0 && (uVar1 & 1) != 0)) - 1;
-      *(unsigned int *)(param_1 + 8) = 1;
-      uVar7 = uVar5;
-      if (0 < (__int64)uVar5) {
-        do {
-          puVar2 = puVar6 + 1;
-          puVar6 = puVar6 + 1;
-          *puVar6 = *puVar2 << 8 | *puVar2 >> 8;
-          uVar7 = uVar7 - 1;
-        } while (uVar7 != 0);
-      }
-    }
-    else if (*puVar6 == 0xfeff) {
-      puVar3 = puVar6 + 1;
-      uVar5 = ((__int64)((int)uVar1 >> 1) + (unsigned __int64)((int)uVar1 < 0 && (uVar1 & 1) != 0)) - 1;
-      *(unsigned int *)(param_1 + 8) = 1;
-      uVar7 = uVar5;
-      if (0 < (__int64)uVar5) {
-        do {
-          uVar7 = uVar7 - 1;
-        } while (uVar7 != 0);
-      }
-    }
-    else {
-      puVar3 = puVar6;
-      if ((((2 < (int)uVar1) && (*(char *)puVar6 == -0x11)) && ((char)*puVar6 == -0x45)) &&
-         (*(char *)(puVar6 + 1) == -0x41)) {
-        puVar3 = (unsigned short *)((int)puVar6 + 3);
-        uVar5 = uVar5 - 3;
-      }
-    }
-    if (*(int *)(param_1 + 8) == 1) {
-      uVar4 = fn_827A7DF8(param_3 + 0x30,puVar3,uVar5);
-    }
-    else {
-      uVar4 = fn_827A7D90();
-    }
-    fn_8267BE38(*(unsigned int *)(param_1 + 0xc));
-    *(unsigned int *)(param_1 + 0xc) = 0;
-  }
-  fn_827AE240(param_3,param_2,uVar4);
-  return;
-}
+    void *name;
+    unsigned short *buffer;
+    const char *text;
+    int size;
+    int i;
+    unsigned short *p;
 
+    buffer = self->buffer;
+    if (buffer == 0) {
+        name = 0;
+        fn_827AE240(movie, target, name);
+    } else {
+        text = (const char *)buffer;
+        size = self->size;
+        if (*buffer == 0xfffe) {
+            p = buffer + 1;
+            text = (const char *)p;
+            size = size / 2 - 1;
+            self->wide = 1;
+            for (i = 0; i < size; i++) {
+                p[i] = (unsigned short)((p[i] << 8) | (p[i] >> 8));
+            }
+        } else if (*buffer == 0xfeff) {
+            p = buffer + 1;
+            text = (const char *)p;
+            size = size / 2 - 1;
+            self->wide = 1;
+            for (i = 0; i < size; i++) {
+                p[i] = p[i];
+            }
+        } else if (size > 2 && ((char *)buffer)[0] == (char)0xef && ((char *)buffer)[1] == (char)0xbb &&
+                   ((char *)buffer)[2] == (char)0xbf) {
+            text += 3;
+            size -= 3;
+        }
+        if (self->wide != 1) {
+            name = fn_827A7D90(movie->names, text, size);
+            fn_8267BE38(self->buffer);
+            self->buffer = 0;
+        } else {
+            name = fn_827A7DF8(movie->names, text, size);
+            fn_8267BE38(self->buffer);
+            self->buffer = 0;
+        }
+        fn_827AE240(movie, target, name);
+    }
+}

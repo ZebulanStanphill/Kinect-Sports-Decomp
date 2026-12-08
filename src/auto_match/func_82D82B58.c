@@ -1,75 +1,73 @@
-extern unsigned int fStack_44;
-extern unsigned int fStack_48;
-extern unsigned int fStack_4c;
-extern unsigned int fStack_50;
-extern unsigned int fStack_54;
-extern unsigned int fStack_58;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+typedef struct StepInfo_82D82B58 {
+    float startTime;    /* 0x0 */
+    float endTime;      /* 0x4 */
+    float deltaTime;    /* 0x8 */
+    float invDeltaTime; /* 0xc */
+} StepInfo_82D82B58;
 
+typedef struct Entry_82D82B58 {
+    char pad0[0x48];
+    int f48; /* 0x48 */
+    int f4c; /* 0x4c */
+} Entry_82D82B58;
 
-void fn_82D82B58(int param_1)
+typedef struct EntryArray_82D82B58 {
+    Entry_82D82B58 **data; /* 0x0 */
+    int size;              /* 0x4 */
+    int capacity;          /* 0x8 */
+} EntryArray_82D82B58;
 
+typedef struct World_82D82B58 World_82D82B58;
+
+typedef struct WorldVtbl_82D82B58 {
+    void *slots0[7];
+    void (*m1c)(World_82D82B58 *world, int a, int b, void *owner, const StepInfo_82D82B58 *stepInfo,
+                int flag); /* 0x1c */
+} WorldVtbl_82D82B58;
+
+struct World_82D82B58 {
+    WorldVtbl_82D82B58 *vt; /* 0x0 */
+    char pad4[0x14];
+    float currentTime; /* 0x18 */
+};
+
+typedef struct Owner_82D82B58 {
+    char pad0[8];
+    World_82D82B58 *world; /* 0x8 */
+    char padc[0x1c];
+    EntryArray_82D82B58 first;  /* 0x28 */
+    EntryArray_82D82B58 second; /* 0x34 */
+} Owner_82D82B58;
+
+static __forceinline void InitStepInfo(StepInfo_82D82B58 *stepInfo, float startTime, float endTime)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
-  float fStack_54;
-  float fStack_50;
-  float fStack_4c;
-  float fStack_48;
-  float fStack_44;
-  
-  iVar2 = 0;
-  dVar5 = (double)lbl_82002AE0;
-  dVar6 = (double)lbl_821AAD20;
-  if (0 < *(int *)(param_1 + 0x2c)) {
-    iVar3 = 0;
-    do {
-      fStack_60 = *(float *)(*(int *)(param_1 + 8) + 0x18);
-      fStack_58 = fStack_60 - fStack_60;
-      iVar1 = *(int *)(iVar3 + *(int *)(param_1 + 0x28));
-      dVar4 = dVar6;
-      if ((double)fStack_58 != dVar6) {
-        dVar4 = (double)(float)(dVar5 / (double)fStack_58);
-      }
-      fStack_54 = (float)dVar4;
-      fStack_5c = fStack_60;
-      (**(int (***)())(**(int **)(param_1 + 8) + 0x1c))
-                (*(int **)(param_1 + 8),*(unsigned int *)(iVar1 + 0x48),*(unsigned int *)(iVar1 + 0x4c),
-                 param_1,&fStack_60,1);
-      iVar2 = iVar2 + 1;
-      iVar3 = iVar3 + 4;
-    } while (iVar2 < *(int *)(param_1 + 0x2c));
-  }
-  iVar2 = 0;
-  if (0 < *(int *)(param_1 + 0x38)) {
-    iVar3 = 0;
-    do {
-      fStack_50 = *(float *)(*(int *)(param_1 + 8) + 0x18);
-      fStack_48 = fStack_50 - fStack_50;
-      iVar1 = *(int *)(iVar3 + *(int *)(param_1 + 0x34));
-      dVar4 = dVar6;
-      if ((double)fStack_48 != dVar6) {
-        dVar4 = (double)(float)(dVar5 / (double)fStack_48);
-      }
-      fStack_44 = (float)dVar4;
-      fStack_4c = fStack_50;
-      (**(int (***)())(**(int **)(param_1 + 8) + 0x1c))
-                (*(int **)(param_1 + 8),*(unsigned int *)(iVar1 + 0x48),*(unsigned int *)(iVar1 + 0x4c),
-                 param_1,&fStack_50,1);
-      iVar2 = iVar2 + 1;
-      iVar3 = iVar3 + 4;
-    } while (iVar2 < *(int *)(param_1 + 0x38));
-  }
-  return;
+
+    stepInfo->startTime = startTime;
+    stepInfo->endTime = endTime;
+    stepInfo->deltaTime = endTime - startTime;
+    stepInfo->invDeltaTime = stepInfo->deltaTime == 0.0f ? 0.0f : 1.0f / stepInfo->deltaTime;
 }
 
+void fn_82D82B58(Owner_82D82B58 *self)
+{
+    EntryArray_82D82B58 *list = &self->first;
+    StepInfo_82D82B58 firstInfo;
+    StepInfo_82D82B58 secondInfo;
+    int i;
+
+    for (i = 0; i < list->size; i++) {
+        Entry_82D82B58 *entry = list->data[i];
+        int b = entry->f4c;
+        int a = entry->f48;
+        InitStepInfo(&firstInfo, self->world->currentTime, self->world->currentTime);
+        self->world->vt->m1c(self->world, a, b, self, &firstInfo, 1);
+    }
+    list = &self->second;
+    for (i = 0; i < self->second.size; i++) {
+        Entry_82D82B58 *entry = list->data[i];
+        int b = entry->f4c;
+        int a = entry->f48;
+        InitStepInfo(&secondInfo, self->world->currentTime, self->world->currentTime);
+        self->world->vt->m1c(self->world, a, b, self, &secondInfo, 1);
+    }
+}

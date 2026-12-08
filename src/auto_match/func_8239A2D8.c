@@ -1,252 +1,188 @@
-#include "xdk/vectorintrinsics.h"
+/* Chooses what the crowd looks at this frame: the middle of the players on the active side, a
+ * randomly alternating side while idle, the ball or the tracked object, with the height kept
+ * between 1.0 and 1.3, and hands the point to the crowd group. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int fn_822ABA88();
-extern int fn_822B6A58();
-extern int fn_82397D50();
-extern int fn_82397ED8();
-extern void fn_82399CB8();
-extern void fn_824C8210(unsigned int, __vector4);
-extern int fn_824C97F0();
-extern int fn_8255AEF0();
-extern float lbl_8218E8E8;
-extern float lbl_8218E8FC;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
 
-__vector4 fn_8239A2D8(unsigned int r3, double f1)
+typedef struct Group_8239A2D8 {
+    char pad00[0x8];
+    unsigned int count; /* 0x08 */
+} Group_8239A2D8;
+
+typedef struct List_8239A2D8 {
+    Group_8239A2D8 **groups; /* 0x00 */
+    char pad04[0xc];
+    int current; /* 0x10 */
+} List_8239A2D8;
+
+typedef struct ListVec_8239A2D8 {
+    List_8239A2D8 **begin; /* 0x00 */
+    List_8239A2D8 **end;   /* 0x04 */
+} ListVec_8239A2D8;
+
+typedef struct Player_8239A2D8 {
+    char pad00[0x80];
+    __vector4 position; /* 0x80 */
+} Player_8239A2D8;
+
+typedef struct Tracked_8239A2D8 {
+    char pad000[0x10];
+    __vector4 position; /* 0x010 */
+    char pad020[0x134];
+    int visible; /* 0x154 */
+} Tracked_8239A2D8;
+
+typedef struct Fan_8239A2D8 {
+    char pad00[0x28];
+    char *animator; /* 0x28 */
+} Fan_8239A2D8;
+
+typedef struct FanRef_8239A2D8 {
+    Fan_8239A2D8 *fan; /* 0x00 */
+    int pad04;         /* 0x04 */
+} FanRef_8239A2D8;
+
+typedef struct Crowd_8239A2D8 {
+    FanRef_8239A2D8 *begin; /* 0x00 */
+    FanRef_8239A2D8 *end;   /* 0x04 */
+} Crowd_8239A2D8;
+
+typedef struct Game_8239A2D8 {
+    char pad000[0x81c];
+    char events[4]; /* 0x81c */
+} Game_8239A2D8;
+
+typedef struct Sport_8239A2D8 {
+    char pad000[0x8];
+    ListVec_8239A2D8 *lists; /* 0x008 */
+    char pad00c[0x9c];
+    Crowd_8239A2D8 *crowd; /* 0x0a8 */
+    char pad0ac[0xc8];
+    Game_8239A2D8 *game; /* 0x174 */
+    int state;           /* 0x178 */
+    char pad17c[0x68];
+    Tracked_8239A2D8 *tracked; /* 0x1e4 */
+    char pad1e8[0x10];
+    Player_8239A2D8 *ball; /* 0x1f8 */
+    char pad1fc[0x66c];
+    char sleepEvent[8]; /* 0x868 */
+    float lookTimer;    /* 0x870 */
+    int lookSide;       /* 0x874 */
+} Sport_8239A2D8;
+
+extern unsigned int lbl_83265A28;
+
+int fn_8255AEF0(char *events, char *event);
+unsigned int fn_824C97F0(char *animator, char *name);
+int fn_82397ED8(Sport_8239A2D8 *self);
+int fn_82399CB8(Sport_8239A2D8 *self);
+Player_8239A2D8 *fn_822ABA88(Group_8239A2D8 *group, unsigned int index);
+__vector4 *fn_822B6A58(__vector4 *out, Player_8239A2D8 *player, int index);
+int fn_82397D50(Sport_8239A2D8 *self);
+void fn_824C8210(Crowd_8239A2D8 *crowd, __vector4 target);
+
+static __forceinline float NextRandom(unsigned int *seed)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v12, v13;
+    union {
+        unsigned int i;
+        float f;
+    } value;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (372))));
-    r31 = r3;
-    r4 = r3 + (2152);
-    f31 = f1;
-    r3 = r11 + (2076);
-    r3 = (unsigned int)fn_8255AEF0(r3, r4);
-    if (((r3) == (0))) goto L_8239A340;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (168))));
-    r30 = (unsigned int)(*(const unsigned int *)((r11)));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r30) == (r29))) goto L_8239A340;
-L_8239A324:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r4 = r28;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r3 = (unsigned int)fn_824C97F0(r3, r4);
-    r30 = r30 + (8);
-    if (((r30) != (r29))) goto L_8239A324;
-L_8239A340:
-    r3 = r31;
-    r3 = (unsigned int)fn_82397ED8(r3);
-    if (((r3) == (0))) goto L_8239A3FC;
-    r3 = r31;
-    fn_82399CB8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (r3 << 2);
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    r5 = 3;
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (r10 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    if (((r9) <= (1))) goto L_8239A3F0;
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r4 = r3;
-    r5 = 3;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_8218E8E8;
-    v0 = *(const __vector4 *)(r3);
-    r10 = (unsigned int)&lbl_8218E8E8;
-    v13 = *(const __vector4 *)(r11);
-    v0 = __vaddfp(v13, v0);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v1 = __vmulfp(v0, v13);
-    goto L_8239A698;
-L_8239A3F0:
-    r11 = ((unsigned int)stack) + (96);
-    v1 = *(const __vector4 *)(r11);
-    goto L_8239A698;
-L_8239A3FC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (376))));
-    if (((r11) != (2))) goto L_8239A548;
-    f0 = (double)(*(const float *)(((char *)(r31) + (2160))));
-    r10 = (unsigned int)&lbl_821CA45C;
-    f13 = (double)(float)(f0 - f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(float *)(((char *)(r31) + (2160))) = (float)(f13);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    if (((f13) > (f12))) goto L_8239A488;
-    r10 = (unsigned int)&lbl_83265A28;
-    r11 = 0x00190000u;
-    r9 = (unsigned int)&lbl_8218E8FC;
-    r7 = r11 | 0x660Du;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r11 = (unsigned int)((int)r11 * (int)r7);
-    f13 = (double)(*(const float *)((&lbl_8218E8FC)));
-    r11 = r11 + (1013907456);
-    r11 = r11 + (-3233);
-    r9 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2164))));
-    r10 = r9 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
-    f11 = (double)(*(const float *)((stack + (80))));
-    f11 = (double)(float)(f11 - f0);
-    *(unsigned int *)(((char *)(r31) + (2164))) = (unsigned int)(r11);
-    f13 = (double)(float)(f11 * f13 + f0);
-    *(float *)(((char *)(r31) + (2160))) = (float)(f13);
-L_8239A488:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2164))));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r10 = 128;
-    r9 = ((unsigned int)stack) + (96);
-    r7 = (unsigned int)&lbl_8218E8E8;
-    r11 = (unsigned int)&lbl_821954B0;
-    r5 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    r10 = (unsigned int)&lbl_8218E8E8;
-    *(__vector4 *)(r9) = v0;
-    r11 = (unsigned int)&lbl_821954B0;
-    f11 = (double)(*(const float *)((stack + (100))));
-    f13 = (double)(float)(f11 - f0);
-    f13 = (double)(*(const float *)(((char *)(r10) + (14040))));
-    r6 = ((((r7 << 27) | (r7 >> 5))) & 0x00000004u);
-    r10 = ((((r7 << 30) | (r7 >> 2))) & 0x00000004u);
-    r9 = r11 + (40);
-    r10 = (r6 | r10);
-    r11 = r11 + (40);
-    r7 = ((unsigned int)stack) + (96);
-    r6 = ((unsigned int)stack) + (104);
-    f10 = (double)(*(const float *)(((const char *)(r9) + (int)(r10))));
-    f0 = (f10 >= 0.0) ? f11 : f0;
-    v1 = __lvlx((const void *)(r7), (int)(0));
-    v0 = __lvlx((const void *)(r6), (int)(0));
-    f11 = (double)(float)(f0 - f13);
-    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f12 >= 0.0) ? f13 : f0;
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __lvlx((const void *)(r5), (int)(0));
-    goto L_8239A68C;
-L_8239A548:
-    r3 = r31;
-    r3 = (unsigned int)fn_82397D50(r3);
-    if (((r3) == (0))) goto L_8239A5CC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (504))));
-    if (((r11) == (0))) goto L_8239A5CC;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r9 = 128;
-    r8 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    r6 = (unsigned int)&lbl_821954B0;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    r9 = (unsigned int)&lbl_8218E8E8;
-    *(__vector4 *)(r8) = v0;
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)&lbl_8218E8E8;
-    f11 = (double)(*(const float *)((stack + (100))));
-    f12 = (double)(float)(f11 - f0);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f12 = (double)(*(const float *)(((char *)(r10) + (14040))));
-    r6 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
-    r10 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
-    r8 = ((unsigned int)stack) + (96);
-    r10 = (r6 | r10);
-    v1 = __lvlx((const void *)(r8), (int)(0));
-    r8 = ((unsigned int)stack) + (104);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    goto L_8239A648;
-L_8239A5CC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (484))));
-    if (((r11) == (0))) goto L_8239A6A0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (340))));
-    if (((r10) == (0))) goto L_8239A6A0;
-    r10 = 16;
-    r9 = ((unsigned int)stack) + (96);
-    r8 = (unsigned int)&lbl_821CA45C;
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_821CA45C;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r10 = (unsigned int)&lbl_8218E8E8;
-    *(__vector4 *)(r9) = v0;
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_8218E8E8;
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r8) + (4))));
-    r8 = ((unsigned int)stack) + (96);
-    f12 = (double)(*(const float *)(((char *)(r10) + (14040))));
-    r10 = ((unsigned int)stack) + (104);
-    v1 = __lvlx((const void *)(r8), (int)(0));
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    f11 = (double)(*(const float *)((stack + (100))));
-    f10 = (double)(float)(f11 - f0);
-    r8 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r8 | r10);
-L_8239A648:
-    r9 = r11 + (40);
-    r11 = r11 + (40);
-    r6 = ((unsigned int)stack) + (80);
-    f10 = (double)(*(const float *)(((const char *)(r9) + (int)(r10))));
-    f0 = (f10 >= 0.0) ? f11 : f0;
-    f11 = (double)(float)(f0 - f12);
-    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r9 | r10);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f13 >= 0.0) ? f12 : f0;
-    *(float *)((stack + (80))) = (float)(f0);
-    v12 = __lvlx((const void *)(r6), (int)(0));
-    v13 = __lvlx((const void *)(r7), (int)(0));
-L_8239A68C:
-    v1 = __vrlimi(v1, v12, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v1 = __vrlimi(v1, v0, 0x3, 2);
-L_8239A698:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (168))));
-    fn_824C8210(r3, v1);
-L_8239A6A0:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
+    *seed = *seed * 0x19660d + 0x3c6ef35f;
+    value.i = *seed & 0x7fffff | 0x3f800000;
+    return value.f - 1.0f;
+}
+
+static __forceinline float RandomBetween(unsigned int *seed, float minimum, float maximum)
+{
+    return minimum + (maximum - minimum) * NextRandom(seed);
+}
+
+static __forceinline float Max(float a, float b)
+{
+    return a - b >= 0.0f ? a : b;
+}
+
+static __forceinline float Min(float a, float b)
+{
+    return b - a >= 0.0f ? a : b;
+}
+
+static __forceinline __vector4 VectorSet(const float *x, const float *y, const float *z, const float *w)
+{
+    __vector4 vx = __lvlx(x, 0);
+    __vector4 vy = __lvlx(y, 0);
+    __vector4 vz = __lvlx(z, 0);
+    __vector4 vw = __lvlx(w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    return __vspltw(__lvlx(&value, 0), 0);
+}
+
+/* The point at head height above a position. */
+static __forceinline __vector4 LookTarget(__vector4 position)
+{
+    float height = Min(1.3f, Max(position.vector4_f32[1], 1.0f));
+    float zero = 0.0f;
+
+    return VectorSet(&position.vector4_f32[0], &height, &position.vector4_f32[2], &zero);
+}
+
+void fn_8239A2D8(Sport_8239A2D8 *self, float dt)
+{
+    __vector4 target;
+
+    if (fn_8255AEF0(self->game->events, self->sleepEvent) != 0) {
+        FanRef_8239A2D8 *it;
+        FanRef_8239A2D8 *end;
+
+        for (it = self->crowd->begin, end = self->crowd->end; it != end; it++) {
+            fn_824C97F0(it->fan->animator, "Sleep");
+        }
+    }
+    if (fn_82397ED8(self) != 0) {
+        List_8239A2D8 *list = self->lists->begin[fn_82399CB8(self)];
+        __vector4 first;
+        __vector4 second;
+
+        fn_822B6A58(&first, fn_822ABA88(list->groups[list->current], 0), 3);
+        if (list->groups[list->current]->count > 1) {
+            target = __vmulfp(
+                __vaddfp(first, *fn_822B6A58(&second, fn_822ABA88(list->groups[list->current], 1), 3)),
+                Replicate(0.5f));
+        } else {
+            target = first;
+        }
+    } else if (self->state == 2) {
+        List_8239A2D8 *list;
+
+        self->lookTimer -= dt;
+        if (!(self->lookTimer > 0.0f)) {
+            float delay = RandomBetween(&lbl_83265A28, 1.0f, 5.0f);
+
+            self->lookSide = self->lookSide == 0;
+            self->lookTimer = delay;
+        }
+        list = self->lists->begin[self->lookSide];
+        target = LookTarget(fn_822ABA88(list->groups[list->current], 0)->position);
+    } else if (fn_82397D50(self) != 0 && self->ball != 0) {
+        target = LookTarget(self->ball->position);
+    } else if (self->tracked != 0 && self->tracked->visible != 0) {
+        target = LookTarget(self->tracked->position);
+    } else {
+        return;
+    }
+    fn_824C8210(self->crowd, target);
 }

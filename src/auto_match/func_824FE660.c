@@ -1,93 +1,104 @@
-#include "xdk/vectorintrinsics.h"
+/* Bounce response: reflects the object's velocity (0xbd0) and its last displacement
+   (0x50 - 0xbc0) about the contact normal; both keep their lengths, are scaled by the given
+   factor, and the displacement is shortened by (1 - friction) and offset by the contact point. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_821CA45C[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_824FE660(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1)
+extern const float lbl_821CA45C[2];
+
+typedef struct Ball_824FE660 {
+    char pad0[0x50];
+    __vector4 position;          /* 0x50 */
+    char pad60[0xbc0 - 0x60];
+    __vector4 previous;          /* 0xbc0 */
+    __vector4 velocity;          /* 0xbd0 */
+} Ball_824FE660;
+
+typedef struct Contact_824FE660 {
+    float pad0;
+    float friction;              /* 0x04 */
+    char pad8[0x8];
+    __vector4 point;             /* 0x10 */
+    __vector4 normal;            /* 0x20 */
+} Contact_824FE660;
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v2, v3, v4, v5, v6, v7, v9, v10, v11, v12, v13, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = 3008;
-    v0 = __vspltisw(0x1);
-    r10 = 80;
-    v31 = __vspltisw(0x0);
-    r9 = 3024;
-    v22 = v1;
-    r8 = 32;
-    f13 = (double)(*(const float *)(((char *)(r4) + (4))));
-    v0 = __vcfsx(v0, 0x1);
-    r7 = ((unsigned int)stack) + (-16);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (3008)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    v12 = *(const __vector4 *)(((const char *)(r3) + (80)));
-    r10 = ((unsigned int)stack) + (-16);
-    v21 = __vsubfp(v12, v13);
-    v20 = *(const __vector4 *)(((const char *)(r3) + (3024)));
-    v19 = __vmsum3fp(v20, v20);
-    v18 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    r8 = ((unsigned int)stack) + (-16);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r9 = ((unsigned int)stack) + (-32);
-    r3 = 16;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f0 - f13);
-    v28 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    v17 = __vmsum3fp(v21, v21);
-    v13 = __vrsqrtefp(v19);
-    v12 = __vrsqrtefp(v19);
-    v5 = __vmulfp(v19, v0);
-    v3 = __vmulfp(v19, v0);
-    v24 = __vcmpeqfp(v19, v31);
-    v25 = __vcmpeqfp(v19, v31);
-    v10 = __vrsqrtefp(v17);
-    v11 = __vrsqrtefp(v17);
-    v4 = __vmulfp(v13, v13);
-    v2 = __vmulfp(v12, v12);
-    v26 = __vcmpeqfp(v17, v31);
-    v27 = __vcmpeqfp(v17, v31);
-    v1 = __vmulfp(v17, v0);
-    v30 = __vmulfp(v17, v0);
-    v31 = __vmulfp(v10, v10);
-    v29 = __vmulfp(v11, v11);
-    v23 = __vnmsubfp(v5, v4, v0);
-    v5 = __vnmsubfp(v3, v2, v0);
-    v4 = __vnmsubfp(v1, v31, v0);
-    v0 = __vnmsubfp(v30, v29, v0);
-    v3 = __vmaddfp(v13, v23, v13);
-    v12 = __vmaddfp(v12, v5, v12);
-    v13 = __vmaddfp(v10, v4, v10);
-    v0 = __vmaddfp(v11, v0, v11);
-    v11 = __vmulfp(v20, v3);
-    v12 = __vmulfp(v19, v12);
-    v13 = __vmulfp(v21, v13);
-    v0 = __vmulfp(v17, v0);
-    v5 = __vsel(v11, v19, v24);
-    v11 = __vsel(v12, v19, v25);
-    v7 = __vmsum3fp(v5, v18);
-    *(__vector4 *)(r7) = v11;
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    v6 = __vspltw(v11, 0x0);
-    v10 = __vsel(v13, v17, v26);
-    v13 = __vsel(v0, v17, v27);
-    v11 = __vmsum3fp(v10, v18);
-    *(__vector4 *)(r10) = v13;
-    v13 = __vaddfp(v7, v7);
-    f13 = (double)(*(const float *)((stack + (-16))));
-    f0 = (double)(float)(f0 * f13);
-    v11 = __vaddfp(v11, v11);
-    *(float *)((stack + (-32))) = (float)(f0);
-    v12 = __vnmsubfp(v13, v18, v5);
-    v9 = __lvlx((const void *)(r9), (int)(0));
-    v9 = __vspltw(v9, 0x0);
-    v10 = __vnmsubfp(v11, v18, v10);
-    v13 = __vmulfp(v12, v22);
-    v0 = __vmulfp(v10, v22);
-    v13 = __vmulfp(v13, v6);
-    v0 = __vmaddfp(v0, v9, v28);
-    *(__vector4 *)(r6) = v13;
-    *(__vector4 *)(r5) = v0;
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Reflect3(__vector4 i, __vector4 n)
+{
+    __vector4 r = __vmsum3fp(i, n);
+    r = __vaddfp(r, r);
+    return __vnmsubfp(r, n, i);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
+
+void fn_824FE660(const Ball_824FE660 *ball, const Contact_824FE660 *contact, __vector4 *position,
+                 __vector4 *velocity, __vector4 scale)
+{
+    __vector4 d = __vsubfp(ball->position, ball->previous);
+    __vector4 v = ball->velocity;
+    __vector4 dist = Length3(d);
+    __vector4 speed = Length3(v);
+    __vector4 nd = Normalize3(d);
+    __vector4 nv = Normalize3(v);
+    __vector4 rd = Reflect3(nd, contact->normal);
+    __vector4 rv = Reflect3(nv, contact->normal);
+    float k = (lbl_821CA45C[1] - contact->friction) * dist.vector4_f32[0];
+
+    *position = __vmaddfp(__vmulfp(rd, scale), Replicate(k), contact->point);
+    *velocity = __vmulfp(__vmulfp(rv, scale), Replicate(speed.vector4_f32[0]));
 }

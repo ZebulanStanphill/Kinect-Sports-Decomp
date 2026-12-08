@@ -1,76 +1,87 @@
-extern int fn_82230300();
-extern int fn_822315A0();
-extern int fn_824844E0();
-extern int fn_824872A8();
-extern int fn_82512B70();
-extern int fn_8251FA58();
-extern int fn_8254B4E8();
-extern int fn_825604A0();
-extern int fn_8265CA20();
-extern int XMemCpy();
-extern int fn_82F4DE00();
-extern int fn_82F4DE48();
+typedef struct Ref_8247A428 { void *f0; void *f4; } Ref_8247A428;
+typedef struct Ctx_8247A428 { char pad[0x8c8]; int f8c8; } Ctx_8247A428;
+typedef struct Obj_8247A428 {
+    void *vt;
+    char pad4[8];
+    char str[0x5c4 - 0xc];
+    Ref_8247A428 *f5c4;
+    Ref_8247A428 *f5c8;
+    Ctx_8247A428 *f5cc;
+    void *f5d0;
+    char pad5d4[0x5e0 - 0x5d4];
+    char f5e0[0x764 - 0x5e0];
+    int f764;
+    int f768;
+    char pad76c[4];
+    Ref_8247A428 *f770;
+    char pad774[4];
+    char f778[0x2088 - 0x778];
+    void *f2088;
+} Obj_8247A428;
+
+extern void fn_82230300(void *s, int a, int b);
+extern void fn_822315A0(void *p);
+extern void fn_824844E0(void *p);
+extern void fn_824872A8(void *p);
+extern void fn_82512B70(void *p);
+extern void fn_8251FA58(void *p);
+extern void fn_8254B4E8(int p);
+extern void fn_825604A0(void *p);
+extern void fn_8265CA20(void *p);
+extern void XMemCpy(void *a, void *b, int n);
+extern void fn_82F4DE00(int a);
+extern void fn_82F4DE48(void);
 extern unsigned int lbl_821BD3D0;
 extern unsigned int lbl_821BE890;
 extern unsigned int lbl_821C2CCC;
-extern unsigned int lbl_832766F7;
-extern int (*lbl_8327677C)();
+extern char lbl_8328E788[];
+extern int lbl_83276774[];
 
-
-void fn_8247A428(unsigned int *param_1)
-
+void fn_8247A428(Obj_8247A428 *o)
 {
-  int *piVar1;
-  int iVar2;
-  
-  *param_1 = &lbl_821BD3D0;
-  if (param_1[0x1d9] != 0) {
-    fn_825604A0(param_1 + 0x178);
-    param_1[0x1d9] = 0;
-  }
-  if (param_1[0x174] != 0) {
-    fn_82512B70();
-  }
-  piVar1 = (int *)param_1[0x1dc];
-  lbl_832766F7 = 0;
-  if (piVar1 != (int *)0x0) {
-    if (*piVar1 != 0) {
-      fn_8251FA58();
-      *piVar1 = 0;
+    Ref_8247A428 *r;
+    o->vt = &lbl_821BD3D0;
+    if (o->f764 != 0) {
+        fn_825604A0(o->f5e0);
+        o->f764 = 0;
     }
-    fn_8265CA20(piVar1);
-  }
-  iVar2 = param_1[0x171];
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      fn_822315A0();
+    if (o->f5d0 != 0)
+        fn_82512B70(o->f5d0);
+    r = o->f770;
+    ((char *)lbl_83276774)[-0x7d] = 0;
+    if (r != 0) {
+        if (r->f0 != 0) {
+            fn_8251FA58(r->f0);
+            r->f0 = 0;
+        }
+        fn_8265CA20(r);
     }
-    fn_8265CA20(iVar2);
-    param_1[0x171] = 0;
-  }
-  iVar2 = param_1[0x172];
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      fn_822315A0();
+    r = o->f5c4;
+    if (r != 0) {
+        if (r->f4 != 0)
+            fn_822315A0(r->f4);
+        fn_8265CA20(r);
+        o->f5c4 = 0;
     }
-    fn_8265CA20(iVar2);
-    param_1[0x172] = 0;
-  }
-  if (param_1[0x1da] != 0) {
-    if (lbl_8327677C != (int (**)())0x0) {
-      (*lbl_8327677C)(0xffffffff821bd184,0xffffffff821bd0c8,0x1c8);
+    r = o->f5c8;
+    if (r != 0) {
+        if (r->f4 != 0)
+            fn_822315A0(r->f4);
+        fn_8265CA20(r);
+        o->f5c8 = 0;
     }
-    param_1[0x1da] = 0;
-  }
-  fn_8254B4E8(*(unsigned int *)(param_1[0x173] + 0x8c8));
-  XMemCpy(0xffffffff8328e788,param_1 + 0x1de,0x18d8);
-  fn_82F4DE00(0);
-  fn_82F4DE48();
-  param_1[0x822] = &lbl_821BE890;
-  fn_824872A8(param_1 + 0x822);
-  fn_824844E0(param_1 + 0x1de);
-  *param_1 = &lbl_821C2CCC;
-  fn_82230300(param_1 + 3,1,0);
-  return;
+    if (o->f768 != 0) {
+        if (((void (**)(const char *, const char *, int))lbl_83276774)[2] != 0)
+            ((void (**)(const char *, const char *, int))lbl_83276774)[2]("olympus::frontend::FrontendMain::~FrontendMain", "D:\\Work\\Incubation\\Olympus_Testing\\Incubation\\game\\scenecontroller\\scenecontroller_frontend\\scenecontroller_frontend_main.cpp", 0x1c8);
+        o->f768 = 0;
+    }
+    fn_8254B4E8(o->f5cc->f8c8);
+    XMemCpy(lbl_8328E788, o->f778, 0x18d8);
+    fn_82F4DE00(0);
+    fn_82F4DE48();
+    o->f2088 = &lbl_821BE890;
+    fn_824872A8(&o->f2088);
+    fn_824844E0(o->f778);
+    o->vt = &lbl_821C2CCC;
+    fn_82230300(o->str, 1, 0);
 }
-

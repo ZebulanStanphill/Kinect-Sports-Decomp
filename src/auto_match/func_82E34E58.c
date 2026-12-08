@@ -1,125 +1,171 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern int fn_82C3CD20();
-extern int fn_82E34D90();
-extern unsigned int lbl_821AAD20;
+typedef struct Info_82E34E58 {
+    int x0;             /* 0x00 */
+    int x4;             /* 0x04 */
+    int x8;             /* 0x08 */
+    int xc;             /* 0x0c */
+    int x10;            /* 0x10 */
+    unsigned int x14;   /* 0x14 */
+    int x18;            /* 0x18 */
+    int x1c;            /* 0x1c */
+    int x20;            /* 0x20 */
+    int x24;            /* 0x24 */
+    unsigned int x28;   /* 0x28 */
+    int x2c;            /* 0x2c */
+    unsigned int x30;   /* 0x30 */
+    unsigned int x34;   /* 0x34 */
+} Info_82E34E58;
 
+typedef struct Fmt_82E34E58 {
+    unsigned int x0;    /* 0x00 */
+    unsigned int x4;    /* 0x04 */
+    unsigned int x8;    /* 0x08 */
+    unsigned int xc;    /* 0x0c */
+    unsigned int x10;   /* 0x10 */
+    int x14;            /* 0x14 */
+} Fmt_82E34E58;
 
-unsigned __int64 fn_82E34E58(int param_1,int *param_2,unsigned int *param_3,unsigned short *param_4,unsigned __int64 *param_5)
+typedef struct Wave_82E34E58 {
+    unsigned short tag;         /* 0x00 */
+    unsigned short channels;    /* 0x02 */
+    unsigned int rate;          /* 0x04 */
+    unsigned int avg;           /* 0x08 */
+    unsigned short blockAlign;  /* 0x0c */
+    unsigned short bits;        /* 0x0e */
+    unsigned int x10;           /* 0x10 */
+    unsigned short flags;       /* 0x14 */
+    unsigned short pad16;       /* 0x16 */
+    unsigned int x18;           /* 0x18 */
+    unsigned int x1c;           /* 0x1c */
+    unsigned int x20;           /* 0x20 */
+    unsigned int x24;           /* 0x24 */
+} Wave_82E34E58;
 
+typedef union Loc_82E34E58 {
+    unsigned __int64 q;
+    float f;
+} Loc_82E34E58;
+
+extern int fn_82E34D90(Info_82E34E58 *info, Fmt_82E34E58 *fmt, Wave_82E34E58 *wf, Loc_82E34E58 *out);
+extern int fn_82C3CD20(int a, Fmt_82E34E58 *fmt);
+
+int fn_82E34E58(void *p1, Info_82E34E58 *info, Fmt_82E34E58 *fmt, Wave_82E34E58 *wf,
+                unsigned __int64 *p5)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  bool bVar7;
-  bool bVar8;
-  bool bVar9;
-  bool bVar10;
-  bool bVar11;
-  int iVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 auStack_60;
-  
-  uVar14 = 0;
-  if (param_5 == (unsigned __int64 *)0x0) {
-    uVar14 = fn_82E34D90(param_2,param_3,param_4,&auStack_60);
-    if ((int)uVar14 < 0) {
-      return uVar14;
-    }
-  }
-  else {
-    auStack_60 = *param_5;
-  }
-  if ((((param_1 != 0) && (param_2 != (int *)0x0)) && (param_4 != (unsigned short *)0x0)) &&
-     ((param_3 != (unsigned int *)0x0 && (iVar12 = fn_82C3CD20(0,param_3), iVar12 != 0)))) {
-    uVar1 = param_4[1];
-    if ((param_3[1] == (unsigned int)uVar1) &&
-       ((param_3[2] == *(unsigned int *)(param_4 + 8) && (uVar4 = *(unsigned int *)(param_4 + 2), *param_3 == uVar4)
-        ))) {
-      uVar2 = *param_4;
-      if ((uVar2 == 0x161) || (bVar7 = false, uVar2 == 0x165)) {
-        bVar7 = true;
-      }
-      if (((uVar2 == 0x162) || (uVar2 == 0x166)) || (bVar8 = false, uVar2 == 0x164)) {
-        bVar8 = true;
-      }
-      if ((uVar2 == 0x163) || (bVar9 = false, uVar2 == 0x167)) {
-        bVar9 = true;
-      }
-      if (((bVar7) || (bVar8)) || (bVar9)) {
-        iVar12 = param_2[1];
-        if ((iVar12 == 0) || (bVar10 = true, *param_2 == 0)) {
-          bVar10 = false;
-        }
-        if ((iVar12 == 0) || (bVar11 = true, *param_2 != 0)) {
-          bVar11 = false;
-        }
-        uVar13 = param_3[4];
-        if (((((((uVar13 == 2) || (uVar13 == 3)) || (uVar13 == 4)) &&
-              ((iVar5 = *param_2, iVar5 == 0 || (lbl_821AAD20 <= ((unsigned int)((unsigned __int64)(auStack_60) >> 32)))))) &&
-             ((iVar6 = param_2[4], iVar6 == 0 ||
-              ((iVar5 != 0 &&
-               ((iVar6 == 0 ||
-                ((!bVar10 &&
-                 ((iVar6 == 0 ||
-                  ((param_2[0xd] != 0 &&
-                   ((iVar6 == 0 ||
-                    ((unsigned __int64)param_4[6] << 3 <=
-                     ((__int64)param_2[0xd] * (__int64)param_2[0xc] & 0xffffffffU) / 1000)))))))))
-                ))))))) &&
-            ((param_2[3] == 0 ||
-             (((!bVar10 && (iVar5 != 0)) || ((unsigned int)(*(int *)(param_4 + 4) << 3) < (unsigned int)param_2[10])
-              ))))) && (0x7f < (unsigned int)(*(int *)(param_4 + 4) << 3))) {
-          uVar3 = param_4[7];
-          uVar13 = (unsigned int)uVar3;
-          if ((((unsigned int)(*(int *)(param_4 + 4) << 3) <= uVar3 * uVar4 * (unsigned int)uVar1) &&
-              (param_4[6] != 0)) && (uVar1 != 0)) {
-            if ((8 < uVar1) || ((bVar7 && ((2 < uVar1 || (0xf < *(unsigned int *)(param_4 + 0x10))))))) {
-              return 0xffffffff80040000;
-            }
-            if (*(int *)(param_4 + 0xe) != 0) {
-              if (uVar4 < 8000) {
-                return 0xffffffff80040000;
-              }
-              if (96000 < uVar4) {
-                return 0xffffffff80040000;
-              }
-              if ((bVar7) && (uVar3 != 0x10)) {
-                return 0xffffffff80040000;
-              }
-              if ((((bVar8) || (bVar9)) && (uVar13 != 0x10)) && (uVar13 != 0x18)) {
-                return 0xffffffff80040000;
-              }
-              if (uVar2 < 0x161) {
-                return 0xffffffff80040000;
-              }
-              if (0x167 < uVar2) {
-                return 0xffffffff80040000;
-              }
-              if (((*(int *)(param_4 + 0xc) != 0) &&
-                  (((iVar5 == 0 || (iVar12 != 0)) ||
-                   (((unsigned int)param_2[5] < 0x65 && (param_2[5] != 0)))))) &&
-                 ((((!bVar8 && (!bVar9)) || ((param_4[10] & 1) == 0)) ||
-                  (((((param_3[5] == 0 && (param_3[3] == uVar13)) && (bVar9)) &&
-                    (((iVar5 == 0 || (iVar12 != 0)) || (param_2[5] == 100)))) &&
-                   ((!bVar11 && (!bVar10)))))))) {
-                if ((*(unsigned int *)(param_4 + 0x10) <= *(unsigned int *)(param_4 + 0x12)) &&
-                   ((*(unsigned int *)(param_4 + 0x10) != 0 && (*(unsigned int *)(param_4 + 0x12) < 0x100)))) {
-                  return uVar14;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return 0xffffffff80070057;
-}
+    int hr;
+    Loc_82E34E58 loc;
+    unsigned int ch;
+    unsigned int rate;
+    unsigned int tag;
+    int isA;
+    int isB;
+    int isC;
+    int both;
+    int onlyX4;
 
+    hr = 0;
+    if (p5 != 0) {
+        loc.q = *p5;
+    } else {
+        hr = fn_82E34D90(info, fmt, wf, &loc);
+        if (hr < 0)
+            goto done;
+    }
+    if (p1 == 0 || info == 0 || wf == 0 || fmt == 0)
+        goto invalid;
+    if (fn_82C3CD20(0, fmt) == 0)
+        goto invalid;
+    ch = wf->channels;
+    if (fmt->x4 != ch)
+        goto invalid;
+    if (fmt->x8 != wf->x10)
+        goto invalid;
+    rate = wf->rate;
+    if (fmt->x0 != rate)
+        goto invalid;
+
+    tag = wf->tag;
+    isA = (tag == 0x161 || tag == 0x165);
+    isB = (tag == 0x162 || tag == 0x166 || tag == 0x164);
+    isC = (tag == 0x163 || tag == 0x167);
+    if (!isA && !isB && !isC)
+        goto invalid;
+
+    both = (info->x4 != 0 && info->x0 != 0);
+    onlyX4 = (info->x4 != 0 && info->x0 == 0);
+
+    if (fmt->x10 != 2 && fmt->x10 != 3 && fmt->x10 != 4)
+        goto invalid;
+    if (info->x0 != 0 && loc.f < 0.0f)
+        goto invalid;
+    if (!((info->x10 == 0 || info->x0 != 0) &&
+          (info->x10 == 0 || !both) &&
+          (info->x10 == 0 || info->x34 != 0) &&
+          (info->x10 == 0 || (unsigned int)wf->blockAlign * 8 <= info->x34 * info->x30 / 1000)))
+        goto invalid;
+    if (info->xc != 0 && (both || info->x0 == 0) && info->x28 <= wf->avg * 8)
+        goto invalid;
+    if (wf->avg * 8 < 0x80)
+        goto invalid;
+    if (wf->avg * 8 > wf->bits * rate * ch)
+        goto invalid;
+    if (wf->blockAlign == 0)
+        goto invalid;
+    if (ch == 0)
+        goto invalid;
+    if (ch > 8) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (isA && (ch > 2 || wf->x20 > 0xf)) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (wf->x1c == 0)
+        goto invalid;
+    if (rate < 8000) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (rate > 96000) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (isA && wf->bits != 16) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if ((isB || isC) && wf->bits != 16 && wf->bits != 24) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (tag < 0x161) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (tag > 0x167) {
+        hr = 0x80040000;
+        goto done;
+    }
+    if (wf->x18 == 0)
+        goto invalid;
+    if (info->x0 != 0 && info->x4 == 0 && (info->x14 > 100 || info->x14 == 0))
+        goto invalid;
+    if ((isB || isC) && (wf->flags & 1) != 0) {
+        if (fmt->x14 != 0)
+            goto invalid;
+        if (fmt->xc != wf->bits)
+            goto invalid;
+        if (!isC)
+            goto invalid;
+        if (info->x0 != 0 && info->x4 == 0 && info->x14 != 100)
+            goto invalid;
+        if (onlyX4 || both)
+            goto invalid;
+    }
+    if (wf->x24 >= wf->x20 && wf->x20 >= 1 && wf->x24 <= 0xff)
+        goto done;
+invalid:
+    hr = 0x80070057;
+done:
+    return hr;
+}

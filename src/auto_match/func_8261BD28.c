@@ -1,64 +1,74 @@
-extern int fn_82522ED8();
-extern int fn_825A23C0();
-extern int fn_825A2410();
-extern int fn_8261BE28();
-extern unsigned int lbl_832749B4;
-extern unsigned int lbl_83274A04;
+typedef struct Block_8261BD28 {
+    unsigned short count;
+    unsigned short stride;
+    char *begin;
+    char *cur;
+    char *end;
+} Block_8261BD28;
 
+typedef struct Record_8261BD28 {
+    unsigned int size;   /* 0x0: offset to the next record */
+    unsigned short pad4; /* 0x4 */
+    unsigned short id;   /* 0x6 */
+} Record_8261BD28;
 
-void fn_8261BD28(unsigned int *param_1)
+typedef struct Table_8261BD28 {
+    unsigned int records;  /* 0x0: number of records */
+    unsigned int pad4;     /* 0x4 */
+    Record_8261BD28 first; /* 0x8 */
+} Table_8261BD28;
 
+typedef struct Groups_8261BD28 {
+    char pad0[0x84];
+    unsigned short ids[4][10]; /* 0x84 */
+    int count;                 /* 0xd4 */
+} Groups_8261BD28;
+
+extern Groups_8261BD28 lbl_83274930;
+
+extern Block_8261BD28 *fn_825A23C0(int count, int stride);
+extern void **fn_825A2410(Block_8261BD28 **block);
+extern void fn_8261BE28(Block_8261BD28 *block);
+extern void fn_82522ED8(void *block);
+
+static __forceinline Record_8261BD28 *FindRecord(Table_8261BD28 *table, unsigned short id)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  __int64 lVar6;
-  int iVar7;
-  short *psVar8;
-  int aiStack_50;
-  
-  if (lbl_83274A04 != 0) {
-    aiStack_50 = fn_825A23C0(4,4);
-    iVar7 = 0;
-    if (0 < lbl_83274A04) {
-      psVar8 = &lbl_832749B4;
-      do {
-        iVar5 = 0;
-        lVar6 = 10;
-        do {
-          if (*psVar8 != 0) {
-            puVar4 = param_1 + 2;
-            uVar3 = 0;
-            if (*param_1 != 0) {
-              do {
-                if (*(short *)((int)puVar4 + 6) == *psVar8) goto LAB_8261bdc0;
-                uVar3 = uVar3 + 1;
-                puVar4 = (unsigned int *)(*puVar4 + (int)puVar4);
-              } while (uVar3 < *param_1);
-            }
-            puVar4 = (unsigned int *)0x0;
-LAB_8261bdc0:
-            if (puVar4 != (unsigned int *)0x0) {
-              puVar1 = (unsigned int *)fn_825A2410(&aiStack_50);
-              iVar5 = iVar5 + 1;
-              *puVar1 = puVar4;
-            }
-          }
-          lVar6 = lVar6 + -1;
-          psVar8 = psVar8 + 1;
-        } while (lVar6 != 0);
-        iVar2 = aiStack_50;
-        if (1 < iVar5) {
-          iVar2 = fn_8261BE28();
-        }
-        iVar7 = iVar7 + 1;
-        *(unsigned int *)(iVar2 + 8) = *(unsigned int *)(iVar2 + 4);
-      } while (iVar7 < lbl_83274A04);
+    Record_8261BD28 *record = &table->first;
+    unsigned int i;
+    for (i = 0; i < table->records; i++) {
+        if (record->id == id)
+            return record;
+        record = (Record_8261BD28 *)((char *)record + record->size);
     }
-    fn_82522ED8();
-  }
-  return;
+    return 0;
 }
 
+void fn_8261BD28(Table_8261BD28 *table)
+{
+    Block_8261BD28 *block;
+    Record_8261BD28 *record;
+    int group;
+    int found;
+    int i;
+
+    if (lbl_83274930.count == 0)
+        return;
+    block = fn_825A23C0(4, 4);
+    for (group = 0; group < lbl_83274930.count; group++) {
+        found = 0;
+        for (i = 0; i < 10; i++) {
+            unsigned short key = lbl_83274930.ids[group][i];
+            if (key != 0) {
+                record = FindRecord(table, key);
+                if (record != 0) {
+                    *fn_825A2410(&block) = record;
+                    found++;
+                }
+            }
+        }
+        if (found > 1)
+            fn_8261BE28(block);
+        block->cur = block->begin;
+    }
+    fn_82522ED8(block);
+}

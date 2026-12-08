@@ -1,111 +1,54 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Fetch_82A9B120 {
+    unsigned int info;     /* 0x0 */
+    unsigned int semantic; /* 0x4 */
+} Fetch_82A9B120;
 
-extern void fn_82A99B70();
-extern void fn_82A99BC8();
-extern void fn_82A99C28();
-extern void fn_82A99D88();
-extern void fn_82A9A810();
-extern void fn_82A9A860();
-extern int sprintf();
-extern unsigned int lbl_820D29A4[];
-extern unsigned int lbl_82196F10[];
-extern unsigned int lbl_82196F18[];
+typedef struct List_82A9B120 {
+    Fetch_82A9B120 *data; /* 0x0 */
+    unsigned int count;   /* 0x4 */
+} List_82A9B120;
 
-unsigned int fn_82A9B120(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern char lbl_820D29A4[];
+extern char lbl_82196F10[];
+extern char lbl_82196F18[];
+extern void fn_82A99BC8(void *);
+extern void fn_82A99B70(void *, const char *, ...);
+extern void fn_82A9A860(void *);
+extern void fn_82A9A810(void *);
+extern void fn_82A99C28(void *, const char *);
+extern void fn_82A99D88(void *, const char *, const char *);
+extern int sprintf(char *, const char *, ...);
+
+static __forceinline void Attribute_82A9B120(void *writer, const char *name, int value)
 {
-    __declspec(align(16)) unsigned char stack[240];
-    unsigned int r8, r9, r10, r11, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    fn_82A99B70(writer, " %s=\"%d\"", name, value);
+}
 
-    r3 = r4;
-    r31 = r4;
-    r20 = r5;
-    r16 = r6;
-    fn_82A99BC8(r3);
-    r3 = r31;
-    r5 = r15;
-    r4 = r17;
-    fn_82A99B70(r3, r4);
-    r3 = r31;
-    fn_82A9A860(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (4))));
-    r11 = (r11 << 3);
-    r30 = (unsigned int)(*(const unsigned int *)((r20)));
-    r11 = r11 + r30;
-    if (((r30) >= (r11))) goto L_82A9B2D8;
-    r3 = (unsigned int)&lbl_82196F10;
-    r4 = (unsigned int)&lbl_82196F18;
-    r8 = (unsigned int)&lbl_820D29A4;
-    r19 = (unsigned int)&lbl_82196F10;
-    r18 = (unsigned int)&lbl_82196F18;
-    r29 = (unsigned int)&lbl_820D29A4;
-L_82A9B1D8:
-    r3 = r31;
-    fn_82A99BC8(r3);
-    r5 = r22;
-    r4 = r17;
-    r3 = r31;
-    fn_82A99B70(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r23;
-    r11 = (r11 >> 20);
-    r4 = r28;
-    r3 = r31;
-    r6 = r11 + r16;
-    fn_82A99B70(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r24;
-    r4 = r28;
-    r3 = r31;
-    r6 = ((r11 >> 14) & 0x0000003Fu);
-    fn_82A99B70(r3, r4);
-    r11 = 0;
-    r4 = r25;
-    *(unsigned char *)((stack + (84))) = (unsigned char)(r11);
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = ((r11 >> 2) & 0x00000007u);
-    r9 = ((r11 >> 5) & 0x00000007u);
-    r8 = ((r11 >> 8) & 0x00000007u);
-    r11 = ((r11 >> 11) & 0x00000007u);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r29))));
-    r9 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r29))));
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r8) + (int)(r29))));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r29))));
-    *(unsigned char *)((stack + (80))) = (unsigned char)(r10);
-    *(unsigned char *)((stack + (81))) = (unsigned char)(r9);
-    *(unsigned char *)((stack + (82))) = (unsigned char)(r8);
-    *(unsigned char *)((stack + (83))) = (unsigned char)(r11);
-    fn_82A99D88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r4 = r26;
-    r3 = ((unsigned int)stack) + (80);
-    r5 = ((r11 >> 23) & 0x000000FFu);
-    r3 = (unsigned int)sprintf(r3, r4, r5);
-    r4 = r27;
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    fn_82A99D88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r5 = r18;
-    r11 = ((r11) & 0x00400000u);
-    if (((r11) != (0))) goto L_82A9B2A8;
-    r5 = r19;
-L_82A9B2A8:
-    r4 = r21;
-    r3 = r31;
-    fn_82A99D88(r3, r4, r5);
-    r3 = r31;
-    fn_82A9A810(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)((r20)));
-    r30 = r30 + (8);
-    r11 = (r11 << 3);
-    r11 = r11 + r10;
-    if (((r30) < (r11))) goto L_82A9B1D8;
-L_82A9B2D8:
-    r4 = r15;
-    r3 = r31;
-    fn_82A99C28(r3, r4);
-    return r3;
+void fn_82A9B120(void *self, void *writer, List_82A9B120 *fetches, int addressBase)
+{
+    Fetch_82A9B120 *fetch;
+    char text[0x10];
+    fn_82A99BC8(writer);
+    fn_82A99B70(writer, "<%s", "VfetchInfo");
+    fn_82A9A860(writer);
+    for (fetch = fetches->data; fetch < fetches->data + fetches->count; fetch++) {
+        fn_82A99BC8(writer);
+        fn_82A99B70(writer, "<%s", "vfetch");
+        Attribute_82A9B120(writer, "Address", (fetch->info >> 20) + addressBase);
+        Attribute_82A9B120(writer, "Register", (fetch->info >> 14) & 0x3f);
+        text[4] = 0;
+        {
+            unsigned int info = fetch->info;
+            text[0] = lbl_820D29A4[(info >> 2) & 7];
+            text[1] = lbl_820D29A4[(info >> 5) & 7];
+            text[2] = lbl_820D29A4[(info >> 8) & 7];
+            text[3] = lbl_820D29A4[(info >> 11) & 7];
+        }
+        fn_82A99D88(writer, "DestSwizzle", text);
+        sprintf(text, "0x%02x", (fetch->semantic >> 23) & 0xff);
+        fn_82A99D88(writer, "Semantic", text);
+        fn_82A99D88(writer, "End", (fetch->semantic & 0x400000) ? lbl_82196F18 : lbl_82196F10);
+        fn_82A9A810(writer);
+    }
+    fn_82A99C28(writer, "VfetchInfo");
 }

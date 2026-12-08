@@ -1,40 +1,34 @@
-extern int fn_82C06348();
-extern int fn_82C0BF28();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_820EC6C8;
-extern unsigned int lbl_821AAD20;
+extern void fn_82C06348(void *);
+extern void fn_82C0BF28(void *);
+extern char lbl_820EC6C8[];
+extern float lbl_82002AE0;
 
-
-unsigned int * fn_82C042E8(unsigned int *param_1)
-
+void *fn_82C042E8(char *o)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  fn_82C06348();
-  *param_1 = &lbl_820EC6C8;
-  fn_82C0BF28(param_1 + 0x11);
-  fn_82C0BF28(param_1 + 0x23);
-  fn_82C0BF28(param_1 + 0x35);
-  *(unsigned __int64 *)(param_1 + 0x48) = 0;
-  *(unsigned __int64 *)(param_1 + 0x4c) = 0;
-  *(unsigned __int64 *)(param_1 + 0x4a) = 0;
-  param_1[0x4e] = 0;
-  param_1[0x4f] = 0;
-  uVar2 = lbl_821AAD20;
-  param_1[0x50] = 0;
-  uVar1 = lbl_82002AE0;
-  param_1[0x51] = 0;
-  param_1[0x54] = uVar2;
-  param_1[0x55] = uVar1;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x52] = 0;
-  param_1[0x53] = 0;
-  return param_1;
+  float z, c;
+  fn_82C06348(o);
+  *(char **)o = lbl_820EC6C8;
+  fn_82C0BF28(o + 0x44);
+  fn_82C0BF28(o + 0x8c);
+  fn_82C0BF28(o + 0xd4);
+  *(unsigned __int64 *)(o + 0x120) = 0;
+  *(int *)(o + 0x140) = 0;
+  *(int *)(o + 0x13c) = 0;
+  *(int *)(o + 0x144) = 0;
+  z = 0.0f;
+  c = lbl_82002AE0;
+  *(int *)(o + 0x138) = 0;
+  *(float *)(o + 0x150) = z;
+  *(float *)(o + 0x154) = c;
+  *(unsigned __int64 *)(o + 0x130) = 0;
+  *(unsigned __int64 *)(o + 0x128) = 0;
+  *(int *)(o + 0x2c) = 0;
+  *(int *)(o + 0x30) = 0;
+  *(int *)(o + 0x34) = 0;
+  *(int *)(o + 0x38) = 0;
+  *(int *)(o + 0x3c) = 0;
+  *(int *)(o + 0x40) = 0;
+  *(int *)(o + 0x148) = 0;
+  *(int *)(o + 0x14c) = 0;
+  return o;
 }
-

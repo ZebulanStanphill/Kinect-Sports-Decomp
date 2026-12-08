@@ -1,51 +1,26 @@
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Range_824B5408 {
+    char pad000[8];
+    float lower; /* 0x08 */
+    float upper; /* 0x0c */
+    int pad010;
+} Range_824B5408;
 
+extern const Range_824B5408 lbl_831C4584[3];
+extern const float lbl_821CA45C[2];
+extern float fn_82539560(float, float, float, float, float);
 
-double fn_824B5408(int param_1)
-
+float fn_824B5408(const char *self)
 {
-  float fVar1;
-  int iVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  
-  iVar2 = *(int *)(param_1 + 0x48);
-  if (iVar2 == 1) {
-    iVar2 = -0x7ce3ba7c;
-  }
-  else if (iVar2 == 2) {
-    iVar2 = -0x7ce3ba68;
-  }
-  else {
-    if (iVar2 != 3) {
-      return (double)ltcg_pool_0_0f;
+    const Range_824B5408 *range;
+    int kind = *(const int *)(self + 0x48);
+    if (kind == 1) {
+        range = &lbl_831C4584[0];
+    } else if (kind == 2) {
+        range = &lbl_831C4584[1];
+    } else if (kind == 3) {
+        range = &lbl_831C4584[2];
+    } else {
+        return 0.0f;
     }
-    iVar2 = -0x7ce3ba54;
-  }
-  fVar1 = *(float *)(iVar2 + 8);
-  dVar4 = (double)ltcg_pool_0_0f;
-  dVar5 = (double)lbl_821CA460;
-  if (*(float *)(iVar2 + 0xc) != fVar1) {
-    dVar3 = (double)(float)((double)((*(float *)(param_1 + 0x4c) - fVar1) /
-                                    (*(float *)(iVar2 + 0xc) - fVar1)) *
-                            (double)(float)(dVar5 - dVar4) + dVar4);
-    if (dVar5 <= dVar4) {
-      if (dVar5 <= dVar3) {
-        if (dVar4 < dVar3) {
-          return dVar4;
-        }
-        return dVar3;
-      }
-    }
-    else if (dVar3 <= dVar5) {
-      if (dVar3 < dVar4) {
-        return dVar4;
-      }
-      return dVar3;
-    }
-  }
-  return dVar5;
+    return fn_82539560(*(const float *)(self + 0x4c), range->lower, range->upper, 0.0f, lbl_821CA45C[1]);
 }
-

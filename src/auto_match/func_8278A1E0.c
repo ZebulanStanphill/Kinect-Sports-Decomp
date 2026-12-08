@@ -1,49 +1,51 @@
-extern unsigned int fStack_28;
-extern unsigned int fStack_2c;
-extern unsigned int fStack_30;
-extern int fn_82788DD0();
-extern int fn_82789C08();
+typedef struct Elem_8278A1E0 {
+    float x;            /* 0x0 */
+    float y;            /* 0x4 */
+    unsigned int flags; /* 0x8 */
+} Elem_8278A1E0;
 
+typedef struct Deque_8278A1E0 {
+    unsigned int size;        /* 0x0 */
+    int pad4[2];              /* 0x4 */
+    Elem_8278A1E0 **blocks;   /* 0xc */
+} Deque_8278A1E0;
 
-unsigned __int64 fn_8278A1E0(unsigned int *param_1,unsigned __int64 param_2,unsigned int param_3,unsigned __int64 param_4)
+extern int fn_82788DD0(Deque_8278A1E0 *deque, unsigned int id, float x, float y);
+extern void fn_82789C08(Deque_8278A1E0 *deque, Elem_8278A1E0 *elem);
 
+unsigned int fn_8278A1E0(Deque_8278A1E0 *deque, unsigned int index, unsigned int other,
+                         unsigned int fallback)
 {
-  unsigned int uVar1;
-  float fVar2;
-  float *pfVar3;
-  unsigned int uVar4;
-  struct { float first; float second; } stack_pair_30;
+    Elem_8278A1E0 *elem;
+    unsigned int flags;
+    unsigned int id;
+    int found;
+    Elem_8278A1E0 copy;
 
-  float fStack_28;
-  
-  uVar1 = param_1[3];
-  pfVar3 = (float *)(*(int *)(((unsigned int)param_2 >> 6 & 0x3fffffc) + uVar1) +
-                    ((unsigned int)param_2 & 0xff) * 0xc);
-  fVar2 = pfVar3[2];
-  if (((unsigned int)fVar2 & 0x80000000) != 0) {
-    uVar4 = *(unsigned int *)(*(int *)((param_3 >> 6 & 0x3fffffc) + uVar1) + (param_3 & 0xff) * 0xc + 8);
-    if ((uVar4 & 0x80000000) != 0) {
-      uVar4 = *(unsigned int *)(*(int *)(((unsigned int)((param_4 & 0xffffffff) >> 6) & 0x3fffffc) + uVar1) +
-                        ((unsigned int)param_4 & 0xff) * 0xc + 8);
-    }
-    uVar4 = uVar4 & 0xffffff;
-    if (((unsigned int)fVar2 & 0xffffff) != uVar4) {
-      if (((unsigned int)fVar2 & 0x8000000) == 0) {
-        pfVar3[2] = (float)((unsigned int)fVar2 & 0xff000000 | uVar4 | 0x18000000);
-      }
-      else {
-        stack_pair_30.first = *pfVar3;
-        stack_pair_30.second = pfVar3[1];
-        fStack_28 = pfVar3[2];
-        param_2 = fn_82788DD0((double)stack_pair_30.first,(double)stack_pair_30.second,param_1,uVar4);
-        if ((int)param_2 < 0) {
-          param_2 = (unsigned __int64)*param_1;
-          fStack_28 = (float)((unsigned int)fVar2 & 0xff000000 | uVar4 | 0x10000000);
-          fn_82789C08(param_1,&stack_pair_30.first);
+    elem = &deque->blocks[index >> 8][index & 0xff];
+    flags = elem->flags;
+    if ((flags & 0x80000000) != 0) {
+        id = deque->blocks[other >> 8][other & 0xff].flags;
+        if ((id & 0x80000000) != 0) {
+            id = deque->blocks[fallback >> 8][fallback & 0xff].flags & 0xffffff;
+        } else {
+            id = id & 0xffffff;
         }
-      }
+        if ((flags & 0xffffff) != id) {
+            if ((flags & 0x8000000) != 0) {
+                copy = *elem;
+                found = fn_82788DD0(deque, id, copy.x, copy.y);
+                if (found >= 0) {
+                    index = found;
+                } else {
+                    index = deque->size;
+                    copy.flags = (flags & 0xff000000) | id | 0x10000000;
+                    fn_82789C08(deque, &copy);
+                }
+            } else {
+                elem->flags = (flags & 0xff000000) | id | 0x18000000;
+            }
+        }
     }
-  }
-  return param_2;
+    return index;
 }
-

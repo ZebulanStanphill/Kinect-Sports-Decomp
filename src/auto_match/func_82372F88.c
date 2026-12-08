@@ -1,57 +1,59 @@
-__int64 fn_82372F88(int param_1)
+typedef struct Player_82387EE8 {
+    char pad0[0x20];
+    float score; /* 0x20 */
+} Player_82387EE8;
 
+typedef struct Team_82387EE8 {
+    Player_82387EE8 **players; /* 0x0 */
+    int pad4[3];
+    int current; /* 0x10 */
+} Team_82387EE8;
+
+typedef struct Teams_82387EE8 {
+    Team_82387EE8 *team0; /* 0x0 */
+    Team_82387EE8 *team1; /* 0x4 */
+} Teams_82387EE8;
+
+typedef struct Rules_82372F88 {
+    char pad0[0x148];
+    int pointsToWin; /* 0x148 */
+    int winMargin;   /* 0x14c */
+    int pointsLimit; /* 0x150 */
+} Rules_82372F88;
+
+typedef struct Game_82372F88 {
+    char pad0[0x8];
+    Teams_82387EE8 **teams; /* 0x8 */
+    char pad1[0x1f8];
+    int f204; /* 0x204 */
+    char pad2[0x58];
+    Rules_82372F88 *rules; /* 0x260 */
+} Game_82372F88;
+
+int fn_82372F88(Game_82372F88 *game)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  int aiStack_20 [6];
-  
-  iVar10 = *(int *)(param_1 + 0x260);
-  piVar3 = *(int **)**(int **)(param_1 + 8);
-  piVar4 = (int *)((int *)**(int **)(param_1 + 8))[1];
-  uVar1 = (unsigned int)*(float *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x20);
-  uVar2 = (unsigned int)*(float *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x20);
-  uVar9 = (unsigned __int64)uVar1;
-  uVar8 = (unsigned __int64)uVar2;
-  if (*(int *)(param_1 + 0x204) == 0) {
-    uVar5 = *(unsigned int *)(iVar10 + 0x148);
-    uVar6 = *(unsigned int *)(iVar10 + 0x14c);
-    aiStack_20[0] = (((int)uVar1 >> 0x1f) - ((int)uVar5 >> 0x1f)) + (unsigned int)(uVar5 <= uVar9);
-    aiStack_20[1] = (((int)uVar2 >> 0x1f) - ((int)uVar5 >> 0x1f)) + (unsigned int)(uVar5 <= uVar8);
-    aiStack_20[2] =
-         (((int)(uVar9 - uVar8) >> 0x1f) - ((int)uVar6 >> 0x1f)) +
-         (unsigned int)((unsigned __int64)uVar6 <= uVar9 - uVar8);
-    aiStack_20[3] =
-         (((int)(uVar8 - uVar9) >> 0x1f) - ((int)uVar6 >> 0x1f)) +
-         (unsigned int)((unsigned __int64)uVar6 <= uVar8 - uVar9);
-    if (((int)uVar1 < *(int *)(iVar10 + 0x150)) && ((int)uVar2 < *(int *)(iVar10 + 0x150))) {
-      lVar7 = 0;
-      iVar10 = 0;
-      do {
-        if ((*(int *)((int)aiStack_20 + iVar10) != 0) &&
-           (*(int *)((int)aiStack_20 + iVar10 + 8) != 0)) {
-          return lVar7;
-        }
-        iVar10 = iVar10 + 4;
-        lVar7 = lVar7 + 1;
-      } while (iVar10 < 8);
-      lVar7 = -1;
-    }
-    else {
-      lVar7 = (unsigned __int64)(uVar1 >> 0x1f) + (__int64)((int)uVar2 >> 0x1f) +
-              (unsigned __int64)(uVar9 <= uVar8);
-    }
-  }
-  else {
-    lVar7 = 0;
-  }
-  return lVar7;
-}
+    Rules_82372F88 *rules = game->rules;
+    Teams_82387EE8 *teams = *game->teams;
+    int score0 = (int)teams->team0->players[teams->team0->current]->score;
+    int score1 = (int)teams->team1->players[teams->team1->current]->score;
+    int reached[2];
+    int leading[2];
+    int i;
 
+    if (game->f204 == 0) {
+        reached[0] = score0 >= rules->pointsToWin;
+        reached[1] = score1 >= rules->pointsToWin;
+        leading[0] = score0 - score1 >= rules->winMargin;
+        leading[1] = score1 - score0 >= rules->winMargin;
+        if (score0 < rules->pointsLimit && score1 < rules->pointsLimit) {
+            for (i = 0; i < 2; i++) {
+                if (reached[i] != 0 && leading[i] != 0) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        return score1 >= score0;
+    }
+    return 0;
+}

@@ -1,69 +1,66 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_82304648 {
+    char pad0[0x1c];
+    int id;      /* 0x1c */
+    float value; /* 0x20 */
+    float pad24; /* 0x24 */
+    float other; /* 0x28 */
+    char pad2c[0x14];
+} Entry_82304648;
 
-extern float fn_82809CB0();
+typedef struct Tracker_82304648 {
+    char pad0[0x50];
+    int active; /* 0x50 */
+    char pad54[0x8];
+    int field5c; /* 0x5c */
+    int field60; /* 0x60 */
+    char pad64[0x30];
+    Entry_82304648 *begin; /* 0x94 */
+    Entry_82304648 *end;   /* 0x98 */
+    char pad9c[0x148];
+    int mode;       /* 0x1e4 */
+    int positiveId; /* 0x1e8 */
+    int negativeId; /* 0x1ec */
+} Tracker_82304648;
+
+static __forceinline int NotEnd(Entry_82304648 *a, Entry_82304648 *b)
+{
+    if (a != b) {
+        return 1;
+    }
+    return 0;
+}
+
+extern float fn_82809CB0(float x);
+extern const float lbl_821922C0[0x1c];
 extern float lbl_831DF1B0;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
-
-void fn_82304648(int param_1)
-
+void fn_82304648(Tracker_82304648 *self)
 {
-  int iVar1;
-  int iVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  float fVar7;
-  
-  *(undefined4 *)(param_1 + 0x5c) = 0;
-  *(undefined4 *)(param_1 + 0x60) = 0;
-  dVar6 = (double)lbl_831DF1B0;
-  *(undefined4 *)(param_1 + 0x1e8) = 0;
-  dVar5 = 10.0;
-  *(undefined4 *)(param_1 + 0x1ec) = 0;
-  *(undefined4 *)(param_1 + 0x50) = 1;
-  *(undefined4 *)(param_1 + 0x1e4) = 4;
-  iVar1 = *(int *)(param_1 + 0x98);
-  dVar4 = 0.0;
-  for (iVar2 = *(int *)(param_1 + 0x94); iVar2 != iVar1; iVar2 = iVar2 + 0x40) {
-    fVar7 = fn_82809CB0(*(float *)(iVar2 + 0x20));
-    dVar3 = (double)fVar7;
-    fVar7 = fn_82809CB0(*(float *)(iVar2 + 0x28));
-    if ((double)fVar7 < dVar3) {
-      dVar3 = (double)*(float *)(iVar2 + 0x20);
-      if (dVar3 <= dVar4) {
-        if (dVar6 < dVar3) {
-          *(undefined4 *)(param_1 + 0x1ec) = *(undefined4 *)(iVar2 + 0x1c);
-          dVar6 = (double)*(float *)(iVar2 + 0x20);
+    float lowest = lbl_831DF1B0;
+    float highest;
+    Entry_82304648 *entry;
+    Entry_82304648 *end;
+    int *pPositiveId = &self->positiveId;
+
+    self->field5c = 0;
+    highest = lbl_821922C0[4];
+    self->active = 1;
+    self->negativeId = 0;
+    self->mode = 4;
+    (*pPositiveId) = 0;
+    self->field60 = 0;
+    for (entry = self->begin, end = self->end; NotEnd(entry, end); entry++) {
+        if (fn_82809CB0(entry->value) > fn_82809CB0(entry->other)) {
+            float value = entry->value;
+            if (value > 0.0f) {
+                if (value < highest) {
+                    (*pPositiveId) = entry->id;
+                    highest = entry->value;
+                }
+            } else if (value > lowest) {
+                self->negativeId = entry->id;
+                lowest = entry->value;
+            }
         }
-      }
-      else if (dVar3 < dVar5) {
-        *(undefined4 *)(param_1 + 0x1e8) = *(undefined4 *)(iVar2 + 0x1c);
-        dVar5 = (double)*(float *)(iVar2 + 0x20);
-      }
     }
-  }
-  return;
 }

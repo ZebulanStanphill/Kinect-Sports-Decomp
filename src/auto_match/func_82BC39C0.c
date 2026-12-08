@@ -1,17 +1,21 @@
-extern int fn_82BC33B0();
-extern unsigned int lbl_820E40A0;
+struct Inst_82BC39C0 {
+    void *vtable;
+    int pad04[3];
+    int f10;
+    int f14;
+    int pad18[14];
+    int f50;
+};
 
+extern void fn_82BC33B0(struct Inst_82BC39C0 *self, int op, void *ctx);
+extern char lbl_820E40A0[];
 
-void fn_82BC39C0(unsigned __int64 param_1,unsigned __int64 param_2)
-
+struct Inst_82BC39C0 *fn_82BC39C0(struct Inst_82BC39C0 *self, void *ctx)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_82BC33B0(param_1,0x76,param_2);
-  puVar1[0x14] = 0;
-  *puVar1 = &lbl_820E40A0;
-  puVar1[4] = 1;
-  puVar1[5] = 0;
-  return;
+    fn_82BC33B0(self, 0x76, ctx);
+    self->f50 = 0;
+    self->vtable = lbl_820E40A0;
+    self->f10 = 1;
+    self->f14 = 0;
+    return self;
 }
-

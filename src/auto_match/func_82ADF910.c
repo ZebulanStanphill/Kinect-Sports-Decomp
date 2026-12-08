@@ -1,307 +1,208 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned __int64 Bits_82ADF910;
 
-extern int LZCOUNT();
-extern int fn_82ADF288();
-extern void fn_82AE5AC8();
+typedef struct Nibbles_82ADF910 {
+    unsigned int words[1];
+} Nibbles_82ADF910;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct Context_82ADF910 {
+    char pad0[0x2a0];
+    int bitsetWords;
+    char pad2A4[0x318 - 0x2a4];
+    unsigned int componentLimit;
+} Context_82ADF910;
 
-uint * fn_82ADF910(uint *param_1,int param_2,int param_3,int param_4,undefined4 param_5,uint param_6
-                  ,ulonglong param_7,undefined4 param_8)
+typedef struct Value_82ADF910 {
+    Bits_82ADF910 *live[4];
+    Bits_82ADF910 *defined[4];
+    char pad20[8];
+    Bits_82ADF910 masks[19];
+    unsigned int flags;
+} Value_82ADF910;
 
+typedef struct Allocation_82ADF910 {
+    Context_82ADF910 *context;
+    int pad4;
+    Bits_82ADF910 used[4];
+} Allocation_82ADF910;
+
+extern void fn_82AE5AC8(Allocation_82ADF910 *alloc, unsigned int first, unsigned int count);
+extern int fn_82ADF288(Context_82ADF910 *context, Value_82ADF910 *src, Value_82ADF910 *dst,
+                       unsigned int swizzle, unsigned int count, unsigned int skipMask, int arg,
+                       Allocation_82ADF910 *alloc, Nibbles_82ADF910 *freeCounts);
+
+static __forceinline unsigned int GetBits(const Nibbles_82ADF910 *array, unsigned int lo, unsigned int hi)
 {
-  unsigned int stack0x00000034 = 0;
+    return (((2u << (hi & 31)) - 1) & array->words[lo >> 5] & (~0u << (lo & 31))) >> (lo & 31);
+}
 
-  int iVar1;
-  ulonglong *puVar2;
-  ulonglong uVar3;
-  bool bVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  uint *puVar8;
-  uint uVar9;
-  uint uVar10;
-  ulonglong uVar11;
-  ulonglong *puVar12;
-  ulonglong *puVar14;
-  int iVar15;
-  uint uVar16;
-  ulonglong uVar13;
-  ulonglong uVar17;
-  uint uVar18;
-  uint uVar19;
-  uint uVar20;
-  uint uVar21;
-  uint uVar23;
-  uint uVar24;
-  ulonglong uVar22;
-  int iStack0000001c;
-  undefined4 uStack00000034;
-  undefined4 uStack00000044;
-  undefined4 uStack0000004c;
-  uint auStack_d0 [2];
-  ulonglong uStack_c8;
-  int aiStack_c0 [4];
-  undefined8 uStack_b0;
-  undefined8 uStack_a8;
-  undefined8 uStack_a0;
-  
-  *param_1 = 0;
-  uStack00000044 = (undefined4)param_7;
-  uVar19 = 0;
-  uVar16 = *(uint *)(param_4 + 0xc0);
-  uVar9 = *(uint *)(param_3 + 0xc0);
-  uVar3 = (ulonglong)uVar9 & 7;
-  uVar22 = (ulonglong)uVar16 & 7;
-  uVar17 = param_7;
-  if ((uVar16 & 7) != 0) {
-    uVar11 = 0;
-    iVar7 = 5;
-    do {
-      if (((uint)(1 << (uVar19 & 0x3f)) & uVar17) == 0) {
-        uVar21 = 0;
-        uVar20 = (uint)uVar11;
-        if ((uVar9 & 7) != 0) {
-          iVar1 = *(int *)(param_2 + 0x2a0);
-          iVar6 = 5;
-          puVar8 = (uint *)(param_3 + 0x10);
-          puVar2 = (ulonglong *)((int *)(uVar20 + param_4))[4];
-          do {
-            if (puVar2 < puVar2 + iVar1) {
-              puVar14 = puVar2;
-              do {
-                if ((*(ulonglong *)((puVar8[-4] - (int)puVar2) + (int)puVar14) & *puVar14) != 0) {
-                  bVar4 = true;
-                  goto LAB_82adf9f8;
-                }
-                puVar14 = puVar14 + 1;
-              } while (puVar14 < puVar2 + iVar1);
-            }
-            bVar4 = false;
-LAB_82adf9f8:
-            if (bVar4) {
-LAB_82adfa98:
-              uVar10 = (uint)((uVar11 & 0xffffffff) >> 3) & 0x1ffffffc;
-              *(uint *)((int)auStack_d0 + uVar10) =
-                   (1 << (uVar21 & 0x3f)) << (uVar20 & 0x1f) | *(uint *)((int)auStack_d0 + uVar10);
-              uStack_c8 = uVar11;
-            }
-            else {
-              puVar14 = (ulonglong *)*puVar8;
-              puVar12 = puVar14 + iVar1;
-              if (puVar14 < puVar12) {
-                iVar15 = *(int *)(uVar20 + param_4) - (int)puVar14;
-                do {
-                  if ((*(ulonglong *)(iVar15 + (int)puVar14) & *puVar14) != 0) {
-                    bVar4 = true;
-                    goto LAB_82adfa40;
-                  }
-                  puVar14 = puVar14 + 1;
-                } while (puVar14 < puVar12);
-              }
-              bVar4 = false;
-LAB_82adfa40:
-              if (bVar4) goto LAB_82adfa98;
-              if (((uVar16 & 0x40000000) != 0) && ((uVar9 & 0x40000000) != 0)) {
-                iVar15 = 0;
-                do {
-                  if ((*(ulonglong *)((iVar7 + iVar15) * 8 + param_4) |
-                      *(ulonglong *)((iVar6 + iVar15) * 8 + param_3)) != 0xffffffffffffffff) {
-                    bVar4 = true;
-                    goto LAB_82adfa90;
-                  }
-                  iVar15 = iVar15 + 1;
-                } while (iVar15 < 4);
-                bVar4 = false;
-LAB_82adfa90:
-                if (!bVar4) goto LAB_82adfa98;
-              }
-            }
-            uVar21 = uVar21 + 1;
-            puVar8 = puVar8 + 1;
-            iVar6 = iVar6 + 5;
-          } while (uVar21 < uVar3);
-          uVar17 = param_7 & 0xffffffff;
+static __forceinline unsigned int GetNibble(const Nibbles_82ADF910 *array, unsigned int index)
+{
+    return GetBits(array, index * 4, index * 4 + 3);
+}
+
+static __forceinline void SetNibble(Nibbles_82ADF910 *array, unsigned int index, unsigned int value)
+{
+    unsigned int lo = index * 4;
+    unsigned int mask = ((2u << ((lo + 3) & 31)) - 1) & (~0u << (lo & 31));
+
+    array->words[lo >> 5] = (array->words[lo >> 5] & ~mask) | (value << (lo & 31));
+}
+
+static __forceinline unsigned int BitCount(unsigned int mask)
+{
+    return (unsigned int)(0x8DA691691448ULL >> mask >> mask >> mask) & 7;
+}
+
+static __forceinline unsigned char Intersects(const Bits_82ADF910 *a, const Bits_82ADF910 *b, int words)
+{
+    const Bits_82ADF910 *end = a + words;
+
+    for (; a < end; a++, b++) {
+        if ((*b & *a) != 0) {
+            return 1;
         }
-        uVar21 = (uint)((uVar11 & 0xffffffff) >> 3) & 0x1ffffffc;
-        uVar10 = uVar20 & 0x1f;
-        uVar13 = (ulonglong)
-                 (((2 << (uVar20 + 3 & 0x1f)) - 1U & *(uint *)((int)auStack_d0 + uVar21) &
-                  -1 << uVar10) >> uVar10);
-        *(uint *)((int)auStack_d0 + uVar21 + 4) =
-             4 - ((uint)(((0x8da691691448U >> (uVar13 & 0x7f)) >> (uVar13 & 0x7f)) >>
-                        (uVar13 & 0x7f)) & 7) << uVar10 | *(uint *)((int)auStack_d0 + uVar21 + 4);
-      }
-      uVar19 = uVar19 + 1;
-      iVar7 = iVar7 + 5;
-      uVar11 = uVar11 + 4;
-    } while (uVar19 < uVar22);
-  }
-  uVar9 = 0;
-  if (param_6 != 0) {
-    uVar19 = 4;
-    do {
-      uVar21 = ((2 << (uVar19 + 3 & 0x1f)) - 1U &
-                *(uint *)((int)&stack0x00000034 + (uVar19 >> 3 & 0x1ffffffc)) &
-               -1 << (uVar19 & 0x1f)) >> (uVar19 & 0x1f);
-      uVar20 = uVar19 - 4 & 0x1f;
-      iVar7 = (uVar21 & 7) << 2;
-      uVar20 = 1 << (((2 << (uVar19 - 1 & 0x1f)) - 1U &
-                      *(uint *)((int)&stack0x00000034 + (uVar19 - 4 >> 3 & 0x1ffffffc)) &
-                     -1 << uVar20) >> uVar20 & 0x3f);
-      if ((((2 << (uVar21 * 4 + 3 & 0x1f)) - 1U &
-            *(uint *)((int)auStack_d0 + (uVar21 >> 1 & 0x1ffffffc)) & -1 << iVar7) >> iVar7 & uVar20
-          ) != 0) {
-        return param_1;
-      }
-      uVar10 = 0;
-      if ((uVar16 & 7) != 0) {
-        uVar24 = 0;
-        uVar11 = uVar22;
-        do {
-          uVar5 = uVar24 >> 3 & 0x1ffffffc;
-          uVar18 = uVar24 & 0x1f;
-          if (uVar10 == uVar21) {
-            uVar23 = ~((2 << (uVar24 + 3 & 0x1f)) - 1U & -1 << uVar18);
-            *(uint *)((int)auStack_d0 + uVar5 + 4) =
-                 uVar23 & *(uint *)((int)auStack_d0 + uVar5 + 4) | 1 << uVar18;
-            *(uint *)((int)auStack_d0 + uVar5) =
-                 0xf - uVar20 << uVar18 | uVar23 & *(uint *)((int)auStack_d0 + uVar5);
-          }
-          else {
-            uVar23 = *(uint *)((int)auStack_d0 + uVar5 + 4);
-            uVar18 = (2 << (uVar24 + 3 & 0x1f)) - 1U & -1 << uVar18;
-            *(uint *)((int)auStack_d0 + uVar5 + 4) =
-                 uVar23 & ~uVar18 | ((uVar18 & uVar23) >> (uVar24 & 0x1f)) + 1 << (uVar24 & 0x1f);
-            *(uint *)((int)auStack_d0 + uVar5) =
-                 uVar20 << (uVar24 & 0x1f) | *(uint *)((int)auStack_d0 + uVar5);
-          }
-          uVar10 = uVar10 + 1;
-          uVar24 = uVar24 + 4;
-          uVar11 = uVar11 - 1;
-        } while (uVar11 != 0);
-      }
-      uVar9 = uVar9 + 1;
-      uVar19 = uVar19 + 8;
-    } while (uVar9 < param_6);
-  }
-  uVar21 = 0xf;
-  uVar20 = 0;
-  uVar19 = 0;
-  uVar9 = 0;
-  if ((uVar16 & 7) != 0) {
-    do {
-      uVar20 = uVar9;
-      if (((uint)(1 << (uVar19 & 0x3f)) & uVar17) == 0) {
-        uVar16 = 0xffffffff;
-        uVar9 = 0xf;
-        uVar10 = 0;
-        uVar24 = 0;
-        do {
-          if ((((uint)(1 << (uVar10 & 0x3f)) & uVar17) == 0) &&
-             (uVar18 = ((2 << (uVar24 + 3 & 0x1f)) - 1U &
-                        *(uint *)((int)auStack_d0 + (uVar24 >> 3 & 0x1ffffffc) + 4) &
-                       -1 << (uVar24 & 0x1f)) >> (uVar24 & 0x1f), uVar18 < 9)) {
-            if (uVar18 == 0) {
-              return param_1;
-            }
-            if (uVar18 < uVar9) {
-              uVar16 = uVar10;
-              uVar9 = uVar18;
-            }
-          }
-          uVar10 = uVar10 + 1;
-          uVar24 = uVar24 + 4;
-        } while (uVar10 < uVar22);
-        uVar9 = uVar16 >> 1 & 0x1ffffffc;
-        iVar7 = (uVar16 & 7) << 2;
-        uVar16 = ((2 << (uVar16 * 4 + 3 & 0x1f)) - 1U & *(uint *)((int)auStack_d0 + uVar9) &
-                 -1 << iVar7) >> iVar7;
-        if (uVar16 == 0xf) {
-          return param_1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char HasGap(const Bits_82ADF910 *a, const Bits_82ADF910 *b)
+{
+    int k;
+
+    for (k = 0; k < 4; k++) {
+        if (~(a[k] | b[k]) != 0) {
+            return 1;
         }
-        uVar10 = uVar21 & ~uVar16;
-        uVar24 = 0;
-        uVar16 = 0;
-        uVar10 = uVar10 & ~(uVar10 - 1);
-        uVar21 = uVar21 - uVar10;
-        uVar20 = uVar10 | uVar20;
-        uVar11 = uVar22;
-        do {
-          if (((uint)(1 << (uVar24 & 0x3f)) & uVar17) == 0) {
-            uVar18 = uVar16 & 0x1f;
-            uVar5 = uVar16 >> 3 & 0x1ffffffc;
-            if ((((2 << (uVar16 + 3 & 0x1f)) - 1U & -1 << uVar18 &
-                 *(uint *)((int)auStack_d0 + uVar5)) >> uVar18 & uVar10) == 0) {
-              *(int *)((int)auStack_d0 + uVar5 + 4) =
-                   *(int *)((int)auStack_d0 + uVar5 + 4) - (1 << uVar18);
-              *(uint *)((int)auStack_d0 + uVar5) =
-                   uVar10 << uVar18 | *(uint *)((int)auStack_d0 + uVar5);
+    }
+    return 0;
+}
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+Nibbles_82ADF910 *fn_82ADF910(Nibbles_82ADF910 *result, Context_82ADF910 *context, Value_82ADF910 *src,
+                              Value_82ADF910 *dst, Nibbles_82ADF910 fixed, unsigned int fixedCount,
+                              unsigned int skipMask, int arg)
+{
+    Nibbles_82ADF910 conflicts;
+    Nibbles_82ADF910 freeCounts;
+    Allocation_82ADF910 alloc;
+    unsigned int srcCount;
+    unsigned int dstCount;
+    unsigned int i;
+    unsigned int j;
+    unsigned int f;
+    unsigned int comp;
+    unsigned int channels;
+    unsigned int best;
+    unsigned int bestCount;
+    unsigned int count;
+    unsigned int value;
+    unsigned int bit;
+    unsigned int available;
+    unsigned int used;
+    unsigned int total;
+    unsigned int limit;
+
+    result->words[0] = 0;
+    conflicts.words[0] = 0;
+    freeCounts.words[0] = 0;
+    srcCount = src->flags & 7;
+    dstCount = dst->flags & 7;
+    for (i = 0; i < dstCount; i++) {
+        if (skipMask & (1 << i)) {
+            continue;
+        }
+        for (j = 0; j < srcCount; j++) {
+            if (Intersects(dst->defined[i], src->live[j], context->bitsetWords) ||
+                Intersects(src->defined[j], dst->live[i], context->bitsetWords) ||
+                ((dst->flags & 0x40000000) && (src->flags & 0x40000000) &&
+                 !HasGap(&dst->masks[i * 5], &src->masks[j * 5]))) {
+                conflicts.words[(i * 4) >> 5] |= (1 << j) << ((i * 4) & 31);
             }
-          }
-          uVar24 = uVar24 + 1;
-          uVar16 = uVar16 + 4;
-          uVar11 = uVar11 - 1;
-        } while (uVar11 != 0);
-        uVar16 = *(uint *)(uVar9 + (int)param_1);
-        *(uint *)((int)auStack_d0 + uVar9 + 4) =
-             0xf << iVar7 | *(uint *)((int)auStack_d0 + uVar9 + 4);
-        *(uint *)(uVar9 + (int)param_1) = 0x1f - (int)LZCOUNT(uVar10) << iVar7 | uVar16;
-      }
-      uVar19 = uVar19 + 1;
-      uVar9 = uVar20;
-    } while (uVar19 < uVar22);
-  }
-  uVar13 = 0x20 - LZCOUNT(uVar20);
-  uVar11 = uVar3;
-  if (uVar3 <= (uVar13 & 0xffffffff)) {
-    uVar11 = uVar13;
-  }
-  if ((uVar22 < (uVar11 & 0xffffffff)) && (uVar22 = uVar13, (uVar13 & 0xffffffff) < uVar3)) {
-    uVar22 = uVar3;
-  }
-  if (((*(uint *)(param_4 + 0xc0) & 0x40000000) != 0) &&
-     ((*(uint *)(param_3 + 0xc0) & 0x40000000) != 0)) {
-    uVar16 = *(uint *)(param_2 + 0x318);
-    uStack_b0 = 0;
-    uStack_a8 = 0;
-    uStack_a0 = 0;
-    if (uVar16 == 0) {
-      uVar16 = 0x20;
+        }
+        freeCounts.words[(i * 4) >> 5] |= (4 - BitCount(GetNibble(&conflicts, i))) << ((i * 4) & 31);
     }
-    iStack0000001c = param_2;
-    uStack00000034 = param_5;
-    uStack0000004c = param_8;
-    aiStack_c0[0] = param_2;
-    if (uVar16 < 0x40) {
-      fn_82AE5AC8(aiStack_c0,uVar16,0x40 - uVar16);
+    for (f = 0; f < fixedCount; f++) {
+        comp = GetBits(&fixed, f * 8 + 4, f * 8 + 7);
+        channels = 1 << GetBits(&fixed, f * 8, f * 8 + 3);
+        if (GetNibble(&conflicts, comp) & channels) {
+            return result;
+        }
+        for (i = 0; i < dstCount; i++) {
+            if (i == comp) {
+                SetNibble(&freeCounts, i, 1);
+                SetNibble(&conflicts, i, 0xf - channels);
+            } else {
+                SetNibble(&freeCounts, i, GetNibble(&freeCounts, i) + 1);
+                conflicts.words[(i * 4) >> 5] |= channels << ((i * 4) & 31);
+            }
+        }
     }
-    iVar7 = fn_82ADF288(param_2,param_3,param_4,*param_1,uVar22,uVar17,uStack0000004c,aiStack_c0);
-    if (iVar7 == -1) {
-      return param_1;
+    available = 0xf;
+    used = 0;
+    for (i = 0; i < dstCount; i++) {
+        if (skipMask & (1 << i)) {
+            continue;
+        }
+        best = -1;
+        bestCount = 0xf;
+        for (j = 0; j < dstCount; j++) {
+            if (skipMask & (1 << j)) {
+                continue;
+            }
+            count = GetNibble(&freeCounts, j);
+            if (count > 8) {
+                continue;
+            }
+            if (count == 0) {
+                return result;
+            }
+            if (count < bestCount) {
+                bestCount = count;
+                best = j;
+            }
+        }
+        value = GetNibble(&conflicts, best);
+        if (value == 0xf) {
+            return result;
+        }
+        bit = available & ~value;
+        bit &= ~(bit - 1);
+        comp = 31 - _CountLeadingZeros(bit);
+        available -= bit;
+        used |= bit;
+        for (j = 0; j < dstCount; j++) {
+            if (skipMask & (1 << j)) {
+                continue;
+            }
+            if ((GetNibble(&conflicts, j) & bit) == 0) {
+                freeCounts.words[(j * 4) >> 5] -= 1 << ((j * 4) & 31);
+                conflicts.words[(j * 4) >> 5] |= bit << ((j * 4) & 31);
+            }
+        }
+        freeCounts.words[(best * 4) >> 5] |= 0xf << ((best * 4) & 31);
+        result->words[(best * 4) >> 5] |= comp << ((best * 4) & 31);
     }
-  }
-  *param_1 = (uint)((uVar22 & 0xffffffff) << 0x10) | *param_1;
-  return param_1;
+    count = 32 - _CountLeadingZeros(used);
+    total = MAX(MAX(srcCount, count), dstCount);
+    if ((dst->flags & 0x40000000) && (src->flags & 0x40000000)) {
+        alloc.context = context;
+        limit = context->componentLimit;
+        alloc.used[0] = 0;
+        alloc.used[1] = 0;
+        alloc.used[2] = 0;
+        alloc.used[3] = 0;
+        if (limit == 0) {
+            limit = 32;
+        }
+        if (limit < 64) {
+            fn_82AE5AC8(&alloc, limit, 64 - limit);
+        }
+        if (fn_82ADF288(context, src, dst, result->words[0], total, skipMask, arg, &alloc, &freeCounts) ==
+            -1) {
+            return result;
+        }
+    }
+    result->words[0] |= total << 16;
+    return result;
 }

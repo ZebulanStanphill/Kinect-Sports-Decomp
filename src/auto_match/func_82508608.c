@@ -1,40 +1,39 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern int fn_825200F0();
-extern int fn_827D6968();
-extern unsigned int lbl_83265A24;
-extern unsigned int lbl_83283E3C;
-extern unsigned int lbl_83283E40;
+typedef struct Obj_82508608 {
+    char pad0[0xd8];
+    unsigned char flag_d8;
+    char pad1[0x120 - 0xd9];
+    int id_120;
+} Obj_82508608;
 
+typedef struct Key_82508608 {
+    unsigned int w[8];
+} Key_82508608;
 
-__int64 fn_82508608(unsigned __int64 param_1,int param_2)
+extern void fn_825200F0(Key_82508608 *out, unsigned int *src);
+extern unsigned char fn_827D6968(int mgr, Key_82508608 *key, int id);
+extern int lbl_83265A24;
+extern unsigned int lbl_83283E3C[];
 
+static __forceinline unsigned char check_82508608(Obj_82508608 *o, Key_82508608 *key)
 {
-  char cVar1;
-  __int64 lVar2;
-  unsigned int auStack_70 [4];
-  unsigned char auStack_60 [32];
-  unsigned char auStack_40 [32];
-  
-  auStack_70[0] = lbl_83283E3C;
-  fn_825200F0(auStack_60,auStack_70);
-  if ((*(char *)(param_2 + 0xd8) == '\0') && (*(int *)(param_2 + 0x120) != -1)) {
-    cVar1 = fn_827D6968(lbl_83265A24,auStack_60);
-    lVar2 = 1;
-    if (cVar1 != '\0') goto LAB_8250866c;
-  }
-  lVar2 = 0;
-LAB_8250866c:
-  if (lVar2 == 0) {
-    auStack_70[0] = lbl_83283E40;
-    fn_825200F0(auStack_40,auStack_70);
-    if (((*(char *)(param_2 + 0xd8) == '\0') && (*(int *)(param_2 + 0x120) != -1)) &&
-       (cVar1 = fn_827D6968(lbl_83265A24,auStack_40), cVar1 != '\0')) {
-      return 1;
-    }
-    lVar2 = 0;
-  }
-  return lVar2;
+    return o->flag_d8 == 0 && o->id_120 != -1 &&
+           fn_827D6968(lbl_83265A24, key, o->id_120) != 0;
 }
 
+unsigned char fn_82508608(void *self, Obj_82508608 *o)
+{
+    unsigned int t;
+    Key_82508608 a;
+    Key_82508608 b;
+    unsigned char r;
+
+    t = lbl_83283E3C[0];
+    fn_825200F0(&a, &t);
+    r = check_82508608(o, &a);
+    if (r == 0) {
+        t = lbl_83283E3C[1];
+        fn_825200F0(&b, &t);
+        r = check_82508608(o, &b);
+    }
+    return r;
+}

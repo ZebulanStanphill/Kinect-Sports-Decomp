@@ -1,134 +1,167 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82CE5410();
-extern int fn_83081C30();
-extern unsigned int iStack_7c;
-extern unsigned int uStack_78;
+typedef struct Node_82DAFBC0 {
+    char pad0[0xa8];
+    unsigned short id;          /* 0xa8 */
+    char pad1[0xe8 - 0xaa];
+    unsigned char state;        /* 0xe8 */
+} Node_82DAFBC0;
 
+typedef struct Sub_82DAFBC0 {
+    char pad0[0x10];
+    signed char adj;            /* 0x10 */
+} Sub_82DAFBC0;
 
-bool fn_82DAFBC0(int param_1,unsigned int *param_2)
+typedef struct Entry_82DAFBC0 {
+    int a;
+    Sub_82DAFBC0 *sub;          /* 0x4 */
+} Entry_82DAFBC0;
 
+typedef struct List_82DAFBC0 {
+    Entry_82DAFBC0 *data;       /* 0x0 */
+    int count;                  /* 0x4 */
+} List_82DAFBC0;
+
+typedef struct Pair_82DAFBC0 {
+    int a;
+    Node_82DAFBC0 *n1;          /* 0x4 */
+    Node_82DAFBC0 *n2;          /* 0x8 */
+    char pad[0x30 - 0xc];
+} Pair_82DAFBC0;
+
+typedef struct Obj_82DAFBC0 {
+    char pad0[0x60];
+    List_82DAFBC0 list;         /* 0x60 */
+    char pad1[0xac - 0x68];
+    Pair_82DAFBC0 *pairs;       /* 0xac */
+    unsigned short npairs;      /* 0xb0 */
+} Obj_82DAFBC0;
+
+typedef struct NodeArr_82DAFBC0 {
+    Node_82DAFBC0 **data;       /* 0x0 */
+    int size;                   /* 0x4 */
+    int cap;                    /* 0x8 */
+    Node_82DAFBC0 *buf[10];     /* 0xc */
+} NodeArr_82DAFBC0;
+
+struct Coll_82DAFBC0;
+typedef struct CollVt_82DAFBC0 {
+    void *s0, *s1, *s2, *s3;
+    void (*Gather)(struct Coll_82DAFBC0 *self, NodeArr_82DAFBC0 *out);   /* 0x10 */
+} CollVt_82DAFBC0;
+
+typedef struct Coll_82DAFBC0 {
+    CollVt_82DAFBC0 *vt;
+} Coll_82DAFBC0;
+
+struct Heap_82DAFBC0;
+typedef struct HeapVt_82DAFBC0 {
+    void *s0, *s1, *s2, *s3;
+    void (*Free)(struct Heap_82DAFBC0 *self, void *p, int size, int align);  /* 0x10 */
+} HeapVt_82DAFBC0;
+
+typedef struct Heap_82DAFBC0 {
+    HeapVt_82DAFBC0 *vt;
+} Heap_82DAFBC0;
+
+typedef struct Alloc_82DAFBC0 {
+    char pad0[0x10];
+    Heap_82DAFBC0 *heap;        /* 0x10 */
+} Alloc_82DAFBC0;
+
+typedef struct Self_82DAFBC0 {
+    char pad0[0x38];
+    Coll_82DAFBC0 **colls;      /* 0x38 */
+    int ncolls;                 /* 0x3c */
+    char pad1[0x48 - 0x40];
+    Obj_82DAFBC0 **objs;        /* 0x48 */
+    int nobjs;                  /* 0x4c */
+} Self_82DAFBC0;
+
+typedef struct Query_82DAFBC0 {
+    int **pp;                   /* 0x0 */
+    int n;                      /* 0x4 */
+} Query_82DAFBC0;
+
+extern Alloc_82DAFBC0 *fn_82CE5410(void);
+extern void fn_83081C30(Query_82DAFBC0 *q, int a, int b);
+
+static __forceinline void NodeArr_Destroy(NodeArr_82DAFBC0 *a)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  __int64 lVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int *piStack_80;
-  int iStack_7c;
-  unsigned int uStack_78;
-  int aiStack_74 [9];
-  
-  iVar1 = *(int *)(param_1 + 0x4c);
-  lVar6 = 0;
-  if (0 < iVar1) {
-    iVar5 = 0;
-    do {
-      iVar7 = 0;
-      iVar1 = *(int *)(iVar5 + *(int *)(param_1 + 0x48));
-      if (0 < *(int *)(iVar1 + 100)) {
-        iVar8 = 0;
-        do {
-          iVar9 = *(int *)(iVar8 + *(int *)(iVar1 + 0x60) + 4);
-          iVar9 = *(char *)(iVar9 + 0x10) + iVar9;
-          if ((*(char *)(iVar9 + 0xe8) != '\x05') &&
-             (fn_83081C30(param_2,lVar6,*(unsigned short *)(iVar9 + 0xa8)),
-             **(int **)*param_2 == -param_2[1])) {
-            return true;
-          }
-          iVar7 = iVar7 + 1;
-          iVar8 = iVar8 + 8;
-        } while (iVar7 < *(int *)(iVar1 + 100));
-      }
-      iVar1 = *(int *)(param_1 + 0x4c);
-      lVar6 = lVar6 + 1;
-      iVar5 = iVar5 + 4;
-    } while ((int)lVar6 < iVar1);
-  }
-  iVar5 = 0;
-  if (0 < iVar1) {
-    iVar1 = 0;
-    do {
-      iVar8 = 0;
-      iVar7 = *(int *)(iVar1 + *(int *)(param_1 + 0x48));
-      if (*(short *)(iVar7 + 0xb0) != 0) {
-        iVar9 = 0;
-        do {
-          iVar4 = iVar9 + *(int *)(iVar7 + 0xac);
-          iVar2 = *(int *)(iVar4 + 4);
-          if (((*(char *)(iVar2 + 0xe8) != '\x05') &&
-              (iVar4 = *(int *)(iVar4 + 8), *(char *)(iVar4 + 0xe8) != '\x05')) &&
-             (fn_83081C30(param_2,*(unsigned short *)(iVar2 + 0xa8),*(unsigned short *)(iVar4 + 0xa8)),
-             **(int **)*param_2 == -param_2[1])) {
-            return true;
-          }
-          iVar8 = iVar8 + 1;
-          iVar9 = iVar9 + 0x30;
-        } while (iVar8 < (int)(unsigned int)*(unsigned short *)(iVar7 + 0xb0));
-      }
-      iVar5 = iVar5 + 1;
-      iVar1 = iVar1 + 4;
-    } while (iVar5 < *(int *)(param_1 + 0x4c));
-  }
-  piStack_80 = aiStack_74;
-  iStack_7c = 0;
-  iVar1 = 0;
-  uStack_78 = 0x8000000a;
-  if (0 < *(int *)(param_1 + 0x3c)) {
-    iVar5 = 0;
-    do {
-      if (*(int *)(iVar5 + *(int *)(param_1 + 0x38)) != 0) {
-        iStack_7c = 0;
-        piVar3 = *(int **)(iVar5 + *(int *)(param_1 + 0x38));
-        (**(int (***)())(*piVar3 + 0x10))(piVar3,&piStack_80);
-        iVar8 = 0;
-        iVar7 = -1;
-        piVar3 = piStack_80;
-        do {
-          if (iStack_7c <= iVar8) goto LAB_82dafe2c;
-          if (*(char *)(*piVar3 + 0xe8) != '\x05') {
-            iVar7 = iVar8;
-          }
-          iVar8 = iVar8 + 1;
-          piVar3 = piVar3 + 1;
-        } while (iVar7 == -1);
-        if (iVar8 < iStack_7c) {
-          iVar9 = iVar8 * 4;
-          piVar3 = piStack_80;
-          iVar2 = iStack_7c;
-          do {
-            if ((*(char *)(*(int *)(iVar9 + (int)piVar3) + 0xe8) != '\x05') &&
-               (fn_83081C30(param_2,*(unsigned short *)(piVar3[iVar7] + 0xa8),
-                                *(unsigned short *)(*(int *)(iVar9 + (int)piVar3) + 0xa8)),
-               piVar3 = piStack_80, iVar2 = iStack_7c, **(int **)*param_2 == -param_2[1])) {
-              iVar1 = fn_82CE5410();
-              iStack_7c = 0;
-              if ((uStack_78 & 0x80000000) == 0) {
-                (**(int (***)())(**(int **)(iVar1 + 0x10) + 0x10))
-                          (*(int **)(iVar1 + 0x10),piStack_80,uStack_78 & 0x3fffffff,4);
-              }
-              return true;
-            }
-            iVar8 = iVar8 + 1;
-            iVar9 = iVar9 + 4;
-          } while (iVar8 < iVar2);
-        }
-      }
-LAB_82dafe2c:
-      iVar1 = iVar1 + 1;
-      iVar5 = iVar5 + 4;
-    } while (iVar1 < *(int *)(param_1 + 0x3c));
-  }
-  iVar1 = fn_82CE5410();
-  iStack_7c = 0;
-  if ((uStack_78 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar1 + 0x10) + 0x10))
-              (*(int **)(iVar1 + 0x10),piStack_80,uStack_78 & 0x3fffffff,4);
-  }
-  return -**(int **)*param_2 == param_2[1];
+    Heap_82DAFBC0 *h = fn_82CE5410()->heap;
+    a->size = 0;
+    if ((a->cap & (int)0x80000000) == 0) {
+        h->vt->Free(h, a->data, a->cap & 0x3fffffff, 4);
+    }
+    a->data = 0;
+    a->cap = (int)0x80000000;
 }
 
+int fn_82DAFBC0(Self_82DAFBC0 *self, Query_82DAFBC0 *q)
+{
+    int i;
+    int j;
+    int first;
+    NodeArr_82DAFBC0 arr;
+
+    for (i = 0; i < self->nobjs; i++) {
+        List_82DAFBC0 *l = &self->objs[i]->list;
+        for (j = 0; j < l->count; j++) {
+            Sub_82DAFBC0 *s = l->data[j].sub;
+            Node_82DAFBC0 *n = (Node_82DAFBC0 *)(s->adj + (char *)s);
+            if (n->state != 5) {
+                fn_83081C30(q, i, n->id);
+                if (**q->pp == -q->n) {
+                    return 1;
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < self->nobjs; i++) {
+        Obj_82DAFBC0 *o = self->objs[i];
+        for (j = 0; j < o->npairs; j++) {
+            Pair_82DAFBC0 *e = &o->pairs[j];
+            Node_82DAFBC0 *a = e->n1;
+            if (a->state != 5) {
+                Node_82DAFBC0 *b = e->n2;
+                if (b->state != 5) {
+                    fn_83081C30(q, a->id, b->id);
+                    if (**q->pp == -q->n) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+
+    arr.data = arr.buf;
+    arr.size = 0;
+    arr.cap = (int)0x8000000a;
+    for (i = 0; i < self->ncolls; i++) {
+        if (self->colls[i] != 0) {
+            Coll_82DAFBC0 *c;
+            arr.size = 0;
+            c = self->colls[i];
+            c->vt->Gather(c, &arr);
+            first = -1;
+            for (j = 0; first == -1; j++) {
+                if (j >= arr.size) {
+                    break;
+                }
+                if (arr.data[j]->state != 5) {
+                    first = j;
+                }
+            }
+            for (; j < arr.size; j++) {
+                if (arr.data[j]->state != 5) {
+                    fn_83081C30(q, arr.data[first]->id, arr.data[j]->id);
+                    if (**q->pp == -q->n) {
+                        NodeArr_Destroy(&arr);
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    NodeArr_Destroy(&arr);
+    return **q->pp == -q->n;
+}

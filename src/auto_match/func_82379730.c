@@ -1,67 +1,61 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_82379A60();
-extern float lbl_8218E8E8;
-extern float ltcg_pool_0_0f;
+typedef struct Ball_82379730 {
+    char pad00[0x20];
+    __vector4 position; /* 0x20 */
+} Ball_82379730;
 
-double fn_82379730(unsigned int r3, unsigned int r4, __vector4 v1)
+typedef struct Point_82379730 {
+    __vector4 v;
+} Point_82379730;
+
+extern float fn_82379A60(Ball_82379730 *ball);
+
+static __forceinline __vector4 Replicate(float s)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r6, r7, r8, r9, r10, r11;
-    double f0, f1, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v71, v72, v73, v77;
+    return __vspltw(__lvlx(&s, 0), 0);
+}
 
-    r11 = ((unsigned int)stack) + (96);
-    r10 = r3;
-    r3 = r4;
-    *(__vector4 *)(r11) = v1;
-    f1 = fn_82379A60(r3);
-    f0 = (double)(*(const float *)((stack + (100))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (-f0);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(float)(f0 / f1);
-    if (((f0) >= (f13))) goto L_82379774;
-    *(__vector4 *)(r10) = v77;
-    goto L_82379804;
-L_82379774:
-    r11 = ((unsigned int)stack) + (96);
-    f12 = (double)(float)(f1 * f0);
-    r9 = (unsigned int)&lbl_8218E8E8;
-    f11 = (double)(float)(f0 * f13);
-    r8 = ((unsigned int)stack) + (80);
-    v0 = v73;
-    r7 = ((unsigned int)stack) + (80);
-    v13 = v72;
-    r6 = ((unsigned int)stack) + (80);
-    v12 = v71;
-    *(__vector4 *)(r11) = v1;
-    r11 = 32;
-    f10 = (double)(*(const float *)((stack + (104))));
-    f9 = (double)(*(const float *)((stack + (96))));
-    f13 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f8 = (double)(*(const float *)((stack + (100))));
-    f13 = (double)(float)(f12 * f13 + f8);
-    v11 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    f13 = (double)(float)(f13 * f0);
-    *(float *)((stack + (80))) = (float)(f13);
-    v9 = __lvlx((const void *)(r8), (int)(0));
-    f13 = (double)(float)(f11 + f10);
-    f12 = (double)(float)(f11 + f9);
-    f13 = (double)(float)(f13 * f0);
-    *(float *)((stack + (80))) = (float)(f13);
-    v8 = __lvlx((const void *)(r7), (int)(0));
-    f0 = (double)(float)(f12 * f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    v10 = __lvlx((const void *)(r6), (int)(0));
-    v10 = __vspltw(v10, 0x0);
-    v10 = __vmaddfp(v0, v10, v11);
-    v11 = __vspltw(v9, 0x0);
-    v0 = __vspltw(v8, 0x0);
-    v13 = __vmaddfp(v13, v11, v10);
-    v0 = __vmaddfp(v12, v0, v13);
-    *(__vector4 *)(r10) = v0;
-L_82379804:
-    r3 = r10;
-    return f1;
+static __forceinline float GetX(__vector4 v)
+{
+    return v.vector4_f32[0];
+}
+
+static __forceinline float GetY(__vector4 v)
+{
+    return v.vector4_f32[1];
+}
+
+static __forceinline float GetZ(__vector4 v)
+{
+    return v.vector4_f32[2];
+}
+
+/* Predicts where the ball reaches the top of its arc; zero when it is already falling. */
+Point_82379730 fn_82379730(Ball_82379730 *ball, __vector4 velocity)
+{
+    float gravity = fn_82379A60(ball);
+    float time = -GetY(velocity) / gravity;
+    __vector4 right;
+    __vector4 up;
+    __vector4 forward;
+    Point_82379730 result;
+    float drift;
+    float x;
+    float y;
+    float z;
+
+    if (time < 0.0f) {
+        result.v = __VMXGetReg(77);
+        return result;
+    }
+    drift = time * 0.0f;
+    y = (gravity * time * 0.5f + GetY(velocity)) * time;
+    z = (drift + GetZ(velocity)) * time;
+    x = (drift + GetX(velocity)) * time;
+    right = __VMXGetReg(73);
+    up = __VMXGetReg(72);
+    forward = __VMXGetReg(71);
+    result.v = __vmaddfp(forward, Replicate(z), __vmaddfp(up, Replicate(y), __vmaddfp(right, Replicate(x), ball->position)));
+    return result;
 }

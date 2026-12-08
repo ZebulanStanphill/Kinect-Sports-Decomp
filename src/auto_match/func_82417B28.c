@@ -1,142 +1,127 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8253C548(unsigned int, __vector4, unsigned int);
-extern void fn_82563B08(unsigned int, __vector4, __vector4);
-extern void fn_82D8B6C8();
-extern float lbl_8218E8E8;
-extern float lbl_821916FC;
-extern unsigned int lbl_821962C0[];
-extern unsigned int lbl_821962E0[];
-extern unsigned int lbl_821CA1A0[];
+typedef struct Model_82417B28 {
+    char pad0[0xe8];
+    unsigned char mode; /* 0xe8 */
+} Model_82417B28;
 
-__vector4 fn_82417B28(unsigned int r3, unsigned int r4)
+typedef struct Body_82417B28 {
+    char pad0[0x1d0];
+    int awake; /* 0x1d0 */
+    char pad1D4[0x7c0 - 0x1d4];
+    Model_82417B28 *model; /* 0x7c0 */
+} Body_82417B28;
+
+typedef struct Pin_82417B28 {
+    char pad0[0x10];
+    Body_82417B28 *body; /* 0x10 */
+    char pad14[0x20 - 0x14];
+    __vector4 position; /* 0x20 */
+    int state;          /* 0x30 */
+    char pad34[0x3c - 0x34];
+    int slot; /* 0x3c */
+} Pin_82417B28;
+
+typedef struct PinSpot_82417B28 {
+    __vector4 position; /* 0x00 */
+    int used;           /* 0x10 */
+    int slot;           /* 0x14 */
+    char pad18[0x20 - 0x18];
+} PinSpot_82417B28;
+
+typedef struct Layout_82417B28 {
+    PinSpot_82417B28 spots[15];  /* 0x000 */
+    unsigned int count;          /* 0x1e0 */
+} Layout_82417B28;
+
+typedef struct Player_82417B28 {
+    char pad0[0x264];
+    float pinSpacing; /* 0x264 */
+} Player_82417B28;
+
+typedef struct Listener_82417B28 Listener_82417B28;
+typedef struct ListenerVtbl_82417B28 {
+    void *slots[0x18];
+    void (*OnPinsSet)(Listener_82417B28 *self, int allUsed); /* 0x60 */
+} ListenerVtbl_82417B28;
+struct Listener_82417B28 {
+    const ListenerVtbl_82417B28 *vt;
+};
+
+typedef struct Control_82417B28 {
+    Player_82417B28 *player;     /* 0x000 */
+    Listener_82417B28 *listener; /* 0x004 */
+    char pad8[0x88 - 0x8];
+    Pin_82417B28 **pinsBegin; /* 0x088 */
+    Pin_82417B28 **pinsEnd;   /* 0x08c */
+    char pad90[0x1d0 - 0x90];
+    __vector4 origin;    /* 0x1d0 */
+    __vector4 direction; /* 0x1e0 */
+    char pad1F0[0x254 - 0x1f0];
+    unsigned int pinCount; /* 0x254 */
+    char pad258[0x260 - 0x258];
+    int allUsed; /* 0x260 */
+} Control_82417B28;
+
+extern const __vector4 lbl_821962C0;
+extern const __vector4 lbl_821962E0;
+extern char lbl_821CA1A0[];
+extern void fn_8253C548(Body_82417B28 *body, const __vector4 *position, const void *orientation);
+extern void fn_82D8B6C8(Model_82417B28 *model, int mode, int a, int b);
+extern void fn_82563B08(Model_82417B28 *model, __vector4 a, __vector4 b);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[336];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f12, f13, f30, f31;
-    __vector4 v0, v1, v2, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    *(double *)((stack + (-112))) = (double)(f30);
-    *(double *)((stack + (-104))) = (double)(f31);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (136))));
-    r21 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (140))));
-    r30 = r3;
-    r22 = r4;
-    *(unsigned int *)(((char *)(r3) + (608))) = (unsigned int)(r21);
-    r29 = 0;
-    if (((r28) == (r11))) goto L_82417CE4;
-    r8 = (unsigned int)&lbl_8218E8E8;
-    r7 = (unsigned int)&lbl_821916FC;
-    r11 = (unsigned int)&lbl_821962C0;
-    r10 = (unsigned int)&lbl_821CA1A0;
-    r9 = (unsigned int)&lbl_821962E0;
-    f30 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r25 = r4 + (16);
-    f31 = (double)(*(const float *)((&lbl_821916FC)));
-    r24 = -1;
-    r23 = (unsigned int)&lbl_821962C0;
-    r27 = (unsigned int)&lbl_821CA1A0;
-    r26 = (unsigned int)&lbl_821962E0;
-L_82417B90:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r22) + (480))));
-    r31 = (unsigned int)(*(const unsigned int *)((r28)));
-    if (((r29) >= (r11))) goto L_82417BE8;
-    r11 = -16;
-    f0 = (double)(*(const float *)(((char *)(r31) + (36))));
-    r10 = 32;
-    v0 = *(const __vector4 *)(((const char *)(r25) + (-16)));
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    *(float *)(((char *)(r31) + (36))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    if (((r11) == (0))) goto L_82417BD0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r11);
-    goto L_82417BD4;
-L_82417BD0:
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r24);
-L_82417BD4:
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (608))));
-    r11 = (r11 & r10);
-    *(unsigned int *)(((char *)(r30) + (608))) = (unsigned int)(r11);
-    goto L_82417CCC;
-L_82417BE8:
-    r11 = (r29 & 0xFFFFFFFFu);
-    v0 = *(const __vector4 *)(r26);
-    r10 = 480;
-    r9 = (unsigned int)(*(const unsigned int *)((r30)));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (88))));
-    v13 = __vpermwi(v0, 99);
-    r11 = ((unsigned int)stack) + (80);
-    v11 = __vpermwi(v0, 135);
-    r8 = ((unsigned int)stack) + (80);
-    r7 = 464;
-    f13 = (double)(*(const float *)(((char *)(r31) + (36))));
-    v0 = *(const __vector4 *)(((const char *)(r30) + (480)));
-    r4 = r31 + (32);
-    f12 = (double)(*(const float *)(((char *)(r9) + (612))));
-    r5 = r27;
-    v10 = __vpermwi(v0, 99);
-    f12 = (double)(float)(f12 * f31);
-    v12 = __vpermwi(v0, 135);
-    *(float *)((stack + (80))) = (float)(f12);
-    v9 = __lvlx((const void *)(r11), (int)(0));
-    v9 = __vspltw(v9, 0x0);
-    v11 = __vmulfp(v10, v11);
-    f0 = (double)(__int64)(f0);
-    v10 = *(const __vector4 *)(((const char *)(r30) + (464)));
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r24);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    f0 = ((double)(float)(f0));
-    v11 = __vnmsubfp(v12, v13, v11);
-    f0 = (double)(float)(f0 * f30);
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r8), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v12 = __vmulfp(v11, v9);
-    v0 = __vmaddfp(v0, v13, v12);
-    v0 = __vaddfp(v10, v0);
-    *(__vector4 *)(r4) = v0;
-    *(float *)(((char *)(r31) + (36))) = (float)(f13);
-    fn_8253C548(r3, v1, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1984))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (232))));
-    if (((r11) == (4))) goto L_82417CBC;
-    r6 = 0;
-    r5 = 1;
-    r4 = 4;
-    fn_82D8B6C8(r3, r4, r5, r6);
-    v2 = *(const __vector4 *)(r23);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v1 = v2;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1984))));
-    fn_82563B08(r3, v1, v2);
-L_82417CBC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = 3;
-    *(unsigned int *)(((char *)(r11) + (464))) = (unsigned int)(r21);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r10);
-L_82417CCC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (140))));
-    r28 = r28 + (4);
-    r29 = r29 + (1);
-    r25 = r25 + (32);
-    if (((r28) != (r11))) goto L_82417B90;
-L_82417CE4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r22) + (480))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (608))));
-    *(unsigned int *)(((char *)(r30) + (596))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (96))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return v1;
+static __forceinline __vector4 Cross3(__vector4 a, __vector4 b)
+{
+    __vector4 result = __vmulfp(__vpermwi(a, 99), __vpermwi(b, 135));
+    return __vnmsubfp(__vpermwi(b, 99), __vpermwi(a, 135), result);
+}
+
+static __forceinline void SetPosition(Pin_82417B28 *pin, __vector4 position)
+{
+    float height = pin->position.vector4_f32[1];
+    pin->position = position;
+    pin->position.vector4_f32[1] = height;
+}
+
+void fn_82417B28(Control_82417B28 *self, Layout_82417B28 *layout)
+{
+    Pin_82417B28 **it;
+    unsigned int i;
+
+    self->allUsed = 1;
+    i = 0;
+    for (it = self->pinsBegin; it != self->pinsEnd; it++, i++) {
+        Pin_82417B28 *pin = *it;
+        if (i < layout->count) {
+            PinSpot_82417B28 *spot = &layout->spots[i];
+            SetPosition(pin, spot->position);
+            if (spot->used != 0)
+                pin->slot = spot->slot;
+            else
+                pin->slot = -1;
+            self->allUsed &= spot->used;
+        } else {
+            __vector4 side = __vmulfp(Cross3(self->direction, lbl_821962E0),
+                                      Replicate(self->player->pinSpacing * 2.0f));
+            __vector4 position = __vaddfp(self->origin,
+                                          __vmaddfp(self->direction, Replicate((float)i * 0.5f), side));
+            pin->slot = -1;
+            SetPosition(pin, position);
+            fn_8253C548(pin->body, &pin->position, lbl_821CA1A0);
+            if (pin->body->model->mode != 4) {
+                fn_82D8B6C8(pin->body->model, 4, 1, 0);
+                fn_82563B08(pin->body->model, lbl_821962C0, lbl_821962C0);
+            }
+            pin->body->awake = 1;
+            pin->state = 3;
+        }
+    }
+    self->pinCount = layout->count;
+    self->listener->vt->OnPinsSet(self->listener, self->allUsed);
 }

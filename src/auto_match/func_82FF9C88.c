@@ -1,106 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int memset();
+typedef struct Record_82FF9C88 {
+    int reserved;
+    unsigned int key;      /* 0x4 */
+    unsigned int first;    /* 0x8 */
+    unsigned int second;   /* 0xc */
+    unsigned int third;    /* 0x10 */
+    unsigned int fourth;   /* 0x14 */
+    unsigned int flags;    /* 0x18 */
+    unsigned int argument; /* 0x1c */
+    unsigned int packed;   /* 0x20 */
+    unsigned short *data;  /* 0x24 */
+    unsigned int length;   /* 0x28 */
+} Record_82FF9C88;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-
-undefined8 fn_82FF9C88(int *param_1,int *param_2,int param_3)
-
+static __forceinline unsigned int ReadWord(unsigned short **cursor)
 {
-  char cVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  uint uVar9;
-  undefined8 uVar10;
-  
-  memset(param_3,0,0x2c);
-  uVar2 = *(undefined4 *)*param_1;
-  *param_1 = (int)((undefined4 *)*param_1 + 1);
-  *(undefined4 *)(param_3 + 4) = uVar2;
-  piVar3 = (int *)*param_1;
-  iVar4 = *piVar3;
-  *param_1 = (int)(piVar3 + 1);
-  iVar5 = piVar3[1];
-  *param_1 = (int)(piVar3 + 2);
-  uVar6 = piVar3[2];
-  *param_1 = (int)(piVar3 + 3);
-  *(int *)(param_3 + 0x1c) = iVar5;
-  *(uint *)(param_3 + 0x20) =
-       ((uint)((((ulonglong)(uVar6 >> 3) | (ulonglong)uVar6 & 0xffffffffe0000000) >> 7 & 0xffffff |
-               (ulonglong)uVar6 & 0xffffffffff000000) >> 0xb) & 0x3ffff | uVar6 & 0xfc0000) >> 10 |
-       uVar6 << 0xe;
-  uVar2 = *(undefined4 *)*param_1;
-  *param_1 = (int)((undefined4 *)*param_1 + 1);
-  *(undefined4 *)(param_3 + 8) = uVar2;
-  uVar2 = *(undefined4 *)*param_1;
-  *param_1 = (int)((undefined4 *)*param_1 + 1);
-  *(undefined4 *)(param_3 + 0xc) = uVar2;
-  if (iVar4 == 1) {
-    *(undefined4 *)(param_3 + 0x10) = 0;
-    *(undefined4 *)(param_3 + 0x14) = 0;
-  }
-  else {
-    uVar2 = *(undefined4 *)*param_1;
-    *param_1 = (int)((undefined4 *)*param_1 + 1);
-    *(undefined4 *)(param_3 + 0x10) = uVar2;
-    uVar2 = *(undefined4 *)*param_1;
-    *param_1 = (int)((undefined4 *)*param_1 + 1);
-    *(undefined4 *)(param_3 + 0x14) = uVar2;
-  }
-  cVar1 = *(char *)*param_1;
-  *param_1 = (int)((char *)*param_1 + 1);
-  uVar7 = *(uint *)(param_3 + 4) & 0xf;
-  uVar6 = *(uint *)(param_3 + 0x18);
-  uVar9 = (uint)(cVar1 != '\0') << 0x1f;
-  uVar8 = (uint)(iVar4 == 2) << 0x1e;
-  *(uint *)(param_3 + 0x18) = uVar8 | uVar9 | uVar6 & 0x3fffffff;
-  if (uVar7 == 1) {
-    if (iVar4 == 0) {
-      *(uint *)(param_3 + 0x18) = uVar9 | uVar6 & 0x1ffffff | 0x6000000;
-      return 1;
+    unsigned int *word = (unsigned int *)*cursor;
+    unsigned int value = *word;
+    *cursor += 2;
+    return value;
+}
+
+static __forceinline unsigned int RotatePacked(unsigned int word)
+{
+    unsigned int high = (word & 0xe0000000) | (word >> 3);
+    unsigned int mixed = (word & 0xff000000) | (((high >> 7) | (high << 25)) & 0x00ffffff);
+    return (word << 14) | ((((mixed >> 11) & 0x3ffff) | (word & 0x00fc0000)) >> 10);
+}
+
+int fn_82FF9C88(unsigned short **cursor, unsigned int *size, Record_82FF9C88 *out)
+{
+    unsigned int kind;
+    unsigned int packed;
+    unsigned char marker;
+    int key;
+
+    memset(out, 0, sizeof(*out));
+    out->key = ReadWord(cursor);
+    {
+        unsigned int *words = (unsigned int *)*cursor;
+        unsigned int argument;
+        kind = words[0];
+        *cursor += 2;
+        argument = words[1];
+        *cursor += 2;
+        packed = words[2];
+        *cursor += 2;
+        out->argument = argument;
     }
-    if ((iVar4 == 1) || (iVar4 == 2)) {
-      *(uint *)(param_3 + 0x18) = uVar8 | uVar9 | uVar6 & 0x1ffffff | 0x2000000;
-      return 1;
+    out->packed = RotatePacked(packed);
+    out->first = ReadWord(cursor);
+    out->second = ReadWord(cursor);
+    if (kind != 1) {
+        out->third = ReadWord(cursor);
+        out->fourth = ReadWord(cursor);
+    } else {
+        out->third = 0;
+        out->fourth = 0;
     }
-LAB_82ff9e34:
-    uVar10 = 2;
-  }
-  else {
-    if ((uVar7 == 5) || (uVar7 == 2)) {
-      iVar4 = *(int *)*param_1;
-      *param_1 = (int)((int *)*param_1 + 1);
-      *(int *)(param_3 + 0x28) = iVar4;
-      *(int *)(param_3 + 0x24) = *param_1;
-      *param_1 = *param_1 + iVar4;
-      *param_2 = *param_2 - *(int *)(param_3 + 0x28);
+    marker = *(unsigned char *)*cursor;
+    *cursor = (unsigned short *)((unsigned char *)*cursor + 1);
+    key = out->key & 15;
+    out->flags =
+        (out->flags & 0x3fffffff) | ((unsigned int)(marker != 0) << 31) | ((unsigned int)(kind == 2) << 30);
+    if (key == 1) {
+        if (kind == 0) {
+            out->flags = (out->flags & 0xc1ffffff) | (3 << 25);
+            return 1;
+        }
+        if (kind == 1 || kind == 2) {
+            out->flags = (out->flags & 0xc1ffffff) | (1 << 25);
+            return 1;
+        }
+    } else {
+        if (key == 5 || key == 2) {
+            out->length = ReadWord(cursor);
+            out->data = *cursor;
+            *cursor = (unsigned short *)((unsigned char *)*cursor + out->length);
+            *size -= out->length;
+            return 1;
+        }
+        if (key == 0) {
+            return 1;
+        }
     }
-    else if (uVar7 != 0) goto LAB_82ff9e34;
-    uVar10 = 1;
-  }
-  return uVar10;
+    return 2;
 }

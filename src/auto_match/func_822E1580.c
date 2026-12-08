@@ -1,54 +1,58 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Strings_822E1580 {
+    const char **begin;
+    const char **end;
+    const char **capacity;
+} Strings_822E1580;
 
-extern int fn_82230360();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
+typedef struct DictionaryOwner_822E1580 {
+    char pad0[0x24];
+    void *dictionary;
+} DictionaryOwner_822E1580;
+
+typedef struct Context_822E1580 {
+    char pad0[0x118];
+    DictionaryOwner_822E1580 *owner;
+} Context_822E1580;
+
+typedef struct State_822E1580 {
+    char pad0[0x14];
+    Context_822E1580 *context;
+    char pad18[0x14];
+    char selection[0x1c];
+} State_822E1580;
+
+extern Strings_822E1580 *fn_8255FD70(Strings_822E1580 *, void *, const char *);
+extern void *fn_82230360(void *, const char *, unsigned int);
+extern void fn_8265CA20(void *);
+extern unsigned int strlen(const char *);
 extern unsigned int lbl_83265A28;
+extern const float lbl_821CA45C[2]; /* Element 1 is 1.0f at +0x4. */
 
-void fn_822E1580(int param_1)
+typedef union RandomBits_822E1580 {
+    unsigned int bits;
+    float value;
+} RandomBits_822E1580;
 
+void fn_822E1580(State_822E1580 *self, const char *key)
 {
-  int iVar1;
-  char cVar2;
-  char *pcVar3;
-  int iVar4;
-  char *pcVar5;
-  undefined8 uStack_30;
-  
-  fn_8255FD70(&uStack_30,*(void **)(*(int *)(*(int *)(param_1 + 0x14) + 0x118) + 0x24));
-  iVar4 = (*((unsigned int *)(&(uStack_30)) + 0));
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  iVar1 = (int)((float)(longlong)((*((unsigned int *)(&(uStack_30)) + 1)) - (*((unsigned int *)(&(uStack_30)) + 0)) >> 2) *
-               ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0));
-  pcVar3 = *(char **)(iVar1 * 4 + (*((unsigned int *)(&(uStack_30)) + 0)));
-  pcVar5 = pcVar3;
-  do {
-    cVar2 = *pcVar5;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar2 != '\0');
-  uStack_30 = (longlong)iVar1;
-  fn_82230360(param_1 + 0x2c,pcVar3,pcVar5 + (-1 - (int)pcVar3));
-  if (iVar4 != 0) {
-    fn_8265CA20(iVar4);
-  }
-  return;
+    const char **begin;
+    int count;
+    const char *choice;
+    {
+        Strings_822E1580 matches;
+        fn_8255FD70(&matches, self->context->owner->dictionary, key);
+        begin = matches.begin;
+        count = matches.end - begin;
+    }
+    {
+        RandomBits_822E1580 random;
+
+        unsigned int seed = lbl_83265A28 * 1664525u + 1013904223u;
+        lbl_83265A28 = seed;
+        random.bits = (seed & 0x7fffff) | 0x3f800000;
+        choice = begin[(int)((float)count * (random.value - lbl_821CA45C[1]))];
+    }
+    fn_82230360(self->selection, choice, strlen(choice));
+    if (begin)
+        fn_8265CA20(begin);
 }

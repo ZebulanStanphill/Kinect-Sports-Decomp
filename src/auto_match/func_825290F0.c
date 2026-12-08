@@ -1,99 +1,93 @@
-#include "xdk/vectorintrinsics.h"
+// Spawns an effect: acquires a new effect object for the given template (fn_82461E68 hands back
+// the object plus a reference it holds), places it at `position` (default: a static zero vector),
+// sets its name (default lbl_82196750), owner, scale 1, and two user values, then registers it.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82461E68();
-extern int fn_8251FA58();
-extern void fn_825296E8(unsigned int, __vector4);
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
-extern void fn_8265CAA0();
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_821CA45C[];
-extern float lbl_83297910;
-extern unsigned int lbl_83297920[];
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_825290F0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Effect_825290F0 {
+    char pad000[0x4b];
+    char name[0x84 - 0x4b];     // 0x4b
+    int owner;                  // 0x84
+    int templateId;             // 0x88
+    char pad08c[0x98 - 0x8c];
+    float position[3];          // 0x98
+    char pad0a4[0xb0 - 0xa4];
+    float scale;                // 0xb0
+    char pad0b4[0x4f0 - 0xb4];
+    int user0;                  // 0x4f0
+    int user1;                  // 0x4f4
+} Effect_825290F0;
+
+typedef struct Holder_825290F0 {
+    Effect_825290F0 *effect;
+    void *ref;
+} Holder_825290F0;
+
+extern void fn_82461E68(Holder_825290F0 *out, const int *templateId);
+extern void fn_8265CAA0(void *p);
+extern void fn_8251FA58(void *p);
+extern void fn_825296E8(Effect_825290F0 *effect, const char *name);
+extern void *fn_82587AC0(const char *name);
+extern int fn_82529A38(void *type, Effect_825290F0 *effect, int flags);
+
+extern unsigned int lbl_83297920;
+extern __vector4 lbl_83297910;
+extern const char lbl_82196750[];
+extern const float lbl_821CA45C[];
+
+static __forceinline const __vector4 *DefaultPosition(void)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v12, v13, v77;
+    if ((lbl_83297920 & 1) == 0) {
+        lbl_83297920 |= 1;
+        lbl_83297910 = __VMXGetReg(77);
+    }
+    return &lbl_83297910;
+}
 
-    r27 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r29 = r4;
-    r26 = r5;
-    r30 = r6;
-    r28 = r7;
-    r25 = r8;
-    r24 = r9;
-    r3 = (unsigned int)fn_82461E68(r3);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r31) != (0))) goto L_8252914C;
-    r3 = 0;
-    fn_8265CAA0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_82529144;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_82529144:
-    r3 = 0;
-    goto L_82529224;
-L_8252914C:
-    if (((r30) == (0))) goto L_8252915C;
-    r9 = r30;
-    goto L_82529184;
-L_8252915C:
-    r10 = (unsigned int)&lbl_83297920;
-    r11 = (unsigned int)&lbl_83297910;
-    r9 = (unsigned int)&lbl_83297910;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83297920)));
-    r8 = (r11 & 0x1u);
-    if (((r8) != (0))) goto L_82529184;
-    v0 = v77;
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((&lbl_83297920)) = (unsigned int)(r11);
-    *(__vector4 *)(r9) = v0;
-L_82529184:
-    v0 = *(const __vector4 *)(r9);
-    r11 = r31 + (152);
-    r10 = 4;
-    v13 = __vspltw(v0, 0x0);
-    r9 = 8;
-    v12 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v13, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(4));
-    __stvewx(v0, (void *)(r11), (int)(8));
-    if (((r28) == (0))) goto L_825291BC;
-    r4 = r28;
-    goto L_825291C4;
-L_825291BC:
-    r11 = (unsigned int)&lbl_82196750;
-    r4 = (unsigned int)&lbl_82196750;
-L_825291C4:
-    r3 = r31;
-    fn_825296E8(r3, v1);
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r27);
-    r3 = r31 + (75);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    *(float *)(((char *)(r31) + (176))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (1264))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r31) + (1268))) = (unsigned int)(r24);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    *(unsigned int *)(((char *)(r31) + (136))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = r26;
-    r4 = r31;
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    r30 = r3;
-    r3 = r31;
-    fn_8265CAA0(r3);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_82529220;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_82529220:
-    r3 = r30;
-L_82529224:
-    return;
+static __forceinline void StoreFloat3(float *dst, __vector4 v)
+{
+    __stvewx(__vspltw(v, 0), dst, 0);
+    __stvewx(__vspltw(v, 1), dst, 4);
+    __stvewx(__vspltw(v, 2), dst, 8);
+}
+
+static __forceinline void Release(Holder_825290F0 *h, Effect_825290F0 *effect)
+{
+    fn_8265CAA0(effect);
+    if (h->ref != 0) {
+        fn_8251FA58(h->ref);
+    }
+}
+
+int fn_825290F0(int owner, const int *templateId, int flags, const __vector4 *position, const char *name,
+                int user0, int user1)
+{
+    Holder_825290F0 holder;
+    Effect_825290F0 *effect;
+    int result;
+
+    fn_82461E68(&holder, templateId);
+    effect = holder.effect;
+    if (effect == 0) {
+        Release(&holder, effect);
+        return 0;
+    }
+    StoreFloat3(effect->position, *(position != 0 ? position : DefaultPosition()));
+    fn_825296E8(effect, name != 0 ? name : lbl_82196750);
+    effect->owner = owner;
+    effect->scale = lbl_821CA45C[1];
+    effect->user1 = user1;
+    effect->user0 = user0;
+    effect->templateId = *templateId;
+    {
+        void *type = fn_82587AC0(effect->name);
+        result = fn_82529A38(type, effect, flags);
+    }
+    Release(&holder, effect);
+    return result;
 }

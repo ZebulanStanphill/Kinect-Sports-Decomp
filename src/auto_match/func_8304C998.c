@@ -1,112 +1,96 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_48;
-extern unsigned int *auStack_50;
-extern int fn_82FA5060();
-extern int fn_82FA5190();
-extern int fn_82FEF878();
-extern int fn_830137C8();
-extern int fn_8303A7D8();
-extern int fn_8303B378();
-extern unsigned int lbl_8217DB90;
-extern unsigned int lbl_831BC770;
-extern unsigned int lbl_83265044;
+typedef struct Dev_8304C998 Dev_8304C998;
+struct Dev_8304C998 {
+  struct {
+    int s0;
+    void (*f4)(Dev_8304C998 *, void *);
+    int s8;
+    void (*fc)(Dev_8304C998 *, void *);
+    int s10;
+    int (*f14)(Dev_8304C998 *, void *, void *, int, void *);
+  } *vt;
+};
+typedef struct Mem_8304C998 { struct { void (*f0)(struct Mem_8304C998 *, int); } *vt; } Mem_8304C998;
+typedef struct Par_8304C998 { char pad[0xda]; unsigned char flags; char pad2[0x128 - 0xdb]; int f128; int f12c; } Par_8304C998;
+typedef struct Self_8304C998 {
+  void *vt; int s4; Par_8304C998 *parent; int sc; Dev_8304C998 *dev; int s14; int pad[3];
+  unsigned short h24; short pad2; int f28; int pad3[4]; Mem_8304C998 *mem; int f40, f44;
+} Self_8304C998;
 
+extern char lbl_8217DB90[];
+extern char lbl_831BC7FC[];
+extern int lbl_831BC770;
+extern int lbl_83265044;
+extern void fn_8303A7D8(Self_8304C998 *);
+extern int fn_830137C8(void *, int, void *);
+extern Mem_8304C998 *fn_82FA5060(int, int);
+extern Mem_8304C998 *fn_8303B378(Mem_8304C998 *, int, int);
+extern void fn_82FEF878(Par_8304C998 *, void *);
+extern void fn_82FA5190(int, Mem_8304C998 *);
 
-unsigned int * fn_8304C998(unsigned int *param_1,unsigned __int64 param_2)
-
+Self_8304C998 *fn_8304C998(Self_8304C998 *self, int param_2)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  int iVar7;
-  __int64 lVar8;
-  bool bVar9;
-  unsigned int auStack_50;
-  unsigned char auStack_48 [5];
-  char cStack_43;
-  
-  fn_8303A7D8();
-  auStack_50 = 0;
-  *param_1 = &lbl_8217DB90;
-  param_1[5] = 0;
-  *(unsigned short *)(param_1 + 9) = 0;
-  param_1[10] = 0;
-  param_1[4] = 0;
-  param_1[0xf] = 0;
-  iVar7 = param_1[2];
-  iVar6 = fn_830137C8(0xffffffff831bc7fc,*(unsigned int *)(iVar7 + 0x128),&auStack_50);
-  if (iVar6 != 1) goto LAB_8304cb98;
-  param_1[4] = auStack_50;
-  uVar5 = fn_82FA5060(lbl_831BC770,0x10);
-  if ((uVar5 & 0xffffffff) == 0) {
-    iVar6 = 0;
-  }
-  else {
-    iVar6 = fn_8303B378(uVar5,param_2,lbl_83265044);
-  }
-  param_1[0xf] = iVar6;
-  if (iVar6 == 0) goto LAB_8304cb98;
-  if ((*(unsigned char *)(param_1[2] + 0xda) & 2) == 0) {
-    param_1[0x10] = 48000;
-    param_1[0x11] = 0x12023;
-  }
-  else {
-    param_1[0x10] = 0x177;
-    param_1[0x11] = 0x12023;
-  }
-  (**(int (***)())(*(int *)param_1[4] + 0xc))((int *)param_1[4],auStack_48);
-  if (cStack_43 != '\0') goto LAB_8304cb98;
-  lVar8 = (unsigned __int64)(unsigned int)param_1[0xf] + 4;
-  if ((unsigned __int64)(unsigned int)param_1[0xf] == 0) {
-    lVar8 = 0;
-  }
-  iVar7 = (**(int (***)())(*(int *)param_1[4] + 0x14))
-                    ((int *)param_1[4],0xffffffff831bc7fc,lVar8,*(unsigned int *)(iVar7 + 300),
-                     param_1 + 0x10);
-  bVar9 = true;
-  uVar3 = (unsigned int)param_1[0x11] >> 0xe;
-  if (uVar3 < 0x34) {
-    if (uVar3 != 0x33) {
-      switch(uVar3) {
-      case 3:
-      case 4:
-      case 7:
-      case 8:
-      case 0xb:
-      case 0xc:
-      case 0xf:
-        break;
-      default:
-        goto LAB_8304cb68;
+  void *outp;
+  struct { int a; int b; } dummy;
+  char buf[8];
+  Mem_8304C998 *mem;
+  Mem_8304C998 *m;
+  int r;
+  unsigned k;
+  unsigned char ok;
+  Par_8304C998 *par;
+  int ret;
+
+  fn_8303A7D8(self);
+  outp = 0;
+  self->vt = lbl_8217DB90;
+  self->s14 = 0;
+  self->h24 = 0;
+  self->f28 = 0;
+  self->dev = 0;
+  self->mem = 0;
+  par = self->parent;
+  if (fn_830137C8(lbl_831BC7FC, par->f128, &outp) == 1) {
+    self->dev = (Dev_8304C998 *)outp;
+    m = fn_82FA5060(lbl_831BC770, 0x10);
+    mem = m != 0 ? fn_8303B378(m, param_2, lbl_83265044) : 0;
+    self->mem = mem;
+    if (mem != 0) {
+      if ((self->parent->flags & 2) != 0) {
+        self->f40 = 0x177;
+        self->f44 = 0x12023;
+      } else {
+        self->f40 = 48000;
+        self->f44 = 0x12023;
+      }
+      self->dev->vt->fc(self->dev, buf);
+      if (buf[5] == 0) {
+        r = self->dev->vt->f14(self->dev, lbl_831BC7FC, self->mem != 0 ? (void *)((char *)self->mem + 4) : 0, par->f12c, &self->f40);
+        ok = 1;
+        k = (unsigned)self->f44 >> 14;
+        switch (k) {
+        case 3: case 4: case 7: case 8: case 0xb: case 0xc: case 0xf:
+        case 0x33: case 0x37: case 0x3b: case 0x3f:
+          break;
+        default:
+          ok = 0;
+          break;
+        }
+        if (ok && r == 1) {
+          fn_82FEF878(self->parent, &self->f40);
+          return self;
+        }
       }
     }
   }
-  else if (((uVar3 != 0x37) && (uVar3 != 0x3b)) && (uVar3 != 0x3f)) {
-LAB_8304cb68:
-    bVar9 = false;
-  }
-  if ((bVar9) && (iVar7 == 1)) {
-    fn_82FEF878(param_1[2],param_1 + 0x10);
-    return param_1;
-  }
-LAB_8304cb98:
-  piVar1 = (int *)param_1[4];
-  if (piVar1 != (int *)0x0) {
-    (**(int (***)())(*piVar1 + 4))(piVar1,0xffffffff831bc7fc);
-    uVar4 = lbl_831BC770;
-    puVar2 = (unsigned int *)param_1[0xf];
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,0);
-      fn_82FA5190(uVar4,puVar2);
-      param_1[0xf] = 0;
+  if (self->dev != 0) {
+    self->dev->vt->f4(self->dev, lbl_831BC7FC);
+    m = self->mem;
+    if (m != 0) {
+      m->vt->f0(m, 0);
+      fn_82FA5190(lbl_831BC770, m);
+      self->mem = 0;
     }
-    param_1[4] = 0;
+    self->dev = 0;
   }
-  return param_1;
+  return self;
 }
-

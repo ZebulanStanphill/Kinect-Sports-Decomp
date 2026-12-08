@@ -1,68 +1,80 @@
-#define true 1
+typedef struct Item_82B0FF30 {
+    unsigned int w0;
+    int f04;
+    int f08;
+    int key;
+} Item_82B0FF30;
 
+typedef struct Node_82B0FF30 {
+    unsigned int pad0 : 4;
+    unsigned int count : 3;
+    unsigned int mid : 12;
+    unsigned int mask : 8;
+    unsigned int low : 5;
+    int f04;
+    struct Node_82B0FF30 *next;
+    struct Pool_82B0FF30 *owner;
+    unsigned int f10;
+} Node_82B0FF30;
 
-void fn_82B0FF30(unsigned __int64 param_1,int param_2,unsigned int param_3)
+typedef struct Pool_82B0FF30 {
+    int f00;
+    Node_82B0FF30 *head;
+    unsigned int pad0 : 10;
+    unsigned int n : 3;
+    unsigned int rest : 19;
+    int f0c[8];
+    Item_82B0FF30 *entries[8];
+} Pool_82B0FF30;
 
+static __forceinline int notNull(Node_82B0FF30 *p)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  unsigned int *puVar10;
-  unsigned int *puVar11;
-  unsigned int uVar12;
-  
-  puVar11 = (unsigned int *)(param_2 + 4);
-  uVar5 = *(unsigned int *)(param_3 + 8) >> 0x13 & 7;
-  do {
-    puVar1 = (unsigned int *)*puVar11;
-    if (puVar1 == (unsigned int *)0x0) {
-      return;
-    }
-    if (puVar1[4] != 0) {
-      uVar7 = *puVar1 >> 0x19;
-      uVar8 = (unsigned __int64)uVar7 & 7;
-      uVar12 = *puVar1 >> 5 & 0xff;
-      if ((uVar7 & 7) != 0) {
-        uVar7 = 0;
-        do {
-          uVar6 = 0;
-          puVar2 = *(unsigned int **)(((uVar12 >> (uVar7 & 0x3f) & 3) + 0xb) * 4 + param_2);
-          if (uVar5 != 0) {
-            piVar9 = (int *)(param_3 + 0x2c);
-            uVar6 = 0;
-            do {
-              if ((puVar2[3] == ((unsigned int *)*piVar9)[3]) &&
-                 (((*(unsigned int *)*piVar9 ^ *puVar2) & 0x60) == 0)) break;
-              uVar6 = uVar6 + 1;
-              piVar9 = piVar9 + 1;
-            } while (uVar6 < uVar5);
-          }
-          uVar3 = uVar7 & 0x3f;
-          uVar4 = uVar7 & 0x3f;
-          uVar7 = uVar7 + 2;
-          uVar12 = uVar12 & ~(3 << uVar4) | uVar6 << uVar3;
-          uVar8 = uVar8 - 1;
-        } while (uVar8 != 0);
-      }
-      puVar10 = (unsigned int *)(puVar1[3] + 4);
-      for (puVar2 = (unsigned int *)*puVar10; puVar2 != puVar1; puVar2 = (unsigned int *)puVar2[2]) {
-        puVar10 = puVar2 + 2;
-      }
-      *puVar10 = puVar1[2];
-      puVar1[2] = *(unsigned int *)(param_3 + 4);
-      *(unsigned int **)(param_3 + 4) = puVar1;
-      puVar1[3] = param_3;
-      *puVar1 = (uVar12 & 0xff) << 5 | *puVar1 & 0xffffe01f;
-    }
-    if ((unsigned int *)*puVar11 == puVar1) {
-      puVar11 = puVar1 + 2;
-    }
-  } while( true );
+    if (p)
+        return 1;
+    return 0;
 }
 
+void fn_82B0FF30(int a, Pool_82B0FF30 *src, Pool_82B0FF30 *dst)
+{
+    Node_82B0FF30 **link;
+    Node_82B0FF30 **pp;
+    Node_82B0FF30 *p;
+    Node_82B0FF30 *q;
+    Item_82B0FF30 *e;
+    unsigned int n;
+    unsigned int cnt;
+    unsigned int mask;
+    unsigned int i;
+    unsigned int k;
+
+    link = &src->head;
+    n = dst->n;
+    while (p = *link, notNull(p)) {
+        if (p->f10 != 0) {
+            cnt = p->count;
+            mask = p->mask;
+            for (i = 0; i < cnt; i++) {
+                k = 0;
+                e = src->entries[(mask >> (i * 2)) & 3];
+                if (n != 0) {
+                    for (k = 0; k < n; k++) {
+                        if (e->key == dst->entries[k]->key &&
+                            ((e->w0 ^ dst->entries[k]->w0) & 0x60) == 0)
+                            break;
+                    }
+                }
+                mask = (mask & ~(3 << (i * 2))) | (k << (i * 2));
+            }
+            pp = &p->owner->head;
+            for (q = *pp; q != p; q = q->next)
+                pp = &q->next;
+            *pp = p->next;
+            p->next = dst->head;
+            dst->head = p;
+            p->owner = dst;
+            p->mask = mask;
+        }
+        if (*link == p)
+            link = &p->next;
+    }
+}

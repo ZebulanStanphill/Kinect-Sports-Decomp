@@ -1,82 +1,91 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Elem_82424ED8 {
+    int pad0;
+    int f4;
+    char pad8[0x28];
+    int f30;
+    char pad34[0x1ac - 0x34];
+} Elem_82424ED8;
 
-extern int fn_8225F160();
-extern void fn_822622E8();
+typedef struct Inner_82424ED8 {
+    char pad0[8];
+    Elem_82424ED8 *begin;
+    Elem_82424ED8 *end;
+    char pad10[0x2e4 - 0x10];
+    float f2e4;
+    char pad2e8[0x408 - 0x2e8];
+    int f408;
+} Inner_82424ED8;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Outer_82424ED8 {
+    char pad0[0x2b20];
+    Inner_82424ED8 *cur;
+} Outer_82424ED8;
 
-void fn_82424ED8(int *param_1)
+struct Obj_82424ED8;
 
+typedef struct Vtbl_82424ED8 {
+    void *s0;
+    int (*f4)(struct Obj_82424ED8 *);
+} Vtbl_82424ED8;
+
+typedef struct Obj_82424ED8 {
+    Vtbl_82424ED8 *vt;
+    Inner_82424ED8 *a;
+    Outer_82424ED8 *b;
+} Obj_82424ED8;
+
+extern char *fn_8225F160(void);
+extern void fn_822622E8(int a, int b, int c, unsigned char d, int e0, int e1,
+                        int e2, int e3, float f);
+
+void fn_82424ED8(Obj_82424ED8 *p)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
-  double dVar9;
-  
-  iVar2 = param_1[1];
-  if (iVar2 == *(int *)(param_1[2] + 0x2b20)) {
-    iVar1 = *(int *)(iVar2 + 8);
-    uVar8 = (*(int *)(iVar2 + 0xc) - iVar1) / 0x1ac;
-    if (uVar8 <= 3) {
-      iVar4 = 0;
+    Inner_82424ED8 *a;
+    Elem_82424ED8 *e;
+    unsigned int n;
+    int v3;
+    int v2;
+    int v1;
+    int v0;
+    unsigned char flag;
+    float f;
+    int t3;
+    int t4;
+    int t5;
+
+    a = p->a;
+    if (a == p->b->cur) {
+        e = a->begin;
+        n = (unsigned int)(a->end - e);
+        if (n > 3) {
+            v3 = e[3].f30;
+        } else {
+            v3 = 0;
+        }
+        if (n > 2) {
+            v2 = e[2].f30;
+        } else {
+            v2 = 0;
+        }
+        if (n > 1) {
+            v1 = e[1].f30;
+        } else {
+            v1 = 0;
+        }
+        if (n != 0) {
+            v0 = e[0].f30;
+        } else {
+            v0 = 0;
+        }
+        if (n > 1) {
+            flag = e[1].f4 == 0;
+        } else {
+            flag = 0;
+        }
+        f = a->f2e4;
+        t3 = *(int *)(fn_8225F160() + 0x14);
+        t4 = p->a->f408;
+        t5 = p->vt->f4(p);
+        fn_822622E8(t4, t5, t3, flag, v0, v1, v2, v3, f);
     }
-    else {
-      iVar4 = *(int *)(iVar1 + 0x534);
-    }
-    if (uVar8 <= 2) {
-      iVar5 = 0;
-    }
-    else {
-      iVar5 = *(int *)(iVar1 + 0x388);
-    }
-    if (uVar8 <= 1) {
-      iVar6 = 0;
-    }
-    else {
-      iVar6 = *(int *)(iVar1 + 0x1dc);
-    }
-    if (uVar8 == 0) {
-      iVar7 = 0;
-    }
-    else {
-      iVar7 = *(int *)(iVar1 + 0x30);
-    }
-    if (uVar8 <= 1) {
-      uVar8 = 0;
-    }
-    else {
-      uVar8 = (uint)(*(int *)(iVar1 + 0x1b0) == 0);
-    }
-    dVar9 = (double)*(float *)(iVar2 + 0x2e4);
-    iVar2 = fn_8225F160();
-    iVar2 = *(int *)(iVar2 + 0x14);
-    iVar1 = *(int *)(param_1[1] + 0x408);
-    iVar3 = (**(code **)(*param_1 + 4))(param_1);
-    fn_822622E8(iVar1,iVar3,iVar2,uVar8,iVar7,iVar6,iVar5,iVar4,(float)dVar9);
-  }
-  return;
 }

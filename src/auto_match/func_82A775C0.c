@@ -1,68 +1,90 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Block_82A775C0 {
+    unsigned int base;
+    int pad4[3];
+    unsigned int f10;
+    unsigned int f14;
+    int pad18;
+    unsigned int count;
+} Block_82A775C0;
 
-void fn_82A775C0(int param_1,int param_2)
+typedef struct Entry_82A775C0 {
+    int pad0[5];
+    unsigned int f14;
+    int pad18;
+    unsigned int size;
+    unsigned int count;
+} Entry_82A775C0;
 
+typedef struct Node_82A775C0 {
+    Entry_82A775C0 *data;
+    struct Node_82A775C0 *next;
+} Node_82A775C0;
+
+typedef struct Format_82A775C0 {
+    char pad[0xc];
+    unsigned short stride;
+} Format_82A775C0;
+
+typedef struct Target_82A775C0 Target_82A775C0;
+
+typedef struct TargetVtbl_82A775C0 {
+    void *f0[6];
+    void (*Report)(Target_82A775C0 *self, unsigned int used, unsigned int free);
+} TargetVtbl_82A775C0;
+
+struct Target_82A775C0 {
+    TargetVtbl_82A775C0 *vt;
+};
+
+typedef struct Self_82A775C0 {
+    char pad[0x78];
+    Format_82A775C0 *format;
+    char pad7C[0xa8 - 0x7c];
+    Node_82A775C0 *list;
+    char padAC[0xb8 - 0xac];
+    Block_82A775C0 *current;
+    unsigned int consumed;
+    unsigned int size;
+    char padC4[0x108 - 0xc4];
+    Target_82A775C0 *target;
+} Self_82A775C0;
+
+static __forceinline Entry_82A775C0 *GetNext(Node_82A775C0 **pos)
 {
-  uint *puVar1;
-  longlong lVar2;
-  int *piVar3;
-  int iVar5;
-  ulonglong uVar4;
-  ulonglong uVar6;
-  
-  puVar1 = *(uint **)(param_1 + 0xb8);
-  uVar6 = 0;
-  if (puVar1 != (uint *)0x0) {
-    if (puVar1[7] == 0xff) {
-LAB_82a77664:
-      uVar6 = 0xffffffffffffffff;
-      goto LAB_82a77668;
+    Node_82A775C0 *n = *pos;
+    if (n != 0) {
+        *pos = n->next;
+        return n->data;
     }
-    uVar6 = ((longlong)(int)puVar1[7] * (longlong)*(int *)(param_1 + 0xc0) -
-            (ulonglong)*(uint *)(param_1 + 0xbc)) + (ulonglong)puVar1[5] + (ulonglong)puVar1[4] +
-            (ulonglong)*puVar1;
-    if ((int)uVar6 == -1) goto LAB_82a77668;
-  }
-  piVar3 = *(int **)(param_1 + 0xa8);
-  while (piVar3 != (int *)0x0) {
-    if (piVar3 == (int *)0x0) {
-      iVar5 = 0;
+    return 0;
+}
+
+void fn_82A775C0(Self_82A775C0 *self, int count)
+{
+    unsigned int used = 0;
+    unsigned int total;
+    unsigned int free;
+    Node_82A775C0 *pos;
+
+    if (self->current != 0) {
+        if (self->current->count == 0xff)
+            goto unknown;
+        used = self->current->count * self->size - self->consumed + self->current->f14 + self->current->f10 + self->current->base;
+        if ((int)used == -1)
+            goto done;
     }
-    else {
-      iVar5 = *piVar3;
-      piVar3 = (int *)piVar3[1];
+    pos = self->list;
+    while (pos != 0) {
+        Entry_82A775C0 *e = GetNext(&pos);
+        if (e->count == 0xff)
+            goto unknown;
+        used += e->size * e->count + e->f14;
     }
-    if (*(int *)(iVar5 + 0x20) == 0xff) goto LAB_82a77664;
-    uVar6 = (longlong)*(int *)(iVar5 + 0x1c) * (longlong)*(int *)(iVar5 + 0x20) +
-            (ulonglong)*(uint *)(iVar5 + 0x14) + uVar6;
-  }
-LAB_82a77668:
-  uVar4 = (longlong)(int)(uint)*(ushort *)(*(int *)(param_1 + 0x78) + 0xc) * (longlong)param_2;
-  lVar2 = uVar4 - uVar6;
-  if ((uVar4 & 0xffffffff) <= (uVar6 & 0xffffffff)) {
-    lVar2 = 0;
-  }
-                    /* WARNING: Could not recover jumptable at 0x82a77698. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(param_1 + 0x108) + 0x18))(*(int **)(param_1 + 0x108),uVar6,lVar2);
-  return;
+    goto done;
+unknown:
+    used = 0xffffffff;
+done:
+    total = self->format->stride * count;
+    free = total > used ? total - used : 0;
+    self->target->vt->Report(self->target, used, free);
 }

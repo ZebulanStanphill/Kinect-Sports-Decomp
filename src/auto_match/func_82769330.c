@@ -1,56 +1,30 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
+typedef unsigned char U8;
+typedef struct { unsigned int *a; int pad; short x0, y0, x1, y1; int tail[4]; } Rect_82769330;
+typedef struct { int ent[2]; } E8;
+typedef struct { int u0; int u1; unsigned int *mem; int u3; E8 *base; } Obj_82769330;
 extern int fn_82767170();
-extern void fn_827671F0();
+extern int fn_827671F0(Rect_82769330 *r, int v);
 
-double fn_82769330(int param_1,int param_2)
-
+float fn_82769330(Obj_82769330 *self, int idx)
 {
-  uint uVar1;
-  bool bVar2;
-  int iVar3;
-  uint uVar4;
-  undefined4 auStack_40 [2];
-  short sStack_38;
-  short sStack_36;
-  short sStack_34;
-  short sStack_32;
-  
-  auStack_40[0] = *(undefined4 *)(param_1 + 8);
-  iVar3 = fn_82767170();
-  fn_827671F0(auStack_40,iVar3);
-  if ((sStack_34 <= sStack_38) || (bVar2 = true, sStack_32 <= sStack_36)) {
-    bVar2 = false;
+  Rect_82769330 r;
+  unsigned int a0, a1;
+  unsigned char ok;
+  short c;
+  short x0;
+  int mem;
+  r.a = (unsigned int *)self->mem;
+  fn_827671F0(&r, fn_82767170());
+  c = r.x1; x0=r.x0;
+  ok = r.x0 < r.x1 && r.y0 < r.y1;
+  c = r.x1; x0 = r.x0;
+  if (!ok) {
+    x0 = 0;
+    a0 = idx * 8 + (unsigned int)self->base + 2;
+    a1 = a0 + 1;
+    mem = *(int *)((char *)self->mem + 0xc);
+    c = ((*(U8 *)(*(int *)((a1 >> 10 & 0x3ffffc) + mem) + (a1 & 0xfff))) << 8) |
+        *(U8 *)(*(int *)((a0 >> 10 & 0x3ffffc) + mem) + (a0 & 0xfff));
   }
-  if (!bVar2) {
-    sStack_38 = 0;
-    iVar3 = param_2 * 8 + *(int *)(param_1 + 0x10);
-    uVar1 = iVar3 + 2;
-    uVar4 = iVar3 + 3;
-    iVar3 = *(int *)(*(int *)(param_1 + 8) + 0xc);
-    sStack_34 = CONCAT11(*(undefined1 *)
-                          (*(int *)((uVar4 >> 10 & 0x3ffffc) + iVar3) + (uVar4 & 0xfff)),
-                         *(undefined1 *)
-                          (*(int *)((uVar1 >> 10 & 0x3ffffc) + iVar3) + (uVar1 & 0xfff)));
-  }
-  return (double)(longlong)((int)sStack_34 - (int)sStack_38);
+  return (float)(c - x0);
 }

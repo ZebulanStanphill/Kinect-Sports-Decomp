@@ -1,57 +1,32 @@
-extern int fn_82AC3438();
-extern int fn_82F68CC0();
+extern void *memcpy(void *, const void *, unsigned int);
+extern int fn_82AC3438(unsigned int, unsigned int, unsigned int, unsigned int, const char *);
 
-
-unsigned __int64
-fn_82AC3548(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,int param_6)
-
+int fn_82AC3548(unsigned int a, unsigned int b, unsigned int c, unsigned int d, const char *text, int prefix)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  unsigned char *pbVar3;
-  int iVar4;
-  int iVar5;
-  unsigned char abStack_40 [64];
-  
-  if ((param_5 & 0xffffffff) != 0) {
-    fn_82F68CC0(abStack_40,param_5,9);
-    iVar5 = 0;
-    pbVar3 = abStack_40;
-    do {
-      bVar1 = *pbVar3;
-      if (0x22 < bVar1) {
-        return 0xffffffff80004005;
-      }
-      if (bVar1 == 0) {
-        return 0xffffffff80004005;
-      }
-      if (bVar1 == 0x22) {
-        if (-1 < iVar5) {
-          iVar4 = iVar5 + 1;
-          do {
-            abStack_40[iVar5 + 1] = abStack_40[iVar5];
-            iVar4 = iVar4 + -1;
-            iVar5 = iVar5 + -1;
-          } while (iVar4 != 0);
-        }
-        if (param_6 == 0) {
-          return 0xffffffff80004005;
-        }
-        if (param_6 == 0x22) {
-          return 0xffffffff80004005;
-        }
-        if (0x22 < param_6) {
-          return 0xffffffff80004005;
-        }
-        abStack_40[0] = (unsigned char)param_6;
-        uVar2 = fn_82AC3438(param_1,param_2,param_3,param_4,abStack_40);
-        return uVar2;
-      }
-      iVar5 = iVar5 + 1;
-      pbVar3 = pbVar3 + 1;
-    } while (iVar5 < 8);
-  }
-  return 0xffffffff80004005;
-}
+    struct Text_82AC3548 {
+        unsigned char data[9];
+    } local;
 
+    unsigned char *buf = local.data;
+    unsigned char *p;
+    int i;
+    if (!text)
+        return 0x80004005;
+    local = *(const struct Text_82AC3548 *)text;
+    i = 0;
+    p = buf;
+    while (*p != '"') {
+        if (i >= 8)
+            return 0x80004005;
+        if (*p >= 35 || *p == 0)
+            return 0x80004005;
+        i++;
+        p++;
+    }
+    for (; i >= 0; i--)
+        buf[i + 1] = buf[i];
+    if (prefix == 0 || prefix == 34 || prefix >= 35)
+        return 0x80004005;
+    buf[0] = (unsigned char)prefix;
+    return fn_82AC3438(a, b, c, d, (const char *)buf);
+}

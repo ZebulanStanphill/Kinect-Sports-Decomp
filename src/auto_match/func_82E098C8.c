@@ -1,45 +1,38 @@
 extern int fn_82CE5410();
 extern int fn_82CE63B0();
 
+typedef struct { int key; int val; } Ent;
+typedef struct { char p0[8]; Ent *e; char pc[4]; int last; } Tab;
+typedef struct { int *data; int size; int cap; } Vec;
 
-void fn_82E098C8(int param_1,int *param_2)
-
+static int Skip(Tab *t, int i)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  
-  iVar4 = 0;
-  if (-1 < *(int *)(param_1 + 0x10)) {
-    piVar3 = *(int **)(param_1 + 8);
+  Ent *p;
+  if (i <= t->last) {
+    p = t->e + i;
     do {
-      if (*piVar3 != -1) break;
-      iVar4 = iVar4 + 1;
-      piVar3 = piVar3 + 2;
-    } while (iVar4 <= *(int *)(param_1 + 0x10));
+      if (p->key != -1) break;
+      i++;
+      p++;
+    } while (i <= t->last);
   }
-  if (iVar4 <= *(int *)(param_1 + 0x10)) {
-    do {
-      uVar1 = *(unsigned int *)(iVar4 * 8 + *(int *)(param_1 + 8) + 4);
-      iVar2 = fn_82CE5410();
-      if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82CE63B0(*(unsigned int *)(iVar2 + 0x10),param_2,4);
-      }
-      iVar4 = iVar4 + 1;
-      *(unsigned int *)(param_2[1] * 4 + *param_2) = uVar1;
-      param_2[1] = param_2[1] + 1;
-      if (iVar4 <= *(int *)(param_1 + 0x10)) {
-        piVar3 = (int *)(iVar4 * 8 + *(int *)(param_1 + 8));
-        do {
-          if (*piVar3 != -1) break;
-          iVar4 = iVar4 + 1;
-          piVar3 = piVar3 + 2;
-        } while (iVar4 <= *(int *)(param_1 + 0x10));
-      }
-    } while (iVar4 <= *(int *)(param_1 + 0x10));
-  }
-  return;
+  return i;
 }
 
+void fn_82E098C8(Tab *t, Vec *v)
+{
+  int i = Skip(t, 0);
+  int x;
+  int r;
+  while (i <= t->last) {
+    x = t->e[i].val;
+    r = fn_82CE5410();
+    if (v->size == (int)(v->cap & 0x3fffffff)) {
+      fn_82CE63B0(*(int *)(r + 0x10), v, 4);
+    }
+    i++;
+    v->data[v->size] = x;
+    v->size++;
+    i = Skip(t, i);
+  }
+}

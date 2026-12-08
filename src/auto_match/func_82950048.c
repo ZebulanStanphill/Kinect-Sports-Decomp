@@ -1,111 +1,85 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Shader_82950048 {
+    unsigned int token;
+    int pad04;
+    void *instructions;
+} Shader_82950048;
 
-extern int fn_8294AC48();
-extern int memcpy();
-extern int memset();
-extern unsigned int lbl_820361D0[];
+typedef struct Context_82950048 {
+    char pad00[0x104];
+    Shader_82950048 *shader;
+} Context_82950048;
 
-void fn_82950048(unsigned int r3)
+extern const char lbl_820361D0[];
+extern int fn_8294AC48(Context_82950048 *, Shader_82950048 *, const void *, Shader_82950048 **,
+                       unsigned int *, unsigned int (*)[4], const unsigned int *, unsigned int, int);
+extern void *memset(void *, int, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
+
+int fn_82950048(Context_82950048 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int count = 0;
+    unsigned int lanes[4];
+    Shader_82950048 *shaders[16];
+    unsigned int indices[10][4];
+    Shader_82950048 *shader;
+    Shader_82950048 *selected;
+    Shader_82950048 *primary;
+    Shader_82950048 *secondary;
+    unsigned int size;
+    unsigned int i;
+    unsigned int j;
+    int status;
+    int compare = 1;
 
-    r29 = r3;
-    r30 = 0;
-    r11 = 2;
-    r10 = 3;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r31 = 1;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r30);
-    r5 = 160;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r11);
-    r4 = 255;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r31);
-    r3 = ((unsigned int)stack) + (192);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r10);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (260))));
-    r11 = (unsigned int)&lbl_820361D0;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r31);
-    r9 = ((unsigned int)stack) + (112);
-    r5 = (unsigned int)&lbl_820361D0;
-    r8 = ((unsigned int)stack) + (192);
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r7 = ((unsigned int)stack) + (96);
-    r6 = ((unsigned int)stack) + (128);
-    r31 = (r11 & 0xFFFFFu);
-    r3 = r29;
-    r10 = r31;
-    r3 = (unsigned int)fn_8294AC48(r3, r4, r5);
-    r28 = r3;
-    if (((r28) != (0))) goto L_829501D4;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r4 = r30;
-    r5 = r30;
-    r7 = r11 + (-3);
-    r8 = r30;
-    r9 = r30;
-    if (((r7) == (0))) goto L_82950164;
-    r6 = ((unsigned int)stack) + (128);
-L_829500E8:
-    r11 = (unsigned int)(*(const unsigned int *)((r6)));
-    r3 = 0x50000000u;
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0xFFF00000u);
-    if (((r10) != (r3))) goto L_82950114;
-    if (((r8) == (0))) goto L_82950110;
-    if (((r8) != (r11))) goto L_829501E0;
-L_82950110:
-    r8 = r11;
-L_82950114:
-    r3 = 0x20500000u;
-    if (((r10) != (r3))) goto L_82950134;
-    if (((r4) == (0))) goto L_82950130;
-    if (((r4) != (r11))) goto L_829501E0;
-L_82950130:
-    r4 = r11;
-L_82950134:
-    r3 = 0x10700000u;
-    if (((r10) != (r3))) goto L_82950154;
-    if (((r5) == (0))) goto L_82950150;
-    if (((r5) != (r11))) goto L_829501E0;
-L_82950150:
-    r5 = r11;
-L_82950154:
-    r9 = r9 + (1);
-    r6 = r6 + (4);
-    if (((r9) < (r7))) goto L_829500E8;
-L_82950164:
-    r11 = (unsigned int)(*(const unsigned int *)((r8)));
-    r11 = (r11 & 0xFFFFFu);
-    if (((r11) != (r31))) goto L_829501E0;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r11 = (r11 & 0xFFFFFu);
-    if (((r11) != (r31))) goto L_829501E0;
-    r10 = r30;
-    if (((r31) == (0))) goto L_829501C0;
-    r11 = ((unsigned int)stack) + (192);
-L_82950194:
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    if (((r9) != (r8))) goto L_829501E0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    if (((r9) != (r8))) goto L_829501E0;
-    r10 = r10 + (1);
-    r11 = r11 + (4);
-    if (((r10) < (r31))) goto L_82950194;
-L_829501C0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (260))));
-    r5 = (r31 << 3);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-L_829501D4:
-    r3 = r28;
-L_829501D8:
-    return;
-L_829501E0:
-    r3 = 1;
-    goto L_829501D8;
+    lanes[0] = 0;
+    lanes[2] = 2;
+    lanes[1] = 1;
+    lanes[3] = 3;
+    memset(indices, 0xff, sizeof(indices));
+    shader = self->shader;
+    size = shader->token & 0xfffff;
+    status = fn_8294AC48(self, shader, lbl_820361D0, shaders, &count, indices, lanes, size, compare);
+    if (status == 0) {
+        unsigned int shaderCount = count - 3;
+        selected = 0;
+        secondary = 0;
+        primary = 0;
+        j = 0;
+        if (shaderCount != 0) {
+            do {
+                unsigned int kind;
+                shader = shaders[j];
+                kind = shader->token & 0xfff00000;
+                if (kind == 0x50000000) {
+                    if (primary != 0 && primary != shader) {
+                        return 1;
+                    }
+                    primary = shader;
+                }
+                if (kind == 0x20500000) {
+                    if (selected != 0 && selected != shader) {
+                        return 1;
+                    }
+                    selected = shader;
+                }
+                if (kind == 0x10700000) {
+                    if (secondary != 0 && secondary != shader) {
+                        return 1;
+                    }
+                    secondary = shader;
+                }
+                ++j;
+            } while (j < shaderCount);
+        }
+        if ((primary->token & 0xfffff) != size || (selected->token & 0xfffff) != size) {
+            return 1;
+        }
+        for (i = 0; i < size; ++i) {
+            if (indices[0][i] != indices[1][i] || indices[0][i] != indices[2][i]) {
+                return 1;
+            }
+        }
+        memcpy(self->shader->instructions, selected->instructions, size * 8);
+    }
+    return status;
 }

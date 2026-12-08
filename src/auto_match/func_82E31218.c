@@ -1,200 +1,235 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Descriptor Descriptor;
+typedef struct Presentation Presentation;
+typedef struct Source Source;
 
-extern unsigned __int64 fn_82E2DE78();
-extern int fn_82E2EB60();
-extern int fn_82E2FA90();
-extern unsigned int * fn_82E31128();
-extern void fn_82E50BE8();
-extern unsigned __int64 fn_82E50CB8();
-extern unsigned __int64 fn_82E50F10();
+typedef struct DescriptorVtbl {
+    void *reserved[2];
+    void (*Release)(Descriptor *);
+    char pad0C[0x10];
+    int (*GetProtection)(Descriptor *, Descriptor **);
+    char pad20[8];
+    int (*GetContent)(Descriptor *, Descriptor **);
+    int (*GetData)(Descriptor *, Descriptor **);
+    char pad30[0x78];
+    int (*GetStream)(Descriptor *, Descriptor **);
+} DescriptorVtbl;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+struct Descriptor {
+    DescriptorVtbl *vtbl;
+};
 
-ulonglong fn_82E31218(int *param_1,undefined4 *param_2)
+typedef struct PresentationVtbl {
+    int (*QueryInterface)(Presentation *, const void *, void **);
+    char pad04[0x8C];
+    int (*AddStream)(Presentation *, Descriptor *);
+    char pad94[0x10];
+    int (*AddData)(Presentation *, Descriptor *);
+    char padA8[0xC];
+    int (*AddProtection)(Presentation *, Descriptor *);
+    char padB8[0xC];
+    void (*Destroy)(Presentation *, int);
+} PresentationVtbl;
 
+struct Presentation {
+    PresentationVtbl *vtbl;
+};
+
+typedef struct SourceVtbl {
+    char pad00[0x80];
+    int (*CopyAttributes)(Source *, Presentation *);
+    int (*GetStreamCount)(Source *, unsigned int *);
+    int (*GetStream)(Source *, unsigned int, unsigned short *, Descriptor **);
+    char pad8C[0x10];
+    int (*GetDataCount)(Source *, unsigned int *);
+    int (*GetData)(Source *, unsigned int, Descriptor **);
+} SourceVtbl;
+
+struct Source {
+    SourceVtbl *vtbl;
+    char pad04[0x50];
+    char lock[0x1D8 - 0x54];
+    Descriptor *protection;
+};
+
+typedef union ReadResult {
+    int status;
+    unsigned short streamNumber;
+    unsigned int count;
+} ReadResult;
+
+typedef struct EnumerationCounts {
+    unsigned int streams;
+    unsigned int data;
+} EnumerationCounts;
+
+extern const char lbl_8215465C[];
+extern int fn_82E2DE78(Source *source, unsigned int *count);
+extern int fn_82E2FA90(Source *source, unsigned int index, Descriptor **out);
+extern int fn_82E2EB60(char *presentation, Descriptor *item);
+extern unsigned int *fn_82E31128(unsigned int *storage, int *status);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+
+#define RELEASE_CLEAR(object) \
+    do { \
+        if ((object) != 0) { \
+            (object)->vtbl->Release(object); \
+            (object) = 0; \
+        } \
+    } while (0)
+
+int fn_82E31218(Source *self, void **out)
 {
-  int *piVar1;
-  uint uVar2;
-  ulonglong uVar3;
-  int *piVar4;
-  int iVar5;
-  int *piVar6;
-  uint uVar7;
-  ulonglong uVar8;
-  uint uStack_80;
-  int *piStack_7c;
-  int *piStack_78;
-  int *piStack_74;
-  int *piStack_70;
-  int *piStack_6c;
-  int *piStack_68;
-  int *piStack_64;
-  uint uStack_60;
-  uint auStack_5c [3];
-  
-  piStack_7c = (int *)0x0;
-  piStack_78 = (int *)0x0;
-  uVar8 = 0;
-  piStack_74 = (int *)0x0;
-  piVar6 = (int *)0x0;
-  piStack_70 = (int *)0x0;
-  uStack_80 = 0;
-  piStack_6c = (int *)0x0;
-  piStack_68 = (int *)0x0;
-  piStack_64 = (int *)0x0;
-  if (param_2 == (undefined4 *)0x0) {
-    return 0xffffffff80070057;
-  }
-  *param_2 = 0;
-  fn_82E50CB8((int)(param_1 + 0x15));
-  uVar3 = 0x1e8;
-  fn_82E50BE8(0x1e8,0);
-  if ((uVar3 & 0xffffffff) == 0) {
-    piVar4 = (int *)0x0;
-  }
-  else {
-    piVar4 = fn_82E31128((void *)uVar3,&uStack_80);
-    uVar8 = (ulonglong)uStack_80;
-  }
-  if (piVar4 == (int *)0x0) {
-    uVar8 = 0xffffffff8007000e;
-  }
-  else {
-    if ((-1 < (int)uVar8) &&
-       (uVar8 = (**(code **)(*param_1 + 0x80))(param_1,piVar4), -1 < (longlong)uVar8)) {
-      uStack_60 = 0;
-      uVar8 = (**(code **)(*param_1 + 0x84))(param_1,&uStack_60);
-      if (-1 < (longlong)uVar8) {
-        uVar3 = 0;
-        if (uStack_60 != 0) {
-          do {
-            uStack_80 = uStack_80 & 0xffff;
-            uVar8 = (**(code **)(*param_1 + 0x88))(param_1,uVar3,&uStack_80,&piStack_7c);
-            if ((((longlong)uVar8 < 0) ||
-                (uVar8 = (**(code **)(*piStack_7c + 0xa8))(piStack_7c,&piStack_78),
-                (longlong)uVar8 < 0)) ||
-               (uVar8 = (**(code **)(*piVar4 + 0x90))(piVar4,piStack_78), (longlong)uVar8 < 0))
-            goto LAB_82e315fc;
-            if (piStack_7c != (int *)0x0) {
-              (**(code **)(*piStack_7c + 8))();
-              piStack_7c = (int *)0x0;
-            }
-            if (piStack_78 != (int *)0x0) {
-              (**(code **)(*piStack_78 + 8))();
-              piStack_78 = (int *)0x0;
-            }
-            uVar3 = uVar3 + 1;
-          } while ((uVar3 & 0xffffffff) < (ulonglong)uStack_60);
-        }
-        auStack_5c[0] = 0;
-        uVar8 = (**(code **)(*param_1 + 0x9c))(param_1,auStack_5c);
-        if (-1 < (longlong)uVar8) {
-          uVar3 = 0;
-          if (auStack_5c[0] != 0) {
-            do {
-              uVar8 = (**(code **)(*param_1 + 0xa0))(param_1,uVar3,&piStack_74);
-              if ((((longlong)uVar8 < 0) ||
-                  (uVar8 = (**(code **)(*piStack_74 + 0x2c))(piStack_74,&piStack_70),
-                  (longlong)uVar8 < 0)) ||
-                 (uVar8 = (**(code **)(*piVar4 + 0xa4))(piVar4,piStack_70), (longlong)uVar8 < 0))
-              goto LAB_82e315fc;
-              if (piStack_74 != (int *)0x0) {
-                (**(code **)(*piStack_74 + 8))();
-                piStack_74 = (int *)0x0;
-              }
-              if (piStack_70 != (int *)0x0) {
-                (**(code **)(*piStack_70 + 8))();
-                piStack_70 = (int *)0x0;
-              }
-              uVar3 = uVar3 + 1;
-            } while ((uVar3 & 0xffffffff) < (ulonglong)auStack_5c[0]);
-          }
-          uStack_80 = 0;
-          uVar8 = fn_82E2DE78((int)param_1,&uStack_80);
-          uVar2 = uStack_80;
-          if (-1 < (longlong)uVar8) {
-            uVar7 = 0;
-            if (uStack_80 != 0) {
-              do {
-                iVar5 = fn_82E2FA90((int)param_1,uVar7,&piStack_68);
-                piVar6 = piStack_68;
-                uVar8 = (ulonglong)iVar5;
-                if (((longlong)uVar8 < 0) ||
-                   (uVar8 = (**(code **)(*piStack_68 + 0x28))(piStack_68,&piStack_6c),
-                   (longlong)uVar8 < 0)) goto LAB_82e315fc;
-                iVar5 = fn_82E2EB60(piVar4,piStack_6c);
-                uVar8 = (ulonglong)iVar5;
-                if ((longlong)uVar8 < 0) goto LAB_82e315fc;
-                (**(code **)(*piVar6 + 8))(piVar6);
-                piStack_68 = (int *)0x0;
-                if (piStack_6c != (int *)0x0) {
-                  (**(code **)(*piStack_6c + 8))();
-                  piStack_6c = (int *)0x0;
-                }
-                uVar7 = uVar7 + 1;
-              } while (uVar7 < uVar2);
-            }
-            piVar6 = (int *)0x0;
-            piVar1 = (int *)param_1[0x76];
-            if (((piVar1 == (int *)0x0) ||
-                ((uVar8 = (**(code **)(*piVar1 + 0x1c))(piVar1,&piStack_64), -1 < (longlong)uVar8 &&
-                 (uVar8 = (**(code **)(*piVar4 + 0xb4))(piVar4,piStack_64), -1 < (longlong)uVar8))))
-               && (uVar8 = (**(code **)*piVar4)(piVar4,0xffffffff8215465c,param_2),
-                  -1 < (longlong)uVar8)) goto LAB_82e31614;
-          }
-        }
-      }
+    struct {
+        ReadResult result;
+        Descriptor *stream;
+        Descriptor *streamData;
+        Descriptor *data;
+        Descriptor *dataItem;
+        Descriptor *contentData;
+        Descriptor *contentItem;
+        Descriptor *protection;
+        EnumerationCounts counts;
+    } local;
+
+    int hr = 0;
+    Presentation *presentation;
+    unsigned int *storage;
+    Descriptor *content = 0;
+    unsigned int contentCount;
+    unsigned int index;
+    Source *source = self;
+
+    local.stream = 0;
+    local.streamData = 0;
+    local.data = 0;
+    local.dataItem = 0;
+    local.result.status = 0;
+    local.contentData = 0;
+    local.contentItem = 0;
+    local.protection = 0;
+    if (out == 0) {
+        return 0x80070057;
     }
-LAB_82e315fc:
-    (**(code **)(*piVar4 + 0xc4))(piVar4,1);
-  }
-LAB_82e31614:
-  if (piStack_7c != (int *)0x0) {
-    (**(code **)(*piStack_7c + 8))();
-    piStack_7c = (int *)0x0;
-  }
-  if (piStack_78 != (int *)0x0) {
-    (**(code **)(*piStack_78 + 8))();
-    piStack_78 = (int *)0x0;
-  }
-  if (piStack_74 != (int *)0x0) {
-    (**(code **)(*piStack_74 + 8))();
-    piStack_74 = (int *)0x0;
-  }
-  if (piStack_70 != (int *)0x0) {
-    (**(code **)(*piStack_70 + 8))();
-    piStack_70 = (int *)0x0;
-  }
-  if (piVar6 != (int *)0x0) {
-    (**(code **)(*piVar6 + 8))(piVar6);
-  }
-  if (piStack_6c != (int *)0x0) {
-    (**(code **)(*piStack_6c + 8))();
-    piStack_6c = (int *)0x0;
-  }
-  if (piStack_64 != (int *)0x0) {
-    (**(code **)(*piStack_64 + 8))();
-    piStack_64 = (int *)0x0;
-  }
-  fn_82E50F10((int)(param_1 + 0x15));
-  return uVar8;
+    *out = 0;
+    fn_82E50CB8(source->lock);
+    storage = (unsigned int *)fn_82E50BE8(0x1E8, 0, 0, 0, 0);
+    if (storage != 0) {
+        presentation = (Presentation *)fn_82E31128(storage, &local.result.status);
+        hr = local.result.status;
+    } else {
+        presentation = 0;
+    }
+    if (presentation == 0) {
+        hr = 0x8007000E;
+        goto cleanup;
+    }
+    if (hr < 0) {
+        goto failed;
+    }
+    hr = source->vtbl->CopyAttributes(source, presentation);
+    if (hr < 0) {
+        goto failed;
+    }
+    local.counts.streams = 0;
+    hr = source->vtbl->GetStreamCount(source, &local.counts.streams);
+    if (hr < 0) {
+        goto failed;
+    }
+    for (index = 0; index < local.counts.streams; index++) {
+        local.result.streamNumber = 0;
+        hr = source->vtbl->GetStream(source, index, &local.result.streamNumber, &local.stream);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = local.stream->vtbl->GetStream(local.stream, &local.streamData);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = presentation->vtbl->AddStream(presentation, local.streamData);
+        if (hr < 0) {
+            goto failed;
+        }
+        RELEASE_CLEAR(local.stream);
+        RELEASE_CLEAR(local.streamData);
+    }
+
+    local.counts.data = 0;
+    hr = source->vtbl->GetDataCount(source, &local.counts.data);
+    if (hr < 0) {
+        goto failed;
+    }
+    for (index = 0; index < local.counts.data; index++) {
+        hr = source->vtbl->GetData(source, index, &local.data);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = local.data->vtbl->GetData(local.data, &local.dataItem);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = presentation->vtbl->AddData(presentation, local.dataItem);
+        if (hr < 0) {
+            goto failed;
+        }
+        RELEASE_CLEAR(local.data);
+        RELEASE_CLEAR(local.dataItem);
+    }
+
+    local.result.count = 0;
+    hr = fn_82E2DE78(source, &local.result.count);
+    if (hr < 0) {
+        goto failed;
+    }
+    contentCount = local.result.count;
+    for (index = 0; index < contentCount; index++) {
+        hr = fn_82E2FA90(source, index, &local.contentItem);
+        content = local.contentItem;
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = content->vtbl->GetContent(content, &local.contentData);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = fn_82E2EB60((char *)presentation, local.contentData);
+        if (hr < 0) {
+            goto failed;
+        }
+        content->vtbl->Release(content);
+        content = 0;
+        local.contentItem = 0;
+        RELEASE_CLEAR(local.contentData);
+    }
+
+    if (source->protection != 0) {
+        hr = source->protection->vtbl->GetProtection(source->protection, &local.protection);
+        if (hr < 0) {
+            goto failed;
+        }
+        hr = presentation->vtbl->AddProtection(presentation, local.protection);
+        if (hr < 0) {
+            goto failed;
+        }
+    }
+    hr = presentation->vtbl->QueryInterface(presentation, lbl_8215465C, out);
+    if (hr >= 0) {
+        goto cleanup;
+    }
+
+failed:
+    presentation->vtbl->Destroy(presentation, 1);
+cleanup:
+    RELEASE_CLEAR(local.stream);
+    RELEASE_CLEAR(local.streamData);
+    RELEASE_CLEAR(local.data);
+    RELEASE_CLEAR(local.dataItem);
+    if (content != 0) {
+        content->vtbl->Release(content);
+    }
+    RELEASE_CLEAR(local.contentData);
+    RELEASE_CLEAR(local.protection);
+    fn_82E50F10(source->lock);
+    return hr;
 }

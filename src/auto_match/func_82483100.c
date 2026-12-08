@@ -1,80 +1,87 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _fStack_38 ((*(unsigned __int64*)&fStack_38))
-#define _fStack_40 ((*(unsigned __int64*)&fStack_40))
-#define _fStack_48 ((*(unsigned __int64*)&fStack_48))
-extern unsigned int *auStack_50;
-extern unsigned int fStack_34;
-extern unsigned int fStack_38;
-extern unsigned int fStack_3c;
-extern unsigned int fStack_40;
-extern unsigned int fStack_44;
-extern unsigned int fStack_48;
-extern unsigned int fStack_5c;
-extern unsigned int fStack_60;
-extern unsigned int fStack_64;
-extern unsigned int fStack_68;
-extern unsigned int fStack_6c;
-extern unsigned int fStack_70;
-extern int fn_82270220();
-extern int fn_82270B70();
-extern int fn_8227E638();
-extern int fn_8227E790();
-extern int fn_8247FF88();
+typedef struct Vec2_82483100 {
+    float x;
+    float y;
+} Vec2_82483100;
 
+typedef struct Inner_82483100 {
+    char pad[0x530];
+    int f530;
+} Inner_82483100;
 
-void fn_82483100(int param_1)
+typedef struct Item_82483100 {
+    char pad[0x24];
+    Inner_82483100 *p;
+    char pad2[0x30 - 0x28];
+} Item_82483100;
 
+typedef struct ItemVec_82483100 {
+    Item_82483100 *begin;
+    Item_82483100 *end;
+} ItemVec_82483100;
+
+typedef struct Mgr_82483100 {
+    char pad[0x5c];
+    ItemVec_82483100 *items;
+} Mgr_82483100;
+
+typedef struct Elem_82483100 {
+    int state;
+    char pad[0x420 - 4];
+} Elem_82483100;
+
+typedef struct Data_82483100 {
+    char pad[0x838];
+    Elem_82483100 elems[4];
+} Data_82483100;
+
+typedef struct Self_82483100 {
+    char pad[0x48];
+    Data_82483100 *data;
+    char pad2[0xec - 0x4c];
+    void *target;
+} Self_82483100;
+
+extern Mgr_82483100 *fn_82270B70(void);
+extern int fn_82270220(Vec2_82483100 *a, Vec2_82483100 *b, int n);
+extern void fn_8227E638(void *target, int i, Vec2_82483100 *pos, Vec2_82483100 *size);
+extern void fn_8227E790(void *target, int i, Vec2_82483100 *pts);
+extern void fn_8247FF88(Self_82483100 *self);
+
+void fn_82483100(Self_82483100 *self)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  __int64 lVar4;
-  float fStack_70;
-  float fStack_6c;
-  struct { float first; float second; } stack_pair_68;
-
-  float fStack_60;
-  float fStack_5c;
-  unsigned char auStack_50 [8];
-  float fStack_48;
-  float fStack_44;
-  float fStack_40;
-  float fStack_3c;
-  float fStack_38;
-  float fStack_34;
-  
-  if (*(int *)(param_1 + 0xec) == 0) {
-    iVar1 = fn_82270B70();
-    for (iVar3 = **(int **)(iVar1 + 0x5c); iVar3 != (*(int **)(iVar1 + 0x5c))[1];
-        iVar3 = iVar3 + 0x30) {
-      if (*(int *)(*(int *)(iVar3 + 0x24) + 0x530) == 0) {
-        return;
-      }
-    }
-    fn_8247FF88(param_1);
-  }
-  else {
-    lVar2 = 0;
-    lVar4 = 0;
-    iVar3 = 0;
-    do {
-      if (*(int *)(iVar3 + *(int *)(param_1 + 0x48) + 0x838) != 4) {
-        iVar1 = fn_82270220(&fStack_70,&fStack_60,lVar2);
-        if (iVar1 != 0) {
-          stack_pair_68.first = fStack_60 - fStack_70;
-          stack_pair_68.second = fStack_5c - fStack_6c;
-          fn_8227E638(*(unsigned int *)(param_1 + 0xec),lVar4,&fStack_70,&stack_pair_68.first);
-          _fStack_48 = CONCAT44(fStack_70 + stack_pair_68.first,fStack_6c);
-          _fStack_38 = CONCAT44(fStack_70,fStack_6c + stack_pair_68.second);
-          _fStack_40 = CONCAT44(fStack_70 + stack_pair_68.first,fStack_6c + stack_pair_68.second);
-          fn_8227E790(*(unsigned int *)(param_1 + 0xec),lVar4,auStack_50);
+    if (self->target == 0) {
+        Mgr_82483100 *mgr = fn_82270B70();
+        Item_82483100 *it;
+        for (it = mgr->items->begin; it != mgr->items->end; it++) {
+            if (it->p->f530 == 0) {
+                return;
+            }
         }
-        lVar2 = lVar2 + 1;
-      }
-      iVar3 = iVar3 + 0x420;
-      lVar4 = lVar4 + 1;
-    } while (iVar3 < 0x1080);
-  }
-  return;
+        fn_8247FF88(self);
+    } else {
+        int n = 0;
+        int i;
+        for (i = 0; i < 4; i++) {
+            if (self->data->elems[i].state != 4) {
+                Vec2_82483100 a;
+                Vec2_82483100 b;
+                Vec2_82483100 size;
+                if (fn_82270220(&a, &b, n) != 0) {
+                    Vec2_82483100 pts[4];
+                    size.x = b.x - a.x;
+                    size.y = b.y - a.y;
+                    fn_8227E638(self->target, i, &a, &size);
+                    pts[0] = a;
+                    pts[1] = a;
+                    pts[1].x = a.x + size.x;
+                    pts[2] = pts[1];
+                    pts[2].y = pts[1].y + size.y;
+                    pts[3] = a;
+                    pts[3].y = a.y + size.y;
+                    fn_8227E790(self->target, i, pts);
+                }
+                n++;
+            }
+        }
+    }
 }
-

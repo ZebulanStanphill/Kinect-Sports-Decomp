@@ -1,65 +1,69 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
 extern int fn_8278FDC8();
 
+typedef struct {
+  unsigned a;
+  unsigned b;
+  int c;
+  unsigned d;
+  unsigned e;
+  char pad[0x28 - 0x14];
+} Ent_827AEB38;
+typedef struct {
+  Ent_827AEB38 *arr;
+  unsigned count;
+  char pad8[8];
+  unsigned f10;
+  unsigned f14;
+  unsigned char f18;
+  unsigned char f19;
+} Obj_827AEB38;
+typedef struct { char pad[0x14]; char sub[0x1c]; unsigned f30; } Src_827AEB38;
 
-void fn_827AEB38(int *param_1,int param_2)
-
+void fn_827AEB38(Obj_827AEB38 *o, Src_827AEB38 *s)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  bool bVar6;
+  unsigned uVar1, uVar2, uVar3, uVar4, uVar5;
+  unsigned char bVar6;
   int iVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  
-  param_1[5] = 0;
-  param_1[4] = 0;
-  if (param_2 != 0) {
-    param_1[4] = *(int *)(param_2 + 0x30);
-    iVar7 = fn_8278FDC8(param_2 + 0x14);
-    param_1[5] = iVar7;
+  unsigned n;
+  Ent_827AEB38 *p;
+  o->f14 = 0;
+  o->f10 = 0;
+  if (s != 0) {
+    o->f10 = s->f30;
+    o->f14 = fn_8278FDC8(s->sub);
   }
-  uVar8 = (unsigned __int64)(unsigned int)param_1[1];
-  *(unsigned char *)(param_1 + 6) = 0;
-  *(unsigned char *)((int)param_1 + 0x19) = 0;
-  if (uVar8 != 0) {
+  n = o->count;
+  o->f18 = 0;
+  o->f19 = 0;
+  if (n != 0) {
     iVar7 = 0;
     do {
-      puVar9 = (unsigned int *)(iVar7 + *param_1);
-      uVar1 = *puVar9;
-      uVar2 = puVar9[1];
-      puVar9[3] = uVar1;
-      puVar9[4] = uVar2;
-      uVar3 = param_1[5];
+      p = (Ent_827AEB38 *)(iVar7 + (int)o->arr);
+      uVar1 = p->a;
+      uVar2 = p->b;
+      p->d = uVar1;
+      p->e = uVar2;
+      uVar3 = o->f14;
       if (uVar3 != 0) {
-        uVar4 = param_1[4];
-        if (((uVar2 == 0) || (uVar4 < uVar1)) || (bVar6 = true, uVar2 + uVar1 <= uVar4)) {
-          bVar6 = false;
+        uVar4 = o->f10;
+        if (uVar2 == 0 || uVar4 < uVar1 || uVar2 + uVar1 <= uVar4) {
+          bVar6 = 0;
+        } else {
+          bVar6 = 1;
         }
         if (bVar6) {
-          uVar5 = puVar9[2];
-          if ((int)uVar5 < 0) {
-            puVar9[4] = uVar3 + uVar2;
+          uVar5 = p->c;
+          if ((int)uVar5 >= 0) {
+            p->d = uVar5 + uVar1;
+          } else {
+            p->e = uVar3 + uVar2;
           }
-          else {
-LAB_827aec14:
-            puVar9[3] = uVar5 + uVar1;
-          }
-        }
-        else {
-          uVar5 = uVar3;
-          if (uVar4 < uVar1) goto LAB_827aec14;
+        } else if (uVar1 > uVar4) {
+          p->d = uVar3 + uVar1;
         }
       }
-      iVar7 = iVar7 + 0x28;
-      uVar8 = uVar8 - 1;
-    } while (uVar8 != 0);
+      iVar7 += 0x28;
+      n--;
+    } while (n != 0);
   }
-  return;
 }
-

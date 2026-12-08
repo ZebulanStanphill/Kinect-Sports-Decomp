@@ -1,43 +1,59 @@
-void fn_82A94CC0(int param_1,unsigned int *param_2,unsigned int param_3,unsigned int *param_4,unsigned int *param_5)
+typedef struct Region_82A94CC0 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+} Region_82A94CC0;
 
+unsigned int _CountLeadingZeros(unsigned int value);
+
+void fn_82A94CC0(unsigned int width, const Region_82A94CC0 *rect, unsigned int pitch, unsigned int *minimum,
+                 unsigned int *maximum)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  
-  uVar2 = param_2[1];
-  uVar6 = 0xffffffff;
-  iVar1 = -(int)LZCOUNT(param_3);
-  uVar5 = 0;
-  if (uVar2 < param_2[3]) {
-    do {
-      if (*param_2 < param_2[2]) {
-        uVar3 = *param_2;
-        do {
-          uVar4 = (uVar3 & 7) + (uVar2 & 6) * 4 << (iVar1 + 0x1fU & 0x3f);
-          uVar4 = ((uVar3 >> 5) + (uVar2 >> 5) * (param_1 + 0x1fU >> 5) << (iVar1 + 0x26U & 0x3f)) +
-                  (uVar4 & 0x7ffffff0) * 2 + (uVar4 & 0xf) +
-                  ((uVar2 & 8) << (iVar1 + 0x22U & 0x3f)) + (uVar2 & 1) * 0x10;
-          uVar4 = ((uVar4 & 0x7ffffe00) * 2 + (uVar4 & 0x1c0)) * 4 +
-                  ((uVar3 & 0xfffffff8) + (uVar2 >> 2 & 2) * 8 & 0x18) * 8 + (uVar4 & 0x3f) +
-                  (uVar2 & 0x10) * 0x80 >> (iVar1 + 0x1fU & 0x3f);
-          if (uVar4 < uVar6) {
-            uVar6 = uVar4;
-          }
-          if (uVar5 < uVar4) {
-            uVar5 = uVar4;
-          }
-          uVar3 = uVar3 + 1;
-        } while (uVar3 < param_2[2]);
-      }
-      uVar2 = uVar2 + 1;
-    } while (uVar2 < param_2[3]);
-  }
-  *param_4 = uVar6;
-  *param_5 = uVar5;
-  return;
-}
+    unsigned int logPitch = 31 - _CountLeadingZeros(pitch);
+    unsigned int y = rect->top;
+    unsigned int bottom = rect->bottom;
+    unsigned int minOffset = ~0u;
+    unsigned int maxOffset = 0;
+    unsigned int tilesPerRow = (width + 31) >> 5;
+    unsigned int rowShift = logPitch + 3;
+    unsigned int tileShift = logPitch + 7;
 
+    if (y < bottom) {
+        unsigned int left = rect->left;
+        unsigned int right = rect->right;
+        do {
+            unsigned int rowMask = (y & 8) << rowShift;
+            unsigned int rowBase = (y & 1) << 4;
+            unsigned int tileRow = (y >> 5) * tilesPerRow;
+            unsigned int row = rowMask + rowBase;
+            unsigned int microRow = (y & 6) << 2;
+            unsigned int bank = (y & 16) << 7;
+            unsigned int columnBit = (y >> 2) & 2;
+            unsigned int x = left;
+            if (x < right) {
+                unsigned int column = columnBit << 3;
+                do {
+                    unsigned int micro = ((x & 7) + microRow) << logPitch;
+                    unsigned int macro = ((x >> 5) + tileRow) << tileShift;
+                    unsigned int total = macro + ((micro & ~15u) << 1) + (micro & 15) + row;
+                    unsigned int lane = (((x & ~7u) + column) << 3) & 0xc0;
+                    unsigned int offset =
+                        ((((total & ~511u) << 1) + (total & 0x1c0)) << 2) + lane + (total & 63) + bank;
+                    offset >>= logPitch;
+                    if (offset < minOffset) {
+                        minOffset = offset;
+                    }
+                    if (offset > maxOffset) {
+                        maxOffset = offset;
+                    }
+                    ++x;
+                } while (x < right);
+            }
+            ++y;
+        } while (y < bottom);
+    }
+
+    *minimum = minOffset;
+    *maximum = maxOffset;
+}

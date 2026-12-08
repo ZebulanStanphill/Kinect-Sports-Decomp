@@ -1,112 +1,157 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Get-up state update: while the queue of pending items drains, the owner's get-up progress is
+   1 - remaining / total (clamped to [0, 1]); when it is empty, plays "getup" (or, at random for a
+   computer player, "getupquick"), drops the queue and advances the player's get-up counter. */
+typedef struct Item_8232FCB0 {
+    int a;
+    int b;
+} Item_8232FCB0;
 
-extern unsigned int DAT_821954d8;
-extern int NAN();
-extern void fn_822315A0();
-extern int fn_822C72E0();
-extern void fn_82330068();
-extern int fn_82330618();
-extern unsigned char fn_8288B760();
-extern void fn_828AB870();
-extern unsigned int lbl_83265A28;
+typedef struct Queue_8232FCB0 {
+    Item_8232FCB0 *first;    /* 0x000 */
+    Item_8232FCB0 *last;     /* 0x004 */
+    char pad8[0x100 - 8];
+    unsigned int total;      /* 0x100 */
+} Queue_8232FCB0;
 
-void fn_8232FCB0(void *param_1)
+typedef struct CounterInfo_8232FCB0 {
+    char pad0[0x60];
+    unsigned int max;        /* 0x60 */
+} CounterInfo_8232FCB0;
 
+typedef struct Counter_8232FCB0 Counter_8232FCB0;
+typedef struct CounterVtbl_8232FCB0 {
+    void *slots[15];
+    unsigned int (*value)(Counter_8232FCB0 *self); /* 0x3c */
+} CounterVtbl_8232FCB0;
+struct Counter_8232FCB0 {
+    CounterVtbl_8232FCB0 *vt; /* 0x00 */
+    char pad4[0x18 - 4];
+    CounterInfo_8232FCB0 *info; /* 0x18 */
+};
+
+typedef struct Stats_8232FCB0 {
+    char pad0[0x390];
+    Counter_8232FCB0 getUps; /* 0x390 */
+} Stats_8232FCB0;
+
+typedef struct Player_8232FCB0 Player_8232FCB0;
+typedef struct PlayerVtbl_8232FCB0 {
+    void *slots[2];
+    Stats_8232FCB0 *(*stats)(Player_8232FCB0 *self); /* 0x08 */
+} PlayerVtbl_8232FCB0;
+struct Player_8232FCB0 {
+    PlayerVtbl_8232FCB0 *vt; /* 0x00 */
+    char pad4[0xc0 - 4];
+    int knockedDown;         /* 0xc0 */
+};
+
+typedef struct Model_8232FCB0 {
+    char pad0[0x20];
+    void *animator;          /* 0x20 */
+} Model_8232FCB0;
+
+typedef struct Owner_8232FCB0 {
+    char pad0[0x114];
+    Model_8232FCB0 *model;   /* 0x114 */
+    char pad118[0x168 - 0x118];
+    Player_8232FCB0 *player; /* 0x168 */
+    char pad16C[0x794 - 0x16c];
+    float getUpProgress;     /* 0x794 */
+} Owner_8232FCB0;
+
+typedef struct Self_8232FCB0 {
+    char pad0[0xc];
+    Owner_8232FCB0 *owner;   /* 0x0c */
+    char pad10[4];
+    Queue_8232FCB0 *queue;   /* 0x14 */
+    void *queueCount;        /* 0x18 */
+    char pad1C[0x28 - 0x1c];
+    unsigned int state;      /* 0x28 */
+    int active;              /* 0x2c */
+    char pad30[0x38 - 0x30];
+    int playedGetUp;         /* 0x38 */
+} Self_8232FCB0;
+
+extern int lbl_83265A28;
+
+extern void fn_82330618(Queue_8232FCB0 *queue);
+extern void fn_822C72E0(void *animator, const char *name);
+extern void fn_822315A0(void *count);
+extern unsigned char fn_8288B760(Player_8232FCB0 *player);
+extern void fn_828AB870(Counter_8232FCB0 *counter, unsigned int value);
+extern void fn_82330068(Self_8232FCB0 *self, int mode);
+
+static __forceinline int Random(void)
 {
-  int *piVar1;
-  void *pvVar2;
-  float fVar3;
-  float fVar4;
-  uchar uVar6;
-  int iVar5;
-  char *pcVar7;
-  uint uVar8;
-  longlong lVar9;
-  uint uVar10;
-  int *piVar11;
-  
-  piVar11 = *(int **)(*(int *)((int)param_1 + 0xc) + 0x168);
-  if (*(int *)((int)param_1 + 0x28) == 0) {
-    if (*(int *)((int)param_1 + 0x2c) != 0) {
-      fn_82330068(param_1,1);
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    return lbl_83265A28;
+}
+
+void fn_8232FCB0(Self_8232FCB0 *self)
+{
+    Player_8232FCB0 *player;
+    Queue_8232FCB0 *queue;
+    unsigned int remaining;
+    float progress;
+    const char *name;
+    void *count;
+    Counter_8232FCB0 *counter;
+    unsigned int range;
+    unsigned int next;
+    int knockedDown;
+
+    player = self->owner->player;
+    switch (self->state) {
+    case 0:
+        if (self->active != 0) {
+            fn_82330068(self, 1);
+        }
+        break;
+    case 1:
+        if ((int)self->queue != 0) {
+            fn_82330618(self->queue);
+            queue = self->queue;
+            remaining = queue->last - queue->first;
+            progress = 1.0f - (float)remaining / (float)queue->total;
+            progress = progress >= 0.0f ? progress : 0.0f;
+            self->owner->getUpProgress = progress - 1.0f >= 0.0f ? 1.0f : progress;
+            if (self->queue->first == self->queue->last) {
+                if (player != 0) {
+                    name = "getup";
+                } else if (Random() > 0) {
+                    name = "getup";
+                } else {
+                    name = "getupquick";
+                }
+                fn_822C72E0(self->owner->model->animator, name);
+                {
+                    void **countSlot = &self->queueCount;
+
+                    count = *countSlot;
+                    *countSlot = 0;
+                    self->queue = 0;
+                    if (count != 0) {
+                        fn_822315A0(count);
+                    }
+                }
+                if (player != 0 && fn_8288B760(player) != 0) {
+                    counter = &player->vt->stats(player)->getUps;
+                    range = counter->info->max + 1;
+                    next = counter->vt->value(counter) + 1;
+                    if (next >= range) {
+                        next -= range;
+                    }
+                    fn_828AB870(counter, next);
+                }
+            }
+        } else if (player != 0 && fn_8288B760(player) == 0 && self->playedGetUp == 0) {
+            knockedDown = player->knockedDown;
+            player->knockedDown = 0;
+            if (knockedDown != 0) {
+                fn_822C72E0(self->owner->model->animator, "getup");
+                self->playedGetUp = 1;
+            }
+        }
+        break;
     }
-  }
-  else if (*(int *)((int)param_1 + 0x28) == 1) {
-    if (*(int *)((int)param_1 + 0x14) == 0) {
-      if ((((piVar11 != (int *)0x0) && (uVar6 = fn_8288B760((int)piVar11), uVar6 == '\0')) &&
-          (*(int *)((int)param_1 + 0x38) == 0)) &&
-         (iVar5 = piVar11[0x30], piVar11[0x30] = 0, iVar5 != 0)) {
-        fn_822C72E0(*(void **)(*(int *)(*(int *)((int)param_1 + 0xc) + 0x114) + 0x20),"getup");
-        *(undefined4 *)((int)param_1 + 0x38) = 1;
-      }
-    }
-    else {
-      fn_82330618();
-      piVar1 = *(int **)((int)param_1 + 0x14);
-      fVar3 = 1.0 - (float)(uint)(piVar1[1] - *piVar1 >> 3) / (float)(uint)piVar1[0x40];
-      if (*(float *)(&DAT_821954d8 + ((uint)(byte)((fVar3 < 0.0) << 2) | (uint)NAN(fVar3) << 2)) <
-          0.0) {
-        fVar3 = 0.0;
-      }
-      fVar4 = 1.0;
-      if (*(float *)(&DAT_821954d8 +
-                    ((uint)(byte)((fVar3 - 1.0 < 0.0) << 2) | (uint)NAN(fVar3 - 1.0) << 2)) < 0.0) {
-        fVar4 = fVar3;
-      }
-      *(float *)(*(int *)((int)param_1 + 0xc) + 0x794) = fVar4;
-      if (**(int **)((int)param_1 + 0x14) == (*(int **)((int)param_1 + 0x14))[1]) {
-        if (piVar11 == (int *)0x0) {
-          lVar9 = (longlong)lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-          lbl_83265A28 = (int)lVar9;
-          if (lVar9 < 1) {
-            pcVar7 = "getupquick";
-          }
-          else {
-            pcVar7 = "getup";
-          }
-        }
-        else {
-          pcVar7 = "getup";
-        }
-        fn_822C72E0(*(void **)(*(int *)(*(int *)((int)param_1 + 0xc) + 0x114) + 0x20),pcVar7);
-        pvVar2 = *(void **)((int)param_1 + 0x18);
-        *(undefined4 *)((int)param_1 + 0x18) = 0;
-        *(undefined4 *)((int)param_1 + 0x14) = 0;
-        if (pvVar2 != (void *)0x0) {
-          fn_822315A0(pvVar2);
-        }
-        if ((piVar11 != (int *)0x0) && (uVar6 = fn_8288B760((int)piVar11), uVar6 != '\0')) {
-          iVar5 = (**(code **)(*piVar11 + 8))(piVar11);
-          piVar11 = (int *)(iVar5 + 0x390);
-          uVar10 = *(int *)(*(int *)(iVar5 + 0x3a8) + 0x60) + 1;
-          iVar5 = (**(code **)(*piVar11 + 0x3c))(piVar11);
-          uVar8 = iVar5 + 1;
-          if (uVar10 <= uVar8) {
-            uVar8 = uVar8 - uVar10;
-          }
-          fn_828AB870(piVar11,uVar8);
-        }
-      }
-    }
-  }
-  return;
 }

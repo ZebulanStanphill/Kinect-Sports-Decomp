@@ -1,48 +1,53 @@
-#define true 1
-extern int fn_82822AA8();
-extern unsigned int lbl_8320A778;
+typedef struct Node_82822F60 Node_82822F60;
+struct Node_82822F60 {
+    Node_82822F60 *parent;
+    Node_82822F60 *left;
+    Node_82822F60 *right;
+    int color;
+};
 
+extern Node_82822F60 *lbl_8320A778;
+extern void fn_82822AA8(Node_82822F60 *node);
 
-unsigned __int64 fn_82822F60(unsigned int *param_1,unsigned int *param_2,int (**param_3)(),unsigned __int64 param_4)
-
+int fn_82822F60(Node_82822F60 *root, Node_82822F60 *node,
+                int (*cmp)(Node_82822F60 *, Node_82822F60 *, void *), void *arg)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  
-  puVar2 = lbl_8320A778;
-  puVar4 = (unsigned int *)*param_1;
-  while (puVar1 = puVar4, puVar1 != lbl_8320A778) {
-    param_1 = puVar1;
-    puVar4 = (unsigned int *)*puVar1;
-  }
-  param_2[1] = lbl_8320A778;
-  param_2[2] = puVar2;
-  param_2[3] = 0;
-  puVar2 = param_1;
-  do {
-    while( true ) {
-      puVar4 = puVar2;
-      uVar3 = (*param_3)(puVar4,param_2,param_4);
-      if ((int)uVar3 == 0) {
-        return uVar3;
-      }
-      if ((int)uVar3 < 0) break;
-      puVar2 = (unsigned int *)puVar4[2];
-      if ((unsigned int *)puVar4[2] == lbl_8320A778) {
-        puVar4[2] = param_2;
-LAB_8282300c:
-        *param_2 = puVar4;
-        if (param_1[3] != 2) {
-          fn_82822AA8(param_2);
-        }
-        return 1;
-      }
-    }
-    puVar2 = (unsigned int *)puVar4[1];
-  } while ((unsigned int *)puVar4[1] != lbl_8320A778);
-  puVar4[1] = param_2;
-  goto LAB_8282300c;
-}
+    Node_82822F60 *self = root;
+    Node_82822F60 *p;
+    Node_82822F60 *cur;
+    Node_82822F60 *nil;
+    int r;
 
+    p = self->parent;
+    nil = lbl_8320A778;
+    while (p != nil) {
+        self = p;
+        p = p->parent;
+    }
+    node->left = nil;
+    node->right = nil;
+    node->color = 0;
+    cur = self;
+    for (;;) {
+        r = cmp(cur, node, arg);
+        if (r == 0)
+            return r;
+        if (r < 0) {
+            if (cur->left == lbl_8320A778) {
+                cur->left = node;
+                break;
+            }
+            cur = cur->left;
+        } else {
+            if (cur->right == lbl_8320A778) {
+                cur->right = node;
+                break;
+            }
+            cur = cur->right;
+        }
+    }
+    node->parent = cur;
+    if (self->color != 2)
+        fn_82822AA8(node);
+    return 1;
+}

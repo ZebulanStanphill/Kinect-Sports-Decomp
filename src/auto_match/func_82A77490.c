@@ -1,21 +1,16 @@
-void fn_82A77490(int param_1)
-
+typedef struct { int pad[2]; unsigned flags; } T;
+typedef struct { char pad[0xac]; T **pp; T *a; T *b; } O;
+void fn_82A77490(O *o)
 {
-  int iVar1;
-  
-  if (*(int *)(param_1 + 0xb0) == 0) {
-    iVar1 = *(int *)(param_1 + 0xb8);
-    if (iVar1 == 0) {
-      return;
+    T *t;
+    T *b;
+    if (o->a == 0) {
+        b = o->b;
+        if (b == 0) return;
+        t = b;
+    } else {
+        T **x = o->pp;
+        if (x != 0) t = *x; else t = 0;
     }
-  }
-  else if (*(int **)(param_1 + 0xac) == (int *)0x0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = **(int **)(param_1 + 0xac);
-  }
-  *(unsigned int *)(iVar1 + 8) = *(unsigned int *)(iVar1 + 8) | 0x40;
-  return;
+    t->flags |= 0x40;
 }
-

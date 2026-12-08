@@ -1,108 +1,92 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Config_82886800 {
+    int *widths;
+    unsigned int offset; /* 0x00 */
+    int pad04;
+    int count; /* 0x08 */
+    char pad0c[8];
+    int initialized; /* 0x14 */
+} Config_82886800;
 
-extern void fn_8265C9E0();
-extern unsigned int lbl_83212A1C[];
+typedef struct Map_82886800 {
+    unsigned int start;
+    unsigned int mask;
+    unsigned int head;
+    unsigned int end;
+    unsigned int tail;
+    unsigned int used;
+    int last;
+    unsigned char bits[1];
+} Map_82886800;
 
-unsigned int fn_82886800(void)
+extern Config_82886800 lbl_83212A1C;
+extern void *fn_8265C9E0(unsigned int size);
+
+void fn_82886800(void)
 {
-    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    Config_82886800 *config = &lbl_83212A1C;
+    int count;
+    unsigned int size;
+    Map_82886800 **entries;
+    int *widths;
+    unsigned int offset;
+    Map_82886800 *map;
+    int *width;
+    int i;
 
-    r11 = (unsigned int)&lbl_83212A1C;
-    r31 = 1;
-    r30 = (unsigned int)&lbl_83212A1C;
-    r10 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r31);
-    r3 = (r11 << 2);
-    if (((int)(r11) <= (int)(0))) goto L_82886860;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    ctr = r11;
-L_82886838:
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    if (((int)(r11) <= (int)(0))) goto L_82886858;
-    r11 = (r31 << (r11 & 31));
-    r11 = r11 + (7);
-    r11 = (r11 >> 3);
-    r11 = r11 + r3;
-    r3 = r11 + (28);
-L_82886858:
-    r10 = r10 + (4);
-    if (--ctr != 0) goto L_82886838;
-L_82886860:
-    fn_8265C9E0(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r11 = (r10 << 2);
-    r11 = r11 + r3;
-    if (((int)(r10) <= (int)(0))) goto L_82886974;
-    r8 = (unsigned int)(*(const unsigned int *)((r30)));
-    r28 = r10;
-    r6 = 0;
-    r30 = r3 - r8;
-    r4 = -1;
-    r29 = 255;
-L_82886890:
-    r10 = (unsigned int)(*(const unsigned int *)((r8)));
-    if (((int)(r10) <= (int)(0))) goto L_82886964;
-    *(unsigned int *)(((const char *)(r30) + (int)(r8))) = (unsigned int)(r11);
-    *(unsigned int *)((r11)) = (unsigned int)(r6);
-    r10 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r31 << (r10 & 31));
-    r9 = r10 + (-1);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r7 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r31 << (r7 & 31));
-    r5 = r10 + (-1);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r5);
-    r7 = (r5 & 0xFFFFFFFFu);
-    r10 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r31 << (r10 & 31));
-    r9 = r10 + (-1);
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r11) + (24))) = (unsigned int)(r4);
-    r10 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r9);
-    r5 = (unsigned int)(*(const unsigned int *)((r8)));
-    r10 = (r31 << (r5 & 31));
-    r9 = (r10 >> 2);
-    r5 = r10 + (7);
-    r9 = r9 + r7;
-    r7 = r11 + (28);
-    r5 = (r5 >> 3);
-    if (((r9) < (r10))) goto L_82886910;
-    r9 = r9 - r10;
-L_82886910:
-    r11 = (r9 & 0xFFFFFFF8u);
-    r10 = (r9 >> 3);
-    r9 = r9 - r11;
-    r11 = r6;
-    if (((int)(r5) <= (int)(0))) goto L_8288695C;
-    ctr = r5;
-L_8288692C:
-    if (((int)(r11) >= (int)(r10))) goto L_8288693C;
-    *(unsigned char *)(((const char *)(r11) + (int)(r7))) = (unsigned char)(r6);
-    goto L_82886954;
-L_8288693C:
-    if (((r11) != (r10))) goto L_82886950;
-    r27 = r9 + (1);
-    r27 = (r29 << (r27 & 31));
-    *(unsigned char *)(((const char *)(r11) + (int)(r7))) = (unsigned char)(r27);
-    goto L_82886954;
-L_82886950:
-    *(unsigned char *)(((const char *)(r11) + (int)(r7))) = (unsigned char)(r29);
-L_82886954:
-    r11 = r11 + (1);
-    if (--ctr != 0) goto L_8288692C;
-L_8288695C:
-    r11 = r5 + r7;
-    goto L_82886968;
-L_82886964:
-    *(unsigned int *)(((const char *)(r30) + (int)(r8))) = (unsigned int)(r6);
-L_82886968:
-    r28 = r28 + (-1);
-    r8 = r8 + (4);
-    if (((r28) != (0))) goto L_82886890;
-L_82886974:
-    return r3;
+    config->initialized = 1;
+    count = config->count;
+    size = count * sizeof(Map_82886800 *);
+    if (count > 0) {
+        width = config->widths;
+        for (i = 0; i < count; i++, width++) {
+            if (*width > 0) {
+                size += ((1U << *width) + 7) / 8 + 0x1c;
+            }
+        }
+    }
+    entries = fn_8265C9E0(size);
+    count = config->count;
+    map = (Map_82886800 *)(entries + count);
+    if (count > 0) {
+        widths = config->widths;
+        width = widths;
+        offset = (unsigned int)entries - (unsigned int)widths;
+        for (i = 0; i < count; i++, width++) {
+            if (*width > 0) {
+                unsigned int capacity;
+                unsigned int end;
+                unsigned int bit;
+                int bytes;
+                int j;
+
+                *(Map_82886800 **)((unsigned int)width + offset) = map;
+                map->start = 0;
+                map->mask = (1U << *width) - 1;
+                map->head = 0;
+                map->end = (1U << *width) - 1;
+                end = map->end;
+                map->tail = (1U << *width) - 1;
+                map->used = 0;
+                map->last = -1;
+                capacity = 1U << *width;
+                bytes = (capacity + 7) / 8;
+                bit = end + capacity / 4;
+                if (bit >= capacity) {
+                    bit -= capacity;
+                }
+                for (j = 0; j < bytes; j++) {
+                    if (j < (int)(bit / 8)) {
+                        map->bits[j] = 0;
+                    } else if (j == (int)(bit / 8)) {
+                        map->bits[j] = 0xff << (bit % 8 + 1);
+                    } else {
+                        map->bits[j] = 0xff;
+                    }
+                }
+                map = (Map_82886800 *)(map->bits + bytes);
+            } else {
+                *(Map_82886800 **)((unsigned int)width + offset) = 0;
+            }
+        }
+    }
 }

@@ -1,76 +1,82 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct RefObj_826959C8 { int refs; } RefObj_826959C8;
+typedef struct Shared_826959C8 { char pad[8]; int refs; } Shared_826959C8;
+typedef struct Pair_826959C8 {
+  void *first;
+  void *second;
+  unsigned char flags;
+} Pair_826959C8;
+typedef struct Value_826959C8 {
+  unsigned char type;
+  union {
+    void *ptr;
+    RefObj_826959C8 *obj;
+    Shared_826959C8 *shared;
+    Pair_826959C8 pair;
+  } u;
+} Value_826959C8;
+extern void fn_826824B0(void *p);
+extern void fn_8269A608(RefObj_826959C8 *o);
+extern void fn_8267BE38(RefObj_826959C8 *o);
+extern void fn_826944C8(Shared_826959C8 *s);
 
-extern void fn_8267BE38();
-extern int fn_826824B0();
-extern void fn_826944C8();
-extern void fn_8269A608();
-
-void fn_826959C8(unsigned int r3)
+static __forceinline void Free_826959C8(void *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r30 = 0, r31 = 0;
+  if (p != 0) {
+    fn_826824B0(p);
+  }
+}
 
-    r11 = (unsigned int)(*(const unsigned char *)((r3)));
-    r31 = r3;
-    if (((r11) == (5))) goto L_82695AC0;
-    if (((r11) == (6))) goto L_82695AA4;
-    if (((r11) == (7))) goto L_82695A74;
-    if (((r11) == (8))) goto L_82695A1C;
-    if (((r11) == (9))) goto L_82695AA4;
-    if (((r11) == (11))) goto L_82695AC0;
-    if (((r11) != (12))) goto L_82695AD8;
-L_82695A1C:
-    r31 = r31 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_82695AD8;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (8))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) != (0))) goto L_82695A48;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r3) == (0))) goto L_82695A48;
-    r3 = (unsigned int)fn_826824B0(r3);
-L_82695A48:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (8))));
-    r30 = 0;
-    r11 = (r11 & 0x1u);
-    *(unsigned int *)((r31)) = (unsigned int)(r30);
-    if (((r11) != (0))) goto L_82695A6C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r3) == (0))) goto L_82695A6C;
-    r3 = (unsigned int)fn_826824B0(r3);
-L_82695A6C:
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r30);
-    goto L_82695AD8;
-L_82695A74:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r30) == (0))) goto L_82695AD8;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = r11 + (-1);
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    if (((int)(r11) > (int)(0))) goto L_82695AB4;
-    r3 = r30;
-    fn_8269A608(r3);
-    r3 = r30;
-    fn_8267BE38(r3);
-    goto L_82695AB4;
-L_82695AA4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r3) == (0))) goto L_82695AD8;
-    r3 = (unsigned int)fn_826824B0(r3);
-L_82695AB4:
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    goto L_82695AD8;
-L_82695AC0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
-    if (((r11) != (0))) goto L_82695AD8;
-    fn_826944C8(r3);
-L_82695AD8:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline void ReleasePair_826959C8(Pair_826959C8 *pair)
+{
+  if ((pair->flags & 2) == 0) {
+    Free_826959C8(pair->first);
+  }
+  pair->first = 0;
+  if ((pair->flags & 1) == 0) {
+    Free_826959C8(pair->second);
+  }
+  pair->second = 0;
+}
+
+void fn_826959C8(Value_826959C8 *v)
+{
+  switch (v->type) {
+  case 8:
+  case 12:
+    {
+      Pair_826959C8 *pair = &v->u.pair;
+      if (v->u.ptr != 0) {
+        ReleasePair_826959C8(pair);
+      }
+    }
+    break;
+  case 6:
+  case 9:
+    if (v->u.ptr != 0) {
+      fn_826824B0(v->u.ptr);
+      v->u.ptr = 0;
+    }
+    break;
+  case 7:
+    {
+      RefObj_826959C8 *obj = v->u.obj;
+      if (obj != 0) {
+        if (--obj->refs <= 0) {
+          fn_8269A608(obj);
+          fn_8267BE38(obj);
+        }
+        v->u.obj = 0;
+      }
+    }
+    break;
+  case 5:
+  case 11:
+    {
+      Shared_826959C8 *shared = v->u.shared;
+      if (--shared->refs == 0) {
+        fn_826944C8(shared);
+      }
+    }
+    break;
+  }
 }

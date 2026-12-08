@@ -1,121 +1,75 @@
-#include "xdk/vectorintrinsics.h"
+/* Grows the bounds by the box [a - 5, b + 5] (or starts them with it when they are not valid
+   yet) and rebuilds the eight corner points of the bounds (w = 0). */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_821C7F00[];
-extern unsigned int lbl_821C7F10[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vminfp(__vector4 a, __vector4 b);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
 
-__vector4 fn_825A2210(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Bounds_825A2210 {
+    char pad00[0x10];
+    unsigned char valid;        /* 0x10 */
+    char pad11[0x20 - 0x11];
+    __vector4 min;              /* 0x20 */
+    __vector4 max;              /* 0x30 */
+    __vector4 corners[8];       /* 0x40 */
+} Bounds_825A2210;
+
+static __forceinline __vector4 Lower(__vector4 v)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31;
+    const __vector4 margin = {{-5.0f, -5.0f, -5.0f, 0.0f}};
+    return __vaddfp(v, margin);
+}
 
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (16))));
-    v13 = *(const __vector4 *)(r4);
-    if (((r11) == (0))) goto L_825A2264;
-    r10 = (unsigned int)&lbl_821C7F10;
-    r11 = r3 + (32);
-    r9 = (unsigned int)&lbl_821C7F10;
-    r8 = (unsigned int)&lbl_821C7F00;
-    r10 = r3 + (48);
-    r8 = (unsigned int)&lbl_821C7F00;
-    v12 = *(const __vector4 *)(r11);
-    v0 = *(const __vector4 *)(r9);
-    v13 = __vaddfp(v13, v0);
-    v11 = *(const __vector4 *)(r10);
-    v0 = *(const __vector4 *)(r8);
-    v13 = __vminfp(v12, v13);
-    *(__vector4 *)(r11) = v13;
-    v13 = *(const __vector4 *)(r5);
-    v0 = __vaddfp(v13, v0);
-    v0 = __vmaxfp(v11, v0);
-    goto L_825A2294;
-L_825A2264:
-    r11 = (unsigned int)&lbl_821C7F10;
-    r10 = (unsigned int)&lbl_821C7F00;
-    r9 = (unsigned int)&lbl_821C7F10;
-    r8 = (unsigned int)&lbl_821C7F00;
-    r11 = r3 + (32);
-    r10 = r3 + (48);
-    v0 = *(const __vector4 *)(r9);
-    v13 = __vaddfp(v13, v0);
-    v0 = *(const __vector4 *)(r8);
-    *(__vector4 *)(r11) = v13;
-    v13 = *(const __vector4 *)(r5);
-    v0 = __vaddfp(v13, v0);
-L_825A2294:
-    *(__vector4 *)(r10) = v0;
-    r9 = r3 + (36);
-    r8 = 1;
-    *(unsigned char *)(((char *)(r3) + (16))) = (unsigned char)(r8);
-    r8 = r3 + (52);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v12 = __lvlx((const void *)(r11), (int)(0));
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    v11 = __lvlx((const void *)(r10), (int)(0));
-    r6 = r3 + (56);
-    v9 = __lvlx((const void *)(r9), (int)(0));
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __vrlimi(v0, v9, 0x4, 3);
-    v10 = __lvlx((const void *)(r11), (int)(0));
-    v7 = __lvlx((const void *)(r8), (int)(0));
-    r7 = r3 + (40);
-    v6 = __lvlx((const void *)(r8), (int)(0));
-    r4 = 176;
-    v2 = __lvlx((const void *)(r6), (int)(0));
-    v31 = __lvlx((const void *)(r6), (int)(0));
-    v30 = __lvlx((const void *)(r6), (int)(0));
-    v29 = __lvlx((const void *)(r6), (int)(0));
-    r6 = 144;
-    v8 = __lvlx((const void *)(r9), (int)(0));
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    v13 = __vrlimi(v13, v8, 0x4, 3);
-    v9 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __vrlimi(v12, v9, 0x4, 3);
-    v9 = __lvlx((const void *)(r9), (int)(0));
-    v10 = __vrlimi(v10, v9, 0x4, 3);
-    v9 = __lvlx((const void *)(r10), (int)(0));
-    v1 = __lvlx((const void *)(r5), (int)(0));
-    r5 = 160;
-    v8 = __lvlx((const void *)(r8), (int)(0));
-    v11 = __vrlimi(v11, v8, 0x4, 3);
-    v8 = __lvlx((const void *)(r9), (int)(0));
-    v2 = __vrlimi(v2, v1, 0x4, 3);
-    v9 = __vrlimi(v9, v8, 0x4, 3);
-    v8 = __lvlx((const void *)(r11), (int)(0));
-    v8 = __vrlimi(v8, v7, 0x4, 3);
-    v7 = __lvlx((const void *)(r10), (int)(0));
-    v7 = __vrlimi(v7, v6, 0x4, 3);
-    v6 = __lvlx((const void *)(r7), (int)(0));
-    v5 = __lvlx((const void *)(r7), (int)(0));
-    v6 = __vrlimi(v6, v1, 0x4, 3);
-    v4 = __lvlx((const void *)(r7), (int)(0));
-    v5 = __vrlimi(v5, v1, 0x4, 3);
-    v3 = __lvlx((const void *)(r7), (int)(0));
-    v4 = __vrlimi(v4, v1, 0x4, 3);
-    v3 = __vrlimi(v3, v1, 0x4, 3);
-    r11 = 64;
-    v31 = __vrlimi(v31, v1, 0x4, 3);
-    r10 = 80;
-    v30 = __vrlimi(v30, v1, 0x4, 3);
-    r9 = 96;
-    v29 = __vrlimi(v29, v1, 0x4, 3);
-    r8 = 112;
-    r7 = 128;
-    v0 = __vrlimi(v0, v6, 0x3, 2);
-    v13 = __vrlimi(v13, v5, 0x3, 2);
-    v12 = __vrlimi(v12, v4, 0x3, 2);
-    v11 = __vrlimi(v11, v3, 0x3, 2);
-    v10 = __vrlimi(v10, v2, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (64))) = v0;
-    v9 = __vrlimi(v9, v31, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (80))) = v13;
-    v8 = __vrlimi(v8, v30, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (96))) = v12;
-    v7 = __vrlimi(v7, v29, 0x3, 2);
-    *(__vector4 *)(((const char *)(r3) + (112))) = v11;
-    *(__vector4 *)(((const char *)(r3) + (128))) = v10;
-    *(__vector4 *)(((const char *)(r3) + (144))) = v9;
-    *(__vector4 *)(((const char *)(r3) + (160))) = v8;
-    *(__vector4 *)(((const char *)(r3) + (176))) = v7;
-    return v1;
+static __forceinline __vector4 Upper(__vector4 v)
+{
+    const __vector4 margin = {{5.0f, 5.0f, 5.0f, 0.0f}};
+    return __vaddfp(v, margin);
+}
+
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+void fn_825A2210(Bounds_825A2210 *self, const __vector4 *a, const __vector4 *b)
+{
+    __vector4 c0, c1, c2, c3, c4, c5, c6, c7;
+
+    if (self->valid) {
+        self->min = __vminfp(self->min, Lower(*a));
+        self->max = __vmaxfp(self->max, Upper(*b));
+    } else {
+        self->min = Lower(*a);
+        self->max = Upper(*b);
+    }
+    self->valid = 1;
+    c2 = VectorSet(self->min.vector4_f32[0], self->max.vector4_f32[1], self->min.vector4_f32[2], 0.0f);
+    c3 = VectorSet(self->max.vector4_f32[0], self->max.vector4_f32[1], self->min.vector4_f32[2], 0.0f);
+    c7 = VectorSet(self->max.vector4_f32[0], self->max.vector4_f32[1], self->max.vector4_f32[2], 0.0f);
+    c1 = VectorSet(self->max.vector4_f32[0], self->min.vector4_f32[1], self->min.vector4_f32[2], 0.0f);
+    c6 = VectorSet(self->min.vector4_f32[0], self->max.vector4_f32[1], self->max.vector4_f32[2], 0.0f);
+    c0 = VectorSet(self->min.vector4_f32[0], self->min.vector4_f32[1], self->min.vector4_f32[2], 0.0f);
+    c4 = VectorSet(self->min.vector4_f32[0], self->min.vector4_f32[1], self->max.vector4_f32[2], 0.0f);
+    c5 = VectorSet(self->max.vector4_f32[0], self->min.vector4_f32[1], self->max.vector4_f32[2], 0.0f);
+    self->corners[0] = c0;
+    self->corners[1] = c1;
+    self->corners[2] = c2;
+    self->corners[3] = c3;
+    self->corners[4] = c4;
+    self->corners[5] = c5;
+    self->corners[6] = c6;
+    self->corners[7] = c7;
 }

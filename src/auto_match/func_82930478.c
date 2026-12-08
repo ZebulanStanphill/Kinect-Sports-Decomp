@@ -1,22 +1,21 @@
-extern unsigned int stack0x00000014;
-extern unsigned int uStack00000014;
+typedef struct Node_82930478 {
+    int f0;
+    int f4;
+    int f8;
+    struct Node_82930478 *next;
+} Node_82930478;
 
-
-unsigned __int64 fn_82930478(unsigned int param_1,unsigned __int64 param_2)
-
+Node_82930478 *fn_82930478(Node_82930478 *head, Node_82930478 *node)
 {
-  int *piVar1;
-  unsigned int uStack00000014;
-  
-  uStack00000014 = param_1;
-  if (param_1 == 0) {
-    return param_2;
-  }
-  piVar1 = (int *)&stack0x00000014;
-  do {
-    piVar1 = (int *)(*piVar1 + 0xc);
-  } while (*piVar1 != 0);
-  *piVar1 = (int)param_2;
-  return (unsigned __int64)param_1;
-}
+    Node_82930478 **pp;
 
+    if (head == 0) {
+        return node;
+    }
+    pp = &head;
+    do {
+        pp = &(*pp)->next;
+    } while (*pp != 0);
+    *pp = node;
+    return head;
+}

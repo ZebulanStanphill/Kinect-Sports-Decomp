@@ -1,96 +1,85 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
 
-extern void fn_82A29A38();
-extern unsigned int fn_82AAC8C0();
-extern void fn_82AACF70();
-extern int fn_82AAD090();
+typedef struct Ctx_82AAF9C8 {
+    int f0;
+    int mode;
+} Ctx_82AAF9C8;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+extern void fn_82A29A38(void);
+extern int fn_82AAC8C0(U32 type, U32 idx, Ctx_82AAF9C8 *ctx, int *cnt);
+extern void fn_82AACF70(U32 w, Ctx_82AAF9C8 *ctx, U32 **out);
+extern void fn_82AAD090(U32 w, int a, int b, Ctx_82AAF9C8 *ctx, U32 **out);
 
-void fn_82AAF9C8(int *param_1,int param_2,undefined8 param_3,void *param_4,undefined4 *param_5)
+#define REGTYPE(w) (((((w) >> 20) & 0x700) | ((w) & 0x1800)) >> 8)
+#define INSN(hi, lo) (((hi) << 16) | ((lo) & 0xffff))
 
+void fn_82AAF9C8(U32 **pp, U32 kind, int unused, Ctx_82AAF9C8 *ctx, U32 **out)
 {
-  short sVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  uint uVar4;
-  uint uVar5;
-  ulonglong uVar6;
-  uint *puVar7;
-  uint *puVar8;
-  uint uVar9;
-  uint *puVar10;
-  uint *apuStack_70 [2];
-  
-  if (*(int *)((int)param_4 + 4) == 1) {
-    uVar9 = 0;
-  }
-  else {
-    uVar9 = (uint)(*(int *)((int)param_4 + 4) == 2);
-  }
-  if ((param_2 != -0xfefe) && (param_2 != -0xfefd)) {
-    fn_82A29A38();
-  }
-  iVar2 = *param_1;
-  puVar3 = (undefined4 *)*param_5;
-  sVar1 = *(short *)(iVar2 + 2);
-  uVar4 = *(uint *)(iVar2 + 4);
-  uVar5 = *(uint *)(iVar2 + 8);
-  uVar6 = (ulonglong)(uVar4 >> 0x14) & 0x700 | (ulonglong)uVar4 & 0x1800;
-  if (uVar6 != 0x300) {
-    fn_82A29A38();
-  }
-  *puVar3 = 0x22;
-  puVar8 = puVar3 + 1;
-  apuStack_70[0] = puVar8;
-  if (sVar1 == 0x55) {
-    fn_82AACF70(uVar4,param_4,apuStack_70);
-    puVar10 = apuStack_70[0];
-    puVar7 = apuStack_70[0];
-  }
-  else {
-    puVar7 = (uint *)fn_82AAC8C0((uint)(uVar6 >> 8),uVar4 & 0x7ff,param_4,apuStack_70);
-    puVar10 = apuStack_70[0];
-    if (apuStack_70[0] != (uint *)0x4) {
-      fn_82A29A38();
+    U32 flag;
+    U32 *s;
+    U32 op;
+    U32 w1;
+    U32 w2;
+    U32 idx;
+    U32 type;
+    U32 *o;
+    int reg;
+    int cnt;
+
+    if (ctx->mode == 1) {
+        flag = 0;
+    } else {
+        flag = ctx->mode == 2;
     }
-    *puVar8 = ((uint)puVar10 & 0x3f) << 0x10 | 0x400000 | (uint)puVar7 & 0xffff;
-    puVar3[2] = 0x29;
-    apuStack_70[0] = puVar3 + 3;
-  }
-  if ((uVar5 >> 0x14 & 0x700 | uVar5 & 0x1800) != 0x300) {
-    fn_82A29A38();
-  }
-  fn_82AAD090(uVar5,0,0,param_4,apuStack_70);
-  *apuStack_70[0] = uVar4 & 0x7ff | 0x110000;
-  puVar8 = apuStack_70[0] + 1;
-  if (sVar1 == 0x53) {
-    apuStack_70[0] = apuStack_70[0] + 2;
-    *puVar8 = (uVar9 << 8 | uVar4 & 0xff) << 0x10 | 0x5d;
-    fn_82AACF70(uVar4,param_4,apuStack_70);
-    *apuStack_70[0] = ((uint)puVar10 & 0x3f) << 0x10 | (uint)puVar7 & 0xffff;
-    puVar8 = apuStack_70[0] + 1;
-  }
-  *param_5 = puVar8;
-  *param_1 = iVar2 + 0xc;
-  return;
+    if (kind != 0xFFFF0102 && kind != 0xFFFF0103) {
+        fn_82A29A38();
+    }
+    s = *pp;
+    o = *out;
+    op = ((U16 *)s)[1];
+    s++;
+    w1 = *s;
+    s++;
+    w2 = *s;
+    s++;
+    idx = w1 & 0x7ff;
+    type = REGTYPE(w1);
+    if (type != 3) {
+        fn_82A29A38();
+    }
+    *o++ = 0x22;
+    if (op == 0x55) {
+        U32 *t = o;
+        fn_82AACF70(w1, ctx, &t);
+        o = t;
+    } else {
+        reg = fn_82AAC8C0(type, idx, ctx, &cnt);
+        if (cnt != 4) {
+            fn_82A29A38();
+        }
+        *o++ = INSN(0x40 | (cnt & 0x3f), reg);
+        *o++ = 0x29;
+    }
+    if (REGTYPE(w2) != 3) {
+        fn_82A29A38();
+    }
+    {
+        U32 *t = o;
+        fn_82AAD090(w2, 0, 0, ctx, &t);
+        o = t;
+    }
+    *o++ = INSN(0x11, idx);
+    if (op == 0x53) {
+        *o++ = ((((flag << 8) | (idx & 0xff)) & 0x1ff) << 16) | 0x5d;
+        {
+            U32 *t = o;
+            fn_82AACF70(w1, ctx, &t);
+            o = t;
+        }
+        *o++ = INSN(cnt & 0x3f, reg);
+    }
+    *out = o;
+    *pp = s;
 }

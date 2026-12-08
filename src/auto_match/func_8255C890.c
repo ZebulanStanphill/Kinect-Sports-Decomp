@@ -1,105 +1,106 @@
-#include "xdk/vectorintrinsics.h"
+// Local AABB of a collision primitive: type 0 an upright cylinder (centre at its base),
+// type 1 a capsule from -axis to +axis around the centre, type 2 a sphere.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern __vector4 fn_8255AE78(__vector4, double);
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vrlimi(__vector4 a, __vector4 b, unsigned int mask, unsigned int rotate);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vminfp(__vector4 a, __vector4 b);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_8255C890(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Primitive_8255C890 {
+    unsigned short type;        /* 0x00 */
+    char pad2[0x1e];
+    __vector4 centre;           /* 0x20 */
+    union {
+        struct {
+            float height;       /* 0x30 */
+            float pad34;
+            float radius;       /* 0x38 */
+        } cylinder;
+        struct {
+            float axis[3];      /* 0x30 */
+            float radius;       /* 0x3c */
+        } capsule;
+        struct {
+            float pad30[7];
+            float radius;       /* 0x4c */
+        } sphere;
+    } u;
+} Primitive_8255C890;
+
+__vector4 fn_8255AE78(__vector4 v, float radius);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r10, r11, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f10, f11, f12, f13;
-    __vector4 v0, v1, v12, v13, v77, v126, v127;
+    __vector4 vx, vy, vz, vw;
 
-    *(__vector4 *)(r5) = v77;
-    r11 = (unsigned int)(*(const unsigned short *)((r3)));
-    r31 = r3;
-    *(__vector4 *)(r4) = v77;
-    r30 = r4;
-    r29 = r5;
-    if (((r11) < (1))) goto L_8255C9B8;
-    if (((r11) == (1))) goto L_8255C908;
-    if (((r11) < (3))) goto L_8255C8E0;
-    r3 = 0;
-    goto L_8255CA08;
-L_8255C8E0:
-    r11 = 76;
-    r10 = 32;
-    v0 = __lvlx((const void *)(r31), (int)(76));
-    v13 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v0 = __vspltw(v0, 0x0);
-    v12 = __vsubfp(v13, v0);
-    v0 = __vaddfp(v13, v0);
-L_8255C8FC:
-    *(__vector4 *)(r30) = v12;
-    *(__vector4 *)(r29) = v0;
-    goto L_8255CA04;
-L_8255C908:
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r31) + (52))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (48))));
-    f0 = (-f0);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)((stack + (84))) = (float)(f0);
-    r10 = ((unsigned int)stack) + (80);
-    f12 = (double)(*(const float *)(((char *)(r31) + (56))));
-    f0 = (-f13);
-    *(float *)((stack + (88))) = (float)(f0);
-    f0 = (-f12);
-    *(float *)((stack + (80))) = (float)(f0);
-    f1 = (double)(*(const float *)(((char *)(r31) + (60))));
-    r28 = r31 + (56);
-    v127 = __lvlx((const void *)(r11), (int)(0));
-    r11 = ((unsigned int)stack) + (88);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    r10 = ((unsigned int)stack) + (84);
-    v0 = __vrlimi(v0, v127, 0x4, 3);
-    r27 = r31 + (52);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r26 = r31 + (48);
-    v12 = __lvlx((const void *)(r11), (int)(0));
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v1 = v12;
-    v1 = __vrlimi(v1, v0, 0x3, 2);
-    v1 = fn_8255AE78(v1, f1);
-    v0 = __lvlx((const void *)(r27), (int)(0));
-    v13 = __lvlx((const void *)(r26), (int)(0));
-    v126 = v1;
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v0 = __lvlx((const void *)(r28), (int)(0));
-    v0 = __vrlimi(v0, v127, 0x4, 3);
-    f1 = (double)(*(const float *)(((char *)(r31) + (60))));
-    v1 = v13;
-    v1 = __vrlimi(v1, v0, 0x3, 2);
-    v1 = fn_8255AE78(v1, f1);
-    r11 = 32;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v13 = __vaddfp(v126, v0);
-    v0 = __vaddfp(v1, v0);
-    v12 = __vminfp(v13, v0);
-    v0 = __vmaxfp(v13, v0);
-    goto L_8255C8FC;
-L_8255C9B8:
-    f0 = (double)(*(const float *)(((char *)(r31) + (56))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (32))));
-    f10 = (double)(*(const float *)(((char *)(r31) + (40))));
-    f11 = (double)(float)(f0 + f13);
-    f12 = (double)(*(const float *)(((char *)(r31) + (36))));
-    f13 = (double)(float)(f13 - f0);
-    *(float *)((r29)) = (float)(f11);
-    f0 = (double)(float)(f10 - f0);
-    f10 = (double)(*(const float *)(((char *)(r31) + (36))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (48))));
-    f11 = (double)(float)(f11 + f10);
-    *(float *)(((char *)(r29) + (4))) = (float)(f11);
-    f10 = (double)(*(const float *)(((char *)(r31) + (56))));
-    *(float *)(((char *)(r30) + (4))) = (float)(f12);
-    *(float *)((r30)) = (float)(f13);
-    *(float *)(((char *)(r30) + (8))) = (float)(f0);
-    f11 = (double)(*(const float *)(((char *)(r31) + (40))));
-    f11 = (double)(float)(f10 + f11);
-    *(float *)(((char *)(r29) + (8))) = (float)(f11);
-L_8255CA04:
-    r3 = 1;
-L_8255CA08:
-    return v1;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 Replicate(const float *p)
+{
+    return __vspltw(__lvlx(p, 0), 0);
+}
+
+int fn_8255C890(const Primitive_8255C890 *self, __vector4 *min, __vector4 *max)
+{
+    __vector4 lo;
+    __vector4 hi;
+
+    unsigned short type;
+
+    *max = __VMXGetReg(77);
+    type = self->type;
+    *min = __VMXGetReg(77);
+    switch (type) {
+    case 2: {
+        __vector4 c = self->centre;
+        __vector4 r = Replicate(&self->u.sphere.radius);
+        lo = __vsubfp(c, r);
+        hi = __vaddfp(c, r);
+        *min = lo;
+        *max = hi;
+        break;
+    }
+    case 1: {
+        __vector4 a = fn_8255AE78(VectorSet(-self->u.capsule.axis[0], -self->u.capsule.axis[1],
+                                            -self->u.capsule.axis[2], 0.0f), self->u.capsule.radius);
+        __vector4 b = fn_8255AE78(VectorSet(self->u.capsule.axis[0], self->u.capsule.axis[1],
+                                            self->u.capsule.axis[2], 0.0f), self->u.capsule.radius);
+        a = __vaddfp(a, self->centre);
+        b = __vaddfp(b, self->centre);
+        lo = __vminfp(a, b);
+        hi = __vmaxfp(a, b);
+        *min = lo;
+        *max = hi;
+        break;
+    }
+    case 0: {
+        float x = self->centre.vector4_f32[0] - self->u.cylinder.radius;
+        float y = self->centre.vector4_f32[1];
+        float z = self->centre.vector4_f32[2] - self->u.cylinder.radius;
+        max->vector4_f32[0] = self->u.cylinder.radius + self->centre.vector4_f32[0];
+        max->vector4_f32[1] = self->u.cylinder.height + self->centre.vector4_f32[1];
+        min->vector4_f32[1] = y;
+        min->vector4_f32[0] = x;
+        min->vector4_f32[2] = z;
+        max->vector4_f32[2] = self->u.cylinder.radius + self->centre.vector4_f32[2];
+    }
+        break;
+    default:
+        return 0;
+    }
+    return 1;
 }

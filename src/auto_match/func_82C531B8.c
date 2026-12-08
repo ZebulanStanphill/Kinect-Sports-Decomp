@@ -1,24 +1,33 @@
-extern unsigned int lbl_820FC060;
-extern unsigned int lbl_820FC070;
+typedef struct State_82C531B8 {
+    char pad00[0x198];
+    int mode;
+    int xBits;
+    int yBits;
+    int xStep;
+    int yStep;
+    int xMask;
+    int yMask;
+} State_82C531B8;
 
+extern const int lbl_820FC060[4];
+extern const int lbl_820FC070[10];
 
-void fn_82C531B8(int param_1,int param_2)
-
+void fn_82C531B8(State_82C531B8 *self, int mode)
 {
-  int iVar1;
-  int iVar2;
-  
-  *(int *)(param_1 + 0x198) = param_2;
-  iVar1 = *(int *)(&lbl_820FC060 + param_2 * 4);
-  *(int *)(param_1 + 0x19c) = iVar1;
-  iVar2 = *(int *)(&lbl_820FC070 + param_2 * 4);
-  *(int *)(param_1 + 0x1a0) = iVar2;
-  iVar1 = 1 << (iVar1 - 1U & 0x3f);
-  iVar2 = 1 << (iVar2 - 1U & 0x3f);
-  *(int *)(param_1 + 0x1a4) = iVar1;
-  *(int *)(param_1 + 0x1a8) = iVar2;
-  *(int *)(param_1 + 0x1ac) = iVar1 * 2 + -1;
-  *(int *)(param_1 + 0x1b0) = iVar2 * 2 + -1;
-  return;
-}
+    int xBits;
+    int yBits;
+    int xStep;
+    int yStep;
 
+    self->mode = mode;
+    self->xBits = lbl_820FC060[mode];
+    self->yBits = lbl_820FC070[mode];
+    xBits = self->xBits;
+    yBits = self->yBits;
+    xStep = 1 << (xBits - 1);
+    yStep = 1 << (yBits - 1);
+    self->xStep = xStep;
+    self->yStep = yStep;
+    self->xMask = 2 * xStep - 1;
+    self->yMask = 2 * yStep - 1;
+}

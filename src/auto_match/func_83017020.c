@@ -1,36 +1,63 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_83016E90();
-extern int fn_83016EF8();
+typedef struct Key_83017020 {
+    unsigned int a;
+    unsigned int b;
+} Key_83017020;
 
+typedef struct Listener_83017020 Listener_83017020;
 
-unsigned __int64 fn_83017020(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,__int64 param_4)
+typedef struct ListenerVtbl_83017020 {
+    void (*f0)(Listener_83017020 *self);
+    void (*notify)(Listener_83017020 *self, int value, unsigned int b);
+} ListenerVtbl_83017020;
 
+struct Listener_83017020 {
+    ListenerVtbl_83017020 *vt;
+};
+
+typedef struct Node_83017020 {
+    struct Node_83017020 *next;
+    Listener_83017020 *listener;
+    unsigned int key;
+} Node_83017020;
+
+typedef struct Self_83017020 {
+    char pad0[0x310];
+    char table[0x3b0];        /* 0x310 */
+    Node_83017020 *listeners; /* 0x6c0 */
+    char pad6c4[0x5c];
+    char lock[0x1c];          /* 0x720 */
+} Self_83017020;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern int *fn_83016E90(void *table, Key_83017020 key, unsigned int index);
+extern int *fn_83016EF8(void *table, Key_83017020 key, unsigned int index);
+
+int fn_83017020(Self_83017020 *self, unsigned int a, int value, unsigned int b)
 {
-  unsigned int *puVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  
-  RtlEnterCriticalSection(param_1 + 0x720);
-  uVar3 = CONCAT44((int)param_2,(int)param_4);
-  lVar2 = param_2 + param_4 + ((param_2 + param_4 & 0xffffffff) / 0xc1) * -0xc1;
-  puVar1 = (unsigned int *)fn_83016E90(param_1 + 0x310,uVar3,lVar2);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)fn_83016EF8(param_1 + 0x310,uVar3,lVar2);
-    if (puVar1 == (unsigned int *)0x0) {
-      uVar3 = 2;
-      goto LAB_830170b4;
-    }
-  }
-  *puVar1 = (int)param_3;
-  uVar3 = 1;
-LAB_830170b4:
-  for (puVar1 = *(unsigned int **)(param_1 + 0x6c0); puVar1 != (unsigned int *)0x0;
-      puVar1 = (unsigned int *)*puVar1) {
-    if ((unsigned __int64)(unsigned int)puVar1[2] == (param_2 & 0xffffffff)) {
-      (**(int (***)())(*(int *)puVar1[1] + 4))((int *)puVar1[1],param_3,param_4);
-    }
-  }
-  RtlLeaveCriticalSection(param_1 + 0x720);
-  return uVar3;
-}
+    Key_83017020 key;
+    unsigned int index;
+    int *slot;
+    int result;
+    Node_83017020 *node;
 
+    RtlEnterCriticalSection(self->lock);
+    key.b = b;
+    key.a = a;
+    index = (key.a + key.b) % 193;
+    slot = fn_83016E90(self->table, key, index);
+    if (slot == 0)
+        slot = fn_83016EF8(self->table, key, index);
+    if (slot != 0) {
+        *slot = value;
+        result = 1;
+    } else {
+        result = 2;
+    }
+    for (node = self->listeners; node != 0; node = node->next) {
+        if (node->key == a)
+            node->listener->vt->notify(node->listener, value, b);
+    }
+    RtlLeaveCriticalSection(self->lock);
+    return result;
+}

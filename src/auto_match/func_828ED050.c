@@ -1,69 +1,88 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern int fn_8265CA20();
 extern int fn_82A1C0F0();
 extern int fn_82A1E658();
-extern int fn_82CE14C8();
+extern unsigned fn_82CE14C8(unsigned,void*);
 
 
+static __forceinline unsigned char pending_828ED050(int p){unsigned char result=0;if(*(int*)(p+0x188)!=0){result=1;*(unsigned char*)(p+0x184)=0;}return result;}
 void fn_828ED050(int param_1)
 
 {
   int iVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
+  undefined4 *puVar2;
+  int lVar3;unsigned result;
   
-  if (*(char *)(param_1 + 0x1e0) == '\0') {
+  if (*(unsigned char *)(param_1 + 0x1e0) == '\0') {
     return;
   }
   iVar1 = *(int *)(param_1 + 8);
-  if ((iVar1 != 2) && (iVar1 != 4)) {
-    if (iVar1 != 0) {
-      return;
-    }
-    *(unsigned char *)(param_1 + 0x1e0) = 0;
-    return;
-  }
-  if (*(int *)(param_1 + 0x188) != 0) {
-    *(unsigned char *)(param_1 + 0x184) = 0;
-    return;
-  }
-  if (*(char *)(param_1 + 0x128) != '\0') {
+  switch(iVar1){case 2:case 4:break;case 0:*(unsigned char*)(param_1+0x1e0)=0;default:return;}
+  if(pending_828ED050(param_1))return;
+  if (*(unsigned char *)(param_1 + 0x128) != '\0') {
     fn_82A1C0F0(param_1 + 0x10c);
-    *(unsigned char *)(param_1 + 0x128) = 0;
+    *(undefined1 *)(param_1 + 0x128) = 0;
   }
   if (*(int *)(param_1 + 0x1ac) == 1) {
     fn_82A1C0F0(param_1 + 0x1c0);
   }
-  fn_8265CA20(*(unsigned int *)(param_1 + 0x1b4));
-  *(unsigned int *)(param_1 + 0x1b4) = 0;
-  *(unsigned int *)(param_1 + 0x1ac) = 0;
-  if (*(char *)(param_1 + 0x164) != '\0') {
+  fn_8265CA20(*(undefined4 *)(param_1 + 0x1b4));
+  *(undefined4 *)(param_1 + 0x1b4) = 0;
+  *(undefined4 *)(param_1 + 0x1ac) = 0;
+  if (*(unsigned char *)(param_1 + 0x164) != '\0') {
     fn_82A1C0F0(param_1 + 0x168);
-    *(unsigned char *)(param_1 + 0x164) = 0;
+    *(undefined1 *)(param_1 + 0x164) = 0;
   }
   if (*(int *)(param_1 + 0x10) != 0) {
-    puVar2 = (unsigned int *)(param_1 + 0x58);
+    puVar2 = (undefined4 *)(param_1 + 0x58);
     lVar3 = 7;
     do {
       puVar2 = puVar2 + 1;
       *puVar2 = 0;
       lVar3 = lVar3 + -1;
     } while (lVar3 != 0);
-    iVar1 = fn_82CE14C8(*(unsigned int *)(param_1 + 0x58));
-    if (iVar1 == 0x3e5) {
-      *(unsigned int *)(param_1 + 8) = 5;
+    result = fn_82CE14C8(*(unsigned *)(param_1 + 0x58),(void*)(param_1+0x5c));
+    if (result == 0x3e5) {
+      *(undefined4 *)(param_1 + 8) = 5;
       goto LAB_828ed184;
     }
-    fn_82A1E658(*(unsigned int *)(param_1 + 0x58));
+    fn_82A1E658(*(undefined4 *)(param_1 + 0x58));
   }
-  *(unsigned int *)(param_1 + 0x188) = 0;
-  *(unsigned char *)(param_1 + 0x1a8) = 0;
-  *(unsigned int *)(param_1 + 0xc) = 0xffffffff;
-  *(unsigned int *)(param_1 + 0x224) = 3;
-  *(unsigned int *)(param_1 + 0x58) = 0xffffffff;
-  *(unsigned char *)(param_1 + 0x184) = 0;
-  *(unsigned int *)(param_1 + 8) = 0;
+  *(undefined4 *)(param_1 + 0x188) = 0;
+  *(undefined1 *)(param_1 + 0x1a8) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x224) = 3;
+  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
+  *(undefined1 *)(param_1 + 0x184) = 0;
+  *(undefined4 *)(param_1 + 8) = 0;
 LAB_828ed184:
-  *(unsigned char *)(param_1 + 0x1e0) = 0;
+  *(undefined1 *)(param_1 + 0x1e0) = 0;
   return;
 }
 

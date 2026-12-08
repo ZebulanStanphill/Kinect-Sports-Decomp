@@ -1,88 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+/* Sets up a pinhole camera for a width x height image: the focal length comes from the diagonal and the
+   field of view, followed by the projection and unprojection terms built from it. */
 
-extern int tan();
-extern float lbl_82006848;
-extern float lbl_8200DFF4;
-extern double lbl_8207F710;
-extern float lbl_8207F718;
+double tan(double);
+double sqrt(double);
 
-double fn_82A0F0D0(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4)
+extern const double lbl_8207F710; /* half the field of view (35 degrees) */
+extern const float lbl_8207F718;  /* field of view (70 degrees) */
+extern const float lbl_8200DFF4;  /* 1000.0f */
+extern const float lbl_82006848;  /* 0.001f */
+
+typedef struct Camera_82A0F0D0 {
+    unsigned int width;  /* 0x00 */
+    unsigned int height; /* 0x04 */
+    float focal;         /* 0x08 */
+    float invFocal;      /* 0x0c */
+    float centerX;       /* 0x10 */
+    float centerY;       /* 0x14 */
+    float unproject[8];  /* 0x18 */
+    float project[8];    /* 0x38 */
+    float fov;           /* 0x58 */
+    float farPlane;      /* 0x5c */
+    float nearPlane;     /* 0x60 */
+} Camera_82A0F0D0;
+
+void fn_82A0F0D0(Camera_82A0F0D0 *camera, unsigned int width, unsigned int height)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f5, f6, f7, f8, f9, f10, f11, f12, f13;
+    float focal;
+    float invFocal;
+    float centerX;
+    float centerY;
 
-    r11 = (unsigned int)&lbl_8207F718;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
-    r9 = (unsigned int)&lbl_8200DFF4;
-    *(unsigned int *)((r3)) = (unsigned int)(r4);
-    r8 = (unsigned int)&lbl_82006848;
-    r10 = (unsigned int)((int)r4 * (int)r4);
-    f0 = (double)(*(const float *)((&lbl_8207F718)));
-    f13 = (double)(*(const float *)((&lbl_8200DFF4)));
-    f12 = (double)(*(const float *)((&lbl_82006848)));
-    *(float *)(((char *)(r3) + (88))) = (float)(f0);
-    *(float *)(((char *)(r3) + (92))) = (float)(f13);
-    *(float *)(((char *)(r3) + (96))) = (float)(f12);
-    r11 = (unsigned int)((int)r5 * (int)r5);
-    r7 = (unsigned int)&lbl_8207F710;
-    r6 = r10 + r11;
-    r29 = r5;
-    r5 = (r6 & 0xFFFFFFFFu);
-    r31 = r3;
-    f1 = (double)(*(const double *)((&lbl_8207F710)));
-    r30 = r4;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r5);
-    r3 = (unsigned int)tan(r5);
-    r4 = (r29 & 0xFFFFFFFFu);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r3 = (r30 & 0xFFFFFFFFu);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r4);
-    f11 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r3);
-    f10 = (double)(*(const double *)((stack + (80))));
-    f9 = (double)(__int64)(f0);
-    f8 = ((double)(float)(f1));
-    f7 = (double)(*(const float *)(((char *)(r31) + (96))));
-    *(float *)(((char *)(r31) + (32))) = (float)(f7);
-    f6 = (double)(*(const float *)(((char *)(r31) + (92))));
-    *(float *)(((char *)(r31) + (48))) = (float)(f13);
-    *(float *)(((char *)(r31) + (52))) = (float)(f13);
-    *(float *)(((char *)(r31) + (80))) = (float)(f13);
-    f5 = ((double)(float)(f9));
-    *(float *)(((char *)(r31) + (84))) = (float)(f13);
-    *(float *)(((char *)(r31) + (36))) = (float)(f12);
-    *(float *)(((char *)(r31) + (64))) = (float)(f6);
-    *(float *)(((char *)(r31) + (68))) = (float)(f12);
-    f3 = (double)(__int64)(f11);
-    f2 = (double)(float)(f4 * f0);
-    f1 = (double)(__int64)(f10);
-    f13 = ((double)(float)(f3));
-    f11 = (double)(float)(f2 / f8);
-    *(float *)(((char *)(r31) + (8))) = (float)(f11);
-    f10 = ((double)(float)(f1));
-    *(float *)(((char *)(r31) + (56))) = (float)(f11);
-    f9 = (double)(float)(f13 * f0);
-    f8 = (double)(float)(f12 / f11);
-    *(float *)(((char *)(r31) + (12))) = (float)(f8);
-    f7 = (double)(float)(f10 * f0);
-    *(float *)(((char *)(r31) + (24))) = (float)(f8);
-    f6 = (-f11);
-    *(float *)(((char *)(r31) + (60))) = (float)(f6);
-    f5 = (double)(float)(f0 - f9);
-    *(float *)(((char *)(r31) + (20))) = (float)(f5);
-    f4 = (-f8);
-    *(float *)(((char *)(r31) + (28))) = (float)(f4);
-    f3 = (double)(float)(f0 - f7);
-    *(float *)(((char *)(r31) + (16))) = (float)(f3);
-    f2 = (double)(float)(f8 * f5);
-    f1 = (-f5);
-    *(float *)(((char *)(r31) + (76))) = (float)(f1);
-    f0 = (double)(float)(f8 * f3);
-    *(float *)(((char *)(r31) + (40))) = (float)(f0);
-    f13 = (-f3);
-    *(float *)(((char *)(r31) + (72))) = (float)(f13);
-    f12 = (-f2);
-    *(float *)(((char *)(r31) + (44))) = (float)(f12);
-    return f1;
+    camera->fov = lbl_8207F718;
+    camera->farPlane = lbl_8200DFF4;
+    camera->nearPlane = lbl_82006848;
+    camera->height = height;
+    camera->width = width;
+    focal = (float)sqrt((float)(width * width + height * height)) * 0.5f / (float)tan(lbl_8207F710);
+    camera->focal = focal;
+    camera->project[0] = focal;
+    camera->unproject[2] = camera->nearPlane;
+    camera->unproject[6] = 0.0f;
+    camera->unproject[7] = 0.0f;
+    centerX = 0.5f - (float)width * 0.5f;
+    camera->project[6] = 0.0f;
+    camera->project[7] = 0.0f;
+    camera->unproject[3] = 1.0f;
+    camera->project[2] = camera->farPlane;
+    centerY = 0.5f - (float)height * 0.5f;
+    camera->project[3] = 1.0f;
+    invFocal = 1.0f / focal;
+    camera->invFocal = invFocal;
+    camera->unproject[0] = invFocal;
+    camera->project[1] = -focal;
+    camera->centerY = centerY;
+    camera->unproject[1] = -invFocal;
+    camera->centerX = centerX;
+    camera->project[5] = -centerY;
+    camera->unproject[4] = centerX * invFocal;
+    camera->project[4] = -centerX;
+    camera->unproject[5] = -(centerY * invFocal);
 }

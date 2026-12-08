@@ -1,28 +1,41 @@
-extern int fn_83068418();
+typedef struct Node_83065A08 {
+    char pad[0x2c];
+    struct Node_83065A08 *parent;
+    struct Node_83065A08 *first;
+    struct Node_83065A08 *second;
+} Node_83065A08;
 
+typedef struct Tree_83065A08 {
+    int pad0;
+    Node_83065A08 *root;
+} Tree_83065A08;
 
-unsigned int fn_83065A08(int param_1,int param_2)
+extern unsigned char fn_83068418(Node_83065A08 *node);
 
+Node_83065A08 *fn_83065A08(Tree_83065A08 *self, Node_83065A08 *node)
 {
-  char cVar1;
-  int *piVar2;
-  
-  if (param_2 != 0) {
-    if ((*(int *)(param_2 + 0x34) != 0) && (cVar1 = fn_83068418(), cVar1 == '\0')) {
-      return *(unsigned int *)(param_2 + 0x34);
+    Node_83065A08 **link;
+    if (node == 0) {
+        return 0;
     }
-    if ((*(int *)(param_2 + 0x30) != 0) && (cVar1 = fn_83068418(), cVar1 == '\0')) {
-      return *(unsigned int *)(param_2 + 0x30);
+    if (node->second != 0 && !fn_83068418(node->second)) {
+        return node->second;
     }
-    while ((piVar2 = (int *)(param_2 + 0x2c), *(int *)(param_2 + 0x2c) != 0 &&
-           (param_2 != *(int *)(param_1 + 4)))) {
-      if ((*(int *)(*piVar2 + 0x30) != 0) &&
-         ((*(int *)(*piVar2 + 0x30) != param_2 && (cVar1 = fn_83068418(), cVar1 == '\0')))) {
-        return *(unsigned int *)(*piVar2 + 0x30);
-      }
-      param_2 = *piVar2;
+    if (node->first != 0 && !fn_83068418(node->first)) {
+        return node->first;
     }
-  }
-  return 0;
+    link = &node->parent;
+    while (node->parent != 0) {
+        Node_83065A08 *parent;
+        if (node == self->root) {
+            return 0;
+        }
+        parent = *link;
+        if (parent->first != 0 && parent->first != node && !fn_83068418(parent->first)) {
+            return parent->first;
+        }
+        node = *link;
+        link = &node->parent;
+    }
+    return 0;
 }
-

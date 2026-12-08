@@ -1,80 +1,94 @@
-#define true 1
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_88;
-extern unsigned int *auStack_90;
-extern int fn_8267C4F0();
-extern int fn_8278E7B0();
-extern int fn_82790678();
-extern int fn_82791BD8();
-extern int fn_82791CF0();
-extern int fn_82791DF0();
-extern int fn_82794EE8();
-extern int fn_82795918();
-extern int fn_82795E00();
-extern unsigned int iStack_54;
-extern unsigned int iStack_64;
-extern unsigned int iStack_80;
-extern unsigned int uStack_50;
+typedef struct List_82796240 {
+    int pad0;
+    unsigned int count;
+} List_82796240;
 
+typedef struct Iter_82796240 {
+    int pad0[3];
+    void *ref;
+    int pad10[3];
+    List_82796240 *list;
+    unsigned int index;
+} Iter_82796240;
 
-void fn_82796240(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4,__int64 param_5,
-                  unsigned __int64 param_6)
+typedef struct Span_82796240 {
+    int pad0;
+    int start;
+    unsigned int length;
+    int active;
+} Span_82796240;
 
+typedef struct Tmp_82796240 {
+    int a;
+    int b;
+    void *ref;
+} Tmp_82796240;
+
+typedef struct Ref_82796240 {
+    void *p;
+} Ref_82796240;
+
+typedef struct Self_82796240 {
+    char pad0[0x10];
+    char list[0x14];
+    short f24;
+} Self_82796240;
+
+extern void fn_82795E00(Self_82796240 *self, void *src, unsigned int pos, unsigned int dst,
+                        unsigned int count, int flag);
+extern void fn_82791BD8(Iter_82796240 *it, void *spans, unsigned int *buf, int start);
+extern Span_82796240 *fn_82791CF0(Iter_82796240 *it);
+extern void fn_82791DF0(Iter_82796240 *it);
+extern void *fn_8278E7B0(void *src, int active);
+extern void *fn_82790678(Tmp_82796240 *tmp, unsigned int dst, unsigned int n, Ref_82796240 *ref);
+extern void fn_82794EE8(void *list, void *item);
+extern void fn_82795918(Self_82796240 *self);
+extern void fn_8267C4F0(void *p);
+
+void fn_82796240(Self_82796240 *self, void *src, unsigned int *buf, int start,
+                 unsigned int dst, unsigned int count)
 {
-  unsigned int uVar1;
-  int iVar4;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  unsigned int auStack_90 [2];
-  unsigned char auStack_88 [8];
-  int iStack_80;
-  unsigned char auStack_70 [12];
-  int iStack_64;
-  int iStack_54;
-  unsigned int uStack_50;
-  
-  if ((param_6 & 0xffffffff) != 0) {
-    fn_82795E00(param_1,param_2,(param_4 & 0x7fffffff) * 2 + (unsigned __int64)*param_3,param_5,param_6,0
-                 );
-    fn_82791BD8(auStack_70,param_3 + 4,param_3,param_4);
-    while( true ) {
-      if ((*(unsigned int *)(iStack_54 + 4) <= uStack_50) || ((param_6 & 0xffffffff) == 0)) break;
-      iVar4 = fn_82791CF0(auStack_70);
-      uVar1 = *(unsigned int *)(iVar4 + 4);
-      if ((int)uVar1 < (int)param_4) {
-        lVar5 = 0;
-        uVar6 = (*(unsigned int *)(iVar4 + 8) - param_4) + (unsigned __int64)uVar1;
-      }
-      else {
-        uVar6 = (unsigned __int64)*(unsigned int *)(iVar4 + 8);
-        lVar5 = uVar1 - param_4;
-      }
-      if ((param_6 & 0xffffffff) <= (uVar6 & 0xffffffff)) {
-        uVar6 = param_6;
-      }
-      if (*(int *)(iVar4 + 0xc) != 0) {
-        uVar2 = fn_8278E7B0(param_2);
-        auStack_90[0] = (unsigned int)uVar2;
-        uVar3 = fn_82790678(auStack_88,lVar5 + param_5,uVar6,auStack_90);
-        fn_82794EE8(param_1 + 0x10,uVar3);
-        if (iStack_80 != 0) {
-          fn_8267C4F0();
-        }
-        if ((uVar2 & 0xffffffff) != 0) {
-          fn_8267C4F0(uVar2);
-        }
-      }
-      param_6 = param_6 - uVar6;
-      fn_82791DF0(auStack_70);
-    }
-    fn_82795918(param_1);
-    *(short *)(param_1 + 0x24) = *(short *)(param_1 + 0x24) + 1;
-    if (iStack_64 != 0) {
-      fn_8267C4F0();
-    }
-  }
-  return;
-}
+    Iter_82796240 it;
+    Span_82796240 *span;
+    unsigned int n;
+    unsigned int off;
 
+    if (count == 0) {
+        return;
+    }
+    fn_82795E00(self, src, buf[0] + start * 2, dst, count, 0);
+    fn_82791BD8(&it, buf + 4, buf, start);
+    while (it.index < it.list->count && count != 0) {
+        span = fn_82791CF0(&it);
+        if (span->start < start) {
+            off = 0;
+            n = span->length - start + span->start;
+        } else {
+            n = span->length;
+            off = span->start - start;
+        }
+        if (n >= count) {
+            n = count;
+        }
+        if (span->active != 0) {
+            Ref_82796240 ref;
+            Tmp_82796240 tmp;
+            void *h = fn_8278E7B0(src, span->active);
+            ref.p = h;
+            fn_82794EE8(self->list, fn_82790678(&tmp, off + dst, n, &ref));
+            if (tmp.ref != 0) {
+                fn_8267C4F0(tmp.ref);
+            }
+            if (h != 0) {
+                fn_8267C4F0(h);
+            }
+        }
+        count -= n;
+        fn_82791DF0(&it);
+    }
+    fn_82795918(self);
+    self->f24++;
+    if (it.ref != 0) {
+        fn_8267C4F0(it.ref);
+    }
+}

@@ -1,88 +1,94 @@
-#include "xdk/vectorintrinsics.h"
+// Containment test of a point against a trigger volume: a vertical cylinder (flag 0x80, or a
+// non-zero height), or a sphere. Returns 1 inside; outside it returns 0 and writes the distance
+// to the surface.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float ltcg_pool_0_0f;
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_825BBFA8(unsigned int r3, unsigned int r4, unsigned int r5)
+extern double sqrt(double);
+
+typedef struct Volume_825BBFA8 {
+    char pad00[0x4];
+    unsigned int flags;      // 0x04
+    char pad08[0x20 - 0x8];
+    __vector4 center;        // 0x20
+    float height;            // 0x30
+    char pad34[0x4];
+    float radius;            // 0x38
+} Volume_825BBFA8;
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r3) + (48))));
-    r10 = (r10 & 0x00000080u);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = 1;
-    if (((f12) != (f0))) goto L_825BBFCC;
-    r11 = 0;
-L_825BBFCC:
-    if (((r10) == (0))) goto L_825BC00C;
-    f12 = (double)(*(const float *)(((char *)(r3) + (32))));
-    f13 = (double)(*(const float *)((r4)));
-    f13 = (double)(float)(f13 - f12);
-    f11 = (double)(*(const float *)(((char *)(r3) + (40))));
-    f12 = (double)(*(const float *)(((char *)(r4) + (8))));
-    f12 = (double)(float)(f12 - f11);
-    f11 = (double)(*(const float *)(((char *)(r3) + (56))));
-    f13 = (double)(float)(f13 * f13);
-    f13 = (double)(float)(f12 * f12 + f13);
-    f13 = (double)(float)(f13 - f11);
-    if (((f13) <= (f0))) goto L_825BC0D8;
-    goto L_825BC048;
-L_825BC00C:
-    if (((r11) == (0))) goto L_825BC07C;
-    f11 = (double)(*(const float *)(((char *)(r3) + (32))));
-    f13 = (double)(*(const float *)((r4)));
-    f13 = (double)(float)(f13 - f11);
-    f10 = (double)(*(const float *)(((char *)(r3) + (40))));
-    f11 = (double)(*(const float *)(((char *)(r4) + (8))));
-    f11 = (double)(float)(f11 - f10);
-    f10 = (double)(*(const float *)(((char *)(r3) + (56))));
-    f13 = (double)(float)(f13 * f13);
-    f13 = (double)(float)(f11 * f11 + f13);
-    f13 = (double)(float)(f13 - f10);
-    if (((f13) <= (f0))) goto L_825BC058;
-L_825BC048:
-    if (((r5) == (0))) goto L_825BC074;
-L_825BC050:
-    *(float *)((r5)) = (float)(f13);
-    goto L_825BC074;
-L_825BC058:
-    f0 = (double)(*(const float *)(((char *)(r4) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (36))));
-    if (((f0) < (f13))) goto L_825BC074;
-    f13 = (double)(float)(f13 + f12);
-    if (((f0) < (f13))) goto L_825BC0D8;
-L_825BC074:
-    r3 = 0;
-    return;
-L_825BC07C:
-    r11 = 32;
-    v0 = *(const __vector4 *)(r4);
-    v13 = __vspltisw(0x1);
-    r10 = ((unsigned int)stack) + (-16);
-    v12 = __vspltisw(0x0);
-    f13 = (double)(*(const float *)(((char *)(r3) + (56))));
-    v11 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    v10 = __vcfsx(v13, 0x1);
-    v0 = __vsubfp(v0, v11);
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r10) = v13;
-    f12 = (double)(*(const float *)((stack + (-16))));
-    f13 = (double)(float)(f12 - f13);
-    if (((f13) > (f0))) goto L_825BC050;
-L_825BC0D8:
-    r3 = 1;
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_825BBFA8(const Volume_825BBFA8 *self, const __vector4 *point, float *distance)
+{
+    int cylinder = self->flags & 0x80;
+    int hasHeight = self->height != 0.0f;
+    float dx, dz, d;
+
+    if (cylinder) {
+        dx = point->vector4_f32[0] - self->center.vector4_f32[0];
+        dz = point->vector4_f32[2] - self->center.vector4_f32[2];
+        d = (float)sqrt(dx * dx + dz * dz) - self->radius;
+        if (d > 0.0f) {
+            if (distance != 0) {
+                *distance = d;
+            }
+            return 0;
+        }
+        return 1;
+    }
+    if (hasHeight) {
+        dx = point->vector4_f32[0] - self->center.vector4_f32[0];
+        dz = point->vector4_f32[2] - self->center.vector4_f32[2];
+        d = (float)sqrt(dx * dx + dz * dz) - self->radius;
+        if (d > 0.0f) {
+            if (distance != 0) {
+                *distance = d;
+            }
+            return 0;
+        }
+        if (point->vector4_f32[1] < self->center.vector4_f32[1]) {
+            return 0;
+        }
+        if (point->vector4_f32[1] < self->center.vector4_f32[1] + self->height) {
+            return 1;
+        }
+        return 0;
+    }
+    {
+        __vector4 length = Length3(__vsubfp(*point, self->center));
+        d = length.vector4_f32[0] - self->radius;
+        if (d > 0.0f) {
+            *distance = d;
+            return 0;
+        }
+        return 1;
+    }
 }

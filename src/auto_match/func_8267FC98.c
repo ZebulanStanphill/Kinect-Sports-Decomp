@@ -1,42 +1,46 @@
-void fn_8267FC98(int *param_1,unsigned int param_2,unsigned int param_3,unsigned __int64 param_4)
+typedef struct Image_8267FC98 {
+    int format;          /* 0x0 */
+    unsigned int width;  /* 0x4 */
+    unsigned int height; /* 0x8 */
+    int pitch;           /* 0xc */
+    unsigned char *bits; /* 0x10 */
+} Image_8267FC98;
 
+static __forceinline unsigned int Swap32(unsigned int v)
 {
-  int iVar1;
-  int iVar2;
-  unsigned char *puVar3;
-  
-  if ((unsigned int)param_1[1] <= param_2) {
-    return;
-  }
-  if ((unsigned int)param_1[2] <= param_3) {
-    return;
-  }
-  iVar1 = *param_1;
-  if (9 < iVar1) {
-    return;
-  }
-  iVar2 = param_1[3] * param_3 + param_1[4];
-  if (iVar1 != 1) {
-    if (iVar1 == 2) {
-      puVar3 = (unsigned char *)(param_2 * 3 + iVar2);
-      *puVar3 = (char)param_4;
-      puVar3[1] = (char)(param_4 >> 8);
-      puVar3[2] = (char)(param_4 >> 0x10);
-      return;
-    }
-    if (iVar1 != 8) {
-      if (iVar1 != 9) {
-        return;
-      }
-      *(char *)(iVar2 + param_2) = (char)(param_4 >> 0x18);
-      return;
-    }
-    *(char *)(iVar2 + param_2) = (char)param_4;
-    return;
-  }
-  *(unsigned int *)(param_2 * 4 + iVar2) =
-       ((unsigned int)(param_4 >> 0x10) & 0xffff | (unsigned int)((param_4 >> 8 & 0xffffffffffff00) << 8)) >> 8 &
-       0xffff | (unsigned int)(((param_4 & 0xffff) << 0x10 | param_4 & 0xffff) << 8) & 0xffff0000;
-  return;
+    return (v >> 24) | ((v >> 8) & 0xff00) | ((v << 8) & 0xff0000) | (v << 24);
 }
 
+void fn_8267FC98(Image_8267FC98 *image, unsigned int x, unsigned int y, unsigned int color)
+{
+    unsigned char *row;
+    unsigned char *pixel;
+
+    if (x >= image->width) {
+        return;
+    }
+    if (y >= image->height) {
+        return;
+    }
+    if (image->format >= 10) {
+        return;
+    }
+    row = image->bits + image->pitch * y;
+    switch (image->format) {
+    case 1:
+        ((unsigned int *)row)[x] = Swap32(color);
+        break;
+    case 2:
+        pixel = row + x * 3;
+        pixel[0] = color;
+        pixel[1] = color >> 8;
+        pixel[2] = color >> 16;
+        break;
+    case 8:
+        row[x] = color;
+        break;
+    case 9:
+        row[x] = color >> 24;
+        break;
+    }
+}

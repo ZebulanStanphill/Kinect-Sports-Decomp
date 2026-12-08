@@ -1,91 +1,74 @@
-void fn_82C7AD70(int param_1,int param_2,int param_3,int param_4)
-
+/* Inverse transform of an 8x4 block: an 8-point pass over each of the four input rows, then a
+   4-point pass down each of the eight output columns. */
+void fn_82C7AD70(int *out, int stride, const int *in, int half)
 {
-  int *piVar1;
-  int *piVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int *piVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int *piVar16;
-  int *piVar17;
-  int *piVar18;
-  int iVar19;
-  int iVar20;
-  int iVar21;
-  __int64 lVar22;
-  
-  piVar18 = (int *)(param_4 * 0x80 + param_1);
-  piVar16 = (int *)(param_3 + -0x20);
-  lVar22 = 4;
-  piVar17 = piVar18;
-  do {
-    piVar1 = piVar16 + 9;
-    piVar2 = piVar16 + 0xf;
-    piVar3 = piVar16 + 0xb;
-    piVar4 = piVar16 + 0xd;
-    piVar5 = piVar16 + 10;
-    piVar6 = piVar16 + 0xe;
-    piVar7 = piVar16 + 0xc;
-    piVar16 = piVar16 + 8;
-    iVar9 = (*piVar2 + *piVar1) * 0x235;
-    iVar19 = (*piVar4 + *piVar3) * 0x968;
-    iVar15 = *piVar1 * 0x8e4 + iVar9;
-    iVar20 = iVar19 + *piVar4 * -799;
-    iVar9 = iVar9 + *piVar2 * -0xd4e;
-    iVar19 = iVar19 + *piVar3 * -0xfb1;
-    iVar13 = iVar15 - iVar20;
-    iVar12 = iVar9 - iVar19;
-    iVar14 = (*piVar6 + *piVar5) * 0x454;
-    iVar8 = *piVar16 * 0x800 + 0x80;
-    iVar11 = *piVar5 * 0x620 + iVar14;
-    iVar10 = iVar8 + *piVar7 * 0x800;
-    iVar8 = iVar8 + *piVar7 * -0x800;
-    iVar14 = iVar14 + *piVar6 * -0xec8;
-    iVar21 = iVar10 - iVar11;
-    iVar10 = iVar10 + iVar11;
-    iVar20 = iVar20 + iVar15;
-    iVar15 = iVar8 + iVar14;
-    iVar11 = (iVar12 + iVar13) * 0xb5 + 0x80 >> 8;
-    iVar8 = iVar8 - iVar14;
-    iVar12 = (iVar13 - iVar12) * 0xb5 + 0x80 >> 8;
-    iVar9 = iVar9 + iVar19;
-    *piVar17 = iVar20 + iVar10 >> 8;
-    piVar17[1] = iVar11 + iVar15 >> 8;
-    piVar17[2] = iVar8 + iVar12 >> 8;
-    piVar17[3] = iVar21 + iVar9 >> 8;
-    piVar17[4] = iVar21 - iVar9 >> 8;
-    piVar17[5] = iVar8 - iVar12 >> 8;
-    piVar17[6] = iVar15 - iVar11 >> 8;
-    piVar17[7] = iVar10 - iVar20 >> 8;
-    piVar17 = piVar17 + param_2;
-    lVar22 = lVar22 + -1;
-  } while (lVar22 != 0);
-  piVar16 = piVar18 + param_2;
-  iVar11 = (int)piVar18 - (int)piVar16;
-  lVar22 = 8;
-  do {
-    iVar12 = *(int *)(iVar11 + (int)piVar16);
-    iVar10 = *piVar16 * 0x764 + piVar16[param_2 * 2] * 0x310;
-    iVar8 = (piVar16[param_2] + iVar12) * 0x5a8;
-    iVar9 = (iVar12 - piVar16[param_2]) * 0x5a8;
-    iVar12 = *piVar16 * 0x310 + piVar16[param_2 * 2] * -0x764;
-    *(int *)(iVar11 + (int)piVar16) = iVar8 + iVar10 + 0x8000 >> 0x10;
-    *piVar16 = iVar9 + iVar12 + 0x8000 >> 0x10;
-    piVar16[param_2] = (iVar9 - iVar12) + 0x8000 >> 0x10;
-    piVar16[param_2 * 2] = (iVar8 - iVar10) + 0x8000 >> 0x10;
-    piVar16 = piVar16 + 1;
-    lVar22 = lVar22 + -1;
-  } while (lVar22 != 0);
-  return;
-}
+    int *dst = out + half * 32;
+    int *row;
+    int *row0;
+    int *row1;
+    int *row2;
+    int *row3;
+    int i;
 
+    row = dst;
+    for (i = 0; i < 4; i++) {
+        int a0;
+        int a1 = in[4] << 11;
+        int a2 = in[6];
+        int a3 = in[2];
+        int a4 = in[1];
+        int a5 = in[7];
+        int a6 = in[5];
+        int a7 = in[3];
+        int t;
+
+        a0 = (in[0] << 11) + 128;
+
+        t = 565 * (a4 + a5);
+        a4 = t + 2276 * a4;
+        a5 = t - 3406 * a5;
+        t = 2408 * (a6 + a7);
+        a6 = t - 799 * a6;
+        a7 = t - 4017 * a7;
+        t = a0 + a1;
+        a0 -= a1;
+        a1 = 1108 * (a3 + a2);
+        a2 = a1 - 3784 * a2;
+        a3 = a1 + 1568 * a3;
+        a1 = a4 + a6;
+        a4 -= a6;
+        a6 = a5 + a7;
+        a5 -= a7;
+        a7 = t + a3;
+        t -= a3;
+        a3 = a0 + a2;
+        a0 -= a2;
+        a2 = (181 * (a4 + a5) + 128) >> 8;
+        a4 = (181 * (a4 - a5) + 128) >> 8;
+        row[0] = (a7 + a1) >> 8;
+        row[1] = (a3 + a2) >> 8;
+        row[2] = (a0 + a4) >> 8;
+        row[3] = (t + a6) >> 8;
+        row[4] = (t - a6) >> 8;
+        row[5] = (a0 - a4) >> 8;
+        row[6] = (a3 - a2) >> 8;
+        row[7] = (a7 - a1) >> 8;
+        in += 8;
+        row += stride;
+    }
+    row0 = dst;
+    row1 = row0 + stride;
+    row2 = row1 + stride;
+    row3 = row2 + stride;
+    for (i = 0; i < 8; i++) {
+        int even0 = 1448 * (row0[i] + row2[i]);
+        int even1 = 1448 * (row0[i] - row2[i]);
+        int odd0 = 1892 * row1[i] + 784 * row3[i];
+        int odd1 = 784 * row1[i] - 1892 * row3[i];
+
+        row0[i] = (even0 + odd0 + 0x8000) >> 16;
+        row1[i] = (even1 + odd1 + 0x8000) >> 16;
+        row2[i] = (even1 - odd1 + 0x8000) >> 16;
+        row3[i] = (even0 - odd0 + 0x8000) >> 16;
+    }
+}

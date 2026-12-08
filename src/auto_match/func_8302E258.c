@@ -1,61 +1,78 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Stream_8302E258 Stream_8302E258;
+typedef struct Handler_8302E258 Handler_8302E258;
+typedef struct Decoder_8302E258 Decoder_8302E258;
 
-extern int fn_8302DAD8();
+typedef struct HandlerVtbl_8302E258 {
+    void *slot0;
+    void *slot4;
+    void (*Release)(Handler_8302E258 *self);                         /* 0x8 */
+    void *slotc;
+    void *slot10;
+    void *slot14;
+    int (*Process)(Handler_8302E258 *self, Stream_8302E258 *stream); /* 0x18 */
+} HandlerVtbl_8302E258;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+struct Handler_8302E258 {
+    HandlerVtbl_8302E258 *vtbl;
+};
 
-undefined8 fn_8302E258(int *param_1,int *param_2)
+typedef struct DecoderVtbl_8302E258 {
+    void *slots[0x154 / 4];
+    int (*Fallback)(Decoder_8302E258 *self, Stream_8302E258 *stream); /* 0x154 */
+} DecoderVtbl_8302E258;
 
+struct Decoder_8302E258 {
+    DecoderVtbl_8302E258 *vtbl;
+};
+
+typedef struct Pending_8302E258 {
+    unsigned int count;            /* 0x0 */
+    unsigned short ids[0x20];      /* 0x4 */
+    unsigned int freeMask;         /* 0x44 */
+} Pending_8302E258;
+
+struct Stream_8302E258 {
+    int started;                   /* 0x0 */
+    int pad4;
+    unsigned int key;              /* 0x8 */
+    char padc[0x28 - 0xc];
+    Pending_8302E258 pending;      /* 0x28 */
+};
+
+extern Handler_8302E258 *fn_8302DAD8(Decoder_8302E258 *self, unsigned int key, unsigned short *id,
+                                     unsigned int *extra);
+
+static __forceinline void ClearBit(unsigned int *mask, unsigned int bit)
 {
-  int *piVar2;
-  undefined8 uVar1;
-  uint uVar3;
-  uint *puVar4;
-  undefined2 auStack_30 [2];
-  undefined1 auStack_2c [12];
-  
-  piVar2 = (int *)fn_8302DAD8(param_1,param_2[2],auStack_30,auStack_2c);
-  if (piVar2 == (int *)0x0) {
-    if (*param_2 == 0) {
-      uVar1 = 2;
+    *mask &= ~(1 << bit);
+}
+
+int fn_8302E258(Decoder_8302E258 *self, Stream_8302E258 *stream)
+{
+    unsigned short id;
+    unsigned int extra;
+    Handler_8302E258 *handler;
+    Pending_8302E258 *pending;
+    int result;
+
+    handler = fn_8302DAD8(self, stream->key, &id, &extra);
+    if (handler != 0) {
+        pending = &stream->pending;
+        if (pending->count < 0x20) {
+            ClearBit(&pending->freeMask, pending->count);
+            pending->ids[pending->count] = id;
+        }
+        pending->count++;
+        result = handler->vtbl->Process(handler, stream);
+        handler->vtbl->Release(handler);
+        return result;
     }
-    else {
-      uVar1 = (**(code **)(*param_1 + 0x154))(param_1,param_2);
-      if ((int)uVar1 == 3) {
-        uVar1 = 1;
-      }
+    if (stream->started == 0) {
+        return 2;
     }
-  }
-  else {
-    uVar3 = param_2[10];
-    puVar4 = (uint *)(param_2 + 10);
-    if (uVar3 < 0x20) {
-      param_2[0x1b] = param_2[0x1b] & ~(1 << (uVar3 & 0x3f));
-      *(undefined2 *)((*puVar4 + 2) * 2 + (int)puVar4) = auStack_30[0];
-      uVar3 = *puVar4;
+    result = self->vtbl->Fallback(self, stream);
+    if (result == 3) {
+        result = 1;
     }
-    *puVar4 = uVar3 + 1;
-    uVar1 = (**(code **)(*piVar2 + 0x18))(piVar2,param_2);
-    (**(code **)(*piVar2 + 8))(piVar2);
-  }
-  return uVar1;
+    return result;
 }

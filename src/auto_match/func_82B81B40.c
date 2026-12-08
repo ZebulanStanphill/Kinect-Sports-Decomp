@@ -1,61 +1,51 @@
-extern int fn_82B806D8();
-extern int fn_82B808B0();
-extern int stricmp();
-extern int fn_82F6A3F0();
-extern int fn_82F6B0C0();
+extern unsigned char fn_82B806D8(void *p, void *ent, int tot, char *str, int c, int d);
+extern int fn_82B808B0(void *p, int c, int flag, int a, int b, int base);
+extern int stricmp(const char *a, const char *b);
+extern int fn_82F6A3F0(const char *s, char **endp, int radix);
+extern int fn_82F6B0C0(const char *a, int b, unsigned int n);
 
+typedef struct { int w0; unsigned int w4; int w8; } Ent_82B81B40;
 
-unsigned __int64
-fn_82B81B40(unsigned __int64 param_1, __int64 param_2, __int64 param_3, unsigned int *param_4, unsigned int param_5, unsigned __int64 param_6, unsigned __int64 param_7, unsigned __int64 param_8, unsigned int in_stack_00000054)
-
+int fn_82B81B40(void *p, char *str, int base, Ent_82B81B40 *ents, unsigned int n,
+                int a, int b, int c, int d, unsigned char *out)
 {
-  int iVar2;
-  __int64 lVar1;
-  char cVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
+  unsigned int i = 0;
+  Ent_82B81B40 *e;
+  char *endp;
 
-  unsigned char *in_stack_0000005c;
-  char * apcStack_60;
-
-  uVar6 = 0;
-  puVar5 = param_4;
-  if (param_5 != 0) {
+  if (n != 0) {
+    e = ents;
     do {
-      iVar2 = fn_82F6B0C0(param_2,*puVar5,(unsigned int)puVar5[1] >> 0x1c);
-      if (iVar2 == 0) {
-        param_4 = param_4 + uVar6 * 3;
-        lVar1 = fn_82F6A3F0((unsigned __int64)((unsigned int)param_4[1] >> 0x1c) + param_2,&apcStack_60,10);
-        if (*apcStack_60 != '\0') {
-          if ((param_4[1] & 0x1c000) != 0) {
+      if (fn_82F6B0C0(str, e->w0, e->w4 >> 28) == 0) {
+        int tot;
+        e = ents + i;
+        tot = fn_82F6A3F0(str + (e->w4 >> 28), &endp, 10) + base;
+        if (*endp != 0) {
+          int flag;
+          if ((e->w4 & 0x1c000) != 0) {
             return 0;
           }
-          iVar2 = stricmp(apcStack_60,0xffffffff820d3a94);
-          if (iVar2 == 0) {
-            uVar4 = 1;
-          }
-          else {
-            iVar2 = stricmp(apcStack_60,0xffffffff820d8938);
-            if (iVar2 != 0) {
+          if (stricmp(endp, "_centroid") == 0) {
+            flag = 1;
+          } else {
+            if (stricmp(endp, "_center") != 0) {
               return 0;
             }
-            uVar4 = 0;
+            flag = 0;
           }
-          param_6 = fn_82B808B0(param_1,param_8,uVar4,param_6,param_7,param_3);
+          a = fn_82B808B0(p, c, flag, a, b, base);
         }
-        cVar3 = fn_82B806D8(param_1,param_4,lVar1 + param_3,param_2,param_8,in_stack_00000054);
-        if (cVar3 == '\0') {
+        if (fn_82B806D8(p, e, tot, str, c, d) == 0) {
           return 0;
         }
-        if (in_stack_0000005c != (unsigned char *)0x0) {
-          *in_stack_0000005c = (char)param_6;
+        if (out != 0) {
+          *out = (unsigned char)a;
         }
         return 1;
       }
-      uVar6 = uVar6 + 1;
-      puVar5 = puVar5 + 3;
-    } while (uVar6 < param_5);
+      i = i + 1;
+      e = e + 1;
+    } while (i < n);
   }
   return 0;
 }

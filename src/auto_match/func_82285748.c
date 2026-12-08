@@ -1,256 +1,291 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Menu_82285748 Menu_82285748;
 
-extern unsigned int DAT_8327672c;
-extern void fn_822315A0();
-extern int fn_8225F670();
-extern int fn_8225FDE0();
-extern int fn_8226D2A8();
-extern int fn_8226D388();
-extern int fn_82273D38();
-extern int fn_822769E8();
-extern void fn_82279CA0();
-extern int fn_8228C370();
-extern int fn_82290F40();
-extern int fn_82520158();
-extern int fn_82528BF8();
-extern void fn_8265C9E0();
-extern void fn_82E1CAD0();
-extern void fn_82E1CB08();
-extern void fn_82E1CB88();
-extern void fn_82E1CC60();
-extern void fn_82E1CCA8();
-extern void fn_82F63108();
-extern unsigned int lbl_82196582;
-extern unsigned int lbl_821A8D8C;
-extern unsigned int lbl_821A8DB4;
-extern unsigned int lbl_821A8DCC;
-extern unsigned int lbl_821A8DE4;
-extern unsigned int lbl_821A8DFC;
-extern unsigned int lbl_83265988;
+typedef struct Name_82285748 {
+    unsigned int words[4];
+} Name_82285748;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Callable_82285748 {
+    const void *vtable;
+} Callable_82285748;
 
-void fn_82285748(int param_1,uint param_2)
+typedef struct Functor_82285748 {
+    const void *vtable;            /* 0x00 */
+    Menu_82285748 *self;           /* 0x04 */
+    char pad8[8];
+    struct Functor_82285748 *impl; /* 0x10 */
+} Functor_82285748;
 
+typedef struct CallableVtbl_82285748 {
+    void *slot0;
+    void (*invoke)(struct Function_82285748_Impl *impl);
+} CallableVtbl_82285748;
+
+typedef struct Function_82285748_Impl {
+    const CallableVtbl_82285748 *vtable;
+} Function_82285748_Impl;
+
+typedef struct Function_82285748 {
+    char storage[0x10];            /* 0x00 */
+    Function_82285748_Impl *impl;  /* 0x10 */
+} Function_82285748;
+
+/* the original keeps the menu name below the functor on the stack */
+typedef struct MenuArgs_82285748 {
+    Name_82285748 name;       /* 0x00 */
+    Functor_82285748 functor; /* 0x10 */
+} MenuArgs_82285748;
+
+typedef struct Desc_82285748 {
+    void *object;                 /* 0x000 */
+    void *rep;                    /* 0x004 */
+    char pad8[0x20];
+    unsigned short title[0x400];  /* 0x028 */
+    unsigned short text[0x400];   /* 0x828 */
+    char rest[0x10a8 - 0x1028];
+} Desc_82285748;
+
+typedef struct Rep_82285748 {
+    const void *vtable; /* 0x0 */
+    int uses;           /* 0x4 */
+    int weak;           /* 0x8 */
+    int padc;
+} Rep_82285748;
+
+typedef struct Settings_82285748 {
+    char pad0[8];
+    unsigned char flags; /* 0x8 */
+} Settings_82285748;
+
+typedef struct Options_82285748 {
+    char pad0[8];
+    Settings_82285748 *settings; /* 0x8 */
+} Options_82285748;
+
+typedef struct Profile_82285748 {
+    char pad0[0xf0];
+    Options_82285748 *options; /* 0xf0 */
+} Profile_82285748;
+
+typedef struct Session_82285748 {
+    Profile_82285748 *profile; /* 0x0 */
+} Session_82285748;
+
+typedef struct Strings_82285748 {
+    int pad0;
+    void *table; /* 0x04 */
+} Strings_82285748;
+
+struct Menu_82285748 {
+    char pad0[0x144];
+    void *voiceMenu;                 /* 0x144 */
+    void *tutorialsMenu;             /* 0x148 */
+    void *cinematicsMenu;            /* 0x14c */
+    Function_82285748 onClothing;    /* 0x150 */
+    char pad164[4];
+    void *credits;                   /* 0x168 */
+    char pad16c[8];
+    float elapsed;                   /* 0x174 */
+    int selection;                   /* 0x178 */
+};
+
+extern const char lbl_82196582[];
+extern const void *lbl_821A8D8C[];
+extern const void *lbl_821A8DB4[];
+extern const void *lbl_821A8DCC[];
+extern const void *lbl_821A8DE4[];
+extern const void *lbl_821A8DFC[];
+extern Session_82285748 lbl_83265988;
+extern Strings_82285748 lbl_83276728;
+extern void fn_82279CA0(Menu_82285748 *self, int value);
+extern void fn_82520158(const char *name, Name_82285748 *out, int flags);
+extern void fn_8226D2A8(Desc_82285748 *desc);
+extern void *fn_8226D388(Desc_82285748 *desc);
+extern void *fn_8265C9E0(int size);
+extern void fn_822315A0(void *rep);
+extern void fn_82273D38(void *menu, Name_82285748 *name, Functor_82285748 *functor);
+extern void *fn_822769E8(void *credits, Name_82285748 *name, Functor_82285748 *functor);
+extern void fn_82290F40(void *menu, Name_82285748 *name, Functor_82285748 *functor);
+extern void fn_8228C370(void *menu, Name_82285748 *name, Functor_82285748 *functor);
+extern int fn_82528BF8(void *table, const char *key, unsigned short *buf, int size, int a, int b);
+extern void fn_82F63108(void);
+extern const unsigned char *fn_8225F670(void);
+extern int fn_8225FDE0(int event, int one);
+extern unsigned char fn_82E1CAD0(int event);
+extern void fn_82E1CC60(const char *key, float value);
+extern void fn_82E1CB08(const char *key, const char *value, int flags);
+extern void fn_82E1CB88(const char *key, int value);
+extern void fn_82E1CCA8(void);
+
+static __forceinline void Call(Function_82285748 *function)
 {
-  bool bVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  void *pvVar4;
-  void *pvVar5;
-  longlong lVar6;
-  undefined4 uVar8;
-  char *pcVar9;
-  int iVar10;
-  ulonglong uVar7;
-  byte bVar11;
-  byte *pbVar12;
-  double dVar13;
-  undefined1 auStack_3280 [16];
-  undefined *puStack_3270;
-  int iStack_326c;
-  undefined **ppuStack_3260;
-  undefined *puStack_3250;
-  int iStack_324c;
-  undefined **ppuStack_3240;
-  int iStack_3230;
-  void *pvStack_322c;
-  undefined1 auStack_3208 [2048];
-  undefined1 auStack_2a08 [2184];
-  int iStack_2180;
-  void *pvStack_217c;
-  undefined1 auStack_2158 [2048];
-  undefined1 auStack_1958 [2184];
-  int iStack_10d0;
-  void *pvStack_10cc;
-  undefined1 auStack_10a8 [2048];
-  undefined1 auStack_8a8 [2184];
-  
-  pbVar12 = &lbl_82196582;
-  if (param_2 == 0) {
-    fn_82279CA0(param_1,1);
-    fn_82520158(0xffffffff821a8cac,auStack_3280,0);
-    fn_8226D2A8(&iStack_10d0);
-    lVar6 = 0x180;
-    fn_8265C9E0(0x180);
-    if (lVar6 == 0) {
-      lVar6 = 0;
+    if (function->impl == 0) {
+        fn_82F63108();
     }
-    else {
-      puVar3 = (undefined4 *)lVar6;
-      puVar3[1] = 1;
-      *puVar3 = &lbl_821A8D8C;
-      puVar3[2] = 1;
-      if (lVar6 + 0x10 != 0) {
-        ppuStack_3260 = &puStack_3270;
-        puStack_3270 = &lbl_821A8DCC;
-        iStack_326c = param_1;
-        fn_8228C370(lVar6 + 0x10,auStack_3280,&puStack_3270);
-      }
+    function->impl->vtable->invoke(function->impl);
+}
+
+static __forceinline void Reset(Desc_82285748 *desc, Rep_82285748 *rep)
+{
+    void *old = desc->rep;
+
+    desc->rep = rep;
+    desc->object = rep + 1;
+    if (old != 0) {
+        fn_822315A0(old);
     }
-    pvVar5 = pvStack_10cc;
-    pvVar4 = (void *)lVar6;
-    iStack_10d0 = (int)pvVar4 + 0x10;
-    bVar1 = pvStack_10cc != (void *)0x0;
-    pvStack_10cc = pvVar4;
-    if (bVar1) {
-      fn_822315A0(pvVar5);
-    }
-    fn_82528BF8(DAT_8327672c,"tutorialmenu_title",auStack_10a8,0x400,0,1);
-    fn_82528BF8(DAT_8327672c,"tutorialmenu_desc",auStack_8a8,0x400,0,1);
-    uVar8 = fn_8226D388(&iStack_10d0);
-    *(undefined4 *)(param_1 + 0x148) = uVar8;
-    pvVar4 = pvStack_10cc;
-    pbVar12 = (byte *)"Tutorials";
-  }
-  else {
-    if (param_2 == 1) {
-      iVar2 = *(int *)(*(int *)(lbl_83265988 + 0xf0) + 8);
-      if ((*(byte *)(iVar2 + 8) & 0x10) == 0) {
-        bVar11 = *(byte *)(iVar2 + 8) | 0x10;
-      }
-      else {
-        bVar11 = *(byte *)(iVar2 + 8) & 0xef;
-      }
-      *(byte *)(iVar2 + 8) = bVar11;
-      pbVar12 = (byte *)"Use Clothing";
-      if (*(int *)(param_1 + 0x160) != 0) {
-        if (*(int *)(param_1 + 0x160) == 0) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F63108();
+}
+
+void fn_82285748(Menu_82285748 *self, unsigned int option)
+{
+    MenuArgs_82285748 args;
+    const char *optionName = lbl_82196582;
+    float elapsed;
+    int selection;
+
+    switch (option) {
+    case 0: {
+        Desc_82285748 desc;
+        Rep_82285748 *rep;
+        void *menu;
+
+        fn_82279CA0(self, 1);
+        fn_82520158("tutorials_menu", &args.name, 0);
+        fn_8226D2A8(&desc);
+        rep = fn_8265C9E0(0x180);
+        if (rep != 0) {
+            rep->vtable = lbl_821A8D8C;
+            rep->uses = 1;
+            rep->weak = 1;
+            menu = rep + 1;
+            if (menu != 0) {
+                args.functor.vtable = lbl_821A8DCC;
+                args.functor.self = self;
+                args.functor.impl = &args.functor;
+                fn_8228C370(menu, &args.name, &args.functor);
+            }
+        } else {
+            rep = 0;
         }
-        (**(code **)(**(int **)(param_1 + 0x160) + 4))();
-      }
-      goto LAB_82285b90;
-    }
-    if (param_2 < 3) {
-      fn_82279CA0(param_1,1);
-      fn_82520158(0xffffffff821a8d38,auStack_3280,0);
-      fn_8226D2A8(&iStack_3230);
-      lVar6 = 0x188;
-      fn_8265C9E0(0x188);
-      if (lVar6 == 0) {
-        lVar6 = 0;
-      }
-      else {
-        puVar3 = (undefined4 *)lVar6;
-        puVar3[1] = 1;
-        *puVar3 = &lbl_821A8D8C;
-        puVar3[2] = 1;
-        if (lVar6 + 0x10 != 0) {
-          ppuStack_3260 = &puStack_3270;
-          puStack_3270 = &lbl_821A8DFC;
-          iStack_326c = param_1;
-          fn_82290F40(lVar6 + 0x10,auStack_3280,&puStack_3270);
+        Reset(&desc, rep);
+        optionName = "Tutorials";
+        fn_82528BF8(lbl_83276728.table, "tutorialmenu_title", desc.title, 0x400, 0, 1);
+        fn_82528BF8(lbl_83276728.table, "tutorialmenu_desc", desc.text, 0x400, 0, 1);
+        self->tutorialsMenu = fn_8226D388(&desc);
+        if (desc.rep != 0) {
+            fn_822315A0(desc.rep);
         }
-      }
-      pvVar5 = pvStack_322c;
-      pvVar4 = (void *)lVar6;
-      iStack_3230 = (int)pvVar4 + 0x10;
-      bVar1 = pvStack_322c != (void *)0x0;
-      pvStack_322c = pvVar4;
-      if (bVar1) {
-        fn_822315A0(pvVar5);
-      }
-      fn_82528BF8(DAT_8327672c,"voice_title",auStack_3208,0x400,0,1);
-      fn_82528BF8(DAT_8327672c,"voice_desc",auStack_2a08,0x400,0,1);
-      uVar8 = fn_8226D388(&iStack_3230);
-      *(undefined4 *)(param_1 + 0x144) = uVar8;
-      pvVar4 = pvStack_322c;
-      pbVar12 = (byte *)"Voice Options";
+        break;
     }
-    else {
-      if (param_2 == 3) {
-        fn_82279CA0(param_1,1);
-        fn_82520158(0xffffffff821a8d6c,auStack_3280,0);
-        uVar7 = 0x48;
-        fn_8265C9E0(0x48);
-        if ((uVar7 & 0xffffffff) == 0) {
-          uVar8 = 0;
+    case 1: {
+        Options_82285748 *options = lbl_83265988.profile->options;
+
+        if (options->settings->flags & 0x10) {
+            options->settings->flags &= ~0x10;
+        } else {
+            options->settings->flags |= 0x10;
         }
-        else {
-          ppuStack_3240 = &puStack_3250;
-          puStack_3250 = &lbl_821A8DB4;
-          iStack_324c = param_1;
-          uVar8 = fn_822769E8();
+        optionName = "Use Clothing";
+        if (self->onClothing.impl != 0) {
+            Call(&self->onClothing);
         }
-        *(undefined4 *)(param_1 + 0x168) = uVar8;
-        pbVar12 = (byte *)"Credits";
-        goto LAB_82285b90;
-      }
-      if (4 < param_2) goto LAB_82285b90;
-      fn_82279CA0(param_1,1);
-      fn_82520158(0xffffffff821a8cf0,auStack_3280,0);
-      fn_8226D2A8(&iStack_2180);
-      lVar6 = 0x178;
-      fn_8265C9E0(0x178);
-      if (lVar6 == 0) {
-        lVar6 = 0;
-      }
-      else {
-        puVar3 = (undefined4 *)lVar6;
-        puVar3[1] = 1;
-        *puVar3 = &lbl_821A8D8C;
-        puVar3[2] = 1;
-        if (lVar6 + 0x10 != 0) {
-          ppuStack_3260 = &puStack_3270;
-          puStack_3270 = &lbl_821A8DE4;
-          iStack_326c = param_1;
-          fn_82273D38(lVar6 + 0x10,auStack_3280,&puStack_3270);
-        }
-      }
-      pvVar5 = pvStack_217c;
-      pvVar4 = (void *)lVar6;
-      iStack_2180 = (int)pvVar4 + 0x10;
-      bVar1 = pvStack_217c != (void *)0x0;
-      pvStack_217c = pvVar4;
-      if (bVar1) {
-        fn_822315A0(pvVar5);
-      }
-      fn_82528BF8(DAT_8327672c,"cinematicsmenu_title",auStack_2158,0x400,0,1);
-      fn_82528BF8(DAT_8327672c,"cinematicsmenu_desc",auStack_1958,0x400,0,1);
-      uVar8 = fn_8226D388(&iStack_2180);
-      *(undefined4 *)(param_1 + 0x14c) = uVar8;
-      pvVar4 = pvStack_217c;
-      pbVar12 = (byte *)"Cinematics";
+        break;
     }
-  }
-  if (pvVar4 != (void *)0x0) {
-    fn_822315A0(pvVar4);
-  }
-LAB_82285b90:
-  dVar13 = (double)*(float *)(param_1 + 0x174);
-  iVar2 = *(int *)(param_1 + 0x178);
-  pcVar9 = (char *)fn_8225F670();
-  if ((*pcVar9 != '\0') && (iVar10 = fn_8225FDE0(0x67,1), iVar10 == 0)) {
-    uVar7 = 0x67;
-    fn_82E1CAD0(0x67);
-    if ((uVar7 & 0xff) != 0) {
-      fn_82E1CC60(-0x7de585fc,(float)dVar13);
-      fn_82E1CB08("OptionSelected",pbVar12,(void *)0x0);
-      fn_82E1CB88(-0x7de585d8,iVar2);
-      fn_82E1CCA8();
+    case 2: {
+        Desc_82285748 desc;
+        Rep_82285748 *rep;
+        void *menu;
+
+        fn_82279CA0(self, 1);
+        fn_82520158("voice_menu", &args.name, 0);
+        fn_8226D2A8(&desc);
+        rep = fn_8265C9E0(0x188);
+        if (rep != 0) {
+            rep->vtable = lbl_821A8D8C;
+            rep->uses = 1;
+            rep->weak = 1;
+            menu = rep + 1;
+            if (menu != 0) {
+                args.functor.vtable = lbl_821A8DFC;
+                args.functor.self = self;
+                args.functor.impl = &args.functor;
+                fn_82290F40(menu, &args.name, &args.functor);
+            }
+        } else {
+            rep = 0;
+        }
+        Reset(&desc, rep);
+        fn_82528BF8(lbl_83276728.table, "voice_title", desc.title, 0x400, 0, 1);
+        fn_82528BF8(lbl_83276728.table, "voice_desc", desc.text, 0x400, 0, 1);
+        self->voiceMenu = fn_8226D388(&desc);
+        optionName = "Voice Options";
+        if (desc.rep != 0) {
+            fn_822315A0(desc.rep);
+        }
+        break;
     }
-  }
-  *(int *)(param_1 + 0x178) = *(int *)(param_1 + 0x178) + 1;
-  return;
+    case 3: {
+        void *mem;
+        void *credits;
+
+        fn_82279CA0(self, 1);
+        fn_82520158("credits_data", &args.name, 0);
+        mem = fn_8265C9E0(0x48);
+        if (mem != 0) {
+            Functor_82285748 creditsFunctor;
+
+            creditsFunctor.vtable = lbl_821A8DB4;
+            creditsFunctor.self = self;
+            creditsFunctor.impl = &creditsFunctor;
+            credits = fn_822769E8(mem, &args.name, &creditsFunctor);
+        } else {
+            credits = 0;
+        }
+        self->credits = credits;
+        optionName = "Credits";
+        break;
+    }
+    case 4: {
+        Desc_82285748 desc;
+        Rep_82285748 *rep;
+        void *menu;
+
+        fn_82279CA0(self, 1);
+        fn_82520158("cinematics_menu", &args.name, 0);
+        fn_8226D2A8(&desc);
+        rep = fn_8265C9E0(0x178);
+        if (rep != 0) {
+            rep->vtable = lbl_821A8D8C;
+            rep->uses = 1;
+            rep->weak = 1;
+            menu = rep + 1;
+            if (menu != 0) {
+                args.functor.vtable = lbl_821A8DE4;
+                args.functor.self = self;
+                args.functor.impl = &args.functor;
+                fn_82273D38(menu, &args.name, &args.functor);
+            }
+        } else {
+            rep = 0;
+        }
+        Reset(&desc, rep);
+        optionName = "Cinematics";
+        fn_82528BF8(lbl_83276728.table, "cinematicsmenu_title", desc.title, 0x400, 0, 1);
+        fn_82528BF8(lbl_83276728.table, "cinematicsmenu_desc", desc.text, 0x400, 0, 1);
+        self->cinematicsMenu = fn_8226D388(&desc);
+        if (desc.rep != 0) {
+            fn_822315A0(desc.rep);
+        }
+        break;
+    }
+    }
+
+    elapsed = self->elapsed;
+    selection = self->selection;
+    if (*fn_8225F670() != 0 && fn_8225FDE0(0x67, 1) == 0 && fn_82E1CAD0(0x67)) {
+        fn_82E1CC60("TimeSinceMenuOpened", elapsed);
+        fn_82E1CB08("OptionSelected", optionName, 0);
+        fn_82E1CB88("OptionNumber", selection);
+        fn_82E1CCA8();
+    }
+    ++self->selection;
 }

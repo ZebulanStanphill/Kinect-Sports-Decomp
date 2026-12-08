@@ -1,32 +1,36 @@
-extern int fn_8229E090();
-extern int fn_8265CA20();
+typedef void (*Callback_82508588)(void);
 
+typedef struct Handler_82508588 {
+    Callback_82508588 onFirst;
+    Callback_82508588 onSecond;
+    int *owner;
+} Handler_82508588;
 
-void fn_82508588(int param_1,unsigned int *param_2)
+extern void fn_8229E090(int owner, int a, int b);
+extern void fn_8265CA20(void *p);
 
+static __forceinline void Invoke(Callback_82508588 cb, int owner)
 {
-  unsigned int uVar1;
-  int (**pcVar2)();
-  
-  if (param_1 == 2) {
-    fn_8265CA20(param_2);
-  }
-  else {
-    uVar1 = *(unsigned int *)param_2[2];
-    if (param_1 == 0) {
-      pcVar2 = (int (**)())*param_2;
+    if (cb != 0) {
+        cb();
+        fn_8229E090(owner, 0, 1);
     }
-    else {
-      if (param_1 != 1) {
-        return;
-      }
-      pcVar2 = (int (**)())param_2[1];
-    }
-    if (pcVar2 != (int (**)())0x0) {
-      (*pcVar2)();
-      fn_8229E090(uVar1,0,1);
-    }
-  }
-  return;
 }
 
+void fn_82508588(int op, Handler_82508588 *handler)
+{
+    if (op == 2) {
+        fn_8265CA20(handler);
+    } else {
+        int owner = *handler->owner;
+
+        switch (op) {
+        case 0:
+            Invoke(handler->onFirst, owner);
+            break;
+        case 1:
+            Invoke(handler->onSecond, owner);
+            break;
+        }
+    }
+}

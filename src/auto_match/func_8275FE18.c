@@ -1,93 +1,60 @@
-extern unsigned int lbl_8201482C;
-
-
-void fn_8275FE18(unsigned int *param_1,int param_2)
-
-{
-  unsigned char bVar1;
-  short sVar2;
-  unsigned short uVar3;
-  unsigned char *pbVar4;
-  short *psVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned short *puVar11;
-  unsigned int uVar12;
-  
-  pbVar4 = *(unsigned char **)(param_2 + 4);
-  param_1[1] = 0;
-  *param_1 = pbVar4;
-  param_1[9] = *(unsigned int *)(param_2 + 0x20);
-  param_1[6] = 1;
-  if (pbVar4 == (unsigned char *)0x0) {
-    param_1[2] = 0;
-    param_1[5] = 0;
-    param_1[8] = 0;
-  }
-  else {
-    bVar1 = *pbVar4;
-    if ((bVar1 & 1) != 0) {
-      psVar5 = (short *)((unsigned int)(pbVar4 + 5) & 0xfffffffe);
-      param_1[2] = (bVar1 >> 1 & 3) + 1;
-      param_1[7] = psVar5;
-      param_1[5] = bVar1 >> 3 & 0xf;
-      sVar2 = *psVar5;
-      param_1[7] = psVar5 + 1;
-      param_1[3] = (int)sVar2;
-      param_1[4] = (int)psVar5[1];
-      param_1[7] = psVar5 + 2;
-      return;
+typedef struct State_8275FE18 {
+    unsigned char *data;
+    unsigned position,count;
+    int first,last;
+    unsigned flags,status;
+    short *shorts;
+    unsigned *words;
+    float scale;
+} State_8275FE18;
+typedef struct Input_8275FE18 { unsigned unused; unsigned data; unsigned pad[6]; float scale; } Input_8275FE18;
+extern unsigned lbl_8201482C[];
+void fn_8275FE18(State_8275FE18 *self,Input_8275FE18 *input) {
+    unsigned char *data=(unsigned char *)input->data;
+    unsigned char h;
+    unsigned alignment,stride,offset;
+    self->position=0;
+    self->data=data;
+    self->scale=input->scale;
+    self->status=1;
+    if (!self->data) {
+        self->count=0;
+        self->flags=0;
+        self->words=0;
+    } else {
+        h=*self->data;
+        if (h&1) {
+            self->count=((h>>1)&3)+1;
+            self->shorts=(short *)((unsigned)(data+5)&~1u);
+            self->flags=(h>>3)&15;
+            self->first=*self->shorts++;
+            self->last=*self->shorts++;
+            return;
+        }
+        alignment=(h>>1)&3;
+        stride=((h&8)!=0)?4:2;
+        if (alignment==0) {
+            self->count=0;
+            return;
+        }
+        offset=lbl_8201482C[alignment];
+        self->count=h>>4;
+        data=(unsigned char *)((((unsigned)(data+alignment)&~(alignment-1))+offset*3+stride-1)&~(stride-1));
+        if (stride==2) {
+            self->shorts=(short *)data;
+            if (self->count==0) self->count=(unsigned short)*self->shorts++;
+            self->first=*self->shorts++;
+            self->last=*self->shorts++;
+            self->flags=(unsigned short)*self->shorts++;
+            self->words=0;
+            return;
+        }
+        self->words=(unsigned *)data;
+        if (self->count==0) self->count=*self->words++;
+        self->first=*self->words++;
+        self->last=*self->words;
+        self->words++;
+        self->flags=*self->words++;
     }
-    uVar12 = bVar1 >> 1 & 3;
-    uVar9 = -(unsigned int)((bVar1 & 8) != 0) & 2;
-    iVar10 = uVar9 + 2;
-    if ((bVar1 >> 1 & 3) == 0) {
-      param_1[2] = 0;
-      return;
-    }
-    bVar1 = bVar1 >> 4;
-    iVar8 = *(int *)(&lbl_8201482C + uVar12 * 4);
-    param_1[2] = (unsigned int)bVar1;
-    puVar11 = (unsigned short *)
-              ((((unsigned int)(pbVar4 + uVar12) & ~(uVar12 - 1)) + iVar8 * 3 + iVar10) - 1 & ~(uVar9 + 1));
-    if (iVar10 == 2) {
-      param_1[7] = puVar11;
-      if (bVar1 == 0) {
-        uVar3 = *puVar11;
-        param_1[7] = puVar11 + 1;
-        param_1[2] = (unsigned int)uVar3;
-      }
-      psVar5 = (short *)param_1[7];
-      sVar2 = *psVar5;
-      param_1[7] = psVar5 + 1;
-      param_1[3] = (int)sVar2;
-      sVar2 = psVar5[1];
-      param_1[7] = psVar5 + 2;
-      param_1[4] = (int)sVar2;
-      param_1[5] = (unsigned int)(unsigned short)psVar5[2];
-      param_1[7] = psVar5 + 3;
-      param_1[8] = 0;
-      return;
-    }
-    param_1[8] = puVar11;
-    if (bVar1 == 0) {
-      uVar6 = *(unsigned int *)puVar11;
-      param_1[8] = puVar11 + 2;
-      param_1[2] = uVar6;
-    }
-    puVar7 = (unsigned int *)param_1[8];
-    uVar6 = *puVar7;
-    param_1[8] = puVar7 + 1;
-    param_1[3] = uVar6;
-    param_1[4] = puVar7[1];
-    param_1[8] = puVar7 + 2;
-    param_1[5] = puVar7[2];
-    param_1[8] = puVar7 + 3;
-  }
-  param_1[7] = 0;
-  return;
+    self->shorts=0;
 }
-

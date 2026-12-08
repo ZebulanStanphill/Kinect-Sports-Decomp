@@ -1,87 +1,76 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float lbl_8218E8E8;
+typedef struct Joint_824B5980 {
+    __vector4 position; /* 0x0 */
+    char pad10[0x40 - 0x10];
+} Joint_824B5980;
 
-double fn_824B5980(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Pose_824B5980 {
+    char pad0[0x40];
+    Joint_824B5980 *joints; /* 0x40 */
+} Pose_824B5980;
+
+typedef struct Source_824B5980 Source_824B5980;
+
+typedef struct SourceVtbl_824B5980 {
+    void *pad0;
+    int (*GetPose)(Source_824B5980 *self, int player, Pose_824B5980 **pose); /* 0x4 */
+} SourceVtbl_824B5980;
+
+struct Source_824B5980 {
+    SourceVtbl_824B5980 *vt; /* 0x0 */
+};
+
+typedef struct Gesture_824B5980 {
+    char pad0[0x3c];
+    int mirrored; /* 0x3c */
+} Gesture_824B5980;
+
+extern const float lbl_8218E8E8;
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f1, f12, f13;
-    __vector4 v0, v2, v3, v5, v6, v7, v8, v9, v10, v11, v12, v13, v72, v126, v127;
-    unsigned int ctr;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r30 = r4;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
-    r29 = r5;
-    r10 = (unsigned int)(0 - (int)r28);
-    r4 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r30;
-    r5 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (r10 & 0xFFFFFFFCu);
-    r31 = r11 + (9);
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(0 - (int)r28);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r31 = (r31 << 6);
-    r5 = ((unsigned int)stack) + (84);
-    r11 = (r11 & 0xFFFFFFFCu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r4 = r29;
-    r11 = r11 + (10);
-    r3 = r30;
-    r11 = (r11 << 6);
-    ctr = r10;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (64))));
-    v127 = *(const __vector4 *)(((const char *)(r9) + (int)(r31)));
-    v126 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    r3 = ((unsigned int (*)())ctr)();
-    v5 = __vsubfp(v126, v127);
-    r8 = (unsigned int)&lbl_8218E8E8;
-    r11 = (unsigned int)(0 - (int)r28);
-    v0 = __vspltisw(0x1);
-    v6 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (96);
-    r9 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r11 = (r11 & 0xFFFFFFFCu);
-    v0 = __vcfsx(v0, 0x1);
-    r11 = r11 + (8);
-    r11 = (r11 << 6);
-    v11 = __vmsum3fp(v5, v5);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (64))));
-    v13 = __vrsqrtefp(v11);
-    v9 = v11;
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r8)));
-    v12 = __vmulfp(v11, v0);
-    v8 = *(const __vector4 *)(((const char *)(r8) + (int)(r31)));
-    v7 = __vcmpeqfp(v11, v6);
-    v3 = __vsubfp(v8, v10);
-    v11 = __vmulfp(v13, v13);
-    v2 = __vmsum3fp(v3, v3);
-    v10 = __vnmsubfp(v12, v11, v0);
-    v12 = __vrsqrtefp(v2);
-    v11 = __vmulfp(v2, v0);
-    v6 = __vcmpeqfp(v2, v6);
-    v10 = __vmaddfp(v13, v10, v13);
-    v13 = __vmulfp(v12, v12);
-    v10 = __vmulfp(v5, v10);
-    v0 = __vnmsubfp(v11, v13, v0);
-    v13 = __vsel(v10, v9, v7);
-    v13 = __vmsum3fp(v72, v13);
-    v0 = __vmaddfp(v12, v0, v12);
-    *(__vector4 *)(r10) = v13;
-    v0 = __vmulfp(v3, v0);
-    f13 = (double)(*(const float *)((stack + (96))));
-    v13 = __vsel(v0, v2, v6);
-    v0 = __vmsum3fp(v72, v13);
-    *(__vector4 *)(r9) = v0;
-    f12 = (double)(*(const float *)((stack + (96))));
-    f13 = (double)(float)(f12 + f13);
-    f1 = (double)(float)(f13 * f0);
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+float fn_824B5980(Gesture_824B5980 *self, Source_824B5980 *source, int player)
+{
+    int mirrored = self->mirrored;
+    Pose_824B5980 *first;
+    Pose_824B5980 *second;
+    __vector4 shoulder;
+    __vector4 elbow;
+    __vector4 upper;
+    __vector4 lower;
+    __vector4 axis;
+    __vector4 dot;
+    float upperDot;
+    float lowerDot;
+
+    source->vt->GetPose(source, player, &first);
+    shoulder = first->joints[mirrored ? 5 : 9].position;
+    elbow = first->joints[mirrored ? 6 : 10].position;
+    source->vt->GetPose(source, player, &second);
+    upper = Normalize3(__vsubfp(elbow, shoulder));
+    lower = Normalize3(__vsubfp(second->joints[mirrored ? 5 : 9].position,
+                                second->joints[mirrored ? 4 : 8].position));
+    axis = __VMXGetReg(72);
+    dot = __vmsum3fp(axis, upper);
+    upperDot = dot.vector4_f32[0];
+    dot = __vmsum3fp(axis, lower);
+    lowerDot = dot.vector4_f32[0];
+    return (lowerDot + upperDot) * lbl_8218E8E8;
 }

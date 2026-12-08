@@ -1,93 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Ref_822770B0 {
+    int handle;         /* 0x00 */
+    unsigned int owner; /* 0x04 */
+} Ref_822770B0;
 
-extern void fn_822315A0();
-extern void fn_82266D28();
-extern int fn_823F2E20();
-extern int fn_8266EC60();
-extern int fn_8266ECF0();
-extern void fn_8266F628();
-extern void fn_8266F678();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Vec2_822770B0 {
+    float x;
+    float y;
+} Vec2_822770B0;
 
-void fn_822770B0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Obj_822770B0 {
+    int id;               /* 0x00 */
+    Ref_822770B0 ref;     /* 0x04 */
+    Vec2_822770B0 v0c;    /* 0x0c */
+    Vec2_822770B0 v14;    /* 0x14 */
+    Vec2_822770B0 v1c;    /* 0x1c */
+    Vec2_822770B0 v24;    /* 0x24 */
+    Vec2_822770B0 pos;    /* 0x2c */
+    Vec2_822770B0 size;   /* 0x34 */
+    int f3c;              /* 0x3c */
+    unsigned char b40;    /* 0x40 */
+    unsigned char b41;    /* 0x41 */
+    unsigned char b42;    /* 0x42 */
+    unsigned char b43;    /* 0x43 */
+    unsigned char b44;    /* 0x44 */
+    int f48;              /* 0x48 */
+    int f4c;              /* 0x4c */
+    int f50;              /* 0x50 */
+    int f54;              /* 0x54 */
+} Obj_822770B0;
+
+extern void fn_82266D28(Ref_822770B0 *ref, int arg);
+extern int fn_8266EC60(void);
+extern Ref_822770B0 *fn_8266ECF0(Ref_822770B0 *out, int device, int *name, int a, int b, int c, int d,
+                                 int flags);
+extern void fn_823F2E20(Ref_822770B0 *dst, Ref_822770B0 *src);
+extern void fn_822315A0(unsigned int owner);
+extern void fn_8266F678(int handle, int value);
+extern void fn_8266F628(int handle, int value);
+
+static __forceinline Vec2_822770B0 MakeVec2(float x, float y)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    Vec2_822770B0 v;
+    v.x = x;
+    v.y = y;
+    return v;
+}
 
-    r31 = r3;
-    *(unsigned int *)((r3)) = (unsigned int)(r5);
-    r30 = 0;
-    r29 = r3 + (4);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r30);
-    r28 = r4;
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r30);
-    r3 = r29;
-    fn_82266D28(r3, r4);
-    r9 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r30);
-    r9 = (unsigned int)&lbl_821954B0;
-    *(unsigned char *)(((char *)(r31) + (66))) = (unsigned char)(r30);
-    r11 = 1;
-    *(unsigned char *)(((char *)(r31) + (67))) = (unsigned char)(r30);
-    *(unsigned char *)(((char *)(r31) + (68))) = (unsigned char)(r30);
-    *(unsigned char *)(((char *)(r31) + (64))) = (unsigned char)(r11);
-    *(unsigned char *)(((char *)(r31) + (65))) = (unsigned char)(r11);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(*(const float *)(((char *)(r9) + (396))));
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (20))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (24))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r30);
-    *(float *)((stack + (80))) = (float)(f13);
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r30);
-    *(float *)((stack + (84))) = (float)(f13);
-    r11 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    *(float *)(((char *)(r31) + (28))) = (float)(f0);
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-    *(float *)(((char *)(r31) + (36))) = (float)(f0);
-    *(float *)(((char *)(r31) + (40))) = (float)(f0);
-    *(float *)((stack + (80))) = (float)(f13);
-    *(float *)((stack + (84))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    *(float *)(((char *)(r31) + (12))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16))) = (float)(f0);
-    *(unsigned __int64 *)(((char *)(r31) + (52))) = (unsigned __int64)(r10);
-    *(unsigned __int64 *)(((char *)(r31) + (44))) = (unsigned __int64)(r11);
-    if (((r28) == (0))) goto L_822771DC;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + (-1);
-    if (0) goto L_822771DC;
-    r3 = (unsigned int)fn_8266EC60(r3, r4);
-    r10 = 0x18280000u;
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (88);
-    r5 = r28;
-    r6 = 5;
-    r7 = 0;
-    r8 = -1;
-    r9 = 0;
-    r10 = r10 | 0x143u;
-    r3 = (unsigned int)fn_8266ECF0(r3, r4, r5);
-    r4 = r3;
-    r3 = r29;
-    r3 = (unsigned int)fn_823F2E20(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    if (((r3) == (0))) goto L_822771C4;
-    fn_822315A0(r3);
-L_822771C4:
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    fn_8266F678(r3, r4);
-    r4 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    fn_8266F628(r3, r4);
-L_822771DC:
-    r3 = r31;
-    return;
+static __forceinline void SetVec2(Vec2_822770B0 *v, float x, float y)
+{
+    v->x = x;
+    v->y = y;
+}
+
+static __forceinline int HasName(int *name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    return *name != 0;
+}
+
+Obj_822770B0 *fn_822770B0(Obj_822770B0 *self, int *name, int id)
+{
+    Ref_822770B0 tmp;
+    Ref_822770B0 *ref;
+
+    self->id = id;
+    ref = &self->ref;
+    ref->handle = 0;
+    ref->owner = 0;
+    fn_82266D28(ref, 0);
+    self->f3c = 0;
+    self->b42 = 0;
+    self->b43 = 0;
+    self->b44 = 0;
+    self->b40 = 1;
+    self->b41 = 1;
+    self->f48 = 0;
+    self->f4c = 0;
+    self->f50 = 0;
+    self->f54 = 0;
+    SetVec2(&self->v14, -100.0f, -100.0f);
+    SetVec2(&self->v1c, -100.0f, -100.0f);
+    SetVec2(&self->v24, -100.0f, -100.0f);
+    SetVec2(&self->v0c, -100.0f, -100.0f);
+    self->size = MakeVec2(0.0f, 0.0f);
+    self->pos = MakeVec2(0.0f, 0.0f);
+    if (HasName(name)) {
+        fn_823F2E20(ref, fn_8266ECF0(&tmp, fn_8266EC60(), name, 5, 0, -1, 0, 0x18280143));
+        if (tmp.owner != 0) {
+            fn_822315A0(tmp.owner);
+        }
+        fn_8266F678(ref->handle, 1);
+        fn_8266F628(ref->handle, 1);
+    }
+    return self;
 }

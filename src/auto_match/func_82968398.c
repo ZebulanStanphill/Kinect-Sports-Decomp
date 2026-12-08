@@ -1,68 +1,94 @@
-extern int fn_829682A8();
+typedef struct Item_82968398 {
+    char pad0[0x14];
+    unsigned int f14;
+    unsigned int f18;
+    char pad1c[0x30 - 0x1c];
+    unsigned int next;
+    char pad34[0x48 - 0x34];
+    unsigned int k48;
+    char pad4c[0x58 - 0x4c];
+    unsigned int k58;
+    char pad5c[0x74 - 0x5c];
+    int idx;
+} Item_82968398;
+typedef struct Rec_82968398 {
+    unsigned int a;
+    int b;
+    int c;
+} Rec_82968398;
+typedef struct Ctx_82968398 {
+    char pad0[0x14];
+    Item_82968398 **items;
+} Ctx_82968398;
+typedef struct Tab_82968398 {
+    char pad0[0x1c];
+    unsigned int *grid;
+    char pad20[0x4c - 0x20];
+    unsigned int *cnt;
+    int *idx;
+    int *tbl;
+    Rec_82968398 *recs;
+} Tab_82968398;
+extern int fn_829682A8(Ctx_82968398 *c, unsigned int a, unsigned int b, int d, int e);
 
-
-unsigned __int64 fn_82968398(int param_1,int param_2,int param_3,int param_4,int param_5)
-
+int fn_82968398(Ctx_82968398 *param_1, Tab_82968398 *param_2, int param_3, int param_4, int param_5)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  unsigned int *puVar10;
-  unsigned int uVar11;
-  int iVar12;
-  int *piVar13;
-  
-  iVar1 = *(int *)(param_1 + 0x14);
-  iVar4 = *(int *)(param_3 * 4 + iVar1);
-  uVar5 = *(unsigned int *)((param_4 * 4 + param_5) * 4 + *(int *)(param_2 + 0x1c));
-  if (uVar5 != 0xffffffff) {
-    uVar2 = *(unsigned int *)(iVar4 + 0x58);
-    do {
-      iVar6 = *(int *)(uVar5 * 4 + iVar1);
-      if (*(unsigned int *)(iVar6 + 0x48) < uVar2) {
-        if (*(unsigned int *)(iVar6 + 0x58) <= *(unsigned int *)(iVar4 + 0x48)) {
-          return 0xffffffffffffffff;
-        }
-        if ((*(int *)(iVar4 + 0x14) == *(int *)(iVar6 + 0x14)) &&
-           (*(int *)(iVar4 + 0x18) == *(int *)(iVar6 + 0x14))) {
-          return (unsigned __int64)uVar5;
-        }
-        iVar9 = iVar6;
-        iVar12 = iVar4;
-        if (*(unsigned int *)(iVar4 + 0x48) < *(unsigned int *)(iVar6 + 0x48)) {
-          iVar9 = iVar4;
-          iVar12 = iVar6;
-        }
-        uVar11 = 0;
-        iVar9 = *(int *)(iVar9 + 0x74) * 4;
-        uVar7 = *(unsigned int *)(*(int *)(param_2 + 0x4c) + iVar9);
-        piVar13 = (int *)(*(int *)(*(int *)(param_2 + 0x50) + iVar9) * 4 + *(int *)(param_2 + 0x54))
-        ;
-        if (uVar7 != 0) {
-          iVar9 = *(int *)(param_2 + 0x58);
-          uVar3 = *(unsigned int *)(iVar12 + 0x48);
-          do {
-            puVar10 = (unsigned int *)(*piVar13 * 0xc + iVar9);
-            if (*puVar10 <= uVar3) break;
-            iVar8 = fn_829682A8(param_1,*(unsigned int *)(iVar12 + 0x14),
-                                  *(unsigned int *)(iVar12 + 0x18),puVar10[1],puVar10[2]);
-            if (iVar8 == 0) {
-              return (unsigned __int64)uVar5;
-            }
-            uVar11 = uVar11 + 1;
-            piVar13 = piVar13 + 1;
-          } while (uVar11 < uVar7);
-        }
-      }
-      uVar5 = *(unsigned int *)(iVar6 + 0x30);
-    } while (uVar5 != 0xffffffff);
-  }
-  return 0xffffffffffffffff;
-}
+    Item_82968398 **items;
+    Item_82968398 *x;
+    Item_82968398 *y;
+    Item_82968398 *lo;
+    Item_82968398 *hi;
+    unsigned int cur;
+    unsigned int lim;
+    unsigned int n;
+    unsigned int i;
+    unsigned int k;
+    int *p;
+    Rec_82968398 *r;
+    Rec_82968398 *recs;
 
+    items = param_1->items;
+    x = items[param_3];
+    cur = param_2->grid[param_4 * 4 + param_5];
+    if (cur != 0xffffffff) {
+        lim = x->k58;
+        do {
+            y = items[cur];
+            if (y->k48 < lim) {
+                if (x->k48 >= y->k58) {
+                    return -1;
+                }
+                if (x->f14 == y->f14 && x->f18 == y->f14) {
+                    return cur;
+                }
+                if (x->k48 < y->k48) {
+                    lo = x;
+                    hi = y;
+                } else {
+                    lo = y;
+                    hi = x;
+                }
+                i = 0;
+                n = param_2->cnt[lo->idx];
+                p = &param_2->tbl[param_2->idx[lo->idx]];
+                if (n != 0) {
+                    recs = param_2->recs;
+                    k = hi->k48;
+                    do {
+                        r = &recs[*p];
+                        if (r->a <= k) {
+                            break;
+                        }
+                        if (fn_829682A8(param_1, hi->f14, hi->f18, r->b, r->c) == 0) {
+                            return cur;
+                        }
+                        i++;
+                        p++;
+                    } while (i < n);
+                }
+            }
+            cur = y->next;
+        } while (cur != 0xffffffff);
+    }
+    return -1;
+}

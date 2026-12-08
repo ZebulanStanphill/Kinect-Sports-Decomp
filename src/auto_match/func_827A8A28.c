@@ -1,62 +1,55 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Xform_827A8A28 {
+    float m[6];
+} Xform_827A8A28;
 
-extern int fn_8268CEC0();
+typedef struct Rect_827A8A28 {
+    float left;   /* 0x0 */
+    float top;    /* 0x4 */
+    float right;  /* 0x8 */
+    float bottom; /* 0xc */
+} Rect_827A8A28;
 
-void fn_827A8A28(float *param_1,float *param_2,float *param_3)
+extern const float lbl_8200D8A0; /* 32767.0f */
+extern const float lbl_82015CF0; /* 1.0f / 32767.0f */
+extern void fn_8268CEC0(Xform_827A8A28 *m, const Xform_827A8A28 *other);
 
+static __forceinline void Translate(Xform_827A8A28 *xform, float x, float y)
 {
-  float fVar1;
-  float fVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  float afStack_40 [5];
-  undefined4 uStack_2c;
-  
-  fVar1 = *param_2;
-  fVar2 = param_2[1];
-  afStack_40[4] = 1.0;
-  param_1[2] = param_1[1] * fVar2 + *param_1 * fVar1 + param_1[2];
-  param_1[5] = param_1[3] * fVar1 + param_1[4] * fVar2 + param_1[5];
-  dVar3 = (double)(param_2[2] - *param_2);
-  afStack_40[0] = afStack_40[4];
-  if (32767.0 < dVar3) {
-    afStack_40[0] = (float)(dVar3 * 3.0518509447574615e-05);
-    dVar3 = 32767.0;
-  }
-  dVar4 = (double)(param_2[3] - param_2[1]);
-  if (32767.0 < dVar4) {
-    afStack_40[4] = (float)(dVar4 * 3.0518509447574615e-05);
-    dVar4 = 32767.0;
-  }
-  dVar5 = 0.0;
-  afStack_40[1] = 0.0;
-  afStack_40[2] = 0.0;
-  afStack_40[3] = 0.0;
-  uStack_2c = 0;
-  fn_8268CEC0(param_1,afStack_40);
-  *param_3 = (float)dVar5;
-  param_3[1] = (float)dVar5;
-  param_3[2] = (float)dVar3;
-  param_3[3] = (float)dVar4;
-  return;
+    xform->m[2] = xform->m[1] * y + xform->m[0] * x + xform->m[2];
+    xform->m[5] = xform->m[3] * x + xform->m[4] * y + xform->m[5];
+}
+
+void fn_827A8A28(Xform_827A8A28 *xform, const Rect_827A8A28 *rect, Rect_827A8A28 *out)
+{
+    float scaleX = 1.0f;
+    float scaleY;
+    float limit = lbl_8200D8A0;
+    float factor = lbl_82015CF0;
+    float width;
+    float height;
+    Xform_827A8A28 scale;
+
+    Translate(xform, rect->left, rect->top);
+    width = rect->right - rect->left;
+    if (width > limit) {
+        scaleX = width * factor;
+        width = limit;
+    }
+    height = rect->bottom - rect->top;
+    scaleY = 1.0f;
+    if (height > limit) {
+        scaleY = height * factor;
+        height = limit;
+    }
+    scale.m[0] = scaleX;
+    scale.m[1] = 0.0f;
+    scale.m[2] = 0.0f;
+    scale.m[3] = 0.0f;
+    scale.m[4] = scaleY;
+    scale.m[5] = 0.0f;
+    fn_8268CEC0(xform, &scale);
+    out->left = 0.0f;
+    out->top = 0.0f;
+    out->right = width;
+    out->bottom = height;
 }

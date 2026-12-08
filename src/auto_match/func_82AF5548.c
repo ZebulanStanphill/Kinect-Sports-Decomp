@@ -1,37 +1,50 @@
-extern int fn_82ABDBE8();
+typedef struct Bits_82AF5548 {
+    unsigned int hi : 15;
+    unsigned int layout : 3;
+    unsigned int format : 7;
+    unsigned int lo : 7;
+} Bits_82AF5548;
 
+typedef struct Desc_82AF5548 {
+    unsigned char pad[8];
+    Bits_82AF5548 bits;
+    unsigned char pad0c[0x20];
+    int x2c;
+    int x30;
+} Desc_82AF5548;
 
-unsigned char fn_82AF5548(unsigned __int64 param_1,int param_2,__int64 param_3)
+extern unsigned char fn_82ABDBE8(int a, int b);
 
+int fn_82AF5548(void *self, Desc_82AF5548 *desc, int flag)
 {
-  unsigned int uVar1;
-  char cVar2;
-  unsigned int uVar3;
-  
-  uVar1 = *(unsigned int *)(param_2 + 8);
-  uVar3 = uVar1 >> 7 & 0x7f;
-  if (uVar3 == 3) {
-    if (((uVar1 & 0x1c000) == 0x4000) &&
-       (cVar2 = fn_82ABDBE8(*(unsigned int *)(param_2 + 0x2c),*(unsigned int *)(param_2 + 0x30)),
-       cVar2 != '\0')) goto LAB_82af55d0;
-  }
-  else {
-    if (uVar3 == 100) {
-      return 6;
+    int result = 6;
+    Bits_82AF5548 bits = desc->bits;
+    int format = bits.format;
+    switch (format) {
+    case 3:
+        if (bits.layout == 1 && fn_82ABDBE8(desc->x2c, desc->x30)) {
+            goto zero;
+        }
+        break;
+    case 100:
+        goto done;
+    case 0x6e:
+    case 0x71:
+    case 0x7c:
+        goto zero;
     }
-    if (((uVar3 == 0x6e) || (uVar3 == 0x71)) || (uVar3 == 0x7c)) goto LAB_82af55d0;
-  }
-  uVar1 = uVar1 >> 0xe & 7;
-  if (uVar1 == 2) {
-    return ((int)param_3 != 0) + 4;
-  }
-  if (uVar1 == 3) {
-    return (-(param_3 != 0) & 2U) + 1;
-  }
-  if (uVar1 != 4) {
-    return 6;
-  }
-LAB_82af55d0:
-  return -(param_3 != 0) & 2;
+    switch (bits.layout) {
+    case 2:
+        result = flag ? 5 : 4;
+        break;
+    case 3:
+        result = flag ? 3 : 1;
+        break;
+    case 4:
+    zero:
+        result = flag ? 2 : 0;
+        break;
+    }
+done:
+    return result;
 }
-

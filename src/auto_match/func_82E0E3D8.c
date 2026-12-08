@@ -1,44 +1,49 @@
-extern int fn_82CE5410();
-extern int fn_82CEA160();
-extern int fn_82CEA280();
-extern int fn_82E0E240();
-extern int fn_82E1BD60();
+typedef struct Ent_82E0E3D8 { unsigned *ptr; int next; } Ent_82E0E3D8;
+typedef struct Vec_82E0E3D8 { Ent_82E0E3D8 *data; char pad[0x8]; char h[1]; } Vec_82E0E3D8;
+typedef struct Obj_82E0E3D8 {
+  char pad[0x14];
+  Vec_82E0E3D8 vec;
+} Obj_82E0E3D8;
+typedef struct X_82E0E3D8 { char pad[0x10]; int f10; } X_82E0E3D8;
+extern X_82E0E3D8 *fn_82CE5410(void);
+extern int fn_82CEA280(void *, unsigned, unsigned);
+extern void fn_82CEA160(void *, int, unsigned, int);
+extern void fn_82E0E240(void *, unsigned, int);
+extern int fn_82E1BD60(void *);
 
-
-void fn_82E0E3D8(int param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+void fn_82E0E3D8(Obj_82E0E3D8 *o, unsigned key, unsigned *ent)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  
-  uVar5 = (unsigned __int64)*param_3;
-  if ((uVar5 != 0) && (iVar1 = fn_82CEA280(param_1 + 0x20,uVar5,0xffffffffffffffff), iVar1 != -1))
-  {
+  unsigned old;
+  unsigned none = -1;
+  int idx;
+  int next;
+  Ent_82E0E3D8 *e;
+  Vec_82E0E3D8 *v;
+  X_82E0E3D8 *x;
+
+  old = *ent;
+  if (old != 0 && (idx = fn_82CEA280(o->vec.h, old, none)) != -1) {
     do {
-      puVar4 = (unsigned int *)(iVar1 * 8 + *(int *)(param_1 + 0x14));
-      if ((unsigned int *)*puVar4 == param_3) {
-        if ((param_2 & 0xffffffff) == uVar5) {
+      e = &o->vec.data[idx];
+      if (e->ptr == ent) {
+        if (key == old) {
           return;
         }
-        fn_82E0E240(param_1 + 0x14,uVar5);
+        fn_82E0E240(&o->vec, old, idx);
         break;
       }
-      iVar1 = puVar4[1];
-    } while (iVar1 != -1);
+      idx = e->next;
+    } while (idx != -1);
   }
-  if ((param_2 & 0xffffffff) != 0) {
-    uVar2 = fn_82CEA280(param_1 + 0x20,param_2,0xffffffffffffffff);
-    iVar1 = fn_82E1BD60(param_1 + 0x14);
-    puVar4 = (unsigned int *)(iVar1 * 8 + *(int *)(param_1 + 0x14));
-    *puVar4 = param_3;
-    puVar4[1] = uVar2;
-    iVar3 = fn_82CE5410();
-    fn_82CEA160(param_1 + 0x20,*(unsigned int *)(iVar3 + 0x10),param_2,iVar1);
+  if (key != 0) {
+    v = &o->vec;
+    next = fn_82CEA280(v->h, key, none);
+    idx = fn_82E1BD60(v);
+    e = &o->vec.data[idx];
+    e->ptr = ent;
+    e->next = next;
+    x = fn_82CE5410();
+    fn_82CEA160(v->h, x->f10, key, idx);
   }
-  *param_3 = (unsigned int)param_2;
-  return;
+  *ent = key;
 }
-

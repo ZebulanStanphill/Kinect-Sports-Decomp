@@ -1,15 +1,12 @@
-__int64 fn_82D4F5F8(int param_1,unsigned __int64 param_2)
-
+int fn_82D4F5F8(int kind, int n)
 {
-  __int64 lVar1;
-  
-  if (param_1 == 1) {
-    return param_2 + 2;
-  }
-  lVar1 = (param_2 & 0x7fffffff) * 2;
-  if (param_1 != 2) {
-    return param_2 + lVar1;
-  }
-  return lVar1 + 1;
+    int d;
+    switch (kind) {
+    case 1: return n + 2;
+    }
+    d = n * 2;
+    switch (kind) {
+    case 2: return d + 1;
+    }
+    return n + d;
 }
-

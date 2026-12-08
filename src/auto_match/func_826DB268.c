@@ -1,29 +1,22 @@
-extern unsigned int *auStack_30;
-extern int fn_8267C4C8();
-extern int fn_826DABA8();
-extern int fn_826DABA8();
-extern int fn_826DAEE0();
-extern unsigned int stack0x0000001c;
-extern unsigned int uStack0000001c;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void fn_8267C4C8(void *p);
+extern void fn_8267C4F0(void *p);
+extern void fn_826DABA8(void *hash, int *key);
+extern void fn_826DAEE0(void *hash, void *hash2, void **value);
 
-
-void fn_826DB268(__int64 param_1,unsigned int param_2,unsigned __int64 param_3)
-
+void fn_826DB268(char *self, int key, void *obj)
 {
-  unsigned int uStack0000001c;
-  unsigned int auStack_30;
-
-  uStack0000001c = param_2;
-  RtlEnterCriticalSection(param_1 + 0x14);
-  if ((param_3 & 0xffffffff) == 0) {
-    fn_826DABA8(param_1 + 0x10,&stack0x0000001c);
+  void *cs = self + 0x14;
+  RtlEnterCriticalSection(cs);
+  if (obj != 0) {
+    void *tmp;
+    fn_8267C4C8(obj);
+    tmp = obj;
+    fn_826DAEE0(self + 0x10, self + 0x10, &tmp);
+    fn_8267C4F0(obj);
+  } else {
+    fn_826DABA8(self + 0x10, &key);
   }
-  else {
-    fn_8267C4C8(param_3);
-    auStack_30 = (unsigned int)param_3;
-    fn_826DAEE0(param_1 + 0x10,param_1 + 0x10,&auStack_30);
-    fn_826DABA8(param_3);
-  }
-  RtlLeaveCriticalSection(param_1 + 0x14);
-  return;
+  RtlLeaveCriticalSection(cs);
 }

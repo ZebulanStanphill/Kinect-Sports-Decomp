@@ -1,91 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern int memcmp(const void *left, const void *right, unsigned int size);
 
-extern int fn_82C1E828();
-extern int fn_82C1EAB8();
-extern int fn_82C1EC50();
-extern int fn_82C1EE20();
-extern unsigned int lbl_820ED018;
-extern unsigned int lbl_820ED028;
+typedef struct Source_82C24A70 Source_82C24A70;
 
-int fn_82C24A70(void *param_1)
+struct Source_82C24A70 {
+    void *functions[3];
+    int (*prepare)(Source_82C24A70 *self, unsigned int size); /* 0x0c */
+};
 
+typedef struct Format_82C24A70 {
+    int pad00;
+    unsigned int length; /* 0x04 */
+} Format_82C24A70;
+
+typedef struct Stream_82C24A70 {
+    Source_82C24A70 *source; /* 0x00 */
+    Format_82C24A70 *format; /* 0x04 */
+} Stream_82C24A70;
+
+typedef struct Reader_82C24A70 {
+    char pad00[0x1c];
+    Stream_82C24A70 *stream; /* 0x1c */
+} Reader_82C24A70;
+
+extern char lbl_820ED018[];
+
+extern int fn_82C1EE20(Reader_82C24A70 *self, unsigned char *out, unsigned char **data, unsigned int *count,
+                       int *remaining);
+extern int fn_82C1EC50(Reader_82C24A70 *self, unsigned __int64 *out, unsigned char **data,
+                       unsigned int *count, int *remaining);
+extern int fn_82C1EAB8(Reader_82C24A70 *self, unsigned int *out, unsigned char **data, unsigned int *count,
+                       int *remaining);
+extern int fn_82C1E828(Reader_82C24A70 *self, unsigned char *out, unsigned char **data, unsigned int *count,
+                       int *remaining);
+
+int fn_82C24A70(Reader_82C24A70 *self)
 {
-  byte bVar1;
-  byte bVar2;
-  int *piVar3;
-  int iVar4;
-  byte *pbVar5;
-  dword *pdVar6;
-  char cStack_50;
-  char acStack_4f [3];
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 auStack_40 [2];
-  undefined1 auStack_38 [4];
-  undefined4 uStack_34;
-  byte abStack_30 [24];
-  
-  piVar3 = *(int **)((int)param_1 + 0x1c);
-  uStack_44 = 0;
-  uStack_48 = 0;
-  auStack_40[0] = 0;
-  iVar4 = *piVar3;
-  cStack_50 = '\0';
-  acStack_4f[0] = '\0';
-  uStack_4c = 0x1e;
-  iVar4 = (**(code **)(iVar4 + 0xc))(iVar4,0x1e);
-  if (-1 < iVar4) {
-    iVar4 = fn_82C1EE20(param_1,abStack_30,&uStack_44,&uStack_48,&uStack_4c);
-    if (-1 < iVar4) {
-      iVar4 = fn_82C1EC50(param_1,auStack_38,&uStack_44,&uStack_48,&uStack_4c);
-      if (-1 < iVar4) {
-        iVar4 = fn_82C1EAB8(param_1,auStack_40,&uStack_44,&uStack_48,&uStack_4c);
-        if (-1 < iVar4) {
-          iVar4 = fn_82C1E828(param_1,&cStack_50,&uStack_44,&uStack_48,&uStack_4c);
-          if (-1 < iVar4) {
-            iVar4 = fn_82C1E828(param_1,acStack_4f,&uStack_44,&uStack_48,&uStack_4c);
-            if (-1 < iVar4) {
-              pbVar5 = abStack_30;
-              pdVar6 = &lbl_820ED018;
-              do {
-                bVar1 = *(byte *)pdVar6;
-                bVar2 = *pbVar5;
-                if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-                pdVar6 = (dword *)((int)pdVar6 + 1);
-                pbVar5 = pbVar5 + 1;
-              } while (pdVar6 != (dword *)&lbl_820ED028);
-              if ((((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) && (cStack_50 == '\x01')) &&
-                 (acStack_4f[0] == '\x02')) {
-                *(undefined4 *)(piVar3[1] + 4) = uStack_34;
-              }
-              else {
-                iVar4 = -0x7faffff4;
-              }
-            }
-          }
-        }
-      }
+    Stream_82C24A70 *stream = self->stream;
+    unsigned char *data = 0;
+    unsigned int count = 0;
+    unsigned int flags = 0;
+    Source_82C24A70 *source = stream->source;
+    unsigned char major = 0;
+    unsigned char minor = 0;
+    int remaining = 0x1e;
+    unsigned char id[16];
+    unsigned __int64 length;
+    int hr;
+    int invalid;
+
+    hr = source->prepare(source, 0x1e);
+    if (hr < 0) {
+        return hr;
     }
-  }
-  return iVar4;
+    hr = fn_82C1EE20(self, id, &data, &count, &remaining);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82C1EC50(self, &length, &data, &count, &remaining);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82C1EAB8(self, &flags, &data, &count, &remaining);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82C1E828(self, &major, &data, &count, &remaining);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_82C1E828(self, &minor, &data, &count, &remaining);
+    if (hr < 0) {
+        return hr;
+    }
+    invalid = memcmp(lbl_820ED018, id, 16) != 0 || major != 1 || minor != 2;
+    if (invalid) {
+        hr = 0x8050000C;
+    } else {
+        stream->format->length = (unsigned int)length;
+    }
+    return hr;
 }

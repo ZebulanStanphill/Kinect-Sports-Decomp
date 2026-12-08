@@ -1,85 +1,69 @@
-void fn_82C9CDC8(unsigned char *param_1,unsigned int param_2,int param_3,__int64 param_4)
+#define ABS_VALUE(x) ((x) < 0 ? -(x) : (x))
 
+void fn_82C9CDC8(unsigned char *pixels, int stride, int quant, int count)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  char cVar12;
-  unsigned char *pbVar13;
-  unsigned char *pbVar14;
-  unsigned char *pbVar15;
-  unsigned char *pbVar16;
-  unsigned __int64 uVar17;
-  unsigned char *pbVar18;
-  
-  if (0 < (int)param_4) {
-    pbVar13 = param_1 + -param_2;
-    pbVar18 = param_1 + param_2 * 2;
-    pbVar16 = param_1 + (param_2 & 0x7fffffff) * -2;
-    pbVar15 = param_1 + param_2 * -3;
-    pbVar14 = param_1 + (param_2 & 0x3fffffff) * -4;
-    do {
-      bVar1 = *pbVar13;
-      bVar2 = *param_1;
-      uVar8 = (unsigned __int64)bVar1 - (unsigned __int64)bVar2;
-      iVar5 = (int)uVar8;
-      uVar17 = (__int64)(iVar5 >> 1) + (unsigned __int64)(iVar5 < 0 && (uVar8 & 1) != 0);
-      if (uVar17 != 0) {
-        iVar5 = (int)((((unsigned __int64)*pbVar16 - (unsigned __int64)param_1[param_2]) + 2 & 0xffffffff) << 1) -
-                (iVar5 + (int)((uVar8 & 0xffffffff) << 2));
-        uVar3 = iVar5 >> 3;
-        if ((((__int64)(int)uVar3 ^ uVar17) & 0x80000000) != 0) {
-          uVar4 = iVar5 >> 0x1f;
-          iVar5 = (uVar3 ^ uVar4) - uVar4;
-          if (iVar5 < param_3) {
-            uVar8 = (unsigned __int64)*pbVar16 - (unsigned __int64)*pbVar15;
-            uVar10 = (unsigned __int64)*pbVar18 - (unsigned __int64)param_1[param_2];
-            iVar7 = (int)((((unsigned __int64)*pbVar14 - (unsigned __int64)bVar1) + 2 & 0xffffffff) << 1) +
-                    (int)uVar8 + (int)((uVar8 & 0xffffffff) << 2);
-            iVar6 = (int)((((unsigned __int64)bVar2 - (unsigned __int64)pbVar18[param_2]) + 2 & 0xffffffff) << 1)
-                    + (int)uVar10 + (int)((uVar10 & 0xffffffff) << 2);
-            uVar3 = iVar6 >> 0x1f;
-            uVar4 = iVar7 >> 0x1f;
-            iVar6 = (iVar6 >> 3 ^ uVar3) - uVar3;
-            iVar7 = (iVar7 >> 3 ^ uVar4) - uVar4;
-            if (iVar7 < iVar6) {
-              iVar6 = iVar7;
-            }
-            if (iVar6 < iVar5) {
-              iVar5 = (iVar5 - iVar6) * 5 >> 3;
-              uVar8 = (unsigned __int64)((int)uVar17 >> 0x1f);
-              lVar9 = (uVar17 ^ uVar8) - uVar8;
-              lVar11 = (__int64)iVar5;
-              if ((int)lVar9 <= iVar5) {
-                lVar11 = lVar9;
-              }
-              cVar12 = (char)lVar11;
-              if (bVar1 < bVar2) {
-                cVar12 = -cVar12;
-              }
-              *pbVar13 = bVar1 - cVar12;
-              *param_1 = cVar12 + bVar2;
-            }
-          }
-        }
-      }
-      param_1 = param_1 + 1;
-      pbVar18 = pbVar18 + 1;
-      pbVar13 = pbVar13 + 1;
-      pbVar16 = pbVar16 + 1;
-      pbVar15 = pbVar15 + 1;
-      pbVar14 = pbVar14 + 1;
-      param_4 = param_4 + -1;
-    } while (param_4 != 0);
-  }
-  return;
-}
+    unsigned char *row4;
+    unsigned char *row7;
+    unsigned char *row3;
+    unsigned char *row2;
+    unsigned char *row1;
+    int i;
 
+    if (count <= 0) {
+        return;
+    }
+    row4 = pixels - stride;
+    row7 = pixels + stride * 2;
+    row3 = pixels - stride * 2;
+    row2 = pixels - stride * 3;
+    row1 = pixels - stride * 4;
+    for (i = 0; i < count; i++) {
+        int p4 = *row4;
+        int p5 = *pixels;
+        int diff = p4 - p5;
+        int clip = diff / 2;
+
+        if (clip != 0) {
+            int p3 = *row3;
+            int p6 = pixels[stride];
+            int p2 = *row2;
+            int p1 = *row1;
+            int a0 = ((p3 - p6 + 2) * 2 - diff * 5) >> 3;
+
+            if (((a0 ^ clip) & 0x80000000) != 0) {
+                int absA0 = ABS_VALUE(a0);
+
+                if (absA0 < quant) {
+                    int p7 = *row7;
+                    int p8 = row7[stride];
+                    int a1 = ((p1 - p4 + 2) * 2 + (p3 - p2) * 5) >> 3;
+                    int a2 = ((p5 - p8 + 2) * 2 + (p7 - p6) * 5) >> 3;
+                    int a3;
+
+                    a1 = ABS_VALUE(a1);
+                    a2 = ABS_VALUE(a2);
+                    a3 = a2 < a1 ? a2 : a1;
+                    if (a3 < absA0) {
+                        int delta = (absA0 - a3) * 5 >> 3;
+                        int absClip = ABS_VALUE(clip);
+
+                        if (delta >= absClip) {
+                            delta = absClip;
+                        }
+                        if (p4 < p5) {
+                            delta = -delta;
+                        }
+                        *row4 = (unsigned char)(p4 - delta);
+                        *pixels = (unsigned char)(p5 + delta);
+                    }
+                }
+            }
+        }
+        pixels++;
+        row7++;
+        row4++;
+        row3++;
+        row2++;
+        row1++;
+    }
+}

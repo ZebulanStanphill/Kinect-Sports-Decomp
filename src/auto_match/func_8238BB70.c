@@ -1,38 +1,48 @@
-extern int fn_82372F88();
-extern unsigned int lbl_831D1B44;
+typedef struct Inner_8238BB70 {
+    char pad1c[0x1c];
+    int f1c;
+    char pad20[0x30];
+    int f50;
+} Inner_8238BB70;
+typedef struct Mid_8238BB70 {
+    char pad[0x94];
+    Inner_8238BB70 *f94;
+    char pad98[0x204 - 0x98];
+    int f204;
+    char pad208[0x658 - 0x208];
+    int f658;
+} Mid_8238BB70;
+typedef struct Obj_8238BB70 {
+    int f0;
+    int f4;
+    Mid_8238BB70 *f8;
+    char padc[0xc];
+    float f18;
+    int f1c;
+    int f20;
+} Obj_8238BB70;
+extern int fn_82372F88(Mid_8238BB70 *m);
+extern float lbl_831D1B44;
 
-
-unsigned __int64 fn_8238BB70(int param_1)
-
+int fn_8238BB70(Obj_8238BB70 *p)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  *(unsigned int *)(param_1 + 0x18) = lbl_831D1B44;
-  if (*(int *)(param_1 + 0x20) == 0) {
-    if (*(int *)(iVar1 + 0x204) == 0) {
-      lVar2 = fn_82372F88(iVar1);
-      iVar3 = (int)(lVar2 + 1) - ((int)lVar2 + (unsigned int)(lVar2 + 1 == 0));
-    }
-    else {
-      iVar3 = *(int *)(iVar1 + 0x658);
-    }
-    if (iVar3 == 0) {
-      return 0;
-    }
-  }
-  iVar1 = *(int *)(iVar1 + 0x94);
-  if (iVar1 == 0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = *(int *)(iVar1 + 0x50);
-  }
-  if ((iVar3 != 0) && (*(int *)(iVar1 + 0x1c) != 0)) {
-    return 1;
-  }
-  return 0;
-}
+    Mid_8238BB70 *m;
+    Inner_8238BB70 *in;
+    int v;
 
+    m = p->f8;
+    p->f18 = lbl_831D1B44;
+    if (p->f20 == 0) {
+        if (m->f204 == 0)
+            v = fn_82372F88(m) != -1;
+        else
+            v = m->f658;
+        if (v == 0)
+            return 0;
+    }
+    in = m->f94;
+    v = in ? in->f50 : 0;
+    if (v != 0 && in->f1c != 0)
+        return 1;
+    return 0;
+}

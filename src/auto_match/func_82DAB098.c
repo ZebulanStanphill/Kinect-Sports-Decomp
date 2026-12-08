@@ -1,107 +1,138 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82DAD288();
-extern void fn_82DAEFD0();
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_82DAB098(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Motion_82DAB098 {
+    char pad0[0x60];
+    __vector4 centerOfMass;    /* 0x60 */
+    char pad70[0x60];
+    __vector4 linearVelocity;  /* 0xd0 */
+    __vector4 angularVelocity; /* 0xe0 */
+} Motion_82DAB098;
+
+typedef struct Body_82DAB098 {
+    char pad0[0xe0];
+    Motion_82DAB098 motion;          /* 0xe0 */
+    char pad1d0[0x34];
+    unsigned short contactListeners; /* 0x204 */
+} Body_82DAB098;
+
+typedef struct ContactPoint_82DAB098 {
+    __vector4 position; /* 0x0 */
+    __vector4 normal;   /* 0x10 */
+} ContactPoint_82DAB098;
+
+typedef struct Properties_82DAB098 {
+    int pad0;
+    void *userData; /* 0x4 */
+} Properties_82DAB098;
+
+typedef struct ContactMgr_82DAB098 ContactMgr_82DAB098;
+
+typedef struct ContactMgrVtbl_82DAB098 {
+    void *slots[5];
+    void (*removeContactPoint)(ContactMgr_82DAB098 *self, int id, void *data); /* 0x14 */
+} ContactMgrVtbl_82DAB098;
+
+struct ContactMgr_82DAB098 {
+    ContactMgrVtbl_82DAB098 *vtbl; /* 0x0 */
+    int pad4;
+    int skipKey;                   /* 0x8 */
+    void *world;                   /* 0xc */
+    /* the original also reads the halfword at 0x12 as the event key */
+    union {
+        Body_82DAB098 *bodyA;      /* 0x10 */
+        unsigned short halves[2];
+    } a;
+    Body_82DAB098 *bodyB;          /* 0x14 */
+    unsigned short key;            /* 0x18 */
+};
+
+typedef struct ContactEvent_82DAB098 {
+    void *collidableA;                   /* 0x0 */
+    void *collidableB;                   /* 0x4 */
+    int type;                            /* 0x8 */
+    int padc;
+    ContactPoint_82DAB098 *contactPoint; /* 0x10 */
+    void *input;                         /* 0x14 */
+    int firstCallback;                   /* 0x18 */
+    float projectedVelocity;             /* 0x1c */
+    int status;                          /* 0x20 */
+    ContactMgr_82DAB098 *manager;        /* 0x24 */
+    void *output;                        /* 0x28 */
+    Properties_82DAB098 *properties;     /* 0x2c */
+    unsigned short flags;                /* 0x30 */
+    unsigned short key;                  /* 0x32 */
+} ContactEvent_82DAB098;
+
+extern void fn_82DAEFD0(void *world, ContactEvent_82DAB098 *event);
+extern void fn_82DAD288(Body_82DAB098 *body, ContactEvent_82DAB098 *event);
+
+static __forceinline void SetCross_82DAB098(__vector4 *out, const __vector4 *v1, const __vector4 *v2)
 {
-    __declspec(align(16)) unsigned char stack[224];
-    unsigned int r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr;
+    __vector4 cross0 = __vmulfp(__vpermwi(*v1, 99), __vpermwi(*v2, 135));
+    __vector4 cross1 = __vmulfp(__vpermwi(*v1, 135), __vpermwi(*v2, 99));
+    *out = __vsubfp(cross0, cross1);
+}
 
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r29 = 96;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    v0 = *(const __vector4 *)(r9);
-    r11 = r30 + (224);
-    r10 = r28 + (224);
-    r26 = r9;
-    r27 = r7;
-    r9 = r11 + (224);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (96)));
-    r7 = r10 + (224);
-    v12 = *(const __vector4 *)(((const char *)(r10) + (96)));
-    v11 = __vsubfp(v0, v13);
-    v10 = __vsubfp(v0, v12);
-    r31 = r3;
-    r3 = 208;
-    v9 = *(const __vector4 *)(r9);
-    r25 = 16;
-    v8 = *(const __vector4 *)(r7);
-    v7 = __vpermwi(v9, 135);
-    v6 = __vpermwi(v9, 99);
-    r9 = 1;
-    v4 = __vpermwi(v8, 135);
-    v2 = __vpermwi(v8, 99);
-    v5 = *(const __vector4 *)(((const char *)(r11) + (208)));
-    v3 = *(const __vector4 *)(((const char *)(r10) + (208)));
-    r10 = ((unsigned int)stack) + (80);
-    v1 = *(const __vector4 *)(((const char *)(r26) + (16)));
-    r11 = 0;
-    v31 = __vpermwi(v11, 99);
-    v30 = __vpermwi(v11, 135);
-    v29 = __vpermwi(v10, 99);
-    v28 = __vpermwi(v10, 135);
-    v27 = __vmulfp(v7, v31);
-    v26 = __vmulfp(v6, v30);
-    v25 = __vmulfp(v4, v29);
-    v24 = __vmulfp(v2, v28);
-    v23 = __vsubfp(v26, v27);
-    v22 = __vsubfp(v24, v25);
-    v21 = __vaddfp(v23, v5);
-    v20 = __vaddfp(v22, v3);
-    v19 = __vsubfp(v20, v21);
-    v18 = __vmsum3fp(v19, v1);
-    __stvewx(v18, (void *)(r10), (int)(0));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r5);
-    *(float *)((stack + (124))) = (float)(f0);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r26);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r11);
-    *(unsigned short *)((stack + (144))) = (unsigned short)(r11);
-    if (((r7) != (0))) goto L_82DAB198;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (18))));
-L_82DAB198:
-    *(unsigned short *)((stack + (146))) = (unsigned short)(r11);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    fn_82DAEFD0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (516))));
-    if (((r11) == (0))) goto L_82DAB1C0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r30;
-    fn_82DAD288(r3, r4);
-L_82DAB1C0:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (516))));
-    if (((r11) == (0))) goto L_82DAB1D8;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r28;
-    fn_82DAD288(r3, r4);
-L_82DAB1D8:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    if (((r11) != (1))) goto L_82DAB20C;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = -1;
-    return v1;
-L_82DAB20C:
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (146))));
-    r3 = 0;
-    *(unsigned short *)(((char *)(r31) + (24))) = (unsigned short)(r11);
-    return v1;
+static __forceinline void GetPointVelocity_82DAB098(const Motion_82DAB098 *motion, const __vector4 *p,
+                                                    __vector4 *out)
+{
+    __vector4 relative;
+
+    relative = __vsubfp(*p, motion->centerOfMass);
+    SetCross_82DAB098(out, &motion->angularVelocity, &relative);
+    *out = __vaddfp(*out, motion->linearVelocity);
+}
+
+int fn_82DAB098(ContactMgr_82DAB098 *self, void *collidableA, void *collidableB, void *output,
+                Properties_82DAB098 *properties, void *input, ContactPoint_82DAB098 *contactPoint)
+{
+    Body_82DAB098 *bodyA = self->a.bodyA;
+    Body_82DAB098 *bodyB = self->bodyB;
+    ContactEvent_82DAB098 event;
+    float velocity;
+    __vector4 velocityA;
+    __vector4 velocityB;
+
+    GetPointVelocity_82DAB098(&bodyA->motion, &contactPoint->position, &velocityA);
+    GetPointVelocity_82DAB098(&bodyB->motion, &contactPoint->position, &velocityB);
+    __stvewx(__vmsum3fp(__vsubfp(velocityB, velocityA), contactPoint->normal), &velocity, 0);
+    event.collidableA = collidableA;
+    event.collidableB = collidableB;
+    event.type = 1;
+    event.contactPoint = contactPoint;
+    event.input = input;
+    event.firstCallback = 0;
+    event.projectedVelocity = velocity;
+    event.manager = self;
+    event.output = output;
+    event.properties = properties;
+    event.status = 0;
+    event.flags = 0;
+    if (self->skipKey == 0) {
+        event.key = self->a.halves[1];
+    } else {
+        event.key = 0;
+    }
+    fn_82DAEFD0(self->world, &event);
+    if (bodyA->contactListeners != 0) {
+        fn_82DAD288(bodyA, &event);
+    }
+    if (bodyB->contactListeners != 0) {
+        fn_82DAD288(bodyB, &event);
+    }
+    if (event.status == 1) {
+        self->vtbl->removeContactPoint(self, 0, properties->userData);
+        return -1;
+    }
+    self->key = event.key;
+    return 0;
 }

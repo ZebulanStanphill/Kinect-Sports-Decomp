@@ -1,82 +1,93 @@
-extern unsigned int *auStack_6c;
-extern unsigned int uStack_70;
+typedef struct CriticalSection_82A37FF0 {
+    unsigned int data[7];
+} CriticalSection_82A37FF0;
 
+typedef struct Entry_82A37FF0 {
+    void *handle;                   /* 0x0 */
+    unsigned int key;               /* 0x4 */
+    unsigned int probes;            /* 0x8 */
+    char pad0c[0x4];
+    unsigned int id;                /* 0x10 */
+    void *event;                    /* 0x14 */
+    unsigned int arg0;              /* 0x18 */
+    unsigned int arg1;              /* 0x1c */
+    unsigned int arg2;              /* 0x20 */
+    unsigned int arg3;              /* 0x24 */
+    unsigned int arg4;              /* 0x28 */
+    char pad2c[0x4];
+    unsigned __int64 time;          /* 0x30 */
+    CriticalSection_82A37FF0 lock;  /* 0x38 */
+    int refs;                       /* 0x54 */
+} Entry_82A37FF0;
 
-__int64 fn_82A37FF0(int param_1,int *param_2,unsigned int param_3,unsigned int param_4,
-                      unsigned int param_5,unsigned int param_6,unsigned int param_7,unsigned int param_8)
+typedef struct Table_82A37FF0 {
+    unsigned int unk0;              /* 0x0 */
+    Entry_82A37FF0 *entries;        /* 0x4 */
+    unsigned int capacity;          /* 0x8 */
+    unsigned int count;             /* 0xc */
+    unsigned int nextId;            /* 0x10 */
+    CriticalSection_82A37FF0 lock;  /* 0x14 */
+} Table_82A37FF0;
 
+extern int NtCreateEvent(void **handle, void *attributes, int type, unsigned char state);
+extern int NtClose(void *handle);
+extern void RtlEnterCriticalSection(CriticalSection_82A37FF0 *cs);
+extern void RtlLeaveCriticalSection(CriticalSection_82A37FF0 *cs);
+extern void RtlInitializeCriticalSection(CriticalSection_82A37FF0 *cs);
+
+int fn_82A37FF0(Table_82A37FF0 *table, Entry_82A37FF0 **out, unsigned int key, unsigned int arg0,
+                unsigned int arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4)
 {
-  unsigned int uVar1;
-  int iVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int iVar7;
-  __int64 lVar8;
-  unsigned int uStack_70;
-  unsigned int auStack_6c [27];
-  
-  lVar3 = NtCreateEvent(&uStack_70,0,0,1);
-  if (-1 < (int)lVar3) {
-    lVar3 = NtCreateEvent(auStack_6c,0,1,0);
-    if (lVar3 < 0) {
-      NtClose(uStack_70);
-    }
-    else {
-      RtlEnterCriticalSection(param_1 + 0x14);
-      uVar1 = *(unsigned int *)(param_1 + 8);
-      uVar5 = (unsigned __int64)uVar1;
-      if (*(unsigned int *)(param_1 + 0xc) == uVar5) {
-        NtClose(uStack_70);
-        NtClose(auStack_6c[0]);
-        iVar7 = 0;
-        lVar3 = -0x3ffffee1;
-      }
-      else {
-        iVar2 = *(int *)(param_1 + 4);
-        iVar6 = 0;
-        trapWord(6,uVar5,0);
-        uVar4 = ((unsigned __int64)uStack_70 & 0x7ffffff) / 0xc;
-        lVar3 = uVar4 - (__int64)(int)(uVar4 / uVar5) * (__int64)(int)uVar1;
-        lVar8 = lVar3 * 0x58;
-        iVar7 = *(int *)(iVar2 + (int)lVar8);
-        while (iVar7 != -1) {
-          iVar6 = iVar6 + 1;
-          trapWord(6,uVar5,0);
-          lVar3 = (lVar3 + 1U) -
-                  (__int64)(int)((lVar3 + 1U & 0xffffffff) / (unsigned __int64)uVar1) *
-                  (__int64)(int)uVar1;
-          lVar8 = lVar3 * 0x58;
-          iVar7 = *(int *)(iVar2 + (int)lVar8);
-        }
-        iVar7 = (int)lVar8;
-        *(unsigned int *)(iVar2 + iVar7) = uStack_70;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 4) = param_3;
-        *(int *)(*(int *)(param_1 + 4) + iVar7 + 8) = iVar6;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x10) = *(unsigned int *)(param_1 + 0x10);
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x14) = auStack_6c[0];
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x18) = param_4;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x1c) = param_5;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x20) = param_6;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x24) = param_7;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x28) = param_8;
-        *(unsigned __int64 *)(*(int *)(param_1 + 4) + iVar7 + 0x30) = 0;
-        *(unsigned int *)(*(int *)(param_1 + 4) + iVar7 + 0x54) = 1;
-        RtlInitializeCriticalSection((unsigned __int64)*(unsigned int *)(param_1 + 4) + lVar8 + 0x38);
-        lVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x10) + 1;
-        *(int *)(param_1 + 0x10) = (int)lVar3;
-        if (lVar3 == 0) {
-          *(unsigned int *)(param_1 + 0x10) = 1;
-        }
-        lVar3 = 0;
-        iVar7 = *(int *)(param_1 + 4) + iVar7;
-        *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;
-      }
-      *param_2 = iVar7;
-      RtlLeaveCriticalSection(param_1 + 0x14);
-    }
-  }
-  return lVar3;
-}
+    void *handle;
+    void *event;
+    int status;
+    unsigned int index;
+    unsigned int probes;
+    Entry_82A37FF0 *entry;
 
+    status = NtCreateEvent(&handle, 0, 0, 1);
+    if (status < 0) {
+        return status;
+    }
+    status = NtCreateEvent(&event, 0, 1, 0);
+    if (status < 0) {
+        NtClose(handle);
+        return status;
+    }
+    RtlEnterCriticalSection(&table->lock);
+    if (table->count == table->capacity) {
+        NtClose(handle);
+        NtClose(event);
+        status = 0xc000011f;
+        entry = 0;
+    } else {
+        probes = 0;
+        index = ((unsigned int)handle & 0x7ffffff) / 12 % table->capacity;
+        while ((int)table->entries[index].handle != -1) {
+            index = (index + 1) % table->capacity;
+            probes++;
+        }
+        table->entries[index].handle = handle;
+        table->entries[index].key = key;
+        table->entries[index].probes = probes;
+        table->entries[index].id = table->nextId;
+        table->entries[index].event = event;
+        table->entries[index].arg0 = arg0;
+        table->entries[index].arg1 = arg1;
+        table->entries[index].arg2 = arg2;
+        table->entries[index].arg3 = arg3;
+        table->entries[index].arg4 = arg4;
+        table->entries[index].time = 0;
+        table->entries[index].refs = 1;
+        RtlInitializeCriticalSection(&table->entries[index].lock);
+        if (++table->nextId == 0) {
+            table->nextId = 1;
+        }
+        table->count++;
+        status = 0;
+        entry = &table->entries[index];
+    }
+    *out = entry;
+    RtlLeaveCriticalSection(&table->lock);
+    return status;
+}

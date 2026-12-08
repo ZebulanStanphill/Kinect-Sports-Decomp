@@ -1,43 +1,33 @@
-extern int fn_826944C8();
-extern int fn_82694548();
-extern int fn_82694D70();
-extern unsigned int lbl_83156338;
+typedef unsigned int size_t;
+size_t strlen(const char *s);
 
+typedef struct Obj_82712288 {
+    int a;
+    int b;
+    unsigned int ref;
+} Obj_82712288;
 
-void fn_82712288(int param_1)
+extern char *lbl_83156338[];
 
+extern Obj_82712288 *fn_82694548(void *table, const char *name, unsigned __int64 len, int flags);
+extern void fn_82694D70(void);
+extern void fn_826944C8(Obj_82712288 *o);
+
+void fn_82712288(Obj_82712288 **self)
 {
-  char cVar1;
-  char *pcVar2;
-  int iVar3;
-  char *pcVar5;
-  __int64 lVar4;
-  __int64 lVar6;
-  unsigned char **ppuVar7;
-  
-  ppuVar7 = &lbl_83156338;
-  lVar6 = 0x93;
-  do {
-    pcVar2 = *ppuVar7;
-    pcVar5 = pcVar2;
-    do {
-      cVar1 = *pcVar5;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 != '\0');
-    iVar3 = fn_82694548(param_1 + 0x24c,pcVar2,pcVar5 + (-1 - (int)pcVar2),0xffffffff80000000)
-    ;
-    *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + 1;
-    *(int *)(param_1 + 0x7cea9cc8 + (int)ppuVar7) = iVar3;
-    *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + 1;
-    fn_82694D70();
-    lVar4 = (unsigned __int64)*(unsigned int *)(iVar3 + 8) - 1;
-    *(int *)(iVar3 + 8) = (int)lVar4;
-    if (lVar4 == 0) {
-      fn_826944C8(iVar3);
-    }
-    lVar6 = lVar6 + -1;
-    ppuVar7 = ppuVar7 + 1;
-  } while (lVar6 != 0);
-  return;
-}
+    char **p;
+    int i;
 
+    p = lbl_83156338;
+    for (i = 0; i < 0x93; i++, p++) {
+        const char *s = *p;
+        Obj_82712288 *o = fn_82694548((char *)self + 0x24c, s, strlen(s), (int)0x80000000);
+        o->ref++;
+        self[i] = o;
+        o->ref++;
+        fn_82694D70();
+        if (--o->ref == 0) {
+            fn_826944C8(o);
+        }
+    }
+}

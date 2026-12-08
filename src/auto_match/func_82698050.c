@@ -1,65 +1,110 @@
-#define CONCAT17(h,l) ((unsigned __int64)((((unsigned char)(h)) << 56) | ((unsigned __int64)(l))))
-extern int fn_82681838();
-extern int fn_82681898();
-extern int fn_826944C8();
-extern int fn_826959C8();
-extern int fn_82695FA0();
-extern int fn_82696D38();
-extern int fn_82697248();
-extern int fn_826972E0();
-extern int fn_82697820();
-extern int fn_82697918();
-extern int fn_826979D0();
-extern unsigned int iStack_68;
+typedef struct Value_82698050 {
+    unsigned char type;
+    unsigned char pad1[7];
+    int i;
+    int padC;
+} Value_82698050;
 
+typedef struct RefObj_82698050 {
+    int pad0;
+    int pad4;
+    int refCount;
+} RefObj_82698050;
 
-void fn_82698050(unsigned __int64 param_1,int param_2,int param_3)
+typedef struct Ref_82698050 {
+    RefObj_82698050 *p;
+} Ref_82698050;
 
+typedef struct Ctx_82698050 {
+    char pad[0x7c];
+    unsigned char kind;
+} Ctx_82698050;
+
+extern Value_82698050 *fn_826979D0(Value_82698050 *out, void *dst, Ctx_82698050 *ctx, int flag);
+extern void fn_82695FA0(Value_82698050 *self, Value_82698050 *src);
+extern void fn_826959C8(Value_82698050 *self);
+extern void fn_82697820(Value_82698050 *self, Ctx_82698050 *ctx, unsigned char kind);
+extern Ref_82698050 *fn_82697248(Ref_82698050 *out, Value_82698050 *value, Ctx_82698050 *ctx, unsigned char kind);
+extern void fn_82697918(Value_82698050 *self, Ctx_82698050 *ctx, Ref_82698050 *ref);
+extern void fn_826944C8(RefObj_82698050 *obj);
+extern Ref_82698050 *fn_82696D38(Ref_82698050 *out, Value_82698050 *self, Ctx_82698050 *ctx, int index, int flag);
+extern void fn_82681838(void *dst, Ref_82698050 *ref);
+extern double fn_826972E0(Value_82698050 *self, Ctx_82698050 *ctx);
+extern void fn_82681898(void *dst, double value);
+
+static __forceinline void Release_82698050(RefObj_82698050 *obj)
 {
-  unsigned char uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  double dVar4;
-  __int64 lStack_70;
-  int iStack_68;
-  int aiStack_60 [4];
-  unsigned char abStack_50 [16];
-  unsigned char abStack_40 [64];
-  
-  abStack_50[0] = 0;
-  uVar2 = fn_826979D0(abStack_40,param_1,param_2,0);
-  fn_82695FA0(abStack_50,uVar2);
-  if (abStack_40[0] >= 5) {
-    fn_826959C8(abStack_40);
-  }
-  if (abStack_50[0] == 5) {
-    uVar1 = *(unsigned char *)(param_2 + 0x7c);
-    fn_82697820(abStack_50,param_2,uVar1);
-    lStack_70 = CONCAT17(4,(((unsigned __int64)(lStack_70) >> 8) & 0xFFFFFFFFFFFFFF));
-    iStack_68 = param_3;
-    uVar2 = fn_82697248(aiStack_60,&lStack_70,param_2,uVar1);
-    fn_82697918(abStack_50,param_2,uVar2);
-    lVar3 = (unsigned __int64)*(unsigned int *)(aiStack_60[0] + 8) - 1;
-    *(int *)(aiStack_60[0] + 8) = (int)lVar3;
-    if (lVar3 == 0) {
-      fn_826944C8(aiStack_60[0]);
+    if (--obj->refCount == 0) {
+        fn_826944C8(obj);
     }
-    fn_82696D38(&lStack_70,abStack_50,param_2,0xffffffffffffffff,0);
-    fn_82681838(param_1,&lStack_70);
-    lVar3 = (unsigned __int64)*(unsigned int *)((((unsigned __int64)(lStack_70) >> 0) & 0xFFFFFFFF) + 8) - 1;
-    *(int *)((((unsigned __int64)(lStack_70) >> 0) & 0xFFFFFFFF) + 8) = (int)lVar3;
-    if (lVar3 == 0) {
-      fn_826944C8();
-    }
-  }
-  else {
-    dVar4 = (double)fn_826972E0(abStack_50,param_2);
-    lStack_70 = (__int64)param_3;
-    fn_82681898(dVar4 + (double)lStack_70,param_1);
-  }
-  if (abStack_50[0] >= 5) {
-    fn_826959C8(abStack_50);
-  }
-  return;
 }
 
+static __forceinline void Release2_82698050(RefObj_82698050 *obj)
+{
+    RefObj_82698050 *p = obj;
+    if (--p->refCount == 0) {
+        fn_826944C8(p);
+    }
+}
+
+static __forceinline void ReleaseRef_82698050(Ref_82698050 *r)
+{
+    if (--r->p->refCount == 0) {
+        fn_826944C8(r->p);
+    }
+}
+
+static __forceinline void ReleaseRef2_82698050(Ref_82698050 *r)
+{
+    RefObj_82698050 *p = r->p;
+    if (--p->refCount == 0) {
+        fn_826944C8(p);
+    }
+}
+
+static __forceinline void Destroy_82698050(Value_82698050 *v)
+{
+    if (v->type >= 5) {
+        fn_826959C8(v);
+    }
+}
+
+void fn_82698050(void *dst, Ctx_82698050 *ctx, int n)
+{
+    Value_82698050 value;
+    Value_82698050 tmp;
+    Ref_82698050 ref;
+
+    value.type = 0;
+    fn_82695FA0(&value, fn_826979D0(&tmp, dst, ctx, 0));
+    if (tmp.type >= 5) {
+        fn_826959C8(&tmp);
+    }
+    if (value.type == 5) {
+        unsigned char kind = ctx->kind;
+
+        fn_82697820(&value, ctx, kind);
+        {
+            Value_82698050 arg;
+
+            arg.type = 4;
+            arg.i = n;
+            fn_82697918(&value, ctx, fn_82697248(&ref, &arg, ctx, kind));
+            Release_82698050(ref.p);
+        }
+        {
+            Ref_82698050 result;
+
+            fn_82696D38(&result, &value, ctx, -1, 0);
+            fn_82681838(dst, &result);
+            if (--result.p->refCount == 0) {
+                fn_826944C8(result.p);
+            }
+        }
+    } else {
+        fn_82681898(dst, fn_826972E0(&value, ctx) + n);
+    }
+    if (value.type >= 5) {
+        fn_826959C8(&value);
+    }
+}

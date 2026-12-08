@@ -1,99 +1,115 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Clock_824BE400 {
+    int frames;  /* 0x00 */
+    int updates; /* 0x04 */
+    float time;  /* 0x08 */
+} Clock_824BE400;
 
-extern unsigned int DAT_8326b908;
-extern int fn_8225F160();
-extern void fn_8248C3D8();
-extern int fn_824BF608();
+typedef struct Entry_824BE400 {
+    int id;          /* 0x00 */
+    float expiry;    /* 0x04 */
+    char pad8[0x18];
+    unsigned int player; /* 0x20 */
+    float created;   /* 0x24 */
+} Entry_824BE400;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct EntryList_824BE400 {
+    Entry_824BE400 *first; /* 0x00 */
+    Entry_824BE400 *last;  /* 0x04 */
+} EntryList_824BE400;
 
-undefined8 fn_824BE400(double param_1,int *param_2)
+typedef struct Session_824BE400 {
+    char pad0[0x68];
+    unsigned int players; /* 0x68 */
+} Session_824BE400;
 
+typedef struct Tracker_824BE400 {
+    void *owner;             /* 0x000 */
+    char pad4[0x20];
+    EntryList_824BE400 entries; /* 0x024 */
+    char pad2c[0xac - 0x2c];
+    unsigned int capacity;   /* 0x0ac */
+    char padb0[0x50c - 0xb0];
+    unsigned int player;     /* 0x50c */
+    char pad510[0x544 - 0x510];
+    int fixedPlayers;        /* 0x544 */
+} Tracker_824BE400;
+
+extern Clock_824BE400 lbl_8326B900;
+extern const float lbl_821CA45C[2];
+extern Session_824BE400 *fn_8225F160(void);
+extern void fn_8248C3D8(void *owner, int id);
+extern Entry_824BE400 **fn_824BF608(Entry_824BE400 **result, EntryList_824BE400 *list,
+                                    Entry_824BE400 *where);
+
+static __forceinline void Remove(Tracker_824BE400 *self, Entry_824BE400 *entry)
 {
-  int iVar1;
-  ulonglong uVar2;
-  uint uVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int *piVar7;
-  undefined1 auStack_30 [16];
-  
-  if (param_2[0x151] == 0) {
-    iVar1 = fn_8225F160();
-    uVar3 = *(uint *)(iVar1 + 0x68);
-  }
-  else {
-    uVar3 = 3;
-  }
-  iVar1 = param_2[0x143];
-  if (uVar3 < iVar1 + 1U) {
-    return 0;
-  }
-  piVar6 = param_2 + 9;
-  piVar5 = (int *)param_2[10];
-  piVar4 = (int *)param_2[9];
-  piVar7 = piVar4;
-  if (piVar4 != piVar5) {
-    do {
-      if (((float)piVar7[9] < (float)piVar4[9]) && (piVar4[8] == iVar1)) {
-        piVar7 = piVar4;
-      }
-      piVar4 = piVar4 + 10;
-    } while (piVar4 != piVar5);
-    if ((piVar7 != piVar5) && (DAT_8326b908 - 1.0 <= (float)piVar7[9])) {
-      if (param_1 < (double)(float)piVar7[1]) {
+    Entry_824BE400 *result;
+
+    fn_8248C3D8(self->owner, entry->id);
+    fn_824BF608(&result, &self->entries, entry);
+}
+
+static __forceinline unsigned int CountPlayer(Entry_824BE400 *first, Entry_824BE400 *last, unsigned int player)
+{
+    unsigned int count = 0;
+
+    for (; first != last; first++) {
+        if (first->player == player) {
+            count++;
+        }
+    }
+    return count;
+}
+
+int fn_824BE400(Tracker_824BE400 *self, float now)
+{
+    unsigned int players;
+    unsigned int player;
+    unsigned int limit;
+    unsigned int count;
+    Entry_824BE400 *it;
+    Entry_824BE400 *best;
+
+    if (self->fixedPlayers != 0) {
+        players = 3;
+    } else {
+        players = fn_8225F160()->players;
+    }
+    player = self->player;
+    if (player + 1 > players) {
         return 0;
-      }
-      goto LAB_824be4cc;
     }
-  }
-  uVar2 = 0;
-  piVar4 = (int *)param_2[10];
-  for (piVar5 = (int *)*piVar6; piVar5 != piVar4; piVar5 = piVar5 + 10) {
-    if (piVar5[8] == iVar1) {
-      uVar2 = uVar2 + 1;
+    limit = self->capacity / players;
+    it = self->entries.first;
+    best = it;
+    for (; it != self->entries.last; it++) {
+        if (it->created > best->created && it->player == player) {
+            best = it;
+        }
     }
-  }
-  if ((ulonglong)(uint)param_2[0x2b] / (ulonglong)uVar3 == 0) {
-    return 0;
-  }
-  if ((uVar2 & 0xffffffff) < (ulonglong)(uint)param_2[0x2b] / (ulonglong)uVar3) {
-    return 1;
-  }
-  piVar7 = (int *)param_2[10];
-  for (piVar5 = (int *)*piVar6; piVar5 != (int *)param_2[10]; piVar5 = piVar5 + 10) {
-    if ((iVar1 == piVar5[8]) && ((piVar7 == piVar4 || ((float)piVar5[1] < (float)piVar7[1])))) {
-      piVar7 = piVar5;
+    if (best != self->entries.last && !(lbl_8326B900.time - lbl_821CA45C[1] > best->created)) {
+        if (best->expiry > now) {
+            return 0;
+        }
+        Remove(self, best);
+        return 1;
     }
-  }
-  if (piVar7 == piVar4) {
+    count = CountPlayer(self->entries.first, self->entries.last, player);
+    if (limit == 0) {
+        return 0;
+    }
+    if (count < limit) {
+        return 1;
+    }
+    best = self->entries.last;
+    for (it = self->entries.first; it != self->entries.last; it++) {
+        if (player == it->player && (best == self->entries.last || it->expiry < best->expiry)) {
+            best = it;
+        }
+    }
+    if (best != self->entries.last && best->expiry < now) {
+        Remove(self, best);
+        return 1;
+    }
     return 0;
-  }
-  if (param_1 <= (double)(float)piVar7[1]) {
-    return 0;
-  }
-LAB_824be4cc:
-  fn_8248C3D8(*param_2,*piVar7);
-  fn_824BF608(auStack_30,piVar6,piVar7);
-  return 1;
 }

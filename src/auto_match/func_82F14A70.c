@@ -1,64 +1,72 @@
-extern unsigned int *auStack_3c;
-extern int fn_82F147C8();
-extern unsigned int iStack_40;
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int uStack_50;
+typedef struct {
+    int x : 16;
+    int y : 12;
+    unsigned int b3 : 1;
+    unsigned int b2 : 1;
+    unsigned int b1 : 1;
+    unsigned int b0 : 1;
+} Mv_82F14A70;
 
+typedef struct {
+    unsigned int code : 8;
+    unsigned int shift : 6;
+    unsigned int bits : 17;
+    unsigned int last : 1;
+} Out_82F14A70;
 
-unsigned __int64 fn_82F14A70(int param_1,unsigned int *param_2)
+typedef struct {
+    char pad0[0x24];
+    int range;
+    char pad28[0x58 - 0x28];
+    Out_82F14A70 *out;
+} State_82F14A70;
 
+typedef struct {
+    char pad0[8];
+    int mode;
+    char pad0c[0x30 - 0xc];
+    int *hist;
+    int count;
+    char pad38[0x48 - 0x38];
+    State_82F14A70 *state;
+} Enc_82F14A70;
+
+extern void fn_82F147C8(int v, int *index, int *bits, int *len);
+
+int fn_82F14A70(Enc_82F14A70 *e, Mv_82F14A70 *mv)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uStack_50;
-  int iStack_4c;
-  int iStack_48;
-  int iStack_44;
-  int iStack_40;
-  unsigned int auStack_3c;
-  
-  uVar1 = *param_2;
-  puVar2 = *(unsigned int **)(*(int *)(param_1 + 0x48) + 0x58);
-  if ((uVar1 & 4) == 0) {
-    uVar3 = *(unsigned int *)(*(int *)(param_1 + 0x48) + 0x24);
-    iVar6 = (0x80 >> uVar3) + 0x1e;
-    iVar4 = (int)uVar1 >> 0x10;
-    if ((((iVar4 <= iVar6) && (-iVar6 <= iVar4)) &&
-        (iVar5 = (int)(uVar1 << 0x10) >> 0x14, iVar5 <= iVar6)) && (-iVar6 <= iVar5)) {
-      fn_82F147C8(iVar4,&iStack_48,&iStack_44,&iStack_40);
-      fn_82F147C8(iVar5,&iStack_4c,&auStack_3c,&uStack_50);
-      iStack_48 = iStack_4c * 6 + iStack_48;
-      if (uVar3 != 0) {
-        uStack_50 = uStack_50 - (iStack_4c == 5);
-      }
-      *puVar2 = (uStack_50 + iStack_40 & 0x3f) << 0x12 |
-                ((iStack_44 << uStack_50 | auStack_3c) & 0x1ffff) << 1 |
-                *puVar2 & 0xff000001;
-      goto LAB_82f14b8c;
+    State_82F14A70 *st = e->state;
+    Out_82F14A70 *out = st->out;
+    int code;
+    if (mv->b2) {
+        code = 0x24;
+        out->bits = 0;
+    } else {
+        int range = st->range;
+        int limit = (0x80 >> range) + 0x1e;
+        int x = mv->x;
+        int y;
+        if (x > limit || x < -limit || (y = mv->y) > limit || y < -limit) {
+            code = 0x23;
+            out->bits = 0;
+        } else {
+            int xi, xb, xl, yi, yb, yl, shift;
+            fn_82F147C8(x, &xi, &xb, &xl);
+            fn_82F147C8(y, &yi, &yb, &yl);
+            code = yi * 6 + xi;
+            shift = range != 0 ? yl - (yi == 5) : yl;
+            out->bits = (xb << shift) | yb;
+            out->shift = shift + xl;
+        }
     }
-    iStack_48 = 0x23;
-  }
-  else {
-    iStack_48 = 0x24;
-  }
-  *puVar2 = *puVar2 & 0xfffc0001;
-LAB_82f14b8c:
-  if (*(int *)(param_1 + 8) == 8) {
-    if ((*param_2 & 8) != 0) {
-      iStack_48 = iStack_48 + 0x25;
+    if (e->mode == 8) {
+        if (mv->b3) {
+            code += 0x25;
+        }
+        code--;
     }
-    iStack_48 = iStack_48 + -1;
-  }
-  *(char *)puVar2 = (char)iStack_48;
-  *(int *)(iStack_48 * 4 + *(int *)(param_1 + 0x30)) =
-       *(int *)(iStack_48 * 4 + *(int *)(param_1 + 0x30)) + 1;
-  *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;
-  return 0;
+    out->code = code;
+    e->hist[code]++;
+    e->count++;
+    return 0;
 }
-

@@ -1,112 +1,120 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Object_826AFB60 Object_826AFB60;
+typedef struct Env_826AFB60 Env_826AFB60;
 
-extern void fn_826944C8();
-extern int fn_826957D0();
-extern void fn_82696330();
-extern int fn_82696AD0();
-extern int fn_82696D38();
-extern void fn_826A90C0();
-extern int fn_826AEA50();
-extern int fn_82F66368();
+typedef struct StringNode_826AFB60 {
+    const char *text; /* 0x00 */
+    int reserved04;
+    int refCount; /* 0x08 */
+    int reserved0c;
+    unsigned int length; /* 0x10 */
+} StringNode_826AFB60;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Value_826AFB60 {
+    unsigned char type; /* 0x00 */
+    char reserved01[0xf];
+} Value_826AFB60;
 
-void fn_826AFB60(int param_1)
+typedef struct Context_826AFB60 {
+    char reserved00[0x154];
+} Context_826AFB60;
 
+struct Env_826AFB60 {
+    char reserved00[8];
+    Value_826AFB60 *stackTop;  /* 0x08 */
+    Value_826AFB60 *stackBase; /* 0x0c */
+    char reserved10[0xc];
+    int stackPages; /* 0x1c */
+    char reserved20[0x58];
+    Context_826AFB60 *context; /* 0x78 */
+};
+
+typedef struct ObjectVtbl_826AFB60 {
+    void *slots00[0xb];
+    unsigned char (*GetMember)(Object_826AFB60 *self, Context_826AFB60 **context, void *name,
+                               Value_826AFB60 *out); /* 0x2c */
+} ObjectVtbl_826AFB60;
+
+struct Object_826AFB60 {
+    ObjectVtbl_826AFB60 *vt;
+};
+
+typedef struct Call_826AFB60 {
+    char reserved00[0x18];
+    Env_826AFB60 *env; /* 0x18 */
+} Call_826AFB60;
+
+extern Value_826AFB60 *fn_826957D0(Call_826AFB60 *call, unsigned int back);
+extern Object_826AFB60 *fn_82696AD0(Value_826AFB60 *value, Env_826AFB60 *env);
+extern void fn_826AEA50(Value_826AFB60 *function, Value_826AFB60 *result, Object_826AFB60 *self,
+                        Env_826AFB60 *env, int argCount, int firstArg, int flags);
+extern void fn_82696D38(StringNode_826AFB60 **out, Value_826AFB60 *value, Env_826AFB60 *env, int precision,
+                        int flags);
+extern void fn_826A90C0(Call_826AFB60 *call, const char *format, ...);
+extern void fn_826944C8(StringNode_826AFB60 *node);
+extern void fn_82696330(Value_826AFB60 *value);
+extern int fn_82F66368(char *dst, unsigned int size, const char *src, unsigned int count);
+
+static __forceinline unsigned char IsFunction(const Value_826AFB60 *value)
 {
-  undefined4 uVar1;
-  int iVar2;
-  bool bVar3;
-  int uVar4;
-  int *piVar5;
-  char cVar6;
-  char *pcVar7;
-  uint uVar8;
-  undefined4 *puStack_820;
-  undefined4 *apuStack_81c [3];
-  char acStack_810 [16];
-  undefined1 auStack_800 [16];
-  char acStack_7f0 [2000];
-  
-  uVar1 = *(undefined4 *)(param_1 + 0x18);
-  uVar4 = fn_826957D0(param_1,0);
-  piVar5 = (int *)fn_82696AD0(uVar4,uVar1);
-  if (piVar5 != (int *)0x0) {
-    acStack_810[0] = '\0';
-    cVar6 = (**(code **)(*piVar5 + 0x2c))
-                      (piVar5,*(int *)(param_1 + 0x18) + 0x78,
-                       (ulonglong)*(uint *)(*(int *)(param_1 + 0x18) + 0x78) + 0x154,acStack_810);
-    if (cVar6 != '\0') {
-      if ((acStack_810[0] == '\b') || (bVar3 = false, acStack_810[0] == '\v')) {
-        bVar3 = true;
-      }
-      if (bVar3) {
-        iVar2 = *(int *)(param_1 + 0x18);
-        auStack_800[0] = 0;
-        fn_826AEA50(acStack_810,auStack_800,piVar5,iVar2,0,
-                    (longlong)(*(int *)(iVar2 + 8) - *(int *)(iVar2 + 0xc) >> 4) +
-                    ((ulonglong)*(uint *)(iVar2 + 0x1c) & 0x7ffffff) * 0x20 + -0x1f,0);
-        fn_82696D38(apuStack_81c,auStack_800,*(undefined4 *)(param_1 + 0x18),0xffffffffffffffff,0);
-        fn_826A90C0(param_1,0xffffffff821cc884,*apuStack_81c[0]);
-        uVar8 = apuStack_81c[0][2];
-        apuStack_81c[0][2] = (int)((ulonglong)uVar8 - 1);
-        if ((ulonglong)uVar8 - 1 == 0) {
-          fn_826944C8((int)apuStack_81c[0]);
+    return value->type == 8 || value->type == 0xb;
+}
+
+static __forceinline int StackTop(const Env_826AFB60 *env)
+{
+    return (env->stackTop - env->stackBase) + env->stackPages * 32 - 31;
+}
+
+static __forceinline void Release(StringNode_826AFB60 *node)
+{
+    if (--node->refCount == 0)
+        fn_826944C8(node);
+}
+
+void fn_826AFB60(Call_826AFB60 *call)
+{
+    StringNode_826AFB60 *text;
+    StringNode_826AFB60 *converted;
+    Value_826AFB60 method;
+    Value_826AFB60 result;
+    char buffer[2000];
+    Object_826AFB60 *object;
+    unsigned int length;
+    char *p;
+    Env_826AFB60 *env;
+    Value_826AFB60 *top;
+
+    object = fn_82696AD0(fn_826957D0(call, 0), call->env);
+    if (object != 0) {
+        method.type = 0;
+        if (object->vt->GetMember(object, &call->env->context, call->env->context + 1, &method)) {
+            if (IsFunction(&method)) {
+                result.type = 0;
+                fn_826AEA50(&method, &result, object, call->env, 0, StackTop(call->env), 0);
+                fn_82696D38(&converted, &result, call->env, -1, 0);
+                fn_826A90C0(call, "%s\n", converted->text);
+                Release(converted);
+                fn_82696330(&result);
+                fn_82696330(&method);
+                return;
+            }
         }
-        fn_82696330(auStack_800);
-        fn_82696330(acStack_810);
-        return;
-      }
+        fn_82696330(&method);
     }
-    fn_82696330(acStack_810);
-  }
-  uVar1 = *(undefined4 *)(param_1 + 0x18);
-  uVar4 = fn_826957D0(param_1,0);
-  fn_82696D38(&puStack_820,uVar4,uVar1,0xffffffffffffffff,0);
-  uVar8 = puStack_820[4];
-  if (1999 < uVar8) {
-    uVar8 = 1999;
-  }
-  fn_82F66368(acStack_7f0,2000,(void *)*puStack_820,uVar8);
-  pcVar7 = acStack_7f0;
-  acStack_7f0[uVar8] = '\0';
-  while (acStack_7f0[0] != '\0') {
-    if (*pcVar7 == '\r') {
-      *pcVar7 = '\n';
+    env = call->env;
+    top = fn_826957D0(call, 0);
+    fn_82696D38(&text, top, env, -1, 0);
+    length = text->length;
+    if (length >= 2000)
+        length = 1999;
+    fn_82F66368(buffer, 2000, text->text, length);
+    buffer[length] = 0;
+    for (p = buffer; *p != 0; p++) {
+        if (*p == '\r')
+            *p = '\n';
     }
-    pcVar7 = pcVar7 + 1;
-    acStack_7f0[0] = *pcVar7;
-  }
-  if ((uint)puStack_820[4] < 2000) {
-    uVar4 = 0xffffffff821cc884;
-  }
-  else {
-    uVar4 = 0xffffffff820077a4;
-  }
-  fn_826A90C0(param_1,uVar4,acStack_7f0);
-  uVar8 = puStack_820[2];
-  puStack_820[2] = (int)((ulonglong)uVar8 - 1);
-  if ((ulonglong)uVar8 - 1 == 0) {
-    fn_826944C8((int)puStack_820);
-  }
-  return;
+    if (text->length < 2000)
+        fn_826A90C0(call, "%s\n", buffer);
+    else
+        fn_826A90C0(call, "%s ...<truncated>\n", buffer);
+    Release(text);
 }

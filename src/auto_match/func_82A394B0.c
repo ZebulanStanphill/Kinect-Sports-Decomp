@@ -1,94 +1,122 @@
-extern int fn_82A3B830();
-extern int fn_82A3B8B8();
-extern unsigned int lbl_8208949C;
+typedef struct Encoder_82A394B0 {
+    unsigned char *tree;            /* 0x0 */
+    unsigned int windowSize;        /* 0x4 */
+    unsigned char *literals;        /* 0x8 */
+    char pad0c[0x18];               /* 0xc */
+    unsigned char *hashHeads;       /* 0x24 */
+    unsigned char *window;          /* 0x28 */
+    unsigned char *hashChain;       /* 0x2c */
+    char pad30[0x824];              /* 0x30 */
+    unsigned char *matchBuffer;     /* 0x854 */
+    unsigned char *matchStart;      /* 0x858 */
+    unsigned char *matchEnd;        /* 0x85c */
+    char pad860[0x8];               /* 0x860 */
+    unsigned int numPositionSlots;  /* 0x868 */
+    char pad86c[0x4];               /* 0x86c */
+    unsigned char initialized;      /* 0x870 */
+    char pad871[0x107];             /* 0x871 */
+    unsigned int extraSize;         /* 0x978 */
+    char pad97c[0x1bb0];            /* 0x97c */
+    unsigned char *distances;       /* 0x252c */
+    char pad2530[0x1df0];           /* 0x2530 */
+    unsigned char *treeBase;        /* 0x4320 */
+    unsigned int *leftChild;        /* 0x4324 */
+    unsigned int *rightChild;       /* 0x4328 */
+    char pad432c[0x4];              /* 0x432c */
+    int unk_4330;                   /* 0x4330 */
+    int unk_4334;                   /* 0x4334 */
+    int unk_4338;                   /* 0x4338 */
+    char pad433c[0x4];              /* 0x433c */
+    int unk_4340;                   /* 0x4340 */
+    char pad4344[0x4];              /* 0x4344 */
+    unsigned char *outputBuffer;    /* 0x4348 */
+    unsigned int outputSize;        /* 0x434c */
+    char pad4350[0x4];              /* 0x4350 */
+    int outputPos;                  /* 0x4354 */
+    unsigned char *outputEnd;       /* 0x4358 */
+    int outputUsed;                 /* 0x435c */
+    unsigned char *auxBuffer;       /* 0x4360 */
+    char pad4364[0x4];              /* 0x4364 */
+    unsigned char outputEnabled;    /* 0x4368 */
+    char pad4369[0x6f];             /* 0x4369 */
+    unsigned int totalSize;         /* 0x43d8 */
+    unsigned char *auxEnd;          /* 0x43dc */
+} Encoder_82A394B0;
 
+extern const unsigned char lbl_8208949C[];
+extern void fn_82A3B830(Encoder_82A394B0 *encoder);
+extern void fn_82A3B8B8(Encoder_82A394B0 *encoder);
 
-void fn_82A394B0(int param_1,int *param_2,unsigned int param_3,int param_4,int param_5,unsigned __int64 param_6)
-
+void fn_82A394B0(void *buffer, unsigned int *outSize, unsigned int windowSize, unsigned int extraSize,
+                 unsigned int offset, unsigned int flags)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int *puVar8;
-  unsigned int uVar9;
-  unsigned int *puVar10;
-  int iVar11;
-  unsigned int *puVar12;
-  
-  uVar2 = (param_6 & 0xffffffff) >> 0x1f;
-  param_6 = param_6 & 1;
-  iVar7 = param_3 + param_4 + 0x1101;
-  uVar6 = param_3 + param_4 + 0x1104 & 0xfffffffc;
-  uVar5 = -(unsigned int)(param_6 != 0) & 0x26028;
-  uVar4 = uVar6 + iVar7 * 8 + 0x97d30;
-  uVar3 = -(unsigned int)(uVar2 != 0) & 0x9d89c;
-  *param_2 = (-(unsigned int)(param_6 != 0) & 0x8000) + uVar5 + uVar3 + (-(unsigned int)(uVar2 != 0) & uVar4) +
-             uVar4 + param_5;
-  if (param_1 != 0) {
-    puVar12 = (unsigned int *)(param_1 + param_5);
-    uVar9 = 4;
-    *(unsigned int *)(param_1 + param_5) = 0;
-    puVar8 = puVar12 + 0x10f8;
-    puVar12[0x21a] = 4;
-    puVar12[1] = param_3;
-    puVar12[0x25e] = param_4;
-    puVar12[0x10d0] = 0;
-    puVar12[0x10cd] = 0;
-    puVar12[0x10ce] = 0;
-    puVar12[0x10cc] = 0;
-    puVar12[2] = 0;
-    puVar12[0x10c9] = 0;
-    puVar12[0x10ca] = 0;
-    puVar12[0x94b] = 0;
-    puVar12[10] = 0;
-    puVar12[9] = 0;
-    puVar12[0xb] = 0;
-    puVar12[0x215] = 0;
-    puVar12[0x10d8] = 0;
-    puVar12[0x10f7] = 0;
-    do {
-      bVar1 = (&lbl_8208949C)[puVar12[0x21a]];
-      puVar12[0x21a] = puVar12[0x21a] + 1;
-      uVar9 = (1 << (bVar1 & 0x3f)) + uVar9;
-    } while (uVar9 < param_3);
-    puVar10 = puVar8 + iVar7;
-    puVar12[0x10c9] = puVar8;
-    puVar12[0x10ca] = puVar10;
-    puVar12[0x10c8] = puVar10 + iVar7;
-    iVar7 = (int)(puVar10 + iVar7) + uVar6;
-    puVar12[10] = iVar7;
-    *puVar12 = puVar12[0x10c8];
-    puVar12[9] = iVar7 + 0x10000;
-    puVar12[0xb] = iVar7 + 0x30000;
-    fn_82A3B830(puVar12);
-    fn_82A3B8B8(puVar12);
-    puVar12[0x215] = iVar7 + 0x32000;
-    puVar12[0x94b] = iVar7 + 0x3b800;
-    puVar12[2] = iVar7 + 0x53950;
-    iVar11 = iVar7 + 0x93950;
-    puVar12[0x216] = iVar7 + 0x32000;
-    puVar12[0x217] = iVar7 + 0x3b7c0;
-    if (param_6 == 0) {
-      if (uVar2 != 0) {
-        puVar12[0x10d8] = iVar11;
-        puVar12[0x10f7] = iVar11 + uVar3;
-      }
-    }
-    else {
-      puVar12[0x10d3] = uVar5;
-      puVar12[0x10d2] = iVar11;
-      puVar12[0x10d5] = 0;
-      puVar12[0x10d7] = 0;
-      puVar12[0x10d6] = iVar11 + uVar5;
-      *(unsigned char *)(puVar12 + 0x10da) = 1;
-    }
-    puVar12[0x10f6] = uVar4;
-    *(unsigned char *)(puVar12 + 0x21c) = 1;
-  }
-  return;
-}
+    unsigned int hasAux = flags >> 31;
+    unsigned int hasOutput = flags & 1;
+    unsigned int nodes = windowSize + extraSize + 0x1101;
+    unsigned int treeBytes = (nodes + 3) & ~3;
+    unsigned int nodeBytes = nodes * 4;
+    unsigned int baseSize = treeBytes + nodeBytes + nodeBytes + 0x97d30;
+    unsigned int outputSize = hasOutput ? 0x26028 : 0;
+    unsigned int auxSize = hasAux ? 0x9d89c : 0;
 
+    *outSize = (hasOutput ? 0x8000 : 0) + outputSize + auxSize + (hasAux ? baseSize : 0) + baseSize + offset;
+    if (buffer != 0) {
+        Encoder_82A394B0 *encoder = (Encoder_82A394B0 *)((char *)buffer + offset);
+        unsigned char *data = (unsigned char *)(encoder + 1);
+        unsigned int position;
+        unsigned char *next;
+
+        encoder->tree = 0;
+        encoder->numPositionSlots = 4;
+        encoder->windowSize = windowSize;
+        encoder->extraSize = extraSize;
+        encoder->unk_4340 = 0;
+        encoder->unk_4334 = 0;
+        encoder->unk_4338 = 0;
+        encoder->unk_4330 = 0;
+        encoder->literals = 0;
+        encoder->leftChild = 0;
+        encoder->rightChild = 0;
+        encoder->distances = 0;
+        encoder->window = 0;
+        encoder->hashHeads = 0;
+        encoder->hashChain = 0;
+        encoder->matchBuffer = 0;
+        encoder->auxBuffer = 0;
+        encoder->auxEnd = 0;
+        position = 4;
+        do {
+            position += 1 << lbl_8208949C[encoder->numPositionSlots++];
+        } while (position < windowSize);
+        encoder->leftChild = (unsigned int *)data;
+        encoder->rightChild = (unsigned int *)(data + nodeBytes);
+        encoder->treeBase = (unsigned char *)encoder->rightChild + nodeBytes;
+        next = encoder->treeBase + treeBytes;
+        encoder->window = next;
+        encoder->tree = encoder->treeBase;
+        encoder->hashHeads = encoder->window + 0x10000;
+        encoder->hashChain = encoder->hashHeads + 0x20000;
+        next = encoder->hashChain + 0x2000;
+        fn_82A3B830(encoder);
+        fn_82A3B8B8(encoder);
+        encoder->matchBuffer = next;
+        encoder->distances = next + 0x9800;
+        encoder->literals = encoder->distances + 0x18150;
+        next = encoder->literals + 0x40000;
+        encoder->matchStart = encoder->matchBuffer;
+        encoder->matchEnd = encoder->matchStart + 0x97c0;
+        if (hasOutput != 0) {
+            encoder->outputSize = outputSize;
+            encoder->outputBuffer = next;
+            encoder->outputPos = 0;
+            encoder->outputUsed = 0;
+            encoder->outputEnd = next + outputSize;
+            encoder->outputEnabled = 1;
+        } else if (hasAux != 0) {
+            encoder->auxBuffer = next;
+            encoder->auxEnd = next + auxSize;
+        }
+        encoder->totalSize = baseSize;
+        encoder->initialized = 1;
+    }
+}

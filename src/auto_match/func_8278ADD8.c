@@ -1,41 +1,47 @@
-extern int fn_8267C498();
-extern int fn_8267C4C8();
-extern int fn_8267C4F0();
+extern void fn_8267C498(unsigned int);
+extern void fn_8267C4C8(unsigned int);
+extern void fn_8267C4F0(unsigned int);
 extern unsigned int lbl_820155EC;
 
+typedef struct Ref_8278ADD8 { int a; int rc; } Ref_8278ADD8;
 
-unsigned int *
-fn_8278ADD8(unsigned int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned int param_5
-             )
+typedef struct Obj_8278ADD8 {
+  void *vt;
+  int rc;
+  unsigned int f8;
+  unsigned int fc;
+  unsigned int f10;
+  Ref_8278ADD8 *f14;
+} Obj_8278ADD8;
 
+Obj_8278ADD8 *fn_8278ADD8(Obj_8278ADD8 *o, Ref_8278ADD8 *r, unsigned int a, unsigned int b, unsigned int c)
 {
-  param_1[1] = 1;
-  *param_1 = &lbl_820155EC;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[5] = 0;
-  if (param_2 != 0) {
-    *(int *)(param_2 + 4) = *(int *)(param_2 + 4) + 1;
+  o->rc = 1;
+  o->vt = &lbl_820155EC;
+  o->f8 = 0;
+  o->fc = 0;
+  o->f14 = 0;
+  if (r != 0) {
+    r->rc = r->rc + 1;
   }
-  if (param_1[5] != 0) {
-    fn_8267C498();
+  if (o->f14 != 0) {
+    fn_8267C498((unsigned int)o->f14);
   }
-  param_1[5] = param_2;
-  if ((param_3 & 0xffffffff) != 0) {
-    fn_8267C4C8(param_3);
+  o->f14 = r;
+  if (a != 0) {
+    fn_8267C4C8(a);
   }
-  if (param_1[2] != 0) {
-    fn_8267C4F0();
+  if (o->f8 != 0) {
+    fn_8267C4F0(o->f8);
   }
-  param_1[2] = (int)param_3;
-  if ((param_4 & 0xffffffff) != 0) {
-    fn_8267C4C8(param_4);
+  o->f8 = a;
+  if (b != 0) {
+    fn_8267C4C8(b);
   }
-  if (param_1[3] != 0) {
-    fn_8267C4F0();
+  if (o->fc != 0) {
+    fn_8267C4F0(o->fc);
   }
-  param_1[3] = (int)param_4;
-  param_1[4] = param_5;
-  return param_1;
+  o->fc = b;
+  o->f10 = c;
+  return o;
 }
-

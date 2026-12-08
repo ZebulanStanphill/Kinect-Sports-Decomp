@@ -1,97 +1,147 @@
-extern int fn_8267B890();
-extern int fn_8267C498();
-extern int fn_8267C4C8();
-extern int fn_826E56B8();
-extern unsigned int lbl_8200C6C0;
-extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct Obj_826DB5E8 Obj_826DB5E8;
 
+typedef struct ObjVt_826DB5E8 {
+  void *s00;
+  void (*f04)(Obj_826DB5E8 *, void *);
+  Obj_826DB5E8 *(*f08)(Obj_826DB5E8 *, int *, int, void *);
+  void *pad0c[14];
+  unsigned int (*f44)(Obj_826DB5E8 *);
+  int (*f48)(Obj_826DB5E8 *);
+} ObjVt_826DB5E8;
 
-unsigned int * fn_826DB5E8(unsigned int *param_1,int param_2,int *param_3,unsigned int param_4)
+struct Obj_826DB5E8 {
+  ObjVt_826DB5E8 *vt;
+  int f04;
+  int f08;
+  int f0c;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+};
 
+typedef struct Ctx_826DB5E8 {
+  int f00;
+  int f04;
+  int f08;
+  Obj_826DB5E8 *f0c;
+} Ctx_826DB5E8;
+
+typedef struct Inner_826DB5E8 {
+  int f00[4];
+  int f10;
+  int f14[5];
+  Obj_826DB5E8 *f28;
+} Inner_826DB5E8;
+
+typedef struct Src_826DB5E8 {
+  int f00;
+  int f04;
+  Inner_826DB5E8 *f08;
+  int f0c;
+  int f10;
+  int f14;
+  int f18;
+  int f1c;
+  int f20;
+  int f24[8];
+  unsigned char f44;
+} Src_826DB5E8;
+
+typedef struct Self_826DB5E8 {
+  void *vt;
+  int f04;
+  int f08;
+  int f0c;
+  int f10;
+  int f14;
+  int f18;
+  Obj_826DB5E8 *f1c;
+  Ctx_826DB5E8 *f20;
+  Obj_826DB5E8 *f24;
+  unsigned char f28;
+  int f2c;
+  int *f30;
+} Self_826DB5E8;
+
+typedef struct Desc_826DB5E8 {
+  int a50;
+  int a54;
+  int a58;
+  int a5c;
+  int a60;
+  int a64;
+  int a68;
+  int a6c;
+  int a70;
+  int a74;
+  int a78;
+  unsigned char a7c;
+} Desc_826DB5E8;
+
+extern void fn_826E56B8(Self_826DB5E8 *self, Src_826DB5E8 *src, int kind);
+extern void fn_8267C4C8(int p);
+extern void fn_8267C498(Obj_826DB5E8 *p);
+extern int *fn_8267B890(int heap, int size, int flags);
+extern char lbl_8200C6C0[];
+extern int lbl_831E7E64;
+
+Self_826DB5E8 *fn_826DB5E8(Self_826DB5E8 *self, Src_826DB5E8 *src, Obj_826DB5E8 *ctx, int param_4)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  unsigned int *puVar4;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
+  Desc_826DB5E8 d;
+  Obj_826DB5E8 *obj;
+  Obj_826DB5E8 *made;
+  unsigned char flag;
+  int *p;
+  int *q;
 
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned char uStack_44;
-  
-  fn_826E56B8(param_1,param_2,0x20003);
-  param_1[5] = 0;
-  *param_1 = &lbl_8200C6C0;
-  param_1[6] = 0x90000;
-  param_1[7] = 0;
-  if (param_3[7] != 0) {
-    fn_8267C4C8();
+  fn_826E56B8(self, src, 0x20003);
+  self->f14 = 0;
+  self->vt = lbl_8200C6C0;
+  self->f18 = 0x90000;
+  self->f1c = 0;
+  if (ctx->f1c != 0) {
+    fn_8267C4C8(ctx->f1c);
   }
-  iVar1 = param_3[7];
-  param_1[8] = iVar1;
-  param_1[0xb] = param_4;
-  piVar3 = *(int **)(iVar1 + 0xc);
-  param_1[9] = piVar3;
-  uVar2 = (**(int (***)())(*piVar3 + 0x44))();
-  uVar2 = (uVar2 & 0xffffffff) >> 4 & 1;
-  *(char *)(param_1 + 10) = (char)uVar2;
-  piVar3 = *(int **)(*(int *)(param_2 + 8) + 0x28);
-  if ((piVar3 == (int *)0x0) || (uVar2 != 0)) {
-    param_1[0xc] = 0;
+  self->f20 = (Ctx_826DB5E8 *)ctx->f1c;
+  self->f2c = param_4;
+  self->f24 = self->f20->f0c;
+  self->f28 = (unsigned char)((self->f24->vt->f44(self->f24) >> 4) & 1);
+  obj = src->f08->f28;
+  if (obj != 0 && self->f28 == 0) {
+    flag = 1;
+    d.a50 = 1;
+    d.a60 = 0;
+    d.a68 = src->f20;
+    d.a6c = src->f0c;
+    d.a58 = 0;
+    d.a54 = 1;
+    d.a5c = 1;
+    d.a78 = 0;
+    d.a64 = 0;
+    d.a70 = 0;
+    d.a74 = 0;
+    if (src->f44 == 0 && src->f18 == 0) {
+      flag = 0;
+    }
+    d.a7c = flag;
+    d.a78 = ctx->vt->f48(ctx);
+    made = obj->vt->f08(obj, &self->f18, src->f08->f10, &d);
+    if (self->f1c != 0) {
+      fn_8267C498(self->f1c);
+    }
+    self->f1c = made;
+    made->vt->f04(made, self->f20);
+    p = fn_8267B890(lbl_831E7E64, 4, 0);
+    if (p != 0) {
+      *p = 0;
+      q = p;
+    } else {
+      q = 0;
+    }
+    self->f30 = q;
+  } else {
+    self->f30 = 0;
   }
-  else {
-    uStack_58 = *(unsigned int *)(param_2 + 0x20);
-    uStack_44 = 1;
-    uStack_54 = *(unsigned int *)(param_2 + 0xc);
-    stack_pair_70.first = 1;
-    uStack_60 = 0;
-    uStack_68 = 0;
-    stack_pair_70.second = 1;
-    uStack_64 = 1;
-    uStack_48 = 0;
-    uStack_5c = 0;
-    uStack_50 = 0;
-    uStack_4c = 0;
-    if ((*(char *)(param_2 + 0x44) == '\0') && (*(int *)(param_2 + 0x18) == 0)) {
-      uStack_44 = 0;
-    }
-    uStack_48 = (**(int (***)())(*param_3 + 0x48))(param_3);
-    piVar3 = (int *)(**(int (***)())(*piVar3 + 8))
-                              (piVar3,param_1 + 6,*(unsigned int *)(*(int *)(param_2 + 8) + 0x10),
-                               &stack_pair_70.first);
-    if (param_1[7] != 0) {
-      fn_8267C498(param_1[7]);
-    }
-    param_1[7] = piVar3;
-    (**(int (***)())(*piVar3 + 4))(piVar3,param_1[8]);
-    puVar4 = (unsigned int *)fn_8267B890(lbl_831E7E64,4,0);
-    if (puVar4 == (unsigned int *)0x0) {
-      puVar4 = (unsigned int *)0x0;
-    }
-    else {
-      *puVar4 = 0;
-    }
-    param_1[0xc] = puVar4;
-  }
-  return param_1;
+  return self;
 }
-

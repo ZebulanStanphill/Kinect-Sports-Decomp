@@ -1,52 +1,72 @@
-extern int fn_8251F720();
-extern int fn_825D36C8();
-extern int fn_8265C9E0();
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
+typedef struct Handle_826128C0 {
+    void *object;
+} Handle_826128C0;
 
+typedef struct Desc_826128C0 {
+    char pad00[0x48];
+    Handle_826128C0 texture;  /* 0x48 */
+    Handle_826128C0 mask;     /* 0x4c */
+    int additive;             /* 0x50 */
+    float width;              /* 0x54 */
+    float aspect;             /* 0x58 */
+    float height;             /* 0x5c */
+    float x;                  /* 0x60 */
+    float y;                  /* 0x64 */
+    float z;                  /* 0x68 */
+    float depth;              /* 0x6c */
+    unsigned int color;       /* 0x70 */
+} Desc_826128C0;
 
-void fn_826128C0(unsigned __int64 param_1,__int64 param_2)
+typedef struct Scene_826128C0 {
+    char pad00[0x4c];
+    int layer;                /* 0x4c */
+    char list[4];             /* 0x50 */
+} Scene_826128C0;
 
+void *fn_8251F720(Handle_826128C0 *handle, int flags);
+void *fn_8265C9E0(unsigned int size);
+void fn_825D36C8(void *self, int layer, int flags, void *list, void *texture, void *mask, float x,
+                 float width, float scale, float height, float y, float z, float depth,
+                 unsigned int color, unsigned int tint);
+
+void fn_826128C0(Desc_826128C0 *desc, Scene_826128C0 *scene)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar6;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  
-  iVar6 = fn_82F6A53C();
-  if (*(int *)(iVar6 + 0x48) != 0) {
-    uVar3 = fn_8251F720(iVar6 + 0x48,0);
-    if (*(int *)(iVar6 + 0x4c) == 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_8251F720(iVar6 + 0x4c,0);
-    }
-    dVar13 = (double)*(float *)(iVar6 + 0x5c);
-    iVar1 = *(int *)(iVar6 + 0x50);
-    dVar12 = (double)*(float *)(iVar6 + 0x54);
-    dVar11 = (double)*(float *)(iVar6 + 0x68);
-    dVar10 = (double)*(float *)(iVar6 + 0x60);
-    dVar9 = (double)*(float *)(iVar6 + 0x6c);
-    uVar2 = *(unsigned int *)((int)param_2 + 0x4c);
-    dVar8 = (double)*(float *)(iVar6 + 100);
-    dVar7 = (double)(*(float *)(iVar6 + 0x58) / (float)(dVar12 * dVar13));
-    uVar5 = fn_8265C9E0(0x110);
-    if ((uVar5 & 0xffffffff) != 0) {
-      fn_825D36C8(dVar10,dVar12,dVar7,dVar13,dVar8,dVar11,dVar9,uVar5,uVar2,-(iVar1 != 0) & 4,
-                      param_2 + 0x50,uVar3,uVar4);
-    }
-  }
-  fn_82F6A588();
-  return;
-}
+    void *texture;
+    void *mask;
+    void *mem;
+    unsigned int color;
+    float height;
+    int flags;
+    float width;
+    float scale;
+    float z;
+    float x;
+    float depth;
+    int layer;
+    float y;
 
+    if (desc->texture.object == 0) {
+        return;
+    }
+    texture = fn_8251F720(&desc->texture, 0);
+    if (desc->mask.object != 0) {
+        mask = fn_8251F720(&desc->mask, 0);
+    } else {
+        mask = 0;
+    }
+    height = desc->height;
+    color = desc->color | 0xff;
+    width = desc->width;
+    scale = desc->aspect / (width * height);
+    flags = desc->additive != 0 ? 4 : 0;
+    z = desc->z;
+    x = desc->x;
+    depth = desc->depth;
+    y = desc->y;
+    layer = scene->layer;
+    mem = fn_8265C9E0(0x110);
+    if (mem != 0) {
+        fn_825D36C8(mem, layer, flags, scene->list, texture, mask, x, width, scale, height, y, z, depth,
+                    color, color);
+    }
+}

@@ -1,34 +1,68 @@
-extern unsigned int *auStack_40;
-extern int fn_8275EB28();
-extern int fn_8275FE18();
-extern int fn_8275FFC0();
-extern int fn_82F68CC0();
-extern unsigned int lbl_8201488C;
+typedef struct Source_82760DD0 Source_82760DD0;
 
+typedef struct Iterator_82760DD0 {
+    Source_82760DD0 *source;
+    int first;
+    int rect[4];
+    unsigned int current;
+    unsigned int limit;
+    float step;
+} Iterator_82760DD0;
 
-unsigned int * fn_82760DD0(unsigned int *param_1)
+typedef struct Scale_82760DD0 {
+    unsigned int field00;
+    unsigned int field04;
+    unsigned int field08;
+    int width;
+    int height;
+    unsigned int field14;
+    unsigned int field18;
+    unsigned int field1c;
+    unsigned int field20;
+    float scale;
+} Scale_82760DD0;
 
+typedef struct Object_82760DD0 {
+    void *vt;
+    int initialized;
+    Iterator_82760DD0 iterator;
+    Scale_82760DD0 dimensions;
+    int status;
+    float width;
+    float height;
+    unsigned int x;
+    unsigned int y;
+    unsigned int z;
+} Object_82760DD0;
+
+extern char lbl_8201488C[];
+extern Iterator_82760DD0 *fn_8275EB28(Iterator_82760DD0 *iterator, Source_82760DD0 *source);
+extern Iterator_82760DD0 *fn_8275FFC0(Iterator_82760DD0 *iterator, unsigned int *x, unsigned int *y,
+                                      unsigned int *z);
+extern void fn_8275FE18(Scale_82760DD0 *dimensions, Iterator_82760DD0 *iterator);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+Object_82760DD0 *fn_82760DD0(Object_82760DD0 *self, Source_82760DD0 *source)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned char auStack_40 [40];
-  
-  param_1[1] = 1;
-  *param_1 = &lbl_8201488C;
-  iVar2 = fn_8275EB28(param_1 + 2);
-  param_1[0xb] = 0;
-  param_1[0xd] = 0;
-  if (*(unsigned int *)(iVar2 + 0x18) < *(unsigned int *)(iVar2 + 0x1c)) {
-    param_1[0x15] = 0;
-    uVar1 = fn_8275FFC0(iVar2,param_1 + 0x18,param_1 + 0x19,param_1 + 0x1a);
-    fn_8275FE18(auStack_40,uVar1);
-    fn_82F68CC0(param_1 + 0xb,auStack_40,0x28);
-    param_1[0x16] = (float)(__int64)(int)param_1[0xe] * (float)param_1[0x14];
-    param_1[0x17] = (float)(__int64)(int)param_1[0xf] * (float)param_1[0x14];
-  }
-  else {
-    param_1[0x15] = 4;
-  }
-  return param_1;
-}
+    Iterator_82760DD0 *iterator;
+    Scale_82760DD0 *dimensions;
 
+    self->initialized = 1;
+    self->vt = lbl_8201488C;
+    iterator = fn_8275EB28(&self->iterator, source);
+    dimensions = &self->dimensions;
+    dimensions->field00 = 0;
+    dimensions->field08 = 0;
+    if (iterator->current >= iterator->limit) {
+        self->status = 4;
+    } else {
+        Scale_82760DD0 decoded;
+
+        self->status = 0;
+        fn_8275FE18(&decoded, fn_8275FFC0(iterator, &self->x, &self->y, &self->z));
+        memcpy(dimensions, &decoded, sizeof(decoded));
+        self->width = (float)dimensions->width * dimensions->scale;
+        self->height = (float)dimensions->height * dimensions->scale;
+    }
+    return self;
+}

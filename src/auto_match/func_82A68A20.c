@@ -1,73 +1,78 @@
-void fn_82A68A20(unsigned int *param_1)
+typedef union Word_82A68A20 {
+    unsigned int word;
+    float value;
+} Word_82A68A20;
 
+typedef struct Filter_82A68A20 {
+    float *input;           /* 0x00 */
+    float *output;          /* 0x04 */
+    float *low;             /* 0x08 */
+    float *band;            /* 0x0c */
+    unsigned int count;     /* 0x10 */
+    unsigned int pad14;     /* 0x14 */
+    int mode;               /* 0x18 */
+    unsigned int frequency; /* 0x1c */
+    unsigned int damping;   /* 0x20 */
+} Filter_82A68A20;
+
+void fn_82A68A20(Filter_82A68A20 *filter)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float *pfVar7;
-  float *pfVar8;
-  int iVar9;
-  float fVar10;
-  float fVar11;
-  int iVar12;
-  float *pfVar13;
-  __int64 lVar14;
-  float *pfVar15;
-  __int64 lVar16;
-  
-  fVar5 = (float)param_1[7];
-  fVar6 = (float)param_1[8];
-  pfVar7 = (float *)param_1[2];
-  pfVar8 = (float *)param_1[3];
-  pfVar15 = (float *)*param_1;
-  fVar1 = *pfVar7;
-  fVar2 = *pfVar8;
-  fVar3 = pfVar7[1];
-  iVar9 = param_1[6];
-  fVar4 = pfVar8[1];
-  if (param_1[4] != 0) {
-    lVar16 = (unsigned __int64)(unsigned int)param_1[1] + 4;
-    lVar14 = (unsigned __int64)(param_1[4] - 1 >> 1) + 1;
-    iVar12 = (int)pfVar15 - param_1[1];
-    do {
-      pfVar13 = (float *)lVar16;
-      fVar11 = -(fVar6 * fVar2 - (*pfVar15 - fVar1));
-      fVar10 = -(fVar6 * fVar4 - (*(float *)(iVar12 + (int)pfVar13) - fVar3));
-      fVar2 = fVar11 * fVar5 + fVar2;
-      fVar4 = fVar10 * fVar5 + fVar4;
-      fVar1 = fVar2 * fVar5 + fVar1;
-      fVar3 = fVar4 * fVar5 + fVar3;
-      dataCacheBlockTouch(lVar16 + 0xc);
-      if (iVar9 == 0) {
-        pfVar13[-1] = fVar1;
-        *pfVar13 = fVar3;
-      }
-      else {
-        if (iVar9 != 2) {
-          if (iVar9 == 1) {
-            pfVar13[-1] = fVar2;
-            *pfVar13 = fVar4;
-            goto code_r0x82a68af0;
-          }
-          fVar11 = fVar1 + fVar11;
-          fVar10 = fVar3 + fVar10;
-        }
-        *pfVar13 = fVar10;
-        pfVar13[-1] = fVar11;
-      }
-code_r0x82a68af0:
-      pfVar15 = pfVar15 + 2;
-      lVar16 = lVar16 + 8;
-      lVar14 = lVar14 + -1;
-    } while (lVar14 != 0);
-  }
-  *pfVar7 = fVar1;
-  pfVar7[1] = fVar3;
-  *pfVar8 = fVar2;
-  pfVar8[1] = fVar4;
-  return;
-}
+    Word_82A68A20 pun;
+    float frequency;
+    float damping;
+    float *input;
+    float *output;
+    float *lowState;
+    float *bandState;
+    float low0;
+    float low1;
+    float band0;
+    float band1;
+    float high0;
+    float high1;
+    int mode;
+    unsigned int count;
+    unsigned int i;
 
+    pun.word = filter->frequency;
+    frequency = pun.value;
+    pun.word = filter->damping;
+    damping = pun.value;
+    lowState = filter->low;
+    bandState = filter->band;
+    count = filter->count;
+    input = filter->input;
+    output = filter->output;
+    low0 = lowState[0];
+    band0 = bandState[0];
+    low1 = lowState[1];
+    mode = filter->mode;
+    band1 = bandState[1];
+    for (i = 0; i < count; i += 2) {
+        high0 = input[i] - low0 - damping * band0;
+        high1 = input[i + 1] - low1 - damping * band1;
+        band0 = high0 * frequency + band0;
+        band1 = high1 * frequency + band1;
+        low0 = band0 * frequency + low0;
+        low1 = band1 * frequency + low1;
+        __dcbt(16, output);
+        if (mode == 0) {
+            output[0] = low0;
+            output[1] = low1;
+        } else if (mode == 2) {
+            output[1] = high1;
+            output[0] = high0;
+        } else if (mode == 1) {
+            output[0] = band0;
+            output[1] = band1;
+        } else {
+            output[1] = low1 + high1;
+            output[0] = low0 + high0;
+        }
+        output += 2;
+    }
+    lowState[0] = low0;
+    lowState[1] = low1;
+    bandState[0] = band0;
+    bandState[1] = band1;
+}

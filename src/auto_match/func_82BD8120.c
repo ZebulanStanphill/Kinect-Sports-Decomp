@@ -1,42 +1,49 @@
-extern int fn_8265C940();
-extern int fn_82BD8038();
+typedef struct Node_82BD8120 {
+    int f0;
+    struct Node_82BD8120 *next;
+} Node_82BD8120;
 
+typedef struct List_82BD8120 {
+    Node_82BD8120 *head;
+    Node_82BD8120 *tail;
+    int f8;
+    int fc;
+    Node_82BD8120 *nodes;
+} List_82BD8120;
 
-unsigned __int64 fn_82BD8120(int param_1,unsigned int *param_2)
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_82BD8038(List_82BD8120 *list);
 
+int fn_82BD8120(unsigned int count, List_82BD8120 **out)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  
-  uVar4 = 0;
-  piVar1 = (int *)fn_8265C940(0x14,0x618a8005);
-  if (piVar1 != (int *)0x0) {
-    iVar3 = param_1 << 3;
-    iVar2 = fn_8265C940(iVar3,0x618a0003);
-    piVar1[4] = iVar2;
-    if (iVar2 != 0) {
-      for (; param_1 != 0; param_1 = param_1 + -1) {
-        iVar3 = iVar3 + -8;
-        iVar2 = piVar1[4] + iVar3;
-        *(unsigned int *)(iVar2 + 4) = 0;
-        if (piVar1[1] == 0) {
-          *piVar1 = iVar2;
-        }
-        else {
-          *(int *)(piVar1[1] + 4) = iVar2;
-        }
-        piVar1[1] = iVar2;
-      }
-      goto LAB_82bd8164;
-    }
-  }
-  uVar4 = 0xffffffff8007000e;
-  fn_82BD8038(piVar1);
-  piVar1 = (int *)0x0;
-LAB_82bd8164:
-  *param_2 = piVar1;
-  return uVar4;
-}
+    int hr = 0;
+    List_82BD8120 *list;
+    Node_82BD8120 *node;
 
+    list = (List_82BD8120 *)fn_8265C940(0x14, 0x618a8005);
+    if (list == 0) {
+        hr = 0x8007000e;
+        fn_82BD8038(list);
+        *out = 0;
+        return hr;
+    }
+    list->nodes = (Node_82BD8120 *)fn_8265C940(count * 8, 0x618a0003);
+    if (list->nodes == 0) {
+        hr = 0x8007000e;
+        fn_82BD8038(list);
+        *out = 0;
+        return hr;
+    }
+    while (count != 0) {
+        count--;
+        node = &list->nodes[count];
+        node->next = 0;
+        if (list->tail != 0)
+            list->tail->next = node;
+        else
+            list->head = node;
+        list->tail = node;
+    }
+    *out = list;
+    return hr;
+}

@@ -1,114 +1,139 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Buf_83018DD8 {
+    void *data;
+    int n;
+    int cap;
+} Buf_83018DD8;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82FA5190();
-extern unsigned int * fn_83016C18();
-extern int fn_830187E8();
-extern int fn_83019328();
-extern int fn_830195D8();
-extern int fn_83019CF8();
-extern void fn_83019FD0();
-extern int fn_8301A128();
+typedef struct Elem_83018DD8 {
+    unsigned int id;
+    int a;
+    Buf_83018DD8 buf;
+} Elem_83018DD8;
+
+typedef struct Vec_83018DD8 {
+    Elem_83018DD8 *begin;
+    Elem_83018DD8 *end;
+    Elem_83018DD8 *last;
+} Vec_83018DD8;
+
+typedef struct Entry_83018DD8 {
+    unsigned int key;
+    unsigned int b;
+    int f8;
+    int fc;
+    Vec_83018DD8 vec;
+} Entry_83018DD8;
+
+typedef struct Node_83018DD8 {
+    struct Node_83018DD8 *next;
+    Entry_83018DD8 e;
+} Node_83018DD8;
+
+typedef struct List_83018DD8 {
+    Node_83018DD8 *head;
+} List_83018DD8;
+
+typedef struct Self_83018DD8 {
+    char pad0[0x6a0];
+    List_83018DD8 list;
+    char pad1[0x7c];
+    int cs[7];
+} Self_83018DD8;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void fn_82FA5190(unsigned int heap, void *p);
+extern void fn_83016C18(Elem_83018DD8 **ret, Vec_83018DD8 *vec, Elem_83018DD8 **it);
+extern int fn_830187E8(Self_83018DD8 *self, unsigned int key);
+extern Elem_83018DD8 *fn_83019328(Vec_83018DD8 *vec);
+extern int fn_830195D8(Buf_83018DD8 *buf, void *e, void *f, int d);
+extern Entry_83018DD8 *fn_83019CF8(List_83018DD8 *list);
+extern void fn_83019FD0(Entry_83018DD8 *entry);
+extern void fn_8301A128(List_83018DD8 *list, Entry_83018DD8 *entry);
 extern unsigned int lbl_831BC768;
 
-/* WARNING: Inlined function: __savegprlr_18 */
-
-int fn_83018DD8(int param_1,ulonglong param_2,int param_3,int param_4,int param_5,int param_6,
-               void *param_7,uint param_8)
-
+static __forceinline Entry_83018DD8 *find_83018DD8(List_83018DD8 *list, unsigned int key,
+                                                   unsigned int b)
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 in_stack_00000054;
-  undefined4 in_stack_0000005c;
-  int *piStack_80;
-  undefined1 auStack_7c [4];
-  
-  iVar5 = param_1 + 0x720;
-  RtlEnterCriticalSection(iVar5);
-  iVar4 = 0x1f;
-  if ((param_2 & 0xffffffff) != 0) {
-    for (puVar1 = *(undefined4 **)(param_1 + 0x6a0); puVar1 != (undefined4 *)0x0;
-        puVar1 = (undefined4 *)*puVar1) {
-      puVar2 = puVar1 + 1;
-      if (((ulonglong)(uint)puVar1[1] == (param_2 & 0xffffffff)) && (puVar1[2] == param_4)) {
-        if (puVar2 != (undefined4 *)0x0) {
-          piVar3 = (int *)puVar1[5];
-          goto joined_r0x83018ea0;
+    Node_83018DD8 *n;
+    for (n = list->head; n != 0; n = n->next) {
+        if (n->e.key == key && n->e.b == b)
+            return &n->e;
+    }
+    return 0;
+}
+
+static __forceinline Elem_83018DD8 *findElem_83018DD8(Elem_83018DD8 *first,
+                                                      Elem_83018DD8 *last,
+                                                      unsigned int c)
+{
+    for (; first != last; first++) {
+        if (first->id == c)
+            break;
+    }
+    return first;
+}
+
+int fn_83018DD8(Self_83018DD8 *self, unsigned int key, int a, unsigned int b, unsigned int c,
+                int d, void *e, void *f, int p9, int p10)
+{
+    void *cs = self->cs;
+    Entry_83018DD8 *entry;
+    int rv;
+
+    RtlEnterCriticalSection(cs);
+    rv = 0x1f;
+    if (key != 0) {
+        entry = find_83018DD8(&self->list, key, b);
+        if (entry != 0) {
+            Elem_83018DD8 *it;
+            Elem_83018DD8 *ret;
+            Elem_83018DD8 *p;
+            Elem_83018DD8 *end = entry->vec.end;
+            p = findElem_83018DD8(entry->vec.begin, end, c);
+            it = p;
+            if (p != end) {
+                if (p->buf.data != 0) {
+                    fn_82FA5190(lbl_831BC768, p->buf.data);
+                    p->buf.data = 0;
+                }
+                p->buf.n = 0;
+                p->buf.cap = 0;
+                fn_83016C18(&ret, &entry->vec, &it);
+            }
+        } else {
+            entry = fn_83019CF8(&self->list);
+            if (entry == 0) {
+                rv = 0x34;
+                goto done;
+            }
+            entry->key = key;
+            entry->b = b;
+            entry->fc = p10;
+            entry->f8 = p9;
         }
-        break;
-      }
-    }
-    puVar2 = (undefined4 *)fn_83019CF8((void *)(param_1 + 0x6a0));
-    if (puVar2 == (undefined4 *)0x0) {
-      RtlLeaveCriticalSection(iVar5);
-      return 0x34;
-    }
-    *puVar2 = (int)param_2;
-    puVar2[1] = param_4;
-    puVar2[3] = in_stack_0000005c;
-    puVar2[2] = in_stack_00000054;
-LAB_83018f1c:
-    if ((param_7 != (void *)0x0) && (param_8 != 0)) {
-      piVar3 = (int *)fn_83019328(puVar2 + 4);
-      if (piVar3 == (int *)0x0) {
-        iVar4 = 0x34;
-      }
-      else {
-        piVar3[1] = param_3;
-        *piVar3 = param_5;
-        iVar4 = fn_830195D8(piVar3 + 2,param_7,param_8,param_6);
-        if (iVar4 == 1) {
-          iVar4 = fn_830187E8(param_1,param_2);
-          RtlLeaveCriticalSection(iVar5);
-          return iVar4;
+        if (e != 0 && f != 0) {
+            Vec_83018DD8 *vec = &entry->vec;
+            Elem_83018DD8 *elem = fn_83019328(vec);
+            if (elem == 0) {
+                rv = 0x34;
+            } else {
+                elem->a = a;
+                elem->id = c;
+                rv = fn_830195D8(&elem->buf, e, f, d);
+                if (rv == 1) {
+                    rv = fn_830187E8(self, key);
+                    goto done;
+                }
+                vec->end--;
+            }
         }
-        puVar2[5] = puVar2[5] + -0x14;
-      }
+        if (entry->vec.end == entry->vec.begin) {
+            fn_83019FD0(entry);
+            fn_8301A128(&self->list, entry);
+        }
     }
-    if (puVar2[5] == puVar2[4]) {
-      fn_83019FD0((int)puVar2);
-      fn_8301A128((void *)(param_1 + 0x6a0),puVar2);
-    }
-  }
-  RtlLeaveCriticalSection(iVar5);
-  return iVar4;
-joined_r0x83018ea0:
-  piStack_80 = piVar3;
-  if (piVar3 == (int *)puVar1[6]) goto LAB_83018f1c;
-  if (*piVar3 == param_5) {
-    if ((void *)piVar3[2] != (void *)0x0) {
-      fn_82FA5190(lbl_831BC768,(void *)piVar3[2]);
-      piVar3[2] = 0;
-    }
-    piVar3[3] = 0;
-    piVar3[4] = 0;
-    fn_83016C18(auStack_7c,(int)(puVar1 + 5),&piStack_80);
-    goto LAB_83018f1c;
-  }
-  piVar3 = piVar3 + 5;
-  goto joined_r0x83018ea0;
+done:
+    RtlLeaveCriticalSection(cs);
+    return rv;
 }

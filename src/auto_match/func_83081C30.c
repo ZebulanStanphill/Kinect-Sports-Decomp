@@ -1,57 +1,43 @@
-void fn_83081C30(unsigned int *param_1,int param_2,int param_3)
+typedef struct Arr_83081C30 {
+    int *data;
+} Arr_83081C30;
 
+typedef struct UnionFind_83081C30 {
+    Arr_83081C30 *arr;
+} UnionFind_83081C30;
+
+void fn_83081C30(UnionFind_83081C30 *uf, int a, int b)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar6 = param_2 * 4;
-  iVar5 = *(int *)*param_1;
-  iVar1 = *(int *)(iVar6 + iVar5);
-  iVar2 = iVar1;
-  if (-1 < iVar1) {
-    do {
-      iVar3 = iVar2;
-      iVar2 = *(int *)(iVar3 * 4 + iVar5);
-    } while (-1 < iVar2);
-    while (-1 < iVar1) {
-      iVar2 = param_2 * 4;
-      param_2 = *(int *)(iVar2 + iVar5);
-      *(int *)(iVar2 + iVar5) = iVar3;
-      iVar6 = param_2 * 4;
-      iVar5 = *(int *)*param_1;
-      iVar1 = *(int *)(iVar6 + iVar5);
-    }
-  }
-  iVar3 = param_3 * 4;
-  iVar1 = *(int *)(iVar3 + iVar5);
-  iVar2 = iVar1;
-  if (-1 < iVar1) {
-    do {
-      iVar4 = iVar2;
-      iVar2 = *(int *)(iVar4 * 4 + iVar5);
-    } while (-1 < iVar2);
-    while (-1 < iVar1) {
-      iVar2 = param_3 * 4;
-      param_3 = *(int *)(iVar2 + iVar5);
-      *(int *)(iVar2 + iVar5) = iVar4;
-      iVar3 = param_3 * 4;
-      iVar5 = *(int *)*param_1;
-      iVar1 = *(int *)(iVar3 + iVar5);
-    }
-  }
-  if (param_2 != param_3) {
-    if (param_2 < param_3) {
-      *(int *)(iVar6 + iVar5) = *(int *)(iVar3 + iVar5) + *(int *)(iVar6 + iVar5);
-      *(int *)(*(int *)*param_1 + iVar3) = param_2;
-      return;
-    }
-    *(int *)(iVar3 + iVar5) = *(int *)(iVar6 + iVar5) + *(int *)(iVar3 + iVar5);
-    *(int *)(*(int *)*param_1 + iVar6) = param_3;
-  }
-  return;
-}
+    int root;
+    int next;
 
+    root = a;
+    while (uf->arr->data[root] >= 0) {
+        root = uf->arr->data[root];
+    }
+    while (uf->arr->data[a] >= 0) {
+        next = uf->arr->data[a];
+        uf->arr->data[a] = root;
+        a = next;
+    }
+
+    root = b;
+    while (uf->arr->data[root] >= 0) {
+        root = uf->arr->data[root];
+    }
+    while (uf->arr->data[b] >= 0) {
+        next = uf->arr->data[b];
+        uf->arr->data[b] = root;
+        b = next;
+    }
+
+    if (a != b) {
+        if (a < b) {
+            uf->arr->data[a] = uf->arr->data[b] + uf->arr->data[a];
+            uf->arr->data[b] = a;
+        } else {
+            uf->arr->data[b] = uf->arr->data[a] + uf->arr->data[b];
+            uf->arr->data[a] = b;
+        }
+    }
+}

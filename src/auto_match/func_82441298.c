@@ -1,45 +1,48 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_824BF8A8();
-extern unsigned int uStack_10;
-extern unsigned int uStack_c;
+extern int fn_824BF8A8(void *, void *);
 
+typedef struct Obj_82441298 {
+  unsigned int flags;
+  int pad4[4];
+  int f14;
+  int f18;
+  int f1c;
+} Obj_82441298;
 
-void fn_82441298(unsigned int *param_1,unsigned int param_2,unsigned __int64 param_3)
+typedef struct Pair_82441298 {
+  int first;
+  int second;
+} Pair_82441298;
 
+void fn_82441298(Obj_82441298 *o, int a, void *c)
 {
-  bool bVar1;
-  struct { unsigned int first; unsigned int second; } stack_pair_10;
+  int ok;
+  Pair_82441298 p;
 
-  
-  if (param_1[5] == 0) {
-    if (((param_1[6] == 0) || (param_1[7] != 0)) || (bVar1 = true, (*param_1 & 0x100) != 0)) {
-      bVar1 = false;
+  if (o->f14 == 0) {
+    if (o->f18 == 0 || o->f1c != 0 || (o->flags & 0x100) != 0) {
+      ok = 0;
+    } else {
+      ok = 1;
     }
-    if (((*param_1 & 0x80) == 0) && (!bVar1)) {
+    if ((o->flags & 0x80) == 0 && ok == 0) {
       return;
     }
-    stack_pair_10.second = 7;
-    param_1[5] = 1;
-  }
-  else {
-    if ((param_1[6] == 0) && ((*param_1 & 0x100) != 0)) {
-      param_1[6] = 1;
+    p.second = 7;
+    o->f14 = 1;
+  } else {
+    if (o->f18 == 0 && (o->flags & 0x100) != 0) {
+      o->f18 = 1;
     }
-    if ((param_1[7] == 0) || (param_1[6] != 0)) {
-      if (((*param_1 & 0x100) == 0) && (param_1[7] == 0)) {
+    if (o->f1c == 0 || o->f18 != 0) {
+      if ((o->flags & 0x100) == 0 && o->f1c == 0) {
         return;
       }
-      stack_pair_10.second = 8;
+      p.second = 8;
+    } else {
+      p.second = 9;
     }
-    else {
-      stack_pair_10.second = 9;
-    }
-    param_1[5] = 0;
+    o->f14 = 0;
   }
-  stack_pair_10.first = param_2;
-  fn_824BF8A8(param_3,&stack_pair_10.first);
-  return;
+  p.first = a;
+  fn_824BF8A8(c, &p);
 }
-

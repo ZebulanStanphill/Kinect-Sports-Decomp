@@ -1,11 +1,6 @@
-extern int fn_82EEE8D8();
-
-
-void fn_82F40AE8(int param_1)
-
-{
-  param_1 = param_1 - *(int *)(param_1 + -4);
-  fn_82EEE8D8(param_1 + *(int *)(*(int *)(param_1 + -0xc) + 8) + -0xc);
-  return;
+extern void fn_82EEF310(void *);
+void fn_82F40AE8(char *p) {
+ char *base=p-*(int *)(p-4);
+ int *vt=*(int **)(base-0xc);
+ fn_82EEF310(base+vt[2]+0x70);
 }
-

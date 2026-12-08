@@ -1,40 +1,42 @@
-extern int fn_8253FE20();
+typedef struct Smoother_8262EB98 {
+    float current[5];  /* 0x0 */
+    float target[5];   /* 0x14 */
+    float velocity[5]; /* 0x28 */
+    unsigned int active; /* 0x3c */
+    int countdown;       /* 0x40 */
+} Smoother_8262EB98;
 
+extern void fn_8253FE20(float *value, float target, float *velocity, float rate);
 
-void fn_8262EB98(unsigned __int64 param_1,float *param_2,unsigned __int64 param_3)
-
+void fn_8262EB98(Smoother_8262EB98 *self, float rate)
 {
-  float fVar1;
-  float fVar2;
-  __int64 lVar3;
-  
-  fVar1 = param_2[0xf];
-  if (((unsigned int)fVar1 & 1) != 0) {
-    lVar3 = fn_8253FE20((double)param_2[5],param_1,param_2,param_3,param_2 + 10);
-    fn_8253FE20((double)param_2[6],lVar3 + 4,param_3,lVar3 + 0x2c);
-    fn_8253FE20((double)param_2[7],param_2 + 2,param_3,param_2 + 0xc);
-  }
-  if (((unsigned int)fVar1 & 2) != 0) {
-    fn_8253FE20((double)param_2[8],param_2 + 3,param_3,param_2 + 0xd);
-  }
-  if (((unsigned int)fVar1 & 4) != 0) {
-    fn_8253FE20((double)param_2[9],param_2 + 4,param_3,param_2 + 0xe);
-  }
-  fVar2 = param_2[0x10];
-  param_2[0x10] = (float)((int)fVar2 + -1);
-  if ((int)fVar2 < 1) {
-    if ((((((unsigned int)fVar1 & 1) != 0) && (*param_2 == param_2[5])) && (param_2[1] == param_2[6])) &&
-       (param_2[2] == param_2[7])) {
-      param_2[0xf] = (float)((unsigned int)param_2[0xf] & 0xfffffffe);
-    }
-    if ((((unsigned int)fVar1 & 2) != 0) && (param_2[3] == param_2[8])) {
-      param_2[0xf] = (float)((unsigned int)param_2[0xf] & 0xfffffffd);
-    }
-    if ((((unsigned int)fVar1 & 4) != 0) && (param_2[4] == param_2[9])) {
-      param_2[0xf] = (float)((unsigned int)param_2[0xf] & 0xfffffffb);
-    }
-    param_2[0x10] = 7.00649e-45;
-  }
-  return;
-}
+    unsigned int active = self->active;
+    int position = active & 1;
+    int scale = active & 2;
+    int alpha = active & 4;
 
+    if (position != 0) {
+        fn_8253FE20(&self->current[0], self->target[0], &self->velocity[0], rate);
+        fn_8253FE20(&self->current[1], self->target[1], &self->velocity[1], rate);
+        fn_8253FE20(&self->current[2], self->target[2], &self->velocity[2], rate);
+    }
+    if (scale != 0) {
+        fn_8253FE20(&self->current[3], self->target[3], &self->velocity[3], rate);
+    }
+    if (alpha != 0) {
+        fn_8253FE20(&self->current[4], self->target[4], &self->velocity[4], rate);
+    }
+    if (self->countdown-- <= 0) {
+        if (position != 0 && self->current[0] == self->target[0] &&
+            self->current[1] == self->target[1] && self->current[2] == self->target[2]) {
+            self->active &= ~1;
+        }
+        if (scale != 0 && self->current[3] == self->target[3]) {
+            self->active &= ~2;
+        }
+        if (alpha != 0 && self->current[4] == self->target[4]) {
+            self->active &= ~4;
+        }
+        self->countdown = 5;
+    }
+}

@@ -1,30 +1,47 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 
 
-unsigned __int64 fn_826D7B50(int *param_1,unsigned int *param_2,unsigned __int64 param_3)
+typedef struct { unsigned next; unsigned hash; unsigned key; unsigned pad; } Ent;
+typedef struct { char *base; } Tab;
+extern int fn_8268AE50(unsigned, unsigned);
 
+int fn_826D7B50(Tab *t, unsigned **k, unsigned hash)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  
-  iVar3 = (int)param_3;
-  iVar4 = iVar3 * 0x10 + *param_1;
-  if ((*(int *)(iVar4 + 8) != -2) && (*(int *)(iVar4 + 0xc) == iVar3)) {
-    while( true ) {
-      if ((*(int *)(iVar4 + 0xc) == iVar3) &&
-         (iVar2 = thunk_FUN_82f65ac0(((unsigned __int64)*(unsigned int *)(iVar4 + 0x10) & 0xfffffffc) + 8,
-                                     ((unsigned __int64)*(unsigned int *)*param_2 & 0xfffffffc) + 8), iVar2 == 0))
-      {
-        return param_3;
-      }
-      uVar1 = *(unsigned int *)(iVar4 + 8);
-      param_3 = (unsigned __int64)uVar1;
-      if (uVar1 == 0xffffffff) break;
-      iVar4 = uVar1 * 0x10 + *param_1;
+  unsigned idx = hash;
+  Ent *e = (Ent *)(t->base + idx * 16 + 8);
+  if (e->next != 0xfffffffe && e->hash == hash) {
+    for (;;) {
+      if (e->hash == hash && fn_8268AE50((e->key & ~3u) + 8, (**k & ~3u) + 8) == 0) return idx;
+      idx = e->next;
+      if (idx == 0xffffffff) break;
+      e = (Ent *)(t->base + idx * 16 + 8);
     }
   }
-  return 0xffffffffffffffff;
+  return -1;
 }
-

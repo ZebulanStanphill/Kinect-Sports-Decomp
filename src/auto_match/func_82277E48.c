@@ -1,94 +1,78 @@
-#define NAN(x) ((x) != (x))
-extern int fn_82278030();
-extern int fn_82540078();
-extern int fn_82F6A548();
-extern int fn_82F6A594();
-extern unsigned int lbl_821917B4;
-extern unsigned int lbl_821917D4;
-extern unsigned int lbl_82193D10;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_82195840;
-extern unsigned int lbl_821958EC;
-extern unsigned int lbl_82195D40;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_58;
+typedef struct Vec2_82277E48 {
+    float x;
+    float y;
+} Vec2_82277E48;
 
+typedef struct Camera_82277E48 {
+    int mode;                   /* 0x00 */
+    unsigned char pad4[0x10];
+    Vec2_82277E48 target;       /* 0x14 */
+    Vec2_82277E48 position;     /* 0x1c */
+    unsigned char pad24[0x20];
+    unsigned char snapped;      /* 0x44 */
+    unsigned char pad45[0x3];
+    void *focus;                /* 0x48 */
+    void **begin;               /* 0x4c */
+    void **end;                 /* 0x50 */
+} Camera_82277E48;
 
-/* WARNING: Removing unreachable block (ram,0x82277ed8) */
+extern unsigned char fn_82278030(void *item, Vec2_82277E48 *target, float elapsed, int mode,
+                                 unsigned char *snapped);
+extern float fn_82540078(float rate, float elapsed);
 
-void fn_82277E48(unsigned __int64 param_1,unsigned __int64 param_2)
-
+static __forceinline float Clamp_82277E48(float value, float minimum, float maximum)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  unsigned char bVar5;
-  unsigned char bVar6;
-  unsigned int *puVar7;
-  double extraout_f1;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  unsigned __int64 uStack_58;
-  
-  iVar4 = fn_82F6A548();
-  uStack_58 = *(unsigned __int64 *)(iVar4 + 0x14);
-  bVar6 = 0;
-  *(unsigned int *)(iVar4 + 0x48) = 0;
-  dVar9 = extraout_f1;
-  if ((param_2 & 0xff) != 0) {
-    for (puVar7 = *(unsigned int **)(iVar4 + 0x4c); puVar7 != *(unsigned int **)(iVar4 + 0x50);
-        puVar7 = puVar7 + 1) {
-      bVar5 = fn_82278030(dVar9,*puVar7,&uStack_58);
-      bVar6 = bVar6 | bVar5;
-      if (bVar5 != 0) {
-        *(unsigned int *)(iVar4 + 0x48) = *puVar7;
-      }
-    }
-  }
-  dVar10 = (double)(float)(dVar9 * (double)lbl_82195D40);
-  if (bVar6 == 0) {
-    dVar11 = (double)(float)(dVar9 * (double)lbl_821958EC);
-    dVar8 = (double)fn_82540078((double)lbl_821917B4,dVar9);
-    fVar1 = lbl_82193D10;
-  }
-  else {
-    dVar11 = (double)(float)(dVar9 * (double)lbl_82195840);
-    dVar8 = (double)fn_82540078((double)lbl_821917D4,dVar9);
-    fVar1 = lbl_821917D4;
-  }
-  dVar9 = (double)fn_82540078((double)fVar1,dVar9);
-  fVar3 = ltcg_pool_0_0f;
-  dVar8 = (double)(float)((double)(float)((double)(((unsigned __int64)(uStack_58) >> 0) & 0xFFFFFFFF) - (double)*(float *)(iVar4 + 0x1c)
-                                         ) * dVar8);
-  dVar9 = (double)(float)((double)((((unsigned __int64)(uStack_58) >> 32) & 0xFFFFFFFF) - *(float *)(iVar4 + 0x20)) * dVar9);
-  fVar1 = (float)(dVar8 - -dVar11);
-  fVar2 = (float)(dVar9 - -dVar10);
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar1 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar1) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    dVar8 = -dVar11;
-  }
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((fVar2 < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN(fVar2) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    dVar9 = -dVar10;
-  }
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)(((float)(dVar8 - dVar11) < ltcg_pool_0_0f) << 2) |
-                (unsigned int)(NAN((float)(dVar8 - dVar11)) || NAN(ltcg_pool_0_0f)) << 2)) < 0.0) {
-    dVar11 = dVar8;
-  }
-  *(float *)(iVar4 + 0x1c) = (float)((double)*(float *)(iVar4 + 0x1c) + dVar11);
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)(((float)(dVar9 - dVar10) < fVar3) << 2) |
-                (unsigned int)(NAN((float)(dVar9 - dVar10)) || NAN(fVar3)) << 2)) < 0.0) {
-    dVar10 = dVar9;
-  }
-  *(float *)(iVar4 + 0x20) = (float)((double)*(float *)(iVar4 + 0x20) + dVar10);
-  fn_82F6A594(bVar6);
-  return;
+    value = value - minimum >= 0.0f ? value : minimum;
+    return value - maximum >= 0.0f ? maximum : value;
 }
 
+unsigned char fn_82277E48(Camera_82277E48 *self, unsigned char active, float elapsed)
+{
+    Vec2_82277E48 target;
+    unsigned char snapped;
+    unsigned char found;
+    void **it;
+    float limitX;
+    float limitY;
+    float dampX;
+    float dampY;
+    float rateY;
+    float rateX;
+    float dx;
+    float dy;
+
+    found = 0;
+    snapped = 0;
+    self->focus = 0;
+    target = self->target;
+    if (active) {
+        for (it = self->begin; it != self->end; it++) {
+            unsigned char hit = fn_82278030(*it, &target, elapsed, self->mode, &snapped);
+
+            found = found | hit;
+            if (hit) {
+                self->focus = *it;
+            }
+        }
+    }
+    if (snapped) {
+        self->snapped = 1;
+    }
+    limitY = elapsed * 900.0f;
+    if (found) {
+        limitX = elapsed * 1200.0f;
+        rateX = 0.1f;
+        rateY = 0.1f;
+    } else {
+        limitX = elapsed * 1800.0f;
+        rateX = 0.25f;
+        rateY = 0.15f;
+    }
+    dampX = fn_82540078(rateX, elapsed);
+    dampY = fn_82540078(rateY, elapsed);
+    dx = (target.x - self->position.x) * dampX;
+    dy = (target.y - self->position.y) * dampY;
+    self->position.x = self->position.x + Clamp_82277E48(dx, -limitX, limitX);
+    self->position.y = self->position.y + Clamp_82277E48(dy, -limitY, limitY);
+    return found;
+}

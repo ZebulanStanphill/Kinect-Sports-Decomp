@@ -1,22 +1,26 @@
-extern unsigned int lbl_8326B430;
-extern unsigned int lbl_8326B434;
+typedef struct Key_825444B8 {
+    void *a;
+    void *b;
+    int id0;
+    int id1;
+} Key_825444B8;
 
+extern int lbl_8326B370[0x52];
+extern char lbl_8326AF58[0x3f8];
 
-unsigned __int64 fn_825444B8(int *param_1)
-
+void *fn_825444B8(Key_825444B8 *k)
 {
-  if (param_1[2] != lbl_8326B430) {
-    if (*param_1 == 0) {
-      return 0xffffffff8326b0f8;
+    if (k->id0 == lbl_8326B370[0x30]) {
+        if (k->id1 == lbl_8326B370[0x31]) {
+            return lbl_8326AF58 + 0x138;
+        }
+        if (k->b == 0) {
+            return lbl_8326AF58 + 0x208;
+        }
+        return lbl_8326AF58 + 0x23c;
     }
-    return 0xffffffff8326b12c;
-  }
-  if (param_1[3] == lbl_8326B434) {
-    return 0xffffffff8326b090;
-  }
-  if (param_1[1] == 0) {
-    return 0xffffffff8326b160;
-  }
-  return 0xffffffff8326b194;
+    if (k->a == 0) {
+        return lbl_8326AF58 + 0x1a0;
+    }
+    return lbl_8326AF58 + 0x1d4;
 }
-

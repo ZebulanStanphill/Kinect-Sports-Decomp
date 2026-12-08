@@ -1,54 +1,37 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82CEC688();
+extern void fn_82CEC688(__vector4 *, const __vector4 *, const __vector4 *);
+extern __vector4 __vaddfp(__vector4, __vector4);
 
-void fn_830B5018(unsigned int r3, unsigned int r4, unsigned int r5)
+static __forceinline void AddVector(__vector4 *out, const __vector4 *value)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
+    *out = __vaddfp(*out, *value);
+}
 
-    r27 = r4;
-    r23 = r5;
-    r31 = r3 + (32);
-    r24 = 2;
-    r25 = -16;
-L_830B5038:
-    r26 = r27 + (48);
-    r30 = r23;
-    r28 = 2;
-L_830B5044:
-    r5 = r30;
-    r4 = r27;
-    r3 = ((unsigned int)stack) + (80);
-    fn_82CEC688(r3, r4, r5);
-    r29 = r31 + (-32);
-    r5 = r30 + (96);
-    r4 = r26;
-    r3 = r29;
-    fn_82CEC688(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r29);
-    r10 = ((unsigned int)stack) + (96);
-    r9 = ((unsigned int)stack) + (112);
-    r28 = r28 + (-1);
-    r30 = r30 + (48);
-    v13 = *(const __vector4 *)(r11);
-    v12 = __vaddfp(v0, v13);
-    v11 = *(const __vector4 *)(r10);
-    v10 = *(const __vector4 *)(r9);
-    *(__vector4 *)(r29) = v12;
-    v9 = *(const __vector4 *)(((const char *)(r31) + (int)(r25)));
-    v8 = __vaddfp(v9, v11);
-    *(__vector4 *)(((const char *)(r31) + (int)(r25))) = v8;
-    v7 = *(const __vector4 *)(r31);
-    v6 = __vaddfp(v7, v10);
-    *(__vector4 *)(r31) = v6;
-    r31 = r31 + (48);
-    if (((r28) != (0))) goto L_830B5044;
-    r24 = r24 + (-1);
-    r27 = r27 + (96);
-    if (((r24) != (0))) goto L_830B5038;
-    return;
+void fn_830B5018(__vector4 *out, const __vector4 *left, const __vector4 *right)
+{
+    int row;
+    int column;
+    out += 2;
+    for (row = 0; row < 2; row++) {
+        const __vector4 *cursor = right;
+        for (column = 0; column < 2; column++) {
+            __vector4 temp[3];
+            fn_82CEC688(temp, left, cursor);
+            fn_82CEC688(out - 2, left + 3, cursor + 6);
+            {
+                __vector4 sum = __vaddfp(out[-2], temp[0]);
+                __vector4 second = temp[1];
+                __vector4 third = temp[2];
+                out[-2] = sum;
+                AddVector(out - 1, &second);
+                AddVector(out, &third);
+            }
+            cursor += 3;
+            out += 3;
+        }
+        left += 6;
+    }
 }

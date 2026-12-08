@@ -1,114 +1,137 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Array_830195D8 {
+    struct Entry_830195D8 *data;
+    unsigned int count;
+    int tag;
+} Array_830195D8;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82FA5190();
-extern unsigned char fn_83018220();
-extern int fn_83018BC0();
-extern int fn_830195D8();
-extern int fn_83019D98();
-extern unsigned int lbl_831BC768;
+typedef struct Entry_830195D8 Entry_830195D8;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Record_83019140 {
+    unsigned int key;     /* 0x0 */
+    unsigned int flags;   /* 0x4 */
+    Array_830195D8 array; /* 0x8 */
+    int reserved14;
+    int reserved18;
+    int reserved1c;
+    int reserved20;
+    int index; /* 0x24 */
+    int reserved28;
+    int reserved2c;
+    void *context; /* 0x30 */
+} Record_83019140;
 
-int fn_83019140(void *param_1,ulonglong param_2,uint param_3,void *param_4,uint param_5)
+typedef struct Active_83019140 {
+    struct Active_83019140 *next;
+    Record_83019140 record;
+} Active_83019140;
 
+typedef struct Pending_83019140 {
+    struct Pending_83019140 *next; /* 0x0 */
+    unsigned int value;            /* 0x4 */
+    unsigned int key;              /* 0x8 */
+} Pending_83019140;
+
+typedef struct PendingList_83019140 {
+    Pending_83019140 *head; /* 0x0 */
+    Pending_83019140 *tail; /* 0x4 */
+    Pending_83019140 *free; /* 0x8 */
+    char pad0c[8];
+    int count; /* 0x14 */
+} PendingList_83019140;
+
+typedef struct Self_83018220 {
+    char pad00[0x6c0];
+    PendingList_83019140 pending;
+    char pad6d8[8];
+    Active_83019140 *active;
+    char pad6e4[0x3c];
+    char lock[0x1c];
+} Self_83018220;
+
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void *lbl_831BC768;
+extern void fn_82FA5190(void *, void *);
+extern unsigned char fn_83018220(Self_83018220 *, unsigned int, unsigned int, unsigned char);
+extern void fn_83018BC0(Self_83018220 *, unsigned int);
+extern int fn_830195D8(Array_830195D8 *, const Entry_830195D8 *, unsigned int, int);
+extern Record_83019140 *fn_83019D98(Active_83019140 **);
+
+int fn_83019140(Self_83018220 *self, unsigned int key, unsigned int flags, const Entry_830195D8 *entries,
+                unsigned int count)
 {
-  undefined4 *puVar1;
-  uint uVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  dword dVar5;
-  uint *puVar6;
-  int iVar7;
-  int iVar8;
-  
-  iVar8 = (int)param_1 + 0x720;
-  RtlEnterCriticalSection(iVar8);
-  puVar1 = *(undefined4 **)((int)param_1 + 0x6e0);
-  while( true ) {
-    if (puVar1 == (undefined4 *)0x0) {
-      puVar6 = (uint *)fn_83019D98((void *)((int)param_1 + 0x6e0));
-      if (puVar6 == (uint *)0x0) {
-        iVar7 = 2;
-      }
-      else {
-        *puVar6 = (uint)param_2;
-        puVar6[1] = param_3;
-        iVar7 = fn_830195D8(puVar6 + 2,param_4,param_5,0);
-        dVar5 = lbl_831BC768;
-        if (iVar7 == 1) {
-          puVar6[10] = 0;
-          puVar6[8] = 0;
-          puVar6[9] = 0xffffffff;
-          puVar6[0xb] = 0;
-          puVar6[0xc] = dVar5;
-          puVar6[7] = 0;
-          puVar6[5] = 0;
-          puVar6[6] = 0;
+    void *lock = self->lock;
+    Active_83019140 *active;
+    Record_83019140 *record;
+    Pending_83019140 *pending;
+    Pending_83019140 *previous;
+    PendingList_83019140 *list;
+    int status;
+
+    RtlEnterCriticalSection(lock);
+    for (active = self->active; active; active = active->next) {
+        if (active->record.key == key) {
+            Array_830195D8 *array = &active->record.array;
+            active->record.flags = flags;
+            if (array->data) {
+                fn_82FA5190(lbl_831BC768, array->data);
+                array->data = 0;
+            }
+            array->count = 0;
+            array->tag = 0;
+            status = fn_830195D8(array, entries, count, 0);
+            RtlLeaveCriticalSection(lock);
+            return status;
         }
-        else {
-          fn_83018BC0(param_1,param_2);
-        }
-      }
-      puVar1 = *(undefined4 **)((int)param_1 + 0x6c0);
-      puVar4 = (undefined4 *)0x0;
-      while (puVar3 = puVar1, puVar3 != (undefined4 *)0x0) {
-        if ((ulonglong)(uint)puVar3[2] == (param_2 & 0xffffffff)) {
-          puVar1 = (undefined4 *)*puVar3;
-          uVar2 = puVar3[1];
-          if (puVar3 == *(undefined4 **)((int)param_1 + 0x6c0)) {
-            *(undefined4 **)((int)param_1 + 0x6c0) = puVar1;
-          }
-          else {
-            *puVar4 = puVar1;
-          }
-          if (puVar3 == *(undefined4 **)((int)param_1 + 0x6c4)) {
-            *(undefined4 **)((int)param_1 + 0x6c4) = puVar4;
-          }
-          *puVar3 = *(undefined4 *)((int)param_1 + 0x6c8);
-          *(undefined4 **)((int)param_1 + 0x6c8) = puVar3;
-          *(int *)((int)param_1 + 0x6d4) = *(int *)((int)param_1 + 0x6d4) + -1;
-          fn_83018220(param_1,uVar2,(uint)param_2,'\0');
-        }
-        else {
-          puVar1 = (undefined4 *)*puVar3;
-          puVar4 = puVar3;
-        }
-      }
-      RtlLeaveCriticalSection(iVar8);
-      return iVar7;
     }
-    if ((ulonglong)(uint)puVar1[1] == (param_2 & 0xffffffff)) break;
-    puVar1 = (undefined4 *)*puVar1;
-  }
-  puVar1[2] = param_3;
-  if ((void *)puVar1[3] != (void *)0x0) {
-    fn_82FA5190(lbl_831BC768,(void *)puVar1[3]);
-    puVar1[3] = 0;
-  }
-  puVar1[4] = 0;
-  puVar1[5] = 0;
-  iVar7 = fn_830195D8(puVar1 + 3,param_4,param_5,0);
-  RtlLeaveCriticalSection(iVar8);
-  return iVar7;
+    record = fn_83019D98(&self->active);
+    previous = 0;
+    if (record) {
+        Array_830195D8 *array = &record->array;
+        record->key = key;
+        record->flags = flags;
+        status = fn_830195D8(array, entries, count, 0);
+        if (status == 1) {
+            void *context = lbl_831BC768;
+            record->reserved28 = 0;
+            record->reserved20 = 0;
+            record->index = -1;
+            record->reserved2c = 0;
+            record->context = context;
+            record->reserved1c = 0;
+            record->reserved14 = 0;
+            record->reserved18 = 0;
+        } else {
+            fn_83018BC0(self, key);
+        }
+    } else {
+        status = 2;
+    }
+
+    list = &self->pending;
+    pending = list->head;
+    while (pending) {
+        if (pending->key == key) {
+            Pending_83019140 *next = pending->next;
+            unsigned int value = pending->value;
+            if (pending == list->head) {
+                list->head = next;
+            } else {
+                previous->next = next;
+            }
+            if (pending == list->tail) {
+                list->tail = previous;
+            }
+            pending->next = list->free;
+            list->free = pending;
+            --list->count;
+            fn_83018220(self, value, key, 0);
+            pending = next;
+        } else {
+            previous = pending;
+            pending = pending->next;
+        }
+    }
+    RtlLeaveCriticalSection(lock);
+    return status;
 }

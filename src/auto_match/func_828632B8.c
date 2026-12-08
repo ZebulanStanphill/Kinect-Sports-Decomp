@@ -1,63 +1,46 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern void *memcpy(void *, const void *, unsigned int);
+extern void fn_82811700(const void *source, void *out);
+extern void fn_8285AF28(const void *first, const void *second, void *out);
+extern void fn_8285AFA0(const void *, const void *, const void *, const void *, void *, void *);
 
-extern unsigned int DAT_832116ac;
-extern unsigned int DAT_832116b0[];
-extern void fn_82811700();
-extern void fn_8285AF28();
-extern void fn_8285AFA0();
-extern unsigned int lbl_832116A8;
-extern int memcpy();
+typedef struct Entry_828632B8 {
+    unsigned int key; // 0x00
+    char padding[0xa8];
+    char bounds[0x18]; // 0xac
+    float minimum[2];  // 0xc4
+    float maximum[2];  // 0xcc
+} Entry_828632B8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Table_828632B8 {
+    unsigned short count; // 0x00
+    unsigned short padding;
+    unsigned short capacity; // 0x04
+    unsigned short padding6;
+    Entry_828632B8 *entries; // 0x08
+} Table_828632B8;
 
-void fn_828632B8(int param_1,undefined8 param_2,void *param_3,void *param_4)
+extern Table_828632B8 lbl_832116A8;
 
+void fn_828632B8(unsigned int key, const void *bounds, const void *minimum, const void *maximum)
 {
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  int *piVar4;
-  
-  piVar1 = DAT_832116b0;
-  iVar2 = 0;
-  uVar3 = (uint)lbl_832116A8;
-  piVar4 = DAT_832116b0;
-  if (lbl_832116A8 != 0) {
-    do {
-      if (param_1 == *piVar4) {
-        fn_8285AF28(piVar4 + 0x2b,(void *)param_2,piVar4 + 0x2b);
-        fn_8285AFA0(piVar4 + 0x31,piVar4 + 0x33,param_3,param_4,piVar4 + 0x31,piVar4 + 0x33);
-        return;
-      }
-      iVar2 = iVar2 + 1;
-      piVar4 = piVar4 + 0x35;
-    } while (iVar2 < (int)(uint)lbl_832116A8);
-  }
-  if (uVar3 < DAT_832116ac) {
-    DAT_832116b0[uVar3 * 0x35] = param_1;
-    lbl_832116A8 = lbl_832116A8 + 1;
-    memcpy(piVar1 + uVar3 * 0x35 + 0x2b,param_2,0x18);
-    fn_82811700(param_3,piVar1 + uVar3 * 0x35 + 0x31);
-    fn_82811700(param_4,piVar1 + uVar3 * 0x35 + 0x33);
-  }
-  return;
+    int count = lbl_832116A8.count;
+    Entry_828632B8 *entries = lbl_832116A8.entries;
+    Entry_828632B8 *entry = entries;
+    int i;
+
+    for (i = 0; i < count; i++, entry++) {
+        if (key == entry->key) {
+            fn_8285AF28(entry->bounds, bounds, entry->bounds);
+            fn_8285AFA0(entry->minimum, entry->maximum, minimum, maximum, entry->minimum, entry->maximum);
+            return;
+        }
+    }
+    if ((unsigned int)count < lbl_832116A8.capacity) {
+        entry = &entries[count];
+        entry->key = key;
+        lbl_832116A8.count = count + 1;
+        memcpy(entry->bounds, bounds, 0x18);
+        fn_82811700(minimum, entry->minimum);
+        fn_82811700(maximum, entry->maximum);
+    }
 }

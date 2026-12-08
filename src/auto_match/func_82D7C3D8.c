@@ -1,40 +1,62 @@
-void fn_82D7C3D8(int *param_1,int *param_2,int *param_3,unsigned int *param_4,unsigned int *param_5)
+typedef struct Body_82D7C3D8 {
+    char pad0[0xc];
+    int material; /* 0xc */
+} Body_82D7C3D8;
 
+typedef struct PairInfo_82D7C3D8 {
+    signed char enabled;
+    char pad1[0x13];
+} PairInfo_82D7C3D8;
+
+typedef struct Response_82D7C3D8 {
+    int mode;
+    char pad4[0x4c];
+} Response_82D7C3D8;
+
+typedef struct Tables_82D7C3D8 {
+    char pad0[0x1a0];
+    unsigned char pairIndex[32][32]; /* 0x1a0 */
+    char pad5a0[0x410];
+    PairInfo_82D7C3D8 pairs[32]; /* 0x9b0 */
+    char padc30[0x280];
+    unsigned char responseA[32][32]; /* 0xeb0 */
+    unsigned char responseB[32][32]; /* 0x12b0 */
+    char pad16b0[0x40];
+    Response_82D7C3D8 responses[1]; /* 0x16f0 */
+} Tables_82D7C3D8;
+
+typedef struct Context_82D7C3D8 {
+    Tables_82D7C3D8 *tables; /* 0x0 */
+    int pad4[4];
+    int useB; /* 0x14 */
+} Context_82D7C3D8;
+
+void fn_82D7C3D8(Body_82D7C3D8 **bodyA, Body_82D7C3D8 **bodyB, Context_82D7C3D8 *context,
+                 unsigned int *outResponse, int *outSwapped)
 {
-  unsigned char bVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  
-  iVar7 = *param_3;
-  iVar3 = *(int *)(*param_1 + 0xc);
-  iVar4 = *(int *)(*param_2 + 0xc);
-  iVar5 = iVar3 * 0x20 + iVar4 + iVar7;
-  if (param_3[5] == 0) {
-    bVar1 = *(unsigned char *)(iVar5 + 0xeb0);
-  }
-  else {
-    bVar1 = *(unsigned char *)(iVar5 + 0x12b0);
-  }
-  uVar6 = (unsigned int)LZCOUNT(*(int *)((unsigned int)bVar1 * 0x50 + iVar7 + 0x16f0) + -2) >> 5;
-  if (bVar1 == 1) {
-    cVar2 = *(char *)((*(unsigned char *)((iVar3 + 0xd) * 0x20 + iVar4 + iVar7) + 0x7c) * 0x14 + iVar7);
-    uVar6 = (int)cVar2 + ((1 - cVar2) - (unsigned int)(cVar2 == '\0'));
-  }
-  *param_5 = uVar6;
-  if (uVar6 != 0) {
-    iVar7 = iVar4 * 0x20 + iVar3 + iVar7;
-    if (param_3[5] != 0) {
-      *param_4 = (unsigned int)*(unsigned char *)(iVar7 + 0x12b0);
-      return;
-    }
-    *param_4 = (unsigned int)*(unsigned char *)(iVar7 + 0xeb0);
-    return;
-  }
-  *param_4 = (unsigned int)bVar1;
-  return;
-}
+    Tables_82D7C3D8 *tables = context->tables;
+    int a = (*bodyA)->material;
+    int b = (*bodyB)->material;
+    int response;
+    int swapped;
 
+    if (context->useB != 0) {
+        response = tables->responseB[a][b];
+    } else {
+        response = tables->responseA[a][b];
+    }
+    swapped = tables->responses[response].mode == 2;
+    if (response == 1) {
+        swapped = tables->pairs[tables->pairIndex[a][b]].enabled != 0;
+    }
+    *outSwapped = swapped;
+    if (swapped != 0) {
+        if (context->useB != 0) {
+            *outResponse = tables->responseB[b][a];
+        } else {
+            *outResponse = tables->responseA[b][a];
+        }
+    } else {
+        *outResponse = response;
+    }
+}

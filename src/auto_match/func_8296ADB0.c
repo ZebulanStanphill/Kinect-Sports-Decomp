@@ -1,281 +1,243 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Reg_8296ADB0 {
+    unsigned int pad0;
+    unsigned int flags; /* 0x04 */
+} Reg_8296ADB0;
 
-extern int fn_829632A0();
-extern unsigned __int64 fn_829632F0();
-extern int fn_82963A30();
-extern int fn_829699A0();
-extern void fn_82BA02A8();
+typedef struct Val_8296ADB0 {
+    unsigned int flags; /* 0x00 */
+    unsigned int regIdx; /* 0x04 */
+    int idx8; /* 0x08 */
+    int pad0c[5];
+    double value; /* 0x20 */
+    int pad28[2];
+    unsigned int alias; /* 0x30 */
+    int pad34[5];
+    unsigned int defIns; /* 0x48 */
+} Val_8296ADB0;
 
-/* WARNING: Inlined function: __savegprlr_16 */
+typedef struct Ins_8296ADB0 {
+    unsigned int op; /* 0x00 */
+    unsigned int argCount; /* 0x04 */
+    unsigned int *args; /* 0x08 */
+    unsigned int outCount; /* 0x0c */
+    unsigned int *outs; /* 0x10 */
+    unsigned int pad14[24]; /* total 0x74 bytes */
+} Ins_8296ADB0;
 
-ulonglong fn_8296ADB0(int param_1,uint *param_2,int param_3,int param_4,int param_5,int param_6)
+typedef struct Ctx_8296ADB0 {
+    char pad00[0x10];
+    Reg_8296ADB0 **regs; /* 0x10 */
+    Val_8296ADB0 **vals; /* 0x14 */
+    Ins_8296ADB0 **insns; /* 0x18 */
+} Ctx_8296ADB0;
 
+extern void fn_829632A0(Ins_8296ADB0 *ins);
+extern int fn_829632F0(Ins_8296ADB0 *dst, Ins_8296ADB0 *src);
+extern int fn_82963A30(Ins_8296ADB0 *ins, unsigned int op, unsigned int numIn, unsigned int numOut, int unk);
+extern int fn_829699A0(Ctx_8296ADB0 *ctx, Ins_8296ADB0 *ins, unsigned int dst, unsigned int s0, unsigned int s1);
+extern void fn_82BA02A8(Ins_8296ADB0 *ins);
+
+static __forceinline int EmitNewIns_8296ADB0(Ctx_8296ADB0 *ctx, Ins_8296ADB0 *ins, Ins_8296ADB0 *newIns,
+                                             unsigned int opMask, unsigned int dstIdx, unsigned int xAlias,
+                                             unsigned int innerAlias)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint *puVar4;
-  uint *puVar5;
-  uint *puVar6;
-  uint *puVar7;
-  uint *puVar8;
-  int iVar9;
-  ulonglong uVar10;
-  int *piVar11;
-  int *piVar12;
-  int iVar13;
-  uint uVar14;
-  uint uVar15;
-  int iVar16;
-  uint uVar17;
-  uint uVar18;
-  int iVar19;
-  undefined1 auStack_100 [8];
-  uint *puStack_f8;
-  int *piStack_f0;
-  
-  iVar9 = *(int *)(param_1 + 0x14);
-  puVar4 = *(uint **)(param_3 * 4 + iVar9);
-  uVar1 = *(uint *)(*(int *)(param_4 * 4 + iVar9) + 0x30);
-  uVar2 = *(uint *)(*(int *)(param_5 * 4 + iVar9) + 0x30);
-  uVar3 = *(uint *)(*(int *)(param_6 * 4 + iVar9) + 0x30);
-  uVar17 = *puVar4;
-  uVar14 = uVar17 & 0x40;
-  puVar5 = *(uint **)(uVar1 * 4 + iVar9);
-  puVar6 = *(uint **)(uVar2 * 4 + iVar9);
-  puVar7 = *(uint **)(uVar3 * 4 + iVar9);
-  uVar18 = *(uint *)(*(int *)(puVar4[1] * 4 + *(int *)(param_1 + 0x10)) + 4);
-  if ((uVar18 & 1) == 0) {
-    return 0;
-  }
-  if ((uVar18 & 0x1000) != 0) {
-    return 0;
-  }
-  if (((uVar17 & 0xe000000) == 0) && ((*param_2 & 0xfff00000) == 0x30000000)) {
-    uVar18 = *puVar7 | *puVar6;
-    if ((uVar18 & 0x8000000) == 0) {
-      if ((uVar18 & 0x4000000) != 0) {
-        uVar17 = uVar17 | 0x4000000;
-        goto LAB_8296ae90;
-      }
-      if ((uVar18 & 0x2000000) != 0) {
-        uVar17 = uVar17 | 0x2000000;
-        goto LAB_8296ae90;
-      }
+    int hr;
+    hr = fn_82963A30(newIns, opMask, 2, 1, 0);
+    if (hr < 0) {
+        return hr;
     }
-    else {
-      uVar17 = uVar17 | 0x8000000;
-LAB_8296ae90:
-      *puVar4 = uVar17;
+    hr = fn_829632F0(newIns, ins);
+    if (hr < 0) {
+        return hr;
     }
-    *puVar4 = *puVar7 & *puVar6 & 0x1f | *puVar4;
-  }
-  if ((((*puVar7 | *puVar6) & 0x40) != 0) && ((*param_2 & 0xfff00000) == 0x30000000)) {
-    uVar14 = 0x40;
-    *puVar4 = *puVar4 | 0x40;
-  }
-  if ((*param_2 & 0xfff00000) == 0x30000000) {
-    if ((*puVar5 & 0x40) != 0) {
-      uVar14 = 0x40;
+    newIns->outs[0] = dstIdx;
+    newIns->args[0] = xAlias;
+    newIns->args[1] = innerAlias;
+    return fn_829699A0(ctx, newIns, dstIdx, xAlias, innerAlias);
+}
+
+int fn_8296ADB0(Ctx_8296ADB0 *ctx, Ins_8296ADB0 *ins, unsigned int dstIdx, unsigned int src0Idx,
+                unsigned int src1Idx, unsigned int src2Idx)
+{
+    Val_8296ADB0 *dst = ctx->vals[dstIdx];
+    unsigned int a0 = ctx->vals[src0Idx]->alias;
+    unsigned int a1 = ctx->vals[src1Idx]->alias;
+    unsigned int a2 = ctx->vals[src2Idx]->alias;
+    Val_8296ADB0 *v0 = ctx->vals[a0];
+    Val_8296ADB0 *v1 = ctx->vals[a1];
+    Val_8296ADB0 *v2 = ctx->vals[a2];
+    unsigned int dstFlags = dst->flags;
+    unsigned int hasFlag40 = dstFlags & 0x40;
+    unsigned int dstRegFlags = ctx->regs[dst->regIdx]->flags;
+    unsigned int r0Flags;
+    unsigned int r1IsConst;
+
+    if (!(dstRegFlags & 1)) {
+        return 0;
     }
-    *puVar4 = *puVar7 & *puVar6 & 0x1f | *puVar4;
-    if ((uVar1 == uVar2) && ((*puVar7 & 4) != 0)) {
-      *puVar4 = *puVar4 | 4;
+    if (dstRegFlags & 0x1000) {
+        return 0;
     }
-    if ((uVar1 == uVar3) && ((*puVar6 & 8) != 0)) {
-      *puVar4 = *puVar4 | 8;
-    }
-  }
-  if ((*param_2 & 0xfff00000) != 0x30000000) {
-    return 0;
-  }
-  if ((uVar14 != 0) || ((*puVar5 & 4) == 0)) {
-    iVar9 = *(int *)(param_1 + 0x10);
-    uVar17 = *(uint *)(*(int *)(puVar5[1] * 4 + iVar9) + 4);
-    if (((uVar17 & 0x100) != 0) && (puVar5[2] == 0xffffffff)) {
-      uVar18 = uVar2;
-      if (*(double *)(puVar5 + 8) < 0.0) {
-        uVar18 = uVar3;
-      }
-LAB_8296afd8:
-      puVar4[0xc] = uVar18;
-      return 0;
-    }
-    if (uVar2 != uVar3) {
-      uVar15 = *(uint *)(*(int *)(puVar6[1] * 4 + iVar9) + 4);
-      if (((((uVar15 & 0x100) == 0) || (puVar6[2] != 0xffffffff)) ||
-          ((*(uint *)(*(int *)(puVar7[1] * 4 + iVar9) + 4) & 0x100) == 0)) ||
-         ((puVar7[2] != 0xffffffff || (*(double *)(puVar6 + 8) != *(double *)(puVar7 + 8))))) {
-        if (uVar14 != 0) {
-          return 0;
+
+    if (!(dstFlags & 0xe000000) && (ins->op & 0xfff00000) == 0x30000000) {
+        unsigned int combined = v2->flags | v1->flags;
+        if (combined & 0x8000000) {
+            dst->flags = dstFlags | 0x8000000;
+        } else if (combined & 0x4000000) {
+            dst->flags = dstFlags | 0x4000000;
+        } else if (combined & 0x2000000) {
+            dst->flags = dstFlags | 0x2000000;
         }
-        if (puVar5[2] != 0xffffffff) {
-          return 0;
+        dst->flags |= (v2->flags & v1->flags & 0x1f);
+    }
+
+    if (((v2->flags | v1->flags) & 0x40) && (ins->op & 0xfff00000) == 0x30000000) {
+        hasFlag40 = 0x40;
+        dst->flags |= 0x40;
+    }
+
+    if ((ins->op & 0xfff00000) == 0x30000000) {
+        if (v0->flags & 0x40) {
+            hasFlag40 = 0x40;
         }
-        if (((((uVar17 & 2) != 0) &&
-             (puVar8 = *(uint **)(puVar5[0x12] * 4 + *(int *)(param_1 + 0x18)),
-             (*puVar8 & 0xfff00000) == 0x10100000)) &&
-            (((uVar15 & 0x100) != 0 &&
-             (((puVar6[2] == 0xffffffff && (*(double *)(puVar6 + 8) == 0.0)) &&
-              ((*(uint *)(*(int *)(puVar7[1] * 4 + iVar9) + 4) & 0x100) != 0)))))) &&
-           ((puVar7[2] == 0xffffffff && (*(double *)(puVar7 + 8) == 1.0)))) {
-          uVar18 = 0;
-          if (puVar8[3] != 0) {
-            iVar19 = 0;
-            do {
-              if (*(uint *)(iVar19 + puVar8[4]) == uVar1) break;
-              uVar18 = uVar18 + 1;
-              iVar19 = iVar19 + 4;
-            } while (uVar18 < puVar8[3]);
-          }
-          uVar18 = *(uint *)(*(int *)(*(int *)(uVar18 * 4 + puVar8[2]) * 4 +
-                                     *(int *)(param_1 + 0x14)) + 0x30);
-          if ((**(uint **)(uVar18 * 4 + *(int *)(param_1 + 0x14)) & 1) != 0) goto LAB_8296afd8;
+        dst->flags |= (v2->flags & v1->flags & 0x1f);
+        if (a0 == a1 && (v2->flags & 4)) {
+            dst->flags |= 4;
         }
-        if (((((uVar17 & 2) != 0) &&
-             (puVar8 = *(uint **)(puVar5[0x12] * 4 + *(int *)(param_1 + 0x18)),
-             (*puVar8 & 0xfff00000) == 0x20500000)) &&
-            (((uVar15 & 0x100) != 0 &&
-             (((puVar6[2] == 0xffffffff && (*(double *)(puVar6 + 8) == 0.0)) &&
-              ((*(uint *)(*(int *)(puVar7[1] * 4 + iVar9) + 4) & 0x100) != 0)))))) &&
-           ((puVar7[2] == 0xffffffff && (*(double *)(puVar7 + 8) == 1.0)))) {
-          uVar10 = 0;
-          if (puVar8[3] != 0) {
-            iVar19 = 0;
-            do {
-              if (*(uint *)(iVar19 + puVar8[4]) == uVar1) break;
-              uVar10 = uVar10 + 1;
-              iVar19 = iVar19 + 4;
-            } while ((uVar10 & 0xffffffff) < (ulonglong)puVar8[3]);
-          }
-          uVar18 = 0;
-          iVar13 = 1;
-          iVar19 = *(int *)(param_1 + 0x14);
-          do {
-            uVar14 = *(uint *)(*(int *)(*(int *)((int)(((longlong)(int)puVar8[3] *
-                                                        (longlong)(int)uVar18 + uVar10 & 0xffffffff)
-                                                      << 2) + puVar8[2]) * 4 + iVar19) + 0x30);
-            iVar16 = *(int *)(*(int *)(*(int *)(*(int *)((int)(((longlong)iVar13 *
-                                                                (longlong)(int)puVar8[3] + uVar10 &
-                                                               0xffffffff) << 2) + puVar8[2]) * 4 +
-                                               iVar19) + 0x30) * 4 + iVar19);
-            if ((((**(uint **)(uVar14 * 4 + iVar19) & 1) != 0) &&
-                ((*(uint *)(*(int *)(*(int *)(iVar16 + 4) * 4 + iVar9) + 4) & 0x100) != 0)) &&
-               ((*(int *)(iVar16 + 8) == -1 && (*(double *)(iVar16 + 0x20) < 0.0)))) {
-              puVar4[0xc] = uVar14;
-              return 0;
+        if (a0 == a2 && (v1->flags & 8)) {
+            dst->flags |= 8;
+        }
+    }
+
+    if ((ins->op & 0xfff00000) != 0x30000000) {
+        return 0;
+    }
+
+    if (!hasFlag40 && (v0->flags & 4)) {
+        dst->alias = a1;
+        return 0;
+    }
+
+    r0Flags = ctx->regs[v0->regIdx]->flags;
+    if ((r0Flags & 0x100) && v0->idx8 == -1) {
+        dst->alias = (v0->value >= 0.0) ? a1 : a2;
+        return 0;
+    }
+
+    if (a1 == a2) {
+        dst->alias = a1;
+        return 0;
+    }
+
+    r1IsConst = ctx->regs[v1->regIdx]->flags & 0x100;
+    if (r1IsConst && v1->idx8 == -1 && (ctx->regs[v2->regIdx]->flags & 0x100) && v2->idx8 == -1 &&
+        v1->value == v2->value) {
+        dst->alias = a1;
+        return 0;
+    }
+
+    if (hasFlag40) {
+        return 0;
+    }
+
+    if (v0->idx8 == -1 && (r0Flags & 2)) {
+        Ins_8296ADB0 *def = ctx->insns[v0->defIns];
+        if ((def->op & 0xfff00000) == 0x10100000 && r1IsConst && v1->idx8 == -1 && v1->value == 0.0 &&
+            (ctx->regs[v2->regIdx]->flags & 0x100) && v2->idx8 == -1 && v2->value == 1.0) {
+            unsigned int idx;
+            unsigned int argAlias;
+            for (idx = 0; idx < def->outCount; idx++) {
+                if (def->outs[idx] == a0) {
+                    break;
+                }
             }
-            uVar18 = uVar18 + 1;
-            iVar13 = iVar13 + -1;
-          } while (uVar18 < 2);
+            argAlias = ctx->vals[def->args[idx]]->alias;
+            if (ctx->vals[argAlias]->flags & 1) {
+                dst->alias = argAlias;
+                return 0;
+            }
         }
-        if ((uVar17 & 2) == 0) {
-          return 0;
-        }
-        puVar4 = *(uint **)(puVar5[0x12] * 4 + *(int *)(param_1 + 0x18));
-        if ((*puVar4 & 0xfff00000) != 0x20400000) {
-          return 0;
-        }
-        uVar17 = 0xffffffff;
-        if (((((uVar15 & 0x100) != 0) && (puVar6[2] == 0xffffffff)) &&
-            ((*(uint *)(*(int *)(puVar7[1] * 4 + iVar9) + 4) & 0x100) != 0)) &&
-           (puVar7[2] == 0xffffffff)) {
-          if ((*(double *)(puVar6 + 8) == 0.0) && (*(double *)(puVar7 + 8) == 1.0)) {
-            uVar17 = 0x20200000;
-          }
-          else {
-            if ((*(double *)(puVar6 + 8) != 1.0) || (*(double *)(puVar7 + 8) != 0.0))
-            goto LAB_8296b358;
-            uVar17 = 0x20300000;
-          }
-          uVar17 = uVar17 | 1;
-        }
-LAB_8296b358:
-        uVar18 = 0;
-        if (puVar4[3] != 0) {
-          iVar19 = 0;
-          do {
-            if (*(uint *)(iVar19 + puVar4[4]) == uVar1) break;
-            uVar18 = uVar18 + 1;
-            iVar19 = iVar19 + 4;
-          } while (uVar18 < puVar4[3]);
-        }
-        uVar1 = puVar4[3];
-        uVar14 = 0;
-        iVar19 = *(int *)(param_1 + 0x14);
-        piVar12 = (int *)(uVar18 * 4 + puVar4[2]);
-        piVar11 = (int *)((uVar1 + uVar18) * 4 + puVar4[2]);
-        while( true ) {
-          iVar13 = *(int *)(*(int *)(*piVar11 * 4 + iVar19) + 0x30);
-          uVar18 = *(uint *)(*(int *)(*piVar12 * 4 + iVar19) + 0x30);
-          iVar16 = *(int *)(iVar13 * 4 + iVar19);
-          if (((*(int *)(iVar16 + 8) == -1) &&
-              ((*(uint *)(*(int *)(*(int *)(iVar16 + 4) * 4 + iVar9) + 4) & 2) != 0)) &&
-             (puVar4 = *(uint **)(*(int *)(iVar16 + 0x48) * 4 + *(int *)(param_1 + 0x18)),
-             (*puVar4 & 0xfff00000) == 0x10100000)) break;
-LAB_8296b498:
-          uVar14 = uVar14 + 1;
-          piVar12 = piVar12 + uVar1;
-          piVar11 = piVar11 + -uVar1;
-          if (1 < uVar14) {
-            return 0;
-          }
-        }
-        uVar15 = 0;
-        if (puVar4[3] != 0) {
-          iVar16 = 0;
-          do {
-            if (*(int *)(iVar16 + puVar4[4]) == iVar13) break;
-            uVar15 = uVar15 + 1;
-            iVar16 = iVar16 + 4;
-          } while (uVar15 < puVar4[3]);
-        }
-        uVar15 = *(uint *)(*(int *)(*(int *)(uVar15 * 4 + puVar4[2]) * 4 + *(int *)(param_1 + 0x14))
-                          + 0x30);
-        if (uVar17 != 0xffffffff) goto LAB_8296b4c0;
-        if ((uVar2 == uVar15) && (uVar3 == uVar18)) {
-          uVar17 = 0x20000000;
-        }
-        else {
-          if ((uVar2 != uVar18) || (uVar3 != uVar15)) goto LAB_8296b498;
-          uVar17 = 0x20100000;
-        }
-        uVar17 = uVar17 | 1;
-LAB_8296b4c0:
-        fn_829632A0(auStack_100);
-        iVar9 = fn_82963A30(auStack_100,uVar17,2,1,0);
-        uVar10 = (ulonglong)iVar9;
-        if ((-1 < iVar9) && (uVar10 = fn_829632F0((int)auStack_100,(uint)param_2), -1 < (int)uVar10)
-           ) {
-          *piStack_f0 = param_3;
-          *puStack_f8 = uVar18;
-          puStack_f8[1] = uVar15;
-          uVar10 = fn_829699A0(param_1,auStack_100,param_3,uVar18,uVar15);
-        }
-        fn_82BA02A8();
-        return uVar10;
-      }
     }
-  }
-  puVar4[0xc] = uVar2;
-  return 0;
+
+    if (v0->idx8 == -1 && (r0Flags & 2)) {
+        Ins_8296ADB0 *def = ctx->insns[v0->defIns];
+        if ((def->op & 0xfff00000) == 0x20500000 && r1IsConst && v1->idx8 == -1 && v1->value == 0.0 &&
+            (ctx->regs[v2->regIdx]->flags & 0x100) && v2->idx8 == -1 && v2->value == 1.0) {
+            unsigned int idx;
+            unsigned int i;
+            for (idx = 0; idx < def->outCount; idx++) {
+                if (def->outs[idx] == a0) {
+                    break;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                unsigned int xAlias = ctx->vals[def->args[def->outCount * i + idx]]->alias;
+                unsigned int yAlias = ctx->vals[def->args[def->outCount * (1 - i) + idx]]->alias;
+                Val_8296ADB0 *vy = ctx->vals[yAlias];
+                if ((ctx->vals[xAlias]->flags & 1) && (ctx->regs[vy->regIdx]->flags & 0x100) &&
+                    vy->idx8 == -1 && vy->value < 0.0) {
+                    dst->alias = xAlias;
+                    return 0;
+                }
+            }
+        }
+    }
+
+    if (v0->idx8 == -1 && (r0Flags & 2)) {
+        Ins_8296ADB0 *def = ctx->insns[v0->defIns];
+        if ((def->op & 0xfff00000) == 0x20400000) {
+            unsigned int opMask = (unsigned int)-1;
+            unsigned int idx;
+            unsigned int i;
+            if (r1IsConst && v1->idx8 == -1 && (ctx->regs[v2->regIdx]->flags & 0x100) && v2->idx8 == -1) {
+                if (v1->value == 0.0 && v2->value == 1.0) {
+                    opMask = 0x20200001;
+                } else if (v1->value == 1.0 && v2->value == 0.0) {
+                    opMask = 0x20300001;
+                }
+            }
+            for (idx = 0; idx < def->outCount; idx++) {
+                if (def->outs[idx] == a0) {
+                    break;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                unsigned int xAlias = ctx->vals[def->args[def->outCount * i + idx]]->alias;
+                unsigned int yAlias = ctx->vals[def->args[def->outCount * (1 - i) + idx]]->alias;
+                Val_8296ADB0 *vy = ctx->vals[yAlias];
+                if (vy->idx8 == -1 && (ctx->regs[vy->regIdx]->flags & 2)) {
+                    Ins_8296ADB0 *yDef = ctx->insns[vy->defIns];
+                    if ((yDef->op & 0xfff00000) == 0x10100000) {
+                        unsigned int j;
+                        unsigned int innerAlias;
+                        for (j = 0; j < yDef->outCount; j++) {
+                            if (yDef->outs[j] == yAlias) {
+                                break;
+                            }
+                        }
+                        innerAlias = ctx->vals[yDef->args[j]]->alias;
+                        if (opMask == (unsigned int)-1) {
+                            if (a1 == innerAlias && a2 == xAlias) {
+                                opMask = 0x20000001;
+                            } else if (a1 == xAlias && a2 == innerAlias) {
+                                opMask = 0x20100001;
+                            } else {
+                                continue;
+                            }
+                        }
+                        {
+                            Ins_8296ADB0 newIns;
+                            int hr;
+                            fn_829632A0(&newIns);
+                            hr = EmitNewIns_8296ADB0(ctx, ins, &newIns, opMask, dstIdx, xAlias, innerAlias);
+                            fn_82BA02A8(&newIns);
+                            return hr;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return 0;
 }

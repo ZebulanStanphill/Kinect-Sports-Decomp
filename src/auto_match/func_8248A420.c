@@ -1,47 +1,95 @@
-extern int fn_8265C9E0();
-extern unsigned int lbl_821BE9C4;
-extern unsigned int lbl_821BEA3C;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_83297724;
+typedef struct IntVec_8248A420 {
+    int *first;
+    int *last;
+    int *end;
+} IntVec_8248A420;
 
+typedef struct Pool_8248A420 {
+    char pad0[0x20];
+    IntVec_8248A420 freeSlots;
+    int pad2c;
+    int nextSlot;
+} Pool_8248A420;
 
-unsigned int * fn_8248A420(unsigned int *param_1,int param_2)
+typedef struct Src_8248A420 {
+    int pad0[2];
+    Pool_8248A420 *pool;
+} Src_8248A420;
 
+typedef struct Obj_8248A420 {
+    void *vt;
+    float f4;
+    int id;
+    int slot;
+    Pool_8248A420 *pool;
+} Obj_8248A420;
+
+typedef struct Block_8248A420 {
+    void *vt;
+    int uses;
+    int weaks;
+    Obj_8248A420 obj;
+} Block_8248A420;
+
+typedef struct Ptr_8248A420 {
+    Obj_8248A420 *p;
+    Block_8248A420 *blk;
+} Ptr_8248A420;
+
+extern void *fn_8265C9E0(unsigned int);
+extern char lbl_821BEA3C[];
+extern char lbl_821BE9C4[];
+extern int lbl_83297724;
+
+static __forceinline void IntVec_PopBack(IntVec_8248A420 *v)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  
-  iVar1 = *(int *)(param_2 + 8);
-  puVar2 = (unsigned int *)fn_8265C9E0(0x20);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    puVar2[1] = 1;
-    *puVar2 = &lbl_821BEA3C;
-    puVar2[2] = 1;
-    if (puVar2 + 3 != (unsigned int *)0x0) {
-      puVar2[7] = iVar1;
-      puVar2[3] = &lbl_821BE9C4;
-      puVar2[4] = ltcg_pool_0_0f;
-      puVar2[5] = lbl_83297724;
-      lbl_83297724 = lbl_83297724 + 1;
-      if (*(int *)(iVar1 + 0x20) == *(int *)(iVar1 + 0x24)) {
-        iVar3 = *(int *)(iVar1 + 0x30);
-        *(int *)(iVar1 + 0x30) = iVar3 + 1;
-      }
-      else {
-        iVar3 = *(int *)(*(int *)(iVar1 + 0x24) + -4);
-        if (*(int *)(iVar1 + 0x20) != *(int *)(iVar1 + 0x24)) {
-          *(int *)(iVar1 + 0x24) = *(int *)(iVar1 + 0x24) + -4;
-        }
-      }
-      puVar2[6] = iVar3;
+    if (v->first != v->last) {
+        v->last--;
     }
-  }
-  param_1[1] = puVar2;
-  *param_1 = puVar2 + 3;
-  return param_1;
 }
-
+static __forceinline int IntVec_Empty(IntVec_8248A420 *v) { return v->first == v->last; }
+static __forceinline int IntVec_Back(IntVec_8248A420 *v) { return v->last[-1]; }
+static __forceinline int Pool_Alloc(Pool_8248A420 *pool)
+{
+    int slot;
+    if (IntVec_Empty(&pool->freeSlots)) {
+        slot = pool->nextSlot++;
+    } else {
+        slot = IntVec_Back(&pool->freeSlots);
+        IntVec_PopBack(&pool->freeSlots);
+    }
+    return slot;
+}
+static __forceinline Obj_8248A420 *Obj_ctor(Obj_8248A420 *b, Pool_8248A420 *pool)
+{
+    int id;
+    b->pool = pool;
+    b->vt = lbl_821BE9C4;
+    id = lbl_83297724;
+    b->f4 = 0.0f;
+    b->id = id;
+    b->slot = Pool_Alloc(pool);
+    lbl_83297724 = id + 1;
+    return b;
+}
+static __forceinline Block_8248A420 *Block_ctor(Block_8248A420 *blk, Pool_8248A420 *pool)
+{
+    Obj_8248A420 *b;
+    blk->uses = 1;
+    blk->vt = lbl_821BEA3C;
+    blk->weaks = 1;
+    b = &blk->obj;
+    if (b != 0) {
+        Obj_ctor(b, pool);
+    }
+    return blk;
+}
+Ptr_8248A420 *fn_8248A420(Ptr_8248A420 *out, Src_8248A420 *src)
+{
+    Pool_8248A420 *pool = src->pool;
+    void *mem = fn_8265C9E0(0x20);
+    Block_8248A420 *blk = mem ? Block_ctor((Block_8248A420 *)mem, pool) : 0;
+    out->blk = blk;
+    out->p = &blk->obj;
+    return out;
+}

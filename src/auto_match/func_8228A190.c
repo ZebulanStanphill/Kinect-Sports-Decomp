@@ -1,90 +1,135 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Controller_8228A190 Controller_8228A190;
 
-extern int fn_82230300();
-extern int fn_82230360();
-extern int fn_8225C590();
-extern int fn_8225D288();
-extern int fn_8225F160();
-extern int fn_822883D0();
-extern unsigned __int64 fn_82289670();
-extern int fn_8228ABB8();
-extern void fn_8234F298();
-extern unsigned int fn_823AB478();
-extern unsigned int lbl_83265988;
+typedef struct ControllerVtable_8228A190 {
+    void *pad[25];
+    int (*getPlayer)(Controller_8228A190 *self);
+} ControllerVtable_8228A190;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+struct Controller_8228A190 {
+    ControllerVtable_8228A190 *vtable;
+};
 
-void fn_8228A190(int param_1,int *param_2)
+typedef struct Game_8228A190 {
+    char pad[0x8c0];
+    Controller_8228A190 *controller;
+} Game_8228A190;
 
+typedef struct Slot_8228A190 {
+    int mode;
+    int player;
+    char pad08[0x10];
+    Game_8228A190 *game;
+    char pad1c[0x24];
+} Slot_8228A190;
+
+typedef struct Manager_8228A190 {
+    char pad[0x234];
+    char indexSource[0x18b8 - 0x234];
+    int mode;
+} Manager_8228A190;
+
+typedef struct State_8228A190 {
+    char pad[0x604];
+    int assigned;
+    char pad608[0x98];
+    int index;
+    int pad6a4;
+    Slot_8228A190 slots[4];
+    char pad7a8[0x18];
+    int assigning;
+    char pad7c4[0xa2c];
+    Manager_8228A190 *manager;
+} State_8228A190;
+
+typedef struct Request_8228A190 {
+    int create;
+    int player;
+    char pad08[4];
+    Game_8228A190 *game;
+} Request_8228A190;
+
+typedef struct Flags_8228A190 {
+    char pad[8];
+    unsigned char status;
+} Flags_8228A190;
+
+typedef struct Configuration_8228A190 {
+    char pad[8];
+    Flags_8228A190 *flags;
+} Configuration_8228A190;
+
+typedef struct Global_8228A190 {
+    char pad[0xf0];
+    Configuration_8228A190 *configuration;
+} Global_8228A190;
+
+typedef struct String_8228A190 {
+    unsigned int data[7];
+} String_8228A190;
+
+extern Global_8228A190 *lbl_83265988;
+extern void fn_82289670(State_8228A190 *self, int index);
+extern void *fn_8225C590(void);
+extern void fn_82230300(unsigned int *self, char destroy, int size);
+extern String_8228A190 *fn_82230360(String_8228A190 *self, const char *text, unsigned int length);
+extern void *fn_8225D288(void *manager, String_8228A190 *name, int player);
+extern unsigned int fn_823AB478(int player);
+extern void *fn_8225F160(void);
+extern void fn_8234F298(void *indexSource, unsigned int index, unsigned int *first, unsigned int *second);
+extern void fn_8228ABB8(State_8228A190 *self, int index, int player, unsigned int *first,
+                        unsigned int *second);
+extern void fn_822883D0(State_8228A190 *self, int index, Game_8228A190 *game);
+
+void fn_8228A190(State_8228A190 *self, Request_8228A190 *request)
 {
-  int iVar1;
-  int uVar2;
-  int uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 *puVar6;
-  undefined4 *puVar7;
-  undefined4 uStack_70;
-  undefined4 auStack_6c [3];
-  undefined1 auStack_60 [40];
-  
-  uVar2 = (**(code **)(**(int **)(param_2[3] + 0x8c0) + 100))();
-  *(undefined4 *)(param_1 + 0x7c0) = 1;
-  fn_82289670(param_1,*(int *)(param_1 + 0x6a0));
-  iVar1 = *param_2;
-  if (iVar1 != 0) {
-    uVar3 = fn_8225C590();
-    fn_82230300(auStack_60,0,0);
-    fn_82230360(auStack_60,0xffffffff821a9340,8);
-    iVar4 = fn_8225D288(uVar3,auStack_60,uVar2);
-    uVar5 = fn_823AB478(iVar4);
-    fn_82230300(auStack_60,1,0);
-  }
-  else {
-    uVar5 = param_2[1];
-  }
-  *(uint *)(*(int *)(param_1 + 0x6a0) * 0x40 + param_1 + 0x6a8) = (uint)(iVar1 != 0);
-  *(uint *)(*(int *)(param_1 + 0x6a0) * 0x40 + param_1 + 0x6ac) = uVar5;
-  fn_8225F160();
-  if ((lbl_83265988 == 0) ||
-     ((*(byte *)(*(int *)(*(int *)(lbl_83265988 + 0xf0) + 8) + 8) & 0x10) == 0)) {
-    uVar5 = *(uint *)(param_1 + 0x6a0);
-    auStack_6c[0] = 0;
-    uStack_70 = 0;
-    if (*(int *)(*(int *)(param_1 + 0x11f0) + 0x18b8) == 1) {
-      uVar5 = -((uVar5 < 2) - 1);
+    Controller_8228A190 *controller = request->game->controller;
+    int player = controller->vtable->getPlayer(controller);
+    int result;
+    int created;
+
+    self->assigning = 1;
+    fn_82289670(self, self->index);
+    if (request->create == 0) {
+        result = request->player;
+        created = 0;
+    } else {
+        void *manager = fn_8225C590();
+        String_8228A190 name;
+
+        fn_82230300(name.data, 0, 0);
+        fn_82230360(&name, "Player 1", 8);
+        result = fn_823AB478((int)fn_8225D288(manager, &name, player));
+        created = 1;
+        fn_82230300(name.data, 1, 0);
     }
-    fn_8234F298((void *)(*(int *)(param_1 + 0x11f0) + 0x234),uVar5,auStack_6c,&uStack_70);
-    puVar7 = &uStack_70;
-    puVar6 = auStack_6c;
-  }
-  else {
-    puVar7 = (undefined4 *)0x0;
-    puVar6 = (undefined4 *)0x0;
-  }
-  fn_8228ABB8(param_1,*(undefined4 *)(param_1 + 0x6a0),uVar2,puVar6,puVar7);
-  fn_822883D0(param_1,*(int *)(param_1 + 0x6a0),
-              *(undefined4 *)((*(int *)(param_1 + 0x6a0) + 0x1b) * 0x40 + param_1));
-  *(undefined4 *)(param_1 + 0x604) = 1;
-  *(undefined4 *)(param_1 + 0x7c0) = 0;
-  return;
+    self->slots[self->index].mode = created;
+    self->slots[self->index].player = result;
+    fn_8225F160();
+
+    if (lbl_83265988 != 0) {
+        if (lbl_83265988->configuration->flags->status & 0x10) {
+            goto no_indices;
+        }
+    }
+    {
+        Manager_8228A190 *manager = self->manager;
+        unsigned int index = self->index;
+        unsigned int firstIndex;
+        unsigned int secondIndex;
+
+        firstIndex = secondIndex = 0;
+
+        if (manager->mode == 1) {
+            index = index >= 2;
+        }
+        fn_8234F298(manager->indexSource, index, &firstIndex, &secondIndex);
+        fn_8228ABB8(self, self->index, player, &firstIndex, &secondIndex);
+    }
+    goto finish;
+no_indices:
+    fn_8228ABB8(self, self->index, player, 0, 0);
+finish:
+    fn_822883D0(self, self->index, self->slots[self->index].game);
+    self->assigned = 1;
+    self->assigning = 0;
 }

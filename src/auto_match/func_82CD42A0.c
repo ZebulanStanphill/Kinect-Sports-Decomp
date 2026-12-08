@@ -1,92 +1,77 @@
-extern int fn_82A1DDC0();
-extern int fn_82CD3A80();
+typedef struct Image_82CD42A0 {
+    char padding[0x3890];   /* 0x00 */
+    int width;              /* 0x3890 */
+    int reserved3894;       /* 0x3894 */
+    int chromaWidth;        /* 0x3898 */
+    char padding389c[0xc];  /* 0x389c */
+    unsigned int dstY;      /* 0x38a8 */
+    unsigned int dstU;      /* 0x38ac */
+    unsigned int dstV;      /* 0x38b0 */
+    char padding38b4[0xc];  /* 0x38b4 */
+    unsigned int filter;    /* 0x38c0 */
+    char padding38c4[8];    /* 0x38c4 */
+    unsigned int srcY;      /* 0x38cc */
+    unsigned int srcU;      /* 0x38d0 */
+    unsigned int srcV;      /* 0x38d4 */
+    char padding38d8[0x24]; /* 0x38d8 */
+    int srcStride;          /* 0x38fc */
+    int reserved3900;       /* 0x3900 */
+    int dstStride;          /* 0x3904 */
+    char padding3908[0x2c]; /* 0x3908 */
+    int srcChroma;          /* 0x3934 */
+    int dstChroma;          /* 0x3938 */
+} Image_82CD42A0;
 
+extern void fn_82A1DDC0(void *, const void *, unsigned int);
+extern void fn_82CD3A80(void *, void *, unsigned int, int, int, int, int, int, int);
 
-void fn_82CD42A0(int param_1,__int64 param_2,__int64 param_3,int param_4,__int64 param_5,
-                  __int64 param_6,__int64 param_7,__int64 param_8)
-
+void fn_82CD42A0(char *srcY, char *srcU, char *srcV, char *dstY, char *dstU, char *dstV, int first, int last,
+                 Image_82CD42A0 *image)
 {
-  unsigned char *puVar1;
-  unsigned int uVar3;
-  __int64 lVar2;
-  unsigned char *puVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  int in_stack_00000054;
-  
-  param_8 = param_8 - param_7;
-  iVar7 = (int)param_8;
-  uVar6 = *(unsigned int *)(in_stack_00000054 + 0x3904);
-  uVar3 = *(int *)(in_stack_00000054 + 0x38fc) * (int)param_7;
-  uVar8 = uVar6 * (int)param_7;
-  lVar5 = (__int64)((int)uVar3 >> 2) + (unsigned __int64)((int)uVar3 < 0 && (uVar3 & 3) != 0);
-  lVar2 = (__int64)((int)uVar8 >> 2) + (unsigned __int64)((int)uVar8 < 0 && (uVar8 & 3) != 0);
-  param_2 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x38d0) + lVar5 + param_2;
-  param_3 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x38d4) + lVar5 + param_3;
-  lVar5 = ((unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x3934) & 0x7fffffff) * 2;
-  param_1 = *(int *)(in_stack_00000054 + 0x38cc) + uVar3 + param_1;
-  param_4 = *(int *)(in_stack_00000054 + 0x38a8) + uVar8 + param_4;
-  param_5 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x38ac) + lVar2 + param_5;
-  param_6 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x38b0) + lVar2 + param_6;
-  if (iVar7 < 0x11) {
-    lVar2 = param_8;
-    if (0 < iVar7) {
-      do {
-        fn_82A1DDC0(param_4,param_1,*(unsigned int *)(in_stack_00000054 + 0x3890));
-        lVar2 = lVar2 + -1;
-        param_4 = *(int *)(in_stack_00000054 + 0x3904) + param_4;
-        param_1 = *(int *)(in_stack_00000054 + 0x38fc) + param_1;
-      } while (lVar2 != 0);
-      if (0 < iVar7) {
-        lVar2 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-        do {
-          fn_82A1DDC0(param_5,param_2,*(unsigned int *)(in_stack_00000054 + 0x3898));
-          lVar2 = lVar2 + -1;
-          param_2 = lVar5 + param_2;
-          param_5 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x3938) + param_5;
-        } while (lVar2 != 0);
-        if (0 < iVar7) {
-          lVar2 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-          do {
-            fn_82A1DDC0(param_6,param_3,*(unsigned int *)(in_stack_00000054 + 0x3898));
-            lVar2 = lVar2 + -1;
-            param_3 = lVar5 + param_3;
-            param_6 = (unsigned __int64)*(unsigned int *)(in_stack_00000054 + 0x3938) + param_6;
-          } while (lVar2 != 0);
+    int count = last - first;
+    int srcOffset = image->srcStride * first;
+    int dstStride = image->dstStride;
+    int dstOffset = dstStride * first;
+    int srcQuarter = srcOffset / 4;
+    int dstQuarter = dstOffset / 4;
+    int srcChroma = image->srcChroma * 2;
+    int index;
+    srcY += image->srcY + srcOffset;
+    srcU += image->srcU + srcQuarter;
+    srcV += image->srcV + srcQuarter;
+    dstY += image->dstY + dstOffset;
+    dstU += image->dstU + dstQuarter;
+    dstV += image->dstV + dstQuarter;
+    if (count > 16) {
+        if (count > 0) {
+            const unsigned char *source = (const unsigned char *)srcY;
+            unsigned char *target = (unsigned char *)dstY;
+            for (index = 0; index < count; index++) {
+                int column = 0;
+                while (column < dstStride) {
+                    *target++ = *source++;
+                    column++;
+                    dstStride = image->dstStride;
+                }
+            }
         }
-      }
-    }
-  }
-  else {
-    if (0 < iVar7) {
-      puVar1 = (unsigned char *)(param_4 + -1);
-      puVar4 = (unsigned char *)(param_1 + -1);
-      lVar2 = param_8;
-      do {
-        iVar7 = 0;
-        if (0 < (int)uVar6) {
-          do {
-            puVar4 = puVar4 + 1;
-            iVar7 = iVar7 + 1;
-            puVar1 = puVar1 + 1;
-            *puVar1 = *puVar4;
-            uVar6 = *(unsigned int *)(in_stack_00000054 + 0x3904);
-          } while (iVar7 < (int)uVar6);
+        fn_82CD3A80(srcU, dstU, image->filter, dstStride / 2, 1, 1, image->width / 2, count, 0);
+        fn_82CD3A80(srcV, dstV, image->filter, image->dstStride / 2, 1, 1, image->width / 2, count, 0);
+    } else {
+        for (index = 0; index < count; index++) {
+            fn_82A1DDC0(dstY, srcY, image->width);
+            dstY += image->dstStride;
+            srcY += image->srcStride;
         }
-        lVar2 = lVar2 + -1;
-      } while (lVar2 != 0);
+        for (index = 0; index < count; index += 2) {
+            fn_82A1DDC0(dstU, srcU, image->chromaWidth);
+            srcU += srcChroma;
+            dstU += image->dstChroma;
+        }
+        for (index = 0; index < count; index += 2) {
+            fn_82A1DDC0(dstV, srcV, image->chromaWidth);
+            srcV += srcChroma;
+            dstV += image->dstChroma;
+        }
     }
-    uVar3 = *(unsigned int *)(in_stack_00000054 + 0x3890);
-    fn_82CD3A80(param_2,param_5,*(unsigned int *)(in_stack_00000054 + 0x38c0),
-                  (__int64)((int)uVar6 >> 1) + (unsigned __int64)((int)uVar6 < 0 && (uVar6 & 1) != 0),1,1,
-                  (__int64)((int)uVar3 >> 1) + (unsigned __int64)((int)uVar3 < 0 && (uVar3 & 1) != 0),
-                  param_8);
-    uVar6 = *(unsigned int *)(in_stack_00000054 + 0x3904);
-    fn_82CD3A80(param_3,param_6,*(unsigned int *)(in_stack_00000054 + 0x38c0),
-                  (__int64)((int)uVar6 >> 1) + (unsigned __int64)((int)uVar6 < 0 && (uVar6 & 1) != 0));
-  }
-  return;
 }
-

@@ -1,32 +1,25 @@
-extern int fn_82BC33B0();
-extern unsigned int lbl_820E3B04;
-extern unsigned int lbl_820E45A8;
+extern int *fn_82BC33B0(int *, int, int);
+extern int lbl_820E45A8;
+extern int lbl_820E3B04;
 
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void fn_82BC3DC8(void)
-
+int *fn_82BC3DC8(int *self, int a, int b, int c, int d)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned int in_r6;
-  unsigned int in_r7;
-  
-  puVar2 = (unsigned int *)fn_82BC33B0();
-  puVar2[0x2a] = in_r7;
-  puVar2[0x2b] = in_r6;
-  *(unsigned char *)(puVar2 + 0x2c) = 0;
-  uVar1 = lbl_820E3B04;
-  puVar2[5] = 1;
-  puVar2[4] = 1;
-  *puVar2 = &lbl_820E45A8;
-  puVar2[0x2d] = 0;
-  puVar2[0x2e] = 0;
-  puVar2[0x14] = 0;
-  puVar2[0x15] = 0x1e;
-  puVar2[0xf] = 0;
-  puVar2[0x20] = uVar1;
-  return;
-}
+  int *o;
+  int g;
 
+  o = fn_82BC33B0(self, a, b);
+  o[0x2a] = d;
+  o[0x2b] = c;
+  *(unsigned char *)(o + 0x2c) = 0;
+  g = lbl_820E3B04;
+  o[5] = 1;
+  o[4] = 1;
+  *o = (int)&lbl_820E45A8;
+  o[0x2d] = 0;
+  o[0x2e] = 0;
+  o[0x14] = 0;
+  o[0x15] = 0x1e;
+  o[0xf] = 0;
+  o[0x20] = g;
+  return o;
+}

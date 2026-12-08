@@ -1,64 +1,36 @@
-extern unsigned int *auStack_3c;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_58;
-extern unsigned int *auStack_60;
-extern int fn_8224ED20();
-extern int fn_8224EE50();
-extern int fn_8265CA20();
-extern int fn_8288C098();
-extern int fn_82894B88();
-extern int fn_82896BD8();
-extern unsigned int uStack_40;
-
-
-unsigned int * fn_82896E20(int param_1,unsigned int *param_2)
-
+typedef struct Node_82896E20 { struct Node_82896E20 *left, *parent, *right; unsigned key; int v[4]; char color; char isnil; } Node_82896E20;
+typedef struct Tree_82896E20 { int alloc; Node_82896E20 *head; } Tree_82896E20;
+extern void fn_8224EE50(void *, void *, void *);
+extern void fn_82894B88(void *, void *);
+extern Node_82896E20 *fn_8288C098(Tree_82896E20 *);
+extern void fn_82896BD8(void *, Tree_82896E20 *, Node_82896E20 *, Node_82896E20 *);
+extern void fn_8224ED20(void *, void *, int);
+extern void fn_8265CA20(void *);
+Node_82896E20 *fn_82896E20(Tree_82896E20 *t, unsigned *key)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned char auStack_60 [4];
-  unsigned int *puStack_5c;
-  unsigned char auStack_58 [8];
-  unsigned char auStack_50 [4];
-  unsigned int *puStack_4c;
-  unsigned int uStack_40;
-  unsigned char auStack_3c [4];
-  unsigned int *puStack_38;
-  
-  puVar5 = *(unsigned int **)(param_1 + 4);
-  if (*(char *)((int)puVar5[1] + 0x21) == '\0') {
-    puVar1 = (unsigned int *)puVar5[1];
+  struct { int B; Node_82896E20 **R; int X[2]; int A[4]; unsigned k; int C[4]; } l;
+  Node_82896E20 *where = t->head;
+  Node_82896E20 *x = where->parent;
+  Node_82896E20 *n;
+  if (!x->isnil) {
     do {
-      if ((unsigned int)puVar1[3] < *param_2) {
-        puVar2 = (unsigned int *)puVar1[2];
-      }
-      else {
-        puVar2 = (unsigned int *)*puVar1;
-        puVar5 = puVar1;
-      }
-      puVar1 = puVar2;
-    } while (*(char *)((int)puVar2 + 0x21) == '\0');
+      if (x->key < *key) x = x->right;
+      else { where = x; x = x->left; }
+    } while (!x->isnil);
   }
-  if ((puVar5 == *(unsigned int **)(param_1 + 4)) || (*param_2 < (unsigned int)puVar5[3])) {
-    uVar3 = *param_2;
-    fn_8224EE50(auStack_50,auStack_60,auStack_60);
-    uStack_40 = uVar3;
-    fn_82894B88(auStack_3c,auStack_50);
-    iVar4 = fn_8288C098(param_1);
-    if ((unsigned int *)(iVar4 + 0xc) != (unsigned int *)0x0) {
-      *(unsigned int *)(iVar4 + 0xc) = uStack_40;
-      fn_82894B88(iVar4 + 0x10,auStack_3c);
-    }
-    fn_82896BD8(&puStack_5c,param_1,puVar5,iVar4);
-    fn_8224ED20(auStack_58,auStack_3c,*puStack_38);
-    fn_8265CA20(puStack_38);
-    fn_8224ED20(auStack_58,auStack_50,*puStack_4c);
-    fn_8265CA20(puStack_4c);
-    puVar5 = puStack_5c;
+  if (where == *(Node_82896E20 **)((char *)t + 4) || *key < where->key) {
+    unsigned k = *key;
+    fn_8224EE50(l.A, &l.B, &l.B);
+    l.k = k;
+    fn_82894B88(l.C, l.A);
+    n = fn_8288C098(t);
+    { unsigned *p = &n->key; if (p != 0) { *p = l.k; fn_82894B88(p + 1, l.C); } }
+    fn_82896BD8(&l.R, t, where, n);
+    where = (Node_82896E20 *)l.R;
+    fn_8224ED20(l.X, l.C, *(int *)l.C[1]);
+    fn_8265CA20((void *)l.C[1]);
+    fn_8224ED20(l.X, l.A, *(int *)l.A[1]);
+    fn_8265CA20((void *)l.A[1]);
   }
-  return puVar5 + 4;
+  return (Node_82896E20 *)((char *)where + 0x10);
 }
-

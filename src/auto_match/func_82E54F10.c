@@ -1,46 +1,37 @@
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern int fn_82F63CA0();
-
-
-unsigned __int64 fn_82E54F10(int param_1,unsigned int param_2,short param_3)
-
+typedef struct Str { unsigned short *data; unsigned len; unsigned cap; } Str;
+typedef struct Obj { char p0[8]; char lk[0x4c]; Str **arr; unsigned n; } Obj;
+extern void fn_82E50CB8(void *);
+extern void fn_82E50F10(void *);
+extern void *memmove(void *, const void *, unsigned);
+int fn_82E54F10(Obj *o, unsigned idx, short ch)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  
-  uVar4 = 0;
-  fn_82E50CB8(param_1 + 8);
-  if (param_2 < *(unsigned int *)(param_1 + 0x58)) {
-    if (*(unsigned int *)(param_1 + 0x58) <= param_2) {
-      uVar4 = 0xffffffff8000ffff;
-      goto LAB_82e54fa0;
+  int hr = 0;
+  fn_82E50CB8(o->lk);
+  if (idx < o->n) {
+    Str *s;
+    unsigned i;
+    if (idx >= (o->n & 0xffffffff)) {
+      hr = 0x8000ffff;
+      goto out;
     }
-    piVar1 = *(int **)(param_2 * 4 + *(int *)(param_1 + 0x54));
-    uVar3 = 0;
-    if (piVar1[1] != 0) {
-      iVar2 = 0;
+    s = o->arr[idx];
+    i = 0;
+    if (s->len != 0) {
       do {
-        if (*(short *)(iVar2 + *piVar1) == param_3) {
-          if (uVar3 < piVar1[2] - 1U) {
-            iVar2 = uVar3 * 2 + *piVar1;
-            fn_82F63CA0(iVar2,iVar2 + 2,(piVar1[2] - uVar3) - 1 & 0x7fffffff);
+        if (s->data[i] == (unsigned short)ch) {
+          if (i < s->cap - 1) {
+            memmove(&s->data[i], &s->data[i + 1], (s->cap - i - 1) * 2);
           }
-          iVar2 = piVar1[1];
-          piVar1[1] = iVar2 + -1;
-          *(unsigned short *)((iVar2 + -1) * 2 + *piVar1) = 0;
-          goto LAB_82e54fa0;
+          s->len--;
+          s->data[s->len] = 0;
+          goto out;
         }
-        uVar3 = uVar3 + 1;
-        iVar2 = iVar2 + 2;
-      } while (uVar3 < (unsigned int)piVar1[1]);
+        i++;
+      } while (i < s->len);
     }
   }
-  uVar4 = 0xffffffff80070057;
-LAB_82e54fa0:
-  fn_82E50F10(param_1 + 8);
-  return uVar4;
+  hr = 0x80070057;
+out:
+  fn_82E50F10(o->lk);
+  return hr;
 }
-

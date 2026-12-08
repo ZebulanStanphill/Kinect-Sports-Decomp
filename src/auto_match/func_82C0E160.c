@@ -1,122 +1,149 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct List_82C0E160 {
+    struct List_82C0E160 *next;
+    struct List_82C0E160 *prev;
+} List_82C0E160;
 
-extern int fn_82A1E0C0();
-extern int fn_82A1E508();
+typedef struct Group_82C0E160 {
+    unsigned char flag;
+    int value;
+    List_82C0E160 list;
+} Group_82C0E160;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+struct Obj_82C0E160;
 
-undefined8 fn_82C0E160(int *param_1,undefined4 *param_2)
+typedef struct Vtbl_82C0E160 {
+    void *pad00[8];
+    int (*f20)(struct Obj_82C0E160 *self);
+    void *pad24[4];
+    int (*f34)(struct Obj_82C0E160 *self);
+    void *pad38[2];
+    int (*f40)(struct Obj_82C0E160 *self, int arg);
+    int (*f44)(struct Obj_82C0E160 *self, int arg);
+} Vtbl_82C0E160;
 
+typedef struct Obj_82C0E160 {
+    Vtbl_82C0E160 *vt;
+    char pad04[0x50];
+    Group_82C0E160 groups[8];
+    char padD4[0x34];
+    void *handles[4];
+} Obj_82C0E160;
+
+typedef struct Params_82C0E160 {
+    int a;
+    int b;
+    int has;
+    int p0;
+    int p1;
+    int p2;
+    int p3;
+} Params_82C0E160;
+
+extern void *fn_82A1E0C0(int a, int size, void *proc, void *ctx, int b, int c);
+extern void fn_82A1E508(void *h, int v);
+extern void fn_82C0D5B0(void);
+extern void fn_82C0D5E0(void);
+extern void fn_82C0D610(void);
+extern void fn_82C0D640(void);
+
+int fn_82C0E160(Obj_82C0E160 *o, Params_82C0E160 *p)
 {
-  undefined8 uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  
-  uVar1 = (**(code **)(*param_1 + 0x34))();
-  if (-1 < (int)uVar1) {
-    param_1[0x16] = 0;
-    *(undefined1 *)(param_1 + 0x15) = 1;
-    param_1[0x17] = (int)(param_1 + 0x17);
-    param_1[0x18] = (int)(param_1 + 0x17);
-    *(undefined1 *)(param_1 + 0x19) = 1;
-    param_1[0x1a] = 0;
-    param_1[0x1b] = (int)(param_1 + 0x1b);
-    param_1[0x1c] = (int)(param_1 + 0x1b);
-    *(undefined1 *)(param_1 + 0x1d) = 1;
-    param_1[0x1e] = 0;
-    param_1[0x1f] = (int)(param_1 + 0x1f);
-    param_1[0x20] = (int)(param_1 + 0x1f);
-    *(undefined1 *)(param_1 + 0x21) = 1;
-    param_1[0x22] = 0;
-    param_1[0x23] = (int)(param_1 + 0x23);
-    param_1[0x24] = (int)(param_1 + 0x23);
-    *(undefined1 *)(param_1 + 0x25) = 0;
-    param_1[0x26] = 1;
-    param_1[0x27] = (int)(param_1 + 0x27);
-    param_1[0x28] = (int)(param_1 + 0x27);
-    *(undefined1 *)(param_1 + 0x29) = 0;
-    param_1[0x2a] = 1;
-    param_1[0x2b] = (int)(param_1 + 0x2b);
-    param_1[0x2c] = (int)(param_1 + 0x2b);
-    *(undefined1 *)(param_1 + 0x2d) = 0;
-    param_1[0x2e] = 1;
-    param_1[0x2f] = (int)(param_1 + 0x2f);
-    param_1[0x30] = (int)(param_1 + 0x2f);
-    *(undefined1 *)(param_1 + 0x31) = 0;
-    param_1[0x32] = 1;
-    param_1[0x33] = (int)(param_1 + 0x33);
-    param_1[0x34] = (int)(param_1 + 0x33);
-    iVar2 = fn_82A1E0C0(0,0x10000,0xffffffff82c0d5b0,param_1,4,0);
-    param_1[0x42] = iVar2;
-    if (iVar2 == 0) {
-      uVar1 = (**(code **)(*param_1 + 0x20))(param_1);
+    int hr;
+    Group_82C0E160 *g;
+    int v0;
+    int v1;
+    int v2;
+    int v3;
+
+    hr = o->vt->f34(o);
+    if (hr < 0)
+        goto fail;
+
+    g = &o->groups[0];
+    g->value = 0;
+    g->flag = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[1];
+    g->value = 0;
+    g->flag = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[2];
+    g->value = 0;
+    g->flag = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[3];
+    g->value = 0;
+    g->flag = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[4];
+    g->flag = 0;
+    g->value = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[5];
+    g->flag = 0;
+    g->value = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[6];
+    g->flag = 0;
+    g->value = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+    g = &o->groups[7];
+    g->flag = 0;
+    g->value = 1;
+    g->list.next = &g->list;
+    g->list.prev = &g->list;
+
+    o->handles[0] = fn_82A1E0C0(0, 0x10000, (void *)fn_82C0D5B0, o, 4, 0);
+    if (o->handles[0] == 0)
+        hr = o->vt->f20(o);
+    if (hr < 0)
+        goto fail;
+    o->handles[1] = fn_82A1E0C0(0, 0x10000, (void *)fn_82C0D5E0, o, 4, 0);
+    if (o->handles[1] == 0)
+        hr = o->vt->f20(o);
+    if (hr < 0)
+        goto fail;
+    o->handles[2] = fn_82A1E0C0(0, 0x10000, (void *)fn_82C0D610, o, 4, 0);
+    if (o->handles[2] == 0)
+        hr = o->vt->f20(o);
+    if (hr < 0)
+        goto fail;
+    o->handles[3] = fn_82A1E0C0(0, 0x10000, (void *)fn_82C0D640, o, 4, 0);
+    if (o->handles[3] == 0)
+        hr = o->vt->f20(o);
+    if (hr < 0)
+        goto fail;
+
+    if (p->has != 0) {
+        v0 = p->p0;
+        v1 = p->p1;
+        v2 = p->p2;
+        v3 = p->p3;
+    } else {
+        v1 = 1;
+        v0 = 3;
+        v2 = 3;
+        v3 = 2;
     }
-    if (-1 < (int)uVar1) {
-      iVar2 = fn_82A1E0C0(0,0x10000,0xffffffff82c0d5e0,param_1,4,0);
-      param_1[0x43] = iVar2;
-      if (iVar2 == 0) {
-        uVar1 = (**(code **)(*param_1 + 0x20))(param_1);
-      }
-      if (-1 < (int)uVar1) {
-        iVar2 = fn_82A1E0C0(0,0x10000,0xffffffff82c0d610,param_1,4,0);
-        param_1[0x44] = iVar2;
-        if (iVar2 == 0) {
-          uVar1 = (**(code **)(*param_1 + 0x20))(param_1);
-        }
-        if (-1 < (int)uVar1) {
-          iVar2 = fn_82A1E0C0(0,0x10000,0xffffffff82c0d640,param_1,4,0);
-          param_1[0x45] = iVar2;
-          if (iVar2 == 0) {
-            uVar1 = (**(code **)(*param_1 + 0x20))(param_1);
-          }
-          if (-1 < (int)uVar1) {
-            if (param_2[2] == 0) {
-              iVar3 = 1;
-              iVar2 = 3;
-              iVar5 = 3;
-              iVar4 = 2;
-            }
-            else {
-              iVar2 = param_2[3];
-              iVar3 = param_2[4];
-              iVar5 = param_2[5];
-              iVar4 = param_2[6];
-            }
-            fn_82A1E508((void *)param_1[0x43],iVar3);
-            fn_82A1E508((void *)param_1[0x45],iVar4);
-            fn_82A1E508((void *)param_1[0x42],iVar2);
-            fn_82A1E508((void *)param_1[0x44],iVar5);
-            uVar1 = (**(code **)(*param_1 + 0x40))(param_1,*param_2);
-            if ((-1 < (int)uVar1) &&
-               (uVar1 = (**(code **)(*param_1 + 0x44))(param_1,param_2[1]), -1 < (int)uVar1)) {
-              return uVar1;
-            }
-          }
-        }
-      }
+    fn_82A1E508(o->handles[1], v1);
+    fn_82A1E508(o->handles[3], v3);
+    fn_82A1E508(o->handles[0], v0);
+    fn_82A1E508(o->handles[2], v2);
+
+    hr = o->vt->f40(o, p->a);
+    if (hr >= 0) {
+        hr = o->vt->f44(o, p->b);
+        if (hr >= 0)
+            return hr;
     }
-  }
-  (**(code **)(*param_1 + 0x34))(param_1);
-  return uVar1;
+fail:
+    o->vt->f34(o);
+    return hr;
 }

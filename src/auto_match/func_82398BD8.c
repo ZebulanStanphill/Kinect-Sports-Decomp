@@ -1,122 +1,121 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822315A0();
-extern int fn_82397FE0();
-extern int fn_82398048();
-extern int fn_823AD920();
-extern int fn_82522588();
-extern void fn_8265C9E0();
-extern unsigned int lbl_82192730[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
 
-__vector4 fn_82398BD8(unsigned int r3, unsigned int r4)
+typedef struct Rep_82398BD8 Rep_82398BD8;
+
+typedef struct Racer_82398BD8 {
+    char pad0[0x2D8];
+    void *track; /* 0x2d8 */
+} Racer_82398BD8;
+
+typedef struct SharedPtr_82398BD8 {
+    Racer_82398BD8 *px; /* 0x0 */
+    Rep_82398BD8 *rep;  /* 0x4 */
+} SharedPtr_82398BD8;
+
+typedef struct Path_82398BD8 {
+    char pad0[0x10];
+    __vector4 start; /* 0x10 */
+    __vector4 end;   /* 0x20 */
+} Path_82398BD8;
+
+typedef struct Course_82398BD8 {
+    char pad0[0x68];
+    int reversed; /* 0x68 */
+} Course_82398BD8;
+
+typedef struct Assets_82398BD8 {
+    int pad0;
+    int theme; /* 0x4 */
+} Assets_82398BD8;
+
+typedef struct Level_82398BD8 {
+    char pad0[0x2F4];
+    Assets_82398BD8 *assets; /* 0x2f4 */
+} Level_82398BD8;
+
+typedef struct Self_82398BD8 {
+    char pad0[0x30];
+    SharedPtr_82398BD8 *racersBegin; /* 0x30 */
+    SharedPtr_82398BD8 *racersEnd;   /* 0x34 */
+    char pad38[0x174 - 0x38];
+    Level_82398BD8 *level; /* 0x174 */
+    int mode;              /* 0x178 */
+    char pad17C[4];
+    char settings[0x14];     /* 0x180 */
+    char layout[0x14C];      /* 0x194 */
+    Course_82398BD8 *course; /* 0x2e0 */
+    Path_82398BD8 *path;     /* 0x2e4 */
+    char pad2E8[0x87C - 0x2E8];
+    int trackCount; /* 0x87c */
+} Self_82398BD8;
+
+extern void *fn_8265C9E0(unsigned int size);
+extern int fn_82397FE0(Self_82398BD8 *self, int side);
+extern int fn_82398048(Self_82398BD8 *self, int side);
+extern void *fn_823AD920(void *mem, void *settings, Level_82398BD8 *level, int reversed, int linked,
+                         int single, int dual, __vector4 up, __vector4 start, __vector4 end, float width,
+                         float depth, float spacing, float height, int index, int user, void *layout,
+                         int theme);
+extern SharedPtr_82398BD8 *fn_82522588(SharedPtr_82398BD8 *out, SharedPtr_82398BD8 *weak);
+extern void fn_822315A0(Rep_82398BD8 *rep);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0;
-    __vector4 v0, v1, v2, v3, v12, v13, v127;
+    __vector4 vx;
+    __vector4 vy;
+    __vector4 vz;
+    __vector4 vw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (376))));
-    r31 = r3;
-    r23 = r4;
-    r24 = 0;
-    if (((r11) != (2))) goto L_82398C14;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (736))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (104))));
-    r10 = r11 + (-1);
-L_82398C14:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (372))));
-    r3 = 736;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (756))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    fn_8265C9E0(r3);
-    r26 = r3;
-    if (((r26) == (0))) goto L_82398D34;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (740))));
-    r10 = (unsigned int)&lbl_82192730;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (376))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r30 = (unsigned int)&lbl_82192730;
-    r10 = 4;
-    r4 = 0;
-    r3 = r31;
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    r28 = r11 + (16);
-    v127 = v0;
-    r27 = r11 + (32);
-    v12 = v0;
-    v13 = __lvlx((const void *)(r30), (int)(4));
-    v127 = __vrlimi(v127, v13, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v127 = __vrlimi(v127, v12, 0x3, 2);
-    r3 = (unsigned int)fn_82397FE0(r3, r4);
-    if (((r3) == (0))) goto L_82398C98;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_82397FE0(r3, r4);
-    if (((r3) != (0))) goto L_82398CC0;
-L_82398C98:
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)fn_82398048(r3, r4);
-    if (((r3) == (0))) goto L_82398CC8;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_82398048(r3, r4);
-    if (((r3) == (0))) goto L_82398CC8;
-L_82398CC0:
-    r7 = 1;
-    goto L_82398CCC;
-L_82398CC8:
-    r7 = 0;
-L_82398CCC:
-    r9 = r29 + (-1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2172))));
-    r11 = r29 + (-2);
-    v1 = v127;
-    f4 = (double)(*(const float *)(((char *)(r30) + (-492))));
-    f3 = (double)(*(const float *)(((char *)(r30) + (-1920))));
-    r29 = r31 + (404);
-    f2 = (double)(*(const float *)(((char *)(r30) + (-512))));
-    v3 = *(const __vector4 *)(r27);
-    v2 = *(const __vector4 *)(r28);
-    r6 = r24;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (372))));
-    r4 = r31 + (384);
-    f1 = (double)(*(const float *)(((char *)(r28) + (4))));
-    r3 = r26;
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r23);
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r10);
-    r3 = (unsigned int)fn_823AD920(r3, r4, r5);
-    r29 = r3;
-    goto L_82398D38;
-L_82398D34:
-    r29 = 0;
-L_82398D38:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2172))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (2172))) = (unsigned int)(r11);
-    if (((r30) == (r10))) goto L_82398D88;
-L_82398D54:
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (192);
-    r3 = (unsigned int)fn_82522588(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    *(unsigned int *)(((char *)(r11) + (728))) = (unsigned int)(r29);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (196))));
-    if (((r3) == (0))) goto L_82398D78;
-    fn_822315A0(r3);
-L_82398D78:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r30 = r30 + (8);
-    if (((r30) != (r11))) goto L_82398D54;
-L_82398D88:
-    r3 = r29;
-    return v1;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+void *fn_82398BD8(Self_82398BD8 *self, int user)
+{
+    int reversed;
+    int theme;
+    void *mem;
+    void *track;
+    const __vector4 *start;
+    const __vector4 *end;
+    int mode;
+    __vector4 up;
+    SharedPtr_82398BD8 *it;
+    SharedPtr_82398BD8 racer;
+
+    reversed = 0;
+    if (self->mode == 2)
+        reversed = self->course->reversed != 0;
+    theme = self->level->assets->theme;
+    mem = fn_8265C9E0(0x2E0);
+    if (mem != 0) {
+        start = &self->path->start;
+        end = &self->path->end;
+        mode = self->mode;
+        up = VectorSet(0.0f, -1.0f, 0.0f, 0.0f);
+        track = fn_823AD920(mem, self->settings, self->level, reversed,
+                            (fn_82397FE0(self, 0) && fn_82397FE0(self, 1)) ||
+                                (fn_82398048(self, 0) && fn_82398048(self, 1)),
+                            mode == 1, mode == 2, up, *start, *end, start->vector4_f32[1], -5.0f, 0.7f,
+                            -0.05f, self->trackCount, user, self->layout, theme);
+    } else {
+        track = 0;
+    }
+    self->trackCount++;
+    for (it = self->racersBegin; it != self->racersEnd; it++) {
+        fn_82522588(&racer, it)->px->track = track;
+        if (racer.rep != 0)
+            fn_822315A0(racer.rep);
+    }
+    return track;
 }

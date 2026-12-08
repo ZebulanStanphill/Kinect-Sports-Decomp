@@ -1,50 +1,49 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_30;
-extern int fn_8288F730();
-extern int fn_828B5580();
-extern int fn_828B57E8();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
+typedef struct Obj_828C6B68 {
+    char pad0[0x18];
+    int f18;
+    char pad1c[0x6c - 0x1c];
+    int f6c;
+    char pad70[0x80 - 0x70];
+    char f80[8];
+    char f88[0x10];
+    char f98;
+    char pad99[7];
+    char fa0;
+} Obj_828C6B68;
 
+typedef struct Buf_828C6B68 {
+    int v[2];
+} Buf_828C6B68;
 
-void fn_828C6B68(int param_1,unsigned __int64 param_2)
+extern int fn_8288F730(int a, int b, int c, void *r, void *d);
+extern int fn_828B5580(Buf_828C6B68 *out, void *src);
+extern int fn_828B57E8(void *dst, int a, void *r);
+extern int fn_828E9D90(void *r);
+extern int fn_828E9DA8(void *r);
+extern int fn_828E9FF8(void *r, int n);
 
+static __forceinline int ReadBits_828C6B68(void *r, int n)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar5;
-  int iVar6;
-  __int64 lVar3;
-  unsigned char uVar7;
-  unsigned __int64 uVar4;
-  unsigned char auStack_30 [1];
-  
-  iVar5 = fn_828E9DA8(param_2);
-  iVar6 = fn_828E9D90(param_2);
-  if (iVar5 - iVar6 < 1) {
-    lVar3 = 0;
-  }
-  else {
-    lVar3 = fn_828E9FF8(param_2,1);
-  }
-  *(bool *)(param_1 + 0x98) = lVar3 != 0;
-  fn_828B57E8(param_1 + 0x80,*(unsigned int *)(param_1 + 0x6c),param_2);
-  if (*(char *)(param_1 + 0x98) != '\0') {
-    iVar5 = fn_828E9DA8(param_2);
-    iVar6 = fn_828E9D90(param_2);
-    if (iVar5 - iVar6 < 8) {
-      uVar7 = 0;
+    if (fn_828E9DA8(r) - fn_828E9D90(r) >= n) {
+        return fn_828E9FF8(r, n);
     }
-    else {
-      uVar7 = fn_828E9FF8(param_2,8);
-    }
-    *(unsigned char *)(param_1 + 0xa0) = uVar7;
-    uVar1 = *(unsigned int *)(param_1 + 0x18);
-    uVar2 = *(unsigned int *)(param_1 + 0x6c);
-    uVar4 = fn_828B5580(auStack_30,param_1 + 0x80);
-    fn_8288F730(uVar2,uVar4,uVar1,param_2,param_1 + 0x88);
-  }
-  return;
+    return 0;
 }
 
+void fn_828C6B68(Obj_828C6B68 *p, void *r)
+{
+    int c;
+    int a;
+    int b;
+    Buf_828C6B68 buf;
+
+    p->f98 = ReadBits_828C6B68(r, 1) != 0;
+    fn_828B57E8(p->f80, p->f6c, r);
+    if (p->f98 != 0) {
+        p->fa0 = (char)ReadBits_828C6B68(r, 8);
+        c = p->f18;
+        a = p->f6c;
+        b = fn_828B5580(&buf, p->f80);
+        fn_8288F730(a, b, c, r, p->f88);
+    }
+}

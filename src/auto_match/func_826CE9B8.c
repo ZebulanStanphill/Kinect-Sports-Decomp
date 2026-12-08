@@ -1,129 +1,111 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Obj_826CE9B8 Obj_826CE9B8;
+typedef struct Vt_826CE9B8 {
+    void *s0[7];
+    void (*f1c)(Obj_826CE9B8 *self, const char *s);
+    void *s1[2];
+    void (*f28)(unsigned char *out, Obj_826CE9B8 *self);
+} Vt_826CE9B8;
+struct Obj_826CE9B8 {
+    Vt_826CE9B8 *vt;
+};
 
-extern int fn_826CC3C8();
-extern int fn_826CDA28();
-extern unsigned short fn_826F67F0();
-extern int fn_826F6828();
+typedef struct Rec_826CE9B8 {
+    char pad0[8];
+    int f8;
+    int padc;
+    Obj_826CE9B8 *p10;
+    Obj_826CE9B8 *p14;
+    Obj_826CE9B8 *p18;
+    Obj_826CE9B8 *p1c;
+    Obj_826CE9B8 *p20;
+    Obj_826CE9B8 *p24;
+    Obj_826CE9B8 *p28;
+    Obj_826CE9B8 *p2c;
+    Obj_826CE9B8 *p30;
+    unsigned char kind;
+    unsigned char flags;
+} Rec_826CE9B8;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern int fn_826F67F0(Obj_826CE9B8 *o);
+extern int fn_826F6828(Obj_826CE9B8 *o);
+extern Rec_826CE9B8 *fn_826CC3C8(void *ctx, unsigned short k, int z);
+extern Rec_826CE9B8 *fn_826CDA28(void *ctx, unsigned short k);
 
-void fn_826CE9B8(int *param_1,undefined8 param_2,undefined4 param_3)
-
+static Rec_826CE9B8 *pick(Rec_826CE9B8 *e)
 {
-  ushort uVar3;
-  char cVar4;
-  uint uVar1;
-  int iVar2;
-  byte bStack_40;
-  byte abStack_3f [7];
-  
-  (**(code **)(*param_1 + 0x1c))(param_1,0xffffffff821cc86c);
-  uVar3 = fn_826F67F0(param_1);
-  cVar4 = fn_826F6828(param_1);
-  uVar1 = fn_826CC3C8(param_2,uVar3,0);
-  if ((uVar1 == 0) || (uVar1 = -(uint)((*(byte *)(uVar1 + 0x35) & 2) == 0) & uVar1, uVar1 == 0)) {
-    iVar2 = fn_826CDA28(param_2,uVar3);
-    *(char *)(iVar2 + 0x34) = cVar4;
-    *(int **)(iVar2 + 0x30) = param_1;
-    *(int **)(iVar2 + 0x2c) = param_1;
-    *(int **)(iVar2 + 0x28) = param_1;
-    *(int **)(iVar2 + 0x24) = param_1;
-    *(int **)(iVar2 + 0x20) = param_1;
-    *(int **)(iVar2 + 0x1c) = param_1;
-    *(int **)(iVar2 + 0x18) = param_1;
-    *(int **)(iVar2 + 0x14) = param_1;
-    *(int **)(iVar2 + 0x10) = param_1;
-    *(undefined4 *)(iVar2 + 8) = param_3;
-    return;
-  }
-  if (cVar4 == '\x01') {
-    (**(code **)(*param_1 + 0x28))(abStack_3f,param_1);
-    if ((abStack_3f[0] & 4) != 0) {
-      *(int **)(uVar1 + 0x14) = param_1;
+    if (e->flags & 2)
+        return 0;
+    return e;
+}
+
+void fn_826CE9B8(Obj_826CE9B8 *o, void *ctx, int p3)
+{
+    int us;
+    unsigned char c;
+    Rec_826CE9B8 *e;
+    Rec_826CE9B8 *r;
+    unsigned char b[2];
+
+    o->vt->f1c(o, "\n");
+    us = fn_826F67F0(o);
+    c = (unsigned char)fn_826F6828(o);
+    e = fn_826CC3C8(ctx, (unsigned short)us, 0);
+    if (e != 0)
+        e = pick(e);
+    if (e == 0) {
+        r = fn_826CDA28(ctx, us);
+        r->kind = c;
+        r->p30 = o;
+        r->p2c = o;
+        r->p28 = o;
+        r->p24 = o;
+        r->p20 = o;
+        r->p1c = o;
+        r->p18 = o;
+        r->p14 = o;
+        r->p10 = o;
+        r->f8 = p3;
+        return;
     }
-    if ((abStack_3f[0] & 8) != 0) {
-      *(int **)(uVar1 + 0x18) = param_1;
+    switch (c) {
+    case 1:
+        o->vt->f28(&b[1], o);
+        if (b[1] & 4) e->p14 = o;
+        if (b[1] & 8) e->p18 = o;
+        if (b[1] & 0x20) e->p1c = o;
+        if (b[1] & 0x80) e->p20 = o;
+        if (b[1] & 1) e->p24 = o;
+        if (b[1] & 0x40) e->p28 = o;
+        if (b[1] & 0x10) e->p2c = o;
+        if (b[1] & 2) e->p30 = o;
+        return;
+    case 2:
+        if (e->kind != 0)
+            e->kind = 2;
+        o->vt->f28(&b[0], o);
+        if (b[0] & 4) e->p14 = o;
+        if (b[0] & 8) e->p18 = o;
+        if (b[0] & 0x20) e->p1c = o;
+        if (b[0] & 0x80) e->p20 = o;
+        if (b[0] & 1) e->p24 = o;
+        if (b[0] & 0x40) e->p28 = o;
+        if (b[0] & 0x10) e->p2c = o;
+        if (b[0] & 2)
+            goto st30;
+        goto stf8;
+    default:
+        e->p2c = o;
+        e->p28 = o;
+        e->p24 = o;
+        e->p20 = o;
+        e->p1c = o;
+        e->p18 = o;
+        e->p14 = o;
+        e->p10 = o;
+    st30:
+        e->p30 = o;
+        break;
     }
-    if ((abStack_3f[0] & 0x20) != 0) {
-      *(int **)(uVar1 + 0x1c) = param_1;
-    }
-    if ((abStack_3f[0] & 0x80) != 0) {
-      *(int **)(uVar1 + 0x20) = param_1;
-    }
-    if ((abStack_3f[0] & 1) != 0) {
-      *(int **)(uVar1 + 0x24) = param_1;
-    }
-    if ((abStack_3f[0] & 0x40) != 0) {
-      *(int **)(uVar1 + 0x28) = param_1;
-    }
-    if ((abStack_3f[0] & 0x10) != 0) {
-      *(int **)(uVar1 + 0x2c) = param_1;
-    }
-    if ((abStack_3f[0] & 2) == 0) {
-      return;
-    }
-    *(int **)(uVar1 + 0x30) = param_1;
-    return;
-  }
-  if (cVar4 == '\x02') {
-    if (*(char *)(uVar1 + 0x34) != '\0') {
-      *(undefined1 *)(uVar1 + 0x34) = 2;
-    }
-    (**(code **)(*param_1 + 0x28))(&bStack_40,param_1);
-    if ((bStack_40 & 4) != 0) {
-      *(int **)(uVar1 + 0x14) = param_1;
-    }
-    if ((bStack_40 & 8) != 0) {
-      *(int **)(uVar1 + 0x18) = param_1;
-    }
-    if ((bStack_40 & 0x20) != 0) {
-      *(int **)(uVar1 + 0x1c) = param_1;
-    }
-    if ((bStack_40 & 0x80) != 0) {
-      *(int **)(uVar1 + 0x20) = param_1;
-    }
-    if ((bStack_40 & 1) != 0) {
-      *(int **)(uVar1 + 0x24) = param_1;
-    }
-    if ((bStack_40 & 0x40) != 0) {
-      *(int **)(uVar1 + 0x28) = param_1;
-    }
-    if ((bStack_40 & 0x10) != 0) {
-      *(int **)(uVar1 + 0x2c) = param_1;
-    }
-    if ((bStack_40 & 2) == 0) goto LAB_826ceaac;
-  }
-  else {
-    *(int **)(uVar1 + 0x2c) = param_1;
-    *(int **)(uVar1 + 0x28) = param_1;
-    *(int **)(uVar1 + 0x24) = param_1;
-    *(int **)(uVar1 + 0x20) = param_1;
-    *(int **)(uVar1 + 0x1c) = param_1;
-    *(int **)(uVar1 + 0x18) = param_1;
-    *(int **)(uVar1 + 0x14) = param_1;
-    *(int **)(uVar1 + 0x10) = param_1;
-  }
-  *(int **)(uVar1 + 0x30) = param_1;
-LAB_826ceaac:
-  *(undefined4 *)(uVar1 + 8) = param_3;
-  return;
+stf8:
+    e->f8 = p3;
 }

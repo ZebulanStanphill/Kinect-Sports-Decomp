@@ -1,92 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+// Video decoder motion compensation: second pass of a 16-wide bicubic (-3, 18, 53, -4) / 128
+// filter over 16-bit intermediates (biased by 16384), with rounding, packed to bytes.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8329F094[];
+__vector4 __vperm(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vspltisb(int value);
+__vector4 __vspltish(int value);
+__vector4 __vsplth(__vector4 v, unsigned int i);
+__vector4 __vsubshs(__vector4 a, __vector4 b);
+__vector4 __vsubuhm(__vector4 a, __vector4 b);
+__vector4 __vadduhm(__vector4 a, __vector4 b);
+__vector4 __vaddshs(__vector4 a, __vector4 b);
+__vector4 __vslh(__vector4 a, __vector4 b);
+__vector4 __vsrah(__vector4 a, __vector4 b);
+__vector4 __vrlh(__vector4 a, __vector4 b);
+__vector4 __vpkshus(__vector4 a, __vector4 b);
 
-__vector4 fn_82F4A850(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, __vector4 v1, __vector4 v2, __vector4 v3)
+extern __vector4 *lbl_8329F094;   /* permute control: shift halfwords left by one */
+
+void fn_82F4A850(const short *src, int srcStride, unsigned char *dst, int dstStride, int unused, int rounding)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v62, v63;
-    unsigned int ctr = 0;
+    __vector4 zero, one, two, four, five, seven, bias, offset, rnd, shift;
+    __vector4 a0, a1, a2, a3, b0, b1, b2, b3, x2, t1, t2;
+    __vector4 lo, hi;
+    int i;
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r31 = (unsigned int)(64 - (int)r8);
-    v0 = __vspltish(0xb);
-    r8 = (unsigned int)&lbl_8329F094;
-    v13 = __vspltish(0x8);
-    r7 = ((unsigned int)stack) + (-32);
-    v9 = __vspltish(0x4);
-    r10 = 16;
-    v6 = __vspltish(0x5);
-    *(unsigned short *)((stack + (-18))) = (unsigned short)(r31);
-    v8 = __vspltisb(0x0);
-    r9 = 32;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8329F094)));
-    v5 = __vspltish(0x1);
-    v11 = *(const __vector4 *)(r7);
-    ctr = r10;
-    v12 = __vspltish(0x2);
-    v4 = __vspltish(0x7);
-    v1 = __vsplth(v11, 0x7);
-    v0 = *(const __vector4 *)(r11);
-    r11 = (r4 << 1);
-L_82F4A8AC:
-    v13 = *(const __vector4 *)(((const char *)(r3) + (int)(r10)));
-    v63 = *(const __vector4 *)(((const char *)(r3) + (int)(r9)));
-    v31 = __vslh(v13, v12);
-    v11 = *(const __vector4 *)(r3);
-    r3 = r11 + r3;
-    v10 = __vperm(v13, v63, v0);
-    v30 = __vslh(v11, v12);
-    v7 = __vperm(v11, v13, v0);
-    v63 = __vperm(v63, v8, v0);
-    v29 = __vsubshs(v13, v31);
-    v28 = __vsubshs(v11, v30);
-    v27 = __vslh(v7, v9);
-    v11 = __vperm(v7, v10, v0);
-    v13 = __vperm(v10, v63, v0);
-    v26 = __vslh(v10, v9);
-    v25 = __vslh(v10, v5);
-    v63 = __vperm(v63, v8, v0);
-    v24 = __vslh(v7, v5);
-    v23 = __vslh(v11, v6);
-    v21 = __vperm(v11, v13, v0);
-    v22 = __vslh(v13, v6);
-    v20 = __vadduhm(v25, v26);
-    v19 = __vperm(v13, v63, v0);
-    v18 = __vadduhm(v24, v27);
-    v17 = __vslh(v13, v9);
-    v16 = __vslh(v13, v12);
-    v15 = __vslh(v11, v9);
-    v14 = __vslh(v11, v12);
-    v10 = __vadduhm(v29, v20);
-    v7 = __vadduhm(v28, v18);
-    v31 = __vadduhm(v17, v22);
-    v30 = __vadduhm(v16, v13);
-    v28 = __vadduhm(v15, v23);
-    v27 = __vadduhm(v14, v11);
-    v29 = __vslh(v19, v12);
-    v26 = __vslh(v21, v12);
-    v25 = __vsubuhm(v10, v2);
-    v24 = __vsubuhm(v7, v2);
-    v23 = __vadduhm(v30, v31);
-    v22 = __vsubshs(v8, v29);
-    v21 = __vadduhm(v27, v28);
-    v20 = __vsubshs(v8, v26);
-    v19 = __vadduhm(v23, v1);
-    v18 = __vadduhm(v25, v22);
-    v17 = __vadduhm(v21, v1);
-    v16 = __vadduhm(v24, v20);
-    v15 = __vadduhm(v18, v19);
-    v14 = __vadduhm(v16, v17);
-    v13 = __vsrah(v15, v4);
-    v11 = __vsrah(v14, v4);
-    v10 = __vaddshs(v13, v3);
-    v7 = __vaddshs(v11, v3);
-    *(__vector4 *)(r5) = v62;
-    r5 = r5 + r6;
-    if (--ctr != 0) goto L_82F4A8AC;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return v1;
+    bias = __vrlh(__vspltish(8), __vspltish(11));
+    four = __vspltish(4);
+    five = __vspltish(5);
+    ((short *)&rnd)[7] = (short)(64 - rounding);
+    zero = __vspltisb(0);
+    one = __vspltish(1);
+    offset = __vrlh(four, five);
+    two = __vspltish(2);
+    seven = __vspltish(7);
+    rnd = __vsplth(rnd, 7);
+    shift = *lbl_8329F094;
+    for (i = 0; i < 16; i++) {
+        b0 = ((const __vector4 *)src)[1];
+        x2 = ((const __vector4 *)src)[2];
+        a0 = ((const __vector4 *)src)[0];
+        src += srcStride;
+        b1 = __vperm(b0, x2, shift);
+        a1 = __vperm(a0, b0, shift);
+        t1 = __vperm(x2, zero, shift);
+        a2 = __vperm(a1, b1, shift);
+        b2 = __vperm(b1, t1, shift);
+        t2 = __vperm(t1, zero, shift);
+        a3 = __vperm(a2, b2, shift);
+        b3 = __vperm(b2, t2, shift);
+        hi = __vadduhm(__vsubshs(b0, __vslh(b0, two)), __vadduhm(__vslh(b1, one), __vslh(b1, four)));
+        lo = __vadduhm(__vsubshs(a0, __vslh(a0, two)), __vadduhm(__vslh(a1, one), __vslh(a1, four)));
+        hi = __vadduhm(__vadduhm(__vsubuhm(hi, bias), __vsubshs(zero, __vslh(b3, two))),
+                       __vadduhm(__vadduhm(__vadduhm(__vslh(b2, two), b2), __vadduhm(__vslh(b2, four), __vslh(b2, five))), rnd));
+        lo = __vadduhm(__vadduhm(__vsubuhm(lo, bias), __vsubshs(zero, __vslh(a3, two))),
+                       __vadduhm(__vadduhm(__vadduhm(__vslh(a2, two), a2), __vadduhm(__vslh(a2, four), __vslh(a2, five))), rnd));
+        *(__vector4 *)dst = __vpkshus(__vaddshs(__vsrah(lo, seven), offset), __vaddshs(__vsrah(hi, seven), offset));
+        dst += dstStride;
+    }
 }

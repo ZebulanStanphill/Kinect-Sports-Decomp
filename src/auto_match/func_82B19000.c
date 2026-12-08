@@ -1,36 +1,74 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Flags_82B19000 {
+  unsigned pad0 : 1;
+  unsigned mark : 1;
+  unsigned pad2 : 11;
+  unsigned index : 14;
+  unsigned bit : 5;
+} Flags_82B19000;
 
+typedef struct Node_82B19000 Node_82B19000;
 
-void fn_82B19000(int param_1,int param_2,char param_3)
+typedef struct Edge_82B19000 {
+  Node_82B19000 *target;
+  int f4;
+  struct Edge_82B19000 *next;
+} Edge_82B19000;
 
+struct Node_82B19000 {
+  unsigned int prev;
+  unsigned int next;
+  int f8;
+  Edge_82B19000 *edges;
+  char pad10[0x18];
+  unsigned int *bits;
+  unsigned int value;
+  struct { unsigned pad : 13; unsigned bits : 19; } flags;
+};
+
+static Node_82B19000 *First_82B19000(Node_82B19000 *list)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  bool bVar5;
-  
+  if (list->next & 1) {
+    return 0;
+  }
+  return (Node_82B19000 *)list->next;
+}
+
+static Node_82B19000 *Next_82B19000(Node_82B19000 *n)
+{
+  unsigned int p = ((Node_82B19000 *)((unsigned int)n & ~1u))->next;
+  if (p & 1) {
+    return 0;
+  }
+  return (Node_82B19000 *)p;
+}
+
+static int NotNull_82B19000(Edge_82B19000 *e)
+{
+  if (e) {
+    return 1;
+  }
+  return 0;
+}
+
+void fn_82B19000(Node_82B19000 *list, unsigned int value, unsigned char check)
+{
+  unsigned char changed;
+  Node_82B19000 *n;
+  Edge_82B19000 *e;
+
   do {
-    bVar5 = false;
-    for (uVar1 = *(unsigned int *)(param_1 + 4); ((uVar1 & 1) == 0 && (uVar1 != 0));
-        uVar1 = *(unsigned int *)((uVar1 & 0xfffffffe) + 4)) {
-      if (*(int *)(uVar1 + 0x2c) == param_2) {
-        for (piVar2 = *(int **)(uVar1 + 0xc); piVar2 != (int *)0x0; piVar2 = (int *)piVar2[2]) {
-          iVar3 = *piVar2;
-          if ((*(int *)(iVar3 + 0x2c) != param_2) &&
-             ((param_3 == '\0' ||
-              (uVar4 = (unsigned __int64)*(unsigned int *)(iVar3 + 0x30) & 0x7ffff,
-              (*(unsigned int *)(((int)(uVar4 >> 5) + 1) * 4 + *(int *)(uVar1 + 0x28)) &
-              1 << ((unsigned int)uVar4 & 0x1f)) == 0)))) {
-            *(int *)(iVar3 + 0x2c) = param_2;
-            bVar5 = true;
+    changed = 0;
+    for (n = First_82B19000(list); n != 0; n = Next_82B19000(n)) {
+      if (n->value == value) {
+        for (e = n->edges; NotNull_82B19000(e); e = e->next) {
+          Node_82B19000 *t = e->target;
+          if (t->value != value &&
+              (!check || (n->bits[((unsigned __int64)t->flags.bits >> 5) + 1] & (1 << ((unsigned __int64)t->flags.bits & 31))) == 0)) {
+            t->value = value;
+            changed = 1;
           }
         }
       }
     }
-  } while (bVar5);
-  return;
+  } while (changed);
 }
-

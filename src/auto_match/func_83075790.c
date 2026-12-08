@@ -1,85 +1,56 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern double fn_8306E7E8();
-extern int fn_8306E850();
-extern double fn_8306E860();
-extern __vector4 fn_8306ECA8();
-extern __vector4 fn_8306ED30(__vector4, __vector4);
-extern __vector4 fn_8306ED38(__vector4, double);
-extern void fn_83075D30(__vector4, unsigned int, unsigned int);
-extern int fn_83075D50();
-extern float lbl_82186E60;
+typedef struct Frame_83075790 {
+    __vector4 positions[20];  /* 0x0 */
+    __vector4 velocities[20]; /* 0x140 */
+    __int64 time;             /* 0x280 */
+    char pad288[8];
+} Frame_83075790;
 
-__vector4 fn_83075790(unsigned int r3, unsigned int r4)
+typedef struct Tracker_83075790 {
+    Frame_83075790 frames[2]; /* 0x0 */
+    int previous;             /* 0x520 */
+    int current;              /* 0x524 */
+    int count;                /* 0x528 */
+} Tracker_83075790;
+
+
+extern __int64 fn_83075D50(void *source);
+extern __vector4 *fn_83075D30(__vector4 *out, void *source, int index);
+extern float fn_8306E860(__int64 a, __int64 b);
+extern float fn_8306E7E8(float a, float b);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern __vector4 fn_8306ED38(__vector4 v, float s);
+extern __vector4 fn_8306ECA8(void);
+extern int fn_8306E850(int a, int b);
+
+void fn_83075790(Tracker_83075790 *self, void *source)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v63;
+    Frame_83075790 *current;
+    Frame_83075790 *previous;
+    int i;
+    float scale;
+    __vector4 position;
+    int index;
 
-    *(double *)((stack + (-96))) = (double)(f29);
-    *(double *)((stack + (-88))) = (double)(f30);
-    *(double *)((stack + (-80))) = (double)(f31);
-    r31 = r3;
-    r3 = r4;
-    r26 = r4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1316))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1312))));
-    r11 = (unsigned int)((int)r11 * (656));
-    r29 = r11 + r31;
-    r11 = (unsigned int)((int)r10 * (656));
-    r25 = r11 + r31;
-    r3 = (unsigned int)fn_83075D50(r3);
-    *(unsigned __int64 *)(((char *)(r29) + (640))) = (unsigned __int64)(r3);
-    r10 = (unsigned int)&lbl_82186E60;
-    r28 = 0;
-    r27 = r25;
-    r30 = r29 + (320);
-    r24 = -320;
-    f31 = (double)(*(const float *)((&lbl_82186E60)));
-L_830757F4:
-    r5 = r28;
-    r4 = r26;
-    r3 = ((unsigned int)stack) + (80);
-    fn_83075D30(v1, r3, r4);
-    v63 = *(const __vector4 *)(r3);
-    *(__vector4 *)(((const char *)(r30) + (int)(r24))) = v63;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1320))));
-    if (((int)(r11) <= (int)(0))) goto L_8307584C;
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r25) + (640))));
-    r3 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r29) + (640))));
-    f1 = fn_8306E860(r3, r4);
-    f2 = f31;
-    f1 = fn_8306E7E8(f1, f2);
-    v2 = *(const __vector4 *)(r27);
-    f29 = (double)(float)(f30 / f1);
-    v1 = *(const __vector4 *)(((const char *)(r30) + (int)(r24)));
-    v1 = fn_8306ED30(v1, v2);
-    *(__vector4 *)(r30) = v1;
-    f1 = f29;
-    v1 = fn_8306ED38(v1, f1);
-    goto L_83075850;
-L_8307584C:
-    v1 = fn_8306ECA8();
-L_83075850:
-    r28 = r28 + (1);
-    *(__vector4 *)(r30) = v1;
-    r30 = r30 + (16);
-    r27 = r27 + (16);
-    if (((int)(r28) < (int)(20))) goto L_830757F4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1316))));
-    r4 = 2;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1320))));
-    r9 = (unsigned int)(1 - (int)r10);
-    r3 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (1316))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (1320))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r31) + (1312))) = (unsigned int)(r10);
-    r3 = (unsigned int)fn_8306E850(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (1320))) = (unsigned int)(r3);
-    f29 = (double)(*(const double *)((stack + (-96))));
-    f30 = (double)(*(const double *)((stack + (-88))));
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return v1;
+    current = &self->frames[self->current];
+    previous = &self->frames[self->previous];
+    current->time = fn_83075D50(source);
+    for (i = 0; i < 20; i++) {
+        current->positions[i] = *fn_83075D30(&position, source, i);
+        if (self->count > 0) {
+            scale = 1.0f / fn_8306E7E8(fn_8306E860(current->time, previous->time), 0.01666f);
+            current->velocities[i] = fn_8306ED30(current->positions[i], previous->positions[i]);
+            current->velocities[i] = fn_8306ED38(current->velocities[i], scale);
+        } else {
+            current->velocities[i] = fn_8306ECA8();
+        }
+    }
+    index = self->current;
+    self->current = 1 - index;
+    self->count = self->count + 1;
+    self->previous = index;
+    self->count = fn_8306E850(self->count, 2);
 }

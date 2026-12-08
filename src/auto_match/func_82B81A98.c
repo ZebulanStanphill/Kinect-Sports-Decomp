@@ -1,29 +1,35 @@
-#define true 1
-extern int fn_82AD17B0();
+typedef struct Hdr_82B81A98 {
+  unsigned int top : 4;
+  unsigned int a : 3;
+  unsigned int mid : 12;
+  unsigned int b : 8;
+  unsigned int c : 5;
+} Hdr_82B81A98;
+typedef struct Node_82B81A98 {
+  Hdr_82B81A98 h;
+  int f4;
+  struct Node_82B81A98 *next;
+  int fc;
+  unsigned int f10;
+} Node_82B81A98;
+typedef struct Owner_82B81A98 { int f0; Node_82B81A98 *head; } Owner_82B81A98;
+extern Node_82B81A98 *fn_82AD17B0(void);
 
-
-unsigned int * fn_82B81A98(unsigned __int64 param_1,int param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5)
-
+static int NotNull(Node_82B81A98 *p) { if (p != 0) return 1; return 0; }
+Node_82B81A98 *fn_82B81A98(void *unused, Owner_82B81A98 *o, unsigned int a, unsigned int c, unsigned int b)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  
-  puVar2 = *(unsigned int **)(param_2 + 4);
-  do {
-    if (puVar2 == (unsigned int *)0x0) {
-      puVar2 = (unsigned int *)fn_82AD17B0();
-      *puVar2 = ((param_3 & 7) << 0x14 | param_5 & 0xff) << 5 | *puVar2 & 0xf1ffe000 |
-                param_4 & 0x1f;
-      return puVar2;
-    }
-    if (puVar2[4] != 0) {
-      uVar1 = *puVar2;
-      if (((((uVar1 >> 0x19 & 7) != 0) && ((uVar1 & 0x1f) == param_4)) &&
-          ((uVar1 >> 0x19 & 7) == param_3)) && ((uVar1 >> 5 & 0xff) == param_5)) {
-        return puVar2;
+  Node_82B81A98 *n;
+
+  n = o->head;
+  while (NotNull(n)) {
+    if (n->f10 != 0) {
+      if (n->h.a != 0 && n->h.c == c && n->h.a == a && n->h.b == b) {
+        return n;
       }
     }
-    puVar2 = (unsigned int *)puVar2[2];
-  } while( true );
+    n = n->next;
+  }
+  n = fn_82AD17B0();
+  *(unsigned int *)n = ((((a & 7) << 0x14) | (b & 0xff)) << 5) | (*(unsigned int *)n & 0xf1ffe000) | (c & 0x1f);
+  return n;
 }
-

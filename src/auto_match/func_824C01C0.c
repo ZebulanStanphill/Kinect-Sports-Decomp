@@ -1,53 +1,86 @@
-extern int fn_822315A0();
-extern int fn_824C02A8();
-extern int fn_824C04E0();
-extern int fn_82511928();
-extern int fn_825138E0();
-extern int fn_828A9B18();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_30;
-extern unsigned int lbl_821C06A0;
-extern unsigned int lbl_83297810;
-extern unsigned int uStack_28;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { int pad0; int pad4; int a8; } Node_824C01C0;
+typedef struct { Node_824C01C0 *a50; void *a54; int a58; } Tmp_824C01C0;
+typedef struct {
+  void *vt;
+  void *fn;
+  void *obj;
+  int c;
+  void *self;
+} Out_824C01C0;
+typedef struct { int a44; void *a48; } Sub_824C01C0;
+typedef struct {
+  char pad[0x44];
+  Sub_824C01C0 sub;
+} In_824C01C0;
 
+extern void fn_822315A0(void *);
+extern void fn_824C02A8(void);
+extern void fn_824C04E0(void *, int);
+extern unsigned fn_82511928(void);
+extern void fn_825138E0(Tmp_824C01C0 *, unsigned, int);
+extern unsigned fn_828A9B18(int, char *);
+extern char lbl_821C06A0[];
+extern unsigned lbl_83297810;
 
-unsigned int * fn_824C01C0(unsigned int *param_1,int param_2,__int64 param_3)
-
+Out_824C01C0 *fn_824C01C0(Out_824C01C0 *out, In_824C01C0 *in, char *key)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  int iStack_30;
-  int iStack_2c;
-  unsigned int uStack_28;
-  
-  uVar2 = (unsigned __int64)lbl_83297810;
-  if (uVar2 == 0) {
-    uVar2 = fn_82511928();
+  Tmp_824C01C0 t;
+  unsigned ctx;
+  void *old;
+  Sub_824C01C0 *sp;
+  ctx = lbl_83297810;
+  if (ctx == 0) {
+    ctx = fn_82511928();
   }
-  fn_825138E0(&iStack_30,uVar2,1);
-  if ((iStack_30 == 0) ||
-     (iVar1 = fn_828A9B18(*(unsigned int *)(iStack_30 + 8),param_3 + 8), iVar1 == 0)) {
-    fn_824C04E0(param_2,2);
-    iVar1 = *(int *)(param_2 + 0x48);
-    *(unsigned int *)(param_2 + 0x48) = 0;
-    *(unsigned int *)(param_2 + 0x44) = 0;
-    if (iVar1 != 0) {
-      fn_822315A0();
+  fn_825138E0(&t, ctx, 1);
+  if (t.a50 == 0 || fn_828A9B18(t.a50->a8, key + 8) == 0) {
+    fn_824C04E0(in, 2);
+    sp = &in->sub;
+    old = sp->a48;
+    sp->a48 = 0;
+    sp->a44 = 0;
+    if (old != 0) {
+      fn_822315A0(old);
     }
-    if (param_1 != (unsigned int *)0x0) {
-      *param_1 = &lbl_821C06A0;
-      param_1[1] = fn_824C02A8;
-      param_1[2] = param_2;
-      param_1[3] = uStack_28;
+    if (out != 0) {
+      out->vt = lbl_821C06A0;
+      out->fn = (void *)fn_824C02A8;
+      out->obj = in;
+      out->c = t.a58;
     }
-    param_1[4] = param_1;
+    out->self = out;
+  } else {
+    out->self = 0;
   }
-  else {
-    param_1[4] = 0;
+  if (t.a54 != 0) {
+    fn_822315A0(t.a54);
   }
-  if (iStack_2c != 0) {
-    fn_822315A0();
-  }
-  return param_1;
+  return out;
 }
-

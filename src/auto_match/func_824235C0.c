@@ -1,23 +1,17 @@
-__int64 fn_824235C0(int param_1,int param_2)
-
+char *fn_824235C0(char *self, char *position)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  
-  if (*(int *)(param_1 + 0x1c) == *(int *)(param_1 + 0x20)) {
-    uVar2 = *(unsigned int *)(param_1 + 0xc);
-    uVar1 = (int)(*(int *)(param_1 + 0x10) - uVar2) / 0x1f0;
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_2 + 0x40) -
-            (__int64)(int)(*(unsigned int *)(param_2 + 0x40) / uVar1) * (__int64)(int)uVar1;
-  }
-  else {
-    iVar4 = *(int *)(*(int *)(param_2 + 0x44) * 0x10 + *(int *)(param_1 + 0x1c)) * 0x10 +
-            *(int *)(param_1 + 0x2c);
-    uVar3 = (unsigned __int64)*(unsigned int *)(iVar4 + 8);
-    uVar2 = **(unsigned int **)(iVar4 + 4);
-  }
-  return uVar3 * 0x1f0 + (unsigned __int64)uVar2;
+    unsigned int index;
+    char *base;
+    if (*(void **)(self + 0x1c) != *(void **)(self + 0x20)) {
+        char *entry =
+            *(char **)(self + 0x2c) + *(int *)(*(char **)(self + 0x1c) + *(int *)(position + 0x44) * 16) * 16;
+        base = **(char ***)(entry + 4);
+        index = *(unsigned int *)(entry + 8);
+    } else {
+        unsigned int count;
+        base = *(char **)(self + 0xc);
+        count = (int)(*(char **)(self + 0x10) - base) / 0x1f0;
+        index = *(unsigned int *)(position + 0x40) % count;
+    }
+    return base + index * 0x1f0;
 }
-

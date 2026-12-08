@@ -1,70 +1,86 @@
-extern unsigned int lbl_82196582;
+typedef struct Sub_8294A8A8 {
+    char pad0[0x18];
+    const unsigned char *name;
+} Sub_8294A8A8;
 
+typedef struct Obj_8294A8A8 {
+    char pad0[0x14];
+    Sub_8294A8A8 *sub;
+    char pad18[0x24 - 0x18];
+    const unsigned char *name;
+} Obj_8294A8A8;
 
-unsigned __int64 fn_8294A8A8(int param_1,int param_2,int param_3)
+typedef struct Item_8294A8A8 {
+    char pad0[0x10];
+    unsigned int order;
+    char pad14[0x60 - 0x14];
+    Obj_8294A8A8 *obj;
+    char pad64[0x74 - 0x64];
+    unsigned int key;
+} Item_8294A8A8;
 
+typedef struct Ctx_8294A8A8 {
+    char pad0[0x14];
+    Item_8294A8A8 **items;
+} Ctx_8294A8A8;
+
+extern unsigned char lbl_82196582[];
+
+static __forceinline int StrCmp_8294A8A8(const unsigned char *a, const unsigned char *b)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned char *pbVar8;
-  unsigned char *pbVar9;
-  
-  iVar5 = *(int *)(param_1 * 4 + *(int *)(param_3 + 0x14));
-  iVar6 = *(int *)(param_2 * 4 + *(int *)(param_3 + 0x14));
-  uVar3 = *(unsigned int *)(iVar5 + 0x60);
-  uVar4 = *(unsigned int *)(iVar6 + 0x60);
-  pbVar9 = *(unsigned char **)(uVar3 + 0x24);
-  if (*(unsigned char **)(uVar3 + 0x24) == (unsigned char *)0x0) {
-    pbVar9 = &lbl_82196582;
-  }
-  pbVar8 = &lbl_82196582;
-  if (*(unsigned char **)(uVar4 + 0x24) != (unsigned char *)0x0) {
-    pbVar8 = *(unsigned char **)(uVar4 + 0x24);
-  }
-  do {
-    bVar1 = *pbVar9;
-    bVar2 = *pbVar8;
-    iVar7 = (unsigned int)bVar1 - (unsigned int)bVar2;
-    if (bVar1 == 0) break;
-    pbVar9 = pbVar9 + 1;
-    pbVar8 = pbVar8 + 1;
-  } while ((unsigned int)bVar1 == (unsigned int)bVar2);
-  if (0 < iVar7) {
-    return 1;
-  }
-  if (-1 < iVar7) {
-    pbVar9 = *(unsigned char **)(*(int *)(uVar4 + 0x14) + 0x18);
-    pbVar8 = *(unsigned char **)(*(int *)(uVar3 + 0x14) + 0x18);
+    int c;
+    int d;
     do {
-      bVar1 = *pbVar8;
-      bVar2 = *pbVar9;
-      iVar7 = (unsigned int)bVar1 - (unsigned int)bVar2;
-      if (bVar1 == 0) break;
-      pbVar8 = pbVar8 + 1;
-      pbVar9 = pbVar9 + 1;
-    } while ((unsigned int)bVar1 == (unsigned int)bVar2);
-    if (0 < iVar7) {
-      return 1;
-    }
-    if (-1 < iVar7) {
-      if (uVar4 < uVar3) {
-        return 1;
-      }
-      if ((uVar4 <= uVar3) && (*(unsigned int *)(iVar6 + 0x74) <= *(unsigned int *)(iVar5 + 0x74))) {
-        if (*(unsigned int *)(iVar6 + 0x74) < *(unsigned int *)(iVar5 + 0x74)) {
-          return 1;
-        }
-        if (*(unsigned int *)(iVar6 + 0x10) <= *(unsigned int *)(iVar5 + 0x10)) {
-          return -(unsigned __int64)(*(unsigned int *)(iVar6 + 0x10) < *(unsigned int *)(iVar5 + 0x10)) & 1;
-        }
-      }
-    }
-  }
-  return 0xffffffffffffffff;
+        c = *a;
+        d = c - *b;
+        if (c == 0)
+            break;
+        a++;
+        b++;
+    } while (d == 0);
+    return d;
 }
 
+int fn_8294A8A8(int a, int b, Ctx_8294A8A8 *ctx)
+{
+    Item_8294A8A8 *ia = ctx->items[a];
+    Item_8294A8A8 *ib = ctx->items[b];
+    Obj_8294A8A8 *oa = ia->obj;
+    Obj_8294A8A8 *ob = ib->obj;
+    const unsigned char *sa;
+    const unsigned char *sb;
+    int d;
+
+    sa = oa->name;
+    if (sa == 0)
+        sa = lbl_82196582;
+    sb = lbl_82196582;
+    if (ob->name != 0)
+        sb = ob->name;
+
+    d = StrCmp_8294A8A8(sa, sb);
+    if (d > 0)
+        return 1;
+    if (d < 0)
+        return -1;
+
+    d = StrCmp_8294A8A8(oa->sub->name, ob->sub->name);
+    if (d > 0)
+        return 1;
+    if (d < 0)
+        return -1;
+
+    if (oa > ob)
+        return 1;
+    if (oa < ob)
+        return -1;
+
+    if (ia->key < ib->key)
+        return -1;
+    if (ia->key > ib->key)
+        return 1;
+
+    if (ia->order < ib->order)
+        return -1;
+    return ia->order > ib->order;
+}

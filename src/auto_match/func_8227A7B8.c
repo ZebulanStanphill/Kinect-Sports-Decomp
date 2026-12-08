@@ -1,69 +1,52 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vec2_8227A7B8 {
+    float x;
+    float y;
+} Vec2_8227A7B8;
 
-extern int fn_8226CDF0();
+typedef struct Self_8227A7B8 {
+    char pad0[0xf0];
+    void *view; /* 0xf0 */
+} Self_8227A7B8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+extern void fn_8226CDF0(void *view, Vec2_8227A7B8 *point, Vec2_8227A7B8 *out);
 
-void fn_8227A7B8(int param_1,undefined4 *param_2,undefined4 *param_3,float *param_4,float *param_5,
-                float *param_6)
-
+/* Projects the four corners of the rectangle from topLeft to bottomRight and returns their
+   bounding box. */
+void fn_8227A7B8(Self_8227A7B8 *self, Vec2_8227A7B8 *topLeft, Vec2_8227A7B8 *bottomRight,
+                 Vec2_8227A7B8 *minimum, Vec2_8227A7B8 *maximum, Vec2_8227A7B8 *corners)
 {
-  float fVar1;
-  longlong lVar2;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  
-  uStack_3c = param_2[1];
-  uStack_38 = *param_2;
-  uStack_40 = *param_3;
-  uStack_34 = param_3[1];
-  fn_8226CDF0(*(undefined4 *)(param_1 + 0xf0),param_2,param_6);
-  fn_8226CDF0(*(undefined4 *)(param_1 + 0xf0),param_3,param_6 + 4);
-  fn_8226CDF0(*(undefined4 *)(param_1 + 0xf0),&uStack_40,param_6 + 2);
-  fn_8226CDF0(*(undefined4 *)(param_1 + 0xf0),&uStack_38,param_6 + 6);
-  lVar2 = 4;
-  *param_4 = 3.4028235e+38;
-  *param_5 = -3.4028235e+38;
-  param_4[1] = 3.4028235e+38;
-  param_5[1] = -3.4028235e+38;
-  do {
-    fVar1 = *param_6;
-    if (fVar1 < *param_4) {
-      *param_4 = fVar1;
+    Vec2_8227A7B8 topRight;
+    Vec2_8227A7B8 bottomLeft;
+    int i;
+
+    topRight.y = topLeft->y;
+    bottomLeft.x = topLeft->x;
+    topRight.x = bottomRight->x;
+    bottomLeft.y = bottomRight->y;
+    fn_8226CDF0(self->view, topLeft, &corners[0]);
+    fn_8226CDF0(self->view, bottomRight, &corners[2]);
+    fn_8226CDF0(self->view, &topRight, &corners[1]);
+    fn_8226CDF0(self->view, &bottomLeft, &corners[3]);
+    minimum->x = 3.402823466e+38f;
+    maximum->x = -3.402823466e+38f;
+    minimum->y = 3.402823466e+38f;
+    maximum->y = -3.402823466e+38f;
+    for (i = 0; i < 4; i++) {
+        float x = corners[i].x;
+        float y;
+
+        if (x < minimum->x) {
+            minimum->x = x;
+        }
+        if (x > maximum->x) {
+            maximum->x = x;
+        }
+        y = corners[i].y;
+        if (y < minimum->y) {
+            minimum->y = y;
+        }
+        if (y > maximum->y) {
+            maximum->y = y;
+        }
     }
-    if (*param_5 < fVar1) {
-      *param_5 = fVar1;
-    }
-    fVar1 = param_6[1];
-    if (fVar1 < param_4[1]) {
-      param_4[1] = fVar1;
-    }
-    if (param_5[1] < fVar1) {
-      param_5[1] = fVar1;
-    }
-    param_6 = param_6 + 2;
-    lVar2 = lVar2 + -1;
-  } while (lVar2 != 0);
-  return;
 }

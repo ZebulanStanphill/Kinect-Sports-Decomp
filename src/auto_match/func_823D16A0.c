@@ -1,55 +1,65 @@
-extern unsigned int *auStack_20;
-extern int fn_822315A0();
-extern int fn_82250A18();
-extern int fn_822EFBF0();
-extern int fn_8236C890();
-extern int fn_823831D8();
-extern int fn_823D17A0();
-extern int fn_8288B760();
-extern unsigned int iStack_1c;
-extern unsigned int lbl_832975B0;
+typedef struct {
+    int f0;
+    unsigned char f4;
+} Cfg_823D16A0;
+typedef struct {
+    char pad0[0x168];
+    void *f168;
+    int f16c;
+} Sub_823D16A0;
+typedef struct {
+    char pad0[0x54];
+    unsigned int f54;
+    unsigned int f58;
+    char pad5c[0x84 - 0x5c];
+    void *f84;
+    char pad88[0x9a0 - 0x88];
+    Sub_823D16A0 *f9a0;
+} Obj_823D16A0;
+typedef struct {
+    char **ptr;
+    void *ctrl;
+} Ref_823D16A0;
+extern Cfg_823D16A0 *lbl_832975B0;
+extern Cfg_823D16A0 *fn_82250A18(void);
+extern void fn_823D17A0(Obj_823D16A0 *o);
+extern unsigned char fn_8288B760(void *p);
+extern int fn_8236C890(Obj_823D16A0 *o);
+extern Ref_823D16A0 *fn_822EFBF0(Ref_823D16A0 *out, void *p);
+extern void fn_823831D8(char *p);
+extern void fn_822315A0(void *ctrl);
 
-
-void fn_823D16A0(int param_1)
-
+static Cfg_823D16A0 *Cfg_Get_823D16A0(void)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned char auStack_20 [4];
-  int iStack_1c;
-  
-  iVar1 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar1 = fn_82250A18();
-  }
-  if (*(char *)(iVar1 + 4) == '\0') {
-    fn_823D17A0(param_1);
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 0x84);
-    iVar3 = *(int *)(param_1 + 0x9a0);
-    if ((iVar1 != 0) && (iVar3 != 0)) {
-      if (*(int *)(iVar3 + 0x168) == 0) {
-        uVar2 = *(unsigned int *)(iVar3 + 0x16c);
-      }
-      else {
-        uVar2 = fn_8288B760();
-        uVar2 = uVar2 & 0xff;
-      }
-      if ((uVar2 != 0) && (iVar3 = fn_8236C890(param_1), iVar3 == 0)) {
-        if (((*(int *)(param_1 + 0x58) == *(int *)(param_1 + 0x54)) ||
-            (*(int *)(param_1 + 0x58) == 0)) && (*(int *)(param_1 + 0x54) != 0x11)) {
-          puVar4 = (unsigned int *)fn_822EFBF0(auStack_20,iVar1);
-          fn_823831D8((unsigned __int64)*(unsigned int *)*puVar4 + 0x5b0);
-          if (iStack_1c != 0) {
-            fn_822315A0();
-          }
-        }
-      }
+    if (lbl_832975B0 == 0) {
+        return fn_82250A18();
     }
-  }
-  return;
+    return lbl_832975B0;
 }
 
+void fn_823D16A0(Obj_823D16A0 *o)
+{
+    if (Cfg_Get_823D16A0()->f4 != 0) {
+        void *a = o->f84;
+        Sub_823D16A0 *s = o->f9a0;
+        if (a != 0 && s != 0) {
+            int ok;
+            if (s->f168 != 0) {
+                ok = fn_8288B760(s->f168);
+            } else {
+                ok = s->f16c;
+            }
+            if (ok != 0 && fn_8236C890(o) == 0) {
+                if ((o->f58 == o->f54 || o->f58 == 0) && o->f54 != 0x11) {
+                    Ref_823D16A0 r;
+                    fn_823831D8(*fn_822EFBF0(&r, a)->ptr + 0x5b0);
+                    if (r.ctrl != 0) {
+                        fn_822315A0(r.ctrl);
+                    }
+                }
+            }
+        }
+    } else {
+        fn_823D17A0(o);
+    }
+}

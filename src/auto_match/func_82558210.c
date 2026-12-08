@@ -1,25 +1,18 @@
 extern int fn_82586A48();
-
-
-void fn_82558210(int param_1,unsigned __int64 param_2)
-
+typedef struct N { short a; char s[0x40]; } N;
+void fn_82558210(N *o, void *name)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar3;
-  
-  iVar2 = fn_82586A48(param_2);
-  pcVar3 = (char *)(param_1 + 2);
-  iVar2 = iVar2 - (int)pcVar3;
+  int diff = fn_82586A48(name) - (int)o->s;
+  char *p = o->s;
+  char *end = p + 0x40;
+  char c;
   do {
-    if ((char *)(param_1 + 0x42) <= pcVar3) break;
-    cVar1 = pcVar3[iVar2];
-    *pcVar3 = cVar1;
-    pcVar3 = pcVar3 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar3 == (char *)(param_1 + 0x42)) {
-    pcVar3[-1] = '\0';
+    if (p >= end) break;
+    c = p[diff];
+    *p = c;
+    p++;
+  } while (c != 0);
+  if (p == end) {
+    p[-1] = 0;
   }
-  return;
 }
-

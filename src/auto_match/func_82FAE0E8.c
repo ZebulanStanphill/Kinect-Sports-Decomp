@@ -1,19 +1,7 @@
-unsigned int fn_82FAE0E8(int param_1,int param_2)
-
-{
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  uVar2 = 0;
-  uVar1 = *(int *)(param_1 + 0x80) - *(int *)(param_1 + 0x7c) >> 3;
-  if (uVar1 != 0) {
-    do {
-      if (*(int *)(uVar2 * 8 + *(int *)(param_1 + 0x7c) + 4) == param_2) {
-        return uVar2;
-      }
-      uVar2 = uVar2 + 1 & 0xffff;
-    } while (uVar2 < uVar1);
-  }
+typedef struct E_82FAE0E8 { int a; unsigned key; } E_82FAE0E8;
+typedef struct O_82FAE0E8 { char pad[0x7c]; E_82FAE0E8 *begin; E_82FAE0E8 *end; } O_82FAE0E8;
+unsigned fn_82FAE0E8(O_82FAE0E8 *o, unsigned key) {
+  unsigned r = 0; unsigned i = 0; unsigned n = o->end - o->begin;
+  if (n != 0) { do { if (o->begin[i].key == key) return r; r = (unsigned short)(r + 1); i = r; } while (r < n); }
   return 0xffffffff;
 }
-

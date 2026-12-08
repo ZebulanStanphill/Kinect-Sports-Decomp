@@ -1,81 +1,141 @@
-extern int fn_82E50BE8();
-extern int fn_82E50C30();
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern int fn_82E58CA8();
-extern unsigned int lbl_82152F14;
-extern unsigned int lbl_82152F20;
-extern unsigned int lbl_821549E8;
-extern unsigned int lbl_821549EC;
-extern unsigned int lbl_821549F0;
-extern unsigned int lbl_821549F4;
+extern void fn_82E50C30(void *lock);
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+extern int fn_82E58CA8(void *list, int a, int b);
+extern void *fn_82E50BE8(unsigned int, int, int, int, int);
+extern char lbl_82152F20[];
+extern char lbl_82152F14[];
 
+typedef struct Blk_82E404A8 {
+    unsigned int w[4];
+} Blk_82E404A8;
 
-unsigned int * fn_82E404A8(unsigned int *param_1,unsigned int *param_2)
+extern Blk_82E404A8 lbl_821549E8;
 
+typedef struct Lock_82E404A8 {
+    int words[15];
+} Lock_82E404A8;
+
+typedef struct Sub_82E404A8 {
+    void *vt; /* 0x78 */
+    int f7c;
+    int f80;
+    short f84;
+    short f86;
+    unsigned char f88;
+    char pad89[0xb4 - 0x89];
+    int fb4;
+    int fb8;
+    short fbc;
+} Sub_82E404A8;
+
+typedef struct Tail_82E404A8 {
+    int f1ac;
+    int f1b0;
+    int f1b4;
+    int f1b8;
+    int f1bc;
+    int f1c0;
+    int f1c4;
+} Tail_82E404A8;
+
+typedef struct Obj_82E404A8 {
+    void *vt;           /* 0x00 */
+    int refs;           /* 0x04 */
+    Lock_82E404A8 lock; /* 0x08 */
+    int f44;
+    int f48;
+    int f4c;
+    int f50;
+    int f54;
+    __int64 f58;
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+    __int64 f70;
+    Sub_82E404A8 sub; /* 0x78 */
+    int list[3];      /* 0xc0 */
+    char padcc[0x19c - 0xcc];
+    int f19c;
+    int f1a0;
+    int f1a4;
+    int f1a8;
+    Tail_82E404A8 tail; /* 0x1ac */
+    char pad1c8[0x2c8 - 0x1c8];
+    Blk_82E404A8 *blk; /* 0x2c8 */
+    int hasBlk;
+} Obj_82E404A8;
+
+static __forceinline void SubBase_Init(Sub_82E404A8 *s)
 {
-  __int64 lVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  
-  param_1[1] = 1;
-  puVar3 = param_1 + 2;
-  *param_1 = &lbl_82152F20;
-  fn_82E50C30(puVar3);
-  param_1[0x1b] = 1;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  *(unsigned __int64 *)(param_1 + 0x16) = 0;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  *(unsigned __int64 *)(param_1 + 0x1c) = 0;
-  param_1[0x1f] = 0;
-  param_1[0x20] = 0;
-  *(unsigned short *)((int)param_1 + 0x86) = 0;
-  *(unsigned char *)(param_1 + 0x22) = 0;
-  param_1[0x1e] = &lbl_82152F14;
-  param_1[0x2d] = 0;
-  param_1[0x2e] = 0;
-  *(unsigned short *)(param_1 + 0x2f) = 0;
-  param_1[0x30] = 0;
-  param_1[0x31] = 0;
-  param_1[0x32] = 0;
-  param_1[0x6a] = 0;
-  param_1[0x69] = 0;
-  param_1[0x68] = 0;
-  param_1[0x67] = 0;
-  param_1[0x6f] = 0;
-  param_1[0x70] = 0;
-  param_1[0x71] = 0;
-  param_1[0x6b] = 0;
-  param_1[0x6d] = 0;
-  param_1[0x6c] = 0;
-  param_1[0xb2] = 0;
-  param_1[0xb3] = 0;
-  fn_82E50CB8(puVar3);
-  lVar1 = fn_82E58CA8(param_1 + 0x30,1,0);
-  if (-1 < lVar1) {
-    param_1[0xb3] = 1;
-    puVar2 = (unsigned int *)fn_82E50BE8(0x10,0,0,0,0);
-    param_1[0xb2] = puVar2;
-    if (puVar2 == (unsigned int *)0x0) {
-      lVar1 = -0x7ff8fff2;
-    }
-    else {
-      *puVar2 = lbl_821549E8;
-      puVar2[1] = lbl_821549EC;
-      puVar2[2] = lbl_821549F0;
-      puVar2[3] = lbl_821549F4;
-    }
-  }
-  if (param_2 != (unsigned int *)0x0) {
-    *param_2 = (int)lVar1;
-  }
-  fn_82E50F10(puVar3);
-  return param_1;
+    Sub_82E404A8 *self2 = s;
+    self2->f7c = 0;
+    self2->f80 = 0;
+    self2->f86 = 0;
+    self2->f88 = 0;
 }
 
+static __forceinline void TailBase_Init(Tail_82E404A8 *t)
+{
+    Tail_82E404A8 *self2 = t;
+    self2->f1bc = 0;
+    self2->f1c0 = 0;
+    self2->f1c4 = 0;
+}
+
+Obj_82E404A8 *fn_82E404A8(Obj_82E404A8 *self, int *phr)
+{
+    int hr;
+    Blk_82E404A8 *blk;
+
+    self->vt = lbl_82152F20;
+    self->refs = 1;
+    fn_82E50C30(&self->lock);
+    self->f6c = 1;
+    self->f44 = 0;
+    self->f48 = 0;
+    { int *pF4c = &self->f4c; *pF4c = 0; }
+    self->f50 = 0;
+    self->f54 = 0;
+    self->f58 = 0;
+    self->f60 = 0;
+    self->f64 = 0;
+    self->f68 = 0;
+    self->f70 = 0;
+    SubBase_Init(&self->sub);
+    self->sub.vt = lbl_82152F14;
+    self->sub.fb4 = 0;
+    self->sub.fb8 = 0;
+    self->sub.fbc = 0;
+    self->list[0] = 0;
+    self->list[1] = 0;
+    self->list[2] = 0;
+    self->f1a8 = 0;
+    self->f1a4 = 0;
+    self->f1a0 = 0;
+    self->f19c = 0;
+    TailBase_Init(&self->tail);
+    self->tail.f1ac = 0;
+    self->tail.f1b4 = 0;
+    self->tail.f1b0 = 0;
+    self->blk = 0;
+    self->hasBlk = 0;
+    fn_82E50CB8(&self->lock);
+    hr = fn_82E58CA8(self->list, 1, 0);
+    if (hr >= 0) {
+        self->hasBlk = 1;
+        blk = (Blk_82E404A8 *)fn_82E50BE8(0x10, 0, 0, 0, 0);
+        self->blk = blk;
+        if (blk == 0) {
+            hr = 0x8007000e;
+        } else {
+            *blk = lbl_821549E8;
+        }
+    }
+    if (phr != 0) {
+        *phr = hr;
+    }
+    fn_82E50F10(&self->lock);
+    return self;
+}

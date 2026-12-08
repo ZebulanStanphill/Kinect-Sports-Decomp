@@ -1,113 +1,119 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok linear jacobian schema with limits (two pivots): linear part = constrained axis,
+   angular parts = (pivotA - comA) x axis and axis x (pivotB - comB) rotated into each
+   body's core frame, the diagonal from the accumulators' inverse masses, the rhs from the
+   current separation along the axis and the two limits scaled by -rhsFactor. Writes one
+   0x40-byte schema of type 8 and advances the schema pointer. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82132D10[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_830A6890(unsigned int r3, unsigned int r4, unsigned int r5)
+extern const __vector4 lbl_82132D10;   /* 1.0f x4 */
+
+typedef struct Rotation_830A6890 {
+    __vector4 col[3];
+} Rotation_830A6890;
+
+typedef struct Accumulator_830A6890 {
+    char pad0[0x30];
+    __vector4 invMasses;                /* 0x30 */
+    __vector4 centerOfMass;             /* 0x40 */
+    Rotation_830A6890 coreFromWorld;    /* 0x50 */
+} Accumulator_830A6890;
+
+typedef struct Info_830A6890 {
+    __vector4 pivotA;                   /* 0x00 */
+    __vector4 pivotB;                   /* 0x10 */
+    __vector4 constrainedDof;           /* 0x20 */
+    float min;                          /* 0x30 */
+    float max;                          /* 0x34 */
+} Info_830A6890;
+
+typedef struct QueryIn_830A6890 {
+    char pad0[0x1c];
+    float rhsFactor;                    /* 0x1c */
+    float virtMassFactor;               /* 0x20 */
+    char pad24[0xc];
+    const Accumulator_830A6890 *bodyA;  /* 0x30 */
+    const Accumulator_830A6890 *bodyB;  /* 0x34 */
+} QueryIn_830A6890;
+
+typedef struct Schema_830A6890 {
+    __vector4 linear0;                  /* 0x00 (byte 3: schema type) */
+    __vector4 angular[2];               /* 0x10 */
+    float minRhs;                       /* 0x30 */
+    float maxRhs;                       /* 0x34 */
+    int pad38[2];
+} Schema_830A6890;
+
+static __forceinline void SetRotatedDir(__vector4 *out, const Rotation_830A6890 *r, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v62, v63;
+    __vector4 xb = __vspltw(b, 0);
+    __vector4 yb = __vspltw(b, 1);
+    __vector4 zb = __vspltw(b, 2);
+    __vector4 t = __vmulfp(r->col[0], xb);
+    t = __vmaddfp(r->col[1], yb, t);
+    t = __vmaddfp(r->col[2], zb, t);
+    *out = t;
+}
 
-    r10 = r3 + (32);
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
-    f13 = (double)(*(const float *)(((char *)(r4) + (32))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    f12 = (double)(*(const float *)(((char *)(r4) + (28))));
-    r28 = r5;
-    r5 = 64;
-    v0 = *(const __vector4 *)(r10);
-    r9 = r8 + (80);
-    *(__vector4 *)(r11) = v0;
-    r29 = 16;
-    v13 = *(const __vector4 *)(r3);
-    r6 = r3 + (16);
-    v12 = *(const __vector4 *)(r10);
-    r31 = 32;
-    v11 = *(const __vector4 *)(((const char *)(r8) + (64)));
-    r30 = 48;
-    v9 = *(const __vector4 *)(r9);
-    r27 = (unsigned int)&lbl_82132D10;
-    v0 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    r26 = ((unsigned int)stack) + (-96);
-    v10 = *(const __vector4 *)(r6);
-    r27 = (unsigned int)&lbl_82132D10;
-    v8 = *(const __vector4 *)(((const char *)(r7) + (64)));
-    r5 = r11 + (16);
-    v7 = __vsubfp(v13, v11);
-    v6 = __vpermwi(v12, 99);
-    v5 = __vpermwi(v12, 135);
-    v4 = __vsubfp(v10, v8);
-    v11 = *(const __vector4 *)(((const char *)(r9) + (32)));
-    r9 = r7 + (80);
-    v3 = __vpermwi(v7, 135);
-    v2 = __vpermwi(v7, 99);
-    r4 = r4 + (28);
-    v1 = __vpermwi(v4, 99);
-    r24 = ((unsigned int)stack) + (-96);
-    v31 = __vpermwi(v4, 135);
-    r23 = 8;
-    v30 = __vmulfp(v3, v6);
-    v29 = __vmulfp(v2, v5);
-    v28 = __vmulfp(v5, v1);
-    v27 = __vmulfp(v6, v31);
-    v26 = __vsubfp(v29, v30);
-    v25 = __vsubfp(v27, v28);
-    v24 = __vspltw(v26, 0x0);
-    v12 = __vspltw(v26, 0x1);
-    v10 = __vspltw(v26, 0x2);
-    v23 = __vspltw(v25, 0x0);
-    v13 = __vmulfp(v9, v24);
-    v0 = __vmaddfp(v0, v12, v13);
-    v12 = __vspltw(v25, 0x1);
-    v0 = __vmaddfp(v11, v10, v0);
-    v10 = __vspltw(v25, 0x2);
-    *(__vector4 *)(r5) = v0;
-    v0 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v11 = *(const __vector4 *)(((const char *)(r9) + (32)));
-    v22 = *(const __vector4 *)(r9);
-    v13 = __vmulfp(v22, v23);
-    v0 = __vmaddfp(v0, v12, v13);
-    v21 = *(const __vector4 *)(r5);
-    v0 = __vmaddfp(v11, v10, v0);
-    *(__vector4 *)(((const char *)(r11) + (32))) = v0;
-    v20 = __vmulfp(v0, v0);
-    v0 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v13 = *(const __vector4 *)(r27);
-    v19 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    v11 = __vmulfp(v20, v19);
-    v12 = __vmulfp(v21, v21);
-    v18 = __vaddfp(v0, v19);
-    v11 = __vrlimi(v11, v18, 0x1, 0);
-    v17 = __vmsum4fp(v11, v13);
-    __stvewx(v17, (void *)(r26), (int)(0));
-    f11 = (double)(*(const float *)((stack + (-96))));
-    f10 = (double)(float)(f11 + f0);
-    f9 = (double)(float)(f13 / f10);
-    *(float *)(((char *)(r11) + (44))) = (float)(f10);
-    *(float *)(((char *)(r11) + (28))) = (float)(f9);
-    v15 = *(const __vector4 *)(r3);
-    v14 = *(const __vector4 *)(r6);
-    v63 = __vsubfp(v14, v15);
-    v16 = *(const __vector4 *)(r10);
-    v62 = __vmsum3fp(v63, v16);
-    __stvewx(v62, (void *)(r24), (int)(0));
-    f8 = (double)(*(const float *)((stack + (-96))));
-    f7 = (double)(float)(f8 * f12);
-    *(float *)(((char *)(r11) + (12))) = (float)(f7);
-    f6 = (double)(*(const float *)(((char *)(r3) + (48))));
-    f3 = (double)(*(const float *)(((char *)(r3) + (52))));
-    f5 = (double)(*(const float *)((r4)));
-    f4 = (-f5);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + (64);
-    f2 = (double)(float)(f6 * f4);
-    *(float *)(((char *)(r11) + (48))) = (float)(f2);
-    f1 = (double)(float)(f3 * f4);
-    *(float *)(((char *)(r11) + (52))) = (float)(f1);
-    *(unsigned int *)((r28)) = (unsigned int)(r10);
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r23);
-    return v1;
+static __forceinline void SetLimits(Schema_830A6890 *s, float lo, float hi, float f)
+{
+    s->minRhs = lo * f;
+    s->maxRhs = hi * f;
+}
+
+void fn_830A6890(const Info_830A6890 *info, const QueryIn_830A6890 *in, Schema_830A6890 **schema)
+{
+    Schema_830A6890 *jac = *schema;
+    const Accumulator_830A6890 *mA = in->bodyA;
+    const Accumulator_830A6890 *mB = in->bodyB;
+    float virtMass = in->virtMassFactor;
+    float rhsFactor = in->rhsFactor;
+    __vector4 rA, rB, cA, cB;
+    __vector4 ang0, ang1, mass01, t;
+    float diag, dist, negFactor;
+
+    jac->linear0 = info->constrainedDof;
+    rA = __vsubfp(info->pivotA, mA->centerOfMass);
+    rB = __vsubfp(info->pivotB, mB->centerOfMass);
+    {
+        __vector4 dof = info->constrainedDof;
+        __vector4 d99 = __vpermwi(dof, 99);
+        __vector4 d135 = __vpermwi(dof, 135);
+        cA = __vsubfp(__vmulfp(__vpermwi(rA, 99), d135), __vmulfp(__vpermwi(rA, 135), d99));
+        cB = __vsubfp(__vmulfp(d99, __vpermwi(rB, 135)), __vmulfp(d135, __vpermwi(rB, 99)));
+    }
+    SetRotatedDir(&jac->angular[0], &mA->coreFromWorld, cA);
+    SetRotatedDir(&jac->angular[1], &mB->coreFromWorld, cB);
+
+    ang0 = __vmulfp(jac->angular[0], jac->angular[0]);
+    ang1 = __vmulfp(jac->angular[1], jac->angular[1]);
+    mass01 = __vaddfp(mA->invMasses, mB->invMasses);
+    t = __vmulfp(ang1, mB->invMasses);
+    t = __vmaddfp(ang0, mA->invMasses, t);
+    t = __vrlimi(t, mass01, 1, 0);
+    __stvewx(__vmsum4fp(t, lbl_82132D10), &diag, 0);
+    diag = diag + 1.1920929e-07f;
+    jac->angular[1].vector4_f32[3] = diag;
+    jac->angular[0].vector4_f32[3] = virtMass / diag;
+
+    __stvewx(__vmsum3fp(__vsubfp(info->pivotB, info->pivotA), info->constrainedDof), &dist, 0);
+    jac->linear0.vector4_f32[3] = dist * rhsFactor;
+    SetLimits(*schema, info->min, info->max, -in->rhsFactor);
+    {
+        Schema_830A6890 *s = *schema;
+        *schema = s + 1;
+        ((unsigned char *)s)[3] = 8;
+    }
 }

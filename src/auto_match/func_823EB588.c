@@ -1,49 +1,47 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_50;
-extern int fn_8227CB30();
-extern int fn_82359C18();
-extern int fn_823D1F70();
-extern unsigned int uStack_28;
-extern unsigned int uStack_30;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Target_823EB588 Target_823EB588;
+typedef struct Data_823EB588 { unsigned int arg; __vector4 value; } Data_823EB588;
+typedef struct Method_823EB588 { void (*fn)(void); int adjust; } Method_823EB588;
+typedef struct Bind_823EB588 {
+    Method_823EB588 method;
+    Target_823EB588 *obj;
+    Data_823EB588 data;
+} Bind_823EB588;
+typedef struct Func_823EB588 { int words[6]; } Func_823EB588;
+typedef struct Sub_823EB588 {
+    char pad0[0x288];
+    int callbacks;
+} Sub_823EB588;
+struct Target_823EB588 {
+    char pad0[0x9f8];
+    Sub_823EB588 sub;
+};
+typedef struct Self_823EB588 {
+    int pad0;
+    Target_823EB588 *target;
+} Self_823EB588;
 
-void fn_823EB588(int param_1,unsigned int param_2)
+extern void fn_8227CB30(int *list, Func_823EB588 *f);
+extern void fn_82359C18(Func_823EB588 *f);
+extern void fn_823D1610(void);
+extern Func_823EB588 *fn_823D1F70(Func_823EB588 *out, Bind_823EB588 b);
 
+void fn_823EB588(Self_823EB588 *self, unsigned int arg, __vector4 value)
 {
-  unsigned int *puVar1;
-  int in_r0;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int in_register_00010010;
-  unsigned int in_register_00010014;
-  unsigned int in_register_00010018;
-  unsigned int in_vr1;
-  unsigned char auStack_50 [8];
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned __int64 uStack_38;
-  unsigned __int64 uStack_30;
-  unsigned __int64 uStack_28;
-  
-  uStack_48 = *(unsigned int *)(param_1 + 4);
-  uVar3 = (unsigned __int64)uStack_48;
-  puVar1 = (unsigned int *)((int)&uStack_30 + in_r0 & 0xfffffff0);
-  *puVar1 = in_register_00010010;
-  puVar1[1] = in_register_00010014;
-  puVar1[2] = in_register_00010018;
-  puVar1[3] = in_vr1;
-  uStack_40 = param_2;
-  uVar2 = fn_823D1F70(auStack_50,0x823d161000000000,CONCAT44(uStack_48,uStack_44),
-                            CONCAT44(param_2,uStack_3c),uStack_38,uStack_30,uStack_28);
-  fn_8227CB30(uVar3 + 0xc80,uVar2);
-  fn_82359C18(uVar2);
-  return;
+    Target_823EB588 *target = self->target;
+    Sub_823EB588 *sub = &target->sub;
+    Func_823EB588 f;
+    Func_823EB588 *pf;
+    Bind_823EB588 b;
+    Method_823EB588 m;
+    b.obj = target;
+    m.adjust = 0;
+    m.fn = fn_823D1610;
+    b.method = m;
+    b.data.arg = arg;
+    b.data.value = value;
+    pf = fn_823D1F70(&f, b);
+    fn_8227CB30(&sub->callbacks, pf);
+    fn_82359C18(pf);
 }
-

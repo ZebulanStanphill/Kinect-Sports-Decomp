@@ -1,123 +1,112 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Param_82F5D418 {
+    float value;
+    float minimum;
+    float maximum;
+} Param_82F5D418;
 
-extern double fn_82F593C8();
-extern double fn_82F593D8();
-extern int memcpy();
+typedef struct Config_82F5D418 {
+    Param_82F5D418 limit[4];            /* 0x0 */
+    Param_82F5D418 nearTarget;          /* 0x30 */
+    Param_82F5D418 nearRange;           /* 0x3c */
+    Param_82F5D418 offset[3];           /* 0x48 */
+    Param_82F5D418 slope[3];            /* 0x6c */
+    Param_82F5D418 ceiling[3];          /* 0x90 */
+    Param_82F5D418 middleValue;         /* 0xb4 */
+    Param_82F5D418 middleBase;          /* 0xc0 */
+    Param_82F5D418 zone[3][2];          /* 0xcc */
+} Config_82F5D418;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+typedef struct Result_82F5D418 {
+    int inZone;
+    float value;                        /* 0x4 */
+    float levels[3];                    /* 0x8 */
+    int zone;                           /* 0x14 */
+    float progress;                     /* 0x18 */
+    char pad1c[0x10];
+} Result_82F5D418;
 
-undefined8 fn_82F5D418(double param_1,double param_2,double param_3,undefined8 param_4)
+extern const Result_82F5D418 lbl_82167C28;
+extern const float lbl_82167C54;
+extern const float lbl_820570E0;
+extern const float lbl_820570E8;
 
+extern float fn_82F593C8(float a, float b);
+extern float fn_82F593D8(float a, float b);
+
+static __forceinline float Clamp(float value, float low, float high)
 {
-  bool bVar1;
-  float *in_r7;
-  undefined4 uVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  undefined4 uStack_70;
-  float fStack_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
-  undefined4 uStack_5c;
-  float fStack_58;
-  
-  dVar6 = 0.0;
-  if ((param_2 == 0.0) || (param_3 == 0.0)) {
-    dVar3 = fn_82F593D8(param_2,param_3);
-  }
-  else {
-    dVar3 = fn_82F593C8(param_2,param_3);
-  }
-  if (dVar3 != dVar6) {
-    param_1 = (double)((float)(dVar3 + param_1) * 0.5);
-  }
-  uVar2 = 0;
-  dVar6 = 100.0;
-  if (param_1 <= (double)*in_r7) {
-    if ((double)in_r7[3] < param_1) {
-      bVar1 = false;
-      dVar3 = dVar6;
-      goto LAB_82f5d500;
+    return fn_82F593C8(high, fn_82F593D8(low, value));
+}
+
+static __forceinline float Line(float x, float slope, float offset)
+{
+    return x * slope + offset;
+}
+
+Result_82F5D418 *fn_82F5D418(Result_82F5D418 *out, float distance, float left, float right, const Config_82F5D418 *config)
+{
+    Result_82F5D418 result;
+    float other;
+    float target;
+    float range;
+    float delta;
+    float levels[3];
+    float floor;
+    int i;
+    float level0;
+    float level1;
+    float level2;
+    int zone;
+    unsigned char inZone;
+
+    if (left == 0.0f || right == 0.0f) {
+        other = fn_82F593D8(left, right);
+    } else {
+        other = fn_82F593C8(left, right);
     }
-    if (param_1 <= (double)in_r7[6]) {
-      if (param_1 <= (double)in_r7[9]) {
-        dVar3 = (double)in_r7[0x3f];
-        uVar2 = 3;
-        dVar6 = (double)in_r7[0x42];
-      }
-      else {
-        dVar3 = (double)in_r7[0x39];
-        uVar2 = 2;
-        dVar6 = (double)in_r7[0x3c];
-      }
+    if (other != 0.0f) {
+        distance = (other + distance) * 0.5f;
     }
-    else {
-      dVar3 = (double)in_r7[0x33];
-      uVar2 = 1;
-      dVar6 = (double)in_r7[0x36];
+    zone = 0;
+    target = 100.0f;
+    range = 100.0f;
+    if (distance > config->limit[0].value) {
+        target = config->nearTarget.value;
+        range = config->nearRange.value;
+    } else if (distance > config->limit[1].value) {
+        inZone = 0;
+        goto build;
+    } else if (distance > config->limit[2].value) {
+        target = config->zone[0][0].value;
+        zone = 1;
+        range = config->zone[0][1].value;
+    } else if (distance > config->limit[3].value) {
+        target = config->zone[1][0].value;
+        zone = 2;
+        range = config->zone[1][1].value;
+    } else {
+        target = config->zone[2][0].value;
+        zone = 3;
+        range = config->zone[2][1].value;
     }
-  }
-  else {
-    dVar3 = (double)in_r7[0xc];
-    dVar6 = (double)in_r7[0xf];
-    uVar2 = 0;
-  }
-  bVar1 = true;
-LAB_82f5d500:
-  if (bVar1) {
-    memcpy(&uStack_70,0xffffffff82167c28,0x2c);
-    uStack_5c = uVar2;
-    dVar6 = fn_82F593C8(1.649999976158142,(double)(float)((double)(float)(dVar3 - param_1) / dVar6))
-    ;
-    dVar6 = fn_82F593D8(-1.75,dVar6);
-    fStack_58 = (float)dVar6;
-  }
-  else {
-    memcpy(&uStack_70,0xffffffff82167c28,0x2c);
-    dVar6 = (double)in_r7[0x30];
-    uStack_70 = 0;
-    dVar7 = -6.0;
-    fStack_6c = in_r7[0x2d];
-    dVar5 = (double)in_r7[0x24];
-    dVar4 = (double)((float)(dVar6 - param_1) * in_r7[0x1e] + in_r7[0x15]);
-    dVar3 = (double)((float)(dVar6 - param_1) * in_r7[0x21] + in_r7[0x18]);
-    dVar6 = fn_82F593D8(-6.0,(double)((float)(dVar6 - param_1) * in_r7[0x1b] + in_r7[0x12]));
-    dVar6 = fn_82F593C8(dVar5,dVar6);
-    fStack_68 = (float)dVar6;
-    dVar5 = (double)in_r7[0x27];
-    dVar6 = fn_82F593D8(dVar7,dVar4);
-    dVar6 = fn_82F593C8(dVar5,dVar6);
-    fStack_64 = (float)dVar6;
-    dVar4 = (double)in_r7[0x2a];
-    dVar6 = fn_82F593D8(dVar7,dVar3);
-    dVar6 = fn_82F593C8(dVar4,dVar6);
-    fStack_60 = (float)dVar6;
-  }
-  memcpy(param_4,&uStack_70,0x2c);
-  return param_4;
+    inZone = 1;
+build:
+    if (inZone) {
+        result = lbl_82167C28;
+        result.zone = zone;
+        result.progress = fn_82F593D8(lbl_820570E8, fn_82F593C8(lbl_82167C54, (target - distance) / range));
+    } else {
+        result = lbl_82167C28;
+        floor = lbl_820570E0;
+        level0 = (config->middleBase.value - distance) * config->slope[0].value + config->offset[0].value;
+        level1 = (config->middleBase.value - distance) * config->slope[1].value + config->offset[1].value;
+        level2 = (config->middleBase.value - distance) * config->slope[2].value + config->offset[2].value;
+        result.inZone = 0;
+        result.value = config->middleValue.value;
+        result.levels[0] = Clamp(level0, floor, config->ceiling[0].value);
+        result.levels[1] = Clamp(level1, floor, config->ceiling[1].value);
+        result.levels[2] = Clamp(level2, floor, config->ceiling[2].value);
+    }
+    *out = result;
+    return out;
 }

@@ -1,141 +1,106 @@
-void fn_82C4DE40(int param_1,unsigned short *param_2,int *param_3)
+typedef struct Decoder_82C4DE40 {
+    char pad0[0x5608];
+    unsigned char *buffer;
+} Decoder_82C4DE40;
 
+typedef struct Stream_82C4DE40 {
+    char pad0[0xc];
+    unsigned char *start;
+    unsigned char *end;
+    char pad14[0x10];
+    int zeros;
+    Decoder_82C4DE40 *decoder;
+} Stream_82C4DE40;
+
+static __forceinline int CountZeros(const unsigned char *src, int len, int zeros)
 {
-  unsigned char bVar1;
-  unsigned short uVar2;
-  unsigned int uVar3;
-  __int64 lVar4;
-  unsigned short *puVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  __int64 lVar10;
-  unsigned int uVar11;
-  unsigned char *pbVar12;
-  unsigned char *pbVar13;
-  int iVar14;
-  
-  uVar3 = *(unsigned int *)(param_1 + 0x24);
-  iVar9 = *param_3;
-  pbVar13 = *(unsigned char **)(*(int *)(param_1 + 0x28) + 0x5608);
-  if (uVar3 == 1) {
-    uVar11 = 0xffffff00;
-  }
-  else {
-    uVar11 = -(unsigned int)(uVar3 != 2);
-  }
-  iVar6 = 0;
-  puVar5 = param_2;
-  if ((((unsigned int)param_2 & 1) != 0) && (0 < iVar9)) {
-    if (((uVar11 & 0xffff) != 0) || (*(unsigned char *)param_2 != 3)) {
-      *pbVar13 = *(unsigned char *)param_2;
-      pbVar13 = pbVar13 + 1;
-    }
-    iVar6 = 1;
-    puVar5 = (unsigned short *)((int)param_2 + 1);
-    uVar11 = (uVar11 & 0xff) << 8 | (unsigned int)*(unsigned char *)param_2;
-  }
-  iVar14 = iVar9 + -1;
-  if (iVar6 < iVar14) {
-    lVar10 = (unsigned __int64)((iVar14 - iVar6) - 1U >> 1) + 1;
-    iVar6 = (int)lVar10 * 2 + iVar6;
-    uVar8 = uVar11;
-    do {
-      uVar2 = *puVar5;
-      uVar11 = (unsigned int)uVar2;
-      bVar1 = (unsigned char)(uVar2 >> 8);
-      if ((uVar8 & 0xffff & uVar11) == 0) {
-        if (((uVar8 & 0xffff) == 0) && ((uVar11 & 0xff00) == 0x300)) {
-          *pbVar13 = (unsigned char)uVar2;
-          pbVar13 = pbVar13 + 1;
+    int count = 0;
+    int i;
+
+    for (i = 0; i < zeros + len; i++) {
+        if (i < len && src[len - 1 - i] != 0) {
+            break;
         }
-        else {
-          if (((uVar8 & 0xff) != 0) || (uVar11 != 3)) goto LAB_82c4df60;
-          *pbVar13 = bVar1;
-          pbVar13 = pbVar13 + 1;
-        }
-      }
-      else {
-LAB_82c4df60:
-        pbVar13[1] = (unsigned char)uVar2;
-        *pbVar13 = bVar1;
-        pbVar13 = pbVar13 + 2;
-      }
-      puVar5 = puVar5 + 1;
-      lVar10 = lVar10 + -1;
-      uVar8 = uVar11;
-    } while (lVar10 != 0);
-  }
-  if (iVar6 == iVar14) {
-    bVar1 = *(unsigned char *)puVar5;
-    if ((uVar11 & 0xffff) == 0) {
-      if (bVar1 != 3) {
-        *pbVar13 = bVar1;
-        pbVar13 = pbVar13 + 1;
-      }
-      lVar10 = 0;
-      uVar8 = 0;
-      if ((bVar1 == 0) && (uVar3 + iVar9 != 0)) {
-        pbVar12 = (unsigned char *)(iVar9 + (int)param_2);
-        iVar6 = 0;
-        do {
-          pbVar12 = pbVar12 + -1;
-          if ((iVar6 < iVar9) && (uVar8 = (unsigned int)lVar10, *pbVar12 != 0)) break;
-          iVar6 = iVar6 + 1;
-          lVar4 = (__int64)(int)(lVar10 + 1);
-          uVar7 = lVar4 / 3 + (lVar4 >> 0x3f);
-          uVar7 = (uVar7 & 0xffffffff) + ((uVar7 & 0xffffffff) >> 0x1f);
-          lVar10 = (lVar10 + 1) - (uVar7 + (uVar7 & 0x7fffffff) * 2);
-          uVar8 = (unsigned int)lVar10;
-        } while (iVar6 < (int)(uVar3 + iVar9));
-      }
+        count = (count + 1) % 3;
     }
-    else {
-      *pbVar13 = bVar1;
-      pbVar13 = pbVar13 + 1;
-      if ((uVar11 & 0xff) == 0) {
-        uVar8 = -(unsigned int)(bVar1 == 0) & 2;
-      }
-      else {
-        uVar8 = (unsigned int)LZCOUNT((unsigned int)bVar1) >> 5;
-      }
-    }
-  }
-  else {
-    uVar8 = uVar3;
-    if (iVar6 == iVar9) {
-      if ((uVar11 & 0xffff) == 0) {
-        lVar10 = 0;
-        uVar8 = 0;
-        iVar6 = 0;
-        if (uVar3 + iVar9 != 0) {
-          pbVar12 = (unsigned char *)(iVar9 + (int)param_2);
-          do {
-            uVar8 = (unsigned int)lVar10;
-            pbVar12 = pbVar12 + -1;
-            if ((iVar6 < iVar9) && (*pbVar12 != 0)) break;
-            iVar6 = iVar6 + 1;
-            lVar4 = (__int64)(int)(lVar10 + 1);
-            uVar7 = lVar4 / 3 + (lVar4 >> 0x3f);
-            uVar7 = (uVar7 & 0xffffffff) + ((uVar7 & 0xffffffff) >> 0x1f);
-            lVar10 = (lVar10 + 1) - (uVar7 + (uVar7 & 0x7fffffff) * 2);
-            uVar8 = (unsigned int)lVar10;
-          } while (iVar6 < (int)(uVar3 + iVar9));
-        }
-      }
-      else {
-        uVar8 = (unsigned int)LZCOUNT(uVar11 & 0xff) >> 5;
-      }
-    }
-  }
-  iVar9 = *(int *)(*(int *)(param_1 + 0x28) + 0x5608);
-  *(unsigned int *)(param_1 + 0x24) = uVar8;
-  iVar9 = (int)pbVar13 - iVar9;
-  iVar6 = *(int *)(*(int *)(param_1 + 0x28) + 0x5608);
-  *(int *)(param_1 + 0xc) = iVar6;
-  *(int *)(param_1 + 0x10) = iVar6 + iVar9 + -1;
-  *param_3 = iVar9;
-  return;
+    return count;
 }
 
+void fn_82C4DE40(Stream_82C4DE40 *stream, unsigned char *src, int *size)
+{
+    int len = *size;
+    unsigned char *dst = stream->decoder->buffer;
+    unsigned short prev;
+    int count = stream->zeros;
+    unsigned short word;
+    unsigned char *p;
+    int i;
+    int zeros = count;
+
+    prev = 0xffff;
+    if (zeros == 1) {
+        prev = 0xff00;
+    } else if (zeros == 2) {
+        prev = 0;
+    }
+    i = 0;
+    p = src;
+    if (((unsigned int)src & 1) != 0 && len > 0) {
+        if (prev != 0 || *src != 3) {
+            *dst++ = *src;
+        }
+        prev = (prev << 8) | *src;
+        i = 1;
+        p = src + 1;
+    }
+    word = prev;
+    for (; i < len - 1; i += 2) {
+        word = *(unsigned short *)p;
+        if ((word & prev) != 0) {
+            dst[1] = (unsigned char)word;
+            dst[0] = (unsigned char)(word >> 8);
+            dst += 2;
+        } else if (prev == 0 && (word & 0xff00) == 0x300) {
+            *dst++ = (unsigned char)word;
+        } else if ((prev & 0xff) == 0 && word == 3) {
+            *dst++ = (unsigned char)(word >> 8);
+        } else {
+            dst[1] = (unsigned char)word;
+            dst[0] = (unsigned char)(word >> 8);
+            dst += 2;
+        }
+        prev = word;
+        p += 2;
+    }
+    if (i == len - 1) {
+        unsigned char b = *p;
+        if (word == 0) {
+            if (b != 3) {
+                *dst++ = b;
+            }
+            count = 0;
+            if (b == 0) {
+                count = CountZeros(src, len, zeros);
+            }
+        } else {
+            if ((word & 0xff) == 0) {
+                *dst++ = b;
+                count = b == 0 ? 2 : 0;
+            } else {
+                *dst++ = b;
+                count = b == 0;
+            }
+        }
+    } else if (i == len) {
+        if (word == 0) {
+            count = CountZeros(src, len, zeros);
+        } else {
+            count = (word & 0xff) == 0;
+        }
+    }
+    len = dst - stream->decoder->buffer;
+    stream->zeros = count;
+    stream->start = stream->decoder->buffer;
+    stream->end = stream->start + len - 1;
+    *size = len;
+}

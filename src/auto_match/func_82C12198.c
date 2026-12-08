@@ -1,69 +1,77 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Node_82C12198 {
+    int pad0[3];
+    unsigned int c;          /* 0x0c */
+    unsigned int d;          /* 0x10 */
+    unsigned int e;          /* 0x14 */
+    int pad18[2];            /* 0x18 */
+    __int64 t;               /* 0x20 */
+    int pad28[2];            /* 0x28 */
+    int f30;                 /* 0x30 */
+    int pad34[2];            /* 0x34 */
+    struct Node_82C12198 *next; /* 0x3c */
+} Node_82C12198;
 
+typedef struct Container_82C12198 {
+    int pad0[6];
+    Node_82C12198 *head;     /* 0x18 */
+} Container_82C12198;
 
-unsigned __int64 fn_82C12198(unsigned __int64 param_1,int param_2,__int64 param_3,unsigned int *param_4)
-
+static __forceinline int Check_82C12198(Container_82C12198 *cont, int *done)
 {
-  int iVar1;
-  bool bVar2;
-  bool bVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  
-  uVar4 = 0;
-  *param_4 = 3;
-  iVar1 = *(int *)(param_2 + 0x18);
-  iVar6 = iVar1;
-  if (iVar1 == 0) {
-    uVar4 = 0xffffffff8050000b;
-  }
-  else {
-    do {
-      if ((*(int *)(iVar6 + 0x30) == 0) && (*(int *)(iVar6 + 0xc) == 0)) {
-        uVar4 = 0;
-        if (*(__int64 *)(iVar6 + 0x20) < param_3) {
-          *param_4 = 2;
-          return 0;
-        }
-        if (*(__int64 *)(iVar6 + 0x20) != param_3) {
-          *param_4 = 3;
-          return 0;
-        }
-        bVar2 = false;
-        bVar3 = false;
-        iVar5 = iVar1;
-        if (iVar1 == 0) {
-          uVar4 = 0xffffffff8050000b;
-        }
-        else {
-          do {
-            if (*(int *)(iVar5 + 0x30) == 0) {
-              if ((*(int *)(iVar5 + 0xc) == 0) && (!bVar2)) {
-                bVar2 = true;
-              }
-              if ((*(int *)(iVar5 + 0x14) + *(int *)(iVar5 + 0xc) == *(int *)(iVar5 + 0x10)) &&
-                 (bVar2)) {
-                bVar3 = true;
-                break;
-              }
+    Node_82C12198 *n;
+    int hr = 0;
+    int seen = 0;
+    *done = 0;
+    n = cont->head;
+    if (n == 0) {
+        hr = (int)0x8050000B;
+    } else {
+        do {
+            if (n->f30 == 0 && n->c == 0 && !seen) {
+                seen = 1;
             }
-            iVar5 = *(int *)(iVar5 + 0x3c);
-          } while (iVar5 != 0);
-        }
-        if ((int)uVar4 < 0) {
-          return uVar4;
-        }
-        if (bVar3) {
-          *param_4 = 1;
-          return 0;
-        }
-      }
-      iVar6 = *(int *)(iVar6 + 0x3c);
-    } while (iVar6 != 0);
-  }
-  return uVar4;
+            if (n->f30 == 0 && n->e + n->c == n->d && seen) {
+                *done = 1;
+                break;
+            }
+            n = n->next;
+        } while (n != 0);
+    }
+    return hr;
 }
 
+int fn_82C12198(void *self, Container_82C12198 *cont, __int64 t, int *state)
+{
+    int hr = 0;
+    Node_82C12198 *n;
+
+    *state = 3;
+    n = cont->head;
+    if (n == 0) {
+        return (int)0x8050000B;
+    }
+    do {
+        if (n->f30 == 0 && n->c == 0) {
+            int done;
+            hr = 0;
+            if (n->t < t) {
+                *state = 2;
+                return hr;
+            }
+            if (n->t != t) {
+                *state = 3;
+                return hr;
+            }
+            hr = Check_82C12198(cont, &done);
+            if (hr < 0) {
+                return hr;
+            }
+            if (done) {
+                *state = 1;
+                return 0;
+            }
+        }
+        n = n->next;
+    } while (n != 0);
+    return hr;
+}

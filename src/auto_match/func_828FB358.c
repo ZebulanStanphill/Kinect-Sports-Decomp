@@ -1,105 +1,96 @@
-extern int fn_828FA8D8();
-extern int fn_82F66AA0();
+#include <ctype.h>
 
+typedef struct Scanner_828FB358 {
+    const char *begin;
+    const char *end;
+    char location[0x20];
+    unsigned int flags;
+    unsigned int unknown2c;
+    void *diagnostics;
+} Scanner_828FB358;
 
-int fn_828FB358(int param_1,char *param_2,int *param_3)
+extern void fn_828FA8D8(void *diagnostics, void *location, unsigned int code, const char *format, ...);
 
+int fn_828FB358(Scanner_828FB358 *self, const char *start, int *out)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar3;
-  char *pcVar4;
-  int iVar5;
-  char *pcVar6;
-  
-  if (*(char **)(param_1 + 4) <= param_2) {
-    return 0;
-  }
-  if ((*param_2 != 0x5c) || ((*(unsigned int *)(param_1 + 0x28) & 4) != 0)) {
-    *param_3 = (int)*param_2;
-    pcVar4 = param_2 + 1;
-    goto LAB_828fb554;
-  }
-  pcVar6 = param_2 + 1;
-  if (*(char **)(param_1 + 4) <= pcVar6) {
-    fn_828FA8D8(*(unsigned int *)(param_1 + 0x30),param_1 + 8,0x3ef,0xffffffff82029980);
-  }
-  cVar1 = *pcVar6;
-  if (cVar1 == 'a') {
-    iVar2 = 7;
-LAB_828fb540:
-    pcVar4 = param_2 + 2;
-  }
-  else {
-    if (cVar1 == 'b') {
-      iVar2 = 8;
-      goto LAB_828fb540;
-    }
-    if (cVar1 == 'f') {
-      iVar2 = 0xc;
-      goto LAB_828fb540;
-    }
-    if (cVar1 == 'n') {
-      iVar2 = 10;
-      goto LAB_828fb540;
-    }
-    if (cVar1 == 'r') {
-      iVar2 = 0xd;
-      goto LAB_828fb540;
-    }
-    if (cVar1 == 't') {
-      iVar2 = 9;
-      goto LAB_828fb540;
-    }
-    if (cVar1 == 'v') {
-      iVar2 = 0xb;
-      goto LAB_828fb540;
-    }
-    if ((cVar1 < '0') || ('7' < cVar1)) {
-      if ((cVar1 == 'x') &&
-         ((pcVar4 = param_2 + 2, pcVar4 < *(char **)(param_1 + 4) &&
-          (iVar2 = fn_82F66AA0(*pcVar4), iVar2 != 0)))) {
-        iVar5 = 0;
-        iVar2 = 0;
-        if (pcVar4 < *(char **)(param_1 + 4)) {
-          do {
-            iVar5 = iVar2;
-            iVar2 = fn_82F66AA0(*pcVar4);
-            if (iVar2 == 0) break;
-            cVar1 = *pcVar4;
-            if (cVar1 < 'a') {
-              iVar2 = (int)cVar1 + iVar5 * 0x10;
-              iVar5 = iVar2 + -0x37;
-              if (cVar1 < 'A') {
-                iVar5 = iVar2 + -0x30;
-              }
-            }
-            else {
-              iVar5 = (int)cVar1 + iVar5 * 0x10 + -0x57;
-            }
-            pcVar4 = pcVar4 + 1;
-            iVar2 = iVar5;
-          } while (pcVar4 < *(char **)(param_1 + 4));
-        }
-        *param_3 = iVar5;
-        goto LAB_828fb554;
-      }
-      iVar2 = (int)*pcVar6;
-      goto LAB_828fb540;
-    }
-    pcVar3 = param_2 + 4;
-    if (*(char **)(param_1 + 4) <= param_2 + 4) {
-      pcVar3 = *(char **)(param_1 + 4);
-    }
-    iVar2 = 0;
-    for (pcVar4 = pcVar6; pcVar4 < pcVar3; pcVar4 = pcVar4 + 1) {
-      cVar1 = *pcVar4;
-      if ((cVar1 < '0') || ('7' < cVar1)) break;
-      iVar2 = iVar2 * 8 + (int)cVar1 + -0x30;
-    }
-  }
-  *param_3 = iVar2;
-LAB_828fb554:
-  return (int)pcVar4 - (int)param_2;
-}
+    const char *end = self->end;
+    const char *p;
+    int value;
+    int ch;
 
+    if (start >= end)
+        return 0;
+    ch = *start;
+    if (ch == '\\' && (self->flags & 4) == 0) {
+        p = start + 1;
+        if (p >= end)
+            fn_828FA8D8(self->diagnostics, self->location, 0x3ef, "character continues past end of file");
+        switch ((unsigned char)*p) {
+        case 'v':
+            value = '\v';
+            ++p;
+            break;
+        case 't':
+            value = '\t';
+            ++p;
+            break;
+        case 'r':
+            value = '\r';
+            ++p;
+            break;
+        case 'n':
+            value = '\n';
+            ++p;
+            break;
+        case 'f':
+            value = '\f';
+            ++p;
+            break;
+        case 'b':
+            value = '\b';
+            ++p;
+            break;
+        case 'a':
+            value = '\a';
+            ++p;
+            break;
+        default:
+            ch = *p;
+            if (ch >= '0' && ch <= '7') {
+                const char *limit = p + 3;
+                if (limit >= self->end)
+                    limit = self->end;
+                value = 0;
+                for (; p < limit; ++p) {
+                    ch = *p;
+                    if (ch < '0' || ch > '7')
+                        break;
+                    value = value * 8 + ch - '0';
+                }
+            } else if (ch == 'x' && p + 1 < self->end && isxdigit((unsigned char)p[1])) {
+                int hex = 0;
+                for (++p; p < self->end; ++p) {
+                    if (!isxdigit((unsigned char)*p))
+                        break;
+                    ch = *p;
+                    if (ch >= 'a')
+                        hex = hex * 16 + ch - ('a' - 10);
+                    else if (ch >= 'A')
+                        hex = hex * 16 + ch - ('A' - 10);
+                    else
+                        hex = hex * 16 + ch - '0';
+                }
+                *out = hex;
+                return p - start;
+            } else {
+                value = *p++;
+            }
+            break;
+        }
+        *out = value;
+    } else {
+        *out = ch;
+        p = start + 1;
+    }
+    return p - start;
+}

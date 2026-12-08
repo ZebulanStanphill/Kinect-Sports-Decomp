@@ -1,102 +1,120 @@
-extern unsigned int lbl_831BEB3C;
-extern unsigned int lbl_831BF120;
+/* Records what one shader microcode instruction uses: control-flow instructions set loop and bool
+   constant bits, fetch and ALU instructions raise the highest register index. */
+extern unsigned char lbl_831BEB3C[];
+extern unsigned char lbl_831BF120[];
 
+typedef struct Usage_82634238 {
+    unsigned int constants;
+    unsigned int highest;
+    int pad8;
+    int initialized;
+    int isFetch;
+    int fetchOnly;
+    int exports;
+} Usage_82634238;
 
-void fn_82634238(char param_1,char param_2,char param_3,unsigned __int64 param_4,unsigned int *param_5,
-                  unsigned int *param_6)
-
+void fn_82634238(unsigned char isControl, unsigned char isFetch, unsigned char isLast, int unused,
+                 const unsigned int *words, Usage_82634238 *usage)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  
-  if (param_1 != '\0') {
-    uVar6 = param_5[1];
-    uVar4 = *param_6;
-    switch(uVar6 >> 0xc & 0xf) {
-    case 7:
-    case 8:
-      uVar4 = uVar4 & 0xffff0000 | (1 << (0xf - (*param_5 >> 0x11 & 0xf) & 0x3f) | uVar4) & 0xffff;
-      break;
-    case 9:
-    case 0xb:
-      if (((*param_5 & 0x2000) != 0) || ((*param_5 & 0x4000) != 0)) break;
-    case 3:
-    case 4:
-    case 0xd:
-    case 0xe:
-      uVar4 = uVar4 & 0xfff0ffff | ((1 << (3 - (uVar6 >> 8 & 3) & 0x3f)) << 0x10 | uVar4) & 0xf0000;
-      break;
-    case 0xc:
-      if ((uVar6 & 0x600) == 0x600) {
-        param_6[6] = 1;
-      }
-    }
-    *param_6 = uVar4;
-    return;
-  }
-  if (param_6[3] == 0) {
-    param_6[3] = 1;
-    param_6[4] = (unsigned int)(param_2 != '\0');
-    if ((param_2 == '\0') || (uVar6 = 1, param_3 != '\0')) {
-      uVar6 = 0;
-    }
-    param_6[5] = uVar6;
-  }
-  uVar6 = param_6[1];
-  uVar5 = (unsigned __int64)uVar6;
-  if (param_2 == '\0') {
-    uVar4 = param_5[2];
-    uVar2 = *param_5;
-    bVar1 = (&lbl_831BF120)[uVar4 >> 0x18 & 0x1f];
-    if (((bVar1 != 0) && ((uVar4 & 0x80000000) != 0)) &&
-       ((uVar3 = (unsigned __int64)*(unsigned char *)((int)param_5 + 9) & 0x3f, uVar6 == 0xffffffff ||
-        (uVar6 < uVar3)))) {
-      uVar5 = uVar3;
-    }
-    if (((1 < bVar1) && ((uVar4 & 0x40000000) != 0)) &&
-       ((uVar3 = (unsigned __int64)*(unsigned char *)((int)param_5 + 10) & 0x3f, (int)uVar5 == -1 || (uVar5 < uVar3)
-        ))) {
-      uVar5 = uVar3;
-    }
-    if ((((2 < bVar1) || ((&lbl_831BEB3C)[uVar2 >> 0x1a] == '\x01')) && ((uVar4 & 0x20000000) != 0))
-       && (((int)uVar5 == -1 || (uVar5 < ((unsigned __int64)uVar4 & 0x3f))))) {
-      uVar5 = (unsigned __int64)uVar4 & 0x3f;
-    }
-    if (((&lbl_831BEB3C)[uVar2 >> 0x1a] == '\x02') &&
-       ((uVar3 = ((unsigned __int64)(uVar4 >> 2) & 0x8000000 | (unsigned __int64)uVar2 & 0x4000000) >> 0x1a |
-                 (unsigned __int64)param_5[1] & 0x3c, (int)uVar5 == -1 || (uVar5 < uVar3)))) {
-      uVar5 = uVar3;
-    }
-    uVar6 = (unsigned int)uVar5;
-    uVar3 = (unsigned __int64)uVar2 & 0x3f;
-    if ((uVar2 & 0x8000) != 0) {
-      if ((0x1f < uVar3) && (uVar3 < 0x26)) {
-        param_6[6] = 1;
-      }
-      goto LAB_82634498;
-    }
-    if ((uVar6 == 0xffffffff) || (uVar5 < uVar3)) {
-      uVar5 = uVar3;
-    }
-    uVar2 = uVar2 >> 8;
-  }
-  else {
-    uVar3 = (unsigned __int64)(*param_5 >> 0xc) & 0x3f;
-    if ((uVar6 == 0xffffffff) || (uVar6 < uVar3)) {
-      uVar5 = uVar3;
-    }
-    uVar2 = *param_5 >> 5;
-  }
-  uVar6 = (unsigned int)uVar5;
-  if ((uVar6 == 0xffffffff) || (uVar5 < ((unsigned __int64)uVar2 & 0x3f))) {
-    uVar6 = (unsigned int)((unsigned __int64)uVar2 & 0x3f);
-  }
-LAB_82634498:
-  param_6[1] = uVar6;
-  return;
-}
+    unsigned int value;
+    unsigned int field;
 
+    if (isControl) {
+        unsigned int word1 = words[1];
+        unsigned int constants = usage->constants;
+
+        switch ((word1 >> 12) & 0xf) {
+        case 3:
+        case 4:
+        case 13:
+        case 14:
+            constants = (constants & 0xfff0ffff) | ((constants | ((1 << (3 - ((word1 >> 8) & 3))) << 16)) & 0xf0000);
+            break;
+        case 7:
+        case 8:
+            constants = (constants & 0xffff0000) | ((constants | (1 << (15 - ((words[0] >> 17) & 0xf)))) & 0xffff);
+            break;
+        case 9:
+        case 11:
+            if ((words[0] & 0x2000) == 0 && (words[0] & 0x4000) == 0) {
+                constants = (constants & 0xfff0ffff) | ((constants | ((1 << (3 - ((word1 >> 8) & 3))) << 16)) & 0xf0000);
+            }
+            break;
+        case 12:
+            if ((word1 & 0x600) == 0x600) {
+                usage->exports = 1;
+            }
+            break;
+        }
+        usage->constants = constants;
+        return;
+    }
+    if (usage->initialized == 0) {
+        usage->initialized = 1;
+        usage->isFetch = isFetch != 0;
+        usage->fetchOnly = (isFetch && !isLast) ? 1 : 0;
+    }
+    value = usage->highest;
+    if (isFetch) {
+        /* vertex (opcode 0) and texture fetches keep both register fields in the same bits */
+        if ((words[0] & 0x1f) == 0) {
+            field = (words[0] >> 12) & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+            field = (words[0] >> 5) & 0x3f;
+        } else {
+            field = (words[0] >> 12) & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+            field = (words[0] >> 5) & 0x3f;
+        }
+    } else {
+        unsigned int word0 = words[0];
+        unsigned int word2 = words[2];
+        unsigned int sources = lbl_831BF120[(word2 >> 24) & 0x1f];
+        unsigned int kind = lbl_831BEB3C[word0 >> 26];
+
+        if (sources >= 1 && (word2 & 0x80000000) != 0) {
+            field = ((const unsigned char *)words)[9] & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+        }
+        if (sources >= 2 && (word2 & 0x40000000) != 0) {
+            field = ((const unsigned char *)words)[10] & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+        }
+        if ((sources >= 3 || kind == 1) && (word2 & 0x20000000) != 0) {
+            field = word2 & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+        }
+        if (kind == 2) {
+            field = ((words[1] & ~3) | ((((word2 >> 2) & 0x08000000) | (word0 & 0x04000000)) >> 26)) & 0x3f;
+            if (value == 0xffffffff || value < field) {
+                value = field;
+            }
+        }
+        field = word0 & 0x3f;
+        if ((word0 & 0x8000) != 0) {
+            if (field >= 32 && field <= 37) {
+                usage->exports = 1;
+            }
+            usage->highest = value;
+            return;
+        }
+        if (value == 0xffffffff || value < field) {
+            value = field;
+        }
+        field = (word0 >> 8) & 0x3f;
+    }
+    if (value == 0xffffffff || value < field) {
+        value = field;
+    }
+    usage->highest = value;
+}

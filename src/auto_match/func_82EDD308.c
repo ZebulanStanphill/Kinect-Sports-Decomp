@@ -1,46 +1,33 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Surface_82EDD308 {
+    char pad0[0x10];
+    int width;        /* 0x10 */
+    int height;       /* 0x14 */
+    int pad18[2];
+    int width2;       /* 0x20 */
+    int height2;      /* 0x24 */
+    int extentX;      /* 0x28 */
+    int extentY;      /* 0x2c */
+    int extentX2;     /* 0x30 */
+    int extentY2;     /* 0x34 */
+} Surface_82EDD308;
 
-extern int fn_82EDD170();
+typedef struct Handle_82EDD308 {
+    Surface_82EDD308 *surface;
+} Handle_82EDD308;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+extern int fn_82EDD170(Handle_82EDD308 *handle, int x, int y, int w, int h, int x2, int y2, int w2, int h2);
 
-bool fn_82EDD308(int param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                undefined4 param_5)
-
+int fn_82EDD308(Handle_82EDD308 handle, int w, int h, int w2, int h2)
 {
-  unsigned int stack0x00000014 = 0;
+    Surface_82EDD308 *s = handle.surface;
 
-  longlong lVar1;
-  int iStack00000014;
-  
-  *(int *)(param_1 + 0x20) = (int)param_4;
-  *(int *)(param_1 + 0x10) = (int)param_2;
-  *(int *)(param_1 + 0x14) = (int)param_3;
-  *(int *)(param_1 + 0x28) = (int)param_2;
-  *(int *)(param_1 + 0x30) = (int)param_4;
-  *(int *)(param_1 + 0x2c) = (int)param_3;
-  *(undefined4 *)(param_1 + 0x24) = param_5;
-  *(undefined4 *)(param_1 + 0x34) = param_5;
-  iStack00000014 = param_1;
-  lVar1 = fn_82EDD170(&stack0x00000014,0,0,param_2,param_3,0,0,param_4);
-  return lVar1 != 0;
+    s->width2 = w2;
+    s->width = w;
+    s->height = h;
+    s->extentX = w;
+    s->extentX2 = w2;
+    s->extentY = h;
+    s->height2 = h2;
+    s->extentY2 = h2;
+    return fn_82EDD170(&handle, 0, 0, w, h, 0, 0, w2, h2) != 0;
 }

@@ -1,97 +1,109 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_82192730[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Game_8241FB38 {
+    char pad0[0xa5c];
+    int spinEnabled;       /* 0xa5c */
+    int spinAlways;        /* 0xa60 */
+    float minSpeedSq;      /* 0xa64 */
+    float spinHigh;        /* 0xa68 */
+    float spinLow;         /* 0xa6c */
+    float altSpinHigh;     /* 0xa70 */
+    float altSpinLow;      /* 0xa74 */
+    float highVelocity[3]; /* 0xa78 */
+    float lowVelocity[3];  /* 0xa84 */
+    char padA90[0xcb8 - 0xa90];
+    int started; /* 0xcb8 */
+} Game_8241FB38;
 
-void fn_8241FB38(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Lane_8241FB38 {
+    Game_8241FB38 *game; /* 0x0 */
+} Lane_8241FB38;
+
+typedef struct Ball_8241FB38 {
+    char pad0[0x10];
+    __vector4 velocity; /* 0x10 */
+    char pad20[0x24 - 0x20];
+    int altSpin; /* 0x24 */
+    char pad28[0x30 - 0x28];
+    int spin; /* 0x30 */
+} Ball_8241FB38;
+
+typedef struct Throw_8241FB38 {
+    char pad0[0x7c];
+    float power; /* 0x7c */
+} Throw_8241FB38;
+
+static __forceinline __vector4 Dot3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v67, v77;
+    return __vmsum3fp(v, v);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2652))));
-    r10 = r4 + (16);
-    f0 = (double)(*(const float *)(((char *)(r11) + (2660))));
-    r9 = ((unsigned int)stack) + (-16);
-    v10 = *(const __vector4 *)(r10);
-    v0 = __vmsum3fp(v10, v10);
-    *(__vector4 *)(r9) = v0;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    if (((r9) != (0))) goto L_8241FB84;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2656))));
-L_8241FB84:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3256))));
-    v12 = __vmsum3fp(v10, v10);
-    v0 = __vspltisw(0x1);
-    v8 = __vspltisw(0x0);
-    r8 = ((unsigned int)stack) + (-16);
-    f12 = (double)(*(const float *)(((char *)(r5) + (124))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (2664))));
-    v9 = __vcfsx(v0, 0x1);
-    f13 = (double)(*(const float *)(((char *)(r11) + (2668))));
-    v0 = __vrsqrtefp(v12);
-    v11 = v12;
-    v13 = __vmulfp(v12, v9);
-    v8 = __vcmpeqfp(v12, v8);
-    v12 = __vmulfp(v0, v0);
-    v9 = __vnmsubfp(v13, v12, v9);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v10, v0);
-    v13 = __vsel(v0, v11, v8);
-    *(__vector4 *)(r8) = v13;
-    if (((r9) == (0))) goto L_8241FBE8;
-    f0 = (double)(*(const float *)(((char *)(r11) + (2672))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (2676))));
-L_8241FBE8:
-    if (((f12) > (f0))) goto L_8241FCAC;
-    r11 = r11 + (2692);
-    r8 = 1;
-L_8241FC00:
-    r9 = 12;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v12 = v67;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    v0 = v77;
-    r7 = (unsigned int)&lbl_82192730;
-    r7 = (unsigned int)&lbl_82192730;
-    v11 = __lvrx((const void *)(r9), (int)(r11));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)(((char *)(r4) + (48))) = (unsigned int)(r8);
-    v11 = __vsldoi(v11, v11, 4);
-    r8 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r9 = r11 + (40);
-    v13 = __vor(v13, v11);
-    r4 = (((r6 << 27) | (r6 >> 5)) & 0x00000004u);
-    v12 = __vsel(v13, v0, v12);
-    r6 = (((r6 << 30) | (r6 >> 2)) & 0x00000004u);
-    r11 = r11 + (40);
-    f13 = (double)(*(const float *)(((char *)(r8) + (4))));
-    r6 = (r4 | r6);
-    *(__vector4 *)(r10) = v12;
-    f12 = (double)(*(const float *)((r10)));
-    r3 = (((r5 << 27) | (r5 >> 5)) & 0x00000004u);
-    r5 = (((r5 << 30) | (r5 >> 2)) & 0x00000004u);
-    f0 = (double)(*(const float *)(((char *)(r7) + (4))));
-    f11 = (double)(*(const float *)(((const char *)(r9) + (int)(r6))));
-    r5 = (r3 | r5);
-    f11 = (f11 >= 0.0) ? f13 : f0;
-    f10 = (double)(*(const float *)(((const char *)(r11) + (int)(r5))));
-    f13 = (f10 >= 0.0) ? f13 : f0;
-    f0 = (double)(float)(f12 * f0);
-    *(float *)((r10)) = (float)(f0);
-    return;
-L_8241FCAC:
-    r11 = r11 + (2680);
-    r8 = 2;
-    goto L_8241FC00;
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 LoadFloat3(const float *src)
+{
+    __vector4 lo = __lvlx(src, 0);
+    __vector4 hi = __lvrx(src, 12);
+    hi = __vsldoi(hi, hi, 4);
+    return __vsel(__vor(lo, hi), __VMXGetReg(77), __VMXGetReg(67));
+}
+
+static __forceinline float Sign(float x)
+{
+    return x < 0.0f ? -1.0f : 1.0f;
+}
+
+void fn_8241FB38(Lane_8241FB38 *self, Ball_8241FB38 *ball, Throw_8241FB38 *shot)
+{
+    Game_8241FB38 *game = self->game;
+    __vector4 dir;
+    const float *velocity;
+    float high;
+    float low;
+    int spin;
+
+    if (game->spinEnabled == 0)
+        return;
+    if (Dot3(ball->velocity).vector4_f32[0] <= game->minSpeedSq)
+        return;
+    if (ball->altSpin == 0 && game->spinAlways == 0)
+        return;
+    if (game->started == 0)
+        return;
+    dir = Normalize3(ball->velocity);
+    high = game->spinHigh;
+    low = game->spinLow;
+    if (ball->altSpin != 0) {
+        high = game->altSpinHigh;
+        low = game->altSpinLow;
+    }
+    if (shot->power > high) {
+        velocity = game->highVelocity;
+        spin = 2;
+    } else if (shot->power > low) {
+        velocity = game->lowVelocity;
+        spin = 1;
+    } else {
+        return;
+    }
+    ball->spin = spin;
+    ball->velocity = LoadFloat3(velocity);
+    if (Sign(dir.vector4_f32[0]) != Sign(ball->velocity.vector4_f32[0]))
+        ball->velocity.vector4_f32[0] *= -1.0f;
 }

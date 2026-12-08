@@ -1,52 +1,46 @@
-#include "xdk/vectorintrinsics.h"
+// Havok hkpTriangleShape::getCollisionSpheres: one sphere per vertex (centre in xyz, the shape's
+// radius in w), and three more at the extruded vertices when the triangle is extruded.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D52568(unsigned int r3, unsigned int r4)
+__vector4 __vaddfp(__vector4, __vector4);
+
+typedef struct {
+    __vector4 pos;
+} Sphere_82D52568;
+
+typedef struct {
+    char pad0[0x10];
+    float radius;               // 0x10 m_radius
+    unsigned short weldingInfo; // 0x14 m_weldingInfo
+    unsigned char weldingType;  // 0x16 m_weldingType
+    unsigned char isExtruded;   // 0x17 m_isExtruded
+    char pad18[0x8];
+    __vector4 vertices[3]; // 0x20 m_vertexA, m_vertexB, m_vertexC
+    __vector4 extrusion;   // 0x50 m_extrusion
+} TriangleShape_82D52568;
+
+const Sphere_82D52568 *fn_82D52568(const TriangleShape_82D52568 *self, Sphere_82D52568 *sphereBuffer)
 {
-    unsigned int r6, r7, r8, r9, r10, r11;
-    double f0, f12, f13;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
+    Sphere_82D52568 *s = sphereBuffer;
+    int i;
 
-    r11 = r3;
-    r10 = r4 + (16);
-    r8 = r11 + (32);
-    r7 = r11 + (48);
-    r6 = r11 + (64);
-    r3 = r4;
-    v0 = *(const __vector4 *)(r8);
-    *(__vector4 *)(r4) = v0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r4) + (12))) = (float)(f0);
-    v13 = *(const __vector4 *)(r7);
-    *(__vector4 *)(r10) = v13;
-    r10 = r10 + (16);
-    f13 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r4) + (28))) = (float)(f13);
-    v12 = *(const __vector4 *)(r6);
-    *(__vector4 *)(r10) = v12;
-    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r10) + (12))) = (float)(f12);
-    r10 = r10 + (16);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (23))));
-    r9 = r11 + (80);
-    v0 = *(const __vector4 *)(r8);
-    v13 = *(const __vector4 *)(r9);
-    v12 = __vaddfp(v0, v13);
-    *(__vector4 *)(r10) = v12;
-    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r10) + (12))) = (float)(f0);
-    r10 = r10 + (16);
-    v11 = *(const __vector4 *)(r9);
-    r8 = r10 + (16);
-    v10 = *(const __vector4 *)(r7);
-    v9 = __vaddfp(v10, v11);
-    *(__vector4 *)(r10) = v9;
-    f13 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r10) + (12))) = (float)(f13);
-    v8 = *(const __vector4 *)(r9);
-    v7 = *(const __vector4 *)(r6);
-    v6 = __vaddfp(v7, v8);
-    *(__vector4 *)(r8) = v6;
-    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r10) + (28))) = (float)(f12);
-    return;
+    s->pos = self->vertices[0];
+    s->pos.vector4_f32[3] = self->radius;
+    s++;
+    s->pos = self->vertices[1];
+    s->pos.vector4_f32[3] = self->radius;
+    s++;
+    s->pos = self->vertices[2];
+    s->pos.vector4_f32[3] = self->radius;
+    s++;
+    if (self->isExtruded) {
+        for (i = 0; i < 3; i++) {
+            s->pos = __vaddfp(self->vertices[i], self->extrusion);
+            s->pos.vector4_f32[3] = self->radius;
+            s++;
+        }
+    }
+    return sphereBuffer;
 }

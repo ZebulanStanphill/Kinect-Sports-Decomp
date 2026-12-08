@@ -1,50 +1,42 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Device_825E4C20 {
+    char pad0[0x10];
+    unsigned __int64 dirtyFlags; /* 0x10 */
+    char pad18[0x2934 - 0x18];
+    unsigned int pad2934 : 30; /* 0x2934 */
+    int hasTarget : 1;
+    unsigned int low2934 : 1;
+    char pad2938[0x2948 - 0x2938];
+    unsigned int pad2948 : 29; /* 0x2948 */
+    unsigned int mode : 3;
+    char pad294C[0x2f14 - 0x294c];
+    int active; /* 0x2f14 */
+    char pad2F18[0x3158 - 0x2f18];
+    int target; /* 0x3158 */
+} Device_825E4C20;
 
-extern void fn_825306A0();
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_832700EC;
+extern Device_825E4C20 *lbl_8320A898;
+extern int lbl_832700EC;
+extern void fn_825306A0(unsigned int state);
+
+static __forceinline void SetDirty(unsigned __int64 *flags, unsigned __int64 mask)
+{
+    *flags |= mask;
+}
 
 void fn_825E4C20(void)
-
 {
-  int iVar1;
-  ulonglong uVar2;
-  ulonglong uVar3;
-  
-  iVar1 = lbl_8320A898;
-  uVar2 = (ulonglong)lbl_832700EC;
-  *(undefined4 *)(lbl_8320A898 + 0x2f14) = 1;
-  lbl_832700EC = (uint)(uVar2 - 1);
-  *(uint *)(iVar1 + 0x2934) =
-       (-(uint)(*(int *)(iVar1 + 0x3158) != 0) & 1) << 1 | *(uint *)(iVar1 + 0x2934) & 0xfffffffd;
-  uVar3 = *(ulonglong *)(iVar1 + 0x10);
-  *(ulonglong *)(iVar1 + 0x10) = uVar3 | 0x800;
-  *(ulonglong *)(iVar1 + 0x10) = uVar3 | 0x20800;
-  iVar1 = lbl_8320A898;
-  *(uint *)(lbl_8320A898 + 0x2948) = *(uint *)(lbl_8320A898 + 0x2948) & 0xfffffff8 | 2;
-  *(ulonglong *)(iVar1 + 0x10) = *(ulonglong *)(iVar1 + 0x10) | 0x40;
-  if (uVar2 - 1 != 0) {
-    return;
-  }
-  fn_825306A0(0);
-  return;
+    Device_825E4C20 *device = lbl_8320A898;
+    int count = lbl_832700EC;
+
+    device->active = 1;
+    device->hasTarget = device->target ? -1 : 0;
+    lbl_832700EC = count - 1;
+    SetDirty(&device->dirtyFlags, 0x800);
+    SetDirty(&device->dirtyFlags, 0x20000);
+    device = lbl_8320A898;
+    device->mode = 2;
+    SetDirty(&device->dirtyFlags, 0x40);
+    if (count - 1 == 0) {
+        fn_825306A0(0);
+    }
 }

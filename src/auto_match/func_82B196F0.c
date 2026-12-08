@@ -1,172 +1,161 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Link_82B196F0 {
+    unsigned int prev; /* 0x00 */
+    unsigned int next; /* 0x04: tagged link, bit 0 set = end of list */
+} Link_82B196F0;
 
-extern void fn_82B18218();
+typedef struct Instr_82B196F0 {
+    int pad0;
+    int pad4;
+    unsigned int pad08_hi : 5; /* 0x08 */
+    unsigned int marked : 1;
+    unsigned int pad08_lo : 26;
+    char pad0C[0x14];
+    struct Instr_82B196F0 *partner; /* 0x20 */
+    int pad24;
+    unsigned int next; /* 0x28: tagged link, bit 0 set = end of list */
+} Instr_82B196F0;
 
-void fn_82B196F0(unsigned int r3, unsigned int r4)
+typedef struct Block_82B196F0 {
+    Link_82B196F0 link; /* 0x00 */
+    char pad08[8];
+    Link_82B196F0 lists[3]; /* 0x10, 0x18, 0x20 */
+    char pad28[4];
+    unsigned int id; /* 0x2c */
+    char pad30[0x20];
+    void *body; /* 0x50 */
+} Block_82B196F0;
+
+typedef struct Compiler_82B196F0 {
+    Link_82B196F0 blocks; /* 0x00 */
+} Compiler_82B196F0;
+
+extern void fn_82B18218(Compiler_82B196F0 *compiler, void *block, unsigned char *dirty);
+
+static __forceinline Block_82B196F0 *FirstBlock(Compiler_82B196F0 *compiler)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r5, r8, r9, r10, r11, r29, r30, r31;
+    if (compiler->blocks.next & 1) {
+        return 0;
+    }
+    return (Block_82B196F0 *)compiler->blocks.next;
+}
 
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r29 = r3;
-    r30 = r4;
-    r11 = (r31 & 0x1u);
-    if (((r11) != (0))) goto L_82B19824;
-    if (((r31) == (0))) goto L_82B19824;
-L_82B19718:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    if (((r11) != (r30))) goto L_82B1980C;
-    r11 = 0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r5 = ((unsigned int)stack) + (80);
-    *(unsigned char *)((stack + (80))) = (unsigned char)(r11);
-    r3 = r29;
-    fn_82B18218(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B1976C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B19760;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r10 = r31 + (32);
-    goto L_82B19774;
-L_82B19760:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r10 = r31 + (24);
-    goto L_82B19774;
-L_82B1976C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = r31 + (16);
-L_82B19774:
-    r9 = (r11 & 0x1u);
-    r9 = r9 + (-1);
-    r11 = (r9 & r11);
-    goto L_82B19804;
-L_82B19788:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r8 = ((r9 >> 26) & 0x00000001u);
-    if (((r8) == (0))) goto L_82B197AC;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r9 = ((r9) & 0xFBFFFFFFu);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r9);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (8))));
-    r9 = ((r9) & 0xFBFFFFFFu);
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r9);
-L_82B197AC:
-    r11 = (r11 & 0xFFFFFFFEu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r9 = (r11 & 0x1u);
-    if (((r9) != (0))) goto L_82B197C4;
-    if (((r11) != (0))) goto L_82B19788;
-L_82B197C4:
-    r8 = r31 + (32);
-    if (((r10) == (r8))) goto L_82B1980C;
-    r9 = r31 + (24);
-    if (((r10) == (r9))) goto L_82B197F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r11 = (r11 & 0x1u);
-    if (((r11) != (0))) goto L_82B197F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r10 = r9;
-    goto L_82B197FC;
-L_82B197F4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    r10 = r8;
-L_82B197FC:
-    r9 = (r11 & 0x1u);
-    if (((r9) != (0))) goto L_82B1980C;
-L_82B19804:
-    if (((r11) != (0))) goto L_82B19788;
-L_82B1980C:
-    r11 = (r31 & 0xFFFFFFFEu);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (r31 & 0x1u);
-    if (((r11) != (0))) goto L_82B19824;
-    if (((r31) != (0))) goto L_82B19718;
-L_82B19824:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r10 = (r11 & 0x1u);
-    r9 = r10 + (-1);
-    r9 = (r9 & r11);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
-    r9 = (r9 & 0x1u);
-    r9 = r10 + (-1);
-    r9 = (r9 & r11);
-    if (((r9) == (0))) goto L_82B198B0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (28))));
-    r9 = (r9 & 0x1u);
-    r9 = r10 + (-1);
-    r9 = (r9 & r11);
-    if (((r9) == (0))) goto L_82B1988C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (36))));
-    r8 = (r9 & 0x1u);
-    r8 = r8 + (-1);
-    r10 = r10 + (-1);
-    r11 = (r10 & r11);
-    r10 = r11 + (32);
-    goto L_82B198D0;
-L_82B1988C:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (28))));
-    r8 = (r9 & 0x1u);
-    r8 = r8 + (-1);
-    r10 = r10 + (-1);
-    r11 = (r10 & r11);
-    r10 = r11 + (24);
-    goto L_82B198D0;
-L_82B198B0:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
-    r8 = (r9 & 0x1u);
-    r8 = r8 + (-1);
-    r10 = r10 + (-1);
-    r11 = (r10 & r11);
-    r10 = r11 + (16);
-L_82B198D0:
-    r9 = (r8 & r9);
-    goto L_82B19988;
-L_82B198D8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r8 = ((r11 >> 26) & 0x00000001u);
-    if (((r8) == (0))) goto L_82B198EC;
-    r11 = ((r11) & 0xFBFFFFFFu);
-    *(unsigned int *)(((char *)(r9) + (8))) = (unsigned int)(r11);
-L_82B198EC:
-    r11 = (r9 & 0xFFFFFFFEu);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r11 = (r9 & 0x1u);
-    if (((r11) != (0))) goto L_82B19904;
-    if (((r9) != (0))) goto L_82B198D8;
-L_82B19904:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r9 = (r11 & 0x1u);
-    r8 = r9 + (-1);
-    r8 = (r8 & r11);
-    r8 = r8 + (32);
-    if (((r10) == (r8))) goto L_82B19990;
-    r8 = r9 + (-1);
-    r8 = (r8 & r11);
-    r8 = r8 + (24);
-    if (((r10) == (r8))) goto L_82B1996C;
-    r10 = r9 + (-1);
-    r10 = (r10 & r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (28))));
-    r10 = (r10 & 0x1u);
-    if (((r10) != (0))) goto L_82B1996C;
-    r10 = r9 + (-1);
-    r11 = (r10 & r11);
-    r10 = r11 + (24);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    goto L_82B19980;
-L_82B1996C:
-    r10 = r9 + (-1);
-    r11 = (r10 & r11);
-    r10 = r11 + (32);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-L_82B19980:
-    r11 = (r9 & 0x1u);
-    if (((r11) != (0))) goto L_82B19990;
-L_82B19988:
-    if (((r9) != (0))) goto L_82B198D8;
-L_82B19990:
-    return;
+static __forceinline Block_82B196F0 *NextBlock(Block_82B196F0 *block)
+{
+    unsigned int next = ((Block_82B196F0 *)((unsigned int)block & ~1u))->link.next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Block_82B196F0 *)next;
+}
+
+static __forceinline unsigned char IsMarked(Instr_82B196F0 *instr)
+{
+    return instr->marked;
+}
+
+static __forceinline Instr_82B196F0 *ListFirst(Link_82B196F0 *list)
+{
+    if (list->next & 1) {
+        return 0;
+    }
+    return (Instr_82B196F0 *)list->next;
+}
+
+static __forceinline Instr_82B196F0 *NextInstr(Instr_82B196F0 *instr)
+{
+    unsigned int next = ((Instr_82B196F0 *)((unsigned int)instr & ~1u))->next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Instr_82B196F0 *)next;
+}
+
+static __forceinline Instr_82B196F0 *FirstInBlock(Block_82B196F0 *block, Link_82B196F0 **list)
+{
+    unsigned int next;
+
+    if ((block->lists[0].next & 1) != 0) {
+        if ((block->lists[1].next & 1) != 0) {
+            next = block->lists[2].next;
+            *list = &block->lists[2];
+        } else {
+            next = block->lists[1].next;
+            *list = &block->lists[1];
+        }
+    } else {
+        next = block->lists[0].next;
+        *list = &block->lists[0];
+    }
+    return (Instr_82B196F0 *)((next & 1) ? 0 : next);
+}
+
+static __forceinline Instr_82B196F0 *NextList(Block_82B196F0 *block, Link_82B196F0 **list)
+{
+    if (*list == &block->lists[2]) {
+        return 0;
+    }
+    if (*list == &block->lists[1] || (block->lists[1].next & 1) != 0) {
+        *list = &block->lists[2];
+    } else {
+        *list = &block->lists[1];
+    }
+    return ListFirst(*list);
+}
+
+void fn_82B196F0(Compiler_82B196F0 *compiler, unsigned int id)
+{
+    Block_82B196F0 *block;
+    Instr_82B196F0 *instr;
+    Link_82B196F0 *list;
+    unsigned char dirty;
+
+    for (block = FirstBlock(compiler); block != 0; block = NextBlock(block)) {
+        if (block->id == id) {
+            dirty = 0;
+            fn_82B18218(compiler, block->body, &dirty);
+            instr = FirstInBlock(block, &list);
+            for (;;) {
+                for (; instr != 0; instr = NextInstr(instr)) {
+                    if (IsMarked(instr)) {
+                        instr->marked = 0;
+                        instr->partner->marked = 0;
+                    }
+                }
+                if (list == &block->lists[2]) {
+                    break;
+                }
+                if (list == &block->lists[1] || (block->lists[1].next & 1) != 0) {
+                    list = &block->lists[2];
+                } else {
+                    list = &block->lists[1];
+                }
+                instr = ListFirst(list);
+                if (instr == 0) {
+                    break;
+                }
+            }
+        }
+    }
+    instr = FirstInBlock(FirstBlock(compiler), &list);
+    for (;;) {
+        for (; instr != 0; instr = NextInstr(instr)) {
+            if (IsMarked(instr)) {
+                instr->marked = 0;
+            }
+        }
+        if (list == &FirstBlock(compiler)->lists[2]) {
+            break;
+        }
+        if (list == &FirstBlock(compiler)->lists[1] || (FirstBlock(compiler)->lists[1].next & 1) != 0) {
+            list = &FirstBlock(compiler)->lists[2];
+        } else {
+            list = &FirstBlock(compiler)->lists[1];
+        }
+        instr = ListFirst(list);
+        if (instr == 0) {
+            break;
+        }
+    }
 }

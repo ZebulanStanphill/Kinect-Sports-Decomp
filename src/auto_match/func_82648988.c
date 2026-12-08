@@ -1,93 +1,70 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82637840();
-extern void fn_82639DB0();
-extern int fn_8263A1B8();
-extern int fn_8263E9F0();
-extern int fn_82645110();
-extern int fn_82647258();
-extern int fn_82647C20();
-extern int fn_82648160();
-extern int memcpy();
-extern unsigned int lbl_821CA45C[];
+typedef struct Frame_82648988 {
+    float x;      /* 0x0 */
+    float y;      /* 0x4 */
+    float z;      /* 0x8 */
+    float yaw;    /* 0xc */
+    float pitch;  /* 0x10 */
+    float roll;   /* 0x14 */
+    float extra;  /* 0x18 */
+} Frame_82648988;
 
-double fn_82648988(unsigned int r3)
+typedef struct Rect_82648988 {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect_82648988;
+
+typedef struct Self_82648988 {
+    char pad0[0x2ac0];
+    unsigned char dirty : 1;   /* 0x2ac0 */
+    unsigned char changed : 1;
+    char pad2ac1[0x3218 - 0x2ac1];
+    Frame_82648988 frame;      /* 0x3218 */
+    Rect_82648988 rect;        /* 0x3234 */
+    char pad3244[0x361c - 0x3244];
+    char state[0x3ac0 - 0x361c]; /* 0x361c */
+    int mode;                  /* 0x3ac0 */
+    int layer;                 /* 0x3ac4 */
+} Self_82648988;
+
+extern const float lbl_821CA45C[2];
+
+extern void fn_8263A1B8(Self_82648988 *self, int a, int layer);
+extern void fn_82647C20(Self_82648988 *self, int a);
+extern void fn_8263E9F0(Self_82648988 *self, int a, int b, int c, int d, int mode, int e, int f, int g,
+                        __vector4 *scale, float weight, int h, int i);
+extern void fn_82647258(Self_82648988 *self);
+extern void fn_82645110(Self_82648988 *self);
+extern void fn_82637840(Self_82648988 *self, float x, float y, float z, float yaw, float pitch, float roll);
+extern void fn_82639DB0(Self_82648988 *self, Rect_82648988 *rect);
+extern void fn_82648160(Self_82648988 *self, int mode, char *state);
+
+static __forceinline __vector4 MakeScale(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0;
-    __vector4 v0;
+    __vector4 v = {1.0f, 1.0f, 0.0f, 0.0f};
+    return v;
+}
 
-    r31 = r3;
-    r4 = r3 + (12824);
-    r3 = ((unsigned int)stack) + (160);
-    r5 = 28;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12852))));
-    r10 = ((unsigned int)stack) + (144);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12856))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12860))));
-    r4 = 0;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12864))));
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15044))));
-    *(unsigned int *)((r10)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r10) + (8))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r7);
-    r3 = (unsigned int)fn_8263A1B8(r3, r4, r5);
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)fn_82647C20(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15040))));
-    r9 = (unsigned int)&lbl_821CA45C;
-    r30 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (128);
-    r11 = 0;
-    f1 = (double)(*(const float *)(((char *)(r9) + (4))));
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r3);
-    v0 = *(const __vector4 *)(r7);
-    r10 = 0;
-    r9 = 0;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r11);
-    r7 = 0;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r11);
-    r6 = 0;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r5 = 0;
-    *(__vector4 *)(r30) = v0;
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)fn_8263E9F0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (10944))));
-    r10 = (r11 & 0xFFFFFF80u);
-    if (((r10) != (0))) goto L_82648A60;
-    r11 = (r11 & 0x00000040u);
-    if (((r11) == (0))) goto L_82648A68;
-L_82648A60:
-    r3 = r31;
-    r3 = (unsigned int)fn_82647258(r3, r4, r5);
-L_82648A68:
-    r3 = r31;
-    r3 = (unsigned int)fn_82645110(r3, r4, r5);
-    r3 = r31;
-    f6 = (double)(*(const float *)((stack + (180))));
-    f5 = (double)(*(const float *)((stack + (176))));
-    f4 = (double)(*(const float *)((stack + (172))));
-    f3 = (double)(*(const float *)((stack + (168))));
-    f2 = (double)(*(const float *)((stack + (164))));
-    f1 = (double)(*(const float *)((stack + (160))));
-    r3 = (unsigned int)fn_82637840(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (144);
-    r3 = r31;
-    fn_82639DB0(r3, r4);
-    r5 = r31 + (13852);
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15040))));
-    r3 = (unsigned int)fn_82648160(r3, r4, r5);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+void fn_82648988(Self_82648988 *self)
+{
+    Frame_82648988 frame = self->frame;
+    Rect_82648988 rect = self->rect;
+
+    fn_8263A1B8(self, 0, self->layer);
+    fn_82647C20(self, 0);
+    {
+        __vector4 scale = MakeScale();
+
+        fn_8263E9F0(self, 0, 0, 0, 0, self->mode, 0, 0, 0, &scale, lbl_821CA45C[1], 0, 0);
+    }
+    if (self->dirty || self->changed) {
+        fn_82647258(self);
+    }
+    fn_82645110(self);
+    fn_82637840(self, frame.x, frame.y, frame.z, frame.yaw, frame.pitch, frame.roll);
+    fn_82639DB0(self, &rect);
+    fn_82648160(self, self->mode, self->state);
 }

@@ -1,90 +1,105 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef void (*Convert_8292E978)(void);
 
-extern int fn_82924CD8();
-extern int fn_829B2110();
-extern int fn_829B2710();
-extern int fn_829B3080();
-extern int fn_829B30E0();
-extern int fn_829B3140();
-extern int fn_829B3158();
-extern unsigned int lbl_8202F09C;
-extern int memcpy();
+typedef struct Box_8292E978 {
+    unsigned int left;   /* 0x00 */
+    unsigned int top;    /* 0x04 */
+    unsigned int right;  /* 0x08 */
+    unsigned int bottom; /* 0x0C */
+    unsigned int front;  /* 0x10 */
+    unsigned int back;   /* 0x14 */
+} Box_8292E978;
 
-undefined4 * fn_8292E978(undefined4 *param_1,int param_2)
+typedef struct Source_8292E978 {
+    char pad00[0x10];
+    Box_8292E978 box;     /* 0x10 */
+    char pad28[0x18];
+    unsigned int unk40;   /* 0x40 */
+} Source_8292E978;
 
+typedef struct Surface_8292E978 {
+    void *vt;                 /* 0x000 */
+    unsigned int format;      /* 0x004 */
+    char pad008[0x34];
+    Box_8292E978 rect;        /* 0x03C */
+    char pad054[0x34];
+    unsigned int blockSize;   /* 0x088 */
+    Convert_8292E978 read;    /* 0x08C */
+    Convert_8292E978 write;   /* 0x090 */
+    Box_8292E978 box;         /* 0x094 */
+    Box_8292E978 alignedBox;  /* 0x0AC */
+    Box_8292E978 alignedRect; /* 0x0C4 */
+    unsigned int rowWords;    /* 0x0DC */
+    unsigned int rows;        /* 0x0E0 */
+    unsigned int depth;       /* 0x0E4 */
+    int lockedX;              /* 0x0E8 */
+    int lockedY;              /* 0x0EC */
+    unsigned int unkF0;       /* 0x0F0 */
+    unsigned int unkF4;       /* 0x0F4 */
+    unsigned int unkF8;       /* 0x0F8 */
+    unsigned int unkFC;       /* 0x0FC */
+} Surface_8292E978;
+
+extern char lbl_8202F09C[];
+extern void fn_82924CD8(Surface_8292E978 *self, Source_8292E978 *src, int a, int b);
+extern void fn_829B2110(void);
+extern void fn_829B2710(void);
+extern void fn_829B3080(void);
+extern void fn_829B30E0(void);
+extern void fn_829B3140(void);
+extern void fn_829B3158(void);
+void *memcpy(void *dst, const void *src, unsigned int n);
+
+Surface_8292E978 *fn_8292E978(Surface_8292E978 *self, Source_8292E978 *src)
 {
-  uint uVar1;
-  uint uVar2;
-  undefined4 uVar3;
-  code *pcVar4;
-  ulonglong uVar5;
-  code *pcVar6;
-  
-  fn_82924CD8(param_1,param_2,0,1);
-  *param_1 = &lbl_8202F09C;
-  uVar5 = (CONCAT44(param_1[1],param_1[1]) & 0xfffffffffffffe3f) - 0x1a200012;
-  if (uVar5 == 0) {
-    uVar3 = 8;
-    pcVar6 = fn_829B2710;
-    pcVar4 = fn_829B2110;
-  }
-  else if ((uVar5 & 0xffffffff) == 1) {
-    uVar3 = 0x10;
-    pcVar6 = fn_829B3140;
-    pcVar4 = fn_829B3080;
-  }
-  else {
-    if ((uVar5 & 0xffffffff) != 2) goto LAB_8292ea20;
-    uVar3 = 0x10;
-    pcVar6 = fn_829B3158;
-    pcVar4 = fn_829B30E0;
-  }
-  param_1[0x22] = uVar3;
-  param_1[0x24] = pcVar6;
-  param_1[0x23] = pcVar4;
-LAB_8292ea20:
-  memcpy(param_1 + 0x25,param_2 + 0x10,0x18);
-  param_1[0x3a] = 0xffffffff;
-  param_1[0x3b] = 0xffffffff;
-  uVar1 = param_1[0x12] + 3 & 0xfffffffc;
-  param_1[0x31] = param_1[0xf] & 0xfffffffc;
-  uVar2 = param_1[0x11] + 3 & 0xfffffffc;
-  param_1[0x3c] = 0;
-  param_1[0x3d] = 0;
-  param_1[0x3e] = 0;
-  param_1[0x34] = uVar1;
-  param_1[0x33] = uVar2;
-  param_1[0x32] = param_1[0x10] & 0xfffffffc;
-  param_1[0x37] = uVar2 - (param_1[0xf] & 0xfffffffc) >> 2;
-  param_1[0x38] = uVar1 - (param_1[0x10] & 0xfffffffc) >> 2;
-  param_1[0x35] = param_1[0x13];
-  param_1[0x39] = param_1[0x14] - param_1[0x13];
-  param_1[0x36] = param_1[0x14];
-  param_1[0x2d] = param_1[0x27] + 3 & 0xfffffffc;
-  param_1[0x2b] = param_1[0x25] & 0xfffffffc;
-  param_1[0x2c] = param_1[0x26] & 0xfffffffc;
-  param_1[0x2f] = param_1[0x29];
-  param_1[0x2e] = param_1[0x28] + 3 & 0xfffffffc;
-  param_1[0x30] = param_1[0x2a];
-  param_1[0x3f] = *(undefined4 *)(param_2 + 0x40);
-  return param_1;
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+
+    fn_82924CD8(self, src, 0, 1);
+    self->vt = lbl_8202F09C;
+    switch (self->format & ~0x1c0) {
+    case 0x1a200012:
+        self->blockSize = 8;
+        self->write = fn_829B2710;
+        self->read = fn_829B2110;
+        break;
+    case 0x1a200013:
+        self->blockSize = 0x10;
+        self->write = fn_829B3140;
+        self->read = fn_829B3080;
+        break;
+    case 0x1a200014:
+        self->blockSize = 0x10;
+        self->write = fn_829B3158;
+        self->read = fn_829B30E0;
+        break;
+    }
+    self->box = src->box;
+    left = self->rect.left & ~3;
+    top = self->rect.top & ~3;
+    right = (self->rect.right + 3) & ~3;
+    bottom = (self->rect.bottom + 3) & ~3;
+    self->lockedX = -1;
+    self->lockedY = -1;
+    self->alignedRect.left = left;
+    self->alignedRect.right = right;
+    self->alignedRect.bottom = bottom;
+    self->alignedRect.front = self->rect.front;
+    self->alignedRect.top = top;
+    self->rowWords = (right - left) >> 2;
+    self->alignedRect.back = self->rect.back;
+    self->rows = (bottom - top) >> 2;
+    self->depth = self->rect.back - self->rect.front;
+    self->unkF0 = 0;
+    self->unkF4 = 0;
+    self->unkF8 = 0;
+    self->alignedBox.right = (self->box.right + 3) & ~3;
+    self->alignedBox.bottom = (self->box.bottom + 3) & ~3;
+    self->alignedBox.top = self->box.top & ~3;
+    self->alignedBox.front = self->box.front;
+    self->alignedBox.left = self->box.left & ~3;
+    self->alignedBox.back = self->box.back;
+    self->unkFC = src->unk40;
+    return self;
 }

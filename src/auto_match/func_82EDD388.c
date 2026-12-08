@@ -1,68 +1,48 @@
-extern int fn_82EDB498();
-extern int fn_82EDC690();
-extern int fn_82EDC950();
-extern int fn_82EDCD00();
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
+typedef struct Obj_82EDD388 {
+  char pad0[0x38]; unsigned f38; unsigned f3c; char pad1[0x68]; int fa8; char pad2[0x80]; int f12c; char pad3[0x28];
+  int f158; char pad4[4]; unsigned f160; unsigned f164;
+} Obj_82EDD388;
+extern int fn_82EDB498(Obj_82EDD388 *, unsigned, unsigned, int *, unsigned, unsigned, int *);
+extern int fn_82EDC690(void);
+extern int fn_82EDC950(Obj_82EDD388 *, unsigned, int, unsigned);
+extern int fn_82EDCD00(Obj_82EDD388 *, unsigned, int, unsigned);
 
-
-unsigned __int64
-fn_82EDD388(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4,unsigned __int64 param_5,
-             unsigned __int64 param_6,int *param_7)
-
+int fn_82EDD388(Obj_82EDD388 *o, unsigned a, unsigned b, int *out1, unsigned c, unsigned d, int *out2)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iStack_50;
-  int iStack_4c;
-  int iStack_48;
-  int aiStack_44;
-  
-  if ((((param_4 != (int *)0x0) && (param_7 != (int *)0x0)) && (param_1 != 0)) &&
-     (((param_2 & 0xffffffff) != 0 && ((param_5 & 0xffffffff) != 0)))) {
-    if (*(int *)(param_1 + 0x158) == 0) {
-      uVar3 = fn_82EDC690();
-      return uVar3;
-    }
-    *(unsigned int *)(param_1 + 0xa8) = 0;
-    *(unsigned int *)(param_1 + 300) = 0;
-    iStack_50 = 0;
-    iStack_4c = 0;
-    iStack_48 = 0;
-    aiStack_44 = 0;
-    iVar4 = fn_82EDC950(param_1,param_2,0,*(unsigned int *)(param_1 + 0x38));
-    if (iVar4 != 0) {
-      uVar1 = (param_6 & 0xffffffff) >> 1;
-      uVar2 = (param_3 & 0xffffffff) >> 1;
-      uVar3 = fn_82EDB498(param_1,*(unsigned int *)(param_1 + 0x160),uVar2,&iStack_50,
-                              *(unsigned int *)(param_1 + 0x164),uVar1,&iStack_48);
-      if ((int)uVar3 != 0) {
-        return uVar3;
-      }
-      iVar4 = fn_82EDCD00(param_1,param_5,0,*(unsigned int *)(param_1 + 0x3c));
-      if (iVar4 != 0) {
-        *(unsigned int *)(param_1 + 0xa8) = 1;
-        *(unsigned int *)(param_1 + 300) = 1;
-        iVar4 = fn_82EDC950(param_1,param_2,1,*(unsigned int *)(param_1 + 0x38));
-        if (iVar4 != 0) {
-          uVar3 = fn_82EDB498(param_1,*(unsigned int *)(param_1 + 0x160),uVar2,&iStack_4c,
-                                  *(unsigned int *)(param_1 + 0x164),uVar1,&aiStack_44);
-          if ((int)uVar3 != 0) {
-            return uVar3;
-          }
-          iVar4 = fn_82EDCD00(param_1,param_5,1,*(unsigned int *)(param_1 + 0x3c));
-          if (iVar4 != 0) {
-            *param_4 = iStack_4c + iStack_50;
-            *param_7 = aiStack_44 + iStack_48;
-            return uVar3;
-          }
-        }
-      }
-    }
+  int r;
+  int l50, l54, l58, l5c;
+  unsigned hb, hd;
+  if (out1 == 0 || out2 == 0 || o == 0 || a == 0 || c == 0)
+    return 1;
+  if (o->f158 == 0) {
+    r = fn_82EDC690();
+    return r;
   }
-  return 1;
+  o->fa8 = 0;
+  o->f12c = 0;
+  l50 = 0;
+  l54 = 0;
+  l58 = 0;
+  l5c = 0;
+  if (fn_82EDC950(o, a, 0, o->f38) == 0)
+    return 1;
+  hd = d >> 1;
+  hb = b >> 1;
+  r = fn_82EDB498(o, o->f160, hb, &l50, o->f164, hd, &l58);
+  if (r != 0)
+    return r;
+  if (fn_82EDCD00(o, c, 0, o->f3c) == 0)
+    return 1;
+  o->fa8 = 1;
+  o->f12c = 1;
+  if (fn_82EDC950(o, a, 1, o->f38) == 0)
+    return 1;
+  r = fn_82EDB498(o, o->f160, hb, &l54, o->f164, hd, &l5c);
+  if (r != 0)
+    return r;
+  if (fn_82EDCD00(o, c, 1, o->f3c) == 0)
+    return 1;
+  *out1 = l54 + l50;
+  *out2 = l5c + l58;
+  return r;
 }
-

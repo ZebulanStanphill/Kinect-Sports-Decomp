@@ -1,315 +1,255 @@
-extern int fn_82CC3F68();
-extern int fn_830BF860();
-extern int fn_830BF8B0();
-extern int fn_830BF900();
-extern int fn_830BF950();
-extern unsigned int iStack_bc;
-extern unsigned int iStack_c0;
-extern unsigned int iStack_c4;
-extern unsigned int iStack_c8;
-extern unsigned int uRam8329f07c;
-extern unsigned int uRam8329f088;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_cc;
+void __dcbt(int offset, const void *base);
 
+typedef struct MB_83105FF0 {
+    unsigned int bit0 : 1;
+    unsigned int pad1_14 : 14;
+    unsigned int bit15 : 1;
+    unsigned int pad16_19 : 4;
+    unsigned int bit20 : 1;
+    unsigned int pad21_31 : 11;
+    unsigned char f04;
+    unsigned char pad05[0x13];
+} MB_83105FF0;
 
-unsigned __int64 fn_83105FF0(int param_1,int param_2,int param_3)
+typedef struct Dec_83105FF0 {
+    unsigned char pad0000[0x88];
+    int f88;
+    unsigned char pad008C[0xdc - 0x8c];
+    int yOff;
+    int uvOff;
+    int yStride;
+    int uvStride;
+    unsigned char pad00EC[0x110 - 0xec];
+    MB_83105FF0 *mbs;
+    unsigned char pad0114[0xec0 - 0x114];
+    unsigned char *baseY;
+    unsigned char *baseU;
+    unsigned char *baseV;
+    unsigned char pad0ECC[0x50d8 - 0xecc];
+    short *ovlY;
+    short *ovlU;
+    short *ovlV;
+    unsigned char pad50E4[0x56fc - 0x50e4];
+    unsigned char *f56fc;
+    unsigned char pad5700[0x5708 - 0x5700];
+    unsigned int *mbList;
+    unsigned char pad570C[0xb0b4 - 0x570c];
+    int mbCount;
+} Dec_83105FF0;
 
+typedef struct Frame_83105FF0 {
+    unsigned char pad000[0x21];
+    unsigned char overlapFlag;
+    unsigned char pad022[0x32 - 0x22];
+    unsigned short widthBlocks;
+    unsigned short heightBlocks;
+    unsigned char pad036[0x4a - 0x36];
+    unsigned short yDstStride;
+    unsigned short uvDstStride;
+    unsigned char pad04E[0x5a - 0x4e];
+    unsigned short f5a[2];
+    unsigned char pad05E[0x188 - 0x5e];
+    unsigned char *f188;
+    unsigned char pad18C[0x230 - 0x18c];
+    unsigned int f230[6];
+    unsigned char pad248[0x568 - 0x248];
+    unsigned char *f568;
+} Frame_83105FF0;
+
+typedef struct Slice_83105FF0 {
+    unsigned char pad00[0x08];
+    unsigned int f08[2];
+    unsigned char pad10[0x1c - 0x10];
+    unsigned char *f1c;
+    unsigned int *f20;
+} Slice_83105FF0;
+
+extern void fn_82CC3F68(unsigned char *, unsigned char *, unsigned char *, unsigned int, unsigned int, unsigned short, unsigned int);
+extern void fn_830BF860(unsigned char *, short *, short *, short *, int, int);
+extern void fn_830BF8B0(unsigned char *, short *, short *, short *, int, int);
+extern void fn_830BF900(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned short, unsigned short);
+extern void fn_830BF950(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned short, unsigned short);
+extern unsigned int lbl_8329F07C;
+extern unsigned int lbl_8329F088;
+
+static __forceinline void OverlapSmoothH(short *p, int stride, int count)
 {
-  char cVar1;
-  unsigned short uVar2;
-  unsigned short uVar3;
-  short sVar4;
-  short sVar5;
-  short sVar6;
-  short sVar7;
-  int iVar8;
-  unsigned short uVar9;
-  int iVar10;
-  __int64 lVar11;
-  int iVar12;
-  unsigned int uVar13;
-  int iVar14;
-  unsigned int uVar16;
-  int iVar17;
-  unsigned __int64 uVar15;
-  short *psVar18;
-  int iVar19;
-  int iVar20;
-  unsigned int uVar21;
-  int iVar22;
-  unsigned int *puVar23;
-  int iVar24;
-  short *psVar25;
-  short *psVar26;
-  unsigned int *puVar27;
-  short *psVar28;
-  int iVar29;
-  __int64 lVar30;
-  unsigned int uStack_cc;
-  int iStack_c8;
-  int iStack_c4;
-  int iStack_c0;
-  int iStack_bc;
-  unsigned int *puStack_b0;
-  unsigned int uStack_ac;
-  
-  uVar2 = *(unsigned short *)(param_2 + 0x34);
-  uStack_cc = 0;
-  iVar10 = *(int *)(param_1 + 0x88) << 4;
-  uStack_ac = *(unsigned int *)(param_1 + 0xb0b4);
-  uVar9 = *(unsigned short *)(param_2 + 0x32) >> 1;
-  *(unsigned int *)(param_3 + 0x1c) = *(unsigned int *)(param_1 + 0x56fc);
-  uVar2 = uVar2 >> 1;
-  puStack_b0 = *(unsigned int **)(param_1 + 0x5708);
-  *(unsigned int **)(param_3 + 0x20) = puStack_b0;
-  cVar1 = *(char *)(param_2 + 0x21);
-  iStack_c4 = *(int *)(param_1 + 0xec4) + *(int *)(param_1 + 0xe0);
-  iStack_c0 = *(int *)(param_1 + 0xec8) + *(int *)(param_1 + 0xe0);
-  iStack_bc = *(int *)(param_1 + 0xec0) + *(int *)(param_1 + 0xdc);
-  puVar23 = *(unsigned int **)(param_1 + 0x110);
-  uVar16 = *puStack_b0 & 0xffff;
-  uVar13 = *puStack_b0 >> 0x10 & 0xfff;
-  if (uVar2 != 0) {
-    do {
-      iVar20 = 0;
-      uVar21 = 0;
-      if (uVar9 != 0) {
-        iStack_c8 = 0;
-        iVar22 = iStack_bc;
-        iVar24 = iStack_c4;
-        do {
-          if ((uStack_cc == uVar13) && (uVar21 == uVar16)) {
-            iVar29 = 0;
-            lVar30 = 0;
-            puVar27 = (unsigned int *)(param_2 + 0x22c);
-            do {
-              puVar27 = puVar27 + 1;
-              uVar16 = *puVar27;
-              lVar11 = (unsigned __int64)*(unsigned int *)(param_3 + 0x1c) - 0x80;
-              uVar13 = *(unsigned int *)(((iVar29 >> 2) + 2) * 4 + param_3);
-              dataCacheBlockTouch((unsigned __int64)*(unsigned int *)(param_3 + 0x1c) - 0x100);
-              *(int *)(param_3 + 0x1c) = (int)lVar11;
-              fn_82CC3F68(lVar11,lVar30 + (unsigned __int64)*(unsigned int *)(param_2 + 0x568),
-                              (unsigned __int64)*(unsigned char *)(puVar23 + 1) * 0x40 +
-                              (unsigned __int64)*(unsigned int *)(param_2 + 0x188),uRam8329f07c,
-                              (unsigned __int64)uVar13 + (unsigned __int64)uVar16,
-                              *(unsigned short *)(((iVar29 >> 2) + 0x2d) * 2 + param_2),uRam8329f088);
-              lVar30 = lVar30 + 0x80;
-              iVar29 = iVar29 + 1;
-            } while ((int)lVar30 < 0x300);
-            if ((cVar1 == '\0') || ((*puVar23 & 0x800) == 0)) {
-              if ((*puVar23 & 0x10000) == 0) {
-                fn_830BF900();
-              }
-              else {
-                fn_830BF950(*(unsigned int *)(param_2 + 0x568),iVar22,iVar24,
-                                (iStack_c0 - iStack_c4) + iVar24,*(unsigned short *)(param_2 + 0x4a),
-                                *(unsigned short *)(param_2 + 0x4c));
-              }
-            }
-            else {
-              psVar28 = (short *)(*(int *)(param_1 + 0x50d8) + iStack_c8);
-              psVar26 = (short *)(*(int *)(param_1 + 0x50dc) + iVar20);
-              psVar25 = (short *)(*(int *)(param_1 + 0x50e0) + iVar20);
-              if ((*puVar23 & 0x10000) == 0) {
-                fn_830BF860();
-              }
-              else {
-                fn_830BF8B0(*(unsigned int *)(param_2 + 0x568),psVar28,psVar26,psVar25,iVar10,
-                                iVar10 >> 1);
-              }
-              uVar3 = *(unsigned short *)(param_2 + 0x32);
-              if ((uVar21 != 0) && ((puVar23[-6] & 0x800) != 0)) {
-                uVar16 = 1;
-                lVar30 = 0x10;
-                psVar18 = psVar28;
-                do {
-                  sVar4 = psVar18[-1];
-                  sVar5 = *psVar18;
-                  sVar6 = psVar18[-2];
-                  sVar7 = psVar18[1];
-                  iVar29 = (sVar7 * 8 - (int)sVar7) - uVar16;
-                  psVar18[-2] = (short)((int)((sVar6 * 8 - (int)sVar6) + (int)sVar7 + uVar16 + 3) >>
-                                       3);
-                  psVar18[-1] = (short)((int)((((sVar4 * 8 - (int)sVar4) - (int)sVar6) - uVar16) +
-                                              (int)sVar5 + (int)sVar7 + 4) >> 3);
-                  *psVar18 = (short)((int)(((sVar5 * 8 - (int)sVar5) - (int)sVar7) + (int)sVar4 +
-                                           (int)sVar6 + uVar16 + 3) >> 3);
-                  uVar16 = uVar16 ^ 1;
-                  psVar18[1] = (short)(iVar29 + sVar6 + 4 >> 3);
-                  psVar18 = psVar18 + (unsigned int)uVar3 * 8;
-                  lVar30 = lVar30 + -1;
-                } while (lVar30 != 0);
-              }
-              psVar18 = psVar28 + 8;
-              uVar16 = 1;
-              lVar30 = 0x10;
-              do {
-                sVar4 = psVar18[-1];
-                sVar5 = *psVar18;
-                sVar6 = psVar18[-2];
-                sVar7 = psVar18[1];
-                iVar29 = (sVar7 * 8 - (int)sVar7) - uVar16;
-                psVar18[-2] = (short)((int)((sVar6 * 8 - (int)sVar6) + uVar16 + (int)sVar7 + 3) >> 3
-                                     );
-                psVar18[-1] = (short)((int)((((sVar4 * 8 - (int)sVar4) - uVar16) - (int)sVar6) +
-                                            (int)sVar5 + (int)sVar7 + 4) >> 3);
-                *psVar18 = (short)((int)(((sVar5 * 8 - (int)sVar5) - (int)sVar7) + uVar16 +
-                                         (int)sVar4 + (int)sVar6 + 3) >> 3);
-                uVar16 = uVar16 ^ 1;
-                psVar18[1] = (short)(iVar29 + sVar6 + 4 >> 3);
-                psVar18 = psVar18 + (unsigned int)uVar3 * 8;
-                lVar30 = lVar30 + -1;
-              } while (lVar30 != 0);
-              uVar3 = *(unsigned short *)(param_2 + 0x32);
-              if (uVar21 != 0) {
-                if ((puVar23[-6] & 0x800) != 0) {
-                  uVar16 = 1;
-                  lVar30 = 8;
-                  psVar18 = psVar26;
-                  do {
-                    sVar4 = psVar18[-1];
-                    sVar5 = *psVar18;
-                    sVar6 = psVar18[-2];
-                    sVar7 = psVar18[1];
-                    iVar29 = (sVar7 * 8 - (int)sVar7) - uVar16;
-                    psVar18[-2] = (short)((int)((sVar6 * 8 - (int)sVar6) + (int)sVar7 + uVar16 + 3)
-                                         >> 3);
-                    psVar18[-1] = (short)((int)((((sVar4 * 8 - (int)sVar4) - (int)sVar6) - uVar16) +
-                                                (int)sVar5 + (int)sVar7 + 4) >> 3);
-                    *psVar18 = (short)((int)(((sVar5 * 8 - (int)sVar5) - (int)sVar7) + (int)sVar4 +
-                                             (int)sVar6 + uVar16 + 3) >> 3);
-                    uVar16 = uVar16 ^ 1;
-                    psVar18[1] = (short)(iVar29 + sVar6 + 4 >> 3);
-                    psVar18 = psVar18 + (unsigned int)uVar3 * 4;
-                    lVar30 = lVar30 + -1;
-                  } while (lVar30 != 0);
-                }
-                if ((puVar23[-6] & 0x800) != 0) {
-                  uVar16 = 1;
-                  lVar30 = 8;
-                  psVar18 = psVar25;
-                  do {
-                    sVar4 = psVar18[-1];
-                    sVar5 = *psVar18;
-                    sVar6 = psVar18[-2];
-                    sVar7 = psVar18[1];
-                    iVar29 = (sVar7 * 8 - (int)sVar7) - uVar16;
-                    psVar18[-2] = (short)((int)((sVar6 * 8 - (int)sVar6) + (int)sVar7 + uVar16 + 3)
-                                         >> 3);
-                    psVar18[-1] = (short)((int)((((sVar4 * 8 - (int)sVar4) - (int)sVar6) - uVar16) +
-                                                (int)sVar5 + (int)sVar7 + 4) >> 3);
-                    *psVar18 = (short)((int)(((sVar5 * 8 - (int)sVar5) - (int)sVar7) + (int)sVar4 +
-                                             (int)sVar6 + uVar16 + 3) >> 3);
-                    uVar16 = uVar16 ^ 1;
-                    psVar18[1] = (short)(iVar29 + sVar6 + 4 >> 3);
-                    psVar18 = psVar18 + (unsigned int)uVar3 * 4;
-                    lVar30 = lVar30 + -1;
-                  } while (lVar30 != 0);
-                }
-              }
-              uVar3 = *(unsigned short *)(param_2 + 0x32);
-              iVar29 = 0;
-              if ((uVar21 != 0) && ((puVar23[-6] & 0x800) != 0)) {
-                iVar29 = -2;
-              }
-              iVar14 = 0;
-              iVar12 = 0;
-              do {
-                if (iVar29 < 0x10) {
-                  iVar17 = 0x10 - iVar29;
-                  iVar19 = iVar29;
-                  do {
-                    uVar15 = (unsigned __int64)psVar28[iVar12 + iVar19];
-                    if (0xff < (unsigned short)psVar28[iVar12 + iVar19]) {
-                      uVar15 = ((uVar15 & 0xffffffff) >> 0x1f) - 1 & 0xff;
-                    }
-                    iVar8 = (unsigned int)*(unsigned short *)(param_2 + 0x4a) * iVar14 + iVar19;
-                    iVar19 = iVar19 + 1;
-                    *(char *)(iVar8 + iVar22) = (char)uVar15;
-                    iVar17 = iVar17 + -1;
-                  } while (iVar17 != 0);
-                }
-                iVar14 = iVar14 + 1;
-                iVar12 = iVar12 + (unsigned int)uVar3 * 8;
-              } while (iVar14 < 0x10);
-              iVar29 = 0;
-              if ((uVar21 != 0) && ((puVar23[-6] & 0x800) != 0)) {
-                iVar29 = -2;
-              }
-              uVar3 = *(unsigned short *)(param_2 + 0x32);
-              iVar14 = 0;
-              iVar12 = 0;
-              do {
-                if (iVar29 < 8) {
-                  iVar17 = 8 - iVar29;
-                  iVar19 = iVar29;
-                  do {
-                    uVar15 = (unsigned __int64)psVar26[iVar12 + iVar19];
-                    if (0xff < (unsigned short)psVar26[iVar12 + iVar19]) {
-                      uVar15 = ((uVar15 & 0xffffffff) >> 0x1f) - 1 & 0xff;
-                    }
-                    iVar8 = (unsigned int)*(unsigned short *)(param_2 + 0x4c) * iVar14 + iVar19;
-                    iVar19 = iVar19 + 1;
-                    *(char *)(iVar8 + iVar24) = (char)uVar15;
-                    iVar17 = iVar17 + -1;
-                  } while (iVar17 != 0);
-                }
-                iVar14 = iVar14 + 1;
-                iVar12 = iVar12 + (unsigned int)uVar3 * 4;
-              } while (iVar14 < 8);
-              iVar29 = 0;
-              if ((uVar21 != 0) && ((puVar23[-6] & 0x800) != 0)) {
-                iVar29 = -2;
-              }
-              uVar3 = *(unsigned short *)(param_2 + 0x32);
-              iVar14 = 0;
-              iVar12 = 0;
-              do {
-                if (iVar29 < 8) {
-                  iVar17 = 8 - iVar29;
-                  iVar19 = iVar29;
-                  do {
-                    uVar15 = (unsigned __int64)psVar25[iVar12 + iVar19];
-                    if (0xff < (unsigned short)psVar25[iVar12 + iVar19]) {
-                      uVar15 = ((uVar15 & 0xffffffff) >> 0x1f) - 1 & 0xff;
-                    }
-                    iVar8 = (unsigned int)*(unsigned short *)(param_2 + 0x4c) * iVar14 + (iStack_c0 - iStack_c4) +
-                            iVar19;
-                    iVar19 = iVar19 + 1;
-                    *(char *)(iVar8 + iVar24) = (char)uVar15;
-                    iVar17 = iVar17 + -1;
-                  } while (iVar17 != 0);
-                }
-                iVar14 = iVar14 + 1;
-                iVar12 = iVar12 + (unsigned int)uVar3 * 4;
-              } while (iVar14 < 8);
-            }
-            uVar15 = (unsigned __int64)uStack_ac;
-            puStack_b0 = puStack_b0 + 1;
-            uVar16 = *puStack_b0 & 0xffff;
-            uVar13 = *puStack_b0 >> 0x10 & 0xfff;
-            uStack_ac = (unsigned int)(uVar15 - 1);
-            if ((__int64)(uVar15 - 1) < 1) {
-              uStack_cc = uVar2 + 1;
-              break;
-            }
-          }
-          uVar21 = uVar21 + 1;
-          iVar22 = iVar22 + 0x10;
-          iStack_c8 = iStack_c8 + 0x20;
-          iVar24 = iVar24 + 8;
-          puVar23 = puVar23 + 6;
-          iVar20 = iVar20 + 0x10;
-        } while ((int)uVar21 < (int)(unsigned int)uVar9);
-      }
-      uStack_cc = uStack_cc + 1;
-      iStack_c4 = *(int *)(param_1 + 0xe8) + iStack_c4;
-      iStack_c0 = *(int *)(param_1 + 0xe8) + iStack_c0;
-      iStack_bc = *(int *)(param_1 + 0xe4) + iStack_bc;
-    } while ((int)uStack_cc < (int)(unsigned int)uVar2);
-  }
-  return 0;
+    int round = 1;
+    int i;
+    for (i = 0; i < count; i++) {
+        short a0 = p[-2];
+        short a1 = p[-1];
+        short a2 = p[0];
+        short a3 = p[1];
+        p[-2] = (short)((7 * a0 + a3 + 3 + round) >> 3);
+        p[-1] = (short)((-a0 + 7 * a1 + a2 + a3 + 4 - round) >> 3);
+        p[0] = (short)((a0 + a1 + 7 * a2 - a3 + 3 + round) >> 3);
+        p[1] = (short)((a0 + 7 * a3 + 4 - round) >> 3);
+        round ^= 1;
+        p += stride;
+    }
 }
 
+int fn_83105FF0(Dec_83105FF0 *dec, Frame_83105FF0 *frame, Slice_83105FF0 *slice)
+{
+    unsigned short rawH;
+    unsigned short rawW;
+    int mbH;
+    int mbW;
+    int ovlYStride;
+    int ovlUVStride;
+    int mbCount;
+    unsigned int *mbList;
+    unsigned char overlapFlag;
+    unsigned char *rowU;
+    unsigned char *rowV;
+    unsigned char *rowY;
+    MB_83105FF0 *mb;
+    unsigned int curCoord;
+    unsigned int targetX;
+    unsigned int targetY;
+    int mbY;
+
+    rawH = frame->heightBlocks;
+    mbY = 0;
+    ovlYStride = dec->f88 << 4;
+    mbCount = dec->mbCount;
+    rawW = frame->widthBlocks;
+    mbW = rawW >> 1;
+    slice->f1c = dec->f56fc;
+    mbH = rawH >> 1;
+    mbList = dec->mbList;
+    slice->f20 = mbList;
+    ovlUVStride = ovlYStride >> 1;
+    overlapFlag = frame->overlapFlag;
+    rowV = dec->baseV + dec->uvOff;
+    rowU = dec->baseU + dec->uvOff;
+    rowY = dec->baseY + dec->yOff;
+    mb = dec->mbs;
+    curCoord = *mbList++;
+    targetX = curCoord & 0xffff;
+    targetY = (curCoord >> 16) & 0xfff;
+
+    for (; mbY < mbH; mbY++) {
+        int mbX;
+        unsigned char *pY = rowY;
+        unsigned char *pU = rowU;
+        unsigned char *pV = rowV;
+        int ovlYOff = 0;
+        int ovlUVOff = 0;
+        for (mbX = 0; mbX < mbW; mbX++) {
+            if ((unsigned int)mbY == targetY && (unsigned int)mbX == targetX) {
+                int blk;
+                for (blk = 0; blk < 6; blk++) {
+                    unsigned int q = frame->f230[blk];
+                    unsigned char *p = slice->f1c - 0x80;
+                    unsigned int sq = slice->f08[blk >> 2] + q;
+                    __dcbt(-0x80, p);
+                    slice->f1c = p;
+                    fn_82CC3F68(
+                        p,
+                        blk * 0x80 + frame->f568,
+                        frame->f188 + (unsigned int)mb->f04 * 0x40,
+                        lbl_8329F07C,
+                        sq,
+                        frame->f5a[blk >> 2],
+                        lbl_8329F088);
+                }
+
+                if (overlapFlag != 0 && mb->bit20) {
+                    short *sY = dec->ovlY + ovlYOff;
+                    short *sU = dec->ovlU + ovlUVOff;
+                    short *sV = dec->ovlV + ovlUVOff;
+                    int yStride;
+                    int uvStride;
+                    int xStart;
+                    int y;
+                    int x;
+
+                    if (!mb->bit15) {
+                        fn_830BF860(frame->f568, sY, sU, sV, ovlYStride, ovlUVStride);
+                    } else {
+                        fn_830BF8B0(frame->f568, sY, sU, sV, ovlYStride, ovlUVStride);
+                    }
+
+                    yStride = (int)frame->widthBlocks * 8;
+                    if (mbX != 0 && mb[-1].bit20) {
+                        OverlapSmoothH(sY, yStride, 16);
+                    }
+                    OverlapSmoothH(sY + 8, yStride, 16);
+
+                    uvStride = (int)frame->widthBlocks * 4;
+                    if (mbX != 0) {
+                        if (mb[-1].bit20) {
+                            OverlapSmoothH(sU, uvStride, 8);
+                        }
+                        if (mb[-1].bit20) {
+                            OverlapSmoothH(sV, uvStride, 8);
+                        }
+                    }
+
+                    yStride = (int)frame->widthBlocks * 8;
+                    xStart = 0;
+                    if (mbX != 0 && mb[-1].bit20) {
+                        xStart = -2;
+                    }
+                    for (y = 0; y < 16; y++) {
+                        for (x = xStart; x < 16; x++) {
+                            short s = sY[y * yStride + x];
+                            pY[y * frame->yDstStride + x] = (unsigned char)(((unsigned short)s > 0xff) ? (((int)s < 0) ? 0 : 0xff) : s);
+                        }
+                    }
+
+                    xStart = 0;
+                    if (mbX != 0 && mb[-1].bit20) {
+                        xStart = -2;
+                    }
+                    uvStride = (int)frame->widthBlocks * 4;
+                    for (y = 0; y < 8; y++) {
+                        for (x = xStart; x < 8; x++) {
+                            short s = sU[y * uvStride + x];
+                            pU[y * frame->uvDstStride + x] = (unsigned char)(((unsigned short)s > 0xff) ? (((int)s < 0) ? 0 : 0xff) : s);
+                        }
+                    }
+
+                    xStart = 0;
+                    if (mbX != 0 && mb[-1].bit20) {
+                        xStart = -2;
+                    }
+                    uvStride = (int)frame->widthBlocks * 4;
+                    for (y = 0; y < 8; y++) {
+                        for (x = xStart; x < 8; x++) {
+                            short s = sV[y * uvStride + x];
+                            pV[y * frame->uvDstStride + x] = (unsigned char)(((unsigned short)s > 0xff) ? (((int)s < 0) ? 0 : 0xff) : s);
+                        }
+                    }
+                } else {
+                    if (!mb->bit15) {
+                        fn_830BF900(frame->f568, pY, pU, pV, frame->yDstStride, frame->uvDstStride);
+                    } else {
+                        fn_830BF950(frame->f568, pY, pU, pV, frame->yDstStride, frame->uvDstStride);
+                    }
+                }
+
+                curCoord = *mbList++;
+                targetX = curCoord & 0xffff;
+                targetY = (curCoord >> 16) & 0xfff;
+                if (--mbCount <= 0) {
+                    mbY = mbH + 1;
+                    break;
+                }
+            }
+            pY += 16;
+            pU += 8;
+            pV += 8;
+            mb++;
+            ovlYOff += 16;
+            ovlUVOff += 8;
+        }
+        rowU = dec->uvStride + rowU;
+        rowV = dec->uvStride + rowV;
+        rowY = dec->yStride + rowY;
+    }
+
+    return 0;
+}

@@ -1,90 +1,89 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Block_8281A000 {
+    char node[0x10];     /* 0x00 */
+    char sizeNode[0x10]; /* 0x10 */
+    unsigned int start;  /* 0x20 */
+    unsigned int size;   /* 0x24 */
+    char pad28[8];
+    short prev; /* 0x30 */
+    short next; /* 0x32 */
+    char pad34[0xc];
+} Block_8281A000;
 
-extern int fn_82819F70();
-extern int fn_82822F60();
-extern void fn_828233A0();
-extern unsigned int fn_82819260[];
-extern unsigned int fn_82819288[];
+typedef struct Heap_8281A000 {
+    char pad00[0x70];
+    int mode; /* 0x70 */
+    char pad74[8];
+    Block_8281A000 *blocks; /* 0x7c */
+    short capacity;         /* 0x80 */
+    short used;             /* 0x82 */
+    short tail;             /* 0x84 */
+    char pad86[0x42];
+    char addressList[0x10]; /* 0xc8 */
+    char sizeList[0x10];    /* 0xd8 */
+} Heap_8281A000;
 
-void fn_8281A000(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+extern short fn_82819F70(Heap_8281A000 *heap, short index, unsigned int address);
+extern void fn_82822F60(void *list, void *node, void (*compare)(void), int flags);
+extern void fn_828233A0(void *list);
+extern void fn_82819260(void);
+extern void fn_82819288(void);
+
+void fn_8281A000(Heap_8281A000 *self, short *index, int offset, unsigned short align, int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    Block_8281A000 *blocks;
+    Block_8281A000 *block;
+    unsigned int start;
+    unsigned int end;
+    unsigned int address;
+    int remaining;
+    int fromEnd;
+    short split;
 
-    r11 = (unsigned int)(*(const short *)(((char *)(r3) + (130))));
-    r31 = r3;
-    r10 = (unsigned int)(*(const short *)(((char *)(r3) + (128))));
-    r27 = r4;
-    if (((int)(r11) >= (int)(r10))) goto L_8281A120;
-    r4 = (unsigned int)(*(const unsigned short *)((r4)));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (124))));
-    r11 = (unsigned int)(short)r4;
-    r11 = (r11 << 6);
-    r10 = r11 + r30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    r9 = r10 + r11;
-    r10 = r9 - r11;
-    if (((int)(r10) < (int)(32))) goto L_8281A120;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (112))));
-    r10 = r10 + (-5);
-    r10 = (r6 & 0xFFFFu);
-    if (0) goto L_8281A128;
-    r8 = r9 - r5;
-    r10 = r10 + (-1);
-    r10 = (r8 & ~r10);
-    r5 = r10 - r7;
-    if (((r5) < (r11))) goto L_8281A120;
-    if (((r5) > (r9))) goto L_8281A120;
-    r11 = r5 - r11;
-L_8281A08C:
-    if (((int)(r11) < (int)(32))) goto L_8281A120;
-    r3 = r31;
-    r3 = (unsigned int)fn_82819F70(r3, r4, r5);
-    r11 = (unsigned int)(*(const short *)(((char *)(r31) + (132))));
-    r29 = r3;
-    if (((r11) == (-1))) goto L_8281A0B8;
-    r11 = (r11 << 6);
-    r11 = r11 + r30;
-    *(unsigned short *)(((char *)(r11) + (50))) = (unsigned short)(r3);
-L_8281A0B8:
-    r11 = (unsigned int)(short)r29;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (132))));
-    r9 = -1;
-    r11 = (r11 << 6);
-    r8 = (unsigned int)&fn_82819260;
-    r30 = r11 + r30;
-    r6 = 0;
-    r5 = (unsigned int)&fn_82819260;
-    r3 = r31 + (200);
-    r4 = r30;
-    *(unsigned short *)(((char *)(r30) + (48))) = (unsigned short)(r10);
-    *(unsigned short *)(((char *)(r30) + (50))) = (unsigned short)(r9);
-    *(unsigned short *)(((char *)(r31) + (132))) = (unsigned short)(r29);
-    r3 = (unsigned int)fn_82822F60(r3, r4, r5);
-    r11 = (unsigned int)&fn_82819288;
-    r31 = r31 + (216);
-    r6 = 0;
-    r3 = r31;
-    r5 = (unsigned int)&fn_82819288;
-    r4 = r30 + (16);
-    r3 = (unsigned int)fn_82822F60(r3, r4, r5);
-    r3 = r31;
-    fn_828233A0();
-    if (((r28) == (0))) goto L_8281A120;
-    *(unsigned short *)((r27)) = (unsigned short)(r29);
-L_8281A120:
-    return;
-L_8281A128:
-    r8 = r10 + r11;
-    r6 = r10 + (-1);
-    r10 = r8 + r7;
-    r10 = r10 + (-1);
-    r10 = (r10 & ~r6);
-    r5 = r10 + r5;
-    if (((r5) < (r11))) goto L_8281A120;
-    if (((r5) > (r9))) goto L_8281A120;
-    r11 = r9 - r5;
-    goto L_8281A08C;
+    if (self->used >= self->capacity) {
+        return;
+    }
+    blocks = self->blocks;
+    block = &blocks[*index];
+    start = block->start;
+    end = block->size + start;
+    if ((int)(end - start) < 0x20) {
+        return;
+    }
+    fromEnd = self->mode == 5;
+    if (fromEnd) {
+        address = ((end - offset) & ~(align - 1)) - size;
+        if (address < start) {
+            return;
+        }
+        if (address > end) {
+            return;
+        }
+        remaining = address - start;
+    } else {
+        address = ((align + start + size - 1) & ~(align - 1)) + offset;
+        if (address < start) {
+            return;
+        }
+        if (address > end) {
+            return;
+        }
+        remaining = end - address;
+    }
+    if (remaining < 0x20) {
+        return;
+    }
+    split = fn_82819F70(self, *index, address);
+    if (self->tail != -1) {
+        blocks[self->tail].next = split;
+    }
+    block = &blocks[split];
+    block->prev = self->tail;
+    block->next = -1;
+    self->tail = split;
+    fn_82822F60(self->addressList, block, fn_82819260, 0);
+    fn_82822F60(self->sizeList, block->sizeNode, fn_82819288, 0);
+    fn_828233A0(self->sizeList);
+    if (fromEnd) {
+        *index = split;
+    }
 }

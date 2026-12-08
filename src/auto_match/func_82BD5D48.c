@@ -4,37 +4,27 @@ extern int SetEvent();
 extern int fn_82BD5520();
 extern int fn_8306C308();
 extern int fn_8306C348();
-extern int fn_8306C3B8();
+__declspec(noreturn) extern void fn_8306C3B8(int);
 extern int fn_8306C3E0();
-extern unsigned int uStack_20;
-
-
-void fn_82BD5D48(int param_1)
-
+typedef struct { char pad[0x10c]; unsigned state; unsigned h; } Obj_82BD5D48;
+void fn_82BD5D48(Obj_82BD5D48 *o)
 {
-  __int64 lVar1;
-  int iVar2;
-  unsigned __int64 uStack_20;
-  
-  uStack_20 = 0xfffffffffffe7960;
-  lVar1 = fn_8306C3E0(0,0,0);
-  if (lVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
+  __int64 timeout;
+  void *t;
+  timeout = -100000;
+  t = (void *)fn_8306C3E0(0, 0, 0);
+  if (t == 0) {
     fn_8306C3B8(1);
   }
-  iVar2 = fn_8306C348(lVar1,&uStack_20,10,0,0,0);
-  if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
+  if (fn_8306C348(t, &timeout, 10, 0, 0, 0) == 0) {
     fn_8306C3B8(1);
   }
-  SetEvent(*(unsigned int *)(param_1 + 0x110));
-  while (*(int *)(param_1 + 0x10c) != 3) {
-    fn_82A1E650(lVar1,0xffffffffffffffff);
-    fn_82BD5520(param_1);
+  SetEvent(o->h);
+  while (o->state != 3) {
+    fn_82A1E650(t, -1);
+    fn_82BD5520(o);
   }
   fn_8306C308();
-  fn_82A1E658(lVar1);
-                    /* WARNING: Subroutine does not return */
+  fn_82A1E658(t);
   fn_8306C3B8(0);
 }
-

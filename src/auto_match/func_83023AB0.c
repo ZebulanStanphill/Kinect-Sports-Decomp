@@ -1,87 +1,99 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Format_83023AB0 {
+    int pad0;
+    unsigned int sampleRate;
+    unsigned short channels;
+    unsigned short pad0a;
+    float inverseChannels;
+} Format_83023AB0;
 
-extern int fn_82A1EFC0();
-extern unsigned int fn_82FA5060();
-extern int fn_830224F0();
-extern unsigned int lbl_831BC770;
+typedef struct Slot_83023AB0 {
+    int id;
+    int a;
+    int b;
+    int c;
+    unsigned char state : 2;
+    unsigned char bits : 6;
+    unsigned char pad11[3];
+} Slot_83023AB0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Ring_83023AB0 {
+    unsigned char *data;
+    unsigned int mask;
+    int mode;
+    unsigned short size;
+    unsigned short pos;
+} Ring_83023AB0;
 
-int fn_83023AB0(int param_1,uint param_2)
+typedef struct Mixer_83023AB0 {
+    int pad0;
+    float gain[4];
+    float pan[2];
+    Slot_83023AB0 slots[4];
+    unsigned char state : 2;
+    unsigned char bits : 6;
+    unsigned char pad6d[3];
+    int phase;
+    char pad74[0x80 - 0x74];
+    Format_83023AB0 format;
+    char pad90[0x100 - 0x90];
+    Ring_83023AB0 ring;
+    char pad110[0x150 - 0x110];
+    unsigned int bufferSize;
+} Mixer_83023AB0;
 
+extern int fn_830224F0(Format_83023AB0 *format, unsigned int sampleRate, unsigned short channels);
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern void *XMemSet(void *dst, int value, unsigned int size);
+extern void *lbl_831BC770;
+
+int fn_83023AB0(Mixer_83023AB0 *m, unsigned int mask)
 {
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  
-  iVar1 = fn_830224F0((void *)(param_1 + 0x80),param_2,0x400);
-  *(undefined4 *)(param_1 + 0x1c) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x30) = 0xffffffff;
-  *(byte *)(param_1 + 0x2c) = *(byte *)(param_1 + 0x2c) & 0x3f;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = 0;
-  *(undefined4 *)(param_1 + 0x28) = 0;
-  *(undefined4 *)(param_1 + 0x34) = 0;
-  *(undefined4 *)(param_1 + 0x38) = 0;
-  *(undefined4 *)(param_1 + 0x3c) = 0;
-  *(byte *)(param_1 + 0x40) = *(byte *)(param_1 + 0x40) & 0x3f;
-  *(undefined4 *)(param_1 + 0x44) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x4c) = 0;
-  *(undefined4 *)(param_1 + 0x50) = 0;
-  *(byte *)(param_1 + 0x54) = *(byte *)(param_1 + 0x54) & 0x3f;
-  *(undefined4 *)(param_1 + 0x58) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x5c) = 0;
-  *(undefined4 *)(param_1 + 0x60) = 0;
-  *(undefined4 *)(param_1 + 100) = 0;
-  *(byte *)(param_1 + 0x68) = *(byte *)(param_1 + 0x68) & 0x3f;
-  iVar3 = 0;
-  *(byte *)(param_1 + 0x6c) = *(byte *)(param_1 + 0x6c) & 0x3f;
-  *(undefined4 *)(param_1 + 8) = 0x3f800000;
-  *(undefined4 *)(param_1 + 4) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0xc) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x10) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x70) = 2;
-  *(undefined4 *)(param_1 + 0x100) = 0;
-  *(undefined2 *)(param_1 + 0x10e) = 0;
-  *(undefined2 *)(param_1 + 0x10c) = 0;
-  *(undefined4 *)(param_1 + 0x108) = 0x2b;
-  *(undefined4 *)(param_1 + 0x108) = 0x11;
-  for (uVar2 = param_2; uVar2 != 0; uVar2 = uVar2 - 1 & uVar2) {
-    iVar3 = iVar3 + 1;
-  }
-  *(int *)(param_1 + 0x150) = iVar3 << 0xc;
-  uVar2 = fn_82FA5060(lbl_831BC770,iVar3 << 0xc);
-  if (uVar2 == 0) {
-    iVar1 = 0x34;
-  }
-  else {
-    fn_82A1EFC0(uVar2,0,*(undefined4 *)(param_1 + 0x150));
-    *(uint *)(param_1 + 0x100) = uVar2;
-    *(undefined2 *)(param_1 + 0x10c) = 0x400;
-    *(undefined2 *)(param_1 + 0x10e) = 0;
-    *(uint *)(param_1 + 0x104) = param_2;
-  }
-  return iVar1;
+    int result;
+    int i;
+    Slot_83023AB0 *slot;
+    Ring_83023AB0 *ring;
+    unsigned int bits;
+    unsigned int count;
+    unsigned char *buffer;
+
+    result = fn_830224F0(&m->format, mask, 0x400);
+    for (i = 0; i < 4; i++) {
+        slot = &m->slots[i];
+        slot->id = -1;
+        slot->a = 0;
+        slot->b = 0;
+        slot->c = 0;
+        slot->state = 0;
+    }
+    m->state = 0;
+    { int *pPhase = &m->phase; *pPhase = 2; }
+    m->gain[1] = 1.0f;
+    m->gain[0] = 1.0f;
+    m->gain[2] = 1.0f;
+    m->gain[3] = 1.0f;
+    m->pan[0] = 0.0f;
+    m->pan[1] = 0.0f;
+    ring = &m->ring;
+    ring->data = 0;
+    ring->pos = 0;
+    ring->size = 0;
+    m->ring.mode = 0x2b;
+    ring->mode = 0x11;
+    bits = mask;
+    count = 0;
+    while (bits != 0) {
+        count++;
+        bits &= bits - 1;
+    }
+    m->bufferSize = count << 12;
+    buffer = (unsigned char *)fn_82FA5060(lbl_831BC770, m->bufferSize);
+    if (buffer == 0) {
+        return 0x34;
+    }
+    XMemSet(buffer, 0, m->bufferSize);
+    ring->data = buffer;
+    ring->size = 0x400;
+    ring->pos = 0;
+    ring->mask = mask;
+    return result;
 }

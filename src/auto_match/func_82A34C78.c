@@ -1,72 +1,91 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*Alloc_82A34C78)(const char *tag, int id, int a, int b, unsigned int size,
+                              unsigned int *handle, int c, int *state);
+typedef void (*Done_82A34C78)(int result, int state);
 
-extern __int64 fn_82A34678();
-extern void fn_82A34938();
-extern int fn_82A37298();
-extern void fn_82A37D48();
+typedef struct Header_82A34C78 {
+    int f0;
+    int f4;
+    int f8;
+    unsigned int : 26;
+    unsigned int shift : 2;
+    unsigned int : 4;
+} Header_82A34C78;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Entry_82A34C78 {
+    int key;
+    int f4;
+    Header_82A34C78 *header;
+    int fc;
+    int result;
+} Entry_82A34C78;
 
-void fn_82A34C78(void *param_1,int param_2)
+typedef struct Ctx_82A34C78 {
+    char pad0[0x3c];
+    Alloc_82A34C78 alloc;
+    Done_82A34C78 done;
+    char pad44[0x48];
+    char cache[0x80];
+    char table[0x84];
+    unsigned int size;
+} Ctx_82A34C78;
 
+typedef struct Key_82A34C78 {
+    int f0;
+    int f4;
+} Key_82A34C78;
+
+typedef struct Req_82A34C78 {
+    int f0;
+    int id;
+    int f8;
+    Key_82A34C78 key;
+    int arg;
+    __int64 *out;
+    int *result;
+} Req_82A34C78;
+
+typedef struct Handle_82A34C78 {
+    unsigned int value;
+    unsigned int extra;
+} Handle_82A34C78;
+
+extern void fn_82A34938(Ctx_82A34C78 *ctx, Key_82A34C78 *key, unsigned char *hash, Handle_82A34C78 *handle);
+extern Entry_82A34C78 *fn_82A37298(void *table, Key_82A34C78 *key, unsigned int size, unsigned char *hash,
+                                   unsigned int size2, Alloc_82A34C78 alloc, Done_82A34C78 done,
+                                   unsigned int handle);
+extern void fn_82A37D48(void *cache, int key);
+extern __int64 fn_82A34678(Ctx_82A34C78 *ctx, Header_82A34C78 *header, int arg);
+
+void fn_82A34C78(Ctx_82A34C78 *ctx, Req_82A34C78 *req)
 {
-  int iVar2;
-  undefined4 *puVar3;
-  longlong lVar1;
-  undefined4 uVar4;
-  undefined4 auStack_50 [2];
-  undefined4 auStack_48 [2];
-  undefined1 auStack_40 [16];
-  
-  uVar4 = 0;
-  auStack_50[0] = 0;
-  iVar2 = -0x3fffffff;
-  if (**(int **)(param_2 + 0x18) == -1) {
-    if (*(code **)((int)param_1 + 0x3c) != (code *)0x0) {
-      auStack_48[0] = 0;
-      iVar2 = (**(code **)((int)param_1 + 0x3c))
-                        (0xffffffff820893a4,*(undefined4 *)(param_2 + 4),0,0,
-                         *(undefined4 *)((int)param_1 + 400),auStack_48,0,auStack_50);
+    int result = 0;
+    int state = 0;
+    int hr = 0xC0000001;
+    Entry_82A34C78 *e;
+
+    if (*(int *)req->out == -1) {
+        if (ctx->alloc != 0) {
+            Handle_82A34C78 params = {0};
+            hr = ctx->alloc("XctdDecompression", req->id, 0, 0, ctx->size, &params.value, 0, &state);
+        }
+        {
+        Handle_82A34C78 handle;
+        unsigned char hash[16];
+        req->key.f4 = 0;
+        fn_82A34938(ctx, &req->key, hash, &handle);
+        e = fn_82A37298(ctx->table, &req->key, ctx->size, hash, ctx->size, ctx->alloc, ctx->done,
+                        handle.value);
+        if (e->result == 0) {
+            if ((0x8000u << e->header->shift) <= ctx->size) {
+                fn_82A37D48(ctx->cache, e->key);
+            }
+            *req->out = fn_82A34678(ctx, e->header, req->arg);
+        }
+        result = e->result;
+        if (ctx->done != 0 && hr >= 0) {
+            ctx->done(result, state);
+        }
+        }
     }
-    *(undefined4 *)(param_2 + 0x10) = 0;
-    fn_82A34938(param_1,(void *)(param_2 + 0xc),auStack_40,auStack_48);
-    puVar3 = (undefined4 *)
-             fn_82A37298((int)param_1 + 0x10c,(void *)(param_2 + 0xc),
-                         *(undefined4 *)((int)param_1 + 400),auStack_40,
-                         *(undefined4 *)((int)param_1 + 400),*(undefined4 *)((int)param_1 + 0x3c),
-                         *(undefined4 *)((int)param_1 + 0x40),auStack_48[0]);
-    if (puVar3[4] == 0) {
-      if ((uint)(0x8000 << (*(uint *)((int)puVar3[2] + 0xc) >> 4 & 3)) <=
-          *(uint *)((int)param_1 + 400)) {
-        fn_82A37D48((void *)((int)param_1 + 0x8c),(void *)*puVar3,(void *)puVar3[2]);
-      }
-      lVar1 = fn_82A34678(param_1,(void *)puVar3[2],*(int *)(param_2 + 0x14));
-      **(longlong **)(param_2 + 0x18) = lVar1;
-    }
-    uVar4 = puVar3[4];
-    if ((*(code **)((int)param_1 + 0x40) != (code *)0x0) && (-1 < iVar2)) {
-      (**(code **)((int)param_1 + 0x40))(uVar4,auStack_50[0]);
-    }
-  }
-  **(undefined4 **)(param_2 + 0x1c) = uVar4;
-  return;
+    *req->result = result;
 }

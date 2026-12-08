@@ -1,114 +1,103 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
+typedef struct Q_827175C0 Q_827175C0;
+typedef struct Child_827175C0 Child_827175C0;
+typedef struct Ctx_827175C0 Ctx_827175C0;
+typedef struct Sink_827175C0 Sink_827175C0;
+typedef struct F6_827175C0 { float f[6]; } F6_827175C0;
+typedef struct B20_827175C0 { char b[0x20]; } B20_827175C0;
+typedef struct Elem_827175C0 { int flag; char pad4[0x44]; unsigned char f48; char pad49[3]; } Elem_827175C0;
+typedef struct { void *s[2]; void *f8; int (*fc)(Child_827175C0 *); char pad[0x1c - 0x10]; void (*f1c)(Child_827175C0 *, int); char pad20[0x60 - 0x20]; void (*f60)(Child_827175C0 *, Ctx_827175C0 *); } ChildVT_827175C0;
+struct Child_827175C0 { ChildVT_827175C0 *vt; };
+typedef struct { char pad[0x2c]; void (*f2c)(Sink_827175C0 *, int); void (*f30)(Sink_827175C0 *); } SinkVT_827175C0;
+struct Sink_827175C0 { SinkVT_827175C0 *vt; };
+typedef struct Hold_827175C0 { char pad[0xc]; Sink_827175C0 *h; } Hold_827175C0;
+struct Ctx_827175C0 {
+  Hold_827175C0 *w0;
+  char pad4[0x20 - 4];
+  int w20;
+  char pad24[0x40 - 0x24];
+  F6_827175C0 *w40;
+  B20_827175C0 *w44;
+};
+struct Q_827175C0 { char pad[0x18]; Elem_827175C0 *elems; unsigned count; };
+typedef struct Obj_827175C0 Obj_827175C0;
+typedef struct { char pad[0xf4]; void (*ff4)(Obj_827175C0 *); } ObjVT_827175C0;
+struct Obj_827175C0 {
+  ObjVT_827175C0 *vt;
+  char pad4[0x24 - 4];
+  char w24[0x20];
+  char w44[0x38];
+  struct { char pad[0x1c]; int w1c; } *w7c;
+  char pad7c[0x9c - 0x80];
+  Q_827175C0 *w9c;
+  char pada0[4];
+  Child_827175C0 **kids;
+  char padA8[0xb8 - 0xa8];
+  int mode;
+};
 extern int fn_8268CEC0();
-extern void fn_8268D5D8();
-extern int memcpy();
+extern int fn_8268D5D8();
+extern void *memcpy(void *, const void *, unsigned);
 
-/* WARNING: Inlined function: __savegprlr_21 */
-
-void fn_827175C0(int *param_1,int *param_2)
-
+void fn_827175C0(Obj_827175C0 *o, Ctx_827175C0 *c)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int *piVar6;
-  bool bVar7;
-  undefined8 uVar8;
-  uint uVar9;
-  int iVar10;
-  int iVar11;
-  int *piVar12;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  undefined4 uStack_98;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined1 auStack_80 [32];
-  
-  if (*(int *)(param_1[0x27] + 0x1c) != 0) {
-    uVar9 = 0;
-    iVar1 = param_2[8];
-    puVar2 = (undefined4 *)param_2[0x10];
-    iVar3 = param_2[0x11];
-    param_2[8] = *(int *)(param_1[0x1f] + 0x1c) + 0x18;
-    iVar4 = param_1[0x27];
-    piVar5 = *(int **)(*param_2 + 0xc);
-    if (*(int *)(iVar4 + 0x1c) != 0) {
-      iVar10 = 0;
-      iVar11 = 0;
+  unsigned n;
+  int save20;
+  F6_827175C0 *save40;
+  B20_827175C0 *save44;
+  Sink_827175C0 *sink;
+  SinkVT_827175C0 *svt;
+  unsigned off, koff;
+  Elem_827175C0 *e;
+  Child_827175C0 *k;
+  unsigned char ok;
+  F6_827175C0 fl;
+  B20_827175C0 buf;
+  int v, fv;
+
+  if (o->w9c->count != 0) {
+    n = 0;
+    save20 = c->w20;
+    save40 = c->w40;
+    save44 = c->w44;
+    c->w20 = o->w7c->w1c + 0x18;
+    sink = c->w0->h;
+    if (o->w9c->count > 0) {
+      koff = 0; off = 0;
       do {
-        piVar12 = (int *)(*(int *)(iVar4 + 0x18) + iVar11);
-        piVar6 = *(int **)(iVar10 + param_1[0x29]);
-        if (piVar6 != (int *)0x0) {
-          iVar4 = param_1[0x2e];
-          if (iVar4 == 0) {
-            if ((*(byte *)(piVar12 + 0x12) & 8) == 0) goto LAB_82717654;
-LAB_8271767c:
-            bVar7 = true;
-          }
-          else {
-LAB_82717654:
-            if (iVar4 == 1) {
-              if ((*(byte *)(piVar12 + 0x12) & 2) != 0) goto LAB_8271767c;
-            }
-            if ((iVar4 == 2) && ((*(byte *)(piVar12 + 0x12) & 4) != 0)) goto LAB_8271767c;
-            bVar7 = false;
-          }
-          if (bVar7) {
-            uStack_a0 = *puVar2;
-            uStack_9c = puVar2[1];
-            uStack_98 = puVar2[2];
-            uStack_94 = puVar2[3];
-            uStack_90 = puVar2[4];
-            uStack_8c = puVar2[5];
-            fn_8268CEC0(&uStack_a0,param_1 + 0x11);
-            param_2[0x10] = (int)&uStack_a0;
-            memcpy(auStack_80,iVar3,0x20);
-            fn_8268D5D8(auStack_80,param_1 + 9);
-            param_2[0x11] = (int)auStack_80;
-            if (*piVar12 != 0) {
-              (**(code **)(*piVar6 + 0x1c))(piVar6);
-            }
-            iVar4 = *piVar5;
-            uVar8 = (**(code **)(*piVar6 + 0xc))(piVar6);
-            (**(code **)(iVar4 + 0x2c))(piVar5,uVar8);
-            (**(code **)(*piVar6 + 0x60))(piVar6,param_2);
-            (**(code **)(*piVar5 + 0x30))(piVar5);
+        e = (Elem_827175C0 *)((char *)o->w9c->elems + off);
+        k = *(Child_827175C0 **)(koff + (int)o->kids);
+        if (k != 0) {
+          if ((o->mode == 0 && (e->f48 & 8)) || (o->mode == 1 && (e->f48 & 2)) || (o->mode == 2 && (e->f48 & 4))) ok = 1;
+          else ok = 0;
+          if (ok) {
+            fl.f[0] = save40->f[0];
+            fl.f[1] = save40->f[1];
+            fl.f[2] = save40->f[2];
+            fl.f[3] = save40->f[3];
+            fl.f[4] = save40->f[4];
+            fl.f[5] = save40->f[5];
+            fn_8268CEC0(&fl, o->w44);
+            c->w40 = &fl;
+            memcpy(&buf, save44, 0x20);
+            fn_8268D5D8(&buf, o->w24);
+            c->w44 = &buf;
+            fv = e->flag;
+            if (fv != 0) k->vt->f1c(k, fv);
+            svt = sink->vt;
+            v = k->vt->fc(k);
+            svt->f2c(sink, v);
+            k->vt->f60(k, c);
+            sink->vt->f30(sink);
           }
         }
-        iVar4 = param_1[0x27];
-        uVar9 = uVar9 + 1;
-        iVar11 = iVar11 + 0x4c;
-        iVar10 = iVar10 + 4;
-      } while (uVar9 < *(uint *)(iVar4 + 0x1c));
+        n++;
+        off += 0x4c;
+        koff += 4;
+      } while (n < o->w9c->count);
     }
-    param_2[8] = iVar1;
-    param_2[0x10] = (int)puVar2;
-    param_2[0x11] = iVar3;
-    (**(code **)(*param_1 + 0xf4))(param_1);
+    c->w20 = save20;
+    c->w40 = save40;
+    c->w44 = save44;
+    o->vt->ff4(o);
   }
-  return;
 }

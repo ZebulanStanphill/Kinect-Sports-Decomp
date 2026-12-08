@@ -1,164 +1,169 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Filter_82C73C88 {
+    int width;
+    int height;
+    int x;
+    int y;
+    int direction;
+    int *left;
+    int *top;
+    int *right;
+    int *bottom;
+    int red;
+    int green;
+    int blue;
+    float opacity;
+    float start;
+    float end;
+} Filter_82C73C88;
 
-extern int fn_82C6FAD0();
-extern int fn_82C70F58();
-extern int fn_82C71518();
-extern int fn_82C71868();
-extern int fn_82C71E48();
-extern int fn_82C72180();
-extern int fn_82C72540();
-extern int fn_82C73070();
+extern const float lbl_82005CCC;
+extern int fn_82C6FAD0(Filter_82C73C88 *filter, int width, int height);
+extern int fn_82C70F58(Filter_82C73C88 *filter, float x, float y, float extent, float width);
+extern int fn_82C71518(Filter_82C73C88 *filter, float x, float y, float extent);
+extern int fn_82C71868(Filter_82C73C88 *filter, float x, float y, float extent, float width);
+extern int fn_82C71E48(Filter_82C73C88 *filter, float x, float y, float extent, float width);
+extern int fn_82C72180(Filter_82C73C88 *filter, float x, float y, float extent, float width);
+extern void fn_82C72540(Filter_82C73C88 *filter, float x, float y, float extent);
+extern int fn_82C73070(Filter_82C73C88 *filter, float x, float y, float extent);
 
-/* WARNING: Inlined function: __savegprlr_18 */
+extern int fn_82C6FD68(Filter_82C73C88 *, const unsigned char *, const unsigned char *, const unsigned char *,
+                       const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
+                       unsigned char *, unsigned char *);
+extern int fn_82C709D8(Filter_82C73C88 *, const unsigned char *, const unsigned char *, const unsigned char *,
+                       const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
+                       unsigned char *, unsigned char *);
+extern int fn_82C70D58(Filter_82C73C88 *, const unsigned char *, const unsigned char *, const unsigned char *,
+                       const unsigned char *, const unsigned char *, const unsigned char *, unsigned char *,
+                       unsigned char *, unsigned char *);
 
-undefined8
-fn_82C73C88(int *param_1,undefined8 param_2,undefined8 param_3,int param_4,int param_5,
-           float *param_6,int param_7,int param_8)
-
+static __forceinline int ColorChannel(float value, float maxValue)
 {
-  float fVar1;
-  undefined8 uVar2;
-  int iVar3;
-  int in_stack_00000054;
-  int in_stack_0000005c;
-  int in_stack_00000064;
-  int in_stack_0000006c;
-  int in_stack_00000074;
-  int in_stack_0000007c;
-  int in_stack_00000084;
-  
-  if ((((((int)param_2 < 1) || ((int)param_3 < 1)) || ((0 < param_5 && (param_6 == (float *)0x0))))
-      || (((((param_7 == 0 || (param_8 == 0)) || (in_stack_00000054 == 0)) ||
-           ((in_stack_0000005c == 0 || (in_stack_00000064 == 0)))) || (in_stack_0000006c == 0)))) ||
-     (((in_stack_00000074 == 0 || (in_stack_0000007c == 0)) || (in_stack_00000084 == 0)))) {
-LAB_82c74218:
-    return 0xfffffffffffffffd;
-  }
-  uVar2 = fn_82C6FAD0(param_1,param_2,param_3);
-  if ((int)uVar2 != 0) {
-    return uVar2;
-  }
-  *param_1 = (int)param_2;
-  param_1[1] = (int)param_3;
-  switch(param_4 + -0xb) {
-  case 0:
-    fn_82C70F58((double)*param_6,(double)param_6[1],(double)param_6[2],(double)param_6[3],param_1);
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    fVar1 = param_6[4];
-    break;
-  case 1:
-    fn_82C71518((double)*param_6,(double)param_6[1],(double)param_6[2],param_1);
-    goto LAB_82c7401c;
-  default:
-    goto LAB_82c74218;
-  case 3:
-  case 4:
-  case 6:
-    fn_82C71868((double)*param_6,(double)param_6[1],(double)param_6[2],(double)param_6[3],param_1);
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    fVar1 = param_6[4];
-    break;
-  case 5:
-    fVar1 = *param_6;
-    if (0.0 <= fVar1) {
-      if (fVar1 <= 255.0) {
-        iVar3 = (int)fVar1;
-      }
-      else {
-        iVar3 = 0xff;
-      }
+    if (value < 0.0f)
+        return 0;
+    if (value > maxValue)
+        return 255;
+    return (int)value;
+}
+
+int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int count, const float *params,
+                const unsigned char *plane0, const unsigned char *plane1, const unsigned char *plane2,
+                const unsigned char *plane3, const unsigned char *plane4, const unsigned char *plane5,
+                unsigned char *plane6, unsigned char *plane7, unsigned char *plane8)
+{
+    int status;
+
+    if (width <= 0 || height <= 0 || (count > 0 && !params) || !plane0 || !plane1 || !plane2 || !plane3 ||
+        !plane4 || !plane5 || !plane6 || !plane7 || !plane8)
+        return -3;
+
+    status = fn_82C6FAD0(filter, width, height);
+    if (status)
+        return status;
+
+    filter->width = width;
+    filter->height = height;
+    switch (mode) {
+    case 11:
+        fn_82C70F58(filter, params[0], params[1], params[2], params[3]);
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[4];
+        goto apply;
+    case 12:
+        fn_82C71518(filter, params[0], params[1], params[2]);
+        goto shortParams;
+    case 14:
+    case 15:
+    case 17:
+        fn_82C71868(filter, params[0], params[1], params[2], params[3]);
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[4];
+        goto apply;
+    case 16: {
+        float upper = lbl_82005CCC;
+        filter->red = ColorChannel(params[0], upper);
+        filter->green = ColorChannel(params[1], upper);
+        filter->blue = ColorChannel(params[2], upper);
+        filter->opacity = params[3];
+        filter->direction = (int)params[4];
+        goto apply;
     }
-    else {
-      iVar3 = 0;
+    case 18:
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->start = params[2];
+        filter->end = params[3];
+        filter->direction = (int)params[4];
+        goto apply;
+    case 20:
+        fn_82C71E48(filter, params[0], params[1], params[2], params[3]);
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[4];
+        goto apply;
+    case 19:
+    case 23:
+    case 24:
+    case 27:
+    case 29:
+        fn_82C72180(filter, params[0], params[1], params[2], params[3]);
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[4];
+        goto apply;
+    case 30:
+        fn_82C72540(filter, params[0], params[1], params[2]);
+        goto shortParams;
+    case 31:
+        fn_82C73070(filter, params[0], params[1], params[2]);
+    shortParams:
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[3];
+        goto apply;
+    default:
+        return -3;
     }
-    param_1[9] = iVar3;
-    fVar1 = param_6[1];
-    if (0.0 <= fVar1) {
-      if (fVar1 <= 255.0) {
-        iVar3 = (int)fVar1;
-      }
-      else {
-        iVar3 = 0xff;
-      }
+
+apply:
+    switch (mode) {
+    case 11:
+    case 12:
+    case 14:
+    case 15:
+    case 17:
+    case 19:
+    case 20:
+    case 23:
+    case 24:
+    case 29:
+    case 30:
+    case 31:
+        if (filter->direction != 1) {
+            fn_82C6FD68(filter, plane0, plane1, plane2, plane3, plane4, plane5, plane6, plane7, plane8);
+            return 0;
+        }
+        fn_82C6FD68(filter, plane3, plane4, plane5, plane0, plane1, plane2, plane6, plane7, plane8);
+        return 0;
+
+    case 18:
+        if (filter->direction != 1) {
+            fn_82C709D8(filter, plane0, plane1, plane2, plane3, plane4, plane5, plane6, plane7, plane8);
+            return 0;
+        }
+        fn_82C709D8(filter, plane3, plane4, plane5, plane0, plane1, plane2, plane6, plane7, plane8);
+        return 0;
+
+    case 16:
+        if (filter->direction != 1) {
+            fn_82C70D58(filter, plane0, plane1, plane2, plane3, plane4, plane5, plane6, plane7, plane8);
+            return 0;
+        }
+        fn_82C70D58(filter, plane3, plane4, plane5, plane0, plane1, plane2, plane6, plane7, plane8);
+        return 0;
+
+    default:
+        return -3;
     }
-    else {
-      iVar3 = 0;
-    }
-    param_1[10] = iVar3;
-    fVar1 = param_6[2];
-    if (0.0 <= fVar1) {
-      if (fVar1 <= 255.0) {
-        iVar3 = (int)fVar1;
-      }
-      else {
-        iVar3 = 0xff;
-      }
-    }
-    else {
-      iVar3 = 0;
-    }
-    param_1[0xb] = iVar3;
-    param_1[0xc] = (int)param_6[3];
-    param_1[4] = (int)param_6[4];
-    goto LAB_82c7404c;
-  case 7:
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    param_1[0xd] = (int)param_6[2];
-    param_1[0xe] = (int)param_6[3];
-    param_1[4] = (int)param_6[4];
-    goto LAB_82c7404c;
-  case 8:
-  case 0xc:
-  case 0xd:
-  case 0x10:
-  case 0x12:
-    fn_82C72180((double)*param_6,(double)param_6[1],(double)param_6[2],(double)param_6[3],param_1);
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    fVar1 = param_6[4];
-    break;
-  case 9:
-    fn_82C71E48((double)*param_6,(double)param_6[1],(double)param_6[2],(double)param_6[3],param_1);
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    fVar1 = param_6[4];
-    break;
-  case 0x13:
-    fn_82C72540((double)*param_6,(double)param_6[1],(double)param_6[2],param_1);
-    goto LAB_82c7401c;
-  case 0x14:
-    fn_82C73070((double)*param_6,(double)param_6[1],(double)param_6[2],param_1);
-LAB_82c7401c:
-    param_1[2] = (int)*param_6;
-    param_1[3] = (int)param_6[1];
-    fVar1 = param_6[3];
-  }
-  param_1[4] = (int)fVar1;
-LAB_82c7404c:
-                    /* WARNING: Could not recover jumptable at 0x82c74060. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)((param_4 + -0xb) * 4 + -0x7d38bf9c))();
-  return uVar2;
 }

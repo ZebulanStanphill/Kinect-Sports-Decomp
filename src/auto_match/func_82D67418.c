@@ -1,50 +1,63 @@
-#include "xdk/vectorintrinsics.h"
+// Havok hkpSymmetricAgent<AGENT>::processCollision: runs the wrapped agent with the two bodies
+// swapped, flips every contact point it added (position moved along the normal by the
+// distance, normal negated) and flips the TOI event when the agent changed it.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82D550D0();
-extern unsigned int lbl_82132790[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-unsigned int fn_82D67418(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct ProcessCdPoint_82D67418 {
+    __vector4 position;              // 0x00
+    __vector4 separatingNormal;      // 0x10 (w = distance)
+    char pad20[0x10];
+} ProcessCdPoint_82D67418;
+
+typedef struct ToiEvent_82D67418 {
+    char pad00[0x20];
+    float time;                      // 0x20
+} ToiEvent_82D67418;
+
+typedef struct ProcessCollisionOutput_82D67418 {
+    ProcessCdPoint_82D67418 *firstFreeContactPoint;   // 0x0000
+    char pad04[0x300c];
+    ToiEvent_82D67418 toi;                            // 0x3010
+} ProcessCollisionOutput_82D67418;
+
+extern const __vector4 lbl_82132790;     // sign bits of x, y and z
+
+void fn_82D67058(void *self, const void *bodyA, const void *bodyB, const void *input,
+                 ProcessCollisionOutput_82D67418 *output);
+void fn_82D550D0(ToiEvent_82D67418 *toi);
+
+// hkVector4::getSimdAt
+static __forceinline __vector4 GetSimdAt(const __vector4 *v, int i)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0, v12, v13;
+    switch (i) {
+    case 0: return __vspltw(*v, 0);
+    case 1: return __vspltw(*v, 1);
+    case 2: return __vspltw(*v, 2);
+    default: return __vspltw(*v, 3);
+    }
+}
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r11 = r5;
-    r31 = (unsigned int)(*(const unsigned int *)((r7)));
-    r5 = r4;
-    f31 = (double)(*(const float *)(((char *)(r7) + (12336))));
-    r4 = r11;
-    r30 = r7;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r31) >= (r10))) goto L_82D6749C;
-    r10 = 16;
-    r11 = (unsigned int)&lbl_82132790;
-    r9 = r10;
-    r11 = (unsigned int)&lbl_82132790;
-L_82D67468:
-    v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    v12 = __vspltw(v0, 0x3);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r10)));
-    v13 = *(const __vector4 *)(r31);
-    v13 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r31) = v13;
-    v13 = *(const __vector4 *)(r11);
-    v13 = __vxor(v0, v13);
-    *(__vector4 *)(((const char *)(r31) + (int)(r10))) = v13;
-    r31 = r31 + (48);
-    r8 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r31) < (r8))) goto L_82D67468;
-L_82D6749C:
-    f0 = (double)(*(const float *)(((char *)(r30) + (12336))));
-    if (((f31) == (f0))) goto L_82D674B0;
-    r3 = r30 + (12304);
-    fn_82D550D0(r3);
-L_82D674B0:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return r3;
+void fn_82D67418(void *self, const void *bodyA, const void *bodyB, const void *input,
+                 ProcessCollisionOutput_82D67418 *output)
+{
+    ProcessCdPoint_82D67418 *point = output->firstFreeContactPoint;
+    float oldToi = output->toi.time;
+
+    fn_82D67058(self, bodyB, bodyA, input, output);
+    for (; point < output->firstFreeContactPoint; point++) {
+        __vector4 distance = GetSimdAt(&point->separatingNormal, 3);
+        __vector4 normal = point->separatingNormal;
+
+        point->position = __vmaddfp(normal, distance, point->position);
+        point->separatingNormal = __vxor(normal, lbl_82132790);
+    }
+    if (oldToi != output->toi.time) {
+        fn_82D550D0(&output->toi);
+    }
 }

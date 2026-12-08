@@ -1,129 +1,116 @@
-#include "xdk/vectorintrinsics.h"
+#include <string.h>
 
-extern int fn_82C10AD0();
-extern int fn_82C1E938();
-extern int memset();
+typedef struct Reader_82C24020 Reader_82C24020;
+typedef struct State_82C24020 State_82C24020;
+typedef struct Context_82C24020 Context_82C24020;
 
-void fn_82C24020(unsigned int r3, unsigned int r4)
+struct Reader_82C24020 {
+    void *unused[3];
+    int (*begin)(Reader_82C24020 *, unsigned int);
+    void *reserved;
+    int (*skip)(Reader_82C24020 *, unsigned int);
+};
+
+typedef struct Record_82C24020 {
+    unsigned short count;
+    unsigned short reserved;
+    unsigned short (*entries)[2];
+} Record_82C24020;
+
+typedef struct Output_82C24020 {
+    char reserved[0x6c];
+    Record_82C24020 *record;
+} Output_82C24020;
+
+struct State_82C24020 {
+    Reader_82C24020 *reader;
+    Output_82C24020 *output;
+    unsigned __int64 position;
+    char reserved[0xd0];
+    void *allocator;
+};
+
+struct Context_82C24020 {
+    char reserved[0x1c];
+    State_82C24020 *state;
+};
+
+extern int fn_82C10AD0(void *allocator, unsigned int tag, unsigned int size, void *out);
+extern int fn_82C1E938(Context_82C24020 *self, unsigned short *value, unsigned int *bits,
+                       unsigned int *consumed, unsigned int *available);
+
+int fn_82C24020(Context_82C24020 *self, unsigned int length)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned short count = 0;
+    Record_82C24020 *record = 0;
+    unsigned int consumed = 0;
+    unsigned int remaining = length - 24;
+    unsigned int available = remaining;
+    unsigned int bits = 0;
+    unsigned int used;
+    unsigned int entryCount;
+    int hr;
+    State_82C24020 *state = self->state;
 
-    r30 = 0;
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r22 = r4 + (-24);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r26 = r3;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r30);
-    r4 = r22;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r10;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r22);
-    *(unsigned short *)((stack + (80))) = (unsigned short)(r30);
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    if (((r22) >= (2))) goto L_82C24090;
-L_82C2407C:
-    r31 = 0x80500000u;
-    r31 = r31 | 0xCu;
-    r3 = r31;
-    return;
-L_82C24090:
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (88);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r26;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r6 = ((unsigned int)stack) + (84);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (224))));
-    r5 = 8;
-    r4 = 11;
-    r23 = 2;
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (80))));
-    r27 = r10;
-    *(unsigned int *)((r11)) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (4))));
-    *(unsigned int *)(((char *)(r9) + (108))) = (unsigned int)(r11);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned short *)((r8)) = (unsigned short)(r10);
-    if (((r10) == (0))) goto L_82C241D0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r29 = (r10 << 2);
-    r4 = 11;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (224))));
-    r6 = r11 + (4);
-    r5 = r29;
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r5 = r29;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = r30;
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    if (((r27) == (0))) goto L_82C241D0;
-    r28 = 6;
-L_82C2415C:
-    if (((r28) > (r22))) goto L_82C2407C;
-    r10 = ((r11 << 2) & 0x0003FFFCu);
-    r7 = ((unsigned int)stack) + (92);
-    r30 = r10 + r25;
-    r6 = ((unsigned int)stack) + (88);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r30;
-    r3 = r26;
-    r29 = (r11 & 0xFFFFu);
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (88);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r30 + (2);
-    r3 = r26;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r11 = r29 + (1);
-    r23 = r23 + (4);
-    r11 = (r11 & 0xFFFFu);
-    r28 = r28 + (4);
-    if (((r11) < (r27))) goto L_82C2415C;
-L_82C241D0:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = r22 - r11;
-    r30 = r10 - r23;
-    if (((r30) == (0))) goto L_82C24214;
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r4 = r30;
-    r3 = r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C24214;
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r24) + (8))));
-    r11 = r10 + r11;
-    *(unsigned __int64 *)(((char *)(r24) + (8))) = (unsigned __int64)(r11);
-L_82C24214:
-    r3 = r31;
-    return;
+    hr = state->reader->begin(state->reader, remaining);
+    if (hr < 0) {
+        goto done;
+    }
+    if (remaining < 2) {
+        return (int)0x8050000c;
+    }
+    hr = fn_82C1E938(self, &count, &bits, &consumed, &available);
+    if (hr < 0) {
+        goto done;
+    }
+    used = 2;
+    hr = fn_82C10AD0(state->allocator, 11, sizeof(*record), &record);
+    if (hr < 0) {
+        goto done;
+    }
+    entryCount = count;
+    memset(record, 0, sizeof(*record));
+    state->output->record = record;
+    record->count = (unsigned short)entryCount;
+    if (entryCount != 0) {
+        unsigned int bytes = entryCount * sizeof(*record->entries);
+        unsigned short (*entries)[2];
+        unsigned short i;
+        unsigned int limit = entryCount;
+        unsigned int required = 6;
+
+        hr = fn_82C10AD0(state->allocator, 11, bytes, &record->entries);
+        if (hr < 0) {
+            goto done;
+        }
+        memset(record->entries, 0, bytes);
+        entries = record->entries;
+        for (i = 0; i < limit; ++i, required += 4) {
+            unsigned short *pair;
+
+            if (required > remaining) {
+                return (int)0x8050000c;
+            }
+            pair = entries[i];
+            hr = fn_82C1E938(self, &pair[0], &bits, &consumed, &available);
+            if (hr < 0) {
+                return hr;
+            }
+            hr = fn_82C1E938(self, &pair[1], &bits, &consumed, &available);
+            if (hr < 0) {
+                return hr;
+            }
+            used += 4;
+        }
+    }
+
+    remaining = remaining - consumed - used;
+    if (remaining != 0) {
+        hr = state->reader->skip(state->reader, remaining);
+        if (hr >= 0) {
+            state->position += remaining;
+        }
+    }
+done:
+    return hr;
 }

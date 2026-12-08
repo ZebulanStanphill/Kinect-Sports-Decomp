@@ -1,49 +1,70 @@
-extern int fn_82AC5088();
+typedef unsigned __int64 u64;
+typedef struct Hdr_82AC50E0 {
+    unsigned short kind;
+    unsigned short sub;
+    char pad4[6];
+    unsigned short n;
+    unsigned int off;
+} Hdr_82AC50E0;
+typedef struct Entry_82AC50E0 {
+    unsigned int a;
+    unsigned int b;
+} Entry_82AC50E0;
+typedef struct Node_82AC50E0 {
+    Hdr_82AC50E0 *ptr;
+    struct Node_82AC50E0 *next;
+} Node_82AC50E0;
+extern int fn_82AC5088(char *, unsigned int, unsigned int, int);
 
-
-unsigned int fn_82AC50E0(unsigned short *param_1,int param_2,unsigned int param_3,unsigned int *param_4)
-
+int fn_82AC50E0(Hdr_82AC50E0 *h, char *base, unsigned int size, Node_82AC50E0 *visited)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  
-  for (; param_4 != (unsigned int *)0x0; param_4 = (unsigned int *)param_4[1]) {
-    if ((unsigned short *)*param_4 == param_1) {
-      return 0x80004005;
-    }
-  }
-  if ((*param_1 <= 5) && (param_1[1] <= 0x12)) {
-    uVar2 = *(unsigned int *)(param_1 + 6);
-    uVar1 = param_1[5];
-    if ((uVar2 <= param_3) && ((unsigned int)uVar1 * 8 + uVar2 <= param_3)) {
-      puVar4 = (unsigned int *)(uVar2 + param_2);
-      iVar3 = 0;
-      if (uVar1 != 0) {
-        do {
-          uVar2 = fn_82AC5088(param_2,*puVar4,param_3,0xf0);
-          if ((int)uVar2 >= 0) {
-            uVar2 = puVar4[1];
-            if (param_3 < uVar2) {
-              return 0x80004005;
-            }
-            if (param_3 < uVar2 + 0x10) {
-              return 0x80004005;
-            }
-            uVar2 = ((int (*)())fn_82AC50E0)(uVar2 + param_2,param_2);
-            uVar2 = (int)uVar2 >> 0x1f & uVar2;
-          }
-          if ((int)uVar2 < 0) {
-            return uVar2;
-          }
-          iVar3 = iVar3 + 1;
-          puVar4 = puVar4 + 2;
-        } while (iVar3 < (int)(unsigned int)uVar1);
-      }
-      return 0;
-    }
-  }
-  return 0x80004005;
-}
+    Node_82AC50E0 node;
+    Node_82AC50E0 *v;
+    Entry_82AC50E0 *e;
+    unsigned int off;
+    unsigned int n;
+    unsigned int off2;
+    int i;
+    int hr;
+    int k1;
+    int k2;
 
+    for (v = visited; v != 0; v = v->next) {
+        if (v->ptr == h)
+            return 0x80004005;
+    }
+    k1 = h->kind;
+    if (k1 >= 0 && k1 <= 5) {
+    k2 = h->sub;
+    if (k2 >= 0 && k2 <= 0x12) {
+        off = h->off;
+        n = h->n;
+        if (off <= size && (u64)(n * 8) + off <= (u64)size) {
+            node.ptr = h;
+            node.next = visited;
+            e = (Entry_82AC50E0 *)(base + off);
+            i = 0;
+            if (n != 0) {
+                do {
+                    hr = fn_82AC5088(base, e->a, size, 0xf0);
+                    if (hr >= 0) {
+                        off2 = e->b;
+                        if (size < off2)
+                            return 0x80004005;
+                        if ((u64)off2 + 0x10 > (u64)size)
+                            return 0x80004005;
+                        hr = fn_82AC50E0((Hdr_82AC50E0 *)(base + off2), base, size, &node);
+                        hr = (hr >> 31) & hr;
+                    }
+                    if (hr < 0)
+                        return hr;
+                    i++;
+                    e++;
+                } while (i < (int)n);
+            }
+            return 0;
+        }
+    }
+    }
+    return 0x80004005;
+}

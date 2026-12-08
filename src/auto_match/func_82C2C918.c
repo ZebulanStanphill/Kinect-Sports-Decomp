@@ -1,42 +1,26 @@
-void fn_82C2C918(int param_1,int param_2)
+typedef struct { char pad0[0x1bc]; int right; int left; int pad1; int shift; } P_82C2C918;
+typedef struct { char pad0[0x76]; short a76; short a78; short a7a; short a7c; short a7e; char pad1[0xc]; int v8c; } Q_82C2C918;
 
+void fn_82C2C918(P_82C2C918 *p, Q_82C2C918 *q)
 {
-  short sVar1;
-  
-  if (*(int *)(param_1 + 0x1bc) != 0) {
-    *(short *)(param_2 + 0x78) =
-         (short)((int)*(short *)(param_2 + 0x76) >>
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
-    *(int *)(param_2 + 0x8c) =
-         (int)*(short *)(param_2 + 0x76) >> ((int)(short)*(unsigned int *)(param_1 + 0x1c8));
-    *(short *)(param_2 + 0x7a) =
-         (short)((int)*(short *)(param_2 + 0x7a) >>
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
-    *(short *)(param_2 + 0x7c) =
-         (short)((int)*(short *)(param_2 + 0x7c) >>
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
-    *(short *)(param_2 + 0x7e) =
-         (short)((int)*(short *)(param_2 + 0x7e) >>
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
+  short s;
+  if (p->right != 0) {
+    q->a78 = q->a76 >> (short)p->shift;
+    q->v8c = q->a76 >> (short)p->shift;
+    q->a7a = q->a7a >> (short)p->shift;
+    q->a7c = q->a7c >> (short)p->shift;
+    q->a7e = q->a7e >> (short)p->shift;
     return;
   }
-  sVar1 = *(short *)(param_2 + 0x76);
-  if (*(int *)(param_1 + 0x1c0) != 0) {
-    *(short *)(param_2 + 0x78) = (short)((int)sVar1 << (*(unsigned int *)(param_1 + 0x1c8)));
-    *(int *)(param_2 + 0x8c) = (int)sVar1 << (*(unsigned int *)(param_1 + 0x1c8));
-    *(short *)(param_2 + 0x7a) =
-         (short)((int)*(short *)(param_2 + 0x7a) <<
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
-    *(short *)(param_2 + 0x7c) =
-         (short)((int)*(short *)(param_2 + 0x7c) <<
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
-    *(short *)(param_2 + 0x7e) =
-         (short)((int)*(short *)(param_2 + 0x7e) <<
-                ((int)(short)*(unsigned int *)(param_1 + 0x1c8) & 0x3fU));
+  s = q->a76;
+  if (p->left != 0) {
+    q->a78 = s << p->shift;
+    q->v8c = s << p->shift;
+    q->a7a = q->a7a << (short)p->shift;
+    q->a7c = q->a7c << (short)p->shift;
+    q->a7e = q->a7e << (short)p->shift;
     return;
   }
-  *(short *)(param_2 + 0x78) = sVar1;
-  *(int *)(param_2 + 0x8c) = (int)sVar1;
-  return;
+  q->a78 = s;
+  q->v8c = s;
 }
-

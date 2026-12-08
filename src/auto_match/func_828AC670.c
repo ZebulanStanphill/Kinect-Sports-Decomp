@@ -1,11 +1,17 @@
-void fn_828AC670(int param_1,__int64 param_2,__int64 param_3)
+typedef struct Reader_828AC670 {
+    int pad0;
+    unsigned char valid;    /* 0x4 */
+    int pos;                /* 0x8 */
+    int bit;                /* 0xc */
+    const char *data;       /* 0x10 */
+    int size;               /* 0x14 */
+} Reader_828AC670;
 
+void fn_828AC670(Reader_828AC670 *self, const char *data, int size)
 {
-  *(int *)(param_1 + 0x10) = (int)param_2;
-  *(int *)(param_1 + 0x14) = (int)param_3;
-  *(unsigned int *)(param_1 + 8) = 0;
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  *(char *)(param_1 + 4) = '\x01' - (param_2 + param_3 == 0);
-  return;
+    self->data = data;
+    self->size = size;
+    self->pos = 0;
+    self->bit = 0;
+    self->valid = data + size != 0;
 }
-

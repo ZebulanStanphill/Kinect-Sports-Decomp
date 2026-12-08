@@ -1,159 +1,157 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82637B30();
-extern int fn_8263CBB0();
-extern int fn_82640058();
-extern int fn_82677570();
-extern int fn_826776A0();
-extern int fn_826777B8();
-extern int fn_82677E98();
-extern int fn_82678428();
-extern int fn_8267A5F0();
+typedef unsigned __int64 U64;
 
+typedef struct Vertex_826788C0 {
+    float x;
+    float y;
+    float z;
+    float w;
+    float u;
+    float v;
+    unsigned int color;
+} Vertex_826788C0;
 
-void fn_826788C0(int param_1,int param_2,unsigned __int64 param_3,int param_4,int param_5,int *param_6,
-                  unsigned __int64 param_7)
+typedef struct Rect_826788C0 {
+    float x0;
+    float y0;
+    float x1;
+    float y1;
+    float u0;
+    float v0;
+    float u1;
+    float v1;
+    unsigned int color;
+} Rect_826788C0;
 
+typedef struct Counter_826788C0 {
+    int n;
+} Counter_826788C0;
+
+struct Obj_826788C0;
+
+typedef struct ObjVtbl_826788C0 {
+    void *slot00[8];
+    unsigned char (*IsReady)(struct Obj_826788C0 *self);      /* 0x20 */
+    void *slot24[6];
+    int (*GetKind)(struct Obj_826788C0 *self);                /* 0x3c */
+    void (*Apply)(struct Obj_826788C0 *self, int a, int b, int c, unsigned char d); /* 0x40 */
+} ObjVtbl_826788C0;
+
+typedef struct Obj_826788C0 {
+    ObjVtbl_826788C0 *vt;
+    int pad04[12];
+    int type;                                                 /* 0x34 */
+} Obj_826788C0;
+
+typedef struct Self_826788C0 {
+    char pad00[0x10];
+    unsigned char enabled;                                    /* 0x10 */
+    char pad11[0x1c - 0x11];
+    int state;                                                /* 0x1c */
+    char pad20[0xd8 - 0x20];
+    void *dev;                                                /* 0xd8 */
+    char padDC[0x134 - 0xdc];
+    char f134[0x178 - 0x134];                                 /* 0x134 */
+    Counter_826788C0 prims0;                                  /* 0x178 */
+    int pad17C;
+    Counter_826788C0 calls0;                                  /* 0x180 */
+    char pad184[0x1ac - 0x184];
+    Counter_826788C0 calls1;                                  /* 0x1ac */
+    int pad1B0;
+    Counter_826788C0 prims1;                                  /* 0x1b4 */
+    char pad1B8[0x1d0 - 0x1b8];
+    int mode;                                                 /* 0x1d0 */
+    char pad1D4[0x260 - 0x1d4];
+    Vertex_826788C0 verts[0x120];                             /* 0x260 */
+} Self_826788C0;
+
+extern void fn_82637B30(void *dev, int v);
+extern void fn_8263CBB0(void *dev, int idx, int b, U64 mask);
+extern void fn_82640058(void *dev, int prim, int count, void *data, int stride);
+extern void fn_82677570(Self_826788C0 *self, void *p, int n);
+extern void fn_826776A0(Self_826788C0 *self, int mode);
+extern void fn_826777B8(Self_826788C0 *self, int v);
+extern void fn_82677E98(Self_826788C0 *self, int kind);
+extern void fn_82678428(Self_826788C0 *self, int v);
+extern unsigned char fn_8267A5F0(Obj_826788C0 *obj);
+
+static __forceinline void SetVertex_826788C0(Vertex_826788C0 *v, float x, float y,
+                                             float u, float tv, unsigned int color)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  char cVar8;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar9;
-  unsigned int *puVar10;
-  unsigned int *puVar11;
-  
-  if ((((*(char *)(param_1 + 0x10) == '\0') || (param_2 == 0)) || (param_6 == (int *)0x0)) ||
-     ((cVar8 = (**(int (***)())(*param_6 + 0x20))(param_6), cVar8 == '\0' &&
-      (cVar8 = fn_8267A5F0(param_6), cVar8 == '\0')))) {
-    return;
-  }
-  fn_82677570(param_1,param_1 + 0x134,2);
-  fn_826776A0(param_1,*(unsigned int *)(param_1 + 0x1d0));
-  fn_826777B8(param_1,1);
-  if (*(int *)(param_1 + 0x1c) != 1) {
-    fn_82637B30(*(unsigned int *)(param_1 + 0xd8),1);
-    *(unsigned int *)(param_1 + 0x1c) = 1;
-  }
-  iVar6 = (**(int (***)())(*param_6 + 0x3c))(param_6);
-  if (iVar6 == 2) {
-    if ((*(int *)(param_1 + 0x1d0) == 3) || (*(int *)(param_1 + 0x1d0) == 6)) {
-      uVar9 = 10;
-    }
-    else {
-      uVar9 = 9;
-    }
-  }
-  else {
-    iVar6 = (**(int (***)())(*param_6 + 0x3c))(param_6);
-    if (iVar6 == 1) {
-      if ((*(int *)(param_1 + 0x1d0) == 3) || (*(int *)(param_1 + 0x1d0) == 6)) {
-        uVar9 = 8;
-      }
-      else {
-        uVar9 = 7;
-      }
-    }
-    else {
-      if ((param_6[0xd] == 0x4900102) || (bVar5 = false, param_6[0xd] == 0x4900002)) {
-        bVar5 = true;
-      }
-      if (bVar5) {
-        uVar9 = 4;
-      }
-      else if ((*(int *)(param_1 + 0x1d0) == 3) || (uVar9 = 5, *(int *)(param_1 + 0x1d0) == 6)) {
-        uVar9 = 6;
-      }
-    }
-  }
-  fn_82677E98(param_1,uVar9);
-  iVar6 = *param_6;
-  iVar7 = (**(int (***)())(iVar6 + 0x3c))(param_6);
-  (**(int (***)())(iVar6 + 0x40))(param_6,0,1,1,iVar7 == 0);
-  fn_82678428(param_1,param_7);
-  iVar6 = 0;
-  if (0 < param_5) {
-    do {
-      iVar7 = 0;
-      puVar10 = (unsigned int *)(param_1 + 0x25c);
-      puVar11 = (unsigned int *)((iVar6 + param_4) * 0x24 + param_2 + -0x1c);
-      do {
-        if (param_5 <= iVar6) break;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xc];
-        uVar2 = puVar11[0xb];
-        iVar7 = iVar7 + 6;
-        uVar3 = puVar11[8];
-        iVar6 = iVar6 + 1;
-        puVar10[1] = puVar11[7];
-        puVar10[2] = uVar3;
-        puVar10[5] = uVar2;
-        puVar10[6] = uVar1;
-        puVar10[7] = uVar4;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xc];
-        uVar2 = puVar11[0xd];
-        uVar3 = puVar11[8];
-        puVar10[8] = puVar11[9];
-        puVar10[9] = uVar3;
-        puVar10[0xc] = uVar2;
-        puVar10[0xd] = uVar1;
-        puVar10[0xe] = uVar4;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xe];
-        uVar2 = puVar11[0xb];
-        uVar3 = puVar11[10];
-        puVar10[0xf] = puVar11[7];
-        puVar10[0x10] = uVar3;
-        puVar10[0x13] = uVar2;
-        puVar10[0x14] = uVar1;
-        puVar10[0x15] = uVar4;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xe];
-        uVar2 = puVar11[0xb];
-        uVar3 = puVar11[10];
-        puVar10[0x16] = puVar11[7];
-        puVar10[0x17] = uVar3;
-        puVar10[0x1a] = uVar2;
-        puVar10[0x1b] = uVar1;
-        puVar10[0x1c] = uVar4;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xd];
-        uVar2 = puVar11[8];
-        uVar3 = puVar11[0xc];
-        puVar10[0x1d] = puVar11[9];
-        puVar10[0x1e] = uVar2;
-        puVar10[0x21] = uVar1;
-        puVar10[0x22] = uVar3;
-        puVar10[0x23] = uVar4;
-        uVar4 = puVar11[0xf];
-        uVar1 = puVar11[0xe];
-        uVar2 = puVar11[0xd];
-        uVar3 = puVar11[10];
-        puVar11 = puVar11 + 9;
-        puVar10[0x24] = *puVar11;
-        puVar10[0x25] = uVar3;
-        puVar10[0x28] = uVar2;
-        puVar10[0x29] = uVar1;
-        puVar10 = puVar10 + 0x2a;
-        *puVar10 = uVar4;
-      } while (iVar7 < 0x120);
-      if (iVar7 != 0) {
-        fn_82640058(*(unsigned int *)(param_1 + 0xd8),4,(__int64)(iVar7 / 3) * 3,
-                          param_1 + 0x260,0x1c);
-        *(int *)(param_1 + 0x180) = *(int *)(param_1 + 0x180) + 1;
-        *(int *)(param_1 + 0x1ac) = *(int *)(param_1 + 0x1ac) + 1;
-      }
-    } while (iVar6 < param_5);
-  }
-  *(int *)(param_1 + 0x178) = param_5 * 2 + *(int *)(param_1 + 0x178);
-  *(int *)(param_1 + 0x1b4) = param_5 * 2 + *(int *)(param_1 + 0x1b4);
-                    /* WARNING: Subroutine does not return */
-  fn_8263CBB0(*(unsigned int *)(param_1 + 0xd8),0,0,0x80000000);
+    v->x = x;
+    v->y = y;
+    v->u = u;
+    v->v = tv;
+    v->color = color;
 }
 
+void fn_826788C0(Self_826788C0 *self, Rect_826788C0 *rects, int unused, int start,
+                 int count, Obj_826788C0 *obj, int arg7)
+{
+    int kind;
+    unsigned char special;
+    int i;
+    int n;
+    int j;
+    Rect_826788C0 *r;
+
+    if (self->enabled == 0 || rects == 0 || obj == 0)
+        return;
+    if (obj->vt->IsReady(obj) == 0 && fn_8267A5F0(obj) == 0)
+        return;
+
+    fn_82677570(self, self->f134, 2);
+    fn_826776A0(self, self->mode);
+    fn_826777B8(self, 1);
+    if (self->state != 1) {
+        fn_82637B30(self->dev, 1);
+        self->state = 1;
+    }
+
+    if (obj->vt->GetKind(obj) == 2) {
+        if (self->mode == 3 || self->mode == 6)
+            kind = 10;
+        else
+            kind = 9;
+    } else if (obj->vt->GetKind(obj) == 1) {
+        if (self->mode == 3 || self->mode == 6)
+            kind = 8;
+        else
+            kind = 7;
+    } else {
+        special = (obj->type == 0x4900102 || obj->type == 0x4900002);
+        if (special)
+            kind = 4;
+        else if (self->mode == 3 || self->mode == 6)
+            kind = 6;
+        else
+            kind = 5;
+    }
+    fn_82677E98(self, kind);
+
+    obj->vt->Apply(obj, 0, 1, 1, obj->vt->GetKind(obj) == 0);
+    fn_82678428(self, arg7);
+
+    i = 0;
+    while (i < count) {
+        r = &rects[i + start];
+        for (n = 0; n < 0x120 && i < count; n += 6, i++) {
+            SetVertex_826788C0(&self->verts[n],     r->x0, r->y0, r->u0, r->v0, r->color);
+            SetVertex_826788C0(&self->verts[n + 1], r->x1, r->y0, r->u1, r->v0, r->color);
+            SetVertex_826788C0(&self->verts[n + 2], r->x0, r->y1, r->u0, r->v1, r->color);
+            SetVertex_826788C0(&self->verts[n + 3], r->x0, r->y1, r->u0, r->v1, r->color);
+            SetVertex_826788C0(&self->verts[n + 4], r->x1, r->y0, r->u1, r->v0, r->color);
+            SetVertex_826788C0(&self->verts[n + 5], r->x1, r->y1, r->u1, r->v1, r->color);
+            r++;
+        }
+        if (n != 0) {
+            fn_82640058(self->dev, 4, (n / 3) * 3, self->verts, 0x1c);
+            self->calls0.n++;
+            self->calls1.n++;
+        }
+    }
+    self->prims0.n = count * 2 + self->prims0.n;
+    self->prims1.n = count * 2 + self->prims1.n;
+
+    for (j = 0; j < 4; j++)
+        fn_8263CBB0(self->dev, j, 0, 0x8000000000000000ULL >> (unsigned)(j + 32));
+}

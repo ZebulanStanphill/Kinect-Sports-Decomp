@@ -1,63 +1,70 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __VMXGetReg(int n);
 
-extern int fn_825D4FE8();
-extern unsigned int lbl_821C9828[];
-extern float ltcg_pool_0_0f;
+typedef struct Obj_825D36C8 {
+    const void *vt;
+    char pad4[0x1c];
+    __vector4 v20;               /* 0x20 */
+    char pad30[0x10];
+    unsigned int flags40;        /* 0x40 */
+    char pad44[0xc];
+    __vector4 v50;               /* 0x50 */
+    char pad60[0x60];
+    unsigned int mode;           /* 0xc0 */
+    int c4;                      /* 0xc4 */
+    int c8;                      /* 0xc8 */
+    unsigned int color0;         /* 0xcc */
+    unsigned int color1;         /* 0xd0 */
+    float d4;                    /* 0xd4 */
+    float d8;                    /* 0xd8 */
+    float dc;                    /* 0xdc */
+    float e0;                    /* 0xe0 */
+    float e4;                    /* 0xe4 */
+    float e8;                    /* 0xe8 */
+    float ec;                    /* 0xec */
+    float f0;                    /* 0xf0 */
+    float f4;                    /* 0xf4 */
+    float f8;                    /* 0xf8 */
+    int fc;                      /* 0xfc */
+    unsigned int alpha;          /* 0x100 */
+    int f104;                    /* 0x104 */
+} Obj_825D36C8;
 
-unsigned int fn_825D36C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7)
+extern Obj_825D36C8 *fn_825D4FE8(Obj_825D36C8 *self, void *parent, int kind);
+extern const char lbl_821C9828[];
+
+Obj_825D36C8 *fn_825D36C8(Obj_825D36C8 *self, void *parent, unsigned int mode, const __vector4 *pos, int c4,
+                          int c8, float a, float b, float c, float d, float e, float f, float g,
+                          unsigned int color0, unsigned int color1)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v77;
+    __vector4 p;
+    fn_825D4FE8(self, parent, (mode & 1) ? 0x1c : 0xe);
 
-    r11 = (r5 & 0x1u);
-    r31 = r5;
-    r11 = (unsigned int)(0 - (int)r11);
-    r30 = r7;
-    r29 = r8;
-    r11 = (r11 & 0x0000000Eu);
-    r5 = r11 + (14);
-    r3 = (unsigned int)fn_825D4FE8(r5);
-    r10 = (unsigned int)&lbl_821C9828;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (252))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r4 = (unsigned int)&lbl_821C9828;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r7 = 32;
-    f13 = (double)(float)(f4 * f5);
-    *(unsigned int *)((r3)) = (unsigned int)(r4);
-    r5 = 80;
-    r10 = 0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = (r11 & 0xFFu);
-    r9 = (r31 & 0x00000002u);
-    v0 = *(const __vector4 *)(r6);
-    *(unsigned int *)(((char *)(r3) + (192))) = (unsigned int)(r31);
-    *(float *)(((char *)(r3) + (216))) = (float)(f1);
-    *(unsigned int *)(((char *)(r3) + (252))) = (unsigned int)(r10);
-    *(float *)(((char *)(r3) + (232))) = (float)(f2);
-    *(unsigned int *)(((char *)(r3) + (204))) = (unsigned int)(r28);
-    *(float *)(((char *)(r3) + (240))) = (float)(f2);
-    *(unsigned int *)(((char *)(r3) + (208))) = (unsigned int)(r8);
-    *(float *)(((char *)(r3) + (236))) = (float)(f3);
-    *(unsigned int *)(((char *)(r3) + (256))) = (unsigned int)(r11);
-    *(float *)(((char *)(r3) + (220))) = (float)(f4);
-    *(unsigned int *)(((char *)(r3) + (260))) = (unsigned int)(r10);
-    *(float *)(((char *)(r3) + (224))) = (float)(f13);
-    *(unsigned int *)(((char *)(r3) + (196))) = (unsigned int)(r30);
-    *(float *)(((char *)(r3) + (228))) = (float)(f0);
-    *(unsigned int *)(((char *)(r3) + (200))) = (unsigned int)(r29);
-    *(float *)(((char *)(r3) + (212))) = (float)(f6);
-    *(float *)(((char *)(r3) + (244))) = (float)(f7);
-    *(float *)(((char *)(r3) + (248))) = (float)(f0);
-    *(__vector4 *)(((const char *)(r3) + (32))) = v0;
-    *(__vector4 *)(((const char *)(r3) + (80))) = v77;
-    if (((r9) == (0))) goto L_825D3798;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
-    r11 = r11 | 0x7u;
-    *(unsigned int *)(((char *)(r3) + (64))) = (unsigned int)(r11);
-L_825D3798:
-    return r3;
+    self->vt = lbl_821C9828;
+    p = *pos;
+    self->mode = mode;
+    self->fc = 0;
+    self->color0 = (color0 << 24) | (color0 >> 8);
+    self->color1 = (color1 << 24) | (color1 >> 8);
+    self->alpha = color0 & 0xff;
+    self->f104 = 0;
+    self->c4 = c4;
+    self->c8 = c8;
+    self->d8 = a;
+    self->e8 = b;
+    self->f0 = b;
+    self->ec = c;
+    self->dc = d;
+    self->e0 = d * e;
+    self->e4 = 0.0f;
+    self->d4 = f;
+    self->f4 = g;
+    self->f8 = 0.0f;
+    self->v20 = p;
+    self->v50 = __VMXGetReg(77);
+    if ((mode & 2) != 0)
+        self->flags40 |= 7;
+    return self;
 }

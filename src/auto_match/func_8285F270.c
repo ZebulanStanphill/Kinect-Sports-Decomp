@@ -1,63 +1,53 @@
-extern unsigned int *auStack_3c;
-extern int fn_828176F0();
-extern int fn_82817A50();
-extern int fn_82859E40();
-extern int fn_8285A2A0();
-extern int fn_8285A580();
-extern unsigned int uStack_40;
+typedef struct Buffer_8285F270 {
+    int count;
+    int pad4;
+    void *data;
+} Buffer_8285F270;
 
+typedef struct Loader_8285F270 {
+    char pad0[0xb];
+    char version[0x15];
+    void *mainImage;
+    void *auxImage;
+    int frameCount;
+} Loader_8285F270;
 
-void fn_8285F270(int param_1,int *param_2,int *param_3)
+extern int strcmp(const char *a, const char *b);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void fn_8285A2A0(Loader_8285F270 *self, Buffer_8285F270 *src, Buffer_8285F270 *dst);
+extern void fn_82859E40(Loader_8285F270 *self, Buffer_8285F270 *buffer, int index);
+extern void fn_8285A580(Loader_8285F270 *self, Buffer_8285F270 *src, Buffer_8285F270 *dst);
+extern void fn_828176F0(void *image, const char *name, void **section);
+extern void fn_82817A50(void *section, void *(*copy)(void *, const void *, unsigned int),
+                        void *src, void *dst);
 
+void fn_8285F270(Loader_8285F270 *self, Buffer_8285F270 *src, Buffer_8285F270 *dst)
 {
-  char cVar1;
-  char cVar2;
-  char *pcVar3;
-  char *pcVar4;
-  __int64 lVar5;
-  unsigned int uStack_40;
-  unsigned int auStack_3c [15];
-  
-  pcVar4 = (char *)(param_1 + 0xb);
-  pcVar3 = "04.05.05.0032";
-  do {
-    cVar1 = *pcVar4;
-    cVar2 = *pcVar3;
-    if (cVar1 == '\0') break;
-    pcVar4 = pcVar4 + 1;
-    pcVar3 = pcVar3 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    fn_8285A2A0(param_1,param_2,param_3);
-    lVar5 = 0;
-    *param_3 = *param_2;
-    if (0 < *(int *)(param_1 + 0x28)) {
-      do {
-        fn_82859E40(param_1,param_2,lVar5);
-        fn_82859E40(param_1,param_3,lVar5);
-        fn_8285A580(param_1,param_2,param_3);
-        lVar5 = lVar5 + 1;
-      } while ((int)lVar5 < *(int *)(param_1 + 0x28));
+    const char *auxiliary = ".data";
+    const char *version = "04.05.05.0032";
+    const char *primary = ".data";
+    int i;
+    if (strcmp(self->version, version) == 0) {
+        fn_8285A2A0(self, src, dst);
+        dst->count = src->count;
+        for (i = 0; i < self->frameCount; i++) {
+            fn_82859E40(self, src, i);
+            fn_82859E40(self, dst, i);
+            fn_8285A580(self, src, dst);
+        }
+    } else {
+        void *section = 0;
+        fn_828176F0(self->mainImage, primary, &section);
+        fn_82817A50(section, memcpy, src, dst);
+        for (i = 0; i < src->count; i++) {
+            void *aux;
+            fn_82859E40(self, src, i);
+            fn_82859E40(self, dst, i);
+            aux = 0;
+            fn_828176F0(self->auxImage, auxiliary, &aux);
+            fn_82817A50(aux, memcpy, src->data, dst->data);
+        }
     }
-  }
-  else {
-    uStack_40 = 0;
-    fn_828176F0(*(unsigned int *)(param_1 + 0x20),0xffffffff8201f8f8,&uStack_40);
-    fn_82817A50(uStack_40,0xffffffff82f68cc0,param_2,param_3);
-    lVar5 = 0;
-    if (0 < *param_2) {
-      do {
-        fn_82859E40(param_1,param_2,lVar5);
-        fn_82859E40(param_1,param_3,lVar5);
-        auStack_3c[0] = 0;
-        fn_828176F0(*(unsigned int *)(param_1 + 0x24),0xffffffff8201f900,auStack_3c);
-        fn_82817A50(auStack_3c[0],0xffffffff82f68cc0,param_2[2],param_3[2]);
-        lVar5 = lVar5 + 1;
-      } while ((int)lVar5 < *param_2);
-    }
-  }
-  fn_82859E40(param_1,param_2,0);
-  fn_82859E40(param_1,param_3,0);
-  return;
+    fn_82859E40(self, src, 0);
+    fn_82859E40(self, dst, 0);
 }
-

@@ -1,66 +1,76 @@
-extern int fn_824858E0();
+#include <string.h>
 
+typedef struct Game_82485AC8 {
+    char pad0[0x34];
+    unsigned char mode[0x200]; /* 0x34 */
+    char title[0x1684];        /* 0x234 */
+    int quality;               /* 0x18b8 */
+    int pad18bc;
+    int type; /* 0x18c0 */
+    int pad18c4;
+    int sport; /* 0x18c8 */
+} Game_82485AC8;
 
-void fn_82485AC8(int param_1)
+extern int fn_824858E0(char *title);
 
+void fn_82485AC8(Game_82485AC8 *game)
 {
-  unsigned int uVar1;
-  int iVar2;
-  char *pcVar3;
-  char cVar4;
-  char cVar6;
-  unsigned int uVar5;
-  
-  pcVar3 = (char *)(param_1 + 0x34);
-  cVar4 = 'p';
-  cVar6 = *pcVar3;
-  if (cVar6 == 'p') {
-    iVar2 = (int)"partymode" - (int)pcVar3;
-    cVar6 = 'p';
-    do {
-      pcVar3 = pcVar3 + 1;
-      if (cVar6 == '\0') goto LAB_82485b30;
-      cVar4 = pcVar3[iVar2];
-      cVar6 = *pcVar3;
-    } while (cVar6 == cVar4);
-  }
-  if (cVar6 == cVar4) {
-LAB_82485b30:
-    iVar2 = 1;
-  }
-  else {
-    iVar2 = fn_824858E0((char *)(param_1 + 0x234));
-  }
-  *(int *)(param_1 + 0x18c0) = iVar2;
-  if (iVar2 == 0) {
-    pcVar3 = strstr((char *)(param_1 + 0x234),"athletics");
-    uVar5 = 2;
-    if (pcVar3 == (char *)0x0) {
-      uVar5 = 6;
-    }
-    *(unsigned int *)(param_1 + 0x18c8) = uVar5;
-  }
-  uVar1 = *(unsigned int *)(param_1 + 0x18c0);
-  if (uVar1 == 0) {
-LAB_82485bb4:
-    uVar5 = 2;
-  }
-  else {
-    if ((uVar1 != 1) && (2 < uVar1)) {
-      if (uVar1 < 6) {
-        uVar5 = 1;
-        goto LAB_82485bb8;
-      }
-      if (uVar1 == 6) goto LAB_82485bb4;
-      if (7 < uVar1) {
-        uVar5 = 3;
-        goto LAB_82485bb8;
-      }
-    }
-    uVar5 = 0;
-  }
-LAB_82485bb8:
-  *(unsigned int *)(param_1 + 0x18b8) = uVar5;
-  return;
-}
+    char *title = game->title;
+    const unsigned char *q = game->mode;
+    unsigned char c;
+    unsigned char b;
+    int type;
+    int quality;
 
+    c = *q;
+    b = 'p';
+    if (c == 'p') {
+        int d = (int)"partymode" - (int)q;
+        do {
+            q++;
+            if (c == 0)
+                goto party;
+            b = q[d];
+            c = *q;
+        } while (c == b);
+    }
+    if (c - b == 0) {
+party:
+        type = 1;
+    } else {
+        type = fn_824858E0(title);
+    }
+    game->type = type;
+    if (type == 0) {
+        if (strstr(title, "athletics") != 0)
+            game->sport = 2;
+        else
+            game->sport = 6;
+    }
+    switch (game->type) {
+    case 0:
+        quality = 2;
+        break;
+    case 1:
+        quality = 0;
+        break;
+    case 2:
+        quality = 0;
+        break;
+    case 3:
+    case 4:
+    case 5:
+        quality = 1;
+        break;
+    case 6:
+        quality = 2;
+        break;
+    case 7:
+        quality = 0;
+        break;
+    default:
+        quality = 3;
+        break;
+    }
+    game->quality = quality;
+}

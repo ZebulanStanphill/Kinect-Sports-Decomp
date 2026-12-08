@@ -1,24 +1,24 @@
-extern int fn_82B40718();
-extern int fn_82B41870();
-extern int fn_82F6E018();
+extern int fn_82F6E018(double);
+extern float fn_82B40718(void);
+extern unsigned int fn_82B41870(unsigned int, int, void *, int, void *, void *, void *, void *, void *);
+extern unsigned char lbl_820D8098[];
+extern unsigned char lbl_83223CF0[];
 
-
-double fn_82B41C30(double param_1)
-
+float fn_82B41C30(double value)
 {
-  int iVar1;
-  float fVar2;
-  double dVar3;
-  
-  iVar1 = fn_82F6E018();
-  if ((iVar1 < 1) || (((2 < iVar1 && (iVar1 != 4)) && (iVar1 != 0x200)))) {
-    fVar2 = (float)fn_82B41870((float)param_1,5,0xffffffff83223d70,0x17,0xffffffff820d8098,
-                                 0xffffffff820d8198,0xffffffff820d8298,0xffffffff820d8398);
-    dVar3 = (double)fVar2;
-  }
-  else {
-    dVar3 = (double)fn_82B40718();
-  }
-  return dVar3;
-}
+    int classification;
 
+    union {
+        float value;
+        unsigned int bits;
+    } converted;
+
+    classification = fn_82F6E018(value);
+    if (classification > 0 && (classification <= 2 || classification == 4 || classification == 0x200)) {
+        return fn_82B40718();
+    }
+    converted.value = (float)value;
+    converted.bits = fn_82B41870(converted.bits, 5, lbl_83223CF0 + 0x80, 23, lbl_820D8098, lbl_820D8098 + 0x100,
+                                 lbl_820D8098 + 0x200, lbl_820D8098 + 0x300, 0);
+    return converted.value;
+}

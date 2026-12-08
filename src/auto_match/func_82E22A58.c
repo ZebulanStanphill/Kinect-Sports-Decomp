@@ -1,17 +1,16 @@
-unsigned __int64 fn_82E22A58(int param_1)
+typedef struct Random_82E22A58 {
+    unsigned int initialSeed;
+    unsigned int seed; /* 0x04 */
+} Random_82E22A58;
 
+unsigned char fn_82E22A58(Random_82E22A58 *self)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = *(unsigned int *)(param_1 + 4);
-  uVar2 = ((unsigned __int64)uVar1 + (__int64)(int)(uVar1 / 0x1f31d) * -0x1f31d) * 0x41a7 +
-          ((unsigned __int64)uVar1 / 0x1f31d) * -0xb14;
-  if ((__int64)uVar2 < 1) {
-    uVar2 = uVar2 - 0x80000001;
-  }
-  *(int *)(param_1 + 4) = (int)uVar2;
-  uVar2 = uVar2 & 0xffffffff;
-  return (uVar2 >> 0x18 ^ uVar2 >> 0x10 ^ uVar2 >> 8 ^ uVar2) & 0xff;
+    unsigned int seed = self->seed;
+    int next = 16807 * (seed % 127773) - 2836 * (seed / 127773);
+    if (next <= 0) {
+        next += 2147483647;
+    }
+    self->seed = next;
+    seed = self->seed;
+    return (unsigned char)((seed >> 24) ^ (seed >> 16) ^ (seed >> 8) ^ seed);
 }
-

@@ -1,82 +1,85 @@
-#define true 1
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82A43F70();
-extern int fn_82F6E8D4();
-extern unsigned int register0x0000000c;
-extern unsigned int stack0x00000000;
+typedef struct Device_82A440C8 Device_82A440C8;
+typedef struct DeviceVt_82A440C8 {
+    void *f0[0x48 / 4];
+    long (*Commit)(Device_82A440C8 *self, unsigned int key);    /* 0x48 */
+} DeviceVt_82A440C8;
+struct Device_82A440C8 {
+    DeviceVt_82A440C8 *vt;
+};
 
+typedef struct Context_82A440C8 {
+    char pad0[0xb0];
+    Device_82A440C8 *device;    /* 0xb0 */
+    char padb4[0x210 - 0xb4];
+    float gain;                 /* 0x210 */
+} Context_82A440C8;
 
-unsigned __int64 fn_82A440C8(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4)
+typedef struct Item_82A440C8 {
+    int f0;
+    int f4;
+    void *target;               /* 0x08 */
+} Item_82A440C8;
 
+typedef struct Node_82A440C8 {
+    Item_82A440C8 *item;
+    struct Node_82A440C8 *next;
+} Node_82A440C8;
+
+typedef struct Obj_82A440C8 {
+    char pad0[0x20];
+    Node_82A440C8 *items;       /* 0x20 */
+    char pad24[0x30 - 0x24];
+    Context_82A440C8 *context;  /* 0x30 */
+    unsigned int *count;        /* 0x34 */
+    unsigned int flags;         /* 0x38 */
+    unsigned int defaultCount;  /* 0x3c */
+    char pad40[0x48 - 0x40];
+    float scale;                /* 0x48 */
+} Obj_82A440C8;
+
+extern void *_alloca(unsigned int size);
+extern int fn_82A43F70(void *target, unsigned int count, const float *values, unsigned int key);
+
+static __forceinline unsigned int Count_82A440C8(Obj_82A440C8 *p)
 {
-  float fVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  int *piVar11;
-  
-  puVar2 = (unsigned int *)(ZEXT48(&stack0x00000000) - 0xa0);
-  *puVar2 = register0x0000000c;
-  uVar8 = param_4;
-  if ((param_4 & 0xffffffff) == 0) {
-    uVar8 = 0x1337f001;
-  }
-  if (*(unsigned int **)(param_1 + 0x34) == (unsigned int *)0x0) {
-    uVar3 = *(unsigned int *)(param_1 + 0x3c);
-  }
-  else {
-    uVar3 = **(unsigned int **)(param_1 + 0x34);
-  }
-  uVar7 = ((unsigned __int64)uVar3 & 0x3fffffff) * -4 & 0xfffffff0;
-  fn_82F6E8D4();
-  lVar10 = (ZEXT48(&stack0x00000000) - 0xa0) + uVar7;
-  *(unsigned int *)lVar10 = *puVar2;
-  lVar10 = lVar10 + 0x50;
-  if (lVar10 == 0) {
-    uVar9 = 0xffffffff8007000e;
-  }
-  else {
-    uVar9 = 0;
-    uVar3 = 0;
-    lVar5 = lVar10;
-    while( true ) {
-      if (*(unsigned int **)(param_1 + 0x34) == (unsigned int *)0x0) {
-        uVar4 = *(unsigned int *)(param_1 + 0x3c);
-      }
-      else {
-        uVar4 = **(unsigned int **)(param_1 + 0x34);
-      }
-      if (uVar4 <= uVar3) break;
-      fVar1 = *(float *)(param_1 + 0x48);
-      if ((*(unsigned int *)(param_1 + 0x38) & 0x10) != 0) {
-        fVar1 = *(float *)(*(int *)(param_1 + 0x30) + 0x210) * fVar1;
-      }
-      uVar3 = uVar3 + 1;
-      *(float *)lVar5 = *(float *)((param_3 - (int)lVar10) + (int)(float *)lVar5) * fVar1;
-      lVar5 = lVar5 + 4;
-    }
-    piVar11 = *(int **)(param_1 + 0x20);
-    while (piVar11 != (int *)0x0) {
-      if (piVar11 == (int *)0x0) {
-        iVar6 = 0;
-      }
-      else {
-        iVar6 = *piVar11;
-        piVar11 = (int *)piVar11[1];
-      }
-      fn_82A43F70(*(unsigned int *)(iVar6 + 8),param_2,lVar10,uVar8);
-    }
-    if ((param_4 & 0xffffffff) == 0) {
-      piVar11 = *(int **)(*(int *)(param_1 + 0x30) + 0xb0);
-      uVar9 = (**(int (***)())(*piVar11 + 0x48))(piVar11,uVar8);
-    }
-  }
-  return uVar9;
+    return p->count != 0 ? *p->count : p->defaultCount;
 }
 
+static __forceinline Item_82A440C8 *Next_82A440C8(Node_82A440C8 **pos)
+{
+    Node_82A440C8 *node = *pos;
+    Item_82A440C8 *item;
+    if (node != 0) {
+        *pos = node->next;
+        item = node->item;
+    } else {
+        item = 0;
+    }
+    return item;
+}
+
+long fn_82A440C8(Obj_82A440C8 *p, unsigned int count, const float *src, unsigned int key)
+{
+    unsigned int k = key == 0 ? 0x1337f001 : key;
+    float *values = (float *)_alloca(Count_82A440C8(p) * 4);
+    long hr = values != 0 ? 0 : (long)0x8007000E;
+
+    if (hr >= 0) {
+        unsigned int i;
+        Node_82A440C8 *node;
+        for (i = 0; i < Count_82A440C8(p); i++) {
+            float s = p->scale;
+            if (p->flags & 0x10)
+                s = p->context->gain * s;
+            values[i] = src[i] * s;
+        }
+        node = p->items;
+        while (node != 0) {
+            Item_82A440C8 *item = Next_82A440C8(&node);
+            fn_82A43F70(item->target, count, values, k);
+        }
+        if (key == 0)
+            hr = p->context->device->vt->Commit(p->context->device, k);
+    }
+    return hr;
+}

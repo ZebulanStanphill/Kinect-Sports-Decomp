@@ -1,155 +1,237 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Values_82344720 {
+    float *first;
+    float *last;
+    float *end;
+} Values_82344720;
 
-extern void fn_8223C478();
-extern void fn_8224EA58();
-extern void fn_8233E620();
-extern int fn_8233EB88();
-extern void fn_8265CA20();
-extern unsigned char fn_8288B760();
-extern void fn_828E9D28();
-extern int fn_828E9DB8();
+typedef struct Data_82344720 {
+    char pad00[0x4c];
+    Values_82344720 values; /* 0x4c */
+} Data_82344720;
+
+typedef struct Tuning_82344720 {
+    char pad00[0x14];
+    float range[2]; /* 0x14 */
+    char pad1c[0x24 - 0x1c];
+    float rangeAlt[2]; /* 0x24 */
+} Tuning_82344720;
+
+typedef struct Settings_82344720 {
+    unsigned int level;         /* 0x00 */
+    Tuning_82344720 *tuning[4]; /* 0x04 */
+} Settings_82344720;
+
+typedef struct Config_82344720 {
+    char pad00[0x1c];
+    int count; /* 0x1c */
+} Config_82344720;
+
+typedef struct Player_82344720 {
+    char pad00[0x48];
+    Config_82344720 *config; /* 0x48 */
+} Player_82344720;
+
+typedef struct Roster_82344720 {
+    char pad000[0x1c4];
+    Player_82344720 **players; /* 0x1c4 */
+    char pad1c8[0x1d4 - 0x1c8];
+    int current; /* 0x1d4 */
+    char pad1d8[0x208 - 0x1d8];
+    Settings_82344720 *settings; /* 0x208 */
+} Roster_82344720;
+
+typedef struct Link_82344720 {
+    char pad00[0x40];
+    Roster_82344720 *roster; /* 0x40 */
+} Link_82344720;
+
+typedef struct Team_82344720 {
+    char pad00[0x1c];
+    Link_82344720 link; /* 0x1c */
+} Team_82344720;
+
+typedef struct Side_82344720 {
+    char pad000[0x174];
+    Team_82344720 *team; /* 0x174 */
+} Side_82344720;
+
+typedef struct Match_82344720 {
+    char pad00[0xc];
+    Side_82344720 *side; /* 0x0c */
+    char pad10[0x24 - 0x10];
+    int alternate; /* 0x24 */
+} Match_82344720;
+
+typedef struct Session_82344720 Session_82344720;
+
+typedef struct Guid_82344720 {
+    unsigned char bytes[16];
+} Guid_82344720;
+
+typedef struct PeerVtbl_82344720 {
+    char pad00[0x40];
+    void (*getId)(void *self, Guid_82344720 *id); /* 0x40 */
+} PeerVtbl_82344720;
+
+typedef struct Peer_82344720 {
+    PeerVtbl_82344720 *vt;
+} Peer_82344720;
+
+typedef struct NetworkVtbl_82344720 {
+    char pad00[0x8];
+    char *(*getLocal)(void *self); /* 0x08 */
+} NetworkVtbl_82344720;
+
+typedef struct Network_82344720 {
+    NetworkVtbl_82344720 *vt;
+} Network_82344720;
+
+typedef struct Game_82344720 {
+    char pad000[0x168];
+    Network_82344720 *network; /* 0x168 */
+    int online;                /* 0x16c */
+    char pad170[0x1a0 - 0x170];
+    Match_82344720 *match; /* 0x1a0 */
+} Game_82344720;
+
+typedef struct Owner_82344720 {
+    Game_82344720 *game;
+} Owner_82344720;
+
+typedef struct Self_82344720 {
+    char pad00[0xc];
+    Owner_82344720 *owner; /* 0x0c */
+    char pad10[0x14 - 0x10];
+    Data_82344720 *data; /* 0x14 */
+} Self_82344720;
+
+typedef struct Writer_82344720 {
+    int header[4];
+    unsigned char *buffer; /* 0x10 */
+    int size;              /* 0x14 */
+    void *heap;            /* 0x18 */
+    int position;          /* 0x1c */
+    int bits;              /* 0x20 */
+} Writer_82344720;
+
 extern unsigned int lbl_83265A28;
 
-/* WARNING: Inlined function: __savegprlr_25 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+extern float **fn_8233EB88(float **ret, Values_82344720 *v, float *first, float *last);
+extern void fn_8233E620(Values_82344720 *v, const float *x);
+extern unsigned char fn_8288B760(Network_82344720 *network);
+extern void fn_828E9D28(Writer_82344720 *w, unsigned char *buffer, int size);
+extern void fn_8223C478(Writer_82344720 *w, int bits, int flags);
+extern void fn_828E9DB8(Writer_82344720 *w, unsigned int value, int bits);
+extern void fn_8224EA58(Peer_82344720 *peer, Guid_82344720 *id);
+extern void fn_8265CA20(void *p);
 
-void fn_82344720(int param_1)
-
+static __forceinline float Random01(void)
 {
-  int iVar1;
-  uint *puVar2;
-  uint uVar3;
-  byte bVar5;
-  int iVar4;
-  ulonglong uVar6;
-  uint uVar7;
-  int iVar8;
-  float *pfVar9;
-  uint uVar10;
-  int *piVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  float afStack_b0 [4];
-  undefined1 auStack_a0 [16];
-  undefined1 auStack_90 [16];
-  undefined1 *puStack_80;
-  undefined4 uStack_7c;
-  int iStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  
-  iVar1 = *(int *)(param_1 + 0x14);
-  fn_8233EB88(afStack_b0,iVar1 + 0x4c,*(undefined4 *)(iVar1 + 0x4c),*(undefined4 *)(iVar1 + 0x50));
-  iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x1a0);
-  iVar4 = *(int *)(*(int *)(iVar1 + 0xc) + 0x174);
-  if (*(int *)(*(int *)(iVar4 + 0x5c) + 0x1d4) == -1) {
-    iVar8 = 0;
-  }
-  else {
-    iVar8 = *(int *)(*(int *)(*(int *)(iVar4 + 0x5c) + 0x1d4) * 4 +
-                    *(int *)(*(int *)(iVar4 + 0x5c) + 0x1c4));
-  }
-  uVar7 = 0;
-  puVar2 = *(uint **)(*(int *)(iVar4 + 0x5c) + 0x208);
-  uVar6 = (ulonglong)*(uint *)(*(int *)(iVar8 + 0x48) + 0x1c);
-  uVar10 = *puVar2;
-  if (uVar10 == 0) {
-    uVar7 = puVar2[1];
-  }
-  else if (uVar10 == 1) {
-    uVar7 = puVar2[2];
-  }
-  else if (uVar10 < 3) {
-    uVar7 = puVar2[3];
-  }
-  else if (uVar10 == 3) {
-    uVar7 = puVar2[4];
-  }
-  pfVar9 = (float *)(uVar7 + 0x24);
-  if (*(int *)(iVar1 + 0x24) == 0) {
-    pfVar9 = (float *)(uVar7 + 0x14);
-  }
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  afStack_b0[0] = (float)(lbl_83265A28 & 0x7fffff | 0x3f800000);
-  dVar16 = 1.0;
-  dVar13 = (double)((pfVar9[1] - *pfVar9) * (afStack_b0[0] - 1.0) + *pfVar9);
-  if (uVar6 != 0) {
-    dVar14 = 0.5;
-    dVar15 = 100.0;
-    do {
-      uVar10 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      lbl_83265A28 = uVar10 * 0x19660d + 0x3c6ef35f;
-      dVar12 = (double)(float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar16);
-      if (dVar13 <= (double)(float)((double)(float)((double)(float)(uVar10 & 0x7fffff | 0x3f800000)
-                                                   - dVar16) * dVar15)) {
-        dVar12 = dVar12 * dVar14 + 0.30000001192092896;
-      }
-      else {
-        dVar12 = dVar12 * 0.30000001192092896;
-      }
-      afStack_b0[0] = (float)dVar12;
-      fn_8233E620((void *)(*(int *)(param_1 + 0x14) + 0x4c),afStack_b0);
-      uVar6 = uVar6 - 1;
-    } while (uVar6 != 0);
-  }
-  iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x168);
-  if (iVar1 == 0) {
-    uVar10 = *(uint *)(**(int **)(param_1 + 0xc) + 0x16c);
-  }
-  else {
-    bVar5 = fn_8288B760(iVar1);
-    uVar10 = (uint)bVar5;
-  }
-  if ((uVar10 != 0) &&
-     (piVar11 = *(int **)(**(int **)(param_1 + 0xc) + 0x168), piVar11 != (int *)0x0)) {
-    iVar1 = *(int *)(param_1 + 0x14);
-    iVar4 = (**(code **)(*piVar11 + 8))();
-    piVar11 = (int *)(iVar4 + 0x534);
-    (**(code **)(*piVar11 + 0x40))(piVar11,auStack_a0);
-    puStack_80 = auStack_a0;
-    iStack_78 = 0;
-    uStack_74 = 0;
-    uStack_70 = 0;
-    uStack_7c = 0x10;
-    fn_828E9D28(auStack_90,(uint)auStack_a0,0x10);
-    uVar10 = 0;
-    uVar7 = 0;
-    do {
-      iVar4 = *(int *)(iVar1 + 0x4c);
-      if ((uint)(*(int *)(iVar1 + 0x50) - iVar4 >> 2) <= uVar10) break;
-      uVar3 = *(uint *)(uVar7 + iVar4);
-      fn_8223C478(auStack_90,0x20);
-      fn_828E9DB8(auStack_90,uVar3,0x20);
-      uVar7 = uVar7 + 4;
-      uVar10 = uVar10 + 1;
-    } while (uVar7 < 0x10);
-    fn_8224EA58(piVar11,auStack_a0);
-    if (iStack_78 != 0) {
-      fn_8265CA20(iStack_78);
+    union {
+        unsigned int bits;
+        float value;
+    } r;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    r.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return r.value - 1.0f;
+}
+
+static __forceinline Player_82344720 *CurrentPlayer(Link_82344720 *link)
+{
+    Roster_82344720 *roster = link->roster;
+
+    return roster->players[roster->current];
+}
+
+void fn_82344720(Self_82344720 *self)
+{
+    float *erased;
+    Match_82344720 *match;
+    Team_82344720 *team;
+    Link_82344720 *link;
+    Player_82344720 *player;
+    Settings_82344720 *settings;
+    Tuning_82344720 *tuning;
+    float *range;
+    float threshold;
+    float span;
+    unsigned int count;
+    int online;
+    Network_82344720 *network;
+    float value;
+
+    fn_8233EB88(&erased, &self->data->values, self->data->values.first, self->data->values.last);
+    match = self->owner->game->match;
+    team = match->side->team;
+    link = &team->link;
+    if (team->link.roster->current == -1) {
+        player = 0;
+    } else {
+        player = link->roster->players[link->roster->current];
     }
-  }
-  return;
+    count = player->config->count;
+    settings = team->link.roster->settings;
+    tuning = 0;
+    switch (settings->level) {
+    case 0:
+        tuning = settings->tuning[0];
+        break;
+    case 1:
+        tuning = settings->tuning[1];
+        break;
+    case 2:
+        tuning = settings->tuning[2];
+        break;
+    case 3:
+        tuning = settings->tuning[3];
+        break;
+    }
+    range = match->alternate != 0 ? tuning->rangeAlt : tuning->range;
+    span = range[1] - range[0];
+    threshold = span * Random01() + range[0];
+    for (; count != 0; count--) {
+        float roll = Random01() * 100.0f;
+        float scale = Random01();
+
+        if (roll < threshold) {
+            value = scale * 0.3f;
+        } else {
+            value = scale * 0.5f + 0.3f;
+        }
+        fn_8233E620(&self->data->values, &value);
+    }
+    network = self->owner->game->network;
+    if (network != 0) {
+        online = fn_8288B760(network);
+    } else {
+        online = self->owner->game->online;
+    }
+    if (online != 0 && self->owner->game->network != 0) {
+        Values_82344720 *values = &self->data->values;
+        Peer_82344720 *peer;
+        Guid_82344720 id;
+        Writer_82344720 writer;
+        unsigned int i;
+
+        peer =
+            (Peer_82344720 *)(self->owner->game->network->vt->getLocal(self->owner->game->network) + 0x534);
+        peer->vt->getId(peer, &id);
+        writer.heap = 0;
+        writer.position = 0;
+        writer.bits = 0;
+        writer.buffer = id.bytes;
+        writer.size = 16;
+        fn_828E9D28(&writer, id.bytes, 16);
+        for (i = 0; i < 4 && i < (unsigned int)(values->last - values->first); i++) {
+            unsigned int bits = *(unsigned int *)&values->first[i];
+
+            fn_8223C478(&writer, 32, 0);
+            fn_828E9DB8(&writer, bits, 32);
+        }
+        fn_8224EA58(peer, &id);
+        if (writer.heap != 0) {
+            fn_8265CA20(writer.heap);
+        }
+    }
 }

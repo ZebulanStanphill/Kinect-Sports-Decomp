@@ -1,61 +1,79 @@
-extern unsigned int *auStack_30;
-extern int fn_823970D0();
-extern int fn_8239DBB0();
-extern int fn_823B3FE0();
-extern int memmove();
+typedef struct Item_823A5F00 {
+    char pad0[0x1e4];
+    int handle;
+} Item_823A5F00;
 
+typedef struct Vec_823A5F00 {
+    Item_823A5F00 **first;
+    Item_823A5F00 **last;
+    Item_823A5F00 **end;
+} Vec_823A5F00;
 
-void fn_823A5F00(int param_1)
+typedef struct Owner_823A5F00 {
+    char pad0[0x1a4];
+    int set1a4[4];
+    Vec_823A5F00 v1;
+    int pad1c0;
+    Vec_823A5F00 v2;
+} Owner_823A5F00;
 
+typedef struct Self_823A5F00 {
+    int pad0;
+    int pad4;
+    Owner_823A5F00 *owner;
+} Self_823A5F00;
+
+extern int fn_823970D0(Owner_823A5F00 *o, Item_823A5F00 *item);
+extern int fn_8239DBB0(int *set, Item_823A5F00 **it);
+extern int fn_823B3FE0(int h, int *out);
+extern void *memmove(void *dst, const void *src, unsigned int n);
+
+void fn_823A5F00(Self_823A5F00 *self)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  int *piVar4;
-  unsigned int *puVar5;
-  unsigned int auStack_30;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  piVar4 = *(int **)(iVar1 + 0x1b4);
-  if (piVar4 != *(int **)(iVar1 + 0x1b8)) {
-    piVar2 = piVar4 + 1;
-    do {
-      iVar1 = fn_823970D0(iVar1,*piVar4);
-      if (iVar1 == 0) {
-        piVar4 = piVar4 + 1;
-        piVar2 = piVar2 + 1;
-      }
-      else {
-        if (*(int *)(*piVar4 + 0x1e4) != 0) {
-          auStack_30 = 0;
-          fn_823B3FE0(*(int *)(*piVar4 + 0x1e4),&auStack_30);
-        }
-        fn_8239DBB0((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x1a4,piVar4);
-        iVar1 = *(int *)(param_1 + 8);
-        memmove(piVar4,piVar2,(*(int *)(iVar1 + 0x1b8) - (int)piVar2 >> 2) << 2);
-        *(int *)(iVar1 + 0x1b8) = *(int *)(iVar1 + 0x1b8) + -4;
-      }
-      iVar1 = *(int *)(param_1 + 8);
-    } while (piVar4 != *(int **)(iVar1 + 0x1b8));
-  }
-  puVar5 = *(unsigned int **)(iVar1 + 0x1c4);
-  if (puVar5 != *(unsigned int **)(iVar1 + 0x1c8)) {
-    puVar3 = puVar5 + 1;
-    do {
-      iVar1 = fn_823970D0(iVar1,*puVar5);
-      if (iVar1 == 0) {
-        puVar5 = puVar5 + 1;
-        puVar3 = puVar3 + 1;
-      }
-      else {
-        fn_8239DBB0((unsigned __int64)*(unsigned int *)(param_1 + 8) + 0x1a4,puVar5);
-        iVar1 = *(int *)(param_1 + 8);
-        memmove(puVar5,puVar3,(*(int *)(iVar1 + 0x1c8) - (int)puVar3 >> 2) << 2);
-        *(int *)(iVar1 + 0x1c8) = *(int *)(iVar1 + 0x1c8) + -4;
-      }
-      iVar1 = *(int *)(param_1 + 8);
-    } while (puVar5 != *(unsigned int **)(iVar1 + 0x1c8));
-  }
-  return;
-}
+    Owner_823A5F00 *o;
+    Item_823A5F00 **it;
+    Item_823A5F00 **next;
+    Vec_823A5F00 *v;
+    int h;
+    int tmp;
 
+    o = self->owner;
+    it = o->v1.first;
+    if (it != o->v1.last) {
+        next = it + 1;
+        do {
+            if (fn_823970D0(o, *it) != 0) {
+                h = (*it)->handle;
+                if (h != 0) {
+                    tmp = 0;
+                    fn_823B3FE0(h, &tmp);
+                }
+                fn_8239DBB0(self->owner->set1a4, it);
+                v = &self->owner->v1;
+                memmove(it, next, (v->last - next) * sizeof(Item_823A5F00 *));
+                v->last--;
+            } else {
+                it++;
+                next++;
+            }
+            o = self->owner;
+        } while (it != o->v1.last);
+    }
+
+    it = o->v2.first;
+    if (it != o->v2.last) {
+        next = it + 1;
+        do {
+            if (fn_823970D0(o, *it) != 0) {
+                fn_8239DBB0(self->owner->set1a4, it);
+                v = &self->owner->v2;
+                memmove(it, next, (v->last - next) * sizeof(Item_823A5F00 *));
+                v->last--;
+            } else {
+                it++;
+                next++;
+            }
+            o = self->owner;
+        } while (it != o->v2.last);
+    }
+}

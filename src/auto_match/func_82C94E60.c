@@ -1,57 +1,37 @@
-typedef unsigned char bool;
-#define true 1
-
-
-unsigned __int64
-fn_82C94E60(int param_1,unsigned int *param_2,int param_3,int param_4,int param_5,int *param_6,
-             unsigned int *param_7,int *param_8)
-
+typedef struct Ctx { char pad[0x88]; unsigned f88; char pad2[0x780-0x8c]; int f780, f784, f788, f78c; } Ctx;
+int fn_82C94E60(Ctx *c, unsigned *flags, int base, int doB, int doA, int *outV, unsigned *outEq, int *outP)
 {
-  short sVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  
-  bVar4 = true;
-  uVar5 = 0;
-  iVar10 = 0;
-  iVar9 = 0;
-  if (param_5 != 0) {
-    iVar9 = *(int *)(param_1 + 0x78c);
-    iVar10 = param_3 + (*(unsigned int *)(param_1 + 0x88) & 0x7ffffff) * -0x20;
+  int ok = 1;
+  int result = 0;
+  unsigned sel = 0;
+  int v = 0;
+  unsigned cand = 0;
+  if (doA != 0) {
+    v = c->f78c;
+    cand = base - c->f88 * 0x20;
+    sel = cand;
   }
-  iVar8 = iVar10;
-  if (param_4 != 0) {
-    iVar9 = *(int *)(param_1 + 0x788);
-    iVar8 = param_3 + -0x20;
-    if (iVar8 == 0) goto LAB_82c94f38;
-    if ((iVar10 != 0) &&
-       (sVar1 = *(short *)((*(int *)(param_1 + 0x784) + -0x10) * 2 + iVar10),
-       uVar7 = (int)sVar1 - (int)*(short *)(*(int *)(param_1 + 0x780) * 2 + iVar8),
-       uVar6 = (int)sVar1 - (int)*(short *)(*(int *)(param_1 + 0x784) * 2 + iVar10),
-       uVar2 = (int)uVar7 >> 0x1f, uVar3 = (int)uVar6 >> 0x1f,
-       (int)((uVar7 ^ uVar2) - uVar2) < (int)((uVar6 ^ uVar3) - uVar3))) {
-      iVar9 = *(int *)(param_1 + 0x78c);
-      iVar8 = iVar10;
+  if (doB != 0) {
+    v = c->f788;
+    sel = base - 0x20;
+    if (sel == 0) goto done;
+    if (cand != 0) {
+      short a = ((short *)cand)[c->f784 - 0x10];
+      int d1 = a - ((short *)sel)[c->f780];
+      int d2 = a - ((short *)cand)[c->f784];
+      int a1 = d1 < 0 ? -d1 : d1;
+      int a2 = d2 < 0 ? -d2 : d2;
+      if (a1 < a2) { v = c->f78c; sel = cand; }
     }
   }
-  if (iVar8 != 0) {
-    uVar5 = 1;
-    bVar4 = (*param_2 & 0x18) != 0;
+  if (sel != 0) {
+    result = 1;
+    ok = (*flags & 0x18) ? ok : 0;
   }
-LAB_82c94f38:
-  *param_8 = iVar8;
-  if (!bVar4) {
-    iVar9 = -1;
-  }
-  *param_7 = (unsigned int)_CountLeadingZeros(*(int *)(param_1 + 0x78c) - iVar9) >> 5;
-  *param_6 = iVar9;
-  return uVar5;
+done:
+  *outP = sel;
+  if (ok == 0) v = -1;
+  *outEq = (v == c->f78c);
+  *outV = v;
+  return result;
 }
-

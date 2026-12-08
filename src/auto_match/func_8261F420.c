@@ -1,66 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255A1C8();
-extern int fn_8261EAE8();
-extern int fn_8261EFD0();
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_8261F420(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, __vector4 v1)
+typedef struct Self_8261F420 {
+    char pad0[0x6c];
+    float radius;   /* 0x6c */
+} Self_8261F420;
+
+__vector4 fn_8255A1C8(__vector4 v, float x, float y, float z);
+void fn_8261EAE8(Self_8261F420 *self, __vector4 *target, float radius, __vector4 position, int a,
+                 __vector4 *result, int b, int c);
+void fn_8261EFD0(Self_8261F420 *self);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r29, r30, r31;
-    double f0, f31;
-    __vector4 v0, v8, v9, v10, v11, v12, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    f31 = f1;
-    r31 = r3;
-    f1 = f3;
-    v127 = v1;
-    r29 = r7;
-    r30 = r8;
-    f3 = f31;
-    r3 = (unsigned int)fn_8255A1C8();
-    r11 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v1;
-    if (((r29) != (0))) goto L_8261F4E4;
-    v1 = v127;
-    r9 = 0;
-    r8 = 0;
-    f1 = (double)(*(const float *)(((char *)(r31) + (108))));
-    r7 = ((unsigned int)stack) + (112);
-    r6 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r3 = (unsigned int)fn_8261EAE8(r3, r4);
-    if (((r30) == (0))) goto L_8261F4F8;
-    r11 = ((unsigned int)stack) + (112);
-    v0 = __vspltisw(0x1);
-    v11 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (112);
-    v10 = __vcfsx(v0, 0x1);
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vsubfp(v127, v0);
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r10) = v12;
-    f0 = (double)(*(const float *)((stack + (112))));
-    *(float *)((r30)) = (float)(f0);
-    goto L_8261F4F8;
-L_8261F4E4:
-    if (((r30) == (0))) goto L_8261F4F0;
-    *(float *)((r30)) = (float)(f31);
-L_8261F4F0:
-    r3 = r31;
-    r3 = (unsigned int)fn_8261EFD0(r3, r4);
-L_8261F4F8:
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    d = __vmsum3fp(v, v);
+    rsq = __vrsqrtefp(d);
+    mask = __vcmpeqfp(d, zero);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_8261F420(Self_8261F420 *self, float x, float y, float z, __vector4 position, int skip,
+                 float *distance)
+{
+    __vector4 target, result;
+
+    target = fn_8255A1C8(position, z, y, x);
+    if (skip == 0) {
+        fn_8261EAE8(self, &target, self->radius, position, 0, &result, 0, 0);
+        if (distance != 0) {
+            __vector4 length = Length3(__vsubfp(position, result));
+            *distance = length.vector4_f32[0];
+        }
+    } else {
+        if (distance != 0) {
+            *distance = x;
+        }
+        fn_8261EFD0(self);
+    }
 }

@@ -1,203 +1,303 @@
-extern int fn_82AB15D0();
-extern int fn_82B7BD28();
-extern int fn_82BAFE48();
-extern int fn_82BBFDB0();
-extern int fn_82BBFDD0();
-extern int fn_82BC0A30();
-extern int fn_82BC0A80();
-extern int fn_82BC2958();
-extern int fn_82BC3138();
-extern int fn_82BC3428();
-extern int fn_82BC3B08();
-extern int fn_82BC55C8();
-extern unsigned int iStack_a8;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
-extern unsigned int lbl_820DEB14;
+typedef struct Inst Inst;
+typedef struct Register Register;
+typedef struct Block Block;
+typedef struct Heap Heap;
+typedef struct RegisterFile RegisterFile;
 
+typedef struct InstVtbl {
+    void *slots[6];
+    unsigned char (*IsFetch)(Inst *self);
+    unsigned char (*IsMergeable)(Inst *self);
+} InstVtbl;
 
-void fn_82BA66C0(int param_1)
+struct Inst {
+    InstVtbl *vtbl;
+    char pad04[4];
+    Inst *next;
+    char pad0c[8];
+    int count;
+    char pad18[4];
+    Register *dest;
+    char pad20[0x34];
+    int sourceType;
+    char pad58[0x28];
+    unsigned int destSwizzle;
+    unsigned int sourceSwizzle;
+    char pad88[0x28];
+    unsigned char grouped;
+    char padb1[3];
+    Inst *extract;
+    int extractLength;
+    char padbc[0x28];
+    unsigned int flags;
+    char pade8[0x2d8];
+};
 
+struct Block {
+    char pad00[8];
+    Block *next;
+    char pad0c[0x10];
+    Inst *insts;
+};
+
+typedef struct Context {
+    char pad00[0x5ac];
+    Heap *instHeap;
+    Heap *groupHeap;
+} Context;
+
+typedef struct Compiler {
+    char pad00[0xc];
+    Context *ctx;
+    char pad10[0x78];
+    Block *blocks;
+    char pad8c[0x20];
+    RegisterFile *regs;
+} Compiler;
+
+typedef struct FetchGroup FetchGroup;
+typedef struct FetchMap FetchMap;
+
+struct FetchMap {
+    FetchGroup *group;
+    Inst *inst;
+    int first;
+    int length;
+    FetchMap *next;
+};
+
+struct FetchGroup {
+    unsigned int stream;
+    int sourceType;
+    unsigned int sourceSwizzle;
+    Inst *firstFetch;
+    int count;
+    int first;
+    int end;
+    Inst *fetch;
+    Inst *extract;
+    int base;
+    int length;
+    FetchGroup *next;
+};
+
+typedef struct MapAllocation {
+    Heap *heap;
+    FetchMap map;
+} MapAllocation;
+
+typedef struct GroupAllocation {
+    Heap *heap;
+    FetchGroup group;
+} GroupAllocation;
+
+typedef struct InstAllocation {
+    Heap *heap;
+    Inst inst;
+} InstAllocation;
+
+extern const unsigned int lbl_820DEB14;
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern void *fn_82B7BD28(Heap *heap, unsigned int size);
+extern Register *fn_82BAFE48(RegisterFile *regs, int kind, int index);
+extern void fn_82BBFDB0(Inst *inst, Inst *after);
+extern void fn_82BBFDD0(Inst *inst);
+extern void fn_82BC0A30(Register *reg, Inst *inst);
+extern void fn_82BC0A80(Register *reg, int operand, Inst *inst);
+extern void fn_82BC2958(Inst *inst, int operand, Register *reg);
+extern void fn_82BC3138(Inst *inst, unsigned int *stream, int *first, int *length);
+extern void fn_82BC3428(Inst *inst, Register *value);
+extern Inst *fn_82BC3B08(Inst *inst, int op, Context *ctx);
+extern void fn_82BC55C8(Block *block, Inst *after, Inst *inst);
+
+void fn_82BA66C0(Compiler *self)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  char cVar10;
-  unsigned int *puVar8;
-  unsigned __int64 uVar7;
-  int iVar9;
-  int *piVar11;
-  int iVar12;
-  int *piVar13;
-  int *piVar14;
-  int iStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  char *pcStack_a4;
-  
-  iVar1 = *(int *)(param_1 + 0x88);
-  if (*(int *)(iVar1 + 8) != 0) {
-    pcStack_a4 = "vfetch_map_list";
-    do {
-      piVar2 = *(int **)(iVar1 + 0x1c);
-      piVar14 = (int *)0x0;
-      piVar11 = (int *)0x0;
-      if (piVar2[2] != 0) {
-        do {
-          piVar13 = piVar11;
-          if ((piVar2[0x39] & 1U) != 0) {
-            iVar9 = piVar2[0x15];
-            cVar10 = (**(int (***)())(*piVar2 + 0x18))(piVar2);
-            if (((cVar10 != '\0') &&
-                (cVar10 = (**(int (***)())(*piVar2 + 0x1c))(piVar2), cVar10 != '\0')) &&
-               ((iVar9 == 0x1e || (((iVar9 == 0xc || (iVar9 == 0xd)) || (iVar9 == 0xe)))))) {
-              uVar3 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0);
-              puVar8 = (unsigned int *)fn_82B7BD28(uVar3,0x18);
-              piVar13 = puVar8 + 1;
-              *puVar8 = uVar3;
-              puVar8[5] = piVar11;
-              puVar8[2] = piVar2;
-              *(unsigned char *)(piVar2 + 0x2c) = 1;
-              iVar4 = piVar2[0x21];
-              fn_82BC3138(piVar2,&iStack_a8,&iStack_b0,&iStack_ac);
-              puVar8[3] = iStack_b0;
-              puVar8[4] = iStack_ac;
-              if (8 < iStack_ac) {
-                fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820def20,0xffffffff820deb50,0xce8);
-              }
-              piVar11 = piVar14;
-              if (piVar14 == (int *)0x0) {
-LAB_82ba6858:
-                uVar3 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0);
-                puVar8 = (unsigned int *)fn_82B7BD28(uVar3,0x34);
-                *puVar8 = uVar3;
-                piVar11 = puVar8 + 1;
-                puVar8[1] = iStack_a8;
-                puVar8[2] = iVar9;
-                puVar8[3] = iVar4;
-                puVar8[6] = iStack_b0;
-                puVar8[0xc] = piVar14;
-                puVar8[4] = piVar2;
-                puVar8[5] = 1;
-                puVar8[7] = iStack_b0 + iStack_ac;
-                piVar14 = piVar11;
-              }
-              else {
-                do {
-                  if (((*piVar11 == iStack_a8) && (piVar11[1] == iVar9)) && (piVar11[2] == iVar4))
-                  break;
-                  piVar11 = (int *)piVar11[0xb];
-                } while (piVar11 != (int *)0x0);
-                if (piVar11 == (int *)0x0) goto LAB_82ba6858;
-                if (iStack_b0 < piVar11[5]) {
-                  piVar11[3] = (int)piVar2;
-                  piVar11[5] = iStack_b0;
-                }
-                if (piVar11[6] < iStack_b0 + iStack_ac) {
-                  piVar11[6] = iStack_b0 + iStack_ac;
-                }
-                piVar11[4] = piVar11[4] + 1;
-              }
-              *piVar13 = (int)piVar11;
-            }
-          }
-          piVar2 = (int *)piVar2[2];
-          piVar11 = piVar13;
-        } while (piVar2[2] != 0);
-        while (piVar14 != (int *)0x0) {
-          if (piVar13 == (int *)0x0) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,pcStack_a4,0xffffffff820deb50,0xd14);
-          }
-          uVar7 = fn_82BAFE48(*(unsigned int *)(param_1 + 0xac),0x1f,3);
-          piVar2 = piVar14;
-          piVar14 = (int *)0x0;
-          while (piVar11 = piVar2, piVar11 != (int *)0x0) {
-            piVar2 = (int *)piVar11[0xb];
-            piVar11[0xb] = 0;
-            if (piVar11[4] < 1) {
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820def30,0xffffffff820deb50,0xd1f);
-            }
-            iVar9 = piVar11[3];
-            piVar11[7] = iVar9;
-            uVar3 = *(unsigned int *)(iVar9 + 0x1c);
-            uVar5 = *(unsigned int *)(iVar9 + 0x80);
-            fn_82BC2958(iVar9,0,uVar7);
-            *(unsigned int *)(piVar11[7] + 0x80) = lbl_820DEB14;
-            fn_82BC0A30(uVar7,piVar11[7]);
-            uVar6 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5ac);
-            puVar8 = (unsigned int *)fn_82B7BD28(uVar6,0x3c4);
-            *puVar8 = uVar6;
-            if (puVar8 + 1 == (unsigned int *)0x0) {
-              iVar9 = 0;
-            }
-            else {
-              iVar9 = fn_82BC3B08(puVar8 + 1,0x80,*(unsigned int *)(param_1 + 0xc));
-            }
-            fn_82BC2958(iVar9,0,uVar3);
-            *(unsigned int *)(iVar9 + 0x80) = uVar5;
-            fn_82BC2958(iVar9,1,uVar7);
-            fn_82BC0A30(uVar3,iVar9);
-            fn_82BC0A80(uVar7,1,iVar9);
-            fn_82BC55C8(iVar1,piVar11[7],iVar9);
-            *(int *)(piVar11[7] + 0xb4) = iVar9;
-            piVar11[8] = iVar9;
-            piVar11[10] = 0;
-            piVar11[9] = piVar11[5];
-            *(unsigned int *)(piVar11[7] + 0xb8) = 0;
-            if (8 < piVar11[6] - piVar11[5]) {
-              piVar11[0xb] = (int)piVar14;
-              piVar11[3] = 0;
-              piVar11[4] = 0;
-              piVar11[5] = piVar11[6] + 1;
-              piVar11[6] = 0;
-              piVar14 = piVar11;
-            }
-          }
-          piVar2 = piVar13;
-          piVar13 = (int *)0x0;
-          while (piVar11 = piVar2, piVar11 != (int *)0x0) {
-            iVar9 = *piVar11;
-            piVar2 = (int *)piVar11[4];
-            piVar11[4] = 0;
-            iVar4 = *(int *)(iVar9 + 0x1c);
-            iVar12 = (piVar11[2] - *(int *)(iVar9 + 0x24)) + piVar11[3];
-            if (piVar11[1] == iVar4) {
-              if (*(int *)(iVar9 + 0x28) < iVar12) {
-                *(int *)(iVar9 + 0x28) = iVar12;
-                *(int *)(iVar4 + 0xb8) = iVar12;
-              }
-            }
-            else if (iVar12 < 9) {
-              if (*(int *)(iVar9 + 0x28) < iVar12) {
-                *(int *)(iVar9 + 0x28) = iVar12;
-                *(int *)(iVar4 + 0xb8) = iVar12;
-              }
-              fn_82BBFDD0(piVar11[1]);
-              fn_82BBFDB0(piVar11[1],*(unsigned int *)(iVar9 + 0x20));
-              fn_82BC3428(piVar11[1],uVar7);
-              fn_82BC0A80(uVar7,*(unsigned int *)(piVar11[1] + 0x14),piVar11[1]);
-            }
-            else {
-              if (piVar11[2] < *(int *)(iVar9 + 0x14)) {
-                *(int *)(iVar9 + 0xc) = piVar11[1];
-                *(int *)(iVar9 + 0x14) = piVar11[2];
-              }
-              if (*(int *)(iVar9 + 0x18) < piVar11[2] + piVar11[3]) {
-                *(int *)(iVar9 + 0x18) = piVar11[2] + piVar11[3];
-              }
-              *(int *)(iVar9 + 0x10) = *(int *)(iVar9 + 0x10) + 1;
-              piVar11[4] = (int)piVar13;
-              piVar13 = piVar11;
-            }
-          }
-        }
-      }
-      iVar1 = *(int *)(iVar1 + 8);
-    } while (*(int *)(iVar1 + 8) != 0);
-  }
-  return;
-}
+    Block *block = self->blocks;
+    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode"
+                       "\\compiler\\ir\\cfg.cpp";
+    const char *format = "Assertion failed: %s (%s:%u)";
+    const char *mapCheck = "vfetch_map_list";
+    int first;
+    int length;
+    unsigned int stream;
 
+    for (; (int)block->next != 0; block = block->next) {
+        Inst *inst;
+        FetchGroup *groups = 0;
+        FetchMap *maps = 0;
+
+        for (inst = block->insts; (int)inst->next != 0; inst = inst->next) {
+            if (inst->flags & 1) {
+                int type = inst->sourceType;
+
+                if (inst->vtbl->IsFetch(inst) && inst->vtbl->IsMergeable(inst) &&
+                    (type == 0x1e || type == 0xc || type == 0xd || type == 0xe)) {
+                    Heap *heap = self->ctx->groupHeap;
+                    MapAllocation *allocation = fn_82B7BD28(heap, sizeof(*allocation));
+                    FetchMap *map = &allocation->map;
+                    FetchGroup *group;
+                    unsigned int swizzle;
+
+                    allocation->heap = heap;
+                    map->next = maps;
+                    maps = map;
+                    map->inst = inst;
+                    inst->grouped = 1;
+                    swizzle = inst->sourceSwizzle;
+                    fn_82BC3138(inst, &stream, &first, &length);
+                    map->first = first;
+                    map->length = length;
+                    if (length > 8) {
+                        fn_82AB15D0(0, format, "num_dwords <= 8", file, 0xce8);
+                    }
+                    for (group = groups; group != 0; group = group->next) {
+                        if (group->stream == stream && group->sourceType == type &&
+                            group->sourceSwizzle == swizzle) {
+                            break;
+                        }
+                    }
+                    if (group == 0) {
+                        GroupAllocation *newGroup;
+
+                        heap = self->ctx->groupHeap;
+                        newGroup = fn_82B7BD28(heap, sizeof(*newGroup));
+                        newGroup->heap = heap;
+                        group = &newGroup->group;
+                        group->sourceSwizzle = swizzle;
+                        group->sourceType = type;
+                        group->stream = stream;
+                        group->first = first;
+                        {
+                            int end = first + length;
+                            group->next = groups;
+                            group->firstFetch = inst;
+                            group->count = 1;
+                            group->end = end;
+                        }
+                        groups = group;
+                    } else {
+                        if (first < group->first) {
+                            group->firstFetch = inst;
+                            group->first = first;
+                        }
+                        if (first + length > group->end) {
+                            group->end = first + length;
+                        }
+                        group->count++;
+                    }
+                    map->group = group;
+                }
+            }
+        }
+
+        while (groups != 0) {
+            FetchGroup *remainingGroups;
+            Register *temp;
+
+            if (maps == 0) {
+                fn_82AB15D0(0, format, mapCheck, file, 0xd14);
+            }
+            remainingGroups = 0;
+            temp = fn_82BAFE48(self->regs, 0x1f, 3);
+
+            while (groups != 0) {
+                FetchGroup *group = groups;
+                Register *dest;
+                unsigned int swizzle;
+                InstAllocation *allocation;
+                Inst *extract;
+                Heap *heap;
+
+                groups = group->next;
+                group->next = 0;
+                if (group->count <= 0) {
+                    fn_82AB15D0(0, format, "vf_grp->num_members > 0", file, 0xd1f);
+                }
+                inst = group->firstFetch;
+                group->fetch = inst;
+                dest = inst->dest;
+                swizzle = inst->destSwizzle;
+                fn_82BC2958(inst, 0, temp);
+                group->fetch->destSwizzle = lbl_820DEB14;
+                fn_82BC0A30(temp, group->fetch);
+
+                heap = self->ctx->instHeap;
+                allocation = fn_82B7BD28(heap, sizeof(*allocation));
+                allocation->heap = heap;
+                if (&allocation->inst != 0) {
+                    extract = fn_82BC3B08(&allocation->inst, 0x80, self->ctx);
+                } else {
+                    extract = 0;
+                }
+                fn_82BC2958(extract, 0, dest);
+                extract->destSwizzle = swizzle;
+                fn_82BC2958(extract, 1, temp);
+                fn_82BC0A30(dest, extract);
+                fn_82BC0A80(temp, 1, extract);
+                fn_82BC55C8(block, group->fetch, extract);
+                group->fetch->extract = extract;
+                group->extract = extract;
+                group->length = 0;
+                group->base = group->first;
+                group->fetch->extractLength = 0;
+                {
+                    int firstWord = group->first;
+                    int lastWord = group->end;
+                    if (8 < lastWord - firstWord) {
+                        group->next = remainingGroups;
+                        group->firstFetch = 0;
+                        group->count = 0;
+                        group->first = lastWord + 1;
+                        group->end = 0;
+                        remainingGroups = group;
+                    }
+                }
+            }
+
+            {
+                FetchMap *remainingMaps = 0;
+                while (maps != 0) {
+                    FetchMap *map = maps;
+                    FetchGroup *group = map->group;
+                    Inst *fetch;
+                    int length;
+
+                    maps = map->next;
+                    map->next = 0;
+                    fetch = group->fetch;
+                    length = (map->first - group->base) + map->length;
+                    if (map->inst != fetch) {
+                        if (length <= 8) {
+                            if (group->length < length) {
+                                group->length = length;
+                                fetch->extractLength = length;
+                            }
+                            fn_82BBFDD0(map->inst);
+                            fn_82BBFDB0(map->inst, group->extract);
+                            fn_82BC3428(map->inst, temp);
+                            fn_82BC0A80(temp, map->inst->count, map->inst);
+                        } else {
+                            if (map->first < group->first) {
+                                group->firstFetch = map->inst;
+                                group->first = map->first;
+                            }
+                            if (map->first + map->length > group->end) {
+                                group->end = map->first + map->length;
+                            }
+                            group->count++;
+                            map->next = remainingMaps;
+                            remainingMaps = map;
+                        }
+                    } else {
+                        if (group->length < length) {
+                            group->length = length;
+                            fetch->extractLength = length;
+                        }
+                    }
+                }
+                groups = remainingGroups;
+                maps = remainingMaps;
+            }
+        }
+    }
+}

@@ -1,78 +1,107 @@
-#include "xdk/vectorintrinsics.h"
+// Moves a body's offset by a rotation (fn_8255AE78 by -body->angle), places the offset at scale along the
+// normalised direction from the other body of the pair, lets fn_82321D30 adjust a point one more scale
+// further out, applies it to this body and the remaining correction to the offset and the other body.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82321D30();
-extern void fn_82455E58(unsigned int, unsigned int, __vector4);
-extern __vector4 fn_8255AE78(__vector4, double);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_82455A30(unsigned int r3, unsigned int r4)
+typedef struct Body_82455A30 {
+    char pad0[0x2c];
+    int id;                  /* 0x2c */
+    char pad30[0x50];
+    __vector4 position;      /* 0x80 */
+    char pad90[0x520];
+    int limiter;             /* 0x5b0 */
+    char pad5b4[0x17c];
+    __vector4 anchor;        /* 0x730 */
+    float angle;             /* 0x740 */
+} Body_82455A30;
+
+typedef struct Pair_82455A30 Pair_82455A30;
+typedef struct PairVtbl_82455A30 {
+    void *slot0;
+    void *slot1;
+    void *slot2;
+    Body_82455A30 *(*GetOther)(Pair_82455A30 *self, Body_82455A30 *body);
+} PairVtbl_82455A30;
+struct Pair_82455A30 {
+    const PairVtbl_82455A30 *vt;
+};
+
+typedef struct Separator_82455A30 {
+    char pad0[0x10];
+    __vector4 offset;        /* 0x10 */
+    float scale;             /* 0x20 */
+    Pair_82455A30 *pair;     /* 0x24 */
+} Separator_82455A30;
+
+void fn_82455E58(Separator_82455A30 *self, int id, __vector4 v);
+__vector4 fn_8255AE78(__vector4 v, float angle);
+void fn_82321D30(__vector4 *out, int limiter, Body_82455A30 *body, __vector4 v);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r5, r11, r27, r28, r29, r30, r31;
-    double f0, f1;
-    __vector4 v0, v1, v5, v6, v7, v8, v9, v10, v11, v12, v13, v126, v127;
-    unsigned int ctr;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r27 = r4;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = 128;
-    f0 = (double)(*(const float *)(((char *)(r27) + (1856))));
-    r30 = r31 + (16);
-    f1 = (-f0);
-    r28 = r3;
-    v0 = *(const __vector4 *)(((const char *)(r27) + (128)));
-    v127 = *(const __vector4 *)(r30);
-    v1 = __vsubfp(v0, v127);
-    v1 = fn_8255AE78(v1, f1);
-    v0 = __vaddfp(v127, v1);
-    r29 = r28 + (1840);
-    v13 = __vspltisw(0x1);
-    r11 = r31 + (32);
-    v12 = __vspltisw(0x0);
-    r5 = r27;
-    r3 = ((unsigned int)stack) + (80);
-    v9 = *(const __vector4 *)(r29);
-    v10 = __vcfsx(v13, 0x1);
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v11 = __lvlx((const void *)(r11), (int)(0));
-    v7 = __vspltw(v13, 0x0);
-    v6 = __vspltw(v11, 0x0);
-    v5 = __vsubfp(v0, v9);
-    v8 = __vmsum3fp(v5, v5);
-    v0 = __vrsqrtefp(v8);
-    v11 = v8;
-    v13 = __vmulfp(v8, v10);
-    v8 = __vcmpeqfp(v8, v12);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v5, v0);
-    v13 = __vsel(v0, v11, v8);
-    v0 = __vmaddfp(v13, v7, v9);
-    v13 = __vmaddfp(v13, v6, v0);
-    *(__vector4 *)(r30) = v0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (1456))));
-    v126 = v13;
-    v1 = v126;
-    r3 = (unsigned int)fn_82321D30(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v127 = *(const __vector4 *)(r11);
-    r3 = r31;
-    v1 = v127;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (44))));
-    fn_82455E58(r3, r4, v1);
-    v0 = __vsubfp(v127, v126);
-    v13 = *(const __vector4 *)(r30);
-    r3 = r31;
-    v12 = *(const __vector4 *)(r29);
-    v13 = __vaddfp(v13, v0);
-    v1 = __vaddfp(v12, v0);
-    *(__vector4 *)(r30) = v13;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (44))));
-    fn_82455E58(r3, r4, v1);
-    return v1;
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Limit(Body_82455A30 *body, __vector4 v)
+{
+    __vector4 r;
+    fn_82321D30(&r, body->limiter, body, v);
+    return r;
+}
+
+void fn_82455A30(Separator_82455A30 *self, Body_82455A30 *body)
+{
+    Body_82455A30 *other = self->pair->vt->GetOther(self->pair, body);
+    __vector4 offset, pos, dir, far, out, limited, delta;
+
+    offset = self->offset;
+    pos = __vaddfp(offset, fn_8255AE78(__vsubfp(body->position, offset), -body->angle));
+    dir = Normalize3(__vsubfp(pos, other->anchor));
+    self->offset = __vmaddfp(dir, Replicate(self->scale), other->anchor);
+    far = __vmaddfp(dir, Replicate(self->scale), self->offset);
+    limited = Limit(body, far);
+    fn_82455E58(self, body->id, limited);
+    delta = __vsubfp(limited, far);
+    {
+        __vector4 o = self->offset;
+        __vector4 a = other->anchor;
+        self->offset = __vaddfp(o, delta);
+        fn_82455E58(self, other->id, __vaddfp(a, delta));
+    }
 }

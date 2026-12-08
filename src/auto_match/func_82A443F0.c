@@ -1,25 +1,38 @@
-extern int fn_82A476E0();
-extern int fn_82A47B28();
+typedef struct Node_82A443F0 {
+  unsigned int key;
+  struct Node_82A443F0 *next;
+} Node_82A443F0;
 
+typedef struct {
+  char pad0[0x18];
+  Node_82A443F0 *head;
+} List_82A443F0;
 
-void fn_82A443F0(int param_1)
+typedef struct {
+  char pad0[0x94];
+  List_82A443F0 list;
+  char pad[0xbc - 0x94 - sizeof(List_82A443F0)];
+  char queue[4];
+} Obj_82A443F0;
 
+extern int fn_82A476E0(void *q, unsigned int *out);
+extern void fn_82A47B28(List_82A443F0 *l, Node_82A443F0 *n);
+
+static __forceinline Node_82A443F0 *Find(List_82A443F0 *l, unsigned int key)
 {
-  int *piVar1;
-  int iVar2;
-  int aiStack_20 [2];
-  
-  aiStack_20[0] = 0;
-  iVar2 = fn_82A476E0(param_1 + 0xbc,aiStack_20);
-  if (iVar2 != 0) {
-    do {
-      for (piVar1 = *(int **)(param_1 + 0xac); (piVar1 != (int *)0x0 && (*piVar1 != aiStack_20[0]));
-          piVar1 = (int *)piVar1[1]) {
-      }
-      fn_82A47B28(param_1 + 0x94,piVar1);
-      iVar2 = fn_82A476E0(param_1 + 0xbc,aiStack_20);
-    } while (iVar2 != 0);
+  Node_82A443F0 *n = l->head;
+  while (n != 0) {
+    if (n->key == key)
+      return n;
+    n = n->next;
   }
-  return;
+  return 0;
 }
-
+void fn_82A443F0(Obj_82A443F0 *o)
+{
+  unsigned int key = 0;
+  while (fn_82A476E0(o->queue, &key) != 0) {
+    List_82A443F0 *l = &o->list;
+    fn_82A47B28(l, Find(l, key));
+  }
+}

@@ -1,36 +1,42 @@
-#include "xdk/vectorintrinsics.h"
+// Moves a vector towards a target: when its x is at most 0.01 it is set to the target, else
+// v = target + (v - target) * (rate / divisor) (XMVectorReciprocal of the divisor).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82F5C220(unsigned int r3, __vector4 v1, __vector4 v2, __vector4 v3)
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vupkd3d(__vector4 v, int type);
+__vector4 __vrefp(__vector4 v);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+
+static __forceinline __vector4 Reciprocal(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 reciprocal, scale, refine, refine2, mask;
 
-    r11 = ((unsigned int)stack) + (-16);
-    v13 = *(const __vector4 *)(r3);
-    v12 = v3;
-    *(__vector4 *)(r11) = v13;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    if (((f13) > (f0))) goto L_82F5C24C;
-    *(__vector4 *)(r3) = v1;
-    return;
-L_82F5C24C:
-    v11 = __vspltisw(0x0);
-    v0 = __vrefp(v12);
-    v8 = __vsubfp(v13, v1);
-    v13 = __vupkd3d(v11, 0x4);
-    v9 = __vspltw(v13, 0x3);
-    v7 = __vnmsubfp(v12, v0, v9);
-    v13 = v0;
-    v0 = __vmaddfp(v0, v7, v0);
-    v9 = __vnmsubfp(v12, v0, v9);
-    v10 = __vcmpeqfp(v0, v0);
-    v0 = __vmaddfp(v0, v9, v0);
-    v12 = __vsel(v13, v0, v10);
-    v0 = __vmulfp(v2, v12);
-    v0 = __vmaddfp(v0, v8, v1);
-    *(__vector4 *)(r3) = v0;
-    return;
+    reciprocal = __vrefp(v);
+    scale = __vupkd3d(__vspltisw(0), 1);
+    scale = __vspltw(scale, 3);
+    refine = __vnmsubfp(v, reciprocal, scale);
+    refine = __vmaddfp(reciprocal, refine, reciprocal);
+    mask = __vcmpeqfp(refine, refine);
+    refine2 = __vnmsubfp(v, refine, scale);
+    refine2 = __vmaddfp(refine, refine2, refine);
+    return __vsel(reciprocal, refine2, mask);
+}
+
+void fn_82F5C220(__vector4 *v, __vector4 target, __vector4 rate, __vector4 divisor)
+{
+    __vector4 cur = *v;
+
+    if (cur.vector4_f32[0] <= 0.01f) {
+        *v = target;
+    } else {
+        *v = __vmaddfp(__vmulfp(rate, Reciprocal(divisor)), __vsubfp(cur, target), target);
+    }
 }

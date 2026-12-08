@@ -1,185 +1,104 @@
-#include "xdk/vectorintrinsics.h"
+#include <string.h>
 
-extern int fn_8260BA88();
-extern unsigned int lbl_82192730[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8326B4BC[];
-extern float ltcg_pool_0_0f;
+typedef struct Stick_8260B7C0 {
+    float x; /* 0x0 */
+    float y; /* 0x4 */
+} Stick_8260B7C0;
 
-void fn_8260B7C0(unsigned int r3, unsigned int r4)
+typedef struct PadState_8260B7C0 {
+    unsigned int pressed;      /* 0x00 */
+    unsigned int released;     /* 0x04 */
+    unsigned int held;         /* 0x08 */
+    unsigned int buttons;      /* 0x0c */
+    Stick_8260B7C0 sticks[2]; /* 0x10 */
+    float triggers[2];         /* 0x20 */
+} PadState_8260B7C0;
+
+typedef struct PadHistory_8260B7C0 {
+    int current;                  /* 0x00 */
+    PadState_8260B7C0 states[1]; /* 0x04 */
+} PadHistory_8260B7C0;
+
+typedef struct Pad_8260B7C0 {
+    char pad00[0x34];
+    PadHistory_8260B7C0 history; /* 0x34 */
+} Pad_8260B7C0;
+
+typedef struct PadSet_8260B7C0 {
+    unsigned int connected; /* 0x00 */
+    int pad04[2];
+    Pad_8260B7C0 *pads[4]; /* 0x0c */
+    int pad1c;
+} PadSet_8260B7C0;
+
+extern PadSet_8260B7C0 lbl_8326B4BC;
+extern const unsigned int lbl_8218EFD4[5];
+
+extern void fn_8260BA88(PadHistory_8260B7C0 *self, PadState_8260B7C0 *state);
+
+static __forceinline float ClampUnit(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    value = value - -1.0f >= 0.0f ? value : -1.0f;
+    return value - 1.0f >= 0.0f ? 1.0f : value;
+}
 
-    r11 = 2;
-    r7 = 0;
-    r10 = ((unsigned int)stack) + (120);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r7);
-    ctr = r11;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r7);
-    f12 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_8260B7F4:
-    *(float *)(((char *)(r10) + (12))) = (float)(f12);
-    *(float *)(((char *)(r10) + (8))) = (float)(f12);
-    if (--ctr != 0) goto L_8260B7F4;
-    r10 = ((unsigned int)stack) + (144);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r9 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)((int)r11 * (40));
-    *(unsigned int *)((r10)) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)((r9)) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r7);
-    r8 = r11 + r3;
-    r11 = 2;
-    r9 = ((unsigned int)stack) + (88);
-    r10 = r7;
-    ctr = r11;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (16))));
-L_8260B838:
-    *(float *)(((char *)(r9) + (12))) = (float)(f12);
-    *(float *)(((char *)(r9) + (8))) = (float)(f12);
-    if (--ctr != 0) goto L_8260B838;
-    r11 = (unsigned int)&lbl_8326B4BC;
-    r9 = (unsigned int)&lbl_82192730;
-    r27 = 1;
-    r5 = r7;
-    r31 = (unsigned int)&lbl_8326B4BC;
-    r29 = (unsigned int)(*(const unsigned int *)((&lbl_8326B4BC)));
-    r28 = (unsigned int)&lbl_82192730;
-L_8260B860:
-    r11 = r28 + (-14172);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r11))));
-    r11 = (r11 & r29);
-    if (((r11) == (0))) goto L_8260B904;
-    if (((r4) == (0))) goto L_8260B880;
-    if (((r27) != (0))) goto L_8260B904;
-L_8260B880:
-    r6 = r31 + (12);
-    r9 = ((unsigned int)stack) + (96);
-    r11 = 2;
-    r8 = r9 + (-4);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r6))));
-    ctr = r11;
-    r11 = r9 + (52);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (52))));
-    r9 = (unsigned int)((int)r9 * (40));
-    r11 = r9 + r11;
-    r11 = r11 + (4);
-    r9 = r11 + (12);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = (r6 | r10);
-L_8260B8B8:
-    f0 = (double)(*(const float *)(((char *)(r8) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f13 = (double)(float)(f0 + f13);
-    f11 = (double)(*(const float *)(((char *)(r8) + (8))));
-    f0 = (double)(*(const float *)(((char *)(r9) + (8))));
-    *(float *)(((char *)(r8) + (4))) = (float)(f13);
-    f0 = (double)(float)(f11 + f0);
-    *(float *)(((char *)(r8) + (8))) = (float)(f0);
-    if (--ctr != 0) goto L_8260B8B8;
-    r9 = 2;
-    r8 = ((unsigned int)stack) + (80);
-    r6 = r11 + (28);
-    r11 = r8 + (-4);
-    ctr = r9;
-L_8260B8F0:
-    f13 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(*(const float *)(((char *)(r6) + (4))));
-    f0 = (double)(float)(f0 + f13);
-    *(float *)(((char *)(r11) + (4))) = (float)(f0);
-    if (--ctr != 0) goto L_8260B8F0;
-L_8260B904:
-    r5 = r5 + (4);
-    r27 = (r27 << 1);
-    if (((int)(r5) < (int)(16))) goto L_8260B860;
-    r9 = (r10 & ~r30);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r10);
-    r11 = 2;
-    f0 = (double)(*(const float *)(((char *)(r28) + (4))));
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r9);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r8 = (r30 & ~r10);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r6 = (r10 & r30);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r8);
-    ctr = r11;
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = r7;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r6);
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(*(const float *)(((char *)(r9) + (4))));
-L_8260B954:
-    r9 = ((unsigned int)stack) + (80);
-    r8 = r11 + (40);
-    r6 = r11 + (40);
-    r5 = ((unsigned int)stack) + (144);
-    f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
-    f10 = (double)(float)(f11 - f0);
-    r4 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
-    r9 = (r4 | r9);
-    f10 = (double)(*(const float *)(((const char *)(r8) + (int)(r9))));
-    f11 = (f10 >= 0.0) ? f11 : f0;
-    f10 = (double)(float)(f11 - f13);
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
-    r9 = (r8 | r9);
-    f10 = (double)(*(const float *)(((const char *)(r6) + (int)(r9))));
-    f11 = (f10 >= 0.0) ? f13 : f11;
-    *(float *)(((const char *)(r10) + (int)(r5))) = (float)(f11);
-    r10 = r10 + (4);
-    if (--ctr != 0) goto L_8260B954;
-    r10 = 2;
-    ctr = r10;
-L_8260B9BC:
-    r10 = ((unsigned int)stack) + (100);
-    r9 = ((unsigned int)stack) + (96);
-    r8 = r11 + (40);
-    r6 = r11 + (40);
-    r5 = r11 + (40);
-    f11 = (double)(*(const float *)(((const char *)(r7) + (int)(r10))));
-    r10 = r11 + (40);
-    f10 = (double)(*(const float *)(((const char *)(r7) + (int)(r9))));
-    f9 = (double)(float)(f11 - f0);
-    f8 = (double)(float)(f10 - f0);
-    r9 = ((unsigned int)stack) + (128);
-    r4 = ((unsigned int)stack) + (132);
-    r29 = (((r30 << 27) | (r30 >> 5)) & 0x00000004u);
-    r30 = (((r30 << 30) | (r30 >> 2)) & 0x00000004u);
-    r28 = (((r31 << 27) | (r31 >> 5)) & 0x00000004u);
-    r31 = (((r31 << 30) | (r31 >> 2)) & 0x00000004u);
-    r30 = (r29 | r30);
-    r31 = (r28 | r31);
-    f9 = (double)(*(const float *)(((const char *)(r8) + (int)(r30))));
-    f8 = (double)(*(const float *)(((const char *)(r6) + (int)(r31))));
-    f10 = (f9 >= 0.0) ? f10 : f0;
-    f11 = (f8 >= 0.0) ? f11 : f0;
-    f9 = (double)(float)(f10 - f13);
-    f8 = (double)(float)(f11 - f13);
-    r31 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
-    r30 = (((r6 << 27) | (r6 >> 5)) & 0x00000004u);
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
-    r6 = (((r6 << 30) | (r6 >> 2)) & 0x00000004u);
-    r8 = (r31 | r8);
-    r6 = (r30 | r6);
-    f9 = (double)(*(const float *)(((const char *)(r5) + (int)(r8))));
-    f8 = (double)(*(const float *)(((const char *)(r10) + (int)(r6))));
-    f10 = (f9 >= 0.0) ? f13 : f10;
-    f11 = (f8 >= 0.0) ? f13 : f11;
-    *(float *)(((const char *)(r7) + (int)(r9))) = (float)(f10);
-    *(float *)(((const char *)(r7) + (int)(r4))) = (float)(f11);
-    r7 = r7 + (8);
-    if (--ctr != 0) goto L_8260B9BC;
-    r4 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_8260BA88(r4, r5);
-    return;
+static __forceinline void ClearTriggers(float *triggers)
+{
+    memset(triggers, 0, 2 * sizeof(float));
+}
+
+void fn_8260B7C0(PadHistory_8260B7C0 *self, unsigned int primaryOnly)
+{
+    PadState_8260B7C0 merged;
+    float triggers[2];
+    Stick_8260B7C0 sticks[2];
+    unsigned int buttons;
+    unsigned int previous;
+    unsigned int bit;
+    int i;
+    int j;
+
+    merged.pressed = 0;
+    merged.released = 0;
+    merged.held = 0;
+    merged.buttons = 0;
+    for (j = 0; j < 2; j++) {
+        merged.sticks[j].y = 0.0f;
+        merged.sticks[j].x = 0.0f;
+    }
+    ClearTriggers(merged.triggers);
+    ClearTriggers(triggers);
+    for (j = 0; j < 2; j++) {
+        sticks[j].y = 0.0f;
+        sticks[j].x = 0.0f;
+    }
+    buttons = 0;
+    previous = self->states[self->current].buttons;
+    bit = 1;
+    for (i = 0; i < 4; i++) {
+        if ((lbl_8218EFD4[i] & lbl_8326B4BC.connected) != 0 && (primaryOnly == 0 || bit == 0)) {
+            PadHistory_8260B7C0 *history = &lbl_8326B4BC.pads[i]->history;
+            PadState_8260B7C0 *state = &history->states[history->current];
+
+            buttons |= state->buttons;
+            for (j = 0; j < 2; j++) {
+                sticks[j].x += state->sticks[j].x;
+                sticks[j].y += state->sticks[j].y;
+            }
+            for (j = 0; j < 2; j++)
+                triggers[j] += state->triggers[j];
+        }
+        bit <<= 1;
+    }
+    merged.buttons = buttons;
+    merged.pressed = buttons & ~previous;
+    merged.released = previous & ~buttons;
+    merged.held = buttons & previous;
+    for (j = 0; j < 2; j++)
+        merged.triggers[j] = ClampUnit(triggers[j]);
+    for (j = 0; j < 2; j++) {
+        merged.sticks[j].x = ClampUnit(sticks[j].x);
+        merged.sticks[j].y = ClampUnit(sticks[j].y);
+    }
+    fn_8260BA88(self, &merged);
 }

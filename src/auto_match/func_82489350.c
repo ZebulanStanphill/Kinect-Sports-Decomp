@@ -1,105 +1,213 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Counter_82489350 {
+    int ticks;      /* 0x00 */
+    float fraction; /* 0x04 */
+} Counter_82489350;
 
-extern unsigned int DAT_821954d8;
-extern unsigned int DAT_8327f894;
-extern int NAN();
-extern int fn_8234FDF0();
-extern int fn_823504A8();
-extern int fn_82547650();
-extern int fn_8255AFA8();
-extern void fn_8257EF78();
-extern void fn_8257F0E8();
-extern int fn_8257FDD8();
+typedef struct Timer_82489350 {
+    int f00;          /* 0x00 */
+    float rate;       /* 0x04 */
+    char pad08[0x14]; /* 0x08 */
+    float remaining;  /* 0x1C */
+    Counter_82489350 counter; /* 0x20 */
+} Timer_82489350;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Context_82489350 {
+    char pad000[0x81c];
+    Timer_82489350 timer; /* 0x81C */
+} Context_82489350;
 
-void fn_82489350(void *param_1)
+typedef struct Listener_82489350 Listener_82489350;
 
+typedef struct ListenerVtbl_82489350 {
+    void *slots[5];
+    void (*update)(Listener_82489350 *self, Context_82489350 *context, float step); /* 0x14 */
+} ListenerVtbl_82489350;
+
+struct Listener_82489350 {
+    ListenerVtbl_82489350 *vt;
+};
+
+typedef struct Task_82489350 Task_82489350;
+
+typedef struct TaskVtbl_82489350 {
+    void *slots[5];
+    void (*update)(Task_82489350 *self, float step); /* 0x14 */
+} TaskVtbl_82489350;
+
+struct Task_82489350 {
+    TaskVtbl_82489350 *vt;
+    int f04;   /* 0x04 */
+    int state; /* 0x08 */
+};
+
+typedef struct Link_82489350 Link_82489350;
+
+struct Link_82489350 {
+    Link_82489350 *next; /* 0x00 */
+    Link_82489350 *prev; /* 0x04 */
+    Task_82489350 *task; /* 0x08 */
+};
+
+typedef struct Node_82489350 {
+    int f00;                     /* 0x00 */
+    struct Node_82489350 *next;  /* 0x04 */
+} Node_82489350;
+
+typedef struct Manager_82489350 {
+    int f00;                    /* 0x00 */
+    Node_82489350 *listeners;   /* 0x04 */
+    char pad08[0x20];           /* 0x08 */
+    Link_82489350 *tasks;       /* 0x28 */
+    char pad2C[0x8];            /* 0x2C */
+    Context_82489350 *context;  /* 0x34 */
+} Manager_82489350;
+
+typedef struct Camera_82489350 Camera_82489350;
+
+typedef struct CameraVtbl_82489350 {
+    void *slots[5];
+    void (*update)(Camera_82489350 *self, void *game); /* 0x14 */
+} CameraVtbl_82489350;
+
+struct Camera_82489350 {
+    CameraVtbl_82489350 *vt;
+    char pad004[0x34];
+    int busy;          /* 0x38 */
+    char pad03C[0xb00];
+    float speed;       /* 0xB3C */
+    float baseSpeed;   /* 0xB40 */
+};
+
+typedef struct Status_82489350 {
+    int f00;        /* 0x00 */
+    void *player;   /* 0x04 */
+    int finished;   /* 0x08 */
+} Status_82489350;
+
+typedef struct Session_82489350 {
+    char pad00[0x10];
+    Status_82489350 status; /* 0x10 */
+} Session_82489350;
+
+typedef struct Game_82489350 {
+    char pad000[0x78];
+    Manager_82489350 manager;    /* 0x078 */
+    char pad0B0[0x3e0 - 0xb0];
+    void *scene;                 /* 0x3E0 */
+    Camera_82489350 *camera;     /* 0x3E4 */
+    char pad3E8[0x7e4 - 0x3e8];
+    void *effects;               /* 0x7E4 */
+    char pad7E8[0x81c - 0x7e8];
+    Timer_82489350 timer;        /* 0x81C */
+    void *input;                 /* 0x844 */
+    char pad848[0xcc0 - 0x848];
+    char spinners[0x94];         /* 0xCC0 */
+    Session_82489350 *session;   /* 0xD54 */
+} Game_82489350;
+
+extern float lbl_8327F880[8];
+extern void fn_8255AFA8(void *input);
+extern void fn_8257EF78(void *scene, Game_82489350 *game);
+extern void fn_8257F0E8(void *spinners);
+extern void fn_8257FDD8(void *effects);
+extern void fn_8234FDF0(void *player);
+extern void fn_82547650(void);
+extern void fn_823504A8(void *player);
+
+static __forceinline float GetStep(Timer_82489350 *timer)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  float fVar5;
-  int *piVar6;
-  undefined4 *puVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  
-  iVar2 = *(int *)((int)param_1 + 0xd54);
-  fn_8255AFA8(*(undefined4 *)((int)param_1 + 0x844));
-  dVar11 = 0.0;
-  fVar5 = DAT_8327f894 * *(float *)((int)param_1 + 0x820);
-  if (*(int *)((int)param_1 + 0x838) != 0) {
-    dVar9 = (double)(*(float *)((int)param_1 + 0x838) - fVar5);
-    dVar8 = -dVar9;
-    dVar10 = dVar11;
-    if (*(float *)(&DAT_821954d8 + ((uint)(byte)((dVar8 < 0.0) << 2) | (uint)NAN(dVar8) << 2)) < 0.0
-       ) {
-      dVar10 = dVar9;
+    float step;
+
+    if (timer->remaining > 0.0f) {
+        step = 0.0f;
+    } else {
+        step = lbl_8327F880[5] * timer->rate;
     }
-    *(float *)((int)param_1 + 0x838) = (float)dVar10;
-  }
-  fVar5 = fVar5 * 300.0 + *(float *)((int)param_1 + 0x840);
-  iVar1 = (int)fVar5;
-  *(int *)((int)param_1 + 0x83c) = iVar1;
-  *(float *)((int)param_1 + 0x840) = fVar5 - (float)(longlong)iVar1;
-  iVar1 = *(int *)((int)param_1 + 0xac);
-  dVar10 = dVar11;
-  if (*(float *)(iVar1 + 0x838) <= 0.0) {
-    dVar10 = (double)(*(float *)(iVar1 + 0x820) * DAT_8327f894);
-  }
-  iVar3 = *(int *)((int)param_1 + 0x7c);
-  while (iVar3 != 0) {
-    piVar6 = (int *)(iVar3 + -0x38);
-    iVar3 = *(int *)(iVar3 + 4);
-    (**(code **)(*piVar6 + 0x14))(dVar10,piVar6,iVar1);
-  }
-  puVar7 = *(undefined4 **)((int)param_1 + 0xa0);
-  for (puVar4 = (undefined4 *)*puVar7; puVar4 != puVar7; puVar4 = (undefined4 *)*puVar4) {
-    if (((int *)puVar4[2])[2] == 2) {
-      (**(code **)(*(int *)puVar4[2] + 0x14))(dVar10);
+    return step;
+}
+
+static __forceinline float GetTimerStep(Timer_82489350 *timer)
+{
+    float step;
+
+    if (timer->remaining > 0.0f) {
+        step = 0.0f;
+    } else {
+        step = lbl_8327F880[5] * timer->rate;
     }
-    puVar7 = *(undefined4 **)((int)param_1 + 0xa0);
-  }
-  piVar6 = *(int **)((int)param_1 + 0x3e4);
-  if ((piVar6 != (int *)0x0) && (piVar6[0xe] == 0)) {
-    if ((double)*(float *)((int)param_1 + 0x838) <= dVar11) {
-      dVar11 = (double)(DAT_8327f894 * *(float *)((int)param_1 + 0x820));
+    return step;
+}
+
+static __forceinline void Accumulate(Counter_82489350 *counter, float frames)
+{
+    float total = frames + counter->fraction;
+
+    counter->ticks = (int)total;
+    counter->fraction = total - (float)counter->ticks;
+}
+
+static __forceinline void UpdateManager(Manager_82489350 *manager)
+{
+    Context_82489350 *context = manager->context;
+    float step = GetStep(&context->timer);
+    Node_82489350 *node = manager->listeners;
+    Link_82489350 *end;
+    Link_82489350 *it;
+
+    while (node != 0) {
+        Listener_82489350 *listener = (Listener_82489350 *)((char *)node - 0x38);
+
+        node = node->next;
+        listener->vt->update(listener, context, step);
     }
-    piVar6[0x2cf] = (int)(float)((double)(float)piVar6[0x2d0] * dVar11);
-    (**(code **)(*piVar6 + 0x14))(piVar6,param_1);
-  }
-  fn_8257EF78(*(void **)((int)param_1 + 0x3e0),param_1);
-  fn_8257F0E8((void *)((int)param_1 + 0xcc0));
-  fn_8257FDD8(*(undefined4 *)((int)param_1 + 0x7e4));
-  if ((*(int *)(iVar2 + 0x14) != 0) && (*(int *)(iVar2 + 0x18) == 0)) {
-    fn_8234FDF0();
-  }
-  fn_82547650();
-  if ((*(int *)(iVar2 + 0x14) != 0) && (*(int *)(iVar2 + 0x18) == 0)) {
-    fn_823504A8();
-  }
-  return;
+    end = manager->tasks;
+    for (it = end->next; it != end; it = it->next) {
+        Task_82489350 *task = it->task;
+
+        if (task->state == 2) {
+            task->vt->update(task, step);
+        }
+        end = manager->tasks;
+    }
+}
+
+static __forceinline int IsPlaying(Status_82489350 *status)
+{
+    return status->player != 0 && status->finished == 0;
+}
+
+void fn_82489350(Game_82489350 *self)
+{
+    Session_82489350 *session = self->session;
+    Timer_82489350 *timer;
+    Camera_82489350 *camera;
+    Status_82489350 *status;
+    float step;
+
+    fn_8255AFA8(self->input);
+    step = lbl_8327F880[5] * self->timer.rate;
+    timer = &self->timer;
+    if (*(unsigned int *)&timer->remaining != 0) {
+        float remaining = timer->remaining - step;
+
+        timer->remaining = -remaining >= 0.0f ? 0.0f : remaining;
+    }
+    Accumulate(&timer->counter, step * 300.0f);
+    UpdateManager(&self->manager);
+    camera = self->camera;
+    if (camera != 0 && camera->busy == 0) {
+        camera->speed = camera->baseSpeed * GetTimerStep(timer);
+        camera->vt->update(camera, self);
+    }
+    fn_8257EF78(self->scene, self);
+    fn_8257F0E8(self->spinners);
+    fn_8257FDD8(self->effects);
+    status = &session->status;
+    if (IsPlaying(status)) {
+        fn_8234FDF0(status->player);
+    }
+    fn_82547650();
+    if (IsPlaying(status)) {
+        fn_823504A8(status->player);
+    }
 }

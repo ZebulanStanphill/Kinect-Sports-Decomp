@@ -1,224 +1,141 @@
-extern int fn_82695608();
-extern int fn_826972E0();
-extern int fn_82697610();
-extern int fn_82697700();
-extern int fn_826A7380();
-extern int fn_826C1BA0();
-extern int fn_826D6630();
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005CCC;
-extern unsigned int lbl_82011638;
-extern unsigned int uStack_1c;
+#include <string.h>
 
+typedef union Color_8274F0B0 {
+    unsigned int argb;
 
-unsigned __int64 fn_8274F0B0(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4)
+    struct {
+        unsigned char alpha;
+        unsigned char rgb[3];
+    } channels;
+} Color_8274F0B0;
 
+typedef struct DropShadowFilter_8274F0B0 {
+    char pad0[0x20];
+    unsigned char flags;    /* 0x20 */
+    unsigned char blurX;    /* 0x21 */
+    unsigned char blurY;    /* 0x22 */
+    unsigned char strength; /* 0x23 */
+    short angle;            /* 0x24 */
+    short distance;         /* 0x26 */
+    Color_8274F0B0 color; /* 0x28 */
+} DropShadowFilter_8274F0B0;
+
+typedef struct DropShadowFilterObject_8274F0B0 {
+    char pad0[0x10];
+    DropShadowFilter_8274F0B0 filter; /* 0x10 */
+} DropShadowFilterObject_8274F0B0;
+
+typedef struct Value_8274F0B0 Value_8274F0B0;
+
+typedef struct Name_8274F0B0 {
+    const char *text;
+} Name_8274F0B0;
+
+extern const char lbl_821C81EC[]; /* "alpha" */
+extern const char lbl_82013914[]; /* "angle" */
+extern const char lbl_820063E8[]; /* "blurX" */
+extern const char lbl_820063E0[]; /* "blurY" */
+extern const char lbl_821CDAE4[]; /* "color" */
+extern const char lbl_8201271C[]; /* "distance" */
+extern const char lbl_82013908[]; /* "hideObject" */
+extern const char lbl_82013900[]; /* "inner" */
+extern const char lbl_820138B8[]; /* "knockout" */
+extern const char lbl_820138B0[]; /* "quality" */
+extern const char lbl_82013864[]; /* "strength" */
+extern float lbl_82005CCC;
+extern float lbl_82011638;
+
+extern double fn_826972E0(const Value_8274F0B0 *value, void *env);
+extern int fn_82697610(const Value_8274F0B0 *value, void *env);
+extern unsigned int fn_82697700(const Value_8274F0B0 *value, void *env);
+extern unsigned char fn_82695608(const Value_8274F0B0 *value, void *env);
+extern char *fn_826A7380(void *env);
+extern void fn_826D6630(void *log, const char *fmt, ...);
+extern int fn_826C1BA0(DropShadowFilter_8274F0B0 *self, void *env, Name_8274F0B0 **name,
+                       const Value_8274F0B0 *value, int flags);
+
+int fn_8274F0B0(DropShadowFilter_8274F0B0 *self, void *env, Name_8274F0B0 **name, const Value_8274F0B0 *value,
+                int flags)
 {
-  char cVar1;
-  unsigned char uVar2;
-  short sVar5;
-  unsigned int uVar4;
-  char cVar6;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar7;
-  char *pcVar8;
-  char *pcVar9;
-  unsigned char bVar11;
-  char *pcVar10;
-  double dVar12;
-  unsigned int uStack_1c;
-  
-  pcVar8 = "alpha";
-  pcVar10 = *(char **)*param_3;
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    dVar12 = (double)fn_826972E0();
-    uStack_1c = ((((unsigned __int64)(uStack_1c)) & (~(((unsigned __int64)0xFF) << 24))) | ((((unsigned __int64)((unsigned char)(__int64)((float)dVar12 * lbl_82005CCC))) & ((unsigned __int64)0xFF)) << 24));
-    *(unsigned char *)(param_1 + 0x28) = (unsigned char)uStack_1c;
-    return 1;
-  }
-  pcVar8 = "angle";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    sVar5 = fn_82697610();
-    *(short *)(param_1 + 0x24) = sVar5 * 10;
-    return 1;
-  }
-  pcVar8 = "blurX";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    dVar12 = (double)fn_826972E0();
-    uStack_1c = (unsigned int)(__int64)((float)dVar12 * lbl_82011638 + lbl_82002C5C);
-    if (0xfe < uStack_1c) {
-      uStack_1c = 0xff;
-    }
-    *(char *)(param_1 + 0x21) = (char)uStack_1c;
-    return 1;
-  }
-  pcVar8 = "blurY";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    dVar12 = (double)fn_826972E0();
-    uStack_1c = (unsigned int)(__int64)((float)dVar12 * lbl_82011638 + lbl_82002C5C);
-    if (0xfe < uStack_1c) {
-      uStack_1c = 0xff;
-    }
-    *(char *)(param_1 + 0x22) = (char)uStack_1c;
-    return 1;
-  }
-  pcVar8 = "color";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    uVar4 = fn_82697700();
-    uVar2 = *(unsigned char *)(param_1 + 0x28);
-    *(unsigned int *)(param_1 + 0x28) = uVar4;
-    *(unsigned char *)(param_1 + 0x28) = uVar2;
-    return 1;
-  }
-  pcVar8 = "distance";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    sVar5 = fn_82697610();
-    *(short *)(param_1 + 0x26) = sVar5 * 0x14;
-    return 1;
-  }
-  pcVar8 = "hideObject";
-  pcVar9 = pcVar10;
-  do {
-    cVar6 = *pcVar9;
-    cVar1 = *pcVar8;
-    if (cVar6 == '\0') break;
-    pcVar9 = pcVar9 + 1;
-    pcVar8 = pcVar8 + 1;
-  } while (cVar6 == cVar1);
-  if (cVar6 == cVar1) {
-    cVar6 = fn_82695608();
-    if (cVar6 == '\0') {
-      bVar11 = *(unsigned char *)(param_1 + 0x20) & 0xbf;
-    }
-    else {
-      bVar11 = *(unsigned char *)(param_1 + 0x20) | 0x40;
-    }
-LAB_8274f370:
-    *(unsigned char *)(param_1 + 0x20) = bVar11;
-  }
-  else {
-    pcVar8 = "inner";
-    pcVar9 = pcVar10;
-    do {
-      cVar6 = *pcVar9;
-      cVar1 = *pcVar8;
-      if (cVar6 == '\0') break;
-      pcVar9 = pcVar9 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar6 == cVar1);
-    if (cVar6 == cVar1) {
-      uVar3 = fn_826A7380(param_2);
-      if ((uVar3 & 0xffffffff) == 0) {
-        return 1;
-      }
-      uVar7 = 0xffffffff820138c4;
-    }
-    else {
-      pcVar8 = "knockout";
-      pcVar9 = pcVar10;
-      do {
-        cVar6 = *pcVar9;
-        cVar1 = *pcVar8;
-        if (cVar6 == '\0') break;
-        pcVar9 = pcVar9 + 1;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar6 == cVar1);
-      if (cVar6 == cVar1) {
-        cVar6 = fn_82695608();
-        if (cVar6 == '\0') {
-          bVar11 = *(unsigned char *)(param_1 + 0x20) & 0xdf;
-        }
-        else {
-          bVar11 = *(unsigned char *)(param_1 + 0x20) | 0x20;
-        }
-        goto LAB_8274f370;
-      }
-      pcVar8 = "quality";
-      pcVar9 = pcVar10;
-      do {
-        cVar6 = *pcVar9;
-        cVar1 = *pcVar8;
-        if (cVar6 == '\0') break;
-        pcVar9 = pcVar9 + 1;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar6 == cVar1);
-      if (cVar6 != cVar1) {
-        pcVar9 = "strength";
-        do {
-          cVar6 = *pcVar10;
-          cVar1 = *pcVar9;
-          if (cVar6 == '\0') break;
-          pcVar10 = pcVar10 + 1;
-          pcVar9 = pcVar9 + 1;
-        } while (cVar6 == cVar1);
-        if (cVar6 != cVar1) {
-          uVar7 = fn_826C1BA0(param_1,param_2,param_3,param_4);
-          return uVar7;
-        }
-        dVar12 = (double)fn_826972E0();
-        uStack_1c = (unsigned int)(__int64)((float)dVar12 * lbl_82011638 + lbl_82002C5C);
-        if (0xfe < uStack_1c) {
-          uStack_1c = 0xff;
-        }
-        *(char *)(param_1 + 0x23) = (char)uStack_1c;
-        return 1;
-      }
-      uVar3 = fn_826A7380(param_2);
-      if ((uVar3 & 0xffffffff) == 0) {
-        return 1;
-      }
-      uVar7 = 0xffffffff82013870;
-    }
-    fn_826D6630(uVar3 + 0xc,uVar7);
-  }
-  return 1;
-}
+    const char *s = (*name)->text;
+    char *log;
+    unsigned int v;
 
+    if (strcmp(s, lbl_821C81EC) == 0) {
+        self->color.channels.alpha = (unsigned char)((float)fn_826972E0(value, env) * lbl_82005CCC);
+        return 1;
+    }
+    if (strcmp(s, lbl_82013914) == 0) {
+        self->angle = (short)(fn_82697610(value, env) * 10);
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E8) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->blurX = (unsigned char)v;
+        return 1;
+    }
+    if (strcmp(s, lbl_820063E0) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->blurY = (unsigned char)v;
+        return 1;
+    }
+    if (strcmp(s, lbl_821CDAE4) == 0) {
+        unsigned int rgb = fn_82697700(value, env);
+        unsigned char alpha = self->color.channels.alpha;
+        DropShadowFilterObject_8274F0B0 *object = (DropShadowFilterObject_8274F0B0 *)((char *)self - 0x10);
+
+        object->filter.color.argb = rgb;
+        object->filter.color.channels.alpha = alpha;
+        return 1;
+    }
+    if (strcmp(s, lbl_8201271C) == 0) {
+        self->distance = (short)(fn_82697610(value, env) * 20);
+        return 1;
+    }
+    if (strcmp(s, lbl_82013908) == 0) {
+        DropShadowFilterObject_8274F0B0 *object = (DropShadowFilterObject_8274F0B0 *)((char *)self - 0x10);
+
+        if (fn_82695608(value, env)) {
+            object->filter.flags |= 0x40;
+        } else {
+            object->filter.flags &= ~0x40;
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_82013900) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: DropShadowFilter.inner property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B8) == 0) {
+        DropShadowFilterObject_8274F0B0 *object = (DropShadowFilterObject_8274F0B0 *)((char *)self - 0x10);
+
+        if (fn_82695608(value, env)) {
+            object->filter.flags |= 0x20;
+        } else {
+            object->filter.flags &= ~0x20;
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_820138B0) == 0) {
+        log = fn_826A7380(env);
+        if (log != 0) {
+            fn_826D6630(log + 0xc, "Warning: DropShadowFilter.quality property is not supported!\n");
+        }
+        return 1;
+    }
+    if (strcmp(s, lbl_82013864) == 0) {
+        v = (unsigned int)((float)fn_826972E0(value, env) * lbl_82011638 + 0.5f);
+        if (v >= 0xff)
+            v = 0xff;
+        self->strength = (unsigned char)v;
+        return 1;
+    }
+    return fn_826C1BA0(self, env, name, value, flags);
+}

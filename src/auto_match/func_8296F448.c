@@ -1,239 +1,169 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82963400();
-extern int fn_82965280();
-extern int fn_829689A0();
-extern int fn_8296D7F0();
-extern int fn_8296EB38();
+typedef struct Info_8296F448 {
+    int f0;
+    unsigned int flags; /* 0x4 */
+} Info_8296F448;
 
+typedef struct Item_8296F448 {
+    int f0;
+    unsigned int info; /* 0x4 */
+    char pad8[0x28];
+    unsigned int order; /* 0x30 */
+} Item_8296F448;
 
-unsigned __int64 fn_8296F448(int param_1,int param_2)
+typedef struct Group_8296F448 {
+    unsigned int key; /* 0x0: level in the top 12 bits, size in the low 20 */
+    unsigned int nIn; /* 0x4 */
+    unsigned int *in; /* 0x8 */
+    unsigned int nOut; /* 0xc */
+    unsigned int *out; /* 0x10 */
+    char pad14[0x10];
+    unsigned int locked; /* 0x24 */
+} Group_8296F448;
 
+typedef struct Graph_8296F448 {
+    int pad0[2];
+    unsigned int nItems; /* 0x8 */
+    unsigned int nGroups; /* 0xc */
+    Info_8296F448 **infos; /* 0x10 */
+    Item_8296F448 **items; /* 0x14 */
+    Group_8296F448 **groups; /* 0x18 */
+} Graph_8296F448;
+
+typedef int (*Compare_8296F448)(int a, int b, Graph_8296F448 *g);
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_8265C990(void *block, unsigned int tag);
+extern void fn_82965280(Compare_8296F448 compare, unsigned int *items, unsigned int count,
+                        Graph_8296F448 *g);
+extern int fn_82968E08(int a, int b, Graph_8296F448 *g);
+extern int fn_829689A0(int first, int second, Graph_8296F448 *g);
+extern int fn_82963400(Group_8296F448 *group);
+extern void fn_8296D7F0(Graph_8296F448 *g);
+extern int fn_8296EB38(Graph_8296F448 *g);
+
+int fn_8296F448(Graph_8296F448 *graph, int skipLocked)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int *puVar5;
-  bool bVar6;
-  bool bVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  int iVar11;
-  unsigned int uVar12;
-  unsigned int *puVar13;
-  unsigned __int64 uVar14;
-  unsigned int uVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  unsigned __int64 uVar22;
-  unsigned int uVar23;
-  
-  uVar16 = 0;
-  puVar8 = (unsigned int *)fn_8265C940(*(int *)(param_1 + 0xc) << 2,0x24810000);
-  if (puVar8 == (unsigned int *)0x0) {
-    uVar16 = 0xffffffff8007000e;
-  }
-  else {
-    uVar12 = 0;
-    if (*(int *)(param_1 + 0xc) != 0) {
-      iVar10 = 0;
-      puVar9 = puVar8 + -1;
-      do {
-        puVar13 = *(unsigned int **)(*(int *)(param_1 + 0x18) + iVar10);
-        uVar23 = *puVar13 & 0xfff00000;
-        if (((((*puVar13 & 0xfff00000) != 0) &&
-             ((((param_2 == 0 || (puVar13[9] == 0)) && (uVar23 != 0x10f00000)) &&
-              ((uVar23 != 0x20700000 && (uVar23 != 0x11100000)))))) && (uVar23 != 0x11200000)) &&
-           (((uVar23 != 0x11300000 && (uVar23 != 0x11400000)) &&
-            ((uVar23 != 0x20800000 && ((uVar23 != 0x20900000 && (uVar23 != 0x11500000)))))))) {
-          uVar23 = puVar13[3];
-          uVar15 = 0;
-          if (uVar23 != 0) {
-            iVar11 = 0;
-            do {
-              if ((*(unsigned int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar11 + puVar13[4]) * 4 +
-                                                       *(int *)(param_1 + 0x14)) + 4) * 4 +
-                                     *(int *)(param_1 + 0x10)) + 4) & 0x1020) != 0) break;
-              uVar15 = uVar15 + 1;
-              iVar11 = iVar11 + 4;
-            } while (uVar15 < uVar23);
-          }
-          if (uVar23 <= uVar15) {
-            puVar9 = puVar9 + 1;
-            *puVar9 = uVar12;
-            uVar16 = uVar16 + 1;
-          }
-        }
-        uVar12 = uVar12 + 1;
-        iVar10 = iVar10 + 4;
-      } while (uVar12 < *(unsigned int *)(param_1 + 0xc));
-    }
-    bVar7 = false;
-    while( true ) {
-      bVar6 = false;
-      uVar12 = 0;
-      if (*(int *)(param_1 + 8) != 0) {
-        iVar10 = 0;
-        do {
-          piVar4 = (int *)(*(int *)(param_1 + 0x14) + iVar10);
-          iVar10 = iVar10 + 4;
-          *(unsigned int *)(*piVar4 + 0x30) = uVar12;
-          uVar12 = uVar12 + 1;
-        } while (uVar12 < *(unsigned int *)(param_1 + 8));
-      }
-      fn_82965280(0xffffffff82968e08,puVar8,uVar16,param_1);
-      if ((uVar16 & 0xffffffff) == 0) break;
-      uVar19 = 1;
-      uVar17 = uVar16;
-      puVar9 = puVar8;
-      do {
-        uVar12 = *puVar9;
-        if ((uVar12 != 0xffffffff) &&
-           (uVar18 = uVar19, puVar13 = puVar9, (uVar19 & 0xffffffff) < (uVar16 & 0xffffffff))) {
-          do {
-            puVar13 = puVar13 + 1;
-            uVar23 = *puVar13;
-            if (uVar23 != 0xffffffff) {
-              if ((uVar23 <= uVar12) || (iVar10 = fn_829689A0(uVar12,uVar23,param_1), iVar10 != 0)
-                 ) break;
-              puVar1 = *(unsigned int **)(uVar12 * 4 + *(int *)(param_1 + 0x18));
-              puVar2 = *(unsigned int **)(uVar23 * 4 + *(int *)(param_1 + 0x18));
-              uVar21 = (unsigned __int64)*puVar1 & 0xfffff;
-              uVar23 = *puVar1 & 0xf0000000;
-              uVar20 = puVar1[1] / uVar21;
-              trapWord(6,uVar21,0);
-              if ((uVar23 < 0x10000000) || (0x40000000 < uVar23)) {
-                uVar23 = 0;
-                if (puVar2[3] != 0) {
-                  iVar10 = 0;
-                  do {
-                    uVar23 = uVar23 + 1;
-                    piVar4 = (int *)(puVar2[4] + iVar10);
-                    puVar5 = (unsigned int *)(puVar1[4] + iVar10);
-                    iVar10 = iVar10 + 4;
-                    *(unsigned int *)(*(int *)(*piVar4 * 4 + *(int *)(param_1 + 0x14)) + 0x30) =
-                         *puVar5;
-                  } while (uVar23 < (unsigned int)puVar2[3]);
-                }
-              }
-              else {
-                uVar21 = 0;
-                if (puVar2[3] != 0) {
-                  iVar10 = 0;
-                  do {
-                    uVar14 = (unsigned __int64)puVar1[3];
-                    uVar22 = 0;
-                    if (uVar14 != 0) {
-                      do {
-                        uVar23 = 0;
-                        if (uVar20 != 0) {
-                          do {
-                            if (*(int *)(*(int *)(*(int *)((int)(((__int64)(int)uVar14 *
-                                                                  (__int64)(int)uVar23 + uVar22 &
-                                                                 0xffffffff) << 2) + puVar1[2]) * 4
-                                                 + *(int *)(param_1 + 0x14)) + 0x30) !=
-                                *(int *)(*(int *)(*(int *)((int)(((__int64)(int)puVar2[3] *
-                                                                  (__int64)(int)uVar23 + uVar21 &
-                                                                 0xffffffff) << 2) + puVar2[2]) * 4
-                                                 + *(int *)(param_1 + 0x14)) + 0x30)) break;
-                            uVar23 = uVar23 + 1;
-                          } while (uVar23 < uVar20);
-                        }
-                        if (uVar23 == uVar20) {
-LAB_8296f7d8:
-                          *(unsigned int *)
-                           (*(int *)(*(int *)(puVar2[4] + iVar10) * 4 + *(int *)(param_1 + 0x14)) +
-                           0x30) = *(unsigned int *)((int)((uVar22 & 0xffffffff) << 2) + puVar1[4]);
-                          break;
-                        }
-                        iVar11 = fn_82963400(puVar1);
-                        if ((iVar11 != 0) && (uVar23 = 0, uVar20 != 0)) {
-                          iVar11 = 1;
-                          do {
-                            if (*(int *)(*(int *)(*(int *)((int)(((__int64)(int)puVar1[3] *
-                                                                  (__int64)iVar11 + uVar22 &
-                                                                 0xffffffff) << 2) + puVar1[2]) * 4
-                                                 + *(int *)(param_1 + 0x14)) + 0x30) !=
-                                *(int *)(*(int *)(*(int *)((int)(((__int64)(int)puVar2[3] *
-                                                                  (__int64)(int)uVar23 + uVar21 &
-                                                                 0xffffffff) << 2) + puVar2[2]) * 4
-                                                 + *(int *)(param_1 + 0x14)) + 0x30)) break;
-                            uVar23 = uVar23 + 1;
-                            iVar11 = iVar11 + -1;
-                          } while (uVar23 < uVar20);
-                        }
-                        if (uVar23 == uVar20) goto LAB_8296f7d8;
-                        uVar14 = (unsigned __int64)puVar1[3];
-                        uVar22 = uVar22 + 1;
-                      } while ((uVar22 & 0xffffffff) < uVar14);
-                    }
-                    uVar21 = uVar21 + 1;
-                    iVar10 = iVar10 + 4;
-                  } while ((uVar21 & 0xffffffff) < (unsigned __int64)(unsigned int)puVar2[3]);
-                }
-              }
-              bVar7 = true;
-              *puVar13 = 0xffffffff;
-              *puVar2 = 0;
-              puVar2[1] = 0;
-              puVar2[3] = 0;
-              bVar6 = true;
-            }
-            uVar18 = uVar18 + 1;
-          } while ((uVar18 & 0xffffffff) < (uVar16 & 0xffffffff));
-        }
-        uVar17 = uVar17 - 1;
-        puVar9 = puVar9 + 1;
-        uVar19 = uVar19 + 1;
-      } while (uVar17 != 0);
-      if (!bVar6) break;
-      uVar17 = 0;
-      if (uVar16 != 0) {
-        puVar9 = puVar8 + -1;
-        puVar13 = puVar8;
-        do {
-          uVar12 = *puVar13;
-          if (uVar12 != 0xffffffff) {
-            uVar15 = 0;
-            iVar10 = *(int *)(uVar12 * 4 + *(int *)(param_1 + 0x18));
-            uVar23 = *(unsigned int *)(iVar10 + 4);
-            if (uVar23 != 0) {
-              iVar11 = 0;
-              do {
-                iVar3 = *(int *)(*(int *)(iVar10 + 8) + iVar11);
-                if (*(int *)(*(int *)(iVar3 * 4 + *(int *)(param_1 + 0x14)) + 0x30) != iVar3) break;
-                uVar15 = uVar15 + 1;
-                iVar11 = iVar11 + 4;
-              } while (uVar15 < uVar23);
-            }
-            if (uVar15 != uVar23) {
-              puVar9 = puVar9 + 1;
-              *puVar9 = uVar12;
-              uVar17 = uVar17 + 1;
-            }
-          }
-          puVar13 = puVar13 + 1;
-          uVar16 = uVar16 - 1;
-        } while (uVar16 != 0);
-      }
-      fn_8296D7F0(param_1);
-      uVar16 = uVar17;
-    }
-    if (bVar7) {
-      fn_8296EB38(param_1);
-    }
-    uVar16 = (unsigned __int64)!bVar7;
-  }
-  fn_8265C990(puVar8,0x24810000);
-  return uVar16;
-}
+    Graph_8296F448 *g = graph;
+    unsigned int *list;
+    unsigned int count;
+    unsigned int kept;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    unsigned int m;
+    unsigned int n;
+    unsigned int level;
+    unsigned int width;
+    unsigned int first;
+    unsigned int second;
+    Group_8296F448 *a;
+    Group_8296F448 *b;
+    int changed;
+    int modified;
+    int result;
+    unsigned int nGroups;
 
+    count = 0;
+    nGroups = g->nGroups;
+    list = fn_8265C940(nGroups * 4, 0x24810000);
+    if (list == 0) {
+        result = 0x8007000e;
+    } else {
+        for (i = 0; i < g->nGroups; i++) {
+            a = g->groups[i];
+            level = a->key & 0xfff00000;
+            if (level == 0)
+                continue;
+            if (skipLocked && a->locked != 0)
+                continue;
+            if (level == 0x10f00000 || level == 0x20700000 || level == 0x11100000 ||
+                level == 0x11200000 || level == 0x11300000 || level == 0x11400000 ||
+                level == 0x20800000 || level == 0x20900000 || level == 0x11500000)
+                continue;
+            for (k = 0; k < a->nOut; k++) {
+                if (g->infos[g->items[a->out[k]]->info]->flags & 0x1020)
+                    break;
+            }
+            if (k >= a->nOut)
+                list[count++] = i;
+        }
+        modified = 0;
+        for (;;) {
+            changed = 0;
+            for (i = 0; i < g->nItems; i++)
+                g->items[i]->order = i;
+            fn_82965280(fn_82968E08, list, count, g);
+            for (i = 0; i < count; i++) {
+                first = list[i];
+                if (first == 0xffffffff)
+                    continue;
+                for (j = i + 1; j < count; j++) {
+                    second = list[j];
+                    if (second == 0xffffffff)
+                        continue;
+                    if (first >= second || fn_829689A0(first, second, g) != 0)
+                        break;
+                    a = g->groups[first];
+                    b = g->groups[second];
+                    width = a->nIn / (a->key & 0xfffff);
+                    level = a->key & 0xf0000000;
+                    if (level < 0x10000000 || level > 0x40000000) {
+                        for (k = 0; k < b->nOut; k++)
+                            g->items[b->out[k]]->order = a->out[k];
+                    } else {
+                        for (k = 0; k < b->nOut; k++) {
+                            for (m = 0; m < a->nOut; m++) {
+                                for (n = 0; n < width; n++) {
+                                    if (g->items[b->in[b->nOut * n + k]]->order !=
+                                        g->items[a->in[a->nOut * n + m]]->order)
+                                        break;
+                                }
+                                if (n != width && fn_82963400(a)) {
+                                    for (n = 0; n < width; n++) {
+                                        if (g->items[b->in[b->nOut * n + k]]->order !=
+                                            g->items[a->in[a->nOut * (1 - n) + m]]->order)
+                                            break;
+                                    }
+                                }
+                                if (n == width) {
+                                    g->items[b->out[k]]->order = a->out[m];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    list[j] = 0xffffffff;
+                    b->key = 0;
+                    b->nIn = 0;
+                    b->nOut = 0;
+                    modified = 1;
+                    changed = 1;
+                }
+            }
+            if (!changed)
+                break;
+            kept = count;
+            count = 0;
+            for (i = 0; i < kept; i++) {
+                first = list[i];
+                if (first == 0xffffffff)
+                    continue;
+                a = g->groups[first];
+                for (k = 0; k < a->nIn; k++) {
+                    unsigned int v = a->in[k];
+
+                    if (g->items[v]->order != v)
+                        break;
+                }
+                if (k != a->nIn)
+                    list[count++] = first;
+            }
+            fn_8296D7F0(g);
+        }
+        if (modified)
+            fn_8296EB38(g);
+        result = modified == 0;
+    }
+    fn_8265C990(list, 0x24810000);
+    return result;
+}

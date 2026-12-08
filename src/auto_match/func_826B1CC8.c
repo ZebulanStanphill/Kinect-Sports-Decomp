@@ -1,41 +1,44 @@
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_826A73B0();
-extern int fn_826B0B48();
+typedef struct Obj_826B1CC8 {
+  void *vt;
+  unsigned int f4;
+  int f8;
+  int fc;
+  int f10, f14, f18, f1c, f20, f24;
+  unsigned char f28;
+  unsigned char pad[15];
+  unsigned char f38;
+} Obj_826B1CC8;
+typedef struct Ctx_826B1CC8 { char pad[0x78]; struct { char pad[0x288]; int h; } *p78; } Ctx_826B1CC8;
+extern Obj_826B1CC8 *fn_8267B890(int, int, int);
+extern void fn_826824B0(Obj_826B1CC8 *);
+extern unsigned int fn_826A73B0(Ctx_826B1CC8 *);
+extern void fn_826B0B48(void *, Obj_826B1CC8 **);
 extern unsigned int lbl_82007798;
 
-
-unsigned int * fn_826B1CC8(int param_1)
-
+Obj_826B1CC8 *fn_826B1CC8(Ctx_826B1CC8 *c)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int *apuStack_20 [2];
-  
-  puVar1 = (unsigned int *)fn_8267B890(*(unsigned int *)(*(int *)(param_1 + 0x78) + 0x288),0x48,0)
-  ;
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
+  Obj_826B1CC8 *o;
+  Obj_826B1CC8 *tmp[2];
+  o = fn_8267B890(c->p78->h, 0x48, 0);
+  if (o != 0) {
+    o->f4 = fn_826A73B0(c);
+    o->f20 = 0;
+    o->f10 = 0;
+    o->f14 = 0;
+    o->f18 = 0;
+    o->f1c = 0;
+    o->vt = &lbl_82007798;
+    o->f8 = 1;
+    o->f24 = 0;
+    o->f28 = 0;
+    o->f38 = 0;
+  } else {
+    o = 0;
   }
-  else {
-    uVar2 = fn_826A73B0(param_1);
-    puVar1[1] = uVar2;
-    puVar1[2] = 1;
-    *puVar1 = &lbl_82007798;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[6] = 0;
-    puVar1[7] = 0;
-    puVar1[8] = 0;
-    puVar1[9] = 0;
-    *(unsigned char *)(puVar1 + 10) = 0;
-    *(unsigned char *)(puVar1 + 0xe) = 0;
+  tmp[0] = o;
+  fn_826B0B48((char *)c + 200, tmp);
+  if (o != 0) {
+    fn_826824B0(o);
   }
-  apuStack_20[0] = puVar1;
-  fn_826B0B48(param_1 + 200,apuStack_20);
-  if (puVar1 != (unsigned int *)0x0) {
-    fn_826824B0(puVar1);
-  }
-  return puVar1;
+  return o;
 }
-

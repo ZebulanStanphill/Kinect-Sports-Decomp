@@ -1,69 +1,86 @@
-extern int fn_82645110();
-extern int fn_826453A0();
-extern int fn_82645EA8();
-extern int fn_826529C8();
+typedef struct Device_82647C20 {
+    char pad00[0x30];
+    unsigned int *commands; /* 0x30 */
+    char pad34[4];
+    unsigned int *limit; /* 0x38 */
+    char pad3c[0x2a58];
+    unsigned int address; /* 0x2a94 */
+    char pad2a98[0x25];
+    unsigned char flags; /* 0x2abd */
+    char pad2abe[0x43e];
+    unsigned int control; /* 0x2efc */
+    char pad2f00[0x6f0];
+    unsigned int mode; /* 0x35f0 */
+} Device_82647C20;
 
+extern void fn_826529C8(Device_82647C20 *, unsigned int);
+extern void fn_82645EA8(Device_82647C20 *, unsigned int);
+extern unsigned int *fn_82645110(Device_82647C20 *);
+extern void fn_82647A70(unsigned int);
+extern unsigned int *fn_826453A0(Device_82647C20 *, unsigned int *, unsigned int, void (*)(unsigned int),
+                                 unsigned int);
 
-void fn_82647C20(int param_1,unsigned __int64 param_2)
-
+static __forceinline unsigned int EncodeAddress(unsigned int address)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar5;
-  unsigned __int64 uVar4;
-  
-  fn_826529C8(param_1,1);
-  fn_82645EA8(param_1,0);
-  if ((param_2 & 0xffffffff) == 0) {
-    uVar2 = *(unsigned int *)(param_1 + 0x30);
-    if (*(unsigned int *)(param_1 + 0x38) < uVar2) {
-      uVar2 = fn_82645110(param_1);
-    }
-    *(unsigned int *)(uVar2 + 4) = 0x579;
-    *(unsigned int *)(uVar2 + 8) = 1;
-    *(unsigned int *)(uVar2 + 0xc) = 0xc0043c00;
-    *(unsigned int *)(uVar2 + 0x10) = 0x13;
-    uVar5 = *(int *)(param_1 + 0x2a94) + 4;
-    *(unsigned int *)(uVar2 + 0x14) = ((uVar5 >> 0x14) + 0x200 & 0x1000) + (uVar5 & 0x1fffffff) | 2;
-    *(unsigned int *)(uVar2 + 0x18) = 1;
-    *(unsigned int *)(uVar2 + 0x1c) = 0xffffffff;
-    *(unsigned int *)(uVar2 + 0x20) = 0x100;
-    *(unsigned int **)(param_1 + 0x30) = (unsigned int *)(uVar2 + 0x20);
-  }
-  iVar1 = *(int *)(param_1 + 0x35f0);
-  if ((iVar1 == 0) || (iVar1 == 1)) {
-    uVar4 = 1;
-  }
-  else if (iVar1 == 2) {
-    uVar4 = 2;
-  }
-  else {
-    uVar4 = -(unsigned __int64)(iVar1 == 4) & 3;
-  }
-  uVar2 = *(unsigned int *)(param_1 + 0x2efc);
-  uVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
-  if (*(unsigned int *)(param_1 + 0x38) < uVar3) {
-    uVar3 = fn_82645110(param_1);
-  }
-  uVar2 = fn_826453A0(param_1,uVar3,0,0xffffffff82647a70,
-                        (unsigned __int64)(uVar2 >> 0x17) & 0x7f | uVar4 << 8 | param_2);
-  *(unsigned int *)(param_1 + 0x30) = uVar2;
-  if ((param_2 & 0xffffffff) == 0) {
-    if (*(unsigned int *)(param_1 + 0x38) < uVar2) {
-      uVar2 = fn_82645110(param_1);
-    }
-    *(unsigned int *)(uVar2 + 4) = 0xc0043c00;
-    *(unsigned int *)(uVar2 + 8) = 0x13;
-    uVar5 = *(int *)(param_1 + 0x2a94) + 4;
-    *(unsigned int *)(uVar2 + 0xc) = ((uVar5 >> 0x14) + 0x200 & 0x1000) + (uVar5 & 0x1fffffff) | 2;
-    *(unsigned int *)(uVar2 + 0x10) = 0;
-    *(unsigned int *)(uVar2 + 0x14) = 0xffffffff;
-    *(unsigned int *)(uVar2 + 0x18) = 0x100;
-    *(unsigned int **)(param_1 + 0x30) = (unsigned int *)(uVar2 + 0x18);
-  }
-  fn_826529C8(param_1,0);
-  *(unsigned char *)(param_1 + 0x2abd) = *(unsigned char *)(param_1 + 0x2abd) | 0x10;
-  return;
+    address += 4;
+    return ((((address >> 20) + 0x200) & 0x1000) + (address & 0x1fffffff)) | 2;
 }
 
+void fn_82647C20(Device_82647C20 *self, unsigned int flags)
+{
+    unsigned int *commands;
+    unsigned int mode;
+    unsigned int argument;
+    unsigned int disabled = ~0u;
+
+    fn_826529C8(self, 1);
+    fn_82645EA8(self, 0);
+    if (flags == 0) {
+        commands = self->commands;
+        if (commands > self->limit) {
+            commands = fn_82645110(self);
+        }
+        *++commands = 0x579;
+        *++commands = 1;
+        *++commands = 0xc0043c00;
+        *++commands = 0x13;
+        *++commands = EncodeAddress(self->address);
+        *++commands = 1;
+        *++commands = disabled;
+        *++commands = 0x100;
+        self->commands = commands;
+    }
+    switch (self->mode) {
+    case 0:
+    case 1:
+        mode = 1;
+        break;
+    case 2:
+        mode = 2;
+        break;
+    default:
+        mode = self->mode == 4 ? 3 : 0;
+        break;
+    }
+    argument = ((self->control >> 23) & 0x7f) | (mode << 8) | flags;
+    commands = self->commands;
+    if (commands > self->limit) {
+        commands = fn_82645110(self);
+    }
+    commands = fn_826453A0(self, commands, 0, fn_82647A70, argument);
+    self->commands = commands;
+    if (flags == 0) {
+        if (commands > self->limit) {
+            commands = fn_82645110(self);
+        }
+        *++commands = 0xc0043c00;
+        *++commands = 0x13;
+        *++commands = EncodeAddress(self->address);
+        *++commands = 0;
+        *++commands = disabled;
+        *++commands = 0x100;
+        self->commands = commands;
+    }
+    fn_826529C8(self, 0);
+    self->flags |= 0x10;
+}

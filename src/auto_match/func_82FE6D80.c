@@ -1,32 +1,15 @@
-extern unsigned int *auStack_40;
-extern unsigned int fStack_30;
-extern unsigned int fStack_34;
-extern int fn_8300F170();
-extern int fn_8300F208();
-extern unsigned int lbl_832642E4;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_3e;
-
-
-void fn_82FE6D80(double param_1,double param_2,unsigned int param_3,unsigned int param_4)
-
-{
-  unsigned short uVar1;
-  unsigned char auStack_40 [2];
-  unsigned short uStack_3e;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  float fStack_34;
-  float fStack_30;
-  
-  fStack_30 = (float)param_2;
-  fStack_34 = (float)param_1;
-  uStack_3e = 0x11;
-  uStack_3c = param_3;
-  uStack_38 = param_4;
-  uVar1 = fn_8300F170();
-  fn_8300F208(lbl_832642E4,auStack_40,uVar1);
-  return;
+typedef struct Message_82FE6D80 { unsigned short type, size; unsigned a, b, x, y; unsigned char reserved[32]; } Message_82FE6D80;
+extern unsigned fn_8300F170(void);
+extern void fn_8300F208(unsigned,Message_82FE6D80 *,unsigned short);
+extern unsigned lbl_832642E4;
+void fn_82FE6D80(unsigned a, unsigned b, double x, double y) {
+ Message_82FE6D80 m;
+ unsigned short id;
+ union { float f; unsigned u; } bits;
+ unsigned uy, ux;
+ bits.f=(float)y; uy=bits.u;
+ bits.f=(float)x; ux=bits.u;
+ m.a=a; m.y=uy; m.size=0x11; m.x=ux; m.b=b;
+ id=fn_8300F170();
+ fn_8300F208(lbl_832642E4,&m,id);
 }
-

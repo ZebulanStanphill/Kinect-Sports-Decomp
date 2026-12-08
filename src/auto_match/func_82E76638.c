@@ -1,38 +1,38 @@
-extern int fn_82E4FE08();
-extern int fn_82F68CC0();
+extern void *memcpy(void *, const void *, unsigned int);
+extern void *fn_82E4FE08(unsigned int size);
 
+#pragma pack(push, 2)
+typedef struct Entry_82E76638 {
+    unsigned char pad[0x12];
+    void *data;
+    unsigned int size;
+} Entry_82E76638;
+#pragma pack(pop)
 
-unsigned __int64 fn_82E76638(int *param_1,unsigned int param_2,unsigned int *param_3,unsigned int *param_4)
+typedef struct Table_82E76638 {
+    Entry_82E76638 *entries;
+    unsigned short count;
+} Table_82E76638;
 
+int fn_82E76638(Table_82E76638 *self, unsigned short index, void **outData, unsigned int *outSize)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  if ((param_2 & 0xffff) < (unsigned int)*(unsigned short *)(param_1 + 1)) {
-    if ((param_3 == (unsigned int *)0x0) || (param_4 == (unsigned int *)0x0)) {
-      uVar1 = 0xffffffff80004003;
+    void *p;
+    if (index >= self->count) {
+        return 0x80070057;
     }
-    else {
-      iVar3 = (param_2 & 0xffff) * 0x1a;
-      *param_4 = 0;
-      *param_3 = 0;
-      if (*(int *)(iVar3 + *param_1 + 0x16) != 0) {
-        uVar2 = fn_82E4FE08();
-        *param_3 = (int)uVar2;
-        if ((uVar2 & 0xffffffff) == 0) {
-          return 0xffffffff8007000e;
+    if (outData == 0 || outSize == 0) {
+        return 0x80004003;
+    }
+    *outSize = 0;
+    *outData = 0;
+    if (self->entries[index].size != 0) {
+        p = fn_82E4FE08(self->entries[index].size);
+        *outData = p;
+        if (p == 0) {
+            return 0x8007000e;
         }
-        fn_82F68CC0(uVar2,*(unsigned int *)(iVar3 + *param_1 + 0x12),
-                     *(unsigned int *)(iVar3 + *param_1 + 0x16));
-        *param_4 = *(unsigned int *)(iVar3 + *param_1 + 0x16);
-      }
-      uVar1 = 0;
+        memcpy(p, self->entries[index].data, self->entries[index].size);
+        *outSize = self->entries[index].size;
     }
-  }
-  else {
-    uVar1 = 0xffffffff80070057;
-  }
-  return uVar1;
+    return 0;
 }
-

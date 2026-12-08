@@ -1,54 +1,59 @@
-#include "xdk/vectorintrinsics.h"
-
-extern int fn_8227CB30();
-extern void fn_82359C18();
-extern int fn_823D2148();
-extern int memcpy();
-extern unsigned int fn_823D0570[];
-
-void fn_823EB920(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+typedef struct
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-
-    r10 = (unsigned int)&fn_823D0570;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r3 = 0;
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r4);
-    r10 = (unsigned int)&fn_823D0570;
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r5);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r3);
-    *(float *)((stack + (224))) = (float)(f1);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r10);
-    r3 = ((unsigned int)stack) + (88);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (112))));
-    r4 = ((unsigned int)stack) + (216);
-    *(unsigned __int64 *)((stack + (160))) = (unsigned __int64)(r30);
-    r5 = 16;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r11);
-    r31 = r11 + (2552);
-    *(unsigned char *)((stack + (192))) = (unsigned char)(r6);
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r8);
-    *(unsigned char *)((stack + (216))) = (unsigned char)(r9);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (128);
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (168))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (176))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (184))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (192))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (200))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (208))));
-    r3 = (unsigned int)fn_823D2148(r3, r4, r5);
-    r30 = r3;
-    r3 = r31 + (168);
-    r4 = r30;
-    r3 = (unsigned int)fn_8227CB30(r3, r4, r5);
-    r3 = r30;
-    fn_82359C18(r3);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    void (*fn)(void);
+    int adjust;
+}
+Member_823EB920;
+typedef struct
+{
+    unsigned char bytes[16];
+}
+Tail_823EB920;
+typedef struct
+{
+    Member_823EB920 member;
+    void *self;
+    int pad;
+    int a,pa,b,pb;
+    unsigned char c;
+    char pc[7];
+    int d,pd,e,pe;
+    Tail_823EB920 tail;
+}
+Functor_823EB920;
+typedef struct
+{
+    int p[4];
+    void *impl;
+}
+Holder_823EB920;
+extern void fn_823D0570(void);
+extern Holder_823EB920 *fn_823D2148(Holder_823EB920 *,Functor_823EB920);
+extern void fn_8227CB30(void *,Holder_823EB920 *);
+extern void fn_82359C18(Holder_823EB920 *);
+static __forceinline Functor_823EB920 Bind_823EB920(Member_823EB920 member,char *self,int a,int b,unsigned char c,int d,int e,unsigned char f,float g) {
+    Functor_823EB920 fun;
+    fun.member=member;
+    fun.self=self;
+    fun.a=a;
+    fun.b=b;
+    fun.c=c;
+    fun.d=d;
+    fun.e=e;
+    fun.tail.bytes[0]=f;
+    *(float *)(fun.tail.bytes+8)=g;
+    return fun;
+}
+static __forceinline void Queue_823EB920(char *target,Functor_823EB920 fun) {
+    Holder_823EB920 holder;
+    Holder_823EB920 *r=fn_823D2148(&holder,fun);
+    fn_8227CB30(target+0xa8,r);
+    fn_82359C18(r);
+}
+void fn_823EB920(char **p,int a,int b,unsigned char c,int d,int e,unsigned char f,float g) {
+    Member_823EB920 member;
+    char *self=p[1];
+    member.fn=fn_823D0570;
+    member.adjust=0;
+    Queue_823EB920(self+0x9f8,Bind_823EB920(member,self,a,b,c,d,e,f,g));
 }

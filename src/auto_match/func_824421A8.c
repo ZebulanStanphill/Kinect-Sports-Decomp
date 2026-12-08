@@ -1,59 +1,70 @@
-extern int fn_824424A0();
-extern int fn_825327A8();
-extern int fn_8255FA88();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Z_824421A8 {
+    char pad[0x114];
+    void *p114;
+} Z_824421A8;
 
+typedef struct Y_824421A8 {
+    char pad[0x190];
+    Z_824421A8 **p190;
+} Y_824421A8;
 
-void fn_824421A8(double param_1,int param_2)
+typedef struct X_824421A8 {
+    char pad[0x190];
+    Y_824421A8 *p190;
+} X_824421A8;
 
+typedef struct State_824421A8 {
+    int state;
+    float time;
+} State_824421A8;
+
+typedef struct Obj_824421A8 {
+    int pad0;
+    X_824421A8 **owner;
+    State_824421A8 *st;
+} Obj_824421A8;
+
+extern void fn_824424A0(Obj_824421A8 *o, int state);
+extern void fn_825327A8(X_824421A8 *x, const char *name);
+extern int fn_8255FA88(void *p);
+extern float lbl_821CC160;
+
+static __forceinline int check_824421A8(Obj_824421A8 *o)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  iVar2 = **(int **)(param_2 + 8);
-  if (iVar2 == 1) {
-    iVar2 = *(int *)(**(int **)(param_2 + 4) + 400);
-    if ((iVar2 == 0) || (*(int *)(**(int **)(iVar2 + 400) + 0x114) == 0)) {
-      iVar2 = 1;
+    Y_824421A8 *y = (*o->owner)->p190;
+    if (y != 0) {
+        void *p = (*y->p190)->p114;
+        if (p != 0) {
+            return fn_8255FA88(p);
+        }
     }
-    else {
-      iVar2 = fn_8255FA88();
-    }
-    if ((iVar2 == 0) || (**(int **)(param_2 + 8) == 2)) goto LAB_82442310;
-    fn_825327A8(**(unsigned int **)(param_2 + 4),0xffffffff821b999c);
-    uVar1 = ltcg_pool_0_0f;
-    **(unsigned int **)(param_2 + 8) = 2;
-  }
-  else {
-    if (iVar2 == 2) {
-      iVar2 = *(int *)(**(int **)(param_2 + 4) + 400);
-      if ((iVar2 == 0) || (*(int *)(**(int **)(iVar2 + 400) + 0x114) == 0)) {
-        iVar2 = 1;
-      }
-      else {
-        iVar2 = fn_8255FA88();
-      }
-      if (iVar2 != 0) {
-        fn_824424A0(param_2,3);
-      }
-      goto LAB_82442310;
-    }
-    if (iVar2 != 3) goto LAB_82442310;
-    iVar2 = *(int *)(**(int **)(param_2 + 4) + 400);
-    if ((iVar2 == 0) || (*(int *)(**(int **)(iVar2 + 400) + 0x114) == 0)) {
-      iVar2 = 1;
-    }
-    else {
-      iVar2 = fn_8255FA88();
-    }
-    uVar1 = ltcg_pool_0_0f;
-    if ((iVar2 == 0) || (**(int **)(param_2 + 8) == 0)) goto LAB_82442310;
-    **(unsigned int **)(param_2 + 8) = 0;
-  }
-  *(unsigned int *)(*(int *)(param_2 + 8) + 4) = uVar1;
-LAB_82442310:
-  *(float *)(*(int *)(param_2 + 8) + 4) =
-       (float)((double)*(float *)(*(int *)(param_2 + 8) + 4) + param_1);
-  return;
+    return 1;
 }
 
+void fn_824421A8(Obj_824421A8 *o, float dt)
+{
+    float t;
+    switch (o->st->state) {
+    case 3:
+        if (check_824421A8(o) != 0 && o->st->state != 0) {
+            t = lbl_821CC160;
+            o->st->state = 0;
+            o->st->time = t;
+        }
+        break;
+    case 2:
+        if (check_824421A8(o) != 0) {
+            fn_824424A0(o, 3);
+        }
+        break;
+    case 1:
+        if (check_824421A8(o) != 0 && o->st->state != 2) {
+            fn_825327A8(*o->owner, "measuringguywalk");
+            t = lbl_821CC160;
+            o->st->state = 2;
+            o->st->time = t;
+        }
+        break;
+    }
+    o->st->time = o->st->time + dt;
+}

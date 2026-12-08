@@ -1,107 +1,127 @@
-extern int fn_82C10AD0();
-extern int fn_82C10B28();
-extern int fn_82C10F40();
-extern int memcpy();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Blob_82C114C0 { void *data; int size; int cap; } Blob_82C114C0;
+typedef struct Req_82C114C0 {
+  int f0; short f4; unsigned short pad4; unsigned f8; int fc; int f10; int pad14;
+  unsigned __int64 f18; int f20; Blob_82C114C0 *f24;
+} Req_82C114C0;
+typedef struct Node_82C114C0 {
+  int f0; int f4; unsigned short f8; unsigned short pad8; int fc; int f10; int f14; int f18; int pad1c;
+  unsigned __int64 f20; int f28; int *f2c; int f30; int f34; struct Node_82C114C0 *f38; struct Node_82C114C0 *f3c;
+} Node_82C114C0;
+typedef struct Stream_82C114C0 {
+  char pad[0x14]; int f14; Node_82C114C0 *f18; Node_82C114C0 *f1c; int pad20; int f24; int pad28; int f2c;
+} Stream_82C114C0;
+typedef struct VT_82C114C0 { char pad[0x24]; int (*f24)(void *, void *); } VT_82C114C0;
+typedef struct Itf_82C114C0 { VT_82C114C0 *vt; } Itf_82C114C0;
+typedef struct Ctx_82C114C0 {
+  int f0; char pad[0x14]; Itf_82C114C0 *f18; int pad1c; unsigned __int64 f20; unsigned __int64 f28; int f30; char pad2[0x14]; int f48;
+} Ctx_82C114C0;
 
+extern int fn_82C10AD0(int, int, int, void *);
+extern void fn_82C10B28(int, int, void *);
+extern int fn_82C10F40(int, int, void *);
+extern void *memcpy(void *, const void *, unsigned);
+extern void *memset(void *, int, unsigned);
 
-unsigned __int64 fn_82C114C0(unsigned int *param_1,unsigned __int64 param_2,int *param_3)
-
+int fn_82C114C0(Ctx_82C114C0 *param_1, void *param_2, Req_82C114C0 *param_3)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 *puVar4;
-  unsigned __int64 uVar3;
-  __int64 lVar5;
-  unsigned int *puStack_50;
-  int *piStack_4c;
-  int aiStack_48;
-  
-  puStack_50 = (unsigned int *)0x0;
-  piStack_4c = (int *)0x0;
-  aiStack_48 = 0;
-  uVar2 = fn_82C10F40(param_1[0x12],*(unsigned short *)(param_3 + 1) & 0xff,&aiStack_48);
-  if (-1 < (int)uVar2) {
-    if (*(int *)(aiStack_48 + 0x24) == 2) {
-      if ((*param_3 == 0) || (param_3[2] != 0)) {
-        uVar2 = (**(int (***)())(param_1[6] + 0x24))(param_1[6],param_2);
-        if (-1 < (int)uVar2) {
-          return uVar2;
-        }
-        goto LAB_82c116d0;
-      }
-      *(unsigned int *)(aiStack_48 + 0x24) = 1;
-    }
-    uVar2 = fn_82C10AD0(*param_1,0x20,0x40,&puStack_50);
-    if (-1 < (int)uVar2) {
-      puVar4 = (unsigned __int64 *)(puStack_50 + -2);
-      lVar5 = 8;
-      do {
-        puVar4 = puVar4 + 1;
-        *puVar4 = 0;
-        lVar5 = lVar5 + -1;
-      } while (lVar5 != 0);
-      puStack_50[0xf] = 0;
-      puStack_50[0xe] = 0;
-      if (param_3[8] != 0) {
-        uVar2 = fn_82C10AD0(*param_1,0x20,0xc,&piStack_4c);
-        if ((int)uVar2 < 0) goto LAB_82c116d0;
-        *piStack_4c = 0;
-        piStack_4c[1] = 0;
-        piStack_4c[2] = 0;
-        uVar2 = fn_82C10AD0(*param_1,0x20,*(unsigned int *)(param_3[9] + 4),piStack_4c);
-        if ((int)uVar2 < 0) goto LAB_82c116d0;
-        memcpy(*piStack_4c,*(unsigned int *)param_3[9],((unsigned int *)param_3[9])[1]);
-        piStack_4c[1] = *(int *)(param_3[9] + 4);
-        piStack_4c[2] = *(int *)(param_3[9] + 8);
-      }
-      *puStack_50 = (int)param_2;
-      puStack_50[1] = *param_3;
-      *(unsigned short *)(puStack_50 + 2) = *(unsigned short *)(param_3 + 1) & 0xff;
-      puStack_50[3] = param_3[2];
-      puStack_50[4] = param_3[3];
-      puStack_50[5] = param_3[4];
-      puStack_50[6] = param_3[4];
-      puStack_50[0xd] = 0;
-      puStack_50[0xc] = 0;
-      *(unsigned __int64 *)(puStack_50 + 8) = *(unsigned __int64 *)(param_3 + 6);
-      puStack_50[10] = param_3[8];
-      puStack_50[0xb] = piStack_4c;
-      if ((param_3[2] == 0) || (param_3[2] == *(int *)(aiStack_48 + 0x2c))) {
-        *(int *)(aiStack_48 + 0x2c) = param_3[2] + param_3[4];
-        if (*(int *)(aiStack_48 + 0x18) == 0) {
-          *(unsigned int **)(aiStack_48 + 0x18) = puStack_50;
-          *(unsigned int **)(aiStack_48 + 0x1c) = puStack_50;
-          iVar1 = *(int *)(aiStack_48 + 0x18);
-        }
-        else {
-          iVar1 = *(int *)(aiStack_48 + 0x1c);
-          *(unsigned int **)(iVar1 + 0x3c) = puStack_50;
-          puStack_50[0xe] = iVar1;
-          *(unsigned int **)(aiStack_48 + 0x1c) = puStack_50;
-        }
-        *(int *)(aiStack_48 + 0x14) = *(int *)(aiStack_48 + 0x14) + 1;
-        uVar3 = *(unsigned __int64 *)(iVar1 + 0x20);
-        *(unsigned __int64 *)(param_1 + 8) = uVar3;
-        if (param_1[0xc] != 0) {
-          return uVar2;
-        }
-        *(unsigned __int64 *)(param_1 + 10) = uVar3;
-        param_1[0xc] = 1;
-        return uVar2;
-      }
-      uVar2 = 0xffffffff805000d6;
-    }
-  }
-LAB_82c116d0:
-  if (puStack_50 != (unsigned int *)0x0) {
-    fn_82C10B28(*param_1,0x20,&puStack_50);
-  }
-  if (piStack_4c != (int *)0x0) {
-    if (*piStack_4c != 0) {
-      fn_82C10B28(*param_1,0x20);
-    }
-    fn_82C10B28(*param_1,0x20,&piStack_4c);
-  }
-  return uVar2;
-}
+  Node_82C114C0 *node = 0;
+  int *blob = 0;
+  Stream_82C114C0 *stream = 0;
+  int hr;
+  Node_82C114C0 *t;
 
+  hr = fn_82C10F40(param_1->f48, param_3->f4 & 0xff, &stream);
+  if (hr >= 0) {
+    if (stream->f24 == 2) {
+      if (param_3->f0 == 0 || param_3->f8 != 0) {
+        hr = param_1->f18->vt->f24(param_1->f18, param_2);
+        if (hr >= 0) return hr;
+        goto fail;
+      }
+      stream->f24 = 1;
+    }
+    hr = fn_82C10AD0(param_1->f0, 0x20, 0x40, &node);
+    if (hr >= 0) {
+      memset(node, 0, 0x40);
+      node->f3c = 0;
+      node->f38 = 0;
+      if (param_3->f20 != 0) {
+        hr = fn_82C10AD0(param_1->f0, 0x20, 0xc, &blob);
+        if (hr < 0) goto fail;
+        { int *p = blob; p[0] = 0; p[1] = 0; p[2] = 0; }
+        hr = fn_82C10AD0(param_1->f0, 0x20, param_3->f24->size, blob);
+        if (hr < 0) goto fail;
+        memcpy((void *)blob[0], param_3->f24->data, param_3->f24->size);
+        blob[1] = param_3->f24->size;
+        blob[2] = param_3->f24->cap;
+      }
+      node->f0 = (int)param_2;
+      node->f4 = param_3->f0;
+      node->f8 = param_3->f4 & 0xff;
+      node->fc = param_3->f8;
+      node->f10 = param_3->fc;
+      node->f14 = param_3->f10;
+      node->f18 = param_3->f10;
+      node->f34 = 0;
+      node->f30 = 0;
+      node->f20 = param_3->f18;
+      node->f28 = param_3->f20;
+      node->f2c = blob;
+      if (param_3->f8 == 0 || param_3->f8 == stream->f2c) {
+        stream->f2c = param_3->f8 + param_3->f10;
+        if (stream->f18 == 0) {
+          stream->f18 = node;
+          stream->f1c = node;
+          t = stream->f18;
+        } else {
+          t = stream->f1c;
+          t->f3c = node;
+          node->f38 = t;
+          stream->f1c = node;
+        }
+        stream->f14 = stream->f14 + 1;
+        param_1->f20 = t->f20;
+        if (param_1->f30 == 0) {
+          param_1->f28 = t->f20;
+          param_1->f30 = 1;
+        }
+        return hr;
+      }
+      hr = 0x805000d6;
+    }
+  }
+fail:
+  if (node != 0) fn_82C10B28(param_1->f0, 0x20, &node);
+  if (blob != 0) {
+    if (*blob != 0) fn_82C10B28(param_1->f0, 0x20, blob);
+    fn_82C10B28(param_1->f0, 0x20, &blob);
+  }
+  return hr;
+}

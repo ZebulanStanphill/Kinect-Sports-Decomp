@@ -1,25 +1,25 @@
-extern int fn_8267BE38();
-extern int fn_82683270();
-extern int fn_82696330();
-
-
-void fn_826D18D0(int *param_1)
-
+typedef struct Blk_826D18D0 { char pad[0x200]; struct Blk_826D18D0 *next; } Blk_826D18D0;
+typedef struct S_826D18D0 {
+  int a; int b; int c; int d; Blk_826D18D0 **map; unsigned mapsize; int x; Blk_826D18D0 *cur;
+} S_826D18D0;
+extern void fn_82683270(S_826D18D0 *, int);
+extern void fn_82696330(int);
+extern void fn_8267BE38(void *);
+static unsigned lastIdx(S_826D18D0 *s) { return s->mapsize - 1; }
+static int used(S_826D18D0 *s) { return (s->a - s->b) >> 4; }
+void fn_826D18D0(S_826D18D0 *s)
 {
-  int iVar1;
-  
-  fn_82683270(param_1,(__int64)(*param_1 - param_1[1] >> 4) +
-                            ((unsigned __int64)(unsigned int)param_1[5] - 1 & 0x7ffffff) * 0x20);
-  fn_82696330(*param_1);
-  iVar1 = *(int *)(param_1[5] * 4 + param_1[4] + -4);
-  *(int *)(iVar1 + 0x200) = param_1[7];
-  param_1[7] = iVar1;
+  Blk_826D18D0 *b;
+  Blk_826D18D0 *n;
+  fn_82683270(s, (int)(((s->a - s->b) >> 4) + (((unsigned)s->mapsize - 1) & 0x7ffffff) * 32));
+  fn_82696330(s->a);
+  b = s->map[s->mapsize - 1];
+  b->next = s->cur;
+  s->cur = b;
   do {
-    iVar1 = *(int *)(param_1[7] + 0x200);
-    fn_8267BE38();
-    param_1[7] = iVar1;
-  } while (iVar1 != 0);
-  fn_8267BE38(param_1[4]);
-  return;
+    n = s->cur->next;
+    fn_8267BE38(s->cur);
+    s->cur = n;
+  } while (n != 0);
+  fn_8267BE38(s->map);
 }
-

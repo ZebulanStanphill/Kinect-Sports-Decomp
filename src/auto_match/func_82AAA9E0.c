@@ -1,80 +1,80 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82AA9A38();
-extern int fn_82AA9B80();
-extern int fn_82AAA7D8();
-extern int fn_82AAC5E8();
+typedef struct Decoder_82AAA9E0 {
+    char pad00[0x14];
+    unsigned short channelMask;
+    unsigned short flags;
+    int field18;
+    int field1c;
+    int height;
+    int width;
+    char pad28[0xa];
+    unsigned short depth;
+    unsigned short channels;
+} Decoder_82AAA9E0;
 
+extern void fn_82AA9A38(Decoder_82AAA9E0 *, int, void *, int, void *, unsigned int, unsigned int, int, int);
+extern void fn_82AA9B80(int, int, int, void *, int, void *, unsigned int, unsigned int, int, int, int, int);
+extern void fn_82AAA7D8(int, int, void *, int, void *, int, unsigned int, int);
+extern void fn_82AAC5E8(void *, void *, int, int);
 
-unsigned __int64
-fn_82AAA9E0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5,
-             unsigned __int64 param_6,unsigned __int64 param_7,unsigned int param_8)
-
+int fn_82AAA9E0(Decoder_82AAA9E0 *decoder, void *output, int stride, int row, int index, void *input,
+                void *buffer, int scale)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  unsigned __int64 uVar4;
-  unsigned short uVar5;
-  int iVar6;
-  bool bVar7;
-  unsigned short uVar8;
-  int iVar9;
-  
-  uVar2 = *(unsigned int *)(param_1 + 0x24);
-  uVar4 = (unsigned __int64)uVar2;
-  iVar6 = *(int *)(param_1 + 0x20) >> (param_8 & 0x3f);
-  iVar9 = param_3;
-  if (param_8 != 1) {
-    iVar9 = param_3 >> 2;
-    if (param_8 == 2) {
-      uVar4 = (unsigned __int64)((int)uVar2 >> 2);
-    }
-    else if (param_8 == 3) {
-      uVar4 = (unsigned __int64)((int)uVar2 >> 2);
-    }
-    else {
-      iVar9 = param_3;
-      if (param_8 == 4) {
-        uVar4 = (unsigned __int64)((int)uVar2 >> 4);
-        iVar9 = param_3 >> 4;
-      }
-    }
-  }
-  uVar5 = *(unsigned short *)(param_1 + 0x16);
-  uVar8 = *(unsigned short *)(param_1 + 0x34);
-  if ((uVar5 & 0xf0) == 0x40) {
-    iVar6 = *(int *)(param_1 + 0x20) >> 1;
-    param_5 = param_5 >> 1;
-    uVar8 = 4;
-  }
-  if (((int)param_4 < 0) || (iVar6 <= (int)param_4)) {
-    return 0xffffffffffffffff;
-  }
-  bVar3 = *(int *)(param_1 + 0x18) == 0;
-  bVar7 = *(int *)(param_1 + 0x1c) == 0;
-  if (((uVar5 & 0x1000) != 0) &&
-     ((1 << (*(unsigned short *)(param_1 + 0x34) - 1 & 0x3f) & (unsigned int)*(unsigned short *)(param_1 + 0x14)) != 0)) {
-    bVar7 = true;
-  }
-  uVar1 = *(unsigned short *)(param_1 + 0x32);
-  uVar5 = uVar5 >> 4 & 0xf;
-  if (uVar8 < 3) {
-    uVar5 = -(unsigned short)(uVar5 == 4) & uVar5;
-  }
-  if (uVar5 != 0) {
-    if (uVar5 < 4) {
-      fn_82AA9B80(uVar8,uVar4,param_5,param_6,iVar9,param_7,bVar3,bVar7);
-      goto LAB_82aaab74;
-    }
-    if (uVar5 == 4) {
-      fn_82AAA7D8();
-      goto LAB_82aaab74;
-    }
-  }
-  fn_82AA9A38(param_1,param_5,param_6,iVar9,param_7,bVar3,bVar7,uVar1);
-LAB_82aaab74:
-  fn_82AAC5E8(param_2,param_7,param_4,uVar1);
-  return 0;
-}
+    int width = decoder->width;
+    int height = decoder->height;
+    int maxRow = height >> scale;
+    int channels = decoder->channels;
+    int count = channels;
+    int enabled = 0;
+    unsigned short flags;
+    int format;
+    int depth;
+    unsigned int first;
+    unsigned int second;
 
+    switch (scale) {
+    case 4:
+        width >>= 4;
+        stride >>= 4;
+        break;
+    case 1:
+        enabled = 1;
+        break;
+    case 3:
+        width >>= 2;
+        stride >>= 2;
+        enabled = 1;
+        break;
+    case 2:
+        width >>= 2;
+        stride >>= 2;
+        break;
+    }
+    flags = decoder->flags;
+    if ((flags & 0xf0) == 0x40) {
+        maxRow = height >> 1;
+        index >>= 1;
+        count = 4;
+    }
+    if (row < 0 || row >= maxRow)
+        return -1;
+    first = decoder->field18 == 0;
+    second = decoder->field1c == 0;
+    if ((flags & 0x1000) && (decoder->channelMask & (1 << (channels - 1))))
+        second = 1;
+    depth = decoder->depth;
+    format = (flags >> 4) & 15;
+    if (count < 3)
+        format = format == 4 ? 4 : 0;
+    if (format <= 0) {
+        fn_82AA9A38(decoder, index, input, stride, buffer, first, second, depth, enabled);
+    } else if (format <= 3) {
+        fn_82AA9B80(count, width, index, input, stride, buffer, first, second, format, (flags >> 12) & 1,
+                    depth, enabled);
+    } else if (format == 4) {
+        fn_82AAA7D8(width, index, input, stride, buffer, (flags >> 6) & 15, first, depth);
+    } else {
+        fn_82AA9A38(decoder, index, input, stride, buffer, first, second, depth, enabled);
+    }
+    fn_82AAC5E8(output, buffer, row, depth);
+    return 0;
+}

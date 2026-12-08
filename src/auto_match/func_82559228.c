@@ -1,55 +1,80 @@
-extern unsigned int *auStack_2c;
-extern int fn_82559368();
-extern int fn_8256BF18();
-extern int fn_8256CC50();
-extern int fn_8259BB38();
-extern int fn_8265BF48();
-extern int fn_82A1E0C0();
-extern int fn_82A1E2C0();
-extern int fn_82A1E508();
-extern int fn_82A1E650();
-extern int fn_82A1E6A0();
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8327FBE4;
-extern unsigned int lbl_8327FBE8;
-extern unsigned int lbl_8327FBF0;
-extern unsigned int lbl_8327FC04;
-extern unsigned int uStack_30;
+typedef struct {
+    unsigned char pad[0x2a88];
+    int status; /* 0x2a88 */
+} Queue_82559228;
 
+typedef struct {
+    unsigned char pad[0x24];
+    void *thread;    /* 0x24 */
+    void *wakeEvent; /* 0x28 */
+    unsigned int reserved;
+    void *stopEvent; /* 0x30 */
+    unsigned int job;
+    unsigned int jobStatus;
+    unsigned char pad2[8];
+    void *completeEvent; /* 0x44 */
+} State_82559228;
+
+typedef struct {
+    unsigned char pad[0x10];
+    unsigned char first[0x18];
+    unsigned char second[4];
+} Node_82559228;
+
+typedef struct {
+    unsigned int reserved;
+    Node_82559228 *end; /* 0x04 */
+} Hash_82559228;
+
+extern Queue_82559228 *lbl_8320A898;
+extern State_82559228 lbl_8327FBC0;
+extern void *fn_82A1E6A0(void *, int, int, const char *);
+extern void *fn_82A1E0C0(void *, unsigned int, void *, void *, unsigned int, void *);
+extern unsigned int fn_82559588(void *);
+extern void fn_82559368(const char *, unsigned int *, unsigned int *);
+extern void fn_82A1E650(void *, unsigned int);
+extern unsigned int fn_8265BF48(const char *, unsigned char);
+extern void *fn_8256BF18(void);
+extern Node_82559228 **fn_8259BB38(Node_82559228 **, Hash_82559228 *, unsigned int *);
+extern void fn_8256CC50(Hash_82559228 *, void *, void *, unsigned int);
+extern int fn_82A1E508(void *, unsigned int);
+extern int fn_82A1E2C0(void *);
 
 void fn_82559228(void)
-
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uStack_30;
-  unsigned int auStack_2c [11];
-  
-  enforceInOrderExecutionIO();
-  *(unsigned int *)(lbl_8320A898 + 0x2a88) = 0;
-  lbl_8327FBF0 = fn_82A1E6A0(0,1,0,0);
-  lbl_8327FBE8 = fn_82A1E6A0(0,1,0,0);
-  lbl_8327FBE4 = fn_82A1E0C0(0,0x4000,0xffffffff82559588,0,4,0);
-  lVar1 = fn_82A1E6A0(0,1,0,0);
-  lbl_8327FC04 = (int)lVar1;
-  if ((lVar1 != 0) && (lbl_8327FC04 != -1)) {
-    fn_82559368(0xffffffff821c5154,0xffffffff8327fbf4,0xffffffff8327fbf8);
-    fn_82A1E650(lbl_8327FC04,0xffffffffffffffff);
-  }
-  uVar2 = fn_8265BF48(0xffffffff821c517c,0);
-  iVar3 = fn_8256BF18();
-  uStack_30 = (unsigned int)uVar2;
-  fn_8259BB38(auStack_2c,iVar3,&uStack_30);
-  uVar4 = (unsigned __int64)auStack_2c[0];
-  if (uVar4 != *(unsigned int *)(iVar3 + 4)) {
-    fn_8256CC50(iVar3,uVar4 + 0x10,uVar4 + 0x28,uVar2);
-  }
-  if (lbl_8327FBE4 != 0) {
-    fn_82A1E508(lbl_8327FBE4,4);
-    fn_82A1E2C0(lbl_8327FBE4);
-  }
-  return;
-}
+    Queue_82559228 *queue = lbl_8320A898;
+    void *event;
+    unsigned char *first;
+    unsigned char *second;
+    unsigned int id;
+    unsigned int key;
+    Hash_82559228 *table;
+    Node_82559228 *node;
 
+    __emit(0x7c0006ac);
+    queue->status = 0;
+    lbl_8327FBC0.stopEvent = fn_82A1E6A0(0, 1, 0, 0);
+    lbl_8327FBC0.wakeEvent = fn_82A1E6A0(0, 1, 0, 0);
+    lbl_8327FBC0.thread = fn_82A1E0C0(0, 0x4000, fn_82559588, 0, 4, 0);
+    event = fn_82A1E6A0(0, 1, 0, 0);
+    lbl_8327FBC0.completeEvent = event;
+    if (event != 0 && (int)event != -1) {
+        fn_82559368("AMID_BRS_XMV_incubation_test_output_xmv", &lbl_8327FBC0.job, &lbl_8327FBC0.jobStatus);
+        fn_82A1E650(lbl_8327FBC0.completeEvent, (unsigned int)-1);
+    }
+
+    id = fn_8265BF48("AMID_BRS_script_olympus_frontend_main_default_gbox", 0);
+    table = fn_8256BF18();
+    key = id;
+    fn_8259BB38(&node, table, &key);
+    if (node != table->end) {
+        first = node->first;
+        second = first + sizeof(node->first);
+        fn_8256CC50(table, first, second, id);
+    }
+
+    if (lbl_8327FBC0.thread != 0) {
+        fn_82A1E508(lbl_8327FBC0.thread, 4);
+        fn_82A1E2C0(lbl_8327FBC0.thread);
+    }
+}

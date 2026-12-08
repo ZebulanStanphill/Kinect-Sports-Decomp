@@ -1,40 +1,61 @@
-#include "xdk/vectorintrinsics.h"
+// Havok convex transform shape: asks the child shape for a point in child space (vtable slot 13),
+// then writes it transformed by the transform at +0x20 (hkVector4::setTransformedPos).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_82D3D870(unsigned int r3, unsigned int r4)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef struct Child_82D3D870 Child_82D3D870;
+typedef struct VTable_82D3D870 {
+    void *pad[13];
+    void (*getPoint)(Child_82D3D870 *self, __vector4 *out);
+} VTable_82D3D870;
+struct Child_82D3D870 {
+    VTable_82D3D870 *vt;
+};
+
+typedef struct Rotation_82D3D870 {
+    __vector4 col[3];
+} Rotation_82D3D870;
+
+typedef struct Transform_82D3D870 {
+    Rotation_82D3D870 rotation;
+    __vector4 translation;
+} Transform_82D3D870;
+
+typedef struct Shape_82D3D870 {
+    char pad[0x18];
+    Child_82D3D870 *child;          // 0x18
+    char pad1[4];
+    Transform_82D3D870 transform;   // 0x20
+} Shape_82D3D870;
+
+static __forceinline void RotatedDir(__vector4 *self, const Rotation_82D3D870 *r, const __vector4 *b)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    __vector4 b0 = __vspltw(*b, 0);
+    __vector4 r0 = __vmulfp(r->col[0], b0);
+    __vector4 b1 = __vspltw(*b, 1);
+    __vector4 b2 = __vspltw(*b, 2);
+    __vector4 r1 = __vmaddfp(r->col[1], b1, r0);
+    *self = __vmaddfp(r->col[2], b2, r1);
+}
 
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r30 = r4;
-    r4 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (52))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = ((unsigned int)stack) + (80);
-    r11 = r31 + (32);
-    r8 = 16;
-    r7 = 32;
-    r6 = 48;
-    v0 = *(const __vector4 *)(r9);
-    v10 = __vspltw(v0, 0x0);
-    v9 = *(const __vector4 *)(r11);
-    v12 = __vspltw(v0, 0x1);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v0 = __vspltw(v0, 0x2);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v8 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    v10 = __vmulfp(v9, v10);
-    v12 = __vmaddfp(v11, v12, v10);
-    v0 = __vmaddfp(v13, v0, v12);
-    v7 = __vaddfp(v0, v8);
-    *(__vector4 *)(r30) = v7;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline void TransformedPos(__vector4 *self, const Transform_82D3D870 *t, const __vector4 *b)
+{
+    __vector4 rotated;
+
+    RotatedDir(&rotated, &t->rotation, b);
+    *self = __vaddfp(rotated, t->translation);
+}
+
+void fn_82D3D870(Shape_82D3D870 *self, __vector4 *out)
+{
+    __vector4 local;
+
+    self->child->vt->getPoint(self->child, &local);
+    TransformedPos(out, &self->transform, &local);
 }

@@ -1,25 +1,26 @@
-#define true 1
+typedef struct Queue_828866B8 {
+    char pad0[0x24];
+    void *entries[20];
+    int head;
+    int tail;
+} Queue_828866B8;
 
+typedef struct Owner_828866B8 {
+    char pad0[0x38];
+    Queue_828866B8 *queue;
+} Owner_828866B8;
 
-unsigned __int64 fn_828866B8(int param_1,int param_2)
-
+int fn_828866B8(Owner_828866B8 *owner, void *item)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  iVar1 = *(int *)(param_1 + 0x38);
-  uVar3 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x74);
-  iVar2 = *(int *)((int)((uVar3 + 9 & 0xffffffff) << 2) + iVar1);
-  while( true ) {
-    if (iVar2 == param_2) {
-      return 1;
-    }
-    if ((int)uVar3 == *(int *)(iVar1 + 0x78)) break;
-    uVar3 = uVar3 + 1;
-    uVar3 = -(((uVar3 & 0xffffffff) >> 0x1f) + (unsigned __int64)(uVar3 < 0x14)) & uVar3;
-    iVar2 = *(int *)((int)((uVar3 + 9 & 0xffffffff) << 2) + iVar1);
-  }
-  return 0;
-}
+    Queue_828866B8 *q = owner->queue;
+    int i = q->head;
 
+    while (q->entries[i] != item) {
+        if (i == q->tail) {
+            return 0;
+        }
+        i++;
+        i = (i < 20) ? i : 0;
+    }
+    return 1;
+}

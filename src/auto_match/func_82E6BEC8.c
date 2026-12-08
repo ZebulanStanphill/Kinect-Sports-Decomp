@@ -1,130 +1,119 @@
-#include "xdk/vectorintrinsics.h"
+// Audio encoder: quantises a block's float coefficients (four at a time) by 1 / step[qindex]
+// (index capped at 0x101), rounding to nearest, into sign-magnitude ints (sign bit set for
+// positive values) in the encoder's buffer; when any magnitude exceeds the encoder's limit, flags
+// an overflow and stops. Otherwise run-length codes the result as (zero run, value) pairs after a
+// count word and records whether any non-zero value was seen.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_821CE890[];
-extern float lbl_83248A10;
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vrfin(__vector4 v);
+__vector4 __vandc(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfpR(__vector4 a, __vector4 b, unsigned int *cr);
+__vector4 __vctsxs(__vector4 v, int shift);
+__vector4 __vmaxfp(__vector4 a, __vector4 b);
 
-void fn_82E6BEC8(unsigned int r3, unsigned int r4)
+extern float lbl_83248A10[];           /* quantiser step sizes */
+extern const __vector4 lbl_821CE890;   /* zero */
+extern const __vector4 lbl_8209AB20;   /* sign mask */
+
+typedef struct Encoder_82E6BEC8 {
+    char pad0[0x38];
+    int limit;          /* 0x38 */
+    char pad3c[0x100];
+    unsigned int *quant;   /* 0x13c */
+} Encoder_82E6BEC8;
+
+typedef struct Context_82E6BEC8 {
+    Encoder_82E6BEC8 *encoder;   /* 0x0 */
+    char pad4[0x77c0];
+    int overflow;                /* 0x77c4 */
+    int qindex;                  /* 0x77c8 */
+} Context_82E6BEC8;
+
+typedef struct Info_82E6BEC8 {
+    char pad0[0x24];
+    int count;   /* 0x24 */
+} Info_82E6BEC8;
+
+typedef struct Block_82E6BEC8 {
+    const Info_82E6BEC8 *info;   /* 0x0 */
+    char pad4[0x58];
+    const __vector4 *coefs;      /* 0x5c */
+    char pad60[0x58];
+    unsigned int *runs;                   /* 0xb8 */
+    char padbc[0x18];
+    int nonzero;                 /* 0xd4 */
+} Block_82E6BEC8;
+
+int fn_82E6BEC8(Context_82E6BEC8 *ctx, Block_82E6BEC8 *block)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r30, r31;
-    double f0, f9, f10, f11, f12, f13;
-    __vector4 v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
-    unsigned int cr6;
+    int n = block->info->count;
+    const __vector4 *in = block->coefs;
+    int qindex = ctx->qindex;
+    unsigned int *q;
+    __vector4 scale, limit, zero, sign, peak;
+    float inv, lim;
+    unsigned int cr;
+    unsigned int *runs;
+    unsigned int run;
+    int i, k, pos, nonzero;
 
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r10 = (unsigned int)(*(const unsigned int *)((r4)));
-    r6 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (30664))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (92))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    if (((int)(r11) <= (int)(257))) goto L_82E6BEF0;
-    r11 = 257;
-L_82E6BEF0:
-    r10 = (unsigned int)&lbl_83248A10;
-    r7 = (unsigned int)(*(const unsigned int *)((r6)));
-    r5 = (r11 << 2);
-    r11 = (unsigned int)&lbl_83248A10;
-    r3 = 0;
-    r10 = (unsigned int)&lbl_821CE890;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (316))));
-    r31 = (unsigned int)&lbl_8209AB20;
-    f13 = (double)(*(const float *)(((const char *)(r5) + (int)(r11))));
-    *(unsigned int *)(((char *)(r4) + (212))) = (unsigned int)(r3);
-    r5 = (unsigned int)(*(const unsigned int *)((r6)));
-    r11 = (unsigned int)&lbl_821CE890;
-    r10 = (unsigned int)&lbl_8209AB20;
-    f12 = (double)(float)(f0 / f13);
-    *(float *)((stack + (-32))) = (float)(f12);
-    v61 = *(const __vector4 *)(r11);
-    v62 = *(const __vector4 *)(r10);
-    v63 = v61;
-    *(float *)((stack + (-28))) = (float)(f12);
-    *(float *)((stack + (-24))) = (float)(f12);
-    *(float *)((stack + (-20))) = (float)(f12);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (56))));
-    r11 = r5;
-    *(unsigned __int64 *)((stack + (-48))) = (unsigned __int64)(r11);
-    f11 = (double)(*(const double *)((stack + (-48))));
-    f10 = (double)(__int64)(f11);
-    f9 = ((double)(float)(f10));
-    *(float *)((stack + (-48))) = (float)(f9);
-    *(float *)((stack + (-44))) = (float)(f9);
-    *(float *)((stack + (-40))) = (float)(f9);
-    *(float *)((stack + (-36))) = (float)(f9);
-    if (((int)(r8) <= (int)(0))) goto L_82E6BFCC;
-    r10 = r8 + (-1);
-    r11 = r7;
-    r10 = (r10 >> 2);
-    r9 = r9 - r7;
-    r10 = r10 + (1);
-    ctr = r10;
-    r10 = ((unsigned int)stack) + (-32);
-    v60 = *(const __vector4 *)(r10);
-L_82E6BF9C:
-    v59 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
-    v58 = __vmulfp(v59, v60);
-    v57 = __vrfin(v58);
-    v56 = __vandc(v57, v62);
-    v55 = __vcmpgtfp(v57, v61);
-    v54 = __vctsxs(v56, 0x0);
-    v63 = __vmaxfp(v56, v63);
-    v53 = __vand(v55, v62);
-    v52 = __vor(v54, v53);
-    *(__vector4 *)(r11) = v52;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_82E6BF9C;
-L_82E6BFCC:
-    r11 = ((unsigned int)stack) + (-48);
-    v51 = *(const __vector4 *)(r11);
-    v50 = __vcmpgtfpR(v63, v51, &cr6);
-    if ((cr6 & 0x20)) goto L_82E6BFF4;
-    r11 = 1;
-    r3 = 0;
-    *(unsigned int *)(((char *)(r6) + (30660))) = (unsigned int)(r11);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
-L_82E6BFF4:
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (184))));
-    r9 = r3;
-    r10 = r3;
-    r5 = r3;
-    *(unsigned int *)(((char *)(r6) + (-4))) = (unsigned int)(r3);
-    if (((int)(r8) <= (int)(0))) goto L_82E6C06C;
-    r11 = r6;
-    ctr = r8;
-L_82E6C018:
-    r8 = (unsigned int)(*(const unsigned int *)((r7)));
-    if (((r8) != (0))) goto L_82E6C02C;
-    r9 = r9 + (1);
-    goto L_82E6C044;
-L_82E6C02C:
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r5 = 1;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = r10 + (2);
-    r9 = r3;
-    r11 = r11 + (4);
-L_82E6C044:
-    r7 = r7 + (4);
-    if (--ctr != 0) goto L_82E6C018;
-    if (((r9) == (0))) goto L_82E6C06C;
-    r11 = r10 + (1);
-    r8 = (r10 << 2);
-    r7 = (r11 << 2);
-    r10 = r11 + (1);
-    *(unsigned int *)(((const char *)(r8) + (int)(r6))) = (unsigned int)(r9);
-    *(unsigned int *)(((const char *)(r7) + (int)(r6))) = (unsigned int)(r3);
-L_82E6C06C:
-    *(unsigned int *)(((char *)(r6) + (-4))) = (unsigned int)(r10);
-    r3 = 0;
-    *(unsigned int *)(((char *)(r4) + (212))) = (unsigned int)(r5);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+    if (qindex > 0x101) {
+        qindex = 0x101;
+    }
+    q = ctx->encoder->quant;
+    inv = 1.0f / lbl_83248A10[qindex];
+    block->nonzero = 0;
+    scale.vector4_f32[0] = inv;
+    scale.vector4_f32[1] = inv;
+    scale.vector4_f32[2] = inv;
+    scale.vector4_f32[3] = inv;
+    zero = lbl_821CE890;
+    sign = lbl_8209AB20;
+    peak = zero;
+    lim = (float)ctx->encoder->limit;
+    limit.vector4_f32[0] = lim;
+    limit.vector4_f32[1] = lim;
+    limit.vector4_f32[2] = lim;
+    limit.vector4_f32[3] = lim;
+    for (i = 0, k = 0; i < n; i += 4, k++) {
+        __vector4 r = __vrfin(__vmulfp(in[k], scale));
+        __vector4 m = __vandc(r, sign);
+        __vector4 s = __vand(__vcmpgtfp(r, zero), sign);
+        peak = __vmaxfp(m, peak);
+        ((__vector4 *)q)[k] = __vor(__vctsxs(m, 0), s);
+    }
+    __vcmpgtfpR(peak, limit, &cr);
+    if (!(cr & 0x20)) {
+        ctx->overflow = 1;
+        return 0;
+    }
+    runs = block->runs;
+    run = 0;
+    pos = 0;
+    nonzero = 0;
+    runs[-1] = 0;
+    for (i = 0; i < n; i++) {
+        unsigned int value = q[i];
+        if (value == 0) {
+            run++;
+        } else {
+            nonzero = 1;
+            runs[pos++] = run;
+            runs[pos++] = value;
+            run = 0;
+        }
+    }
+    if (run != 0) {
+        runs[pos++] = run;
+        runs[pos++] = 0;
+    }
+    runs[-1] = pos;
+    block->nonzero = nonzero;
+    return 0;
 }

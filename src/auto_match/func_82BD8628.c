@@ -1,101 +1,123 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82BD7EF8();
-extern unsigned int lbl_82005758;
+typedef struct Packet_82BD8628 {
+    char pad0[0x18];
+    unsigned __int64 offset; /* 0x18 */
+} Packet_82BD8628;
 
+typedef struct Node_82BD8628 {
+    Packet_82BD8628 *packet;      /* 0x0 */
+    struct Node_82BD8628 *next;   /* 0x4 */
+} Node_82BD8628;
 
-void fn_82BD8628(int param_1)
+typedef struct List_82BD8628 {
+    Node_82BD8628 *head; /* 0x0 */
+    Node_82BD8628 *tail; /* 0x4 */
+} List_82BD8628;
 
+typedef struct Sender_82BD8628 {
+    char pad0[0x10];
+    unsigned __int64 queued; /* 0x010 */
+    char pad18[0x10];
+    unsigned __int64 window; /* 0x028 */
+    char pad30[0x14];
+    unsigned short level;    /* 0x044 */
+    char pad46[2];
+    unsigned short baseLevel; /* 0x048 */
+    char pad4a[6];
+    double history[25];      /* 0x050 */
+    double target;           /* 0x118 */
+    double alpha;            /* 0x120 */
+    double weight;           /* 0x128 */
+    unsigned int received;   /* 0x130 */
+    int pad134;
+    unsigned int acked;      /* 0x138 */
+    char pad13c[0x180 - 0x13c];
+    List_82BD8628 freeNodes; /* 0x180 */
+    List_82BD8628 pending;   /* 0x188 */
+} Sender_82BD8628;
+
+extern double fabs(double x);
+#pragma intrinsic(fabs)
+extern void *fn_82BD7EF8(List_82BD8628 *list);
+
+static __forceinline void RemoveHead(List_82BD8628 *list)
 {
-  int *piVar1;
-  int iVar2;
-  bool bVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  int *piVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  
-  dVar8 = (double)*(unsigned int *)(param_1 + 0x130);
-  uVar5 = (unsigned __int64)*(unsigned short *)(param_1 + 0x44) - (unsigned __int64)*(unsigned short *)(param_1 + 0x48);
-  dVar10 = lbl_82005758;
-  if ((double)*(unsigned int *)(param_1 + 0x138) / dVar8 < lbl_82005758) {
-    dVar10 = (double)*(unsigned int *)(param_1 + 0x138) / dVar8;
-  }
-  dVar8 = *(double *)(param_1 + 0x120) * dVar8;
-  if (lbl_82005758 <= dVar8) {
-    dVar8 = lbl_82005758;
-  }
-  dVar9 = lbl_82005758 - dVar8;
-  *(double *)(param_1 + 0x128) = dVar8;
-  iVar2 = (int)((uVar5 + 10 & 0x1fffffff) << 3);
-  *(double *)(iVar2 + param_1) = dVar9 * *(double *)(iVar2 + param_1) + dVar8 * dVar10;
-  dVar8 = *(double *)(param_1 + 0x118);
-  *(unsigned int *)(param_1 + 0x130) = 0;
-  *(unsigned int *)(param_1 + 0x138) = 0;
-  dVar10 = *(double *)(iVar2 + param_1);
-  if (dVar8 <= dVar10) {
-    if ((((uVar5 + 1 & 0xffffffff) < 0x19) &&
-        (ABS(*(double *)((int)((uVar5 + 0xb & 0xffffffff) << 3) + param_1) - dVar8) <
-         ABS(dVar10 - dVar8))) && (*(__int64 *)(param_1 + 0x10) != 0)) {
-      uVar5 = *(__int64 *)(param_1 + 0x28) + 0x14;
-      *(__int64 *)(param_1 + 0x10) = *(__int64 *)(param_1 + 0x10) + -0x14;
-      *(unsigned __int64 *)(param_1 + 0x28) = uVar5;
-      *(short *)(param_1 + 0x44) = (short)(uVar5 / 0x14);
-    }
-  }
-  else if (((uVar5 & 0xffffffff) != 0) &&
-          (ABS(*(double *)((int)((uVar5 + 9 & 0xffffffff) << 3) + param_1) - dVar8) <
-           ABS(dVar10 - dVar8))) {
-    piVar1 = *(int **)(param_1 + 0x188);
-    piVar7 = (int *)(param_1 + 0x188);
-    uVar5 = *(__int64 *)(param_1 + 0x28) - 0x14;
-    *(unsigned __int64 *)(param_1 + 0x28) = uVar5;
-    *(short *)(param_1 + 0x44) = (short)(uVar5 / 0x14);
-    if (piVar1 != (int *)0x0) {
-      iVar2 = *piVar1;
-      uVar5 = *(unsigned __int64 *)(iVar2 + 0x18);
-      *(__int64 *)(param_1 + 0x10) = *(__int64 *)(param_1 + 0x10) + 0x14;
-      iVar4 = fn_82BD7EF8(piVar7);
-      if ((iVar4 != 0) && (uVar5 < *(unsigned __int64 *)(param_1 + 0x10))) {
-        piVar6 = (int *)*piVar7;
-        uVar5 = uVar5 + 0x14;
-        bVar3 = false;
-        if (piVar6 != (int *)0x0) {
-          do {
-            if (uVar5 < *(unsigned __int64 *)(*piVar6 + 0x18)) break;
-            if (*(unsigned __int64 *)(*piVar6 + 0x18) == uVar5) {
-              bVar3 = true;
-            }
-            piVar6 = (int *)piVar6[1];
-          } while (piVar6 != (int *)0x0);
-          if (bVar3) {
-            iVar2 = *piVar7;
-            if (iVar2 != 0) {
-              if (iVar2 == *(int *)(param_1 + 0x18c)) {
-                *(unsigned int *)(param_1 + 0x18c) = 0;
-              }
-              *piVar7 = *(int *)(iVar2 + 4);
-              *(unsigned int *)(iVar2 + 4) = 0;
-            }
-            piVar1[1] = 0;
-            if (*(int *)(param_1 + 0x184) == 0) {
-              *(int **)(param_1 + 0x180) = piVar1;
-            }
-            else {
-              *(int **)(*(int *)(param_1 + 0x184) + 4) = piVar1;
-            }
-            *(int **)(param_1 + 0x184) = piVar1;
-            return;
-          }
+    Node_82BD8628 *node = list->head;
+    if (node != 0) {
+        if (node == list->tail) {
+            list->tail = 0;
         }
-        *(__int64 *)(iVar2 + 0x18) = *(__int64 *)(iVar2 + 0x18) + 0x14;
-      }
+        list->head = node->next;
+        node->next = 0;
     }
-  }
-  return;
 }
 
+static __forceinline void Append(List_82BD8628 *list, Node_82BD8628 *node)
+{
+    node->next = 0;
+    if (list->tail != 0) {
+        list->tail->next = node;
+    } else {
+        list->head = node;
+    }
+    list->tail = node;
+}
+
+void fn_82BD8628(Sender_82BD8628 *self)
+{
+    double received = (double)self->received;
+    double acked = (double)self->acked;
+    unsigned int index = self->level - self->baseLevel;
+    double ratio;
+    double weight;
+    double target;
+    double current;
+
+    ratio = acked / received < 1.0 ? acked / received : 1.0;
+    weight = self->alpha * received;
+    if (weight >= 1.0) {
+        weight = 1.0;
+    }
+    self->weight = weight;
+    self->history[index] = (1.0 - weight) * self->history[index] + weight * ratio;
+    target = self->target;
+    self->received = 0;
+    self->acked = 0;
+    current = self->history[index];
+    if (current < target) {
+        if (index != 0 && fabs(self->history[index - 1] - target) < fabs(current - target)) {
+            Node_82BD8628 *head;
+            self->window -= 20;
+            self->level = (unsigned short)(self->window / 20);
+            head = self->pending.head;
+            if (head != 0) {
+                Packet_82BD8628 *packet = head->packet;
+                unsigned __int64 offset = packet->offset;
+                self->queued += 20;
+                if (fn_82BD7EF8(&self->pending) != 0 && self->queued > offset) {
+                    Node_82BD8628 *node;
+                    int found = 0;
+                    offset += 20;
+                    for (node = self->pending.head; node != 0; node = node->next) {
+                        if (node->packet->offset > offset) {
+                            break;
+                        }
+                        if (node->packet->offset == offset) {
+                            found = 1;
+                        }
+                    }
+                    if (found) {
+                        RemoveHead(&self->pending);
+                        Append(&self->freeNodes, head);
+                        return;
+                    }
+                    packet->offset += 20;
+                }
+            }
+        }
+    } else if (index + 1 < 25 && fabs(self->history[index + 1] - target) < fabs(current - target) &&
+               self->queued != 0) {
+        self->queued -= 20;
+        self->window += 20;
+        self->level = (unsigned short)(self->window / 20);
+    }
+}

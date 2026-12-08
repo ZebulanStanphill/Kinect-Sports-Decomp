@@ -1,35 +1,29 @@
-extern unsigned int *auStack_30;
-extern unsigned int uStack_14;
-extern unsigned int uStack_16;
-extern unsigned int uStack_18;
-extern unsigned int uStack_1a;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_1e;
+typedef struct TimeFields_82A2C868 {
+    short year; /* 0x00 */
+    short month; /* 0x02 */
+    short day; /* 0x04 */
+    short hour; /* 0x06 */
+    short minute; /* 0x08 */
+    short second; /* 0x0a */
+    short milliseconds; /* 0x0c */
+    short weekday; /* 0x0e */
+} TimeFields_82A2C868;
 
+extern unsigned char RtlTimeFieldsToTime(TimeFields_82A2C868 *fields, unsigned __int64 *time);
 
-unsigned __int64 fn_82A2C868(unsigned __int64 param_1)
-
+unsigned __int64 fn_82A2C868(unsigned int packed)
 {
-  unsigned short uVar1;
-  char cVar2;
-  unsigned __int64 auStack_30 [2];
-  short sStack_20;
-  unsigned short uStack_1e;
-  unsigned short uStack_1c;
-  unsigned short uStack_1a;
-  unsigned short uStack_18;
-  unsigned short uStack_16;
-  unsigned short uStack_14;
-  
-  uVar1 = (unsigned short)(param_1 >> 0x10);
-  uStack_1e = uVar1 >> 5 & 0xf;
-  uStack_1c = uVar1 & 0x1f;
-  uStack_16 = (unsigned short)((param_1 & 0xffffffff) << 1) & 0x3e;
-  uStack_1a = (unsigned short)((param_1 & 0xffffffff) >> 0xb) & 0x1f;
-  uStack_18 = (unsigned short)((param_1 & 0xffffffff) >> 5) & 0x3f;
-  sStack_20 = (uVar1 >> 9) + 0x7bc;
-  uStack_14 = 0;
-  cVar2 = RtlTimeFieldsToTime(&sStack_20,auStack_30);
-  return -(unsigned __int64)(cVar2 != '\0') & auStack_30[0];
+    unsigned __int64 time;
+    unsigned short date = (unsigned short)(packed >> 16);
+    unsigned char valid;
+    TimeFields_82A2C868 fields;
+    fields.month = (date >> 5) & 15;
+    fields.day = date & 31;
+    fields.second = (packed & 31) * 2;
+    fields.hour = (packed >> 11) & 31;
+    fields.minute = (packed >> 5) & 63;
+    fields.year = (date >> 9) + 1980;
+    fields.milliseconds = 0;
+    valid = RtlTimeFieldsToTime(&fields, &time);
+    return (valid != 0 ? -1 : 0) & time;
 }
-

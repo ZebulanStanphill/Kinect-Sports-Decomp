@@ -1,63 +1,52 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_825BBEF0();
+typedef struct Edge_825BBEF0 {
+    float padding[2];
+    float height;
+    float slope;
+    float intercept;
+} Edge_825BBEF0;
 
-__vector4 fn_825BBDF8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Region_825BBDF8 {
+    char pad0[0x20];
+    __vector4 center;
+    Edge_825BBEF0 *edgesBegin;
+    Edge_825BBEF0 *edgesEnd;
+    char pad38[0x4c - 0x38];
+    float radius;
+} Region_825BBDF8;
+
+extern int fn_825BBEF0(__vector4 point, float width, const Edge_825BBEF0 *first, const Edge_825BBEF0 *second);
+
+int fn_825BBDF8(Region_825BBDF8 *self, const __vector4 *point, int checkRadius)
 {
-    __declspec(align(16)) unsigned char stack[112];
-    unsigned int r7, r8, r9, r10, r11;
-    double f0, f1, f13;
-    __vector4 v0, v1, v13;
+    const Edge_825BBEF0 *edge;
+    const Edge_825BBEF0 *prev;
+    const Edge_825BBEF0 *first;
+    int crossings;
+    float width;
 
-    r9 = r4;
-    if (((r5) == (0))) goto L_825BBE48;
-    r11 = 32;
-    v0 = *(const __vector4 *)(r4);
-    f0 = (double)(*(const float *)(((char *)(r3) + (76))));
-    r10 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f0 * f0);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    v0 = __vsubfp(v0, v13);
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r10) = v0;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) <= (f0))) goto L_825BBE48;
-    r3 = 0;
-    goto L_825BBEDC;
-L_825BBE48:
-    f13 = (double)(*(const float *)(((char *)(r3) + (32))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
-    f0 = (double)(*(const float *)((r9)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
-    f0 = (double)(float)(f0 - f13);
-    f13 = (double)(*(const float *)(((char *)(r3) + (76))));
-    r4 = 0;
-    r8 = 0;
-    r7 = r5;
-    f1 = (double)(float)(f13 - f0);
-    if (((r5) >= (r10))) goto L_825BBEC4;
-L_825BBE78:
-    if (((r4) == (0))) goto L_825BBE94;
-    v1 = *(const __vector4 *)(r9);
-    r3 = (unsigned int)fn_825BBEF0(r3, r4, r5);
-    if (((r3) == (0))) goto L_825BBE94;
-    r8 = r8 + (1);
-L_825BBE94:
-    r4 = r5;
-    r5 = r5 + (20);
-    if (((r5) < (r10))) goto L_825BBE78;
-    if (((r4) == (0))) goto L_825BBEC4;
-    r5 = r7;
-    v1 = *(const __vector4 *)(r9);
-    r3 = (unsigned int)fn_825BBEF0(r3, r4, r5);
-    if (((r3) == (0))) goto L_825BBEC4;
-    r8 = r8 + (1);
-L_825BBEC4:
-    r11 = (unsigned int)((int)r8 >> 1);
-    r11 = r11;
-    r11 = (r11 << 1);
-    r11 = r8 - r11;
-    r10 = r11 + (-1);
-L_825BBEDC:
-    return v1;
+    if (checkRadius != 0) {
+        __vector4 delta = __vsubfp(*point, self->center);
+        __vector4 distSq = __vmsum3fp(delta, delta);
+
+        if (distSq.vector4_f32[0] > self->radius * self->radius) {
+            return 0;
+        }
+    }
+    width = self->radius - (point->vector4_f32[0] - self->center.vector4_f32[0]);
+    prev = 0;
+    crossings = 0;
+    edge = self->edgesBegin;
+    first = edge;
+    for (; edge < self->edgesEnd; edge++) {
+        if (prev != 0 && fn_825BBEF0(*point, width, prev, edge) != 0) {
+            crossings++;
+        }
+        prev = edge;
+    }
+    if (prev != 0 && fn_825BBEF0(*point, width, prev, first) != 0) {
+        crossings++;
+    }
+    return crossings % 2 != 0;
 }

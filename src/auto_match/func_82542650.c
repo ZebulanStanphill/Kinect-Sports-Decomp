@@ -1,42 +1,46 @@
-extern unsigned int *auStack_20;
-extern int fn_825207D0();
-extern int fn_826312F0();
-extern int XMemCpy();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Device_82542650 {
+    char pad0000[0x8];
+    unsigned __int64 dirty; /* 0x0008 */
+    char pad0010[0x1bc0];
+    float constant[4]; /* 0x1bd0 */
+} Device_82542650;
 
+typedef struct Renderer_82542650 {
+    Device_82542650 *device; /* 0x0000 */
+    char pad0004[0xa060];
+    unsigned int enabled; /* 0xa064 */
+    char pada068[0xb54];
+    float level; /* 0xabbc */
+} Renderer_82542650;
 
-void fn_82542650(double param_1,__int64 param_2,int param_3,int param_4,unsigned __int64 param_5,
-                  int param_6)
+extern int fn_825207D0(const void *a, const void *b, unsigned int n);
+extern void *XMemCpy(void *dst, const void *src, unsigned long size);
+extern void fn_826312F0(Device_82542650 *device, unsigned int start, const unsigned int *data,
+                        unsigned int count);
 
+static __forceinline void SetConstant(Device_82542650 *d, float x, float y, float z, float w)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  __int64 lVar4;
-  double dVar5;
-  unsigned int auStack_20 [4];
-  
-  dVar5 = (double)ltcg_pool_0_0f;
-  if (((param_6 == 0) && (param_1 <= dVar5)) || ((param_4 != 0 && (param_3 == 8)))) {
-    auStack_20[0] = 0;
-  }
-  else {
-    auStack_20[0] = 1;
-  }
-  lVar4 = param_2 + 0xa064;
-  iVar2 = fn_825207D0(lVar4,auStack_20,4);
-  piVar3 = (int *)param_2;
-  if (iVar2 != 0) {
-    XMemCpy(lVar4,auStack_20);
-    fn_826312F0(*piVar3,1,auStack_20,1);
-  }
-  iVar1 = *piVar3;
-  iVar2 = piVar3[0x2aef];
-  *(float *)(iVar1 + 0x1bd4) = (float)dVar5;
-  *(float *)(iVar1 + 0x1bd8) = (float)dVar5;
-  *(float *)(iVar1 + 0x1bdc) = (float)dVar5;
-  *(int *)(iVar1 + 0x1bd0) = iVar2;
-  *(unsigned __int64 *)(iVar1 + 8) = *(unsigned __int64 *)(iVar1 + 8) | 0x400000000000;
-  return;
+    float *c = d->constant;
+
+    c[1] = y;
+    c[2] = z;
+    c[3] = w;
+    c[0] = x;
+    d->dirty |= 0x400000000000ULL;
 }
 
+void fn_82542650(Renderer_82542650 *self, int mode, int allow, float amount, int force)
+{
+    unsigned int enabled;
+
+    if ((force == 0 && amount <= 0.0f) || (allow != 0 && mode == 8)) {
+        enabled = 0;
+    } else {
+        enabled = 1;
+    }
+    if (fn_825207D0(&self->enabled, &enabled, 4) != 0) {
+        XMemCpy(&self->enabled, &enabled, 4);
+        fn_826312F0(self->device, 1, &enabled, 1);
+    }
+    SetConstant(self->device, self->level, 0.0f, 0.0f, 0.0f);
+}

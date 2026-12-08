@@ -1,21 +1,28 @@
-void fn_8256EA58(int *param_1,int param_2,unsigned __int64 param_3,int param_4,float param_5)
+typedef struct Item_8256EA58 {
+  unsigned int key;
+  int pad[0x1c];
+  float val[1];
+} Item_8256EA58;
 
+typedef struct Vec_8256EA58 {
+  Item_8256EA58 **begin;
+  Item_8256EA58 **end;
+} Vec_8256EA58;
+
+static __forceinline int vsize(Vec_8256EA58 *v)
 {
-  unsigned int uVar1;
-  int iVar2;
+  return v->end - v->begin;
+}
 
-  param_1 = (int *)*param_1;
-  uVar1 = 0;
-  if (param_1[1] - *param_1 >> 2 == 0) {
-    return;
-  }
-  iVar2 = 0;
-  do {
-    if (**(int **)(*param_1 + iVar2) == param_2) {
-      (*(int **)(*param_1 + iVar2))[param_4 + 0x1d] = (int)(float)param_5;
+void fn_8256EA58(Vec_8256EA58 **param_2, unsigned int param_3, int param_4, int param_5, float param_1)
+{
+  Vec_8256EA58 *v;
+  unsigned int i;
+
+  v = *param_2;
+  for (i = 0; i < (unsigned int)vsize(v); i++) {
+    if (v->begin[i]->key == param_3) {
+      v->begin[i]->val[param_5] = param_1;
     }
-    uVar1 = uVar1 + 1;
-    iVar2 = iVar2 + 4;
-  } while (uVar1 < (unsigned int)(param_1[1] - *param_1 >> 2));
-  return;
+  }
 }

@@ -1,90 +1,86 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Quant_82F1C5D0 {
+    int data[13];                   /* 0x00 */
+} Quant_82F1C5D0;
 
-extern int fn_82F1C150();
-extern void fn_82F1C568();
+typedef struct Macroblock_82F1C5D0 {
+    char pad0[0x60];
+    int quantIndex;                 /* 0x60 */
+} Macroblock_82F1C5D0;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+typedef struct Decoder_82F1C5D0 {
+    char pad0[0x2d0];
+    int pitch;                      /* 0x2D0 */
+    char pad2d4[0x290];
+    int lumaStride;                 /* 0x564 */
+    int chromaStride;               /* 0x568 */
+    char pad56c[0x3c0];
+    unsigned char *interLuma[3];    /* 0x92C */
+    unsigned char *interU;          /* 0x938 */
+    char pad93c[4];
+    unsigned char *interV;          /* 0x940 */
+    char pad944[4];
+    unsigned char *intraLuma[3];    /* 0x948 */
+    char pad954[4];
+    unsigned char *intraU;          /* 0x958 */
+    char pad95c[8];
+    unsigned char *intraV;          /* 0x964 */
+    char pad968[0xa4];
+    int transposed;                 /* 0xA0C */
+    char pada10[0x6314];
+    Quant_82F1C5D0 *quants;         /* 0x6D24 */
+    char pad6d28[0x260];
+    int idctMode;                   /* 0x6F88 */
+    int blockMode;                  /* 0x6F8C */
+} Decoder_82F1C5D0;
 
-void fn_82F1C5D0(int param_1,int param_2,int param_3,ulonglong param_4,undefined8 param_5,
-                undefined8 param_6,undefined8 param_7,undefined8 param_8)
+extern void fn_82F1C568(unsigned short *block);
+extern void fn_82F1C150(Decoder_82F1C5D0 *self, int *coefficients, int stride, int bias, short *output,
+                        unsigned short *block, Quant_82F1C5D0 *quant, unsigned char *dst, int pitch);
 
+void fn_82F1C5D0(Decoder_82F1C5D0 *self, int intra, Macroblock_82F1C5D0 *mb, int column, int unused,
+                 int *coefficients, int *chromaU, int *chromaV, int bias, unsigned short *blocks, short *output)
 {
-  uint uVar1;
-  uint uVar2;
-  uint *puVar3;
-  ulonglong uVar4;
-  int iVar5;
-  undefined4 in_stack_00000054;
-  uint in_stack_0000005c;
-  undefined4 in_stack_00000064;
-  
-  uVar1 = *(uint *)(param_3 + 0x60);
-  uVar2 = *(uint *)(param_1 + 0x6d24);
-  if (*(int *)(param_1 + 0xa0c) == 0) {
-    uVar4 = (ulonglong)in_stack_0000005c + 0x80;
-  }
-  else {
-    uVar4 = (ulonglong)in_stack_0000005c;
-  }
-  iVar5 = 0;
-  do {
-    if (*(int *)(param_1 + 0x6f88) != *(int *)(param_1 + 0x6f8c)) {
-      fn_82F1C568((void *)uVar4);
+    Quant_82F1C5D0 *quant;
+    unsigned short *block;
+    unsigned char **planes;
+    unsigned char **plane;
+    int i;
+
+    quant = &self->quants[mb->quantIndex];
+    if (self->transposed == 0) {
+        block = blocks + 0x40;
+    } else {
+        block = blocks;
     }
-    fn_82F1C150(param_1);
-    if (((*(int *)(param_1 + 0x6f88) != 0) && (*(int *)(param_1 + 0x6f8c) != 0)) &&
-       (*(int *)(param_1 + 0xa0c) == 0)) {
-      fn_82F1C568((void *)uVar4);
+    for (i = 0; i < 4; i++) {
+        int *source = &coefficients[self->lumaStride * (i & 2) + (i & 1) * 2];
+
+        if (self->idctMode != self->blockMode) {
+            fn_82F1C568(block);
+        }
+        if (intra != 0) {
+            planes = self->intraLuma;
+        } else {
+            planes = self->interLuma;
+        }
+        fn_82F1C150(self, source, self->lumaStride, bias, output, block, quant,
+                    planes[i & 2] + (column * 2 + (i & 1)) * 16, self->pitch * 16);
+        if (self->idctMode != 0 && self->blockMode != 0 && self->transposed == 0) {
+            fn_82F1C568(block);
+        }
+        block += 0x80;
     }
-    iVar5 = iVar5 + 1;
-    uVar4 = uVar4 + 0x100;
-  } while (iVar5 < 4);
-  iVar5 = 4;
-  do {
-    if (*(int *)(param_1 + 0x6f88) != *(int *)(param_1 + 0x6f8c)) {
-      fn_82F1C568((void *)uVar4);
+    for (i = 4; i < 6; i++) {
+        if (self->idctMode != self->blockMode) {
+            fn_82F1C568(block);
+        }
+        plane = intra != 0 ? (i == 4 ? &self->intraU : &self->intraV) : (i == 4 ? &self->interU : &self->interV);
+        fn_82F1C150(self, chromaU, self->chromaStride, bias, output, block, quant, *plane + column * 16,
+                    self->pitch * 8);
+        if (self->idctMode != 0 && self->blockMode != 0 && self->transposed == 0) {
+            fn_82F1C568(block);
+        }
+        chromaU = chromaV;
+        block += 0x80;
     }
-    if (param_2 == 0) {
-      puVar3 = (uint *)(param_1 + 0x938);
-      if (iVar5 != 4) {
-        puVar3 = (uint *)(param_1 + 0x940);
-      }
-    }
-    else {
-      puVar3 = (uint *)(param_1 + 0x958);
-      if (iVar5 != 4) {
-        puVar3 = (uint *)(param_1 + 0x964);
-      }
-    }
-    fn_82F1C150(param_1,param_7,*(undefined4 *)(param_1 + 0x568),in_stack_00000054,in_stack_00000064
-                ,uVar4,(ulonglong)uVar1 * 0x34 + (ulonglong)uVar2,
-                (param_4 & 0xfffffff) * 0x10 + (ulonglong)*puVar3);
-    if (((*(int *)(param_1 + 0x6f88) != 0) && (*(int *)(param_1 + 0x6f8c) != 0)) &&
-       (*(int *)(param_1 + 0xa0c) == 0)) {
-      fn_82F1C568((void *)uVar4);
-    }
-    iVar5 = iVar5 + 1;
-    uVar4 = uVar4 + 0x100;
-    param_7 = param_8;
-  } while (iVar5 < 6);
-  return;
 }

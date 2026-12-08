@@ -1,97 +1,92 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Point_8277EA70 {
+    float x;
+    float y;
+} Point_8277EA70;
 
-extern void fn_8277E680();
-extern void fn_8277E700();
+typedef struct Edge_8277EA70 {
+    unsigned int start;         /* 0x00 */
+    unsigned int end;           /* 0x04 */
+    float slope;                /* 0x08 */
+    struct Edge_8277EA70 *next; /* 0x0C */
+} Edge_8277EA70;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct PagedEdges_8277EA70 {
+    unsigned int size;      /* 0x00 */
+    unsigned int pageCount; /* 0x04 */
+    unsigned int capacity;  /* 0x08 */
+    Edge_8277EA70 **pages;  /* 0x0C */
+} PagedEdges_8277EA70;
 
-void fn_8277EA70(int param_1,uint param_2,uint param_3,int param_4,undefined4 param_5,
-                undefined4 param_6)
+typedef struct Chain_8277EA70 {
+    Edge_8277EA70 *first; /* 0x00 */
+    float x;              /* 0x04 */
+    float y;              /* 0x08 */
+    float z;              /* 0x0C */
+    int step;             /* 0x10 */
+    int style;            /* 0x14 */
+    int flags;            /* 0x18 */
+    int unk1C;            /* 0x1C */
+    int unk20;            /* 0x20 */
+    int unk24;            /* 0x24 */
+    int unk28;            /* 0x28 */
+    int unk2C;            /* 0x2C */
+    int link;             /* 0x30 */
+    int unk34;            /* 0x34 */
+} Chain_8277EA70;
 
+typedef struct Tessellator_8277EA70 {
+    char pad0[0x3C];
+    Point_8277EA70 **pointPages; /* 0x3C */
+    char pad40[0x10];
+    PagedEdges_8277EA70 edges; /* 0x50 */
+    char chains[0x10];         /* 0x60 */
+} Tessellator_8277EA70;
+
+extern void fn_8277E680(PagedEdges_8277EA70 *edges, Edge_8277EA70 *edge);
+extern void fn_8277E700(void *chains, Chain_8277EA70 *chain);
+
+void fn_8277EA70(Tessellator_8277EA70 *self, unsigned int start, unsigned int count, int step, int style,
+                 int flags)
 {
-  uint uVar1;
-  int iVar2;
-  float *pfVar3;
-  uint uVar4;
-  float *pfVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  uint uStack_a0;
-  uint uStack_9c;
-  float fStack_98;
-  undefined4 uStack_94;
-  int aiStack_90 [5];
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  
-  uVar1 = *(uint *)(param_1 + 0x50);
-  uVar7 = 0;
-  if (param_3 != 0) {
-    uStack_94 = 0;
-    do {
-      uVar8 = param_2 + param_4;
-      pfVar3 = (float *)(*(int *)((uVar8 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x3c)) +
-                        (uVar8 * 8 & 0x1ff8));
-      pfVar5 = (float *)(*(int *)((param_2 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x3c)) +
-                        (param_2 & 0x3ff) * 8);
-      fStack_98 = (*pfVar3 - *pfVar5) / (pfVar3[1] - pfVar5[1]);
-      uStack_a0 = param_2;
-      uStack_9c = uVar8;
-      fn_8277E680((int *)(param_1 + 0x50),&uStack_a0);
-      if (uVar7 != 0) {
-        iVar2 = *(int *)(param_1 + 0x50);
-        uVar6 = iVar2 - 2;
-        uVar4 = iVar2 - 1;
-        *(uint *)(*(int *)((uVar6 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x5c)) +
-                  (uVar6 * 0x10 & 0x3ff0) + 0xc) =
-             *(int *)((uVar4 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x5c)) + (uVar4 * 0x10 & 0x3ff0);
-      }
-      uVar7 = uVar7 + 1;
-      param_2 = uVar8;
-    } while (uVar7 < param_3);
-  }
-  uStack_74 = 0;
-  uStack_70 = 0;
-  aiStack_90[0] =
-       *(int *)((uVar1 >> 8 & 0xfffffc) + *(int *)(param_1 + 0x5c)) + (uVar1 & 0x3ff) * 0x10;
-  aiStack_90[1] = 0;
-  aiStack_90[3] = 0;
-  uStack_6c = 0;
-  aiStack_90[2] = 0;
-  uStack_68 = 0;
-  uStack_64 = 0;
-  uStack_5c = 0;
-  uStack_60 = 0xffffffff;
-  aiStack_90[4] = param_4;
-  uStack_7c = param_5;
-  uStack_78 = param_6;
-  fn_8277E700((void *)(param_1 + 0x60),aiStack_90);
-  return;
+    unsigned int first = self->edges.size;
+    unsigned int i;
+    Edge_8277EA70 edge;
+    Chain_8277EA70 chain;
+
+    edge.next = 0;
+    for (i = 0; i < count; i++) {
+        unsigned int from = start;
+        Point_8277EA70 *to;
+        Point_8277EA70 *at;
+
+        start += step;
+        edge.end = start;
+        to = &self->pointPages[start >> 10][start & 0x3FF];
+        edge.start = from;
+        at = &self->pointPages[from >> 10][from & 0x3FF];
+        edge.slope = (to->x - at->x) / (to->y - at->y);
+        fn_8277E680(&self->edges, &edge);
+        if (i != 0) {
+            unsigned int last = self->edges.size - 1;
+            unsigned int previous = self->edges.size - 2;
+
+            self->edges.pages[previous >> 10][previous & 0x3FF].next =
+                &self->edges.pages[last >> 10][last & 0x3FF];
+        }
+    }
+    chain.first = &self->edges.pages[first >> 10][first & 0x3FF];
+    chain.unk20 = 0;
+    chain.x = 0.0f;
+    chain.z = 0.0f;
+    chain.unk24 = 0;
+    chain.y = 0.0f;
+    chain.unk28 = 0;
+    chain.unk2C = 0;
+    chain.unk34 = 0;
+    chain.link = -1;
+    chain.flags = flags;
+    chain.style = style;
+    chain.step = step;
+    chain.unk1C = 0;
+    fn_8277E700(self->chains, &chain);
 }

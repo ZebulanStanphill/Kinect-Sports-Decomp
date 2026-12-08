@@ -1,145 +1,77 @@
-#include "xdk/vectorintrinsics.h"
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern unsigned int fn_82B7BD28(void *arena, int size);
+extern void *fn_82BA03B8(void *self, void *arena);
+extern void fn_82BA7370(const unsigned char *token, void *compiler);
+extern const char lbl_82196F10[6];
 
-extern int fn_82AB15D0();
-extern unsigned int fn_82B7BD28();
-extern int fn_82BA03B8();
-extern void fn_82BA7370();
-extern unsigned int lbl_82196F10[];
-
-void fn_82BA7868(unsigned int r3, unsigned int r4, unsigned int r5)
+static __forceinline unsigned int *Allocate_82BA7868(void *heap, int *self)
 {
-    unsigned int r6, r7, r8, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int *allocation = (unsigned int *)fn_82B7BD28(heap, 0x14);
+    unsigned int *storage = allocation + 1;
 
-    r30 = 0;
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r4);
-    r11 = r4;
-    *(unsigned int *)((r3)) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r30);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (40))) = (unsigned int)(r30);
-    r4 = 20;
-    *(unsigned int *)(((char *)(r3) + (20))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (44))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (48))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (52))) = (unsigned int)(r30);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1456))));
-    r3 = r28;
-    r3 = (unsigned int)fn_82B7BD28(r3, r4);
-    r29 = r3 + (4);
-    *(unsigned int *)((r3)) = (unsigned int)(r28);
-    if (((r29) == (0))) goto L_82BA78D0;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = (unsigned int)fn_82BA03B8(r3, r4);
-    goto L_82BA78D4;
-L_82BA78D0:
-    r29 = r30;
-L_82BA78D4:
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r29);
-    r4 = 20;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = r28;
-    r3 = (unsigned int)fn_82B7BD28(r3, r4);
-    r29 = r3 + (4);
-    *(unsigned int *)((r3)) = (unsigned int)(r28);
-    if (((r29) == (0))) goto L_82BA790C;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = (unsigned int)fn_82BA03B8(r3, r4);
-    goto L_82BA7910;
-L_82BA790C:
-    r29 = r30;
-L_82BA7910:
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r29);
-    r4 = 20;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = r28;
-    r3 = (unsigned int)fn_82B7BD28(r3, r4);
-    r29 = r3 + (4);
-    *(unsigned int *)((r3)) = (unsigned int)(r28);
-    if (((r29) == (0))) goto L_82BA794C;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = (unsigned int)fn_82BA03B8(r3, r4);
-    r11 = r29;
-    goto L_82BA7950;
-L_82BA794C:
-    r11 = r30;
-L_82BA7950:
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r11);
-    r4 = 12;
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1456))));
-    r3 = (unsigned int)fn_82B7BD28(r3, r4);
-    r10 = -1;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r3);
-    *(unsigned int *)((r3)) = (unsigned int)(r10);
-    r10 = (unsigned int)&lbl_82196F10;
-    r28 = (unsigned int)&lbl_82196F10;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned char *)(((char *)(r8) + (4))) = (unsigned char)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    if (((r11) == (0))) goto L_82BA79C4;
-    r11 = r11 + (4);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    goto L_82BA79DC;
-L_82BA79C4:
-    r6 = r27;
-    r5 = r28;
-    r4 = r29;
-    r7 = 132;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BA79DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    if (((r10) == (0))) goto L_82BA79F4;
-    if (((r10) != (1))) goto L_82BA79F8;
-L_82BA79F4:
-    r30 = r11;
-L_82BA79F8:
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r30);
-    if (((r30) == (0))) goto L_82BA7A54;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (3))));
-    if (((r11) != (0))) goto L_82BA7A1C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (2))));
-    if (((r11) == (1))) goto L_82BA7A38;
-L_82BA7A1C:
-    r6 = r27;
-    r4 = r29;
-    r7 = 139;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BA7A38:
-    r4 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    fn_82BA7370(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = r11 + (4);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    goto L_82BA7A6C;
-L_82BA7A54:
-    r6 = r27;
-    r5 = r28;
-    r4 = r29;
-    r7 = 144;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BA7A6C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r11);
-    return;
+    *allocation = (unsigned int)heap;
+    if (storage != 0) {
+        fn_82BA03B8(storage, *(void **)(*self + 0x5b0));
+    } else {
+        storage = 0;
+    }
+    return storage;
+}
+
+int *fn_82BA7868(int *self, int tokens, int compiler)
+
+{
+    const char *format = "Assertion failed: %s (%s:%u)";
+    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"
+                       "\\ucode\\compiler\\il\\ilinstiterator.cpp";
+    unsigned char tokenType;
+    unsigned int *allocation;
+    int token;
+
+    self[6] = tokens;
+    *self = compiler;
+    self[9] = 0;
+    self[10] = 0;
+    self[5] = tokens;
+    self[0xb] = 0;
+    self[0xc] = 0;
+    self[0xd] = 0;
+    self[0xf] = (int)Allocate_82BA7868(*(void **)(compiler + 0x5b0), self);
+    self[0x10] = (int)Allocate_82BA7868(*(void **)(*self + 0x5b0), self);
+    self[0x11] = (int)Allocate_82BA7868(*(void **)(*self + 0x5b0), self);
+    self[0xe] = 0;
+    allocation = (unsigned int *)fn_82B7BD28(*(void **)(*self + 0x5b0), 0xc);
+    self[3] = (int)allocation;
+    *allocation = 0xffffffff;
+    *(unsigned char *)(self[3] + 4) = 0;
+    *(unsigned int *)(self[3] + 8) = 0;
+    token = self[3];
+    self[4] = token;
+    *(int *)(token + 8) = token;
+    token = self[5];
+    self[1] = token;
+    if (token == 0) {
+        fn_82AB15D0(0, format, lbl_82196F10, file, 0x84);
+    } else {
+        self[5] = token + 4;
+    }
+    tokenType = *(unsigned char *)(self[5] + 1);
+    token = 0;
+    if (tokenType == 0 || tokenType == 1) {
+        token = self[5];
+    }
+    self[2] = token;
+    if (token == 0) {
+        fn_82AB15D0(0, format, lbl_82196F10, file, 0x90);
+    } else {
+        if ((*(char *)(token + 3) != '\0') || (*(char *)(token + 2) != '\x01')) {
+            fn_82AB15D0(0, format,
+                        "version_token->bits.minor_version == 0 && version_token->bits.major_version == 1",
+                        file, 0x8b);
+        }
+        fn_82BA7370((const unsigned char *)self[5], (void *)*self);
+        self[5] = self[5] + 4;
+    }
+    self[7] = self[5];
+    return self;
 }

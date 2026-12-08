@@ -1,144 +1,114 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Operand_8295A108 {
+    unsigned int header;
+    unsigned int reserved;
+    int *indices;
+} Operand_8295A108;
 
-extern int fn_829533F0();
-extern int fn_82959138();
+typedef struct Register_8295A108 {
+    unsigned int reserved;
+    int type;
+    unsigned char pad08[0x18];
+    double value;
+} Register_8295A108;
 
-void fn_8295A108(unsigned int r3)
+typedef struct Type_8295A108 {
+    unsigned int reserved;
+    unsigned int flags;
+} Type_8295A108;
+
+typedef struct State_8295A108 {
+    unsigned char pad00[0x10];
+    Type_8295A108 **types;
+    Register_8295A108 **registers;
+    unsigned char pad18[0xec];
+    Operand_8295A108 *operand;
+    unsigned char pad108[0x58];
+    int status;
+} State_8295A108;
+
+extern Operand_8295A108 *fn_829533F0(State_8295A108 *, unsigned int, Operand_8295A108 *, int, int, int);
+extern int fn_82959138(State_8295A108 *, int, int, int *, int, Operand_8295A108 *, int);
+
+static __forceinline int Identical(const Operand_8295A108 *operand, unsigned int count)
 {
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f13;
-    unsigned int ctr;
+    unsigned int i;
+    int identical = 1;
+    if (count != 0) {
+        const int *first = operand->indices;
+        const int *second = first + count;
+        i = count;
+        do {
+            int left = *first++;
+            int right = *second++;
+            identical &= right == left;
+        } while (--i != 0);
+    }
+    return identical;
+}
 
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (260))));
-    r25 = 0;
-    r10 = 0x20400000u;
-    *(unsigned int *)(((char *)(r3) + (352))) = (unsigned int)(r25);
-    r29 = r3;
-    r26 = r25;
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-    r9 = (r11 & 0xFFF00000u);
-    if (((r9) != (r10))) goto L_8295A324;
-    r11 = (r11 & 0xFFFFFu);
-    r27 = 1;
-    if (((r11) == (0))) goto L_8295A184;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (8))));
-    r10 = r25;
-    ctr = r11;
-    r9 = (r11 << 2);
-L_8295A158:
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r8))));
-    r10 = r10 + (4);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r8))));
-    r9 = r9 + (4);
-    r7 = r6 - r7;
-    r7 = r7 + (-1);
-    r27 = (r7 & r27);
-    if (--ctr != 0) goto L_8295A158;
-    if (((r27) == (0))) goto L_8295A1B4;
-L_8295A184:
-    r8 = 1;
-    r7 = 2;
-    r6 = 0;
-    r4 = r11 | 0x20400000u;
-    r3 = r29;
-    r3 = (unsigned int)fn_829533F0(r3, r4, r5);
-    if (((r3) == (0))) goto L_8295A324;
-    r26 = r3;
-    goto L_8295A1C0;
-L_8295A1B4:
-    r3 = r5;
-L_8295A1C0:
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r31 = (r10 & 0xFFFFFu);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r30 = (r31 << 2);
-    r10 = r30 + r11;
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r11))));
-    r7 = (r7 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    r7 = (r7 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r9))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    r7 = ((r7) & 0x00000100u);
-    if (((r7) == (0))) goto L_8295A20C;
-    r28 = r11;
-    r11 = r10;
-    goto L_8295A234;
-L_8295A20C:
-    r7 = (unsigned int)(*(const unsigned int *)((r11)));
-    r7 = (r7 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    r7 = (r7 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r9))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r9 = ((r9) & 0x00000100u);
-    if (((r9) == (0))) goto L_8295A324;
-    r28 = r10;
-L_8295A234:
-    r9 = r25;
-    if (((r31) == (0))) goto L_8295A268;
-L_8295A240:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r8))));
-    f13 = (double)(*(const double *)(((char *)(r10) + (32))));
-    if (((f13) != (f0))) goto L_8295A324;
-    r9 = r9 + (1);
-    r11 = r11 + (4);
-    if (((r9) < (r31))) goto L_8295A240;
-L_8295A268:
-    if (((r27) != (0))) goto L_8295A2F0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (260))));
-    r11 = 129;
-    r8 = 2;
-    r7 = 2;
-    r6 = 0;
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)((r5)));
-    r4 = (r4 & 0x000FFFFFu) | ((((r11 << 22) | (r11 >> 10))) & 0xFFF00000u);
-    r3 = (unsigned int)fn_829533F0(r3, r4, r5);
-    r8 = r3;
-    if (((r8) == (0))) goto L_8295A324;
-    r7 = 1;
-    if (((r31) == (0))) goto L_8295A2E4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (8))));
-    r11 = r25;
-    ctr = r31;
-    r10 = r30;
-L_8295A2B8:
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r11 = r11 + (4);
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r10 = r10 + (4);
-    r6 = r5 - r6;
-    r6 = r6 + (-1);
-    r7 = (r6 & r7);
-    if (--ctr != 0) goto L_8295A2B8;
-    if (((r7) == (0))) goto L_8295A324;
-L_8295A2E4:
-    r6 = r28;
-    r26 = r8;
-    goto L_8295A2FC;
-L_8295A2F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (260))));
-    r8 = r26;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-L_8295A2FC:
-    r9 = 0;
-    r7 = 0x00060000u;
-    r5 = 0;
-    r4 = 0x00060000u;
-    r3 = r29;
-    r3 = (unsigned int)fn_82959138(r3, r4, r5);
-    if (((r3) != (0))) goto L_8295A328;
-    *(unsigned int *)((r26)) = (unsigned int)(r25);
-    goto L_8295A328;
-L_8295A324:
-    r3 = 1;
-L_8295A328:
-    return;
+int fn_8295A108(State_8295A108 *state)
+{
+    Operand_8295A108 *source = state->operand;
+    Operand_8295A108 *temporary = 0;
+    unsigned int header;
+    unsigned int count;
+    int identical;
+    float expected;
+    int *indices;
+    int *other;
+    Register_8295A108 **registers;
+    Type_8295A108 **types;
+    unsigned int i;
+    int result;
+
+    state->status = 0;
+    header = source->header;
+    if ((header & 0xfff00000) != 0x20400000)
+        return 1;
+    count = header & 0xfffff;
+    identical = Identical(source, count);
+    if (identical) {
+        source = fn_829533F0(state, count | 0x20400000, source, 0, 2, 1);
+        expected = -1.0f;
+        if (source == 0)
+            return 1;
+        temporary = source;
+    } else {
+        expected = -0.5f;
+    }
+
+    count = source->header & 0xfffff;
+    indices = source->indices;
+    registers = state->registers;
+    types = state->types;
+    other = indices + count;
+    if ((types[registers[indices[count]]->type]->flags & 0x100) != 0) {
+        int *first = indices;
+        indices = other;
+        other = first;
+    } else if ((types[registers[indices[0]]->type]->flags & 0x100) == 0) {
+        return 1;
+    }
+    for (i = 0; i < count; ++i) {
+        if (registers[*indices++]->value != expected)
+            return 1;
+    }
+
+    if (!identical) {
+        Operand_8295A108 *copy;
+        source = state->operand;
+        copy = fn_829533F0(state, (source->header & 0xfffff) | 0x20400000, source, 0, 2, 2);
+        if (copy == 0)
+            return 1;
+        if (!Identical(copy, count))
+            return 1;
+        temporary = copy;
+    } else {
+        other = state->operand->indices;
+    }
+
+    result = fn_82959138(state, 0x60000, 0, other, 0x60000, temporary, 0);
+    if (result == 0)
+        temporary->header = 0;
+    return result;
 }

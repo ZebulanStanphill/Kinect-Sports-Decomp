@@ -1,81 +1,75 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Sp_82493900 {
+    int *px;
+    int *rep;
+} Sp_82493900;
 
-extern void fn_822315A0();
-extern int fn_8242E858();
-extern int fn_8243D2D8();
-extern int fn_82490EA0();
-extern float fn_82490F58();
-extern int fn_82522588();
-extern float lbl_82193CF0;
-extern double lbl_821954B0;
+typedef struct Actor_82493900 {
+    char pad0[0x234];
+    int frame; /* 0x234 */
+} Actor_82493900;
 
-void fn_82493900(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
+typedef struct Audio_82493900 {
+    char pad0[0x174];
+    char *events; /* 0x174 */
+} Audio_82493900;
+
+typedef struct Scene_82493900 {
+    char pad0[0x30];
+    Sp_82493900 *actorsBegin; /* 0x30 */
+    Sp_82493900 *actorsEnd;   /* 0x34 */
+} Scene_82493900;
+
+typedef struct Replay_82493900 {
+    char pad0[0x1c];
+    int startFrame;       /* 0x1c */
+    char pad20[0xc];
+    float duration;       /* 0x2c */
+    int pad30;
+    unsigned int fromKey; /* 0x34 */
+    unsigned int toKey;   /* 0x38 */
+    int pad3c;
+    float time;           /* 0x40 */
+    int musicStopped;     /* 0x44 */
+    Scene_82493900 *scene; /* 0x48 */
+} Replay_82493900;
+
+extern float fn_82490F58(void *timeline, unsigned int from, unsigned int to);
+extern int fn_82490EA0(void *timeline, int frame, float step);
+extern void fn_8243D2D8(void *events, const char *name, int a, int b);
+extern Sp_82493900 *fn_82522588(Sp_82493900 *out, Sp_82493900 *in);
+extern void fn_822315A0(int *rep);
+extern void fn_8242E858(Scene_82493900 *scene, int index);
+
+void fn_82493900(Replay_82493900 *self, float dt, int frame, void *timeline)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    float time;
+    float duration;
+    float progress;
+    Scene_82493900 *scene;
+    Sp_82493900 *it;
+    int relative;
+    int index;
 
-    r31 = r3;
-    f0 = (double)(*(const float *)(((char *)(r3) + (64))));
-    f12 = (double)(float)(f1 + f0);
-    r3 = r6;
-    r27 = r5;
-    r26 = r6;
-    *(float *)(((char *)(r31) + (64))) = (float)(f12);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (56))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (44))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    f1 = fn_82490F58(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (68))));
-    r11 = (unsigned int)&lbl_82193CF0;
-    f0 = (double)(float)(f1 / f11);
-    r25 = (unsigned int)&lbl_82193CF0;
-    if (((r10) != (0))) goto L_824939A0;
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(*(const float *)(((char *)(r11) + (2484))));
-    if (((f0) >= (f13))) goto L_824939A0;
-    f13 = (double)(*(const float *)((r25)));
-    f12 = (double)(float)(f12 / f11);
-    f0 = (double)(float)(f0 - f13);
-    if (((f12) <= (f0))) goto L_824939A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    r6 = 0;
-    r5 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r3 = r11 + (8);
-    r3 = (unsigned int)fn_8243D2D8(r3, r4, r5);
-    r11 = 1;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r11);
-L_824939A0:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r28 = r27 - r11;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (48))));
-    goto L_824939DC;
-L_824939B4:
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82522588(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    *(unsigned int *)(((char *)(r11) + (564))) = (unsigned int)(r28);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_824939D8;
-    fn_822315A0(r3);
-L_824939D8:
-    r30 = r30 + (8);
-L_824939DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (52))));
-    if (((r30) != (r11))) goto L_824939B4;
-    r4 = r27;
-    f1 = (double)(*(const float *)(((char *)(r25) + (-4928))));
-    r3 = r26;
-    r3 = (unsigned int)fn_82490EA0(r3, r4, r5);
-    r4 = r3;
-    if (((r3) == (-1))) goto L_82493A0C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    r3 = (unsigned int)fn_8242E858(r3, r4, r5);
-L_82493A0C:
-    return;
+    time = dt + self->time;
+    self->time = time;
+    duration = self->duration;
+    progress = fn_82490F58(timeline, self->fromKey, self->toKey) / duration;
+    if (self->musicStopped == 0 && progress < 13.5f && time / duration > progress - 2.5f) {
+        fn_8243D2D8(((Audio_82493900 *)self->scene)->events + 8, "event_replay_music_stop", 0, 0);
+        self->musicStopped = 1;
+    }
+    scene = self->scene;
+    relative = frame - self->startFrame;
+    for (it = scene->actorsBegin; it != scene->actorsEnd; it++) {
+        Sp_82493900 actor;
+
+        ((Actor_82493900 *)fn_82522588(&actor, it)->px)->frame = relative;
+        if (actor.rep != 0) {
+            fn_822315A0(actor.rep);
+        }
+    }
+    index = fn_82490EA0(timeline, frame, 0.05f);
+    if (index != -1) {
+        fn_8242E858(self->scene, index);
+    }
 }

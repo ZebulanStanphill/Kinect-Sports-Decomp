@@ -1,111 +1,124 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Message_822815C8 {
+    char padding[0x20];
+    char *names;
+} Message_822815C8;
 
-extern void fn_822315A0();
-extern void fn_8226D6A0();
-extern unsigned __int64 fn_8226FE40();
-extern int fn_822800E8();
-extern int fn_822820E0();
-extern void fn_822A5480();
-extern unsigned int * fn_82356F98();
-extern int fn_823F2E20();
-extern int fn_82528BF8();
-extern int memset();
+typedef struct State_822815C8 {
+    char padding[0x44];
+    int mode; /* 0x44 */
+    char pad48[4];
+    Message_822815C8 *primary; /* 0x4c */
+    char pad50[4];
+    Message_822815C8 *other; /* 0x54 */
+    char pad58[0xc];
+    Message_822815C8 *queued; /* 0x64 */
+    char pad68[4];
+    int queuedMode; /* 0x6c */
+    char pad70[0x1c];
+    void *transition; /* 0x8c */
+} State_822815C8;
 
-/* WARNING: Inlined function: __savegprlr_28 */
-/* WARNING: Removing unreachable block (ram,0x82281630) */
+typedef struct Shared_822815C8 {
+    void *object;
+    void *rep;
+} Shared_822815C8;
 
-void fn_822815C8(int param_1)
+typedef struct Entry_822815C8 {
+    unsigned int id;
+    Shared_822815C8 value;
+} Entry_822815C8;
 
+typedef struct Entries_822815C8 {
+    Entry_822815C8 *begin;
+    Entry_822815C8 *end;
+    Entry_822815C8 *capacity;
+} Entries_822815C8;
+
+typedef struct Context_822815C8 {
+    char pad00[8];
+    int removeOld;            /* 0x08 */
+    int refresh;              /* 0x0c */
+    State_822815C8 *state;    /* 0x10 */
+    Entries_822815C8 entries; /* 0x14 */
+    int *firstText;           /* 0x24 */
+    int *secondText;          /* 0x28 */
+    char pad2C[0x34];
+    void *strings; /* 0x60 */
+} Context_822815C8;
+
+typedef unsigned short wchar_t;
+
+extern const wchar_t lbl_820E975C;
+extern void *memset(void *buffer, int value, unsigned int size);
+extern void fn_822800E8(State_822815C8 *state, float dt);
+extern int fn_8226FE40(unsigned int id);
+extern void fn_8226D6A0(int id);
+extern void fn_822315A0(void *rep);
+extern Shared_822815C8 *fn_82356F98(Shared_822815C8 *destination);
+extern Shared_822815C8 *fn_823F2E20(Shared_822815C8 *destination, Shared_822815C8 *source);
+extern Entry_822815C8 **fn_822820E0(Entry_822815C8 **result, Entries_822815C8 *entries,
+                                    Entry_822815C8 *position);
+extern int fn_82528BF8(void *strings, char *name, wchar_t *out, unsigned int size, int option, int silent);
+extern void fn_822A5480(int *target, unsigned int text);
+
+static __forceinline Message_822815C8 *GetMessage(State_822815C8 *state)
 {
-  int iVar1;
-  ulonglong uVar2;
-  undefined4 *puVar3;
-  void *pvVar4;
-  int *piVar5;
-  undefined1 auStack_840 [4];
-  void *pvStack_83c;
-  undefined1 auStack_838 [8];
-  undefined2 uStack_830;
-  undefined1 auStack_82e [2054];
-  
-  if ((*(int *)(param_1 + 0x10) != 0) && (fn_822800E8(), *(int *)(param_1 + 0xc) != 0)) {
-    iVar1 = *(int *)(param_1 + 0x10);
-    if ((*(int *)(iVar1 + 0x44) != 0) &&
-       (((*(int *)(iVar1 + 0x44) != 2 && (*(int *)(iVar1 + 0x8c) == 0)) &&
-        (*(int *)(iVar1 + 0x6c) == 0)))) {
-      if ((*(int *)(iVar1 + 0x44) == 1) || (*(int *)(iVar1 + 0x44) == 0)) {
-        piVar5 = (int *)(iVar1 + 0x4c);
-      }
-      else {
-        piVar5 = (int *)(iVar1 + 0x54);
-      }
-      iVar1 = *piVar5;
-      if (iVar1 != 0) {
-        uStack_830 = 0;
-        memset(auStack_82e,0,0x7fe);
-        if (*(int *)(param_1 + 0x24) != 0) {
-          if (*(void **)(param_1 + 0x60) != (void *)0x0) {
-            pvVar4 = (void *)(*(int *)(iVar1 + 0x20) + 0x28);
-            if (*(int *)(iVar1 + 0x20) == 0) {
-              pvVar4 = (void *)0x0;
-            }
-            fn_82528BF8(*(void **)(param_1 + 0x60),pvVar4,&uStack_830,0x400,0,1);
-          }
-          fn_822A5480(*(void **)(param_1 + 0x24),(uint)&uStack_830);
-        }
-        if (*(int *)(param_1 + 0x28) != 0) {
-          uStack_830 = 0;
-          if (*(void **)(param_1 + 0x60) != (void *)0x0) {
-            pvVar4 = (void *)(*(int *)(iVar1 + 0x20) + 0x48);
-            if (*(int *)(iVar1 + 0x20) == 0) {
-              pvVar4 = (void *)0x0;
-            }
-            fn_82528BF8(*(void **)(param_1 + 0x60),pvVar4,&uStack_830,0x400,0,1);
-          }
-          fn_822A5480(*(void **)(param_1 + 0x28),(uint)&uStack_830);
-        }
-      }
-      *(undefined4 *)(param_1 + 0xc) = 0;
+    if (state->queuedMode != 0) {
+        return state->queued;
     }
-  }
-  if (*(int *)(param_1 + 8) != 0) {
-    if (*(int *)(param_1 + 0x14) != *(int *)(param_1 + 0x18)) {
-      pvVar4 = *(void **)(*(int *)(param_1 + 0x18) + -0xc);
-      uVar2 = fn_8226FE40((uint)pvVar4);
-      if (((int)uVar2 != 0) &&
-         (puVar3 = *(undefined4 **)(param_1 + 0x14),
-         1 < (uint)((*(int *)(param_1 + 0x18) - (int)puVar3) / 0xc))) {
-        for (; (puVar3 < *(undefined4 **)(param_1 + 0x18) && ((void *)*puVar3 != pvVar4));
-            puVar3 = (undefined4 *)*puVar3) {
-          fn_8226D6A0((void *)*puVar3);
-          fn_82356F98(auStack_840);
-          fn_823F2E20(puVar3 + 1,auStack_840);
-          if (pvStack_83c != (void *)0x0) {
-            fn_822315A0(pvStack_83c);
-          }
-          puVar3 = (undefined4 *)fn_822820E0(auStack_838,(int *)(param_1 + 0x14),puVar3);
+    return *(state->mode == 1 || state->mode == 0 ? &state->primary : &state->other);
+}
+
+void fn_822815C8(Context_822815C8 *self, float dt)
+{
+    if (self->state != 0) {
+        State_822815C8 *state;
+        fn_822800E8(self->state, dt);
+        if (self->refresh) {
+            state = self->state;
+            if (state->mode != 0 && state->mode != 2 && state->transition == 0 && state->queuedMode == 0) {
+                Message_822815C8 *message = GetMessage(self->state);
+                if (message) {
+                    wchar_t text[1024];
+                    text[0] = lbl_820E975C;
+                    memset(text + 1, 0, sizeof(text) - sizeof(text[0]));
+                    if (self->firstText) {
+                        if (self->strings) {
+                            fn_82528BF8(self->strings, message->names ? message->names + 0x28 : 0, text, 1024,
+                                        0, 1);
+                        }
+                        fn_822A5480(self->firstText, (unsigned int)text);
+                    }
+                    if (self->secondText) {
+                        text[0] = 0;
+                        if (self->strings) {
+                            fn_82528BF8(self->strings, message->names ? message->names + 0x48 : 0, text, 1024,
+                                        0, 1);
+                        }
+                        fn_822A5480(self->secondText, (unsigned int)text);
+                    }
+                }
+                self->refresh = 0;
+            }
         }
-      }
     }
-  }
-  return;
+    if (self->removeOld && self->entries.end != self->entries.begin) {
+        unsigned int last = self->entries.end[-1].id;
+        if (fn_8226FE40(last) && (unsigned int)(self->entries.end - self->entries.begin) > 1) {
+            Entry_822815C8 *entry = self->entries.begin;
+            while (entry < self->entries.end && entry->id != last) {
+                Shared_822815C8 empty;
+                Entry_822815C8 *next;
+                fn_8226D6A0(entry->id);
+                fn_82356F98(&empty);
+                fn_823F2E20(&entry->value, &empty);
+                if (empty.rep) {
+                    fn_822315A0(empty.rep);
+                    entry = *fn_822820E0(&next, &self->entries, entry);
+                } else {
+                    entry = *fn_822820E0(&next, &self->entries, entry);
+                }
+            }
+        }
+    }
 }

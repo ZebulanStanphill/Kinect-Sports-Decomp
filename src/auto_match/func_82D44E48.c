@@ -1,66 +1,76 @@
-extern unsigned int *auStack_60;
-extern int fn_82D44CE0();
+typedef struct Node_82D44E48 {
+    char pad0[0x44];
+    unsigned short link; /* 0x44 */
+    char pad46[0xa];
+} Node_82D44E48;
 
+typedef struct Tree_82D44E48 {
+    char pad0[0x8];
+    unsigned int flagShift; /* 0x8 */
+    unsigned int nodeShift; /* 0xc */
+    int keyMask;            /* 0x10 */
+    int localMask;          /* 0x14 */
+    char pad18[0x60 - 0x18];
+    int rootCount; /* 0x60 */
+    int pad64;
+    Node_82D44E48 *nodes; /* 0x68 */
+    int nodeCount;        /* 0x6c */
+    char pad70[0x78 - 0x70];
+    int tailCount; /* 0x78 */
+} Tree_82D44E48;
 
-unsigned __int64 fn_82D44E48(int param_1,unsigned __int64 param_2)
+extern int fn_82D44CE0(Node_82D44E48 *node, int local, unsigned int *flag);
 
+int fn_82D44E48(Tree_82D44E48 *tree, unsigned int key)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned short *puVar9;
-  int iVar10;
-  unsigned int auStack_60 [4];
-  unsigned short *puVar6;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0xc);
-  uVar2 = *(unsigned int *)(param_1 + 0x14);
-  uVar7 = (unsigned int)param_2 >> (uVar1 & 0x3f);
-  param_2 = uVar2 & param_2;
-  if (uVar7 == 0) {
-    if ((int)(param_2 + 1) < *(int *)(param_1 + 0x60)) {
-      return param_2 + 1;
-    }
-    uVar7 = 1;
-    param_2 = 0xffffffffffffffff;
-  }
-  uVar8 = (1 << (0x20 - uVar1 & 0x3f)) - 1;
-  if (uVar7 != uVar8) {
-    iVar3 = *(int *)(param_1 + 0x6c);
-    iVar10 = uVar7 - 1;
-    if (iVar10 < iVar3) {
-      iVar4 = *(int *)(param_1 + 0x68);
-      puVar9 = (unsigned short *)(iVar10 * 0x50 + iVar4 + 0x44);
-      do {
-        auStack_60[0] = 0;
-        if (*puVar9 == 0xffff) {
-          puVar6 = puVar9 + -0x22;
-        }
-        else {
-          puVar6 = (unsigned short *)((unsigned int)*puVar9 * 0x50 + iVar4);
-        }
-        uVar5 = fn_82D44CE0(puVar6,param_2,auStack_60);
-        if (((int)uVar5 != -1) && ((int)uVar5 <= (int)uVar2)) {
-          return (unsigned __int64)
-                 ((auStack_60[0] & 1) << (*(unsigned int *)(param_1 + 8) & 0x3f) |
-                 iVar10 + 1 << (uVar1 & 0x3f)) | *(unsigned int *)(param_1 + 0x10) & uVar5;
-        }
-        iVar10 = iVar10 + 1;
-        param_2 = 0xffffffffffffffff;
-        puVar9 = puVar9 + 0x28;
-      } while (iVar10 < iVar3);
-    }
-  }
-  if ((int)(param_2 + 1) < *(int *)(param_1 + 0x78)) {
-    uVar5 = (unsigned __int64)(uVar8 << (uVar1 & 0x3f)) | param_2 + 1;
-  }
-  else {
-    uVar5 = 0xffffffffffffffff;
-  }
-  return uVar5;
-}
+    unsigned int shift;
+    int mask;
+    int node;
+    int local;
+    int last;
+    int i;
+    int result;
+    Node_82D44E48 *target;
+    Node_82D44E48 *nodes;
+    Node_82D44E48 *entry;
+    int count;
 
+    shift = tree->nodeShift;
+    mask = tree->localMask;
+    node = key >> shift;
+    local = mask & key;
+    if (node == 0) {
+        if (local + 1 < tree->rootCount) {
+            return local + 1;
+        }
+        node = 1;
+        local = -1;
+    }
+    last = (1 << (32 - shift)) - 1;
+    if (node != last) {
+        count = tree->nodeCount;
+        i = node - 1;
+        if (i < count) {
+            nodes = tree->nodes;
+            for (; i < count; i++) {
+                unsigned int flag = 0;
+
+                entry = &nodes[i];
+                if (entry->link != 0xffff) {
+                    target = &nodes[entry->link];
+                } else {
+                    target = entry;
+                }
+                result = fn_82D44CE0(target, local, &flag);
+                if (result != -1 && result <= mask) {
+                    return (flag & 1) << tree->flagShift | (i + 1) << shift | (tree->keyMask & result);
+                }
+                local = -1;
+            }
+        }
+    }
+    if (local + 1 < tree->tailCount) {
+        return last << shift | (local + 1);
+    }
+    return -1;
+}

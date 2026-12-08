@@ -1,114 +1,104 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82532C90();
-extern void fn_8253FDC8();
-extern int strncmp();
-extern float lbl_8218E8E8;
+typedef struct Float3_82573650 {
+    float x, y, z;
+} Float3_82573650;
 
-void fn_82573650(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Matrix_82573650 {
+    __vector4 r[4];
+} Matrix_82573650;
+
+typedef struct Marker_82573650 {
+    char name[0x110];
+    float angle;                    /* 0x110 */
+    Float3_82573650 position;       /* 0x114 */
+    char pad120[0xc];
+    int bone;                       /* 0x12c */
+    char pad130[0x148 - 0x130];
+} Marker_82573650;
+
+typedef struct Markers_82573650 {
+    unsigned int count;
+    Marker_82573650 items[1];
+} Markers_82573650;
+
+typedef struct Self_82573650 {
+    char pad0[0x18];
+    Markers_82573650 *markers;      /* 0x18 */
+} Self_82573650;
+
+typedef struct Model_82573650 {
+    char pad0[0x44];
+    int skeleton;                   /* 0x44 */
+} Model_82573650;
+
+extern int strncmp(const char *a, const char *b, unsigned int n);
+extern void fn_8253FDC8(float angle, float *s, float *c);
+extern void fn_82532C90(Matrix_82573650 *out, void *skeleton, int bone);
+
+static __forceinline __vector4 LoadFloat3(const Float3_82573650 *src)
 {
-    __declspec(align(16)) unsigned char stack[224];
-    unsigned int r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f13;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
+    __vector4 vl, vr;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r25 = r4;
-    r27 = r5;
-    r26 = r6;
-    r28 = r7;
-    if (((r11) == (0))) goto L_825736CC;
-    r11 = (r11 & 0xFFFFFFFFu);
-    r31 = r11 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)((int)r11 * (328));
-    r30 = r11 + r31;
-    if (((r8) == (0))) goto L_82573698;
-    r31 = r8 + (328);
-L_82573698:
-    if (((r31) >= (r30))) goto L_825736CC;
-L_825736A8:
-    r3 = r29;
-    r5 = 128;
-    r4 = r31;
-    r3 = (unsigned int)strncmp(r3, r4, r5);
-    if (((r3) == (0))) goto L_825736D8;
-    r31 = r31 + (328);
-    if (((r31) < (r30))) goto L_825736A8;
-L_825736CC:
-    r3 = 0;
-L_825736D0:
-    return;
-L_825736D8:
-    r11 = r31 + (276);
-    v12 = v67;
-    r10 = 12;
-    v13 = v77;
-    r9 = (unsigned int)&lbl_8218E8E8;
-    r5 = ((unsigned int)stack) + (92);
-    r4 = ((unsigned int)stack) + (88);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v11 = __lvrx((const void *)(r10), (int)(r11));
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    v11 = __vsldoi(v11, v11, 4);
-    v0 = __vor(v0, v11);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r28) = v12;
-    f13 = (double)(*(const float *)(((char *)(r31) + (272))));
-    f1 = (double)(float)(f13 * f0);
-    fn_8253FDC8(f1, r3, r4);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (300))));
-    if (((r5) == (-1))) goto L_82573798;
-    if (((r27) == (0))) goto L_82573738;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (68))));
-    goto L_8257373C;
-L_82573738:
-    r11 = 0;
-L_8257373C:
-    r11 = (r11 << 2);
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
-    fn_82532C90(r3, r4, r5);
-    v0 = *(const __vector4 *)(r28);
-    r11 = ((unsigned int)stack) + (144);
-    r10 = ((unsigned int)stack) + (128);
-    v12 = v67;
-    v13 = __vspltw(v0, 0x2);
-    r9 = ((unsigned int)stack) + (112);
-    v9 = __vspltw(v0, 0x1);
-    r8 = ((unsigned int)stack) + (96);
-    v11 = __vspltw(v0, 0x0);
-    v0 = v77;
-    v10 = *(const __vector4 *)(r10);
-    v8 = *(const __vector4 *)(r11);
-    v8 = __vmaddfp(v10, v13, v8);
-    v10 = *(const __vector4 *)(r9);
-    v13 = *(const __vector4 *)(r8);
-    v10 = __vmaddfp(v9, v10, v8);
-    v13 = __vmaddfp(v11, v13, v10);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(r28) = v12;
-L_82573798:
-    if (((r26) == (0))) goto L_825737E8;
-    v0 = *(const __vector4 *)(r28);
-    r11 = 48;
-    r10 = 32;
-    v13 = *(const __vector4 *)(r26);
-    v6 = __vspltw(v0, 0x2);
-    r9 = 16;
-    v7 = __vspltw(v0, 0x1);
-    v9 = v67;
-    v8 = __vspltw(v0, 0x0);
-    v0 = v77;
-    v12 = *(const __vector4 *)(((const char *)(r26) + (48)));
-    v11 = *(const __vector4 *)(((const char *)(r26) + (32)));
-    v12 = __vmaddfp(v11, v6, v12);
-    v10 = *(const __vector4 *)(((const char *)(r26) + (16)));
-    v12 = __vmaddfp(v7, v10, v12);
-    v13 = __vmaddfp(v8, v13, v12);
-    v12 = __vsel(v13, v0, v9);
-    *(__vector4 *)(r28) = v12;
-L_825737E8:
-    r3 = r31;
-    goto L_825736D0;
+    vr = __lvrx(src, 12);
+    vl = __lvlx(src, 0);
+    vr = __vsldoi(vr, vr, 1 << 2);
+    return __vor(vl, vr);
+}
+
+static __forceinline __vector4 LoadFloat3W0(const Float3_82573650 *src)
+{
+    __vector4 v, zero, mask;
+
+    v = LoadFloat3(src);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(v, zero, mask);
+}
+
+static __forceinline __vector4 TransformCoord(__vector4 v, const Matrix_82573650 *m)
+{
+    __vector4 x, y, z, r, zero, mask;
+
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    mask = __VMXGetReg(67);
+    zero = __VMXGetReg(77);
+    r = __vmaddfp(z, m->r[2], m->r[3]);
+    r = __vmaddfp(y, m->r[1], r);
+    r = __vmaddfp(x, m->r[0], r);
+    return __vsel(r, zero, mask);
+}
+
+/* Finds the next "zapper" marker after start (or the first one) and returns it; *position gets
+   its position, moved by the model's bone and then by transform when they are given. */
+Marker_82573650 *fn_82573650(Self_82573650 *self, void **skeletons, Model_82573650 *model,
+                             Matrix_82573650 *transform, __vector4 *position, Marker_82573650 *start)
+{
+    Marker_82573650 *it;
+    Marker_82573650 *end;
+
+    if (self->markers == 0)
+        return 0;
+    it = self->markers->items;
+    end = it + self->markers->count;
+    if (start != 0)
+        it = start + 1;
+    for (; it < end; it++) {
+        if (strncmp("zapper", it->name, 0x80) == 0) {
+            __vector4 rotation;
+            *position = LoadFloat3W0(&it->position);
+            fn_8253FDC8(it->angle * 0.5f, &rotation.z, &rotation.w);
+            if (it->bone != -1) {
+                Matrix_82573650 m;
+                fn_82532C90(&m, skeletons[model != 0 ? model->skeleton : 0], it->bone);
+                *position = TransformCoord(*position, &m);
+            }
+            if (transform != 0)
+                *position = TransformCoord(*position, transform);
+            return it;
+        }
+    }
+    return 0;
 }

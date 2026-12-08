@@ -1,99 +1,146 @@
-typedef unsigned char bool;
-extern int fn_82250A18();
-extern int fn_8225F160();
-extern int fn_822627F8();
-extern int fn_822AA7E0();
-extern int fn_822ABA88();
-extern unsigned int lbl_832975B0;
+typedef struct Q_823878C8 {
+  char pad[0x24];
+  int f24;
+} Q_823878C8;
 
+typedef struct Ob_823878C8 {
+  char pad[8];
+  unsigned int f8;
+} Ob_823878C8;
 
-void fn_823878C8(int param_1)
+typedef struct A_823878C8 {
+  Ob_823878C8 **items;
+  char pad4[0xc];
+  int idx;
+} A_823878C8;
 
+typedef struct Pair_823878C8 {
+  A_823878C8 *a;
+  A_823878C8 *b;
+} Pair_823878C8;
+
+typedef struct Dev_823878C8 {
+  char pad[0x40];
+  int f40;
+} Dev_823878C8;
+
+typedef struct Mid_823878C8 {
+  char pad0[8];
+  Pair_823878C8 **list;
+  char padc[0x94];
+  Dev_823878C8 *fa0;
+  char pada4[0x160];
+  int f204;
+  char pad208[0x3d8];
+  int f5e0;
+  char pad5e4[8];
+  int f5ec;
+  int f5f0;
+} Mid_823878C8;
+
+typedef struct Obj_823878C8 {
+  char pad[4];
+  Mid_823878C8 *mid;
+  int f8;
+} Obj_823878C8;
+
+typedef struct G_823878C8 {
+  char pad[4];
+  char f4;
+} G_823878C8;
+
+typedef struct Z_823878C8 {
+  char pad[0x14];
+  int f14;
+} Z_823878C8;
+
+extern G_823878C8 *fn_82250A18();
+extern Z_823878C8 *fn_8225F160();
+extern void fn_822627F8(int, const char *, int, int, int, int, int, int);
+extern unsigned int fn_822AA7E0(Ob_823878C8 *);
+extern Q_823878C8 *fn_822ABA88(Ob_823878C8 *, int);
+extern G_823878C8 *lbl_832975B0;
+
+void fn_823878C8(Obj_823878C8 *o)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  bool bVar12;
-  bool bVar13;
-  
-  iVar5 = *(int *)(param_1 + 4);
-  uVar11 = 1;
-  *(unsigned int *)(param_1 + 8) = 1;
-  piVar1 = *(int **)**(int **)(iVar5 + 8);
-  piVar6 = (int *)((int *)**(int **)(iVar5 + 8))[1];
-  uVar7 = (unsigned __int64)*(unsigned int *)(piVar1[4] * 4 + *piVar1);
-  iVar3 = fn_822ABA88(uVar7,0);
-  bVar12 = *(int *)(iVar3 + 0x24) != 0;
-  if (*(unsigned int *)((int)uVar7 + 8) < 2) {
-code_r0x82387944:
-    iVar9 = 0;
-  }
-  else {
-    iVar3 = fn_822ABA88(uVar7,1);
-    iVar9 = 1;
-    if (*(int *)(iVar3 + 0x24) == 0) goto code_r0x82387944;
-  }
-  uVar7 = (unsigned __int64)*(unsigned int *)(piVar6[4] * 4 + *piVar6);
-  iVar3 = fn_822ABA88(uVar7,0);
-  bVar13 = *(int *)(iVar3 + 0x24) != 0;
-  if (1 < *(unsigned int *)((int)uVar7 + 8)) {
-    iVar3 = fn_822ABA88(uVar7,1);
-    iVar10 = 1;
-    if (*(int *)(iVar3 + 0x24) != 0) goto code_r0x8238799c;
-  }
-  iVar10 = 0;
-code_r0x8238799c:
-  if ((bVar12) || (uVar8 = 0, iVar9 != 0)) {
-    uVar8 = 1;
-  }
-  *(unsigned int *)(iVar5 + 0x5ec) = uVar8;
-  if ((bVar13) || (uVar8 = 0, iVar10 != 0)) {
-    uVar8 = 1;
-  }
-  *(unsigned int *)(iVar5 + 0x5f0) = uVar8;
-  iVar3 = fn_8225F160();
-  uVar8 = *(unsigned int *)(iVar3 + 0x14);
-  iVar3 = *(int *)(*(int *)(param_1 + 4) + 0xa0);
-  if ((iVar3 == 0) || (*(int *)(iVar3 + 0x40) != 1)) {
-    uVar11 = 0;
-  }
-  iVar3 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar3 = fn_82250A18();
-  }
-  iVar2 = *(int *)(*(int *)(param_1 + 4) + 0x204);
-  if (iVar2 == 1) {
-    uVar4 = 0xffffffff821b424c;
-  }
-  else if (iVar2 == 2) {
-    uVar4 = 0xffffffff821b4258;
-  }
-  else {
-    uVar7 = fn_822AA7E0(*(unsigned int *)**(unsigned int **)(*(int *)(param_1 + 4) + 8));
-    if (*(char *)(iVar3 + 4) == '\0') {
-      if (uVar7 < 2) {
-        uVar4 = 0xffffffff821b42a8;
-      }
-      else {
-        uVar4 = 0xffffffff821b4290;
-      }
-    }
-    else if (uVar7 < 2) {
-      uVar4 = 0xffffffff821b4278;
-    }
-    else {
-      uVar4 = 0xffffffff821b4264;
-    }
-  }
-  fn_822627F8(*(unsigned int *)(iVar5 + 0x5e0),uVar4,uVar11,uVar8,bVar12,iVar9,bVar13,iVar10);
-  return;
-}
+  Mid_823878C8 *m;
+  Pair_823878C8 *pr;
+  A_823878C8 *a;
+  A_823878C8 *b;
+  Ob_823878C8 *oa;
+  Ob_823878C8 *ob;
+  int has0a, has1a, has0b, has1b;
+  int one;
+  int t;
+  int v8;
+  G_823878C8 *g;
+  const char *name;
+  unsigned int cnt;
 
+  m = o->mid;
+  one = 1;
+  o->f8 = 1;
+  pr = *m->list;
+  a = pr->a;
+  b = pr->b;
+  oa = a->items[a->idx];
+  has0a = fn_822ABA88(oa, 0)->f24 != 0;
+  if (oa->f8 < 2) {
+    has1a = 0;
+  } else {
+    has1a = 0;
+    if (fn_822ABA88(oa, 1)->f24 != 0) {
+      has1a = 1;
+    }
+  }
+  ob = b->items[b->idx];
+  has0b = fn_822ABA88(ob, 0)->f24 != 0;
+  if (ob->f8 < 2) {
+    has1b = 0;
+  } else {
+    has1b = 0;
+    if (fn_822ABA88(ob, 1)->f24 != 0) {
+      has1b = 1;
+    }
+  }
+  if (has0a || has1a) {
+    t = 1;
+  } else {
+    t = 0;
+  }
+  m->f5ec = t;
+  if (has0b || has1b) {
+    t = 1;
+  } else {
+    t = 0;
+  }
+  m->f5f0 = t;
+  v8 = fn_8225F160()->f14;
+  if (o->mid->fa0 == 0 || o->mid->fa0->f40 != 1) {
+    one = 0;
+  }
+  g = lbl_832975B0;
+  if (lbl_832975B0 == 0) {
+    g = fn_82250A18();
+  }
+  t = o->mid->f204;
+  if (t == 1) {
+    name = "Bump Bash";
+  } else if (t == 2) {
+    name = "Body Ball";
+  } else {
+    cnt = fn_822AA7E0((*o->mid->list)->a->items[0]);
+    if (g->f4 == 0) {
+      if (cnt < 2) {
+        name = "Main Game Local Versus";
+      } else {
+        name = "Main Game Local Coop";
+      }
+    } else if (cnt < 2) {
+      name = "Main Game LIVE Versus";
+    } else {
+      name = "Main Game LIVE Coop";
+    }
+  }
+  fn_822627F8(m->f5e0, name, one, v8, has0a, has1a, has0b, has1b);
+}

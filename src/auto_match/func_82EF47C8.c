@@ -1,28 +1,47 @@
-extern int fn_82E7E7E0();
-extern int fn_82E7F0F8();
+typedef struct Inner_82EF47C8 Inner_82EF47C8;
+typedef struct Obj_82EF47C8 Obj_82EF47C8;
 
+typedef struct InnerVtbl_82EF47C8 {
+    void *slots[7];
+    int (*f1c)(Inner_82EF47C8 *self, void *a, void *b);
+} InnerVtbl_82EF47C8;
 
-unsigned __int64 fn_82EF47C8(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+struct Inner_82EF47C8 {
+    InnerVtbl_82EF47C8 *vt;
+};
 
+typedef struct ObjVtbl_82EF47C8 {
+    void *slots[15];
+    int (*f3c)(Obj_82EF47C8 *self, void *a, void *b);
+} ObjVtbl_82EF47C8;
+
+struct Obj_82EF47C8 {
+    ObjVtbl_82EF47C8 *vt;
+    int field4;
+    Inner_82EF47C8 *inner;
+};
+
+extern void fn_82E7E7E0(void *b);
+extern void fn_82E7F0F8(void *b);
+
+int fn_82EF47C8(Obj_82EF47C8 *p, void *a, void *b)
 {
-  int *piVar1;
-  unsigned __int64 uVar2;
-  
-  if (((param_2 & 0xffffffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
-    return 0xffffffff80004003;
-  }
-  fn_82E7F0F8(param_3);
-  uVar2 = (**(int (***)())(*param_1 + 0x3c))(param_1,param_2,param_3);
-  if ((int)uVar2 == -0x3ff2c173) {
-    piVar1 = (int *)param_1[2];
-    if (piVar1 == (int *)0x0) goto LAB_82ef4868;
-    uVar2 = (**(int (***)())(*piVar1 + 0x1c))(piVar1,param_2,param_3);
-  }
-  if (-1 < (int)uVar2) {
-    return uVar2;
-  }
-LAB_82ef4868:
-  fn_82E7E7E0(param_3);
-  return uVar2;
-}
+    int hr;
 
+    if (a == 0 || b == 0) {
+        hr = (int)0x80004003;
+    } else {
+        fn_82E7F0F8(b);
+        hr = p->vt->f3c(p, a, b);
+        if (hr == (int)0xC00D3E8D) {
+            if (p->inner == 0)
+                goto fail;
+            hr = p->inner->vt->f1c(p->inner, a, b);
+        }
+        if (hr < 0) {
+fail:
+            fn_82E7E7E0(b);
+        }
+    }
+    return hr;
+}

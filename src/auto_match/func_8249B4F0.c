@@ -1,30 +1,49 @@
-unsigned __int64 fn_8249B4F0(double param_1,int param_2,int param_3)
+typedef struct C_8249B4F0 C_8249B4F0;
+struct C_8249B4F0 {
+  struct {
+    char pad[0x80];
+    void (*f80)(C_8249B4F0 *self);
+  } *vt;
+};
+typedef struct { char pad[0x18]; C_8249B4F0 *c; } B_8249B4F0;
+typedef struct {
+  char pad0[0x14];
+  B_8249B4F0 *b;
+  int f18;
+} A_8249B4F0;
+typedef struct {
+  char pad[0xd54];
+  A_8249B4F0 *a;
+} P70_8249B4F0;
+typedef struct {
+  char pad0[0x1c];
+  struct { char pad[0x10]; int f10; } **p1c;
+  char pad1[0x24 - 0x20];
+  int f24;
+  float f28;
+  char pad2[0x70 - 0x2c];
+  P70_8249B4F0 *p70;
+} Obj_8249B4F0;
 
+int fn_8249B4F0(Obj_8249B4F0 *o, int flag, float x)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  
-  *(unsigned int *)(**(int **)(param_2 + 0x1c) + 0x10) = 1;
-  if (*(int *)(param_2 + 0x70) != 0) {
-    iVar1 = *(int *)(*(int *)(param_2 + 0x70) + 0xd54);
-    iVar2 = *(int *)(iVar1 + 0x14);
-    if ((iVar2 != 0) && (*(int *)(iVar1 + 0x18) == 0)) {
-      piVar3 = *(int **)(iVar2 + 0x18);
-      if (piVar3 != (int *)0x0) {
-        (**(int (***)())(*piVar3 + 0x80))();
+  A_8249B4F0 *a;
+  B_8249B4F0 *b;
+
+  (*o->p1c)->f10 = 1;
+  if (o->p70 != 0) {
+    a = o->p70->a;
+    b = a->b;
+    if (b != 0 && a->f18 == 0) {
+      if (b->c != 0) {
+        b->c->vt->f80(b->c);
       }
     }
   }
-  if (((double)*(float *)(param_2 + 0x28) == param_1) || (param_3 == 0)) {
-    uVar4 = 0;
+  if (o->f28 == x || flag == 0) {
+    return 0;
   }
-  else {
-    *(float *)(param_2 + 0x28) = (float)param_1;
-    uVar4 = 1;
-    *(unsigned int *)(param_2 + 0x24) = 1;
-  }
-  return uVar4;
+  o->f28 = x;
+  o->f24 = 1;
+  return 1;
 }
-

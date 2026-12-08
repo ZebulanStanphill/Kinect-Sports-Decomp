@@ -1,78 +1,134 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8229CF08();
-extern int fn_82417F58();
-extern int fn_82419C70();
-extern int fn_8288B760();
+typedef struct Entry_8241A280 {
+    char unk000[0xc];
+    int unk00C;          /* 0x0C */
+    char unk010[0x1ac - 0x10];
+} Entry_8241A280;
 
+typedef struct Settings_8241A280 {
+    char unk0000[0x120c];
+    int unk120C;         /* 0x120C */
+    char unk1210[0x1220 - 0x1210];
+    int unk1220;         /* 0x1220 */
+} Settings_8241A280;
 
-void fn_8241A280(double param_1,int *param_2)
+typedef struct Context_8241A280 {
+    char unk0000[0x24];
+    Settings_8241A280 *settings; /* 0x24 */
+    char unk0028[0x1854 - 0x28];
+    void *unk1854;       /* 0x1854 */
+} Context_8241A280;
 
+typedef struct Game_8241A280 {
+    char unk0000[0xd4];
+    Context_8241A280 *context; /* 0xD4 */
+    char unk00D8[0xc6c - 0xd8];
+    float timeLimit;     /* 0xC6C */
+    char unkC70[0xcb8 - 0xc70];
+    int unkCB8;          /* 0xCB8 */
+    char unkCBC[0x2b20 - 0xcbc];
+    struct Player_8241A280 *activePlayer; /* 0x2B20 */
+    char unk2B24[0x2cc4 - 0x2b24];
+    unsigned int flags;  /* 0x2CC4 */
+} Game_8241A280;
+
+typedef struct Player_8241A280 {
+    Game_8241A280 *game; /* 0x000 */
+    char unk004[4];
+    Entry_8241A280 *entries; /* 0x008 */
+    char unk00C[0x18 - 0xc];
+    int entryIndex;      /* 0x018 */
+    char unk01C[0x30 - 0x1c];
+    int unk030;          /* 0x030 */
+    char unk034[0x180 - 0x34];
+    int unk180;          /* 0x180 */
+    int unk184;          /* 0x184 */
+    char unk188[0x234 - 0x188];
+    float timer;         /* 0x234 */
+    char unk238[4];
+    int mode;            /* 0x23C */
+    char unk240[0x2b0 - 0x240];
+    int unk2B0;          /* 0x2B0 */
+} Player_8241A280;
+
+typedef struct Info_8241A280 {
+    char unk000[0x24];
+    int unk024;          /* 0x024 */
+    char unk028[0x168 - 0x28];
+    void *unk168;        /* 0x168 */
+    int unk16C;          /* 0x16C */
+    char unk170[0x1a0 - 0x170];
+    int unk1A0;          /* 0x1A0 */
+    char unk1A4[0x1e0 - 0x1a4];
+    int unk1E0;          /* 0x1E0 */
+} Info_8241A280;
+
+extern Info_8241A280 *fn_82417F58(Player_8241A280 *player);
+extern unsigned char fn_8288B760(void *object);
+extern int fn_82419C70(Player_8241A280 *player);
+extern void fn_8229CF08(void *object, int unk, int mode);
+
+void fn_8241A280(Player_8241A280 *player, float delta)
 {
-  float fVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  
-  if (((param_2[0xac] == 0) && (iVar4 = fn_82417F58(), iVar4 != 0)) &&
-     (*(int *)(iVar4 + 0x24) != 0)) {
-    if (*(int *)(iVar4 + 0x168) == 0) {
-      uVar5 = *(unsigned int *)(iVar4 + 0x16c);
-    }
-    else {
-      uVar5 = fn_8288B760();
-      uVar5 = uVar5 & 0xff;
-    }
-    if ((uVar5 != 0) && (iVar6 = fn_82419C70(param_2), iVar6 != 0)) {
-      iVar6 = *param_2;
-      if (param_2 == *(int **)(iVar6 + 0x2b20)) {
-        iVar7 = *(int *)(*(int *)(iVar6 + 0xd4) + 0x24);
-        if (*(int *)(iVar7 + 0x120c) == 1) {
-          iVar7 = 1;
-        }
-        else {
-          iVar7 = *(int *)(iVar7 + 0x1220);
-        }
-      }
-      else {
-        iVar7 = 0;
-      }
-      if (((iVar7 == 0) &&
-          (fVar1 = (float)param_2[0x8d], param_2[0x8d] = (int)(float)((double)fVar1 + param_1),
-          *(float *)(iVar6 + 0xc6c) < (float)((double)fVar1 + param_1))) &&
-         ((*(int *)(iVar6 + 0xcb8) == 0 || (param_2[0xc] == 0)))) {
-        if ((param_2[0x60] == 0) || (bVar2 = true, *(int *)(iVar4 + 0x1a0) != 0)) {
-          bVar2 = false;
-        }
-        if ((param_2[0x61] == 0) || (bVar3 = true, *(int *)(iVar4 + 0x1e0) != 0)) {
-          bVar3 = false;
-        }
-        if (bVar2) {
-          if (bVar3) {
-            iVar4 = 0;
-          }
-          else {
-            iVar4 = 2;
-          }
-        }
-        else {
-          if (!bVar3) {
-            return;
-          }
-          iVar4 = 1;
-        }
-        if (-1 < *(int *)(param_2[6] * 0x1ac + param_2[2] + 0xc)) {
-          fn_8229CF08(*(unsigned int *)(*(int *)(iVar6 + 0xd4) + 0x1854),0,iVar4);
-          *(unsigned int *)(iVar6 + 0x2cc4) = *(unsigned int *)(iVar6 + 0x2cc4) | 8;
-        }
-        param_2[0x8f] = iVar4;
-      }
-    }
-  }
-  return;
-}
+    Info_8241A280 *info;
+    Game_8241A280 *game;
+    Settings_8241A280 *settings;
+    int enabled;
+    int blocked;
+    int first;
+    int second;
+    int mode;
 
+    if (player->unk2B0 != 0) {
+        return;
+    }
+    info = fn_82417F58(player);
+    if (info == 0 || info->unk024 == 0) {
+        return;
+    }
+    if (info->unk168 != 0) {
+        enabled = fn_8288B760(info->unk168);
+    } else {
+        enabled = info->unk16C;
+    }
+    if (enabled == 0 || fn_82419C70(player) == 0) {
+        return;
+    }
+    game = player->game;
+    if (player == game->activePlayer) {
+        settings = game->context->settings;
+        if (settings->unk120C == 1) {
+            blocked = 1;
+        } else {
+            blocked = settings->unk1220;
+        }
+    } else {
+        blocked = 0;
+    }
+    if (blocked != 0) {
+        return;
+    }
+    player->timer += delta;
+    if (!(player->timer > game->timeLimit)) {
+        return;
+    }
+    if (game->unkCB8 != 0 && player->unk030 != 0) {
+        return;
+    }
+    first = player->unk180 != 0 && info->unk1A0 == 0;
+    second = player->unk184 != 0 && info->unk1E0 == 0;
+    if (!first) {
+        if (!second) {
+            return;
+        }
+        mode = 1;
+    } else if (!(player->unk184 != 0 && info->unk1E0 == 0)) {
+        mode = 2;
+    } else {
+        mode = 0;
+    }
+    if (player->entries[player->entryIndex].unk00C >= 0) {
+        fn_8229CF08(game->context->unk1854, 0, mode);
+        game->flags |= 8;
+    }
+    player->mode = mode;
+}

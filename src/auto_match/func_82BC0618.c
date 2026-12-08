@@ -1,37 +1,52 @@
-extern int fn_82BC0088();
+typedef struct Vec_82BC0618 {
+    unsigned int capacity;
+    unsigned int size;
+    int *data;
+} Vec_82BC0618;
 
+typedef struct Table_82BC0618 {
+    unsigned int count;
+    unsigned int pad4;
+    Vec_82BC0618 **buckets;
+} Table_82BC0618;
 
-void fn_82BC0618(int *param_1)
+typedef struct Iter_82BC0618 {
+    Table_82BC0618 *table;
+    unsigned int bucket;
+    Vec_82BC0618 *vec;
+    int index;
+    int value;
+} Iter_82BC0618;
 
+extern int *fn_82BC0088(Vec_82BC0618 *v, unsigned int i);
+
+static __forceinline int *At(Vec_82BC0618 *v, unsigned int i)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar3;
-  
-  uVar2 = param_1[3];
-  if ((int)uVar2 < 0) {
-    do {
-      uVar2 = param_1[1] + 1;
-      param_1[1] = uVar2;
-      if (*(unsigned int *)*param_1 <= uVar2) {
-        iVar3 = 0;
-        goto LAB_82bc06b8;
-      }
-      iVar3 = *(int *)(((unsigned int *)*param_1)[2] + uVar2 * 4);
-      param_1[2] = iVar3;
-    } while ((iVar3 == 0) || (*(int *)(iVar3 + 4) == 0));
-    uVar2 = *(int *)(iVar3 + 4) - 1;
-  }
-  param_1[3] = uVar2 - 1;
-  if (uVar2 < *(unsigned int *)(param_1[2] + 4)) {
-    piVar1 = (int *)(uVar2 * 4 + *(int *)(param_1[2] + 8));
-  }
-  else {
-    piVar1 = (int *)fn_82BC0088();
-  }
-  iVar3 = *piVar1;
-LAB_82bc06b8:
-  param_1[4] = iVar3;
-  return;
+    if (i < v->size) return v->data + i;
+    return fn_82BC0088(v, i);
 }
-
+void fn_82BC0618(Iter_82BC0618 *it)
+{
+    int i = it->index;
+    for (;;) {
+        if (i >= 0) {
+            it->index = i - 1;
+            it->value = *At(it->vec, i);
+            return;
+        }
+        {
+            Table_82BC0618 *t = it->table;
+            Vec_82BC0618 *v;
+            do {
+                unsigned int b = ++it->bucket;
+                if (b >= t->count) {
+                    it->value = 0;
+                    return;
+                }
+                v = t->buckets[b];
+                it->vec = v;
+            } while (v == 0 || v->size == 0);
+            i = v->size - 1;
+        }
+    }
+}

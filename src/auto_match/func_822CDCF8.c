@@ -1,100 +1,94 @@
-#include "xdk/vectorintrinsics.h"
+/* Gets the current player's position and direction for the tracked state: the state is remapped through the
+   game's state table first (unless the override is set), the position is mirrored in x when the state is the
+   mirrored one, and z is blended towards an offset position by the blend weight when blending is on. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822AC918(unsigned int, unsigned int, __vector4, __vector4);
-extern int fn_822CEEC8();
-extern int fn_82381548();
-extern float lbl_821917A8;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+
+typedef struct Player_822CDCF8 {
+    char pad0[0x48];
+    void *body;                 /* 0x48 */
+} Player_822CDCF8;
+
+typedef struct Team_822CDCF8 {
+    Player_822CDCF8 **players;  /* 0x00 */
+    char pad4[0xc];
+    int current;                /* 0x10 */
+} Team_822CDCF8;
+
+typedef struct Game_822CDCF8 {
+    char pad0[0x204];
+    int overrideState;          /* 0x204 */
+    char pad208[0x5dc];
+    void *stateMap;             /* 0x7e4 */
+} Game_822CDCF8;
+
+typedef struct Self_822CDCF8 {
+    char pad0[0x1c];
+    Team_822CDCF8 *team;        /* 0x01c */
+    char pad20[0x8];
+    int state;                  /* 0x028 */
+    int key;                    /* 0x02c */
+    char pad30[0x190];
+    Game_822CDCF8 *game;        /* 0x1c0 */
+    char pad1c4[0xe0];
+    int mirroredState;          /* 0x2a4 */
+    float blend;                /* 0x2a8 */
+    int blending;               /* 0x2ac */
+} Self_822CDCF8;
+
+int fn_82381548(void *map, int key);
+int fn_822AC918(void *body, int state, __vector4 *position, __vector4 *direction);
+int fn_822CEEC8(Self_822CDCF8 *self);
+
+extern __vector4 lbl_8329EA10;   /* select mask: z */
+extern __vector4 lbl_8329EA30;   /* select mask: x */
 extern float lbl_831D76EC;
-extern unsigned int lbl_8329EA10[];
-extern unsigned int lbl_8329EA30[];
+extern const float lbl_821917A8[];
 
-void fn_822CDCF8(unsigned int r3, unsigned int r4, unsigned int r5)
+static __forceinline __vector4 ReplicateP(const float *p)
 {
-    __declspec(align(16)) unsigned char stack[144];
-    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f8, f9, f13;
-    __vector4 v0, v1, v2, v12, v13;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r31 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (448))));
-    r29 = r4;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r6 = r5;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r9 = (r9 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (516))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (72))));
-    if (((r8) != (0))) goto L_822CDE40;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (676))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
-    r10 = r7 - r10;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2020))));
-    r27 = ((r11 >> 5) & 0x00000001u);
-    r3 = (unsigned int)fn_82381548(r3, r4);
-    r30 = r3;
-    r5 = r29;
-    r3 = r28;
-    if (((int)(r30) < (int)(0))) goto L_822CDD8C;
-    r11 = r7 - r30;
-    r10 = r11 + (-1);
-    r3 = (unsigned int)fn_822AC918(r3, r4, v1, v2);
-    if (((r30) != (1))) goto L_822CDD94;
-    r27 = ((r11 >> 5) & 0x00000001u);
-    goto L_822CDD94;
-L_822CDD8C:
-    r4 = r7;
-    r3 = (unsigned int)fn_822AC918(r3, r4, v1, v2);
-L_822CDD94:
-    if (((r27) == (0))) goto L_822CDDCC;
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)((r29)));
-    r10 = (unsigned int)&lbl_8329EA30;
-    f0 = (-f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    r10 = (unsigned int)&lbl_8329EA30;
-    v0 = *(const __vector4 *)(r29);
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v12 = *(const __vector4 *)(r10);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r29) = v12;
-L_822CDDCC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (684))));
-    f8 = (double)(*(const float *)(((char *)(r31) + (680))));
-    if (((r11) == (0))) goto L_822CDE50;
-    r3 = r31;
-    f9 = (double)(*(const float *)(((char *)(r29) + (8))));
-    r3 = (unsigned int)fn_822CEEC8(r3);
-    if (((r3) == (0))) goto L_822CDDFC;
-    r11 = (unsigned int)&lbl_831D76EC;
-    f0 = (double)(*(const float *)((&lbl_831D76EC)));
-    goto L_822CDE08;
-L_822CDDFC:
-    r11 = (unsigned int)&lbl_821917A8;
-    f0 = (double)(*(const float *)(((char *)(r11) + (8))));
-L_822CDE08:
-    f0 = (double)(float)(f0 + f9);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&lbl_8329EA10;
-    v0 = *(const __vector4 *)(r29);
-    r10 = (unsigned int)&lbl_8329EA10;
-    v12 = *(const __vector4 *)(r10);
-    f13 = (double)(float)(f9 - f0);
-    f0 = (double)(float)(f13 * f8 + f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r29) = v12;
-    goto L_822CDE50;
-L_822CDE40:
-    r5 = r29;
-    r4 = r7;
-    r3 = r28;
-    r3 = (unsigned int)fn_822AC918(r3, r4, v1, v2);
-L_822CDE50:
-    return;
+void fn_822CDCF8(Self_822CDCF8 *self, __vector4 *position, __vector4 *direction)
+{
+    Team_822CDCF8 *team = self->team;
+    Game_822CDCF8 *game = self->game;
+    int state = self->state;
+    void *body = team->players[team->current]->body;
+    int mirrored;
+    int mapped;
+
+    if (game->overrideState == 0) {
+        mirrored = state == self->mirroredState;
+        mapped = fn_82381548(game->stateMap, self->key);
+        if (mapped >= 0) {
+            fn_822AC918(body, mapped != state, position, direction);
+            if (mapped == 1)
+                mirrored = mirrored == 0;
+        } else {
+            fn_822AC918(body, state, position, direction);
+        }
+        if (mirrored != 0) {
+            float x = -position->vector4_f32[0];
+            *position = __vsel(*position, ReplicateP(&x), lbl_8329EA30);
+        }
+        {
+            float weight = self->blend;
+            if (self->blending != 0) {
+                float z = position->vector4_f32[2];
+                float offset = fn_822CEEC8(self) != 0 ? lbl_831D76EC : lbl_821917A8[2];
+                float target = offset + z;
+                float r = (z - target) * weight + target;
+                *position = __vsel(*position, ReplicateP(&r), lbl_8329EA10);
+            }
+        }
+    } else {
+        fn_822AC918(body, state, position, direction);
+    }
 }

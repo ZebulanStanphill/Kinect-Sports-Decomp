@@ -1,26 +1,34 @@
-extern int fn_824BD858();
-extern int fn_824CD030();
+typedef struct Vec_8236A880 {
+    void **begin;
+    void **end;
+} Vec_8236A880;
 
+typedef struct Entry_8236A880 {
+    int a;
+    int pad;
+    float x;
+    float y;
+} Entry_8236A880;
 
-void fn_8236A880(int param_1,int param_2,int param_3)
+extern int fn_824CD030(void *e);
+extern void fn_824BD858(void *obj, float x, int b, float y, int c, int d);
 
+void fn_8236A880(int param_1, int param_2, int param_3)
 {
-  int *piVar1;
-  int *piVar2;
-  int iVar3;
-  
-  piVar2 = *(int **)(param_2 * 4 + *(int *)(param_1 + 0x20));
-  piVar1 = (int *)*piVar2;
-  if (piVar2[1] - (int)piVar1 >> 2 == 0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = *piVar1;
-  }
-  if ((iVar3 != 0) && (iVar3 = fn_824CD030(), iVar3 != 0)) {
-    param_1 = (param_3 + 0x1b) * 0x10 + param_1;
-    fn_824BD858((double)*(float *)(param_1 + 8),(double)*(float *)(param_1 + 0xc));
-  }
-  return;
-}
+    Vec_8236A880 *v;
+    void *first;
+    Entry_8236A880 *e;
+    char *obj;
 
+    v = *(Vec_8236A880 **)(*(int *)(param_1 + 0x20) + param_2 * 4);
+    if ((v->end - v->begin) == 0) {
+        first = 0;
+    } else {
+        first = *v->begin;
+    }
+    if (first != 0 && fn_824CD030(first) != 0) {
+        e = (Entry_8236A880 *)((param_3 + 0x1b) * 0x10 + param_1);
+        obj = *(char **)(param_1 + 0x90);
+        fn_824BD858(obj, e->x, *(int *)(obj + 0xb0), e->y, e->a, 0);
+    }
+}

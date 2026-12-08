@@ -1,132 +1,134 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <stdio.h>
+#include <string.h>
 
-extern void fn_82A99B70();
-extern void fn_82A99BC8();
-extern void fn_82A99C28();
-extern void fn_82A99C98();
-extern void fn_82A99D88();
-extern void fn_82A9A810();
-extern void fn_82A9A860();
-extern int fn_82F63F40();
-extern char lbl_820D2920[];
-extern char lbl_8315FAD0[];
+typedef struct Argument_82A9BA60 {
+    unsigned int id;             /* 0x0 */
+    unsigned int type;           /* 0x4 */
+    unsigned int rows;           /* 0x8 */
+    unsigned int cols;           /* 0xc */
+    unsigned int *registers;     /* 0x10 */
+    unsigned int registerCount;  /* 0x14 */
+    int unk18;                   /* 0x18 */
+} Argument_82A9BA60;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct DbgPrint_82A9BA60 {
+    unsigned int id;                /* 0x0 */
+    const char *format;             /* 0x4 */
+    unsigned int pc;                /* 0x8 */
+    Argument_82A9BA60 *arguments;   /* 0xc */
+    unsigned int argumentCount;     /* 0x10 */
+    int unk14;                      /* 0x14 */
+} DbgPrint_82A9BA60;
 
-void fn_82A9BA60(int param_1,int *param_2,uint *param_3)
+typedef struct List_82A9BA60 {
+    DbgPrint_82A9BA60 *data;
+    unsigned int count;
+} List_82A9BA60;
 
+typedef struct Writer_82A9BA60 Writer_82A9BA60;
+
+typedef struct Vtable_82A9BA60 {
+    void *unused[3];
+    void (*write)(Writer_82A9BA60 *, const char *, unsigned int);
+} Vtable_82A9BA60;
+
+struct Writer_82A9BA60 {
+    Vtable_82A9BA60 *vtable;
+    unsigned int depth; /* 0x4 */
+};
+
+typedef struct Object_82A9BA60 {
+    char pad_00[0x7c];
+    int disabled; /* 0x7c */
+} Object_82A9BA60;
+
+extern const char lbl_8204EF24[];  /* "format" */
+extern const char lbl_8204EE44[];  /* "register" */
+extern const char *lbl_8315FAD0[]; /* type names */
+extern const int lbl_820D2920[];   /* 'x', 'y', 'z', 'w' */
+
+extern void fn_82A99BC8(void *);
+extern void fn_82A99B70(void *, const char *, ...);
+extern void fn_82A9A860(void *);
+extern void fn_82A9A810(void *);
+extern void fn_82A99C28(void *, const char *);
+extern void fn_82A99C98(void *, const char *);
+extern void fn_82A99D88(void *, const char *, const char *);
+
+static __forceinline void Attribute_82A9BA60(void *writer, const char *name, int value)
 {
-  char cVar1;
-  uint uVar2;
-  char *pcVar3;
-  char *pcVar4;
-  uint *puVar5;
-  uint *puVar6;
-  uint uVar7;
-  uint *puVar8;
-  uint *puVar9;
-  double dVar10;
-  uint *puStack00000024;
-  undefined1 auStack_b0 [24];
-  
-  if ((param_3[1] != 0) || (*(int *)(param_1 + 0x7c) != 0)) {
-    puStack00000024 = param_3;
-    fn_82A99BC8(param_2);
-    uVar7 = 0xffffffff820d2aac;
-    fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff820d2aac);
-    if (*(int *)(param_1 + 0x7c) != 0) {
-      fn_82A99B70(param_2,0xffffffff820d2864,0xffffffff821cdfb8,1);
+    fn_82A99B70(writer, " %s=\"%d\"", name, value);
+}
+
+static __forceinline void PcAttribute_82A9BA60(void *writer, const char *name, unsigned int pc)
+{
+    float value = (float)(pc >> 1) + (float)(pc & 1) * 0.1f;
+    fn_82A99B70(writer, " %s=\"%.1f\"", name, value);
+}
+
+static __forceinline void BeginContent_82A9BA60(Writer_82A9BA60 *writer)
+{
+    fn_82A99B70(writer, ">");
+    writer->depth++;
+}
+
+void fn_82A9BA60(Object_82A9BA60 *self, Writer_82A9BA60 *writer, List_82A9BA60 *prints)
+{
+    DbgPrint_82A9BA60 *entry;
+    Argument_82A9BA60 *argument;
+    unsigned int *reg;
+    char text[16];
+
+    if (prints->count == 0 && self->disabled == 0) {
+        return;
     }
-    fn_82A9A860((int)param_2);
-    uVar2 = *param_3;
-    if (uVar2 < param_3[1] * 0x18 + uVar2) {
-      dVar10 = 0.10000000149011612;
-      puVar6 = (uint *)(uVar2 + 8);
-      do {
-        if (puVar6[-2] != 0) {
-          fn_82A99BC8(param_2);
-          fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff82038d28);
-          fn_82A99B70(param_2," %s=\"%d\"",0xffffffff82011264,puVar6[-2]);
-          uVar2 = *puVar6;
-          if (uVar2 != 0) {
-            fn_82A99B70(param_2," %s=\"%.1f\"","pc",
-                        (double)(float)((double)(uVar2 & 1) * dVar10 + (double)(uVar2 >> 1)));
-          }
-          fn_82A9A860((int)param_2);
-          fn_82A99BC8(param_2);
-          fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff8204ef24);
-          fn_82A99B70(param_2,0xffffffff820157e8);
-          param_2[1] = param_2[1] + 1;
-          pcVar3 = (char *)puVar6[-1];
-          pcVar4 = pcVar3;
-          do {
-            cVar1 = *pcVar4;
-            pcVar4 = pcVar4 + 1;
-          } while (cVar1 != '\0');
-          (**(code **)(*param_2 + 0xc))(param_2,pcVar3,pcVar4 + (-1 - (int)pcVar3));
-          fn_82A99C98((int)param_2,0xffffffff8204ef24);
-          uVar2 = puVar6[1];
-          if (uVar2 < puVar6[2] * 0x1c + uVar2) {
-            puVar9 = (uint *)(uVar2 + 4);
-            do {
-              if (((puVar9[1] != 0) && (puVar9[2] != 0)) && (*puVar9 < 0x38)) {
-                fn_82A99BC8(param_2);
-                fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff820d2a88);
-                fn_82A99B70(param_2," %s=\"%d\"",0xffffffff82011264,puVar9[-1]);
-                fn_82A99D88(param_2,"type",*(void **)(lbl_8315FAD0 + *puVar9 * 4));
-                fn_82A99B70(param_2," %s=\"%d\"",0xffffffff820d2a94,puVar9[1]);
-                fn_82A99B70(param_2," %s=\"%d\"",0xffffffff820d2a9c,puVar9[2]);
-                if (puVar9[4] == 0) {
-                  fn_82A9A810((int)param_2);
-                }
-                else {
-                  fn_82A9A860((int)param_2);
-                  puVar8 = (uint *)puVar9[3];
-                  puVar5 = puVar8 + puVar9[4];
-                  for (; puVar8 < puVar5; puVar8 = puVar8 + 1) {
-                    fn_82A99BC8(param_2);
-                    fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff8204ee44);
-                    fn_82F63F40(auStack_b0,0xffffffff820d2aa4,*puVar8 >> 2,
-                                *(undefined4 *)(lbl_820D2920 + (*puVar8 & 3) * 4));
-                    fn_82A99D88(param_2,"reg",auStack_b0);
-                    fn_82A9A810((int)param_2);
-                    puVar5 = (uint *)(puVar9[4] * 4 + puVar9[3]);
-                  }
-                  fn_82A99C28((int)param_2,0xffffffff820d2a88);
-                }
-              }
-              puVar8 = puVar9 + 6;
-              puVar9 = puVar9 + 7;
-            } while (puVar8 < (uint *)(puVar6[2] * 0x1c + puVar6[1]));
-          }
-          fn_82A99C28((int)param_2,0xffffffff82038d28);
+    fn_82A99BC8(writer);
+    fn_82A99B70(writer, "<%s", "dbgprints");
+    if (self->disabled != 0) {
+        Attribute_82A9BA60(writer, "disabled", 1);
+    }
+    fn_82A9A860(writer);
+    for (entry = prints->data; entry < prints->data + prints->count; entry++) {
+        if (entry->id == 0) {
+            continue;
         }
-        puVar9 = puVar6 + 4;
-        puVar6 = puVar6 + 6;
-      } while (puVar9 < (uint *)(puStack00000024[1] * 0x18 + *puStack00000024));
-      uVar7 = ZEXT48("dbgprints");
+        fn_82A99BC8(writer);
+        fn_82A99B70(writer, "<%s", "dbgprint");
+        Attribute_82A9BA60(writer, "id", entry->id);
+        if (entry->pc != 0) {
+            PcAttribute_82A9BA60(writer, "pc", entry->pc);
+        }
+        fn_82A9A860(writer);
+        fn_82A99BC8(writer);
+        fn_82A99B70(writer, "<%s", lbl_8204EF24);
+        BeginContent_82A9BA60(writer);
+        writer->vtable->write(writer, entry->format, strlen(entry->format));
+        fn_82A99C98(writer, lbl_8204EF24);
+        for (argument = entry->arguments; argument < entry->arguments + entry->argumentCount; argument++) {
+            if (argument->rows == 0 || argument->cols == 0 || argument->type >= 0x38) {
+                continue;
+            }
+            fn_82A99BC8(writer);
+            fn_82A99B70(writer, "<%s", "argument");
+            Attribute_82A9BA60(writer, "id", argument->id);
+            fn_82A99D88(writer, "type", lbl_8315FAD0[argument->type]);
+            Attribute_82A9BA60(writer, "rows", argument->rows);
+            Attribute_82A9BA60(writer, "cols", argument->cols);
+            if (argument->registerCount == 0) {
+                fn_82A9A810(writer);
+                continue;
+            }
+            fn_82A9A860(writer);
+            for (reg = argument->registers; reg < argument->registers + argument->registerCount; reg++) {
+                fn_82A99BC8(writer);
+                fn_82A99B70(writer, "<%s", lbl_8204EE44);
+                sprintf(text, "r%d.%c", *reg >> 2, lbl_820D2920[*reg & 3]);
+                fn_82A99D88(writer, "reg", text);
+                fn_82A9A810(writer);
+            }
+            fn_82A99C28(writer, "argument");
+        }
+        fn_82A99C28(writer, "dbgprint");
     }
-    fn_82A99C28((int)param_2,uVar7);
-  }
-  return;
+    fn_82A99C28(writer, "dbgprints");
 }

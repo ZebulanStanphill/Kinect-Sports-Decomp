@@ -1,31 +1,26 @@
 extern int fn_8307FC58();
-
-
-void fn_82D3DA40(int param_1,int *param_2)
-
+typedef struct { int *data; int n; } Src_82D3DA40;
+typedef struct {
+  char pad0[0x1c];
+  int f1c;
+  char pad20[6];
+  short f26;
+  char pad28[0x4c - 0x28];
+  int arr[1];
+} Obj_82D3DA40;
+void fn_82D3DA40(Obj_82D3DA40 *o, Src_82D3DA40 *s)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  short sVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar5 = 0;
-  if (0 < param_2[1]) {
-    iVar6 = 0;
-    puVar4 = (unsigned int *)(param_1 + 0x4c);
+  int i = 0; int n; int off; int *p; int v; short r;
+  if (0 < s->n) {
+    off = 0;
     do {
-      iVar5 = iVar5 + 1;
-      puVar2 = (unsigned int *)(*param_2 + iVar6);
-      iVar6 = iVar6 + 4;
-      puVar4 = puVar4 + 1;
-      *puVar4 = *puVar2;
-    } while (iVar5 < param_2[1]);
+      i++;
+      v = *(int *)((char *)s->data + off);
+      off += 4;
+      o->arr[i] = v;
+    } while (i < s->n);
   }
-  uVar1 = *(unsigned int *)(param_1 + 0x1c);
-  sVar3 = fn_8307FC58(*param_2);
-  *(short *)(param_1 + 0x26) = (short)uVar1 - sVar3;
-  return;
+  v = o->f1c;
+  r = fn_8307FC58(s->data);
+  o->f26 = v - r;
 }
-

@@ -1,51 +1,41 @@
-extern int fn_822315A0();
-extern int fn_823F2E20();
-extern int fn_82517978();
-extern int fn_82517A50();
-extern int fn_8259BB38();
-extern int fn_827D9718();
-extern int fn_827D98C0();
-extern int fn_82A1E650();
-extern int iRam83281100;
-extern int iRam83281104;
-extern unsigned int iStack_3c;
-extern unsigned int iStack_40;
+typedef struct { int first; unsigned int second; } Ref_825BEB78;
+typedef struct { long long pad[2]; long long t10; } Tm_825BEB78;
+typedef struct { char pad[4]; int a4; int a8; char pad2[0x5c - 0xc]; Tm_825BEB78 *p5c; char pad3[0x1b4 - 0x60]; int h1b4; char pad4[0x1c4 - 0x1b8]; int l1c4; int l1c8; } Obj_825BEB78;
+extern void fn_822315A0(unsigned int rep);
+extern int fn_823F2E20(Ref_825BEB78 *dst, Ref_825BEB78 *src);
+extern int fn_82517978(Ref_825BEB78 *r, int a, int b, int c);
+extern int fn_82517A50(Ref_825BEB78 *dst, Ref_825BEB78 *src);
+extern int fn_8259BB38(Ref_825BEB78 *out, void *list, int key);
+extern long long fn_827D9718(unsigned int key);
+extern int fn_827D98C0(int obj);
+extern unsigned int fn_82A1E650(int h, int t);
+extern int lbl_83281100;
+extern int lbl_83281104;
 
-
-void fn_825BEB78(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4,int *param_5,
-                  unsigned __int64 param_6)
-
+void fn_825BEB78(Obj_825BEB78 *self, int a2, unsigned int key, Ref_825BEB78 *ref, int *out, Ref_825BEB78 *dst)
 {
-  int iVar2;
-  __int64 lVar1;
-  struct { int first; int second; } stack_pair_40;
-
-  
-  fn_82517A50(param_6,param_4);
-  *param_5 = (int)param_3;
-  iVar2 = fn_82A1E650(*(unsigned int *)(param_1 + 0x1b4),0);
-  if (iVar2 != 0x102) {
-    if (((*param_4 == 0) || (iVar2 = fn_827D98C0(), iVar2 != iRam83281104)) &&
-       ((((param_3 & 0xffffffff) == 0 || (*param_4 == 0)) ||
-        ((lVar1 = fn_827D9718(param_3), lVar1 < *(__int64 *)(*(int *)(param_1 + 0x5c) + 0x10)
-         && (iVar2 = fn_827D98C0(*param_4), iVar2 == iRam83281100)))))) {
-      fn_8259BB38(&stack_pair_40.first,param_1 + 0x1c4,param_2);
-      if (stack_pair_40.first != *(int *)(param_1 + 0x1c8)) {
-        iVar2 = stack_pair_40.first + 0x10;
-        stack_pair_40.first = 0;
-        *param_5 = iVar2;
-        stack_pair_40.second = 0;
-        fn_82517978(&stack_pair_40.first,*(unsigned int *)(param_1 + 4),*(unsigned int *)(param_1 + 8),1);
-        fn_823F2E20(param_6,&stack_pair_40.first);
-        if (stack_pair_40.second != 0) {
-          fn_822315A0();
-        }
+  Ref_825BEB78 pair;
+  int it;
+  fn_82517A50(dst, ref);
+  *out = key;
+  if (fn_82A1E650(self->h1b4, 0) != 0x102) {
+    if ((ref->first == 0 || fn_827D98C0(ref->first) != lbl_83281104) &&
+        ((key == 0 || ref->first == 0) ||
+         (fn_827D9718(key) < self->p5c->t10 && fn_827D98C0(ref->first) == lbl_83281100))) {
+      fn_8259BB38(&pair, &self->l1c4, a2);
+      it = pair.first;
+      if ((unsigned int)it != (unsigned int)self->l1c8) {
+        it = it + 0x10;
+        pair.first = 0;
+        *out = it;
+        pair.second = 0;
+        fn_82517978(&pair, self->a4, self->a8, 1);
+        fn_823F2E20(dst, &pair);
+        if (pair.second != 0)
+          fn_822315A0(pair.second);
       }
     }
   }
-  if (param_4[1] != 0) {
-    fn_822315A0();
-  }
-  return;
+  if (ref->second != 0)
+    fn_822315A0(ref->second);
 }
-

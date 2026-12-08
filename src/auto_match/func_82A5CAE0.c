@@ -1,59 +1,74 @@
-#define true 1
-extern int fn_82A40B38();
-extern int fn_82A4F4E0();
-extern int fn_82A5CA80();
+typedef struct Item_82A5CAE0 {
+    int type;
+    unsigned int id;
+    unsigned int state;
+} Item_82A5CAE0;
 
+typedef struct Node_82A5CAE0 {
+    Item_82A5CAE0 *item;
+    struct Node_82A5CAE0 *next;
+} Node_82A5CAE0;
 
-unsigned __int64 fn_82A5CAE0(int param_1)
+typedef struct Queue_82A5CAE0 {
+    unsigned char pad0[8];
+    unsigned char lock[0xcc];
+    Node_82A5CAE0 *head;
+} Queue_82A5CAE0;
 
+extern void fn_82A40B38(void *lock);
+extern void fn_82A4F4E0(Item_82A5CAE0 *item);
+extern int fn_82A5CA80(Queue_82A5CAE0 *queue, Item_82A5CAE0 *item);
+
+static Item_82A5CAE0 *GetNext_82A5CAE0(Node_82A5CAE0 **pos)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  int *piVar5;
-  int *piVar6;
-  
-  uVar4 = 0;
-  piVar6 = *(int **)(param_1 + 0xd4);
-  do {
-    do {
-      while( true ) {
-        if (piVar6 == (int *)0x0) {
-          return uVar4;
-        }
-        piVar5 = (int *)piVar6[1];
-        piVar1 = (int *)*piVar6;
-        piVar6 = piVar5;
-        if (*piVar1 != 0) break;
-        fn_82A40B38(param_1 + 8);
-        uVar3 = fn_82A5CA80(param_1,piVar1);
-        if ((int)uVar3 < 0) {
-          uVar4 = uVar3;
-        }
-      }
-    } while (*piVar1 != 3);
-    iVar2 = piVar1[1];
-    piVar5 = *(int **)(param_1 + 0xd4);
-    while( true ) {
-      do {
-        if (piVar5 == (int *)0x0) {
-          return uVar4;
-        }
-        piVar6 = (int *)piVar5[1];
-        piVar1 = (int *)*piVar5;
-        piVar5 = piVar6;
-      } while ((piVar1[1] != iVar2) && (iVar2 != 0));
-      fn_82A40B38(param_1 + 8);
-      if (*piVar1 == 3) break;
-      uVar3 = fn_82A5CA80(param_1,piVar1);
-      if ((int)uVar3 < 0) {
-        uVar4 = uVar3;
-      }
-    }
-    if (piVar1[2] != 5) {
-      fn_82A4F4E0(piVar1);
-    }
-  } while( true );
+    Node_82A5CAE0 *node = *pos;
+
+    *pos = node->next;
+    return node->item;
 }
 
+int fn_82A5CAE0(Queue_82A5CAE0 *queue)
+{
+    int result = 0;
+    int hr;
+    unsigned int id;
+    Node_82A5CAE0 *pos;
+    Item_82A5CAE0 *item;
+
+    pos = queue->head;
+    while (pos != 0) {
+        item = GetNext_82A5CAE0(&pos);
+        if (item->type == 0) {
+            fn_82A40B38(queue->lock);
+            hr = fn_82A5CA80(queue, item);
+            if (hr < 0) {
+                result = hr;
+            }
+        } else if (item->type == 3) {
+            id = item->id;
+            pos = queue->head;
+            if (pos == 0) {
+                return result;
+            }
+            do {
+                item = GetNext_82A5CAE0(&pos);
+                if (item->id == id || id == 0) {
+                    fn_82A40B38(queue->lock);
+                    if (item->type == 3) {
+                        goto found;
+                    }
+                    hr = fn_82A5CA80(queue, item);
+                    if (hr < 0) {
+                        result = hr;
+                    }
+                }
+            } while (pos != 0);
+            return result;
+        found:
+            if (item->state != 5) {
+                fn_82A4F4E0(item);
+            }
+        }
+    }
+    return result;
+}

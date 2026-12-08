@@ -1,104 +1,101 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Tracker_829E44C8 {
+    char pad0[8];
+    char buffer[0x1c];   /* 0x08 */
+    char image[0x54];    /* 0x24 */
+    int width;           /* 0x78 */
+    int height;          /* 0x7c */
+    float gain;          /* 0x80 */
+    float clampedGain;   /* 0x84 */
+    float scale;         /* 0x88 */
+    char pad8c[8];
+    int state;           /* 0x94 */
+    float average;       /* 0x98 */
+    float time;          /* 0x9c */
+    char padA0[0xe4 - 0xa0];
+    float aspect;        /* 0xe4 */
+} Tracker_829E44C8;
 
-extern int fn_829E3D18();
-extern int fn_829E40C8();
-extern int fn_829E4250();
-extern int fn_829E5718();
-extern int fn_829E5A78();
-extern int fn_829E60D0();
+extern const float lbl_82005CCC; /* 255.0f */
+extern const float lbl_82057B24; /* 0.01f */
 
-/* WARNING: Inlined function: __savegprlr_26 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+extern int fn_829E5718(void *buffer, unsigned int input, const void *data, unsigned int size);
+extern int fn_829E60D0(void *image, void *buffer, unsigned int width, int height, const void *source,
+                       float scaleX, float scaleY, int *outFrame, int *outData, float *outTime);
+extern int fn_829E5A78(void *image, int *a, int *b);
+extern int fn_829E3D18(Tracker_829E44C8 *self, float *weighted, float *average);
+extern int fn_829E40C8(Tracker_829E44C8 *self, int context, int mode, int count, float average, float time,
+                       float a, float b, int frame, int *outCount, float *outValue);
+extern int fn_829E4250(Tracker_829E44C8 *self, int context, float time, float average, int mode, int count,
+                       int extra, float weighted, float frameTime, int data, int value, float *outScale);
 
-int fn_829E44C8(double param_1,undefined8 param_2,undefined8 param_3,void *param_4,uint param_5,
-               void *param_6,void *param_7,undefined8 param_8,undefined8 param_9)
-
+int fn_829E44C8(Tracker_829E44C8 *self, int unused, unsigned int input, const void *data, float time,
+                int context, float a, float b, int value, float *outScale, int *outFrame, int *outData,
+                int *outPending, float *outAverage, float *outValue)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  undefined4 uVar4;
-  double dVar5;
-  double dVar6;
-  float *in_stack_0000005c;
-  undefined4 *in_stack_00000064;
-  undefined4 *in_stack_0000006c;
-  undefined4 *in_stack_00000074;
-  float *in_stack_0000007c;
-  float *in_stack_00000084;
-  int aiStack_80 [3];
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  float fStack_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
-  
-  iVar3 = fn_829E5718((void *)((int)param_4 + 8),param_5,param_6,
-                      *(int *)((int)param_4 + 0x78) * *(int *)((int)param_4 + 0x7c));
-  if (-1 < iVar3) {
-    iVar3 = fn_829E60D0((void *)((int)param_4 + 0x24),(void *)((int)param_4 + 8),(uint)param_6,
-                        *(int *)((int)param_4 + 0x78) * (int)*(void **)((int)param_4 + 0x7c),param_7
-                        ,*(float *)((int)param_4 + 0x88),*(float *)((int)param_4 + 0xe4),&fStack_64,
-                        *(void **)((int)param_4 + 0x7c),&uStack_74);
-    if (((-1 < iVar3) &&
-        (iVar3 = fn_829E5A78((void *)((int)param_4 + 0x24),aiStack_80 + 2,aiStack_80), -1 < iVar3))
-       && (iVar3 = fn_829E3D18(param_4,&fStack_68,&fStack_6c), -1 < iVar3)) {
-      dVar5 = (double)fStack_6c;
-      aiStack_80[1] = 0;
-      fStack_6c = 0.0;
-      if ((aiStack_80[0] == 1) ||
-         (iVar3 = fn_829E40C8(dVar5,param_1,param_2,param_3,param_4,param_9,aiStack_80[0],
-                              aiStack_80[2]), -1 < iVar3)) {
-        dVar6 = (double)fStack_68;
-        iVar3 = fn_829E4250(param_1,dVar5,dVar6,(double)fStack_64,param_4,param_9);
-        if (-1 < iVar3) {
-          if (aiStack_80[0] == 1) {
-            uVar4 = 0;
-            fVar1 = (float)((double)(*(float *)((int)param_4 + 0x88) / fStack_60) * dVar6);
-            *(float *)((int)param_4 + 0x80) = fVar1;
-            if (((255.0 < fVar1) || (fVar2 = 0.01, 0.01 <= fVar1)) && (fVar2 = fVar1, 255.0 < fVar1)
-               ) {
-              fVar2 = 255.0;
-            }
-            *(float *)((int)param_4 + 0x84) = fVar2;
-            *(undefined4 *)((int)param_4 + 0x94) = 0;
-            *(float *)((int)param_4 + 0x98) = (float)dVar5;
-            *(float *)((int)param_4 + 0x9c) = (float)param_1;
-          }
-          else {
-            uVar4 = 1;
-          }
-          iVar3 = 0;
-          *in_stack_0000005c = fStack_60;
-          *in_stack_00000064 = uStack_74;
-          *in_stack_0000006c = uStack_70;
-          *in_stack_00000074 = uVar4;
-          *in_stack_0000007c = (float)dVar5;
-          *in_stack_00000084 = fStack_6c;
-        }
-      }
+    int hr;
+    int mode;
+    int extra;
+    int count;
+    int frame;
+    int frameData;
+    float average;
+    float weighted;
+    float frameTime;
+    float scale;
+    int pending;
+
+    hr = fn_829E5718(self->buffer, input, data, self->width * self->height);
+    if (hr < 0) {
+        return hr;
     }
-  }
-  return iVar3;
+    hr = fn_829E60D0(self->image, self->buffer, input, self->width * self->height, data, self->scale,
+                     self->aspect, &frame, &frameData, &frameTime);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_829E5A78(self->image, &count, &mode);
+    if (hr < 0) {
+        return hr;
+    }
+    hr = fn_829E3D18(self, &weighted, &average);
+    if (hr < 0) {
+        return hr;
+    }
+    {
+        float level = average;
+        extra = 0;
+        *(int *)&average = 0;
+        if (mode != 1) {
+            hr = fn_829E40C8(self, context, mode, count, level, time, a, b, frame, &extra, &average);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+        hr = fn_829E4250(self, context, time, level, mode, count, extra, weighted, frameTime, frameData, value,
+                         &scale);
+        if (hr < 0) {
+            return hr;
+        }
+        if (mode == 1) {
+            float gain;
+            pending = 0;
+            gain = self->scale / scale * weighted;
+            self->gain = gain;
+            self->clampedGain = (gain > lbl_82005CCC ? lbl_82005CCC : gain) < lbl_82057B24
+                                    ? lbl_82057B24
+                                    : (gain > lbl_82005CCC ? lbl_82005CCC : gain);
+            self->state = 0;
+            self->average = level;
+            self->time = time;
+        } else {
+            pending = 1;
+        }
+        *outScale = scale;
+        *outFrame = frame;
+        *outData = frameData;
+        *outPending = pending;
+        *outAverage = level;
+        *outValue = average;
+    }
+    return 0;
 }

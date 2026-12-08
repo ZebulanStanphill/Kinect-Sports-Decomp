@@ -1,66 +1,68 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Fade_82483488 {
+    char pad0[0xf0];
+    int active;    /* 0xf0 */
+    int state;     /* 0xf4 */
+    float start;   /* 0xf8 */
+    float elapsed; /* 0xfc */
+    float value;   /* 0x100 */
+    float target;  /* 0x104 */
+    float rate;    /* 0x108 */
+    char pad10c[8];
+    float limit; /* 0x114 */
+} Fade_82483488;
 
-extern unsigned int DAT_831d4f34;
-extern int fn_82270180();
+typedef struct PlayerState_82483488 {
+    char pad0[0x1bc];
+    int fading; /* 0x1bc */
+} PlayerState_82483488;
+
+typedef struct Player_82483488 {
+    char pad0[0x550];
+    PlayerState_82483488 *state; /* 0x550 */
+} Player_82483488;
+
+extern Fade_82483488 *lbl_8327F844;
+/* The cap is the link-time pool's double slot +0x108 (4.0): written as a literal, the compiler folds
+   __fsel(a - b, b, a) into the compare-and-table select. */
+extern const double lbl_821954B0[];
+extern float lbl_831D4F28[];
 extern float lbl_831E5BF0;
-extern unsigned int lbl_8327F844;
 
-void fn_82483488(undefined8 param_1,undefined8 param_2,char param_3)
+extern Player_82483488 *fn_82270180(void *id);
+extern double __fsel(double test, double positive, double negative);
 
+void fn_82483488(void *self, void *id, unsigned char enable)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  undefined4 uVar4;
-  int iVar5;
-  
-  iVar5 = fn_82270180(param_2);
-  if (iVar5 != 0) {
-    iVar5 = *(int *)(iVar5 + 0x550);
-    if (param_3 == '\0') {
-      *(undefined4 *)(iVar5 + 0x1bc) = 0;
-    }
-    else if (*(int *)(iVar5 + 0x1bc) == 0) {
-      *(undefined4 *)(iVar5 + 0x1bc) = 1;
-      iVar5 = lbl_8327F844;
-      if (lbl_8327F844 != 0) {
-        *(undefined4 *)(lbl_8327F844 + 0xf0) = 1;
-        *(undefined4 *)(iVar5 + 0xf4) = 0;
-        uVar4 = lbl_831E5BF0;
-        *(undefined4 *)(iVar5 + 0xf8) = 0x40800000;
-        *(undefined4 *)(iVar5 + 0x108) = 0xbd4ccccd;
-        *(undefined4 *)(iVar5 + 0xfc) = 0;
-        *(undefined4 *)(iVar5 + 0x104) = uVar4;
-        fVar3 = DAT_831d4f34;
-        fVar1 = DAT_831d4f34 - 4.0;
-        *(undefined4 *)(iVar5 + 0xf4) = 1;
-        fVar2 = 4.0;
-        if (fVar1 < 0.0) {
-          fVar2 = fVar3;
+    Player_82483488 *player;
+    PlayerState_82483488 *state;
+    Fade_82483488 *fade;
+    float time;
+    float target;
+    float limit;
+
+    player = fn_82270180(id);
+    if (player == 0)
+        return;
+    if (enable) {
+        state = player->state;
+        if (state->fading == 0) {
+            state->fading = 1;
+            fade = lbl_8327F844;
+            if (fade != 0) {
+                target = lbl_831E5BF0;
+                fade->active = 1;
+                fade->state = 0;
+                fade->start = 4.0f;
+                fade->rate = -0.05f;
+                fade->elapsed = 0.0f;
+                fade->target = target;
+                time = lbl_831D4F28[3];
+                fade->state = 1;
+                fade->limit = (float)__fsel(time - 4.0f, lbl_821954B0[0x21], time);
+                fade->value = 0.0f;
+            }
         }
-        *(undefined4 *)(iVar5 + 0x100) = 0;
-        *(float *)(iVar5 + 0x114) = fVar2;
-      }
+    } else {
+        player->state->fading = 0;
     }
-  }
-  return;
 }

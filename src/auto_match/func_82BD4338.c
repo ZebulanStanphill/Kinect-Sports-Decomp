@@ -1,73 +1,91 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Voice_82BD4338 Voice_82BD4338;
+typedef struct Engine_82BD4338 Engine_82BD4338;
 
-extern int fn_82BD8FB0();
-extern int memset();
+typedef struct WaveFormat_82BD4338 {
+    unsigned short formatTag;     /* 0x00 */
+    unsigned short channels;      /* 0x02 */
+    unsigned long samplesPerSec;  /* 0x04 */
+    unsigned long avgBytesPerSec; /* 0x08 */
+    unsigned short blockAlign;    /* 0x0c */
+    unsigned short bitsPerSample; /* 0x0e */
+    unsigned short extraSize;     /* 0x10 */
+} WaveFormat_82BD4338;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct SendDescriptor_82BD4338 {
+    unsigned int flags;    /* 0x0 */
+    Voice_82BD4338 *voice; /* 0x4 */
+} SendDescriptor_82BD4338;
 
-undefined8 fn_82BD4338(int param_1,int param_2)
+typedef struct VoiceSends_82BD4338 {
+    unsigned int count;             /* 0x0 */
+    SendDescriptor_82BD4338 *sends; /* 0x4 */
+} VoiceSends_82BD4338;
 
+typedef struct VoiceVtbl_82BD4338 {
+    void *slot0;
+    int (*setOutputVoices)(Voice_82BD4338 *self, const VoiceSends_82BD4338 *sends); /* 0x4 */
+} VoiceVtbl_82BD4338;
+
+struct Voice_82BD4338 {
+    VoiceVtbl_82BD4338 *vt;
+};
+
+typedef struct EngineVtbl_82BD4338 {
+    void *slots[8];
+    int (*createSourceVoice)(Engine_82BD4338 *self, Voice_82BD4338 **voice, const WaveFormat_82BD4338 *format,
+                             unsigned int flags, float maxFrequencyRatio, void *callback,
+                             const VoiceSends_82BD4338 *sends, const void *effects); /* 0x20 */
+} EngineVtbl_82BD4338;
+
+struct Engine_82BD4338 {
+    EngineVtbl_82BD4338 *vt;
+};
+
+typedef struct Audio_82BD4338 {
+    char pad0[0x3c];
+    Engine_82BD4338 *engine; /* 0x3c */
+} Audio_82BD4338;
+
+typedef struct Sound_82BD4338 {
+    char pad0[0x20];
+    Audio_82BD4338 *audio; /* 0x20 */
+    int enabled;           /* 0x24 */
+    char pad28[0x14];
+    Voice_82BD4338 *voice; /* 0x3c */
+    int unknown40;
+    int routed; /* 0x44 */
+} Sound_82BD4338;
+
+extern float lbl_82186E18;
+extern void *fn_82BD8FB0(void);
+
+int fn_82BD4338(Sound_82BD4338 *self, Voice_82BD4338 *output)
 {
-  int *piVar1;
-  int iVar2;
-  code *pcVar3;
-  undefined8 uVar4;
-  undefined4 uStack_60;
-  int iStack_5c;
-  undefined4 uStack_58;
-  undefined4 *puStack_54;
-  undefined2 uStack_50;
-  undefined2 uStack_4e;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined2 uStack_44;
-  undefined2 uStack_42;
-  
-  uVar4 = 0xffffffff80004001;
-  uStack_60 = 0;
-  puStack_54 = &uStack_60;
-  uStack_58 = 1;
-  if (*(int *)(param_1 + 0x24) != 0) {
-    piVar1 = *(int **)(param_1 + 0x3c);
-    iStack_5c = param_2;
-    if (piVar1 == (int *)0x0) {
-      memset(&uStack_4e,0,0x10);
-      uStack_4c = 16000;
-      uStack_50 = 1;
-      uStack_4e = 1;
-      uStack_42 = 0x10;
-      uStack_44 = 2;
-      uStack_48 = 32000;
-      piVar1 = *(int **)(*(int *)(param_1 + 0x20) + 0x3c);
-      iVar2 = *piVar1;
-      uVar4 = fn_82BD8FB0();
-      pcVar3 = *(code **)(iVar2 + 0x20);
-      uVar4 = (*pcVar3)(0x3ff19999a0000000,piVar1,param_1 + 0x3c,&uStack_50,0,pcVar3,uVar4,
-                        &uStack_58,0);
+    SendDescriptor_82BD4338 send = {0};
+    VoiceSends_82BD4338 sends = {1, &send};
+    int hr = 0x80004001;
+
+    send.voice = output;
+    if (self->enabled != 0) {
+        if (self->voice != 0) {
+            if (output != 0) {
+                hr = self->voice->vt->setOutputVoices(self->voice, &sends);
+            }
+        } else {
+            WaveFormat_82BD4338 format = {0};
+            Engine_82BD4338 *engine;
+
+            format.formatTag = 1;
+            format.channels = 1;
+            format.samplesPerSec = 16000;
+            format.avgBytesPerSec = 32000;
+            format.blockAlign = 2;
+            format.bitsPerSample = 16;
+            engine = self->audio->engine;
+            hr = engine->vt->createSourceVoice(engine, &self->voice, &format, 0, lbl_82186E18, fn_82BD8FB0(),
+                                               &sends, 0);
+        }
+        self->routed = 1;
     }
-    else if (param_2 != 0) {
-      uVar4 = (**(code **)(*piVar1 + 4))(piVar1,&uStack_58);
-    }
-    *(undefined4 *)(param_1 + 0x44) = 1;
-  }
-  return uVar4;
+    return hr;
 }

@@ -1,45 +1,30 @@
-#define true 1
-extern int fn_82ABDD90();
-extern int fn_82B837F8();
-
-
-void fn_82B17758(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5)
-
-{
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  
-  puVar7 = (unsigned int *)(param_2 + 4);
-  do {
-    puVar1 = (unsigned int *)*puVar7;
-    if (puVar1 == (unsigned int *)0x0) {
-      return;
-    }
-    uVar2 = puVar1[4];
-    if ((uVar2 != 0) && ((*puVar1 & 0xe000000) != 0)) {
-      uVar3 = *(unsigned int *)(uVar2 + 8);
-      uVar6 = uVar3 >> 7 & 0x7f;
-      if (uVar6 >= 5) {
-        if ((uVar6 <= 8) || (uVar6 == 0x37)) {
-LAB_82b17810:
-          fn_82B837F8(param_1,param_2,puVar1,param_3,param_4,param_5);
-        }
-        else if (uVar6 == 0x67) {
-          iVar4 = fn_82ABDD90(param_1,0x67,*(unsigned int *)(param_2 + 8) >> 0x13 & 7,0);
-          iVar5 = fn_82ABDD90(param_1,0x67,uVar3 >> 0x13 & 7,0);
-          if (*(int *)(iVar5 + (uVar2 - 4)) == *(int *)(iVar4 + param_2 + -4)) goto LAB_82b17810;
+extern int fn_82ABDD90(void *, int, unsigned, int); extern void fn_82B837F8(void *, int, void *, void *, void *, void *);
+typedef struct E_82B17758 { unsigned flags; int pad[3]; unsigned op; } E_82B17758;
+typedef struct I_82B17758 { int pad[2]; unsigned w; } I_82B17758;
+typedef struct L_82B17758 { int a; E_82B17758 *head; unsigned w; } L_82B17758;
+static int nn(void *p) { if (p) return 1; return 0; }
+void fn_82B17758(void *p1, int pl, void *p3, void *p4, void *p5) {
+  L_82B17758 *l = (L_82B17758 *)pl;
+  E_82B17758 **pp; E_82B17758 *e; unsigned op, w; int c, a, b;
+  pp = &l->head;
+  for (;;) {
+    e = *pp;
+    if (!nn(e)) return;
+    op = e->op;
+    if (op != 0) { if ((e->flags & 0xe000000) != 0) {
+      w = ((I_82B17758 *)op)->w;
+      c = (w >> 7) & 0x7f;
+      if (c >= 5) {
+        if (c <= 8 || c == 0x37) {
+call:
+          fn_82B837F8(p1, pl, e, p3, p4, p5);
+        } else if (c == 0x67) {
+          a = fn_82ABDD90(p1, 0x67, (l->w >> 0x13) & 7, 0);
+          b = fn_82ABDD90(p1, 0x67, (w >> 0x13) & 7, 0);
+          if (*(int *)(b + (op - 4)) == *(int *)(a + (pl - 4))) goto call;
         }
       }
-    }
-    if ((unsigned int *)*puVar7 == puVar1) {
-      puVar7 = puVar1 + 2;
-    }
-  } while( true );
+    } }
+    if (*pp == e) pp = (E_82B17758 **)((char *)e + 8);
+  }
 }
-

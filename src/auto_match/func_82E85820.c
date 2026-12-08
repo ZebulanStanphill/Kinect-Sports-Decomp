@@ -1,31 +1,33 @@
-extern unsigned int lbl_8215F560;
-extern unsigned int lbl_8215F5C0;
-extern unsigned int lbl_831B1DF8;
+typedef struct Ctx_82E85820 {
+    char pad0[0x7b38];
+    int linear;     /* 0x7b38 */
+    int wide;       /* 0x7b3c */
+} Ctx_82E85820;
 
+extern unsigned char lbl_831AFDF8[];
+extern unsigned char lbl_8215F5C0[];
 
-__int64 fn_82E85820(int param_1,unsigned int param_2,unsigned int param_3)
-
+static int scaled(Ctx_82E85820 *ctx, int k, unsigned short val)
 {
-  unsigned char *puVar1;
-  int iVar2;
-  
-  if (*(int *)(param_1 + 0x7b38) != 0) {
-    return (__int64)(int)(unsigned int)(unsigned char)(&lbl_831B1DF8)[param_2] * (__int64)(int)(param_3 & 0xffff) *
-           2;
-  }
-  iVar2 = (param_2 ^ (int)param_2 >> 0x1f) - ((int)param_2 >> 0x1f);
-  if (*(int *)(param_1 + 0x7b3c) == 0) {
-    if (0x1f < iVar2) {
-      iVar2 = 0x1f;
+    int n = k < 0 ? -k : k;
+    const unsigned char *table;
+    if (!ctx->wide) {
+        if (n > 31)
+            n = 31;
+        table = lbl_8215F5C0;
+        return val * table[n] * 2;
+    } else {
+        if (n > 95)
+            n = 95;
+        table = lbl_8215F5C0 - 96;
+        return val * table[n] * 2;
     }
-    puVar1 = &lbl_8215F5C0;
-  }
-  else {
-    if (0x5f < iVar2) {
-      iVar2 = 0x5f;
-    }
-    puVar1 = &lbl_8215F560;
-  }
-  return (__int64)(int)(param_3 & 0xffff) * (__int64)(int)(unsigned int)(unsigned char)puVar1[iVar2] * 2;
 }
 
+int fn_82E85820(Ctx_82E85820 *ctx, int k, unsigned short val)
+{
+    if (ctx->linear) {
+        return (lbl_831AFDF8 + 0x2000)[k] * val * 2;
+    }
+    return scaled(ctx, k, val);
+}

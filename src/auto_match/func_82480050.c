@@ -1,120 +1,139 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct RefCount_82480050 RefCount_82480050;
 
-extern void fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_8226D2A8();
-extern int fn_8226D388();
-extern void fn_82279CA0();
-extern int fn_822817E0();
-extern int fn_82285310();
-extern int fn_82520158();
-extern int fn_82528BF8();
-extern void fn_8265C9E0();
-extern unsigned int lbl_821A8D8C[];
-extern unsigned int lbl_821BDA44[];
-extern unsigned int lbl_83276728[];
+typedef struct SharedPtr_82480050 {
+    void *p;
+    RefCount_82480050 *rc;
+} SharedPtr_82480050;
 
-void fn_82480050(unsigned int r3)
+typedef struct Node_82480050 {
+    void *vt;
+    int uses;
+    int weaks;
+    int pad;
+    char obj[0x180];
+} Node_82480050;
+
+typedef struct Callback_82480050 {
+    void *vtable;
+    void *target;
+    char pad8[0x10 - 8];
+    struct Callback_82480050 *impl;
+} Callback_82480050;
+
+typedef struct Screen_82480050 {
+    char pad0[0x14];
+    void *source;
+    char pad18[0x7c - 0x18];
+    SharedPtr_82480050 menu;
+    void *screen;
+} Screen_82480050;
+
+typedef struct Desc_82480050 {
+    SharedPtr_82480050 menu;
+    int flag;
+    int mode;
+    float delay;
+    char pad14[0x28 - 0x14];
+    unsigned short title[0x400];
+    unsigned short text[0x400];
+    char pad1028[0x10a0 - 0x1028];
+} Desc_82480050;
+
+typedef struct Strings_82480050 {
+    int pad0;
+    int table;
+} Strings_82480050;
+
+extern char lbl_821A8D8C[];
+extern char lbl_821BDA44[];
+extern Strings_82480050 lbl_83276728;
+extern void fn_822817E0(SharedPtr_82480050 *out, void *source);
+extern void fn_82279CA0(void *p, int flag);
+extern void fn_82520158(const char *name, void *out, int unk);
+extern void fn_8226D2A8(Desc_82480050 *desc);
+extern void *fn_8226D388(Desc_82480050 *desc);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82285310(void *obj, void *name, Callback_82480050 *callback);
+extern void fn_822315A0(RefCount_82480050 *rc);
+extern unsigned char fn_8223AAC0(RefCount_82480050 *rc);
+extern void fn_82528BF8(int table, const char *key, unsigned short *buf, int size, int a, int b);
+
+static Node_82480050 *MakeMenu(Screen_82480050 *self, char *name)
 {
-    __declspec(align(16)) unsigned char stack_buf[4576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r10, r11, r12, r27, r28, r29, r30, r31;
+    Node_82480050 *node = (Node_82480050 *)fn_8265C9E0(0x190);
+    Callback_82480050 callback;
 
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r27 = r3;
-    if (((r4) == (0))) goto L_8248009C;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_822817E0(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r3) == (0))) goto L_8248008C;
-    r4 = 1;
-    fn_82279CA0(r3, r4);
-L_8248008C:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_8248009C;
-    fn_822315A0(r3);
-L_8248009C:
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_8226D2A8(r3, r4);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r3 = 400;
-    fn_8265C9E0(r3);
-    r31 = r3;
-    if (((r31) == (0))) goto L_82480114;
-    r10 = (unsigned int)&lbl_821A8D8C;
-    r11 = 1;
-    r10 = (unsigned int)&lbl_821A8D8C;
-    r3 = r31 + (16);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((r3) == (0))) goto L_8248010C;
-    r11 = (unsigned int)&lbl_821BDA44;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r27);
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_821BDA44;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r10);
-    r5 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82285310(r3, r4, r5);
-L_8248010C:
-    r11 = r31;
-    goto L_82480118;
-L_82480114:
-    r11 = 0;
-L_82480118:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (128))));
-    r30 = r27 + (124);
-    r10 = r11 + (16);
-    *(unsigned int *)(((char *)(r27) + (128))) = (unsigned int)(r11);
-    r31 = r30 + (4);
-    *(unsigned int *)(((char *)(r27) + (124))) = (unsigned int)(r10);
-    if (((r3) == (0))) goto L_8248013C;
-    fn_822315A0(r3);
-L_8248013C:
-    r31 = (unsigned int)(*(const unsigned int *)((r31)));
-    r29 = 0;
-    r28 = (unsigned int)(*(const unsigned int *)((r30)));
-    r30 = 0;
-    if (((r31) == (0))) goto L_8248016C;
-    r3 = r31;
-    r3 = (unsigned int)fn_8223AAC0(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_8248016C;
-    r30 = r31;
-    r29 = r28;
-L_8248016C:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r30);
-    if (((r3) == (0))) goto L_82480184;
-    fn_822315A0(r3);
-L_82480184:
-    r11 = (unsigned int)&lbl_83276728;
-    r31 = (unsigned int)&lbl_83276728;
-    r8 = 1;
-    r7 = 0;
-    r6 = 1024;
-    r5 = ((unsigned int)stack) + (168);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)fn_82528BF8(r3, r4, r5, r6, r7, r8);
-    r8 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = 0;
-    r6 = 1024;
-    r5 = ((unsigned int)stack) + (2216);
-    r3 = (unsigned int)fn_82528BF8(r3, r4, r5, r6, r7, r8);
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_8226D388(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    *(unsigned int *)(((char *)(r27) + (132))) = (unsigned int)(r3);
-    if (((r11) == (0))) goto L_824801EC;
-    r3 = r11;
-    fn_822315A0(r3);
-L_824801EC:
-    return;
+    if (node != 0) {
+        node->uses = 1;
+        node->vt = lbl_821A8D8C;
+        node->weaks = 1;
+        if (node->obj != 0) {
+            callback.target = self;
+            callback.impl = &callback;
+            callback.vtable = lbl_821BDA44;
+            fn_82285310(node->obj, name, &callback);
+        }
+        return node;
+    }
+    return 0;
+}
+
+static void Reset(SharedPtr_82480050 *sp, Node_82480050 *node)
+{
+    RefCount_82480050 **slot = &sp->rc;
+    RefCount_82480050 *old = *slot;
+
+    *slot = (RefCount_82480050 *)node;
+    sp->p = node->obj;
+    if (old != 0) {
+        fn_822315A0(old);
+    }
+}
+
+static void Lock(SharedPtr_82480050 *dst, SharedPtr_82480050 *src)
+{
+    RefCount_82480050 *rc = src->rc;
+    void *p = src->p;
+    void *newP = 0;
+    RefCount_82480050 *newRc = 0;
+    RefCount_82480050 *old;
+
+    if (rc != 0 && fn_8223AAC0(rc)) {
+        newRc = rc;
+        newP = p;
+    }
+    old = dst->rc;
+    dst->p = newP;
+    dst->rc = newRc;
+    if (old != 0) {
+        fn_822315A0(old);
+    }
+}
+
+void fn_82480050(Screen_82480050 *self)
+{
+    char name[8];
+    Desc_82480050 desc;
+
+    if (self->source != 0) {
+        SharedPtr_82480050 current;
+
+        fn_822817E0(&current, self->source);
+        if (current.p != 0) {
+            fn_82279CA0(current.p, 1);
+        }
+        if (current.rc != 0) {
+            fn_822315A0(current.rc);
+        }
+    }
+    fn_8226D2A8(&desc);
+    fn_82520158("settings_menu", name, 0);
+    Reset(&self->menu, MakeMenu(self, name));
+    Lock(&desc.menu, &self->menu);
+    fn_82528BF8(lbl_83276728.table, "settings_title", desc.title, 0x400, 0, 1);
+    fn_82528BF8(lbl_83276728.table, "settings_desc", desc.text, 0x400, 0, 1);
+    self->screen = fn_8226D388(&desc);
+    if (desc.menu.rc != 0) {
+        fn_822315A0(desc.menu.rc);
+    }
 }

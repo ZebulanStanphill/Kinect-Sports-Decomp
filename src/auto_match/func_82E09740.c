@@ -1,37 +1,47 @@
-#define true 1
-extern int fn_82CE5410();
-extern int fn_82CE63B0();
-extern int fn_82CFFFC8();
-extern int fn_82D00020();
-extern int fn_82D00060();
-extern int fn_82D002F0();
+typedef struct Array_82E09740 {
+    void **data;
+    int size;
+    int capacityAndFlags;
+} Array_82E09740;
 
+typedef struct Router_82E09740 {
+    char pad[0x10];
+    void *heap;
+} Router_82E09740;
 
-void fn_82E09740(__int64 param_1,int *param_2)
+extern void *fn_82CFFFC8(void *map);
+extern void *fn_82D00020(void *map, void *it);
+extern void *fn_82D00060(void *map, void *it);
+extern void fn_82D002F0(char *out, void *map, void *it);
+extern Router_82E09740 *fn_82CE5410(void);
+extern void fn_82CE63B0(void *heap, Array_82E09740 *a, int elemSize);
 
+typedef struct Bool_82E09740 { char v; } Bool_82E09740;
+
+static __forceinline char IsValid_82E09740(void *map, void *it)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  char acStack_30;
-  
-  param_1 = param_1 + 0xc;
-  uVar1 = fn_82CFFFC8(param_1);
-  fn_82D002F0(&acStack_30,param_1,uVar1);
-  while( true ) {
-    if (acStack_30 == '\0') {
-      return;
-    }
-    uVar2 = fn_82D00020(param_1,uVar1);
-    iVar3 = fn_82CE5410();
-    if (param_2[1] == (param_2[2] & 0x3fffffffU)) break;
-    iVar3 = param_2[1];
-    param_2[1] = iVar3 + 1;
-    *(unsigned int *)(iVar3 * 4 + *param_2) = uVar2;
-    uVar1 = fn_82D00060(param_1,uVar1);
-    fn_82D002F0(&acStack_30,param_1,uVar1);
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82CE63B0(*(unsigned int *)(iVar3 + 0x10),param_2,4);
+    char b;
+    fn_82D002F0(&b, map, it);
+    return b;
 }
 
+static __forceinline void PushBack_82E09740(Array_82E09740 *a, void *v)
+{
+    Router_82E09740 *r = fn_82CE5410();
+    if (a->size == (a->capacityAndFlags & 0x3fffffff))
+        fn_82CE63B0(r->heap, a, 4);
+    {
+        int n = a->size;
+        a->size = n + 1;
+        a->data[n] = v;
+    }
+}
+
+void fn_82E09740(char *self, Array_82E09740 *out)
+{
+    void *map = self + 0xc;
+    void *it;
+
+    for (it = fn_82CFFFC8(map); IsValid_82E09740(map, it); it = fn_82D00060(map, it))
+        PushBack_82E09740(out, fn_82D00020(map, it));
+}

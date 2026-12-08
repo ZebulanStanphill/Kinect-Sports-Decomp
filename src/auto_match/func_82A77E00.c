@@ -1,72 +1,84 @@
-extern int fn_82A4F4E0();
-extern int fn_82F68CC0();
+typedef struct { char pad[0x214]; unsigned char *dflt; } Ctx_82A77E00;
+typedef struct {
+  unsigned base;        /* 0 */
+  unsigned f4;
+  unsigned f8;
+  unsigned pc;
+  unsigned f10;
+  unsigned f14;
+  char pad18[0xc];
+  int f24;
+} Blk_82A77E00;
+typedef struct Lis_82A77E00 Lis_82A77E00;
+struct Lis_82A77E00 {
+  struct { char pad[0xc]; void (*fc)(Lis_82A77E00 *); char pad10[0x18]; void (*f28)(Lis_82A77E00 *, unsigned, unsigned); } *vt;
+};
+typedef struct {
+  int p0;
+  Ctx_82A77E00 *ctx;    /* 4 */
+  char pad8[0xb0];
+  Blk_82A77E00 *blk;    /* 0xb8 */
+  unsigned char *cur;   /* 0xbc */
+  char pad_c0[8];
+  unsigned __int64 total; /* 0xc8 */
+  char pad_d0[0x38];
+  Lis_82A77E00 *lis;    /* 0x108 */
+} Obj_82A77E00;
+extern void *memcpy(void *, const void *, unsigned);
+extern void fn_82A4F4E0(Blk_82A77E00 *);
 
-
-unsigned __int64 fn_82A77E00(int param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+unsigned fn_82A77E00(Obj_82A77E00 *o, unsigned n, unsigned char **pdst)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  
-  puVar1 = *(unsigned int **)(param_1 + 0xb8);
-  uVar2 = *(unsigned int *)(param_1 + 0xbc);
-  uVar6 = (((unsigned __int64)puVar1[5] + (unsigned __int64)puVar1[4]) - (unsigned __int64)uVar2) + (unsigned __int64)*puVar1;
-  if ((uVar6 & 0xffffffff) < (param_2 & 0xffffffff)) {
-    if (*param_3 == 0) {
-      *param_3 = *(unsigned int *)(*(int *)(param_1 + 4) + 0x214);
+  Blk_82A77E00 *b = o->blk;
+  unsigned char *cur = o->cur;
+  unsigned avail = (b->f14 + b->f10 - (unsigned)cur) + b->base;
+  unsigned char *nc;
+  unsigned cnt;
+  if (n > avail) {
+    if (*pdst == 0) {
+      *pdst = o->ctx->dflt;
     }
-    fn_82F68CC0(*param_3,*(unsigned int *)(param_1 + 0xbc),uVar6);
-    uVar5 = *(unsigned int *)(param_1 + 0xbc) + uVar6;
-    param_2 = uVar6;
+    memcpy(*pdst, o->cur, avail);
+    nc = o->cur + avail;
+    cnt = avail;
+  } else {
+    if (*pdst != 0) {
+      memcpy(*pdst, cur, n);
+    } else {
+      *pdst = cur;
+    }
+    nc = o->cur + n;
+    cnt = n;
   }
-  else {
-    if (*param_3 == 0) {
-      *param_3 = uVar2;
-    }
-    else {
-      fn_82F68CC0(*param_3,(unsigned __int64)uVar2,param_2);
-    }
-    uVar5 = *(unsigned int *)(param_1 + 0xbc) + param_2;
-  }
-  puVar1 = *(unsigned int **)(param_1 + 0xb8);
-  *(int *)(param_1 + 0xbc) = (int)uVar5;
-  *(unsigned __int64 *)(param_1 + 200) = (param_2 & 0xffffffff) + *(__int64 *)(param_1 + 200);
-  if ((uVar5 & 0xffffffff) ==
-      ((unsigned __int64)puVar1[5] + (unsigned __int64)puVar1[4] + (unsigned __int64)*puVar1 & 0xffffffff)) {
-    if (*(int *)(param_1 + 0x108) != 0) {
-      if ((*param_3 + param_2 & 0xffffffff) == (uVar5 & 0xffffffff)) {
-        fn_82F68CC0(*(unsigned int *)(*(int *)(param_1 + 4) + 0x214),(unsigned __int64)*param_3,param_2);
-        *param_3 = *(unsigned int *)(*(int *)(param_1 + 4) + 0x214);
+  o->cur = nc;
+  o->total = cnt + o->total;
+  b = o->blk;
+  if ((unsigned)nc == b->base + b->f14 + b->f10) {
+    if (o->lis != 0) {
+      if (*pdst + cnt == nc) {
+        memcpy(o->ctx->dflt, *pdst, cnt);
+        *pdst = o->ctx->dflt;
       }
-      piVar3 = *(int **)(param_1 + 0x108);
-      if (piVar3 != (int *)0x0) {
-        (**(int (***)())(*piVar3 + 0x28))
-                  (piVar3,*(unsigned int *)(*(int *)(param_1 + 0xb8) + 4),
-                   *(unsigned int *)(*(int *)(param_1 + 0xb8) + 8));
+      if (o->lis != 0) {
+        o->lis->vt->f28(o->lis, o->blk->f4, o->blk->f8);
       }
-      if ((*(unsigned int *)(*(int *)(param_1 + 0xb8) + 8) & 0x80) != 0) {
-        if (*(int **)(param_1 + 0x108) != (int *)0x0) {
-          (**(int (***)())(**(int **)(param_1 + 0x108) + 0xc))();
+      if ((o->blk->f8 & 0x80) != 0) {
+        if (o->lis != 0) {
+          o->lis->vt->fc(o->lis);
         }
       }
     }
-    iVar4 = *(int *)(param_1 + 0xb8);
-    if ((*(unsigned int *)(iVar4 + 8) & 0x40) != 0) {
-      *(unsigned __int64 *)(param_1 + 200) = 0;
+    b = o->blk;
+    if ((b->f8 & 0x40) != 0) {
+      o->total = 0;
     }
-    if (*(int *)(iVar4 + 0x24) == 0) {
-      fn_82A4F4E0();
+    if (b->f24 != 0) {
+      b->f24 = 0;
+    } else {
+      fn_82A4F4E0(b);
     }
-    else {
-      *(unsigned int *)(iVar4 + 0x24) = 0;
-    }
-    *(unsigned int *)(param_1 + 0xb8) = 0;
-    *(unsigned int *)(param_1 + 0xbc) = 0;
+    o->blk = 0;
+    o->cur = 0;
   }
-  return param_2;
+  return cnt;
 }
-

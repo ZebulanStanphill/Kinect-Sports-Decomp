@@ -1,101 +1,109 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_70;
-extern int fn_82E418D0();
-extern int fn_82E73470();
-extern int fn_82E73978();
-extern int fn_82E73A90();
-extern int fn_82E73B58();
-extern int fn_82E740C0();
-extern int fn_82E74310();
-extern int fn_82E74680();
-extern unsigned int iStack_78;
-extern unsigned int iStack_7c;
-extern unsigned int iStack_80;
-extern unsigned int uStack_74;
+typedef struct Sample_82E74818 {
+    char pad000[0x18];
+    unsigned __int64 time;  /* 0x18 */
+    unsigned short stream;  /* 0x20 */
+    char pad022[0xa];
+    unsigned int pending;   /* 0x2c */
+} Sample_82E74818;
 
+typedef struct Queue_82E74818 {
+    char pad000[0xc];
+    unsigned int count; /* 0xc */
+} Queue_82E74818;
 
-__int64 fn_82E74818(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct Scheduler_82E74818 {
+    char pad000[0xc];
+    void *allocator;          /* 0xc */
+    Queue_82E74818 queue;     /* 0x10 */
+    char pad020[0x1b8];
+    void *clock;              /* 0x1d8 */
+    char pad1dc[0x4];
+    unsigned __int64 start;   /* 0x1e0 */
+} Scheduler_82E74818;
 
+extern int fn_82E740C0(Queue_82E74818 *queue, unsigned int index, unsigned __int64 *time,
+                       Sample_82E74818 **sample);
+extern int fn_82E74680(Queue_82E74818 *queue, unsigned __int64 *time, Sample_82E74818 **sample);
+extern int fn_82E74310(Scheduler_82E74818 *self, Sample_82E74818 *sample, int *advanced, int *stalled);
+extern int fn_82E73978(Scheduler_82E74818 *self, unsigned int index, unsigned int *next);
+extern int fn_82E73A90(Scheduler_82E74818 *self, unsigned __int64 time);
+extern void fn_82E73B58(Scheduler_82E74818 *self, Sample_82E74818 *sample);
+extern void fn_82E73470(Sample_82E74818 *sample);
+extern void fn_82E418D0(void *allocator, unsigned int size, Sample_82E74818 *sample);
+
+int fn_82E74818(Scheduler_82E74818 *self, unsigned __int64 limit, int flush)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  __int64 lVar9;
-  int iStack_80;
-  int iStack_7c;
-  int iStack_78;
-  unsigned int uStack_74;
-  unsigned __int64 auStack_70 [14];
-  
-  lVar9 = 0;
-  if (*(int *)(param_1 + 0x1d8) == 0) {
-LAB_82e748c8:
-    lVar9 = -0x7fff0001;
-  }
-  else {
-    bVar2 = false;
-    iStack_80 = 0;
-    auStack_70[0] = 0;
-    uVar7 = 0;
-    if (*(int *)(param_1 + 0x1c) != 0) {
-      do {
-        if (bVar2) {
-          return lVar9;
-        }
-        iVar8 = param_1 + 0x10;
-        iVar4 = fn_82E740C0(iVar8,uVar7,auStack_70,&iStack_80);
-        uVar3 = auStack_70[0];
-        iVar5 = iStack_80;
-        if ((iVar4 == 0) || (0x7f < *(unsigned short *)(iStack_80 + 0x20))) goto LAB_82e748c8;
-        if ((param_3 == 0) && (param_2 <= auStack_70[0])) {
-          bVar2 = true;
-          iVar5 = fn_82E74680(iVar8,auStack_70,&iStack_80);
-          uVar6 = uVar7;
-          if (iVar5 == 0) goto LAB_82e748c8;
-        }
-        else {
-          uVar1 = *(unsigned int *)(iStack_80 + 0x2c);
-          iStack_7c = 0;
-          iStack_78 = 0;
-          lVar9 = fn_82E74310(param_1,iStack_80,&iStack_7c,&iStack_78);
-          if (lVar9 < 0) {
-            return lVar9;
-          }
-          if (*(unsigned int *)(iVar5 + 0x2c) == 0) {
-            fn_82E73B58(param_1,iVar5);
-            fn_82E73470(iVar5);
-            iStack_80 = 0;
-          }
-          else {
-            if (*(unsigned int *)(iVar5 + 0x2c) < uVar1) {
-              fn_82E418D0(*(unsigned int *)(param_1 + 0xc),uVar1,iVar5);
-            }
-            iVar5 = fn_82E74680(iVar8,iVar5 + 0x18,&iStack_80);
-            if (iVar5 == 0) goto LAB_82e748c8;
-          }
-          if (iStack_7c == 0) {
-            uVar6 = 0;
-          }
-          else {
-            uStack_74 = 0;
-            lVar9 = fn_82E73978(param_1,uVar7 + 1,&uStack_74);
-            if (((lVar9 < 0) || (iStack_78 != 0)) || (uVar6 = (unsigned __int64)uStack_74, 0x14 < uVar6)) {
-              lVar9 = fn_82E73A90(param_1,uVar3 - *(__int64 *)(param_1 + 0x1e0));
-              uVar6 = uVar7;
-            }
-          }
-        }
-        uVar7 = uVar6;
-      } while (uVar6 < *(unsigned int *)(param_1 + 0x1c));
-    }
-  }
-  return lVar9;
-}
+    int hr;
+    int done;
+    unsigned int index;
+    unsigned int pending;
+    unsigned __int64 time;
+    unsigned __int64 current;
+    Sample_82E74818 *sample;
+    Sample_82E74818 *entry;
+    int advanced;
+    int stalled;
+    unsigned int next;
 
+    hr = 0;
+    if (self->clock == 0) {
+        goto fail;
+    }
+    done = 0;
+    sample = 0;
+    time = 0;
+    index = 0;
+    while (self->queue.count > index && !done) {
+        if (!fn_82E740C0(&self->queue, index, &time, &sample)) {
+            goto fail;
+        }
+        entry = sample;
+        if (entry->stream > 0x7f) {
+            goto fail;
+        }
+        current = time;
+        if (flush == 0 && time >= limit) {
+            done = 1;
+            if (!fn_82E74680(&self->queue, &time, &sample)) {
+                goto fail;
+            }
+        } else {
+            pending = entry->pending;
+            advanced = 0;
+            stalled = 0;
+            hr = fn_82E74310(self, entry, &advanced, &stalled);
+            if (hr < 0) {
+                goto done;
+            }
+            if (entry->pending != 0) {
+                if (entry->pending < pending) {
+                    fn_82E418D0(self->allocator, pending, entry);
+                }
+                if (!fn_82E74680(&self->queue, &entry->time, &sample)) {
+                    goto fail;
+                }
+            } else {
+                fn_82E73B58(self, entry);
+                fn_82E73470(entry);
+                sample = 0;
+            }
+            if (advanced != 0) {
+                next = 0;
+                hr = fn_82E73978(self, index + 1, &next);
+                if (hr < 0 || stalled != 0 || next > 0x14) {
+                    hr = fn_82E73A90(self, current - self->start);
+                } else {
+                    index = next;
+                }
+            } else {
+                index = 0;
+            }
+        }
+    }
+    goto done;
+
+fail:
+    hr = 0x8000FFFF;
+done:
+    return hr;
+}

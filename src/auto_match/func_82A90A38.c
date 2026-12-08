@@ -1,23 +1,7 @@
-extern int fn_82A8FE60();
-
-
-void fn_82A90A38(int param_1,unsigned int *param_2,unsigned __int64 param_3,__int64 param_4,__int64 param_5)
-
+extern void fn_82A8FE60(int, unsigned *, int, unsigned, unsigned);
+void fn_82A90A38(int param_1, unsigned *param_2, int param_3, unsigned param_4, unsigned param_5)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = (unsigned __int64)*(unsigned int *)(param_1 + 0xc);
-  if ((unsigned __int64)*param_2 <= (unsigned __int64)*(unsigned int *)(param_1 + 0xc)) {
-    uVar1 = (unsigned __int64)*param_2;
-  }
-  for (; uVar1 != 0; uVar1 = uVar1 - 1) {
-    fn_82A8FE60(param_1,param_2 + 2,param_3,param_4,param_5);
-    param_5 = param_5 + 0x20;
-    param_4 = (unsigned __int64)param_2[0xc] + (unsigned __int64)param_2[0xd] + (unsigned __int64)param_2[0xe] +
-              (unsigned __int64)param_2[0x19] + (unsigned __int64)param_2[0x1b] + param_4 +
-              (unsigned __int64)param_2[0x1a];
-    param_2 = param_2 + 0x1a;
-  }
-  return;
+  unsigned n = *(unsigned *)(param_1 + 0xc);
+  if (n >= *param_2) n = *param_2;
+  if (n != 0) { unsigned *q = param_2; unsigned o = param_5; int cnt = n; do { unsigned t, u; fn_82A8FE60(param_1, q + 2, param_3, param_4, o); o += 0x20; u = q[0x1a]; t = q[0xc] + q[0xd] + q[0xe] + q[0x19] + q[0x1b]; q += 0x1a; param_4 = t + param_4 + u; cnt--; } while (cnt != 0); }
 }
-

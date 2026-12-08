@@ -1,93 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8235F038();
-extern int fn_8235F238();
-extern int fn_8235F458();
-extern void fn_8253C548(unsigned int, __vector4, unsigned int);
-extern int fn_82809868();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
 
-void fn_8235F5F0(unsigned int r3, double f1)
+typedef struct Entry_8235F5F0 {
+    int active;         /* 0x15ec */
+    float period;       /* 0x15f0 */
+    float base;         /* 0x15f4 */
+    float amplitude;    /* 0x15f8 */
+    int flagA;          /* 0x15fc */
+    char pad10[0xc];
+    int flagB;          /* 0x160c */
+    char pad24[0x44];
+} Entry_8235F5F0;
+
+typedef struct Self_8235F5F0 {
+    char pad0[0xc18];
+    int enabled;                    /* 0xc18 */
+    char padc1c[0x15ec - 0xc1c];
+    Entry_8235F5F0 entries[18];     /* 0x15ec */
+    char pad[0x2b2c - 0x15ec - 18 * 0x68];
+    int current;                    /* 0x2b2c */
+    char pad2b30[0x84];
+    int running;                    /* 0x2bb4 */
+    float timer;                    /* 0x2bb8 */
+    int pad2bbc;
+    void *target;                   /* 0x2bc0 */
+} Self_8235F5F0;
+
+extern float fn_82809868(float x);
+extern int fn_8253C548(void *target, __vector4 *v, int flags);
+extern void fn_8235F238(Self_8235F5F0 *self, float dt);
+extern void fn_8235F038(Self_8235F5F0 *self, float dt);
+extern void fn_8235F458(Self_8235F5F0 *self);
+extern float lbl_821CA45C[];
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r10, r11, r29, r30, r31;
-    double f0, f12, f13, f29, f30, f31;
-    __vector4 v0, v1, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    *(double *)((stack + (-56))) = (double)(f29);
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3096))));
-    r31 = r3;
-    f31 = f1;
-    if (((r11) == (0))) goto L_8235F720;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (11188))));
-    if (((r11) == (0))) goto L_8235F720;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (11052))));
-    f0 = (double)(*(const float *)(((char *)(r3) + (11192))));
-    r29 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(float)(f0 - f1);
-    r11 = (unsigned int)((int)r10 * (104));
-    *(float *)(((char *)(r3) + (11192))) = (float)(f0);
-    f30 = (double)(*(const float *)((r29)));
-    r30 = r11 + r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (5612))));
-    if (((r11) == (0))) goto L_8235F6C4;
-    f13 = (double)(*(const float *)(((char *)(r30) + (5624))));
-    if (((f13) <= (f30))) goto L_8235F6C4;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(*(const float *)(((char *)(r30) + (5616))));
-    f29 = (double)(*(const float *)(((char *)(r30) + (5620))));
-    r11 = (unsigned int)&lbl_821CA45C;
-    f13 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(float)(f13 / f12);
-    f1 = (double)(float)(f13 * f0);
-    r3 = (unsigned int)fn_82809868();
-    f0 = (double)(*(const float *)(((char *)(r30) + (5624))));
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f1 * f0 + f29);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = __lvlx((const void *)(r29), (int)(0));
-    v13 = v0;
-    v12 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    r11 = ((unsigned int)stack) + (96);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (11200))));
-    *(__vector4 *)(r11) = v13;
-    fn_8253C548(r3, v1, r4);
-L_8235F6C4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (11052))));
-    r11 = (unsigned int)((int)r11 * (104));
-    r11 = r11 + r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (5644))));
-    if (((r11) == (0))) goto L_8235F6E8;
-    r3 = r31;
-    f1 = f31;
-    r3 = (unsigned int)fn_8235F238(r3, r4, r5);
-L_8235F6E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (11052))));
-    r11 = (unsigned int)((int)r11 * (104));
-    r11 = r11 + r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (5628))));
-    if (((r11) == (0))) goto L_8235F70C;
-    r3 = r31;
-    f1 = f31;
-    r3 = (unsigned int)fn_8235F038(r3, r4, r5);
-L_8235F70C:
-    f0 = (double)(*(const float *)(((char *)(r31) + (11192))));
-    if (((f0) > (f30))) goto L_8235F720;
-    r3 = r31;
-    r3 = (unsigned int)fn_8235F458(r3, r4, r5);
-L_8235F720:
-    f29 = (double)(*(const double *)((stack + (-56))));
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+void fn_8235F5F0(Self_8235F5F0 *self, float dt)
+{
+    Entry_8235F5F0 *e;
+
+    if (self->enabled == 0 || self->running == 0)
+        return;
+    self->timer -= dt;
+    e = &self->entries[self->current];
+    if (e->active != 0 && e->amplitude > 0.0f) {
+        __vector4 v;
+        float r = lbl_821CA45C[1] / e->period;
+        float base = e->base;
+        float x = r * self->timer;
+        v = VectorSet(0.0f, 0.0f, fn_82809868(x) * e->amplitude + base, 0.0f);
+        fn_8253C548(self->target, &v, 0);
+    }
+    if (self->entries[self->current].flagB != 0)
+        fn_8235F238(self, dt);
+    if (self->entries[self->current].flagA != 0)
+        fn_8235F038(self, dt);
+    if (self->timer <= 0.0f)
+        fn_8235F458(self);
 }

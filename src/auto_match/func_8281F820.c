@@ -1,26 +1,30 @@
-extern unsigned int lbl_8320A63C;
+typedef struct Node_8281F820 {
+    int f0;
+    int f4;
+    struct Node_8281F820 *next;   /* 0x08 */
+    unsigned char linked;         /* 0x0c */
+} Node_8281F820;
 
+extern Node_8281F820 *lbl_8320A63C;
 
-void fn_8281F820(int param_1)
-
+void fn_8281F820(Node_8281F820 *node)
 {
-  int iVar1;
-  int *piVar2;
-  
-  if (lbl_8320A63C == param_1) {
-    lbl_8320A63C = *(int *)(param_1 + 8);
-  }
-  else {
-    piVar2 = (int *)(lbl_8320A63C + 8);
-    iVar1 = *(int *)(lbl_8320A63C + 8);
-    while (iVar1 != param_1) {
-      piVar2 = (int *)(*piVar2 + 8);
-      iVar1 = *piVar2;
-    }
-    *piVar2 = *(int *)(param_1 + 8);
-  }
-  *(unsigned int *)(param_1 + 8) = 0;
-  *(unsigned char *)(param_1 + 0xc) = 0;
-  return;
-}
+    Node_8281F820 *head = lbl_8320A63C;
+    Node_8281F820 **link;
+    Node_8281F820 *p;
 
+    if (head == node) {
+        lbl_8320A63C = node->next;
+    } else {
+        link = &head->next;
+        p = head->next;
+        if (node != p) { do {
+            link = &(*link)->next;
+            p = *link;
+        } while (p != node); *link = node->next; } else {
+            *link = node->next;
+        }
+    }
+    node->next = 0;
+    node->linked = 0;
+}

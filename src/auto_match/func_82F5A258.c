@@ -1,80 +1,100 @@
-#include "xdk/vectorintrinsics.h"
+// Angle of the rotation between two quaternions: q = f(a, b) is stored, rel = inverse(q) * a,
+// angle from rel, negated when the rotation axis points away from b.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_82F534A0(__vector4, __vector4);
-extern float fn_82F59EF8(__vector4);
-extern __vector4 fn_82F5A178(__vector4, __vector4);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgefp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vupkd3d(__vector4 v, int type);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
 
-double fn_82F5A258(unsigned int r3, __vector4 v1, __vector4 v2)
+__vector4 fn_82F5A178(__vector4 a, __vector4 b);
+float fn_82F59EF8(__vector4 q);
+float fn_82F534A0(__vector4 a, __vector4 b);
+
+static __forceinline __vector4 Conjugate(__vector4 q)
 {
-    __declspec(align(16)) unsigned char stack_buf[288];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11, r31;
-    double f0, f1, f13, f31;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v126, v127;
+    __vector4 sign = __vspltisw(-1);
+    sign = __vslw(sign, sign);
+    sign = __vxor(q, sign);
+    return __vrlimi(sign, q, 1, 0);
+}
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    v127 = v1;
-    r31 = r3;
-    v126 = v2;
-    v1 = fn_82F5A178(v1, v2);
-    v12 = __vmsum4fp(v1, v1);
-    v0 = __vspltisw(-0x1);
-    v9 = __vspltisw(0x0);
-    *(__vector4 *)(r31) = v1;
-    v13 = __vspltisw(-0x6);
-    r11 = ((unsigned int)stack) + (80);
-    v11 = __vspltisw(0xd);
-    v7 = __vslw(v0, v0);
-    v5 = __vpermwi(v127, 177);
-    v31 = __vslw(v0, v0);
-    v10 = __vupkd3d(v9, 0x4);
-    v4 = __vpermwi(v127, 78);
-    v6 = __vslw(v11, v13);
-    v3 = __vpermwi(v127, 228);
-    v2 = __vxor(v1, v7);
-    v8 = __vspltw(v10, 0x3);
-    v2 = __vrlimi(v2, v1, 0x1, 0);
-    v0 = __vrefp(v12);
-    v11 = v12;
-    v7 = __vcmpgefp(v6, v12);
-    v6 = __vnmsubfp(v12, v0, v8);
-    v10 = v0;
-    v0 = __vmaddfp(v0, v6, v0);
-    v8 = __vnmsubfp(v11, v0, v8);
-    v12 = __vcmpeqfp(v0, v0);
-    v0 = __vmaddfp(v0, v8, v0);
-    v13 = __vsel(v10, v0, v12);
-    v0 = __vmulfp(v2, v13);
-    v13 = __vsel(v0, v9, v7);
-    v0 = __vxor(v13, v31);
-    v12 = v0;
-    v11 = v0;
-    v10 = v0;
-    v0 = __vrlimi(v0, v13, 0xb, 0);
-    v12 = __vrlimi(v12, v13, 0x1, 0);
-    v11 = __vrlimi(v11, v13, 0xd, 0);
-    v10 = __vrlimi(v10, v13, 0x7, 0);
-    v0 = __vmsum4fp(v0, v3);
-    v13 = __vmsum4fp(v12, v127);
-    v12 = __vmsum4fp(v11, v5);
-    v11 = __vmsum4fp(v10, v4);
-    v13 = __vmrghw(v12, v13);
-    v0 = __vmrghw(v0, v11);
-    v127 = __vmrghw(v0, v13);
-    v1 = v127;
-    *(__vector4 *)(r11) = v127;
-    f1 = fn_82F59EF8(v1);
-    v2 = v126;
-    v1 = v127;
-    f31 = f1;
-    f1 = fn_82F534A0(v1, v2);
-    f0 = (double)(*(const float *)((stack + (92))));
-    f13 = (double)(float)(f1 * f0);
-    if (((f13) >= (f0))) goto L_82F5A374;
-    f31 = (-f31);
-L_82F5A374:
-    f1 = f31;
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+static __forceinline __vector4 Reciprocal(__vector4 v)
+{
+    __vector4 one, rcp, scale, result, refine;
+
+    one = __vupkd3d(__vspltisw(0), 1);
+    one = __vspltw(one, 3);
+    rcp = __vrefp(v);
+    scale = __vnmsubfp(v, rcp, one);
+    result = __vmaddfp(rcp, scale, rcp);
+    scale = __vnmsubfp(v, result, one);
+    refine = __vcmpeqfp(result, result);
+    result = __vmaddfp(result, scale, result);
+    return __vsel(rcp, result, refine);
+}
+
+static __forceinline __vector4 Inverse(__vector4 q)
+{
+    __vector4 zero, l, conj, eps, control, rcp, result;
+
+    zero = __vspltisw(0);
+    l = __vmsum4fp(q, q);
+    conj = Conjugate(q);
+    eps = __vslw(__vspltisw(13), __vspltisw(-6));
+    control = __vcmpgefp(eps, l);
+    rcp = Reciprocal(l);
+    result = __vmulfp(conj, rcp);
+    return __vsel(result, zero, control);
+}
+
+static __forceinline __vector4 Multiply(__vector4 q1, __vector4 q2)
+{
+    __vector4 signMask, q2wzyx, q2zwxy, q2yxwz, negated, nx, ny, nz, nw, x, y, z, w;
+
+    signMask = __vspltisw(-1);
+    signMask = __vslw(signMask, signMask);
+    q2zwxy = __vpermwi(q2, 177);
+    q2yxwz = __vpermwi(q2, 78);
+    q2wzyx = __vpermwi(q2, 228);
+    negated = __vxor(q1, signMask);
+    nx = __vrlimi(negated, q1, 0xb, 0);
+    nw = __vrlimi(negated, q1, 0x1, 0);
+    ny = __vrlimi(negated, q1, 0xd, 0);
+    nz = __vrlimi(negated, q1, 0x7, 0);
+    x = __vmsum4fp(nx, q2wzyx);
+    w = __vmsum4fp(nw, q2);
+    y = __vmsum4fp(ny, q2zwxy);
+    z = __vmsum4fp(nz, q2yxwz);
+    return __vmrghw(__vmrghw(x, z), __vmrghw(y, w));
+}
+
+float fn_82F5A258(__vector4 a, __vector4 b, __vector4 *out)
+{
+    __vector4 q, inv, rel;
+    float angle;
+
+    q = fn_82F5A178(a, b);
+    *out = q;
+    inv = Inverse(q);
+    rel = Multiply(inv, a);
+    angle = fn_82F59EF8(rel);
+    if (fn_82F534A0(rel, b) * rel.vector4_f32[3] < 0.0f) {
+        angle = -angle;
+    }
+    return angle;
 }

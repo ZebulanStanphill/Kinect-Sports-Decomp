@@ -1,129 +1,124 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int XamNuiCameraRememberFloor();
-extern int XamNuiCameraTiltReportStatus();
-extern int fn_829C5D28();
-extern float lbl_82006848;
-extern unsigned int lbl_83214DB0[];
-extern unsigned int lbl_83214FB0[];
-extern unsigned int lbl_83214FC0[];
-extern unsigned int lbl_83214FD0[];
+__vector4 __vspltisw(int value);
+__vector4 __vcmpeqfpR(__vector4 a, __vector4 b, unsigned int *cr);
 
-void fn_829C5E28(unsigned int r3)
+typedef struct FloorPlane_829C5E28 {
+    float x, y, z, w;
+} FloorPlane_829C5E28;
+
+typedef struct TiltStatus_829C5E28 {
+    int state;
+    int pad[2];
+    float angle;
+} TiltStatus_829C5E28;
+
+typedef struct TiltStatus2_829C5E28 {
+    int state;
+    int pad[3];
+    float angle;
+} TiltStatus2_829C5E28;
+
+typedef struct NuiCamera_829C5E28 {
+    char pad0[0x30];
+    int floorPending;                   /* 0x30 */
+    char pad34[0x8];
+    int x3c;                            /* 0x3c */
+    char pad40[0x4];
+    int x44;                            /* 0x44 */
+    char pad48[0x8];
+    unsigned int mode;                  /* 0x50 */
+    char pad54[0xc];
+    TiltStatus_829C5E28 tilt;           /* 0x60 */
+    TiltStatus2_829C5E28 tiltUp;        /* 0x70 */
+    char pad84[0xf8];
+    unsigned int flags;                 /* 0x17c */
+    char pad180[0xc];
+    float angle;                        /* 0x18c */
+    char pad190[0x10];
+    unsigned int tiltState;             /* 0x1a0 */
+} NuiCamera_829C5E28;
+
+extern NuiCamera_829C5E28 lbl_83214DB0;
+extern unsigned int lbl_83214FB0;
+extern const float lbl_82006848;
+extern unsigned int lbl_83214FD0;
+extern __vector4 lbl_83214FC0;
+
+int fn_829C5D28(__vector4 *plane);
+int XamNuiCameraTiltReportStatus(unsigned int id, void *status);
+int XamNuiCameraRememberFloor(FloorPlane_829C5E28 plane, int pending);
+
+static __forceinline int Equal4(__vector4 a, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int cr;
+    __vcmpeqfpR(a, b, &cr);
+    return (cr & 0x80) != 0;
+}
 
-    r10 = (unsigned int)&lbl_83214FD0;
-    r11 = (unsigned int)&lbl_83214FC0;
-    r30 = r3;
-    r29 = (unsigned int)&lbl_83214FC0;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83214FD0)));
-    r9 = (r11 & 0x1u);
-    if (((r9) != (0))) goto L_829C5E68;
-    v61 = __vspltisw(0x0);
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((&lbl_83214FD0)) = (unsigned int)(r11);
-    *(__vector4 *)(r29) = v61;
-    goto L_829C5E6C;
-L_829C5E68:
-    v61 = *(const __vector4 *)(r29);
-L_829C5E6C:
-    r11 = (unsigned int)&lbl_83214DB0;
-    r31 = (unsigned int)&lbl_83214DB0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (380))));
-    r10 = (r11 & 0x3u);
-    if (((r10) == (0))) goto L_829C5F34;
-    r11 = (r11 & 0x00000002u);
-    if (((r11) == (0))) goto L_829C5FF4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r10 = 0;
-    r9 = 0;
-    r8 = 1;
-    *(unsigned int *)(((char *)(r31) + (100))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r8);
-    if (((r11) > (3))) goto L_829C5FF4;
-    ctr = r11;
-    if (((r11) == (0))) goto L_829C5F00;
-    if (--ctr == 0) goto L_829C5ECC;
-    if (--ctr == 0) goto L_829C5F00;
-    goto L_829C5F00;
-L_829C5ECC:
-    r10 = (unsigned int)&lbl_82006848;
-    f0 = (double)(*(const float *)(((char *)(r31) + (396))));
-    r11 = 3;
-    r3 = 0x00020000u;
-    *(unsigned int *)(((char *)(r31) + (112))) = (unsigned int)(r11);
-    r4 = r31 + (112);
-    r3 = r3 | 0xB00Cu;
-    f13 = (double)(*(const float *)((&lbl_82006848)));
-    f0 = (double)(float)(f0 * f13);
-    *(float *)(((char *)(r31) + (128))) = (float)(f0);
-    r3 = (unsigned int)XamNuiCameraTiltReportStatus(r3, r4);
-    return;
-L_829C5F00:
-    r10 = (unsigned int)&lbl_82006848;
-    f0 = (double)(*(const float *)(((char *)(r31) + (396))));
-    r11 = 3;
-    r3 = 0x00020000u;
-    *(unsigned int *)(((char *)(r31) + (96))) = (unsigned int)(r11);
-    r4 = r31 + (96);
-    r3 = r3 | 0xB006u;
-    f13 = (double)(*(const float *)((&lbl_82006848)));
-    f0 = (double)(float)(f0 * f13);
-    *(float *)(((char *)(r31) + (108))) = (float)(f0);
-    r3 = (unsigned int)XamNuiCameraTiltReportStatus(r3, r4);
-    return;
-L_829C5F34:
-    r3 = r30;
-    r3 = (unsigned int)fn_829C5D28(r3, r4);
-    if (((r3) == (0))) goto L_829C5FE0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    if (((r11) != (2))) goto L_829C5F70;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r3 = (unsigned int)(*(const unsigned __int64 *)((r30)));
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (8))));
-    r3 = (unsigned int)XamNuiCameraRememberFloor(r3, r4, r5);
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-    return;
-L_829C5F70:
-    v63 = *(const __vector4 *)(r30);
-    r11 = 0;
-    v62 = __vcmpeqfpR(v63, v61, &cr6);
-    r10 = (unsigned int)&lbl_83214FB0;
-    if (!(cr6 & 0x20)) goto L_829C5F94;
-    *(unsigned int *)((&lbl_83214FB0)) = (unsigned int)(r11);
-    *(__vector4 *)(r29) = v63;
-    return;
-L_829C5F94:
-    if (((r11) >= (60))) goto L_829C5FB8;
-    r11 = r11 + (1);
-    v63 = *(const __vector4 *)(r30);
-    *(__vector4 *)(r29) = v63;
-    return;
-L_829C5FB8:
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r3 = (unsigned int)(*(const unsigned __int64 *)((r30)));
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (8))));
-    r3 = (unsigned int)XamNuiCameraRememberFloor(r3, r4, r5);
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-    v63 = *(const __vector4 *)(r30);
-    *(__vector4 *)(r29) = v63;
-    return;
-L_829C5FE0:
-    v63 = __vspltisw(0x0);
-    r10 = (unsigned int)&lbl_83214FB0;
-    r11 = 0;
-    *(unsigned int *)((&lbl_83214FB0)) = (unsigned int)(r11);
-    *(__vector4 *)(r29) = v63;
-L_829C5FF4:
-    return;
+
+void fn_829C5E28(__vector4 *plane)
+{
+    NuiCamera_829C5E28 *g;
+    unsigned int state;
+    __vector4 last, v;
+    unsigned int count;
+
+    if ((lbl_83214FD0 & 1) == 0) {
+        lbl_83214FD0 |= 1;
+        lbl_83214FC0 = __vspltisw(0);
+    }
+    last = lbl_83214FC0;
+    g = &lbl_83214DB0;
+
+    if ((g->flags & 3) != 0) {
+        if ((g->flags & 2) != 0) {
+            state = g->tiltState;
+            g->tilt.pad[0] = 0;
+            g->x3c = 0;
+            g->x44 = 1;
+            switch (state) {
+            case 1:
+                g->tiltUp.state = 3;
+                g->tiltUp.angle = g->angle * lbl_82006848;
+                XamNuiCameraTiltReportStatus(0x2b00c, &g->tiltUp);
+                break;
+            case 0:
+            case 2:
+            case 3:
+                g->tilt.state = 3;
+                g->tilt.angle = g->angle * lbl_82006848;
+                XamNuiCameraTiltReportStatus(0x2b006, &g->tilt);
+                break;
+            }
+        }
+        return;
+    }
+    if (fn_829C5D28(plane) != 0) {
+        if (g->mode == 2) {
+            XamNuiCameraRememberFloor(*(FloorPlane_829C5E28 *)plane, g->floorPending);
+            g->floorPending = 0;
+            return;
+        }
+        v = *plane;
+        if (Equal4(v, last)) {
+            if (lbl_83214FB0 < 60) {
+                count = lbl_83214FB0 + 1;
+                lbl_83214FC0 = *plane;
+                lbl_83214FB0 = count;
+                return;
+            }
+            XamNuiCameraRememberFloor(*(FloorPlane_829C5E28 *)plane, g->floorPending);
+            g->floorPending = 0;
+            lbl_83214FC0 = *plane;
+            return;
+        }
+        lbl_83214FB0 = 0;
+        lbl_83214FC0 = v;
+        return;
+    }
+    lbl_83214FB0 = 0;
+    lbl_83214FC0 = __vspltisw(0);
 }

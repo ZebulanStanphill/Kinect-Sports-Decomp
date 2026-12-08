@@ -1,110 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct BspNode_83063800 {
+    char pad0[0x10];
+    char plane[0x20];               /* 0x10 */
+    struct BspNode_83063800 *front; /* 0x30 */
+    struct BspNode_83063800 *back;  /* 0x34 */
+} BspNode_83063800;
 
-extern unsigned int fn_8305F770();
-extern unsigned int fn_830604F0();
-extern void fn_83065890();
-extern void fn_83065900();
-extern int fn_83068418();
-extern unsigned int lbl_8217E690[];
-extern unsigned int lbl_8217E890[];
-extern unsigned int lbl_8217E8A0[];
+typedef struct NodeIterator_83063800 NodeIterator_83063800;
 
-void fn_83063800(unsigned int r3, unsigned int r4)
+typedef struct NodeIteratorVt_83063800 {
+    void *dtor;
+    BspNode_83063800 *(*next)(NodeIterator_83063800 *self, BspNode_83063800 *node);
+} NodeIteratorVt_83063800;
+
+struct NodeIterator_83063800 {
+    const NodeIteratorVt_83063800 *vt; /* 0x0 */
+    BspNode_83063800 *root;            /* 0x4 */
+    BspNode_83063800 *current;         /* 0x8 */
+};
+
+typedef struct Splitter_83063800 {
+    char pad0[0x2c];
+    BspNode_83063800 *root;
+    char pad30[4];
+    char geometry[0x90];
+    int flags;
+    int count;
+} Splitter_83063800;
+
+typedef struct Statistics_83063800 {
+    int flags;
+    int count;
+    int vertices;
+    int faces;
+    int depth;
+    int nodes;
+    int leaves;
+} Statistics_83063800;
+
+extern const NodeIteratorVt_83063800 lbl_8217E690;
+extern const NodeIteratorVt_83063800 lbl_8217E890;
+extern const NodeIteratorVt_83063800 lbl_8217E8A0;
+extern int fn_830604F0(void *geometry);
+extern int fn_8305F770(void *geometry);
+extern unsigned char fn_83068418(BspNode_83063800 *node);
+extern void fn_83065890(NodeIterator_83063800 *iter, BspNode_83063800 *root);
+extern void fn_83065900(Statistics_83063800 *stats);
+
+void fn_83063800(Splitter_83063800 *self, Statistics_83063800 *stats)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    NodeIterator_83063800 leaves;
+    NodeIterator_83063800 nodes;
+    NodeIterator_83063800 path;
+    BspNode_83063800 *node;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (196))));
-    r30 = r3;
-    r29 = r3 + (52);
-    r31 = r4;
-    r3 = r29;
-    *(unsigned int *)((r4)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (200))));
-    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_830604F0(r3);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r3);
-    r3 = r29;
-    r3 = (unsigned int)fn_8305F770(r3);
-    r11 = (unsigned int)&lbl_8217E690;
-    r29 = 0;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r3);
-    r10 = (unsigned int)&lbl_8217E690;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r3 = r11;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    if (((r11) == (0))) goto L_830638B4;
-L_83063870:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_83068418(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r11 = (r3 & 0xFFu);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r11 = r11 + r10;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r3);
-    if (((r3) != (0))) goto L_83063870;
-L_830638B4:
-    r11 = (unsigned int)&lbl_8217E890;
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r29);
-    r3 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)&lbl_8217E890;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    fn_83065890(r3, r4);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    if (((r4) == (0))) goto L_83063960;
-    r11 = (unsigned int)&lbl_8217E8A0;
-    r28 = (unsigned int)&lbl_8217E8A0;
-L_830638E8:
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r4);
-    r11 = r28;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r4);
-    r30 = r29;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r28);
-    if (((r4) == (0))) goto L_83063930;
-    goto L_8306390C;
-L_83063908:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-L_8306390C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = ((unsigned int)stack) + (112);
-    r30 = r30 + (1);
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r3;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r4);
-    if (((r4) != (0))) goto L_83063908;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-L_83063930:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    if (((int)(r30) <= (int)(r11))) goto L_83063940;
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r30);
-L_83063940:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r3;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r4);
-    if (((r4) != (0))) goto L_830638E8;
-L_83063960:
-    r3 = r31;
-    fn_83065900(r3);
-    return;
+    stats->flags = self->flags;
+    stats->count = self->count;
+    stats->vertices = fn_830604F0(self->geometry);
+    stats->faces = fn_8305F770(self->geometry);
+    stats->leaves = 0;
+    stats->nodes = 0;
+    nodes.current = self->root;
+    node = nodes.current;
+    nodes.vt = &lbl_8217E690;
+    nodes.root = node;
+    while (node != 0) {
+        ++stats->nodes;
+        stats->leaves += fn_83068418(node);
+        node = nodes.current = nodes.vt->next(&nodes, nodes.current);
+    }
+
+    stats->depth = 0;
+    leaves.current = 0;
+    leaves.vt = &lbl_8217E890;
+    fn_83065890(&leaves, self->root);
+    while (leaves.current != 0) {
+        int depth = 0;
+        path.vt = &lbl_8217E8A0;
+        path.root = leaves.current;
+        path.current = leaves.current;
+        while (path.current != 0) {
+            ++depth;
+            path.current = path.vt->next(&path, path.current);
+        }
+        if (depth > stats->depth) {
+            stats->depth = depth;
+        }
+        leaves.current = leaves.vt->next(&leaves, leaves.current);
+    }
+    fn_83065900(stats);
 }

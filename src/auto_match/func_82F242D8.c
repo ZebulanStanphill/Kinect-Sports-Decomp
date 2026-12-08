@@ -1,163 +1,127 @@
-typedef unsigned char bool;
-extern int fn_82F21298();
-extern int fn_82F214A0();
+typedef struct Filter Filter;
 
+typedef void (*EdgeFilter)(char *edge, int stride, int strength, int width);
 
-void fn_82F242D8(int param_1,__int64 param_2,__int64 param_3,__int64 param_4,unsigned __int64 param_5
-                  ,unsigned __int64 param_6,int param_7)
+struct Filter {
+    char pad00[0x564];
+    int lumaStride;
+    int chromaStride;
+    char pad56C[0x10];
+    int lumaRowStep;
+    int chromaRowStep;
+    char pad584[4];
+    int strength;
+    char pad58C[0xCC];
+    unsigned int stripeCount;
+    char pad65C[0x210];
+    EdgeFilter horizontal;
+    EdgeFilter vertical;
+    char pad874[0x64];
+    const int *rowFlags;
+    char pad8DC[4];
+    int useRowFlags;
+};
 
+extern void fn_82F21298(Filter *self, char *base, int stride, int strength, int count, int first, int last);
+extern void fn_82F214A0(Filter *self, char *base, int stride, int strength, int count, int first, int last);
+
+static __forceinline void FilterFlaggedRows(Filter *self, char *luma, char *chromaU, char *chromaV,
+                                             unsigned int stripe, int strength, int columns, int startRow,
+                                             int endRow)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  int iVar8;
-  __int64 lVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  unsigned __int64 uVar13;
-  __int64 lVar14;
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x588);
-  if (*(int *)(param_1 + 0x8e0) == 0) {
-    if (param_7 == *(int *)(param_1 + 0x658) + -1) {
-      uVar5 = (unsigned __int64)in_stack_00000064 - 1;
+    int row;
+
+    for (row = startRow - 1; row < endRow; row++) {
+        int first = row == 0 || self->rowFlags[row] != 0;
+        int last = (stripe == self->stripeCount - 1 && row + 1 == endRow) || self->rowFlags[row + 1] != 0;
+
+        fn_82F21298(self, luma, self->lumaStride, strength, columns, first, last);
+        fn_82F214A0(self, chromaU, self->chromaStride, strength, columns, first, last);
+        fn_82F214A0(self, chromaV, self->chromaStride, strength, columns, first, last);
+        luma += self->lumaRowStep;
+        chromaU += self->chromaRowStep;
+        chromaV += self->chromaRowStep;
     }
-    else {
-      uVar5 = (unsigned __int64)in_stack_00000064;
-    }
-    iVar6 = (int)uVar5;
-    uVar4 = (unsigned __int64)in_stack_00000054;
-    bVar3 = iVar6 == 0;
-    if (param_7 == 0) {
-      fn_82F21298(param_1,param_2,*(unsigned int *)(param_1 + 0x564),uVar1,uVar4,1,bVar3);
-    }
-    uVar7 = (unsigned __int64)in_stack_0000005c;
-    param_2 = (__int64)*(int *)(param_1 + 0x57c) * (__int64)(int)in_stack_0000005c + param_2;
-    if ((int)in_stack_0000005c < iVar6) {
-      lVar14 = uVar5 - uVar7;
-      do {
-        fn_82F21298(param_1,param_2,*(unsigned int *)(param_1 + 0x564),uVar1,uVar4,0,0);
-        lVar14 = lVar14 + -1;
-        param_2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x57c) + param_2;
-      } while (lVar14 != 0);
-    }
-    if ((param_7 == *(int *)(param_1 + 0x658) + -1) && (!bVar3)) {
-      fn_82F21298(param_1,param_2,*(unsigned int *)(param_1 + 0x564),uVar1,uVar4,0,1);
-    }
-    if (param_7 == 0) {
-      fn_82F214A0(param_1,param_3,*(unsigned int *)(param_1 + 0x568),uVar1,uVar4,1,bVar3);
-    }
-    param_3 = (__int64)*(int *)(param_1 + 0x580) * (__int64)(int)in_stack_0000005c + param_3;
-    if ((int)in_stack_0000005c < iVar6) {
-      lVar14 = uVar5 - uVar7;
-      do {
-        uVar2 = *(unsigned int *)(param_1 + 0x568);
-        lVar12 = ((unsigned __int64)uVar2 & 0x1fffffff) * 8 + param_3;
-        (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,4);
-        lVar12 = lVar12 + 4;
-        lVar11 = ((unsigned __int64)uVar2 & 0x3fffffff) * 4 + param_3 + 3;
-        lVar9 = uVar4 - 1;
-        if (0 < (int)(uVar4 - 1)) {
-          do {
-            (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,8);
-            (**(int (***)())(param_1 + 0x870))(lVar11,uVar2,uVar1,8);
-            lVar9 = lVar9 + -1;
-            lVar12 = lVar12 + 8;
-            lVar11 = lVar11 + 8;
-          } while (lVar9 != 0);
-        }
-        (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,4);
-        lVar14 = lVar14 + -1;
-        param_3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x580) + param_3;
-      } while (lVar14 != 0);
-    }
-    if ((param_7 == *(int *)(param_1 + 0x658) + -1) && (!bVar3)) {
-      uVar2 = *(unsigned int *)(param_1 + 0x568);
-      lVar14 = uVar4 - 1;
-      lVar9 = ((unsigned __int64)uVar2 & 0x3fffffff) * 4 + param_3 + 3;
-      if (0 < lVar14) {
-        do {
-          (**(int (***)())(param_1 + 0x870))(lVar9,uVar2,uVar1,4);
-          lVar14 = lVar14 + -1;
-          lVar9 = lVar9 + 8;
-        } while (lVar14 != 0);
-      }
-    }
-    if (param_7 == 0) {
-      fn_82F214A0(param_1,param_4,*(unsigned int *)(param_1 + 0x568),uVar1,uVar4,1,bVar3);
-    }
-    param_4 = (__int64)*(int *)(param_1 + 0x580) * (__int64)(int)in_stack_0000005c + param_4;
-    if ((int)in_stack_0000005c < iVar6) {
-      lVar14 = uVar5 - uVar7;
-      do {
-        uVar2 = *(unsigned int *)(param_1 + 0x568);
-        lVar12 = ((unsigned __int64)uVar2 & 0x1fffffff) * 8 + param_4;
-        (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,4);
-        lVar12 = lVar12 + 4;
-        lVar11 = ((unsigned __int64)uVar2 & 0x3fffffff) * 4 + param_4 + 3;
-        lVar9 = uVar4 - 1;
-        if (0 < (int)(uVar4 - 1)) {
-          do {
-            (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,8);
-            (**(int (***)())(param_1 + 0x870))(lVar11,uVar2,uVar1,8);
-            lVar9 = lVar9 + -1;
-            lVar12 = lVar12 + 8;
-            lVar11 = lVar11 + 8;
-          } while (lVar9 != 0);
-        }
-        (**(int (***)())(param_1 + 0x86c))(lVar12,uVar2,uVar1,4);
-        lVar14 = lVar14 + -1;
-        param_4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x580) + param_4;
-      } while (lVar14 != 0);
-    }
-    if ((param_7 == *(int *)(param_1 + 0x658) + -1) && (!bVar3)) {
-      uVar2 = *(unsigned int *)(param_1 + 0x568);
-      lVar14 = uVar4 - 1;
-      lVar9 = ((unsigned __int64)uVar2 & 0x3fffffff) * 4 + param_4 + 3;
-      if (0 < lVar14) {
-        do {
-          (**(int (***)())(param_1 + 0x870))(lVar9,uVar2,uVar1,4);
-          lVar14 = lVar14 + -1;
-          lVar9 = lVar9 + 8;
-        } while (lVar14 != 0);
-      }
-    }
-  }
-  else {
-    iVar6 = in_stack_0000005c - 1;
-    if (iVar6 < (int)in_stack_00000064) {
-      iVar8 = iVar6 * 4;
-      do {
-        if ((iVar6 == 0) || (uVar10 = 0, *(int *)(*(int *)(param_1 + 0x8d8) + iVar8) != 0)) {
-          uVar10 = 1;
-        }
-        if (((param_7 == *(int *)(param_1 + 0x658) + -1) && (in_stack_0000005c == in_stack_00000064)
-            ) || (uVar13 = 0, *(int *)(*(int *)(param_1 + 0x8d8) + iVar8 + 4) != 0)) {
-          uVar13 = 1;
-        }
-        fn_82F21298(param_1,param_2,*(unsigned int *)(param_1 + 0x564),uVar1,in_stack_00000054,
-                        uVar10,uVar13);
-        fn_82F214A0(param_1,param_3,*(unsigned int *)(param_1 + 0x568),uVar1,in_stack_00000054,
-                        uVar10,uVar13);
-        fn_82F214A0(param_1,param_4,*(unsigned int *)(param_1 + 0x568),uVar1,in_stack_00000054,
-                        uVar10,uVar13);
-        iVar6 = iVar6 + 1;
-        in_stack_0000005c = in_stack_0000005c + 1;
-        iVar8 = iVar8 + 4;
-        param_3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x580) + param_3;
-        param_2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x57c) + param_2;
-        param_4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x580) + param_4;
-      } while (iVar6 < (int)in_stack_00000064);
-    }
-  }
-  return;
 }
 
+static __forceinline void FilterChromaPlane(Filter *self, char *base, unsigned int stripe, int strength,
+                                             int columns, int startRow, int limit, int empty)
+{
+        int remaining;
+        char *row;
+
+        if (stripe == 0) {
+            fn_82F214A0(self, base, self->chromaStride, strength, columns, 1, empty);
+        }
+        row = base + self->chromaRowStep * startRow;
+        if (startRow < limit) {
+            int innerColumns = columns - 1;
+
+            remaining = limit - startRow;
+            do {
+                int stride = self->chromaStride;
+                char *horizontal = row + stride * 8;
+                char *vertical;
+                int inner;
+
+                self->horizontal(horizontal, stride, strength, 4);
+                horizontal += 4;
+                vertical = row + stride * 4 + 3;
+                if (innerColumns > 0) {
+                    inner = innerColumns;
+                    do {
+                        self->horizontal(horizontal, stride, strength, 8);
+                        self->vertical(vertical, stride, strength, 8);
+                        horizontal += 8;
+                        vertical += 8;
+                    } while (--inner != 0);
+                }
+                self->horizontal(horizontal, stride, strength, 4);
+                row += self->chromaRowStep;
+            } while (--remaining != 0);
+        }
+        if (stripe == self->stripeCount - 1 && !empty) {
+            int stride = self->chromaStride;
+            int inner = columns - 1;
+            char *vertical = row + stride * 4 + 3;
+
+            if (inner > 0) {
+                do {
+                    self->vertical(vertical, stride, strength, 4);
+                    vertical += 8;
+                } while (--inner != 0);
+            }
+        }
+}
+
+void fn_82F242D8(Filter *self, char *luma, char *chromaU, char *chromaV, int unused0, int unused1,
+                 unsigned int stripe, int unused2, int columns, int startRow, int endRow)
+{
+    int strength = self->strength;
+
+    if (self->useRowFlags != 0) {
+        FilterFlaggedRows(self, luma, chromaU, chromaV, stripe, strength, columns, startRow, endRow);
+    } else {
+        int limit = stripe == self->stripeCount - 1 ? endRow - 1 : endRow;
+        int empty = limit == 0;
+        char *row;
+
+        if (stripe == 0) {
+            fn_82F21298(self, luma, self->lumaStride, strength, columns, 1, empty);
+        }
+        row = luma + self->lumaRowStep * startRow;
+        if (startRow < limit) {
+            int remaining = limit - startRow;
+
+            do {
+                fn_82F21298(self, row, self->lumaStride, strength, columns, 0, 0);
+                row += self->lumaRowStep;
+            } while (--remaining != 0);
+        }
+        if (stripe == self->stripeCount - 1 && !empty) {
+            fn_82F21298(self, row, self->lumaStride, strength, columns, 0, 1);
+        }
+        FilterChromaPlane(self, chromaU, stripe, strength, columns, startRow, limit, empty);
+        FilterChromaPlane(self, chromaV, stripe, strength, columns, startRow, limit, empty);
+    }
+}

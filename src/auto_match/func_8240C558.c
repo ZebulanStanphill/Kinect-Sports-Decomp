@@ -1,71 +1,139 @@
-extern unsigned int *auStack_120;
-extern unsigned int *auStack_130;
-extern unsigned int *auStack_a0;
-extern int fn_8229F688();
-extern int fn_82358FD8();
-extern int fn_824556F0();
-extern int fn_82456AC8();
-extern int fn_82508078();
-extern int fn_82528EE0();
-extern int fn_82535298();
-extern int fn_82536288();
-extern int fn_8254EDB0();
-extern unsigned int lbl_821B80A0;
-extern unsigned int lbl_821BA6C0;
-extern unsigned int lbl_821CA460;
+typedef struct Handle_8240C558 {
+    void *p;
+} Handle_8240C558;
 
+typedef struct Sound_8240C558 {
+    Handle_8240C558 handle;
+    char pad4[0xc - 0x4];
+    void **ctx;
+} Sound_8240C558;
 
-void fn_8240C558(int param_1)
+typedef struct Fade_8240C558 {
+    char pad0[0x4];
+    unsigned int active;
+    char pad8[0x1cc - 0x8];
+    int mode;
+    float from;
+    int enabled;
+    float to;
+    float range;
+    float speed;
+} Fade_8240C558;
 
+typedef struct Camera_8240C558 {
+    char pad0[0x4];
+    char state[0x28 - 0x4];
+    int target;
+    char pad2C[0x54 - 0x2c];
+    int mode;
+    float from;
+    float to;
+    char pad60[0x68 - 0x60];
+    float near;
+    float far;
+    char pad70[0x7c - 0x70];
+    Fade_8240C558 *fade;
+} Camera_8240C558;
+
+typedef struct Hud_8240C558 {
+    char pad0[0x1c];
+    char layer[4];
+} Hud_8240C558;
+
+typedef struct Screen_8240C558 {
+    char pad0[0x510];
+    int dirty;
+} Screen_8240C558;
+
+typedef struct Scene_8240C558 {
+    char pad0[0xf4];
+    Screen_8240C558 *screen;
+} Scene_8240C558;
+
+typedef struct Text_8240C558 {
+    char pad0[0xc];
+    void *label;
+} Text_8240C558;
+
+typedef struct Game_8240C558 {
+    char pad0[0xd4];
+    Text_8240C558 *text;
+} Game_8240C558;
+
+typedef struct Round_8240C558 {
+    char pad0[0x4];
+    Game_8240C558 *game;
+    char pad8[0x24 - 0x8];
+    void **music;
+    Hud_8240C558 *hud;
+    Camera_8240C558 *camera;
+    Sound_8240C558 *sound;
+    Scene_8240C558 *scene;
+    char pad38[0x50 - 0x38];
+    int unk50;
+    char pad54[0x68 - 0x54];
+    int unk68;
+    char pad6C[0xe0 - 0x6c];
+    int round;
+    char padE4[0xf8 - 0xe4];
+    int started;
+} Round_8240C558;
+
+extern int lbl_821B80A0[];
+extern const char *lbl_821BA6C0[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+extern void fn_82508078(void *music, const char *name, int flags);
+extern void *fn_82535298(Handle_8240C558 *h, void *ctx, void *a, void *b);
+extern void fn_82536288(Handle_8240C558 *h);
+extern void fn_824556F0(Camera_8240C558 *camera, void *state);
+extern void fn_8254EDB0(Fade_8240C558 *fade, int target, float near, float far);
+extern void fn_82456AC8(Hud_8240C558 *hud, void *layer);
+extern void fn_82358FD8(Game_8240C558 *game, unsigned short *buf, int size, const char *id);
+extern int fn_82528EE0(unsigned short *buf, int size, const unsigned short *format, ...);
+extern void fn_8229F688(void *label, const unsigned short *text, int flags);
+
+static __forceinline void SetFade_8240C558(Fade_8240C558 *fade, int mode, float from, float to,
+                                          float range)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int auStack_130 [4];
-  unsigned char auStack_120 [128];
-  unsigned char auStack_a0 [160];
-  
-  uVar6 = *(unsigned int *)(param_1 + 0xe0);
-  *(unsigned int *)(param_1 + 0x50) = 0;
-  *(unsigned int *)(param_1 + 0x68) = 0;
-  *(unsigned int *)(param_1 + 0xe0) = uVar6 + 1;
-  *(unsigned int *)(param_1 + 0xf8) = 1;
-  uVar6 = 0xffffffffU - ((int)uVar6 >> 0x1f) & uVar6;
-  if (1 < (int)uVar6) {
-    uVar6 = 2;
-  }
-  fn_82508078(**(unsigned int **)(param_1 + 0x24),
-                    (&lbl_821BA6C0)[*(int *)(&lbl_821B80A0 + uVar6 * 4)],0);
-  auStack_130[0] = **(unsigned int **)(param_1 + 0x30);
-  auStack_130[0] =
-       fn_82535298(auStack_130,*(unsigned int *)(*(unsigned int **)(param_1 + 0x30))[3],
-                         0xffffffff83296bc0,0xffffffff83296bd0);
-  fn_82536288(auStack_130);
-  iVar4 = *(int *)(param_1 + 0x2c);
-  fn_824556F0(iVar4,iVar4 + 4);
-  fn_8254EDB0((double)*(float *)(iVar4 + 0x68),(double)*(float *)(iVar4 + 0x6c),
-                    *(unsigned int *)(iVar4 + 0x7c),*(unsigned int *)(iVar4 + 0x28));
-  iVar5 = *(int *)(iVar4 + 0x7c);
-  uVar1 = *(unsigned int *)(iVar4 + 0x6c);
-  uVar2 = *(unsigned int *)(iVar4 + 0x5c);
-  uVar3 = *(unsigned int *)(iVar4 + 0x58);
-  if (*(int *)(iVar5 + 4) != 0) {
-    *(unsigned int *)(iVar5 + 0x1cc) = *(unsigned int *)(iVar4 + 0x54);
-    *(unsigned int *)(iVar5 + 0x1dc) = uVar1;
-    *(unsigned int *)(iVar5 + 0x1d4) = 1;
-    *(unsigned int *)(iVar5 + 0x1d0) = uVar3;
-    *(unsigned int *)(iVar5 + 0x1d8) = uVar2;
-    *(unsigned int *)(iVar5 + 0x1e0) = lbl_821CA460;
-  }
-  fn_82456AC8((unsigned __int64)*(unsigned int *)(param_1 + 0x28),(unsigned __int64)*(unsigned int *)(param_1 + 0x28) + 0x1c
-                   );
-  *(unsigned int *)(*(int *)(*(int *)(param_1 + 0x34) + 0xf4) + 0x510) = 1;
-  fn_82358FD8(*(unsigned int *)(param_1 + 4),auStack_120,0x40,0xffffffff821b80ac);
-  fn_82528EE0(auStack_a0,0x40,auStack_120,*(unsigned int *)(param_1 + 0xe0));
-  fn_8229F688(*(unsigned int *)(*(int *)(*(int *)(param_1 + 4) + 0xd4) + 0xc),auStack_a0,0);
-  return;
+    if (fade->active != 0) {
+        fade->speed = 1.0f;
+        fade->mode = mode;
+        fade->range = range;
+        fade->enabled = 1;
+        fade->from = from;
+        fade->to = to;
+    }
 }
 
+void fn_8240C558(Round_8240C558 *self)
+{
+    Handle_8240C558 tmp;
+    unsigned short format[0x40];
+    unsigned short text[0x40];
+    Camera_8240C558 *camera;
+    int index;
+
+    self->round++;
+    self->unk50 = 0;
+    self->started = 1;
+    self->unk68 = 0;
+    index = self->round - 1;
+    if (index < 0)
+        index = 0;
+    if (index >= 2)
+        index = 2;
+    fn_82508078(*self->music, lbl_821BA6C0[lbl_821B80A0[index]], 0);
+    tmp = self->sound->handle;
+    tmp.p = fn_82535298(&tmp, *self->sound->ctx, lbl_83296BC0, lbl_83296BD0);
+    fn_82536288(&tmp);
+    camera = self->camera;
+    fn_824556F0(camera, camera->state);
+    fn_8254EDB0(camera->fade, camera->target, camera->near, camera->far);
+    SetFade_8240C558(camera->fade, camera->mode, camera->from, camera->to, camera->far);
+    fn_82456AC8(self->hud, self->hud->layer);
+    self->scene->screen->dirty = 1;
+    fn_82358FD8(self->game, format, 0x40, "round");
+    fn_82528EE0(text, 0x40, format, self->round);
+    fn_8229F688(self->game->text->label, text, 0);
+}

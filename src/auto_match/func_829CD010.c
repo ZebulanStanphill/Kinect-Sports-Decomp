@@ -1,29 +1,47 @@
-extern unsigned int *auStack_30;
-extern int fn_829C9BB0();
-extern unsigned int iStack_3c;
-extern unsigned int lbl_8315C3E8;
-extern unsigned int lbl_8321505C;
-extern unsigned int uStack_40;
+typedef struct Status_829CD010 {
+    unsigned int flags;
+    int state;
+} Status_829CD010;
 
+typedef struct Message_829CD010 {
+    int type;
+    int data[7];
+} Message_829CD010;
 
-void fn_829CD010(void)
+extern unsigned char lbl_83215000[];
+extern int (*lbl_8315C3E8)(Status_829CD010 *status);
+extern int fn_829C9BB0(Message_829CD010 *msg);
 
+static __forceinline int NeedsReset(int state)
 {
-  int iVar1;
-  struct { unsigned int first; int second; } stack_pair_40;
-
-  unsigned int auStack_30 [8];
-  
-  stack_pair_40.first = 0;
-  stack_pair_40.second = 0;
-  iVar1 = (*(int (**)())lbl_8315C3E8)(&stack_pair_40.first);
-  if ((((-1 < iVar1) && (stack_pair_40.second != 0)) && (stack_pair_40.second != 1)) &&
-     (((stack_pair_40.second == 2 || (stack_pair_40.second == 3)) ||
-      (((stack_pair_40.second != 4 && (stack_pair_40.second != 5)) && ((stack_pair_40.second == 6 || (stack_pair_40.second == 7)))))))) {
-    auStack_30[0] = 2;
-    lbl_8321505C = 0;
-    fn_829C9BB0(auStack_30);
-  }
-  return;
+    switch (state) {
+    case 0:
+    case 1:
+        return 0;
+    case 2:
+    case 3:
+        return 1;
+    case 4:
+    case 5:
+        return 0;
+    case 6:
+    case 7:
+        return 1;
+    }
+    return 0;
 }
 
+void fn_829CD010(void)
+{
+    Status_829CD010 status;
+    Message_829CD010 msg;
+    status.flags = 0;
+    status.state = 0;
+    if (lbl_8315C3E8(&status) < 0)
+        return;
+    if (NeedsReset(status.state)) {
+        msg.type = 2;
+        *(int *)(lbl_83215000 + 0x5c) = 0;
+        fn_829C9BB0(&msg);
+    }
+}

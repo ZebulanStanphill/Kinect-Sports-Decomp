@@ -1,18 +1,23 @@
-void fn_826AFA48(unsigned int *param_1,unsigned int *param_2)
+typedef struct { int c; unsigned int *d; } S;
+typedef struct { int *b; S s; } M;
+typedef struct { int *a; M m; } Obj;
 
+void fn_826AFA48(Obj *dst, Obj *src)
 {
-  int iVar1;
-  
-  *param_1 = *param_2;
-  iVar1 = param_2[1];
-  param_1[1] = iVar1;
-  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-  param_1[2] = param_2[2];
-  iVar1 = param_2[3];
-  if (iVar1 != 0) {
-    *(unsigned int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1U & 0x8fffffff;
+  M *sm = &src->m;
+  S *ss = &sm->s;
+  M *dm = &dst->m;
+  S *ds = &dm->s;
+  unsigned int *d;
+  int *b;
+  dst->a = src->a;
+  b = sm->b;
+  dm->b = b;
+  b[2]++;
+  dm->s.c = sm->s.c;
+  d = ss->d;
+  if (d != 0) {
+    d[2] = (d[2] + 1) & 0x8fffffff;
   }
-  param_1[3] = param_2[3];
-  return;
+  ds->d = ss->d;
 }
-

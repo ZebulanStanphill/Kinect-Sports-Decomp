@@ -1,115 +1,123 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern int fn_82297428();
-extern int fn_82297DB0();
-extern int fn_822A32C0();
-extern int fn_82357530();
-extern int fn_82522ED8();
-extern int fn_8265C9E0();
-extern int fn_82A1E740();
-extern int memmove();
+typedef struct Elem_8258BC60 {
+    int w[7];
+} Elem_8258BC60;
 
+typedef struct Vec_8258BC60 {
+    Elem_8258BC60 *first;
+    Elem_8258BC60 *last;
+    Elem_8258BC60 *end;
+} Vec_8258BC60;
 
-void fn_8258BC60(int *param_1)
+typedef struct List_8258BC60 {
+    int pad0;
+    unsigned int count;
+    char *data;
+} List_8258BC60;
 
+struct Listener_8258BC60;
+
+typedef struct ListenerVt_8258BC60 {
+    void (*onCreated)(struct Listener_8258BC60 *self, Vec_8258BC60 *v);
+    void (*onFound)(struct Listener_8258BC60 *self, int p);
+} ListenerVt_8258BC60;
+
+typedef struct Listener_8258BC60 {
+    ListenerVt_8258BC60 *vt;
+} Listener_8258BC60;
+
+typedef struct Obj_8258BC60 {
+    char pad0[0x20c];
+    List_8258BC60 *list;
+    unsigned int id;
+    char pad214[0x22c - 0x214];
+    Listener_8258BC60 *listener;
+} Obj_8258BC60;
+
+typedef struct ObjVec_8258BC60 {
+    Obj_8258BC60 **first;
+    Obj_8258BC60 **last;
+} ObjVec_8258BC60;
+
+extern void fn_82297428(Elem_8258BC60 *e, unsigned int v);
+extern void fn_82297DB0(Elem_8258BC60 *e, int a, int b);
+extern void fn_822A32C0(Elem_8258BC60 *dst, Elem_8258BC60 *src);
+extern void fn_82357530(Vec_8258BC60 *v);
+extern void fn_82522ED8(void *p);
+extern void *fn_8265C9E0(unsigned int size);
+extern int fn_82A1E740(unsigned int *key, int *out, int flag);
+extern void *memmove(void *dst, const void *src, unsigned int n);
+
+static __forceinline unsigned char Inside_8258BC60(Vec_8258BC60 *v, Elem_8258BC60 *p)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  int (**pcVar5)();
-  bool bVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned char *puVar9;
-  int *piVar10;
-  int *piVar11;
-  unsigned int uVar12;
-  int iVar13;
-  unsigned int auStack_80 [4];
-  unsigned char auStack_70 [32];
-  
-  piVar11 = (int *)*param_1;
-  if (piVar11 != (int *)param_1[1]) {
-    piVar10 = piVar11 + 1;
-    do {
-      iVar1 = *piVar11;
-      if (*(int *)(iVar1 + 0x210) == 0x3e5) {
-        piVar11 = piVar11 + 1;
-        piVar10 = piVar10 + 1;
-      }
-      else {
-        auStack_80[0] = 0;
-        puVar7 = (unsigned int *)fn_82A1E740(iVar1 + 0x210,auStack_80,1);
-        if (*(int *)(iVar1 + 0x22c) != 0) {
-          if (puVar7 == (unsigned int *)0x0) {
-            puVar7 = (unsigned int *)fn_8265C9E0(0x10);
-            if (puVar7 == (unsigned int *)0x0) {
-              puVar7 = (unsigned int *)0x0;
-            }
-            else {
-              *puVar7 = 0;
-              puVar7[1] = 0;
-              puVar7[2] = 0;
-            }
-            iVar2 = *(int *)(iVar1 + 0x20c);
-            uVar12 = 0;
-            if (*(int *)(iVar2 + 4) != 0) {
-              iVar13 = 0;
-              do {
-                fn_82297428(auStack_70,*(unsigned int *)(*(int *)(iVar2 + 8) + iVar13 + 0x39));
-                puVar9 = (unsigned char *)puVar7[1];
-                if ((puVar9 <= auStack_70) || (bVar6 = true, auStack_70 < (unsigned char *)*puVar7)) {
-                  bVar6 = false;
-                }
-                if (bVar6) {
-                  uVar3 = *puVar7;
-                  if (puVar9 == (unsigned char *)puVar7[2]) {
-                    fn_82357530(puVar7);
-                  }
-                  uVar8 = puVar7[1];
-                  if (uVar8 != 0) {
-                    puVar9 = (unsigned char *)(((int)(auStack_70 + -uVar3) / 0x1c) * 0x1c + *puVar7);
-LAB_8258bdac:
-                    fn_822A32C0(uVar8,puVar9);
-                  }
-                }
-                else {
-                  if (puVar9 == (unsigned char *)puVar7[2]) {
-                    fn_82357530(puVar7);
-                  }
-                  uVar8 = puVar7[1];
-                  if (uVar8 != 0) {
-                    puVar9 = auStack_70;
-                    goto LAB_8258bdac;
-                  }
-                }
-                puVar7[1] = puVar7[1] + 0x1c;
-                fn_82297DB0(auStack_70,1,0);
-                iVar2 = *(int *)(iVar1 + 0x20c);
-                uVar12 = uVar12 + 1;
-                iVar13 = iVar13 + 0x41;
-              } while (uVar12 < *(unsigned int *)(iVar2 + 4));
-            }
-            piVar4 = *(int **)(iVar1 + 0x22c);
-            pcVar5 = *(int (***)())*piVar4;
-          }
-          else {
-            piVar4 = *(int **)(iVar1 + 0x22c);
-            pcVar5 = *(int (***)())(*piVar4 + 4);
-          }
-          (*pcVar5)(piVar4,puVar7);
-        }
-        memmove(piVar11,piVar10,(param_1[1] - (int)piVar10 >> 2) << 2);
-        param_1[1] = param_1[1] + -4;
-        fn_82522ED8(*(unsigned int *)(iVar1 + 0x20c));
-        fn_82522ED8(iVar1);
-      }
-    } while (piVar11 != (int *)param_1[1]);
-  }
-  return;
+    return p < v->last && v->first <= p;
 }
 
+void fn_8258BC60(ObjVec_8258BC60 *vec)
+{
+    Obj_8258BC60 **it;
+    Obj_8258BC60 **next;
+    Obj_8258BC60 *obj;
+    int found;
+    Vec_8258BC60 *mem;
+    Vec_8258BC60 *v;
+    unsigned int i;
+    int idx;
+    int local;
+    Elem_8258BC60 tmp;
+
+    it = vec->first;
+    if (it != vec->last) {
+        next = it + 1;
+        do {
+            obj = *it;
+            if (obj->id != 0x3e5) {
+                local = 0;
+                found = fn_82A1E740(&obj->id, &local, 1);
+                if (obj->listener != 0) {
+                    if (found == 0) {
+                        mem = (Vec_8258BC60 *)fn_8265C9E0(0x10);
+                        if (mem != 0) {
+                            mem->first = 0;
+                            mem->last = 0;
+                            mem->end = 0;
+                            v = mem;
+                        } else {
+                            v = 0;
+                        }
+                        for (i = 0; i < obj->list->count; i++) {
+                            fn_82297428(&tmp, *(unsigned int *)(obj->list->data + i * 0x41 + 0x39));
+                            if (Inside_8258BC60(v, &tmp)) {
+                                idx = &tmp - v->first;
+                                if (v->last == v->end) {
+                                    fn_82357530(v);
+                                }
+                                if (v->last != 0) {
+                                    fn_822A32C0(v->last, v->first + idx);
+                                }
+                            } else {
+                                if (v->last == v->end) {
+                                    fn_82357530(v);
+                                }
+                                if (v->last != 0) {
+                                    fn_822A32C0(v->last, &tmp);
+                                }
+                            }
+                            v->last++;
+                            fn_82297DB0(&tmp, 1, 0);
+                        }
+                        obj->listener->vt->onCreated(obj->listener, v);
+                    } else {
+                        obj->listener->vt->onFound(obj->listener, found);
+                    }
+                }
+                memmove(it, next, (vec->last - next) * sizeof(Obj_8258BC60 *));
+                vec->last--;
+                fn_82522ED8(obj->list);
+                fn_82522ED8(obj);
+            } else {
+                it++;
+                next++;
+            }
+        } while (it != vec->last);
+    }
+}

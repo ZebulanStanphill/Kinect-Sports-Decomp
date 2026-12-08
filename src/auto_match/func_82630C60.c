@@ -1,53 +1,58 @@
-extern int fn_82F68CC0();
-extern unsigned int lbl_1000000E;
+#include <string.h>
 
+extern const unsigned int lbl_8218D85C[9 + 24];
 
-int fn_82630C60(unsigned int *param_1)
-
+static __forceinline unsigned int *WriteBlock(unsigned int *p, const unsigned int *data, unsigned int count)
 {
-  *param_1 = 0xc0003b00;
-  param_1[1] = 0x300;
-  param_1[2] = 0xc0192b00;
-  param_1[3] = 0;
-  param_1[4] = 0x18;
-  fn_82F68CC0(param_1 + 5,0xffffffff8218d880,0x60);
-  param_1[0x1d] = 0xc00a2b00;
-  param_1[0x1e] = 1;
-  param_1[0x1f] = 9;
-  fn_82F68CC0(param_1 + 0x20,0xffffffff8218d85c,0x24);
-  param_1[0x29] = 0x12180;
-  param_1[0x2a] = &lbl_1000000E;
-  param_1[0x2b] = 0;
-  param_1[0x2c] = 0x22100;
-  param_1[0x2d] = 0xffff;
-  param_1[0x2e] = 0;
-  param_1[0x2f] = 0;
-  param_1[0x30] = 0x2293;
-  param_1[0x31] = 0;
-  param_1[0x32] = 0x22204;
-  param_1[0x33] = 0x10000;
-  param_1[0x34] = 0x10000;
-  param_1[0x35] = 0x300;
-  param_1[0x36] = 0x2312;
-  param_1[0x37] = 0xffff;
-  param_1[0x38] = 0x200d;
-  param_1[0x39] = 0;
-  param_1[0x3a] = 0x2200;
-  param_1[0x3b] = 0;
-  param_1[0x3c] = 0x2203;
-  param_1[0x3d] = 0;
-  param_1[0x3e] = 0x2208;
-  param_1[0x3f] = 4;
-  param_1[0x40] = 0x2104;
-  param_1[0x41] = 0;
-  param_1[0x42] = 0x2280;
-  param_1[0x43] = 0x80008;
-  param_1[0x44] = 0x2302;
-  param_1[0x45] = 4;
-  param_1[0x46] = 0x22080;
-  param_1[0x47] = 0;
-  param_1[0x48] = 0;
-  param_1[0x49] = 0x100010;
-  return (int)(param_1 + 0x49) + (4 - (int)param_1) >> 2;
+    *++p = count;
+    memcpy(p + 1, data, count * 4);
+    return p + count;
 }
 
+int fn_82630C60(unsigned int *buffer)
+{
+    unsigned int *p = buffer - 1;
+
+    *++p = 0xc0003b00;
+    *++p = 0x300;
+    *++p = 0xc0192b00;
+    *++p = 0;
+    p = WriteBlock(p, &lbl_8218D85C[9], 24);
+    *++p = 0xc00a2b00;
+    *++p = 1;
+    p = WriteBlock(p, lbl_8218D85C, 9);
+    *++p = 0x12180;
+    *++p = 0x1000000e;
+    *++p = 0;
+    *++p = 0x22100;
+    *++p = 0xffff;
+    *++p = 0;
+    *++p = 0;
+    *++p = 0x2293;
+    *++p = 0;
+    *++p = 0x22204;
+    *++p = 0x10000;
+    *++p = 0x10000;
+    *++p = 0x300;
+    *++p = 0x2312;
+    *++p = 0xffff;
+    *++p = 0x200d;
+    *++p = 0;
+    *++p = 0x2200;
+    *++p = 0;
+    *++p = 0x2203;
+    *++p = 0;
+    *++p = 0x2208;
+    *++p = 4;
+    *++p = 0x2104;
+    *++p = 0;
+    *++p = 0x2280;
+    *++p = 0x80008;
+    *++p = 0x2302;
+    *++p = 4;
+    *++p = 0x22080;
+    *++p = 0;
+    *++p = 0;
+    *++p = 0x100010;
+    return p - buffer + 1;
+}

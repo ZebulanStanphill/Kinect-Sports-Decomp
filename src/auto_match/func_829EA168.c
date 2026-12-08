@@ -1,41 +1,40 @@
-extern int fn_82A28568();
-extern int fn_82A28E60();
-extern int fn_82F63CA0();
-extern unsigned int lbl_832179FC;
+#include <string.h>
 
+extern void *fn_82A28568(int heap, int flags, unsigned int size);
+extern void fn_82A28E60(int heap, int flags, void *block);
+extern char *lbl_832179FC;
 
-unsigned __int64 fn_829EA168(int *param_1,int param_2)
+typedef struct Array_829EA168 {
+    void *block;
+    short *begin;
+    short *end;
+    short *capacityEnd;
+} Array_829EA168;
 
+int fn_829EA168(Array_829EA168 *self, int extra)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  
-  iVar5 = ((param_1[3] - param_1[1] >> 1) + param_2) * 2;
-  uVar3 = fn_82A28568(*(unsigned int *)(lbl_832179FC + 0x8f4cc),0,iVar5);
-  if (uVar3 == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar6 = uVar3;
-    if ((uVar3 & 3) != 0) {
-      uVar6 = (uVar3 - (uVar3 & 3)) + 4;
-    }
-    fn_82F63CA0(uVar6,param_1[1],(param_1[2] - param_1[1] >> 1) << 1);
-    if (*param_1 != 0) {
-      fn_82A28E60(*(unsigned int *)(lbl_832179FC + 0x8f4cc),0);
-    }
-    iVar2 = (int)uVar6;
-    iVar1 = param_1[1];
-    uVar4 = 1;
-    *param_1 = (int)uVar3;
-    param_1[3] = iVar5 + iVar2;
-    param_1[1] = iVar2;
-    param_1[2] = (param_1[2] - iVar1 >> 1) * 2 + iVar2;
-  }
-  return uVar4;
-}
+    int newCount;
+    void *block;
+    short *data;
+    int count;
 
+    newCount = (self->capacityEnd - self->begin) + extra;
+    block = fn_82A28568(*(int *)(lbl_832179FC + 0x8f4cc), 0, newCount * sizeof(short));
+    if (block == 0) {
+        return 0;
+    }
+    data = (short *)block;
+    if (((unsigned int)block & 3) != 0) {
+        data = (short *)((char *)block - ((unsigned int)block & 3) + 4);
+    }
+    memmove(data, self->begin, (self->end - self->begin) * sizeof(short));
+    if (self->block != 0) {
+        fn_82A28E60(*(int *)(lbl_832179FC + 0x8f4cc), 0, self->block);
+    }
+    count = self->end - self->begin;
+    self->block = block;
+    self->capacityEnd = data + newCount;
+    self->begin = data;
+    self->end = data + count;
+    return 1;
+}

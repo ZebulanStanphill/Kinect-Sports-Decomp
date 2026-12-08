@@ -1,101 +1,72 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Array_82EE2D50 {
+    unsigned int *data;
+    unsigned int count;
+    unsigned int capacity;
+    unsigned int grow;
+} Array_82EE2D50;
 
-extern void fn_82E4FE40();
-extern void fn_82E50BE8();
-extern int memcpy();
-extern int memset();
+extern void fn_82E4FE40(void *p);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+void *memset(void *dst, int val, unsigned int size);
+void *memcpy(void *dst, const void *src, unsigned int size);
 
-/* WARNING: Inlined function: __savegprlr_28 */
+#define MIN_82EE2D50(a, b) ((a) < (b) ? (a) : (b))
+#define MAX_82EE2D50(a, b) ((a) > (b) ? (a) : (b))
 
-int fn_82EE2D50(uint *param_1,uint param_2,uint param_3)
-
+int fn_82EE2D50(Array_82EE2D50 *a, unsigned int n, int grow)
 {
-  uint uVar1;
-  int lVar2;
-  uint uVar3;
-  
-  if (param_3 != 0xffffffff) {
-    param_1[3] = param_3;
-  }
-  if ((param_2 & 0xffffffff) == 0) {
-    if ((void *)*param_1 != (void *)0x0) {
-      fn_82E4FE40((void *)*param_1);
+    if (grow != -1) {
+        a->grow = grow;
     }
-    *param_1 = 0;
-    param_1[2] = 0;
-    param_1[1] = 0;
+    if (n == 0) {
+        if (a->data != 0) {
+            fn_82E4FE40(a->data);
+        }
+        a->data = 0;
+        a->capacity = 0;
+        a->count = 0;
+        return 1;
+    }
+    if (a->data == 0) {
+        unsigned int size = n * 4;
+        unsigned int *p = (unsigned int *)fn_82E50BE8(size, 0, 0, 0, 0);
+        a->data = p;
+        if (p == 0) {
+            return 0;
+        }
+        memset(p, 0, size);
+        a->capacity = n;
+        a->count = n;
+        return 1;
+    }
+    if (n <= a->capacity) {
+        if (n > a->count) {
+            memset(a->data + a->count, 0, (n - a->count) * 4);
+        }
+    } else {
+        unsigned int inc = a->grow;
+        unsigned int newcap;
+        unsigned int *p;
+        if (inc == 0) {
+            inc = a->count >> 3;
+            inc = MIN_82EE2D50(0x400u, MAX_82EE2D50(4u, inc));
+        }
+        if (n < a->capacity + inc)
+            newcap = a->capacity + inc;
+        else
+            newcap = n;
+        p = (unsigned int *)fn_82E50BE8(newcap * 4, 0, 0, 0, 0);
+        if (p == 0) {
+            return 0;
+        }
+        memcpy(p, a->data, a->count * 4);
+        memset(p + a->count, 0, (n - a->count) * 4);
+        if (a->data != 0) {
+            fn_82E4FE40(a->data);
+        }
+        a->data = p;
+        a->capacity = newcap;
+    }
+    a->count = n;
     return 1;
-  }
-  if ((ulonglong)*param_1 == 0) {
-    uVar3 = (param_2 & 0x3fffffff) << 2;
-    fn_82E50BE8((int)uVar3,0);
-    *param_1 = (uint)uVar3;
-    if ((uVar3 & 0xffffffff) == 0) {
-      return 0;
-    }
-    memset();
-    param_1[2] = (uint)param_2;
-    goto LAB_82ee2ed4;
-  }
-  if ((param_2 & 0xffffffff) <= (ulonglong)param_1[2]) {
-    uVar1 = param_1[1];
-    if ((ulonglong)uVar1 < (param_2 & 0xffffffff)) {
-      memset(((ulonglong)uVar1 & 0x3fffffff) * 4 + (ulonglong)*param_1,0,
-             (param_2 - uVar1 & 0x3fffffff) << 2);
-    }
-    goto LAB_82ee2ed4;
-  }
-  uVar3 = (ulonglong)param_1[3];
-  if (uVar3 == 0) {
-    uVar3 = (ulonglong)(param_1[1] >> 3);
-    if (uVar3 < 4) {
-LAB_82ee2e54:
-      uVar3 = 4;
-    }
-    else if (uVar3 < 0x401) {
-      if (uVar3 < 4) goto LAB_82ee2e54;
-    }
-    else {
-      uVar3 = 0x400;
-    }
-  }
-  uVar3 = param_1[2] + uVar3;
-  if ((uVar3 & 0xffffffff) <= (param_2 & 0xffffffff)) {
-    uVar3 = param_2;
-  }
-  lVar2 = (uVar3 & 0x3fffffff) << 2;
-  fn_82E50BE8((int)lVar2,0);
-  if (lVar2 == 0) {
-    return 0;
-  }
-  memcpy(lVar2,*param_1,param_1[1] << 2);
-  memset(((ulonglong)param_1[1] & 0x3fffffff) * 4 + lVar2,0,(param_2 - param_1[1] & 0x3fffffff) << 2
-        );
-  if ((void *)*param_1 != (void *)0x0) {
-    fn_82E4FE40((void *)*param_1);
-  }
-  *param_1 = (uint)lVar2;
-  param_1[2] = (uint)uVar3;
-LAB_82ee2ed4:
-  param_1[1] = (uint)param_2;
-  return 1;
 }

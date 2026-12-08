@@ -1,147 +1,175 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Chunk_82D031A0 {
+    unsigned int prev_foot;
+    unsigned int head;
+} Chunk_82D031A0;
 
-extern int fn_82D02A58();
-extern int fn_82D03028();
-extern unsigned int fn_82D030F0();
+typedef struct Seg_82D031A0 {
+    struct Seg_82D031A0 *prev;
+    struct Seg_82D031A0 *next;
+    unsigned int flags;
+    unsigned int size;
+    unsigned char *base;
+    unsigned char *end;
+} Seg_82D031A0;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Link_82D031A0 {
+    Seg_82D031A0 *prev;
+    Seg_82D031A0 *next;
+} Link_82D031A0;
 
-uint fn_82D031A0(void *param_1,int param_2)
+typedef struct Alloc_82D031A0 Alloc_82D031A0;
+typedef struct AllocVt_82D031A0 {
+    void *f0;
+    unsigned char *(*query)(unsigned char *res, Alloc_82D031A0 *self);
+    unsigned int (*roundSize)(Alloc_82D031A0 *self, unsigned int size);
+    Seg_82D031A0 *(*allocSeg)(Alloc_82D031A0 *self, unsigned int size, unsigned int *outSize);
+} AllocVt_82D031A0;
+struct Alloc_82D031A0 {
+    AllocVt_82D031A0 *vt;
+};
 
+typedef struct Cb_82D031A0 Cb_82D031A0;
+typedef struct CbVt_82D031A0 {
+    void *f0;
+    void (*retry)(Cb_82D031A0 *self, unsigned int size);
+    void (*fail)(Cb_82D031A0 *self, unsigned int size);
+} CbVt_82D031A0;
+struct Cb_82D031A0 {
+    CbVt_82D031A0 *vt;
+};
+
+typedef struct State_82D031A0 {
+    int f0;
+    Cb_82D031A0 *cb;
+    int f8;
+    int fc;
+    Chunk_82D031A0 *top;
+    unsigned int topsize;
+    unsigned char pad18[0x98 - 0x18];
+    Alloc_82D031A0 *alloc;
+    Chunk_82D031A0 initTop;
+    Link_82D031A0 segs;
+    unsigned char padac[0xbc - 0xac];
+    unsigned int bc;
+    unsigned int c0;
+} State_82D031A0;
+
+extern void fn_82D02A58(State_82D031A0 *m, Chunk_82D031A0 *p, unsigned int size);
+extern unsigned char *fn_82D03028(unsigned char *res, State_82D031A0 *m, unsigned int size);
+extern void *fn_82D030F0(State_82D031A0 *m, unsigned int nb);
+
+static __forceinline void *takeTop_82D031A0(State_82D031A0 *m, unsigned int nb)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  uint uVar5;
-  char *pcVar6;
-  int *piVar7;
-  int *piVar8;
-  uint uVar9;
-  undefined1 auStack_30 [4];
-  uint uStack_2c;
-  
-  uVar9 = param_2 + 0x1fU & 0xfffffff0;
-  if (uVar9 < 0x100) {
-    uVar9 = 0x100;
-  }
-  uVar5 = fn_82D030F0(param_1,uVar9);
-  if (uVar5 != 0) {
-    return uVar5;
-  }
-  pcVar6 = (char *)(**(code **)(**(int **)((int)param_1 + 0x98) + 4))(auStack_30);
-  if ((*pcVar6 == '\0') || (iVar1 = *(int *)((int)param_1 + 0xa8), iVar1 == (int)param_1 + 0xa4)) {
-    uStack_2c = (**(code **)(**(int **)((int)param_1 + 0x98) + 8))
-                          (*(int **)((int)param_1 + 0x98),uVar9 + 0x138);
-    piVar7 = (int *)(**(code **)(**(int **)((int)param_1 + 0x98) + 0xc))
-                              (*(int **)((int)param_1 + 0x98),uStack_2c,&uStack_2c);
-    if (piVar7 == (int *)0x0) {
-      piVar7 = *(int **)((int)param_1 + 4);
-      if (piVar7 == (int *)0x0) {
+    Chunk_82D031A0 *p;
+    Chunk_82D031A0 *r;
+    unsigned int rsize;
+
+    m->c0 = m->c0 + nb - 16;
+    m->bc = m->bc + nb;
+    p = m->top;
+    rsize = m->topsize - nb;
+    r = (Chunk_82D031A0 *)((unsigned char *)p + nb);
+    m->top = r;
+    m->topsize = rsize;
+    r->head = rsize | 1;
+    *(unsigned int *)((unsigned char *)p + nb) = nb;
+    p->head = nb | 3;
+    return (unsigned char *)p + 16;
+}
+
+void *fn_82D031A0(State_82D031A0 *m, unsigned int n)
+{
+    unsigned int nb;
+    void *p;
+    Seg_82D031A0 *s;
+    Seg_82D031A0 *seg;
+    Seg_82D031A0 *sentinel;
+    Chunk_82D031A0 *fence;
+    Chunk_82D031A0 *pf;
+    unsigned char res;
+    unsigned int size;
+
+    nb = (n + 0x1f) & ~0xfu;
+    if (nb < 0x100) {
+        nb = 0x100;
+    }
+    p = fn_82D030F0(m, nb);
+    if (p != 0) {
+        return p;
+    }
+    if (*m->alloc->vt->query(&res, m->alloc) != 0 &&
+        (s = m->segs.next) != (Seg_82D031A0 *)&m->segs) {
+        if (*fn_82D03028(&res, m, s->size + nb) != 0) {
+            return takeTop_82D031A0(m, nb);
+        }
+        if (m->cb == 0) {
+            return 0;
+        }
+        m->cb->vt->retry(m->cb, nb);
+        p = fn_82D030F0(m, nb);
+        if (p != 0) {
+            return p;
+        }
+        if (*fn_82D03028(&res, m, s->size + nb) != 0) {
+            return takeTop_82D031A0(m, nb);
+        }
+        m->cb->vt->fail(m->cb, nb);
         return 0;
-      }
-      (**(code **)(*piVar7 + 4))(piVar7,uVar9);
-      uVar5 = fn_82D030F0(param_1,uVar9);
-      if (uVar5 != 0) {
-        return uVar5;
-      }
-      uStack_2c = (**(code **)(**(int **)((int)param_1 + 0x98) + 8))
-                            (*(int **)((int)param_1 + 0x98),uVar9 + 0x138);
-      piVar7 = (int *)(**(code **)(**(int **)((int)param_1 + 0x98) + 0xc))
-                                (*(int **)((int)param_1 + 0x98),uStack_2c,&uStack_2c);
-      if (piVar7 == (int *)0x0) goto LAB_82d03298;
     }
-    piVar7[2] = 0;
-    piVar8 = (int *)((int)param_1 + 0xa4);
-    piVar7[4] = (int)(piVar7 + 6);
-    piVar7[3] = uStack_2c;
-    piVar7[5] = (int)piVar7 + uStack_2c;
-    piVar7[4] = (int)piVar7 + 0x27U & 0xfffffff0;
-    piVar7[5] = (int)piVar7 + uStack_2c & 0xfffffff0;
-    for (piVar3 = *(int **)((int)param_1 + 0xa8); (piVar3 != piVar8 && (piVar3 < piVar7));
-        piVar3 = (int *)piVar3[1]) {
+
+    size = m->alloc->vt->roundSize(m->alloc, nb + 0x138);
+    seg = m->alloc->vt->allocSeg(m->alloc, size, &size);
+    if (seg == 0) {
+        if (m->cb == 0) {
+            return 0;
+        }
+        m->cb->vt->retry(m->cb, nb);
+        p = fn_82D030F0(m, nb);
+        if (p != 0) {
+            return p;
+        }
+        size = m->alloc->vt->roundSize(m->alloc, nb + 0x138);
+        seg = m->alloc->vt->allocSeg(m->alloc, size, &size);
+        if (seg == 0) {
+            m->cb->vt->fail(m->cb, nb);
+            return 0;
+        }
     }
-    piVar7[1] = (int)piVar3;
-    iVar1 = *piVar3;
-    *piVar7 = iVar1;
-    *(int **)(iVar1 + 4) = piVar7;
-    *piVar3 = (int)piVar7;
-    if (*(int *)((int)param_1 + 0x10) != (int)param_1 + 0x9c) {
-      *(uint *)(*(int *)((int)param_1 + 0x10) + 4) = *(uint *)((int)param_1 + 0x14) | 1;
-      *(int *)(*(int *)((int)param_1 + 0x14) + *(int *)((int)param_1 + 0x10)) =
-           *(int *)((int)param_1 + 0x14);
-      fn_82D02A58(param_1,*(int *)((int)param_1 + 0x10),
-                  *(uint *)(*(int *)((int)param_1 + 0x10) + 4) & 0xfffffffc);
+
+    seg->flags = 0;
+    seg->base = (unsigned char *)(seg + 1);
+    seg->size = size;
+    seg->end = (unsigned char *)seg + size;
+    seg->base = (unsigned char *)(((unsigned int)seg->base + 15) & ~15u);
+    seg->end = (unsigned char *)((unsigned int)seg->end & ~15u);
+
+    sentinel = (Seg_82D031A0 *)&m->segs;
+    for (s = m->segs.next; s != sentinel && s < seg; s = s->next) {
     }
-    uVar5 = (piVar7[5] - piVar7[4]) - 0x10;
-    *(uint *)((int)param_1 + 0x14) = uVar5;
-    iVar1 = piVar7[4];
-    *(int *)((int)param_1 + 0x10) = iVar1;
-    *(uint *)(iVar1 + 4) = uVar5 | 1;
-    *(int *)(*(int *)((int)param_1 + 0x14) + *(int *)((int)param_1 + 0x10)) =
-         *(int *)((int)param_1 + 0x14);
-    iVar1 = piVar7[5];
-    *(undefined4 *)(iVar1 + -0xc) = 2;
-    if ((int *)piVar7[1] != piVar8) {
-      *(uint *)(iVar1 + -0xc) = ((int *)piVar7[1])[4] - (iVar1 + -0x10) | 2;
+    seg->next = s;
+    seg->prev = s->prev;
+    seg->prev->next = seg;
+    s->prev = seg;
+
+    if (m->top != &m->initTop) {
+        m->top->head = m->topsize | 1;
+        *(unsigned int *)(m->topsize + (unsigned char *)m->top) = m->topsize;
+        fn_82D02A58(m, m->top, m->top->head & ~3u);
     }
-    if ((int *)*piVar7 != piVar8) {
-      iVar1 = ((int *)*piVar7)[5];
-      *(uint *)(iVar1 + -0xc) =
-           *(int *)((int)param_1 + 0x10) - (iVar1 + -0x10) | *(uint *)(iVar1 + -0xc) & 3;
+
+    m->topsize = (unsigned int)(seg->end - seg->base) - 16;
+    m->top = (Chunk_82D031A0 *)seg->base;
+    m->top->head = m->topsize | 1;
+    *(unsigned int *)(m->topsize + (unsigned char *)m->top) = m->topsize;
+
+    fence = (Chunk_82D031A0 *)(seg->end - 16);
+    fence->head = 2;
+    if (seg->next != sentinel) {
+        fence->head = (unsigned int)(seg->next->base - (unsigned char *)fence) | 2;
     }
-    iVar1 = *(int *)((int)param_1 + 0xc0);
-    iVar2 = *(int *)((int)param_1 + 0xbc);
-  }
-  else {
-    pcVar6 = (char *)fn_82D03028(auStack_30,param_1,*(int *)(iVar1 + 0xc) + uVar9);
-    if (*pcVar6 == '\0') {
-      piVar7 = *(int **)((int)param_1 + 4);
-      if (piVar7 == (int *)0x0) {
-        return 0;
-      }
-      (**(code **)(*piVar7 + 4))(piVar7,uVar9);
-      uVar5 = fn_82D030F0(param_1,uVar9);
-      if (uVar5 != 0) {
-        return uVar5;
-      }
-      pcVar6 = (char *)fn_82D03028(auStack_30,param_1,*(int *)(iVar1 + 0xc) + uVar9);
-      if (*pcVar6 == '\0') {
-LAB_82d03298:
-        (**(code **)(**(int **)((int)param_1 + 4) + 8))(*(int **)((int)param_1 + 4),uVar9);
-        return 0;
-      }
+    if (seg->prev != sentinel) {
+        pf = (Chunk_82D031A0 *)(seg->prev->end - 16);
+        pf->head = (unsigned int)((unsigned char *)m->top - (unsigned char *)pf) | (pf->head & 3);
     }
-    iVar1 = *(int *)((int)param_1 + 0xc0);
-    iVar2 = *(int *)((int)param_1 + 0xbc);
-  }
-  iVar4 = *(int *)((int)param_1 + 0x10);
-  *(uint *)((int)param_1 + 0xc0) = iVar1 + uVar9 + -0x10;
-  uVar5 = *(int *)((int)param_1 + 0x14) - uVar9;
-  *(uint *)((int)param_1 + 0xbc) = iVar2 + uVar9;
-  *(uint *)((int)param_1 + 0x10) = iVar4 + uVar9;
-  *(uint *)((int)param_1 + 0x14) = uVar5;
-  *(uint *)(iVar4 + uVar9 + 4) = uVar5 | 1;
-  *(uint *)(iVar4 + uVar9) = uVar9;
-  *(uint *)(iVar4 + 4) = uVar9 | 3;
-  return iVar4 + 0x10;
+    return takeTop_82D031A0(m, nb);
 }

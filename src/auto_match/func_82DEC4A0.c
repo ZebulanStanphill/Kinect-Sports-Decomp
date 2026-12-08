@@ -1,50 +1,71 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_8209AB20[];
-extern float lbl_82132D70;
-extern unsigned int lbl_8323B230[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vcfsx(__vector4 v, int shift);
+void __stvewx(__vector4 v, void *base, int offset);
+__vector4 __vcmpequwR(__vector4 a, __vector4 b, unsigned int *cr);
 
-__vector4 fn_82DEC4A0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern const __vector4 lbl_82132D70;        /* (0.5, 0.5, 0.5, 0.5) */
+extern const __vector4 lbl_8209AB20;        /* sign mask */
+extern const __vector4 lbl_8323B230[16];    /* hkVector4Comparison mask table */
+
+static __forceinline __vector4 InvSqrt(__vector4 r)
 {
-    unsigned int r7, r8, r9, r10, r11;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v10, v11, v12, v13, v31;
-    unsigned int cr6;
+    __vector4 zero = __vspltisw(0);
+    __vector4 e = __vrsqrtefp(r);
+    __vector4 hr = __vmulfp(r, lbl_82132D70);
+    __vector4 mask = __vcmpeqfp(zero, r);
 
-    v13 = *(const __vector4 *)(r3);
-    v12 = __vxor(v0, v0);
-    v6 = v13;
-    r11 = (unsigned int)&lbl_8323B230;
-    r10 = 16;
-    v5 = __vspltisw(0x0);
-    r9 = (unsigned int)&lbl_8323B230;
-    v4 = __vcmpgtfp(v12, v13);
-    r8 = (unsigned int)&lbl_82132D70;
-    v3 = __vmsum3fp(v6, v6);
-    r7 = (unsigned int)&lbl_82132D70;
-    v0 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v13 = *(const __vector4 *)(r7);
-    v2 = __vand(v4, v0);
-    v1 = __vcmpequwR(v2, v5, &cr6);
-    v0 = __vrsqrtefp(v3);
-    v10 = __vmulfp(v3, v13);
-    v7 = __vcmpeqfp(v5, v3);
-    v11 = __vmulfp(v0, v0);
-    v8 = __vnmsubfp(v10, v11, v13);
-    v0 = __vmaddfp(v0, v8, v0);
-    v12 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v10, v12, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v5, v7);
-    v31 = __vspltw(v13, 0x0);
-    v0 = __vmulfp(v6, v31);
-    r5 = (~(r6 | r6));
-    r3 = ((r5) & 0x00000080u);
-    if (((r3) == (0))) goto L_82DEC530;
-    r11 = (unsigned int)&lbl_8209AB20;
-    r10 = (unsigned int)&lbl_8209AB20;
-    v13 = *(const __vector4 *)(r10);
-    v0 = __vxor(v0, v13);
-L_82DEC530:
-    *(__vector4 *)(r4) = v0;
-    return v1;
+    e = __vmaddfp(e, __vnmsubfp(hr, __vmulfp(e, e), lbl_82132D70), e);
+    e = __vmaddfp(e, __vnmsubfp(hr, __vmulfp(e, e), lbl_82132D70), e);
+    return __vsel(e, zero, mask);
+}
+
+static __forceinline void Normalize3(__vector4 *self)
+{
+    __vector4 lengthSquared = __vmsum3fp(*self, *self);
+    __vector4 inv = InvSqrt(lengthSquared);
+    *self = __vmulfp(*self, __vspltw(inv, 0));
+}
+
+static __forceinline int AnyIsSet(__vector4 mask, int m)
+{
+    unsigned int cr;
+    __vcmpequwR(__vand(mask, lbl_8323B230[m]), __vspltisw(0), &cr);
+    return (int)(~cr & 0x80);
+}
+
+void fn_82DEC4A0(const __vector4 *in, __vector4 *out)
+{
+    __vector4 zero;
+    __vector4 n;
+    __vector4 neg;
+
+    zero = __vxor(zero, zero);
+    neg = __vcmpgtfp(zero, *in);
+    n = *in;
+    Normalize3(&n);
+    if (AnyIsSet(neg, 1))
+        n = __vxor(n, lbl_8209AB20);
+    *out = n;
 }

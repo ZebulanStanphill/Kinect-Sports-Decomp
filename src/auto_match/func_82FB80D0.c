@@ -1,42 +1,51 @@
-extern int fn_830080D8();
+typedef struct Node_82FB80D0 Node_82FB80D0;
 
+typedef struct Vtable_82FB80D0 {
+    void *slot0;
+    unsigned char (*IsLeaf)(Node_82FB80D0 *self);
+} Vtable_82FB80D0;
 
-unsigned __int64
-fn_82FB80D0(unsigned __int64 param_1,int *param_2,unsigned __int64 param_3,int param_4,char *param_5)
+struct Node_82FB80D0 {
+    Vtable_82FB80D0 *vtable; /* 0x00 */
+    int reserved;            /* 0x04 */
+    unsigned int key;        /* 0x08 */
+    int reserved0c;          /* 0x0c */
+    Node_82FB80D0 **begin;   /* 0x10 */
+    Node_82FB80D0 **end;     /* 0x14 */
+};
 
+typedef struct Stack_82FB80D0 {
+    void *begin; /* 0x00 */
+    char *end;   /* 0x04 */
+} Stack_82FB80D0;
+
+extern Node_82FB80D0 **fn_830080D8(Stack_82FB80D0 *stack);
+
+int fn_82FB80D0(void *self, Node_82FB80D0 *node, unsigned int key, Stack_82FB80D0 *stack,
+                unsigned char *found)
 {
-  unsigned int *puVar2;
-  char cVar3;
-  unsigned __int64 uVar1;
-  
-  puVar2 = (unsigned int *)fn_830080D8(param_4);
-  if (puVar2 == (unsigned int *)0x0) {
-    uVar1 = 2;
-  }
-  else {
-    *puVar2 = param_2;
-    if ((unsigned __int64)(unsigned int)param_2[2] == (param_3 & 0xffffffff)) {
-      *param_5 = '\x01';
-    }
-    else {
-      cVar3 = (**(int (***)())(*param_2 + 4))(param_2);
-      if (cVar3 == '\0') {
-        cVar3 = *param_5;
-        for (puVar2 = (unsigned int *)param_2[4];
-            (cVar3 == '\0' && (puVar2 != (unsigned int *)param_2[5])); puVar2 = puVar2 + 1) {
-          uVar1 = fn_82FB80D0(param_1,*puVar2,param_3,param_4,param_5);
-          if ((int)uVar1 != 1) {
-            return uVar1;
-          }
-          cVar3 = *param_5;
+    Node_82FB80D0 **slot;
+    int status;
+    status = 2;
+    slot = fn_830080D8(stack);
+    if (slot != 0) {
+        *slot = node;
+        if (node->key == key) {
+            *found = 1;
+        } else if (!node->vtable->IsLeaf(node)) {
+            Node_82FB80D0 **child = node->begin;
+            while (!*found && child != node->end) {
+                int result = fn_82FB80D0(self, *child, key, stack, found);
+                if (result != 1) {
+                    return result;
+                }
+                child++;
+            }
         }
-      }
+        if (!*found) {
+            stack->end -= 4;
+        }
+        status = 1;
     }
-    if (*param_5 == '\0') {
-      *(int *)(param_4 + 4) = *(int *)(param_4 + 4) + -4;
-    }
-    uVar1 = 1;
-  }
-  return uVar1;
+    return status;
 }
-

@@ -1,14 +1,11 @@
-extern unsigned int *lbl_83217A00;
+typedef struct Obj Obj;
+typedef struct { void *s[6]; void (*f)(Obj *o, unsigned __int64 a, unsigned __int64 b, unsigned __int64 c, unsigned __int64 d, unsigned __int64 e, unsigned __int64 f2, unsigned __int64 g); } Vt;
+struct Obj { Vt *vt; };
+extern Obj *lbl_83217A00;
 
-
-void fn_829D48F8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
-
+void fn_829D48F8(unsigned __int64 a, unsigned __int64 b, unsigned __int64 c, unsigned __int64 d, unsigned __int64 e, unsigned __int64 f, unsigned __int64 g)
 {
-  if (lbl_83217A00 != (int *)0x0) {
-    (**(int (***)())(*lbl_83217A00 + 0x18))
-              (lbl_83217A00,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
-  }
-  return;
+    if (lbl_83217A00 != 0) {
+        lbl_83217A00->vt->f(lbl_83217A00, a, b, c, d, e, f, g);
+    }
 }
-

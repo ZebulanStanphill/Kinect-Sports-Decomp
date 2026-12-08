@@ -1,86 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Map_82ADEDB8 {
+    int header[2];
+    unsigned __int64 bits[1];
+} Map_82ADEDB8;
 
-extern int LZCOUNT();
-extern int fn_82AA66A8();
-extern void fn_82ADEDB8();
+typedef struct Slot_82ADF478 {
+    Map_82ADEDB8 map;
+    char pad10[0x18];
+} Slot_82ADF478;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Device_82ADF478 {
+    char pad000[0x2a4];
+    Slot_82ADF478 *slots; /* 0x2a4 */
+    char pad2A8[0x70];
+    unsigned int limit;   /* 0x318 */
+} Device_82ADF478;
 
-void fn_82ADF478(int param_1,int param_2,uint param_3)
+typedef struct Request_82ADF478 {
+    char pad00[8];
+    unsigned int flags; /* 0x08 */
+    char pad0C[4];
+    unsigned int range; /* 0x10: first slot (low half), slot count (bits 16..18) */
+} Request_82ADF478;
 
+extern __declspec(noreturn) void fn_82AA66A8(void *ctx, int code, ...);
+extern void fn_82ADEDB8(Map_82ADEDB8 *map, unsigned int first, unsigned int count);
+
+void fn_82ADF478(Device_82ADF478 *device, Request_82ADF478 *request, unsigned int count)
 {
-  ulonglong *puVar1;
-  uint uVar2;
-  ulonglong uVar3;
-  ulonglong uVar4;
-  uint uVar5;
-  ulonglong *puVar6;
-  int iVar7;
-  uint uVar8;
-  int iVar9;
-  longlong lVar10;
-  
-  uVar5 = *(uint *)(param_1 + 0x318);
-  if (uVar5 == 0) {
-    uVar5 = 0x20;
-  }
-  if (uVar5 <= param_3) {
-    fn_82AA66A8(param_1,0xdec);
-    return;
-  }
-  uVar5 = *(uint *)(param_2 + 0x10);
-  uVar8 = *(uint *)(param_2 + 8) >> 1 & 0xf;
-  uVar2 = uVar5 & 0xffff;
-  *(uint *)(param_2 + 0x10) = uVar5 | 0x100000;
-  uVar5 = uVar2 + (uVar5 >> 0x10 & 7);
-  if (uVar2 < uVar5) {
-    iVar9 = uVar2 * 0x28;
-    iVar7 = uVar5 - uVar2;
-    do {
-      uVar5 = uVar8 & ~(uVar8 - 1);
-      uVar8 = uVar8 - uVar5;
-      fn_82ADEDB8((void *)(*(int *)(param_1 + 0x2a4) + iVar9),param_3 + 1,0x3f - param_3);
-      if (param_3 != 0) {
-        fn_82ADEDB8((void *)(*(int *)(param_1 + 0x2a4) + iVar9),0,param_3);
-      }
-      uVar3 = 0;
-      uVar4 = 0;
-      do {
-        if ((uVar3 & 0xffffffff) != (0x1fU - LZCOUNT(uVar5) & 0xffffffff)) {
-          puVar6 = (ulonglong *)(*(int *)(param_1 + 0x2a4) + iVar9);
-          lVar10 = 4;
-          do {
-            puVar1 = puVar6 + 1;
-            puVar6 = puVar6 + 1;
-            *puVar6 = *puVar1 | 0x1111111111111111 << (uVar4 & 0x7f);
-            lVar10 = lVar10 + -1;
-          } while (lVar10 != 0);
+    unsigned int limit;
+    unsigned int range;
+    unsigned int mask;
+    unsigned int slot;
+    unsigned int end;
+    unsigned int bit;
+    unsigned int index;
+    unsigned int i;
+    int k;
+
+    limit = device->limit;
+    if (limit == 0) {
+        limit = 0x20;
+    }
+    if (count >= limit) {
+        fn_82AA66A8(device, 0xdec);
+    }
+    mask = (request->flags >> 1) & 0xf;
+    range = request->range | 0x100000;
+    request->range = range;
+    slot = range & 0xffff;
+    end = slot + ((range >> 16) & 7);
+    for (; slot < end; slot++) {
+        bit = mask & ~(mask - 1);
+        index = 31 - _CountLeadingZeros(bit);
+        mask -= bit;
+        fn_82ADEDB8(&device->slots[slot].map, count + 1, 63 - count);
+        if (count != 0) {
+            fn_82ADEDB8(&device->slots[slot].map, 0, count);
         }
-        uVar3 = uVar3 + 1;
-        uVar4 = uVar4 + 1;
-      } while ((uVar3 & 0xffffffff) < 4);
-      iVar7 = iVar7 + -1;
-      iVar9 = iVar9 + 0x28;
-    } while (iVar7 != 0);
-  }
-  return;
+        for (i = 0; i < 4; i++) {
+            if (i != index) {
+                unsigned __int64 *bits = device->slots[slot].map.bits;
+                for (k = 0; k < 4; k++) {
+                    bits[k] |= 0x1111111111111111ui64 << i;
+                }
+            }
+        }
+    }
 }

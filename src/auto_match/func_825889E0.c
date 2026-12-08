@@ -1,65 +1,66 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Range_825889E0 {
+    int first;
+    int last;
+} Range_825889E0;
 
-extern unsigned int DAT_8326b858;
-extern unsigned int DAT_8326b868;
-extern unsigned int DAT_8326b8e8;
-extern unsigned int DAT_8326b8f0;
-extern int fn_82588280();
-extern int fn_825E4A78();
-extern void fn_825E4CA8();
+typedef struct Point_825889E0 {
+    float x;
+    float y;
+} Point_825889E0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Bounds_825889E0 {
+    Point_825889E0 dimensions;
+    Point_825889E0 from;
+    Point_825889E0 to;
+} Bounds_825889E0;
 
-void fn_825889E0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,float *param_5
-                ,float *param_6,undefined8 param_7,void *param_8)
+typedef struct Settings_825889E0 {
+    char pad0[8];
+    void *global;
+    char padc[0xc];
+    float time;
+    char pad1c[0x7c];
+    Range_825889E0 *ranges[2];
+    Bounds_825889E0 *bounds[2];
+} Settings_825889E0;
 
+extern Settings_825889E0 lbl_8326B850;
+extern void fn_825E4A78(int, unsigned short, unsigned short, float *, float *, float *);
+extern void fn_825E4CA8(void *, void *, const float *, const float *, const float *, float, void *, void *);
+extern float fn_82588280(int, unsigned short, unsigned short, float);
+
+static __forceinline void SetBounds(const Bounds_825889E0 *bounds, Point_825889E0 *from, Point_825889E0 *to)
 {
-  uint uVar1;
-  int iVar2;
-  double dVar3;
-  undefined8 uVar4;
-  undefined8 uStack_60;
-  float fStack_58;
-  float fStack_54;
-  undefined8 auStack_50 [2];
-  
-  uVar4 = 0;
-  fStack_58 = 0.0;
-  uStack_60 = (ulonglong)(*((unsigned int *)(&(uStack_60)) + 1));
-  dVar3 = (double)fn_825E4A78(param_2,param_7,param_1,param_4,&fStack_58,&uStack_60);
-  uVar1 = (uint)param_1 & 0xffff;
-  fStack_54 = (float)((double)(*param_6 + (*((unsigned int *)(&(uStack_60)) + 0))) - dVar3);
-  iVar2 = *(int *)(&DAT_8326b8e8)[param_2];
-  fStack_58 = *param_5 + fStack_58;
-  if (((int)uVar1 < iVar2) ||
-     (iVar2 = uVar1 - iVar2, ((int *)(&DAT_8326b8e8)[param_2])[1] < (int)uVar1)) {
-    iVar2 = 0;
-  }
-  iVar2 = (&DAT_8326b8f0)[param_2] + iVar2 * 0x18;
-  uStack_60 = *(undefined8 *)(iVar2 + 8);
-  auStack_50[0] = *(undefined8 *)(iVar2 + 0x10);
-  fn_825E4CA8(param_8,&fStack_58,(void *)param_4,&uStack_60,auStack_50,DAT_8326b868,
-              (void *)uStack_60,DAT_8326b858);
-  dVar3 = (double)fn_82588280(uVar4,param_2,param_1,param_7);
-  *param_5 = (float)(dVar3 + (double)*param_5);
-  return;
+    Point_825889E0 start = bounds->from;
+    Point_825889E0 end = bounds->to;
+    *from = start;
+    *to = end;
+}
+
+void fn_825889E0(unsigned short id, int track, float offset, float *weights, float *x, float *y,
+                 unsigned short key, void *view, void *arg)
+{
+    Point_825889E0 pairs[3];
+    Range_825889E0 *range;
+    Bounds_825889E0 *bounds;
+    int index;
+
+    const float zero = 0.0f;
+
+    pairs[1].x = zero;
+    pairs[0].x = zero;
+    fn_825E4A78(track, key, id, weights, &pairs[1].x, &pairs[0].x);
+    pairs[1].y = *y + pairs[0].x - offset;
+    range = lbl_8326B850.ranges[track];
+    pairs[1].x = *x + pairs[1].x;
+    if (id >= range->first && id <= range->last) {
+        index = id - range->first;
+    } else {
+        index = 0;
+    }
+    bounds = &lbl_8326B850.bounds[track][index];
+    SetBounds(bounds, &pairs[0], &pairs[2]);
+    fn_825E4CA8(view, &pairs[1], weights, &pairs[0].x, &pairs[2].x, lbl_8326B850.time, lbl_8326B850.global,
+                arg);
+    *x = fn_82588280(track, id, key, zero) + *x;
 }

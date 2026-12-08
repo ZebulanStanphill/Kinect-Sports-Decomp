@@ -1,73 +1,103 @@
-extern int fn_82A3FF60();
-extern int fn_82A47CE0();
-extern int fn_82A48578();
-extern int fn_82A4F4E0();
+typedef struct Block_82A48D88 {
+    unsigned int address; /* 0x00 */
+    unsigned int size;    /* 0x04 */
+} Block_82A48D88;
 
+typedef struct Node_82A48D88 {
+    Block_82A48D88 *block;      /* 0x00 */
+    struct Node_82A48D88 *next; /* 0x04 */
+    struct Node_82A48D88 *prev; /* 0x08 */
+} Node_82A48D88;
 
-int fn_82A48D88(int param_1,unsigned int param_2)
+typedef struct BlockList_82A48D88 {
+    char pool[0x6c];
+    Node_82A48D88 *head; /* 0x6c */
+    Node_82A48D88 *tail; /* 0x70 */
+    unsigned int count;  /* 0x74 */
+    char pad78[4];
+} BlockList_82A48D88;
 
+typedef struct Heap_82A48D88 {
+    BlockList_82A48D88 used; /* 0x00 */
+    BlockList_82A48D88 free; /* 0x7c */
+    char padF8[0x104 - 0xf8];
+    unsigned int largestFree; /* 0x104 */
+} Heap_82A48D88;
+
+extern char lbl_83219D50[];
+extern void *fn_82A3FF60(void *pool, unsigned int size, unsigned int tag, int flags);
+extern Block_82A48D88 *fn_82A47CE0(BlockList_82A48D88 *list, Node_82A48D88 *node);
+extern Node_82A48D88 *fn_82A48578(BlockList_82A48D88 *list, Block_82A48D88 *block);
+extern void fn_82A4F4E0(void *p);
+
+static Block_82A48D88 *NextBlock(Node_82A48D88 **it)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  unsigned int uVar6;
-  int *piVar7;
-  
-  piVar7 = (int *)0x0;
-  uVar6 = 0xffffffff;
-  piVar5 = (int *)0x0;
-  for (piVar4 = *(int **)(param_1 + 0xe8); piVar4 != (int *)0x0; piVar4 = (int *)piVar4[1]) {
-    uVar1 = ((int *)*piVar4)[1];
-    if ((param_2 <= uVar1) && (uVar1 < uVar6)) {
-      piVar5 = piVar4;
-      piVar7 = (int *)*piVar4;
-      uVar6 = uVar1;
+    Node_82A48D88 *node = *it;
+    if (node != 0) {
+        *it = node->next;
+        return node->block;
     }
-    if (piVar4 == (int *)0x0) break;
-  }
-  fn_82A47CE0(param_1 + 0x7c,piVar5);
-  iVar3 = fn_82A48578(param_1,piVar7);
-  if (iVar3 != 0) {
-    if (uVar6 == param_2) {
-LAB_82a48e88:
-      if (uVar6 == *(unsigned int *)(param_1 + 0x104)) {
-        piVar4 = *(int **)(param_1 + 0xe8);
-        uVar6 = 0;
-        while (*(unsigned int *)(param_1 + 0x104) = uVar6, piVar4 != (int *)0x0) {
-          if (piVar4 == (int *)0x0) {
-            iVar3 = 0;
-          }
-          else {
-            iVar3 = *piVar4;
-            piVar4 = (int *)piVar4[1];
-          }
-          uVar6 = *(unsigned int *)(param_1 + 0x104);
-          if (*(unsigned int *)(param_1 + 0x104) <= *(unsigned int *)(iVar3 + 4)) {
-            uVar6 = *(unsigned int *)(iVar3 + 4);
-          }
-        }
-      }
-      return *piVar7;
-    }
-    piVar7[1] = param_2;
-    piVar4 = (int *)fn_82A3FF60(0xffffffff83219d50,8,0x20970000,0);
-    if (piVar4 == (int *)0x0) {
-      piVar4 = (int *)0x0;
-    }
-    else {
-      iVar3 = piVar7[1];
-      iVar2 = *piVar7;
-      piVar4[1] = uVar6 - param_2;
-      *piVar4 = iVar3 + iVar2;
-    }
-    if (piVar4 != (int *)0x0) {
-      iVar3 = fn_82A48578(param_1 + 0x7c,piVar4);
-      if (iVar3 != 0) goto LAB_82a48e88;
-      fn_82A4F4E0(piVar4);
-    }
-  }
-  return 0;
+    return 0;
 }
 
+static Block_82A48D88 *InitBlock(Block_82A48D88 *block, unsigned int address, unsigned int size)
+{
+    block->size = size;
+    block->address = address;
+    return block;
+}
+
+unsigned int fn_82A48D88(Heap_82A48D88 *heap, unsigned int size)
+{
+    Block_82A48D88 *best = 0;
+    unsigned int bestSize = 0xffffffff;
+    Node_82A48D88 *bestNode = 0;
+    Node_82A48D88 *node;
+    Block_82A48D88 **slot;
+    Block_82A48D88 *block;
+    Block_82A48D88 *rest;
+    void *memory;
+    unsigned int blockSize;
+
+    node = heap->free.head;
+    while (node != 0) {
+        slot = node ? &node->block : 0;
+        blockSize = (*slot)->size;
+        if (blockSize >= size && blockSize < bestSize) {
+            best = *slot;
+            bestSize = blockSize;
+            bestNode = node;
+        }
+        if (node == 0) {
+            break;
+        }
+        node = node->next;
+    }
+    fn_82A47CE0(&heap->free, bestNode);
+    if (fn_82A48578(&heap->used, best) != 0) {
+        if (bestSize != size) {
+            best->size = size;
+            memory = fn_82A3FF60(lbl_83219D50, 8, 0x20970000, 0);
+            rest = memory != 0
+                       ? InitBlock((Block_82A48D88 *)memory, best->size + best->address, bestSize - size)
+                       : 0;
+            if (rest == 0) {
+                return 0;
+            }
+            if (fn_82A48578(&heap->free, rest) == 0) {
+                fn_82A4F4E0(rest);
+                return 0;
+            }
+        }
+        if (bestSize == heap->largestFree) {
+            node = heap->free.head;
+            heap->largestFree = 0;
+            while (node != 0) {
+                block = NextBlock(&node);
+                heap->largestFree = heap->largestFree > block->size ? heap->largestFree : block->size;
+            }
+        }
+        return best->address;
+    }
+    return 0;
+}

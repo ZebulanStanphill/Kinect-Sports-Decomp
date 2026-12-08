@@ -1,40 +1,57 @@
-extern unsigned int *auStack_60;
-extern int fn_825359D8();
-extern int fn_825354B8();
-extern int fn_82535298();
-extern int fn_82535DB8();
-extern int fn_82552B50();
+typedef struct Vec_82552788 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+} Vec_82552788;
 
+typedef struct Sound_82552788 Sound_82552788;
 
-int fn_82552788(int *param_1, int *param_2, unsigned int *param_3, unsigned __int64 param_4, __int64 param_5, unsigned __int64 param_6, unsigned __int64 param_7, unsigned __int64 param_8, unsigned int in_stack_00000054)
+typedef struct SoundVt_82552788 {
+    char pad[0x20];
+    void *(*getVoice)(Sound_82552788 *self); /* 0x20 */
+} SoundVt_82552788;
 
+struct Sound_82552788 {
+    SoundVt_82552788 *vt;
+};
+
+typedef struct Handle_82552788 {
+    Sound_82552788 *sound; /* 0x0 */
+    int owner;             /* 0x4 */
+} Handle_82552788;
+
+extern void fn_82535DB8(void *bank, int kind, void *voice);
+extern void fn_82552B50(Handle_82552788 *handle, unsigned char destroy);
+extern Sound_82552788 *fn_825359D8(unsigned int *source, void *bank, int kind, int owner, Vec_82552788 *a,
+                                   Vec_82552788 *b);
+extern Sound_82552788 *fn_825354B8(unsigned int *source, void *cue, void *variation, int owner,
+                                   Vec_82552788 *a, Vec_82552788 *b);
+extern Sound_82552788 *fn_82535298(unsigned int *source, int owner, Vec_82552788 *a, Vec_82552788 *b);
+
+Sound_82552788 *fn_82552788(int *owner, Handle_82552788 *handle, unsigned int *source, void *bank, int kind,
+                            void *cue, void *variation, Vec_82552788 *a, Vec_82552788 *b)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
+    Sound_82552788 *sound;
+    unsigned int copy;
+    unsigned char destroy = kind != 3;
 
-  unsigned int auStack_60;
-
-  if (((param_4 & 0xffffffff) != 0) && ((int *)*param_2 != (int *)0x0)) {
-    uVar1 = (**(int (***)())(*(int *)*param_2 + 0x20))();
-    fn_82535DB8(param_4,param_5,uVar1);
-  }
-  fn_82552B50(param_2,(param_5 + -3) - (param_5 + -4 + (unsigned __int64)(param_5 + -3 == 0)));
-  auStack_60 = *param_3;
-  if ((param_4 & 0xffffffff) == 0) {
-    if ((param_6 & 0xffffffff) == 0) {
-      iVar2 = fn_825359D8(&auStack_60,*param_1,param_8,in_stack_00000054);
+    if (bank != 0 && handle->sound != 0) {
+        fn_82535DB8(bank, kind, handle->sound->vt->getVoice(handle->sound));
     }
-    else {
-      if ((param_7 & 0xffffffff) == 0) {
-        param_7 = 0;
-      }
-      iVar2 = fn_825354B8(&auStack_60,param_6,param_7,*param_1,param_8,in_stack_00000054);
+    fn_82552B50(handle, destroy);
+    copy = *source;
+    if (bank != 0) {
+        sound = fn_825359D8(&copy, bank, kind, *owner, a, b);
+    } else if (cue != 0) {
+        if (variation == 0) {
+            sound = fn_825354B8(&copy, cue, 0, *owner, a, b);
+        } else {
+            sound = fn_825354B8(&copy, cue, variation, *owner, a, b);
+        }
+    } else {
+        sound = fn_82535298(&copy, *owner, a, b);
     }
-  }
-  else {
-    iVar2 = fn_82535298(&auStack_60,param_4,param_5,*param_1,param_8,in_stack_00000054);
-  }
-  *param_2 = iVar2;
-  param_2[1] = *param_1;
-  return iVar2;
+    handle->sound = sound;
+    handle->owner = *owner;
+    return handle->sound;
 }

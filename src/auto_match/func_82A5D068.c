@@ -1,25 +1,15 @@
-extern unsigned int *auStack_2c;
-extern int fn_82A5CF88();
-extern int fn_82A76808();
-extern unsigned int uStack_30;
+extern int fn_82A5CF88(int a, int b, int c, unsigned int d, int e, int f, unsigned int *out);
+extern int fn_82A76808(int a, int b, int c, int d, unsigned int *out);
 
-
-void fn_82A5D068(unsigned __int64 param_1, unsigned __int64 param_2, unsigned __int64 param_3, unsigned __int64 param_4, unsigned __int64 param_5, unsigned __int64 param_6, unsigned __int64 param_7, unsigned int *param_8, unsigned int in_stack_00000054, unsigned int in_stack_0000005c)
-
+int fn_82A5D068(int p1, int p2, int p3, int p4, int p5, int p6, int p7, unsigned int *p8, int p9, int p10)
 {
-  int iVar1;
-
-
-  unsigned int uStack_30;
-  unsigned int auStack_2c;
-
-  uStack_30 = 0;
-  auStack_2c = 0;
-  iVar1 = fn_82A76808(param_2,param_3,param_5,param_6,&uStack_30);
-  if ((-1 < iVar1) &&
-     (iVar1 = fn_82A5CF88(param_1,in_stack_00000054,param_4,uStack_30,param_7,in_stack_0000005c,
-                            &auStack_2c), -1 < iVar1)) {
-    *param_8 = auStack_2c;
-  }
-  return;
+    unsigned int tmp = 0;
+    unsigned int result = 0;
+    int hr = fn_82A76808(p2, p3, p5, p6, &tmp);
+    if (hr >= 0) {
+        hr = fn_82A5CF88(p1, p9, p4, tmp, p7, p10, &result);
+        if (hr >= 0)
+            *p8 = result;
+    }
+    return hr;
 }

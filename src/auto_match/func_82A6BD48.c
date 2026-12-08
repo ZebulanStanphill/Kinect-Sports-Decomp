@@ -1,48 +1,61 @@
-__int64 fn_82A6BD48(int param_1)
+typedef struct Range_82A6BD48 {
+    char pad0[0x8];
+    unsigned short *values; /* 0x8: values[-1] and values[0] */
+} Range_82A6BD48;
 
+typedef struct Channel_82A6BD48 {
+    char pad0[0x1a8];
+    Range_82A6BD48 *range; /* 0x1a8 */
+    char pad1ac[0x544];
+} Channel_82A6BD48;
+
+typedef struct Decoder_82A6BD48 {
+    char pad0[0x22];
+    unsigned short channelCount; /* 0x22 */
+    char pad24[0x18];
+    int level;                   /* 0x3c */
+    char pad40[0x70];
+    int disabled;                /* 0xb0 */
+    char padB4[0x8c];
+    Channel_82A6BD48 *channels;  /* 0x140 */
+    char pad144[0x78];
+    int shiftDown;               /* 0x1bc */
+    int shiftUp;                 /* 0x1c0 */
+    int pad1c4;
+    int shift;                   /* 0x1c8 */
+} Decoder_82A6BD48;
+
+int fn_82A6BD48(Decoder_82A6BD48 *self)
 {
-  short *psVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  
-  iVar3 = 0;
-  iVar2 = 0;
-  if ((2 < *(int *)(param_1 + 0x3c)) && (*(int *)(param_1 + 0xb0) == 0)) {
-    uVar6 = (unsigned __int64)*(unsigned short *)(param_1 + 0x22);
-    if (*(unsigned short *)(param_1 + 0x22) != 0) {
-      iVar4 = 0;
-      do {
-        psVar1 = *(short **)(*(int *)(iVar4 + *(int *)(param_1 + 0x140) + 0x1a8) + 8);
-        iVar7 = (int)psVar1[-1];
-        iVar5 = (int)*psVar1;
-        if (*(int *)(param_1 + 0x1bc) == 0) {
-          if (*(int *)(param_1 + 0x1c0) != 0) {
-            iVar5 = iVar5 << (*(unsigned int *)(param_1 + 0x1c8) & 0x3f);
-            iVar7 = iVar7 << (*(unsigned int *)(param_1 + 0x1c8) & 0x3f);
-          }
-        }
-        else {
-          iVar5 = iVar5 >> (*(unsigned int *)(param_1 + 0x1c8) & 0x3f);
-          iVar7 = iVar7 >> (*(unsigned int *)(param_1 + 0x1c8) & 0x3f);
-        }
-        if (iVar2 < iVar7) {
-          iVar2 = iVar7;
-        }
-        if (iVar3 < iVar5) {
-          iVar3 = iVar5;
-        }
-        iVar4 = iVar4 + 0x6f0;
-        uVar6 = uVar6 - 1;
-      } while (uVar6 != 0);
-    }
-    uVar8 = iVar2 + iVar3;
-    return (__int64)((int)uVar8 >> 1) + (unsigned __int64)((int)uVar8 < 0 && (uVar8 & 1) != 0);
-  }
-  return 0;
-}
+    int maxHigh = 0;
+    int maxLow = 0;
+    int i;
+    int count;
+    int low;
+    int high;
+    unsigned short *values;
 
+    if (self->level > 2 && self->disabled == 0) {
+        count = self->channelCount;
+        for (i = 0; i < count; i++) {
+            values = self->channels[i].range->values;
+            low = (short)values[-1];
+            high = (short)values[0];
+            if (self->shiftDown != 0) {
+                high >>= self->shift;
+                low >>= self->shift;
+            } else if (self->shiftUp != 0) {
+                high <<= self->shift;
+                low <<= self->shift;
+            }
+            if (low > maxLow) {
+                maxLow = low;
+            }
+            if (high > maxHigh) {
+                maxHigh = high;
+            }
+        }
+        return (maxLow + maxHigh) / 2;
+    }
+    return 0;
+}

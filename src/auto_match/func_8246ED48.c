@@ -1,48 +1,38 @@
-extern int fn_822315A0();
-extern int fn_82356F98();
-extern int fn_82365BD8();
-extern int fn_823F2E20();
-extern int fn_8246E850();
-extern int fn_82471588();
-extern int fn_8265C9E0();
-extern unsigned int iStack_1c;
-extern unsigned int iStack_20;
+typedef struct Ref_8246ED48 { int p; unsigned int rep; } Ref_8246ED48;
+extern void fn_822315A0(unsigned int rep);
+extern void fn_82356F98(Ref_8246ED48 *r);
+extern int fn_82365BD8(Ref_8246ED48 *out, Ref_8246ED48 *src);
+extern void fn_823F2E20(Ref_8246ED48 *a, Ref_8246ED48 *b);
+extern void fn_8246E850(char *self, int obj, const char *name, const char *name2, char *dst, int n);
+extern unsigned int fn_82471588(void *mem, char *owner, char **base, int *a, int *b, char **self);
+extern void *fn_8265C9E0(unsigned int size);
 
-
-/* WARNING: Type propagation algorithm not settling */
-
-void fn_8246ED48(__int64 param_1)
-
+void fn_8246ED48(char *self)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int aiStack_30 [4];
-  struct { int first; int second; } stack_pair_20;
-
-  
-  aiStack_30[0] = (int)param_1;
-  stack_pair_20.first = aiStack_30[0] + 0x400;
-  aiStack_30[1] = 1;
-  aiStack_30[2] = 1;
-  uVar1 = fn_8265C9E0(0x150);
-  if ((uVar1 & 0xffffffff) == 0) {
-    stack_pair_20.second = 0;
-  }
-  else {
-    stack_pair_20.second = fn_82471588(uVar1,param_1 + 0x358,&stack_pair_20.first,aiStack_30 + 2,aiStack_30 + 1,
-                                  aiStack_30);
-  }
-  stack_pair_20.first = stack_pair_20.second + 0x10;
-  uVar2 = fn_82365BD8(aiStack_30 + 2,&stack_pair_20.first);
-  fn_8246E850(param_1,uVar2,0xffffffff821bc490,0xffffffff821bc47c,param_1 + 0x378,3);
-  fn_82356F98(aiStack_30 + 2);
-  fn_823F2E20(&stack_pair_20.first,aiStack_30 + 2);
-  if (aiStack_30[3] != 0) {
-    fn_822315A0();
-  }
-  if (stack_pair_20.second != 0) {
-    fn_822315A0();
-  }
-  return;
+    unsigned int rep;
+    {
+        char *s;
+        int one1;
+        int one2;
+        char *base; void *mem;
+        s = self;
+        one2 = 1;
+        one1 = 1;
+        base = self + 0x400;
+        mem = fn_8265C9E0(0x150);
+        rep = mem ? fn_82471588(mem, self + 0x358, &base, &one2, &one1, &s) : 0;
+    }
+    {
+        Ref_8246ED48 b;
+        Ref_8246ED48 a;
+        b.rep = rep;
+        b.p = rep + 0x10;
+        fn_8246E850(self, fn_82365BD8(&a, &b), "tickerdivide", "secondtickerdivide", self + 0x378, 3);
+        fn_82356F98(&a);
+        fn_823F2E20(&b, &a);
+        if (a.rep != 0)
+            fn_822315A0(a.rep);
+        if (b.rep != 0)
+            fn_822315A0(b.rep);
+    }
 }
-

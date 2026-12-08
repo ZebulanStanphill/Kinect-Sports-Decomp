@@ -1,103 +1,133 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Guid_82E3D9C0 {
+    unsigned int data[4];
+} Guid_82E3D9C0;
 
-extern int fn_82E3ADF0();
-extern int fn_82E3BF28();
+typedef struct Key_82E3D9C0 {
+    Guid_82E3D9C0 id;
+    unsigned short index;
+} Key_82E3D9C0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Chunk_82E3D9C0 Chunk_82E3D9C0;
+typedef struct Entry_82E3D9C0 Entry_82E3D9C0;
+typedef struct Reader_82E3D9C0 Reader_82E3D9C0;
 
-longlong fn_82E3D9C0(void *param_1,int *param_2)
+typedef struct ChunkVtbl_82E3D9C0 {
+    void *unk00[2];
+    unsigned int (*Release)(Chunk_82E3D9C0 *self);
+    void *unk0C[6];
+    int (*GetSize)(Chunk_82E3D9C0 *self, unsigned int *size);
+} ChunkVtbl_82E3D9C0;
 
+struct Chunk_82E3D9C0 {
+    const ChunkVtbl_82E3D9C0 *vtbl;
+};
+
+typedef struct EntryVtbl_82E3D9C0 {
+    void *unk00[6];
+    int (*SetOffset)(Entry_82E3D9C0 *self, unsigned __int64 offset);
+} EntryVtbl_82E3D9C0;
+
+struct Entry_82E3D9C0 {
+    const EntryVtbl_82E3D9C0 *vtbl;
+};
+
+typedef struct ReaderVtbl_82E3D9C0 {
+    void *unk00[3];
+    int (*SetFormat)(Reader_82E3D9C0 *self, Guid_82E3D9C0 *format);
+    void *unk10[8];
+    int (*GetItemCount)(Reader_82E3D9C0 *self, unsigned short *count);
+    int (*GetItem)(Reader_82E3D9C0 *self, unsigned short index, unsigned short *value, void *info);
+    void *unk38;
+    int (*GetChunkCount)(Reader_82E3D9C0 *self, unsigned int *count);
+    int (*GetChunk)(Reader_82E3D9C0 *self, unsigned int index, Chunk_82E3D9C0 **chunk);
+    void *unk44[3];
+    int (*GetChunkOffset)(Reader_82E3D9C0 *self, Chunk_82E3D9C0 *chunk, unsigned __int64 *offset);
+} ReaderVtbl_82E3D9C0;
+
+struct Reader_82E3D9C0 {
+    const ReaderVtbl_82E3D9C0 *vtbl;
+};
+
+typedef struct Owner_82E3D9C0 {
+    char unk000[0x1ac];
+    char entries[4];                /* 0x1AC */
+} Owner_82E3D9C0;
+
+extern Guid_82E3D9C0 lbl_8202E618;
+extern Guid_82E3D9C0 *fn_82E3ADF0(Guid_82E3D9C0 *out, Owner_82E3D9C0 *self, Guid_82E3D9C0 *format);
+extern int fn_82E3BF28(void *entries, Key_82E3D9C0 *key, Entry_82E3D9C0 **entry, void *info);
+
+int fn_82E3D9C0(Owner_82E3D9C0 *self, Reader_82E3D9C0 *reader)
 {
-  longlong lVar1;
-  int iVar2;
-  ushort uVar3;
-  ushort uStack_a0;
-  undefined2 uStack_9e;
-  int *piStack_9c;
-  uint uStack_98;
-  uint uStack_94;
-  int *piStack_90;
-  undefined1 auStack_8c [4];
-  longlong lStack_88;
-  undefined1 auStack_80 [16];
-  dword adStack_70 [4];
-  undefined1 auStack_60 [16];
-  undefined1 auStack_50 [4];
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined2 uStack_40;
-  
-  if (param_2 == (int *)0x0) {
-    lVar1 = -0x7fffbffd;
-  }
-  else {
-    piStack_9c = (int *)0x0;
-    uStack_a0 = 0;
-    lVar1 = (**(code **)(*param_2 + 0x30))(param_2,&uStack_a0);
-    if ((-1 < lVar1) && (1 < uStack_a0)) {
-      uStack_98 = 0;
-      lVar1 = (**(code **)(*param_2 + 0x3c))(param_2,&uStack_98);
-      if ((-1 < lVar1) &&
-         (((ulonglong)uStack_98 != 0 &&
-          (lVar1 = (**(code **)(*param_2 + 0x40))(param_2,(ulonglong)uStack_98 - 1,&piStack_9c),
-          -1 < lVar1)))) {
-        lStack_88 = 0;
-        lVar1 = (**(code **)(*param_2 + 0x50))(param_2,piStack_9c,&lStack_88);
-        if (-1 < lVar1) {
-          uStack_94 = 0;
-          lVar1 = (**(code **)(*piStack_9c + 0x24))(piStack_9c,&uStack_94);
-          if (-1 < lVar1) {
-            lStack_88 = (ulonglong)uStack_94 + lStack_88;
-            adStack_70[0] = 0;
-            adStack_70[1] = 0;
-            adStack_70[2] = 0;
-            adStack_70[3] = 0;
-            lVar1 = (**(code **)(*param_2 + 0xc))(param_2,adStack_70);
-            if ((-1 < lVar1) && (uVar3 = 0, uStack_a0 != 0)) {
-              while( true ) {
-                uStack_9e = 0;
-                lVar1 = (**(code **)(*param_2 + 0x34))(param_2,uVar3,&uStack_9e,auStack_8c);
-                if (lVar1 < 0) break;
-                iVar2 = fn_82E3ADF0(auStack_60,param_1);
-                piStack_90 = (int *)0x0;
-                uStack_4c = *(undefined4 *)(iVar2 + 4);
-                uStack_48 = *(undefined4 *)(iVar2 + 8);
-                uStack_44 = *(undefined4 *)(iVar2 + 0xc);
-                uStack_40 = uStack_9e;
-                iVar2 = fn_82E3BF28((void *)((int)param_1 + 0x1ac),auStack_50,&piStack_90,auStack_80
-                                   );
-                if (((iVar2 != 0) &&
-                    (lVar1 = (**(code **)(*piStack_90 + 0x18))(piStack_90,lStack_88), lVar1 < 0)) ||
-                   (uVar3 = uVar3 + 1, uStack_a0 <= uVar3)) break;
-              }
-            }
-          }
+    int hr;
+    unsigned short count;
+    unsigned short i;
+    unsigned int chunkCount;
+    unsigned int size;
+    unsigned __int64 offset;
+    Chunk_82E3D9C0 *last;
+    Guid_82E3D9C0 format;
+
+    if (reader == 0) {
+        return 0x80004003;
+    }
+    last = 0;
+    count = 0;
+    hr = reader->vtbl->GetItemCount(reader, &count);
+    if (hr < 0 || count <= 1) {
+        goto done;
+    }
+    chunkCount = 0;
+    hr = reader->vtbl->GetChunkCount(reader, &chunkCount);
+    if (hr < 0 || chunkCount == 0) {
+        goto done;
+    }
+    hr = reader->vtbl->GetChunk(reader, chunkCount - 1, &last);
+    if (hr < 0) {
+        goto done;
+    }
+    offset = 0;
+    hr = reader->vtbl->GetChunkOffset(reader, last, &offset);
+    if (hr < 0) {
+        goto done;
+    }
+    size = 0;
+    hr = last->vtbl->GetSize(last, &size);
+    if (hr < 0) {
+        goto done;
+    }
+    offset += size;
+    format = lbl_8202E618;
+    hr = reader->vtbl->SetFormat(reader, &format);
+    if (hr < 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        unsigned short value;
+        char info[4];
+        char entryInfo[16];
+        Guid_82E3D9C0 id;
+        Key_82E3D9C0 key;
+        Entry_82E3D9C0 *entry;
+
+        value = 0;
+        hr = reader->vtbl->GetItem(reader, i, &value, info);
+        if (hr < 0) {
+            break;
         }
-      }
+        key.id = *fn_82E3ADF0(&id, self, &format);
+        key.index = value;
+        entry = 0;
+        if (fn_82E3BF28(self->entries, &key, &entry, entryInfo) != 0) {
+            hr = entry->vtbl->SetOffset(entry, offset);
+            if (hr < 0) {
+                break;
+            }
+        }
     }
-    if (piStack_9c != (int *)0x0) {
-      (**(code **)(*piStack_9c + 8))();
+done:
+    if (last != 0) {
+        last->vtbl->Release(last);
     }
-  }
-  return lVar1;
+    return hr;
 }

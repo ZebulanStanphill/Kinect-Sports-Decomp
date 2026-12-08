@@ -1,42 +1,24 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct C_82435E88 { char pad[0x844]; int handle; } C_82435E88;
+typedef struct B_82435E88 { char pad[0x9c]; C_82435E88 *c; } B_82435E88;
+typedef struct A_82435E88 { char pad[0x174]; B_82435E88 *b; } A_82435E88;
+typedef struct Inner_82435E88 {
+  A_82435E88 *a;
+  char pad4[0xf0 - 4];
+  int result;
+} Inner_82435E88;
+typedef struct Obj_82435E88 {
+  char pad[0x40];
+  Inner_82435E88 *inner;
+} Obj_82435E88;
+extern int fn_8255B1E0(int handle, void **key, int a, int b, int c, int d, int e, float f, int g);
+extern float lbl_821CC160;
 
-extern int fn_8255B1E0();
-
-bool fn_82435E88(int param_1,int *param_2)
-
+unsigned char fn_82435E88(Obj_82435E88 *o, void **key)
 {
-  int *piVar1;
-  int iVar2;
-  bool bVar3;
-  
-  if ((*param_2 == 0) || (**(char **)(**(int **)(param_1 + 0x40) + 0x174) == '\0')) {
-    bVar3 = false;
-  }
-  else {
-    piVar1 = *(int **)(param_1 + 0x40);
-    iVar2 = fn_8255B1E0(0,*(undefined4 *)(*(int *)(*(int *)(*piVar1 + 0x174) + 0x9c) + 0x844),
-                        param_2,1,0,0,0,0);
-    piVar1[0x3c] = iVar2;
-    bVar3 = *(int *)(*(int *)(param_1 + 0x40) + 0xf0) != 0;
-  }
-  return bVar3;
+  Inner_82435E88 *in;
+  if (*key == 0 || *(char *)o->inner->a->b == 0)
+    return 0;
+  in = o->inner;
+  in->result = fn_8255B1E0(in->a->b->c->handle, key, 1, 0, 0, 0, 0, lbl_821CC160, 0);
+  return o->inner->result != 0;
 }

@@ -1,99 +1,111 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_8265CA60();
-extern int fn_82F68CC0();
-extern unsigned int lbl_82191118;
-extern unsigned int lbl_82192604;
-extern unsigned int lbl_82193AF0;
-extern unsigned int lbl_82193E50;
-extern unsigned int lbl_821954C8;
-extern unsigned int lbl_821A7E74;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+#include <string.h>
+
+typedef struct Vec2_8226AE28 {
+    float x;
+    float y;
+} Vec2_8226AE28;
+
+typedef struct Particle_8226AE28 {
+    float value;        /* 0x00 */
+    Vec2_8226AE28 dir;  /* 0x04 */
+    int phase[3];       /* 0x0c */
+} Particle_8226AE28;
+
+typedef struct Params_8226AE28 {
+    float min;                  /* 0x00 */
+    float max;                  /* 0x04 */
+    unsigned char rest[0x68];   /* 0x08 */
+} Params_8226AE28;
+
+typedef struct Field_8226AE28 {
+    void *vtable;                   /* 0x00 */
+    unsigned char done;             /* 0x04 */
+    float time;                     /* 0x08 */
+    float elapsed;                  /* 0x0c */
+    float scale;                    /* 0x10 */
+    float angle;                    /* 0x14 */
+    unsigned int index;             /* 0x18 */
+    float v1c;                      /* 0x1c */
+    float v20;                      /* 0x20 */
+    float v24;                      /* 0x24 */
+    float v28;                      /* 0x28 */
+    Particle_8226AE28 *particles;   /* 0x2c */
+    int rows;                       /* 0x30 */
+    int columns;                    /* 0x34 */
+    Params_8226AE28 params;         /* 0x38 */
+    float limitA;                   /* 0xa8 */
+    float limitB;                   /* 0xac */
+    unsigned char active;           /* 0xb0 */
+} Field_8226AE28;
+
+extern void *fn_8265CA60(unsigned int size);
+extern char lbl_821A7E74[];
 extern unsigned int lbl_83265A28;
 
-
-unsigned int * fn_8226AE28(unsigned int *param_1,int param_2,int param_3,unsigned __int64 param_4)
-
+static __forceinline float Random(void)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  double dVar13;
-  
-  param_1[0xc] = param_3;
-  param_1[0xd] = param_2;
-  uVar6 = ltcg_pool_0_0f;
-  uVar8 = lbl_82193E50;
-  param_1[2] = ltcg_pool_0_0f;
-  param_1[3] = uVar6;
-  dVar13 = (double)lbl_821CA460;
-  param_1[4] = lbl_821CA460;
-  param_1[5] = uVar8;
-  param_1[7] = uVar6;
-  param_1[8] = uVar6;
-  param_1[9] = uVar6;
-  param_1[6] = 0xffffffff;
-  param_1[10] = uVar6;
-  *(unsigned char *)(param_1 + 1) = 0;
-  *param_1 = &lbl_821A7E74;
-  fn_82F68CC0(param_1 + 0xe,param_4,0x70);
-  *(unsigned char *)(param_1 + 0x2c) = 0;
-  uVar12 = (__int64)param_2 * (__int64)param_3;
-  lVar7 = uVar12 * 0x18;
-  if (0xaaaaaaa < (uVar12 & 0xffffffff)) {
-    lVar7 = -1;
-  }
-  uVar8 = fn_8265CA60(lVar7);
-  param_1[0xb] = uVar8;
-  fVar5 = lbl_82193AF0;
-  fVar4 = lbl_82192604;
-  fVar3 = lbl_82191118;
-  iVar9 = 0;
-  if (0 < (int)uVar12) {
-    iVar11 = 0;
-    do {
-      fVar1 = (float)param_1[0xe];
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      iVar9 = iVar9 + 1;
-      *(float *)(param_1[0xb] + iVar11) =
-           ((float)param_1[0xf] - fVar1) *
-           (float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) + fVar1;
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(int *)(param_1[0xb] + iVar11 + 0xc) =
-           (int)((float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) * fVar4);
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(int *)(param_1[0xb] + iVar11 + 0x10) =
-           (int)((float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) * fVar4);
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(int *)(param_1[0xb] + iVar11 + 0x14) =
-           (int)((float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) * fVar4);
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(float *)(param_1[0xb] + iVar11 + 4) =
-           (float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) * fVar3 + fVar5;
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      *(float *)(param_1[0xb] + iVar11 + 8) =
-           (float)((double)(float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - dVar13) * fVar3 + fVar5;
-      iVar10 = param_1[0xb] + iVar11;
-      fVar1 = *(float *)(iVar10 + 4);
-      iVar11 = iVar11 + 0x18;
-      fVar2 = 1.0 / SQRT(fVar1 * fVar1 + *(float *)(iVar10 + 8) * *(float *)(iVar10 + 8));
-      *(float *)(iVar10 + 4) = fVar1 * fVar2;
-      *(float *)(iVar10 + 8) = *(float *)(iVar10 + 8) * fVar2;
-    } while (iVar9 < (int)uVar12);
-  }
-  uVar8 = lbl_821954C8;
-  param_1[0x2a] = lbl_821954C8;
-  param_1[0x2b] = uVar8;
-  return param_1;
+    union {
+        unsigned int bits;
+        float f;
+    } u;
+
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return u.f - 1.0f;
 }
 
+static __forceinline void Normalize(Vec2_8226AE28 *out, const Vec2_8226AE28 *in)
+{
+    float inv = (float)__frsqrte(in->x * in->x + in->y * in->y);
+
+    out->x = in->x * inv;
+    out->y = in->y * inv;
+}
+
+Field_8226AE28 *fn_8226AE28(Field_8226AE28 *self, int columns, int rows, const Params_8226AE28 *params)
+{
+    int count;
+    unsigned int size;
+    int i;
+
+    self->rows = rows;
+    self->columns = columns;
+    self->time = 0.0f;
+    self->elapsed = 0.0f;
+    self->scale = 1.0f;
+    self->angle = 3.1415927f;
+    self->v1c = 0.0f;
+    self->v20 = 0.0f;
+    self->v24 = 0.0f;
+    self->index = 0xffffffff;
+    self->v28 = 0.0f;
+    self->done = 0;
+    self->vtable = lbl_821A7E74;
+    memcpy(&self->params, params, sizeof(Params_8226AE28));
+    self->active = 0;
+    count = columns * rows;
+    size = count * sizeof(Particle_8226AE28);
+    if ((unsigned int)count > 0xaaaaaaa) {
+        size = 0xffffffff;
+    }
+    self->particles = (Particle_8226AE28 *)fn_8265CA60(size);
+    i = 0;
+    if (count > 0) {
+        do {
+            float min = self->params.min;
+            float range = self->params.max - min;
+
+            self->particles[i].value = Random() * range + min;
+            self->particles[i].phase[0] = (int)(Random() * 3.0f);
+            self->particles[i].phase[1] = (int)(Random() * 3.0f);
+            self->particles[i].phase[2] = (int)(Random() * 3.0f);
+            self->particles[i].dir.x = Random() * 0.99f + 0.01f;
+            self->particles[i].dir.y = Random() * 0.99f + 0.01f;
+            Normalize(&self->particles[i].dir, &self->particles[i].dir);
+            i++;
+        } while (i < count);
+    }
+    self->limitA = 1000.0f;
+    self->limitB = 1000.0f;
+    return self;
+}

@@ -1,73 +1,89 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
 typedef unsigned char bool;
 #define true 1
 #define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct E_82968730 { int p0; int f4; int f8; int fc; int f10; char pad14[0x24]; int f38; char pad3c[0xc]; int f48; int f4c; int f50; unsigned int f54; unsigned int f58; int f5c; } E_82968730;
+typedef struct S_82968730 { char pad[8]; unsigned int n; char pad2[8]; E_82968730 **objs; } S_82968730;
 
-
-unsigned __int64 fn_82968730(int param_1)
-
+undefined8 fn_82968730(S_82968730 *p)
 {
-  int iVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int iVar6;
-  
-  bVar2 = false;
-  uVar3 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar4 = 0;
+  E_82968730 *a;
+  E_82968730 *b;
+  unsigned int i;
+  unsigned int lo;
+  unsigned int hi;
+  int sum;
+  int any = 0;
+
+  i = 0;
+  if (p->n > 0) {
     do {
-      iVar6 = *(int *)(iVar4 + *(int *)(param_1 + 0x14));
-      if (*(int *)(iVar6 + 0x38) != -1) {
-        iVar1 = *(int *)(*(int *)(iVar6 + 0x38) * 4 + *(int *)(param_1 + 0x14));
-        *(unsigned int *)(iVar6 + 4) = *(unsigned int *)(iVar1 + 4);
-        *(unsigned int *)(iVar6 + 8) = *(unsigned int *)(iVar1 + 8);
-        *(unsigned int *)(iVar6 + 0xc) = *(unsigned int *)(iVar1 + 0xc);
-        *(unsigned int *)(iVar6 + 0x10) = *(unsigned int *)(iVar1 + 0x10);
-        *(unsigned int *)(iVar6 + 0x48) = *(unsigned int *)(iVar1 + 0x48);
-        *(unsigned int *)(iVar6 + 0x4c) = *(unsigned int *)(iVar1 + 0x4c);
-        *(unsigned int *)(iVar6 + 0x50) = *(unsigned int *)(iVar1 + 0x50);
-        uVar5 = *(unsigned int *)(iVar1 + 0x54);
-        if (uVar5 == 0xffffffff) {
-          *(unsigned int *)(iVar1 + 0x54) = *(unsigned int *)(iVar6 + 0x54);
-          *(unsigned int *)(iVar1 + 0x58) = *(unsigned int *)(iVar6 + 0x58);
-          iVar6 = *(int *)(iVar6 + 0x5c);
+      a = p->objs[i];
+      if (a->f38 != -1) {
+        b = p->objs[a->f38];
+        a->f4 = b->f4;
+        a->f8 = b->f8;
+        a->fc = b->fc;
+        a->f10 = b->f10;
+        a->f48 = b->f48;
+        a->f4c = b->f4c;
+        a->f50 = b->f50;
+        lo = b->f54;
+        if (lo == 0xffffffff) {
+          b->f54 = a->f54;
+          b->f58 = a->f58;
+          sum = a->f5c;
         }
         else {
-          if (*(unsigned int *)(iVar6 + 0x54) <= uVar5) {
-            uVar5 = *(unsigned int *)(iVar6 + 0x54);
+          if (lo >= a->f54) {
+            lo = a->f54;
           }
-          *(unsigned int *)(iVar6 + 0x54) = uVar5;
-          *(unsigned int *)(iVar1 + 0x54) = uVar5;
-          uVar5 = *(unsigned int *)(iVar1 + 0x58);
-          if (*(unsigned int *)(iVar1 + 0x58) <= *(unsigned int *)(iVar6 + 0x58)) {
-            uVar5 = *(unsigned int *)(iVar6 + 0x58);
+          a->f54 = lo;
+          b->f54 = lo;
+          hi = b->f58;
+          if (hi <= a->f58) {
+            hi = a->f58;
           }
-          *(unsigned int *)(iVar6 + 0x58) = uVar5;
-          *(unsigned int *)(iVar1 + 0x58) = uVar5;
-          iVar6 = *(int *)(iVar6 + 0x5c) + *(int *)(iVar1 + 0x5c);
+          a->f58 = hi;
+          b->f58 = hi;
+          sum = a->f5c + b->f5c;
         }
-        *(int *)(iVar1 + 0x5c) = iVar6;
-        bVar2 = true;
+        b->f5c = sum;
+        any = 1;
       }
-      uVar3 = uVar3 + 1;
-      iVar4 = iVar4 + 4;
-    } while (uVar3 < *(unsigned int *)(param_1 + 8));
-    if ((bVar2) && (uVar3 = 0, *(unsigned int *)(param_1 + 8) != 0)) {
-      iVar4 = 0;
+      i++;
+    } while (i < p->n);
+    if (any && (i = 0, p->n != 0)) {
       do {
-        iVar1 = *(int *)(iVar4 + *(int *)(param_1 + 0x14));
-        iVar6 = *(int *)(iVar1 + 0x38);
-        if (iVar6 != -1) {
-          *(unsigned int *)(iVar1 + 0x54) =
-               *(unsigned int *)(*(int *)(iVar6 * 4 + *(int *)(param_1 + 0x14)) + 0x54);
+        a = p->objs[i];
+        if (a->f38 != -1) {
+          a->f54 = p->objs[a->f38]->f54;
         }
-        uVar3 = uVar3 + 1;
-        iVar4 = iVar4 + 4;
-      } while (uVar3 < *(unsigned int *)(param_1 + 8));
+        i++;
+      } while (i < p->n);
     }
   }
   return 0;
 }
-

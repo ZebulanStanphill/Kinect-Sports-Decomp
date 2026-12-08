@@ -1,73 +1,86 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_82642048();
-extern int fn_826427F8();
-extern int fn_82643A48();
-extern void fn_8264D6C0();
-extern int memcpy();
-extern int sync();
+#define __sync() __emit(0x7C0004AC)
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct PassEntry_82642B68 {
+    int offset; /* 0x0: from the start of the shader */
+    int unknown4;
+} PassEntry_82642B68;
 
-void fn_82642B68(void *param_1,longlong param_2,int param_3,undefined8 param_4,undefined8 param_5,
-                int param_6,undefined8 param_7,int param_8)
+typedef struct Pass_82642B68 {
+    char pad0[0x368];
+    unsigned int dataOffset; /* 0x368 */
+    unsigned int dataSize;   /* 0x36c: bytes */
+} Pass_82642B68;
 
+typedef struct Shader_82642B68 {
+    char pad0[0x20];
+    unsigned int dataBase; /* 0x20 */
+} Shader_82642B68;
+
+typedef struct Node_82642B68 {
+    char pad0[0x8];
+    unsigned char kind; /* 0x08: low 3 bits */
+} Node_82642B68;
+
+typedef struct Device_82642B68 {
+    char pad0[0x30];
+    unsigned int *writePointer; /* 0x30 */
+    char pad34[0x2a8a];
+    unsigned char hasState : 1; /* 0x2abe */
+    char pad2abf[0x429];
+    unsigned __int64 current[2]; /* 0x2ee8 */
+    char pad2ef8[0x2a8];
+    unsigned __int64 pending[2]; /* 0x31a0 */
+} Device_82642B68;
+
+extern unsigned int *fn_82643A48(Device_82642B68 *device, unsigned int count);
+extern void fn_8264D6C0(unsigned int start, unsigned int end, int unused);
+extern void fn_826427F8(Node_82642B68 *node, unsigned int *words, void *arg, void *source);
+extern void fn_82642048(Shader_82642B68 *shader, unsigned int *words, void *arg, unsigned __int64 *out,
+                        int passIndex);
+
+static __forceinline unsigned int *WriteHeader(unsigned int *p, unsigned int words)
 {
-  uint uVar1;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  ulonglong uVar6;
-  longlong lVar7;
-  longlong lVar8;
-  
-  iVar2 = (param_8 + 0x70) * 8;
-  uVar1 = *(uint *)(*(int *)(iVar2 + param_3) + param_3 + 0x36c);
-  uVar4 = uVar1 >> 2;
-  iVar5 = fn_82643A48(param_1,uVar4 + 5);
-  if (iVar5 != 0) {
-    *(undefined4 *)(iVar5 + 4) = 0xc0003b00;
-    *(undefined4 *)(iVar5 + 8) = 0x100;
-    *(uint *)(iVar5 + 0xc) = (uVar4 + 1) * 0x10000 & 0x3fff0000 | 0xc0002b00;
-    *(undefined4 *)(iVar5 + 0x10) = 0;
-    *(uint *)(iVar5 + 0x14) = uVar4 & 0x3fff;
-    lVar7 = (longlong)iVar5 + 0x18;
-    uVar6 = (ulonglong)*(uint *)(*(int *)(iVar2 + param_3) + param_3 + 0x368) +
-            (ulonglong)*(uint *)(param_3 + 0x20);
-    lVar8 = (((uVar6 & 0xffffffff) >> 0x14) + 0x200 & 0x1000) + (uVar6 & 0x1fffffff) + -0x40000000;
-    sync(0);
-    memcpy(lVar7,lVar8,uVar1);
-    uVar3 = (uint)lVar8;
-    fn_8264D6C0(uVar3,uVar3 + uVar1);
-    if (((int)param_2 != 0) && ((*(byte *)(param_6 + 8) & 7) != 7)) {
-      fn_826427F8(param_6,lVar7,param_4,param_7);
+    *++p = 0xc0003b00;
+    *++p = 0x100;
+    *++p = 0xc0002b00 | (((words + 1) << 16) & 0x3fff0000);
+    *++p = 0;
+    *++p = words & 0x3fff;
+    return p;
+}
+
+void fn_82642B68(Device_82642B68 *device, int hasState, Shader_82642B68 *shader, void *stateArg,
+                 void *passArg, Node_82642B68 *node, void *source, int passIndex)
+{
+    Pass_82642B68 *pass;
+    unsigned int size;
+    unsigned int words;
+    unsigned int *command;
+    unsigned int *data;
+    unsigned int *header;
+    unsigned int address;
+
+    pass = (Pass_82642B68 *)((char *)shader + ((PassEntry_82642B68 *)shader)[passIndex + 0x70].offset);
+    size = pass->dataSize;
+    words = size >> 2;
+    command = fn_82643A48(device, words + 5);
+    if (command != 0) {
+        header = WriteHeader(command, words);
+        data = header + 1;
+        pass = (Pass_82642B68 *)((char *)shader + ((PassEntry_82642B68 *)shader)[passIndex + 0x70].offset);
+        address = pass->dataOffset + shader->dataBase;
+        address = (((address >> 20) + 0x200) & 0x1000) + (address & 0x1fffffff) + 0xc0000000;
+        __sync();
+        memcpy(data, (void *)address, size);
+        fn_8264D6C0(address, address + size, 0);
+        if (hasState != 0 && (node->kind & 7) != 7) {
+            fn_826427F8(node, data, stateArg, source);
+        }
+        device->hasState = hasState != 0;
+        fn_82642048(shader, data, passArg, device->pending, passIndex);
+        device->writePointer = header + words;
+        device->current[0] = device->pending[0];
+        device->current[1] = device->pending[1];
     }
-    *(byte *)((int)param_1 + 0x2abe) = (param_2 != 0) << 7 | *(byte *)((int)param_1 + 0x2abe) & 0x7f
-    ;
-    fn_82642048(param_3,lVar7,param_5,(int)param_1 + 0x31a0,param_8);
-    *(uint **)((int)param_1 + 0x30) = (uint *)(iVar5 + 0x14) + uVar4;
-    *(undefined8 *)((int)param_1 + 0x2ef0) = *(undefined8 *)((int)param_1 + 0x31a8);
-    *(undefined8 *)((int)param_1 + 0x2ee8) = *(undefined8 *)((int)param_1 + 0x31a0);
-  }
-  return;
 }

@@ -1,82 +1,74 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Item_82A49908 { char pad[0xfc]; unsigned lo; unsigned len; } Item_82A49908;
+typedef struct Node_82A49908 { Item_82A49908 *item; struct Node_82A49908 *next; } Node_82A49908;
+typedef struct Parent_82A49908 { char pad[0x3f74]; Node_82A49908 *head; } Parent_82A49908;
+typedef struct Self_82A49908 {
+  char pad0[0x34];
+  Parent_82A49908 *parent;
+  char pad1[0x1c0 - 0x38];
+  unsigned f1c0;
+  unsigned f1c4;
+  char pad2[0x1d8 - 0x1c8];
+  unsigned f1d8;
+} Self_82A49908;
+extern int fn_82A495D8(Self_82A49908 *s, int arg, unsigned *a, unsigned *b, unsigned *c);
+extern void fn_82A45C40();
+extern void fn_82A48EE8();
 
-extern int fn_82A45C40();
-extern int fn_82A48EE8();
-extern int fn_82A495D8();
+#define SELF(i) ((Self_82A49908 *)((char *)(i) - 0x8c))
 
-void fn_82A49908(unsigned int r3)
+int fn_82A49908(void *iface, int arg)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r4, r5, r6, r7, r9, r10, r11, r29, r30, r31;
+  unsigned a;
+  unsigned b;
+  unsigned c;
+  int hr;
+  unsigned v;
+  Node_82A49908 *node;
+  Node_82A49908 *cur;
+  Item_82A49908 *item;
 
-    r30 = 0;
-    r31 = r3;
-    r7 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r30);
-    r6 = ((unsigned int)stack) + (84);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r5 = ((unsigned int)stack) + (88);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r30);
-    r3 = r3 + (-140);
-    r3 = (unsigned int)fn_82A495D8(r3, r4, r5, r6, r7);
-    r29 = r3;
-    if (((int)(r29) < (int)(0))) goto L_82A499C0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-    if (((r3) == (0))) goto L_82A49954;
-    r3 = (unsigned int)fn_82A45C40(r3);
-L_82A49954:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (312))));
-    if (((r4) == (0))) goto L_82A499A4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-88))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16244))));
-L_82A49968:
-    r11 = r9;
-    if (((r9) == (0))) goto L_82A49980;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    goto L_82A49984;
-L_82A49980:
-    r3 = r30;
-L_82A49984:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (252))));
-    if (((r4) < (r11))) goto L_82A49968;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (256))));
-    r11 = r10 + r11;
-    if (((r4) >= (r11))) goto L_82A49968;
-    r3 = (unsigned int)fn_82A48EE8(r3, r4, r5);
-L_82A499A4:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)(((char *)(r31) + (308))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (312))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (332))) = (unsigned int)(r9);
-    goto L_82A49A20;
-L_82A499C0:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r3) == (0))) goto L_82A499D0;
-    r3 = (unsigned int)fn_82A45C40(r3);
-L_82A499D0:
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r4) == (0))) goto L_82A49A20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-88))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16244))));
-L_82A499E4:
-    r11 = r9;
-    if (((r9) == (0))) goto L_82A499FC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    goto L_82A49A00;
-L_82A499FC:
-    r3 = r30;
-L_82A49A00:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (252))));
-    if (((r4) < (r11))) goto L_82A499E4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (256))));
-    r11 = r10 + r11;
-    if (((r4) >= (r11))) goto L_82A499E4;
-    r3 = (unsigned int)fn_82A48EE8(r3, r4, r5);
-L_82A49A20:
-    r3 = r29;
-    return;
+  c = 0;
+  a = 0;
+  b = 0;
+  hr = fn_82A495D8(SELF(iface), arg, &a, &b, &c);
+  if (hr >= 0) {
+    if (SELF(iface)->f1d8 != 0) {
+      fn_82A45C40(SELF(iface)->f1d8);
+    }
+    v = SELF(iface)->f1c4;
+    if (v != 0) {
+      node = SELF(iface)->parent->head;
+      do {
+        cur = node;
+        if (node != 0) {
+          node = node->next;
+          item = cur->item;
+        } else {
+          item = 0;
+        }
+      } while (v < item->lo || v >= item->len + item->lo);
+      fn_82A48EE8(item, v);
+    }
+    SELF(iface)->f1c0 = a;
+    SELF(iface)->f1c4 = b;
+    SELF(iface)->f1d8 = c;
+  } else {
+    if (c != 0) {
+      fn_82A45C40(c);
+    }
+    if (b != 0) {
+      node = SELF(iface)->parent->head;
+      do {
+        cur = node;
+        if (node != 0) {
+          node = node->next;
+          item = cur->item;
+        } else {
+          item = 0;
+        }
+      } while (b < item->lo || b >= item->len + item->lo);
+      fn_82A48EE8(item, b);
+    }
+  }
+  return hr;
 }

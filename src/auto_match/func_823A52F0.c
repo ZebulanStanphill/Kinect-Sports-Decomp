@@ -1,34 +1,75 @@
-extern int fn_822ABA88();
-extern int fn_8239FF60();
+typedef struct Slot_823A52F0 {
+    char pad[0x1c];
+    int f1c;
+    float f20;
+} Slot_823A52F0;
 
+typedef struct Vec_823A52F0 {
+    Slot_823A52F0 **data;
+    int pad[3];
+    int idx;
+} Vec_823A52F0;
 
-void fn_823A52F0(int param_1)
+typedef struct Dat_823A52F0 {
+    char pad[0x90c];
+    int f90c;
+} Dat_823A52F0;
 
+typedef struct Link_823A52F0 {
+    char pad[0x100];
+    Dat_823A52F0 *f100;
+} Link_823A52F0;
+
+typedef struct Ent_823A52F0 {
+    char pad[0x74];
+    Link_823A52F0 *f74;
+} Ent_823A52F0;
+
+typedef struct Aux_823A52F0 {
+    char pad[0x40];
+    unsigned int f40;
+} Aux_823A52F0;
+
+typedef struct Mid_823A52F0 {
+    char pad0[8];
+    Vec_823A52F0 ***f8;
+    char pad1[0x94];
+    int fa0;
+    char pad2[0x5c];
+    int f100;
+    char pad3[0x1d8];
+    int f2dc;
+} Mid_823A52F0;
+
+typedef struct Obj_823A52F0 {
+    char pad[8];
+    Mid_823A52F0 *f8;
+} Obj_823A52F0;
+
+extern Ent_823A52F0 *fn_822ABA88(Slot_823A52F0 *s, int a);
+extern void fn_8239FF60(int a, int b);
+
+void fn_823A52F0(Obj_823A52F0 *o)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  
-  *(unsigned int *)(*(int *)(param_1 + 8) + 0x100) = 1;
-  iVar3 = *(int *)(*(int *)(param_1 + 8) + 0xa0);
-  if ((iVar3 == 0) || (*(int *)(iVar3 + 0x40) != 1)) {
-    iVar3 = *(int *)(param_1 + 8);
-    iVar2 = 0;
-    piVar4 = *(int **)**(unsigned int **)(iVar3 + 8);
-    iVar1 = fn_822ABA88(*(unsigned int *)(piVar4[4] * 4 + *piVar4),0);
-    if (*(int *)(iVar1 + 0x74) != 0) {
-      iVar2 = *(int *)(*(int *)(*(int *)(iVar1 + 0x74) + 0x100) + 0x90c);
-    }
-    if (iVar2 < (int)*(float *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x20)) {
-      fn_8239FF60(*(unsigned int *)(iVar3 + 0x2dc),0x12);
-      piVar4 = *(int **)**(unsigned int **)(*(int *)(param_1 + 8) + 8);
-      *(unsigned int *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x1c) = 1;
-    }
-    else {
-      fn_8239FF60(*(unsigned int *)(iVar3 + 0x2dc),0x11);
-    }
-  }
-  return;
-}
+    int aux;
 
+    o->f8->f100 = 1;
+    aux = o->f8->fa0;
+    if (aux == 0 || ((Aux_823A52F0 *)aux)->f40 != 1) {
+        Mid_823A52F0 *m = o->f8;
+        int n = 0;
+        Vec_823A52F0 *v = **m->f8;
+        Ent_823A52F0 *e = fn_822ABA88(v->data[v->idx], 0);
+
+        if (e->f74 != 0) {
+            n = e->f74->f100->f90c;
+        }
+        if ((int)v->data[v->idx]->f20 > n) {
+            fn_8239FF60(m->f2dc, 0x12);
+            v = **o->f8->f8;
+            v->data[v->idx]->f1c = 1;
+        } else {
+            fn_8239FF60(m->f2dc, 0x11);
+        }
+    }
+}

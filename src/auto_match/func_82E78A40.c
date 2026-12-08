@@ -1,76 +1,111 @@
-extern int fn_82E65B08();
-extern int fn_82E78228();
-extern unsigned int iStack_48;
-extern unsigned int iStack_50;
-extern unsigned int iStack_54;
-extern unsigned int iStack_5c;
+typedef struct Unknown_82E78A40 Unknown_82E78A40;
 
+typedef struct UnknownVtbl_82E78A40 {
+    void *QueryInterface;
+    void *AddRef;
+    unsigned int (*Release)(Unknown_82E78A40 *self); /* 0x08 */
+    void *slot0c;
+    void *slot10;
+    int (*GetId)(Unknown_82E78A40 *self, unsigned int *id); /* 0x14 */
+    int (*SetId)(Unknown_82E78A40 *self, unsigned int id);  /* 0x18 */
+} UnknownVtbl_82E78A40;
 
-__int64 fn_82E78A40(__int64 param_1,int param_2,int *param_3)
+struct Unknown_82E78A40 {
+    UnknownVtbl_82E78A40 *vt;
+};
 
+typedef struct Target_82E78A40 Target_82E78A40;
+
+typedef struct TargetVtbl_82E78A40 {
+    void *slots[42];
+    int (*Add)(Target_82E78A40 *self, Unknown_82E78A40 *item); /* 0xa8 */
+} TargetVtbl_82E78A40;
+
+struct Target_82E78A40 {
+    TargetVtbl_82E78A40 *vt;
+};
+
+typedef struct Item_82E78A40 {
+    Unknown_82E78A40 *object; /* 0x0 */
+    unsigned int source;      /* 0x4 */
+    unsigned int id;          /* 0x8 */
+} Item_82E78A40;
+
+typedef struct Block_82E78A40 Block_82E78A40;
+
+typedef struct Owner_82E78A40 {
+    char pad0[0x244];
+    Block_82E78A40 *items; /* 0x244 */
+} Owner_82E78A40;
+
+typedef struct Range_82E78A40 {
+    char pad0[0x140];
+    unsigned int first; /* 0x140 */
+    unsigned int count; /* 0x144 */
+} Range_82E78A40;
+
+extern int fn_82E78228(Block_82E78A40 **head, unsigned int index, Item_82E78A40 **out);
+extern int fn_82E65B08(Unknown_82E78A40 *object, unsigned int source, Unknown_82E78A40 **out);
+
+static __forceinline Item_82E78A40 *GetItem(Owner_82E78A40 *self, unsigned int index)
 {
-  int *piVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  int *piStack_60;
-  int iStack_5c;
-  unsigned int *puStack_58;
-  int iStack_54;
-  int iStack_50;
-  unsigned int *puStack_4c;
-  int iStack_48;
-  unsigned int *puStack_44;
-  int aiStack_40 [16];
-  
-  piStack_60 = (int *)0x0;
-  iStack_5c = 0;
-  lVar2 = 0;
-  if ((param_2 == 0) || (param_3 == (int *)0x0)) {
-    lVar2 = -0x7fffbffd;
-  }
-  else {
-    uVar3 = (unsigned __int64)*(unsigned int *)(param_2 + 0x140);
-    if (uVar3 < (uVar3 + *(unsigned int *)(param_2 + 0x144) & 0xffffffff)) {
-      param_1 = param_1 + 0x244;
-      do {
-        fn_82E78228(param_1,uVar3,&puStack_58);
-        lVar2 = (**(int (***)())(*(int *)*puStack_58 + 0x14))((int *)*puStack_58,&iStack_5c);
-        piVar1 = piStack_60;
-        if (lVar2 < 0) break;
-        fn_82E78228(param_1,uVar3,&iStack_54);
-        if ((*(int *)(iStack_54 + 4) == 0) &&
-           (fn_82E78228(param_1,uVar3,&iStack_50), iStack_5c == *(int *)(iStack_50 + 8))) {
-          fn_82E78228(param_1,uVar3,&puStack_4c);
-          piVar1 = (int *)*puStack_4c;
-        }
-        else {
-          fn_82E78228(param_1,uVar3,&iStack_48);
-          fn_82E78228(param_1,uVar3,&puStack_44);
-          lVar2 = fn_82E65B08(*puStack_44,*(unsigned int *)(iStack_48 + 4),&piStack_60);
-          piVar1 = piStack_60;
-          if (lVar2 < 0) break;
-          fn_82E78228(param_1,uVar3,aiStack_40);
-          lVar2 = (**(int (***)())(*piStack_60 + 0x18))(piStack_60,*(unsigned int *)(aiStack_40[0] + 8));
-          piVar1 = piStack_60;
-          if (lVar2 < 0) break;
-        }
-        lVar2 = (**(int (***)())(*param_3 + 0xa8))(param_3,piVar1);
-        piVar1 = piStack_60;
-        if (lVar2 < 0) break;
-        if (piStack_60 != (int *)0x0) {
-          (**(int (***)())(*piStack_60 + 8))();
-          piStack_60 = (int *)0x0;
-        }
-        piVar1 = (int *)0x0;
-        uVar3 = uVar3 + 1;
-      } while ((uVar3 & 0xffffffff) <
-               ((unsigned __int64)*(unsigned int *)(param_2 + 0x140) + (unsigned __int64)*(unsigned int *)(param_2 + 0x144) &
-               0xffffffff));
-      if (piVar1 != (int *)0x0) {
-        (**(int (***)())(*piVar1 + 8))();
-      }
-    }
-  }
-  return lVar2;
+    Item_82E78A40 *item;
+
+    fn_82E78228(&self->items, index, &item);
+    return item;
 }
 
+int fn_82E78A40(Owner_82E78A40 *self, Range_82E78A40 *range, Target_82E78A40 *target)
+{
+    Range_82E78A40 *r = range;
+    Unknown_82E78A40 *copy;
+    unsigned int id;
+    unsigned int i;
+    int hr;
+    Unknown_82E78A40 *item;
+
+    copy = 0;
+    id = 0;
+    hr = 0;
+    if (range == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    if (target == 0) {
+        hr = 0x80004003;
+        goto done;
+    }
+    for (i = r->first; i < r->first + r->count; i++) {
+        item = GetItem(self, i)->object;
+        hr = item->vt->GetId(item, &id);
+        if (hr < 0) {
+            break;
+        }
+        if (GetItem(self, i)->source == 0 && GetItem(self, i)->id == id) {
+            item = GetItem(self, i)->object;
+        } else {
+            hr = fn_82E65B08(GetItem(self, i)->object, GetItem(self, i)->source, &copy);
+            if (hr < 0) {
+                break;
+            }
+            hr = copy->vt->SetId(copy, GetItem(self, i)->id);
+            if (hr < 0) {
+                break;
+            }
+            item = copy;
+        }
+        hr = target->vt->Add(target, item);
+        if (hr < 0) {
+            break;
+        }
+        if (copy != 0) {
+            copy->vt->Release(copy);
+            copy = 0;
+        }
+    }
+    if (copy != 0) {
+        copy->vt->Release(copy);
+    }
+done:
+    return hr;
+}

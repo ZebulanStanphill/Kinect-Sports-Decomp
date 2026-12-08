@@ -1,42 +1,33 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_8260F698 {
+    char pad0[0x10];
+    void *obj;
+    char pad14[0x1c];
+} Entry_8260F698;
 
-extern void fn_8252CAF8();
-extern int fn_82569980();
+typedef struct Owner_8260F698 {
+    char pad0[0xd8];
+    Entry_8260F698 *entries;
+} Owner_8260F698;
 
-void fn_8260F698(int param_1,undefined8 param_2,int param_3)
+typedef struct Msg_8260F698 {
+    char pad0[0x10];
+    unsigned char id;
+    char pad11[3];
+    int a;
+    int b;
+} Msg_8260F698;
 
+extern int fn_82569980(Owner_8260F698 *owner, unsigned char id);
+extern void fn_8252CAF8(void *obj, unsigned char a, unsigned char b);
+
+void fn_8260F698(Owner_8260F698 *param_1, int param_2, Msg_8260F698 *param_3)
 {
-  int iVar1;
-  
-  iVar1 = fn_82569980(param_1,*(undefined1 *)(param_3 + 0x10));
-  if (iVar1 == -1) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = *(int *)(*(int *)(param_1 + 0xd8) + iVar1 * 0x30 + 0x10);
-  }
-  if (iVar1 != 0) {
-    fn_8252CAF8(iVar1,(ulonglong)*(uint *)(param_3 + 0x14) & 0xff,
-                (uchar)*(undefined4 *)(param_3 + 0x18));
-  }
-  return;
+    int idx;
+    void *obj;
+
+    idx = fn_82569980(param_1, param_3->id);
+    obj = (idx != -1) ? param_1->entries[idx].obj : 0;
+    if (obj != 0) {
+        fn_8252CAF8(obj, (unsigned char)param_3->a, (unsigned char)param_3->b);
+    }
 }

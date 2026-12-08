@@ -1,114 +1,157 @@
-typedef unsigned char bool;
-extern int fn_83007F58();
-extern int fn_830195D8();
-extern int fn_8301E178();
-extern int fn_83028018();
-extern unsigned int lbl_82002C5C;
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
 
+typedef struct Sub_83028210 {
+    U32 a;
+    U32 b;
+    U32 c;
+} Sub_83028210;
 
-unsigned __int64 fn_83028210(int param_1,int param_2)
+typedef struct Elem_83028210 {
+    U32 f0;
+    U32 f4;
+    U32 f8;
+    U32 fc;
+    U32 f10;
+    Sub_83028210 sub;
+} Elem_83028210;
 
+typedef struct Vec_83028210 {
+    Elem_83028210 *begin;
+    Elem_83028210 *end;
+    U32 cap;
+} Vec_83028210;
+
+typedef struct Obj_83028210 {
+    U8 pad0[0x10];
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    Sub_83028210 subs[5];
+    U8 b5c;
+    U8 b5d;
+    U8 b5e;
+    U8 b5f;
+    U8 b60;
+    U8 flag : 1;
+    U8 rest : 7;
+    U8 pad62[2];
+    Vec_83028210 vec;
+} Obj_83028210;
+
+union FU_83028210 {
+    U32 u;
+    float f;
+};
+
+extern unsigned char fn_83007F58(Vec_83028210 *v, int n);
+extern int fn_830195D8(Sub_83028210 *s, const U8 *data, U32 len, U8 b);
+extern float fn_8301E178(float x);
+extern void fn_83028018(Obj_83028210 *o, U32 b, U32 c);
+extern float lbl_82002C5C;
+
+int fn_83028210(Obj_83028210 *o, const U8 *data)
 {
-  unsigned char uVar1;
-  unsigned char bVar2;
-  unsigned short uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  char cVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  int iVar13;
-  float *pfVar14;
-  unsigned short *puVar15;
-  bool bVar16;
-  double dVar17;
-  double dVar18;
-  
-  bVar16 = *(char *)(param_2 + 4) != '\0';
-  pfVar14 = (float *)(param_2 + 5);
-  *(unsigned char *)(param_1 + 0x61) = bVar16 << 7 | *(unsigned char *)(param_1 + 0x61) & 0x7f;
-  if (bVar16) {
-    dVar17 = (double)fn_8301E178((double)*pfVar14);
-    dVar18 = (double)lbl_82002C5C;
-    *(float *)(param_1 + 0x10) = (float)(dVar17 * dVar18);
-    dVar17 = (double)fn_8301E178((double)*(float *)(param_2 + 9));
-    *(float *)(param_1 + 0x14) = (float)(dVar17 * dVar18);
-    *(unsigned int *)(param_1 + 0x18) = *(unsigned int *)(param_2 + 0xd);
-    pfVar14 = (float *)(param_2 + 0x15);
-    *(unsigned int *)(param_1 + 0x1c) = *(unsigned int *)(param_2 + 0x11);
-  }
-  uVar9 = 2;
-  uVar12 = 0;
-  *(unsigned char *)(param_1 + 0x5c) = *(unsigned char *)pfVar14;
-  *(unsigned char *)(param_1 + 0x5d) = *(unsigned char *)((int)pfVar14 + 1);
-  *(unsigned char *)(param_1 + 0x5e) = *(unsigned char *)((int)pfVar14 + 2);
-  *(unsigned char *)(param_1 + 0x5f) = *(unsigned char *)((int)pfVar14 + 3);
-  *(unsigned char *)(param_1 + 0x60) = *(unsigned char *)(pfVar14 + 1);
-  bVar2 = *(unsigned char *)((int)pfVar14 + 5);
-  puVar15 = (unsigned short *)((int)pfVar14 + 6);
-  if (bVar2 != 0) {
-    iVar13 = param_1 + 0x20;
-    do {
-      uVar1 = *(unsigned char *)puVar15;
-      uVar3 = *(unsigned short *)((int)puVar15 + 1);
-      puVar15 = (unsigned short *)((int)puVar15 + 3);
-      uVar9 = fn_830195D8(iVar13,puVar15,(unsigned int)uVar3,uVar1);
-      if ((int)uVar9 != 1) break;
-      uVar12 = uVar12 + 1;
-      iVar13 = iVar13 + 0xc;
-      puVar15 = puVar15 + (unsigned int)uVar3 * 6;
-    } while (uVar12 < bVar2);
-  }
-  uVar3 = *puVar15;
-  puVar15 = puVar15 + 1;
-  uVar12 = 0;
-  if (uVar3 != 0) {
-    do {
-      uVar5 = *(unsigned int *)((int)puVar15 + 5);
-      uVar9 = 1;
-      uVar6 = *(unsigned int *)((int)puVar15 + 9);
-      uVar7 = *(unsigned int *)((int)puVar15 + 0xd);
-      uVar1 = *(unsigned char *)((int)puVar15 + 0x11);
-      uVar11 = (unsigned int)puVar15[9];
-      puVar15 = puVar15 + 10;
-      fn_83028018(param_1,uVar6,uVar7);
-      uVar8 = *(int *)(param_1 + 0x68) - *(int *)(param_1 + 100) >> 5;
-      if (((uVar8 < *(unsigned int *)(param_1 + 0x6c)) ||
-          (cVar10 = fn_83007F58((int *)(param_1 + 100),2), cVar10 != '\0')) &&
-         (uVar8 < *(unsigned int *)(param_1 + 0x6c))) {
-        iVar13 = *(int *)(param_1 + 0x68);
-        if (iVar13 != 0) {
-          *(unsigned int *)(iVar13 + 0x14) = 0;
-          *(unsigned int *)(iVar13 + 0x18) = 0;
-          *(unsigned int *)(iVar13 + 0x1c) = 0;
-        }
-        puVar4 = *(unsigned int **)(param_1 + 0x68);
-        *(unsigned int **)(param_1 + 0x68) = puVar4 + 8;
-        if (puVar4 == (unsigned int *)0x0) goto LAB_83028428;
-        puVar4[3] = uVar6;
-        puVar4[4] = uVar7;
-        *puVar4 = 0;
-        puVar4[1] = 0;
-        puVar4[2] = uVar5;
-        if ((puVar15 != (unsigned short *)0x0) && (uVar11 != 0)) {
-          uVar9 = fn_830195D8(puVar4 + 5,puVar15,uVar11,uVar1);
-        }
-      }
-      else {
-LAB_83028428:
-        uVar9 = 2;
-      }
-      if ((int)uVar9 != 1) {
-        return uVar9;
-      }
-      uVar12 = uVar12 + 1;
-      puVar15 = puVar15 + uVar11 * 6;
-    } while (uVar12 < uVar3);
-  }
-  return uVar9;
-}
+    const U8 *p;
+    union FU_83028210 cu;
+    float t;
+    float k;
+    U8 count;
+    U32 count2;
+    U32 i;
+    int r;
 
+    data += 4;
+    o->flag = *data != 0;
+    p = data + 1;
+    if (o->flag) {
+        cu.u = *(const U32 *)p;
+        p += 4;
+        t = fn_8301E178(cu.f);
+        k = lbl_82002C5C;
+        o->f10 = t * k;
+        cu.u = *(const U32 *)p;
+        p += 4;
+        o->f14 = fn_8301E178(cu.f) * k;
+        cu.u = *(const U32 *)p;
+        p += 4;
+        o->f18 = cu.f;
+        cu.u = *(const U32 *)p;
+        p += 4;
+        o->f1c = cu.f;
+    }
+    r = 2;
+    o->b5c = p[0];
+    o->b5d = p[1];
+    o->b5e = p[2];
+    o->b5f = p[3];
+    o->b60 = p[4];
+    p += 5;
+    count = *p;
+    p++;
+    for (i = 0; i < count; i++) {
+        U8 b;
+        U16 len;
+        b = *p;
+        p++;
+        len = *(const U16 *)p;
+        p += 2;
+        r = fn_830195D8(&o->subs[i], p, len, b);
+        if (r != 1)
+            break;
+        p += len * 12;
+    }
+    count2 = *(const U16 *)p;
+    p += 2;
+    for (i = 0; i < count2; i++) {
+        Vec_83028210 *v;
+        Elem_83028210 *e;
+        U32 a, b, c, n, len;
+        U8 d;
+
+        p += 5;
+        a = *(const U32 *)p;
+        p += 4;
+        b = *(const U32 *)p;
+        p += 4;
+        c = *(const U32 *)p;
+        p += 4;
+        d = *p;
+        p += 1;
+        len = *(const U16 *)p;
+        p += 2;
+        r = 1;
+        fn_83028018(o, b, c);
+        v = &o->vec;
+        n = v->end - v->begin;
+        if ((n < v->cap || fn_83007F58(v, 2) != 0) && n < v->cap) {
+            e = v->end;
+            if (e != 0) {
+                e->sub.a = 0;
+                e->sub.b = 0;
+                e->sub.c = 0;
+            }
+            e = v->end;
+            v->end = e + 1;
+            if (e != 0) {
+                e->fc = b;
+                e->f10 = c;
+                e->f0 = 0;
+                e->f4 = 0;
+                e->f8 = a;
+                if (p != 0 && len != 0)
+                    r = fn_830195D8(&e->sub, p, len, d);
+            } else {
+                r = 2;
+            }
+        } else {
+            r = 2;
+        }
+        if (r != 1)
+            break;
+        p += len * 12;
+    }
+    return r;
+}

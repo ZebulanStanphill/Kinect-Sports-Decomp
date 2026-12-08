@@ -1,84 +1,60 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*ByteFn_82C304E0)(unsigned char b);
 
-extern int fn_82A6CF00();
+typedef struct BitReader_82C304E0 {
+    char pad0[0x1c];
+    unsigned char *ptr;     /* 0x1c */
+    unsigned int count;     /* 0x20 */
+    unsigned int buf;       /* 0x24 */
+    unsigned int bits;      /* 0x28 */
+    unsigned int hold;      /* 0x2c */
+    unsigned int rem;       /* 0x30 */
+    char pad34[0x54 - 0x34];
+    ByteFn_82C304E0 readByte; /* 0x54 */
+} BitReader_82C304E0;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+extern int fn_82A6CF00(BitReader_82C304E0 *s, int a, int b);
 
-int fn_82C304E0(int param_1,int *param_2)
-
+int fn_82C304E0(BitReader_82C304E0 *s, int *out)
 {
-  undefined1 uVar1;
-  uint uVar2;
-  uint uVar3;
-  uint uVar4;
-  uint uVar5;
-  int lVar6;
-  int uVar7;
-  
-  uVar7 = 0;
-  if (*(int *)(param_1 + 0x28) == 0) goto LAB_82c30560;
-  do {
-    lVar6 = 0;
-    uVar4 = *(int *)(param_1 + 0x24) << (0x20U - *(int *)(param_1 + 0x28));
-    uVar5 = (ulonglong)uVar4;
-    if ((uVar4 & 0x80000000) != 0) {
-      do {
-        uVar2 = uVar5 << 1;
-        uVar5 = uVar2 & 0xfffffffe;
-        lVar6 = lVar6 + 1;
-      } while ((uVar2 & 0x80000000) != 0);
-    }
-    *param_2 = *param_2 + (int)lVar6;
-    lVar6 = ((ulonglong)*(uint *)(param_1 + 0x28) - lVar6) + -1;
-    *(int *)(param_1 + 0x28) = (int)lVar6;
-    if (-1 < lVar6) {
-      return uVar7;
-    }
-LAB_82c30560:
-    uVar4 = *(uint *)(param_1 + 0x30);
-    *(undefined4 *)(param_1 + 0x28) = 0;
-    if (uVar4 != 0) {
-      uVar3 = 0x20;
-      if (uVar4 < 0x21) {
-        uVar3 = uVar4;
-      }
-      uVar4 = uVar4 - uVar3;
-      *(uint *)(param_1 + 0x28) = uVar3;
-      *(uint *)(param_1 + 0x30) = uVar4;
-      *(uint *)(param_1 + 0x24) =
-           *(uint *)(param_1 + 0x2c) >> uVar4 | *(int *)(param_1 + 0x24) << uVar3;
-      *(uint *)(param_1 + 0x2c) = (1 << uVar4) - 1U & *(uint *)(param_1 + 0x2c);
-    }
-    uVar4 = *(uint *)(param_1 + 0x28);
-    while ((uVar4 < 0x19 && (*(int *)(param_1 + 0x20) != 0))) {
-      *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) << 8;
-      uVar1 = **(undefined1 **)(param_1 + 0x1c);
-      *(undefined1 **)(param_1 + 0x1c) = *(undefined1 **)(param_1 + 0x1c) + 1;
-      uVar3 = (**(code **)(param_1 + 0x54))(uVar1);
-      uVar4 = *(int *)(param_1 + 0x28) + 8;
-      *(uint *)(param_1 + 0x28) = uVar4;
-      *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + -1;
-      *(uint *)(param_1 + 0x24) = uVar3 & 0xff | *(uint *)(param_1 + 0x24);
-    }
-  } while ((*(int *)(param_1 + 0x28) != 0) || (uVar7 = fn_82A6CF00(param_1,2,1), -1 < (int)uVar7));
-  return uVar7;
+    int hr = 0;
+    unsigned int v;
+    unsigned int n;
+    unsigned int rem;
+    unsigned int take;
+    unsigned char b;
+    int c;
+
+    if (!(s->bits > 0))
+        goto refill;
+    do {
+        n = 0;
+        v = s->buf << (32 - s->bits);
+        while ((v & 0x80000000) != 0) {
+            v <<= 1;
+            n++;
+        }
+        *out += n;
+        s->bits = s->bits - n - 1;
+        if ((int)s->bits >= 0)
+            return hr;
+refill:
+        rem = s->rem;
+        s->bits = 0;
+        if (rem != 0) {
+            take = (rem > 32) ? 32 : rem;
+            rem -= take;
+            s->bits = take;
+            s->rem = rem;
+            s->buf = (s->hold >> rem) | (s->buf << take);
+            s->hold = ((1 << rem) - 1) & s->hold;
+        }
+        while (s->bits <= 24 && s->count > 0) {
+            s->buf = s->buf << 8;
+            c = s->readByte(*s->ptr++);
+            s->buf = (c & 0xff) | s->buf;
+            s->bits = s->bits + 8;
+            s->count = s->count - 1;
+        }
+    } while (s->bits >= 1 || (hr = fn_82A6CF00(s, 2, 1)) >= 0);
+    return hr;
 }

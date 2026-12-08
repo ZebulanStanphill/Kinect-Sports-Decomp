@@ -1,90 +1,96 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Header_8304C6E0 {
+    void *data;            /* 0x00 */
+    unsigned int channels; /* 0x04 */
+    int type;              /* 0x08 */
+    unsigned short count;  /* 0x0c */
+    unsigned short flags;  /* 0x0e */
+    unsigned short mode;   /* 0x10 */
+    unsigned short pad12;
+    int position;  /* 0x14 */
+    int loopStart; /* 0x18 */
+    float volume;  /* 0x1c */
+    int loopEnd;   /* 0x20 */
+    int loopCount; /* 0x24 */
+} Header_8304C6E0;
 
-extern int fn_82FEC7F0();
-extern int fn_83037510();
+typedef struct Request_8304C6E0 {
+    Header_8304C6E0 header; /* 0x000 */
+    char pad28[0x340 - 0x28];
+    int status; /* 0x340 */
+} Request_8304C6E0;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Source_8304C6E0 Source_8304C6E0;
 
-void fn_8304C6E0(int param_1,int *param_2)
+typedef struct SourceVtable_8304C6E0 {
+    void *functions[4];
+    void (*Submit)(Source_8304C6E0 *source, Request_8304C6E0 *request); /* 0x10 */
+} SourceVtable_8304C6E0;
 
+struct Source_8304C6E0 {
+    SourceVtable_8304C6E0 *vtable;
+};
+
+typedef struct Voice_8304C6E0 {
+    char pad0[0x10];
+    Source_8304C6E0 *source; /* 0x10 */
+    Header_8304C6E0 last;    /* 0x14 */
+    char pad3C[0x44 - 0x3c];
+    unsigned int format; /* 0x44 */
+} Voice_8304C6E0;
+
+extern int fn_83037510(Request_8304C6E0 *request, unsigned short count, unsigned int channels);
+extern void *fn_82FEC7F0(unsigned int size);
+
+void fn_8304C6E0(Voice_8304C6E0 *self, Request_8304C6E0 *request)
 {
-  ushort uVar1;
-  uint uVar2;
-  int iVar3;
-  int *piVar4;
-  longlong lVar5;
-  
-  if (*(int *)(param_1 + 0x10) == 0) {
-    *param_2 = 0;
-    *(undefined2 *)((int)param_2 + 0xe) = 0;
-    param_2[7] = 0x3f800000;
-    *(undefined2 *)(param_2 + 3) = 0;
-    param_2[2] = 0x2b;
-    *(undefined2 *)(param_2 + 4) = 0;
-    param_2[5] = 0;
-    param_2[6] = -1;
-    param_2[8] = -1;
-    param_2[9] = 1;
-    param_2[0xd0] = 2;
-    return;
-  }
-  uVar1 = *(ushort *)(param_2 + 3);
-  if (uVar1 == 0) {
-    param_2[0xd0] = 0x11;
-    return;
-  }
-  uVar2 = *(uint *)(param_1 + 0x44);
-  if (*(int *)(param_1 + 0x14) == 0) {
-    if ((uVar2 & 1) == 1) {
-      iVar3 = fn_83037510(param_2,uVar1,uVar2 >> 0xe);
-      if (iVar3 == 1) goto LAB_8304c78c;
+    unsigned short count;
+    unsigned int format;
+    unsigned int channels;
+    void *data;
+
+    if (self->source != 0) {
+        count = request->header.count;
+        if (count == 0) {
+            request->status = 0x11;
+            return;
+        }
+        format = self->format;
+        channels = format >> 14;
+        if (self->last.data == 0) {
+            if ((format & 1) == 1) {
+                if (fn_83037510(request, count, channels) == 1) {
+                    goto submit;
+                }
+                request->status = 2;
+                return;
+            }
+            data = fn_82FEC7F0(count * ((format >> 3) & 0x1f));
+            if (data == 0) {
+                request->status = 2;
+                return;
+            }
+        } else {
+            data = self->last.data;
+        }
+        request->header.data = data;
+        request->header.channels = channels;
+        request->header.flags = 0;
+    submit:
+        request->header.type = 0x2b;
+        self->source->vtable->Submit(self->source, request);
+        request->status = request->header.type;
+        self->last = request->header;
+        return;
     }
-    else {
-      iVar3 = fn_82FEC7F0((longlong)(int)(uint)uVar1 * (longlong)(int)(uVar2 >> 3 & 0x1f));
-      if (iVar3 != 0) {
-        *param_2 = iVar3;
-        goto LAB_8304c784;
-      }
-    }
-    param_2[0xd0] = 2;
-  }
-  else {
-    *param_2 = *(int *)(param_1 + 0x14);
-LAB_8304c784:
-    param_2[1] = uVar2 >> 0xe;
-    *(undefined2 *)((int)param_2 + 0xe) = 0;
-LAB_8304c78c:
-    param_2[2] = 0x2b;
-    (**(code **)(**(int **)(param_1 + 0x10) + 0x10))(*(int **)(param_1 + 0x10),param_2);
-    param_2[0xd0] = param_2[2];
-    param_2 = param_2 + -1;
-    piVar4 = (int *)(param_1 + 0x10);
-    lVar5 = 10;
-    do {
-      param_2 = param_2 + 1;
-      piVar4 = piVar4 + 1;
-      *piVar4 = *param_2;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-  }
-  return;
+    request->header.data = 0;
+    request->header.flags = 0;
+    request->header.volume = 1.0f;
+    request->header.count = 0;
+    request->header.type = 0x2b;
+    request->header.mode = 0;
+    request->header.position = 0;
+    request->header.loopStart = -1;
+    request->header.loopEnd = -1;
+    request->header.loopCount = 1;
+    request->status = 2;
 }

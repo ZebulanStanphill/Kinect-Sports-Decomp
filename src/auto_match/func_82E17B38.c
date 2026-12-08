@@ -1,58 +1,59 @@
-extern int fn_82CE5410();
-extern int fn_82E17878();
-extern unsigned int iStack_3c;
-extern unsigned int iStack_40;
-extern unsigned int uStack_38;
+struct Al_82E17B38;
+typedef struct {
+  void *p0;
+  void *p4;
+  void *p8;
+  void *pc;
+  void (*f10)(struct Al_82E17B38 *, void *, unsigned, int);
+} AlVt_82E17B38;
+typedef struct Al_82E17B38 { AlVt_82E17B38 *vt; } Al_82E17B38;
+typedef struct { char pad[0xc]; Al_82E17B38 *al; } Heap_82E17B38;
 
+typedef struct Entry_82E17B38 {
+  void **obj;
+  void *arg;
+} Entry_82E17B38;
+typedef struct { Entry_82E17B38 *data; int size; unsigned cap; } Array_82E17B38;
 
-unsigned __int64 fn_82E17B38(unsigned __int64 param_1,unsigned __int64 param_2,int *param_3)
+struct Visitor_82E17B38;
+typedef struct {
+  void *p0;
+  int (*visit)(struct Visitor_82E17B38 *, void *, void *, Array_82E17B38 *);
+} VisitorVt_82E17B38;
+typedef struct Visitor_82E17B38 { VisitorVt_82E17B38 *vt; } Visitor_82E17B38;
 
+extern Heap_82E17B38 *fn_82CE5410(void);
+extern int fn_82E17878(void *a, void *b, Array_82E17B38 *out);
+
+static __forceinline void *Get_82E17B38(void **p) { return *p; }
+
+static __forceinline void Free_82E17B38(Array_82E17B38 *v)
 {
-  int *piVar1;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  int iVar5;
-  struct { int first; int second; } stack_pair_40;
-
-  unsigned int uStack_38;
-  
-  stack_pair_40.first = 0;
-  stack_pair_40.second = 0;
-  uStack_38 = 0x80000000;
-  iVar3 = fn_82E17878(param_1,param_2,&stack_pair_40.first);
-  if ((iVar3 == 0) &&
-     (iVar3 = (**(int (***)())(*param_3 + 4))(param_3,param_1,param_2,&stack_pair_40.first), iVar3 == 0)) {
-    iVar3 = 0;
-    if (0 < stack_pair_40.second) {
-      iVar5 = 0;
-      do {
-        piVar1 = *(int **)(iVar5 + stack_pair_40.first);
-        if ((*piVar1 != 0) &&
-           (iVar4 = fn_82E17B38(*piVar1,((unsigned int *)(iVar5 + stack_pair_40.first))[1],param_3),
-           iVar4 == 1)) goto LAB_82e17c3c;
-        iVar3 = iVar3 + 1;
-        iVar5 = iVar5 + 8;
-      } while (iVar3 < stack_pair_40.second);
-    }
-    iVar3 = fn_82CE5410();
-    stack_pair_40.second = 0;
-    if ((uStack_38 & 0x80000000) == 0) {
-      (**(int (***)())(**(int **)(iVar3 + 0xc) + 0x10))
-                (*(int **)(iVar3 + 0xc),stack_pair_40.first,uStack_38 & 0x3fffffff,8);
-    }
-    uVar2 = 0;
+  Al_82E17B38 *al = fn_82CE5410()->al;
+  v->size = 0;
+  if (((int)v->cap & (int)0x80000000) == 0) {
+    al->vt->f10(al, v->data, v->cap & 0x3fffffff, 8);
   }
-  else {
-LAB_82e17c3c:
-    iVar3 = fn_82CE5410();
-    stack_pair_40.second = 0;
-    if ((uStack_38 & 0x80000000) == 0) {
-      (**(int (***)())(**(int **)(iVar3 + 0xc) + 0x10))
-                (*(int **)(iVar3 + 0xc),stack_pair_40.first,uStack_38 & 0x3fffffff,8);
-    }
-    uVar2 = 1;
-  }
-  return uVar2;
 }
 
+int fn_82E17B38(void *a, void *b, Visitor_82E17B38 *visitor)
+{
+  Array_82E17B38 arr;
+  int i;
+
+  arr.data = 0;
+  arr.size = 0;
+  arr.cap = 0x80000000;
+  if (fn_82E17878(a, b, &arr) == 0 && visitor->vt->visit(visitor, a, b, &arr) == 0) {
+    for (i = 0; i < arr.size; i++) {
+      if (*arr.data[i].obj != 0 && fn_82E17B38(Get_82E17B38(arr.data[i].obj), arr.data[i].arg, visitor) == 1) {
+        goto found;
+      }
+    }
+    Free_82E17B38(&arr);
+    return 0;
+  }
+found:
+  Free_82E17B38(&arr);
+  return 1;
+}

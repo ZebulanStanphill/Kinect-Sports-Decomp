@@ -1,83 +1,131 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern int lbl_821B80B4[];
+extern const char *lbl_821BA6C0[];
+extern float lbl_821CA45C[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
 
-extern int fn_822BEA00();
-extern void fn_824556F0();
-extern int fn_82508078();
-extern int fn_82535298();
-extern void fn_82536288();
-extern int fn_8254EDB0();
-extern unsigned int lbl_821B80B4;
-extern unsigned int lbl_821BA6C0;
+typedef struct Target_8240C6D8 {
+    int pad0;
+    void *active;
+    char pad8[0x1c4];
+    int f1CC;
+    float f1D0;
+    int f1D4;
+    float f1D8;
+    float f1DC;
+    float f1E0;
+} Target_8240C6D8;
 
-void fn_8240C6D8(int *param_1)
+typedef struct Ball_8240C6D8 {
+    char pad0[8];
+    char f8[0x24];
+    int f2C;
+    char pad30[0x24];
+    int f54;
+    float f58;
+    float f5C;
+    char pad60[8];
+    float f68;
+    float f6C;
+    char pad70[0xc];
+    Target_8240C6D8 *f7C;
+} Ball_8240C6D8;
 
+typedef struct Res_8240C6D8 {
+    char pad0[4];
+    int f4;
+    char pad8[4];
+    int *fC;
+} Res_8240C6D8;
+
+typedef struct Iface_8240C6D8 Iface_8240C6D8;
+typedef struct IfaceVtbl_8240C6D8 {
+    void *f0;
+    void *(*start)(Iface_8240C6D8 *self);
+    void *(*stop)(Iface_8240C6D8 *self);
+} IfaceVtbl_8240C6D8;
+struct Iface_8240C6D8 {
+    IfaceVtbl_8240C6D8 *vtbl;
+};
+
+typedef struct Obj_8240C6D8 Obj_8240C6D8;
+typedef struct ObjVtbl_8240C6D8 {
+    void *f0;
+    void *f4;
+    Iface_8240C6D8 *(*iface)(Obj_8240C6D8 *self);
+} ObjVtbl_8240C6D8;
+
+typedef struct Ctx_8240C6D8 {
+    char pad0[0xf4];
+    char *fF4;
+} Ctx_8240C6D8;
+
+struct Obj_8240C6D8 {
+    ObjVtbl_8240C6D8 *vtbl;
+    char pad4[0x20];
+    void **sound;
+    char pad28[4];
+    Ball_8240C6D8 *ball;
+    Res_8240C6D8 *res;
+    Ctx_8240C6D8 *ctx;
+    char pad38[8];
+    int mode;
+    char pad44[0x9c];
+    int count;
+    int target;
+};
+
+extern void fn_82508078(void *sound, const char *name, int a);
+extern int fn_82535298(int *h, int a, void *b, void *c);
+extern void fn_82536288(int *h);
+extern void fn_824556F0(Ball_8240C6D8 *b, void *p);
+extern void fn_8254EDB0(Target_8240C6D8 *t, int a, float x, float y);
+extern void fn_822BEA00(void *p);
+
+static __forceinline void setTarget_8240C6D8(Target_8240C6D8 *t, int w, float x, float z, float y)
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  ulonglong uVar7;
-  undefined4 auStack_20 [2];
-  
-  *(undefined4 *)(*(int *)(param_1[0xd] + 0xf4) + 0x510) = 0;
-  if ((param_1[0x10] == 0) || (param_1[0x10] == 1)) {
-    uVar7 = (((ulonglong)(uint)param_1[0x38] - 1 & 0xffffffff) >> 0x1f) - 1 &
-            (ulonglong)(uint)param_1[0x38] - 1;
-    if ((int)uVar7 >= 2) {
-      uVar7 = 2;
+    if (t->active != 0) {
+        t->f1D4 = 1;
+        t->f1D0 = x;
+        t->f1D8 = z;
+        t->f1DC = y;
+        t->f1CC = w;
+        t->f1E0 = lbl_821CA45C[1];
     }
-    fn_82508078(*(void **)param_1[9],
-                (int)(&lbl_821BA6C0)[*(int *)(&lbl_821B80B4 + (int)((uVar7 & 0xffffffff) << 2))],0);
-    if ((param_1[0x38] != param_1[0x39]) && (param_1[0x10] == 0)) {
-      auStack_20[0] = *(undefined4 *)(param_1[0xc] + 4);
-      auStack_20[0] =
-           fn_82535298(auStack_20,**(undefined4 **)(param_1[0xc] + 0xc),0xffffffff83296bc0,
-                       0xffffffff83296bd0);
-      fn_82536288(auStack_20);
+}
+
+void fn_8240C6D8(Obj_8240C6D8 *o)
+{
+    *(int *)(o->ctx->fF4 + 0x510) = 0;
+    if (0 == o->mode || 1 == o->mode) {
+        Ball_8240C6D8 *b;
+        int n = o->count - 1;
+
+        if (n < 0) {
+            n = 0;
+        }
+        if (n >= 2) {
+            n = 2;
+        }
+        fn_82508078(*o->sound, lbl_821BA6C0[lbl_821B80B4[n]], 0);
+        if (o->count != o->target && o->mode == 0) {
+            Res_8240C6D8 *r = o->res;
+            int *pc = r->fC;
+            int h = r->f4;
+            h = fn_82535298(&h, *pc, lbl_83296BC0, lbl_83296BD0);
+            fn_82536288(&h);
+        }
+        b = o->ball;
+        fn_824556F0(b, b->f8);
+        fn_8254EDB0(b->f7C, b->f2C, b->f68, b->f6C);
+        setTarget_8240C6D8(b->f7C, b->f54, b->f58, b->f5C, b->f6C);
     }
-    iVar3 = param_1[0xb];
-    fn_824556F0(iVar3,(void *)(iVar3 + 8));
-    fn_8254EDB0((double)*(float *)(iVar3 + 0x68),(double)*(float *)(iVar3 + 0x6c),
-                *(undefined4 *)(iVar3 + 0x7c),*(undefined4 *)(iVar3 + 0x2c));
-    iVar4 = *(int *)(iVar3 + 0x7c);
-    uVar1 = *(undefined4 *)(iVar3 + 0x5c);
-    uVar5 = *(undefined4 *)(iVar3 + 0x54);
-    uVar2 = *(undefined4 *)(iVar3 + 0x58);
-    if (*(int *)(iVar4 + 4) != 0) {
-      *(float *)(iVar4 + 0x1dc) = *(float *)(iVar3 + 0x6c);
-      *(undefined4 *)(iVar4 + 0x1d0) = uVar2;
-      *(undefined4 *)(iVar4 + 0x1d8) = uVar1;
-      *(undefined4 *)(iVar4 + 0x1cc) = uVar5;
-      *(undefined4 *)(iVar4 + 0x1d4) = 1;
-      *(undefined4 *)(iVar4 + 0x1e0) = 0x3f800000;
+    {
+        Iface_8240C6D8 *i = o->vtbl->iface(o);
+        fn_822BEA00(i->vtbl->start(i));
     }
-  }
-  piVar6 = (int *)(**(code **)(*param_1 + 8))(param_1);
-  (**(code **)(*piVar6 + 4))();
-  fn_822BEA00();
-  piVar6 = (int *)(**(code **)(*param_1 + 8))(param_1);
-  (**(code **)(*piVar6 + 8))();
-  fn_822BEA00();
-  return;
+    {
+        Iface_8240C6D8 *i = o->vtbl->iface(o);
+        fn_822BEA00(i->vtbl->stop(i));
+    }
 }

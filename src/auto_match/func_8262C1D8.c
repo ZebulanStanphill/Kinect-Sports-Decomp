@@ -1,92 +1,75 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_122();
-extern int fn_82528FA8();
-extern int fn_82529D38();
-extern float fn_8255DA40();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83297140[];
+typedef struct Matrix_8262C1D8 {
+    __vector4 r[4];
+} Matrix_8262C1D8;
 
-double fn_8262C1D8(unsigned int r3)
+typedef struct Target_8262C1D8 {
+    char pad0[0x18];
+} Target_8262C1D8;
+
+typedef struct Self_8262C1D8 {
+    char pad0[0x4c];
+    void *effects;              // 0x4c
+    char pad50[0xa0];
+    Matrix_8262C1D8 transform;  // 0xf0
+    char pad130[0x120];
+    __vector4 points[3];        // 0x250
+    char pad280[0x8a0];
+    void *emitter;              // 0xb20
+    char padB24[0xc4];
+    unsigned int burstCount;    // 0xbe8
+    unsigned char muted;        // 0xbec
+    char padBED[0x3];
+    void *source;               // 0xbf0
+} Self_8262C1D8;
+
+extern const __vector4 lbl_83297140[5];
+
+extern void fn_82529D38(Self_8262C1D8 *self, Target_8262C1D8 *target);
+extern float fn_8255DA40(Self_8262C1D8 *self);
+extern void fn_82528FA8(void *effects, void **source, __vector4 *position, Target_8262C1D8 *target,
+                        float scale, void *emitter);
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_8262C1D8 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v10, v11, v12, v13, v67, v77, v122, v123, v124, v125, v126, v127;
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    __vector4 result;
 
-    r12 = ((unsigned int)stack) + (-32);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3056))));
-    r31 = r3;
-    r30 = r3 + (3056);
-    if (((r11) == (0))) goto L_8262C308;
-    r10 = 16;
-    f13 = (double)(*(const float *)(((char *)(r3) + (628))));
-    r11 = r3 + (592);
-    v126 = v67;
-    r9 = ((unsigned int)stack) + (112);
-    v127 = v77;
-    r8 = (unsigned int)&lbl_8218E8E8;
-    r7 = r3 + (240);
-    r6 = 48;
-    r5 = 32;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    *(__vector4 *)(r9) = v0;
-    r4 = ((unsigned int)stack) + (88);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f12 = (double)(*(const float *)((stack + (116))));
-    f0 = (double)(float)(f13 * f0 + f12);
-    v125 = *(const __vector4 *)(r7);
-    v124 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    v123 = *(const __vector4 *)(((const char *)(r7) + (32)));
-    v122 = *(const __vector4 *)(((const char *)(r7) + (16)));
-    *(float *)((stack + (116))) = (float)(f0);
-    r3 = (unsigned int)fn_82529D38(r4, r5);
-    r3 = r31;
-    f1 = fn_8255DA40(r3);
-    r10 = ((unsigned int)stack) + (112);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3048))));
-    r9 = 5;
-    r8 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (80))) = (float)(f1);
-    r9 = (r11 / r9);
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (3052))));
-    r6 = (unsigned int)&lbl_83297140;
-    v0 = *(const __vector4 *)(r10);
-    r10 = (unsigned int)((int)r9 * (5));
-    v12 = __vspltw(v0, 0x2);
-    v10 = __lvlx((const void *)(r8), (int)(0));
-    v11 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x0);
-    v13 = __vspltw(v10, 0x0);
-    v12 = __vmaddfp(v12, v123, v124);
-    r10 = r11 - r10;
-    r9 = (unsigned int)&lbl_83297140;
-    r10 = (r10 << 4);
-    r8 = ((unsigned int)stack) + (112);
-    r11 = r11 + (1);
-    v11 = __vmaddfp(v11, v122, v12);
-    v12 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    *(unsigned int *)(((char *)(r31) + (3048))) = (unsigned int)(r11);
-    v0 = __vmaddfp(v0, v125, v11);
-    v11 = v126;
-    v0 = __vmaddfp(v12, v13, v11);
-    *(__vector4 *)(r8) = v0;
-    if (((r7) != (0))) goto L_8262C308;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2848))));
-    r6 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    r11 = (unsigned int)&lbl_821CA45C;
-    r5 = ((unsigned int)stack) + (112);
-    r4 = r30;
-    f1 = (double)(*(const float *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)fn_82528FA8(r3, r4, r5);
-L_8262C308:
-    r12 = ((unsigned int)stack) + (-32);
-    r3 = (unsigned int)__restvmx_122(r3, r4, r5);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    result = __vmaddfp(z, m.r[2], m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
+}
+
+void fn_8262C1D8(Self_8262C1D8 *self)
+{
+    float spread;
+    Target_8262C1D8 target;
+    __vector4 position;
+    __vector4 mask, fill;
+    Matrix_8262C1D8 transform;
+    unsigned int burst;
+    __vector4 offset;
+
+    if (self->source == 0) {
+        return;
+    }
+    mask = __VMXGetReg(67);
+    fill = __VMXGetReg(77);
+    position = self->points[1];
+    position.vector4_f32[1] = self->points[2].vector4_f32[1] * 0.5f + position.vector4_f32[1];
+    transform = self->transform;
+    fn_82529D38(self, &target);
+    spread = fn_8255DA40(self);
+    burst = self->burstCount;
+    offset = lbl_83297140[burst % 5];
+    self->burstCount = burst + 1;
+    position = __vsel(Transform3(position, transform), fill, mask);
+    position = __vmaddfp(offset, __vspltw(__lvlx(&spread, 0), 0), position);
+    if (self->muted == 0) {
+        fn_82528FA8(self->effects, &self->source, &position, &target, 1.0f, self->emitter);
+    }
 }

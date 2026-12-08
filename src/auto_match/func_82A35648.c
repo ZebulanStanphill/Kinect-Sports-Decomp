@@ -1,134 +1,165 @@
-extern unsigned int __imp__ExThreadObjectType;
-extern unsigned int *__imp__KeDebugMonitorData;
-extern unsigned int *auStack_7c;
-extern int fn_82A1BBE8();
-extern int fn_82A1BC40();
-extern int fn_82A343B0();
-extern int fn_82A344D8();
-extern int fn_82A35450();
-extern int fn_82A371C0();
-extern int fn_82A37560();
-extern int fn_82A37600();
-extern int fn_82A37608();
-extern int fn_82A37A90();
-extern int fn_82A37F58();
-extern int fn_82A37F68();
-extern int fn_82F68CC0();
-extern int iRam8321959c;
-extern unsigned int uStack_80;
+typedef struct Sub_82A35648 {
+    int f0;
+    int f4;
+    int f8;
+} Sub_82A35648;
 
+typedef struct Cfg_82A35648 {
+    int f0;
+    Sub_82A35648 *f4;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    int f20;
+} Cfg_82A35648;
 
-unsigned __int64 fn_82A35648(int param_1,unsigned __int64 param_2,__int64 param_3)
+typedef struct Obj_82A35648 {
+    char pad0[0x4c];
+    int f4c;
+    char a50[0x3c];
+    char a8c[0x38];
+    char ac4[0x48];
+    char a10c[0x5c];
+    int f168;
+    int f16c;
+    int f170;
+    int f174;
+    void *f178;
+    Cfg_82A35648 cfg;
+    Sub_82A35648 sub;
+    int f1ac;
+    int f1b0;
+} Obj_82A35648;
 
+typedef struct DbgMon_82A35648 {
+    char pad0[0x18];
+    unsigned int (*fn18)(int, int);
+} DbgMon_82A35648;
+
+extern DbgMon_82A35648 **__imp_KeDebugMonitorData;
+extern void *__imp_ExThreadObjectType;
+extern int lbl_8321959C;
+
+void *memcpy(void *dst, const void *src, unsigned int n);
+extern int fn_82A37F58(void *a, int n);
+extern int fn_82A37600(void *a, int n);
+extern int fn_82A371C0(void *a, int n);
+extern int fn_82A1BBE8(int a, Sub_82A35648 *s, unsigned int f);
+extern void fn_82A37F68(void *a, Obj_82A35648 *p, int n, int base, int size);
+extern int fn_82A37A90(void *a, Obj_82A35648 *p, int base, int size, int n);
+extern int fn_82A37608(void *a, int n, int base, int size);
+extern int fn_82A37560(void *a, Obj_82A35648 *p, int base, int size, int n);
+extern int fn_82A1BC40(int a, Sub_82A35648 *s, unsigned int f, int base, int h);
+extern void fn_82A35450(Obj_82A35648 *p);
+extern void fn_82A343B0(Obj_82A35648 *p);
+extern void fn_82A344D8(Obj_82A35648 *p);
+extern void fn_82A33CC8(void);
+extern void fn_82A35640(void);
+extern int ExCreateThread(void **handle, int stack, unsigned int *tid, void *startup,
+                          void *start, void *param, unsigned int flags);
+extern int ObReferenceObjectByHandle(void *handle, void *type, void **obj);
+extern int KeSetBasePriorityThread(void *thread, int pri);
+extern void ObDereferenceObject(void *obj);
+extern int NtResumeThread(void *handle, unsigned int *count);
+
+int fn_82A35648(Obj_82A35648 *p, Cfg_82A35648 *cfg, int base)
 {
-  unsigned int uVar1;
-  int iVar6;
-  __int64 lVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int *piVar10;
-  unsigned int *puVar11;
-  unsigned int uStack_80;
-  unsigned char auStack_7c [124];
-  
-  piVar10 = (int *)(param_1 + 0x17c);
-  if ((param_2 & 0xffffffff) == 0) {
-    *(unsigned int *)(param_1 + 0x17c) = 0;
-    *(unsigned int *)(param_1 + 0x180) = 0;
-    *(unsigned int *)(param_1 + 0x188) = 4;
-    *(unsigned int *)(param_1 + 0x184) = 0;
-    *(unsigned int *)(param_1 + 0x18c) = 0;
-    *(unsigned int *)(param_1 + 400) = 0x20000;
-    *(unsigned int *)(param_1 + 0x198) = 0x40;
-    *(unsigned int *)(param_1 + 0x194) = 0x10;
-    *(unsigned int *)(param_1 + 0x19c) = 0x40000;
-  }
-  else {
-    fn_82F68CC0(piVar10,param_2,0x24);
-  }
-  if (*piVar10 == 0) {
-    *piVar10 = 1;
-  }
-  *(int *)(param_1 + 0x1ac) = (int)param_3;
-  if (*__imp__KeDebugMonitorData == 0) {
-    iVar6 = 0;
-  }
-  else {
-    iVar6 = (**(int (***)())(*__imp__KeDebugMonitorData + 0x18))(0x7e,0);
-  }
-  if ((iVar6 == 1) || (iRam8321959c != 0)) {
-    *(unsigned int *)(param_1 + 0x4c) = 1;
-  }
-  iVar6 = param_1 + 0x1a0;
-  if (*(int *)(param_1 + 0x180) == 0) {
-    *(unsigned int *)(param_1 + 0x1a0) = 0;
-    *(unsigned int *)(param_1 + 0x1a4) = 0;
-    *(unsigned int *)(param_1 + 0x1a8) = 0;
-    *(unsigned int *)(param_1 + 0x1a4) = 0x80000;
-  }
-  else {
-    fn_82F68CC0(iVar6,*(int *)(param_1 + 0x180),0xc);
-  }
-  *(int *)(param_1 + 0x180) = iVar6;
-  lVar2 = fn_82A37F58(param_1 + 0x50,*(unsigned int *)(param_1 + 0x198));
-  uVar1 = *(unsigned int *)(param_1 + 0x19c);
-  lVar3 = fn_82A37600(param_1 + 0xc4,*(unsigned int *)(param_1 + 0x194));
-  lVar4 = fn_82A371C0(param_1 + 0x10c,*(unsigned int *)(param_1 + 400));
-  uVar5 = fn_82A1BBE8(1,iVar6,0xffffffff80000000);
-  fn_82A37F68(param_1 + 0x50,param_1,*(unsigned int *)(param_1 + 0x198),param_3,lVar2);
-  iVar7 = fn_82A37A90(param_1 + 0x8c,param_1,lVar2 + param_3,(unsigned __int64)uVar1,
-                            *(unsigned int *)(param_1 + 400));
-  if (-1 < iVar7) {
-    lVar2 = (unsigned __int64)uVar1 + lVar2 + param_3;
-    iVar7 = fn_82A37608(param_1 + 0xc4,*(unsigned int *)(param_1 + 0x194),lVar2,lVar3);
-    if (-1 < iVar7) {
-      lVar3 = lVar3 + lVar2;
-      iVar7 = fn_82A37560(param_1 + 0x10c,param_1,lVar3,lVar4,*(unsigned int *)(param_1 + 400));
-      if (-1 < iVar7) {
-        lVar4 = lVar4 + lVar3;
-        uVar8 = fn_82A1BC40(1,iVar6,0xffffffff80000000,lVar4,uVar5);
-        *(unsigned int *)(param_1 + 0x168) = uVar8;
-        *(int *)(param_1 + 0x16c) = (int)lVar4;
-        *(int *)(param_1 + 0x170) = (int)uVar5;
-        puVar11 = (unsigned int *)(param_1 + 0x178);
-        *(unsigned int *)(param_1 + 0x174) = *(unsigned int *)(param_1 + 0x1a4);
-        iVar6 = ExCreateThread(puVar11,0,auStack_7c,0xffffffff82a33cc8,0xffffffff82a35640,param_1,
-                               (1 << (*(unsigned int *)(param_1 + 0x188) & 0x3f)) << 0x18 | 1);
-        if (-1 < iVar6) {
-          iVar6 = ObReferenceObjectByHandle(*puVar11,__imp__ExThreadObjectType,&uStack_80);
-          if (iVar6 < 0) {
-            uVar5 = 0;
-          }
-          else {
-            uVar1 = *(unsigned int *)(param_1 + 0x18c);
-            uVar9 = (unsigned __int64)uVar1;
-            if (uVar1 == 0xf) {
-              uVar9 = 0x10;
-            }
-            else if (uVar1 == 0xfffffff1) {
-              uVar9 = 0xfffffffffffffff0;
-            }
-            KeSetBasePriorityThread(uStack_80,uVar9);
-            ObDereferenceObject(uStack_80);
-            uVar5 = NtResumeThread(*puVar11,0);
-            if (-1 < (int)uVar5) {
-              *(unsigned int *)(param_1 + 0x1b0) = 1;
-              fn_82A343B0(param_1);
-              fn_82A344D8(param_1);
-              return 1;
-            }
-          }
-          fn_82A35450(param_1);
-          return uVar5;
-        }
-      }
-    }
-  }
-  fn_82A35450(param_1);
-  return 0;
-}
+    unsigned int r;
+    int s50, s19c, sc4, s10c, h, pos;
+    int hr, pri;
+    void *obj;
+    unsigned int tid;
 
+    if (cfg == 0) {
+        p->cfg.f0 = 0;
+        p->cfg.f4 = 0;
+        p->cfg.fc = 4;
+        p->cfg.f8 = 0;
+        p->cfg.f10 = 0;
+        p->cfg.f14 = 0x20000;
+        p->cfg.f1c = 0x40;
+        p->cfg.f18 = 0x10;
+        p->cfg.f20 = 0x40000;
+    } else {
+        memcpy(&p->cfg, cfg, sizeof(Cfg_82A35648));
+    }
+    if (p->cfg.f0 == 0) {
+        p->cfg.f0 = 1;
+    }
+    p->f1ac = base;
+    if (*__imp_KeDebugMonitorData == 0) {
+        r = 0;
+    } else {
+        r = (*__imp_KeDebugMonitorData)->fn18(0x7e, 0);
+    }
+    if (r == 1 || lbl_8321959C != 0) {
+        p->f4c = 1;
+    }
+    if (p->cfg.f4 != 0) {
+        memcpy(&p->sub, p->cfg.f4, sizeof(Sub_82A35648));
+    } else {
+        p->sub.f0 = 0;
+        p->sub.f4 = 0;
+        p->sub.f8 = 0;
+        p->sub.f4 = 0x80000;
+    }
+    p->cfg.f4 = &p->sub;
+
+    s50 = fn_82A37F58(p->a50, p->cfg.f1c);
+    s19c = p->cfg.f20;
+    sc4 = fn_82A37600(p->ac4, p->cfg.f18);
+    s10c = fn_82A371C0(p->a10c, p->cfg.f14);
+    h = fn_82A1BBE8(1, &p->sub, 0x80000000);
+    fn_82A37F68(p->a50, p, p->cfg.f1c, base, s50);
+    pos = s50 + base;
+    if (fn_82A37A90(p->a8c, p, pos, s19c, p->cfg.f14) < 0) {
+        fn_82A35450(p);
+        return 0;
+    }
+    pos = s19c + pos;
+    if (fn_82A37608(p->ac4, p->cfg.f18, pos, sc4) < 0) {
+        fn_82A35450(p);
+        return 0;
+    }
+    pos = sc4 + pos;
+    if (fn_82A37560(p->a10c, p, pos, s10c, p->cfg.f14) < 0) {
+        fn_82A35450(p);
+        return 0;
+    }
+    pos = s10c + pos;
+    p->f168 = fn_82A1BC40(1, &p->sub, 0x80000000, pos, h);
+    p->f16c = pos;
+    p->f170 = h;
+    p->f174 = p->sub.f4;
+    if (ExCreateThread(&p->f178, 0, &tid, (void *)fn_82A33CC8, (void *)fn_82A35640, p,
+                       ((1 << p->cfg.fc) << 24) | 1) < 0) {
+        fn_82A35450(p);
+        return 0;
+    }
+    if (ObReferenceObjectByHandle(p->f178, __imp_ExThreadObjectType, &obj) < 0) {
+        hr = 0;
+        goto cleanup;
+    }
+    pri = p->cfg.f10;
+    if (pri == 15) {
+        pri = 16;
+    } else if (pri == -15) {
+        pri = -16;
+    }
+    KeSetBasePriorityThread(obj, pri);
+    ObDereferenceObject(obj);
+    hr = NtResumeThread(p->f178, 0);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    p->f1b0 = 1;
+    fn_82A343B0(p);
+    fn_82A344D8(p);
+    return 1;
+cleanup:
+    fn_82A35450(p);
+    return hr;
+}

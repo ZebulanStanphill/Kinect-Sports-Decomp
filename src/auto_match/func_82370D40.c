@@ -1,97 +1,123 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SharedPtr_82370D40 {
+    void *ptr;
+    void *rep;
+} SharedPtr_82370D40;
 
-extern void fn_822315A0();
-extern int fn_822AEA70();
-extern int fn_822CEE40();
-extern int fn_822CFA98();
-extern unsigned int * fn_82365BD8();
-extern void fn_82373840();
-extern int fn_82373AC0();
-extern int fn_82379AB8();
-extern unsigned int lbl_821B37CC;
-extern unsigned int lbl_821B37E4;
-extern unsigned int lbl_821B37FC;
-extern unsigned int lbl_821B3814;
+typedef struct Functor_82370D40 {
+    const void *impl;
+    int pad[3];
+    struct Functor_82370D40 *self;
+} Functor_82370D40;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Ent_82370D40 Ent_82370D40;
+typedef struct Target_82370D40 Target_82370D40;
+typedef struct TargetVtbl_82370D40 {
+    void *slots[8];
+    void (*Apply)(Target_82370D40 *self, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent_82370D40 *b, int index,
+                  float x, float y, int extra);
+} TargetVtbl_82370D40;
+struct Target_82370D40 {
+    TargetVtbl_82370D40 *vt;
+};
 
-void fn_82370D40(undefined8 param_1,void *param_2,int *param_3,int param_4,int param_5,int param_6,undefined8 param_7,float param_8)
+typedef struct Ctx_82370D40 {
+    int pad[2];
+    void *queue;
+} Ctx_82370D40;
 
+struct Ent_82370D40 {
+    char pad0[0x24];
+    int active;
+    char pad28[4];
+    int team;
+    char pad30[0x220];
+    int index250;
+    char pad254[0x60];
+    int flag2B4;
+    char pad2B8[0x94];
+    int value34C;
+};
+
+typedef struct Slot_82370D40 {
+    char pad[0x24];
+    int value;
+} Slot_82370D40;
+
+typedef struct Entry_82370D40 {
+    Slot_82370D40 low;
+    char pad28[0xa4 - 0x28];
+    Slot_82370D40 high;
+    char padCC[0x148 - 0xcc];
+} Entry_82370D40;
+
+typedef struct Table_82370D40 {
+    char pad[0x1dc];
+    Entry_82370D40 entries[1];
+} Table_82370D40;
+
+extern float lbl_8218E8E8;
+extern char lbl_821B37CC[];
+extern char lbl_821B37E4[];
+extern char lbl_821B37FC[];
+extern char lbl_821B3814[];
+
+extern void fn_82373840(Ctx_82370D40 *ctx);
+extern void fn_822AEA70(void *queue, Functor_82370D40 *f);
+extern Ent_82370D40 *fn_822CEE40(Ent_82370D40 *ent);
+extern int fn_822CFA98(Ent_82370D40 *ent, int kind);
+extern SharedPtr_82370D40 *fn_82373AC0(SharedPtr_82370D40 *out, Ctx_82370D40 *ctx);
+extern SharedPtr_82370D40 *fn_82365BD8(SharedPtr_82370D40 *out, SharedPtr_82370D40 *src);
+extern void fn_822315A0(void *rep);
+extern void fn_82379AB8(void *table, Ent_82370D40 *a, Ent_82370D40 *b, int index, int arg, float x);
+
+void fn_82370D40(Ctx_82370D40 *ctx, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent_82370D40 *b,
+                 int index, int arg, float x, float y, int extra, int notify)
 {
-  undefined4 uVar1;
-  int *piVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  void *pvVar5;
-  int iVar6;
-  int in_stack_0000005c;
-  undefined1 auStack_80 [4];
-  void *pvStack_7c;
-  undefined1 auStack_78 [8];
-  undefined *apuStack_70 [4];
-  undefined **ppuStack_60;
-  
-  iVar3 = param_6 * 0x148 + *param_3;
-  iVar6 = iVar3 + 0x1dc;
-  if (0.5 <= param_8) {
-    iVar6 = iVar3 + 0x280;
-  }
-  uVar1 = *(undefined4 *)(iVar6 + 0x24);
-  fn_82373840(param_2);
-  ppuStack_60 = apuStack_70;
-  apuStack_70[0] = &lbl_821B37CC;
-  fn_822AEA70(*(undefined4 *)((int)param_2 + 8),apuStack_70);
-  if (*(int *)(param_4 + 0x2c) != *(int *)(param_5 + 0x2c)) {
-    *(undefined4 *)(param_5 + 0x34c) = uVar1;
-  }
-  ppuStack_60 = apuStack_70;
-  apuStack_70[0] = &lbl_821B37E4;
-  fn_822AEA70(*(undefined4 *)((int)param_2 + 8),apuStack_70);
-  ppuStack_60 = apuStack_70;
-  apuStack_70[0] = &lbl_821B37FC;
-  fn_822AEA70(*(undefined4 *)((int)param_2 + 8),apuStack_70);
-  iVar3 = fn_822CEE40(param_5);
-  if (((*(int *)(param_4 + 0x2c) != *(int *)(param_5 + 0x2c)) && (iVar3 != 0)) &&
-     ((*(int *)(param_5 + 0x24) != 0 || (iVar6 = fn_822CFA98(), iVar6 == 0)))) {
-    *(undefined4 *)(param_5 + 0x2b4) = 1;
-    *(undefined4 *)(iVar3 + 0x2b4) = 1;
-  }
-  if (in_stack_0000005c != 0) {
-    ppuStack_60 = apuStack_70;
-    apuStack_70[0] = &lbl_821B3814;
-    fn_822AEA70(*(undefined4 *)((int)param_2 + 8),apuStack_70);
-  }
-  puVar4 = (undefined4 *)fn_82373AC0(auStack_80,param_2);
-  piVar2 = (int *)*puVar4;
-  iVar3 = *piVar2;
-  pvVar5 = fn_82365BD8(auStack_78,param_3);
-  (**(code **)(iVar3 + 0x20))(param_8,param_1,piVar2,pvVar5,param_4,param_5,param_6);
-  if (pvStack_7c != (void *)0x0) {
-    fn_822315A0(pvStack_7c);
-  }
-  *(int *)(param_4 + 0x250) = param_6;
-  fn_82379AB8(param_8,*param_3,param_4,param_5,param_6,param_7);
-  if ((void *)param_3[1] != (void *)0x0) {
-    fn_822315A0((void *)param_3[1]);
-  }
-  return;
+    Entry_82370D40 *entry = &((Table_82370D40 *)sp->ptr)->entries[index];
+    Slot_82370D40 *slot;
+    int value;
+    Ent_82370D40 *other;
+    Functor_82370D40 f;
+    SharedPtr_82370D40 tmp;
+    SharedPtr_82370D40 copy;
+    Target_82370D40 *target;
+
+    slot = &entry->low;
+    if (x >= lbl_8218E8E8) {
+        slot = &entry->high;
+    }
+    value = slot->value;
+    fn_82373840(ctx);
+    f.self = &f;
+    f.impl = lbl_821B37CC;
+    fn_822AEA70(ctx->queue, &f);
+    if (a->team != b->team) {
+        b->value34C = value;
+    }
+    f.self = &f;
+    f.impl = lbl_821B37E4;
+    fn_822AEA70(ctx->queue, &f);
+    f.self = &f;
+    f.impl = lbl_821B37FC;
+    fn_822AEA70(ctx->queue, &f);
+    other = fn_822CEE40(b);
+    if (a->team != b->team && other != 0 && (b->active != 0 || fn_822CFA98(b, 2) == 0)) {
+        b->flag2B4 = 1;
+        other->flag2B4 = 1;
+    }
+    if (notify != 0) {
+        f.self = &f;
+        f.impl = lbl_821B3814;
+        fn_822AEA70(ctx->queue, &f);
+    }
+    target = (Target_82370D40 *)fn_82373AC0(&tmp, ctx)->ptr;
+    target->vt->Apply(target, fn_82365BD8(&copy, sp), a, b, index, x, y, extra);
+    if (tmp.rep != 0) {
+        fn_822315A0(tmp.rep);
+    }
+    a->index250 = index;
+    fn_82379AB8(sp->ptr, a, b, index, arg, x);
+    if (sp->rep != 0) {
+        fn_822315A0(sp->rep);
+    }
 }

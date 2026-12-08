@@ -1,156 +1,166 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Stats_8244E248 {
+    float distance;
+    char pad4[0x20 - 0x4];
+    int dipping;
+} Stats_8244E248;
 
-extern unsigned int fn_822ABA88();
-extern int fn_8242C410();
-extern int fn_82437130();
-extern int fn_8243D2D8();
-extern void fn_8244FE38();
-extern int fn_82450238();
-extern int fn_82450348();
-extern int fn_82508078();
+typedef struct Status_8244E248 {
+    char pad0[0x1d0];
+    int finished;
+} Status_8244E248;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Runner_8244E248 {
+    char pad0[0x14];
+    Status_8244E248 *status;
+    char pad18[0x1a0 - 0x18];
+    Stats_8244E248 *stats;
+} Runner_8244E248;
 
-void fn_8244E248(void *param_1,float param_2)
+typedef struct Slot_8244E248 {
+    int *handles;
+    int pad4[3];
+    int current;
+} Slot_8244E248;
 
+typedef struct List_8244E248 {
+    Slot_8244E248 **begin;
+} List_8244E248;
+
+typedef struct Events_8244E248 {
+    char pad0[8];
+    char queue[1];
+} Events_8244E248;
+
+typedef struct Player_8244E248 {
+    char pad0[0x8];
+    List_8244E248 *slots;
+    char padc[0xa4 - 0xc];
+    void *actor;
+    char padA8[0x174 - 0xa8];
+    Events_8244E248 *events;
+} Player_8244E248;
+
+typedef struct Result_8244E248 {
+    char pad0[0xd8];
+    float startLimit;
+    float startTime;
+    unsigned char started;
+    char padE1[0xec - 0xe1];
+    float midDistance;
+    unsigned char midDone;
+    char padF1[0xf4 - 0xf1];
+    float endDistance;
+    unsigned char endDone;
+    char padF9[0xfc - 0xf9];
+    unsigned char shown;
+    char padFD[0x104 - 0xfd];
+    float finishDelay;
+    float finishTimer;
+    char pad10C[0x11c - 0x10c];
+    int climax;
+    float climaxDistance;
+} Result_8244E248;
+
+typedef struct Self_8244E248 {
+    char pad0[0x38];
+    float time;
+    char pad3C[4];
+    Player_8244E248 **players;
+    Result_8244E248 *result;
+} Self_8244E248;
+
+extern int fn_8242C410(Player_8244E248 *player);
+extern Runner_8244E248 *fn_822ABA88(int handle, int flags);
+extern const char *fn_82437130(Self_8244E248 *self, const char *name);
+extern void fn_82508078(void *actor, const char *name, int flags);
+extern void fn_8243D2D8(void *queue, const char *name, int a, int b);
+extern Runner_8244E248 *fn_82450348(Self_8244E248 *self, int index);
+extern unsigned int fn_82450238(Self_8244E248 *self, Runner_8244E248 *runner);
+extern void fn_8244FE38(Self_8244E248 *self);
+
+static __forceinline Runner_8244E248 *GetRunner(Player_8244E248 *player, int i)
 {
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  int uVar5;
-  uint uVar6;
-  int lVar7;
-  int lVar8;
-  uint uVar9;
-  void *pvVar10;
-  double dVar11;
-  
-  iVar4 = *(int *)((int)param_1 + 0x44);
-  if (*(char *)(iVar4 + 0xe0) == '\0') {
-    uVar6 = 1;
-    lVar7 = 0;
-    uVar9 = ZEXT48((void *)**(undefined4 **)((int)param_1 + 0x40));
-    iVar2 = fn_8242C410((void *)**(undefined4 **)((int)param_1 + 0x40));
-    pvVar10 = (void *)uVar9;
-    if (0 < iVar2) {
-      lVar8 = 0;
-      do {
-        piVar1 = *(int **)(**(int **)((int)uVar9 + 8) + (int)lVar8);
-        uVar3 = fn_822ABA88(*(void **)(piVar1[4] * 4 + *piVar1),0);
-        pvVar10 = (void *)uVar9;
-        if ((*(int *)(*(int *)(uVar3 + 0x14) + 0x1d0) == 0) &&
-           (**(float **)(uVar3 + 0x1a0) < *(float *)(iVar4 + 0xd8))) {
-          uVar6 = 0;
-          break;
+    Slot_8244E248 *slot = player->slots->begin[i];
+    return fn_822ABA88(slot->handles[slot->current], 0);
+}
+
+static __forceinline void Play(Self_8244E248 *self, const char *name)
+{
+    void *actor = (*self->players)->actor;
+    fn_82508078(actor, fn_82437130(self, name), 0);
+}
+
+void fn_8244E248(Self_8244E248 *self, float dt)
+{
+    Result_8244E248 *result = self->result;
+    Player_8244E248 *player;
+    Runner_8244E248 *runner;
+    const char *name;
+    int i;
+
+    if (!result->started) {
+        unsigned char clean = 1;
+        player = *self->players;
+        for (i = 0; i < fn_8242C410(player); i++) {
+            runner = GetRunner(player, i);
+            if (runner->status->finished == 0 && runner->stats->distance < result->startLimit) {
+                clean = 0;
+                break;
+            }
         }
-        lVar7 = lVar7 + 1;
-        lVar8 = lVar8 + 4;
-        iVar2 = fn_8242C410(pvVar10);
-        pvVar10 = (void *)uVar9;
-      } while ((int)lVar7 < iVar2);
-    }
-    if ((*(float *)(iVar4 + 0xdc) <= *(float *)((int)param_1 + 0x38)) || ((uVar6 & 0xff) == 0)) {
-      if ((*(float *)((int)param_1 + 0x38) < *(float *)(iVar4 + 0xdc)) || ((uVar6 & 0xff) != 0))
-      goto LAB_8244e498;
-      uVar5 = 0xffffffff821b9fdc;
-    }
-    else {
-      uVar5 = 0xffffffff821b9fcc;
-    }
-    pvVar10 = *(void **)((int)pvVar10 + 0xa4);
-    iVar4 = fn_82437130(param_1,uVar5);
-    fn_82508078(pvVar10,iVar4,0);
-    *(undefined1 *)(*(int *)((int)param_1 + 0x44) + 0xe0) = 1;
-  }
-  else if (*(char *)(iVar4 + 0xf0) == '\0') {
-    iVar2 = fn_82450348(param_1,1);
-    if (*(float *)(iVar4 + 0xec) < **(float **)(iVar2 + 0x1a0)) {
-      uVar3 = fn_82450238(param_1,iVar2);
-      if (uVar3 < 4) {
-        pvVar10 = *(void **)(**(int **)((int)param_1 + 0x40) + 0xa4);
-        iVar4 = fn_82437130(param_1,0xffffffff821b9fe8);
-        fn_82508078(pvVar10,iVar4,0);
-      }
-      *(undefined1 *)(*(int *)((int)param_1 + 0x44) + 0xf0) = 1;
-    }
-  }
-  else if (*(char *)(iVar4 + 0xf8) == '\0') {
-    iVar2 = fn_82450348(param_1,1);
-    if (*(float *)(iVar4 + 0xf4) < **(float **)(iVar2 + 0x1a0)) {
-      if ((*(float **)(iVar2 + 0x1a0))[8] == 0.0) {
-        uVar3 = fn_82450238(param_1,iVar2);
-        if (uVar3 < 4) {
-          uVar5 = 0xffffffff821ba000;
+        if (self->time < result->startTime && clean) {
+            name = "start_normal";
+        } else if (self->time >= result->startTime && !clean) {
+            name = "start_bad";
+        } else {
+            goto climax;
         }
-        else {
-          iVar4 = fn_82450238(param_1,iVar2);
-          if (iVar4 == 5) {
-            uVar5 = 0xffffffff821ba00c;
-          }
-          else {
-            uVar5 = 0xffffffff821ba018;
-          }
+        {
+            void *actor = player->actor;
+            fn_82508078(actor, fn_82437130(self, name), 0);
         }
-      }
-      else {
-        uVar5 = 0xffffffff821b9ff4;
-      }
-      pvVar10 = *(void **)(**(int **)((int)param_1 + 0x40) + 0xa4);
-      iVar4 = fn_82437130(param_1,uVar5);
-      fn_82508078(pvVar10,iVar4,0);
-      *(undefined1 *)(*(int *)((int)param_1 + 0x44) + 0xf8) = 1;
-    }
-  }
-LAB_8244e498:
-  uVar6 = (ulonglong)*(uint *)((int)param_1 + 0x44);
-  if (*(int *)(*(uint *)((int)param_1 + 0x44) + 0x11c) == 0) {
-    lVar7 = 0;
-    uVar9 = ZEXT48((void *)**(undefined4 **)((int)param_1 + 0x40));
-    iVar4 = fn_8242C410((void *)**(undefined4 **)((int)param_1 + 0x40));
-    if (0 < iVar4) {
-      dVar11 = (double)*(float *)((int)uVar6 + 0x120);
-      lVar8 = 0;
-      do {
-        piVar1 = *(int **)(**(int **)((int)uVar9 + 8) + (int)lVar8);
-        uVar3 = fn_822ABA88(*(void **)(piVar1[4] * 4 + *piVar1),0);
-        if (dVar11 < (double)**(float **)(uVar3 + 0x1a0)) {
-          *(undefined4 *)((int)uVar6 + 0x11c) = 1;
-          fn_8243D2D8((ulonglong)*(uint *)(**(int **)((int)param_1 + 0x40) + 0x174) + 8,
-                      0xffffffff821ba020,0,0);
-          break;
+        self->result->started = 1;
+    } else if (!result->midDone) {
+        runner = fn_82450348(self, 1);
+        if (runner->stats->distance > result->midDistance) {
+            if (fn_82450238(self, runner) <= 3) {
+                Play(self, "mid_good");
+            }
+            self->result->midDone = 1;
         }
-        lVar7 = lVar7 + 1;
-        lVar8 = lVar8 + 4;
-        iVar4 = fn_8242C410((void *)uVar9);
-      } while ((int)lVar7 < iVar4);
+    } else if (!result->endDone) {
+        runner = fn_82450348(self, 1);
+        if (runner->stats->distance > result->endDistance) {
+            if (runner->stats->dipping != 0) {
+                name = "end_dipping";
+            } else if (fn_82450238(self, runner) <= 3) {
+                name = "end_good";
+            } else if (fn_82450238(self, runner) == 5) {
+                name = "end_bad_5th";
+            } else {
+                name = "end_bad";
+            }
+            Play(self, name);
+            self->result->endDone = 1;
+        }
     }
-  }
-  iVar4 = *(int *)((int)param_1 + 0x44);
-  if (((*(char *)(iVar4 + 0xfc) == '\0') && (0.0 <= *(float *)(iVar4 + 0x108))) &&
-     (*(float *)(iVar4 + 0x108) = (float)((double)*(float *)(iVar4 + 0x108) + param_2),
-     *(float *)(*(int *)((int)param_1 + 0x44) + 0x104) <
-     *(float *)(*(int *)((int)param_1 + 0x44) + 0x108))) {
-    fn_8244FE38(param_1);
-  }
-  return;
+climax:
+    result = self->result;
+    if (result->climax == 0) {
+        player = *self->players;
+        for (i = 0; i < fn_8242C410(player); i++) {
+            runner = GetRunner(player, i);
+            if (runner->stats->distance > result->climaxDistance) {
+                result->climax = 1;
+                fn_8243D2D8((*self->players)->events->queue, "event_race_climax", 0, 0);
+                break;
+            }
+        }
+    }
+    if (!self->result->shown && self->result->finishTimer >= 0.0f) {
+        self->result->finishTimer += dt;
+        if (self->result->finishTimer > self->result->finishDelay) {
+            fn_8244FE38(self);
+        }
+    }
 }

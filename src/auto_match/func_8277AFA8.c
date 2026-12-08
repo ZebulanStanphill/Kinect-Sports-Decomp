@@ -1,151 +1,161 @@
 typedef unsigned char bool;
-#define true 1
-#define false 0
+
+extern float lbl_8201545C;
 extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern unsigned int fStack_70;
-extern unsigned int fStack_80;
-extern unsigned int fStack_8c;
-extern unsigned int fStack_90;
-extern int fn_82779C60();
-extern int fn_82779CD8();
-extern int fn_8277A9E0();
-extern unsigned int lbl_8201545C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
 
+typedef struct { float x, y; } Vec2;
+typedef struct { float x, y, d; } Pt;
 
-void fn_8277AFA8(int param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef struct {
+    int pad0[5];
+    Vec2 **map;          /* +0x14 */
+} PtObj;
 
+typedef struct {
+    PtObj *obj;          /* +0x00 */
+    unsigned count;      /* +0x04 */
+    unsigned start;      /* +0x08 */
+    int pad0c;
+    int pad10;
+    int id;              /* +0x14 */
+} Seg;
+
+typedef struct {
+    unsigned size;       /* +0x00 */
+    int pad4;
+    int pad8;
+    Pt **map;            /* +0x0c */
+    bool flag;           /* +0x10 */
+} PtDeque;
+
+typedef struct {
+    unsigned size;
+    int pad4;
+    int pad8;
+    Seg **map;
+} SegDeque;
+
+typedef struct {
+    char pad[0x18];
+    PtDeque c;           /* +0x18 */
+} Holder_8277AFA8;
+
+typedef struct {
+    char pad[0x18];
+    SegDeque c;          /* +0x18 */
+} Source_8277AFA8;
+
+extern void fn_82779C60(PtDeque *c, Pt *p);
+extern void fn_82779CD8(PtDeque *c, bool b);
+extern void fn_8277A9E0(Holder_8277AFA8 *self, int arg, bool flag);
+
+static __forceinline Pt *PtAt(PtDeque *d, unsigned i)
 {
-  unsigned int uVar1;
-  int iVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  unsigned __int64 uVar6;
-  bool bVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  float *pfVar10;
-  float *pfVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  int *piVar14;
-  unsigned int *puVar15;
-  double dVar16;
-  float fStack_90;
-  float fStack_8c;
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  float fStack_80;
-  struct { unsigned int first; unsigned int second; } stack_pair_78;
-
-  float fStack_70;
-  
-  *(unsigned int *)(param_1 + 0x18) = 0;
-  *(unsigned char *)(param_1 + 0x28) = 0;
-  puVar15 = (unsigned int *)(param_1 + 0x18);
-  uVar12 = 0;
-  if (*(int *)(param_2 + 0x18) != 0) {
-    dVar16 = (double)lbl_821AAD20;
-    do {
-      piVar14 = (int *)(*(int *)((uVar12 >> 4 & 0xffffffc) + *(int *)(param_2 + 0x24)) +
-                       (uVar12 & 0x3f) * 0x18);
-      if (((param_3 < 0) || (piVar14[5] == param_3)) && (piVar14[1] != 0)) {
-        uVar13 = *puVar15;
-        bVar7 = false;
-        if (uVar13 != 0) {
-          uVar6 = *(unsigned __int64 *)
-                   (*(int *)(((unsigned int)piVar14[2] >> 6 & 0x3fffffc) + *(int *)(*piVar14 + 0x14)) +
-                   (piVar14[2] & 0xffU) * 8);
-          pfVar10 = (float *)(*(int *)((uVar13 - 1 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)) +
-                             (uVar13 - 1 & 0x3f) * 0xc);
-          fStack_8c = (float)uVar6;
-          fStack_90 = (float)((unsigned __int64)uVar6 >> 0x20);
-          fStack_90 = fStack_90 - *pfVar10;
-          fStack_8c = fStack_8c - pfVar10[1];
-          if (SQRT(fStack_8c * fStack_8c + fStack_90 * fStack_90) <= lbl_8201545C) {
-            bVar7 = true;
-          }
-        }
-        if (bVar7) {
-          uVar13 = 1;
-          if (1 < (unsigned int)piVar14[1]) {
-            fStack_80 = (float)dVar16;
-            do {
-              fVar5 = lbl_8201545C;
-              uVar1 = *puVar15;
-              puVar9 = (unsigned int *)
-                       (*(int *)((piVar14[2] + uVar13 >> 6 & 0x3fffffc) + *(int *)(*piVar14 + 0x14))
-                       + ((piVar14[2] + uVar13) * 8 & 0x7f8));
-              uStack_88 = *puVar9;
-              uStack_84 = puVar9[1];
-              if (1 < uVar1) {
-                iVar2 = *(int *)((uVar1 - 1 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24));
-                pfVar10 = (float *)(*(int *)((uVar1 - 2 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)
-                                            ) + (uVar1 - 2 & 0x3f) * 0xc);
-                iVar8 = (uVar1 - 1 & 0x3f) * 0xc;
-                fVar3 = *(float *)(iVar2 + iVar8) - *pfVar10;
-                fVar4 = *(float *)(iVar2 + iVar8 + 4) - pfVar10[1];
-                fVar3 = SQRT(fVar4 * fVar4 + fVar3 * fVar3);
-                pfVar10[2] = fVar3;
-                if ((fVar3 <= fVar5) && (*puVar15 != 0)) {
-                  *puVar15 = *puVar15 - 1;
-                }
-              }
-              fn_82779C60(puVar15,&uStack_88);
-              uVar13 = uVar13 + 1;
-            } while (uVar13 < (unsigned int)piVar14[1]);
-          }
-        }
-        else {
-          if (uVar13 != 0) {
-            fn_82779CD8(puVar15,(param_5 & 0xff) == 0);
-            fn_8277A9E0(param_1,param_4,param_5);
-            *puVar15 = 0;
-            *(unsigned char *)(param_1 + 0x28) = 0;
-          }
-          uVar13 = 0;
-          if (piVar14[1] != 0) {
-            fStack_70 = (float)dVar16;
-            do {
-              fVar5 = lbl_8201545C;
-              uVar1 = *puVar15;
-              puVar9 = (unsigned int *)
-                       (*(int *)((piVar14[2] + uVar13 >> 6 & 0x3fffffc) + *(int *)(*piVar14 + 0x14))
-                       + ((piVar14[2] + uVar13) * 8 & 0x7f8));
-              stack_pair_78.first = *puVar9;
-              stack_pair_78.second = puVar9[1];
-              if (1 < uVar1) {
-                pfVar11 = (float *)(*(int *)((uVar1 - 2 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)
-                                            ) + (uVar1 - 2 & 0x3f) * 0xc);
-                pfVar10 = (float *)(*(int *)((uVar1 - 1 >> 4 & 0xffffffc) + *(int *)(param_1 + 0x24)
-                                            ) + (uVar1 - 1 & 0x3f) * 0xc);
-                fVar3 = *pfVar10 - *pfVar11;
-                fVar4 = pfVar10[1] - pfVar11[1];
-                fVar3 = SQRT(fVar4 * fVar4 + fVar3 * fVar3);
-                pfVar11[2] = fVar3;
-                if ((fVar3 <= fVar5) && (*puVar15 != 0)) {
-                  *puVar15 = *puVar15 - 1;
-                }
-              }
-              fn_82779C60(puVar15,&stack_pair_78.first);
-              uVar13 = uVar13 + 1;
-            } while (uVar13 < (unsigned int)piVar14[1]);
-          }
-        }
-      }
-      uVar12 = uVar12 + 1;
-    } while (uVar12 < *(unsigned int *)(param_2 + 0x18));
-  }
-  if (1 < *puVar15) {
-    fn_82779CD8(puVar15,(param_5 & 0xff) == 0);
-    fn_8277A9E0(param_1,param_4,param_5);
-  }
-  return;
+    return &d->map[i >> 6][i & 63];
 }
 
+void fn_8277AFA8(Holder_8277AFA8 *self, Source_8277AFA8 *src, int id, int arg, bool flag)
+{
+    PtDeque *c;
+    unsigned i, j, n, m, k;
+    Seg *seg;
+    bool close;
+    Pt pa, pb;
+
+    self->c.size = 0;
+    self->c.flag = 0;
+    c = &self->c;
+    for (i = 0; i < src->c.size; i++) {
+        seg = &src->c.map[i >> 6][i & 63];
+        if ((id < 0 || seg->id == id) && seg->count != 0) {
+            n = c->size;
+            close = 0;
+            if (n != 0) {
+                Vec2 p = seg->obj->map[seg->start >> 8][seg->start & 0xff];
+                Pt *last = PtAt(&self->c, n - 1);
+                float dx = p.x - last->x;
+                float dy = p.y - last->y;
+                if ((float)sqrt(dx * dx + dy * dy) <= lbl_8201545C) {
+                    close = 1;
+                }
+            }
+            if (close) {
+                j = 1;
+                if (j < seg->count) {
+                    pa.d = 0.0f;
+                    do {
+                        Vec2 *q;
+                        float x, y;
+                        k = seg->start + j;
+                        q = &seg->obj->map[k >> 8][k & 0xff];
+                        m = c->size;
+                        x = q->x;
+                        y = q->y;
+                        pa.x = x;
+                        pa.y = y;
+                        if (m > 1) {
+                            float t = lbl_8201545C;
+                            Pt *a = PtAt(c, m - 1);
+                            Pt *b = PtAt(c, m - 2);
+                            float dx = a->x - b->x;
+                            float dy = a->y - b->y;
+                            float d;
+                            bool far;
+                            d = (float)sqrt(dx * dx + dy * dy);
+                            b->d = d;
+                            far = d > t;
+                            if (!far && c->size != 0) {
+                                c->size--;
+                            }
+                        }
+                        fn_82779C60(c, &pa);
+                        j++;
+                    } while (j < seg->count);
+                }
+            } else {
+                if (n != 0) {
+                    fn_82779CD8(c, flag == 0);
+                    fn_8277A9E0(self, arg, flag);
+                    c->size = 0;
+                    c->flag = 0;
+                }
+                j = 0;
+                if (j < seg->count) {
+                    pb.d = 0.0f;
+                    do {
+                        Vec2 *q;
+                        float x, y;
+                        k = seg->start + j;
+                        q = &seg->obj->map[k >> 8][k & 0xff];
+                        m = c->size;
+                        x = q->x;
+                        y = q->y;
+                        pb.x = x;
+                        pb.y = y;
+                        if (m > 1) {
+                            float t = lbl_8201545C;
+                            Pt *a = PtAt(c, m - 1);
+                            Pt *b = PtAt(c, m - 2);
+                            float dx = a->x - b->x;
+                            float dy = a->y - b->y;
+                            float d;
+                            bool far;
+                            d = (float)sqrt(dx * dx + dy * dy);
+                            b->d = d;
+                            far = d > t;
+                            if (!far && c->size != 0) {
+                                c->size--;
+                            }
+                        }
+                        fn_82779C60(c, &pb);
+                        j++;
+                    } while (j < seg->count);
+                }
+            }
+        }
+    }
+    if (c->size > 1) {
+        fn_82779CD8(c, flag == 0);
+        fn_8277A9E0(self, arg, flag);
+    }
+}

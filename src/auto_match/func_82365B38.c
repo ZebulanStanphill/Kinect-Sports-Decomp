@@ -1,38 +1,39 @@
-extern int fn_8265C9E0();
-extern unsigned int lbl_821AD588;
-extern unsigned int lbl_821C09E4;
-extern unsigned int ltcg_pool_0_0f;
+extern void *fn_8265C9E0();
+extern char lbl_821AD588[];
+extern char lbl_821C09E4[];
+extern float lbl_821CC160;
 
+typedef struct Obj_82365B38 { void *vt; int a; float b; float c; float d; } Obj_82365B38;
+typedef struct Rep_82365B38 { void *vt; int uses; int weak; Obj_82365B38 obj; } Rep_82365B38;
+typedef struct Ptr_82365B38 { Obj_82365B38 *p; Rep_82365B38 *r; } Ptr_82365B38;
 
-unsigned int *
-fn_82365B38(unsigned int *param_1,unsigned int *param_2,unsigned int *param_3,unsigned int *param_4)
-
+Ptr_82365B38 *fn_82365B38(Ptr_82365B38 *out, int *a, float *c, float *d)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  
-  puVar3 = (unsigned int *)fn_8265C9E0(0x20);
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
-  }
-  else {
-    puVar3[1] = 1;
-    *puVar3 = &lbl_821AD588;
-    puVar3[2] = 1;
-    if (puVar3 + 3 != (unsigned int *)0x0) {
-      uVar2 = *param_2;
-      uVar1 = *param_3;
-      puVar3[7] = *param_4;
-      puVar3[6] = uVar1;
-      uVar1 = ltcg_pool_0_0f;
-      puVar3[4] = uVar2;
-      puVar3[5] = uVar1;
-      puVar3[3] = &lbl_821C09E4;
+  Rep_82365B38 *r = (Rep_82365B38 *)fn_8265C9E0(0x20);
+  if (r != 0) {
+    Obj_82365B38 *o;
+    int va;
+    float vc;
+    float vd;
+    r->uses = 1;
+    r->vt = lbl_821AD588;
+    r->weak = 1;
+    o = &r->obj;
+    if (o != 0) {
+      va = *a;
+      vd = *d;
+      vc = *c;
+      o->c = vc;
+      o->d = vd;
+      vc = lbl_821CC160;
+      o->a = va;
+      o->b = vc;
+      o->vt = lbl_821C09E4;
     }
+  } else {
+    r = 0;
   }
-  param_1[1] = puVar3;
-  *param_1 = puVar3 + 3;
-  return param_1;
+  out->r = r;
+  out->p = &r->obj;
+  return out;
 }
-

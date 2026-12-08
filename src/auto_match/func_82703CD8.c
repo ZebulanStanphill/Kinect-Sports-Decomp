@@ -1,82 +1,52 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8267C498();
-extern int fn_826F6FA8();
-extern int fn_826F90D8();
-extern int fn_82700248();
-extern int fn_8271DE58();
-extern int fn_82F68CC0();
-extern int fn_82F6A540();
-extern int fn_82F6A58C();
-
-
-void fn_82703CD8(void)
-
+struct Q_82703CD8 { float x, y, z, w; };
+struct Rf_82703CD8 { int p0; int refs; unsigned a; unsigned b; };
+extern void *memcpy(void *, const void *, unsigned);
+extern void fn_8267C498(unsigned);
+extern struct Rf_82703CD8 *fn_826F6FA8(void *, int);
+extern void fn_826F90D8(void *);
+extern char *fn_82700248(void *, int);
+extern void fn_8271DE58(void);
+void fn_82703CD8(char *o, void *src)
 {
-  int iVar1;
-  int iVar2;
-  bool bVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  
-  iVar4 = fn_82F6A540();
-  dVar9 = (double)*(float *)(iVar4 + 0xa0);
-  iVar5 = *(int *)(iVar4 + 0x80);
-  dVar8 = (double)*(float *)(iVar4 + 0xa4);
-  iVar6 = *(int *)(iVar4 + 0x84);
-  iVar1 = *(int *)(iVar4 + 0x88);
-  iVar2 = *(int *)(iVar4 + 0x8c);
-  *(unsigned int *)(iVar4 + 0xb00) = *(unsigned int *)(iVar4 + 0xb00) | 1;
-  fn_82F68CC0(iVar4 + 0x78);
-  dVar7 = (double)*(float *)(iVar4 + 200);
-  dVar11 = (double)*(float *)(iVar4 + 0xcc);
-  dVar12 = (double)*(float *)(iVar4 + 0xd0);
-  dVar10 = (double)*(float *)(iVar4 + 0xd4);
-  fn_826F90D8(iVar4);
-  if ((((dVar7 != (double)*(float *)(iVar4 + 200)) || (dVar12 != (double)*(float *)(iVar4 + 0xd0)))
-      || (dVar11 != (double)*(float *)(iVar4 + 0xcc))) ||
-     (bVar3 = false, dVar10 != (double)*(float *)(iVar4 + 0xd4))) {
-    bVar3 = true;
-  }
-  if (((bVar3) ||
-      ((*(int *)(iVar4 + 0xc0) == 0 &&
-       ((((iVar1 != *(int *)(iVar4 + 0x88) || (iVar2 != *(int *)(iVar4 + 0x8c))) ||
-         ((iVar5 != *(int *)(iVar4 + 0x80) ||
-          ((iVar6 != *(int *)(iVar4 + 0x84) || (dVar9 != (double)*(float *)(iVar4 + 0xa0))))))) ||
-        (dVar8 != (double)*(float *)(iVar4 + 0xa4))))))) ||
-     ((*(int *)(iVar4 + 0xc0) != 2 &&
-      (((iVar1 != *(int *)(iVar4 + 0x88) || (iVar2 != *(int *)(iVar4 + 0x8c))) ||
-       (dVar8 != (double)*(float *)(iVar4 + 0xa4))))))) {
-    iVar5 = fn_826F6FA8(iVar4,0);
-    if (iVar5 != 0) {
-      iVar5 = fn_82700248(iVar4 + 0xa2c,4);
-      if (iVar5 != 0) {
-        iVar6 = fn_826F6FA8(iVar4,0);
-        *(unsigned int *)(iVar5 + 4) = 4;
-        if (iVar6 != 0) {
-          *(int *)(iVar6 + 4) = *(int *)(iVar6 + 4) + 1;
-        }
-        if (*(int *)(iVar5 + 8) != 0) {
-          fn_8267C498();
-        }
-        *(int *)(iVar5 + 8) = iVar6;
-        if (*(int *)(iVar5 + 0xc) != 0) {
-          fn_8267C498();
-        }
-        *(unsigned int *)(iVar5 + 0xc) = 0;
-        *(int (***)())(iVar5 + 0x2c) = fn_8271DE58;
+  struct Q_82703CD8 *q;
+  float a0, a4, c8, cc, d0, d4;
+  int i80, i84, i88, i8c;
+  unsigned char ch;
+  struct Rf_82703CD8 *v;
+  char *r;
+  a0 = *(float *)(o + 0xa0);
+  i80 = *(int *)(o + 0x80);
+  a4 = *(float *)(o + 0xa4);
+  i84 = *(int *)(o + 0x84);
+  i88 = *(int *)(o + 0x88);
+  i8c = *(int *)(o + 0x8c);
+  *(unsigned *)(o + 0xb00) |= 1;
+  memcpy(o + 0x78, src, 0x34);
+  q = (struct Q_82703CD8 *)(o + 0xc8);
+  c8 = q->x;
+  cc = q->y;
+  d0 = q->z;
+  d4 = q->w;
+  fn_826F90D8(o);
+  if (c8 != q->x || d0 != q->z || cc != q->y || d4 != q->w) ch = 1; else ch = 0;
+  if (ch ||
+      (*(int *)(o + 0xc0) == 0 &&
+       (i88 != *(int *)(o + 0x88) || i8c != *(int *)(o + 0x8c) || i80 != *(int *)(o + 0x80) || i84 != *(int *)(o + 0x84) ||
+        a0 != *(float *)(o + 0xa0) || a4 != *(float *)(o + 0xa4))) ||
+      (*(int *)(o + 0xc0) != 2 &&
+       (i88 != *(int *)(o + 0x88) || i8c != *(int *)(o + 0x8c) || a4 != *(float *)(o + 0xa4)))) {
+    if ((unsigned)fn_826F6FA8(o, 0) != 0) {
+      r = fn_82700248(o + 0xa2c, 4);
+      if (r != 0) {
+        v = fn_826F6FA8(o, 0);
+        *(int *)(r + 4) = 4;
+        if (v != 0) v->refs = v->refs + 1;
+        if (*(unsigned *)(r + 8) != 0) fn_8267C498(*(unsigned *)(r + 8));
+        *(struct Rf_82703CD8 **)(r + 8) = v;
+        if (*(unsigned *)(r + 0xc) != 0) fn_8267C498(*(unsigned *)(r + 0xc));
+        *(int *)(r + 0xc) = 0;
+        *(void **)(r + 0x2c) = fn_8271DE58;
       }
     }
   }
-  fn_82F6A58C();
-  return;
 }
-

@@ -1,65 +1,54 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82F69148();
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_3d;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
+extern void _blkmov(void *, const void *, unsigned int);
+extern unsigned long _byteswap_ulong(unsigned long);
+extern unsigned short _byteswap_ushort(unsigned short);
 
-
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-void fn_82A87148(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned char *param_4)
-
+void fn_82A87148(const unsigned int *source, unsigned int first, unsigned int length, unsigned char *out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned int uStack_44;
-  unsigned char uStack_40;
-  unsigned char uStack_3d;
-  
-  uVar2 = ZEXT48(&stack0x00000000);
-  if ((param_3 & 0xffffffff) == 0) {
-    *param_4 = 0;
-    param_4[1] = 0;
-  }
-  else {
-    uVar1 = (param_2 + param_3) - 1 & 0x1f;
-    uVar8 = (((param_2 & 0x1f) + param_3) - 1 & 0xffffffff) >> 5;
-    fn_82F69148(uVar2 - 0x40,((param_2 & 0xffffffff) >> 3 & 0x1ffffffc) + param_1,(uVar8 + 1) * 4);
-    lVar4 = -(uVar8 + 1);
-    if (-1 < (int)lVar4 + 1) {
-      lVar3 = (uVar8 + 1) * 4 + uVar2 + -0x44;
-      for (lVar4 = lVar4 + 2; lVar4 != 0; lVar4 = lVar4 + -1) {
-        lVar3 = lVar3 + 4;
-        *(unsigned int *)lVar3 = 0;
-      }
-    }
-    if (uVar1 < 0x1f) {
-      iVar7 = (int)(uVar8 + 1);
-      (&uStack_44)[iVar7] = (&uStack_44)[iVar7] & ~(-1 << (int)uVar1 + 1);
-    }
-    lVar4 = uVar2 - 0x40;
-    puVar5 = (unsigned int *)lVar4;
-    iVar7 = (int)(param_2 & 0x1f);
-    if (-1 < (__int64)(uVar8 - 1)) {
-      do {
-        puVar6 = (unsigned int *)lVar4;
-        lVar4 = lVar4 + 4;
-        puVar5 = (unsigned int *)lVar4;
-        *puVar6 = puVar6[1] << (0x20U - iVar7 & 0x3f) | *puVar6 >> iVar7;
-        uVar8 = uVar8 - 1;
-      } while (uVar8 != 0);
-    }
-    *puVar5 = *puVar5 >> iVar7;
-    *param_4 = uStack_40;
-    param_4[1] = uStack_3d;
-  }
-  return;
-}
+    unsigned int words[2];
+    unsigned int shift;
+    unsigned int lastBit;
+    int count;
+    int i;
+    unsigned int *word;
+    unsigned char low;
+    unsigned char high;
 
+    if (length < 1) {
+        out[0] = 0;
+        out[1] = 0;
+        return;
+    }
+    {
+        shift = first & 31;
+        lastBit = (first + length - 1) & 31;
+        count = ((shift + length - 1) >> 5) + 1;
+        word = words;
+        i = count - 1;
+        if (i >= 0) {
+            const unsigned int *firstWord = source + (first >> 5);
+            unsigned int copied = (unsigned int)i + 1;
+            _blkmov(word, firstWord, (unsigned int)(copied << 2));
+            word += copied;
+        }
+        for (i = 1 - count; i >= 0; --i)
+            *word++ = 0;
+        if (lastBit < 31)
+            words[count - 1] &= ~(~0u << (lastBit + 1));
+
+        word = words;
+        for (i = count - 2; i >= 0; --i) {
+            *word = (*word >> shift) | (word[1] << (32 - shift));
+            ++word;
+        }
+        *word >>= shift;
+        words[0] = _byteswap_ulong(words[0]);
+        *(unsigned short *)words = _byteswap_ushort(*(unsigned short *)words);
+        {
+            const unsigned char *bytes = (const unsigned char *)words;
+            high = bytes[1];
+            low = bytes[0];
+            out[0] = low;
+            out[1] = high;
+        }
+    }
+}

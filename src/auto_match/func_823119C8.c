@@ -1,47 +1,40 @@
-int * fn_823119C8(int *param_1,unsigned __int64 param_2)
+typedef struct Ring_823119C8 {
+    char *first;
+    char *last;
+    char *x;
+    char *endcap;
+} Ring_823119C8;
 
+typedef struct Iter_823119C8 {
+    Ring_823119C8 *c;
+    char *cur;
+} Iter_823119C8;
+
+Iter_823119C8 *fn_823119C8(Iter_823119C8 *it, int n)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  
-  iVar4 = (int)param_2;
-  if (iVar4 < 1) {
-    if (-1 < iVar4) {
-      return param_1;
+    if (n > 0) {
+        Ring_823119C8 *c = it->c;
+        char *cur = it->cur;
+        if (n >= c->last - cur >> 2)
+            n -= c->last - c->first >> 2;
+        cur += n * 4;
+        it->cur = cur;
+        if (c->endcap == cur)
+            it->cur = 0;
+    } else if (n < 0) {
+        int m = -n;
+        if (m > 0) {
+            char *cur = it->cur;
+            char *first;
+            if (cur == 0)
+                cur = it->c->endcap;
+            first = it->c->first;
+            if (m > (cur - first >> 2))
+                m -= it->c->last - first >> 2;
+            it->cur = cur - m * 4;
+        } else if (m < 0) {
+            fn_823119C8(it, -m);
+        }
     }
-    uVar3 = -param_2;
-    if ((__int64)uVar3 < 1) {
-      if (-1 < (int)uVar3) {
-        return param_1;
-      }
-      fn_823119C8(param_1,param_2);
-      return param_1;
-    }
-    iVar4 = param_1[1];
-    if (iVar4 == 0) {
-      iVar4 = *(int *)(*param_1 + 0xc);
-    }
-    iVar2 = *(int *)*param_1;
-    if (iVar4 - iVar2 >> 2 < (int)uVar3) {
-      uVar3 = uVar3 - (__int64)(((int *)*param_1)[1] - iVar2 >> 2);
-    }
-    iVar4 = iVar4 - (int)((uVar3 & 0xffffffff) << 2);
-  }
-  else {
-    piVar1 = (int *)*param_1;
-    if (piVar1[1] - param_1[1] >> 2 <= iVar4) {
-      param_2 = param_2 - (__int64)(piVar1[1] - *piVar1 >> 2);
-    }
-    iVar4 = (int)((param_2 & 0xffffffff) << 2) + param_1[1];
-    param_1[1] = iVar4;
-    if (iVar4 != piVar1[3]) {
-      return param_1;
-    }
-    iVar4 = 0;
-  }
-  param_1[1] = iVar4;
-  return param_1;
+    return it;
 }
-

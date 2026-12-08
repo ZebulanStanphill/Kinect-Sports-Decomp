@@ -1,77 +1,100 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ABDD90();
-extern int fn_82AC68F0();
-extern int fn_82B8F170();
-extern int fn_82B8F328();
+typedef struct Item_82B204C8 {
+  char pad0[8];
+  unsigned pad10:10;
+  unsigned y:3;
+  unsigned pad2:2;
+  unsigned x:3;
+  unsigned opc:7;
+  unsigned pad7:7;
+  char padc[0x28 - 0xc];
+  unsigned f28;
+} Item_82B204C8;
+typedef struct Blk_82B204C8 {
+  char pad0[0x24];
+  unsigned f24;
+  char pad28[0x44 - 0x28];
+  unsigned top:4;
+  unsigned pri:28;
+  char pad48[0x4c - 0x48];
+  unsigned h4c:13;
+  unsigned g4c:19;
+  char pad50[0x54 - 0x50];
+  unsigned f54;
+} Blk_82B204C8;
+typedef struct Edge_82B204C8 {
+  struct Edge_82B204C8 *f0;
+  Blk_82B204C8 *blk;
+  char pad8[4];
+  struct Edge_82B204C8 *fc;
+} Edge_82B204C8;
+typedef struct P_82B204C8 {
+  char pad0[8];
+  Edge_82B204C8 *f8;
+  char padc[0x3c - 0xc];
+  unsigned f3c;
+  char pad40[0x54 - 0x40];
+  unsigned f54;
+} P_82B204C8;
+typedef struct Node_82B204C8 {
+  unsigned f0;
+  P_82B204C8 *p;
+  char pad8[0x3c - 8];
+  unsigned f3c;
+} Node_82B204C8;
+typedef struct { char pad[0x268]; char *base; } Ctx_82B204C8;
+extern unsigned fn_82AC68F0(void);
+extern void fn_82B8F170(Blk_82B204C8 *, Edge_82B204C8 *, unsigned);
+extern void fn_82B8F328(unsigned, P_82B204C8 *, Ctx_82B204C8 *);
+extern int fn_82ABDD90(Ctx_82B204C8 *, unsigned, unsigned, unsigned);
 
-
-void fn_82B204C8(int param_1,unsigned int *param_2)
-
+void fn_82B204C8(Ctx_82B204C8 *c, Node_82B204C8 *n)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  bool bVar7;
-  unsigned int uVar8;
-  int iVar9;
-  unsigned int *puVar10;
-  unsigned int uVar11;
-  int *piVar12;
-  
-  uVar8 = fn_82AC68F0();
-  puVar5 = (unsigned int *)(param_2[1] & 0xfffffffe);
-  puVar10 = (unsigned int *)(uVar8 & 0xfffffffe);
-  uVar11 = 0;
-  *puVar10 = *puVar5;
-  *(unsigned int **)(*puVar5 & 0xfffffffe) = puVar10;
-  puVar10[1] = (unsigned int)puVar5;
-  *puVar5 = (unsigned int)(puVar10 + 1);
-  uVar1 = ((int)param_2 - *(int *)(param_1 + 0x268)) / 0x44;
-  *(unsigned int *)(uVar8 + 0x54) = *(unsigned int *)(param_2[1] + 0x54);
-  uVar6 = uVar1 & 0x1f;
-  iVar4 = ((uVar1 >> 5) + 0x15) * 4;
-  *(unsigned int *)(iVar4 + uVar8) = *(unsigned int *)(iVar4 + uVar8) & ~(1 << uVar6);
-  piVar12 = (int *)(param_2[1] + 8);
-  iVar2 = *(int *)(param_2[1] + 8);
-  while (iVar2 != 0) {
-    iVar9 = *(int *)(iVar2 + 4);
-    if ((*(unsigned int *)(iVar4 + iVar9) >> uVar6 & 1) == 0) {
-      uVar1 = *(unsigned int *)(iVar9 + 0x44) & 0xfffffff;
-      if (uVar11 < uVar1) {
-        uVar11 = uVar1;
-      }
-      fn_82B8F170(iVar9,iVar2,uVar8);
-      for (uVar1 = *(unsigned int *)(iVar9 + 0x24); ((uVar1 & 1) == 0 && (uVar1 != 0));
-          uVar1 = *(unsigned int *)((uVar1 & 0xfffffffe) + 0x28)) {
-        uVar3 = *(unsigned int *)(uVar1 + 8) >> 7 & 0x7f;
-        if (((uVar3 == 0x56) || (((uVar3 == 0x57 || (uVar3 == 0x59)) || (uVar3 == 0x5a)))) ||
-           ((uVar3 == 0x54 || (bVar7 = false, uVar3 == 0x55)))) {
-          bVar7 = true;
+  unsigned nw, idx, bit, maxv, v, t, opc;
+  unsigned *a, *b;
+  unsigned woff;
+  Edge_82B204C8 *e, **pp;
+  unsigned t2;
+  Item_82B204C8 *item;
+  unsigned *slot;
+  nw = fn_82AC68F0();
+  a = (unsigned *)((unsigned)n->p & 0xfffffffe);
+  b = (unsigned *)(nw & 0xfffffffe);
+  maxv = 0;
+  *b = *a;
+  *(unsigned *)(*a & 0xfffffffe) = (unsigned)b;
+  b[1] = (unsigned)a;
+  *a = (unsigned)(b + 1);
+  idx = ((int)((char *)n - c->base)) / 0x44;
+  *(unsigned *)(nw + 0x54) = n->p->f54;
+  bit = idx & 0x1f;
+  woff = ((idx >> 5) + 0x15) * 4;
+  *(unsigned *)(woff + nw) = *(unsigned *)(woff + nw) & ~(1u << bit);
+  pp = &n->p->f8;
+  while ((e = *pp) != 0) {
+    Blk_82B204C8 *blk;
+    blk = e->blk;
+    if (((*(unsigned *)(woff + (unsigned)blk) >> bit) & 1) == 0) {
+      v = blk->pri;
+      if (v > maxv) maxv = v;
+      fn_82B8F170(blk, e, nw);
+      t2 = blk->f24;
+      if ((t2 & 1) == 0 && (item = (Item_82B204C8 *)t2) != 0) {
+        do {
+        unsigned char ok;
+        opc = item->opc;
+        if (opc == 0x56 || opc == 0x57 || opc == 0x59 || opc == 0x5a || opc == 0x54 || opc == 0x55) ok = 1; else ok = 0;
+        if (ok) {
+          slot = (unsigned *)(fn_82ABDD90(c, item->opc, item->y, item->x) + ((unsigned)item - 0x10));
+          if (*slot == (unsigned)n->p) *slot = nw;
         }
-        if (bVar7) {
-          uVar3 = *(unsigned int *)(uVar1 + 8);
-          iVar9 = fn_82ABDD90(param_1,uVar3 >> 7 & 0x7f,uVar3 >> 0x13 & 7,uVar3 >> 0xe & 7);
-          puVar10 = (unsigned int *)(iVar9 + (uVar1 - 0x10));
-          if (*puVar10 == param_2[1]) {
-            *puVar10 = uVar8;
-          }
-        }
+          t2 = ((Item_82B204C8 *)((unsigned)item & 0xfffffffe))->f28;
+        } while ((t2 & 1) == 0 && (item = (Item_82B204C8 *)t2) != 0);
       }
     }
-    if (*piVar12 == iVar2) {
-      piVar12 = (int *)(iVar2 + 0xc);
-    }
-    iVar2 = *piVar12;
+    if (*pp == e) pp = &e->fc;
   }
-  fn_82B8F328(uVar8,param_2[1],param_1);
-  *(unsigned int *)(uVar8 + 0x44) = *(unsigned int *)(uVar8 + 0x44) & 0xf0000000 | uVar11;
-  *(unsigned int *)(uVar8 + 0x4c) = param_2[0xf] >> 0xc & 0x7ffff | *(unsigned int *)(uVar8 + 0x4c) & 0xfff80000;
-  *param_2 = uVar8;
-  return;
+  fn_82B8F328(nw, n->p, c);
+  ((Blk_82B204C8 *)nw)->pri = maxv;
+  ((Blk_82B204C8 *)nw)->g4c = (n->f3c >> 12) & 0x7ffff;
+  n->f0 = nw;
 }
-

@@ -1,192 +1,144 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Device_829CB948 {
+    char pad00[0x68];
+    void *format; /* 0x68 */
+} Device_829CB948;
 
-extern int fn_829CFAB0();
-extern int fn_829CFBC0();
-extern unsigned int lbl_83215000[];
+typedef struct Port_829CB948 {
+    char pad00[0x3c];
+    void *format;        /* 0x3c */
+    char data[0x34];     /* 0x40 */
+    void *defaultFormat; /* 0x74 */
+} Port_829CB948;
 
-void fn_829CB948(unsigned int r3, unsigned int r4)
+typedef struct Fallback_829CB948 {
+    char pad00[0x30];
+    char data[0x34]; /* 0x30 */
+    void *format;    /* 0x64 */
+} Fallback_829CB948;
+
+typedef struct System_829CB948 {
+    unsigned int flags; /* 0x0000 */
+    char pad0004[0x4];
+    int useDirect; /* 0x0008 */
+    char pad000C[0x58];
+    unsigned int extended; /* 0x0064 */
+    char pad0068[0x9d8];
+    int override; /* 0x0a40 */
+    char pad0A44[0x16e4];
+    Port_829CB948 *primary;   /* 0x2128 */
+    Port_829CB948 *secondary; /* 0x212c */
+    Port_829CB948 *aux;       /* 0x2130 */
+    Port_829CB948 *mixed;     /* 0x2134 */
+    char pad2138[0x4];
+    Port_829CB948 *extra; /* 0x213c */
+    char pad2140[0x8];
+    int mode; /* 0x2148 */
+    char pad214C[0x24];
+    Fallback_829CB948 *fallback; /* 0x2170 */
+} System_829CB948;
+
+typedef struct Outputs_829CB948 {
+    void *data[5];    /* 0x00 */
+    void *formats[5]; /* 0x14 */
+} Outputs_829CB948;
+
+typedef struct Router_829CB948 {
+    Device_829CB948 *mixed;     /* 0x00 */
+    Device_829CB948 *aux;       /* 0x04 */
+    Device_829CB948 *extra;     /* 0x08 */
+    Device_829CB948 *secondary; /* 0x0c */
+    Device_829CB948 *primary;   /* 0x10 */
+    Device_829CB948 *direct;    /* 0x14 */
+    unsigned int flags;         /* 0x18 */
+    unsigned int usesFallback;  /* 0x1c */
+    void *primaryFormat;        /* 0x20 */
+    void *auxFormat;            /* 0x24 */
+    void *extraFormat;          /* 0x28 */
+    void *secondaryFormat;      /* 0x2c */
+    void *mixedFormat;          /* 0x30 */
+} Router_829CB948;
+
+extern System_829CB948 lbl_83215000;
+extern Device_829CB948 *fn_829CFAB0(int index);
+extern Device_829CB948 *fn_829CFBC0(int index);
+
+int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
 {
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    unsigned int ctr;
+    int i;
 
-    r10 = 10;
-    r28 = 0;
-    r31 = r3;
-    r29 = r4;
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r28);
-    r11 = r4 + (-4);
-    r9 = r28;
-    ctr = r10;
-L_829CB974:
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    if (--ctr != 0) goto L_829CB974;
-    r11 = (unsigned int)&lbl_83215000;
-    r3 = 0;
-    r30 = (unsigned int)&lbl_83215000;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    if (((r11) == (0))) goto L_829CB9E0;
-    r3 = (unsigned int)fn_829CFAB0(r3);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_829CB9D4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8488))));
-    r11 = r11 + (64);
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8488))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (20))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (104))));
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x20u;
-    goto L_829CBA1C;
-L_829CB9D4:
-    r3 = 0;
-    return;
-L_829CB9E0:
-    r3 = (unsigned int)fn_829CFBC0(r3);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_829CBA20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8488))));
-    r11 = r11 + (64);
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8488))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (20))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (104))));
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x80u;
-L_829CBA1C:
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r6);
-L_829CBA20:
-    r3 = 1;
-    r3 = (unsigned int)fn_829CFBC0(r3);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_829CBAA0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8492))));
-    r11 = r11 + (64);
-    *(unsigned int *)(((char *)(r29) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8492))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (32))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (104))));
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x8u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r6);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r5) != (0))) goto L_829CBAA0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8492))));
-    r11 = r11 + (64);
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8492))));
-    r10 = r11 + (60);
-    *(unsigned int *)(((char *)(r29) + (20))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8492))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (116))));
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r9);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r7 = r8 | 0x80u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r7);
-L_829CBAA0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (100))));
-    if (((r11) == (0))) goto L_829CBC24;
-    r3 = 3;
-    r3 = (unsigned int)fn_829CFBC0(r3);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    r3 = 2;
-    r3 = (unsigned int)fn_829CFBC0(r3);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r3);
-    r3 = 5;
-    r3 = (unsigned int)fn_829CFBC0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r28);
-    if (((r11) == (0))) goto L_829CBB10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8496))));
-    r11 = r11 + (64);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8496))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (24))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (104))));
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x2u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r6);
-L_829CBB10:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r11) == (0))) goto L_829CBB4C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8508))));
-    r11 = r11 + (64);
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8508))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (28))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (104))));
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x100u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r6);
-L_829CBB4C:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_829CBBB8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8500))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r9 = r11 + (64);
-    *(unsigned int *)(((char *)(r29) + (16))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8500))));
-    r8 = r11 + (60);
-    *(unsigned int *)(((char *)(r29) + (36))) = (unsigned int)(r8);
-    if (((r10) != (0))) goto L_829CBBA0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8500))));
-    r11 = r11 + (64);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8500))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    *(unsigned int *)(((char *)(r29) + (24))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8500))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (116))));
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r9);
-L_829CBBA0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = r11 | 0x6u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (104))));
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r9);
-L_829CBBB8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r10) != (0))) goto L_829CBC24;
-    if (((r11) != (0))) goto L_829CBC24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (2624))));
-    if (((r11) != (0))) goto L_829CBBE8;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 & 0x80000000u);
-    if (((r11) != (0))) goto L_829CBC24;
-L_829CBBE8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8520))));
-    if (((r11) != (1))) goto L_829CBC24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8560))));
-    r10 = 1;
-    r9 = r11 + (48);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8560))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (100))));
-    *(unsigned int *)(((char *)(r29) + (24))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r28);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = r7 | 0x2u;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r6);
-L_829CBC24:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = r11 + (-1);
-    return;
+    self->flags = 0;
+    for (i = 0; i < 10; i++) {
+        out->data[i] = 0;
+    }
+    if (lbl_83215000.useDirect != 0) {
+        self->direct = fn_829CFAB0(0);
+        if (self->direct != 0) {
+            out->data[0] = lbl_83215000.primary->data;
+            out->formats[0] = lbl_83215000.primary->format;
+            self->flags |= 0x20;
+            self->primaryFormat = self->direct->format;
+        } else {
+            return 0;
+        }
+    } else {
+        self->primary = fn_829CFBC0(0);
+        if (self->primary != 0) {
+            out->data[0] = lbl_83215000.primary->data;
+            out->formats[0] = lbl_83215000.primary->format;
+            self->flags |= 0x80;
+            self->primaryFormat = self->primary->format;
+        }
+    }
+    self->secondary = fn_829CFBC0(1);
+    if (self->secondary != 0) {
+        out->data[3] = lbl_83215000.secondary->data;
+        out->formats[3] = lbl_83215000.secondary->format;
+        self->flags |= 8;
+        self->secondaryFormat = self->secondary->format;
+        if (self->direct == 0) {
+            out->data[0] = lbl_83215000.secondary->data;
+            self->primaryFormat = lbl_83215000.secondary->defaultFormat;
+            out->formats[0] = &lbl_83215000.secondary->format;
+            self->flags |= 0x80;
+        }
+    }
+    if (lbl_83215000.extended != 0) {
+        self->mixed = fn_829CFBC0(3);
+        self->aux = fn_829CFBC0(2);
+        self->extra = fn_829CFBC0(5);
+        self->usesFallback = 0;
+        if (self->aux != 0) {
+            out->data[1] = lbl_83215000.aux->data;
+            out->formats[1] = lbl_83215000.aux->format;
+            self->flags |= 2;
+            self->auxFormat = self->aux->format;
+        }
+        if (self->extra != 0) {
+            out->data[2] = lbl_83215000.extra->data;
+            out->formats[2] = lbl_83215000.extra->format;
+            self->flags |= 0x100;
+            self->extraFormat = self->extra->format;
+        }
+        if (self->mixed != 0) {
+            out->data[4] = lbl_83215000.mixed->data;
+            out->formats[4] = &lbl_83215000.mixed->format;
+            if (out->data[1] == 0) {
+                out->data[1] = lbl_83215000.mixed->data;
+                out->formats[1] = lbl_83215000.mixed->format;
+                self->auxFormat = lbl_83215000.mixed->defaultFormat;
+            }
+            self->flags |= 6;
+            self->mixedFormat = self->mixed->format;
+        }
+        if (self->aux == 0 && self->mixed == 0 &&
+            (lbl_83215000.override != 0 || (lbl_83215000.flags & 0x80000000) == 0) &&
+            lbl_83215000.mode == 1) {
+            out->data[1] = lbl_83215000.fallback->data;
+            out->formats[1] = lbl_83215000.fallback->format;
+            self->usesFallback = 1;
+            self->auxFormat = 0;
+            self->flags |= 2;
+        }
+    }
+    return self->flags != 0;
 }

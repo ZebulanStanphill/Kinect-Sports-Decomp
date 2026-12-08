@@ -1,152 +1,82 @@
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern unsigned int *auStack_60;
-extern int fn_82BEEC58();
-extern int fn_82BEEC68();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8322B22C;
+#include <math.h>
 
+/* Extracts the six frustum planes of the current view from view * projection and
+   normalises each one. */
+typedef struct Plane_82BE99F0 {
+    float a;
+    float b;
+    float c;
+    float d;
+} Plane_82BE99F0;
 
-void fn_82BE99F0(void)
+typedef struct View_82BE99F0 {
+    char pad0[0x18];
+    float view[4][4]; /* 0x18 */
+    float projection[4][4]; /* 0x58 */
+    char pad98[0xd4 - 0x98];
+    Plane_82BE99F0 planes[6]; /* 0xd4 */
+} View_82BE99F0;
 
+typedef struct Holder_82BE99F0 {
+    View_82BE99F0 *view; /* 0x0 */
+    int unk4;            /* 0x4 */
+} Holder_82BE99F0;
+
+extern View_82BE99F0 *lbl_8322B22C;
+
+extern void fn_82BEEC68(float (*dst)[4], float (*a)[4], float (*b)[4]);
+extern float *fn_82BEEC58(float (*matrix)[4], unsigned int row);
+
+static __inline void NormalizePlane(Plane_82BE99F0 *plane)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  float *pfVar8;
-  double dVar9;
-  unsigned char auStack_60 [40];
-  
-  if (lbl_8322B22C != 0) {
-    fn_82BEEC68(auStack_60,lbl_8322B22C + 0x18,lbl_8322B22C + 0x58);
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    *(unsigned int *)(lbl_8322B22C + 0xd4) = *(unsigned int *)(iVar5 + 8);
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    *(unsigned int *)(lbl_8322B22C + 0xd8) = *(unsigned int *)(iVar5 + 8);
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    *(unsigned int *)(lbl_8322B22C + 0xdc) = *(unsigned int *)(iVar5 + 8);
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(unsigned int *)(lbl_8322B22C + 0xe0) = *(unsigned int *)(iVar6 + 8);
-    fVar2 = *(float *)(iVar5 + 0xd4);
-    fVar3 = *(float *)(iVar5 + 0xdc);
-    fVar4 = *(float *)(iVar5 + 0xd8);
-    dVar9 = (double)lbl_82002AE0;
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar4 * fVar4));
-    *(float *)(iVar5 + 0xd4) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0xd8) = fVar1 * fVar4;
-    *(float *)(iVar5 + 0xdc) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0xe0) = fVar1 * *(float *)(iVar5 + 0xe0);
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    iVar6 = fn_82BEEC58(auStack_60,0);
-    *(float *)(lbl_8322B22C + 0xe4) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 8);
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    iVar6 = fn_82BEEC58(auStack_60,1);
-    *(float *)(lbl_8322B22C + 0xe8) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 8);
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    iVar6 = fn_82BEEC58(auStack_60,2);
-    *(float *)(lbl_8322B22C + 0xec) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 8);
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    iVar7 = fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(float *)(lbl_8322B22C + 0xf0) = *(float *)(iVar6 + 0xc) - *(float *)(iVar7 + 8);
-    fVar2 = *(float *)(iVar5 + 0xe4);
-    fVar3 = *(float *)(iVar5 + 0xec);
-    fVar4 = *(float *)(iVar5 + 0xe8);
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar4 * fVar4));
-    *(float *)(iVar5 + 0xe4) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0xe8) = fVar1 * fVar4;
-    *(float *)(iVar5 + 0xec) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0xf0) = *(float *)(iVar5 + 0xf0) * fVar1;
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,0);
-    *(float *)(lbl_8322B22C + 0xf4) = *pfVar8 + *(float *)(iVar5 + 0xc);
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,1);
-    *(float *)(lbl_8322B22C + 0xf8) = *pfVar8 + *(float *)(iVar5 + 0xc);
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,2);
-    *(float *)(lbl_8322B22C + 0xfc) = *pfVar8 + *(float *)(iVar5 + 0xc);
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(float *)(lbl_8322B22C + 0x100) = *pfVar8 + *(float *)(iVar6 + 0xc);
-    fVar2 = *(float *)(iVar5 + 0xf4);
-    fVar3 = *(float *)(iVar5 + 0xfc);
-    fVar4 = *(float *)(iVar5 + 0xf8);
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar4 * fVar4));
-    *(float *)(iVar5 + 0xf4) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0xf8) = fVar1 * fVar4;
-    *(float *)(iVar5 + 0xfc) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0x100) = fVar1 * *(float *)(iVar5 + 0x100);
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,0);
-    *(float *)(lbl_8322B22C + 0x104) = *(float *)(iVar5 + 0xc) - *pfVar8;
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,1);
-    *(float *)(lbl_8322B22C + 0x108) = *(float *)(iVar5 + 0xc) - *pfVar8;
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,2);
-    *(float *)(lbl_8322B22C + 0x10c) = *(float *)(iVar5 + 0xc) - *pfVar8;
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    pfVar8 = (float *)fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(float *)(lbl_8322B22C + 0x110) = *(float *)(iVar6 + 0xc) - *pfVar8;
-    fVar2 = *(float *)(iVar5 + 0x104);
-    fVar3 = *(float *)(iVar5 + 0x108);
-    fVar4 = *(float *)(iVar5 + 0x10c);
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar4 * fVar4 + fVar2 * fVar2 + fVar3 * fVar3));
-    *(float *)(iVar5 + 0x108) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0x10c) = fVar1 * fVar4;
-    *(float *)(iVar5 + 0x104) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0x110) = fVar1 * *(float *)(iVar5 + 0x110);
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    iVar6 = fn_82BEEC58(auStack_60,0);
-    *(float *)(lbl_8322B22C + 0x114) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 4);
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    iVar6 = fn_82BEEC58(auStack_60,1);
-    *(float *)(lbl_8322B22C + 0x118) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 4);
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    iVar6 = fn_82BEEC58(auStack_60,2);
-    *(float *)(lbl_8322B22C + 0x11c) = *(float *)(iVar5 + 0xc) - *(float *)(iVar6 + 4);
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    iVar7 = fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(float *)(lbl_8322B22C + 0x120) = *(float *)(iVar6 + 0xc) - *(float *)(iVar7 + 4);
-    fVar2 = *(float *)(iVar5 + 0x114);
-    fVar3 = *(float *)(iVar5 + 0x11c);
-    fVar4 = *(float *)(iVar5 + 0x118);
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar4 * fVar4));
-    *(float *)(iVar5 + 0x114) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0x11c) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0x118) = fVar1 * fVar4;
-    *(float *)(iVar5 + 0x120) = fVar1 * *(float *)(iVar5 + 0x120);
-    iVar5 = fn_82BEEC58(auStack_60,0);
-    iVar6 = fn_82BEEC58(auStack_60,0);
-    *(float *)(lbl_8322B22C + 0x124) = *(float *)(iVar6 + 4) + *(float *)(iVar5 + 0xc);
-    iVar5 = fn_82BEEC58(auStack_60,1);
-    iVar6 = fn_82BEEC58(auStack_60,1);
-    *(float *)(lbl_8322B22C + 0x128) = *(float *)(iVar6 + 4) + *(float *)(iVar5 + 0xc);
-    iVar5 = fn_82BEEC58(auStack_60,2);
-    iVar6 = fn_82BEEC58(auStack_60,2);
-    *(float *)(lbl_8322B22C + 300) = *(float *)(iVar6 + 4) + *(float *)(iVar5 + 0xc);
-    iVar6 = fn_82BEEC58(auStack_60,3);
-    iVar7 = fn_82BEEC58(auStack_60,3);
-    iVar5 = lbl_8322B22C;
-    *(float *)(lbl_8322B22C + 0x130) = *(float *)(iVar7 + 4) + *(float *)(iVar6 + 0xc);
-    fVar2 = *(float *)(iVar5 + 0x124);
-    fVar3 = *(float *)(iVar5 + 300);
-    fVar4 = *(float *)(iVar5 + 0x128);
-    fVar1 = (float)(dVar9 / (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar4 * fVar4));
-    *(float *)(iVar5 + 0x124) = fVar1 * fVar2;
-    *(float *)(iVar5 + 0x128) = fVar1 * fVar4;
-    *(float *)(iVar5 + 300) = fVar1 * fVar3;
-    *(float *)(iVar5 + 0x130) = fVar1 * *(float *)(iVar5 + 0x130);
-  }
-  return;
+    float scale = 1.0f / sqrtf(plane->a * plane->a + plane->b * plane->b + plane->c * plane->c);
+    plane->a = scale * plane->a;
+    plane->b = scale * plane->b;
+    plane->c = scale * plane->c;
+    plane->d = scale * plane->d;
 }
 
+void fn_82BE99F0(void)
+{
+    if (lbl_8322B22C != 0) {
+        float m[4][4];
+
+        fn_82BEEC68(m, lbl_8322B22C->view, lbl_8322B22C->projection);
+
+        lbl_8322B22C->planes[0].a = fn_82BEEC58(m, 0)[2];
+        lbl_8322B22C->planes[0].b = fn_82BEEC58(m, 1)[2];
+        lbl_8322B22C->planes[0].c = fn_82BEEC58(m, 2)[2];
+        lbl_8322B22C->planes[0].d = fn_82BEEC58(m, 3)[2];
+        NormalizePlane(&lbl_8322B22C->planes[0]);
+
+        lbl_8322B22C->planes[1].a = fn_82BEEC58(m, 0)[3] - fn_82BEEC58(m, 0)[2];
+        lbl_8322B22C->planes[1].b = fn_82BEEC58(m, 1)[3] - fn_82BEEC58(m, 1)[2];
+        lbl_8322B22C->planes[1].c = fn_82BEEC58(m, 2)[3] - fn_82BEEC58(m, 2)[2];
+        lbl_8322B22C->planes[1].d = fn_82BEEC58(m, 3)[3] - fn_82BEEC58(m, 3)[2];
+        NormalizePlane(&lbl_8322B22C->planes[1]);
+
+        lbl_8322B22C->planes[2].a = fn_82BEEC58(m, 0)[3] + fn_82BEEC58(m, 0)[0];
+        lbl_8322B22C->planes[2].b = fn_82BEEC58(m, 1)[3] + fn_82BEEC58(m, 1)[0];
+        lbl_8322B22C->planes[2].c = fn_82BEEC58(m, 2)[3] + fn_82BEEC58(m, 2)[0];
+        lbl_8322B22C->planes[2].d = fn_82BEEC58(m, 3)[3] + fn_82BEEC58(m, 3)[0];
+        NormalizePlane(&lbl_8322B22C->planes[2]);
+
+        lbl_8322B22C->planes[3].a = fn_82BEEC58(m, 0)[3] - fn_82BEEC58(m, 0)[0];
+        lbl_8322B22C->planes[3].b = fn_82BEEC58(m, 1)[3] - fn_82BEEC58(m, 1)[0];
+        lbl_8322B22C->planes[3].c = fn_82BEEC58(m, 2)[3] - fn_82BEEC58(m, 2)[0];
+        lbl_8322B22C->planes[3].d = fn_82BEEC58(m, 3)[3] - fn_82BEEC58(m, 3)[0];
+        NormalizePlane(&lbl_8322B22C->planes[3]);
+
+        lbl_8322B22C->planes[4].a = fn_82BEEC58(m, 0)[3] - fn_82BEEC58(m, 0)[1];
+        lbl_8322B22C->planes[4].b = fn_82BEEC58(m, 1)[3] - fn_82BEEC58(m, 1)[1];
+        lbl_8322B22C->planes[4].c = fn_82BEEC58(m, 2)[3] - fn_82BEEC58(m, 2)[1];
+        lbl_8322B22C->planes[4].d = fn_82BEEC58(m, 3)[3] - fn_82BEEC58(m, 3)[1];
+        NormalizePlane(&lbl_8322B22C->planes[4]);
+
+        lbl_8322B22C->planes[5].a = fn_82BEEC58(m, 0)[3] + fn_82BEEC58(m, 0)[1];
+        lbl_8322B22C->planes[5].b = fn_82BEEC58(m, 1)[3] + fn_82BEEC58(m, 1)[1];
+        lbl_8322B22C->planes[5].c = fn_82BEEC58(m, 2)[3] + fn_82BEEC58(m, 2)[1];
+        lbl_8322B22C->planes[5].d = fn_82BEEC58(m, 3)[3] + fn_82BEEC58(m, 3)[1];
+        NormalizePlane(&lbl_8322B22C->planes[5]);
+    }
+}

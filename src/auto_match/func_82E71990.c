@@ -1,96 +1,92 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Index_82E71990 Index_82E71990;
 
-extern long fn_82E6F498();
-extern int fn_82E70AB8();
-extern long fn_82E71048();
-extern int fn_82E71308();
-extern int trapDoubleWordImmediate();
+typedef struct IndexVtbl_82E71990 {
+    void *f00[2];
+    unsigned int (*Release)(Index_82E71990 *self);                     /* 0x08 */
+    void *f0c[5];
+    int (*Lookup)(Index_82E71990 *self, unsigned short stream, int kind,
+                  unsigned __int64 *offset);                          /* 0x20 */
+} IndexVtbl_82E71990;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+struct Index_82E71990 {
+    IndexVtbl_82E71990 *vtbl;
+};
 
-int fn_82E71990(int *param_1,ulonglong param_2,int param_3,undefined8 param_4,longlong *param_5,
-               undefined8 *param_6)
+typedef struct Reader_82E71990 Reader_82E71990;
 
+typedef struct ReaderVtbl_82E71990 {
+    void *f00[2];
+    int (*GetRate)(Reader_82E71990 *self, unsigned int *rate);         /* 0x08 */
+} ReaderVtbl_82E71990;
+
+struct Reader_82E71990 {
+    ReaderVtbl_82E71990 *vtbl;  /* 0x00 */
+    char pad04[0x08 - 0x04];
+    unsigned short stream;      /* 0x08 */
+    char pad0a[0x2c - 0x0a];
+    void *index;                /* 0x2c */
+    char pad30[0x58 - 0x30];
+    void *data;                 /* 0x58 */
+};
+
+extern int fn_82E71308(Reader_82E71990 *self, unsigned __int64 unit, int kind,
+                       unsigned __int64 *position, Index_82E71990 **index, unsigned int *count);
+extern int fn_82E6F498(Reader_82E71990 *self, unsigned __int64 position, unsigned int *type);
+extern int fn_82E71048(Reader_82E71990 *self, unsigned __int64 unit, int kind, unsigned int count,
+                       unsigned int type, unsigned __int64 *out);
+extern int fn_82E70AB8(Reader_82E71990 *self, unsigned __int64 unit, unsigned int type,
+                       unsigned __int64 unitSize, __int64 *out);
+
+int fn_82E71990(Reader_82E71990 *self, unsigned __int64 time, int exact, int kind,
+                unsigned __int64 *out, __int64 *next)
 {
-  int *piVar1;
-  int iVar2;
-  uint uStack_70;
-  uint uStack_6c;
-  int *piStack_68;
-  uint uStack_64;
-  longlong alStack_60 [2];
-  
-  if (param_5 == (longlong *)0x0) {
-    iVar2 = -0x7fffbffd;
-  }
-  else {
-    *param_5 = 0;
-    if ((param_1[0x16] == 0) || (param_1[0xb] == 0)) {
-      iVar2 = -0x3ff2c945;
-    }
-    else {
-      if (param_6 != (undefined8 *)0x0) {
-        *param_6 = 0xffffffffffffffff;
-      }
-      uStack_6c = 0;
-      piStack_68 = (int *)0x0;
-      uStack_64 = 0;
-      iVar2 = (**(code **)(*param_1 + 8))(param_1,&uStack_6c);
-      if (-1 < iVar2) {
-        if (uStack_6c == 0) {
-          iVar2 = -0x3ff2c945;
-        }
-        else {
-          alStack_60[0] = 0;
-          param_2 = param_2 / uStack_6c;
-          trapDoubleWordImmediate(6,(ulonglong)uStack_6c,0);
-          iVar2 = fn_82E71308(param_1,param_2,(int)param_4,alStack_60,&piStack_68,&uStack_64);
-          piVar1 = piStack_68;
-          if (-1 < iVar2) {
-            uStack_70 = 0;
-            iVar2 = fn_82E6F498(param_1,(int)alStack_60[0],&uStack_70);
-            if (-1 < iVar2) {
-              if ((param_3 == 0) || ((int)param_4 != 3)) {
-                alStack_60[0] = 0;
-                iVar2 = (**(code **)(*piVar1 + 0x20))
-                                  (piVar1,*(undefined2 *)(param_1 + 2),param_4,alStack_60);
-                if ((-1 < iVar2) &&
-                   (*param_5 = (ulonglong)uStack_70 + alStack_60[0], param_6 != (undefined8 *)0x0))
-                {
-                  iVar2 = fn_82E70AB8(param_1,param_2,uStack_70,
-                                      (ulonglong)uStack_6c * 10000 & 0xffffffff,param_6);
+    int hr;
+    unsigned int type;
+    unsigned int rate;
+    Index_82E71990 *index;
+    Index_82E71990 *found;
+    unsigned int count;
+    unsigned __int64 position;
+
+    if (out == 0)
+        return 0x80004003;
+    *out = 0;
+    if (self->data == 0 || self->index == 0)
+        return 0xc00d36bb;
+    if (next != 0)
+        *next = -1;
+    rate = 0;
+    index = 0;
+    count = 0;
+    hr = self->vtbl->GetRate(self, &rate);
+    if (hr >= 0) {
+        if (rate == 0) {
+            hr = 0xc00d36bb;
+        } else {
+            position = 0;
+            time = time / rate;
+            hr = fn_82E71308(self, time, kind, &position, &index, &count);
+            found = index;
+            if (hr >= 0) {
+                type = 0;
+                hr = fn_82E6F498(self, position, &type);
+                if (hr >= 0) {
+                    if (exact != 0 && kind == 3) {
+                        hr = fn_82E71048(self, time + 1, 3, count, type, out);
+                    } else {
+                        position = 0;
+                        hr = found->vtbl->Lookup(found, self->stream, kind, &position);
+                        if (hr >= 0) {
+                            *out = type + position;
+                            if (next != 0)
+                                hr = fn_82E70AB8(self, time, type, rate * 10000, next);
+                        }
+                    }
                 }
-              }
-              else {
-                iVar2 = fn_82E71048(param_1,param_2 + 1,3,uStack_64,uStack_70,param_5);
-              }
             }
-          }
-          if (piVar1 != (int *)0x0) {
-            (**(code **)(*piVar1 + 8))(piVar1);
-          }
+            if (found != 0)
+                found->vtbl->Release(found);
         }
-      }
     }
-  }
-  return iVar2;
+    return hr;
 }

@@ -1,112 +1,99 @@
-#define true 1
-extern unsigned int *auStack_40;
-extern int fn_828FA8D8();
-extern int fn_828FB358();
-extern int fn_829301D0();
+typedef struct Lex_828FB948 { int pad0; char *end; int pad1[5]; int line; int pad2[2]; unsigned flags; int f2c; int f30; } Lex_828FB948;
+extern void fn_828FA8D8(int, void *, int, const char *);
+extern int fn_828FB358(Lex_828FB948 *, char *, char *);
+extern unsigned char *fn_829301D0(int, int, int);
 
-
-int fn_828FB948(int param_1,char *param_2,unsigned int *param_3)
-
+int fn_828FB948(Lex_828FB948 *lx, char *s, unsigned char **out)
 {
-  char cVar1;
-  unsigned char *puVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  char cVar9;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  char *pcVar10;
-  char *pcVar11;
-  char *pcVar12;
-  unsigned char auStack_40 [32];
-  
-  pcVar8 = *(char **)(param_1 + 4);
-  if (pcVar8 <= param_2) {
-    return 0;
+  char *end;
+  char **endp = &lx->end;
+  char close;
+  char ch;
+  char *p;
+  char *q;
+  char *a;
+  char *b;
+  unsigned char *dst;
+  char *tmp;
+  int n;
+  int buf[8];
+
+  end = lx->end;
+  if (s >= end)
+    goto fail;
+  close = *s;
+  if (close != '"') {
+    if (close != '<')
+      goto fail;
+    if ((lx->flags & 8) == 0)
+      goto fail;
+    close = '>';
   }
-  cVar9 = *param_2;
-  if (cVar9 != '\"') {
-    if (cVar9 != '<') {
-      return 0;
-    }
-    if ((*(unsigned int *)(param_1 + 0x28) & 8) == 0) {
-      return 0;
-    }
-    cVar9 = '>';
-  }
-  pcVar10 = param_2 + 1;
-  pcVar12 = pcVar10;
-  if (pcVar10 < pcVar8) {
-    pcVar6 = param_2 + 2;
+  p = s + 1;
+  q = p;
+  if (p < end) {
+    a = s + 2;
     do {
-      cVar1 = *pcVar12;
-      if ((cVar9 == cVar1) || (cVar1 == '\n')) break;
-      pcVar7 = pcVar6;
-      pcVar11 = pcVar12;
-      if ((cVar1 == '\\') && ((*(unsigned int *)(param_1 + 0x28) & 4) == 0)) {
-        pcVar11 = pcVar12 + 1;
-        pcVar7 = pcVar6 + 1;
-        if (pcVar11 < pcVar8) {
-          if (*pcVar11 != '\n') {
-            if (((*pcVar11 != '\r') || (pcVar8 <= pcVar7)) || (*pcVar7 != '\n')) goto LAB_828fba28;
-            pcVar11 = pcVar12 + 2;
-            pcVar7 = pcVar6 + 2;
+      ch = *q;
+      if (close == ch || ch == '\n')
+        break;
+      if (ch == '\\' && (lx->flags & 4) == 0) {
+        q = q + 1;
+        a = a + 1;
+        if (q < end) {
+          if (*q != '\n') {
+            if (*q != '\r' || a >= end || *a != '\n')
+              goto next;
+            q = q + 1;
+            a = a + 1;
           }
-          *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + 1;
+          lx->line = lx->line + 1;
         }
       }
-LAB_828fba28:
-      pcVar12 = pcVar11 + 1;
-      pcVar6 = pcVar7 + 1;
-    } while (pcVar12 < *(char **)(param_1 + 4));
+next:
+      q = q + 1;
+      a = a + 1;
+    } while (q < *endp);
   }
-  if (pcVar12 < pcVar8) {
-    if (*pcVar12 != '\n') goto LAB_828fba7c;
-    uVar4 = 0x3ed;
-    uVar5 = 0xffffffff820299cc;
+  if (q >= end) {
+    q = end;
+    fn_828FA8D8(lx->f30, (char *)lx + 8, 0x3ee, "string continues past end of file");
+  } else if (*q == '\n') {
+    fn_828FA8D8(lx->f30, (char *)lx + 8, 0x3ed, "string continues past end of line");
   }
-  else {
-    uVar4 = 0x3ee;
-    uVar5 = 0xffffffff820299f0;
-    pcVar12 = pcVar8;
-  }
-  fn_828FA8D8(*(unsigned int *)(param_1 + 0x30),param_1 + 8,uVar4,uVar5);
-LAB_828fba7c:
-  puVar2 = (unsigned char *)
-           fn_829301D0(*(unsigned int *)(param_1 + 0x2c),(int)pcVar12 - (int)param_2,1);
-  if (puVar2 == (unsigned char *)0x0) {
-    return 0;
-  }
-  *param_3 = puVar2;
-  do {
-    pcVar8 = pcVar10 + 1;
-    if (pcVar8 < pcVar12) {
-      pcVar6 = pcVar10 + 2;
+  dst = fn_829301D0(lx->f2c, (int)q - (int)s, 1);
+  if (dst == 0)
+    goto fail;
+  *out = dst;
+  for (;;) {
+    b = p + 1;
+    if (b < q) {
+      a = p + 2;
       do {
-        if ((*pcVar10 != '\\') || ((*(unsigned int *)(param_1 + 0x28) & 4) != 0)) break;
-        if (*pcVar8 == '\n') {
-          pcVar10 = pcVar10 + 2;
-          pcVar6 = pcVar6 + 2;
-          pcVar8 = pcVar8 + 2;
+        if (*p != '\\' || (lx->flags & 4) != 0)
+          break;
+        if (*b == '\n') {
+          p = p + 2;
+          a = a + 2;
+          b = b + 2;
+        } else {
+          if (*b != '\r' || a >= q || *a != '\n')
+            break;
+          p = p + 3;
+          a = a + 3;
+          b = b + 3;
         }
-        else {
-          if (((*pcVar8 != '\r') || (pcVar12 <= pcVar6)) || (*pcVar6 != '\n')) break;
-          pcVar10 = pcVar10 + 3;
-          pcVar6 = pcVar6 + 3;
-          pcVar8 = pcVar8 + 3;
-        }
-      } while (pcVar8 < pcVar12);
+      } while (b < q);
     }
-    if (pcVar12 <= pcVar10) {
-      *puVar2 = 0;
-      return ((int)pcVar12 - (int)param_2) + 1;
+    if (p >= q) {
+      *dst = 0;
+      return ((int)q - (int)s) + 1;
     }
-    iVar3 = fn_828FB358(param_1,pcVar10,auStack_40);
-    pcVar10 = pcVar10 + iVar3;
-    *puVar2 = (char)(((unsigned __int64)(auStack_40) >> 0) & 0xFFFFFFFF);
-    puVar2 = puVar2 + 1;
-  } while( true );
+    n = fn_828FB358(lx, p, buf);
+    p = p + n;
+    *dst = (char)buf[0];
+    dst++;
+  }
+fail:
+  return 0;
 }
-

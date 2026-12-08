@@ -1,26 +1,18 @@
-extern int fn_826944C8();
-extern int fn_826959C8();
-extern int fn_82697248();
+typedef struct Rep_82697820 { int a; int b; unsigned int rc; } Rep_82697820;
+typedef struct Obj_82697820 { unsigned char tag; char pad[3]; Rep_82697820 *rep; } Obj_82697820;
+extern void fn_82697248(Rep_82697820 **out, Obj_82697820 *o, int a, int b);
+extern void fn_826959C8(Obj_82697820 *o);
+extern void fn_826944C8(Rep_82697820 *r);
 
-
-void fn_82697820(unsigned char *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82697820(Obj_82697820 *o, int a, int b)
 {
-  unsigned int uVar2;
-  __int64 lVar1;
-  int aiStack_20 [4];
-  
-  fn_82697248(aiStack_20,param_1,param_2,param_3);
-  fn_826959C8(param_1);
-  *param_1 = 5;
-  *(int *)(param_1 + 4) = aiStack_20[0];
-  uVar2 = *(int *)(aiStack_20[0] + 8) + 1;
-  *(unsigned int *)(aiStack_20[0] + 8) = uVar2;
-  lVar1 = (unsigned __int64)uVar2 - 1;
-  *(int *)(aiStack_20[0] + 8) = (int)lVar1;
-  if (lVar1 == 0) {
-    fn_826944C8();
-  }
-  return;
+  struct { Rep_82697820 *p; int pad[3]; } t;
+  Rep_82697820 *r;
+  fn_82697248(&t.p, o, a, b);
+  fn_826959C8(o);
+  o->tag = 5;
+  r = t.p;
+  o->rep = r;
+  r->rc = r->rc + 1;
+  if (--r->rc == 0) fn_826944C8(r);
 }
-

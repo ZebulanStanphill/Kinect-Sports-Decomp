@@ -1,80 +1,72 @@
-void fn_82CBBA18(int param_1,int param_2,int param_3,int param_4,unsigned int param_5,unsigned int param_6,
-                  int *param_7,int *param_8)
+typedef struct Context_82CBBA18 {
+    char pad00[0x88];
+    int width;
+    int height;
+    char pad90[0xd64 - 0x90];
+    int scale;
+    char padD68[0x39f8 - 0xd68];
+    int factor;
+    char pad39FC[0x50c8 - 0x39fc];
+    int unrestricted;
+} Context_82CBBA18;
 
+void fn_82CBBA18(Context_82CBBA18 *self, int x, int y, int even, int baseX, int baseY, int *outX, int *outY,
+                 int *outInnerX, int *outInnerY)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int *in_stack_00000054;
-  int *in_stack_0000005c;
-  
-  iVar7 = *(int *)(param_1 + 0x88) * 0x40 + -4;
-  iVar6 = *(int *)(param_1 + 0x39f8) * *(int *)(param_1 + 0xd64);
-  iVar8 = *(int *)(param_1 + 0x8c) * 0x40 + -4;
-  iVar4 = (iVar6 + -0x100) * param_2;
-  iVar5 = (iVar6 + -0x100) * param_3;
-  if (param_4 == 0) {
-    iVar3 = iVar6 * param_3 + 0x80 >> 8;
-    *param_7 = iVar6 * param_2 + 0x80 >> 8;
-    iVar4 = iVar4 + 0x80 >> 8;
-    iVar5 = iVar5 + 0x80 >> 8;
-  }
-  else {
-    *param_7 = (iVar6 * param_2 + 0xff >> 9) << 1;
-    iVar3 = (iVar6 * param_3 + 0xff >> 9) << 1;
-    iVar4 = (iVar4 + 0xff >> 9) << 1;
-    iVar5 = (iVar5 + 0xff >> 9) << 1;
-  }
-  *param_8 = iVar3;
-  *in_stack_00000054 = iVar4;
-  *in_stack_0000005c = iVar5;
-  if (*(int *)(param_1 + 0x50c8) != 0) {
-    return;
-  }
-  uVar1 = param_5 & 0x3ffffff;
-  uVar2 = param_6 & 0x3ffffff;
-  iVar5 = *param_7 + param_5 * 0x40;
-  iVar4 = *param_8 + param_6 * 0x40;
-  if (iVar5 < -0x3c) {
-    iVar5 = uVar1 * -0x40 + -0x3c;
-LAB_82cbbb10:
-    *param_7 = iVar5;
-  }
-  else if (iVar7 < iVar5) {
-    iVar5 = iVar7 + uVar1 * -0x40;
-    goto LAB_82cbbb10;
-  }
-  if (iVar4 < -0x3c) {
-    iVar4 = uVar2 * -0x40 + -0x3c;
-LAB_82cbbb30:
-    *param_8 = iVar4;
-  }
-  else if (iVar8 < iVar4) {
-    iVar4 = iVar8 + uVar2 * -0x40;
-    goto LAB_82cbbb30;
-  }
-  iVar5 = *in_stack_00000054 + param_5 * 0x40;
-  iVar4 = *in_stack_0000005c + param_6 * 0x40;
-  if (iVar5 < -0x3c) {
-    iVar7 = uVar1 * -0x40 + -0x3c;
-  }
-  else {
-    if (iVar5 <= iVar7) goto LAB_82cbbb64;
-    iVar7 = iVar7 + uVar1 * -0x40;
-  }
-  *in_stack_00000054 = iVar7;
-LAB_82cbbb64:
-  if (iVar4 < -0x3c) {
-    *in_stack_0000005c = uVar2 * -0x40 + -0x3c;
-  }
-  else if (iVar8 < iVar4) {
-    *in_stack_0000005c = iVar8 + uVar2 * -0x40;
-  }
-  return;
-}
+    int limitX = self->width * 64 - 4;
+    int limitY = self->height * 64 - 4;
+    int scale = self->factor * self->scale;
+    int innerScale = scale - 256;
+    int outerX = scale * x;
+    int outerY = scale * y;
+    int innerX = innerScale * x;
+    int innerY = innerScale * y;
+    int originX;
+    int originY;
+    int edgeX;
+    int edgeY;
 
+    if (even) {
+        *outX = ((outerX + 255) >> 9) * 2;
+        outerY = ((outerY + 255) >> 9) * 2;
+        innerX = ((innerX + 255) >> 9) * 2;
+        innerY = ((innerY + 255) >> 9) * 2;
+    } else {
+        *outX = (outerX + 128) >> 8;
+        outerY = (outerY + 128) >> 8;
+        innerX = (innerX + 128) >> 8;
+        innerY = (innerY + 128) >> 8;
+    }
+    *outY = outerY;
+    *outInnerX = innerX;
+    *outInnerY = innerY;
+
+    if (!self->unrestricted) {
+        originX = baseX * 64;
+        originY = baseY * 64;
+        edgeX = *outX + originX;
+        edgeY = *outY + originY;
+        if (edgeX < -60) {
+            *outX = -60 - originX;
+        } else if (edgeX > limitX) {
+            *outX = limitX - originX;
+        }
+        if (edgeY < -60) {
+            *outY = -60 - originY;
+        } else if (edgeY > limitY) {
+            *outY = limitY - originY;
+        }
+        edgeX = *outInnerX + originX;
+        edgeY = *outInnerY + originY;
+        if (edgeX < -60) {
+            *outInnerX = -60 - originX;
+        } else if (edgeX > limitX) {
+            *outInnerX = limitX - originX;
+        }
+        if (edgeY < -60) {
+            *outInnerY = -60 - originY;
+        } else if (edgeY > limitY) {
+            *outInnerY = limitY - originY;
+        }
+    }
+}

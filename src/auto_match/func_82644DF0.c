@@ -1,85 +1,109 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82643B08();
-extern int fn_82643C30();
-extern int fn_82644568();
-extern int fn_8264F3F0();
-extern int fn_82F68CC0();
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+#include <string.h>
 
+typedef struct Buffer_82644DF0 {
+    char reserved[12];
+    unsigned int *cursor;
+    unsigned int *end;
+} Buffer_82644DF0;
 
-int fn_82644DF0(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5,
-                 unsigned __int64 param_6,__int64 param_7)
+typedef struct Device_82644DF0 {
+    char reserved0[0x2b04];
+    // Keep this field volatile for reads before and after taking the spin lock and during updates.
+    volatile int pending; /* 0x2b04 */
+    unsigned int lock;
+    char reserved2b0c[0x3460 - 0x2b0c];
+    void *immediate;
+    char reserved3464[0x3500 - 0x3464];
+    Buffer_82644DF0 buffer;
+    char reserved3514[0x54f4 - 0x3514];
+    void *firstTarget;
+    char reserved54f8[0x5c18 - 0x54f8];
+    void *secondTarget;
+    char reserved5c1c[0x5e88 - 0x5c1c];
+    unsigned int flags;
+} Device_82644DF0;
 
+extern unsigned char KfAcquireSpinLock(unsigned int *lock);
+extern void KfReleaseSpinLock(unsigned int *lock, unsigned char irql);
+extern void fn_82643B08(Buffer_82644DF0 *buffer);
+extern void fn_82643C30(void *batch, unsigned int *begin, unsigned int *end);
+extern void fn_82644568(Device_82644DF0 *self, const unsigned int *words, unsigned int count);
+extern void fn_8264F3F0(Device_82644DF0 *self, unsigned int data, unsigned int address, void *batch,
+                        unsigned int opcode);
+
+static __forceinline unsigned int Encode(unsigned int address, int extended)
 {
-  bool bVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  
-  bVar1 = false;
-  uVar3 = (unsigned int)param_3;
-  uVar7 = (unsigned int)param_4;
-  iVar6 = param_2;
-  uStack_5c = uVar3;
-  if (*(int *)(param_1 + 0x3460) == 0) {
-    if (*(int *)(param_1 + 0x2b04) != 0) {
-      uVar2 = KfAcquireSpinLock(param_1 + 0x2b08);
-      if (*(int *)(param_1 + 0x2b04) != 0) {
-        uVar4 = 0x8f000000;
-        if ((int)param_7 == 0) {
-          uVar4 = 0x81000000;
-        }
-        *(unsigned int *)(param_2 + 4) = uVar4 | uVar7;
-        *(unsigned int *)(param_2 + 8) = uVar3;
-        *(unsigned int *)(param_2 + 0xc) = 0xc0000000;
-        iVar6 = param_2 + 0x10;
-        fn_82643C30(param_6,param_2,iVar6);
-        bVar1 = true;
-        *(int *)(param_1 + 0x2b04) = *(int *)(param_1 + 0x2b04) + param_5;
-      }
-      KfReleaseSpinLock(param_1 + 0x2b08,uVar2);
-      if (bVar1) {
-        return iVar6;
-      }
-    }
-    if ((*(int *)(param_1 + 0x54f4) != 0) || (bVar1 = false, *(int *)(param_1 + 0x5c18) != 0)) {
-      bVar1 = true;
-    }
-    if ((((~*(unsigned int *)(param_1 + 0x5e88) & 0x100) == 0) || ((int)param_7 == 0)) || (!bVar1)) {
-      *(int *)(param_1 + 0x2b04) = *(int *)(param_1 + 0x2b04) + param_5;
-      uStack_60 = ((-(unsigned int)(param_7 != 0) & 0xe) - 0x7f) * 0x1000000 | uVar7 & 0xffffff;
-      fn_82644568(param_1,&uStack_60,1);
-    }
-    else {
-      *(int *)(param_1 + 0x2b04) = *(int *)(param_1 + 0x2b04) + param_5 + 1;
-      fn_8264F3F0(param_1,param_3,param_4,param_6,0xffffffff8f000000);
-    }
-  }
-  else {
-    puVar5 = &uStack_60;
-    uVar4 = 2;
-    uStack_60 = ((-(unsigned int)(param_7 != 0) & 0xe) - 0x7f) * 0x1000000 | uVar7 & 0xffffff;
-    while( true ) {
-      uVar7 = *(int *)(param_1 + 0x3510) - *(int *)(param_1 + 0x350c) >> 2 & 0xfffffffe;
-      if (uVar4 < uVar7) {
-        uVar7 = uVar4;
-      }
-      fn_82F68CC0(*(int *)(param_1 + 0x350c),puVar5,uVar7 * 4);
-      uVar4 = uVar4 - uVar7;
-      puVar5 = puVar5 + uVar7;
-      *(unsigned int *)(param_1 + 0x350c) = *(int *)(param_1 + 0x350c) + uVar7 * 4;
-      if (uVar4 == 0) break;
-      fn_82643B08(param_1 + 0x3500);
-    }
-  }
-  return iVar6;
+    return ((extended ? 0x8fU : 0x81U) << 24) | (address & 0xffffff);
 }
 
+unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int data, unsigned int address,
+                          int count, void *batch, int extended)
+{
+    int issued = 0;
+
+    if (self->immediate != 0) {
+        unsigned int packet[2];
+        Buffer_82644DF0 *buffer = &self->buffer;
+        const unsigned int *source = packet;
+        int remaining = 2;
+
+        packet[1] = data;
+        packet[0] = Encode(address, extended);
+        for (;;) {
+            int available = (buffer->end - buffer->cursor) & ~1;
+            unsigned int bytes;
+
+            if (available > remaining) {
+                available = remaining;
+            }
+            bytes = available * sizeof(*source);
+            memcpy(buffer->cursor, source, bytes);
+            remaining -= available;
+            buffer->cursor += available;
+            source += available;
+            if (remaining == 0) {
+                break;
+            }
+            fn_82643B08(buffer);
+        }
+    } else {
+        unsigned int feature;
+        int hasTarget;
+
+        if (self->pending != 0) {
+            unsigned int *lock = &self->lock;
+            unsigned char irql = KfAcquireSpinLock(lock);
+
+            if (self->pending != 0) {
+                self->pending;
+                out[1] = (extended ? 0x8f000000U : 0x81000000U) | address;
+                out[2] = data;
+                out[3] = 0xc0000000;
+                fn_82643C30(batch, out, out + 4);
+                out += 4;
+                issued = 1;
+                self->pending += count;
+            }
+            KfReleaseSpinLock(lock, irql);
+            if (issued) {
+                return out;
+            }
+        }
+        feature = (~self->flags >> 8) & 1;
+        hasTarget = self->firstTarget != 0 || self->secondTarget != 0;
+        if (feature && extended && hasTarget) {
+            self->pending;
+            self->pending += count + 1;
+            fn_8264F3F0(self, data, address, batch, 0x8f000000U);
+        } else {
+            unsigned int packet[2];
+
+            self->pending;
+            self->pending += count;
+            packet[1] = data;
+            packet[0] = Encode(address, extended);
+            fn_82644568(self, packet, 1);
+        }
+    }
+    return out;
+}

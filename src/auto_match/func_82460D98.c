@@ -1,71 +1,72 @@
-extern int fn_8249ABC0();
-extern int fn_8249D980();
-extern int fn_8249DA08();
-extern int fn_824BF8A8();
-extern unsigned int iStack_3c;
-extern unsigned int uStack_40;
+typedef struct { int first; int second; } Pair_82460D98;
+typedef struct { char pad[0x20]; int counter; } Ctx_82460D98;
+typedef struct { char pad[0x110]; Ctx_82460D98 *ctx; } G_82460D98;
+typedef struct {
+    char pad0[0x54];
+    int state;
+    char pad1[0xb4 - 0x58];
+    int cur1;
+    int cur2;
+    int id1;
+    int id2;
+} Obj_82460D98;
+extern G_82460D98 *fn_8249ABC0();
+extern Ctx_82460D98 *fn_8249D980(Ctx_82460D98 *, int);
+extern void fn_8249DA08(Ctx_82460D98 *, int);
+extern void fn_824BF8A8(void *, Pair_82460D98 *);
 
-
-void fn_82460D98(int param_1)
-
+void fn_82460D98(Obj_82460D98 *o)
 {
-  int iVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  struct { unsigned int first; int second; } stack_pair_40;
+    int v = 1;
+    Ctx_82460D98 *c;
+    Pair_82460D98 p;
+    int n;
 
-  
-  iVar4 = 1;
-  switch(*(unsigned int *)(param_1 + 0x54)) {
-  case 0:
-  case 2:
-  case 4:
-  case 6:
-  case 7:
-  case 8:
-  case 9:
-    iVar4 = 0;
-    break;
-  case 1:
-  case 3:
-  case 5:
-    iVar4 = 1;
-  }
-  if (*(int *)(param_1 + 0xb4) != iVar4) {
-    iVar2 = fn_8249ABC0();
-    iVar2 = *(int *)(iVar2 + 0x110);
-    if (*(int *)(param_1 + 0xbc) != -1) {
-      iVar2 = fn_8249D980();
-      *(unsigned int *)(param_1 + 0xbc) = 0xffffffff;
+    switch (o->state) {
+    case 0:
+    case 2:
+    case 4:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        v = 0;
+        break;
+    case 1:
+    case 3:
+    case 5:
+        v = 1;
     }
-    if (iVar4 == 0) {
-      iVar1 = *(int *)(iVar2 + 0x20);
-      stack_pair_40.first = 0;
-      *(int *)(iVar2 + 0x20) = iVar1 + 1;
-      stack_pair_40.second = iVar1;
-      fn_824BF8A8(iVar2,&stack_pair_40.first);
-      *(int *)(param_1 + 0xbc) = iVar1;
+    if (o->cur1 != v) {
+        c = fn_8249ABC0()->ctx;
+        if (o->id1 != -1) {
+            c = fn_8249D980(c, o->id1);
+            o->id1 = -1;
+        }
+        if (v == 0) {
+            n = c->counter;
+            p.first = 0;
+            c->counter = n + 1;
+            p.second = n;
+            fn_824BF8A8(c, &p);
+            o->id1 = n;
+        }
+        o->cur1 = v;
     }
-    *(int *)(param_1 + 0xb4) = iVar4;
-  }
-  if (*(int *)(param_1 + 0xb8) != iVar4) {
-    iVar2 = fn_8249ABC0();
-    uVar3 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x110);
-    if (*(int *)(param_1 + 0xc0) != -1) {
-      fn_8249DA08(uVar3);
-      *(unsigned int *)(param_1 + 0xc0) = 0xffffffff;
+    if (o->cur2 != v) {
+        c = fn_8249ABC0()->ctx;
+        if (o->id2 != -1) {
+            fn_8249DA08(c, o->id2);
+            o->id2 = -1;
+        }
+        if (v == 0) {
+            n = c->counter;
+            p.first = 0;
+            c->counter = n + 1;
+            p.second = n;
+            fn_824BF8A8((char *)c + 0x10, &p);
+            o->id2 = n;
+        }
+        o->cur2 = v;
     }
-    if (iVar4 == 0) {
-      iVar2 = *(int *)((int)uVar3 + 0x20);
-      stack_pair_40.first = 0;
-      *(int *)((int)uVar3 + 0x20) = iVar2 + 1;
-      stack_pair_40.second = iVar2;
-      fn_824BF8A8(uVar3 + 0x10,&stack_pair_40.first);
-      *(int *)(param_1 + 0xc0) = iVar2;
-    }
-    *(int *)(param_1 + 0xb8) = iVar4;
-  }
-  return;
 }
-

@@ -1,26 +1,31 @@
-extern int fn_827B5F38();
-extern int fn_827B6E70();
+typedef struct {
+    int pad0;
+    int format;
+    int frameSize;
+    int rate;
+    unsigned int total;
+    unsigned int block;
+    unsigned int count;
+    char pad1c[0x5c];
+    char buffer[4];
+    int bufferSize;
+} Stream_827B6F18;
+extern void fn_827B6E70(Stream_827B6F18 *s);
+extern void fn_827B5F38(void *buffer, unsigned int size, int flags);
 
-
-void fn_827B6F18(int param_1,unsigned int param_2,int param_3,unsigned int param_4,unsigned int param_5,
-                  unsigned __int64 param_6)
-
+void fn_827B6F18(Stream_827B6F18 *s, int format, int frameSize, int rate, unsigned int total, unsigned int block)
 {
-  int iVar1;
-  __int64 lVar2;
-  
-  fn_827B6E70();
-  *(unsigned int *)(param_1 + 4) = param_2;
-  *(int *)(param_1 + 8) = param_3;
-  *(unsigned int *)(param_1 + 0xc) = param_4;
-  iVar1 = (int)((unsigned __int64)param_5 / (param_6 & 0xffffffff));
-  lVar2 = (__int64)iVar1 * (__int64)param_3;
-  *(unsigned int *)(param_1 + 0x10) = param_5;
-  *(int *)(param_1 + 0x14) = (int)param_6;
-  *(int *)(param_1 + 0x18) = iVar1;
-  trapWord(6,param_6,0);
-  fn_827B5F38(param_1 + 0x78,lVar2,0);
-  *(int *)(param_1 + 0x7c) = (int)lVar2;
-  return;
+    unsigned int count;
+    int size;
+    fn_827B6E70(s);
+    s->format = format;
+    s->frameSize = frameSize;
+    s->rate = rate;
+    count = total / block;
+    size = count * frameSize;
+    s->total = total;
+    s->block = block;
+    s->count = count;
+    fn_827B5F38(s->buffer, size, 0);
+    s->bufferSize = size;
 }
-

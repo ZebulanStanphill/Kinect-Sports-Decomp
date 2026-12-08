@@ -1,49 +1,62 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
-extern int fn_8236A928();
-extern int fn_8236BA88();
+typedef struct List_822B0950 {
+    int pad0[2];
+    unsigned int count; /* 0x08 */
+} List_822B0950;
 
+typedef struct Item_822B0950 {
+    List_822B0950 **lists; /* 0x00 */
+    int pad4[3];
+    int cur; /* 0x10 */
+} Item_822B0950;
 
-void fn_822B0950(int param_1,unsigned __int64 param_2)
+typedef struct Info_822B0950 {
+    char pad0[0x1c];
+    unsigned int type; /* 0x1c */
+} Info_822B0950;
 
+typedef struct Elem_822B0950 {
+    char pad0[0x110];
+    Info_822B0950 *info; /* 0x110 */
+} Elem_822B0950;
+
+typedef struct Self_822B0950 {
+    char pad0[0xc];
+    Item_822B0950 *item; /* 0x0c */
+    void *target;        /* 0x10 */
+} Self_822B0950;
+
+extern Elem_822B0950 *fn_822ABA88(List_822B0950 *list, unsigned int index);
+extern void fn_8236A928(void *target, Elem_822B0950 *elem, int mode);
+extern void fn_8236BA88(Item_822B0950 *item);
+
+void fn_822B0950(Self_822B0950 *self, int alternate)
 {
-  bool bVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  
-  piVar2 = *(int **)(param_1 + 0xc);
-  uVar8 = ZEXT48(piVar2);
-  uVar6 = 0;
-  uVar3 = *(unsigned int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8);
-  if (uVar3 != 0) {
-    uVar7 = (unsigned __int64)*(unsigned int *)(piVar2[4] * 4 + *piVar2);
-    do {
-      uVar4 = fn_822ABA88(*(unsigned int *)(((int *)uVar8)[4] * 4 + *(int *)uVar8));
-      iVar5 = fn_822ABA88(uVar7);
-      iVar5 = *(int *)(*(int *)(iVar5 + 0x110) + 0x1c);
-      if ((int)param_2 == 0) {
-        if (iVar5 == 0xc) goto code_r0x822b0a24;
-        bVar1 = iVar5 == 0x10;
-      }
-      else {
-        if (iVar5 == 0xc) goto code_r0x822b0a24;
-        bVar1 = iVar5 == 0xd;
-      }
-      if ((bVar1) || (iVar5 == 0x1d)) {
-code_r0x822b0a24:
-        fn_8236A928(*(unsigned int *)(param_1 + 0x10),uVar4,2);
-        return;
-      }
-      uVar6 = uVar6 + 1;
-    } while ((uVar6 & 0xffffffff) < (unsigned __int64)uVar3);
-  }
-  fn_8236BA88(uVar8);
-  return;
-}
+    Item_822B0950 *item = self->item;
+    unsigned int i = 0;
+    unsigned int count = self->item->lists[self->item->cur]->count;
+    List_822B0950 *list;
+    unsigned int type;
+    Elem_822B0950 *elem;
 
+    if (count != 0) {
+        list = item->lists[item->cur];
+        do {
+            elem = fn_822ABA88(item->lists[item->cur], i);
+            type = fn_822ABA88(list, i)->info->type;
+            if (alternate != 0) {
+                if (type == 0xc || type == 0xd || type == 0x1d) {
+                    fn_8236A928(self->target, elem, 2);
+                    return;
+                }
+                i++;
+            } else {
+                if (type == 0xc || type == 0x10 || type == 0x1d) {
+                    fn_8236A928(self->target, elem, 2);
+                    return;
+                }
+                i++;
+            }
+        } while (i < count);
+    }
+    fn_8236BA88(item);
+}

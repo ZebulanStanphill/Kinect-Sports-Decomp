@@ -1,108 +1,98 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_8255CC00();
-extern void fn_8258B2F0();
-extern int fn_8258B3F8();
-extern int fn_8258B720();
-extern int fn_825BC348();
-extern int fn_826299A8();
-extern int vectorAddFloatingPoint();
-extern int vectorSubtractFloatingPoint();
+extern __vector4 __vsubfp(__vector4, __vector4);
+extern __vector4 __vaddfp(__vector4, __vector4);
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct {
+    unsigned short type;
+    unsigned char pad[0x1e];
+    __vector4 center; /* 0x20 */
+    float extent[3];  /* 0x30 */
+    unsigned char pad2[0x10];
+    float distance; /* 0x4c */
+} Shape_8255CA20;
 
-void fn_8255CA20(int param_1,ushort *param_2,int param_3)
+typedef struct {
+    void *world;
+    unsigned int pad;
+    unsigned char tree[0x78];
+    unsigned char busy[0x34]; /* 0x80 */
+} Query_8255CA20;
 
+typedef struct {
+    unsigned char pad[0x6d4];
+    Query_8255CA20 query;
+} Owner_8255CA20;
+
+typedef int (*Visitor_8255CA20)(void *, void *);
+
+typedef struct {
+    Shape_8255CA20 *shape;
+    Visitor_8255CA20 visitor;
+    void *context;
+} Visit_8255CA20;
+
+typedef struct {
+    unsigned int first;
+    unsigned int last;
+} Bounds_8255CA20;
+
+extern int fn_826299A8(void *, void *);
+extern int fn_8255CC00(void *, void *);
+extern unsigned int fn_825BC348(Query_8255CA20 *);
+extern void fn_8258B2F0(Query_8255CA20 *, const __vector4 *, float, Visitor_8255CA20, unsigned int, void *);
+extern void fn_8258B3F8(void *, const __vector4 *, const __vector4 *, unsigned int *, unsigned int *);
+extern void fn_8258B720(void *, void *, const __vector4 *, const __vector4 *, unsigned int *, unsigned int *,
+                        Visitor_8255CA20, unsigned int, void *);
+
+void fn_8255CA20(Owner_8255CA20 *self, Shape_8255CA20 *shape, void *context)
 {
-  float fVar1;
-  ushort uVar2;
-  undefined4 *puVar3;
-  int in_r0;
-  undefined4 *puVar4;
-  int iVar5;
-  int iVar6;
-  code *pcVar7;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs45 [16];
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  undefined4 uVar11;
-  undefined4 in_register_000100c0;
-  undefined4 in_register_000100c4;
-  undefined4 in_register_000100c8;
-  undefined4 in_vr12;
-  undefined1 auStack_90 [4];
-  undefined1 auStack_8c [12];
-  ushort *puStack_80;
-  code *pcStack_7c;
-  int iStack_78;
-  undefined1 auStack_70 [16];
-  undefined1 auStack_60 [16];
-  
-  puVar4 = (undefined4 *)(param_1 + 0x6d4);
-  pcVar7 = fn_826299A8;
-  iVar6 = param_3;
-  iVar5 = fn_825BC348(puVar4);
-  uVar2 = *param_2;
-  if (uVar2 == 0) {
-    fVar1 = *(float *)(param_2 + 0x1c);
-  }
-  else {
-    if (uVar2 == 1) {
-      puStack_80 = *(ushort **)(param_2 + 0x18);
-      pcStack_7c = *(code **)(param_2 + 0x1a);
-      iStack_78 = *(int *)(param_2 + 0x1c);
-      puVar3 = (undefined4 *)((int)&puStack_80 + in_r0 & 0xfffffff0);
-      uVar8 = *puVar3;
-      uVar9 = puVar3[1];
-      uVar10 = puVar3[2];
-      uVar11 = puVar3[3];
-      vectorSubtractFloatingPoint(in_vs45,in_vs32);
-      vectorAddFloatingPoint(in_vs45,in_vs32);
-      puVar3 = (undefined4 *)((uint)(auStack_60 + in_r0) & 0xfffffff0);
-      *puVar3 = in_register_000100c0;
-      puVar3[1] = in_register_000100c4;
-      puVar3[2] = in_register_000100c8;
-      puVar3[3] = in_vr12;
-      puVar3 = (undefined4 *)((uint)(auStack_70 + in_r0) & 0xfffffff0);
-      *puVar3 = uVar8;
-      puVar3[1] = uVar9;
-      puVar3[2] = uVar10;
-      puVar3[3] = uVar11;
-      fn_8258B3F8(param_1 + 0x6dc,auStack_60,auStack_70,auStack_8c,auStack_90);
-      fn_8258B720(*puVar4,param_1 + 0x6dc,auStack_60,auStack_70,auStack_8c,auStack_90,
-                  0xffffffff826299a8,iVar5);
-      goto LAB_8255cb38;
+    Query_8255CA20 *query = &self->query;
+    Visitor_8255CA20 visitor = fn_826299A8;
+    unsigned int slot = fn_825BC348(query);
+    Bounds_8255CA20 bounds;
+
+    union {
+        __vector4 vector;
+
+        struct {
+            float x;
+            float y;
+            float z;
+            unsigned int w;
+        } components;
+    } extent;
+
+    __vector4 max;
+    __vector4 min;
+    void *tree;
+
+    switch (shape->type) {
+    case 2: {
+        Visit_8255CA20 visit;
+
+        visit.visitor = visitor;
+        visit.context = context;
+        visit.shape = shape;
+        fn_8258B2F0(query, &shape->center, shape->distance, fn_8255CC00, slot, &visit);
+        break;
     }
-    if (2 < uVar2) goto LAB_8255cb38;
-    fVar1 = *(float *)(param_2 + 0x26);
-    pcStack_7c = fn_826299A8;
-    pcVar7 = fn_8255CC00;
-    puStack_80 = param_2;
-    iStack_78 = param_3;
-  }
-  fn_8258B2F0(puVar4,param_2 + 0x10,fVar1,iVar6,(int)pcVar7,iVar5);
-LAB_8255cb38:
-  *(undefined1 *)(iVar5 + param_1 + 0x754) = 0;
-  return;
+    case 1:
+        extent.components.x = shape->extent[0];
+        extent.components.y = shape->extent[1];
+        extent.components.z = shape->extent[2];
+        extent.components.w = 0;
+        tree = query->tree;
+        min = __vsubfp(shape->center, extent.vector);
+        max = __vaddfp(shape->center, extent.vector);
+        fn_8258B3F8(tree, &min, &max, &bounds.last, &bounds.first);
+        fn_8258B720(query->world, tree, &min, &max, &bounds.last, &bounds.first, visitor, slot, context);
+        break;
+    case 0:
+        fn_8258B2F0(query, &shape->center, shape->extent[2], visitor, slot, context);
+        break;
+    }
+    self->query.busy[slot] = 0;
 }

@@ -1,32 +1,43 @@
-extern unsigned int iStack_c;
+typedef struct { char pad[0x1c]; int flag; float val; } Elem_82388648;
+typedef struct { Elem_82388648 **base; char pad[0xc]; int idx; } Cont_82388648;
+typedef struct {
+    char pad0[8];
+    Cont_82388648 ***ref;
+    char pad1[0x208 - 0xc];
+    float f208;
+    char pad2[0xa84 - 0x20c];
+    int cnt84;
+    int pad88;
+    int sum8c;
+    int pad90;
+    int pad94;
+    unsigned max98;
+    unsigned min9c;
+} Stats_82388648;
+typedef struct { int pad[2]; Stats_82388648 *s; } Owner_82388648;
 
-
-void fn_82388648(int param_1)
-
+void fn_82388648(Owner_82388648 *p)
 {
-  unsigned int uVar1;
-  float fVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iStack_c;
-  
-  iVar3 = *(int *)(param_1 + 8);
-  fVar2 = *(float *)(*(int *)((*(int **)**(unsigned int **)(iVar3 + 8))[4] * 4 +
-                             **(int **)**(unsigned int **)(iVar3 + 8)) + 0x20);
-  *(int *)(iVar3 + 0xa84) = *(int *)(iVar3 + 0xa84) + 1;
-  uVar1 = (unsigned int)fVar2;
-  uVar4 = *(unsigned int *)(iVar3 + 0xa9c);
-  if (*(unsigned int *)(iVar3 + 0xa98) < uVar1) {
-    *(unsigned int *)(iVar3 + 0xa98) = uVar1;
-    *(unsigned int *)
-     (*(int *)((*(int **)**(unsigned int **)(iVar3 + 8))[4] * 4 +
-              **(int **)**(unsigned int **)(iVar3 + 8)) + 0x1c) = 1;
-  }
-  if ((uVar1 != 0) && ((uVar1 < uVar4 || (uVar4 == 0)))) {
-    *(unsigned int *)(iVar3 + 0xa9c) = uVar1;
-  }
-  iStack_c = (int)(__int64)*(float *)(iVar3 + 0x208);
-  *(int *)(iVar3 + 0xa8c) = iStack_c + *(int *)(iVar3 + 0xa8c);
-  return;
-}
+    Stats_82388648 *s = p->s;
+    unsigned v;
+    unsigned minv;
+    unsigned maxv;
+    Cont_82388648 *c;
+    int *pCnt84;
 
+    c = **s->ref;
+    v = (int)c->base[c->idx]->val;
+    pCnt84 = &s->cnt84;
+    (*pCnt84) = (*pCnt84) + 1;
+    minv = s->min9c;
+    maxv = s->max98;
+    if (v > maxv) {
+        s->max98 = v;
+        c = **p->s->ref;
+        c->base[c->idx]->flag = 1;
+    }
+    if (v != 0 && (v < minv || minv == 0)) {
+        s->min9c = v;
+    }
+    s->sum8c = (unsigned)s->f208 + s->sum8c;
+}

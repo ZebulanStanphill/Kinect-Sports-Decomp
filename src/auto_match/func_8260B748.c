@@ -1,44 +1,44 @@
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Sample_8260B748 {
+    int first;
+    int second;
+    int third;
+    int fourth;
+    float pairs[2][2];
+    int fifth;
+    int sixth;
+} Sample_8260B748;
 
+typedef struct Object_8260B748 {
+    int padding;
+    Sample_8260B748 samples[2]; // 0x04
+    float first[32];            // 0x54
+    float second[32];           // 0xd4
+} Object_8260B748;
 
-void fn_8260B748(int param_1)
-
+static __forceinline void ResetSample(Sample_8260B748 *sample)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  
-  uVar1 = ltcg_pool_0_0f;
-  puVar4 = (unsigned int *)(param_1 + 8);
-  lVar3 = 2;
-  do {
-    puVar4[2] = 0;
-    puVar4[-1] = 0;
-    *puVar4 = 0;
-    puVar2 = puVar4 + 1;
-    puVar4[1] = 0;
-    lVar5 = 2;
-    do {
-      puVar2[3] = uVar1;
-      puVar2 = puVar2 + 2;
-      *puVar2 = uVar1;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-    puVar4[7] = 0;
-    lVar3 = lVar3 + -1;
-    puVar4[8] = 0;
-    puVar4 = puVar4 + 10;
-  } while (lVar3 != 0);
-  puVar4 = (unsigned int *)(param_1 + 0xd0);
-  lVar3 = 0x20;
-  do {
-    puVar4[-0x1f] = uVar1;
-    puVar4 = puVar4 + 1;
-    *puVar4 = uVar1;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  return;
+    int j;
+    sample->fourth = 0;
+    sample->first = 0;
+    sample->second = 0;
+    sample->third = 0;
+    for (j = 0; j < 2; j++) {
+        sample->pairs[j][1] = 0.0f;
+        sample->pairs[j][0] = 0.0f;
+    }
+    sample->fifth = 0;
+    sample->sixth = 0;
 }
 
+void fn_8260B748(Object_8260B748 *self)
+{
+    int i;
+    for (i = 0; i < 2; i++) {
+        Sample_8260B748 *sample = &self->samples[i];
+        ResetSample(sample);
+    }
+    for (i = 0; i < 32; i++) {
+        self->first[i] = 0.0f;
+        self->second[i] = 0.0f;
+    }
+}

@@ -1,46 +1,59 @@
-unsigned __int64 fn_82A54648(int *param_1,int param_2)
+typedef struct Timeline_82A54648 {
+    short count;
+    char pad2[6];
+    short *positions;
+    short *base;
+} Timeline_82A54648;
 
+typedef struct Track_82A54648 {
+    char pad0[0x72];
+    short index;
+    char pad74[0x1a8 - 0x74];
+    Timeline_82A54648 *timeline;
+    char pad1ac[0x6f0 - 0x1ac];
+} Track_82A54648;
+
+typedef struct Tracks_82A54648 {
+    char pad0[0x100];
+    int limit;
+    char pad104[0x3c];
+    Track_82A54648 *tracks;
+    char pad144[0x100];
+    short count;
+    char pad246[2];
+    short *indices;
+} Tracks_82A54648;
+
+typedef struct Player_82A54648 {
+    Tracks_82A54648 *source;
+    char pad4[0xd4];
+    int pending;
+} Player_82A54648;
+
+int fn_82A54648(Player_82A54648 *self, int value)
 {
-  int iVar1;
-  short *psVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  short sVar6;
-  
-  iVar1 = *param_1;
-  if (param_2 == 0) {
-    param_1[0x36] = 1;
-  }
-  else if (0 < *(short *)(iVar1 + 0x244)) {
-    iVar3 = 0;
-    iVar5 = 0;
-    do {
-      iVar5 = *(short *)(iVar5 + *(int *)(iVar1 + 0x248)) * 0x6f0 + *(int *)(iVar1 + 0x140);
-      sVar6 = *(short *)(iVar5 + 0x72);
-      if ((int)*(short *)(sVar6 * 2 + *(int *)(*(int *)(iVar5 + 0x1a8) + 8)) +
-          (int)**(short **)(*(int *)(iVar5 + 0x1a8) + 0xc) < *(int *)(iVar1 + 0x100)) {
-        iVar4 = sVar6 * 2;
-        *(short *)(*(int *)(*(int *)(iVar5 + 0x1a8) + 8) + iVar4 + 2) = (short)param_2;
-        psVar2 = *(short **)(*(int *)(iVar5 + 0x1a8) + 0xc);
-        *psVar2 = *(short *)(*(int *)(*(int *)(iVar5 + 0x1a8) + 8) + iVar4) + *psVar2;
-        if (*(int *)(iVar1 + 0x100) <
-            (int)*(short *)(*(int *)(*(int *)(iVar5 + 0x1a8) + 8) + iVar4 + 2) +
-            (int)**(short **)(*(int *)(iVar5 + 0x1a8) + 0xc)) {
-          return 0xffffffff80040002;
-        }
-        **(short **)(iVar5 + 0x1a8) = **(short **)(iVar5 + 0x1a8) + 1;
-      }
-      else {
-        param_1[0x36] = 1;
-        *(short *)((sVar6 + 1) * 2 + *(int *)(*(int *)(iVar5 + 0x1a8) + 8)) = (short)param_2;
-      }
-      sVar6 = (short)iVar3 + 1;
-      iVar3 = (int)sVar6;
-      iVar5 = iVar3 << 1;
-    } while (sVar6 < *(short *)(iVar1 + 0x244));
-    return 0;
-  }
-  return 0;
-}
+    Tracks_82A54648 *source = self->source;
+    short i;
 
+    if (value == 0) {
+        self->pending = 1;
+        return 0;
+    }
+    for (i = 0; i < source->count; ++i) {
+        Track_82A54648 *track = &source->tracks[source->indices[i]];
+        short index = track->index;
+        int limit = source->limit;
+        if (track->timeline->positions[index] + *track->timeline->base >= limit) {
+            self->pending = 1;
+            track->timeline->positions[(int)index + 1] = (short)value;
+        } else {
+            track->timeline->positions[index + 1] = (short)value;
+            *track->timeline->base += track->timeline->positions[index];
+            if (track->timeline->positions[index + 1] + *track->timeline->base > source->limit) {
+                return (int)0x80040002;
+            }
+            ++track->timeline->count;
+        }
+    }
+    return 0;
+}

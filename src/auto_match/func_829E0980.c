@@ -1,68 +1,65 @@
+typedef struct { unsigned base; unsigned cap; unsigned used; } Acc;
 extern int fn_829E08A8();
-extern int fn_82F63CA0();
-extern int fn_82F691F0();
+extern void *memmove(void *, const void *, unsigned);
+extern void *memset(void *, int, unsigned);
 
-
-unsigned __int64
-fn_829E0980(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,int *param_5)
-
+int fn_829E0980(unsigned *p, int a2, int a3, int a4, Acc *q)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  if (param_1 == (unsigned int *)0x0) {
-    return 0xffffffff80004005;
+  unsigned w0;
+  unsigned ofs0;
+  unsigned cnt0;
+  unsigned sz0;
+  unsigned end0;
+  unsigned w1;
+  unsigned ofs1;
+  unsigned cnt1;
+  unsigned end1;
+  unsigned d;
+  int hr;
+  if (p == 0) {
+    return 0x80004005;
   }
-  uVar6 = *param_1;
-  uVar2 = uVar6 >> 0xe;
-  uVar4 = uVar6 >> 3 & 0x7fe;
-  uVar8 = uVar4 + uVar2;
-  if ((param_1[1] & 0xfffe0000) == 0) {
-    uVar5 = fn_829E08A8(param_1,param_5,param_2,param_3,param_4);
-    if ((int)uVar5 < 0) {
-      return uVar5;
+  w0 = *p;
+  ofs0 = w0 >> 14;
+  sz0 = (w0 >> 3) & 0x7fe;
+  cnt0 = (w0 >> 4) & 0x3ff;
+  end0 = sz0 + ofs0;
+  if ((p[1] & 0xfffe0000) == 0) {
+    hr = fn_829E08A8(p, q, a2, a3, a4);
+    if (hr < 0) {
+      return hr;
     }
-    uVar6 = (*param_1 >> 3 & 0x7fe) + (*param_1 >> 0xe) + param_5[2];
-    param_5[2] = uVar6;
-    if ((unsigned int)param_5[1] < uVar6) {
-      param_5[2] = (param_5[2] - (*param_1 >> 3 & 0x7fe)) - (*param_1 >> 0xe);
-      return 0xffffffff8007000e;
+    q->used = ((*p >> 3) & 0x7fe) + (*p >> 14) + q->used;
+    if (q->used > q->cap) {
+      q->used = q->used - ((*p >> 3) & 0x7fe) - (*p >> 14);
+      return 0x8007000e;
     }
-  }
-  else {
-    uVar5 = fn_829E08A8(param_1,param_5,param_2,param_3,param_4);
-    if ((int)uVar5 < 0) {
-      return uVar5;
+  } else {
+    hr = fn_829E08A8(p, q, a2, a3, a4);
+    if (hr < 0) {
+      return hr;
     }
-    uVar1 = *param_1;
-    uVar3 = uVar1 >> 0xe;
-    uVar7 = (uVar1 >> 3 & 0x7fe) + uVar3;
-    if (uVar8 < uVar7) {
-      if ((unsigned int)param_5[1] <= param_5[2] + (uVar7 - uVar8)) {
-        return 0xffffffff8007000e;
+    w1 = *p;
+    ofs1 = w1 >> 14;
+    cnt1 = (w1 >> 4) & 0x3ff;
+    end1 = ((w1 >> 3) & 0x7fe) + ofs1;
+    if (end1 > end0) {
+      d = end1 - end0;
+      if (q->used + d >= q->cap) {
+        return 0x8007000e;
       }
-      fn_82F63CA0(uVar7 + (int)param_1,uVar8 + (int)param_1,
-                   ((param_5[2] - uVar2) - (int)param_1) + *param_5);
-      if (uVar3 != uVar2) {
-        fn_82F63CA0(uVar3 + (int)param_1,uVar2 + (int)param_1,uVar4);
+      memmove((char *)p + end1, (char *)p + end0, q->used - ofs0 - (unsigned)p + q->base);
+      if (ofs1 != ofs0) {
+        memmove((char *)p + ofs1, (char *)p + ofs0, sz0);
       }
-      if (((uVar1 >> 4 & 0x3ff) - (uVar6 >> 4 & 0x3ff) & 0x7fffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(uVar4 + uVar3 + (int)param_1,0);
+      if (((cnt1 - cnt0) << 1) != 0) {
+        memset((char *)p + (sz0 + ofs1), 0, (cnt1 - cnt0) << 1);
       }
-      if (uVar3 != uVar2) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(uVar2 + (int)param_1,0);
+      if (ofs1 - ofs0 != 0) {
+        memset((char *)p + ofs0, 0, ofs1 - ofs0);
       }
-      param_5[2] = param_5[2] + (uVar7 - uVar8);
+      q->used = q->used + d;
     }
   }
   return 0;
 }
-

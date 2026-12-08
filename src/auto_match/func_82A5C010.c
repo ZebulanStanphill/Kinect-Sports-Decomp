@@ -1,31 +1,22 @@
-extern unsigned int *auStack_2c;
-extern int fn_82A5BF30();
-extern int fn_82A772B0();
-extern int fn_82A78868();
-extern unsigned int uStack_30;
+extern int fn_82A5BF30(int, int, int, int, int, int, int *);
+extern void fn_82A772B0(int, int);
+extern int fn_82A78868(int, int, int, int, int, int, int *);
 
-
-__int64 fn_82A5C010(unsigned __int64 param_1, unsigned __int64 param_2, unsigned int *param_3, unsigned __int64 param_4, unsigned __int64 param_5, unsigned __int64 param_6, unsigned __int64 param_7, unsigned __int64 param_8, unsigned int in_stack_00000054, unsigned int in_stack_0000005c, unsigned int in_stack_00000064, unsigned int in_stack_0000006c, unsigned int in_stack_00000074)
-
+int fn_82A5C010(int param_1, int param_2, int *param_3, int param_4, int param_5,
+                int param_6, int param_7, int param_8, int param_9, int param_10,
+                int param_11, int param_12, int param_13)
 {
-  __int64 lVar1;
+    int r;
+    int a = 0;
+    int b = 0;
 
-
-
-
-
-  unsigned int uStack_30;
-  unsigned int auStack_2c;
-  
-  uStack_30 = 0;
-  auStack_2c = 0;
-  lVar1 = fn_82A78868(param_4,param_5,param_6,param_7,param_8,in_stack_00000054,&uStack_30);
-  if ((-1 < lVar1) &&
-     (lVar1 = fn_82A5BF30(param_1,in_stack_0000006c,param_2,uStack_30,in_stack_0000005c,
-                            in_stack_00000074,&auStack_2c), -1 < lVar1)) {
-    fn_82A772B0(uStack_30,in_stack_00000064);
-    *param_3 = auStack_2c;
-  }
-  return lVar1;
+    r = fn_82A78868(param_4, param_5, param_6, param_7, param_8, param_9, &a);
+    if (r >= 0) {
+        r = fn_82A5BF30(param_1, param_12, param_2, a, param_10, param_13, &b);
+        if (r >= 0) {
+            fn_82A772B0(a, param_11);
+            *param_3 = b;
+        }
+    }
+    return r;
 }
-

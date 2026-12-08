@@ -1,48 +1,63 @@
-extern unsigned int *auStack_30;
-extern int fn_82FF9FA8();
-extern int fn_82FFBCA8();
-extern int fn_82FFCC78();
-extern int fn_82FFCF20();
-extern int fn_82FFE000();
-extern int fn_8302B550();
-extern unsigned int iStack_38;
-extern unsigned int uStack_34;
-extern unsigned int uStack_3c;
+typedef struct Node_82FFD3E8 Node_82FFD3E8;
 
+typedef struct Iterator_82FFD3E8 {
+    Node_82FFD3E8 **buckets; /* 0x00 */
+    unsigned int index;      /* 0x04 */
+    Node_82FFD3E8 *node;     /* 0x08 */
+    Node_82FFD3E8 *previous; /* 0x0c */
+} Iterator_82FFD3E8;
 
-void fn_82FFD3E8(__int64 param_1)
+typedef struct Manager_82FFD3E8 {
+    char pad0[0x39c];
+    char table[4]; /* 0x39c */
+} Manager_82FFD3E8;
 
+extern void fn_82FFCF20(void);
+extern void fn_82FFCC78(Manager_82FFD3E8 *self);
+extern Node_82FFD3E8 **fn_8302B550(void *table);
+extern Iterator_82FFD3E8 *fn_82FFE000(Iterator_82FFD3E8 *result, Node_82FFD3E8 **buckets, Iterator_82FFD3E8 *it);
+extern void fn_82FF9FA8(Node_82FFD3E8 *node);
+extern void fn_82FFBCA8(Node_82FFD3E8 *node, int arg);
+
+void fn_82FFD3E8(Manager_82FFD3E8 *self)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  int *piStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  unsigned int uStack_34;
-  unsigned char auStack_30 [24];
-  
-  fn_82FFCF20();
-  fn_82FFCC78(param_1);
-  piVar2 = (int *)fn_8302B550(param_1 + 0x39c);
-  iStack_38 = *piVar2;
-  uStack_3c = 0;
-  uStack_34 = 0;
-  while (piStack_40 = piVar2, iStack_38 == 0) {
-    uStack_3c = uStack_3c + 1;
-    if (0x1e < uStack_3c) goto joined_r0x82ffd46c;
-    iStack_38 = piVar2[uStack_3c];
-  }
-  do {
-    iVar1 = iStack_38;
-    puVar3 = (unsigned int *)fn_82FFE000(auStack_30,piVar2,&piStack_40);
-    piStack_40 = (int *)*puVar3;
-    uStack_3c = puVar3[1];
-    iStack_38 = puVar3[2];
-    uStack_34 = puVar3[3];
-    fn_82FF9FA8(iVar1);
-    fn_82FFBCA8(iVar1,1);
-joined_r0x82ffd46c:;} while (iStack_38 != 0);
-  return;
-}
+    Node_82FFD3E8 **buckets;
+    Node_82FFD3E8 *node;
+    Iterator_82FFD3E8 it;
+    Iterator_82FFD3E8 next;
+    Iterator_82FFD3E8 *result;
+    Iterator_82FFD3E8 *dst;
+    Node_82FFD3E8 **b;
+    unsigned int i;
+    Node_82FFD3E8 *n;
+    Node_82FFD3E8 *p;
 
+    fn_82FFCF20();
+    fn_82FFCC78(self);
+    buckets = fn_8302B550(self->table);
+    it.buckets = buckets;
+    it.index = 0;
+    it.node = buckets[0];
+    it.previous = 0;
+    while (it.node == 0) {
+        if (++it.index >= 0x1f) {
+            break;
+        }
+        it.node = buckets[it.index];
+    }
+    while (it.node != 0) {
+        node = it.node;
+        result = fn_82FFE000(&next, buckets, &it);
+        dst = &it;
+        b = result->buckets;
+        i = result->index;
+        n = result->node;
+        p = result->previous;
+        dst->buckets = b;
+        dst->index = i;
+        dst->node = n;
+        dst->previous = p;
+        fn_82FF9FA8(node);
+        fn_82FFBCA8(node, 1);
+    }
+}

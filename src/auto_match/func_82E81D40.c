@@ -1,60 +1,60 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Encoder_82E81D40 {
+    char pad00[0x31c];
+    int width; /* 0x31c */
+    int height; /* 0x320 */
+    char pad324[0x7d8];
+    int forceKey; /* 0xafc */
+    char padb00[0x13d8];
+    double bitScale; /* 0x1ed8 */
+    char pad1ee0[0x20];
+    unsigned int bits; /* 0x1f00 */
+    char pad1f04[0xa4];
+    int pending; /* 0x1fa8 */
+    char pad1fac[0x571c];
+    int enabled; /* 0x76c8 */
+    char pad76cc[0xd4];
+    int modeA; /* 0x77a0 */
+    int modeB; /* 0x77a4 */
+    char pad77a8[0x58];
+    int flag7800; /* 0x7800 */
+    int flag7804; /* 0x7804 */
+    char pad7808[0x4];
+    int flag780c; /* 0x780c */
+    char pad7810[0x114];
+    int switchA; /* 0x7924 */
+    int switchB; /* 0x7928 */
+} Encoder_82E81D40;
 
-extern int LZCOUNT();
-extern void fn_82E93388();
-extern unsigned int lbl_83248E44;
+extern int lbl_83248E44;
+extern const double lbl_820A6C58;
 
-void fn_82E81D40(int param_1)
+extern void fn_82E93388(Encoder_82E81D40 *encoder);
 
+void fn_82E81D40(Encoder_82E81D40 *encoder)
 {
-  if (lbl_83248E44 == 0) {
-    if (((double)*(uint *)(param_1 + 0x1f00) * *(double *)(param_1 + 0x1ed8)) /
-        (double)(longlong)(*(int *)(param_1 + 800) * *(int *)(param_1 + 0x31c)) < 0.8) {
-      if (*(int *)(param_1 + 0x76c8) == 0) {
-        *(undefined4 *)(param_1 + 0xafc) = 1;
-      }
-      else {
-        if (*(int *)(param_1 + 0x7924) == 0) {
-          *(undefined4 *)(param_1 + 0x7804) = 0;
-          *(undefined4 *)(param_1 + 0x7800) = 0;
-          *(undefined4 *)(param_1 + 0x780c) = 0;
+    if (lbl_83248E44 == 0) {
+        if ((double)encoder->bits * encoder->bitScale / (double)(encoder->height * encoder->width) < lbl_820A6C58) {
+            if (encoder->enabled != 0) {
+                if (encoder->switchA != 0) {
+                    encoder->flag7804 = 1;
+                    encoder->flag7800 = 1;
+                    encoder->flag780c = 1;
+                } else {
+                    encoder->flag7804 = 0;
+                    encoder->flag7800 = 0;
+                    encoder->flag780c = 0;
+                }
+                if (encoder->switchB != 0) {
+                    encoder->modeB = encoder->modeA == 0;
+                } else {
+                    encoder->modeB = 0;
+                }
+                if (encoder->pending > 0) {
+                    fn_82E93388(encoder);
+                }
+            } else {
+                encoder->forceKey = 1;
+            }
         }
-        else {
-          *(undefined4 *)(param_1 + 0x7804) = 1;
-          *(undefined4 *)(param_1 + 0x7800) = 1;
-          *(undefined4 *)(param_1 + 0x780c) = 1;
-        }
-        if (*(int *)(param_1 + 0x7928) == 0) {
-          *(undefined4 *)(param_1 + 0x77a4) = 0;
-        }
-        else {
-          *(uint *)(param_1 + 0x77a4) = (uint)LZCOUNT(*(undefined4 *)(param_1 + 0x77a0)) >> 5;
-        }
-        if (0 < *(int *)(param_1 + 0x1fa8)) {
-          fn_82E93388(param_1);
-          return;
-        }
-      }
     }
-  }
-  return;
 }

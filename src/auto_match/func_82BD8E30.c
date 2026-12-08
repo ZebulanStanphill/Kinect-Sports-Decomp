@@ -1,84 +1,111 @@
-extern int fn_8265C940();
-extern int fn_82BD81E0();
-extern int fn_82BD88F8();
-extern unsigned int lbl_820E86E0;
-extern unsigned int lbl_820E86E8;
+typedef struct Pool_82BD81E0 {
+    char *headers;
+    char *data;
+    int stride;
+} Pool_82BD81E0;
 
+typedef struct Link_82BD8E30 {
+    char *data;
+    struct Link_82BD8E30 *next;
+} Link_82BD8E30;
 
-__int64 fn_82BD8E30(int param_1,unsigned int *param_2)
+typedef struct Format_82BD8E30 {
+    char padding[0x18];
+    int itemSize;
+} Format_82BD8E30;
 
+typedef struct Device_82BD8E30 {
+    char padding[0x18];
+    Format_82BD8E30 *format;
+} Device_82BD8E30;
+
+typedef struct Queue_82BD8E30 {
+    Pool_82BD81E0 *pool;
+    Link_82BD8E30 *links;
+    unsigned int count;
+    char padding0c[0x1c];
+    unsigned __int64 startLimit;
+    unsigned __int64 endLimit;
+    char padding38[8];
+    int flags;
+    unsigned short format;
+    unsigned short depth;
+    unsigned short width;
+    char padding4a[6];
+    double values[25];
+    double value;
+    double limit;
+    char padding128[0x1c];
+    int enabled;
+    char padding148[0x34];
+    int timeout;
+    Link_82BD8E30 *first;
+    Link_82BD8E30 *last;
+    char padding188[0x14];
+    Device_82BD8E30 *device;
+} Queue_82BD8E30;
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern int fn_82BD81E0(int itemSize, int hdrSize, unsigned int count, int offset, Pool_82BD81E0 **out);
+extern void fn_82BD88F8(unsigned int *queue);
+extern const double lbl_820E86E0;
+extern const double lbl_820E86E8;
+
+int fn_82BD8E30(Device_82BD8E30 *device, Queue_82BD8E30 **out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  int iVar7;
-  __int64 lVar8;
-  
-  piVar3 = (int *)fn_8265C940(0x1a0,0x618a8013);
-  if (piVar3 == (int *)0x0) {
-LAB_82bd8e60:
-    lVar8 = -0x7ff8fff2;
-  }
-  else {
-    piVar3[0x67] = param_1;
-    piVar3[0x10] = 0;
-    uVar2 = lbl_820E86E8;
-    uVar1 = lbl_820E86E0;
-    piVar3[0xc] = 0;
-    piVar3[0xd] = 0xf0;
-    piVar3[10] = 0;
-    piVar3[0xb] = 0xf0;
-    *(unsigned __int64 *)(piVar3 + 0x48) = uVar2;
-    piVar3[2] = 0x1c;
-    *(unsigned __int64 *)(piVar3 + 0x46) = uVar1;
-    *(unsigned short *)(piVar3 + 0x11) = 0xc;
-    *(unsigned short *)(piVar3 + 0x12) = 4;
-    piVar6 = piVar3 + 0x12;
-    *(unsigned short *)((int)piVar3 + 0x46) = 0x1c;
-    lVar8 = 0x19;
-    piVar3[0x5f] = 10;
-    piVar3[0x51] = 1;
-    do {
-      piVar6 = piVar6 + 2;
-      *(unsigned __int64 *)piVar6 = *(unsigned __int64 *)(piVar3 + 0x46);
-      lVar8 = lVar8 + -1;
-    } while (lVar8 != 0);
-    lVar8 = fn_82BD81E0((unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x18) + 0x18) + 2,0x20,piVar3[2],0
-                          ,piVar3);
-    if (-1 < lVar8) {
-      iVar4 = fn_8265C940(piVar3[2] << 3,0x618a0003);
-      piVar3[1] = iVar4;
-      if (iVar4 != 0) {
-        uVar5 = 0;
-        if (piVar3[2] != 0) {
-          iVar4 = 0;
-          do {
-            *(unsigned int *)(piVar3[1] + iVar4) = *(int *)(*piVar3 + 8) * uVar5 + *(int *)(*piVar3 + 4);
-            iVar7 = piVar3[1] + iVar4;
-            *(unsigned int *)(iVar7 + 4) = 0;
-            if (piVar3[0x61] == 0) {
-              piVar3[0x60] = iVar7;
-            }
-            else {
-              *(int *)(piVar3[0x61] + 4) = iVar7;
-            }
-            uVar5 = uVar5 + 1;
-            piVar3[0x61] = iVar7;
-            iVar4 = iVar4 + 8;
-          } while (uVar5 < (unsigned int)piVar3[2]);
-        }
-        goto LAB_82bd8e74;
-      }
-      goto LAB_82bd8e60;
-    }
-  }
-  fn_82BD88F8(piVar3);
-  piVar3 = (int *)0x0;
-LAB_82bd8e74:
-  *param_2 = piVar3;
-  return lVar8;
-}
+    Queue_82BD8E30 *queue;
+    int result;
 
+    queue = (Queue_82BD8E30 *)fn_8265C940(sizeof(*queue), 0x618a8013);
+    if (queue) {
+        int i;
+        double limit;
+        double value;
+
+        queue->device = device;
+        queue->flags = 0;
+        limit = lbl_820E86E8;
+        value = lbl_820E86E0;
+        queue->endLimit = 240;
+        queue->startLimit = 240;
+        queue->limit = limit;
+        queue->count = 28;
+        queue->value = value;
+        queue->format = 12;
+        queue->width = 4;
+        queue->depth = 28;
+        queue->timeout = 10;
+        queue->enabled = 1;
+        for (i = 0; i < 25; ++i) {
+            double *value = &queue->value;
+            queue->values[i] = *value;
+        }
+
+        result = fn_82BD81E0(device->format->itemSize + 2, 32, queue->count, 0, &queue->pool);
+        if (result < 0)
+            goto fail;
+        queue->links = (Link_82BD8E30 *)fn_8265C940(queue->count * sizeof(Link_82BD8E30), 0x618a0003);
+        if (queue->links) {
+            unsigned int index;
+            for (index = 0; index < queue->count; ++index) {
+                Link_82BD8E30 *link;
+                queue->links[index].data = queue->pool->data + queue->pool->stride * index;
+                link = &queue->links[index];
+                link->next = 0;
+                if (queue->last)
+                    queue->last->next = link;
+                else
+                    queue->first = link;
+                queue->last = link;
+            }
+            goto done;
+        }
+    }
+    result = (int)0x8007000e;
+fail:
+    fn_82BD88F8((unsigned int *)queue);
+    queue = 0;
+done:
+    *out = queue;
+    return result;
+}

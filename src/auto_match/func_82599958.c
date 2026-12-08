@@ -1,51 +1,58 @@
-extern int fn_825FBB80();
-extern int fn_82602708();
-extern int fn_82602D20();
-extern unsigned int ltcg_pool_0_0f;
-extern float lbl_8327F894;
+typedef struct Item_82599958 {
+    char pad0[0x254];
+    int state;
+} Item_82599958;
 
+typedef struct List_82599958 {
+    int count;
+    Item_82599958 **data;
+} List_82599958;
 
-void fn_82599958(int *param_1)
+typedef struct Mgr_82599958 {
+    char pad0[0x820];
+    float f820;
+    char pad824[0x838 - 0x824];
+    float f838;
+} Mgr_82599958;
 
+typedef struct Owner_82599958 {
+    List_82599958 *lists[6];
+    int pad18;
+    Mgr_82599958 *mgr;
+} Owner_82599958;
+
+extern void fn_825FBB80(List_82599958 *list, int index);
+extern int fn_82602708(Mgr_82599958 *mgr, Item_82599958 *item, float v);
+extern void fn_82602D20(Mgr_82599958 *mgr, Item_82599958 *item);
+extern float lbl_821CC160;
+extern float lbl_8327F880[];
+
+void fn_82599958(Owner_82599958 *p)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  int *piVar5;
-  int iVar6;
-  __int64 lVar7;
-  double dVar8;
-  double dVar9;
-  
-  lVar4 = 6;
-  dVar9 = (double)ltcg_pool_0_0f;
-  piVar5 = param_1;
-  do {
-    piVar1 = (int *)*piVar5;
-    lVar7 = 0;
-    iVar2 = param_1[7];
-    if (0 < *piVar1) {
-      iVar6 = 0;
-      do {
-        iVar3 = *(int *)(iVar6 + piVar1[1]);
-        if ((iVar3 != 0) && (fn_82602D20(iVar2,iVar3), *(int *)(iVar3 + 0x254) == 7)) {
-          dVar8 = dVar9;
-          if ((double)*(float *)(iVar2 + 0x838) <= dVar9) {
-            dVar8 = (double)(*(float *)(iVar2 + 0x820) * lbl_8327F894);
-          }
-          iVar3 = fn_82602708(dVar8,iVar2,iVar3);
-          if (iVar3 == 0) {
-            fn_825FBB80(piVar1,lVar7);
-          }
-        }
-        lVar7 = lVar7 + 1;
-        iVar6 = iVar6 + 4;
-      } while ((int)lVar7 < *piVar1);
-    }
-    lVar4 = lVar4 + -1;
-    piVar5 = piVar5 + 1;
-  } while (lVar4 != 0);
-  return;
-}
+    float c;
+    int i;
+    int j;
+    float v;
 
+    c = lbl_821CC160;
+    for (i = 0; i < 6; i++) {
+        List_82599958 *list = p->lists[i];
+        Mgr_82599958 *mgr = p->mgr;
+        for (j = 0; j < list->count; j++) {
+            Item_82599958 *item = list->data[j];
+            if (item != 0) {
+                fn_82602D20(mgr, item);
+                if (item->state == 7) {
+                    if (mgr->f838 > c) {
+                        v = c;
+                    } else {
+                        v = mgr->f820 * lbl_8327F880[5];
+                    }
+                    if (fn_82602708(mgr, item, v) == 0) {
+                        fn_825FBB80(list, j);
+                    }
+                }
+            }
+        }
+    }
+}

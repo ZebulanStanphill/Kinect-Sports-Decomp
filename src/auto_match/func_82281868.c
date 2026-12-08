@@ -1,94 +1,77 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Callback_82281868 {
+    int data[6];                    /* 0x00 */
+} Callback_82281868;
 
-extern void fn_8227A748();
-extern int fn_822806F0();
-extern int fn_822C5B18();
-extern int fn_82528BF8();
-extern int memset();
+typedef struct Text_82281868 {
+    char pad0[8];
+    char key[1];                    /* 0x08 */
+} Text_82281868;
 
-void fn_82281868(int param_1,undefined4 *param_2,undefined8 param_3)
+typedef struct Entry_82281868 {
+    char pad0[0x20];
+    Text_82281868 *text;            /* 0x20 */
+} Entry_82281868;
 
+typedef struct Screen_82281868 {
+    char pad0[0x44];
+    int mode;                       /* 0x44 */
+    char pad48[4];
+    Entry_82281868 *primary;        /* 0x4C */
+    char pad50[4];
+    Entry_82281868 *secondary;      /* 0x54 */
+    char pad58[0xc];
+    Entry_82281868 *override;       /* 0x64 */
+    char pad68[4];
+    int hasOverride;                /* 0x6C */
+} Screen_82281868;
+
+typedef struct Owner_82281868 {
+    char pad0[0xc];
+    int dirty;                      /* 0x0C */
+    Screen_82281868 *screen;        /* 0x10 */
+    char pad14[0x18];
+    char f2c[0x1c];                 /* 0x2C */
+    Callback_82281868 callback;     /* 0x48 */
+    void *localizer;                /* 0x60 */
+    int handle;                     /* 0x64 */
+} Owner_82281868;
+
+extern Callback_82281868 *fn_822C5B18(Callback_82281868 *out, Callback_82281868 *src);
+extern void fn_822806F0(Screen_82281868 *screen, int *handle, void *a, Callback_82281868 *callback, int arg);
+extern int fn_82528BF8(void *mgr, const char *key, unsigned short *buf, int n, int a, int b);
+extern void fn_8227A748(Entry_82281868 *entry, unsigned short *text);
+
+static __forceinline Entry_82281868 **ModeEntry(Screen_82281868 *screen)
 {
-  int iVar1;
-  undefined8 uVar2;
-  void *pvVar3;
-  int iVar4;
-  int *piVar5;
-  undefined4 *puVar6;
-  undefined4 auStack_850 [4];
-  undefined1 auStack_840 [32];
-  undefined2 uStack_820;
-  undefined1 auStack_81e [2054];
-  
-  auStack_850[0] = *param_2;
-  uVar2 = fn_822C5B18(auStack_840,param_1 + 0x48);
-  fn_822806F0(*(undefined4 *)(param_1 + 0x10),auStack_850,param_1 + 0x2c,uVar2,param_3);
-  *(undefined4 *)(param_1 + 100) = auStack_850[0];
-  iVar1 = *(int *)(param_1 + 0x10);
-  if (*(int *)(iVar1 + 0x6c) == 0) {
-    if ((*(int *)(iVar1 + 0x44) == 1) ||
-       (piVar5 = (int *)(iVar1 + 0x54), *(int *)(iVar1 + 0x44) == 0)) {
-      piVar5 = (int *)(iVar1 + 0x4c);
+    if (screen->mode == 1 || screen->mode == 0) {
+        return &screen->primary;
     }
-    iVar4 = *piVar5;
-  }
-  else {
-    iVar4 = *(int *)(iVar1 + 100);
-  }
-  if (iVar4 != 0) {
-    uStack_820 = 0;
-    memset(auStack_81e,0,0x7fe);
-    if (*(void **)(param_1 + 0x60) != (void *)0x0) {
-      if (*(int *)(iVar1 + 0x6c) == 0) {
-        if ((*(int *)(iVar1 + 0x44) == 1) ||
-           (piVar5 = (int *)(iVar1 + 0x54), *(int *)(iVar1 + 0x44) == 0)) {
-          piVar5 = (int *)(iVar1 + 0x4c);
+    return &screen->secondary;
+}
+
+static __forceinline Entry_82281868 *Current(Screen_82281868 *screen)
+{
+    if (screen->hasOverride != 0) {
+        return screen->override;
+    }
+    return *ModeEntry(screen);
+}
+
+void fn_82281868(Owner_82281868 *self, int *handle, int arg)
+{
+    int local;
+    Callback_82281868 callback;
+
+    local = *handle;
+    fn_822806F0(self->screen, &local, self->f2c, fn_822C5B18(&callback, &self->callback), arg);
+    self->handle = local;
+    if (Current(self->screen) != 0) {
+        unsigned short text[0x400] = L"";
+        if (self->localizer != 0) {
+            Text_82281868 *key = Current(self->screen)->text;
+            fn_82528BF8(self->localizer, key != 0 ? key->key : 0, text, 0x400, 0, 1);
         }
-        iVar1 = *piVar5;
-      }
-      else {
-        iVar1 = *(int *)(iVar1 + 100);
-      }
-      pvVar3 = (void *)(*(int *)(iVar1 + 0x20) + 8);
-      if (*(int *)(iVar1 + 0x20) == 0) {
-        pvVar3 = (void *)0x0;
-      }
-      fn_82528BF8(*(void **)(param_1 + 0x60),pvVar3,&uStack_820,0x400,0,1);
+        fn_8227A748(Current(self->screen), text);
+        self->dirty = 1;
     }
-    iVar1 = *(int *)(param_1 + 0x10);
-    if (*(int *)(iVar1 + 0x6c) == 0) {
-      if ((*(int *)(iVar1 + 0x44) == 1) || (*(int *)(iVar1 + 0x44) == 0)) {
-        puVar6 = (undefined4 *)(iVar1 + 0x4c);
-      }
-      else {
-        puVar6 = (undefined4 *)(iVar1 + 0x54);
-      }
-      pvVar3 = (void *)*puVar6;
-    }
-    else {
-      pvVar3 = *(void **)(iVar1 + 100);
-    }
-    fn_8227A748(pvVar3,(uint)&uStack_820);
-    *(undefined4 *)(param_1 + 0xc) = 1;
-  }
-  return;
 }

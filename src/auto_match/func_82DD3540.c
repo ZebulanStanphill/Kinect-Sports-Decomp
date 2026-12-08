@@ -1,113 +1,122 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok MOPP query setup: after the one-time feature check, stores the query inputs, converts the query
+   positions into MOPP code space (offset, 1/65536 scale of code.w) and starts the recursive walk at the
+   first command byte (fn_82DD22A8). */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82DD22A8();
-extern int fn_830B1CB0();
-extern float lbl_82054148;
-extern unsigned int lbl_82132D10[];
-extern unsigned int lbl_8323E3E7[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_82DD3540(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern unsigned char lbl_8323E3E7;
+extern const __vector4 lbl_82132D10;
+extern float lbl_82054148;          /* 1 / 65536 */
+extern void fn_830B1CB0(unsigned char *flag);
+
+typedef struct Code_82DD3540 {
+    char pad0[0x10];
+    __vector4 offset;               /* 0x10, w = scale */
+    unsigned char *data;            /* 0x20 */
+} Code_82DD3540;
+
+typedef struct Holder_82DD3540 {
+    char pad0[0x14];
+    Code_82DD3540 *code;            /* 0x14 */
+} Holder_82DD3540;
+
+typedef struct Other_82DD3540 {
+    char pad0[0xc];
+    int value;                      /* 0x0c */
+} Other_82DD3540;
+
+typedef struct Input_82DD3540 {
+    __vector4 from;                 /* 0x00 */
+    __vector4 to;                   /* 0x10 */
+    __vector4 extent;               /* 0x20 */
+    int pad30;
+    Other_82DD3540 **other;         /* 0x34 */
+    Holder_82DD3540 **holder;       /* 0x38 */
+} Input_82DD3540;
+
+typedef struct Query_82DD3540 {
+    char pad0[0x10];
+    Code_82DD3540 *code;            /* 0x10 */
+    float invScale;                 /* 0x14 */
+    int other;                      /* 0x18 */
+    float scaleA;                   /* 0x1c */
+    float scaleB;                   /* 0x20 */
+    int b;                          /* 0x24 */
+    int c;                          /* 0x28 */
+    const Input_82DD3540 *input;    /* 0x2c */
+    unsigned int mask;              /* 0x30 */
+} Query_82DD3540;
+
+typedef struct Points_82DD3540 {
+    __vector4 from;                 /* 0x60 */
+    __vector4 to;                   /* 0x70 */
+} Points_82DD3540;
+
+typedef struct State_82DD3540 {
+    __vector4 offset;               /* 0x80 */
+    __vector4 extent;               /* 0x90 */
+    float radius;                   /* 0xa0 */
+    int a4;                         /* 0xa4 */
+    float scale;                    /* 0xa8 */
+    int ac;                         /* 0xac */
+    int b0;                         /* 0xb0 */
+} State_82DD3540;
+
+extern void fn_82DD22A8(Query_82DD3540 *self, State_82DD3540 *state, const unsigned char *commands,
+                        Points_82DD3540 *points, int depth);
+
+static __forceinline __vector4 ReplicateP(const float *p)
 {
-    __declspec(align(16)) unsigned char stack[288];
-    unsigned int r7, r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    r11 = (unsigned int)&lbl_8323E3E7;
-    r31 = r3;
-    r29 = (unsigned int)&lbl_8323E3E7;
-    r30 = r4;
-    r28 = r5;
-    r11 = (unsigned int)(*(const unsigned char *)((&lbl_8323E3E7)));
-    r27 = r6;
-    if (((r11) != (0))) goto L_82DD3584;
-    r3 = r29;
-    r3 = (unsigned int)fn_830B1CB0(r3);
-    r11 = (unsigned int)(*(const unsigned char *)((r29)));
-    if (((r11) == (0))) goto L_82DD36E0;
-L_82DD3584:
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r30);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (56))));
-    r11 = ((unsigned int)stack) + (128);
-    r8 = (unsigned int)(*(const unsigned int *)((r10)));
-    r7 = ((unsigned int)stack) + (128);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (20))));
-    r10 = (r6 & 0xFFFFFFFFu);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r28);
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r27);
-    r5 = ((unsigned int)stack) + (144);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    v0 = __vxor(v0, v0);
-    r6 = (unsigned int)(*(const unsigned int *)((r9)));
-    r4 = (unsigned int)&lbl_82132D10;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    *(float *)(((char *)(r31) + (28))) = (float)(f0);
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    *(__vector4 *)(r7) = v0;
-    r8 = 32;
-    f13 = (double)(*(const float *)(((char *)(r10) + (28))));
-    r4 = (unsigned int)&lbl_82132D10;
-    f12 = (double)(float)(f0 / f13);
-    *(float *)(((char *)(r31) + (20))) = (float)(f12);
-    r7 = (unsigned int)&lbl_82054148;
-    v13 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    r6 = ((unsigned int)stack) + (168);
-    v0 = *(const __vector4 *)(r4);
-    r8 = ((unsigned int)stack) + (80);
-    f11 = (double)(*(const float *)(((char *)(r10) + (28))));
-    r27 = ((unsigned int)stack) + (96);
-    r26 = ((unsigned int)stack) + (112);
-    f13 = (double)(*(const float *)((&lbl_82054148)));
-    r23 = ((unsigned int)stack) + (96);
-    f10 = (double)(float)(f11 * f13);
-    *(float *)((stack + (168))) = (float)(f10);
-    v12 = __lvlx((const void *)(r6), (int)(0));
-    v11 = __vspltw(v12, 0x0);
-    v10 = __vmsum3fp(v13, v0);
-    v9 = __vmulfp(v13, v11);
-    r22 = ((unsigned int)stack) + (112);
-    r24 = ((unsigned int)stack) + (168);
-    r11 = 16;
-    r21 = -1;
-    r25 = r11;
-    r28 = r11;
-    r11 = 0;
-    r7 = 0;
-    r6 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (128);
-    *(__vector4 *)(r5) = v9;
-    r3 = r31;
-    __stvewx(v10, (void *)(r8), (int)(0));
-    v7 = *(const __vector4 *)(r30);
-    f9 = (double)(*(const float *)((stack + (80))));
-    f8 = (double)(float)(f9 * f0);
-    *(float *)((stack + (160))) = (float)(f8);
-    v5 = __lvlx((const void *)(r24), (int)(0));
-    v6 = *(const __vector4 *)(((const char *)(r30) + (int)(r25)));
-    v8 = *(const __vector4 *)(((const char *)(r10) + (int)(r25)));
-    v0 = __vsubfp(v7, v8);
-    v4 = __vspltw(v5, 0x0);
-    v13 = __vsubfp(v6, v8);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r11);
-    *(__vector4 *)(r23) = v0;
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r11);
-    v3 = __vmulfp(v0, v4);
-    r11 = (unsigned int)(*(const unsigned char *)((r9)));
-    r5 = r11 + (-13);
-    r11 = r5 + (-1);
-    *(__vector4 *)(r22) = v13;
-    *(__vector4 *)(r27) = v3;
-    v2 = __vmulfp(v13, v4);
-    *(__vector4 *)(r26) = v2;
-    r5 = r9;
-    r11 = (r8 & r21);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82DD22A8(r3, r4, r5);
-L_82DD36E0:
-    return;
+void fn_82DD3540(Query_82DD3540 *self, const Input_82DD3540 *input, int b, int c)
+{
+    Code_82DD3540 *code;
+    const unsigned char *commands;
+    State_82DD3540 state;
+    Points_82DD3540 points;
+    __vector4 scale;
+    float d;
+
+    if (lbl_8323E3E7 == 0) {
+        fn_830B1CB0(&lbl_8323E3E7);
+        if (lbl_8323E3E7 == 0) {
+            return;
+        }
+    }
+    self->input = input;
+    code = (*input->holder)->code;
+    self->code = code;
+    self->b = b;
+    self->c = c;
+    self->other = (*input->other)->value;
+    self->scaleA = 1.0f;
+    self->scaleB = 1.0f;
+    commands = code->data;
+    state.offset = __vxor(state.offset, state.offset);
+    self->invScale = 1.0f / code->offset.vector4_f32[3];
+    state.scale = code->offset.vector4_f32[3] * lbl_82054148;
+    scale = ReplicateP(&state.scale);
+    __stvewx(__vmsum3fp(input->extent, lbl_82132D10), &d, 0);
+    state.extent = __vmulfp(input->extent, scale);
+    state.radius = d * 3.0f;
+    points.from = __vsubfp(input->from, code->offset);
+    points.to = __vsubfp(input->to, code->offset);
+    state.ac = 0;
+    state.a4 = 0;
+    state.b0 = 0;
+    points.from = __vmulfp(points.from, ReplicateP(&state.scale));
+    points.to = __vmulfp(points.to, ReplicateP(&state.scale));
+    self->mask = *commands == 13 ? 0xffffffff : 0;
+    fn_82DD22A8(self, &state, commands, &points, 0);
 }

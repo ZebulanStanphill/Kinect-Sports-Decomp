@@ -1,45 +1,78 @@
-extern unsigned int lbl_8200571C;
+typedef struct Glyph_827A88C0 {
+    unsigned int compact : 1; /* 0x00, top bit */
+    unsigned int pad00 : 31;
+    char pad04[0xc];
+    int x; /* 0x10 */
 
+    union {
+        struct {
+            int width;  /* 0x14 */
+            int height; /* 0x18 */
+        } full;
 
-unsigned __int64 fn_827A88C0(double param_1,int *param_2)
+        struct {
+            unsigned short width;  /* 0x14 */
+            unsigned short height; /* 0x16 */
+        } small;
+    } size;
+} Glyph_827A88C0;
 
+typedef struct Layout_827A88C0 {
+    Glyph_827A88C0 **glyphs; /* 0x00 */
+    unsigned int count;      /* 0x04 */
+    char pad08[0xc];
+    unsigned int current; /* 0x14 */
+    char pad18[4];
+    float left; /* 0x1c */
+    char pad20[4];
+    float right; /* 0x24 */
+} Layout_827A88C0;
+
+static __forceinline int GetWidth(Glyph_827A88C0 *glyph)
 {
-  int iVar1;
-  int *piVar2;
-  float fVar3;
-  unsigned int uVar4;
-  
-  if ((unsigned int)param_2[5] < (unsigned int)param_2[1]) {
-    piVar2 = *(int **)(param_2[5] * 4 + *param_2);
-    iVar1 = *piVar2;
-    if (iVar1 < 0) {
-      uVar4 = (unsigned int)*(unsigned short *)(piVar2 + 5);
-    }
-    else {
-      uVar4 = piVar2[5];
-    }
-    if (uVar4 != 0) {
-      if (iVar1 < 0) {
-        uVar4 = (unsigned int)*(unsigned short *)((int)piVar2 + 0x16);
-      }
-      else {
-        uVar4 = piVar2[6];
-      }
-      if (uVar4 != 0) {
-        if (iVar1 < 0) {
-          uVar4 = (unsigned int)*(unsigned short *)((int)piVar2 + 0x16);
-        }
-        else {
-          uVar4 = piVar2[6];
-        }
-        fVar3 = ((float)param_2[9] - (float)param_2[7]) + lbl_8200571C;
-        if (((float)((double)(__int64)piVar2[4] + param_1) <= fVar3) &&
-           (fVar3 < (float)((double)(__int64)piVar2[4] + param_1) + (float)(__int64)(int)uVar4)) {
-          return 1;
-        }
-      }
-    }
-  }
-  return 0;
+    if (glyph->compact)
+        return glyph->size.small.width;
+    return glyph->size.full.width;
 }
 
+static __forceinline int GetHeight(Glyph_827A88C0 *glyph)
+{
+    if (glyph->compact)
+        return glyph->size.small.height;
+    return glyph->size.full.height;
+}
+
+typedef struct Bounds_827A88C0 {
+    float x;      /* 0x0 */
+    float width;  /* 0x4 */
+    float height; /* 0x8 */
+} Bounds_827A88C0;
+
+static __forceinline void GetBounds(Glyph_827A88C0 *glyph, Bounds_827A88C0 *bounds)
+{
+    bounds->x = (float)glyph->x;
+    bounds->width = (float)GetWidth(glyph);
+    bounds->height = (float)GetHeight(glyph);
+}
+
+int fn_827A88C0(Layout_827A88C0 *self, float offset)
+{
+    Glyph_827A88C0 *glyph;
+    float limit;
+    float top;
+    float bottom;
+    float size;
+    Bounds_827A88C0 bounds;
+
+    if (self->current < self->count) {
+        glyph = self->glyphs[self->current];
+        if (GetWidth(glyph) != 0 && GetHeight(glyph) != 0) {
+            GetBounds(glyph, &bounds);
+            limit = self->right - self->left + 20.0f;
+            top = bounds.x + offset;
+            if (top <= limit && top + bounds.height > limit)
+                return 1;
+        }
+    }
+    return 0;
+}

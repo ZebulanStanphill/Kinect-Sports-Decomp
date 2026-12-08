@@ -1,21 +1,24 @@
-extern unsigned int *puRam8320a768;
-extern unsigned int lbl_8320A778;
-extern unsigned int uRam8320a76c;
-extern unsigned int uRam8320a770;
-extern unsigned int uRam8320a774;
+typedef struct Node_82822DC8 {
+    struct Node_82822DC8 *f0;
+    struct Node_82822DC8 *f4;
+    struct Node_82822DC8 *f8;
+    int fc;
+    struct Node_82822DC8 *f10;
+} Node_82822DC8;
 
+extern Node_82822DC8 lbl_8320A768;
 
-void fn_82822DC8(unsigned int *param_1)
-
+void fn_82822DC8(Node_82822DC8 *n)
 {
-  uRam8320a76c = 0x8320a768;
-  uRam8320a770 = 0x8320a768;
-  lbl_8320A778 = 0x8320a768;
-  uRam8320a774 = 1;
-  param_1[1] = 0x8320a768;
-  param_1[2] = 0x8320a768;
-  *param_1 = 0x8320a768;
-  param_1[3] = 1;
-  puRam8320a768 = param_1;
-  return;
+    Node_82822DC8 *g = &lbl_8320A768;
+
+    g->fc = 1;
+    g->f4 = g;
+    g->f8 = g;
+    n->f4 = g;
+    g->f10 = g;
+    n->f8 = g;
+    n->f0 = g;
+    n->fc = 1;
+    g->f0 = n;
 }

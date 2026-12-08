@@ -1,42 +1,37 @@
-extern unsigned int *auStack_30;
-extern int fn_82A48AA8();
-extern int fn_82A482A0();
+typedef struct Target_82A48B28 { unsigned int flags; } Target_82A48B28;
+typedef struct Outer_82A48B28 Outer_82A48B28;
+typedef struct Iface_82A48B28 {
+    char pad[0x184];
+    Target_82A48B28 **target;
+    unsigned int active;
+} Iface_82A48B28;
 
+extern int fn_82A48AA8(Outer_82A48B28 *outer);
+extern void fn_82A482A0(Outer_82A48B28 *outer, int *flag);
 
-unsigned __int64 fn_82A48B28(int param_1,int *param_2)
-
+int fn_82A48B28(Iface_82A48B28 *self, unsigned int *cmd)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int auStack_30;
-
-  iVar1 = *param_2;
-  iVar3 = 0;
-  uVar4 = 0;
-  auStack_30 = 0;
-  if (iVar1 == 0x100) {
-    uVar4 = fn_82A482A0(param_1 + -0x8c);
-  }
-  else if (iVar1 == 0x200) {
-    if (*(int *)(param_1 + 0x188) != 0) {
-      if (*(unsigned int **)(param_1 + 0x184) == (unsigned int *)0x0) {
-        puVar2 = (unsigned int *)0x0;
-      }
-      else {
-        puVar2 = (unsigned int *)**(unsigned int **)(param_1 + 0x184);
-      }
-      *puVar2 = *puVar2 | 0x40;
+    int result = 0;
+    int out = 0;
+    int flag = 0;
+    switch (*cmd) {
+    case 0x100:
+        result = fn_82A48AA8((Outer_82A48B28 *)((char *)self - 0x8c));
+        break;
+    case 0x200:
+        if (self->active != 0) {
+            Target_82A48B28 *t = self->target != 0 ? *self->target : 0;
+            t->flags |= 0x40;
+        }
+        break;
+    case 0x400:
+        flag = 1;
+    default:
+        fn_82A482A0((Outer_82A48B28 *)((char *)self - 0x8c), &flag);
+        if (flag == 1)
+            out = 0x1000;
+        break;
     }
-  }
-  else {
-    auStack_30 = (unsigned int)(iVar1 == 0x400);
-    fn_82A48AA8(param_1 + -0x8c,&auStack_30);
-    if (auStack_30 == 1) {
-      iVar3 = 0x1000;
-    }
-  }
-  *param_2 = iVar3;
-  return uVar4;
+    *cmd = out;
+    return result;
 }

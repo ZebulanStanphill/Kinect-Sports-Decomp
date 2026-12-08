@@ -1,58 +1,55 @@
-typedef unsigned char bool;
-#define true 1
+typedef struct Obj_82C947D0 {
+  char pad0[0x88];
+  int w88;
+  char pad8c[0x780 - 0x8c];
+  int w780;
+  int w784;
+  int w788;
+  int w78c;
+} Obj_82C947D0;
 
-
-unsigned __int64
-fn_82C947D0(int param_1,unsigned int *param_2,int param_3,unsigned __int64 param_4,int param_5,int param_6,
-             int *param_7,unsigned int *param_8)
-
+int fn_82C947D0(Obj_82C947D0 *o, unsigned *fl, int b, int p4, int p5, int p6,
+                int *out1, unsigned *out2, int *out0)
 {
-  short sVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int *in_stack_00000054;
-  
-  bVar4 = true;
-  uVar5 = 0;
-  iVar10 = 0;
-  iVar8 = 0;
-  if (param_6 != 0) {
-    iVar10 = *(int *)(param_1 + 0x78c);
-    iVar8 = param_3 + (*(unsigned int *)(param_1 + 0x88) & 0x3ffffff) * -0x40;
+  int ok = 1;
+  int ret = 0;
+  unsigned cur = 0;
+  unsigned alt = 0;
+  int v = 0;
+  int d1, d2, t1, t2;
+  short s, x, y;
+
+  if (p6 != 0) {
+    v = o->w78c;
+    alt = b - o->w88 * 0x40;
+    cur = alt;
   }
-  iVar9 = iVar8;
-  if (param_5 != 0) {
-    iVar10 = *(int *)(param_1 + 0x788);
-    iVar9 = param_3 + -0x20;
-    if (iVar9 == 0) goto LAB_82c948a8;
-    if ((iVar8 != 0) &&
-       (sVar1 = *(short *)((*(int *)(param_1 + 0x784) + -0x10) * 2 + iVar8),
-       uVar7 = (int)sVar1 - (int)*(short *)(*(int *)(param_1 + 0x780) * 2 + iVar9),
-       uVar6 = (int)sVar1 - (int)*(short *)(*(int *)(param_1 + 0x784) * 2 + iVar8),
-       uVar2 = (int)uVar7 >> 0x1f, uVar3 = (int)uVar6 >> 0x1f,
-       (int)((uVar7 ^ uVar2) - uVar2) < (int)((uVar6 ^ uVar3) - uVar3))) {
-      iVar10 = *(int *)(param_1 + 0x78c);
-      iVar9 = iVar8;
+  if (p5 != 0) {
+    v = o->w788;
+    cur = b - 0x20;
+    if (cur == 0) goto done;
+    if (alt != 0) {
+      x = *(short *)(cur + o->w780 * 2);
+      s = *(short *)(alt + (o->w784 - 0x10) * 2);
+      y = *(short *)(alt + o->w784 * 2);
+      d1 = s - x;
+      d2 = s - y;
+      t1 = d1 >> 31;
+      t2 = d2 >> 31;
+      if (((d1 ^ t1) - t1) < ((d2 ^ t2) - t2)) {
+        v = o->w78c;
+        cur = alt;
+      }
     }
   }
-  if (iVar9 != 0) {
-    uVar5 = 1;
-    bVar4 = (*param_2 & 0x18) != 0;
+  if (cur != 0) {
+    ret = 1;
+    ok = ((*fl & 0x18) != 0) ? ok : 0;
   }
-LAB_82c948a8:
-  *in_stack_00000054 = iVar9;
-  if (!bVar4) {
-    iVar10 = -1;
-  }
-  *param_7 = iVar10;
-  *param_8 = (unsigned int)LZCOUNT(*(int *)(param_1 + 0x78c) - iVar10) >> 5;
-  return uVar5;
+done:
+  *out0 = cur;
+  if (!ok) v = -1;
+  *out1 = v;
+  *out2 = (o->w78c - v) == 0;
+  return ret;
 }
-

@@ -1,167 +1,121 @@
-extern int fn_8265CA60();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
-extern int fn_828EA0D0();
-extern int fn_828EA180();
-extern int fn_82F6B030();
-extern unsigned int lbl_82025404;
-extern unsigned int lbl_8321404C;
+typedef struct BitReader_828BA568 BitReader_828BA568;
 
+typedef struct Variant_828BA568 {
+    const void *vtable;    /* 0x00 */
+    int pad04;             /* 0x04 */
+    unsigned __int64 aux;  /* 0x08 */
+    union {
+        unsigned int u32;
+        unsigned __int64 u64;
+        double f64;
+        float f32;
+        struct {
+            unsigned int length; /* 0x10 */
+            void *data;          /* 0x14 */
+        } text;
+    } value;               /* 0x10 */
+    unsigned int type;     /* 0x18 */
+} Variant_828BA568;
 
-unsigned int * fn_828BA568(unsigned int *param_1,unsigned __int64 param_2)
+extern const char lbl_82025404[];
+extern int lbl_8321404C;
+extern int fn_828E9D90(BitReader_828BA568 *reader);
+extern int fn_828E9DA8(BitReader_828BA568 *reader);
+extern unsigned int fn_828E9FF8(BitReader_828BA568 *reader, int bits);
+extern unsigned __int64 fn_828EA0D0(BitReader_828BA568 *reader, int bits);
+extern void fn_828EA180(BitReader_828BA568 *reader, void *dst, unsigned int bytes);
+extern void *fn_8265CA60(unsigned int size);
 
+static __forceinline unsigned int Rd(BitReader_828BA568 *reader, int bits)
 {
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  
-  *param_1 = &lbl_82025404;
-  iVar7 = lbl_8321404C;
-  iVar4 = fn_828E9DA8(param_2);
-  iVar5 = fn_828E9D90(param_2);
-  if (iVar4 - iVar5 < iVar7) {
-    uVar6 = 0;
-  }
-  else {
-    uVar6 = fn_828E9FF8(param_2,iVar7);
-  }
-  param_1[6] = uVar6;
-  *(unsigned __int64 *)(param_1 + 2) = 0;
-  *(unsigned __int64 *)(param_1 + 4) = 0;
-  iVar7 = param_1[6];
-  if (iVar7 - 1U < 7) {
-    if (iVar7 == 2) {
-      iVar7 = fn_828E9DA8(param_2);
-      iVar4 = fn_828E9D90(param_2);
-      if (iVar7 - iVar4 < 0x40) {
-        *(unsigned __int64 *)(param_1 + 4) = 0;
-      }
-      else {
-        uVar3 = fn_828EA0D0(param_2,0x40);
-        *(unsigned __int64 *)(param_1 + 4) = uVar3;
-      }
+    int avail = fn_828E9DA8(reader);
+    int pos = fn_828E9D90(reader);
+    unsigned int v;
+
+    if (bits <= avail - pos) {
+        v = fn_828E9FF8(reader, bits);
+    } else {
+        v = 0;
     }
-    else if (iVar7 == 3) {
-      iVar7 = fn_828E9DA8(param_2);
-      iVar4 = fn_828E9D90(param_2);
-      if (iVar7 - iVar4 < 0x40) {
-        uVar3 = fn_82F6B030(0);
-        *(unsigned __int64 *)(param_1 + 4) = uVar3;
-      }
-      else {
-        fn_828EA0D0(param_2,0x40);
-        uVar3 = fn_82F6B030();
-        *(unsigned __int64 *)(param_1 + 4) = uVar3;
-      }
-    }
-    else {
-      if (iVar7 == 4) {
-        iVar7 = fn_828E9DA8(param_2);
-        iVar4 = fn_828E9D90(param_2);
-        if (iVar7 - iVar4 < 5) {
-          lVar2 = 0;
-        }
-        else {
-          lVar2 = fn_828E9FF8(param_2,5);
-        }
-        iVar7 = fn_828E9DA8(param_2);
-        iVar4 = fn_828E9D90(param_2);
-        if (iVar7 - iVar4 < (int)(lVar2 + 1)) {
-          uVar1 = 0;
-        }
-        else {
-          uVar1 = fn_828E9FF8(param_2,lVar2 + 1);
-        }
-        param_1[4] = (int)uVar1;
-        if ((uVar1 & 0xffffffff) != 0) {
-          lVar2 = (uVar1 & 0x7fffffff) << 1;
-          if (0x7fffffff < (uVar1 & 0xffffffff)) {
-            lVar2 = -1;
-          }
-          uVar3 = fn_8265CA60(lVar2);
-          uVar8 = param_1[4];
-          param_1[5] = (int)uVar3;
-          iVar7 = fn_828E9DA8(param_2);
-          iVar4 = fn_828E9D90(param_2);
-          if ((int)(((unsigned __int64)uVar8 & 0x7fffffff) << 4) <= iVar7 - iVar4) {
-            fn_828EA180(param_2,uVar3,((unsigned __int64)uVar8 & 0x7fffffff) << 1);
-          }
-          *(unsigned short *)(param_1[4] * 2 + param_1[5] + -2) = 0;
-          return param_1;
-        }
-      }
-      else {
-        if (iVar7 == 5) {
-          iVar7 = fn_828E9DA8(param_2);
-          iVar4 = fn_828E9D90(param_2);
-          if (iVar7 - iVar4 < 0x20) {
-            uVar8 = 0;
-          }
-          else {
-            uVar8 = fn_828E9FF8(param_2,0x20);
-          }
-          param_1[4] = (float)uVar8;
-          return param_1;
-        }
-        if (iVar7 != 6) {
-          if (iVar7 == 1) {
-            iVar7 = fn_828E9DA8(param_2);
-            iVar4 = fn_828E9D90(param_2);
-            if (0x1f < iVar7 - iVar4) {
-              uVar6 = fn_828E9FF8(param_2,0x20);
-              param_1[4] = uVar6;
-              return param_1;
-            }
-            param_1[4] = 0;
-            return param_1;
-          }
-          iVar7 = fn_828E9DA8(param_2);
-          iVar4 = fn_828E9D90(param_2);
-          if (iVar7 - iVar4 < 0x40) {
-            return param_1;
-          }
-          fn_828EA180(param_2,param_1 + 4,8);
-          return param_1;
-        }
-        iVar7 = fn_828E9DA8(param_2);
-        iVar4 = fn_828E9D90(param_2);
-        if (iVar7 - iVar4 < 5) {
-          lVar2 = 0;
-        }
-        else {
-          lVar2 = fn_828E9FF8(param_2,5);
-        }
-        iVar7 = fn_828E9DA8(param_2);
-        iVar4 = fn_828E9D90(param_2);
-        if (iVar7 - iVar4 < (int)(lVar2 + 1)) {
-          iVar7 = 0;
-        }
-        else {
-          iVar7 = fn_828E9FF8(param_2,lVar2 + 1);
-        }
-        param_1[4] = iVar7;
-        if (iVar7 != 0) {
-          uVar3 = fn_8265CA60();
-          iVar7 = param_1[4];
-          param_1[5] = (int)uVar3;
-          iVar4 = fn_828E9DA8(param_2);
-          iVar5 = fn_828E9D90(param_2);
-          if (iVar4 - iVar5 < iVar7 << 3) {
-            return param_1;
-          }
-          fn_828EA180(param_2,uVar3,iVar7);
-          return param_1;
-        }
-      }
-      param_1[5] = 0;
-    }
-  }
-  return param_1;
+    return v;
 }
 
+static __forceinline unsigned __int64 Rd64(BitReader_828BA568 *reader, int bits)
+{
+    int avail = fn_828E9DA8(reader);
+    int pos = fn_828E9D90(reader);
+    unsigned __int64 v;
+
+    if (avail - pos >= bits) {
+        v = fn_828EA0D0(reader, bits);
+    } else {
+        v = 0;
+    }
+    return v;
+}
+
+static __forceinline int Fits(BitReader_828BA568 *reader, int bits)
+{
+    return fn_828E9DA8(reader) - fn_828E9D90(reader) >= bits;
+}
+
+Variant_828BA568 *fn_828BA568(Variant_828BA568 *self, BitReader_828BA568 *reader)
+{
+    unsigned int length;
+    unsigned short *wide;
+    char *text;
+
+    self->vtable = lbl_82025404;
+    self->type = Rd(reader, lbl_8321404C);
+    self->aux = 0;
+    self->value.u64 = 0;
+    switch (self->type) {
+    case 1:
+        self->value.u32 = Rd(reader, 32);
+        break;
+    case 2:
+        self->value.u64 = Rd64(reader, 64);
+        break;
+    case 3:
+        self->value.f64 = (double)Rd64(reader, 64);
+        break;
+    case 5:
+        self->value.f32 = (float)Rd(reader, 32);
+        break;
+    case 7:
+        if (Fits(reader, 64)) {
+            fn_828EA180(reader, &self->value, 8);
+        }
+        break;
+    case 4:
+        length = Rd(reader, Rd(reader, 5) + 1);
+        self->value.text.length = length;
+        if (length != 0) {
+            wide = fn_8265CA60(length > 0x7fffffff ? 0xffffffff : length * 2);
+            self->value.text.data = wide;
+            length = self->value.text.length * 2;
+            if (Fits(reader, length * 8)) {
+                fn_828EA180(reader, wide, length);
+            }
+            ((unsigned short *)self->value.text.data)[self->value.text.length - 1] = 0;
+        } else {
+            self->value.text.data = 0;
+        }
+        break;
+    case 6:
+        length = Rd(reader, Rd(reader, 5) + 1);
+        self->value.text.length = length;
+        if (length != 0) {
+            text = fn_8265CA60(length);
+            self->value.text.data = text;
+            length = self->value.text.length;
+            if (Fits(reader, length * 8)) {
+                fn_828EA180(reader, text, length);
+            }
+        } else {
+            self->value.text.data = 0;
+        }
+        break;
+    }
+    return self;
+}

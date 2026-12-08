@@ -1,59 +1,72 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Sub_824560A0 {
+    char pad[0x19c];
+    void *f19c;
+} Sub_824560A0;
 
-extern int fn_822B98A8();
-extern void fn_8252CAF8();
-extern int fn_825327A8();
-extern unsigned int lbl_8326B370[];
-extern float ltcg_pool_0_0f;
+typedef struct Obj_824560A0 {
+    char pad[0x8c0];
+    Sub_824560A0 *sub;
+} Obj_824560A0;
 
-void fn_824560A0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Arg_824560A0 {
+    char pad[0x2c];
+    int f2c;
+    char pad2[0x7c - 0x30];
+    int f7c;
+} Arg_824560A0;
+
+typedef struct Str_824560A0 {
+    union {
+        char buf[16];
+        char *ptr;
+    } bx;                   /* 0x00 */
+    unsigned int size;      /* 0x10 */
+    unsigned int res;       /* 0x14 */
+} Str_824560A0;
+
+typedef struct Self_824560A0 {
+    Obj_824560A0 *obj;      /* 0x00 */
+    int pad04[7];           /* 0x04 */
+    Str_824560A0 name;      /* 0x20 */
+    int f38;                /* 0x38 */
+    int f3c;                /* 0x3c */
+    int f40;                /* 0x40 */
+    int f44;                /* 0x44 */
+    int f48;                /* 0x48 */
+    int f4c;                /* 0x4c */
+    int f50;                /* 0x50 */
+    int f54;                /* 0x54 */
+    float f58;              /* 0x58 */
+} Self_824560A0;
+
+extern void *fn_822B98A8(int);
+extern void fn_8252CAF8(Obj_824560A0 *, int, int);
+extern void fn_825327A8(Obj_824560A0 *, const char *);
+extern float lbl_821CC160;
+extern void *lbl_8326B370[];
+
+static __forceinline const char *Str_cstr_824560A0(Str_824560A0 *s)
 {
-    unsigned int r9, r10, r11, r26, r27, r28, r29, r30, r31;
-    double f0;
+    return 16 <= s->res ? s->bx.ptr : s->bx.buf;
+}
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
-    r31 = r3;
-    r30 = r4;
-    r29 = r5;
-    r28 = r6;
-    r27 = r7;
-    r26 = r8;
-    r11 = r3 + (32);
-    if (((r10) < (16))) goto L_824560D8;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-L_824560D8:
-    r4 = r11;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)fn_825327A8(r3, r4);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r9 = 2;
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r10);
-    r4 = 1;
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r9);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r31) + (88))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r11 = ((r11 >> 5) & 0x00000001u);
-    r11 = r11 ^ 0x1u;
-    r5 = r11 + (1);
-    fn_8252CAF8(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (124))));
-    r3 = (unsigned int)fn_822B98A8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r3) == (0))) goto L_82456140;
-    *(unsigned int *)(((char *)(r11) + (412))) = (unsigned int)(r3);
-    goto L_82456150;
-L_82456140:
-    r10 = (unsigned int)&lbl_8326B370;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    *(unsigned int *)(((char *)(r11) + (412))) = (unsigned int)(r10);
-L_82456150:
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r26);
-    return;
+void fn_824560A0(Self_824560A0 *self, Arg_824560A0 *arg, int a3, int a4, int a5, int a6)
+{
+    void *p;
+
+    fn_825327A8(self->obj, Str_cstr_824560A0(&self->name));
+    self->f54 = 0;
+    self->f3c = 2;
+    self->f58 = lbl_821CC160;
+    fn_8252CAF8(self->obj, 1, (arg->f2c != 0) + 1);
+    p = fn_822B98A8(arg->f7c);
+    if (p != 0) {
+        self->obj->sub->f19c = p;
+    } else {
+        self->obj->sub->f19c = lbl_8326B370[9];
+    }
+    self->f44 = a3;
+    self->f40 = a4;
+    self->f48 = a5;
+    self->f4c = a6;
 }

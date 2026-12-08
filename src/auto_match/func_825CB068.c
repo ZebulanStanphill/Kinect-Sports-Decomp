@@ -1,296 +1,152 @@
-#include "xdk/vectorintrinsics.h"
+extern double __fctid(double value);
+extern double __fcfid(double value);
 
-extern int __restfpr_21();
-extern int fn_82547FB8();
-extern unsigned int fn_825480E0();
-extern unsigned int fn_825484B8();
-extern int fn_8284C850();
-extern int fn_8284C860();
-extern float lbl_82186E64;
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
+typedef struct Texture_825CB068 {
+    char pad0[0x14];
+    void *view; /* 0x14 */
+} Texture_825CB068;
+
+typedef struct Sea_825CB068 {
+    char pad0[0x70];
+    float time; /* 0x70 */
+    char pad74[0x18];
+    Texture_825CB068 *foamTexture; /* 0x8c */
+    char pad90[0x10];
+    unsigned char *noise; /* 0xa0 */
+    int waveStride;       /* 0xa4 */
+    int waveRows;         /* 0xa8 */
+    char padac[0x4];
+    unsigned char *waves; /* 0xb0 */
+    int maskStride;       /* 0xb4 */
+    char padb8[0x8];
+    unsigned char *mask; /* 0xc0 */
+    char padc4[0x14];
+    int mapSize;  /* 0xd8 */
+    int waveSize; /* 0xdc */
+    int maskSize; /* 0xe0 */
+    char pade4[0x30];
+    void *map;       /* 0x114 */
+    void **foamMaps; /* 0x118 */
+    char pad11c[0x34];
+    float waveScale; /* 0x150 */
+    char pad154[0x4];
+    float waveHeight; /* 0x158 */
+    float foamHeight; /* 0x15c */
+    float foamSpeed;  /* 0x160 */
+    char pad164[0x8];
+    float waveSpeed; /* 0x16c */
+    char pad170[0x4];
+    float wavePhase; /* 0x174 */
+    char pad178[0x38];
+    float waveOffset; /* 0x1b0 */
+} Sea_825CB068;
+
+typedef struct Clock_825CB068 {
+    char pad0[0x828];
+    float time; /* 0x828 */
+} Clock_825CB068;
+
+typedef struct Water_825CB068 {
+    char pad0[0x4c];
+    Clock_825CB068 *clock; /* 0x4c */
+    char pad50[0x4];
+    Sea_825CB068 *sea; /* 0x54 */
+} Water_825CB068;
+
 extern float lbl_8329788C;
-extern float ltcg_pool_0_0f;
 
-void fn_825CB068(unsigned int r3, double f1, double f2, double f3, double f4)
+extern unsigned int fn_825484B8(void *map, int size, int x, int y);
+extern unsigned int fn_82547FB8(void *map, int size, int x, int y);
+extern int fn_8284C850(void *view);
+extern unsigned int fn_8284C860(void *view);
+extern unsigned int fn_825480E0(void *map, int size, int x, int y);
+
+static __forceinline float Floor(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f21 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    return (float)__fcfid(__fctid(value - 0.49999999));
+}
 
-    r12 = ((unsigned int)stack) + (-64);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (84))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r31 = r3;
-    f25 = f1;
-    f24 = f2;
-    f22 = f3;
-    f21 = f4;
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f29 = (double)(*(const float *)(((char *)(r28) + (344))));
-    if (((f29) != (f30))) goto L_825CB0BC;
-    f0 = (double)(*(const float *)(((char *)(r28) + (348))));
-    if (((f0) != (f30))) goto L_825CB0BC;
-    f1 = f30;
-    goto L_825CB524;
-L_825CB0BC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (216))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (220))));
-    r10 = r30 + (-1);
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (224))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (276))));
-    r4 = r30;
-    r11 = r10;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f0 = ((double)(float)(f0));
-    f13 = (double)(float)(f0 * f22);
-    f0 = (double)(float)(f0 * f21);
-    *(double *)((stack + (80))) = (double)(f13);
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(double *)((stack + (80))) = (double)(f0);
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r5 = r27;
-    r6 = r26;
-    r3 = (unsigned int)fn_825484B8(r3, r4, r5, r6);
-    r4 = r30;
-    r6 = r26;
-    r5 = r27;
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (276))));
-    r3 = (unsigned int)fn_82547FB8(r3, r4, r5);
-    r10 = (r30 & 0xFFu);
-    r11 = (r3 & 0xFFu);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (80))));
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_821CA45C;
-    f0 = ((double)(float)(f0));
-    r27 = (unsigned int)&lbl_821954B0;
-    r26 = (unsigned int)&lbl_821CA45C;
-    f31 = (double)(*(const float *)(((char *)(r27) + (32))));
-    f27 = (double)(*(const float *)(((char *)(r26) + (4))));
-    f28 = (double)(*(const double *)(((char *)(r27) + (232))));
-    f13 = ((double)(float)(f13));
-    f23 = (double)(float)(f0 * f31);
-    f26 = (double)(float)(f13 * f31);
-    if (((f29) <= (f30))) goto L_825CB2E0;
-    r11 = r29 + (-1);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r7 = r11;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r7);
-    f13 = (double)(*(const double *)((stack + (80))));
-    f9 = (double)(*(const float *)(((char *)(r8) + (112))));
-    f10 = (double)(*(const float *)(((char *)(r8) + (364))));
-    f12 = ((double)(float)(f0));
-    f0 = (double)(*(const float *)(((char *)(r8) + (336))));
-    f11 = (double)(float)(f0 * f24);
-    r9 = r8;
-    f10 = (double)(float)(f10 * f9);
-    f9 = (double)(*(const float *)(((char *)(r8) + (432))));
-    f8 = (double)(*(const float *)(((char *)(r8) + (372))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (168))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (164))));
-    f7 = (double)(float)(f0 * f25);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (176))));
-    r7 = (unsigned int)&lbl_82186E64;
-    r11 = (unsigned int)((int)r11 >> 3);
-    r4 = 12;
-    f13 = ((double)(float)(f13));
-    f12 = (double)(float)(f12 * f31);
-    f0 = (double)(*(const float *)((&lbl_82186E64)));
-    f11 = (double)(float)(f11 * f13);
-    f12 = (double)(float)(f12 * f9 + f10);
-    f13 = (double)(float)(f7 * f13);
-    *(double *)((stack + (80))) = (double)(f11);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    f12 = (double)(float)(f12 + f8);
-    *(double *)((stack + (80))) = (double)(f13);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r7 = (unsigned int)((int)r7 >> 3);
-    f0 = (double)(float)(f12 * f0);
-    r6 = (unsigned int)((int)r8 >> 3);
-    r8 = (r7 & r11);
-    r11 = (r6 & r11);
-    *(double *)((stack + (80))) = (double)(f13);
-    f13 = (f0 - f28);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r6 = (unsigned int)((int)r7 / (int)r4);
-    r6 = (unsigned int)((int)r6 * (12));
-    r7 = r7 - r6;
-    r6 = (unsigned int)((int)r10 * (int)r7);
-    r6 = r6 + r11;
-    f13 = ((double)(float)(f13));
-    r6 = (unsigned int)((int)r6 * (int)r9);
-    f0 = (double)(float)(f0 - f13);
-    r6 = r6 + r5;
-    r6 = (unsigned int)(*(const unsigned char *)(((const char *)(r6) + (int)(r8))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r6);
-    f13 = (double)(*(const double *)((stack + (80))));
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(f13 * f31);
-    if (((f0) <= (f30))) goto L_825CB2D8;
-    r6 = r7 + (1);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (176))));
-    f12 = (double)(float)(f27 - f0);
-    r5 = (unsigned int)((int)r6 / (int)r4);
-    r5 = (unsigned int)((int)r5 * (12));
-    f13 = (double)(float)(f12 * f13);
-    r6 = r6 - r5;
-    r10 = (unsigned int)((int)r6 * (int)r10);
-    r11 = r10 + r11;
-    r11 = (unsigned int)((int)r11 * (int)r9);
-    r11 = r11 + r7;
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r8))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f12 = (double)(*(const double *)((stack + (80))));
-    f12 = ((double)(float)(f12));
-    f12 = (double)(float)(f12 * f31);
-    f13 = (double)(float)(f12 * f0 + f13);
-L_825CB2D8:
-    f29 = (double)(float)(f29 * f13);
-    goto L_825CB2E4;
-L_825CB2E0:
-    f29 = f30;
-L_825CB2E4:
-    if (((f23) <= (f30))) goto L_825CB4BC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (140))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r3 = (unsigned int)fn_8284C850(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r30 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (140))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r3 = (unsigned int)fn_8284C860(r3);
-    r11 = (r3 & 0xFFu);
-    f27 = (double)(*(const float *)(((char *)(r26) + (4))));
-    if (((int)(r11) <= (int)(1))) goto L_825CB424;
-    r10 = r30 + (-1);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    r6 = 0;
-    r8 = r10;
-    r4 = r30;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r8);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f13 = (double)(*(const float *)(((char *)(r28) + (352))));
-    r27 = r28;
-    f12 = (double)(*(const float *)(((char *)(r9) + (2088))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (280))));
-    f13 = (double)(float)(f12 * f13);
-    f12 = (f13 - f28);
-    *(double *)((stack + (80))) = (double)(f11);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r7 = (unsigned int)((int)r8 / (int)r11);
-    r7 = (unsigned int)((int)r7 * (int)r11);
-    f0 = ((double)(float)(f0));
-    r29 = r8 - r7;
-    r8 = r29 + (1);
-    r7 = (unsigned int)((int)r8 / (int)r11);
-    r11 = (unsigned int)((int)r7 * (int)r11);
-    f0 = (double)(float)(f0 * f26);
-    f12 = ((double)(float)(f12));
-    r11 = r8 - r11;
-    r11 = (r11 << 2);
-    *(double *)((stack + (80))) = (double)(f0);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r26 = (r8 & r10);
-    r5 = r26;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    f30 = (double)(float)(f13 - f12);
-    r3 = (unsigned int)fn_825480E0(r3, r4, r5, r6);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (280))));
-    r9 = (r29 << 2);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r6 = 0;
-    f0 = ((double)(float)(f0));
-    r5 = r26;
-    r4 = r30;
-    f28 = (double)(*(const float *)(((char *)(r28) + (348))));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    f25 = (double)(float)(f0 * f31);
-    r3 = (unsigned int)fn_825480E0(r3, r4, r5, r6);
-    f0 = (double)(*(const float *)(((char *)(r28) + (348))));
-    f13 = (double)(float)(f27 - f30);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f12 = (double)(*(const double *)((stack + (80))));
-    f12 = ((double)(float)(f12));
-    f11 = (double)(float)(f25 * f28);
-    f12 = (double)(float)(f12 * f31);
-    f0 = (double)(float)(f12 * f0);
-    f0 = (double)(float)(f0 * f13);
-    f0 = (double)(float)(f11 * f30 + f0);
-    goto L_825CB4AC;
-L_825CB424:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r9 = (unsigned int)&lbl_821917A8;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    r11 = r30 + (-1);
-    r9 = (unsigned int)&lbl_821917A8;
-    f13 = (double)(*(const float *)(((char *)(r27) + (1168))));
-    r7 = r11;
-    r6 = (unsigned int)&lbl_8329788C;
-    f0 = (double)(*(const float *)(((char *)(r10) + (352))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r7);
-    f12 = (double)(*(const float *)(((char *)(r8) + (2088))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (160))));
-    f12 = (double)(float)(f12 * f0);
-    f0 = (double)(*(const float *)(((char *)(r9) + (44))));
-    f11 = (double)(*(const double *)((stack + (80))));
-    f12 = (double)(float)(f12 * f0);
-    f0 = (double)(*(const float *)((&lbl_8329788C)));
-    f11 = ((double)(float)(f11));
-    f10 = (double)(*(const float *)(((char *)(r10) + (348))));
-    f13 = (double)(float)(f26 * f13 - f12);
-    f0 = (double)(float)(f13 + f0);
-    f0 = (double)(float)(f0 * f11);
-    *(double *)((stack + (80))) = (double)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (r10 & r11);
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r8))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    f0 = (double)(float)(f0 * f10);
-L_825CB4AC:
-    f13 = (double)(float)(f23 * f26);
-    f12 = (double)(float)(f27 - f13);
-    f0 = (double)(float)(f13 * f0);
-    f29 = (double)(float)(f12 * f29 + f0);
-L_825CB4BC:
-    r11 = r25 + (-1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (180))));
-    f0 = ((double)(float)(f0));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (192))));
-    f13 = (double)(float)(f0 * f22);
-    f0 = (double)(float)(f0 * f21);
-    *(double *)((stack + (88))) = (double)(f13);
-    *(double *)((stack + (80))) = (double)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (unsigned int)((int)r10 * (int)r11);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r11 = r10 + r11;
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (88))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(-(f0 * f31 - f27));
-    f1 = (double)(float)(f0 * f29);
-L_825CB524:
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restfpr_21(r3, r4, r5);
-    return;
+float fn_825CB068(Water_825CB068 *self, float x, float y, float u, float v)
+{
+    Sea_825CB068 *sea = self->sea;
+    float height = sea->waveHeight;
+    int mapSize;
+    int waveSize;
+    int maskSize;
+    int mapX;
+    int mapY;
+    unsigned int flow;
+    unsigned int shore;
+    float foam;
+    float shoreline;
+
+    if (sea->waveHeight == 0.0f && sea->foamHeight == 0.0f)
+        return 0.0f;
+    mapSize = self->sea->mapSize;
+    waveSize = self->sea->waveSize;
+    maskSize = self->sea->maskSize;
+    mapX = (int)((float)(mapSize - 1) * u);
+    mapY = (int)((float)(mapSize - 1) * v);
+    flow = fn_825484B8(self->sea->map, mapSize, mapX, mapY);
+    shore = fn_82547FB8(sea->map, mapSize, mapX, mapY);
+    shoreline = (float)(unsigned char)shore * 0.003921569f;
+    foam = (float)(unsigned char)flow * 0.003921569f;
+    if (height > 0.0f) {
+        Sea_825CB068 *waves = self->sea;
+        int mask = (waveSize - 1) >> 3;
+        int row = ((int)(waves->waveScale * y * (float)(waveSize - 1)) >> 3) & mask;
+        float phase = ((float)((flow >> 8) & 0xff) * 0.003921569f * waves->waveOffset +
+                       waves->waveSpeed * waves->time + waves->wavePhase) *
+                      12.0f;
+        int column = ((int)(waves->waveScale * x * (float)(waveSize - 1)) >> 3) & mask;
+        int frame = (int)phase % 12;
+        float blend = phase - Floor(phase);
+        float sample =
+            (float)waves->waves[(waves->waveRows * frame + row) * waves->waveStride + column] * 0.003921569f;
+
+        if (blend > 0.0f) {
+            frame = (frame + 1) % 12;
+            sample = (1.0f - blend) * sample +
+                     (float)sea->waves[(frame * waves->waveRows + row) * waves->waveStride + column] *
+                         0.003921569f * blend;
+        }
+        height = height * sample;
+    } else {
+        height = 0.0f;
+    }
+    if (foam > 0.0f) {
+        int size = fn_8284C850(sea->foamTexture->view);
+        int frames = (unsigned char)fn_8284C860(self->sea->foamTexture->view);
+        float value;
+
+        if (frames > 1) {
+            Sea_825CB068 *foamSea = self->sea;
+            float time = self->clock->time * foamSea->foamSpeed;
+            int frame = (int)time % frames;
+            int next = (frame + 1) % frames;
+            int column = (int)((float)(size - 1) * shoreline) & (size - 1);
+            float blend = time - Floor(time);
+            float second =
+                (float)((fn_825480E0(foamSea->foamMaps[next], size, column, 0) >> 8) & 0xff) * 0.003921569f;
+            float secondHeight = foamSea->foamHeight;
+            float first =
+                (float)((fn_825480E0(foamSea->foamMaps[frame], size, column, 0) >> 8) & 0xff) * 0.003921569f;
+
+            value = second * secondHeight * blend + first * foamSea->foamHeight * (1.0f - blend);
+        } else {
+            Sea_825CB068 *noiseSea = self->sea;
+            float offset = shoreline * 4.77f - self->clock->time * noiseSea->foamSpeed * 0.1f + lbl_8329788C;
+
+            value = (float)noiseSea->noise[(int)(offset * (float)(size - 1)) & (size - 1)] * 0.003921569f *
+                    noiseSea->foamHeight;
+        }
+        height = (1.0f - foam * shoreline) * height + foam * shoreline * value;
+    }
+    {
+        Sea_825CB068 *maskSea = self->sea;
+        int column = (int)((float)(maskSize - 1) * u);
+        int row = (int)((float)(maskSize - 1) * v);
+
+        return (1.0f - (float)maskSea->mask[row * maskSea->maskStride + column] * 0.003921569f) * height;
+    }
 }

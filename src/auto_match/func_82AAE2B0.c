@@ -1,94 +1,90 @@
-extern unsigned int *auStack_60;
-extern int fn_82A29A38();
-extern int fn_82AACDF0();
-extern unsigned int lbl_83160520;
+/* Writes the instructions that load a shader source register: the operand token after the opcode
+   gives the register, an optional relative-addressing token adds a mova with the address swizzle
+   remapped through lbl_83160520. */
+typedef struct State_82AAE2B0 State_82AAE2B0;
 
+extern unsigned int lbl_83160520[6];
+extern unsigned int fn_82AACDF0(unsigned int token, State_82AAE2B0 *state, unsigned int *size);
+extern void fn_82A29A38(void);
 
-void fn_82AAE2B0(int *param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned int *param_5)
-
+void fn_82AAE2B0(unsigned int **input, unsigned int version, unsigned int unused, State_82AAE2B0 *state,
+                 unsigned int **destination)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  unsigned int *puVar8;
-  unsigned int auStack_60 [24];
-  
-  puVar6 = (unsigned int *)*param_1;
-  puVar8 = (unsigned int *)*param_5;
-  uVar5 = *puVar6;
-  if ((puVar6[1] & 0x80000000) == 0) {
-    fn_82A29A38();
-  }
-  uVar3 = puVar6[1];
-  puVar7 = puVar6 + 2;
-  uVar1 = auStack_60[0];
-  if ((uVar5 & 0x10000000) != 0) {
-    if ((*puVar7 & 0x80000000) == 0) {
-      fn_82A29A38();
-    }
-    if (param_2 < 0xffff0200) {
-      fn_82A29A38();
-    }
-    uVar1 = *puVar7;
-    puVar7 = puVar6 + 3;
-  }
-  if (param_2 < 0xffff0104) {
-    uVar3 = uVar3 & 0x7ff;
-    uVar4 = 0x11;
-  }
-  else {
-    uVar3 = fn_82AACDF0(uVar3,param_4,auStack_60);
-    uVar4 = (unsigned __int64)auStack_60[0];
-  }
-  if (param_2 < 0xffff0200) {
-    *puVar8 = 0x37;
-    uVar5 = 0x5210;
-    puVar8 = puVar8 + 1;
-    *puVar8 = (unsigned int)(uVar4 << 0x10) & 0x3f0000 | 0x400000 | uVar3 & 0xffff;
-  }
-  else {
-    if ((uVar5 & 0x10000000) != 0) {
-      *puVar8 = 0x1000d;
-      uVar2 = (unsigned __int64)uVar1 & 0xff0000;
-      puVar8[1] = 0x40021;
-      puVar6 = puVar8 + 2;
-      if (uVar2 == 0xe40000) {
-        *puVar6 = 0x40020;
-      }
-      else {
-        *puVar6 = 0x440020;
-        puVar6 = puVar8 + 3;
-        *puVar6 = *(int *)(&lbl_83160520 + ((unsigned int)(uVar2 >> 0x14) & 0xc)) << 0xc |
-                  *(int *)(&lbl_83160520 + ((unsigned int)((uVar2 >> 0x14) << 2) & 0xc)) << 8 |
-                  *(int *)(&lbl_83160520 + ((unsigned int)((uVar2 >> 0x12) << 2) & 0xc)) << 4 |
-                  *(unsigned int *)(&lbl_83160520 + ((unsigned int)uVar2 >> 0xe & 0xc));
-      }
-      uVar5 = (unsigned int)((uVar4 & 0x3f) << 0x10);
-      if ((uVar1 & 0xf000000) == 0xd000000) {
-        puVar6[1] = uVar5 | uVar3 & 0xffff;
-        puVar6[2] = 0x410000;
-        puVar6[3] = 0x5555;
-      }
-      else {
-        puVar6[1] = 0x410000;
-        puVar6[2] = 0x5555;
-        puVar6[3] = uVar5 | uVar3 & 0xffff;
-      }
-      puVar8 = puVar6 + 4;
-      uVar3 = 0x21;
-      uVar4 = 4;
-    }
-    uVar5 = (unsigned int)(uVar4 << 0x10) & 0x3f0000 | uVar3 & 0xffff;
-    *puVar8 = 0x37;
-  }
-  puVar8[1] = uVar5;
-  *param_5 = puVar8 + 2;
-  *param_1 = (int)puVar7;
-  return;
-}
+    unsigned int *tokens;
+    unsigned int *output;
+    int relative;
+    unsigned int token;
+    unsigned int swizzle;
+    unsigned int reg;
+    unsigned int size;
+    unsigned int count;
+    unsigned int addressSwizzle;
+    unsigned int shifted;
+    unsigned int bits;
+    unsigned int w1;
 
+    tokens = *input;
+    output = *destination;
+    relative = *tokens++ & 0x10000000;
+    if ((*tokens & 0x80000000) == 0) {
+        fn_82A29A38();
+    }
+    token = *tokens++;
+    if (relative != 0) {
+        if ((*tokens & 0x80000000) == 0) {
+            fn_82A29A38();
+        }
+        if (version < 0xffff0200) {
+            fn_82A29A38();
+        }
+        swizzle = *tokens++;
+    }
+    if (version <= 0xffff0103) {
+        reg = token & 0x7ff;
+        size = 0x11;
+    } else {
+        reg = fn_82AACDF0(token, state, &count);
+        size = count;
+    }
+    if (version < 0xffff0200) {
+        *output++ = 0x37;
+        *output++ = ((size & 0x3f) << 16) | 0x400000 | (reg & 0xffff);
+        *output++ = 0x5210;
+    } else {
+        if (relative != 0) {
+            *output++ = 0x1000d;
+            *output++ = 0x40021;
+            addressSwizzle = swizzle & 0xff0000;
+            if (addressSwizzle != 0xe40000) {
+                shifted = addressSwizzle >> 16;
+                *output++ = 0x440020;
+                bits = lbl_83160520[shifted & 3];
+                shifted >>= 2;
+                w1 = lbl_83160520[shifted & 3];
+                shifted >>= 2;
+                bits |= lbl_83160520[shifted & 3] << 8;
+                shifted >>= 2;
+                bits |= lbl_83160520[shifted & 3] << 12;
+                bits |= w1 << 4;
+                *output++ = bits;
+            } else {
+                *output++ = 0x40020;
+            }
+            if ((swizzle & 0xf000000) == 0xd000000) {
+                *output++ = ((size & 0x3f) << 16) | (reg & 0xffff);
+                *output++ = 0x410000;
+                *output++ = 0x5555;
+            } else {
+                *output++ = 0x410000;
+                *output++ = 0x5555;
+                *output++ = ((size & 0x3f) << 16) | (reg & 0xffff);
+            }
+            reg = 0x21;
+            size = 4;
+        }
+        *output++ = 0x37;
+        *output++ = ((size & 0x3f) << 16) | (reg & 0xffff);
+    }
+    *destination = output;
+    *input = tokens;
+}

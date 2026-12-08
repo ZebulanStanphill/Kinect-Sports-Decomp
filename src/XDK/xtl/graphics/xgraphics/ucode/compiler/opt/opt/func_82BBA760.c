@@ -1,63 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+struct Instr_82BBA760;
+struct Source_82BBA760;
+struct Dest_82BBA760;
 
-extern void fn_82BA04B8();
-extern void fn_82BA05E8();
+typedef struct InstrVt_82BBA760 {
+    void *slot00[19];
+    unsigned char (*isEligible)(struct Instr_82BBA760 *self); /* 0x4c */
+    int (*setModified)(struct Instr_82BBA760 *self, int value); /* 0x50 */
+} InstrVt_82BBA760;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct SourceVt_82BBA760 {
+    void *slot00[16];
+    unsigned char (*isSimple)(struct Source_82BBA760 *self); /* 0x40 */
+} SourceVt_82BBA760;
 
-void fn_82BBA760(int *param_1)
+typedef struct DestVt_82BBA760 {
+    void *slot00[7];
+    unsigned char (*isSimple)(struct Dest_82BBA760 *self); /* 0x1c */
+} DestVt_82BBA760;
 
+typedef struct Source_82BBA760 {
+    SourceVt_82BBA760 *vt;
+} Source_82BBA760;
+
+typedef struct Dest_82BBA760 {
+    DestVt_82BBA760 *vt;
+    char reserved04[0x7c];
+    unsigned char swizzle[4]; /* 0x80 */
+} Dest_82BBA760;
+
+typedef struct Instr_82BBA760 {
+    InstrVt_82BBA760 *vt;
+    char reserved04[0x7c];
+    unsigned int swizzle; /* 0x80 */
+    unsigned int mask; /* 0x84 */
+    char reserved88[0x5c];
+    unsigned int reservedFlags : 22;
+    unsigned int isMove : 1;
+    unsigned int reservedFlags2 : 9;
+    char reservede8[4];
+    Source_82BBA760 *source; /* 0xec */
+    Dest_82BBA760 *dest; /* 0xf0 */
+} Instr_82BBA760;
+
+extern void fn_82BA05E8(Instr_82BBA760 *self, int a, Dest_82BBA760 *dest);
+extern void fn_82BA04B8(Instr_82BBA760 *self);
+extern const unsigned int lbl_820E0824[3];
+
+void fn_82BBA760(Instr_82BBA760 *self)
 {
-  int *piVar1;
-  char cVar2;
-  int iVar3;
-  int iStack_30;
-  int iStack_2c;
-  
-  cVar2 = (**(code **)(*param_1 + 0x4c))();
-  if ((cVar2 != '\0') && (((uint)param_1[0x39] >> 9 & 1) != 0)) {
-    piVar1 = (int *)param_1[0x3c];
-    iStack_30 = param_1[0x20];
-    iStack_2c = piVar1[0x20];
-    if ((iStack_30 != 0x1010101) &&
-       ((cVar2 = (**(code **)(*(int *)param_1[0x3b] + 0x40))((int *)param_1[0x3b]), cVar2 != '\0' &&
-        (cVar2 = (**(code **)(*piVar1 + 0x1c))(piVar1), cVar2 != '\0')))) {
-      iVar3 = 0;
-      do {
-        if ((*(char *)((int)&iStack_30 + iVar3) == '\0') &&
-           (*(char *)((int)&iStack_2c + iVar3) == '\0')) {
-          (**(code **)(*param_1 + 0x50))(param_1,1);
-          return;
-        }
-        if (*(char *)((int)&iStack_30 + iVar3) != '\x01') {
-          return;
-        }
-        iVar3 = iVar3 + 1;
-      } while (iVar3 < 4);
-      fn_82BA05E8(param_1,1,piVar1);
-      param_1[0x20] = 0;
-      param_1[0x21] = 0x10203;
-      fn_82BA04B8((int)param_1);
+    Dest_82BBA760 *dest;
+    Source_82BBA760 *source;
+    unsigned char own[4];
+    unsigned char other[4];
+    int i;
+
+    if (!self->vt->isEligible(self)) {
+        return;
     }
-  }
-  return;
+    if (!(unsigned char)self->isMove) {
+        return;
+    }
+    dest = self->dest;
+    source = self->source;
+    *(unsigned int *)own = self->swizzle;
+    *(unsigned int *)other = *(unsigned int *)dest->swizzle;
+    if (self->swizzle == lbl_820E0824[2]) {
+        return;
+    }
+    if (!source->vt->isSimple(source)) {
+        return;
+    }
+    if (!dest->vt->isSimple(dest)) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (own[i] == 0 && other[i] == 0) {
+            self->vt->setModified(self, 1);
+            return;
+        }
+        if (own[i] != 1) {
+            return;
+        }
+    }
+    fn_82BA05E8(self, 1, dest);
+    self->swizzle = lbl_820E0824[1];
+    self->mask = lbl_820E0824[0];
+    fn_82BA04B8(self);
 }

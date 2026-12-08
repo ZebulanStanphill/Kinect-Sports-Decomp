@@ -1,87 +1,93 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct EntryConfig_825228E0 {
+    int slot;
+    unsigned int reserve;
+    unsigned int commit;
+} EntryConfig_825228E0;
 
-extern int XMemSet();
-extern int fn_8259A168();
-extern int fn_82A265A8();
-extern unsigned int lbl_8218E064[];
-extern unsigned int lbl_82196582[];
-extern unsigned int lbl_8326B7D0[];
+typedef struct Entry_825228E0 {
+    char name[32];
+    int slot;
+    void *handle;
+    int kind;
+    int first;
+    int last;
+    int order;
+} Entry_825228E0;
 
-void fn_825228E0(unsigned int r3)
+typedef struct Manager_825228E0 {
+    int initialized;
+    int unused;
+    int state[4];
+    Entry_825228E0 entries[32];
+} Manager_825228E0;
+
+extern const EntryConfig_825228E0 lbl_8218E064[];
+extern const char lbl_82196582[];
+extern unsigned int lbl_8326B7D0[32];
+extern void fn_8259A168(void);
+extern void XMemSet(void *dest, int value, unsigned int count);
+extern void *fn_82A265A8(unsigned int flags, unsigned int reserve, unsigned int commit);
+
+static __forceinline void SetEntryKind(int *kind, int value)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    *kind = value;
+}
 
-    r26 = r3;
-    r3 = (unsigned int)fn_8259A168();
-    r11 = (unsigned int)&lbl_8218E064;
-    r23 = 1;
-    r27 = (unsigned int)&lbl_8218E064;
-    r11 = (unsigned int)&lbl_82196582;
-    r25 = 0;
-    r24 = (unsigned int)&lbl_82196582;
-L_8252290C:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    if (((r29) == (0))) goto L_825229A4;
-    r28 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = 52;
-    r4 = 0;
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (8))));
-    r11 = (unsigned int)((int)r28 * (56));
-    r30 = r11 + r26;
-    r31 = r30 + (24);
-    r3 = r31;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r5 = r22;
-    r4 = r29;
-    r3 = 0;
-    r3 = (unsigned int)fn_82A265A8(r3, r4, r5);
-    r10 = r31 + (32);
-    *(unsigned int *)(((char *)(r30) + (60))) = (unsigned int)(r3);
-    r11 = r31;
-    r9 = r24 - r31;
-L_8252295C:
-    if (((r11) >= (r10))) goto L_8252297C;
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r11))));
-    *(unsigned char *)((r11)) = (unsigned char)(r8);
-    r11 = r11 + (1);
-    if (((r8) != (0))) goto L_8252295C;
-L_8252297C:
-    if (((r11) != (r10))) goto L_82522984;
-    *(unsigned char *)(((char *)(r11) + (-1))) = (unsigned char)(r25);
-L_82522984:
-    *(unsigned int *)((r10)) = (unsigned int)(r28);
-    r11 = 4;
-    r10 = 8;
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r30) + (76))) = (unsigned int)(r23);
-L_825229A4:
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r23 = r23 + (1);
-    if (((r11) == (0))) goto L_825229BC;
-    r27 = r27 + (12);
-    if (((r27) != (0))) goto L_8252290C;
-L_825229BC:
-    r10 = (unsigned int)&lbl_8326B7D0;
-    r11 = 32;
-    r10 = (unsigned int)&lbl_8326B7D0;
-    r9 = 1;
-    r10 = r10 + (-4);
-    ctr = r11;
-L_825229D4:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_825229D4;
-    *(unsigned int *)(((char *)(r26) + (8))) = (unsigned int)(r25);
-    r11 = 1;
-    *(unsigned int *)(((char *)(r26) + (12))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r26) + (16))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r26) + (20))) = (unsigned int)(r25);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-    return;
+void fn_825228E0(Manager_825228E0 *self)
+{
+    const EntryConfig_825228E0 *config;
+    int order;
+    int i;
+
+    fn_8259A168();
+    config = lbl_8218E064;
+    order = 1;
+    do {
+        if (config->reserve != 0) {
+            unsigned int reserve = config->reserve;
+            int slot = config->slot;
+            unsigned int commit = config->commit;
+            char *slotBase = (char *)self + slot * sizeof(Entry_825228E0);
+            Entry_825228E0 *entry = (Entry_825228E0 *)(slotBase + 0x18);
+            char *dest;
+            const char *source = lbl_82196582;
+            char *end;
+            char c;
+
+            XMemSet(entry, 0, 0x34);
+            *(void **)(slotBase + 0x3c) = fn_82A265A8(0, reserve, commit);
+            dest = entry->name;
+            end = dest + sizeof(entry->name);
+            do {
+                if (dest >= end) {
+                    break;
+                }
+                c = *source++;
+                *dest++ = c;
+            } while (c != '\0');
+            if (dest == end) {
+                dest[-1] = '\0';
+            }
+            entry->slot = slot;
+            entry->first = 0;
+            SetEntryKind(&entry->kind, 4);
+            entry->last = 0;
+            SetEntryKind((int *)(slotBase + 0x40), 8);
+            *(int *)(slotBase + 0x4c) = order;
+        }
+        ++order;
+        if (config->slot == 0) {
+            break;
+        }
+        ++config;
+    } while (config != 0);
+
+    for (i = 0; i < 32; ++i) {
+        lbl_8326B7D0[i] = 1;
+    }
+    self->state[0] = 0;
+    self->state[1] = 0;
+    self->state[2] = 0;
+    self->state[3] = 0;
+    self->initialized = 1;
 }

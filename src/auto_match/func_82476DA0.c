@@ -1,26 +1,39 @@
-extern int fn_82547C80();
-extern int fn_82555A88();
+typedef struct Model_82476DA0 {
+    char pad[0x8c0];
+    char *scene;
+} Model_82476DA0;
 
+typedef struct Renderer_82476DA0 {
+    char pad[0x3e4];
+    Model_82476DA0 *model;
+} Renderer_82476DA0;
 
-void fn_82476DA0(int param_1,int param_2)
+typedef struct Game_82476DA0 {
+    char pad[0x15c];
+    Renderer_82476DA0 *renderer;
+} Game_82476DA0;
 
+extern void fn_82547C80(char *lights, unsigned char index, unsigned char on);
+extern char **fn_82555A88(char *scene, const char *name);
+
+void fn_82476DA0(Game_82476DA0 *game, int count)
 {
-  int iVar1;
-  unsigned int *puVar3;
-  __int64 lVar2;
-  unsigned int uVar4;
-  
-  iVar1 = *(int *)(*(int *)(param_1 + 0x15c) + 0x3e4);
-  if ((iVar1 != 0) &&
-     (puVar3 = (unsigned int *)fn_82555A88((unsigned __int64)*(unsigned int *)(iVar1 + 0x8c0) + 0x98,
-                                         0xffffffff821bcf40), puVar3 != (unsigned int *)0x0)) {
-    uVar4 = 0;
-    lVar2 = (unsigned __int64)*puVar3 + 0xd0;
-    do {
-      lVar2 = fn_82547C80(lVar2,uVar4 & 0xff,(int)uVar4 < param_2);
-      uVar4 = uVar4 + 1;
-    } while ((int)uVar4 < 8);
-  }
-  return;
-}
+    Model_82476DA0 *model = game->renderer->model;
+    char **node;
+    char *lights;
+    int i;
 
+    if (model != 0) {
+        node = fn_82555A88(model->scene + 0x98, "|REFERENCE_CameraFlashes|");
+        if (node != 0) {
+            lights = *node + 0xd0;
+            for (i = 0; i < 8; i++) {
+                if (i < count) {
+                    fn_82547C80(lights, (unsigned char)i, 1);
+                } else {
+                    fn_82547C80(lights, (unsigned char)i, 0);
+                }
+            }
+        }
+    }
+}

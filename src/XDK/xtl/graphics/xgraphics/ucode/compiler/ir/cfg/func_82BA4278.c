@@ -1,145 +1,236 @@
-extern int fn_82AB15D0();
-extern int fn_82B7BBF0();
-extern int fn_82B7BD28();
-extern int fn_82BA02B0();
-extern int fn_82BA0AC8();
-extern int fn_82BA0C40();
-extern int fn_82BAFE48();
-extern int fn_82BC24F0();
-extern int fn_82BC2580();
-extern int fn_82BC2958();
-extern int fn_82BC5538();
-extern int fn_82BC5758();
-extern int fn_82BC5AC0();
-extern int fn_82BC5ED8();
-extern int fn_82BC6408();
-extern int fn_82BC6580();
-extern unsigned int uStack_70;
+typedef struct Inst Inst;
+typedef struct Register Register;
+typedef struct Block Block;
+typedef struct Heap Heap;
+typedef struct RegisterFile RegisterFile;
 
+typedef struct InstVtbl {
+    void *slots[21];
+    void (*SetDestSwizzle)(Inst *self, int operand, int component, int select);
+    void (*SetSrcSwizzle)(Inst *self, int operand, int component, int select);
+} InstVtbl;
 
-void fn_82BA4278(int param_1)
+struct Inst {
+    InstVtbl *vtbl;
+    char pad04[0x34];
+    unsigned int operand[6];
+    int type[12];
+    unsigned int destSwizzle;
+    char pad84[0x1b];
+    unsigned char literalW;
+    char pada0[4];
+    unsigned char literalSource;
+    char pada5[3];
+    int compare;
+    unsigned int condition;
+};
 
+typedef struct BlockList {
+    int pad00;
+    unsigned int count;
+    Block **items;
+} BlockList;
+
+struct Block {
+    char pad00[0x3c];
+    BlockList *predecessors;
+    char pad40[0x50];
+    Block *thenBlock;
+    Block *elseBlock;
+    Block *mergeBlock;
+};
+
+typedef struct Context {
+    char pad00[0x5ac];
+    Heap *heap;
+    char pad5b0[0x34];
+    int pending;
+} Context;
+
+typedef struct OutputReg {
+    char pad00[0x20];
+    Register *value;
+} OutputReg;
+
+typedef struct Compiler {
+    char pad00[0xc];
+    Context *ctx;
+    char pad10[0x5c];
+    OutputReg *color;
+    char pad70[0x34];
+    Block *entryBlock;
+    Block *exitBlock;
+    RegisterFile *regs;
+} Compiler;
+
+typedef struct BlockAllocation {
+    Heap *heap;
+    Block block;
+    char padA0[4];
+} BlockAllocation;
+
+typedef struct EmptyBlockAllocation {
+    Heap *heap;
+    char block[0x88];
+} EmptyBlockAllocation;
+
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern unsigned int fn_82B7BBF0(Context *ctx);
+extern void *fn_82B7BD28(Heap *heap, unsigned int size);
+extern void fn_82BA02B0(Compiler *self, Block *first, Block *second);
+extern Register *fn_82BA0AC8(Compiler *self);
+extern void fn_82BA0C40(Compiler *self, Inst *inst);
+extern Register *fn_82BAFE48(RegisterFile *regs, int kind, int index);
+extern Inst *fn_82BC24F0(int op, Context *ctx);
+extern unsigned char fn_82BC2580(Inst *inst);
+extern void fn_82BC2958(Inst *inst, int index, Register *value);
+extern void fn_82BC5538(Block *block, Inst *inst);
+extern Block *fn_82BC5758(void *block, Context *ctx);
+extern int fn_82BC5AC0(Block *block);
+extern void fn_82BC5ED8(Block *first, Block *second);
+extern void fn_82BC6408(Block *first, Block *exit, Block *branch, Block *merge);
+extern Block *fn_82BC6580(Block *block, Inst *cond, int kind, Context *ctx, Compiler *self);
+
+static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset,
+                                        Block **out)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  char cVar10;
-  int iVar9;
-  unsigned int uVar11;
-  __int64 lVar12;
-  unsigned int uStack_70;
-  
-  uVar3 = fn_82BA0AC8();
-  *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) = *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) + -1;
-  uVar4 = fn_82BAFE48(*(unsigned int *)(param_1 + 0xac),0);
-  *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) = *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) + -1;
-  fn_82BAFE48(*(unsigned int *)(param_1 + 0xac),0);
-  iVar5 = fn_82BC5AC0(*(unsigned int *)(param_1 + 0xa8));
-  if (iVar5 != 1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820ded2c,0xffffffff820deb50,0x43b);
-  }
-  iVar5 = *(int *)(param_1 + 0xa8);
-  iVar9 = 0;
-  iVar8 = *(int *)(iVar5 + 0x3c);
-  for (uVar11 = 1; uVar11 <= *(unsigned int *)(iVar8 + 4); uVar11 = uVar11 + 1) {
-    uStack_70 = *(unsigned int *)(*(int *)(iVar8 + 8) + iVar9);
-    iVar9 = iVar9 + 4;
-  }
-  piVar6 = (int *)fn_82BC24F0(0x87,*(unsigned int *)(param_1 + 0xc));
-  fn_82BC2958(piVar6,1,uVar3);
-  lVar12 = 0;
-  piVar6[0x2a] = 4;
-  do {
-    (**(int (***)())(*piVar6 + 0x58))(piVar6,1,lVar12,1);
-    lVar12 = lVar12 + 1;
-  } while ((int)lVar12 < 4);
-  fn_82BA0C40(param_1,piVar6);
-  uVar1 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5ac);
-  puVar7 = (unsigned int *)fn_82B7BD28(uVar1,0xa4);
-  *puVar7 = uVar1;
-  if (puVar7 + 1 == (unsigned int *)0x0) {
-    iVar8 = 0;
-  }
-  else {
-    iVar8 = fn_82BC6580(puVar7 + 1,piVar6,0,*(unsigned int *)(param_1 + 0xc),param_1);
-  }
-  cVar10 = fn_82BC2580(piVar6);
-  if (cVar10 == '\0') {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dee84,0xffffffff820deb50,0x44c);
-  }
-  uVar1 = *(unsigned int *)(iVar8 + 0x90);
-  piVar6 = (int *)fn_82BC24F0(0x69,*(unsigned int *)(param_1 + 0xc));
-  fn_82BC2958(piVar6,0,uVar4);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,0,4);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,1,4);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,2,4);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,3,4);
-  fn_82BC2958(piVar6,1,uVar3);
-  (**(int (***)())(*piVar6 + 0x58))(piVar6,1,0,2);
-  (**(int (***)())(*piVar6 + 0x58))(piVar6,1,1,3);
-  iVar9 = fn_82B7BBF0(*(unsigned int *)(param_1 + 0xc));
-  piVar6[0x2b] = iVar9;
-  fn_82BA0C40(param_1,piVar6);
-  fn_82BC5538(uVar1,piVar6);
-  cVar10 = fn_82BC2580(piVar6);
-  if (cVar10 == '\0') {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dee70,0xffffffff820deb50,0x461);
-  }
-  iVar9 = fn_82BC24F0(0x4e,*(unsigned int *)(param_1 + 0xc));
-  *(unsigned int *)(iVar9 + 0x38) = 2;
-  *(unsigned int *)(iVar9 + 0x50) = 0x1f;
-  fn_82BC2958(iVar9,1,uVar4);
-  fn_82BA0C40(param_1,iVar9);
-  fn_82BC5538(uVar1,iVar9);
-  cVar10 = fn_82BC2580(iVar9);
-  if (cVar10 == '\0') {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dee70,0xffffffff820deb50,0x469);
-  }
-  uVar2 = *(unsigned int *)(*(int *)(param_1 + 0x6c) + 0x20);
-  piVar6 = (int *)fn_82BC24F0(0x13,*(unsigned int *)(param_1 + 0xc));
-  fn_82BC2958(piVar6,0,uVar2);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,0,1);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,1,1);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,2,1);
-  (**(int (***)())(*piVar6 + 0x54))(piVar6,0,3,0);
-  fn_82BC2958(piVar6,1,uVar2);
-  fn_82BC2958(piVar6,2,uVar4);
-  lVar12 = 0;
-  do {
-    (**(int (***)())(*piVar6 + 0x58))(piVar6,1,lVar12,3);
-    (**(int (***)())(*piVar6 + 0x58))(piVar6,2,lVar12,3);
-    lVar12 = lVar12 + 1;
-  } while ((int)lVar12 < 4);
-  fn_82BA0C40(param_1,piVar6);
-  fn_82BC5538(uVar1,piVar6);
-  cVar10 = fn_82BC2580(piVar6);
-  if (cVar10 == '\0') {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dee70,0xffffffff820deb50,0x47f);
-  }
-  uVar2 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5ac);
-  puVar7 = (unsigned int *)fn_82B7BD28(uVar2,0x8c);
-  *puVar7 = uVar2;
-  if (puVar7 + 1 == (unsigned int *)0x0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = fn_82BC5758(puVar7 + 1,*(unsigned int *)(param_1 + 0xc));
-  }
-  *(int *)(iVar8 + 0x94) = (int)uVar3;
-  fn_82BC5ED8(iVar8,uVar3);
-  uVar2 = *(unsigned int *)(iVar8 + 0x98);
-  fn_82BC5ED8(uVar1,uVar2);
-  fn_82BC5ED8(uVar3,uVar2);
-  fn_82BC6408(uStack_70,iVar5,iVar8,uVar2);
-  fn_82BA02B0(param_1,uStack_70,iVar8);
-  fn_82BA02B0(param_1,iVar8,uVar1);
-  fn_82BA02B0(param_1,uVar1,uVar3);
-  fn_82BA02B0(param_1,uVar3,uVar2);
-  return;
+    if (index > list->count) {
+        return 0;
+    }
+    *out = list->items[offset];
+    return 1;
 }
 
+void fn_82BA4278(Compiler *self)
+{
+    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode"
+                       "\\compiler\\ir\\cfg.cpp";
+    const char *format = "Assertion failed: %s (%s:%u)";
+    const char *instCheck;
+    Register *depth;
+    Register *temp;
+    Register *color;
+    Block *exitBlock;
+    Block *predecessor;
+    Block *item;
+    Block *thenBlock;
+    Block *elseBlock;
+    Block *branch;
+    Block *merge;
+    BlockAllocation *allocation;
+    EmptyBlockAllocation *empty;
+    Heap *heap;
+    Inst *inst;
+    unsigned int index;
+    unsigned int offset;
+    int component;
+    Context *ctx;
+
+    depth = fn_82BA0AC8(self);
+    predecessor = 0;
+    ctx = self->ctx;
+    temp = fn_82BAFE48(self->regs, 0, --ctx->pending);
+    ctx = self->ctx;
+    fn_82BAFE48(self->regs, 0, --ctx->pending);
+    offset = 0;
+    if (fn_82BC5AC0(self->exitBlock) != 1) {
+        fn_82AB15D0(0, format, "exitBlock->NumPredecessors() == 1", file, 0x43b);
+    }
+    exitBlock = self->exitBlock;
+    index = 1;
+    item = 0;
+    while (Next(exitBlock->predecessors, index, offset, &item)) {
+        predecessor = item;
+        index++;
+        offset++;
+    }
+
+    inst = fn_82BC24F0(0x87, self->ctx);
+    fn_82BC2958(inst, 1, depth);
+    inst->compare = 4;
+    component = 0;
+    do {
+        inst->vtbl->SetSrcSwizzle(inst, 1, component, 1);
+        component++;
+    } while (component < 4);
+    fn_82BA0C40(self, inst);
+
+    heap = self->ctx->heap;
+    allocation = fn_82B7BD28(heap, sizeof(*allocation));
+    allocation->heap = heap;
+    if (&allocation->block != 0) {
+        branch = fn_82BC6580(&allocation->block, inst, 0, self->ctx, self);
+    } else {
+        branch = 0;
+    }
+    if (!fn_82BC2580(inst)) {
+        fn_82AB15D0(0, format, "cmpInst->Validate()", file, 0x44c);
+    }
+    thenBlock = branch->thenBlock;
+    inst = fn_82BC24F0(0x69, self->ctx);
+    fn_82BC2958(inst, 0, temp);
+    inst->vtbl->SetDestSwizzle(inst, 0, 0, 4);
+    inst->vtbl->SetDestSwizzle(inst, 0, 1, 4);
+    inst->vtbl->SetDestSwizzle(inst, 0, 2, 4);
+    inst->vtbl->SetDestSwizzle(inst, 0, 3, 4);
+    fn_82BC2958(inst, 1, depth);
+    inst->vtbl->SetSrcSwizzle(inst, 1, 0, 2);
+    inst->vtbl->SetSrcSwizzle(inst, 1, 1, 3);
+    inst->condition = fn_82B7BBF0(self->ctx);
+    fn_82BA0C40(self, inst);
+    fn_82BC5538(thenBlock, inst);
+    instCheck = "pIRI->Validate()";
+    if (!fn_82BC2580(inst)) {
+        fn_82AB15D0(0, format, instCheck, file, 0x461);
+    }
+
+    inst = fn_82BC24F0(0x4e, self->ctx);
+    inst->operand[0] = 2;
+    inst->type[0] = 0x1f;
+    fn_82BC2958(inst, 1, temp);
+    fn_82BA0C40(self, inst);
+    fn_82BC5538(thenBlock, inst);
+    if (!fn_82BC2580(inst)) {
+        fn_82AB15D0(0, format, instCheck, file, 0x469);
+    }
+
+    color = self->color->value;
+    inst = fn_82BC24F0(0x13, self->ctx);
+    fn_82BC2958(inst, 0, color);
+    inst->vtbl->SetDestSwizzle(inst, 0, 0, 1);
+    inst->vtbl->SetDestSwizzle(inst, 0, 1, 1);
+    inst->vtbl->SetDestSwizzle(inst, 0, 2, 1);
+    inst->vtbl->SetDestSwizzle(inst, 0, 3, 0);
+    fn_82BC2958(inst, 1, color);
+    fn_82BC2958(inst, 2, temp);
+    component = 0;
+    do {
+        inst->vtbl->SetSrcSwizzle(inst, 1, component, 3);
+        inst->vtbl->SetSrcSwizzle(inst, 2, component, 3);
+        component++;
+    } while (component < 4);
+    fn_82BA0C40(self, inst);
+    fn_82BC5538(thenBlock, inst);
+    if (!fn_82BC2580(inst)) {
+        fn_82AB15D0(0, format, instCheck, file, 0x47f);
+    }
+
+    heap = self->ctx->heap;
+    empty = fn_82B7BD28(heap, sizeof(*empty));
+    empty->heap = heap;
+    if (empty->block != 0) {
+        elseBlock = fn_82BC5758(empty->block, self->ctx);
+    } else {
+        elseBlock = 0;
+    }
+    branch->elseBlock = elseBlock;
+    fn_82BC5ED8(branch, elseBlock);
+    merge = branch->mergeBlock;
+    fn_82BC5ED8(thenBlock, merge);
+    fn_82BC5ED8(elseBlock, merge);
+    fn_82BC6408(predecessor, exitBlock, branch, merge);
+    fn_82BA02B0(self, predecessor, branch);
+    fn_82BA02B0(self, branch, thenBlock);
+    fn_82BA02B0(self, thenBlock, elseBlock);
+    fn_82BA02B0(self, elseBlock, merge);
+}

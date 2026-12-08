@@ -1,94 +1,67 @@
-extern int fn_828A4240();
+typedef struct Link_828A4C10 { struct Link_828A4C10 *p; } Link_828A4C10;
+typedef struct Deq_828A4C10 {
+  int pad0;
+  int **map;
+  unsigned mapsize;
+} Deq_828A4C10;
+typedef struct Dq_828A4C10 {
+  Link_828A4C10 *a;
+  int pad4, pad8;
+  unsigned off;
+} Dq_828A4C10;
+typedef struct Obj_828A4C10 {
+  char pad[0x240];
+  Dq_828A4C10 dq;
+} Obj_828A4C10;
 
+extern void fn_828A4240(Dq_828A4C10 *d, int n);
 
-void fn_828A4C10(int param_1)
-
+static Deq_828A4C10 *cont(Dq_828A4C10 *d)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int uVar6;
-  unsigned __int64 uVar5;
-  int *piVar7;
-  
-  piVar7 = (int *)(param_1 + 0x240);
-  fn_828A4240(piVar7,4);
-  piVar3 = (int *)0x0;
-  if (((int *)*piVar7 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*piVar7, puVar1 != (unsigned int *)0x0)) {
-    piVar3 = (int *)*puVar1;
-  }
-  if (((piVar3 == (int *)0x0) || ((int *)*piVar3 == (int *)0x0)) ||
-     (piVar3 = *(int **)*piVar3, piVar3 == (int *)0x0)) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *piVar3;
-  }
-  uVar6 = *(unsigned int *)(param_1 + 0x24c) >> 2;
-  if (*(unsigned int *)(iVar4 + 8) <= uVar6) {
-    uVar6 = uVar6 - *(unsigned int *)(iVar4 + 8);
-  }
-  piVar3 = (int *)0x0;
-  *(unsigned int *)(*(int *)(uVar6 * 4 + *(int *)(iVar4 + 4)) + (*(unsigned int *)(param_1 + 0x24c) & 3) * 4)
-       = 0;
-  if (((int *)*piVar7 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*piVar7, puVar1 != (unsigned int *)0x0)) {
-    piVar3 = (int *)*puVar1;
-  }
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x24c) + 1;
-  if (((piVar3 == (int *)0x0) || ((int *)*piVar3 == (int *)0x0)) ||
-     (piVar3 = *(int **)*piVar3, piVar3 == (int *)0x0)) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *piVar3;
-  }
-  uVar5 = (uVar2 & 0xffffffff) >> 2;
-  if (*(unsigned int *)(iVar4 + 8) <= uVar5) {
-    uVar5 = uVar5 - *(unsigned int *)(iVar4 + 8);
-  }
-  piVar3 = (int *)0x0;
-  *(unsigned int *)
-   (*(int *)((int)((uVar5 & 0xffffffff) << 2) + *(int *)(iVar4 + 4)) + (int)((uVar2 & 3) << 2)) = 1;
-  if (((int *)*piVar7 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*piVar7, puVar1 != (unsigned int *)0x0)) {
-    piVar3 = (int *)*puVar1;
-  }
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x24c) + 2;
-  if (((piVar3 == (int *)0x0) || ((int *)*piVar3 == (int *)0x0)) ||
-     (piVar3 = *(int **)*piVar3, piVar3 == (int *)0x0)) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *piVar3;
-  }
-  uVar5 = (uVar2 & 0xffffffff) >> 2;
-  if (*(unsigned int *)(iVar4 + 8) <= uVar5) {
-    uVar5 = uVar5 - *(unsigned int *)(iVar4 + 8);
-  }
-  piVar3 = (int *)0x0;
-  *(unsigned int *)
-   (*(int *)((int)((uVar5 & 0xffffffff) << 2) + *(int *)(iVar4 + 4)) + (int)((uVar2 & 3) << 2)) = 2;
-  if (((int *)*piVar7 != (int *)0x0) &&
-     (puVar1 = *(unsigned int **)*piVar7, puVar1 != (unsigned int *)0x0)) {
-    piVar3 = (int *)*puVar1;
-  }
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x24c) + 3;
-  if (((piVar3 == (int *)0x0) || ((int *)*piVar3 == (int *)0x0)) ||
-     (piVar3 = *(int **)*piVar3, piVar3 == (int *)0x0)) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *piVar3;
-  }
-  uVar5 = (uVar2 & 0xffffffff) >> 2;
-  if (*(unsigned int *)(iVar4 + 8) <= uVar5) {
-    uVar5 = uVar5 - *(unsigned int *)(iVar4 + 8);
-  }
-  *(unsigned int *)
-   (*(int *)((int)((uVar5 & 0xffffffff) << 2) + *(int *)(iVar4 + 4)) + (int)((uVar2 & 3) << 2)) = 3;
-  return;
+  Link_828A4C10 *b;
+  Link_828A4C10 *c = 0;
+  Link_828A4C10 *e;
+  if (d->a != 0 && (b = d->a->p) != 0)
+    c = b->p;
+  if (c == 0 || c->p == 0 || (e = c->p->p) == 0)
+    return 0;
+  return (Deq_828A4C10 *)e->p;
 }
 
+void fn_828A4C10(Obj_828A4C10 *o)
+{
+  Dq_828A4C10 *d = &o->dq;
+  Deq_828A4C10 *q;
+  unsigned off;
+  unsigned blk;
+  unsigned lo;
+  fn_828A4240(d, 4);
+  off = d->off;
+  q = cont(d);
+  blk = off >> 2;
+  lo = off & 3;
+  if (q->mapsize <= blk)
+    blk -= q->mapsize;
+  q->map[blk][lo] = 0;
+  off = d->off + 1;
+  q = cont(d);
+  blk = off >> 2;
+  lo = off & 3;
+  if (q->mapsize <= blk)
+    blk -= q->mapsize;
+  q->map[blk][lo] = 1;
+  off = d->off + 2;
+  q = cont(d);
+  blk = off >> 2;
+  lo = off & 3;
+  if (q->mapsize <= blk)
+    blk -= q->mapsize;
+  q->map[blk][lo] = 2;
+  off = d->off + 3;
+  q = cont(d);
+  blk = off >> 2;
+  lo = off & 3;
+  if (q->mapsize <= blk)
+    blk -= q->mapsize;
+  q->map[blk][lo] = 3;
+}

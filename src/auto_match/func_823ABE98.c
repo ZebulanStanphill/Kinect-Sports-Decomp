@@ -1,88 +1,113 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_823AD5D8();
-extern int fn_82529508();
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
-extern float lbl_831DF1B0;
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
+__vector4 __VMXGetReg(int n);
 
-void fn_823ABE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
+typedef struct Buffer_823ABE98 {
+    __vector4 *buff;
+    __vector4 *end;
+    __vector4 *first;
+    __vector4 *last;
+    unsigned int size;
+} Buffer_823ABE98;
+
+typedef struct Tracker_823ABE98 {
+    void *object;           /* 0x00 */
+    int pad4[3];
+    __vector4 position;     /* 0x10 */
+    __vector4 velocity;     /* 0x20 */
+    __vector4 target;       /* 0x30 */
+    unsigned short id;      /* 0x40 */
+    short pad42;
+    int type;               /* 0x44 */
+    float time;             /* 0x48 */
+    float elapsed;          /* 0x4c */
+    int mode;               /* 0x50 */
+    int flags;              /* 0x54 */
+    int user;               /* 0x58 */
+    Buffer_823ABE98 history;    /* 0x5c */
+} Tracker_823ABE98;
+
+typedef struct Desc_823ABE98 {
+    char pad0[0x4b];
+    char name[0x39];        /* 0x4b */
+    int owner;              /* 0x84 */
+    char pad88[0x10];
+    float offset[3];        /* 0x98 */
+    char pada4[0xc];
+    float scale;            /* 0xb0 */
+    char padb4[0x20];
+    int parent;             /* 0xd4 */
+    char padd8[0x424];
+    int extra;              /* 0x4fc */
+    char pad500[0xc0];
+} Desc_823ABE98;
+
+extern void fn_823AD5D8(Buffer_823ABE98 *buffer);
+extern void fn_82529508(Desc_823ABE98 *desc);
+extern int fn_82587AC0(const char *name);
+extern void *fn_82529A38(int type, Desc_823ABE98 *desc, int flags);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[1744];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11, r27, r28, r29, r30, r31;
-    double f0, f31;
-    __vector4 v0, v11, v12, v13, v77;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    *(double *)((stack + (-56))) = (double)(f31);
-    r31 = r3;
-    r7 = (unsigned int)(*(const unsigned short *)((r7)));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = v77;
-    r29 = r4;
-    v13 = v77;
-    r28 = r5;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (1700))));
-    r6 = 16;
-    f31 = f1;
-    r4 = 32;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r8);
-    r3 = 48;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r30 = 0;
-    *(float *)(((char *)(r31) + (72))) = (float)(f0);
-    *(float *)(((char *)(r31) + (76))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r9);
-    *(unsigned short *)(((char *)(r31) + (64))) = (unsigned short)(r7);
-    *(__vector4 *)(((const char *)(r31) + (16))) = v0;
-    *(unsigned int *)((r31)) = (unsigned int)(r30);
-    *(__vector4 *)(((const char *)(r31) + (32))) = v13;
-    *(__vector4 *)(((const char *)(r31) + (48))) = v77;
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (88))) = (unsigned int)(r5);
-    r3 = r31 + (92);
-    *(unsigned int *)(((char *)(r31) + (92))) = (unsigned int)(r30);
-    r27 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r31) + (96))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (100))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (104))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (108))) = (unsigned int)(r30);
-    fn_823AD5D8(r3);
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82529508(r3, r4, r5);
-    r11 = (unsigned int)&lbl_831DF1B0;
-    r5 = (unsigned int)(*(const unsigned int *)((r29)));
-    *(float *)((stack + (256))) = (float)(f31);
-    r11 = (unsigned int)&lbl_831DF1B0;
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (1356))) = (unsigned int)(r30);
-    r10 = ((unsigned int)stack) + (232);
-    r9 = ((unsigned int)stack) + (232);
-    r8 = 4;
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r5);
-    v13 = __lvlx((const void *)(r27), (int)(0));
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v12 = v13;
-    v11 = v13;
-    r7 = ((unsigned int)stack) + (232);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    r6 = 8;
-    r3 = ((unsigned int)stack) + (155);
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    v0 = __vspltw(v12, 0x0);
-    v13 = __vspltw(v12, 0x1);
-    v12 = __vspltw(v12, 0x2);
-    __stvewx(v0, (void *)(r10), (int)(0));
-    __stvewx(v13, (void *)(r9), (int)(4));
-    __stvewx(v12, (void *)(r7), (int)(8));
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    r3 = r31;
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return;
+static __forceinline void StoreFloat3(float *dst, __vector4 v)
+{
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
+    v = __vspltw(v, 0);
+    __stvewx(v, dst, 0);
+    __stvewx(y, dst, 4);
+    __stvewx(z, dst, 8);
+}
+
+Tracker_823ABE98 *fn_823ABE98(Tracker_823ABE98 *self, int *parent, int owner, float scale,
+                              const unsigned short *id, int type, int mode, int flags, int user)
+{
+    Desc_823ABE98 desc;
+    __vector4 zero;
+    int t;
+    unsigned short n = *id;
+
+    self->type = type;
+    self->time = 0.0f;
+    self->elapsed = 0.0f;
+    self->mode = mode;
+    self->id = n;
+    zero = __VMXGetReg(77);
+    self->position = zero;
+    self->object = 0;
+    zero = __VMXGetReg(77);
+    self->velocity = zero;
+    self->target = __VMXGetReg(77);
+    self->flags = flags;
+    self->user = user;
+    self->history.buff = 0;
+    self->history.end = 0;
+    self->history.first = 0;
+    self->history.last = 0;
+    self->history.size = 0;
+    fn_823AD5D8(&self->history);
+    fn_82529508(&desc);
+    desc.scale = scale;
+    desc.owner = owner;
+    desc.extra = 0;
+    desc.parent = *parent;
+    StoreFloat3(desc.offset, VectorSet(0.0f, -10.0f, 0.0f, 0.0f));
+    t = fn_82587AC0(desc.name);
+    self->object = fn_82529A38(t, &desc, 0);
+    return self;
 }

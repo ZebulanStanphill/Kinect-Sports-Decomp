@@ -1,39 +1,62 @@
-unsigned __int64 fn_8281AEC0(int param_1)
+typedef struct Block_8281AEC0 {
+    char pad0[0x2c];
+    unsigned short child;   /* 0x2c */
+    short sibling;          /* 0x2e */
+    short next;             /* 0x30 */
+    char pad32[0x40 - 0x32];
+} Block_8281AEC0;
 
+typedef struct Heap_8281AEC0 Heap_8281AEC0;
+
+typedef struct HeapVtbl_8281AEC0 {
+    void *slots[11];
+    void (*Walk)(Heap_8281AEC0 *self, void (*visit)(void), int arg);   /* 0x2c */
+} HeapVtbl_8281AEC0;
+
+struct Heap_8281AEC0 {
+    char pad0[0xc];
+    unsigned int flags;             /* 0x0c */
+    HeapVtbl_8281AEC0 *vt;          /* 0x10 */
+    char pad14[0x7c - 0x14];
+    Block_8281AEC0 *blocks;         /* 0x7c */
+    short count;                    /* 0x80 */
+    short first;                    /* 0x82 */
+    short freeList;                 /* 0x84 */
+    char pad86[0x108 - 0x86];
+    unsigned short usedList;        /* 0x108 */
+};
+
+extern void fn_8281BA78(void);
+
+int fn_8281AEC0(Heap_8281AEC0 *heap)
 {
-  short sVar1;
-  int iVar2;
-  short sVar3;
-  int iVar4;
-  short sVar5;
-  
-  sVar1 = *(short *)(param_1 + 0x108);
-  iVar2 = *(int *)(param_1 + 0x7c);
-  sVar5 = sVar1;
-  if (sVar1 == -1) {
-    sVar5 = *(short *)(param_1 + 0x84);
-  }
-  if (sVar5 != -1) {
-    do {
-      iVar4 = (int)sVar5;
-      sVar5 = *(short *)(iVar4 * 0x40 + iVar2 + 0x2c);
-    } while (sVar5 != -1);
-    for (; iVar4 != -1; iVar4 = (int)*(short *)(iVar4 * 0x40 + iVar2 + 0x2e)) {
-    }
-  }
-  for (sVar5 = *(short *)(param_1 + 0x82); sVar3 = sVar1, sVar5 < *(short *)(param_1 + 0x80);
-      sVar5 = sVar5 + 1) {
-  }
-  for (; sVar3 != -1; sVar3 = *(short *)(sVar3 * 0x40 + iVar2 + 0x30)) {
-  }
-  for (sVar5 = *(short *)(param_1 + 0x84); sVar5 != -1;
-      sVar5 = *(short *)(sVar5 * 0x40 + iVar2 + 0x30)) {
-  }
-  for (; sVar1 != -1; sVar1 = *(short *)(sVar1 * 0x40 + iVar2 + 0x30)) {
-  }
-  if (((*(unsigned int *)(param_1 + 0xc) & 4) != 0) && ((*(unsigned int *)(param_1 + 0xc) & 0x40) != 0)) {
-    (**(int (***)())(*(int *)(param_1 + 0x10) + 0x2c))(param_1,0xffffffff8281ba78,0);
-  }
-  return 0;
-}
+    unsigned int root = heap->usedList;
+    Block_8281AEC0 *blocks = heap->blocks;
+    unsigned short n = root;
+    short cur;
+    short i;
 
+    if (root == 0xffff) {
+        n = heap->freeList;
+    }
+    if ((short)n != -1) {
+        do {
+            cur = (short)n;
+            n = blocks[cur].child;
+        } while (n != 0xffff);
+        for (; cur != -1; cur = blocks[cur].sibling) {
+        }
+    }
+    for (i = heap->first; i < heap->count; i++) {
+    }
+    for (cur = (short)heap->usedList; cur != -1; cur = blocks[cur].next) {
+    }
+    for (cur = heap->freeList; cur != -1; cur = blocks[cur].next) {
+    }
+    for (cur = (short)heap->usedList; cur != -1; cur = blocks[cur].next) {
+    }
+    if ((heap->flags & 4) != 0 && (heap->flags & 0x40) != 0) {
+        heap->vt->Walk(heap, fn_8281BA78, 0);
+    }
+    return 0;
+}

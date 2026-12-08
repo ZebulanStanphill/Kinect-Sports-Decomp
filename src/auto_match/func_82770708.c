@@ -1,75 +1,116 @@
-extern int fn_8267C4C8();
-extern int fn_827B3DB8();
-extern int fn_827B5060();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8200D8DC;
-extern unsigned int lbl_820151C4;
-extern unsigned int lbl_821AAD20;
+extern const void *lbl_820151C4[4];
 
+extern void fn_8267C4C8(void *object);
+extern void fn_827B5060(void *member);
+extern void fn_827B3DB8(void *member);
 
-unsigned int *
-fn_82770708(unsigned int *param_1,unsigned int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned int param_6,unsigned int param_7,unsigned char param_8)
+typedef struct Limits_82770708 {
+    int count;
+    int depth;
+    int width;
+    int height;
+} Limits_82770708;
 
+typedef struct Owner_82770708 {
+    char pad0[0xC];
+    Limits_82770708 limits;
+} Owner_82770708;
+
+typedef struct Size_82770708 {
+    int width;
+    int height;
+} Size_82770708;
+
+typedef struct State_82770708 {
+    float scale;
+    float step;
+    int list0[4];
+    int list1[4];
+    int count;
+    int minValue;
+    int maxValue;
+    float scaleX;
+    float scaleY;
+    float offsetX;
+    float offsetY;
+    unsigned char dirty;
+    void *resource;
+} State_82770708;
+
+typedef struct Renderer_82770708 {
+    const void **vtable;
+    int refCount;
+    Owner_82770708 *owner;
+    Limits_82770708 limits;
+    int mode;
+    void *object0;
+    void *object1;
+    void *object2;
+    int flags;
+    Size_82770708 size;
+    char member38[0x94 - 0x38];
+    char member94[0x100 - 0x94];
+    State_82770708 state;
+    unsigned char enabled;
+} Renderer_82770708;
+
+static void State_Init_82770708(State_82770708 *state)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  param_1[2] = param_2;
-  *param_1 = &lbl_820151C4;
-  param_1[1] = 1;
-  param_1[5] = 0x400;
-  param_1[3] = 0x30;
-  param_1[4] = 3;
-  param_1[6] = 0x400;
-  param_1[7] = param_6;
-  if ((int)param_3 != 0) {
-    fn_8267C4C8(param_3);
-  }
-  param_1[8] = (int)param_3;
-  if ((param_4 & 0xffffffff) != 0) {
-    fn_8267C4C8(param_4);
-  }
-  param_1[9] = (int)param_4;
-  if ((param_5 & 0xffffffff) != 0) {
-    fn_8267C4C8(param_5);
-  }
-  param_1[10] = (int)param_5;
-  param_1[0xb] = param_7;
-  fn_827B5060(param_1 + 0xc);
-  fn_827B3DB8(param_1 + 0x25);
-  uVar2 = lbl_82002AE0;
-  param_1[0x41] = lbl_8200D8DC;
-  param_1[0x40] = uVar2;
-  param_1[0x42] = 0;
-  param_1[0x43] = 0;
-  uVar3 = lbl_821AAD20;
-  param_1[0x44] = 0;
-  param_1[0x45] = 0;
-  param_1[0x46] = 0;
-  param_1[0x47] = 0;
-  param_1[0x48] = 0;
-  param_1[0x49] = 0;
-  param_1[0x4d] = uVar2;
-  param_1[0x4a] = 0;
-  param_1[0x4e] = uVar2;
-  *(unsigned char *)(param_1 + 0x51) = 0;
-  param_1[0x4f] = uVar3;
-  param_1[0x50] = uVar3;
-  param_1[0x4b] = 0x7fffffff;
-  param_1[0x4c] = 0x80000001;
-  param_1[0x52] = 0;
-  iVar1 = param_1[2];
-  *(unsigned char *)(param_1 + 0x53) = param_8;
-  if (iVar1 != 0) {
-    param_1[3] = *(unsigned int *)(iVar1 + 0xc);
-    param_1[4] = *(unsigned int *)(iVar1 + 0x10);
-    param_1[5] = *(unsigned int *)(iVar1 + 0x14);
-    param_1[6] = *(unsigned int *)(iVar1 + 0x18);
-  }
-  param_1[0xc] = param_1[5];
-  param_1[0xd] = param_1[6];
-  return param_1;
+    state->scale = 1.0f;
+    state->step = 0.0625f;
+    state->list0[0] = 0;
+    state->list0[1] = 0;
+    state->list0[2] = 0;
+    state->list0[3] = 0;
+    state->list1[0] = 0;
+    state->list1[1] = 0;
+    state->list1[2] = 0;
+    state->list1[3] = 0;
+    state->count = 0;
+    state->scaleX = 1.0f;
+    state->scaleY = 1.0f;
+    state->dirty = 0;
+    state->offsetX = 0.0f;
+    state->offsetY = 0.0f;
+    state->minValue = 0x7FFFFFFF;
+    state->maxValue = -0x7FFFFFFF;
+    state->resource = 0;
 }
 
+Renderer_82770708 *fn_82770708(Renderer_82770708 *self, Owner_82770708 *owner, void *object0, void *object1,
+                               void *object2, int mode, int flags, unsigned char enabled)
+{
+    Limits_82770708 *limits = &self->limits;
+
+    self->owner = owner;
+    self->vtable = lbl_820151C4;
+    self->refCount = 1;
+    limits->width = 0x400;
+    limits->count = 0x30;
+    limits->depth = 3;
+    limits->height = 0x400;
+    self->mode = mode;
+    if (object0 != 0) {
+        fn_8267C4C8(object0);
+    }
+    self->object0 = object0;
+    if (object1 != 0) {
+        fn_8267C4C8(object1);
+    }
+    self->object1 = object1;
+    if (object2 != 0) {
+        fn_8267C4C8(object2);
+    }
+    self->object2 = object2;
+    self->flags = flags;
+    fn_827B5060(&self->size);
+    fn_827B3DB8(self->member94);
+    State_Init_82770708(&self->state);
+    self->enabled = enabled;
+    if (self->owner != 0) {
+        *limits = self->owner->limits;
+    }
+    self->size.width = self->limits.width;
+    self->size.height = self->limits.height;
+    return self;
+}

@@ -1,51 +1,61 @@
-extern int fn_82FAE0B0();
-extern int fn_82FB1410();
+typedef struct {
+  unsigned a : 1;
+  unsigned f : 1;
+  unsigned type : 5;
+  unsigned rest : 25;
+} Flags_82FACB48;
+typedef struct {
+  char pad[0x14];
+  Flags_82FACB48 flags;
+  char pad18[4];
+  unsigned short kind;
+  char pad1e[0x28 - 0x1e];
+  int val;
+} Rec_82FACB48;
+typedef struct { unsigned a, b; int c; unsigned pad[3]; } Ent_82FACB48;
+typedef struct { Ent_82FACB48 *begin; Ent_82FACB48 *end; } Range_82FACB48;
+typedef struct {
+  char pad[0x98];
+  Range_82FACB48 range;
+} Info_82FACB48;
+typedef struct Dev_82FACB48 { struct { char pad[0x158]; unsigned (*f158)(struct Dev_82FACB48 *); } *vt; } Dev_82FACB48;
+typedef struct { char pad[0x60]; Dev_82FACB48 *dev; char pad64[8]; unsigned short *ids; } Obj_82FACB48;
 
+extern Info_82FACB48 *fn_82FAE0B0(Dev_82FACB48 *, unsigned);
+extern Rec_82FACB48 *fn_82FB1410(Info_82FACB48 *, unsigned);
 
-__int64 fn_82FACB48(int param_1,__int64 param_2)
-
+int fn_82FACB48(Obj_82FACB48 *o, int ref)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned int uVar7;
-  __int64 lVar8;
-  unsigned int *puVar9;
-  
-  lVar8 = 0;
-  uVar1 = (**(int (***)())(**(int **)(param_1 + 0x60) + 0x158))();
-  if ((uVar1 & 0xffff) != 0) {
-    uVar7 = 0;
-    do {
-      iVar2 = fn_82FAE0B0(*(unsigned int *)(param_1 + 0x60),uVar7);
-      puVar9 = *(unsigned int **)(iVar2 + 0x98);
-      if (puVar9 != *(unsigned int **)(iVar2 + 0x9c)) {
-        do {
-          if ((*puVar9 == (unsigned int)*(unsigned short *)(*(int *)(param_1 + 0x6c) + uVar7 * 2)) &&
-             (iVar3 = fn_82FB1410(iVar2,puVar9[1]), iVar3 != 0)) {
-            uVar5 = 0;
-            uVar4 = (unsigned __int64)puVar9[2] - param_2;
-            if (((*(unsigned int *)(iVar3 + 0x14) & 0x3e000000) == 0x2000000) &&
-               (((*(unsigned int *)(iVar3 + 0x14) >> 0x1e & 1) == 0 || ((int)uVar4 < 0)))) {
-              uVar5 = (unsigned __int64)*(unsigned int *)(iVar3 + 0x28);
-            }
-            if (*(short *)(iVar3 + 0x1c) == 3) {
-              uVar5 = uVar5 + 0x180;
-            }
-            lVar6 = uVar5 - (((uVar4 & 0xffffffff) >> 0x1f) - 1 & uVar4);
-            if ((int)lVar8 < (int)lVar6) {
-              lVar8 = lVar6;
-            }
-          }
-          puVar9 = puVar9 + 6;
-        } while (puVar9 != *(unsigned int **)(iVar2 + 0x9c));
-      }
-      uVar7 = uVar7 + 1 & 0xffff;
-    } while (uVar7 < (uVar1 & 0xffff));
-  }
-  return lVar8;
-}
+  int best = 0;
+  unsigned n = o->dev->vt->f158(o->dev) & 0xffff;
+  unsigned i;
+  Info_82FACB48 *info;
+  Range_82FACB48 *q;
+  Ent_82FACB48 *p;
+  Rec_82FACB48 *t;
+  int v, d, r;
 
+  if (n != 0) {
+    i = 0;
+    do {
+      info = fn_82FAE0B0(o->dev, i);
+      q = &info->range;
+      p = q->begin;
+      if (p != q->end) {
+        do {
+          if (p->a == o->ids[i] && (t = fn_82FB1410(info, p->b)) != 0) {
+            v = 0;
+            d = p->c - ref;
+            if (t->flags.type == 1 && ((unsigned char)t->flags.f == 0 || d < 0)) v = t->val;
+            if (t->kind == 3) v = v + 0x180;
+            r = v - (d >= 0 ? d : 0);
+            if (best < r) best = r;
+          }
+          p++;
+        } while (p != q->end);
+      }
+      i = (i + 1) & 0xffff;
+    } while (i < n);
+  }
+  return best;
+}

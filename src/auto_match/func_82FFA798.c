@@ -1,77 +1,76 @@
-#define _uStack00000028 ((*(unsigned __int64*)&uStack00000028))
-#define _uStack00000030 ((*(unsigned __int64*)&uStack00000030))
-extern unsigned int *auStack_60;
-extern int fn_82FE6608();
-extern int fn_82FF9278();
-extern int fn_82FF9FA8();
-extern int fn_8300F1A8();
-extern int fn_8300F208();
-extern int fn_8302B530();
-extern int fn_8302B540();
-extern int fn_8302B618();
-extern int fn_8302B660();
-extern unsigned int iStack_5c;
-extern unsigned int lbl_832642E4;
-extern unsigned int lbl_832642F0;
-extern unsigned int stack0x00000020;
-extern unsigned int uStack00000020;
-extern unsigned int uStack00000028;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern unsigned int uStack00000040;
-extern unsigned int uStack_5e;
+typedef struct Message_82FFA798 {
+    int type;      /* 0x00 */
+    int first;     /* 0x04 */
+    int second;    /* 0x08 */
+    int pad0c;
+    void *key;     /* 0x10 */
+    int pad14[5];
+} Message_82FFA798;
 
+typedef struct Entry_82FFA798 {
+    char pad0[0x2c];
+    int first;   /* 0x2c */
+    int second;  /* 0x30 */
+    char pad34[0x48 - 0x34];
+    unsigned char pending : 1; /* 0x48 */
+} Entry_82FFA798;
 
-unsigned __int64
-fn_82FFA798(__int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6)
+typedef struct Event_82FFA798 {
+    short pad0;
+    short type;            /* 0x2 */
+    Entry_82FFA798 *entry; /* 0x4 */
+    char pad8[0x30];
+} Event_82FFA798;
 
+typedef struct Server_82FFA798 {
+    char pad0[0x39c];
+    char entries[4]; /* 0x39c */
+} Server_82FFA798;
+
+extern Server_82FFA798 *lbl_832642F0;
+extern int lbl_832642E4;
+extern void fn_8302B530(void);
+extern void fn_8302B540(void);
+extern Entry_82FFA798 *fn_8302B618(void *table, void *key);
+extern void fn_8302B660(void *table, void *key);
+extern void fn_82FF9278(Server_82FFA798 *self, Message_82FFA798 *message, int status);
+extern void fn_82FF9FA8(Entry_82FFA798 *entry);
+extern int fn_8300F1A8(void);
+extern void fn_8300F208(int queue, Event_82FFA798 *event, unsigned short handle);
+extern int fn_82FE6608(void);
+
+int fn_82FFA798(Server_82FFA798 *self, Message_82FFA798 message)
 {
-  unsigned int uVar1;
-  int iVar3;
-  unsigned short uVar4;
-  unsigned __int64 uVar2;
-  unsigned __int64 uStack00000020;
-  unsigned int uStack00000028;
-  unsigned int uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned __int64 uStack00000040;
-  unsigned char auStack_60 [2];
-  unsigned short uStack_5e;
-  int iStack_5c;
-  
-  uStack00000020 = param_2;
-  _uStack00000028 = param_3;
-  _uStack00000030 = param_4;
-  uStack00000038 = param_5;
-  uStack00000040 = param_6;
-  fn_8302B530();
-  uVar1 = uStack00000030;
-  iVar3 = fn_8302B618(param_1 + 0x39c,uStack00000030);
-  if (iVar3 == 0) {
-    fn_8302B540();
-    fn_82FF9278(param_1,&stack0x00000020,0x36);
-    uVar2 = 0x36;
-  }
-  else {
-    fn_8302B660((unsigned __int64)lbl_832642F0 + 0x39c,uVar1);
-    if ((*(unsigned char *)(iVar3 + 0x48) & 0x80) == 0) {
-      fn_8302B540();
-      fn_82FF9278(param_1,&stack0x00000020,1);
-      uVar2 = 1;
-    }
-    else {
-      fn_8302B540();
-      fn_82FF9FA8(iVar3);
-      *(unsigned int *)(iVar3 + 0x2c) = (((unsigned __int64)(uStack00000020) >> 32) & 0xFFFFFFFF);
-      *(unsigned int *)(iVar3 + 0x30) = uStack00000028;
-      uStack_5e = 0x18;
-      iStack_5c = iVar3;
-      uVar4 = fn_8300F1A8();
-      fn_8300F208(lbl_832642E4,auStack_60,uVar4);
-      uVar2 = fn_82FE6608();
-    }
-  }
-  return uVar2;
-}
+    int result = 1;
+    void *key;
+    Entry_82FFA798 *entry;
+    Event_82FFA798 event;
 
+    fn_8302B530();
+    key = message.key;
+    entry = fn_8302B618(self->entries, key);
+    if (entry != 0) {
+        fn_8302B660(lbl_832642F0->entries, key);
+        if (entry->pending) {
+            fn_8302B540();
+            fn_82FF9FA8(entry);
+            {
+                int first = message.first;
+                int second = message.second;
+
+                entry->first = first;
+                entry->second = second;
+            }
+            event.type = 0x18;
+            event.entry = entry;
+            fn_8300F208(lbl_832642E4, &event, fn_8300F1A8());
+            return fn_82FE6608();
+        }
+        fn_8302B540();
+        fn_82FF9278(self, &message, result);
+        return result;
+    }
+    fn_8302B540();
+    fn_82FF9278(self, &message, 0x36);
+    return 0x36;
+}

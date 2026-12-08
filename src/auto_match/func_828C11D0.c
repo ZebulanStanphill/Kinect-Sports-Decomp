@@ -1,44 +1,57 @@
-extern int fn_822975D8();
-extern int fn_82A1C098();
-extern int fn_82CE0EB0();
-extern unsigned int lbl_82026038;
-
-
-unsigned int *
-fn_828C11D0(unsigned int *param_1,unsigned int param_2,unsigned __int64 *param_3,unsigned int *param_4)
-
+extern char lbl_82026038[];
+typedef struct WStr_828C11D0 {
+  union { unsigned short buf[8]; unsigned short *ptr; } u;
+  unsigned int size;
+  unsigned int res;
+} WStr_828C11D0;
+typedef struct Obj_828C11D0 {
+  void *vtbl;
+  int pad4;
+  unsigned __int64 id;
+  WStr_828C11D0 s;
+  int pad28;
+  int z[7];
+  int f48;
+  unsigned char f4c;
+} Obj_828C11D0;
+extern void fn_822975D8(WStr_828C11D0 *, WStr_828C11D0 *, int, unsigned int);
+extern void fn_82A1C098(int *);
+extern unsigned int fn_82CE0EB0(int, int, unsigned __int64 *, unsigned short *, int *);
+Obj_828C11D0 *fn_828C11D0(Obj_828C11D0 *o, int p2, unsigned __int64 *p3, WStr_828C11D0 *p4)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  *param_1 = &lbl_82026038;
-  *(unsigned __int64 *)(param_1 + 2) = *param_3;
-  param_1[9] = 7;
-  param_1[8] = 0;
-  *(unsigned short *)(param_1 + 4) = 0;
-  fn_822975D8(param_1 + 4,param_4,0,0xffffffffffffffff);
-  param_1[0x12] = param_2;
-  *(unsigned char *)(param_1 + 0x13) = 0;
-  puVar2 = param_1 + 10;
-  lVar3 = 7;
-  do {
-    puVar2 = puVar2 + 1;
-    *puVar2 = 0;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  if (7 < (unsigned int)param_4[5]) {
-    param_4 = (unsigned int *)*param_4;
+  int i;
+  unsigned int r;
+  int *z;
+  int zero = 0;
+  unsigned __int64 *idp;
+  o->vtbl = lbl_82026038;
+  o->id = *p3;
+  o->s.res = 7;
+  o->s.size = zero;
+  o->s.u.buf[0] = zero;
+  fn_822975D8(&o->s, p4, 0, 0xffffffff);
+  idp = &o->id;
+  o->f48 = p2;
+  z = o->z;
+  o->f4c = zero;
+  {
+    int *q = z - 1;
+    i = 7;
+    do {
+      q++;
+      *q = zero;
+      i--;
+    } while (i != 0);
   }
-  iVar1 = fn_82CE0EB0(param_1[0x12],1,param_1 + 2,param_4,param_1 + 0xb);
-  if (iVar1 != 0) {
-    if (iVar1 == 0x3e5) {
-      *(unsigned char *)(param_1 + 0x13) = 1;
-      return param_1;
+  r = fn_82CE0EB0(o->f48, 1, idp, p4->res >= 8 ? p4->u.ptr : p4->u.buf, z);
+  if (r != 0) {
+    if (r != 0x3e5) {
+      fn_82A1C098(z);
+    } else {
+      o->f4c = 1;
+      return o;
     }
-    fn_82A1C098(param_1 + 0xb);
   }
-  *(unsigned char *)(param_1 + 0x13) = 0;
-  return param_1;
+  o->f4c = zero;
+  return o;
 }
-

@@ -1,108 +1,124 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Game_82412B58 {
+    char pad0[0xcb8];
+    int started; /* 0xcb8 */
+} Game_82412B58;
 
-extern int fn_82418130();
+typedef struct Ball_82412B58 {
+    char pad0[0x3c];
+    int released; /* 0x3c */
+} Ball_82412B58;
 
-void fn_82412B58(int param_1,int *param_2,int param_3)
+typedef struct Player_82412B58 {
+    Game_82412B58 *game; /* 0x0 */
+    char pad4[0x30 - 0x4];
+    Ball_82412B58 *ball; /* 0x30 */
+    char pad34[0x80 - 0x34];
+    int result; /* 0x80 */
+} Player_82412B58;
 
+typedef struct Input_82412B58 {
+    char pad0[0x1a0];
+    int buttonA; /* 0x1a0 */
+    char pad1A4[0x1e0 - 0x1a4];
+    int buttonB; /* 0x1e0 */
+} Input_82412B58;
+
+typedef struct Bowler_82412B58 {
+    char pad0[0x200];
+    int state;  /* 0x200 */
+    int unk204; /* 0x204 */
+    char pad208[0x20c - 0x208];
+    float stateTime; /* 0x20c */
+    char pad210[0x280 - 0x210];
+    float unk280; /* 0x280 */
+    int unk284;   /* 0x284 */
+    char pad288[0x2a4 - 0x288];
+    int finished;    /* 0x2a4 */
+    float timeScale; /* 0x2a8 */
+    char pad2AC[0x2cc - 0x2ac];
+    unsigned char unk2CC; /* 0x2cc */
+    char pad2CD[0x2d8 - 0x2cd];
+    int score; /* 0x2d8 */
+} Bowler_82412B58;
+
+extern int fn_82418130(Player_82412B58 *player);
+
+void fn_82412B58(Bowler_82412B58 *self, Player_82412B58 *player, Input_82412B58 *input)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uVar5;
-  
-  iVar3 = param_2[0xc];
-  if ((*(int *)(param_3 + 0x1a0) != 0) || (bVar1 = false, *(int *)(param_3 + 0x1e0) != 0)) {
-    bVar1 = true;
-  }
-  iVar4 = *(int *)(param_1 + 0x200);
-  *(float *)(param_1 + 0x20c) = *(float *)(param_1 + 0x2a8) + *(float *)(param_1 + 0x20c);
-  if (*(int *)(*param_2 + 0xcb8) == 0) goto LAB_82412c7c;
-  iVar2 = param_2[0x20];
-  if (iVar2 != 0) {
-    if (iVar2 == 1) {
-LAB_82412c24:
-      uVar5 = 4;
+    Ball_82412B58 *ball = player->ball;
+    int pressed = input->buttonA != 0 || input->buttonB != 0;
+    int prev = self->state;
+
+    self->stateTime += self->timeScale;
+    if (player->game->started == 0) {
+        self->state = 1;
+    } else if (player->result != 0) {
+        switch (player->result) {
+        case 1:
+            self->state = 4;
+            break;
+        case 2:
+            self->state = 6;
+            break;
+        case 3:
+            self->state = 7;
+            break;
+        case 4:
+            self->state = 8;
+            break;
+        case 5:
+            self->state = 4;
+            break;
+        case 6:
+            self->state = 9;
+            break;
+        }
+        self->finished = 1;
+    } else {
+        switch (self->state) {
+        case 1:
+            if (ball == 0)
+                break;
+            if (pressed) {
+                self->state = 2;
+                break;
+            }
+            if (ball->released == 0) {
+                self->state = 3;
+                self->score = fn_82418130(player);
+            }
+            break;
+        case 2:
+            if (ball == 0 || ball->released != 0) {
+                self->state = 1;
+                break;
+            }
+            if (!pressed) {
+                self->state = 3;
+                self->score = fn_82418130(player);
+            }
+            break;
+        case 3:
+            if (ball == 0 || pressed)
+                self->state = 1;
+            break;
+        case 4:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            self->state = 1;
+            self->finished = 1;
+            break;
+        }
     }
-    else if (iVar2 == 2) {
-      uVar5 = 6;
+    if (prev != self->state) {
+        if (self->state == 3) {
+            self->unk280 = 0.0f;
+            self->unk284 = 1;
+        }
+        self->stateTime = 0.0f;
+        self->unk2CC = 0;
+        self->unk204 = 0;
     }
-    else if (iVar2 == 3) {
-      uVar5 = 7;
-    }
-    else if (iVar2 == 4) {
-      uVar5 = 8;
-    }
-    else {
-      if (iVar2 == 5) goto LAB_82412c24;
-      if (iVar2 != 6) goto LAB_82412c64;
-      uVar5 = 9;
-    }
-    *(undefined4 *)(param_1 + 0x200) = uVar5;
-LAB_82412c64:
-    *(undefined4 *)(param_1 + 0x2a4) = 1;
-    goto LAB_82412cd8;
-  }
-  if (iVar4 == 1) {
-    if (iVar3 == 0) goto LAB_82412cd8;
-    if (bVar1) {
-      *(undefined4 *)(param_1 + 0x200) = 2;
-      goto LAB_82412cd8;
-    }
-    bVar1 = *(int *)(iVar3 + 0x3c) == 0;
-LAB_82412cc4:
-    if (bVar1) {
-      *(undefined4 *)(param_1 + 0x200) = 3;
-      iVar3 = fn_82418130(param_2);
-      *(int *)(param_1 + 0x2d8) = iVar3;
-    }
-  }
-  else {
-    if (iVar4 == 2) {
-      if ((iVar3 != 0) && (*(int *)(iVar3 + 0x3c) == 0)) {
-        bVar1 = !bVar1;
-        goto LAB_82412cc4;
-      }
-    }
-    else {
-      if (iVar4 != 3) {
-        if ((iVar4 != 4) && ((iVar4 < 6 || (9 < iVar4)))) goto LAB_82412cd8;
-        *(undefined4 *)(param_1 + 0x200) = 1;
-        goto LAB_82412c64;
-      }
-      if ((iVar3 != 0) && (!bVar1)) goto LAB_82412cd8;
-    }
-LAB_82412c7c:
-    *(undefined4 *)(param_1 + 0x200) = 1;
-  }
-LAB_82412cd8:
-  if (iVar4 != *(int *)(param_1 + 0x200)) {
-    if (*(int *)(param_1 + 0x200) == 3) {
-      *(undefined4 *)(param_1 + 0x280) = 0;
-      *(undefined4 *)(param_1 + 0x284) = 1;
-    }
-    *(undefined4 *)(param_1 + 0x20c) = 0;
-    *(undefined1 *)(param_1 + 0x2cc) = 0;
-    *(undefined4 *)(param_1 + 0x204) = 0;
-  }
-  return;
 }

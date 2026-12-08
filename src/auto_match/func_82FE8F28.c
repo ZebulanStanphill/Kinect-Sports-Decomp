@@ -1,36 +1,26 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+extern void *memcpy(void *, const void *, unsigned);
+extern int fn_8300F160(void);
+extern void fn_8300F208(unsigned, void *, unsigned short);
+extern unsigned lbl_832642E4;
+typedef struct { __vector4 a; __vector4 b; } Pair_82FE8F28;
 
-extern int fn_8300F160();
-extern int fn_8300F208();
-extern int memcpy();
-extern unsigned int lbl_832642E4[];
-
-void fn_82FE8F28(unsigned int r3, double f1)
+/* inlined body of fn_82FE6CE8 */
+static __forceinline void Send_82FE8F28(unsigned a, const void *b)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r4, r5, r7, r8, r9, r10, r11;
-    __vector4 v63;
+  struct { short x, y; unsigned a; char data[40]; } v;
+  unsigned short n;
+  v.a = a; v.y = 15; memcpy(v.data, b, 24);
+  n = fn_8300F160(); fn_8300F208(lbl_832642E4, &v, n);
+}
 
-    r11 = ((unsigned int)stack) + (204);
-    *(float *)((stack + (204))) = (float)(f1);
-    r10 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r3);
-    r9 = ((unsigned int)stack) + (96);
-    r8 = 15;
-    r3 = ((unsigned int)stack) + (120);
-    v63 = __lvlx((const void *)(r11), (int)(0));
-    v63 = __vspltw(v63, 0x0);
-    *(__vector4 *)(r9) = v63;
-    r4 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r10) = v63;
-    r5 = 24;
-    *(unsigned short *)((stack + (114))) = (unsigned short)(r8);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r3 = (unsigned int)fn_8300F160();
-    r7 = (unsigned int)&lbl_832642E4;
-    r5 = (r3 & 0xFFFFu);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_832642E4)));
-    r3 = (unsigned int)fn_8300F208(r3, r4, r5);
-    return;
+void fn_82FE8F28(unsigned a, float f)
+{
+  Pair_82FE8F28 p;
+  p.a = p.b = __vspltw(__lvlx(&f, 0), 0);
+  Send_82FE8F28(a, &p);
 }

@@ -1,52 +1,61 @@
-extern int fn_82520780();
-extern int fn_82569980();
-extern int fn_82573530();
-extern int fn_825764F0();
-extern unsigned int lbl_821CA45C;
+typedef struct Ev Ev;
+typedef struct EvVt { void *pad[2]; void (*f8)(Ev *, int, int); } EvVt;
+struct Ev { char pad[0x1b0]; struct Tgt *tgt; };
+typedef struct Tgt { EvVt *vt; } Tgt;
+typedef struct Slot { char p[0x10]; struct Ent *ent; char q[0x1c]; } Slot;
+typedef struct Ent { char pad[0x8c0]; char *res; } Ent;
+typedef struct Cfg { char pad[0x93c]; int on; } Cfg;
+typedef struct World { Cfg *cfg; } World;
+typedef struct Obj_826103B0 {
+  char pad[0x60];
+  Cfg **world;
+  char pad2[0x74];
+  Slot *slots;
+  int cur;
+} Obj;
+typedef struct Msg {
+  char pad[0x10];
+  int has;
+  unsigned char idx;
+  char key[0x43];
+  float f58;
+  float f5c;
+} Msg;
+extern char lbl_83265A28[];
+extern float lbl_821CA45C[];
+extern int fn_82520780(void *, float);
+extern int fn_82569980(Obj *, unsigned char);
+extern Ev *fn_82573530(void *, void *);
+extern Ev *fn_825764F0(void *, void *, Ev *);
 
-
-extern unsigned int lbl_83265A28;
-
-void fn_826103B0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5)
-
+void fn_826103B0(Obj *o, int unused, Msg *m, int unused2, int flag)
 {
-  int *piVar1;
-  int iVar2;
-  __int64 lVar3;
-  double dVar4;
-  
-  if (param_5 == 0) {
-    iVar2 = fn_82520780((double)*(float *)(param_3 + 0x58),&lbl_83265A28);
-    if (iVar2 != 0) {
-      if ((*(int *)(param_3 + 0x10) == 0) || (iVar2 = *(int *)(param_1 + 0xdc), iVar2 == 0)) {
-        iVar2 = fn_82569980(param_1,*(unsigned char *)(param_3 + 0x14));
-        if (iVar2 == -1) {
-          iVar2 = 0;
-        }
-        else {
-          iVar2 = *(int *)(iVar2 * 0x30 + *(int *)(param_1 + 0xd8) + 0x10);
-        }
-      }
-      if (iVar2 != 0) {
-        if ((*(int *)(**(int **)(param_1 + 0x60) + 0x93c) != 0) &&
-           ((unsigned __int64)*(unsigned int *)(iVar2 + 0x8c0) != 0)) {
-          lVar3 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x8c0) + 0x128;
-          iVar2 = fn_82573530(lVar3,param_3 + 0x15);
-          if (iVar2 != 0) {
-            dVar4 = (double)lbl_821CA45C;
+  Ent *e;
+  int i;
+  if (flag == 0) {
+    if (fn_82520780(lbl_83265A28, m->f58) != 0) {
+      if (m->has == 0 || (i = o->cur) == 0) {
+        i = fn_82569980(o, m->idx);
+        if (i != -1) e = *(Ent **)((char *)o->slots + i * 0x30 + 0x10);
+        else e = 0;
+      } else e = (Ent *)i;
+      if (e != 0) {
+        unsigned r0 = (unsigned)e->res;
+        if ((*o->world)->on != 0 && r0 != 0) {
+          char *res = (char *)r0 + 0x128;
+          Ev *ev = fn_82573530(res, m->key);
+          if (ev != 0) {
+            float c = lbl_821CA45C[1];
             do {
-              piVar1 = *(int **)(iVar2 + 0x1b0);
-              (**(int (***)())(*piVar1 + 8))(piVar1,5,0);
-              if ((double)*(float *)(param_3 + 0x5c) != dVar4) {
-                (**(int (***)())(*piVar1 + 8))(piVar1,0x15,*(unsigned int *)(param_3 + 0x5c));
-              }
-              iVar2 = fn_825764F0(lVar3,param_3 + 0x15,iVar2);
-            } while (iVar2 != 0);
+              Tgt *t = ev->tgt;
+              t->vt->f8((Ev *)t, 5, 0);
+              if (m->f5c != c)
+                t->vt->f8((Ev *)t, 0x15, *(int *)&m->f5c);
+              ev = fn_825764F0(res, m->key, ev);
+            } while (ev != 0);
           }
         }
       }
     }
   }
-  return;
 }
-

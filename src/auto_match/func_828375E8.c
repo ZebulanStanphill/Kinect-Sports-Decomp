@@ -1,30 +1,31 @@
-extern int fn_8263A1B8();
-extern int fn_8263A508();
-extern int fn_82646018();
-extern int fn_82646858();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8320A89C;
-extern unsigned int lbl_8320A8A0;
-extern unsigned int lbl_8320A8A4;
-extern unsigned int lbl_8320A8B0;
-extern unsigned int lbl_8320A8B4;
+typedef struct Settings_828375E8 {
+  int items[0x10];
+  float weights[0x2b];
+  int count;
+  int b;
+  int c;
+  int pad[2];
+  int flag;
+  int enabled;
+} Settings_828375E8;
+extern Settings_828375E8 lbl_8320A7B0;
+extern void *lbl_8320A898;
 
+extern void fn_8263A1B0(void *device, int a, int b);
+extern void fn_8263A508(void *device, int b);
+extern void fn_82646018(void *device, int a, int count, int *items, float *weights, float scale, int b);
+extern void fn_82646858(void *device, int a);
 
 void fn_828375E8(void)
-
 {
-  unsigned __int64 in_r8;
-  
-  if (lbl_8320A8B4 != 0) {
-    fn_8263A1B8(lbl_8320A898,0,lbl_8320A8A0);
-    fn_8263A508(lbl_8320A898,lbl_8320A8A4);
-    if ((lbl_8320A89C != 1) &&
-       (fn_82646018((double)lbl_82002AE0,lbl_8320A898,0,lbl_8320A89C,0xffffffff8320a7b0,
-                          0xffffffff8320a7f0,in_r8,0), lbl_8320A8B0 != 0)) {
-      fn_82646858(lbl_8320A898,0);
+  if (lbl_8320A7B0.enabled != 0) {
+    fn_8263A1B0(lbl_8320A898, 0, lbl_8320A7B0.b);
+    fn_8263A508(lbl_8320A898, lbl_8320A7B0.c);
+    if (lbl_8320A7B0.count != 1) {
+      fn_82646018(lbl_8320A898, 0, lbl_8320A7B0.count, lbl_8320A7B0.items, lbl_8320A7B0.weights, 1.0f, 0);
+      if (lbl_8320A7B0.flag != 0) {
+        fn_82646858(lbl_8320A898, 0);
+      }
     }
   }
-  return;
 }
-

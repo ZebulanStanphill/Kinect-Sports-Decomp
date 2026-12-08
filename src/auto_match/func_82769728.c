@@ -1,43 +1,32 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT31(h,l) ((unsigned int)((((unsigned int)(h)) << 8) | ((unsigned char)(l))))
-extern unsigned int *auStack_40;
-extern int fn_827672A0();
-
-
-double fn_82769728(int param_1,int param_2)
-
+typedef unsigned char U8; typedef unsigned short U16; typedef unsigned int U32;
+#define CONCAT11(h,l) ((U16)((((U8)(h)) << 8) | ((U8)(l))))
+#define CONCAT21(h,l) ((U32)((((U16)(h)) << 8) | ((U8)(l))))
+#define CONCAT31(h,l) ((U32)((((U32)(h)) << 8) | ((U8)(l))))
+typedef struct { void **src; int pad; short x0, y0, x1, y1; int more[4]; } R_82769728;
+typedef struct { int pad0, pad4; unsigned char **src; int padc; int tab; } O_82769728;
+extern void fn_827672A0(R_82769728 *, unsigned);
+float fn_82769728(O_82769728 *p, int idx)
 {
-  int iVar1;
-  bool bVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int auStack_40;
-  short sStack_38;
-  short sStack_36;
-  short sStack_34;
-  short sStack_32;
-  
-  iVar5 = param_2 * 8 + *(int *)(param_1 + 0x10);
-  auStack_40 = *(unsigned int *)(param_1 + 8);
-  iVar3 = iVar5 + 4;
-  iVar1 = **(int **)(param_1 + 8);
-  iVar4 = iVar1 + iVar3;
-  fn_827672A0(&auStack_40,
-                CONCAT31(CONCAT21(CONCAT11(*(unsigned char *)(iVar4 + 3),*(unsigned char *)(iVar4 + 2)),
-                                  *(unsigned char *)(iVar4 + 1)),*(unsigned char *)(iVar1 + iVar3)));
-  if ((sStack_34 <= sStack_38) || (bVar2 = true, sStack_32 <= sStack_36)) {
-    bVar2 = false;
+  R_82769728 r;
+  unsigned char *base, *q;
+  int o, o4, o2;
+  unsigned v;
+  unsigned char ok;
+  short a, c;
+  o = p->tab + idx * 8;
+  o4 = o + 4;
+  base = *p->src;
+  r.src = (void **)p->src;
+  q = base + o4;
+  v = CONCAT31(CONCAT21(CONCAT11(*(q+3), *(q+2)), *(q+1)), *(base + o4));
+  fn_827672A0(&r, v);
+  a = r.x0;
+  c = r.x1;
+  ok = (r.x0 < r.x1) && (r.y0 < r.y1);
+  if (!ok) {
+    o2 = o + 2;
+    a = 0;
+    c = CONCAT11((base + o2)[1], base[o2]);
   }
-  if (!bVar2) {
-    iVar5 = iVar5 + 2;
-    sStack_38 = 0;
-    sStack_34 = CONCAT11(*(unsigned char *)(iVar1 + iVar5 + 1),*(unsigned char *)(iVar1 + iVar5));
-  }
-  return (double)(__int64)((int)sStack_34 - (int)sStack_38);
+  return (float)(c - a);
 }
-

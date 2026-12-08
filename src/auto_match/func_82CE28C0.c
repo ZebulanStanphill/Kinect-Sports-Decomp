@@ -1,56 +1,49 @@
-#include "xdk/vectorintrinsics.h"
+extern void *memcpy(void *dest, const void *src, unsigned int count);
 
-extern int memcpy();
+typedef struct Header_82CE28C0 {
+    char pad00[8];
+    unsigned int flags;     /* 0x08 */
+    char pad0c[8];
+    unsigned int total;     /* 0x14 */
+    unsigned short n18;     /* 0x18 */
+    unsigned short n1a;     /* 0x1a */
+    char pad1c[4];
+    unsigned short n20;     /* 0x20 */
+    char pad22[4];
+    unsigned short n26;     /* 0x26 */
+    unsigned short n28;     /* 0x28 */
+    unsigned short n2a;     /* 0x2a */
+    unsigned char *p2c;     /* 0x2c */
+    unsigned char *p30;     /* 0x30 */
+    unsigned char *p34;     /* 0x34 */
+    int size38;             /* 0x38 */
+    unsigned char *p3c;     /* 0x3c */
+    unsigned char *p40;     /* 0x40 */
+    unsigned char *p44;     /* 0x44 */
+    unsigned char *p48;     /* 0x48 */
+} Header_82CE28C0;
 
-void fn_82CE28C0(unsigned int r3, unsigned int r4)
+unsigned int fn_82CE28C0(Header_82CE28C0 *h, const unsigned char *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int result = 0;
+    unsigned char *p;
 
-    r5 = 44;
-    r31 = r3;
-    r30 = r4;
-    r29 = 0;
-    r3 = (unsigned int)memcpy(r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = r30 + (44);
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82CE28FC;
-    r29 = 0x80000000u;
-    r29 = r29 | 0x4005u;
-    goto L_82CE2978;
-L_82CE28FC:
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (38))));
-    if (((r8) == (0))) goto L_82CE2910;
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r9);
-    r9 = r8 + r9;
-L_82CE2910:
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (40))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (42))));
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r9);
-    r7 = r7 - r11;
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (26))));
-    r10 = (unsigned int)((int)r6 * (int)r10);
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (24))));
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (32))));
-    r8 = r7 - r8;
-    r11 = r11 + r9;
-    r9 = r8 - r10;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-    r11 = r10 + r11;
-    r10 = r9 + (-44);
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r11);
-    r9 = (unsigned int)((int)r5 * (int)r6);
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r10);
-    r11 = r10 + r11;
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r11);
-    r11 = r9 + r11;
-    r10 = r10 + r11;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r10);
-L_82CE2978:
-    r3 = r29;
-    return;
+    memcpy(h, src, 0x2c);
+    p = (unsigned char *)src + 0x2c;
+    if (h->flags & 1) {
+        result = 0x80004005;
+    } else {
+        if (h->n26 != 0) {
+            h->p3c = p;
+            p += h->n26;
+        }
+        h->p2c = p;
+        h->p30 = p + h->n28 * 4;
+        h->p34 = h->p30 + h->n2a * h->n28;
+        h->size38 = h->total - h->n28 * 4 - h->n26 - h->n2a * h->n28 - 0x2c;
+        h->p40 = h->p34 + h->size38;
+        h->p44 = h->p40 + h->n1a * h->n18;
+        h->p48 = h->p44 + h->n20 * 2;
+    }
+    return result;
 }

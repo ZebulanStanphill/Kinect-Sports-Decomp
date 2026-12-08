@@ -1,77 +1,85 @@
-extern int fn_82FF5DA8();
-extern int fn_83018AA8();
-extern int fn_83019C18();
+typedef struct { unsigned int tag; unsigned int slot[0xc1]; unsigned int count; } PoolA_83018FD8;
+typedef struct { unsigned int tag; unsigned int slot[0x1f]; unsigned int count; } PoolB_83018FD8;
+typedef struct { unsigned int f0, f4, f8, fc; int f10; unsigned int f14, f18, f1c; } Node_83018FD8;
+typedef struct {
+  char pad0[4];
+  PoolA_83018FD8 b;
+  PoolA_83018FD8 a;
+  PoolB_83018FD8 c;
+  char arr1[0x20];
+  char arr2[0x20];
+  Node_83018FD8 n1;
+  Node_83018FD8 n2;
+  char cs[1];
+} Obj_83018FD8;
 extern unsigned int lbl_831BC768;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern int fn_83019C18(void *, int, long long, unsigned int);
+extern int fn_82FF5DA8(void *, int, long long, unsigned int);
+extern void fn_83018AA8(Obj_83018FD8 *);
 
-
-unsigned __int64 fn_83018FD8(int param_1)
-
+int fn_83018FD8(Obj_83018FD8 *o)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  __int64 lVar5;
-  
-  iVar4 = param_1 + 0x720;
-  RtlEnterCriticalSection(iVar4);
-  uVar1 = lbl_831BC768;
-  puVar3 = (unsigned int *)(param_1 + 0x310);
-  lVar5 = 0xc1;
-  *(unsigned int *)(param_1 + 0x618) = 0;
-  *(unsigned int *)(param_1 + 0x310) = uVar1;
+  int r;
+  int n;
+  unsigned int v;
+  unsigned int *p;
+  void *cs = o->cs;
+  RtlEnterCriticalSection(cs);
+  v = lbl_831BC768;
+  p = &o->a.tag;
+  n = 0xc1;
+  o->a.count = 0;
+  o->a.tag = v;
   do {
-    puVar3 = puVar3 + 1;
-    *puVar3 = 0;
-    uVar1 = lbl_831BC768;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  *(unsigned int *)(param_1 + 0x30c) = 0;
-  puVar3 = (unsigned int *)(param_1 + 4);
-  *(unsigned int *)(param_1 + 4) = uVar1;
-  lVar5 = 0xc1;
+    p = p + 1;
+    *p = 0;
+    v = lbl_831BC768;
+    n = n - 1;
+  } while (n != 0);
+  p = &o->b.tag;
+  o->b.count = 0;
+  o->b.tag = v;
+  n = 0xc1;
   do {
-    puVar3 = puVar3 + 1;
-    *puVar3 = 0;
-    uVar1 = lbl_831BC768;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  *(unsigned int *)(param_1 + 0x69c) = 0;
-  puVar3 = (unsigned int *)(param_1 + 0x61c);
-  *(unsigned int *)(param_1 + 0x61c) = uVar1;
-  lVar5 = 0x1f;
+    p = p + 1;
+    *p = 0;
+    v = lbl_831BC768;
+    n = n - 1;
+  } while (n != 0);
+  p = &o->c.tag;
+  o->c.count = 0;
+  o->c.tag = v;
+  n = 0x1f;
   do {
-    puVar3 = puVar3 + 1;
-    *puVar3 = 0;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  uVar2 = fn_83019C18(param_1 + 0x6a0,0x40,0xffffffffffffffff,lbl_831BC768);
-  if (((int)uVar2 == 1) &&
-     (uVar2 = fn_82FF5DA8(param_1 + 0x6c0,0x10,0xffffffffffffffff,lbl_831BC768),
-     uVar1 = lbl_831BC768, (int)uVar2 == 1)) {
-    *(unsigned int *)(param_1 + 0x6f4) = 0;
-    *(unsigned int *)(param_1 + 0x6ec) = 0;
-    *(unsigned int *)(param_1 + 0x6f0) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x6f8) = 0;
-    *(unsigned int *)(param_1 + 0x6fc) = uVar1;
-    *(unsigned int *)(param_1 + 0x6e8) = 0;
-    *(unsigned int *)(param_1 + 0x6e0) = 0;
-    *(unsigned int *)(param_1 + 0x6e4) = 0;
-    uVar1 = lbl_831BC768;
-    *(unsigned int *)(param_1 + 0x714) = 0;
-    *(unsigned int *)(param_1 + 0x70c) = 0;
-    *(unsigned int *)(param_1 + 0x710) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x718) = 0;
-    *(unsigned int *)(param_1 + 0x71c) = uVar1;
-    *(unsigned int *)(param_1 + 0x708) = 0;
-    *(unsigned int *)(param_1 + 0x700) = 0;
-    *(unsigned int *)(param_1 + 0x704) = 0;
-    RtlLeaveCriticalSection(iVar4);
+    p = p + 1;
+    *p = 0;
+    n = n - 1;
+  } while (n != 0);
+  r = fn_83019C18(o->arr1, 0x40, -1, lbl_831BC768);
+  if (r == 1 && (r = fn_82FF5DA8(o->arr2, 0x10, -1, lbl_831BC768), v = lbl_831BC768, r == 1)) {
+    o->n1.f14 = 0;
+    o->n1.fc = 0;
+    o->n1.f10 = -1;
+    o->n1.f18 = 0;
+    o->n1.f1c = v;
+    o->n1.f8 = 0;
+    o->n1.f0 = 0;
+    o->n1.f4 = 0;
+    v = lbl_831BC768;
+    o->n2.f14 = 0;
+    o->n2.fc = 0;
+    o->n2.f10 = -1;
+    o->n2.f18 = 0;
+    o->n2.f1c = v;
+    o->n2.f8 = 0;
+    o->n2.f0 = 0;
+    o->n2.f4 = 0;
+    RtlLeaveCriticalSection(cs);
+  } else {
+    fn_83018AA8(o);
+    RtlLeaveCriticalSection(cs);
   }
-  else {
-    fn_83018AA8(param_1);
-    RtlLeaveCriticalSection(iVar4);
-  }
-  return uVar2;
+  return r;
 }
-

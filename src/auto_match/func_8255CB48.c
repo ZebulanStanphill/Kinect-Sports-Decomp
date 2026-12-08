@@ -1,56 +1,57 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Pool_8255CB48 {
+    char pad0[0x14];
+} Pool_8255CB48;
 
-extern int fn_8251E4D0();
+typedef struct Manager_8255CB48 Manager_8255CB48;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Request_8255CB48 {
+    short a;                   /* 0x00 */
+    short b;                   /* 0x02 */
+    unsigned int flags;        /* 0x04 */
+    short c;                   /* 0x08 */
+    Manager_8255CB48 *owner;   /* 0x0c */
+    short j;                   /* 0x10 */
+    int delay;                 /* 0x14 */
+    int i;                     /* 0x18 */
+    unsigned char d;           /* 0x1c */
+    unsigned char e;           /* 0x1d */
+    unsigned char f;           /* 0x1e */
+    unsigned char g;           /* 0x1f */
+} Request_8255CB48;
 
-void fn_8255CB48(int param_1,undefined2 param_2,undefined2 param_3,uint param_4,undefined2 param_5,
-                undefined1 param_6,undefined1 param_7,undefined1 param_8)
+struct Manager_8255CB48 {
+    int pad0;
+    Pool_8255CB48 normal;   /* 0x04 */
+    Pool_8255CB48 priority; /* 0x18 */
+    unsigned int flags;     /* 0x2c */
+};
 
+extern Request_8255CB48 *fn_8251E4D0(Pool_8255CB48 *pool);
+
+void fn_8255CB48(Manager_8255CB48 *self, short a, short b, unsigned int flags, short c,
+                 unsigned char d, unsigned char e, unsigned char f, unsigned char g, int delay,
+                 int i, int j)
 {
-  int iVar1;
-  undefined2 *puVar2;
-  undefined1 in_stack_00000057;
-  uint in_stack_0000005c;
-  undefined4 in_stack_00000064;
-  undefined2 in_stack_0000006e;
-  
-  if ((param_4 == 0) || (iVar1 = param_1 + 0x18, (param_4 & 0x100) == 0)) {
-    iVar1 = param_1 + 4;
-  }
-  puVar2 = (undefined2 *)fn_8251E4D0(iVar1);
-  *(uint *)(puVar2 + 2) = param_4;
-  puVar2[4] = param_5;
-  *(int *)(puVar2 + 6) = param_1;
-  *(undefined1 *)(puVar2 + 0xe) = param_6;
-  *(undefined1 *)((int)puVar2 + 0x1d) = param_7;
-  *(undefined1 *)(puVar2 + 0xf) = param_8;
-  *(uint *)(puVar2 + 10) =
-       -((int)in_stack_0000005c >> 0x1f) - (uint)(1 < in_stack_0000005c) & in_stack_0000005c;
-  *puVar2 = param_2;
-  puVar2[1] = param_3;
-  puVar2[8] = in_stack_0000006e;
-  *(undefined1 *)((int)puVar2 + 0x1f) = in_stack_00000057;
-  *(undefined4 *)(puVar2 + 0xc) = in_stack_00000064;
-  *(uint *)(param_1 + 0x2c) = param_4 | *(uint *)(param_1 + 0x2c);
-  return;
+    Pool_8255CB48 *pool;
+    Request_8255CB48 *request;
+
+    if (flags != 0 && (flags & 0x100) != 0) {
+        pool = &self->priority;
+    } else {
+        pool = &self->normal;
+    }
+    request = fn_8251E4D0(pool);
+    request->owner = self;
+    request->flags = flags;
+    request->c = c;
+    request->e = e;
+    request->a = a;
+    request->f = f;
+    request->delay = delay > 1 ? delay : 0;
+    request->d = d;
+    request->b = b;
+    request->j = j;
+    request->g = g;
+    request->i = i;
+    self->flags = flags | self->flags;
 }

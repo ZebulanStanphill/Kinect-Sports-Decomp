@@ -1,19 +1,21 @@
-extern int fn_82F242D8();
-extern unsigned int lbl_8324E3B0;
+extern int lbl_8324E3B0;
+extern void fn_82F242D8(void *, int, int, int, int, int, int, int, int, int, int);
 
-
-void fn_82F0EB98(int param_1,int param_2)
-
+void fn_82F0EB98(char *self, char *view)
 {
-  __int64 lVar1;
-  
-  lVar1 = (__int64)(*(int *)(param_1 + 0x568) >> 1) * (__int64)*(int *)(param_1 + 0x6de4);
-  fn_82F242D8(param_1,(__int64)(*(int *)(param_1 + 0x564) >> 1) *
-                            (__int64)*(int *)(param_1 + 0x6de4) +
-                            (unsigned __int64)*(unsigned int *)(param_1 + 0x4a94),
-                    (unsigned __int64)*(unsigned int *)(param_1 + 0x4a98) + lVar1,
-                    (unsigned __int64)*(unsigned int *)(param_1 + 0x4a9c) + lVar1,lbl_8324E3B0,
-                    (unsigned __int64)*(unsigned int *)(param_1 + 0x658) - 1,*(unsigned int *)(param_2 + 4),1);
-  return;
+    int enabled = *(int *)(view + 4);
+    int selected = 1;
+    int halfHeight;
+    int halfWidth;
+    int stride;
+    if (enabled != 0) {
+        selected = *(int *)(view - 0x2bc);
+    }
+    halfHeight = *(int *)(self + 0x568) >> 1;
+    halfWidth = *(int *)(self + 0x564) >> 1;
+    stride = *(int *)(self + 0x6de4);
+    fn_82F242D8(self, halfWidth * stride + *(int *)(self + 0x4a94),
+                *(int *)(self + 0x4a98) + halfHeight * stride, *(int *)(self + 0x4a9c) + halfHeight * stride,
+                lbl_8324E3B0, *(int *)(self + 0x658) - 1, enabled, 1, *(int *)(self + 0x2d0), selected,
+                *(int *)(view + 0x10c));
 }
-

@@ -1,72 +1,57 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Tmp_82536070 { int v[8]; } Tmp_82536070;
+typedef struct Obj_82536070 { int v[10]; } Obj_82536070;
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822A89B8();
-extern int fn_82864848();
-extern void fn_82864898();
-extern int fn_82864988();
-extern unsigned int lbl_8327F848[];
-extern unsigned int lbl_8327F868[];
-extern unsigned int lbl_8327F878[];
+typedef struct CueSysVt_82536070 {
+    void *slot0;
+    void *slot4;
+    int (*Set)(void *self, Obj_82536070 *a, void *b);
+} CueSysVt_82536070;
+typedef struct CueSys_82536070 { CueSysVt_82536070 *vt; } CueSys_82536070;
 
-void fn_82536070(unsigned int r3, unsigned int r4)
+typedef struct LogVt_82536070 {
+    void *slot0;
+    void *slot4;
+    void (*Report)(void *self, const char *file, int line, const char *msg);
+} LogVt_82536070;
+typedef struct Log_82536070 { LogVt_82536070 *vt; } Log_82536070;
+
+extern void fn_82864848(Obj_82536070 *o);
+extern void fn_82864898(Obj_82536070 *o);
+extern void *fn_82864988(Obj_82536070 *o, void *src);
+extern void *fn_82230110(Tmp_82536070 *t, void *src);
+extern void fn_82230300(Tmp_82536070 *t, int a, int b);
+extern int fn_822A89B8(int h, int kind, void *name, Obj_82536070 *o);
+extern CueSys_82536070 *lbl_8327F848;
+extern Log_82536070 *lbl_8327F868;
+extern int lbl_8327F878;
+
+void fn_82536070(void *param_1, void *param_2)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r11, r30, r31;
-    unsigned int ctr;
+    Tmp_82536070 tmp;
+    Obj_82536070 cue;
+    Obj_82536070 val;
+    unsigned int failed;
+    int h;
+    int line;
+    const char *msg;
 
-    r30 = r3;
-    r3 = ((unsigned int)stack) + (112);
-    r31 = r4;
-    r3 = (unsigned int)fn_82864848(r3);
-    r11 = (unsigned int)&lbl_8327F878;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (80);
-    r30 = (unsigned int)(*(const unsigned int *)((&lbl_8327F878)));
-    r3 = (unsigned int)fn_82230110(r3, r4);
-    r5 = r3;
-    r4 = 4;
-    r3 = r30;
-    r6 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_822A89B8(r3, r4, r5, r6);
-    r30 = (r3 >> 31);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    if (((r30) == (0))) goto L_825360E8;
-    r5 = 2177;
-    goto L_82536138;
-L_825360E8:
-    r30 = (unsigned int)&lbl_8327F848;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (160);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8327F848)));
-    r31 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_82864988(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r5 = r3;
-    r4 = ((unsigned int)stack) + (112);
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = (r3 >> 31);
-    r3 = ((unsigned int)stack) + (160);
-    fn_82864898(r3);
-    if (((r31) == (0))) goto L_82536158;
-    r5 = 2185;
-L_82536138:
-    r11 = (unsigned int)&lbl_8327F868;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8327F868)));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82536158:
-    r3 = ((unsigned int)stack) + (112);
-    fn_82864898(r3);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    fn_82864848(&cue);
+    h = lbl_8327F878;
+    failed = fn_822A89B8(h, 4, fn_82230110(&tmp, param_1), &cue) < 0;
+    fn_82230300(&tmp, 1, 0);
+    if (failed) {
+        line = 0x881;
+        msg = "Failed to audioMainCueSetGlobalSwitch: could not resolve the cue name\n";
+    } else {
+        failed = lbl_8327F848->vt->Set(lbl_8327F848, &cue, fn_82864988(&val, param_2)) < 0;
+        fn_82864898(&val);
+        if (!failed)
+            goto done;
+        line = 0x889;
+        msg = "Failed to audioMainCueSetGlobalSwitch: could not set the value\n";
+    }
+    lbl_8327F868->vt->Report(lbl_8327F868,
+        "D:\\Work\\R1SDK\\Olympus_testing\\re\\audio\\audioMainCueGlobals.cpp", line, msg);
+done:
+    fn_82864898(&cue);
 }

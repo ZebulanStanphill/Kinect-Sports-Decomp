@@ -1,38 +1,31 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Obj_82AC86B0 {
+    unsigned int pad0;
+    unsigned int pad4;
+    unsigned int flags;
+} Obj_82AC86B0;
 
-
-unsigned __int64 fn_82AC86B0(int param_1)
-
+static __forceinline unsigned char InRange_82AC86B0(unsigned int v, unsigned int lo, unsigned int hi)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  
-  uVar2 = *(unsigned int *)(param_1 + 8) >> 7 & 0x7f;
-  if ((uVar2 == 0) || (bVar1 = true, 0x52 < uVar2)) {
-    bVar1 = false;
-  }
-  if (!bVar1) {
-    if (uVar2 == 0x60) {
-      return 3;
-    }
-    if ((uVar2 < 0x60) || (bVar1 = true, 0x66 < uVar2)) {
-      bVar1 = false;
-    }
-    if (bVar1) {
-      return 2;
-    }
-    if ((uVar2 < 0x53) || (bVar1 = true, 0x5f < uVar2)) {
-      bVar1 = false;
-    }
-    if ((bVar1) || (uVar2 == 0x6a)) {
-      return 4;
-    }
-    if (uVar2 != 0x6e) {
-      return 0;
-    }
-  }
-  return 1;
+    return lo <= v && v <= hi;
 }
 
+int fn_82AC86B0(Obj_82AC86B0 *p)
+{
+    unsigned int t = (p->flags >> 7) & 0x7f;
+
+    if (!InRange_82AC86B0(t, 1, 0x52)) {
+        if (t == 0x60) {
+            return 3;
+        }
+        if (InRange_82AC86B0(t, 0x60, 0x66)) {
+            return 2;
+        }
+        if (InRange_82AC86B0(t, 0x53, 0x5f) || t == 0x6a) {
+            return 4;
+        }
+        if (t != 0x6e) {
+            return 0;
+        }
+    }
+    return 1;
+}

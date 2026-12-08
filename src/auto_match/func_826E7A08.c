@@ -1,66 +1,52 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern int memmove();
-extern int memset();
-
-/* WARNING: Inlined function: __savegprlr_27 */
-
-uint fn_826E7A08(int param_1,int param_2,uint param_3)
-
+struct Src_826E7A08;
+typedef struct VtS_826E7A08 {
+    int p0, p4, p8, pc;
+    int (*f10)(struct Src_826E7A08 *);
+    int p14, p18, p1c, p20, p24;
+    int (*f28)(struct Src_826E7A08 *, char *, unsigned);
+} VtS_826E7A08;
+typedef struct Src_826E7A08 { VtS_826E7A08 *vt; } Src_826E7A08;
+typedef struct Buf_826E7A08 {
+    char pad[0x10];
+    Src_826E7A08 *src;
+    char pad2[0x2c - 0x14];
+    unsigned pos;
+    unsigned end;
+    int total;
+    unsigned char flag;
+    char pad3[3];
+    char *buf;
+} Buf_826E7A08;
+extern void *memmove(void *, const void *, unsigned);
+extern void *memset(void *, int, unsigned);
+unsigned fn_826E7A08(Buf_826E7A08 *b, char *dst, unsigned n)
 {
-  undefined4 uVar2;
-  int lVar1;
-  uint uVar3;
-  uint uVar4;
-  
-  uVar4 = 0;
-  if (*(int *)(param_1 + 0x30) == 0) {
-    uVar2 = (**(code **)(**(int **)(param_1 + 0x10) + 0x10))();
-    *(undefined4 *)(param_1 + 0x34) = uVar2;
-    *(undefined1 *)(param_1 + 0x38) = 0;
-  }
-  uVar3 = (ulonglong)*(uint *)(param_1 + 0x2c);
-  if (uVar3 < *(uint *)(param_1 + 0x30)) {
-    uVar4 = *(uint *)(param_1 + 0x30) - uVar3;
-    if ((param_3 & 0xffffffff) < (uVar4 & 0xffffffff)) {
-      uVar4 = param_3;
+    unsigned got = 0;
+    unsigned avail;
+    int r;
+    if (b->end == 0) {
+        b->total = b->src->vt->f10(b->src);
+        b->flag = 0;
     }
-    memmove(param_2,*(uint *)(param_1 + 0x3c) + uVar3,uVar4);
-    param_3 = param_3 - uVar4;
-    param_2 = uVar4 + param_2;
-    *(int *)(param_1 + 0x2c) = (int)uVar4 + *(int *)(param_1 + 0x2c);
-  }
-  if (*(uint *)(param_1 + 0x2c) >= *(uint *)(param_1 + 0x30)) {
-    *(undefined4 *)(param_1 + 0x30) = 0;
-    *(undefined4 *)(param_1 + 0x2c) = 0;
-  }
-  if ((param_3 & 0xffffffff) != 0) {
-    lVar1 = (**(code **)(**(int **)(param_1 + 0x10) + 0x28))
-                      (*(int **)(param_1 + 0x10),param_2,param_3);
-    uVar4 = lVar1 + uVar4;
-    *(int *)(param_1 + 0x34) = (int)lVar1 + *(int *)(param_1 + 0x34);
-    if ((int)lVar1 < (int)param_3) {
-      memset(lVar1 + param_2,0,param_3 - lVar1);
+    avail = b->pos;
+    if (b->end > avail) {
+        got = b->end - avail;
+        if (n < got) got = n;
+        memmove(dst, b->buf + avail, got);
+        n -= got;
+        dst += got;
+        b->pos += got;
     }
-  }
-  return uVar4;
+    if (b->pos >= b->end) {
+        b->end = 0;
+        b->pos = 0;
+    }
+    if (n != 0) {
+        r = b->src->vt->f28(b->src, dst, n);
+        got += r;
+        b->total += r;
+        if (r < (int)n)
+            memset(dst + r, 0, n - r);
+    }
+    return got;
 }

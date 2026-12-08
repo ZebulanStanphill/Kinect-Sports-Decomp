@@ -1,15 +1,1 @@
-extern int fn_82A28E60();
-extern int fn_82A2A360();
-
-
-unsigned __int64 fn_82A36FB8(unsigned __int64 param_1)
-
-{
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  
-  uVar1 = fn_82A2A360();
-  lVar2 = fn_82A28E60(uVar1,0,param_1);
-  return -(unsigned __int64)(lVar2 == 0) & param_1;
-}
-
+extern void *fn_82A2A360(void); extern int fn_82A28E60(void *,int,void *); void *fn_82A36FB8(void *p) { return fn_82A28E60(fn_82A2A360(),0,p)==0 ? p : 0; }

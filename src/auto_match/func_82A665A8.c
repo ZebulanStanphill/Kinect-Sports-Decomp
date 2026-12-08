@@ -1,204 +1,100 @@
-#define true 1
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int fStack_90;
-extern int fn_82A662D0();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8201467C;
-extern unsigned int uStack_8c;
+#pragma pack(push, 1)
+typedef struct ResampleParams_82A665A8 {
+    const short *source;        /* 0x00 */
+    float *destination;         /* 0x04 */
+    float *history;             /* 0x08 */
+    float phase;                /* 0x0C */
+    float step;                 /* 0x10 */
+    unsigned int format;        /* 0x14 */
+    unsigned int sourceSamples; /* 0x18 */
+    unsigned int destSamples;   /* 0x1C */
+    unsigned int channels;      /* 0x20 */
+    int sourceIndex;            /* 0x24 */
+} ResampleParams_82A665A8;
+#pragma pack(pop)
 
+extern int fn_82A662D0(const short *src, float *dst, unsigned int count, float *phase, float step);
 
-void fn_82A665A8(unsigned int *param_1)
-
+void fn_82A665A8(ResampleParams_82A665A8 *params)
 {
-  short sVar1;
-  short sVar2;
-  short sVar3;
-  short *psVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  float *pfVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  int iVar11;
-  float *pfVar14;
-  __int64 lVar12;
-  __int64 lVar13;
-  short *psVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  __int64 lVar19;
-  float *pfVar20;
-  unsigned int uVar21;
-  unsigned __int64 uVar22;
-  double dVar23;
-  double dVar24;
-  double dVar25;
-  double dVar26;
-  double dVar27;
-  struct { float first; unsigned int second; } stack_pair_90;
+    const short *source = params->source;
+    float *dest = params->destination;
+    float *hist = params->history + 2;
+    float phase = params->phase;
+    float step = params->step;
+    int intStep = (int)step;
+    float fracStep = step - (float)intStep;
+    unsigned int sourceSamples = params->sourceSamples;
+    unsigned int destSamples = params->destSamples;
+    int srcIdx = params->sourceIndex;
+    unsigned int dstIdx = 0;
+    int i;
 
-  __int64 lStack_88;
+    if (sourceSamples != 0) {
+        hist[0] = (float)source[0] * 0.000030517578f;
+    }
 
-  stack_pair_90.first = (float)param_1[3];
-  uVar21 = 0;
-  uVar17 = (unsigned __int64)(unsigned int)param_1[6];
-  psVar4 = (short *)*param_1;
-  uVar16 = ZEXT48(psVar4);
-  lVar19 = (unsigned __int64)(unsigned int)param_1[2] + 8;
-  dVar23 = (double)stack_pair_90.first;
-  stack_pair_90.second = (unsigned int)(float)param_1[4];
-  uVar18 = (unsigned __int64)stack_pair_90.second;
-  iVar10 = param_1[1];
-  dVar26 = (double)lbl_8201467C;
-  uVar5 = param_1[7];
-  uVar6 = param_1[9];
-  uVar22 = (unsigned __int64)uVar6;
-  dVar25 = (double)((float)param_1[4] - (float)(__int64)(int)stack_pair_90.second);
-  pfVar20 = (float *)lVar19;
-  if (uVar17 != 0) {
-    lStack_88 = (__int64)*psVar4;
-    *pfVar20 = (float)((double)lStack_88 * dVar26);
-  }
-  dVar27 = (double)lbl_82002AE0;
-  if ((int)uVar6 < 1) {
-    pfVar14 = (float *)(iVar10 + -4);
-    do {
-      if (uVar5 <= uVar21) break;
-      uVar21 = uVar21 + 1;
-      pfVar7 = (float *)((int)((uVar22 & 0xffffffff) << 2) + (int)pfVar20);
-      uVar22 = uVar18 + uVar22;
-      dVar24 = (double)pfVar7[-1];
-      pfVar14 = pfVar14 + 1;
-      *pfVar14 = (float)((double)(float)((double)*pfVar7 - dVar24) * dVar23 + dVar24);
-      for (dVar23 = dVar25 + dVar23; dVar23 = (double)(float)dVar23, dVar27 <= dVar23;
-          dVar23 = dVar23 - dVar27) {
-        uVar22 = uVar22 + 1;
-      }
-    } while ((int)uVar22 < 1);
-    stack_pair_90.first = (float)dVar23;
-  }
-  pfVar14 = (float *)(uVar21 * 4 + iVar10);
-  if (((unsigned int)pfVar14 & 0xc) != 0) {
-    if (uVar5 - uVar21 < 0x10) goto LAB_82a6679c;
-    do {
-      uVar21 = uVar21 + 1;
-      psVar15 = (short *)((int)((uVar22 & 0xffffffff) << 1) + (int)psVar4);
-      uVar22 = uVar18 + uVar22;
-      sVar1 = *psVar15;
-      lStack_88 = (__int64)psVar15[-1];
-      *pfVar14 = (float)((double)(float)((double)(float)((double)(__int64)sVar1 * dVar26) -
-                                        (double)(float)((double)lStack_88 * dVar26)) * dVar23 +
-                        (double)(float)((double)lStack_88 * dVar26));
-      dVar23 = dVar25 + dVar23;
-      pfVar14 = pfVar14 + 1;
-      while( true ) {
-        stack_pair_90.first = (float)dVar23;
-        dVar23 = (double)stack_pair_90.first;
-        if (dVar23 < dVar27) break;
-        dVar23 = dVar23 - dVar27;
-        uVar22 = uVar22 + 1;
-      }
-    } while (((unsigned int)pfVar14 & 0xc) != 0);
-    stack_pair_90.second = (unsigned int)sVar1;
-  }
-  if (0xf < uVar5 - uVar21) {
-    uVar6 = uVar5 - uVar21 & 0xfffffff0;
-    lVar8 = fn_82A662D0((uVar22 & 0x7fffffff) * 2 + uVar16 + -2,uVar21 * 4 + iVar10,uVar6,
-                              &stack_pair_90.first);
-    dVar23 = (double)stack_pair_90.first;
-    uVar21 = uVar6 + uVar21;
-    uVar22 = lVar8 + uVar22;
-  }
-LAB_82a6679c:
-  if (uVar21 < uVar5) {
-    iVar11 = uVar5 - uVar21;
-    pfVar14 = (float *)(uVar21 * 4 + iVar10 + -4);
-    do {
-      uVar9 = uVar22 & 0xffffffff;
-      uVar22 = uVar18 + uVar22;
-      psVar15 = (short *)((int)(uVar9 << 1) + (int)psVar4);
-      dVar24 = (double)(float)((double)(__int64)psVar15[-1] * dVar26);
-      pfVar14 = pfVar14 + 1;
-      *pfVar14 = (float)((double)(float)((double)(__int64)*psVar15 * dVar26 - dVar24) * dVar23 +
-                        dVar24);
-      for (dVar23 = dVar25 + dVar23; dVar23 = (double)(float)dVar23, dVar27 <= dVar23;
-          dVar23 = dVar23 - dVar27) {
-        uVar22 = uVar22 + 1;
-      }
-      iVar11 = iVar11 + -1;
-    } while (iVar11 != 0);
-  }
-  if ((int)uVar22 < (int)(uVar17 - 1)) {
-    uVar22 = uVar17 - 1;
-  }
-  uVar18 = (uVar22 - uVar17) - 1;
-  param_1[3] = (float)dVar23;
-  param_1[9] = (int)(uVar22 - uVar17);
-  iVar10 = (int)-uVar17;
-  if ((int)uVar18 < iVar10) {
-    if (3 < iVar10 - (int)uVar18) {
-      lVar12 = (uVar18 & 0x3fffffff) * 4 + lVar19 + -4;
-      lVar8 = ((uVar18 + uVar17) - 3 & 0x3fffffff) * 4 + lVar19;
-      do {
-        uVar9 = uVar17 + 2 + uVar18;
-        iVar11 = (int)lVar12;
-        *(unsigned int *)(iVar11 + 4) = *(unsigned int *)((int)lVar8 + 0xc);
-        uVar22 = uVar17 + 3 + uVar18;
-        lVar8 = lVar8 + 0x10;
-        *(unsigned int *)(iVar11 + 8) = *(unsigned int *)lVar8;
-        uVar18 = uVar18 + 4;
-        *(unsigned int *)(iVar11 + 0xc) =
-             *(unsigned int *)((int)((uVar9 & 0xffffffff) << 2) + (int)pfVar20);
-        lVar12 = lVar12 + 0x10;
-        *(unsigned int *)lVar12 = *(unsigned int *)((int)((uVar22 & 0xffffffff) << 2) + (int)pfVar20);
-      } while ((int)uVar18 < iVar10 + -3);
+    while (srcIdx < 1 && dstIdx < destSamples) {
+        float s0 = hist[srcIdx - 1];
+        float s1 = hist[srcIdx];
+        dest[dstIdx++] = s0 + (s1 - s0) * phase;
+        srcIdx += intStep;
+        phase += fracStep;
+        while (phase >= 1.0f) {
+            phase -= 1.0f;
+            srcIdx += 1;
+        }
     }
-    if ((int)uVar18 < iVar10) {
-      lVar13 = -uVar17 - uVar18;
-      lVar12 = (uVar18 & 0x3fffffff) * 4 + lVar19 + -4;
-      lVar8 = (uVar18 + uVar17 & 0x3fffffff) * 4 + lVar19 + -4;
-      uVar18 = lVar13 + uVar18;
-      do {
-        lVar8 = lVar8 + 4;
-        lVar12 = lVar12 + 4;
-        *(unsigned int *)lVar12 = *(unsigned int *)lVar8;
-        lVar13 = lVar13 + -1;
-      } while (lVar13 != 0);
+
+    if (((unsigned int)(dest + dstIdx) & 12) != 0) {
+        if ((destSamples - dstIdx) <= 15) {
+            goto tail;
+        }
+        do {
+            float s0 = (float)source[srcIdx - 1] * 0.000030517578f;
+            float s1 = (float)source[srcIdx] * 0.000030517578f;
+            dest[dstIdx++] = s0 + (s1 - s0) * phase;
+            srcIdx += intStep;
+            phase += fracStep;
+            while (phase >= 1.0f) {
+                phase -= 1.0f;
+                srcIdx += 1;
+            }
+        } while (((unsigned int)(dest + dstIdx) & 12) != 0);
     }
-  }
-  if (3 < -(int)uVar18) {
-    lVar13 = ((-uVar18 - 4 & 0xffffffff) >> 2) + 1;
-    lVar12 = (uVar18 & 0x3fffffff) * 4 + lVar19 + -4;
-    lVar8 = ((uVar18 + uVar17) - 3 & 0x7fffffff) * 2 + uVar16;
-    do {
-      iVar10 = (int)lVar8;
-      uVar22 = uVar17 + 2 + uVar18;
-      lVar8 = lVar8 + 8;
-      sVar1 = *(short *)lVar8;
-      sVar2 = *(short *)((int)((uVar17 + 3 + uVar18 & 0xffffffff) << 1) + (int)psVar4);
-      uVar18 = uVar18 + 4;
-      sVar3 = *(short *)((int)((uVar22 & 0xffffffff) << 1) + (int)psVar4);
-      iVar11 = (int)lVar12;
-      *(float *)(iVar11 + 4) = (float)((double)(__int64)*(short *)(iVar10 + 6) * dVar26);
-      *(float *)(iVar11 + 0xc) = (float)((double)(__int64)sVar3 * dVar26);
-      *(float *)(iVar11 + 8) = (float)((double)(__int64)sVar1 * dVar26);
-      lVar12 = lVar12 + 0x10;
-      *(float *)lVar12 = (float)((double)(__int64)sVar2 * dVar26);
-      lVar13 = lVar13 + -1;
-    } while (lVar13 != 0);
-  }
-  if ((int)uVar18 < 0) {
-    lVar12 = -uVar18;
-    lVar8 = (uVar18 & 0x3fffffff) * 4 + lVar19 + -4;
-    lVar19 = (uVar18 + uVar17 & 0x7fffffff) * 2 + uVar16 + -2;
-    do {
-      lVar19 = lVar19 + 2;
-      lVar8 = lVar8 + 4;
-      *(float *)lVar8 = (float)((double)(__int64)*(short *)lVar19 * dVar26);
-      lVar12 = lVar12 + -1;
-    } while (lVar12 != 0);
-  }
-  return;
+
+    if ((destSamples - dstIdx) > 15) {
+        unsigned int simdCount = (destSamples - dstIdx) & ~15u;
+        float simdPhase = phase;
+        srcIdx += fn_82A662D0(source + srcIdx - 1, dest + dstIdx, simdCount, &simdPhase, step);
+        phase = simdPhase;
+        dstIdx += simdCount;
+    }
+
+tail:
+    while (dstIdx < destSamples) {
+        float s0 = (float)source[srcIdx - 1] * 0.000030517578f;
+        float s1 = (float)source[srcIdx] * 0.000030517578f;
+        dest[dstIdx++] = s0 + (s1 - s0) * phase;
+        srcIdx += intStep;
+        phase += fracStep;
+        while (phase >= 1.0f) {
+            phase -= 1.0f;
+            srcIdx += 1;
+        }
+    }
+
+    if (srcIdx < (int)sourceSamples - 1) {
+        srcIdx = (int)sourceSamples - 1;
+    }
+    srcIdx -= (int)sourceSamples;
+    params->phase = phase;
+    params->sourceIndex = srcIdx;
+
+    for (i = srcIdx - 1; i < -(int)sourceSamples; i++) {
+        hist[i] = hist[i + (int)sourceSamples];
+    }
+    for (; i < 0; i++) {
+        hist[i] = (float)source[i + (int)sourceSamples] * 0.000030517578f;
+    }
 }

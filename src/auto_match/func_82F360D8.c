@@ -1,109 +1,121 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82E50BE8();
-extern int fn_82F35128();
-extern int fn_82F35400();
-extern int fn_82F48950();
-extern unsigned int lbl_82162AD0;
-extern unsigned int lbl_821631DC;
-extern unsigned int uStack_50;
+typedef struct IUnk_82F360D8 IUnk_82F360D8;
 
+typedef struct IUnkVt_82F360D8 {
+    int (*QueryInterface)(IUnk_82F360D8 *self, void *iid, void **out);
+    unsigned long (*AddRef)(IUnk_82F360D8 *self);
+    unsigned long (*Release)(IUnk_82F360D8 *self);
+    int (*Init)(IUnk_82F360D8 *self, void *arg);
+} IUnkVt_82F360D8;
 
-unsigned __int64 fn_82F360D8(int *param_1,unsigned __int64 param_2,int *param_3)
+struct IUnk_82F360D8 {
+    IUnkVt_82F360D8 *vt;
+    void *vt2;
+};
 
+typedef struct Self_82F360D8 Self_82F360D8;
+
+typedef struct SelfVt_82F360D8 {
+    char pad0[0x78];
+    int (*f78)(Self_82F360D8 *self);
+} SelfVt_82F360D8;
+
+struct Self_82F360D8 {
+    SelfVt_82F360D8 *vt;
+    int pad4[2];
+    void *fc;
+    int pad10[15];
+    void *f4c;
+    int pad50[3];
+    char sub5c[0xe0];
+    unsigned int count13c;
+};
+
+typedef struct Entry_82F360D8 {
+    IUnk_82F360D8 **ptr;
+    int extra;
+} Entry_82F360D8;
+
+extern int fn_82F35400(void *sub, unsigned int index, Entry_82F360D8 *entry);
+extern int fn_82F35128(void *sub, unsigned int index, IUnk_82F360D8 *obj);
+extern void *fn_82E50BE8(int size, int a, int b, int c, int d);
+extern IUnk_82F360D8 *fn_82F48950(void *mem, Self_82F360D8 *owner, int *hr);
+extern char lbl_82162AD0[];
+extern char lbl_821631DC[];
+extern char lbl_8214C740[];
+
+int fn_82F360D8(Self_82F360D8 *self, unsigned int index, IUnk_82F360D8 **out)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int uStack_50;
-  int *piStack_4c;
-  unsigned int *apuStack_48 [18];
-  
-  if (param_1[3] == 0) {
-    return 0xffffffffc00d36b6;
-  }
-  if (((unsigned __int64)(unsigned int)param_1[0x4f] <= (param_2 & 0xffffffff)) || (param_3 == (int *)0x0)) {
-    return 0xffffffff80070057;
-  }
-  piVar4 = param_1 + 0x17;
-  *param_3 = 0;
-  uStack_50 = 0;
-  piStack_4c = (int *)0x0;
-  piVar3 = (int *)0x0;
-  uVar1 = fn_82F35400(piVar4,param_2,apuStack_48);
-  if ((((uVar1 & 0xffffffff) >> 0x1f) - 1 & ZEXT48(apuStack_48[0])) == 0) {
-    iVar2 = (**(int (***)())(*param_1 + 0x78))(param_1);
-    if (iVar2 == 0) {
-      uVar1 = fn_82E50BE8(0x60,0,0,0,0);
-      if ((uVar1 & 0xffffffff) == 0) goto LAB_82f361c4;
-      piVar3 = (int *)fn_82F48950(uVar1,param_1,&uStack_50);
-    }
-    else {
-      piVar3 = (int *)fn_82E50BE8(0x60,0,0,0,0);
-      if (piVar3 == (int *)0x0) {
-LAB_82f361c4:
-        piVar3 = (int *)0x0;
-      }
-      else {
-        fn_82F48950(piVar3,param_1,&uStack_50);
-        *piVar3 = (int)&lbl_82162AD0;
-        piVar3[1] = (int)&lbl_821631DC;
-      }
-    }
-    if (piVar3 == (int *)0x0) {
-LAB_82f361d0:
-      uVar1 = 0xffffffff8007000e;
-      uStack_50 = 0x8007000e;
-    }
-    else {
-      uVar1 = (unsigned __int64)uStack_50;
-      if (-1 < (int)uStack_50) {
-        uVar1 = (**(int (***)())*piVar3)(piVar3,0xffffffff8214c740,&piStack_4c);
-        uStack_50 = (unsigned int)uVar1;
-        if (-1 < (int)uStack_50) {
-          uVar1 = (**(int (***)())(*piStack_4c + 0xc))(piStack_4c,param_1[3]);
-          uStack_50 = (unsigned int)uVar1;
-          if (-1 < (int)uStack_50) {
-            uVar1 = (**(int (***)())(*piVar3 + 0xc))(piVar3,param_1[0x13]);
-            uStack_50 = (unsigned int)uVar1;
-            if (-1 < (int)uStack_50) {
-              iVar2 = fn_82F35128(piVar4,param_2,piVar3);
-              if (iVar2 != 0) {
-                (**(int (***)())(*piVar3 + 4))(piVar3);
-                goto LAB_82f362ac;
-              }
-              goto LAB_82f361d0;
-            }
-          }
-        }
-      }
-    }
-  }
-  else {
-LAB_82f362ac:
-    fn_82F35400(piVar4,param_2,apuStack_48);
-    piVar4 = (int *)*apuStack_48[0];
-    *param_3 = (int)piVar4;
-    (**(int (***)())(*piVar4 + 4))();
-    uVar1 = (unsigned __int64)uStack_50;
-    if (-1 < (int)uStack_50) goto LAB_82f36310;
-  }
-  piVar4 = (int *)*param_3;
-  if (piVar4 != (int *)0x0) {
-    (**(int (***)())(*piVar4 + 8))(piVar4);
-    uVar1 = (unsigned __int64)uStack_50;
-    *param_3 = 0;
-  }
-  *param_3 = 0;
-LAB_82f36310:
-  if (piVar3 != (int *)0x0) {
-    (**(int (***)())(*piVar3 + 8))(piVar3);
-    uVar1 = (unsigned __int64)uStack_50;
-  }
-  if (piStack_4c != (int *)0x0) {
-    (**(int (***)())(*piStack_4c + 8))(piStack_4c);
-    uVar1 = (unsigned __int64)uStack_50;
-  }
-  return uVar1;
-}
+    int hr;
+    IUnk_82F360D8 *iface;
+    Entry_82F360D8 entry;
+    IUnk_82F360D8 *obj;
+    IUnk_82F360D8 *p;
+    void *sub;
 
+    if (self->fc == 0) {
+        return (int)0xC00D36B6;
+    }
+    if (index >= self->count13c || out == 0) {
+        return (int)0x80070057;
+    }
+    sub = self->sub5c;
+    *out = 0;
+    hr = 0;
+    iface = 0;
+    obj = 0;
+    if (((fn_82F35400(sub, index, &entry) >= 0) ? entry.ptr : 0) == 0) {
+        if (self->vt->f78(self) != 0) {
+            p = (IUnk_82F360D8 *)fn_82E50BE8(0x60, 0, 0, 0, 0);
+            if (p != 0) {
+                fn_82F48950(p, self, &hr);
+                p->vt = (IUnkVt_82F360D8 *)lbl_82162AD0;
+                p->vt2 = lbl_821631DC;
+                obj = p;
+            } else {
+                obj = 0;
+            }
+        } else {
+            p = (IUnk_82F360D8 *)fn_82E50BE8(0x60, 0, 0, 0, 0);
+            if (p != 0) {
+                obj = fn_82F48950(p, self, &hr);
+            } else {
+                obj = 0;
+            }
+        }
+        if (obj == 0) {
+            hr = (int)0x8007000E;
+            goto fail;
+        }
+        if (hr < 0) goto fail;
+        hr = obj->vt->QueryInterface(obj, lbl_8214C740, (void **)&iface);
+        if (hr < 0) goto fail;
+        hr = iface->vt->Init(iface, self->fc);
+        if (hr < 0) goto fail;
+        hr = obj->vt->Init(obj, self->f4c);
+        if (hr < 0) goto fail;
+        if (fn_82F35128(sub, index, obj) == 0) {
+            hr = (int)0x8007000E;
+            goto fail;
+        }
+        obj->vt->AddRef(obj);
+    }
+    fn_82F35400(sub, index, &entry);
+    p = *entry.ptr;
+    *out = p;
+    p->vt->AddRef(p);
+    if (hr >= 0) goto done;
+fail:
+    if (*out != 0) {
+        (*out)->vt->Release(*out);
+        *out = 0;
+    }
+    *out = 0;
+done:
+    if (obj != 0) {
+        obj->vt->Release(obj);
+    }
+    if (iface != 0) {
+        iface->vt->Release(iface);
+    }
+    return hr;
+}

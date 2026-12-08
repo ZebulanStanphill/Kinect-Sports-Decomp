@@ -1,60 +1,70 @@
-typedef unsigned char bool;
-#define true 1
-extern unsigned int iStack_38;
-extern unsigned int lbl_8315D2F8;
-extern unsigned int uStack_18;
-extern unsigned int uStack_20;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef unsigned int size_t;
+size_t strlen(const char *s);
 
+typedef struct {
+    unsigned short Length;
+    unsigned short MaximumLength;
+    char *Buffer;
+} String_82A20A78;
 
-bool fn_82A20A78(void)
+typedef struct {
+    void *RootDirectory;
+    String_82A20A78 *ObjectName;
+    unsigned int Attributes;
+} ObjAttr_82A20A78;
 
+typedef struct {
+    int Status;
+    unsigned int Information;
+} IoStatus_82A20A78;
+
+int NtCreateEvent(void **EventHandle, void *ObjectAttributes, int EventType, int InitialState);
+int NtCreateFile(void **FileHandle, unsigned int DesiredAccess, ObjAttr_82A20A78 *ObjectAttributes,
+                 IoStatus_82A20A78 *IoStatusBlock, void *AllocationSize, unsigned int FileAttributes,
+                 unsigned int ShareAccess, unsigned int CreateDisposition, unsigned int CreateOptions);
+int NtDeviceIoControlFile(void *FileHandle, void *Event, void *ApcRoutine, void *ApcContext,
+                          IoStatus_82A20A78 *IoStatusBlock, unsigned int IoControlCode,
+                          void *InputBuffer, unsigned int InputBufferLength,
+                          void *OutputBuffer, unsigned int OutputBufferLength);
+int NtWaitForSingleObjectEx(void *Handle, int WaitMode, int Alertable, void *Timeout);
+int NtClose(void *Handle);
+
+extern char *lbl_8315D2F8;
+
+int fn_82A20A78(void)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar3;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  int iStack_38;
-  short sStack_30;
-  short sStack_2e;
-  unsigned char *puStack_2c;
-  int aiStack_28 [2];
-  unsigned int uStack_20;
-  short *psStack_1c;
-  unsigned int uStack_18;
-  
-  iVar2 = NtCreateEvent(&uStack_40,0,1,0);
-  if (-1 < iVar2) {
-    puStack_2c = lbl_8315D2F8;
-    pcVar3 = lbl_8315D2F8;
-    do {
-      cVar1 = *pcVar3;
-      pcVar3 = pcVar3 + 1;
-    } while (cVar1 != '\0');
-    sStack_30 = ((short)pcVar3 - (short)lbl_8315D2F8) + -1;
-    uStack_20 = 0;
-    psStack_1c = &sStack_30;
-    uStack_18 = 0x40;
-    sStack_2e = sStack_30;
-    iVar2 = NtCreateFile(&uStack_3c,0x100001,&uStack_20,aiStack_28,0,0,3,1);
-    if (iVar2 < 0) {
-      NtClose(uStack_40);
-    }
-    else {
-      iVar2 = NtDeviceIoControlFile(uStack_3c,uStack_40,0,0,aiStack_28,0x24400,0,0);
-      if (iVar2 == 0x103) {
-        NtWaitForSingleObjectEx(uStack_40,0,0,0);
-        iVar2 = aiStack_28[0];
-      }
-      NtClose(uStack_40);
-      NtClose(uStack_3c);
-      if (-1 < iVar2) {
-        return iStack_38 == 0;
-      }
-    }
-  }
-  return true;
-}
+    void *hEvent;
+    void *hFile;
+    unsigned int out;
+    String_82A20A78 name;
+    IoStatus_82A20A78 iosb;
+    ObjAttr_82A20A78 oa;
+    unsigned short len;
+    int status;
 
+    if (NtCreateEvent(&hEvent, 0, 1, 0) < 0) {
+        return 1;
+    }
+    name.Buffer = lbl_8315D2F8;
+    len = (unsigned short)strlen(lbl_8315D2F8);
+    name.MaximumLength = len;
+    name.Length = len;
+    oa.RootDirectory = 0;
+    oa.ObjectName = &name;
+    oa.Attributes = 0x40;
+    if (NtCreateFile(&hFile, 0x100001, &oa, &iosb, 0, 0, 3, 1, 8) < 0) {
+        NtClose(hEvent);
+        return 1;
+    }
+    status = NtDeviceIoControlFile(hFile, hEvent, 0, 0, &iosb, 0x24400, 0, 0, &out, 4);
+    if (status == 0x103) {
+        NtWaitForSingleObjectEx(hEvent, 0, 0, 0);
+        status = iosb.Status;
+    }
+    NtClose(hEvent);
+    NtClose(hFile);
+    if (status < 0) {
+        return 1;
+    }
+    return out == 0;
+}

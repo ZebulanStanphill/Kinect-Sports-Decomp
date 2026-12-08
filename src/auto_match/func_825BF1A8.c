@@ -1,57 +1,63 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_70;
-extern int fn_822315A0();
-extern int fn_82517978();
-extern int fn_827D98C8();
-extern int fn_827DE948();
-extern int fn_82811438();
-extern unsigned int iStack_64;
-extern unsigned int lbl_821CAC94;
-extern unsigned int lbl_83156AA0;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_68;
+typedef struct { void *ptr; void *ctrl; } SP;
+typedef struct Alloc Alloc;
+struct AllocVt {
+  void *f0;
+  void *(*alloc)(Alloc *a, int size, void *info, int x);
+};
+struct Alloc { struct AllocVt *vt; };
+typedef struct {
+  int pad0;
+  void *ptr;
+  void *ctrl;
+  char pad1[0x54 - 0xc];
+  int v54;
+} Self;
+typedef struct {
+  void *vt;
+  int pad[4];
+  int v14;
+  int v18;
+} Obj;
+extern Alloc *lbl_83156AA0;
+extern char lbl_821CAC94[];
+extern void fn_82811438(void *dst, void *src, int n);
+extern int fn_827D98C8(Self *p);
+extern void fn_82517978(SP *out, void *ptr, void *ctrl, int flag);
+extern void fn_827DE948(Obj *o, int a, SP *sp, int b);
+extern void fn_822315A0(void *ctrl);
 
-
-unsigned int * fn_825BF1A8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+static Obj *Obj_make(Obj *o, Self *p, int a, int b)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int auStack_70;
-  struct { unsigned int first; int second; } stack_pair_68;
+  SP t;
+  SP arg;
+  void *ctrl;
+  int v;
+  t.ptr = 0;
+  t.ctrl = 0;
+  fn_82517978(&t, p->ptr, p->ctrl, 1);
+  arg.ptr = 0;
+  arg.ctrl = 0;
+  v = p->v54;
+  fn_82517978(&arg, t.ptr, ctrl = t.ctrl, 0);
+  fn_827DE948(o, a, &arg, b);
+  o->v18 = v;
+  o->v14 = 0;
+  o->vt = lbl_821CAC94;
+  if (ctrl != 0)
+    fn_822315A0(ctrl);
+  return o;
+}
 
-  struct { unsigned int first; unsigned int second; } stack_pair_60;
+Obj *fn_825BF1A8(Self *p, int a, int x, int b)
+{
+  int zero;
+  char info[16];
+  Obj *o;
 
-  unsigned char auStack_50 [16];
-
-  auStack_70 = 0;
-  fn_82811438(auStack_50,&auStack_70,0x10);
-  puVar3 = (unsigned int *)
-           (**(int (***)())(*(int *)lbl_83156AA0 + 4))(lbl_83156AA0,0x1c,auStack_50,param_3);
-  if ((int)param_4 == -1) {
-    param_4 = fn_827D98C8(param_1);
-  }
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
-  }
-  else {
-    stack_pair_68.first = 0;
-    stack_pair_68.second = 0;
-    fn_82517978(&stack_pair_68.first,*(unsigned int *)(param_1 + 4),*(unsigned int *)(param_1 + 8),1);
-    iVar2 = stack_pair_68.second;
-    stack_pair_60.first = 0;
-    stack_pair_60.second = 0;
-    uVar1 = *(unsigned int *)(param_1 + 0x54);
-    fn_82517978(&stack_pair_60.first,stack_pair_68.first,stack_pair_68.second,0);
-    fn_827DE948(puVar3,param_2,&stack_pair_60.first,param_4);
-    puVar3[6] = uVar1;
-    puVar3[5] = 0;
-    *puVar3 = &lbl_821CAC94;
-    if (iVar2 != 0) {
-      fn_822315A0(iVar2);
-    }
-  }
-  return puVar3;
+  zero = 0;
+  fn_82811438(info, &zero, 0x10);
+  o = (Obj *)lbl_83156AA0->vt->alloc(lbl_83156AA0, 0x1c, info, x);
+  if (b == -1)
+    b = fn_827D98C8(p);
+  return o ? Obj_make(o, p, a, b) : 0;
 }

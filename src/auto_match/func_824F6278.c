@@ -1,149 +1,155 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82549960();
-extern int fn_825603C8();
-extern int fn_82561778();
-extern void fn_8265C9E0();
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_831C3158[];
-extern float ltcg_pool_0_0f;
+typedef struct Camera_824F6278 {
+    char pad00[0x10];
+    __vector4 position; /* 0x10 */
+} Camera_824F6278;
 
-void fn_824F6278(unsigned int r3, unsigned int r4)
+typedef struct Entry_824F6278 {
+    int id;       /* 0x0 */
+    int target;   /* 0x4 */
+    int unk8;     /* 0x8 */
+    float weight; /* 0xC */
+} Entry_824F6278;
+
+typedef struct Track_824F6278 {
+    int words[10];
+} Track_824F6278;
+
+typedef struct Params_824F6278 {
+    char pad00[0xa4];
+    char viewA[4];        /* 0xA4 */
+    char viewB[4];        /* 0xA8 */
+    int source;           /* 0xAC */
+    int sourceB;          /* 0xB0 */
+    Track_824F6278 track; /* 0xB4 */
+} Params_824F6278;
+
+typedef struct Menu_824F6278 {
+    char pad000[0x70];
+    int flag070; /* 0x070 */
+    char pad074[0xc];
+    Camera_824F6278 camera;      /* 0x080 */
+    char pad0A0[0xb0];
+    int active; /* 0x150 */
+    char pad154[0xac];
+    void *viewA; /* 0x200 */
+    void *viewB; /* 0x204 */
+    float value208; /* 0x208 */
+    float value20C; /* 0x20C */
+    int flag210; /* 0x210 */
+    float value214; /* 0x214 */
+    float value218; /* 0x218 */
+    float value21C; /* 0x21C */
+    float value220; /* 0x220 */
+    float value224; /* 0x224 */
+    char pad228[0x88];
+    Entry_824F6278 entries[3];   /* 0x2B0 */
+    float value2E0; /* 0x2E0 */
+    int flag2E4; /* 0x2E4 */
+    float value2E8; /* 0x2E8 */
+    float value2EC; /* 0x2EC */
+    float value2F0; /* 0x2F0 */
+    float value2F4; /* 0x2F4 */
+    float value2F8; /* 0x2F8 */
+    float value2FC; /* 0x2FC */
+    int count300; /* 0x300 */
+    int count304; /* 0x304 */
+    int source308; /* 0x308 */
+    int source30C; /* 0x30C */
+    float scale310; /* 0x310 */
+    float value314; /* 0x314 */
+    float value318; /* 0x318 */
+    float value31C; /* 0x31C */
+    float value320; /* 0x320 */
+    float value324; /* 0x324 */
+    float value328; /* 0x328 */
+    float value32C; /* 0x32C */
+    float value330; /* 0x330 */
+    float value334; /* 0x334 */
+    float value338; /* 0x338 */
+    int flag33C; /* 0x33C */
+    float value340; /* 0x340 */
+    int flag344; /* 0x344 */
+    float value348; /* 0x348 */
+    char pad34C[0x4];
+    Track_824F6278 track;        /* 0x350 */
+} Menu_824F6278;
+
+extern int lbl_831C3150[2];
+extern int lbl_831C3158[2];
+
+extern void fn_82561778(Camera_824F6278 *camera, const char *name, int flags);
+extern void fn_825603C8(int index, Camera_824F6278 *camera, int flags);
+extern void *fn_8265C9E0(unsigned int size);
+extern void *fn_82549960(void *memory, void *source, int a, int b, int c, int d);
+
+int fn_824F6278(Menu_824F6278 *self, Params_824F6278 *params)
 {
-    __declspec(align(16)) unsigned char stack[144];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f12, f13;
-    __vector4 v0;
-    unsigned int ctr;
+    __vector4 position;
+    void *memory;
+    Camera_824F6278 *camera = &self->camera;
+    int i;
 
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = ((unsigned int)stack) + (92);
-    r11 = (unsigned int)&lbl_821954B0;
-    r29 = r3 + (128);
-    r30 = 0;
-    r31 = r3;
-    f0 = (double)(*(const float *)(((char *)(r11) + (2408))));
-    r28 = r4;
-    f13 = (double)(*(const float *)(((char *)(r11) + (2412))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (2416))));
-    r5 = 2;
-    *(float *)((stack + (80))) = (float)(f0);
-    r3 = r29;
-    *(float *)((stack + (84))) = (float)(f13);
-    *(float *)((stack + (88))) = (float)(f12);
-    *(unsigned int *)((r10)) = (unsigned int)(r30);
-    r3 = (unsigned int)fn_82561778(r3, r5);
-    r5 = 1;
-    r4 = r29;
-    r3 = 0;
-    r3 = (unsigned int)fn_825603C8(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = 16;
-    r27 = 1;
-    r3 = 512;
-    *(unsigned int *)(((char *)(r31) + (336))) = (unsigned int)(r27);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r29) + (16))) = v0;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_824F6324;
-    r8 = 0;
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = r28 + (164);
-    r3 = (unsigned int)fn_82549960(r3, r4, r5);
-    goto L_824F6328;
-L_824F6324:
-    r3 = r30;
-L_824F6328:
-    *(unsigned int *)(((char *)(r31) + (512))) = (unsigned int)(r3);
-    r3 = 512;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_824F6358;
-    r8 = 0;
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = r28 + (168);
-    r3 = (unsigned int)fn_82549960(r3, r4, r5);
-    goto L_824F635C;
-L_824F6358:
-    r3 = r30;
-L_824F635C:
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r31) + (516))) = (unsigned int)(r3);
-    r10 = 2;
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = (unsigned int)&lbl_821CA45C;
-    r11 = -1;
-    r9 = r31 + (692);
-    ctr = r10;
-    r10 = (unsigned int)&lbl_831C3158;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r31) + (536))) = (float)(f0);
-    r10 = (unsigned int)&lbl_831C3158;
-    *(float *)(((char *)(r31) + (532))) = (float)(f0);
-    *(float *)(((char *)(r31) + (524))) = (float)(f0);
-    *(float *)(((char *)(r31) + (520))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (688))) = (unsigned int)(r11);
-    f13 = (double)(*(const float *)(((char *)(r7) + (4))));
-    *(unsigned int *)(((char *)(r31) + (692))) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (540))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (528))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (544))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (112))) = (unsigned int)(r27);
-    *(float *)(((char *)(r31) + (548))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (740))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (732))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (828))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (736))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (836))) = (unsigned int)(r30);
-    *(float *)(((char *)(r31) + (764))) = (float)(f0);
-    r11 = r30;
-    *(float *)(((char *)(r31) + (760))) = (float)(f0);
-    *(float *)(((char *)(r31) + (788))) = (float)(f0);
-    *(float *)(((char *)(r31) + (744))) = (float)(f0);
-    *(float *)(((char *)(r31) + (748))) = (float)(f0);
-    *(float *)(((char *)(r31) + (756))) = (float)(f0);
-    *(float *)(((char *)(r31) + (792))) = (float)(f0);
-    *(float *)(((char *)(r31) + (796))) = (float)(f0);
-    *(float *)(((char *)(r31) + (800))) = (float)(f0);
-    *(float *)(((char *)(r31) + (804))) = (float)(f0);
-    *(float *)(((char *)(r31) + (808))) = (float)(f0);
-    *(float *)(((char *)(r31) + (812))) = (float)(f0);
-    *(float *)(((char *)(r31) + (816))) = (float)(f0);
-    *(float *)(((char *)(r31) + (820))) = (float)(f0);
-    *(float *)(((char *)(r31) + (824))) = (float)(f0);
-    *(float *)(((char *)(r31) + (832))) = (float)(f0);
-    *(float *)(((char *)(r31) + (752))) = (float)(f0);
-    *(float *)(((char *)(r31) + (784))) = (float)(f13);
-    *(float *)(((char *)(r31) + (840))) = (float)(f0);
-L_824F641C:
-    r8 = r10 + (-8);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    *(unsigned int *)(((char *)(r9) + (12))) = (unsigned int)(r8);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = r11 + (4);
-    *(unsigned int *)(((char *)(r9) + (16))) = (unsigned int)(r8);
-    r9 = (unsigned int)(((char *)(r9) + (16)));
-    if (--ctr != 0) goto L_824F641C;
-    *(unsigned int *)(((char *)(r31) + (772))) = (unsigned int)(r30);
-    r9 = 10;
-    *(unsigned int *)(((char *)(r31) + (768))) = (unsigned int)(r30);
-    r10 = r31 + (844);
-    r11 = r28 + (176);
-    ctr = r9;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (172))));
-    *(unsigned int *)(((char *)(r31) + (776))) = (unsigned int)(r8);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (176))));
-    *(unsigned int *)(((char *)(r31) + (780))) = (unsigned int)(r8);
-L_824F6460:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_824F6460;
-    r3 = 1;
-    return;
+    position.vector4_f32[0] = -15.74f;
+    position.vector4_f32[1] = 1.21f;
+    position.vector4_f32[2] = -7.37f;
+    *(int *)&position.vector4_f32[3] = 0;
+    fn_82561778(camera, "MainMenuCamera", 2);
+    fn_825603C8(0, camera, 1);
+    self->active = 1;
+    camera->position = position;
+    memory = fn_8265C9E0(0x200);
+    self->viewA = memory ? fn_82549960(memory, params->viewA, 0, 0, 0, 0) : 0;
+    memory = fn_8265C9E0(0x200);
+    self->viewB = memory ? fn_82549960(memory, params->viewB, 0, 0, 0, 0) : 0;
+    self->value218 = 0.0f;
+    self->value214 = 0.0f;
+    self->value20C = 0.0f;
+    self->value208 = 0.0f;
+    self->entries[0].id = -1;
+    self->entries[0].target = -1;
+    self->value21C = 0.0f;
+    self->flag210 = 0;
+    self->value220 = 0.0f;
+    self->flag070 = 1;
+    self->value224 = 0.0f;
+    self->flag2E4 = 0;
+    self->entries[2].weight = 0.0f;
+    self->flag33C = 0;
+    self->value2E0 = 0.0f;
+    self->flag344 = 0;
+    self->value2FC = 0.0f;
+    self->value2F8 = 0.0f;
+    self->value314 = 0.0f;
+    self->value2E8 = 0.0f;
+    self->value2EC = 0.0f;
+    self->value2F4 = 0.0f;
+    self->value318 = 0.0f;
+    self->value31C = 0.0f;
+    self->value320 = 0.0f;
+    self->value324 = 0.0f;
+    self->value328 = 0.0f;
+    self->value32C = 0.0f;
+    self->value330 = 0.0f;
+    self->value334 = 0.0f;
+    self->value338 = 0.0f;
+    self->value340 = 0.0f;
+    self->value2F0 = 0.0f;
+    self->scale310 = 1.0f;
+    self->value348 = 0.0f;
+    for (i = 0; i < 2; i++) {
+        self->entries[i + 1].id = lbl_831C3150[i];
+        self->entries[i + 1].target = lbl_831C3158[i];
+    }
+    self->count304 = 0;
+    self->count300 = 0;
+    self->source308 = params->source;
+    self->source30C = params->sourceB;
+    for (i = 0; i < 10; i++) {
+        self->track.words[i] = params->track.words[i];
+    }
+    return 1;
 }

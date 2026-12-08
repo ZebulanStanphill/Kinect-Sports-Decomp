@@ -1,93 +1,124 @@
-extern int fn_8265C940();
-extern int memcpy();
-extern int memset();
-extern unsigned int lbl_82005328;
-extern unsigned int lbl_8202EE2C;
-extern unsigned int lbl_8315AA38;
-extern unsigned int lbl_8315AAB8;
+#include <string.h>
 
+typedef struct Box_82924CD8 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+    unsigned int front;
+    unsigned int back;
+} Box_82924CD8;
 
-unsigned int *
-fn_82924CD8(unsigned int *param_1,unsigned int *param_2,__int64 param_3,unsigned int param_4)
+typedef struct Desc_82924CD8 {
+    char *data;               /* 0x00 */
+    unsigned int format;      /* 0x04 */
+    unsigned int rowPitch;    /* 0x08 */
+    unsigned int slicePitch;  /* 0x0c */
+    char pad10[0x18];
+    Box_82924CD8 box;         /* 0x28 */
+    int altTable;             /* 0x40 */
+    int needRow;              /* 0x44 */
+    unsigned int filter;      /* 0x48 */
+    unsigned int colorKey;    /* 0x4c */
+} Desc_82924CD8;
 
+typedef struct Codec_82924CD8 {
+    const void *vtable;       /* 0x00 */
+    unsigned int format;      /* 0x04 */
+    unsigned int kind;        /* 0x08 */
+    int offsetData;           /* 0x0c */
+    unsigned int filter;      /* 0x10 */
+    unsigned int unk14;       /* 0x14 */
+    int colorKey;             /* 0x18 */
+    unsigned int unk1C;       /* 0x1c */
+    char *data;               /* 0x20 */
+    float keyColor[4];        /* 0x24 */
+    const unsigned int *table; /* 0x34 */
+    void *unk38;              /* 0x38 */
+    Box_82924CD8 box;         /* 0x3c */
+    unsigned int unk54;       /* 0x54 */
+    void *unk58;              /* 0x58 */
+    void *row;                /* 0x5c */
+    unsigned int rowPitch;    /* 0x60 */
+    unsigned int slicePitch;  /* 0x64 */
+    unsigned int width;       /* 0x68 */
+    unsigned int height;      /* 0x6c */
+    unsigned int depth;       /* 0x70 */
+    unsigned int rowBytes;    /* 0x74 */
+    unsigned int pixelBytes;  /* 0x78 */
+} Codec_82924CD8;
+
+extern const char lbl_8202EE2C[];
+extern const unsigned int lbl_8315AA38[2][32];
+extern const float lbl_82005328;
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+
+static void SetColor(float *color, unsigned int argb)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  float fVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  unsigned char *puVar8;
-  int *piVar9;
-  
-  *param_1 = &lbl_8202EE2C;
-  piVar9 = param_1 + 0xf;
-  param_1[8] = *param_2;
-  param_1[1] = param_2[1] & 0xfffffeff;
-  param_1[0x18] = param_2[2];
-  param_1[0x19] = param_2[3];
-  memcpy(piVar9,param_2 + 10,0x18);
-  if (param_2[0x10] == 0) {
-    puVar8 = &lbl_8315AA38;
-  }
-  else {
-    puVar8 = &lbl_8315AAB8;
-  }
-  param_1[0xd] = puVar8;
-  param_1[2] = param_4;
-  param_1[0x1e] = (unsigned int)param_3 >> 3;
-  param_1[0x16] = 0;
-  param_1[3] = (unsigned int)(param_3 != 0);
-  param_1[0x15] = 0;
-  iVar1 = param_2[0x13];
-  param_1[6] = iVar1;
-  param_1[0xe] = 0;
-  param_1[7] = 0;
-  param_1[4] = param_2[0x12];
-  param_1[5] = 0;
-  fVar5 = lbl_82005328;
-  if (iVar1 != 0) {
-    uVar2 = param_2[0x13];
-    param_1[10] = (float)(uVar2 >> 8 & 0xff) * lbl_82005328;
-    param_1[0xb] = (float)(uVar2 & 0xff) * fVar5;
-    param_1[9] = (float)(uVar2 >> 0x10 & 0xff) * fVar5;
-    param_1[0xc] = (float)(uVar2 >> 0x18) * fVar5;
-  }
-  if ((param_1[2] == 2) && ((param_1[1] & 0xfffffe3f) != 0x2a200a05)) {
-    param_1[4] = 0;
-  }
-  if (param_1[2] == 3) {
-    param_1[4] = 0;
-  }
-  iVar1 = *piVar9;
-  iVar7 = param_1[0x11] - iVar1;
-  iVar3 = param_1[0x10];
-  iVar4 = param_1[0x13];
-  param_1[0x1a] = iVar7;
-  param_1[0x1d] = param_1[0x1e] * iVar7;
-  param_1[0x1b] = param_1[0x12] - iVar3;
-  param_1[0x1c] = param_1[0x14] - iVar4;
-  if (param_1[3] != 0) {
-    param_1[0x11] = param_1[0x1a];
-    *piVar9 = 0;
-    param_1[0x10] = 0;
-    param_1[0x12] = param_1[0x1b];
-    param_1[0x13] = 0;
-    param_1[0x14] = param_1[0x1c];
-    param_1[8] = iVar4 * param_1[0x19] + iVar3 * param_1[0x18] + param_1[0x1e] * iVar1 + param_1[8];
-  }
-  if (param_2[0x11] == 0) {
-    param_1[0x17] = 0;
-  }
-  else {
-    uVar6 = fn_8265C940(((unsigned __int64)(unsigned int)param_1[0x1a] + 2 & 0xfffffff) << 4,0x24810000);
-    param_1[0x17] = (int)uVar6;
-    if ((uVar6 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
-      memset(uVar6,0,((unsigned __int64)(unsigned int)param_1[0x1a] + 2 & 0xfffffff) << 4);
-    }
-  }
-  return param_1;
+    const float scale = lbl_82005328;
+    unsigned int red = (argb >> 16) & 0xff;
+    unsigned int green = (argb >> 8) & 0xff;
+    unsigned int blue = argb & 0xff;
+    unsigned int alpha = argb >> 24;
+
+    color[1] = (float)green * scale;
+    color[2] = (float)blue * scale;
+    color[0] = (float)red * scale;
+    color[3] = (float)alpha * scale;
 }
 
+Codec_82924CD8 *fn_82924CD8(Codec_82924CD8 *self, const Desc_82924CD8 *desc, unsigned int bits,
+                            unsigned int kind)
+{
+
+    self->vtable = lbl_8202EE2C;
+    self->data = desc->data;
+    self->format = desc->format & ~0x100;
+    self->rowPitch = desc->rowPitch;
+    self->slicePitch = desc->slicePitch;
+    memcpy(&self->box, &desc->box, sizeof(Box_82924CD8));
+    self->table = desc->altTable ? lbl_8315AA38[1] : lbl_8315AA38[0];
+    self->kind = kind;
+    self->pixelBytes = bits >> 3;
+    self->unk58 = 0;
+    self->offsetData = bits != 0;
+    self->unk54 = 0;
+    self->colorKey = desc->colorKey;
+    self->unk38 = 0;
+    self->unk1C = 0;
+    self->filter = desc->filter;
+    self->unk14 = 0;
+    if (self->colorKey != 0) {
+        SetColor(self->keyColor, desc->colorKey);
+    }
+    if (self->kind == 2 && (self->format & ~0x1c0) != 0x2a200a05) {
+        self->filter = 0;
+    }
+    if (self->kind == 3) {
+        self->filter = 0;
+    }
+    self->width = self->box.right - self->box.left;
+    self->rowBytes = self->pixelBytes * self->width;
+    self->height = self->box.bottom - self->box.top;
+    self->depth = self->box.back - self->box.front;
+    if (self->offsetData) {
+        self->data += self->box.front * self->slicePitch + self->box.top * self->rowPitch
+                      + self->pixelBytes * self->box.left;
+        self->box.right = self->width;
+        self->box.left = 0;
+        self->box.top = 0;
+        self->box.bottom = self->height;
+        self->box.front = 0;
+        self->box.back = self->depth;
+    }
+    if (desc->needRow) {
+        self->row = fn_8265C940((self->width + 2) * 16, 0x24810000);
+        if (self->row != 0) {
+            memset(self->row, 0, (self->width + 2) * 16);
+        }
+    } else {
+        self->row = 0;
+    }
+    return self;
+}

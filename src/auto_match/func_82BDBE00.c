@@ -1,99 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <stdlib.h>
+#pragma intrinsic(abs)
 
-extern int fn_82A1EFC0();
-extern int memcpy();
-extern int trapWord();
+typedef struct Buffer_82BDBE00 {
+    unsigned int reserved0;
+    unsigned int reserved4;
+    short *samples;       /* 0x8 */
+    unsigned int size;    /* 0xC */
+    unsigned int format;  /* 0x10 */
+} Buffer_82BDBE00;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Callbacks_82BDBE00 {
+    char pad0[0x20];
+    int disableDetection;                                                    /* 0x20 */
+    int reserved24;                                                          /* 0x24 */
+    void (*process)(void *context, short *samples, unsigned int size, int *voice); /* 0x28 */
+} Callbacks_82BDBE00;
 
-void fn_82BDBE00(int *param_1,int param_2,int param_3)
+typedef struct Owner_82BDBE00 {
+    void *context;        /* 0x0 */
+    char pad4[0xD0 - 0x4];
+    unsigned int flags;   /* 0xD0 */
+} Owner_82BDBE00;
 
+typedef struct Detector_82BDBE00 {
+    Callbacks_82BDBE00 *callbacks;   /* 0x0 */
+    Owner_82BDBE00 *owner;           /* 0x4 */
+    char pad8[0x18 - 0x8];
+    unsigned char header[0x36];      /* 0x18 */
+    char pad4E[0x8C - 0x4E];
+    unsigned char sequence;          /* 0x8C */
+    int voice;                       /* 0x90 */
+    unsigned int threshold;          /* 0x94 */
+    int hangover;                    /* 0x98 */
+    unsigned int elapsed;            /* 0x9C */
+} Detector_82BDBE00;
+
+extern unsigned char lbl_820E8748[];
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void XMemSet(void *dst, int value, unsigned int size);
+
+int fn_82BDBE00(Detector_82BDBE00 *self, Buffer_82BDBE00 *buffer, int silent)
 {
-  int iVar1;
-  int iVar2;
-  ulonglong uVar3;
-  ulonglong uVar4;
-  short *psVar5;
-  ulonglong uVar6;
-  ulonglong uVar7;
-  uint *puVar8;
-  ulonglong uVar9;
-  
-  iVar1 = *(int *)(param_2 + 8);
-  iVar2 = param_1[0x24];
-  puVar8 = (uint *)(param_1 + 0x24);
-  uVar6 = (ulonglong)(uint)param_1[0x25];
-  uVar7 = 0;
-  uVar3 = (ulonglong)(*(uint *)(param_2 + 0xc) >> 1);
-  if (*(int *)(*param_1 + 0x28) != 0) {
-    if ((*(uint *)(param_1[1] + 0xd0) & 1) != 0) {
-      fn_82A1EFC0(iVar1,0,*(uint *)(param_2 + 0xc));
+    short *samples = buffer->samples;
+    int wasVoice = self->voice;
+    unsigned int threshold = self->threshold;
+    unsigned int count = buffer->size >> 1;
+    unsigned int sum = 0;
+    unsigned int i;
+
+    if (self->callbacks->process != 0) {
+        if (self->owner->flags & 1) {
+            XMemSet(samples, 0, buffer->size);
+        }
+        self->callbacks->process(self->owner->context, buffer->samples, buffer->size, &self->voice);
+        silent = 0;
     }
-    (**(code **)(*param_1 + 0x28))
-              (*(undefined4 *)param_1[1],*(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0xc)
-               ,puVar8);
-    param_3 = 0;
-  }
-  if (*(int *)(*param_1 + 0x20) == 0) {
-    if (((*(uint *)(param_2 + 0x10) & 0xf0000000) == 0x40000000) &&
-       (8 < (*(uint *)(param_2 + 0x10) & 0xff))) {
-      uVar6 = uVar6 + 200;
+    if (self->callbacks->disableDetection == 0) {
+        if ((buffer->format & 0xF0000000) == 0x40000000 && (buffer->format & 0xFF) >= 9) {
+            threshold += 200;
+        }
+        if (silent == 1 || (self->owner->flags & 1)) {
+            self->voice = 0;
+        } else {
+            for (i = 0; i < count; i++) {
+                sum += abs(samples[i]);
+            }
+            self->voice = sum / count > threshold;
+        }
+        if (self->voice == 1) {
+            self->hangover = 500;
+            self->threshold = 300;
+        } else if (self->hangover > 0) {
+            self->voice = 1;
+            self->hangover -= count * 1000 / 16000;
+        } else {
+            self->threshold = 600;
+        }
     }
-    if ((param_3 == 1) || ((*(uint *)(param_1[1] + 0xd0) & 1) != 0)) {
-      *puVar8 = 0;
+    if ((self->voice == 1 && wasVoice == 0) || self->elapsed > 30000) {
+        self->elapsed = 0;
+        self->sequence++;
+        memcpy(self->header, lbl_820E8748, 0x36);
     }
-    else {
-      if (uVar3 != 0) {
-        psVar5 = (short *)(iVar1 + -2);
-        uVar9 = uVar3;
-        do {
-          psVar5 = psVar5 + 1;
-          uVar4 = (ulonglong)((int)*psVar5 >> 0x1f);
-          uVar7 = (((longlong)*psVar5 ^ uVar4) - uVar4) + uVar7;
-          uVar9 = uVar9 - 1;
-        } while (uVar9 != 0);
-      }
-      trapWord(6,uVar3,0);
-      *puVar8 = -(uint)(uVar6 < (uVar7 & 0xffffffff) / uVar3) & 1;
+    if (self->voice == 1) {
+        self->elapsed += count * 1000 / 16000;
     }
-    if (*puVar8 == 1) {
-      param_1[0x26] = 500;
-      param_1[0x25] = 300;
-    }
-    else if (param_1[0x26] < 1) {
-      param_1[0x25] = 600;
-    }
-    else {
-      *puVar8 = 1;
-      param_1[0x26] = param_1[0x26] - (int)((uVar3 * 1000 & 0xffffffff) / 16000);
-    }
-  }
-  if (((*puVar8 == 1) && (iVar2 == 0)) || (30000 < (uint)param_1[0x27])) {
-    param_1[0x27] = 0;
-    *(char *)(param_1 + 0x23) = *(char *)(param_1 + 0x23) + '\x01';
-    memcpy(param_1 + 6,0xffffffff820e8748,0x36);
-  }
-  if (*puVar8 == 1) {
-    param_1[0x27] = (int)((uVar3 * 1000 & 0xffffffff) / 16000) + param_1[0x27];
-  }
-  return;
+    return self->voice;
 }

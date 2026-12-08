@@ -1,52 +1,37 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern int fn_82491380();
+extern float lbl_821CA45C[];
+extern float ltcg_pool_0_0f;
 
-extern void fn_82491380();
-
-undefined4 * fn_82491018(undefined4 *param_1)
-
+int *fn_82491018(int *p)
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x15] = 0x3f800000;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 600;
-  param_1[0x14] = 0;
-  param_1[0x16] = 2;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  fn_82491380(param_1 + 1,0x259);
-  return param_1;
+    float *pf0 = (float *)(p + 0xd);
+    float zero;
+    float pad;
+    p[3] = 0;
+    p[5] = 0;
+    p[2] = 0;
+    zero = ltcg_pool_0_0f;
+    p[1] = 0;
+    p[0] = 0;
+    pad = lbl_821CA45C[1];
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    *pf0 = zero;
+    ((float *)p)[0xe] = zero;
+    p[0xf] = 0;
+    ((float *)p)[0x15] = pad;
+    p[0x10] = 0;
+    p[0x11] = 0;
+    p[0x12] = 0;
+    p[0x13] = 600;
+    p[0x14] = 0;
+    p[0x16] = 2;
+    p[0x17] = 0;
+    p[0x18] = 0;
+    p[0x19] = 0;
+    fn_82491380(p + 1, 0x259);
+    return p;
 }

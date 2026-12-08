@@ -1,124 +1,128 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Shape_8261B9E8 Shape_8261B9E8;
 
-extern int fn_82D41968();
+typedef struct ShapeVtbl_8261B9E8 {
+    void *slots[4];
+    void *(*getContainer)(Shape_8261B9E8 *self); /* 0x10 */
+} ShapeVtbl_8261B9E8;
 
-void fn_8261B9E8(int param_1,int param_2)
+struct Shape_8261B9E8 {
+    ShapeVtbl_8261B9E8 *vtable; /* 0x00 */
+    int pad04[2];
+    int type; /* 0x0c */
+};
 
+typedef struct CdBody_8261B9E8 {
+    Shape_8261B9E8 *shape;          /* 0x00 */
+    unsigned int shapeKey;          /* 0x04 */
+    void *motion;                   /* 0x08 */
+    struct CdBody_8261B9E8 *parent; /* 0x0c */
+    signed char ownerOffset;        /* 0x10 */
+    char pad11[7];
+    unsigned char type; /* 0x18 */
+} CdBody_8261B9E8;
+
+typedef struct Entity_8261B9E8 {
+    void *vtable; /* 0x00 */
+    int pad04[2];
+    void *userData; /* 0x0c */
+} Entity_8261B9E8;
+
+typedef struct Material_8261B9E8 {
+    int pad00[2];
+    unsigned int flags; /* 0x08 */
+} Material_8261B9E8;
+
+typedef struct RayHit_8261B9E8 {
+    char pad00[0x1c];
+    float fraction; /* 0x1c */
+    int pad20;
+    CdBody_8261B9E8 *body; /* 0x24 */
+} RayHit_8261B9E8;
+
+typedef struct RayCollector_8261B9E8 {
+    void *vtable;         /* 0x00 */
+    float earlyOut;       /* 0x04 */
+    void **ignoredBegin;  /* 0x08 */
+    void **ignoredEnd;    /* 0x0c */
+    unsigned int mask;    /* 0x10 */
+    unsigned int exclude; /* 0x14 */
+    int stopAtFirst;      /* 0x18 */
+    unsigned char hasHit; /* 0x1c */
+    float hitFraction;    /* 0x20 */
+} RayCollector_8261B9E8;
+
+extern Material_8261B9E8 *fn_82D41968(void *mesh, unsigned int key);
+
+static __forceinline Entity_8261B9E8 *GetEntity(CdBody_8261B9E8 *body)
 {
-  undefined4 uVar1;
-  int *piVar2;
-  int *piVar3;
-  uint uVar4;
-  uint uVar5;
-  int iVar6;
-  void *pvVar7;
-  int iVar8;
-  int *piVar9;
-  int iVar10;
-  int *piVar11;
-  
-  if (*(float *)(param_1 + 4) <= *(float *)(param_2 + 0x1c)) {
-    return;
-  }
-  piVar2 = *(int **)(param_2 + 0x24);
-  piVar11 = (int *)piVar2[3];
-  piVar9 = piVar2;
-  while (piVar3 = piVar11, piVar3 != (int *)0x0) {
-    piVar9 = piVar3;
-    piVar11 = (int *)piVar3[3];
-  }
-  if (*(char *)(piVar9 + 6) == '\x01') {
-    iVar6 = (int)*(char *)(piVar9 + 4) + (int)piVar9;
-  }
-  else {
-    iVar6 = 0;
-  }
-  if (iVar6 == 0) {
-    return;
-  }
-  piVar11 = (int *)piVar2[3];
-  piVar9 = piVar2;
-  while (piVar3 = piVar11, piVar3 != (int *)0x0) {
-    piVar9 = piVar3;
-    piVar11 = (int *)piVar3[3];
-  }
-  if (*(char *)(piVar9 + 6) == '\x01') {
-    iVar10 = (int)*(char *)(piVar9 + 4) + (int)piVar9;
-  }
-  else {
-    iVar10 = 0;
-  }
-  iVar8 = 0;
-  if (iVar10 != 0) {
-    iVar8 = *(int *)(iVar10 + 0xc);
-  }
-  for (piVar11 = *(int **)(param_1 + 8); piVar11 < *(int **)(param_1 + 0xc); piVar11 = piVar11 + 1)
-  {
-    if (iVar8 == *piVar11) {
-      return;
+    while (body->parent != 0) {
+        body = body->parent;
     }
-    if (iVar6 == *piVar11) {
-      return;
+    if (body->type == 1) {
+        return (Entity_8261B9E8 *)((char *)body + body->ownerOffset);
     }
-  }
-  if (*(int *)(*piVar2 + 0xc) == 3) {
-    iVar6 = (*(int **)piVar2[3])[3];
-    if (iVar6 == 10) {
-      iVar6 = (**(code **)(**(int **)piVar2[3] + 0x10))();
-      pvVar7 = (void *)(iVar6 + -0x10);
-      if (iVar6 == 0) {
-        pvVar7 = (void *)0x0;
-      }
-      iVar6 = *(int *)(param_2 + 0x24);
-    }
-    else {
-      if (iVar6 != 0xe) goto LAB_8261bb6c;
-      iVar6 = *(int *)(param_2 + 0x24);
-      pvVar7 = (void *)**(undefined4 **)(iVar6 + 0xc);
-    }
-    iVar6 = fn_82D41968(pvVar7,*(uint *)(iVar6 + 4));
-    if (iVar6 != 0) {
-      uVar4 = *(uint *)(iVar6 + 8);
-      if ((*(uint *)(param_1 + 0x10) & uVar4) == 0) {
+    return 0;
+}
+
+void fn_8261B9E8(RayCollector_8261B9E8 *self, RayHit_8261B9E8 *hit)
+{
+    Entity_8261B9E8 *entity;
+    Entity_8261B9E8 *owner;
+    void *userData;
+    void **ignored;
+
+    if (hit->fraction >= self->earlyOut) {
         return;
-      }
-      uVar5 = *(uint *)(param_1 + 0x14);
-      if (((uVar5 & 0xfef1bfff) != 0) && ((uVar4 & uVar5) != 0)) {
-        return;
-      }
-      if (((uVar4 & 0x10e4000) != 0) && ((uVar4 & ~uVar5 & 0x10e4000) == 0)) {
-        return;
-      }
     }
-  }
-LAB_8261bb6c:
-  *(undefined1 *)(param_1 + 0x1c) = 1;
-  *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)(param_2 + 0x1c);
-  if (*(int *)(param_1 + 0x18) == 0) {
-    uVar1 = *(undefined4 *)(param_2 + 0x1c);
-  }
-  else {
-    uVar1 = 0;
-  }
-  *(undefined4 *)(param_1 + 4) = uVar1;
-  return;
+    entity = GetEntity(hit->body);
+    if (entity == 0) {
+        return;
+    }
+    owner = GetEntity(hit->body);
+    userData = 0;
+    if (owner != 0) {
+        userData = owner->userData;
+    }
+    for (ignored = self->ignoredBegin; ignored < self->ignoredEnd; ignored++) {
+        if (userData == *ignored) {
+            return;
+        }
+        if (entity == *ignored) {
+            return;
+        }
+    }
+    if (hit->body->shape->type == 3) {
+        Shape_8261B9E8 *child = hit->body->parent->shape;
+        void *mesh;
+        Material_8261B9E8 *material;
+        switch (child->type) {
+        case 10: {
+            void *container = child->vtable->getContainer(child);
+            mesh = container != 0 ? (char *)container - 0x10 : 0;
+            break;
+        }
+        case 14:
+            mesh = hit->body->parent->shape;
+            break;
+        default:
+            goto accept;
+        }
+        material = fn_82D41968(mesh, hit->body->shapeKey);
+        if (material != 0) {
+            unsigned int flags = material->flags;
+            if ((self->mask & flags) == 0) {
+                return;
+            }
+            if ((self->exclude & ~0x010E4000) != 0 && (self->exclude & flags) != 0) {
+                return;
+            }
+            if ((flags & 0x010E4000) != 0 && (flags & ~self->exclude & 0x010E4000) == 0) {
+                return;
+            }
+        }
+    }
+accept:
+    self->hasHit = 1;
+    self->hitFraction = hit->fraction;
+    self->earlyOut = self->stopAtFirst != 0 ? 0.0f : hit->fraction;
 }

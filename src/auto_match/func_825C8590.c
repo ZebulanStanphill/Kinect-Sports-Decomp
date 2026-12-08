@@ -1,66 +1,74 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Texture_825C8590 {
+    char pad0[0x20];
+    unsigned int base;    /* 0x20 */
+    char pad24[0xc];
+    unsigned int mipBase; /* 0x30 */
+} Texture_825C8590;
 
-extern void fn_8262FBD8();
-extern int fn_8263BDD8();
-extern int fn_8263C7F0();
+typedef struct Trail_825C8590 {
+    int count;              /* 0x00 */
+    int owner;              /* 0x04 */
+    int target;             /* 0x08 */
+    unsigned int dirty : 1; /* 0x0c */
+    unsigned int padc : 31;
+    char pad10[4];
+    float time;             /* 0x14 */
+    char pad18[4];
+    unsigned int visible : 1; /* 0x1c */
+    unsigned int pad1c : 31;
+    char pad20[4];
+    float fade;             /* 0x24 */
+    char pad28[4];
+    int head;               /* 0x2c */
+    float offsetX;          /* 0x30 */
+    float offsetY;          /* 0x34 */
+    float length;           /* 0x38 */
+    float width;            /* 0x3c */
+    float speed;            /* 0x40 */
+    float alpha;            /* 0x44 */
+    float scale;            /* 0x48 */
+    int a;                  /* 0x4c */
+    int b;                  /* 0x50 */
+    int c;                  /* 0x54 */
+    char pad58[0x2c];
+    Texture_825C8590 *texture; /* 0x84 */
+} Trail_825C8590;
+
 extern float lbl_831E4D44;
+extern Texture_825C8590 *fn_8263C7F0(int width, int height, int levels, int depth, int usage, unsigned int format,
+                                     int pool, int flags);
+extern void fn_8263BDD8(Texture_825C8590 *texture, int level, int face, int box, unsigned int **data,
+                        int *rowPitch, int *slicePitch, int *flags);
+extern void fn_8262FBD8(Texture_825C8590 *texture, unsigned int base, unsigned int mipBase);
 
-undefined4 *
-fn_825C8590(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-           undefined4 param_5,undefined4 param_6)
-
+Trail_825C8590 *fn_825C8590(Trail_825C8590 *self, int a, int b, int c, int owner, int target)
 {
-  void *pvVar1;
-  undefined4 uVar2;
-  undefined4 *puStack_30;
-  undefined1 auStack_2c [4];
-  undefined1 auStack_28 [4];
-  undefined1 auStack_24 [12];
-  
-  param_1[2] = param_6;
-  param_1[0x13] = param_2;
-  param_1[0x14] = param_3;
-  uVar2 = lbl_831E4D44;
-  param_1[1] = param_5;
-  param_1[0x15] = param_4;
-  param_1[3] = param_1[3] & 0x7fffffff;
-  param_1[5] = 0;
-  param_1[7] = param_1[7] & 0x7fffffff;
-  param_1[9] = 0;
-  param_1[0x11] = 0;
-  *param_1 = 0;
-  param_1[0xe] = 0x41a00000;
-  param_1[0xb] = 0;
-  param_1[0x10] = 0x41700000;
-  param_1[0xf] = uVar2;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0x12] = 0x40000000;
-  uVar2 = fn_8263C7F0(1,1,1,1,0,0x18280186,0,3);
-  param_1[0x21] = uVar2;
-  fn_8263BDD8(uVar2,0,0,0,&puStack_30,auStack_24,auStack_28,auStack_2c);
-  *puStack_30 = 0xff0064ff;
-  pvVar1 = (void *)param_1[0x21];
-  fn_8262FBD8(pvVar1,*(uint *)((int)pvVar1 + 0x20) & 0xfffff000,
-              *(uint *)((int)pvVar1 + 0x30) & 0xfffff000);
-  return param_1;
+    unsigned int *data;
+    int rowPitch;
+    int slicePitch;
+    int flags;
+
+    self->target = target;
+    self->a = a;
+    self->b = b;
+    self->owner = owner;
+    self->c = c;
+    self->dirty = 0;
+    self->length = 20.0f;
+    self->time = 0.0f;
+    self->fade = 0.0f;
+    self->scale = 2.0f;
+    self->visible = 0;
+    self->count = 0;
+    self->head = 0;
+    self->speed = 15.0f;
+    self->width = lbl_831E4D44;
+    self->offsetX = 0.0f;
+    self->offsetY = 0.0f;
+    self->alpha = 0.0f;
+    self->texture = fn_8263C7F0(1, 1, 1, 1, 0, 0x18280186, 0, 3);
+    fn_8263BDD8(self->texture, 0, 0, 0, &data, &flags, &slicePitch, &rowPitch);
+    *data = 0xff0064ff;
+    fn_8262FBD8(self->texture, self->texture->base & ~0xfff, self->texture->mipBase & ~0xfff);
+    return self;
 }

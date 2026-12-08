@@ -1,109 +1,115 @@
-#include "xdk/vectorintrinsics.h"
+extern double fn_82F65E20(double x); /* log */
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_8267A0E0(unsigned int width, unsigned int height, unsigned int levels, int flags, int format,
+                        void *out);
+extern int fn_8263C538(void *surface);
 
-extern int fn_8263C538();
-extern void fn_8265C9E0();
-extern int fn_8267A0E0();
-extern int fn_82F65E20();
+typedef struct Viewport_8266F818 {
+    unsigned int bufferWidth;
+    unsigned int bufferHeight;
+    int left;
+    int top;
+    unsigned int width;
+    unsigned int height;
+    int scissorLeft;
+    int scissorTop;
+    int scissorWidth;
+    int scissorHeight;
+    float scale;
+    float aspectRatio;
+    int flags;
+} Viewport_8266F818;
 
-double fn_8266F818(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+typedef struct Texture_8266F818 Texture_8266F818;
+
+struct Texture_8266F818 {
+    struct {
+        void *pad[6];
+        float (*getWidth)(Texture_8266F818 *);
+        float (*getHeight)(Texture_8266F818 *);
+    } *vt;
+};
+
+typedef struct Renderer_8266F818 Renderer_8266F818;
+
+struct Renderer_8266F818 {
+    struct {
+        void *pad[25];
+        void (*setViewport)(Renderer_8266F818 *, const Viewport_8266F818 *);
+    } *vt;
+};
+
+typedef struct Surface_8266F818 {
+    void *surface;
+    void *texture;
+    void *memory;
+} Surface_8266F818;
+
+typedef struct Target_8266F818 {
+    char pad0[0xC];
+    Texture_8266F818 *texture;
+    Renderer_8266F818 *renderer;
+    char pad14[0xB8 - 0x14];
+    Surface_8266F818 *surface;
+    int offsetX;
+    int offsetY;
+    unsigned int width;
+    unsigned int height;
+    float scale;
+    float rotation;
+    int pad0xD4;
+    int handle;
+} Target_8266F818;
+
+/* Creates the render surface matching the texture size, with the given mip count (or one derived from it). */
+void fn_8266F818(Target_8266F818 *self, int levels, int format)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int width = (unsigned int)self->texture->vt->getWidth(self->texture);
+    unsigned int height = (unsigned int)self->texture->vt->getHeight(self->texture);
+    unsigned int mipLevels;
+    Surface_8266F818 *surface;
+    Viewport_8266F818 viewport;
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r31 = r4;
-    r26 = r5;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    *(double *)((stack + (80))) = (double)(f0);
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    *(double *)((stack + (80))) = (double)(f0);
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r29) == (0))) goto L_8266F9B8;
-    if (((r28) == (0))) goto L_8266F9B8;
-    if (((int)(r31) <= (int)(0))) goto L_8266F894;
-    r27 = r31;
-    goto L_8266F8F0;
-L_8266F894:
-    r11 = r29;
-    if (((r29) < (r28))) goto L_8266F8A4;
-    r11 = r28;
-L_8266F8A4:
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f1 = ((double)(float)(f0));
-    r3 = (unsigned int)fn_82F65E20(r3);
-    f31 = ((double)(float)(f1));
-    r3 = (unsigned int)fn_82F65E20(r3);
-    f0 = ((double)(float)(f1));
-    f0 = (double)(float)(f31 / f0);
-    *(double *)((stack + (80))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r27 = r11 + (-4);
-    if (((r11) > (4))) goto L_8266F8F0;
-    r27 = 1;
-L_8266F8F0:
-    r3 = 12;
-    fn_8265C9E0(r3);
-    r8 = r3;
-    r31 = 0;
-    if (((r8) == (0))) goto L_8266F914;
-    *(unsigned int *)((r8)) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r31);
-    goto L_8266F918;
-L_8266F914:
-    r8 = r31;
-L_8266F918:
-    *(unsigned int *)(((char *)(r30) + (184))) = (unsigned int)(r8);
-    r7 = r26;
-    r6 = 0;
-    r5 = r27;
-    r4 = r28;
-    r3 = r29;
-    r3 = (unsigned int)fn_8267A0E0(r3, r4, r5, r6, r7, r8);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (184))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_8263C538(r3);
-    *(unsigned int *)(((char *)(r30) + (216))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r28);
-    r4 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r28);
-    *(float *)((stack + (140))) = (float)(f0);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r31);
-    *(float *)((stack + (136))) = (float)(f0);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r31);
-    *(float *)(((char *)(r30) + (204))) = (float)(f0);
-    *(unsigned int *)(((char *)(r30) + (196))) = (unsigned int)(r29);
-    *(float *)(((char *)(r30) + (208))) = (float)(f13);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (200))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (188))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (192))) = (unsigned int)(r31);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (100))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_8266F9B8:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return f1;
+    if (width == 0 || height == 0) {
+        return;
+    }
+    if (levels > 0) {
+        mipLevels = levels;
+    } else {
+        unsigned int size = width < height ? width : height;
+        unsigned int log2Size = (unsigned int)((float)fn_82F65E20((float)size) / (float)fn_82F65E20(2.0));
+
+        mipLevels = log2Size > 4 ? log2Size - 4 : 1;
+    }
+    surface = (Surface_8266F818 *)fn_8265C9E0(sizeof(Surface_8266F818));
+    if (surface != 0) {
+        surface->surface = 0;
+        surface->texture = 0;
+        surface->memory = 0;
+    } else {
+        surface = 0;
+    }
+    self->surface = surface;
+    fn_8267A0E0(width, height, mipLevels, 0, format, surface);
+    self->handle = fn_8263C538(self->surface->surface);
+    viewport.bufferWidth = width;
+    viewport.bufferHeight = height;
+    viewport.width = width;
+    viewport.left = 0;
+    viewport.top = 0;
+    viewport.height = height;
+    viewport.aspectRatio = 1.0f;
+    viewport.flags = 0;
+    viewport.scale = 1.0f;
+    viewport.scissorHeight = 0;
+    self->scale = 1.0f;
+    self->width = width;
+    self->rotation = 0.0f;
+    viewport.scissorWidth = 0;
+    self->height = height;
+    viewport.scissorTop = 0;
+    viewport.scissorLeft = 0;
+    self->offsetX = 0;
+    self->offsetY = 0;
+    self->renderer->vt->setViewport(self->renderer, &viewport);
 }

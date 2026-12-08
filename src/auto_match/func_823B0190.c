@@ -1,68 +1,53 @@
-#include "xdk/vectorintrinsics.h"
+// Tests whether the object's position lies inside its bounds on x and z, the bounds widened
+// by two tuning margins: min <= position < max.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float lbl_831C9CE0;
-extern float ltcg_pool_0_0f;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
 
-void fn_823B0190(unsigned int r3)
+typedef struct Float3_823B0190 {
+    float x, y, z;
+} Float3_823B0190;
+
+typedef struct Object_823B0190 {
+    char pad00[0x10];
+    Float3_823B0190 position;  // 0x10
+    char pad1c[0x24];
+    Float3_823B0190 boundsMin; // 0x40
+    int pad4c;
+    Float3_823B0190 boundsMax; // 0x50
+} Object_823B0190;
+
+extern float lbl_831C9CE0[];             // game tuning values
+
+// Unmatched (58%). The original computes min.x, max.x, min.z, max.z in that order and loads
+// min.x first. The helper's parameter order (z before x) is only a probe that makes x the
+// first evaluated argument; with the natural (x, y, z, w) order the score is 40%.
+
+static __forceinline __vector4 VectorSet(float z, float y, float x, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
 
-    r11 = (unsigned int)&lbl_831C9CE0;
-    f13 = (double)(*(const float *)(((char *)(r3) + (64))));
-    r10 = ((unsigned int)stack) + (-48);
-    f12 = (double)(*(const float *)(((char *)(r3) + (80))));
-    r11 = (unsigned int)&lbl_831C9CE0;
-    f11 = (double)(*(const float *)(((char *)(r3) + (72))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = (double)(*(const float *)(((char *)(r3) + (88))));
-    r8 = ((unsigned int)stack) + (-48);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = ((unsigned int)stack) + (-44);
-    f0 = (double)(*(const float *)(((char *)(r11) + (1024))));
-    r6 = 68;
-    f13 = (double)(float)(f13 - f0);
-    *(float *)((stack + (-48))) = (float)(f13);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    f13 = (double)(float)(f12 + f0);
-    r10 = ((unsigned int)stack) + (-40);
-    f0 = (double)(*(const float *)(((char *)(r11) + (1028))));
-    f12 = (double)(float)(f11 - f0);
-    *(float *)((stack + (-40))) = (float)(f13);
-    f0 = (double)(float)(f10 + f0);
-    *(float *)((stack + (-44))) = (float)(f0);
-    *(float *)((stack + (-48))) = (float)(f12);
-    r11 = 84;
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    r9 = ((unsigned int)stack) + (-32);
-    v12 = __lvlx((const void *)(r8), (int)(0));
-    r8 = ((unsigned int)stack) + (-16);
-    v11 = __lvlx((const void *)(r7), (int)(0));
-    v8 = __lvlx((const void *)(r10), (int)(0));
-    v10 = __lvlx((const void *)(r3), (int)(68));
-    v9 = __lvlx((const void *)(r3), (int)(84));
-    v0 = __vrlimi(v0, v10, 0x4, 3);
-    f0 = (double)(*(const float *)(((char *)(r3) + (16))));
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v8 = __vrlimi(v8, v9, 0x4, 3);
-    v0 = __vrlimi(v0, v12, 0x3, 2);
-    v8 = __vrlimi(v8, v11, 0x3, 2);
-    *(__vector4 *)(r9) = v0;
-    *(__vector4 *)(r8) = v8;
-    f13 = (double)(*(const float *)((stack + (-32))));
-    if (((f0) < (f13))) goto L_823B0270;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    if (((f0) >= (f13))) goto L_823B0270;
-    f0 = (double)(*(const float *)(((char *)(r3) + (24))));
-    f13 = (double)(*(const float *)((stack + (-24))));
-    if (((f0) < (f13))) goto L_823B0270;
-    f13 = (double)(*(const float *)((stack + (-8))));
-    r3 = 1;
-L_823B0270:
-    r3 = 0;
-    return;
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+int fn_823B0190(Object_823B0190 *self)
+{
+    __vector4 min, max;
+
+    min = VectorSet(self->boundsMin.z - lbl_831C9CE0[0x404 / 4], self->boundsMin.y, self->boundsMin.x - lbl_831C9CE0[0x400 / 4], 0.0f);
+    max = VectorSet(self->boundsMax.z + lbl_831C9CE0[0x404 / 4], self->boundsMax.y, self->boundsMax.x + lbl_831C9CE0[0x400 / 4], 0.0f);
+
+    if (self->position.x >= min.vector4_f32[0] && self->position.x < max.vector4_f32[0] &&
+        self->position.z >= min.vector4_f32[2] && self->position.z < max.vector4_f32[2]) {
+        return 1;
+    }
+    return 0;
 }

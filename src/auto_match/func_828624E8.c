@@ -1,44 +1,37 @@
-void fn_828624E8(int param_1,int param_2,int param_3)
-
+typedef struct Rec_828624E8 { int a; int pad4; unsigned short s; unsigned short pad; int c; int d; int e; float f; int g; int h; int i; } Rec_828624E8;
+typedef struct Ent_828624E8 { char pad[0x30]; int off; } Ent_828624E8;
+typedef struct Sec_828624E8 { int pad0; Ent_828624E8 *ents; unsigned short n; unsigned short pad8; Rec_828624E8 *base; int pad10; } Sec_828624E8;
+typedef struct Obj_828624E8 { char pad[0x3c]; Sec_828624E8 *secs; unsigned short n; } Obj_828624E8;
+void fn_828624E8(Obj_828624E8 *o, int src, int dst)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar1 = 0;
-  if (*(short *)(param_1 + 0x40) != 0) {
-    iVar3 = 0;
+  int i = 0, j, eo, so = 0;
+  if (o->n != 0) {
     do {
-      iVar2 = 0;
-      iVar6 = *(int *)(iVar3 + *(int *)(param_1 + 0x3c) + 0xc);
-      iVar5 = iVar6 + param_2;
-      iVar4 = iVar6 + param_3;
-      *(unsigned int *)(iVar6 + param_3) = *(unsigned int *)(iVar6 + param_2);
-      *(unsigned short *)(iVar4 + 8) = *(unsigned short *)(iVar5 + 8);
-      *(unsigned int *)(iVar4 + 0xc) = *(unsigned int *)(iVar5 + 0xc);
-      *(unsigned int *)(iVar4 + 0x10) = *(unsigned int *)(iVar5 + 0x10);
-      *(unsigned int *)(iVar4 + 0x14) = *(unsigned int *)(iVar5 + 0x14);
-      *(unsigned int *)(iVar4 + 0x18) = *(unsigned int *)(iVar5 + 0x18);
-      *(unsigned int *)(iVar4 + 0x1c) = *(unsigned int *)(iVar5 + 0x1c);
-      *(unsigned int *)(iVar4 + 0x20) = *(unsigned int *)(iVar5 + 0x20);
-      *(unsigned int *)(iVar4 + 0x24) = *(unsigned int *)(iVar5 + 0x24);
-      if (*(short *)(iVar3 + *(int *)(param_1 + 0x3c) + 8) != 0) {
-        iVar6 = 0;
+      Rec_828624E8 *base;
+      Rec_828624E8 *s, *d;
+      j = 0;
+      base = o->secs[i].base;
+      s = (Rec_828624E8 *)((char *)base + src);
+      d = (Rec_828624E8 *)((char *)base + dst);
+      d->a = s->a;
+      d->s = s->s;
+      d->c = s->c;
+      d->d = s->d;
+      d->e = s->e;
+      d->f = s->f;
+      d->g = s->g;
+      d->h = s->h;
+      d->i = s->i;
+      if (o->secs[i].n != 0) {
+        eo = 0;
         do {
-          iVar2 = iVar2 + 1;
-          iVar4 = *(int *)(iVar3 + *(int *)(param_1 + 0x3c) + 4) + iVar6;
-          iVar6 = iVar6 + 0x34;
-          iVar4 = *(int *)(iVar4 + 0x30);
-          *(unsigned char *)(iVar4 + param_3) = *(unsigned char *)(iVar4 + param_2);
-        } while (iVar2 < (int)(unsigned int)*(unsigned short *)(iVar3 + *(int *)(param_1 + 0x3c) + 8));
+          int off = ((Ent_828624E8 *)((char *)o->secs[i].ents + eo))->off;
+          j++;
+          eo += 0x34;
+          *((char *)off + dst) = *((char *)off + src);
+        } while (j < o->secs[i].n);
       }
-      iVar1 = iVar1 + 1;
-      iVar3 = iVar3 + 0x14;
-    } while (iVar1 < (int)(unsigned int)*(unsigned short *)(param_1 + 0x40));
+      i++; so += 0x14;
+    } while (i < o->n);
   }
-  return;
 }
-

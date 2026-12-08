@@ -1,108 +1,102 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned __int64 U64;
 
-extern int fn_82E5C778();
+typedef struct Obj_82E5D2F8 {
+    void **vt;
+} Obj_82E5D2F8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Key_82E5D2F8 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned int d;
+} Key_82E5D2F8;
 
-int fn_82E5D2F8(int *param_1)
+typedef int (*QueryFn_82E5D2F8)(Obj_82E5D2F8 *self, void *iid, Obj_82E5D2F8 **out);
+typedef int (*FlagFn_82E5D2F8)(Obj_82E5D2F8 *self, void *iid, unsigned int *out);
+typedef int (*GetFn_82E5D2F8)(Obj_82E5D2F8 *self, void *iid, int zero, Obj_82E5D2F8 **out);
+typedef int (*SetFn_82E5D2F8)(Obj_82E5D2F8 *self, Obj_82E5D2F8 *obj, int zero);
+typedef int (*KeyFn_82E5D2F8)(Obj_82E5D2F8 *self, Key_82E5D2F8 key);
+typedef int (*IntFn_82E5D2F8)(Obj_82E5D2F8 *self, int v);
+typedef int (*Get64Fn_82E5D2F8)(Obj_82E5D2F8 *self, U64 *out, int zero);
+typedef int (*Set64Fn_82E5D2F8)(Obj_82E5D2F8 *self, U64 v);
+typedef int (*ReleaseFn_82E5D2F8)(Obj_82E5D2F8 *self);
 
+extern int fn_82E5C778(Obj_82E5D2F8 *obj, Key_82E5D2F8 *key);
+extern char lbl_82154C18[];
+extern char lbl_821549B8[];
+extern char lbl_820ED018[];
+extern char lbl_82154AA8[];
+extern Key_82E5D2F8 lbl_8202E618;
+
+int fn_82E5D2F8(Obj_82E5D2F8 *param_1)
 {
-  int iVar1;
-  int *piStack_60;
-  int *piStack_5c;
-  int *piStack_58;
-  int *piStack_54;
-  int *piStack_50;
-  int iStack_4c;
-  undefined8 uStack_48;
-  undefined1 auStack_40 [4];
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  
-  if (param_1 == (int *)0x0) {
-    return -0x7ff8ffa9;
-  }
-  piStack_5c = (int *)0x0;
-  piStack_58 = (int *)0x0;
-  piStack_54 = (int *)0x0;
-  piStack_50 = (int *)0x0;
-  piStack_60 = (int *)0x0;
-  iVar1 = (**(code **)*param_1)(param_1,0xffffffff82154c18,&piStack_5c);
-  if (iVar1 >= 0) {
-    iStack_4c = 0;
-    iVar1 = (**(code **)(*piStack_5c + 0xc))(piStack_5c,0xffffffff821549b8,&iStack_4c);
-    if (iVar1 >= 0) {
-      if (iStack_4c == 0) {
-        iVar1 = (**(code **)(*param_1 + 0x1c))(param_1,0x821549b8,&piStack_60);
-        if (iVar1 < 0) goto LAB_82e5d548;
-        iVar1 = (**(code **)(*piStack_5c + 0x14))(piStack_5c,piStack_60,0);
-      }
-      else {
-        iVar1 = (**(code **)(*piStack_5c + 0x10))(piStack_5c,0xffffffff821549b8,0,&piStack_60);
-      }
-      if ((((iVar1 >= 0) &&
-           (iVar1 = (**(code **)(*piStack_5c + 0x10))(piStack_5c,0xffffffff820ed018,0,&piStack_58),
-           iVar1 >= 0)) &&
-          (iVar1 = (**(code **)*piStack_58)(piStack_58,0xffffffff82154c18,&piStack_54), iVar1 >= 0))
-         && (iVar1 = (**(code **)(*piStack_54 + 0x10))(piStack_54,0xffffffff82154aa8,0,&piStack_50),
-            iVar1 >= 0)) {
-        uStack_3c = 0;
-        uStack_38 = 0;
-        uStack_34 = 0;
-        iVar1 = fn_82E5C778(piStack_50,auStack_40);
-        if (((iVar1 >= 0) &&
-            (iVar1 = (**(code **)(*piStack_60 + 0x2c))
-                               (piStack_60,uStack_3c,CONCAT44(uStack_38,uStack_34)), iVar1 >= 0)) &&
-           (iVar1 = (**(code **)(*piStack_60 + 0x34))(piStack_60,0), iVar1 >= 0)) {
-          uStack_48 = 0;
-          iVar1 = (**(code **)(*piStack_60 + 0x14))(piStack_60,&uStack_48,0);
-          if (iVar1 >= 0) {
-            iVar1 = (**(code **)(*piStack_60 + 0x24))(piStack_60,uStack_48);
-          }
-        }
-      }
+    Obj_82E5D2F8 *out;
+    Obj_82E5D2F8 *a;
+    Obj_82E5D2F8 *b;
+    Obj_82E5D2F8 *c;
+    Obj_82E5D2F8 *d;
+    unsigned int flag;
+    U64 v;
+    Key_82E5D2F8 key;
+    int hr;
+
+    if (param_1 == 0) {
+        return 0x80070057;
     }
-  }
-LAB_82e5d548:
-  if (piStack_5c != (int *)0x0) {
-    (**(code **)(*piStack_5c + 8))();
-    piStack_5c = (int *)0x0;
-  }
-  if (piStack_58 != (int *)0x0) {
-    (**(code **)(*piStack_58 + 8))();
-    piStack_58 = (int *)0x0;
-  }
-  if (piStack_54 != (int *)0x0) {
-    (**(code **)(*piStack_54 + 8))();
-    piStack_54 = (int *)0x0;
-  }
-  if (piStack_50 != (int *)0x0) {
-    (**(code **)(*piStack_50 + 8))();
-    piStack_50 = (int *)0x0;
-  }
-  if (piStack_60 != (int *)0x0) {
-    (**(code **)(*piStack_60 + 8))();
-  }
-  return iVar1;
+    a = 0;
+    b = 0;
+    c = 0;
+    d = 0;
+    out = 0;
+    hr = ((QueryFn_82E5D2F8)param_1->vt[0])(param_1, lbl_82154C18, &a);
+    if (hr < 0) goto done;
+    flag = 0;
+    hr = ((FlagFn_82E5D2F8)a->vt[3])(a, lbl_821549B8, &flag);
+    if (hr < 0) goto done;
+    if (flag == 0) {
+        hr = ((QueryFn_82E5D2F8)param_1->vt[7])(param_1, lbl_821549B8, &out);
+        if (hr < 0) goto done;
+        hr = ((SetFn_82E5D2F8)a->vt[5])(a, out, 0);
+    } else {
+        hr = ((GetFn_82E5D2F8)a->vt[4])(a, lbl_821549B8, 0, &out);
+    }
+    if (hr < 0) goto done;
+    hr = ((GetFn_82E5D2F8)a->vt[4])(a, lbl_820ED018, 0, &b);
+    if (hr < 0) goto done;
+    hr = ((QueryFn_82E5D2F8)b->vt[0])(b, lbl_82154C18, &c);
+    if (hr < 0) goto done;
+    hr = ((GetFn_82E5D2F8)c->vt[4])(c, lbl_82154AA8, 0, &d);
+    if (hr < 0) goto done;
+    key = lbl_8202E618;
+    hr = fn_82E5C778(d, &key);
+    if (hr < 0) goto done;
+    hr = ((KeyFn_82E5D2F8)out->vt[11])(out, key);
+    if (hr < 0) goto done;
+    hr = ((IntFn_82E5D2F8)out->vt[13])(out, 0);
+    if (hr < 0) goto done;
+    v = 0;
+    hr = ((Get64Fn_82E5D2F8)out->vt[5])(out, &v, 0);
+    if (hr < 0) goto done;
+    hr = ((Set64Fn_82E5D2F8)out->vt[9])(out, v);
+done:
+    if (a != 0) {
+        ((ReleaseFn_82E5D2F8)a->vt[2])(a);
+        a = 0;
+    }
+    if (b != 0) {
+        ((ReleaseFn_82E5D2F8)b->vt[2])(b);
+        b = 0;
+    }
+    if (c != 0) {
+        ((ReleaseFn_82E5D2F8)c->vt[2])(c);
+        c = 0;
+    }
+    if (d != 0) {
+        ((ReleaseFn_82E5D2F8)d->vt[2])(d);
+        d = 0;
+    }
+    if (out != 0) {
+        ((ReleaseFn_82E5D2F8)out->vt[2])(out);
+    }
+    return hr;
 }

@@ -1,102 +1,98 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Matrix_825F5C70 {
+    float m[4][4];
+} Matrix_825F5C70;
 
-extern void fn_82522D98();
+typedef struct Light_825F5C70 {
+    float toLocal[3][4];        /* 0x00 */
+    float toWorld[3][4];        /* 0x30 */
+    float range;                /* 0x60 */
+    float falloff;              /* 0x64 */
+    float f68;                  /* 0x68 */
+    float f6c;                  /* 0x6c */
+    float intensity;            /* 0x70 */
+    float f74;                  /* 0x74 */
+    float radius;               /* 0x78 */
+    unsigned char enabled;      /* 0x7c */
+    char pad7d[3];
+    float f80;                  /* 0x80 */
+    struct Light_825F5C70 *next; /* 0x84 */
+    char pad88[8];
+} Light_825F5C70;
 
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+typedef struct LightList_825F5C70 {
+    int pad0;
+    Light_825F5C70 *head;       /* 0x04 */
+    char pad8[0x18];
+    int count;                  /* 0x20 */
+} LightList_825F5C70;
 
-void fn_825F5C70(double param_1,double param_2,double param_3,double param_4,int param_5,
-                float *param_6)
+extern const float lbl_82192D50[];
+extern const float lbl_821CA45C[2];
+extern void *fn_82522D98(unsigned int size);
 
+void fn_825F5C70(LightList_825F5C70 *self, const Matrix_825F5C70 *mtx, float intensity, float radius,
+                 float range, float falloff)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float *pfVar13;
-  ulonglong uVar14;
-  
-  if (*(int *)(param_5 + 0x20) < 100) {
-    uVar14 = 0x90;
-    fn_82522D98(0x90);
-    if ((uVar14 & 0xffffffff) != 0) {
-      fVar1 = param_6[0xd];
-      fVar2 = param_6[1];
-      fVar3 = param_6[5];
-      fVar4 = param_6[9];
-      *(int *)(param_5 + 0x20) = *(int *)(param_5 + 0x20) + 1;
-      pfVar13 = (float *)uVar14;
-      pfVar13[0x1a] = 0.6;
-      *(undefined1 *)(pfVar13 + 0x1f) = 1;
-      pfVar13[0x1b] = 0.0;
-      pfVar13[0x20] = 0.0;
-      fVar5 = param_6[0xe];
-      fVar6 = param_6[2];
-      fVar7 = *param_6;
-      pfVar13[0x1c] = (float)param_1;
-      pfVar13[0x1d] = 1.0;
-      pfVar13[7] = fVar1;
-      pfVar13[8] = fVar6;
-      pfVar13[0xb] = fVar5;
-      pfVar13[0xe] = fVar6;
-      pfVar13[0x18] = (float)param_3;
-      pfVar13[0x19] = (float)param_4;
-      pfVar13[0x1e] = (float)param_2;
-      *pfVar13 = fVar7;
-      fVar8 = param_6[6];
-      fVar9 = param_6[10];
-      fVar10 = param_6[0xc];
-      fVar11 = param_6[4];
-      fVar12 = param_6[8];
-      pfVar13[1] = fVar11;
-      pfVar13[2] = fVar12;
-      pfVar13[3] = fVar10;
-      pfVar13[4] = fVar2;
-      pfVar13[5] = fVar3;
-      pfVar13[6] = fVar4;
-      pfVar13[9] = fVar8;
-      pfVar13[10] = fVar9;
-      pfVar13[0xc] = fVar7;
-      pfVar13[0xd] = fVar2;
-      pfVar13[0xf] = -(fVar10 * fVar7 + fVar5 * fVar6 + fVar1 * fVar2);
-      pfVar13[0x10] = fVar11;
-      pfVar13[0x11] = fVar3;
-      pfVar13[0x12] = fVar8;
-      pfVar13[0x13] = -(fVar10 * fVar11 + fVar5 * fVar8 + fVar1 * fVar3);
-      pfVar13[0x14] = fVar12;
-      pfVar13[0x15] = fVar4;
-      pfVar13[0x16] = fVar9;
-      pfVar13[0x17] = -(fVar10 * fVar12 + fVar5 * fVar9 + fVar1 * fVar4);
-      pfVar13[0x21] = *(float *)(param_5 + 4);
-      *(float **)(param_5 + 4) = pfVar13;
+    Light_825F5C70 *light;
+    float xx, xy, xz, yx, yy, yz, zx, zy, zz, tx, ty, tz;
+    float dx, dy, dz;
+
+    if (self->count >= 100) {
+        return;
     }
-  }
-  return;
+    light = (Light_825F5C70 *)fn_82522D98(sizeof(Light_825F5C70));
+    if (light == 0) {
+        return;
+    }
+    xx = mtx->m[0][0];
+    xy = mtx->m[0][1];
+    xz = mtx->m[0][2];
+    yx = mtx->m[1][0];
+    yy = mtx->m[1][1];
+    yz = mtx->m[1][2];
+    zx = mtx->m[2][0];
+    zy = mtx->m[2][1];
+    zz = mtx->m[2][2];
+    tx = mtx->m[3][0];
+    ty = mtx->m[3][1];
+    tz = mtx->m[3][2];
+    dx = -(tx * xx + (ty * xy + tz * xz));
+    dy = -(tx * yx + (ty * yy + tz * yz));
+    dz = -(tx * zx + (ty * zy + tz * zz));
+    self->count++;
+    light->f68 = lbl_82192D50[9];
+    light->enabled = 1;
+    light->f6c = 0.0f;
+    light->f80 = 0.0f;
+    light->intensity = intensity;
+    light->f74 = lbl_821CA45C[1];
+    light->range = range;
+    light->falloff = falloff;
+    light->radius = radius;
+    light->toLocal[0][0] = xx;
+    light->toLocal[0][1] = yx;
+    light->toLocal[0][2] = zx;
+    light->toLocal[0][3] = tx;
+    light->toLocal[1][0] = xy;
+    light->toLocal[1][1] = yy;
+    light->toLocal[1][2] = zy;
+    light->toLocal[1][3] = ty;
+    light->toLocal[2][0] = xz;
+    light->toLocal[2][1] = yz;
+    light->toLocal[2][2] = zz;
+    light->toLocal[2][3] = tz;
+    light->toWorld[0][0] = xx;
+    light->toWorld[0][1] = xy;
+    light->toWorld[0][2] = xz;
+    light->toWorld[0][3] = dx;
+    light->toWorld[1][0] = yx;
+    light->toWorld[1][1] = yy;
+    light->toWorld[1][2] = yz;
+    light->toWorld[1][3] = dy;
+    light->toWorld[2][0] = zx;
+    light->toWorld[2][1] = zy;
+    light->toWorld[2][2] = zz;
+    light->toWorld[2][3] = dz;
+    light->next = self->head;
+    self->head = light;
 }

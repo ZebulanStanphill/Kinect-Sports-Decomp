@@ -1,30 +1,24 @@
-extern int fn_8267B890();
-extern int fn_8267BDA8();
-extern int memcpy();
+typedef struct {
+  int heap;       /* 0 */
+  int pad1[6];
+  char *data;     /* 0x1c */
+  unsigned cap;   /* 0x20 */
+  unsigned len;   /* 0x24 */
+} Buf_82790148;
+extern char *fn_8267B890(int, unsigned, int);
+extern char *fn_8267BDA8(char *, unsigned);
+extern void *memcpy(void *, const void *, unsigned);
 
-
-void fn_82790148(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82790148(Buf_82790148 *b, const void *src, unsigned n)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  
-  if ((param_3 + (unsigned int)param_1[9] & 0xffffffff) > (unsigned __int64)(unsigned int)param_1[8]) {
-    uVar3 = (unsigned int)param_1[8] + param_3;
-    param_1[8] = (int)uVar3;
-    lVar2 = (uVar3 & 0x7fffffff) << 1;
-    if (param_1[7] == 0) {
-      uVar1 = fn_8267B890(*param_1,lVar2,0);
+  if (n + b->len > b->cap) {
+    b->cap += n;
+    if (b->data == 0) {
+      b->data = fn_8267B890(b->heap, b->cap * 2, 0);
+    } else {
+      b->data = fn_8267BDA8(b->data, b->cap * 2);
     }
-    else {
-      uVar1 = fn_8267BDA8(param_1[7],lVar2);
-    }
-    param_1[7] = uVar1;
   }
-  memcpy((unsigned __int64)(unsigned int)param_1[7] + ((unsigned __int64)(unsigned int)param_1[9] & 0x7fffffff) * 2,param_2,
-               (param_3 & 0x7fffffff) << 1);
-  param_1[9] = (int)param_3 + param_1[9];
-  return;
+  memcpy(b->data + b->len * 2, src, n * 2);
+  b->len = n + b->len;
 }
-

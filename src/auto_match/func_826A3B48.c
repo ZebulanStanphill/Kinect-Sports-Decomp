@@ -1,99 +1,111 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Var_826A3B48 {
+    unsigned char type;
+    int pad;
+    int value;
+    int pad2;
+} Var_826A3B48;
 
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_826957D0();
-extern void fn_82696330();
-extern void fn_82696BC8();
-extern int fn_826972E0();
-extern void fn_826A1A78();
-extern unsigned int * fn_826A2AB8();
-extern int fn_826A2CB0();
+typedef struct Iface_826A3B48 Iface_826A3B48;
+typedef struct Ctx_826A3B48 Ctx_826A3B48;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct IfaceVt_826A3B48 {
+    void *s0;
+    void *s4;
+    int (*GetType)(Iface_826A3B48 *);
+    void (*Init)(Iface_826A3B48 *, Ctx_826A3B48 *, void *, Var_826A3B48 *, unsigned char *);
+    void *s10[12];
+    unsigned char (*Check)(Iface_826A3B48 *);
+} IfaceVt_826A3B48;
 
-void fn_826A3B48(int param_1)
+struct Iface_826A3B48 {
+    IfaceVt_826A3B48 *vt;
+};
 
+typedef struct Obj_826A3B48 {
+    void *vt0;
+    int x4;
+    unsigned int refs;
+    int xc;
+    Iface_826A3B48 iface;
+} Obj_826A3B48;
+
+typedef struct Sub_826A3B48 {
+    char pad[0x250];
+    char area[0x38];
+    void *alloc;
+} Sub_826A3B48;
+
+struct Ctx_826A3B48 {
+    char pad[0x78];
+    Sub_826A3B48 *sub;
+};
+
+typedef struct Self_826A3B48 {
+    int x0;
+    int x4;
+    Iface_826A3B48 *obj;
+    int pad[3];
+    Ctx_826A3B48 *ctx;
+    int mode;
+} Self_826A3B48;
+
+extern void *fn_8267B890(void *, int, int);
+extern void fn_826824B0(Obj_826A3B48 *);
+extern unsigned char *fn_826957D0(Self_826A3B48 *, int);
+extern void fn_82696330(Var_826A3B48 *);
+extern void fn_82696BC8(int, Obj_826A3B48 *);
+extern float fn_826972E0(unsigned char *, Ctx_826A3B48 *);
+extern void fn_826A1A78(Obj_826A3B48 *, Self_826A3B48 *);
+extern Obj_826A3B48 *fn_826A2AB8(void *, Ctx_826A3B48 *);
+extern void fn_826A2CB0(Obj_826A3B48 *, int);
+
+void fn_826A3B48(Self_826A3B48 *self)
 {
-  undefined4 uVar1;
-  bool bVar2;
-  int iVar4;
-  char cVar7;
-  void *pvVar5;
-  char *pcVar6;
-  int uVar3;
-  double dVar8;
-  undefined1 auStack_40 [8];
-  int lStack_38;
-  undefined1 auStack_30 [8];
-  undefined4 uStack_28;
-  
-  if (((*(int **)(param_1 + 8) == (int *)0x0) ||
-      (iVar4 = (**(code **)(**(int **)(param_1 + 8) + 8))(), iVar4 != 7)) ||
-     (cVar7 = (**(code **)(**(int **)(param_1 + 8) + 0x40))(), cVar7 != '\0')) {
-    pvVar5 = (void *)fn_8267B890(*(void **)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288),0x48)
-    ;
-    if (pvVar5 == (void *)0x0) {
-      pvVar5 = (void *)0x0;
+    Obj_826A3B48 *p;
+    Var_826A3B48 v;
+    unsigned char flag;
+    unsigned char *c;
+    unsigned char b;
+    Ctx_826A3B48 *ctx;
+    void *mem;
+
+    if (self->obj == 0 ||
+        self->obj->vt->GetType(self->obj) != 7 ||
+        self->obj->vt->Check(self->obj) != 0) {
+        mem = fn_8267B890(self->ctx->sub->alloc, 0x48, 0);
+        if (mem != 0) {
+            p = fn_826A2AB8(mem, self->ctx);
+        } else {
+            p = 0;
+        }
+    } else {
+        if (self->obj != 0) {
+            p = (Obj_826A3B48 *)((char *)self->obj - 0x10);
+        } else {
+            p = 0;
+        }
+        if (p != 0) {
+            p->refs = (p->refs + 1) & 0x8fffffff;
+        }
     }
-    else {
-      pvVar5 = fn_826A2AB8(pvVar5,*(int *)(param_1 + 0x18));
+    v.type = 4;
+    flag = 1;
+    v.value = 0;
+    p->iface.vt->Init(&p->iface, self->ctx, self->ctx->sub->area, &v, &flag);
+    fn_82696330(&v);
+    if (self->mode != 0) {
+        if (self->mode == 1) {
+            c = fn_826957D0(self, 0);
+            b = (*c == 3 || *c == 4);
+            if (b) {
+                ctx = self->ctx;
+                fn_826A2CB0(p, (int)fn_826972E0(fn_826957D0(self, 0), ctx));
+                goto done;
+            }
+        }
+        fn_826A1A78(p, self);
     }
-  }
-  else {
-    pvVar5 = (void *)(*(int *)(param_1 + 8) + -0x10);
-    if (*(int *)(param_1 + 8) == 0) {
-      pvVar5 = (void *)0x0;
-    }
-    if (pvVar5 != (void *)0x0) {
-      *(uint *)((int)pvVar5 + 8) = *(int *)((int)pvVar5 + 8) + 1U & 0x8fffffff;
-    }
-  }
-  auStack_30[0] = 4;
-  auStack_40[0] = 1;
-  uStack_28 = 0;
-  (**(code **)(*(int *)((int)pvVar5 + 0x10) + 0xc))
-            ((int)pvVar5 + 0x10,*(int *)(param_1 + 0x18),
-             (ulonglong)*(uint *)(*(int *)(param_1 + 0x18) + 0x78) + 0x250,auStack_30,auStack_40);
-  fn_82696330(auStack_30);
-  if (*(int *)(param_1 + 0x1c) != 0) {
-    if (*(int *)(param_1 + 0x1c) == 1) {
-      pcVar6 = (char *)fn_826957D0(param_1,0);
-      if ((*pcVar6 == '\x03') || (bVar2 = false, *pcVar6 == '\x04')) {
-        bVar2 = true;
-      }
-      if (bVar2) {
-        uVar1 = *(undefined4 *)(param_1 + 0x18);
-        uVar3 = fn_826957D0(param_1,0);
-        dVar8 = (double)fn_826972E0(uVar3,uVar1);
-        lStack_38 = (longlong)(int)dVar8;
-        fn_826A2CB0(pvVar5,(int)dVar8);
-        goto LAB_826a3cc8;
-      }
-    }
-    fn_826A1A78((int)pvVar5,param_1);
-  }
-LAB_826a3cc8:
-  fn_82696BC8(*(void **)(param_1 + 4),pvVar5);
-  fn_826824B0(pvVar5);
-  return;
+done:
+    fn_82696BC8(self->x4, p);
+    fn_826824B0(p);
 }

@@ -1,117 +1,148 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+unsigned long _byteswap_ulong(unsigned long value);
 
-extern void fn_82E39C50();
-extern long fn_82E59158();
-extern int fn_82F3CCA8();
+typedef struct MediaBuffer_82F3CEA8 MediaBuffer_82F3CEA8;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct MediaBufferVtbl_82F3CEA8 {
+    void *queryInterface; /* 0x00 */
+    unsigned long (*addRef)(MediaBuffer_82F3CEA8 *self);  /* 0x04 */
+    unsigned long (*release)(MediaBuffer_82F3CEA8 *self); /* 0x08 */
+    void *setLength;      /* 0x0C */
+    void *getMaxLength;   /* 0x10 */
+    long (*getBufferAndLength)(MediaBuffer_82F3CEA8 *self, unsigned char **buffer,
+                               unsigned long *length); /* 0x14 */
+} MediaBufferVtbl_82F3CEA8;
 
-int fn_82F3CEA8(int param_1,int *param_2,undefined4 *param_3)
+struct MediaBuffer_82F3CEA8 {
+    MediaBufferVtbl_82F3CEA8 *vtable;
+};
 
+typedef struct Guid_82F3CEA8 {
+    unsigned long data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82F3CEA8;
+
+typedef struct Sink_82F3CEA8 Sink_82F3CEA8;
+
+typedef struct SinkVtbl_82F3CEA8 {
+    void *unknown0[8];
+    long (*setFormat)(Sink_82F3CEA8 *self, const void *format); /* 0x20 */
+    void *unknown24;
+    long (*process)(Sink_82F3CEA8 *self, void *stream, MediaBuffer_82F3CEA8 *buffer,
+                    unsigned long *consumed); /* 0x28 */
+} SinkVtbl_82F3CEA8;
+
+struct Sink_82F3CEA8 {
+    SinkVtbl_82F3CEA8 *vtable;
+};
+
+typedef struct Parser_82F3CEA8 {
+    void *vtable;                 /* 0x00 */
+    int unknown4[2];              /* 0x04 */
+    void *stream;                 /* 0x0C */
+    Guid_82F3CEA8 id;             /* 0x10 */
+    unsigned __int64 payloadSize; /* 0x20 */
+    unsigned char unknown28[0x24];
+    unsigned char version;        /* 0x4C */
+    unsigned char kind;           /* 0x4D */
+    unsigned char unknown4e[2];
+    unsigned long dataSize;       /* 0x50 */
+    Sink_82F3CEA8 *sink;          /* 0x54 */
+    unsigned char unknown58[0x108];
+    int headerParsed;             /* 0x160 */
+} Parser_82F3CEA8;
+
+extern const char lbl_8202E618[16];
+void fn_82E39C50(Guid_82F3CEA8 *guid, const unsigned char **pp);
+long fn_82E59158(MediaBuffer_82F3CEA8 *buffer, unsigned long offset, MediaBuffer_82F3CEA8 **out);
+long fn_82F3CCA8(Parser_82F3CEA8 *self);
+
+long fn_82F3CEA8(Parser_82F3CEA8 *self, MediaBuffer_82F3CEA8 *buffer, unsigned long *processed)
 {
-  byte bVar1;
-  int iVar2;
-  ulonglong uVar3;
-  byte *pbVar4;
-  int *piStack_50;
-  byte *pbStack_4c;
-  byte *pbStack_48;
-  byte *apbStack_44 [3];
-  
-  if (*(int *)(param_1 + 0xc) == 0) {
-    return -0x3ff2c94a;
-  }
-  if (param_2 != (int *)0x0) {
-    pbStack_48 = (byte *)0x0;
-    apbStack_44[0] = (byte *)0x0;
-    iVar2 = (**(code **)(*param_2 + 0x14))(param_2,&pbStack_48,apbStack_44);
-    if (iVar2 < 0) {
-      return iVar2;
+    MediaBuffer_82F3CEA8 *rest;
+    unsigned char *data;
+    unsigned long length;
+    unsigned long offset;
+    unsigned __int64 size;
+    long hr;
+
+    if (self->stream == 0) {
+        return 0xC00D36B6;
     }
-    if ((param_3 != (undefined4 *)0x0) &&
-       ((apbStack_44[0] == (byte *)0x0 || (pbStack_48 != (byte *)0x0)))) {
-      *param_3 = 0;
-      pbVar4 = (byte *)0x0;
-      if (*(int *)(param_1 + 0x160) == 0) {
-        if (apbStack_44[0] < (byte *)0x1e) {
-          *param_3 = 0x1e;
-          return -0x3ff2c94f;
-        }
-        iVar2 = (**(code **)(**(int **)(param_1 + 0x54) + 0x20))
-                          (*(int **)(param_1 + 0x54),0xffffffff8202e618);
-        pbStack_4c = pbStack_48;
-        fn_82E39C50((void *)(param_1 + 0x10),&pbStack_4c);
-        uVar3 = ((ulonglong)pbStack_4c[7] << 0x18 | (ulonglong)pbStack_4c[6] << 0x10 |
-                 (ulonglong)pbStack_4c[5] << 8 | (ulonglong)pbStack_4c[4]) << 0x20 |
-                (ulonglong)pbStack_4c[3] << 0x18 | (ulonglong)pbStack_4c[2] << 0x10 |
-                (ulonglong)pbStack_4c[1] << 8 | (ulonglong)*pbStack_4c;
-        *(ulonglong *)(param_1 + 0x20) = uVar3;
-        if (0x9fffff < uVar3) {
-          return -0x3ff2c566;
-        }
-        *(uint *)(param_1 + 0x50) =
-             (uint)pbStack_4c[0xb] << 0x18 | (uint)pbStack_4c[10] << 0x10 | (uint)pbStack_4c[9] << 8
-             | (uint)pbStack_4c[8];
-        *(byte *)(param_1 + 0x4c) = pbStack_4c[0xc];
-        bVar1 = pbStack_4c[0xd];
-        *(byte *)(param_1 + 0x4d) = bVar1;
-        if (bVar1 != 2) {
-          return -0x3ff2c566;
-        }
-        pbVar4 = (byte *)0x1e;
-        *(undefined4 *)(param_1 + 0x160) = 1;
-        if (0x1e < uVar3) {
-          iVar2 = 0x400d3a98;
-        }
-      }
-      piStack_50 = (int *)0x0;
-      if (pbVar4 < apbStack_44[0]) {
-        pbStack_4c = (byte *)0x0;
-        if (pbVar4 == (byte *)0x0) {
-          piStack_50 = param_2;
-          (**(code **)(*param_2 + 4))();
-        }
-        else {
-          iVar2 = fn_82E59158(param_2,(uint)pbVar4,&piStack_50);
-          if (iVar2 < 0) goto LAB_82f3d094;
-        }
-        iVar2 = (**(code **)(**(int **)(param_1 + 0x54) + 0x28))
-                          (*(int **)(param_1 + 0x54),*(undefined4 *)(param_1 + 0xc),piStack_50,
-                           &pbStack_4c);
-        if (-1 < iVar2) {
-          pbVar4 = pbStack_4c + (int)pbVar4;
-        }
-      }
-LAB_82f3d094:
-      *param_3 = pbVar4;
-      if (iVar2 == 0) {
-        iVar2 = fn_82F3CCA8(param_1);
-      }
-      if (piStack_50 != (int *)0x0) {
-        (**(code **)(*piStack_50 + 8))(piStack_50);
-        return iVar2;
-      }
-      return iVar2;
+    if (buffer == 0) {
+        return 0x80070057;
     }
-  }
-  return -0x7ff8ffa9;
+    data = 0;
+    length = 0;
+    hr = buffer->vtable->getBufferAndLength(buffer, &data, &length);
+    if (hr < 0) {
+        return hr;
+    }
+    if (processed == 0 || (length != 0 && data == 0)) {
+        return 0x80070057;
+    }
+    *processed = 0;
+    offset = 0;
+    if (self->headerParsed == 0) {
+        const unsigned char *cursor;
+        const unsigned char *p;
+
+        if (length < 0x1e) {
+            *processed = 0x1e;
+            return 0xC00D36B1;
+        }
+        hr = self->sink->vtable->setFormat(self->sink, lbl_8202E618);
+        cursor = data;
+        fn_82E39C50(&self->id, &cursor);
+        p = cursor;
+        size = ((unsigned __int64)_byteswap_ulong(((const unsigned long *)p)[1]) << 32) |
+               _byteswap_ulong(((const unsigned long *)p)[0]);
+        p += 8;
+        self->payloadSize = size;
+        if (size >= 0xa00000) {
+            return 0xC00D3A9A;
+        }
+        self->dataSize = _byteswap_ulong(*(const unsigned long *)p);
+        p += 4;
+        self->version = *p;
+        p++;
+        self->kind = *p;
+        if (self->kind != 2) {
+            return 0xC00D3A9A;
+        }
+        self->headerParsed = 1;
+        offset = 0x1e;
+        if (size > 0x1e) {
+            hr = 0x400D3A98;
+        }
+    }
+    rest = 0;
+    if (length > offset) {
+        unsigned long consumed;
+
+        consumed = 0;
+        if (offset != 0) {
+            hr = fn_82E59158(buffer, offset, &rest);
+            if (hr < 0) {
+                goto done;
+            }
+        } else {
+            rest = buffer;
+            buffer->vtable->addRef(buffer);
+        }
+        hr = self->sink->vtable->process(self->sink, self->stream, rest, &consumed);
+        if (hr >= 0) {
+            offset += consumed;
+        }
+    }
+done:
+    *processed = offset;
+    if (hr == 0) {
+        hr = fn_82F3CCA8(self);
+    }
+    if (rest != 0) {
+        rest->vtable->release(rest);
+    }
+    return hr;
 }

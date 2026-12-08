@@ -1,75 +1,54 @@
-extern unsigned int *auStack_50;
-extern int fn_8305D7B8();
-extern int fn_8305D7C0();
-extern int fn_8305DC18();
-extern int fn_8305E0F8();
-extern int fn_8305E6F8();
-extern int fn_83067658();
-extern int fn_8305EC98();
-extern int fn_83060380();
-extern int fn_830603C0();
-extern int fn_830603D0();
-extern int fn_830604F0();
-extern int fn_83060CB0();
-extern int fn_83060CD0();
-extern int fn_83065E50();
-extern int fn_83067658();
+typedef struct PortalIterator_83069310 {
+    int state[4];
+} PortalIterator_83069310;
 
+extern void fn_83060380(PortalIterator_83069310 *it, void *source);
+extern void fn_83060CB0(PortalIterator_83069310 *it);
+extern unsigned char fn_830603C0(PortalIterator_83069310 *it);
+extern void *fn_830603D0(PortalIterator_83069310 *it);
+extern void fn_83060CD0(PortalIterator_83069310 *it);
+extern unsigned int fn_8305D7C0(void *portal);
+extern unsigned char fn_8305DC18(void *portal);
+extern void *fn_83065E50(void);
+extern void fn_8305E0F8(void *portal, void *owner);
+extern void fn_8305EC98(void *portal, void *sourcePortal);
+extern void fn_8305D7B8(void *portal, unsigned int type);
+extern unsigned char fn_8305E6F8(void *portal, float tolerance);
+extern void fn_8305E768(void *portal, float tolerance);
+extern void fn_83067658(void *log, const char *category, const char *message);
+extern int fn_830604F0(void *owner);
 
-unsigned __int64 fn_83069310(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned __int64 param_5)
-
+int fn_83069310(void *source, void *owner, float tolerance, void *log)
 {
-  char cVar4;
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar5;
-  unsigned char auStack_50 [32];
+    PortalIterator_83069310 it;
 
-  fn_83060380(auStack_50,param_2);
-  fn_83060CB0(auStack_50);
-  cVar4 = fn_830603C0(auStack_50);
-  if (cVar4 == '\0') {
-    do {
-      uVar1 = fn_830603D0(auStack_50);
-      fn_83060CD0(auStack_50);
-      iVar3 = fn_8305D7C0(uVar1);
-      if (iVar3 == 0) {
-        if ((param_5 & 0xffffffff) != 0) {
-          uVar5 = 0xffffffff8217ea40;
-          uVar1 = 0xffffffff8217ea00;
-LAB_8306941c:
-          fn_83067658(param_5,uVar5,uVar1);
-        }
-      }
-      else {
-        cVar4 = fn_8305DC18(uVar1);
-        if (cVar4 == '\0') {
-          if ((param_5 & 0xffffffff) != 0) {
-            uVar1 = 0xffffffff8217ea88;
-            uVar5 = 0xffffffff8217eac0;
-            goto LAB_8306941c;
-          }
-        }
-        else {
-          uVar5 = fn_83065E50();
-          fn_8305E0F8(uVar5,param_3);
-          fn_8305EC98(uVar5,uVar1);
-          uVar1 = fn_8305D7C0(uVar1);
-          fn_8305D7B8(uVar5,uVar1);
-          cVar4 = fn_8305E6F8(param_1,uVar5);
-          if (cVar4 == '\0') {
-            if ((param_5 & 0xffffffff) != 0) {
-              fn_83067658(param_5,0xffffffff8217ea80,0xffffffff8217ea48);
+    fn_83060380(&it, source);
+    fn_83060CB0(&it);
+    while (!fn_830603C0(&it)) {
+        void *sourcePortal = fn_830603D0(&it);
+        fn_83060CD0(&it);
+        if (fn_8305D7C0(sourcePortal) == 0) {
+            if (log != 0) {
+                fn_83067658(log, "Warning",
+                            "Portal/Antiportal rejected due to invalid type specification.\n");
             }
-            fn_83067658(param_1,uVar5);
-          }
+        } else if (fn_8305DC18(sourcePortal)) {
+            void *portal = fn_83065E50();
+            fn_8305E0F8(portal, owner);
+            fn_8305EC98(portal, sourcePortal);
+            fn_8305D7B8(portal, fn_8305D7C0(sourcePortal));
+            if (!fn_8305E6F8(portal, tolerance)) {
+                if (log != 0) {
+                    fn_83067658(log, "Warning",
+                                "Non-coplanar portal rejected during portal validation.\n");
+                }
+                fn_8305E768(portal, tolerance);
+            }
+        } else {
+            if (log != 0) {
+                fn_83067658(log, "Warning", "Non-convex portal rejected during portal validation.\n");
+            }
         }
-      }
-      cVar4 = fn_830603C0(auStack_50);
-    } while (cVar4 == '\0');
-  }
-  uVar2 = fn_830604F0(param_3);
-  return (-uVar2 & ~uVar2 & 0xffffffff) >> 0x1f;
+    }
+    return fn_830604F0(owner) > 0;
 }

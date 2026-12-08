@@ -1,59 +1,48 @@
-extern int fn_8265C9E0();
-extern int fn_82897ED8();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
+extern void *memcpy(void *, const void *, unsigned);
+extern void *memset(void *, int, unsigned);
+extern void *fn_8265C9E0(unsigned);
+extern void fn_82897ED8(void *, void *);
 
+typedef struct V_82898308 {
+  int pad;
+  int type;
+  unsigned w[4];
+  unsigned cap;
+} V_82898308;
 
-void fn_82898308(__int64 param_1,__int64 param_2,__int64 param_3,__int64 param_4)
-
+void fn_82898308(V_82898308 *a, int i, V_82898308 *b, int j)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  
-  iVar1 = (int)param_1;
-  iVar2 = (int)param_3;
-  if ((*(int *)(iVar1 + 4) == 9) && (*(int *)(iVar2 + 4) == 7)) {
-    *(unsigned int *)(iVar1 + 4) = 7;
-    lVar7 = param_1 + 8;
-    lVar6 = 4;
-    *(unsigned int *)(iVar1 + 0x18) = *(unsigned int *)(iVar2 + 0xc);
-    do {
-      if (4 < *(unsigned int *)(iVar1 + 0x18)) {
-        uVar5 = fn_8265C9E0(*(unsigned int *)(iVar2 + 0xc));
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(uVar5,0,*(unsigned int *)(iVar2 + 0xc));
+  if (a->type == 9 && b->type == 7) {
+    int k;
+    unsigned *q = a->w;
+    a->type = 7;
+    a->cap = b->w[1];
+    for (k = 0; k < 4; k++) {
+      if (a->cap <= 4) {
+        *q = 0;
+      } else {
+        void *p = fn_8265C9E0(b->w[1]);
+        memset(p, 0, b->w[1]);
+        *q = (unsigned)p;
       }
-      *(unsigned int *)lVar7 = 0;
-      lVar6 = lVar6 + -1;
-      lVar7 = lVar7 + 4;
-    } while (lVar6 != 0);
-  }
-  else {
-    *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar2 + 4);
-  }
-  if (*(int *)(iVar1 + 4) == 7) {
-    iVar3 = (int)((param_4 + 2U & 0x3fffffff) << 2);
-    iVar4 = (int)((param_2 + 2U & 0x3fffffff) << 2);
-    if (*(unsigned int *)(iVar1 + 0x18) < 5) {
-      *(unsigned int *)(iVar4 + iVar1) = *(unsigned int *)(iVar3 + iVar2);
+      q++;
     }
-    else {
-      fn_82F68CC0(*(unsigned int *)(iVar4 + iVar1),*(unsigned int *)(iVar3 + iVar2));
+  } else {
+    a->type = b->type;
+  }
+  if (a->type == 7) {
+    int jj = j + 2;
+    int ii = i + 2;
+    unsigned *wa = (unsigned *)a;
+    unsigned *wb = (unsigned *)b;
+    if (a->cap <= 4) {
+      wa[ii] = wb[jj];
+    } else {
+      memcpy((void *)wa[ii], (void *)wb[jj], a->cap);
     }
+  } else if (a->type == 8) {
+    fn_82897ED8((unsigned *)a + i + 2, (unsigned *)b + j + 2);
+  } else {
+    ((unsigned *)a)[i + 2] = ((unsigned *)b)[j + 2];
   }
-  else if (*(int *)(iVar1 + 4) == 8) {
-    fn_82897ED8((param_2 + 2U & 0x3fffffff) * 4 + param_1,
-                  (param_4 + 2U & 0x3fffffff) * 4 + param_3);
-  }
-  else {
-    *(unsigned int *)((int)((param_2 + 2U & 0xffffffff) << 2) + iVar1) =
-         *(unsigned int *)((int)((param_4 + 2U & 0xffffffff) << 2) + iVar2);
-  }
-  return;
 }
-

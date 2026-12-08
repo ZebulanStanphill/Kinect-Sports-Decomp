@@ -1,49 +1,33 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Owner_8238B1A0 {
+    unsigned char pad0[0xd4];
+    void *animator;
+} Owner_8238B1A0;
 
-extern int fn_822A1630();
-extern int fn_822A1968();
-extern void fn_82359698();
+typedef struct State_8238B1A0 {
+    int pad0;
+    int pad4;
+    Owner_8238B1A0 *owner;
+    float timer;
+    int done;
+} State_8238B1A0;
 
-void fn_8238B1A0(int param_1,float param_2)
+extern void fn_822A1630(void *animator, int anim);
+extern int fn_822A1968(void *animator);
+extern void fn_82359698(Owner_8238B1A0 *owner, int state);
 
+void fn_8238B1A0(State_8238B1A0 *self, float dt)
 {
-  float fVar1;
-  int iVar2;
-  void *pvVar3;
-  
-  if (*(int *)(param_1 + 0x10) == 0) {
-    fVar1 = (float)((double)*(float *)(param_1 + 0xc) - param_2);
-    *(float *)(param_1 + 0xc) = fVar1;
-    if (fVar1 <= 0.0) {
-      *(undefined4 *)(param_1 + 0x10) = 1;
-      fn_822A1630(*(undefined4 *)(*(int *)(param_1 + 8) + 0xd4),6);
+    Owner_8238B1A0 *owner;
+
+    if (self->done == 0) {
+        self->timer = self->timer - dt;
+        if (self->timer <= 0.0f) {
+            self->done = 1;
+            fn_822A1630(self->owner->animator, 6);
+        }
+    } else {
+        owner = self->owner;
+        if (fn_822A1968(owner->animator) == 0)
+            fn_82359698(owner, 15);
     }
-  }
-  else {
-    pvVar3 = *(void **)(param_1 + 8);
-    iVar2 = fn_822A1968(*(void **)((int)pvVar3 + 0xd4));
-    if (iVar2 == 0) {
-      fn_82359698(pvVar3,0xf);
-    }
-  }
-  return;
 }

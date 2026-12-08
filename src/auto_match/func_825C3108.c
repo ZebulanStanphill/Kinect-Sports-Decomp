@@ -1,71 +1,72 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Entry_825C3108 {
+    char padding[0x20];
+    float scale; /* 0x20 */
+    char padding24[0x18];
+    int value;          /* 0x3c */
+    unsigned int flags; /* 0x40 */
+    char padding44[8];
+    void *resource; /* 0x4c */
+} Entry_825C3108;
 
-extern void fn_8251E530();
-extern int fn_825932A8();
-extern int fn_825A2AF8();
-extern int fn_825A2D10();
-extern unsigned int lbl_821CA45C[];
+typedef struct Source_825C3108 {
+    char padding[0x48];
+    void *data;      /* 0x48 */
+    unsigned int id; /* 0x4c */
+    int count;       /* 0x50 */
+} Source_825C3108;
 
-void fn_825C3108(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Options_825C3108 {
+    unsigned int flags; /* 0x00 */
+    char padding[0x28];
+    float scale; /* 0x2c */
+} Options_825C3108;
+
+extern const float lbl_821CA45C[2];
+extern void *fn_825932A8(void *context, unsigned short id);
+extern Entry_825C3108 *fn_825A2AF8(void *context, void *list, void **data, int mode, int count);
+extern void fn_825A2D10(void *context, Entry_825C3108 *entry);
+extern void fn_8251E530(void *list, Entry_825C3108 *entry);
+
+static __forceinline float GetScale(Options_825C3108 *options)
 {
-    unsigned int r6, r7, r10, r11, r26, r27, r28, r29, r30, r31;
-    double f0;
+    if (options->flags & 0x40) {
+        return options->scale;
+    }
+    return lbl_821CA45C[1];
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (76))));
-    r28 = r4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
-    r30 = r5;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (80))));
-    r31 = r3 + (72);
-    r27 = r5 + (560);
-    r4 = (r11 & 0xFFFFu);
-    if (((r10) != (0))) goto L_825C3144;
-L_825C313C:
-    r3 = 0;
-    goto L_825C31E8;
-L_825C3144:
-    r3 = r30;
-    r3 = (unsigned int)fn_825932A8(r3, r4);
-    r26 = r3;
-    if (((r26) == (0))) goto L_825C313C;
-    r7 = r29;
-    r6 = 1;
-    r5 = r31;
-    r4 = r27;
-    r3 = r30;
-    r3 = (unsigned int)fn_825A2AF8(r3, r4, r5);
-    r31 = r3;
-    if (((r31) == (0))) goto L_825C313C;
-    if (((r28) == (0))) goto L_825C31A8;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = ((r11) & 0x00000040u);
-    if (((r11) == (0))) goto L_825C31A8;
-    if (((r11) == (0))) goto L_825C3198;
-    f0 = (double)(*(const float *)(((char *)(r28) + (44))));
-    goto L_825C31A4;
-L_825C3198:
-    r11 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_825C31A4:
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-L_825C31A8:
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r10 = ((r11) & 0x00000008u);
-    if (((r10) == (0))) goto L_825C31E4;
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_825C31E4;
-    r11 = ((r11) & 0x00000002u);
-    if (((r11) != (0))) goto L_825C31E4;
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_825A2D10(r3, r4, r5);
-    r4 = r31;
-    r3 = r27;
-    fn_8251E530(r3, r4);
-    goto L_825C313C;
-L_825C31E4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-L_825C31E8:
-    return;
+int fn_825C3108(Source_825C3108 *source, Options_825C3108 *options, char *context)
+{
+    unsigned short id = (unsigned short)source->id;
+    int count = source->count;
+    void **data = &source->data;
+    void *list = context + 0x230;
+    void *resource;
+    Entry_825C3108 *entry;
+    unsigned int flags;
+    if (source->data == 0) {
+        return 0;
+    }
+    resource = fn_825932A8(context, id);
+    if (resource == 0) {
+        return 0;
+    }
+    entry = fn_825A2AF8(context, list, data, 1, count);
+    if (entry == 0) {
+        return 0;
+    }
+    if (options != 0) {
+        unsigned int enabled = options->flags & 0x40;
+        if (enabled != 0) {
+            entry->scale = GetScale(options);
+        }
+    }
+    entry->resource = resource;
+    flags = entry->flags;
+    if ((flags & 8) == 0 || (flags & 1) != 0 || (flags & 2) != 0) {
+        return entry->value;
+    }
+    fn_825A2D10(context, entry);
+    fn_8251E530(list, entry);
+    return 0;
 }

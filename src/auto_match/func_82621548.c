@@ -1,128 +1,75 @@
-#define NAN(x) ((x) != (x))
-extern int fn_82621800();
-extern int fn_82621870();
-extern unsigned int lbl_821954B0;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821956BC;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Smoother_82621548 {
+    float target;   /* 0x00 */
+    float value;    /* 0x04 */
+    float rateDown; /* 0x08 */
+    float rateUp;   /* 0x0c */
+    float holdLow;  /* 0x10 */
+    float holdHigh; /* 0x14 */
+    float delta;    /* 0x18 */
+    float min;      /* 0x1c */
+    float max;      /* 0x20 */
+    int isAngle;    /* 0x24 */
+} Smoother_82621548;
 
+extern double __fctid(double);
+extern double __fcfid(double);
+extern float fn_82621800(float from, float to, float dt, float rate);
+extern float fn_82621870(float from, float to, float rate, float dt);
 
-double fn_82621548(double param_1,float *param_2)
-
+static __forceinline float Clamp(float lo, float hi, float v)
 {
-  float fVar1;
-  unsigned __int64 *puVar2;
-  double dVar3;
-  double dVar4;
-  double extraout_f1;
-  double extraout_f1_00;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  
-  dVar3 = (double)(float)((double)param_2[4] - param_1);
-  dVar6 = (double)(float)((double)param_2[5] - param_1);
-  dVar5 = (double)*param_2;
-  dVar9 = (double)ltcg_pool_0_0f;
-  dVar8 = (double)param_2[1];
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((dVar3 < dVar9) << 2) | (unsigned int)(NAN(dVar3) || NAN(dVar9)) << 2)) < 0.0)
-  {
-    dVar3 = dVar9;
-  }
-  if (*(float *)(&lbl_821954D8 +
-                ((unsigned int)(unsigned char)((dVar6 < dVar9) << 2) | (unsigned int)(NAN(dVar6) || NAN(dVar9)) << 2)) < 0.0)
-  {
-    dVar6 = dVar9;
-  }
-  param_2[4] = (float)dVar3;
-  param_2[5] = (float)dVar6;
-  if (param_2[9] == 0.0) {
-    if (dVar8 <= dVar5) {
-      fVar1 = param_2[3];
-    }
-    else {
-      fVar1 = param_2[2];
-    }
-    dVar4 = (double)(float)(dVar5 - (double)param_2[7]);
-    puVar2 = &lbl_821954B0;
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar4 < dVar9) << 2) | (unsigned int)(NAN(dVar4) || NAN(dVar9)) << 2)) <
-        0.0) {
-      dVar5 = (double)param_2[7];
-    }
-    dVar7 = (double)(float)(dVar5 - (double)param_2[8]);
-    dVar4 = (double)param_2[8];
-    if (*(float *)(&lbl_821954D8 +
-                  ((unsigned int)(unsigned char)((dVar7 < dVar9) << 2) | (unsigned int)(NAN(dVar7) || NAN(dVar9)) << 2)) <
-        0.0) {
-      dVar4 = dVar5;
-    }
-    if (((dVar8 < dVar4) && (dVar6 == dVar9)) || ((dVar4 < dVar8 && (dVar3 == dVar9)))) {
-      puVar2 = &lbl_821954B0;
-      param_2 = (float *)fn_82621800(dVar8,dVar4,param_1,(double)fVar1);
-      param_2[1] = (float)extraout_f1_00;
-    }
-    dVar3 = (double)(float)((double)param_2[1] - (double)param_2[7]);
-    dVar5 = (double)param_2[1];
-    if (*(float *)((int)puVar2 +
-                  ((unsigned int)(unsigned char)((dVar3 < dVar9) << 2) | (unsigned int)(NAN(dVar3) || NAN(dVar9)) << 2) +
-                  0x28) < 0.0) {
-      dVar5 = (double)param_2[7];
-    }
-    dVar6 = (double)(float)(dVar5 - (double)param_2[8]);
-    dVar3 = (double)param_2[8];
-    if (*(float *)((int)puVar2 +
-                  ((unsigned int)(unsigned char)((dVar6 < dVar9) << 2) | (unsigned int)(NAN(dVar6) || NAN(dVar9)) << 2) +
-                  0x28) < 0.0) {
-      dVar3 = dVar5;
-    }
-    dVar8 = dVar3 - dVar8;
-  }
-  else {
-    dVar4 = (double)param_2[7];
-    puVar2 = &lbl_821954B0;
-    if ((double)lbl_821956BC < dVar4) {
-      dVar7 = dVar5;
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)(((double)(float)(dVar5 - dVar4) < dVar9) << 2) |
-                    (unsigned int)(NAN((double)(float)(dVar5 - dVar4)) || NAN(dVar9)) << 2)) < 0.0) {
-        dVar7 = dVar4;
-      }
-      dVar4 = (double)(float)(dVar7 - (double)param_2[8]);
-      dVar5 = (double)param_2[8];
-      if (*(float *)(&lbl_821954D8 +
-                    ((unsigned int)(unsigned char)((dVar4 < dVar9) << 2) | (unsigned int)(NAN(dVar4) || NAN(dVar9)) << 2)) <
-          0.0) {
-        dVar5 = dVar7;
-      }
-    }
-    if ((dVar3 == dVar9) && (dVar6 == dVar9)) {
-      puVar2 = &lbl_821954B0;
-      param_2 = (float *)fn_82621870(dVar8,dVar5,(double)param_2[3],param_1);
-      param_2[1] = (float)extraout_f1;
-    }
-    dVar3 = (double)(float)((double)param_2[1] - (double)param_2[7]);
-    dVar5 = (double)param_2[1];
-    if (*(float *)((int)puVar2 +
-                  ((unsigned int)(unsigned char)((dVar3 < dVar9) << 2) | (unsigned int)(NAN(dVar3) || NAN(dVar9)) << 2) +
-                  0x28) < 0.0) {
-      dVar5 = (double)param_2[7];
-    }
-    dVar6 = (double)(float)(dVar5 - (double)param_2[8]);
-    dVar3 = (double)param_2[8];
-    if (*(float *)((int)puVar2 +
-                  ((unsigned int)(unsigned char)((dVar6 < dVar9) << 2) | (unsigned int)(NAN(dVar6) || NAN(dVar9)) << 2) +
-                  0x28) < 0.0) {
-      dVar3 = dVar5;
-    }
-    fVar1 = (float)(dVar3 - dVar8) * *(float *)(puVar2 + 0x1c);
-    dVar8 = ((double)fVar1 - (double)(__int64)fVar1) * (double)puVar2[0x1e];
-  }
-  param_2[6] = (float)dVar8;
-  param_2[1] = (float)dVar3;
-  return dVar3;
+    v = v - lo >= 0.0f ? v : lo;
+    return v - hi >= 0.0f ? hi : v;
 }
 
+static __forceinline float WrapAngle(float angle)
+{
+    float turns = angle * 0.15915494f;
+    float rounded = (float)__fcfid(__fctid(turns));
+    return (float)(((double)turns - rounded) * 6.2831854820251465);
+}
+
+float fn_82621548(Smoother_82621548 *s, float dt)
+{
+    float holdLow;
+    float holdHigh;
+    float target;
+    float current;
+    float rate;
+    float value;
+    float delta;
+
+    holdLow = s->holdLow - dt;
+    holdHigh = s->holdHigh - dt;
+    holdLow = holdLow >= 0.0f ? holdLow : 0.0f;
+    holdHigh = holdHigh >= 0.0f ? holdHigh : 0.0f;
+    s->holdLow = holdLow;
+    s->holdHigh = holdHigh;
+    target = s->target;
+    current = s->value;
+    if (s->isAngle) {
+        if (s->min > -3.1415927f) {
+            target = Clamp(s->min, s->max, target);
+        }
+        if (holdLow == 0.0f && holdHigh == 0.0f) {
+            s->value = fn_82621870(current, target, s->rateUp, dt);
+        }
+        value = Clamp(s->min, s->max, s->value);
+        delta = WrapAngle(value - current);
+    } else {
+        if (target < current) {
+            rate = s->rateDown;
+        } else {
+            rate = s->rateUp;
+        }
+        target = Clamp(s->min, s->max, target);
+        if ((target > current && holdHigh == 0.0f) || (target < current && holdLow == 0.0f)) {
+            s->value = fn_82621800(current, target, dt, rate);
+        }
+        value = Clamp(s->min, s->max, s->value);
+        delta = value - current;
+    }
+    s->delta = delta;
+    s->value = value;
+    return value;
+}

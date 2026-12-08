@@ -1,98 +1,97 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Player_823E88F0 {
+    char pad0[0x110];
+    int widget; /* 0x110 */
+    char pad114[0x1ec - 0x114];
+    int isKeeper; /* 0x1ec */
+} Player_823E88F0;
 
-extern unsigned int fn_822ABA88();
-extern int fn_822ACB68();
-extern void fn_822AF138();
-extern int fn_823D2A18();
-extern int fn_82526C70();
+typedef struct Roster_823E88F0 {
+    char pad0[0x8];
+    unsigned int count; /* 0x08 */
+    char padc[0x48 - 0xc];
+    void *zones; /* 0x48 */
+} Roster_823E88F0;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Team_823E88F0 {
+    Roster_823E88F0 **rosters; /* 0x00 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} Team_823E88F0;
 
-void fn_823E88F0(int *param_1,int *param_2,int *param_3,int param_4)
+typedef struct Match_823E88F0 {
+    int side;               /* 0x00 */
+    int zone;               /* 0x04 */
+    unsigned int marked[3]; /* 0x08 */
+} Match_823E88F0;
 
+typedef struct Slot_823E88F0 {
+    char pad0[0x20];
+    unsigned int player; /* 0x20 */
+    char pad24[0xc];
+} Slot_823E88F0;
+
+typedef struct TeamList_823E88F0 {
+    Team_823E88F0 **items; /* 0x0 */
+} TeamList_823E88F0;
+
+typedef struct WidgetList_823E88F0 {
+    int *items; /* 0x0 */
+} WidgetList_823E88F0;
+
+extern int fn_82526C70(char *buf, int size, const char *fmt, ...);
+extern void fn_822AF138(int widget, int state);
+extern const char *fn_823D2A18(int zone);
+extern int fn_822ACB68(void *zones, const char *name);
+extern Player_823E88F0 *fn_822ABA88(Roster_823E88F0 *roster, unsigned int index);
+
+static __forceinline Roster_823E88F0 *CurrentRoster(Team_823E88F0 *team)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  void *pvVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  uint *puVar8;
-  uint *puVar9;
-  uint uVar10;
-  uint *puVar11;
-  undefined1 auStack_d0 [128];
-  
-  iVar1 = *param_1;
-  iVar5 = (uint)(iVar1 == 0) * 4;
-  piVar2 = *(int **)(*param_2 + iVar1 * 4);
-  piVar3 = *(int **)(iVar5 + *param_2);
-  fn_822AF138(*(void **)(iVar1 * 4 + *param_3),0xb);
-  iVar6 = fn_823D2A18(param_1[1]);
-  fn_82526C70(auStack_d0,0x80,0xffffffff821b6ba4,iVar6);
-  fn_822ACB68(*(void **)(*(int *)(piVar2[4] * 4 + *piVar2) + 0x48),auStack_d0);
-  uVar10 = 0;
-  pvVar4 = *(void **)(piVar2[4] * 4 + *piVar2);
-  if (*(int *)((int)pvVar4 + 8) != 0) {
-    puVar11 = (uint *)(iVar1 * 0x150 + param_4 + 0x20);
-    do {
-      uVar7 = fn_822ABA88(pvVar4,uVar10);
-      *puVar11 = uVar10;
-      if (*(int *)(uVar7 + 0x1ec) == 0) {
-        puVar8 = (uint *)(param_1 + 5);
-        puVar9 = (uint *)(param_1 + 2);
-        if (puVar9 != puVar8) {
-          do {
-            if (*puVar9 == uVar10) break;
-            puVar9 = puVar9 + 1;
-          } while (puVar9 != puVar8);
-          iVar6 = 2;
-          if (puVar9 != puVar8) goto LAB_823e89fc;
+    return team->rosters[team->current];
+}
+
+static __forceinline unsigned int *Find(unsigned int *first, unsigned int *last, unsigned int value)
+{
+    for (; first != last; first++) {
+        if (*first == value) {
+            break;
         }
-        iVar6 = 0x16;
-      }
-      else {
-        iVar6 = 0x12;
-      }
-LAB_823e89fc:
-      fn_822AF138(*(void **)(uVar7 + 0x110),iVar6);
-      uVar10 = uVar10 + 1;
-      puVar11 = puVar11 + 0xc;
-      pvVar4 = *(void **)(piVar2[4] * 4 + *piVar2);
-    } while (uVar10 < *(uint *)((int)pvVar4 + 8));
-  }
-  fn_822AF138(*(void **)(iVar5 + *param_3),0xc);
-  uVar10 = 0;
-  pvVar4 = *(void **)(piVar3[4] * 4 + *piVar3);
-  if (*(int *)((int)pvVar4 + 8) != 0) {
-    do {
-      uVar7 = fn_822ABA88(pvVar4,uVar10);
-      *(uint *)(((uint)(iVar1 == 0) * 7 + uVar10) * 0x30 + param_4 + 0x20) = uVar10;
-      fn_822AF138(*(void **)(uVar7 + 0x110),
-                  (-(uint)(*(int *)(uVar7 + 0x1ec) != 0) & 0xfffffffe) + 10);
-      uVar10 = uVar10 + 1;
-      pvVar4 = *(void **)(piVar3[4] * 4 + *piVar3);
-    } while (uVar10 < *(uint *)((int)pvVar4 + 8));
-  }
-  return;
+    }
+    return first;
+}
+
+void fn_823E88F0(Match_823E88F0 *self, TeamList_823E88F0 *teams, WidgetList_823E88F0 *widgets,
+                 Slot_823E88F0 (*slots)[7])
+{
+    int side;
+    int other;
+    Team_823E88F0 *own;
+    Team_823E88F0 *opponent;
+    char name[128];
+    unsigned int i;
+    Player_823E88F0 *player;
+    int state;
+
+    side = self->side;
+    other = side == 0;
+    own = teams->items[side];
+    opponent = teams->items[other];
+    fn_822AF138(widgets->items[side], 0xb);
+    fn_82526C70(name, sizeof(name), "default_zone%sattack", fn_823D2A18(self->zone));
+    fn_822ACB68(CurrentRoster(own)->zones, name);
+    for (i = 0; i < CurrentRoster(own)->count; i++) {
+        player = fn_822ABA88(CurrentRoster(own), i);
+        slots[side][i].player = i;
+        if (player->isKeeper != 0) {
+            state = 0x12;
+        } else {
+            state = Find(self->marked, self->marked + 3, i) != self->marked + 3 ? 2 : 0x16;
+        }
+        fn_822AF138(player->widget, state);
+    }
+    fn_822AF138(widgets->items[other], 0xc);
+    for (i = 0; i < CurrentRoster(opponent)->count; i++) {
+        player = fn_822ABA88(CurrentRoster(opponent), i);
+        ((Slot_823E88F0 *)slots)[other * 7 + i].player = i;
+        fn_822AF138(player->widget, player->isKeeper != 0 ? 8 : 10);
+    }
 }

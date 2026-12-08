@@ -1,91 +1,56 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Rect_82747298 { double x0, y0, x1, y1; } Rect_82747298;
+typedef struct Iface_82747298 Iface_82747298;
+typedef struct IfaceVt_82747298 { void *f0, *f4; int (*GetType)(Iface_82747298 *); } IfaceVt_82747298;
+struct Iface_82747298 { IfaceVt_82747298 *vt; };
+typedef struct Value_82747298 { char pad[8]; unsigned int flags; char padc[4]; Iface_82747298 iface; } Value_82747298;
+typedef struct Result_82747298 { unsigned char type; char pad[3]; unsigned char value; } Result_82747298;
+typedef struct Ctx_82747298 {
+    int f0;
+    Result_82747298 *result;
+    unsigned int f8;
+    char padc[0xc];
+    int f18;
+    int count;
+} Ctx_82747298;
 
-extern int fn_826824B0();
-extern int fn_82695468();
-extern void fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696958();
-extern int fn_827459D8();
+extern double lbl_82005710;
+extern unsigned char fn_82695468(Ctx_82747298 *ctx, int type);
+extern void fn_826954C0(Ctx_82747298 *ctx, const char *name, int a, int b);
+extern int fn_826957D0(Ctx_82747298 *ctx, int a);
+extern void fn_826959C8(Result_82747298 *r);
+extern Value_82747298 *fn_82696958(int a, int b);
+extern void fn_827459D8(void *o, int b, Rect_82747298 *out);
+extern void fn_826824B0(Value_82747298 *v);
 
-/* WARNING: Inlined function: __savegprlr_29 */
-
-void fn_82747298(void *param_1)
-
+void fn_82747298(Ctx_82747298 *ctx)
 {
-  undefined4 uVar1;
-  undefined1 *puVar2;
-  undefined8 uVar3;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  longlong lVar4;
-  undefined1 uVar8;
-  double dStack_60;
-  double dStack_58;
-  double dStack_50;
-  double dStack_48;
-  double dStack_40;
-  double dStack_38;
-  double dStack_30;
-  double dStack_28;
-  
-  uVar8 = 0;
-  if (0 < *(int *)((int)param_1 + 0x1c)) {
-    uVar1 = *(undefined4 *)((int)param_1 + 0x18);
-    uVar3 = fn_826957D0(param_1,0);
-    iVar5 = fn_82696958(uVar3,uVar1);
-    if ((iVar5 != 0) &&
-       (iVar6 = (**(code **)(*(int *)(iVar5 + 0x10) + 8))(iVar5 + 0x10), iVar6 == 0x11)) {
-      uVar7 = fn_82695468(param_1,0x11);
-      if ((uVar7 & 0xff) == 0) {
-        fn_826954C0(param_1,"Rectangle");
-        return;
-      }
-      lVar4 = (ulonglong)*(uint *)((int)param_1 + 8) - 0x10;
-      if ((ulonglong)*(uint *)((int)param_1 + 8) == 0) {
-        lVar4 = 0;
-      }
-      *(uint *)(iVar5 + 8) = *(int *)(iVar5 + 8) + 1U & 0x8fffffff;
-      dStack_60 = 0.0;
-      dStack_58 = 0.0;
-      dStack_50 = 0.0;
-      dStack_48 = 0.0;
-      dStack_40 = 0.0;
-      dStack_38 = 0.0;
-      dStack_30 = 0.0;
-      dStack_28 = 0.0;
-      fn_827459D8(lVar4,*(undefined4 *)((int)param_1 + 0x18),&dStack_60);
-      fn_827459D8(iVar5,*(undefined4 *)((int)param_1 + 0x18),&dStack_40);
-      if ((((dStack_60 != dStack_40) || (dStack_50 != dStack_30)) || (dStack_58 != dStack_38)) ||
-         (uVar8 = 1, dStack_48 != dStack_28)) {
-        uVar8 = 0;
-      }
-      fn_826824B0(iVar5);
+    Result_82747298 *r;
+    Value_82747298 *v;
+    void *self;
+    unsigned char eq = 0;
+    Rect_82747298 a, b;
+    double z;
+
+    if (0 < ctx->count) {
+        int key = ctx->f18;
+        v = fn_82696958(fn_826957D0(ctx, 0), key);
+        if (v != 0 && v->iface.vt->GetType(&v->iface) == 0x11) {
+            if (fn_82695468(ctx, 0x11) == 0) {
+                fn_826954C0(ctx, "Rectangle", 0, 0);
+                return;
+            }
+            self = ctx->f8 != 0 ? (void *)(ctx->f8 - 16) : 0;
+            z = lbl_82005710;
+            v->flags = (v->flags + 1) & 0x8fffffff;
+            a.x0 = z; a.y0 = z; a.x1 = z; a.y1 = z; b.x0 = z; b.y0 = z; b.x1 = z; b.y1 = z;
+            fn_827459D8(self, ctx->f18, &a);
+            fn_827459D8(v, ctx->f18, &b);
+            eq = (a.x0 == b.x0 && a.x1 == b.x1 && a.y0 == b.y0 && a.y1 == b.y1);
+            fn_826824B0(v);
+        }
     }
-  }
-  puVar2 = *(undefined1 **)((int)param_1 + 4);
-  fn_826959C8(puVar2);
-  puVar2[4] = uVar8;
-  *puVar2 = 2;
-  return;
+    r = ctx->result;
+    fn_826959C8(r);
+    r->value = eq;
+    r->type = 2;
 }

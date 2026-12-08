@@ -1,23 +1,18 @@
-extern int fn_82CED5B8();
-
+typedef struct Elem_82E04D98 { int a; int b; } Elem_82E04D98;
+typedef struct Arr_82E04D98 { Elem_82E04D98 *data; int count; } Arr_82E04D98;
+extern void fn_82CED5B8(void *p);
 
 void fn_82E04D98(int param_1)
-
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = (unsigned __int64)*(unsigned int *)(param_1 + 0xc);
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-  if (0 < (int)*(unsigned int *)(param_1 + 0xc)) {
+  Arr_82E04D98 *arr = (Arr_82E04D98 *)(param_1 + 0x8);
+  int n = arr->count;
+  Elem_82E04D98 *e = arr->data;
+  if (n > 0) {
     do {
-      fn_82CED5B8(uVar2 + 4);
-      fn_82CED5B8(uVar2);
-      uVar1 = uVar1 - 1;
-      uVar2 = uVar2 + 8;
-    } while (uVar1 != 0);
+      fn_82CED5B8(&e->b);
+      fn_82CED5B8(e);
+      e++;
+    } while (--n);
   }
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  return;
+  arr->count = 0;
 }
-

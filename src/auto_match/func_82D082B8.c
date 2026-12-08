@@ -1,21 +1,21 @@
-typedef unsigned char bool;
-extern unsigned int lbl_82002AE0;
+double __fsel(double a, double b, double c);
+double fabs(double x);
 
-
-bool fn_82D082B8(double param_1,float *param_2)
-
+static __forceinline float max2(float x, float y)
 {
-  float fVar1;
-  float fVar2;
-  
-  fVar1 = ABS(*param_2);
-  if (ABS(*param_2) - ABS(param_2[1]) < 0.0) {
-    fVar1 = ABS(param_2[1]);
-  }
-  fVar2 = ABS(param_2[2]);
-  if (ABS(param_2[2]) - fVar1 < 0.0) {
-    fVar2 = fVar1;
-  }
-  return ABS((double)(fVar2 - lbl_82002AE0)) < param_1;
+    return (float)__fsel(x - y, x, y);
 }
 
+static __forceinline float absf(float x)
+{
+    return (float)fabs(x);
+}
+
+unsigned char fn_82D082B8(const float *v, float epsilon)
+{
+    float a = (float)fabs(v[0]);
+    float b = (float)fabs(v[1]);
+    float c = (float)fabs(v[2]);
+    float m = max2(max2(a, b), c);
+    return (float)fabs(m - 1.0f) < epsilon;
+}

@@ -1,254 +1,103 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_8223C610();
-extern __vector4 fn_823BE0B8();
-extern float fn_828E5538();
-extern int fn_82F622E0();
+typedef struct Serializer Serializer;
 
-__vector4 fn_823BD910(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct SerializerVTable {
+    void *reserved[5];
+    void (*Read)(Serializer *self, void *reader, void *value);
+} SerializerVTable;
+
+struct Serializer {
+    SerializerVTable *vt;
+};
+
+typedef struct Owner {
+    void *reserved[2];
+    Serializer *points;
+    Serializer *vector;
+    Serializer *last;
+} Owner;
+
+typedef struct Data {
+    char reserved00[0x10];
+    __vector4 first;
+    __vector4 second;
+    char points[20][0x10];
+    unsigned char enabled;
+    char reserved171[0xf];
+    __vector4 vector;
+    unsigned int last;
+    unsigned int flags[1];
+} Data;
+
+extern unsigned int fn_8223C610(void *reader, unsigned int bits, unsigned char *ok, unsigned int context);
+extern __vector4 fn_823BE0B8(void *reader);
+struct BitReader_828E5538;
+extern float fn_828E5538(struct BitReader_828E5538 *reader, int intBits, int fracBits);
+extern __declspec(noreturn) void fn_82F622E0(const char *msg);
+
+void fn_823BD910(Owner *self, void *reader, Data *data)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v127;
-    unsigned int ctr = 0;
+    __vector4 first = fn_823BE0B8(reader);
+    float scalar = fn_828E5538((struct BitReader_828E5538 *)reader, 11, 4);
+    __vector4 second = fn_823BE0B8(reader);
+    __vector4 vector;
+    char point[0x10];
+    unsigned int i;
+    unsigned int mask;
+    unsigned int one = 1;
+    unsigned int *word;
+    unsigned char bit;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r29 = r3;
-    r3 = r4;
-    r31 = r4;
-    r30 = r5;
-    v1 = fn_823BE0B8(r3);
-    r3 = r31;
-    v127 = v1;
-    r5 = 4;
-    r4 = 11;
-    f1 = fn_828E5538(r3, r4, r5);
-    r3 = r31;
-    f31 = f1;
-    v1 = fn_823BE0B8(r3);
-    if (((r30) == (0))) goto L_823BDC0C;
-    r11 = 16;
-    r10 = 32;
-    r5 = r30 + (48);
-    r4 = r31;
-    *(__vector4 *)(((const char *)(r30) + (16))) = v127;
-    *(float *)(((char *)(r30) + (28))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r30) + (32))) = v1;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r5 = r30 + (64);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (80);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (96);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (112);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (128);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (144);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (160);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (176);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (192);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (208);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (224);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (240);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (256);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (272);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (288);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (304);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (320);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (336);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30 + (352);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_823BDBA8:
-    r6 = 0;
-    r5 = 0;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_8223C610(r3, r4, r5);
-    r11 = r3 + (-1);
-    if (((r30) == (0))) goto L_823BDBD0;
-    *(unsigned char *)(((char *)(r30) + (368))) = (unsigned char)(r11);
-L_823BDBD0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r30) == (0))) goto L_823BDC38;
-    r11 = ((unsigned int)stack) + (80);
-    r10 = 384;
-    r5 = r30 + (400);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r30) + (384))) = v0;
-    goto L_823BDC3C;
-L_823BDC0C:
-    r28 = 20;
-L_823BDC10:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r28 = r28 + (-1);
-    if (((r28) != (0))) goto L_823BDC10;
-    goto L_823BDBA8;
-L_823BDC38:
-    r5 = 0;
-L_823BDC3C:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r4 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = 0;
-    r28 = 1;
-L_823BDC5C:
-    r6 = 0;
-    r5 = 0;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_8223C610(r3, r4, r5);
-    r11 = r3 + (-1);
-    if (((r30) == (0))) goto L_823BDCB4;
-    r11 = r30 + (404);
-    if (((r29) >= (20))) goto L_823BDCD4;
-    r10 = (r10 & 0xFFu);
-    r10 = (((r29 << 29) | (r29 >> 3)) & 0x1FFFFFFCu);
-    r9 = (r29 & 0x1Fu);
-    r9 = (r28 << (r9 & 31));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    if (((r10) == (0))) goto L_823BDCAC;
-    r9 = (r9 | r8);
-    goto L_823BDCB0;
-L_823BDCAC:
-    r9 = (r8 & ~r9);
-L_823BDCB0:
-    *(unsigned int *)(((const char *)(r10) + (int)(r11))) = (unsigned int)(r9);
-L_823BDCB4:
-    r29 = r29 + (1);
-    if (((r29) < (20))) goto L_823BDC5C;
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
-L_823BDCD4:
-    r3 = (unsigned int)fn_82F622E0(r3, r4, r5);
+    if (data != 0) {
+        data->first = first;
+        data->first.vector4_f32[3] = scalar;
+        data->second = second;
+        self->points->vt->Read(self->points, reader, data->points[0]);
+        self->points->vt->Read(self->points, reader, data->points[1]);
+        self->points->vt->Read(self->points, reader, data->points[2]);
+        self->points->vt->Read(self->points, reader, data->points[3]);
+        self->points->vt->Read(self->points, reader, data->points[4]);
+        self->points->vt->Read(self->points, reader, data->points[5]);
+        self->points->vt->Read(self->points, reader, data->points[6]);
+        self->points->vt->Read(self->points, reader, data->points[7]);
+        self->points->vt->Read(self->points, reader, data->points[8]);
+        self->points->vt->Read(self->points, reader, data->points[9]);
+        self->points->vt->Read(self->points, reader, data->points[10]);
+        self->points->vt->Read(self->points, reader, data->points[11]);
+        self->points->vt->Read(self->points, reader, data->points[12]);
+        self->points->vt->Read(self->points, reader, data->points[13]);
+        self->points->vt->Read(self->points, reader, data->points[14]);
+        self->points->vt->Read(self->points, reader, data->points[15]);
+        self->points->vt->Read(self->points, reader, data->points[16]);
+        self->points->vt->Read(self->points, reader, data->points[17]);
+        self->points->vt->Read(self->points, reader, data->points[18]);
+        self->points->vt->Read(self->points, reader, data->points[19]);
+    } else {
+        for (i = 20; i != 0; --i)
+            self->points->vt->Read(self->points, reader, point);
+    }
+
+    bit = fn_8223C610(reader, 1, 0, 0) != 0;
+    if (data != 0)
+        data->enabled = bit;
+    self->vector->vt->Read(self->vector, reader, &vector);
+    if (data != 0)
+        data->vector = vector;
+    self->last->vt->Read(self->last, reader, data != 0 ? &data->last : 0);
+
+    for (i = 0; i < 20; ++i) {
+        bit = fn_8223C610(reader, 1, 0, 0) != 0;
+        if (data != 0) {
+            if (i >= 20)
+                fn_82F622E0("invalid bitset<N> position");
+            word = data->flags;
+            word += i >> 5;
+            mask = one << (i & 31);
+            if (bit)
+                *word |= mask;
+            else
+                *word &= ~mask;
+        }
+    }
 }

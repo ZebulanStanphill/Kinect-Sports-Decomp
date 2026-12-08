@@ -1,54 +1,48 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_820D26B0[];
-extern unsigned int lbl_820D26C0[];
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vrfiz(__vector4 v);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
 
-void fn_82A959A8(__vector4 v1)
+extern const __vector4 lbl_820D26B0;    /* 64/255, 96/255, 192/255, 1/1023: segment limits and output scale */
+extern const __vector4 lbl_820D26C0;    /* 255, -64, -256, -1024: input scale and segment offsets */
+
+__vector4 fn_82A959A8(__vector4 v)
 {
-    unsigned int r10 = 0, r11 = 0;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 four, two, eight, one, half256, half128;
+    __vector4 k, l, scaled, a, b, c, ta, tb, ra, rb, s1, s2, s3, r;
 
-    r11 = (unsigned int)&lbl_820D26C0;
-    v63 = __vspltisw(0x4);
-    v59 = __vspltisw(0x2);
-    v61 = v1;
-    r11 = (unsigned int)&lbl_820D26C0;
-    v62 = __vspltisw(0x8);
-    v60 = __vspltisw(0x1);
-    r10 = (unsigned int)&lbl_820D26B0;
-    v7 = __vcfsx(v63, 0x0);
-    v13 = __vcfsx(v59, 0x0);
-    r10 = (unsigned int)&lbl_820D26B0;
-    v5 = __vcfsx(v62, 0x0);
-    v63 = *(const __vector4 *)(r11);
-    v58 = __vcfsx(v60, 0x8);
-    v60 = __vcfsx(v60, 0x7);
-    v59 = __vspltw(v63, 0x0);
-    v10 = __vspltw(v63, 0x2);
-    v62 = *(const __vector4 *)(r10);
-    v6 = __vspltw(v63, 0x3);
-    v11 = __vspltw(v63, 0x1);
-    v0 = __vmulfp(v61, v59);
-    v63 = __vspltw(v62, 0x2);
-    v59 = __vspltw(v62, 0x1);
-    v57 = __vspltw(v62, 0x0);
-    v62 = __vspltw(v62, 0x3);
-    v12 = __vcmpgtfp(v63, v61);
-    v8 = __vcmpgtfp(v59, v61);
-    v9 = __vcmpgtfp(v57, v61);
-    v7 = __vmaddfp(v0, v7, v10);
-    v6 = __vmaddfp(v0, v5, v6);
-    v10 = __vmaddfp(v0, v13, v11);
-    v63 = __vmulfp(v7, v58);
-    v60 = __vmulfp(v6, v60);
-    v63 = __vrfiz(v63);
-    v60 = __vrfiz(v60);
-    v13 = __vaddfp(v7, v63);
-    v11 = __vaddfp(v6, v60);
-    v12 = __vsel(v11, v13, v12);
-    v13 = __vsel(v12, v10, v8);
-    v12 = __vsel(v13, v0, v9);
-    v1 = __vmulfp(v12, v62);
-    v1 = __vrlimi(v1, v61, 0x1, 0);
-    return;
+    four = __vspltisw(4);
+    two = __vspltisw(2);
+    eight = __vspltisw(8);
+    one = __vspltisw(1);
+    four = __vcfsx(four, 0);
+    two = __vcfsx(two, 0);
+    eight = __vcfsx(eight, 0);
+    half256 = __vcfsx(one, 8);
+    half128 = __vcfsx(one, 7);
+    k = lbl_820D26C0;
+    l = lbl_820D26B0;
+    scaled = __vmulfp(v, __vspltw(k, 0));
+    a = __vmaddfp(scaled, four, __vspltw(k, 2));
+    b = __vmaddfp(scaled, eight, __vspltw(k, 3));
+    c = __vmaddfp(scaled, two, __vspltw(k, 1));
+    ta = __vrfiz(__vmulfp(a, half256));
+    tb = __vrfiz(__vmulfp(b, half128));
+    ra = __vaddfp(a, ta);
+    rb = __vaddfp(b, tb);
+    s1 = __vsel(rb, ra, __vcmpgtfp(__vspltw(l, 2), v));
+    s2 = __vsel(s1, c, __vcmpgtfp(__vspltw(l, 1), v));
+    s3 = __vsel(s2, scaled, __vcmpgtfp(__vspltw(l, 0), v));
+    r = __vmulfp(s3, __vspltw(l, 3));
+    return __vrlimi(r, v, 1, 0);
 }

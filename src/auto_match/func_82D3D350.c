@@ -1,113 +1,67 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __vsubfp(__vector4, __vector4);
+__vector4 __vmsum3fp(__vector4, __vector4);
+__vector4 __vmrghw(__vector4, __vector4);
 
-extern int KeTlsGetValue();
-extern int fn_82CE50D8();
-extern unsigned int lbl_82132D00[];
-extern unsigned int lbl_8323B4A0[];
+typedef struct Rec_82D3D350 { const char *name; unsigned tb; int pad; } Rec_82D3D350;
+typedef struct Prof_82D3D350 { int pad0; Rec_82D3D350 *cur; int pad8; Rec_82D3D350 *end; } Prof_82D3D350;
+typedef struct Raw_82D3D350 { unsigned __int64 q[6]; } Raw_82D3D350;
+typedef union M3_82D3D350 { Raw_82D3D350 raw; __vector4 r[3]; } M3_82D3D350;
+struct If_82D3D350;
+typedef struct IfVt_82D3D350 { char pad[0x20]; void (*f20)(char *, struct If_82D3D350 *, M3_82D3D350 *, void *); } IfVt_82D3D350;
+typedef struct If_82D3D350 { IfVt_82D3D350 *vt; } If_82D3D350;
+typedef struct Obj_82D3D350 { char pad0[0x18]; If_82D3D350 *m18; char pad1[4]; __vector4 b[4]; } Obj_82D3D350;
+typedef struct Ctx_82D3D350 { __vector4 v0; char pad[0x30]; int cnt; } Ctx_82D3D350;
 
-__vector4 fn_82D3D350(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+extern void *KeTlsGetValue(unsigned);
+extern unsigned __int64 __mftb(void);
+extern unsigned lbl_8323B4A0;
+extern __vector4 lbl_82132D00;
+extern void fn_82CE50D8(Ctx_82D3D350 *, __vector4 *, __vector4 *);
+
+char *fn_82D3D350(char *ret, Obj_82D3D350 *o, M3_82D3D350 *mp, Ctx_82D3D350 *c)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
-
-    r26 = (unsigned int)&lbl_8323B4A0;
-    r27 = r3;
-    r28 = r4;
-    r29 = r5;
-    r30 = r6;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D3D3A4;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D3D3A4:
-    r9 = 6;
-    r10 = ((unsigned int)stack) + (88);
-    r11 = r29 + (-8);
-    ctr = r9;
-L_82D3D3B4:
-    if (--ctr != 0) goto L_82D3D3B4;
-    r31 = r28 + (32);
-    v0 = *(const __vector4 *)(r29);
-    r9 = 48;
-    r11 = 16;
-    r10 = 32;
-    r8 = (unsigned int)&lbl_82132D00;
-    v13 = *(const __vector4 *)(r31);
-    r7 = ((unsigned int)stack) + (96);
-    v11 = *(const __vector4 *)(((const char *)(r31) + (48)));
-    v4 = v13;
-    v10 = v11;
-    v12 = *(const __vector4 *)(((const char *)(r29) + (16)));
-    v9 = __vsubfp(v0, v11);
-    v7 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    v5 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v6 = v7;
-    v3 = v5;
-    r4 = (unsigned int)&lbl_82132D00;
-    v8 = __vsubfp(v12, v10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r8 = ((unsigned int)stack) + (112);
-    r3 = r11 + (1);
-    r6 = r30;
-    v0 = *(const __vector4 *)(r4);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r3);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (24))));
-    r5 = ((unsigned int)stack) + (96);
-    r3 = r27;
-    v2 = __vmsum3fp(v7, v9);
-    v1 = __vmsum3fp(v5, v9);
-    v31 = __vmsum3fp(v13, v9);
-    v30 = __vmsum3fp(v6, v8);
-    v29 = __vmsum3fp(v3, v8);
-    v28 = __vmsum3fp(v4, v8);
-    v27 = __vmrghw(v2, v0);
-    v26 = __vmrghw(v31, v1);
-    v25 = __vmrghw(v30, v0);
-    v24 = __vmrghw(v28, v29);
-    v23 = __vmrghw(v26, v27);
-    v22 = __vmrghw(v24, v25);
-    *(__vector4 *)(r7) = v23;
-    *(__vector4 *)(r8) = v22;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r9 = r11 + (-1);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r9);
-    r8 = (unsigned int)(*(const unsigned char *)((r27)));
-    if (((r8) == (0))) goto L_82D3D4C0;
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r30);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r3 = r30;
-    *(__vector4 *)(r11) = v0;
-    r3 = (unsigned int)fn_82CE50D8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r10 = 0;
-    r9 = r11 + (8);
-    r8 = (r9 << 2);
-    *(unsigned int *)(((const char *)(r8) + (int)(r30))) = (unsigned int)(r10);
-L_82D3D4C0:
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r10 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r9))) goto L_82D3D4F8;
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    r5 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
-L_82D3D4F8:
-    r3 = r27;
-    return v1;
+  Prof_82D3D350 *p;
+  Rec_82D3D350 *r;
+  Raw_82D3D350 m;
+  __vector4 d0, d1, z;
+  __vector4 t0, t1, t2, t3, t4, t5;
+  __vector4 copy;
+  p = (Prof_82D3D350 *)KeTlsGetValue(lbl_8323B4A0);
+  r = p->cur;
+  if (r < p->end) {
+    r->name = "TtrcConvTransl";
+    r->tb = (unsigned)__mftb();
+    p->cur = r + 1;
+  }
+  m = mp->raw;
+  d0 = __vsubfp(mp->r[0], o->b[3]);
+  d1 = __vsubfp(mp->r[1], o->b[3]);
+  z = lbl_82132D00;
+  c->cnt = c->cnt + 1;
+  t0 = __vmsum3fp(o->b[1], d0);
+  t1 = __vmsum3fp(o->b[2], d0);
+  t2 = __vmsum3fp(o->b[0], d0);
+  t3 = __vmsum3fp(o->b[1], d1);
+  t4 = __vmsum3fp(o->b[2], d1);
+  t5 = __vmsum3fp(o->b[0], d1);
+  *(__vector4 *)&m.q[0] = __vmrghw(__vmrghw(t2, t1), __vmrghw(t0, z));
+  *(__vector4 *)&m.q[2] = __vmrghw(__vmrghw(t5, t4), __vmrghw(t3, z));
+  o->m18->vt->f20(ret, o->m18, (M3_82D3D350 *)&m, c);
+  c->cnt = c->cnt - 1;
+  if (ret[0] != 0) {
+    copy = c->v0;
+    fn_82CE50D8(c, o->b, &copy);
+    ((int *)c)[c->cnt + 8] = 0;
+  }
+  p = (Prof_82D3D350 *)KeTlsGetValue(lbl_8323B4A0);
+  r = p->cur;
+  if (r < p->end) {
+    r->name = "Et";
+    r->tb = (unsigned)__mftb();
+    p->cur = r + 1;
+  }
+  return ret;
 }

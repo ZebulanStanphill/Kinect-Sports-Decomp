@@ -1,222 +1,125 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Format_82F2E900 {
+    unsigned int size;          /* 0x00 */
+    int width;                  /* 0x04 */
+    int height;                 /* 0x08 */
+    unsigned short planes;      /* 0x0c */
+    unsigned short bitCount;    /* 0x0e */
+    unsigned int compression;   /* 0x10 */
+    unsigned char pad14[0x28 - 0x14];
+    unsigned int masks[3];      /* 0x28: red, green, blue */
+} Format_82F2E900;
 
-void fn_82F2E900(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Scaler_82F2E900 {
+    unsigned char pad00[0x60];
+    int width;     /* 0x60 */
+    int dstHeight; /* 0x64 */
+    int centered;  /* 0x68 */
+    unsigned char pad6c[0x74 - 0x6c];
+    Format_82F2E900 *format; /* 0x74 */
+    unsigned char pad78[0x4];
+    unsigned char *dst; /* 0x7c */
+    unsigned char pad80[0x4];
+    unsigned char *src; /* 0x84 */
+} Scaler_82F2E900;
+
+/* Scales rows of 24-bit pixels vertically into rows of 15-bit (5-5-5) or 16-bit (5-6-5) pixels,
+   blending the two nearest source rows. */
+void fn_82F2E900(Scaler_82F2E900 *self, int rowStart, int rowEnd)
 {
-    unsigned int r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    Format_82F2E900 *format = self->format;
+    int srcHeight = format->height;
+    int srcStride;
+    int dstStride;
+    int step;
+    int blended;
+    int redShift;
+    int pos;
+    int skipped;
+    int row;
+    int i;
+    int index;
+    unsigned int frac;
+    unsigned int inverse;
+    unsigned int red;
+    unsigned int green;
+    unsigned int blue;
+    unsigned char *src;
+    unsigned short *dst;
 
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (116))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
-    if (((r11) == (0))) goto L_82F2EC78;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (100))));
-    if (((r10) == (0))) goto L_82F2EC78;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    if (((r10) == (0))) goto L_82F2EC78;
-    r9 = (r10 & 0xFFFFFFFFu);
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (14))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (100))));
-    r23 = r11 + (-1);
-    r8 = (r9 << 1);
-    r7 = (unsigned int)((int)r7 * (int)r9);
-    r9 = r9 + r8;
-    r8 = r7 + (31);
-    r28 = (unsigned int)((int)r23 * (int)r29);
-    r30 = (r11 << 8);
-    r9 = (r9 << 3);
-    r31 = (r8 & 0xFFFFFFE0u);
-    r9 = r9 + (31);
-    r31 = (unsigned int)((int)r31 >> 3);
-    r7 = r7 + (-1);
-    r9 = (r9 & 0xFFFFFFE0u);
-    r8 = r8 + (-1);
-    r31 = r31;
-    r26 = (unsigned int)((int)r28 / (int)r11);
-    r7 = (r11 & ~r7);
-    r8 = (r29 & ~r8);
-    r11 = (unsigned int)((int)r9 >> 3);
-    r24 = (unsigned int)((int)r30 / (int)r29);
-    r9 = r11;
-    if (((int)(r26) <= (int)(r5))) goto L_82F2E9B4;
-    r26 = r5;
-L_82F2E9B4:
-    if (((int)(r24) <= (int)(0))) goto L_82F2EC78;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (16))));
-    if (((r11) != (0))) goto L_82F2E9D0;
-    r27 = 10;
-    goto L_82F2E9FC;
-L_82F2E9D0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (40))));
-    if (((r11) != (31744))) goto L_82F2E9F8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (44))));
-    if (((r11) != (992))) goto L_82F2E9F8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (48))));
-    r27 = 10;
-    if (((r11) == (31))) goto L_82F2E9FC;
-L_82F2E9F8:
-    r27 = 11;
-L_82F2E9FC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (104))));
-    if (((r11) == (0))) goto L_82F2EA18;
-    r11 = r24 + (-256);
-    r8 = (unsigned int)((int)r11 >> 1);
-    r7 = r8;
-    goto L_82F2EA1C;
-L_82F2EA18:
-    r7 = 0;
-L_82F2EA1C:
-    r11 = (unsigned int)((int)r24 * (int)r4);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (124))));
-    r25 = r11 + r7;
-    r11 = (unsigned int)((int)r31 * (int)r4);
-    r8 = r11 + r8;
-    r30 = 0;
-    if (((int)(r25) >= (int)(0))) goto L_82F2EABC;
-    r7 = r24 - r25;
-    r30 = (unsigned int)((int)r7 / (int)r24);
-    r6 = r11 + (-1);
-    r11 = r30 + r4;
-    r7 = (r24 & ~r6);
-    if (((int)(r4) >= (int)(r11))) goto L_82F2EAB4;
-    r11 = r11 - r4;
-    ctr = r11;
-L_82F2EA68:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (132))));
-    r7 = 0;
-    if (((int)(r10) <= (int)(0))) goto L_82F2EAB0;
-L_82F2EA78:
-    r31 = (unsigned int)(*(const unsigned char *)((r11)));
-    r7 = r7 + (1);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    r6 = (r6 << (r27 & 31));
-    r10 = r6 + r10;
-    r11 = r11 + (1);
-    r10 = r10 + r31;
-    *(unsigned short *)((r8)) = (unsigned short)(r10);
-    r8 = r8 + (2);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    if (((int)(r7) < (int)(r10))) goto L_82F2EA78;
-L_82F2EAB0:
-    if (--ctr != 0) goto L_82F2EA68;
-L_82F2EAB4:
-    r11 = (unsigned int)((int)r30 * (int)r24);
-    r25 = r11 + r25;
-L_82F2EABC:
-    r11 = r30 + r4;
-    if (((int)(r11) >= (int)(r26))) goto L_82F2EB74;
-    r11 = r26 - r11;
-    ctr = r11;
-L_82F2EAD0:
-    r7 = (r25 & 0xFFu);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (132))));
-    r6 = 0;
-    r4 = (unsigned int)(256 - (int)r7);
-    r11 = (unsigned int)((int)r25 >> 8);
-    r11 = (unsigned int)((int)r11 * (int)r9);
-    r11 = r11 + r31;
-    if (((int)(r10) <= (int)(0))) goto L_82F2EB6C;
-L_82F2EAF4:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r6 = r6 + (1);
-    r22 = (unsigned int)(*(const unsigned char *)((r11)));
-    r11 = r11 + (1);
-    r30 = (unsigned int)((int)r10 * (int)r7);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r28 = (unsigned int)(*(const unsigned char *)((r11)));
-    r11 = r11 + (1);
-    r29 = (unsigned int)((int)r10 * (int)r7);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r31 = (unsigned int)(*(const unsigned char *)((r11)));
-    r10 = (unsigned int)((int)r10 * (int)r7);
-    r31 = (unsigned int)((int)r31 * (int)r4);
-    r10 = r10 + r31;
-    r28 = (unsigned int)((int)r28 * (int)r4);
-    r10 = (r10 >> 8);
-    r31 = r29 + r28;
-    r29 = (unsigned int)((int)r22 * (int)r4);
-    r10 = (r10 << (r27 & 31));
-    r31 = ((((r31 << 29) | (r31 >> 3))) & 0x1FFFFFE0u);
-    r30 = r30 + r29;
-    r10 = r10 + r31;
-    r31 = (r30 >> 8);
-    r11 = r11 + (1);
-    r10 = r10 + r31;
-    *(unsigned short *)((r8)) = (unsigned short)(r10);
-    r8 = r8 + (2);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    if (((int)(r6) < (int)(r10))) goto L_82F2EAF4;
-L_82F2EB6C:
-    r25 = r25 + r24;
-    if (--ctr != 0) goto L_82F2EAD0;
-L_82F2EB74:
-    if (((int)(r26) >= (int)(r5))) goto L_82F2EC78;
-    r11 = r5 - r26;
-    r8 = r8 + (-2);
-    ctr = r11;
-L_82F2EB88:
-    r7 = (unsigned int)((int)r25 >> 8);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (132))));
-    r11 = (unsigned int)((int)r7 * (int)r9);
-    r11 = r11 + r6;
-    if (((int)(r7) >= (int)(r23))) goto L_82F2EC30;
-    r7 = (r25 & 0xFFu);
-    r6 = 0;
-    r5 = (unsigned int)(256 - (int)r7);
-    if (((int)(r10) <= (int)(0))) goto L_82F2EC70;
-L_82F2EBB4:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r6 = r6 + (1);
-    r28 = (unsigned int)(*(const unsigned char *)((r11)));
-    r11 = r11 + (1);
-    r31 = (unsigned int)((int)r10 * (int)r7);
-    r4 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r29 = (unsigned int)(*(const unsigned char *)((r11)));
-    r11 = r11 + (1);
-    r30 = (unsigned int)((int)r4 * (int)r7);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r9))));
-    r4 = (unsigned int)(*(const unsigned char *)((r11)));
-    r10 = (unsigned int)((int)r10 * (int)r7);
-    r4 = (unsigned int)((int)r4 * (int)r5);
-    r10 = r10 + r4;
-    r29 = (unsigned int)((int)r29 * (int)r5);
-    r10 = (r10 >> 8);
-    r4 = r30 + r29;
-    r30 = (unsigned int)((int)r28 * (int)r5);
-    r10 = (r10 << (r27 & 31));
-    r4 = ((((r4 << 29) | (r4 >> 3))) & 0x1FFFFFE0u);
-    r31 = r31 + r30;
-    r10 = r10 + r4;
-    r4 = (r31 >> 8);
-    r11 = r11 + (1);
-    r10 = r10 + r4;
-    *(unsigned short *)(((char *)(r8) + (2))) = (unsigned short)(r10);
-    r8 = r8 + (2);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    if (((int)(r6) < (int)(r10))) goto L_82F2EBB4;
-    goto L_82F2EC70;
-L_82F2EC30:
-    r7 = 0;
-    if (((int)(r10) <= (int)(0))) goto L_82F2EC70;
-L_82F2EC3C:
-    r5 = (unsigned int)(*(const unsigned char *)((r11)));
-    r7 = r7 + (1);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    r10 = (r10 << (r27 & 31));
-    r10 = r10 + r4;
-    r11 = r11 + (1);
-    r6 = r10 + r5;
-    *(unsigned short *)(((char *)(r8) + (2))) = (unsigned short)(r6);
-    r8 = (unsigned int)(((char *)(r8) + (2)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    if (((int)(r7) < (int)(r10))) goto L_82F2EC3C;
-L_82F2EC70:
-    r25 = r25 + r24;
-    if (--ctr != 0) goto L_82F2EB88;
-L_82F2EC78:
-    return;
+    if (srcHeight == 0 || self->dstHeight == 0 || self->width == 0) {
+        return;
+    }
+    dstStride = (format->bitCount * self->width + 31 & ~31) / 8;
+    srcStride = (self->width * 3 * 8 + 31 & ~31) / 8;
+    blended = (srcHeight - 1) * self->dstHeight / srcHeight;
+    step = (srcHeight << 8) / self->dstHeight;
+    if (blended > rowEnd) {
+        blended = rowEnd;
+    }
+    if (step <= 0) {
+        return;
+    }
+    if (format->compression == 0) {
+        redShift = 10;
+    } else if (format->masks[0] == 0x7c00 && format->masks[1] == 0x3e0 && format->masks[2] == 0x1f) {
+        redShift = 10;
+    } else {
+        redShift = 11;
+    }
+    pos = step * rowStart + (self->centered != 0 ? (step - 0x100) / 2 : 0);
+    dst = (unsigned short *)(self->dst + dstStride * rowStart);
+    skipped = 0;
+    if (pos < 0) {
+        skipped = (step - pos) / step;
+        for (row = rowStart; row < rowStart + skipped; row++) {
+            src = self->src;
+            for (i = 0; i < self->width; i++) {
+                blue = *src++;
+                green = *src++;
+                red = *src++;
+                *dst++ = (red << redShift) + (green << 5) + blue;
+            }
+        }
+        pos += skipped * step;
+    }
+    for (row = rowStart + skipped; row < blended; row++) {
+        frac = pos & 0xff;
+        inverse = 0x100 - frac;
+        src = self->src + (pos >> 8) * srcStride;
+        for (i = 0; i < self->width; i++) {
+            blue = (src[srcStride] * frac + *src * inverse) >> 8;
+            src++;
+            green = (src[srcStride] * frac + *src * inverse) >> 8 << 5;
+            src++;
+            red = (src[srcStride] * frac + *src * inverse) >> 8 << redShift;
+            src++;
+            *dst++ = red + green + blue;
+        }
+        pos += step;
+    }
+    for (row = blended; row < rowEnd; row++) {
+        index = pos >> 8;
+        src = self->src + index * srcStride;
+        if (index < srcHeight - 1) {
+            frac = pos & 0xff;
+            inverse = 0x100 - frac;
+            for (i = 0; i < self->width; i++) {
+                blue = (src[srcStride] * frac + *src * inverse) >> 8;
+                src++;
+                green = (src[srcStride] * frac + *src * inverse) >> 8 << 5;
+                src++;
+                red = (src[srcStride] * frac + *src * inverse) >> 8 << redShift;
+                src++;
+                *dst++ = red + green + blue;
+            }
+        } else {
+            for (i = 0; i < self->width; i++) {
+                blue = *src++;
+                green = *src++;
+                red = *src++;
+                *dst++ = (red << redShift) + (green << 5) + blue;
+            }
+        }
+        pos += step;
+    }
 }

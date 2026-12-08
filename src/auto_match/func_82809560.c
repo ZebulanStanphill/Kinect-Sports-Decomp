@@ -1,21 +1,29 @@
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_82015408;
 
-
-__int64 fn_82809560(unsigned int param_1)
-
+unsigned int fn_82809560(unsigned int value)
 {
-  unsigned int uVar1;
-  double dVar2;
-  double dVar3;
-  
-  dVar3 = (double)param_1 * lbl_82005730;
-  dVar2 = (double)(float)(0xbe6f0000U - (int)(float)param_1 >> 1);
-  dVar2 = dVar2 * lbl_82015408 - dVar2 * dVar2 * dVar2 * dVar3;
-  if (0x18b03 < param_1) {
-    dVar2 = dVar2 * lbl_82015408 - dVar2 * dVar2 * dVar2 * dVar3;
-  }
-  uVar1 = (unsigned int)((double)param_1 * dVar2 + lbl_82005730);
-  return (__int64)((int)(param_1 - uVar1 * uVar1) >> 0x1f) + (unsigned __int64)uVar1;
-}
+    union {
+        float f;
+        unsigned int u;
+    } bits;
 
+    float x = (float)value;
+    double half = x * 0.5;
+    double y;
+    double squared;
+    double scaled;
+    unsigned int root;
+
+    bits.f = x;
+    bits.u = (0xbe6f0000 - bits.u) >> 1;
+    y = bits.f;
+    squared = y * y;
+    scaled = y * half;
+    y = y * 1.5 - squared * scaled;
+    if (value > 0x18b03) {
+        squared = y * y;
+        scaled = y * half;
+        y = y * 1.5 - squared * scaled;
+    }
+    root = (int)(x * y + 0.5);
+    return root + ((int)(value - root * root) >> 31);
+}

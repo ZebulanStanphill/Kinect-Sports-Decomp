@@ -1,55 +1,64 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Params_8234EFA8 {
+    char pad0[0x40];
+    float first;  /* 0x40 */
+    float second; /* 0x44 */
+    float scaleB; /* 0x48 */
+    float scaleA; /* 0x4c */
+    float scaleC; /* 0x50 */
+    float scaleD; /* 0x54 */
+} Params_8234EFA8;
 
-extern void fn_8234F188();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
+typedef struct ParamsList_8234EFA8 {
+    Params_8234EFA8 **begin;
+    Params_8234EFA8 **end;
+    Params_8234EFA8 **capacity;
+} ParamsList_8234EFA8;
+
+typedef struct Owner_8234EFA8 {
+    void **database; /* 0x0 */
+} Owner_8234EFA8;
+
 extern unsigned int lbl_83265A28;
 
-void fn_8234EFA8(undefined4 *param_1)
+extern void fn_8255FD70(ParamsList_8234EFA8 *out, void *database, const char *name);
+extern void fn_8234F188(Owner_8234EFA8 *self, float *first, float *second, float a, float b, float c,
+                        float d);
+extern void fn_8265CA20(void *p);
 
+static __forceinline float rnd(void)
 {
-  int iVar1;
-  float fVar2;
-  int iVar3;
-  int iVar4;
-  undefined8 uStack_30;
-  
-  fn_8255FD70(&uStack_30,*(void **)*param_1);
-  iVar4 = (int)(*((unsigned int *)(&(uStack_30)) + 0));
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  iVar1 = (int)((float)(longlong)((*((unsigned int *)(&(uStack_30)) + 1)) - (int)(*((unsigned int *)(&(uStack_30)) + 0)) >> 2) *
-               ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0));
-  iVar3 = *(int *)(iVar1 * 4 + (int)(*((unsigned int *)(&(uStack_30)) + 0)));
-  fVar2 = *(float *)(iVar3 + 0x4c);
-  uStack_30 = (longlong)iVar1;
-  if (fVar2 == -2.0) {
+    union {
+        unsigned int i;
+        float f;
+    } value;
+
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    uStack_30 = CONCAT44(lbl_83265A28,iVar1) & 0x7fffffffffffff | 0x3f80000000000000;
-    fVar2 = (*((unsigned int *)(&(uStack_30)) + 0)) - 1.0;
-  }
-  fn_8234F188(param_1,(void *)(iVar3 + 0x40),(void *)(iVar3 + 0x44),fVar2,*(float *)(iVar3 + 0x48),
-              *(float *)(iVar3 + 0x50),*(float *)(iVar3 + 0x54));
-  if (iVar4 != 0) {
-    fn_8265CA20(iVar4);
-  }
-  return;
+    value.i = lbl_83265A28 & 0x7fffff | 0x3f800000;
+    return value.f - 1.0f;
+}
+
+void fn_8234EFA8(Owner_8234EFA8 *self, const char *name)
+{
+    ParamsList_8234EFA8 list;
+    Params_8234EFA8 *params;
+    float scale;
+    float scaleD;
+    float *first;
+    float scaleC;
+    float scaleB;
+    float *second;
+
+    fn_8255FD70(&list, *self->database, name);
+    params = list.begin[(int)((float)(list.end - list.begin) * rnd())];
+    scale = params->scaleA;
+    scaleD = params->scaleD;
+    first = &params->first;
+    scaleC = params->scaleC;
+    scaleB = params->scaleB;
+    second = &params->second;
+
+    fn_8234F188(self, first, second, scale == -2.0f ? rnd() : scale, scaleB, scaleC, scaleD);
+    if (list.begin != 0) {
+        fn_8265CA20(list.begin);
+    }
 }

@@ -1,24 +1,45 @@
-void fn_82250BD0(unsigned int *param_1)
+typedef struct List_82250BD0 {
+    int count;
+    int items[7];
+} List_82250BD0;
 
+typedef struct Pair_82250BD0 {
+    int id;
+    int value;
+} Pair_82250BD0;
+
+typedef struct State_82250BD0 {
+    unsigned int a;
+    int b;
+    int mode;
+    unsigned char flag;
+    Pair_82250BD0 p0;
+    Pair_82250BD0 p1;
+    List_82250BD0 list0;
+    List_82250BD0 list1;
+} State_82250BD0;
+
+static __forceinline void InitList(List_82250BD0 *l)
 {
-  unsigned int *puVar1;
-  
-  *param_1 = 0xffffffff;
-  param_1[1] = 0xffffffff;
-  *(unsigned char *)(param_1 + 3) = 0;
-  param_1[2] = 2;
-  param_1[5] = 1;
-  param_1[4] = 0xffffffff;
-  param_1[7] = 1;
-  param_1[6] = 0xffffffff;
-  param_1[8] = 0;
-  for (puVar1 = param_1 + 9; puVar1 != param_1 + 0x10; puVar1 = puVar1 + 1) {
-    *puVar1 = 0xffffffff;
-  }
-  param_1[0x10] = 0;
-  for (puVar1 = param_1 + 0x11; puVar1 != param_1 + 0x18; puVar1 = puVar1 + 1) {
-    *puVar1 = 0xffffffff;
-  }
-  return;
+    int *p = l->items;
+    int *e = l->items + 7;
+    l->count = 0;
+    while (p != e) {
+        *p = -1;
+        p++;
+    }
 }
 
+void fn_82250BD0(State_82250BD0 *self)
+{
+    self->flag = 0;
+    self->p0.id = -1;
+    self->p0.value = 1;
+    { int *pMode = &self->mode; *pMode = 2; }
+    self->a = 0xffffffff;
+    { int *pValue = &self->p1.value; *pValue = 1; }
+    self->b = -1;
+    { int *pId = &self->p1.id; *pId = -1; }
+    InitList(&self->list0);
+    InitList(&self->list1);
+}

@@ -1,52 +1,74 @@
-extern int fn_82A43318();
-extern int fn_82A45958();
-extern int fn_82A45CD8();
-extern int fn_82A474B0();
-extern int fn_82A47FC0();
-extern int fn_82A48100();
-extern unsigned int uStack_40;
+typedef struct Surface_82A48728 {
+    int x0;
+    unsigned int offset;        /* 0x04 */
+    unsigned int *texture;      /* 0x08 */
+    unsigned int format;        /* 0x0c */
+    unsigned int x10;
+    int x14;
+    int x18;
+    unsigned int x1c;
+    int x20;
+} Surface_82A48728;
 
+typedef struct SurfaceList_82A48728 {
+    Surface_82A48728 *first;
+} SurfaceList_82A48728;
 
-void fn_82A48728(int param_1)
+typedef struct Obj_82A48728 {
+    char pad0[0x8c];
+    char state[0x1c0 - 0x8c];   /* 0x8c */
+    unsigned int count;         /* 0x1c0 */
+    char pad1c4[0x1d4 - 0x1c4];
+    int x1d4;                   /* 0x1d4 */
+    void *slots;                /* 0x1d8 */
+    int x1dc;                   /* 0x1dc */
+    char pad1e0[0x20c - 0x1e0];
+    SurfaceList_82A48728 *surfaces; /* 0x20c */
+} Obj_82A48728;
 
+extern int fn_82A45CD8(void *slots, unsigned int index, unsigned int *texture, unsigned int offset);
+extern unsigned int fn_82A474B0(unsigned int *texture, unsigned int offset, unsigned int index, unsigned int format);
+extern int fn_82A45958(void *slots, unsigned int index, unsigned int address, unsigned int mode);
+extern void fn_82A47FC0(Obj_82A48728 *self);
+extern void fn_82A48100(Obj_82A48728 *self);
+extern void fn_82A43318(void *state, int a, int b);
+
+static __forceinline Surface_82A48728 *First_82A48728(SurfaceList_82A48728 *list)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned int uStack_40;
-  
-  if (*(unsigned int **)(param_1 + 0x20c) == (unsigned int *)0x0) {
-    puVar5 = (unsigned int *)0x0;
-  }
-  else {
-    puVar5 = (unsigned int *)**(unsigned int **)(param_1 + 0x20c);
-  }
-  if (puVar5 != (unsigned int *)0x0) {
-    uVar4 = 0;
-    if (*(int *)(param_1 + 0x1c0) != 0) {
-      uVar3 = (unsigned __int64)uStack_40;
-      do {
-        fn_82A45CD8(*(unsigned int *)(param_1 + 0x1d8),uVar4,puVar5[2],puVar5[1]);
-        uVar1 = puVar5[3];
-        uVar2 = fn_82A474B0(puVar5[2],puVar5[1],uVar4,uVar1 >> 9);
-        if ((uVar2 & 0xffffffff) != 0) {
-          uStack_40 = uVar1 >> 7 & 3;
-          uVar3 = uVar2;
-        }
-        fn_82A45958(*(unsigned int *)(param_1 + 0x1d8),uVar4,uVar3,uStack_40);
-        uVar4 = uVar4 + 1;
-      } while ((uVar4 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x1c0));
-    }
-    fn_82A47FC0(param_1);
-    if ((puVar5[4] != 0) && (puVar5[7] == 0)) {
-      fn_82A48100(param_1);
-      *(unsigned int *)(param_1 + 0x1d4) = 1;
-    }
-    fn_82A43318(param_1 + 0x8c,puVar5[8],*puVar5);
-    *(unsigned int *)(param_1 + 0x1dc) = 1;
-  }
-  return;
+    Surface_82A48728 *s;
+    if (list != 0)
+        s = list->first;
+    else
+        s = 0;
+    return s;
 }
 
+void fn_82A48728(Obj_82A48728 *p)
+{
+    Surface_82A48728 *s = First_82A48728(p->surfaces);
+    unsigned int i;
+    unsigned int mode;
+    unsigned int address;
+
+    if (s == 0)
+        return;
+    for (i = 0; i < p->count; i++) {
+        unsigned int format;
+        unsigned int a;
+        fn_82A45CD8(p->slots, i, s->texture, s->offset);
+        format = s->format;
+        a = fn_82A474B0(s->texture, s->offset, i, format >> 9);
+        if (a != 0) {
+            address = a;
+            mode = (format >> 7) & 3;
+        }
+        fn_82A45958(p->slots, i, address, mode);
+    }
+    fn_82A47FC0(p);
+    if (s->x10 != 0 && s->x1c == 0) {
+        fn_82A48100(p);
+        p->x1d4 = 1;
+    }
+    fn_82A43318(p->state, s->x20, s->x0);
+    p->x1dc = 1;
+}

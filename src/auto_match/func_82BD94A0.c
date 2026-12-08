@@ -1,104 +1,100 @@
-extern int fn_82BD7F18();
-extern int memcpy();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { int pad0; unsigned pos; unsigned data; unsigned limit; } Buf_82BD94A0;
+typedef struct { Buf_82BD94A0 *buf; } H_82BD94A0;
+typedef struct { int pad0; int pad4; H_82BD94A0 *first; } Src_82BD94A0;
+typedef struct {
+  int pad0;
+  Src_82BD94A0 *src;
+  void *p[2];
+  int kind[2];
+} Owner_82BD94A0;
+static unsigned Avail(H_82BD94A0 *h) { Buf_82BD94A0 *b = h->buf; unsigned lim = b->limit; unsigned pos = b->pos; return lim - pos; }
+extern void *memcpy(void *, const void *, unsigned);
+extern H_82BD94A0 *fn_82BD7F18(void *, H_82BD94A0 *);
 
-
-unsigned __int64 fn_82BD94A0(int param_1,int param_2)
-
+int fn_82BD94A0(Owner_82BD94A0 *own, unsigned count)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  unsigned __int64 uVar4;
-  int *piVar6;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  int iVar8;
-  int *piVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  int aiStack_70 [4];
-  
-  piVar3 = *(int **)(*(int *)(param_1 + 4) + 8);
-  iVar8 = 0;
-  uVar7 = 1;
-  lVar11 = 2;
-  piVar9 = aiStack_70;
-  piVar6 = (int *)(param_1 + 8);
-  do {
-    if (*piVar6 == 0) {
-      *piVar9 = 0;
+  H_82BD94A0 *h;
+  H_82BD94A0 *out[2];
+  unsigned live = 0;
+  int ret = 1;
+  int i;
+  unsigned len;
+  h = own->src->first;
+  for (i = 0; i < 2; i++) {
+    if (own->p[i] != 0) {
+      if (own->kind[i] == 1) {
+        out[i] = *(H_82BD94A0 **)((char *)own->p[i] + 8);
+      } else {
+        out[i] = 0;
+      }
+      if (out[i] != 0) live++;
+    } else {
+      out[i] = 0;
     }
-    else {
-      if (piVar6[2] == 1) {
-        *piVar9 = *(int *)(*piVar6 + 8);
-      }
-      else {
-        *piVar9 = 0;
-      }
-      if (*piVar9 != 0) {
-        iVar8 = iVar8 + 1;
-      }
-    }
-    piVar6 = piVar6 + 1;
-    piVar9 = piVar9 + 1;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  if ((piVar3 != (int *)0x0) && (iVar8 != 0)) {
-    uVar7 = 0;
-    while (((param_2 != 0 && (param_2 = param_2 + -1, piVar3 != (int *)0x0)) && (iVar8 != 0))) {
-      piVar6 = aiStack_70;
-      lVar11 = 2;
-      uVar10 = (unsigned __int64)*(unsigned int *)(*piVar3 + 0xc) - (unsigned __int64)*(unsigned int *)(*piVar3 + 4);
-      do {
-        piVar9 = (int *)*piVar6;
-        if ((piVar9 != (int *)0x0) &&
-           (((unsigned __int64)*(unsigned int *)(*piVar9 + 0xc) - (unsigned __int64)*(unsigned int *)(*piVar9 + 4) & 0xffffffff)
-            <= (uVar10 & 0xffffffff))) {
-          uVar10 = (unsigned __int64)*(unsigned int *)(*piVar9 + 0xc) - (unsigned __int64)*(unsigned int *)(*piVar9 + 4);
+  }
+  if (h != 0 && live != 0) {
+    ret = 0;
+    while (count != 0 && (count--, h != 0) && live != 0) {
+      len = h->buf->limit - h->buf->pos;
+      for (i = 0; i < 2; i++) {
+        H_82BD94A0 *o = out[i];
+        if (o != 0 && len >= Avail(o)) {
+          len = Avail(o);
         }
-        piVar6 = piVar6 + 1;
-        lVar11 = lVar11 + -1;
-      } while (lVar11 != 0);
-      piVar9 = aiStack_70;
-      lVar11 = 2;
-      piVar6 = (int *)(param_1 + 8);
-      do {
-        piVar1 = (int *)*piVar9;
-        if (piVar1 != (int *)0x0) {
-          memcpy((unsigned __int64)*(unsigned int *)(*piVar1 + 8) + (unsigned __int64)*(unsigned int *)(*piVar1 + 4),
-                       (unsigned __int64)*(unsigned int *)(*piVar3 + 8) + (unsigned __int64)*(unsigned int *)(*piVar3 + 4),uVar10)
-          ;
-          iVar2 = *piVar1;
-          uVar4 = *(unsigned int *)(iVar2 + 4) + uVar10;
-          uVar5 = (unsigned __int64)*(unsigned int *)(iVar2 + 0xc);
-          if ((uVar4 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar2 + 0xc)) {
-            uVar5 = uVar4;
-          }
-          *(int *)(iVar2 + 4) = (int)uVar5;
-          if ((uVar5 & 0xffffffff) == (unsigned __int64)*(unsigned int *)(*piVar1 + 0xc)) {
-            iVar2 = fn_82BD7F18(*piVar6,piVar1);
-            *piVar9 = iVar2;
-            if (iVar2 == 0) {
-              iVar8 = iVar8 + -1;
-            }
+      }
+      for (i = 0; i < 2; i++) {
+        H_82BD94A0 *o = out[i];
+        if (o != 0) {
+          unsigned np;
+          unsigned p;
+          memcpy((void *)(o->buf->data + o->buf->pos), (void *)(h->buf->data + h->buf->pos), len);
+          np = o->buf->pos + len;
+          p = o->buf->limit;
+          if (np < o->buf->limit) p = np;
+          o->buf->pos = p;
+          if (p == o->buf->limit) {
+            out[i] = fn_82BD7F18(own->p[i], o);
+            if (out[i] == 0) live--;
           }
         }
-        lVar11 = lVar11 + -1;
-        piVar6 = piVar6 + 1;
-        piVar9 = piVar9 + 1;
-      } while (lVar11 != 0);
-      iVar2 = *piVar3;
-      uVar10 = *(unsigned int *)(iVar2 + 4) + uVar10;
-      uVar5 = (unsigned __int64)*(unsigned int *)(iVar2 + 0xc);
-      if ((uVar10 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar2 + 0xc)) {
-        uVar5 = uVar10;
       }
-      *(int *)(iVar2 + 4) = (int)uVar5;
-      if ((uVar5 & 0xffffffff) == (unsigned __int64)*(unsigned int *)(*piVar3 + 0xc)) {
-        piVar3 = (int *)fn_82BD7F18(*(unsigned int *)(param_1 + 4),piVar3);
+      {
+        unsigned np = h->buf->pos + len;
+        unsigned p = h->buf->limit;
+        if (np < h->buf->limit) p = np;
+        h->buf->pos = p;
+        if (p == h->buf->limit) {
+          h = fn_82BD7F18(own->src, h);
+        }
       }
     }
   }
-  return uVar7;
+  return ret;
 }
-

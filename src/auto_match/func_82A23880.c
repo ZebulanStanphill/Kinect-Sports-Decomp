@@ -1,74 +1,64 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Node_82A23880 {
+    int f0;
+    int f4;
+    int count;      /* 0x08 */
+    int f0C;
+    int f10;
+    int f14;
+    int f18;
+    unsigned int flags; /* 0x1C */
+} Node_82A23880;
 
-extern int fn_82A21368();
-extern void fn_82A214B0();
-extern int fn_82A23408();
-extern int fn_82A234F0();
-extern unsigned int lbl_83219B90[];
+typedef struct Globals_82A23880 {
+    int f0;
+    void *ctx;      /* 0x04 */
+} Globals_82A23880;
 
-void fn_82A23880(unsigned int r3)
+extern Globals_82A23880 lbl_83219B90;
+
+extern Node_82A23880 *fn_82A23408(void *ctx, int a, const char *name, int len, int b);
+extern Node_82A23880 *fn_82A234F0(void *ctx, int a, const char *name, int len);
+extern void fn_82A21368(void *ctx, Node_82A23880 *n);
+extern void fn_82A214B0(void *ctx, Node_82A23880 *n);
+
+static __forceinline void mark_82A23880(Node_82A23880 *n, unsigned char v)
 {
-    unsigned int r4, r5, r6, r7, r10, r11, r27, r28, r29, r30, r31;
+    n->count = v;
+    n->flags |= 0x80;
+    fn_82A21368(lbl_83219B90.ctx, n);
+}
 
-    r11 = (unsigned int)&lbl_83219B90;
-    r31 = (unsigned int)&lbl_83219B90;
-    r7 = 0;
-    r5 = r29;
-    r6 = 6;
-    r4 = 0;
-    r28 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r27 = 0;
-    r3 = (unsigned int)fn_82A23408(r3, r4, r5, r6, r7);
-    r30 = r3;
-    if (((r30) != (0))) goto L_82A23904;
-    r5 = r29;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r6 = 6;
-    r4 = 0;
-    r3 = (unsigned int)fn_82A234F0(r3, r4, r5);
-    r30 = r3;
-    if (((r30) == (0))) goto L_82A238FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r4 = r30;
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r27);
-    r11 = r11 | 0x80u;
-    *(unsigned int *)(((char *)(r30) + (28))) = (unsigned int)(r11);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)fn_82A21368(r3, r4, r5);
-L_82A238FC:
-    if (((r30) == (0))) goto L_82A23974;
-L_82A23904:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r6 = 16;
-    r5 = r28;
-    r11 = r11 + (1);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r11);
-    r27 = (r11 & 0xFFu);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)fn_82A234F0(r3, r4, r5);
-    r29 = r3;
-    if (((r29) == (0))) goto L_82A23950;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (28))));
-    r10 = (r27 & 0xFFu);
-    r4 = r29;
-    r11 = r11 | 0x80u;
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r29) + (28))) = (unsigned int)(r11);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)fn_82A21368(r3, r4, r5);
-L_82A23950:
-    r4 = r30;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)fn_82A21368(r3, r4, r5);
-    r4 = r30;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    fn_82A214B0(r3, r4);
-    r4 = r29;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    fn_82A214B0(r3, r4);
-L_82A23974:
-    r3 = r27;
-    return;
+static __forceinline Node_82A23880 *getCounter_82A23880(void)
+{
+    Node_82A23880 *p;
+
+    p = fn_82A23408(lbl_83219B90.ctx, 0, ".discn", 6, 0);
+    if (p == 0) {
+        p = fn_82A234F0(lbl_83219B90.ctx, 0, ".discn", 6);
+        if (p != 0) {
+            mark_82A23880(p, 0);
+        }
+    }
+    return p;
+}
+
+unsigned int fn_82A23880(const char *name)
+{
+    Node_82A23880 *p;
+    Node_82A23880 *q;
+    unsigned int result = 0;
+
+    p = getCounter_82A23880();
+    if (p != 0) {
+        p->count = p->count + 1;
+        result = (unsigned char)p->count;
+        q = fn_82A234F0(lbl_83219B90.ctx, 0, name, 0x10);
+        if (q != 0) {
+            mark_82A23880(q, (unsigned char)result);
+        }
+        fn_82A21368(lbl_83219B90.ctx, p);
+        fn_82A214B0(lbl_83219B90.ctx, p);
+        fn_82A214B0(lbl_83219B90.ctx, q);
+    }
+    return result;
 }

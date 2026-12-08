@@ -1,88 +1,114 @@
-#include "xdk/vectorintrinsics.h"
+// Draws a full-screen-style triangle: uploads the transposed scaling matrix (scale lbl_821CEA00, last row
+// lbl_821CE9F0) as vertex shader constants 0-3, then writes three vertices (position, texture
+// coordinate from the uvMin/uvMax corners) through BeginVertices and closes them (EndVertices).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_826310E0();
-extern int fn_8263FB88();
+__vector4 __vspltisw(int value);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+__vector4 __vmrglw(__vector4 a, __vector4 b);
+
+typedef struct Matrix_825A0300 {
+    __vector4 r[4];
+} Matrix_825A0300;
+
+typedef struct Device_825A0300 {
+    char pad0[0x30];
+    unsigned int pending;       /* 0x30 */
+    char pad34[0x3520];
+    unsigned int ringPosition;  /* 0x3554 */
+} Device_825A0300;
+
+typedef struct Vertex_825A0300 {
+    float x, y;
+    float u, v;
+} Vertex_825A0300;
+
+extern const __vector4 lbl_821CEA00;   /* scale */
+extern const __vector4 lbl_821CE9F0;   /* identity row 3 */
 extern float lbl_821916FC;
-extern unsigned int lbl_821CE9F0[];
-extern float lbl_821CEA00;
-extern float ltcg_pool_0_0f;
 
-void fn_825A0300(unsigned int r3, unsigned int r4, unsigned int r5)
+void fn_826310E0(Device_825A0300 *device, unsigned int start, const Matrix_825A0300 *data, unsigned int count,
+                 unsigned __int64 dirtyMask);
+void *fn_8263FB88(Device_825A0300 *device, unsigned int primitiveType, unsigned int vertexCount, unsigned int stride);
+
+static __forceinline Matrix_825A0300 Transpose(Matrix_825A0300 m)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f9, f10, f11, f12, f13;
-    __vector4 v0, v9, v10, v11, v12, v13;
+    Matrix_825A0300 p, mt;
 
-    r11 = (unsigned int)&lbl_821CEA00;
-    v0 = __vspltisw(0x0);
-    r10 = (unsigned int)&lbl_821CE9F0;
-    r11 = (unsigned int)&lbl_821CEA00;
-    r10 = (unsigned int)&lbl_821CE9F0;
-    v13 = v0;
-    r9 = ((unsigned int)stack) + (80);
-    v12 = v0;
-    r8 = ((unsigned int)stack) + (96);
-    r28 = ((unsigned int)stack) + (112);
-    v11 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (128);
-    v13 = __vrlimi(v13, v11, 0x8, 0);
-    v10 = *(const __vector4 *)(r10);
-    v0 = __vrlimi(v0, v11, 0x2, 0);
-    r7 = 1;
-    v12 = __vrlimi(v12, v11, 0x4, 0);
-    r30 = r3;
-    r29 = r4;
-    r31 = r5;
-    v9 = __vmrghw(v13, v0);
-    r3 = r5;
-    v0 = __vmrglw(v13, v0);
-    r7 = (unsigned int)((unsigned __int64)r7 << 63);
-    v11 = __vmrghw(v12, v10);
-    r6 = 4;
-    v13 = __vmrglw(v12, v10);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = 0;
-    v12 = __vmrghw(v9, v11);
-    v10 = __vmrghw(v0, v13);
-    v11 = __vmrglw(v9, v11);
-    v0 = __vmrglw(v0, v13);
-    *(__vector4 *)(r9) = v12;
-    *(__vector4 *)(r28) = v10;
-    *(__vector4 *)(r8) = v11;
-    *(__vector4 *)(r11) = v0;
-    fn_826310E0(r3, r4, r5, r6, r7);
-    r6 = 16;
-    r5 = 3;
-    r4 = 4;
-    r3 = (unsigned int)fn_8263FB88(r3, r4, r5);
-    r11 = 0x80070000u;
-    r10 = r3 + (-1);
-    r11 = r11 | 0xEu;
-    r11 = (r10 & r11);
-    if (((int)(r11) < (int)(0))) goto L_825A0424;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(*(const float *)((r30)));
-    r10 = (unsigned int)&lbl_821916FC;
-    f11 = (double)(*(const float *)(((char *)(r30) + (4))));
-    f10 = (double)(*(const float *)((r29)));
-    f9 = (double)(*(const float *)(((char *)(r29) + (4))));
-    *(float *)(((char *)(r3) + (8))) = (float)(f12);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f13 = (double)(*(const float *)((&lbl_821916FC)));
-    *(float *)((r3)) = (float)(f0);
-    *(float *)(((char *)(r3) + (4))) = (float)(f0);
-    *(float *)(((char *)(r3) + (12))) = (float)(f11);
-    *(float *)(((char *)(r3) + (16))) = (float)(f13);
-    *(float *)(((char *)(r3) + (20))) = (float)(f0);
-    *(float *)(((char *)(r3) + (24))) = (float)(f10);
-    *(float *)(((char *)(r3) + (28))) = (float)(f11);
-    *(float *)(((char *)(r3) + (32))) = (float)(f0);
-    *(float *)(((char *)(r3) + (36))) = (float)(f13);
-    *(float *)(((char *)(r3) + (40))) = (float)(f12);
-    *(float *)(((char *)(r3) + (44))) = (float)(f9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (13652))));
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-L_825A0424:
-    return;
+    p.r[0] = __vmrghw(m.r[0], m.r[2]);
+    p.r[1] = __vmrghw(m.r[1], m.r[3]);
+    p.r[2] = __vmrglw(m.r[0], m.r[2]);
+    p.r[3] = __vmrglw(m.r[1], m.r[3]);
+    mt.r[0] = __vmrghw(p.r[0], p.r[1]);
+    mt.r[1] = __vmrglw(p.r[0], p.r[1]);
+    mt.r[2] = __vmrghw(p.r[2], p.r[3]);
+    mt.r[3] = __vmrglw(p.r[2], p.r[3]);
+    return mt;
+}
+
+static __forceinline Matrix_825A0300 ScalingFromVector(__vector4 scale)
+{
+    Matrix_825A0300 m;
+    __vector4 zero = __vspltisw(0);
+
+    m.r[0] = __vrlimi(zero, scale, 0x8, 0);
+    m.r[1] = __vrlimi(zero, scale, 0x4, 0);
+    m.r[2] = __vrlimi(zero, scale, 0x2, 0);
+    m.r[3] = lbl_821CE9F0;
+    return m;
+}
+
+static __forceinline int BeginVertices(Device_825A0300 *device, unsigned int primitiveType, unsigned int vertexCount,
+                                       unsigned int stride, void **data)
+{
+    void *p = fn_8263FB88(device, primitiveType, vertexCount, stride);
+    *data = p;
+    return p != 0 ? 0 : 0x8007000E;
+}
+
+void fn_825A0300(const float *uvMin, const float *uvMax, Device_825A0300 *device)
+{
+    Matrix_825A0300 m;
+    Vertex_825A0300 *v;
+
+    {
+        __vector4 zero = __vspltisw(0);
+        const __vector4 scale = {{2.0f, -2.0f, -0.005f, 0.0f}};
+        __vector4 r0 = __vrlimi(zero, scale, 0x8, 0);
+        __vector4 r2 = __vrlimi(zero, scale, 0x2, 0);
+        __vector4 r1 = __vrlimi(zero, scale, 0x4, 0);
+        const __vector4 r3 = {{-1.0f, 1.0f, 0.5f, 1.0f}};
+        __vector4 p3 = __vmrglw(r1, r3);
+        __vector4 p2 = __vmrglw(r0, r2);
+        __vector4 p1 = __vmrghw(r1, r3);
+        __vector4 p0 = __vmrghw(r0, r2);
+    m.r[0] = __vmrghw(p0, p1);
+    m.r[2] = __vmrghw(p2, p3);
+    m.r[1] = __vmrglw(p0, p1);
+    m.r[3] = __vmrglw(p2, p3);
+    }
+    fn_826310E0(device, 0, &m, 4, 0x8000000000000000ULL);
+    if (BeginVertices(device, 4, 3, sizeof(Vertex_825A0300), (void **)&v) >= 0) {
+        float two = 2.0f;
+        float u0 = uvMin[0];
+        float v0 = uvMin[1];
+        float u1 = uvMax[0];
+        float v1 = uvMax[1];
+        v[0].x = 0.0f;
+        v[0].y = 0.0f;
+        v[0].u = u0;
+        v[0].v = v0;
+        v[1].x = two;
+        v[1].y = 0.0f;
+        v[1].u = u1;
+        v[1].v = v0;
+        v[2].x = 0.0f;
+        v[2].y = two;
+        v[2].u = u0;
+        v[2].v = v1;
+        device->pending = device->ringPosition;
+    }
 }

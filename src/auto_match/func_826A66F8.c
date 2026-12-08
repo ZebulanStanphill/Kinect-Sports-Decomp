@@ -1,16 +1,9 @@
-extern int fn_82681898();
-extern int fn_826972E0();
+extern double fn_826972E0(void *object, void *environment);
+extern void fn_82681898(void *object, double value);
 
-
-void fn_826A66F8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_826A66F8(void *object, void *environment, void *other)
 {
-  double dVar1;
-  double dVar2;
-  
-  dVar1 = (double)fn_826972E0(param_3);
-  dVar2 = (double)fn_826972E0(param_1,param_2);
-  fn_82681898(dVar1 * dVar2,param_1);
-  return;
-}
+    double scale = fn_826972E0(other, environment);
 
+    fn_82681898(object, scale * fn_826972E0(object, environment));
+}

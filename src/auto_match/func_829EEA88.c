@@ -1,42 +1,79 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_829EEA88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, __vector4 v1)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __lvrx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vcfsx(__vector4 v, int shift);
+void __stvewx(__vector4 v, void *base, int offset);
+
+typedef struct Light_829EEA88 {
+    __vector4 position;         // 0x00
+    __vector4 position2;        // 0x10
+    char pad20[0x10];
+    __vector4 direction;        // 0x30
+    char pad40[0x244];
+    int type;                   // 0x284
+} Light_829EEA88;
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v9, v10, v11, v12, v13, v61, v62, v63;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = r3;
-    if (((r3) != (0))) goto L_829EEAA0;
-    r3 = 0x80070000u;
-    r3 = r3 | 0x57u;
-    return;
-L_829EEAA0:
-    v63 = __vmsum3fp(v1, v1);
-    v62 = __vspltisw(0x1);
-    v61 = __vspltisw(0x0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (644))));
-    r9 = 48;
-    r10 = r10 + (-2);
-    v10 = __vcfsx(v62, 0x1);
-    r3 = 0;
-    v0 = __vrsqrtefp(v63);
-    v13 = v63;
-    v12 = __vmulfp(v63, v10);
-    v9 = __vcmpeqfp(v63, v61);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v1, v0);
-    v12 = __vsel(v0, v13, v9);
-    *(__vector4 *)(((const char *)(r11) + (48))) = v12;
-    r9 = 16;
-    v63 = __lvlx((const void *)(r8), (int)(0));
-    v63 = __vspltw(v63, 0x0);
-    v63 = __vmulfp(v12, v63);
-    *(__vector4 *)(r11) = v63;
-    *(float *)(((char *)(r11) + (12))) = (float)(f0);
-    v63 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r11) + (16))) = v63;
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rcp, rt, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Scale(__vector4 v, float s)
+{
+    __vector4 t = __lvlx(&s, 0);
+    t = __vspltw(t, 0);
+    return __vmulfp(v, t);
+}
+
+int fn_829EEA88(Light_829EEA88 *self, __vector4 direction)
+{
+    __vector4 n;
+    int hr;
+    unsigned char directional;
+
+    if (self == 0)
+        return 0x80070057;
+    directional = self->type == 2;
+    n = Normalize3(direction);
+    self->direction = n;
+    hr = 0;
+    if (directional & 1)
+        return hr;
+    self->position = Scale(n, -1.0f);
+    self->position.vector4_f32[3] = -1.0f;
+    self->position2 = self->position;
+    return hr;
 }

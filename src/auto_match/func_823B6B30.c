@@ -1,52 +1,82 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82381BC0();
-extern int fn_8288B760();
+typedef struct Item_823B6B30 Item_823B6B30;
+typedef struct Target_823B6B30 Target_823B6B30;
 
+typedef struct TargetVtable_823B6B30 {
+    void *reserved[14];
+    unsigned char (*Accepts)(Target_823B6B30 *self, unsigned int value);
+    unsigned char (*IsReady)(Target_823B6B30 *self);
+} TargetVtable_823B6B30;
 
-bool fn_823B6B30(int *param_1)
+struct Target_823B6B30 {
+    TargetVtable_823B6B30 *vtable;
+};
 
+typedef struct ItemVtable_823B6B30 {
+    void *reserved[2];
+    char *(*GetOwner)(Item_823B6B30 *self);
+} ItemVtable_823B6B30;
+
+struct Item_823B6B30 {
+    ItemVtable_823B6B30 *vtable;
+};
+
+typedef struct Node_823B6B30 {
+    struct Node_823B6B30 *left;
+    struct Node_823B6B30 *parent;
+    struct Node_823B6B30 *right;
+    int pad;
+    unsigned int value;
+} Node_823B6B30;
+
+typedef struct Owner_823B6B30 {
+    char pad[0x200];
+    Node_823B6B30 *head;
+} Owner_823B6B30;
+
+typedef struct Object_823B6B30 {
+    Owner_823B6B30 *owner;
+    int reserved[2];
+    int item;
+} Object_823B6B30;
+
+extern unsigned char fn_8288B760(Item_823B6B30 *item);
+extern void fn_82381BC0(Node_823B6B30 **it);
+
+static __forceinline Item_823B6B30 *GetItem(Object_823B6B30 *self)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  char cVar5;
-  int *piVar3;
-  int iVar4;
-  unsigned int *apuStack_20 [2];
-  
-  if ((param_1[3] == 0) || (cVar5 = fn_8288B760((unsigned __int64)(unsigned int)param_1[3] - 0x68), cVar5 == '\0')
-     ) {
-    if ((param_1[3] != 0) &&
-       (cVar5 = fn_8288B760((unsigned __int64)(unsigned int)param_1[3] - 0x68), cVar5 == '\0')) {
-      piVar3 = (int *)(param_1[3] + -0x68);
-      if (param_1[3] == 0) {
-        piVar3 = (int *)0x0;
-      }
-      iVar4 = (**(int (***)())(*piVar3 + 8))();
-      cVar5 = (**(int (***)())(*(int *)(iVar4 + 0x198) + 0x3c))();
-      return cVar5 != '\0';
-    }
-  }
-  else {
-    puVar1 = *(unsigned int **)(*param_1 + 0x200);
-    apuStack_20[0] = (unsigned int *)*puVar1;
-    while( true ) {
-      puVar2 = apuStack_20[0];
-      if (apuStack_20[0] == puVar1) {
-        return true;
-      }
-      piVar3 = (int *)(param_1[3] + -0x68);
-      if (param_1[3] == 0) {
-        piVar3 = (int *)0x0;
-      }
-      iVar4 = (**(int (***)())(*piVar3 + 8))();
-      cVar5 = (**(int (***)())(*(int *)(iVar4 + 0x198) + 0x38))((int *)(iVar4 + 0x198),puVar2[4]);
-      if (cVar5 == '\0') break;
-      fn_82381BC0(apuStack_20);
-      puVar1 = *(unsigned int **)(*param_1 + 0x200);
-    }
-  }
-  return false;
+    return (unsigned int)self->item != 0 ? (Item_823B6B30 *)(self->item - 0x68) : 0;
 }
 
+static __forceinline Target_823B6B30 *GetTarget(Object_823B6B30 *self)
+{
+    Item_823B6B30 *item = GetItem(self);
+
+    return (Target_823B6B30 *)(item->vtable->GetOwner(item) + 0x198);
+}
+
+unsigned char fn_823B6B30(Object_823B6B30 *self)
+{
+    Node_823B6B30 *it;
+    Node_823B6B30 *node;
+
+    if (self->item != 0 && fn_8288B760((Item_823B6B30 *)(self->item - 0x68))) {
+        node = self->owner->head->left;
+        it = node;
+        while (node != self->owner->head) {
+            Target_823B6B30 *target = GetTarget(self);
+
+            if (!target->vtable->Accepts(target, node->value)) {
+                return 0;
+            }
+            fn_82381BC0(&it);
+            node = it;
+        }
+        return 1;
+    }
+    if (self->item != 0 && !fn_8288B760((Item_823B6B30 *)(self->item - 0x68))) {
+        Target_823B6B30 *target = GetTarget(self);
+
+        return target->vtable->IsReady(target) != 0;
+    }
+    return 0;
+}

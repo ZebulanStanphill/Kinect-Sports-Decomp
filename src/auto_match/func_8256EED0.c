@@ -1,89 +1,129 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CA45C[];
-extern float lbl_8326B558;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vcmpgefpR(__vector4 a, __vector4 b, unsigned int *cr);
+__vector4 __vcmpgtfpR(__vector4 a, __vector4 b, unsigned int *cr);
+double sqrt(double);
 
-void fn_8256EED0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1)
+typedef struct Ball_8256EED0 {
+    char pad0[0x10];
+    __vector4 position;     /* 0x10 */
+    float radius;           /* 0x20 */
+    char pad24[0x2e];
+    unsigned char hit;      /* 0x52 */
+} Ball_8256EED0;
+
+extern const float lbl_82192730[7];
+__declspec(selectany) extern const float lbl_821CA45C[2] = {1.0f, 1.0f};
+extern float lbl_8326B558[28];
+
+static __forceinline __vector4 ReplicatePtr(const float *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int cr6 = 0;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    r11 = r6 + (16);
-    v0 = *(const __vector4 *)(r5);
-    r10 = (unsigned int)&lbl_82192730;
-    v7 = *(const __vector4 *)(r3);
-    r9 = 4;
-    v11 = __vsubfp(v1, v0);
-    r10 = (unsigned int)&lbl_82192730;
-    r8 = ((unsigned int)stack) + (-16);
-    v13 = *(const __vector4 *)(r11);
-    r7 = 0;
-    v12 = __vsubfp(v13, v0);
-    v10 = __lvlx((const void *)(r10), (int)(4));
-    v10 = __vspltw(v10, 0x0);
-    v10 = __vmulfp(v7, v10);
-    v6 = __vmsum3fp(v12, v12);
-    v9 = __vpermwi(v10, 24);
-    v10 = __vrsqrtefp(v6);
-    v12 = __vmulfp(v12, v10);
-    v11 = __vmsum3fp(v11, v12);
-    v10 = __vmaddfp(v12, v11, v0);
-    v5 = __vpermwi(v11, 24);
-    v0 = __vsubfp(v1, v10);
-    v9 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r8) = v9;
-    v0 = __vrsqrtefp(v6);
-    v8 = __vspltisw(0x0);
-    v8 = __vcmpeqfp(v6, v8);
-    v0 = __vmulfp(v6, v0);
-    v8 = __vsel(v0, v6, v8);
-    v0 = __vaddfp(v8, v7);
-    v0 = __vpermwi(v0, 24);
-    v0 = __vcmpgtfpR(v5, v0, &cr6);
-    v0 = *(const __vector4 *)(r4);
-    v11 = __vpermwi(v9, 24);
-    v0 = __vpermwi(v0, 24);
-    v0 = __vcmpgtfpR(v11, v0, &cr6);
-    r7 = (r9 & 0x00000080u);
-    r9 = r8;
-    r10 = (r10 & 0x00000080u);
-    r10 = (r8 & 0x00000080u);
-    f0 = (double)(*(const float *)(((char *)(r6) + (32))));
-    r10 = (unsigned int)&lbl_8326B558;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    r9 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(float)(f0 * f0 - f13);
-    r10 = (unsigned int)&lbl_8326B558;
-    r9 = (unsigned int)&lbl_821CA45C;
-    v0 = __vsubfp(v13, v10);
-    r7 = ((unsigned int)stack) + (-32);
-    r8 = ((unsigned int)stack) + (-32);
-    r5 = ((unsigned int)stack) + (-32);
-    f0 = (double)(*(const float *)(((char *)(r10) + (16))));
-    r10 = 1;
-    f13 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f11 = (-f0);
-    f0 = (double)(float)(f0 + f13);
-    *(unsigned char *)(((char *)(r6) + (82))) = (unsigned char)(r10);
-    *(float *)((stack + (-32))) = (float)(f12);
-    v11 = __lvlx((const void *)(r7), (int)(0));
-    v11 = __vspltw(v11, 0x0);
-    v0 = __vmaddfp(v12, v11, v0);
-    f12 = (double)(float)(f11 / f0);
-    *(float *)((stack + (-32))) = (float)(f12);
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    f0 = (double)(float)(f13 / f0);
-    *(float *)((stack + (-32))) = (float)(f0);
-    v11 = __vspltw(v11, 0x0);
-    v12 = __lvlx((const void *)(r5), (int)(0));
-    v12 = __vspltw(v12, 0x0);
-    v1 = __vmaddfp(v0, v12, v1);
-    v0 = __vmaddfp(v0, v11, v13);
-    *(__vector4 *)(r11) = v0;
-    return;
+static __forceinline __vector4 Replicate(float f)
+{
+    return __vspltw(__lvlx(&f, 0), 0);
+}
+
+static __forceinline __vector4 Dot3(__vector4 a, __vector4 b)
+{
+    return __vmsum3fp(a, b);
+}
+
+static __forceinline __vector4 NormalizeEst3(__vector4 v)
+{
+    __vector4 d = __vmsum3fp(v, v);
+    return __vmulfp(v, __vrsqrtefp(d));
+}
+
+static __forceinline __vector4 LengthEst3(__vector4 v)
+{
+    __vector4 d, rsq, zero, mask, result;
+    d = __vmsum3fp(v, v);
+    rsq = __vrsqrtefp(d);
+    zero = __vspltisw(0);
+    mask = __vcmpeqfp(d, zero);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline unsigned int Vector3GreaterOrEqualR(__vector4 a, __vector4 b)
+{
+    unsigned int cr = 0;
+    __vcmpgefpR(__vpermwi(a, 24), __vpermwi(b, 24), &cr);
+    return cr;
+}
+
+static __forceinline unsigned int Vector3GreaterR(__vector4 a, __vector4 b)
+{
+    unsigned int cr = 0;
+    __vcmpgtfpR(__vpermwi(a, 24), __vpermwi(b, 24), &cr);
+    return cr;
+}
+
+static __forceinline int ComparisonAllTrue(unsigned int cr)
+{
+    unsigned int m = 0x80;
+    return (cr & m) == m;
+}
+
+__vector4 fn_8256EED0(const __vector4 *radius, const __vector4 *limit, const __vector4 *center,
+                      Ball_8256EED0 *ball, __vector4 point)
+{
+    __vector4 c = *center;
+    __vector4 d = __vsubfp(point, c);
+    __vector4 pos = ball->position;
+    __vector4 e = __vsubfp(pos, c);
+    __vector4 back = __vmulfp(*radius, ReplicatePtr(&lbl_82192730[1]));
+    __vector4 n = NormalizeEst3(e);
+    __vector4 t = Dot3(d, n);
+    __vector4 proj = __vmaddfp(n, t, c);
+    __vector4 diff = __vsubfp(point, proj);
+    __vector4 dist = Dot3(diff, diff);
+    __vector4 len = LengthEst3(e);
+    unsigned int behind = Vector3GreaterOrEqualR(back, t);
+    unsigned int beyond = Vector3GreaterR(t, __vaddfp(len, *radius));
+    unsigned int outside = Vector3GreaterR(dist, *limit);
+    __vector4 push;
+    __vector4 result;
+    float s;
+    float ratio;
+    float one;
+    float sum;
+    float a;
+    float b;
+
+    if (ComparisonAllTrue(behind))
+        return point;
+    if (ComparisonAllTrue(beyond))
+        return point;
+    if (ComparisonAllTrue(outside))
+        return point;
+    s = (float)sqrt(ball->radius * ball->radius - dist.vector4_f32[0]);
+    ratio = lbl_8326B558[4];
+    one = lbl_821CA45C[1];
+    sum = ratio + one;
+    ball->hit = 1;
+    push = __vmaddfp(n, Replicate(s), __vsubfp(pos, proj));
+    a = -ratio;
+    a = a / sum;
+    b = one / sum;
+    result = __vmaddfp(push, Replicate(b), point);
+    ball->position = __vmaddfp(push, Replicate(a), pos);
+    return result;
 }

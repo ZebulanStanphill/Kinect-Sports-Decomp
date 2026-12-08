@@ -1,115 +1,117 @@
-extern unsigned int *auStack_50;
-extern int fn_826824B0();
-extern int fn_82695468();
-extern int fn_826954C0();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696BC8();
-extern int fn_826972E0();
-extern int fn_826A1F38();
-extern int fn_826EBE48();
-extern int fn_826A2FF8();
-extern int fn_826A30B8();
-extern int fn_826B32D0();
-extern int fn_826EBE48();
+typedef struct Value_826A3758 {
+    unsigned char type; /* 0x00 */
+} Value_826A3758;
 
+typedef struct Global_826A3758 {
+    char pad0[0x10];
+    char prototype[0x290]; /* 0x10 */
+    void *arrayClass;      /* 0x2a0 */
+} Global_826A3758;
 
-void fn_826A3758(int param_1)
+typedef struct Environment_826A3758 {
+    char pad0[0x78];
+    Global_826A3758 *global; /* 0x78 */
+} Environment_826A3758;
 
+typedef struct Array_826A3758 {
+    char pad0[0x34];
+    void **items;      /* 0x34 */
+    int size;          /* 0x38 */
+} Array_826A3758;
+
+typedef struct Result_826A3758 {
+    char pad0[0x34];
+    char items[1]; /* 0x34 */
+} Result_826A3758;
+
+typedef struct Call_826A3758 {
+    int pad0;
+    Value_826A3758 *result;  /* 0x04 */
+    char *thisObject;        /* 0x08 */
+    char padc[0xc];
+    Environment_826A3758 *env; /* 0x18 */
+    int argCount;              /* 0x1c */
+} Call_826A3758;
+
+extern unsigned char fn_82695468(Call_826A3758 *call, int type);
+extern void fn_826954C0(Call_826A3758 *call, const char *className, int a, int b);
+extern void fn_826959C8(Value_826A3758 *value);
+extern Value_826A3758 *fn_826957D0(Call_826A3758 *call, int index);
+extern double fn_826972E0(Value_826A3758 *value, Environment_826A3758 *env);
+extern Result_826A3758 *fn_826B32D0(Environment_826A3758 *env, void *cls, char *prototype, int a, int b);
+extern void fn_826A2F80(Result_826A3758 *array, void *item);
+extern void fn_826EBE48(char *items, void **item);
+extern void fn_82696BC8(Value_826A3758 *value, Result_826A3758 *object);
+extern void fn_826A2FF8(Array_826A3758 *array, int start, int count);
+extern void fn_826A30B8(Array_826A3758 *array, int start, int count);
+extern void fn_826A1F38(Array_826A3758 *array, int index, Value_826A3758 *value);
+extern void fn_826824B0(Result_826A3758 *object);
+
+static __forceinline Result_826A3758 *NewArray(Environment_826A3758 *env)
 {
-  unsigned int uVar1;
-  unsigned char *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  char cVar7;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  int iVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  double dVar13;
-  unsigned __int64 auStack_50;
+    Global_826A3758 *global = env->global;
 
-  cVar7 = fn_82695468(param_1,7);
-  if (cVar7 == '\0') {
-    fn_826954C0(param_1,0xffffffff82006e38,0,0);
-  }
-  else {
-    iVar8 = *(int *)(param_1 + 8) + -0x10;
-    if (*(int *)(param_1 + 8) == 0) {
-      iVar8 = 0;
+    return fn_826B32D0(env, global->arrayClass, global->prototype, 0, -1);
+}
+
+/* Array.prototype.splice(start, deleteCount, items...) */
+void fn_826A3758(Call_826A3758 *call)
+{
+    Array_826A3758 *array;
+    Result_826A3758 *removed;
+    int start;
+    int count;
+
+    if (!fn_82695468(call, 7)) {
+        fn_826954C0(call, "Array", 0, 0);
+        return;
     }
-    if (*(int *)(param_1 + 0x1c) == 0) {
-      puVar2 = *(unsigned char **)(param_1 + 4);
-      fn_826959C8(puVar2);
-      *puVar2 = 0;
+    array = call->thisObject != 0 ? (Array_826A3758 *)(call->thisObject - 0x10) : 0;
+    if (call->argCount == 0) {
+        Value_826A3758 *result = call->result;
+
+        fn_826959C8(result);
+        result->type = 0;
+        return;
     }
-    else {
-      uVar3 = *(unsigned int *)(param_1 + 0x18);
-      uVar5 = fn_826957D0(param_1,0);
-      dVar13 = (double)fn_826972E0(uVar5,uVar3);
-      uVar1 = (unsigned int)dVar13;
-      auStack_50 = (unsigned __int64)(int)uVar1;
-      uVar12 = (unsigned __int64)uVar1;
-      if ((int)uVar1 < 0) {
-        uVar12 = *(unsigned int *)(iVar8 + 0x38) + uVar12;
-        uVar12 = ((uVar12 & 0xffffffff) >> 0x1f) - 1 & uVar12;
-      }
-      uVar1 = *(unsigned int *)(iVar8 + 0x38);
-      if ((int)uVar1 < (int)uVar12) {
-        uVar12 = (unsigned __int64)uVar1;
-      }
-      uVar11 = uVar1 - uVar12;
-      if (1 < *(int *)(param_1 + 0x1c)) {
-        uVar3 = *(unsigned int *)(param_1 + 0x18);
-        uVar5 = fn_826957D0(param_1,1);
-        dVar13 = (double)fn_826972E0(uVar5,uVar3);
-        uVar1 = (unsigned int)dVar13;
-        auStack_50 = (unsigned __int64)(int)uVar1;
-        uVar11 = (unsigned __int64)(uVar1 >> 0x1f) - 1 & (unsigned __int64)uVar1;
-        if ((int)*(unsigned int *)(iVar8 + 0x38) <= (int)uVar11 + (int)uVar12) {
-          uVar11 = *(unsigned int *)(iVar8 + 0x38) - uVar12;
-        }
-      }
-      iVar4 = *(int *)(*(int *)(param_1 + 0x18) + 0x78);
-      lVar6 = fn_826B32D0(*(int *)(param_1 + 0x18),*(unsigned int *)(iVar4 + 0x2a0),iVar4 + 0x10
-                                ,0,0xffffffffffffffff);
-      if (lVar6 != 0) {
-        if (0 < (int)uVar11) {
-          lVar10 = (uVar12 & 0x3fffffff) << 2;
-          uVar9 = uVar11;
-          do {
-            if (*(int *)(*(int *)(iVar8 + 0x34) + (int)lVar10) == 0) {
-              auStack_50 = auStack_50 & 0xffffffff;
-              fn_826EBE48(lVar6 + 0x34,&auStack_50);
+    start = (int)fn_826972E0(fn_826957D0(call, 0), call->env);
+    if (start < 0) {
+        start = array->size + start;
+        start = start < 0 ? 0 : start;
+    }
+    if (start > array->size)
+        start = array->size;
+    count = array->size - start;
+    if (call->argCount >= 2) {
+        count = (int)fn_826972E0(fn_826957D0(call, 1), call->env);
+        count = count < 0 ? 0 : count;
+        if (count + start >= array->size)
+            count = array->size - start;
+    }
+    removed = NewArray(call->env);
+    if (removed != 0) {
+        int i;
+
+        for (i = 0; i < count; i++) {
+            void **items = array->items;
+            void *item = items[start + i];
+
+            if ((int)item != 0) {
+                fn_826A2F80(removed, item);
+            } else {
+                void *none = 0;
+
+                fn_826EBE48(removed->items, &none);
             }
-            else {
-              fn_826EBE48(lVar6);
-            }
-            uVar9 = uVar9 - 1;
-            lVar10 = lVar10 + 4;
-          } while (uVar9 != 0);
         }
-        fn_82696BC8(*(unsigned int *)(param_1 + 4),lVar6);
-        if ((int)uVar11 != 0) {
-          fn_826A2FF8(iVar8,uVar12,uVar11);
+        fn_82696BC8(call->result, removed);
+        if (count != 0)
+            fn_826A2FF8(array, start, count);
+        if (call->argCount >= 3) {
+            fn_826A30B8(array, start, call->argCount - 2);
+            for (i = 2; i < call->argCount; i++)
+                fn_826A1F38(array, start + i - 2, fn_826957D0(call, i));
         }
-        if (2 < (int)*(unsigned int *)(param_1 + 0x1c)) {
-          fn_826A30B8(iVar8,uVar12,(unsigned __int64)*(unsigned int *)(param_1 + 0x1c) - 2);
-          lVar10 = 2;
-          if (2 < *(int *)(param_1 + 0x1c)) {
-            do {
-              uVar5 = fn_826957D0(param_1,lVar10);
-              fn_826A1F38(iVar8,(uVar12 - 2) + lVar10,uVar5);
-              lVar10 = lVar10 + 1;
-            } while ((int)lVar10 < *(int *)(param_1 + 0x1c));
-          }
-        }
-        fn_826824B0(lVar6);
-      }
+        fn_826824B0(removed);
     }
-  }
-  return;
 }

@@ -1,91 +1,103 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Builds a "$IMECandidateListFont" style entry for an item and adds it to the target's list: from
+   the item itself when its info flag 0x40 is clear, otherwise from the resource its info looks up. */
+typedef struct Resource_826CD5E8 {
+    int refCount; /* 0x00 */
+    char pad04[0x10];
+    void *movie; /* 0x14 */
+    void *font;  /* 0x18 */
+} Resource_826CD5E8;
 
-extern int fn_8267B890();
-extern void fn_8267BE38();
-extern void * fn_826C62B8();
-extern void fn_826C6368();
-extern void fn_827552C8();
-extern int fn_827553F0();
+typedef struct Info_826CD5E8 Info_826CD5E8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct InfoVtable_826CD5E8 {
+    void *slots[15];
+    void *(*getName)(Info_826CD5E8 *self); /* 0x3c */
+} InfoVtable_826CD5E8;
 
-void fn_826CD5E8(int param_1,void *param_2)
+struct Info_826CD5E8 {
+    InfoVtable_826CD5E8 *vtable; /* 0x00 */
+    char pad04[0x10];
+    unsigned int flags; /* 0x14 */
+};
 
+typedef struct Font_826CD5E8 {
+    char pad00[0x2c];
+    void *handle; /* 0x2c */
+} Font_826CD5E8;
+
+typedef struct Item_826CD5E8 {
+    char pad00[0xc];
+    Info_826CD5E8 *info; /* 0x0c */
+    char pad10[4];
+    Font_826CD5E8 *font; /* 0x14 */
+} Item_826CD5E8;
+
+typedef struct Heap_826CD5E8 {
+    char pad00[0x14];
+    void *heap; /* 0x14 */
+} Heap_826CD5E8;
+
+typedef struct Target_826CD5E8 {
+    char pad00[0x1c];
+    int list; /* 0x1c */
+} Target_826CD5E8;
+
+typedef struct Owner_826CD5E8 {
+    char pad000[0xa0];
+    Heap_826CD5E8 *memory; /* 0x0a0 */
+    char pad0A4[0x1a8 - 0xa4];
+    int state;               /* 0x1a8 */
+    Target_826CD5E8 *target; /* 0x1ac */
+} Owner_826CD5E8;
+
+extern char lbl_8200BF80[];
+
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void fn_8267BE38(void *p);
+extern Resource_826CD5E8 *fn_826C62B8(void *memory, int a, void *movie, const char *name, int e, void *font);
+extern void fn_826C6368(Resource_826CD5E8 *resource);
+extern Resource_826CD5E8 *fn_827553F0(int list, void *name, unsigned int flags, int a, int b);
+extern void fn_827552C8(int list, Resource_826CD5E8 *resource);
+
+void fn_826CD5E8(Owner_826CD5E8 *self, Item_826CD5E8 *item)
 {
-  uint uVar1;
-  void *pvVar2;
-  uint *puVar3;
-  uint *puVar4;
-  void *pvVar5;
-  
-  if (((*(int *)(param_1 + 0x1a8) == 9999) && (*(int *)(param_1 + 0x1ac) != 0)) &&
-     (*(int *)(*(int *)(param_1 + 0x1ac) + 0x1c) != 0)) {
-    if (((~(ulonglong)*(uint *)(*(int *)((int)param_2 + 0xc) + 0x14) & 0xffffffff) >> 6 & 1) == 0) {
-      pvVar5 = (void *)(*(int **)((int)param_2 + 0xc))[5];
-      pvVar2 = (void *)(**(code **)(**(int **)((int)param_2 + 0xc) + 0x3c))();
-      puVar4 = (uint *)fn_827553F0(*(void **)(*(int *)(param_1 + 0x1ac) + 0x1c),pvVar2,pvVar5,'\0',
-                                   (void *)0x0);
-      if (puVar4 == (uint *)0x0) {
-        return;
-      }
-      pvVar5 = (void *)fn_8267B890(*(void **)(*(int *)(param_1 + 0xa0) + 0x14),0x1c);
-      if (pvVar5 == (void *)0x0) {
-        puVar3 = (uint *)0x0;
-      }
-      else {
-        puVar3 = fn_826C62B8(pvVar5,0,(void *)puVar4[5],"$IMECandidateListFont",0,(void *)puVar4[6])
-        ;
-      }
-      uVar1 = *puVar4;
-      *puVar4 = (uint)((ulonglong)uVar1 - 1);
-      if ((ulonglong)uVar1 - 1 == 0) {
-        fn_826C6368(puVar4);
-        fn_8267BE38((uint)puVar4);
-      }
+    Resource_826CD5E8 *entry;
+    void *memory;
+
+    if (self->state == 9999 && self->target != 0 && self->target->list != 0) {
+        Font_826CD5E8 *itemFont = item->font;
+
+        if ((unsigned char)((~item->info->flags >> 6) & 1)) {
+            void *font;
+
+            if (itemFont != 0) {
+                font = itemFont->handle;
+            } else {
+                font = 0;
+            }
+            memory = fn_8267B890(self->memory->heap, 0x1c, 0);
+            entry = memory != 0 ? fn_826C62B8(memory, 0, item, lbl_8200BF80, 0, font) : 0;
+        } else {
+            Resource_826CD5E8 *source;
+
+            source = fn_827553F0(self->target->list, item->info->vtable->getName(item->info),
+                                 item->info->flags, 0, 0);
+            if (source == 0) {
+                return;
+            }
+            memory = fn_8267B890(self->memory->heap, 0x1c, 0);
+            entry = memory != 0 ? fn_826C62B8(memory, 0, source->movie, lbl_8200BF80, 0, source->font) : 0;
+            if (--source->refCount == 0) {
+                fn_826C6368(source);
+                fn_8267BE38(source);
+            }
+        }
+        if (entry != 0) {
+            fn_827552C8(self->target->list, entry);
+            if (--entry->refCount == 0) {
+                fn_826C6368(entry);
+                fn_8267BE38(entry);
+            }
+        }
     }
-    else {
-      if (*(int *)((int)param_2 + 0x14) == 0) {
-        pvVar5 = (void *)0x0;
-      }
-      else {
-        pvVar5 = *(void **)(*(int *)((int)param_2 + 0x14) + 0x2c);
-      }
-      pvVar2 = (void *)fn_8267B890(*(void **)(*(int *)(param_1 + 0xa0) + 0x14),0x1c);
-      if (pvVar2 == (void *)0x0) {
-        puVar3 = (uint *)0x0;
-      }
-      else {
-        puVar3 = fn_826C62B8(pvVar2,0,param_2,"$IMECandidateListFont",0,pvVar5);
-      }
-    }
-    if (puVar3 != (uint *)0x0) {
-      fn_827552C8(*(int *)(*(int *)(param_1 + 0x1ac) + 0x1c),puVar3);
-      uVar1 = *puVar3;
-      *puVar3 = (uint)((ulonglong)uVar1 - 1);
-      if ((ulonglong)uVar1 - 1 == 0) {
-        fn_826C6368(puVar3);
-        fn_8267BE38((uint)puVar3);
-      }
-    }
-  }
-  return;
 }

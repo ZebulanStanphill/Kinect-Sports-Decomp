@@ -1,127 +1,110 @@
-#include "xdk/vectorintrinsics.h"
+extern unsigned int lbl_8315D3D8[256];
+extern int lbl_8315D370[12];
 
-extern void fn_82A2A370();
-extern unsigned int lbl_8315D370[];
-extern unsigned int lbl_8315D3D8[];
+extern void fn_82A2A370(int error);
 
-void fn_82A33778(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+/*
+ * Compares two UTF-16 strings of the given lengths (-1: zero-terminated) under the comparison flags,
+ * using the character-type table lbl_8315D3D8. Returns 1 (less), 2 (equal) or 3 (greater); 0 on bad
+ * arguments (error 0x57, ERROR_INVALID_PARAMETER).
+ */
+int fn_82A33778(unsigned int flags, const unsigned short *a, int aLength, const unsigned short *b,
+                int bLength)
 {
-    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    const unsigned short *aChar = a;
+    int result = 0;
+    int compareMarks = (flags & 0x1000) == 0;
+    int ignoreCase = flags & 1;
+    int ignoreSymbols = flags & 4;
+    unsigned short ca;
+    unsigned short cb;
+    unsigned char la;
+    unsigned char lb;
+    unsigned int ta;
+    unsigned int tb;
 
-    r11 = r3;
-    r10 = (~(r3 | r3));
-    r3 = 0;
-    r30 = ((r10 >> 12) & 0x00000001u);
-    r29 = (r11 & 0x1u);
-    r28 = ((r11) & 0x00000004u);
-    if (((r4) == (0))) goto L_82A33938;
-    if (((r6) == (0))) goto L_82A33938;
-    if (((int)(r5) < (int)(-1))) goto L_82A33938;
-    if (((int)(r7) < (int)(-1))) goto L_82A33938;
-    if (((r5) == (0))) goto L_82A3391C;
-    r11 = (unsigned int)&lbl_8315D3D8;
-    r31 = (unsigned int)&lbl_8315D3D8;
-L_82A337CC:
-    if (((r7) == (0))) goto L_82A33914;
-    r10 = (unsigned int)(*(const unsigned short *)((r4)));
-    r11 = r10;
-    if (((r11) != (0))) goto L_82A337EC;
-    r9 = (unsigned int)(*(const unsigned short *)((r6)));
-    if (((r9) == (0))) goto L_82A338F0;
-L_82A337EC:
-    if (((r11) == (0))) goto L_82A33904;
-    r11 = (unsigned int)(*(const unsigned short *)((r6)));
-    if (((r11) == (0))) goto L_82A3390C;
-    r9 = ((r10 << 2) & 0x000003FCu);
-    r27 = ((r11 << 2) & 0x000003FCu);
-    r10 = (r10 & 0xFFu);
-    r11 = (r11 & 0xFFu);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r31))));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r31))));
-    if (((r30) == (0))) goto L_82A3387C;
-    r27 = ((r8) & 0x00010000u);
-    if (((r27) == (0))) goto L_82A33860;
-    r11 = ((r9) & 0x00010000u);
-    if (((r11) == (0))) goto L_82A3384C;
-    if (((r8) >= (r9))) goto L_82A33840;
-    r3 = 7;
-    goto L_82A338D4;
-L_82A33840:
-    if (((r8) <= (r9))) goto L_82A338D4;
-    r3 = 11;
-    goto L_82A338D4;
-L_82A3384C:
-    if (((r3) != (0))) goto L_82A33858;
-    r3 = 4;
-L_82A33858:
-    r3 = r3 | 0x1u;
-    goto L_82A338DC;
-L_82A33860:
-    r27 = ((r9) & 0x00010000u);
-    if (((r27) == (0))) goto L_82A3387C;
-    if (((r3) != (0))) goto L_82A33874;
-    r3 = 8;
-L_82A33874:
-    r3 = r3 | 0x2u;
-    goto L_82A33894;
-L_82A3387C:
-    if (((r28) == (0))) goto L_82A338A0;
-    r27 = ((r8) & 0x00020000u);
-    if (((r27) != (0))) goto L_82A338DC;
-    r27 = ((r9) & 0x00020000u);
-    if (((r27) == (0))) goto L_82A338A0;
-L_82A33894:
-    r6 = r6 + (2);
-    r7 = r7 + (-1);
-    goto L_82A338E4;
-L_82A338A0:
-    if (((r29) == (0))) goto L_82A338C8;
-    r27 = ((r8) & 0x00100000u);
-    if (((r27) == (0))) goto L_82A338B8;
-    r10 = r10 + (32);
-    r8 = r10 | 0x80000u;
-L_82A338B8:
-    r10 = ((r9) & 0x00100000u);
-    if (((r10) == (0))) goto L_82A338C8;
-    r11 = r11 + (32);
-    r9 = r11 | 0x80000u;
-L_82A338C8:
-    if (((r8) < (r9))) goto L_82A33904;
-    if (((r8) > (r9))) goto L_82A3390C;
-L_82A338D4:
-    r7 = r7 + (-1);
-    r6 = r6 + (2);
-L_82A338DC:
-    r5 = r5 + (-1);
-    r4 = r4 + (2);
-L_82A338E4:
-    if (((r5) != (0))) goto L_82A337CC;
-    goto L_82A3391C;
-L_82A338F0:
-    r11 = (unsigned int)&lbl_8315D370;
-    r10 = (r3 << 2);
-    r11 = (unsigned int)&lbl_8315D370;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    goto L_82A33944;
-L_82A33904:
-    r3 = 1;
-    goto L_82A33944;
-L_82A3390C:
-    r3 = 3;
-    goto L_82A33944;
-L_82A33914:
-    if (((r5) != (0))) goto L_82A33924;
-L_82A3391C:
-    if (((r7) == (0))) goto L_82A338F0;
-L_82A33924:
-    r11 = (unsigned int)(0 - (int)r5);
-    r11 = (r11 & 0xFFFFFFFEu);
-    r3 = r11 + (3);
-    goto L_82A33944;
-L_82A33938:
-    r3 = 87;
-    fn_82A2A370();
-    r3 = 0;
-L_82A33944:
-    return;
+    if (aChar == 0 || b == 0 || aLength < -1 || bLength < -1) {
+        fn_82A2A370(0x57);
+        return 0;
+    }
+    while (aLength != 0 && bLength != 0) {
+        int bothEnded;
+        ca = *aChar;
+        bothEnded = ca == 0 && *b == 0;
+        if (bothEnded) {
+            goto equal;
+        }
+        if (ca == 0) {
+            return 1;
+        }
+        cb = *b;
+        if (cb == 0) {
+            return 3;
+        }
+        la = (unsigned char)ca;
+        lb = (unsigned char)cb;
+        ta = lbl_8315D3D8[la];
+        tb = lbl_8315D3D8[lb];
+        if (compareMarks) {
+            if (ta & 0x10000) {
+                if (tb & 0x10000) {
+                    if (ta < tb) {
+                        result = 7;
+                    } else if (ta > tb) {
+                        result = 0xb;
+                    }
+                    goto next_both;
+                }
+                if (result == 0) {
+                    result = 4;
+                }
+                result |= 1;
+                goto next_a;
+            }
+            if (tb & 0x10000) {
+                if (result == 0) {
+                    result = 8;
+                }
+                result |= 2;
+                goto next_b;
+            }
+        }
+        if (ignoreSymbols) {
+            if (ta & 0x20000) {
+                goto next_a;
+            }
+            if (tb & 0x20000) {
+                goto next_b;
+            }
+        }
+        if (ignoreCase) {
+            if (ta & 0x100000) {
+                ta = (la + 0x20) | 0x80000;
+            }
+            if (tb & 0x100000) {
+                tb = (lb + 0x20) | 0x80000;
+            }
+        }
+        if (ta < tb) {
+            return 1;
+        }
+        if (ta > tb) {
+            return 3;
+        }
+    next_both:
+        bLength--;
+        b++;
+    next_a:
+        aLength--;
+        aChar++;
+        continue;
+    next_b:
+        b++;
+        bLength--;
+    }
+    if (aLength == 0 && bLength == 0) {
+    equal:
+        return lbl_8315D370[result];
+    }
+    return aLength != 0 ? 1 : 3;
 }

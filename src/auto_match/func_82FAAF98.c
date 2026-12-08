@@ -1,68 +1,94 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _uStack_50 ((*(unsigned __int64*)&uStack_50))
-extern unsigned int *auStack_60;
-extern int fn_82FAAC50();
-extern int fn_82FAD0A8();
-extern unsigned int uStack_50;
-extern unsigned int uStack_58;
+typedef struct Source_82FAAF98 Source_82FAAF98;
+typedef struct Segment_82FAAF98 Segment_82FAAF98;
 
+typedef struct Pair_82FAAF98 {
+    void *handle;
+    Segment_82FAAF98 *segment;
+} Pair_82FAAF98;
 
-unsigned __int64 fn_82FAAF98(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned int *param_4)
+typedef struct Flags_82FAAF98 {
+    char pad0[0x34];
+    unsigned char flags;
+} Flags_82FAAF98;
 
+struct Segment_82FAAF98 {
+    struct {
+        void *reserved[3];
+        Segment_82FAAF98 *(*next)(Segment_82FAAF98 *, Source_82FAAF98 *, Pair_82FAAF98 *, unsigned int *);
+    } *vtable;
+
+    char pad4[8];
+    unsigned int base;
+    char pad10[0x30];
+    Flags_82FAAF98 *info;
+};
+
+struct Source_82FAAF98 {
+    struct {
+        void *reserved[6];
+        void *(*current)(Source_82FAAF98 *);
+    } *vtable;
+};
+
+typedef struct Reader_82FAAF98 {
+    char pad0[8];
+    Source_82FAAF98 *source;
+} Reader_82FAAF98;
+
+extern Segment_82FAAF98 *fn_82FAD0A8(void *handle);
+extern int fn_82FAAC50(Reader_82FAAF98 *, Pair_82FAAF98 *, unsigned int, unsigned int *);
+
+unsigned int fn_82FAAF98(Reader_82FAAF98 *self, unsigned int index, int *advanced, unsigned int *offset)
 {
-  int iVar1;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar2;
-  unsigned int auStack_60;
-  unsigned int uStack_58;
-  int *piStack_54;
-  unsigned int uStack_50;
-  int *piStack_4c;
-  
-  uStack_58 = (**(int (***)())(**(int **)(param_1 + 8) + 0x18))();
-  if ((uStack_58 != 0) && (piVar3 = (int *)fn_82FAD0A8(), piVar3 != (int *)0x0)) {
-    iVar1 = piVar3[0x10];
-    iVar4 = 3;
-    *param_3 = 0;
-    piStack_54 = piVar3;
-    if ((iVar1 != 0) && ((*(unsigned char *)(iVar1 + 0x34) & 0x80) != 0)) {
-      iVar4 = fn_82FAAC50(param_1,&uStack_58,param_2,param_4);
-      if (iVar4 == 2) {
-        return 0;
-      }
-      if (iVar4 == 0) {
-        return (unsigned __int64)(unsigned int)piVar3[3] + (unsigned __int64)*param_4;
-      }
-    }
-    piStack_4c = piStack_54;
-    uStack_50 = uStack_58;
-    iVar5 = (**(int (***)())(*piVar3 + 0xc))(piVar3,*(unsigned int *)(param_1 + 8),&uStack_50,&auStack_60);
-    _uStack_50 = CONCAT44(uStack_50,iVar5);
-    if (iVar5 != 0) {
-      if (*(int *)(iVar5 + 0x40) == 0) {
-        if (((iVar4 == 1) && (iVar1 != 0)) && ((*(unsigned char *)(iVar1 + 0x34) & 0x80) != 0)) {
-          *param_4 = auStack_60 - piVar3[3];
-          return (unsigned __int64)auStack_60;
-        }
-      }
-      else if ((iVar4 != 3) || ((*(unsigned char *)(*(int *)(iVar5 + 0x40) + 0x34) & 0x80) != 0)) {
-        *param_3 = 1;
-        uVar2 = fn_82FAAC50(param_1,&uStack_50,param_2,param_4);
-        if ((uVar2 & 0xffffffff) < 4) {
-          if ((int)uVar2 == 0) {
-            return (unsigned __int64)*param_4 + (unsigned __int64)auStack_60;
-          }
-          if ((uVar2 != 1) && (iVar4 != 3)) {
-            *param_4 = 0;
-            return (unsigned __int64)auStack_60;
-          }
-        }
-        return 0;
-      }
-    }
-  }
-  return 0;
-}
+    Pair_82FAAF98 current, next;
+    Segment_82FAAF98 *segment;
+    Flags_82FAAF98 *info;
+    unsigned int base;
+    int status;
 
+    current.handle = self->source->vtable->current(self->source);
+    if (!current.handle)
+        goto fail;
+    segment = fn_82FAD0A8(current.handle);
+    current.segment = segment;
+    if (!segment)
+        goto fail;
+    info = segment->info;
+    status = 3;
+    *advanced = 0;
+    if (info && (info->flags & 0x80)) {
+        status = fn_82FAAC50(self, &current, index, offset);
+        if (status == 2)
+            goto fail;
+        if (status == 0)
+            return *offset + segment->base;
+    }
+    next = current;
+    next.segment = segment->vtable->next(segment, self->source, &next, &base);
+    if (!next.segment)
+        goto fail;
+    if (!next.segment->info) {
+        if (status == 1 && info && (info->flags & 0x80)) {
+            *offset = base - segment->base;
+            return base;
+        }
+    } else if (status != 3 || (next.segment->info->flags & 0x80)) {
+        *advanced = 1;
+        switch (fn_82FAAC50(self, &next, index, offset)) {
+        case 0:
+            return *offset + base;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            if (status != 3) {
+                *offset = 0;
+                return base;
+            }
+            break;
+        }
+        return 0;
+    }
+fail:
+    return 0;
+}

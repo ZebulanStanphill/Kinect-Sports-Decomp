@@ -1,34 +1,22 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_70;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822BD338();
-extern int fn_82865100();
-extern int fn_82865EE0();
+extern unsigned char fn_822BD338(void *s, const char *text);
+extern void fn_82230110(void *s, const char *p);
+extern void fn_82230300(void *s, int built, int newsize);
+extern void *fn_82865100(void);
+extern void fn_82865EE0(void *out, void *table, void *key, void *value);
 
-
-unsigned __int64
-fn_82864ED0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4)
-
+void *fn_82864ED0(void *out, void *unused, void *key, void *value)
 {
-  char cVar2;
-  unsigned __int64 uVar1;
-  unsigned char auStack_70 [32];
-  unsigned char auStack_50 [80];
-  
-  cVar2 = fn_822BD338(param_3,0xffffffff8201f9f0);
-  if (cVar2 == '\0') {
-    uVar1 = fn_82865100();
-    fn_82865EE0(param_1,uVar1,param_3,param_4);
-  }
-  else {
-    fn_82230110(auStack_50,0xffffffff8201f9f4);
-    fn_82230110(auStack_70,0xffffffff8201f9fc);
-    uVar1 = fn_82865100();
-    fn_82865EE0(param_1,uVar1,auStack_70,auStack_50);
-    fn_82230300(auStack_70,1,0);
-    fn_82230300(auStack_50,1,0);
-  }
-  return param_1;
-}
+    char k[32];
+    char v[32];
 
+    if (fn_822BD338(key, "SS")) {
+        fn_82230110(v, "NonPos");
+        fn_82230110(k, "SS_IS_RESERVED");
+        fn_82865EE0(out, fn_82865100(), k, v);
+        fn_82230300(k, 1, 0);
+        fn_82230300(v, 1, 0);
+    } else {
+        fn_82865EE0(out, fn_82865100(), key, value);
+    }
+    return out;
+}

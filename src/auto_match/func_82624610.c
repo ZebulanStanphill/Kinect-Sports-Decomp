@@ -1,18 +1,19 @@
-typedef unsigned char bool;
-extern int fn_8255AEF0();
+typedef struct Obj_82624610 {
+    char pad0[0x3c];
+    char *owner;
+    char pad40[0x58 - 0x40];
+    float value;
+} Obj_82624610;
 
+extern int fn_8255AEF0(void *table, float *value);
 
-bool fn_82624610(int param_1,unsigned __int64 param_2,__int64 param_3)
-
+unsigned char fn_82624610(Obj_82624610 *self, int unused, int index)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  
-  puVar2 = (unsigned int *)(param_1 + 0x58);
-  iVar1 = fn_8255AEF0((unsigned __int64)*(unsigned int *)(param_1 + 0x3c) + 0x81c);
-  if (iVar1 == 0) {
-    *(unsigned int *)((int)((param_3 + 0x17U & 0xffffffff) << 2) + param_1) = *puVar2;
-  }
-  return iVar1 != 0;
-}
+    float *value = &self->value;
 
+    if (fn_8255AEF0(self->owner + 0x81c, value) != 0) {
+        return 1;
+    }
+    ((float *)self)[index + 0x17] = *value;
+    return 0;
+}

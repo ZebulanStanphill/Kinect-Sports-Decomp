@@ -1,74 +1,103 @@
-#include "xdk/vectorintrinsics.h"
+// Re-targets the follower to the context's current target: resets the target's scale to the
+// reserved v75 constant, places the target at the context's anchor minus
+// (forward x up) * offset.x + forward * offset.z, and refreshes the cached forward vector.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822C4448();
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __VMXGetReg(int n);
 
-void fn_82308AE8(unsigned int r3)
+typedef struct Vec_82308AE8 {
+    __vector4 v;
+} Vec_82308AE8;
+
+typedef struct Placement_82308AE8 {
+    __vector4 position;   /* 0x00 */
+    __vector4 scale;      /* 0x10 */
+    __vector4 offset;     /* 0x20 */
+    int placed;           /* 0x30 */
+} Placement_82308AE8;
+
+typedef struct Target_82308AE8 {
+    char pad0[0x130];
+    __vector4 position;   /* 0x130 */
+    __vector4 scale;      /* 0x140 */
+    __vector4 offset;     /* 0x150 */
+    int placed;           /* 0x160 */
+} Target_82308AE8;
+
+typedef struct Context_82308AE8 {
+    char pad0[0x24];
+    Target_82308AE8 *target;   /* 0x24 */
+    char pad28[0x58];
+    __vector4 anchor;          /* 0x80 */
+} Context_82308AE8;
+
+typedef struct Follower_82308AE8 {
+    char pad0[0xc];
+    Context_82308AE8 *context;   /* 0x0c */
+    int mode;                    /* 0x10 */
+    Target_82308AE8 *current;    /* 0x14 */
+    char pad18[8];
+    __vector4 position;          /* 0x20 */
+    __vector4 forward;           /* 0x30 */
+} Follower_82308AE8;
+
+extern Vec_82308AE8 fn_822C4448(Context_82308AE8 *context, int mode, int a, unsigned char b);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack[144];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v72, v75;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r31 = r3;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r30) == (0))) goto L_82308BE4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    if (((r11) == (r30))) goto L_82308BDC;
-    r29 = r30 + (320);
-    r7 = 0;
-    r6 = 1;
-    r3 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r29) = v75;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)fn_822C4448(r3, r4, r5, r6);
-    r28 = r31 + (48);
-    r11 = 336;
-    v12 = *(const __vector4 *)(r3);
-    *(__vector4 *)(r28) = v12;
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r29);
-    r9 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r7 = 128;
-    v11 = __vpermwi(v12, 99);
-    r6 = 1;
-    v13 = *(const __vector4 *)(((const char *)(r30) + (336)));
-    v0 = __vmulfp(v13, v0);
-    *(__vector4 *)(r10) = v0;
-    v10 = __vpermwi(v72, 135);
-    v9 = __lvlx((const void *)(r9), (int)(0));
-    r10 = ((unsigned int)stack) + (88);
-    v8 = *(const __vector4 *)(((const char *)(r8) + (128)));
-    v0 = __vpermwi(v12, 135);
-    v13 = __vpermwi(v72, 99);
-    r11 = r30 + (304);
-    v11 = __vmulfp(v11, v10);
-    r8 = 32;
-    r9 = 1;
-    v10 = __lvlx((const void *)(r10), (int)(0));
-    v10 = __vspltw(v10, 0x0);
-    v10 = __vmulfp(v12, v10);
-    v12 = __vspltw(v9, 0x0);
-    v11 = __vnmsubfp(v0, v13, v11);
-    *(unsigned int *)(((char *)(r30) + (352))) = (unsigned int)(r9);
-    r7 = 1;
-    r3 = ((unsigned int)stack) + (80);
-    v0 = __vmaddfp(v11, v12, v10);
-    v0 = __vsubfp(v8, v0);
-    *(__vector4 *)(r11) = v0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)fn_822C4448(r3, r4, r5, r6);
-    v0 = *(const __vector4 *)(r3);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r30);
-    *(__vector4 *)(r28) = v0;
-L_82308BDC:
-    r3 = 1;
-    goto L_82308BE8;
-L_82308BE4:
-    r3 = 0;
-L_82308BE8:
-    return;
+static __forceinline __vector4 Cross(__vector4 a, __vector4 b)
+{
+    __vector4 r;
+
+    r = __vmulfp(__vpermwi(a, 99), __vpermwi(b, 135));
+    return __vnmsubfp(__vpermwi(a, 135), __vpermwi(b, 99), r);
+}
+
+static __forceinline __vector4 CrossUp(__vector4 a)
+{
+    __vector4 r;
+
+    r = __vmulfp(__vpermwi(a, 99), __vpermwi(__VMXGetReg(72), 135));
+    return __vnmsubfp(__vpermwi(a, 135), __vpermwi(__VMXGetReg(72), 99), r);
+}
+
+int fn_82308AE8(Follower_82308AE8 *self)
+{
+    Target_82308AE8 *target = self->context->target;
+    __vector4 *scale;
+    __vector4 forward;
+    __vector4 offset;
+    __vector4 side;
+    __vector4 pos;
+
+    if (target != 0) {
+        if (self->current != target) {
+            target->scale = __VMXGetReg(75);
+            forward = fn_822C4448(self->context, self->mode, 1, 0).v;
+            self->forward = forward;
+            offset = __vmulfp(target->offset, target->scale);
+            side = Cross(forward, __VMXGetReg(72));
+            pos = __vmaddfp(side, Replicate(offset.vector4_f32[0]), __vmulfp(forward, Replicate(offset.vector4_f32[2])));
+            pos = __vsubfp(self->context->anchor, pos);
+            target->position = pos;
+            target->placed = 1;
+            self->position = pos;
+            self->forward = fn_822C4448(self->context, self->mode, 1, 1).v;
+            self->current = target;
+        }
+        return 1;
+    }
+    return 0;
 }

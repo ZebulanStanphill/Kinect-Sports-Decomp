@@ -1,34 +1,25 @@
-extern int fn_8267BED0();
+typedef struct Block_8275D158 { struct Block_8275D158 *next; unsigned size; } Block_8275D158;
+typedef struct { Block_8275D158 *head; Block_8275D158 *cur; unsigned short left; unsigned short blk; } Arena_8275D158;
+extern Block_8275D158 *fn_8267BED0(Arena_8275D158 *, unsigned, int);
 
-
-int fn_8275D158(int *param_1,unsigned int param_2,unsigned int param_3)
-
+unsigned fn_8275D158(Arena_8275D158 *a, unsigned n, unsigned m)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  
-  uVar3 = (unsigned int)*(unsigned short *)(param_1 + 2);
-  if ((param_1[1] == 0) || (uVar3 < param_2)) {
-    uVar3 = (unsigned int)*(unsigned short *)((int)param_1 + 10);
-    if (*(unsigned short *)((int)param_1 + 10) < param_3) {
-      uVar3 = param_3;
+  unsigned sz = a->left;
+  Block_8275D158 *b;
+  if (a->cur == 0 || sz < n) {
+    sz = a->blk;
+    if (sz < m) sz = m;
+    b = fn_8267BED0(a, sz + 8, 0);
+    b->size = sz;
+    b->next = 0;
+    if (a->cur != 0) {
+      a->cur->next = b;
+      a->cur->size = a->cur->size - a->left;
     }
-    puVar2 = (unsigned int *)fn_8267BED0(param_1,uVar3 + 8,0);
-    puVar2[1] = uVar3;
-    *puVar2 = 0;
-    if ((unsigned int *)param_1[1] != (unsigned int *)0x0) {
-      *(unsigned int *)param_1[1] = puVar2;
-      *(unsigned int *)(param_1[1] + 4) = *(int *)(param_1[1] + 4) - (unsigned int)*(unsigned short *)(param_1 + 2);
-    }
-    param_1[1] = (int)puVar2;
-    param_2 = param_3;
-    if (*param_1 == 0) {
-      *param_1 = (int)puVar2;
-    }
+    a->cur = b;
+    n = m;
+    if (a->head == 0) a->head = b;
   }
-  iVar1 = *(int *)(param_1[1] + 4);
-  *(short *)(param_1 + 2) = (short)uVar3 - (short)param_2;
-  return (iVar1 - uVar3) + param_1[1] + 8;
+  a->left = (unsigned short)(sz - n);
+  return a->cur->size - sz + (unsigned)a->cur + 8;
 }
-

@@ -1,86 +1,99 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_82D93128();
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_82DFAE90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Rotation_82DFAE90 {
+    __vector4 col[3];
+} Rotation_82DFAE90;
+
+typedef struct Body_82DFAE90 {
+    char pad0[0xe0];
+    char motion[0x10];              /* 0xe0 */
+    Rotation_82DFAE90 rotation;     /* 0xf0 */
+    char pad120[0x90];
+    __vector4 axis;                 /* 0x1b0 */
+} Body_82DFAE90;
+
+typedef struct Frame_82DFAE90 {
+    char pad0[0x30];
+    __vector4 perp;                 /* 0x30 */
+    __vector4 dir;                  /* 0x40 */
+} Frame_82DFAE90;
+
+typedef struct Input_82DFAE90 {
+    char pad0[0x18];
+    Body_82DFAE90 *body;            /* 0x18 */
+    Frame_82DFAE90 *frame;          /* 0x1c */
+} Input_82DFAE90;
+
+typedef struct Output_82DFAE90 {
+    __vector4 a;
+    __vector4 b;
+} Output_82DFAE90;
+
+typedef struct Self_82DFAE90 Self_82DFAE90;
+typedef struct SelfVtbl_82DFAE90 {
+    void *slot[4];
+    float (*getCos)(Self_82DFAE90 *self, float x);      /* 0x10 */
+    float (*getSin)(Self_82DFAE90 *self, float x);      /* 0x14 */
+} SelfVtbl_82DFAE90;
+
+struct Self_82DFAE90 {
+    SelfVtbl_82DFAE90 *vt;
+    char pad4[0x1c];
+    __vector4 offset;               /* 0x20 */
+};
+
+float fn_82D93128(void *motion);
+
+static __forceinline __vector4 Replicate(const float *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31, v126, v127;
-    unsigned int ctr = 0;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (28))));
-    r8 = 16;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (24))));
-    r29 = 32;
-    r9 = r10 + (64);
-    r11 = r30 + (240);
-    r10 = r10 + (48);
-    r7 = 432;
-    r31 = r6;
-    v12 = *(const __vector4 *)(r9);
-    r6 = ((unsigned int)stack) + (80);
-    v11 = __vspltw(v12, 0x0);
-    v9 = *(const __vector4 *)(r11);
-    v6 = *(const __vector4 *)(r10);
-    v10 = __vspltw(v12, 0x1);
-    v5 = __vspltw(v6, 0x0);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v8 = __vspltw(v6, 0x1);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v11 = __vmulfp(v9, v11);
-    v7 = __vspltw(v12, 0x2);
-    v4 = *(const __vector4 *)(((const char *)(r30) + (432)));
-    v127 = __vspltw(v6, 0x2);
-    v9 = __vmulfp(v9, v5);
-    r28 = r3;
-    v11 = __vmaddfp(v0, v10, v11);
-    v10 = __vmaddfp(v0, v8, v9);
-    v0 = __vmaddfp(v13, v7, v11);
-    v127 = __vmaddfp(v127, v13, v10);
-    v126 = v0;
-    v3 = __vmsum3fp(v4, v126);
-    __stvewx(v3, (void *)(r6), (int)(0));
-    r5 = (unsigned int)(*(const unsigned int *)((r3)));
-    f31 = (double)(*(const float *)((stack + (80))));
-    f1 = f31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (16))));
-    ctr = r4;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = r28;
-    *(float *)((stack + (80))) = (float)(f1);
-    f1 = f31;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (84))) = (float)(f1);
-    r8 = ((unsigned int)stack) + (84);
-    r3 = r30 + (224);
-    v2 = __lvlx((const void *)(r9), (int)(0));
-    v1 = __vspltw(v2, 0x0);
-    v31 = __lvlx((const void *)(r8), (int)(0));
-    v0 = __vspltw(v31, 0x0);
-    v13 = __vmulfp(v126, v1);
-    v0 = __vmaddfp(v0, v127, v13);
-    *(__vector4 *)(r31) = v0;
-    f1 = fn_82D93128(r3);
-    r7 = ((unsigned int)stack) + (84);
-    *(float *)((stack + (84))) = (float)(f1);
-    r11 = r31 + (16);
-    v13 = *(const __vector4 *)(r31);
-    v12 = *(const __vector4 *)(((const char *)(r28) + (int)(r29)));
-    v30 = __lvlx((const void *)(r7), (int)(0));
-    v0 = __vspltw(v30, 0x0);
-    v0 = __vmaddfp(v12, v0, v13);
-    *(__vector4 *)(r31) = v0;
-    v29 = *(const __vector4 *)(r11);
-    v28 = __vxor(v29, v29);
-    *(__vector4 *)(r11) = v28;
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
+static __forceinline __vector4 Rotate(const Rotation_82DFAE90 *r, const __vector4 *v)
+{
+    __vector4 x = __vspltw(*v, 0);
+    __vector4 y = __vspltw(*v, 1);
+    __vector4 z = __vspltw(*v, 2);
+    __vector4 t = __vmulfp(r->col[0], x);
+    t = __vmaddfp(r->col[1], y, t);
+    return __vmaddfp(r->col[2], z, t);
+}
+
+static __forceinline void AddMul4(__vector4 *v, const float *s, const __vector4 *a)
+{
+    *v = __vmaddfp(*a, Replicate(s), *v);
+}
+
+static __forceinline void SetZero4(__vector4 *v)
+{
+    *v = __vxor(*v, *v);
+}
+
+void fn_82DFAE90(Self_82DFAE90 *self, void *unused, const Input_82DFAE90 *in, Output_82DFAE90 *out)
+{
+    Body_82DFAE90 *body = in->body;
+    __vector4 dir = Rotate(&body->rotation, &in->frame->dir);
+    __vector4 perp = Rotate(&body->rotation, &in->frame->perp);
+    float d;
+    float c;
+    float s;
+    float k;
+
+    __stvewx(__vmsum3fp(body->axis, dir), &d, 0);
+    c = self->vt->getCos(self, d);
+    s = self->vt->getSin(self, d);
+    out->a = __vmaddfp(perp, Replicate(&s), __vmulfp(dir, Replicate(&c)));
+    k = fn_82D93128(body->motion);
+    AddMul4(&out->a, &k, &self->offset);
+    SetZero4(&out->b);
 }

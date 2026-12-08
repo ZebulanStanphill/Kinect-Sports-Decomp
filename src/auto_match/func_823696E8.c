@@ -1,51 +1,56 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822B69A0();
-extern unsigned int lbl_831D18A8[];
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __VMXGetReg(int n);
 
-void fn_823696E8(unsigned int r3, unsigned int r4)
+typedef struct {
+    char pad[0x78];
+    float forwardScale;
+    float sideScale;
+} Tuning_823696E8;
+
+typedef struct {
+    char pad[0x150];
+    __vector4 speed;
+} Mover_823696E8;
+
+typedef struct {
+    char pad[0x24];
+    Mover_823696E8 *mover;
+    char pad28[0x58];
+    __vector4 position;
+} Owner_823696E8;
+
+extern Tuning_823696E8 lbl_831D18A8;
+extern __vector4 *fn_822B69A0(__vector4 *out, Owner_823696E8 *self);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack[128];
-    unsigned int r7, r8, r9, r10, r11;
-    double f0, f13;
-    __vector4 v0, v9, v10, v11, v12, v13, v31, v72;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    r11 = 128;
-    r9 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    r10 = r4;
-    v31 = *(const __vector4 *)(((const char *)(r4) + (128)));
-    r3 = (unsigned int)fn_822B69A0(r3);
-    r11 = (unsigned int)&lbl_831D18A8;
-    r8 = 120;
-    r11 = (unsigned int)&lbl_831D18A8;
-    r7 = ((unsigned int)stack) + (96);
-    v13 = __lvlx((const void *)(r11), (int)(120));
-    v0 = *(const __vector4 *)(r7);
-    v13 = __vspltw(v13, 0x0);
-    v12 = __vmaddfp(v0, v13, v31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    if (((r10) == (0))) goto L_82369780;
-    v11 = __vpermwi(v0, 99);
-    r8 = 336;
-    v10 = __vpermwi(v72, 135);
-    r7 = ((unsigned int)stack) + (96);
-    v13 = __vpermwi(v0, 135);
-    f0 = (double)(*(const float *)(((char *)(r11) + (124))));
-    v0 = __vpermwi(v72, 99);
-    r11 = ((unsigned int)stack) + (80);
-    v11 = __vmulfp(v11, v10);
-    v9 = *(const __vector4 *)(((const char *)(r10) + (336)));
-    *(__vector4 *)(r7) = v9;
-    f13 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(float)(f0 * f13);
-    v11 = __vnmsubfp(v13, v0, v11);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v12 = __vmaddfp(v11, v0, v12);
-L_82369780:
-    *(__vector4 *)(r9) = v12;
-    r3 = r9;
-    return;
+__vector4 *fn_823696E8(__vector4 *out, Owner_823696E8 *self)
+{
+    __vector4 position = self->position;
+    __vector4 forward;
+    __vector4 result;
+
+    fn_822B69A0(&forward, self);
+    result = __vmaddfp(forward, Replicate(lbl_831D18A8.forwardScale), position);
+    if (self->mover != 0) {
+        __vector4 side = __vnmsubfp(__vpermwi(forward, 135), __vpermwi(__VMXGetReg(72), 99),
+                                    __vmulfp(__vpermwi(forward, 99), __vpermwi(__VMXGetReg(72), 135)));
+        __vector4 speed = self->mover->speed;
+        result = __vmaddfp(side, Replicate(lbl_831D18A8.sideScale * speed.vector4_f32[0]), result);
+    }
+    *out = result;
+    return out;
 }

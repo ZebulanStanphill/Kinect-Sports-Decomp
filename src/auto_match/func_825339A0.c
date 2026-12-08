@@ -1,55 +1,45 @@
-extern unsigned int *auStack_40;
-extern int fn_8265CA20();
-extern int fn_82864E90();
-extern int memmove();
-extern unsigned int *lbl_8327F86C;
-
-
-unsigned __int64 fn_825339A0(int param_1)
-
+struct Obj_825339A0; struct Mgr_825339A0; struct Sub_825339A0;
+typedef struct Obj_825339A0 { struct ObjVt_825339A0 *vt; } Obj_825339A0;
+typedef struct Item_825339A0 { int pad0; Obj_825339A0 *obj; unsigned id; } Item_825339A0;
+struct ObjVt_825339A0 { void *s[8]; int (*f20)(Obj_825339A0 *); void *s2[11]; void (*f50)(Obj_825339A0 *, int *); };
+typedef struct Sub_825339A0 { struct SubVt_825339A0 *vt; } Sub_825339A0;
+struct SubVt_825339A0 { void *s[14]; unsigned char (*f38)(Sub_825339A0 *, Obj_825339A0 *); void (*f3c)(Sub_825339A0 *, Item_825339A0 *); };
+typedef struct Mgr_825339A0 { struct MgrVt_825339A0 *vt; } Mgr_825339A0;
+struct MgrVt_825339A0 { void *s[7]; Sub_825339A0 *(*f1c)(Mgr_825339A0 *); };
+typedef struct { Item_825339A0 **first; Item_825339A0 **last; } Vec_825339A0;
+extern Mgr_825339A0 *fn_82864E90();
+extern void fn_8265CA20(void *);
+extern void *memmove(void *, const void *, unsigned);
+extern Vec_825339A0 *lbl_8327F86C;
+int fn_825339A0(unsigned param_1)
 {
-  int iVar1;
-  unsigned char bVar2;
-  int *piVar3;
-  int *piVar4;
-  char cVar6;
-  int iVar5;
-  int *piVar7;
-  int *piVar8;
-  unsigned int auStack_40;
-  
-  piVar3 = lbl_8327F86C;
-  bVar2 = 0;
-  piVar8 = (int *)*lbl_8327F86C;
-  if (piVar8 != (int *)lbl_8327F86C[1]) {
-    piVar7 = piVar8 + 1;
+  Vec_825339A0 *v = lbl_8327F86C;
+  unsigned char failed = 0;
+  int tag;
+  Item_825339A0 **cur = v->first;
+  Item_825339A0 **next;
+  if (cur != v->last) {
+    next = cur + 1;
     do {
-      iVar1 = *piVar8;
-      if (*(int *)(iVar1 + 8) == param_1) {
-        piVar4 = (int *)fn_82864E90();
-        piVar4 = (int *)(**(int (***)())(*piVar4 + 0x1c))();
-        cVar6 = (**(int (***)())(*piVar4 + 0x38))(piVar4,*(unsigned int *)(iVar1 + 4));
-        if (cVar6 != '\0') {
-          iVar5 = (**(int (***)())(**(int **)(iVar1 + 4) + 0x20))();
-          if (iVar5 < 0) {
-            bVar2 = 1;
-          }
-          auStack_40 = 0;
-          (**(int (***)())(**(int **)(iVar1 + 4) + 0x50))(*(int **)(iVar1 + 4),&auStack_40);
+      Item_825339A0 *it = *cur;
+      if (it->id == param_1) {
+        Mgr_825339A0 *m = fn_82864E90();
+        Sub_825339A0 *s = m->vt->f1c(m);
+        if (s->vt->f38(s, it->obj)) {
+          if (it->obj->vt->f20(it->obj) < 0) failed = 1;
+          { Obj_825339A0 *o = it->obj; tag = 0; o->vt->f50(o, &tag); }
         }
-        memmove(piVar8,piVar7,(piVar3[1] - (int)piVar7 >> 2) << 2);
-        piVar3[1] = piVar3[1] + -4;
-        piVar4 = (int *)fn_82864E90();
-        piVar4 = (int *)(**(int (***)())(*piVar4 + 0x1c))();
-        (**(int (***)())(*piVar4 + 0x3c))(piVar4,iVar1);
-        fn_8265CA20(iVar1);
+        memmove(cur, next, (v->last - next) * 4);
+        v->last--;
+        m = fn_82864E90();
+        s = m->vt->f1c(m);
+        s->vt->f3c(s, it);
+        fn_8265CA20(it);
+      } else {
+        cur++;
+        next++;
       }
-      else {
-        piVar8 = piVar8 + 1;
-        piVar7 = piVar7 + 1;
-      }
-    } while (piVar8 != (int *)piVar3[1]);
+    } while (cur != v->last);
   }
-  return -(unsigned __int64)bVar2 & 0xffffffff80004005;
+  return failed ? 0x80004005 : 0;
 }
-

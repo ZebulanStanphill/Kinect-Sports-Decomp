@@ -1,64 +1,62 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Voice_829E40C8 {
+    unsigned char *volumeTable;     /* 0x000 */
+    char pad4[0x7c];
+    float level;                    /* 0x080 */
+    float clampedLevel;             /* 0x084 */
+    char pad88[4];
+    int stopped;                    /* 0x08C */
+    int reserved90;                 /* 0x090 */
+    int paused;                     /* 0x094 */
+    char pad98[8];
+    float rate;                     /* 0x0A0 */
+    char pada4[0x44];
+    float volumeIndex;              /* 0x0E8 */
+    char padec[0x10];
+    int channel;                    /* 0x0FC */
+    float scale;                    /* 0x100 */
+} Voice_829E40C8;
 
-extern int fn_829E3E10();
+extern int fn_829E3E10(Voice_829E40C8 *voice, int mode, float time, float rate, int *resync, int *flags);
 
-int fn_829E40C8(double param_1,double param_2,double param_3,double param_4,int *param_5,int param_6
-               ,int param_7,void *param_8)
-
+static __forceinline float ClampLevel(float level)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  int *in_stack_0000005c;
-  undefined4 *in_stack_00000064;
-  int iStack_40;
-  undefined4 uStack_38;
-  
-  iVar3 = fn_829E3E10(param_5,param_7,(float)param_1,(float)param_2,(void *)param_7,param_8);
-  if (-1 < iVar3) {
-    fVar1 = (float)param_5[0x20];
-    if (((param_5[0x23] == 0) && (iStack_40 == 0)) && (param_5[0x25] == 0)) {
-      if ((param_6 != param_5[0x3f]) ||
-         (fVar2 = (float)param_5[0x21], param_4 != (double)(float)param_5[0x28])) {
-        fVar1 = (fVar1 / ((float)param_5[0x40] * (float)param_5[0x28])) * (float)(param_3 * param_4)
-        ;
-        if (((255.0 < fVar1) || (fVar2 = 0.01, 0.01 <= fVar1)) && (fVar2 = 255.0, fVar1 <= 255.0)) {
-          fVar2 = fVar1;
+    if (level > 255.0f || level >= 0.01f) {
+        if (level > 255.0f) {
+            return 255.0f;
         }
-      }
+        return level;
     }
-    else {
-      fVar1 = (float)((double)(float)((double)*(byte *)((int)(float)param_5[0x3a] + *param_5) *
-                                     param_3) * param_4);
-      if (((255.0 < fVar1) || (fVar2 = 0.01, 0.01 <= fVar1)) && (fVar2 = 255.0, fVar1 <= 255.0)) {
-        fVar2 = fVar1;
-      }
-      param_5[0x25] = 1;
+    return 0.01f;
+}
+
+int fn_829E40C8(Voice_829E40C8 *voice, int channel, int mode, int arg3, float time, float rate, float gain,
+                float pitch, int arg8, int *resyncOut, int *flagsOut)
+{
+    int resync;
+    int flags;
+    int hr;
+    float level;
+    float clamped;
+
+    hr = fn_829E3E10(voice, mode, time, rate, &resync, &flags);
+    if (hr < 0) {
+        return hr;
     }
-    param_5[0x20] = (int)fVar1;
-    param_5[0x21] = (int)fVar2;
-    iVar3 = 0;
-    *in_stack_0000005c = iStack_40;
-    *in_stack_00000064 = uStack_38;
-  }
-  return iVar3;
+    level = voice->level;
+    clamped = voice->clampedLevel;
+    if (voice->stopped == 0 && resync == 0 && voice->paused == 0) {
+        if (channel != voice->channel || pitch != voice->rate) {
+            level = (level / (voice->scale * voice->rate)) * (gain * pitch);
+            clamped = ClampLevel(level);
+        }
+    } else {
+        level = (float)voice->volumeTable[(int)voice->volumeIndex] * gain * pitch;
+        clamped = ClampLevel(level);
+        voice->paused = 1;
+    }
+    voice->level = level;
+    voice->clampedLevel = clamped;
+    *resyncOut = resync;
+    *flagsOut = flags;
+    return 0;
 }

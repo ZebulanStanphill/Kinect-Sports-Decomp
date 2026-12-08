@@ -1,51 +1,61 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Shape_82765CA0 {
+    void *vt;
+    char pad04[0x20];
+    unsigned char flags;
+    char pad25[0x1f];
+    int field44;
+    int field48;
+    unsigned short field4c;
+    unsigned short field4e;
+    int field50;
+    int field54;
+    int field58;
+    int field5c;
+    int field60;
+    int field64;
+    float scale;
 
-extern void fn_82762AE0();
-extern unsigned int lbl_820149E0;
+    struct Bounds_82765CA0 {
+        float left;
+        float top;
+        float right;
+        float bottom;
+    } bounds;
+} Shape_82765CA0;
 
-void fn_82765CA0(undefined4 *param_1,short param_2)
+extern Shape_82765CA0 *fn_82762AE0(Shape_82765CA0 *self, short kind);
+extern char lbl_820149E0[];
 
+static __forceinline void SetFlags(unsigned char *flags, unsigned int mask)
 {
-  fn_82762AE0(param_1,param_2);
-  *param_1 = &lbl_820149E0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  *(undefined2 *)(param_1 + 0x13) = 0;
-  *(undefined2 *)((int)param_1 + 0x4e) = 0x1ff8;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1b] = 0;
-  param_1[0x1c] = 0;
-  param_1[0x1d] = 0;
-  param_1[0x1e] = 0;
-  param_1[0x1a] = 0x42c80000;
-  *(byte *)(param_1 + 9) = *(byte *)(param_1 + 9) | 0xc0;
-  param_1[0x1b] = 0;
-  param_1[0x1c] = 0;
-  param_1[0x1d] = 0;
-  param_1[0x1e] = 0;
-  return;
+    *flags |= mask;
+}
+
+static __forceinline void Clear(struct Bounds_82765CA0 *bounds)
+{
+    bounds->left = 0.0f;
+    bounds->top = 0.0f;
+    bounds->right = 0.0f;
+    bounds->bottom = 0.0f;
+}
+
+Shape_82765CA0 *fn_82765CA0(Shape_82765CA0 *storage, short kind)
+{
+    Shape_82765CA0 *self = fn_82762AE0(storage, kind);
+    self->vt = lbl_820149E0;
+    self->field44 = 0;
+    self->field48 = 0;
+    self->field4c = 0;
+    self->field4e = 0x1ff8;
+    self->field50 = 0;
+    self->field54 = 0;
+    self->field58 = 0;
+    self->field5c = 0;
+    self->field60 = 0;
+    self->field64 = 0;
+    Clear(&self->bounds);
+    self->scale = 100.0f;
+    SetFlags(&self->flags, 0xc0);
+    Clear(&self->bounds);
+    return self;
 }

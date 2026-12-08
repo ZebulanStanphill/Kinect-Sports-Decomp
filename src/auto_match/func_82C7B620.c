@@ -1,55 +1,46 @@
-void fn_82C7B620(int param_1,int param_2,int param_3,unsigned int param_4)
-
+void fn_82C7B620(int *out, int stride, int *in, unsigned int flags)
 {
-  int *piVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int *piVar9;
-  int *piVar10;
-  int *piVar11;
-  __int64 lVar12;
-  
-  piVar9 = (int *)(param_3 + -4);
-  piVar11 = (int *)(((param_4 & 2) * 4 + (param_4 & 1)) * 0x10 + param_1);
-  lVar12 = 4;
-  piVar10 = piVar11;
+  int *base = (int *)((char *)out + (((flags & 2) * 4 + (flags & 1)) * 0x10));
+  int *o = base;
+  int *p = in - 1;
+  int n = 4;
+  int *q;
+  int s = stride * 4;
   do {
-    piVar1 = piVar9 + 1;
-    piVar2 = piVar9 + 3;
-    piVar3 = piVar9 + 2;
-    piVar9 = piVar9 + 4;
-    iVar7 = *piVar3 * 0x764 + *piVar9 * 0x310;
-    iVar6 = (*piVar2 + *piVar1) * 0x5a8;
-    iVar4 = *piVar3 * 0x310 + *piVar9 * -0x764;
-    iVar5 = (*piVar1 - *piVar2) * 0x5a8;
-    *piVar10 = iVar7 + iVar6 + 0x40 >> 7;
-    piVar10[1] = iVar4 + iVar5 + 0x40 >> 7;
-    piVar10[2] = (iVar5 - iVar4) + 0x40 >> 7;
-    piVar10[3] = (iVar6 - iVar7) + 0x40 >> 7;
-    piVar10 = piVar10 + param_2;
-    lVar12 = lVar12 + -1;
-  } while (lVar12 != 0);
-  piVar9 = piVar11 + param_2;
-  iVar4 = (int)piVar11 - (int)piVar9;
-  lVar12 = 4;
+    int x0 = p[1];
+    int x2 = p[3];
+    int x1 = p[2];
+    int x3;
+    int a, b, c, d;
+    p += 4;
+    x3 = *p;
+    a = x1 * 0x764 + x3 * 0x310;
+    b = (x2 + x0) * 0x5a8;
+    c = x1 * 0x310 + x3 * -0x764;
+    d = (x0 - x2) * 0x5a8;
+    o[0] = (a + b + 0x40) >> 7;
+    o[1] = (c + d + 0x40) >> 7;
+    o[2] = ((d - c) + 0x40) >> 7;
+    o[3] = ((b - a) + 0x40) >> 7;
+    o += stride;
+    n--;
+  } while (n != 0);
+  q = base + stride;
+  n = 4;
   do {
-    iVar5 = *(int *)(iVar4 + (int)piVar9);
-    iVar8 = *piVar9 * 0x764 + piVar9[param_2 * 2] * 0x310;
-    iVar6 = (iVar5 - piVar9[param_2]) * 0x5a8;
-    iVar5 = (piVar9[param_2] + iVar5) * 0x5a8;
-    iVar7 = *piVar9 * 0x310 + piVar9[param_2 * 2] * -0x764;
-    *(int *)(iVar4 + (int)piVar9) = iVar8 + iVar5 + 0x8000 >> 0x10;
-    *piVar9 = iVar7 + iVar6 + 0x8000 >> 0x10;
-    piVar9[param_2] = (iVar6 - iVar7) + 0x8000 >> 0x10;
-    piVar9[param_2 * 2] = (iVar5 - iVar8) + 0x8000 >> 0x10;
-    piVar9 = piVar9 + 1;
-    lVar12 = lVar12 + -1;
-  } while (lVar12 != 0);
-  return;
+    int r0 = *(int *)((char *)q - s);
+    int r1 = *q;
+    int r2 = q[stride];
+    int r3 = q[stride * 2];
+    int a = r1 * 0x764 + r3 * 0x310;
+    int d = (r0 - r2) * 0x5a8;
+    int b = (r2 + r0) * 0x5a8;
+    int c = r1 * 0x310 + r3 * -0x764;
+    *(int *)((char *)q - s) = (a + b + 0x8000) >> 16;
+    *q = (c + d + 0x8000) >> 16;
+    q[stride] = ((d - c) + 0x8000) >> 16;
+    q[stride * 2] = ((b - a) + 0x8000) >> 16;
+    q++;
+    n--;
+  } while (n != 0);
 }
-

@@ -1,303 +1,177 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct VideoMode_82655748 {
+    unsigned int width;      /* 0x00 */
+    unsigned int height;     /* 0x04 */
+    unsigned int interlaced; /* 0x08 */
+    char padc[0x10];
+    unsigned int pixelClock; /* 0x1c */
+    char pad20[0x10];
+} VideoMode_82655748;
 
-extern int VdQueryVideoMode();
-extern void fn_826554A8();
-extern int memset();
-extern unsigned int __imp_VdGpuClockInMHz[];
-extern float lbl_8218E8E8;
-extern float lbl_8218E8FC;
-extern float lbl_821916FC;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
+typedef struct Device_82655748 {
+    char pad0[0x5504];
+    unsigned int displayHeight; /* 0x5504 */
+    unsigned int displayWidth;  /* 0x5508 */
+} Device_82655748;
 
-double fn_82655748(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+typedef struct Filter_82655748 {
+    unsigned int taps; /* 0x000 */
+    char pad4[0x284];
+    unsigned int phases; /* 0x288 */
+} Filter_82655748;
+
+typedef struct Scaler_82655748 {
+    Filter_82655748 vertical;   /* 0x000 */
+    Filter_82655748 horizontal; /* 0x28c */
+    unsigned int startY;        /* 0x518 */
+    unsigned int endY;          /* 0x51c */
+    unsigned int startX;        /* 0x520 */
+    unsigned int endX;          /* 0x524 */
+    unsigned int pitch;         /* 0x528 */
+    char pad52c[0x8];
+    unsigned int offsetX;      /* 0x534 */
+    unsigned int offsetY;      /* 0x538 */
+    unsigned int bufferWidth;  /* 0x53c */
+    unsigned int bufferHeight; /* 0x540 */
+    unsigned int flags;        /* 0x544 */
+    unsigned int sourceStart;  /* 0x548 */
+    unsigned int sourceSize;   /* 0x54c */
+    unsigned int enable;       /* 0x550 */
+    unsigned int tapControl;   /* 0x554 */
+    char pad558[0x4];
+    unsigned int control;        /* 0x55c */
+    unsigned int horizontalStep; /* 0x560 */
+    unsigned int horizontalInit; /* 0x564 */
+    char pad568[0x4];
+    unsigned int verticalStepLimit; /* 0x56c */
+    unsigned int verticalStep;      /* 0x570 */
+    unsigned int verticalInit;      /* 0x574 */
+    unsigned int verticalInitOdd;   /* 0x578 */
+    unsigned int lineBuffer;        /* 0x57c */
+} Scaler_82655748;
+
+extern unsigned int *__imp_VdGpuClockInMHz;
+
+extern void VdQueryVideoMode(VideoMode_82655748 *mode);
+extern void *memset(void *dst, int value, unsigned int size);
+extern void fn_826554A8(Filter_82655748 *filter, unsigned int interlaced, int kind, int coefficients,
+                        float ratio, unsigned int taps, int vertical);
+
+static __forceinline unsigned int InitialPhase(unsigned int phases, unsigned int taps, float scale)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    return (unsigned int)(((float)phases * scale + (float)taps + 1.0f) * 64.0f + 0.5f);
+}
 
-    *(double *)((stack + (-168))) = (double)(f30);
-    *(double *)((stack + (-160))) = (double)(f31);
-    r28 = r3;
-    *(unsigned int *)((stack + (404))) = (unsigned int)(r9);
-    r3 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (412))) = (unsigned int)(r10);
-    r31 = r4;
-    r29 = r5;
-    r27 = r6;
-    r26 = r7;
-    r18 = r8;
-    r21 = r9;
-    r3 = (unsigned int)VdQueryVideoMode(r3);
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r11 = r11 ^ 0x1u;
-    r10 = r11 + (1);
-    if (((r31) != (0))) goto L_826557B0;
-    if (((r29) != (0))) goto L_826557B0;
-    r29 = r18;
-L_826557B0:
-    r19 = (unsigned int)(*(const unsigned int *)((stack + (420))));
-    r17 = (r31 >> 16);
-    r16 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (21768))));
-    r15 = (r31 & 0xFFFFu);
-    r14 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (21764))));
-    r28 = (r29 >> 16);
-    r23 = (r29 & 0xFFFFu);
-    r25 = (r27 >> 16);
-    r11 = (unsigned int)(*(const unsigned int *)((r19)));
-    r24 = (r27 & 0xFFFFu);
-    r22 = (r26 >> 16);
-    r20 = (r26 & 0xFFFFu);
-    if (((r11) != (0))) goto L_8265580C;
-    if (((r28) != (r22))) goto L_826557F8;
-    r11 = 7;
-    goto L_82655808;
-L_826557F8:
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + (5);
-L_82655808:
-    *(unsigned int *)((r19)) = (unsigned int)(r11);
-L_8265580C:
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    if (((r11) != (0))) goto L_82655850;
-    r11 = (r20 / r10);
-    if (((r23) != (r11))) goto L_8265583C;
-    r11 = (unsigned int)(0 - (int)r30);
-    r11 = (r11 & 0xFFFFFFFEu);
-    r11 = r11 + (7);
-    goto L_8265584C;
-L_8265583C:
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + (5);
-L_8265584C:
-    *(unsigned int *)((r21)) = (unsigned int)(r11);
-L_82655850:
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r9);
-    f13 = (double)(*(const double *)((stack + (80))));
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&lbl_8218E8FC;
-    f12 = ((double)(float)(f12));
-    r27 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&lbl_8218E8FC)));
-    f11 = ((double)(float)(f13));
-    f13 = (double)(*(const double *)(((char *)(r27) + (1536))));
-    f30 = (double)(float)(f11 / f12);
-    if (((f30) < (f0))) goto L_826558A4;
-    if (((f30) > (f13))) goto L_826558A4;
-    f30 = f0;
-L_826558A4:
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r9);
-    f12 = (double)(*(const double *)((stack + (80))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    f11 = (double)(*(const double *)((stack + (88))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
-    f10 = (double)(*(const double *)((stack + (96))));
-    f12 = ((double)(float)(f12));
-    r11 = (unsigned int)&lbl_8218E8E8;
-    f11 = ((double)(float)(f11));
-    f10 = ((double)(float)(f10));
-    r21 = (unsigned int)&lbl_8218E8E8;
-    f12 = (double)(float)(f12 * f11);
-    f31 = (double)(float)(f12 / f10);
-    if (((f31) < (f0))) goto L_82655908;
-    if (((f31) > (f13))) goto L_82655908;
-    f31 = f0;
-    goto L_82655940;
-L_82655908:
-    f13 = (double)(*(const float *)(((char *)(r21) + (15644))));
-    if (((f31) < (f13))) goto L_82655920;
-    f0 = (double)(*(const double *)(((char *)(r27) + (1544))));
-    if (((f31) <= (f0))) goto L_8265593C;
-L_82655920:
-    r11 = (unsigned int)&lbl_821916FC;
-    f13 = (double)(*(const float *)((&lbl_821916FC)));
-    if (((f31) < (f13))) goto L_82655940;
-    f0 = (double)(*(const double *)(((char *)(r27) + (1456))));
-    if (((f31) > (f0))) goto L_82655940;
-L_8265593C:
-    f31 = f13;
-L_82655940:
-    r11 = (unsigned int)&__imp_VdGpuClockInMHz;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r11 = (unsigned int)(*(const unsigned int *)((&__imp_VdGpuClockInMHz)));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (r10 / r9);
-    r26 = (r11 << 1);
-    if (((r26) <= (10))) goto L_82655968;
-    r26 = 10;
-L_82655968:
-    r11 = 7680;
-    r11 = (r11 / r28);
-    r29 = r11 + (-1);
-    r11 = 6;
-    if (((r29) > (6))) goto L_82655988;
-    r11 = r29;
-L_82655988:
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
-    f13 = (double)(*(const double *)((stack + (88))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r9);
-    f0 = (double)(*(const double *)((stack + (96))));
-    f0 = ((double)(float)(f0));
-    f13 = (double)(float)(f0 * f30);
-    f0 = ((double)(float)(f12));
-    f12 = (double)(float)(f0 / f13);
-    *(double *)((stack + (96))) = (double)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r11) >= (r10))) goto L_826559DC;
-    if (((r29) <= (6))) goto L_826559EC;
-    r29 = 6;
-    goto L_826559EC;
-L_826559DC:
-    f0 = (double)(float)(f0 / f13);
-    *(double *)((stack + (96))) = (double)(f0);
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-L_826559EC:
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (436))));
-    r5 = 1408;
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (404))));
-    r8 = r29;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (412))));
-    r9 = 1;
-    f1 = f31;
-    r4 = r30;
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r11)));
-    r29 = r31 + (652);
-    fn_826554A8(r3, r4, r5, r6, f1, r7, r8);
-    r9 = 0;
-    r8 = r26;
-    r5 = (unsigned int)(*(const unsigned int *)((r19)));
-    r4 = r30;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (428))));
-    r3 = r29;
-    f1 = f30;
-    fn_826554A8(r3, r4, r5, r6, f1, r7, r8);
-    r11 = 0;
-    r10 = 1;
-    *(unsigned int *)(((char *)(r31) + (1348))) = (unsigned int)(r11);
-    r8 = (r18 >> 16);
-    *(unsigned int *)(((char *)(r31) + (1360))) = (unsigned int)(r10);
-    r10 = (r18 & 0xFFFFu);
-    r8 = r8 + (31);
-    r7 = r10 + (1);
-    r10 = r28 + (3);
-    r5 = ((r28 << 16) & 0x0FFF0000u);
-    r9 = (r10 >> 2);
-    r10 = r16 - r22;
-    r26 = (r8 & 0xFFFFFFE0u);
-    r29 = (r15 & 0xFFFu);
-    r28 = r10 - r25;
-    r3 = ((r17 << 16) & 0x0FFF0000u);
-    r4 = (r23 & 0xFFFu);
-    r3 = (r3 | r29);
-    r9 = r9 + (-1);
-    r6 = r14 - r20;
-    r5 = (r5 | r4);
-    r4 = (r9 & 0x3FFu);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r6 = r6 - r24;
-    r7 = (r7 & 0xFFFFFFFEu);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (648))));
-    r29 = r10 + (-1);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (652))));
-    r24 = (r24 & 0xFFFu);
-    *(unsigned int *)(((char *)(r31) + (1356))) = (unsigned int)(r5);
-    r6 = (r6 & 0xFFFu);
-    r8 = r8 + (-1);
-    *(unsigned int *)(((char *)(r31) + (1404))) = (unsigned int)(r4);
-    r5 = (r25 & 0xFFFu);
-    *(unsigned int *)(((char *)(r31) + (1352))) = (unsigned int)(r3);
-    r29 = (r29 & 0xFFFFF0FFu) | ((((r8 << 8) | (r8 >> 24))) & 0x00000F00u);
-    *(unsigned int *)(((char *)(r31) + (1344))) = (unsigned int)(r7);
-    r4 = (r28 & 0xFFFu);
-    *(unsigned int *)(((char *)(r31) + (1332))) = (unsigned int)(r11);
-    r8 = r29 & 0xF07u;
-    *(unsigned int *)(((char *)(r31) + (1336))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (1364))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (1340))) = (unsigned int)(r26);
-    r3 = 0x01000000u;
-    *(unsigned int *)(((char *)(r31) + (1320))) = (unsigned int)(r26);
-    *(unsigned int *)(((char *)(r31) + (1304))) = (unsigned int)(r24);
-    *(unsigned int *)(((char *)(r31) + (1308))) = (unsigned int)(r6);
-    r8 = r8 + (4);
-    *(unsigned int *)(((char *)(r31) + (1312))) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r31) + (1316))) = (unsigned int)(r4);
-    r8 = (r9 << (r8 & 31));
-    r8 = (r8 & 0x3FFFFFFu);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1300))));
-    *(unsigned int *)(((char *)(r31) + (1392))) = (unsigned int)(r8);
-    r8 = ((r7 << 5) & 0x03FFFFE0u);
-    *(unsigned int *)(((char *)(r31) + (1376))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (1372))) = (unsigned int)(r11);
-    f11 = (double)(*(const float *)(((char *)(r27) + (1552))));
-    *(unsigned int *)(((char *)(r31) + (1388))) = (unsigned int)(r3);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(*(const float *)((r21)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1300))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r8);
-    f0 = (double)(*(const double *)((stack + (96))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (652))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r8);
-    f13 = (double)(*(const double *)((stack + (96))));
-    f10 = ((double)(float)(f10));
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f9 = ((double)(float)(f13));
-    f13 = (double)(*(const float *)(((char *)(r27) + (868))));
-    f10 = (double)(float)(f10 * f11 + f9);
-    f10 = (double)(float)(f10 + f0);
-    f10 = (double)(float)(f10 * f13 + f12);
-    *(double *)((stack + (96))) = (double)(f10);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r11 = ((r11 << 9) & 0x000FFE00u);
-    *(unsigned int *)(((char *)(r31) + (1380))) = (unsigned int)(r11);
-    if (((r30) == (0))) goto L_82655C14;
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
-    f11 = (double)(*(const float *)(((char *)(r27) + (1560))));
-    f10 = (double)(*(const float *)(((char *)(r27) + (1556))));
-    f9 = (double)(*(const double *)((stack + (96))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
-    f9 = ((double)(float)(f9));
-    f8 = (double)(*(const double *)((stack + (96))));
-    f8 = ((double)(float)(f8));
-    f11 = (double)(float)(f9 * f11 + f8);
-    f10 = (double)(float)(f9 * f10 + f8);
-    f11 = (double)(float)(f11 + f0);
-    f0 = (double)(float)(f10 + f0);
-    f11 = (double)(float)(f11 * f13 + f12);
-    f0 = (double)(float)(f0 * f13 + f12);
-    *(double *)((stack + (96))) = (double)(f13);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    *(double *)((stack + (96))) = (double)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r11 = ((r11 << 9) & 0x0007FE00u);
-    r10 = ((r10 << 9) & 0x0007FE00u);
-    *(unsigned int *)(((char *)(r31) + (1400))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (1396))) = (unsigned int)(r10);
-    goto L_82655C54;
-L_82655C14:
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
-    f10 = (double)(*(const double *)((stack + (96))));
-    f9 = (double)(*(const double *)((stack + (88))));
-    f10 = ((double)(float)(f10));
-    f9 = ((double)(float)(f9));
-    f11 = (double)(float)(f9 * f11 + f10);
-    f0 = (double)(float)(f11 + f0);
-    f0 = (double)(float)(f0 * f13 + f12);
-    *(double *)((stack + (96))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r11 = ((r11 << 9) & 0x0007FE00u);
-    *(unsigned int *)(((char *)(r31) + (1396))) = (unsigned int)(r11);
-L_82655C54:
-    r3 = 1;
-    f30 = (double)(*(const double *)((stack + (-168))));
-    f31 = (double)(*(const double *)((stack + (-160))));
-    return f1;
+int fn_82655748(Device_82655748 *device, unsigned int sourceStart, unsigned int sourceSize,
+                unsigned int destStart, unsigned int destSize, unsigned int bufferSize, int *verticalKind,
+                int verticalCoefficients, int *horizontalKind, int horizontalCoefficients,
+                Scaler_82655748 *scaler)
+{
+    VideoMode_82655748 mode;
+    unsigned int interlaced;
+    unsigned int fields;
+    unsigned int displayWidth;
+    unsigned int displayHeight;
+    unsigned int sourceX;
+    unsigned int sourceY;
+    unsigned int sourceWidth;
+    unsigned int sourceHeight;
+    unsigned int destX;
+    unsigned int destY;
+    unsigned int destWidth;
+    unsigned int destHeight;
+    unsigned int horizontalTaps;
+    unsigned int verticalTaps;
+    unsigned int limit;
+    unsigned int clock;
+    float horizontalRatio;
+    float verticalRatio;
+    float clockRatio;
+
+    VdQueryVideoMode(&mode);
+    interlaced = mode.interlaced;
+    fields = (interlaced != 0) + 1;
+    if (sourceStart == 0 && sourceSize == 0)
+        sourceSize = bufferSize;
+    displayWidth = device->displayWidth;
+    displayHeight = device->displayHeight;
+    sourceX = sourceStart >> 16;
+    sourceY = sourceStart & 0xffff;
+    sourceWidth = sourceSize >> 16;
+    sourceHeight = sourceSize & 0xffff;
+    destX = destStart >> 16;
+    destY = destStart & 0xffff;
+    destWidth = destSize >> 16;
+    destHeight = destSize & 0xffff;
+    if (*horizontalKind == 0) {
+        if (sourceWidth == destWidth)
+            *horizontalKind = 7;
+        else
+            *horizontalKind = sourceWidth < destWidth ? 1 : 5;
+    }
+    if (*verticalKind == 0) {
+        if (sourceHeight == destHeight / fields)
+            *verticalKind = interlaced != 0 ? 5 : 7;
+        else
+            *verticalKind = sourceHeight < destHeight / fields ? 1 : 5;
+    }
+    horizontalRatio = (float)sourceWidth / (float)destWidth;
+    if (horizontalRatio >= 4.0f && horizontalRatio <= 4.00001)
+        horizontalRatio = 4.0f;
+    verticalRatio = (float)sourceHeight * (float)fields / (float)destHeight;
+    if (verticalRatio >= 4.0f && verticalRatio <= 4.00001)
+        verticalRatio = 4.0f;
+    else if (verticalRatio >= 3.0f && verticalRatio <= 3.00001)
+        verticalRatio = 3.0f;
+    else if (verticalRatio >= 2.0f && verticalRatio <= 2.00001)
+        verticalRatio = 2.0f;
+    clock = *__imp_VdGpuClockInMHz;
+    horizontalTaps = clock / mode.pixelClock * 2;
+    if (horizontalTaps > 10)
+        horizontalTaps = 10;
+    verticalTaps = 0x1e00 / sourceWidth - 1;
+    limit = verticalTaps <= 6 ? verticalTaps : 6;
+    clockRatio = (float)clock / ((float)mode.pixelClock * horizontalRatio);
+    if (limit < (unsigned int)clockRatio) {
+        if (verticalTaps > 6)
+            verticalTaps = 6;
+    } else {
+        verticalTaps = (unsigned int)clockRatio;
+    }
+    memset(scaler, 0, sizeof(*scaler));
+    fn_826554A8(&scaler->vertical, interlaced, *verticalKind, verticalCoefficients, verticalRatio,
+                verticalTaps, 1);
+    fn_826554A8(&scaler->horizontal, interlaced, *horizontalKind, horizontalCoefficients, horizontalRatio,
+                horizontalTaps, 0);
+    scaler->flags = 0;
+    scaler->enable = 1;
+    scaler->sourceSize = (sourceWidth & 0xfff) << 16 | (sourceHeight & 0xfff);
+    scaler->lineBuffer = (((sourceWidth + 3) >> 2) - 1) & 0x3ff;
+    scaler->sourceStart = (sourceX & 0xfff) << 16 | (sourceY & 0xfff);
+    scaler->bufferHeight = ((bufferSize & 0xffff) + 1) & ~1;
+    scaler->offsetX = 0;
+    scaler->offsetY = 0;
+    scaler->tapControl =
+        ((scaler->vertical.taps - 1) & ~0xf00 | ((scaler->horizontal.taps - 1) << 8) & 0xf00) & 0xf07;
+    scaler->bufferWidth = ((bufferSize >> 16) + 0x1f) & ~0x1f;
+    scaler->pitch = ((bufferSize >> 16) + 0x1f) & ~0x1f;
+    scaler->startY = destY & 0xfff;
+    scaler->endY = (displayHeight - destHeight - destY) & 0xfff;
+    scaler->startX = destX & 0xfff;
+    scaler->endX = (displayWidth - destWidth - destX) & 0xfff;
+    scaler->verticalStep = (scaler->vertical.phases << ((interlaced == 0) + 4)) & 0x3ffffff;
+    scaler->horizontalStep = (scaler->horizontal.phases & 0x1fffff) << 5;
+    scaler->control = 0;
+    scaler->verticalStepLimit = 0x1000000;
+    scaler->horizontalInit =
+        (InitialPhase(scaler->horizontal.phases, scaler->horizontal.taps, 1.9073486e-06f) & 0x7ff) << 9;
+    if (interlaced != 0) {
+        scaler->verticalInitOdd =
+            (InitialPhase(scaler->vertical.phases, scaler->vertical.taps, 2.861023e-06f) & 0x3ff) << 9;
+        scaler->verticalInit =
+            (InitialPhase(scaler->vertical.phases, scaler->vertical.taps, 9.536743e-07f) & 0x3ff) << 9;
+    } else {
+        scaler->verticalInit =
+            (InitialPhase(scaler->vertical.phases, scaler->vertical.taps, 1.9073486e-06f) & 0x3ff) << 9;
+    }
+    return 1;
 }

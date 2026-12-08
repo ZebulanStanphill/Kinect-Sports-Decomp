@@ -1,68 +1,48 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82F50D88(unsigned int, __vector4);
-extern void fn_82F50E10();
-extern int fn_82F52188();
-extern unsigned int lbl_821CA45C[];
+typedef struct Skeleton_824CCE58 Skeleton_824CCE58;
 
-__vector4 fn_824CCE58(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Self_824CCE58 {
+    char pad0[0x20];
+    Skeleton_824CCE58 *skeleton; /* 0x20 */
+    char pad24[0x80 - 0x24];
+    __vector4 scaled;   /* 0x80 */
+    __vector4 unscaled; /* 0x90 */
+} Self_824CCE58;
+
+__vector4 __VMXGetReg(int reg);
+
+extern const float lbl_821CA45C[2];
+
+extern __vector4 *fn_82F52188(__vector4 *out, Skeleton_824CCE58 *skeleton, int space);
+extern void fn_82F50E10(__vector4 *out, Skeleton_824CCE58 *skeleton);
+extern void fn_82F50D88(Skeleton_824CCE58 *skeleton, float x, float y, float z, int flag, __vector4 v);
+
+__vector4 *fn_824CCE58(__vector4 *out, Self_824CCE58 *self, unsigned char scaled)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r10, r11, r27, r28, r29, r30, r31;
-    double f1, f2, f3, f31;
-    __vector4 v0, v1, v75;
+    __vector4 saved;
+    float one;
 
-    *(double *)((stack + (-56))) = (double)(f31);
-    r30 = r3;
-    r27 = r5;
-    r5 = 1;
-    r3 = ((unsigned int)stack) + (96);
-    r31 = r4;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (32))));
-    r3 = (unsigned int)fn_82F52188(r3, r4, r5);
-    r11 = r3;
-    r29 = r31 + (128);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r3 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r29) = v0;
-    fn_82F50E10(r3, r4);
-    r11 = (unsigned int)&lbl_821CA45C;
-    v1 = v75;
-    r7 = 0;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    f31 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f3 = f31;
-    f2 = f31;
-    f1 = f31;
-    fn_82F50D88(r3, v1);
-    r5 = 1;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82F52188(r3, r4, r5);
-    r11 = r3;
-    r28 = r31 + (144);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r10 = ((unsigned int)stack) + (80);
-    f3 = f31;
-    r7 = 0;
-    f2 = f31;
-    f1 = f31;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r28) = v0;
-    v1 = *(const __vector4 *)(r10);
-    fn_82F50D88(r3, v1);
-    r11 = (r27 & 0xFFu);
-    r3 = r30;
-    if (((r11) != (0))) goto L_824CCF1C;
-    v0 = *(const __vector4 *)(r28);
-    goto L_824CCF20;
-L_824CCF1C:
-    v0 = *(const __vector4 *)(r29);
-L_824CCF20:
-    *(__vector4 *)(r30) = v0;
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return v1;
+    {
+        __vector4 tmp;
+
+        self->scaled = *fn_82F52188(&tmp, self->skeleton, 1);
+    }
+    fn_82F50E10(&saved, self->skeleton);
+    one = lbl_821CA45C[1];
+    fn_82F50D88(self->skeleton, one, one, one, 0, __VMXGetReg(75));
+    {
+        __vector4 tmp;
+
+        self->unscaled = *fn_82F52188(&tmp, self->skeleton, 1);
+    }
+    fn_82F50D88(self->skeleton, one, one, one, 0, saved);
+    if (scaled == 0) {
+        *out = self->unscaled;
+        return out;
+    }
+    *out = self->scaled;
+    return out;
 }

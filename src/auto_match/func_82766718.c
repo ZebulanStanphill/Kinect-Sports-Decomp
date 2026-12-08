@@ -1,58 +1,27 @@
-extern int fn_82766690();
-
-
-void fn_82766718(unsigned int *param_1)
-
-{
-  unsigned char bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  
-  if (param_1[6] != 0) {
-    bVar1 = *(unsigned char *)(*(int *)*param_1 + param_1[1]);
-    uVar2 = (int)(char)bVar1 >> 1;
-    if ((bVar1 & 1) == 0) {
-      iVar4 = 1;
-      param_1[4] = uVar2;
-    }
-    else {
-      iVar4 = 2;
-      param_1[4] = (int)(char)((unsigned char *)(*(int *)*param_1 + param_1[1]))[1] << 7 | uVar2 & 0x7f;
-    }
-    iVar3 = param_1[1];
-    param_1[1] = iVar3 + iVar4;
-    pbVar5 = (unsigned char *)(*(int *)*param_1 + iVar3 + iVar4);
-    bVar1 = *pbVar5;
-    uVar2 = (int)(char)bVar1 >> 1;
-    if ((bVar1 & 1) == 0) {
-      lVar6 = 1;
-      param_1[5] = uVar2;
-    }
-    else {
-      lVar6 = 2;
-      param_1[5] = (int)(char)pbVar5[1] << 7 | uVar2 & 0x7f;
-    }
-    uVar2 = param_1[1];
-    puVar7 = param_1 + 7;
-    param_1[1] = (int)((unsigned __int64)uVar2 + lVar6);
-    iVar3 = fn_82766690(param_1,(unsigned __int64)uVar2 + lVar6,puVar7);
-    iVar4 = param_1[1];
-    *(unsigned char *)(param_1 + 9) = 1;
-    param_1[1] = iVar3 + iVar4;
-    param_1[8] = iVar3 + iVar4;
-    if ((param_1[7] & 1) != 0) {
-      uVar2 = (unsigned int)param_1[7] >> 1;
-      param_1[8] = uVar2;
-      iVar4 = fn_82766690(param_1,uVar2,puVar7);
-      *(unsigned char *)(param_1 + 9) = 0;
-      param_1[8] = iVar4 + param_1[8];
-    }
-    *puVar7 = *puVar7 >> 1;
-  }
-  return;
+typedef struct Reader_82766718 { signed char **base;unsigned pos,pad[2];int a,b;unsigned active,attr,end;unsigned char flag; } Reader_82766718;
+extern int fn_82766690(Reader_82766718 *,unsigned,unsigned *);
+static __forceinline int Decode_82766718(int *out,const signed char *p) {
+ int b=p[0];
+ if((b&1)==0) {*out=b>>1;return 1;}
+ *out=((int)p[1]<<7)|((b>>1)&127);return 2;
 }
-
+void fn_82766718(Reader_82766718 *self) {
+ if(self->active!=0) {
+  int n=Decode_82766718(&self->a,*self->base+self->pos);
+  int amount;
+  self->pos+=n;
+  { __int64 n2=Decode_82766718(&self->b,*self->base+self->pos);
+  self->pos+=(int)n2; }
+  amount=fn_82766690(self,self->pos,&self->attr);
+  self->flag=1;
+  self->pos=amount+self->pos;
+  self->end=self->pos;
+  if(self->attr&1) {
+   self->end=self->attr>>1;
+   amount=fn_82766690(self,self->end,&self->attr);
+   self->flag=0;
+   self->end=amount+self->end;
+  }
+  self->attr>>=1;
+ }
+}

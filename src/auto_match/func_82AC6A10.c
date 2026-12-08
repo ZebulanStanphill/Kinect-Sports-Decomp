@@ -1,122 +1,206 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82ABDD90();
+typedef struct InstBits {
+    unsigned int high : 10;
+    unsigned int a : 3;
+    unsigned int pad17 : 2;
+    unsigned int b : 3;
+    unsigned int op : 7;
+    unsigned int low : 7;
+} InstBits;
 
+typedef struct Inst {
+    char pad00[8];
+    InstBits bits;              /* 0x08 */
+    char pad0c[0x28 - 0xc];
+    unsigned int next;          /* 0x28, tagged */
+} Inst;
 
-unsigned int fn_82AC6A10(int param_1,unsigned int param_2)
+typedef struct Ref {
+    char pad00[4];
+    unsigned int use;           /* 0x04 */
+    char pad08[4];
+    struct Ref *next;           /* 0x0c */
+} Ref;
 
+typedef struct IndexBits {
+    unsigned int high : 8;
+    unsigned int flag : 1;
+    unsigned int pad19 : 4;
+    unsigned int index : 19;
+} IndexBits;
+
+typedef struct Value Value;
+struct Value {
+    unsigned int head;          /* 0x00, tagged */
+    unsigned int next;          /* 0x04, tagged */
+    Ref *refs;                  /* 0x08 */
+    char pad0c[0x18 - 0xc];
+    unsigned int user;          /* 0x18, tagged */
+    unsigned int uses;          /* 0x1c, tagged */
+    char pad20[8];
+    unsigned int *mask;         /* 0x28 */
+    char pad2c[4];
+    IndexBits index;            /* 0x30 */
+    Value *def;                 /* 0x34 */
+};
+
+typedef struct Ctx {
+    char pad00[4];
+    unsigned int uses;          /* 0x04, tagged */
+} Ctx;
+
+extern int fn_82ABDD90(Ctx *ctx, unsigned int op, unsigned int a, unsigned int b);
+
+static __forceinline unsigned char IsSampleOp(Inst *inst)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  uVar2 = *(unsigned int *)(param_1 + 4);
-  if ((uVar2 & 1) == 0) {
-    uVar8 = uVar2;
-    if (uVar2 != 0) {
-      do {
-        if (((*(unsigned int *)(uVar8 + 0x1c) & 1) == 0) &&
-           (uVar4 = *(unsigned int *)(uVar8 + 0x18) & 0xfffffffe, uVar4 != 0x28)) {
-          uVar7 = *(unsigned int *)(uVar4 - 0x20) >> 7 & 0x7f;
-          if (((uVar7 == 0x56) || (((uVar7 == 0x57 || (uVar7 == 0x59)) || (uVar7 == 0x5a)))) ||
-             ((uVar7 == 0x54 || (bVar1 = false, uVar7 == 0x55)))) {
-            bVar1 = true;
-          }
-          if (bVar1) {
-            uVar7 = *(unsigned int *)(uVar4 - 0x20);
-            iVar5 = fn_82ABDD90(param_1,uVar7 >> 7 & 0x7f,uVar7 >> 0x13 & 7,uVar7 >> 0xe & 7);
-            if (*(unsigned int *)((*(unsigned int *)(iVar5 + (uVar4 - 0x38)) & 0xfffffffc) + 0x1c) == param_2)
-            break;
-            for (iVar5 = *(int *)(param_2 + 8); iVar5 != 0; iVar5 = *(int *)(iVar5 + 0xc)) {
-              if (uVar8 == *(unsigned int *)(iVar5 + 4)) {
-                bVar1 = true;
-                goto LAB_82ac6b44;
-              }
-            }
-            bVar1 = false;
-LAB_82ac6b44:
-            if (bVar1) break;
-          }
-        }
-        uVar8 = *(unsigned int *)((uVar8 & 0xfffffffe) + 4);
-        if ((uVar8 & 1) != 0) goto LAB_82ac6b68;
-        if (uVar8 == 0) goto LAB_82ac6b68;
-      } while( true );
-    }
-  }
-  else {
-    uVar8 = 0;
-  }
-LAB_82ac6a34:
-  if (uVar8 == 0) {
-LAB_82ac6b68:
-    if ((*(unsigned int *)(param_2 & 0xfffffffe) & 1) != 0) {
-      return 0;
-    }
-    uVar8 = *(unsigned int *)(param_2 & 0xfffffffe) & 0xfffffffe;
-    uVar4 = uVar8 - 4;
-    if (uVar4 == 0) {
-      return 0;
-    }
-    if ((*(unsigned int *)(uVar8 + 0x2c) >> 0x17 & 1) == 0) {
-      uVar4 = *(unsigned int *)(param_2 + 0x34);
-    }
-  }
-  else {
-    uVar3 = (unsigned __int64)*(unsigned int *)(uVar8 + 0x30) & 0x7ffff;
-    uVar4 = *(unsigned int *)(param_2 + 0x34);
-    if ((*(unsigned int *)(((int)(uVar3 >> 5) + 1) * 4 + *(int *)(*(unsigned int *)(param_2 + 0x34) + 0x28)) &
-        1 << ((unsigned int)uVar3 & 0x1f)) != 0) {
-      uVar4 = uVar8;
-    }
-  }
-  uVar8 = *(unsigned int *)(uVar4 + 0x1c);
-  uVar7 = 0;
-  if ((uVar8 & 1) != 0) {
-    return uVar4;
-  }
-  uVar6 = uVar8;
-  if (uVar8 == 0) {
-    return uVar4;
-  }
-  do {
-    if ((((*(unsigned int *)(uVar6 + 8) & 0x3f80) == 0x3f00) &&
-        (uVar6 != (-(unsigned int)((uVar8 & 1) == 0) & uVar8))) &&
-       (bVar1 = uVar7 != 0, uVar7 = uVar6, bVar1)) {
-      return 0;
-    }
-    uVar6 = *(unsigned int *)((uVar6 & 0xfffffffe) + 0x28);
-  } while (((uVar6 & 1) == 0) && (uVar6 != 0));
-  if (uVar7 == 0) {
-    return uVar4;
-  }
-  uVar8 = -(unsigned int)((uVar2 & 1) == 0) & uVar2;
-  do {
-    if (uVar8 == 0) {
-      return 0;
-    }
-    if (((*(unsigned int *)(uVar8 + 0x1c) & 1) == 0) &&
-       (uVar4 = *(unsigned int *)(uVar8 + 0x18) & 0xfffffffe, uVar4 != 0x28)) {
-      uVar6 = *(unsigned int *)(uVar4 - 0x20) >> 7 & 0x7f;
-      if ((uVar6 == 0x56) ||
-         ((((uVar6 == 0x57 || (uVar6 == 0x59)) || (uVar6 == 0x5a)) ||
-          ((uVar6 == 0x54 || (bVar1 = false, uVar6 == 0x55)))))) {
-        bVar1 = true;
-      }
-      if (bVar1) {
-        uVar6 = *(unsigned int *)(uVar4 - 0x20);
-        iVar5 = fn_82ABDD90(param_1,uVar6 >> 7 & 0x7f,uVar6 >> 0x13 & 7,uVar6 >> 0xe & 7);
-        if ((*(unsigned int *)(iVar5 + (uVar4 - 0x38)) & 0xfffffffc) == uVar7) goto LAB_82ac6a34;
-      }
-    }
-    uVar8 = *(unsigned int *)((uVar8 & 0xfffffffe) + 4);
-    uVar8 = -(unsigned int)((uVar8 & 1) == 0) & uVar8;
-  } while( true );
+    unsigned int op = inst->bits.op;
+
+    return op == 0x56 || op == 0x57 || op == 0x59 || op == 0x5a || op == 0x54 || op == 0x55;
 }
 
+static __forceinline unsigned int OperandOf(Ctx *ctx, Inst *inst)
+{
+    char *ops = (char *)inst - 0x10;
+
+    return *(unsigned int *)(ops + fn_82ABDD90(ctx, inst->bits.op, inst->bits.a, inst->bits.b)) & ~3u;
+}
+
+static int NotNull(unsigned int p)
+{
+    if (p) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char HasRef(Value *target, unsigned int cur)
+{
+    Ref *ref;
+
+    for (ref = target->refs; NotNull((unsigned int)ref); ref = ref->next) {
+        if (cur == ref->use) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static __forceinline unsigned int Begin(unsigned int head)
+{
+    return (head & 1) ? 0 : head;
+}
+
+static __forceinline unsigned int NextUse(unsigned int cur)
+{
+    return Begin(((Value *)(cur & ~1u))->next);
+}
+
+static __forceinline unsigned int NextInst(unsigned int it)
+{
+    return Begin(((Inst *)(it & ~1u))->next);
+}
+
+static __forceinline Inst *UserOf(unsigned int cur)
+{
+    return (Inst *)((((Value *)cur)->user & ~1u) - 0x28);
+}
+
+Value *fn_82AC6A10(Ctx *ctx, Value *target)
+{
+    unsigned int first;
+    unsigned int cur;
+    unsigned int next;
+    unsigned int it;
+    unsigned int list;
+    unsigned int found;
+    unsigned int w;
+    unsigned int idx;
+    Inst *inst;
+    Value *res;
+
+    first = ctx->uses;
+    if (first & 1) {
+        cur = 0;
+    } else {
+        cur = first;
+        goto search;
+    }
+found:
+    if (cur == 0) {
+        goto none;
+    }
+    idx = ((Value *)cur)->index.index;
+    res = target->def;
+    if (res->mask[(idx >> 5) + 1] & (1 << (idx & 0x1f))) {
+        res = (Value *)cur;
+    }
+    goto check;
+search:
+    if (cur == 0) {
+        goto found;
+    }
+    do {
+        if (!(((Value *)cur)->uses & 1)) {
+            inst = UserOf(cur);
+            if (inst != 0 && IsSampleOp(inst)) {
+                if (((Value *)OperandOf(ctx, inst))->uses == (unsigned int)target) {
+                    goto found;
+                }
+                if (HasRef(target, cur)) {
+                    goto found;
+                }
+            }
+        }
+        next = ((Value *)(cur & ~1u))->next;
+        if (next & 1) {
+            break;
+        }
+        cur = next;
+    } while (cur != 0);
+none:
+    w = *(unsigned int *)((unsigned int)target & ~1u);
+    if (w & 1) {
+        return 0;
+    }
+    res = (Value *)((w & ~1u) - 4);
+    if (res == 0) {
+        return 0;
+    }
+    if (!(unsigned char)res->index.flag) {
+        res = target->def;
+    }
+check:
+    list = res->uses;
+    found = 0;
+    if (list & 1) {
+        return res;
+    }
+    it = list;
+    if (!NotNull(it)) {
+        return res;
+    }
+    do {
+        if (((Inst *)it)->bits.op == 0x7e && it != ((list & 1) ? 0 : list)) {
+            if (found != 0) {
+                return 0;
+            }
+            found = it;
+        }
+        it = ((Inst *)(it & ~1u))->next;
+    } while (!(it & 1) && it != 0);
+    if (found == 0) {
+        return res;
+    }
+    for (cur = (first & 1) ? 0 : first;; cur = NextUse(cur)) {
+        if (cur == 0) {
+            return 0;
+        }
+        if (!(((Value *)cur)->uses & 1)) {
+            inst = UserOf(cur);
+            if (inst != 0 && IsSampleOp(inst)) {
+                if (OperandOf(ctx, inst) == found) {
+                    goto found;
+                }
+            }
+        }
+    }
+}

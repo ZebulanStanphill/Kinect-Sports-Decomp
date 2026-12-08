@@ -1,74 +1,130 @@
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_8265C9E0();
-extern unsigned int lbl_82196E94;
+// std::map<unsigned int, weak_ptr<T>> lookup that returns a shared_ptr: lock() the stored weak
+// pointer when the key exists, otherwise return a shared_ptr owning a null pointer.
+extern unsigned char fn_8223AAC0(void *rep);
+extern void fn_822315A0(void *rep);
+extern void *fn_8265C9E0(unsigned int size);
+extern char lbl_82196E94[];
 
+typedef struct SharedPtr_82359DB8 {
+  void *ptr;
+  void *rep;
+} SharedPtr_82359DB8;
 
-unsigned int * fn_82359DB8(unsigned int *param_1,int param_2,unsigned int param_3)
+typedef struct Node_82359DB8 {
+  struct Node_82359DB8 *left;
+  struct Node_82359DB8 *parent;
+  struct Node_82359DB8 *right;
+  unsigned int key;
+  SharedPtr_82359DB8 value;
+  char color;
+  char isnil;
+} Node_82359DB8;
 
+typedef struct Tree_82359DB8 {
+  int alloc;
+  Node_82359DB8 *head;
+  unsigned int size;
+} Tree_82359DB8;
+
+typedef struct It_82359DB8 {
+  Node_82359DB8 *p;
+} It_82359DB8;
+
+typedef struct Obj_82359DB8 {
+  int unk0;
+  Tree_82359DB8 map;
+} Obj_82359DB8;
+
+typedef struct RefCount_82359DB8 {
+  void *vt;
+  int uses;
+  int weaks;
+  void *ptr;
+} RefCount_82359DB8;
+
+static Node_82359DB8 *Lbound(Tree_82359DB8 *t, unsigned int key)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  char cVar4;
-  unsigned int *puVar3;
-  unsigned int **ppuVar5;
-  unsigned int *puStack_30;
-  unsigned int *apuStack_2c [11];
-  
-  puVar1 = (unsigned int *)(*(unsigned int **)(param_2 + 8))[1];
-  puStack_30 = *(unsigned int **)(param_2 + 8);
-  while (puVar3 = puVar1, *(char *)((int)puVar3 + 0x19) == '\0') {
-    if ((unsigned int)puVar3[3] < param_3) {
-      puVar1 = (unsigned int *)puVar3[2];
-    }
-    else {
-      puVar1 = (unsigned int *)*puVar3;
-      puStack_30 = puVar3;
+  Node_82359DB8 *pnode = t->head->parent;
+  Node_82359DB8 *wherenode = t->head;
+  while (!pnode->isnil) {
+    if (pnode->key < key) {
+      pnode = pnode->right;
+    } else {
+      wherenode = pnode;
+      pnode = pnode->left;
     }
   }
-  if ((puStack_30 == *(unsigned int **)(param_2 + 8)) || (param_3 < (unsigned int)puStack_30[3])) {
-    apuStack_2c[0] = *(unsigned int **)(param_2 + 8);
-    ppuVar5 = apuStack_2c;
-  }
-  else {
-    ppuVar5 = &puStack_30;
-  }
-  puVar1 = *ppuVar5;
-  puVar3 = *(unsigned int **)(param_2 + 8);
-  *param_1 = 0;
-  param_1[1] = 0;
-  if (puVar1 == puVar3) {
-    puVar3 = (unsigned int *)fn_8265C9E0(0x10);
-    if (puVar3 == (unsigned int *)0x0) {
-      puVar3 = (unsigned int *)0x0;
-    }
-    else {
-      puVar3[3] = 0;
-      puVar3[1] = 1;
-      *puVar3 = &lbl_82196E94;
-      puVar3[2] = 1;
-    }
-    if (param_1[1] != 0) {
-      fn_822315A0();
-    }
-    *param_1 = 0;
-  }
-  else {
-    puVar3 = (unsigned int *)puVar1[5];
-    uVar2 = puVar1[4];
-    if (puVar3 == (unsigned int *)0x0) {
-      return param_1;
-    }
-    cVar4 = fn_8223AAC0(puVar3);
-    if (cVar4 == '\0') {
-      return param_1;
-    }
-    if (param_1[1] != 0) {
-      fn_822315A0();
-    }
-    *param_1 = uVar2;
-  }
-  param_1[1] = puVar3;
-  return param_1;
+  return wherenode;
 }
 
+static It_82359DB8 End(Tree_82359DB8 *t)
+{
+  It_82359DB8 e;
+  e.p = t->head;
+  return e;
+}
+
+static It_82359DB8 Find(Tree_82359DB8 *t, unsigned int key)
+{
+  It_82359DB8 where;
+  It_82359DB8 e;
+  where.p = Lbound(t, key);
+  return *((where.p == t->head || key < where.p->key) ? (e = End(t), &e) : &where);
+}
+
+static __forceinline RefCount_82359DB8 *NewRef(RefCount_82359DB8 *rc, void *ptr)
+{
+  rc->uses = 1;
+  rc->weaks = 1;
+  rc->vt = lbl_82196E94;
+  rc->ptr = ptr;
+  return rc;
+}
+
+static __forceinline void Reset(SharedPtr_82359DB8 *s, void *ptr, void *rep)
+{
+  if (s->rep != 0)
+    fn_822315A0(s->rep);
+  s->ptr = ptr;
+  s->rep = rep;
+}
+
+static __forceinline SharedPtr_82359DB8 *Lock(SharedPtr_82359DB8 *s, SharedPtr_82359DB8 *w)
+{
+  void *rep;
+  void *ptr;
+
+  s->ptr = 0;
+  s->rep = 0;
+  rep = w->rep;
+  ptr = w->ptr;
+  if (rep != 0 && fn_8223AAC0(rep) != 0)
+    Reset(s, ptr, rep);
+  return s;
+}
+
+SharedPtr_82359DB8 *fn_82359DB8(SharedPtr_82359DB8 *out, Obj_82359DB8 *self, unsigned int key)
+{
+  It_82359DB8 it;
+  RefCount_82359DB8 *rc;
+  void *mem;
+  void *rep;
+  void *ptr;
+
+  it = Find(&self->map, key);
+  if (it.p != self->map.head) {
+    out->ptr = 0;
+    out->rep = 0;
+    rep = it.p->value.rep;
+    ptr = it.p->value.ptr;
+    if (rep != 0 && fn_8223AAC0(rep) != 0)
+      Reset(out, ptr, rep);
+  } else {
+    out->ptr = 0;
+    out->rep = 0;
+    mem = fn_8265C9E0(0x10);
+    rep = mem ? NewRef((RefCount_82359DB8 *)mem, 0) : 0;
+    Reset(out, 0, rep);
+  }
+  return out;
+}

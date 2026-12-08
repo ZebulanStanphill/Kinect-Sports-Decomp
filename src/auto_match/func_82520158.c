@@ -1,60 +1,57 @@
-#define true 1
-extern int fn_825202C8();
-extern unsigned int lbl_832767B8;
+typedef struct Entry_82520158 {
+    char name[0x40];
+    unsigned int value; /* 0x40 */
+} Entry_82520158;
 
+typedef struct Group_82520158 {
+    int pad0;
+    struct Group_82520158 *next; /* 0x4 */
+    int count;                   /* 0x8 */
+    Entry_82520158 *entries;     /* 0xc */
+} Group_82520158;
 
-unsigned __int64 fn_82520158(char *param_1,unsigned int *param_2)
+typedef struct Registry_82520158 {
+    Group_82520158 *head;
+} Registry_82520158;
 
+extern Registry_82520158 *lbl_832767B8;
+
+extern void fn_825202C8(Registry_82520158 *registry);
+
+static int StrCmp_82520158(const char *a, const char *b)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int iVar7;
-  char *pcVar8;
-  char *pcVar9;
-  unsigned int uVar10;
-  
-  piVar4 = lbl_832767B8;
-  fn_825202C8(lbl_832767B8);
-  iVar3 = *piVar4;
-  do {
-    if (iVar3 == 0) {
-      uVar10 = 0;
-      uVar5 = 0;
-LAB_825201fc:
-      *param_2 = uVar10;
-      return uVar5;
-    }
-    iVar6 = 0;
-    if (0 < *(int *)(iVar3 + 8)) {
-      pcVar9 = *(char **)(iVar3 + 0xc);
-      iVar7 = (int)param_1 - (int)pcVar9;
-      do {
-        cVar1 = *pcVar9;
-        pcVar8 = pcVar9;
-        cVar2 = *param_1;
-        while( true ) {
-          if (cVar1 != cVar2) break;
-          pcVar8 = pcVar8 + 1;
-          if (cVar1 == '\0') goto LAB_82520208;
-          cVar1 = *pcVar8;
-          cVar2 = pcVar8[iVar7];
+    unsigned char ca = *a;
+    unsigned char cb = *b;
+
+    while (ca == cb) {
+        a++;
+        b++;
+        if (ca == 0) {
+            return 0;
         }
-        if (cVar1 == cVar2) {
-LAB_82520208:
-          uVar10 = *(unsigned int *)(pcVar9 + 0x40);
-          uVar5 = 1;
-          goto LAB_825201fc;
-        }
-        iVar6 = iVar6 + 1;
-        pcVar9 = pcVar9 + 0x44;
-        iVar7 = iVar7 + -0x44;
-      } while (iVar6 < *(int *)(iVar3 + 8));
+        cb = *b;
+        ca = *a;
     }
-    iVar3 = *(int *)(iVar3 + 4);
-  } while( true );
+    return ca - cb;
 }
 
+int fn_82520158(const char *name, unsigned int *value)
+{
+    Registry_82520158 *registry = lbl_832767B8;
+    Group_82520158 *group;
+    Entry_82520158 *entry;
+    int i;
+
+    fn_825202C8(registry);
+    for (group = registry->head; group != 0; group = group->next) {
+        for (i = 0; i < group->count; i++) {
+            entry = &group->entries[i];
+            if (StrCmp_82520158(name, entry->name) == 0) {
+                *value = entry->value;
+                return 1;
+            }
+        }
+    }
+    *value = 0;
+    return 0;
+}

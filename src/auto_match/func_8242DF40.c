@@ -1,107 +1,181 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_220;
-extern unsigned int *auStack_420;
-extern unsigned int *auStack_450;
-extern unsigned int *auStack_460;
-extern int fn_822315A0();
-extern int fn_8229EC50();
-extern int fn_8229ED70();
-extern int fn_8229EE18();
-extern int fn_82358FD8();
-extern int fn_823599A8();
-extern int fn_82359C18();
-extern int fn_8242C1B8();
-extern int fn_8242E3E0();
-extern int fn_824325E8();
-extern int fn_824F3D58();
-extern int fn_82522588();
-extern unsigned int iStack_44c;
-extern unsigned int iStack_454;
-extern unsigned int lbl_821B9094;
-extern unsigned int uStack_43c;
+typedef struct Item_8242DF40 { int a; int b; } Item_8242DF40;
 
+typedef struct Tmp_8242DF40 { int a; void *p; } Tmp_8242DF40;
 
-void fn_8242DF40(int param_1)
+typedef struct Elem_8242DF40 {
+    char pad0[0x40];
+    char *p40;
+} Elem_8242DF40;
 
+typedef struct Obj_8242DF40 {
+    char pad0[0x1d0];
+    int f1d0;
+} Obj_8242DF40;
+
+typedef struct List_8242DF40 {
+    int first;
+    char pad4[0x28];
+    int f2c;
+} List_8242DF40;
+
+typedef struct Sub1DC_8242DF40 {
+    int f0;
+    List_8242DF40 *p4;
+} Sub1DC_8242DF40;
+
+typedef struct Mgr_8242DF40 {
+    char pad0[0x1c4];
+    Elem_8242DF40 **items;
+    char pad1c8[0xc];
+    int idx;
+    char pad1d8[4];
+    Sub1DC_8242DF40 sub;
+} Mgr_8242DF40;
+
+typedef struct Holder_8242DF40 {
+    char pad0[0x40];
+    Mgr_8242DF40 *mgr;
+} Holder_8242DF40;
+
+typedef struct D54_8242DF40 {
+    char pad0[0x20];
+    void *p20;
+} D54_8242DF40;
+
+typedef struct P9C_8242DF40 {
+    char pad0[0xd54];
+    D54_8242DF40 *pd54;
+} P9C_8242DF40;
+
+typedef struct State_8242DF40 {
+    char pad0[0x1c];
+    Holder_8242DF40 h;
+    char pad60[0x3c];
+    P9C_8242DF40 *p9c;
+    char padA0[0x18];
+    int fb8;
+    char padBC[0x64];
+    int f120;
+    int f124;
+    int f128;
+    int pad12c;
+    char f130[0x40];
+    int f170;
+} State_8242DF40;
+
+typedef struct P94_8242DF40 {
+    char pad0[0x5c];
+    int f5c;
+} P94_8242DF40;
+
+typedef struct Owner_8242DF40 {
+    char pad0[0x30];
+    Item_8242DF40 *begin;
+    Item_8242DF40 *end;
+    char pad38[0x5c];
+    P94_8242DF40 *p94;
+    char pad98[0xdc];
+    State_8242DF40 *s;
+} Owner_8242DF40;
+
+typedef struct Res_8242DF40 {
+    char pad0[0x2c];
+    int f2c;
+} Res_8242DF40;
+
+typedef struct Bind_8242DF40 {
+    int *p;
+    Owner_8242DF40 *o;
+} Bind_8242DF40;
+
+typedef struct Func_8242DF40 {
+    void *vt;
+    Bind_8242DF40 b;
+    int pad;
+    struct Func_8242DF40 *impl;
+} Func_8242DF40;
+
+extern char lbl_821B9094[];
+extern int *fn_82522588(Tmp_8242DF40 *out, Item_8242DF40 *it);
+extern void fn_824325E8(int a, int b);
+extern void fn_822315A0(void *p);
+extern void fn_82358FD8(Owner_8242DF40 *o, char *buf, int size, const char *name);
+extern int fn_8242E3E0(Owner_8242DF40 *o);
+extern void fn_8229EC50(int a, char *buf);
+extern void fn_8229EE18(int a, char *buf, char *c);
+extern void fn_8229ED70(int a, char *buf, char *buf2, char *c);
+extern Res_8242DF40 *fn_8242C1B8(Owner_8242DF40 *o);
+extern void fn_823599A8(Owner_8242DF40 *o, Func_8242DF40 *f);
+extern void fn_82359C18(Func_8242DF40 *f);
+extern void fn_824F3D58(void *p);
+
+static __forceinline Elem_8242DF40 *Current_8242DF40(Holder_8242DF40 *h)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int auStack_460 [2];
-  unsigned int *puStack_458;
-  int iStack_454;
-  unsigned char auStack_450 [4];
-  int iStack_44c;
-  unsigned char **ppuStack_440;
-  unsigned __int64 uStack_43c;
-  unsigned char ***pppuStack_430;
-  unsigned char auStack_420 [512];
-  unsigned char auStack_220 [544];
-  
-  for (uVar5 = (unsigned __int64)*(unsigned int *)(param_1 + 0x30);
-      (uVar5 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(param_1 + 0x34); uVar5 = uVar5 + 8) {
-    iVar3 = *(int *)(param_1 + 0x174);
-    puVar2 = (unsigned int *)fn_82522588(auStack_450,uVar5);
-    fn_824325E8(*puVar2,*(unsigned int *)(iVar3 + 0x170));
-    if (iStack_44c != 0) {
-      fn_822315A0();
-    }
-  }
-  fn_82358FD8(param_1,auStack_420,0x100,0xffffffff821aadb8);
-  if ((*(int *)(*(int *)(param_1 + 0x174) + 0x120) == 0) ||
-     (iVar3 = fn_8242E3E0(param_1), iVar3 != 0)) {
-    fn_8229EC50(*(unsigned int *)(*(int *)(param_1 + 0x94) + 0x5c),auStack_420);
-  }
-  else {
-    iVar3 = *(int *)(param_1 + 0x174);
-    if (*(int *)(iVar3 + 0x124) == 0) {
-      if (*(int *)(iVar3 + 0x128) == 0) {
-        fn_8229EE18(*(unsigned int *)(*(int *)(param_1 + 0x94) + 0x5c),auStack_420,iVar3 + 0x130
-                         );
-        goto LAB_8242e054;
-      }
-      uVar4 = 0xffffffff821b8e58;
-    }
-    else {
-      uVar4 = 0xffffffff821b8e3c;
-    }
-    fn_82358FD8(param_1,auStack_220,0x100,uVar4);
-    fn_8229ED70(*(unsigned int *)(*(int *)(param_1 + 0x94) + 0x5c),auStack_420,auStack_220,
-                    (unsigned __int64)*(unsigned int *)(param_1 + 0x174) + 0x130);
-  }
-LAB_8242e054:
-  if (*(int *)(*(int *)(*(int *)(param_1 + 0x174) + 0x5c) + 0x1d4) == -1) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = *(int *)(*(int *)(param_1 + 0x174) + 0x5c);
-    iVar3 = *(int *)(*(int *)(iVar3 + 0x1d4) * 4 + *(int *)(iVar3 + 0x1c4));
-  }
-  if (*(int *)(*(int *)(iVar3 + 0x40) + 0xf8) == 0) {
-                    /* WARNING: Subroutine does not return */
-    fn_8242C1B8(param_1);
-  }
-  if (1 < (unsigned int)(*(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x30) >> 3)) {
-    auStack_460[0] = 0;
-    pppuStack_430 = &ppuStack_440;
-    puStack_458 = auStack_460;
-    ppuStack_440 = &lbl_821B9094;
-    uStack_43c = CONCAT44(puStack_458,param_1);
-    iStack_454 = param_1;
-    fn_823599A8(param_1,&ppuStack_440);
-    fn_82359C18(&ppuStack_440);
-  }
-  iVar3 = *(int *)(*(int *)(param_1 + 0x174) + 0x5c);
-  iVar1 = **(int **)(iVar3 + 0x1e0);
-  if ((iVar1 != 0) && (*(int *)(iVar1 + 0x1d0) == 0)) {
-    *(unsigned int *)(iVar1 + 0x1d0) = 1;
-  }
-  *(unsigned int *)(*(int *)(iVar3 + 0x1e0) + 0x2c) = 0;
-  if (*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x174) + 0x9c) + 0xd54) + 0x20) != 0) {
-    fn_824F3D58();
-  }
-  return;
+    if (h->mgr->idx == -1)
+        return 0;
+    return h->mgr->items[h->mgr->idx];
 }
 
+static __forceinline void Mark_8242DF40(int n)
+{
+    if (n != 0 && ((Obj_8242DF40 *)n)->f1d0 == 0)
+        ((Obj_8242DF40 *)n)->f1d0 = ((Obj_8242DF40 *)n)->f1d0 + 1;
+}
+
+void fn_8242DF40(Owner_8242DF40 *o)
+{
+    Item_8242DF40 *it;
+    State_8242DF40 *s;
+    const char *name;
+    Elem_8242DF40 *cur;
+    Sub1DC_8242DF40 *sub;
+    char buf1[512];
+    char buf2[512];
+
+    for (it = o->begin; it != o->end; it++) {
+        Tmp_8242DF40 tmp;
+        s = o->s;
+        fn_824325E8(*fn_82522588(&tmp, it), s->f170);
+        if (tmp.p != 0)
+            fn_822315A0(tmp.p);
+    }
+    fn_82358FD8(o, buf1, 0x100, "replay");
+    if (o->s->f120 != 0 && fn_8242E3E0(o) == 0) {
+        s = o->s;
+        if (s->f124 != 0) {
+            name = "caption_hero_newworldrecord";
+        } else if (s->f128 != 0) {
+            name = "caption_hero_newpersonalbest";
+        } else {
+            fn_8229EE18(o->p94->f5c, buf1, s->f130);
+            goto done;
+        }
+        fn_82358FD8(o, buf2, 0x100, name);
+        fn_8229ED70(o->p94->f5c, buf1, buf2, o->s->f130);
+    } else {
+        fn_8229EC50(o->p94->f5c, buf1);
+    }
+done:
+    cur = Current_8242DF40(&o->s->h);
+    if (*(int *)(cur->p40 + 0xf8) == 0) {
+        o->s->fb8 = fn_8242C1B8(o)->f2c;
+    }
+    if ((unsigned int)(o->end - o->begin) > 1) {
+        int zero;
+        Bind_8242DF40 b;
+        Func_8242DF40 f;
+        zero = 0;
+        b.p = &zero;
+        b.o = o;
+        f.vt = lbl_821B9094;
+        f.b = b;
+        f.impl = &f;
+        fn_823599A8(o, &f);
+        fn_82359C18(&f);
+    }
+    sub = &o->s->h.mgr->sub;
+    Mark_8242DF40(sub->p4->first);
+    sub->p4->f2c = 0;
+    if (o->s->p9c->pd54->p20 != 0)
+        fn_824F3D58(o->s->p9c->pd54->p20);
+}

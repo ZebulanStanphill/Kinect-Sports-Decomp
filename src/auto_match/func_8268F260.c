@@ -1,36 +1,32 @@
-extern int fn_8268E938();
-extern int fn_8268F148();
+extern unsigned int fn_8268F148(unsigned int *, unsigned int, unsigned int);
+extern void fn_8268E938(unsigned int *, unsigned int, unsigned int, unsigned int);
 
-
-unsigned int fn_8268F260(unsigned int *param_1,unsigned int param_2,unsigned int param_3,unsigned int *param_4)
-
+unsigned int fn_8268F260(unsigned int *a, unsigned int size, unsigned int align, unsigned int *out)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  
-  uVar3 = param_1[1];
-  if (param_2 < uVar3) {
-    param_2 = uVar3;
-  }
-  if (param_3 < uVar3) {
-    param_3 = uVar3;
-  }
-  uVar4 = param_3 - 1;
-  uVar3 = (param_2 + param_3) - 1 & ~uVar4;
-  iVar1 = fn_8268F148(param_1,uVar3 >> (*param_1 & 0x3f),uVar4);
-  if (iVar1 == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = uVar4 + iVar1 & ~uVar4;
-    for (uVar2 = uVar4 - iVar1; (uVar2 != 0 && (uVar2 < 0x40)); uVar2 = param_3 + uVar2) {
-      uVar4 = param_3 + uVar4;
-    }
-    *param_4 = *(unsigned int *)(iVar1 + 0x20);
-    fn_8268E938(param_1,iVar1,uVar4,uVar3);
-  }
-  return uVar4;
-}
+    unsigned int min = a[1];
+    unsigned int mask;
+    unsigned int total;
+    unsigned int blk;
+    unsigned int res;
+    unsigned int pad;
 
+    if (size < min) {
+        size = min;
+    }
+    if (align < min) {
+        align = min;
+    }
+    mask = align - 1;
+    total = (size + align - 1) & ~mask;
+    blk = fn_8268F148(a, total >> a[0], mask);
+    if (blk != 0) {
+        res = (mask + blk) & ~mask;
+        for (pad = res - blk; pad != 0 && pad < 0x40; pad = mask + 1 + pad) {
+            res = mask + 1 + res;
+        }
+        *out = *(unsigned int *)(blk + 0x20);
+        fn_8268E938(a, blk, res, total);
+        return res;
+    }
+    return 0;
+}

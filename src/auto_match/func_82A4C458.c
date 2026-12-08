@@ -1,55 +1,44 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#pragma pack(push, 1)
 
-extern int trapWord();
+typedef struct Packed_82A4C458 {
+    float phase;
+    float rate;
+} Packed_82A4C458;
 
-void fn_82A4C458(int param_1,uint param_2)
+#pragma pack(pop)
 
+typedef struct State_82A4C458 {
+    char pad00[0x34];
+    Packed_82A4C458 phaseRate;
+    char pad3c[4];
+    unsigned int outputBytes;
+    unsigned int inputBytes;
+    int stride;
+    int remainder;
+    char pad50[0xc];
+    float startRate;
+    float endRate;
+} State_82A4C458;
+
+void fn_82A4C458(State_82A4C458 *self, unsigned int frames)
 {
-  uint uVar1;
-  uint uVar2;
-  float fVar3;
-  undefined4 uStack_c;
-  
-  uVar1 = *(uint *)(param_1 + 0x48);
-  *(uint *)(param_1 + 0x44) = uVar1 * param_2;
-  if (*(float *)(param_1 + 0x38) == 1.0) {
-    *(undefined4 *)(param_1 + 0x4c) = 0;
-    *(undefined4 *)(param_1 + 0x34) = 0;
-    uStack_c = param_2;
-  }
-  else {
-    fVar3 = (float)param_2 * *(float *)(param_1 + 0x38);
-    if ((*(float *)(param_1 + 0x5c) == 1.0) && (*(float *)(param_1 + 0x60) == 1.0)) {
-      uStack_c = (uint)(longlong)(fVar3 + 0.5);
+    float rate = self->phaseRate.rate;
+    int stride = self->stride;
+    int outputFrames;
+
+    self->inputBytes = stride * frames;
+    if (rate != 1.0f) {
+        float scaledFrames = (float)frames * rate;
+        if (self->startRate == 1.0f && self->endRate == 1.0f) {
+            outputFrames = (int)(__int64)(scaledFrames + 0.5);
+        } else {
+            outputFrames = (int)(__int64)((double)self->phaseRate.phase + scaledFrames);
+            outputFrames += self->remainder / stride + 1;
+        }
+    } else {
+        self->remainder = 0;
+        self->phaseRate.phase = 0.0f;
+        outputFrames = frames;
     }
-    else {
-      trapWord(6,(ulonglong)uVar1,0);
-      uVar2 = *(uint *)(param_1 + 0x4c);
-      trapWord(5,(ulonglong)uVar1 &
-                 ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),0xffff);
-      uStack_c = (uint)(longlong)(*(float *)(param_1 + 0x34) + fVar3);
-      uStack_c = uStack_c + (int)uVar2 / (int)uVar1 + 1;
-    }
-  }
-  *(uint *)(param_1 + 0x40) = uVar1 * uStack_c;
-  return;
+    self->outputBytes = stride * outputFrames;
 }

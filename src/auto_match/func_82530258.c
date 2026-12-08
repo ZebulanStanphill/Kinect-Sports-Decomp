@@ -1,95 +1,82 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float lbl_821917A8;
-extern unsigned int lbl_831D4F28[];
-extern unsigned int lbl_8327F844[];
-extern float ltcg_pool_0_0f;
+typedef __declspec(align(16)) struct Matrix_82530258 {
+    __vector4 r[4];
+} Matrix_82530258;
 
-void fn_82530258(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, __vector4 v1)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+double __fsel(double, double, double);
+
+typedef struct State_82530258 {
+    char pad0[0xf0];
+    int active;         /* 0xf0 */
+    int valid;          /* 0xf4 */
+    float scale;        /* 0xf8 */
+    float fc;           /* 0xfc */
+    float f100;         /* 0x100 */
+    float top;          /* 0x104 */
+    float bottom;       /* 0x108 */
+    char pad10c[8];
+    float limited;      /* 0x114 */
+} State_82530258;
+
+extern State_82530258 *lbl_8327F844;
+extern float lbl_831D4F28[];
+extern const float lbl_821917A8[];
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_82530258 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 x, y, z, result;
 
-    r11 = (unsigned int)&lbl_8327F844;
-    *(unsigned __int64 *)((stack + (72))) = (unsigned __int64)(r10);
-    *(unsigned __int64 *)((stack + (16))) = (unsigned __int64)(r3);
-    *(unsigned __int64 *)((stack + (32))) = (unsigned __int64)(r5);
-    *(unsigned __int64 *)((stack + (48))) = (unsigned __int64)(r7);
-    *(unsigned __int64 *)((stack + (24))) = (unsigned __int64)(r4);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8327F844)));
-    *(unsigned __int64 *)((stack + (40))) = (unsigned __int64)(r6);
-    *(unsigned __int64 *)((stack + (56))) = (unsigned __int64)(r8);
-    *(unsigned __int64 *)((stack + (64))) = (unsigned __int64)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (240))));
-    r10 = ((unsigned int)stack) + (48);
-    v10 = __vspltw(v1, 0x2);
-    r9 = ((unsigned int)stack) + (64);
-    v9 = __vspltw(v1, 0x1);
-    r8 = ((unsigned int)stack) + (32);
-    v8 = __vspltw(v1, 0x0);
-    r7 = ((unsigned int)stack) + (16);
-    r6 = ((unsigned int)stack) + (-16);
-    v0 = *(const __vector4 *)(r10);
-    r4 = ((unsigned int)stack) + (-16);
-    v13 = *(const __vector4 *)(r9);
-    r10 = (unsigned int)&lbl_831D4F28;
-    v10 = __vmaddfp(v0, v10, v13);
-    v12 = *(const __vector4 *)(r8);
-    v11 = *(const __vector4 *)(r7);
-    r8 = (unsigned int)&lbl_831D4F28;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = (unsigned int)&lbl_821917A8;
-    r10 = 1;
-    r7 = (unsigned int)&lbl_821917A8;
-    *(unsigned int *)(((char *)(r11) + (240))) = (unsigned int)(r10);
-    f13 = (double)(*(const float *)(((char *)(r8) + (16))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r5 = ((unsigned int)stack) + (-32);
-    *(float *)(((char *)(r11) + (248))) = (float)(f13);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    v10 = __vmaddfp(v9, v12, v10);
-    *(float *)(((char *)(r11) + (252))) = (float)(f0);
-    f12 = (double)(*(const float *)(((char *)(r8) + (20))));
-    f13 = (double)(*(const float *)(((char *)(r7) + (8))));
-    f11 = (double)(*(const float *)(((char *)(r11) + (248))));
-    v10 = __vmaddfp(v8, v11, v10);
-    *(__vector4 *)(r6) = v10;
-    f10 = (double)(*(const float *)((stack + (-4))));
-    f9 = (double)(*(const float *)((stack + (-12))));
-    f10 = (double)(float)(f9 / f10);
-    f12 = (double)(float)(f10 + f12);
-    *(float *)(((char *)(r11) + (260))) = (float)(f12);
-    f12 = (double)(*(const float *)(((char *)(r8) + (24))));
-    f13 = (double)(float)(f12 * f13 + f13);
-    *(float *)((stack + (-32))) = (float)(f13);
-    v10 = __lvlx((const void *)(r5), (int)(0));
-    v9 = __lvlx((const void *)(r9), (int)(0));
-    v8 = v9;
-    v7 = v9;
-    v8 = __vrlimi(v8, v10, 0x4, 3);
-    v7 = __vrlimi(v7, v9, 0x4, 3);
-    v8 = __vrlimi(v8, v7, 0x3, 2);
-    v10 = __vaddfp(v1, v8);
-    v8 = __vspltw(v10, 0x2);
-    v9 = __vspltw(v10, 0x1);
-    v10 = __vspltw(v10, 0x0);
-    v0 = __vmaddfp(v0, v8, v13);
-    v0 = __vmaddfp(v9, v12, v0);
-    v0 = __vmaddfp(v10, v11, v0);
-    *(__vector4 *)(r4) = v0;
-    f12 = (double)(*(const float *)((stack + (-12))));
-    f13 = (double)(*(const float *)((stack + (-4))));
-    f13 = (double)(float)(f12 / f13);
-    *(float *)(((char *)(r11) + (264))) = (float)(f13);
-    f13 = (double)(*(const float *)(((char *)(r8) + (12))));
-    f12 = (double)(float)(f13 - f11);
-    f13 = (f12 >= 0.0) ? f11 : f13;
-    *(float *)(((char *)(r11) + (256))) = (float)(f0);
-    *(unsigned int *)(((char *)(r11) + (244))) = (unsigned int)(r10);
-    f0 = ((double)(float)(f13));
-    *(float *)(((char *)(r11) + (276))) = (float)(f0);
-    return;
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    result = __vmaddfp(m.r[2], z, m.r[3]);
+    result = __vmaddfp(y, m.r[1], result);
+    result = __vmaddfp(x, m.r[0], result);
+    return result;
+}
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+void fn_82530258(Matrix_82530258 m, __vector4 position)
+{
+    State_82530258 *s = lbl_8327F844;
+    __vector4 p;
+    float k;
+
+    if (s->active != 0)
+        return;
+    s->active = 1;
+    s->scale = lbl_831D4F28[4];
+    s->fc = 0.0f;
+    p = Transform3(position, m);
+    s->top = p.vector4_f32[1] / p.vector4_f32[3] + lbl_831D4F28[5];
+    k = lbl_821917A8[2];
+    {
+        float t = lbl_831D4F28[6] * k;
+        p = Transform3(__vaddfp(position, VectorSet(0.0f, t + k, 0.0f, 0.0f)), m);
+    }
+    s->bottom = p.vector4_f32[1] / p.vector4_f32[3];
+    {
+        double d = __fsel(lbl_831D4F28[3] - s->scale, s->scale, lbl_831D4F28[3]);
+        s->f100 = 0.0f;
+        s->valid = 1;
+        s->limited = (float)d;
+    }
 }

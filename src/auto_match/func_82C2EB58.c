@@ -1,77 +1,43 @@
-extern int fn_82F691F0();
+typedef struct Band_82C2EB58 {
+    int edges[29]; /* 0x0 */
+} Band_82C2EB58;
 
+typedef struct Context_82C2EB58 {
+    char pad0[0xf4];
+    int bandCount; /* 0xf4 */
+    char padf8[0x154 - 0xf8];
+    int *edgeCounts;            /* 0x154 */
+    Band_82C2EB58 *bands;       /* 0x158 */
+    unsigned char ***mapTables; /* 0x15c */
+} Context_82C2EB58;
 
-void fn_82C2EB58(int param_1)
+extern void *memset(void *dst, int value, unsigned int size);
 
+void fn_82C2EB58(Context_82C2EB58 *self)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int *piVar5;
-  char cVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  int *piVar10;
-  int iVar11;
-  int iVar12;
-  
-  if (*(int *)(param_1 + 0x15c) != 0) {
-    iVar4 = *(int *)(param_1 + 0xf4);
-    iVar9 = 0;
-    if (0 < iVar4) {
-      do {
-        if (0 < iVar4) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F691F0(**(unsigned int **)(iVar9 * 4 + *(int *)(param_1 + 0x15c)),0,0x1c);
-        }
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < iVar4);
-    }
-    uVar8 = 0;
-    if (0 < iVar4) {
-      iVar11 = 0;
-      iVar9 = 0;
-      do {
-        iVar12 = 0;
-        piVar10 = (int *)(iVar9 + *(int *)(param_1 + 0x158));
-        if (0 < *(int *)(*(int *)(param_1 + 0x154) + iVar11)) {
-          do {
-            uVar7 = 0;
-            uVar3 = (piVar10[1] + *piVar10 + -1) * (1 << (uVar8 & 0x3f));
-            if (0 < iVar4) {
-              iVar1 = 0;
-              iVar2 = 0;
-              do {
-                piVar5 = (int *)(iVar2 + *(int *)(param_1 + 0x158) + 4);
-                cVar6 = '\0';
-                iVar4 = (1 << ((unsigned int)uVar7 & 0x3f)) * *piVar5;
-                while (iVar4 < (int)(((int)uVar3 >> 1) + (unsigned int)((int)uVar3 < 0 && (uVar3 & 1) != 0))
-                      ) {
-                  piVar5 = piVar5 + 1;
-                  cVar6 = cVar6 + '\x01';
-                  iVar4 = *piVar5 * ((unsigned int)(0x100000001 << (uVar7 & 0x1f)) |
-                                    (unsigned int)(0x100000001 >> 0x40 - (uVar7 & 0x1f)));
-                }
-                uVar7 = uVar7 + 1;
-                iVar2 = iVar2 + 0x74;
-                piVar5 = (int *)(*(int *)(iVar11 + *(int *)(param_1 + 0x15c)) + iVar1);
-                iVar1 = iVar1 + 4;
-                *(char *)(*piVar5 + iVar12) = cVar6;
-                iVar4 = *(int *)(param_1 + 0xf4);
-              } while ((int)uVar7 < iVar4);
+    int i;
+    int j;
+    int k;
+    if (self->mapTables != 0) {
+        for (i = 0; i < self->bandCount; i++) {
+            for (j = 0; j < self->bandCount; j++) {
+                memset(self->mapTables[i][j], 0, 0x1c);
             }
-            iVar12 = iVar12 + 1;
-            piVar10 = piVar10 + 1;
-          } while (iVar12 < *(int *)(*(int *)(param_1 + 0x154) + iVar11));
         }
-        uVar8 = uVar8 + 1;
-        iVar9 = iVar9 + 0x74;
-        iVar11 = iVar11 + 4;
-      } while ((int)uVar8 < iVar4);
+        for (i = 0; i < self->bandCount; i++) {
+            Band_82C2EB58 *band = &self->bands[i];
+            for (k = 0; k < self->edgeCounts[i]; k++) {
+                int center = (band->edges[k + 1] + band->edges[k] - 1) * (1 << i) / 2;
+                for (j = 0; j < self->bandCount; j++) {
+                    int *edge = &self->bands[j].edges[1];
+                    int index = 0;
+                    while (*edge * (1 << j) < center) {
+                        edge++;
+                        index++;
+                    }
+                    self->mapTables[i][j][k] = (unsigned char)index;
+                }
+            }
+        }
     }
-  }
-  return;
 }
-

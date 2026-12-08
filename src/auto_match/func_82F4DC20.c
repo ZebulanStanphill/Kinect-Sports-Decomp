@@ -1,52 +1,42 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Band_82F4DC20 {
+    unsigned int flags; /* 0x00 */
+    char pad4[0xc];
+    float offset;       /* 0x10 */
+    char pad14[0x4];
+    float scale;        /* 0x18 */
+    float level;        /* 0x1c */
+} Band_82F4DC20;
 
-extern unsigned int lbl_8326183C;
+typedef struct Mixer_82F4DC20 {
+    char pad0[0x2ca4];
+    int bandCount;            /* 0x2ca4 */
+    char pad2ca8[0x8];
+    float gain;               /* 0x2cb0 */
+    char pad2cb4[0x4];
+    float level;              /* 0x2cb8 */
+    char pad2cbc[0x4];
+    Band_82F4DC20 bands[6];   /* 0x2cc0 */
+    char pad2d80[0x4];
+} Mixer_82F4DC20;
+
+extern Mixer_82F4DC20 *lbl_8326183C;
 
 void fn_82F4DC20(void)
-
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  longlong lVar5;
-  
-  iVar4 = lbl_8326183C;
-  iVar2 = 1;
-  puVar3 = (undefined4 *)(lbl_8326183C + 0x2cc0);
-  lVar5 = 5;
-  uVar1 = *(undefined4 *)(lbl_8326183C + 0x2d7c);
-  *(undefined4 *)(lbl_8326183C + 0x2ca4) = 6;
-  *(undefined4 *)(iVar4 + 0x2cb0) = 0;
-  *(undefined4 *)(iVar4 + 0x2cc0) = 0x40000000;
-  *(undefined4 *)(iVar4 + 0x2cb8) = uVar1;
-  do {
-    iVar4 = iVar2 + -1;
-    puVar3[6] = 0x3fc00000;
-    iVar2 = iVar2 + 1;
-    puVar3[4] = (float)(longlong)iVar4 * 0.5 - 1.25;
-    puVar3 = puVar3 + 8;
-    *puVar3 = 0x80000000;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  return;
+    Mixer_82F4DC20 *mixer = lbl_8326183C;
+    int i;
+
+    mixer->bandCount = 6;
+    mixer->gain = 0.0f;
+    mixer->bands[0].flags = 0x40000000;
+    {
+        float *level = &mixer->level;
+
+        *level = mixer->bands[5].level;
+    }
+    for (i = 1; i < 6; i++) {
+        mixer->bands[i - 1].offset = (float)(i - 1) * 0.5f - 1.25f;
+        mixer->bands[i - 1].scale = 1.5f;
+        mixer->bands[i].flags = 0x80000000;
+    }
 }

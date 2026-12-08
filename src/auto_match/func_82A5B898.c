@@ -1,88 +1,111 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82A3FF60();
-extern int fn_82A4F4E0();
-extern int fn_82A5B680();
-extern int fn_82A5C760();
-extern int fn_82A786C8();
-extern int fn_82F68CC0();
+typedef struct Obj_82A5B898 Obj_82A5B898;
 
+typedef struct Vtbl_82A5B898 {
+    void *slot0;
+    void *slot4;
+    void (*lock)(Obj_82A5B898 *self);
+    void *slotC;
+    void *slot10;
+    void (*unlock)(Obj_82A5B898 *self);
+} Vtbl_82A5B898;
 
-__int64 fn_82A5B898(int param_1,unsigned __int64 param_2,__int64 param_3)
+struct Obj_82A5B898 {
+    Vtbl_82A5B898 *vt;
+};
 
+typedef struct Item_82A5B898 {
+    unsigned int active;
+    int param;
+    int type;
+    void *ctx;
+    void *buf;
+} Item_82A5B898;
+
+typedef struct Self_82A5B898 {
+    int f0;
+    char sub4[8];
+    Obj_82A5B898 *obj;
+    int f10;
+    int f14;
+    int f18;
+    char buf1c[0x24];
+    int f40;
+    Item_82A5B898 item44;
+    char buf58[0x24];
+    int f7c;
+    Item_82A5B898 item80;
+    int f94;
+} Self_82A5B898;
+
+extern char lbl_83219D50[];
+extern int KeGetCurrentProcessType(void);
+extern void *fn_82A3FF60(void *heap, unsigned int size, unsigned int tag, int flags);
+extern void fn_82A4F4E0(void *p);
+extern int fn_82A5B680(void *sub, int param);
+extern int fn_82A5C760(int q, Item_82A5B898 *item);
+extern int fn_82A786C8(int q, void *buf);
+void *memcpy(void *dst, const void *src, unsigned int n);
+
+int fn_82A5B898(Self_82A5B898 *self, void *src, int param)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int uVar7;
-  
-  uVar5 = (unsigned int)param_3;
-  if (uVar5 != 0xfffffffe) {
-    (**(int (***)())(**(int **)(param_1 + 0xc) + 8))();
-  }
-  puVar4 = (unsigned int *)0x0;
-  bVar1 = true;
-  if (*(int *)(param_1 + 0x40) == 0) {
-    uVar2 = param_1 + 0x1c;
-    puVar4 = (unsigned int *)(param_1 + 0x44);
-  }
-  else if (*(int *)(param_1 + 0x7c) == 0) {
-    uVar2 = param_1 + 0x58;
-    puVar4 = (unsigned int *)(param_1 + 0x80);
-  }
-  else {
-    KeGetCurrentProcessType();
-    uVar2 = fn_82A3FF60(0xffffffff83219d50,0x28,0x20970006,0);
-    bVar1 = false;
-  }
-  if (uVar2 == 0) {
-    lVar6 = -0x7ff8fff2;
-  }
-  else {
-    fn_82F68CC0(uVar2,param_2,0x28);
-    if (bVar1) {
-      *(unsigned int *)(uVar2 + 0x24) = 1;
-    }
-    uVar7 = param_1 + 4;
-    iVar3 = fn_82A5B680(uVar7,param_3);
-    if (iVar3 == 0) {
-      if (bVar1) {
-        puVar4[1] = uVar5;
-        puVar4[3] = uVar7;
-        puVar4[2] = 5;
-        *puVar4 = (unsigned int)(param_3 != 0);
-        lVar6 = fn_82A5C760(*(unsigned int *)(param_1 + 0x14),puVar4);
-      }
-      else {
-        puVar4 = (unsigned int *)fn_82A3FF60(0xffffffff83219d50,0x14,0x20970006,0);
-        if (puVar4 == (unsigned int *)0x0) {
-          lVar6 = -0x7ff8fff2;
-        }
-        else {
-          puVar4[1] = uVar5;
-          puVar4[3] = uVar7;
-          puVar4[2] = 6;
-          *puVar4 = (unsigned int)(param_3 != 0);
-          puVar4[4] = uVar2;
-          lVar6 = fn_82A5C760(*(unsigned int *)(param_1 + 0x14),puVar4);
-          if (-1 < lVar6) goto LAB_82a5ba34;
-          fn_82A4F4E0(puVar4);
-        }
-        fn_82A4F4E0(uVar2);
-      }
-    }
-    else {
-      lVar6 = fn_82A786C8(*(unsigned int *)(param_1 + 0x94),uVar2);
-    }
-  }
-LAB_82a5ba34:
-  if (uVar5 != 0xfffffffe) {
-    (**(int (***)())(**(int **)(param_1 + 0xc) + 0x14))();
-  }
-  return lVar6;
-}
+    void *buf;
+    Item_82A5B898 *item;
+    int isStatic;
+    int hr;
+    void *sub;
 
+    if (param != -2) {
+        self->obj->vt->lock(self->obj);
+    }
+    item = 0;
+    isStatic = 1;
+    if (self->f40 == 0) {
+        buf = self->buf1c;
+        item = &self->item44;
+    } else if (self->f7c == 0) {
+        buf = self->buf58;
+        item = &self->item80;
+    } else {
+        KeGetCurrentProcessType();
+        buf = fn_82A3FF60(lbl_83219D50, 0x28, 0x20970006, 0);
+        isStatic = 0;
+    }
+    if (buf == 0) {
+        hr = 0x8007000E;
+    } else {
+        memcpy(buf, src, 0x28);
+        if (isStatic) {
+            *(int *)((char *)buf + 0x24) = 1;
+        }
+        sub = self->sub4;
+        if (fn_82A5B680(sub, param) != 0) {
+            hr = fn_82A786C8(self->f94, buf);
+        } else if (isStatic) {
+            item->param = param;
+            item->ctx = sub;
+            item->type = 5;
+            item->active = (param != 0);
+            hr = fn_82A5C760(self->f14, item);
+        } else {
+            item = (Item_82A5B898 *)fn_82A3FF60(lbl_83219D50, 0x14, 0x20970006, 0);
+            if (item == 0) {
+                hr = 0x8007000E;
+            } else {
+                item->param = param;
+                item->ctx = sub;
+                item->type = 6;
+                item->active = (param != 0);
+                item->buf = buf;
+                hr = fn_82A5C760(self->f14, item);
+                if (hr >= 0) goto done;
+                fn_82A4F4E0(item);
+            }
+            fn_82A4F4E0(buf);
+        }
+    }
+done:
+    if (param != -2) {
+        self->obj->vt->unlock(self->obj);
+    }
+    return hr;
+}

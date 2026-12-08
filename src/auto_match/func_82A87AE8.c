@@ -1,13 +1,3 @@
-extern int fn_82A8C620();
-
-
-void fn_82A87AE8(unsigned __int64 param_1,__int64 param_2,unsigned __int64 param_3,__int64 param_4)
-
-{
-  fn_82A8C620(param_3,param_4,0x20,param_2 + 4);
-  fn_82A8C620(param_3,param_4 + 0x20,0x20,param_2);
-  fn_82A8C620(param_3,param_4 + 0x40,0x20,param_2 + 0x10);
-  fn_82A8C620(param_3,param_4 + 0x60,0x20,param_2 + 0xc);
-  return;
-}
-
+extern void fn_82A8C620(int,int,int,int);
+static __forceinline void readpair(int a,int b,int c) {fn_82A8C620(a,b,32,c+4);fn_82A8C620(a,b+32,32,c);}
+void fn_82A87AE8(int a,int b,int c,int d) {readpair(c,d,b);readpair(c,d+64,b+12);}

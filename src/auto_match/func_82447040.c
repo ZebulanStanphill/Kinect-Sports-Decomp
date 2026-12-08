@@ -1,104 +1,84 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_8223C610();
-extern void fn_82429898();
-extern void fn_82447388();
-extern int fn_828ABF58();
-extern float fn_828E5538();
-extern unsigned int lbl_821B9BCC[];
-extern unsigned int lbl_821B9BE4[];
-extern float ltcg_pool_0_0f;
+typedef struct Source_82447040 Source_82447040;
 
-double fn_82447040(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Range_82447040 {
+    void *vtbl;
+    char pad4[0x14];
+} Range_82447040;
+
+typedef struct Param_82447040 {
+    void *vtbl;
+    int refs;
+    Range_82447040 range; /* 0x8 */
+} Param_82447040;
+
+typedef struct Desc_82447040 {
+    char pad0[8];
+    unsigned int mode;   /* 0x8 */
+    int enabled;         /* 0xc */
+    __vector4 area;      /* 0x10 */
+    float speed;         /* 0x20 */
+    unsigned char index; /* 0x24 */
+} Desc_82447040;
+
+extern char lbl_821B9BCC[];
+extern char lbl_821B9BE4[];
+
+extern void fn_828ABF58(Range_82447040 *range, int a, int b, int c);
+extern void fn_82429898(Param_82447040 *param, Source_82447040 *source, unsigned int *value);
+extern void fn_82447388(Param_82447040 *param, Source_82447040 *source, unsigned char *value);
+extern float fn_828E5538(Source_82447040 *source, int a, int b);
+extern unsigned int fn_8223C610(Source_82447040 *source, int a, int b, int c);
+
+void fn_82447040(void *self, Source_82447040 *source, Desc_82447040 *desc)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f31 = 0.0;
-    __vector4 v77, v127;
+    Param_82447040 modeParam;
+    Param_82447040 indexParam;
+    int mode;
+    unsigned char index;
+    __vector4 area;
+    __vector4 read;
+    float speed;
+    int enabled = 0;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821B9BCC;
-    r28 = 0;
-    r11 = (unsigned int)&lbl_821B9BCC;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r28);
-    r31 = r4;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r11);
-    r30 = r5;
-    r6 = 3;
-    r5 = 0;
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (120);
-    r3 = (unsigned int)fn_828ABF58(r3, r4, r5, r6);
-    r5 = ((unsigned int)stack) + (84);
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (112);
-    fn_82429898(r3, r4, r5);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned char *)((stack + (80))) = (unsigned char)(r28);
-    v127 = v77;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r29) < (1))) goto L_82447160;
-    if (((r29) >= (3))) goto L_8244717C;
-    r11 = ((unsigned int)stack) + (96);
-    r5 = 8;
-    r4 = 9;
-    r3 = r31;
-    *(__vector4 *)(r11) = v77;
-    f1 = fn_828E5538(r3, r4, r5);
-    r5 = 8;
-    *(float *)((stack + (96))) = (float)(f1);
-    r4 = 9;
-    r3 = r31;
-    f1 = fn_828E5538(r3, r4, r5);
-    r5 = 8;
-    r4 = 9;
-    *(float *)((stack + (100))) = (float)(f1);
-    r3 = r31;
-    f1 = fn_828E5538(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (104))) = (float)(f1);
-    v127 = *(const __vector4 *)(r11);
-    if (((r29) != (1))) goto L_82447128;
-    r5 = 10;
-    r4 = 5;
-    r3 = r31;
-    f1 = fn_828E5538(r3, r4, r5);
-    f31 = f1;
-    goto L_8244717C;
-L_82447128:
-    r11 = (unsigned int)&lbl_821B9BE4;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r28);
-    r6 = 8;
-    r11 = (unsigned int)&lbl_821B9BE4;
-    r5 = 0;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r11);
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (152);
-    r3 = (unsigned int)fn_828ABF58(r3, r4, r5, r6);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_82447388(r3, r4, r5);
-    goto L_8244717C;
-L_82447160:
-    r6 = 0;
-    r5 = 0;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_8223C610(r3, r4, r5);
-    r11 = r3 + (-1);
-L_8244717C:
-    if (((r30) == (0))) goto L_824471A0;
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (80))));
-    r10 = 16;
-    *(float *)(((char *)(r30) + (32))) = (float)(f31);
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (12))) = (unsigned int)(r28);
-    *(unsigned char *)(((char *)(r30) + (36))) = (unsigned char)(r11);
-    *(__vector4 *)(((const char *)(r30) + (16))) = v127;
-L_824471A0:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return f1;
+    modeParam.refs = 0;
+    modeParam.vtbl = lbl_821B9BCC;
+    fn_828ABF58(&modeParam.range, 0, 0, 3);
+    {
+        unsigned int value;
+        fn_82429898(&modeParam, source, &value);
+        index = 0;
+        area = __VMXGetReg(77);
+        speed = 0.0f;
+        mode = value;
+    }
+    switch (mode) {
+    case 0:
+        enabled = fn_8223C610(source, 1, 0, 0) != 0;
+        break;
+    case 1:
+    case 2:
+        read = __VMXGetReg(77);
+        read.x = fn_828E5538(source, 9, 8);
+        read.y = fn_828E5538(source, 9, 8);
+        read.z = fn_828E5538(source, 9, 8);
+        area = read;
+        if (mode == 1) {
+            speed = fn_828E5538(source, 5, 10);
+        } else {
+            indexParam.refs = 0;
+            indexParam.vtbl = lbl_821B9BE4;
+            fn_828ABF58(&indexParam.range, 0, 0, 8);
+            fn_82447388(&indexParam, source, &index);
+        }
+        break;
+    }
+    if (desc != 0) {
+        desc->speed = speed;
+        desc->mode = mode;
+        desc->enabled = enabled;
+        desc->index = index;
+        desc->area = area;
+    }
 }

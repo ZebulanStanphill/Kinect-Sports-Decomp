@@ -1,133 +1,190 @@
-extern unsigned int *auStack_100;
-extern unsigned int *auStack_120;
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_160;
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_1a0;
-extern unsigned int *auStack_1c0;
-extern unsigned int *auStack_1e0;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_e0;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_822CAA28();
-extern int fn_8265C9E0();
-extern int fn_82897DF8();
-extern int fn_828ABF58();
-extern unsigned int lbl_821AD588;
-extern unsigned int lbl_821B1670;
+typedef struct Value_8233DEB8 {
+    int unk0;
+    int type; /* 0x4 */
+    union {
+        unsigned int value;
+        unsigned int *ptr;
+    } data;            /* 0x8 */
+    unsigned int size; /* 0xc */
+} Value_8233DEB8;
 
+typedef struct Parameter_8233DEB8 {
+    char pad0[0xc];
+    unsigned char flag; /* 0xc */
+} Parameter_8233DEB8;
 
-/* WARNING: Removing unreachable block (ram,0x8233e168) */
+typedef struct Event_8233DEB8 {
+    int unk0;
+    Value_8233DEB8 value; /* 0x04 */
+    char pad14[0x58 - 0x14];
+    void *object;  /* 0x58 */
+    void *counter; /* 0x5c */
+} Event_8233DEB8;
 
-void fn_8233DEB8(int param_1)
+typedef struct Payload_8233DEB8 {
+    void *vtable; /* 0x0 */
+    int unk4;     /* 0x4 */
+    char data[0x18];
+} Payload_8233DEB8;
 
+typedef struct Shared_8233DEB8 {
+    void *vtable; /* 0x0 */
+    int uses;     /* 0x4 */
+    int weak;     /* 0x8 */
+    Payload_8233DEB8 payload; /* 0xc */
+} Shared_8233DEB8;
+
+extern char lbl_821AD588[];
+extern char lbl_821B1670[];
+extern void fn_822CAA28(void *self);
+extern void fn_82230110(void *str, const char *name);
+extern void fn_82230300(void *str, int a, int b);
+extern void fn_82897DF8(void *entry, void *self, void *str);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_828ABF58(void *obj, int a, int b, int c);
+extern unsigned char fn_8223AAC0(Shared_8233DEB8 *shared);
+extern void fn_822315A0(void *counter);
+
+static __forceinline unsigned int *GetData(Value_8233DEB8 *value)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  char cVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  unsigned char auStack_1e0 [32];
-  unsigned char auStack_1c0 [32];
-  unsigned char auStack_1a0 [32];
-  unsigned char auStack_180 [32];
-  unsigned char auStack_160 [32];
-  unsigned char auStack_140 [32];
-  unsigned char auStack_120 [32];
-  unsigned char auStack_100 [32];
-  unsigned char auStack_e0 [32];
-  unsigned char auStack_c0 [32];
-  unsigned char auStack_a0 [32];
-  unsigned char auStack_80 [32];
-  unsigned char auStack_60 [96];
-  
-  fn_822CAA28();
-  fn_82230110(auStack_1c0,0xffffffff821b14d8);
-  fn_82897DF8(param_1 + 0x20c,param_1,auStack_1c0);
-  fn_82230300(auStack_1c0,1,0);
-  fn_82230110(auStack_100,0xffffffff821b14e4);
-  *(unsigned char *)(param_1 + 0x270) = 0;
-  fn_82897DF8(param_1 + 0x264,param_1,auStack_100);
-  fn_82230300(auStack_100,1,0);
-  fn_82230110(auStack_180,0xffffffff821b14f4);
-  fn_82897DF8(param_1 + 700,param_1,auStack_180);
-  fn_82230300(auStack_180,1,0);
-  fn_82230110(auStack_80,0xffffffff821b14fc);
-  fn_82897DF8(param_1 + 0x314,param_1,auStack_80);
-  fn_82230300(auStack_80,1,0);
-  fn_82230110(auStack_140,0xffffffff821b1504);
-  fn_82897DF8(param_1 + 0x36c,param_1,auStack_140);
-  fn_82230300(auStack_140,1,0);
-  fn_82230110(auStack_c0,0xffffffff821b151c);
-  fn_82897DF8(param_1 + 0x3c4,param_1,auStack_c0);
-  fn_82230300(auStack_c0,1,0);
-  fn_82230110(auStack_1e0,0xffffffff821b152c);
-  *(unsigned char *)(param_1 + 0x428) = 0;
-  fn_82897DF8(param_1 + 0x41c,param_1,auStack_1e0);
-  fn_82230300(auStack_1e0,1,0);
-  fn_82230110(auStack_1a0,0xffffffff821b153c);
-  *(unsigned char *)(param_1 + 0x480) = 0;
-  fn_82897DF8(param_1 + 0x474,param_1,auStack_1a0);
-  fn_82230300(auStack_1a0,1,0);
-  fn_82230110(auStack_160,0xffffffff821b1548);
-  fn_82897DF8(param_1 + 0x4cc,param_1,auStack_160);
-  fn_82230300(auStack_160,1,0);
-  fn_82230110(auStack_120,0xffffffff821b1554);
-  puVar2 = (unsigned int *)fn_8265C9E0(0x2c);
-  if (puVar2 == (unsigned int *)0x0) {
-    puVar2 = (unsigned int *)0x0;
-  }
-  else {
-    puVar2[1] = 1;
-    *puVar2 = &lbl_821AD588;
-    puVar2[2] = 1;
-    if (puVar2 + 3 != (unsigned int *)0x0) {
-      puVar2[4] = 0;
-      puVar2[3] = &lbl_821B1670;
-      fn_828ABF58(puVar2 + 5,0,0,3);
-    }
-  }
-  puVar4 = (unsigned int *)0x0;
-  puVar5 = (unsigned int *)0x0;
-  if ((puVar2 != (unsigned int *)0x0) && (cVar3 = fn_8223AAC0(puVar2), cVar3 != '\0')) {
-    puVar4 = puVar2 + 3;
-    puVar5 = puVar2;
-  }
-  iVar1 = *(int *)(param_1 + 0x580);
-  *(unsigned int **)(param_1 + 0x580) = puVar5;
-  *(unsigned int **)(param_1 + 0x57c) = puVar4;
-  if (iVar1 != 0) {
-    fn_822315A0();
-  }
-  puVar4 = (unsigned int *)(param_1 + 0x530);
-  *(unsigned int *)(param_1 + 0x52c) = 7;
-  *(unsigned int *)(param_1 + 0x534) = 4;
-  *puVar4 = 0;
-  if (puVar4 != (unsigned int *)0x0) {
-    *puVar4 = 0;
-  }
-  fn_82897DF8(param_1 + 0x524,param_1,auStack_120);
-  if (puVar2 != (unsigned int *)0x0) {
-    fn_822315A0(puVar2);
-  }
-  fn_82230300(auStack_120,1,0);
-  fn_82230110(auStack_e0,0xffffffff821b156c);
-  fn_82897DF8(param_1 + 0x584,param_1,auStack_e0);
-  fn_82230300(auStack_e0,1,0);
-  fn_82230110(auStack_a0,0xffffffff821b1578);
-  *(unsigned char *)(param_1 + 0x5e8) = 0;
-  fn_82897DF8(param_1 + 0x5dc,param_1,auStack_a0);
-  fn_82230300(auStack_a0,1,0);
-  fn_82230110(auStack_60,0xffffffff821b158c);
-  *(unsigned char *)(param_1 + 0x640) = 0;
-  fn_82897DF8(param_1 + 0x634,param_1,auStack_60);
-  fn_82230300(auStack_60,1,0);
-  return;
+    return value->size <= 4 ? &value->data.value : value->data.ptr;
 }
 
+static __forceinline void InitValue(Value_8233DEB8 *value, int type, unsigned int size)
+{
+    unsigned int *data;
+
+    value->type = type;
+    value->size = size;
+    value->data.ptr = 0;
+}
+
+void fn_8233DEB8(unsigned char *self)
+{
+    unsigned char aiStartBoostName[32];
+    unsigned char moveStatsName[32];
+    unsigned char aiEndBoostName[32];
+    unsigned char aiSpeedName[32];
+    unsigned char roundResultName[32];
+    unsigned char accelerationName[32];
+    unsigned char jumpCompleteName[32];
+    unsigned char starPerformerName[32];
+    unsigned char jumpTimesName[32];
+    unsigned char startAnimSpeedName[32];
+    unsigned char showReplayName[32];
+    unsigned char aiDelayName[32];
+    unsigned char goAroundTrackName[32];
+    Parameter_8233DEB8 *moveStats;
+    Parameter_8233DEB8 *starPerformer;
+    Parameter_8233DEB8 *aiSpeed;
+    Parameter_8233DEB8 *aiDelay;
+    Parameter_8233DEB8 *acceleration;
+    Parameter_8233DEB8 *startAnimSpeed;
+    Parameter_8233DEB8 *aiStartBoost;
+    Parameter_8233DEB8 *aiEndBoost;
+    Parameter_8233DEB8 *roundResult;
+    Parameter_8233DEB8 *jumpTimes;
+    Parameter_8233DEB8 *showReplay;
+    Parameter_8233DEB8 *goAroundTrack;
+    Event_8233DEB8 *event;
+    Shared_8233DEB8 *shared;
+    Payload_8233DEB8 *payload;
+    unsigned int *data;
+    Payload_8233DEB8 *object;
+    Shared_8233DEB8 *counter;
+    void *old;
+
+    fn_822CAA28(self);
+    fn_82230110(moveStatsName, "MoveStats");
+    moveStats = (Parameter_8233DEB8 *)(self + 0x20c);
+    fn_82897DF8(moveStats, self, moveStatsName);
+    fn_82230300(moveStatsName, 1, 0);
+    fn_82230110(starPerformerName, "StarPerformer");
+    starPerformer = (Parameter_8233DEB8 *)(self + 0x264);
+    starPerformer->flag = 0;
+    fn_82897DF8(starPerformer, self, starPerformerName);
+    fn_82230300(starPerformerName, 1, 0);
+    fn_82230110(aiSpeedName, "AiSpeed");
+    aiSpeed = (Parameter_8233DEB8 *)(self + 0x2bc);
+    fn_82897DF8(aiSpeed, self, aiSpeedName);
+    fn_82230300(aiSpeedName, 1, 0);
+    fn_82230110(aiDelayName, "AiDelay");
+    aiDelay = (Parameter_8233DEB8 *)(self + 0x314);
+    fn_82897DF8(aiDelay, self, aiDelayName);
+    fn_82230300(aiDelayName, 1, 0);
+    fn_82230110(accelerationName, "AccelerationFraction");
+    acceleration = (Parameter_8233DEB8 *)(self + 0x36c);
+    fn_82897DF8(acceleration, self, accelerationName);
+    fn_82230300(accelerationName, 1, 0);
+    fn_82230110(startAnimSpeedName, "StartAnimSpeed");
+    startAnimSpeed = (Parameter_8233DEB8 *)(self + 0x3c4);
+    fn_82897DF8(startAnimSpeed, self, startAnimSpeedName);
+    fn_82230300(startAnimSpeedName, 1, 0);
+    fn_82230110(aiStartBoostName, "AiStartBoost");
+    aiStartBoost = (Parameter_8233DEB8 *)(self + 0x41c);
+    aiStartBoost->flag = 0;
+    fn_82897DF8(aiStartBoost, self, aiStartBoostName);
+    fn_82230300(aiStartBoostName, 1, 0);
+    fn_82230110(aiEndBoostName, "AiEndBoost");
+    aiEndBoost = (Parameter_8233DEB8 *)(self + 0x474);
+    aiEndBoost->flag = 0;
+    fn_82897DF8(aiEndBoost, self, aiEndBoostName);
+    fn_82230300(aiEndBoostName, 1, 0);
+    fn_82230110(roundResultName, "RoundResult");
+    roundResult = (Parameter_8233DEB8 *)(self + 0x4cc);
+    fn_82897DF8(roundResult, self, roundResultName);
+    fn_82230300(roundResultName, 1, 0);
+    fn_82230110(jumpCompleteName, "LongJumpCompleteEvent");
+    shared = (Shared_8233DEB8 *)fn_8265C9E0(0x2c);
+    if (shared != 0) {
+        shared->uses = 1;
+        shared->vtable = lbl_821AD588;
+        shared->weak = 1;
+        payload = &shared->payload;
+        if (payload != 0) {
+            payload->unk4 = 0;
+            payload->vtable = lbl_821B1670;
+            fn_828ABF58(payload->data, 0, 0, 3);
+        }
+    } else {
+        shared = 0;
+    }
+    event = (Event_8233DEB8 *)(self + 0x524);
+    payload = &shared->payload;
+    object = 0;
+    counter = 0;
+    if (shared != 0 && fn_8223AAC0(shared)) {
+        counter = shared;
+        object = payload;
+    }
+    old = event->counter;
+    event->counter = counter;
+    event->object = object;
+    if (old != 0) {
+        fn_822315A0(old);
+    }
+    InitValue(&event->value, 7, 4);
+    data = GetData(&event->value);
+    if (data != 0) {
+        *data = 0;
+    }
+    fn_82897DF8(event, self, jumpCompleteName);
+    if (shared != 0) {
+        fn_822315A0(shared);
+    }
+    fn_82230300(jumpCompleteName, 1, 0);
+    fn_82230110(jumpTimesName, "AIJumpTimes");
+    jumpTimes = (Parameter_8233DEB8 *)(self + 0x584);
+    fn_82897DF8(jumpTimes, self, jumpTimesName);
+    fn_82230300(jumpTimesName, 1, 0);
+    fn_82230110(showReplayName, "ShouldShowReplay");
+    showReplay = (Parameter_8233DEB8 *)(self + 0x5dc);
+    showReplay->flag = 0;
+    fn_82897DF8(showReplay, self, showReplayName);
+    fn_82230300(showReplayName, 1, 0);
+    fn_82230110(goAroundTrackName, "ShouldGoAroundTrack");
+    goAroundTrack = (Parameter_8233DEB8 *)(self + 0x634);
+    goAroundTrack->flag = 0;
+    fn_82897DF8(goAroundTrack, self, goAroundTrackName);
+    fn_82230300(goAroundTrackName, 1, 0);
+}

@@ -1,91 +1,113 @@
-extern unsigned int *auStack_48;
-extern int fn_82E5A068();
-extern int fn_82E62670();
-extern int fn_82E628C8();
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int lbl_820F8F08;
-extern unsigned int lbl_820F8F18;
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Buf16_82F37278 {
+    unsigned int v[4];
+} Buf16_82F37278;
 
+typedef struct Unk_82F37278 Unk_82F37278;
 
-__int64 fn_82F37278(int *param_1)
+typedef struct UnkVt_82F37278 {
+    int (*QueryInterface)(Unk_82F37278 *self, void *iid, Unk_82F37278 **out);
+    int (*AddRef)(Unk_82F37278 *self);
+    int (*Release)(Unk_82F37278 *self);
+    int (*Read16)(Unk_82F37278 *self, Buf16_82F37278 *buf);
+    int (*Slot10)(Unk_82F37278 *self);
+    int (*GetPos)(Unk_82F37278 *self, int arg, __int64 *pos);
+} UnkVt_82F37278;
 
+struct Unk_82F37278 {
+    UnkVt_82F37278 *vt;
+};
+
+typedef struct Obj_82F37278 Obj_82F37278;
+
+typedef struct ObjVt_82F37278 {
+    int (*Slot00)(Obj_82F37278 *self);
+    int (*Slot04)(Obj_82F37278 *self);
+    int (*Slot08)(Obj_82F37278 *self);
+    int (*Slot0C)(Obj_82F37278 *self);
+    int (*Slot10)(Obj_82F37278 *self);
+    int (*Attach)(Obj_82F37278 *self, Unk_82F37278 *s, int flags);
+    int (*Slot18)(Obj_82F37278 *self);
+    int (*Detach)(Obj_82F37278 *self, Unk_82F37278 *s);
+} ObjVt_82F37278;
+
+struct Obj_82F37278 {
+    ObjVt_82F37278 *vt;
+    int pad04[28];
+    Unk_82F37278 *stream;
+    int pad78[2];
+    __int64 pos;
+};
+
+extern int fn_82E5A068(Unk_82F37278 *s, Unk_82F37278 **out);
+extern int fn_82E62670(Unk_82F37278 *s, unsigned int *out);
+extern int fn_82E628C8(Unk_82F37278 *s, unsigned int v);
+extern Buf16_82F37278 lbl_8202E618;
+extern unsigned char lbl_820F8F08[];
+extern char lbl_82154C48[];
+
+int fn_82F37278(Obj_82F37278 *o)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  __int64 lVar3;
-  int iVar4;
-  unsigned char *pbVar5;
-  unsigned char *pbVar6;
-  int *piStack_50;
-  int *piStack_4c;
-  unsigned int auStack_48 [2];
-  __int64 alStack_40 [2];
-  struct { unsigned int first; unsigned int second; } stack_pair_30;
+    int hr;
+    int d;
+    const unsigned char *a;
+    const unsigned char *b;
+    Unk_82F37278 *s50;
+    Unk_82F37278 *s54;
+    unsigned int flags;
+    __int64 pos;
+    Buf16_82F37278 buf;
 
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  
-  if (param_1[0x1d] == 0) {
-    return -0x3ff2c94e;
-  }
-  lVar3 = (**(int (***)())(*param_1 + 0x14))(param_1,param_1[0x1d],0);
-  if (-1 < lVar3) {
-    alStack_40[0] = 0;
-    lVar3 = (**(int (***)())(*(int *)param_1[0x1d] + 0x14))((int *)param_1[0x1d],0,alStack_40);
-    if (-1 < lVar3) {
-      *(__int64 *)(param_1 + 0x20) = *(__int64 *)(param_1 + 0x20) + alStack_40[0];
-      stack_pair_30.first = lbl_8202E618;
-      stack_pair_30.second = lbl_8202E61C;
-      uStack_28 = lbl_8202E620;
-      uStack_24 = lbl_8202E624;
-      (**(int (***)())(*(int *)param_1[0x1d] + 0xc))((int *)param_1[0x1d],&stack_pair_30.first);
-      pbVar6 = &lbl_820F8F08;
-      pbVar5 = (unsigned char *)&stack_pair_30.first;
-      do {
-        bVar1 = *pbVar6;
-        bVar2 = *pbVar5;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar6 = pbVar6 + 1;
-        pbVar5 = pbVar5 + 1;
-      } while (pbVar6 != &lbl_820F8F18);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        piStack_50 = (int *)0x0;
-        iVar4 = fn_82E5A068(param_1[0x1d],&piStack_50);
-        if (-1 < iVar4) {
-          if (piStack_50 == (int *)0x0) goto LAB_82f37444;
-          iVar4 = fn_82E62670(piStack_50,auStack_48);
-          if (-1 < iVar4) {
-            fn_82E628C8(piStack_50,auStack_48[0] | 0x80000000);
-          }
-          piStack_4c = (int *)0x0;
-          lVar3 = (**(int (***)())*piStack_50)(piStack_50,0xffffffff82154c48,&piStack_4c);
-          if ((-1 < lVar3) &&
-             (lVar3 = (**(int (***)())(*param_1 + 0x14))(param_1,piStack_4c,0), piStack_4c != (int *)0x0
-             )) {
-            (**(int (***)())(*piStack_4c + 8))(piStack_4c);
-          }
-        }
-        if (piStack_50 != (int *)0x0) {
-          (**(int (***)())(*piStack_50 + 8))();
-        }
-      }
-LAB_82f37444:
-      if (-1 < (int)lVar3) goto LAB_82f37464;
+    if (o->stream == 0) {
+        return (int)0xC00D36B2;
     }
-  }
-  (**(int (***)())(*param_1 + 0x1c))(param_1,param_1[0x1d]);
-LAB_82f37464:
-  if ((int *)param_1[0x1d] != (int *)0x0) {
-    (**(int (***)())(*(int *)param_1[0x1d] + 8))();
-    param_1[0x1d] = 0;
-  }
-  return lVar3;
+    hr = o->vt->Attach(o, o->stream, 0);
+    if (hr >= 0) {
+        pos = 0;
+        hr = o->stream->vt->GetPos(o->stream, 0, &pos);
+        if (hr >= 0) {
+            o->pos = o->pos + pos;
+            buf = lbl_8202E618;
+            o->stream->vt->Read16(o->stream, &buf);
+            a = lbl_820F8F08;
+            b = (const unsigned char *)&buf;
+            do {
+                d = *a - *b;
+                if (d != 0)
+                    break;
+                a++;
+                b++;
+            } while (a != lbl_820F8F08 + 16);
+            if (d == 0) {
+                s50 = 0;
+                if (fn_82E5A068(o->stream, &s50) >= 0) {
+                    if (s50 == 0)
+                        goto done;
+                    if (fn_82E62670(s50, &flags) >= 0) {
+                        fn_82E628C8(s50, flags | 0x80000000);
+                    }
+                    s54 = 0;
+                    hr = s50->vt->QueryInterface(s50, lbl_82154C48, &s54);
+                    if (hr >= 0) {
+                        hr = o->vt->Attach(o, s54, 0);
+                        if (s54 != 0) {
+                            s54->vt->Release(s54);
+                        }
+                    }
+                }
+                if (s50 != 0) {
+                    s50->vt->Release(s50);
+                }
+            }
+done:
+            if (hr >= 0)
+                goto skip;
+        }
+    }
+    o->vt->Detach(o, o->stream);
+skip:
+    if (o->stream != 0) {
+        o->stream->vt->Release(o->stream);
+        o->stream = 0;
+    }
+    return hr;
 }
-

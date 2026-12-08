@@ -1,25 +1,31 @@
-extern int fn_82FE3FB8();
-extern int fn_82FE57F8();
+typedef struct { int pad0[9]; int kind; } Elem_82FE09B8;
+typedef struct {
+  char pad0[0xcc];
+  unsigned char count;
+  char pad1[0xd8 - 0xcd];
+  Elem_82FE09B8 *elems;
+  char pad2[0x150 - 0xdc];
+  float f150;
+  float f154;
+  char pad3[0x170 - 0x158];
+  unsigned char flag;
+} Obj_82FE09B8;
+typedef struct { int a; int b; } Arg_82FE09B8;
 
+extern void fn_82FE57F8(float, float, Arg_82FE09B8 *, int, int, int, int);
+extern void fn_82FE3FB8(Elem_82FE09B8 *, int, int);
 
-void fn_82FE09B8(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5)
-
+void fn_82FE09B8(Obj_82FE09B8 *p, Arg_82FE09B8 *q, int a, int b, int c)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  fn_82FE57F8((double)*(float *)(param_1 + 0x150),(double)*(float *)(param_1 + 0x154),param_2,
-                  param_4,param_5,param_3,*(unsigned int *)(param_2 + 4));
-  if ((*(char *)(param_1 + 0x170) != '\0') && (*(char *)(param_1 + 0xcc) != '\0')) {
-    uVar2 = 0;
+  fn_82FE57F8(p->f150, p->f154, q, b, c, a, q->b);
+  if (p->flag != 0 && p->count != 0) {
+    unsigned char i = 0;
     do {
-      iVar1 = uVar2 * 0x28 + *(int *)(param_1 + 0xd8);
-      if (*(int *)(iVar1 + 0x24) == 3) {
-        fn_82FE3FB8(iVar1,param_3,param_4);
+      Elem_82FE09B8 *e = &p->elems[i];
+      if (e->kind == 3) {
+        fn_82FE3FB8(e, a, b);
       }
-      uVar2 = uVar2 + 1 & 0xff;
-    } while (uVar2 < *(unsigned char *)(param_1 + 0xcc));
+      i++;
+    } while (i < p->count);
   }
-  return;
 }
-

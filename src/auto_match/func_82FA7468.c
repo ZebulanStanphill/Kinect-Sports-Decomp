@@ -1,25 +1,8 @@
-extern unsigned int lbl_831BC680;
-
-
-void fn_82FA7468(int *param_1,__int64 *param_2)
-
-{
-  int *piVar1;
-  int iVar2;
-  
-  *param_2 = (unsigned __int64)lbl_831BC680 << 0x20;
-  if (*(int *)param_2 == 0) {
-    return;
-  }
-  do {
-    piVar1 = *(int **)param_2;
-    if (piVar1 + 1 == param_1) {
-      return;
-    }
-    *(int **)((int)param_2 + 4) = piVar1;
-    iVar2 = *piVar1;
-    *(int *)param_2 = iVar2;
-  } while (iVar2 != 0);
-  return;
+typedef struct Node_82FA7468 { struct Node_82FA7468 *next; int value; } Node_82FA7468;
+typedef struct Iter_82FA7468 { Node_82FA7468 *node,*prev; } Iter_82FA7468;
+extern Node_82FA7468 *lbl_831BC680;
+void fn_82FA7468(int *p, Iter_82FA7468 *out) {
+ Iter_82FA7468 it; it.node=lbl_831BC680;it.prev=0;*out=it;
+ if(out->node==0)return;
+ do { Node_82FA7468 *n=out->node; if(&n->value==p)return; out->prev=n;out->node=n->next; } while(out->node!=0);
 }
-

@@ -1,101 +1,81 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern unsigned int DAT_821064f8;
-extern unsigned int DAT_82106604;
-extern void fn_82923B38();
-extern int fn_82C562F0();
-extern void fn_82C563B0();
-extern void fn_82CAC088();
-extern unsigned int lbl_821065DC;
-extern int memset();
+typedef struct Context_82CAC118 {
+    char pad0[8];
+    char heap[1]; /* 0x8 */
+} Context_82CAC118;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Decoder_82CAC118 {
+    char pad0[0x6070];
+    Context_82CAC118 *context; /* 0x6070 */
+} Decoder_82CAC118;
 
-uint fn_82CAC118(int param_1,uint param_2,undefined4 param_3)
+typedef struct HuffmanTable_82CAC118 {
+    int owner;                   /* 0x0 */
+    int symbolCount;             /* 0x4 */
+    const unsigned char *lengths; /* 0x8 */
+    int maxSymbols;              /* 0xc */
+    int bits;                    /* 0x10 */
+    int size;                    /* 0x14 */
+    char pad18[0xc];
+    int f24;                     /* 0x24 */
+    int *masks;                  /* 0x28 */
+    void *decoder;               /* 0x2c */
+    int *codes;                  /* 0x30 */
+} HuffmanTable_82CAC118;
 
+extern const unsigned char lbl_821064D0[0x10c];
+extern const unsigned char lbl_821065DC[0x58];
+
+extern void *fn_82C562F0(void *heap, unsigned int size, const char *name);
+extern void fn_82C563B0(void *heap, void *block);
+extern void fn_82923B38(void *decoder);
+extern void fn_82CAC088(Decoder_82CAC118 *decoder, HuffmanTable_82CAC118 *table);
+
+HuffmanTable_82CAC118 *fn_82CAC118(Decoder_82CAC118 *decoder, int bits, int owner)
 {
-  byte *pbVar1;
-  uint uVar2;
-  undefined4 *puVar3;
-  void *pvVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined1 *puVar7;
-  int iVar8;
-  uint uVar9;
-  
-  uVar9 = (ulonglong)*(uint *)(param_1 + 0x6070) + 8;
-  uVar2 = fn_82C562F0(uVar9,0x34,0xffffffff82196582);
-  if ((uVar2 & 0xffffffff) != 0) {
-    memset(uVar2,0,0x34);
-    puVar3 = (undefined4 *)uVar2;
-    *puVar3 = param_3;
-    pvVar4 = (void *)fn_82C562F0(uVar9,0xc,0xffffffff82196582);
-    puVar3[0xb] = pvVar4;
-    if (pvVar4 == (void *)0x0) {
-      fn_82C563B0(uVar9,uVar2);
-      return 0;
+    void *heap;
+    HuffmanTable_82CAC118 *table;
+    int i;
+
+    heap = decoder->context->heap;
+    table = (HuffmanTable_82CAC118 *)fn_82C562F0(heap, sizeof(HuffmanTable_82CAC118), "");
+    if (table == 0) {
+        return 0;
     }
-    fn_82923B38(pvVar4);
-    puVar3[4] = param_2;
-    puVar3[5] = 1 << param_2;
-    if ((int)param_2 < 4) {
-      puVar3[3] = 0x4d;
-      puVar7 = &DAT_821064f8;
-      puVar3[1] = 0x4d;
+    memset(table, 0, sizeof(HuffmanTable_82CAC118));
+    table->owner = owner;
+    table->decoder = fn_82C562F0(heap, 0xc, "");
+    if (table->decoder == 0) {
+        fn_82C563B0(heap, table);
+        return 0;
     }
-    else if (param_2 == 4) {
-      puVar3[3] = 0xc;
-      puVar7 = &DAT_82106604;
-      puVar3[1] = 0xc;
+    fn_82923B38(table->decoder);
+    table->bits = bits;
+    table->size = 1 << bits;
+    if (bits < 4) {
+        table->maxSymbols = 0x4d;
+        table->symbolCount = 0x4d;
+        table->lengths = &lbl_821064D0[0x28];
+    } else if (bits == 4) {
+        table->maxSymbols = 12;
+        table->symbolCount = 12;
+        table->lengths = &lbl_821065DC[0x28];
+    } else {
+        table->maxSymbols = 0x22;
+        table->symbolCount = 0x22;
+        table->lengths = lbl_821065DC;
     }
-    else {
-      puVar3[3] = 0x22;
-      puVar7 = &lbl_821065DC;
-      puVar3[1] = 0x22;
+    table->codes = (int *)fn_82C562F0(heap, (table->symbolCount + 2) * sizeof(int), "");
+    table->masks = (int *)fn_82C562F0(heap, table->symbolCount * sizeof(int), "");
+    table->f24 = 0;
+    if (table->codes == 0 || table->masks == 0) {
+        fn_82CAC088(decoder, table);
+        return 0;
     }
-    puVar3[2] = puVar7;
-    uVar5 = fn_82C562F0(uVar9,((ulonglong)(uint)puVar3[1] + 2 & 0x3fffffff) << 2,0xffffffff82196582)
-    ;
-    puVar3[0xc] = uVar5;
-    iVar6 = fn_82C562F0(uVar9,puVar3[1] << 2,0xffffffff82196582);
-    puVar3[10] = iVar6;
-    puVar3[9] = 0;
-    if ((puVar3[0xc] != 0) && (iVar6 != 0)) {
-      memset(puVar3[0xc],0,((ulonglong)(uint)puVar3[1] + 2 & 0x3fffffff) << 2);
-      iVar6 = 0;
-      if ((int)puVar3[1] < 1) {
-        return uVar2;
-      }
-      iVar8 = 0;
-      do {
-        pbVar1 = (byte *)(puVar3[2] + iVar6);
-        iVar6 = iVar6 + 1;
-        *(int *)(puVar3[10] + iVar8) = (1 << (*pbVar1)) + -1;
-        iVar8 = iVar8 + 4;
-      } while (iVar6 < (int)puVar3[1]);
-      return uVar2;
+    memset(table->codes, 0, (table->symbolCount + 2) * sizeof(int));
+    for (i = 0; i < table->symbolCount; i++) {
+        *(table->masks + i) = (1 << *(table->lengths + i)) - 1;
     }
-    fn_82CAC088(param_1,puVar3);
-  }
-  return 0;
+    return table;
 }

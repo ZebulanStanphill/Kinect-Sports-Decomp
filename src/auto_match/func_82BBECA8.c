@@ -1,143 +1,77 @@
+/* Decodes one 4x4 DXT1 color block into sixteen RGBA float texels. */
 #include "xdk/vectorintrinsics.h"
 
-extern float lbl_820151C0;
-extern float lbl_8202EE4C;
-extern float lbl_8202EE50;
+typedef struct Float4_82BBECA8 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Float4_82BBECA8;
 
-void fn_82BBECA8(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6)
+typedef struct Block_82BBECA8 {
+    unsigned short color0;
+    unsigned short color1;
+    unsigned int indices;
+} Block_82BBECA8;
+
+extern const float lbl_8202EE4C; /* 1/31 */
+extern const float lbl_8202EE50; /* 1/63 */
+extern const float lbl_820151C0; /* 2/3 */
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v12, v13, v60, v61, v62, v63;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    r7 = (unsigned int)&lbl_8202EE50;
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (2))));
-    r9 = (unsigned int)&lbl_8202EE4C;
-    r10 = (unsigned int)(*(const unsigned short *)((r4)));
-    r5 = (r8 >> 11);
-    r6 = (r10 >> 11);
-    r11 = r3;
-    f12 = (double)(*(const float *)((&lbl_8202EE50)));
-    r7 = r5;
-    f0 = (double)(*(const float *)((&lbl_8202EE4C)));
-    *(unsigned __int64 *)((stack + (-144))) = (unsigned __int64)(r7);
-    f11 = (double)(*(const double *)((stack + (-144))));
-    *(unsigned __int64 *)((stack + (-144))) = (unsigned __int64)(r9);
-    r9 = (r10 & 0x1Fu);
-    *(unsigned __int64 *)((stack + (-112))) = (unsigned __int64)(r6);
-    f8 = (double)(*(const double *)((stack + (-112))));
-    *(unsigned __int64 *)((stack + (-112))) = (unsigned __int64)(r9);
-    f7 = (double)(*(const double *)((stack + (-112))));
-    r5 = r3;
-    f13 = (double)(*(const double *)((stack + (-144))));
-    r31 = (r8 & 0x1Fu);
-    *(unsigned __int64 *)((stack + (-136))) = (unsigned __int64)(r5);
-    f10 = (double)(*(const double *)((stack + (-136))));
-    *(unsigned __int64 *)((stack + (-128))) = (unsigned __int64)(r31);
-    f9 = (double)(*(const double *)((stack + (-128))));
-    r7 = r6;
-    f11 = ((double)(float)(f11));
-    r10 = 16;
-    r9 = ((unsigned int)stack) + (-96);
-    r8 = ((unsigned int)stack) + (-96);
-    r7 = ((unsigned int)stack) + (-80);
-    *(float *)((stack + (-84))) = (float)(f13);
-    r6 = ((unsigned int)stack) + (-80);
-    *(float *)((stack + (-68))) = (float)(f13);
-    r3 = r31;
-    f11 = (double)(float)(f11 * f0);
-    *(float *)((stack + (-80))) = (float)(f11);
-    f8 = ((double)(float)(f8));
-    f9 = ((double)(float)(f7));
-    f7 = ((double)(float)(f6));
-    f13 = ((double)(float)(f13));
-    f10 = ((double)(float)(f10));
-    f9 = (double)(float)(f9 * f0);
-    *(float *)((stack + (-88))) = (float)(f9);
-    f9 = (double)(float)(f7 * f12);
-    *(float *)((stack + (-92))) = (float)(f9);
-    f9 = (double)(float)(f8 * f0);
-    *(float *)((stack + (-96))) = (float)(f9);
-    f13 = (double)(float)(f13 * f12);
-    *(float *)((stack + (-76))) = (float)(f13);
-    f0 = (double)(float)(f10 * f0);
-    *(float *)((stack + (-72))) = (float)(f0);
-    v61 = __lvrx((const void *)(r10), (int)(r7));
-    r7 = ((unsigned int)stack) + (-64);
-    v63 = __lvrx((const void *)(r10), (int)(r9));
-    r9 = ((unsigned int)stack) + (-64);
-    v62 = __lvlx((const void *)(r8), (int)(0));
-    v0 = __vor(v62, v63);
-    v63 = __lvlx((const void *)(r6), (int)(0));
-    v63 = __vor(v63, v61);
-    v13 = __vsubfp(v63, v0);
-    if (((r10) > (r8))) goto L_82BBEE34;
-    r5 = ((unsigned int)stack) + (-112);
-    v62 = __lvlx((const void *)(r8), (int)(0));
-    r8 = ((unsigned int)stack) + (-48);
-    v12 = __vspltw(v62, 0x0);
-    v0 = __vmaddfp(v13, v12, v0);
-    __stvlx(v0, (void *)(r9), (int)(0));
-    __stvrx(v0, (void *)(r7), (int)(16));
-    *(float *)((stack + (-112))) = (float)(f0);
-    *(float *)((stack + (-108))) = (float)(f0);
-    *(float *)((stack + (-104))) = (float)(f0);
-    *(float *)((stack + (-100))) = (float)(f0);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (12))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (4))));
-    *(unsigned int *)(((char *)(r8) + (12))) = (unsigned int)(r9);
-    r7 = (unsigned int)(*(const unsigned int *)((r5)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (8))));
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r6);
-    *(unsigned int *)((r8)) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r5);
-    goto L_82BBEEA0;
-L_82BBEE34:
-    r3 = ((unsigned int)stack) + (-80);
-    r6 = ((unsigned int)stack) + (-96);
-    r5 = ((unsigned int)stack) + (-96);
-    r31 = (unsigned int)&lbl_820151C0;
-    r30 = ((unsigned int)stack) + (-48);
-    v62 = __lvlx((const void *)(r8), (int)(0));
-    r8 = ((unsigned int)stack) + (-80);
-    r31 = (unsigned int)&lbl_820151C0;
-    v12 = __vspltw(v62, 0x0);
-    r29 = ((unsigned int)stack) + (-48);
-    v0 = __vmaddfp(v13, v12, v0);
-    __stvlx(v0, (void *)(r9), (int)(0));
-    __stvrx(v0, (void *)(r7), (int)(r10));
-    v61 = __lvrx((const void *)(r10), (int)(r8));
-    v60 = __lvlx((const void *)(r3), (int)(0));
-    v63 = __lvrx((const void *)(r10), (int)(r6));
-    v62 = __lvlx((const void *)(r5), (int)(0));
-    v0 = __vor(v62, v63);
-    v61 = __vor(v60, v61);
-    v63 = __lvlx((const void *)(r31), (int)(0));
-    v12 = __vspltw(v63, 0x0);
-    v13 = __vsubfp(v61, v0);
-    v0 = __vmaddfp(v13, v12, v0);
-    __stvlx(v0, (void *)(r30), (int)(0));
-    __stvrx(v0, (void *)(r29), (int)(r10));
-L_82BBEEA0:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-L_82BBEEA8:
-    r7 = ((r9 << 4) & 0x00000030u);
-    r8 = ((unsigned int)stack) + (-96);
-    r10 = r10 + (-1);
-    r6 = r7 + r8;
-    r9 = (r9 >> 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (4))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r5);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r6);
-    r11 = r11 + (16);
-    if (((r10) != (0))) goto L_82BBEEA8;
-    r3 = 0;
-    return;
+static __forceinline __vector4 Load4(const Float4_82BBECA8 *p)
+{
+    return __vor(__lvlx(p, 0), __lvrx(p, 16));
+}
+
+static __forceinline void Store4(Float4_82BBECA8 *p, __vector4 v)
+{
+    __stvlx(v, p, 0);
+    __stvrx(v, p, 16);
+}
+
+static __forceinline void Lerp(Float4_82BBECA8 *out, const Float4_82BBECA8 *a,
+                               const Float4_82BBECA8 *b, float t)
+{
+    __vector4 va = Load4(a);
+    __vector4 vb = Load4(b);
+
+    Store4(out, __vmaddfp(__vsubfp(vb, va), Replicate(t), va));
+}
+
+static __forceinline void Unpack565(Float4_82BBECA8 *out, unsigned int c)
+{
+    out->x = (float)(int)(c >> 11) * lbl_8202EE4C;
+    out->y = (float)(int)((c >> 5) & 0x3f) * lbl_8202EE50;
+    out->z = (float)(int)(c & 0x1f) * lbl_8202EE4C;
+    out->w = 1.0f;
+}
+
+int fn_82BBECA8(Float4_82BBECA8 *out, const Block_82BBECA8 *block)
+{
+    Float4_82BBECA8 colors[4];
+    unsigned int bits;
+    int i;
+
+    Unpack565(&colors[0], block->color0);
+    Unpack565(&colors[1], block->color1);
+    if (block->color0 <= block->color1) {
+        Float4_82BBECA8 black = {0.0f, 0.0f, 0.0f, 0.0f};
+
+        Lerp(&colors[2], &colors[0], &colors[1], 0.5f);
+        colors[3] = black;
+    } else {
+        Lerp(&colors[2], &colors[0], &colors[1], 0.333333343f);
+        Lerp(&colors[3], &colors[0], &colors[1], lbl_820151C0);
+    }
+    bits = (block->indices << 16) | (block->indices >> 16);
+    for (i = 0; i < 16; i++) {
+        out[i] = colors[bits & 3];
+        bits >>= 2;
+    }
+    return 0;
 }

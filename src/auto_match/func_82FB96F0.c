@@ -1,59 +1,71 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Allocator_82FB96F0 Allocator_82FB96F0;
 
-extern int fn_82F655D8();
-extern int memset();
+typedef struct AllocatorVtbl_82FB96F0 {
+    void *slot0;
+    void *(*Alloc)(Allocator_82FB96F0 *self, unsigned int size);
+} AllocatorVtbl_82FB96F0;
 
-undefined8 fn_82FB96F0(int param_1,int *param_2,undefined8 param_3,int param_4,undefined4 *param_5)
+struct Allocator_82FB96F0 {
+    AllocatorVtbl_82FB96F0 *vt;
+};
 
+typedef struct Target_82FB96F0 {
+    unsigned char pad0[0x40];
+    float f40;
+    unsigned char b44;
+    unsigned char pad45[3];
+    unsigned char b48;
+    unsigned char b49;
+    unsigned char b4a;
+} Target_82FB96F0;
+
+typedef struct Desc_82FB96F0 {
+    unsigned int value;
+    unsigned int flags;
+} Desc_82FB96F0;
+
+typedef struct Obj_82FB96F0 {
+    int f0;
+    unsigned char block[0x3c];
+    Target_82FB96F0 *target;
+    unsigned int count;
+    unsigned int value;
+    void *items;
+    float f50;
+} Obj_82FB96F0;
+
+void *memset(void *dst, int c, unsigned int n);
+extern double fn_82F655D8(double a, double b);
+extern double lbl_82015618;
+
+int fn_82FB96F0(Obj_82FB96F0 *o, Allocator_82FB96F0 *alloc, int unused,
+                Target_82FB96F0 *target, Desc_82FB96F0 *desc)
 {
-  int iVar1;
-  uint uVar2;
-  double dVar3;
-  
-  iVar1 = 0;
-  for (uVar2 = (uint)param_5[1] >> 0xe; uVar2 != 0; uVar2 = uVar2 - 1 & uVar2) {
-    iVar1 = iVar1 + 1;
-  }
-  *(int *)(param_1 + 0x44) = iVar1;
-  *(undefined4 *)(param_1 + 0x48) = *param_5;
-  *(int *)(param_1 + 0x40) = param_4;
-  if (((param_5[1] & 0x20000) != 0) && (*(char *)(param_4 + 0x44) == '\0')) {
-    *(int *)(param_1 + 0x44) = iVar1 + -1;
-  }
-  uVar2 = *(uint *)(param_1 + 0x44);
-  if ((ulonglong)uVar2 != 0) {
-    iVar1 = (**(code **)(*param_2 + 4))
-                      (param_2,(uVar2 + (uVar2 & 0x7fffffff) * 2 & 0xfffffff)
-                               << 4);
-    *(int *)(param_1 + 0x4c) = iVar1;
-    if (iVar1 == 0) {
-      return 0x34;
+    unsigned int n;
+    unsigned int v;
+    void *p;
+
+    n = 0;
+    for (v = desc->flags >> 14; v != 0; v = (v - 1) & v) {
+        n++;
     }
-  }
-  memset(param_1 + 4,0,0x3c);
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x48) = 1;
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x49) = 1;
-  *(undefined1 *)(*(int *)(param_1 + 0x40) + 0x4a) = 1;
-  dVar3 = (double)fn_82F655D8(10.0,(double)(*(float *)(*(int *)(param_1 + 0x40) + 0x40) * 0.05));
-  *(float *)(param_1 + 0x50) = (float)dVar3;
-  return 1;
+    o->count = n;
+    o->value = desc->value;
+    o->target = target;
+    if ((desc->flags & 0x20000) != 0 && target->b44 == 0) {
+        o->count = n - 1;
+    }
+    if (o->count != 0) {
+        p = alloc->vt->Alloc(alloc, o->count * 48);
+        o->items = p;
+        if (p == 0) {
+            return 0x34;
+        }
+    }
+    memset(o->block, 0, 0x3c);
+    o->target->b48 = 1;
+    o->target->b49 = 1;
+    o->target->b4a = 1;
+    o->f50 = (float)fn_82F655D8(lbl_82015618, o->target->f40 * 0.05f);
+    return 1;
 }

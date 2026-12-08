@@ -1,77 +1,91 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Jitter_83029A58 Jitter_83029A58;
+typedef struct Conn_8302A198 Conn_8302A198;
 
-extern void fn_83029A58();
-extern int fn_8302A198();
+typedef struct Position_8302A230 {
+    float x;
+    float y;
+    float z;
+} Position_8302A230;
 
-void fn_8302A230(void *param_1)
+typedef struct Point_8302A230 {
+    Position_8302A230 position;
+    unsigned int duration; /* 0x0c */
+} Point_8302A230;
 
+typedef struct Sequence_8302A230 {
+    Point_8302A230 *points;
+    int count;
+} Sequence_8302A230;
+
+typedef struct Playback_8302A230 {
+    char pad0[4];
+    int active; /* 0x04 */
+    char pad8[8];
+    Sequence_8302A230 *sequence; /* 0x10 */
+    char pad14[4];
+    unsigned short index; /* 0x18 */
+    char pad1a[0x1a];
+    unsigned int previousTime; /* 0x34 */
+    unsigned int time;         /* 0x38 */
+    unsigned int duration;     /* 0x3c */
+    float speed;               /* 0x40 */
+    float phase;               /* 0x44 */
+    char pad48[4];
+    float position[3]; /* 0x4c */
+    float delta[3];    /* 0x58 */
+} Playback_8302A230;
+
+extern void fn_83029A58(Jitter_83029A58 *self, float *position);
+extern int fn_8302A198(Conn_8302A198 *self);
+
+void fn_8302A230(Playback_8302A230 *self)
 {
-  ushort uVar1;
-  float fVar2;
-  bool bVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  float fStack_28;
-  float fStack_24;
-  float fStack_20;
-  
-  uVar1 = *(ushort *)((int)param_1 + 0x18);
-  if ((int)(uint)uVar1 < (*(int **)((int)param_1 + 0x10))[1]) {
-    iVar4 = **(int **)((int)param_1 + 0x10);
-    iVar6 = (uint)uVar1 * 0x10 + iVar4;
-    *(ushort *)((int)param_1 + 0x18) = uVar1 + 1;
-    *(undefined4 *)((int)param_1 + 0x4c) = *(undefined4 *)((uint)uVar1 * 0x10 + iVar4);
-    *(undefined4 *)((int)param_1 + 0x50) = *(undefined4 *)(iVar6 + 4);
-    *(undefined4 *)((int)param_1 + 0x54) = *(undefined4 *)(iVar6 + 8);
-    fn_83029A58(param_1,(void *)((int)param_1 + 0x4c));
-    uVar5 = (*(int *)(iVar6 + 0xc) + 0x14U) / 0x15;
-    if (uVar5 == 0) {
-      uVar5 = 1;
+    unsigned char active;
+
+    if (self->index < self->sequence->count) {
+        Point_8302A230 *point = &self->sequence->points[self->index];
+        unsigned int duration;
+
+        self->index++;
+        self->position[0] = point->position.x;
+        self->position[1] = point->position.y;
+        self->position[2] = point->position.z;
+        fn_83029A58((Jitter_83029A58 *)self, self->position);
+        duration = (point->duration + 20) / 21;
+        if (duration == 0) {
+            duration = 1;
+        }
+        self->duration = duration;
     }
-    *(uint *)((int)param_1 + 0x3c) = uVar5;
-  }
-  bVar3 = true;
-  if ((*(int *)(*(int *)((int)param_1 + 0x10) + 4) <= (int)(uint)*(ushort *)((int)param_1 + 0x18))
-     && (iVar4 = fn_8302A198(param_1), iVar4 != 1)) {
-    bVar3 = false;
-    *(undefined4 *)((int)param_1 + 4) = 0;
-  }
-  if (bVar3) {
-    iVar4 = (uint)*(ushort *)((int)param_1 + 0x18) * 0x10;
-    iVar6 = iVar4 + **(int **)((int)param_1 + 0x10);
-    fStack_28 = *(float *)(iVar4 + **(int **)((int)param_1 + 0x10));
-    fStack_24 = *(float *)(iVar6 + 4);
-    fStack_20 = *(float *)(iVar6 + 8);
-    fn_83029A58(param_1,&fStack_28);
-    uVar5 = *(uint *)((int)param_1 + 0x38);
-    *(float *)((int)param_1 + 0x58) = fStack_28 - *(float *)((int)param_1 + 0x4c);
-    *(float *)((int)param_1 + 0x60) = fStack_20 - *(float *)((int)param_1 + 0x54);
-    *(uint *)((int)param_1 + 0x38) = *(uint *)((int)param_1 + 0x3c) + uVar5;
-    *(uint *)((int)param_1 + 0x34) = uVar5;
-    fVar2 = 1.0 / (float)*(uint *)((int)param_1 + 0x3c);
-    *(float *)((int)param_1 + 0x40) = fVar2;
-    *(float *)((int)param_1 + 0x5c) = fStack_24 - *(float *)((int)param_1 + 0x50);
-    *(float *)((int)param_1 + 0x44) = -((float)uVar5 * fVar2);
-  }
-  return;
+
+    active = 1;
+    if (self->index >= self->sequence->count && fn_8302A198((Conn_8302A198 *)self) != 1) {
+        active = 0;
+        self->active = 0;
+    }
+
+    if (active) {
+        Point_8302A230 *point = &self->sequence->points[self->index];
+        Position_8302A230 next;
+        unsigned int time;
+        unsigned int duration;
+        float speed;
+        float oldTime;
+        float span;
+
+        next = point->position;
+        fn_83029A58((Jitter_83029A58 *)self, &next.x);
+        duration = self->duration;
+        time = self->time;
+        span = (float)duration;
+        oldTime = (float)time;
+        self->delta[0] = next.x - self->position[0];
+        self->delta[2] = next.z - self->position[2];
+        self->time = duration + time;
+        self->previousTime = time;
+        speed = 1.0f / span;
+        self->speed = speed;
+        self->delta[1] = next.y - self->position[1];
+        self->phase = -(oldTime * speed);
+    }
 }

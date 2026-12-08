@@ -1,111 +1,110 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned char bRam83187d17;
-extern unsigned char bRam83187d30;
-extern int fn_82E2DA40();
-extern int fn_82F63CA0();
+typedef struct Block_82E2E298 Block_82E2E298;
 
+struct Block_82E2E298 {
+    void *vt;           /* 0x0 */
+    unsigned int first; /* 0x4 */
+    char pad8[0x4];
+    void *fallback;        /* 0xc */
+    unsigned char used[4]; /* 0x10 */
+    void *entries[20];     /* 0x14 */
+    Block_82E2E298 *next;  /* 0x64 */
+};
 
-__int64 fn_82E2E298(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern const unsigned char lbl_83187D14[8];
+extern const unsigned char lbl_83187D2C[12];
+extern const unsigned char lbl_83187D38[12];
+extern void *memmove(void *d, const void *s, unsigned int n);
+extern int fn_82E2DA40(Block_82E2E298 *head, unsigned int index, void *value);
 
+int fn_82E2E298(Block_82E2E298 *head, unsigned int index, void *value)
 {
-  bool bVar1;
-  bool bVar2;
-  unsigned char bVar3;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned char bVar8;
-  bool bVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned int uVar13;
-  __int64 lVar14;
-  __int64 lVar15;
-  __int64 lVar16;
-  unsigned __int64 uVar17;
-  unsigned __int64 uVar18;
-  
-  uVar18 = param_1;
-  if ((param_1 & 0xffffffff) == 0) {
-    lVar15 = -0x7fff0001;
-  }
-  else {
-    do {
-      if ((param_2 & 0xffffffff) < (unsigned __int64)(*(int *)((int)uVar18 + 4) + 0x14)) break;
-      uVar18 = (unsigned __int64)*(unsigned int *)((int)uVar18 + 100);
-    } while (uVar18 != 0);
-    uVar13 = *(unsigned int *)((int)param_1 + 0xc);
-    lVar15 = 0;
-    bVar9 = false;
-    lVar14 = 0;
-    if ((uVar18 & 0xffffffff) != 0) {
-      do {
-        iVar5 = (int)uVar18;
-        uVar11 = (unsigned __int64)*(unsigned int *)(iVar5 + 4);
-        uVar17 = 0;
-        bVar2 = uVar11 <= (param_2 & 0xffffffff);
-        if (bVar2) {
-          uVar17 = param_2 - uVar11;
-        }
-        lVar16 = 0;
-        uVar4 = *(unsigned int *)((int)param_1 + 0xc);
-        bVar1 = (*(unsigned char *)(iVar5 + 0x12) & bRam83187d17) != 0;
-        if (bVar1) {
-          uVar4 = *(unsigned int *)(iVar5 + 0x60);
-          lVar16 = uVar11 + 0x14;
-        }
-        fn_82F63CA0((uVar17 + 6 & 0x3fffffff) * 4 + uVar18,(uVar17 + 5 & 0x3fffffff) * 4 + uVar18,
-                     (0x13 - uVar17 & 0x3fffffff) << 2);
-        iVar12 = 2;
-        uVar10 = (unsigned int)((uVar17 & 0xffffffff) >> 3);
-        iVar6 = uVar10 + iVar5;
-        bVar3 = *(unsigned char *)(iVar6 + 0x10);
-        if (uVar10 < 3) {
-          iVar7 = iVar5 + 0x10;
-          do {
-            *(unsigned char *)(iVar7 + iVar12) = *(unsigned char *)(iVar7 + iVar12) >> 1;
-            if (iVar12 == 2) {
-              *(unsigned char *)(iVar5 + 0x12) = bRam83187d30 & *(unsigned char *)(iVar5 + 0x12);
-            }
-            if (((int)uVar10 < iVar12) && ((*(unsigned char *)(iVar12 + iVar5 + 0xf) & 1) != 0)) {
-              *(unsigned char *)(iVar7 + iVar12) = *(unsigned char *)(iVar7 + iVar12) | 0x80;
-            }
-            iVar12 = iVar12 + -1;
-          } while ((int)uVar10 <= iVar12);
-        }
-        if ((bVar2) && ((uVar17 & 7) != 0)) {
-          iVar12 = (int)(uVar17 & 7);
-          bVar8 = *(unsigned char *)(-0x7ce782c0 - iVar12) & *(unsigned char *)(iVar6 + 0x10);
-          *(unsigned char *)(iVar6 + 0x10) = bVar8;
-          *(unsigned char *)(iVar6 + 0x10) = *(unsigned char *)(iVar12 + -0x7ce782d4) & bVar3 | bVar8;
-        }
-        if (bVar9) {
-          lVar15 = fn_82E2DA40(param_1,lVar14,uVar13);
-          if (lVar15 < 0) {
-            return lVar15;
-          }
-          bVar9 = false;
-        }
-        if (bVar1) {
-          bVar9 = true;
-          lVar14 = lVar16;
-          uVar13 = uVar4;
-        }
-        uVar18 = (unsigned __int64)*(unsigned int *)(iVar5 + 100);
-      } while (uVar18 != 0);
-      if ((int)lVar15 < 0) {
-        return lVar15;
-      }
-    }
-    lVar15 = fn_82E2DA40(param_1,param_2,param_3);
-    if ((-1 < lVar15) && (bVar9)) {
-      lVar15 = fn_82E2DA40(param_1,lVar14,uVar13);
-    }
-  }
-  return lVar15;
-}
+    Block_82E2E298 *block;
+    int hr;
+    int pending;
+    unsigned int pendingIndex;
+    void *pendingValue;
 
+    block = head;
+    if (block != 0) {
+        do {
+            if (index < block->first + 20) {
+                break;
+            }
+            block = block->next;
+        } while (block != 0);
+        pendingValue = head->fallback;
+        hr = 0;
+        pending = 0;
+        pendingIndex = 0;
+        if (block != 0) {
+            do {
+                int inside = 0;
+                unsigned int offset = 0;
+                unsigned int carryIndex;
+                int carry;
+                void *carryValue;
+                int byteIndex;
+                unsigned char saved;
+                int j;
+
+                if (index >= block->first) {
+                    inside = 1;
+                    offset = index - block->first;
+                }
+                carry = 0;
+                carryIndex = 0;
+                carryValue = head->fallback;
+                if ((lbl_83187D14[3] & block->used[2]) != 0) {
+                    carryValue = block->entries[19];
+                    carry = 1;
+                    carryIndex = block->first + 20;
+                }
+                memmove(&block->entries[offset + 1], &block->entries[offset], (19 - offset) * 4);
+                byteIndex = offset >> 3;
+                saved = block->used[byteIndex];
+                if (byteIndex <= 2) {
+                    for (j = 2; j >= byteIndex; j--) {
+                        block->used[j] = block->used[j] >> 1;
+                        if (j == 2) {
+                            block->used[2] = lbl_83187D2C[4] & block->used[2];
+                        }
+                        if (j > byteIndex && (block->used[j - 1] & 1) != 0) {
+                            block->used[j] = block->used[j] | 0x80;
+                        }
+                    }
+                }
+                if (inside && (offset & 7) != 0) {
+                    int m = offset & 7;
+                    unsigned char t = lbl_83187D38[8 - m] & block->used[byteIndex];
+                    block->used[byteIndex] = t;
+                    block->used[byteIndex] = (lbl_83187D2C[m] & saved) | t;
+                }
+                if (pending) {
+                    hr = fn_82E2DA40(head, pendingIndex, pendingValue);
+                    if (hr < 0) {
+                        return hr;
+                    }
+                    pending = 0;
+                }
+                if (carry) {
+                    pending = 1;
+                    pendingIndex = carryIndex;
+                    pendingValue = carryValue;
+                }
+                block = block->next;
+            } while (block != 0);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+        hr = fn_82E2DA40(head, index, value);
+        if (hr < 0) {
+            return hr;
+        }
+        if (pending) {
+            hr = fn_82E2DA40(head, pendingIndex, pendingValue);
+        }
+        return hr;
+    }
+    return 0x8000ffff;
+}

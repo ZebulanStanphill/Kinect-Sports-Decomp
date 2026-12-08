@@ -1,46 +1,67 @@
-extern int fn_82284B08();
-extern int fn_8228FB60();
-extern int fn_8228FC38();
-extern int fn_82290070();
-extern int fn_82536288();
-extern int memmove();
+typedef struct Item_8228FA78 Item_8228FA78;
 
+typedef struct ItemVtbl_8228FA78 {
+    void *slot0;
+    unsigned char (*IsDone)(Item_8228FA78 *self);
+} ItemVtbl_8228FA78;
 
-void fn_8228FA78(unsigned __int64 param_1,int param_2)
+struct Item_8228FA78 {
+    ItemVtbl_8228FA78 *vt;
+};
 
+typedef struct Vec_8228FA78 {
+    Item_8228FA78 **first;
+    Item_8228FA78 **last;
+} Vec_8228FA78;
+
+typedef struct Obj_8228FA78 {
+    char pad00[0xc];
+    int m0c;
+    char pad10[0x38 - 0x10];
+    Vec_8228FA78 vec;
+    char pad40[0x50 - 0x40];
+    void *m50;
+    int m54;
+} Obj_8228FA78;
+
+extern void fn_82284B08(void *p, float f);
+extern void fn_8228FB60(Obj_8228FA78 *self);
+extern void fn_8228FC38(Obj_8228FA78 *self, float f);
+extern void fn_82290070(Obj_8228FA78 *self);
+extern void fn_82536288(Item_8228FA78 **p);
+extern void *memmove(void *dst, const void *src, unsigned int n);
+
+static __forceinline void Erase_8228FA78(Vec_8228FA78 *v, Item_8228FA78 **it)
 {
-  char cVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int *apiStack_40 [4];
-  
-  if (*(int *)(param_2 + 0x54) == 0) {
-    fn_82290070();
-  }
-  if (*(int *)(param_2 + 0xc) == 0) {
-    puVar3 = *(unsigned int **)(param_2 + 0x38);
-    if (puVar3 != *(unsigned int **)(param_2 + 0x3c)) {
-      puVar2 = puVar3 + 1;
-      do {
-        apiStack_40[0] = (int *)*puVar3;
-        cVar1 = (**(int (***)())(*apiStack_40[0] + 4))();
-        if (cVar1 == '\0') {
-          puVar3 = puVar3 + 1;
-          puVar2 = puVar2 + 1;
-        }
-        else {
-          fn_82536288(apiStack_40);
-          memmove(puVar3,puVar2,(*(int *)(param_2 + 0x3c) - (int)puVar2 >> 2) << 2);
-          *(int *)(param_2 + 0x3c) = *(int *)(param_2 + 0x3c) + -4;
-        }
-      } while (puVar3 != *(unsigned int **)(param_2 + 0x3c));
-    }
-    fn_8228FB60(param_2);
-    fn_8228FC38(param_1,param_2);
-  }
-  if (*(int *)(param_2 + 0x50) != 0) {
-    fn_82284B08(param_1);
-  }
-  return;
+    memmove(it, it + 1, (v->last - (it + 1)) * sizeof(Item_8228FA78 *));
+    v->last--;
 }
 
+void fn_8228FA78(Obj_8228FA78 *self, float f)
+{
+    Item_8228FA78 **it;
+    Vec_8228FA78 *v;
+    Item_8228FA78 *p;
+
+    if (self->m54 == 0) {
+        fn_82290070(self);
+    }
+    if (self->m0c == 0) {
+        it = self->vec.first;
+        v = &self->vec;
+        while (it != self->vec.last) {
+            p = *it;
+            if (p->vt->IsDone(p)) {
+                fn_82536288(&p);
+                Erase_8228FA78(v, it);
+            } else {
+                it++;
+            }
+        }
+        fn_8228FB60(self);
+        fn_8228FC38(self, f);
+    }
+    if (self->m50 != 0) {
+        fn_82284B08(self->m50, f);
+    }
+}

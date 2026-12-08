@@ -1,274 +1,276 @@
-#include "xdk/vectorintrinsics.h"
+/* Updates every player object of the active groups: binds the first group's leader to its
+   controller, hands the objects the shared listener data, and fades each object's volume
+   towards the level its team's state asks for. */
+typedef struct Self_8235D648 Self_8235D648;
+typedef struct Object_8235D648 Object_8235D648;
 
-extern int __restfpr_28();
-extern unsigned int fn_822ABA88();
-extern void fn_822B70F0();
-extern void fn_822B7178();
-extern int fn_82417F58();
-extern int fn_82F622E0();
-extern float lbl_82193AD8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_831D1710[];
-extern float ltcg_pool_0_0f;
+typedef struct Model_8235D648 Model_8235D648;
 
-void fn_8235D648(unsigned int r3, double f1)
+typedef struct ModelVtbl_8235D648 {
+    void *unused[32];
+    float (*GetVolume)(Model_8235D648 *self, int channel); /* 0x80 */
+} ModelVtbl_8235D648;
+
+struct Model_8235D648 {
+    ModelVtbl_8235D648 *vtbl; /* 0x00 */
+    char pad04[0x8c];
+    int controlled; /* 0x90 */
+};
+
+typedef struct Owner_8235D648 {
+    char pad000[0x1d0];
+    int muted; /* 0x1d0 */
+    char pad1d4[0x8c0 - 0x1d4];
+    Model_8235D648 *model; /* 0x8c0 */
+} Owner_8235D648;
+
+typedef struct Controller_8235D648 {
+    char pad0000[0x3a00];
+    void *listener; /* 0x3a00 */
+    void *tuning;   /* 0x3a04 */
+    void *mixer;    /* 0x3a08 */
+} Controller_8235D648;
+
+typedef struct Round_8235D648 {
+    char pad00[0x2c];
+    int state; /* 0x2c */
+    char pad30[0xc];
+    int finished; /* 0x3c */
+} Round_8235D648;
+
+typedef struct Team_8235D648 {
+    Self_8235D648 *game; /* 0x000 */
+    char pad004[0x2c];
+    Round_8235D648 *round; /* 0x030 */
+    char pad034[0x27c];
+    int phase; /* 0x2b0 */
+} Team_8235D648;
+
+typedef struct ObjectVtbl_8235D648 {
+    void *unused[9];
+    void (*Refresh)(Object_8235D648 *self); /* 0x24 */
+} ObjectVtbl_8235D648;
+
+struct Object_8235D648 {
+    ObjectVtbl_8235D648 *vtbl; /* 0x000 */
+    char pad004[0x10];
+    Owner_8235D648 *owner; /* 0x014 */
+    char pad018[0xc];
+    Controller_8235D648 *controller; /* 0x024 */
+    char pad028[0x104];
+    int useModelVolume; /* 0x12c */
+    float volume;       /* 0x130 */
+    char pad134[0x6c];
+    int cheering; /* 0x1a0 */
+    char pad1a4[0x3c];
+    int waving; /* 0x1e0 */
+    char pad1e4[0x54];
+    Team_8235D648 *team; /* 0x238 */
+    void *listener;      /* 0x23c */
+    void *tuning;        /* 0x240 */
+    char pad244[0x1a0];
+    float excitement; /* 0x3e4 */
+};
+
+typedef struct ObjectList_8235D648 {
+    char pad00[0x8];
+    unsigned int count; /* 0x08 */
+} ObjectList_8235D648;
+
+typedef struct Group_8235D648 {
+    ObjectList_8235D648 **lists; /* 0x00 */
+    char pad04[0xc];
+    int current; /* 0x10 */
+} Group_8235D648;
+
+typedef struct GroupVector_8235D648 {
+    Group_8235D648 **begin; /* 0x00 */
+    Group_8235D648 **end;   /* 0x04 */
+} GroupVector_8235D648;
+
+typedef struct ControllerVector_8235D648 {
+    Controller_8235D648 **begin; /* 0x00 */
+    Controller_8235D648 **end;   /* 0x04 */
+} ControllerVector_8235D648;
+
+struct Self_8235D648 {
+    char pad000[0x8];
+    GroupVector_8235D648 *groups; /* 0x008 */
+    char pad00c[0x14];
+    ControllerVector_8235D648 **controllersBegin; /* 0x020 */
+    ControllerVector_8235D648 **controllersEnd;   /* 0x024 */
+    char pad028[0x178];
+    char listener[0x480]; /* 0x1a0 */
+    float volume;         /* 0x620 */
+    char pad624[0x5dc];
+    char mixer[0x34]; /* 0xc00 */
+    int bindLeader;   /* 0xc34 */
+    char padc38[0x10];
+    int silenceLate; /* 0xc48 */
+    int online;      /* 0xc4c */
+    char padc50[0x68];
+    int fading; /* 0xcb8 */
+};
+
+typedef struct Tuning_8235D648 {
+    char pad00[0x90];
+    float fadeRate; /* 0x90 */
+} Tuning_8235D648;
+
+extern Tuning_8235D648 lbl_831D1710;
+
+extern Object_8235D648 *fn_822ABA88(ObjectList_8235D648 *list, unsigned int index);
+extern void fn_822B70F0(Object_8235D648 *self, float volume, int index);
+extern void fn_822B7178(Object_8235D648 *self, float volume);
+extern Object_8235D648 *fn_82417F58(Team_8235D648 *team);
+extern __declspec(noreturn) void fn_82F622E0(const char *message);
+
+static __forceinline ObjectList_8235D648 *CurrentList(const Group_8235D648 *group)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    return group->lists[group->current];
+}
 
-    r12 = ((unsigned int)stack) + (-104);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r20 = 0;
-    r29 = r3;
-    r22 = r20;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 - r9;
-    r10 = (r10 & 0xFFFFFFFCu);
-    if (((int)(r10) <= (int)(0))) goto L_8235DA64;
-    r10 = (unsigned int)&lbl_82193AD8;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r24 = (unsigned int)&lbl_82193AD8;
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r26 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_831D1710;
-    r25 = r20;
-    f28 = (double)(*(const float *)(((char *)(r24) + (40))));
-    r21 = 3;
-    f29 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r23 = (unsigned int)&lbl_831D1710;
-    f13 = (double)(*(const float *)(((char *)(r26) + (4))));
-L_8235D6B0:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r28 = r20;
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r25) + (int)(r11))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r11) <= (0))) goto L_8235DA40;
-L_8235D6D8:
-    r4 = r28;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (3124))));
-    r31 = r3;
-    if (((r11) == (0))) goto L_8235D788;
-    if (((r28) != (0))) goto L_8235D788;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    r10 = r10 - r11;
-    r10 = (unsigned int)((int)r10 >> 2);
-    if (((r10) <= (r22))) goto L_8235D788;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r25) + (int)(r11))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 - r9;
-    r10 = (unsigned int)((int)r10 >> 2);
-    if (((r10) == (0))) goto L_8235D788;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (r9 & 0xFFFFFFFFu);
-    r11 = r11 - r10;
-    r11 = (unsigned int)((int)r11 >> 2);
-    if (((r11) == (0))) goto L_8235DA74;
-    r4 = (unsigned int)(*(const unsigned int *)((r10)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    if (((r11) == (r4))) goto L_8235D788;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r4) == (0))) goto L_8235D76C;
-    r10 = 1;
-    *(unsigned int *)(((char *)(r11) + (144))) = (unsigned int)(r10);
-    goto L_8235D770;
-L_8235D76C:
-    *(unsigned int *)(((char *)(r11) + (144))) = (unsigned int)(r20);
-L_8235D770:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f13 = (double)(*(const float *)(((char *)(r26) + (4))));
-L_8235D788:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r10 = r29 + (416);
-    *(unsigned int *)(((char *)(r31) + (572))) = (unsigned int)(r10);
-    if (((r11) == (0))) goto L_8235D7A8;
-    r9 = r29 + (3072);
-    *(unsigned int *)(((char *)(r11) + (14848))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r11) + (14856))) = (unsigned int)(r9);
-L_8235D7A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    *(unsigned int *)(((char *)(r31) + (576))) = (unsigned int)(r23);
-    if (((r11) == (0))) goto L_8235D7BC;
-    *(unsigned int *)(((char *)(r11) + (14852))) = (unsigned int)(r23);
-L_8235D7BC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    if (((r11) == (0))) goto L_8235DA10;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (568))));
-    if (((r7) == (0))) goto L_8235DA20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (3148))));
-    r11 = (unsigned int)(0 - (int)r11);
-    r6 = (r11 & r21);
-    if (((int)(r6) < (int)(3))) goto L_8235D9C8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (3256))));
-    if (((r11) == (0))) goto L_8235D9C8;
-    r3 = r7;
-    r3 = (unsigned int)fn_82417F58(r3, r4);
-    if (((r3) == (0))) goto L_8235D8A8;
-    r3 = r7;
-    r3 = (unsigned int)fn_82417F58(r3, r4);
-    if (((r3) != (r31))) goto L_8235D8A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r30 = 1;
-    if (((r11) != (0))) goto L_8235D834;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (480))));
-    if (((r11) == (0))) goto L_8235D860;
-L_8235D834:
-    r11 = (unsigned int)(*(const unsigned int *)((r7)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3148))));
-    r11 = (unsigned int)(0 - (int)r11);
-    r11 = (r11 & r21);
-    if (((int)(r11) < (int)(4))) goto L_8235D88C;
-    f0 = (double)(*(const float *)(((char *)(r31) + (996))));
-    f0 = (double)(float)(f0 + f28);
-    if (((f0) > (f13))) goto L_8235D88C;
-L_8235D860:
-    if (((int)(r6) >= (int)(4))) goto L_8235D8B0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (48))));
-    if (((r11) == (0))) goto L_8235D8B0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    if (((r10) == (2))) goto L_8235D8B0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    if (((r11) != (0))) goto L_8235D8B0;
-L_8235D88C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (688))));
-    if (((int)(r11) < (int)(3))) goto L_8235D8A0;
-    if (((int)(r11) < (int)(7))) goto L_8235D8B0;
-L_8235D8A0:
-    f30 = f29;
-    goto L_8235D8B4;
-L_8235D8A8:
-    r30 = r20;
-    goto L_8235D88C;
-L_8235D8B0:
-    f30 = f13;
-L_8235D8B4:
-    if (((int)(r6) < (int)(4))) goto L_8235D8D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (48))));
-    if (((r11) == (0))) goto L_8235D8D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    if (((r11) == (2))) goto L_8235D8D8;
-    f30 = (double)(*(const float *)(((char *)(r24) + (-6928))));
-L_8235D8D8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (300))));
-    if (((r11) == (0))) goto L_8235D91C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r3) == (0))) goto L_8235D914;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (128))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f13 = (double)(*(const float *)(((char *)(r26) + (4))));
-    f31 = f1;
-    goto L_8235D920;
-L_8235D914:
-    f31 = f13;
-    goto L_8235D920;
-L_8235D91C:
-    f31 = (double)(*(const float *)(((char *)(r31) + (304))));
-L_8235D920:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (300))));
-    if (((r11) == (0))) goto L_8235D958;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r3) == (0))) goto L_8235D95C;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (128))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f13 = f1;
-    goto L_8235D95C;
-L_8235D958:
-    f13 = (double)(*(const float *)(((char *)(r31) + (304))));
-L_8235D95C:
-    f13 = (double)(float)(f30 - f13);
-    f0 = (double)(*(const float *)(((char *)(r23) + (144))));
-    f31 = (double)(float)(f13 * f0 + f31);
-    if (((r30) != (0))) goto L_8235D974;
-    f31 = f30;
-L_8235D974:
-    if (((f30) <= (f31))) goto L_8235D980;
-    f31 = f30;
-L_8235D980:
-    f0 = (double)(*(const float *)(((char *)(r24) + (-8964))));
-    if (((f31) >= (f0))) goto L_8235D990;
-    f31 = f29;
-L_8235D990:
-    r3 = r31;
-    f1 = f31;
-    fn_822B7178(r3, f1);
-    f0 = (double)(*(const float *)(((char *)(r24) + (-8964))));
-    r11 = 1;
-    if (((f31) < (f0))) goto L_8235D9B0;
-    r11 = r20;
-L_8235D9B0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r9 = r11 + (-1);
-    f13 = (double)(*(const float *)(((char *)(r26) + (4))));
-    *(unsigned int *)(((char *)(r10) + (464))) = (unsigned int)(r11);
-    goto L_8235D9D8;
-L_8235D9C8:
-    r5 = 0;
-    f1 = (double)(*(const float *)(((char *)(r29) + (1568))));
-    r3 = r31;
-    fn_822B70F0(r3, f1, r4);
-L_8235D9D8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (3144))));
-    if (((r11) == (0))) goto L_8235DA20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (568))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (688))));
-    if (((int)(r11) < (int)(3))) goto L_8235DA20;
-    r5 = 0;
-    f1 = f13;
-    r3 = r31;
-    fn_822B70F0(r3, f1, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    *(unsigned int *)(((char *)(r11) + (464))) = (unsigned int)(r20);
-    goto L_8235DA20;
-L_8235DA10:
-    r5 = 0;
-    f1 = f13;
-    r3 = r31;
-    fn_822B70F0(r3, f1, r4);
-L_8235DA20:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (16))));
-    r28 = r28 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r28) < (r11))) goto L_8235D6D8;
-L_8235DA40:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r22 = r22 + (1);
-    r25 = r25 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 - r9;
-    r10 = (unsigned int)((int)r10 >> 2);
-    if (((int)(r22) < (int)(r10))) goto L_8235D6B0;
-L_8235DA64:
-    r12 = ((unsigned int)stack) + (-104);
-    r3 = (unsigned int)__restfpr_28(r3, r4, r5);
-    return;
-L_8235DA74:
-    r3 = (unsigned int)fn_82F622E0(r3, r4, r5);
+static __forceinline Controller_8235D648 **At(const ControllerVector_8235D648 *vector, unsigned int index)
+{
+    if ((unsigned int)(vector->end - vector->begin) <= index) {
+        fn_82F622E0("invalid vector<T> subscript");
+    }
+    return &vector->begin[index];
+}
+
+static __forceinline void SetController(Object_8235D648 *object, Controller_8235D648 *controller)
+{
+    if (object->controller != controller) {
+        object->controller = controller;
+        if (controller != 0) {
+            object->owner->model->controlled = 1;
+        } else {
+            object->owner->model->controlled = 0;
+        }
+        object->vtbl->Refresh(object);
+    }
+}
+
+static __forceinline void SetListener(Object_8235D648 *object, void *listener, void *mixer)
+{
+    object->listener = listener;
+    if (object->controller != 0) {
+        object->controller->listener = listener;
+        object->controller->mixer = mixer;
+    }
+}
+
+static __forceinline void SetTuning(Object_8235D648 *object, void *tuning)
+{
+    object->tuning = tuning;
+    if (object->controller != 0) {
+        object->controller->tuning = tuning;
+    }
+}
+
+static __forceinline int Level(const Self_8235D648 *game)
+{
+    return game->online != 0 ? 3 : 0;
+}
+
+static __forceinline float GetVolume(const Object_8235D648 *object)
+{
+    if (object->useModelVolume != 0) {
+        Model_8235D648 *model = object->owner->model;
+
+        if (model != 0) {
+            return model->vtbl->GetVolume(model, 0);
+        }
+        return 1.0f;
+    }
+    return object->volume;
+}
+
+static __forceinline void SetMuted(Owner_8235D648 *owner, unsigned char muted)
+{
+    owner->muted = muted != 0;
+}
+
+void fn_8235D648(Self_8235D648 *self)
+{
+    GroupVector_8235D648 *groups;
+    int i;
+    unsigned int j;
+
+    groups = self->groups;
+    for (i = 0; i < groups->end - groups->begin; i++) {
+        Group_8235D648 *group = groups->begin[i];
+
+        for (j = 0; j < CurrentList(group)->count; j++) {
+            Object_8235D648 *object = fn_822ABA88(CurrentList(group), j);
+
+            if (self->bindLeader != 0 && j == 0 &&
+                (unsigned int)(self->controllersEnd - self->controllersBegin) > (unsigned int)i) {
+                ControllerVector_8235D648 *controllers = self->controllersBegin[i];
+
+                if (controllers->end - controllers->begin != 0) {
+                    SetController(object, *At(controllers, 0));
+                }
+            }
+            SetListener(object, self->listener, self->mixer);
+            SetTuning(object, &lbl_831D1710);
+            if ((int)object->controller != 0) {
+                Team_8235D648 *team = object->team;
+
+                if ((int)team != 0) {
+                    int level = Level(self);
+
+                    if (level >= 3 && self->fading != 0) {
+                        int leader;
+                        float target;
+                        float volume;
+
+                        if (fn_82417F58(team) != 0 && fn_82417F58(team) == object) {
+                            leader = 1;
+                            if (((object->cheering != 0 || object->waving != 0) &&
+                                 (Level(team->game) < 4 || object->excitement + 0.75f > 1.0f)) ||
+                                (level < 4 && (int)team->round != 0 && team->round->state != 2 &&
+                                 team->round->finished == 0)) {
+                                goto phase;
+                            }
+                            target = 1.0f;
+                        } else {
+                            leader = 0;
+                        phase:
+                            if (team->phase >= 3 && team->phase < 7) {
+                                target = 1.0f;
+                            } else {
+                                target = 0.0f;
+                            }
+                        }
+                        if (level >= 4 && (int)team->round != 0 && team->round->state != 2) {
+                            target = 0.30000001192092896f;
+                        }
+                        volume = GetVolume(object);
+                        volume += (target - GetVolume(object)) * lbl_831D1710.fadeRate;
+                        if (!leader) {
+                            volume = target;
+                        }
+                        if (target > volume) {
+                            volume = target;
+                        }
+                        if (volume < 0.10000000149011612f) {
+                            volume = 0.0f;
+                        }
+                        fn_822B7178(object, volume);
+                        SetMuted(object->owner, volume < 0.10000000149011612f);
+                    } else {
+                        fn_822B70F0(object, self->volume, 0);
+                    }
+                    if (self->silenceLate != 0 && object->team->phase >= 3) {
+                        fn_822B70F0(object, 1.0f, 0);
+                        object->owner->muted = 0;
+                    }
+                }
+            } else {
+                fn_822B70F0(object, 1.0f, 0);
+            }
+        }
+        groups = self->groups;
+    }
 }

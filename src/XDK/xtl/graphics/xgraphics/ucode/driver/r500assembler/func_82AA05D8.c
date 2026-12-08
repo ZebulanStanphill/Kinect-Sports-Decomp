@@ -1,71 +1,71 @@
-extern unsigned int *auStack_60;
-extern int fn_82F68CC0();
-extern unsigned int iStack_5c;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+/* Counts the registers a shader constant of the given type occupies: arrays recurse on one
+   element, structures add up their members, and a vector of floats or bools packs four
+   components per register. */
+typedef struct TypeInfo_82AA05D8 {
+    unsigned short typeClass;     /* 0x00 */
+    unsigned short type;          /* 0x02 */
+    unsigned short rows;          /* 0x04 */
+    unsigned short columns;       /* 0x06 */
+    unsigned short elements;      /* 0x08 */
+    unsigned short memberCount;   /* 0x0A */
+    unsigned int memberInfo;      /* 0x0C */
+} TypeInfo_82AA05D8;
 
+typedef struct MemberInfo_82AA05D8 {
+    unsigned int name;     /* 0x00 */
+    unsigned int typeInfo; /* 0x04 */
+} MemberInfo_82AA05D8;
 
-unsigned __int64 fn_82AA05D8(unsigned __int64 param_1,int param_2,int param_3)
+typedef struct Desc_82AA05D8 {
+    int unknown00;
+    int registerSet;          /* 0x04 */
+    int unknown08[2];
+    unsigned int typeClass;   /* 0x10 */
+    unsigned int type;        /* 0x14 */
+    unsigned int rows;        /* 0x18 */
+    unsigned int columns;     /* 0x1C */
+    unsigned int elements;    /* 0x20 */
+    unsigned int memberCount; /* 0x24 */
+    int unknown28[2];
+} Desc_82AA05D8;
 
+void *memcpy(void *dst, const void *src, unsigned int size);
+
+unsigned int fn_82AA05D8(const Desc_82AA05D8 *source, char *base, const TypeInfo_82AA05D8 *info)
 {
-  unsigned int uVar1;
-  int iVar3;
-  __int64 lVar2;
-  int *piVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned char auStack_60 [4];
-  int iStack_5c;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  
-  fn_82F68CC0(auStack_60,param_1,0x30);
-  uVar1 = uStack_40;
-  uVar5 = 0;
-  if (uStack_40 == 1) {
-    uVar6 = (unsigned __int64)uStack_3c;
-    if (uVar6 == 0) {
-      uVar5 = (__int64)(int)(unsigned int)*(unsigned short *)(param_3 + 6) *
-              (__int64)(int)(unsigned int)*(unsigned short *)(param_3 + 4);
-      if ((iStack_5c == 2) || (iStack_5c == 1)) {
-        if ((uVar5 & 3) == 0) {
-          uVar5 = uVar5 >> 2;
-        }
-        else {
-          uVar5 = (uVar5 >> 2) + 1;
-        }
-      }
-    }
-    else if (uVar6 != 0) {
-      piVar4 = (int *)(*(int *)(param_3 + 0xc) + param_2 + -4);
-      do {
-        piVar4 = piVar4 + 2;
-        iVar3 = *piVar4 + param_2;
-        uStack_44 = (unsigned int)*(unsigned short *)(iVar3 + 6);
-        uStack_48 = (unsigned int)*(unsigned short *)(iVar3 + 4);
-        uStack_50 = (unsigned int)*(unsigned short *)(*piVar4 + param_2);
-        uStack_4c = (unsigned int)*(unsigned short *)(iVar3 + 2);
-        uStack_40 = (unsigned int)*(unsigned short *)(iVar3 + 8);
-        uStack_3c = (unsigned int)*(unsigned short *)(iVar3 + 10);
-        lVar2 = ((int (*)())fn_82AA05D8)(auStack_60,param_2);
-        uVar6 = uVar6 - 1;
-        uVar5 = lVar2 + uVar5;
-      } while (uVar6 != 0);
-    }
-  }
-  else {
-    uStack_40 = 1;
-    iVar3 = fn_82AA05D8(auStack_60,param_2,param_3);
-    uVar5 = (__int64)iVar3 * (__int64)(int)uVar1;
-  }
-  return uVar5;
-}
+    Desc_82AA05D8 desc;
+    unsigned int count;
+    unsigned int elements;
+    unsigned int i;
+    unsigned int memberCount;
 
+    desc = *source;
+    count = 0;
+    if (desc.elements != 1) {
+        elements = desc.elements;
+        desc.elements = 1;
+        count = fn_82AA05D8(&desc, base, info) * elements;
+    } else if ((memberCount = desc.memberCount) != 0) {
+        MemberInfo_82AA05D8 *members = (MemberInfo_82AA05D8 *)(base + info->memberInfo);
+        for (i = 0; i < memberCount; i++) {
+            TypeInfo_82AA05D8 *member = (TypeInfo_82AA05D8 *)(base + members[i].typeInfo);
+            desc.columns = member->columns;
+            desc.rows = member->rows;
+            desc.typeClass = member->typeClass;
+            desc.type = member->type;
+            desc.elements = member->elements;
+            desc.memberCount = member->memberCount;
+            count += fn_82AA05D8(&desc, base, member);
+        }
+    } else {
+        count = info->columns * info->rows;
+        if (desc.registerSet == 2 || desc.registerSet == 1) {
+            if ((count & 3) == 0) {
+                count = count >> 2;
+            } else {
+                count = (count >> 2) + 1;
+            }
+        }
+    }
+    return count;
+}

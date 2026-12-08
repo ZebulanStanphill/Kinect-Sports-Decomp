@@ -1,66 +1,55 @@
-#include "xdk/vectorintrinsics.h"
+// Builds a rotation quaternion from three Euler angles: the product of the axis rotations
+// (axis fn_8306ECD8, angles.y) * (axis fn_8306ECE8, angles.z) * (axis fn_8306ECC8, angles.x).
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern __vector4 fn_8306ECC8();
-extern __vector4 fn_8306ECD8();
-extern __vector4 fn_8306ECE8();
-extern __vector4 fn_830763C8(__vector4, double);
+__vector4 __vspltisw(int value);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
 
-__vector4 fn_83076AD0(unsigned int r3, unsigned int r4)
+typedef struct Angles_83076AD0 {
+    float x, y, z;
+} Angles_83076AD0;
+
+__vector4 fn_8306ECC8(void);
+__vector4 fn_8306ECD8(void);
+__vector4 fn_8306ECE8(void);
+__vector4 fn_830763C8(__vector4 axis, float angle);
+
+static __forceinline __vector4 QuaternionMultiply(__vector4 q1, __vector4 q2)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    double f1 = 0.0;
-    __vector4 v1, v57, v58, v59, v60, v61, v62, v63, v126, v127;
+    __vector4 signMask, negative, q1Zwxy, q1Yxwz, q1Wzyx;
+    __vector4 x, y, z, w, xz, yw;
 
-    *(unsigned __int64 *)((stack + (144))) = (unsigned __int64)(r3);
-    *(unsigned __int64 *)((stack + (152))) = (unsigned __int64)(r4);
-    v1 = fn_8306ECD8();
-    f1 = (double)(*(const float *)((stack + (148))));
-    v1 = fn_830763C8(v1, f1);
-    v127 = v1;
-    v1 = fn_8306ECE8();
-    f1 = (double)(*(const float *)((stack + (152))));
-    v1 = fn_830763C8(v1, f1);
-    v126 = __vspltisw(-0x1);
-    v63 = __vpermwi(v127, 177);
-    v62 = __vpermwi(v127, 78);
-    v61 = __vpermwi(v127, 228);
-    v60 = v126;
-    v60 = __vxor(v1, v60);
-    v59 = v60;
-    v58 = v60;
-    v57 = v60;
-    v60 = __vrlimi(v60, v1, 0xb, 0);
-    v59 = __vrlimi(v59, v1, 0x1, 0);
-    v58 = __vrlimi(v58, v1, 0xd, 0);
-    v57 = __vrlimi(v57, v1, 0x7, 0);
-    v61 = __vmsum4fp(v60, v61);
-    v59 = __vmsum4fp(v59, v127);
-    v63 = __vmsum4fp(v58, v63);
-    v62 = __vmsum4fp(v57, v62);
-    v63 = __vmrghw(v63, v59);
-    v62 = __vmrghw(v61, v62);
-    v127 = __vmrghw(v62, v63);
-    v1 = fn_8306ECC8();
-    f1 = (double)(*(const float *)((stack + (144))));
-    v1 = fn_830763C8(v1, f1);
-    v63 = __vpermwi(v127, 177);
-    v62 = __vpermwi(v127, 78);
-    v61 = __vpermwi(v127, 228);
-    v60 = __vxor(v1, v60);
-    v59 = v60;
-    v58 = v60;
-    v57 = v60;
-    v60 = __vrlimi(v60, v1, 0xb, 0);
-    v59 = __vrlimi(v59, v1, 0x1, 0);
-    v58 = __vrlimi(v58, v1, 0xd, 0);
-    v57 = __vrlimi(v57, v1, 0x7, 0);
-    v61 = __vmsum4fp(v60, v61);
-    v59 = __vmsum4fp(v59, v127);
-    v63 = __vmsum4fp(v58, v63);
-    v62 = __vmsum4fp(v57, v62);
-    v63 = __vmrghw(v63, v59);
-    v62 = __vmrghw(v61, v62);
-    v1 = __vmrghw(v62, v63);
-    return v1;
+    signMask = __vspltisw(-1);
+    q1Zwxy = __vpermwi(q1, 177);
+    q1Yxwz = __vpermwi(q1, 78);
+    q1Wzyx = __vpermwi(q1, 228);
+    signMask = __vslw(signMask, signMask);
+    negative = __vxor(q2, signMask);
+    x = __vrlimi(negative, q2, 0xb, 0);
+    w = __vrlimi(negative, q2, 0x1, 0);
+    z = __vrlimi(negative, q2, 0xd, 0);
+    y = __vrlimi(negative, q2, 0x7, 0);
+    x = __vmsum4fp(x, q1Wzyx);
+    w = __vmsum4fp(w, q1);
+    z = __vmsum4fp(z, q1Zwxy);
+    y = __vmsum4fp(y, q1Yxwz);
+    xz = __vmrghw(z, w);
+    yw = __vmrghw(x, y);
+    return __vmrghw(yw, xz);
+}
+
+__vector4 fn_83076AD0(Angles_83076AD0 angles)
+{
+    __vector4 q;
+
+    q = fn_830763C8(fn_8306ECD8(), angles.y);
+    q = QuaternionMultiply(q, fn_830763C8(fn_8306ECE8(), angles.z));
+    return QuaternionMultiply(q, fn_830763C8(fn_8306ECC8(), angles.x));
 }

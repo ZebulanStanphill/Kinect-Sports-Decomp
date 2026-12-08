@@ -1,92 +1,96 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822ABA88();
-extern int fn_82368C30();
-extern int fn_823D9168(unsigned int, unsigned int, __vector4);
+typedef struct Body_823D7678 {
+    unsigned char pad0[0x130];
+    __vector4 position;
+    unsigned char pad140[0x160 - 0x140];
+    int valid;
+} Body_823D7678;
 
-__vector4 fn_823D7678(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Player_823D7678 {
+    unsigned char pad0[0x24];
+    Body_823D7678 *body;
+    unsigned char pad28[0x80 - 0x28];
+    __vector4 position;
+} Player_823D7678;
+
+typedef struct Target_823D7678 {
+    unsigned char pad0[0x2c];
+    int side;
+    unsigned char pad30[0x1ec - 0x30];
+    int active;
+} Target_823D7678;
+
+typedef struct Item_823D7678 {
+    void **maps;
+    int pad4[3];
+    int index;
+} Item_823D7678;
+
+typedef struct List_823D7678 {
+    int *first;
+    int *last;
+} List_823D7678;
+
+typedef struct Game_823D7678 {
+    unsigned char pad0[8];
+    Item_823D7678 ***teams;
+    unsigned char padC[0x20 - 0xc];
+    List_823D7678 **lists;
+    unsigned char pad24[0x41c - 0x24];
+    int mode;
+    unsigned char pad420[0xdc0 - 0x420];
+    __vector4 aimPosition;
+    unsigned char padDD0[4];
+    unsigned int aimTime;
+    unsigned char padDD8[0xde0 - 0xdd8];
+    int aimSide;
+    unsigned int aimId;
+    unsigned char padDE8[0xdf0 - 0xde8];
+    int aimState;
+} Game_823D7678;
+
+extern Player_823D7678 *fn_822ABA88(void *map, unsigned int key);
+extern Target_823D7678 *fn_82368C30(Game_823D7678 *self);
+extern int fn_823D9168(Game_823D7678 *self, int side, __vector4 position);
+
+int fn_823D7678(Game_823D7678 *self, unsigned int id, int side)
 {
-    unsigned int r7, r8, r10, r11, r28, r29, r30, r31;
-    __vector4 v1;
+    Item_823D7678 *item;
+    Player_823D7678 *player;
+    Body_823D7678 *body;
+    Target_823D7678 *target;
+    List_823D7678 *list;
+    __vector4 position;
+    int aiming;
+    int reached;
+    int blocked;
 
-    r31 = r3;
-    r30 = r5;
-    if (((r5) == (-1))) goto L_823D77DC;
-    if (((r4) == (-1))) goto L_823D77DC;
-    if (((r4) == (0))) goto L_823D77DC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r28 = (r5 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3552))));
-    if (((r11) != (r5))) goto L_823D76E4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3556))));
-    r29 = 1;
-    if (((r11) == (r4))) goto L_823D76E8;
-L_823D76E4:
-    r29 = 0;
-L_823D76E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    if (((r11) == (0))) goto L_823D770C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (352))));
-    if (((r10) == (0))) goto L_823D770C;
-    r10 = 304;
-    v1 = *(const __vector4 *)(((const char *)(r11) + (304)));
-    goto L_823D7714;
-L_823D770C:
-    r11 = 128;
-    v1 = *(const __vector4 *)(((const char *)(r3) + (128)));
-L_823D7714:
-    if (((r29) == (0))) goto L_823D7740;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3540))));
-    if (((r11) == (0))) goto L_823D7740;
-    r10 = 0x075B0000u;
-    r10 = r10 | 0xCD15u;
-    if (((r11) == (r10))) goto L_823D7740;
-    r11 = 3520;
-    v1 = *(const __vector4 *)(((const char *)(r31) + (3520)));
-L_823D7740:
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_823D9168(r3, r4, v1);
-    r7 = r3;
-    r8 = 0;
-    if (((r29) == (0))) goto L_823D7770;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3568))));
-    r11 = r11 + (-2);
-    r8 = ((r11 >> 5) & 0x00000001u);
-    goto L_823D77C4;
-L_823D7770:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = r10 - r11;
-    r11 = (unsigned int)((int)r11 >> 2);
-    if (((r11) == (0))) goto L_823D77C4;
-    r3 = r31;
-    r3 = (unsigned int)fn_82368C30(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1052))));
-    if (((r11) != (3))) goto L_823D77C4;
-    if (((r3) == (0))) goto L_823D77C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (492))));
-    if (((r11) == (0))) goto L_823D77C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
-    if (((r11) == (r30))) goto L_823D77C4;
-    r8 = 1;
-L_823D77C4:
-    if (((r7) != (0))) goto L_823D77D4;
-    if (((r8) == (0))) goto L_823D77DC;
-L_823D77D4:
-    r3 = 1;
-    goto L_823D77E0;
-L_823D77DC:
-    r3 = 0;
-L_823D77E0:
-    return v1;
+    if (side == -1 || id == -1 || id == 0)
+        return 0;
+    item = (*self->teams)[side];
+    player = fn_822ABA88(item->maps[item->index], id);
+    aiming = self->aimSide == side && self->aimId == id;
+    body = player->body;
+    if (body != 0 && body->valid != 0)
+        position = body->position;
+    else
+        position = player->position;
+    if (aiming && self->aimTime != 0 && self->aimTime != 123456789)
+        position = self->aimPosition;
+    reached = fn_823D9168(self, side, position);
+    blocked = 0;
+    if (aiming) {
+        blocked = self->aimState == 2;
+    } else {
+        list = self->lists[side];
+        if (list->last - list->first != 0) {
+            target = fn_82368C30(self);
+            if (self->mode == 3 && target != 0 && target->active != 0 && target->side != side)
+                blocked = 1;
+        }
+    }
+    if (reached != 0 || blocked != 0)
+        return 1;
+    return 0;
 }

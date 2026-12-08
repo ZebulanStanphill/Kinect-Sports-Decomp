@@ -1,72 +1,24 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern void fn_8265C9E0();
-extern unsigned int lbl_821AD588;
-extern unsigned int lbl_821B5348;
-
-/* WARNING: Inlined function: __savegprlr_25 */
-
-int * fn_8239DE20(int *param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4,
-                 undefined4 *param_5,float *param_6,float *param_7)
-
-{
-  float fVar1;
-  float fVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 *puVar6;
-  ulonglong uVar7;
-  
-  uVar7 = 0x30;
-  fn_8265C9E0(0x30);
-  if ((uVar7 & 0xffffffff) == 0) {
-    uVar7 = 0;
+extern void *fn_8265C9E0(unsigned);
+extern unsigned lbl_821AD588, lbl_821B5348;
+extern float lbl_821CC160;
+typedef struct Sub_8239DE20 { void *vt; unsigned a,b,c,d,pad; float x,y,z; } Sub_8239DE20;
+typedef struct Block_8239DE20 { void *vt; int uses,weaks; Sub_8239DE20 sub; } Block_8239DE20;
+typedef struct Ptr_8239DE20 { Sub_8239DE20 *ptr; Block_8239DE20 *block; } Ptr_8239DE20;
+Ptr_8239DE20 *fn_8239DE20(Ptr_8239DE20 *out,unsigned b,unsigned *pa,unsigned *pc,unsigned *pd,float *px,float *pz) {
+ Block_8239DE20 *p=(Block_8239DE20 *)fn_8265C9E0(0x30);
+ if(p!=0) {
+  Sub_8239DE20 *s;
+  p->uses=1; p->vt=&lbl_821AD588; p->weaks=1;
+  s=&p->sub;
+  if(s!=0) {
+   unsigned d=*pd, c=*pc, a=*pa;
+   float z=*pz, x=*px, zero;
+   s->b=b; s->z=z; s->vt=&lbl_821B5348;
+   zero=lbl_821CC160;
+   s->c=c; s->a=a; s->d=d;
+   if(!(x<z)) x=zero;
+   s->x=x; s->y=zero;
   }
-  else {
-    puVar6 = (undefined4 *)uVar7;
-    puVar6[1] = 1;
-    *puVar6 = &lbl_821AD588;
-    puVar6[2] = 1;
-    if (uVar7 + 0xc != 0) {
-      uVar3 = *param_5;
-      uVar4 = *param_4;
-      uVar5 = *param_3;
-      fVar1 = *param_7;
-      fVar2 = *param_6;
-      puVar6[5] = param_2;
-      puVar6[0xb] = fVar1;
-      *(undefined4 *)(uVar7 + 0xc) = &lbl_821B5348;
-      puVar6[6] = uVar4;
-      puVar6[4] = uVar5;
-      puVar6[7] = uVar3;
-      if (fVar1 <= fVar2) {
-        fVar2 = 0.0;
-      }
-      puVar6[9] = fVar2;
-      puVar6[10] = 0;
-    }
-  }
-  param_1[1] = (int)uVar7;
-  *param_1 = (int)uVar7 + 0xc;
-  return param_1;
+ } else { p=0; }
+ out->block=p; out->ptr=&p->sub; return out;
 }

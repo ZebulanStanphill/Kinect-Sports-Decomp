@@ -1,36 +1,33 @@
-extern int fn_8251F720();
-extern unsigned int lbl_821AD588;
-extern unsigned int lbl_821BD5A8;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct { void *vt; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; } Sub_8247B3E0;
+typedef struct { void *vt; int f4; int f8; Sub_8247B3E0 sub; } Obj_8247B3E0;
+extern int *fn_8251F720(int *, int);
+extern char lbl_821AD588[];
+extern char lbl_821BD5A8[];
+extern float lbl_821CC160;
 
-
-unsigned int *
-fn_8247B3E0(unsigned int *param_1,unsigned int *param_2,unsigned int *param_3,unsigned int param_4)
-
+Obj_8247B3E0 *fn_8247B3E0(Obj_8247B3E0 *self, int *a, int *b, int c)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  param_1[1] = 1;
-  *param_1 = &lbl_821AD588;
-  param_1[2] = 1;
-  if (param_1 + 3 != (unsigned int *)0x0) {
-    uVar2 = *param_3;
-    param_1[9] = param_4;
-    param_1[4] = 9;
-    uVar1 = ltcg_pool_0_0f;
-    param_1[3] = &lbl_821BD5A8;
-    param_1[6] = uVar1;
-    param_1[5] = 0;
-    param_1[0xc] = uVar1;
-    param_1[10] = uVar2;
-    param_1[0xf] = uVar1;
-    param_1[0xb] = *param_2;
-    param_1[7] = param_2[1];
-    param_1[8] = param_2[2];
-    uVar2 = fn_8251F720(param_2,0);
-    param_1[0xd] = uVar2;
+  Sub_8247B3E0 *s;
+  self->f4 = 1;
+  self->vt = lbl_821AD588;
+  self->f8 = 1;
+  s = &self->sub;
+  if (s != 0) {
+    int bv = *b;
+    float f;
+    s->f18 = c;
+    s->vt = lbl_821BD5A8;
+    f = lbl_821CC160;
+    *(float *)&s->fc = f;
+    s->f4 = 9;
+    s->f8 = 0;
+    *(float *)&s->f24 = f;
+    s->f1c = bv;
+    *(float *)&s->f30 = f;
+    s->f20 = a[0];
+    s->f10 = a[1];
+    s->f14 = a[2];
+    s->f28 = (int)fn_8251F720(a, 0);
   }
-  return param_1;
+  return self;
 }
-

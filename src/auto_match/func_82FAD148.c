@@ -1,48 +1,42 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82FAD148 Item_82FAD148;
+typedef struct ItemVtbl_82FAD148 {
+    void *slot0;
+    void *slot1;
+    void (*Release)(Item_82FAD148 *self);
+} ItemVtbl_82FAD148;
+struct Item_82FAD148 {
+    ItemVtbl_82FAD148 *vt;
+    Item_82FAD148 *next;
+};
 
-void fn_82FAD148(int param_1)
+typedef struct List_82FAD148 {
+    void *vt;
+    Item_82FAD148 *head;
+    Item_82FAD148 *tail;
+    unsigned int count;
+    unsigned int f10;
+} List_82FAD148;
 
+static __forceinline void PopFront(List_82FAD148 *list)
 {
-  int *piVar1;
-  
-  if (*(int *)(param_1 + 0xc) == 0) {
-    *(undefined4 *)(param_1 + 0x10) = 0;
-  }
-  else {
-    do {
-      piVar1 = *(int **)(param_1 + 4);
-      if (piVar1 != (int *)0x0) {
-        if (piVar1[1] == 0) {
-          *(undefined4 *)(param_1 + 4) = 0;
-          *(undefined4 *)(param_1 + 8) = 0;
+    Item_82FAD148 *head = list->head;
+    if (head != 0) {
+        if (head->next == 0) {
+            list->head = 0;
+            list->tail = 0;
+        } else {
+            list->head = list->head->next;
         }
-        else {
-          *(int *)(param_1 + 4) = piVar1[1];
-        }
-        *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;
-      }
-      (**(code **)(*piVar1 + 8))();
-    } while (*(int *)(param_1 + 0xc) != 0);
-    *(undefined4 *)(param_1 + 0x10) = 0;
-  }
-  return;
+        list->count--;
+    }
+}
+
+void fn_82FAD148(List_82FAD148 *list)
+{
+    while (list->count != 0) {
+        Item_82FAD148 * __ptr64 item = list->head;
+        PopFront(list);
+        item->vt->Release(item);
+    }
+    list->f10 = 0;
 }

@@ -1,73 +1,106 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_40;
-extern int fn_82ABE870();
-extern int fn_82AF87E0();
-extern int fn_82B20BC0();
-extern int fn_82B46498();
-extern unsigned int iStack_38;
+#include <string.h>
 
+/* Re-reads two value lists, then copies every value of the arena that the top
+ * iterator of the iterator stack walks onto the value stack, and hands the top
+ * iterator (an empty one when the stack is empty) on. The stacks keep their
+ * chunks in a list whose links carry a tag bit. */
+typedef struct Stack_82B4FD60 {
+    unsigned int link;
+    unsigned int tag;
+} Stack_82B4FD60;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Iterator_82B4FD60 {
+    Stack_82B4FD60 *stack;
+    unsigned int chunk;
+    unsigned int index;
+} Iterator_82B4FD60;
 
-void fn_82B4FD60(int param_1,unsigned __int64 param_2)
+typedef struct IterChunk_82B4FD60 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int capacity;
+    Iterator_82B4FD60 items[1];
+} IterChunk_82B4FD60;
 
+typedef struct ValueChunk_82B4FD60 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int capacity;
+    unsigned __int64 items[1];
+} ValueChunk_82B4FD60;
+
+typedef struct Owner_82B4FD60 {
+    char pad0[0x240];
+    Stack_82B4FD60 *values;    /* 0x240 */
+    Stack_82B4FD60 *iterators; /* 0x244 */
+} Owner_82B4FD60;
+
+extern void fn_82B20BC0(void *list);
+extern unsigned __int64 *fn_82ABE870(Iterator_82B4FD60 *it);
+extern ValueChunk_82B4FD60 *fn_82AF87E0(Stack_82B4FD60 *stack, int count);
+extern void fn_82B46498(Owner_82B4FD60 *self, Iterator_82B4FD60 *top);
+
+static __forceinline unsigned int First(Stack_82B4FD60 *stack)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned __int64 *puVar5;
-  int iVar6;
-  unsigned char *puVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned char auStack_40 [8];
-  int iStack_38;
-  
-  fn_82B20BC0(param_2);
-  fn_82B20BC0(*(unsigned int *)(param_1 + 0x240));
-  uVar8 = (*(unsigned int **)(param_1 + 0x244))[1];
-  if (((uVar8 & 1) == 0) && (uVar8 != 0)) {
-    if ((uVar8 & 1) == 0) {
-      iVar6 = (**(unsigned int **)(param_1 + 0x244) & 0xfffffffe) - 4;
+    unsigned int tag = stack->tag;
+    if ((stack->tag & 1) != 0) {
+        return 0;
     }
-    else {
-      iVar6 = 0;
-    }
-    iStack_38 = 0;
-    iVar6 = *(int *)(iVar6 + 8) * 0xc + iVar6;
-    puVar7 = (unsigned char *)(iVar6 + 4);
-    uVar8 = *(unsigned int *)(*(int *)(iVar6 + 4) + 4);
-    uVar8 = -(unsigned int)((uVar8 & 1) == 0) & uVar8;
-    while( true ) {
-      if ((uVar8 == 0) || (bVar4 = false, iStack_38 == *(int *)(uVar8 + 8))) {
-        bVar4 = true;
-      }
-      if (bVar4) break;
-      puVar5 = (unsigned __int64 *)fn_82ABE870(auStack_40);
-      puVar1 = *(unsigned int **)(param_1 + 0x240);
-      uVar9 = *puVar5;
-      if ((puVar1[1] & 1) == 0) {
-        uVar3 = *puVar1 & 0xfffffffe;
-        iVar6 = uVar3 - 4;
-        if ((iVar6 == 0) || (*(unsigned int *)(uVar3 + 8) < *(int *)(uVar3 + 4) + 1U)) goto LAB_82b4fe58;
-      }
-      else {
-LAB_82b4fe58:
-        iVar6 = fn_82AF87E0(puVar1,1);
-      }
-      iVar2 = *(int *)(iVar6 + 8);
-      *(int *)(iVar6 + 8) = iVar2 + 1;
-      *(unsigned __int64 *)((iVar2 + 2) * 8 + iVar6) = uVar9;
-    }
-  }
-  else {
-    puVar7 = auStack_40;
-    iStack_38 = 0;
-  }
-  fn_82B46498(param_1,puVar7);
-  return;
+    return tag;
 }
 
+static __forceinline void *Top(Stack_82B4FD60 *stack)
+{
+    if ((stack->tag & 1) != 0) {
+        return 0;
+    }
+    return (void *)((stack->link & ~1u) - 4);
+}
+
+static __forceinline unsigned char AtEnd(Iterator_82B4FD60 *it)
+{
+    return it->chunk == 0 || it->index == ((IterChunk_82B4FD60 *)it->chunk)->count;
+}
+
+static __forceinline void Push(Stack_82B4FD60 *stack, unsigned __int64 value)
+{
+    ValueChunk_82B4FD60 *chunk = (ValueChunk_82B4FD60 *)Top(stack);
+    unsigned __int64 *slot;
+
+    if (chunk == 0 || chunk->count + 1 > chunk->capacity) {
+        chunk = fn_82AF87E0(stack, 1);
+    }
+    slot = &chunk->items[chunk->count];
+    chunk->count++;
+    *slot = value;
+}
+
+void fn_82B4FD60(Owner_82B4FD60 *self, void *list)
+{
+    Iterator_82B4FD60 it;
+    Iterator_82B4FD60 *top;
+    IterChunk_82B4FD60 *chunk;
+    Stack_82B4FD60 *iterators;
+    Stack_82B4FD60 *stack;
+
+    fn_82B20BC0(list);
+    fn_82B20BC0(self->values);
+    iterators = self->iterators;
+    if (First(iterators) != 0) {
+        chunk = (IterChunk_82B4FD60 *)Top(iterators);
+        top = &chunk->items[chunk->count - 1];
+        stack = top->stack;
+        it.index = 0;
+        it.chunk = First(stack);
+        it.stack = stack;
+        while (!AtEnd(&it)) {
+            Push(self->values, *fn_82ABE870(&it));
+        }
+        fn_82B46498(self, top);
+    } else {
+        memset(&it, 0, sizeof(it));
+        fn_82B46498(self, &it);
+    }
+}

@@ -1,95 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct StringTable_825A1048 {
+    unsigned int pad0;
+    unsigned int count;  // 0x04
+} StringTable_825A1048;
 
-extern int fn_825A1198();
-extern int fn_8262E510();
-extern int fn_82818440();
-extern int fn_82F64988();
-extern void fn_82F66F28();
+typedef struct StringBank_825A1048 {
+    StringTable_825A1048 *table;  // 0x00
+    unsigned char *entries;       // 0x04
+    unsigned short *strings;      // 0x08
+    unsigned int busy;            // 0x0c
+    unsigned int reserved;        // 0x10
+} StringBank_825A1048;
 
-void fn_825A1048(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Header_825A1048 {
+    char pad0[0xc];
+    int tableOffset;  // 0x0c
+} Header_825A1048;
+
+typedef struct Alias_825A1048 {
+    const char *name;     // 0x00
+    unsigned short hash;  // 0x04
+    unsigned short id;    // 0x06
+} Alias_825A1048;
+
+typedef struct Localizer_825A1048 {
+    Header_825A1048 *data;     // 0x00
+    Alias_825A1048 *aliases;   // 0x04
+    unsigned short aliasCount; // 0x08
+} Localizer_825A1048;
+
+extern unsigned short fn_82818440(const char *name);
+extern unsigned short *fn_8262E510(StringBank_825A1048 *bank, int id);
+extern int fn_82F64988(unsigned short *dst, unsigned int size, const unsigned short *src);
+extern int fn_825A1198(void);
+extern int fn_82F66F28(unsigned short *dst, unsigned int size);
+
+static __forceinline int CompareNames(const char *left, const char *right)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    const unsigned char *l = (const unsigned char *)left;
+    const unsigned char *r = (const unsigned char *)right;
 
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r31 = r3;
-    r29 = 0;
-    r3 = r4;
-    r30 = r4;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r29);
-    r28 = r5;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r27 = r6;
-    r26 = r7;
-    r11 = r10 + r11;
-    r10 = r11 + (8);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = r11 + (1);
-    r11 = (unsigned int)((int)r11 * (6));
-    r11 = r11 + r10;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82818440(r3);
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (8))));
-    r5 = r29;
-    if (((int)(r7) <= (int)(0))) goto L_825A1130;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r31 = (r3 & 0xFFFFu);
-    r6 = r4;
-L_825A10C4:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (4))));
-    if (((r31) != (r11))) goto L_825A1110;
-    r9 = (unsigned int)(*(const unsigned int *)((r6)));
-    r8 = r30;
-    r10 = (unsigned int)(*(const unsigned char *)((r30)));
-    r11 = (unsigned int)(*(const unsigned char *)((r9)));
-    if (((r10) != (r11))) goto L_825A1108;
-    r9 = r9 - r30;
-L_825A10EC:
-    r8 = r8 + (1);
-    if (((r10) == (0))) goto L_825A1124;
-    r10 = (unsigned int)(*(const unsigned char *)((r8)));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r8))));
-    if (((r10) == (r11))) goto L_825A10EC;
-L_825A1108:
-    r11 = r10 - r11;
-    if (((r11) == (0))) goto L_825A1124;
-L_825A1110:
-    r5 = r5 + (1);
-    r6 = r6 + (8);
-    if (((int)(r5) < (int)(r7))) goto L_825A10C4;
-    goto L_825A1130;
-L_825A1124:
-    r11 = (r5 << 3);
-    r11 = r11 + r4;
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (6))));
-L_825A1130:
-    r4 = (r3 & 0xFFFFu);
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_8262E510(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)((r3)));
-    r5 = r3;
-    if (((r11) == (0))) goto L_825A1154;
-    if (((r4) != (-1))) goto L_825A1160;
-L_825A1154:
-    r3 = 0;
-    *(unsigned short *)((r28)) = (unsigned short)(r29);
-    goto L_825A1190;
-L_825A1160:
-    r4 = r27;
-    r3 = r28;
-    r3 = (unsigned int)fn_82F64988(r3, r4, r5);
-    if (((r26) == (0))) goto L_825A118C;
-    r3 = (unsigned int)fn_825A1198();
-    if (((r3) == (0))) goto L_825A118C;
-    r4 = r27;
-    r3 = r28;
-    fn_82F66F28(r3, r4);
-L_825A118C:
-    r3 = 1;
-L_825A1190:
-    return;
+    unsigned int c1 = *l;
+    unsigned int c2 = *r;
+
+    while (c1 == c2) {
+        l++;
+        r++;
+        if (c1 == 0) {
+            return 0;
+        }
+        c1 = *l;
+        c2 = *r;
+    }
+    return c1 - c2;
+}
+
+int fn_825A1048(Localizer_825A1048 *self, const char *name, unsigned short *dst, unsigned int size,
+                int upper)
+{
+    StringBank_825A1048 bank;
+    unsigned short id;
+    int i;
+    unsigned short *text;
+    int flag;
+
+
+
+    bank.busy = 0;
+    bank.reserved = 0;
+    bank.table = (StringTable_825A1048 *)((char *)self->data + self->data->tableOffset);
+    bank.entries = (unsigned char *)bank.table + 8;
+    bank.strings = (unsigned short *)(bank.entries + (bank.table->count + 1) * 6);
+    id = fn_82818440(name);
+    for (i = 0; i < self->aliasCount; i++) {
+        if (id == self->aliases[i].hash && CompareNames(name, self->aliases[i].name) == 0) {
+            id = self->aliases[i].id;
+            break;
+        }
+    }
+    text = fn_8262E510(&bank, id);
+    flag = *text == 0 || (int)id == -1;
+    if (flag) {
+        *dst = 0;
+        return 0;
+    }
+    fn_82F64988(dst, size, text);
+    if (upper != 0 && fn_825A1198() != 0) {
+        fn_82F66F28(dst, size);
+    }
+    return 1;
 }

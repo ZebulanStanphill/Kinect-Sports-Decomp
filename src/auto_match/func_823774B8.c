@@ -1,92 +1,108 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern int fn_823730C0();
-extern float fn_82379A60();
-extern void fn_8237AFE8(unsigned int, __vector4);
-extern int fn_825275B0();
+typedef struct Entry_823774B8 {
+    void **actions;
+    char reserved[0xc];
+    unsigned int current;
+} Entry_823774B8;
+
+typedef struct Entries_823774B8 {
+    Entry_823774B8 **first;
+} Entries_823774B8;
+
+typedef struct State_823774B8 {
+    char reserved[8];
+    Entries_823774B8 *entries;
+} State_823774B8;
+
+typedef struct Ball_823774B8 {
+    void *object;
+    char reserved004[0x1c];
+    __vector4 position;
+    __vector4 velocity;
+    char reserved040[0x5c];
+    int effectActive;
+    char reserved0a0[0x14];
+    int contact;
+    int grounded;
+    char reserved0bc[4];
+    int moving;
+    char reserved0c4[4];
+    int timerActive;
+    int reboundActive;
+    int landed;
+    char reserved0d4[8];
+    int automatic;
+    char reserved0e0[0x38];
+    float speed;
+    float initialSpeed;
+    float travelTime;
+    int trajectory;
+    char reserved128[0x68];
+    __vector4 direction;
+    char reserved1a0[0x1f90];
+    void *action;
+    int hits;
+    int misses;
+    char reserved213c[0xc];
+    int actionType;
+} Ball_823774B8;
+
+typedef struct BallRef_823774B8 {
+    Ball_823774B8 *ball;
+    void *owner;
+} BallRef_823774B8;
+
+extern void *fn_822ABA88(void *map, unsigned int key);
+extern BallRef_823774B8 *fn_823730C0(BallRef_823774B8 *out, State_823774B8 *self);
+extern void fn_8237AFE8(Ball_823774B8 *ball, __vector4 position);
+extern float fn_82379A60(Ball_823774B8 *ball);
+extern void fn_822315A0(void *owner);
 extern float lbl_8218E8E8;
+extern void fn_825275B0(void *object);
 
-void fn_823774B8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, __vector4 v1, __vector4 v2, __vector4 v3)
+void fn_823774B8(State_823774B8 *self, __vector4 position, __vector4 velocity,
+                 __vector4 direction, float speed, int value, int index, unsigned int key,
+                 float angle)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v125, v126, v127;
+    Entry_823774B8 *entry = self->entries->first[index];
+    void *action = fn_822ABA88(entry->actions[entry->current], key);
+    BallRef_823774B8 reference;
+    Ball_823774B8 *ball;
+    int *trajectory;
+    __vector4 launch;
+    __vector4 *ballVelocity;
+    float divisor;
 
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = (r6 << 2);
-    r4 = r7;
-    v127 = v1;
-    r8 = r3;
-    v126 = v2;
-    v125 = v3;
-    f30 = f1;
-    f31 = f2;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r29 = r3;
-    r4 = r8;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_823730C0(r3, r4);
-    r30 = 0;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (156))));
-    if (((r11) == (0))) goto L_82377554;
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)fn_825275B0(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (156))) = (unsigned int)(r30);
-L_82377554:
-    r10 = (unsigned int)&lbl_8218E8E8;
-    r11 = r31 + (804);
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    if (((f31) < (f0))) goto L_8237756C;
-    r11 = r11 + (164);
-L_8237756C:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    v1 = v127;
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (292))) = (unsigned int)(r11);
-    fn_8237AFE8(r3, v1);
-    r11 = r31 + (48);
-    r9 = 400;
-    r10 = 1;
-    r8 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    *(__vector4 *)(r11) = v126;
-    *(float *)(((char *)(r31) + (280))) = (float)(f30);
-    *(float *)(((char *)(r31) + (284))) = (float)(f30);
-    *(__vector4 *)(((const char *)(r31) + (400))) = v125;
-    *(unsigned int *)(((char *)(r31) + (8496))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (8500))) = (unsigned int)(r30);
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (8504))) = (unsigned int)(r30);
-    *(__vector4 *)(r8) = v0;
-    *(unsigned int *)(((char *)(r31) + (8520))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (220))) = (unsigned int)(r10);
-    f1 = fn_82379A60(r3);
-    f0 = (double)(*(const float *)((stack + (100))));
-    f0 = (-f0);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    f0 = (double)(float)(f0 / f1);
-    *(float *)(((char *)(r31) + (288))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (204))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (208))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (200))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (192))) = (unsigned int)(r30);
-    if (((r3) == (0))) goto L_823775F4;
-    fn_822315A0(r3);
-L_823775F4:
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+    fn_823730C0(&reference, self);
+    ball = reference.ball;
+    if (ball->effectActive != 0) {
+        fn_825275B0(ball->object);
+        ball->effectActive = 0;
+    }
+
+    trajectory = (int *)((char *)ball + 0x324);
+    if (angle >= lbl_8218E8E8)
+        trajectory = (int *)((char *)trajectory + 0xa4);
+    ball->trajectory = *trajectory;
+    fn_8237AFE8(ball, position);
+    ballVelocity = &ball->velocity;
+    *ballVelocity = velocity;
+    ball->speed = speed;
+    ball->initialSpeed = speed;
+    ball->direction = direction;
+    ball->action = action;
+    launch = *ballVelocity;
+    ball->hits = 0;
+    ball->misses = 0;
+    ball->actionType = 1;
+    ball->automatic = 1;
+    divisor = fn_82379A60(ball);
+    ball->travelTime = -launch.y / divisor;
+    ball->reboundActive = 0;
+    ball->landed = 0;
+    ball->timerActive = 0;
+    ball->moving = 0;
+    if (reference.owner)
+        fn_822315A0(reference.owner);
 }

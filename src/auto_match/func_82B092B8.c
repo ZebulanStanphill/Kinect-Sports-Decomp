@@ -1,92 +1,79 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AF5618();
-extern int fn_82AF71C8();
-extern int fn_82AFF398();
-extern int fn_82F65FE0();
+extern unsigned char fn_82AF5618(int);
+extern int fn_82AF71C8(int, int);
+extern __int64 fn_82AFF398(int, int, int, unsigned int, int, int, int);
+extern void fn_82F65FE0(int, unsigned int, int, int (*)(const void *, const void *));
+extern int fn_82AF74D8(const void *, const void *);
 
-
-__int64 fn_82B092B8(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,unsigned int param_4,unsigned int param_5,
-                      unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
-
+__int64 fn_82B092B8(int a, int b, int arr, unsigned int n, unsigned int minrun, int p6, int p7, int p8)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  char cVar5;
-  int iVar4;
-  __int64 lVar3;
-  int iVar6;
-  __int64 lVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned int uVar11;
-  
-  if (param_4 != 0) {
-    piVar8 = (int *)(param_3 + -4);
-    uVar11 = param_4;
+  int *p;
+  unsigned int cnt;
+  int cur;
+  int node;
+  unsigned int flags;
+  unsigned int t;
+  unsigned char ok;
+  __int64 sum;
+  unsigned int start;
+  unsigned int i;
+  int off;
+  int q;
+  int r;
+
+  if (n != 0) {
+    p = (int *)(arr - 4);
+    cnt = n;
     do {
-      iVar10 = piVar8[1];
-      while( true ) {
-        iVar6 = *(int *)(iVar10 + 0xc);
-        cVar5 = fn_82AF5618(iVar6);
-        if (cVar5 != '\0') break;
-        uVar9 = *(unsigned int *)(iVar6 + 8);
-        uVar2 = uVar9 >> 7 & 0x7f;
-        if ((uVar2 < 0x20) || (bVar1 = true, 0x52 < uVar2)) {
-          bVar1 = false;
-        }
-        if (((bVar1) && ((uVar9 & 0x380000) == 0x80000)) ||
-           ((uVar2 == 0x60 && ((uVar9 & 0x380000) != 0)))) {
-          iVar10 = *(int *)(iVar6 + 0x2c);
-        }
-        else {
-          if ((uVar2 != 0x61) && (uVar2 != 99)) {
-            iVar10 = 0;
+      cur = p[1];
+      for (;;) {
+        node = *(int *)(cur + 0xc);
+        if (fn_82AF5618(node) != 0) break;
+        flags = *(unsigned int *)(node + 8);
+        t = flags >> 7 & 0x7f;
+        ok = t >= 0x20 && t <= 0x52;
+        if ((ok && (flags & 0x380000) == 0x80000) || (t == 0x60 && (flags & 0x380000) != 0)) {
+          cur = *(int *)(node + 0x2c);
+        } else {
+          if (t != 0x61 && t != 99) {
+            cur = 0;
             break;
           }
-          iVar10 = *(int *)(iVar6 + 0x30);
+          cur = *(int *)(node + 0x30);
         }
       }
-      uVar11 = uVar11 - 1;
-      piVar8 = piVar8 + 2;
-      *piVar8 = iVar10;
-    } while (uVar11 != 0);
+      cnt = cnt - 1;
+      p = p + 2;
+      *p = cur;
+    } while (cnt != 0);
   }
-  fn_82F65FE0(param_3,param_4,8,0xffffffff82af74d8);
-  lVar7 = 0;
-  uVar11 = 0;
-  uVar9 = 0;
-  if (param_4 != 0) {
-    iVar6 = 0;
-    iVar10 = param_3;
+  fn_82F65FE0(arr, n, 8, fn_82AF74D8);
+  sum = 0;
+  start = 0;
+  i = 0;
+  if (n != 0) {
+    off = 0;
+    q = arr;
     do {
-      if (uVar11 != uVar9) {
-        iVar4 = fn_82AF71C8(iVar6 + param_3,iVar10);
-        if (iVar4 != 0) {
-          if (param_5 <= uVar9 - uVar11) {
-            lVar3 = fn_82AFF398(param_1,param_2,iVar6 + param_3,uVar9 - uVar11,param_6,param_7,
-                                  param_8);
-            lVar7 = lVar3 + lVar7;
+      if (start != i) {
+        if (fn_82AF71C8(off + arr, q) != 0) {
+          if (i - start >= minrun) {
+            sum = fn_82AFF398(a, b, off + arr, i - start, p6, p7, p8) + sum;
           }
-          iVar6 = uVar9 << 3;
-          uVar11 = uVar9;
+          off = i << 3;
+          start = i;
         }
       }
-      if (*(int *)(iVar10 + 4) == 0) {
-        uVar11 = uVar9 + 1;
-        iVar6 = (8 - param_3) + iVar10;
+      if (((unsigned int *)q)[1] == 0) {
+        start = i + 1;
+        off = (8 - arr) + q;
       }
-      uVar9 = uVar9 + 1;
-      iVar10 = iVar10 + 8;
-    } while (uVar9 < param_4);
+      i = i + 1;
+      q = q + 8;
+    } while (i < n);
   }
-  param_4 = param_4 - uVar11;
-  if ((param_4 != 0) && (param_5 <= param_4)) {
-    lVar3 = fn_82AFF398(param_1,param_2,uVar11 * 8 + param_3,param_4,param_6,param_7,param_8);
-    lVar7 = lVar3 + lVar7;
+  n = n - start;
+  if (n != 0 && n >= minrun) {
+    sum = fn_82AFF398(a, b, start * 8 + arr, n, p6, p7, p8) + sum;
   }
-  return lVar7;
+  return sum;
 }
-

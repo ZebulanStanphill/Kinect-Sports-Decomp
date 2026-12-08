@@ -1,93 +1,104 @@
-extern int fn_82BD7F18();
-extern int fn_82BDC9A8();
-extern int fn_82F68CC0();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Hd_82BD76F0 { int f0; unsigned f4; unsigned f8; unsigned fc; } Hd_82BD76F0;
+typedef struct Nd_82BD76F0 { Hd_82BD76F0 *head; int f4; unsigned f8; } Nd_82BD76F0;
+typedef struct Cfg_82BD76F0 { char p0[0x18]; unsigned f18; } Cfg_82BD76F0;
+typedef struct Mid_82BD76F0 { int f0, f4; Nd_82BD76F0 *f8; } Mid_82BD76F0;
+typedef struct Obj_82BD76F0 {
+  int f0; Mid_82BD76F0 *f4; Nd_82BD76F0 *a[2]; int b[2]; Cfg_82BD76F0 *f18;
+  char p1c[0x24]; char f40[1];
+} Obj_82BD76F0;
+extern void *memcpy(void *, const void *, unsigned);
+extern void fn_82BDC9A8(void *, int, void *, void *);
+extern Nd_82BD76F0 *fn_82BD7F18(void *, void *);
 
-
-unsigned __int64 fn_82BD76F0(int param_1,int param_2)
-
+int fn_82BD76F0(Obj_82BD76F0 *param_1, int param_2)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  __int64 lVar10;
-  int aiStack_70 [28];
-  
-  piVar3 = *(int **)(*(int *)(param_1 + 4) + 8);
-  iVar7 = 0;
-  uVar8 = 1;
-  lVar10 = 2;
-  piVar9 = aiStack_70;
-  piVar4 = (int *)(param_1 + 8);
-  do {
-    if (*piVar4 == 0) {
-      *piVar9 = 0;
+  Nd_82BD76F0 *p = param_1->f4->f8;
+  unsigned cnt = 0;
+  int ret = 1;
+  int k;
+  Nd_82BD76F0 *tmp[2];
+  Nd_82BD76F0 **pt = tmp;
+  Nd_82BD76F0 **pa = param_1->a;
+  int *pb = param_1->b;
+  for (k = 2; k != 0; k--) {
+    if (*pa != 0) {
+      if (*pb == 1) {
+        *pt = (Nd_82BD76F0 *)(*pa)->f8;
+      } else {
+        *pt = 0;
+      }
+      if (*pt != 0) cnt++;
+    } else {
+      *pt = 0;
     }
-    else {
-      if (piVar4[2] == 1) {
-        *piVar9 = *(int *)(*piVar4 + 8);
-      }
-      else {
-        *piVar9 = 0;
-      }
-      if (*piVar9 != 0) {
-        iVar7 = iVar7 + 1;
-      }
-    }
-    piVar4 = piVar4 + 1;
-    piVar9 = piVar9 + 1;
-    lVar10 = lVar10 + -1;
-  } while (lVar10 != 0);
-  if ((piVar3 != (int *)0x0) && (iVar7 != 0)) {
-    while ((uVar8 = 0, param_2 != 0 &&
-           ((param_2 = param_2 + -1, piVar3 != (int *)0x0 && (iVar7 != 0))))) {
-      fn_82F68CC0(param_1 + 0x1e80,
-                   (unsigned __int64)*(unsigned int *)(*piVar3 + 8) + (unsigned __int64)*(unsigned int *)(*piVar3 + 4),
-                   *(unsigned int *)(*(int *)(param_1 + 0x18) + 0x18));
-      fn_82BDC9A8(param_1 + 0x40,0,param_1 + 0x1e80,param_1 + 0x2100);
-      piVar9 = aiStack_70;
-      lVar10 = 2;
-      piVar4 = (int *)(param_1 + 8);
-      do {
-        piVar1 = (int *)*piVar9;
-        if (piVar1 != (int *)0x0) {
-          fn_82F68CC0((unsigned __int64)*(unsigned int *)(*piVar1 + 8) + (unsigned __int64)*(unsigned int *)(*piVar1 + 4),
-                       param_1 + 0x2100,0x28);
-          iVar2 = *piVar1;
-          uVar6 = *(unsigned int *)(iVar2 + 0xc);
-          if (*(int *)(iVar2 + 4) + 0x28U < *(unsigned int *)(iVar2 + 0xc)) {
-            uVar6 = *(int *)(iVar2 + 4) + 0x28;
+    pa++;
+    pb++;
+    pt++;
+  }
+  if (p != 0 && cnt != 0) {
+    while (ret = 0, param_2 != 0 && (param_2 = param_2 - 1, p != 0 && cnt != 0)) {
+      Nd_82BD76F0 **q = tmp;
+      Nd_82BD76F0 **sl = param_1->a;
+      memcpy((char *)param_1 + 0x1e80, (void *)(p->head->f8 + p->head->f4), param_1->f18->f18);
+      fn_82BDC9A8((char *)param_1 + 0x40, 0, (char *)param_1 + 0x1e80, (char *)param_1 + 0x2100);
+      for (k = 2; k != 0; k--) {
+        Nd_82BD76F0 *n = *q;
+        if (n != 0) {
+          unsigned v;
+          memcpy((void *)(n->head->f8 + n->head->f4), (char *)param_1 + 0x2100, 0x28);
+          {
+            unsigned c = n->head->fc;
+            v = n->head->f4 + 0x28;
+            if (v < c) c = v;
+            n->head->f4 = c;
+            v = c;
           }
-          *(unsigned int *)(iVar2 + 4) = uVar6;
-          if (uVar6 == *(unsigned int *)(*piVar1 + 0xc)) {
-            iVar2 = fn_82BD7F18(*piVar4,piVar1);
-            *piVar9 = iVar2;
-            if (iVar2 == 0) {
-              iVar7 = iVar7 + -1;
-            }
+          if (v == n->head->fc) {
+            *q = fn_82BD7F18(*sl, n);
+            if (*q == 0) cnt--;
           }
         }
-        lVar10 = lVar10 + -1;
-        piVar4 = piVar4 + 1;
-        piVar9 = piVar9 + 1;
-      } while (lVar10 != 0);
-      iVar2 = *piVar3;
-      uVar5 = *(int *)(iVar2 + 4) + *(int *)(*(int *)(param_1 + 0x18) + 0x18);
-      uVar6 = *(unsigned int *)(iVar2 + 0xc);
-      if (uVar5 < *(unsigned int *)(iVar2 + 0xc)) {
-        uVar6 = uVar5;
+        sl++;
+        q++;
       }
-      *(unsigned int *)(iVar2 + 4) = uVar6;
-      if (uVar6 == *(unsigned int *)(*piVar3 + 0xc)) {
-        piVar3 = (int *)fn_82BD7F18(*(unsigned int *)(param_1 + 4),piVar3);
+      {
+        unsigned c = p->head->fc;
+        unsigned v = p->head->f4 + param_1->f18->f18;
+        if (v < c) c = v;
+        p->head->f4 = c;
+        v = c;
+        if (v == p->head->fc) {
+          p = fn_82BD7F18(param_1->f4, p);
+        }
       }
     }
   }
-  return uVar8;
+  return ret;
 }
-

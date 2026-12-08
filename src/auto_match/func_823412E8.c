@@ -1,118 +1,109 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82338F48();
-extern void fn_823414A0();
-extern void fn_82F50D88(unsigned int, __vector4);
-extern float lbl_8218E8FC;
-extern float lbl_821916FC;
-extern float lbl_82193AD8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+typedef struct Model_823412E8 {
+    char pad0[0x20];
+    void *instance;
+} Model_823412E8;
 
-__vector4 fn_823412E8(unsigned int r3)
+typedef struct Track_823412E8 {
+    char pad0[0x1c];
+    int active;
+} Track_823412E8;
+
+typedef struct Actor_823412E8 {
+    char pad0[0x24];
+    Model_823412E8 *model;
+    char pad28[0x1a0 - 0x28];
+    Track_823412E8 *track;
+} Actor_823412E8;
+
+typedef struct State_823412E8 {
+    Actor_823412E8 *actor;
+    int ready;
+    char pad8[0xc - 8];
+    int step;
+    int phase;
+    float timer;
+    int count;
+    float delay;
+    float elapsed;
+    float blend;
+    int target;
+    int queued;
+    char pad30[0x38 - 0x30];
+    float offset;
+    char pad3c[0x4c - 0x3c];
+    float speed;
+    char pad50[0x54 - 0x50];
+    int enabled;
+    float x;
+    float y;
+    float z;
+    float scale;
+} State_823412E8;
+
+typedef struct Self_823412E8 {
+    char pad0[0xc];
+    State_823412E8 *state;
+} Self_823412E8;
+
+extern unsigned int lbl_83265A28;
+extern void fn_82F50D88(void *instance, __vector4 color, float a, float b, float c, int flags);
+extern void fn_823414A0(Self_823412E8 *self);
+extern void fn_82338F48(Actor_823412E8 *actor, int flag);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v11, v12, v13;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    *(double *)((stack + (-40))) = (double)(f30);
-    *(double *)((stack + (-32))) = (double)(f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r8 = 2;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r30 = 1;
-    *(unsigned int *)(((char *)(r9) + (16))) = (unsigned int)(r8);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r31 = r3;
-    f31 = (double)(*(const float *)((r11)));
-    *(float *)(((char *)(r8) + (20))) = (float)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r30);
-    f30 = (double)(*(const float *)(((char *)(r9) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    if (((r10) == (0))) goto L_82341398;
-    r8 = 4;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r7 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    f3 = f30;
-    f2 = f30;
-    f1 = f30;
-    v13 = __lvlx((const void *)(r9), (int)(4));
-    v12 = v13;
-    v11 = v13;
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v1 = v12;
-    v1 = __vrlimi(v1, v11, 0x3, 2);
-    fn_82F50D88(r3, v1);
-    r3 = r31;
-    fn_823414A0(r3);
-L_82341398:
-    r11 = 0x00190000u;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r8 = (unsigned int)&lbl_83265A28;
-    r6 = r11 | 0x660Du;
-    r11 = (unsigned int)&lbl_821916FC;
-    r10 = 0;
-    r7 = (unsigned int)&lbl_8218E8FC;
-    *(unsigned int *)(((char *)(r9) + (24))) = (unsigned int)(r10);
-    r5 = (unsigned int)&lbl_82193AD8;
-    r4 = 1;
-    f13 = (double)(*(const float *)((&lbl_821916FC)));
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r11 = (unsigned int)((int)r11 * (int)r6);
-    f0 = (double)(*(const float *)((&lbl_8218E8FC)));
-    r7 = (unsigned int)&lbl_82193AD8;
-    r11 = r11 + (1013907456);
-    r11 = r11 + (-3233);
-    f12 = (double)(*(const float *)(((char *)(r7) + (40))));
-    r7 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    r11 = r7 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    f11 = (double)(*(const float *)((stack + (80))));
-    f11 = (double)(float)(f11 - f30);
-    f0 = (double)(float)(f11 * f0 + f13);
-    *(float *)(((char *)(r9) + (28))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (36))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (32))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (76))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (56))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r11) + (88))) = (float)(f31);
-    *(float *)(((char *)(r11) + (92))) = (float)(f31);
-    *(unsigned int *)(((char *)(r11) + (84))) = (unsigned int)(r30);
-    *(float *)(((char *)(r11) + (96))) = (float)(f31);
-    *(float *)(((char *)(r11) + (100))) = (float)(f12);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (416))));
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    fn_82338F48(r3, r4);
-    f30 = (double)(*(const double *)((stack + (-40))));
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+static float RandomUnit(void)
+{
+    union {
+        unsigned int bits;
+        float value;
+    } u;
+
+    lbl_83265A28 = lbl_83265A28 * 1664525 + 1013904223;
+    u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return u.value - 1.0f;
+}
+
+void fn_823412E8(Self_823412E8 *self)
+{
+    Model_823412E8 *model;
+    State_823412E8 *state;
+
+    self->state->phase = 2;
+    self->state->timer = 0.0f;
+    self->state->ready = 1;
+    model = self->state->actor->model;
+    if (model != 0) {
+        fn_82F50D88(model->instance, VectorSet(1.0f, 1.0f, 1.0f, 0.0f), 1.0f, 1.0f, 1.0f, 0);
+        fn_823414A0(self);
+    }
+    state = self->state;
+    state->count = 0;
+    state->delay = RandomUnit() * 4.0f + 2.0f;
+    self->state->step = 0;
+    self->state->blend = 0.0f;
+    self->state->target = 0;
+    self->state->elapsed = 0.0f;
+    self->state->queued = 0;
+    self->state->speed = 0.0f;
+    self->state->offset = 0.0f;
+    state = self->state;
+    state->x = 0.0f;
+    state->y = 0.0f;
+    state->enabled = 1;
+    state->z = 0.0f;
+    state->scale = 0.75f;
+    self->state->actor->track->active = 0;
+    fn_82338F48(self->state->actor, 1);
 }

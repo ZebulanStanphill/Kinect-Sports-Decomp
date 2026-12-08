@@ -1,70 +1,68 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct String_822C4A30 {
+    char buf[16];
+    unsigned int size;
+    unsigned int res;
+} String_822C4A30;
 
-extern void fn_822B8700();
-extern int fn_822BD338();
-extern void fn_827F57E8();
+typedef struct Named_822C4A30 {
+    int pad0;             /* 0x00 */
+    String_822C4A30 name; /* 0x04 */
+} Named_822C4A30;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Contact_822C4A30 {
+    Named_822C4A30 *first;  /* 0x00 */
+    int pad4;               /* 0x04 */
+    Named_822C4A30 *second; /* 0x08 */
+} Contact_822C4A30;
 
-void fn_822C4A30(int param_1,int *param_2)
+typedef struct Tween_822C4A30 {
+    char pad0[0x108];
+    float rate; /* 0x108 */
+} Tween_822C4A30;
 
+typedef struct Actor_822C4A30 {
+    char pad0[0x10];
+    Tween_822C4A30 *tween; /* 0x10 */
+    char pad14[0x60 - 0x14];
+    int settled; /* 0x60 */
+} Actor_822C4A30;
+
+typedef struct Owner_822C4A30 {
+    char pad0[0x118];
+    Actor_822C4A30 *actor; /* 0x118 */
+} Owner_822C4A30;
+
+extern unsigned char fn_822BD338(const String_822C4A30 *left, const char *right);
+extern void fn_827F57E8(Tween_822C4A30 *self, float target, float duration);
+extern void fn_822B8700(Actor_822C4A30 *actor, int value);
+
+static __forceinline void SetRate(Tween_822C4A30 *tween, float rate)
 {
-  int iVar1;
-  void *pvVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  
-  uVar3 = fn_822BD338((void *)(*param_2 + 4),"msmd");
-  if ((uVar3 & 0xff) == 0) {
-    uVar3 = fn_822BD338((void *)(*param_2 + 4),"msmd_norotation");
-    if ((uVar3 & 0xff) != 0) {
-      iVar1 = *(int *)(param_1 + 0x118);
-      fn_827F57E8(*(void **)(iVar1 + 0x10),1.0,4.0);
-      pvVar2 = *(void **)(param_1 + 0x118);
-      *(undefined4 *)(*(int *)(iVar1 + 0x10) + 0x108) = 0x3e800000;
-      fn_822B8700(pvVar2,1);
-      uVar5 = 0;
-      goto LAB_822c4b64;
+    tween->rate = rate;
+}
+
+void fn_822C4A30(Owner_822C4A30 *self, Contact_822C4A30 *contact)
+{
+    Actor_822C4A30 *actor;
+
+    if (fn_822BD338(&contact->first->name, "msmd")) {
+        actor = self->actor;
+        fn_827F57E8(actor->tween, 1.0f, 4.0f);
+        SetRate(actor->tween, 0.25f);
+        fn_822B8700(self->actor, 1);
+        self->actor->settled = 1;
+    } else if (fn_822BD338(&contact->first->name, "msmd_norotation")) {
+        actor = self->actor;
+        fn_827F57E8(actor->tween, 1.0f, 4.0f);
+        SetRate(actor->tween, 0.25f);
+        fn_822B8700(self->actor, 1);
+        self->actor->settled = 0;
+    } else if (fn_822BD338(&contact->second->name, "msmd_norotation") ||
+               fn_822BD338(&contact->second->name, "msmd")) {
+        actor = self->actor;
+        fn_827F57E8(actor->tween, 0.0f, 4.0f);
+        SetRate(actor->tween, 0.25f);
+        fn_822B8700(self->actor, 0);
+        self->actor->settled = 1;
     }
-    uVar3 = fn_822BD338((void *)(param_2[2] + 4),"msmd_norotation");
-    if (((uVar3 & 0xff) == 0) &&
-       (uVar3 = fn_822BD338((void *)(param_2[2] + 4),"msmd"), (uVar3 & 0xff) == 0)) {
-      return;
-    }
-    iVar1 = *(int *)(param_1 + 0x118);
-    fn_827F57E8(*(void **)(iVar1 + 0x10),0.0,4.0);
-    iVar4 = 0;
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 0x118);
-    fn_827F57E8(*(void **)(iVar1 + 0x10),1.0,4.0);
-    iVar4 = 1;
-  }
-  pvVar2 = *(void **)(param_1 + 0x118);
-  *(undefined4 *)(*(int *)(iVar1 + 0x10) + 0x108) = 0x3e800000;
-  fn_822B8700(pvVar2,iVar4);
-  uVar5 = 1;
-LAB_822c4b64:
-  *(undefined4 *)(*(int *)(param_1 + 0x118) + 0x60) = uVar5;
-  return;
 }

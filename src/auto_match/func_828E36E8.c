@@ -1,19 +1,20 @@
-extern int fn_8288CBD8();
-extern unsigned int stack0x0000001c;
-
-
-void fn_828E36E8(int *param_1,int *param_2)
-
+struct Obj_828E36E8;
+typedef struct Vt_828E36E8 { int pad[3]; int (*f0c)(struct Obj_828E36E8 *); } Vt_828E36E8;
+typedef struct Obj_828E36E8 {
+    Vt_828E36E8 *vt;
+    int f4;
+    int p8, pc, p10, p14;
+    int f18;
+    char pad[0x30 - 0x1c];
+    int f30;
+} Obj_828E36E8;
+extern void fn_8288CBD8(int *, Obj_828E36E8 **);
+void fn_828E36E8(Obj_828E36E8 *a, Obj_828E36E8 *b)
 {
-  int iVar1;
-  int *piStack0000001c;
-  
-  param_2[1] = param_1[1];
-  piStack0000001c = param_2;
-  (**(int (***)())(*param_2 + 0xc))(param_2);
-  iVar1 = (**(int (***)())(*param_1 + 0xc))(param_1);
-  param_2[0xc] = iVar1;
-  fn_8288CBD8(param_1 + 6,&stack0x0000001c);
-  return;
+    Obj_828E36E8 *t[1];
+    t[0] = b;
+    b->f4 = a->f4;
+    b->vt->f0c(b);
+    b->f30 = a->vt->f0c(a);
+    fn_8288CBD8(&a->f18, &t[0]);
 }
-

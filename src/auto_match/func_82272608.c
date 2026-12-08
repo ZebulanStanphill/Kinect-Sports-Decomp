@@ -1,75 +1,94 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_50;
-extern float fRam831d1028;
-extern int fn_82271B78();
-extern int fn_82271C18();
-extern int fn_82272938();
-extern int fn_82279C58();
-extern unsigned int lbl_8326B394;
+typedef struct { char pad0[0x14]; int f14; } Sub_82272608;
+typedef struct { int f0; int f4; char pad8[0x28 - 8]; int f28; char pad2c[0x10b4 - 0x2c]; unsigned int f10b4; } Slot_82272608;
+typedef struct { char pad0[0xc]; unsigned int *begin; unsigned int *end; } List_82272608;
+typedef struct { char pad0[4]; Slot_82272608 *slot; } Pair_82272608;
+typedef struct { char pad0[0x1a4]; int f1a4; } Target_82272608;
+typedef struct {
+  Target_82272608 *target;
+  char pad4[0x4c - 4];
+  List_82272608 *list;
+  unsigned int key;
+  char pad54[0x68 - 0x54];
+  float f68;
+  char pad6c[0x98 - 0x6c];
+  int f98;
+  char pad9c[4];
+  int fa0;
+  char pad_a4[4];
+  Pair_82272608 *fa8;
+  char padac[0xbc - 0xac];
+  int fbc;
+  int fc0;
+  int fc4;
+  char padc8[0xd0 - 0xc8];
+  int fd0;
+  char padd4[4];
+  unsigned int fd8;
+  int fdc;
+} Obj_82272608;
+extern struct { char pad[0xa8]; float f; } lbl_831D0F80;
+extern struct { char pad[0x24]; int f24; } lbl_8326B370;
+extern int fn_82279C58(void *, int);
+extern void fn_82271B78(Obj_82272608 *, int, int, int, int);
+extern void fn_82271C18(Obj_82272608 *, int, int, int);
+extern void fn_82272938(Obj_82272608 *, int, int);
 
-
-int fn_82272608(int *param_1)
-
+int fn_82272608(Obj_82272608 *o)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  int *piVar5;
-  int iVar6;
-  bool bVar7;
-  unsigned char auStack_50 [80];
-  
-  iVar6 = param_1[0x28];
-  iVar1 = *(int *)(param_1[0x2a] + 4);
-  if (param_1[0x26] != 0) {
-    if (*(int *)(iVar1 + 0xc) != 0) {
-      uVar2 = *(unsigned int *)(iVar1 + 0x30);
-      iVar3 = param_1[0x2f];
-      uVar4 = fn_82279C58(auStack_50);
-      fn_82271B78(param_1,uVar4,iVar3 == 0,0,uVar2);
+  char buf[16];
+  int ret = o->fa0;
+  Slot_82272608 *s = (Slot_82272608 *)((char *)o->fa8->slot + 8);
+  int found;
+  unsigned int *p;
+  if (o->f98 != 0) {
+    int a, b;
+    if (s->f4 != 0) {
+      a = s->f28;
+      b = o->fbc;
+      fn_82271B78(o, fn_82279C58(buf, s->f4), b == 0, 0, a);
     }
-    param_1[0x30] = 1;
-    bVar7 = false;
-    param_1[0x31] = 1;
-    param_1[0x34] = 1;
-    if (*(int *)(iVar1 + 0xc) != 0) {
-      bVar7 = *(int *)(*(int *)(iVar1 + 0xc) + 0x14) != 0;
-    }
-    fn_82271C18(param_1,3,*(unsigned int *)(iVar1 + 8),bVar7);
-  }
-  if (fRam831d1028 <= (float)param_1[0x1a]) {
-    if ((*(int *)(iVar1 + 0x10bc) == 0) || (*(int *)(iVar1 + 0x30) == 0)) {
-      if (*param_1 != 0) {
-        if (param_1[0x36] != 0) {
-          param_1[0x36] = 0;
-          *(unsigned int *)(*param_1 + 0x1a4) = lbl_8326B394;
-        }
-        param_1[0x37] = 0;
+    o->fc0 = 1;
+    o->fc4 = 1;
+    o->fd0 = 1;
+    {
+      int flag = 0;
+      if (s->f4 != 0) {
+        flag = ((Sub_82272608 *)s->f4)->f14 != 0;
       }
-    }
-    else {
-      fn_82272938(param_1,*(int *)(iVar1 + 0x10bc),*(unsigned int *)(iVar1 + 8));
+      fn_82271C18(o, 3, s->f0, flag);
     }
   }
-  piVar5 = *(int **)(param_1[0x13] + 0xc);
-  do {
-    if (piVar5 == *(int **)(param_1[0x13] + 0x10)) {
-      bVar7 = false;
-LAB_8227274c:
-      if (!bVar7) {
-        iVar6 = 2;
-        param_1[0x14] = 0;
+  if (!(o->f68 < lbl_831D0F80.f)) {
+    if (s->f10b4 != 0 && s->f28 != 0) {
+      fn_82272938(o, s->f10b4, s->f0);
+    } else if (o->target != 0) {
+      if (o->fd8 != 0) {
+        o->fd8 = 0;
+        o->target->f1a4 = lbl_8326B370.f24;
       }
-      return iVar6;
+      o->fdc = 0;
     }
-    if (*piVar5 == param_1[0x14]) {
-      bVar7 = true;
-      goto LAB_8227274c;
+  }
+  {
+    unsigned int key = o->key;
+    unsigned int *end;
+    p = o->list->begin;
+    end = o->list->end;
+    for (;;) {
+      if (p == end) {
+        found = 0;
+        break;
+      }
+      if (*p == key) {
+        found = 1;
+        break;
+      }
+      p++;
     }
-    piVar5 = piVar5 + 1;
-  } while( true );
+  }
+  if (!(found & 0xff)) {
+    ret = 2;
+    o->key = 0;
+  }
+  return ret;
 }
-

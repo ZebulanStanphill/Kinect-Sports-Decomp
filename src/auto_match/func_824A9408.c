@@ -1,104 +1,81 @@
-#include "xdk/vectorintrinsics.h"
+// Upright test: with the check enabled, the four limb segments (joints 14->12, 18->16, 12->13 and
+// 16->17 of the pose) must each be aligned with the up axis (reserved register
+// 72) to at least the threshold (|dot| >= threshold); returns 1 when the check is off.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-__vector4 fn_824A9408(unsigned int r3, unsigned int r4)
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+double fabs(double x);
+
+typedef struct Joint_824A9408 {
+    __vector4 position;             // 0x00
+    char pad10[0x30];
+} Joint_824A9408;
+
+typedef struct Pose_824A9408 {
+    Joint_824A9408 joints[20];      // 0x00
+} Pose_824A9408;
+
+typedef struct Body_824A9408 {
+    char pad0[0x40];
+    Pose_824A9408 *pose;            // 0x40
+} Body_824A9408;
+
+typedef struct Check_824A9408 {
+    char pad0[0x3c];
+    int enabled;                    // 0x3c
+    float threshold;                // 0x40
+} Check_824A9408;
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11;
-    double f0, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v18, v19, v20, v21, v24, v25, v26, v27, v28, v29, v30, v31, v72;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
-    if (((r11) != (0))) goto L_824A941C;
-    r3 = 1;
-    return;
-L_824A941C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (64))));
-    r10 = 768;
-    r9 = 896;
-    v0 = __vspltisw(0x1);
-    r8 = 1024;
-    v4 = __vspltisw(0x0);
-    r7 = 1152;
-    f0 = (double)(*(const float *)(((char *)(r3) + (64))));
-    r6 = 832;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (768)));
-    r10 = 1088;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (896)));
-    v0 = __vcfsx(v0, 0x1);
-    v21 = __vsubfp(v13, v12);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (1024)));
-    v12 = *(const __vector4 *)(((const char *)(r11) + (1152)));
-    r9 = ((unsigned int)stack) + (-48);
-    v20 = __vsubfp(v11, v12);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (832)));
-    v19 = __vsubfp(v12, v13);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (1088)));
-    v18 = __vsubfp(v13, v11);
-    r11 = ((unsigned int)stack) + (-48);
-    r10 = ((unsigned int)stack) + (-32);
-    r8 = ((unsigned int)stack) + (-16);
-    v2 = __vmsum3fp(v21, v21);
-    v31 = __vmsum3fp(v20, v20);
-    v29 = __vmsum3fp(v19, v19);
-    v28 = __vmsum3fp(v18, v18);
-    v13 = __vrsqrtefp(v2);
-    v6 = v2;
-    v25 = __vcmpeqfp(v2, v4);
-    v12 = __vrsqrtefp(v31);
-    v7 = v31;
-    v11 = __vrsqrtefp(v29);
-    v8 = v29;
-    v30 = __vmulfp(v28, v0);
-    v9 = v28;
-    v10 = __vrsqrtefp(v28);
-    v26 = __vcmpeqfp(v31, v4);
-    v27 = __vcmpeqfp(v29, v4);
-    v28 = __vcmpeqfp(v28, v4);
-    v5 = __vmulfp(v2, v0);
-    v3 = __vmulfp(v31, v0);
-    v1 = __vmulfp(v29, v0);
-    v4 = __vmulfp(v13, v13);
-    v2 = __vmulfp(v12, v12);
-    v31 = __vmulfp(v11, v11);
-    v29 = __vmulfp(v10, v10);
-    v24 = __vnmsubfp(v5, v4, v0);
-    v5 = __vnmsubfp(v3, v2, v0);
-    v4 = __vnmsubfp(v1, v31, v0);
-    v0 = __vnmsubfp(v30, v29, v0);
-    v13 = __vmaddfp(v13, v24, v13);
-    v12 = __vmaddfp(v12, v5, v12);
-    v5 = __vmaddfp(v11, v4, v11);
-    v0 = __vmaddfp(v10, v0, v10);
-    v11 = __vmulfp(v21, v13);
-    v12 = __vmulfp(v20, v12);
-    v13 = __vmulfp(v19, v5);
-    v0 = __vmulfp(v18, v0);
-    v10 = __vsel(v11, v6, v25);
-    v11 = __vsel(v12, v7, v26);
-    v12 = __vsel(v13, v8, v27);
-    v10 = __vmsum3fp(v72, v10);
-    v13 = __vsel(v0, v9, v28);
-    v0 = __vmsum3fp(v72, v11);
-    v12 = __vmsum3fp(v72, v12);
-    v13 = __vmsum3fp(v72, v13);
-    *(__vector4 *)(r9) = v10;
-    f13 = (double)(*(const float *)((stack + (-48))));
-    f13 = (f13 < 0.0 ? -f13 : f13);
-    *(__vector4 *)(r11) = v0;
-    *(__vector4 *)(r10) = v12;
-    *(__vector4 *)(r8) = v13;
-    if (((f13) < (f0))) goto L_824A9584;
-    f13 = (double)(*(const float *)((stack + (-48))));
-    f13 = (f13 < 0.0 ? -f13 : f13);
-    if (((f13) < (f0))) goto L_824A9584;
-    f13 = (double)(*(const float *)((stack + (-32))));
-    f13 = (f13 < 0.0 ? -f13 : f13);
-    if (((f13) < (f0))) goto L_824A9584;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    r3 = 1;
-    f13 = (f13 < 0.0 ? -f13 : f13);
-L_824A9584:
-    r3 = 0;
-    return v1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_824A9408(const Check_824A9408 *self, const Body_824A9408 *body)
+{
+    const Pose_824A9408 *pose;
+    __vector4 a, b, c, d;
+    __vector4 da, db, dc, dd;
+    float threshold;
+
+    if (self->enabled == 0) {
+        return 1;
+    }
+    pose = body->pose;
+    threshold = self->threshold;
+    a = Normalize3(__vsubfp(pose->joints[12].position, pose->joints[14].position));
+    b = Normalize3(__vsubfp(pose->joints[16].position, pose->joints[18].position));
+    c = Normalize3(__vsubfp(pose->joints[13].position, pose->joints[12].position));
+    d = Normalize3(__vsubfp(pose->joints[17].position, pose->joints[16].position));
+    da = __vmsum3fp(__VMXGetReg(72), a);
+    db = __vmsum3fp(__VMXGetReg(72), b);
+    dc = __vmsum3fp(__VMXGetReg(72), c);
+    dd = __vmsum3fp(__VMXGetReg(72), d);
+    return fabs(da.vector4_f32[0]) >= threshold && fabs(db.vector4_f32[0]) >= threshold &&
+           fabs(dc.vector4_f32[0]) >= threshold && fabs(dd.vector4_f32[0]) >= threshold;
 }

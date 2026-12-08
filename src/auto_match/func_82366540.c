@@ -1,54 +1,72 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Source_82366540 Source_82366540;
 
-extern int fn_822BDF10();
+typedef struct SourceVt_82366540 {
+    void *slot0;
+    void *slot4;
+    void *slot8;
+    int (*GetValue)(Source_82366540 *self); /* 0x0c */
+} SourceVt_82366540;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+struct Source_82366540 {
+    SourceVt_82366540 *vt;
+};
 
-void fn_82366540(int param_1,int param_2)
+typedef struct Player_82366540 {
+    char pad0[0xa0];
+    int mirrored; /* 0xa0 */
+    char padA4[0x210 - 0xa4];
+    int id;                      /* 0x210 */
+    char data214[0x3ec - 0x214]; /* 0x214 */
+    Source_82366540 *source;     /* 0x3ec */
+    char pad3F0[0x6b0 - 0x3f0];
+    char data6B0[0x798 - 0x6b0]; /* 0x6b0 */
+    char data798[0x820 - 0x798]; /* 0x798 */
+    char data820[0x858 - 0x820]; /* 0x820 */
+    char data858[0x10];          /* 0x858 */
+} Player_82366540;
 
+typedef struct Profile_82366540 {
+    char pad0[0x148];
+    int field148; /* 0x148 */
+    char pad14C[0x15c - 0x14c];
+    float scaleX; /* 0x15c */
+    float scaleY; /* 0x160 */
+} Profile_82366540;
+
+typedef struct Output_82366540 {
+    char pad0[0x4e0];
+    float scaleX; /* 0x4e0 */
+    float scaleY; /* 0x4e4 */
+    float scaleZ; /* 0x4e8 */
+} Output_82366540;
+
+typedef struct Self_82366540 {
+    void *pad0;
+    Player_82366540 *player;    /* 0x04 */
+    Profile_82366540 **profile; /* 0x08 */
+} Self_82366540;
+
+extern void fn_822BDF10(Output_82366540 *out, int id, void *data214, void *data6B0, void *data820, int value,
+                        void *data798, void *data858, int field148);
+
+void fn_82366540(Self_82366540 *self, Output_82366540 *out)
 {
-  int iVar1;
-  int iVar2;
-  undefined8 uVar3;
-  double dVar4;
-  double dVar5;
-  
-  iVar1 = *(int *)(param_1 + 4);
-  if (*(int *)(iVar1 + 0xa0) == 0) {
-    iVar2 = *(int *)(param_1 + 4);
-    uVar3 = (**(code **)(**(int **)(iVar1 + 0x3ec) + 0xc))();
-    fn_822BDF10(param_2,*(undefined4 *)(iVar2 + 0x210),iVar2 + 0x214,iVar2 + 0x6b0,iVar2 + 0x820,
-                uVar3,iVar2 + 0x798,iVar2 + 0x858);
-  }
-  else {
-    dVar5 = (double)*(float *)(**(int **)(param_1 + 8) + 0x160);
-    dVar4 = (double)*(float *)(**(int **)(param_1 + 8) + 0x15c);
-    uVar3 = (**(code **)(**(int **)(iVar1 + 0x3ec) + 0xc))();
-    iVar2 = *(int *)(param_1 + 4);
-    fn_822BDF10(param_2,*(undefined4 *)(iVar2 + 0x210),iVar2 + 0x214,iVar2 + 0x6b0,iVar2 + 0x820,
-                uVar3,iVar1 + 0x798,iVar1 + 0x858);
-    *(float *)(param_2 + 0x4e0) = (float)dVar4;
-    *(float *)(param_2 + 0x4e8) = (float)dVar4;
-    *(float *)(param_2 + 0x4e4) = (float)dVar5;
-  }
-  return;
+    if (self->player->mirrored != 0) {
+        Profile_82366540 *profile = *self->profile;
+        float scaleY = profile->scaleY;
+        float scaleX = profile->scaleX;
+
+        fn_822BDF10(out, self->player->id, self->player->data214, self->player->data6B0,
+                    self->player->data820, self->player->source->vt->GetValue(self->player->source),
+                    self->player->data798, self->player->data858, profile->field148);
+        out->scaleX = scaleX;
+        out->scaleZ = scaleX;
+        out->scaleY = scaleY;
+    } else {
+        Player_82366540 *player = self->player;
+
+        fn_822BDF10(out, player->id, player->data214, player->data6B0, player->data820,
+                    player->source->vt->GetValue(player->source), player->data798, player->data858,
+                    (*self->profile)->field148);
+    }
 }

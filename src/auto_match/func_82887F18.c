@@ -1,58 +1,46 @@
-extern int fn_8265C9E0();
-extern unsigned int lbl_83213E4C;
-extern unsigned int lbl_83213E50;
-extern unsigned int lbl_83213E54;
+typedef struct {
+    int pad[51];
+    int p[51];
+    int q[51];
+    int a[11][51];
+    int b[11][51];
+} Elem_82887F18;
 
+typedef struct {
+    unsigned char flag;
+    unsigned char rest[64];
+} Flag_82887F18;
 
-void fn_82887F18(unsigned __int64 param_1)
+extern void *fn_8265C9E0(unsigned int size);
+extern int lbl_83213E54[];
 
+void fn_82887F18(int n)
 {
-  int iVar1;
-  unsigned char *puVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  __int64 lVar9;
-  
-  lbl_83213E4C = (unsigned int)param_1;
-  lbl_83213E50 = fn_8265C9E0(param_1 * 0x13ec);
-  lbl_83213E54 = fn_8265C9E0((param_1 & 0x3ffffff) * 0x40 + param_1);
-  uVar6 = (unsigned __int64)lbl_83213E4C;
-  if (0 < (int)lbl_83213E4C) {
-    puVar2 = (unsigned char *)(lbl_83213E54 + -0x41);
-    iVar4 = lbl_83213E50;
-    do {
-      puVar7 = (unsigned int *)(iVar4 + 0x194);
-      lVar9 = 0x33;
-      do {
-        puVar7[-0x32] = 0;
-        puVar7 = puVar7 + 1;
-        *puVar7 = 0;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
-      iVar5 = 0x2ca;
-      do {
-        iVar8 = 0;
-        lVar9 = 0x33;
-        do {
-          iVar3 = iVar5 + -0x231 + iVar8;
-          iVar1 = iVar5 + iVar8;
-          iVar8 = iVar8 + 1;
-          *(unsigned int *)(iVar3 * 4 + iVar4) = 0;
-          *(unsigned int *)(iVar1 * 4 + iVar4) = 0;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-        iVar5 = iVar5 + 0x33;
-      } while (iVar5 < 0x4fb);
-      uVar6 = uVar6 - 1;
-      puVar2 = puVar2 + 0x41;
-      *puVar2 = 0;
-      iVar4 = iVar4 + 0x13ec;
-    } while (uVar6 != 0);
-  }
-  return;
-}
+    int i;
+    int j;
+    int k;
+    int count;
+    Elem_82887F18 *arr;
+    Flag_82887F18 *flags;
 
+    lbl_83213E54[-2] = n;
+    lbl_83213E54[-1] = (int)fn_8265C9E0(n * sizeof(Elem_82887F18));
+    lbl_83213E54[0] = (int)fn_8265C9E0(n * sizeof(Flag_82887F18));
+    count = lbl_83213E54[-2];
+    arr = (Elem_82887F18 *)lbl_83213E54[-1];
+    flags = (Flag_82887F18 *)lbl_83213E54[0];
+    for (i = 0; i < count; i++) {
+        Elem_82887F18 *e = &arr[i];
+        for (j = 0; j < 51; j++) {
+            e->p[j] = 0;
+            e->q[j] = 0;
+        }
+        for (k = 0; k < 11; k++) {
+            for (j = 0; j < 51; j++) {
+                e->a[k][j] = 0;
+                e->b[k][j] = 0;
+            }
+        }
+        flags[i].flag = 0;
+    }
+}

@@ -1,157 +1,123 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Decoder {
+    char pad0000[0x34];
+    int cropped;                    /* 0x34 */
+    char pad0038[0x3890 - 0x38];
+    int widthY;                     /* 0x3890 */
+    int pad3894;
+    int widthUV;                    /* 0x3898 */
+    char pad389c[0x38a8 - 0x389c];
+    unsigned char *srcY;            /* 0x38a8 */
+    unsigned char *srcU;            /* 0x38ac */
+    unsigned char *srcV;            /* 0x38b0 */
+    char pad38b4[0x38cc - 0x38b4];
+    unsigned char *dstY;            /* 0x38cc */
+    unsigned char *dstU;            /* 0x38d0 */
+    unsigned char *dstV;            /* 0x38d4 */
+    char pad38d8[0x38fc - 0x38d8];
+    int dstPitchY;                  /* 0x38fc */
+    int pad3900;
+    int srcPitchY;                  /* 0x3904 */
+    char pad3908[0x3920 - 0x3908];
+    int cropPitchY;                 /* 0x3920 */
+    int cropPitchU;                 /* 0x3924 */
+    int cropPitchV;                 /* 0x3928 */
+    char pad392c[0x3934 - 0x392c];
+    int dstPitchUV;                 /* 0x3934 */
+    int srcPitchUV;                 /* 0x3938 */
+} Decoder;
 
-extern void fn_82A1F248();
-extern int fn_82CAEDF0();
-extern int fn_82CAF0C0();
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-/* WARNING: Inlined function: __savegprlr_17 */
+extern unsigned int fn_82A1F248(unsigned char *p);
+extern void fn_82CAEDF0(unsigned char *src, unsigned char *dst, int width);
+extern void fn_82CAF0C0(unsigned char *src, unsigned char *dst, int width);
 
-void fn_82CD9CA0(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
-                longlong param_5,longlong param_6,longlong param_7,longlong param_8)
-
+void fn_82CD9CA0(int dstY, int dstU, int dstV, int srcY, int srcU, int srcV, int start, int end,
+                 Decoder *dec)
 {
-  uint uVar1;
-  ulonglong uVar2;
-  longlong lVar3;
-  longlong lVar4;
-  longlong lVar5;
-  ulonglong uVar6;
-  uint uVar7;
-  int iVar8;
-  ulonglong uVar9;
-  uint uVar10;
-  ulonglong uVar11;
-  uint uVar12;
-  ulonglong uVar13;
-  ulonglong uVar14;
-  longlong lVar15;
-  ulonglong uVar16;
-  int in_stack_00000054;
-  
-  param_8 = param_8 - param_7;
-  uVar14 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3904);
-  lVar3 = (longlong)*(int *)(in_stack_00000054 + 0x38fc) * (longlong)(int)param_7;
-  lVar15 = (longlong)(int)*(uint *)(in_stack_00000054 + 0x3904) * (longlong)(int)param_7;
-  lVar5 = (longlong)((int)lVar3 >> 2);
-  lVar4 = (longlong)((int)lVar15 >> 2);
-  uVar12 = *(uint *)(in_stack_00000054 + 0x3890);
-  param_3 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38d4) + lVar5 + param_3;
-  param_1 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38cc) + lVar3 + param_1;
-  param_2 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38d0) + lVar5 + param_2;
-  uVar16 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38a8) + lVar15 + param_4;
-  uVar13 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38ac) + lVar4 + param_5;
-  uVar11 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38b0) + lVar4 + param_6;
-  if (*(int *)(in_stack_00000054 + 0x34) == 0) {
-    uVar6 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3938);
-    uVar7 = *(uint *)(in_stack_00000054 + 0x3898);
-    uVar9 = uVar6;
-    uVar10 = uVar7;
-  }
-  else {
-    uVar7 = *(uint *)(in_stack_00000054 + 0x3920);
-    uVar14 = (ulonglong)uVar7;
-    if ((int)uVar7 <= (int)uVar12) {
-      uVar12 = uVar7;
+    unsigned char *dY;
+    unsigned char *dU;
+    unsigned char *dV;
+    unsigned char *sY;
+    unsigned char *sU;
+    unsigned char *sV;
+    int rows;
+    int i;
+    int dstOff;
+    int srcOff;
+    int pitchY;
+    int pitchU;
+    int pitchV;
+    int wY;
+    int wU;
+    int wV;
+    unsigned int flags;
+
+    rows = end - start;
+    wY = dec->widthY;
+    pitchY = dec->srcPitchY;
+    dstOff = start * dec->dstPitchY;
+    srcOff = start * pitchY;
+    dY = dec->dstY + dstOff + dstY;
+    dV = dec->dstV + (dstOff >> 2) + dstV;
+    dU = dec->dstU + (dstOff >> 2) + dstU;
+    sY = dec->srcY + srcOff + srcY;
+    sU = dec->srcU + (srcOff >> 2) + srcU;
+    sV = dec->srcV + (srcOff >> 2) + srcV;
+    if (dec->cropped) {
+        pitchY = dec->cropPitchY;
+        wY = MIN(dec->widthY, dec->cropPitchY);
+        pitchU = dec->cropPitchU;
+        wU = MIN(dec->widthUV, dec->cropPitchU);
+        pitchV = dec->cropPitchV;
+        wV = MIN(dec->widthUV, dec->cropPitchV);
+    } else {
+        pitchU = dec->srcPitchUV;
+        wU = dec->widthUV;
+        pitchV = dec->srcPitchUV;
+        wV = dec->widthUV;
     }
-    uVar7 = *(uint *)(in_stack_00000054 + 0x3898);
-    uVar1 = *(uint *)(in_stack_00000054 + 0x3924);
-    uVar9 = (ulonglong)uVar1;
-    uVar10 = uVar7;
-    if ((int)uVar1 <= (int)uVar7) {
-      uVar10 = uVar1;
+
+    flags = fn_82A1F248(sY);
+    if ((~flags & 0x400) && (~flags & 0x200)) {
+        for (i = 0; i < rows; i++) {
+            fn_82CAEDF0(sY, dY, wY);
+            sY = pitchY + sY;
+            dY = dec->dstPitchY + dY;
+        }
+    } else {
+        for (i = 0; i < rows; i++) {
+            fn_82CAF0C0(sY, dY, wY);
+            sY = pitchY + sY;
+            dY = dec->dstPitchY + dY;
+        }
     }
-    uVar6 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3928);
-    if ((int)*(uint *)(in_stack_00000054 + 0x3928) <= (int)uVar7) {
-      uVar7 = *(uint *)(in_stack_00000054 + 0x3928);
+    flags = fn_82A1F248(sU);
+    if ((~flags & 0x400) && (~flags & 0x200)) {
+        for (i = 0; i < rows; i += 2) {
+            fn_82CAEDF0(sU, dU, wU);
+            sU = pitchU + sU;
+            dU = dec->dstPitchUV + dU;
+        }
+    } else {
+        for (i = 0; i < rows; i += 2) {
+            fn_82CAF0C0(sU, dU, wU);
+            sU = pitchU + sU;
+            dU = dec->dstPitchUV + dU;
+        }
     }
-  }
-  uVar2 = uVar16;
-  fn_82A1F248();
-  iVar8 = (int)param_8;
-  if (((~uVar2 & 0x400) == 0) || ((~uVar2 & 0x200) == 0)) {
-    lVar3 = param_8;
-    if (0 < iVar8) {
-      do {
-        fn_82CAF0C0(uVar16,param_1,uVar12);
-        lVar3 = lVar3 + -1;
-        uVar16 = uVar14 + uVar16;
-        param_1 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38fc) + param_1;
-      } while (lVar3 != 0);
+    flags = fn_82A1F248(sV);
+    if ((~flags & 0x400) && (~flags & 0x200)) {
+        for (i = 0; i < rows; i += 2) {
+            fn_82CAEDF0(sV, dV, wV);
+            sV = pitchV + sV;
+            dV = dec->dstPitchUV + dV;
+        }
+    } else {
+        for (i = 0; i < rows; i += 2) {
+            fn_82CAF0C0(sV, dV, wV);
+            sV = pitchV + sV;
+            dV = dec->dstPitchUV + dV;
+        }
     }
-  }
-  else {
-    lVar3 = param_8;
-    if (0 < iVar8) {
-      do {
-        fn_82CAEDF0(uVar16,param_1,uVar12);
-        lVar3 = lVar3 + -1;
-        uVar16 = uVar14 + uVar16;
-        param_1 = (ulonglong)*(uint *)(in_stack_00000054 + 0x38fc) + param_1;
-      } while (lVar3 != 0);
-    }
-  }
-  uVar14 = uVar13;
-  fn_82A1F248();
-  if (((~uVar14 & 0x400) == 0) || ((~uVar14 & 0x200) == 0)) {
-    if (0 < iVar8) {
-      lVar3 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-      do {
-        fn_82CAF0C0(uVar13,param_2,uVar10);
-        lVar3 = lVar3 + -1;
-        uVar13 = uVar9 + uVar13;
-        param_2 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3934) + param_2;
-      } while (lVar3 != 0);
-    }
-  }
-  else if (0 < iVar8) {
-    lVar3 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-    do {
-      fn_82CAEDF0(uVar13,param_2,uVar10);
-      lVar3 = lVar3 + -1;
-      uVar13 = uVar9 + uVar13;
-      param_2 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3934) + param_2;
-    } while (lVar3 != 0);
-  }
-  uVar13 = uVar11;
-  fn_82A1F248();
-  if (((~uVar13 & 0x400) == 0) || ((~uVar13 & 0x200) == 0)) {
-    if (0 < iVar8) {
-      lVar3 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-      do {
-        fn_82CAF0C0(uVar11,param_3,uVar7);
-        lVar3 = lVar3 + -1;
-        uVar11 = uVar6 + uVar11;
-        param_3 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3934) + param_3;
-      } while (lVar3 != 0);
-    }
-  }
-  else if (0 < iVar8) {
-    lVar3 = ((param_8 - 1U & 0xffffffff) >> 1) + 1;
-    do {
-      fn_82CAEDF0(uVar11,param_3,uVar7);
-      lVar3 = lVar3 + -1;
-      uVar11 = uVar6 + uVar11;
-      param_3 = (ulonglong)*(uint *)(in_stack_00000054 + 0x3934) + param_3;
-    } while (lVar3 != 0);
-  }
-  return;
 }

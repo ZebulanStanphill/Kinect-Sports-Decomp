@@ -1,136 +1,77 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Image_82E4F0C8 {
+    char pad0[0x388c];
+    int width; /* 0x388c */
+    char pad3890[4];
+    int chromaWidth; /* 0x3894 */
+    char pad3898[0xc];
+    int yOffset;      /* 0x38a4 */
+    int uOffset;      /* 0x38a8 */
+    int vOffset;      /* 0x38ac */
+    int chromaRows;   /* 0x38b0 */
+    int chromaStride; /* 0x38b4 */
+    char pad38b8[4];
+    int pitch;        /* 0x38bc */
+    int rowPairPitch; /* 0x38c0 */
+    int srcOffset;    /* 0x38c4 */
+    char pad38c8[0x5c];
+    int stride; /* 0x3924 */
+    char pad3928[0x30];
+    int chromaMode;  /* 0x3958 */
+    int resample;    /* 0x395c */
+    int interpolate; /* 0x3960 */
+} Image_82E4F0C8;
 
-extern int fn_82EDDA58();
-extern void fn_82EDF558();
-extern int fn_82EDF600();
+extern void fn_82EDF558(unsigned char *, unsigned char *, int, int, int, int, int, int);
+extern void fn_82EDF600(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int, int, int,
+                        int, int, int, int, int);
+extern void fn_82EDDA58(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int, int, int,
+                        int, int, int, int, int, unsigned char);
 
-void fn_82E4F0C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+void fn_82E4F0C8(unsigned char *src, unsigned char *y, unsigned char *u, unsigned char *v, int start, int end,
+                 Image_82E4F0C8 *image)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    int stride = image->stride;
+    int yStart = stride * start;
+    int uvStart = yStart / 4;
+    int rows = end - start;
+    int chromaStride = stride / 2;
+    int yPairStride = stride * 2;
+    int row;
 
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (14628))));
-    r31 = r9;
-    r27 = r5;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (14524))));
-    r10 = (unsigned int)((int)r23 * (int)r7);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (14532))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14504))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14508))));
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14684))));
-    r30 = r7;
-    r25 = r8 - r7;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14500))));
-    r28 = r8;
-    r11 = (unsigned int)((int)r10 >> 2);
-    r8 = (unsigned int)((int)r5 * (int)r30);
-    r11 = r11;
-    r9 = r8 + r9;
-    r8 = r7 + r10;
-    r10 = r29 + r11;
-    r7 = (unsigned int)((int)r23 >> 1);
-    r11 = r26 + r11;
-    r29 = r9 + r3;
-    r24 = r7;
-    r4 = r8 + r4;
-    r27 = r10 + r27;
-    r26 = r11 + r6;
-    r3 = (r23 << 1);
-    if (((r24) == (0))) goto L_82E4F1EC;
-    r11 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14476))));
-    r10 = r25;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14628))));
-    r8 = 1;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r7 = 2;
-    r3 = r29;
-    fn_82EDF558(r3, r4, r5, r6, r7, r8, r9, r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14688))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14680))));
-    r9 = 4;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14524))));
-    r10 = 1;
-    r6 = r26;
-    r5 = r27;
-    r3 = r29 + (1);
-    if (((r10) == (0))) goto L_82E4F1C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14516))));
-    r4 = 0;
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14512))));
-    *(unsigned char *)((stack + (119))) = (unsigned char)(r4);
-    r4 = r29 + (3);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r25);
-    r3 = (unsigned int)fn_82EDDA58(r3, r4, r5);
-    return;
-L_82E4F1C4:
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14484))));
-    r11 = 1;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r4);
-    r4 = r29 + (3);
-    r3 = (unsigned int)fn_82EDF600(r3, r4, r5);
-    return;
-L_82E4F1EC:
-    if (((int)(r25) <= (int)(0))) goto L_82E4F2B0;
-    r11 = r25 + (-1);
-    r11 = (r11 >> 1);
-    r11 = r11 + (1);
-    ctr = r11;
-L_82E4F204:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14524))));
-    r11 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14628))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14484))));
-    r7 = r9 + r29;
-    r8 = r10 + r4;
-    if (((int)(r6) <= (int)(0))) goto L_82E4F248;
-    r10 = r29 + (-1);
-L_82E4F228:
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (2))));
-    *(unsigned char *)(((const char *)(r11) + (int)(r27))) = (unsigned char)(r9);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned char *)(((const char *)(r11) + (int)(r26))) = (unsigned char)(r9);
-    r11 = r11 + (1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14484))));
-    if (((int)(r11) < (int)(r6))) goto L_82E4F228;
-L_82E4F248:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14476))));
-    r11 = 0;
-    if (((int)(r10) <= (int)(0))) goto L_82E4F298;
-    r8 = r8 + (-1);
-    r9 = r7 + (-2);
-    r6 = r4 + (1);
-    r10 = r29 + (-2);
-L_82E4F268:
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (2))));
-    *(unsigned char *)(((const char *)(r11) + (int)(r4))) = (unsigned char)(r7);
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned char *)(((const char *)(r6) + (int)(r11))) = (unsigned char)(r7);
-    r11 = r11 + (2);
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (2))));
-    *(unsigned char *)(((char *)(r8) + (1))) = (unsigned char)(r5);
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (4))));
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    *(unsigned char *)(((char *)(r8) + (2))) = (unsigned char)(r7);
-    r8 = (unsigned int)(((char *)(r8) + (2)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14476))));
-    if (((int)(r11) < (int)(r7))) goto L_82E4F268;
-L_82E4F298:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14528))));
-    r4 = r3 + r4;
-    r27 = r24 + r27;
-    r29 = r11 + r29;
-    r26 = r24 + r26;
-    if (--ctr != 0) goto L_82E4F204;
-L_82E4F2B0:
-    return;
+    src += image->pitch * start + image->srcOffset;
+    y += image->yOffset + yStart;
+    u += image->uOffset + uvStart;
+    v += image->vOffset + uvStart;
+    if (image->resample) {
+        fn_82EDF558(src, y, image->pitch, image->stride, 2, 1, image->width, rows);
+        if (image->interpolate) {
+            fn_82EDDA58(src + 1, src + 3, u, v, image->pitch, image->chromaMode, 4, 1, start, end,
+                        image->chromaRows, image->chromaStride, 0);
+        } else {
+            fn_82EDF600(src + 1, src + 3, u, v, image->pitch, image->chromaMode, 4, 1, image->chromaWidth,
+                        rows, 1, 1);
+        }
+    } else {
+        for (row = 0; row < rows; row += 2) {
+            unsigned char *secondSrc = src + image->pitch;
+            unsigned char *secondY = y + image->stride;
+            int i;
+
+            for (i = 0; i < image->chromaWidth; ++i) {
+                u[i] = src[i * 4 + 1];
+                v[i] = src[i * 4 + 3];
+            }
+            for (i = 0; i < image->width; i += 2) {
+                y[i] = src[i * 2];
+                y[i + 1] = src[i * 2 + 2];
+                *secondY++ = secondSrc[0];
+                *secondY++ = secondSrc[2];
+                secondSrc += 4;
+            }
+            y += yPairStride;
+            u += chromaStride;
+            src += image->rowPairPitch;
+            v += chromaStride;
+        }
+    }
 }

@@ -1,60 +1,42 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Slots_82AE5400 {
+    int header[2];
+    unsigned __int64 used[16];
+} Slots_82AE5400;
 
-extern unsigned int fn_82AE5110();
-extern unsigned int fn_82AE5188();
+int fn_82AE5110(unsigned __int64 *bits, unsigned int start, unsigned int *value);
+int fn_82AE5188(unsigned __int64 *bits, unsigned int start, unsigned int *value);
 
-/* WARNING: Inlined function: __savegprlr_29 */
-
-ulonglong fn_82AE5400(int param_1,int param_2,uint param_3,int param_4)
-
+unsigned int fn_82AE5400(Slots_82AE5400 *self, unsigned int index, unsigned int count, int dir)
 {
-  uint uVar1;
-  ulonglong uVar2;
-  uint auStack_30 [4];
-  
-  uVar1 = param_2 << 2;
-  while( true ) {
-    if (param_4 < 1) {
-      uVar1 = fn_82AE5188((void *)(param_1 + 8),uVar1 + 3,auStack_30);
+    unsigned int pos = index * 4;
+    unsigned int value;
+    unsigned int mask;
+    unsigned int result;
+    int bit;
+    for (;;) {
+        if (dir > 0)
+            bit = fn_82AE5110(self->used, pos, &value);
+        else
+            bit = fn_82AE5188(self->used, pos + 3, &value);
+        if (bit == -1) {
+            result = 0xffffffff;
+            goto done;
+        }
+        if (count == 1) {
+            mask = 1 << (bit & 3);
+            break;
+        }
+        if ((unsigned int)((0x4a2932934dcULL >> value >> value >> value) & 7) >= count) {
+            mask = ~value;
+            break;
+        }
+        pos = (bit + dir) & ~3;
+        if (pos + count > 0x400) {
+            result = 0xffffffff;
+            goto done;
+        }
     }
-    else {
-      uVar1 = fn_82AE5110((void *)(param_1 + 8),uVar1,auStack_30);
-    }
-    if (uVar1 == 0xffffffff) {
-      return 0xffffffffffffffff;
-    }
-    if (param_3 == 1) break;
-    uVar2 = (ulonglong)auStack_30[0];
-    if ((ulonglong)param_3 <=
-        (((0x4a2932934dcU >> (uVar2 & 0x7f)) >> (uVar2 & 0x7f)) >> (uVar2 & 0x7f) & 7)) {
-      uVar2 = ~uVar2;
-      goto LAB_82ae54b0;
-    }
-    uVar1 = uVar1 + param_4 & 0xfffffffc;
-    if (0x400 < uVar1 + param_3) {
-      return 0xffffffffffffffff;
-    }
-  }
-  uVar2 = (ulonglong)(uint)(1 << (uVar1 & 3));
-LAB_82ae54b0:
-  return ((ulonglong)uVar1 & 0x3ffffffc) << 2 | uVar2 & 0xffffffff0000000f;
+    result = (bit << 2) & ~0xf | mask & 0xf;
+done:
+    return result;
 }

@@ -1,80 +1,80 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_823C9098();
-extern int fn_823CB830();
-extern double fn_82F65018();
+__vector4 __vsubfp(__vector4 a, __vector4 b);
 
-__vector4 fn_823C6D90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Triple_823C6D90 {
+    float x;
+    float y;
+    float z;
+} Triple_823C6D90;
+
+typedef struct Player_823C6D90 {
+    unsigned short mode; /* 0x00 */
+    char padding2[0x1e];
+    __vector4 position; /* 0x20 */
+} Player_823C6D90;
+
+typedef struct World_823C6D90 {
+    char padding[0x284];
+    Player_823C6D90 *players[2]; /* 0x284 */
+} World_823C6D90;
+
+typedef struct Unit_823C6D90 {
+    char padding[0x2c];
+    int side; /* 0x2c */
+} Unit_823C6D90;
+
+typedef struct Self_823C6D90 {
+    char padding[0x1c0];
+    __vector4 focus; /* 0x1c0 */
+    char padding1d0[0x70];
+    World_823C6D90 *world; /* 0x240 */
+    char padding244[0x1c];
+    void *useTarget; /* 0x260 */
+    char padding264[0x3c];
+    void *rig; /* 0x2a0 */
+} Self_823C6D90;
+
+extern void fn_823CB830(Unit_823C6D90 *unit, void *rig, __vector4 *position, __vector4 *offset,
+                        Triple_823C6D90 *scale, int flags);
+extern void fn_823C9098(__vector4 position, float x, __vector4 offset, float y, float z, __vector4 *target,
+                        Triple_823C6D90 *angles);
+extern double fn_82F65018(double y, double x);
+
+void fn_823C6D90(Self_823C6D90 *self, Unit_823C6D90 *unit, __vector4 *target, Triple_823C6D90 *angles,
+                 int flags)
 {
-    __declspec(align(16)) unsigned char stack[224];
-    unsigned int r8, r10, r11, r28, r29, r30, r31;
-    double f0, f1, f2, f3, f13;
-    __vector4 v0, v1, v2, v126, v127;
+    Triple_823C6D90 scale;
+    __vector4 position;
+    __vector4 offset;
+    __vector4 eye;
+    __vector4 origin;
+    Player_823C6D90 *player;
+    float heading;
 
-    r28 = r4;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (672))));
-    r31 = r3;
-    r30 = r5;
-    r29 = r6;
-    r8 = r7;
-    r7 = ((unsigned int)stack) + (96);
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (112);
-    r3 = r28;
-    r3 = (unsigned int)fn_823CB830(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (44))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (576))));
-    r11 = ((r11 >> 5) & 0x00000001u);
-    r11 = r11 + (161);
-    r11 = (r11 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned short *)((r10)));
-    if (((r11) < (1))) goto L_823C6E0C;
-    if (((r11) == (1))) goto L_823C6E0C;
-    if (((r11) >= (3))) goto L_823C6E14;
-L_823C6E0C:
-    r11 = 32;
-    v127 = *(const __vector4 *)(((const char *)(r10) + (32)));
-L_823C6E14:
-    r11 = ((unsigned int)stack) + (112);
-    r10 = ((unsigned int)stack) + (112);
-    v126 = *(const __vector4 *)(r11);
-    v0 = __vsubfp(v127, v126);
-    *(__vector4 *)(r10) = v0;
-    f13 = (double)(*(const float *)((stack + (112))));
-    f0 = (double)(*(const float *)((stack + (120))));
-    f2 = (-f0);
-    f1 = (-f13);
-    f1 = fn_82F65018(f1, f2);
-    r11 = ((unsigned int)stack) + (128);
-    v1 = v126;
-    r7 = r29;
-    f2 = ((double)(float)(f1));
-    r6 = r30;
-    f3 = (double)(*(const float *)((stack + (104))));
-    f1 = (double)(*(const float *)((stack + (96))));
-    v2 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_823C9098(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (608))));
-    if (((r11) == (0))) goto L_823C6E80;
-    v0 = *(const __vector4 *)(r30);
-    r11 = ((unsigned int)stack) + (112);
-    v0 = __vsubfp(v127, v0);
-    *(__vector4 *)(r11) = v0;
-    goto L_823C6E94;
-L_823C6E80:
-    r11 = 448;
-    r10 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (448)));
-    v0 = __vsubfp(v127, v0);
-    *(__vector4 *)(r10) = v0;
-L_823C6E94:
-    f0 = (double)(*(const float *)((stack + (120))));
-    f13 = (double)(*(const float *)((stack + (112))));
-    f2 = (-f0);
-    f1 = (-f13);
-    f1 = fn_82F65018(f1, f2);
-    f0 = ((double)(float)(f1));
-    *(float *)(((char *)(r29) + (4))) = (float)(f0);
-    return v1;
+    fn_823CB830(unit, self->rig, &position, &offset, &scale, flags);
+    player = self->world->players[unit->side == 0];
+    switch (player->mode) {
+    case 0:
+        origin = player->position;
+        break;
+    case 1:
+        origin = player->position;
+        break;
+    case 2:
+        origin = player->position;
+        break;
+    }
+    eye = position;
+    position = __vsubfp(origin, eye);
+    heading = (float)fn_82F65018(-position.vector4_f32[0], -position.vector4_f32[2]);
+    fn_823C9098(eye, scale.x, offset, heading, scale.z, target, angles);
+    if (self->useTarget != 0) {
+        position = __vsubfp(origin, *target);
+    } else {
+        position = __vsubfp(origin, self->focus);
+    }
+    angles->y = (float)fn_82F65018(-position.vector4_f32[0], -position.vector4_f32[2]);
 }

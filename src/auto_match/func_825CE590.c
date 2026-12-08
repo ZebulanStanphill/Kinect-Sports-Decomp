@@ -1,67 +1,54 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Name_825CE590 {
+    unsigned int hash;
+} Name_825CE590;
 
-extern unsigned int DAT_0000000c;
-extern int fn_8251F720();
-extern unsigned char fn_825200A8();
-extern void fn_82522D98();
-extern int fn_82837D98();
+typedef struct Resource_825CE590 {
+    char pad0[0x14];
+    void *handle;
+} Resource_825CE590;
 
-undefined4 fn_825CE590(int param_1,undefined4 *param_2)
+typedef struct Entry_825CE590 {
+    Name_825CE590 name;
+    Resource_825CE590 *resource;
+    struct Entry_825CE590 *next;
+} Entry_825CE590;
 
+typedef struct Cache_825CE590 {
+    char pad0[0x134];
+    Entry_825CE590 *textures;
+} Cache_825CE590;
+
+extern int fn_825200A8(const Name_825CE590 *a, const Name_825CE590 *b);
+extern void *fn_82522D98(unsigned int size);
+extern Resource_825CE590 *fn_8251F720(const Name_825CE590 *name, int flags);
+extern void fn_82837D98(void *handle, int flags, void **out);
+
+void *fn_825CE590(Cache_825CE590 *self, const Name_825CE590 *name)
 {
-  undefined4 uVar1;
-  uchar uVar4;
-  undefined4 *puVar2;
-  int iVar3;
-  void *pvVar5;
-  undefined4 *puVar6;
-  undefined4 auStack_20 [2];
-  
-  pvVar5 = *(void **)(param_1 + 0x134);
-  if (pvVar5 == (void *)0x0) {
-    puVar2 = (undefined4 *)&DAT_0000000c;
-    fn_82522D98(0xc);
-    *(undefined4 **)(param_1 + 0x134) = puVar2;
-  }
-  else {
-    do {
-      uVar4 = fn_825200A8(pvVar5,param_2);
-      if (uVar4 != '\0') {
-        uVar1 = *(undefined4 *)(*(int *)((int)pvVar5 + 4) + 0x14);
-        goto LAB_825ce610;
-      }
-      puVar6 = (undefined4 *)((int)pvVar5 + 8);
-      pvVar5 = *(void **)((int)pvVar5 + 8);
-    } while (pvVar5 != (void *)0x0);
-    puVar2 = (undefined4 *)&DAT_0000000c;
-    fn_82522D98(0xc);
-    *puVar6 = puVar2;
-  }
-  puVar2[2] = 0;
-  *puVar2 = *param_2;
-  iVar3 = fn_8251F720(param_2,0);
-  puVar2[1] = iVar3;
-  uVar1 = *(undefined4 *)(iVar3 + 0x14);
-LAB_825ce610:
-  fn_82837D98(uVar1,0,auStack_20);
-  return auStack_20[0];
+    Entry_825CE590 *entry = self->textures;
+    void *texture;
+
+    if (entry == 0) {
+        Entry_825CE590 **head = &self->textures;
+        (*head) = (Entry_825CE590 *)fn_82522D98(sizeof(Entry_825CE590));
+        entry = (*head);
+    } else {
+        Entry_825CE590 **link;
+
+        do {
+            if (fn_825200A8(&entry->name, name) != 0) {
+                fn_82837D98(entry->resource->handle, 0, &texture);
+                return texture;
+            }
+            link = &entry->next;
+            entry = entry->next;
+        } while (entry != 0);
+        *link = (Entry_825CE590 *)fn_82522D98(sizeof(Entry_825CE590));
+        entry = *link;
+    }
+    entry->next = 0;
+    entry->name = *name;
+    entry->resource = fn_8251F720(name, 0);
+    fn_82837D98(entry->resource->handle, 0, &texture);
+    return texture;
 }

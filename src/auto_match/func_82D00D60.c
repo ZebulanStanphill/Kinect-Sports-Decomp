@@ -1,23 +1,14 @@
-void fn_82D00D60(int *param_1,int param_2,int param_3,int param_4)
-
+int fn_82D00D60(int *p, int idx, int *out, int cnt)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  
-  iVar1 = 0;
-  if (param_4 < 1) {
-    return;
+  int n = 0;
+  int cur = idx;
+  if (cnt > 0) {
+    do {
+      if (cur <= 0) break;
+      n++;
+      *out++ = *(int *)(cur * 0x10 + *p);
+      cur = *(int *)(cur * 0x10 + *p + 4);
+    } while (n < cnt);
   }
-  puVar2 = (unsigned int *)(param_3 + -4);
-  do {
-    if (param_2 < 1) {
-      return;
-    }
-    iVar1 = iVar1 + 1;
-    puVar2 = puVar2 + 1;
-    *puVar2 = *(unsigned int *)(param_2 * 0x10 + *param_1);
-    param_2 = *(int *)(param_2 * 0x10 + *param_1 + 4);
-  } while (iVar1 < param_4);
-  return;
+  return n;
 }
-

@@ -1,99 +1,63 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Lookup_82573F30 {
+    void *data;
+    unsigned int size;
+    char pad8[8];
+    struct Slots_82573F30 *slots;
+} Lookup_82573F30;
 
-extern void fn_822315A0();
-extern unsigned int fn_8251F468();
-extern void fn_82522D98();
-extern unsigned int fn_82573EE0();
-extern int fn_825B4C80();
-extern unsigned int fn_827D5070();
+typedef struct Slots_82573F30 {
+    void *items[20];
+    char sub50[8];
+    void *sub58;
+    char pad5c[4];
+} Slots_82573F30;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Self_82573F30 {
+    void *source;
+    void *ref;
+} Self_82573F30;
 
-void fn_82573F30(undefined4 *param_1,undefined8 param_2)
+extern Lookup_82573F30 *fn_827D5070(void *source);
+extern void *fn_82522D98(unsigned int size);
+extern void *fn_82573EE0(Lookup_82573F30 *lookup, int key);
+extern void fn_825B4C80(void *item, void *out, void *arg);
+extern void fn_8251F468(void *item, void *out, int mode, void *arg, int a, int b, int c, int d);
+extern void fn_822315A0(void *ref);
 
+void fn_82573F30(Self_82573F30 *self, void *arg)
 {
-  void *pvVar3;
-  longlong lVar1;
-  uint uVar4;
-  ulonglong uVar2;
-  uint *puVar5;
-  
-  pvVar3 = (void *)fn_827D5070((void *)*param_1);
-  lVar1 = 0x60;
-  fn_82522D98(0x60);
-  puVar5 = (uint *)lVar1;
-  *(uint **)((int)pvVar3 + 0x10) = puVar5;
-  uVar4 = fn_82573EE0(pvVar3,0x12);
-  *puVar5 = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,5);
-  puVar5[1] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,8);
-  puVar5[2] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x25);
-  puVar5[3] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,2);
-  puVar5[4] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,4);
-  puVar5[5] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x1b);
-  puVar5[6] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x20);
-  puVar5[7] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x19);
-  puVar5[8] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x11);
-  puVar5[9] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x16);
-  puVar5[10] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x17);
-  puVar5[0xb] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x10);
-  puVar5[0xc] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x1a);
-  puVar5[0xd] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,1);
-  puVar5[0xe] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,6);
-  puVar5[0xf] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x1c);
-  puVar5[0x10] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x1f);
-  puVar5[0x11] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,0x1e);
-  uVar2 = (ulonglong)(int)uVar4;
-  puVar5[0x12] = uVar4;
-  uVar4 = fn_82573EE0(pvVar3,10);
-  puVar5[0x13] = uVar4;
-  if ((uVar2 & 0xffffffff) != 0) {
-    fn_825B4C80(uVar2,lVar1 + 0x50,param_2);
-  }
-  if ((void *)puVar5[0x11] == (void *)0x0) {
-    puVar5[0x16] = 0;
-  }
-  else {
-    fn_8251F468((void *)puVar5[0x11],puVar5 + 0x16,3,(void *)param_2,(void *)0x0,(void *)0x0,0,0);
-  }
-  if ((void *)param_1[1] != (void *)0x0) {
-    fn_822315A0((void *)param_1[1]);
-  }
-  return;
+    Lookup_82573F30 *lookup;
+    Slots_82573F30 *slots;
+
+    lookup = fn_827D5070(self->source);
+    slots = fn_82522D98(sizeof(Slots_82573F30));
+    lookup->slots = slots;
+    slots->items[0] = fn_82573EE0(lookup, 0x12);
+    slots->items[1] = fn_82573EE0(lookup, 0x5);
+    slots->items[2] = fn_82573EE0(lookup, 0x8);
+    slots->items[3] = fn_82573EE0(lookup, 0x25);
+    slots->items[4] = fn_82573EE0(lookup, 0x2);
+    slots->items[5] = fn_82573EE0(lookup, 0x4);
+    slots->items[6] = fn_82573EE0(lookup, 0x1b);
+    slots->items[7] = fn_82573EE0(lookup, 0x20);
+    slots->items[8] = fn_82573EE0(lookup, 0x19);
+    slots->items[9] = fn_82573EE0(lookup, 0x11);
+    slots->items[10] = fn_82573EE0(lookup, 0x16);
+    slots->items[11] = fn_82573EE0(lookup, 0x17);
+    slots->items[12] = fn_82573EE0(lookup, 0x10);
+    slots->items[13] = fn_82573EE0(lookup, 0x1a);
+    slots->items[14] = fn_82573EE0(lookup, 0x1);
+    slots->items[15] = fn_82573EE0(lookup, 0x6);
+    slots->items[16] = fn_82573EE0(lookup, 0x1c);
+    slots->items[17] = fn_82573EE0(lookup, 0x1f);
+    slots->items[18] = fn_82573EE0(lookup, 0x1e);
+    slots->items[19] = fn_82573EE0(lookup, 0xa);
+    if (slots->items[18] != 0)
+        fn_825B4C80(slots->items[18], slots->sub50, arg);
+    if (slots->items[17] != 0)
+        fn_8251F468(slots->items[17], &slots->sub58, 3, arg, 0, 0, 0, 0);
+    else
+        slots->sub58 = 0;
+    if (self->ref != 0)
+        fn_822315A0(self->ref);
 }

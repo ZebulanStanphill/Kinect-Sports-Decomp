@@ -1,73 +1,50 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ctx_828FB560 { int pad0; char *end; char pad8[0x20]; unsigned int flags; } Ctx_828FB560;
+typedef struct Pair_828FB560 { int a; unsigned int b; int c[2]; } Pair_828FB560;
+extern int isalpha(int);
+extern void *memcpy(void *, const void *, unsigned int);
+extern unsigned int fn_828FB270(Ctx_828FB560 *, char *, unsigned int *);
+extern unsigned int fn_828FA0E0(Ctx_828FB560 *, char *, unsigned int *);
+extern int fn_828F0170(void *, int, Pair_828FB560 *);
 
-extern int fn_828F0170();
-extern unsigned int fn_828FA0E0();
-extern int fn_828FB270();
-extern int isalpha();
-extern int memcpy();
-
-/* WARNING: Inlined function: __savegprlr_28 */
-
-char * fn_828FB560(void *param_1,undefined1 *param_2,undefined4 *param_3)
-
+unsigned int fn_828FB560(Ctx_828FB560 *c, char *s, unsigned int *out)
 {
-  int iVar1;
-  uint uVar2;
-  char *pcVar3;
-  uint auStack_70 [2];
-  undefined1 auStack_68 [4];
-  undefined4 uStack_64;
-  undefined1 auStack_50 [4];
-  undefined1 auStack_4c [36];
-  
-  if ((((((*(uint *)((int)param_1 + 0x28) & 2) != 0) &&
-        (param_2 + 1 < *(undefined1 **)((int)param_1 + 4))) &&
-       (iVar1 = isalpha(*param_2), iVar1 != 0)) &&
-      ((iVar1 = isalpha(param_2[1]), iVar1 != 0 && (param_2 + 2 < *(char **)((int)param_1 + 4)))))
-     && (param_2[2] == '.')) {
-    iVar1 = fn_828FB270(param_1,param_2 + 3,auStack_70);
-    if (((iVar1 != 0) && (auStack_70[0] < 0x100)) &&
-       ((pcVar3 = param_2 + 3 + iVar1, pcVar3 < *(char **)((int)param_1 + 4) && (*pcVar3 == '.'))))
-    {
-      pcVar3 = pcVar3 + 1;
-      uVar2 = fn_828FB270(param_1,pcVar3,auStack_70);
-      if (uVar2 == 0) {
-        uVar2 = fn_828FA0E0(param_1,pcVar3,auStack_70);
-        if (uVar2 == 0) {
-          return (char *)0x0;
+  unsigned int n;
+  char *p;
+  char *q;
+  unsigned int val;
+  unsigned int v;
+  Pair_828FB560 t;
+  char buf[0x20];
+
+  if ((c->flags & 2) != 0 && s + 1 < c->end && isalpha(*(unsigned char *)s) != 0 &&
+      isalpha(*(unsigned char *)(s + 1)) != 0 && (q = s + 2) < c->end && *q == '.') {
+    p = q + 1;
+    n = fn_828FB270(c, p, &val);
+    if (n != 0 && val <= 0xff) {
+      q = p + n;
+      if (q < c->end && *q == '.') {
+        p = q + 1;
+        n = fn_828FB270(c, p, &val);
+        if (n == 0) {
+          n = fn_828FA0E0(c, p, &val);
+          v = 0;
+        } else {
+          v = val;
         }
-        auStack_70[0] = 0;
-      }
-      if ((auStack_70[0] < 0x100) &&
-         (pcVar3 = pcVar3 + (uVar2 - (int)param_2), pcVar3 < (char *)0x20)) {
-        memcpy(auStack_50,param_2,pcVar3);
-        auStack_50[(int)pcVar3] = 0;
-        iVar1 = fn_828F0170(auStack_50,1,auStack_68);
-        if (-1 < iVar1) {
-          *param_3 = uStack_64;
-          return pcVar3;
+        if (n != 0 && v <= 0xff) {
+          q = p + n;
+          n = q - s;
+          if (n < 0x20) {
+            memcpy(buf, s, n);
+            buf[n] = 0;
+            if (fn_828F0170(buf, 1, &t) >= 0) {
+              *out = t.b;
+              return n;
+            }
+          }
         }
       }
     }
   }
-  return (char *)0x0;
+  return 0;
 }

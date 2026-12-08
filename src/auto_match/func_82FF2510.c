@@ -1,28 +1,38 @@
-extern unsigned int *auStack_30;
-extern int fn_82FF2248();
-extern int fn_8301B248();
+typedef struct Entry_82FF2510 {
+    unsigned __int64 key;
+    float value;
+    int pad;
+} Entry_82FF2510;
+typedef struct Table_82FF2510 {
+    Entry_82FF2510 *begin, *end;
+    int capacity;
+} Table_82FF2510;
 
+extern void fn_82FF2248(Entry_82FF2510 **out, Table_82FF2510 *t, unsigned __int64 key);
+extern Entry_82FF2510 *fn_8301B248(Table_82FF2510 *t);
 
-float * fn_82FF2510(double param_1,int param_2,unsigned __int64 param_3)
-
+static __forceinline float *find_82FF2510(Table_82FF2510 *t, unsigned __int64 key)
 {
-  unsigned __int64 *puVar1;
-  float *pfVar2;
-  unsigned int auStack_30;
-  
-  fn_82FF2248(&auStack_30,param_2,param_3);
-  pfVar2 = (float *)(-(unsigned int)(*(unsigned int *)(param_2 + 4) != auStack_30) & auStack_30 + 8);
-  if (pfVar2 == (float *)0x0) {
-    puVar1 = (unsigned __int64 *)fn_8301B248(param_2);
-    if (puVar1 != (unsigned __int64 *)0x0) {
-      *(float *)(puVar1 + 1) = (float)param_1;
-      pfVar2 = (float *)(puVar1 + 1);
-      *puVar1 = param_3;
+    Entry_82FF2510 *it;
+    fn_82FF2248(&it, t, key);
+    {
+        unsigned char found = it != t->end;
+        return found ? &it->value : 0;
     }
-  }
-  else {
-    *pfVar2 = (float)param_1;
-  }
-  return pfVar2;
 }
 
+float *fn_82FF2510(Table_82FF2510 *t, unsigned __int64 key, float value)
+{
+    float *p = find_82FF2510(t, key);
+    if (p) {
+        *p = value;
+    } else {
+        Entry_82FF2510 *e = fn_8301B248(t);
+        if (e) {
+            p = &e->value;
+            e->value = value;
+            e->key = key;
+        }
+    }
+    return p;
+}

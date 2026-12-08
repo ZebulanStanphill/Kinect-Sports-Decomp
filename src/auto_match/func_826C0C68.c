@@ -1,133 +1,142 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_30;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_826944C8();
-extern int fn_82695608();
-extern int fn_826957D0();
-extern int fn_82695FA0();
-extern int fn_82696330();
-extern int fn_82696BC8();
-extern int fn_82696D38();
-extern int fn_826972E0();
-extern int fn_826A1D48();
-extern int fn_826AE288();
-extern int fn_826C0B08();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_74;
-extern unsigned int iStack_78;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_48;
+typedef struct StrNode_826C0C68 {
+  char pad[8];
+  int refCount;
+} StrNode_826C0C68;
 
+typedef struct Value_826C0C68 {
+  unsigned char type;
+  union {
+    unsigned char b;
+    StrNode_826C0C68 *str;
+    int words[3];
+  } u4;
+} Value_826C0C68;
 
-void fn_826C0C68(int param_1)
+typedef struct NumValue_826C0C68 {
+  unsigned char type;
+  double number;
+} NumValue_826C0C68;
 
+typedef struct Holder_826C0C68 {
+  void *first;
+  void *second;
+  unsigned char flags;
+} Holder_826C0C68;
+
+typedef struct Object_826C0C68 {
+  char pad[8];
+  unsigned int refCount;
+} Object_826C0C68;
+
+typedef struct Heap_826C0C68 {
+  char pad[0x288];
+  void *heap;
+} Heap_826C0C68;
+
+typedef struct Env_826C0C68 {
+  char pad[0x78];
+  Heap_826C0C68 *globals;
+} Env_826C0C68;
+
+typedef struct Call_826C0C68 {
+  int unk0;
+  Value_826C0C68 *result;
+  char *objects;
+  char pad0C[0x18 - 0xc];
+  Env_826C0C68 *env;
+  int argCount;
+} Call_826C0C68;
+
+extern Value_826C0C68 *fn_826957D0(Call_826C0C68 *call, int index);
+extern double fn_826972E0(Value_826C0C68 *v, Env_826C0C68 *env);
+extern unsigned char fn_82695608(Value_826C0C68 *v, Env_826C0C68 *env);
+extern void fn_82696D38(StrNode_826C0C68 **out, Value_826C0C68 *v, Env_826C0C68 *env, int a, int b);
+extern void fn_82695FA0(Value_826C0C68 *dst, const void *src);
+extern void fn_82696330(void *v);
+extern void fn_826944C8(StrNode_826C0C68 *node);
+extern void *fn_8267B890(void *heap, unsigned int size, int unk);
+extern Object_826C0C68 *fn_826C0B08(void *mem, Env_826C0C68 *env);
+extern void fn_826AE288(Holder_826C0C68 *h, Env_826C0C68 *env, int unk);
+extern void fn_826A1D48(void *dst, void *globals, Holder_826C0C68 *h);
+extern void fn_82696BC8(Value_826C0C68 *dst, Object_826C0C68 *obj);
+extern void fn_826824B0(void *p);
+
+void fn_826C0C68(Call_826C0C68 *call)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar4;
-  unsigned char *puVar5;
-  unsigned __int64 uVar3;
-  int iVar6;
-  bool bVar8;
-  __int64 lVar7;
-  int aiStack_80 [2];
-  int iStack_78;
-  int iStack_74;
-  unsigned char bStack_70;
-  char acStack_60 [16];
-  unsigned char auStack_50 [8];
-  unsigned __int64 uStack_48;
-  unsigned char auStack_40 [4];
-  unsigned char uStack_3c;
-  unsigned char auStack_30 [4];
-  int iStack_2c;
-  
-  if (*(int *)(param_1 + 0x1c) < 1) goto LAB_826c0de4;
-  pcVar4 = (char *)fn_826957D0(param_1,0);
-  acStack_60[0] = '\0';
-  cVar1 = *pcVar4;
-  if ((cVar1 == '\x03') || (bVar8 = false, cVar1 == '\x04')) {
-    bVar8 = true;
-  }
-  if (bVar8) {
-    uStack_48 = fn_826972E0(pcVar4,*(unsigned int *)(param_1 + 0x18));
-    auStack_50[0] = 3;
-    fn_82695FA0(acStack_60,auStack_50);
-    puVar5 = auStack_50;
-LAB_826c0d0c:
-    fn_82696330(puVar5);
-  }
-  else {
-    if (cVar1 == '\x02') {
-      uStack_3c = fn_82695608(pcVar4,*(unsigned int *)(param_1 + 0x18));
-      auStack_40[0] = 2;
-      fn_82695FA0(acStack_60,auStack_40);
-      puVar5 = auStack_40;
-      goto LAB_826c0d0c;
+  char *base;
+  Object_826C0C68 *obj;
+  Holder_826C0C68 holder;
+
+  if (call->argCount >= 1) {
+    Value_826C0C68 *arg = fn_826957D0(call, 0);
+    Value_826C0C68 res;
+    unsigned char type;
+    unsigned char isNumber;
+    NumValue_826C0C68 num;
+    Value_826C0C68 b;
+    StrNode_826C0C68 *s;
+    Value_826C0C68 sv;
+    res.type = 0;
+    type = arg->type;
+    isNumber = type == 3 || type == 4;
+    if (isNumber) {
+      num.number = fn_826972E0(arg, call->env);
+      num.type = 3;
+      fn_82695FA0(&res, &num);
+      fn_82696330(&num);
+    } else if (type == 2) {
+      b.u4.b = fn_82695608(arg, call->env);
+      b.type = 2;
+      fn_82695FA0(&res, &b);
+      fn_82696330(&b);
+    } else if (type == 5) {
+      fn_82696D38(&s, arg, call->env, -1, 0);
+      sv.type = 5;
+      sv.u4.str = s;
+      s->refCount++;
+      fn_82695FA0(&res, &sv);
+      fn_82696330(&sv);
+      {
+        StrNode_826C0C68 *node = s;
+        if (--node->refCount == 0) {
+          fn_826944C8(node);
+        }
+      }
+    } else if (type == 6 || type == 7) {
+      fn_82695FA0(&res, arg);
     }
-    if (cVar1 == '\x05') {
-      fn_82696D38(aiStack_80,pcVar4,*(unsigned int *)(param_1 + 0x18),0xffffffffffffffff,0);
-      auStack_30[0] = 5;
-      iStack_2c = aiStack_80[0];
-      *(int *)(aiStack_80[0] + 8) = *(int *)(aiStack_80[0] + 8) + 1;
-      fn_82695FA0(acStack_60,auStack_30);
-      fn_82696330(auStack_30);
-      lVar7 = (unsigned __int64)*(unsigned int *)(aiStack_80[0] + 8) - 1;
-      *(int *)(aiStack_80[0] + 8) = (int)lVar7;
-      if (lVar7 == 0) {
-        fn_826944C8(aiStack_80[0]);
+    {
+      unsigned char isEmpty = res.type == 0 || res.type == 10;
+      if (!isEmpty) {
+        fn_82695FA0(call->result, &res);
+        fn_82696330(&res);
+        return;
       }
     }
-    else if ((cVar1 == '\x06') || (cVar1 == '\a')) {
-      fn_82695FA0(acStack_60,pcVar4);
+    fn_82696330(&res);
+  }
+  base = call->objects;
+  if (base != 0) {
+    obj = (Object_826C0C68 *)(base - 0x10);
+    if (obj != 0) {
+      obj->refCount = (obj->refCount + 1) & 0x8fffffff;
     }
+  } else {
+    void *mem = fn_8267B890(call->env->globals->heap, 0x30, 0);
+    obj = mem ? fn_826C0B08(mem, call->env) : 0;
   }
-  if ((acStack_60[0] == '\0') || (bVar8 = false, acStack_60[0] == '\n')) {
-    bVar8 = true;
+  fn_826AE288(&holder, call->env, 1);
+  fn_826A1D48((char *)obj + 0x10, (char *)call->env + 0x78, &holder);
+  fn_82696BC8(call->result, obj);
+  if ((holder.flags & 2) == 0 && holder.first != 0) {
+    fn_826824B0(holder.first);
   }
-  if (!bVar8) {
-    fn_82695FA0(*(unsigned int *)(param_1 + 4),acStack_60);
-    fn_82696330(acStack_60);
-    return;
+  holder.first = 0;
+  if ((holder.flags & 1) == 0 && holder.second != 0) {
+    fn_826824B0(holder.second);
   }
-  fn_82696330(acStack_60);
-LAB_826c0de4:
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 == 0) {
-    uVar3 = fn_8267B890(*(unsigned int *)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288),
-                              0x30,0);
-    if ((uVar3 & 0xffffffff) == 0) {
-      iVar6 = 0;
-    }
-    else {
-      iVar6 = fn_826C0B08(uVar3,*(unsigned int *)(param_1 + 0x18));
-    }
+  holder.second = 0;
+  if (obj != 0) {
+    fn_826824B0(obj);
   }
-  else {
-    iVar6 = iVar2 + -0x10;
-    if (iVar6 != 0) {
-      *(unsigned int *)(iVar2 + -8) = *(int *)(iVar2 + -8) + 1U & 0x8fffffff;
-    }
-  }
-  fn_826AE288(&iStack_78,*(unsigned int *)(param_1 + 0x18),1);
-  fn_826A1D48(iVar6 + 0x10,(unsigned __int64)*(unsigned int *)(param_1 + 0x18) + 0x78,&iStack_78);
-  fn_82696BC8(*(unsigned int *)(param_1 + 4),iVar6);
-  if (((bStack_70 & 2) == 0) && (iStack_78 != 0)) {
-    fn_826824B0();
-  }
-  iStack_78 = 0;
-  if (((bStack_70 & 1) == 0) && (iStack_74 != 0)) {
-    fn_826824B0();
-  }
-  iStack_74 = 0;
-  if (iVar6 != 0) {
-    fn_826824B0(iVar6);
-  }
-  return;
 }
-

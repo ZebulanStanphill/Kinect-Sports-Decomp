@@ -1,34 +1,54 @@
-extern int fn_822ABA88();
-extern int fn_82399CB8();
-extern int fn_824A5DE0();
-extern int fn_824CCFC8();
+typedef struct Item {
+    char pad[0x24];
+    struct Comp *comp;
+} Item;
 
+typedef struct Comp {
+    char pad[0x124];
+    void *x124;
+} Comp;
 
-unsigned __int64 fn_823A2A40(int param_1)
+typedef struct List {
+    int pad0[2];
+    unsigned int count;
+} List;
 
+typedef struct Slot {
+    List **lists;
+    int pad4[3];
+    int cur;
+} Slot;
+
+typedef struct Table {
+    Slot **slots;
+} Table;
+
+typedef struct Mgr {
+    int pad0[2];
+    Table *table;
+} Mgr;
+
+typedef struct Obj {
+    int pad0[2];
+    Mgr *mgr;
+} Obj;
+
+extern int fn_82399CB8(Mgr *m);
+extern Item *fn_822ABA88(List *l, unsigned int i);
+extern int fn_824A5DE0(void *p);
+extern int fn_824CCFC8(Comp *c);
+
+int fn_823A2A40(Obj *o)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  
-  iVar2 = fn_82399CB8(*(unsigned int *)(param_1 + 8));
-  uVar4 = 0;
-  piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 8) + 8) + iVar2 * 4);
-  iVar2 = *(int *)(piVar1[4] * 4 + *piVar1);
-  if (*(int *)(iVar2 + 8) > 0) {
-    do {
-      iVar2 = fn_822ABA88(iVar2,uVar4);
-      uVar3 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x24);
-      if ((((uVar3 != 0) && (*(int *)(*(unsigned int *)(iVar2 + 0x24) + 0x124) != 0)) &&
-          (iVar2 = fn_824A5DE0(), iVar2 != 0)) && (iVar2 = fn_824CCFC8(uVar3), iVar2 != 0)
-         ) {
-        return 1;
-      }
-      uVar4 = uVar4 + 1;
-      iVar2 = *(int *)(piVar1[4] * 4 + *piVar1);
-    } while (uVar4 < (unsigned __int64)*(unsigned int *)(iVar2 + 8));
-  }
-  return 0;
-}
+    int idx = fn_82399CB8(o->mgr);
+    Slot *slot = o->mgr->table->slots[idx];
+    unsigned int i;
 
+    for (i = 0; i < slot->lists[slot->cur]->count; i++) {
+        Item *it = fn_822ABA88(slot->lists[slot->cur], i);
+        Comp *c = it->comp;
+        if (c != 0 && c->x124 != 0 && fn_824A5DE0(c->x124) && fn_824CCFC8(c))
+            return 1;
+    }
+    return 0;
+}

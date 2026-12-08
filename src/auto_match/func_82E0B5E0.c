@@ -1,79 +1,90 @@
-extern int fn_82CE5410();
-extern int fn_82CE6310();
-extern int fn_82CE63B0();
-extern int fn_82CEA160();
-extern int fn_82CEA220();
-extern int fn_82E0A300();
-extern unsigned int iStack_60;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Pair_82E0B5E0 { unsigned *first; unsigned second; } Pair_82E0B5E0;
+typedef struct Vec_82E0B5E0 { Pair_82E0B5E0 *data; int size; unsigned cap; } Vec_82E0B5E0;
+typedef struct Heap_82E0B5E0 { char pad[0xc]; int *h; } Heap_82E0B5E0;
+typedef struct Glob_82E0B5E0 { char pad[0xc]; int *heap; int f10; } Glob_82E0B5E0;
+extern Glob_82E0B5E0 *fn_82CE5410(void);
+extern void fn_82CE6310(int *, Vec_82E0B5E0 *, int, int);
+extern void fn_82CE63B0(int *, Vec_82E0B5E0 *, int);
+extern void fn_82CEA160(void *, int, unsigned, int);
+extern int fn_82CEA220(void *, unsigned);
+extern void fn_82E0A300(int, Pair_82E0B5E0 *);
 
-
-unsigned __int64 fn_82E0B5E0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int *param_4)
-
+int fn_82E0B5E0(int param_1, unsigned param_2, int param_3, Vec_82E0B5E0 *param_4)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  struct { int first; unsigned int second; } stack_pair_60;
+  Vec_82E0B5E0 tmp;
+  Vec_82E0B5E0 t2;
+  Pair_82E0B5E0 *e;
+  unsigned id;
+  int i;
+  int n;
+  int idx;
+  Glob_82E0B5E0 *g;
+  int *sp;
 
-  unsigned int uStack_58;
-  
-  iVar2 = fn_82CE5410();
-  iVar6 = param_1 + 0x18;
-  fn_82CEA160(iVar6,*(unsigned int *)(iVar2 + 0x10),param_2,2);
-  stack_pair_60.first = 0;
-  stack_pair_60.second = 0;
-  uStack_58 = 0x80000000;
-  iVar2 = param_4[1];
-  iVar3 = fn_82CE5410();
-  if ((int)(uStack_58 & 0x3fffffff) < iVar2) {
-    fn_82CE6310(*(unsigned int *)(iVar3 + 0xc),&stack_pair_60.first,iVar2,8);
+  sp = (int *)(param_1 + 0x18);
+  g = fn_82CE5410();
+  fn_82CEA160(sp, g->f10, param_2, 2);
+  tmp.data = 0;
+  tmp.size = 0;
+  tmp.cap = 0x80000000;
+  n = param_4->size;
+  g = fn_82CE5410();
+  if ((int)(tmp.cap & 0x3fffffff) < n) {
+    fn_82CE6310(g->heap, &tmp, n, 8);
   }
-  iVar2 = 0;
-  if (0 < param_4[1]) {
-    iVar3 = 0;
-    do {
-      puVar7 = (unsigned int *)(iVar3 + *param_4);
-      iVar5 = **(int **)(iVar3 + *param_4);
-      (**(int (***)())(**(int **)(param_1 + 4) + 0x14))(*(int **)(param_1 + 4),iVar5);
-      if ((iVar5 != 0) && (iVar4 = fn_82CEA220(iVar6,iVar5), *(int *)(param_1 + 0x20) < iVar4)) {
-        iVar4 = fn_82CE5410();
-        fn_82CEA160(iVar6,*(unsigned int *)(iVar4 + 0x10),iVar5,1);
-        fn_82E0A300(param_1,puVar7);
-        iVar5 = fn_82CE5410();
-        if (stack_pair_60.second == (uStack_58 & 0x3fffffff)) {
-                    /* WARNING: Subroutine does not return */
-          fn_82CE63B0(*(unsigned int *)(iVar5 + 0xc),&stack_pair_60.first,8);
-        }
-        iVar5 = stack_pair_60.second * 8;
-        stack_pair_60.second = stack_pair_60.second + 1;
-        *(unsigned int *)(iVar5 + stack_pair_60.first) = *puVar7;
-        *(unsigned int *)(iVar5 + stack_pair_60.first + 4) = puVar7[1];
+  for (i = 0; i < param_4->size; i++) {
+    int *obj;
+    e = &param_4->data[i];
+    obj = *(int **)(param_1 + 4);
+    id = *e->first;
+    (*(void (**)(int *, unsigned))(*obj + 0x14))(obj, id);
+    if (id != 0 && fn_82CEA220(sp, id) > sp[2]) {
+      g = fn_82CE5410();
+      fn_82CEA160(sp, g->f10, id, 1);
+      fn_82E0A300(param_1, e);
+      g = fn_82CE5410();
+      if (tmp.size == (int)(tmp.cap & 0x3fffffff)) {
+        fn_82CE63B0(g->heap, &tmp, 8);
       }
-      iVar2 = iVar2 + 1;
-      iVar3 = iVar3 + 8;
-    } while (iVar2 < param_4[1]);
+      idx = tmp.size;
+      tmp.size = idx + 1;
+      tmp.data[idx] = *e;
+    }
   }
-  iVar2 = *param_4;
-  iVar3 = param_4[1];
-  uVar1 = param_4[2];
-  *param_4 = stack_pair_60.first;
-  param_4[1] = stack_pair_60.second;
-  param_4[2] = uStack_58;
-  stack_pair_60.first = iVar2;
-  stack_pair_60.second = iVar3;
-  uStack_58 = uVar1;
-  iVar2 = fn_82CE5410();
-  stack_pair_60.second = 0;
-  if ((uStack_58 & 0x80000000) == 0) {
-    (**(int (***)())(**(int **)(iVar2 + 0xc) + 0x10))
-              (*(int **)(iVar2 + 0xc),stack_pair_60.first,uStack_58 & 0x3fffffff,8);
+  t2 = *param_4;
+  *param_4 = tmp;
+  tmp = t2;
+  g = fn_82CE5410();
+  tmp.size = 0;
+  if ((tmp.cap & 0x80000000) == 0) {
+    (*(void (**)(int *, void *, unsigned, int))(*g->heap + 0x10))(g->heap, tmp.data, tmp.cap & 0x3fffffff, 8);
   }
   return 0;
 }
-

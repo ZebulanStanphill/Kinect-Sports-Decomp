@@ -1,88 +1,105 @@
-#include "xdk/vectorintrinsics.h"
+/* Compressed transform key: rotation as a half4 axis plus the float angle, then two half4 vectors. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_828095F8();
-extern float lbl_821916FC;
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltisw(int value);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vpkd3d(__vector4 d, __vector4 v, int type, int mask, int shift);
+void __stvewx(__vector4 v, void *base, int offset);
 
-double fn_8255E948(unsigned int r3, __vector4 v1, __vector4 v2, __vector4 v3)
+typedef struct Half4_8255E948 {
+    unsigned short v[4];
+} Half4_8255E948;
+
+typedef struct Key_8255E948 {
+    Half4_8255E948 axis;            /* 0x00 */
+    float angle;                    /* 0x08 */
+    Half4_8255E948 a;               /* 0x0c */
+    Half4_8255E948 b;               /* 0x14 */
+} Key_8255E948;
+
+extern float fn_828095F8(float x);
+
+static __forceinline __vector4 Normalize4(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
-    double f0, f1;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v65, v125, v126, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    v11 = __vmsum4fp(v1, v1);
-    v0 = __vspltisw(0x1);
-    v127 = __vspltisw(0x0);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v126 = v2;
-    r31 = r3;
-    v125 = v3;
-    v0 = __vcfsx(v0, 0x1);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v13 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v0);
-    v8 = __vcmpeqfp(v11, v127);
-    v11 = __vmulfp(v13, v13);
-    v9 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v9, v13);
-    v13 = __vmulfp(v1, v13);
-    v12 = __vsel(v13, v10, v8);
-    v9 = __vmsum3fp(v12, v12);
-    *(__vector4 *)(r11) = v12;
-    f1 = (double)(*(const float *)((stack + (108))));
-    v13 = __vrsqrtefp(v9);
-    v11 = v9;
-    v10 = __vmulfp(v9, v0);
-    v8 = __vcmpeqfp(v9, v127);
-    v9 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v10, v9, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v12, v0);
-    v13 = __vsel(v0, v11, v8);
-    if (((f1) >= (f0))) goto L_8255E9FC;
-    v13 = __vxor(v13, v65);
-L_8255E9FC:
-    v0 = v127;
-    r11 = ((unsigned int)stack) + (96);
-    r10 = ((unsigned int)stack) + (96);
-    r30 = 4;
-    v0 = __vpkd3d(v0, v13, 5, 2, 2);
-    v13 = __vspltw(v0, 0x0);
-    v0 = __vspltw(v0, 0x1);
-    __stvewx(v13, (void *)(r11), (int)(0));
-    __stvewx(v0, (void *)(r10), (int)(4));
-    f1 = fn_828095F8(f1);
-    v0 = v127;
-    r10 = (unsigned int)&lbl_821916FC;
-    r9 = (unsigned int)(*(const unsigned short *)((stack + (96))));
-    r8 = (unsigned int)(*(const unsigned short *)((stack + (98))));
-    r11 = r31 + (12);
-    r7 = (unsigned int)(*(const unsigned short *)((stack + (100))));
-    v127 = __vpkd3d(v127, v125, 5, 2, 2);
-    v0 = __vpkd3d(v0, v126, 5, 2, 2);
-    r6 = (unsigned int)(*(const unsigned short *)((stack + (102))));
-    r3 = r31;
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    *(unsigned short *)((r31)) = (unsigned short)(r9);
-    f0 = (double)(float)(f1 * f0);
-    *(float *)(((char *)(r31) + (8))) = (float)(f0);
-    v11 = __vspltw(v0, 0x0);
-    *(unsigned short *)(((char *)(r31) + (2))) = (unsigned short)(r8);
-    v0 = __vspltw(v0, 0x1);
-    *(unsigned short *)(((char *)(r31) + (4))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r31) + (6))) = (unsigned short)(r6);
-    v13 = __vspltw(v127, 0x0);
-    v12 = __vspltw(v127, 0x1);
-    __stvewx(v11, (void *)(r11), (int)(0));
-    __stvewx(v0, (void *)(r11), (int)(r30));
-    r11 = r31 + (20);
-    __stvewx(v13, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(r30));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    d = __vmsum4fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline void StoreHalf4(Half4_8255E948 *out, __vector4 v)
+{
+    __vector4 h = __vspltisw(0);
+
+    h = __vpkd3d(h, v, 5, 2, 2);
+    __stvewx(__vspltw(h, 0), out, 0);
+    __stvewx(__vspltw(h, 1), out, 4);
+}
+
+Key_8255E948 *fn_8255E948(Key_8255E948 *key, __vector4 rotation, __vector4 a, __vector4 b)
+{
+    __vector4 q, axis;
+    float w;
+    union {
+        __vector4 v;
+        Half4_8255E948 h;
+    } packed;
+
+    q = Normalize4(rotation);
+    w = q.vector4_f32[3];
+    axis = Normalize3(q);
+    if (w < 0.0f) {
+        axis = __vxor(axis, __VMXGetReg(65));
+    }
+    StoreHalf4(&packed.h, axis);
+    w = fn_828095F8(w);
+    key->axis.v[0] = packed.h.v[0];
+    key->axis.v[1] = packed.h.v[1];
+    key->axis.v[2] = packed.h.v[2];
+    key->axis.v[3] = packed.h.v[3];
+    key->angle = w * 2.0f;
+    StoreHalf4(&key->a, a);
+    StoreHalf4(&key->b, b);
+    return key;
 }

@@ -1,116 +1,127 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_82559D80();
-extern void fn_82562788(unsigned int, __vector4);
-extern int fn_82567CC0();
-extern float fn_825B98E0();
-extern int fn_825B9A58();
-extern unsigned int lbl_821CA45C[];
-extern float lbl_8327F880;
-extern float ltcg_pool_0_0f;
+__vector4 __vaddfp(__vector4 a, __vector4 b);
 
-double fn_8255B490(unsigned int r3)
+typedef struct Node_8255B490 {
+    char pad0[0x10];
+    __vector4 position;   /* 0x10 */
+    char pad20[0x40];
+    float scale;          /* 0x60 */
+    char pad64[0x6c];
+    int dirty;            /* 0xd0 */
+    char padd4[0xbc];
+} Node_8255B490;          /* 0x190 */
+
+typedef struct Clip_8255B490 {
+    int pad0;
+    char track[0x90];     /* 0x04 */
+} Clip_8255B490;          /* 0x94 */
+
+typedef struct ClipSet_8255B490 {
+    char pad0[0x10];
+    Clip_8255B490 *clips; /* 0x10 */
+} ClipSet_8255B490;
+
+typedef struct Player_8255B490 {
+    char pad0[0x88];
+    float time;                 /* 0x88 */
+    char pad8c[0x44];
+    ClipSet_8255B490 *clipSet;  /* 0xd0 */
+} Player_8255B490;
+
+typedef struct Anim_8255B490 {
+    char pad0[0xc];
+    float length;               /* 0x0c */
+    Clip_8255B490 *clip;        /* 0x10 */
+} Anim_8255B490;
+
+typedef struct Owner_8255B490 {
+    char pad0[0x820];
+    float rate;                 /* 0x820 */
+    char pad824[0x14];
+    float paused;               /* 0x838 */
+} Owner_8255B490;
+
+typedef struct Self_8255B490 {
+    Owner_8255B490 *owner;      /* 0x000 */
+    char pad4[0x2c];
+    Node_8255B490 root;         /* 0x030 */
+    Node_8255B490 head;         /* 0x1c0 */
+    char pad350[0];
+} Self_8255B490;
+
+typedef struct Self2_8255B490 {
+    char pad0[0x340];
+    int clipIndex;              /* 0x340 */
+    unsigned char hasClip;      /* 0x344 */
+    char pad345[0xb];
+    float time;                 /* 0x350 */
+    float prevTime;             /* 0x354 */
+    Player_8255B490 *player;    /* 0x358 */
+    float animTime;             /* 0x35c */
+    Anim_8255B490 *anim;        /* 0x360 */
+} Self2_8255B490;
+
+extern float lbl_8327F880[];
+extern float lbl_821CA45C[];
+
+void fn_82567CC0(Player_8255B490 *player, Node_8255B490 *node, float dt);
+void fn_82559D80(const void *track, float time, __vector4 *out, int flag);
+void fn_825B9A58(const void *a, const void *b, const void *c, const void *d, float time, __vector4 *out);
+float fn_825B98E0(const void *track, float time, float *a, float *b);
+void fn_82562788(Node_8255B490 *node, const __vector4 *rotation);
+
+static __forceinline void SetPosition(Node_8255B490 *node, __vector4 position)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f8 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v13;
+    node->position = position;
+    node->dirty = 1;
+}
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r31 = r3;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(*(const float *)(((char *)(r11) + (2104))));
-    if (((f0) > (f31))) goto L_8255B4D0;
-    r10 = (unsigned int)&lbl_8327F880;
-    f13 = (double)(*(const float *)(((char *)(r11) + (2080))));
-    r11 = (unsigned int)&lbl_8327F880;
-    f0 = (double)(*(const float *)(((char *)(r11) + (20))));
-    f31 = (double)(float)(f13 * f0);
-L_8255B4D0:
-    f0 = (double)(*(const float *)(((char *)(r31) + (848))));
-    r30 = r31 + (48);
-    f13 = (double)(float)(f0 + f31);
-    *(float *)(((char *)(r31) + (852))) = (float)(f0);
-    *(float *)(((char *)(r31) + (848))) = (float)(f13);
-    r4 = r30;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (856))));
-    f1 = f31;
-    r3 = (unsigned int)fn_82567CC0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (864))));
-    r28 = 16;
-    r29 = 1;
-    if (((r11) == (0))) goto L_8255B55C;
-    f0 = (double)(*(const float *)(((char *)(r31) + (860))));
-    f0 = (double)(float)(f0 + f31);
-    *(float *)(((char *)(r31) + (860))) = (float)(f0);
-    f13 = (double)(*(const float *)(((char *)(r11) + (12))));
-    if (((f0) < (f13))) goto L_8255B528;
-    f0 = (double)(float)(f0 - f13);
-    *(float *)(((char *)(r31) + (860))) = (float)(f0);
-L_8255B528:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r6 = 1;
-    r5 = ((unsigned int)stack) + (96);
-    f1 = (double)(*(const float *)(((char *)(r31) + (860))));
-    r3 = r11 + (4);
-    fn_82559D80(r3, f1, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = 64;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (64)));
-    *(unsigned int *)(((char *)(r30) + (208))) = (unsigned int)(r29);
-    v13 = *(const __vector4 *)(r11);
-    v0 = __vaddfp(v0, v13);
-    *(__vector4 *)(((const char *)(r30) + (int)(r28))) = v0;
-L_8255B55C:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (836))));
-    if (((r11) == (0))) goto L_8255B614;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (856))));
-    r6 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (832))));
-    r5 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)((int)r11 * (148));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (208))));
-    f8 = (double)(*(const float *)(((char *)(r10) + (136))));
-    f1 = f8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (16))));
-    r11 = r10 + r11;
-    r30 = r11 + (4);
-    r3 = r30;
-    fn_82559D80(r3, f1, r4, r5);
-    r8 = ((unsigned int)stack) + (112);
-    r6 = r30 + (72);
-    f1 = f8;
-    r5 = r30 + (60);
-    r4 = r30 + (48);
-    r3 = r30 + (36);
-    r3 = (unsigned int)fn_825B9A58(r3, r4, r5);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (84);
-    f1 = f8;
-    r3 = r30 + (84);
-    f1 = fn_825B98E0(r3, f1, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    r3 = r31 + (448);
-    *(unsigned int *)(((char *)(r31) + (656))) = (unsigned int)(r29);
-    r4 = ((unsigned int)stack) + (112);
-    f31 = f1;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r3) + (int)(r28))) = v0;
-    fn_82562788(r3, v1);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(unsigned int *)(((char *)(r31) + (656))) = (unsigned int)(r29);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f13 = (double)(float)(f0 * f31);
-    f12 = (double)(*(const float *)((stack + (84))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f0 - f31);
-    f0 = (double)(float)(f0 * f12 + f13);
-    *(float *)(((char *)(r31) + (544))) = (float)(f0);
-L_8255B614:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return f1;
+void fn_8255B490(Self_8255B490 *self)
+{
+    Self2_8255B490 *s = (Self2_8255B490 *)self;
+    float dt = 0.0f;
+    float prev;
+    Node_8255B490 *root;
+    Anim_8255B490 *anim;
+
+    if (self->owner->paused <= 0.0f) {
+        dt = self->owner->rate * lbl_8327F880[5];
+    }
+    prev = s->time;
+    s->prevTime = prev;
+    s->time = prev + dt;
+    root = &self->root;
+    fn_82567CC0(s->player, root, dt);
+    anim = s->anim;
+    if (anim != 0) {
+        __vector4 offset;
+
+        s->animTime += dt;
+        if (s->animTime >= anim->length) {
+            s->animTime = s->animTime - anim->length;
+        }
+        fn_82559D80(anim->clip->track, s->animTime, &offset, 1);
+        SetPosition(root, __vaddfp(self->root.position, offset));
+    }
+    if (s->hasClip != 0) {
+        Player_8255B490 *player = s->player;
+        float time = player->time;
+        const char *track = player->clipSet->clips[s->clipIndex].track;
+        __vector4 position;
+        __vector4 rotation;
+        float a;
+        float b;
+        float t;
+
+        fn_82559D80(track, time, &position, 1);
+        fn_825B9A58(track + 0x24, track + 0x30, track + 0x3c, track + 0x48, time, &rotation);
+        t = fn_825B98E0(track + 0x54, time, &b, &a);
+        SetPosition(&self->head, position);
+        fn_82562788(&self->head, &rotation);
+        self->head.dirty = 1;
+        self->head.scale = (lbl_821CA45C[1] - t) * b + a * t;
+    }
 }

@@ -1,79 +1,78 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82ABDD90();
-extern int fn_82ABE5F8();
-extern int fn_82B86348();
+typedef struct Use_82B86888 {
+    char pad0[8];
+    unsigned int : 10;
+    unsigned int first : 3; /* 0x08 */
+    unsigned int : 2;
+    unsigned int second : 3;
+    unsigned int opcode : 7;
+    unsigned int : 7;
+    char padc[0x14 - 0xc];
+    unsigned int : 22;
+    unsigned int key : 8; /* 0x14 */
+    unsigned int : 2;
+    char pad18[0x20 - 0x18];
+    struct Use_82B86888 *next; /* 0x20 */
+    char pad24[0x2c - 0x24];
+    unsigned int operands[1]; /* 0x2c */
+} Use_82B86888;
 
+typedef struct Context_82B86888 {
+    char pad0[0x28];
+    unsigned int flags; /* 0x28 */
+    char pad2C[0x3c - 0x2c];
+    Use_82B86888 *buckets[7]; /* 0x3c */
+    unsigned int entries;     /* 0x58 */
+    char pad5C[0x21c - 0x5c];
+    Use_82B86888 *freeUses; /* 0x21c */
+} Context_82B86888;
 
-int fn_82B86888(int param_1,unsigned __int64 param_2,int param_3,unsigned int param_4)
+extern unsigned int fn_82ABDD90(Context_82B86888 *self, unsigned int opcode, unsigned int first,
+                                unsigned int second);
+extern void fn_82ABE5F8(Context_82B86888 *self, Use_82B86888 *use, unsigned int size, unsigned int tag);
+extern Use_82B86888 *fn_82B86348(Context_82B86888 *self, unsigned int count, unsigned int *operands,
+                                 unsigned char key);
 
+Use_82B86888 *fn_82B86888(Context_82B86888 *self, unsigned int count, unsigned int *operands,
+                          unsigned char key)
 {
-  bool bVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  unsigned int uVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  
-  uVar6 = param_4 & 0xff;
-  if ((param_2 & 0xffffffff) != 0) {
-    piVar4 = (int *)(param_3 + -4);
-    uVar8 = param_2;
-    do {
-      piVar4 = piVar4 + 1;
-      uVar6 = *piVar4 + uVar6;
-      uVar8 = uVar8 - 1;
-    } while (uVar8 != 0);
-  }
-  iVar3 = (uVar6 % 7 + 0xf) * 4;
-  piVar4 = (int *)(iVar3 + param_1);
-  iVar3 = *(int *)(iVar3 + param_1);
-  if (iVar3 != 0) {
-    piVar7 = piVar4;
-    do {
-      if ((*(unsigned int *)(iVar3 + 8) & 0x3f80) == 0x3980) {
-        *piVar7 = *(int *)(iVar3 + 0x20);
-        if ((*(unsigned int *)(param_1 + 0x28) & 0x1000) == 0) {
-          uVar6 = *(unsigned int *)(iVar3 + 8);
-          uVar2 = fn_82ABDD90(param_1,uVar6 >> 7 & 0x7f,uVar6 >> 0x13 & 7,uVar6 >> 0xe & 7);
-          fn_82ABE5F8(param_1,iVar3,uVar2,0x23);
-        }
-        else {
-          *(unsigned int *)(iVar3 + 0x20) = *(unsigned int *)(param_1 + 0x21c);
-          *(int *)(param_1 + 0x21c) = iVar3;
-        }
-      }
-      else {
-        if (((((~(unsigned __int64)*(unsigned int *)(param_1 + 0x28) & 0xffffffff) >> 0xe & 1) == 0) ||
-            ((param_4 & 0xff) == (*(unsigned int *)(iVar3 + 0x14) >> 2 & 0xff))) &&
-           ((param_2 & 0xffffffff) <= ((unsigned __int64)(*(unsigned int *)(iVar3 + 8) >> 0xe) & 7))) {
-          bVar1 = true;
-          if ((param_2 & 0xffffffff) != 0) {
-            piVar5 = (int *)(param_3 + -4);
-            piVar7 = (int *)(iVar3 + 0x28);
-            uVar8 = param_2;
-            do {
-              piVar7 = piVar7 + 1;
-              piVar5 = piVar5 + 1;
-              bVar1 = (bool)(*piVar7 == *piVar5 & bVar1);
-              uVar8 = uVar8 - 1;
-            } while (uVar8 != 0);
-          }
-          if (bVar1) {
-            return iVar3;
-          }
-        }
-        piVar7 = (int *)(iVar3 + 0x20);
-      }
-      iVar3 = *piVar7;
-    } while (iVar3 != 0);
-  }
-  iVar3 = fn_82B86348(param_1,param_2,param_3,param_4);
-  *(int *)(iVar3 + 0x20) = *piVar4;
-  *piVar4 = iVar3;
-  *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x58) + 1;
-  return iVar3;
-}
+    unsigned int hash = key;
+    unsigned int i;
+    Use_82B86888 **bucket;
+    Use_82B86888 **link;
+    Use_82B86888 *use;
 
+    for (i = 0; i < count; i++) {
+        hash += operands[i];
+    }
+    bucket = &self->buckets[hash % 7];
+    link = bucket;
+    while ((use = *link) != 0) {
+        if (use->opcode == 0x73) {
+            *link = use->next;
+            if (self->flags & 0x1000) {
+                use->next = self->freeUses;
+                self->freeUses = use;
+            } else {
+                fn_82ABE5F8(self, use, fn_82ABDD90(self, use->opcode, use->first, use->second), 0x23);
+            }
+        } else {
+            if (((~self->flags & 0x4000) == 0 || key == use->key) && use->second >= count) {
+                unsigned char same = 1;
+
+                for (i = 0; i < count; i++) {
+                    same &= operands[i] == use->operands[i];
+                }
+                if (same) {
+                    goto done;
+                }
+            }
+            link = &use->next;
+        }
+    }
+    use = fn_82B86348(self, count, operands, key);
+    use->next = *bucket;
+    self->entries++;
+    *bucket = use;
+done:
+    return use;
+}

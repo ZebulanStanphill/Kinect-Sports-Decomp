@@ -1,47 +1,54 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-__vector4 fn_8309CB70(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+extern __vector4 __vmrghw(__vector4, __vector4);
+extern __vector4 __vmrglw(__vector4, __vector4);
+
+typedef struct Block_8309CB70 {
+    __vector4 rows[3];
+} Block_8309CB70;
+
+typedef struct Output_8309CB70 {
+    Block_8309CB70 first;  /* 0x00 */
+    Block_8309CB70 second; /* 0x30 */
+    int flags;             /* 0x60 */
+} Output_8309CB70;
+
+static __forceinline void StoreBlock(Block_8309CB70 *out, __vector4 first, __vector4 second, __vector4 third)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v24, v25, v26, v27, v28, v29, v30, v31;
+    out->rows[0] = first;
+    out->rows[1] = second;
+    out->rows[2] = third;
+}
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    v0 = *(const __vector4 *)(r4);
-    v11 = *(const __vector4 *)(r10);
-    r31 = 16;
-    v13 = *(const __vector4 *)(r6);
-    r4 = 32;
-    v12 = *(const __vector4 *)(r8);
-    v8 = __vmrghw(v13, v11);
-    v9 = *(const __vector4 *)(r5);
-    v10 = __vmrghw(v0, v12);
-    v3 = *(const __vector4 *)(r11);
-    v6 = __vmrglw(v13, v11);
-    v7 = *(const __vector4 *)(r7);
-    v4 = __vmrglw(v0, v12);
-    v5 = *(const __vector4 *)(r9);
-    v1 = __vmrghw(v7, v3);
-    v2 = __vmrghw(v9, v5);
-    r11 = r3 + (48);
-    v31 = __vmrglw(v7, v3);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    v30 = __vmrglw(v9, v5);
-    v29 = __vmrghw(v10, v8);
-    v28 = __vmrglw(v10, v8);
-    v27 = __vmrghw(v4, v6);
-    v26 = __vmrghw(v2, v1);
-    v25 = __vmrglw(v2, v1);
-    v24 = __vmrghw(v30, v31);
-    *(__vector4 *)(r3) = v29;
-    *(__vector4 *)(((const char *)(r3) + (16))) = v28;
-    *(__vector4 *)(((const char *)(r3) + (32))) = v27;
-    *(__vector4 *)(r11) = v26;
-    *(__vector4 *)(((const char *)(r11) + (16))) = v25;
-    *(__vector4 *)(((const char *)(r11) + (32))) = v24;
-    *(unsigned int *)(((char *)(r3) + (96))) = (unsigned int)(r10);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return v1;
+void fn_8309CB70(Output_8309CB70 *out, const __vector4 *a, const __vector4 *b, const __vector4 *c,
+                 const __vector4 *d, const __vector4 *e, const __vector4 *f, const __vector4 *g,
+                 const __vector4 *h, int flags)
+{
+    __vector4 av = *a;
+    __vector4 cv = *c;
+    __vector4 ev = *e;
+    __vector4 gv = *g;
+    __vector4 ac = __vmrghw(av, ev);
+    __vector4 cg = __vmrghw(cv, gv);
+    __vector4 al = __vmrglw(av, ev);
+    __vector4 cl = __vmrglw(cv, gv);
+    __vector4 bv = *b;
+    __vector4 dv = *d;
+    __vector4 fv = *f;
+    __vector4 hv = *h;
+    __vector4 bd = __vmrghw(bv, fv);
+    __vector4 dh = __vmrghw(dv, hv);
+    __vector4 bl = __vmrglw(bv, fv);
+    __vector4 dl = __vmrglw(dv, hv);
+    __vector4 first = __vmrghw(ac, cg);
+    __vector4 second = __vmrglw(ac, cg);
+    __vector4 third = __vmrghw(al, cl);
+    __vector4 fourth = __vmrghw(bd, dh);
+    __vector4 fifth = __vmrglw(bd, dh);
+    __vector4 sixth = __vmrghw(bl, dl);
+    StoreBlock(&out->first, first, second, third);
+    StoreBlock(&out->second, fourth, fifth, sixth);
+    out->flags = flags;
 }

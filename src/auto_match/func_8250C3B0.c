@@ -1,109 +1,90 @@
-#define true 1
-extern unsigned int *auStack_a0;
-extern int fn_8250C280();
-extern int fn_827F6960();
-extern int fn_827F6990();
-extern int fn_827F7210();
-extern int fn_828114A8();
-extern int fn_82811500();
-extern int fn_828116B8();
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
+typedef struct Pose_8250C3B0 Pose_8250C3B0;
 
+typedef struct MergeSegment_8250C3B0 {
+    unsigned int mode;
+    void *elements[3];
+    unsigned int firstCount;
+    unsigned int secondCount;
+    unsigned int outputCount;
+} MergeSegment_8250C3B0;
 
-void fn_8250C3B0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern unsigned short fn_827F7210(Pose_8250C3B0 *pose);
+extern void fn_827F6960(Pose_8250C3B0 *pose, unsigned char **bits);
+extern void fn_827F6990(Pose_8250C3B0 *pose, unsigned char **bits);
+extern void fn_8250C280(Pose_8250C3B0 *first, Pose_8250C3B0 *second, Pose_8250C3B0 *output,
+                        MergeSegment_8250C3B0 *segment);
+extern void fn_82811500(unsigned char *bits, unsigned int index);
+extern int fn_828116B8(unsigned char *bits, unsigned int index);
+extern void fn_828114A8(unsigned char *bits, unsigned int index);
 
+void fn_8250C3B0(Pose_8250C3B0 *first, Pose_8250C3B0 *second, Pose_8250C3B0 *output)
 {
-  __int64 lVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  int iStack_b0;
-  int iStack_ac;
-  int aiStack_a8 [2];
-  unsigned int auStack_a0 [4];
-  unsigned int uStack_90;
-  unsigned int uStack_8c;
-  unsigned int uStack_88;
-  
-  uVar2 = fn_827F7210();
-  iVar4 = (int)((uVar2 & 0xffff) + 7) >> 3;
-  lVar12 = (__int64)iVar4;
-  fn_827F6960(param_1,&iStack_ac);
-  fn_827F6960(param_2,aiStack_a8);
-  fn_827F6960(param_3,&iStack_b0);
-  iVar3 = 0;
-  if (iVar4 != 0) {
-    do {
-      *(unsigned char *)(iVar3 + iStack_b0) = *(unsigned char *)(iVar3 + aiStack_a8[0]) | *(unsigned char *)(iVar3 + iStack_ac)
-      ;
-      iVar3 = iVar3 + 1;
-      lVar12 = lVar12 + -1;
-    } while (lVar12 != 0);
-  }
-  lVar9 = 0;
-  lVar12 = 0;
-  lVar8 = 0;
-  fn_827F6990(param_1,&iStack_ac);
-  fn_827F6990(param_2,aiStack_a8);
-  fn_827F6990(param_3,&iStack_b0);
-  uVar2 = 0;
-  do {
-    auStack_a0[0] = uVar2;
-    fn_8250C280(param_1,param_2,param_3,auStack_a0);
-    uVar11 = 0;
-    uVar7 = (unsigned __int64)uStack_88;
-    uVar6 = (unsigned __int64)uStack_8c;
-    uVar5 = (unsigned __int64)uStack_90;
-    if (uVar7 != 0) {
-      lVar10 = lVar8 - lVar9;
-      lVar13 = lVar9;
-      do {
-        fn_82811500(iStack_b0,lVar13);
-        lVar1 = lVar10;
-        if ((uVar11 & 0xffffffff) < uVar5) {
-          if ((uVar11 & 0xffffffff) < uVar6) {
-            iVar3 = fn_828116B8(iStack_ac,lVar10 + lVar13 + (lVar12 - lVar8));
-            iVar4 = aiStack_a8[0];
-            if (iVar3 == 0) goto LAB_8250c4f8;
-          }
-          else {
-            lVar1 = lVar10 + (lVar12 - lVar8);
-            iVar4 = iStack_ac;
-LAB_8250c4f8:
-            iVar4 = fn_828116B8(iVar4,lVar1 + lVar13);
-            if (iVar4 == 0) goto LAB_8250c510;
-          }
-          fn_828114A8(iStack_b0,lVar13);
-        }
-        else {
-          iVar4 = aiStack_a8[0];
-          if ((uVar11 & 0xffffffff) < uVar6) goto LAB_8250c4f8;
-        }
-LAB_8250c510:
-        uVar11 = uVar11 + 1;
-        lVar13 = lVar13 + 1;
-      } while ((uVar11 & 0xffffffff) < uVar7);
-    }
-    uVar2 = uVar2 + 1;
-    lVar9 = uVar7 + lVar9;
-    lVar12 = uVar5 + lVar12;
-    lVar8 = uVar6 + lVar8;
-    if (1 < uVar2) {
-      return;
-    }
-  } while( true );
-}
+    unsigned char *outputBits, *firstBits, *secondBits;
+    MergeSegment_8250C3B0 segment;
+    unsigned int numBytes, byte, offset, mode;
+    unsigned int outputStart, firstStart, secondStart;
+    unsigned int outputCount, firstCount, secondCount;
 
+    numBytes = (fn_827F7210(first) + 7) >> 3;
+    fn_827F6960(first, &firstBits);
+    fn_827F6960(second, &secondBits);
+    fn_827F6960(output, &outputBits);
+    for (byte = 0; byte < numBytes; ++byte)
+        outputBits[byte] = secondBits[byte] | firstBits[byte];
+
+    outputStart = 0;
+    firstStart = 0;
+    secondStart = 0;
+    fn_827F6990(first, &firstBits);
+    fn_827F6990(second, &secondBits);
+    fn_827F6990(output, &outputBits);
+    for (mode = 0; mode < 2; ++mode) {
+        segment.mode = mode;
+        fn_8250C280(first, second, output, &segment);
+        firstCount = segment.firstCount;
+        secondCount = segment.secondCount;
+        outputCount = segment.outputCount;
+        offset = 0;
+        if (outputCount != 0) {
+            unsigned int dest = outputStart;
+            unsigned int firstDelta = firstStart - secondStart;
+            unsigned int secondDelta = secondStart - outputStart;
+            do {
+                unsigned int index;
+                unsigned char *bits;
+
+                fn_82811500(outputBits, dest);
+                if (offset >= firstCount) {
+                    if (offset >= secondCount)
+                        goto advance;
+                    index = secondDelta + dest;
+                    goto check_second;
+                }
+                bits = firstBits;
+                if (offset >= secondCount) {
+                    index = secondDelta + firstDelta + dest;
+                    goto check_bit;
+                }
+                {
+                    unsigned int secondIndex = secondDelta + dest;
+                    if (fn_828116B8(bits, secondIndex + firstDelta) != 0)
+                        goto set_bit;
+                    index = secondIndex;
+                }
+            check_second:
+                bits = secondBits;
+            check_bit:
+                if (fn_828116B8(bits, index) != 0) {
+                set_bit:
+                    fn_828114A8(outputBits, dest);
+                }
+            advance:
+                ++offset;
+                ++dest;
+            } while (offset < outputCount);
+        }
+        outputStart += outputCount;
+        firstStart += firstCount;
+        secondStart += secondCount;
+    }
+}

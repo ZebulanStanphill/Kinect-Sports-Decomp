@@ -1,62 +1,50 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Elem_82D92868 {
+    char pad0[0x24];
+    unsigned char order;     /* 0x24 */
+    unsigned char state : 2; /* 0x25 */
+    unsigned char other : 6;
+    unsigned char level : 2; /* 0x26 */
+    unsigned char mode : 2;
+    unsigned char low : 4;
+} Elem_82D92868;
 
-extern void fn_82D907E8();
-extern int fn_82D91828();
+typedef struct ElemArray_82D92868 {
+    Elem_82D92868 **data; /* 0x00 */
+    int size;             /* 0x04 */
+    int capacity;         /* 0x08 */
+} ElemArray_82D92868;
 
-void fn_82D92868(unsigned int r3, unsigned int r4)
+typedef struct Owner_82D92868 {
+    char pad0[0x28];
+    ElemArray_82D92868 upper; /* 0x28 */
+    ElemArray_82D92868 lower; /* 0x34 */
+} Owner_82D92868;
+
+extern void fn_82D91828(Elem_82D92868 *elem, Owner_82D92868 *owner, ElemArray_82D92868 *out, int flags);
+extern void fn_82D907E8(Owner_82D92868 *owner, Elem_82D92868 *elem);
+
+void fn_82D92868(Owner_82D92868 *self, Elem_82D92868 *elem)
 {
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int level;
+    ElemArray_82D92868 *array;
+    int start;
+    int i;
+    char mode;
 
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (38))));
-    r22 = r3;
-    r26 = r4;
-    r11 = (r11 >> 6);
-    r28 = r3 + (40);
-    r23 = r11;
-    if (((r11) != (0))) goto L_82D92898;
-    r28 = r3 + (52);
-L_82D92898:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (37))));
-    r6 = 0;
-    r5 = r28;
-    r10 = (r11 & 0x3Fu);
-    r4 = r22;
-    *(unsigned char *)(((char *)(r26) + (37))) = (unsigned char)(r10);
-    r3 = r26;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r3 = (unsigned int)fn_82D91828(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (38))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r30 = r27;
-    r21 = ((r9 >> 4) & 0x00000003u);
-    if (((int)(r27) >= (int)(r8))) goto L_82D92944;
-    r25 = ((r23 << 4) & 0x00000030u);
-    r24 = (r23 << 6);
-    r29 = (r27 << 2);
-L_82D928E0:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (38))));
-    r9 = (r10 & 0xFu);
-    r8 = (r9 | r25);
-    r7 = (r8 & 0x3Fu);
-    r6 = (r7 | r24);
-    *(unsigned char *)(((char *)(r31) + (38))) = (unsigned char)(r6);
-    if (((r23) == (0))) goto L_82D92920;
-    r11 = (unsigned int)(signed char)r21;
-    if (((r11) != (0))) goto L_82D92920;
-    r4 = r31;
-    r3 = r22;
-    fn_82D907E8(r3, r4);
-L_82D92920:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (36))));
-    r11 = r30 - r27;
-    r30 = r30 + (1);
-    r11 = r11 + r10;
-    r29 = r29 + (4);
-    *(unsigned char *)(((char *)(r31) + (36))) = (unsigned char)(r11);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    if (((int)(r30) < (int)(r9))) goto L_82D928E0;
-L_82D92944:
-    return;
+    level = elem->level;
+    array = level != 0 ? &self->upper : &self->lower;
+    elem->state = 0;
+    start = array->size;
+    fn_82D91828(elem, self, array, 0);
+    mode = elem->mode;
+    for (i = start; i < array->size; i++) {
+        Elem_82D92868 *child = array->data[i];
+
+        child->mode = level;
+        child->level = level;
+        if (level != 0 && mode == 0) {
+            fn_82D907E8(self, child);
+        }
+        child->order = (unsigned char)(i - start) + elem->order;
+    }
 }

@@ -1,43 +1,32 @@
-extern int fn_82865170();
-extern int fn_82866400();
+typedef struct Mgr_82874940 { int f0; int begin; int end; char pad[0x08]; int f14; char pad1[0x10]; unsigned int f28; } Mgr_82874940;
+typedef struct Cnt_82874940 { char pad[0x1c]; int cnt; } Cnt_82874940;
+extern void fn_82865170(void);
+extern Cnt_82874940 *fn_82866400(void);
 
-
-unsigned __int64 fn_82874940(int param_1,int *param_2)
-
+int fn_82874940(Mgr_82874940 *m, unsigned int *slot)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  if (*param_2 == 0) {
-    uVar1 = 0x20260000;
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 4);
-    uVar5 = 0;
-    if (iVar2 != *(int *)(param_1 + 8)) {
-      iVar3 = iVar2 + 4;
-      iVar4 = iVar2;
-      do {
-        if (iVar3 == *param_2) {
-          *(unsigned char *)(uVar5 * 0x70 + iVar2) = 0;
-          *(unsigned int *)(param_1 + 0x28) = *(unsigned int *)(param_1 + 0x28) & ~(1 << (uVar5 & 0x3f));
-          *param_2 = 0;
-          fn_82865170();
-          iVar2 = fn_82866400();
-          *(int *)(iVar2 + 0x1c) = *(int *)(iVar2 + 0x1c) + -1;
-          *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + -1;
-          return 0x20260000;
-        }
-        iVar4 = iVar4 + 0x70;
-        iVar3 = iVar3 + 0x70;
-        uVar5 = uVar5 + 1;
-      } while (iVar4 != *(int *)(param_1 + 8));
+  unsigned int b;
+  unsigned int e;
+  unsigned int t;
+  unsigned int i;
+  int *c;
+  if (*slot == 0) return 0x20260000;
+  b = m->begin;
+  i = 0;
+  t = b + 4;
+  for (e = b; e != m->end; e += 0x70) {
+    if (t == *slot) {
+      *(char *)(i * 0x70 + b) = 0;
+      m->f28 = m->f28 & ~(1 << i);
+      *slot = 0;
+      fn_82865170();
+      c = &fn_82866400()->cnt;
+      *c = *c - 1;
+      m->f14 = m->f14 - 1;
+      return 0x20260000;
     }
-    uVar1 = 0xffffffffa0260000;
+    t += 0x70;
+    i++;
   }
-  return uVar1;
+  return (int)0xa0260000;
 }
-

@@ -1,76 +1,98 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Awards a point to a team: bumps its score, plays the matching announcer call (game point, or a
+   plain point while the rally is live), records the scorer and advances the rally counter. */
+typedef struct Entry_82373F48 {
+    char pad0[0x20];
+    float score; /* 0x20 */
+} Entry_82373F48;
 
-extern int fn_8236FB68();
-extern int fn_82372ED8();
-extern int fn_82372F88();
-extern void fn_82374DA8();
-extern int fn_8248F9F8();
-extern int fn_82508078();
+typedef struct List_82373F48 {
+    Entry_82373F48 **items; /* 0x0 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_82373F48;
 
-void fn_82373F48(int param_1,uint param_2)
+typedef struct Lists_82373F48 {
+    List_82373F48 **lists; /* 0x0 */
+} Lists_82373F48;
 
+typedef struct Display_82373F48 {
+    unsigned int count; /* 0x00 */
+    char pad4[0x18];
+    void *board; /* 0x1c */
+} Display_82373F48;
+
+typedef struct Self_82373F48 {
+    char pad0[0x8];
+    Lists_82373F48 *teams; /* 0x008 */
+    char padC[0x88];
+    Display_82373F48 *display; /* 0x094 */
+    char pad98[0xc];
+    void *announcer; /* 0x0a4 */
+    char padA8[0x138];
+    int scorer; /* 0x1e0 */
+    char pad1E4[0x20];
+    int local; /* 0x204 */
+    char pad208[0x10];
+    int rallies; /* 0x218 */
+    char pad21C[0x43c];
+    int busy; /* 0x658 */
+    char pad65C[0x398];
+    int gamePoint; /* 0x9f4 */
+} Self_82373F48;
+
+extern int fn_82372ED8(Self_82373F48 *self, int team);
+extern int fn_82372F88(Self_82373F48 *self);
+extern void *fn_8236FB68(int id);
+extern int fn_82508078(void *announcer, void *sound, int argument);
+extern void fn_82374DA8(Self_82373F48 *self);
+extern void fn_8248F9F8(void *board, unsigned int index, int flag);
+
+static __forceinline Entry_82373F48 *Current(List_82373F48 *list)
 {
-  uint *puVar1;
-  int *piVar2;
-  int iVar5;
-  int uVar3;
-  int lVar4;
-  uint uVar6;
-  
-  uVar6 = param_2;
-  iVar5 = fn_82372ED8(param_1);
-  *(int *)(param_1 + 0x9f4) = iVar5;
-  piVar2 = *(int **)(**(int **)(param_1 + 8) + (int)((uVar6 & 0xffffffff) << 2));
-  *(float *)(*(int *)(piVar2[4] * 4 + *piVar2) + 0x20) =
-       *(float *)(*(int *)(piVar2[4] * 4 + *piVar2) + 0x20) + 1.0;
-  if (*(int *)(param_1 + 0x9f4) == 0) {
-    if (*(int *)(param_1 + 0x204) == 0) {
-      lVar4 = fn_82372F88(param_1);
-      iVar5 = (int)(lVar4 + 1) - ((int)lVar4 + (uint)(lVar4 + 1 == 0));
+    return list->items[list->current];
+}
+
+static __forceinline int IsBusy(Self_82373F48 *self)
+{
+    if (self->local == 0) {
+        return fn_82372F88(self) != -1;
     }
-    else {
-      iVar5 = *(int *)(param_1 + 0x658);
+    return self->busy;
+}
+
+void fn_82373F48(Self_82373F48 *self, int team)
+{
+    List_82373F48 *list;
+    Display_82373F48 *display;
+    void *sound;
+    unsigned int index;
+    int id;
+
+    self->gamePoint = fn_82372ED8(self, team);
+    list = self->teams->lists[team];
+    Current(list)->score = Current(list)->score + 1.0f;
+    if (self->gamePoint != 0) {
+        id = 0x27;
+    } else if (IsBusy(self) != 0) {
+        id = 8;
+    } else {
+        id = 0;
     }
-    if (iVar5 == 0) goto LAB_82374014;
-    uVar3 = 8;
-  }
-  else {
-    uVar3 = 0x27;
-  }
-  lVar4 = fn_8236FB68(uVar3);
-  if (lVar4 != 0) {
-    fn_82508078(*(void **)(param_1 + 0xa4),(int)lVar4,0);
-  }
-LAB_82374014:
-  *(int *)(param_1 + 0x1e0) = (int)param_2;
-  *(int *)(param_1 + 0x218) = *(int *)(param_1 + 0x218) + -1;
-  fn_82374DA8(param_1);
-  puVar1 = *(uint **)(param_1 + 0x94);
-  if ((puVar1 != (uint *)0x0) && (puVar1[7] != 0)) {
-    lVar4 = 0;
-    if ((ulonglong)*puVar1 != 0) {
-      lVar4 = (ulonglong)*puVar1 - 1;
+    if (id != 0) {
+        sound = fn_8236FB68(id);
+        if (sound != 0) {
+            fn_82508078(self->announcer, sound, 0);
+        }
     }
-    fn_8248F9F8(puVar1[7],lVar4,0);
-  }
-  return;
+    self->scorer = team;
+    self->rallies--;
+    fn_82374DA8(self);
+    display = self->display;
+    if (display != 0 && display->board != 0) {
+        index = 0;
+        if (display->count != 0) {
+            index = display->count - 1;
+        }
+        fn_8248F9F8(display->board, index, 0);
+    }
 }

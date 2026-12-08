@@ -1,220 +1,168 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern int fn_8267C498();
-extern int fn_826944C8();
-extern int fn_82695370();
-extern int fn_82695608();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696480();
-extern int fn_82696D38();
-extern int fn_826A7398();
-extern int fn_826FE548();
-extern int fn_82700F80();
-extern int fn_82701088();
-extern int fn_82711FA8();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_44;
-extern unsigned int uStack_45;
-extern unsigned int uStack_46;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
+#include <string.h>
 
+/* Selection.moveFocus(keyName [, startFrom [, includeFocusEnabledChars]]): moves the keyboard focus
+   in the direction the key name gives ("up", "down", "left", "right", "tab" or "shifttab"), starting
+   from the given character or the currently focused one, and returns the newly focused character. */
+typedef struct Counted_8271EE88 {
+    void *vtable; /* 0x0 */
+    int refs;     /* 0x4 */
+} Counted_8271EE88;
 
-void fn_8271EE88(int param_1)
+typedef struct Ref_8271EE88 {
+    Counted_8271EE88 *p;
+} Ref_8271EE88;
 
+typedef struct StringNode_8271EE88 {
+    const char *text; /* 0x0 */
+    int pad4;         /* 0x4 */
+    int refs;         /* 0x8 */
+} StringNode_8271EE88;
+
+typedef struct Value_8271EE88 {
+    unsigned char type; /* 0x0 */
+    char pad1[0xf];
+} Value_8271EE88;
+
+typedef struct Call_8271EE88 {
+    int pad0;
+    Value_8271EE88 *result; /* 0x04 */
+    char pad8[0x10];
+    void *env;  /* 0x18 */
+    int nargs;  /* 0x1c */
+} Call_8271EE88;
+
+/* The focus traversal state the movie root fills in and updates. */
+typedef struct FocusState_8271EE88 {
+    Counted_8271EE88 *character; /* 0x00 */
+    int index;                   /* 0x04 */
+    float rect[4];               /* 0x08 */
+    unsigned short keyMods;      /* 0x18 */
+    unsigned char moved;         /* 0x1a */
+    unsigned char includeFocusEnabled; /* 0x1b */
+    unsigned char valid;         /* 0x1c */
+} FocusState_8271EE88;
+
+extern const char lbl_82010264[]; /* "up" */
+extern const char lbl_8201025C[]; /* "down" */
+extern const char lbl_821ADAE0[]; /* "left" */
+extern const char lbl_821ADAE8[]; /* "right" */
+extern const char lbl_82010258[]; /* "tab" */
+extern const char lbl_8201024C[]; /* "shifttab" */
+
+extern void fn_826959C8(Value_8271EE88 *value);
+extern char *fn_826A7398(void *env);
+extern Value_8271EE88 *fn_826957D0(Call_8271EE88 *call, int index);
+extern Counted_8271EE88 *fn_82695370(Value_8271EE88 *value, void *env);
+extern unsigned char fn_82695608(Value_8271EE88 *value, void *env);
+extern Ref_8271EE88 *fn_82711FA8(Ref_8271EE88 *out, char *root);
+extern void fn_8267C498(Counted_8271EE88 *object);
+extern void fn_82696D38(StringNode_8271EE88 **out, Value_8271EE88 *value, void *env, int precision, int flags);
+extern void fn_826944C8(StringNode_8271EE88 *node);
+extern void fn_82700F80(char *root, FocusState_8271EE88 *state, unsigned char includeFocusEnabled);
+extern void fn_82701088(char *root, int keyCode, int keyMods, unsigned char *shift,
+                        FocusState_8271EE88 *state);
+extern void fn_826FE548(char *root, FocusState_8271EE88 *state);
+extern void fn_82696480(Value_8271EE88 *value, Counted_8271EE88 *character);
+
+static __forceinline unsigned char IsUndefinedOrNull_8271EE88(Value_8271EE88 *value)
 {
-  char cVar1;
-  char cVar2;
-  unsigned char *puVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  unsigned __int64 uVar6;
-  char *pcVar9;
-  unsigned __int64 uVar7;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  unsigned __int64 uVar8;
-  char *pcVar13;
-  __int64 lVar12;
-  char *pcVar14;
-  unsigned char auStack_70 [4];
-  unsigned int *puStack_6c;
-  int aiStack_68 [2];
-  unsigned int auStack_60 [3];
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned short uStack_48;
-  unsigned char uStack_46;
-  unsigned char uStack_45;
-  unsigned char uStack_44;
-  
-  puVar3 = *(unsigned char **)(param_1 + 4);
-  fn_826959C8(puVar3);
-  *puVar3 = 0;
-  if (*(int *)(param_1 + 0x1c) == 0) {
-    return;
-  }
-  uVar6 = fn_826A7398(*(unsigned int *)(param_1 + 0x18));
-  if (*(int *)(param_1 + 0x1c) < 2) {
-LAB_8271ef50:
-    puVar11 = (unsigned int *)fn_82711FA8(aiStack_68,uVar6);
-    uVar10 = *puVar11;
-    if (uVar10 != 0) {
-      *(int *)(uVar10 + 4) = *(int *)(uVar10 + 4) + 1;
-    }
-    if (aiStack_68[0] != 0) {
-      fn_8267C498();
-    }
-  }
-  else {
-    pcVar9 = (char *)fn_826957D0(param_1,1);
-    if ((*pcVar9 == '\0') || (bVar5 = false, *pcVar9 == '\n')) {
-      bVar5 = true;
-    }
-    if ((bVar5) || (pcVar9 = (char *)fn_826957D0(param_1,1), *pcVar9 == '\x01')) goto LAB_8271ef50;
-    uVar4 = *(unsigned int *)(param_1 + 0x18);
-    uVar7 = fn_826957D0(param_1,1);
-    uVar10 = fn_82695370(uVar7,uVar4);
-    if (uVar10 != 0) {
-      *(int *)(uVar10 + 4) = *(int *)(uVar10 + 4) + 1;
-    }
-  }
-  if (*(int *)(param_1 + 0x1c) < 3) {
-    uVar7 = 0;
-  }
-  else {
-    uVar4 = *(unsigned int *)(param_1 + 0x18);
-    uVar7 = fn_826957D0(param_1,2);
-    uVar7 = fn_82695608(uVar7,uVar4);
-  }
-  uVar4 = *(unsigned int *)(param_1 + 0x18);
-  uVar8 = fn_826957D0(param_1,0);
-  fn_82696D38(&puStack_6c,uVar8,uVar4,0xffffffffffffffff,0);
-  auStack_70[0] = 0;
-  pcVar13 = "up";
-  pcVar9 = (char *)*puStack_6c;
-  pcVar14 = pcVar9;
-  do {
-    cVar1 = *pcVar14;
-    cVar2 = *pcVar13;
-    if (cVar1 == '\0') break;
-    pcVar14 = pcVar14 + 1;
-    pcVar13 = pcVar13 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    uVar8 = 0x26;
-  }
-  else {
-    pcVar13 = "down";
-    pcVar14 = pcVar9;
-    do {
-      cVar1 = *pcVar14;
-      cVar2 = *pcVar13;
-      if (cVar1 == '\0') break;
-      pcVar14 = pcVar14 + 1;
-      pcVar13 = pcVar13 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      uVar8 = 0x28;
-    }
-    else {
-      pcVar13 = "left";
-      pcVar14 = pcVar9;
-      do {
-        cVar1 = *pcVar14;
-        cVar2 = *pcVar13;
-        if (cVar1 == '\0') break;
-        pcVar14 = pcVar14 + 1;
-        pcVar13 = pcVar13 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar8 = 0x25;
-      }
-      else {
-        pcVar13 = "right";
-        pcVar14 = pcVar9;
-        do {
-          cVar1 = *pcVar14;
-          cVar2 = *pcVar13;
-          if (cVar1 == '\0') break;
-          pcVar14 = pcVar14 + 1;
-          pcVar13 = pcVar13 + 1;
-        } while (cVar1 == cVar2);
-        if (cVar1 == cVar2) {
-          uVar8 = 0x27;
-        }
-        else {
-          pcVar13 = "tab";
-          pcVar14 = pcVar9;
-          do {
-            cVar1 = *pcVar14;
-            cVar2 = *pcVar13;
-            if (cVar1 == '\0') break;
-            pcVar14 = pcVar14 + 1;
-            pcVar13 = pcVar13 + 1;
-          } while (cVar1 == cVar2);
-          if (cVar1 != cVar2) {
-            pcVar14 = "shifttab";
-            do {
-              cVar1 = *pcVar9;
-              cVar2 = *pcVar14;
-              if (cVar1 == '\0') break;
-              pcVar9 = pcVar9 + 1;
-              pcVar14 = pcVar14 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 != cVar2) {
-              lVar12 = (unsigned __int64)(unsigned int)puStack_6c[2] - 1;
-              puStack_6c[2] = (int)lVar12;
-              goto LAB_8271f238;
-            }
-            auStack_70[0] = 1;
-          }
-          uVar8 = 9;
-        }
-      }
-    }
-  }
-  auStack_60[0] = 0;
-  uStack_48 = 0;
-  uStack_46 = 0;
-  auStack_60[1] = 0xffffffff;
-  uStack_45 = 0;
-  uStack_44 = 0;
-  auStack_60[2] = lbl_821AAD20;
-  uStack_54 = lbl_821AAD20;
-  uStack_50 = lbl_821AAD20;
-  uStack_4c = lbl_821AAD20;
-  fn_82700F80(uVar6,auStack_60,uVar7);
-  if (uVar10 != 0) {
-    *(int *)(uVar10 + 4) = *(int *)(uVar10 + 4) + 1;
-  }
-  if (auStack_60[0] != 0) {
-    fn_8267C498();
-  }
-  uStack_46 = 1;
-  auStack_60[0] = uVar10;
-  fn_82701088(uVar6,uVar8,5,auStack_70,auStack_60);
-  fn_826FE548(uVar6,auStack_60);
-  fn_82696480(*(unsigned int *)(param_1 + 4),auStack_60[0]);
-  if (auStack_60[0] != 0) {
-    fn_8267C498();
-  }
-  lVar12 = (unsigned __int64)(unsigned int)puStack_6c[2] - 1;
-  puStack_6c[2] = (int)lVar12;
-LAB_8271f238:
-  if (lVar12 == 0) {
-    fn_826944C8(puStack_6c);
-  }
-  if (uVar10 != 0) {
-    fn_8267C498(uVar10);
-  }
-  return;
+    unsigned char isNull;
+
+    if (value->type == 0 || value->type == 10)
+        isNull = 1;
+    else
+        isNull = 0;
+    return isNull;
 }
 
+void fn_8271EE88(Call_8271EE88 *call)
+{
+    Value_8271EE88 *result = call->result;
+    char *root;
+    Counted_8271EE88 *start;
+    unsigned char includeFocusEnabled;
+    StringNode_8271EE88 *keyName;
+    StringNode_8271EE88 *released;
+    unsigned char shift;
+    int keyCode;
+    FocusState_8271EE88 state;
+    Value_8271EE88 *ret;
+
+    fn_826959C8(result);
+    result->type = 0;
+    if (call->nargs == 0)
+        return;
+    root = fn_826A7398(call->env);
+    if (call->nargs >= 2 && !IsUndefinedOrNull_8271EE88(fn_826957D0(call, 1)) &&
+        fn_826957D0(call, 1)->type != 1) {
+        Counted_8271EE88 *character = fn_82695370(fn_826957D0(call, 1), call->env);
+
+        if (character != 0)
+            character->refs++;
+        start = character;
+    } else {
+        Ref_8271EE88 focused;
+        Counted_8271EE88 *character = fn_82711FA8(&focused, root)->p;
+
+        if (character != 0)
+            character->refs++;
+        start = character;
+        if (focused.p != 0)
+            fn_8267C498(focused.p);
+    }
+    if (call->nargs >= 3)
+        includeFocusEnabled = fn_82695608(fn_826957D0(call, 2), call->env);
+    else
+        includeFocusEnabled = 0;
+    ret = fn_826957D0(call, 0);
+    fn_82696D38(&keyName, ret, call->env, -1, 0);
+    shift = 0;
+    if (strcmp(keyName->text, lbl_82010264) == 0) {
+        keyCode = 38;
+    } else if (strcmp(keyName->text, lbl_8201025C) == 0) {
+        keyCode = 40;
+    } else if (strcmp(keyName->text, lbl_821ADAE0) == 0) {
+        keyCode = 37;
+    } else if (strcmp(keyName->text, lbl_821ADAE8) == 0) {
+        keyCode = 39;
+    } else if (strcmp(keyName->text, lbl_82010258) == 0) {
+        keyCode = 9;
+    } else if (strcmp(keyName->text, lbl_8201024C) == 0) {
+        shift = 1;
+        keyCode = 9;
+    } else {
+        released = keyName;
+        if (--released->refs == 0)
+            fn_826944C8(released);
+        if (start != 0)
+            fn_8267C498(start);
+        return;
+    }
+    state.character = 0;
+    state.index = -1;
+    state.rect[0] = 0.0f;
+    state.rect[1] = 0.0f;
+    state.rect[2] = 0.0f;
+    state.rect[3] = 0.0f;
+    state.keyMods = 0;
+    state.moved = 0;
+    state.includeFocusEnabled = 0;
+    state.valid = 0;
+    fn_82700F80(root, &state, includeFocusEnabled);
+    if (start != 0)
+        start->refs++;
+    if (state.character != 0)
+        fn_8267C498(state.character);
+    state.character = start;
+    state.moved = 1;
+    fn_82701088(root, keyCode, 5, &shift, &state);
+    fn_826FE548(root, &state);
+    fn_82696480(call->result, state.character);
+    if (state.character != 0)
+        fn_8267C498(state.character);
+    released = keyName;
+    if (--released->refs == 0)
+        fn_826944C8(released);
+    if (start != 0)
+        fn_8267C498(start);
+}

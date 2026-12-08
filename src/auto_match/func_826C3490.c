@@ -1,32 +1,19 @@
-extern int fn_826824B0();
-extern int fn_826A1D48();
-extern int fn_826AB6F8();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_30;
+typedef struct Sub_826C3490 Sub_826C3490;
+typedef struct { void *s[13]; void (*f34)(Sub_826C3490 *); } Vt_826C3490;
+struct Sub_826C3490 { Vt_826C3490 *vt; };
+typedef struct { char pad[0x10]; Sub_826C3490 sub; } Obj_826C3490;
+typedef struct { void *p; void *q; unsigned char flags; } Tmp_826C3490;
+extern void fn_826AB6F8(Tmp_826C3490 *, void *, int);
+extern void fn_826A1D48(Sub_826C3490 *, int, Tmp_826C3490 *);
+extern void fn_826824B0(void *);
 
-
-void fn_826C3490(int param_1,unsigned __int64 param_2,__int64 param_3)
-
+void fn_826C3490(Obj_826C3490 *o, int a, char *b)
 {
-  int iVar1;
-  int iStack_30;
-  int iStack_2c;
-  unsigned char bStack_28;
-  
-  (**(int (***)())(*(int *)(param_1 + 0x10) + 0x34))(param_1 + 0x10);
-  fn_826AB6F8(&iStack_30,param_3 + 0x10,param_2);
-  iVar1 = 0;
-  if (iStack_30 != 0) {
-    fn_826A1D48(param_1 + 0x10,param_2,&iStack_30);
-    iVar1 = iStack_30;
-  }
-  if (((bStack_28 & 2) == 0) && (iVar1 != 0)) {
-    fn_826824B0();
-  }
-  iStack_30 = 0;
-  if (((bStack_28 & 1) == 0) && (iStack_2c != 0)) {
-    fn_826824B0();
-  }
-  return;
+  Tmp_826C3490 t;
+  o->sub.vt->f34(&o->sub);
+  fn_826AB6F8(&t, b + 0x10, a);
+  if (t.p != 0) fn_826A1D48(&o->sub, a, &t);
+  if ((t.flags & 2) == 0 && t.p != 0) fn_826824B0(t.p);
+  t.p = 0;
+  if ((t.flags & 1) == 0 && t.q != 0) fn_826824B0(t.q);
 }
-

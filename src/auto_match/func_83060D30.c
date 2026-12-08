@@ -1,39 +1,41 @@
-extern int fn_83060438();
+typedef struct Entry_83060D30 {
+    int *p;
+    int x;
+} Entry_83060D30;
 
+typedef struct Obj_83060D30 {
+    int f0;
+    Entry_83060D30 *begin;
+    Entry_83060D30 *end;
+    int fC;
+    int f10;
+    unsigned char sorted;
+} Obj_83060D30;
 
-__int64 fn_83060D30(int param_1)
+extern Obj_83060D30 *fn_83060438(Obj_83060D30 *o);
 
+int fn_83060D30(Obj_83060D30 *o)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  int iVar5;
-  int iVar6;
-  
-  if (*(char *)(param_1 + 0x14) == '\0') {
-    param_1 = fn_83060438();
-  }
-  iVar1 = *(int *)(param_1 + 4);
-  lVar4 = 0;
-  iVar6 = 0;
-  iVar2 = *(int *)(param_1 + 8) - iVar1 >> 3;
-  if (0 < iVar2) {
-    do {
-      iVar3 = iVar6 * 8;
-      iVar6 = iVar6 + 1;
-      lVar4 = lVar4 + 1;
-      if (iVar2 <= iVar6) {
-        return lVar4;
-      }
-      iVar5 = iVar6 * 8;
-      do {
-        if (**(int **)(iVar5 + iVar1) != **(int **)(iVar3 + iVar1)) break;
-        iVar6 = iVar6 + 1;
-        iVar5 = iVar5 + 8;
-      } while (iVar6 < iVar2);
-    } while (iVar6 < iVar2);
-  }
-  return lVar4;
-}
+    Entry_83060D30 *b;
+    int count;
+    int i;
+    int n;
+    int key;
 
+    if (o->sorted == 0) {
+        o = fn_83060438(o);
+    }
+    b = o->begin;
+    count = 0;
+    i = 0;
+    n = o->end - b;
+    while (i < n) {
+        key = *b[i].p;
+        i++;
+        count++;
+        while (i < n && *b[i].p == key) {
+            i++;
+        }
+    }
+    return count;
+}

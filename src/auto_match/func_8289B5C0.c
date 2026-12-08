@@ -1,16 +1,9 @@
-extern int fn_8289B290();
-extern int fn_8289F2E0();
-
-
-void fn_8289B5C0(int param_1,int param_2)
-
-{
-  unsigned char uVar1;
-  unsigned __int64 uVar2;
-  
-  uVar1 = *(unsigned char *)(param_2 + 0xac);
-  uVar2 = fn_8289F2E0(*(unsigned int *)(param_1 + 0x28),*(unsigned int *)(param_2 + 0x18));
-  fn_8289B290(param_1,uVar2,1,uVar1,param_2 + 0x88);
-  return;
+extern int fn_8289F2E0(int, int);
+extern int fn_8289B290(int, unsigned int, unsigned char, unsigned char, int);
+void fn_8289B5C0(int self, int other) {
+ int b = *(int *)(other+0x18);
+ int a = *(int *)(self+0x28);
+ unsigned char value = *(unsigned char *)(other+0xac);
+ int p = fn_8289F2E0(a,b);
+ fn_8289B290(self,p,1,value,other+0x88);
 }
-

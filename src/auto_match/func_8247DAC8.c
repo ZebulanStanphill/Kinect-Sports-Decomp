@@ -1,98 +1,84 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_82539560();
-extern void fn_82559D80();
-extern int fn_825B9A58();
-extern unsigned int lbl_821CA45C[];
-extern float lbl_831C659C;
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltisw(int value);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
 
-__vector4 fn_8247DAC8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+extern const float lbl_821CA45C[2];
+extern float lbl_831C659C[47];
+
+typedef struct Path_8247DAC8 {
+    char pad0[0x24];
+    char a[0xc];                    /* 0x24 */
+    char b[0xc];                    /* 0x30 */
+    char c[0xc];                    /* 0x3c */
+    char d[0xc];                    /* 0x48 */
+} Path_8247DAC8;
+
+typedef struct Track_8247DAC8 {
+    char pad0[0x10];
+    char *data;                     /* 0x10 */
+} Track_8247DAC8;
+
+typedef struct Self_8247DAC8 {
+    char pad0[0x24];
+    float t;                        /* 0x24 */
+    Track_8247DAC8 *track;          /* 0x28 */
+    float speed;                    /* 0x2c */
+    float length;                   /* 0x30 */
+} Self_8247DAC8;
+
+extern void fn_82559D80(Path_8247DAC8 *path, float t, const __vector4 *position, int flag);
+extern void fn_825B9A58(void *a, void *b, void *c, void *d, float t, __vector4 *out);
+extern float fn_82539560(float t, float a, float b, float c, float d);
+
+static __forceinline __vector4 QuaternionMultiply(__vector4 a, __vector4 b, __vector4 sign)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f2, f3, f4, f5;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v68;
+    __vector4 neg = __vxor(a, sign);
+    __vector4 ax = neg, ay = neg, az = neg, aw = neg;
+    __vector4 rx, ry, rz, rw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    f1 = (double)(*(const float *)(((char *)(r3) + (36))));
-    r30 = r3;
-    r28 = r5;
-    r27 = r6;
-    r6 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r5 = r4;
-    r29 = r4;
-    r31 = r11 + (4);
-    r26 = r7;
-    r3 = r31;
-    fn_82559D80(r3, f1, r4, r5);
-    r8 = ((unsigned int)stack) + (80);
-    r6 = r31 + (72);
-    f1 = (double)(*(const float *)(((char *)(r30) + (36))));
-    r5 = r31 + (60);
-    r4 = r31 + (48);
-    r3 = r31 + (36);
-    r3 = (unsigned int)fn_825B9A58(r3, r4, r5);
-    v0 = __vspltisw(-0x1);
-    r11 = ((unsigned int)stack) + (80);
-    v13 = __vspltisw(0x0);
-    v12 = *(const __vector4 *)(r29);
-    r10 = (unsigned int)&lbl_831C659C;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    v11 = __vslw(v0, v0);
-    v13 = __vrlimi(v13, v68, 0xe, 0);
-    f5 = (double)(*(const float *)((&lbl_831C659C)));
-    f2 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v6 = __vpermwi(v13, 177);
-    v5 = __vpermwi(v13, 78);
-    v4 = __vpermwi(v13, 228);
-    v0 = *(const __vector4 *)(r11);
-    v10 = __vxor(v0, v11);
-    v9 = __vpermwi(v0, 177);
-    v8 = __vpermwi(v0, 78);
-    v7 = __vpermwi(v0, 228);
-    v10 = __vrlimi(v10, v0, 0x1, 0);
-    v3 = __vxor(v10, v11);
-    v1 = v3;
-    v2 = v3;
-    v31 = v3;
-    v3 = __vrlimi(v3, v10, 0xb, 0);
-    v1 = __vrlimi(v1, v10, 0xd, 0);
-    v2 = __vrlimi(v2, v10, 0x1, 0);
-    v31 = __vrlimi(v31, v10, 0x7, 0);
-    v10 = __vmsum4fp(v1, v6);
-    v13 = __vmsum4fp(v2, v13);
-    v6 = __vmsum4fp(v31, v5);
-    v5 = __vmsum4fp(v3, v4);
-    v13 = __vmrghw(v10, v13);
-    v10 = __vmrghw(v5, v6);
-    v13 = __vmrghw(v10, v13);
-    v11 = __vxor(v13, v11);
-    v10 = v11;
-    v6 = v11;
-    v5 = v11;
-    v11 = __vrlimi(v11, v13, 0xb, 0);
-    v10 = __vrlimi(v10, v13, 0x1, 0);
-    v6 = __vrlimi(v6, v13, 0xd, 0);
-    v5 = __vrlimi(v5, v13, 0x7, 0);
-    v11 = __vmsum4fp(v11, v7);
-    v0 = __vmsum4fp(v10, v0);
-    v13 = __vmsum4fp(v6, v9);
-    v10 = __vmsum4fp(v5, v8);
-    v0 = __vmrghw(v13, v0);
-    v13 = __vmrghw(v11, v10);
-    v0 = __vmrghw(v13, v0);
-    v0 = __vaddfp(v12, v0);
-    *(__vector4 *)(r28) = v0;
-    f4 = (double)(*(const float *)(((char *)(r30) + (44))));
-    f3 = (double)(*(const float *)(((char *)(r30) + (48))));
-    f1 = (double)(*(const float *)(((char *)(r30) + (36))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(float *)((r27)) = (float)(f1);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    *(float *)((r26)) = (float)(f0);
-    return v1;
+    ax = __vrlimi(ax, a, 0xb, 0);
+    ay = __vrlimi(ay, a, 0xd, 0);
+    aw = __vrlimi(aw, a, 0x1, 0);
+    az = __vrlimi(az, a, 0x7, 0);
+    rx = __vmsum4fp(ax, __vpermwi(b, 228));
+    ry = __vmsum4fp(ay, __vpermwi(b, 177));
+    rz = __vmsum4fp(az, __vpermwi(b, 78));
+    rw = __vmsum4fp(aw, b);
+    return __vmrghw(__vmrghw(rx, rz), __vmrghw(ry, rw));
+}
+
+void fn_8247DAC8(Self_8247DAC8 *self, const __vector4 *position, __vector4 *out, float *speed, float *scale)
+{
+    Path_8247DAC8 *path = (Path_8247DAC8 *)(self->track->data + 4);
+    __vector4 rotation;
+    float k;
+
+    fn_82559D80(path, self->t, position, 1);
+    fn_825B9A58(path->a, path->b, path->c, path->d, self->t, &rotation);
+    k = lbl_831C659C[0];
+    {
+        __vector4 sign = __vspltisw(-1);
+        __vector4 q = rotation;
+        __vector4 axis = __vrlimi(__vspltisw(0), __VMXGetReg(68), 0xe, 0);
+        __vector4 conj, r;
+
+        sign = __vslw(sign, sign);
+        conj = __vrlimi(__vxor(q, sign), q, 1, 0);
+        r = QuaternionMultiply(conj, axis, sign);
+        r = QuaternionMultiply(r, q, sign);
+        *out = __vaddfp(*position, r);
+    }
+    *speed = fn_82539560(self->t, 0.0f, self->length, self->speed, k);
+    *scale = lbl_821CA45C[1];
 }

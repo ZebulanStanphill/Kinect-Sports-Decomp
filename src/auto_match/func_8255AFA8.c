@@ -1,54 +1,79 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8251E530();
-extern int fn_8255B0D8();
-extern int fn_8255B490();
-extern int fn_825603C8();
-extern int fn_82566E58();
-extern int fn_82567088();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Clip_8255AFA8 {
+    char pad0[0x88];
+    float elapsed;
+    char pad1[8];
+    float duration;
+    char pad2[0x84];
+    int blocked;
+} Clip_8255AFA8;
+
+typedef struct Entry_8255AFA8 {
+    Clip_8255AFA8 *clip;
+    char pad[8];
+    int ready;
+} Entry_8255AFA8;
+
+typedef struct Queue_8255AFA8 {
+    Entry_8255AFA8 *begin;
+    Entry_8255AFA8 *end;
+} Queue_8255AFA8;
+
+typedef struct Player_8255AFA8 {
+    char pad0[4];
+    int state;
+    char pad1[8];
+    Queue_8255AFA8 queue;
+    char pad2[0x18];
+    unsigned int setup[0x60];
+    int initialized;
+    char pad3[0x19c];
+    float time;
+    char pad4[4];
+    Clip_8255AFA8 *current;
+} Player_8255AFA8;
+
+extern void fn_82566E58(Clip_8255AFA8 *clip, Player_8255AFA8 *player);
+extern void fn_8251E530(Queue_8255AFA8 *queue, char *entry);
+extern void fn_825603C8(int mode, unsigned int *setup, int flag);
+extern void fn_82567088(Clip_8255AFA8 *clip, unsigned int *setup);
+extern void fn_8255B490(Player_8255AFA8 *player);
+extern void fn_8255B0D8(int *player);
 extern unsigned int lbl_83282244;
 
-
-void fn_8255AFA8(int param_1)
-
+void fn_8255AFA8(Player_8255AFA8 *player)
 {
-  int iVar1;
-  bool bVar2;
-  
-  iVar1 = *(int *)(param_1 + 0x358);
-  if (iVar1 != 0) {
-    if ((*(unsigned int **)(param_1 + 0x10))[3] == 0) goto LAB_8255b0a8;
-    if ((*(int *)(iVar1 + 0x11c) != 0) ||
-       (bVar2 = true, *(float *)(iVar1 + 0x88) < *(float *)(iVar1 + 0x94))) {
-      bVar2 = false;
+    Clip_8255AFA8 *current = player->current;
+    if (current != 0) {
+        Queue_8255AFA8 *queue = &player->queue;
+        char finished;
+        if (queue->begin->ready == 0)
+            goto update;
+        finished = current->blocked == 0 && current->elapsed >= current->duration;
+        if (!finished)
+            goto update;
+        fn_82566E58(queue->begin->clip, player);
+        fn_8251E530(queue, (char *)queue->begin);
+        player->current = 0;
+        player->state = 2;
     }
-    if (!bVar2) goto LAB_8255b0a8;
-    fn_82566E58(**(unsigned int **)(param_1 + 0x10),param_1);
-    fn_8251E530((unsigned int *)(param_1 + 0x10),*(unsigned int *)(param_1 + 0x10));
-    *(unsigned int *)(param_1 + 0x358) = 0;
-    *(unsigned int *)(param_1 + 4) = 2;
-  }
-  if (*(unsigned int **)(param_1 + 0x14) == *(unsigned int **)(param_1 + 0x10)) {
-    if (*(int *)(param_1 + 4) != 2) {
-      return;
-    }
-    fn_8255B0D8(param_1);
-    *(unsigned int *)(param_1 + 4) = 0;
-    return;
-  }
-  *(unsigned int *)(param_1 + 0x358) = **(unsigned int **)(param_1 + 0x10);
-  if ((*(int *)(param_1 + 4) == 0) &&
-     (lbl_83282244 = lbl_83282244 | 1, *(int *)(param_1 + 0x1b0) == 0)) {
-    fn_825603C8(0,param_1 + 0x30,1);
-    *(unsigned int *)(param_1 + 0x1b0) = 1;
-    fn_82567088(*(unsigned int *)(param_1 + 0x358),param_1 + 0x30);
-  }
-  *(unsigned int *)(param_1 + 4) = 1;
-  *(unsigned int *)(param_1 + 0x350) = ltcg_pool_0_0f;
-LAB_8255b0a8:
-  fn_8255B490(param_1);
-  return;
-}
 
+    if (player->queue.end != player->queue.begin) {
+        player->current = player->queue.begin->clip;
+        if (player->state == 0) {
+            int initialized = player->initialized;
+            lbl_83282244 |= 1;
+            if (!initialized) {
+                fn_825603C8(0, player->setup, 1);
+                player->initialized = 1;
+                fn_82567088(player->current, player->setup);
+            }
+        }
+        player->state = 1;
+        player->time = 0.0f;
+    update:
+        fn_8255B490(player);
+    } else if (player->state == 2) {
+        fn_8255B0D8((int *)player);
+        player->state = 0;
+    }
+}

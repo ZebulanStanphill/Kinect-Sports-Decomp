@@ -1,111 +1,88 @@
-#include "xdk/vectorintrinsics.h"
+/* Idle check of a character: sets *facing when the actor stands within 1.0 (xz) of the
+   reference point given by fn_823691B0 and faces the direction obtained by rotating the
+   reserved axis (register 71, w cleared) by the reference orientation (fn_822C49D8).
+   Returns 1 when it does, the timer at 0x4d0 has run out and the actor plays "idle". */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822BD338();
-extern int fn_822C49D8(unsigned int, __vector4);
-extern int fn_823691B0(unsigned int, unsigned int, __vector4, __vector4);
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __vspltisw(int value);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vpermwi(__vector4 v, int control);
+__vector4 __vmsum4fp(__vector4 a, __vector4 b);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
 
-__vector4 fn_8230E300(unsigned int r3, unsigned int r4)
+typedef struct Anim_8230E300 {
+    char pad0[0x20];
+    char *player;                /* 0x20 */
+} Anim_8230E300;
+
+typedef struct Actor_8230E300 {
+    char pad0[0x80];
+    __vector4 position;          /* 0x80 */
+    char pad90[0x84];
+    Anim_8230E300 *anim;         /* 0x114 */
+} Actor_8230E300;
+
+typedef struct Self_8230E300 {
+    char pad0[0xc];
+    Actor_8230E300 *actor;       /* 0x0c */
+    void *path;                  /* 0x10 */
+    char pad14[0x4bc];
+    float timer;                 /* 0x4d0 */
+} Self_8230E300;
+
+extern const float lbl_821CA45C[];
+extern void fn_823691B0(void *path, Actor_8230E300 *actor, __vector4 *position, __vector4 *orientation);
+extern int fn_822C49D8(Actor_8230E300 *actor, __vector4 direction);
+extern unsigned char fn_822BD338(const void *s, const char *text);
+
+static __forceinline __vector4 QuaternionMultiply(__vector4 a, __vector4 b, __vector4 sign)
 {
-    __declspec(align(16)) unsigned char stack_buf[272];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r8, r9, r10, r11, r30, r31;
-    double f0, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v71;
+    __vector4 neg = __vxor(a, sign);
+    __vector4 ax = neg, ay = neg, az = neg, aw = neg;
+    __vector4 rx, ry, rz, rw;
 
-    r30 = r4;
-    r11 = 0;
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r6 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)fn_823691B0(r3, r4, v1, v2);
-    r11 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = 128;
-    r9 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)&lbl_821CA45C;
-    v0 = *(const __vector4 *)(r11);
-    r8 = (unsigned int)&lbl_821CA45C;
-    v13 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    v0 = __vsubfp(v13, v0);
-    f13 = (double)(*(const float *)(((char *)(r8) + (4))));
-    *(__vector4 *)(r9) = v0;
-    f0 = (double)(*(const float *)((stack + (80))));
-    f12 = (double)(float)(f0 * f0);
-    f0 = (double)(*(const float *)((stack + (88))));
-    f0 = (double)(float)(f0 * f0 + f12);
-    if (((f0) >= (f13))) goto L_8230E440;
-    v0 = __vspltisw(-0x1);
-    r11 = ((unsigned int)stack) + (96);
-    v13 = __vspltisw(0x0);
-    v12 = __vslw(v0, v0);
-    v0 = *(const __vector4 *)(r11);
-    v13 = __vrlimi(v13, v71, 0xe, 0);
-    v11 = __vpermwi(v0, 177);
-    v10 = __vxor(v0, v12);
-    v9 = __vpermwi(v0, 78);
-    v7 = __vpermwi(v13, 177);
-    v6 = __vpermwi(v13, 78);
-    v5 = __vpermwi(v13, 228);
-    v10 = __vrlimi(v10, v0, 0x1, 0);
-    v8 = __vpermwi(v0, 228);
-    v4 = __vxor(v10, v12);
-    v2 = v4;
-    v3 = v4;
-    v1 = v4;
-    v4 = __vrlimi(v4, v10, 0xb, 0);
-    v2 = __vrlimi(v2, v10, 0xd, 0);
-    v3 = __vrlimi(v3, v10, 0x1, 0);
-    v1 = __vrlimi(v1, v10, 0x7, 0);
-    v10 = __vmsum4fp(v2, v7);
-    v13 = __vmsum4fp(v3, v13);
-    v7 = __vmsum4fp(v1, v6);
-    v6 = __vmsum4fp(v4, v5);
-    v13 = __vmrghw(v10, v13);
-    v10 = __vmrghw(v6, v7);
-    v13 = __vmrghw(v10, v13);
-    v12 = __vxor(v13, v12);
-    v10 = v12;
-    v7 = v12;
-    v6 = v12;
-    v12 = __vrlimi(v12, v13, 0xb, 0);
-    v10 = __vrlimi(v10, v13, 0x1, 0);
-    v7 = __vrlimi(v7, v13, 0xd, 0);
-    v6 = __vrlimi(v6, v13, 0x7, 0);
-    v12 = __vmsum4fp(v12, v8);
-    v0 = __vmsum4fp(v10, v0);
-    v13 = __vmsum4fp(v7, v11);
-    v11 = __vmsum4fp(v6, v9);
-    v0 = __vmrghw(v13, v0);
-    v13 = __vmrghw(v12, v11);
-    v1 = __vmrghw(v13, v0);
-    r3 = (unsigned int)fn_822C49D8(r3, v1);
-    if (((r3) == (0))) goto L_8230E440;
-    r11 = 1;
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-L_8230E440:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r11) == (0))) goto L_8230E488;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f13 = (double)(*(const float *)(((char *)(r31) + (1232))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f13) > (f0))) goto L_8230E488;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (276))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r3 = r11 + (4);
-    r3 = (unsigned int)fn_822BD338(r3, r4);
-    r11 = (r3 & 0xFFu);
-    r3 = 1;
-    if (((r11) != (0))) goto L_8230E48C;
-L_8230E488:
-    r3 = 0;
-L_8230E48C:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    ax = __vrlimi(ax, a, 0xb, 0);
+    ay = __vrlimi(ay, a, 0xd, 0);
+    aw = __vrlimi(aw, a, 0x1, 0);
+    az = __vrlimi(az, a, 0x7, 0);
+    rx = __vmsum4fp(ax, __vpermwi(b, 228));
+    ry = __vmsum4fp(ay, __vpermwi(b, 177));
+    rz = __vmsum4fp(az, __vpermwi(b, 78));
+    rw = __vmsum4fp(aw, b);
+    return __vmrghw(__vmrghw(rx, rz), __vmrghw(ry, rw));
+}
+
+int fn_8230E300(Self_8230E300 *self, int *facing)
+{
+    __vector4 position;
+    __vector4 orientation;
+
+    void *path = self->path;
+
+    *facing = 0;
+    fn_823691B0(path, self->actor, &position, &orientation);
+    position = __vsubfp(self->actor->position, position);
+    if (position.vector4_f32[0] * position.vector4_f32[0] + position.vector4_f32[2] * position.vector4_f32[2] <
+        lbl_821CA45C[1]) {
+        __vector4 sign = __vspltisw(-1);
+        __vector4 q = orientation;
+        __vector4 axis = __vrlimi(__vspltisw(0), __VMXGetReg(71), 0xe, 0);
+        __vector4 conj, r;
+
+        sign = __vslw(sign, sign);
+        conj = __vrlimi(__vxor(q, sign), q, 1, 0);
+        r = QuaternionMultiply(conj, axis, sign);
+        r = QuaternionMultiply(r, q, sign);
+        if (fn_822C49D8(self->actor, r) != 0)
+            *facing = 1;
+    }
+    if (*facing != 0 && self->timer <= 0.0f && fn_822BD338(self->actor->anim->player + 4, "idle"))
+        return 1;
+    return 0;
 }

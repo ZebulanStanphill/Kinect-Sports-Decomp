@@ -1,56 +1,54 @@
-extern int fn_825279F8();
-extern int fn_82528948();
-extern int fn_82599808();
+typedef struct Node_825284A8 {
+  struct Node_825284A8 *first;
+  struct Node_825284A8 *next;
+  struct Node_825284A8 *m8;
+} Node_825284A8;
 
+typedef struct { char pad[0x40]; Node_825284A8 m40; Node_825284A8 *m48x; } Obj_825284A8;
 
-void fn_825284A8(int param_1,int param_2)
+extern int fn_825279F8(void *);
+extern void fn_82528948(void *);
+extern Node_825284A8 *fn_82599808(void *);
 
+void fn_825284A8(Obj_825284A8 *param_1, Obj_825284A8 *param_2)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  
-  iVar2 = fn_825279F8();
-  if (iVar2 == 1) {
+  int r;
+  Node_825284A8 *old;
+  Node_825284A8 *n;
+  Node_825284A8 *p;
+  Node_825284A8 *q;
+  Node_825284A8 **pp;
+  Node_825284A8 *t;
+
+  r = fn_825279F8(param_1);
+  if (r == 1) {
     fn_82528948(param_1);
   }
-  if (iVar2 == 2) {
-    uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x48);
-    *(unsigned int *)(param_1 + 0x48) = 0;
-    puVar3 = (unsigned int *)fn_82599808();
-    puVar6 = (unsigned int *)(param_2 + 0x40);
-    iVar2 = *(int *)(param_2 + 0x44);
-    while (iVar2 != 0) {
-      puVar6 = (unsigned int *)puVar6[1];
-      iVar2 = puVar6[1];
+  if (r == 2) {
+    old = param_1->m40.m8;
+    param_1->m40.m8 = 0;
+    n = fn_82599808(&param_1->m40);
+    p = &param_2->m40;
+    while (p->next != 0) {
+      p = p->next;
     }
-    puVar6[1] = puVar3;
-    *puVar3 = *puVar6;
-    if ((uVar4 & 0xffffffff) != 0) {
-      puVar6 = (unsigned int *)puVar3[2];
-      puVar5 = (unsigned int *)uVar4;
-      if (puVar6 == (unsigned int *)0x0) {
-        puVar3[2] = puVar5;
-        *puVar5 = puVar3;
-      }
-      else {
-        piVar7 = puVar6 + 1;
-        iVar2 = *piVar7;
-        while (iVar2 != 0) {
-          puVar6 = (unsigned int *)*piVar7;
-          piVar7 = puVar6 + 1;
-          iVar2 = puVar6[1];
+    p->next = n;
+    n->first = p->first;
+    if (old != 0) {
+      q = n->m8;
+      if (q == 0) {
+        n->m8 = old;
+        old->first = n;
+      } else {
+        pp = &q->next;
+        while (*pp != 0) {
+          q = *pp;
+          pp = &q->next;
         }
-        uVar1 = *puVar6;
-        *piVar7 = (int)puVar5;
-        *puVar5 = uVar1;
+        t = q->first;
+        *pp = old;
+        old->first = t;
       }
     }
   }
-  return;
 }
-

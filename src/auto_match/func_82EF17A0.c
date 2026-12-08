@@ -1,15 +1,27 @@
-unsigned __int64 fn_82EF17A0(int param_1,unsigned __int64 param_2,unsigned int param_3,unsigned int *param_4)
+typedef struct Iface_82EF17A0 Iface_82EF17A0;
 
+typedef struct IfaceVt_82EF17A0 {
+    int (*Set)(Iface_82EF17A0 *self, int value);
+} IfaceVt_82EF17A0;
+
+struct Iface_82EF17A0 {
+    IfaceVt_82EF17A0 *vt;
+};
+
+typedef struct Obj_82EF17A0 {
+    char pad0[0x124];
+    Iface_82EF17A0 iface; /* 0x124 */
+} Obj_82EF17A0;
+
+int fn_82EF17A0(Obj_82EF17A0 *self, int value, int result, int *out)
 {
-  unsigned __int64 uVar1;
-  
-  uVar1 = (*(int (**)())**(unsigned int **)(param_1 + 0x124))(param_1 + 0x124);
-  if (-1 < (int)uVar1) {
-    if (param_4 != (unsigned int *)0x0) {
-      *param_4 = param_3;
-    }
-    uVar1 = 0;
-  }
-  return uVar1;
-}
+    int hr = self->iface.vt->Set(&self->iface, value);
 
+    if (hr >= 0) {
+        if (out != 0) {
+            *out = result;
+        }
+        hr = 0;
+    }
+    return hr;
+}

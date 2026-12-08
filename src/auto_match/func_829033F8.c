@@ -1,96 +1,90 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Register_829033F8 {
+    int field0;         /* 0x0 */
+    unsigned int flags; /* 0x4 */
+} Register_829033F8;
 
+typedef struct Symbol_829033F8 {
+    int field0;             /* 0x0 */
+    unsigned int reg;       /* 0x4 */
+    int field8;             /* 0x8 */
+    unsigned int base;      /* 0xc */
+    unsigned int component; /* 0x10 */
+    char pad14[0x34];
+    unsigned int slot; /* 0x48 */
+} Symbol_829033F8;
 
-bool fn_829033F8(int param_1,int *param_2,int param_3,unsigned int param_4,unsigned int param_5)
+typedef struct Program_829033F8 {
+    char pad0[0x10];
+    Register_829033F8 **registers; /* 0x10 */
+    Symbol_829033F8 **symbols;     /* 0x14 */
+} Program_829033F8;
 
+typedef struct Context_829033F8 {
+    char pad0[0x8];
+    Program_829033F8 *program; /* 0x8 */
+} Context_829033F8;
+
+int fn_829033F8(Context_829033F8 *ctx, const int *ids, int kind, unsigned int rows, unsigned int columns)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int *piVar8;
-  int *piVar9;
-  
-  if (param_3 == 2) {
-    if ((__int64)(int)param_4 * (__int64)(int)param_5 == 0) {
-LAB_82903420:
-      bVar1 = false;
-    }
-    else {
-      uVar6 = 0;
-      if (param_5 != 0) {
-        piVar9 = param_2;
-        do {
-          uVar5 = 0;
-          iVar7 = *(int *)(*piVar9 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-          if (param_4 != 0) {
-            piVar8 = piVar9;
-            do {
-              iVar4 = *(int *)(*piVar8 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-              if (*(int *)(iVar7 + 4) != *(int *)(iVar4 + 4)) goto LAB_829035d0;
-              if ((*(unsigned int *)(*(int *)(*(int *)(iVar7 + 4) * 4 +
-                                     *(int *)(*(int *)(param_1 + 8) + 0x10)) + 4) & 0x40) == 0) {
-                iVar3 = *(int *)(iVar7 + 0x48);
-                iVar4 = *(int *)(iVar4 + 0x48);
-              }
-              else {
-                if ((uVar5 >> 2) + *(int *)(iVar7 + 0xc) != *(int *)(iVar4 + 0xc))
-                goto LAB_829035d0;
-                iVar4 = *(int *)(iVar4 + 0x10);
-                iVar3 = (uVar5 & 3) + *(int *)(iVar7 + 0x10);
-              }
-              if (iVar3 != iVar4) goto LAB_829035d0;
-              uVar5 = uVar5 + 1;
-              piVar8 = piVar8 + param_5;
-            } while (uVar5 < param_4);
-          }
-          uVar6 = uVar6 + 1;
-          piVar9 = piVar9 + 1;
-        } while (uVar6 < param_5);
-      }
-      uVar6 = 0;
-      if (param_4 != 0) {
-        iVar7 = 0;
-        piVar9 = param_2;
-        do {
-          uVar5 = 0;
-          iVar4 = *(int *)(*piVar9 * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-          if (param_5 != 0) {
-            do {
-              iVar3 = *(int *)(param_2[iVar7 + uVar5] * 4 + *(int *)(*(int *)(param_1 + 8) + 0x14));
-              if (*(int *)(iVar4 + 4) != *(int *)(iVar3 + 4)) goto LAB_82903420;
-              if ((*(unsigned int *)(*(int *)(*(int *)(iVar4 + 4) * 4 +
-                                     *(int *)(*(int *)(param_1 + 8) + 0x10)) + 4) & 0x40) == 0) {
-                iVar2 = *(int *)(iVar4 + 0x48);
-                iVar3 = *(int *)(iVar3 + 0x48);
-              }
-              else {
-                if ((uVar5 >> 2) + *(int *)(iVar4 + 0xc) != *(int *)(iVar3 + 0xc))
-                goto LAB_82903420;
-                iVar3 = *(int *)(iVar3 + 0x10);
-                iVar2 = (uVar5 & 3) + *(int *)(iVar4 + 0x10);
-              }
-              if (iVar2 != iVar3) goto LAB_82903420;
-              uVar5 = uVar5 + 1;
-            } while (uVar5 < param_5);
-          }
-          uVar6 = uVar6 + 1;
-          iVar7 = iVar7 + param_5;
-          piVar9 = piVar9 + param_5;
-        } while (uVar6 < param_4);
-      }
-LAB_829035d0:
-      bVar1 = true;
-    }
-  }
-  else {
-    bVar1 = param_4 == 1;
-  }
-  return bVar1;
-}
+    unsigned int i;
+    unsigned int j;
+    Symbol_829033F8 *first;
+    Symbol_829033F8 *other;
+    Register_829033F8 *reg;
+    unsigned int a;
+    unsigned int b;
 
+    if (kind != 2) {
+        return rows == 1;
+    }
+    if (rows * columns == 0) {
+        return 0;
+    }
+    for (i = 0; i < columns; i++) {
+        first = ctx->program->symbols[ids[i]];
+        reg = ctx->program->registers[first->reg];
+        for (j = 0; j < rows; j++) {
+            other = ctx->program->symbols[ids[j * columns + i]];
+            if (first->reg != other->reg) {
+                return 1;
+            }
+            if (reg->flags & 0x40) {
+                if ((j >> 2) + first->base != other->base) {
+                    return 1;
+                }
+                a = (j & 3) + first->component;
+                b = other->component;
+            } else {
+                a = first->slot;
+                b = other->slot;
+            }
+            if (a != b) {
+                return 1;
+            }
+        }
+    }
+    for (i = 0; i < rows; i++) {
+        first = ctx->program->symbols[ids[i * columns]];
+        reg = ctx->program->registers[first->reg];
+        for (j = 0; j < columns; j++) {
+            other = ctx->program->symbols[ids[i * columns + j]];
+            if (first->reg != other->reg) {
+                return 0;
+            }
+            if (reg->flags & 0x40) {
+                if ((j >> 2) + first->base != other->base) {
+                    return 0;
+                }
+                a = (j & 3) + first->component;
+                b = other->component;
+            } else {
+                a = first->slot;
+                b = other->slot;
+            }
+            if (a != b) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

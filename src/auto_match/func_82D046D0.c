@@ -1,23 +1,13 @@
-void fn_82D046D0(unsigned int *param_1,int param_2)
+typedef struct Buf_82D046D0 { unsigned char *data; int len; } Buf_82D046D0;
 
+void fn_82D046D0(Buf_82D046D0 *b, int n)
 {
-  int iVar1;
-  unsigned char *puVar2;
-  
-  if (param_2 <= 0) {
-    return;
-  }
-  puVar2 = (unsigned char *)*param_1;
-  iVar1 = param_1[1] - param_2;
-  param_1[1] = iVar1;
-  if (iVar1 >= 1) {
-    do {
-      *puVar2 = puVar2[param_2];
-      puVar2 = puVar2 + 1;
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != 0);
-    return;
-  }
-  return;
+  unsigned char *d, *s;
+  int cnt, i;
+  if (n <= 0) return;
+  d = b->data;
+  s = d + n;
+  cnt = b->len - n;
+  b->len = cnt;
+  for (i = 0; i < cnt; i++) d[i] = s[i];
 }
-

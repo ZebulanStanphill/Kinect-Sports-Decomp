@@ -1,206 +1,126 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Entry_82B84FB0 {
+    unsigned int reserved : 15;
+    unsigned int componentCount : 14;
+    unsigned int kind : 3;
+    char pad04[0x8];
+    int name; /* 0x0c */
+    char pad10[0xc];
+    void *components; /* 0x1c */
+    char pad20[0x8];
+} Entry_82B84FB0;
 
-extern void fn_8265C990();
-extern int fn_82ABDF50();
-extern int fn_82ABE8C8();
-extern int fn_82B462A8();
-extern int fn_82B46770();
-extern int memcpy();
-extern int memset();
-extern int stricmp();
+typedef struct FreeNode_82B84FB0 {
+    struct FreeNode_82B84FB0 *next;
+} FreeNode_82B84FB0;
 
-void fn_82B84FB0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Pool_82B84FB0 {
+    FreeNode_82B84FB0 *free[0x23];
+    unsigned int end; /* 0x8c */
+    unsigned int cur; /* 0x90 */
+} Pool_82B84FB0;
+
+typedef struct Object_82B84FB0 {
+    char padding[0xc];
+    Entry_82B84FB0 *entries; /* 0x0c */
+    unsigned int count;      /* 0x10 */
+    unsigned int allocated;  /* 0x14 */
+    char padding18[0x32c - 0x18];
+    Pool_82B84FB0 pool; /* 0x32c */
+} Object_82B84FB0;
+
+typedef struct LargeBlock_82B84FB0 {
+    unsigned int next;
+    unsigned int prev;
+} LargeBlock_82B84FB0;
+
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int value, unsigned int size);
+extern unsigned int strlen(const char *s);
+extern char *strcpy(char *dst, const char *src);
+extern int stricmp(const char *a, const char *b);
+#pragma intrinsic(strlen, strcpy)
+extern void *fn_82ABDF50(Pool_82B84FB0 *pool, unsigned int size);
+extern void *fn_82ABE8C8(Pool_82B84FB0 *pool, unsigned int size);
+extern void fn_8265C990(void *block, unsigned int flags);
+extern const char *fn_82B462A8(Object_82B84FB0 *self, unsigned int index);
+extern int fn_82B46770(Object_82B84FB0 *self, int a, const char *name, int b);
+
+static __forceinline void *Alloc(Pool_82B84FB0 *pool, unsigned int size)
 {
-    unsigned int r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    FreeNode_82B84FB0 *node;
+    void *result;
+    int idx;
 
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r27 = r4;
-    r25 = r3;
-    r28 = r29 + (1);
-    r26 = r5;
-    r4 = (unsigned int)((int)r28 * (40));
-    r24 = r6;
-    r31 = r3 + (812);
-    if (((r4) <= (132))) goto L_82B84FF0;
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABE8C8(r3, r4);
-    goto L_82B85054;
-L_82B84FF0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (144))));
-    r10 = r10 - r11;
-    r10 = r10 + (4096);
-    if (((r10) < (r4))) goto L_82B85018;
-    r10 = r11 + r4;
-    r30 = r11;
-    *(unsigned int *)(((char *)(r31) + (144))) = (unsigned int)(r10);
-    goto L_82B85058;
-L_82B85018:
-    r11 = (r4 >> 2);
-    r11 = r11 + (-1);
-    r11 = (r11 << 2);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    if (((r30) == (0))) goto L_82B8504C;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r4;
-    r4 = 0;
-    r3 = r30;
-    *(unsigned int *)(((const char *)(r11) + (int)(r31))) = (unsigned int)(r10);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    goto L_82B85058;
-L_82B8504C:
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABDF50(r3, r4, r5);
-L_82B85054:
-    r30 = r3;
-L_82B85058:
-    r5 = (unsigned int)((int)r29 * (40));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (12))));
-    r3 = r30;
-    r29 = r5 + r30;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (12))));
-    r10 = (unsigned int)((int)r10 * (40));
-    if (((r10) <= (132))) goto L_82B850B4;
-    r3 = r11 + (-12);
-    r4 = 0x618D0000u;
-    r11 = (r3 & 0xFFFFFFFEu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0xFFFFFFFEu);
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (r11 & 0xFFFFFFFEu);
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    fn_8265C990(r3, r4);
-    goto L_82B850CC;
-L_82B850B4:
-    r10 = (r10 >> 2);
-    r10 = r10 + (-1);
-    r10 = (r10 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r31))));
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    *(unsigned int *)(((const char *)(r10) + (int)(r31))) = (unsigned int)(r11);
-L_82B850CC:
-    r27 = (r27 & 0xFFFE0007u) | ((((r26 << 3) | (r26 >> 29))) & 0x0001FFF8u);
-    *(unsigned int *)(((char *)(r25) + (12))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r25) + (20))) = (unsigned int)(r28);
-    r4 = (r26 << 3);
-    *(unsigned int *)(((char *)(r25) + (16))) = (unsigned int)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r27 = (r27 & 0x0001FFFFu) | ((r11) & 0xFFFE0000u);
-    *(unsigned int *)((r29)) = (unsigned int)(r27);
-    if (((r4) <= (132))) goto L_82B85100;
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABE8C8(r3, r4);
-    goto L_82B85164;
-L_82B85100:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (144))));
-    r10 = r10 - r11;
-    r10 = r10 + (4096);
-    if (((r10) < (r4))) goto L_82B85124;
-    r10 = r11 + r4;
-    *(unsigned int *)(((char *)(r31) + (144))) = (unsigned int)(r10);
-    goto L_82B85168;
-L_82B85124:
-    r11 = (r4 >> 2);
-    r11 = r11 + (-1);
-    r11 = (r11 << 2);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    if (((r30) == (0))) goto L_82B8515C;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r4;
-    r4 = 0;
-    r3 = r30;
-    *(unsigned int *)(((const char *)(r11) + (int)(r31))) = (unsigned int)(r10);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r30;
-    goto L_82B85168;
-L_82B8515C:
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABDF50(r3, r4, r5);
-L_82B85164:
-    r11 = r3;
-L_82B85168:
-    *(unsigned int *)(((char *)(r29) + (28))) = (unsigned int)(r11);
-    if (((r24) == (0))) goto L_82B8528C;
-L_82B85174:
-    r30 = 0;
-L_82B85178:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (16))));
-    r3 = r25;
-    if (((r30) >= (r11))) goto L_82B85278;
-    r4 = r30;
-    r3 = (unsigned int)fn_82B462A8(r3, r4, r5);
-    r4 = r24;
-    r3 = (unsigned int)stricmp(r3, r4, r5);
-    if (((r3) == (0))) goto L_82B851A8;
-    r30 = r30 + (1);
-    goto L_82B85178;
-L_82B851A8:
-    r11 = r24;
-L_82B851AC:
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    r11 = r11 + (1);
-    if (((r10) != (0))) goto L_82B851AC;
-    r11 = r11 - r24;
-    r11 = r11 + (-1);
-    r11 = (r11 & 0xFFFFFFFFu);
-    r4 = r11 + (2);
-    if (((r4) <= (132))) goto L_82B851E0;
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABE8C8(r3, r4);
-    goto L_82B85248;
-L_82B851E0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (144))));
-    r10 = r10 - r11;
-    r10 = r10 + (4096);
-    if (((r10) < (r4))) goto L_82B85208;
-    r10 = r11 + r4;
-    r3 = r11;
-    *(unsigned int *)(((char *)(r31) + (144))) = (unsigned int)(r10);
-    goto L_82B85248;
-L_82B85208:
-    r11 = (r4 >> 2);
-    r11 = r11 + (-1);
-    r11 = (r11 << 2);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    if (((r30) == (0))) goto L_82B85240;
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r4;
-    r4 = 0;
-    r3 = r30;
-    *(unsigned int *)(((const char *)(r11) + (int)(r31))) = (unsigned int)(r10);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = r30;
-    goto L_82B85248;
-L_82B85240:
-    r3 = r31;
-    r3 = (unsigned int)fn_82ABDF50(r3, r4, r5);
-L_82B85248:
-    r11 = 36;
-    r10 = r3 - r24;
-    *(unsigned char *)((r3)) = (unsigned char)(r11);
-    r11 = r24;
-    r10 = r10 + (1);
-L_82B8525C:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    *(unsigned char *)(((const char *)(r10) + (int)(r11))) = (unsigned char)(r9);
-    r11 = r11 + (1);
-    if (((r9) != (0))) goto L_82B8525C;
-    r24 = r3;
-    goto L_82B85174;
-L_82B85278:
-    r6 = 0;
-    r5 = r24;
-    r4 = 1;
-    r3 = (unsigned int)fn_82B46770(r3, r4, r5);
-    *(unsigned int *)(((char *)(r29) + (12))) = (unsigned int)(r3);
-L_82B8528C:
-    r3 = r29;
-    return;
+    if (size > 0x84) {
+        return fn_82ABE8C8(pool, size);
+    }
+    if (pool->end - pool->cur + 0x1000 >= size) {
+        result = (void *)pool->cur;
+        pool->cur += size;
+    } else {
+        idx = (size >> 2) - 1;
+        node = pool->free[idx];
+        if (node != 0) {
+            pool->free[idx] = node->next;
+            memset(node, 0, size);
+            result = node;
+        } else {
+            result = fn_82ABDF50(pool, size);
+        }
+    }
+    return result;
+}
+
+Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned short kind, unsigned int componentCount,
+                            const char *name)
+{
+    unsigned int count = self->allocated;
+    unsigned int newCount = count + 1;
+    Pool_82B84FB0 *pool = &self->pool;
+    Entry_82B84FB0 *entries;
+    Entry_82B84FB0 *added;
+    unsigned int oldSize;
+    FreeNode_82B84FB0 *old;
+
+    entries = (Entry_82B84FB0 *)Alloc(pool, newCount * sizeof(Entry_82B84FB0));
+    added = &entries[count];
+    memcpy(entries, self->entries, count * sizeof(Entry_82B84FB0));
+
+    oldSize = self->allocated * sizeof(Entry_82B84FB0);
+    old = (FreeNode_82B84FB0 *)self->entries;
+    if (oldSize > 0x84) {
+        char *allocation = (char *)old - 0xc;
+        LargeBlock_82B84FB0 *links = (LargeBlock_82B84FB0 *)((unsigned int)allocation & ~1u);
+        *(unsigned int *)(links->prev & ~1u) = links->next;
+        *(unsigned int *)(links->next & ~1u) = links->prev;
+        fn_8265C990(allocation, 0x618d0000);
+    } else {
+        unsigned int index = (oldSize >> 2) - 1;
+        old->next = pool->free[index];
+        pool->free[index] = old;
+    }
+
+    self->entries = entries;
+    self->allocated = newCount;
+    self->count = newCount;
+    added->kind = kind;
+    added->componentCount = componentCount;
+    added->components = Alloc(pool, componentCount * 8);
+    if (name != 0) {
+        unsigned int i;
+
+    restart:
+        for (i = 0; i < self->count; i++) {
+            if (stricmp(fn_82B462A8(self, i), name) == 0) {
+                char *unique = (char *)Alloc(pool, (strlen(name) + 2 + (1 - 1)) & ~(1u - 1));
+
+                unique[0] = '$';
+                strcpy(unique + 1, name);
+                name = unique;
+                goto restart;
+            }
+        }
+        added->name = fn_82B46770(self, 1, name, 0);
+    }
+    return added;
 }

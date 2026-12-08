@@ -1,112 +1,133 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Link_82C08638 {
+    char pad00[0x4];
+    int state;              /* 0x04 */
+    char pad08[0x10 - 0x8];
+    int connected;          /* 0x10 */
+    unsigned char peer;     /* 0x14 */
+    char pad15[3];
+    void *data;             /* 0x18 */
+} Link_82C08638;
 
-extern void fn_82C06C18();
-extern int fn_82C08290();
-extern long fn_82C10F40();
+typedef struct Listener_82C08638 Listener_82C08638;
+struct Listener_82C08638 {
+    void *slots00[4];
+    int (*OnConnect)(Listener_82C08638 *self, unsigned char from, unsigned char to); /* 0x10 */
+};
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Graph_82C08638 {
+    Listener_82C08638 *listener; /* 0x000 */
+    char pad004[0x238 - 0x4];
+    void *links;                 /* 0x238 */
+} Graph_82C08638;
 
-void fn_82C08638(int *param_1,ulonglong param_2,ulonglong param_3,int param_4)
+extern int fn_82C10F40(void *list, unsigned char id, Link_82C08638 **out);
+extern int fn_82C08290(Graph_82C08638 *self, unsigned char id, void *context);
+extern int fn_82C06C18(Graph_82C08638 *self, unsigned char id);
 
+int fn_82C08638(Graph_82C08638 *self, unsigned char from, unsigned char to, void *context)
 {
-  byte bVar1;
-  uint uVar2;
-  int iVar3;
-  int *piVar4;
-  uchar uVar5;
-  int iStack_50;
-  int iStack_4c;
-  int aiStack_48 [4];
-  
-  iStack_4c = 0;
-  iStack_50 = 0;
-  aiStack_48[0] = 0;
-  if ((((param_2 & 0xff) != (param_3 & 0xff)) &&
-      (iVar3 = (**(code **)(*param_1 + 0x10))(*param_1,param_2,param_3), iVar3 >= 0)) &&
-     (iVar3 = fn_82C10F40((void *)param_1[0x8e],(uchar)param_2,&iStack_4c), iVar3 >= 0)) {
-    uVar5 = (uchar)param_3;
-    iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50);
-    if (((((iVar3 == -0x7fafffea) || (iVar3 >= 0)) &&
-         ((iStack_50 != 0 || (iVar3 = fn_82C08290(param_1,uVar5,param_4), iVar3 >= 0)))) &&
-        ((iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), iVar3 >= 0 &&
-         (uVar2 = *(uint *)(iStack_4c + 4), uVar2 != 2)))) &&
-       ((uVar2 != 0 &&
-        (((*(int *)(iStack_50 + 4) != 3 && (*(int *)(iStack_50 + 4) != 1)) && (uVar2 <= 3)))))) {
-      if (uVar2 == 1) {
-        *(undefined4 *)(iStack_4c + 4) = 2;
-        *(undefined4 *)(iStack_4c + 0x10) = 1;
-        *(uchar *)(iStack_4c + 0x14) = uVar5;
-      }
-      else {
-        if (uVar2 == 2) {
-          return;
-        }
-        if (uVar2 == 0) {
-          return;
-        }
-        *(undefined4 *)(iStack_4c + 4) = 0;
-        iVar3 = fn_82C10F40((void *)param_1[0x8e],*(uchar *)(iStack_4c + 0x14),aiStack_48);
-        if (iVar3 < 0) {
-          return;
-        }
-        *(undefined4 *)(aiStack_48[0] + 4) = 2;
-        *(undefined4 *)(aiStack_48[0] + 0x10) = 1;
-        *(uchar *)(aiStack_48[0] + 0x14) = uVar5;
-        bVar1 = *(byte *)(iStack_4c + 0x14);
-        *(undefined4 *)(iStack_4c + 0x10) = 0;
-        *(undefined1 *)(iStack_4c + 0x14) = 0;
-        *(undefined4 *)(iStack_4c + 0x18) = 0;
-        piVar4 = param_1;
-        fn_82C06C18((int)param_1,param_2);
-        if ((int)piVar4 < 0) {
-          return;
-        }
-        iStack_4c = 0;
-        param_2 = (ulonglong)bVar1;
-      }
-      uVar2 = *(uint *)(iStack_50 + 4);
-      if ((uVar2 <= 3) && (uVar2 != 1)) {
-        if (uVar2 == 2) {
-          piVar4 = param_1;
-          fn_82C06C18((int)param_1,param_3);
-          if ((int)piVar4 >= 0) {
-            iStack_50 = 0;
-            iVar3 = fn_82C08290(param_1,uVar5,param_4);
-            if ((iVar3 >= 0) &&
-               (iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), iVar3 >= 0)) {
-              *(undefined4 *)(iStack_50 + 4) = 1;
-              *(undefined4 *)(iStack_50 + 0x10) = 0;
-              *(undefined1 *)(iStack_50 + 0x14) = 0;
-              *(undefined4 *)(iStack_50 + 0x18) = 0;
-            }
-          }
-        }
-        else if (uVar2 == 0) {
-          *(undefined4 *)(iStack_50 + 4) = 3;
-          *(undefined4 *)(iStack_50 + 0x10) = 1;
-          *(char *)(iStack_50 + 0x14) = (char)param_2;
-        }
-      }
+    Link_82C08638 *source = 0;
+    Link_82C08638 *target = 0;
+    Link_82C08638 *previous = 0;
+    unsigned char peer;
+    int hr;
+
+    if (from == to) {
+        return 0x80070057;
     }
-  }
-  return;
+    hr = self->listener->OnConnect(self->listener, from, to);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82C10F40(self->links, from, &source);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82C10F40(self->links, to, &target);
+    if (hr != 0x80500016 && hr < 0) {
+        goto done;
+    }
+    if (target == 0) {
+        hr = fn_82C08290(self, to, context);
+        if (hr < 0) {
+            goto done;
+        }
+    }
+    hr = fn_82C10F40(self->links, to, &target);
+    if (hr < 0) {
+        goto done;
+    }
+    if (source->state == 2 || source->state == 0 || target->state == 3 || target->state == 1) {
+        hr = 0x805000a0;
+        goto done;
+    }
+    peer = from;
+    switch (source->state) {
+    case 0:
+    case 2:
+        hr = 0x805000a0;
+        goto done;
+    case 1:
+        source->state = 2;
+        source->connected = 1;
+        source->peer = to;
+        break;
+    case 3:
+        source->state = 0;
+        hr = fn_82C10F40(self->links, source->peer, &previous);
+        if (hr < 0) {
+            goto done;
+        }
+        previous->state = 2;
+        previous->connected = 1;
+        previous->peer = to;
+        peer = source->peer;
+        source->connected = 0;
+        source->peer = 0;
+        source->data = 0;
+        hr = fn_82C06C18(self, from);
+        if (hr < 0) {
+            goto done;
+        }
+        source = 0;
+        break;
+    default:
+        hr = 0x80004005;
+        goto done;
+    }
+    switch (target->state) {
+    case 0:
+        target->state = 3;
+        target->connected = 1;
+        target->peer = peer;
+        goto done;
+    case 1:
+    case 3:
+        hr = 0x805000a0;
+        goto done;
+    case 2:
+        hr = fn_82C06C18(self, to);
+        if (hr < 0) {
+            goto done;
+        }
+        target = 0;
+        hr = fn_82C08290(self, to, context);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82C10F40(self->links, to, &target);
+        if (hr < 0) {
+            goto done;
+        }
+        target->state = 1;
+        target->connected = 0;
+        target->peer = 0;
+        target->data = 0;
+        goto done;
+    default:
+        hr = 0x80004005;
+        goto done;
+    }
+done:
+    return hr;
 }

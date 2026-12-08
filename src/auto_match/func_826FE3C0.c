@@ -1,95 +1,117 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Iter_826FE3C0 {
+    int *table;
+    int index;
+} Iter_826FE3C0;
 
-extern void fn_8267BE38();
-extern void fn_8267C498();
-extern __int64 fn_826933E8();
-extern int fn_826A8E58();
-extern void fn_827741E8();
-extern void fn_8278C110();
+typedef struct Locals_826FE3C0 {
+    unsigned int end[2];
+    Iter_826FE3C0 it;
+} Locals_826FE3C0;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Listener_826FE3C0 Listener_826FE3C0;
 
-void fn_826FE3C0(int param_1,ulonglong param_2)
+typedef struct ListenerVtbl_826FE3C0 {
+    void *slots[4];
+    void (*onPause)(Listener_826FE3C0 *self, unsigned char paused); /* 0x10 */
+} ListenerVtbl_826FE3C0;
 
+struct Listener_826FE3C0 {
+    ListenerVtbl_826FE3C0 *vt;
+    int refCount;
+};
+
+typedef struct Entry_826FE3C0 {
+    int key[4];
+    Listener_826FE3C0 *listener; /* 0x10 */
+} Entry_826FE3C0;
+
+typedef struct Child_826FE3C0 Child_826FE3C0;
+
+typedef struct ChildVtbl_826FE3C0 {
+    void *slots[0x37];
+    void (*setPaused)(Child_826FE3C0 *self, unsigned char paused); /* 0xdc */
+} ChildVtbl_826FE3C0;
+
+struct Child_826FE3C0 {
+    ChildVtbl_826FE3C0 *vt;
+    char pad4[0x6c];
+    Child_826FE3C0 *next; /* 0x70 */
+};
+
+typedef struct Player_826FE3C0 {
+    char pad0[0x104];
+    Listener_826FE3C0 **listeners; /* 0x104 */
+    char pad108[0xaa8 - 0x108];
+    unsigned __int64 pausedTime; /* 0xaa8 */
+    unsigned __int64 pauseStart; /* 0xab0 */
+    char padab8[0xaf4 - 0xab8];
+    Child_826FE3C0 *children; /* 0xaf4 */
+    char padaf8[0xb00 - 0xaf8];
+    unsigned int flags; /* 0xb00 */
+} Player_826FE3C0;
+
+extern unsigned __int64 fn_826933E8(void);
+extern void fn_8278C110(Iter_826FE3C0 *it, void *table);
+extern unsigned char fn_826A8E58(Iter_826FE3C0 *it, unsigned int *end);
+extern void fn_827741E8(Iter_826FE3C0 *it);
+extern void fn_8267C498(Listener_826FE3C0 *listener);
+extern void fn_8267BE38(int unused);
+
+static __forceinline void SetFlag(unsigned int *flags, unsigned int mask, unsigned char on)
 {
-  int *piVar1;
-  int iVar2;
-  int *piVar3;
-  ulonglong uVar4;
-  char cVar5;
-  uint uVar6;
-  int iVar7;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  int *piStack_28;
-  int iStack_24;
-  
-  uVar6 = *(uint *)(param_1 + 0xb00) >> 0x14 & 1;
-  if (((uVar6 == 0) || ((param_2 & 0xff) == 0)) && ((uVar6 != 0 || ((param_2 & 0xff) != 0)))) {
-    if ((param_2 & 0xff) == 0) {
-      uVar6 = *(uint *)(param_1 + 0xb00) & 0xffefffff;
+    if (on != 0) {
+        *flags = *flags | mask;
+    } else {
+        *flags = *flags & ~mask;
     }
-    else {
-      uVar6 = *(uint *)(param_1 + 0xb00) | 0x100000;
+}
+
+static __forceinline unsigned int IsPaused(Player_826FE3C0 *self)
+{
+    return (self->flags >> 20) & 1;
+}
+
+void fn_826FE3C0(Player_826FE3C0 *self, unsigned char paused)
+{
+    Locals_826FE3C0 l;
+    Child_826FE3C0 *child;
+    Child_826FE3C0 *next;
+    Listener_826FE3C0 *listener;
+    unsigned int wasPaused;
+
+    if ((IsPaused(self) == 0 || paused == 0) && (IsPaused(self) != 0 || paused != 0)) {
+        SetFlag(&self->flags, 0x100000, paused);
+        if (paused != 0) {
+            self->pauseStart = fn_826933E8() / 1000;
+        } else {
+            self->pausedTime = fn_826933E8() / 1000 - self->pauseStart + self->pausedTime;
+        }
+        child = self->children;
+        while (child != 0) {
+            next = child->next;
+            child->vt->setPaused(child, paused);
+            child = next;
+        }
+        if (self->listeners != 0 && *self->listeners != 0) {
+            fn_8278C110(&l.it, &self->listeners);
+            l.end[0] = 0;
+            l.end[1] = 0;
+            if (fn_826A8E58(&l.it, l.end) == 0) {
+                l.end[0] = 0;
+                l.end[1] = 0;
+                do {
+                    Entry_826FE3C0 *entry = (Entry_826FE3C0 *)(l.it.index * 0xc + *l.it.table);
+                    int held = (int)entry->listener;
+                    if (held != 0) {
+                        ((Listener_826FE3C0 *)held)->refCount++;
+                    }
+                    listener = entry->listener;
+                    listener->vt->onPause(listener, paused);
+                    fn_8267C498(listener);
+                    fn_827741E8(&l.it);
+                } while (fn_826A8E58(&l.it, l.end) == 0);
+            }
+            fn_8267BE38(0);
+        }
     }
-    *(uint *)(param_1 + 0xb00) = uVar6;
-    if ((param_2 & 0xff) == 0) {
-      uVar4 = fn_826933E8();
-      *(ulonglong *)(param_1 + 0xaa8) =
-           (uVar4 / 1000 - *(longlong *)(param_1 + 0xab0)) + *(longlong *)(param_1 + 0xaa8);
-    }
-    else {
-      uVar4 = fn_826933E8();
-      *(ulonglong *)(param_1 + 0xab0) = uVar4 / 1000;
-    }
-    piVar3 = *(int **)(param_1 + 0xaf4);
-    while (piVar3 != (int *)0x0) {
-      piVar1 = (int *)piVar3[0x1c];
-      (**(code **)(*piVar3 + 0xdc))(piVar3,param_2);
-      piVar3 = piVar1;
-    }
-    if ((*(int **)(param_1 + 0x104) != (int *)0x0) && (**(int **)(param_1 + 0x104) != 0)) {
-      fn_8278C110(&piStack_28,(void *)(param_1 + 0x104));
-      uStack_30 = 0;
-      uStack_2c = 0;
-      cVar5 = fn_826A8E58(&piStack_28,&uStack_30);
-      if (cVar5 == '\0') {
-        uStack_30 = 0;
-        uStack_2c = 0;
-        do {
-          iVar7 = iStack_24 * 0xc + *piStack_28;
-          iVar2 = *(int *)(iVar7 + 0x10);
-          if (iVar2 != 0) {
-            *(int *)(iVar2 + 4) = *(int *)(iVar2 + 4) + 1;
-          }
-          piVar3 = *(int **)(iVar7 + 0x10);
-          (**(code **)(*piVar3 + 0x10))(piVar3,param_2);
-          fn_8267C498(piVar3);
-          fn_827741E8(&piStack_28);
-          cVar5 = fn_826A8E58(&piStack_28,&uStack_30);
-        } while (cVar5 == '\0');
-      }
-      fn_8267BE38(0);
-    }
-  }
-  return;
 }

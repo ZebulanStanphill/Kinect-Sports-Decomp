@@ -1,47 +1,58 @@
-extern unsigned int lbl_83212A1C;
+typedef struct Channel_82886EB0 {
+    unsigned int pad0;          /* 0x00 */
+    unsigned int windowStart;   /* 0x04 */
+    unsigned int receiveStart;  /* 0x08 */
+} Channel_82886EB0;
 
+extern unsigned int *lbl_83212A1C;
 
-unsigned char fn_82886EB0(int param_1,int param_2,unsigned __int64 param_3)
-
+static __forceinline int InWindow(unsigned int sequence, unsigned int start, unsigned int end)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  
-  iVar1 = *(int *)(param_2 * 4 + param_1);
-  uVar3 = (unsigned __int64)*(unsigned int *)(iVar1 + 4);
-  uVar2 = 1 << (*(unsigned int *)(param_2 * 4 + lbl_83212A1C) & 0x3f);
-  uVar5 = (unsigned __int64)uVar2;
-  uVar4 = (uVar2 >> 2) + uVar3;
-  if (uVar5 <= (uVar4 & 0xffffffff)) {
-    uVar4 = uVar4 - uVar5;
-  }
-  if (uVar3 < (uVar4 & 0xffffffff)) {
-    if ((param_3 & 0xffffffff) < uVar3) {
-      return 0;
+    if (end > start) {
+        return sequence >= start && sequence <= end;
     }
-  }
-  else if (uVar3 <= (param_3 & 0xffffffff)) goto LAB_82886f0c;
-  if ((uVar4 & 0xffffffff) < (param_3 & 0xffffffff)) {
-    return 0;
-  }
-LAB_82886f0c:
-  uVar3 = (unsigned __int64)*(unsigned int *)(iVar1 + 8);
-  uVar4 = (uVar2 >> 1) + uVar3;
-  if (uVar5 <= (uVar4 & 0xffffffff)) {
-    uVar4 = uVar4 - uVar5;
-  }
-  if ((uVar4 & 0xffffffff) <= uVar3) {
-    if ((param_3 & 0xffffffff) < uVar3) {
-      return -(param_3 < uVar4) & 1;
-    }
-    return 1;
-  }
-  if ((uVar3 <= (param_3 & 0xffffffff)) && ((param_3 & 0xffffffff) < (uVar4 & 0xffffffff))) {
-    return 1;
-  }
-  return 0;
+    return sequence >= start || sequence <= end;
 }
 
+static __forceinline int InHalfOpenWindow(unsigned int sequence, unsigned int start, unsigned int end)
+{
+    if (end > start) {
+        return sequence >= start && sequence < end;
+    }
+    return sequence >= start || sequence < end;
+}
+
+int fn_82886EB0(Channel_82886EB0 **channels, int index, unsigned int sequence)
+{
+    Channel_82886EB0 *channel;
+    unsigned int range;
+    unsigned int start;
+    unsigned int end;
+    int result;
+
+    channel = channels[index];
+    range = 1 << lbl_83212A1C[index];
+    start = channel->windowStart;
+    end = (range >> 2) + start;
+    if (end >= range) {
+        end -= range;
+    }
+    result = 0;
+    if (!InWindow(sequence, start, end)) {
+        return result;
+    }
+    result = 1;
+    start = channel->receiveStart;
+    end = (range >> 1) + start;
+    if (end >= range) {
+        end -= range;
+    }
+    if (end > start) {
+        if (sequence < start || sequence >= end) {
+            result = 0;
+        }
+    } else if (sequence < start && sequence >= end) {
+        result = 0;
+    }
+    return result;
+}

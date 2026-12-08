@@ -1,82 +1,64 @@
-extern int fn_82F022F0();
+typedef struct BitWriter_82F02410 {
+    unsigned char *start;     /* 0x00 */
+    unsigned int written;     /* 0x04 */
+    unsigned char *cursor;    /* 0x08 */
+    unsigned int cache;       /* 0x0c */
+    unsigned int bitsLeft;    /* 0x10 */
+    unsigned char pad14[0x18];
+    int escape;               /* 0x2c */
+    unsigned char pad30[0x4];
+    unsigned int limit;       /* 0x34 */
+    int overflow;             /* 0x38 */
+} BitWriter_82F02410;
 
+extern const unsigned int lbl_831A9988[];
 
-void fn_82F02410(unsigned __int64 param_1,unsigned int param_2,unsigned __int64 param_3)
+extern int fn_82F022F0(BitWriter_82F02410 *self, unsigned char value, unsigned char *kind, unsigned char *code);
 
+void fn_82F02410(BitWriter_82F02410 *self, unsigned int value, unsigned int bits)
 {
-  unsigned int *puVar1;
-  __int64 lVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  
-  puVar1 = (unsigned int *)param_1;
-  if ((unsigned int)puVar1[0xd] < (unsigned int)puVar1[1]) {
-    puVar1[4] = 0x20;
-    puVar1[3] = 0;
-    puVar1[1] = 0;
-    puVar1[0xe] = 1;
-    puVar1[2] = *puVar1;
-  }
-  uVar4 = puVar1[4];
-  if ((param_3 & 0xffffffff) < (unsigned __int64)uVar4) {
-    uVar4 = uVar4 - (int)param_3;
-    puVar1[4] = uVar4;
-    puVar1[3] = (*(unsigned int *)((int)((param_3 & 0xffffffff) << 2) + -0x7ce56678) & param_2) <<
-                (uVar4 & 0x3f) ^ puVar1[3];
-  }
-  else {
-    param_3 = param_3 - uVar4;
-    puVar1[3] = puVar1[3] ^ (int)param_2 >> ((unsigned int)param_3 & 0x3f) & ~(-1 << (uVar4 & 0x3f));
-    if (puVar1[0xb] == 0) {
-      *(unsigned char *)puVar1[2] = *(unsigned char *)(puVar1 + 3);
-      iVar5 = puVar1[2];
-      puVar1[2] = (unsigned char *)(iVar5 + 1);
-      *(unsigned char *)(iVar5 + 1) = *(unsigned char *)((int)puVar1 + 0xd);
-      iVar5 = puVar1[2];
-      puVar1[2] = (unsigned char *)(iVar5 + 1);
-      *(unsigned char *)(iVar5 + 1) = *(unsigned char *)((int)puVar1 + 0xe);
-      iVar5 = puVar1[2];
-      puVar1[2] = (unsigned char *)(iVar5 + 1);
-      *(unsigned char *)(iVar5 + 1) = *(unsigned char *)((int)puVar1 + 0xf);
-      iVar5 = puVar1[1] + 4;
-      puVar1[2] = puVar1[2] + 1;
-    }
-    else {
-      uVar4 = puVar1[2];
-      lVar2 = fn_82F022F0(param_1,*(unsigned char *)(puVar1 + 3),(unsigned __int64)uVar4,
-                              (unsigned __int64)uVar4 + 1);
-      iVar5 = (int)param_1;
-      lVar2 = lVar2 + (unsigned __int64)*(unsigned int *)(iVar5 + 8);
-      *(int *)(iVar5 + 8) = (int)lVar2;
-      lVar2 = fn_82F022F0(param_1,*(unsigned char *)(iVar5 + 0xd),lVar2,lVar2 + 1);
-      iVar5 = (int)param_1;
-      lVar2 = lVar2 + (unsigned __int64)*(unsigned int *)(iVar5 + 8);
-      *(int *)(iVar5 + 8) = (int)lVar2;
-      lVar2 = fn_82F022F0(param_1,*(unsigned char *)(iVar5 + 0xe),lVar2,lVar2 + 1);
-      iVar5 = (int)param_1;
-      lVar2 = lVar2 + (unsigned __int64)*(unsigned int *)(iVar5 + 8);
-      *(int *)(iVar5 + 8) = (int)lVar2;
-      iVar3 = fn_82F022F0(param_1,*(unsigned char *)(iVar5 + 0xf),lVar2,lVar2 + 1);
-      iVar5 = (int)param_1;
-      iVar3 = iVar3 + *(int *)(iVar5 + 8);
-      *(int *)(iVar5 + 8) = iVar3;
-      iVar5 = (iVar3 - uVar4) + *(int *)(iVar5 + 4);
-    }
-    iVar3 = (int)param_1;
-    *(int *)(iVar3 + 4) = iVar5;
-    if ((param_3 & 0xffffffff) == 0) {
-      *(unsigned int *)(iVar3 + 0xc) = 0;
-      *(unsigned int *)(iVar3 + 0x10) = 0x20;
-    }
-    else {
-      uVar4 = 0x20 - (unsigned int)param_3;
-      *(unsigned int *)(iVar3 + 0x10) = uVar4;
-      *(unsigned int *)(iVar3 + 0xc) =
-           (*(unsigned int *)((int)((param_3 & 0xffffffff) << 2) + -0x7ce56678) & param_2) << (uVar4 & 0x3f)
-      ;
-    }
-  }
-  return;
-}
+    unsigned char *bytes;
+    unsigned int rest;
 
+    if (self->written > self->limit) {
+        self->bitsLeft = 32;
+        self->cache = 0;
+        self->written = 0;
+        self->overflow = 1;
+        self->cursor = self->start;
+    }
+    if (self->bitsLeft > bits) {
+        self->bitsLeft -= bits;
+        self->cache ^= (lbl_831A9988[bits] & value) << self->bitsLeft;
+        return;
+    }
+    rest = bits - self->bitsLeft;
+    self->cache ^= ((int)value >> rest) & ~(-1 << self->bitsLeft);
+    bytes = (unsigned char *)&self->cache;
+    if (self->escape != 0) {
+        unsigned char *begin = self->cursor;
+
+        self->cursor += fn_82F022F0(self, bytes[0], self->cursor, self->cursor + 1);
+        self->cursor += fn_82F022F0(self, bytes[1], self->cursor, self->cursor + 1);
+        self->cursor += fn_82F022F0(self, bytes[2], self->cursor, self->cursor + 1);
+        self->cursor += fn_82F022F0(self, bytes[3], self->cursor, self->cursor + 1);
+        self->written = self->cursor - begin + self->written;
+    } else {
+        *self->cursor = bytes[0];
+        self->cursor++;
+        *self->cursor = bytes[1];
+        self->cursor++;
+        *self->cursor = bytes[2];
+        self->cursor++;
+        *self->cursor = bytes[3];
+        self->cursor++;
+        self->written += 4;
+    }
+    if (rest != 0) {
+        self->bitsLeft = 32 - rest;
+        self->cache = (lbl_831A9988[rest] & value) << self->bitsLeft;
+    } else {
+        self->cache = 0;
+        self->bitsLeft = 32;
+    }
+}

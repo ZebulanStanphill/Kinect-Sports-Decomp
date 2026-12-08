@@ -1,37 +1,24 @@
-extern int fn_8301BCA0();
-extern int fn_8301BEA0();
-extern int fn_8301CFE8();
-
-
-unsigned __int64 fn_8301DF28(int param_1,int param_2)
-
+extern int fn_8301BCA0(void *, int);
+extern int fn_8301BEA0(void *, void *);
+extern void fn_8301CFE8(void *, int);
+typedef struct Inner_8301DF28 { char pad[0xfc]; int ffc; } Inner;
+typedef struct Self_8301DF28 { char pad[0xc]; Inner *f0c; void *f10; } Self;
+typedef struct Opt_8301DF28 { char pad[0xda]; unsigned char fda; char pad2[0x59]; int f134; } Opt;
+int fn_8301DF28(Self *s, Opt *o)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  
-  iVar2 = fn_8301BCA0(param_1,*(unsigned int *)(*(int *)(param_1 + 0xc) + 0xfc));
-  iVar3 = 0x400;
-  if ((*(unsigned char *)(param_2 + 0xda) & 2) != 0) {
-    iVar3 = 8;
-  }
-  if (iVar2 == 0x3f) {
-LAB_8301dfc4:
-    uVar1 = 0x3f;
-  }
-  else {
-    if (iVar2 == 1) {
-      if (iVar3 <= *(int *)(param_2 + 0x134)) goto LAB_8301dfc4;
-      iVar2 = fn_8301BEA0(param_1,*(unsigned int *)(param_1 + 0xc));
-      if (iVar2 == 1) {
-        return 1;
-      }
+  int r = fn_8301BCA0(s, s->f0c->ffc);
+  int lim = 0x400;
+  if ((o->fda & 2) != 0) lim = 8;
+  if (r != 0x3f) {
+    if (r == 1) {
+      if (o->f134 < lim) {
+        if (fn_8301BEA0(s, s->f0c) == 1) return 1;
+      } else return 0x3f;
     }
-    fn_8301CFE8(*(unsigned int *)(param_1 + 0xc),1);
-    uVar1 = 2;
-    *(unsigned int *)(param_1 + 0xc) = *(unsigned int *)(param_1 + 0x10);
-    *(unsigned int *)(param_1 + 0x10) = 0;
+    fn_8301CFE8(s->f0c, 1);
+    s->f0c = s->f10;
+    s->f10 = 0;
+    return 2;
   }
-  return uVar1;
+  return 0x3f;
 }
-

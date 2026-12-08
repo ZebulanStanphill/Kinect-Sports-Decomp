@@ -1,98 +1,132 @@
-extern unsigned int *auStack_80;
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E531C8();
-extern int fn_82F68CC0();
-extern unsigned int uStack_68;
-extern unsigned int uStack_6a;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct Guid_82E53908 {
+    unsigned int data1;     /* 0x0 */
+    unsigned short data2;   /* 0x4 */
+    unsigned short data3;   /* 0x6 */
+    unsigned __int64 data4; /* 0x8 */
+} Guid_82E53908;
 
+typedef struct Entry_82E53908 {
+    Guid_82E53908 id;    /* 0x00 */
+    unsigned short type; /* 0x10 */
+    unsigned short pad12;
+    unsigned int size; /* 0x14 */
+    void *data;        /* 0x18 */
+} Entry_82E53908;
 
-unsigned __int64 fn_82E53908(int param_1,int *param_2)
+typedef struct Store_82E53908 {
+    char pad0[0xa0];
+    char entries[0x68]; /* 0xa0 */
+    unsigned int count; /* 0x108 */
+} Store_82E53908;
 
+typedef struct Target_82E53908 Target_82E53908;
+
+typedef struct TargetVtbl_82E53908 {
+    void *slots[26];
+    int (*SetBlob)(Target_82E53908 *self, const Guid_82E53908 *key, const void *data,
+                   unsigned int size); /* 0x68 */
+} TargetVtbl_82E53908;
+
+struct Target_82E53908 {
+    TargetVtbl_82E53908 *vtbl;
+};
+
+extern int fn_82E531C8(void *list, unsigned int index, Entry_82E53908 **entry);
+extern unsigned char *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *memory);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern const Guid_82E53908 lbl_8214C730;
+unsigned long _byteswap_ulong(unsigned long value);
+
+unsigned short _byteswap_ushort(unsigned short value);
+
+static __forceinline int GetEntry(Store_82E53908 *self, unsigned int index)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned char *pbVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
-  unsigned int auStack_80 [4];
-  unsigned int uStack_70;
-  unsigned short uStack_6c;
-  unsigned short uStack_6a;
-  unsigned __int64 uStack_68;
-  
-  uVar7 = 0;
-  if (param_2 == (int *)0x0) {
-    uVar7 = 0xffffffff80004003;
-  }
-  else if (*(int *)(param_1 + 0x108) != 0) {
-    uVar8 = 0;
-    uVar5 = 0;
-    do {
-      lVar2 = fn_82E531C8(param_1 + 0xa0,uVar8,auStack_80);
-      uVar4 = -(unsigned int)(lVar2 != 0) & auStack_80[0];
-      if (uVar4 == 0) {
-        return 0xffffffff8000ffff;
-      }
-      uVar4 = *(int *)(uVar4 + 0x14) + 0x16 + uVar5;
-      if (uVar4 < uVar5) {
-        return 0xffffffff8000ffff;
-      }
-      uVar8 = uVar8 + 1;
-      uVar5 = uVar4;
-    } while ((uVar8 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x108));
-    iVar3 = fn_82E50BE8(uVar4,0,0,0,0);
-    if (iVar3 == 0) {
-      uVar7 = 0xffffffff8007000e;
-    }
-    else {
-      uVar8 = 0;
-      if (*(int *)(param_1 + 0x108) != 0) {
-        iVar9 = iVar3;
-        do {
-          lVar2 = fn_82E531C8(param_1 + 0xa0,uVar8,auStack_80);
-          pbVar6 = (unsigned char *)(-(unsigned int)(lVar2 != 0) & auStack_80[0]);
-          if (pbVar6 == (unsigned char *)0x0) {
-            uVar7 = 0xffffffff8007000e;
-            goto LAB_82e53ae0;
-          }
-          if (uVar5 < 0x16) {
-LAB_82e53af4:
-            uVar7 = 0xffffffff8000ffff;
-            goto LAB_82e53ae0;
-          }
-          uStack_70 = (unsigned int)pbVar6[3] << 0x18 | (unsigned int)pbVar6[2] << 0x10 | (unsigned int)pbVar6[1] << 8 |
-                      (unsigned int)*pbVar6;
-          uStack_68 = *(unsigned __int64 *)(pbVar6 + 8);
-          uStack_6c = *(unsigned short *)(pbVar6 + 4) << 8 | *(unsigned short *)(pbVar6 + 4) >> 8;
-          uStack_6a = *(unsigned short *)(pbVar6 + 6) << 8 | *(unsigned short *)(pbVar6 + 6) >> 8;
-          fn_82F68CC0(iVar9,&uStack_70,0x10);
-          *(unsigned short *)(iVar9 + 0x10) =
-               *(unsigned short *)(pbVar6 + 0x10) << 8 | *(unsigned short *)(pbVar6 + 0x10) >> 8;
-          *(unsigned int *)(iVar9 + 0x12) =
-               (unsigned int)pbVar6[0x17] << 0x18 | (unsigned int)pbVar6[0x16] << 0x10 | (unsigned int)pbVar6[0x15] << 8 |
-               (unsigned int)pbVar6[0x14];
-          if (uVar5 - 0x16 < *(unsigned int *)(pbVar6 + 0x14)) goto LAB_82e53af4;
-          if (*(unsigned int *)(pbVar6 + 0x14) != 0) {
-            fn_82F68CC0(iVar9 + 0x16,*(unsigned int *)(pbVar6 + 0x18));
-          }
-          iVar1 = *(int *)(pbVar6 + 0x14);
-          uVar8 = uVar8 + 1;
-          iVar9 = iVar1 + iVar9 + 0x16;
-          uVar5 = (uVar5 - 0x16) - iVar1;
-        } while ((uVar8 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x108));
-      }
-      uVar7 = (**(int (***)())(*param_2 + 0x68))(param_2,0xffffffff8214c730,iVar3,uVar4);
-LAB_82e53ae0:
-      fn_82E4FE40(iVar3);
-    }
-  }
-  return uVar7;
+    int found;
+
+    return fn_82E531C8(self->entries, index, (Entry_82E53908 **)&found) ? found : 0;
 }
 
+int fn_82E53908(Store_82E53908 *self, Target_82E53908 *target)
+{
+    int hr = 0;
+    unsigned int total = 0;
+    unsigned int index;
+    unsigned int next;
+    unsigned int remaining;
+    unsigned char *buffer;
+    unsigned char *out;
+    Entry_82E53908 *entry;
+    Guid_82E53908 id;
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned __int64 data4;
+
+    if (target == 0) {
+        hr = 0x80004003;
+    } else if (self->count != 0) {
+        index = 0;
+        do {
+            entry = (Entry_82E53908 *)GetEntry(self, index);
+            if (entry == 0) {
+                return 0x8000ffff;
+            }
+            next = total + (entry->size + 0x16);
+            if (next < total) {
+                return 0x8000ffff;
+            }
+            index++;
+            total = next;
+        } while (index < self->count);
+        buffer = fn_82E50BE8(next, 0, 0, 0, 0);
+        if (buffer == 0) {
+            hr = 0x8007000e;
+        } else {
+            out = buffer;
+            remaining = total;
+            for (index = 0; index < self->count; index++) {
+                entry = (Entry_82E53908 *)GetEntry(self, index);
+                if (entry == 0) {
+                    goto outOfMemory;
+                }
+                if (remaining < 0x16) {
+                    goto unexpected;
+                }
+                data1 = _byteswap_ulong(entry->id.data1);
+                data2 = _byteswap_ushort(entry->id.data2);
+                data3 = _byteswap_ushort(entry->id.data3);
+                data4 = entry->id.data4;
+                id.data3 = data3;
+                id.data1 = data1;
+                id.data2 = data2;
+                id.data4 = data4;
+                memcpy(out, &id, sizeof(id));
+                out += sizeof(id);
+                *(unsigned short *)out = _byteswap_ushort(entry->type);
+                out += 2;
+                *(unsigned int *)out = _byteswap_ulong(entry->size);
+                out += 4;
+                remaining -= 0x16;
+                if (remaining < entry->size) {
+                    goto unexpected;
+                }
+                if (entry->size != 0) {
+                    memcpy(out, entry->data, entry->size);
+                }
+                out += entry->size;
+                remaining -= entry->size;
+            }
+            hr = target->vtbl->SetBlob(target, &lbl_8214C730, buffer, total);
+            goto done;
+        unexpected:
+            hr = 0x8000ffff;
+            goto done;
+        outOfMemory:
+            hr = 0x8007000e;
+        done:
+            fn_82E4FE40(buffer);
+        }
+    }
+    return hr;
+}

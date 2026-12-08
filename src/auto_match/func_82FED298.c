@@ -1,53 +1,51 @@
-extern int fn_82FA5060();
-extern int fn_82FECBF0();
-extern int fn_82FEF1C8();
-extern int fn_82FEF6B8();
-extern int fn_82FEF6F8();
-extern int fn_8301B9F0();
-extern int fn_8301BB18();
-extern int fn_8301D200();
-extern unsigned int lbl_831BC770;
+typedef struct Self_82FED298 {
+    unsigned char pad0[0xda];
+    unsigned char flags;
+} Self_82FED298;
 
+typedef struct Voice_82FED298 {
+    unsigned char pad0[8];
+    unsigned char stream[0x1dc - 8];
+} Voice_82FED298;
 
-unsigned __int64 fn_82FED298(int param_1,unsigned int *param_2)
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern void fn_82FECBF0(Voice_82FED298 *voice);
+extern void fn_82FEF1C8(Voice_82FED298 *voice);
+extern void fn_82FEF6B8(Self_82FED298 *self, int value);
+extern void fn_82FEF6F8(Self_82FED298 *self);
+extern int fn_8301B9F0(void *stream, int rate, int size);
+extern void fn_8301BB18(void *stream);
+extern int fn_8301D200(void *stream, Self_82FED298 *self, unsigned char create);
+extern void *lbl_831BC770;
 
+int fn_82FED298(Self_82FED298 *self, Voice_82FED298 **out)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  
-  *param_2 = 0;
-  uVar1 = fn_82FA5060(lbl_831BC770,0x1dc);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar2 = 2;
-  }
-  else {
-    fn_82FEF1C8();
-    lVar4 = uVar1 + 8;
-    if ((*(unsigned char *)(param_1 + 0xda) & 2) == 0) {
-      uVar3 = 0x400;
-      uVar2 = 48000;
-    }
-    else {
-      uVar3 = 8;
-      uVar2 = 0x177;
-    }
-    uVar2 = fn_8301B9F0(lVar4,uVar2,uVar3);
-    if ((int)uVar2 == 1) {
-      uVar2 = fn_8301D200(lVar4,param_1,1);
-      *param_2 = (int)uVar1;
-      return uVar2;
-    }
-    if ((int)uVar2 == 0x2e) {
-      return uVar2;
-    }
-    fn_8301BB18(lVar4);
-    fn_82FECBF0(uVar1);
-  }
-  fn_82FEF6F8(param_1);
-  fn_82FEF6B8(param_1,1);
-  *param_2 = 0;
-  return uVar2;
-}
+    Voice_82FED298 *voice;
+    int result = 2;
 
+    *out = 0;
+    voice = (Voice_82FED298 *)fn_82FA5060(lbl_831BC770, 0x1dc);
+    if (voice != 0) {
+        fn_82FEF1C8(voice);
+        if (self->flags & 2) {
+            result = fn_8301B9F0(voice->stream, 0x177, 8);
+        } else {
+            result = fn_8301B9F0(voice->stream, 48000, 0x400);
+        }
+        if (result == 1) {
+            result = fn_8301D200(voice->stream, self, 1);
+            *out = voice;
+            return result;
+        }
+        if (result == 0x2e) {
+            goto done;
+        }
+        fn_8301BB18(voice->stream);
+        fn_82FECBF0(voice);
+    }
+    fn_82FEF6F8(self);
+    fn_82FEF6B8(self, 1);
+    *out = 0;
+done:
+    return result;
+}

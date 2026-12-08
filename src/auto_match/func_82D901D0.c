@@ -1,92 +1,98 @@
-extern int fn_82CE4040();
-extern int fn_82CE5410();
-extern int fn_82CE63B0();
-extern int fn_82D80C18();
-extern int fn_82D80C30();
-extern int fn_82DBBDA8();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Sub_82D901D0 { char pad[0x25]; unsigned char kind:2; unsigned char rest:6; } Sub_82D901D0;
+typedef struct Item_82D901D0 { int pad[2]; Sub_82D901D0 *sub; } Item_82D901D0;
+typedef struct Impl_82D901D0 {
+  char pad[0x8c];
+  int f8c;
+  int f90;
+  int f94;
+  char pad1[1 + 3];
+  unsigned char f9c;
+  char pad2[3];
+  int fa0;
+  int fa4;
+} Impl_82D901D0;
+typedef struct Elem_82D901D0 { Item_82D901D0 *item; char pad[0x2c]; } Elem_82D901D0;
+typedef struct Self_82D901D0 {
+  int pad0[2];
+  Impl_82D901D0 *impl;
+  char pad[0xac - 0xc];
+  Elem_82D901D0 *arr1;
+  unsigned short n1;
+  short padx;
+  Item_82D901D0 **arr2;
+  unsigned n2;
+} Self_82D901D0;
+typedef struct Vec_82D901D0 { Item_82D901D0 **data; int size; int cap; } Vec_82D901D0;
+typedef struct Alloc_82D901D0 { char pad[0x10]; int h; } Alloc_82D901D0;
+extern void fn_82CE4040(Item_82D901D0 *);
+extern Alloc_82D901D0 *fn_82CE5410(void);
+extern void fn_82CE63B0(int, Vec_82D901D0 *, int);
+extern void fn_82D80C18(Impl_82D901D0 *);
+extern void fn_82D80C30(Impl_82D901D0 *);
+extern void fn_82DBBDA8(Item_82D901D0 *);
 
-
-void fn_82D901D0(int param_1,int *param_2)
-
+static __forceinline void Collect(Impl_82D901D0 *impl, Item_82D901D0 *o, Vec_82D901D0 *v)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  unsigned __int64 uVar6;
-  
-  iVar1 = *(int *)(param_1 + 8);
-  uVar6 = (unsigned __int64)*(unsigned short *)(param_1 + 0xb0) - 1;
-  if (-1 < (__int64)uVar6) {
-    lVar5 = (uVar6 + (uVar6 & 0x7fffffff) * 2 & 0xfffffff) << 4;
-    do {
-      iVar2 = *(int *)((int)lVar5 + *(int *)(param_1 + 0xac));
-      fn_82CE4040(iVar2);
-      *(unsigned char *)(*(int *)(iVar2 + 8) + 0x25) = *(unsigned char *)(*(int *)(iVar2 + 8) + 0x25) & 0x3f | 0x40;
-      if (*(int *)(iVar1 + 0x94) == 0) {
-        *(unsigned int *)(iVar1 + 0x94) = 1;
-        fn_82DBBDA8(iVar2);
-        lVar4 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x94) - 1;
-        *(int *)(iVar1 + 0x94) = (int)lVar4;
-        if ((lVar4 == 0) && (*(char *)(iVar1 + 0x9c) == '\0')) {
-          if (*(int *)(iVar1 + 0x8c) != 0) {
-            fn_82D80C18(iVar1);
-          }
-          if ((*(int *)(iVar1 + 0xa4) == 1) && (*(int *)(iVar1 + 0x90) != 0)) {
-            fn_82D80C30(iVar1);
-          }
-        }
+  Alloc_82D901D0 *a;
+  fn_82CE4040(o);
+  o->sub->kind = 1;
+  if (impl->f94 != 0) {
+    fn_82DBBDA8(o);
+  } else {
+    impl->f94 = 1;
+    fn_82DBBDA8(o);
+    if (--impl->f94 == 0 && impl->f9c == 0) {
+      if (impl->f8c != 0) {
+        fn_82D80C18(impl);
       }
-      else {
-        fn_82DBBDA8(iVar2);
+      if (impl->fa4 == 1 && impl->f90 != 0) {
+        fn_82D80C30(impl);
       }
-      iVar3 = fn_82CE5410();
-      if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82CE63B0(*(unsigned int *)(iVar3 + 0x10),param_2,4);
-      }
-      uVar6 = uVar6 - 1;
-      lVar5 = lVar5 + -0x30;
-      *(int *)(param_2[1] * 4 + *param_2) = iVar2;
-      param_2[1] = param_2[1] + 1;
-    } while (-1 < (__int64)uVar6);
+    }
   }
-  uVar6 = (unsigned __int64)*(unsigned int *)(param_1 + 0xb8) - 1;
-  if (-1 < (__int64)uVar6) {
-    lVar5 = (uVar6 & 0x3fffffff) << 2;
-    do {
-      iVar2 = *(int *)(*(int *)(param_1 + 0xb4) + (int)lVar5);
-      fn_82CE4040(iVar2);
-      *(unsigned char *)(*(int *)(iVar2 + 8) + 0x25) = *(unsigned char *)(*(int *)(iVar2 + 8) + 0x25) & 0x3f | 0x40;
-      if (*(int *)(iVar1 + 0x94) == 0) {
-        *(unsigned int *)(iVar1 + 0x94) = 1;
-        fn_82DBBDA8(iVar2);
-        lVar4 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x94) - 1;
-        *(int *)(iVar1 + 0x94) = (int)lVar4;
-        if ((lVar4 == 0) && (*(char *)(iVar1 + 0x9c) == '\0')) {
-          if (*(int *)(iVar1 + 0x8c) != 0) {
-            fn_82D80C18(iVar1);
-          }
-          if ((*(int *)(iVar1 + 0xa4) == 1) && (*(int *)(iVar1 + 0x90) != 0)) {
-            fn_82D80C30(iVar1);
-          }
-        }
-      }
-      else {
-        fn_82DBBDA8(iVar2);
-      }
-      iVar3 = fn_82CE5410();
-      if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82CE63B0(*(unsigned int *)(iVar3 + 0x10),param_2,4);
-      }
-      uVar6 = uVar6 - 1;
-      lVar5 = lVar5 + -4;
-      *(int *)(param_2[1] * 4 + *param_2) = iVar2;
-      param_2[1] = param_2[1] + 1;
-    } while (-1 < (__int64)uVar6);
+  a = fn_82CE5410();
+  if (v->size == (v->cap & 0x3fffffff)) {
+    fn_82CE63B0(a->h, v, 4);
   }
-  return;
+  v->data[v->size] = o;
+  v->size = v->size + 1;
 }
 
+void fn_82D901D0(Self_82D901D0 *self, Vec_82D901D0 *v)
+{
+  Impl_82D901D0 *impl = self->impl;
+  int i;
+  for (i = self->n1 - 1; i >= 0; i--) {
+    Collect(impl, self->arr1[i].item, v);
+  }
+  for (i = self->n2 - 1; i >= 0; i--) {
+    Collect(impl, self->arr2[i], v);
+  }
+}

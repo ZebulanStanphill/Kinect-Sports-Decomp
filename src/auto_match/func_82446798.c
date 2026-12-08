@@ -1,43 +1,49 @@
-extern unsigned int *auStack_48;
-extern int fn_82429898();
-extern int fn_828ABF58();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828EA130();
-extern unsigned int lbl_821B9B78;
-extern unsigned int uStack_4c;
+typedef struct Obj_82446798 {
+    void *vt;
+    int x;
+    unsigned char buf[0x18];
+} Obj_82446798;
 
+typedef struct Out_82446798 {
+    int pad0;
+    int pad4;
+    int err;
+    int value;
+} Out_82446798;
 
-void fn_82446798(unsigned __int64 param_1,unsigned __int64 param_2,int param_3)
+extern char lbl_821B9B78[];
+extern void fn_828ABF58(void *p, int a, int b, int c);
+extern void fn_82429898(Obj_82446798 *obj, void *src, int *err);
+extern int fn_828E9DA8(void *src);
+extern int fn_828E9D90(void *src);
+extern int fn_828EA130(void *src, int n);
 
+void fn_82446798(void *param_1, void *src, Out_82446798 *out)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int aiStack_60 [4];
-  unsigned char **ppuStack_50;
-  unsigned int uStack_4c;
-  unsigned char auStack_48 [72];
-  
-  uStack_4c = 0;
-  ppuStack_50 = &lbl_821B9B78;
-  fn_828ABF58(auStack_48,0,0,4);
-  fn_82429898(&ppuStack_50,param_2,aiStack_60);
-  uVar3 = 0;
-  if (aiStack_60[0] == 0) {
-    iVar1 = fn_828E9DA8(param_2);
-    iVar2 = fn_828E9D90(param_2);
-    if (iVar1 - iVar2 < 0x20) {
-      uVar3 = 0;
-    }
-    else {
-      uVar3 = fn_828EA130(param_2,0x20);
-    }
-  }
-  if (param_3 != 0) {
-    *(int *)(param_3 + 8) = aiStack_60[0];
-    *(unsigned int *)(param_3 + 0xc) = uVar3;
-  }
-  return;
-}
+    Obj_82446798 obj;
+    int e;
+    int err;
+    int value;
+    int a;
+    int b;
 
+    obj.x = 0;
+    obj.vt = lbl_821B9B78;
+    fn_828ABF58(obj.buf, 0, 0, 4);
+    fn_82429898(&obj, src, &e);
+    err = e;
+    value = 0;
+    if (err == 0) {
+        a = fn_828E9DA8(src);
+        b = fn_828E9D90(src);
+        if (a - b >= 0x20) {
+            value = fn_828EA130(src, 0x20);
+        } else {
+            value = 0;
+        }
+    }
+    if (out != 0) {
+        out->err = err;
+        out->value = value;
+    }
+}

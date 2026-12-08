@@ -1,125 +1,137 @@
-extern int fn_822315A0();
-extern int fn_8229F618();
-extern int fn_822ABA88();
-extern int fn_823588D0();
-extern int fn_823598B0();
-extern int fn_82359928();
-extern int fn_82371B58();
-extern int fn_823739A0();
-extern int fn_82373B70();
-extern int fn_82374968();
-extern int fn_82375880();
-extern int fn_823760D0();
-extern int fn_82376360();
-extern int fn_82376508();
-extern int fn_82378558();
-extern int fn_82380548();
-extern int fn_82384660();
-extern int fn_8249ABC0();
-extern int fn_8249D980();
-extern unsigned int iStack_3c;
-
-
-unsigned __int64 fn_82374658(__int64 param_1,float param_2)
-
+typedef struct Sp_82374658 { struct Itf_82374658 *px; int *rep; } Sp_82374658;
+typedef struct Itf_82374658 { struct { char pad[0x28]; int (*f28)(struct Itf_82374658 *); } *vt; } Itf_82374658;
+typedef struct Rec_82374658 { Itf_82374658 *x; } Rec_82374658;
+typedef struct Item_82374658 {
+  struct Item_82374658 **arr;
+  char pad4[0xc];
+  int idx;
+} Item_82374658;
+typedef struct Vec_82374658 { Item_82374658 **begin; Item_82374658 **end; } Vec_82374658;
+typedef struct Ent_82374658 { void *item; int pad; } Ent_82374658;
+typedef struct Gl_82374658 { char pad[0x110]; int f110; } Gl_82374658;
+typedef struct Sub_82374658 { char pad[0xc]; struct { char pad[0x58]; int f58; } *f0c; } Sub_82374658;
+typedef struct Obj_82374658 {
+  char pad0[8];
+  Vec_82374658 *vec;
+  char pad0c[0x48];
+  unsigned f54;
+  char pad58[0x54];
+  int fac;
+  int fb0;
+  int fb4;
+  char padb8[0x1c];
+  Sub_82374658 *fd4;
+  char padd8[0xac];
+  Ent_82374658 *b184;
+  Ent_82374658 *e188;
+  char pad18c[0x78];
+  int f204;
+  float f208;
+  char pad20c[4];
+  float f210;
+  char pad214[0x130];
+  int f344;
+  char pad348[0x204];
+  int f54c;
+  char pad550[0x98];
+  float f5e8;
+  int f5ec;
+  int f5f0;
+  char pad5f4[0x70];
+  void *f664;
+  char pad668[0x390];
+  int f9f8;
+} Obj_82374658;
+extern void fn_822315A0(int *);
+extern void fn_8229F618(void *);
+extern void *fn_822ABA88(void *);
+extern void fn_823588D0(Obj_82374658 *);
+extern void fn_823598B0(Obj_82374658 *, int);
+extern void fn_82359928(Obj_82374658 *, int);
+extern void fn_82371B58(Obj_82374658 *);
+extern void fn_823739A0(Sp_82374658 *, Obj_82374658 *);
+extern void fn_82373B70(Obj_82374658 *);
+extern void fn_82374968(Obj_82374658 *);
+extern void fn_82375880(Obj_82374658 *);
+extern void fn_823760D0(Obj_82374658 *);
+extern void fn_82376360(Obj_82374658 *);
+extern void fn_82376508(Obj_82374658 *);
+extern void fn_82378558(void *, float);
+extern void fn_82380548(void *, float);
+extern void fn_82384660(int);
+extern Gl_82374658 *fn_8249ABC0(void);
+extern void fn_8249D980(int, int);
+static int ne(Ent_82374658 *a, Ent_82374658 *b) { return a != b; }
+int fn_82374658(Obj_82374658 *o, float dt)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  unsigned int *puVar12;
-  int *piStack_40;
-  int iStack_3c;
-  
-  fn_823588D0();
-  fn_82376360(param_1);
-  fn_823760D0(param_1);
-  iVar4 = (int)param_1;
-  uVar1 = *(unsigned int *)(iVar4 + 0x54);
-  if ((uVar1 < 5) || ((6 < uVar1 && ((uVar1 < 0xb || (0xf < uVar1)))))) {
-    if (*(int *)(iVar4 + 0xac) != 1) {
-      iVar5 = fn_8249ABC0();
-      if (*(int *)(iVar4 + 0xb4) != -1) {
-        fn_8249D980(*(unsigned int *)(iVar5 + 0x110));
-        *(unsigned int *)(iVar4 + 0xb4) = 0xffffffff;
+  unsigned st;
+  int flag;
+  Ent_82374658 *p;
+  int i;
+  Sp_82374658 sp;
+  fn_823588D0(o);
+  fn_82376360(o);
+  fn_823760D0(o);
+  st = o->f54;
+  if (st < 5 || (st > 6 && (st <= 0xa || st > 0xf))) {
+    if (o->fac != 1) {
+      Gl_82374658 *g = fn_8249ABC0();
+      if (o->fb4 != -1) {
+        fn_8249D980(g->f110, o->fb4);
+        o->fb4 = -1;
       }
-      *(unsigned int *)(iVar4 + 0xac) = 1;
+      o->fac = 1;
     }
-    uVar6 = 1;
+    flag = 1;
+  } else {
+    fn_823598B0(o, 0);
+    flag = 0;
   }
-  else {
-    fn_823598B0(param_1,0);
-    uVar6 = 0;
+  fn_82359928(o, flag);
+  fn_82374968(o);
+  o->f208 = o->f208 + dt;
+  o->f210 = o->f210 + dt;
+  fn_82375880(o);
+  {
+    Ent_82374658 *e = o->e188;
+    for (p = o->b184; ne(p, e); p++) {
+      fn_82378558(p->item, dt);
+    }
   }
-  fn_82359928(param_1,uVar6);
-  fn_82374968(param_1);
-  *(float *)(iVar4 + 0x208) = (float)((double)*(float *)(iVar4 + 0x208) + param_2);
-  *(float *)(iVar4 + 0x210) = (float)((double)*(float *)(iVar4 + 0x210) + param_2);
-  fn_82375880(param_1);
-  puVar2 = *(unsigned int **)(iVar4 + 0x188);
-  for (puVar12 = *(unsigned int **)(iVar4 + 0x184); puVar12 != puVar2; puVar12 = puVar12 + 2) {
-    fn_82378558(param_2,*puVar12);
-  }
-  fn_82373B70(param_1);
-  fn_82384660(*(unsigned int *)(iVar4 + 0x54c));
-  fn_82380548(param_2,*(unsigned int *)(iVar4 + 0x664));
-  uVar9 = 0;
-  if (((*(int **)(iVar4 + 8))[1] - **(int **)(iVar4 + 8) & 0xfffffffcU) != 0) {
-    do {
-      lVar8 = param_1 + 0x5ec;
-      piVar3 = *(int **)((int)((uVar9 & 0xffffffff) << 2) + **(int **)(iVar4 + 8));
-      if ((int)uVar9 != 0) {
-        lVar8 = param_1 + 0x5f0;
+  fn_82373B70(o);
+  fn_82384660(o->f54c);
+  fn_82380548(o->f664, dt);
+  for (i = 0; i < (int)(o->vec->end - o->vec->begin); i++) {
+    Item_82374658 *it = o->vec->begin[i];
+    int *cnt = &o->f5ec;
+    if (i != 0) cnt = &o->f5f0;
+    if (*cnt == 0) {
+      unsigned j = 0;
+      Item_82374658 *r = it->arr[it->idx];
+      unsigned n = *(unsigned *)((char *)r + 8);
+      if (n != 0) {
+        do {
+          char *e = fn_822ABA88(r);
+          if (*(int *)(e + 0x24) != 0) {
+            *cnt = 1;
+            break;
+          }
+          j++;
+        } while (j < n);
       }
-      if (*(int *)lVar8 == 0) {
-        uVar7 = 0;
-        uVar1 = *(unsigned int *)(piVar3[4] * 4 + *piVar3);
-        uVar11 = (unsigned __int64)uVar1;
-        uVar10 = (unsigned __int64)*(unsigned int *)(uVar1 + 8);
-        if (uVar10 != 0) {
-          do {
-            iVar5 = fn_822ABA88(uVar11);
-            if (*(int *)(iVar5 + 0x24) != 0) {
-              *(unsigned int *)lVar8 = 1;
-              break;
-            }
-            uVar7 = uVar7 + 1;
-          } while ((uVar7 & 0xffffffff) < (uVar10 & 0xffffffff));
-        }
-      }
-      uVar9 = uVar9 + 1;
-    } while ((int)uVar9 < (*(int **)(iVar4 + 8))[1] - **(int **)(iVar4 + 8) >> 2);
+    }
   }
-  *(float *)(iVar4 + 0x5e8) = (float)((double)*(float *)(iVar4 + 0x5e8) + param_2);
-  fn_823739A0(&piStack_40,param_1);
-  if ((piStack_40 == (int *)0x0) || (iVar5 = (**(int (***)())(*piStack_40 + 0x28))(), iVar5 == 0)) {
-    if (iStack_3c != 0) {
-      fn_822315A0();
-    }
-    uVar6 = 0;
+  o->f5e8 = o->f5e8 + dt;
+  fn_823739A0(&sp, o);
+  if (sp.px == 0 || sp.px->vt->f28(sp.px) == 0) {
+    if (sp.rep != 0) fn_822315A0(sp.rep);
+    return 0;
   }
-  else {
-    if (*(int *)(iVar4 + 0x204) == 0) {
-      fn_82376508(param_1);
-    }
-    *(unsigned int *)(iVar4 + 0x344) = 0;
-    if (*(int *)(*(int *)(*(int *)(iVar4 + 0xd4) + 0xc) + 0x58) != 0) {
-      fn_8229F618();
-    }
-    fn_82371B58(param_1);
-    *(unsigned int *)(iVar4 + 0x9f8) = 1;
-    if (iStack_3c != 0) {
-      fn_822315A0();
-    }
-    uVar6 = 2;
-  }
-  return uVar6;
+  if (o->f204 == 0) fn_82376508(o);
+  o->f344 = 0;
+  if (o->fd4->f0c->f58 != 0) fn_8229F618(o->fd4->f0c);
+  fn_82371B58(o);
+  o->f9f8 = 1;
+  if (sp.rep != 0) fn_822315A0(sp.rep);
+  return 2;
 }
-

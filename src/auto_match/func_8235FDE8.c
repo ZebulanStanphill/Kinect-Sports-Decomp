@@ -1,63 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82529508();
-extern void fn_825296E8(unsigned int, __vector4);
-extern int fn_82529A38();
-extern unsigned int fn_82587AC0();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
 
-void fn_8235FDE8(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1, __vector4 v2)
+typedef struct ModelDesc_8235FDE8 {
+    char pad0[0x4b];
+    char name[0x39]; /* 0x4b */
+    int owner;       /* 0x84 */
+    char pad88[0x10];
+    float position[3]; /* 0x98 */
+    char pada4[0x30];
+    int resource; /* 0xd4 */
+    int padd8;
+    unsigned int parent; /* 0xdc */
+    char pade0[0x41c];
+    int unk4fc; /* 0x4fc */
+    char pad500[0xc0];
+} ModelDesc_8235FDE8;
+
+typedef struct Parts_8235FDE8 {
+    char pad0[0x10];
+    unsigned int flags[2]; /* 0x10 */
+} Parts_8235FDE8;
+
+typedef struct Model_8235FDE8 {
+    char pad0[0x1d0];
+    Parts_8235FDE8 parts; /* 0x1d0 */
+} Model_8235FDE8;
+
+extern void fn_82529508(ModelDesc_8235FDE8 *desc);
+extern void fn_825296E8(ModelDesc_8235FDE8 *desc, const __vector4 *rotation);
+extern void *fn_82587AC0(const char *name);
+extern Model_8235FDE8 *fn_82529A38(void *source, ModelDesc_8235FDE8 *desc, int flags);
+
+/* XMStoreFloat3 */
+static __forceinline void StoreFloat3(float *dst, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[1600];
-    unsigned int r7, r8, r9, r10, r11, r12, r29, r30, r31;
-    __vector4 v0, v12, v13, v127;
-    unsigned int ctr;
+    __vector4 x = __vspltw(v, 0);
+    __vector4 y = __vspltw(v, 1);
+    __vector4 z = __vspltw(v, 2);
 
-    r30 = r3;
-    v127 = v1;
-    r3 = ((unsigned int)stack) + (80);
-    r12 = 1664;
-    *(__vector4 *)(stack + (1664)) = v2;
-    r29 = r4;
-    r31 = r5;
-    r3 = (unsigned int)fn_82529508(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r11);
-    if (((r31) == (0))) goto L_8235FE40;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_8235FE40;
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r11);
-L_8235FE40:
-    v0 = __vspltw(v127, 0x0);
-    r11 = ((unsigned int)stack) + (232);
-    v13 = __vspltw(v127, 0x1);
-    r10 = ((unsigned int)stack) + (232);
-    v12 = __vspltw(v127, 0x2);
-    r9 = 4;
-    r8 = ((unsigned int)stack) + (232);
-    r7 = 8;
-    r4 = ((unsigned int)stack) + (1664);
-    r3 = ((unsigned int)stack) + (80);
-    __stvewx(v0, (void *)(r11), (int)(0));
-    __stvewx(v13, (void *)(r10), (int)(4));
-    __stvewx(v12, (void *)(r8), (int)(8));
-    fn_825296E8(r3, v1);
-    r11 = 0;
-    r3 = ((unsigned int)stack) + (155);
-    *(unsigned int *)((stack + (1356))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82587AC0(r3);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82529A38(r3, r4, r5);
-    r11 = 2;
-    r10 = r3 + (464);
-    r10 = r10 + (12);
-    ctr = r11;
-L_8235FEA4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r11 = r11 | 0x2u;
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r11);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_8235FEA4;
-    return;
+    __stvewx(x, dst, 0);
+    __stvewx(y, dst, 4);
+    __stvewx(z, dst, 8);
+}
+
+void fn_8235FDE8(int owner, int *resource, unsigned int *parent, __vector4 position, __vector4 rotation)
+{
+    ModelDesc_8235FDE8 desc;
+    void *source;
+    Model_8235FDE8 *model;
+    Parts_8235FDE8 *parts;
+    int i;
+
+    fn_82529508(&desc);
+    desc.owner = owner;
+    desc.resource = *resource;
+    if (parent != 0 && *parent != 0) {
+        desc.parent = *parent;
+    }
+    StoreFloat3(desc.position, position);
+    fn_825296E8(&desc, &rotation);
+    desc.unk4fc = 0;
+    source = fn_82587AC0(desc.name);
+    model = fn_82529A38(source, &desc, 0);
+    parts = &model->parts;
+    for (i = 0; i < 2; i++) {
+        parts->flags[i] |= 2;
+    }
 }

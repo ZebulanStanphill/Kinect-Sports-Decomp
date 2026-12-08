@@ -1,114 +1,114 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Iface_82E45708 Iface_82E45708;
 
-extern int fn_82E452F8();
-extern void fn_82E72FB8();
-extern void fn_82E7F0F8();
+typedef struct IfaceVtbl_82E45708 {
+    int (*slot[64])();
+} IfaceVtbl_82E45708;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+struct Iface_82E45708 {
+    IfaceVtbl_82E45708 *vt;
+};
 
-int fn_82E45708(int param_1)
+typedef struct PropVariant_82E45708 {
+    unsigned short vt;
+    unsigned short pad[3];
+    void *ptr;
+    int unkC;
+} PropVariant_82E45708;
 
+typedef struct Key_82E45708 {
+    unsigned short id;
+    unsigned short pad;
+} Key_82E45708;
+
+typedef struct Self_82E45708 {
+    int unk0;
+    Iface_82E45708 sub;
+    int unk8[28];
+    Iface_82E45708 *source;
+} Self_82E45708;
+
+extern char lbl_82153558[];
+extern void fn_82E7F0F8(PropVariant_82E45708 *v);
+extern void fn_82E72FB8(PropVariant_82E45708 *v);
+extern int fn_82E452F8(Self_82E45708 *self, void *data, unsigned char *buf);
+
+#define RELEASE(p) \
+    if ((p) != 0) { \
+        (p)->vt->slot[2](p); \
+        (p) = 0; \
+    }
+
+int fn_82E45708(Self_82E45708 *self)
 {
-  int lVar1;
-  int iVar2;
-  uint uVar3;
-  int *piStack_180;
-  int *piStack_17c;
-  int *piStack_178;
-  uint uStack_174;
-  undefined2 auStack_170 [8];
-  short asStack_160 [4];
-  int iStack_158;
-  undefined1 auStack_150 [280];
-  
-  uStack_174 = 0;
-  piStack_17c = (int *)0x0;
-  piStack_180 = (int *)0x0;
-  piStack_178 = (int *)0x0;
-  lVar1 = (**(code **)(**(int **)(param_1 + 0x78) + 0x84))(*(int **)(param_1 + 0x78),&uStack_174);
-  if ((lVar1 >= 0) && (uVar3 = 0, uStack_174 != 0)) {
-    do {
-      fn_82E7F0F8(asStack_160);
-      if (piStack_17c != (int *)0x0) {
-        (**(code **)(*piStack_17c + 8))();
-        piStack_17c = (int *)0x0;
-      }
-      if (piStack_178 != (int *)0x0) {
-        (**(code **)(*piStack_178 + 8))();
-        piStack_178 = (int *)0x0;
-      }
-      lVar1 = (**(code **)(**(int **)(param_1 + 0x78) + 0x88))
-                        (*(int **)(param_1 + 0x78),uVar3,auStack_170,&piStack_17c);
-      if (lVar1 < 0) {
-LAB_82e45918:
-        fn_82E72FB8();
-        break;
-      }
-      iVar2 = (**(code **)(*(int *)(param_1 + 4) + 0xc))
-                        (param_1 + 4,0,auStack_170[0],0,&piStack_178);
-      if ((iVar2 >= 0) &&
-         (iVar2 = (**(code **)(*piStack_178 + 0x1c))(piStack_178,0xffffffff82153150,asStack_160),
-         iVar2 >= 0)) {
-        if (asStack_160[0] == 0x1f) {
-          if (iStack_158 == 0) {
-            lVar1 = -0x7fffbffd;
-          }
-          else {
-            iVar2 = fn_82E452F8(param_1,iStack_158,auStack_150);
-            if (iVar2 < 0) goto LAB_82e45808;
-            if (piStack_180 != (int *)0x0) {
-              (**(code **)(*piStack_180 + 8))();
-              piStack_180 = (int *)0x0;
+    struct {
+        Iface_82E45708 *store;
+        unsigned int count;
+    } state = {0};
+
+    Iface_82E45708 *item = 0;
+    Iface_82E45708 *dest = 0;
+    unsigned int i;
+    int hr;
+    Key_82E45708 key;
+    PropVariant_82E45708 var;
+    unsigned char buf[0x110];
+
+    hr = self->source->vt->slot[0x84 / 4](self->source, &state.count);
+    if (hr >= 0) {
+        for (i = 0; i < state.count; i++) {
+            fn_82E7F0F8(&var);
+            RELEASE(item);
+            RELEASE(state.store);
+            hr = self->source->vt->slot[0x88 / 4](self->source, i, &key, &item);
+            if (hr < 0) {
+                goto fail;
             }
-            lVar1 = (**(code **)(*piStack_17c + 0x90))(piStack_17c,&piStack_180);
-            if (((lVar1 >= 0) &&
-                (lVar1 = (**(code **)(*piStack_180 + 0x68))
-                                   (piStack_180,0xffffffff82153558,auStack_150,0x110), lVar1 >= 0))
-               && (lVar1 = (**(code **)(*piStack_17c + 0x94))(piStack_17c,piStack_180), lVar1 >= 0))
-            goto LAB_82e458e8;
-          }
+            if (self->sub.vt->slot[0xc / 4](&self->sub, 0, key.id, 0, &state.store) < 0) {
+                hr = 0;
+                goto next;
+            }
+            if (state.store->vt->slot[0x1c / 4](state.store, L"Fold6To2Channels3", &var) < 0) {
+                goto skip;
+            }
+            if (var.vt != 0x1f) {
+                hr = 0x8000ffff;
+                goto fail;
+            }
+            if (var.ptr == 0) {
+                hr = 0x80004003;
+                goto fail;
+            }
+            if (fn_82E452F8(self, var.ptr, buf) < 0) {
+                goto skip;
+            }
+            RELEASE(dest);
+            hr = item->vt->slot[0x90 / 4](item, &dest);
+            if (hr < 0) {
+                goto fail;
+            }
+            hr = dest->vt->slot[0x68 / 4](dest, lbl_82153558, buf, 0x110);
+            if (hr < 0) {
+                goto fail;
+            }
+            hr = item->vt->slot[0x94 / 4](item, dest);
+            if (hr < 0) {
+                goto fail;
+            }
+            goto next;
+        skip:
+            hr = 0;
+        next:
+            fn_82E72FB8(&var);
         }
-        else {
-          lVar1 = -0x7fff0001;
-        }
-        goto LAB_82e45918;
-      }
-LAB_82e45808:
-      lVar1 = 0;
-LAB_82e458e8:
-      fn_82E72FB8();
-      uVar3 = uVar3 + 1;
-    } while ((uVar3 & 0xffffffff) < (ulonglong)uStack_174);
-  }
-  if (piStack_17c != (int *)0x0) {
-    (**(code **)(*piStack_17c + 8))();
-    piStack_17c = (int *)0x0;
-  }
-  if (piStack_180 != (int *)0x0) {
-    (**(code **)(*piStack_180 + 8))();
-    piStack_180 = (int *)0x0;
-  }
-  if (piStack_178 != (int *)0x0) {
-    (**(code **)(*piStack_178 + 8))();
-  }
-  return lVar1;
+        goto done;
+    fail:
+        fn_82E72FB8(&var);
+    }
+done:
+    RELEASE(item);
+    RELEASE(dest);
+    if (state.store != 0) {
+        state.store->vt->slot[2](state.store);
+    }
+    return hr;
 }

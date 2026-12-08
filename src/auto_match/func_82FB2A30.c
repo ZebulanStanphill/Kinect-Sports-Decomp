@@ -1,83 +1,68 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
 typedef unsigned char bool;
-extern int fn_82FB7748();
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Desc {
+  unsigned kind; unsigned f4; unsigned f8; int fc;
+  short f10; unsigned short f12; unsigned short f14; unsigned char f16; unsigned char f17;
+} Desc;
+typedef struct Obj {
+  struct ObjVt { void *f0; unsigned char (*f4)(struct Obj *); } *vt;
+  int pad4; unsigned f8; unsigned short fc; unsigned short fe;
+  unsigned *f10; unsigned *f14; int pad18; int f1c; char pad20[8]; unsigned short f28;
+} Obj;
+typedef struct { int pad[4]; Obj **arr; } Self;
+extern int fn_82FB7748(Obj *);
 
-
-unsigned __int64 fn_82FB2A30(unsigned __int64 param_1,int param_2,int *param_3,unsigned int param_4)
-
+unsigned char fn_82FB2A30(void *p1, Self *self, Desc **cur, unsigned n)
 {
-  bool bVar1;
-  unsigned char bVar2;
-  int *piVar3;
-  int *piVar4;
-  char cVar6;
-  int iVar5;
-  unsigned int uVar7;
-  int iVar8;
-  
-  uVar7 = 0;
-  if (param_4 != 0) {
-    iVar8 = 0;
-    do {
-      piVar3 = (int *)*param_3;
-      *param_3 = (int)(piVar3 + 6);
-      piVar4 = *(int **)(*(int *)(param_2 + 0x10) + iVar8);
-      if (*piVar3 == 0) {
-        cVar6 = (**(int (***)())(*piVar4 + 4))(piVar4);
-        if (cVar6 != '\0') {
-          return 1;
-        }
-        if (*(short *)(piVar4 + 10) != *(short *)(piVar3 + 5)) {
-          return 1;
-        }
-        if ((unsigned int)*(unsigned short *)(piVar4 + 3) != (int)*(short *)(piVar3 + 4)) {
-          return 1;
-        }
-        if (*(short *)((int)piVar4 + 0xe) != *(short *)((int)piVar3 + 0x12)) {
-          return 1;
-        }
-        if (piVar4[7] != piVar3[3]) {
-          return 1;
-        }
-        iVar5 = fn_82FB7748(piVar4);
-        bVar2 = *(unsigned char *)((int)piVar3 + 0x17);
-        if (iVar5 != (unsigned int)bVar2 + (-(unsigned int)(bVar2 == 0) - (bVar2 - 1))) {
-          return 1;
-        }
-        if (piVar4[2] != piVar3[1]) {
-          return 1;
-        }
-        if (piVar4[5] - piVar4[4] >> 2 != piVar3[2]) {
-          return 1;
-        }
-        if (piVar3[2] == 0) {
-          return 0;
-        }
-        cVar6 = ((int (*)())fn_82FB2A30)(param_1,piVar4,param_3);
-        bVar1 = cVar6 == '\0';
-      }
-      else {
-        cVar6 = (**(int (***)())(*piVar4 + 4))(piVar4);
-        if (cVar6 == '\0') {
-          return 1;
-        }
-        if ((unsigned int)*(unsigned short *)(piVar4 + 3) != (int)*(short *)(piVar3 + 4)) {
-          return 1;
-        }
-        if (*(short *)((int)piVar4 + 0xe) != *(short *)((int)piVar3 + 0x12)) {
-          return 1;
-        }
-        if (piVar4[4] != *piVar3) {
-          return 1;
-        }
-        bVar1 = piVar4[2] == piVar3[1];
-      }
-      if (!bVar1) {
-        return 1;
-      }
-      uVar7 = uVar7 + 1;
-      iVar8 = iVar8 + 4;
-    } while (uVar7 < param_4);
+  unsigned i;
+  for (i = 0; i < n; i++) {
+    Desc *d = *cur;
+    Obj *o;
+    *cur = d + 1;
+    o = *(Obj **)((char *)self->arr + i * 4);
+    if (d->kind == 0) {
+      if (o->vt->f4(o) != 0) return 1;
+      if (o->f28 != d->f14) return 1;
+      if (o->fc != d->f10) return 1;
+      if (o->fe != d->f12) return 1;
+      if (o->f1c != d->fc) return 1;
+      if (fn_82FB7748(o) != (d->f17 != 0)) return 1;
+      if (o->f8 != d->f4) return 1;
+      if ((unsigned)(o->f14 - o->f10) != d->f8) return 1;
+      if (d->f8 == 0) return 0;
+      if (fn_82FB2A30(p1, (Self *)o, cur, d->f8) != 0) return 1;
+    } else {
+      if (o->vt->f4(o) == 0) return 1;
+      if (o->fc != d->f10) return 1;
+      if (o->fe != d->f12) return 1;
+      if ((unsigned)o->f10 != d->kind) return 1;
+      if (o->f8 != d->f4) return 1;
+    }
   }
   return 0;
 }
-

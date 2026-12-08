@@ -1,58 +1,93 @@
-unsigned __int64 fn_83089260(unsigned __int64 param_1,unsigned __int64 param_2,unsigned char *param_3,int param_4)
+typedef struct Elem20_83089260 {
+    int v[8];
+} Elem20_83089260;
 
+typedef struct Elem30_83089260 {
+    int v[12];
+} Elem30_83089260;
+
+typedef struct Elem50_83089260 {
+    int v[20];
+} Elem50_83089260;
+
+typedef struct Batch_83089260 {
+    unsigned char kind;
+    char pad1[0x1f];
+    union {
+        struct {
+            int count;
+            Elem30_83089260 *items;
+            int total;
+        } k4;
+        struct {
+            int pad20;
+            int count;
+            Elem20_83089260 *items;
+            int total;
+        } k1;
+        struct {
+            int pad20[4];
+            int count;
+            Elem50_83089260 *items;
+            int total;
+        } k3;
+        struct {
+            int pad20[5];
+            int count;
+            Elem30_83089260 *items;
+            int total;
+        } k0;
+    } u;
+    int tail[16];
+} Batch_83089260;
+
+int fn_83089260(void *self, void *unused, Batch_83089260 *source, Batch_83089260 *taken)
 {
-  unsigned char bVar1;
-  unsigned char *pbVar2;
-  unsigned int *puVar3;
-  __int64 lVar4;
-  
-  pbVar2 = param_3 + -4;
-  puVar3 = (unsigned int *)(param_4 + 8);
-  lVar4 = 8;
-  do {
-    puVar3[-2] = *(unsigned int *)(pbVar2 + 4);
-    puVar3[-1] = *(unsigned int *)(pbVar2 + 8);
-    *puVar3 = *(unsigned int *)(((int)param_3 - param_4) + (int)puVar3);
-    pbVar2 = pbVar2 + 0x10;
-    puVar3[1] = *(unsigned int *)pbVar2;
-    puVar3 = puVar3 + 4;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  bVar1 = *param_3;
-  if (bVar1 < 5) {
-    if (bVar1 == 0) {
-      if (*(int *)(param_3 + 0x34) < *(int *)(param_3 + 0x3c)) {
-        *(int *)(param_4 + 0x3c) = *(int *)(param_3 + 0x34);
-        *(int *)(param_3 + 0x3c) = *(int *)(param_3 + 0x3c) - *(int *)(param_3 + 0x34);
-        *(int *)(param_3 + 0x38) = *(int *)(param_3 + 0x34) * 0x30 + *(int *)(param_3 + 0x38);
-        return 1;
-      }
-    }
-    else if (bVar1 == 1) {
-      if (*(int *)(param_3 + 0x24) < *(int *)(param_3 + 0x2c)) {
-        *(int *)(param_4 + 0x2c) = *(int *)(param_3 + 0x24);
-        *(int *)(param_3 + 0x2c) = *(int *)(param_3 + 0x2c) - *(int *)(param_3 + 0x24);
-        *(int *)(param_3 + 0x28) = *(int *)(param_3 + 0x24) * 0x20 + *(int *)(param_3 + 0x28);
-        return 1;
-      }
-    }
-    else if (bVar1 != 2) {
-      if (bVar1 == 3) {
-        if (*(int *)(param_3 + 0x30) < *(int *)(param_3 + 0x38)) {
-          *(int *)(param_4 + 0x38) = *(int *)(param_3 + 0x30);
-          *(int *)(param_3 + 0x38) = *(int *)(param_3 + 0x38) - *(int *)(param_3 + 0x30);
-          *(int *)(param_3 + 0x34) = *(int *)(param_3 + 0x30) * 0x50 + *(int *)(param_3 + 0x34);
-          return 1;
-        }
-      }
-      else if (*(int *)(param_3 + 0x20) < *(int *)(param_3 + 0x28)) {
-        *(int *)(param_4 + 0x28) = *(int *)(param_3 + 0x20);
-        *(int *)(param_3 + 0x28) = *(int *)(param_3 + 0x28) - *(int *)(param_3 + 0x20);
-        *(int *)(param_3 + 0x24) = *(int *)(param_3 + 0x20) * 0x30 + *(int *)(param_3 + 0x24);
-        return 1;
-      }
-    }
-  }
-  return 0;
-}
+    int *d = (int *)taken;
+    int *s = (int *)source;
+    int i;
 
+    for (i = 0; i < 32; i += 4) {
+        d[i] = s[i];
+        d[i + 1] = s[i + 1];
+        d[i + 2] = s[i + 2];
+        d[i + 3] = s[i + 3];
+    }
+    switch (source->kind) {
+    case 3:
+        if (source->u.k3.total > source->u.k3.count) {
+            taken->u.k3.total = source->u.k3.count;
+            source->u.k3.items += source->u.k3.count;
+            source->u.k3.total -= source->u.k3.count;
+            return 1;
+        }
+        break;
+    case 4:
+        if (source->u.k4.total > source->u.k4.count) {
+            taken->u.k4.total = source->u.k4.count;
+            source->u.k4.items += source->u.k4.count;
+            source->u.k4.total -= source->u.k4.count;
+            return 1;
+        }
+        break;
+    case 0:
+        if (source->u.k0.total > source->u.k0.count) {
+            taken->u.k0.total = source->u.k0.count;
+            source->u.k0.items += source->u.k0.count;
+            source->u.k0.total -= source->u.k0.count;
+            return 1;
+        }
+        break;
+    case 1:
+        if (source->u.k1.total > source->u.k1.count) {
+            taken->u.k1.total = source->u.k1.count;
+            source->u.k1.total -= source->u.k1.count;
+            source->u.k1.items += source->u.k1.count;
+            return 1;
+        }
+        break;
+    case 2:
+        break;
+    }
+    return 0;
+}

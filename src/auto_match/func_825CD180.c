@@ -1,74 +1,78 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8253D448();
-extern void fn_82D81CC8();
-extern unsigned int lbl_821C91AC[];
-extern unsigned int lbl_821CA45C[];
+typedef struct RayInput_825CD180 {
+    __vector4 from;
+    __vector4 to;
+    unsigned char enableShapeCollectionFilter;
+    unsigned int filterInfo;
+    char pad28[0x30 - 0x28];
+} RayInput_825CD180;
 
-void fn_825CD180(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct HitInfo_825CD180 {
+    int a;
+    int b;
+} HitInfo_825CD180;
+
+typedef struct RayCollector_825CD180 {
+    const void *vtable;
+    float earlyOutHitFraction;
+    HitInfo_825CD180 info;
+    __vector4 *hitPoint;
+    int filter;
+    int body;
+    char pad1c[0x20 - 0x1c];
+    __vector4 from;
+    __vector4 to;
+    char pad40[0x44 - 0x40];
+    int hit;
+    char pad48[0x50 - 0x48];
+} RayCollector_825CD180;
+
+typedef struct Physics_825CD180 {
+    char pad0[0x8];
+    void *world;
+} Physics_825CD180;
+
+typedef struct Self_825CD180 {
+    char pad0[0x1f0];
+    Physics_825CD180 physics;
+} Self_825CD180;
+
+extern const void *lbl_821C91AC[];
+extern void fn_8253D448(Physics_825CD180 *physics, unsigned int mask);
+extern void fn_82D81CC8(void *world, RayInput_825CD180 *input, RayCollector_825CD180 *collector);
+
+int fn_825CD180(Self_825CD180 *self, const __vector4 *from, __vector4 *to, int filter, __vector4 *hitPoint,
+                const HitInfo_825CD180 *info, unsigned int mask)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v13;
+    Physics_825CD180 *physics = &self->physics;
+    void *world = physics->world;
+    RayInput_825CD180 input;
+    RayCollector_825CD180 collector;
 
-    r3 = r3 + (496);
-    r11 = r4;
-    r28 = r5;
-    r27 = r7;
-    r30 = r8;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    if (((r29) == (0))) goto L_825CD26C;
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r4);
-    r11 = ((unsigned int)stack) + (96);
-    v13 = *(const __vector4 *)(r5);
-    r31 = 0;
-    r4 = r9;
-    *(__vector4 *)(r10) = v0;
-    *(__vector4 *)(r11) = v13;
-    *(unsigned char *)((stack + (112))) = (unsigned char)(r31);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r31);
-    fn_8253D448(r3, r4);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = 14;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r6);
-    r9 = 1;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r10);
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(unsigned char *)((stack + (112))) = (unsigned char)(r9);
-    r9 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r31);
-    r8 = (unsigned int)&lbl_821C91AC;
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r31);
-    r7 = ((unsigned int)stack) + (160);
-    r6 = ((unsigned int)stack) + (176);
-    r8 = (unsigned int)&lbl_821C91AC;
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    r5 = ((unsigned int)stack) + (128);
-    *(float *)((stack + (132))) = (float)(f0);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r8);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r29;
-    v0 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    v13 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r11);
-    *(__vector4 *)(r7) = v13;
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r10);
-    *(__vector4 *)(r6) = v0;
-    fn_82D81CC8(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (196))));
-    if (((r3) == (0))) goto L_825CD270;
-    v0 = *(const __vector4 *)(r27);
-    *(__vector4 *)(r28) = v0;
-    goto L_825CD270;
-L_825CD26C:
-    r3 = 0;
-L_825CD270:
-    return;
+    if (world != 0) {
+        input.from = *from;
+        input.to = *to;
+        input.enableShapeCollectionFilter = 0;
+        input.filterInfo = 0;
+        fn_8253D448(physics, mask);
+        input.filterInfo = 0xe;
+        input.enableShapeCollectionFilter = 1;
+        collector.vtable = lbl_821C91AC;
+        collector.earlyOutHitFraction = 1.0f;
+        collector.from = input.from;
+        collector.info.b = info->b;
+        collector.hitPoint = hitPoint;
+        collector.filter = filter;
+        collector.body = 0;
+        collector.info.a = info->a;
+        collector.to = input.to;
+        collector.hit = 0;
+        fn_82D81CC8(world, &input, &collector);
+        if (collector.hit != 0) {
+            *to = *hitPoint;
+        }
+        return collector.hit;
+    }
+    return 0;
 }

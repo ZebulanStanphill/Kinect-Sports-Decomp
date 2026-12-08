@@ -1,76 +1,47 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern int fn_8242E560();
+extern float lbl_821CC160;
 extern int fn_824CD030();
+extern int fn_8242E560();
+typedef struct St_82341CA0 { char pad[0x54]; int f54; float f58; float f5c; float f60; float f64; } St_82341CA0;
+typedef struct Sx_82341CA0 { char pad[0x3c]; float f3c; float f40; float f44; float f48; float f4c; float f50; } Sx_82341CA0;
+typedef struct A_82341CA0 { char pad[0x174]; struct { char pad[0xca]; unsigned char fca; } *f174; } A_82341CA0;
+typedef struct B_82341CA0 { char pad[0xc]; A_82341CA0 *fc; } B_82341CA0;
+typedef struct C_82341CA0 { char pad[0x1a0]; B_82341CA0 *f1a0; } C_82341CA0;
+typedef struct Own_82341CA0 { C_82341CA0 *f0; char pad[0xc - 4]; } OwnHead_82341CA0;
+typedef struct Self_82341CA0 { char pad[0xc]; struct { C_82341CA0 *f0; char pad[0x54 - 4]; int f54; float f58; float f5c; float f60; float f64; } *s; } Self_82341CA0;
+typedef struct Obj_82341CA0 { char pad[0xfc]; struct { char pad[0x2c]; struct { char pad[0x74]; float f74; } *f2c; } *ffc; } Obj_82341CA0;
 
-/* WARNING: Inlined function: __savegprlr_28 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
-
-void fn_82341CA0(double param_1,double param_2,double param_3,int param_4,void *param_5,int param_6,
-                int param_7)
-
+void fn_82341CA0(Self_82341CA0 *self, Obj_82341CA0 *o, Sx_82341CA0 *s, int flag, float a, float b, float c)
 {
-  int iVar1;
-  undefined4 uVar2;
-  double dVar3;
-  
-  dVar3 = 0.0;
-  if ((param_3 < 0.0) && (iVar1 = fn_824CD030(param_5), param_3 = dVar3, iVar1 != 0)) {
-    param_3 = (double)*(float *)(*(int *)(*(int *)((int)param_5 + 0xfc) + 0x2c) + 0x74);
+  float zero = lbl_821CC160;
+  B_82341CA0 *x;
+  if (c < zero) {
+    if (fn_824CD030(o) != 0) {
+      c = o->ffc->f2c->f74;
+    } else {
+      c = zero;
+    }
   }
-  iVar1 = *(int *)(*(int *)(**(int **)(param_4 + 0xc) + 0x1a0) + 0xc);
-  if ((*(char *)(*(int *)(iVar1 + 0x174) + 0xca) == '\0') && (dVar3 < param_1)) {
-    param_3 = dVar3;
+  x = self->s->f0->f1a0;
+  if (x->fc->f174->fca == 0 && a > zero) {
+    c = zero;
   }
-  iVar1 = fn_8242E560(iVar1);
-  if (iVar1 != 0) {
-    param_3 = dVar3;
+  if (fn_8242E560(x->fc) != 0) {
+    c = zero;
   }
-  iVar1 = *(int *)(param_4 + 0xc);
-  if (((param_3 < (double)*(float *)(iVar1 + 100)) && (dVar3 < param_1)) || (param_7 != 0)) {
-    *(float *)(iVar1 + 0x5c) = (float)((double)*(float *)(iVar1 + 0x5c) + param_2);
+  if ((c < self->s->f64 && a > zero) || flag != 0) {
+    self->s->f5c = self->s->f5c + b;
+  } else {
+    self->s->f5c = zero;
   }
-  else {
-    *(float *)(iVar1 + 0x5c) = (float)dVar3;
+  if (self->s->f54 == 0 && flag == 0) {
+    if (c > self->s->f64 || a == zero) {
+      self->s->f54 = 1;
+    }
+  } else {
+    if (self->s->f5c > self->s->f60) {
+      self->s->f54 = 0;
+    }
   }
-  iVar1 = *(int *)(param_4 + 0xc);
-  if ((*(int *)(iVar1 + 0x54) == 0) && (param_7 == 0)) {
-    if ((param_3 <= (double)*(float *)(iVar1 + 100)) && (param_1 != dVar3)) goto LAB_82341dc4;
-    uVar2 = 1;
-  }
-  else {
-    if (*(float *)(*(int *)(param_4 + 0xc) + 0x5c) <= *(float *)(*(int *)(param_4 + 0xc) + 0x60))
-    goto LAB_82341dc4;
-    uVar2 = 0;
-  }
-  *(undefined4 *)(iVar1 + 0x54) = uVar2;
-LAB_82341dc4:
-  iVar1 = *(int *)(param_4 + 0xc);
-  *(float *)(param_6 + 0x44) =
-       (*(float *)(param_6 + 0x40) - *(float *)(param_6 + 0x3c)) *
-       (float)(longlong)*(int *)(iVar1 + 0x54) + *(float *)(param_6 + 0x3c);
-  *(float *)(param_6 + 0x50) =
-       (*(float *)(param_6 + 0x4c) - *(float *)(param_6 + 0x48)) *
-       (float)(longlong)*(int *)(iVar1 + 0x54) + *(float *)(param_6 + 0x48);
-  return;
+  s->f44 = (s->f40 - s->f3c) * (float)self->s->f54 + s->f3c;
+  s->f50 = (s->f4c - s->f48) * (float)self->s->f54 + s->f48;
 }

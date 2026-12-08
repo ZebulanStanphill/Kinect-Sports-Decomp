@@ -1,91 +1,128 @@
-extern int fn_8265C9E0();
-extern int fn_8265CA60();
-extern int fn_82F664B0();
-extern unsigned int lbl_821902F0;
-extern unsigned int lbl_821CA460;
-extern unsigned int *lbl_832767EC;
+typedef struct Src_82524968 {
+    unsigned int a;          /* 0x00 */
+    unsigned int b;          /* 0x04 */
+    unsigned int c;          /* 0x08 */
+    unsigned int pad0c;      /* 0x0c */
+    float rot[4];            /* 0x10 */
+    float quat[4];           /* 0x20 */
+    float pos[4];            /* 0x30 */
+    unsigned int pad40[4];   /* 0x40 */
+    float base[4];           /* 0x50 */
+} Src_82524968;              /* 0x60 */
 
+typedef struct Skel_82524968 {
+    unsigned int count;
+    Src_82524968 *items;
+} Skel_82524968;
 
-unsigned __int64 fn_82524968(int param_1)
+typedef struct Elem_82524968 {
+    float f[10];             /* 0x00 */
+    unsigned short p28;      /* 0x28 */
+    unsigned short p2a;      /* 0x2a */
+    unsigned short p2c;      /* 0x2c */
+    unsigned short p2e;      /* 0x2e */
+    unsigned short p30;      /* 0x30 */
+    unsigned char b32;       /* 0x32 */
+    unsigned char pad33;
+} Elem_82524968;             /* 0x34 */
 
+typedef struct Anim_82524968 {
+    char name[10];           /* 0x00 */
+    unsigned char b0a;       /* 0x0a */
+    unsigned char pad0b[0xd];
+    unsigned char b18;       /* 0x18 */
+    unsigned char pad19;
+    short count;             /* 0x1a */
+    short s1c;               /* 0x1c */
+    short s1e;               /* 0x1e */
+    int i20;                 /* 0x20 */
+    int i24;                 /* 0x24 */
+    int i28;                 /* 0x28 */
+    Elem_82524968 *elems;    /* 0x2c */
+} Anim_82524968;             /* 0x34 */
+
+typedef struct Vec4_82524968 {
+    float x, y, z, w;
+} Vec4_82524968;
+
+typedef struct Self_82524968 {
+    unsigned char pad0[0xb7c];
+    Anim_82524968 *anim;     /* 0xb7c */
+    unsigned char padb80[0x1950 - 0xb80];
+    Vec4_82524968 v[1];      /* 0x1950 */
+} Self_82524968;
+
+extern void *fn_8265C9E0(int size);
+extern void *fn_8265CA60(int size);
+extern void fn_82F664B0(void *dst, int size, const char *src);
+extern int lbl_821902F0[];
+extern float lbl_821CA45C[];
+extern Skel_82524968 **lbl_832767EC;
+
+int fn_82524968(Self_82524968 *self)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned short uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  unsigned int *puVar10;
-  
-  if (*(int *)(param_1 + 0xb7c) == 0) {
-    puVar1 = (unsigned int *)*lbl_832767EC;
-    uVar2 = puVar1[1];
-    uVar4 = fn_8265C9E0(0x34);
-    *(int *)(param_1 + 0xb7c) = (int)uVar4;
-    fn_82F664B0(uVar4,10,0xffffffff821c2f50);
-    *(unsigned char *)(*(int *)(param_1 + 0xb7c) + 10) = 0;
-    *(unsigned char *)(*(int *)(param_1 + 0xb7c) + 0x18) = 0;
-    *(short *)(*(int *)(param_1 + 0xb7c) + 0x1a) = (short)*puVar1;
-    *(unsigned short *)(*(int *)(param_1 + 0xb7c) + 0x1c) = 0;
-    *(unsigned short *)(*(int *)(param_1 + 0xb7c) + 0x1e) = 3;
-    uVar5 = fn_8265CA60(0xe6c);
-    *(unsigned int *)(*(int *)(param_1 + 0xb7c) + 0x2c) = uVar5;
-    *(unsigned int *)(*(int *)(param_1 + 0xb7c) + 0x20) = 0;
-    *(unsigned int *)(*(int *)(param_1 + 0xb7c) + 0x24) = 0;
-    *(unsigned int *)(*(int *)(param_1 + 0xb7c) + 0x28) = 0;
-    uVar5 = lbl_821CA460;
-    if (*puVar1 != 0) {
-      uVar7 = 0;
-      do {
-        iVar3 = *(int *)(&lbl_821902F0 + uVar7 * 4);
-        puVar10 = (unsigned int *)(uVar7 * 0x60 + uVar2);
-        iVar9 = iVar3 * 0x34;
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9) = puVar10[0xc];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 4) = puVar10[0xd];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 8) = puVar10[0xe];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0xc) = puVar10[4];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x10) = puVar10[5];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x14) = puVar10[6];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x18) = puVar10[8];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x1c) = puVar10[9];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x20) = puVar10[10];
-        *(unsigned int *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x24) = puVar10[0xb];
-        if (*puVar10 == 0xff) {
-          uVar6 = 0xffff;
-        }
-        else {
-          uVar6 = (unsigned short)*(unsigned int *)(&lbl_821902F0 + (*puVar10 & 0xffff) * 4);
-        }
-        *(unsigned short *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x28) = uVar6;
-        if (puVar10[1] == 0xff) {
-          uVar6 = 0xffff;
-        }
-        else {
-          uVar6 = (unsigned short)*(unsigned int *)(&lbl_821902F0 + (puVar10[1] & 0xffff) * 4);
-        }
-        *(unsigned short *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x2a) = uVar6;
-        if (puVar10[2] == 0xff) {
-          uVar6 = 0xffff;
-        }
-        else {
-          uVar6 = (unsigned short)*(unsigned int *)(&lbl_821902F0 + (puVar10[2] & 0xffff) * 4);
-        }
-        iVar8 = iVar3 * 0x10 + param_1;
-        uVar7 = uVar7 + 1 & 0xffff;
-        *(unsigned short *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x2c) = uVar6;
-        *(unsigned char *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x32) = 0;
-        *(unsigned short *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x30) = 0xffff;
-        *(short *)(*(int *)(*(int *)(param_1 + 0xb7c) + 0x2c) + iVar9 + 0x2e) = (short)iVar3;
-        *(unsigned int *)((iVar3 + 0x195) * 0x10 + param_1) = puVar10[0x14];
-        *(unsigned int *)(iVar8 + 0x1954) = puVar10[0x15];
-        *(unsigned int *)(iVar8 + 0x1958) = puVar10[0x16];
-        *(unsigned int *)(iVar8 + 0x195c) = uVar5;
-      } while (uVar7 < *puVar1);
-    }
-  }
-  return 0;
-}
+    Skel_82524968 *skel;
+    Src_82524968 *items;
+    Src_82524968 *s;
+    unsigned short i;
+    int idx;
+    unsigned int v;
+    float w;
 
+    if (self->anim == 0) {
+        skel = *lbl_832767EC;
+        items = skel->items;
+        self->anim = (Anim_82524968 *)fn_8265C9E0(0x34);
+        fn_82F664B0(self->anim, 10, "animation");
+        self->anim->b0a = 0;
+        self->anim->b18 = 0;
+        self->anim->count = (short)skel->count;
+        self->anim->s1c = 0;
+        self->anim->s1e = 3;
+        self->anim->elems = (Elem_82524968 *)fn_8265CA60(0xe6c);
+        self->anim->i20 = 0;
+        self->anim->i24 = 0;
+        self->anim->i28 = 0;
+        w = lbl_821CA45C[1];
+        for (i = 0; i < skel->count; i++) {
+            idx = lbl_821902F0[i];
+            s = &items[i];
+            self->anim->elems[idx].f[0] = s->pos[0];
+            self->anim->elems[idx].f[1] = s->pos[1];
+            self->anim->elems[idx].f[2] = s->pos[2];
+            self->anim->elems[idx].f[3] = s->rot[0];
+            self->anim->elems[idx].f[4] = s->rot[1];
+            self->anim->elems[idx].f[5] = s->rot[2];
+            self->anim->elems[idx].f[6] = s->quat[0];
+            self->anim->elems[idx].f[7] = s->quat[1];
+            self->anim->elems[idx].f[8] = s->quat[2];
+            self->anim->elems[idx].f[9] = s->quat[3];
+            if (s->a == 0xff) {
+                v = 0xffff;
+            } else {
+                v = lbl_821902F0[(unsigned short)s->a];
+            }
+            self->anim->elems[idx].p28 = (unsigned short)v;
+            if (s->b == 0xff) {
+                v = 0xffff;
+            } else {
+                v = lbl_821902F0[(unsigned short)s->b];
+            }
+            self->anim->elems[idx].p2a = (unsigned short)v;
+            if (s->c == 0xff) {
+                v = 0xffff;
+            } else {
+                v = lbl_821902F0[(unsigned short)s->c];
+            }
+            self->anim->elems[idx].p2c = (unsigned short)v;
+            self->anim->elems[idx].b32 = 0;
+            self->anim->elems[idx].p30 = 0xffff;
+            self->anim->elems[idx].p2e = (unsigned short)idx;
+            self->v[idx].x = s->base[0];
+            self->v[idx].y = s->base[1];
+            self->v[idx].z = s->base[2];
+            self->v[idx].w = w;
+        }
+    }
+    return 0;
+}

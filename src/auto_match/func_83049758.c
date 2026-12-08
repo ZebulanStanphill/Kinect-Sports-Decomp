@@ -1,32 +1,31 @@
-extern int fn_830491F8();
-extern int fn_8304D678();
-extern int fn_8304D690();
+typedef struct Ring_83049758 {
+    char pad0[0x20];
+    unsigned int begin; /* 0x20 */
+    unsigned int end;   /* 0x24 */
+    char pad28[0xc];
+    unsigned int limit; /* 0x34 */
+    int unk38;
+    unsigned int pos;   /* 0x3c */
+} Ring_83049758;
 
+int fn_830491F8(Ring_83049758 *self, unsigned int *size, unsigned char *wrapped);
+void fn_8304D678(Ring_83049758 *self, unsigned int from, unsigned int to);
+void fn_8304D690(Ring_83049758 *self, unsigned int from, unsigned int to);
 
-unsigned __int64 fn_83049758(int param_1,unsigned int *param_2)
-
+int fn_83049758(Ring_83049758 *self, unsigned int *size)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  char acStack_30;
-  
-  uVar4 = (unsigned __int64)*(unsigned int *)(param_1 + 0x3c);
-  acStack_30 = '\0';
-  uVar1 = fn_830491F8(param_1,param_2,&acStack_30);
-  if (acStack_30 == '\0') {
-    uVar3 = (unsigned __int64)*param_2;
-    uVar2 = uVar4;
-  }
-  else {
-    fn_8304D678(param_1,uVar4,*(unsigned int *)(param_1 + 0x24));
-    uVar3 = ((unsigned __int64)*param_2 - (unsigned __int64)*(unsigned int *)(param_1 + 0x24)) +
-            (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
-    uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0x20);
-  }
-  fn_8304D678(param_1,uVar2,uVar3 + uVar4);
-  fn_8304D690(param_1,uVar4,*(unsigned int *)(param_1 + 0x34));
-  return uVar1;
-}
+    unsigned int pos = self->pos;
+    unsigned char wrapped = 0;
+    int result = fn_830491F8(self, size, &wrapped);
 
+    if (wrapped) {
+        unsigned int begin;
+        fn_8304D678(self, pos, self->end);
+        begin = self->begin;
+        fn_8304D678(self, begin, *size - self->end + begin + pos);
+    } else {
+        fn_8304D678(self, pos, *size + pos);
+    }
+    fn_8304D690(self, pos, self->limit);
+    return result;
+}

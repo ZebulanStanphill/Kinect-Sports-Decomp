@@ -1,122 +1,145 @@
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_78;
-extern unsigned int *auStack_80;
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E7E7E0();
-extern int fn_82E7E900();
-extern int fn_82E7F0F8();
-extern int fn_82E7F108();
-extern int fn_82E804C0();
-extern int fn_82E80868();
-extern int fn_82EEE678();
-extern int fn_82EEE8D8();
-extern unsigned int uStack_7c;
+typedef struct Inner_82E7B958 {
+    int f0;
+    int f4;
+    int *vbptr;
+} Inner_82E7B958;
 
+typedef struct Outer_82E7B958 {
+    char pad[0x20];
+    Inner_82E7B958 *inner;
+} Outer_82E7B958;
 
-__int64 fn_82E7B958(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned short *param_4)
+typedef struct Variant_82E7B958 {
+    unsigned short vt;
+    unsigned short reserved[3];
+    unsigned int data[2];
+} Variant_82E7B958;
 
+extern int fn_82EEE678(void *base, int stream, const unsigned short *name, unsigned short *lang,
+                       unsigned short *indices, unsigned short *count, int caseSensitive);
+extern int fn_82EEE8D8(void *base, int stream, unsigned short index, unsigned short *name,
+                       unsigned short *nameLen, unsigned int *type, unsigned short *lang,
+                       unsigned char *value, unsigned int *len, int a, int b);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *p);
+extern void fn_82E7F0F8(Variant_82E7B958 *v);
+extern int fn_82E7F108(Variant_82E7B958 *v, int vt, unsigned char *value, unsigned int len);
+extern void fn_82E72FB8(Variant_82E7B958 *v);
+extern int fn_82E80868(Variant_82E7B958 *v);
+extern int fn_82E804C0(Variant_82E7B958 *dst, Variant_82E7B958 *src);
+extern int fn_82E7E900(Variant_82E7B958 *dst, Variant_82E7B958 *src);
+
+#define VBASE(o) ((char *)((o)->inner->vbptr[2] + (int)(o)->inner + 8))
+
+int fn_82E7B958(Outer_82E7B958 *o, int stream, const unsigned short *name, Variant_82E7B958 *out)
 {
-  __int64 lVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned short auStack_80 [2];
-  unsigned int uStack_7c;
-  unsigned int auStack_78 [2];
-  unsigned short auStack_70 [56];
-  
-  auStack_80[0] = 0;
-  uStack_7c = 0;
-  auStack_78[0] = 2;
-  uVar5 = 0;
-  lVar1 = fn_82EEE678(*(int *)(*(int *)(*(int *)(param_1 + 0x20) + 8) + 8) +
-                            *(int *)(param_1 + 0x20) + 8,param_2,param_3,0,0,auStack_80,1);
-  if (-1 < lVar1) {
-    if ((unsigned __int64)auStack_80[0] == 0) {
-      lVar1 = -0x3ff2c173;
-    }
-    else {
-      iVar2 = fn_82E50BE8((unsigned __int64)auStack_80[0] << 1,0,0,0,0);
-      if (iVar2 == 0) {
-        lVar1 = -0x7ff8fff2;
-      }
-      else {
-        lVar1 = fn_82EEE678(*(int *)(*(int *)(*(int *)(param_1 + 0x20) + 8) + 8) +
-                                  *(int *)(param_1 + 0x20) + 8,param_2,param_3,0,iVar2,auStack_80,1)
-        ;
-        if ((-1 < lVar1) && (auStack_80[0] != 0)) {
-          uVar4 = 0;
-          do {
-            fn_82E7F0F8(auStack_70);
-            lVar1 = fn_82EEE8D8(*(int *)(*(int *)(*(int *)(param_1 + 0x20) + 8) + 8) +
-                                      *(int *)(param_1 + 0x20) + 8,param_2,
-                                      *(unsigned short *)(uVar4 * 2 + iVar2),0,0,auStack_78,0,0);
-            if (lVar1 < 0) {
-LAB_82e7bc3c:
-              fn_82E7E7E0(auStack_70);
-              break;
-            }
-            if ((uVar5 & 0xffffffff) != 0) {
-              fn_82E4FE40(uVar5);
-            }
-            uVar5 = fn_82E50BE8(uStack_7c,0,0,0,0);
-            if (uVar5 == 0) {
-              lVar1 = -0x7ff8fff2;
-              goto LAB_82e7bc3c;
-            }
-            lVar1 = fn_82EEE8D8(*(int *)(*(int *)(*(int *)(param_1 + 0x20) + 8) + 8) +
-                                      *(int *)(param_1 + 0x20) + 8,param_2,
-                                      *(unsigned short *)(uVar4 * 2 + iVar2),0,0,0,0,uVar5);
-            if (lVar1 < 0) goto LAB_82e7bc3c;
-            if (auStack_78[0] == 0) {
-              uVar3 = 0x13;
-            }
-            else if (auStack_78[0] == 1) {
-              uVar3 = 0x1f;
-            }
-            else if (auStack_78[0] < 3) {
-              uVar3 = 0x41;
-            }
-            else if (auStack_78[0] == 3) {
-              uVar3 = 0xb;
-            }
-            else if (auStack_78[0] < 5) {
-              uVar3 = 0x15;
-            }
-            else if (auStack_78[0] == 5) {
-              uVar3 = 0x12;
-            }
-            else {
-              if (6 < auStack_78[0]) {
-                lVar1 = -0x3ff2c174;
-                goto LAB_82e7bc3c;
-              }
-              uVar3 = 0x48;
-            }
-            lVar1 = fn_82E7F108(auStack_70,uVar3,uVar5,uStack_7c);
-            if ((int)lVar1 < 0) goto LAB_82e7bc3c;
-            if (auStack_80[0] < 2) {
-              lVar1 = fn_82E7E900(param_4,auStack_70);
-            }
-            else {
-              if (((*param_4 != 0) && (((auStack_70[0] ^ *param_4) & 0xfff) != 0)) &&
-                 (lVar1 = fn_82E80868(param_4), lVar1 < 0)) goto LAB_82e7bc3c;
-              lVar1 = fn_82E804C0(param_4,auStack_70);
-            }
-            if ((int)lVar1 < 0) goto LAB_82e7bc3c;
-            fn_82E7E7E0(auStack_70);
-            uVar4 = uVar4 + 1 & 0xffff;
-          } while (uVar4 < auStack_80[0]);
-        }
-        fn_82E4FE40(iVar2);
-        if ((uVar5 & 0xffffffff) != 0) {
-          fn_82E4FE40(uVar5);
-        }
-      }
-    }
-  }
-  return lVar1;
-}
+    unsigned short count;
+    unsigned int len;
+    unsigned int type;
+    Variant_82E7B958 value;
+    unsigned short *indices;
+    unsigned char *data;
+    unsigned short i;
+    int vt;
+    unsigned int size;
+    int hr;
 
+    count = 0;
+    len = 0;
+    type = 2;
+    data = 0;
+    hr = fn_82EEE678(VBASE(o), stream, name, 0, 0, &count, 1);
+    if (hr < 0) {
+        goto done;
+    }
+    if (count == 0) {
+        hr = 0xc00d3e8d;
+        goto done;
+    }
+    size = count * sizeof(unsigned short);
+    indices = fn_82E50BE8(size, 0, 0, 0, 0);
+    if (indices == 0) {
+        hr = 0x8007000e;
+        goto done;
+    }
+    hr = fn_82EEE678(VBASE(o), stream, name, 0, indices, &count, 1);
+    if (hr >= 0) {
+        for (i = 0; count > i; i++) {
+            fn_82E7F0F8(&value);
+            hr = fn_82EEE8D8(VBASE(o), stream, indices[i], 0, 0, &type, 0, 0, &len, 1, 0);
+            if (hr < 0) {
+                goto fail;
+            }
+            if (data != 0) {
+                fn_82E4FE40(data);
+            }
+            data = fn_82E50BE8(len, 0, 0, 0, 0);
+            if (data != 0) {
+            } else {
+                goto oom;
+            }
+            hr = fn_82EEE8D8(VBASE(o), stream, indices[i], 0, 0, 0, 0, data, &len, 1, 0);
+            if (hr < 0) {
+                goto fail;
+            }
+            switch (type) {
+            case 0:
+                vt = 0x13;
+                break;
+            case 1:
+                vt = 0x1f;
+                break;
+            case 2:
+                vt = 0x41;
+                break;
+            case 3:
+                vt = 0xb;
+                break;
+            case 4:
+                vt = 0x15;
+                break;
+            case 5:
+                vt = 0x12;
+                break;
+            case 6:
+                vt = 0x48;
+                break;
+            default:
+                goto bad_type;
+            }
+            hr = fn_82E7F108(&value, vt, data, len);
+            if (hr >= 0) {
+                if (count > 1) {
+                    if (out->vt != 0 && ((value.vt ^ out->vt) & 0xfff) != 0) {
+                        hr = fn_82E80868(out);
+                        if (hr < 0) {
+                            goto fail;
+                        }
+                    }
+                    hr = fn_82E804C0(out, &value);
+                } else {
+                    hr = fn_82E7E900(out, &value);
+                }
+            }
+            if (hr < 0) {
+                goto fail;
+            }
+            fn_82E72FB8(&value);
+        }
+    }
+    goto cleanup;
+oom:
+    hr = 0x8007000e;
+    goto fail;
+bad_type:
+    hr = 0xc00d3e8c;
+fail:
+    fn_82E72FB8(&value);
+cleanup:
+    fn_82E4FE40(indices);
+    if (data != 0) {
+        fn_82E4FE40(data);
+    }
+done:
+    return hr;
+}

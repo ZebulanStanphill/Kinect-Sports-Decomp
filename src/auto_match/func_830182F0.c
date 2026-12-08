@@ -1,83 +1,87 @@
-#define true 1
-extern int _blkmov();
-extern int fn_82FA5190();
-extern int fn_83019FD0();
-extern unsigned int lbl_831BC768;
+typedef struct Elem_830182F0 { unsigned key; int pad; unsigned ptr; int c; int d; } Elem_830182F0;
+typedef struct Vec_830182F0 { Elem_830182F0 *begin; Elem_830182F0 *end; } Vec_830182F0;
+typedef struct Key_830182F0 { unsigned a; unsigned b; int pad[2]; Vec_830182F0 v; } Key_830182F0;
+typedef struct Node_830182F0 { struct Node_830182F0 *next; Key_830182F0 k; } Node_830182F0;
+typedef struct List_830182F0 { Node_830182F0 *head; Node_830182F0 *tail; Node_830182F0 *free; int pad[2]; int count; } List_830182F0;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void _blkmov(void *, void *, unsigned);
+extern void fn_82FA5190();
+extern void fn_83019FD0();
+extern int lbl_831BC768;
 
-
-void fn_830182F0(int param_1,int param_2,int param_3,int param_4,char *param_5)
-
+void fn_830182F0(int param_1, unsigned param_2, unsigned param_3, int param_4, char *param_5)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  int *piVar6;
-  
-  iVar5 = param_1 + 0x720;
-  RtlEnterCriticalSection(iVar5);
-  puVar4 = *(unsigned int **)(param_1 + 0x6a0);
-  puVar3 = (unsigned int *)0x0;
-  do {
-    puVar2 = puVar4;
-    if (puVar2 == (unsigned int *)0x0) {
-      if (param_5 != (char *)0x0) {
-        *param_5 = '\0';
-      }
-LAB_8301836c:
-      RtlLeaveCriticalSection(iVar5);
-      return;
-    }
-    if ((puVar2[1] == param_2) && (puVar2[2] == param_3)) {
-      if (param_5 != (char *)0x0) {
-        *param_5 = '\x01' - (puVar2[5] == puVar2[6]);
-      }
-      piVar6 = (int *)puVar2[5];
-      if (piVar6 != (int *)puVar2[6]) {
-        while (*piVar6 != param_4) {
-          piVar6 = piVar6 + 5;
-          if (piVar6 == (int *)puVar2[6]) {
-            RtlLeaveCriticalSection(iVar5);
-            return;
-          }
-        }
-        if (piVar6[2] != 0) {
-          fn_82FA5190(lbl_831BC768);
-          piVar6[2] = 0;
-        }
-        piVar6[3] = 0;
-        piVar6[4] = 0;
-        if (piVar6 < (int *)(puVar2[6] - 0x14)) {
-          _blkmov(piVar6,piVar6 + 5,(((puVar2[6] - (int)piVar6) - 0x15U) / 0x14 + 1) * 0x14);
-        }
-        iVar1 = puVar2[6];
-        puVar2[6] = iVar1 + -0x14;
-        if (iVar1 + -0x14 == puVar2[5]) {
-          if (param_5 != (char *)0x0) {
-            *param_5 = '\0';
-          }
-          fn_83019FD0(puVar2 + 1);
-          if (puVar2 == *(unsigned int **)(param_1 + 0x6a0)) {
-            *(unsigned int *)(param_1 + 0x6a0) = *puVar2;
-          }
-          else {
-            *puVar3 = *puVar2;
-          }
-          if (puVar2 == *(unsigned int **)(param_1 + 0x6a4)) {
-            *(unsigned int **)(param_1 + 0x6a4) = puVar3;
-          }
-          *puVar2 = *(unsigned int *)(param_1 + 0x6a8);
-          *(unsigned int **)(param_1 + 0x6a8) = puVar2;
-          *(int *)(param_1 + 0x6b4) = *(int *)(param_1 + 0x6b4) + -1;
-          RtlLeaveCriticalSection(iVar5);
-          return;
-        }
-      }
-      goto LAB_8301836c;
-    }
-    puVar4 = (unsigned int *)*puVar2;
-    puVar3 = puVar2;
-  } while( true );
-}
+  int cs;
+  Node_830182F0 *node;
+  Node_830182F0 *prev;
+  Key_830182F0 *k;
+  Elem_830182F0 *it;
+  List_830182F0 *l;
+  Vec_830182F0 *v;
+  Elem_830182F0 *last;
+  Elem_830182F0 *e;
+  unsigned iv;
 
+  cs = param_1 + 0x720;
+  RtlEnterCriticalSection((void *)cs);
+  l = (List_830182F0 *)(param_1 + 0x6a0);
+  prev = 0;
+  for (node = l->head; node != 0; node = node->next) {
+    k = &node->k;
+    if (k->a == param_2 && k->b == param_3) goto found;
+    prev = node;
+  }
+  if (param_5 != 0) {
+    *param_5 = 0;
+  }
+  RtlLeaveCriticalSection((void *)cs);
+  return;
+found:
+  if (param_5 != 0) {
+    *param_5 = k->v.end != k->v.begin;
+  }
+  v = &k->v;
+  it = k->v.begin;
+  e = k->v.end;
+  if (it == e) goto done;
+  do {
+    if (it->key == (unsigned)param_4) goto hit;
+    it++;
+  } while (it != e);
+  RtlLeaveCriticalSection((void *)cs);
+  return;
+hit:
+  if (it->ptr != 0) {
+    fn_82FA5190(lbl_831BC768, it->ptr);
+    it->ptr = 0;
+  }
+  it->c = 0;
+  it->d = 0;
+  last = v->end - 1;
+  if (it < last) {
+    _blkmov(it, it + 1, ((((unsigned)last - (unsigned)it) - 1) / 0x14 + 1) * 0x14);
+  }
+  v->end = v->end - 1;
+  if (v->end == k->v.begin) {
+    if (param_5 != 0) {
+      *param_5 = 0;
+    }
+    fn_83019FD0(k);
+    if (node == l->head) {
+      l->head = node->next;
+    } else {
+      prev->next = node->next;
+    }
+    if (node == l->tail) {
+      l->tail = prev;
+    }
+    node->next = l->free;
+    l->free = node;
+    l->count = l->count - 1;
+    RtlLeaveCriticalSection((void *)cs);
+    return;
+  }
+done:
+  RtlLeaveCriticalSection((void *)cs);
+}

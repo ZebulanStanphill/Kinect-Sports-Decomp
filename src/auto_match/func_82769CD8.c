@@ -1,32 +1,23 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT31(h,l) ((unsigned int)((((unsigned int)(h)) << 8) | ((unsigned char)(l))))
-extern int fn_82766718();
-extern int fn_827672A0();
+typedef struct File_82769CD8 {
+    char pad0[8];
+    unsigned char **data;
+    char padc[4];
+    unsigned int tableOffset;
+} File_82769CD8;
 
+extern void fn_82767648(void *reader, unsigned int offset);
 
-void fn_82769CD8(int param_1,int param_2,unsigned int *param_3)
-
+static __forceinline unsigned int ReadU32(File_82769CD8 *f, unsigned int offset)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned char *puVar4;
-  
-  puVar4 = (unsigned char *)(**(int **)(param_1 + 8) + param_2 * 8 + *(int *)(param_1 + 0x10) + 4);
-  fn_827672A0(param_3,CONCAT31(CONCAT21(CONCAT11(puVar4[3],puVar4[2]),puVar4[1]),*puVar4));
-  bVar1 = *(unsigned char *)(*(int *)*param_3 + param_3[1]);
-  if ((bVar1 & 1) == 0) {
-    uVar2 = (unsigned int)(bVar1 >> 1);
-    iVar3 = 1;
-  }
-  else {
-    iVar3 = 2;
-    uVar2 = (unsigned int)((unsigned char *)(*(int *)*param_3 + param_3[1]))[1] << 7 | (unsigned int)(bVar1 >> 1);
-  }
-  param_3[6] = uVar2;
-  param_3[1] = param_3[1] + iVar3;
-  fn_82766718(param_3);
-  return;
+    unsigned char *p = *f->data + offset;
+    unsigned int v = p[3];
+    v = (v << 8) | p[2];
+    v = (v << 8) | p[1];
+    v = (v << 8) | p[0];
+    return v;
 }
 
+void fn_82769CD8(File_82769CD8 *self, int index, void *reader)
+{
+    fn_82767648(reader, ReadU32(self, self->tableOffset + index * 8 + 4));
+}

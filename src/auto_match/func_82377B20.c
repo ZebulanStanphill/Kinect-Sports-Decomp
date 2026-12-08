@@ -1,82 +1,92 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822315A0();
-extern int fn_823730C0();
-extern float fn_82379A60();
-extern void fn_8237AFE8(unsigned int, __vector4);
-extern void fn_82F63108();
-extern float ltcg_pool_0_0f;
+typedef struct CallbackImpl_82377B20 CallbackImpl_82377B20;
 
-void fn_82377B20(unsigned int r3, double f1, __vector4 v1, __vector4 v2, __vector4 v3)
+typedef struct CallbackImplVtable_82377B20 {
+    void *destroy;
+    void (*call)(CallbackImpl_82377B20 *self, int upward, int arg, __vector4 position); /* 0x4 */
+} CallbackImplVtable_82377B20;
+
+struct CallbackImpl_82377B20 {
+    CallbackImplVtable_82377B20 *vtable;
+};
+
+typedef struct Callback_82377B20 {
+    char storage[0x10];
+    CallbackImpl_82377B20 *impl; /* 0x10 */
+} Callback_82377B20;
+
+typedef struct Ball_82377B20 {
+    char pad0[0x20];
+    __vector4 position; /* 0x20 */
+    __vector4 velocity; /* 0x30 */
+    char pad40[0xcc - 0x40];
+    int launched; /* 0xcc */
+    char padD0[0xdc - 0xd0];
+    int bounces; /* 0xdc */
+    char padE0[0x118 - 0xe0];
+    float scaleA;     /* 0x118 */
+    float scaleB;     /* 0x11c */
+    float flightTime; /* 0x120 */
+    char pad124[0x190 - 0x124];
+    __vector4 spin; /* 0x190 */
+    char pad1A0[0x2130 - 0x1a0];
+    int state0; /* 0x2130 */
+    int state1; /* 0x2134 */
+    int state2; /* 0x2138 */
+    char pad213C[0x2148 - 0x213c];
+    int frames; /* 0x2148 */
+    char pad214C[0x2150 - 0x214c];
+    Callback_82377B20 onLaunch; /* 0x2150 */
+} Ball_82377B20;
+
+typedef struct BallPtr_82377B20 {
+    Ball_82377B20 *ptr;
+    void *rep;
+} BallPtr_82377B20;
+
+extern BallPtr_82377B20 *fn_823730C0(BallPtr_82377B20 *ret, void *owner, unsigned int key);
+extern void fn_8237AFE8(Ball_82377B20 *ball, __vector4 position);
+extern float fn_82379A60(Ball_82377B20 *ball);
+extern __declspec(noreturn) void fn_82F63108(void);
+extern void fn_822315A0(void *rep);
+
+void fn_82377B20(void *owner, float scale, unsigned int key, __vector4 position, __vector4 velocity,
+                 __vector4 spin)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r7, r8, r9, r10, r11, r31;
-    double f0, f13, f31;
-    __vector4 v0, v125, v126, v127;
-    unsigned int ctr;
+    BallPtr_82377B20 ball;
+    Ball_82377B20 *b;
+    __vector4 *velocityField;
+    __vector4 v;
+    int upward;
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    r4 = r3;
-    v127 = v1;
-    r3 = ((unsigned int)stack) + (80);
-    v126 = v2;
-    v125 = v3;
-    f31 = f1;
-    r3 = (unsigned int)fn_823730C0(r3, r4);
-    v1 = v127;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = r31;
-    fn_8237AFE8(r3, v1);
-    r11 = r31 + (48);
-    r9 = 400;
-    r10 = 0;
-    r8 = 24;
-    r7 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v126;
-    r3 = r31;
-    *(float *)(((char *)(r31) + (280))) = (float)(f31);
-    *(float *)(((char *)(r31) + (284))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (400))) = v125;
-    *(unsigned int *)(((char *)(r31) + (8496))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (8500))) = (unsigned int)(r10);
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r31) + (8504))) = (unsigned int)(r10);
-    *(__vector4 *)(r7) = v0;
-    *(unsigned int *)(((char *)(r31) + (8520))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (220))) = (unsigned int)(r10);
-    f1 = fn_82379A60(r3);
-    f0 = (double)(*(const float *)((stack + (100))));
-    f13 = (-f0);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f13 = (double)(float)(f13 / f1);
-    *(float *)(((char *)(r31) + (288))) = (float)(f13);
-    f13 = (double)(*(const float *)(((char *)(r31) + (56))));
-    if (((f13) < (f0))) goto L_82377BE8;
-    r10 = 1;
-L_82377BE8:
-    r9 = 32;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8544))));
-    r11 = r31 + (8528);
-    v1 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    if (((r8) != (0))) goto L_82377C04;
-    fn_82F63108();
-L_82377C04:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r5 = 0;
-    r4 = r10;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = 1;
-    *(unsigned int *)(((char *)(r31) + (204))) = (unsigned int)(r11);
-    if (((r3) == (0))) goto L_82377C38;
-    fn_822315A0(r3);
-L_82377C38:
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    fn_823730C0(&ball, owner, key);
+    b = ball.ptr;
+    fn_8237AFE8(b, position);
+    velocityField = &b->velocity;
+    *velocityField = velocity;
+    b->scaleA = scale;
+    b->scaleB = scale;
+    b->spin = spin;
+    b->state0 = 0;
+    b->state1 = 0;
+    v = *velocityField;
+    b->state2 = 0;
+    b->frames = 0x18;
+    b->bounces = 0;
+    b->flightTime = -v.vector4_f32[1] / fn_82379A60(b);
+    upward = 0;
+    if (b->velocity.vector4_f32[2] >= 0.0f) {
+        upward = 1;
+    }
+    if (b->onLaunch.impl == 0) {
+        fn_82F63108();
+    }
+    b->onLaunch.impl->vtable->call(b->onLaunch.impl, upward, 0, b->position);
+    b->launched = 1;
+    if (ball.rep != 0) {
+        fn_822315A0(ball.rep);
+    }
 }

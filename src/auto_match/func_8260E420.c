@@ -1,70 +1,84 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82569980();
-extern int fn_825B9718();
+typedef struct Sprite_8260E420 {
+    char pad0[0x8];
+    float width;  /* 0x08 */
+    float height; /* 0x0c */
+} Sprite_8260E420;
 
-double fn_8260E420(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Obj_8260E420 {
+    char pad0[0x50];
+    __vector4 color; /* 0x50 */
+    char pad60[0x40];
+    float size;      /* 0xa0 */
+    char padA4[0x4];
+    float baseScale; /* 0xa8 */
+    char padAC[0x810];
+    float sizeScale; /* 0x8bc */
+} Obj_8260E420;
+
+typedef struct Entry_8260E420 {
+    char pad0[0x10];
+    Obj_8260E420 *obj;
+    char pad14[0x1c];
+} Entry_8260E420;
+
+typedef struct Owner_8260E420 {
+    char pad0[0x10];
+    __vector4 color; /* 0x10 */
+    char pad20[0xb8];
+    Entry_8260E420 *entries; /* 0xd8 */
+} Owner_8260E420;
+
+typedef struct Msg_8260E420 {
+    char pad0[0x4];
+    float startTime;     /* 0x04 */
+    float endTime;       /* 0x08 */
+    char padc[0x4];
+    unsigned char id;    /* 0x10 */
+    char pad11[3];
+    int type;            /* 0x14 */
+    float speed;         /* 0x18 */
+    float transform[16]; /* 0x1c */
+    int sized;           /* 0x5c */
+    float width;         /* 0x60 */
+    float height;        /* 0x64 */
+    int useSize;         /* 0x68 */
+} Msg_8260E420;
+
+extern int fn_82569980(Owner_8260E420 *owner, unsigned char id);
+extern Sprite_8260E420 *fn_825B9718(int id, float speed, float angle, const __vector4 *color, const float *transform);
+
+void fn_8260E420(Owner_8260E420 *owner, int unused, Msg_8260E420 *msg, int unused2, int state)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    if (state == 0) {
+        __vector4 color = owner->color;
+        float scale;
+        int idx;
+        Sprite_8260E420 *sprite;
+        float width;
+        float height;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r30 = r3;
-    r31 = r5;
-    if (((r7) != (0))) goto L_8260E508;
-    r11 = 16;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r5) + (16))));
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_82569980(r4);
-    if (((r3) == (-1))) goto L_8260E4AC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (216))));
-    r11 = (unsigned int)((int)r3 * (48));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (104))));
-    r11 = r10 + r11;
-    r10 = 80;
-    r8 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    *(__vector4 *)(r8) = v0;
-    if (((r9) == (0))) goto L_8260E4A4;
-    f0 = (double)(*(const float *)(((char *)(r11) + (2236))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (160))));
-    f31 = (double)(float)(f0 * f13);
-    goto L_8260E4B0;
-L_8260E4A4:
-    f31 = (double)(*(const float *)(((char *)(r11) + (168))));
-    goto L_8260E4B0;
-L_8260E4AC:
-    f31 = (double)(*(const float *)((stack + (88))));
-L_8260E4B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (92))));
-    r10 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)(((char *)(r31) + (8))));
-    r7 = r31 + (28);
-    r11 = (unsigned int)(0 - (int)r11);
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (24))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    f2 = (double)(float)(f0 - f13);
-    f1 = (double)(float)(f12 * f31);
-    r6 = (r11 & r10);
-    r3 = (unsigned int)fn_825B9718(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (92))));
-    if (((r11) == (0))) goto L_8260E508;
-    f0 = (double)(*(const float *)(((char *)(r31) + (100))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (96))));
-    f0 = (double)(float)(f0 * f31);
-    f13 = (double)(float)(f13 * f31);
-    *(float *)(((char *)(r3) + (8))) = (float)(f13);
-    *(float *)(((char *)(r3) + (12))) = (float)(f0);
-L_8260E508:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+        idx = fn_82569980(owner, msg->id);
+        if (idx != -1) {
+            Obj_8260E420 *obj = owner->entries[idx].obj;
+
+            color = obj->color;
+            if (msg->useSize != 0) {
+                scale = obj->sizeScale * obj->size;
+            } else {
+                scale = obj->baseScale;
+            }
+        } else {
+            scale = color.vector4_f32[2];
+        }
+        sprite = fn_825B9718(msg->type, msg->speed * scale, msg->endTime - msg->startTime,
+                             msg->sized ? &color : 0, msg->transform);
+        if (msg->sized != 0) {
+            width = msg->width * scale;
+            height = msg->height * scale;
+            sprite->width = width;
+            sprite->height = height;
+        }
+    }
 }

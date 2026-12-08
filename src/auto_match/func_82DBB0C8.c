@@ -1,114 +1,104 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int KeTlsGetValue();
-extern void fn_82CE5410();
-extern int fn_82DBBD28();
-extern int fn_82DBBF60();
-extern unsigned int lbl_8323B4A0[];
+extern unsigned __int64 __mftb();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+typedef struct { const char *name; unsigned time, unused; } TimerEntry;
+typedef struct { void *pad; TimerEntry *current; void *pad2; TimerEntry *end; } TimerStream;
+extern TimerStream *KeTlsGetValue(unsigned int);
+extern unsigned int lbl_8323B4A0;
 
-void fn_82DBB0C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+static void timer(const char *name)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+  TimerStream *stream = KeTlsGetValue(lbl_8323B4A0);
+  if (stream->current < stream->end) {
+    TimerEntry *entry = stream->current;
+    entry->name = name;
+    entry->time = (unsigned)__mftb();
+    stream->current = entry + 1;
+  }
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r28 = r4;
-    r30 = r5;
-    r27 = r6;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((r3) == (0))) goto L_82DBB290;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r26 = (unsigned int)&lbl_8323B4A0;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r9))) goto L_82DBB148;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82DBB148:
-    r4 = 24;
-    r3 = r29;
-    r3 = (unsigned int)fn_82DBBD28(r3, r4);
-    if (((r3) != (0))) goto L_82DBB210;
-    fn_82CE5410();
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r4 = 64;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_82DBB198;
-    r11 = 24;
-    r10 = 64;
-    *(unsigned short *)((r3)) = (unsigned short)(r11);
-    r31 = r3;
-    *(unsigned short *)(((char *)(r3) + (16))) = (unsigned short)(r10);
-    goto L_82DBB19C;
-L_82DBB198:
-    r31 = 0;
-L_82DBB19C:
-    r5 = r31;
-    r4 = r30;
-    r3 = r29;
-    r3 = (unsigned int)fn_82DBBF60(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    if (((r28) != (r11))) goto L_82DBB1E4;
-    r10 = 32;
-    v0 = *(const __vector4 *)(r27);
-    r11 = r31 + (48);
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    *(float *)(((char *)(r31) + (48))) = (float)(f0);
-    v13 = *(const __vector4 *)(r11);
-    v12 = __vspltw(v13, 0x0);
-    *(__vector4 *)(r11) = v12;
-    goto L_82DBB25C;
-L_82DBB1E4:
-    r11 = r31 + (32);
-    r9 = 48;
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-    v0 = *(const __vector4 *)(r11);
-    v13 = __vspltw(v0, 0x0);
-    *(__vector4 *)(r11) = v13;
-    v12 = *(const __vector4 *)(r27);
-    *(__vector4 *)(((const char *)(r31) + (48))) = v12;
-    goto L_82DBB25C;
-L_82DBB210:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    v0 = *(const __vector4 *)(r27);
-    r11 = 32;
-    if (((r28) == (r11))) goto L_82DBB228;
-    r11 = 48;
-L_82DBB228:
-    *(__vector4 *)(((const char *)(r3) + (int)(r11))) = v0;
-    f13 = (double)(*(const float *)(((char *)(r3) + (44))));
-    if (((f13) != (f0))) goto L_82DBB25C;
-    f13 = (double)(*(const float *)(((char *)(r3) + (60))));
-    if (((f13) != (f0))) goto L_82DBB25C;
-    *(float *)(((char *)(r3) + (44))) = (float)(f0);
-    *(float *)(((char *)(r3) + (60))) = (float)(f0);
-L_82DBB25C:
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82DBB290;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82DBB290:
-    return;
+typedef struct Item_82DBB0C8 {
+    short size;
+    char pad2[0x10 - 2];
+    short f10;
+    char pad12[0x20 - 0x12];
+    __vector4 a;
+    __vector4 b;
+} Item_82DBB0C8;
+
+typedef struct Tgt_82DBB0C8 { struct { char pad[0x18]; void (*f18)(void *); } *vt; } Tgt_82DBB0C8;
+typedef struct Mgr_82DBB0C8 {
+    struct { char pad[0x40]; struct Reg_82DBB0C8 *(*f40)(void *); } *vt;
+} Mgr_82DBB0C8;
+typedef struct Reg_82DBB0C8 {
+    char pad[0x14];
+    unsigned key;
+} Reg_82DBB0C8;
+typedef struct Heap_82DBB0C8 {
+    struct { char pad[4]; void *(*f4)(void *, int); } *vt;
+} Heap_82DBB0C8;
+typedef struct Alloc_82DBB0C8 {
+    char pad[0x10];
+    Heap_82DBB0C8 *heap;
+} Alloc_82DBB0C8;
+
+extern Item_82DBB0C8 *fn_82DBBD28(Reg_82DBB0C8 *, int);
+extern Alloc_82DBB0C8 *fn_82CE5410(void);
+extern void fn_82DBBF60(Reg_82DBB0C8 *, Tgt_82DBB0C8 *, Item_82DBB0C8 *);
+
+static __forceinline void SetAll_82DBB0C8(__vector4 *v, float f)
+{
+    v->vector4_f32[0] = f;
+    *v = __vspltw(*v, 0);
+}
+
+static __forceinline void SetAllF_82DBB0C8(__vector4 *q, float f)
+{
+    float *x = (float *)q;
+    *x = f;
+    *q = __vspltw(*q, 0);
+}
+
+void fn_82DBB0C8(Mgr_82DBB0C8 *m, unsigned key, Tgt_82DBB0C8 *t, __vector4 *v)
+{
+    Reg_82DBB0C8 *r = m->vt->f40(m);
+    if (r != 0) {
+        Item_82DBB0C8 *p;
+        t->vt->f18(t);
+        timer("TtSetMassChang");
+        p = fn_82DBBD28(r, 0x18);
+        if (p == 0) {
+            Heap_82DBB0C8 *h = fn_82CE5410()->heap;
+            Item_82DBB0C8 *blk = (Item_82DBB0C8 *)h->vt->f4(h, 0x40);
+            if (blk != 0) {
+                blk->size = 0x18;
+                blk->f10 = 0x40;
+                p = blk;
+            } else {
+                p = 0;
+            }
+            fn_82DBBF60(r, t, p);
+            if (key == r->key) {
+                p->a = *v;
+                SetAllF_82DBB0C8(&p->b, 1.0f);
+            } else {
+                SetAllF_82DBB0C8(&p->a, 1.0f);
+                p->b = *v;
+            }
+        } else {
+            if (key == r->key) {
+                p->a = *v;
+            } else {
+                p->b = *v;
+            }
+            if (p->a.vector4_f32[3] == 0.0f && p->b.vector4_f32[3] == 0.0f) {
+                p->a.vector4_f32[3] = 1.0f;
+                p->b.vector4_f32[3] = 1.0f;
+            }
+        }
+        timer("Et");
+    }
 }

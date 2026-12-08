@@ -1,78 +1,103 @@
-extern unsigned int *auStack_170;
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_4c;
-extern int fn_82E57A78();
-extern int fn_82E58808();
-extern int fn_82E7BF78();
-extern int fn_82EF0F88();
-extern int fn_82EF1830();
-extern int fn_82EF19C0();
-extern int fn_82EF1A70();
-extern unsigned int uStack_174;
-extern unsigned int uStack_178;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
+typedef struct Unk_82E7DA30 Unk_82E7DA30;
+typedef struct UnkVtbl_82E7DA30 {
+    void *slot0;
+    void *slot1;
+    unsigned long (*Release)(Unk_82E7DA30 *self);
+} UnkVtbl_82E7DA30;
+struct Unk_82E7DA30 {
+    UnkVtbl_82E7DA30 *vt;
+};
 
+typedef struct Source_82E7DA30 Source_82E7DA30;
+typedef struct SourceVtbl_82E7DA30 {
+    void *slot0[4];
+    long (*Get)(Source_82E7DA30 *self, const void *id, int flags, Unk_82E7DA30 **out);
+} SourceVtbl_82E7DA30;
+struct Source_82E7DA30 {
+    SourceVtbl_82E7DA30 *vt;
+};
 
-__int64 fn_82E7DA30(int param_1,int *param_2)
+typedef struct Target_82E7DA30 Target_82E7DA30;
+typedef struct TargetVtbl_82E7DA30 {
+    void *slot0[26];
+    long (*SetValue)(Target_82E7DA30 *self, const void *id, void *data, unsigned int size);
+} TargetVtbl_82E7DA30;
+struct Target_82E7DA30 {
+    TargetVtbl_82E7DA30 *vt;
+};
 
+typedef struct Self_82E7DA30 {
+    void *unk0;
+    Source_82E7DA30 *source;
+} Self_82E7DA30;
+
+typedef struct Blob_82E7DA30 {
+    int unk0;
+    void *data;
+    int unk8;
+    unsigned int size;
+} Blob_82E7DA30;
+
+typedef struct Builder_82E7DA30 {
+    char pad[0x124];
+    Blob_82E7DA30 blob;
+    char pad134[0xC];
+} Builder_82E7DA30;
+
+extern char lbl_82154A58[];
+extern char lbl_8214C130[];
+extern void fn_82EF19C0(Builder_82E7DA30 *b);
+extern void fn_82EF1830(Builder_82E7DA30 *b);
+extern long fn_82E57A78(Unk_82E7DA30 *list, unsigned short *count);
+extern long fn_82EF1A70(Blob_82E7DA30 *blob, unsigned int size);
+extern long fn_82E58808(Unk_82E7DA30 *list, unsigned short index, unsigned short **str);
+extern long fn_82E7BF78(unsigned short *str, unsigned int max, unsigned int *len);
+extern long fn_82EF0F88(Blob_82E7DA30 *blob, unsigned short *str, unsigned int size);
+
+long fn_82E7DA30(Self_82E7DA30 *self, Target_82E7DA30 *target)
 {
-  int iVar1;
-  unsigned short uVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  unsigned short auStack_180;
-  int *piStack_17c;
-  unsigned int uStack_178;
-  unsigned int uStack_174;
-  unsigned char auStack_170 [292];
-  unsigned char auStack_4c [4];
-  unsigned int uStack_48;
-  unsigned int uStack_40;
-  
-  piStack_17c = (int *)0x0;
-  auStack_180 = 0;
-  uStack_174 = 0;
-  uStack_178 = 0;
-  fn_82EF19C0(auStack_170);
-  if (param_2 == (int *)0x0) {
-    lVar4 = -0x7fffbffd;
-  }
-  else {
-    iVar1 = (**(int (***)())(**(int **)(param_1 + 4) + 0x10))
-                      (*(int **)(param_1 + 4),0xffffffff82154a58,0,&piStack_17c);
-    if (iVar1 < 0) {
-      lVar4 = 0;
-    }
-    else {
-      lVar4 = fn_82E57A78(piStack_17c,&auStack_180);
-      if ((-1 < lVar4) && (lVar4 = fn_82EF1A70(auStack_4c,auStack_180), -1 < lVar4)) {
-        uVar2 = 0;
-        if (auStack_180 != 0) {
-          do {
-            lVar4 = fn_82E58808(piStack_17c,uVar2,&uStack_174);
-            if (lVar4 < 0) goto LAB_82e7db88;
-            lVar4 = fn_82E7BF78(uStack_174,0x104,&uStack_178);
-            if (lVar4 < 0) goto LAB_82e7db88;
-            lVar3 = (unsigned __int64)uStack_178 + 2;
-            uStack_178 = (unsigned int)lVar3;
-            lVar4 = fn_82EF1A70(auStack_4c,lVar3);
-            if (lVar4 < 0) goto LAB_82e7db88;
-            lVar4 = fn_82EF0F88(auStack_4c,uStack_174,lVar3);
-            if (lVar4 < 0) goto LAB_82e7db88;
-            uVar2 = uVar2 + 1;
-          } while (uVar2 < auStack_180);
-        }
-        lVar4 = (**(int (***)())(*param_2 + 0x68))(param_2,0xffffffff8214c130,uStack_48,uStack_40);
-      }
-    }
-  }
-LAB_82e7db88:
-  if (piStack_17c != (int *)0x0) {
-    (**(int (***)())(*piStack_17c + 8))();
-    piStack_17c = (int *)0x0;
-  }
-  fn_82EF1830(auStack_170);
-  return lVar4;
-}
+    long hr;
+    unsigned short count;
+    unsigned short i;
+    Unk_82E7DA30 *list;
+    unsigned int len;
+    unsigned short *str;
+    unsigned int size;
+    Builder_82E7DA30 builder;
 
+    list = 0;
+    count = 0;
+    str = 0;
+    len = 0;
+    fn_82EF19C0(&builder);
+    if (target == 0) {
+        hr = 0x80004003;
+    } else if (self->source->vt->Get(self->source, lbl_82154A58, 0, &list) < 0) {
+        hr = 0;
+    } else {
+        hr = fn_82E57A78(list, &count);
+        if (hr < 0) goto done;
+        hr = fn_82EF1A70(&builder.blob, count);
+        if (hr < 0) goto done;
+        for (i = 0; i < count; i++) {
+            hr = fn_82E58808(list, i, &str);
+            if (hr < 0) goto done;
+            hr = fn_82E7BF78(str, 0x104, &len);
+            if (hr < 0) goto done;
+            size = len + 2;
+            len = size;
+            hr = fn_82EF1A70(&builder.blob, size);
+            if (hr < 0) goto done;
+            hr = fn_82EF0F88(&builder.blob, str, size);
+            if (hr < 0) goto done;
+        }
+        hr = target->vt->SetValue(target, lbl_8214C130, builder.blob.data, builder.blob.size);
+    }
+done:
+    if (list != 0) {
+        list->vt->Release(list);
+        list = 0;
+    }
+    fn_82EF1830(&builder);
+    return hr;
+}

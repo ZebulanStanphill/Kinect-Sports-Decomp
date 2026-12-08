@@ -1,175 +1,178 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_82CC6320();
-extern int fn_82CC65D0();
-extern int fn_82CC67D0();
-extern int fn_82CC6A88();
-extern int fn_82CC7008();
-extern int fn_82CC74A8();
-extern int fn_82CC7BB0();
-extern int memcpy();
+typedef struct BitmapInfo_82CC8DE0 {
+    unsigned int size;         /* 0x00 */
+    int width;                 /* 0x04 */
+    int height;                /* 0x08 */
+    unsigned short planes;     /* 0x0c */
+    unsigned short bitCount;   /* 0x0e */
+    int compression;           /* 0x10 */
+    int sizeImage;             /* 0x14 */
+    char pad18[8];
+    unsigned int flags;        /* 0x20 */
+} BitmapInfo_82CC8DE0;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Converter_82CC8DE0 Converter_82CC8DE0;
+typedef void (*ConvertFn_82CC8DE0)(Converter_82CC8DE0 *conv, int start, int count);
 
-undefined8
-fn_82CC8DE0(int param_1,int param_2,ulonglong param_3,undefined8 param_4,int param_5,int param_6)
+struct Converter_82CC8DE0 {
+    int pad00;
+    int convertRows;              /* 0x04 */
+    int convertColumns;           /* 0x08 */
+    ConvertFn_82CC8DE0 scaleRows;  /* 0x0c */
+    ConvertFn_82CC8DE0 scaleColumns; /* 0x10 */
+    unsigned int mode;            /* 0x14 */
+    int width;                    /* 0x18 */
+    int height;                   /* 0x1c */
+    int dstWidth;                 /* 0x20 */
+    int dstHeight;                /* 0x24 */
+    int pad28;
+    int planes;                   /* 0x2c */
+    BitmapInfo_82CC8DE0 *info;    /* 0x30 */
+    void *src;                    /* 0x34 */
+    void *dst;                    /* 0x38 */
+    void *buffer;                 /* 0x3c */
+    void *current;                /* 0x40 */
+    int scaled;                   /* 0x44 */
+};
 
+extern void fn_82CC6320(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC65D0(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC67D0(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC6A88(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC7008(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC74A8(Converter_82CC8DE0 *conv, int start, int count);
+extern void fn_82CC7BB0(Converter_82CC8DE0 *conv, int start);
+
+#define FOURCC_IYUV_82CC8DE0 0x56555949
+#define FOURCC_I420_82CC8DE0 0x30323449
+#define FOURCC_P411_82CC8DE0 0x31313450
+#define FOURCC_YUY2_82CC8DE0 0x32595559
+#define FOURCC_P422_82CC8DE0 0x32323450u
+
+int fn_82CC8DE0(Converter_82CC8DE0 *conv, BitmapInfo_82CC8DE0 *info, void *src, void *dst, int width, int height)
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  code *pcVar4;
-  code *pcVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  
-  iVar3 = (int)param_4;
-  *(int *)(param_1 + 0x34) = (int)param_3;
-  *(int *)(param_1 + 0x38) = iVar3;
-  *(int *)(param_1 + 0x30) = param_2;
-  if (param_6 < 0) {
-    param_6 = -param_6;
-  }
-  if ((((param_5 < 0) || (param_2 == 0)) || ((param_3 & 0xffffffff) == 0)) || (iVar3 == 0)) {
-    return 0;
-  }
-  iVar6 = *(int *)(param_2 + 0x10);
-  if (((iVar6 == 0x56555949) || (iVar6 == 0x30323449)) || (iVar6 == 0x31313450)) {
-    iVar8 = *(int *)(param_2 + 8);
-    iVar6 = *(int *)(param_2 + 4);
-    uVar1 = (uint)*(ushort *)(param_2 + 0xe) * iVar8 * iVar6;
-    iVar7 = ((int)uVar1 >> 3) + (uint)((int)uVar1 < 0 && (uVar1 & 7) != 0);
-  }
-  else {
-    iVar6 = *(int *)(param_2 + 4);
-    iVar8 = *(int *)(param_2 + 8);
-    uVar1 = (uint)*(ushort *)(param_2 + 0xe) * iVar6;
-    uVar1 = ((int)uVar1 >> 3) + (uint)((int)uVar1 < 0 && (uVar1 & 7) != 0) + 3;
-    iVar7 = (((int)uVar1 >> 2) + (uint)((int)uVar1 < 0 && (uVar1 & 3) != 0)) * iVar8 * 4;
-  }
-  if (iVar7 != *(int *)(param_2 + 0x14)) {
-    return 0;
-  }
-  if (param_5 == 0) {
-    return 0;
-  }
-  if (param_6 == 0) {
-    return 0;
-  }
-  if (*(int *)(param_1 + 0x3c) == 0) {
-    return 0;
-  }
-  iVar7 = *(int *)(param_1 + 0x20);
-  if (iVar7 != param_5) {
-    return 0;
-  }
-  iVar2 = *(int *)(param_1 + 0x24);
-  if (iVar2 != param_6) {
-    return 0;
-  }
-  if (iVar6 != *(int *)(param_1 + 0x18)) {
-    return 0;
-  }
-  if (iVar8 != *(int *)(param_1 + 0x1c)) {
-    return 0;
-  }
-  *(int *)(param_1 + 0x40) = *(int *)(param_1 + 0x3c);
-  iVar6 = *(int *)(param_2 + 0x10);
-  if (iVar6 != 0) {
-    if (iVar6 == 0x32595559) {
-      if (*(int *)(param_2 + 0x20) == 0) {
-        pcVar5 = fn_82CC6320;
-        pcVar4 = fn_82CC65D0;
-      }
-      else {
-        pcVar5 = fn_82CC67D0;
-        pcVar4 = fn_82CC6A88;
-      }
+    int size;
+    int bmWidth;
+    int bmHeight;
+    int dstWidth;
+    int dstHeight;
+    void *buffer;
+    unsigned int format;
+    int compression;
+    ConvertFn_82CC8DE0 rows;
+    ConvertFn_82CC8DE0 columns;
+
+    conv->src = src;
+    conv->dst = dst;
+    conv->info = info;
+    if (height < 0) {
+        height = -height;
     }
-    else {
-      if (iVar6 == 3) goto LAB_82cc8f9c;
-      *(undefined4 *)(param_1 + 0x2c) = 1;
-      if (iVar6 == 0x32323450) {
-        *(undefined4 *)(param_1 + 0x2c) = 2;
-      }
-      pcVar5 = fn_82CC7008;
-      pcVar4 = fn_82CC74A8;
+    if (width < 0 || info == 0 || src == 0 || dst == 0) {
+        return 0;
     }
-    *(code **)(param_1 + 0xc) = pcVar5;
-    *(code **)(param_1 + 0x10) = pcVar4;
-  }
-LAB_82cc8f9c:
-  *(undefined4 *)(param_1 + 0x1c) = *(undefined4 *)(param_2 + 8);
-  iVar8 = *(int *)(param_2 + 4);
-  *(int *)(param_1 + 0x18) = iVar8;
-  *(undefined4 *)(param_1 + 4) = 1;
-  *(undefined4 *)(param_1 + 8) = 1;
-  if ((iVar7 == iVar8) && (iVar2 == *(int *)(param_1 + 0x1c))) {
-    memcpy(param_4,param_3,*(undefined4 *)(param_2 + 0x14));
-    return 1;
-  }
-  if (iVar2 == *(int *)(param_1 + 0x1c)) {
-    if (iVar6 == 0) {
-      if ((0x17 < *(ushort *)(param_2 + 0xe)) || (*(ushort *)(param_2 + 0xe) == 8)) {
-LAB_82cc9024:
-        *(int *)(param_1 + 0x40) = iVar3;
-        *(undefined4 *)(param_1 + 8) = 0;
-      }
+    format = info->compression;
+    if (format == FOURCC_IYUV_82CC8DE0 || format == FOURCC_I420_82CC8DE0 || format == FOURCC_P411_82CC8DE0) {
+        bmHeight = info->height;
+        bmWidth = info->width;
+        size = info->bitCount * bmHeight * bmWidth / 8;
+    } else {
+        bmWidth = info->width;
+        bmHeight = info->height;
+        size = (info->bitCount * bmWidth / 8 + 3) / 4 * bmHeight * 4;
     }
-    else if ((iVar6 == 0x56555949) || (iVar6 == 0x30323449)) goto LAB_82cc9024;
-  }
-  if (iVar7 == iVar8) {
-    if (iVar6 == 0) {
-      if ((*(ushort *)(param_2 + 0xe) < 0x18) && (*(ushort *)(param_2 + 0xe) != 8))
-      goto LAB_82cc9050;
+    if (size != info->sizeImage) {
+        return 0;
     }
-    else if ((iVar6 != 0x56555949) && (iVar6 != 0x30323449)) goto LAB_82cc9050;
-    *(int *)(param_1 + 0x40) = (int)param_3;
-    *(undefined4 *)(param_1 + 4) = 0;
-    if (*(int *)(param_1 + 8) == 0) {
-      return 1;
+    if (width == 0 || height == 0) {
+        return 0;
     }
-    if (*(int *)(param_1 + 0x14) != 1) {
-      return 1;
+    buffer = conv->buffer;
+    if (buffer == 0) {
+        return 0;
     }
-  }
-  else {
-LAB_82cc9050:
-    if (*(int *)(param_1 + 0x14) != 1) {
-      return 1;
+    dstWidth = conv->dstWidth;
+    if (dstWidth != width) {
+        return 0;
     }
-    if (*(int *)(param_1 + 0x44) == 0) {
-      if (*(int *)(param_1 + 8) != 0) {
-        fn_82CC7BB0(param_1,0);
+    dstHeight = conv->dstHeight;
+    if (dstHeight != height) {
+        return 0;
+    }
+    if (bmWidth != conv->width || bmHeight != conv->height) {
+        return 0;
+    }
+    conv->current = buffer;
+    compression = info->compression;
+    if (compression != 0) {
+        if (compression == FOURCC_YUY2_82CC8DE0) {
+            if (info->flags != 0) {
+                rows = fn_82CC67D0;
+                columns = fn_82CC6A88;
+            } else {
+                rows = fn_82CC6320;
+                columns = fn_82CC65D0;
+            }
+        } else {
+            if (compression == 3) {
+                goto setup;
+            }
+            conv->planes = 1;
+            if (compression == FOURCC_P422_82CC8DE0) {
+                conv->planes = 2;
+            }
+            rows = fn_82CC7008;
+            columns = fn_82CC74A8;
+        }
+        conv->scaleRows = rows;
+        conv->scaleColumns = columns;
+    }
+setup:
+    conv->height = info->height;
+    conv->width = info->width;
+    conv->convertRows = 1;
+    conv->convertColumns = 1;
+    if (dstWidth == conv->width && dstHeight == conv->height) {
+        memcpy(dst, src, info->sizeImage);
         return 1;
-      }
-      (**(code **)(param_1 + 0xc))(param_1,0,*(int *)(param_1 + 0x1c));
     }
-    if (*(int *)(param_1 + 8) == 0) {
-      return 1;
+    if (dstHeight == conv->height) {
+        if (compression == 0 ? info->bitCount >= 24 || info->bitCount == 8
+                             : compression == FOURCC_IYUV_82CC8DE0 || compression == FOURCC_I420_82CC8DE0) {
+            conv->current = dst;
+            conv->convertColumns = 0;
+        }
     }
-    iVar2 = *(int *)(param_1 + 0x24);
-  }
-  (**(code **)(param_1 + 0x10))(param_1,0,iVar2);
-  return 1;
+    if (dstWidth == conv->width) {
+        if (compression == 0) {
+            if (info->bitCount < 24 && info->bitCount != 8) {
+                goto scale;
+            }
+        } else if (compression != FOURCC_IYUV_82CC8DE0 && compression != FOURCC_I420_82CC8DE0) {
+            goto scale;
+        }
+        conv->current = src;
+        conv->convertRows = 0;
+        if (conv->convertColumns != 0 && conv->mode == 1) {
+            conv->scaleColumns(conv, 0, dstHeight);
+        }
+        return 1;
+    }
+scale:
+    if (conv->mode == 1) {
+        if (conv->scaled == 0) {
+            if (conv->convertColumns != 0) {
+                fn_82CC7BB0(conv, 0);
+                return 1;
+            }
+        }
+        if (conv->scaled == 0) {
+            conv->scaleRows(conv, 0, conv->height);
+        }
+        if (conv->convertColumns != 0) {
+            conv->scaleColumns(conv, 0, conv->dstHeight);
+        }
+    }
+    return 1;
 }

@@ -1,98 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Name_826180E8 {
+    int data[6];
+} Name_826180E8;
 
-extern int fn_8251FBA8();
-extern int fn_825200F0();
-extern void fn_82522D98();
-extern int fn_82575FA8();
-extern int fn_827D6968();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CACDC[];
-extern unsigned int lbl_83265A24[];
+typedef struct Entry_826180E8 {
+    int kind;
+    unsigned int name; /* 0x4 */
+} Entry_826180E8;
 
-void fn_826180E8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct Effect_826180E8 {
+    char pad0[0x1b0];
+    int handle; /* 0x1b0 */
+} Effect_826180E8;
+
+typedef struct Node_826180E8 Node_826180E8;
+
+struct Node_826180E8 {
+    Effect_826180E8 *effect; /* 0x0 */
+    int handle;              /* 0x4 */
+    Node_826180E8 *next;     /* 0x8 */
+};
+
+typedef struct Owner_826180E8 {
+    char pad0[0x10];
+    char desc[0x180];  /* 0x10 */
+    int group;         /* 0x190 */
+} Owner_826180E8;
+
+typedef struct EffectSet_826180E8 {
+    void *vtbl;              /* 0x0 */
+    Owner_826180E8 *owner;   /* 0x4 */
+    void *effects;           /* 0x8 */
+    float scale;             /* 0xc */
+    float baseScale;         /* 0x10 */
+    int group;               /* 0x14 */
+    Node_826180E8 *head;     /* 0x18 */
+} EffectSet_826180E8;
+
+extern char lbl_821CACDC[];
+extern void *lbl_83265A24;
+extern const float lbl_82192730[7];
+
+extern unsigned int fn_8251FBA8(void *resource);
+extern Name_826180E8 *fn_825200F0(Name_826180E8 *out, unsigned int *name);
+extern unsigned char fn_827D6968(void *table, Name_826180E8 *name, int index);
+extern Effect_826180E8 *fn_82575FA8(void *effects, unsigned int *name, void *desc, int a, int id, float scale, int b,
+                                    float c, int d, int e);
+extern Node_826180E8 *fn_82522D98(unsigned int size);
+
+EffectSet_826180E8 *fn_826180E8(EffectSet_826180E8 *self, Owner_826180E8 *owner, Entry_826180E8 *entries,
+                                float scale, int id, void *effects)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f2 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int count;
+    Entry_826180E8 *entry;
+    Node_826180E8 *last;
+    Name_826180E8 name;
 
-    *(double *)((stack + (-104))) = (double)(f30);
-    *(double *)((stack + (-96))) = (double)(f31);
-    r31 = r3;
-    *(float *)(((char *)(r3) + (16))) = (float)(f1);
-    r11 = (unsigned int)&lbl_821CACDC;
-    *(float *)(((char *)(r3) + (12))) = (float)(f1);
-    r28 = 0;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r8);
-    r11 = (unsigned int)&lbl_821CACDC;
-    f31 = f1;
-    *(unsigned int *)(((char *)(r3) + (24))) = (unsigned int)(r28);
-    r3 = r5;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r24 = r4;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r4);
-    r30 = r5;
-    r25 = r7;
-    r26 = r8;
-    r3 = (unsigned int)fn_8251FBA8(r3);
-    r11 = (r3 >> 3);
-    r27 = r28;
-    if (((r11) == (0))) goto L_82618210;
-    r23 = r11;
-    r11 = (unsigned int)&lbl_82192730;
-    r29 = r30 + (4);
-    r11 = (unsigned int)&lbl_82192730;
-    r22 = (unsigned int)&lbl_83265A24;
-    f30 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_82618164:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    if (((r11) == (0))) goto L_82618204;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_825200F0(r3, r4);
-    r5 = -1;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_827D6968(r3, r4, r5);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82618204;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = r25;
-    r7 = 0;
-    f2 = f30;
-    r6 = 1;
-    f1 = f31;
-    r5 = r11 + (16);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r28);
-    r4 = r29;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r28);
-    r3 = r26;
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    r30 = r3;
-    if (((r30) == (0))) goto L_82618204;
-    r3 = 12;
-    if (((r27) != (0))) goto L_826181E8;
-    fn_82522D98(r3);
-    r27 = r3;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r3);
-    goto L_826181F4;
-L_826181E8:
-    fn_82522D98(r3);
-    *(unsigned int *)(((char *)(r27) + (8))) = (unsigned int)(r3);
-    r27 = r3;
-L_826181F4:
-    *(unsigned int *)((r27)) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (432))));
-    *(unsigned int *)(((char *)(r27) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r27) + (8))) = (unsigned int)(r28);
-L_82618204:
-    r23 = r23 + (-1);
-    r29 = r29 + (8);
-    if (((r23) != (0))) goto L_82618164;
-L_82618210:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (400))));
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    f30 = (double)(*(const double *)((stack + (-104))));
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return;
+    self->baseScale = scale;
+    self->scale = scale;
+    self->effects = effects;
+    self->head = 0;
+    self->vtbl = lbl_821CACDC;
+    self->owner = owner;
+    count = fn_8251FBA8(entries) >> 3;
+    last = 0;
+    if (count != 0) {
+        unsigned int left = count;
+        float none = lbl_82192730[1];
+
+        entry = entries;
+        do {
+            if (entry->name != 0) {
+                fn_825200F0(&name, &entry->name);
+                if (fn_827D6968(lbl_83265A24, &name, -1)) {
+                    Effect_826180E8 *effect = fn_82575FA8(effects, &entry->name, self->owner->desc, 1, 0, scale,
+                                                          id, none, 0, 0);
+
+                    if (effect != 0) {
+                        if (last == 0) {
+                            last = fn_82522D98(0xc);
+                            self->head = last;
+                        } else {
+                            last->next = fn_82522D98(0xc);
+                            last = last->next;
+                        }
+                        last->effect = effect;
+                        last->handle = effect->handle;
+                        last->next = 0;
+                    }
+                }
+            }
+            left--;
+            entry++;
+        } while (left != 0);
+    }
+    self->group = owner->group;
+    return self;
 }

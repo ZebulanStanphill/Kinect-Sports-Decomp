@@ -1,227 +1,200 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ctrl_82409400 Ctrl_82409400;
+typedef struct Hud_82409400 Hud_82409400;
+typedef struct Player_82409400 Player_82409400;
+typedef struct Match_82409400 Match_82409400;
 
-extern void fn_82293FE8();
-extern void fn_82294070();
-extern void fn_82294138();
-extern void fn_82294200();
-extern void fn_82299AC8();
-extern void fn_8229A000();
-extern void fn_8229F5A8();
-extern void fn_8229F618();
-extern void fn_8229F758();
-extern void fn_8229FB68();
-extern void fn_8229FC30();
-extern void fn_8229FCE8();
-extern int fn_82528EE0();
+typedef struct Limits_82409400 {
+    char pad0[0x10];
+    float maximum;
+} Limits_82409400;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+struct Player_82409400 {
+    char pad0[0x2c];
+    int index;
+    char pad30[0x4e0 - 0x30];
+    float maximum;
+    char pad4E4[4];
+    float charge;
+    float progress;
+    char pad4F0[0x504 - 0x4f0];
+    Limits_82409400 *limits;
+    char pad508[0x5c0 - 0x508];
+    unsigned int health;
+    char pad5C4[0x78c - 0x5c4];
+    int score;
+    char pad790[0x10];
+    int hidden;
+    int warning;
+};
 
-void fn_82409400(int param_1)
+typedef struct MatchVtbl_82409400 {
+    void *slot0;
+    Player_82409400 *(*first)(Match_82409400 *self);
+    Player_82409400 *(*second)(Match_82409400 *self);
+    Player_82409400 *(*opponent)(Match_82409400 *self, Player_82409400 *player);
+} MatchVtbl_82409400;
 
-{
-  float fVar1;
-  int *piVar2;
-  uint uVar3;
-  undefined1 *puVar4;
-  bool bVar5;
-  bool bVar6;
-  int iVar8;
-  int iVar9;
-  undefined8 uVar7;
-  int iVar10;
-  undefined1 *puVar11;
-  int iVar12;
-  double dVar13;
-  undefined1 auStack_60 [48];
-  
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 4))(piVar2);
-  dVar13 = (double)(*(float *)(iVar8 + 0x4e8) / *(float *)(iVar8 + 0x4e0));
-  iVar9 = (**(code **)(*piVar2 + 4))(piVar2);
-  iVar8 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  iVar10 = *(int *)(iVar9 + 0x2c) * 0x1c + iVar8;
-  if ((double)*(float *)(iVar10 + 0x2c) != dVar13) {
-    fn_8229FB68(*(void **)(iVar8 + 0xc),*(int *)(iVar9 + 0x2c),dVar13);
-    *(float *)(iVar10 + 0x2c) = (float)dVar13;
-  }
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 4))(piVar2);
-  uVar3 = *(uint *)(iVar8 + 0x5c0);
-  iVar9 = (**(code **)(*piVar2 + 4))(piVar2);
-  iVar8 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  iVar10 = *(int *)(iVar9 + 0x2c) * 0x1c + iVar8;
-  if (*(uint *)(iVar10 + 0x34) != uVar3) {
-    fn_8229FC30(*(void **)(iVar8 + 0xc),*(int *)(iVar9 + 0x2c),uVar3);
-    *(uint *)(iVar10 + 0x34) = uVar3;
-  }
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 4))(piVar2);
-  iVar8 = *(int *)(iVar8 + 0x7a0);
-  iVar9 = (**(code **)(*piVar2 + 4))(piVar2);
-  fn_82294070(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar9 + 0x2c),iVar8
-             );
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 4))(piVar2);
-  iVar8 = *(int *)(iVar8 + 0x7a4);
-  iVar9 = (**(code **)(*piVar2 + 4))(piVar2);
-  fn_82294200(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar9 + 0x2c),iVar8
-             );
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-  if (*(int *)(iVar8 + 0x5c0) == 0) {
-    iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-    fn_82293FE8(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar8 + 0x2c));
-  }
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-  if (0.75 < *(float *)(iVar8 + 0x4ec) / *(float *)(*(int *)(iVar8 + 0x504) + 0x10)) {
-LAB_8240962c:
-    iVar9 = 1;
-  }
-  else {
-    iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-    iVar9 = 0;
-    if (*(int *)(iVar8 + 0x7a4) != 0) goto LAB_8240962c;
-  }
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-  fn_82294138(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar8 + 0x2c),iVar9
-             );
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = *piVar2;
-  uVar7 = (**(code **)(iVar8 + 4))(piVar2);
-  iVar8 = (**(code **)(iVar8 + 0xc))(piVar2,uVar7);
-  iVar8 = *(int *)(iVar8 + 0x78c);
-  iVar10 = (**(code **)(*piVar2 + 4))(piVar2);
-  iVar12 = (*(int *)(iVar10 + 0x2c) + 2) * 0x1c;
-  iVar9 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  if (*(int *)(iVar12 + iVar9) != iVar8) {
-    fn_8229FCE8(*(void **)(iVar9 + 0xc),*(int *)(iVar10 + 0x2c),iVar8);
-    *(int *)(iVar12 + iVar9) = iVar8;
-  }
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 8))(piVar2);
-  dVar13 = (double)(*(float *)(iVar8 + 0x4e8) / *(float *)(iVar8 + 0x4e0));
-  iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-  iVar8 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  iVar10 = *(int *)(iVar9 + 0x2c) * 0x1c + iVar8;
-  if ((double)*(float *)(iVar10 + 0x2c) != dVar13) {
-    fn_8229FB68(*(void **)(iVar8 + 0xc),*(int *)(iVar9 + 0x2c),dVar13);
-    *(float *)(iVar10 + 0x2c) = (float)dVar13;
-  }
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 8))(piVar2);
-  uVar3 = *(uint *)(iVar8 + 0x5c0);
-  iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-  iVar8 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  iVar10 = *(int *)(iVar9 + 0x2c) * 0x1c + iVar8;
-  if (*(uint *)(iVar10 + 0x34) != uVar3) {
-    fn_8229FC30(*(void **)(iVar8 + 0xc),*(int *)(iVar9 + 0x2c),uVar3);
-    *(uint *)(iVar10 + 0x34) = uVar3;
-  }
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 8))(piVar2);
-  iVar8 = *(int *)(iVar8 + 0x7a0);
-  iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-  fn_82294070(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar9 + 0x2c),iVar8
-             );
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = (**(code **)(*piVar2 + 8))(piVar2);
-  iVar8 = *(int *)(iVar8 + 0x7a4);
-  iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-  fn_82294200(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar9 + 0x2c),iVar8
-             );
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-  if (*(int *)(iVar8 + 0x5c0) == 0) {
-    iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-    fn_82293FE8(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar8 + 0x2c));
-  }
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-  if (0.75 < *(float *)(iVar8 + 0x4ec) / *(float *)(*(int *)(iVar8 + 0x504) + 0x10)) {
-LAB_824098e8:
-    iVar9 = 1;
-  }
-  else {
-    iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-    iVar9 = 0;
-    if (*(int *)(iVar8 + 0x7a4) != 0) goto LAB_824098e8;
-  }
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-  fn_82294138(*(void **)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4),*(int *)(iVar8 + 0x2c),iVar9
-             );
-  piVar2 = *(int **)(param_1 + 0x14);
-  iVar8 = *piVar2;
-  uVar7 = (**(code **)(iVar8 + 8))(piVar2);
-  iVar8 = (**(code **)(iVar8 + 0xc))(piVar2,uVar7);
-  iVar8 = *(int *)(iVar8 + 0x78c);
-  iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-  puVar11 = *(undefined1 **)(iVar9 + 0x2c);
-  puVar4 = puVar11 + 2;
-  iVar9 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  if (*(int *)((int)puVar4 * 0x1c + iVar9) != iVar8) {
-    fn_8229FCE8(*(void **)(iVar9 + 0xc),(int)puVar11,iVar8);
-    *(int *)((int)puVar4 * 0x1c + iVar9) = iVar8;
-  }
-  iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 4))();
-  if (*(int *)(iVar8 + 0x7a0) == 0) {
-    iVar8 = (**(code **)(**(int **)(param_1 + 0x14) + 8))();
-    bVar5 = false;
-    if (*(int *)(iVar8 + 0x7a0) != 0) goto LAB_824099d8;
-  }
-  else {
-LAB_824099d8:
-    bVar5 = true;
-  }
-  if ((*(int *)(*(int *)(param_1 + 0x14) + 0x14) != 0) ||
-     (bVar6 = false, *(int *)(*(int *)(param_1 + 0x14) + 0x2c) != 0)) {
-    bVar6 = true;
-  }
-  if ((bVar5) || (bVar6)) {
-    fn_8229F618(*(void **)(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4) + 0xc));
-  }
-  else {
-    fn_8229F5A8(*(void **)(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4) + 0xc));
-  }
-  iVar8 = *(int *)(param_1 + 0x14);
-  dVar13 = 0.49999999;
-  if (*(int *)(iVar8 + 0x14) == 0) {
-    if (*(int *)(iVar8 + 0x2c) == 0) {
-      iVar8 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-      fn_8229A000((void *)(iVar8 + 0x129c));
-      *(undefined4 *)(iVar8 + 0x24cc) = 0xffffffff;
-      goto LAB_82409b08;
+struct Match_82409400 {
+    MatchVtbl_82409400 *vt;
+    char pad4[0xc];
+    float firstTime;
+    int firstActive;
+    char pad18[0x10];
+    float secondTime;
+    int secondActive;
+};
+
+typedef struct Entry_82409400 {
+    char pad0[0x10];
+    float charge;
+    char pad14[4];
+    unsigned int health;
+} Entry_82409400;
+
+typedef struct Stats_82409400 {
+    char pad0[0xc];
+    Ctrl_82409400 *ctrl;
+    char pad10[0xc];
+    Entry_82409400 entries[2];
+    int scores[2];
+    char pad5C[0x129c - 0x5c];
+    char text[0x24cc - 0x129c];
+    int time;
+} Stats_82409400;
+
+struct Hud_82409400 {
+    char pad0[0xd4];
+    Stats_82409400 *stats;
+};
+
+typedef struct Owner_82409400 {
+    char pad0[4];
+    Hud_82409400 *hud;
+} Owner_82409400;
+
+typedef struct State_82409400 {
+    char pad0[0x10];
+    Owner_82409400 *owner;
+    Match_82409400 *match;
+    float elapsed;
+} State_82409400;
+
+extern void fn_8229F5A8(Ctrl_82409400 *ctrl);
+extern void fn_8229F618(Ctrl_82409400 *ctrl);
+extern void fn_8229FB68(Ctrl_82409400 *ctrl, int player, float charge);
+extern void fn_8229FC30(Ctrl_82409400 *ctrl, int player, unsigned int health);
+extern void fn_8229FCE8(Ctrl_82409400 *ctrl, int player, int score);
+extern void fn_82294070(Stats_82409400 *stats, int player, int hidden);
+extern void fn_82294200(Stats_82409400 *stats, int player, int warning);
+extern void fn_82293FE8(Stats_82409400 *stats, int player);
+extern void fn_82294138(Stats_82409400 *stats, int player, int warning);
+extern void fn_8229A000(void *text);
+extern void fn_82299AC8(void *text, const unsigned short *buffer);
+extern int fn_82528EE0(unsigned short *buffer, int length, const unsigned short *format, ...);
+extern void fn_8229F758(Ctrl_82409400 *ctrl, float start, float seconds, float fraction, int flags);
+double __fctid(double);
+double __fcfid(double);
+
+#define GET_PLAYER(owner, slot) ((owner)->vt->slot(owner))
+
+#define UPDATE_PLAYER(slot)                                                                                  \
+    {                                                                                                        \
+        Match_82409400 *match;                                                                               \
+        Player_82409400 *player;                                                                             \
+        Stats_82409400 *stats;                                                                               \
+        int index;                                                                                           \
+        float charge;                                                                                        \
+        unsigned int health;                                                                                 \
+        int hidden;                                                                                          \
+        int warning;                                                                                         \
+        int score;                                                                                           \
+        MatchVtbl_82409400 *vt;                                                                              \
+                                                                                                             \
+        match = self->match;                                                                                 \
+        player = GET_PLAYER(match, slot);                                                                    \
+        charge = player->charge / player->maximum;                                                           \
+        index = GET_PLAYER(match, slot)->index;                                                              \
+        stats = self->owner->hud->stats;                                                                     \
+        if (stats->entries[index].charge != charge) {                                                        \
+            fn_8229FB68(stats->ctrl, index, charge);                                                         \
+            stats->entries[index].charge = charge;                                                           \
+        }                                                                                                    \
+        match = self->match;                                                                                 \
+        health = GET_PLAYER(match, slot)->health;                                                            \
+        index = GET_PLAYER(match, slot)->index;                                                              \
+        stats = self->owner->hud->stats;                                                                     \
+        if (stats->entries[index].health != health) {                                                        \
+            fn_8229FC30(stats->ctrl, index, health);                                                         \
+            stats->entries[index].health = health;                                                           \
+        }                                                                                                    \
+        match = self->match;                                                                                 \
+        hidden = GET_PLAYER(match, slot)->hidden;                                                            \
+        index = GET_PLAYER(match, slot)->index;                                                              \
+        fn_82294070(self->owner->hud->stats, index, hidden);                                                 \
+        match = self->match;                                                                                 \
+        warning = GET_PLAYER(match, slot)->warning;                                                          \
+        index = GET_PLAYER(match, slot)->index;                                                              \
+        fn_82294200(self->owner->hud->stats, index, warning);                                                \
+        if (GET_PLAYER(self->match, slot)->health == 0) {                                                    \
+            index = GET_PLAYER(self->match, slot)->index;                                                    \
+            fn_82293FE8(self->owner->hud->stats, index);                                                     \
+        }                                                                                                    \
+        player = GET_PLAYER(self->match, slot);                                                              \
+        warning = player->progress / player->limits->maximum > 0.75f ||                                      \
+                  GET_PLAYER(self->match, slot)->warning != 0;                                               \
+        index = GET_PLAYER(self->match, slot)->index;                                                        \
+        fn_82294138(self->owner->hud->stats, index, warning);                                                \
+        match = self->match;                                                                                 \
+        vt = match->vt;                                                                                      \
+        score = vt->opponent(match, vt->slot(match))->score;                                                 \
+        index = GET_PLAYER(match, slot)->index;                                                              \
+        stats = self->owner->hud->stats;                                                                     \
+        if (stats->scores[index] != score) {                                                                 \
+            fn_8229FCE8(stats->ctrl, index, score);                                                          \
+            stats->scores[index] = score;                                                                    \
+        }                                                                                                    \
     }
-    fVar1 = *(float *)(iVar8 + 0x28);
-  }
-  else {
-    fVar1 = *(float *)(iVar8 + 0x10);
-  }
-  iVar8 = (int)(float)(longlong)(fVar1 - 0.5);
-  iVar9 = *(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4);
-  if (*(int *)(iVar9 + 0x24cc) != iVar8) {
-    fn_82528EE0(auStack_60,0x10,0xffffffff821aa638,iVar8);
-    puVar11 = auStack_60;
-    fn_82299AC8((void *)(iVar9 + 0x129c),puVar11);
-    *(int *)(iVar9 + 0x24cc) = iVar8;
-  }
-LAB_82409b08:
-  fn_8229F758(*(void **)(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 4) + 0xd4) + 0xc),0.0,
-              (float)(longlong)((double)*(float *)(param_1 + 0x18) + dVar13),0.0,(int)puVar11);
-  return;
+
+void fn_82409400(State_82409400 *self)
+{
+    int hidden;
+    int active;
+    Match_82409400 *match;
+    Stats_82409400 *stats;
+    unsigned short buffer[0x10];
+    int time;
+    const double roundingBias = 0.49999999;
+
+    UPDATE_PLAYER(first);
+    UPDATE_PLAYER(second);
+    hidden = GET_PLAYER(self->match, first)->hidden != 0 || GET_PLAYER(self->match, second)->hidden != 0;
+    match = self->match;
+    active = match->firstActive != 0 || match->secondActive != 0;
+    if (hidden || active) {
+        fn_8229F618(self->owner->hud->stats->ctrl);
+    } else {
+        fn_8229F5A8(self->owner->hud->stats->ctrl);
+    }
+
+    match = self->match;
+    if (match->firstActive != 0) {
+        time = (int)(float)__fcfid(__fctid(match->firstTime - roundingBias));
+    } else if (match->secondActive != 0) {
+        time = (int)(float)__fcfid(__fctid(match->secondTime - roundingBias));
+    } else {
+        stats = self->owner->hud->stats;
+        fn_8229A000(stats->text);
+        stats->time = -1;
+        goto timer;
+    }
+    stats = self->owner->hud->stats;
+    if (stats->time != time) {
+        fn_82528EE0(buffer, 0x10, L"%d", time);
+        fn_82299AC8(stats->text, buffer);
+        stats->time = time;
+    }
+
+timer:
+    fn_8229F758(self->owner->hud->stats->ctrl, 0.0f, (float)__fcfid(__fctid(self->elapsed + roundingBias)),
+                0.0f, 0);
 }

@@ -1,55 +1,32 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct { int root; void *name; int attrs; } ObjAttr_82A20F98;
+typedef struct { void *handle; char ansi[8]; } Pre_82A20F98;
+typedef struct { long long total; long long avail; unsigned spau; unsigned bps; } VolInfo_82A20F98;
+typedef struct { int pad; int (*close)(void *); } Table_82A20F98;
 
-extern int NtOpenFile();
-extern int NtQueryVolumeInformationFile();
-extern int RtlInitAnsiString();
-extern unsigned int lbl_83219B8C;
+extern void RtlInitAnsiString(void *, const char *);
+extern int NtOpenFile(void **, unsigned, ObjAttr_82A20F98 *, void *, unsigned, unsigned);
+extern int NtQueryVolumeInformationFile(void *, void *, void *, unsigned, unsigned);
+extern Table_82A20F98 *lbl_83219B8C;
 
-int fn_82A20F98(longlong *param_1)
-
+int fn_82A20F98(long long *out)
 {
-  int lVar1;
-  undefined4 auStack_60 [2];
-  undefined1 auStack_58 [8];
-  undefined1 auStack_50 [8];
-  undefined4 uStack_48;
-  undefined1 *puStack_44;
-  undefined4 uStack_40;
-  undefined1 auStack_30 [8];
-  int lStack_28;
-  int iStack_20;
-  int iStack_1c;
-  
-  RtlInitAnsiString(auStack_58,0xffffffff821a6764);
-  puStack_44 = auStack_58;
-  uStack_48 = 0xfffffffd;
-  uStack_40 = 0x40;
-  lVar1 = NtOpenFile(auStack_60,0x100001,&uStack_48,auStack_50,3,0x800021);
-  if (lVar1 >= 0) {
-    lVar1 = NtQueryVolumeInformationFile(auStack_60[0],auStack_50,auStack_30,0x18,3);
-    (**(code **)(lbl_83219B8C + 4))(auStack_60[0]);
+  void *h;
+  char ansi[8];
+  char iosb[8];
+  ObjAttr_82A20F98 oa;
+  VolInfo_82A20F98 vi;
+  int st;
+
+  RtlInitAnsiString(ansi, "cache:\\");
+  oa.root = -3;
+  oa.attrs = 0x40;
+  oa.name = ansi;
+  st = NtOpenFile(&h, 0x100001, &oa, iosb, 3, 0x800021);
+  if (st >= 0) {
+    st = NtQueryVolumeInformationFile(h, iosb, &vi, 0x18, 3);
+    lbl_83219B8C->close(h);
   }
-  if ((int)lVar1 >= 0) {
-    *param_1 = ((longlong)iStack_20 * (longlong)iStack_1c & 0xffffffffU) * lStack_28;
-  }
-  return lVar1;
+  if (st >= 0)
+    *out = (unsigned)(vi.bps * vi.spau) * vi.avail;
+  return st;
 }

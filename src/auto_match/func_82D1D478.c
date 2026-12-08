@@ -1,114 +1,74 @@
-#include "xdk/vectorintrinsics.h"
+/* Havok: supporting vertex of an array of FourTransposedPoints (hkpConvexVerticesShape style):
+   best dot product per lane, then the best lane, returned with its vertex id in w. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82134800[];
-extern unsigned int lbl_821384E0[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vcmpgtfp(__vector4 a, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-void fn_82D1D478(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct FourTransposedPoints_82D1D478 {
+    __vector4 x;
+    __vector4 y;
+    __vector4 z;
+} FourTransposedPoints_82D1D478;
+
+typedef struct VertexArray_82D1D478 {
+    const FourTransposedPoints_82D1D478 *data;
+    int size;
+} VertexArray_82D1D478;
+
+extern const __vector4 lbl_82134800;    /* -HK_REAL_MAX x4 */
+extern const __vector4 lbl_821384E0;    /* 4, 4, 4, 4 */
+
+void fn_82D1D478(const VertexArray_82D1D478 *verts, const __vector4 *direction, __vector4 *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11;
-    double f0, f9, f10, f11, f12, f13;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    const __vector4 startIndices = {{0.5f, 1.5f, 2.5f, 3.5f}};
+    const FourTransposedPoints_82D1D478 *fv;
+    __vector4 dirX, dirY, dirZ;
+    __vector4 bestIndices, bestDot, curIndices;
+    __vector4 v;
+    int i, a, b, best, vertexId;
+    int n;
 
-    r9 = ((unsigned int)stack) + (-16);
-    v0 = *(const __vector4 *)(r4);
-    r11 = (unsigned int)&lbl_82134800;
-    v7 = __vspltw(v0, 0x0);
-    v6 = __vspltw(v0, 0x1);
-    v5 = __vspltw(v0, 0x2);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r7 = (unsigned int)(*(const unsigned int *)((r3)));
-    r8 = (unsigned int)&lbl_82134800;
-    v0 = *(const __vector4 *)(r9);
-    r4 = ((unsigned int)stack) + (-16);
-    r3 = ((unsigned int)stack) + (-32);
-    v13 = __vxor(v0, v0);
-    r10 = (r10 << 2);
-    v12 = *(const __vector4 *)(r8);
-    r11 = r7;
-    *(__vector4 *)(r4) = v13;
-    *(__vector4 *)(r3) = v12;
-    v10 = *(const __vector4 *)(r9);
-    if (((int)(r10) <= (int)(0))) goto L_82D1D53C;
-    r9 = r10 + (-1);
-    r10 = 32;
-    r8 = (r9 >> 2);
-    r9 = 16;
-    r8 = r8 + (1);
-    ctr = r8;
-    r8 = (unsigned int)&lbl_821384E0;
-    r6 = (unsigned int)&lbl_821384E0;
-    v4 = *(const __vector4 *)(r6);
-L_82D1D4F8:
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    v11 = __vmulfp(v6, v0);
-    v9 = *(const __vector4 *)(r11);
-    v8 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    v0 = v10;
-    v10 = __vaddfp(v10, v4);
-    r11 = r11 + (48);
-    v11 = __vmaddfp(v7, v9, v11);
-    v11 = __vmaddfp(v5, v8, v11);
-    v9 = __vcmpgtfp(v11, v12);
-    v12 = __vsel(v12, v11, v9);
-    v13 = __vsel(v13, v0, v9);
-    if (--ctr != 0) goto L_82D1D4F8;
-    r11 = ((unsigned int)stack) + (-16);
-    r10 = ((unsigned int)stack) + (-32);
-    *(__vector4 *)(r11) = v13;
-    *(__vector4 *)(r10) = v12;
-L_82D1D53C:
-    f0 = (double)(*(const float *)((stack + (-28))));
-    r10 = 0;
-    f13 = (double)(*(const float *)((stack + (-32))));
-    if (((f13) > (f0))) goto L_82D1D554;
-    r10 = 1;
-L_82D1D554:
-    f0 = (double)(*(const float *)((stack + (-20))));
-    r11 = 2;
-    f13 = (double)(*(const float *)((stack + (-24))));
-    if (((f13) > (f0))) goto L_82D1D56C;
-    r11 = 3;
-L_82D1D56C:
-    r9 = (r10 << 2);
-    r8 = ((unsigned int)stack) + (-32);
-    r6 = (r11 << 2);
-    r4 = ((unsigned int)stack) + (-32);
-    f0 = (double)(*(const float *)(((const char *)(r9) + (int)(r8))));
-    f13 = (double)(*(const float *)(((const char *)(r6) + (int)(r4))));
-    if (((f0) <= (f13))) goto L_82D1D590;
-    r11 = r10;
-L_82D1D590:
-    r11 = (r11 << 2);
-    r9 = ((unsigned int)stack) + (-16);
-    r8 = ((unsigned int)stack) + (-16);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));
-    f12 = (double)(int)(f13);
-    *(float *)((stack + (-4))) = (float)(f0);
-    *(double *)((stack + (-32))) = (double)(f12);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (-28))));
-    r10 = ((((r6 << 31) | (r6 >> 1))) & 0x7FFFFFFEu);
-    r9 = (r6 >> 2);
-    r11 = (r6 & 0x3u);
-    r4 = r9 + r10;
-    r9 = r11 + (8);
-    r10 = (r4 << 4);
-    r3 = r11 + (4);
-    r11 = r10 + r7;
-    r10 = (r9 << 2);
-    r4 = ((r6 << 2) & 0x0000000Cu);
-    r3 = (r3 << 2);
-    r9 = r6 | 0x3F000000u;
-    f9 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
-    f11 = (double)(*(const float *)(((const char *)(r4) + (int)(r11))));
-    f10 = (double)(*(const float *)(((const char *)(r3) + (int)(r11))));
-    *(float *)((stack + (-16))) = (float)(f11);
-    *(float *)((stack + (-12))) = (float)(f10);
-    *(float *)((stack + (-8))) = (float)(f9);
-    v0 = *(const __vector4 *)(r8);
-    *(__vector4 *)(r5) = v0;
-    *(unsigned int *)(((char *)(r5) + (12))) = (unsigned int)(r9);
-    return;
+    dirX = __vspltw(*direction, 0);
+    dirY = __vspltw(*direction, 1);
+    dirZ = __vspltw(*direction, 2);
+    fv = verts->data;
+    bestIndices = __vxor(bestIndices, bestIndices);
+    bestDot = lbl_82134800;
+    curIndices = startIndices;
+    n = verts->size * 4;
+    for (i = 0; i < n; i += 4) {
+        __vector4 dot, comp;
+
+        dot = __vmulfp(dirY, fv->y);
+        dot = __vmaddfp(dirX, fv->x, dot);
+        dot = __vmaddfp(dirZ, fv->z, dot);
+        comp = __vcmpgtfp(dot, bestDot);
+        bestDot = __vsel(bestDot, dot, comp);
+        bestIndices = __vsel(bestIndices, curIndices, comp);
+        curIndices = __vaddfp(curIndices, lbl_821384E0);
+        fv++;
+    }
+    a = bestDot.vector4_f32[0] > bestDot.vector4_f32[1] ? 0 : 1;
+    b = bestDot.vector4_f32[2] > bestDot.vector4_f32[3] ? 2 : 3;
+    best = bestDot.vector4_f32[a] > bestDot.vector4_f32[b] ? a : b;
+    vertexId = (int)bestIndices.vector4_f32[best];
+    {
+        const float *p = (const float *)&verts->data[(unsigned int)vertexId >> 2];
+        int k = vertexId & 3;
+
+        v.vector4_f32[0] = p[k];
+        v.vector4_f32[1] = p[k + 4];
+        v.vector4_f32[2] = p[k + 8];
+        v.vector4_f32[3] = 0.0f;
+        *out = v;
+        ((int *)out)[3] = vertexId | 0x3f000000;
+    }
 }

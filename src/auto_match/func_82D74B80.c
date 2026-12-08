@@ -1,48 +1,58 @@
-#include "xdk/vectorintrinsics.h"
+// Havok GSK convex-convex: separating plane of two bodies. Builds the transform of B in A's
+// space (fn_82CE6820), runs the GSK query (fn_82DD5FF0), rotates the separating normal into
+// world space and subtracts both shape radii from the distance kept in w.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82DD5FF0();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_82D74B80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Rotation_82D74B80 {
+    __vector4 col[3];
+} Rotation_82D74B80;
+
+typedef struct Transform_82D74B80 {
+    Rotation_82D74B80 rotation;
+    __vector4 translation;
+} Transform_82D74B80;
+
+typedef struct Shape_82D74B80 {
+    char pad0[0x10];
+    float radius;                       // 0x10
+} Shape_82D74B80;
+
+typedef struct Body_82D74B80 {
+    const Shape_82D74B80 *shape;        // 0x00
+    int shapeKey;                       // 0x04
+    const Transform_82D74B80 *motion;   // 0x08
+} Body_82D74B80;
+
+void fn_82CE6820(Transform_82D74B80 *self, const Transform_82D74B80 *a, const Transform_82D74B80 *b);
+void fn_82DD5FF0(void *cache, const Shape_82D74B80 *shapeA, const Shape_82D74B80 *shapeB,
+                 const Transform_82D74B80 *aTb, __vector4 *separatingNormal);
+
+static __forceinline void RotatedDir(__vector4 *self, const Rotation_82D74B80 *r, const __vector4 *b)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f10, f11, f12, f13;
-    __vector4 v0, v10, v11, v12, v13;
+    __vector4 b0 = __vspltw(*b, 0);
+    __vector4 r0 = __vmulfp(r->col[0], b0);
+    __vector4 b1 = __vspltw(*b, 1);
+    __vector4 b2 = __vspltw(*b, 2);
+    __vector4 r1 = __vmaddfp(r->col[1], b1, r0);
+    *self = __vmaddfp(r->col[2], b2, r1);
+}
 
-    r31 = r3;
-    r27 = (unsigned int)(*(const unsigned int *)((r4)));
-    r3 = ((unsigned int)stack) + (96);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r30 = r6;
-    r29 = r7;
-    r28 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = ((unsigned int)stack) + (80);
-    r6 = ((unsigned int)stack) + (96);
-    r5 = r27;
-    r4 = r28;
-    r3 = r30;
-    r3 = (unsigned int)fn_82DD5FF0(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = 16;
-    r9 = 32;
-    f0 = (double)(*(const float *)((stack + (92))));
-    v0 = *(const __vector4 *)(r11);
-    v13 = __vspltw(v0, 0x0);
-    v11 = *(const __vector4 *)(r8);
-    v12 = __vspltw(v0, 0x1);
-    v10 = __vspltw(v0, 0x2);
-    v13 = __vmulfp(v11, v13);
-    v0 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v11 = *(const __vector4 *)(((const char *)(r8) + (32)));
-    v0 = __vmaddfp(v0, v12, v13);
-    v0 = __vmaddfp(v11, v10, v0);
-    *(__vector4 *)(r29) = v0;
-    f13 = (double)(*(const float *)(((char *)(r27) + (16))));
-    f12 = (double)(*(const float *)(((char *)(r28) + (16))));
-    f11 = (double)(float)(f0 - f12);
-    f10 = (double)(float)(f11 - f13);
-    *(float *)(((char *)(r29) + (12))) = (float)(f10);
-    return;
+void fn_82D74B80(const Body_82D74B80 *bodyA, const Body_82D74B80 *bodyB, void *input, void *cache,
+                 __vector4 *separatingNormalOut)
+{
+    const Shape_82D74B80 *shapeA = bodyA->shape;
+    const Shape_82D74B80 *shapeB = bodyB->shape;
+    Transform_82D74B80 aTb;
+    __vector4 sepNormal;
+
+    fn_82CE6820(&aTb, bodyA->motion, bodyB->motion);
+    fn_82DD5FF0(cache, shapeA, shapeB, &aTb, &sepNormal);
+    RotatedDir(separatingNormalOut, &bodyA->motion->rotation, &sepNormal);
+    separatingNormalOut->vector4_f32[3] = sepNormal.vector4_f32[3] - shapeA->radius - shapeB->radius;
 }

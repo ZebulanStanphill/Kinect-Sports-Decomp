@@ -1,29 +1,45 @@
-extern unsigned int *auStack_30;
-extern int fn_823000E0();
-extern unsigned int lbl_821CA460;
-extern unsigned int uStack_20;
-
-
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+//BODY
+extern int fn_823000E0(void *, void *);
+extern float lbl_821CA45C[];
 void fn_82312250(int param_1)
-
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned char auStack_30 [16];
-  unsigned int uStack_20;
-  
-  uVar4 = lbl_821CA460;
-  iVar1 = *(int *)(param_1 + 0xc);
-  uStack_20 = 0;
+  int iVar1; int iVar2; int iVar3; float f;
+  struct { int a[4]; int z; } loc;
   iVar2 = *(int *)(*(int *)(param_1 + 0x10) + 0xe10);
+  iVar1 = *(int *)(param_1 + 0xc);
   iVar3 = *(int *)(iVar1 + 0x1e8);
-  *(unsigned int *)(iVar1 + 500) = lbl_821CA460;
-  *(unsigned int *)(iVar2 + 0xc20) = uVar4;
-  *(unsigned int *)(iVar3 + 0x578) = 0;
-  fn_823000E0(*(unsigned int *)(iVar1 + 0x1e8),auStack_30);
-  *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x240) = 0;
-  return;
+  loc.z = 0;
+  f = lbl_821CA45C[1];
+  *(float *)(iVar1 + 500) = f;
+  *(float *)(iVar2 + 0xc20) = f;
+  *(int *)(iVar3 + 0x578) = 0;
+  fn_823000E0(*(void **)(iVar1 + 0x1e8), &loc);
+  *(int *)(*(int *)(param_1 + 0xc) + 0x240) = 0;
 }
-

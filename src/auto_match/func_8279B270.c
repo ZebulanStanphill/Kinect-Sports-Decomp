@@ -1,25 +1,15 @@
-extern int fn_8267BE38();
-extern int fn_826C6368();
-
-
-void fn_8279B270(int param_1)
-
-{
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  
-  *(unsigned int *)(param_1 + 8) = 0;
-  *(unsigned int *)(param_1 + 4) = 0;
-  puVar1 = *(unsigned int **)(param_1 + 0xc);
-  if (puVar1 != (unsigned int *)0x0) {
-    uVar2 = *puVar1;
-    *puVar1 = (unsigned int)((unsigned __int64)uVar2 - 1);
-    if ((unsigned __int64)uVar2 - 1 == 0) {
-      fn_826C6368(puVar1);
-      fn_8267BE38(puVar1);
-    }
-  }
-  *(unsigned int *)(param_1 + 0xc) = 0;
-  return;
+typedef struct Pair_8279B270 { int value; unsigned *ref; } Pair_8279B270;
+typedef struct Obj_8279B270 { int a,b; Pair_8279B270 pair; } Obj_8279B270;
+extern void fn_826C6368(unsigned *);
+extern void fn_8267BE38(unsigned *);
+static __forceinline void Reset_8279B270(Pair_8279B270 *pair,unsigned *newref) {
+ unsigned *old;
+ if (newref) ++*newref;
+ old=pair->ref;
+ if (old && --*old==0) { fn_826C6368(old); fn_8267BE38(old); }
+ pair->ref=newref;
 }
-
+void fn_8279B270(Obj_8279B270 *self) {
+ self->pair.value=0; self->b=0;
+ Reset_8279B270(&self->pair,0);
+}

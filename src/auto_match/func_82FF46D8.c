@@ -1,34 +1,32 @@
-extern int fn_82A1E6A0();
-extern int SetEvent();
+typedef struct Waiter_82FF46D8 {
+    int pad0;
+    unsigned int state;  /* 0x04 */
+    int slots[31];       /* 0x08 */
+    int count;           /* 0x84 */
+    char pad88[0xa4 - 0x88];
+    void *event;         /* 0xa4 */
+} Waiter_82FF46D8;
+
+extern void *fn_82A1E6A0(void *attributes, int manualReset, int initialState, const char *name);
+extern int SetEvent(void *event);
 extern unsigned int lbl_831BC768;
 
-
-char fn_82FF46D8(int param_1)
-
+int fn_82FF46D8(Waiter_82FF46D8 *self)
 {
-  unsigned int uVar1;
-  int iVar2;
-  char cVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  
-  iVar2 = fn_82A1E6A0(0,1,0,0);
-  *(int *)(param_1 + 0xa4) = iVar2;
-  cVar3 = (iVar2 == 0) + '\x01';
-  if (cVar3 == '\x01') {
-    SetEvent(*(unsigned int *)(param_1 + 0xa4));
-    uVar1 = lbl_831BC768;
-    lVar5 = 0x1f;
-    puVar4 = (unsigned int *)(param_1 + 4);
-    *(unsigned int *)(param_1 + 0x84) = 0;
-    *(unsigned int *)(param_1 + 4) = uVar1;
-    do {
-      puVar4 = puVar4 + 1;
-      *puVar4 = 0;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-    cVar3 = '\x01';
-  }
-  return cVar3;
-}
+    int result;
+    int i;
+    unsigned int *p;
 
+    self->event = fn_82A1E6A0(0, 1, 0, 0);
+    result = self->event == 0 ? 2 : 1;
+    if (result != 1) {
+        return result;
+    }
+    SetEvent(self->event);
+    self->count = 0;
+    self->state = lbl_831BC768;
+        for (i = 0; i < 31; i++) {
+        self->slots[i] = 0;
+    }
+    return 1;
+}

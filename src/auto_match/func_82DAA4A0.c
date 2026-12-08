@@ -1,128 +1,163 @@
-extern int fn_82F68B70();
+/* One of 17 per-type "next" functions of a 0x80-byte cursor (the table that fn_82D80A78 fills; the
+ * first two arguments are unused). The cursor is copied to `out`, then advanced by its type; returns 1
+ * when the cursor moved, 0 at its end. Type 12 is advanced by fn_82DC7240. */
+typedef struct Owner_82DAA4A0 {
+    char unknown0[0x28];
+    void **children; /* 0x28: an hkArray's data */
+} Owner_82DAA4A0;
 
+typedef struct Node_82DAA4A0 {
+    struct Node_82DAA4A0 *next; /* 0x0 */
+    char unknown4[0x18];
+    unsigned char last; /* 0x1C */
+} Node_82DAA4A0;
 
-unsigned __int64 fn_82DAA4A0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned char *param_3,int param_4)
+typedef __declspec(align(16)) struct Cursor_82DAA4A0 {
+    unsigned char type;      /* 0x0 */
+    char unknown1[0xF];
+    unsigned short index;    /* 0x10 */
+    unsigned short unknown12;
+    void *child;             /* 0x14 */
+    int unknown18;
+    Owner_82DAA4A0 **owner;  /* 0x1C */
+    union {
+        int count;           /* 0x20 */
+        Node_82DAA4A0 *node;
+        unsigned int offset;
+        char *bytes;
+    } u20;
+    union {
+        struct {
+            unsigned short start; /* 0x24 */
+            unsigned short left;  /* 0x26 */
+        } s;
+        unsigned int end;         /* 0x24 */
+        char *bytesEnd;
+    } u24;
+    unsigned short left28;   /* 0x28 */
+    unsigned short step;     /* 0x2A */
+    Node_82DAA4A0 *list;     /* 0x2C */
+    int unknown30;
+    unsigned short left34;   /* 0x34 */
+    unsigned short start36;  /* 0x36 */
+    char unknown38[8];
+    unsigned int base;       /* 0x40 */
+    unsigned short size;     /* 0x44 */
+    char unknown46[0x80 - 0x46];
+} Cursor_82DAA4A0;
 
+int fn_82DC7240(Cursor_82DAA4A0 *it, void *children, Cursor_82DAA4A0 *out);
+
+int fn_82DAA4A0(void *unused0, void *unused1, Cursor_82DAA4A0 *it, Cursor_82DAA4A0 *out)
 {
-  unsigned short uVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned __int64 *puVar7;
-  unsigned __int64 *puVar8;
-  __int64 lVar9;
-  
-  puVar3 = (unsigned int *)(param_3 + -4);
-  puVar4 = (unsigned int *)(param_4 + 8);
-  lVar9 = 8;
-  do {
-    puVar4[-2] = puVar3[1];
-    puVar4[-1] = puVar3[2];
-    *puVar4 = *(unsigned int *)(((int)param_3 - param_4) + (int)puVar4);
-    puVar3 = puVar3 + 4;
-    puVar4[1] = *puVar3;
-    puVar4 = puVar4 + 4;
-    lVar9 = lVar9 + -1;
-  } while (lVar9 != 0);
-  iVar6 = **(int **)(param_3 + 0x1c);
-  *(unsigned int *)(param_4 + 0x14) =
-       *(unsigned int *)((unsigned int)*(unsigned short *)(param_4 + 0x10) * 4 + *(int *)(iVar6 + 0x28));
-  switch(*param_3) {
-  case 0:
-    if (1 < *(int *)(param_3 + 0x20)) {
-      *(int *)(param_3 + 0x20) = *(int *)(param_3 + 0x20) + -1;
-      *(short *)(param_3 + 0x10) = *(short *)(param_3 + 0x10) + 1;
-      *(unsigned int *)(param_4 + 0x20) = 1;
-      return 1;
-    }
-    break;
-  case 1:
-    if (0x80 < *(unsigned short *)(param_3 + 0x26)) {
-      *(unsigned short *)(param_3 + 0x26) = *(unsigned short *)(param_3 + 0x26) - 0x80;
-      *(short *)(param_3 + 0x24) = *(short *)(param_3 + 0x24) + 0x80;
-      *(unsigned short *)(param_4 + 0x26) = 0x80;
-      return 1;
-    }
-    break;
-  case 3:
-  case 6:
-  case 0xe:
-    puVar8 = (unsigned __int64 *)(param_3 + -8);
-    puVar7 = (unsigned __int64 *)(param_4 + -8);
-    lVar9 = 0x10;
-    do {
-      puVar8 = puVar8 + 1;
-      puVar7 = puVar7 + 1;
-      *puVar7 = *puVar8;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-    break;
-  case 4:
-  case 10:
-    if (**(int **)(param_3 + 0x20) != 0) {
-      *(int *)(param_3 + 0x20) = **(int **)(param_3 + 0x20);
-      return 1;
-    }
-    break;
-  case 7:
-    uVar5 = *(int *)(param_3 + 0x20) + 0x4000;
-    if (uVar5 < *(unsigned int *)(param_3 + 0x24)) {
-      *(unsigned int *)(param_3 + 0x20) = uVar5;
-      *(unsigned int *)(param_4 + 0x24) = uVar5;
-      return 1;
-    }
-    break;
-  case 8:
-    if (*(char *)(*(unsigned int **)(param_3 + 0x2c) + 7) == '\0') {
-      *(unsigned int *)(param_3 + 0x2c) = **(unsigned int **)(param_3 + 0x2c);
-      return 1;
-    }
-    break;
-  case 9:
-    if (*(int *)(param_3 + 0x20) + 0x4000U < *(unsigned int *)(param_3 + 0x24)) {
-      iVar6 = *(int *)(param_3 + 0x20) + 0x4000;
-      *(int *)(param_3 + 0x20) = iVar6;
-      *(int *)(param_4 + 0x24) = iVar6;
-      return 1;
-    }
-    break;
-  case 0xb:
-    if (0x80 < *(unsigned short *)(param_3 + 0x34)) {
-      *(unsigned short *)(param_3 + 0x34) = *(unsigned short *)(param_3 + 0x34) - 0x80;
-      *(short *)(param_3 + 0x36) = *(short *)(param_3 + 0x36) + 0x80;
-      *(unsigned short *)(param_4 + 0x34) = 0x80;
-      return 1;
-    }
-    if (*(int *)(param_3 + 0x20) != 0) {
-      *param_3 = 10;
-      return 1;
-    }
-    break;
-  case 0xc:
-    uVar2 = fn_82F68B70(param_3,iVar6 + 0x28,param_4);
-    return uVar2;
-  case 0xd:
-    uVar1 = *(unsigned short *)(param_3 + 0x2a);
-    if (uVar1 < *(unsigned short *)(param_3 + 0x28)) {
-      *(unsigned short *)(param_3 + 0x28) = *(unsigned short *)(param_3 + 0x28) - uVar1;
-      *(unsigned int *)(param_3 + 0x40) = (unsigned int)uVar1 + *(int *)(param_3 + 0x40);
-      *(short *)(param_3 + 0x24) = *(short *)(param_3 + 0x24) + 1;
-      *(unsigned short *)(param_4 + 0x28) = uVar1;
-      *(unsigned short *)(param_4 + 0x44) = 0x200;
-      return 1;
-    }
-    break;
-  case 0xf:
-    uVar1 = *(unsigned short *)(param_3 + 0x2a);
-    if (uVar1 < *(unsigned short *)(param_3 + 0x28)) {
-      *(unsigned short *)(param_3 + 0x28) = *(unsigned short *)(param_3 + 0x28) - uVar1;
-      *(short *)(param_3 + 0x24) = *(short *)(param_3 + 0x24) + 1;
-      *(unsigned short *)(param_4 + 0x28) = uVar1;
-      return 1;
-    }
-  }
-  return 0;
-}
+    int i;
+    Owner_82DAA4A0 *owner;
 
+    {
+        /* hkString::memCpy16 */
+        const unsigned int *src = (const unsigned int *)it;
+        unsigned int *dst = (unsigned int *)out;
+        i = (int)sizeof(Cursor_82DAA4A0) / 16;
+        do {
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst[2] = src[2];
+            dst[3] = src[3];
+            dst += 4;
+            src += 4;
+        } while (--i);
+    }
+    owner = *it->owner;
+    out->child = owner->children[out->index];
+    switch (it->type) {
+    case 0:
+        if (it->u20.count > 1) {
+            it->u20.count--;
+            it->index++;
+            out->u20.count = 1;
+            return 1;
+        }
+        break;
+    case 1:
+        if (it->u24.s.left > 0x80) {
+            it->u24.s.left -= 0x80;
+            it->u24.s.start += 0x80;
+            out->u24.s.left = 0x80;
+            return 1;
+        }
+        break;
+    case 4:
+    case 10:
+        if (it->u20.node->next != 0) {
+            { Node_82DAA4A0 **pNode = &it->u20.node; *pNode = it->u20.node->next; }
+            return 1;
+        }
+        break;
+    case 12:
+        return fn_82DC7240(it, &owner->children, out);
+    case 11:
+        if (it->left34 > 0x80) {
+            it->left34 -= 0x80;
+            it->start36 += 0x80;
+            out->left34 = 0x80;
+            return 1;
+        }
+        if (it->u20.node != 0) {
+            it->type = 10;
+            return 1;
+        }
+        break;
+    case 7: {
+        unsigned int offset = it->u20.offset + 0x4000;
+        if (offset < it->u24.end) {
+            it->u20.offset = offset;
+            out->u24.end = offset;
+            return 1;
+        }
+        break;
+    }
+    case 8:
+        if (it->list->last == 0) {
+            it->list = it->list->next;
+            return 1;
+        }
+        break;
+    case 9: {
+        char **position = &it->u20.bytes;
+        if (*position + 0x4000 < it->u24.bytesEnd) {
+            *position += 0x4000;
+            out->u24.bytesEnd = *position;
+            return 1;
+        }
+        break;
+    }
+    case 3:
+    case 6:
+    case 14:
+        *out = *it;
+        break;
+    case 13: {
+        unsigned short step = it->step;
+        if (it->left28 > step) {
+            it->left28 -= step;
+            it->base += step;
+            it->u24.s.start++;
+            out->left28 = step;
+            out->size = 0x200;
+            return 1;
+        }
+        break;
+    }
+    case 15: {
+        unsigned short step = it->step;
+        if (it->left28 > step) {
+            it->left28 -= step;
+            it->u24.s.start++;
+            out->left28 = step;
+            return 1;
+        }
+        break;
+    }
+    }
+    return 0;
+}

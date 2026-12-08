@@ -1,69 +1,65 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern void fn_822CD140();
-extern void fn_8236D0D0();
-extern int fn_82534820();
-extern float fn_82539560();
-extern int fn_82552BE8();
+typedef struct BallObject_82379498 {
+    char reserved[0x4c];
+    void *effects;
+} BallObject_82379498;
+
+typedef struct Ball_82379498 {
+    BallObject_82379498 *object;
+    char reserved004[0x1c];
+    __vector4 position;
+    __vector4 velocity;
+} Ball_82379498;
+
+typedef struct Effect_82379498 {
+    unsigned int id;
+} Effect_82379498;
+
+typedef struct Attributes_82379498 {
+    void *begin;
+    void *end;
+    void *capacity;
+} Attributes_82379498;
+
+typedef struct Attribute_82379498 {
+    unsigned int name[7];
+    float value;
+} Attribute_82379498;
+
+extern unsigned char fn_82534820(unsigned int id);
+extern float fn_82539560(float x, float x0, float x1, float y0, float y1);
+extern void fn_82230110(void *name, const char *text);
+extern void fn_8236D0D0(Attributes_82379498 *attributes, const Attribute_82379498 *attribute);
+extern void fn_82230300(void *name, int release, unsigned int size);
+extern void fn_82552BE8(void *effects, Effect_82379498 *effect, const __vector4 *position,
+                       Attributes_82379498 *attributes);
+extern void fn_822CD140(Attributes_82379498 *attributes);
+extern float lbl_831D1BD0[];
 extern float ltcg_pool_0_0f;
 
-double fn_82379498(unsigned int r3, unsigned int r4)
+void fn_82379498(Ball_82379498 *self, Effect_82379498 *effect)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    unsigned int id;
+    if (effect == 0)
+        return;
+    id = effect->id;
+    if (id != 0 && fn_82534820(id)) {
+        __vector4 velocity = self->velocity;
+        float strength = fn_82539560(velocity.y, lbl_831D1BD0[0x68 / 4],
+                                   lbl_831D1BD0[0x6c / 4], ltcg_pool_0_0f, 100.0f);
+        if (strength > ltcg_pool_0_0f) {
+            Attributes_82379498 attributes;
+            Attribute_82379498 attribute;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r30 = r3;
-    r31 = r4;
-    if (((r4) == (0))) goto L_82379580;
-    r3 = (unsigned int)(*(const unsigned int *)((r4)));
-    r11 = r3 + (-1);
-    if (0) goto L_82379580;
-    r3 = (unsigned int)fn_82534820(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82379580;
-    r10 = 48;
-    r7 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    *(__vector4 *)(r7) = v0;
-    f3 = (double)(*(const float *)(((char *)(r11) + (108))));
-    f4 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f2 = (double)(*(const float *)(((char *)(r11) + (104))));
-    f1 = (double)(*(const float *)((stack + (84))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f31 = f1;
-    if (((f1) <= (f4))) goto L_82379580;
-    r11 = 0;
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82230110(r3);
-    *(float *)((stack + (124))) = (float)(f31);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (80);
-    fn_8236D0D0(r3, r4);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r6 = ((unsigned int)stack) + (80);
-    r5 = r30 + (32);
-    r4 = r31;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    r3 = (unsigned int)fn_82552BE8(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (80);
-    fn_822CD140(r3);
-L_82379580:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+            Attributes_82379498 initial = {0, 0, 0};
+            attributes = initial;
+            fn_82230110(attribute.name, "volleyball_ball_hit_strength");
+            attribute.value = strength;
+            fn_8236D0D0(&attributes, &attribute);
+            fn_82230300(attribute.name, 1, 0);
+            fn_82552BE8(self->object->effects, effect, &self->position, &attributes);
+            fn_822CD140(&attributes);
+        }
+    }
 }

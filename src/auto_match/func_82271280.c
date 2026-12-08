@@ -1,43 +1,69 @@
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_54;
-extern unsigned int *auStack_58;
-extern int fn_8262FBD8();
-extern int fn_8263B758();
-extern int fn_8263BDD8();
-extern int fn_82A1DBD8();
-extern int fn_82A93C18();
-extern int fn_82A93F70();
-extern unsigned int iStack_34;
-extern unsigned int iStack_5c;
-extern unsigned int uStack_38;
-extern unsigned int uStack_60;
+typedef struct SurfaceDesc_82271280 {
+    int format;
+    int type;
+    unsigned int usage;
+    int pool;
+    int multiSampleType;
+    unsigned int multiSampleQuality;
+    unsigned int width;
+    unsigned int height;
+} SurfaceDesc_82271280;
 
+typedef struct Texture_82271280 {
+    unsigned char pad0[0x20];
+    unsigned int baseFetch;
+    unsigned char pad24[0xc];
+    unsigned int mipFetch;
+} Texture_82271280;
 
-int * fn_82271280(int *param_1,int param_2)
+typedef struct Device_82271280 {
+    unsigned char pad0[0x19c];
+    Texture_82271280 *front;
+    Texture_82271280 *back;
+} Device_82271280;
 
+typedef struct Holder_82271280 {
+    Device_82271280 *device;
+    unsigned char pad4[0x10];
+    unsigned int memory;
+    Texture_82271280 texture;
+} Holder_82271280;
+
+extern void fn_8263B758(Texture_82271280 *texture, unsigned int level, SurfaceDesc_82271280 *desc);
+extern void fn_82A93C18(unsigned int width, unsigned int height, unsigned int levels, unsigned int usage,
+                        int format, int pool, unsigned int baseOffset, unsigned int mipOffset,
+                        unsigned int pitch, Texture_82271280 *texture, unsigned int *baseSize,
+                        unsigned int *mipSize);
+extern void fn_82A93F70(Texture_82271280 *texture, unsigned int memory);
+extern void fn_8263BDD8(Texture_82271280 *texture, void *a, void *b, void *c, unsigned int *baseData,
+                        unsigned int *rowPitch, unsigned int *mipData, unsigned int *mipPitch);
+extern void fn_82A1DBD8(unsigned int dst, unsigned int src, unsigned int size);
+extern void fn_8262FBD8(Texture_82271280 *texture, unsigned int base, unsigned int mip);
+
+Texture_82271280 *fn_82271280(Holder_82271280 *holder, Texture_82271280 *source)
 {
-  int *piVar1;
-  unsigned int uStack_60;
-  int iStack_5c;
-  unsigned char auStack_58 [4];
-  unsigned char auStack_54 [4];
-  unsigned int auStack_50 [6];
-  unsigned int uStack_38;
-  int iStack_34;
-  
-  if ((param_2 == *(int *)(*param_1 + 0x19c)) || (param_2 == *(int *)(*param_1 + 0x1a0))) {
-    fn_8263B758(param_2,0,auStack_50);
-    piVar1 = param_1 + 6;
-    fn_82A93C18(uStack_38,iStack_34,1,0,auStack_50[0],0,0,0xffffffffffffffff);
-    fn_82A93F70(piVar1,param_1[5]);
-    fn_8263BDD8(piVar1,0,0,0,&uStack_60,&iStack_5c,auStack_54,auStack_58);
-    fn_82A1DBD8(uStack_60,*(unsigned int *)(param_2 + 0x20) & 0xfffff000,
-                      (__int64)iStack_5c * (__int64)iStack_34);
-    fn_8262FBD8(piVar1,param_1[0xe] & 0xfffff000,param_1[0x12] & 0xfffff000);
-  }
-  else {
-    piVar1 = (int *)0x0;
-  }
-  return piVar1;
-}
+    SurfaceDesc_82271280 desc;
+    unsigned int baseData;
+    unsigned int mipPitch;
+    unsigned int mipData;
+    unsigned int height;
+    Texture_82271280 *texture;
+    unsigned int size;
 
+    if (source != holder->device->front && source != holder->device->back) {
+        return 0;
+    }
+    fn_8263B758(source, 0, &desc);
+    texture = &holder->texture;
+    height = desc.height;
+    fn_82A93C18(desc.width, height, 1, 0, desc.format, 0, 0, -1, 0, texture, 0, 0);
+    fn_82A93F70(texture, holder->memory);
+    {
+        unsigned int rowPitch;
+        fn_8263BDD8(texture, 0, 0, 0, &baseData, &rowPitch, &mipData, &mipPitch);
+        size = rowPitch * height;
+    }
+    fn_82A1DBD8(baseData, source->baseFetch & 0xfffff000, size);
+    fn_8262FBD8(texture, holder->texture.baseFetch & 0xfffff000, holder->texture.mipFetch & 0xfffff000);
+    return texture;
+}

@@ -1,43 +1,27 @@
-void fn_8280AE70(float *param_1,float *param_2,float *param_3)
-
+void fn_8280AE70(float *P, float *Q, float *out)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  
-  fVar1 = param_2[1];
-  fVar2 = param_1[6];
-  fVar3 = param_1[7];
-  fVar4 = param_2[2];
-  fVar5 = param_1[8];
-  fVar6 = *param_2;
-  fVar7 = param_1[2];
-  fVar8 = param_1[3];
-  fVar9 = param_1[4];
-  fVar10 = param_1[10];
-  fVar11 = param_1[0xb];
-  fVar12 = param_2[3];
-  fVar13 = param_1[0xc];
-  fVar14 = param_1[0xf];
-  fVar15 = param_1[0xe];
-  fVar16 = *param_1;
-  param_3[1] = param_1[0xd] * fVar12 + param_1[9] * fVar4 + param_1[1] * fVar6 + param_1[5] * fVar1;
-  param_3[2] = fVar15 * fVar12 + fVar10 * fVar4 + fVar7 * fVar6 + fVar2 * fVar1;
-  param_3[3] = fVar14 * fVar12 + fVar11 * fVar4 + fVar8 * fVar6 + fVar3 * fVar1;
-  *param_3 = fVar16 * fVar6 + fVar13 * fVar12 + fVar9 * fVar1 + fVar5 * fVar4;
-  return;
+  float v1 = Q[1];
+  float m5 = P[5];
+  float m6 = P[6];
+  float v3 = Q[3];
+  float m7 = P[7];
+  float v2 = Q[2];
+  float m13 = P[13];
+  float m14 = P[14];
+  float m8 = P[8];
+  float v0 = Q[0];
+  float m1 = P[1];
+  float m2 = P[2];
+  float m3 = P[3];
+  float m4 = P[4];
+  float m9 = P[9];
+  float m10 = P[10];
+  float m11 = P[11];
+  float m12 = P[12];
+  float m15 = P[15];
+  float m0 = P[0];
+  out[0] = m8 * v2 + m4 * v1 + m12 * v3 + m0 * v0;
+  out[1] = m5 * v1 + m1 * v0 + m9 * v2 + m13 * v3;
+  out[2] = m6 * v1 + m2 * v0 + m10 * v2 + m14 * v3;
+  out[3] = m7 * v1 + m3 * v0 + m11 * v2 + m15 * v3;
 }
-

@@ -1,203 +1,156 @@
-#include "xdk/vectorintrinsics.h"
+/* Converts every slice of every mip level of the texture in place (state 5 of the
+   loader): optional endian swap around the per-surface conversion in fn_82837DF0. */
+typedef struct Format_8284D120 {
+    unsigned int type;          /* 0x00 */
+    unsigned int blockWidth;    /* 0x04 */
+    unsigned int blockHeight;   /* 0x08 */
+    unsigned int bytesPerBlock; /* 0x0c */
+} Format_8284D120;
 
-extern int fn_8263C6F0();
-extern int fn_82837DF0();
-extern void fn_8284C428();
-extern unsigned int fn_8284C528();
-extern void fn_8284C5C8();
-extern int fn_8284C628();
-extern int fn_8284C6E0();
-extern int fn_82A94798();
-extern int fn_82A947A0();
-extern int fn_82A94AA8();
-extern unsigned int fn_82A94F60();
-extern void fn_82A98CB8();
-extern void fn_82A98F18();
+typedef struct SurfaceDesc_8284D120 {
+    unsigned int resourceType;   /* 0x00 */
+    unsigned int width;          /* 0x04 */
+    unsigned int height;         /* 0x08 */
+    unsigned int depth;          /* 0x0c */
+    unsigned int format;         /* 0x10 */
+    unsigned int rowPitch;       /* 0x14 */
+    unsigned int slicePitch;     /* 0x18 */
+    unsigned int bitsPerPixel;   /* 0x1c */
+    unsigned int widthInBlocks;  /* 0x20 */
+    unsigned int heightInBlocks; /* 0x24 */
+    unsigned int depthInBlocks;  /* 0x28 */
+    unsigned int bytesPerBlock;  /* 0x2c */
+    unsigned int pad30[4];       /* 0x30 */
+} SurfaceDesc_8284D120;
 
-void fn_8284D120(unsigned int r3, unsigned int r4)
+typedef struct Texture_8284D120 {
+    char pad00[0x20];
+    unsigned int baseAddress; /* 0x20 */
+    char pad24[0x8];
+    unsigned int levelInfo; /* 0x2c: bits 6-9 = last mip level */
+} Texture_8284D120;
+
+typedef struct Loader_8284D120 {
+    char pad00[0x18];
+    unsigned int format; /* 0x18: bit 8 = needs endian swap */
+    char pad1C[0x8];
+    unsigned short width;  /* 0x24 */
+    unsigned short height; /* 0x26 */
+    char pad28[0xc];
+    Texture_8284D120 *texture; /* 0x34 */
+    int slices;                /* 0x38 */
+} Loader_8284D120;
+
+extern void fn_8263C6F0(Texture_8284D120 *texture);
+extern int fn_82A94AA8(unsigned int width, unsigned int height, int border);
+extern void fn_82A94798(Texture_8284D120 *texture, int level, SurfaceDesc_8284D120 *desc);
+extern void fn_82A947A0(Texture_8284D120 *texture, SurfaceDesc_8284D120 *desc);
+extern void fn_8284C5C8(unsigned int format, Format_8284D120 *info);
+extern void fn_8284C428(unsigned int width, unsigned int height, int level, unsigned int *levelWidth,
+                        unsigned int *levelHeight);
+extern int fn_82A94F60(unsigned int width, unsigned int height, int depth, int level, unsigned int format,
+                       unsigned int packed, int flags);
+extern int fn_8284C6E0(unsigned int width, unsigned int height, Format_8284D120 *info, int level);
+extern unsigned int fn_8284C528(unsigned int width, Format_8284D120 *info, int level);
+extern int fn_8284C628(unsigned int width, unsigned int height, Format_8284D120 *info, int levels);
+extern void fn_82A98F18(unsigned int dst, unsigned int dstPitch, int point, unsigned int src,
+                        unsigned int width, unsigned int height, int flags, unsigned int bytesPerBlock);
+extern void fn_82A98CB8(unsigned int dst, unsigned int width, unsigned int height, int point,
+                        unsigned int src, unsigned int srcPitch, int flags, unsigned int bytesPerBlock);
+extern void fn_82837DF0(unsigned int dst, unsigned int format, unsigned int widthInBlocks,
+                        unsigned int heightInBlocks, unsigned int pitch, int phase);
+
+void fn_8284D120(Loader_8284D120 *self, int mode)
 {
-    __declspec(align(16)) unsigned char stack[400];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int levelWidth;
+    int offset = 0;
+    unsigned int levelHeight = 0;
+    int levels = 0;
+    int phase = 0;
+    unsigned int levelOffset = 0;
+    int tailLevel;
+    int level;
+    int slice;
+    unsigned int address;
+    unsigned int pitch;
+    unsigned int surfaceWidth;
+    unsigned int surfaceHeight;
+    unsigned int copyWidth;
+    unsigned int copyHeight;
+    unsigned int blockWidth;
+    unsigned int blocksWide;
+    unsigned int blocksHigh;
+    unsigned int blockHeight;
+    Format_8284D120 info;
+    SurfaceDesc_8284D120 desc;
+    SurfaceDesc_8284D120 tail;
 
-    r14 = 0;
-    r24 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
-    r31 = r4;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r14);
-    r16 = r14;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r14);
-    r18 = r14;
-    r17 = r14;
-    r15 = r14;
-    r3 = (unsigned int)fn_8263C6F0(r3);
-    if (((r31) != (1))) goto L_8284D168;
-    r18 = 1;
-    goto L_8284D180;
-L_8284D168:
-    if (((r31) != (2))) goto L_8284D180;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r11 = ((r11 >> 6) & 0x0000000Fu);
-    r18 = r11 + (1);
-L_8284D180:
-    r5 = 0;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (38))));
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (36))));
-    r3 = (unsigned int)fn_82A94AA8(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (112);
-    r4 = 0;
-    r19 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r3 = (unsigned int)fn_82A94798(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (176);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r3 = (unsigned int)fn_82A947A0(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (24))));
-    fn_8284C5C8(r3, r4);
-    if (((r31) != (1))) goto L_8284D1CC;
-    r18 = 1;
-    goto L_8284D1E4;
-L_8284D1CC:
-    if (((r31) != (2))) goto L_8284D1E4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r11 = ((r11 >> 6) & 0x0000000Fu);
-    r18 = r11 + (1);
-L_8284D1E4:
-    r23 = r14;
-    if (((int)(r18) <= (int)(0))) goto L_8284D3F4;
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-L_8284D1F8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (56))));
-    r22 = r14;
-    if (((int)(r11) <= (int)(0))) goto L_8284D3A8;
-    r11 = r25 + (-1);
-    r21 = (~(r11 | r11));
-L_8284D210:
-    r7 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r6 = ((unsigned int)stack) + (84);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r5 = r23;
-    fn_8284C428(r3, r4, r5, r6, r7);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r11 = ((r11) & 0x000003C0u);
-    if (((r11) == (0))) goto L_8284D260;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (24))));
-    r9 = 0;
-    r6 = r23;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (38))));
-    r8 = ((r11 >> 8) & 0x00000001u);
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (36))));
-    r7 = (r11 & 0x3Fu);
-    r5 = 1;
-    r3 = (unsigned int)fn_82A94F60(r3, r4, r5, r6, r7, r8, r9);
-    r16 = r3;
-L_8284D260:
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r5 = ((unsigned int)stack) + (96);
-    if (((int)(r23) < (int)(r19))) goto L_8284D2BC;
-    r6 = r19;
-    r3 = (unsigned int)fn_8284C6E0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r9 = r20 + (-1);
-    r11 = r20 + r11;
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (208))));
-    r10 = r25 + r10;
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (212))));
-    r11 = r11 + (-1);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (196))));
-    r10 = r10 + (-1);
-    r11 = (r11 & ~r9);
-    r10 = (r10 & r21);
-    r30 = (unsigned int)((int)r3 * (int)r22);
-    r29 = (r11 / r20);
-    r27 = (r10 / r25);
-    goto L_8284D308;
-L_8284D2BC:
-    r6 = r23;
-    r3 = (unsigned int)fn_8284C6E0(r3, r4, r5);
-    r5 = r23;
-    r4 = ((unsigned int)stack) + (96);
-    r30 = (unsigned int)((int)r3 * (int)r22);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r3 = (unsigned int)fn_8284C528(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r11 = r25 + r11;
-    r31 = r3;
-    r9 = r11 + (-1);
-    r11 = (r3 / r10);
-    r10 = (r9 & r21);
-    r29 = r11;
-    r10 = (r10 / r25);
-    r28 = r11;
-    r27 = r10;
-    r26 = r10;
-L_8284D308:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (52))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (24))));
-    r10 = ((r10) & 0x00000100u);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r11 = (r11 & 0xFFFFF000u);
-    r11 = r11 + r15;
-    r30 = r11 + r30;
-    if (((r10) == (0))) goto L_8284D34C;
-    r9 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r8 = r26;
-    r7 = r28;
-    r6 = r30;
-    r5 = 0;
-    r4 = r31;
-    r3 = r30;
-    fn_82A98F18();
-L_8284D34C:
-    r8 = r17;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (24))));
-    r7 = r31;
-    r6 = r27;
-    r5 = r29;
-    r3 = r30 + r16;
-    r3 = (unsigned int)fn_82837DF0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (24))));
-    r11 = ((r11) & 0x00000100u);
-    if (((r11) == (0))) goto L_8284D398;
-    r9 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r8 = r31;
-    r7 = r30;
-    r6 = 0;
-    r5 = r26;
-    r4 = r28;
-    r3 = r30;
-    fn_82A98CB8();
-L_8284D398:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (56))));
-    r22 = r22 + (1);
-    if (((int)(r22) < (int)(r11))) goto L_8284D210;
-L_8284D3A8:
-    if (((int)(r23) >= (int)(r19))) goto L_8284D3CC;
-    r6 = r23 + (1);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r5 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r3 = (unsigned int)fn_8284C628(r3, r4, r5, r6);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (56))));
-    r15 = (unsigned int)((int)r3 * (int)r11);
-L_8284D3CC:
-    r11 = r17 + (1);
-    r10 = 8;
-    r9 = r11 ^ 0x80000000u;
-    r10 = r10 - r11;
-    r23 = r23 + (1);
-    r17 = (r10 & r11);
-    if (((int)(r23) < (int)(r18))) goto L_8284D1F8;
-L_8284D3F4:
-    return;
+    levelWidth = 0;
+
+    fn_8263C6F0(self->texture);
+    if (mode == 1) {
+        levels = 1;
+    } else if (mode == 2) {
+        levels = ((self->texture->levelInfo >> 6) & 0xf) + 1;
+    }
+    tailLevel = fn_82A94AA8(self->width, self->height, 0);
+    fn_82A94798(self->texture, 0, &desc);
+    fn_82A947A0(self->texture, &tail);
+    fn_8284C5C8(self->format, &info);
+    if (mode == 1) {
+        levels = 1;
+    } else if (mode == 2) {
+        levels = ((self->texture->levelInfo >> 6) & 0xf) + 1;
+    }
+    level = 0;
+    if (level < levels) {
+        blockHeight = info.blockHeight;
+        blockWidth = info.blockWidth;
+        do {
+            for (slice = 0; slice < self->slices; slice++) {
+                fn_8284C428(desc.width, desc.height, level, &levelWidth, &levelHeight);
+                if (self->texture->levelInfo & 0x3c0) {
+                    unsigned int tiled;
+                    unsigned short sliceHeight;
+                    tiled = (self->format >> 8) & 1;
+                    sliceHeight = self->height;
+                    offset = fn_82A94F60(self->width, sliceHeight, 1, level, self->format & 0x3f, tiled, 0);
+                }
+                if (level >= tailLevel) {
+                    address = fn_8284C6E0(desc.width, desc.height, &info, tailLevel) * slice;
+                    surfaceWidth = tail.widthInBlocks;
+                    surfaceHeight = tail.heightInBlocks;
+                    pitch = tail.rowPitch;
+                    copyWidth = ((levelWidth + blockWidth - 1) & ~(blockWidth - 1)) / blockWidth;
+                    copyHeight = ((levelHeight + blockHeight - 1) & ~(blockHeight - 1)) / blockHeight;
+                } else {
+                    address = fn_8284C6E0(desc.width, desc.height, &info, level) * slice;
+                    pitch = fn_8284C528(desc.width, &info, level);
+                    blocksWide = pitch / desc.bytesPerBlock;
+                    blocksHigh = ((levelHeight + blockHeight - 1) & ~(blockHeight - 1)) / blockHeight;
+                    copyWidth = blocksWide;
+                    surfaceWidth = blocksWide;
+                    copyHeight = blocksHigh;
+                    surfaceHeight = blocksHigh;
+                }
+                address = (self->texture->baseAddress & ~0xfff) + levelOffset + address;
+                if (self->format & 0x100) {
+                    fn_82A98F18(address, pitch, 0, address, surfaceWidth, surfaceHeight, 0,
+                                desc.bytesPerBlock);
+                }
+                fn_82837DF0(address + offset, self->format, copyWidth, copyHeight, pitch, phase);
+                if (self->format & 0x100) {
+                    fn_82A98CB8(address, surfaceWidth, surfaceHeight, 0, address, pitch, 0,
+                                desc.bytesPerBlock);
+                }
+            }
+            if (level < tailLevel) {
+                levelOffset = fn_8284C628(desc.width, desc.height, &info, level + 1) * self->slices;
+            }
+            phase++;
+            if (phase > 8) {
+                phase = 0;
+            }
+        } while (++level < levels);
+    }
 }

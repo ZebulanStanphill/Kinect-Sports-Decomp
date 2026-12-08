@@ -1,36 +1,26 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_824FECB8();
-extern int fn_824FFFC0();
-extern unsigned int lbl_8218E190[];
+typedef struct Vec_82368E38 { __vector4 v; } Vec_82368E38;
+typedef struct Pose_82368E38 { int words[28]; } Pose_82368E38;
+typedef struct Info_82368E38 { int pad[4]; int f10; } Info_82368E38;
+typedef struct Obj_82368E38 { char pad[0xe10]; void *fe10; } Obj_82368E38;
 
-void fn_82368E38(unsigned int r3, unsigned int r4)
+extern float lbl_8218E190[34];
+extern void fn_824FECB8(void *, Pose_82368E38 *);
+extern void fn_824FFFC0(Pose_82368E38 *, float, float, Info_82368E38 *, __vector4 *, __vector4 *);
+
+Vec_82368E38 *fn_82368E38(Vec_82368E38 *out, Obj_82368E38 *o, float t)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f2 = 0.0;
-    __vector4 v0;
+    Pose_82368E38 pose;
+    Info_82368E38 info;
+    __vector4 a;
+    __vector4 b;
 
-    r11 = r4;
-    r4 = ((unsigned int)stack) + (144);
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3600))));
-    r3 = (unsigned int)fn_824FECB8(r3, r4);
-    r11 = 0;
-    r10 = (unsigned int)&lbl_8218E190;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r11);
-    r8 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)&lbl_8218E190;
-    r7 = ((unsigned int)stack) + (80);
-    r6 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (144);
-    f2 = (double)(*(const float *)(((char *)(r11) + (128))));
-    r3 = (unsigned int)fn_824FFFC0(r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r31) = v0;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    fn_824FECB8(o->fe10, &pose);
+    info.f10 = 0;
+    fn_824FFFC0(&pose, t, lbl_8218E190[32], &info, &a, &b);
+    out->v = a;
+    return out;
 }

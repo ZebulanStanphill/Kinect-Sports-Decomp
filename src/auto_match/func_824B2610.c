@@ -1,94 +1,95 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_824B2A10();
-extern int fn_82F4EBC0();
-extern double fn_82F4ED08();
-extern float lbl_8218E8E8;
+typedef struct Body_824B2610 {
+    __vector4 vectors[64];
+} Body_824B2610;
 
-double fn_824B2610(unsigned int r3, unsigned int r4)
+typedef struct Node_824B2610 {
+    char pad0[0x40];
+    Body_824B2610 *body; /* 0x40 */
+    char pad44[4];
+    unsigned int id; /* 0x48 */
+} Node_824B2610;
+
+typedef struct Source_824B2610 Source_824B2610;
+
+typedef struct SourceVtbl_824B2610 {
+    void (*get)(Source_824B2610 *self, void *a, int *b);
+    void (*read)(Source_824B2610 *self, int b, Node_824B2610 **c);
+} SourceVtbl_824B2610;
+
+struct Source_824B2610 {
+    SourceVtbl_824B2610 *vtbl;
+};
+
+typedef __declspec(align(16)) struct Sample_824B2610 {
+    __vector4 points[4]; /* 0x00 */
+    float time;          /* 0x40 */
+    float height;        /* 0x44 */
+    unsigned int id;     /* 0x48 */
+} Sample_824B2610;
+
+typedef struct Ring_824B2610 {
+    Sample_824B2610 *begin; /* 0x0 */
+    Sample_824B2610 *end;   /* 0x4 */
+    Sample_824B2610 *read;  /* 0x8 */
+    Sample_824B2610 *write; /* 0xc */
+    unsigned int count;     /* 0x10 */
+} Ring_824B2610;
+
+typedef struct History_824B2610 {
+    int unk0;
+    Ring_824B2610 ring; /* 0x4 */
+} History_824B2610;
+
+typedef struct Obj_824B2610 {
+    char pad0[0x3c];
+    History_824B2610 *history; /* 0x3c */
+} Obj_824B2610;
+
+extern void *fn_82F4EBC0(unsigned char id);
+extern float fn_82F4ED08(void *device);
+extern void fn_824B2A10(Ring_824B2610 *ring, Sample_824B2610 *sample);
+
+void fn_824B2610(Obj_824B2610 *self, Source_824B2610 *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v11, v12, v13;
-    unsigned int ctr = 0;
+    char key[4];
+    int index;
+    Node_824B2610 *node;
+    Sample_824B2610 sample;
+    History_824B2610 *history;
+    Body_824B2610 *body;
+    int last;
+    __vector4 p0;
+    __vector4 p1;
+    __vector4 p2;
+    __vector4 p3;
 
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    r30 = r4;
-    r3 = r4;
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (88);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = 16;
-    r10 = 256;
-    r9 = 512;
-    r8 = ((unsigned int)stack) + (96);
-    r7 = ((unsigned int)stack) + (112);
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (144);
-    r3 = 0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (64))));
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    v12 = *(const __vector4 *)(((const char *)(r4) + (256)));
-    v11 = *(const __vector4 *)(((const char *)(r4) + (512)));
-    *(__vector4 *)(r8) = v0;
-    *(__vector4 *)(r7) = v13;
-    *(__vector4 *)(r6) = v12;
-    *(__vector4 *)(r5) = v11;
-    r3 = (unsigned int)fn_82F4EBC0(r3, r4, r5);
-    f1 = fn_82F4ED08(r3);
-    f0 = (double)(*(const float *)((stack + (136))));
-    f13 = (double)(*(const float *)((stack + (152))));
-    r11 = (unsigned int)&lbl_8218E8E8;
-    f12 = (double)(float)(f13 - f0);
-    f11 = (double)(*(const float *)((stack + (104))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(float *)((stack + (160))) = (float)(f1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    f13 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (72))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
-    f0 = (double)(float)(f12 * f13 + f0);
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r6);
-    f0 = (double)(float)(f0 - f11);
-    f0 = (-f0);
-    *(float *)((stack + (164))) = (float)(f0);
-    if (((r11) == (0))) goto L_824B2740;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    r8 = 80;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r11 = r11 + (-1);
-    r5 = r10 - r7;
-    r5 = (unsigned int)((int)r5 / (int)r8);
-    if (((int)(r11) < (int)(r5))) goto L_824B272C;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r10 = r10 - r5;
-    r10 = (unsigned int)((int)r10 / (int)r8);
-    r11 = r11 - r10;
-L_824B272C:
-    r11 = (unsigned int)((int)r11 * (80));
-    r11 = r11 + r7;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    if (((r11) == (r6))) goto L_824B274C;
-L_824B2740:
-    r3 = r9 + (4);
-    r4 = ((unsigned int)stack) + (96);
-    fn_824B2A10(r3, r4);
-L_824B274C:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    src->vtbl->get(src, key, &index);
+    src->vtbl->read(src, index, &node);
+    body = node->body;
+    p3 = body->vectors[32];
+    p0 = body->vectors[0];
+    p1 = body->vectors[1];
+    p2 = body->vectors[16];
+    sample.points[0] = p0;
+    sample.points[1] = p1;
+    sample.points[2] = p2;
+    sample.points[3] = p3;
+    sample.time = fn_82F4ED08(fn_82F4EBC0(0));
+    history = self->history;
+    sample.id = node->id;
+    sample.height = -(((sample.points[3].vector4_f32[2] - sample.points[2].vector4_f32[2]) * 0.5f +
+                       sample.points[2].vector4_f32[2]) -
+                      sample.points[0].vector4_f32[2]);
+    if (history->ring.count != 0) {
+        last = history->ring.count - 1;
+        if (last >= history->ring.end - history->ring.read) {
+            last -= history->ring.end - history->ring.begin;
+        }
+        if (history->ring.read[last].id == sample.id) {
+            return;
+        }
+    }
+    fn_824B2A10(&history->ring, &sample);
 }

@@ -1,62 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct __declspec(passinreg) __declspec(align(16)) __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82D401F8();
+typedef struct Point_82E00530 {
+    float x;
+    float unused;
+    float z;
+    char pad0c[0x1c];
+} Point_82E00530;
 
-void fn_82E00530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
+typedef struct Segment_82E00530 {
+    char pad00[0x20];
+    float y;
+    char pad24[0xc];
+} Segment_82E00530;
+
+typedef struct Points_82E00530 {
+    char pad00[0x8c];
+    Point_82E00530 *data;
+} Points_82E00530;
+
+typedef struct Segments_82E00530 {
+    char pad00[8];
+    Segment_82E00530 *data;
+} Segments_82E00530;
+
+typedef struct Input_82E00530 {
+    char pad00[0x1c];
+    Points_82E00530 *points;
+    char pad20[0x14];
+    Segments_82E00530 *segments;
+} Input_82E00530;
+
+typedef struct Transform_82E00530 {
+    __vector4 basis[3];
+    __vector4 origin;
+    __vector4 extra[2];
+} Transform_82E00530;
+
+typedef struct State_82E00530 {
+    char pad00[0x10];
+    char *transforms;
+} State_82E00530;
+
+extern void fn_82D401F8(Transform_82E00530 *self, const __vector4 *position, const __vector4 *axis,
+                        float radius, __vector4 *out);
+
+void fn_82E00530(State_82E00530 *self, const Input_82E00530 *input, unsigned char index, __vector4 *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r30, r31;
-    double f0, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v13;
+    const Points_82E00530 *points = input->points;
+    const Segments_82E00530 *segments = input->segments;
+    char *transforms = self->transforms;
+    const Point_82E00530 *point = &points->data[index];
+    const Segment_82E00530 *segment = &segments->data[index];
+    __vector4 p;
+    __vector4 a;
+    __vector4 axis;
+    __vector4 position;
 
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (28))));
-    r11 = (r5 & 0xFFu);
-    r10 = ((r5 << 2) & 0x000003FCu);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    r9 = ((r5 << 1) & 0x000001FEu);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r4 = r11 + r10;
-    r31 = r11 + r9;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (140))));
-    r10 = (r4 << 3);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    r8 = (r31 << 4);
-    r10 = r9 + r10;
-    r9 = r7 + r8;
-    r31 = ((unsigned int)stack) + (80);
-    f13 = (double)(*(const float *)((r10)));
-    r30 = ((unsigned int)stack) + (96);
-    f12 = (double)(*(const float *)(((char *)(r9) + (32))));
-    r9 = ((unsigned int)stack) + (128);
-    f11 = (double)(float)(f12 + f13);
-    r8 = ((unsigned int)stack) + (112);
-    f10 = (double)(*(const float *)(((char *)(r10) + (8))));
-    f9 = (double)(float)(f10 * f0);
-    *(float *)((stack + (92))) = (float)(f1);
-    r10 = ((r5 << 1) & 0x000001FEu);
-    *(float *)((stack + (96))) = (float)(f1);
-    r7 = r6;
-    *(float *)((stack + (104))) = (float)(f1);
-    r6 = r11 + r10;
-    *(float *)((stack + (108))) = (float)(f1);
-    r5 = ((unsigned int)stack) + (112);
-    *(float *)((stack + (80))) = (float)(f13);
-    r11 = (r6 << 5);
-    *(float *)((stack + (88))) = (float)(f9);
-    r4 = ((unsigned int)stack) + (128);
-    r11 = r11 + r3;
-    f8 = (double)(float)(f11 * f0);
-    *(float *)((stack + (84))) = (float)(f8);
-    v0 = *(const __vector4 *)(r31);
-    r3 = r11 + (16);
-    *(__vector4 *)(r9) = v0;
-    f7 = (-f8);
-    *(float *)((stack + (100))) = (float)(f7);
-    v13 = *(const __vector4 *)(r30);
-    *(__vector4 *)(r8) = v13;
-    r3 = (unsigned int)fn_82D401F8(r3, r4, r5);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    p.vector4_f32[3] = 0.0f;
+    a.vector4_f32[0] = 0.0f;
+    a.vector4_f32[2] = 0.0f;
+    a.vector4_f32[3] = 0.0f;
+    p.vector4_f32[0] = point->x;
+    p.vector4_f32[2] = 0.5f * point->z;
+    p.vector4_f32[1] = 0.5f * (segment->y + point->x);
+    position = p;
+    a.vector4_f32[1] = -p.vector4_f32[1];
+    axis = a;
+    fn_82D401F8((Transform_82E00530 *)(transforms + index * sizeof(Transform_82E00530) + 0x10), &position,
+                &axis, 0.0f, out);
 }

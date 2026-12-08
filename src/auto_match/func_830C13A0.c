@@ -1,409 +1,202 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Reader_830C13A0 {
+    unsigned __int64 cache; /* 0x00 */
+    int available;          /* 0x08 */
+    unsigned char *cur;     /* 0x0c */
+    unsigned char *end;     /* 0x10 */
+    int status;             /* 0x14 */
+} Reader_830C13A0;
 
-extern int fn_82C4E3B0();
-extern void fn_82C4E470();
-extern int fn_82C4E5E8();
-extern void fn_82C75630();
+typedef struct Vlc_830C13A0 {
+    short *entries; /* 0x00 */
+} Vlc_830C13A0;
 
-void fn_830C13A0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct CoefTable_830C13A0 {
+    Vlc_830C13A0 *vlc;                 /* 0x00 */
+    unsigned int escape;               /* 0x04 */
+    unsigned int lastIndex;            /* 0x08 */
+    const signed char *deltaLevel;     /* 0x0c */
+    const signed char *deltaLevelLast; /* 0x10 */
+    const unsigned char *deltaRun;     /* 0x14 */
+    const unsigned char *deltaRunLast; /* 0x18 */
+    int pad1C[2];
+    const short *runLevel;             /* 0x24 */
+} CoefTable_830C13A0;
+
+typedef struct Decoder_830C13A0 {
+    Reader_830C13A0 *reader; /* 0x000 */
+    unsigned char pad004[0x4df - 0x4];
+    unsigned char levelBits;  /* 0x4df */
+    unsigned char runBits;    /* 0x4e0 */
+    unsigned char pad4E1[2];
+    unsigned char resetBits;  /* 0x4e3 */
+} Decoder_830C13A0;
+
+extern void fn_82C4E5E8(Reader_830C13A0 *reader);
+extern unsigned int fn_82C4E3B0(Reader_830C13A0 *reader);
+extern void fn_82C4E470(Reader_830C13A0 *reader, unsigned int count);
+extern void fn_82C75630(Decoder_830C13A0 *decoder);
+
+static __forceinline unsigned int GetBit(Reader_830C13A0 *reader)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned __int64 cache = reader->cache;
+    int available = reader->available - 1;
+    unsigned int bit = (unsigned int)(cache >> 63);
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r28 = r3;
-    r30 = (unsigned int)(*(const unsigned int *)((r4)));
-    r27 = r4;
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r23 = 0;
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r31 = (unsigned int)(*(const unsigned int *)((r3)));
-    r25 = r11 + (1);
-    if (((r5) == (0))) goto L_830C1584;
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r28 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = (r10 << 1);
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r28))));
-    r29 = (unsigned int)(short)r8;
-    if (((int)(r29) < (int)(0))) goto L_830C14B8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = (r29 & 0xFu);
-    r7 = r10 - r9;
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r7);
-    if (((int)(r10) >= (int)(r9))) goto L_830C14B0;
-L_830C1418:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = r10 + (-4);
-    if (((r11) < (r10))) goto L_830C1444;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E3B0(r3);
-    if (((r3) == (1))) goto L_830C1418;
-    r29 = (unsigned int)((int)r29 >> 4);
-    goto L_830C14FC;
-L_830C1444:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    r3 = r11 + (6);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (3))));
-    r10 = r9 + r10;
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r3);
-    r9 = r9 + r8;
-    r4 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r8 = (unsigned int)(-(int)r10);
-    r3 = r8;
-    r11 = r11 + r7;
-    r10 = r10 + (48);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
-    r9 = r11 + r6;
-    r8 = r11 + r5;
-    r7 = r11 + r4;
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r7);
-L_830C14B0:
-    r29 = (unsigned int)((int)r29 >> 4);
-    goto L_830C14FC;
-L_830C14B8:
-    r4 = 10;
-    r3 = r31;
-    fn_82C4E470(r3, r4);
-    r11 = 0x00000000u;
-    r30 = r11 | 0x8000u;
-L_830C14CC:
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r4 = 1;
-    r3 = r31;
-    r29 = r11 + r29;
-    fn_82C4E470(r3, r4);
-    r10 = r29 + r30;
-    r9 = (r10 << 1);
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r28))));
-    r29 = (unsigned int)(short)r8;
-    if (((int)(r29) < (int)(0))) goto L_830C14CC;
-L_830C14FC:
-    r22 = r29;
-    if (((r29) != (r26))) goto L_830C1514;
-L_830C1508:
-    r3 = -1;
-    return;
-L_830C1514:
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r9 + (-1);
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(0))) goto L_830C153C;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C153C:
-    r11 = (r29 << 1);
-    r10 = r30;
-    r9 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r24))));
-    r8 = (unsigned int)(short)r9;
-    r26 = (r9 & 0xFFu);
-    r11 = (unsigned int)((int)r8 >> 8);
-    if (((r29) < (r25))) goto L_830C1570;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (16))));
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r26))));
-    r9 = (unsigned int)(signed char)r8;
-    r30 = r9 + r11;
-    goto L_830C1A48;
-L_830C1570:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (12))));
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r26))));
-    r9 = (unsigned int)(signed char)r8;
-    r30 = r9 + r11;
-    goto L_830C1A48;
-L_830C1584:
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r9 + (-1);
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(0))) goto L_830C15AC;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C15AC:
-    if (((r29) == (0))) goto L_830C1748;
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r28 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = (r10 << 1);
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r28))));
-    r29 = (unsigned int)(short)r8;
-    if (((int)(r29) < (int)(0))) goto L_830C1694;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = (r29 & 0xFu);
-    r8 = r10 - r9;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r8);
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r7);
-    if (((int)(r10) >= (int)(r9))) goto L_830C168C;
-L_830C15F4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = r10 + (-4);
-    if (((r11) < (r10))) goto L_830C1620;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E3B0(r3);
-    if (((r3) == (1))) goto L_830C15F4;
-    r29 = (unsigned int)((int)r29 >> 4);
-    goto L_830C16D8;
-L_830C1620:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    r3 = r11 + (6);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2))));
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (3))));
-    r10 = r9 + r10;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r3);
-    r7 = r6 + r7;
-    r9 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r6 = (unsigned int)(-(int)r10);
-    r3 = r6;
-    r11 = r11 + r5;
-    r10 = r10 + (48);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
-    r7 = r11 + r4;
-    r6 = r11 + r8;
-    r5 = r11 + r9;
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r5);
-L_830C168C:
-    r29 = (unsigned int)((int)r29 >> 4);
-    goto L_830C16D8;
-L_830C1694:
-    r4 = 10;
-    r3 = r31;
-    fn_82C4E470(r3, r4);
-    r11 = 0x00000000u;
-    r30 = r11 | 0x8000u;
-L_830C16A8:
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r4 = 1;
-    r3 = r31;
-    r29 = r11 + r29;
-    fn_82C4E470(r3, r4);
-    r10 = r29 + r30;
-    r9 = (r10 << 1);
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r28))));
-    r29 = (unsigned int)(short)r8;
-    if (((int)(r29) < (int)(0))) goto L_830C16A8;
-L_830C16D8:
-    r22 = r29;
-    if (((r29) == (r26))) goto L_830C1508;
-    r11 = (r29 << 1);
-    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r24))));
-    r9 = (unsigned int)(short)r10;
-    r11 = (r10 & 0xFFu);
-    r30 = (unsigned int)((int)r9 >> 8);
-    if (((r29) < (r25))) goto L_830C1708;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (24))));
-    goto L_830C170C;
-L_830C1708:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
-L_830C170C:
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r30))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r10 + r11;
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r26 = r11 + (1);
-    r11 = r9 + (-1);
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(0))) goto L_830C1740;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1740:
-    r10 = r29;
-    goto L_830C1A48;
-L_830C1748:
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r9 + (-1);
-    *(unsigned __int64 *)((r31)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(0))) goto L_830C1770;
-    r3 = r31;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1770:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r28) + (1251))));
-    r11 = r30 + r25;
-    r22 = r11 + (-1);
-    if (((r10) == (0))) goto L_830C1790;
-    r3 = r28;
-    fn_82C75630(r3);
-    *(unsigned char *)(((char *)(r28) + (1251))) = (unsigned char)(r23);
-L_830C1790:
-    r29 = (unsigned int)(*(const unsigned int *)((r28)));
-    r27 = r23;
-    r30 = (unsigned int)(*(const unsigned char *)(((char *)(r28) + (1248))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = r10 + (16);
-    if (((r30) <= (32))) goto L_830C17B4;
-    r26 = r23;
-    goto L_830C1860;
-L_830C17B4:
-    if (((r30) != (0))) goto L_830C17C4;
-    r26 = r23;
-    goto L_830C1860;
-L_830C17C4:
-    if (((r30) <= (r11))) goto L_830C1824;
-L_830C17CC:
-    if (((r11) == (0))) goto L_830C1824;
-    r9 = (unsigned int)(64 - (int)r11);
-    r8 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r30 = r30 - r11;
-    r4 = (r5 & 0xFFFFFFFFu);
-    r3 = r10 - r11;
-    r11 = (r4 << (r30 & 31));
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r3);
-    r27 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r10);
-    if (((int)(r3) >= (int)(0))) goto L_830C1814;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1814:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = r10 + (16);
-    if (((r30) > (r11))) goto L_830C17CC;
-L_830C1824:
-    r11 = (unsigned int)(64 - (int)r30);
-    r9 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r6 = r10 - r30;
-    r11 = (r5 & 0xFFFFFFFFu);
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r6);
-    r30 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r4);
-    if (((int)(r6) >= (int)(0))) goto L_830C185C;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C185C:
-    r26 = r30;
-L_830C1860:
-    r3 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r3)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r11 = r9 + (-1);
-    *(unsigned __int64 *)((r3)) = (unsigned __int64)(r8);
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(0))) goto L_830C1888;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1888:
-    r29 = (unsigned int)(*(const unsigned int *)((r28)));
-    r30 = (unsigned int)(*(const unsigned char *)(((char *)(r28) + (1247))));
-    r27 = r23;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = r10 + (16);
-    if (((r30) == (0))) goto L_830C1970;
-    if (((r30) <= (32))) goto L_830C18B8;
-    r11 = r23;
-    r11 = (unsigned int)(-(int)r11);
-    goto L_830C1A2C;
-L_830C18B8:
-    if (((r30) != (0))) goto L_830C18CC;
-    r11 = r23;
-    r11 = (unsigned int)(-(int)r11);
-    goto L_830C1A2C;
-L_830C18CC:
-    if (((r30) <= (r11))) goto L_830C192C;
-L_830C18D4:
-    if (((r11) == (0))) goto L_830C192C;
-    r9 = (unsigned int)(64 - (int)r11);
-    r8 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r30 = r30 - r11;
-    r4 = (r5 & 0xFFFFFFFFu);
-    r3 = r10 - r11;
-    r11 = (r4 << (r30 & 31));
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r3);
-    r27 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r10);
-    if (((int)(r3) >= (int)(0))) goto L_830C191C;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C191C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = r10 + (16);
-    if (((r30) > (r11))) goto L_830C18D4;
-L_830C192C:
-    r11 = (unsigned int)(64 - (int)r30);
-    r9 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r6 = r10 - r30;
-    r11 = (r5 & 0xFFFFFFFFu);
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r6);
-    r30 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r4);
-    if (((int)(r6) >= (int)(0))) goto L_830C1964;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1964:
-    r11 = r30;
-    r11 = (unsigned int)(-(int)r11);
-    goto L_830C1A2C;
-L_830C1970:
-    if (((r30) <= (32))) goto L_830C1980;
-    r11 = r23;
-    goto L_830C1A2C;
-L_830C1980:
-    if (((r30) != (0))) goto L_830C1990;
-    r11 = r23;
-    goto L_830C1A2C;
-L_830C1990:
-    if (((r30) <= (r11))) goto L_830C19F0;
-L_830C1998:
-    if (((r11) == (0))) goto L_830C19F0;
-    r9 = (unsigned int)(64 - (int)r11);
-    r8 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r30 = r30 - r11;
-    r4 = (r5 & 0xFFFFFFFFu);
-    r3 = r10 - r11;
-    r11 = (r4 << (r30 & 31));
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r3);
-    r27 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r10);
-    if (((int)(r3) >= (int)(0))) goto L_830C19E0;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C19E0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = r10 + (16);
-    if (((r30) > (r11))) goto L_830C1998;
-L_830C19F0:
-    r11 = (unsigned int)(64 - (int)r30);
-    r9 = (unsigned int)(*(const unsigned __int64 *)((r29)));
-    r6 = r10 - r30;
-    r11 = (r5 & 0xFFFFFFFFu);
-    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r6);
-    r30 = r11 + r27;
-    *(unsigned __int64 *)((r29)) = (unsigned __int64)(r4);
-    if (((int)(r6) >= (int)(0))) goto L_830C1A28;
-    r3 = r29;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
-L_830C1A28:
-    r11 = r30;
-L_830C1A2C:
-    r10 = (unsigned int)((int)r11 >> 31);
-    r10 = (r10 & 0x1u);
-    r9 = (r10 << 1);
-    r8 = (unsigned int)(1 - (int)r9);
-    r7 = (unsigned int)((int)r8 * (int)r11);
-    r23 = (unsigned int)((int)r7 >> 8);
-    r30 = (r7 & 0xFFu);
-L_830C1A48:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r11) != (0))) goto L_830C1508;
-    r11 = (r23 << 12);
-    r9 = (r11 | r22);
-    r8 = (r9 << 8);
-    r7 = (r8 | r30);
-    r6 = (r7 << 1);
-    r5 = (r6 | r10);
-    r4 = (r5 << 7);
-    r3 = (r4 | r26);
-    return;
+    reader->cache = cache << 1;
+    reader->available = available;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+    return bit;
+}
+
+static __forceinline int ReadBits(Reader_830C13A0 *reader, unsigned int remaining)
+{
+    unsigned int value = 0;
+    int available = reader->available;
+    unsigned int take = available + 16;
+
+    if (remaining > 32) {
+        return 0;
+    }
+    if (remaining == 0) {
+        return 0;
+    }
+
+    while (remaining > take && take != 0) {
+        unsigned int part = (unsigned int)(reader->cache >> (64 - take));
+        remaining -= take;
+        available -= take;
+        reader->available = available;
+        value += part << remaining;
+        reader->cache <<= take;
+        if (available < 0) {
+            fn_82C4E5E8(reader);
+        }
+        available = reader->available;
+        take = available + 16;
+    }
+
+    value += (unsigned int)(reader->cache >> (64 - remaining));
+    available -= remaining;
+    reader->available = available;
+    reader->cache <<= remaining;
+    if (available < 0) {
+        fn_82C4E5E8(reader);
+    }
+    return value;
+}
+
+static __forceinline int DecodeVlc(Reader_830C13A0 *reader, Vlc_830C13A0 *vlc)
+{
+    short *entries = vlc->entries;
+    int entry = entries[reader->cache >> 54];
+
+    if (entry >= 0) {
+        unsigned int len = entry & 0xf;
+        int avail = reader->available;
+        reader->available = avail - len;
+        reader->cache <<= len;
+        if (avail < (int)len) {
+            do {
+                unsigned char *p = reader->cur;
+                if (p < reader->end - 4) {
+                    unsigned __int64 v;
+                    int c;
+
+                    v = ((unsigned __int64)p[0] << 8) + p[1];
+                    v = (v << 8) + p[2];
+                    v = (v << 8) + p[3];
+                    v = (v << 8) + p[4];
+                    v = (v << 8) + p[5];
+                    c = reader->available;
+                    reader->cache = (v << -c) + reader->cache;
+                    reader->available = c + 0x30;
+                    reader->cur = p + 6;
+                    break;
+                }
+            } while (fn_82C4E3B0(reader) == 1);
+        }
+        entry >>= 4;
+    } else {
+        fn_82C4E470(reader, 10);
+        do {
+            entry += (int)(reader->cache >> 63);
+            fn_82C4E470(reader, 1);
+            entry = entries[entry + 0x8000];
+        } while (entry < 0);
+    }
+    return entry;
+}
+
+unsigned int fn_830C13A0(Decoder_830C13A0 *decoder, CoefTable_830C13A0 *table, int mode)
+{
+    Vlc_830C13A0 *vlc = table->vlc;
+    unsigned int escape = table->escape;
+    const short *runLevel = table->runLevel;
+    unsigned int levelHigh = 0;
+    Reader_830C13A0 *reader = decoder->reader;
+    unsigned int firstLast = table->lastIndex + 1;
+    unsigned int index;
+    int run;
+    unsigned int level;
+    unsigned int sign;
+
+    if (mode != 0) {
+        int entry;
+
+        index = DecodeVlc(reader, vlc);
+        if (index == escape) {
+            return (unsigned int)-1;
+        }
+        sign = GetBit(reader);
+        entry = runLevel[index];
+        run = entry & 0xff;
+        if (index >= firstLast) {
+            level = (entry >> 8) + table->deltaLevelLast[run];
+        } else {
+            level = (entry >> 8) + table->deltaLevel[run];
+        }
+    } else if (GetBit(reader) != 0) {
+        int entry;
+        const unsigned char *deltaRun;
+
+        index = DecodeVlc(reader, vlc);
+        if (index == escape) {
+            return (unsigned int)-1;
+        }
+        entry = runLevel[index];
+        run = entry & 0xff;
+        level = entry >> 8;
+        if (index >= firstLast) {
+            deltaRun = table->deltaRunLast;
+        } else {
+            deltaRun = table->deltaRun;
+        }
+        run += deltaRun[level] + 1;
+        sign = GetBit(reader);
+    } else {
+        int value;
+        int magnitude;
+
+        index = GetBit(reader) + firstLast - 1;
+        if (decoder->resetBits != 0) {
+            fn_82C75630(decoder);
+            decoder->resetBits = 0;
+        }
+        run = ReadBits(decoder->reader, decoder->runBits);
+        if (GetBit(decoder->reader) != 0) {
+            value = -ReadBits(decoder->reader, decoder->levelBits);
+        } else {
+            value = ReadBits(decoder->reader, decoder->levelBits);
+        }
+        sign = (value >> 31) & 1;
+        magnitude = (1 - 2 * sign) * value;
+        levelHigh = magnitude >> 8;
+        level = magnitude & 0xff;
+    }
+    if (reader->status != 0) {
+        return (unsigned int)-1;
+    }
+    return ((((((levelHigh << 12) | index) << 8) | level) << 1 | sign) << 7) | run;
 }

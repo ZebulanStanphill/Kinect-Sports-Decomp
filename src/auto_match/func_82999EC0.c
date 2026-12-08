@@ -1,163 +1,149 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Builds a replacement instruction for the current one (this->current) out of the operands
+   that fn_8294AC48 matched against one of two patterns, then installs it in the program. */
+typedef struct Inst_82999EC0 {
+    unsigned int opcode : 12; /* 0x00 */
+    unsigned int count : 20;
+    int pad04;
+    int *operands; /* 0x08 */
+    int pad0C;
+    int *args; /* 0x10 */
+} Inst_82999EC0;
 
-extern int fn_8294AC48();
-extern int fn_829632A0();
-extern unsigned __int64 fn_829632F0();
-extern int fn_82963998();
-extern void fn_829639F0();
-extern int fn_82963A30();
-extern void fn_82BA02A8();
+typedef struct Def_82999EC0 {
+    int pad00;
+    unsigned int flags; /* 0x04 */
+} Def_82999EC0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Reg_82999EC0 {
+    int pad00;
+    int def; /* 0x04 */
+} Reg_82999EC0;
 
-ulonglong fn_82999EC0(int *param_1)
+typedef struct Operands_82999EC0 {
+    int first[4];  /* 0xc0 */
+    int second[4]; /* 0xd0 */
+    int third[4];  /* 0xe0 */
+    char pad[0x68];
+} Operands_82999EC0;
 
+typedef struct Pass_82999EC0 Pass_82999EC0;
+
+typedef struct PassVtbl_82999EC0 {
+    void *slots[8];
+    int (*replace)(Pass_82999EC0 *self, Inst_82999EC0 *inst, int flags); /* 0x20 */
+} PassVtbl_82999EC0;
+
+struct Pass_82999EC0 {
+    PassVtbl_82999EC0 *vtbl;  /* 0x000 */
+    char pad004[0xc];
+    Def_82999EC0 **defs;      /* 0x010 */
+    Reg_82999EC0 **regs;      /* 0x014 */
+    Inst_82999EC0 **insts;    /* 0x018 */
+    char pad01C[0xe4];
+    unsigned int index;       /* 0x100 */
+    Inst_82999EC0 *current;   /* 0x104 */
+};
+
+extern char lbl_8204FE30[];
+
+extern int fn_8294AC48(Pass_82999EC0 *self, Inst_82999EC0 *inst, const void *pattern, int **slots,
+                       unsigned int *slotCount, Operands_82999EC0 *operands, unsigned int *order,
+                       unsigned int count, int flags);
+extern void *fn_82963998(unsigned int size);
+extern Inst_82999EC0 *fn_829632A0(void *memory);
+extern int fn_82963A30(Inst_82999EC0 *inst, unsigned int header, unsigned int operandCount,
+                       unsigned int argCount, int flags);
+extern int fn_829632F0(Inst_82999EC0 *inst, Inst_82999EC0 *from);
+extern void fn_82BA02A8(Inst_82999EC0 *inst);
+extern void fn_829639F0(void *memory);
+
+int fn_82999EC0(Pass_82999EC0 *self)
 {
-  uint uVar1;
-  ulonglong uVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar6;
-  void *pvVar7;
-  ulonglong uVar5;
-  uint uVar8;
-  undefined4 uVar9;
-  longlong lVar10;
-  longlong lVar11;
-  undefined4 *puVar12;
-  uint uVar13;
-  ulonglong uVar14;
-  uint auStack_140 [4];
-  undefined4 uStack_130;
-  undefined4 uStack_12c;
-  undefined4 uStack_128;
-  undefined4 uStack_124;
-  undefined1 auStack_120 [64];
-  int aiStack_e0 [4];
-  int aiStack_d0 [4];
-  undefined4 auStack_c0 [32];
-  
-  auStack_140[0] = 0;
-  uStack_128 = 2;
-  uStack_124 = 3;
-  uStack_12c = 1;
-  uStack_130 = 0;
-  uVar13 = *(uint *)param_1[0x41];
-  uVar2 = (ulonglong)uVar13;
-  uVar14 = uVar2 & 0xfffff;
-  bVar4 = false;
-  iVar6 = fn_8294AC48(param_1,(uint *)param_1[0x41],0xffffffff8204fe30,auStack_120,auStack_140,
-                      aiStack_e0,&uStack_130,uVar14);
-  if (iVar6 == 0) {
-LAB_82999f6c:
-    bVar3 = false;
-    if (bVar4) {
-      uVar1 = *(uint *)(*(int *)(*(int *)(*(int *)(aiStack_d0[0] * 4 + param_1[5]) + 4) * 4 +
-                                param_1[4]) + 4);
-      bVar3 = (uVar1 & 0x200) != 0;
-      if (((*(uint *)(*(int *)(*(int *)(*(int *)(aiStack_e0[0] * 4 + param_1[5]) + 4) * 4 +
-                              param_1[4]) + 4) & 0x300) != 0) && ((uVar1 & 0x300) != 0)) {
-        return 1;
-      }
-    }
-    iVar6 = fn_82963998(0x74);
-    if (iVar6 == 0) {
-      pvVar7 = (void *)0x0;
-    }
-    else {
-      pvVar7 = (void *)fn_829632A0();
-    }
-    if (pvVar7 == (void *)0x0) {
-      return 0xffffffff8007000e;
-    }
-    uVar1 = (uint)uVar14;
-    uVar8 = uVar1 | 0x70400000;
-    if (!bVar4) {
-      uVar8 = uVar1 | 0x70300000;
-    }
-    iVar6 = fn_82963A30(pvVar7,uVar8,uVar1 * 3,uVar1,0);
-    uVar5 = (ulonglong)iVar6;
-    if (((longlong)uVar5 < 0) ||
-       (uVar5 = fn_829632F0((int)pvVar7,param_1[0x41]), (longlong)uVar5 < 0)) goto LAB_8299a16c;
-    lVar10 = 0;
-    if ((uVar13 & 0xfffff) != 0) {
-      lVar11 = (uVar2 & 0xfffff) << 2;
-      iVar6 = 0;
-      do {
-        *(undefined4 *)(iVar6 + *(int *)((int)pvVar7 + 0x10)) =
-             *(undefined4 *)(*(int *)(param_1[0x41] + 0x10) + iVar6);
-        if (bVar3) {
-          *(undefined4 *)(iVar6 + *(int *)((int)pvVar7 + 8)) =
-               *(undefined4 *)((int)aiStack_d0 + iVar6);
-          uVar9 = *(undefined4 *)((int)aiStack_e0 + iVar6);
+    unsigned int slotCount = 0;
+    unsigned int order[4] = {0, 1, 2, 3};
+    int *slots[16];
+    Operands_82999EC0 operands;
+    unsigned int count;
+    Inst_82999EC0 *inst = 0;
+    Inst_82999EC0 *old;
+    unsigned int i;
+    int second = 0;
+    int swap;
+    int hr;
+
+    count = self->current->count;
+    if (fn_8294AC48(self, self->current, lbl_8204FE30, slots, &slotCount, &operands, order, count, 0) != 0) {
+        hr = fn_8294AC48(self, self->current, lbl_8204FE30 + 0x60, slots, &slotCount, &operands, order,
+                         count, 0);
+        second = 1;
+        if (hr != 0) {
+            goto done;
         }
-        else {
-          *(undefined4 *)(iVar6 + *(int *)((int)pvVar7 + 8)) =
-               *(undefined4 *)((int)aiStack_e0 + iVar6);
-          uVar9 = *(undefined4 *)((int)aiStack_d0 + iVar6);
+    }
+    swap = 0;
+    if (second) {
+        Def_82999EC0 *def2 = self->defs[self->regs[operands.second[0]]->def];
+        Def_82999EC0 *def1 = self->defs[self->regs[operands.first[0]]->def];
+
+        if (def2->flags & 0x200) {
+            swap = 1;
         }
-        *(undefined4 *)((int)lVar11 + *(int *)((int)pvVar7 + 8)) = uVar9;
-        uVar5 = (uVar2 & 0xfffff) * 2 + lVar10;
-        lVar10 = lVar10 + 1;
-        lVar11 = lVar11 + 4;
-        *(undefined4 *)((int)((uVar5 & 0xffffffff) << 2) + *(int *)((int)pvVar7 + 8)) =
-             *(undefined4 *)((int)auStack_c0 + iVar6);
-        uVar14 = uVar14 - 1;
-        iVar6 = iVar6 + 4;
-      } while (uVar14 != 0);
+        if ((def1->flags & 0x300) && (def2->flags & 0x300)) {
+            hr = 1;
+            goto end;
+        }
     }
-    iVar6 = (**(code **)(*param_1 + 0x20))(param_1,pvVar7,0);
-    if (iVar6 != 0) {
-      uVar5 = 1;
-      goto LAB_8299a16c;
+    inst = (Inst_82999EC0 *)fn_82963998(0x74);
+    if (inst != 0) {
+        inst = fn_829632A0(inst);
+    } else {
+        inst = 0;
     }
-    uVar13 = 0;
-    if (auStack_140[0] != 0) {
-      puVar12 = &uStack_124;
-      do {
-        puVar12 = puVar12 + 1;
-        uVar13 = uVar13 + 1;
-        *(undefined4 *)*puVar12 = 0;
-      } while (uVar13 < auStack_140[0]);
+    if (inst == 0) {
+        hr = 0x8007000e;
+        goto end;
     }
-    uVar13 = param_1[0x41];
-    if (uVar13 != 0) {
-      fn_82BA02A8();
-      fn_829639F0(uVar13);
+    hr = fn_82963A30(inst, second ? (count & 0xfffff) | 0x70400000 : (count & 0xfffff) | 0x70300000,
+                     count * 3, count, 0);
+    if (hr < 0) {
+        goto cleanup;
     }
-    *(void **)(param_1[0x40] * 4 + param_1[6]) = pvVar7;
-  }
-  else {
-    iVar6 = fn_8294AC48(param_1,param_1[0x41],0xffffffff8204fe90,auStack_120,auStack_140,aiStack_e0,
-                        &uStack_130,uVar14);
-    bVar4 = true;
-    if (iVar6 == 0) goto LAB_82999f6c;
-  }
-  pvVar7 = (void *)0x0;
-  uVar5 = 0;
-LAB_8299a16c:
-  if (pvVar7 != (void *)0x0) {
-    fn_82BA02A8();
-    fn_829639F0((uint)pvVar7);
-  }
-  return uVar5;
+    hr = fn_829632F0(inst, self->current);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    for (i = 0; i < count; i++) {
+        inst->args[i] = self->current->args[i];
+        if (swap) {
+            inst->operands[i] = operands.second[i];
+            inst->operands[count + i] = operands.first[i];
+        } else {
+            inst->operands[i] = operands.first[i];
+            inst->operands[count + i] = operands.second[i];
+        }
+        inst->operands[count * 2 + i] = operands.third[i];
+    }
+    if (self->vtbl->replace(self, inst, 0) != 0) {
+        hr = 1;
+        goto cleanup;
+    }
+    for (i = 0; i < slotCount; i++) {
+        *slots[i] = 0;
+    }
+    old = self->current;
+    if (old != 0) {
+        fn_82BA02A8(old);
+        fn_829639F0(old);
+    }
+    self->insts[self->index] = inst;
+    inst = 0;
+done:
+    hr = 0;
+cleanup:
+    if (inst != 0) {
+        fn_82BA02A8(inst);
+        fn_829639F0(inst);
+    }
+end:
+    return hr;
 }

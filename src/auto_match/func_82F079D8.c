@@ -1,74 +1,80 @@
-extern unsigned int *auStack_6c;
-extern int fn_82F2A9C8();
-extern unsigned int uStack_70;
+typedef struct Quant_82F079D8 {
+    int step;   /* 0x00 */
+    int offset; /* 0x04 */
+    unsigned char pad08[0x34 - 0x08];
+} Quant_82F079D8;
 
+typedef struct Encoder_82F079D8 {
+    unsigned char pad0000[0x588];
+    int noiseScale;              /* 0x588 */
+    unsigned char pad058c[0x4e14 - 0x58c];
+    int *tables[12];             /* 0x4e14 */
+    int tableIndex;              /* 0x4e44 */
+    unsigned char pad4e48[0x6d24 - 0x4e48];
+    Quant_82F079D8 *quant;       /* 0x6d24 */
+} Encoder_82F079D8;
 
-void fn_82F079D8(int param_1,int param_2,short *param_3,int *param_4,int param_5,int param_6,
-                  int param_7,int param_8)
+int fn_82F2A9C8(Encoder_82F079D8 *encoder, int run, int level, int *table, int *bits, int *escape);
 
+void fn_82F079D8(Encoder_82F079D8 *encoder, short *pairs, short *pairCount, int *distortion,
+                 short *coefficients, int *positions, int band, unsigned int enabled)
 {
-  short sVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int *piVar8;
-  short *psVar9;
-  int iVar10;
-  __int64 lVar7;
-  __int64 lVar11;
-  int iVar12;
-  unsigned int uStack_70;
-  unsigned int auStack_6c;
-  
-  if (param_8 != 0) {
-    sVar1 = *param_3;
-    iVar12 = *param_4;
-    piVar8 = (int *)(*(int *)(param_1 + 0x6d24) + param_7 * 0x34);
-    auStack_6c = 0;
-    iVar6 = 0;
-    uStack_70 = 0;
-    uVar5 = (__int64)sVar1 - 2;
-    iVar4 = *piVar8;
-    iVar2 = 0;
-    iVar10 = piVar8[1];
-    if (0 < (__int64)uVar5) {
-      psVar9 = (short *)(param_2 + -2);
-      do {
-        psVar9 = psVar9 + 2;
-        iVar2 = iVar2 + 2;
-        iVar6 = *psVar9 + iVar6 + 1;
-      } while (iVar2 < sVar1 + -2);
-    }
-    if (1 < sVar1) {
-      iVar3 = (int)*(short *)((int)(((__int64)sVar1 & 0xffffffffU) << 1) + param_2 + -2);
-      iVar2 = fn_82F2A9C8(param_1,iVar3,
-                                *(unsigned short *)((int)((uVar5 & 0xffffffff) << 1) + param_2),
-                                *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 0x1385) * 4 + param_1)
-                                ,&auStack_6c,&uStack_70);
-      sVar1 = *(short *)(*(int *)((iVar3 + iVar6) * 4 + param_6) * 2 + param_5);
-      iVar6 = (int)*(short *)((*param_3 + -2) * 2 + param_2);
-      if (sVar1 < 0) {
-        iVar10 = iVar6 * iVar4 - iVar10;
-      }
-      else {
-        iVar10 = iVar6 * iVar4 + iVar10;
-      }
-      lVar7 = (__int64)(int)sVar1 * (__int64)(int)sVar1;
-      iVar4 = (int)sVar1 + iVar10 * -0x10;
-      lVar11 = (__int64)iVar4 * (__int64)iVar4;
-      if (0 < (__int64)
-              ((((__int64)(*(int *)(param_1 + 0x588) * *(int *)(param_1 + 0x588)) * (__int64)iVar2
-                & 0xffffffU) * 0x100 - lVar7) + lVar11)) {
-        iVar12 = (iVar12 - (int)lVar11) + (int)lVar7;
-        *(unsigned short *)(*param_3 * 2 + param_2 + -2) = 0;
-        *(unsigned short *)((*param_3 + -2) * 2 + param_2) = 0;
-        *param_3 = *param_3 + -2;
-      }
-    }
-    *param_4 = iVar12;
-  }
-  return;
-}
+    Quant_82F079D8 *quant;
+    int total;
+    int step;
+    int offset;
+    int bits;
+    int escape;
+    int position;
+    int i;
+    int count;
+    int cost;
+    int value;
+    int level;
+    int reconstructed;
+    int error;
+    int zero;
+    int quantStep;
 
+    if (enabled == 0) {
+        return;
+    }
+    quant = &encoder->quant[band];
+    quantStep = quant->step;
+    count = *pairCount;
+    total = *distortion;
+    zero = 0;
+    bits = zero;
+    escape = zero;
+    step = quantStep;
+    position = zero;
+    offset = quant->offset;
+    for (i = 0; i < *pairCount - 2; i += 2) {
+        position += pairs[i + 1] + 1;
+    }
+    if (count >= 2) {
+        int *table;
+
+        position += pairs[count - 1];
+        table = encoder->tables[encoder->tableIndex];
+        cost = fn_82F2A9C8(encoder, pairs[count - 1], pairs[count - 2], table,
+                           &bits, &escape);
+        value = coefficients[positions[position]];
+        if (value >= 0) {
+            level = pairs[*pairCount - 2];
+            reconstructed = level * step + offset;
+        } else {
+            level = pairs[*pairCount - 2];
+            reconstructed = level * step - offset;
+        }
+        error = value - (reconstructed << 4);
+        if ((encoder->noiseScale * encoder->noiseScale * cost << 8) - value * value + error * error > 0) {
+            pairs[*pairCount - 1] = (short)zero;
+            total -= error * error;
+            total += value * value;
+            pairs[*pairCount - 2] = (short)zero;
+            *pairCount -= 2;
+        }
+    }
+    *distortion = total;
+}

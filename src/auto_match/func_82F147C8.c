@@ -1,48 +1,50 @@
-extern unsigned int lbl_831B8D18;
+extern unsigned int lbl_831B8D18[];
 
+int __cdecl abs(int);
 
-void fn_82F147C8(unsigned __int64 param_1,int *param_2,unsigned int *param_3,unsigned int *param_4)
-
+static __forceinline void encodeLevel(int value, int *len, unsigned int *bits)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  
-  uVar2 = (unsigned __int64)((int)param_1 >> 0x1f);
-  uVar2 = (param_1 ^ uVar2) - uVar2;
-  if (uVar2 == 0) {
-    *param_3 = 0;
-    *param_2 = 0;
-  }
-  else {
-    iVar3 = (int)uVar2;
-    if (iVar3 < 3) {
-      iVar3 = 1;
-      uVar1 = (int)((uVar2 & 0xffffffff) << 1) - 2;
+    unsigned int sign;
+    int a;
+    int n;
+    unsigned int b;
+
+    sign = (value >> 16) & 1;
+    a = abs(value);
+    if (a == 0) {
+        *bits = 0;
+        *len = 0;
+        return;
+    }
+    if (a < 3) {
+        n = 1;
+        b = a * 2 - 2;
     }
     else {
-      if (iVar3 < 7) {
-        uVar2 = uVar2 - 3;
-        iVar3 = 2;
-      }
-      else if (iVar3 < 0xf) {
-        uVar2 = uVar2 - 7;
-        iVar3 = 3;
-      }
-      else if (iVar3 < 0x1f) {
-        uVar2 = uVar2 - 0xf;
-        iVar3 = 4;
-      }
-      else {
-        uVar2 = uVar2 - 0x1f;
-        iVar3 = 5;
-      }
-      uVar1 = (unsigned int)((uVar2 & 0xffffffff) << 1);
+        if (a < 7) {
+            a -= 3;
+            n = 2;
+        }
+        else if (a < 15) {
+            a -= 7;
+            n = 3;
+        }
+        else if (a < 31) {
+            a -= 15;
+            n = 4;
+        }
+        else {
+            a -= 31;
+            n = 5;
+        }
+        b = a << 1;
     }
-    *param_3 = uVar1 | (int)param_1 >> 0x10 & 1U;
-    *param_2 = iVar3;
-  }
-  *param_4 = *(unsigned int *)(&lbl_831B8D18 + *param_2 * 4);
-  return;
+    *bits = b | sign;
+    *len = n;
 }
 
+void fn_82F147C8(int value, int *len, unsigned int *bits, unsigned int *out)
+{
+    encodeLevel(value, len, bits);
+    *out = lbl_831B8D18[*len];
+}

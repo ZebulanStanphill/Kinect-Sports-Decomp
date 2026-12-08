@@ -1,64 +1,64 @@
-extern int fn_82A49AC8();
-extern int fn_82A5ED20();
-extern int fn_82A687F0();
-extern int fn_82A68878();
+typedef struct WaveFormat_82A4CEB0 {
+    unsigned short formatTag;
+    unsigned short channels;
+    unsigned int samplesPerSec;
+    unsigned int avgBytesPerSec;
+    unsigned short blockAlign;
+    unsigned short bitsPerSample;   /* 0x0e */
+    unsigned short size;            /* 0x10 */
+    unsigned short validBits;       /* 0x12 */
+} WaveFormat_82A4CEB0;
 
+typedef struct Obj_82A4CEB0 {
+    char pad0[0x20];
+    void *convert;              /* 0x20 */
+    void *mix;                  /* 0x24 */
+    unsigned int channels;      /* 0x28 */
+} Obj_82A4CEB0;
 
-__int64 fn_82A4CEB0(int param_1,unsigned __int64 param_2,int *param_3,unsigned __int64 param_4,int *param_5)
+extern int fn_82A5ED20(Obj_82A4CEB0 *self, int a, WaveFormat_82A4CEB0 **format, int b);
+extern void *fn_82A68878(void);
+extern unsigned short fn_82A49AC8(const WaveFormat_82A4CEB0 *format);
+extern void *fn_82A687F0(int type);
 
+int fn_82A4CEB0(Obj_82A4CEB0 *p, int unused, WaveFormat_82A4CEB0 **outFormat, int unused2,
+                WaveFormat_82A4CEB0 **inFormat)
 {
-  short sVar1;
-  __int64 lVar2;
-  unsigned int uVar4;
-  short sVar5;
-  unsigned __int64 uVar3;
-  short sVar6;
-  
-  *(unsigned int *)(param_1 + 0x20) = 0;
-  sVar1 = *(short *)(*param_5 + 0xe);
-  lVar2 = fn_82A5ED20(param_1,1,param_3,1);
-  if (-1 < lVar2) {
-    *(unsigned int *)(param_1 + 0x28) = (unsigned int)*(unsigned short *)(*param_3 + 2);
-    sVar6 = sVar1;
-    if (*(short *)*param_5 == -2) {
-      sVar6 = ((short *)*param_5)[9];
-    }
-    uVar4 = fn_82A68878();
-    *(unsigned int *)(param_1 + 0x24) = uVar4;
-    sVar5 = fn_82A49AC8(*param_5);
-    if (sVar5 == 1) {
-      if (sVar1 == 0x20) {
-        if (sVar6 == 0x20) {
-          uVar3 = 6;
-        }
-        else if (sVar6 == 0x18) {
-          uVar3 = 5;
-        }
-        else {
-          uVar3 = 3;
-        }
-      }
-      else if (sVar1 == 0x18) {
-        if (sVar6 == 0x18) {
-          uVar3 = 4;
-        }
-        else {
-          uVar3 = 2;
-        }
-      }
-      else if (sVar1 == 0x10) {
-        uVar3 = 1;
-      }
-      else {
-        uVar3 = 0;
-      }
-    }
-    else {
-      uVar3 = 7;
-    }
-    uVar4 = fn_82A687F0(uVar3);
-    *(unsigned int *)(param_1 + 0x20) = uVar4;
-  }
-  return lVar2;
-}
+    unsigned int bits;
+    unsigned int valid;
+    int hr;
+    int type;
 
+    p->convert = 0;
+    bits = (*inFormat)->bitsPerSample;
+    valid = bits;
+    hr = fn_82A5ED20(p, 1, outFormat, 1);
+    if (hr >= 0) {
+        p->channels = (*outFormat)->channels;
+        if ((*inFormat)->formatTag == 0xfffe)
+            valid = (*inFormat)->validBits;
+        p->mix = fn_82A68878();
+        if (fn_82A49AC8(*inFormat) == 1) {
+            type = 0;
+            if (bits == 0x20) {
+                if (valid == 0x20)
+                    type = 6;
+                else if (valid == 0x18)
+                    type = 5;
+                else
+                    type = 3;
+            } else if (bits == 0x18) {
+                if (valid == 0x18)
+                    type = 4;
+                else
+                    type = 2;
+            } else if (bits == 0x10) {
+                type = 1;
+            }
+        } else {
+            type = 7;
+        }
+        p->convert = fn_82A687F0(type);
+    }
+    return hr;
+}

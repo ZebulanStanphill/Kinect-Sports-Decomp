@@ -1,86 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82547C80();
-extern float fn_82809950();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_832976F4[];
+typedef struct Queue_8241F838 {
+    char pad0[0xd0];
+    char sounds[1]; /* 0xd0 */
+} Queue_8241F838;
 
-double fn_8241F838(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1)
+typedef struct Game_8241F838 Game_8241F838;
+
+typedef struct Lane_8241F838 {
+    Game_8241F838 *game; /* 0x000 */
+    char pad4[0x1cc];
+    float center;        /* 0x1d0 */
+} Lane_8241F838;
+
+struct Game_8241F838 {
+    char pad0[0x29c];
+    float spacing;              /* 0x029c */
+    char pad2a0[0x670 - 0x2a0];
+    int first;                  /* 0x0670 */
+    int end;                    /* 0x0674 */
+    char pad678[0x2b20 - 0x678];
+    Lane_8241F838 *activeLane;  /* 0x2b20 */
+    char pad2b24[0x2bf8 - 0x2b24];
+    Queue_8241F838 **queue;     /* 0x2bf8 */
+};
+
+extern int lbl_832976F4;
+extern float fn_82809950(float x); /* sinf */
+extern void fn_82547C80(void *queue, unsigned char sound, unsigned char play);
+
+/* Finds the slot under position.x and returns its left and right edges. */
+void fn_8241F838(Lane_8241F838 *self, __vector4 position, float *left, float *right)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    Game_8241F838 *game = self->game;
+    float width = fn_82809950(0.5235988f) * game->spacing;
+    float origin;
+    int first;
+    int last;
+    int slot;
 
-    r27 = (unsigned int)&lbl_8218E8E8;
-    r31 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3;
-    r12 = 176;
-    *(__vector4 *)(stack + (176)) = v1;
-    r11 = (unsigned int)&lbl_8218E8E8;
-    r29 = r4;
-    r28 = r5;
-    f1 = (double)(*(const float *)(((char *)(r11) + (10528))));
-    f1 = fn_82809950(f1);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r8 = (unsigned int)&lbl_832976F4;
-    f0 = (double)(*(const float *)(((char *)(r31) + (668))));
-    f0 = (double)(float)(f1 * f0);
-    f12 = (double)(*(const float *)(((char *)(r30) + (464))));
-    f11 = (double)(*(const float *)((stack + (176))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1648))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1652))));
-    r8 = (unsigned int)(*(const unsigned int *)((&lbl_832976F4)));
-    r7 = r9 - r10;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r8);
-    f10 = (double)(*(const double *)((stack + (80))));
-    f10 = ((double)(float)(f10));
-    f13 = (double)(float)(f10 * f13);
-    f13 = (double)(float)(-(f13 * f0 - f12));
-    f12 = (double)(float)(f11 - f13);
-    f12 = (double)(float)(f12 / f0);
-    *(double *)((stack + (80))) = (double)(f12);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r31 = r8 + r10;
-    r10 = (r10 & 0xFFFFFFFFu);
-    if (((r8) == (0))) goto L_8241F900;
-    r9 = r9 + (-1);
-    if (((int)(r31) < (int)(r10))) goto L_8241F8E8;
-    r10 = r31;
-L_8241F8E8:
-    if (((int)(r10) >= (int)(r9))) goto L_8241F8F8;
-    r31 = r10;
-    goto L_8241F914;
-L_8241F8F8:
-    r31 = r9;
-    goto L_8241F914;
-L_8241F900:
-    if (((int)(r31) < (int)(r10))) goto L_8241F96C;
-    r10 = r9 + (-1);
-    if (((int)(r31) > (int)(r10))) goto L_8241F96C;
-L_8241F914:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11040))));
-    if (((r30) != (r10))) goto L_8241F938;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11256))));
-    r5 = 1;
-    r4 = (r31 & 0xFFu);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r11 + (208);
-    r3 = (unsigned int)fn_82547C80(r3, r4, r5);
-L_8241F938:
-    r11 = r31;
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f12 = (double)(*(const double *)((stack + (80))));
-    r11 = (unsigned int)&lbl_821CA45C;
-    f11 = ((double)(float)(f12));
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f12 = (double)(float)(f11 + f12);
-    f11 = (double)(float)(f11 * f0 + f13);
-    *(float *)((r29)) = (float)(f11);
-    f0 = (double)(float)(f12 * f0 + f13);
-    *(float *)((r28)) = (float)(f0);
-L_8241F96C:
-    return f1;
+    game = self->game;
+    first = game->first;
+    last = game->end;
+    origin = self->center - width * ((float)(unsigned int)(last - first) * 0.5f);
+    slot = (int)((position.vector4_f32[0] - origin) / width) + first;
+    if (lbl_832976F4 != 0) {
+        int maximum = last - 1;
+        int clamped = slot >= first ? slot : first;
+
+        slot = clamped < maximum ? clamped : maximum;
+    } else if (slot < first || slot > last - 1) {
+        return;
+    }
+    if (self == game->activeLane) {
+        fn_82547C80((*game->queue)->sounds, (unsigned char)slot, 1);
+    }
+    *left = (float)slot * width + origin;
+    *right = ((float)slot + 1.0f) * width + origin;
 }

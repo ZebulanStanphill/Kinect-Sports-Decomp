@@ -1,52 +1,27 @@
-extern int fn_828223C8();
-extern int fn_82829830();
-extern int fwrite();
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-
-
-unsigned int fn_82831CE8(int param_1,unsigned __int64 param_2)
-
-{
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  int *piVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  int aiStack_60;
-  struct { unsigned int first; unsigned int second; } stack_pair_58;
-
-  
-  iVar3 = param_1 + 0x2fc;
-  do {
-    do {
-      fn_828223C8(iVar3,&aiStack_60);
-      iVar3 = aiStack_60;
-      if (aiStack_60 == 0) {
-        return 0;
-      }
-      piVar5 = (int *)(aiStack_60 + 0x48);
-      iVar1 = (((int *)*piVar5)[1] - *(int *)*piVar5) / 0x14;
-    } while (iVar1 == 0);
-    if (iVar1 != 0) {
-      puVar4 = (unsigned int *)(aiStack_60 + 0xc);
-      iVar2 = 0;
-      lVar6 = (__int64)iVar1;
-      do {
-        puVar7 = (unsigned int *)(*(int *)*piVar5 + iVar2);
-        stack_pair_58.first = puVar7[2];
-        fn_82829830(iVar3,&stack_pair_58.first);
-        lVar6 = lVar6 + -1;
-        iVar2 = iVar2 + 0x14;
-        *puVar7 = *puVar4;
-        puVar7[2] = stack_pair_58.second;
-      } while (lVar6 != 0);
-    }
-    iVar2 = fwrite(*(unsigned int *)*piVar5,0x14,(__int64)iVar1,param_2);
-    iVar3 = aiStack_60;
-  } while (iVar2 == iVar1);
-  return 1;
+typedef struct Entry_82831CE8 { unsigned int a,b,key,d,e; } Entry_82831CE8;
+typedef struct Vec_82831CE8 { char *begin,*end; } Vec_82831CE8;
+typedef struct Node_82831CE8 { char pad[12]; unsigned int value; char gap[56]; Vec_82831CE8 *entries; } Node_82831CE8;
+extern void fn_828223C8(void *,Node_82831CE8 **);
+extern void fn_82829830(Node_82831CE8 *,unsigned int *);
+extern unsigned int fwrite(void *,unsigned int,unsigned int,void *);
+static __forceinline unsigned int Size(Vec_82831CE8 **v) { return ((*v)->end-(*v)->begin)/20; }
+static __forceinline int Nonzero(unsigned int n) { if(n) return 1; return 0; }
+unsigned int fn_82831CE8(char *self,void *stream) {
+ Node_82831CE8 *node; unsigned int pair[2]; void *cursor=self+0x2fc;
+ for(;;) {
+  unsigned int count; Vec_82831CE8 **vec;
+  fn_828223C8(cursor,&node); if(!node) return 0;
+  { Node_82831CE8 *current=node;
+  vec=&node->entries; count=Size(vec);
+  if(Nonzero(count)) {
+   if(count) { unsigned int *value=&node->value; int offset=0,remaining=count;
+    do { Entry_82831CE8 *entry=(Entry_82831CE8 *)((*vec)->begin+offset);
+     pair[0]=entry->key; fn_82829830(current,pair); entry->a=*value; entry->key=pair[1];
+     offset+=20;
+    } while(--remaining);
+   }
+   if(fwrite((*vec)->begin,20,count,stream)!=count) return 1;
+  }
+  } cursor=node;
+ }
 }
-

@@ -1,93 +1,71 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82379660();
-extern float fn_8255DA40();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CA45C[];
-extern float lbl_831D1B28;
-extern float ltcg_pool_0_0f;
+double fabs(double x);
 
-double fn_82379818(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Vector3_82379818 {
+    float x; /* 0x0 */
+    float y; /* 0x4 */
+    float z; /* 0x8 */
+} Vector3_82379818;
+
+typedef struct Ball_82379818 {
+    void *body; /* 0x00 */
+    char pad04[0x20 - 0x4];
+    __vector4 position; /* 0x20 */
+    __vector4 velocity; /* 0x30 */
+} Ball_82379818;
+
+typedef struct Court_82379818 {
+    char pad00[0x3c];
+    float lowBottom;  /* 0x3c */
+    float lowTop;     /* 0x40 */
+    float highBottom; /* 0x44 */
+    float highTop;    /* 0x48 */
+    float netZ;       /* 0x4c */
+} Court_82379818;
+
+extern Court_82379818 lbl_831D1B28;
+
+extern Vector3_82379818 fn_82379660(Ball_82379818 *ball, float time);
+extern float fn_8255DA40(void *body);
+
+/* Returns the time until the ball reaches the net plane (-1 if it does not move towards it) and flags
+   whether it passes high over the net, through the low band or below it. */
+float fn_82379818(Ball_82379818 *ball, int *high, int *low, int *under)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f6 = 0.0, f7 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0;
+    __vector4 velocity = ball->velocity;
+    __vector4 position = ball->position;
+    float time;
 
-    r11 = 48;
-    r9 = ((unsigned int)stack) + (80);
-    r7 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&lbl_82192730;
-    r8 = 32;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (48)));
-    r10 = (unsigned int)&lbl_82192730;
-    *(__vector4 *)(r9) = v0;
-    r11 = 0;
-    f12 = (double)(*(const float *)((stack + (88))));
-    f13 = (f12 < 0.0 ? -f12 : f12);
-    f0 = (double)(*(const float *)(((char *)(r10) + (-15136))));
-    r31 = r3;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    r30 = r4;
-    r29 = r6;
-    *(unsigned int *)((r4)) = (unsigned int)(r11);
-    *(unsigned int *)((r5)) = (unsigned int)(r11);
-    *(__vector4 *)(r7) = v0;
-    *(unsigned int *)((r6)) = (unsigned int)(r11);
-    if (((f13) >= (f0))) goto L_82379884;
-    f1 = (double)(*(const float *)(((char *)(r10) + (4))));
-    goto L_82379950;
-L_82379884:
-    r11 = (unsigned int)&lbl_831D1B28;
-    f11 = (double)(*(const float *)((stack + (88))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r28 = (unsigned int)&lbl_831D1B28;
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(*(const float *)(((char *)(r28) + (76))));
-    f0 = (double)(float)(f0 - f11);
-    f6 = (double)(float)(f0 / f12);
-    if (((f6) <= (f13))) goto L_8237994C;
-    r4 = r31;
-    f1 = f6;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82379660(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    f7 = (double)(*(const float *)(((char *)(r3) + (4))));
-    if (((r11) == (0))) goto L_823798D8;
-    r3 = r11;
-    f1 = fn_8255DA40(r3);
-    goto L_823798E4;
-L_823798D8:
-    r11 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f1 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_823798E4:
-    f0 = (double)(*(const float *)(((char *)(r28) + (68))));
-    f0 = (double)(float)(f0 + f1);
-    if (((f7) < (f0))) goto L_82379910;
-    f0 = (double)(*(const float *)(((char *)(r28) + (72))));
-    f0 = (double)(float)(f0 + f1);
-    if (((f7) >= (f0))) goto L_82379910;
-    r11 = 1;
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    goto L_8237994C;
-L_82379910:
-    f0 = (double)(*(const float *)(((char *)(r28) + (60))));
-    f0 = (double)(float)(f0 - f1);
-    if (((f7) < (f0))) goto L_8237993C;
-    f13 = (double)(*(const float *)(((char *)(r28) + (64))));
-    f13 = (double)(float)(f13 + f1);
-    if (((f7) >= (f13))) goto L_8237993C;
-    r11 = 1;
-    *(unsigned int *)((r5)) = (unsigned int)(r11);
-    goto L_8237994C;
-L_8237993C:
-    if (((f7) >= (f0))) goto L_8237994C;
-    r11 = 1;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-L_8237994C:
-    f1 = f6;
-L_82379950:
-    return f1;
+    *high = 0;
+    *low = 0;
+    *under = 0;
+    if (fabs(velocity.vector4_f32[2]) < 1e-05f) {
+        return -1.0f;
+    }
+    time = (lbl_831D1B28.netZ - position.vector4_f32[2]) / velocity.vector4_f32[2];
+    if (time > 0.0f) {
+        float height = fn_82379660(ball, time).y;
+        float radius;
+        float bottom;
+
+        if (ball->body != 0) {
+            radius = fn_8255DA40(ball->body);
+        } else {
+            radius = 1.0f;
+        }
+        if (height >= lbl_831D1B28.highBottom + radius && height < lbl_831D1B28.highTop + radius) {
+            *high = 1;
+        } else {
+            bottom = lbl_831D1B28.lowBottom - radius;
+            if (height >= bottom && height < lbl_831D1B28.lowTop + radius) {
+                *low = 1;
+            } else if (height < bottom) {
+                *under = 1;
+            }
+        }
+    }
+    return time;
 }

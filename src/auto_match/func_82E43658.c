@@ -1,81 +1,85 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Stream_82E43658 Stream_82E43658;
+typedef struct Decoder_82E43658 Decoder_82E43658;
 
-extern unsigned int lbl_820ED018;
-extern unsigned int lbl_820ED028;
+typedef struct StreamVtbl_82E43658 {
+    void *slot0;
+    void *slot4;
+    void *slot8;
+    int (*Lock)(Stream_82E43658 *self, unsigned char **data, int flags, unsigned int *size);
+    int (*Unlock)(Stream_82E43658 *self);
+} StreamVtbl_82E43658;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+struct Stream_82E43658 {
+    StreamVtbl_82E43658 *vt;
+};
 
-longlong fn_82E43658(int param_1,int *param_2,longlong *param_3)
+typedef struct DecoderVtbl_82E43658 {
+    void *slot0;
+    void *slot4;
+    void *slot8;
+    void *slotC;
+    void *slot10;
+    void *slot14;
+    int (*Decode)(Decoder_82E43658 *self, unsigned char *data, unsigned int size,
+                  unsigned char *header, __int64 *value);
+} DecoderVtbl_82E43658;
 
+struct Decoder_82E43658 {
+    DecoderVtbl_82E43658 *vt;
+};
+
+typedef struct Obj_82E43658 {
+    unsigned char pad[0x18];
+    Decoder_82E43658 *decoder;
+} Obj_82E43658;
+
+extern unsigned char lbl_820ED018[16];
+
+int fn_82E43658(Obj_82E43658 *self, Stream_82E43658 *stream, __int64 *out)
 {
-  byte bVar1;
-  byte bVar2;
-  longlong lVar3;
-  byte *pbVar4;
-  dword *pdVar5;
-  uint uStack_50;
-  undefined4 uStack_4c;
-  longlong lStack_48;
-  byte abStack_40 [24];
-  
-  uStack_4c = 0;
-  uStack_50 = 0;
-  lStack_48 = 0;
-  if ((param_2 == (int *)0x0) || (param_3 == (longlong *)0x0)) {
-    lVar3 = -0x7ff8ffa9;
-  }
-  else if (*(int *)(param_1 + 0x18) == 0) {
-    lVar3 = -0x3ff2c94e;
-  }
-  else {
-    lVar3 = (**(code **)(*param_2 + 0xc))(param_2,&uStack_4c,0,&uStack_50);
-    if (-1 < (int)lVar3) {
-      *param_3 = 0;
-      if (uStack_50 < 0x18) {
-        lVar3 = -0x3ff2c94f;
-      }
-      else {
-        lVar3 = (**(code **)(**(int **)(param_1 + 0x18) + 0x18))
-                          (*(int **)(param_1 + 0x18),uStack_4c,uStack_50,abStack_40,&lStack_48);
-        if (-1 < lVar3) {
-          pbVar4 = abStack_40;
-          pdVar5 = &lbl_820ED018;
-          do {
-            bVar1 = *(byte *)pdVar5;
-            bVar2 = *pbVar4;
-            if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-            pdVar5 = (dword *)((int)pdVar5 + 1);
-            pbVar4 = pbVar4 + 1;
-          } while (pdVar5 != (dword *)&lbl_820ED028);
-          if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-            *param_3 = lStack_48 + 0x32;
-          }
-          else {
-            lVar3 = -0x3ff2c566;
-          }
-        }
-      }
-      (**(code **)(*param_2 + 0x10))(param_2);
+    unsigned char *data = 0;
+    unsigned int size = 0;
+    __int64 value = 0;
+    unsigned char header[32];
+    int hr;
+    const unsigned char *a;
+    const unsigned char *b;
+    int d;
+    int i;
+
+    if (stream == 0 || out == 0) {
+        return 0x80070057;
     }
-  }
-  return lVar3;
+    if (self->decoder == 0) {
+        return 0xC00D36B2;
+    }
+    hr = stream->vt->Lock(stream, &data, 0, &size);
+    if (hr < 0) {
+        return hr;
+    }
+    *out = 0;
+    if (size < 0x18) {
+        hr = 0xC00D36B1;
+    } else {
+        hr = self->decoder->vt->Decode(self->decoder, data, size, header, &value);
+        if (hr >= 0) {
+            a = lbl_820ED018;
+            b = header;
+            i = 0;
+            do {
+                d = a[i] - b[i];
+                if (d != 0) {
+                    break;
+                }
+                i++;
+            } while (i != 16);
+            if (d == 0) {
+                *out = value + 0x32;
+            } else {
+                hr = 0xC00D3A9A;
+            }
+        }
+    }
+    stream->vt->Unlock(stream);
+    return hr;
 }

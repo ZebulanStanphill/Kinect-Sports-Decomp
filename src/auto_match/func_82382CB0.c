@@ -1,96 +1,108 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Effect_82382CB0 {
+    char pad0[0xd4];
+    int enabled;
+    char padd8[8];
+    float first;
+    float second;
+} Effect_82382CB0;
 
-extern unsigned int DAT_831d1c34;
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern int fn_822B9390();
-extern void fn_822CFD30();
-extern int fn_82373530();
-extern int fn_82374268();
-extern int fn_82383000();
+typedef struct Action_82382CB0 {
+    void *target;
+    char pad4[0x98];
+    int enabled;
+    int state;
+    char pada4[0x2180 - 0xa4];
+    unsigned int player;
+} Action_82382CB0;
+
+typedef struct Handle_82382CB0 {
+    void *object;
+    void *count;
+} Handle_82382CB0;
+
+typedef struct Config_82382CB0 {
+    void **entries;
+    char pad4[0xc];
+    unsigned int index;
+} Config_82382CB0;
+
+typedef struct Sport_82382CB0 {
+    char pad0[8];
+    Config_82382CB0 ***config;
+    char padc[0x1d8];
+    unsigned int index;
+} Sport_82382CB0;
+
+typedef struct Owner_82382CB0 {
+    char pad0[0x80];
+    Sport_82382CB0 *sport;
+} Owner_82382CB0;
+
+typedef struct Candidate_82382CB0 {
+    char pad0[0x3c];
+    int state;
+} Candidate_82382CB0;
+
+typedef struct Group_82382CB0 {
+    char pad0[0xf0];
+    Candidate_82382CB0 *candidate;
+} Group_82382CB0;
+
+typedef struct Result_82382CB0 {
+    char pad0[0x24];
+    Group_82382CB0 *group;
+    char pad28[0xf4];
+    void *controller;
+} Result_82382CB0;
+
 extern unsigned int lbl_83276558;
+extern void fn_822315A0(void *count);
+extern Result_82382CB0 *fn_822ABA88(void *entry, unsigned int key);
+extern void fn_822B9390(void *controller, void *target, unsigned int flags);
+extern void fn_822CFD30(Result_82382CB0 *object);
+extern unsigned int fn_82373530(Sport_82382CB0 *sport);
+extern void fn_82374268(Handle_82382CB0 *out, Sport_82382CB0 *sport, int a, int b, unsigned int index);
+extern Handle_82382CB0 *fn_82383000(Handle_82382CB0 *out, Owner_82382CB0 *self);
 
-/* WARNING: Inlined function: __savegprlr_26 */
-
-void fn_82382CB0(int param_1,undefined8 param_2,undefined4 param_3)
-
+void fn_82382CB0(Owner_82382CB0 *self, unsigned int index, unsigned int player)
 {
-  int iVar1;
-  int *piVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  uint uVar5;
-  void *pvVar6;
-  int iVar7;
-  undefined4 *puStack_50;
-  void *pvStack_4c;
-  undefined1 auStack_48 [4];
-  void *pvStack_44;
-  undefined1 auStack_40 [4];
-  void *pvStack_3c;
-  
-  iVar1 = *(int *)(param_1 + 0x80);
-  if (iVar1 != 0) {
-    piVar2 = *(int **)(*(int *)(iVar1 + 0x1e4) * 4 + **(int **)(iVar1 + 8));
-    piVar4 = (int *)fn_82383000(auStack_48,param_1);
-    iVar7 = *piVar4;
-    if (pvStack_44 != (void *)0x0) {
-      fn_822315A0(pvStack_44);
+    Sport_82382CB0 *sport = self->sport;
+    if (sport) {
+        Handle_82382CB0 action;
+        Handle_82382CB0 probe;
+        Handle_82382CB0 effect;
+        Config_82382CB0 *config = (*sport->config)[sport->index];
+        unsigned char hasEffect = fn_82383000(&probe, self)->object != 0;
+        Action_82382CB0 *target;
+        Result_82382CB0 *result;
+        unsigned int key;
+        int state;
+
+        if (probe.count)
+            fn_822315A0(probe.count);
+        if (hasEffect) {
+            Effect_82382CB0 *item = fn_82383000(&effect, self)->object;
+            item->enabled = 1;
+            item->first = 1.1f;
+            item->second = 1.1f;
+            if (effect.count)
+                fn_822315A0(effect.count);
+        }
+        fn_82374268(&action, sport, 0, 0, index);
+        lbl_83276558 = index + 1;
+        target = action.object;
+        target->player = player;
+        key = fn_82373530(sport);
+        result = fn_822ABA88(config->entries[config->index], key);
+        state = (int)result->group;
+        if (state != 0)
+            state = result->group->candidate ? result->group->candidate->state : 1;
+        fn_822B9390(result->controller, target->target, 0x20 + (state == 0));
+        target->enabled = 1;
+        target->state = 0;
+        key = fn_82373530(sport);
+        fn_822CFD30(fn_822ABA88(config->entries[config->index], key));
+        if (action.count)
+            fn_822315A0(action.count);
     }
-    if (iVar7 != 0) {
-      piVar4 = (int *)fn_82383000(auStack_40,param_1);
-      uVar3 = DAT_831d1c34;
-      iVar7 = *piVar4;
-      *(undefined4 *)(iVar7 + 0xd4) = 1;
-      *(undefined4 *)(iVar7 + 0xe0) = uVar3;
-      *(undefined4 *)(iVar7 + 0xe4) = uVar3;
-      if (pvStack_3c != (void *)0x0) {
-        fn_822315A0(pvStack_3c);
-      }
-    }
-    fn_82374268(&puStack_50,iVar1,0,0,param_2);
-    lbl_83276558 = (int)param_2 + 1;
-    puStack_50[0x860] = param_3;
-    uVar5 = fn_82373530(iVar1);
-    uVar5 = fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),uVar5);
-    iVar7 = 0;
-    if (*(int *)(uVar5 + 0x24) != 0) {
-      iVar7 = *(int *)(*(int *)(uVar5 + 0x24) + 0xf0);
-      if (iVar7 == 0) {
-        iVar7 = 1;
-      }
-      else {
-        iVar7 = *(int *)(iVar7 + 0x3c);
-      }
-    }
-    fn_822B9390(*(undefined4 *)(uVar5 + 0x11c),*puStack_50,(iVar7 == 0) + ' ');
-    puStack_50[0x27] = 1;
-    puStack_50[0x28] = 0;
-    uVar5 = fn_82373530(iVar1);
-    pvVar6 = (void *)fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),uVar5);
-    fn_822CFD30(pvVar6);
-    if (pvStack_4c != (void *)0x0) {
-      fn_822315A0(pvStack_4c);
-    }
-  }
-  return;
 }

@@ -1,90 +1,89 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_30;
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern int fn_8268B330();
-extern int fn_8268B508();
-extern int fn_8268B610();
-extern int fn_826A70D0();
-extern unsigned int lbl_831E7E64;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct DataDesc_826F8298 {
+    unsigned int size; /* 0x0 */
+    long refCount;     /* 0x4 */
+    char data[1];      /* 0x8 */
+} DataDesc_826F8298;
 
+typedef struct String_826F8298 {
+    unsigned int heapTypeBits; /* 0x0 */
+} String_826F8298;
 
-unsigned __int64 fn_826F8298(int *param_1,unsigned __int64 param_2,unsigned int *param_3)
+struct File_826F8298;
 
+typedef struct FileVt_826F8298 {
+    char pad0[0x18];
+    int (*getLength)(struct File_826F8298 *self); /* 0x18 */
+    char pad1c[0xc];
+    int (*read)(struct File_826F8298 *self, void *buffer, int size); /* 0x28 */
+} FileVt_826F8298;
+
+typedef struct File_826F8298 {
+    FileVt_826F8298 *vt;
+} File_826F8298;
+
+extern void *lbl_831E7E64;
+extern long _InterlockedExchangeAdd(long *value, long amount);
+extern void fn_8268B330(String_826F8298 *self);
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void fn_8268B508(String_826F8298 *self, const unsigned short *text);
+extern void fn_8268B610(String_826F8298 *self, const char *text, int length);
+extern void fn_826A70D0(const char *text, unsigned int length, void *target);
+extern void fn_8267BE38(void *data);
+
+static __forceinline DataDesc_826F8298 *GetData(const String_826F8298 *self)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  unsigned short *puVar3;
-  unsigned short *puVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  unsigned int *puVar7;
-  char in_RESERVE;
-  unsigned char bVar8;
-  unsigned int auStack_30 [12];
-  
-  uVar1 = (**(int (***)())(*param_1 + 0x18))();
-  uVar2 = (unsigned int)uVar1;
-  *param_3 = uVar2;
-  bVar8 = (uVar2 == 0) << 1;
-  if (uVar2 == 0) {
-    return uVar1;
-  }
-  fn_8268B330(auStack_30);
-  puVar3 = (unsigned short *)fn_8267B890(lbl_831E7E64,*param_3,0);
-  (**(int (***)())(*param_1 + 0x28))(param_1,puVar3,*param_3);
-  uVar2 = *param_3;
-  uVar5 = (unsigned __int64)uVar2;
-  if (*puVar3 == 0xfffe) {
-    lVar6 = (__int64)((int)uVar2 >> 1) + (unsigned __int64)((int)uVar2 < 0 && (uVar2 & 1) != 0) + -1;
-    bVar8 = (lVar6 == 0) << 1;
-    puVar4 = puVar3;
-    if (0 < lVar6) {
-      do {
-        puVar4[1] = puVar4[1] << 8 | puVar4[1] >> 8;
-        lVar6 = lVar6 + -1;
-        puVar4 = puVar4 + 1;
-      } while (lVar6 != 0);
-    }
-  }
-  else {
-    if (*puVar3 != 0xfeff) {
-      puVar4 = puVar3;
-      if ((((2 < (int)uVar2) && (*(char *)puVar3 == -0x11)) && ((char)*puVar3 == -0x45)) &&
-         (*(char *)(puVar3 + 1) == -0x41)) {
-        uVar5 = uVar5 - 3;
-        puVar4 = (unsigned short *)((int)puVar3 + 3);
-      }
-      fn_8268B610(auStack_30,puVar4,uVar5);
-      goto LAB_826f83cc;
-    }
-    lVar6 = (__int64)((int)uVar2 >> 1) + (unsigned __int64)((int)uVar2 < 0 && (uVar2 & 1) != 0) + -1;
-    bVar8 = (lVar6 == 0) << 1;
-    if (0 < lVar6) {
-      do {
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-    }
-  }
-  fn_8268B508(auStack_30,puVar3 + 1);
-LAB_826f83cc:
-  fn_826A70D0((unsigned int *)(auStack_30[0] & 0xfffffffc) + 2,
-                    *(unsigned int *)(auStack_30[0] & 0xfffffffc) & 0x7fffffff,param_2);
-  fn_8267BE38(puVar3);
-  lVar6 = ((unsigned __int64)auStack_30[0] & 0xfffffffc) + 4;
-  do {
-    puVar7 = (unsigned int *)lVar6;
-    uVar5 = (unsigned __int64)*puVar7;
-    if (in_RESERVE != '\0') {
-      uVar2 = storeWordConditionalIndexed(uVar5 - 1,0,lVar6);
-      *puVar7 = uVar2;
-      bVar8 = 2;
-    }
-  } while (!(bool)(bVar8 >> 1 & 1));
-  if (uVar5 == 1) {
-    fn_8267BE38();
-  }
-  return 1;
+    return (DataDesc_826F8298 *)(self->heapTypeBits & ~3u);
 }
 
+int fn_826F8298(File_826F8298 *file, void *target, int *size)
+{
+    String_826F8298 text;
+    unsigned short *buffer;
+    unsigned short *p;
+    const char *bytes;
+    int length;
+    int i;
+    int count;
+    DataDesc_826F8298 *data;
+
+    *size = file->vt->getLength(file);
+    if (*size == 0) {
+        return 0;
+    }
+    fn_8268B330(&text);
+    buffer = (unsigned short *)fn_8267B890(lbl_831E7E64, *size, 0);
+    file->vt->read(file, buffer, *size);
+    length = *size;
+    if (buffer[0] == 0xfffe) {
+        count = length / 2 - 1;
+        p = buffer + 1;
+        for (i = 0; i < count; i++) {
+            p[i] = (p[i] << 8) | (p[i] >> 8);
+        }
+        fn_8268B508(&text, buffer + 1);
+    } else if (buffer[0] == 0xfeff) {
+        count = length / 2 - 1;
+        p = buffer + 1;
+        for (i = 0; i < count; i++) {
+            p[i] = p[i];
+        }
+        fn_8268B508(&text, buffer + 1);
+    } else {
+        if (length > 2 && ((unsigned char *)buffer)[0] == 0xef && ((unsigned char *)buffer)[1] == 0xbb &&
+            ((unsigned char *)buffer)[2] == 0xbf) {
+            length -= 3;
+            bytes = (const char *)buffer + 3;
+        } else {
+            bytes = (const char *)buffer;
+        }
+        fn_8268B610(&text, bytes, length);
+    }
+    data = GetData(&text);
+    fn_826A70D0(data->data, data->size & 0x7fffffff, target);
+    fn_8267BE38(buffer);
+    data = GetData(&text);
+    if (_InterlockedExchangeAdd(&data->refCount, -1) - 1 == 0) {
+        fn_8267BE38(data);
+    }
+    return 1;
+}

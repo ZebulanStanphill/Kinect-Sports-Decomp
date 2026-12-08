@@ -1,277 +1,52 @@
-#include "xdk/vectorintrinsics.h"
+int abs(int value);
 
-extern int fn_82EF8B10();
+extern int fn_82EF8B10(const unsigned char *current, int currentStride, const unsigned char *reference,
+                       int referenceStride, int best);
 
-void fn_82EF8DF0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+int fn_82EF8DF0(const unsigned char *current, int currentStride, const unsigned char *reference,
+                int referenceStride, int rows, int best)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    const unsigned char *current2;
+    const unsigned char *reference2;
+    int sum;
+    int step;
+    int limit;
+    int row;
 
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (284))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r8);
-    if (((r7) != (8))) goto L_82EF9224;
-    r11 = (unsigned int)((int)r8 * (14));
-    r10 = (unsigned int)((int)r11 >> 6);
-    r9 = (r6 << 2);
-    r10 = (r4 << 2);
-    r7 = (r11 << 1);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r10 = r10 + r3;
-    r6 = r11 + r7;
-    r7 = r9 + r5;
-    r29 = r8 - r6;
-    r31 = 0;
-    r30 = 4;
-    r11 = r3 + (14);
-    r9 = r5 + (14);
-    r10 = r10 + (14);
-    r7 = r7 + (14);
-L_82EF8E54:
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-14))));
-    r30 = r30 + (-1);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-14))));
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-13))));
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-13))));
-    r3 = r6 - r8;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-12))));
-    r6 = r4 - r5;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-12))));
-    r4 = (unsigned int)((int)r3 >> 31);
-    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-11))));
-    r27 = (unsigned int)((int)r6 >> 31);
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-11))));
-    r8 = r5 - r8;
-    r24 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-10))));
-    r5 = (r3 ^ r4);
-    r25 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-10))));
-    r3 = (r6 ^ r27);
-    r22 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-9))));
-    r23 = (unsigned int)((int)r8 >> 31);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-9))));
-    r28 = r26 - r28;
-    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-8))));
-    r5 = r5 - r4;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-7))));
-    r3 = r3 - r27;
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-8))));
-    r8 = (r8 ^ r23);
-    r21 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-7))));
-    r20 = (unsigned int)((int)r28 >> 31);
-    r19 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-6))));
-    r5 = r5 + r3;
-    r18 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-6))));
-    r25 = r24 - r25;
-    r24 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-5))));
-    r3 = r8 - r23;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-5))));
-    r28 = (r28 ^ r20);
-    r23 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-4))));
-    r17 = (unsigned int)((int)r25 >> 31);
-    r16 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-4))));
-    r5 = r5 + r3;
-    r15 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-3))));
-    r6 = r22 - r6;
-    r22 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-3))));
-    r3 = r28 - r20;
-    r28 = (r25 ^ r17);
-    r25 = (unsigned int)((int)r6 >> 31);
-    r5 = r5 + r3;
-    r27 = r27 - r26;
-    r3 = r28 - r17;
-    r6 = (r6 ^ r25);
-    r28 = (unsigned int)((int)r27 >> 31);
-    r5 = r5 + r3;
-    r4 = r21 - r4;
-    r3 = r6 - r25;
-    r6 = (r27 ^ r28);
-    r27 = (unsigned int)((int)r4 >> 31);
-    r5 = r5 + r3;
-    r26 = r18 - r19;
-    r3 = r6 - r28;
-    r4 = (r4 ^ r27);
-    r6 = (unsigned int)((int)r26 >> 31);
-    r5 = r5 + r3;
-    r8 = r8 - r24;
-    r3 = r4 - r27;
-    r4 = (r26 ^ r6);
-    r28 = (unsigned int)((int)r8 >> 31);
-    r5 = r5 + r3;
-    r27 = r16 - r23;
-    r3 = r4 - r6;
-    r8 = (r8 ^ r28);
-    r6 = (unsigned int)((int)r27 >> 31);
-    r5 = r5 + r3;
-    r3 = r8 - r28;
-    r4 = (r27 ^ r6);
-    r5 = r5 + r3;
-    r3 = r4 - r6;
-    r8 = r22 - r15;
-    r5 = r5 + r3;
-    r6 = (unsigned int)((int)r8 >> 31);
-    r3 = (r8 ^ r6);
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-2))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-2))));
-    r3 = r3 - r6;
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (-1))));
-    r6 = r8 - r4;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-1))));
-    r5 = r5 + r3;
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r3 = (unsigned int)((int)r6 >> 31);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (1))));
-    r4 = r4 - r28;
-    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-14))));
-    r6 = (r6 ^ r3);
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-14))));
-    r25 = (unsigned int)((int)r4 >> 31);
-    r24 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-13))));
-    r8 = r27 - r8;
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-13))));
-    r3 = r6 - r3;
-    r23 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-12))));
-    r4 = (r4 ^ r25);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-12))));
-    r22 = (unsigned int)((int)r8 >> 31);
-    r21 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-11))));
-    r5 = r5 + r3;
-    r20 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-11))));
-    r28 = r26 - r28;
-    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-10))));
-    r3 = r4 - r25;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-10))));
-    r8 = (r8 ^ r22);
-    r25 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-9))));
-    r19 = (unsigned int)((int)r28 >> 31);
-    r18 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-9))));
-    r5 = r5 + r3;
-    r17 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-8))));
-    r27 = r27 - r24;
-    r24 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-8))));
-    r3 = r8 - r22;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-7))));
-    r28 = (r28 ^ r19);
-    r22 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-7))));
-    r16 = (unsigned int)((int)r27 >> 31);
-    r15 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-6))));
-    r5 = r5 + r3;
-    r6 = r23 - r6;
-    r3 = r28 - r19;
-    r28 = (r27 ^ r16);
-    r27 = (unsigned int)((int)r6 >> 31);
-    r5 = r5 + r3;
-    r23 = r20 - r21;
-    r3 = r28 - r16;
-    r6 = (r6 ^ r27);
-    r28 = (unsigned int)((int)r23 >> 31);
-    r5 = r5 + r3;
-    r4 = r4 - r26;
-    r3 = r6 - r27;
-    r6 = (r23 ^ r28);
-    r27 = (unsigned int)((int)r4 >> 31);
-    r5 = r5 + r3;
-    r26 = r18 - r25;
-    r3 = r6 - r28;
-    r4 = (r4 ^ r27);
-    r6 = (unsigned int)((int)r26 >> 31);
-    r5 = r5 + r3;
-    r28 = r24 - r17;
-    r3 = r4 - r27;
-    r4 = (r26 ^ r6);
-    r27 = (unsigned int)((int)r28 >> 31);
-    r5 = r5 + r3;
-    r8 = r22 - r8;
-    r3 = r4 - r6;
-    r6 = (r28 ^ r27);
-    r4 = (unsigned int)((int)r8 >> 31);
-    r5 = r5 + r3;
-    r3 = r6 - r27;
-    r8 = (r8 ^ r4);
-    r5 = r5 + r3;
-    r3 = r8 - r4;
-    r5 = r5 + r3;
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-6))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-5))));
-    r3 = r6 - r15;
-    r4 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-5))));
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-4))));
-    r28 = (unsigned int)((int)r3 >> 31);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-4))));
-    r4 = r8 - r4;
-    r26 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-3))));
-    r3 = (r3 ^ r28);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-3))));
-    r25 = (unsigned int)((int)r4 >> 31);
-    r24 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-2))));
-    r6 = r27 - r6;
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-2))));
-    r3 = r3 - r28;
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (-1))));
-    r4 = (r4 ^ r25);
-    r23 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1))));
-    r22 = (unsigned int)((int)r6 >> 31);
-    r21 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (1))));
-    r5 = r5 + r3;
-    r20 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (1))));
-    r8 = r26 - r8;
-    r26 = (unsigned int)(*(const unsigned char *)((r11)));
-    r3 = r4 - r25;
-    r4 = (unsigned int)(*(const unsigned char *)((r9)));
-    r6 = (r6 ^ r22);
-    r25 = (unsigned int)(*(const unsigned char *)((r10)));
-    r19 = (unsigned int)((int)r8 >> 31);
-    r18 = (unsigned int)(*(const unsigned char *)((r7)));
-    r5 = r5 + r3;
-    r27 = r27 - r24;
-    r3 = r6 - r22;
-    r8 = (r8 ^ r19);
-    r6 = (unsigned int)((int)r27 >> 31);
-    r5 = r5 + r3;
-    r28 = r23 - r28;
-    r3 = r8 - r19;
-    r8 = (r27 ^ r6);
-    r27 = (unsigned int)((int)r28 >> 31);
-    r5 = r5 + r3;
-    r24 = r20 - r21;
-    r3 = r8 - r6;
-    r6 = (r28 ^ r27);
-    r8 = (unsigned int)((int)r24 >> 31);
-    r5 = r5 + r3;
-    r4 = r26 - r4;
-    r3 = r6 - r27;
-    r6 = (r24 ^ r8);
-    r28 = (unsigned int)((int)r4 >> 31);
-    r5 = r5 + r3;
-    r27 = r25 - r18;
-    r3 = r6 - r8;
-    r4 = (r4 ^ r28);
-    r8 = (unsigned int)((int)r27 >> 31);
-    r5 = r5 + r3;
-    r3 = r4 - r28;
-    r6 = (r27 ^ r8);
-    r5 = r5 + r3;
-    r3 = r6 - r8;
-    r5 = r5 + r3;
-    r31 = r5 + r31;
-    if (((int)(r31) >= (int)(r29))) goto L_82EF9214;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (268))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = r11 + r8;
-    r10 = r10 + r8;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (284))));
-    r29 = r29 + r6;
-    r9 = r9 + r8;
-    r7 = r8 + r7;
-    if (((r30) != (0))) goto L_82EF8E54;
-    r3 = r31;
-    return;
-L_82EF9214:
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (300))));
-    r3 = r31;
-    return;
-L_82EF9224:
-    r7 = r8;
-    r3 = (unsigned int)fn_82EF8B10(r3, r4, r5, r6, r7);
-    return;
+    if (rows == 8) {
+        step = best * 14 / 64;
+        limit = best - step * 3;
+        sum = 0;
+        current2 = current + currentStride * 4;
+        reference2 = reference + referenceStride * 4;
+        for (row = 0; row < 4; row++) {
+            sum += abs(current[0] - reference[0]) + abs(current[1] - reference[1]) +
+                   abs(current[2] - reference[2]) + abs(current[3] - reference[3]) +
+                   abs(current[4] - reference[4]) + abs(current[5] - reference[5]) +
+                   abs(current[6] - reference[6]) + abs(current[7] - reference[7]) +
+                   abs(current[8] - reference[8]) + abs(current[9] - reference[9]) +
+                   abs(current[10] - reference[10]) + abs(current[11] - reference[11]) +
+                   abs(current[12] - reference[12]) + abs(current[13] - reference[13]) +
+                   abs(current[14] - reference[14]) + abs(current[15] - reference[15]) +
+                   abs(current2[0] - reference2[0]) + abs(current2[1] - reference2[1]) +
+                   abs(current2[2] - reference2[2]) + abs(current2[3] - reference2[3]) +
+                   abs(current2[4] - reference2[4]) + abs(current2[5] - reference2[5]) +
+                   abs(current2[6] - reference2[6]) + abs(current2[7] - reference2[7]) +
+                   abs(current2[8] - reference2[8]) + abs(current2[9] - reference2[9]) +
+                   abs(current2[10] - reference2[10]) + abs(current2[11] - reference2[11]) +
+                   abs(current2[12] - reference2[12]) + abs(current2[13] - reference2[13]) +
+                   abs(current2[14] - reference2[14]) + abs(current2[15] - reference2[15]);
+            if (sum >= limit) {
+                sum = best;
+                break;
+            }
+            current += currentStride;
+            current2 += currentStride;
+            reference += referenceStride;
+            reference2 += referenceStride;
+            limit += step;
+        }
+        return sum;
+    }
+    return fn_82EF8B10(current, currentStride, reference, referenceStride, best);
 }

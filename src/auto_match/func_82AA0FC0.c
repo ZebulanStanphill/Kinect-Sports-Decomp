@@ -1,56 +1,40 @@
-extern int fn_8265C940();
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
 
-
-unsigned __int64 fn_82AA0FC0(char *param_1,int *param_2,unsigned int *param_3)
-
+int fn_82AA0FC0(unsigned char *self, void **out, unsigned int *size)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  __int64 lVar10;
-  
-  if (*param_1 == '\0') {
-    uVar3 = *(unsigned int *)(param_1 + 4);
-    iVar5 = fn_8265C940((unsigned __int64)uVar3 * 0x14,0x24870000);
-    if (iVar5 == 0) {
-      uVar4 = 0xffffffff8007000e;
+    unsigned int bytes;
+    void *entries;
+    unsigned int index;
+    unsigned int *destination;
+    if (self[0] != 0) {
+        return 0x88760b74;
     }
-    else {
-      uVar6 = 0;
-      if (*(int *)(param_1 + 4) != 0) {
-        puVar9 = (unsigned int *)(iVar5 + -4);
+    bytes = *(unsigned int *)(self + 4) * 20;
+    entries = fn_8265C940(bytes, 0x24870000);
+    if (entries == 0) {
+        return 0x8007000e;
+    }
+    index = 0;
+    if (*(unsigned int *)(self + 4) > 0) {
+        destination = (unsigned int *)entries - 1;
         do {
-          bVar1 = param_1[uVar6 + 0x148];
-          iVar8 = 0;
-          bVar2 = param_1[bVar1 + 0x48];
-          lVar10 = 4;
-          *(unsigned short *)(puVar9 + 1) = 0;
-          *(unsigned short *)((int)puVar9 + 6) = (unsigned short)bVar2;
-          puVar9 = puVar9 + 1;
-          do {
-            iVar7 = (unsigned int)bVar1 * 4 + 0x92 + iVar8;
-            iVar8 = iVar8 + 1;
-            puVar9 = puVar9 + 1;
-            *puVar9 = *(unsigned int *)(param_1 + iVar7 * 4);
-            lVar10 = lVar10 + -1;
-          } while (lVar10 != 0);
-          uVar6 = uVar6 + 1;
-        } while (uVar6 < *(unsigned int *)(param_1 + 4));
-      }
-      *param_3 = (int)((unsigned __int64)uVar3 * 0x14);
-      uVar4 = 0;
-      *param_2 = iVar5;
+            unsigned int selected = self[index + 0x148];
+            unsigned int id = self[selected + 0x48];
+            int component = 0;
+            int count = 4;
+            *(unsigned short *)(destination + 1) = 0;
+            *(unsigned short *)((unsigned char *)destination + 6) = (unsigned short)id;
+            ++destination;
+            do {
+                int offset = selected * 4 + 0x92 + component;
+                ++component;
+                ++destination;
+                *(float *)destination = ((float *)self)[offset];
+            } while (--count != 0);
+            ++index;
+        } while (index < *(unsigned int *)(self + 4));
     }
-  }
-  else {
-    uVar4 = 0xffffffff88760b74;
-  }
-  return uVar4;
+    *size = bytes;
+    *out = entries;
+    return 0;
 }
-

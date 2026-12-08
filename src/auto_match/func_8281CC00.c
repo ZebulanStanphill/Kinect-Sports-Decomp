@@ -1,39 +1,28 @@
 extern int fn_8280AC48();
 
-
-void fn_8281CC00(float *param_1,float *param_2,float *param_3)
-
+void fn_8281CC00(float *a, float *b, float *dst)
 {
-  float *pfVar1;
-  float afStack_50 [16];
-  
-  pfVar1 = afStack_50;
-  if (param_1 != param_3) {
-    pfVar1 = param_3;
-  }
-  *pfVar1 = param_2[2] * param_1[8] + *param_1 * *param_2 + param_2[1] * param_1[4];
-  pfVar1[4] = param_2[5] * param_1[8] + param_2[4] * param_1[4] + *param_1 * param_2[3];
-  pfVar1[8] = param_2[8] * param_1[8] + param_2[7] * param_1[4] + *param_1 * param_2[6];
-  pfVar1[0xc] = param_2[0xb] * param_1[8] + param_2[10] * param_1[4] + *param_1 * param_2[9] +
-                param_1[0xc];
-  pfVar1[1] = param_1[5] * param_2[1] + param_1[9] * param_2[2] + *param_2 * param_1[1];
-  pfVar1[5] = param_1[1] * param_2[3] + param_1[9] * param_2[5] + param_1[5] * param_2[4];
-  pfVar1[9] = param_2[6] * param_1[1] + param_1[9] * param_2[8] + param_1[5] * param_2[7];
-  pfVar1[0xd] = param_2[9] * param_1[1] + param_1[9] * param_2[0xb] + param_2[10] * param_1[5] +
-                param_1[0xd];
-  pfVar1[2] = param_2[1] * param_1[6] + param_1[2] * *param_2 + param_2[2] * param_1[10];
-  pfVar1[6] = param_1[2] * param_2[3] + param_2[5] * param_1[10] + param_2[4] * param_1[6];
-  pfVar1[10] = param_1[2] * param_2[6] + param_2[8] * param_1[10] + param_2[7] * param_1[6];
-  pfVar1[0xe] = param_1[2] * param_2[9] + param_2[0xb] * param_1[10] + param_2[10] * param_1[6] +
-                param_1[0xe];
-  pfVar1[3] = param_1[3] * *param_2 + param_1[7] * param_2[1] + param_2[2] * param_1[0xb];
-  pfVar1[7] = param_1[7] * param_2[4] + param_1[3] * param_2[3] + param_2[5] * param_1[0xb];
-  pfVar1[0xb] = param_1[7] * param_2[7] + param_1[3] * param_2[6] + param_2[8] * param_1[0xb];
-  pfVar1[0xf] = param_1[7] * param_2[10] + param_1[3] * param_2[9] + param_2[0xb] * param_1[0xb] +
-                param_1[0xf];
-  if (pfVar1 == afStack_50) {
-    fn_8280AC48(pfVar1,param_3);
-  }
-  return;
-}
+  float *o;
+  float tmp[16];
 
+  o = (a == dst) ? tmp : dst;
+  o[0] = a[0] * b[0] + a[4] * b[1] + a[8] * b[2];
+  o[4] = a[0] * b[3] + a[4] * b[4] + a[8] * b[5];
+  o[8] = a[0] * b[6] + a[4] * b[7] + a[8] * b[8];
+  o[12] = a[0] * b[9] + a[4] * b[10] + a[8] * b[11] + a[12];
+  o[1] = a[1] * b[0] + a[5] * b[1] + a[9] * b[2];
+  o[5] = a[1] * b[3] + a[5] * b[4] + a[9] * b[5];
+  o[9] = a[1] * b[6] + a[5] * b[7] + a[9] * b[8];
+  o[13] = a[1] * b[9] + a[5] * b[10] + a[9] * b[11] + a[13];
+  o[2] = a[2] * b[0] + a[6] * b[1] + a[10] * b[2];
+  o[6] = a[2] * b[3] + a[6] * b[4] + a[10] * b[5];
+  o[10] = a[2] * b[6] + a[6] * b[7] + a[10] * b[8];
+  o[14] = a[2] * b[9] + a[6] * b[10] + a[10] * b[11] + a[14];
+  o[3] = a[3] * b[0] + a[7] * b[1] + a[11] * b[2];
+  o[7] = a[3] * b[3] + a[7] * b[4] + a[11] * b[5];
+  o[11] = a[3] * b[6] + a[7] * b[7] + a[11] * b[8];
+  o[15] = a[3] * b[9] + a[7] * b[10] + a[11] * b[11] + a[15];
+  if (o == tmp) {
+    fn_8280AC48(o, dst);
+  }
+}

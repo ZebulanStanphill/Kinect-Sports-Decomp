@@ -1,24 +1,15 @@
-extern unsigned int *auStack_10;
-extern unsigned int *auStack_c;
-extern int fn_82BF74D0();
+typedef struct Entry_82BF7540 { int f0; int f4; int f8; int value; } Entry_82BF7540;
+extern Entry_82BF7540 *fn_82BF74D0(void *table, int key, int *a, int *b);
 
-
-unsigned __int64 fn_82BF7540(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3)
-
+int fn_82BF7540(void *table, int key, int *out)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned char auStack_10 [4];
-  unsigned char auStack_c [12];
-  
-  if (((param_1 & 0xffffffff) == 0) ||
-     (iVar2 = fn_82BF74D0(param_1,param_2,auStack_c,auStack_10), iVar2 == 0)) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = 1;
-    *param_3 = *(unsigned int *)(iVar2 + 0xc);
-  }
-  return uVar1;
-}
+    int a;
+    int b;
+    Entry_82BF7540 *e;
 
+    if (table == 0) return 0;
+    e = fn_82BF74D0(table, key, &a, &b);
+    if (e == 0) return 0;
+    *out = e->value;
+    return 1;
+}

@@ -1,97 +1,100 @@
-#define true 1
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_82246748();
-extern int fn_82248B90();
-extern int fn_82279D28();
-extern int fn_8228E578();
-extern int fn_8229E090();
-extern int fn_82511928();
-extern int fn_825138E0();
-extern int fn_82522588();
-extern int fn_828AE818();
-extern unsigned int iStack_34;
-extern unsigned int iStack_3c;
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
-extern unsigned int lbl_83297810;
+typedef struct Shared_8228E300 {
+    void *ptr;
+    void *count;
+} Shared_8228E300;
 
+typedef struct ListNode_8228E300 {
+    struct ListNode_8228E300 *next;
+} ListNode_8228E300;
 
-void fn_8228E300(int param_1,int param_2)
+typedef struct Manager_8228E300 {
+    char pad0[8];
+    ListNode_8228E300 *head; /* 0x8: list head node */
+} Manager_8228E300;
 
+typedef struct Item_8228E300 {
+    int pad0;
+    int state; /* 0x4 */
+    void *target; /* 0x8 */
+} Item_8228E300;
+
+typedef struct Owner_8228E300 {
+    char pad0[0x170];
+    int *flagA; /* 0x170 */
+    int *flagB; /* 0x174 */
+    char pad178[4];
+    void *task; /* 0x17c */
+    char pad180[0xc];
+    int prepared; /* 0x18c */
+    char pad190[0xc];
+    int busy; /* 0x19c */
+} Owner_8228E300;
+
+extern Manager_8228E300 *lbl_83297810;
+extern Manager_8228E300 *fn_82511928(void);
+extern void fn_8229E090(void *task, int a, int b);
+extern void fn_82279D28(Owner_8228E300 *owner, int a, int b);
+extern void fn_825138E0(Shared_8228E300 *out, Manager_8228E300 *manager, int a);
+extern void fn_82522588(Shared_8228E300 *out, Shared_8228E300 *in);
+extern void fn_82246748(void *object, int a);
+extern void fn_822315A0(void *count);
+extern Shared_8228E300 *fn_8228E578(Shared_8228E300 *out, ListNode_8228E300 **it);
+extern void fn_828AE818(void *target, int a);
+extern void fn_82248B90(ListNode_8228E300 **it);
+
+static Manager_8228E300 *Manager(void)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int *piVar3;
-  __int64 lVar4;
-  int iStack_50;
-  int iStack_4c;
-  int iStack_48;
-  int iStack_44;
-  unsigned char auStack_40 [4];
-  int iStack_3c;
-  unsigned char auStack_38 [4];
-  int iStack_34;
-  
-  if (param_1 == 0) {
-    if (*(int *)(param_2 + 0x17c) != 0) {
-      fn_8229E090(*(int *)(param_2 + 0x17c),0,1);
-      *(unsigned int *)(param_2 + 0x17c) = 0;
-    }
-    if (*(int *)(param_2 + 0x19c) == 0) {
-      if (*(int *)(param_2 + 0x18c) == 0) {
-        fn_82279D28(param_2,1,1);
-        *(unsigned int *)(param_2 + 0x18c) = 1;
-      }
-      iVar2 = lbl_83297810;
-      **(unsigned int **)(param_2 + 0x170) = 0;
-      **(unsigned int **)(param_2 + 0x174) = 0;
-      if (iVar2 == 0) {
-        iVar2 = fn_82511928();
-      }
-      fn_825138E0(&iStack_48,iVar2,1);
-      if (iStack_48 != 0) {
-        fn_82522588(&iStack_50,&iStack_48);
-        fn_82246748(iStack_50,0);
-        if (iStack_4c != 0) {
-          fn_822315A0();
-        }
-      }
-      iVar2 = lbl_83297810;
-      if (lbl_83297810 == 0) {
-        iVar2 = fn_82511928();
-      }
-      iStack_50 = **(int **)(iVar2 + 8);
-      while( true ) {
-        iVar2 = lbl_83297810;
-        if (lbl_83297810 == 0) {
-          iVar2 = fn_82511928();
-        }
-        if (iStack_50 == *(int *)(iVar2 + 8)) break;
-        piVar3 = (int *)fn_8228E578(auStack_40,&iStack_50);
-        uVar1 = *(unsigned int *)(*piVar3 + 4);
-        lVar4 = (unsigned __int64)uVar1 - 1;
-        if (iStack_3c != 0) {
-          fn_822315A0(iStack_3c);
-        }
-        if ((lVar4 - (((unsigned __int64)uVar1 - 2) + (unsigned __int64)(lVar4 == 0)) & 0xff) != 0) {
-          piVar3 = (int *)fn_8228E578(auStack_38,&iStack_50);
-          fn_828AE818(*(unsigned int *)(*piVar3 + 8),0);
-          if (iStack_34 != 0) {
-            fn_822315A0();
-          }
-        }
-        fn_82248B90(&iStack_50);
-      }
-      if (iStack_44 != 0) {
-        fn_822315A0();
-      }
-    }
-  }
-  *(unsigned int *)(param_2 + 0x17c) = 0;
-  return;
+    if (lbl_83297810 != 0)
+        return lbl_83297810;
+    return fn_82511928();
 }
 
+void fn_8228E300(int enable, Owner_8228E300 *owner)
+{
+    if (enable == 0) {
+        if (owner->task != 0) {
+            fn_8229E090(owner->task, 0, 1);
+            owner->task = 0;
+        }
+        if (owner->busy == 0) {
+            Shared_8228E300 first;
+
+            if (owner->prepared == 0) {
+                fn_82279D28(owner, 1, 1);
+                owner->prepared = 1;
+            }
+            *owner->flagA = 0;
+            *owner->flagB = 0;
+            fn_825138E0(&first, Manager(), 1);
+            if (first.ptr != 0) {
+                Shared_8228E300 converted;
+
+                fn_82522588(&converted, &first);
+                fn_82246748(converted.ptr, 0);
+                if (converted.count != 0)
+                    fn_822315A0(converted.count);
+            }
+            {
+            ListNode_8228E300 *it;
+            for (it = Manager()->head->next; it != Manager()->head; fn_82248B90(&it)) {
+                Shared_8228E300 item;
+                unsigned char active;
+
+                active = ((Item_8228E300 *)fn_8228E578(&item, &it)->ptr)->state != 1;
+                if (item.count != 0)
+                    fn_822315A0(item.count);
+                if (active) {
+                    Shared_8228E300 again;
+
+                    fn_828AE818(((Item_8228E300 *)fn_8228E578(&again, &it)->ptr)->target, 0);
+                    if (again.count != 0)
+                        fn_822315A0(again.count);
+                }
+            }
+            }
+            if (first.count != 0)
+                fn_822315A0(first.count);
+        }
+    }
+    owner->task = 0;
+}

@@ -1,91 +1,65 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct G_8228DEF8 { int pad0; int pad4; int h8; } G_8228DEF8;
+typedef struct Glob_8228DEF8 { unsigned int user; char pad4[0x41]; unsigned char online; } Glob_8228DEF8;
+typedef struct Str_8228DEF8 {
+    union { char buf[16]; char *ptr; } u;
+    unsigned int size;
+    unsigned int capacity;
+} Str_8228DEF8;
+typedef struct New_8228DEF8 { char pad[0x41c]; void *vt; char pad2[0x14]; } New_8228DEF8;
+typedef struct Obj_8228DEF8 { char pad[0x178]; New_8228DEF8 *dlg; char pad17c[0xc]; int closed; } Obj_8228DEF8;
 
-extern unsigned int DAT_832659cd;
-extern unsigned int DAT_83276730;
-extern int fn_8229DCA8();
-extern void fn_8229E090();
-extern int fn_82528BF8();
-extern int fn_82528EE0();
-extern void fn_8265C9E0();
-extern __int64 fn_82E1DAA0();
-extern unsigned int lbl_821A8C90;
-extern unsigned int lbl_83265988;
-extern int memset();
+extern unsigned short lbl_820E975C;
+extern G_8228DEF8 lbl_83276728;
+extern Glob_8228DEF8 lbl_83265988;
+extern char lbl_821A8C90[];
+extern void fn_82528BF8(int, const char *, void *, int, int, int);
+extern int fn_82528EE0(unsigned short *buf, int size, const unsigned short *fmt, ...);
+extern Str_8228DEF8 *fn_82E1DAA0(unsigned int user);
+extern void *fn_8265C9E0(int);
+extern void fn_8228E120(void);
+extern void fn_8229DCA8(void *, void *, void *, void *, void *, void (*)(void), void *, int, int);
+extern int fn_8229E090(void *dlg, int a, int b);
+extern void fn_8229E410(void *p);
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-void fn_8228DEF8(int param_1,int param_2)
-
+static __forceinline New_8228DEF8 *create_8228DEF8(void *title, void *content, void *cancel, Obj_8228DEF8 *owner)
 {
-  longlong lVar1;
-  ulonglong uVar2;
-  undefined2 uStack_1430;
-  undefined1 auStack_142e [510];
-  undefined2 uStack_1230;
-  undefined1 auStack_122e [510];
-  undefined2 uStack_1030;
-  undefined1 auStack_102e [2046];
-  undefined2 uStack_830;
-  undefined1 auStack_82e [2054];
-  
-  if (param_1 == 0) {
-    *(undefined4 *)(param_2 + 0x188) = 1;
-    if (*(void **)(param_2 + 0x178) != (void *)0x0) {
-      fn_8229E090(*(void **)(param_2 + 0x178),0,1);
-      *(undefined4 *)(param_2 + 0x178) = 0;
+    New_8228DEF8 *n = (New_8228DEF8 *)fn_8265C9E0(0x434);
+    if (n != 0) {
+        n->vt = lbl_821A8C90;
+        fn_8229DCA8(n, title, content, cancel, 0, fn_8228E120, owner, 1, 1);
+        return n;
     }
-    if (DAT_832659cd != '\0') {
-      uStack_1430 = 0;
-      memset(auStack_142e,0,0x1fe);
-      uStack_1030 = 0;
-      memset(auStack_102e,0,0x7fe);
-      uStack_830 = 0;
-      memset(auStack_82e,0,0x7fe);
-      uStack_1230 = 0;
-      memset(auStack_122e,0,0x1fe);
-      uVar2 = (ulonglong)lbl_83265988;
-      fn_82528BF8(DAT_83276730,"uploadTitle",&uStack_1430,0x100,0,1);
-      fn_82528BF8(DAT_83276730,"buildingVideo",&uStack_1030,0x400,0,1);
-      uVar2 = fn_82E1DAA0(uVar2);
-      if (0xf < ((uint *)uVar2)[5]) {
-        uVar2 = (ulonglong)*(uint *)uVar2;
-      }
-      fn_82528EE0(&uStack_830,0x400,0xffffffff821a97b4,uVar2,&uStack_1030);
-      fn_82528BF8(DAT_83276730,"cancelUpload",&uStack_1230,0x100,0,1);
-      lVar1 = 0x434;
-      fn_8265C9E0(0x434);
-      if (lVar1 == 0) {
-        lVar1 = 0;
-      }
-      else {
-        *(undefined ***)((int)lVar1 + 0x41c) = &lbl_821A8C90;
-        fn_8229DCA8(lVar1,&uStack_1430,&uStack_830,&uStack_1230,0,0xffffffff8228e120,param_2,1);
-      }
-      *(int *)(param_2 + 0x178) = (int)lVar1;
+    return 0;
+}
+
+void fn_8228DEF8(unsigned int state, Obj_8228DEF8 *o)
+{
+    switch (state) {
+    case 0:
+        o->closed = 1;
+        if (o->dlg != 0) {
+            fn_8229E090(o->dlg, 0, 1);
+            o->dlg = 0;
+        }
+        if (lbl_83265988.online != 0) {
+            unsigned short title[0x100] = { lbl_820E975C };
+            unsigned short building[0x400] = { lbl_820E975C };
+            unsigned short content[0x400] = { lbl_820E975C };
+            unsigned short cancel[0x100] = { lbl_820E975C };
+            Str_8228DEF8 *name;
+            fn_82528BF8(lbl_83276728.h8, "uploadTitle", title, 0x100, 0, 1);
+            fn_82528BF8(lbl_83276728.h8, "buildingVideo", building, 0x400, 0, 1);
+            name = fn_82E1DAA0(lbl_83265988.user);
+            fn_82528EE0(content, 0x400, L"%S\n%s", name->capacity >= 16 ? name->u.ptr : name->u.buf, building);
+            fn_82528BF8(lbl_83276728.h8, "cancelUpload", cancel, 0x100, 0, 1);
+            o->dlg = create_8228DEF8(title, content, cancel, o);
+        }
+        break;
+    case 1:
+        if (o->dlg != 0) {
+            fn_8229E090(o->dlg, 0, 1);
+            o->dlg = 0;
+        }
+        break;
     }
-  }
-  else if ((param_1 == 1) && (*(void **)(param_2 + 0x178) != (void *)0x0)) {
-    fn_8229E090(*(void **)(param_2 + 0x178),0,1);
-    *(undefined4 *)(param_2 + 0x178) = 0;
-  }
-  return;
 }

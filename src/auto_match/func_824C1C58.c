@@ -1,89 +1,110 @@
-void fn_824C1C58(char *param_1,unsigned int *param_2,unsigned int *param_3,unsigned int *param_4,
-                  unsigned int *param_5,unsigned int *param_6,unsigned int param_7,unsigned int param_8)
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 
+
+typedef struct Str_824C1C58 { char *ptr; int pad[4]; unsigned int cap; } Str_824C1C58;
+typedef struct Out_824C1C58 { char a[0x100]; char b[0x100]; char c[0x100]; char d[0x100]; int copy[3]; int v; int p6; int p7; int p8; int p9; int w; int x; } Out_824C1C58;
+
+static __forceinline void cpy2_824C1C58(char *d, int off, Str_824C1C58 *s)
 {
-  char cVar1;
-  unsigned int uVar2;
-  int iVar3;
-  char *pcVar4;
-  char *pcVar5;
-  unsigned int *puVar6;
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int *in_stack_00000064;
-  unsigned int *in_stack_0000006c;
-  unsigned int *in_stack_00000074;
-  
-  if ((unsigned int)param_4[5] >= 0x10) {
-    param_4 = (unsigned int *)*param_4;
-  }
-  pcVar4 = param_1 + 0x200;
-  iVar3 = (int)param_4 - (int)pcVar4;
+  char *p;
+  char *end;
+  char c;
+  int diff;
+  char *src = s->cap >= 0x10 ? s->ptr : (char *)s;
+  p = d + off;
+  end = p + 0x100;
+  diff = (int)src - (int)p;
   do {
-    if (param_1 + 0x300 <= pcVar4) break;
-    cVar1 = pcVar4[iVar3];
-    *pcVar4 = cVar1;
-    pcVar4 = pcVar4 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar4 == param_1 + 0x300) {
-    pcVar4[-1] = '\0';
+    if (p >= end) {
+      break;
+    }
+    c = p[diff];
+    *p = c;
+    p++;
+  } while (c != 0);
+  if (p == end) {
+    p[-1] = 0;
   }
-  if ((unsigned int)param_2[5] >= 0x10) {
-    param_2 = (unsigned int *)*param_2;
-  }
-  pcVar5 = param_1 + 0x100;
-  pcVar4 = param_1;
-  do {
-    if (pcVar5 <= pcVar4) break;
-    cVar1 = pcVar4[(int)param_2 - (int)param_1];
-    *pcVar4 = cVar1;
-    pcVar4 = pcVar4 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar4 == pcVar5) {
-    pcVar4[-1] = '\0';
-  }
-  if ((unsigned int)param_3[5] >= 0x10) {
-    param_3 = (unsigned int *)*param_3;
-  }
-  iVar3 = (int)param_3 - (int)pcVar5;
-  do {
-    if (param_1 + 0x200 <= pcVar5) break;
-    cVar1 = pcVar5[iVar3];
-    *pcVar5 = cVar1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar5 == param_1 + 0x200) {
-    pcVar5[-1] = '\0';
-  }
-  if ((unsigned int)param_5[5] >= 0x10) {
-    param_5 = (unsigned int *)*param_5;
-  }
-  pcVar4 = param_1 + 0x300;
-  iVar3 = (int)param_5 - (int)pcVar4;
-  do {
-    if (param_1 + 0x400 <= pcVar4) break;
-    cVar1 = pcVar4[iVar3];
-    *pcVar4 = cVar1;
-    pcVar4 = pcVar4 + 1;
-  } while (cVar1 != '\0');
-  if (pcVar4 == param_1 + 0x400) {
-    pcVar4[-1] = '\0';
-  }
-  if (in_stack_00000074 != in_stack_00000074 + 3) {
-    puVar6 = in_stack_00000074;
-    do {
-      *(unsigned int *)(param_1 + (0x400 - (int)in_stack_00000074) + (int)puVar6) = *puVar6;
-      puVar6 = puVar6 + 1;
-    } while (puVar6 != in_stack_00000074 + 3);
-  }
-  uVar2 = *param_6;
-  *(unsigned int *)(param_1 + 0x410) = param_7;
-  *(unsigned int *)(param_1 + 0x414) = param_8;
-  *(unsigned int *)(param_1 + 0x418) = in_stack_00000054;
-  *(unsigned int *)(param_1 + 0x41c) = in_stack_0000005c;
-  *(unsigned int *)(param_1 + 0x40c) = uVar2;
-  *(unsigned int *)(param_1 + 0x420) = *in_stack_00000064;
-  *(unsigned int *)(param_1 + 0x424) = *in_stack_0000006c;
-  return;
 }
 
+static __forceinline void cpy_824C1C58(char *d, int off, Str_824C1C58 *s)
+{
+  char *p;
+  char *end;
+  char c;
+  int diff;
+  if (s->cap >= 0x10) {
+    s = (Str_824C1C58 *)s->ptr;
+  }
+  p = d + off;
+  end = p + 0x100;
+  diff = (int)s - (int)p;
+  do {
+    if (p >= end) {
+      break;
+    }
+    c = p[diff];
+    *p = c;
+    p++;
+  } while (c != 0);
+  if (p == end) {
+    p[-1] = 0;
+  }
+}
+
+void fn_824C1C58(Out_824C1C58 *o, Str_824C1C58 *s1, Str_824C1C58 *s2, Str_824C1C58 *s3, Str_824C1C58 *s4,
+                 int *p5, int p6, int p7, int p8, int p9, int *p10, int *p11, int *p12)
+{
+  int *q;
+  cpy_824C1C58((char *)o, 0x200, s3);
+  cpy_824C1C58((char *)o, 0, s1);
+  cpy2_824C1C58((char *)o, 0x100, s2);
+  cpy_824C1C58((char *)o, 0x300, s4);
+  {
+    char *base = (char *)o + 0x400;
+    int *e12 = p12 + 3;
+    q = p12;
+    if (q != e12) {
+      do {
+        *(int *)(base - (int)p12 + (int)q) = *q;
+        q++;
+      } while (q != e12);
+    }
+  }
+  {
+    int v = *p5;
+    o->p6 = p6;
+    o->p7 = p7;
+    o->p8 = p8;
+    o->p9 = p9;
+    o->v = v;
+    o->w = *p10;
+    o->x = *p11;
+  }
+}

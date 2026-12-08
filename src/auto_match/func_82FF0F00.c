@@ -1,65 +1,88 @@
-extern int fn_82FF0250();
-extern unsigned int lbl_82005748;
-extern unsigned int lbl_821AAD20;
+typedef struct Group_82FF0F00 {
+    char pad0[0x4];
+    float pitch;  /* 0x04 */
+    float volume; /* 0x08 */
+    float pan;    /* 0x0c */
+} Group_82FF0F00;
 
+typedef struct Fade_82FF0F00 {
+    float level;
+    float target;
+} Fade_82FF0F00;
 
-void fn_82FF0F00(int param_1,unsigned int *param_2)
+typedef struct Voice_82FF0F00 {
+    char pad0[0x74];
+    float offsetLeft; /* 0x74 */
+    char pad78[0x4];
+    float offsetRight; /* 0x7c */
+    char pad80[0x4];
+    float pitch; /* 0x84 */
+    float pan;   /* 0x88 */
+    char pad8c[0x4e];
+    unsigned char flags; /* 0xda */
+    char paddb[0x1];
+    Fade_82FF0F00 fade; /* 0xdc */
+    char pade4[0x94];
+    Group_82FF0F00 *group; /* 0x178 */
+} Voice_82FF0F00;
 
+typedef struct Change_82FF0F00 {
+    unsigned int kind;
+    char pad4[0x4];
+    unsigned char linked; /* 0x08 */
+    char pad9[0x7];
+    float delta; /* 0x10 */
+} Change_82FF0F00;
+
+extern void fn_82FF0250(Voice_82FF0F00 *self);
+
+void fn_82FF0F00(Voice_82FF0F00 *self, Change_82FF0F00 *change)
 {
-  float fVar1;
-  float fVar2;
-  int iVar3;
-  
-  switch(*param_2) {
-  case 0:
-    if (((*(unsigned char *)(param_1 + 0xda) & 2) == 0) || (*(char *)(param_2 + 2) == '\0')) {
-      *(float *)(param_1 + 0x74) = (float)param_2[4] + *(float *)(param_1 + 0x74);
-      iVar3 = fn_82FF0250();
-      if ((*(char *)(param_2 + 2) != '\0') && (iVar3 = *(int *)(iVar3 + 0x178), iVar3 != 0)) {
-        *(float *)(iVar3 + 8) = (float)param_2[4] + *(float *)(iVar3 + 8);
-        return;
-      }
+    switch (change->kind) {
+    case 0:
+        if (!(self->flags & 2) || !change->linked) {
+            self->offsetLeft += change->delta;
+            fn_82FF0250(self);
+            if (change->linked && self->group != 0) {
+                self->group->volume += change->delta;
+            }
+        }
+        break;
+    case 0x1f:
+        if (!(self->flags & 2)) {
+            break;
+        }
+    case 2:
+        self->pitch += change->delta;
+        break;
+    case 1:
+        self->offsetRight += change->delta;
+        fn_82FF0250(self);
+        break;
+    case 3:
+        self->pan += change->delta;
+        break;
+    case 8: {
+        Fade_82FF0F00 *fade = &self->fade;
+        float target = change->delta;
+        float level = fade->target + target - fade->level;
+        level = (level < 0.0f) ? 0.0f : level;
+        if (level >= 100.0f) {
+            level = 100.0f;
+        }
+        fade->level = level;
+        fade->target = target;
+        break;
     }
-    break;
-  case 1:
-    *(float *)(param_1 + 0x7c) = (float)param_2[4] + *(float *)(param_1 + 0x7c);
-    fn_82FF0250();
-    return;
-  case 2:
-switchD_82ff0f2c_caseD_2:
-    *(float *)(param_1 + 0x84) = (float)param_2[4] + *(float *)(param_1 + 0x84);
-    return;
-  case 3:
-    *(float *)(param_1 + 0x88) = (float)param_2[4] + *(float *)(param_1 + 0x88);
-    return;
-  case 8:
-    fVar1 = (float)param_2[4];
-    fVar2 = (*(float *)(param_1 + 0xe0) + fVar1) - *(float *)(param_1 + 0xdc);
-    if (fVar2 < 0.0) {
-      fVar2 = lbl_821AAD20;
+    case 0x1d:
+        if (self->group != 0) {
+            self->group->pitch += change->delta;
+        }
+        break;
+    case 0x1e:
+        if (self->group != 0) {
+            self->group->pan += change->delta;
+        }
+        break;
     }
-    if (lbl_82005748 <= fVar2) {
-      fVar2 = lbl_82005748;
-    }
-    *(float *)(param_1 + 0xdc) = fVar2;
-    *(float *)(param_1 + 0xe0) = fVar1;
-    return;
-  case 0x1d:
-    iVar3 = *(int *)(param_1 + 0x178);
-    if (iVar3 != 0) {
-      *(float *)(iVar3 + 4) = (float)param_2[4] + *(float *)(iVar3 + 4);
-      return;
-    }
-    break;
-  case 0x1e:
-    iVar3 = *(int *)(param_1 + 0x178);
-    if (iVar3 != 0) {
-      *(float *)(iVar3 + 0xc) = (float)param_2[4] + *(float *)(iVar3 + 0xc);
-    }
-    break;
-  case 0x1f:
-    if ((*(unsigned char *)(param_1 + 0xda) & 2) != 0) goto switchD_82ff0f2c_caseD_2;
-  }
-  return;
 }
-

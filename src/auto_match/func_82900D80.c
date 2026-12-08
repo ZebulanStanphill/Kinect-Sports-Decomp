@@ -1,99 +1,78 @@
-#define true 1
-extern int fn_828F8968();
-extern int fn_828FFAC8();
+#include <string.h>
 
+typedef struct Token_82900D80 {
+    int type;                   /* 0x00 */
+    int pad4;
+    union {
+        char *text;             /* 0x08 */
+        struct {
+            unsigned char ch;   /* 0x08 */
+            unsigned char ext;  /* 0x09 */
+        } c;
+    } u;
+} Token_82900D80;
 
-unsigned __int64 fn_82900D80(int param_1)
+typedef struct Lexer_82900D80 {
+    int pad0;
+    void *source;               /* 0x04 */
+    int pad8[2];
+    Token_82900D80 tok;         /* 0x10 */
+    char pad1c[0x1c];
+    int symbolTable;            /* 0x38 */
+    char pad3c[0x10];
+    int error;                  /* 0x4c */
+    int eof;                    /* 0x50 */
+} Lexer_82900D80;
 
+extern char lbl_8202CFA0[]; /* "entrypoint" */
+extern char lbl_82196F18[]; /* "true" */
+extern char lbl_82196F10[]; /* "false" */
+
+extern int fn_828F8968(void *source, Token_82900D80 *tok);
+extern int fn_828FFAC8(Lexer_82900D80 *self, Token_82900D80 *tok);
+
+int fn_82900D80(Lexer_82900D80 *self)
 {
-  char cVar1;
-  char cVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  unsigned int *puVar8;
-  
-  puVar8 = (unsigned int *)(param_1 + 0x10);
-code_r0x82900d9c:
-  iVar4 = fn_828F8968(*(unsigned int *)(param_1 + 4),puVar8);
-  if (iVar4 < 0) {
-    *(unsigned int *)(param_1 + 0x4c) = 1;
-    *(unsigned int *)(param_1 + 0x50) = 1;
-    return 0xffffffffffffffff;
-  }
-  switch(*puVar8) {
-  default:
-    return 0x110;
-  case 1:
-    if (*(char *)(param_1 + 0x19) != '\0') {
-      return 0x110;
+again:
+    {
+        if (fn_828F8968(self->source, &self->tok) < 0) {
+            self->error = 1;
+            self->eof = 1;
+            goto eof;
+        }
+        switch (self->tok.type) {
+        case 1:
+            if (self->tok.u.c.ext != 0)
+                return 0x110;
+            return self->tok.u.c.ch;
+        case 2:
+        case 3:
+        case 4:
+            return 0x10e;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            return 0x10f;
+        case 9:
+            if (strcmp(self->tok.u.text, lbl_8202CFA0) == 0)
+                return 0x101;
+            if (strcmp(self->tok.u.text, lbl_82196F18) == 0)
+                return 0x111;
+            if (strcmp(self->tok.u.text, lbl_82196F10) == 0)
+                return 0x112;
+            if (self->symbolTable != -1)
+                return fn_828FFAC8(self, &self->tok);
+            return 0x10d;
+        case 12:
+            goto again;
+        case 13:
+        eof:
+            return -1;
+        case 0:
+            return 0x110;
+        default:
+            return 0x110;
+        }
     }
-    return (unsigned __int64)*(unsigned char *)(param_1 + 0x18);
-  case 2:
-  case 3:
-  case 4:
-    return 0x10e;
-  case 5:
-  case 6:
-  case 7:
-  case 8:
-    return 0x10f;
-  case 9:
-    pcVar7 = *(char **)(param_1 + 0x18);
-    pcVar5 = "entrypoint";
-    pcVar6 = pcVar7;
-    break;
-  case 0xc:
-    goto code_r0x82900d9c;
-  case 0xd:
-    return 0xffffffffffffffff;
-  }
-  while( true ) {
-    pcVar6 = pcVar6 + 1;
-    pcVar5 = pcVar5 + 1;
-    if (cVar1 != cVar2) break;
-    cVar1 = *pcVar6;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-  }
-  if (cVar1 == cVar2) {
-    uVar3 = 0x101;
-  }
-  else {
-    pcVar5 = "true";
-    pcVar6 = pcVar7;
-    do {
-      cVar1 = *pcVar6;
-      cVar2 = *pcVar5;
-      if (cVar1 == '\0') break;
-      pcVar6 = pcVar6 + 1;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 == cVar2);
-    if (cVar1 == cVar2) {
-      uVar3 = 0x111;
-    }
-    else {
-      pcVar6 = "false";
-      do {
-        cVar1 = *pcVar7;
-        cVar2 = *pcVar6;
-        if (cVar1 == '\0') break;
-        pcVar7 = pcVar7 + 1;
-        pcVar6 = pcVar6 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uVar3 = 0x112;
-      }
-      else if (*(int *)(param_1 + 0x38) == -1) {
-        uVar3 = 0x10d;
-      }
-      else {
-        uVar3 = fn_828FFAC8(param_1,puVar8);
-      }
-    }
-  }
-  return uVar3;
 }
-

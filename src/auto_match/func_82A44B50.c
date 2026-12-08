@@ -1,56 +1,29 @@
-extern int fn_82A43C30();
-extern int fn_82A43C88();
-extern int fn_82A44488();
-extern int fn_82A50210();
+typedef struct Obj_82A44B50 { int (**vt)(); } Obj_82A44B50;
+typedef struct Context_82A44B50 { char pad[0x2c]; Obj_82A44B50 lock; char pad30[0x80]; Obj_82A44B50 *target; } Context_82A44B50;
+typedef struct Self_82A44B50 { int pad0,pad4,state; char padc[0x28]; Context_82A44B50 *context; char pad38[0x50]; Obj_82A44B50 *optional; int pad8c; Obj_82A44B50 *object; } Self_82A44B50;
+extern int fn_82A43C30(Self_82A44B50 *,unsigned int);
+extern void fn_82A43C88(Self_82A44B50 *);
+extern int fn_82A44488(Self_82A44B50 *,int,int,unsigned int);
+extern int fn_82A50210(void *,unsigned int);
+static __forceinline unsigned int Token(unsigned int value) { if(value) return value; return 0x1337f001; }
+int fn_82A44B50(Self_82A44B50 *self,int unused,unsigned int value) {
+ int hr; unsigned int token;
+ self->context->lock.vt[2](&self->context->lock);
+ hr=0;
+ if(self->state || value) {
+ if(value && fn_82A43C30(self,value)<0) goto done; token=Token(value);
+ hr=self->object->vt[0](self->object,token);
+ if(hr>=0) {
+ { Obj_82A44B50 *optional=self->optional; if(optional) hr=optional->vt[0](optional,token); }
+ if(hr>=0) {
+ if(self->state!=2) hr=fn_82A50210(&self->pad4,token);
+ if(hr>=0) {
+ if(!value) { hr=self->context->target->vt[18](self->context->target,token); if(hr>=0) fn_82A43C88(self); }
+ else hr=fn_82A44488(self,1,0,value);
+ }
+ }
+ }
 
-
-__int64 fn_82A44B50(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
-{
-  unsigned int *puVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  __int64 lVar5;
-  
-  (**(int (***)())(*(int *)(*(int *)(param_1 + 0x34) + 0x2c) + 8))(*(int *)(param_1 + 0x34) + 0x2c);
-  lVar5 = 0;
-  if ((*(int *)(param_1 + 8) != 0) || ((param_3 & 0xffffffff) != 0)) {
-    if ((param_3 & 0xffffffff) == 0) {
-      uVar4 = 0x1337f001;
-    }
-    else {
-      iVar3 = fn_82A43C30(param_1,param_3);
-      uVar4 = param_3;
-      if (iVar3 < 0) goto LAB_82a44c80;
-    }
-    lVar5 = (**(int (***)())**(unsigned int **)(param_1 + 0x90))(*(unsigned int **)(param_1 + 0x90),uVar4);
-    if (-1 < lVar5) {
-      puVar1 = *(unsigned int **)(param_1 + 0x88);
-      if (puVar1 != (unsigned int *)0x0) {
-        lVar5 = (**(int (***)())*puVar1)(puVar1,uVar4);
-      }
-      if (-1 < (int)lVar5) {
-        if (*(int *)(param_1 + 8) != 2) {
-          lVar5 = fn_82A50210(param_1 + 4,uVar4);
-        }
-        if (-1 < (int)lVar5) {
-          if ((param_3 & 0xffffffff) == 0) {
-            piVar2 = *(int **)(*(int *)(param_1 + 0x34) + 0xb0);
-            lVar5 = (**(int (***)())(*piVar2 + 0x48))(piVar2,uVar4);
-            if (-1 < lVar5) {
-              fn_82A43C88(param_1);
-            }
-          }
-          else {
-            lVar5 = fn_82A44488(param_1,1,0,param_3);
-          }
-        }
-      }
-    }
-  }
-LAB_82a44c80:
-  (**(int (***)())(*(int *)(*(int *)(param_1 + 0x34) + 0x2c) + 0x14))(*(int *)(param_1 + 0x34) + 0x2c);
-  return lVar5;
+ }
+ done: self->context->lock.vt[5](&self->context->lock); return hr;
 }
-

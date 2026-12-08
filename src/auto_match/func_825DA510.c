@@ -1,47 +1,55 @@
-extern unsigned int *auStack_5a5;
-extern unsigned int *auStack_5f0;
-extern int fn_82529320();
-extern int fn_82529A38();
-extern int fn_8255FA88();
-extern int fn_82587AC0();
-extern int fn_82592430();
-extern int fn_825D9FB0();
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_14;
-extern unsigned int uStack_18;
-extern unsigned int uStack_5f9;
+typedef struct Inner_825DA510 {
+    char pad0[0x114];
+    void *handle;
+} Inner_825DA510;
 
+typedef struct Sub_825DA510 {
+    char pad0[0x190];
+    Inner_825DA510 **inner;
+} Sub_825DA510;
 
-void fn_825DA510(int param_1)
+typedef struct Obj_825DA510 {
+    char pad0[0x190];
+    Sub_825DA510 *sub;
+    char pad194[0x1fc - 0x194];
+    float f1fc;
+    char pad200[0xb60 - 0x200];
+    float fb60;
+} Obj_825DA510;
 
+typedef struct Msg_825DA510 {
+    unsigned char data[0x5d8];
+    unsigned char b;
+    int i;
+} Msg_825DA510;
+
+extern float lbl_821CC160;
+extern void fn_82592430(Obj_825DA510 *o);
+extern int fn_8255FA88(void *h);
+extern void fn_825D9FB0(Msg_825DA510 *m, Obj_825DA510 *o);
+extern void *fn_82587AC0(unsigned char *p);
+extern void fn_82529A38(void *a, Msg_825DA510 *m, int c);
+extern void fn_82529320(Obj_825DA510 *o, int c);
+
+void fn_825DA510(Obj_825DA510 *o)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned char uStack_5f9;
-  unsigned char auStack_5f0 [75];
-  unsigned char auStack_5a5 [1421];
-  unsigned char uStack_18;
-  unsigned int uStack_14;
-  
-  fn_82592430();
-  if ((*(int *)(param_1 + 400) == 0) ||
-     (*(int *)(**(int **)(*(int *)(param_1 + 400) + 400) + 0x114) == 0)) {
-    iVar2 = 1;
-  }
-  else {
-    iVar2 = fn_8255FA88();
-  }
-  if (iVar2 != 0) {
-    if (ltcg_pool_0_0f < *(float *)(param_1 + 0xb60)) {
-      fn_825D9FB0(auStack_5f0,param_1);
-      uStack_14 = 0;
-      uStack_5f9 = (unsigned char)(__int64)*(float *)(param_1 + 0x1fc);
-      uStack_18 = uStack_5f9;
-      uVar1 = fn_82587AC0(auStack_5a5);
-      fn_82529A38(uVar1,auStack_5f0,0);
-    }
-    fn_82529320(param_1,0);
-  }
-  return;
-}
+    int r;
+    void *h;
+    Msg_825DA510 m;
 
+    fn_82592430(o);
+    if (o->sub == 0 || (h = (*o->sub->inner)->handle) == 0) {
+        r = 1;
+    } else {
+        r = fn_8255FA88(h);
+    }
+    if (r != 0) {
+        if (o->fb60 > lbl_821CC160) {
+            fn_825D9FB0(&m, o);
+            m.i = 0;
+            m.b = (unsigned char)o->f1fc;
+            fn_82529A38(fn_82587AC0(&m.data[0x4b]), &m, 0);
+        }
+        fn_82529320(o, 0);
+    }
+}

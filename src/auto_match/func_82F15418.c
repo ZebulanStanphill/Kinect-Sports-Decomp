@@ -1,61 +1,68 @@
-extern int fn_8265C940();
-extern int fn_82F151B8();
+typedef struct {
+  int pad0;
+  unsigned size;
+  int f8;
+  int count;
+  char pad10[0x24 - 0x10];
+  int z[1];
+} Tbl_82F15418;
+typedef struct { char pad[0x54]; void *f54; void *f58; } Tbl2_82F15418;
 
+extern void *fn_8265C940(unsigned, int);
+extern void *fn_82F151B8(void *, int, void *, int *);
 
-int fn_82F15418(int param_1,unsigned int param_2,int *param_3)
-
+Tbl_82F15418 *fn_82F15418(Tbl_82F15418 *t, unsigned size, int *err)
 {
-  __int64 lVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned int uVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  
-  puVar6 = (unsigned int *)(param_1 + 0x28);
-  *(unsigned int *)(param_1 + 0xc) = 0xb;
-  *(unsigned int *)(param_1 + 8) = 0;
-  iVar3 = 0;
-  puVar5 = (unsigned int *)(param_1 + 0x24);
-  do {
-    iVar3 = iVar3 + 1;
-    puVar5 = puVar5 + 1;
-    *puVar5 = 0;
-  } while (iVar3 < *(int *)(param_1 + 0xc));
-  *(unsigned int *)(param_1 + 0x54) = 0;
-  *(unsigned int *)(param_1 + 4) = 0;
-  if (-1 < (int)param_2) {
-    *(unsigned int *)(param_1 + 4) = param_2;
-    *(unsigned int *)(param_1 + 0x58) = 0;
-    lVar1 = ((unsigned __int64)param_2 & 0x3fffffff) << 2;
-    if (0x3fffffff < param_2) {
-      lVar1 = -1;
-    }
-    iVar3 = fn_8265C940(lVar1,0x248c8000);
-    *(int *)(param_1 + 0x54) = iVar3;
-    *(int *)(param_1 + 0x58) = iVar3;
-    if (iVar3 == 0) {
-      *param_3 = 1;
-      return param_1;
-    }
-  }
-  if ((*param_3 == 0) && (lVar1 = 0, 0 < *(int *)(param_1 + 0xc))) {
-    do {
-      uVar2 = fn_8265C940(0x4c,0x248c8000);
-      if ((uVar2 & 0xffffffff) == 0) {
-        uVar4 = 0;
-      }
-      else {
-        uVar4 = fn_82F151B8(uVar2,lVar1,param_1,param_3);
-      }
-      *puVar6 = uVar4;
-      if (*param_3 != 0) {
-        return param_1;
-      }
-      lVar1 = lVar1 + 1;
-      puVar6 = puVar6 + 1;
-    } while ((int)lVar1 < *(int *)(param_1 + 0xc));
-  }
-  return param_1;
-}
+  int i;
+  int *p;
+  int *p6;
+  void *mem;
+  void *m;
+  void *v;
+  unsigned bytes;
 
+  p6 = (int *)((char *)t + 0x28);
+  t->count = 0xb;
+  t->f8 = 0;
+  i = 0;
+  p = p6 - 1;
+  do {
+    i++;
+    p++;
+    *p = 0;
+  } while (i < t->count);
+  ((Tbl2_82F15418 *)t)->f54 = 0;
+  t->size = 0;
+  if ((int)size >= 0) {
+    t->size = size;
+    p6[0x1b - 10] = 0;
+    bytes = size * 4;
+    if (size > 0x3fffffff)
+      bytes = 0xffffffff;
+    mem = fn_8265C940(bytes, 0x248c8000);
+    ((Tbl2_82F15418 *)t)->f54 = mem;
+    ((Tbl2_82F15418 *)t)->f58 = mem;
+    if (mem == 0) {
+      *err = 1;
+      return t;
+    }
+  }
+  if (*err == 0) {
+    i = 0;
+    if (t->count > 0) {
+      do {
+        m = fn_8265C940(0x4c, 0x248c8000);
+        if (m != 0)
+          v = fn_82F151B8(m, i, t, err);
+        else
+          v = 0;
+        *p6 = (int)v;
+        if (*err != 0)
+          return t;
+        i++;
+        p6++;
+      } while (i < t->count);
+    }
+  }
+  return t;
+}

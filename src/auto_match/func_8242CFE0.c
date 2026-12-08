@@ -1,35 +1,36 @@
-extern int fn_82366AE8();
-extern int fn_824CD030();
-extern int fn_825604A0();
-
-
-void fn_8242CFE0(int param_1,unsigned __int64 param_2,unsigned char param_3,char param_4)
-
+typedef struct { int *begin; int *end; } Vec_8242CFE0;
+typedef struct { void *obj; int pad; } Ent_8242CFE0;
+typedef struct { Vec_8242CFE0 **begin; Vec_8242CFE0 **end; } VecA_8242CFE0;
+typedef struct { Ent_8242CFE0 *begin; Ent_8242CFE0 *end; } VecB_8242CFE0;
+typedef struct { char pad0[0x20]; VecA_8242CFE0 a; int pad1[2]; VecB_8242CFE0 b; } Self_8242CFE0;
+extern void fn_82366AE8(void *, unsigned char);
+extern int fn_824CD030(int);
+extern void fn_825604A0(void *);
+typedef struct { char pad[0x20]; char sub[0x20c]; int flag; } Obj_8242CFE0;
+static unsigned SzA(VecA_8242CFE0 *a) { return a->end - a->begin; }
+static Vec_8242CFE0 *AtA(VecA_8242CFE0 *a, unsigned i) { return a->begin[i]; }
+static unsigned SzV(Vec_8242CFE0 *v) { return v->end - v->begin; }
+static int Fr(Vec_8242CFE0 *v) { return v->begin[0]; }
+static unsigned SzB(VecB_8242CFE0 *b) { return b->end - b->begin; }
+static void *AtB(VecB_8242CFE0 *b, unsigned i) { return b->begin[i].obj; }
+void fn_8242CFE0(Self_8242CFE0 *self, unsigned int idx, int p3, unsigned char p4)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  int iVar4;
-  
-  uVar3 = *(int *)(param_1 + 0x34) - *(int *)(param_1 + 0x30) >> 3;
-  if ((((param_2 & 0xffffffff) < (unsigned __int64)uVar3) && (1 < uVar3)) &&
-     (1 < (unsigned int)(*(int *)(param_1 + 0x24) - *(int *)(param_1 + 0x20) >> 2))) {
-    piVar2 = *(int **)((int)((param_2 & 0xffffffff) << 2) + *(int *)(param_1 + 0x20));
-    puVar1 = (unsigned int *)*piVar2;
-    if (piVar2[1] - (int)puVar1 >> 2 != 0) {
-      if ((param_4 == '\0') || (iVar4 = fn_824CD030(*puVar1), iVar4 != 0)) {
-        fn_82366AE8(*(unsigned int *)
-                           ((int)((param_2 & 0xffffffff) << 3) + *(int *)(param_1 + 0x30)),param_3);
-      }
-      else {
-        iVar4 = *(int *)((int)((param_2 & 0xffffffff) << 3) + *(int *)(param_1 + 0x30));
-        if (*(int *)(iVar4 + 0x22c) != 0) {
-          fn_825604A0(iVar4 + 0x20);
-          *(unsigned int *)(iVar4 + 0x22c) = 0;
+  unsigned int n = SzB(&self->b);
+  if (idx < n && n > 1 && SzA(&self->a) > 1) {
+    Vec_8242CFE0 **pv = self->a.begin + idx;
+    if (SzV(*pv) > 0) {
+      if (p4 == 0 || fn_824CD030(Fr(*pv)) != 0) {
+        fn_82366AE8(AtB(&self->b, idx), p3);
+      } else {
+        Obj_8242CFE0 *o = (Obj_8242CFE0 *)AtB(&self->b, idx);
+        if (o->flag != 0) {
+          fn_825604A0(o->sub);
+          o->flag = 0;
         }
       }
     }
   }
-  return;
 }
+
+
 

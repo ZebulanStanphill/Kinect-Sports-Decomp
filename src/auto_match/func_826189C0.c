@@ -1,135 +1,111 @@
-#include "xdk/vectorintrinsics.h"
+// Message handler: on message 5, when no effect is attached yet, fills the shared static effect
+// description with the owner's position, direction and the pitch/yaw angles of the direction,
+// registers it in the effect table, marks the new entry (flag 8), keeps a pointer to it and flags
+// the owner; other messages go to the base handler fn_82591730.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82591730();
-extern int fn_82599B18();
-extern float fn_828095F8();
+double sqrt(double);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+void __stvewx(__vector4 v, void *base, int offset);
+
+typedef struct Entry_826189C0 {
+    char pad0[0x20];
+    unsigned int flags;          /* 0x20 */
+} Entry_826189C0;
+
+typedef struct Bucket_826189C0 {
+    int pad0;
+    Entry_826189C0 **entries;    /* 0x04 */
+} Bucket_826189C0;
+
+typedef struct Owner_826189C0 {
+    char pad0[0xa0];
+    __vector4 position;          /* 0xa0 */
+    __vector4 direction;         /* 0xb0 */
+    char padc0[0xd0];
+    int moved;                   /* 0x190 */
+} Owner_826189C0;
+
+typedef struct Desc_826189C0 {
+    unsigned int flags;          /* 0x00 */
+    float position[3];           /* 0x04 */
+    float pitch;                 /* 0x10 */
+    float yaw;                   /* 0x14 */
+    float roll;                  /* 0x18 */
+    float direction[3];          /* 0x1c */
+} Desc_826189C0;
+
+typedef struct Self_826189C0 {
+    int pad0;
+    Owner_826189C0 *owner;       /* 0x04 */
+    int pad8;
+    unsigned int key;            /* 0x0c */
+    int handle;                  /* 0x10 */
+    Bucket_826189C0 **table;     /* 0x14 */
+    Entry_826189C0 *entry;       /* 0x18 */
+} Self_826189C0;
+
+extern unsigned int lbl_83297A40;
+extern Desc_826189C0 lbl_832978C8;
 extern float lbl_831E4E38;
-extern unsigned int lbl_832978C8[];
-extern unsigned int lbl_83297A40[];
-extern float ltcg_pool_0_0f;
 
-double fn_826189C0(unsigned int r3, unsigned int r4)
+int fn_82591730(Self_826189C0 *self, int message, unsigned int value);
+float fn_828095F8(float x);
+int fn_82599B18(Bucket_826189C0 **table, unsigned int *key, Desc_826189C0 *desc);
+
+static __forceinline void StoreFloat3(float *dst, __vector4 p)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v12, v13;
+    __vector4 x = __vspltw(p, 0);
+    __vector4 y = __vspltw(p, 1);
+    __vector4 z = __vspltw(p, 2);
+    __stvewx(x, dst, 0);
+    __stvewx(y, dst, 4);
+    __stvewx(z, dst, 8);
+}
 
-    *(double *)((stack + (-72))) = (double)(f30);
-    *(double *)((stack + (-64))) = (double)(f31);
-    r28 = r3;
-    if (((r4) == (5))) goto L_826189E8;
-    r3 = (unsigned int)fn_82591730(r3, r4, r5);
-    goto L_82618B8C;
-L_826189E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    r27 = r28 + (16);
-    if (((int)(r11) >= (int)(0))) goto L_82618B88;
-    r10 = (unsigned int)&lbl_83297A40;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83297A40)));
-    r9 = (r11 & 0x1u);
-    if (((r9) != (0))) goto L_82618A10;
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((&lbl_83297A40)) = (unsigned int)(r11);
-L_82618A10:
-    r10 = (unsigned int)&lbl_832978C8;
-    r8 = 160;
-    r31 = (unsigned int)&lbl_832978C8;
-    r10 = 0;
-    r11 = 4;
-    r7 = r31 + (4);
-    r9 = 8;
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    r10 = r31 + (4);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r5 = r11;
-    r4 = 176;
-    r3 = 28;
-    r30 = r31 + (28);
-    r26 = r31 + (28);
-    r29 = r28 + (4);
-    v0 = *(const __vector4 *)(((const char *)(r6) + (160)));
-    v13 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    __stvewx(v13, (void *)(r31), (int)(4));
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v12, (void *)(r7), (int)(4));
-    __stvewx(v0, (void *)(r10), (int)(8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (176)));
-    v13 = __vspltw(v0, 0x0);
-    v12 = __vspltw(v0, 0x1);
-    __stvewx(v13, (void *)(r31), (int)(28));
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v12, (void *)(r30), (int)(r5));
-    __stvewx(v0, (void *)(r26), (int)(8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 | 0x20u;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    f1 = (double)(*(const float *)(((char *)(r30) + (180))));
-    f1 = fn_828095F8(f1);
-    f0 = (double)(*(const float *)(((char *)(r30) + (184))));
-    f13 = (double)(float)(f0 * f0);
-    r11 = (unsigned int)&lbl_831E4E38;
-    f11 = f0;
-    f12 = (double)(*(const float *)(((char *)(r30) + (176))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = f12;
-    f0 = (double)(*(const float *)((&lbl_831E4E38)));
-    f30 = (double)(float)(f1 - f0);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(float)(f12 * f12 + f13);
-    f1 = (double)(float)(f11 / f0);
-    if (((f12) <= (f31))) goto L_82618AF4;
-    f1 = fn_828095F8(f1);
-    goto L_82618AFC;
-L_82618AF4:
-    f1 = fn_828095F8(f1);
-    f1 = (-f1);
-L_82618AFC:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(float *)(((char *)(r31) + (20))) = (float)(f1);
-    *(float *)(((char *)(r31) + (16))) = (float)(f30);
-    r5 = r31;
-    r11 = r11 | 0x4u;
-    *(float *)(((char *)(r31) + (24))) = (float)(f31);
-    r4 = r28 + (12);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    r3 = (unsigned int)fn_82599B18(r3, r4, r5);
-    *(unsigned int *)((r27)) = (unsigned int)(r3);
-    if (((int)(r3) <= (int)(-1))) goto L_82618B88;
-    r11 = (unsigned int)((int)r3 >> 8);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    r9 = ((r3 << 2) & 0x000003FCu);
-    r11 = ((r11 << 2) & 0x000003FCu);
-    r8 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r10 = r10 | 0x8u;
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r9 = (unsigned int)(*(const unsigned int *)((r27)));
-    r7 = (unsigned int)((int)r9 >> 8);
-    r7 = ((r7 << 2) & 0x000003FCu);
-    r9 = ((r9 << 2) & 0x000003FCu);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r11))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    *(unsigned int *)(((char *)(r28) + (24))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (400))) = (unsigned int)(r8);
-L_82618B88:
-    r3 = 1;
-L_82618B8C:
-    f30 = (double)(*(const double *)((stack + (-72))));
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return f1;
+static __forceinline Entry_826189C0 *GetEntry(Bucket_826189C0 **table, int id)
+{
+    return table[(id >> 8) & 0xff]->entries[id & 0xff];
+}
+
+int fn_826189C0(Self_826189C0 *self, int message, unsigned int value)
+{
+    if (message != 5)
+        return fn_82591730(self, message, value);
+    if (self->handle < 0) {
+        Desc_826189C0 *desc;
+        Owner_826189C0 *owner;
+        float pitch, len, c, yaw;
+
+        if ((lbl_83297A40 & 1) == 0)
+            lbl_83297A40 |= 1;
+        desc = &lbl_832978C8;
+        desc->flags = 0;
+        StoreFloat3(desc->position, self->owner->position);
+        desc->flags |= 1;
+        StoreFloat3(desc->direction, self->owner->direction);
+        desc->flags |= 0x20;
+        owner = self->owner;
+        pitch = fn_828095F8(owner->direction.vector4_f32[1]) - lbl_831E4E38;
+        len = (float)sqrt(owner->direction.vector4_f32[0] * owner->direction.vector4_f32[0]
+                          + owner->direction.vector4_f32[2] * owner->direction.vector4_f32[2]);
+        c = owner->direction.vector4_f32[2] / len;
+        if (owner->direction.vector4_f32[0] > 0.0f)
+            yaw = fn_828095F8(c);
+        else
+            yaw = -fn_828095F8(c);
+        desc->pitch = pitch;
+        desc->yaw = yaw;
+        desc->roll = 0.0f;
+        desc->flags |= 4;
+        self->handle = fn_82599B18(self->table, &self->key, desc);
+        if (self->handle > -1) {
+            GetEntry(self->table, self->handle)->flags |= 8;
+            self->entry = GetEntry(self->table, self->handle);
+            self->owner->moved = 1;
+        }
+    }
+    return 1;
 }

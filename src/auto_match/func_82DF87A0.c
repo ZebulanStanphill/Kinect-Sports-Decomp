@@ -1,72 +1,60 @@
-extern int fn_82CE4118();
-extern int fn_82D7C120();
-extern int fn_82D80C18();
-extern int fn_82D80C30();
-extern int fn_82DF7D90();
-extern int fn_82DF8F60();
-
-
-void fn_82DF87A0(char *param_1,int param_2,int param_3,int *param_4)
-
+typedef struct Item { char p0[8]; unsigned a8; unsigned ac; int a10; int a14; unsigned char f18; char p19[0xf3]; unsigned s10c; } Item;
+typedef struct VecI { Item **data; int count; } VecI;
+typedef struct Lst { char p[0x44]; VecI v; } Lst;
+typedef struct Ctx { char p0[0x78]; int c78; char p7c[0x10]; int c8c; int c90; int c94; char p98[4]; unsigned char c9c; char p9d[7]; int ca4; } Ctx;
+typedef struct Ifc { void **vt; } Ifc;
+typedef struct Slf { unsigned char flag; char p[3]; unsigned (*cb)(int); } Slf;
+extern void fn_82CE4118(Item *);
+extern unsigned fn_82D7C120(unsigned, unsigned);
+extern void fn_82D80C18(Ctx *);
+extern void fn_82D80C30(Ctx *);
+extern int fn_82DF7D90(Slf *, Item *, unsigned, unsigned, int, unsigned);
+extern void fn_82DF8F60(int, Item *);
+void fn_82DF87A0(Slf *self, Lst *l, Ctx *c, Ifc *o)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar5;
-  unsigned __int64 uVar4;
-  int iVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  int *piVar9;
-  
-  *(int *)(param_3 + 0x94) = *(int *)(param_3 + 0x94) + 1;
-  piVar9 = (int *)(param_2 + 0x44);
-  uVar7 = (unsigned __int64)*(unsigned int *)(param_2 + 0x48) - 1;
-  if (-1 < (__int64)uVar7) {
-    lVar8 = (uVar7 & 0x3fffffff) << 2;
+  VecI *v;
+  int i;
+  int off;
+  c->c94 = c->c94 + 1;
+  v = &l->v;
+  i = v->count - 1;
+  if (i >= 0) {
+    off = i * 4;
     do {
-      iVar1 = (int)lVar8;
-      iVar6 = *(int *)(*piVar9 + iVar1);
-      if (*(char *)(iVar6 + 0x18) == '\0') {
-        uVar2 = (unsigned __int64)*(unsigned int *)(iVar6 + 8);
-        uVar3 = (unsigned __int64)*(unsigned int *)(iVar6 + 0xc);
+      Item *it = *(Item **)((char *)v->data + off);
+      unsigned x, y;
+      unsigned r;
+      if (it->f18 != 0) {
+        x = self->cb(it->a10);
+        y = self->cb(it->a14);
+      } else {
+        x = it->a8;
+        y = it->ac;
       }
-      else {
-        uVar2 = (**(int (***)())(param_1 + 4))(*(unsigned int *)(iVar6 + 0x10));
-        uVar3 = (**(int (***)())(param_1 + 4))(*(unsigned int *)(iVar6 + 0x14));
-      }
-      if (((uVar2 & 0xffffffff) != 0) && ((uVar3 & 0xffffffff) != 0)) {
-        iVar5 = (**(int (***)())(*param_4 + 4))(param_4,uVar2);
-        if (((iVar5 != 0) || (iVar5 = (**(int (***)())(*param_4 + 4))(param_4,uVar3), iVar5 != 0)) &&
-           (uVar4 = fn_82D7C120(uVar2 + 0x10,uVar3 + 0x10), (uVar4 & 0xffffffff) != 0)) {
-          if (*(int *)(iVar6 + 0x10c) != 0x103) {
-            fn_82DF8F60(*(unsigned int *)(param_3 + 0x78),iVar6);
-          }
-          iVar6 = fn_82DF7D90(param_1,iVar6,uVar2,uVar3,*(unsigned int *)(param_3 + 0x78),uVar4);
-          if ((*param_1 != '\0') && (iVar6 != 0)) {
-            fn_82CE4118(*(unsigned int *)(*piVar9 + iVar1));
-            iVar6 = *(int *)(param_2 + 0x48) + -1;
-            *(int *)(param_2 + 0x48) = iVar6;
-            if (iVar6 != (int)uVar7) {
-              *(unsigned int *)(iVar1 + *piVar9) = *(unsigned int *)(iVar6 * 4 + *piVar9);
+      if (x != 0 && y != 0) {
+        if ((((int (*)(Ifc *, unsigned))o->vt[1])(o, x) != 0) || (((int (*)(Ifc *, unsigned))o->vt[1])(o, y) != 0)) {
+          r = fn_82D7C120(x + 0x10, y + 0x10);
+          if (r != 0) {
+            int ok;
+            if (it->s10c != 0x103) fn_82DF8F60(c->c78, it);
+            ok = fn_82DF7D90(self, it, x, y, c->c78, r);
+            if (self->flag != 0 && ok != 0) {
+              int n;
+              fn_82CE4118(*(Item **)((char *)v->data + off));
+              n = v->count - 1;
+              v->count = n;
+              if (n != i) *(Item **)((char *)v->data + off) = v->data[n];
             }
           }
         }
       }
-      uVar7 = uVar7 - 1;
-      lVar8 = lVar8 + -4;
-    } while (-1 < (__int64)uVar7);
+      i--;
+      off -= 4;
+    } while (i >= 0);
   }
-  lVar8 = (unsigned __int64)*(unsigned int *)(param_3 + 0x94) - 1;
-  *(int *)(param_3 + 0x94) = (int)lVar8;
-  if ((lVar8 == 0) && (*(char *)(param_3 + 0x9c) == '\0')) {
-    if (*(int *)(param_3 + 0x8c) != 0) {
-      fn_82D80C18(param_3);
-    }
-    if ((*(int *)(param_3 + 0xa4) == 1) && (*(int *)(param_3 + 0x90) != 0)) {
-      fn_82D80C30(param_3);
-    }
+  c->c94 = c->c94 - 1;
+  if (c->c94 == 0 && c->c9c == 0) {
+    if (c->c8c != 0) fn_82D80C18(c);
+    if (c->ca4 == 1 && c->c90 != 0) fn_82D80C30(c);
   }
-  return;
 }
-

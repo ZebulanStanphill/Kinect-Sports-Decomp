@@ -1,95 +1,98 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int fStack_18;
-extern int fn_8249ABC0();
-extern int fn_8249E0C8();
-extern int fn_8249E418();
-extern V16 vectorSubtractFloatingPoint();
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float values[4];
+} __vector4;
 
+__vector4 __vsubfp(__vector4, __vector4);
 
-void fn_8249DF58(int param_1)
+typedef struct Target_8249DF58 {
+    char pad[0x20];
+    int slot;
+} Target_8249DF58;
 
+typedef struct Owner_8249DF58 {
+    char pad[0x34];
+    int disabled;
+} Owner_8249DF58;
+
+typedef struct Manager_8249DF58 {
+    char pad[0x110];
+    Owner_8249DF58 *owner;
+} Manager_8249DF58;
+
+typedef struct State_8249DF58 {
+    char pad[4];
+    Target_8249DF58 *first;
+    Target_8249DF58 *second;
+    Target_8249DF58 *primary;
+    Target_8249DF58 *secondary;
+    char pad2[8];
+    int chooseClosest;
+    char pad3[8];
+    int initialized;
+    char pad4[0x24];
+    __vector4 firstPosition;
+    __vector4 secondPosition;
+    __vector4 positions[5];
+    char pad5[4];
+    int count;
+    unsigned int mode;
+    int slot;
+    char pad6[0x1c];
+    int active;
+} State_8249DF58;
+
+extern void *fn_8249ABC0(void);
+extern void fn_8249E0C8(State_8249DF58 *);
+extern void fn_8249E418(State_8249DF58 *);
+
+static __forceinline float DistanceSquared(__vector4 offset)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  int in_r0;
-  int iVar5;
-  int iVar6;
-  unsigned char in_vs32 [16];
-  unsigned char in_vs44 [16];
-  unsigned char in_vs45 [16];
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  float afStack_20 [2];
-  float fStack_18;
-  
-  iVar5 = fn_8249ABC0();
-  if (*(int *)(*(int *)(iVar5 + 0x110) + 0x34) == 0) {
-    if (*(int *)(param_1 + 0x28) == 0) {
-      fn_8249E418(param_1);
-    }
-    uVar1 = *(unsigned int *)(param_1 + 200);
-    if (uVar1 != 0) {
-      if (uVar1 == 1) {
-        if ((*(int *)(param_1 + 0xc4) < 2) ||
-           ((iVar5 = *(int *)(param_1 + 4), *(int *)(iVar5 + 0x20) < 0 &&
-            (*(int *)(*(int *)(param_1 + 8) + 0x20) < 0)))) {
-          *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x20) = *(unsigned int *)(param_1 + 0xcc);
-          *(unsigned int *)(*(int *)(param_1 + 0x10) + 0x20) = 0xffffffff;
-        }
-        else if (*(int *)(param_1 + 0x1c) != 0) {
-          uVar2 = *(unsigned int *)(param_1 + 0xcc);
-          puVar3 = (unsigned int *)(param_1 + 0x50U & 0xfffffff0);
-          uVar7 = puVar3[1];
-          uVar8 = puVar3[2];
-          uVar9 = puVar3[3];
-          puVar4 = (unsigned int *)(param_1 + 0x60U & 0xfffffff0);
-          uVar10 = *puVar4;
-          uVar11 = puVar4[1];
-          uVar12 = puVar4[2];
-          uVar13 = puVar4[3];
-          vectorSubtractFloatingPoint(in_vs32,in_vs44);
-          vectorSubtractFloatingPoint(in_vs45,in_vs44);
-          puVar4 = (unsigned int *)((int)afStack_20 + in_r0 & 0xfffffff0);
-          *puVar4 = *puVar3;
-          puVar4[1] = uVar7;
-          puVar4[2] = uVar8;
-          puVar4[3] = uVar9;
-          puVar3 = (unsigned int *)((int)afStack_20 + in_r0 & 0xfffffff0);
-          *puVar3 = uVar10;
-          puVar3[1] = uVar11;
-          puVar3[2] = uVar12;
-          puVar3[3] = uVar13;
-          iVar6 = iVar5;
-          if (fStack_18 * fStack_18 + afStack_20[0] * afStack_20[0] <=
-              fStack_18 * fStack_18 + afStack_20[0] * afStack_20[0]) {
-            iVar6 = *(int *)(param_1 + 8);
-          }
-          if (iVar6 == iVar5) {
-            iVar5 = *(int *)(param_1 + 8);
-          }
-          *(unsigned int *)(iVar6 + 0x20) = uVar2;
-          *(unsigned int *)(iVar5 + 0x20) = 0xffffffff;
-        }
-        *(unsigned int *)(param_1 + 0xec) = 0;
-        return;
-      }
-      if (2 < uVar1) {
-        return;
-      }
-      fn_8249E0C8(param_1);
-      return;
-    }
-  }
-  *(unsigned int *)(*(int *)(param_1 + 4) + 0x20) = 0xffffffff;
-  *(unsigned int *)(*(int *)(param_1 + 8) + 0x20) = 0xffffffff;
-  *(unsigned int *)(param_1 + 0xec) = 0;
-  return;
+    float x = offset.values[0];
+    float z = offset.values[2];
+    return z * z + x * x;
 }
 
+void fn_8249DF58(State_8249DF58 *self)
+{
+    Manager_8249DF58 *manager = fn_8249ABC0();
+    if (manager->owner->disabled == 0) {
+        if (self->initialized == 0) {
+            fn_8249E418(self);
+        }
+        switch (self->mode) {
+        case 0:
+            break;
+        case 1:
+            if (self->count <= 1 || (self->first->slot < 0 && self->second->slot < 0)) {
+                self->primary->slot = self->slot;
+                self->secondary->slot = -1;
+            } else if (self->chooseClosest != 0) {
+                int slot = self->slot;
+                Target_8249DF58 *other = self->first;
+                Target_8249DF58 *chosen;
+                __vector4 origin = self->positions[slot];
+                __vector4 first = __vsubfp(self->firstPosition, origin);
+                __vector4 second = __vsubfp(self->secondPosition, origin);
+                chosen = other;
+                if (DistanceSquared(first) >= DistanceSquared(second)) {
+                    chosen = self->second;
+                }
+                if (chosen == self->first) {
+                    other = self->second;
+                }
+                chosen->slot = slot;
+                other->slot = -1;
+            }
+            self->active = 0;
+            return;
+        case 2:
+            fn_8249E0C8(self);
+            return;
+        default:
+            return;
+        }
+    }
+    self->first->slot = -1;
+    self->second->slot = -1;
+    self->active = 0;
+}

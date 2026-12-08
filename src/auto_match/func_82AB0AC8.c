@@ -1,167 +1,180 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82A29A38();
+typedef struct Link_82AB0AC8 {
+    const unsigned int *previous;
+    const unsigned int *instruction;
+} Link_82AB0AC8;
 
+typedef struct Input_82AB0AC8 {
+    int used;
+    int unused;
+} Input_82AB0AC8;
 
-void fn_82AB0AC8(unsigned int param_1,int *param_2,int param_3)
+typedef struct State_82AB0AC8 {
+    unsigned char pad0[0x20];
+    Input_82AB0AC8 inputs[16]; /* 0x020 */
+    unsigned int pad1;         /* 0x0a0 */
+    unsigned int texcoords[8]; /* 0x0a4 */
+    unsigned int textureMask;  /* 0x0c4 */
+    Link_82AB0AC8 links[28];   /* 0x0c8 */
+    unsigned int linkCount;    /* 0x1a8 */
+    unsigned int pad2;         /* 0x1ac */
+    const unsigned int *last;  /* 0x1b0 */
+} State_82AB0AC8;
 
+typedef struct Context_82AB0AC8 {
+    unsigned int pad0;
+    unsigned int textureCount; /* 0x04 */
+    unsigned int samplerCount; /* 0x08 */
+    unsigned int samplerMask;  /* 0x0c */
+    State_82AB0AC8 *state;     /* 0x10 */
+} Context_82AB0AC8;
+
+extern void fn_82A29A38(void);
+
+void fn_82AB0AC8(unsigned int version, const unsigned int **input, Context_82AB0AC8 *context)
 {
-  short sVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  bool bVar6;
-  bool bVar7;
-  bool bVar8;
-  bool bVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int *puVar12;
-  unsigned __int64 uVar13;
-  
-  iVar2 = *(int *)(param_3 + 0x10);
-  if (param_1 >= 0xffff0200) {
-    fn_82A29A38();
-  }
-  puVar3 = (unsigned int *)*param_2;
-  if ((*(int *)(iVar2 + 0x1b0) != 0) && ((*puVar3 & 0x40000000) != 0)) {
-    if (*(unsigned int *)(iVar2 + 0x1a8) >= 0x1c) {
-      fn_82A29A38();
-    }
-    *(unsigned int *)((*(int *)(iVar2 + 0x1a8) + 0x19) * 8 + iVar2) = *(unsigned int *)(iVar2 + 0x1b0);
-    *(unsigned int **)(*(int *)(iVar2 + 0x1a8) * 8 + iVar2 + 0xcc) = puVar3;
-    *(int *)(iVar2 + 0x1a8) = *(int *)(iVar2 + 0x1a8) + 1;
-  }
-  *(unsigned int **)(iVar2 + 0x1b0) = puVar3;
-  sVar1 = (short)*puVar3;
-  puVar12 = puVar3 + 1;
-  uVar11 = *puVar12;
-  if ((uVar11 & 0x80000000) == 0) goto LAB_82ab0d98;
-  puVar12 = puVar3 + 2;
-  uVar13 = ((unsigned __int64)(uVar11 >> 0x14) & 0x700 | (unsigned __int64)uVar11 & 0x1800) >> 8;
-  uVar4 = uVar11 & 0x7ff;
-  bVar8 = false;
-  bVar5 = false;
-  bVar7 = false;
-  bVar6 = false;
-  if (param_1 <= 0xffff0103) {
-    bVar9 = false;
-    switch(sVar1) {
-    case 0x42:
-    case 0x43:
-    case 0x44:
-    case 0x48:
-    case 0x4a:
-    case 0x4c:
-    case 0x4d:
-    case 0x53:
-      bVar8 = true;
-    case 0x54:
-    case 0x55:
-    case 0x56:
-      bVar9 = true;
-    case 0x40:
-    case 0x41:
-    case 0x47:
-    case 0x49:
-      bVar7 = bVar9;
-      bVar5 = bVar8;
-      bVar6 = true;
-      break;
-    case 0x45:
-    case 0x46:
-    case 0x52:
-      bVar8 = true;
-LAB_82ab0bf0:
-      bVar5 = bVar8;
-      bVar7 = true;
-      break;
-    default:
-      if (uVar13 == 3) goto LAB_82ab0bf0;
-    }
-    if (uVar4 >= 8) {
-      fn_82A29A38();
-    }
-    if (uVar13 == 3) {
-      if (bVar5) {
-        *(unsigned int *)(param_3 + 0xc) = 1 << uVar11 | *(unsigned int *)(param_3 + 0xc);
-        if (uVar4 >= 0x20) {
-          fn_82A29A38();
-        }
-        uVar10 = uVar4 + 1;
-        if (uVar4 + 1 < *(unsigned int *)(param_3 + 8)) {
-          uVar10 = *(unsigned int *)(param_3 + 8);
-        }
-        *(unsigned int *)(param_3 + 8) = uVar10;
-      }
-      if (bVar6) {
-        *(unsigned int *)(iVar2 + 0xc4) = 1 << uVar11 | *(unsigned int *)(iVar2 + 0xc4);
-        uVar11 = uVar4 + 1;
-        if (uVar4 + 1 < *(unsigned int *)(param_3 + 4)) {
-          uVar11 = *(unsigned int *)(param_3 + 4);
-        }
-        *(unsigned int *)(param_3 + 4) = uVar11;
-      }
-      if (bVar7) {
-        *(unsigned int *)((uVar4 + 0x29) * 4 + iVar2) = uVar4 + 6;
-      }
-    }
-  }
-  else {
-    if (param_1 != 0xffff0104) {
-      fn_82A29A38();
-    }
-    if (sVar1 == 0x41) {
-      if (uVar13 == 3) {
-        uVar11 = uVar4 + 1;
-        if (uVar4 + 1 < *(unsigned int *)(param_3 + 4)) {
-          uVar11 = *(unsigned int *)(param_3 + 4);
-        }
-        *(unsigned int *)(param_3 + 4) = uVar11;
-      }
-    }
-    else if (sVar1 == 0x42) {
-      *(unsigned int *)(param_3 + 0xc) = 1 << uVar11 | *(unsigned int *)(param_3 + 0xc);
-      if (uVar4 >= 0x20) {
-        fn_82A29A38();
-      }
-      uVar11 = uVar4 + 1;
-      if (uVar4 + 1 < *(unsigned int *)(param_3 + 8)) {
-        uVar11 = *(unsigned int *)(param_3 + 8);
-      }
-      *(unsigned int *)(param_3 + 8) = uVar11;
-    }
-  }
-  uVar11 = *puVar12;
-  while ((uVar11 & 0x80000000) != 0) {
-    uVar4 = uVar11 & 0x7ff;
-    uVar13 = ((unsigned __int64)(uVar11 >> 0x14) & 0x700 | (unsigned __int64)uVar11 & 0x1800) >> 8;
-    if (uVar13 == 3) {
-      if (*(int *)((uVar4 + 0x29) * 4 + iVar2) == 0) {
-        if (uVar4 >= 8) {
-          fn_82A29A38();
-        }
-        uVar10 = uVar4 + 1;
-        if (uVar4 + 1 < *(unsigned int *)(param_3 + 4)) {
-          uVar10 = *(unsigned int *)(param_3 + 4);
-        }
-        *(unsigned int *)(param_3 + 4) = uVar10;
-        *(unsigned int *)(iVar2 + 0xc4) = 1 << uVar11 | *(unsigned int *)(iVar2 + 0xc4);
-      }
-    }
-    else if (uVar13 == 1) {
-      if (uVar4 >= 0x10) {
-        fn_82A29A38();
-      }
-      *(unsigned int *)((uVar4 + 4) * 8 + iVar2) = 1;
-    }
-    puVar12 = puVar12 + 1;
-    uVar11 = *puVar12;
-  }
-LAB_82ab0d98:
-  *param_2 = (int)puVar12;
-  return;
-}
+    State_82AB0AC8 *state = context->state;
+    const unsigned int *cursor;
+    unsigned int opcode;
+    unsigned int token;
+    unsigned int index;
+    unsigned int type;
+    unsigned int count;
 
+    if (version >= 0xffff0200) {
+        fn_82A29A38();
+    }
+    cursor = *input;
+    if (state->last != 0 && (*cursor & 0x40000000) != 0) {
+        if (state->linkCount >= 28) {
+            fn_82A29A38();
+        }
+        state->links[state->linkCount].previous = state->last;
+        state->links[state->linkCount].instruction = cursor;
+        state->linkCount++;
+    }
+    state->last = cursor;
+    opcode = ((const unsigned short *)cursor)[1];
+    token = *++cursor;
+    if (token & 0x80000000) {
+        int sampler;
+        int texcoord;
+        int texture;
+
+        ++cursor;
+        type = ((token & 0x1800) | ((token >> 20) & 0x700)) >> 8;
+        index = token & 0x7ff;
+        sampler = 0;
+        texcoord = 0;
+        texture = 0;
+        if (version < 0xffff0104) {
+            switch (opcode) {
+            case 0x42:
+            case 0x43:
+            case 0x44:
+            case 0x48:
+            case 0x4a:
+            case 0x4c:
+            case 0x4d:
+            case 0x53:
+                sampler = 1;
+            case 0x54:
+            case 0x55:
+            case 0x56:
+                texcoord = 1;
+            case 0x40:
+            case 0x41:
+            case 0x47:
+            case 0x49:
+                texture = 1;
+                break;
+            case 0x45:
+            case 0x46:
+            case 0x52:
+                sampler = 1;
+                texcoord = 1;
+                break;
+            default:
+                if (type == 3) {
+                    texcoord = 1;
+                }
+                break;
+            }
+            if (index >= 8) {
+                fn_82A29A38();
+            }
+            if (type == 3) {
+                if (sampler) {
+                    context->samplerMask |= 1 << index;
+                    if (index >= 32) {
+                        fn_82A29A38();
+                    }
+                    count = index + 1;
+                    if (count < context->samplerCount) {
+                        count = context->samplerCount;
+                    }
+                    context->samplerCount = count;
+                }
+                if (texture) {
+                    state->textureMask |= 1 << index;
+                    count = index + 1;
+                    if (count < context->textureCount) {
+                        count = context->textureCount;
+                    }
+                    context->textureCount = count;
+                }
+                if (texcoord) {
+                    state->texcoords[index] = index + 6;
+                }
+            }
+        } else {
+            if (version != 0xffff0104) {
+                fn_82A29A38();
+            }
+            switch (opcode) {
+            case 0x41:
+                if (type == 3) {
+                    count = index + 1;
+                    if (count < context->textureCount) {
+                        count = context->textureCount;
+                    }
+                    context->textureCount = count;
+                }
+                break;
+            case 0x42:
+                context->samplerMask |= 1 << index;
+                if (index >= 32) {
+                    fn_82A29A38();
+                }
+                count = index + 1;
+                if (count < context->samplerCount) {
+                    count = context->samplerCount;
+                }
+                context->samplerCount = count;
+                break;
+            }
+        }
+        for (token = *cursor; token & 0x80000000; token = *++cursor) {
+            index = token & 0x7ff;
+            type = ((token & 0x1800) | ((token >> 20) & 0x700)) >> 8;
+            if (type == 3) {
+                if (state->texcoords[index] == 0) {
+                    if (index >= 8) {
+                        fn_82A29A38();
+                    }
+                    count = index + 1;
+                    if (count < context->textureCount) {
+                        count = context->textureCount;
+                    }
+                    context->textureCount = count;
+                    state->textureMask |= 1 << index;
+                }
+            } else if (type == 1) {
+                if (index >= 16) {
+                    fn_82A29A38();
+                }
+                state->inputs[index].used = 1;
+            }
+        }
+    }
+    *input = cursor;
+}

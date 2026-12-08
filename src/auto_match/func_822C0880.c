@@ -1,49 +1,70 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822B2EA8(unsigned int, unsigned int, __vector4);
-extern unsigned int lbl_82193638[];
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
-__vector4 fn_822C0880(unsigned int r3)
+typedef struct {
+    int index;
+    __vector4 point;
+} Closest_822C0880;
+
+typedef struct {
+    char pad[0x14];
+    void *path;
+} Track_822C0880;
+
+typedef struct {
+    Track_822C0880 *track;
+} TrackRef_822C0880;
+
+typedef struct {
+    char pad[0x80];
+    __vector4 position;
+    char pad90[0x520];
+    TrackRef_822C0880 *track;
+} Owner_822C0880;
+
+extern const float lbl_82193638[];
+extern void fn_822B2EA8(Closest_822C0880 *out, void *path, __vector4 position);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v8, v9, v10, v11, v12;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = r3;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1456))));
-    r10 = 128;
-    r3 = ((unsigned int)stack) + (80);
-    v2 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    r11 = (unsigned int)(*(const unsigned int *)((r9)));
-    v1 = v2;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    fn_822B2EA8(r3, r4, v1);
-    r11 = ((unsigned int)stack) + (96);
-    v0 = __vspltisw(0x1);
-    r10 = (unsigned int)&lbl_82193638;
-    v11 = __vspltisw(0x0);
-    r9 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&lbl_82193638;
-    r3 = 1;
-    v10 = __vcfsx(v0, 0x1);
-    f0 = (double)(*(const float *)(((char *)(r10) + (28))));
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vsubfp(v0, v2);
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r9) = v12;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) > (f0))) goto L_822C0914;
-    r3 = 0;
-L_822C0914:
-    return v1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+int fn_822C0880(Owner_822C0880 *self)
+{
+    __vector4 position = self->position;
+    Closest_822C0880 closest;
+    __vector4 l;
+
+    fn_822B2EA8(&closest, self->track->track->path, position);
+    l = Length3(__vsubfp(closest.point, position));
+    if (l.vector4_f32[0] > lbl_82193638[7]) {
+        return 1;
+    }
+    return 0;
 }

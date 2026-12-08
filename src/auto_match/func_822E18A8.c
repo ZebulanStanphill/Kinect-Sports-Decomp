@@ -1,53 +1,71 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+//BODY
+extern void fn_822315A0(void *);
+extern void fn_822D01E8(void *, int, int, int, void *, int);
+extern void *fn_82365BD8(void *, void *);
+extern void fn_82520158(const char *, void *, int);
+extern char lbl_821ADD98[];
 
-extern void fn_822315A0();
-extern unsigned int * fn_822D01E8();
-extern unsigned int * fn_82365BD8();
-extern int fn_82520158();
-extern unsigned int lbl_821ADD98;
+typedef struct { int pad; void *rc; } Str_822E18A8;
 
-/* WARNING: Inlined function: __savegprlr_27 */
-
-undefined4 * fn_822E18A8(undefined4 *param_1,int param_2,uint param_3,void *param_4,uint param_5)
-
+typedef struct Obj_822E18A8 {
+  void *vt;
+  int pad[0xc];
+  int f34;
+  int pad2[8];
+  int f58;
+  int f5c;
+  int f60;
+  int f64;
+  int f68;
+  int f6c;
+  int f70;
+  int f74;
+  int f78;
+} Obj_822E18A8;
+Obj_822E18A8 *fn_822E18A8(Obj_822E18A8 *p, int a, int b, Str_822E18A8 *s, int c)
 {
-  void *pvVar1;
-  undefined1 auStack_40 [16];
-  
-  pvVar1 = fn_82365BD8(auStack_40,param_4);
-  fn_822D01E8(param_1,param_2,param_3,2,(int)pvVar1,param_5);
-  param_1[0xd] = 0xffffffff;
-  *param_1 = &lbl_821ADD98;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0;
-  fn_82520158(0xffffffff821add10,param_1 + 0x19,0);
-  fn_82520158(0xffffffff821add30,param_1 + 0x1a,0);
-  fn_82520158(0xffffffff821add54,param_1 + 0x1b,0);
-  fn_82520158(0xffffffff821add70,param_1 + 0x1c,0);
-  param_1[0x1d] = 0;
-  param_1[0x1e] = 0;
-  if (*(void **)((int)param_4 + 4) != (void *)0x0) {
-    fn_822315A0(*(void **)((int)param_4 + 4));
+  char tmp[16];
+  fn_822D01E8(p, a, b, 2, fn_82365BD8(tmp, s), c);
+  p->vt = lbl_821ADD98;
+  p->f58 = 0;
+  p->f34 = -1;
+  p->f5c = 0;
+  p->f60 = 0;
+  fn_82520158("VolleyballSweetSpotHitEffect", &p->f64, 0);
+  fn_82520158("VolleyballSweetSpotBuildupEffect", &p->f68, 0);
+  fn_82520158("VolleyballSweetSpotEffect", &p->f6c, 0);
+  fn_82520158("VolleyballSweetSpotEffect2", &p->f70, 0);
+  p->f74 = 0;
+  p->f78 = 0;
+  if (s->rc != 0) {
+    fn_822315A0(s->rc);
   }
-  return param_1;
+  return p;
 }

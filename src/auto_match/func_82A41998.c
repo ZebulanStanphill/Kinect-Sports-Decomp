@@ -1,58 +1,17 @@
-#define true 1
-extern int fn_82A40B38();
-extern int fn_82A47B28();
-
-
-void fn_82A41998(int param_1,int *param_2)
-
-{
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  
-  uVar2 = (**(int (***)())(*param_2 + 0x54))(param_2);
-  if (uVar2 < 3) {
-    for (puVar1 = *(unsigned int **)(param_1 + 0x188);
-        (puVar1 != (unsigned int *)0x0 && ((int *)*puVar1 != param_2 + -1));
-        puVar1 = (unsigned int *)puVar1[1]) {
-    }
-    fn_82A40B38(param_1 + 0xbc,puVar1);
-    if ((param_2[0xe] & 0x10U) != 0) {
-      for (puVar1 = *(unsigned int **)(param_1 + 0x200);
-          (puVar1 != (unsigned int *)0x0 && ((int *)*puVar1 != param_2 + -1));
-          puVar1 = (unsigned int *)puVar1[1]) {
-      }
-      fn_82A47B28(param_1 + 0x1e8,puVar1);
-    }
-  }
-  else if (uVar2 == 3) {
-    piVar3 = *(int **)(param_1 + 0x1d8);
-    if (piVar3 != (int *)0x0) {
-      while( true ) {
-        for (puVar1 = *(unsigned int **)(*piVar3 + 0x1c);
-            (puVar1 != (unsigned int *)0x0 && ((int *)*puVar1 != param_2 + -1));
-            puVar1 = (unsigned int *)puVar1[1]) {
-        }
-        if (puVar1 != (unsigned int *)0x0) break;
-        if (piVar3 == (int *)0x0) {
-          return;
-        }
-        piVar3 = (int *)piVar3[1];
-        if (piVar3 == (int *)0x0) {
-          return;
-        }
-      }
-      fn_82A47B28(*piVar3 + 4,puVar1);
-    }
-  }
-  else if (uVar2 < 5) {
-    for (puVar1 = *(unsigned int **)(param_1 + 0x1b0);
-        (puVar1 != (unsigned int *)0x0 && ((int *)*puVar1 != param_2 + -1));
-        puVar1 = (unsigned int *)puVar1[1]) {
-    }
-    fn_82A47B28(param_1 + 0x198,puVar1);
-    *(unsigned int *)(param_1 + 0x244) = 0;
-  }
-  return;
+typedef struct Node_82A41998 { void *value; struct Node_82A41998 *next; } Node_82A41998;
+typedef struct List_82A41998 { char pad[0x18]; Node_82A41998 *head; } List_82A41998;
+typedef struct Self_82A41998 { char pad[0xbc]; char list0[0x198-0xbc]; List_82A41998 list1; char pad1b4[0x24]; Node_82A41998 *groups; char pad1dc[0xc]; List_82A41998 list2; char pad204[0x40]; int state; } Self_82A41998;
+typedef struct Item_82A41998 { unsigned int (**vt)(); char pad[0x34]; unsigned int flags; } Item_82A41998;
+extern void fn_82A40B38(void *,Node_82A41998 *);
+extern void fn_82A47B28(void *,Node_82A41998 *);
+static __forceinline int NotNull(Node_82A41998 *n) { if(n) return 1; return 0; }
+static __forceinline Node_82A41998 *Find(Node_82A41998 *node,void *value) { while(node) { if(node->value==value) break; node=node->next; } return node; }
+static __forceinline void Remove(List_82A41998 *list,void *value) { Node_82A41998 *node; for(node=list->head;node && node->value!=value;node=node->next) {} fn_82A47B28(list,node); }
+static __forceinline void RemoveFirst(void *list,void *value) { Node_82A41998 *node; for(node=*(Node_82A41998 **)((char *)list+0xcc);node && node->value!=value;node=node->next) {} fn_82A40B38(list,node); }
+void fn_82A41998(Self_82A41998 *self,Item_82A41998 *item) {
+ switch(item->vt[21](item)) {
+ case 4: Remove(&self->list1,(char *)item-4); self->state=0; break;
+ case 3: { Node_82A41998 *group=self->groups; if(group) { for(;;) { List_82A41998 *list=(List_82A41998 *)((char *)group->value+4); Node_82A41998 *node=Find(list->head,(char *)item-4); if(node) { fn_82A47B28(list,node); break; } if(group==0) break; group=group->next; if(!group) break; } } break; }
+ case 0: case 1: case 2: { void *value=(char *)item-4; RemoveFirst(self->list0,value); if(item->flags&16) Remove(&self->list2,value); break; }
+ }
 }
-

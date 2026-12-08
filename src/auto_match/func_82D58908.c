@@ -1,97 +1,50 @@
-extern unsigned int *auStack_4a0;
-extern int fn_82CFBB60();
-extern int fn_82D6F1D8();
-extern unsigned int uStack00000024;
-extern unsigned int uStack00000044;
-
-
-void fn_82D58908(int param_1,int param_2,unsigned __int64 param_3,int param_4,int param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7,int param_8)
-
-{
-  unsigned char uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int iVar7;
-  unsigned char *puVar8;
-  int iVar9;
-  int iVar10;
-  unsigned int *puVar11;
-  unsigned char *puVar12;
-  unsigned int uStack00000024;
-  unsigned int uStack00000044;
-  int in_stack_00000054;
-  unsigned char auStack_4a0 [1024];
-  
-  uStack00000024 = (unsigned int)param_3;
-  *(unsigned char *)(param_1 + 0x1e20) = 1;
-  uStack00000044 = (unsigned int)param_7;
-  iVar9 = 0;
-  if (0 < *(int *)(param_1 + 0x1e28)) {
-    iVar10 = 0;
+extern const char *fn_82D6F1D8(int);
+extern void fn_82CFBB60(char *, int, const char *, ...);
+typedef struct { int source, target; } Alias_82D58908;
+typedef struct { char pad[0x1e20]; unsigned char flag, pad1[2], warn; Alias_82D58908 *aliases; int count; } Registry_82D58908;
+void fn_82D58908(unsigned self, unsigned table, int value, int a, int b, int x, int y, char *details, int depth) {
+ int i,off,lo,hi,lo2,hi2,d;
+ char *p; unsigned row;
+ char buffer[1024];
+ *(unsigned char *)(self + 0x1e20) = 1;
+ i = 0;
+ if (*(int *)(self + 0x1e28) > 0) {
+  off = 0;
+  do {
+   Alias_82D58908 *alias = (Alias_82D58908 *)((char *)*(Alias_82D58908 **)(self + 0x1e24) + off);
+   if (alias->target == a) fn_82D58908(self,table,value,alias->source,b,x,y,details,depth+1);
+   if (alias->target == b) fn_82D58908(self,table,value,a,alias->source,x,y,details,depth+1);
+   i++; off += 8;
+  } while (i < *(int *)(self + 0x1e28));
+ }
+ lo = a; lo2 = b; hi = a + 1; hi2 = b + 1; d = depth;
+ if (a == -1) { lo = 1; hi = 32; d++; }
+ if (b == -1) { lo2 = 1; hi2 = 32; d++; }
+ if (lo < hi) {
+  int count = hi - lo;
+  table = lo*32 + table;
+  row = (unsigned)((lo*32 + lo2)*3 + details);
+  do {
+   i = lo2;
+   if (i < hi2) {
+    unsigned char byte = (unsigned char)value;
+    p = (char *)row + 1;
     do {
-      puVar11 = (unsigned int *)(*(int *)(param_1 + 0x1e24) + iVar10);
-      if (puVar11[1] == param_4) {
-        fn_82D58908(param_1,param_2,param_3,*puVar11,param_5,param_6,param_7,param_8);
+     *(unsigned char *)(table + i) = byte;
+     if (details != 0) {
+      if (*(unsigned char *)(self + 0x1e23) && d > (int)p[1]) {
+       const char *old1 = fn_82D6F1D8(p[-1]);
+       const char *old2 = fn_82D6F1D8(p[0]);
+       const char *new1 = fn_82D6F1D8(a);
+       const char *new2 = fn_82D6F1D8(b);
+       fn_82CFBB60(buffer,1000,"Agent handling types <%s-%s> would override more specialized agent <%s-%s>\nMaybe the order of registering your collision agent is wrong, make sure you register your alternate type agents first",new1,new2,old1,old2);
       }
-      if (puVar11[1] == param_5) {
-        fn_82D58908(param_1,param_2,param_3,param_4,*puVar11,param_6,param_7,param_8);
-      }
-      iVar9 = iVar9 + 1;
-      iVar10 = iVar10 + 8;
-    } while (iVar9 < *(int *)(param_1 + 0x1e28));
-  }
-  iVar10 = param_4 + 1;
-  iVar6 = param_5 + 1;
-  iVar9 = param_4;
-  if (param_4 == -1) {
-    iVar9 = 1;
-    iVar10 = 0x20;
-    in_stack_00000054 = in_stack_00000054 + 1;
-  }
-  iVar7 = param_5;
-  if (param_5 == -1) {
-    iVar7 = 1;
-    iVar6 = 0x20;
-    in_stack_00000054 = in_stack_00000054 + 1;
-  }
-  if (iVar9 < iVar10) {
-    iVar10 = iVar10 - iVar9;
-    param_2 = iVar9 * 0x20 + param_2;
-    puVar8 = (unsigned char *)((iVar9 * 0x20 + iVar7) * 3 + param_8 + 1);
-    do {
-      if (iVar7 < iVar6) {
-        uVar1 = (unsigned char)param_3;
-        puVar12 = puVar8;
-        iVar9 = iVar7;
-        do {
-          *(unsigned char *)(param_2 + iVar9) = uVar1;
-          if (param_8 != 0) {
-            if ((*(char *)(param_1 + 0x1e23) != '\0') && ((char)puVar12[1] < in_stack_00000054)) {
-              uVar2 = fn_82D6F1D8(puVar12[-1]);
-              uVar3 = fn_82D6F1D8(*puVar12);
-              uVar4 = fn_82D6F1D8(param_4);
-              uVar5 = fn_82D6F1D8(param_5);
-              fn_82CFBB60(auStack_4a0,1000,0xffffffff82138c60,uVar4,uVar5,uVar2,uVar3);
-              param_3 = (unsigned __int64)uStack00000024;
-              param_7 = (unsigned __int64)uStack00000044;
-            }
-            puVar12[1] = (char)in_stack_00000054;
-            puVar12[-1] = (char)param_6;
-            *puVar12 = (char)param_7;
-          }
-          iVar9 = iVar9 + 1;
-          puVar12 = puVar12 + 3;
-        } while (iVar9 < iVar6);
-      }
-      iVar10 = iVar10 + -1;
-      puVar8 = puVar8 + 0x60;
-      param_2 = param_2 + 0x20;
-    } while (iVar10 != 0);
-  }
-  return;
+      p[1] = (char)d; p[-1] = (char)x; p[0] = (char)y;
+     }
+     i++; p += 3;
+    } while (i < hi2);
+   }
+   count--; row += 96; table += 32;
+  } while (count != 0);
+ }
 }
-

@@ -1,42 +1,31 @@
-extern int fn_82964628();
+typedef struct { char p0[0xc]; int f0c; int f10; char p14[0xc]; double d20; char p28[0x10]; int f38; unsigned int f3c; } Obj;
+typedef struct { char p0[0x14]; Obj **objs; char p18[0x60]; int slot; } Ctx;
+extern int fn_82964628(Ctx *, int, int, int, double);
 
-
-int fn_829675E8(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
-
+int fn_829675E8(Ctx *c, int tab, int x, int y, int idx, int flag)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  
-  piVar1 = (int *)(param_2 + (param_3 * 4 + param_4) * 4);
-  if (*piVar1 == -1) {
-    if (param_6 != 0) {
-      iVar2 = fn_82964628(-*(double *)(*(int *)(param_5 * 4 + *(int *)(param_1 + 0x14)) + 0x20),
-                            param_1,*(unsigned int *)(param_1 + 0x78));
-      *piVar1 = iVar2;
-      iVar2 = fn_82964628(-*(double *)(*(int *)(param_5 * 4 + *(int *)(param_1 + 0x14)) + 0x20),
-                            param_1,*(unsigned int *)(param_1 + 0x78),param_3,param_4);
-      if (iVar2 == -1) {
+  int *p = (int *)(tab + (x * 4 + y) * 4);
+  int r;
+  Obj *o;
+  if (*p == -1) {
+    if (flag != 0) {
+      *p = fn_82964628(c, c->slot, x, y, -c->objs[idx]->d20);
+      r = fn_82964628(c, c->slot, x, y, -c->objs[idx]->d20);
+      if (r == -1) {
         return -1;
       }
-      iVar3 = *(int *)(iVar2 * 4 + *(int *)(param_1 + 0x14));
-      *(unsigned int *)(iVar3 + 0x3c) = *(unsigned int *)(iVar3 + 0x3c) | 0x80000;
-      *(int *)(*(int *)(iVar2 * 4 + *(int *)(param_1 + 0x14)) + 0x38) = *piVar1;
-      return iVar2;
+      c->objs[r]->f3c |= 0x80000;
+      c->objs[r]->f38 = *p;
+      return r;
     }
-    iVar3 = param_5 * 4;
-    iVar2 = *(int *)(iVar3 + *(int *)(param_1 + 0x14));
-    if (*(int *)(iVar2 + 0xc) == -1) {
-      *(int *)(*(int *)(iVar3 + *(int *)(param_1 + 0x14)) + 0xc) = param_3;
-      *(int *)(*(int *)(iVar3 + *(int *)(param_1 + 0x14)) + 0x10) = param_4;
-      *piVar1 = param_5;
-    }
-    else {
-      iVar2 = fn_82964628(*(unsigned __int64 *)(iVar2 + 0x20),param_1,*(unsigned int *)(param_1 + 0x78),
-                            param_3,param_4);
-      *piVar1 = iVar2;
+    o = c->objs[idx];
+    if (o->f0c == -1) {
+      c->objs[idx]->f0c = x;
+      c->objs[idx]->f10 = y;
+      *p = idx;
+    } else {
+      *p = fn_82964628(c, c->slot, x, y, o->d20);
     }
   }
-  return *piVar1;
+  return *p;
 }
-

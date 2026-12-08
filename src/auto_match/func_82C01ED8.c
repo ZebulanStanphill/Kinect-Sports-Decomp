@@ -1,113 +1,112 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Buffer_82C01ED8 Buffer_82C01ED8;
+typedef struct BufferVt_82C01ED8 {
+    void *slots00[18];
+    void (*SetLength)(Buffer_82C01ED8 *self, unsigned int length); /* 0x48 */
+    void *slot4c;
+    unsigned char *(*GetData)(Buffer_82C01ED8 *self);              /* 0x50 */
+} BufferVt_82C01ED8;
 
-extern int fn_82C08D70();
-extern int fn_82C09238();
-extern int fn_82C09348();
-extern unsigned int fn_82C09700();
+struct Buffer_82C01ED8 {
+    BufferVt_82C01ED8 *vt;
+};
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Reader_82C01ED8 Reader_82C01ED8;
+typedef struct ReaderVt_82C01ED8 {
+    void *slots00[29];
+    unsigned int (*GetHeaderSize)(Reader_82C01ED8 *self); /* 0x74 */
+} ReaderVt_82C01ED8;
 
-ulonglong fn_82C01ED8(int *param_1,uint param_2,uint *param_3)
+struct Reader_82C01ED8 {
+    ReaderVt_82C01ED8 *vt;
+    char pad004[0x30 - 0x4];
+    Buffer_82C01ED8 *buffer;     /* 0x030 */
+    char pad034[0x80 - 0x34];
+    unsigned __int64 timestamp;  /* 0x080 */
+    char pad088[0x1f4 - 0x88];
+    int state;                   /* 0x1f4 */
+    char pad1f8[0x1fc - 0x1f8];
+    unsigned int streamId;       /* 0x1fc */
+    int started;                 /* 0x200 */
+    char pad204[0x208 - 0x204];
+    void *decoder;               /* 0x208 */
+    char pad20c[0x21c - 0x20c];
+    unsigned int pending;        /* 0x21c */
+    int ended;                   /* 0x220 */
+};
 
+extern int fn_82C09238(void *decoder, unsigned char *data, unsigned int size, unsigned int *consumed,
+                       unsigned __int64 *timestamp, unsigned int *flags, int mode);
+extern int fn_82C09700(void *decoder, unsigned short streamId);
+extern int fn_82C08D70(void *decoder);
+extern int fn_82C09348(void *decoder, unsigned int *streamId, unsigned int *pending, int timeout);
+
+int fn_82C01ED8(Reader_82C01ED8 *self, unsigned int size, unsigned int *written)
 {
-  undefined8 *puVar2;
-  int iVar3;
-  uint uVar4;
-  longlong lVar1;
-  uint *puVar5;
-  ulonglong uVar6;
-  int iStack_80;
-  uint uStack_7c;
-  undefined1 auStack_78 [4];
-  int iStack_74;
-  undefined1 auStack_70 [8];
-  undefined8 auStack_68 [2];
-  
-  *param_3 = 0;
-  uVar6 = 0;
-  puVar2 = (undefined8 *)(**(code **)(*(int *)param_1[0xc] + 0x50))();
-  iVar3 = (**(code **)(*param_1 + 0x74))(param_1);
-  uVar4 = param_1[0x87];
-  puVar5 = (uint *)(param_1 + 0x87);
-  if (uVar4 != 0) {
-    iStack_80 = 0;
-    if (param_2 < uVar4) {
-      uVar4 = param_2;
+    int status = 0;
+    int hr;
+    unsigned int consumed;
+    unsigned int flags;
+    unsigned int streamId;
+    unsigned __int64 timestamp;
+    unsigned char *buffer;
+    unsigned char *data;
+
+    *written = 0;
+    buffer = self->buffer->vt->GetData(self->buffer);
+    data = buffer + self->vt->GetHeaderSize(self);
+    __try {
+        if (self->pending != 0) {
+            consumed = 0;
+            status = fn_82C09238(self->decoder, data + *written, size < self->pending ? size : self->pending,
+                                 &consumed, &timestamp, &flags, 2);
+            self->pending -= consumed;
+            size -= consumed;
+            *written += consumed;
+            if (self->vt->GetHeaderSize(self) >= 8) {
+                self->timestamp = timestamp;
+                *(unsigned __int64 *)buffer = timestamp;
+            }
+        }
+        while (status == 0 && size != 0 && self->ended == 0) {
+            while (self->pending == 0) {
+                if (self->started == 0) {
+                    status = fn_82C09700(self->decoder, (unsigned short)self->streamId);
+                } else if (self->state == 5) {
+                    self->state = 1;
+                    status = fn_82C08D70(self->decoder);
+                }
+                status = fn_82C09348(self->decoder, &streamId, &self->pending, -1);
+                if (status != 0) {
+                    if (status == 0x21) {
+                        self->ended = 1;
+                    }
+                    break;
+                }
+            }
+            if (self->pending == 0) {
+                break;
+            }
+            consumed = 0;
+            status = fn_82C09238(self->decoder, data + *written, size < self->pending ? size : self->pending,
+                                 &consumed, &timestamp, &flags, 2);
+            self->pending -= consumed;
+            size -= consumed;
+            *written += consumed;
+            if (self->vt->GetHeaderSize(self) >= 8) {
+                self->timestamp = timestamp;
+                *(unsigned __int64 *)buffer = timestamp;
+            }
+        }
+        if (status == 0x21) {
+            status = 0;
+        }
+        hr = 0 != status ? 0x8000FFFF : 0;
+        if (hr >= 0 && *written != 0) {
+            BufferVt_82C01ED8 *vt = self->buffer->vt;
+            vt->SetLength(self->buffer, self->vt->GetHeaderSize(self) + *written);
+        }
+    } __except (1) {
+        hr = 0x80004005;
     }
-    uStack_7c = fn_82C09238((void *)param_1[0x82],(void *)((int)puVar2 + *param_3 + iVar3),uVar4,
-                            &iStack_80,auStack_68,auStack_78,2);
-    uVar6 = (ulonglong)(int)uStack_7c;
-    param_2 = param_2 - iStack_80;
-    *puVar5 = *puVar5 - iStack_80;
-    *param_3 = *param_3 + iStack_80;
-    uVar4 = (**(code **)(*param_1 + 0x74))(param_1);
-    if (7 < uVar4) {
-      *(undefined8 *)(param_1 + 0x20) = auStack_68[0];
-      *puVar2 = auStack_68[0];
-    }
-  }
-  while ((((int)uVar6 == 0 && (param_2 != 0)) && (param_1[0x88] == 0))) {
-    do {
-      if (*puVar5 != 0) goto LAB_82c0206c;
-      if (param_1[0x80] == 0) {
-        uStack_7c = fn_82C09700(param_1[0x82],(ushort)param_1[0x7f]);
-      }
-      else if (param_1[0x7d] == 5) {
-        param_1[0x7d] = 1;
-        uStack_7c = fn_82C08D70((void *)param_1[0x82]);
-      }
-      uStack_7c = fn_82C09348((void *)param_1[0x82],auStack_70,puVar5,-1);
-      uVar6 = (ulonglong)(int)uStack_7c;
-    } while (uStack_7c == 0);
-    if (uStack_7c == 0x21) {
-      param_1[0x88] = 1;
-    }
-LAB_82c0206c:
-    uVar4 = *puVar5;
-    if (uVar4 == 0) break;
-    iStack_80 = 0;
-    if (param_2 < uVar4) {
-      uVar4 = param_2;
-    }
-    uStack_7c = fn_82C09238((void *)param_1[0x82],(void *)((int)puVar2 + *param_3 + iVar3),uVar4,
-                            &iStack_80,auStack_68,auStack_78,2);
-    uVar6 = (ulonglong)(int)uStack_7c;
-    param_2 = param_2 - iStack_80;
-    *puVar5 = *puVar5 - iStack_80;
-    *param_3 = *param_3 + iStack_80;
-    uVar4 = (**(code **)(*param_1 + 0x74))(param_1);
-    if (7 < uVar4) {
-      *(undefined8 *)(param_1 + 0x20) = auStack_68[0];
-      *puVar2 = auStack_68[0];
-    }
-  }
-  uVar6 = -(ulonglong)(uVar6 != 0x21) & uVar6;
-  uStack_7c = (uint)uVar6;
-  uVar6 = -(ulonglong)(uVar6 != 0) & 0xffffffff8000ffff;
-  iStack_74 = (int)uVar6;
-  if ((-1 < iStack_74) && (*param_3 != 0)) {
-    iVar3 = *(int *)param_1[0xc];
-    lVar1 = (**(code **)(*param_1 + 0x74))(param_1);
-    (**(code **)(iVar3 + 0x48))(param_1[0xc],lVar1 + (ulonglong)*param_3);
-  }
-  return uVar6;
+    return hr;
 }

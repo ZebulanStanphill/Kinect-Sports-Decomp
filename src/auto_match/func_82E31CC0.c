@@ -1,154 +1,153 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern unsigned char fn_82E2F3F8();
-extern int fn_82E318B0();
-extern void fn_82E32038();
-extern void fn_82E4FE40();
-extern void fn_82E50BE8();
-extern unsigned __int64 fn_82E50CB8();
-extern unsigned __int64 fn_82E50F10();
-extern int fn_82E62AD8();
-extern unsigned int iRam00000000;
-extern int memset();
+typedef struct Guid_82E31CC0 {
+    unsigned int d1;
+    unsigned short d2;
+    unsigned short d3;
+    unsigned char d4[8];
+} Guid_82E31CC0;
 
-/* WARNING: Inlined function: __savegprlr_19 */
-/* WARNING: Removing unreachable block (ram,0x82e31f50) */
-/* WARNING: Removing unreachable block (ram,0x82e31fac) */
+typedef struct Unknown_82E31CC0 Unknown_82E31CC0;
 
-ulonglong fn_82E31CC0(int param_1,undefined4 *param_2)
+typedef struct UnknownVtbl_82E31CC0 {
+    long (*QueryInterface)(Unknown_82E31CC0 *self, const Guid_82E31CC0 *iid, Unknown_82E31CC0 **out);
+    unsigned long (*AddRef)(Unknown_82E31CC0 *self);
+    unsigned long (*Release)(Unknown_82E31CC0 *self);
+    void *f0c;
+    long (*GetChild)(Unknown_82E31CC0 *self, Unknown_82E31CC0 **out);
+    void *f14[17];
+    long (*SetUINT64)(Unknown_82E31CC0 *self, const Guid_82E31CC0 *key, unsigned __int64 value);
+    void *f5c[2];
+    long (*SetString)(Unknown_82E31CC0 *self, const Guid_82E31CC0 *key, const wchar_t *value);
+} UnknownVtbl_82E31CC0;
 
+struct Unknown_82E31CC0 {
+    UnknownVtbl_82E31CC0 *vt;
+};
+
+#pragma pack(push, 4)
+typedef struct Source_82E31CC0 {
+    int unk0;
+    int unk4;
+    char lock[0x40];      /* 0x08 */
+    char streams[0x68];   /* 0x48 */
+    unsigned int count;   /* 0xb0 */
+    char padB4[0xe0];
+    unsigned __int64 duration; /* 0x194 */
+} Source_82E31CC0;
+#pragma pack(pop)
+
+extern const Guid_82E31CC0 lbl_82153DDC;
+extern const Guid_82E31CC0 lbl_821545BC;
+extern const Guid_82E31CC0 lbl_8214BFC0;
+extern const Guid_82E31CC0 lbl_8214BFE0;
+
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *p);
+extern int fn_82E2F3F8(void *list, unsigned int index, Unknown_82E31CC0 **out);
+extern long fn_82E32038(unsigned int count, Unknown_82E31CC0 **streams, Unknown_82E31CC0 **out);
+extern long fn_82E318B0(void *owner, Unknown_82E31CC0 *descriptor);
+extern long fn_82E62AD8(Unknown_82E31CC0 *descriptor);
+
+#define SAFE_RELEASE(p)           \
+    if ((p) != 0) {               \
+        (p)->vt->Release(p);      \
+        (p) = 0;                  \
+    }
+
+long fn_82E31CC0(Source_82E31CC0 *self, Unknown_82E31CC0 **out)
 {
-  int *piVar1;
-  longlong lVar2;
-  longlong lVar3;
-  uchar uVar5;
-  int iVar4;
-  longlong lVar6;
-  uint uVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  undefined4 *puVar10;
-  int *piStack_8c;
-  int *piStack_88;
-  int *piStack_84;
-  uint auStack_80 [4];
-  
-  fn_82E50CB8(param_1 + 8);
-  if (param_2 == (undefined4 *)0x0) {
-    uVar9 = 0xffffffff80004003;
-    goto LAB_82e31cf0;
-  }
-  *param_2 = 0;
-  uVar9 = 0;
-  uVar7 = *(uint *)(param_1 + 0xb0);
-  uVar8 = (ulonglong)uVar7;
-  lVar3 = ((ulonglong)uVar7 & 0x3fffffff) << 2;
-  piStack_88 = (int *)0x0;
-  piStack_84 = (int *)0x0;
-  piStack_8c = (int *)0x0;
-  if (0x3fffffff < uVar8) {
-    lVar3 = -1;
-  }
-  fn_82E50BE8((int)lVar3,0);
-  if (lVar3 == 0) {
-    uVar9 = 0xffffffff8007000e;
-  }
-  else {
-    memset(lVar3,0,uVar7 << 2);
-    uVar7 = 0;
-    lVar2 = lVar3;
-    if (*(int *)(param_1 + 0xb0) == 0) {
-LAB_82e31eb0:
-      uVar9 = uVar8;
-      fn_82E32038();
-      if ((((-1 < (longlong)uVar9) && (uVar9 = fn_82E318B0(param_1 + -0x4c,0), -1 < (longlong)uVar9)
-           ) && (uVar9 = (**(code **)(iRam00000000 + 0x58))
-                                   (0,0xffffffff8214bfc0,*(undefined8 *)(param_1 + 0x194)),
-                -1 < (longlong)uVar9)) &&
-         (uVar9 = (**(code **)(iRam00000000 + 100))(0,0xffffffff8214bfe0,0xffffffff8214c8f8),
-         -1 < (longlong)uVar9)) {
-        iVar4 = fn_82E62AD8((void *)0x0);
-        uVar9 = (ulonglong)iVar4;
-        if (-1 < (longlong)uVar9) {
-          *param_2 = 0;
+    long hr;
+    unsigned int count;
+    unsigned int i;
+    Unknown_82E31CC0 **streams;
+    Unknown_82E31CC0 *descriptor;
+    Unknown_82E31CC0 *media;
+    Unknown_82E31CC0 *child;
+    Unknown_82E31CC0 *stream;
+    Unknown_82E31CC0 *entry;
+    Unknown_82E31CC0 *item;
+
+    fn_82E50CB8(self->lock);
+    if (out == 0) {
+        hr = 0x80004003;
+        fn_82E50F10(self->lock);
+        return hr;
+    }
+    *out = 0;
+    hr = 0;
+    count = self->count;
+    descriptor = 0;
+    media = 0;
+    child = 0;
+    stream = 0;
+    streams = fn_82E50BE8(count <= 0x3fffffff ? count * 4 : 0xffffffff, 0, 0, 0, 0);
+    if (streams == 0) {
+        hr = 0x8007000E;
+        goto release;
+    }
+    memset(streams, 0, count * 4);
+    for (i = 0; i < self->count; i++) {
+        item = fn_82E2F3F8(self->streams, i, &entry) ? entry : 0;
+        if (item != 0) {
+            SAFE_RELEASE(media);
+            hr = item->vt->QueryInterface(item, &lbl_821545BC, &media);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            SAFE_RELEASE(child);
+            hr = media->vt->GetChild(media, &child);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            SAFE_RELEASE(stream);
+            hr = child->vt->QueryInterface(child, &lbl_82153DDC, &stream);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            streams[i] = stream;
+            stream = 0;
         }
-      }
     }
-    else {
-      lVar6 = lVar3;
-      do {
-        uVar5 = fn_82E2F3F8((void *)(param_1 + 0x48),uVar7,auStack_80);
-        puVar10 = (undefined4 *)(-(uint)(uVar5 != '\0') & auStack_80[0]);
-        if (puVar10 != (undefined4 *)0x0) {
-          if (piStack_88 != (int *)0x0) {
-            (**(code **)(*piStack_88 + 8))();
-            piStack_88 = (int *)0x0;
-          }
-          uVar9 = (**(code **)*puVar10)(puVar10,0xffffffff821545bc,&piStack_88);
-          if ((longlong)uVar9 < 0) goto joined_r0x82e31f64;
-          if (piStack_84 != (int *)0x0) {
-            (**(code **)(*piStack_84 + 8))();
-            piStack_84 = (int *)0x0;
-          }
-          uVar9 = (**(code **)(*piStack_88 + 0x10))(piStack_88,&piStack_84);
-          if ((longlong)uVar9 < 0) goto joined_r0x82e31f64;
-          if (piStack_8c != (int *)0x0) {
-            (**(code **)(*piStack_8c + 8))();
-            piStack_8c = (int *)0x0;
-          }
-          uVar9 = (**(code **)*piStack_84)(piStack_84,0xffffffff82153ddc,&piStack_8c);
-          if ((longlong)uVar9 < 0) goto joined_r0x82e31f64;
-          *(undefined4 *)lVar6 = piStack_8c;
-          piStack_8c = (int *)0x0;
-        }
-        uVar7 = uVar7 + 1;
-        lVar6 = lVar6 + 4;
-      } while (uVar7 < *(uint *)(param_1 + 0xb0));
-      if (-1 < (int)uVar9) goto LAB_82e31eb0;
+    if (hr < 0) {
+        goto cleanup;
     }
-joined_r0x82e31f64:
-    for (; uVar8 != 0; uVar8 = uVar8 - 1) {
-      piVar1 = (int *)*(int *)lVar2;
-      if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 8))();
-        *(int *)lVar2 = 0;
-      }
-      lVar2 = lVar2 + 4;
+    hr = fn_82E32038(count, streams, &descriptor);
+    if (hr < 0) {
+        goto cleanup;
     }
-    fn_82E4FE40((void *)lVar3);
-  }
-  if (piStack_88 != (int *)0x0) {
-    (**(code **)(*piStack_88 + 8))();
-    piStack_88 = (int *)0x0;
-  }
-  if (piStack_84 != (int *)0x0) {
-    (**(code **)(*piStack_84 + 8))();
-    piStack_84 = (int *)0x0;
-  }
-  if (piStack_8c != (int *)0x0) {
-    (**(code **)(*piStack_8c + 8))();
-    piStack_8c = (int *)0x0;
-  }
-LAB_82e31cf0:
-  fn_82E50F10(param_1 + 8);
-  return uVar9;
+    hr = fn_82E318B0((char *)self - 0x4c, descriptor);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    hr = descriptor->vt->SetUINT64(descriptor, &lbl_8214BFC0, self->duration);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    hr = descriptor->vt->SetString(descriptor, &lbl_8214BFE0, L"application/vnd.ms-asf");
+    if (hr < 0) {
+        goto cleanup;
+    }
+    hr = fn_82E62AD8(descriptor);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    *out = descriptor;
+    if (descriptor != 0) {
+        descriptor->vt->AddRef(descriptor);
+    }
+cleanup:
+    for (i = 0; i < count; i++) {
+        SAFE_RELEASE(streams[i]);
+    }
+    fn_82E4FE40(streams);
+release:
+    SAFE_RELEASE(descriptor);
+    SAFE_RELEASE(media);
+    SAFE_RELEASE(child);
+    SAFE_RELEASE(stream);
+    fn_82E50F10(self->lock);
+    return hr;
 }

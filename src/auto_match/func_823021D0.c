@@ -1,61 +1,75 @@
-extern unsigned int *auStack_a4;
-extern unsigned int lbl_821CA460;
+typedef struct Elem_823021D0 {
+    int pad0[7];
+    unsigned int key;      /* 0x1c */
+    int pad20[6];
+    unsigned int count;    /* 0x38 */
+    int pad3c;
+} Elem_823021D0;
+
+typedef struct List_823021D0 {
+    char pad0[0x64];
+    Elem_823021D0 *begin;  /* 0x64 */
+    Elem_823021D0 *end;    /* 0x68 */
+} List_823021D0;
+
+typedef struct Ids_823021D0 {
+    char pad0[0xa4];
+    unsigned int ids[16];  /* 0xa4 */
+    int count;             /* 0xe4 */
+} Ids_823021D0;
+
+extern float lbl_821CA45C[];
 extern unsigned int lbl_83265A28;
 
-
-__int64 fn_823021D0(int param_1,int param_2)
-
+Elem_823021D0 *fn_823021D0(char *self, int idx)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned int auStack_a4 [41];
-  
-  iVar4 = 0;
-  iVar10 = param_2 * 0x10 + param_1;
-  uVar9 = 0;
-  uVar2 = *(int *)(iVar10 + 0x68) - *(int *)(iVar10 + 100) >> 6;
-  if (uVar2 != 0) {
-    param_1 = param_2 * 0x44 + param_1;
-    puVar5 = (unsigned int *)(*(int *)(iVar10 + 100) + 0x38);
-    puVar6 = (unsigned int *)(param_1 + 0xa4);
-    puVar3 = puVar6 + *(int *)(param_1 + 0xe4);
-    do {
-      for (puVar8 = puVar6; (puVar8 != puVar3 && (*puVar8 != puVar5[-7])); puVar8 = puVar8 + 1) {
-      }
-      if (puVar8 == puVar3) {
-        uVar1 = *puVar5;
-        uVar7 = 0;
-        if (uVar1 != 0) {
-          puVar8 = auStack_a4 + iVar4;
-          do {
-            if (iVar4 == 0x20) break;
-            uVar7 = uVar7 + 1;
-            puVar8 = puVar8 + 1;
-            *puVar8 = uVar9;
-            iVar4 = iVar4 + 1;
-          } while (uVar7 < uVar1);
-        }
-      }
-      uVar9 = uVar9 + 1;
-      puVar5 = puVar5 + 0x10;
-    } while (uVar9 < uVar2);
-    if (iVar4 != 0) {
-      lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-      return ((unsigned __int64)
-              auStack_a4
-              [(int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460) *
-                    (float)(__int64)iVar4) + 1] & 0x3ffffff) * 0x40 +
-             (unsigned __int64)*(unsigned int *)(iVar10 + 100);
-    }
-  }
-  return 0;
-}
+    List_823021D0 *list;
+    Ids_823021D0 *ids;
+    Elem_823021D0 *e;
+    unsigned int *first;
+    unsigned int *p;
+    unsigned int *end;
+    unsigned int n;
+    unsigned int i;
+    unsigned int j;
+    unsigned int count;
+    unsigned int cnt;
+    unsigned int key;
+    int k;
+    union { unsigned int u; float f; } r;
+    unsigned int buf[32];
 
+    list = (List_823021D0 *)(self + idx * 16);
+    n = 0;
+    i = 0;
+    e = list->begin;
+    count = list->end - e;
+    if (count != 0) {
+        ids = (Ids_823021D0 *)(self + idx * 0x44);
+        first = ids->ids;
+        end = first + ids->count;
+        do {
+            key = e->key;
+            for (p = first; p != end && *p != key; p++) {
+            }
+            if (p == end) {
+                cnt = e->count;
+                for (j = 0; j < cnt; j++) {
+                    if (n == 32)
+                        break;
+                    buf[n] = i;
+                    n++;
+                }
+            }
+            i++;
+            e++;
+        } while (i < count);
+        if (n != 0) {
+            lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+            r.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+            k = (int)((r.f - lbl_821CA45C[1]) * (float)(int)n);
+            return list->begin + buf[k];
+        }
+    }
+    return 0;
+}

@@ -1,123 +1,105 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Str_82EEE678 {
+    const unsigned short *p;
+    int len;
+} Str_82EEE678;
 
-extern unsigned __int64 fn_82EEDD00();
-extern int fn_82F41CE0();
+typedef struct Entry_82EEE678 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    unsigned short f14;
+    unsigned short pad16;
+    Str_82EEE678 f18;
+    Str_82EEE678 f20;
+    Str_82EEE678 f28;
+    Str_82EEE678 f30;
+    Str_82EEE678 f38;
+    unsigned short f40;
+} Entry_82EEE678;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+typedef struct Obj_82EEE678 {
+    char pad[0x70];
+    unsigned int count;
+    int ready;
+} Obj_82EEE678;
 
-uint fn_82EEE678(int param_1,short param_2,void *param_3,short *param_4,int param_5,
-                     ushort *param_6,int param_7)
+extern int fn_82EEDD00(Obj_82EEE678 *o, unsigned int index, Entry_82EEE678 **out);
+extern int fn_82F41CE0(const unsigned short *a, const unsigned short *name);
 
+static __forceinline int Match_82EEE678(const Str_82EEE678 *s, const unsigned short *name)
 {
-  uint uVar1;
-  int iVar2;
-  short sVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  short sVar9;
-  int aiStack_80 [2];
-  
-  uVar1 = *(uint *)((int)param_1 + 0x70);
-  uVar8 = 0;
-  uVar7 = 0;
-  if (*(int *)((int)param_1 + 0x74) == 0) {
-    uVar8 = 0xffffffff8000ffff;
-  }
-  else {
-    sVar9 = 0;
-    uVar6 = 0;
-    if (uVar1 != 0) {
-      do {
-        aiStack_80[0] = 0;
-        uVar8 = fn_82EEDD00(param_1,uVar6,aiStack_80);
-        iVar2 = aiStack_80[0];
-        if ((longlong)uVar8 < 0) goto LAB_82eee8bc;
-        sVar3 = sVar9;
-        if ((param_2 == -1) || (param_2 == *(short *)(aiStack_80[0] + 0x14))) {
-          if (param_7 == 0) {
-            iVar4 = *(int *)(aiStack_80[0] + 8);
-          }
-          else {
-            iVar4 = *(int *)(aiStack_80[0] + 0xc);
-          }
-          if (iVar4 == 0) {
-            if (param_3 == (void *)0x0) {
-LAB_82eee7e8:
-              if (((param_4 == (short *)0x0) || (*(short *)(iVar2 + 0x40) == *param_4)) ||
-                 (*(int *)(iVar2 + 0x10) != 0)) {
-                if ((param_5 != 0) && (uVar7 < *param_6)) {
-                  iVar4 = uVar7 * 2;
-                  *(short *)(iVar4 + param_5) = sVar9;
-                  if ((param_3 != (void *)0x0) && (*(void **)(iVar2 + 0x38) != (void *)0x0)) {
-                    iVar5 = fn_82F41CE0(*(void **)(iVar2 + 0x38),param_3);
-                    if (iVar5 != 0) {
-                      *(short *)(iVar4 + param_5) = *(short *)(iVar4 + param_5) + 1;
-                    }
-                  }
-                }
-                uVar7 = uVar7 + 1 & 0xffff;
-              }
-            }
-            else {
-              if (*(void **)(aiStack_80[0] + 0x18) != (void *)0x0) {
-                iVar4 = fn_82F41CE0(*(void **)(aiStack_80[0] + 0x18),param_3);
-                if ((iVar4 != 0) && ((param_7 != 0 || (*(int *)(iVar2 + 0x20) == 0))))
-                goto LAB_82eee7e8;
-              }
-              if ((param_7 == 0) && (*(void **)(iVar2 + 0x20) != (void *)0x0)) {
-                iVar4 = fn_82F41CE0(*(void **)(iVar2 + 0x20),param_3);
-                if (iVar4 != 0) goto LAB_82eee7e8;
-              }
-              if (*(void **)(iVar2 + 0x28) != (void *)0x0) {
-                iVar4 = fn_82F41CE0(*(void **)(iVar2 + 0x28),param_3);
-                if (iVar4 != 0) goto LAB_82eee7e8;
-              }
-              if (*(void **)(iVar2 + 0x30) != (void *)0x0) {
-                iVar4 = fn_82F41CE0(*(void **)(iVar2 + 0x30),param_3);
-                if (iVar4 != 0) goto LAB_82eee7e8;
-              }
-              if (*(void **)(iVar2 + 0x38) != (void *)0x0) {
-                iVar4 = fn_82F41CE0(*(void **)(iVar2 + 0x38),param_3);
-                if (iVar4 != 0) goto LAB_82eee7e8;
-              }
-            }
-            sVar3 = sVar9 + 1;
-            if (*(int *)(iVar2 + 0x38) != 0) {
-              sVar3 = sVar9 + 2;
-            }
-          }
+    return s->p != 0 && fn_82F41CE0(s->p, name) != 0;
+}
+
+int fn_82EEE678(Obj_82EEE678 *o, unsigned short stream, const unsigned short *name,
+                const unsigned short *lang, unsigned short *out, unsigned short *count, int flag)
+{
+    unsigned int n = o->count;
+    int hr = 0;
+    unsigned short found = 0;
+    unsigned short idx;
+    unsigned int i;
+    Entry_82EEE678 *e;
+    Entry_82EEE678 *ent;
+
+    if (o->ready == 0) {
+        hr = 0x8000ffff;
+        goto done;
+    }
+    idx = 0;
+    for (i = 0; n > i; i++) {
+        ent = 0;
+        hr = fn_82EEDD00(o, i, &ent);
+        if (hr < 0) {
+            goto done;
         }
-        sVar9 = sVar3;
-        uVar6 = uVar6 + 1;
-      } while ((uVar6 & 0xffffffff) < (ulonglong)uVar1);
+        e = ent;
+        if (stream != 0xffff && stream != e->f14) {
+            continue;
+        }
+        if ((flag != 0 ? e->fc : e->f8) != 0) {
+            continue;
+        }
+        if (name != 0) {
+            if (Match_82EEE678(&e->f18, name) && (flag != 0 || e->f20.p == 0)) {
+                goto matched;
+            }
+            if (flag == 0 && Match_82EEE678(&e->f20, name)) {
+                goto matched;
+            }
+            if (Match_82EEE678(&e->f28, name)) {
+                goto matched;
+            }
+            if (Match_82EEE678(&e->f30, name)) {
+                goto matched;
+            }
+            if (Match_82EEE678(&e->f38, name)) {
+                goto matched;
+            }
+            goto next;
+        }
+    matched:
+        if (lang == 0 || e->f40 == *lang || e->f10 != 0) {
+            if (out != 0 && found < *count) {
+                out[found] = idx;
+                if (name != 0 && Match_82EEE678(&e->f38, name)) {
+                    out[found]++;
+                }
+            }
+            found++;
+        }
+    next:
+        idx++;
+        if (e->f38.p != 0) {
+            idx++;
+        }
     }
-    if ((param_5 != 0) && (*param_6 < uVar7)) {
-      uVar8 = 0xffffffffc00d36b1;
+    if (out != 0 && found > *count) {
+        hr = 0xc00d36b1;
     }
-  }
-LAB_82eee8bc:
-  *param_6 = (ushort)uVar7;
-  return uVar8;
+done:
+    *count = found;
+    return hr;
 }

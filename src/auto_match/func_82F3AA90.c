@@ -1,132 +1,123 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82F3AA90 {
+    unsigned int id;
+    void *data;
+} Item_82F3AA90;
 
-extern void fn_82E4FE40();
-extern void fn_82E50BE8();
-extern int fn_82E57620();
-extern long fn_82E57738();
-extern int fn_82E57820();
-extern void fn_82E59EC8();
-extern int fn_82F39B70();
-extern int fn_82F39CB8();
-extern int fn_82F3A250();
+typedef struct Stream_82F3AA90 {
+    char pad0[0x18];
+    unsigned int avail;   /* 0x18 */
+} Stream_82F3AA90;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Reader_82F3AA90 {
+    char pad0[0x40];
+    unsigned int avail;   /* 0x40 */
+} Reader_82F3AA90;
 
-longlong fn_82F3AA90(void *param_1,ulonglong param_2,void *param_3,int *param_4)
+typedef struct Object_82F3AA90 {
+    char header[0x10];    /* 0x00 */
+    char f10[4];          /* 0x10 */
+    char items[0xc0];     /* 0x14 */
+    unsigned int size;    /* 0xd4 */
+    void *data;           /* 0xd8 */
+} Object_82F3AA90;
 
+extern void *memset(void *, int, unsigned int);
+extern int fn_82E57620(void *, Stream_82F3AA90 *);
+extern int fn_82E59EC8(void *, Stream_82F3AA90 *);
+extern int fn_82E57738(unsigned short *, Stream_82F3AA90 *);
+extern int fn_82F39B70(Reader_82F3AA90 *, Item_82F3AA90 *, Stream_82F3AA90 *, unsigned int *);
+extern int fn_82F39CB8(void *, Item_82F3AA90, int *);
+extern int fn_82E57820(void *, Stream_82F3AA90 *, unsigned int);
+extern void *fn_82E50BE8(unsigned int, int, int, int, int);
+extern void fn_82E4FE40(void *);
+extern void fn_82F3A250(Reader_82F3AA90 *, Object_82F3AA90 *);
+
+int fn_82F3AA90(Reader_82F3AA90 *r, Object_82F3AA90 *o, Stream_82F3AA90 *s, unsigned int *needed)
 {
-  uint uVar1;
-  void *pvVar2;
-  ushort uVar3;
-  int iVar4;
-  int iVar5;
-  uint *puVar6;
-  uint uVar7;
-  ushort uVar8;
-  longlong lVar9;
-  uint auStack_70 [2];
-  undefined8 uStack_68;
-  
-  if ((((param_2 & 0xffffffff) == 0) || (param_3 == (void *)0x0)) || (param_4 == (int *)0x0)) {
-    return -0x7ff8ffa9;
-  }
-  *param_4 = 0;
-  uVar1 = *(uint *)((int)param_3 + 0x18);
-  pvVar2 = (void *)param_2;
-  if (uVar1 < 0x1a) {
-    *param_4 = 0x1a;
-    lVar9 = -0x3ff2c94f;
-    goto LAB_82f3ac84;
-  }
-  lVar9 = fn_82E57620(param_2,param_3);
-  if (lVar9 < 0) {
-LAB_82f3ac60:
-    if ((int)lVar9 != -0x3ff2c94f) goto LAB_82f3ac70;
-  }
-  else {
-    lVar9 = param_2 + 0x10;
-    fn_82E59EC8((void *)lVar9,param_3);
-    if (lVar9 < 0) goto LAB_82f3ac60;
-    auStack_70[0] = auStack_70[0] & 0xffff;
-    iVar4 = fn_82E57738(auStack_70,param_3);
-    lVar9 = (longlong)iVar4;
-    if (lVar9 < 0) goto LAB_82f3ac60;
-    uVar3 = (*((unsigned short *)(&(auStack_70[0])) + 0));
-    uVar8 = 0;
-    auStack_70[0] = 0;
-    if (uVar3 != 0) {
-      do {
-        iVar4 = *(int *)((int)param_1 + 0x40);
-        uStack_68 = 0;
-        iVar5 = fn_82F39B70(param_1,&uStack_68,param_3,auStack_70);
-        lVar9 = (longlong)iVar5;
-        if (lVar9 < 0) {
-          if (iVar5 != -0x3ff2c94f) goto LAB_82f3ac70;
-          iVar4 = (uVar1 - iVar4) + auStack_70[0];
-          goto LAB_82f3abec;
+    int hr;
+    unsigned int avail;
+    unsigned int used;
+    unsigned short n;
+    unsigned short i;
+
+    if (o == 0 || s == 0 || needed == 0) {
+        return 0x80070057;
+    }
+    *needed = 0;
+    avail = s->avail;
+    if (avail < 0x1a) {
+        *needed = 0x1a;
+        hr = (int)0xc00d36b1;
+        goto fail;
+    }
+    hr = fn_82E57620(o, s);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82E59EC8(o->f10, s);
+    if (hr < 0) {
+        goto done;
+    }
+    {
+        unsigned short count = 0;
+        hr = fn_82E57738(&count, s);
+        if (hr < 0) {
+            goto done;
         }
-        iVar4 = fn_82F39CB8((void *)((int)pvVar2 + 0x14),(int)uStack_68,(void *)0x0);
-        if (iVar4 == 0) {
-          if ((*((unsigned int *)(&(uStack_68)) + 1)) != (void *)0x0) {
-            fn_82E4FE40((*((unsigned int *)(&(uStack_68)) + 1)));
-          }
-          goto LAB_82f3ac04;
+        n = count;
+    }
+    {
+    unsigned int extra = 0;
+    for (i = 0; i < n; i++) {
+        Item_82F3AA90 item;
+        memset(&item, 0, sizeof(item));
+        used = avail - r->avail;
+        hr = fn_82F39B70(r, &item, s, &extra);
+        if (hr < 0) {
+            if (hr != (int)0xc00d36b1) {
+                goto error;
+            }
+            *needed = used + extra;
+            goto fail;
         }
-        uVar8 = uVar8 + 1;
-      } while (uVar8 < uVar3);
+        if (fn_82F39CB8(o->items, item, 0) == 0) {
+            if (item.data != 0) {
+                fn_82E4FE40(item.data);
+            }
+            hr = 0x8007000e;
+            goto error;
+        }
     }
-    lVar9 = param_2 + 0xd4;
-    puVar6 = (uint *)lVar9;
-    fn_82E59EC8(puVar6,param_3);
-    if (lVar9 < 0) goto LAB_82f3ac60;
-    if (*(uint *)((int)param_1 + 0x40) < *puVar6) {
-      iVar4 = (*puVar6 - *(uint *)((int)param_1 + 0x40)) + uVar1;
-      lVar9 = -0x3ff2c94f;
-LAB_82f3abec:
-      *param_4 = iVar4;
-      goto LAB_82f3ac84;
     }
-    if (*(void **)((int)pvVar2 + 0xd8) != (void *)0x0) {
-      fn_82E4FE40(*(void **)((int)pvVar2 + 0xd8));
+    hr = fn_82E59EC8(&o->size, s);
+    if (hr < 0) {
+        goto done;
     }
-    uVar7 = *puVar6;
-    *(undefined4 *)((int)pvVar2 + 0xd8) = 0;
-    if (uVar7 == 0) goto LAB_82f3ac60;
-    fn_82E50BE8(uVar7,0);
-    *(uint *)((int)pvVar2 + 0xd8) = uVar7;
-    if (uVar7 != 0) {
-      iVar4 = fn_82E57820(uVar7,(int)param_3,*puVar6);
-      lVar9 = (longlong)iVar4;
-      goto LAB_82f3ac60;
+    if (o->size > r->avail) {
+        hr = (int)0xc00d36b1;
+        *needed = o->size - r->avail + avail;
+        goto fail;
     }
-LAB_82f3ac04:
-    lVar9 = -0x7ff8fff2;
-LAB_82f3ac70:
-    *param_4 = uVar1 - *(int *)((int)param_3 + 0x18);
-  }
-  if (-1 < (int)lVar9) {
-    return lVar9;
-  }
-LAB_82f3ac84:
-  fn_82F3A250((int)param_1,pvVar2);
-  return lVar9;
+    if (o->data != 0) {
+        fn_82E4FE40(o->data);
+    }
+    o->data = 0;
+    if (o->size != 0) {
+        o->data = fn_82E50BE8(o->size, 0, 0, 0, 0);
+        if (o->data == 0) {
+            hr = 0x8007000e;
+            goto error;
+        }
+        hr = fn_82E57820(o->data, s, o->size);
+    }
+done:
+    if (hr != (int)0xc00d36b1) {
+error:
+        *needed = avail - s->avail;
+    }
+    if (hr < 0) {
+fail:
+        fn_82F3A250(r, o);
+    }
+    return hr;
 }

@@ -1,116 +1,89 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned __int64 u64;
+typedef struct Q4_82ADF288 {
+    u64 q[4];
+} Q4_82ADF288;
+typedef struct Mask_82ADF288 {
+    u64 q[24];
+    unsigned int flags;
+} Mask_82ADF288;
+extern int fn_82AD00E0(u64 *, unsigned int, int, int);
+extern void fn_82ADEED8(unsigned int *, Mask_82ADF288 *, Mask_82ADF288 *, int, int, int, int, int);
+extern void fn_82AC8ED0(u64 *, unsigned int);
 
-extern void fn_82AC8ED0();
-extern int fn_82AD00E0();
-extern int fn_82ADEED8();
-
-/* WARNING: Inlined function: __savegprlr_21 */
-
-uint fn_82ADF288(int param_1,int param_2,int param_3,int param_4,int param_5
-                     ,int param_6,int param_7,ulonglong *param_8)
-
+int fn_82ADF288(int param_1, Mask_82ADF288 *a, Mask_82ADF288 *b, int p4, int p5, int p6, int p7,
+                u64 *out, unsigned int *flagsOut)
 {
-  ulonglong *puVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  ulonglong *puVar6;
-  int iVar7;
-  uint uVar8;
-  int lVar9;
-  uint *in_stack_00000054;
-  uint auStack_70 [4];
-  
-  if ((*(uint *)(param_2 + 0xc0) & 0x40000000) == 0) {
-    param_8[1] = 0;
-    param_8[2] = 0;
-    param_8[3] = 0;
-    param_8[4] = 0;
-  }
-  else {
-    uVar4 = 1;
-    param_8[1] = *(ulonglong *)(param_2 + 0x28);
-    param_8[2] = *(ulonglong *)(param_2 + 0x30);
-    param_8[3] = *(ulonglong *)(param_2 + 0x38);
-    param_8[4] = *(ulonglong *)(param_2 + 0x40);
-    if (1 < (*(uint *)(param_2 + 0xc0) & 7)) {
-      iVar3 = 10;
-      do {
-        iVar7 = 0;
-        lVar9 = 4;
-        puVar6 = param_8;
-        do {
-          iVar5 = iVar3 + iVar7;
-          puVar1 = puVar6 + 1;
-          iVar7 = iVar7 + 1;
-          puVar6 = puVar6 + 1;
-          *puVar6 = *(ulonglong *)(iVar5 * 8 + param_2) & *puVar1;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-        uVar4 = uVar4 + 1;
-        iVar3 = iVar3 + 5;
-      } while (uVar4 < (*(uint *)(param_2 + 0xc0) & 7));
+    unsigned int idx;
+    unsigned int i;
+    unsigned int k;
+    int j;
+    int base;
+    int r;
+    u64 *p;
+    unsigned int fl;
+
+    if ((a->flags & 0x40000000) == 0) {
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
+        out[4] = 0;
+    } else {
+        i = 1;
+        *(Q4_82ADF288 *)(out + 1) = *(Q4_82ADF288 *)&a->q[5];
+        if (1 < (a->flags & 7)) {
+            base = 10;
+            do {
+                j = 0;
+                p = out;
+                do {
+                    int n = base + j;
+                    u64 *p1 = p + 1;
+                    j++;
+                    p++;
+                    *p = a->q[n] & *p1;
+                } while (j < 4);
+                i++;
+                base += 5;
+            } while (i < (a->flags & 7));
+        }
+        if (b != 0 && (i = 0, (b->flags & 7) != 0)) {
+            base = 5;
+            do {
+                j = 0;
+                p = out;
+                do {
+                    int n = base + j;
+                    u64 *p1 = p + 1;
+                    j++;
+                    p++;
+                    *p = b->q[n] & *p1;
+                } while (j < 4);
+                i++;
+                base += 5;
+            } while (i < (b->flags & 7));
+        }
     }
-    if ((param_3 != 0) && (uVar4 = 0, (*(uint *)(param_3 + 0xc0) & 7) != 0)) {
-      iVar3 = 5;
-      do {
-        iVar7 = 0;
-        lVar9 = 4;
-        puVar6 = param_8;
-        do {
-          iVar5 = iVar3 + iVar7;
-          puVar1 = puVar6 + 1;
-          iVar7 = iVar7 + 1;
-          puVar6 = puVar6 + 1;
-          *puVar6 = *(ulonglong *)(iVar5 * 8 + param_3) & *puVar1;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-        uVar4 = uVar4 + 1;
-        iVar3 = iVar3 + 5;
-      } while (uVar4 < (*(uint *)(param_3 + 0xc0) & 7));
+    idx = 0;
+    k = 0;
+    for (;;) {
+        r = fn_82AD00E0(out, idx, p5, 4);
+        if (r == -1)
+            return r;
+        fn_82ADEED8(&fl, a, b, p4, p5, p6, p7, r);
+        if ((fl & 0x300) != 0) {
+            r = (r & ~0xf) | ((fl >> 10) & 0xf);
+            *flagsOut = fl;
+            return r;
+        }
+        if ((a->flags & 0x40000000) != 0) {
+            fn_82AC8ED0(out, (idx << 4) | ((1 << k) & 0xf));
+            k++;
+            if (k + p5 > 4) {
+                k = 0;
+                idx++;
+            }
+        } else {
+            idx++;
+        }
     }
-  }
-  uVar8 = 0;
-  lVar9 = 0;
-LAB_82adf43c:
-  uVar2 = fn_82AD00E0(param_8,uVar8,param_5,4);
-  if ((int)uVar2 != -1) {
-    fn_82ADEED8(auStack_70,param_2,param_3,param_4,param_5,param_6,param_7,uVar2);
-    if ((auStack_70[0] & 0x300) == 0) {
-      if ((*(uint *)(param_2 + 0xc0) & 0x40000000) != 0) goto code_r0x82adf40c;
-      goto LAB_82adf434;
-    }
-    uVar2 = (ulonglong)(auStack_70[0] >> 10) & 0xf | uVar2 & 0xfffffffffffffff0;
-    *in_stack_00000054 = auStack_70[0];
-  }
-  return uVar2;
-code_r0x82adf40c:
-  fn_82AC8ED0(param_8,(uint)((uVar8 & 0xffffffff) << 4) | 1 << ((uint)lVar9 & 0x3f) & 0xfU);
-  lVar9 = lVar9 + 1;
-  if (4 < (lVar9 + param_5 & 0xffffffffU)) {
-    lVar9 = 0;
-LAB_82adf434:
-    uVar8 = uVar8 + 1;
-  }
-  goto LAB_82adf43c;
 }

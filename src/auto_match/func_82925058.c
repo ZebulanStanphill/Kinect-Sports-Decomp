@@ -1,60 +1,45 @@
-extern int fn_8265C940();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005328;
+typedef struct Source_82925058 {
+    char pad0[0x50];
+    unsigned char *colors;
+} Source_82925058;
 
+typedef struct Palette_82925058 {
+    char pad0[0x38];
+    float *table;
+} Palette_82925058;
 
-unsigned __int64 fn_82925058(int param_1,int param_2)
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern float lbl_82005328;
 
+int fn_82925058(Palette_82925058 *self, Source_82925058 *source)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  float fVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  int iVar7;
-  __int64 lVar8;
-  
-  iVar6 = fn_8265C940(0x1000,0x24810000);
-  *(int *)(param_1 + 0x38) = iVar6;
-  fVar4 = lbl_82005328;
-  uVar3 = lbl_82002AE0;
-  if (iVar6 == 0) {
-    uVar5 = 0xffffffff8007000e;
-  }
-  else {
-    iVar6 = 0;
-    if (*(int *)(param_2 + 0x50) == 0) {
-      lVar8 = 0x100;
-      do {
-        *(unsigned int *)(iVar6 + *(int *)(param_1 + 0x38) + 0xc) = uVar3;
-        *(unsigned int *)(iVar6 + *(int *)(param_1 + 0x38) + 8) = uVar3;
-        *(unsigned int *)(iVar6 + *(int *)(param_1 + 0x38) + 4) = uVar3;
-        *(unsigned int *)(iVar6 + *(int *)(param_1 + 0x38)) = uVar3;
-        iVar6 = iVar6 + 0x10;
-        lVar8 = lVar8 + -1;
-      } while (lVar8 != 0);
-    }
-    else {
-      iVar7 = 0;
-      lVar8 = 0x100;
-      do {
-        *(float *)(iVar7 + *(int *)(param_1 + 0x38)) =
-             (float)*(unsigned char *)(*(int *)(param_2 + 0x50) + iVar6) * fVar4;
-        *(float *)(iVar7 + *(int *)(param_1 + 0x38) + 4) =
-             (float)*(unsigned char *)(*(int *)(param_2 + 0x50) + iVar6 + 1) * fVar4;
-        *(float *)(iVar7 + *(int *)(param_1 + 0x38) + 8) =
-             (float)*(unsigned char *)(*(int *)(param_2 + 0x50) + iVar6 + 2) * fVar4;
-        iVar1 = *(int *)(param_2 + 0x50) + iVar6;
-        iVar2 = iVar7 + *(int *)(param_1 + 0x38);
-        iVar6 = iVar6 + 4;
-        iVar7 = iVar7 + 0x10;
-        *(float *)(iVar2 + 0xc) = (float)*(unsigned char *)(iVar1 + 3) * fVar4;
-        lVar8 = lVar8 + -1;
-      } while (lVar8 != 0);
-    }
-    uVar5 = 0;
-  }
-  return uVar5;
-}
+    int i;
+    int srcOffset;
+    int dstOffset;
+    float scale;
 
+    self->table = (float *)fn_8265C940(0x1000, 0x24810000);
+    if (self->table == 0)
+        return 0x8007000e;
+    if (source->colors != 0) {
+        scale = lbl_82005328;
+        srcOffset = 0;
+        dstOffset = 0;
+        for (i = 0; i < 256; i++) {
+            *(float *)((char *)self->table + dstOffset) = (float)source->colors[srcOffset] * scale;
+            *(float *)((char *)self->table + dstOffset + 4) = (float)source->colors[srcOffset + 1] * scale;
+            *(float *)((char *)self->table + dstOffset + 8) = (float)source->colors[srcOffset + 2] * scale;
+            *(float *)((char *)self->table + dstOffset + 12) = (float)source->colors[srcOffset + 3] * scale;
+            srcOffset += 4;
+            dstOffset += 16;
+        }
+    } else {
+        for (i = 0; i < 256; i++) {
+            self->table[i * 4 + 3] = 1.0f;
+            self->table[i * 4 + 2] = 1.0f;
+            self->table[i * 4 + 1] = 1.0f;
+            self->table[i * 4] = 1.0f;
+        }
+    }
+    return 0;
+}

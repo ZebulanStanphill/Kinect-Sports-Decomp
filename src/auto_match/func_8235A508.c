@@ -1,42 +1,38 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Pos_8235A508 {
+    float x;
+    float y;
+} Pos_8235A508;
 
-extern int fn_82460D38();
-extern unsigned int lbl_832765BC;
+typedef struct View_8235A508 {
+    char pad[0x3c];
+    Pos_8235A508 pos;
+} View_8235A508;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Hud_8235A508 {
+    char pad[0x28];
+    View_8235A508 *view;
+} Hud_8235A508;
 
-int fn_8235A508(void *param_1,void *param_2,undefined4 *param_3,void *param_4,undefined4 *param_5)
+extern Hud_8235A508 *lbl_832765BC;
+extern void fn_82460D38(Hud_8235A508 *hud, const char *name, unsigned short *target, int size);
 
+static __forceinline void GetPos(Hud_8235A508 *hud, float *x, float *y)
 {
-  undefined4 uVar1;
-  void *pvVar2;
-  int iVar3;
-  
-  pvVar2 = lbl_832765BC;
-  uVar1 = *(undefined4 *)(*(int *)((int)lbl_832765BC + 0x28) + 0x40);
-  *param_3 = *(undefined4 *)(*(int *)((int)lbl_832765BC + 0x28) + 0x3c);
-  *param_5 = uVar1;
-  fn_82460D38(pvVar2,"partyPoints",param_1,0x20);
-  fn_82460D38(pvVar2,"hudfirst",param_2,0x20);
-  iVar3 = fn_82460D38(pvVar2,"hudsecond",param_4,0x20);
-  return iVar3;
+    View_8235A508 *view = hud->view;
+    *x = view->pos.x;
+    *y = view->pos.y;
+}
+
+void fn_8235A508(unsigned short *partyPoints, unsigned short *hudFirst, float *x, unsigned short *hudSecond, float *y)
+{
+    Hud_8235A508 *hud = lbl_832765BC;
+    View_8235A508 *view = hud->view;
+    Pos_8235A508 pos;
+    pos.x = view->pos.x;
+    pos.y = view->pos.y;
+    *x = pos.x;
+    *y = pos.y;
+    fn_82460D38(hud, "partyPoints", partyPoints, 0x20);
+    fn_82460D38(hud, "hudfirst", hudFirst, 0x20);
+    fn_82460D38(hud, "hudsecond", hudSecond, 0x20);
 }

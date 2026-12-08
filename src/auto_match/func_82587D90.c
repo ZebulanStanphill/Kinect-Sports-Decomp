@@ -1,105 +1,108 @@
-extern int fn_8251F720();
-extern int fn_82588380();
-extern int fn_82A1E230();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821916FC;
-extern unsigned int lbl_821961F0;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8326B850;
-extern unsigned int lbl_8326B85C;
-extern unsigned int lbl_8326B860;
-extern unsigned int lbl_8326B86C;
-extern unsigned int lbl_8326B874;
-extern unsigned int lbl_8326B878;
-extern unsigned int lbl_8326B87C;
-extern unsigned int lbl_8326B8D8;
-extern unsigned int lbl_8326B8DC;
-extern unsigned int lbl_8326B8E0;
-extern unsigned int lbl_8326B8E4;
-extern unsigned int lbl_8326B8E8;
-extern unsigned int lbl_8326B8F8;
-extern unsigned int uRam8326b854;
-extern unsigned int uRam8326b858;
-extern unsigned int uRam8326b864;
-extern unsigned int uRam8326b868;
-extern unsigned int uRam8326b870;
+typedef struct Glyph_82587D90 {
+    unsigned short character;
+    char pad2[0xc - 2];
+} Glyph_82587D90;
 
+typedef struct Fonts_82587D90 {
+    int f00;
+    int f04;
+    int f08;
+    float scaleX;
+    float scaleY;
+    int f14;
+    float f18;
+    float f1c;
+    float spacing;
+    float halfHeightA;
+    float halfHeightB;
+    float f2c;
+    char pad30[0x88 - 0x30];
+    void **sets[4];
+    float **fonts[2];
+    char padA0[0xa8 - 0xa0];
+    int supported;
+} Fonts_82587D90;
+
+typedef struct GlyphTable_82587D90 {
+    int count;
+    Glyph_82587D90 *glyphs;
+} GlyphTable_82587D90;
+
+extern Fonts_82587D90 lbl_8326B850;
+extern GlyphTable_82587D90 lbl_832700DC[2];
+extern Glyph_82587D90 *lbl_831E7820[2];
+extern int lbl_821961F0;
+extern unsigned int fn_82A1E230(void);
+extern void fn_82588380(void);
+extern float **fn_8251F720(void **name, int unk);
 
 void fn_82587D90(void)
-
 {
-  short *psVar1;
-  short sVar2;
-  short *psVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  unsigned int uVar9;
-  
-  iVar4 = fn_82A1E230();
-  if (iVar4 == 2) {
-    uVar9 = 1;
-  }
-  else if (iVar4 == 7) {
-    uVar9 = 2;
-  }
-  else if (iVar4 == 8) {
-    uVar9 = 4;
-  }
-  else {
-    if (iVar4 != 10) {
-      uVar9 = 0;
-      lbl_8326B8F8 = 0;
-      goto LAB_82587dc8;
-    }
-    uVar9 = 3;
-  }
-  lbl_8326B8F8 = 1;
-LAB_82587dc8:
-  iVar4 = 0;
-  do {
-    iVar8 = lbl_8326B8E0;
-    if ((((uVar9 != 1) && (iVar8 = lbl_8326B8E4, uVar9 != 2)) && (iVar8 = lbl_8326B8D8, 2 < uVar9))
-       && (uVar9 < 5)) {
-      iVar8 = lbl_8326B8DC;
-    }
-    uVar5 = fn_8251F720(iVar4 + iVar8,0);
-    *(unsigned int *)((int)&lbl_8326B8E8 + iVar4) = uVar5;
-    iVar4 = iVar4 + 4;
-  } while (iVar4 < 8);
-  fn_82588380();
-  uRam8326b864 = 0;
-  uRam8326b854 = 0;
-  puVar7 = (unsigned int *)0x831e7820;
-  lbl_8326B85C = lbl_821CA460;
-  lbl_8326B860 = lbl_821CA460;
-  lbl_8326B850 = 0;
-  puVar6 = (unsigned int *)0x832700d8;
-  uRam8326b858 = lbl_821961F0;
-  lbl_8326B874 = *(float *)(lbl_8326B8E8 + 0x10) * lbl_8218E8E8;
-  lbl_8326B878 = *(float *)(lbl_8326B8E8 + 0x10) * lbl_8218E8E8;
-  uRam8326b868 = ltcg_pool_0_0f;
-  uRam8326b870 = lbl_821916FC;
-  lbl_8326B87C = ltcg_pool_0_0f;
-  lbl_8326B86C = ltcg_pool_0_0f;
-  do {
-    psVar3 = (short *)*puVar7;
-    iVar4 = 0;
-    sVar2 = *psVar3;
-    psVar1 = psVar3;
-    while (sVar2 != 0) {
-      psVar1 = psVar1 + 6;
-      iVar4 = iVar4 + 1;
-      sVar2 = *psVar1;
-    }
-    puVar6[1] = iVar4;
-    puVar7 = puVar7 + 1;
-    puVar6 = puVar6 + 2;
-    *puVar6 = psVar3;
-  } while ((int)puVar7 < -0x7ce187d8);
-  return;
-}
+    int language;
+    int i;
+    void **set;
+    Glyph_82587D90 *glyphs;
+    Glyph_82587D90 *glyph;
+    int count;
 
+    switch (fn_82A1E230()) {
+    case 2:
+        language = 1;
+        break;
+    case 7:
+        language = 2;
+        break;
+    case 8:
+        language = 4;
+        break;
+    case 10:
+        language = 3;
+        break;
+    default:
+        language = 0;
+        lbl_8326B850.supported = 0;
+        goto load;
+    }
+    lbl_8326B850.supported = 1;
+load:
+    for (i = 0; i < 2; i++) {
+        switch (language) {
+        case 1:
+            set = lbl_8326B850.sets[2];
+            break;
+        case 2:
+            set = lbl_8326B850.sets[3];
+            break;
+        case 3:
+        case 4:
+            set = lbl_8326B850.sets[1];
+            break;
+        default:
+            set = lbl_8326B850.sets[0];
+            break;
+        }
+        lbl_8326B850.fonts[i] = fn_8251F720(&set[i], 0);
+    }
+    fn_82588380();
+    lbl_8326B850.f14 = 0;
+    lbl_8326B850.f04 = 0;
+    lbl_8326B850.scaleX = 1.0f;
+    lbl_8326B850.scaleY = 1.0f;
+    lbl_8326B850.f00 = 0;
+    lbl_8326B850.f08 = lbl_821961F0;
+    lbl_8326B850.halfHeightA = *lbl_8326B850.fonts[0][4] * 0.5f;
+    lbl_8326B850.halfHeightB = *lbl_8326B850.fonts[0][4] * 0.5f;
+    lbl_8326B850.f18 = 0.0f;
+    lbl_8326B850.spacing = 2.0f;
+    lbl_8326B850.f2c = 0.0f;
+    lbl_8326B850.f1c = 0.0f;
+    for (i = 0; i < 2; i++) {
+        glyphs = lbl_831E7820[i];
+        count = 0;
+        for (glyph = glyphs; glyph->character != 0; glyph++) {
+            count++;
+        }
+        lbl_832700DC[i].count = count;
+        lbl_832700DC[i].glyphs = glyphs;
+    }
+}

@@ -1,20 +1,19 @@
-extern unsigned int lbl_8202F1A0;
-
-
-void fn_829333E0(unsigned int *param_1)
-
+extern int lbl_8202F1A0[];
+typedef struct Value_829333E0 { unsigned __int64 v[6]; } Value_829333E0;
+typedef struct Obj_829333E0 { void *vt; int type; int a; int b; Value_829333E0 value; } Obj_829333E0;
+void fn_829333E0(Obj_829333E0 *p)
 {
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[1] = 0xf;
-  *param_1 = &lbl_8202F1A0;
-  *(unsigned __int64 *)(param_1 + 4) = 0;
-  *(unsigned __int64 *)(param_1 + 6) = 0;
-  *(unsigned __int64 *)(param_1 + 8) = 0;
-  *(unsigned __int64 *)(param_1 + 10) = 0;
-  *(unsigned __int64 *)(param_1 + 0xc) = 0;
-  *(unsigned __int64 *)(param_1 + 0xe) = 0;
-  param_1[4] = 3;
-  return;
+    Value_829333E0 *v;
+    p->type = 0xf;
+    p->a = 0;
+    p->vt = lbl_8202F1A0;
+    v = &p->value;
+    p->value.v[0] = 0;
+    p->value.v[1] = 0;
+    p->value.v[2] = 0;
+    p->value.v[3] = 0;
+    p->value.v[4] = 0;
+    p->value.v[5] = 0;
+    *(int *)v = 3;
+    p->b = 0;
 }
-

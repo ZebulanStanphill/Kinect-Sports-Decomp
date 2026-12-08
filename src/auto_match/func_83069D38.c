@@ -1,75 +1,54 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_78;
-extern int fn_8257A9F0();
-extern int fn_8265C9E0();
-extern int fn_8305D680();
-extern int fn_8305D6B8();
-extern int fn_8305D830();
-extern int fn_8305E0F8();
-extern int fn_8305EC98();
-extern int fn_8305F2E8();
-extern int fn_83066928();
-extern int fn_83068418();
-extern unsigned int lbl_8217E6BC;
+typedef struct Obj_83069D38 { char pad[0x30]; unsigned f30; unsigned f34; } Obj;
+typedef struct Foo { char pad[0x10]; int h; char pad2[0x54]; char s68[0x30]; char l98[1]; } Foo;
+typedef struct Node { void *vt; char pad[0x40]; Obj *owner; } Node;
+extern unsigned char fn_83068418(void);
+extern void fn_8305D6B8(int, void *);
+extern int fn_8305D680(int);
+extern void fn_8305D830(int, int, void *);
+extern int fn_83066928(void *, void *, float, int);
+extern void *fn_8265C9E0(int);
+extern void fn_8305F2E8(Node *);
+extern void fn_8305E0F8(Node *, void *);
+extern void fn_8305EC98(Node *, void *);
+extern void fn_8257A9F0(void *, Node **);
+extern char lbl_8217E6BC[];
 
-
-unsigned __int64
-fn_83069D38(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
-
+int fn_83069D38(Obj *self, void *a, float x, Foo *foo)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  char cVar6;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  __int64 lVar7;
-  unsigned int *apuStack_80 [2];
-  unsigned char auStack_78 [24];
-  unsigned char auStack_60 [96];
-  
-  cVar6 = fn_83068418();
-  if ((cVar6 == '\0') && ((*(int *)(param_2 + 0x34) == 0 || (*(int *)(param_2 + 0x30) == 0)))) {
-    uVar3 = 0;
-  }
-  else {
-    uVar1 = *(unsigned int *)(param_5 + 0x10);
-    fn_8305D6B8(uVar1,auStack_78);
-    bVar2 = true;
-    lVar7 = 0;
-    iVar4 = fn_8305D680(uVar1);
-    if (0 < iVar4) {
-      do {
-        fn_8305D830(uVar1,lVar7,auStack_60);
-        iVar4 = fn_83066928(param_1,auStack_60,param_3);
-        if (iVar4 == 5) {
-          bVar2 = false;
-          break;
-        }
-        lVar7 = lVar7 + 1;
-        iVar4 = fn_8305D680(uVar1);
-      } while ((int)lVar7 < iVar4);
-    }
-    if (bVar2) {
-      puVar5 = (unsigned int *)fn_8265C9E0(0x48);
-      if (puVar5 == (unsigned int *)0x0) {
-        puVar5 = (unsigned int *)0x0;
+  int h;
+  int i;
+  unsigned char ok;
+  Node *n;
+  struct { Node *list[2]; char buf1[24]; char buf2[32]; } L;
+  if (fn_83068418() == 0 && (self->f34 == 0 || self->f30 == 0))
+    return 0;
+  h = foo->h;
+  fn_8305D6B8(h, L.buf1);
+  ok = 1;
+  i = 0;
+  if (fn_8305D680(h) > 0) {
+    do {
+      fn_8305D830(h, i, L.buf2);
+      if (fn_83066928(L.buf2, a, x, 0) == 5) {
+        ok = 0;
+        break;
       }
-      else {
-        fn_8305F2E8(puVar5);
-        *puVar5 = &lbl_8217E6BC;
-      }
-      apuStack_80[0] = puVar5;
-      fn_8305E0F8(puVar5,param_5 + 0x68);
-      fn_8305EC98(puVar5,param_3);
-      puVar5[0x11] = param_2;
-      fn_8257A9F0(param_5 + 0x98,apuStack_80);
-    }
-    uVar3 = 1;
+      i++;
+    } while (i < fn_8305D680(h));
   }
-  return uVar3;
+  if (ok) {
+    n = fn_8265C9E0(0x48);
+    if (n != 0) {
+      fn_8305F2E8(n);
+      n->vt = lbl_8217E6BC;
+    } else {
+      n = 0;
+    }
+    L.list[0] = n;
+    fn_8305E0F8(n, foo->s68);
+    fn_8305EC98(n, a);
+    n->owner = self;
+    fn_8257A9F0(foo->l98, L.list);
+  }
+  return 1;
 }
-

@@ -1,41 +1,57 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
 typedef unsigned char bool;
 #define true 1
 #define false 0
-extern int fn_82ABDD90();
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct { unsigned :15; unsigned a:1; unsigned :16; } FlagsA;
+typedef struct { unsigned :13; unsigned b:1; unsigned :18; } FlagsB;
+typedef struct { int pad0, pad4; unsigned w; } Insn;
+extern int fn_82ABDD90(int, unsigned, unsigned, unsigned);
 
-
-void fn_82ABE390(unsigned __int64 param_1,int param_2,unsigned int *param_3,unsigned int *param_4)
-
+void fn_82ABE390(int ctx, Insn *p, FlagsA *fa, FlagsB *fb)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar6 = 0;
-  iVar5 = 0;
-  if (param_2 == 0) goto LAB_82abe424;
-  uVar3 = *(unsigned int *)(param_2 + 8) >> 7 & 0x7f;
-  if ((uVar3 < 0x60) || (bVar2 = true, 0x66 < uVar3)) {
-    bVar2 = false;
-  }
-  if (!bVar2) goto LAB_82abe424;
-  iVar6 = 1;
-  if (uVar3 == 0x60) {
-    uVar1 = *(unsigned int *)(param_2 + 8);
-    iVar4 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-    if ((*(unsigned short *)(iVar4 + param_2 + -8) & 1) == 0) goto LAB_82abe410;
-  }
-  else {
-LAB_82abe410:
-    if ((uVar3 != 0x61) && (uVar3 != 99)) goto LAB_82abe424;
-  }
-  iVar5 = 1;
-LAB_82abe424:
-  *param_3 = iVar6 << 0x10 | *param_3 & 0xfffeffff;
-  *param_4 = iVar5 << 0x12 | *param_4 & 0xfffbffff;
-  return;
-}
+  unsigned char a = 0;
+  unsigned char b = 0;
+  unsigned char ok;
+  unsigned u;
+  int off;
 
+  if (p == 0) goto done;
+  u = p->w >> 7 & 0x7f;
+  if (u < 0x60 || u > 0x66) ok = 0; else ok = 1;
+  if (!ok) goto done;
+  a = 1;
+  if (u == 0x60) {
+    off = fn_82ABDD90(ctx, p->w >> 7 & 0x7f, p->w >> 0x13 & 7, p->w >> 0xe & 7);
+    if ((*(unsigned short *)((char *)p + off - 8) & 1) == 0) goto L410;
+  } else {
+L410:
+    if (u != 0x61 && u != 99) goto done;
+  }
+  b = 1;
+done:
+  fa->a = a;
+  fb->b = b;
+}

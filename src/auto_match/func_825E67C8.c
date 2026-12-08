@@ -1,71 +1,40 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) union __vector4 {
+    float scalar[4];
+    unsigned int words[4];
+} __vector4;
 
-extern int fn_825E68F0();
-extern void fn_825E69E0();
-extern float lbl_8218E8E8;
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 value, unsigned int lane);
+__vector4 __vmulfp(__vector4 first, __vector4 second);
+__vector4 __vsubfp(__vector4 first, __vector4 second);
+__vector4 __vaddfp(__vector4 first, __vector4 second);
+extern const float lbl_8218E8E8;
+extern void fn_825E68F0(float *grid, const __vector4 *point, int *x, int *y, int *z);
+extern void fn_825E69E0(float *grid, int x, int y, int z, float *minimum, float *maximum);
 
-void fn_825E67C8(unsigned int r3, unsigned int r4, unsigned int r5)
+int fn_825E67C8(float *grid, const __vector4 *extent, const __vector4 *point)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r31;
-    double f0, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v12, v13;
+    int x;
+    int y;
+    int z;
+    __vector4 minimum;
+    __vector4 low;
+    __vector4 high;
+    __vector4 maximum;
+    __vector4 radius;
 
-    r10 = (unsigned int)&lbl_8218E8E8;
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(r5);
-    r9 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_8218E8E8;
-    r8 = ((unsigned int)stack) + (144);
-    r11 = r5;
-    r7 = ((unsigned int)stack) + (80);
-    r6 = ((unsigned int)stack) + (84);
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    r5 = ((unsigned int)stack) + (88);
-    r4 = r11;
-    v12 = __vspltw(v12, 0x0);
-    r31 = r3;
-    v0 = __vmulfp(v0, v12);
-    v12 = __vsubfp(v13, v0);
-    v0 = __vaddfp(v13, v0);
-    *(__vector4 *)(r9) = v12;
-    *(__vector4 *)(r8) = v0;
-    r3 = (unsigned int)fn_825E68F0(r4, r5);
-    r8 = ((unsigned int)stack) + (128);
-    r7 = ((unsigned int)stack) + (112);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    fn_825E69E0(r3, r4, r5, r6, r7, r8);
-    f0 = (double)(*(const float *)((stack + (96))));
-    f8 = (double)(*(const float *)((stack + (112))));
-    if (((f0) < (f8))) goto L_825E68D4;
-    f9 = (double)(*(const float *)((stack + (128))));
-    if (((f0) > (f9))) goto L_825E68D4;
-    f0 = (double)(*(const float *)((stack + (100))));
-    f10 = (double)(*(const float *)((stack + (116))));
-    if (((f0) < (f10))) goto L_825E68D4;
-    f11 = (double)(*(const float *)((stack + (132))));
-    if (((f0) > (f11))) goto L_825E68D4;
-    f0 = (double)(*(const float *)((stack + (104))));
-    f12 = (double)(*(const float *)((stack + (120))));
-    if (((f0) < (f12))) goto L_825E68D4;
-    f13 = (double)(*(const float *)((stack + (136))));
-    if (((f0) > (f13))) goto L_825E68D4;
-    f0 = (double)(*(const float *)((stack + (144))));
-    if (((f0) < (f8))) goto L_825E68D4;
-    if (((f0) > (f9))) goto L_825E68D4;
-    f0 = (double)(*(const float *)((stack + (148))));
-    if (((f0) < (f10))) goto L_825E68D4;
-    if (((f0) > (f11))) goto L_825E68D4;
-    f0 = (double)(*(const float *)((stack + (152))));
-    if (((f0) < (f12))) goto L_825E68D4;
-    r3 = 1;
-    if (((f0) <= (f13))) goto L_825E68D8;
-L_825E68D4:
-    r3 = 0;
-L_825E68D8:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    radius = __vmulfp(*extent, __vspltw(__lvlx(&lbl_8218E8E8, 0), 0));
+    minimum = __vsubfp(*point, radius);
+    maximum = __vaddfp(*point, radius);
+    fn_825E68F0(grid, point, &x, &y, &z);
+    fn_825E69E0(grid, x, y, z, low.scalar, high.scalar);
+    if (minimum.scalar[0] < low.scalar[0] || minimum.scalar[0] > high.scalar[0] ||
+        minimum.scalar[1] < low.scalar[1] || minimum.scalar[1] > high.scalar[1] ||
+        minimum.scalar[2] < low.scalar[2] || minimum.scalar[2] > high.scalar[2] ||
+        maximum.scalar[0] < low.scalar[0] || maximum.scalar[0] > high.scalar[0] ||
+        maximum.scalar[1] < low.scalar[1] || maximum.scalar[1] > high.scalar[1] ||
+        maximum.scalar[2] < low.scalar[2] || maximum.scalar[2] > high.scalar[2]) {
+        return 0;
+    }
+    return 1;
 }

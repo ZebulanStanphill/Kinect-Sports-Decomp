@@ -1,61 +1,48 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ref_822EA610 {
+    char *ptr;
+    void *ctl;
+} Ref_822EA610;
 
-extern int fn_82230218();
-extern void fn_822315A0();
-extern int fn_822C7578();
-extern unsigned int * fn_82365BD8();
+typedef struct Vec_822EA610 {
+    Ref_822EA610 *begin;
+    Ref_822EA610 *end;
+} Vec_822EA610;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+extern void fn_82365BD8(Ref_822EA610 *dst, Ref_822EA610 *src);
+extern void *fn_822C7578(void *a, void *b);
+extern void fn_82230218(void *a, void *b, int c, int d);
+extern void fn_822315A0(void *ctl);
 
-void fn_822EA610(undefined4 *param_1,undefined4 *param_2)
-
+static __forceinline int notEqual_822EA610(Ref_822EA610 *a, Ref_822EA610 *b)
 {
-  void *pvVar1;
-  void *pvVar2;
-  undefined8 uVar3;
-  ulonglong uVar4;
-  void *pvVar5;
-  void *pvVar6;
-  uint uStack_50;
-  void *pvStack_4c;
-  uint uStack_48;
-  void *pvStack_44;
-  
-  pvVar1 = (void *)param_1[1];
-  for (pvVar5 = (void *)*param_1; pvVar5 != pvVar1; pvVar5 = (void *)((int)pvVar5 + 8)) {
-    fn_82365BD8(&uStack_48,pvVar5);
-    pvVar2 = (void *)param_2[1];
-    for (pvVar6 = (void *)*param_2; pvVar6 != pvVar2; pvVar6 = (void *)((int)pvVar6 + 8)) {
-      fn_82365BD8(&uStack_50,pvVar6);
-      uVar4 = (ulonglong)uStack_50;
-      uVar3 = fn_822C7578((ulonglong)uStack_48 + 0x40,uVar4 + 4);
-      fn_82230218(uVar3,uVar4 + 4,0,0xffffffffffffffff);
-      if (pvStack_4c != (void *)0x0) {
-        fn_822315A0(pvStack_4c);
-      }
+    if (a != b)
+        return 1;
+    return 0;
+}
+
+void fn_822EA610(Vec_822EA610 *outer, Vec_822EA610 *inner)
+{
+    Ref_822EA610 *it;
+    Ref_822EA610 *end;
+
+    for (it = outer->begin, end = outer->end; notEqual_822EA610(it, end); it++) {
+        Ref_822EA610 a;
+        Ref_822EA610 *jt;
+        Ref_822EA610 *jend;
+        fn_82365BD8(&a, it);
+        for (jt = inner->begin, jend = inner->end; notEqual_822EA610(jt, jend); jt++) {
+            Ref_822EA610 b;
+            fn_82365BD8(&b, jt);
+            {
+                void *r;
+                char *key;
+                r = fn_822C7578(a.ptr + 0x40, key = b.ptr + 4);
+                fn_82230218(r, key, 0, -1);
+            }
+            if (b.ctl != 0)
+                fn_822315A0(b.ctl);
+        }
+        if (a.ctl != 0)
+            fn_822315A0(a.ctl);
     }
-    if (pvStack_44 != (void *)0x0) {
-      fn_822315A0(pvStack_44);
-    }
-  }
-  return;
 }

@@ -1,93 +1,93 @@
-extern int fn_8245B9A8();
-extern int fn_8245CEB0();
-extern int fn_82579EF0();
-extern int fn_8265C9E0();
-extern int fn_8265CA60();
-extern unsigned int lbl_821BAE9C;
+typedef struct Buffers_8245B7C8 {
+    const void *vtable;
+    void *entries;
+    int unused08;
+    int unused0c;
+    unsigned int count;
+    unsigned int size;
+} Buffers_8245B7C8;
 
+typedef struct Storage_8245B7C8 {
+    char *data;
+    unsigned int size;
+    unsigned int used;
+} Storage_8245B7C8;
 
-void fn_8245B7C8(int param_1)
+typedef struct Manager_8245B7C8 {
+    char pad00[0x560];
+    Storage_8245B7C8 *content;
+    Storage_8245B7C8 *upload;
+    Buffers_8245B7C8 *normal;
+    Buffers_8245B7C8 *priority;
+    char pad570[0x158];
+    char options[1];
+} Manager_8245B7C8;
 
+extern void fn_8245B9A8(Manager_8245B7C8 *);
+extern int fn_82579EF0(void *, const char *, int);
+extern void *fn_8265C9E0(unsigned int);
+extern void *fn_8265CA60(unsigned int);
+extern void fn_8245CEB0(Buffers_8245B7C8 *);
+extern const char lbl_821BAE9C[];
+
+static __forceinline Buffers_8245B7C8 *CreateBuffers_8245B7C8(int count, unsigned int size)
 {
-  int iVar5;
-  unsigned __int64 uVar1;
-  unsigned int *puVar6;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned int uVar7;
-  __int64 lVar4;
-  int iVar8;
-  
-  fn_8245B9A8();
-  iVar8 = param_1 + 0x6c8;
-  iVar5 = fn_82579EF0(iVar8,0xffffffff821bac3c,1);
-  uVar1 = fn_82579EF0(iVar8,0xffffffff821bac58,64000);
-  puVar6 = (unsigned int *)fn_8265C9E0(0x18);
-  if (puVar6 == (unsigned int *)0x0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    if (iVar5 < 1) {
-      iVar5 = 1;
+    Buffers_8245B7C8 *buffers = (Buffers_8245B7C8 *)fn_8265C9E0(sizeof(*buffers));
+    if (buffers != 0) {
+        if (count < 1) {
+            count = 1;
+        }
+        buffers->entries = 0;
+        buffers->unused08 = 0;
+        buffers->vtable = lbl_821BAE9C;
+        buffers->unused0c = 0;
+        buffers->count = count;
+        buffers->size = size;
+        fn_8245CEB0(buffers);
+        return buffers;
     }
-    puVar6[4] = iVar5;
-    puVar6[5] = (int)uVar1;
-    puVar6[1] = 0;
-    *puVar6 = &lbl_821BAE9C;
-    puVar6[2] = 0;
-    puVar6[3] = 0;
-    fn_8245CEB0(puVar6);
-  }
-  *(unsigned int **)(param_1 + 0x568) = puVar6;
-  iVar5 = fn_82579EF0(iVar8,0xffffffff821bac6c,1);
-  uVar2 = fn_82579EF0(iVar8,0xffffffff821bac94,64000);
-  puVar6 = (unsigned int *)fn_8265C9E0(0x18);
-  if (puVar6 == (unsigned int *)0x0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    if (iVar5 < 1) {
-      iVar5 = 1;
-    }
-    puVar6[4] = iVar5;
-    puVar6[5] = (int)uVar2;
-    puVar6[1] = 0;
-    *puVar6 = &lbl_821BAE9C;
-    puVar6[2] = 0;
-    puVar6[3] = 0;
-    fn_8245CEB0(puVar6);
-  }
-  *(unsigned int **)(param_1 + 0x56c) = puVar6;
-  if ((uVar1 & 0xffffffff) <= (uVar2 & 0xffffffff)) {
-    uVar1 = uVar2;
-  }
-  uVar3 = fn_82579EF0(iVar8,0xffffffff821bacb4,64000);
-  puVar6 = (unsigned int *)fn_8265C9E0(0xc);
-  if (puVar6 == (unsigned int *)0x0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    uVar7 = fn_8265CA60(uVar3);
-    *puVar6 = uVar7;
-    puVar6[1] = (int)uVar3;
-    puVar6[2] = 0;
-  }
-  *(unsigned int **)(param_1 + 0x564) = puVar6;
-  lVar4 = fn_82579EF0(iVar8,0xffffffff821babac,64000);
-  if ((uVar1 & 0xffffffff) <= (lVar4 + 0x5aU & 0xffffffff)) {
-    uVar1 = lVar4 + 0x5aU;
-  }
-  puVar6 = (unsigned int *)fn_8265C9E0(0xc);
-  if (puVar6 == (unsigned int *)0x0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    uVar7 = fn_8265CA60(uVar1 + 0x3d);
-    *puVar6 = uVar7;
-    puVar6[1] = (int)(uVar1 + 0x3d);
-    puVar6[2] = 0;
-  }
-  *(unsigned int **)(param_1 + 0x560) = puVar6;
-  return;
+    return 0;
 }
 
+static __forceinline Storage_8245B7C8 *CreateStorage_8245B7C8(unsigned int size)
+{
+    Storage_8245B7C8 *storage = (Storage_8245B7C8 *)fn_8265C9E0(sizeof(*storage));
+    if (storage != 0) {
+        storage->data = (char *)fn_8265CA60(size);
+        storage->size = size;
+        storage->used = 0;
+        return storage;
+    }
+    return 0;
+}
+
+void fn_8245B7C8(Manager_8245B7C8 *self)
+{
+    char *options;
+    int normalCount;
+    int priorityCount;
+    unsigned int normalSize;
+    unsigned int prioritySize;
+    unsigned int uploadSize;
+    unsigned int chunkSize;
+
+    fn_8245B9A8(self);
+    options = self->options;
+    normalCount = fn_82579EF0(options, "NumberOfSwapChainBuffers", 1);
+    normalSize = fn_82579EF0(options, "SwapChainBufferSize", 64000);
+    self->normal = CreateBuffers_8245B7C8(normalCount, normalSize);
+    priorityCount = fn_82579EF0(options, "NumberOfHighPrioritySwapChainBuffers", 1);
+    prioritySize = fn_82579EF0(options, "HighPrioritySwapChainBufferSize", 64000);
+    self->priority = CreateBuffers_8245B7C8(priorityCount, prioritySize);
+    if (normalSize <= prioritySize) {
+        normalSize = prioritySize;
+    }
+
+    uploadSize = fn_82579EF0(options, "UploadManagerWorkBufferSize", 64000);
+    self->upload = CreateStorage_8245B7C8(uploadSize);
+    chunkSize = fn_82579EF0(options, "ContentBufferChunkSizeInBytes", 64000) + 0x5a;
+    if (normalSize <= chunkSize) {
+        normalSize = chunkSize;
+    }
+    self->content = CreateStorage_8245B7C8(normalSize + 0x3d);
+}

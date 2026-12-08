@@ -1,37 +1,60 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void *lbl_82005B00[];
+extern float lbl_82002AE0;
+extern float lbl_8200132C;
 
-extern unsigned int lbl_82005B00;
+typedef struct Obj_82684F60 {
+    void **vtable;
+    int a;
+    int b;
+    int c;
+    float x;
+    int p2;
+    float y;
+    int p3;
+    int p4;
+} Obj_82684F60;
 
-void fn_82684F60(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
+void fn_82684F60(Obj_82684F60 *p, int p2, int p3, int p4)
 {
-  param_1[1] = 1;
-  *param_1 = &lbl_82005B00;
-  param_1[2] = 1;
-  param_1[3] = 0;
-  param_1[4] = 0x3f800000;
-  param_1[6] = 0x3f99999a;
-  param_1[5] = param_2;
-  param_1[7] = param_3;
-  param_1[8] = param_4;
-  return;
+    float x;
+    float y;
+
+    p->a = 1;
+    p->vtable = lbl_82005B00;
+    x = lbl_82002AE0;
+    y = lbl_8200132C;
+    p->c = 0;
+    p->x = x;
+    p->y = y;
+    p->b = 1;
+    p->p2 = p2;
+    p->p3 = p3;
+    p->p4 = p4;
 }

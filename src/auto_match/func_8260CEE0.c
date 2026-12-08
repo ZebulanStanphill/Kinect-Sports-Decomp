@@ -1,47 +1,37 @@
-extern int fn_822315A0();
-extern int fn_82517978();
-extern int fn_8265C9E0();
-extern int fn_827DE858();
-extern unsigned int iStack_3c;
-extern unsigned int lbl_821CB850;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_40;
+typedef struct Pair_8260CEE0 { int first; unsigned second; } Pair_8260CEE0;
+typedef struct Obj_8260CEE0 { void *vt; int pad[4]; int f14; int f18; int f1c; } Obj_8260CEE0;
+extern char lbl_821CB850[];
+extern void *fn_8265C9E0(int);
+extern void fn_82517978();
+extern void fn_827DE858();
+extern void fn_822315A0(unsigned);
 
-
-unsigned int * fn_8260CEE0(int param_1,unsigned __int64 param_2)
-
+Obj_8260CEE0 *fn_8260CEE0(int param_1, int param_2)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  struct { unsigned int first; int second; } stack_pair_40;
+  Obj_8260CEE0 *mem;
+  struct { Pair_8260CEE0 p1; Pair_8260CEE0 p2; } L;
+  unsigned rep;
+  int v;
 
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  puVar3 = (unsigned int *)fn_8265C9E0(0x20);
-  if (puVar3 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)0x0;
-  }
-  else {
-    stack_pair_40.first = 0;
-    stack_pair_40.second = 0;
-    fn_82517978(&stack_pair_40.first,*(unsigned int *)(param_1 + 4),*(unsigned int *)(param_1 + 8),1);
-    iVar2 = stack_pair_40.second;
-    uStack_38 = 0;
-    uStack_34 = 0;
-    uVar1 = *(unsigned int *)(param_1 + 0x40);
-    fn_82517978(&uStack_38,stack_pair_40.first,stack_pair_40.second,0);
-    fn_827DE858(puVar3,&uStack_38,param_2);
-    puVar3[5] = uVar1;
-    *puVar3 = &lbl_821CB850;
-    puVar3[6] = 0;
-    puVar3[7] = 0;
-    if (iVar2 != 0) {
-      fn_822315A0(iVar2);
+  mem = (Obj_8260CEE0 *)fn_8265C9E0(0x20);
+  if (mem != 0) {
+    L.p1.first = 0;
+    L.p1.second = 0;
+    fn_82517978(&L.p1, *(int *)(param_1 + 4), *(int *)(param_1 + 8), 1);
+    L.p2.first = 0;
+    L.p2.second = 0;
+    rep = L.p1.second;
+    v = *(int *)(param_1 + 0x40);
+    fn_82517978(&L.p2, L.p1.first, rep, 0);
+    fn_827DE858(mem, &L.p2, param_2);
+    mem->f14 = v;
+    mem->vt = lbl_821CB850;
+    mem->f18 = 0;
+    mem->f1c = 0;
+    if (rep != 0) {
+      fn_822315A0(rep);
     }
+    return mem;
   }
-  return puVar3;
+  return 0;
 }
-

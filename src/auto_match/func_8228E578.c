@@ -1,56 +1,38 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_8228E658();
-extern unsigned int uStack_2c;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct Rep_8228E578 { int *vt; long uses; long weaks; } Rep_8228E578;
+typedef struct Ptr_8228E578 { void *px; Rep_8228E578 *rep; } Ptr_8228E578;
+typedef struct Entry_8228E578 { int id; Ptr_8228E578 wp; } Entry_8228E578;
+typedef struct Holder_8228E578 { char pad[0xc]; Entry_8228E578 entry; } Holder_8228E578;
+extern long _InterlockedDecrement(long *);
+extern void fn_8228E658(Ptr_8228E578 *self, const Ptr_8228E578 *other);
+extern unsigned char fn_8223AAC0(Rep_8228E578 *rep);
+extern void fn_822315A0(Rep_8228E578 *rep);
 
-
-unsigned int * fn_8228E578(unsigned int *param_1,int *param_2)
-
+static __forceinline void Entry_copy(Entry_8228E578 *d, const Entry_8228E578 *s)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  char cVar3;
-  __int64 lVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  char in_RESERVE;
-  unsigned char bVar7;
-  unsigned int uStack_2c;
-  int *piStack_28;
-  
-  uStack_2c = 0;
-  piStack_28 = (int *)0x0;
-  fn_8228E658(&uStack_2c,*param_2 + 0x10);
-  piVar2 = piStack_28;
-  *param_1 = 0;
-  param_1[1] = 0;
-  uVar6 = ZEXT48(piStack_28);
-  if (uVar6 != 0) {
-    cVar3 = fn_8223AAC0(uVar6);
-    bVar7 = (cVar3 == '\0') << 1;
-    if (cVar3 != '\0') {
-      if (param_1[1] != 0) {
-        fn_822315A0();
-      }
-      param_1[1] = piVar2;
-      *param_1 = uStack_2c;
-    }
-    do {
-      puVar5 = (unsigned int *)(uVar6 + 8);
-      lVar4 = (unsigned __int64)*puVar5 - 1;
-      if (in_RESERVE != '\0') {
-        uVar1 = storeWordConditionalIndexed(lVar4,0,uVar6 + 8);
-        *puVar5 = uVar1;
-        bVar7 = 2;
-      }
-    } while (!(bool)(bVar7 >> 1 & 1));
-    if ((int)lVar4 == 0) {
-      (**(int (***)())(*piVar2 + 4))(uVar6);
-    }
-  }
-  return param_1;
+    d->wp.px = 0;
+    d->wp.rep = 0;
+    d->id = s->id;
+    fn_8228E658(&d->wp, &s->wp);
 }
 
+Ptr_8228E578 *fn_8228E578(Ptr_8228E578 *out, Holder_8228E578 **h)
+{
+    Entry_8228E578 e;
+    Entry_copy(&e, &(*h)->entry);
+    out->px = 0;
+    out->rep = 0;
+    if (e.wp.rep != 0) {
+        Rep_8228E578 *rep = e.wp.rep;
+        if (fn_8223AAC0(rep)) {
+            if (out->rep != 0) {
+                fn_822315A0(out->rep);
+            }
+            out->rep = rep;
+            out->px = e.wp.px;
+        }
+        if (_InterlockedDecrement(&rep->weaks) == 0) {
+            ((void (*)(Rep_8228E578 *))rep->vt[1])(rep);
+        }
+    }
+    return out;
+}

@@ -1,90 +1,152 @@
-extern int fn_82AD6090();
-extern int fn_82ADD120();
-extern int fn_82B16698();
-extern int fn_82B255B0();
-extern int fn_82B8AC10();
+typedef struct Def_82B8C970 Def_82B8C970;
+typedef struct Block_82B8C970 Block_82B8C970;
+typedef struct Use_82B8C970 {
+  unsigned pad0 : 4;
+  unsigned nsrc : 3;
+  unsigned pad7 : 12;
+  unsigned sel : 8;
+  unsigned pad27 : 5;
+  struct Use_82B8C970 *f4;
+  struct Use_82B8C970 *next;
+  Block_82B8C970 *block;
+  Def_82B8C970 *def;
+} Use_82B8C970;
+struct Block_82B8C970 {
+  unsigned w0;
+  Use_82B8C970 *uses;
+};
+struct Def_82B8C970 {
+  int f0;
+  Use_82B8C970 *uses;
+  unsigned pad0 : 8;
+  unsigned flag : 1;
+  unsigned pad9 : 1;
+  unsigned cnt : 3;
+  unsigned pad13 : 5;
+  unsigned kind : 7;
+  unsigned pad25 : 7;
+  char pad[0x2c - 0xc];
+  Use_82B8C970 *slots[7];
+};
+typedef struct Vec_82B8C970 {
+  unsigned f0;
+  unsigned f4;
+} Vec_82B8C970;
+typedef struct Items_82B8C970 {
+  char pad[8];
+  int n;
+  int cap;
+  Def_82B8C970 *items[1];
+} Items_82B8C970;
+typedef struct Ctx_82B8C970 {
+  char pad[0x28c];
+  int f28c;
+  char pad2[4];
+  Vec_82B8C970 *vec;
+} Ctx_82B8C970;
+typedef struct Res_82B8C970 {
+  char pad[8];
+  unsigned w8;
+  char pad2[6];
+  unsigned short f12;
+} Res_82B8C970;
 
+extern Items_82B8C970 *fn_82AD6090(Vec_82B8C970 *v, int n);
+extern unsigned short fn_82ADD120(Def_82B8C970 *d);
+extern void fn_82B16698(Ctx_82B8C970 *c, Block_82B8C970 *b, Vec_82B8C970 *v);
+extern Res_82B8C970 *fn_82B255B0(Ctx_82B8C970 *c, Def_82B8C970 *d, int x);
+extern void fn_82B8AC10(Ctx_82B8C970 *c, Def_82B8C970 *d, int x, int y);
 
-void fn_82B8C970(int param_1,unsigned int param_2,unsigned int param_3)
-
+static int notNull(void *p)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned short uVar7;
-  int iVar6;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  int *piVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  
-  for (puVar1 = *(unsigned int **)(param_2 + 4); puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)puVar1[2]) {
-    uVar13 = puVar1[4];
-    if (((uVar13 != 0) && ((*(unsigned int *)(uVar13 + 8) & 0x3f80) == 0x3700)) &&
-       ((*puVar1 & 0xe000000) != 0)) goto LAB_82b8c9cc;
+  if (p) return 1;
+  return 0;
+}
+
+static int lt(unsigned a, unsigned b)
+{
+  if (a < b) return 1;
+  return 0;
+}
+
+void fn_82B8C970(Ctx_82B8C970 *c, Block_82B8C970 *b, int lane)
+{
+  unsigned acc;
+  Use_82B8C970 **s;
+  unsigned x;
+  Items_82B8C970 *it;
+  Def_82B8C970 *d;
+  unsigned t;
+  Vec_82B8C970 *v;
+  unsigned n;
+  unsigned j;
+  unsigned mask;
+  unsigned k;
+  unsigned sh;
+  int pn;
+  Use_82B8C970 *u;
+  Res_82B8C970 *r;
+  Def_82B8C970 *dd;
+
+  for (u = b->uses; notNull(u); u = u->next) {
+    dd = u->def;
+    if (dd != 0 && dd->kind == 0x6e && u->nsrc != 0) {
+      d = dd;
+      goto found;
+    }
   }
-  uVar13 = 0;
-LAB_82b8c9cc:
-  if (uVar13 != 0) {
-    uVar4 = 0;
-    for (puVar1 = *(unsigned int **)(uVar13 + 4); puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)puVar1[2]) {
-      if (puVar1[4] != 0) {
-        uVar12 = *puVar1 >> 0x19 & 7;
-        if (uVar12 != 0) {
-          uVar8 = 0;
-          uVar11 = 0;
-          if (uVar12 != 0) {
-            uVar9 = 0;
+  d = 0;
+found:
+  if (d != 0) {
+    mask = 0;
+    for (u = d->uses; notNull(u); u = u->next) {
+      if (u->def != 0) {
+        n = u->nsrc;
+        if (n != 0) {
+          acc = 0;
+          k = 0;
+          if (0 < n) {
+            sh = 0;
             do {
-              uVar11 = uVar11 + 1;
-              uVar3 = uVar9 & 0x3f;
-              uVar9 = uVar9 + 2;
-              uVar8 = 1 << ((*puVar1 >> 5 & 0xff) >> uVar3 & 3) | uVar8;
-            } while (uVar11 < uVar12);
+              k++;
+              t = (u->sel >> sh) & 3;
+              sh += 2;
+              acc = 1 << t | acc;
+            } while (k < n);
           }
-          uVar4 = uVar8 | uVar4;
+          mask = acc | mask;
         }
       }
     }
-    piVar10 = (int *)(uVar13 + 0x2c);
-    for (uVar12 = 0; uVar12 < (*(unsigned int *)(uVar13 + 8) >> 0x13 & 7); uVar12 = uVar12 + 1) {
-      if ((((unsigned int *)*piVar10)[3] == param_2) && ((*(unsigned int *)*piVar10 >> 5 & 3) == param_3)) {
-        if ((1 << (uVar12 & 0x3f) & uVar4) != 0) {
+    for (j = 0, s = d->slots; lt(j, d->cnt); j++, s++) {
+      if ((*s)->block == b && (int)(*(unsigned *)*s >> 5 & 3) == lane) {
+        if ((1 << j & mask) != 0) {
           return;
         }
-        iVar5 = fn_82B255B0(param_1,uVar13,*(unsigned int *)(param_1 + 0x28c));
-        if (iVar5 != 0) {
-          if ((*(unsigned int *)(uVar13 + 8) >> 0x17 & 1) != 0) {
-            *(unsigned int *)(iVar5 + 8) = *(unsigned int *)(iVar5 + 8) | 0x800000;
-            uVar7 = fn_82ADD120(uVar13);
-            *(unsigned short *)(iVar5 + 0x12) = uVar7;
-            puVar1 = *(unsigned int **)(param_1 + 0x294);
-            if ((puVar1[1] & 1) == 0) {
-              uVar4 = *puVar1 & 0xfffffffe;
-              iVar6 = uVar4 - 4;
-              if ((iVar6 == 0) || (*(unsigned int *)(uVar4 + 8) < *(int *)(uVar4 + 4) + 1U))
-              goto LAB_82b8cb04;
+        r = fn_82B255B0(c, d, c->f28c);
+        if (r != 0) {
+          if ((unsigned char)d->flag != 0) {
+            r->w8 = r->w8 | 0x800000;
+            r->f12 = fn_82ADD120(d);
+            v = c->vec;
+            if ((v->f4 & 1) == 0) {
+              x = v->f0 & 0xfffffffe;
+              it = (Items_82B8C970 *)(x - 4);
+              if (it == 0 || (unsigned)it->n + 1U > (unsigned)it->cap) {
+                it = fn_82AD6090(v, 1);
+              }
+            } else {
+              it = fn_82AD6090(v, 1);
             }
-            else {
-LAB_82b8cb04:
-              iVar6 = fn_82AD6090(puVar1,1);
-            }
-            iVar2 = *(int *)(iVar6 + 8);
-            *(int *)(iVar6 + 8) = iVar2 + 1;
-            *(int *)((iVar2 + 4) * 4 + iVar6) = iVar5;
+            pn = it->n;
+            it->n = pn + 1;
+            it->items[pn] = (Def_82B8C970 *)r;
           }
-          fn_82B8AC10(param_1,uVar13,*(unsigned int *)(param_1 + 0x28c),1);
+          fn_82B8AC10(c, d, c->f28c, 1);
         }
         break;
       }
-      piVar10 = piVar10 + 1;
     }
   }
-  fn_82B16698(param_1,param_2,*(unsigned int *)(param_1 + 0x294));
-  return;
+  fn_82B16698(c, b, c->vec);
 }
-

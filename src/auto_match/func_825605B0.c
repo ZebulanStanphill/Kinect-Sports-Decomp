@@ -1,73 +1,72 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82526A20();
-extern int fn_82559EF0(__vector4, unsigned int, unsigned int);
-extern void fn_82561880(unsigned int, __vector4);
-extern int fn_825619C0();
-extern unsigned int lbl_83280B88[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
+__vector4 __vxor(__vector4 a, __vector4 b);
 
-void fn_825605B0(unsigned int r3)
+typedef struct Camera_825605B0 {
+    void *prev;                   /* 0x00 */
+    struct Camera_825605B0 *next; /* 0x04 */
+    char pad8[0x8];
+    __vector4 position; /* 0x10 */
+    char pad20[0x20];
+    __vector4 orientation; /* 0x40 */
+    float yaw;             /* 0x50 */
+    float pitch;           /* 0x54 */
+    float roll;            /* 0x58 */
+    char pad5c[0x28];
+    char name[0x24];    /* 0x84 */
+    unsigned int flags; /* 0xa8 */
+} Camera_825605B0;
+
+typedef struct CameraList_825605B0 {
+    void *tail;            /* 0x00 */
+    Camera_825605B0 *head; /* 0x04 */
+} CameraList_825605B0;
+
+typedef struct Cameras_825605B0 {
+    CameraList_825605B0 lists[2]; /* 0x00 */
+    Camera_825605B0 *active[2];   /* 0x10 */
+} Cameras_825605B0;
+
+extern Cameras_825605B0 lbl_83280B88;
+
+extern int fn_82526A20(const char *a, const char *b);
+extern void fn_82561880(const Camera_825605B0 *camera, __vector4 *out);
+extern void fn_825619C0(const Camera_825605B0 *camera, __vector4 *out);
+extern void fn_82559EF0(float *yaw, float *pitch, __vector4 direction);
+
+/* Makes the camera called name in list index the active one, taking over the old one's view. */
+int fn_825605B0(int index, const char *name)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v1, v65;
+    Camera_825605B0 *camera;
+    Camera_825605B0 *previous;
+    unsigned int flags;
+    __vector4 direction;
 
-    r11 = (unsigned int)&lbl_83280B88;
-    r10 = (r3 << 3);
-    r29 = (unsigned int)&lbl_83280B88;
-    r30 = r3;
-    r11 = r29 + (4);
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    goto L_825605EC;
-L_825605D8:
-    r3 = r31 + (132);
-    r3 = (unsigned int)fn_82526A20(r3);
-    if (((r3) == (0))) goto L_82560600;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-L_825605EC:
-    if (((r31) != (0))) goto L_825605D8;
-    r3 = 0;
-L_825605F8:
-    return;
-L_82560600:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (168))));
-    r11 = ((r7) & 0x00000002u);
-    if (((r11) == (0))) goto L_8256067C;
-    r9 = (r30 << 2);
-    r10 = r29 + (16);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    if (((r11) == (0))) goto L_8256067C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (168))));
-    r8 = ((r8) & 0x00000004u);
-    if (((r8) != (0))) goto L_8256067C;
-    r8 = 16;
-    r7 = (r7 & 0x1u);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    *(__vector4 *)(((const char *)(r31) + (16))) = v0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    if (((r7) == (0))) goto L_82560674;
-    r4 = ((unsigned int)stack) + (80);
-    fn_82561880(r3, v1);
-    r11 = ((unsigned int)stack) + (80);
-    r4 = r31 + (84);
-    r3 = r31 + (80);
-    v0 = *(const __vector4 *)(r11);
-    v1 = __vxor(v0, v65);
-    r3 = (unsigned int)fn_82559EF0(v1, r3, r4);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r31) + (88))) = (float)(f0);
-    goto L_8256067C;
-L_82560674:
-    r4 = r31 + (64);
-    r3 = (unsigned int)fn_825619C0(r3, r4);
-L_8256067C:
-    r11 = (r30 << 2);
-    r10 = r29 + (16);
-    r3 = 1;
-    *(unsigned int *)(((const char *)(r11) + (int)(r10))) = (unsigned int)(r31);
-    goto L_825605F8;
+    for (camera = lbl_83280B88.lists[index].head; camera != 0; camera = camera->next) {
+        if (fn_82526A20(camera->name, name) == 0) {
+            goto found;
+        }
+    }
+    return 0;
+
+found:
+    flags = camera->flags;
+    if (flags & 2) {
+        previous = lbl_83280B88.active[index];
+        if (previous != 0 && (previous->flags & 4) == 0) {
+            camera->position = previous->position;
+            if (flags & 1) {
+                fn_82561880(lbl_83280B88.active[index], &direction);
+                fn_82559EF0(&camera->yaw, &camera->pitch, __vxor(direction, __VMXGetReg(65)));
+                camera->roll = 0.0f;
+            } else {
+                fn_825619C0(lbl_83280B88.active[index], &camera->orientation);
+            }
+        }
+    }
+    lbl_83280B88.active[index] = camera;
+    return 1;
 }

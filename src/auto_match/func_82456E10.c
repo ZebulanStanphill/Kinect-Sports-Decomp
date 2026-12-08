@@ -1,74 +1,120 @@
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_82522588();
-extern unsigned int iStack_3c;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Preset_82456E10 {
+    char pad0[0x1c];
+    float x; /* 0x1c */
+    float y; /* 0x20 */
+    float z; /* 0x24 */
+} Preset_82456E10;
 
+typedef struct Target_82456E10 {
+    char pad0[0x24];
+    float x; /* 0x24 */
+    float y; /* 0x28 */
+    float z; /* 0x2c */
+} Target_82456E10;
 
-void fn_82456E10(int *param_1)
+typedef struct Camera_82456E10 {
+    char pad0[0x1c];
+    Target_82456E10 *target; /* 0x1c */
+} Camera_82456E10;
 
+typedef struct Scene_82456E10 {
+    char pad0[0x94];
+    Camera_82456E10 *camera; /* 0x94 */
+} Scene_82456E10;
+
+typedef struct Player_82456E10 {
+    char pad0[0x240];
+    Scene_82456E10 *scene; /* 0x240 */
+    char pad244[0x50];
+    int dirty; /* 0x294 */
+    char pad298[0x10];
+    Preset_82456E10 *preset; /* 0x2a8 */
+    unsigned int side;       /* 0x2ac */
+    int view;                /* 0x2b0 */
+    int blend;               /* 0x2b4 */
+    char pad2b8[0x18];
+    float time; /* 0x2d0 */
+    int mode;   /* 0x2d4 */
+} Player_82456E10;
+
+typedef struct Ref_82456E10 {
+    Player_82456E10 *obj; /* 0x00 */
+    void *rep;            /* 0x04 */
+} Ref_82456E10;
+
+typedef struct Key_82456E10 {
+    int a;
+    int b;
+} Key_82456E10;
+
+typedef struct KeyList_82456E10 {
+    Key_82456E10 *begin; /* 0x00 */
+    Key_82456E10 *end;   /* 0x04 */
+} KeyList_82456E10;
+
+typedef struct Self_82456E10 {
+    KeyList_82456E10 *keys; /* 0x00 */
+} Self_82456E10;
+
+extern Preset_82456E10 lbl_831D3300[5];
+extern Ref_82456E10 *fn_82522588(Ref_82456E10 *out, Key_82456E10 *key);
+extern void fn_822315A0(void *rep);
+
+void fn_82456E10(Self_82456E10 *self)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  double dVar8;
-  unsigned char auStack_40 [4];
-  int iStack_3c;
-  
-  uVar7 = (unsigned __int64)*(unsigned int *)*param_1;
-  if (uVar7 != ((unsigned int *)*param_1)[1]) {
-    dVar8 = (double)ltcg_pool_0_0f;
-    do {
-      piVar4 = (int *)fn_82522588(auStack_40,uVar7);
-      iVar2 = *piVar4;
-      if (*(int *)(iVar2 + 0x2d4) == 1) {
-        iVar6 = *(int *)(iVar2 + 0x2ac);
-        uVar5 = 0x831d3350;
-        if (iVar6 == 1) {
-          uVar5 = 0x831d3378;
-        }
-LAB_82456eb4:
-        *(unsigned int *)(iVar2 + 0x2a8) = uVar5;
-LAB_82456eb8:
-        *(unsigned int *)(iVar2 + 0x2b0) = 1;
-        *(int *)(iVar2 + 0x2ac) = 1 - iVar6;
-      }
-      else {
-        if (*(int *)(iVar2 + 0x2d4) != 2) {
-          iVar6 = *(int *)(iVar2 + 0x2ac);
-          if (iVar6 == 1) {
-            uVar5 = 0x831d3328;
-            goto LAB_82456eb4;
-          }
-          *(unsigned int *)(iVar2 + 0x2a8) = 0x831d3300;
-          goto LAB_82456eb8;
-        }
-        *(unsigned int *)(iVar2 + 0x2b0) = 2;
-        *(unsigned int *)(iVar2 + 0x2a8) = 0x831d33a0;
-      }
-      iVar6 = *(int *)(iVar2 + 0x2a8);
-      iVar3 = *(int *)(*(int *)(iVar2 + 0x240) + 0x94);
-      uVar5 = *(unsigned int *)(iVar6 + 0x24);
-      uVar1 = *(unsigned int *)(iVar6 + 0x20);
-      if (iVar3 != 0) {
-        iVar3 = *(int *)(iVar3 + 0x1c);
-        *(unsigned int *)(iVar3 + 0x24) = *(unsigned int *)(iVar6 + 0x1c);
-        *(unsigned int *)(iVar3 + 0x28) = uVar1;
-        *(unsigned int *)(iVar3 + 0x2c) = uVar5;
-      }
-      *(float *)(iVar2 + 0x2d0) = (float)dVar8;
-      *(unsigned int *)(iVar2 + 0x294) = 1;
-      *(unsigned int *)(iVar2 + 0x2b4) = 0;
-      if (iStack_3c != 0) {
-        fn_822315A0();
-      }
-      uVar7 = uVar7 + 8;
-    } while ((uVar7 & 0xffffffff) != (unsigned __int64)*(unsigned int *)(*param_1 + 4));
-  }
-  return;
-}
+    Key_82456E10 *key;
+    Ref_82456E10 ref;
+    Player_82456E10 *player;
+    Preset_82456E10 *preset;
+    Camera_82456E10 *camera;
+    Target_82456E10 *target;
+    unsigned int side;
+    float y;
+    float z;
 
+    for (key = self->keys->begin; key != self->keys->end; key++) {
+        player = fn_82522588(&ref, key)->obj;
+        switch (player->mode) {
+        case 1:
+            side = player->side;
+            preset = &lbl_831D3300[2];
+            if (side == 1) {
+                preset = &lbl_831D3300[3];
+            }
+            player->preset = preset;
+            player->view = 1;
+            player->side = 1 - side;
+            break;
+        case 2:
+            player->view = 2;
+            player->preset = &lbl_831D3300[4];
+            break;
+        default:
+            side = player->side;
+            if (side == 1) {
+                player->preset = &lbl_831D3300[1];
+            } else {
+                player->preset = &lbl_831D3300[0];
+            }
+            player->view = 1;
+            player->side = 1 - side;
+            break;
+        }
+        preset = player->preset;
+        camera = player->scene->camera;
+        z = preset->z;
+        y = preset->y;
+        if (camera != 0) {
+            target = camera->target;
+            target->x = preset->x;
+            target->y = y;
+            target->z = z;
+        }
+        player->time = 0.0f;
+        player->dirty = 1;
+        player->blend = 0;
+        if (ref.rep != 0) {
+            fn_822315A0(ref.rep);
+        }
+    }
+}

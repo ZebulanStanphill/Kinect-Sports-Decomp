@@ -1,81 +1,89 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_827AED80();
-extern unsigned int iStack_30;
-extern unsigned int iStack_34;
-extern unsigned int iStack_38;
-extern unsigned int uStack_2c;
+typedef struct Format_827AF130 {
+    int value0;
+    int value4;
+    int value8;
+    unsigned char present;
+} Format_827AF130;
 
+extern void fn_827AED80(Format_827AF130 *dst, const Format_827AF130 *src);
 
-void fn_827AF130(unsigned __int64 param_1)
+typedef struct Run_827AF130 {
+    char pad0[0xC];
+    unsigned int start;
+    unsigned int length;
+    char pad14[0x18 - 0x14];
+    Format_827AF130 format;
+} Run_827AF130;
 
+typedef struct RunArray_827AF130 {
+    Run_827AF130 *data;
+    unsigned int count;
+} RunArray_827AF130;
+
+typedef struct Range_827AF130 {
+    int index;
+    int length;
+} Range_827AF130;
+
+typedef struct Segment_827AF130 {
+    Range_827AF130 range0;
+    Range_827AF130 range1;
+    int valid;
+    int offset;
+    Format_827AF130 format;
+} Segment_827AF130;
+
+typedef struct Iterator_827AF130 {
+    RunArray_827AF130 *runs;
+    unsigned int pos;
+    unsigned int end;
+    Segment_827AF130 segment;
+} Iterator_827AF130;
+
+static unsigned char RunContains_827AF130(const Run_827AF130 *run, unsigned int pos)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  bool bVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  int *piVar8;
-  unsigned __int64 uVar9;
-  struct { int first; int second; } stack_pair_38;
-
-  int iStack_30;
-  unsigned char uStack_2c;
-  
-  piVar8 = (int *)param_1;
-  if ((unsigned int)piVar8[1] < (unsigned int)piVar8[2]) {
-    uVar9 = (unsigned __int64)*(unsigned int *)(*piVar8 + 4);
-    iStack_30 = 0;
-    stack_pair_38.second = 0;
-    stack_pair_38.first = 0;
-    uStack_2c = 0;
-    if (uVar9 != 0) {
-      lVar6 = 0;
-      do {
-        uVar1 = ((unsigned int *)param_1)[1];
-        lVar7 = (unsigned __int64)*(unsigned int *)*(unsigned int *)param_1 + lVar6;
-        iVar4 = (int)lVar7;
-        iVar2 = *(int *)(iVar4 + 0x10);
-        if ((iVar2 == 0) || (uVar3 = *(unsigned int *)(iVar4 + 0xc), uVar1 < uVar3)) {
-LAB_827af1d4:
-          bVar5 = false;
-        }
-        else {
-          bVar5 = true;
-          if (uVar3 + iVar2 <= uVar1) goto LAB_827af1d4;
-        }
-        if (bVar5) {
-          fn_827AED80(&stack_pair_38.first,lVar7 + 0x18);
-        }
-        piVar8 = (int *)param_1;
-        uVar9 = uVar9 - 1;
-        lVar6 = lVar6 + 0x28;
-      } while (uVar9 != 0);
-    }
-    piVar8[3] = -1;
-    piVar8[4] = 0;
-    piVar8[5] = -1;
-    piVar8[6] = 0;
-    piVar8[7] = 0;
-    piVar8[8] = 0;
-    piVar8[9] = stack_pair_38.first;
-    piVar8[10] = stack_pair_38.second;
-    piVar8[0xb] = iStack_30;
-    *(unsigned char *)(piVar8 + 0xc) = uStack_2c;
-    piVar8[7] = 1;
-  }
-  else {
-    piVar8[0xb] = 0;
-    piVar8[10] = 0;
-    piVar8[9] = 0;
-    *(unsigned char *)(piVar8 + 0xc) = 0;
-    piVar8[7] = 0;
-  }
-  piVar8[8] = 0;
-  piVar8[6] = piVar8[1];
-  return;
+    return run->length != 0 && pos >= run->start && pos < run->start + run->length;
 }
 
+/* Merges the formats of every run covering the current position into the iterator's segment. */
+void fn_827AF130(Iterator_827AF130 *it)
+{
+    if (it->pos < it->end) {
+        Segment_827AF130 segment;
+        unsigned int count;
+        unsigned int i;
+
+        segment.range0.index = -1;
+        segment.range0.length = 0;
+        segment.range1.index = -1;
+        segment.range1.length = 0;
+        segment.valid = 0;
+        segment.offset = 0;
+        segment.format.value0 = 0;
+        segment.format.value4 = 0;
+        segment.format.value8 = 0;
+        segment.format.present = 0;
+        count = it->runs->count;
+        for (i = 0; i < count; i++) {
+            Run_827AF130 *run = &it->runs->data[i];
+
+            if (RunContains_827AF130(run, it->pos)) {
+                fn_827AED80(&segment.format, &run->format);
+            }
+        }
+        it->segment.range0 = segment.range0;
+        it->segment.range1 = segment.range1;
+        it->segment.valid = segment.valid;
+        it->segment.offset = segment.offset;
+        it->segment.format = segment.format;
+        it->segment.valid = 1;
+    } else {
+        it->segment.format.value8 = 0;
+        it->segment.format.value4 = 0;
+        it->segment.format.value0 = 0;
+        it->segment.format.present = 0;
+        it->segment.valid = 0;
+    }
+    it->segment.offset = 0;
+    it->segment.range1.index = it->pos;
+}

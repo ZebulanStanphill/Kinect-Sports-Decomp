@@ -1,82 +1,34 @@
-typedef unsigned char bool;
-#define true 1
+typedef struct Node_82965618 {
+    char pad[0x14];
+    unsigned int parent;
+    int value;
+} Node_82965618;
 
+typedef struct Tree_82965618 {
+    char pad[0x14];
+    Node_82965618 **nodes;
+} Tree_82965618;
 
-unsigned __int64 fn_82965618(int param_1,int *param_2,int *param_3,int param_4,int param_5)
-
+int fn_82965618(Tree_82965618 *self,unsigned int *aOut,int *valueOut,unsigned __int64 bArg,__int64 valueArg)
 {
-  bool bVar1;
-  int iVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  int iVar7;
-  
-  iVar7 = *param_2;
-  if ((iVar7 == -1) && (*param_3 == 0)) {
-    *param_3 = param_5;
+ unsigned int a=*aOut; unsigned int b=bArg; int bValue=valueArg;
+ if(a == -1 && *valueOut == 0) { *valueOut=bValue; *aOut=b; }
+ else {
+  unsigned int depthA=0,depthB=0,i; int aValue;
+  if(b == -1 && bValue == 0) return 0;
+  for(i=a;i != -1;i=(unsigned int)self->nodes[i]->parent) depthA++;
+  for(i=b;i != -1;i=(unsigned int)self->nodes[i]->parent) depthB++;
+  aValue=*valueOut;
+  while(depthA>depthB) { aValue=self->nodes[a]->value; a=self->nodes[a]->parent; depthA--; }
+  while(depthB>depthA) { bValue=self->nodes[b]->value; b=self->nodes[b]->parent; depthB--; }
+  for(;;) {
+   if(aValue==bValue && a==b) { *valueOut=aValue; *aOut=a; return 0; }
+   if(a == -1 || b == -1) break;
+   { Node_82965618 *na=self->nodes[a], *nb=self->nodes[b];
+    aValue=na->value; a=na->parent; bValue=nb->value; b=nb->parent;
+   }
   }
-  else {
-    if ((param_4 == -1) && (param_5 == 0)) {
-      return 0;
-    }
-    uVar5 = 0;
-    uVar4 = 0;
-    if (iVar7 != -1) {
-      iVar6 = iVar7;
-      do {
-        uVar5 = uVar5 + 1;
-        iVar6 = *(int *)(*(int *)(iVar6 * 4 + *(int *)(param_1 + 0x14)) + 0x14);
-      } while (iVar6 != -1);
-    }
-    if (param_4 != -1) {
-      iVar6 = param_4;
-      do {
-        uVar4 = uVar4 + 1;
-        iVar6 = *(int *)(*(int *)(iVar6 * 4 + *(int *)(param_1 + 0x14)) + 0x14);
-      } while (iVar6 != -1);
-    }
-    iVar6 = *param_3;
-    bVar1 = (uVar5 & 0xffffffff) < (uVar4 & 0xffffffff);
-    if ((uVar4 & 0xffffffff) < (uVar5 & 0xffffffff)) {
-      lVar3 = uVar5 - uVar4;
-      do {
-        uVar5 = uVar5 - 1;
-        iVar7 = *(int *)(iVar7 * 4 + *(int *)(param_1 + 0x14));
-        iVar6 = *(int *)(iVar7 + 0x18);
-        iVar7 = *(int *)(iVar7 + 0x14);
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-      bVar1 = (uVar5 & 0xffffffff) < (uVar4 & 0xffffffff);
-    }
-    if (bVar1) {
-      lVar3 = uVar4 - uVar5;
-      do {
-        iVar2 = *(int *)(param_4 * 4 + *(int *)(param_1 + 0x14));
-        param_5 = *(int *)(iVar2 + 0x18);
-        param_4 = *(int *)(iVar2 + 0x14);
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    while( true ) {
-      if ((iVar6 == param_5) && (iVar7 == param_4)) {
-        *param_3 = iVar6;
-        *param_2 = iVar7;
-        return 0;
-      }
-      if ((iVar7 == -1) || (param_4 == -1)) break;
-      iVar7 = *(int *)(iVar7 * 4 + *(int *)(param_1 + 0x14));
-      iVar2 = *(int *)(param_4 * 4 + *(int *)(param_1 + 0x14));
-      iVar6 = *(int *)(iVar7 + 0x18);
-      iVar7 = *(int *)(iVar7 + 0x14);
-      param_5 = *(int *)(iVar2 + 0x18);
-      param_4 = *(int *)(iVar2 + 0x14);
-    }
-    param_4 = -1;
-    *param_3 = 0;
-  }
-  *param_2 = param_4;
-  return 0;
+  *valueOut=0; *aOut=-1;
+ }
+ return 0;
 }
-

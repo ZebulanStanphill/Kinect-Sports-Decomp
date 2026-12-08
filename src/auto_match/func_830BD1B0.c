@@ -4,43 +4,37 @@ extern int fn_82C78EE0();
 extern int fn_82C935C8();
 extern int fn_82CAD120();
 
-
-void fn_830BD1B0(int param_1,unsigned __int64 param_2)
-
+void fn_830BD1B0(char *p, int arg)
 {
-  unsigned int uVar1;
-  
-  if (((*(int *)(param_1 + 0x50c8) == 0) || (*(int *)(param_1 + 0x50cc) == 0)) ||
-     (*(int *)(param_1 + 0x54c8) != 1)) {
-    *(unsigned int *)(param_1 + 0x55d0) = *(unsigned int *)(param_1 + 0x55d4);
+  int v;
+  int f;
+
+  if (*(int *)(p + 0x50c8) == 0 || *(int *)(p + 0x50cc) == 0 ||
+      *(int *)(p + 0x54c8) != 1) {
+    *(int *)(p + 0x55d0) = *(int *)(p + 0x55d4);
   }
   else {
-    *(int *)(param_1 + 0x55d0) = *(int *)(param_1 + 0x8c) * 4 + *(int *)(param_1 + 0x55d4);
+    *(int *)(p + 0x55d0) = *(int *)(p + 0x8c) * 4 + *(int *)(p + 0x55d4);
   }
-  uVar1 = *(unsigned int *)((*(int *)(param_1 + 0xb94) + 0x2df) * 4 + param_1);
-  *(unsigned int *)(param_1 + 0xb6c) = uVar1;
-  *(unsigned int *)(param_1 + 0xb68) = uVar1;
-  *(unsigned int *)(param_1 + 0xb64) = uVar1;
-  *(unsigned int *)(param_1 + 0xb70) =
-       *(unsigned int *)((*(int *)(param_1 + 0xba0) + 0x2e2) * 4 + param_1);
-  *(unsigned int *)(param_1 + 0xb74) =
-       *(unsigned int *)((*(int *)(param_1 + 0xba4) + 0x2e2) * 4 + param_1);
-  *(unsigned int *)(param_1 + 0xb78) =
-       *(unsigned int *)((*(int *)(param_1 + 0xba8) + 0x2e2) * 4 + param_1);
-  *(unsigned int *)(param_1 + 0x830) =
-       *(unsigned int *)((*(int *)(param_1 + 0x82c) + 0x107) * 8 + param_1);
-  *(unsigned int *)(param_1 + 0x834) =
-       *(unsigned int *)(*(int *)(param_1 + 0x82c) * 8 + param_1 + 0x83c);
-  *(unsigned int *)(param_1 + 0x1cc) = (unsigned int)(*(int *)(param_1 + 0xfb0) != 3);
-  fn_82C565B0(param_1,*(unsigned int *)(param_1 + 0xf8));
-  if ((*(int *)(param_1 + 0xfb0) == 2) || (uVar1 = 0, *(int *)(param_1 + 0xfb0) == 3)) {
-    uVar1 = 1;
+  v = ((int *)p)[*(int *)(p + 0xb94) + 0x2df];
+  *(int *)(p + 0xb6c) = v;
+  *(int *)(p + 0xb68) = v;
+  *(int *)(p + 0xb64) = v;
+  *(int *)(p + 0xb70) = ((int *)p)[*(int *)(p + 0xba0) + 0x2e2];
+  *(int *)(p + 0xb74) = ((int *)p)[*(int *)(p + 0xba4) + 0x2e2];
+  *(int *)(p + 0xb78) = ((int *)p)[*(int *)(p + 0xba8) + 0x2e2];
+  *(int *)(p + 0x830) = *(int *)(p + (*(int *)(p + 0x82c) + 0x107) * 8);
+  *(int *)(p + 0x834) = *(int *)(p + *(int *)(p + 0x82c) * 8 + 0x83c);
+  f = 0;
+  if (*(int *)(p + 0xfb0) != 3) {
+    f = 1;
   }
-  *(unsigned int *)(*(int *)(param_1 + 0x7b8) + 0x4c) = uVar1;
-  fn_82CAD120(*(unsigned int *)(param_1 + 0x7b8),*(unsigned int *)(param_1 + 0xf8),1);
-  fn_82C935C8(param_1,*(unsigned int *)(param_1 + 0xf8));
-  fn_82C75C10(param_1);
-  fn_82C78EE0(param_1,param_2);
-  return;
+  *(int *)(p + 0x1cc) = f;
+  fn_82C565B0(p, *(int *)(p + 0xf8));
+  *(int *)(*(int *)(p + 0x7b8) + 0x4c) =
+      (*(int *)(p + 0xfb0) == 2 || *(int *)(p + 0xfb0) == 3);
+  fn_82CAD120(*(int *)(p + 0x7b8), *(int *)(p + 0xf8), 1);
+  fn_82C935C8(p, *(int *)(p + 0xf8));
+  fn_82C75C10(p);
+  fn_82C78EE0(p, arg);
 }
-

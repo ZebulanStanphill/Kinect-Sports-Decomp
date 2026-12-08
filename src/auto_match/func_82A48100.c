@@ -1,50 +1,64 @@
-extern int fn_82A45808();
-extern int fn_82A474B0();
-extern int fn_82A47590();
-extern unsigned int uStack_50;
+typedef struct Src_82A48100 {
+  int pad0;
+  unsigned int f4;
+  unsigned int f8;
+  unsigned int fc;
+  unsigned int f10;
+} Src_82A48100;
 
+typedef struct Obj_82A48100 {
+  char pad[0x1c0];
+  unsigned int n;
+  char pad1c4[4];
+  unsigned int f1c8;
+  unsigned int f1cc;
+  char f1d0;
+  char f1d1;
+  char f1d2;
+  char pad1d3[5];
+  unsigned int f1d8;
+  char pad1dc[0x30];
+  Src_82A48100 **f20c;
+} Obj_82A48100;
 
-void fn_82A48100(int param_1)
+extern unsigned int fn_82A474B0(unsigned int, unsigned int, unsigned int, unsigned int);
+extern unsigned int fn_82A47590(unsigned int, unsigned int, unsigned int);
+extern void fn_82A45808(unsigned int, unsigned int, unsigned int *);
 
+void fn_82A48100(Obj_82A48100 *param_1)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned int uStack_50;
-  
-  if (*(int **)(param_1 + 0x20c) == (int *)0x0) {
-    iVar6 = 0;
-  }
-  else {
-    iVar6 = **(int **)(param_1 + 0x20c);
-  }
-  uVar2 = *(unsigned int *)(iVar6 + 0x10);
-  uVar1 = *(unsigned int *)(iVar6 + 0xc);
-  uVar7 = 0;
-  *(unsigned char *)(param_1 + 0x1d2) = 1;
-  uVar4 = ((unsigned __int64)uVar2 + (unsigned __int64)uVar1) - 0x80;
-  if (*(int *)(param_1 + 0x1c0) != 0) {
-    uVar5 = (unsigned __int64)uStack_50;
-    do {
-      uVar2 = fn_82A474B0(*(unsigned int *)(iVar6 + 8),*(unsigned int *)(iVar6 + 4),uVar7,
-                            (uVar4 & 0xffffffff) >> 9);
-      if (uVar2 != 0) {
-        uVar5 = (uVar4 & 0xffffffff) >> 7 & 3;
-        uStack_50 = uVar2;
-      }
-      *(unsigned int *)(param_1 + 0x1cc) = uStack_50;
-      *(char *)(param_1 + 0x1d0) = (char)uVar5;
-      uVar3 = fn_82A47590(*(unsigned int *)(iVar6 + 8),*(unsigned int *)(iVar6 + 4),uVar7);
-      *(unsigned int *)(param_1 + 0x1c8) = uVar3;
-      *(unsigned char *)(param_1 + 0x1d1) = 3;
-      fn_82A45808(*(unsigned int *)(param_1 + 0x1d8),uVar7,(unsigned int *)(param_1 + 0x1c8));
-      uVar7 = uVar7 + 1;
-    } while ((uVar7 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 0x1c0));
-  }
-  return;
-}
+  Src_82A48100 *src;
+  unsigned int a;
+  unsigned int b;
+  unsigned int base;
+  unsigned int i;
+  unsigned int t;
+  unsigned char s;
 
+  if (param_1->f20c != 0) {
+    src = *param_1->f20c;
+  } else {
+    src = 0;
+  }
+  b = src->f10;
+  a = src->fc;
+  i = 0;
+  base = a + b - 0x80;
+  param_1->f1d2 = 1;
+  if (param_1->n > 0) {
+    s = t;
+    do {
+      a = fn_82A474B0(src->f8, src->f4, i, base >> 9);
+      if (a != 0) {
+        t = a;
+        s = base >> 7 & 3;
+      }
+      param_1->f1cc = t;
+      param_1->f1d0 = (char)s;
+      param_1->f1c8 = fn_82A47590(src->f8, src->f4, i);
+      param_1->f1d1 = 3;
+      fn_82A45808(param_1->f1d8, i, &param_1->f1c8);
+      i = i + 1;
+    } while (i < param_1->n);
+  }
+}

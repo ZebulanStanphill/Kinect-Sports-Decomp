@@ -1,133 +1,134 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Cloneable_829322B8 Cloneable_829322B8;
 
-extern int fn_829301D0();
-extern int fn_82934160();
-extern unsigned int lbl_8202F164;
+typedef struct CloneableVtbl_829322B8 {
+    void *slot0;
+    Cloneable_829322B8 *(*Clone)(Cloneable_829322B8 *self);
+} CloneableVtbl_829322B8;
 
-undefined4 * fn_829322B8(int param_1)
+struct Cloneable_829322B8 {
+    CloneableVtbl_829322B8 *vt;
+};
 
+typedef struct Obj_829322B8 {
+    void *vt;
+    int kind;
+    int unk8;
+    int unkC;
+    int v10;
+    int v14;
+    int v18;
+    int v1C;
+    int v20;
+    Cloneable_829322B8 *p24;
+    Cloneable_829322B8 *p28;
+    Cloneable_829322B8 *p2C;
+    Cloneable_829322B8 *p30;
+    Cloneable_829322B8 *p34;
+    Cloneable_829322B8 *p38;
+    Cloneable_829322B8 *p3C;
+    Cloneable_829322B8 *p40;
+    Cloneable_829322B8 *p44;
+    int v48;
+    int v4C;
+} Obj_829322B8;
+
+extern void **fn_82934160(void);
+extern void *fn_829301D0(void *heap, unsigned int size, unsigned int align);
+extern char lbl_8202F164[];
+
+Obj_829322B8 *fn_829322B8(Obj_829322B8 *src)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  
-  puVar1 = (undefined4 *)fn_82934160();
-  puVar1 = (undefined4 *)fn_829301D0(*puVar1,0x50,0x10);
-  if (puVar1 == (undefined4 *)0x0) {
-    puVar1 = (undefined4 *)0x0;
-  }
-  else {
-    puVar1[2] = 0;
-    puVar1[1] = 10;
-    *puVar1 = &lbl_8202F164;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    puVar1[6] = 0;
-    puVar1[7] = 0;
-    puVar1[8] = 0;
-    puVar1[9] = 0;
-    puVar1[10] = 0;
-    puVar1[0xb] = 0;
-    puVar1[0xc] = 0;
-    puVar1[0xd] = 0;
-    puVar1[0xe] = 0;
-    puVar1[0xf] = 0;
-    puVar1[0x10] = 0;
-    puVar1[0x11] = 0;
-    puVar1[0x12] = 0;
-    puVar1[0x13] = 0;
-  }
-  if (puVar1 != (undefined4 *)0x0) {
-    puVar1[4] = *(undefined4 *)(param_1 + 0x10);
-    puVar1[5] = *(undefined4 *)(param_1 + 0x14);
-    puVar1[6] = *(undefined4 *)(param_1 + 0x18);
-    puVar1[7] = *(undefined4 *)(param_1 + 0x1c);
-    puVar1[8] = *(undefined4 *)(param_1 + 0x20);
-    puVar1[0x12] = *(undefined4 *)(param_1 + 0x48);
-    puVar1[0x13] = *(undefined4 *)(param_1 + 0x4c);
-    if (*(int **)(param_1 + 0x24) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x24) + 4))();
-      puVar1[9] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    Obj_829322B8 *mem = (Obj_829322B8 *)fn_829301D0(*fn_82934160(), 0x50, 0x10);
+    Obj_829322B8 *obj;
+
+    if (mem != 0) {
+        mem->kind = 10;
+        mem->unk8 = 0;
+        mem->vt = lbl_8202F164;
+        mem->unkC = 0;
+        mem->v10 = 0;
+        mem->v14 = 0;
+        mem->v18 = 0;
+        mem->v1C = 0;
+        mem->v20 = 0;
+        mem->p24 = 0;
+        mem->p28 = 0;
+        mem->p2C = 0;
+        mem->p30 = 0;
+        mem->p34 = 0;
+        mem->p38 = 0;
+        mem->p3C = 0;
+        mem->p40 = 0;
+        mem->p44 = 0;
+        mem->v48 = 0;
+        mem->v4C = 0;
+        obj = mem;
+    } else {
+        obj = 0;
     }
-    if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x28) + 4))();
-      puVar1[10] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (obj == 0) {
+        return 0;
     }
-    if (*(int **)(param_1 + 0x2c) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x2c) + 4))();
-      puVar1[0xb] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    obj->v10 = src->v10;
+    obj->v14 = src->v14;
+    obj->v18 = src->v18;
+    obj->v1C = src->v1C;
+    obj->v20 = src->v20;
+    obj->v48 = src->v48;
+    obj->v4C = src->v4C;
+    if (src->p24 != 0) {
+        obj->p24 = src->p24->vt->Clone(src->p24);
+        if (obj->p24 == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x30) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x30) + 4))();
-      puVar1[0xc] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (src->p28 != 0) {
+        obj->p28 = src->p28->vt->Clone(src->p28);
+        if (obj->p28 == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x34) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x34) + 4))();
-      puVar1[0xd] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (src->p2C != 0) {
+        obj->p2C = src->p2C->vt->Clone(src->p2C);
+        if (obj->p2C == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x38) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x38) + 4))();
-      puVar1[0xe] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (src->p30 != 0) {
+        obj->p30 = src->p30->vt->Clone(src->p30);
+        if (obj->p30 == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x3c) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x3c) + 4))();
-      puVar1[0xf] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (src->p34 != 0) {
+        obj->p34 = src->p34->vt->Clone(src->p34);
+        if (obj->p34 == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x44) != (int *)0x0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0x44) + 4))();
-      puVar1[0x11] = iVar2;
-      if (iVar2 == 0) {
-        return (undefined4 *)0x0;
-      }
+    if (src->p38 != 0) {
+        obj->p38 = src->p38->vt->Clone(src->p38);
+        if (obj->p38 == 0) {
+            return 0;
+        }
     }
-    if (*(int **)(param_1 + 0x40) == (int *)0x0) {
-      return puVar1;
+    if (src->p3C != 0) {
+        obj->p3C = src->p3C->vt->Clone(src->p3C);
+        if (obj->p3C == 0) {
+            return 0;
+        }
     }
-    iVar2 = (**(code **)(**(int **)(param_1 + 0x40) + 4))();
-    puVar1[0x10] = iVar2;
-    if (iVar2 != 0) {
-      return puVar1;
+    if (src->p44 != 0) {
+        obj->p44 = src->p44->vt->Clone(src->p44);
+        if (obj->p44 == 0) {
+            return 0;
+        }
     }
-  }
-  return (undefined4 *)0x0;
+    if (src->p40 != 0) {
+        obj->p40 = src->p40->vt->Clone(src->p40);
+        if (obj->p40 == 0) {
+            return 0;
+        }
+    }
+    return obj;
 }

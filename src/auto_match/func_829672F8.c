@@ -1,116 +1,101 @@
-extern unsigned int *auStack_5c;
-extern int fn_82965280();
-extern int fn_82967218();
-extern unsigned int uStack_60;
+typedef struct Node_829672F8 {
+    char pad0[0x14];
+    unsigned int numChildren;   /* 0x14 */
+    int *children;              /* 0x18 */
+    unsigned int numParents;    /* 0x1c */
+    int *parents;               /* 0x20 */
+    unsigned int visited;       /* 0x24 */
+    char pad28[8];
+    int value;                  /* 0x30 */
+} Node_829672F8;
 
+typedef struct Graph_829672F8 {
+    char pad0[0x18];
+    Node_829672F8 **nodes;      /* 0x18 */
+} Graph_829672F8;
 
-unsigned __int64 fn_829672F8(int param_1,int param_2,int param_3,int *param_4)
+extern void fn_82964E10(void);
+extern void fn_82965280(void *cmp, int *base, unsigned int count, Graph_829672F8 *g);
+extern void fn_82967218(Graph_829672F8 *g, Node_829672F8 *n, int *b, int *a, int idx);
 
+int fn_829672F8(Graph_829672F8 *g, int idx, int *out, int *outCount)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  unsigned int uVar12;
-  int iVar13;
-  unsigned int uStack_60;
-  unsigned int auStack_5c [23];
-  
-  iVar2 = *(int *)(param_2 * 4 + *(int *)(param_1 + 0x18));
-  if (*(int *)(iVar2 + 0x24) == 0) {
-    uVar12 = 0;
-    if (*(int *)(iVar2 + 0x14) != 0) {
-      iVar13 = 0;
-      do {
-        uStack_60 = 0;
-        iVar3 = *(int *)(*(int *)(*(int *)(iVar2 + 0x18) + iVar13) * 4 + *(int *)(param_1 + 0x18));
-        auStack_5c[0] = 0;
-        fn_82967218(param_1,iVar3,auStack_5c,&uStack_60,
-                      *(unsigned int *)(*(int *)(iVar2 + 0x18) + iVar13));
-        uVar12 = uVar12 + 1;
-        uVar8 = (unsigned __int64)auStack_5c[0] + 1;
-        *(int *)(iVar3 + 0x30) = (int)uStack_60 / (int)uVar8;
-        trapWord(6,uVar8,0);
-        iVar13 = iVar13 + 4;
-        trapWord(5,uVar8 & ~((((unsigned __int64)uStack_60 & 0x7fffffff) << 1 |
-                             (unsigned __int64)(uStack_60 >> 0x1f)) - 1),0xffff);
-      } while (uVar12 < *(unsigned int *)(iVar2 + 0x14));
-    }
-    fn_82965280(0xffffffff82964e10,*(unsigned int *)(iVar2 + 0x18),*(unsigned int *)(iVar2 + 0x14),
-                  param_1);
-    uVar12 = 0;
-    if (*(int *)(iVar2 + 0x14) != 0) {
-      iVar13 = 0;
-      do {
-        uVar6 = fn_829672F8(param_1,*(unsigned int *)(*(int *)(iVar2 + 0x18) + iVar13),param_3,
-                              param_4);
-        if ((int)uVar6 < 0) {
-          return uVar6;
-        }
-        uVar12 = uVar12 + 1;
-        iVar13 = iVar13 + 4;
-      } while (uVar12 < *(unsigned int *)(iVar2 + 0x14));
-    }
-    if (*(int *)(iVar2 + 0x24) == 0) {
-      uVar12 = 0;
-      *(unsigned int *)(iVar2 + 0x24) = 1;
-      *(int *)(*param_4 * 4 + param_3) = param_2;
-      *param_4 = *param_4 + 1;
-      if (*(int *)(iVar2 + 0x14) != 0) {
-        iVar13 = 0;
-        do {
-          uVar7 = 0xffffffff;
-          iVar3 = *(int *)(param_1 + 0x18);
-          uVar9 = 0;
-          iVar4 = *(int *)(*(int *)(*(int *)(iVar2 + 0x18) + iVar13) * 4 + iVar3);
-          uVar1 = *(unsigned int *)(iVar4 + 0x1c);
-          if (uVar1 != 0) {
-            iVar4 = *(int *)(iVar4 + 0x20);
-            iVar10 = 0;
-            do {
-              uVar5 = uVar7;
-              if ((*(int *)(*(int *)(*(int *)(iVar10 + iVar4) * 4 + iVar3) + 0x24) == 0) &&
-                 (uVar5 = uVar9, uVar7 != 0xffffffff)) goto LAB_829674c0;
-              uVar7 = uVar5;
-              uVar9 = uVar9 + 1;
-              iVar10 = iVar10 + 4;
-            } while (uVar9 < uVar1);
-            if (uVar7 != 0xffffffff) {
-LAB_829674c0:
-              if (uVar9 == uVar1) {
-                uVar9 = 0;
-                iVar4 = *(int *)(uVar7 * 4 + iVar4);
-                iVar10 = *(int *)(iVar4 * 4 + iVar3);
-                uVar1 = *(unsigned int *)(iVar10 + 0x14);
-                if (uVar1 != 0) {
-                  iVar11 = 0;
-                  do {
-                    if (*(int *)(*(int *)(*(int *)(iVar11 + *(int *)(iVar10 + 0x18)) * 4 + iVar3) +
-                                0x24) == 0) break;
-                    uVar9 = uVar9 + 1;
-                    iVar11 = iVar11 + 4;
-                  } while (uVar9 < uVar1);
-                }
-                if ((uVar1 <= uVar9) &&
-                   (uVar6 = fn_829672F8(param_1,iVar4,param_3,param_4), (int)uVar6 < 0)) {
-                  return uVar6;
-                }
-              }
-            }
-          }
-          uVar12 = uVar12 + 1;
-          iVar13 = iVar13 + 4;
-        } while (uVar12 < *(unsigned int *)(iVar2 + 0x14));
-      }
-    }
-  }
-  return 0;
-}
+    Node_829672F8 *node;
+    Node_829672F8 *child;
+    Node_829672F8 **nodes;
+    Node_829672F8 *p;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    unsigned int n;
+    unsigned int m;
+    int found;
+    int pidx;
+    int *ch;
+    int hr;
+    int a;
+    int b;
 
+    node = g->nodes[idx];
+    if (node->visited != 0)
+        return 0;
+
+    for (i = 0; i < node->numChildren; i++) {
+        ch = node->children;
+        a = 0;
+        child = g->nodes[ch[i]];
+        b = 0;
+        fn_82967218(g, child, &b, &a, ch[i]);
+        child->value = a / (b + 1);
+    }
+
+    fn_82965280((void *)fn_82964E10, node->children, node->numChildren, g);
+
+    for (i = 0; i < node->numChildren; i++) {
+        hr = fn_829672F8(g, node->children[i], out, outCount);
+        if (hr < 0)
+            return hr;
+    }
+
+    if (node->visited != 0)
+        return 0;
+
+    node->visited = 1;
+    out[*outCount] = idx;
+    (*outCount)++;
+
+    for (i = 0; i < node->numChildren; i++) {
+        found = -1;
+        nodes = g->nodes;
+        j = 0;
+        child = nodes[node->children[i]];
+        n = child->numParents;
+        if (n != 0) {
+            for (; j < n; j++) {
+                if (nodes[child->parents[j]]->visited == 0) {
+                    if (found != -1)
+                        break;
+                    found = j;
+                }
+            }
+            if (found != -1 && j == n) {
+                k = 0;
+                pidx = child->parents[found];
+                p = nodes[pidx];
+                m = p->numChildren;
+                if (m != 0) {
+                    for (; k < m; k++) {
+                        if (nodes[p->children[k]]->visited == 0)
+                            break;
+                    }
+                }
+                if (k >= m) {
+                    hr = fn_829672F8(g, pidx, out, outCount);
+                    if (hr < 0)
+                        return hr;
+                }
+            }
+        }
+    }
+    return 0;
+}

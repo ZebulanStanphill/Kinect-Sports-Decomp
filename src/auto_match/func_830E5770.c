@@ -1,124 +1,102 @@
-#include "xdk/vectorintrinsics.h"
+// Video decoder: first pass through fn_830DCDB0 (rows of src into ctx->rows), then a horizontal
+// 4-tap filter (-1, 9, 9, -1) of 8 << (mode & 1) rows with rounding 64 - ctx->bias and shift 7,
+// packed to bytes into dst (8 bytes per row for mode 0, 16 otherwise). Returns whether no result
+// has bits set in its high byte.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_830DCDB0();
+__vector4 __vspltish(int value);
+__vector4 __vspltisb(int value);
+__vector4 __vrlh(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int shift);
+__vector4 __vadduhm(__vector4 a, __vector4 b);
+__vector4 __vsubshs(__vector4 a, __vector4 b);
+__vector4 __vslh(__vector4 a, __vector4 b);
+__vector4 __vsrah(__vector4 a, __vector4 b);
+__vector4 __vpkshus(__vector4 a, __vector4 b);
+__vector4 __vor(__vector4 a, __vector4 b);
+__vector4 __vand(__vector4 a, __vector4 b);
+__vector4 __vcmpgtuhR(__vector4 a, __vector4 b, unsigned int *cr);
+void __stvewx(__vector4 v, void *base, int offset);
 
-__vector4 fn_830E5770(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12)
+typedef struct Context_830E5770 {
+    char pad0[0x460];
+    __vector4 bias;         // 0x460
+    char pad470[0x1c];
+    __vector4 *rows;        // 0x48c
+} Context_830E5770;
+
+void fn_830DCDB0(const unsigned char *src, int stride, __vector4 *rows, int count, int mode, int flag,
+                 __vector4 shift, __vector4 rounding);
+
+int fn_830E5770(const unsigned char *src, int stride, unsigned char *dst, Context_830E5770 *ctx, int mode)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    __vector4 v0, v13, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v59, v60, v61, v62, v63;
-    unsigned int ctr;
-    unsigned int cr6;
+    __vector4 *rows = ctx->rows;
+    __vector4 four = __vspltish(4);
+    __vector4 rounding = __vsubshs(__vrlh(four, four), ctx->bias);
+    __vector4 shift = __vspltish(7);
+    __vector4 high, zero, three, acc;
+    __vector4 *p;
+    unsigned int cr;
+    int n, i;
 
-    v0 = __vspltish(0x4);
-    r9 = 1120;
-    v13 = __vspltish(0x7);
-    r28 = ((unsigned int)stack) + (144);
-    r27 = ((unsigned int)stack) + (128);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (1164))));
-    r10 = r3 - r4;
-    v1 = __vspltish(0x1);
-    r11 = (r7 << 1);
-    v2 = *(const __vector4 *)(((const char *)(r6) + (1120)));
-    r30 = r5;
-    r5 = r31;
-    r8 = 0;
-    v11 = __vsubshs(v12, v2);
-    r6 = r11 + (3);
-    r3 = r10 + (-1);
-    *(__vector4 *)(r28) = v13;
-    r29 = r7;
-    *(__vector4 *)(r27) = v11;
-    r3 = (unsigned int)fn_830DCDB0(r3, r5);
-    r11 = (r29 & 0x1u);
-    v9 = __vspltish(0x8);
-    v8 = __vspltish(-0x1);
-    r8 = 1;
-    r7 = r11 + (3);
-    v11 = __vspltisb(0x0);
-    r11 = r30;
-    v10 = __vspltish(0x3);
-    r9 = (r8 << (r7 & 31));
-    v12 = __vspltish(0x0);
-    v8 = __vslh(v8, v9);
-    r10 = r31;
-    if (((r29) != (0))) goto L_830E5880;
-    if (((int)(r9) <= (int)(0))) goto L_830E592C;
-    ctr = r9;
-    r9 = 16;
-    r8 = 4;
-L_830E581C:
-    v0 = *(const __vector4 *)(r10);
-    r7 = ((unsigned int)stack) + (128);
-    v63 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    r6 = ((unsigned int)stack) + (144);
-    r10 = r10 + (48);
-    v13 = __vsldoi(v0, v63, 4);
-    v9 = __vsldoi(v0, v63, 2);
-    v7 = __vsldoi(v0, v63, 6);
-    v6 = *(const __vector4 *)(r7);
-    v5 = *(const __vector4 *)(r6);
-    v13 = __vadduhm(v9, v13);
-    v4 = __vadduhm(v0, v7);
-    v3 = __vslh(v13, v10);
-    v2 = __vsubshs(v11, v4);
-    v1 = __vadduhm(v13, v3);
-    v31 = __vadduhm(v1, v6);
-    v30 = __vadduhm(v31, v2);
-    v29 = __vsrah(v30, v5);
-    v12 = __vor(v12, v29);
-    __stvewx(v62, (void *)(r11), (int)(0));
-    __stvewx(v62, (void *)(r11), (int)(r8));
-    r11 = r11 + r4;
-    if (--ctr != 0) goto L_830E581C;
-    goto L_830E592C;
-L_830E5880:
-    if (((int)(r9) <= (int)(0))) goto L_830E592C;
-    ctr = r9;
-    r10 = r31 + (32);
-    r9 = -32;
-    r8 = -16;
-L_830E5898:
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r8)));
-    r7 = ((unsigned int)stack) + (128);
-    v61 = *(const __vector4 *)(r10);
-    r6 = ((unsigned int)stack) + (144);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    r10 = r10 + (48);
-    v9 = __vsldoi(v0, v61, 4);
-    v7 = __vsldoi(v0, v61, 2);
-    v6 = __vsldoi(v0, v61, 6);
-    v5 = __vsldoi(v13, v0, 4);
-    v4 = __vsldoi(v13, v0, 2);
-    v3 = __vadduhm(v7, v9);
-    v2 = __vsldoi(v13, v0, 6);
-    v1 = __vadduhm(v0, v6);
-    v9 = __vadduhm(v4, v5);
-    v0 = v3;
-    v31 = __vadduhm(v13, v2);
-    v30 = __vsubshs(v11, v1);
-    v29 = __vslh(v9, v10);
-    v28 = __vslh(v0, v10);
-    v27 = __vsubshs(v11, v31);
-    v26 = __vadduhm(v9, v29);
-    v9 = *(const __vector4 *)(r7);
-    v25 = __vadduhm(v0, v28);
-    v0 = *(const __vector4 *)(r6);
-    v24 = __vadduhm(v26, v9);
-    v23 = __vadduhm(v25, v9);
-    v13 = __vadduhm(v24, v27);
-    v22 = __vadduhm(v23, v30);
-    v21 = __vsrah(v13, v0);
-    v20 = __vsrah(v22, v0);
-    v60 = __vor(v12, v21);
-    v12 = __vor(v60, v20);
-    *(__vector4 *)(r11) = v59;
-    r11 = r11 + r4;
-    if (--ctr != 0) goto L_830E5898;
-L_830E592C:
-    v0 = __vand(v12, v8);
-    v13 = __vcmpgtuhR(v0, v11, &cr6);
-    r10 = (~(r11 | r11));
-    r3 = ((r10 >> 5) & 0x00000001u);
-    return v1;
+    fn_830DCDB0(src - stride - 1, stride, rows, mode * 2 + 3, mode, 0, __vspltish(1), ctx->bias);
+
+    high = __vslh(__vspltish(-1), __vspltish(8));
+    zero = __vspltisb(0);
+    three = __vspltish(3);
+    acc = __vspltish(0);
+    n = 1 << ((mode & 1) + 3);
+    p = rows;
+
+    if (mode == 0) {
+        for (i = 0; i < n; i++) {
+            __vector4 a = p[0];
+            __vector4 b = p[1];
+            __vector4 s1, s2, s3, t, r, pk;
+            p += 3;
+            s2 = __vsldoi(a, b, 4);
+            s1 = __vsldoi(a, b, 2);
+            s3 = __vsldoi(a, b, 6);
+            t = __vadduhm(s1, s2);
+            r = __vsrah(__vadduhm(__vadduhm(__vadduhm(t, __vslh(t, three)), rounding),
+                                  __vsubshs(zero, __vadduhm(a, s3))), shift);
+            pk = __vpkshus(r, r);
+            acc = __vor(acc, r);
+            __stvewx(pk, dst, 0);
+            __stvewx(pk, dst, 4);
+            dst += stride;
+        }
+    } else {
+        for (i = 0; i < n; i++) {
+            __vector4 a = p[0];
+            __vector4 b = p[1];
+            __vector4 c = p[2];
+            __vector4 r0, r1;
+            p += 3;
+            {
+                __vector4 s1 = __vsldoi(a, b, 2);
+                __vector4 s2 = __vsldoi(a, b, 4);
+                __vector4 s3 = __vsldoi(a, b, 6);
+                __vector4 t = __vadduhm(s1, s2);
+                r0 = __vsrah(__vadduhm(__vadduhm(__vadduhm(t, __vslh(t, three)), rounding),
+                                       __vsubshs(zero, __vadduhm(a, s3))), shift);
+            }
+            {
+                __vector4 s1 = __vsldoi(b, c, 2);
+                __vector4 s2 = __vsldoi(b, c, 4);
+                __vector4 s3 = __vsldoi(b, c, 6);
+                __vector4 t = __vadduhm(s1, s2);
+                r1 = __vsrah(__vadduhm(__vadduhm(__vadduhm(t, __vslh(t, three)), rounding),
+                                       __vsubshs(zero, __vadduhm(b, s3))), shift);
+            }
+            acc = __vor(acc, r0);
+            *(__vector4 *)dst = __vpkshus(r0, r1);
+            acc = __vor(acc, r1);
+            dst += stride;
+        }
+    }
+    __vcmpgtuhR(__vand(acc, high), zero, &cr);
+    return (cr & 0x20) == 0;
 }

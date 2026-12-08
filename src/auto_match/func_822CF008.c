@@ -1,33 +1,28 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_822CDCF8();
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
 
-void fn_822CF008(unsigned int r3, double f1)
+typedef struct Self_822CF008 {
+    char pad0[0x80];
+    __vector4 position;
+} Self_822CF008;
+
+extern float fn_822CDCF8(Self_822CF008 *self, __vector4 *center, __vector4 *extra);
+
+/* Whether the object's position lies inside the bounding sphere fn_822CDCF8 returns. */
+int fn_822CF008(Self_822CF008 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v13;
+    __vector4 center;
+    __vector4 extra;
+    __vector4 d;
+    __vector4 dot;
+    float radius;
 
-    r5 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (80);
-    r31 = r3;
-    r3 = (unsigned int)fn_822CDCF8(r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = 128;
-    f0 = (double)(float)(f1 * f1);
-    r9 = ((unsigned int)stack) + (80);
-    r3 = 1;
-    v13 = *(const __vector4 *)(r11);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (128)));
-    v0 = __vsubfp(v13, v0);
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r9) = v0;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) <= (f0))) goto L_822CF060;
-    r3 = 0;
-L_822CF060:
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    radius = fn_822CDCF8(self, &center, &extra);
+    d = __vsubfp(center, self->position);
+    dot = __vmsum3fp(d, d);
+    return dot.vector4_f32[0] <= radius * radius;
 }

@@ -1,44 +1,54 @@
-#include "xdk/vectorintrinsics.h"
+// Havok hkpSymmetricAgentFlipCastCollector::addCdPoint: forwards a cast hit to the wrapped
+// collector with the two bodies swapped, the position moved along the cast path by the hit
+// distance and the normal negated (xyz only), then copies the collector's early-out distance.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82132790[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
 
-void fn_82D74600(unsigned int r3, unsigned int r4)
+typedef struct CdPoint_82D74600 {
+    __vector4 position;              // 0x00
+    __vector4 separatingNormal;      // 0x10 (w = distance)
+    const void *cdBodyA;             // 0x20
+    const void *cdBodyB;             // 0x24
+} CdPoint_82D74600;
+
+typedef struct Collector_82D74600 Collector_82D74600;
+
+typedef struct CollectorVtbl_82D74600 {
+    void *destructor;
+    void (*addCdPoint)(Collector_82D74600 *self, const CdPoint_82D74600 *point);
+} CollectorVtbl_82D74600;
+
+struct Collector_82D74600 {
+    const CollectorVtbl_82D74600 *vt;    // 0x00
+    float earlyOutDistance;              // 0x04
+};
+
+typedef struct FlipCastCollector_82D74600 {
+    Collector_82D74600 base;         // 0x00
+    char pad08[8];
+    __vector4 path;                  // 0x10
+    Collector_82D74600 *collector;   // 0x20
+} FlipCastCollector_82D74600;
+
+extern const __vector4 lbl_82132790;     // sign bits of x, y and z
+
+void fn_82D74600(FlipCastCollector_82D74600 *self, const CdPoint_82D74600 *point)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    CdPoint_82D74600 flipped;
+    __vector4 position;
+    __vector4 normal;
 
-    r11 = 16;
-    v12 = *(const __vector4 *)(r4);
-    r31 = r3;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r10 = (unsigned int)&lbl_82132790;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (32))));
-    r7 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
-    r6 = (unsigned int)&lbl_82132790;
-    v10 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    r5 = ((unsigned int)stack) + (80);
-    v11 = __vspltw(v10, 0x3);
-    v13 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r9);
-    r4 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r8);
-    v0 = *(const __vector4 *)(r6);
-    v13 = __vmaddfp(v13, v11, v12);
-    v9 = __vxor(v10, v0);
-    *(__vector4 *)(r7) = v9;
-    *(__vector4 *)(r5) = v13;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-    *(float *)(((char *)(r31) + (4))) = (float)(f0);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    flipped.cdBodyA = point->cdBodyB;
+    flipped.cdBodyB = point->cdBodyA;
+    position = __vmaddfp(self->path, __vspltw(point->separatingNormal, 3), point->position);
+    normal = __vxor(point->separatingNormal, lbl_82132790);
+    flipped.separatingNormal = normal;
+    flipped.position = position;
+    self->collector->vt->addCdPoint(self->collector, &flipped);
+    self->base.earlyOutDistance = self->collector->earlyOutDistance;
 }

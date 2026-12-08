@@ -1,54 +1,67 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Info_83028D68 {
+    char pad0[0x28];
+    unsigned short a28;
+    unsigned short a2a;
+} Info_83028D68;
 
-extern int * fn_83005980();
+typedef struct Entry_83028D68 {
+    int key;
+    Info_83028D68 *info;
+} Entry_83028D68;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Desc_83028D68 {
+    void *obj;
+    float f4;
+    int pad8;
+    int padc;
+    float f10;
+    int pad14[5];
+    unsigned short a28;
+    unsigned short a2a;
+} Desc_83028D68;
 
-int fn_83028D68(uint *param_1,undefined4 *param_2,uint param_3,int param_4)
+struct Obj_83028D68;
+typedef struct ObjVt_83028D68 {
+    char pad0[0x100];
+    int (*Apply)(struct Obj_83028D68 *self, Desc_83028D68 *desc, Info_83028D68 *key, int arg, int flag);
+} ObjVt_83028D68;
 
+typedef struct Obj_83028D68 {
+    ObjVt_83028D68 *vt;
+} Obj_83028D68;
+
+struct Self_83028D68;
+typedef struct SelfVt_83028D68 {
+    char pad0[0x114];
+    float (*GetValue)(struct Self_83028D68 *self, int arg);
+} SelfVt_83028D68;
+
+typedef struct Self_83028D68 {
+    SelfVt_83028D68 *vt;
+    char pad4[0x84];
+    Entry_83028D68 *begin;
+    Entry_83028D68 *end;
+} Self_83028D68;
+
+extern Obj_83028D68 *fn_83005980();
+
+int fn_83028D68(Self_83028D68 *self, Desc_83028D68 *desc, Info_83028D68 *key, int arg)
 {
-  int *piVar2;
-  int uVar1;
-  int iVar3;
-  double dVar4;
-  
-  piVar2 = fn_83005980(param_1);
-  if (piVar2 == (int *)0x0) {
-    uVar1 = 2;
-  }
-  else {
-    for (iVar3 = param_1[0x22];
-        (iVar3 != param_1[0x23] && ((ulonglong)*(uint *)(iVar3 + 4) != (param_3 & 0xffffffff)));
-        iVar3 = iVar3 + 8) {
+    Obj_83028D68 *obj;
+    Entry_83028D68 *e;
+
+    obj = fn_83005980();
+    if (obj == 0) {
+        return 2;
     }
-    if (*(short *)((int)param_2 + 0x2a) == 0) {
-      *(undefined2 *)((int)param_2 + 0x2a) = *(undefined2 *)(*(int *)(iVar3 + 4) + 0x2a);
-      *(undefined2 *)(param_2 + 10) = *(undefined2 *)(*(int *)(iVar3 + 4) + 0x28);
-      *param_2 = piVar2;
+    for (e = self->begin; e != self->end && e->info != key; e++) {
     }
-    dVar4 = (double)(**(code **)(*param_1 + 0x114))(param_1,param_4);
-    param_2[1] = (float)dVar4;
-    param_2[4] = 0;
-    uVar1 = (**(code **)(*piVar2 + 0x100))(piVar2,param_2,param_3,param_4,0);
-  }
-  return uVar1;
+    if (desc->a2a == 0) {
+        desc->a2a = e->info->a2a;
+        desc->a28 = e->info->a28;
+        desc->obj = obj;
+    }
+    desc->f4 = self->vt->GetValue(self, arg);
+    desc->f10 = 0.0f;
+    return obj->vt->Apply(obj, desc, key, arg, 0);
 }

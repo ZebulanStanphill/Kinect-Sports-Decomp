@@ -1,50 +1,46 @@
-extern int fn_82AD18C0();
-extern int fn_82AD1978();
+typedef struct { unsigned w0; unsigned w4; unsigned flags; } Info;
+typedef struct { unsigned w0; unsigned w4; unsigned w8; Info *info; } Entry;
+typedef struct {
+  unsigned w0;
+  unsigned w4;
+  unsigned flags;
+  char pad[0x20];
+  Entry *ent[1];
+} Src;
+typedef struct {
+  char pad[0x2c];
+  Entry *ent[1];
+} Dst;
+extern unsigned _CountLeadingZeros(unsigned);
+extern void *fn_82AD18C0(void *, Info *, unsigned);
+extern void *fn_82AD1978(void *, void *);
 
-
-int fn_82AF6BC8(unsigned __int64 param_1,int param_2,int param_3,int param_4)
-
+unsigned fn_82AF6BC8(void *ctx, Src *a, Dst *b, unsigned n)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int *piVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int *piVar7;
-  unsigned int *puVar8;
-  int iVar9;
-  
-  uVar6 = 0;
-  if ((*(unsigned int *)(param_2 + 8) & 0x380000) != 0) {
-    piVar7 = (int *)(param_2 + 0x2c);
+  unsigned i = 0;
+  unsigned j;
+  unsigned mask;
+  unsigned rem;
+  Info *info;
+  void **out;
+  if ((a->flags & 0x380000) != 0) {
     do {
-      uVar5 = 0;
-      uVar1 = *(unsigned int *)(*piVar7 + 0xc);
-      if (param_4 != 0) {
-        piVar4 = (int *)(param_3 + 0x2c);
-        iVar9 = param_4;
-        do {
-          if (((unsigned int *)*piVar4)[3] == uVar1) {
-            uVar5 = 1 << (*(unsigned int *)*piVar4 >> 5 & 3) | uVar5;
-          }
-          piVar4 = piVar4 + 1;
-          iVar9 = iVar9 + -1;
-        } while (iVar9 != 0);
+      mask = 0;
+      info = a->ent[i]->info;
+      for (j = 0; j < n; j++) {
+        if (b->ent[j]->info == info) {
+          mask = (1 << ((b->ent[j]->w0 >> 5) & 3)) | mask;
+        }
       }
-      puVar8 = (unsigned int *)((param_4 + 10) * 4 + param_3);
-      for (uVar5 = (*(unsigned int *)(uVar1 + 8) >> 1 & 0xf) - uVar5; uVar5 != 0;
-          uVar5 = uVar5 - (uVar5 & ~(uVar5 - 1))) {
-        uVar2 = fn_82AD18C0(param_1,uVar1,0x1f - LZCOUNT(uVar5 & ~(uVar5 - 1)));
-        uVar3 = fn_82AD1978(param_3,uVar2);
-        puVar8 = puVar8 + 1;
-        *puVar8 = uVar3;
-        param_4 = param_4 + 1;
+      out = (void **)((char *)b + (n + 10) * 4);
+      for (rem = ((info->flags >> 1) & 0xf) - mask; rem != 0; rem = rem - (rem & ~(rem - 1))) {
+        void *r;
+        r = fn_82AD18C0(ctx, info, 0x1f - _CountLeadingZeros(rem & ~(rem - 1)));
+        *++out = fn_82AD1978(b, r);
+        n++;
       }
-      uVar6 = uVar6 + 1;
-      piVar7 = piVar7 + 1;
-    } while (uVar6 < (*(unsigned int *)(param_2 + 8) >> 0x13 & 7));
+      i++;
+    } while (i < ((a->flags >> 0x13) & 7));
   }
-  return param_4;
+  return n;
 }
-

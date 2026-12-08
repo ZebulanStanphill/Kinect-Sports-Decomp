@@ -1,67 +1,81 @@
-#include "xdk/vectorintrinsics.h"
+// Havok hkpBoxMotion::applyPointImpulse(const hkVector4 &imp, const hkVector4 &p): linear velocity
+// += impulse * inverse mass; cross(p - centre of mass, impulse) is rotated into the body frame,
+// scaled by the inverse inertia, rotated back and added to the angular velocity.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern unsigned int lbl_82132D00[];
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vmrghw(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
 
-__vector4 fn_82D9B870(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Rotation_82D9B870 {
+    __vector4 col[3];
+} Rotation_82D9B870;
+
+typedef struct Motion_82D9B870 {
+    char pad0[0x10];
+    Rotation_82D9B870 rotation;     /* 0x10, motion state transform */
+    __vector4 translation;          /* 0x40 */
+    char pad50[0x10];
+    __vector4 centerOfMassInWorld;  /* 0x60 */
+    char pad70[0x50];
+    __vector4 inertiaAndMassInv;    /* 0xc0 */
+    __vector4 linearVelocity;       /* 0xd0 */
+    __vector4 angularVelocity;      /* 0xe0 */
+} Motion_82D9B870;
+
+extern const __vector4 lbl_82132D00;    /* (0, 0, 0, 0) */
+
+static __forceinline void AddMul4(__vector4 *self, __vector4 r, const __vector4 *a)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+    *self = __vmaddfp(*a, r, *self);
+}
 
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r10 = r3 + (192);
-    r9 = r3 + (208);
-    r31 = 96;
-    r11 = r3 + (16);
-    r6 = 32;
-    v0 = *(const __vector4 *)(r10);
-    r30 = (unsigned int)&lbl_82132D00;
-    v12 = __vspltw(v0, 0x3);
-    v13 = *(const __vector4 *)(r9);
-    v0 = *(const __vector4 *)(r4);
-    r30 = (unsigned int)&lbl_82132D00;
-    r7 = 16;
-    r8 = r3 + (224);
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r9) = v0;
-    v13 = *(const __vector4 *)(r4);
-    v12 = *(const __vector4 *)(((const char *)(r3) + (96)));
-    v11 = *(const __vector4 *)(r5);
-    v10 = __vsubfp(v11, v12);
-    v7 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v8 = __vpermwi(v10, 135);
-    v2 = *(const __vector4 *)(r11);
-    v6 = __vpermwi(v13, 99);
-    v5 = __vpermwi(v13, 135);
-    v0 = *(const __vector4 *)(r30);
-    v4 = __vpermwi(v10, 99);
-    v3 = *(const __vector4 *)(r10);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v12 = v9;
-    v1 = __vmulfp(v8, v6);
-    v31 = v2;
-    v30 = __vmulfp(v4, v5);
-    v13 = v7;
-    v29 = *(const __vector4 *)(r8);
-    v28 = __vsubfp(v30, v1);
-    v27 = __vmsum3fp(v2, v28);
-    v26 = __vmsum3fp(v7, v28);
-    v25 = __vmsum3fp(v9, v28);
-    v24 = __vmrghw(v27, v26);
-    v23 = __vmrghw(v25, v0);
-    v22 = __vmrghw(v24, v23);
-    v21 = __vmulfp(v3, v22);
-    v20 = __vspltw(v21, 0x0);
-    v10 = __vspltw(v21, 0x1);
-    v0 = __vspltw(v21, 0x2);
-    v11 = __vmulfp(v31, v20);
-    v12 = __vmaddfp(v12, v10, v11);
-    v0 = __vmaddfp(v13, v0, v12);
-    v19 = __vaddfp(v29, v0);
-    *(__vector4 *)(r8) = v19;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return v1;
+static __forceinline void SetCross(__vector4 *self, const __vector4 *a, const __vector4 *b)
+{
+    __vector4 a135 = __vpermwi(*a, 135);
+    __vector4 b99 = __vpermwi(*b, 99);
+    __vector4 b135 = __vpermwi(*b, 135);
+    __vector4 a99 = __vpermwi(*a, 99);
+    *self = __vsubfp(__vmulfp(a99, b135), __vmulfp(a135, b99));
+}
+
+static __forceinline void RotatedInverseDir(__vector4 *self, const Rotation_82D9B870 *r, const __vector4 *b)
+{
+    __vector4 d0 = __vmsum3fp(r->col[0], *b);
+    __vector4 d1 = __vmsum3fp(r->col[1], *b);
+    __vector4 d2 = __vmsum3fp(r->col[2], *b);
+
+    *self = __vmrghw(__vmrghw(d0, d2), __vmrghw(d1, lbl_82132D00));
+}
+
+void fn_82D9B870(Motion_82D9B870 *self, const __vector4 *imp, const __vector4 *p)
+{
+    __vector4 relMassCenter;
+    __vector4 crossWs;
+    __vector4 local;
+    __vector4 dangVel;
+    __vector4 world;
+    Rotation_82D9B870 r;
+    __vector4 b0, b1, b2, r0, r1;
+
+    AddMul4(&self->linearVelocity, __vspltw(self->inertiaAndMassInv, 3), imp);
+    { const __vector4 *com = &self->centerOfMassInWorld; relMassCenter = __vsubfp(*p, *com); }
+    SetCross(&crossWs, &relMassCenter, imp);
+    RotatedInverseDir(&local, &self->rotation, &crossWs);
+    dangVel = __vmulfp(self->inertiaAndMassInv, local);
+    r = self->rotation;
+    b0 = __vspltw(dangVel, 0);
+    b1 = __vspltw(dangVel, 1);
+    b2 = __vspltw(dangVel, 2);
+    r0 = __vmulfp(r.col[0], b0);
+    r1 = __vmaddfp(r.col[1], b1, r0);
+    world = __vmaddfp(r.col[2], b2, r1);
+    self->angularVelocity = __vaddfp(self->angularVelocity, world);
 }

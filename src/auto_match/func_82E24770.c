@@ -1,133 +1,113 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Format_82E24770 {
+    unsigned int sampleRate;    /* 0x00 */
+    unsigned int channels;      /* 0x04 */
+    unsigned int channelMask;   /* 0x08 */
+    unsigned int bitsPerSample; /* 0x0c */
+    unsigned int blockAlign;    /* 0x10 */
+    unsigned int flags;         /* 0x14 */
+} Format_82E24770;
 
-extern void fn_8265C940();
-extern void fn_82A59598();
-extern int fn_82C1D7C0();
-extern unsigned int fn_82E23BF0();
-extern int fn_82E33030();
-extern int fn_82E34D10();
-extern int fn_82E38788();
-extern int fn_82E388C8();
-extern int fn_82E39BD8();
-extern int memset();
+typedef struct WaveFormat_82E24770 {
+    unsigned short formatTag;     /* 0x00 */
+    unsigned short channels;      /* 0x02 */
+    unsigned int samplesPerSec;   /* 0x04 */
+    unsigned int avgBytesPerSec;  /* 0x08 */
+    unsigned short blockAlign;    /* 0x0c */
+    unsigned short bitsPerSample; /* 0x0e */
+    unsigned short size;          /* 0x10 */
+    unsigned short pad12[3];
+} WaveFormat_82E24770;
 
-void fn_82E24770(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Codec_82E24770 {
+    unsigned short tag;        /* 0x00 */
+    unsigned short pad02[5];
+    unsigned short frameSize;  /* 0x0c */
+    unsigned short pad0e[5];
+    unsigned int packetSize;   /* 0x18 */
+    unsigned char pad1c[0x5c - 0x1c];
+} Codec_82E24770;
+
+typedef struct Stream_82E24770 {
+    unsigned int handle; /* 0x00 */
+    unsigned char pad04[0x74 - 0x04];
+} Stream_82E24770;
+
+typedef struct Object_82E24770 {
+    unsigned char pad00[0x58];
+    void *decoder;               /* 0x58 */
+    unsigned char pad5c[0xc8 - 0x5c];
+    void *outputBuffer;          /* 0xc8 */
+    unsigned int outputSize;     /* 0xcc */
+    unsigned char padd0[0xd4 - 0xd0];
+    void *inputBuffer;           /* 0xd4 */
+    unsigned int inputSize;      /* 0xd8 */
+    unsigned char codecInfo[0x1c]; /* 0xdc */
+    unsigned int packetSize;     /* 0xf8 */
+} Object_82E24770;
+
+extern void *fn_82E33030(void);
+extern unsigned int fn_82E23BF0(Object_82E24770 *self, int channels);
+extern void fn_82A59598(Format_82E24770 *format, WaveFormat_82E24770 *wave);
+extern int fn_82E39BD8(WaveFormat_82E24770 *wave, Stream_82E24770 *stream, Codec_82E24770 *codec);
+extern void fn_82C1D7C0(Codec_82E24770 *codec, void *info);
+extern int fn_82E388C8(void *decoder, Stream_82E24770 *stream, Format_82E24770 *format,
+                       Codec_82E24770 *codec, int a, int b);
+extern unsigned int fn_82E34D10(Codec_82E24770 *codec, Stream_82E24770 *stream);
+extern unsigned int fn_82E38788(Codec_82E24770 *codec, unsigned int handle, int a);
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+
+int fn_82E24770(Object_82E24770 *self, void *unused, int *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    Stream_82E24770 stream = {0};
+    Format_82E24770 format = {0};
+    WaveFormat_82E24770 wave = {0};
+    Codec_82E24770 codec = {0};
+    int hr = 0;
+    int status;
+    unsigned int bytesPerFrame;
 
-    r30 = r3;
-    r29 = r5;
-    r31 = 0;
-    r5 = 112;
-    r4 = 0;
-    *(unsigned int *)((stack + (240))) = (unsigned int)(r31);
-    r3 = ((unsigned int)stack) + (244);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (84);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r5 = 22;
-    r4 = 0;
-    *(unsigned short *)((stack + (112))) = (unsigned short)(r31);
-    r3 = ((unsigned int)stack) + (114);
-    *(unsigned int *)((r11)) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r31);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = 90;
-    r4 = 0;
-    *(unsigned short *)((stack + (144))) = (unsigned short)(r31);
-    r3 = ((unsigned int)stack) + (146);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    if (((r29) == (0))) goto L_82E247EC;
-    *(unsigned int *)((r29)) = (unsigned int)(r31);
-L_82E247EC:
-    r3 = (unsigned int)fn_82E33030(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (88))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82E24924;
-    r11 = 0x00000000u;
-    r29 = 2;
-    r11 = r11 | 0xBB80u;
-    r4 = 2;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r29);
-    r3 = r30;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82E23BF0(r3, r4);
-    r11 = 16;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r3);
-    r4 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r11);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    fn_82A59598(r3, r4);
-    r11 = 24000;
-    r10 = 353;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r11);
-    r5 = ((unsigned int)stack) + (144);
-    *(unsigned short *)((stack + (112))) = (unsigned short)(r10);
-    r4 = ((unsigned int)stack) + (240);
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82E39BD8(r3, r4, r5);
-    if (((r3) != (0))) goto L_82E24870;
-    r31 = 0x80070000u;
-    r31 = r31 | 0x57u;
-    goto L_82E24938;
-L_82E24870:
-    r4 = r30 + (220);
-    r3 = ((unsigned int)stack) + (144);
-    r3 = (unsigned int)fn_82C1D7C0(r3, r4, r5);
-    r8 = 0;
-    r7 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    r6 = ((unsigned int)stack) + (144);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (240);
-    r3 = (unsigned int)fn_82E388C8(r3, r4, r5);
-    if (((int)(r3) >= (int)(0))) goto L_82E248A8;
-    r31 = r3;
-    goto L_82E24938;
-L_82E248A8:
-    *(unsigned int *)(((char *)(r30) + (204))) = (unsigned int)(r31);
-    r4 = ((unsigned int)stack) + (240);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r3 = ((unsigned int)stack) + (144);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    r29 = (r11 >> 3);
-    r3 = (unsigned int)fn_82E34D10(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (204))));
-    r10 = (unsigned int)((int)r3 * (int)r29);
-    r3 = r10 + r11;
-    r4 = 0x208C0000u;
-    *(unsigned int *)(((char *)(r30) + (204))) = (unsigned int)(r3);
-    r4 = r4 | 0x804Du;
-    fn_8265C940(r3, r4);
-    *(unsigned int *)(((char *)(r30) + (200))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82E24924;
-    r5 = 1;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (240))));
-    r3 = ((unsigned int)stack) + (144);
-    r3 = (unsigned int)fn_82E38788(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (156))));
-    r4 = 0x208C0000u;
-    r3 = (unsigned int)((int)r3 * (int)r11);
-    *(unsigned int *)(((char *)(r30) + (216))) = (unsigned int)(r3);
-    r4 = r4 | 0x804Du;
-    fn_8265C940(r3, r4);
-    *(unsigned int *)(((char *)(r30) + (212))) = (unsigned int)(r3);
-    if (((r3) != (0))) goto L_82E24930;
-L_82E24924:
-    r31 = 0x80070000u;
-    r31 = r31 | 0xEu;
-    goto L_82E24938;
-L_82E24930:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    *(unsigned int *)(((char *)(r30) + (248))) = (unsigned int)(r11);
-L_82E24938:
-    r3 = r31;
-    return;
+    if (out != 0) {
+        *out = 0;
+    }
+    self->decoder = fn_82E33030();
+    if (self->decoder == 0) {
+        goto oom;
+    }
+    format.channels = 2;
+    format.sampleRate = 48000;
+    format.channelMask = fn_82E23BF0(self, 2);
+    format.bitsPerSample = 16;
+    format.blockAlign = 2;
+    format.flags = 0;
+    fn_82A59598(&format, &wave);
+    wave.avgBytesPerSec = 24000;
+    wave.formatTag = 0x161;
+    if (fn_82E39BD8(&wave, &stream, &codec) == 0) {
+        hr = 0x80070057;
+        goto done;
+    }
+    fn_82C1D7C0(&codec, self->codecInfo);
+    status = fn_82E388C8(self->decoder, &stream, &format, &codec, 0, 0);
+    if (status < 0) {
+        hr = status;
+        goto done;
+    }
+    self->outputSize = 0;
+    bytesPerFrame = (format.bitsPerSample * format.channels) >> 3;
+    self->outputSize += fn_82E34D10(&codec, &stream) * bytesPerFrame;
+    self->outputBuffer = fn_8265C940(self->outputSize, 0x208c804d);
+    if (self->outputBuffer == 0) {
+        goto oom;
+    }
+    self->inputSize = fn_82E38788(&codec, stream.handle, 1) * codec.frameSize;
+    self->inputBuffer = fn_8265C940(self->inputSize, 0x208c804d);
+    if (self->inputBuffer == 0) {
+        goto oom;
+    }
+    self->packetSize = codec.packetSize;
+    goto done;
+oom:
+    hr = 0x8007000e;
+done:
+    return hr;
 }

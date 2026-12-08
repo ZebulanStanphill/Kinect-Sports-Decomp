@@ -1,45 +1,66 @@
-extern unsigned int *auStack_24;
-extern int fn_8288CDC8();
-extern int fn_8288E040();
-extern int fn_828C8C90();
-extern unsigned int iStack_28;
-extern unsigned int iStack_2c;
-extern unsigned int iStack_30;
+extern void fn_8288E040(void *, void *, void *);
+extern void fn_8288CDC8(void *, void *);
+extern void fn_828C8C90(void *);
 
+typedef struct Item_828C9840 {
+  int pad;
+  unsigned int id;
+} Item_828C9840;
+typedef struct LNode_828C9840 {
+  struct LNode_828C9840 *next;
+  struct LNode_828C9840 *prev;
+  Item_828C9840 *item;
+} LNode_828C9840;
+typedef struct Sub_828C9840 {
+  int pad;
+  void *end;
+} Sub_828C9840;
+typedef struct Entry_828C9840 {
+  struct Entry_828C9840 *next;
+  struct Entry_828C9840 *prev;
+  int pad0[4];
+  Sub_828C9840 sub;
+  int pad1[2];
+  LNode_828C9840 *list;
+} Entry_828C9840;
+typedef struct Owner_828C9840 {
+  int pad0[3];
+  Entry_828C9840 *entries;
+  int pad1[2];
+  LNode_828C9840 *list;
+} Owner_828C9840;
 
-void fn_828C9840(int param_1,int param_2)
-
+void fn_828C9840(Owner_828C9840 *o, unsigned int key)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  int iStack_30;
-  int iStack_2c;
-  int iStack_28;
-  unsigned char auStack_24 [36];
-  
-  puVar1 = (unsigned int *)**(unsigned int **)(param_1 + 0x18);
-  while ((puVar1 != *(unsigned int **)(param_1 + 0x18) && (*(int *)(puVar1[2] + 4) != param_2))) {
-    puVar1 = (unsigned int *)*puVar1;
-  }
-  iStack_30 = **(int **)(param_1 + 0xc);
-  iStack_2c = param_2;
-  if ((int *)iStack_30 != *(int **)(param_1 + 0xc)) {
-    do {
-      iVar2 = iStack_30;
-      iVar3 = iStack_30 + 0x18;
-      puVar1 = (unsigned int *)**(unsigned int **)(iStack_30 + 0x28);
-      while ((puVar1 != *(unsigned int **)(iStack_30 + 0x28) && (*(int *)(puVar1[2] + 4) != param_2)))
-      {
-        puVar1 = (unsigned int *)*puVar1;
-      }
-      fn_8288E040(&iStack_28,iVar3,&iStack_2c);
-      if (iStack_28 != *(int *)(iVar2 + 0x1c)) {
-        fn_8288CDC8(auStack_24,iVar3);
-      }
-      fn_828C8C90(&iStack_30);
-    } while (iStack_30 != *(int *)(param_1 + 0xc));
-  }
-  return;
-}
+  LNode_828C9840 *n;
+  struct {
+    Entry_828C9840 *cur;
+    unsigned int key;
+    void *res;
+    unsigned int tmp[1];
+  } L;
+  Entry_828C9840 *e;
+  Sub_828C9840 *sub;
 
+  n = o->list->next;
+  while (n != o->list && n->item->id != key) {
+    n = n->next;
+  }
+  L.cur = o->entries->next;
+  if (L.cur != o->entries) {
+    L.key = key;
+    do {
+      e = L.cur;
+      sub = &e->sub;
+      n = e->list->next;
+      while (n != e->list && n->item->id != key) {
+        n = n->next;
+      }
+      fn_8288E040(&L.res, sub, &L.key);
+      if (L.res != sub->end) {
+        fn_8288CDC8(L.tmp, sub);
+      }
+      fn_828C8C90(&L);
+    } while (L.cur != o->entries);
+  }
+}

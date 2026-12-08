@@ -1,105 +1,153 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+// Enters the full-time state: plays the "fulltime" call, picks the crowd cue (0x19 while the
+// match still has time and the game is not in mode 1, else 0x18), stops both teams' players,
+// clears the pause flags and, for each side whose result is a win, cheers on its supporters.
 
-extern int fn_8225F160();
-extern unsigned int fn_822ABA88();
-extern void fn_822AF138();
-extern int fn_822B17A8();
-extern void fn_82359698();
-extern int fn_82369160();
-extern int fn_823693A0();
-extern int fn_823CC298();
-extern void fn_823DBB58();
-extern int fn_82508078();
-extern int fn_825275B0();
+typedef struct Actor_823D17A0 {
+    char pad000[0x110];
+    int animator;                   // 0x110
+} Actor_823D17A0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Squad_823D17A0 {
+    char pad00[8];
+    unsigned int count;             // 0x08
+} Squad_823D17A0;
 
-void fn_823D17A0(void *param_1)
+typedef struct Team_823D17A0 {
+    Squad_823D17A0 **squads;        // 0x00
+    char pad04[0xc];
+    int current;                    // 0x10
+} Team_823D17A0;
 
+typedef struct Teams_823D17A0 {
+    Team_823D17A0 **teams;          // 0x00
+} Teams_823D17A0;
+
+typedef struct Coaches_823D17A0 {
+    int home;                       // 0x00
+    int away;                       // 0x04
+} Coaches_823D17A0;
+
+typedef struct Fan_823D17A0 {
+    char pad00[0x34];
+    void *voice;                    // 0x34
+} Fan_823D17A0;
+
+typedef struct FanRef_823D17A0 {
+    Fan_823D17A0 *fan;              // 0x00
+} FanRef_823D17A0;
+
+typedef struct Fans_823D17A0 {
+    FanRef_823D17A0 *begin;         // 0x00
+    FanRef_823D17A0 *end;           // 0x04
+} Fans_823D17A0;
+
+typedef struct Clock_823D17A0 {
+    char pad00[0xc];
+    unsigned int elapsed;           // 0x0c
+    char pad10[0x80];
+    unsigned int length;            // 0x90
+} Clock_823D17A0;
+
+typedef struct Settings_823D17A0 {
+    char pad00[8];
+    int mode;                       // 0x08
+} Settings_823D17A0;
+
+typedef struct Match_823D17A0 {
+    char pad0000[8];
+    Teams_823D17A0 *teams;          // 0x0008
+    Coaches_823D17A0 *coaches;      // 0x000c
+    char pad0010[0x10];
+    Fans_823D17A0 **fans;           // 0x0020
+    char pad0024[0x80];
+    void *announcer;                // 0x00a4
+    char pad00a8[0x1ec];
+    int cheering[2];                // 0x0294
+    char pad029c[0x190];
+    int replaying;                  // 0x042c
+    char pad0430[0x80];
+    void *hud;                      // 0x04b0
+    char pad04b4[4];
+    void *crowd;                    // 0x04b8
+    Clock_823D17A0 *clock;          // 0x04bc
+    unsigned int silent;            // 0x04c0
+    char pad04c4[0x88c];
+    unsigned char paused;           // 0x0d50
+    unsigned char pausedHome;       // 0x0d51
+    unsigned char pausedAway;       // 0x0d52
+    char pad0d53[0xbd];
+    void *replay;                   // 0x0e10
+    char pad0e14[0x30];
+    int pending;                    // 0x0e44
+    char pad0e48[0x1dc];
+    float blend;                    // 0x1024
+    int phase;                      // 0x1028
+} Match_823D17A0;
+
+extern void fn_82508078(void *announcer, const char *name, int flags);
+extern void fn_823DBB58(void *hud);
+extern Settings_823D17A0 *fn_8225F160(void);
+extern void fn_823CC298(void *crowd, int cue);
+extern void fn_82359698(Match_823D17A0 *self, int state);
+extern void fn_822AF138(int animator, int mode);
+extern Actor_823D17A0 *fn_822ABA88(Squad_823D17A0 *squad, unsigned int index);
+extern void fn_825275B0(void *replay);
+extern void fn_823693A0(Match_823D17A0 *self, int value);
+extern int fn_82369160(Match_823D17A0 *self, int side);
+extern void fn_822B17A8(void *voice, int cue, int flags);
+
+static __forceinline Squad_823D17A0 *CurrentSquad(Team_823D17A0 *team)
 {
-  void *pvVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  undefined8 uVar6;
-  int iVar7;
-  uint uVar8;
-  int *piVar9;
-  
-  *(undefined4 *)((int)param_1 + 0x1028) = 3;
-  *(undefined4 *)((int)param_1 + 0x1024) = 0x3f000000;
-  if (*(int *)((int)param_1 + 0x4c0) == 0) {
-    fn_82508078(*(void **)((int)param_1 + 0xa4),-0x7de49e18,0);
-  }
-  fn_823DBB58(*(void **)((int)param_1 + 0x4b0));
-  iVar3 = fn_8225F160();
-  if ((*(uint *)(*(int *)((int)param_1 + 0x4bc) + 0x90) <=
-       *(uint *)(*(int *)((int)param_1 + 0x4bc) + 0xc)) || (uVar6 = 0x19, *(int *)(iVar3 + 8) == 1))
-  {
-    uVar6 = 0x18;
-  }
-  fn_823CC298(*(undefined4 *)((int)param_1 + 0x4b8),uVar6);
-  iVar7 = 0;
-  *(undefined4 *)((int)param_1 + 0xe44) = 0;
-  fn_82359698(param_1,0x11);
-  fn_822AF138((void *)**(undefined4 **)((int)param_1 + 0xc),5);
-  fn_822AF138(*(void **)(*(int *)((int)param_1 + 0xc) + 4),5);
-  iVar3 = 0;
-  do {
-    uVar8 = 0;
-    piVar9 = *(int **)(**(int **)((int)param_1 + 8) + iVar3);
-    pvVar1 = *(void **)(piVar9[4] * 4 + *piVar9);
-    if (*(int *)((int)pvVar1 + 8) != 0) {
-      do {
-        uVar4 = fn_822ABA88(pvVar1,uVar8);
-        fn_822AF138(*(void **)(uVar4 + 0x110),0x1c);
-        uVar8 = uVar8 + 1;
-        pvVar1 = *(void **)(piVar9[4] * 4 + *piVar9);
-      } while (uVar8 < *(uint *)((int)pvVar1 + 8));
+    return team->squads[team->current];
+}
+
+static __forceinline void AnimateSquad(Team_823D17A0 *team, int mode)
+{
+    unsigned int i;
+
+    for (i = 0; i < CurrentSquad(team)->count; i++) {
+        fn_822AF138(fn_822ABA88(CurrentSquad(team), i)->animator, mode);
     }
-    iVar3 = iVar3 + 4;
-  } while (iVar3 < 8);
-  if (*(int *)((int)param_1 + 0x42c) != 0) {
-    fn_825275B0(*(undefined4 *)((int)param_1 + 0xe10));
-  }
-  *(undefined4 *)((int)param_1 + 0x42c) = 0;
-  fn_823693A0(param_1,(void *)0x0);
-  *(undefined1 *)((int)param_1 + 0xd51) = 0;
-  *(undefined1 *)((int)param_1 + 0xd52) = 0;
-  iVar3 = 0;
-  *(undefined1 *)((int)param_1 + 0xd50) = 0;
-  do {
-    iVar5 = fn_82369160(param_1,iVar3);
-    if ((iVar5 == 2) && (*(int *)((int)param_1 + iVar7 + 0x294) != 0)) {
-      puVar2 = *(undefined4 **)(*(int *)((int)param_1 + 0x20) + iVar7);
-      for (piVar9 = (int *)*puVar2; piVar9 != (int *)puVar2[1]; piVar9 = piVar9 + 1) {
-        if (*(int *)(*piVar9 + 0x34) != 0) {
-          fn_822B17A8(*(int *)(*piVar9 + 0x34),0x1b,0);
+}
+
+void fn_823D17A0(Match_823D17A0 *self)
+{
+    int mode;
+    int side;
+
+    self->phase = 3;
+    self->blend = 0.5f;
+    if (self->silent == 0) {
+        fn_82508078(self->announcer, "fulltime", 0);
+    }
+    fn_823DBB58(self->hud);
+    mode = fn_8225F160()->mode;
+    fn_823CC298(self->crowd, self->clock->elapsed < self->clock->length && mode != 1 ? 0x19 : 0x18);
+    self->pending = 0;
+    fn_82359698(self, 0x11);
+    fn_822AF138(self->coaches->home, 5);
+    fn_822AF138(self->coaches->away, 5);
+    for (side = 0; side < 2; side++) {
+        AnimateSquad(self->teams->teams[side], 0x1c);
+    }
+    if (self->replaying != 0) {
+        fn_825275B0(self->replay);
+    }
+    self->replaying = 0;
+    fn_823693A0(self, 0);
+    self->pausedHome = 0;
+    self->pausedAway = 0;
+    self->paused = 0;
+    for (side = 0; side < 2; side++) {
+        if (fn_82369160(self, side) == 2 && self->cheering[side] != 0) {
+            Fans_823D17A0 *fans = self->fans[side];
+            FanRef_823D17A0 *it;
+
+            for (it = fans->begin; it != fans->end; it++) {
+                if (it->fan->voice != 0) {
+                    fn_822B17A8(it->fan->voice, 0x1b, 0);
+                }
+            }
         }
-      }
     }
-    iVar7 = iVar7 + 4;
-    iVar3 = iVar3 + 1;
-  } while (iVar7 < 8);
-  return;
 }

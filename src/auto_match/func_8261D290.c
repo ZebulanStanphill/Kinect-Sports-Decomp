@@ -1,126 +1,95 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8240DE60();
-extern int fn_8261D480();
-extern float lbl_82193AD8;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Body_8261D290 {
+    char pad000[0x1b0];
+    __vector4 velocity;
+} Body_8261D290;
 
-double fn_8261D290(unsigned int r3)
+typedef struct Drag_8261D290 {
+    char pad000[0x7c0];
+    Body_8261D290 *body;
+    char pad7c4[0x7f0 - 0x7c4];
+    float mass;
+    char pad7f4[0xb3c - 0x7f4];
+    float step;
+    char padb40[0xc30 - 0xb40];
+    float drag;
+    float maxSpeed;
+    float brake;
+} Drag_8261D290;
+
+extern int fn_8261D480(Drag_8261D290 *self);
+extern void fn_8240DE60(Body_8261D290 *body, float step, const __vector4 *impulse);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r7, r8, r9, r10, r11, r31;
-    double f0, f1, f11, f12, f13, f31;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v64, v77;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    *(double *)((stack + (-24))) = (double)(f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r3) + (3128))));
-    r31 = r3;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f0) <= (f31))) goto L_8261D340;
-    r3 = (unsigned int)fn_8261D480();
-    if (((r3) == (0))) goto L_8261D340;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1984))));
-    if (((r3) == (0))) goto L_8261D464;
-    f0 = (double)(*(const float *)(((char *)(r31) + (2032))));
-    r9 = (unsigned int)&lbl_82193AD8;
-    f13 = (double)(*(const float *)(((char *)(r31) + (3128))));
-    r10 = ((unsigned int)stack) + (80);
-    f13 = (double)(float)(f0 * f13);
-    r9 = (unsigned int)&lbl_82193AD8;
-    r11 = 432;
-    f12 = (double)(*(const float *)(((char *)(r31) + (2876))));
-    r8 = ((unsigned int)stack) + (96);
-    r7 = (unsigned int)&lbl_821954B0;
-    r5 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)(((char *)(r9) + (24))));
-    f11 = (double)(float)(f0 - f12);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (432)));
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (-f13);
-    *(float *)((stack + (80))) = (float)(f13);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r10 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
-    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
-    v13 = __vspltw(v13, 0x0);
-    r10 = (r10 | r9);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(r8) = v0;
-    goto L_8261D454;
-L_8261D340:
-    f12 = (double)(*(const float *)(((char *)(r31) + (3120))));
-    if (((f12) <= (f31))) goto L_8261D464;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1984))));
-    if (((r3) == (0))) goto L_8261D464;
-    r11 = 432;
-    v0 = __vspltisw(0x1);
-    v9 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (112);
-    f0 = (double)(*(const float *)(((char *)(r31) + (3124))));
-    v12 = __vcfsx(v0, 0x1);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (432)));
-    v0 = __vmsum3fp(v13, v13);
-    v11 = __vrsqrtefp(v0);
-    v6 = __vcmpeqfp(v0, v9);
-    v10 = __vmulfp(v0, v12);
-    v9 = __vmulfp(v11, v11);
-    v7 = __vnmsubfp(v10, v9, v12);
-    v11 = __vmaddfp(v11, v7, v11);
-    v11 = __vmulfp(v0, v11);
-    v10 = __vsel(v11, v0, v6);
-    *(__vector4 *)(r10) = v10;
-    if (((f0) <= (f31))) goto L_8261D3F8;
-    f13 = (double)(*(const float *)((stack + (112))));
-    if (((f13) <= (f0))) goto L_8261D3F8;
-    v11 = __vrsqrtefp(v0);
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f0 / f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    v9 = __vmulfp(v0, v12);
-    v8 = __vspltisw(-0x1);
-    v0 = v77;
-    v10 = __lvlx((const void *)(r11), (int)(0));
-    v7 = __vspltw(v10, 0x0);
-    v10 = __vmulfp(v11, v11);
-    v8 = __vslw(v8, v8);
-    v8 = __vandc(v13, v8);
-    v8 = __vcmpgtfp(v64, v8);
-    v12 = __vnmsubfp(v9, v10, v12);
-    v12 = __vmaddfp(v11, v12, v11);
-    v12 = __vmulfp(v7, v12);
-    v12 = __vmulfp(v13, v12);
-    v13 = __vsel(v12, v0, v8);
-L_8261D3F8:
-    f0 = (double)(*(const float *)(((char *)(r31) + (2032))));
-    r11 = (unsigned int)&lbl_82193AD8;
-    f13 = (double)(float)(f0 * f12);
-    r10 = ((unsigned int)stack) + (80);
-    r8 = (unsigned int)&lbl_82193AD8;
-    f12 = (double)(*(const float *)(((char *)(r31) + (2876))));
-    r9 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)&lbl_821954B0;
-    r5 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r8) + (24))));
-    f11 = (double)(float)(f0 - f12);
-    f13 = (-f13);
-    *(float *)((stack + (80))) = (float)(f13);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    r10 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
-    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
-    v0 = __vspltw(v0, 0x0);
-    r10 = (r10 | r8);
-    v0 = __vmulfp(v13, v0);
-    *(__vector4 *)(r9) = v0;
-L_8261D454:
-    r11 = r11 + (40);
-    f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f1 = (f13 >= 0.0) ? f0 : f12;
-    fn_8240DE60(r3, f1, r4);
-L_8261D464:
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+static __forceinline __vector4 Length3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 ScaleNormal3(__vector4 v, __vector4 scale)
+{
+    __vector4 d, h, rsq, rt, rcp, sign, mask, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    sign = __vspltisw(-1);
+    rcp = __vmulfp(rsq, rsq);
+    sign = __vslw(sign, sign);
+    sign = __vandc(v, sign);
+    mask = __vcmpgtfp(__VMXGetReg(64), sign);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, __vmulfp(scale, rsq));
+    return __vsel(result, __VMXGetReg(77), mask);
+}
+
+void fn_8261D290(Drag_8261D290 *self)
+{
+    __vector4 brakeImpulse;
+    __vector4 dragImpulse;
+
+    if (self->brake > 0.0f && fn_8261D480(self)) {
+        if (!self->body) {
+            return;
+        }
+        brakeImpulse = __vmulfp(self->body->velocity, Replicate(-(self->mass * self->brake)));
+        fn_8240DE60(self->body, 0.01f - self->step >= 0.0f ? 0.01f : self->step, &brakeImpulse);
+    } else if (self->drag > 0.0f) {
+        __vector4 velocity;
+        float length;
+        float speed;
+
+        if (!self->body) {
+            return;
+        }
+        velocity = self->body->velocity;
+        length = Length3(velocity).vector4_f32[0];
+        speed = self->maxSpeed;
+        if (speed > 0.0f && length > speed) {
+            velocity = ScaleNormal3(velocity, Replicate(speed / length));
+        }
+        dragImpulse = __vmulfp(velocity, Replicate(-(self->mass * self->drag)));
+        fn_8240DE60(self->body, 0.01f - self->step >= 0.0f ? 0.01f : self->step, &dragImpulse);
+    }
 }

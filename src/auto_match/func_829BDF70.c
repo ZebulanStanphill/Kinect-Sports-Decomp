@@ -1,196 +1,151 @@
-#include "xdk/vectorintrinsics.h"
+typedef int boolean;
 
-extern int fn_829BC7D8();
-extern unsigned int fn_829BD568[];
-extern unsigned int fn_829BD7B8[];
-extern unsigned int fn_829BDA18[];
-extern unsigned int fn_829BDB30[];
+typedef struct Cinfo_829BDF70 Cinfo_829BDF70;
 
-void fn_829BDF70(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct ErrMgr_829BDF70 {
+  void (*error_exit)(Cinfo_829BDF70 *cinfo);
+  void (*emit_message)(Cinfo_829BDF70 *cinfo, int msg_level);
+  void (*output_message)(Cinfo_829BDF70 *cinfo);
+  void (*format_message)(Cinfo_829BDF70 *cinfo, char *buffer);
+  void (*reset_error_mgr)(Cinfo_829BDF70 *cinfo);
+  int msg_code;
+  union {
+    int i[8];
+    char s[80];
+  } msg_parm;
+} ErrMgr_829BDF70;
+
+typedef struct CompInfo_829BDF70 {
+  int component_id;
+  int component_index;
+  int h_samp_factor;
+  int v_samp_factor;
+  int quant_tbl_no;
+  int dc_tbl_no;
+  int ac_tbl_no;
+} CompInfo_829BDF70;
+
+typedef struct Entropy_829BDF70 {
+  void *start_pass;
+  void *decode_mcu;
+  boolean insufficient_data;
+  unsigned int get_buffer;
+  int bits_left;
+  unsigned int EOBRUN;
+  int last_dc_val[4];
+  int restarts_to_go;
+  void *derived_tbls[4];
+  void *ac_derived_tbl;
+} Entropy_829BDF70;
+
+struct Cinfo_829BDF70 {
+  ErrMgr_829BDF70 *err;
+  char pad004[0xa4 - 0x4];
+  int (*coef_bits)[64];
+  char pad0a8[0x118 - 0xa8];
+  unsigned int restart_interval;
+  char pad11c[0x14c - 0x11c];
+  int comps_in_scan;
+  CompInfo_829BDF70 *cur_comp_info[4];
+  char pad160[0x194 - 0x160];
+  int Ss;
+  int Se;
+  int Ah;
+  int Al;
+  char pad1a4[0x1c0 - 0x1a4];
+  Entropy_829BDF70 *entropy;
+};
+
+#define ERREXIT4(cinfo,code,p1,p2,p3,p4) \
+  ((cinfo)->err->msg_code = (code), \
+   (cinfo)->err->msg_parm.i[0] = (p1), \
+   (cinfo)->err->msg_parm.i[1] = (p2), \
+   (cinfo)->err->msg_parm.i[2] = (p3), \
+   (cinfo)->err->msg_parm.i[3] = (p4), \
+   (*(cinfo)->err->error_exit) (cinfo))
+
+#define WARNMS2(cinfo,code,p1,p2) \
+  ((cinfo)->err->msg_code = (code), \
+   (cinfo)->err->msg_parm.i[0] = (p1), \
+   (cinfo)->err->msg_parm.i[1] = (p2), \
+   (*(cinfo)->err->emit_message) ((cinfo), -1))
+
+extern void fn_829BC7D8(Cinfo_829BDF70 *cinfo, boolean isDC, int tblno, void **pdtbl);
+extern int fn_829BD568(void);
+extern int fn_829BD7B8(void);
+extern int fn_829BDA18(void);
+extern int fn_829BDB30(void);
+
+void fn_829BDF70(Cinfo_829BDF70 *cinfo)
 {
-    unsigned int r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+  Entropy_829BDF70 *entropy = cinfo->entropy;
+  boolean is_DC_band, bad;
+  int ci, coefi, tbl;
+  int *coef_bit_ptr;
+  CompInfo_829BDF70 *compptr;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (404))));
-    r22 = 0;
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (448))));
-    r31 = r3;
-    r9 = r22;
-    r23 = ((r10 >> 5) & 0x00000001u);
-    if (((r23) == (0))) goto L_829BDFAC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (408))));
-    goto L_829BDFCC;
-L_829BDFAC:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (408))));
-    if (((int)(r11) > (int)(r10))) goto L_829BDFC0;
-    if (((int)(r10) < (int)(64))) goto L_829BDFC4;
-L_829BDFC0:
-    r9 = 1;
-L_829BDFC4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-L_829BDFCC:
-    if (((r11) == (1))) goto L_829BDFD4;
-    r9 = 1;
-L_829BDFD4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    if (((r11) == (0))) goto L_829BDFF4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r8 = r11 + (-1);
-    if (((r10) == (r8))) goto L_829BDFF4;
-    r9 = 1;
-L_829BDFF4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    if (((int)(r11) > (int)(13))) goto L_829BE008;
-    if (((r9) == (0))) goto L_829BE058;
-L_829BE008:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = 16;
-    r3 = r31;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (404))));
-    *(unsigned int *)(((char *)(r9) + (24))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)((r31)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (408))));
-    *(unsigned int *)(((char *)(r7) + (28))) = (unsigned int)(r6);
-    r5 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    *(unsigned int *)(((char *)(r5) + (32))) = (unsigned int)(r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r10);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = (unsigned int)(*(const unsigned int *)((r9)));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BE058:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-    r25 = r22;
-    if (((int)(r11) <= (int)(0))) goto L_829BE15C;
-    r26 = r31 + (336);
-    r27 = 115;
-L_829BE070:
-    r10 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (164))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (r28 << 8);
-    r29 = r10 + r11;
-    if (((r23) != (0))) goto L_829BE0C8;
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    if (((int)(r11) >= (int)(0))) goto L_829BE0C8;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = -1;
-    r3 = r31;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r27);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r10) + (24))) = (unsigned int)(r28);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r9) + (28))) = (unsigned int)(r22);
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    ctr = r7;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BE0C8:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (404))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (408))));
-    if (((int)(r30) > (int)(r11))) goto L_829BE148;
-    r11 = (r30 << 2);
-    r11 = r11 + r29;
-    r29 = r11 + (-4);
-L_829BE0E4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    r11 = (r10 >> 31);
-    r8 = r11 + (-1);
-    r7 = (r8 & r10);
-    if (((r9) == (r7))) goto L_829BE130;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = -1;
-    r3 = r31;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r27);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r10) + (24))) = (unsigned int)(r28);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r9) + (28))) = (unsigned int)(r30);
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    ctr = r7;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BE130:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r30 = r30 + (1);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r11);
-    r29 = (unsigned int)(((char *)(r29) + (4)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (408))));
-    if (((int)(r30) <= (int)(r10))) goto L_829BE0E4;
-L_829BE148:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-    r25 = r25 + (1);
-    r26 = r26 + (4);
-    if (((int)(r25) < (int)(r11))) goto L_829BE070;
-L_829BE15C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    if (((r11) != (0))) goto L_829BE188;
-    if (((r23) == (0))) goto L_829BE17C;
-    r11 = (unsigned int)&fn_829BD568;
-    r10 = (unsigned int)&fn_829BD568;
-    goto L_829BE1A4;
-L_829BE17C:
-    r11 = (unsigned int)&fn_829BD7B8;
-    r10 = (unsigned int)&fn_829BD7B8;
-    goto L_829BE1A4;
-L_829BE188:
-    if (((r23) == (0))) goto L_829BE19C;
-    r11 = (unsigned int)&fn_829BDA18;
-    r10 = (unsigned int)&fn_829BDA18;
-    goto L_829BE1A4;
-L_829BE19C:
-    r11 = (unsigned int)&fn_829BDB30;
-    r10 = (unsigned int)&fn_829BDB30;
-L_829BE1A4:
-    *(unsigned int *)(((char *)(r24) + (4))) = (unsigned int)(r10);
-    r28 = r22;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-    if (((int)(r11) <= (int)(0))) goto L_829BE238;
-    r27 = r24 + (20);
-    r29 = r31 + (336);
-L_829BE1C0:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    if (((r23) == (0))) goto L_829BE1F8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    if (((r10) != (0))) goto L_829BE220;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r4 = 1;
-    r3 = r31;
-    r11 = r5 + (11);
-    r11 = (r11 << 2);
-    r6 = r11 + r24;
-    r3 = (unsigned int)fn_829BC7D8(r3, r4, r5);
-    goto L_829BE220;
-L_829BE1F8:
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    r4 = 0;
-    r3 = r31;
-    r11 = r5 + (11);
-    r11 = (r11 << 2);
-    r30 = r11 + r24;
-    r6 = r30;
-    r3 = (unsigned int)fn_829BC7D8(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    *(unsigned int *)(((char *)(r24) + (60))) = (unsigned int)(r10);
-L_829BE220:
-    r28 = r28 + (1);
-    *(unsigned int *)(((char *)(r27) + (4))) = (unsigned int)(r22);
-    r27 = (unsigned int)(((char *)(r27) + (4)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (332))));
-    r29 = r29 + (4);
-    if (((int)(r28) < (int)(r11))) goto L_829BE1C0;
-L_829BE238:
-    *(unsigned int *)(((char *)(r24) + (8))) = (unsigned int)(r22);
-    *(unsigned int *)(((char *)(r24) + (16))) = (unsigned int)(r22);
-    *(unsigned int *)(((char *)(r24) + (12))) = (unsigned int)(r22);
-    *(unsigned int *)(((char *)(r24) + (20))) = (unsigned int)(r22);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (280))));
-    *(unsigned int *)(((char *)(r24) + (40))) = (unsigned int)(r11);
-    return;
+  is_DC_band = (cinfo->Ss == 0);
+
+  bad = 0;
+  if (is_DC_band) {
+    if (cinfo->Se != 0)
+      bad = 1;
+  } else {
+    if (cinfo->Ss > cinfo->Se || cinfo->Se >= 64)
+      bad = 1;
+    if (cinfo->comps_in_scan != 1)
+      bad = 1;
+  }
+  if (cinfo->Ah != 0) {
+    if (cinfo->Al != cinfo->Ah - 1)
+      bad = 1;
+  }
+  if (cinfo->Al > 13 || bad)
+    ERREXIT4(cinfo, 0x10, cinfo->Ss, cinfo->Se, cinfo->Ah, cinfo->Al);
+
+  for (ci = 0; ci < cinfo->comps_in_scan; ci++) {
+    int cindex = cinfo->cur_comp_info[ci]->component_index;
+    coef_bit_ptr = &cinfo->coef_bits[cindex][0];
+    if (!is_DC_band && coef_bit_ptr[0] < 0)
+      WARNMS2(cinfo, 0x73, cindex, 0);
+    for (coefi = cinfo->Ss; coefi <= cinfo->Se; coefi++) {
+      int expected = (coef_bit_ptr[coefi] < 0) ? 0 : coef_bit_ptr[coefi];
+      if (cinfo->Ah != expected)
+        WARNMS2(cinfo, 0x73, cindex, coefi);
+      coef_bit_ptr[coefi] = cinfo->Al;
+    }
+  }
+
+  if (cinfo->Ah == 0) {
+    if (is_DC_band)
+      entropy->decode_mcu = (void *)fn_829BD568;
+    else
+      entropy->decode_mcu = (void *)fn_829BD7B8;
+  } else {
+    if (is_DC_band)
+      entropy->decode_mcu = (void *)fn_829BDA18;
+    else
+      entropy->decode_mcu = (void *)fn_829BDB30;
+  }
+
+  for (ci = 0; ci < cinfo->comps_in_scan; ci++) {
+    compptr = cinfo->cur_comp_info[ci];
+    if (is_DC_band) {
+      if (cinfo->Ah == 0) {
+        tbl = compptr->dc_tbl_no;
+        fn_829BC7D8(cinfo, 1, tbl, &entropy->derived_tbls[tbl]);
+      }
+    } else {
+      tbl = compptr->ac_tbl_no;
+      fn_829BC7D8(cinfo, 0, tbl, &entropy->derived_tbls[tbl]);
+      entropy->ac_derived_tbl = entropy->derived_tbls[tbl];
+    }
+    entropy->last_dc_val[ci] = 0;
+  }
+
+  entropy->insufficient_data = 0;
+  entropy->EOBRUN = 0;
+  entropy->bits_left = 0;
+  entropy->get_buffer = 0;
+  entropy->restarts_to_go = cinfo->restart_interval;
 }

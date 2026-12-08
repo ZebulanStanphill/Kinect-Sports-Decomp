@@ -1,80 +1,105 @@
-#define TBLr 0
-extern unsigned int *auStack_30e0;
-extern unsigned int fStack_9c;
-extern unsigned int fStack_a0;
-extern unsigned int fStack_c0;
-extern int fn_82D7D528();
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_82134508;
-extern unsigned int lbl_821AAD20;
+typedef struct Record_82DB58C0 {
+    const char *name;
+    unsigned int time;
+    unsigned int unused;
+} Record_82DB58C0;
+
+typedef struct Monitor_82DB58C0 {
+    char pad00[4];
+    Record_82DB58C0 *next;
+    char pad08[4];
+    Record_82DB58C0 *end;
+} Monitor_82DB58C0;
+
+typedef struct Entry_82DB58C0 Entry_82DB58C0;
+typedef struct Manager_82DB58C0 Manager_82DB58C0;
+
+typedef struct __declspec(align(16)) Parameters_82DB58C0 {
+    char *cursor;
+    unsigned int limit;
+    __int64 pad08;
+    char storage[0x3020];
+    float distance;
+    char pad3034[0x1c];
+    float first;
+    float second;
+    char pad3058[0x28];
+    unsigned int count;
+    char tail[0xc];
+} Parameters_82DB58C0;
+
+typedef struct World_82DB58C0 {
+    void *base;
+    char pad04[0x10];
+    unsigned int filter;
+    char pad18[0x48];
+    void *quality;
+} World_82DB58C0;
+
+typedef struct ManagerVt_82DB58C0 {
+    void *pad00[6];
+    void (*process)(Manager_82DB58C0 *self, void *first, void *second, World_82DB58C0 *world,
+                    Parameters_82DB58C0 *params);
+} ManagerVt_82DB58C0;
+
+struct Manager_82DB58C0 {
+    const ManagerVt_82DB58C0 *vt;
+};
+
+struct Entry_82DB58C0 {
+    char pad00[8];
+    Manager_82DB58C0 *manager;
+    char qualityIndex;
+    char pad0d[3];
+    void *first;
+    void *second;
+};
+
 extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_30ec;
-extern unsigned int uStack_70;
+extern Monitor_82DB58C0 *KeTlsGetValue(unsigned int index);
+extern unsigned __int64 __mftb(void);
+extern void fn_82D7D528(Entry_82DB58C0 *entry, World_82DB58C0 *world, Parameters_82DB58C0 *params,
+                        Manager_82DB58C0 *manager);
 
-
-void fn_82DB58C0(unsigned __int64 param_1,int *param_2,__int64 param_3,int *param_4,unsigned int param_5,
-                  char param_6)
-
+static __forceinline void Mark(const char *name)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  double dVar5;
-  double dVar6;
-  unsigned char *puStack_30f0;
-  unsigned int uStack_30ec;
-  unsigned char auStack_30e0 [12320];
-  float fStack_c0;
-  float fStack_a0;
-  float fStack_9c;
-  unsigned int uStack_70;
-  
-  iVar4 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar4 + 4);
-  if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-    *puVar1 = "TtNarrowPhaseTOI";
-    uVar3 = TBLr;
-    puVar1[1] = (int)uVar3;
-    *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-  }
-  if (0 < (int)param_3) {
-    dVar5 = (double)lbl_82134508;
-    dVar6 = (double)lbl_821AAD20;
-    do {
-      puStack_30f0 = auStack_30e0;
-      iVar4 = *param_2;
-      fStack_a0 = (float)dVar6;
-      fStack_9c = (float)dVar6;
-      iVar2 = *param_4;
-      fStack_c0 = (float)dVar5;
-      uStack_70 = 0;
-      if (param_6 == '\0') {
-        param_4[0x18] = *(char *)(iVar4 + 0xc) * 0x40 + iVar2 + 0x1c20;
-      }
-      else {
-        param_4[0x18] = iVar2 + 0x1de0;
-      }
-      param_4[5] = *(int *)(*(char *)(iVar4 + 0xc) * 0x40 + iVar2 + 0x1c30);
-      uStack_30ec = param_5;
-      fn_82D7D528(iVar4,param_4,&puStack_30f0,*(unsigned int *)(iVar4 + 8));
-      if (puStack_30f0 != auStack_30e0) {
-        (**(int (***)())(**(int **)(iVar4 + 8) + 0x18))
-                  (*(int **)(iVar4 + 8),*(unsigned int *)(iVar4 + 0x10),*(unsigned int *)(iVar4 + 0x14),
-                   param_4,&puStack_30f0);
-      }
-      param_3 = param_3 + -1;
-      param_2 = param_2 + 1;
-    } while (param_3 != 0);
-  }
-  iVar4 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar4 + 4);
-  if (puVar1 < *(unsigned int **)(iVar4 + 0xc)) {
-    *puVar1 = &lbl_82132BC4;
-    uVar3 = TBLr;
-    puVar1[1] = (int)uVar3;
-    *(unsigned int **)(iVar4 + 4) = puVar1 + 3;
-  }
-  return;
+    Monitor_82DB58C0 *monitor = KeTlsGetValue(lbl_8323B4A0);
+    Record_82DB58C0 *record = monitor->next;
+
+    if (record < monitor->end) {
+        record->name = name;
+        record->time = (unsigned int)__mftb();
+        monitor->next = record + 1;
+    }
 }
 
+void fn_82DB58C0(void *self, Entry_82DB58C0 **entries, int count, World_82DB58C0 *world, unsigned int limit,
+                 char useDefault)
+{
+    Mark("TtNarrowPhaseTOI");
+    if (count > 0) {
+        do {
+            Parameters_82DB58C0 params;
+            Entry_82DB58C0 *entry = *entries;
+            char *base;
+
+            params.cursor = params.storage;
+            params.limit = limit;
+            params.first = 0.0f;
+            params.second = 0.0f;
+            params.distance = 3.40282e38f;
+            params.count = 0;
+            base = world->base;
+            if (useDefault)
+                world->quality = base + 0x1de0;
+            else
+                world->quality = base + entry->qualityIndex * 0x40 + 0x1c20;
+            world->filter = *(unsigned int *)(base + entry->qualityIndex * 0x40 + 0x1c30);
+            fn_82D7D528(entry, world, &params, entry->manager);
+            if (params.cursor != params.storage)
+                entry->manager->vt->process(entry->manager, entry->first, entry->second, world, &params);
+            ++entries;
+        } while (--count != 0);
+    }
+    Mark("Et");
+}

@@ -1,109 +1,60 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+__vector4 __vmulfp(__vector4, __vector4);
+__vector4 __vsubfp(__vector4, __vector4);
+__vector4 __vmsum3fp(__vector4, __vector4);
+__vector4 __vrsqrtefp(__vector4);
+__vector4 __vnmsubfp(__vector4, __vector4, __vector4);
+__vector4 __vmaddfp(__vector4, __vector4, __vector4);
+__vector4 __vcmpeqfp(__vector4, __vector4);
+__vector4 __vsel(__vector4, __vector4, __vector4);
+__vector4 __vspltw(__vector4, unsigned int);
+__vector4 __vpermwi(__vector4, int);
+__vector4 __vspltisw(int);
+extern const __vector4 lbl_82132D70;
 
-extern float lbl_82132D70;
+typedef struct Rotation_82DA1FF8 { __vector4 col[3]; } Rotation_82DA1FF8;
+typedef struct Frames_82DA1FF8 { char pad[0x20]; Rotation_82DA1FF8 a; Rotation_82DA1FF8 b; } Frames_82DA1FF8;
 
-__vector4 fn_82DA1FF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+static __forceinline void Normalize3(__vector4 *v)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    const __vector4 len2 = __vmsum3fp(*v, *v);
+    const __vector4 half = lbl_82132D70;
+    const __vector4 zero = __vspltisw(0);
+    const __vector4 halfLen2 = __vmulfp(len2, half);
+    __vector4 e = __vrsqrtefp(len2);
+    __vector4 t = __vmulfp(e, e);
+    __vector4 mask;
+    t = __vnmsubfp(halfLen2, t, half);
+    e = __vmaddfp(e, t, e);
+    t = __vmulfp(e, e);
+    t = __vnmsubfp(halfLen2, t, half);
+    e = __vmaddfp(e, t, e);
+    mask = __vcmpeqfp(zero, len2);
+    e = __vsel(e, zero, mask);
+    *v = __vmulfp(*v, __vspltw(e, 0));
+}
 
-    v4 = *(const __vector4 *)(r6);
-    r10 = (unsigned int)&lbl_82132D70;
-    v3 = __vmsum3fp(v4, v4);
-    r11 = r3 + (32);
-    r6 = (unsigned int)&lbl_82132D70;
-    v2 = __vspltisw(0x0);
-    r10 = r11 + (16);
-    r8 = 32;
-    r9 = r3 + (80);
-    *(__vector4 *)(r11) = v4;
-    v13 = *(const __vector4 *)(r6);
-    v0 = __vrsqrtefp(v3);
-    v9 = __vmulfp(v3, v13);
-    v10 = __vmulfp(v0, v0);
-    v5 = __vcmpeqfp(v2, v3);
-    v6 = __vnmsubfp(v9, v10, v13);
-    v0 = __vmaddfp(v0, v6, v0);
-    v12 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v9, v12, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v2, v5);
-    v1 = __vspltw(v13, 0x0);
-    v31 = __vmulfp(v4, v1);
-    *(__vector4 *)(r11) = v31;
-    v30 = *(const __vector4 *)(r4);
-    v29 = v30;
-    v28 = __vmsum3fp(v29, v29);
-    *(__vector4 *)(r10) = v30;
-    v13 = *(const __vector4 *)(r6);
-    v0 = __vrsqrtefp(v28);
-    v9 = __vmulfp(v28, v13);
-    v10 = __vmulfp(v0, v0);
-    v6 = __vcmpeqfp(v2, v28);
-    v8 = __vnmsubfp(v9, v10, v13);
-    v0 = __vmaddfp(v0, v8, v0);
-    v12 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v9, v12, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v2, v6);
-    v27 = __vspltw(v13, 0x0);
-    v26 = __vmulfp(v29, v27);
-    v25 = v26;
-    *(__vector4 *)(r10) = v26;
-    v24 = *(const __vector4 *)(r11);
-    v23 = __vpermwi(v24, 135);
-    v22 = __vpermwi(v25, 99);
-    v21 = __vpermwi(v25, 135);
-    v20 = __vpermwi(v24, 99);
-    v19 = __vmulfp(v23, v22);
-    v18 = __vmulfp(v20, v21);
-    v17 = __vsubfp(v18, v19);
-    *(__vector4 *)(((const char *)(r11) + (32))) = v17;
-    r11 = r9 + (16);
-    v16 = *(const __vector4 *)(r7);
-    v15 = __vmsum3fp(v16, v16);
-    v0 = __vrsqrtefp(v15);
-    *(__vector4 *)(r9) = v16;
-    v13 = *(const __vector4 *)(r6);
-    v14 = __vmulfp(v15, v13);
-    v12 = __vmulfp(v0, v0);
-    v8 = __vcmpeqfp(v2, v15);
-    v9 = __vnmsubfp(v14, v12, v13);
-    v0 = __vmaddfp(v0, v9, v0);
-    v10 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v14, v10, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v2, v8);
-    v63 = __vspltw(v13, 0x0);
-    v62 = __vmulfp(v16, v63);
-    *(__vector4 *)(r9) = v62;
-    v61 = *(const __vector4 *)(r5);
-    v60 = v61;
-    v59 = __vmsum3fp(v60, v60);
-    *(__vector4 *)(r11) = v61;
-    v13 = *(const __vector4 *)(r6);
-    v0 = __vrsqrtefp(v59);
-    v10 = __vmulfp(v59, v13);
-    v11 = __vmulfp(v0, v0);
-    v8 = __vcmpeqfp(v2, v59);
-    v7 = __vnmsubfp(v10, v11, v13);
-    v0 = __vmaddfp(v0, v7, v0);
-    v11 = __vmulfp(v0, v0);
-    v13 = __vnmsubfp(v10, v11, v13);
-    v0 = __vmaddfp(v0, v13, v0);
-    v13 = __vsel(v0, v2, v8);
-    v58 = __vspltw(v13, 0x0);
-    v57 = __vmulfp(v60, v58);
-    v55 = v57;
-    *(__vector4 *)(r11) = v57;
-    v56 = *(const __vector4 *)(r9);
-    v53 = __vpermwi(v56, 135);
-    v54 = __vpermwi(v55, 99);
-    v52 = __vpermwi(v55, 135);
-    v51 = __vpermwi(v56, 99);
-    v50 = __vmulfp(v53, v54);
-    v49 = __vmulfp(v51, v52);
-    v48 = __vsubfp(v49, v50);
-    *(__vector4 *)(((const char *)(r9) + (32))) = v48;
-    return v1;
+static __forceinline void SetCross(__vector4 *r, const __vector4 *a, const __vector4 *b)
+{
+    const __vector4 t0 = __vmulfp(__vpermwi(*a, 99), __vpermwi(*b, 135));
+    const __vector4 t1 = __vmulfp(__vpermwi(*a, 135), __vpermwi(*b, 99));
+    *r = __vsubfp(t0, t1);
+}
+
+static __forceinline void SetFrame(Rotation_82DA1FF8 *r, const __vector4 *axis, const __vector4 *perp)
+{
+    r->col[0] = *axis;
+    Normalize3(&r->col[0]);
+    r->col[1] = *perp;
+    Normalize3(&r->col[1]);
+    SetCross(&r->col[2], &r->col[0], &r->col[1]);
+}
+
+void fn_82DA1FF8(Frames_82DA1FF8 *self, const __vector4 *perpA, const __vector4 *perpB,
+                 const __vector4 *axisA, const __vector4 *axisB)
+{
+    SetFrame(&self->a, axisA, perpA);
+    SetFrame(&self->b, axisB, perpB);
 }

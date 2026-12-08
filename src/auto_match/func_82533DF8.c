@@ -1,14 +1,34 @@
-extern unsigned int lbl_821C3F6C;
-extern unsigned int lbl_821C3FEC;
-extern unsigned int *lbl_8327F864;
+typedef struct Mgr_82533DF8 Mgr_82533DF8;
 
+typedef struct MgrVtbl_82533DF8 {
+    void *slot0;
+    void *slot4;
+    void *slot8;
+    void *slotC;
+    void *slot10;
+    void (*Remove)(Mgr_82533DF8 *self, void *item);
+} MgrVtbl_82533DF8;
 
-void fn_82533DF8(unsigned int *param_1)
+struct Mgr_82533DF8 {
+    MgrVtbl_82533DF8 *vt;
+};
 
+typedef struct Obj_82533DF8 {
+    void *vt;
+    int field4;
+    int item;
+} Obj_82533DF8;
+
+extern char lbl_821C3F6C[];
+extern char lbl_821C3FEC[];
+extern Mgr_82533DF8 *lbl_8327F864;
+
+void fn_82533DF8(Obj_82533DF8 *self)
 {
-  *param_1 = &lbl_821C3FEC;
-  (**(int (***)())(*lbl_8327F864 + 0x14))(lbl_8327F864,param_1 + 2);
-  *param_1 = &lbl_821C3F6C;
-  return;
-}
+    Mgr_82533DF8 *mgr;
 
+    self->vt = lbl_821C3FEC;
+    mgr = lbl_8327F864;
+    mgr->vt->Remove(mgr, &self->item);
+    self->vt = lbl_821C3F6C;
+}

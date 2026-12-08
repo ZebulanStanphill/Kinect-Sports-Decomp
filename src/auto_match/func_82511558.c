@@ -1,48 +1,74 @@
-extern unsigned int fStack_14;
-extern unsigned int iStack_18;
-extern unsigned int uStack_10;
+typedef struct Key_82511558 {
+    char pad[0xc];
+    unsigned short key;
+} Key_82511558;
 
+typedef struct Args_82511558 {
+    Key_82511558 *obj;
+    float f;
+    int v;
+} Args_82511558;
 
-void fn_82511558(double param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5,
-                  unsigned int param_6)
+typedef struct Handler_82511558 Handler_82511558;
 
+typedef struct HandlerVt_82511558 {
+    void *f0;
+    void (*f1)(Handler_82511558 *self, Args_82511558 *args);
+} HandlerVt_82511558;
+
+struct Handler_82511558 {
+    HandlerVt_82511558 *vt;
+};
+
+typedef struct Node_82511558 {
+    struct Node_82511558 *left;
+    struct Node_82511558 *parent;
+    struct Node_82511558 *right;
+    unsigned int key;
+    Handler_82511558 *value;
+    char color;
+    char isnil;
+} Node_82511558;
+
+typedef struct Map_82511558 {
+    int pad;
+    Node_82511558 *head;
+} Map_82511558;
+
+void fn_82511558(Key_82511558 *a, float f, int unused, Map_82511558 *m, int v)
 {
-  unsigned int *puVar1;
-  int *piVar2;
-  unsigned int **ppuVar3;
-  unsigned int *puVar4;
-  unsigned int *puStack_20;
-  unsigned int *puStack_1c;
-  int iStack_18;
-  float fStack_14;
-  unsigned int uStack_10;
-  
-  fStack_14 = (float)param_1;
-  puVar1 = (unsigned int *)(*(unsigned int **)(param_5 + 4))[1];
-  puStack_20 = *(unsigned int **)(param_5 + 4);
-  while (puVar4 = puVar1, *(char *)((int)puVar4 + 0x15) == '\0') {
-    if ((unsigned int)puVar4[3] < (unsigned int)*(unsigned short *)(param_2 + 0xc)) {
-      puVar1 = (unsigned int *)puVar4[2];
-    }
-    else {
-      puVar1 = (unsigned int *)*puVar4;
-      puStack_20 = puVar4;
-    }
-  }
-  puVar1 = *(unsigned int **)(param_5 + 4);
-  if ((puStack_20 == puVar1) || ((unsigned int)*(unsigned short *)(param_2 + 0xc) < (unsigned int)puStack_20[3])) {
-    ppuVar3 = &puStack_1c;
-    puStack_1c = puVar1;
-  }
-  else {
-    ppuVar3 = &puStack_20;
-  }
-  if (*ppuVar3 != puVar1) {
-    piVar2 = (int *)(*ppuVar3)[4];
-    iStack_18 = param_2;
-    uStack_10 = param_6;
-    (**(int (***)())(*piVar2 + 4))(piVar2,&iStack_18);
-  }
-  return;
-}
+    Args_82511558 args;
+    Node_82511558 *it;
+    Node_82511558 *tmp;
+    Node_82511558 **p;
+    Node_82511558 *node;
+    Node_82511558 *result;
+    unsigned int key;
 
+    args.obj = a;
+    args.f = f;
+    args.v = v;
+
+    result = m->head;
+    key = a->key;
+    node = result->parent;
+    while (!node->isnil) {
+        if (node->key < key) {
+            node = node->right;
+        } else {
+            result = node;
+            node = node->left;
+        }
+    }
+    it = result;
+    if (it == m->head || key < it->key) {
+        tmp = m->head;
+        p = &tmp;
+    } else {
+        p = &it;
+    }
+    if (*p != m->head) {
+        Handler_82511558 *h = (*p)->value;
+        h->vt->f1(h, &args);
+    }
+}

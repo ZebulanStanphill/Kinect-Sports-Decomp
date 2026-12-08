@@ -1,75 +1,50 @@
-extern unsigned int *auStack_420;
-extern unsigned int *auStack_440;
-extern unsigned int *auStack_834;
-extern unsigned int *auStack_860;
-extern unsigned int *auStack_870;
-extern int fn_82230218();
-extern int fn_82230300();
-extern int fn_8225C590();
-extern int fn_8225DA70();
-extern int fn_823AB478();
-extern int fn_82486B08();
-extern int fn_828B8F40();
-extern int fn_828EA5F8();
-extern int fn_828EA610();
-extern int XMemCpy();
-extern int fn_82E1DAA0();
-extern unsigned int uStack_424;
-extern unsigned int uStack_448;
-extern unsigned int uStack_838;
-extern unsigned int uStack_83c;
-extern unsigned int uStack_840;
+typedef struct Rec_82483888 {
+  int kind; int idx; int c; char data[0x3ec]; unsigned __int64 q; char name[0x1c]; unsigned char flag;
+} Rec_82483888;
+typedef struct Host_82483888 { char pad[0x48]; char *m48; } Host_82483888;
+typedef struct Obj_82483888 { char pad[0xd8]; unsigned char md8; } Obj_82483888;
+extern void fn_82486B08(Rec_82483888 *);
+extern void fn_82230300(void *, int, int);
+extern void *fn_8225C590(void);
+extern void fn_8225DA70(void *, char *, Obj_82483888 *, void *);
+extern void XMemCpy(void *, void *, int);
+extern unsigned char fn_828EA5F8(Obj_82483888 *);
+extern unsigned char fn_828EA610(Obj_82483888 *);
+extern int fn_823AB478(Obj_82483888 *);
+extern unsigned __int64 *fn_828B8F40(Obj_82483888 *);
+extern void *fn_82E1DAA0(Obj_82483888 *);
+extern void fn_82230218(void *, void *, int, int);
 
+typedef struct Loc_82483888 { char a[16]; char b[32]; Rec_82483888 r; char buf[1000]; } Loc_82483888;
 
-void fn_82483888(int param_1,int param_2,__int64 param_3)
-
+void fn_82483888(Host_82483888 *h, Obj_82483888 *o, int n)
 {
-  unsigned __int64 uVar1;
-  char cVar3;
-  unsigned __int64 *puVar2;
-  unsigned char auStack_870 [16];
-  unsigned char auStack_860 [32];
-  unsigned int uStack_840;
-  unsigned int uStack_83c;
-  unsigned int uStack_838;
-  unsigned char auStack_834 [1004];
-  unsigned __int64 uStack_448;
-  unsigned char auStack_440 [28];
-  unsigned char uStack_424;
-  unsigned char auStack_420 [1056];
-  
-  fn_82486B08(&uStack_840);
-  fn_82230300(auStack_860,0,0);
-  uVar1 = fn_8225C590();
-  fn_8225DA70(uVar1,auStack_420,param_2,auStack_870);
-  XMemCpy(auStack_834,auStack_420,1000);
-  cVar3 = fn_828EA5F8(param_2);
-  if (cVar3 == '\0') {
-    uStack_840 = 3;
+  Loc_82483888 l;
+  unsigned __int64 *qp;
+  void *w;
+  fn_82486B08(&l.r);
+  fn_82230300(l.b, 0, 0);
+  w = fn_8225C590();
+  fn_8225DA70(w, l.buf, o, l.a);
+  XMemCpy(l.r.data, l.buf, 1000);
+  if (fn_828EA5F8(o) == 0) {
+    l.r.kind = 3;
+  } else if (o->md8 == 0 && fn_828EA610(o) == 0) {
+    l.r.kind = 0;
+  } else {
+    l.r.kind = 1;
   }
-  else if ((*(char *)(param_2 + 0xd8) == '\0') && (cVar3 = fn_828EA610(param_2), cVar3 == '\0')) {
-    uStack_840 = 0;
+  if (fn_828EA5F8(o) != 0) {
+    l.r.idx = fn_823AB478(o);
+  } else {
+    l.r.idx = -1;
   }
-  else {
-    uStack_840 = 1;
-  }
-  cVar3 = fn_828EA5F8(param_2);
-  if (cVar3 == '\0') {
-    uStack_83c = 0xffffffff;
-  }
-  else {
-    uStack_83c = fn_823AB478(param_2);
-  }
-  uStack_424 = 0;
-  uStack_838 = 0xffffffff;
-  puVar2 = (unsigned __int64 *)fn_828B8F40(param_2);
-  uStack_448 = *puVar2;
-  uVar1 = fn_82E1DAA0(param_2);
-  fn_82230218(auStack_440,uVar1,0,0xffffffffffffffff);
-  XMemCpy(param_3 * 0x420 + (unsigned __int64)*(unsigned int *)(param_1 + 0x48) + 0x838,&uStack_840,0x420
-                   );
-  fn_82230300(auStack_860,1,0);
-  fn_82230300(auStack_440,1,0);
-  return;
+  l.r.flag = 0;
+  l.r.c = -1;
+  qp = fn_828B8F40(o);
+  l.r.q = *qp;
+  fn_82230218(l.r.name, fn_82E1DAA0(o), 0, -1);
+  XMemCpy(h->m48 + n * 0x420 + 0x838, &l.r, 0x420);
+  fn_82230300(l.b, 1, 0);
+  fn_82230300(l.r.name, 1, 0);
 }
-

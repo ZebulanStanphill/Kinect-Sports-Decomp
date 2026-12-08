@@ -1,246 +1,147 @@
-#include "xdk/vectorintrinsics.h"
+unsigned int _rotl(unsigned int value, int shift);
 
-void fn_82C7A648(unsigned int r3, unsigned int r4, unsigned int r5)
+#define W1 2841 /* 2048*sqrt(2)*cos(1*pi/16) */
+#define W2 2676 /* 2048*sqrt(2)*cos(2*pi/16) */
+#define W3 2408 /* 2048*sqrt(2)*cos(3*pi/16) */
+#define W5 1609 /* 2048*sqrt(2)*cos(5*pi/16) */
+#define W6 1108 /* 2048*sqrt(2)*cos(6*pi/16) */
+#define W7 565  /* 2048*sqrt(2)*cos(7*pi/16) */
+
+/* Wang/MSSG-style 8x8 integer IDCT: row pass from `in` (8 ints per row) into
+   `out`, then an in-place column pass on `out`. The original tests a rotating
+   row bit that is never zero, so the DC-only row shortcut is never taken. */
+void fn_82C7A648(short *out, const short *in, int stride)
 {
-    unsigned int r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    int x0, x1, x2, x3, x4, x5, x6, x7, x8;
+    int i;
+    int last = 0;
+    int bit;
+    short *blk = out;
+    short *r1, *r2, *r3, *r4, *r5, *r6, *r7;
+    const short *src = in;
 
-    r9 = 8;
-    r11 = r3;
-    r10 = r3;
-    r20 = 0;
-    r24 = 0;
-    ctr = r9;
-    r23 = 1;
-    r3 = (r5 << 1);
-    r9 = r4 + (4);
-L_82C7A674:
-    if (((r23) != (0))) goto L_82C7A6BC;
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (-4))));
-    r8 = (unsigned int)(short)r8;
-    if (((r8) == (0))) goto L_82C7A7FC;
-    r8 = (r8 << 3);
-    r20 = r24;
-    r7 = (unsigned int)(short)r8;
-    *(unsigned short *)(((char *)(r10) + (14))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (12))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (10))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (8))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (6))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (4))) = (unsigned short)(r7);
-    *(unsigned short *)(((char *)(r10) + (2))) = (unsigned short)(r7);
-    *(unsigned short *)((r10)) = (unsigned short)(r7);
-    goto L_82C7A7FC;
-L_82C7A6BC:
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (2))));
-    r20 = r24;
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (6))));
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (-2))));
-    r6 = (unsigned int)(short)r6;
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (10))));
-    r5 = (unsigned int)(short)r5;
-    r8 = (unsigned int)(short)r8;
-    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (-4))));
-    r7 = (unsigned int)(short)r7;
-    r27 = (unsigned int)(*(const unsigned short *)((r9)));
-    r30 = r5 + r6;
-    r26 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (8))));
-    r4 = r7 + r8;
-    r25 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (4))));
-    r5 = (unsigned int)((int)r5 * (799));
-    r29 = (unsigned int)((int)r30 * (2408));
-    r7 = (unsigned int)((int)r7 * (3406));
-    r4 = (unsigned int)((int)r4 * (565));
-    r6 = (unsigned int)((int)r6 * (4017));
-    r8 = (unsigned int)((int)r8 * (2276));
-    r30 = r29 - r5;
-    r28 = r4 - r7;
-    r8 = r8 + r4;
-    r29 = r29 - r6;
-    r31 = (unsigned int)(short)r31;
-    r7 = r8 - r30;
-    r4 = r28 - r29;
-    r5 = (unsigned int)(short)r26;
-    r6 = (unsigned int)(short)r27;
-    r31 = (r31 << 11);
-    r26 = r4 + r7;
-    r22 = r7 - r4;
-    r27 = r5 + r6;
-    r4 = (unsigned int)(short)r25;
-    r7 = r31 + (128);
-    r31 = (unsigned int)((int)r27 * (1108));
-    r6 = (unsigned int)((int)r6 * (1568));
-    r4 = (r4 << 11);
-    r21 = (unsigned int)((int)r5 * (3784));
-    r5 = r6 + r31;
-    r26 = (unsigned int)((int)r26 * (181));
-    r6 = r7 + r4;
-    r25 = (unsigned int)((int)r22 * (181));
-    r27 = r7 - r4;
-    r7 = r31 - r21;
-    r4 = r26 + (128);
-    r26 = r6 - r5;
-    r31 = r25 + (128);
-    r8 = r30 + r8;
-    r6 = r6 + r5;
-    r5 = r27 + r7;
-    r30 = r27 - r7;
-    r4 = (unsigned int)((int)r4 >> 8);
-    r7 = r28 + r29;
-    r31 = (unsigned int)((int)r31 >> 8);
-    r29 = r8 + r6;
-    r28 = r4 + r5;
-    r27 = r30 + r31;
-    r25 = r26 + r7;
-    r29 = (unsigned int)((int)r29 >> 8);
-    r28 = (unsigned int)((int)r28 >> 8);
-    r7 = r26 - r7;
-    *(unsigned short *)((r10)) = (unsigned short)(r29);
-    r27 = (unsigned int)((int)r27 >> 8);
-    *(unsigned short *)(((char *)(r10) + (2))) = (unsigned short)(r28);
-    r31 = r30 - r31;
-    r30 = (unsigned int)((int)r25 >> 8);
-    *(unsigned short *)(((char *)(r10) + (4))) = (unsigned short)(r27);
-    r7 = (unsigned int)((int)r7 >> 8);
-    r5 = r5 - r4;
-    *(unsigned short *)(((char *)(r10) + (6))) = (unsigned short)(r30);
-    r4 = r6 - r8;
-    *(unsigned short *)(((char *)(r10) + (8))) = (unsigned short)(r7);
-    r31 = (unsigned int)((int)r31 >> 8);
-    r8 = (unsigned int)((int)r5 >> 8);
-    r7 = (unsigned int)((int)r4 >> 8);
-    *(unsigned short *)(((char *)(r10) + (10))) = (unsigned short)(r31);
-    *(unsigned short *)(((char *)(r10) + (12))) = (unsigned short)(r8);
-    *(unsigned short *)(((char *)(r10) + (14))) = (unsigned short)(r7);
-L_82C7A7FC:
-    r24 = r24 + (1);
-    r10 = r3 + r10;
-    r9 = r9 + (16);
-    if (--ctr != 0) goto L_82C7A674;
-    r10 = r3 + r11;
-    r7 = 8;
-    r9 = r3 + r10;
-    r26 = r10 - r11;
-    r8 = r3 + r9;
-    r25 = r9 - r11;
-    r10 = r3 + r8;
-    ctr = r7;
-    r24 = r8 - r11;
-    r9 = r3 + r10;
-    r10 = r10 - r11;
-    r8 = r3 + r9;
-    r23 = r9 - r11;
-    r7 = r3 + r8;
-    r9 = r8 - r11;
-    r22 = r7 - r11;
-L_82C7A850:
-    if (((r20) != (0))) goto L_82C7A898;
-    r8 = (unsigned int)(*(const unsigned short *)((r11)));
-    r8 = (unsigned int)(short)r8;
-    if (((r8) == (0))) goto L_82C7A9F8;
-    r8 = r8 + (32);
-    r7 = (unsigned int)((int)r8 >> 6);
-    r6 = (unsigned int)(short)r7;
-    *(unsigned short *)(((const char *)(r22) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r9) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r23) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r10) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r24) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r25) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r26) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)((r11)) = (unsigned short)(r6);
-    goto L_82C7A9F8;
-L_82C7A898:
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r26) + (int)(r11))));
-    r6 = (unsigned int)(*(const unsigned short *)(((const char *)(r22) + (int)(r11))));
-    r7 = (unsigned int)(short)r8;
-    r5 = (unsigned int)(*(const unsigned short *)(((const char *)(r23) + (int)(r11))));
-    r6 = (unsigned int)(short)r6;
-    r3 = (unsigned int)(*(const unsigned short *)(((const char *)(r24) + (int)(r11))));
-    r4 = (unsigned int)(short)r5;
-    r30 = (unsigned int)(*(const unsigned short *)(((const char *)(r25) + (int)(r11))));
-    r8 = r6 + r7;
-    r31 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r11))));
-    r5 = (unsigned int)(short)r3;
-    r29 = (unsigned int)(*(const unsigned short *)((r11)));
-    r8 = (unsigned int)((int)r8 * (565));
-    r21 = (unsigned int)(*(const unsigned short *)(((const char *)(r10) + (int)(r11))));
-    r3 = r4 + r5;
-    r8 = r8 + (4);
-    r28 = (unsigned int)((int)r6 * (3406));
-    r7 = (unsigned int)((int)r7 * (2276));
-    r6 = (unsigned int)((int)r3 * (2408));
-    r28 = r8 - r28;
-    r7 = r7 + r8;
-    r8 = r6 + (4);
-    r6 = (unsigned int)((int)r4 * (799));
-    r5 = (unsigned int)((int)r5 * (4017));
-    r3 = (unsigned int)(short)r30;
-    r31 = (unsigned int)(short)r31;
-    r4 = r8 - r6;
-    r8 = r8 - r5;
-    r7 = (unsigned int)((int)r7 >> 3);
-    r30 = r31 + r3;
-    r6 = (unsigned int)((int)r28 >> 3);
-    r5 = (unsigned int)((int)r4 >> 3);
-    r4 = (unsigned int)((int)r8 >> 3);
-    r8 = (unsigned int)((int)r30 * (1108));
-    r30 = (unsigned int)(short)r29;
-    r8 = r8 + (4);
-    r31 = (unsigned int)((int)r31 * (3784));
-    r30 = r30 + (32);
-    r3 = (unsigned int)((int)r3 * (1568));
-    r28 = r7 - r5;
-    r27 = r6 - r4;
-    r21 = (unsigned int)(short)r21;
-    r31 = r8 - r31;
-    r8 = r3 + r8;
-    r29 = (r30 << 8);
-    r19 = r27 + r28;
-    r30 = (r21 << 8);
-    r3 = (unsigned int)((int)r31 >> 3);
-    r31 = (unsigned int)((int)r8 >> 3);
-    r28 = r28 - r27;
-    r8 = r29 + r30;
-    r21 = (unsigned int)((int)r19 * (181));
-    r30 = r29 - r30;
-    r29 = r8 - r31;
-    r28 = (unsigned int)((int)r28 * (181));
-    r27 = r21 + (128);
-    r7 = r5 + r7;
-    r8 = r8 + r31;
-    r6 = r6 + r4;
-    r4 = (unsigned int)((int)r27 >> 8);
-    r28 = r28 + (128);
-    r27 = r7 + r8;
-    r31 = r30 - r3;
-    r5 = r30 + r3;
-    r3 = (unsigned int)((int)r28 >> 8);
-    r28 = (unsigned int)((int)r27 >> 14);
-    r30 = r4 + r5;
-    r27 = r31 + r3;
-    *(unsigned short *)((r11)) = (unsigned short)(r28);
-    r28 = r29 + r6;
-    r30 = (unsigned int)((int)r30 >> 14);
-    r6 = r29 - r6;
-    r3 = r31 - r3;
-    *(unsigned short *)(((const char *)(r26) + (int)(r11))) = (unsigned short)(r30);
-    r27 = (unsigned int)((int)r27 >> 14);
-    r31 = (unsigned int)((int)r28 >> 14);
-    r5 = r5 - r4;
-    r6 = (unsigned int)((int)r6 >> 14);
-    r8 = r8 - r7;
-    r7 = (unsigned int)((int)r3 >> 14);
-    r5 = (unsigned int)((int)r5 >> 14);
-    *(unsigned short *)(((const char *)(r25) + (int)(r11))) = (unsigned short)(r27);
-    r4 = (unsigned int)((int)r8 >> 14);
-    *(unsigned short *)(((const char *)(r24) + (int)(r11))) = (unsigned short)(r31);
-    *(unsigned short *)(((const char *)(r10) + (int)(r11))) = (unsigned short)(r6);
-    *(unsigned short *)(((const char *)(r23) + (int)(r11))) = (unsigned short)(r7);
-    *(unsigned short *)(((const char *)(r9) + (int)(r11))) = (unsigned short)(r5);
-    *(unsigned short *)(((const char *)(r22) + (int)(r11))) = (unsigned short)(r4);
-L_82C7A9F8:
-    r11 = r11 + (2);
-    if (--ctr != 0) goto L_82C7A850;
-    return;
+    for (i = 0, bit = 1; i < 8; i++, bit = _rotl(bit, 1), blk += stride, src += 8) {
+        if (bit == 0) {
+            if (src[0] != 0) {
+                int dc = src[0] << 3;
+                blk[7] = dc;
+                blk[6] = dc;
+                blk[5] = dc;
+                blk[4] = dc;
+                blk[3] = dc;
+                blk[2] = dc;
+                blk[1] = dc;
+                blk[0] = dc;
+                last = i;
+            }
+        } else {
+            last = i;
+            x7 = src[3];
+            x3 = src[2];
+            x1 = src[4] << 11;
+            x2 = src[6];
+            x4 = src[1];
+            x0 = (src[0] << 11) + 128;
+            x5 = src[7];
+            x6 = src[5];
+
+            x8 = W7 * (x4 + x5);
+            x4 = x8 + (W1 - W7) * x4;
+            x5 = x8 - (W1 + W7) * x5;
+            x8 = W3 * (x6 + x7);
+            x6 = x8 - (W3 - W5) * x6;
+            x7 = x8 - (W3 + W5) * x7;
+
+            x8 = x0 + x1;
+            x0 -= x1;
+            x1 = W6 * (x3 + x2);
+            x2 = x1 - (W2 + W6) * x2;
+            x3 = x1 + (W2 - W6) * x3;
+            x1 = x4 + x6;
+            x4 -= x6;
+            x6 = x5 + x7;
+            x5 -= x7;
+
+            x7 = x8 + x3;
+            x8 -= x3;
+            x3 = x0 + x2;
+            x0 -= x2;
+            x2 = (181 * (x4 + x5) + 128) >> 8;
+            x4 = (181 * (x4 - x5) + 128) >> 8;
+
+            blk[0] = (x7 + x1) >> 8;
+            blk[1] = (x3 + x2) >> 8;
+            blk[2] = (x0 + x4) >> 8;
+            blk[3] = (x8 + x6) >> 8;
+            blk[4] = (x8 - x6) >> 8;
+            blk[5] = (x0 - x4) >> 8;
+            blk[6] = (x3 - x2) >> 8;
+            blk[7] = (x7 - x1) >> 8;
+        }
+    }
+
+    r1 = out + stride;
+    r2 = r1 + stride;
+    r3 = r2 + stride;
+    r4 = r3 + stride;
+    r5 = r4 + stride;
+    r6 = r5 + stride;
+    r7 = r6 + stride;
+    for (i = 0; i < 8; i++) {
+        if (last == 0) {
+            if (out[i] != 0) {
+                int dc = (short)((out[i] + 32) >> 6);
+                r7[i] = dc;
+                r6[i] = dc;
+                r5[i] = dc;
+                r4[i] = dc;
+                r3[i] = dc;
+                r2[i] = dc;
+                r1[i] = dc;
+                out[i] = dc;
+            }
+        } else {
+            x0 = (out[i] + 32) << 8;
+            x1 = r4[i] << 8;
+            x2 = r6[i];
+            x3 = r2[i];
+            x4 = r1[i];
+            x5 = r7[i];
+            x6 = r5[i];
+            x7 = r3[i];
+
+            x8 = W7 * (x4 + x5) + 4;
+            x4 = (x8 + (W1 - W7) * x4) >> 3;
+            x5 = (x8 - (W1 + W7) * x5) >> 3;
+            x8 = W3 * (x6 + x7) + 4;
+            x6 = (x8 - (W3 - W5) * x6) >> 3;
+            x7 = (x8 - (W3 + W5) * x7) >> 3;
+
+            x8 = x0 + x1;
+            x0 -= x1;
+            x1 = W6 * (x3 + x2) + 4;
+            x2 = (x1 - (W2 + W6) * x2) >> 3;
+            x3 = (x1 + (W2 - W6) * x3) >> 3;
+            x1 = x4 + x6;
+            x4 -= x6;
+            x6 = x5 + x7;
+            x5 -= x7;
+
+            x7 = x8 + x3;
+            x8 -= x3;
+            x3 = x0 + x2;
+            x0 -= x2;
+            x2 = (181 * (x4 + x5) + 128) >> 8;
+            x4 = (181 * (x4 - x5) + 128) >> 8;
+
+            out[i] = (x7 + x1) >> 14;
+            r1[i] = (x3 + x2) >> 14;
+            r2[i] = (x0 + x4) >> 14;
+            r3[i] = (x8 + x6) >> 14;
+            r4[i] = (x8 - x6) >> 14;
+            r5[i] = (x0 - x4) >> 14;
+            r6[i] = (x3 - x2) >> 14;
+            r7[i] = (x7 - x1) >> 14;
+        }
+    }
 }

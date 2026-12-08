@@ -1,111 +1,129 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sound_82388DB0 {
+    char pad00[0x28];
+    int sound; /* 0x28 */
+} Sound_82388DB0;
 
-extern unsigned int DAT_821954d8;
-extern unsigned int DAT_831d2710;
-extern int NAN();
-extern void fn_82359698();
-extern int fn_82374BB8();
-extern void fn_823807F0();
-extern int fn_82389A60();
-extern int fn_8238A4F0();
-extern void fn_8238A5C0();
-extern int fn_824BD9D8();
-extern int fn_824C97F0();
+typedef struct Fan_82388DB0 {
+    Sound_82388DB0 *voice; /* 0x00 */
+    int pad04;
+} Fan_82388DB0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct FanList_82388DB0 {
+    Fan_82388DB0 *begin; /* 0x00 */
+    Fan_82388DB0 *end;   /* 0x04 */
+} FanList_82388DB0;
 
-int fn_82388DB0(double param_1,void *param_2)
+typedef struct Audio_82388DB0 {
+    char pad000[0x508];
+    void *ambience; /* 0x508 */
+} Audio_82388DB0;
 
+typedef struct Flow_82388DB0 {
+    char pad00[0x14];
+    int paused; /* 0x14 */
+} Flow_82388DB0;
+
+typedef struct Mode_82388DB0 {
+    char pad00[0x14];
+    Flow_82388DB0 *flow; /* 0x14 */
+} Mode_82388DB0;
+
+typedef struct Game_82388DB0 {
+    char pad000[0x90];
+    Audio_82388DB0 *audio; /* 0x090 */
+    char pad094[0xa8 - 0x94];
+    FanList_82388DB0 *fans; /* 0x0a8 */
+    char pad0ac[0xd4 - 0xac];
+    Mode_82388DB0 *mode; /* 0x0d4 */
+    char pad0d8[0x664 - 0xd8];
+    void *crowd; /* 0x664 */
+} Game_82388DB0;
+
+typedef struct Cheer_82388DB0 {
+    char pad00[0x8];
+    Game_82388DB0 *game; /* 0x08 */
+    float cheerTimer;     /* 0x0c */
+    float endTimer;       /* 0x10 */
+    int pad14;
+    int ended;     /* 0x18 */
+    int pending;   /* 0x1c */
+    int finished;  /* 0x20 */
+    void *player0; /* 0x24 */
+    void *player1; /* 0x28 */
+    char pad2c[0x30 - 0x2c];
+    int frame; /* 0x30 */
+    char pad34[0x44 - 0x34];
+    int laughing; /* 0x44 */
+    union {
+        float value;
+        unsigned int bits;
+    } moodTimer; /* 0x48 */
+} Cheer_82388DB0;
+
+extern float lbl_831D2708[0x9e];
+
+extern int fn_8238A4F0(Cheer_82388DB0 *self);
+extern void fn_823807F0(void *crowd, int event);
+extern void fn_8238A5C0(Cheer_82388DB0 *self, const char *mood);
+extern void fn_824C97F0(int sound, const char *event);
+extern int fn_82389A60(Cheer_82388DB0 *self);
+extern void fn_82359698(Game_82388DB0 *game, int event);
+extern void fn_82374BB8(Game_82388DB0 *game);
+extern void fn_824BD9D8(Audio_82388DB0 *audio);
+
+void fn_82388DB0(Cheer_82388DB0 *self, float dt)
 {
-  bool bVar1;
-  float fVar2;
-  undefined4 *puVar3;
-  int *piVar4;
-  int iVar5;
-  int iVar6;
-  int *piVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  
-  *(int *)((int)param_2 + 0x30) = *(int *)((int)param_2 + 0x30) + 1;
-  dVar11 = 0.0;
-  iVar6 = *(int *)(*(int *)(*(int *)(*(int *)((int)param_2 + 8) + 0xd4) + 0x14) + 0x14);
-  if (*(int *)((int)param_2 + 0x48) != 0) {
-    dVar8 = (double)(float)((double)*(float *)((int)param_2 + 0x48) - param_1);
-    dVar10 = -dVar8;
-    dVar9 = dVar11;
-    if (*(float *)(&DAT_821954d8 + ((uint)(byte)((dVar10 < 0.0) << 2) | (uint)NAN(dVar10) << 2)) <
-        0.0) {
-      dVar9 = dVar8;
+    int paused;
+    int funny;
+    float left;
+    Fan_82388DB0 *fan;
+    Fan_82388DB0 *end;
+
+    self->frame++;
+    paused = self->game->mode->flow->paused;
+    if (self->moodTimer.bits != 0) {
+        left = self->moodTimer.value - dt;
+        self->moodTimer.value = -left >= 0.0f ? 0.0f : left;
     }
-    *(float *)((int)param_2 + 0x48) = (float)dVar9;
-  }
-  if (*(float *)((int)param_2 + 0x48) <= 0.0) {
-    iVar5 = fn_8238A4F0(param_2);
-    bVar1 = *(int *)((int)param_2 + 0x44) == 0;
-    if (iVar5 == 0) {
-      if (!bVar1) {
-        fn_823807F0(*(void **)(*(int *)((int)param_2 + 8) + 0x664),0xb);
-        *(undefined4 *)((int)param_2 + 0x44) = 0;
-        *(undefined4 *)((int)param_2 + 0x48) = DAT_831d2710;
-        fn_8238A5C0(param_2,-0x7de4f3bc);
-      }
+    if (self->moodTimer.value <= 0.0f) {
+        funny = fn_8238A4F0(self);
+        if (funny != 0) {
+            if (self->laughing == 0) {
+                fn_823807F0(self->game->crowd, 12);
+                self->laughing = 1;
+                self->moodTimer.value = lbl_831D2708[2];
+                fn_8238A5C0(self, "laugh");
+                fan = self->game->fans->begin;
+                end = self->game->fans->end;
+                for (; fan != end; fan++)
+                    fn_824C97F0(fan->voice->sound, "HeroMoment");
+            }
+        } else if (self->laughing != 0) {
+            fn_823807F0(self->game->crowd, 11);
+            self->laughing = 0;
+            self->moodTimer.value = lbl_831D2708[2];
+            fn_8238A5C0(self, "happy");
+        }
     }
-    else if (bVar1) {
-      fn_823807F0(*(void **)(*(int *)((int)param_2 + 8) + 0x664),0xc);
-      *(undefined4 *)((int)param_2 + 0x44) = 1;
-      *(undefined4 *)((int)param_2 + 0x48) = DAT_831d2710;
-      fn_8238A5C0(param_2,-0x7de4bbd4);
-      puVar3 = *(undefined4 **)(*(int *)((int)param_2 + 8) + 0xa8);
-      piVar4 = (int *)puVar3[1];
-      for (piVar7 = (int *)*puVar3; piVar7 != piVar4; piVar7 = piVar7 + 2) {
-        fn_824C97F0(*(void **)(*piVar7 + 0x28),"HeroMoment");
-      }
+    self->cheerTimer -= dt;
+    if (self->cheerTimer <= 0.0f && paused == 0) {
+        if (self->player0 == 0 || self->player1 == 0 || fn_82389A60(self) != 0) {
+            if (self->game->audio->ambience == 0)
+                fn_82359698(self->game, 12);
+        }
     }
-  }
-  fVar2 = (float)((double)*(float *)((int)param_2 + 0xc) - param_1);
-  *(float *)((int)param_2 + 0xc) = fVar2;
-  if (((((double)fVar2 <= dVar11) && (iVar6 == 0)) &&
-      ((*(int *)((int)param_2 + 0x24) == 0 ||
-       ((*(int *)((int)param_2 + 0x28) == 0 || (iVar5 = fn_82389A60(param_2), iVar5 != 0)))))) &&
-     (*(int *)(*(int *)((int)*(void **)((int)param_2 + 8) + 0x90) + 0x508) == 0)) {
-    fn_82359698(*(void **)((int)param_2 + 8),0xc);
-  }
-  if ((*(int *)((int)param_2 + 0x18) == 0) &&
-     (fVar2 = (float)((double)*(float *)((int)param_2 + 0x10) - param_1),
-     *(float *)((int)param_2 + 0x10) = fVar2, (double)fVar2 <= dVar11)) {
-    *(undefined4 *)((int)param_2 + 0x18) = 1;
-    fn_82374BB8(*(undefined4 *)((int)param_2 + 8));
-  }
-  if (iVar6 != 0) {
-    *(undefined4 *)((int)param_2 + 0x20) = 1;
-  }
-  if ((((*(int *)((int)param_2 + 0x18) != 0) && (*(int *)((int)param_2 + 0x20) != 0)) &&
-      (iVar6 == 0)) && (*(int *)((int)param_2 + 0x1c) != 0)) {
-    fn_824BD9D8(*(undefined4 *)(*(int *)((int)param_2 + 8) + 0x90));
-    *(undefined4 *)((int)param_2 + 0x1c) = 0;
-  }
-  iVar6 = fn_82389A60(param_2);
-  return iVar6;
+    if (self->ended == 0) {
+        self->endTimer -= dt;
+        if (self->endTimer <= 0.0f) {
+            self->ended = 1;
+            fn_82374BB8(self->game);
+        }
+    }
+    if (paused != 0)
+        self->finished = 1;
+    if (self->ended != 0 && self->finished != 0 && paused == 0 && self->pending != 0) {
+        fn_824BD9D8(self->game->audio);
+        self->pending = 0;
+    }
+    fn_82389A60(self);
 }

@@ -1,175 +1,160 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Stack {
+    char *top;
+} Stack;
 
-extern void fn_82CE5410();
-extern int fn_83082030();
+typedef struct IndexList {
+    int *data;
+} IndexList;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Indexed {
+    IndexList *indices;
+    int count;
+} Indexed;
 
-void fn_82D8F980(int *param_1,undefined4 *param_2,int *param_3,int param_4,int *param_5)
+typedef struct Entry {
+    char pad00[0xb0];
+    unsigned short weight;
+    char padB2[0x38];
+    unsigned short infoA;
+    unsigned short infoB;
+} Entry;
 
+typedef struct EntryArray {
+    Entry **data;
+    int size;
+} EntryArray;
+
+typedef struct Config {
+    char pad00[0xb4];
+    int maxGroupWeight;
+    char padB8[0x1d];
+    unsigned char useLevels;
+    char padD6[0x22f];
+    unsigned char systems[2];
+} Config;
+
+typedef struct GroupArray {
+    int *data;
+    int size;
+    int capacityAndFlags;
+} GroupArray;
+
+typedef struct ByteArray {
+    unsigned char *data;
+} ByteArray;
+
+typedef struct LocalBuffer {
+    int *data;
+} LocalBuffer;
+
+extern Stack *fn_82CE5410(void);
+extern void fn_83082030(Indexed *indexed, LocalBuffer *remap, int count, GroupArray *groups);
+
+static __forceinline void *AllocateStack(int size)
 {
-  ushort uVar1;
-  uint uVar2;
-  int *piVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
-  int iVar9;
-  int iVar10;
-  uint uVar11;
-  uint uVar12;
-  int *piVar13;
-  ulonglong uVar14;
-  int iVar15;
-  int *piVar16;
-  ulonglong uVar17;
-  int *apiStack_70 [2];
-  
-  uVar2 = *(uint *)(param_4 + 4);
-  uVar14 = (ulonglong)uVar2;
-  piVar16 = param_1;
-  fn_82CE5410();
-  piVar3 = (int *)*piVar16;
-  uVar8 = uVar2 * 4 + 0x7f & 0xffffff80;
-  *piVar16 = uVar8 + (int)piVar3;
-  fn_82CE5410();
-  apiStack_70[0] = (int *)*piVar16;
-  *piVar16 = uVar8 + (int)apiStack_70[0];
-  if (0 < (int)uVar2) {
-    iVar6 = 0;
-    uVar17 = uVar14;
-    do {
-      *(undefined4 *)(iVar6 + (int)apiStack_70[0]) = 0;
-      *(undefined4 *)(iVar6 + (int)piVar3) = 0;
-      iVar6 = iVar6 + 4;
-      uVar17 = uVar17 - 1;
-    } while (uVar17 != 0);
-  }
-  if (*(char *)((int)param_1 + 0xd5) == '\0') {
-    iVar6 = 0;
-    if (0 < param_3[1]) {
-      iVar15 = 0;
-      do {
-        iVar9 = *(int *)(iVar15 + *param_3);
-        iVar7 = *(int *)(*(int *)*param_2 + iVar15);
-        apiStack_70[0][iVar7] = 1;
-        uVar1 = *(ushort *)(iVar9 + 0xb0);
-        uVar8 = (uint)uVar1;
-        if (uVar1 == 0) {
-          uVar8 = 1;
-        }
-        iVar6 = iVar6 + 1;
-        iVar15 = iVar15 + 4;
-        piVar3[iVar7] = piVar3[iVar7] + uVar8;
-      } while (iVar6 < param_3[1]);
+    Stack *stack = fn_82CE5410();
+    char *address = stack->top;
+    stack->top = address + ((size + 0x7f) & ~0x7f);
+    return address;
+}
+
+static __forceinline int GetLevel(int info, unsigned char system)
+{
+    if (system != (info >> 14)) {
+        return info & 0x7f;
     }
-  }
-  else {
-    iVar6 = 0;
-    if (0 < param_3[1]) {
-      iVar15 = 0;
-      do {
-        iVar9 = *(int *)(iVar15 + *param_3);
-        uVar1 = *(ushort *)(iVar9 + 0xec);
-        uVar8 = (uint)uVar1;
-        iVar7 = *(int *)(*(int *)*param_2 + iVar15);
-        if ((uint)*(byte *)((int)param_1 + 0x306) == (int)(uint)uVar1 >> 0xe) {
-          uVar8 = (int)(uint)uVar1 >> 7;
-        }
-        uVar1 = *(ushort *)(iVar9 + 0xea);
-        uVar11 = (uint)uVar1;
-        if ((uint)*(byte *)((int)param_1 + 0x305) == (int)(uint)uVar1 >> 0xe) {
-          uVar11 = (int)(uint)uVar1 >> 7;
-        }
-        uVar12 = uVar8 & 0x7f;
-        if ((uVar8 & 0x7f) < (uVar11 & 0x7f)) {
-          uVar12 = uVar11 & 0x7f;
-        }
-        if (uVar12 < 6) {
-          apiStack_70[0][iVar7] = 1;
-        }
-        uVar8 = (uint)*(ushort *)(iVar9 + 0xb0);
-        if (*(ushort *)(iVar9 + 0xb0) == 0) {
-          uVar8 = 1;
-        }
-        iVar6 = iVar6 + 1;
-        iVar15 = iVar15 + 4;
-        piVar3[iVar7] = piVar3[iVar7] + uVar8;
-      } while (iVar6 < param_3[1]);
+    return (info >> 7) & 0x7f;
+}
+
+void fn_82D8F980(const Config *config, Indexed *indexed, const EntryArray *entries, GroupArray *groups,
+                 ByteArray *merged)
+{
+    int count = groups->size;
+    int *weights = (int *)AllocateStack(count * 4);
+    LocalBuffer remap;
+    int i;
+    int next;
+    int *slot;
+    int *weight;
+    int *slots;
+
+    remap.data = (int *)AllocateStack(count * 4);
+    for (i = 0; count > i; ++i) {
+        remap.data[i] = 0;
+        weights[i] = 0;
     }
-  }
-  if (0 < (int)uVar2) {
-    iVar6 = 0;
-    uVar17 = uVar14;
-    do {
-      if (*(int *)(iVar6 + (int)apiStack_70[0]) == 0) {
-        *(undefined4 *)(iVar6 + (int)piVar3) = 0xffffffff;
-      }
-      iVar6 = iVar6 + 4;
-      uVar17 = uVar17 - 1;
-    } while (uVar17 != 0);
-  }
-  iVar6 = 0;
-  if (0 < (int)uVar2) {
-    iVar15 = 1;
-    piVar16 = piVar3;
-    piVar5 = apiStack_70[0];
-    do {
-      iVar9 = *piVar16;
-      iVar7 = iVar6;
-      if (iVar9 != -2) {
-        iVar7 = iVar6 + 1;
-        *(undefined1 *)(*param_5 + iVar6) = 0;
-        *piVar5 = iVar6;
-        if ((-1 < iVar9) && (iVar15 < (int)uVar2)) {
-          iVar4 = iVar15;
-          piVar13 = piVar16;
-          do {
-            piVar13 = piVar13 + 1;
-            if (param_1[0x2d] <= iVar9 + 10) break;
-            if ((-1 < *piVar13) && (iVar10 = *piVar13 + iVar9, iVar10 < param_1[0x2d])) {
-              *(undefined1 *)(*param_5 + iVar6) = 1;
-              *(int *)(((int)apiStack_70[0] - (int)piVar3) + (int)piVar13) = iVar6;
-              *piVar13 = -2;
-              iVar9 = iVar10;
+    if (config->useLevels) {
+        const unsigned char *systems = config->systems;
+        for (i = 0; i < entries->size; ++i) {
+            Entry *entry = entries->data[i];
+            int group = indexed->indices->data[i];
+            int levelB = GetLevel(entry->infoB, systems[1]);
+            int levelA = GetLevel(entry->infoA, systems[0]);
+            int level = levelB & 0x7f;
+            int value;
+
+            if ((levelA & 0x7f) > level) {
+                level = levelA & 0x7f;
             }
-            iVar4 = iVar4 + 1;
-          } while (iVar4 < (int)uVar2);
+            if (level <= 5) {
+                remap.data[group] = 1;
+            }
+            value = entry->weight;
+            weights[group] += value >= 1 ? value : 1;
         }
-      }
-      iVar6 = iVar7;
-      piVar16 = piVar16 + 1;
-      piVar5 = piVar5 + 1;
-      iVar15 = iVar15 + 1;
-      uVar14 = uVar14 - 1;
-    } while (uVar14 != 0);
-  }
-  piVar5 = (int *)fn_83082030(param_2,apiStack_70,iVar6,param_4);
-  piVar16 = apiStack_70[0];
-  fn_82CE5410();
-  *piVar5 = (int)piVar16;
-  fn_82CE5410();
-  *piVar5 = (int)piVar3;
-  return;
+    } else {
+        for (i = 0; i < entries->size; ++i) {
+            int group = indexed->indices->data[i];
+            Entry *entry = entries->data[i];
+            int value;
+            remap.data[group] = 1;
+            value = entry->weight;
+            weights[group] += value >= 1 ? value : 1;
+        }
+    }
+    next = 0;
+
+    for (i = 0; i < count; ++i) {
+        if (remap.data[i] == 0) {
+            weights[i] = -1;
+        }
+    }
+    slots = remap.data;
+    slot = slots;
+    weight = weights;
+    for (i = 0; i < count; ++weight, ++slot, ++i) {
+        int total = *weight;
+        if (total != -2) {
+            int index = next++;
+            merged->data[index] = 0;
+            *slot = index;
+            if (total >= 0) {
+                int j = i + 1;
+                if (j < count) {
+                    int *candidate = weight + 1;
+                    // Translate between slots in the two stack buffers.
+                    unsigned int offset = (unsigned int)slots - (unsigned int)weights;
+                    do {
+                        if (total + 10 >= config->maxGroupWeight) {
+                            break;
+                        }
+                        if (*candidate >= 0 && total + *candidate < config->maxGroupWeight) {
+                            total += *candidate;
+                            merged->data[index] = 1;
+                            *(int *)((unsigned int)candidate + offset) = index;
+                            *candidate = -2;
+                        }
+                        ++j;
+                        ++candidate;
+                    } while (j < count);
+                }
+            }
+        }
+    }
+    fn_83082030(indexed, &remap, next, groups);
+    {
+        int *address = remap.data;
+        fn_82CE5410()->top = (char *)address;
+    }
+    fn_82CE5410()->top = (char *)weights;
 }

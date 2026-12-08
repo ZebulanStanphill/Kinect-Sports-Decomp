@@ -1,62 +1,62 @@
-extern int fn_8242E3E0();
-extern int fn_82437F40();
-extern int fn_8243E5C8();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Own_82434CD8 { char pad[0xa0]; int sub; } Own_82434CD8;
+typedef struct Vec_82434CD8 { char *begin; char *end; } Vec_82434CD8;
+typedef struct Obj_82434CD8 {
+  Own_82434CD8 *owner; char pad0[0x120 - 4];
+  char sub120[0x18];
+  Vec_82434CD8 vec;
+  int f140[2];
+  int i148, i14c, i150, i154, i158, i15c, i160, i164, i168;
+  char pad1[0x188 - 0x16c];
+  float f188, f18c;
+  char pad2[0x1a8 - 0x190];
+  int i1a8;
+  char pad3[0x204 - 0x1ac];
+  int i204;
+  char pad4[0x3e4 - 0x208];
+  struct { int a; char rest[0x28]; } arr[3];
+} Obj_82434CD8;
+typedef struct { char pad[0x40]; Obj_82434CD8 *o; } Self_82434CD8;
 
+extern float lbl_821CC160;
+extern int fn_8242E3E0(Own_82434CD8 *);
+extern void fn_82437F40(Vec_82434CD8 *, int);
+extern void fn_8243E5C8(void *);
 
-void fn_82434CD8(int param_1)
-
+void fn_82434CD8(Self_82434CD8 *self)
 {
-  int iVar1;
-  float fVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  double dVar7;
-  
-  *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x148) = 0;
-  fVar2 = ltcg_pool_0_0f;
-  dVar7 = (double)ltcg_pool_0_0f;
-  *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x14c) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x1a8) = 0;
-  *(float *)(*(int *)(param_1 + 0x40) + 0x18c) = fVar2;
-  *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x204) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x168) =
-       *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x164);
-  iVar3 = *(int *)(**(int **)(param_1 + 0x40) + 0xa0);
-  if ((iVar3 == 0) || (*(int *)(iVar3 + 0x40) != 1)) {
-    iVar3 = fn_8242E3E0(**(unsigned int **)(param_1 + 0x40));
-    if (iVar3 == 0) {
-      *(int *)(*(int *)(param_1 + 0x40) + 0x154) = *(int *)(*(int *)(param_1 + 0x40) + 0x160) * 3;
-      *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x15c) = 3;
-      fn_82437F40(*(int *)(param_1 + 0x40) + 0x138,
-                      *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x154));
-      fn_82437F40(*(int *)(param_1 + 0x40) + 0x138,
-                      *(unsigned int *)(*(int *)(param_1 + 0x40) + 0x154));
+  float f;
+  unsigned i;
+  int j;
+  int sub;
+  Vec_82434CD8 *v;
+
+  self->o->i148 = 0;
+  self->o->i14c = 0;
+  f = lbl_821CC160;
+  self->o->i1a8 = 0;
+  self->o->f18c = f;
+  self->o->i204 = 0;
+  self->o->i168 = self->o->i164;
+  sub = self->o->owner->sub;
+  if (sub == 0 || *(unsigned *)(sub + 0x40) != 1) {
+    if (fn_8242E3E0(self->o->owner) == 0) {
+      self->o->i154 = self->o->i160 * 3;
+      self->o->i15c = 3;
+      fn_82437F40(&self->o->vec, self->o->i154);
+      fn_82437F40(&self->o->vec, self->o->i154);
     }
   }
-  *(float *)(*(int *)(param_1 + 0x40) + 0x188) = (float)dVar7;
-  fn_8243E5C8((unsigned __int64)*(unsigned int *)(param_1 + 0x40) + 0x120);
-  puVar4 = (unsigned int *)(*(int *)(param_1 + 0x40) + 0x138);
-  uVar6 = 0;
-  if ((int)(*(int *)(*(int *)(param_1 + 0x40) + 0x13c) - *puVar4) / 0x18 != 0) {
-    lVar5 = 0;
+  self->o->f188 = f;
+  fn_8243E5C8(self->o->sub120);
+  v = &self->o->vec;
+  i = 0;
+  if ((v->end - v->begin) / 0x18 != 0) {
     do {
-      fn_8243E5C8(lVar5 + (unsigned __int64)*puVar4);
-      uVar6 = uVar6 + 1;
-      puVar4 = (unsigned int *)(*(int *)(param_1 + 0x40) + 0x138);
-      lVar5 = lVar5 + 0x18;
-    } while (uVar6 < (unsigned int)((int)(*(int *)(*(int *)(param_1 + 0x40) + 0x13c) - *puVar4) / 0x18));
+      fn_8243E5C8(v->begin + i * 0x18);
+      i++;
+      v = &self->o->vec;
+    } while (i < (unsigned)((v->end - v->begin) / 0x18));
   }
-  iVar3 = 0;
-  lVar5 = 3;
-  do {
-    iVar1 = iVar3 + *(int *)(param_1 + 0x40);
-    iVar3 = iVar3 + 0x2c;
-    *(unsigned int *)(iVar1 + 0x3e4) = 0;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  return;
+  for (j = 0; j < 3; j++)
+    self->o->arr[j].a = 0;
 }
-

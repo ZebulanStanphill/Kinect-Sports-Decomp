@@ -1,33 +1,50 @@
-extern unsigned int lbl_832642E0;
+typedef struct CritSec_83028690 {
+    int words[7];
+} CritSec_83028690;
 
+typedef struct Entry_83028690 {
+    int f0;
+    int f4;
+    int f8;
+} Entry_83028690;
 
-unsigned __int64 fn_83028690(int param_1)
+typedef struct Obj_83028690 {
+    char pad0[8];
+    struct Obj_83028690 *next;
+    unsigned int key;
+    char pad10[0x10];
+    Entry_83028690 entries[5];
+    unsigned char flags[5];
+} Obj_83028690;
 
+typedef struct Table_83028690 {
+    char pad0[0xfe0];
+    CritSec_83028690 lock;
+    Obj_83028690 *buckets[0xc1];
+    int count;
+} Table_83028690;
+
+extern Table_83028690 *lbl_832642E0;
+extern void RtlEnterCriticalSection(CritSec_83028690 *cs);
+extern void RtlLeaveCriticalSection(CritSec_83028690 *cs);
+int fn_83028690(Obj_83028690 *obj)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  __int64 lVar5;
-  
-  iVar3 = 0;
-  lVar5 = 5;
-  puVar2 = (unsigned int *)(param_1 + 0x14);
-  do {
-    *(unsigned char *)(param_1 + 0x5c + iVar3) = 0xff;
-    iVar3 = iVar3 + 1;
-    puVar2 = puVar2 + 3;
-    *puVar2 = 0;
-    iVar1 = lbl_832642E0;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  iVar4 = lbl_832642E0 + 0xfe0;
-  RtlEnterCriticalSection(iVar4);
-  iVar3 = (*(unsigned int *)(param_1 + 0xc) % 0xc1) * 4;
-  *(unsigned int *)(param_1 + 8) = *(unsigned int *)(iVar3 + iVar1 + 0xffc);
-  *(int *)(iVar3 + iVar1 + 0xffc) = param_1;
-  *(int *)(iVar1 + 0x1300) = *(int *)(iVar1 + 0x1300) + 1;
-  RtlLeaveCriticalSection(iVar4);
-  return 1;
-}
+    Table_83028690 *t;
+    Obj_83028690 **buckets;
+    unsigned int idx;
+    int i;
 
+    for (i = 0; i < 5; i++) {
+        obj->flags[i] = 0xff;
+        obj->entries[i].f0 = 0;
+    }
+    t = lbl_832642E0;
+    RtlEnterCriticalSection(&t->lock);
+    buckets = t->buckets;
+    idx = obj->key % 0xc1;
+    obj->next = buckets[idx];
+    buckets[idx] = obj;
+    t->count++;
+    RtlLeaveCriticalSection(&t->lock);
+    return 1;
+}

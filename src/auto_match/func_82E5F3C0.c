@@ -1,321 +1,299 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Guid_82E5F3C0 {
+    unsigned int data1;
+    unsigned int data2;
+    unsigned int data3;
+    unsigned int data4;
+} Guid_82E5F3C0;
 
-extern int fn_82E5CF30();
-extern int fn_82E5E1F0();
-extern int fn_82E5E628();
-extern unsigned int lbl_821537A8;
-extern unsigned int lbl_821537B8;
-extern unsigned int lbl_821537C8;
-extern unsigned int lbl_821537D8;
-extern unsigned int lbl_821537E8;
-extern unsigned int lbl_821537F8;
+typedef struct MediaType_82E5F3C0 MediaType_82E5F3C0;
+typedef struct Stream_82E5F3C0 Stream_82E5F3C0;
+typedef struct Mutex_82E5F3C0 Mutex_82E5F3C0;
+typedef struct Profile_82E5F3C0 Profile_82E5F3C0;
 
-/* WARNING: Inlined function: __savegprlr_15 */
-/* WARNING: Type propagation algorithm not settling */
+typedef struct MediaTypeVt_82E5F3C0 {
+    void *pad00[2];
+    unsigned int (*Release)(MediaType_82E5F3C0 *self);
+    void *pad0c[30];
+    int (*GetMajorType)(MediaType_82E5F3C0 *self, Guid_82E5F3C0 *guid);
+} MediaTypeVt_82E5F3C0;
 
-int fn_82E5F3C0(int *param_1)
+struct MediaType_82E5F3C0 {
+    MediaTypeVt_82E5F3C0 *vt;
+};
 
-{
-  byte bVar1;
-  byte bVar2;
-  bool bVar3;
-  uint uVar4;
-  int iVar5;
-  ushort uVar7;
-  int iVar6;
-  byte *pbVar8;
-  byte *pbVar9;
-  int *piVar10;
-  int *piVar11;
-  int *piVar12;
-  int *piVar13;
-  uint uVar14;
-  uint uVar15;
-  uint uVar16;
-  int **ppiVar18;
-  uint uVar17;
-  ushort auStack_d0 [2];
-  int *piStack_cc;
-  int *piStack_c8;
-  int *piStack_c4;
-  uint uStack_c0;
-  uint uStack_bc;
-  uint uStack_b8;
-  int iStack_b4;
-  byte abStack_b0 [16];
-  int *piStack_a0;
-  int *piStack_9c;
-  int *piStack_98;
-  int *piStack_94;
-  
-  if (param_1 == (int *)0x0) {
-    iVar5 = -0x7ff8ffa9;
-  }
-  else {
-    piStack_cc = (int *)0x0;
-    piStack_c4 = (int *)0x0;
-    piVar12 = (int *)0x0;
-    piStack_c8 = (int *)0x0;
-    piVar13 = (int *)0x0;
-    uStack_bc = 0;
-    piVar11 = (int *)0x0;
-    piVar10 = (int *)0x0;
-    iVar5 = (**(code **)(*param_1 + 0x84))(param_1,&uStack_bc);
-    if (iVar5 >= 0) {
-      uVar14 = 0;
-      uVar15 = 0xffffffff;
-      uVar16 = 0xffffffff;
-      if (uStack_bc != 0) {
-        do {
-          auStack_d0[1] = 0;
-          iVar5 = (**(code **)(*param_1 + 0x88))(param_1,uVar14,auStack_d0 + 1,&piStack_cc);
-          if (((iVar5 < 0) || (iVar5 = fn_82E5E628(piStack_cc,1), iVar5 < 0)) ||
-             (iVar5 = (**(code **)(*piStack_cc + 0x90))(piStack_cc,&piStack_c4), iVar5 < 0))
-          goto LAB_82e5f9b8;
-          if (piStack_c4 == (int *)0x0) {
-            iVar5 = -0x3ff2c945;
-            break;
-          }
-          abStack_b0[0] = 0;
-          abStack_b0[1] = 0;
-          abStack_b0[2] = 0;
-          abStack_b0[3] = 0;
-          abStack_b0[4] = 0;
-          abStack_b0[5] = 0;
-          abStack_b0[6] = 0;
-          abStack_b0[7] = 0;
-          abStack_b0[8] = 0;
-          abStack_b0[9] = 0;
-          abStack_b0[10] = 0;
-          abStack_b0[0xb] = 0;
-          abStack_b0[0xc] = 0;
-          abStack_b0[0xd] = 0;
-          abStack_b0[0xe] = 0;
-          abStack_b0[0xf] = 0;
-          iVar5 = (**(code **)(*piStack_c4 + 0x84))(piStack_c4,abStack_b0);
-          if (iVar5 < 0) goto LAB_82e5f9b8;
-          if (piStack_c4 != (int *)0x0) {
-            (**(code **)(*piStack_c4 + 8))();
-            piStack_c4 = (int *)0x0;
-          }
-          uStack_c0 = 0;
-          iVar5 = fn_82E5E1F0(piStack_cc,-0x7deb3d60,&uStack_c0,(void *)0x0);
-          uVar4 = uStack_c0;
-          if (iVar5 < 0) goto LAB_82e5f9b8;
-          pbVar8 = abStack_b0;
-          pbVar9 = &lbl_821537A8;
-          do {
-            bVar1 = *pbVar9;
-            bVar2 = *pbVar8;
-            if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-            pbVar9 = pbVar9 + 1;
-            pbVar8 = pbVar8 + 1;
-          } while (pbVar9 != &lbl_821537B8);
-          if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-            if (uStack_c0 < uVar15) {
-              if (piVar12 != (int *)0x0) {
-                (**(code **)(*piVar12 + 8))(piVar12);
-              }
-              iVar6 = *piStack_cc;
-              uVar15 = uVar4;
-              piVar12 = piStack_cc;
-LAB_82e5f6d8:
-              (**(code **)(iVar6 + 4))();
+typedef struct StreamVt_82E5F3C0 {
+    void *pad00;
+    unsigned int (*AddRef)(Stream_82E5F3C0 *self);
+    unsigned int (*Release)(Stream_82E5F3C0 *self);
+    void *pad0c[31];
+    unsigned short (*GetStreamNumber)(Stream_82E5F3C0 *self);
+    void *pad8c;
+    int (*GetMediaType)(Stream_82E5F3C0 *self, MediaType_82E5F3C0 **outType);
+} StreamVt_82E5F3C0;
+
+struct Stream_82E5F3C0 {
+    StreamVt_82E5F3C0 *vt;
+};
+
+typedef struct MutexVt_82E5F3C0 {
+    void *pad00[2];
+    unsigned int (*Release)(Mutex_82E5F3C0 *self);
+    void *pad0c[2];
+    int (*GetRecordCount)(Mutex_82E5F3C0 *self, unsigned int *outCount);
+    int (*GetStreamsForRecord)(Mutex_82E5F3C0 *self, unsigned int idx, unsigned short *outStreams,
+                               unsigned int *inOutCount);
+} MutexVt_82E5F3C0;
+
+struct Mutex_82E5F3C0 {
+    MutexVt_82E5F3C0 *vt;
+};
+
+typedef struct ProfileVt_82E5F3C0 {
+    void *pad00[33];
+    int (*GetStreamCount)(Profile_82E5F3C0 *self, unsigned int *outCount);
+    int (*GetStream)(Profile_82E5F3C0 *self, unsigned int idx, unsigned short *outNum, Stream_82E5F3C0 **outStream);
+    int (*GetStreamByNumber)(Profile_82E5F3C0 *self, unsigned short num, Stream_82E5F3C0 **outStream);
+    void *pad90[3];
+    int (*GetMutexCount)(Profile_82E5F3C0 *self, unsigned int *outCount);
+    int (*GetMutex)(Profile_82E5F3C0 *self, unsigned int idx, Mutex_82E5F3C0 **outMutex);
+} ProfileVt_82E5F3C0;
+
+struct Profile_82E5F3C0 {
+    ProfileVt_82E5F3C0 *vt;
+};
+
+extern int memcmp(const void *a, const void *b, unsigned int n);
+extern int fn_82E5CF30(Profile_82E5F3C0 *profile, unsigned int idx);
+extern int fn_82E5E1F0(Stream_82E5F3C0 *stream, const Guid_82E5F3C0 *key, unsigned int *outVal, int flag);
+extern int fn_82E5E628(Stream_82E5F3C0 *stream, int flag);
+extern const Guid_82E5F3C0 lbl_8202E618;
+extern const Guid_82E5F3C0 lbl_8214C2A0;
+extern const Guid_82E5F3C0 lbl_821537A8;
+extern const Guid_82E5F3C0 lbl_821537B8;
+extern const Guid_82E5F3C0 lbl_821537D8;
+extern const Guid_82E5F3C0 lbl_821537E8;
+
+int fn_82E5F3C0(Profile_82E5F3C0 *profile) {
+    unsigned short snum2;
+    unsigned short snum;
+    Stream_82E5F3C0 *pStream;
+    Mutex_82E5F3C0 *pMutex;
+    MediaType_82E5F3C0 *pMediaType;
+    unsigned int val;
+    unsigned int streamCount;
+    unsigned int mutexCount;
+    Guid_82E5F3C0 majorType;
+    Stream_82E5F3C0 *selected[4];
+    Stream_82E5F3C0 *pAudio;
+    Stream_82E5F3C0 *pVideo;
+    Stream_82E5F3C0 *pScript;
+    Stream_82E5F3C0 *pImage;
+    unsigned int minAudio;
+    unsigned int minVideo;
+    unsigned int i;
+    unsigned int j;
+    unsigned int br;
+    int hr;
+
+    if (profile == 0) {
+        return (int)0x80070057;
+    }
+
+    pStream = 0;
+    pMediaType = 0;
+    pAudio = 0;
+    pMutex = 0;
+    pVideo = 0;
+    streamCount = 0;
+    pScript = 0;
+    pImage = 0;
+
+    hr = profile->vt->GetStreamCount(profile, &streamCount);
+    if (hr >= 0) {
+        minAudio = 0xffffffff;
+        minVideo = 0xffffffff;
+        for (i = 0; i < streamCount && hr >= 0; i++) {
+            snum = 0;
+            hr = profile->vt->GetStream(profile, i, &snum, &pStream);
+            if (hr < 0) {
+                break;
             }
-          }
-          else {
-            pbVar8 = abStack_b0;
-            pbVar9 = &lbl_821537B8;
-            do {
-              bVar1 = *pbVar9;
-              bVar2 = *pbVar8;
-              if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-              pbVar9 = pbVar9 + 1;
-              pbVar8 = pbVar8 + 1;
-            } while (pbVar9 != &lbl_821537C8);
-            if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-              if (uStack_c0 < uVar16) {
-                if (piVar13 != (int *)0x0) {
-                  (**(code **)(*piVar13 + 8))(piVar13);
-                }
-                iVar6 = *piStack_cc;
-                uVar16 = uVar4;
-                piVar13 = piStack_cc;
-                goto LAB_82e5f6d8;
-              }
+            hr = fn_82E5E628(pStream, 1);
+            if (hr < 0) {
+                break;
             }
-            else {
-              if (piVar11 == (int *)0x0) {
-                pbVar8 = abStack_b0;
-                pbVar9 = &lbl_821537D8;
-                do {
-                  bVar1 = *pbVar9;
-                  bVar2 = *pbVar8;
-                  if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-                  pbVar9 = pbVar9 + 1;
-                  pbVar8 = pbVar8 + 1;
-                } while (pbVar9 != &lbl_821537E8);
-                if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-                  iVar6 = *piStack_cc;
-                  piVar11 = piStack_cc;
-                  goto LAB_82e5f6d8;
-                }
-              }
-              if (piVar10 == (int *)0x0) {
-                pbVar8 = abStack_b0;
-                pbVar9 = &lbl_821537E8;
-                do {
-                  bVar1 = *pbVar9;
-                  bVar2 = *pbVar8;
-                  if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-                  pbVar9 = pbVar9 + 1;
-                  pbVar8 = pbVar8 + 1;
-                } while (pbVar9 != &lbl_821537F8);
-                if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-                  iVar6 = *piStack_cc;
-                  piVar10 = piStack_cc;
-                  goto LAB_82e5f6d8;
-                }
-              }
+            hr = pStream->vt->GetMediaType(pStream, &pMediaType);
+            if (hr < 0) {
+                break;
             }
-          }
-          if (piStack_cc != (int *)0x0) {
-            (**(code **)(*piStack_cc + 8))();
-            piStack_cc = (int *)0x0;
-          }
-          uVar14 = uVar14 + 1;
-        } while ((uVar14 & 0xffffffff) < (ulonglong)uStack_bc);
-      }
-      if (iVar5 >= 0) {
-        uVar15 = 0;
-        ppiVar18 = &piStack_a0;
-        piStack_a0 = piVar12;
-        piStack_9c = piVar13;
-        piStack_98 = piVar11;
-        piStack_94 = piVar10;
-        do {
-          if (*ppiVar18 != (int *)0x0) {
-            iVar5 = fn_82E5E628(*ppiVar18,0);
-            if (iVar5 < 0) goto LAB_82e5f9b8;
-          }
-          uVar15 = uVar15 + 1;
-          ppiVar18 = ppiVar18 + 1;
-        } while (uVar15 <= 3);
-        if (iVar5 >= 0) {
-          uStack_b8 = 0;
-          iVar5 = (**(code **)(*param_1 + 0x9c))(param_1,&uStack_b8);
-          if ((iVar5 >= 0) && (uVar14 = 0, uStack_b8 != 0)) {
-            while (piVar13 != (int *)0x0) {
-              uVar7 = (**(code **)(*piVar13 + 0x88))(piVar13);
-              iVar6 = fn_82E5CF30(param_1,uVar14);
-              if (iVar6 != 0) {
-                iVar5 = (**(code **)(*param_1 + 0xa0))(param_1,uVar14,&piStack_c8);
-                if (iVar5 < 0) break;
-                uStack_c0 = 0;
-                iVar5 = (**(code **)(*piStack_c8 + 0x14))(piStack_c8,&uStack_c0);
-                if (iVar5 < 0) break;
-                bVar3 = false;
-                uVar17 = 0;
-                if (uStack_c0 != 0) {
-                  do {
-                    if (bVar3) break;
-                    auStack_d0[0] = 0;
-                    iStack_b4 = 1;
-                    iVar5 = (**(code **)(*piStack_c8 + 0x18))
-                                      (piStack_c8,uVar17,auStack_d0,&iStack_b4);
-                    if (iVar5 < 0) goto LAB_82e5f9b8;
-                    if (iStack_b4 != 1) {
-                      iVar5 = -0x7fff0001;
-                      break;
+            if (pMediaType == 0) {
+                hr = (int)0xC00D36BB;
+                break;
+            }
+            majorType = lbl_8202E618;
+            hr = pMediaType->vt->GetMajorType(pMediaType, &majorType);
+            if (hr < 0) {
+                break;
+            }
+            if (pMediaType != 0) {
+                pMediaType->vt->Release(pMediaType);
+                pMediaType = 0;
+            }
+            val = 0;
+            hr = fn_82E5E1F0(pStream, (const Guid_82E5F3C0 *)&lbl_8214C2A0, &val, 0);
+            if (hr < 0) {
+                break;
+            }
+            if (memcmp(&lbl_821537A8, &majorType, 16) == 0) {
+                br = val;
+                if (br < minAudio) {
+                    if (pAudio != 0) {
+                        pAudio->vt->Release(pAudio);
                     }
-                    if (uVar7 == auStack_d0[0]) {
-                      bVar3 = true;
+                    minAudio = br;
+                    pAudio = pStream;
+                    pAudio->vt->AddRef(pAudio);
+                }
+            } else if (memcmp(&lbl_821537B8, &majorType, 16) == 0) {
+                br = val;
+                if (br < minVideo) {
+                    if (pVideo != 0) {
+                        pVideo->vt->Release(pVideo);
                     }
-                    uVar17 = uVar17 + 1;
-                  } while ((uVar17 & 0xffffffff) < (ulonglong)uStack_c0);
+                    minVideo = br;
+                    pVideo = pStream;
+                    pVideo->vt->AddRef(pVideo);
                 }
-                if (iVar5 < 0) break;
-                if (bVar3) {
-                  uVar17 = 0;
-                  if (uStack_c0 != 0) {
-                    do {
-                      auStack_d0[0] = 0;
-                      iStack_b4 = 1;
-                      iVar5 = (**(code **)(*piStack_c8 + 0x18))
-                                        (piStack_c8,uVar17,auStack_d0,&iStack_b4);
-                      if (iVar5 < 0) goto LAB_82e5f9b8;
-                      if (iStack_b4 != 1) {
-                        iVar5 = -0x7fff0001;
-                        break;
-                      }
-                      iVar5 = (**(code **)(*param_1 + 0x8c))(param_1,auStack_d0[0],&piStack_cc);
-                      if (iVar5 < 0) goto LAB_82e5f9b8;
-                      iVar5 = fn_82E5E628(piStack_cc,0);
-                      if (iVar5 < 0) goto LAB_82e5f9b8;
-                      if (piStack_cc != (int *)0x0) {
-                        (**(code **)(*piStack_cc + 8))();
-                        piStack_cc = (int *)0x0;
-                      }
-                      uVar17 = uVar17 + 1;
-                    } while ((uVar17 & 0xffffffff) < (ulonglong)uStack_c0);
-                  }
-                  if (iVar5 < 0) break;
+            } else {
+                if (pScript == 0 && memcmp(&lbl_821537D8, &majorType, 16) == 0) {
+                    pScript = pStream;
+                    pScript->vt->AddRef(pScript);
+                } else if (pImage == 0 && memcmp(&lbl_821537E8, &majorType, 16) == 0) {
+                    pImage = pStream;
+                    pImage->vt->AddRef(pImage);
                 }
-                if (piStack_c8 != (int *)0x0) {
-                  (**(code **)(*piStack_c8 + 8))();
-                  piStack_c8 = (int *)0x0;
-                }
-              }
-              uVar14 = uVar14 + 1;
-              if ((ulonglong)uStack_b8 <= (uVar14 & 0xffffffff)) break;
             }
-          }
+            if (pStream != 0) {
+                pStream->vt->Release(pStream);
+                pStream = 0;
+            }
         }
-      }
+
+        if (hr >= 0) {
+            selected[0] = pAudio;
+            selected[1] = pVideo;
+            selected[2] = pScript;
+            selected[3] = pImage;
+            for (i = 0; i < 4; i++) {
+                if (selected[i] != 0) {
+                    hr = fn_82E5E628(selected[i], 0);
+                    if (hr < 0) {
+                        break;
+                    }
+                }
+            }
+
+            if (hr >= 0) {
+                mutexCount = 0;
+                hr = profile->vt->GetMutexCount(profile, &mutexCount);
+                if (hr >= 0) {
+                    for (i = 0; i < mutexCount && pVideo != 0; i++) {
+                        unsigned short vidNum = pVideo->vt->GetStreamNumber(pVideo);
+                        if (fn_82E5CF30(profile, i) != 0) {
+                            int found;
+                            hr = profile->vt->GetMutex(profile, i, &pMutex);
+                            if (hr < 0) {
+                                break;
+                            }
+                            val = 0;
+                            hr = pMutex->vt->GetRecordCount(pMutex, &val);
+                            if (hr < 0) {
+                                break;
+                            }
+                            found = 0;
+                            for (j = 0; j < val && !found; j++) {
+                                unsigned int numStreams;
+                                snum2 = 0;
+                                numStreams = 1;
+                                hr = pMutex->vt->GetStreamsForRecord(pMutex, j, &snum2, &numStreams);
+                                if (hr < 0) {
+                                    break;
+                                }
+                                if (numStreams != 1) {
+                                    hr = (int)0x8000FFFF;
+                                    break;
+                                }
+                                if (vidNum == snum2) {
+                                    found = 1;
+                                }
+                            }
+                            if (hr < 0) {
+                                break;
+                            }
+                            if (found) {
+                                for (j = 0; j < val; j++) {
+                                    unsigned int numStreams;
+                                    snum2 = 0;
+                                    numStreams = 1;
+                                    hr = pMutex->vt->GetStreamsForRecord(pMutex, j, &snum2, &numStreams);
+                                    if (hr < 0) {
+                                        break;
+                                    }
+                                    if (numStreams != 1) {
+                                        hr = (int)0x8000FFFF;
+                                        break;
+                                    }
+                                    hr = profile->vt->GetStreamByNumber(profile, snum2, &pStream);
+                                    if (hr < 0) {
+                                        break;
+                                    }
+                                    hr = fn_82E5E628(pStream, 0);
+                                    if (hr < 0) {
+                                        break;
+                                    }
+                                    if (pStream != 0) {
+                                        pStream->vt->Release(pStream);
+                                        pStream = 0;
+                                    }
+                                }
+                                if (hr < 0) {
+                                    break;
+                                }
+                            }
+                            if (pMutex != 0) {
+                                pMutex->vt->Release(pMutex);
+                                pMutex = 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-LAB_82e5f9b8:
-    if (piStack_cc != (int *)0x0) {
-      (**(code **)(*piStack_cc + 8))();
-      piStack_cc = (int *)0x0;
+
+    if (pStream != 0) {
+        pStream->vt->Release(pStream);
+        pStream = 0;
     }
-    if (piVar12 != (int *)0x0) {
-      (**(code **)(*piVar12 + 8))(piVar12);
+    if (pAudio != 0) {
+        pAudio->vt->Release(pAudio);
     }
-    if (piVar13 != (int *)0x0) {
-      (**(code **)(*piVar13 + 8))(piVar13);
+    if (pVideo != 0) {
+        pVideo->vt->Release(pVideo);
     }
-    if (piVar11 != (int *)0x0) {
-      (**(code **)(*piVar11 + 8))(piVar11);
+    if (pScript != 0) {
+        pScript->vt->Release(pScript);
     }
-    if (piVar10 != (int *)0x0) {
-      (**(code **)(*piVar10 + 8))(piVar10);
+    if (pImage != 0) {
+        pImage->vt->Release(pImage);
     }
-    if (piStack_c4 != (int *)0x0) {
-      (**(code **)(*piStack_c4 + 8))();
-      piStack_c4 = (int *)0x0;
+    if (pMediaType != 0) {
+        pMediaType->vt->Release(pMediaType);
+        pMediaType = 0;
     }
-    if (piStack_c8 != (int *)0x0) {
-      (**(code **)(*piStack_c8 + 8))();
+    if (pMutex != 0) {
+        pMutex->vt->Release(pMutex);
+        pMutex = 0;
     }
-  }
-  return iVar5;
+    return hr;
 }

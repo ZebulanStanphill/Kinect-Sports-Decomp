@@ -1,182 +1,128 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Tuning_823A2780 {
+    float unk0;        /* 0x0 */
+    float holdTime;    /* 0x4 */
+    float bonusTime;   /* 0x8 */
+    float switchDelay; /* 0xC */
+} Tuning_823A2780;
 
-extern int fn_822A0C98();
-extern void fn_82359698();
-extern void fn_82399CB8();
-extern int fn_8239B628();
-extern int fn_8239D7F8();
-extern int fn_8239FF60();
-extern int fn_823A2A40();
-extern int fn_824BD9D8();
-extern float lbl_8218E8E8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float lbl_831CA688;
-extern float ltcg_pool_0_0f;
+typedef struct Table_823A2780 {
+    void **entries; /* 0x0 */
+} Table_823A2780;
 
-void fn_823A2780(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
+typedef struct Crowd_823A2780 {
+    char pad0[0x508];
+    void *cheer; /* 0x508 */
+} Crowd_823A2780;
+
+typedef struct Game_823A2780 {
+    char pad0[0x8];
+    Table_823A2780 *table; /* 0x08 */
+    char padC[0x54 - 0xC];
+    void *target;  /* 0x54 */
+    void *current; /* 0x58 */
+    char pad5C[0x90 - 0x5C];
+    Crowd_823A2780 *crowd; /* 0x90 */
+    char pad94[0xD4 - 0x94];
+    void *replay; /* 0xD4 */
+    char padD8[0x2DC - 0xD8];
+    void *audio; /* 0x2DC */
+    char pad2E0[0x488 - 0x2E0];
+    char cameraOut[0x58]; /* 0x488 */
+    char cameraIn[0x6BC]; /* 0x4E0 */
+    float speed;          /* 0xB9C */
+    float rate;           /* 0xBA0 */
+    float scale;          /* 0xBA4 */
+    float timeScale;      /* 0xBA8 */
+} Game_823A2780;
+
+typedef struct Self_823A2780 {
+    char pad0[0x8];
+    Game_823A2780 *game; /* 0x08 */
+    float cooldown;      /* 0x0C */
+    float elapsed;       /* 0x10 */
+    int waiting;         /* 0x14 */
+    int cheered;         /* 0x18 */
+    int zoomed;          /* 0x1C */
+    float zoomTimer;     /* 0x20 */
+} Self_823A2780;
+
+extern Tuning_823A2780 lbl_831CA688;
+extern int fn_82399CB8(Game_823A2780 *game);
+extern int fn_823A2A40(Self_823A2780 *self);
+extern void fn_8239FF60(void *audio, int cue);
+extern void fn_8239B628(Game_823A2780 *game, void *entry, void *camera);
+extern int fn_822A0C98(void *replay);
+extern int fn_8239D7F8(Game_823A2780 *game, int flag);
+extern void fn_824BD9D8(Crowd_823A2780 *crowd);
+extern void fn_82359698(Game_823A2780 *game, int event);
+
+static __forceinline float Max(float a, float b)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    return a - b >= 0.0f ? a : b;
+}
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r29 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
-    r31 = r3;
-    f31 = f1;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r11) == (0))) goto L_823A27E4;
-    f13 = (double)(*(const float *)(((char *)(r3) + (32))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(float)(f13 - f1);
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = r11 + (40);
-    f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f13 = (f12 >= 0.0) ? f0 : f13;
-    *(float *)(((char *)(r3) + (32))) = (float)(f13);
-L_823A27E4:
-    r11 = (unsigned int)&lbl_831CA688;
-    f13 = (double)(*(const float *)(((char *)(r31) + (32))));
-    r26 = 1;
-    r28 = 0;
-    r27 = (unsigned int)&lbl_831CA688;
-    if (((f13) > (f0))) goto L_823A28B0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    fn_82399CB8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = r3;
-    r3 = r31;
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_823A2A40(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    if (((r3) == (0))) goto L_823A287C;
-    if (((r11) != (0))) goto L_823A28AC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = 10;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (732))));
-    r3 = (unsigned int)fn_8239FF60(r3, r4);
-    f0 = (double)(*(const float *)(((char *)(r27) + (12))));
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r26);
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = r30;
-    r5 = r3 + (1248);
-    r3 = (unsigned int)fn_8239B628(r3, r4, r5);
-    f12 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f13 = (double)(*(const float *)(((char *)(r27) + (8))));
-    f13 = (double)(float)(f12 + f13);
-    *(float *)(((char *)(r31) + (12))) = (float)(f13);
-    goto L_823A28AC;
-L_823A287C:
-    if (((r11) == (0))) goto L_823A28AC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = 9;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (732))));
-    r3 = (unsigned int)fn_8239FF60(r3, r4, r5);
-    f0 = (double)(*(const float *)(((char *)(r27) + (12))));
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r28);
-    *(float *)(((char *)(r31) + (32))) = (float)(f0);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r4 = r30;
-    r5 = r3 + (1160);
-    r3 = (unsigned int)fn_8239B628(r3, r4, r5);
-L_823A28AC:
-L_823A28B0:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (88))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (84))));
-    if (((r11) == (r10))) goto L_823A28CC;
-    if (((r11) != (0))) goto L_823A2A30;
-L_823A28CC:
-    f13 = (double)(*(const float *)(((char *)(r31) + (16))));
-    f13 = (double)(float)(f31 + f13);
-    *(float *)(((char *)(r31) + (16))) = (float)(f13);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (212))));
-    r3 = (unsigned int)fn_822A0C98(r3);
-    if (((r3) != (0))) goto L_823A28FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (144))));
-    r30 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1288))));
-    if (((r11) == (0))) goto L_823A2900;
-L_823A28FC:
-    r30 = r26;
-L_823A2900:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r11) == (0))) goto L_823A2934;
-    r4 = 1;
-    r3 = r9;
-    r3 = (unsigned int)fn_8239D7F8(r3, r4, r5);
-    if (((r3) != (0))) goto L_823A2970;
-    r11 = (unsigned int)&lbl_8218E8E8;
-    f12 = (double)(*(const float *)((&lbl_8218E8E8)));
-    if (((f13) <= (f12))) goto L_823A2970;
-    goto L_823A296C;
-L_823A2934:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    if (((r11) != (0))) goto L_823A2964;
-    if (((r30) != (0))) goto L_823A295C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (144))));
-    r3 = (unsigned int)fn_824BD9D8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r26);
-    goto L_823A2970;
-L_823A295C:
-    if (((r11) == (0))) goto L_823A2970;
-L_823A2964:
-    if (((r30) != (0))) goto L_823A2970;
-L_823A296C:
-    r28 = r26;
-L_823A2970:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r11) == (0))) goto L_823A29B4;
-    f13 = (double)(*(const float *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(float)(f13 - f31);
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = r11 + (40);
-    f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f13 = (f12 >= 0.0) ? f0 : f13;
-    *(float *)(((char *)(r31) + (12))) = (float)(f13);
-L_823A29B4:
-    if (((r28) == (0))) goto L_823A2A30;
-    if (((r30) != (0))) goto L_823A2A30;
-    f13 = (double)(*(const float *)(((char *)(r31) + (12))));
-    if (((f13) <= (f0))) goto L_823A29E0;
-    f13 = (double)(*(const float *)(((char *)(r31) + (16))));
-    f0 = (double)(*(const float *)(((char *)(r27) + (4))));
-    if (((f13) <= (f0))) goto L_823A2A30;
-L_823A29E0:
-    r9 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_821954B0;
-    f11 = (double)(*(const float *)(((char *)(r11) + (2972))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (2984))));
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (320))));
-    f11 = (double)(float)(f0 / f11);
-    *(float *)(((char *)(r11) + (2980))) = (float)(f0);
-    *(float *)(((char *)(r11) + (2976))) = (float)(f11);
-    if (((f13) < (f12))) goto L_823A2A30;
-    f0 = (double)(*(const float *)(((char *)(r10) + (392))));
-    if (((f13) > (f0))) goto L_823A2A30;
-    r4 = 16;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    fn_82359698(r3, r4);
-L_823A2A30:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return;
+static __forceinline void CountDown(float *timer, float dt)
+{
+    if (*(unsigned int *)timer != 0) {
+        *timer = Max(0.0f, *timer - dt);
+    }
+}
+
+void fn_823A2780(Self_823A2780 *self, float dt)
+{
+    Game_823A2780 *game;
+    int busy;
+    int ready;
+
+    CountDown(&self->zoomTimer, dt);
+    ready = 0;
+    if (self->zoomTimer <= 0.0f) {
+        int index = fn_82399CB8(self->game);
+        void **entries = self->game->table->entries;
+        void *entry = entries[index];
+
+        if (fn_823A2A40(self) != 0) {
+            if (self->zoomed == 0) {
+                fn_8239FF60(self->game->audio, 10);
+                self->zoomed = 1;
+                self->zoomTimer = lbl_831CA688.switchDelay;
+                fn_8239B628(self->game, entry, self->game->cameraIn);
+                self->cooldown = self->cooldown + lbl_831CA688.bonusTime;
+            }
+        } else if (self->zoomed != 0) {
+            fn_8239FF60(self->game->audio, 9);
+            self->zoomed = 0;
+            self->zoomTimer = lbl_831CA688.switchDelay;
+            fn_8239B628(self->game, entry, self->game->cameraOut);
+        }
+    }
+    game = self->game;
+    if (game->current != game->target && game->current != 0) {
+        return;
+    }
+    self->elapsed += dt;
+    if (fn_822A0C98(game->replay) != 0 || game->crowd->cheer != 0) {
+        busy = 1;
+    } else {
+        busy = 0;
+    }
+    if (self->waiting != 0) {
+        if (fn_8239D7F8(game, 1) == 0 && self->elapsed > 0.5f) {
+            ready = 1;
+        }
+    } else if (self->cheered == 0 && busy == 0) {
+        fn_824BD9D8(game->crowd);
+        self->cheered = 1;
+    } else if (self->cheered != 0 && busy == 0) {
+        ready = 1;
+    }
+    CountDown(&self->cooldown, dt);
+    if (ready != 0 && busy == 0 && (self->cooldown <= 0.0f || self->elapsed > lbl_831CA688.holdTime)) {
+        game = self->game;
+        game->scale = 1.0f;
+        game->rate = 1.0f / game->speed;
+        if (game->timeScale >= 0.999f && game->timeScale <= 1.001f) {
+            fn_82359698(self->game, 16);
+        }
+    }
 }

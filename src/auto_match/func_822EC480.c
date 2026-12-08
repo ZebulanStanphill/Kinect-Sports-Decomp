@@ -1,84 +1,59 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_82192730[];
-extern double lbl_821954B0;
-extern float lbl_831CD138;
-extern float ltcg_pool_0_0f;
+typedef struct Owner_822EC480 {
+    char pad00[0x2c];
+    int mode; /* 0x2c */
+    char pad30[0x50];
+    __vector4 position; /* 0x80 */
+} Owner_822EC480;
 
-void fn_822EC480(unsigned int r3, unsigned int r4, double f1)
+typedef struct Obj_822EC480 {
+    char pad00[0xc];
+    Owner_822EC480 *owner; /* 0x0c */
+} Obj_822EC480;
+
+extern float lbl_82192730[];
+extern float lbl_831CD138[];
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11;
-    double f0, f9, f10, f11, f12, f13;
-    __vector4 v0, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r10 = (unsigned int)&lbl_82192730;
-    r9 = 128;
-    *(float *)((stack + (36))) = (float)(f1);
-    r8 = ((unsigned int)stack) + (-16);
-    r10 = (unsigned int)&lbl_82192730;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    *(__vector4 *)(r8) = v0;
-    f12 = (double)(*(const float *)(((char *)(r10) + (4))));
-    if (((r7) != (0))) goto L_822EC4C8;
-    f0 = (double)(*(const float *)((stack + (-8))));
-    f13 = (double)(*(const float *)((stack + (-16))));
-    f0 = (double)(float)(f0 * f12);
-    *(float *)((stack + (-8))) = (float)(f0);
-    f0 = (double)(float)(f13 * f12);
-    goto L_822EC4CC;
-L_822EC4C8:
-    f0 = (double)(*(const float *)((stack + (-16))));
-L_822EC4CC:
-    r11 = (unsigned int)&lbl_831CD138;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_831CD138;
-    r6 = ((unsigned int)stack) + (36);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (44))));
-    r7 = ((unsigned int)stack) + (-32);
-    f11 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = (unsigned int)&lbl_821954B0;
-    f13 = (double)(*(const float *)(((char *)(r8) + (28))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = (-f13);
-    v13 = __lvlx((const void *)(r6), (int)(0));
-    r8 = r11 + (40);
-    r11 = r11 + (40);
-    r5 = ((unsigned int)stack) + (-16);
-    f9 = (double)(float)(f0 - f10);
-    r4 = ((((r6 << 27) | (r6 >> 5))) & 0x00000004u);
-    r6 = ((((r6 << 30) | (r6 >> 2))) & 0x00000004u);
-    r6 = (r4 | r6);
-    f9 = (double)(*(const float *)(((const char *)(r8) + (int)(r6))));
-    f0 = (f9 >= 0.0) ? f0 : f10;
-    f10 = (double)(float)(f0 - f13);
-    r6 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
-    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
-    r10 = (r6 | r8);
-    f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f11 >= 0.0) ? f13 : f0;
-    *(float *)((stack + (-32))) = (float)(f0);
-    v0 = __lvlx((const void *)(r7), (int)(0));
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v13 = __vrlimi(v13, v12, 0x4, 3);
-    v0 = __vrlimi(v0, v12, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x3, 2);
-    *(__vector4 *)(r5) = v0;
-    if (((r10) != (0))) goto L_822EC594;
-    r11 = ((unsigned int)stack) + (-16);
-    f0 = (double)(*(const float *)((stack + (-16))));
-    f13 = (double)(*(const float *)((stack + (-8))));
-    f0 = (double)(float)(f0 * f12);
-    f13 = (double)(float)(f13 * f12);
-    *(float *)((stack + (-16))) = (float)(f0);
-    *(float *)((stack + (-8))) = (float)(f13);
-    v0 = *(const __vector4 *)(r11);
-L_822EC594:
-    *(__vector4 *)(r3) = v0;
-    return;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline float Clamp(float value, float low, float high)
+{
+    value = value - low >= 0.0f ? value : low;
+    return value - high >= 0.0f ? high : value;
+}
+
+__vector4 *fn_822EC480(__vector4 *result, Obj_822EC480 *self, float height)
+{
+    __vector4 v;
+    float k;
+    float limit;
+    float x;
+
+    v = self->owner->position;
+    k = lbl_82192730[1];
+    if (self->owner->mode == 0) {
+        v.vector4_f32[0] *= k;
+        v.vector4_f32[2] *= k;
+    }
+    limit = lbl_831CD138[7];
+    x = Clamp(v.vector4_f32[0], -limit, limit);
+    v = VectorSet(x, 0.0f, height, 0.0f);
+    if (self->owner->mode == 0) {
+        v.vector4_f32[0] *= k;
+        v.vector4_f32[2] *= k;
+    }
+    *result = v;
+    return result;
 }

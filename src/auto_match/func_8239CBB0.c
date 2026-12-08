@@ -1,86 +1,99 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822ABA88();
+typedef struct Map_8239CBB0 Map_8239CBB0;
+
+typedef struct Registry_8239CBB0 {
+    Map_8239CBB0 **maps; /* 0x0 */
+    char pad4[0xc];
+    int current;         /* 0x10 */
+} Registry_8239CBB0;
+
+typedef struct Registries_8239CBB0 {
+    Registry_8239CBB0 *players; /* 0x0 */
+    Registry_8239CBB0 *visuals; /* 0x4 */
+} Registries_8239CBB0;
+
+typedef struct World_8239CBB0 {
+    Registries_8239CBB0 *registries; /* 0x0 */
+} World_8239CBB0;
+
+typedef struct Stats_8239CBB0 {
+    char pad0[0xa4];
+    float strength;  /* 0xa4 */
+    char padA8[0x274 - 0xa8];
+    float reach;     /* 0x274 */
+    char pad278[0x8bc - 0x278];
+    float scale;     /* 0x8bc */
+} Stats_8239CBB0;
+
+typedef struct Player_8239CBB0 {
+    char pad0[0x14];
+    Stats_8239CBB0 *stats; /* 0x14 */
+    char pad18[0x80 - 0x18];
+    __vector4 position;    /* 0x80 */
+} Player_8239CBB0;
+
+typedef struct Marker_8239CBB0 {
+    char pad0[0x30];
+    __vector4 position; /* 0x30 */
+    int visible;        /* 0x40 */
+} Marker_8239CBB0;
+
+typedef struct Visual_8239CBB0 {
+    char pad0[0x70];
+    Marker_8239CBB0 marker; /* 0x70 */
+} Visual_8239CBB0;
+
+typedef struct Entity_8239CBB0 {
+    char pad0[0x118];
+    Visual_8239CBB0 *visual; /* 0x118 */
+} Entity_8239CBB0;
+
+typedef struct Self_8239CBB0 {
+    char pad0[8];
+    World_8239CBB0 *world; /* 0x8 */
+    char padC[0x86c - 0xc];
+    float timer;           /* 0x86c */
+} Self_8239CBB0;
+
 extern float lbl_8218E8E8;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
 
-void fn_8239CBB0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+extern void *fn_822ABA88(Map_8239CBB0 *map, unsigned int key);
+
+static __forceinline Map_8239CBB0 *CurrentMap(Registry_8239CBB0 *registry)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v12, v13;
+    return registry->maps[registry->current];
+}
 
-    f13 = (double)(*(const float *)(((char *)(r3) + (2156))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f12 = (double)(float)(f13 - f1);
-    r10 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = r11 + (40);
-    r11 = r11 + (40);
-    f0 = (double)(*(const float *)((r8)));
-    r7 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
-    r9 = (r7 | r9);
-    f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
-    f12 = (f11 >= 0.0) ? f12 : f0;
-    f11 = (double)(float)(f12 - f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
-    r10 = (r9 | r10);
-    f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f13 = (f11 >= 0.0) ? f13 : f12;
-    *(float *)(((char *)(r3) + (2156))) = (float)(f13);
-    if (((f13) <= (f0))) goto L_8239CCE0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r10 = 128;
-    r9 = (unsigned int)(*(const unsigned int *)((r7)));
-    r6 = (unsigned int)&lbl_8218E8E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    r7 = ((unsigned int)stack) + (96);
-    r11 = (r11 << 2);
-    f11 = (double)(*(const float *)(((char *)(r5) + (628))));
-    f12 = (double)(*(const float *)(((char *)(r5) + (2236))));
-    f12 = (double)(float)(f12 * f11);
-    f11 = (double)(*(const float *)(((char *)(r5) + (164))));
-    v0 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    *(__vector4 *)(r7) = v0;
-    f13 = (double)(*(const float *)((stack + (100))));
-    f12 = (double)(float)(f12 * f11);
-    f0 = (double)(float)(f12 * f0 + f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (96);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    r8 = ((unsigned int)stack) + (104);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (280))));
-    r7 = 48;
-    r11 = r11 + (112);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r10 = 1;
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v13 = __lvlx((const void *)(r8), (int)(0));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    *(unsigned int *)(((char *)(r11) + (64))) = (unsigned int)(r10);
-    v12 = __vrlimi(v12, v13, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (48))) = v12;
-L_8239CCE0:
-    return;
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+void fn_8239CBB0(Self_8239CBB0 *self, float elapsed)
+{
+    float timer = self->timer;
+    float left = timer - elapsed;
+
+    left = left >= 0.0f ? left : 0.0f;
+    self->timer = left - timer >= 0.0f ? timer : left;
+    if (self->timer > 0.0f) {
+        Registries_8239CBB0 *registries = self->world->registries;
+        Registry_8239CBB0 *visuals = registries->visuals;
+        Player_8239CBB0 *player = (Player_8239CBB0 *)fn_822ABA88(CurrentMap(registries->players), 0);
+        Stats_8239CBB0 *stats = player->stats;
+        __vector4 position = player->position;
+        float height = stats->scale * stats->reach * stats->strength * lbl_8218E8E8 + position.y;
+        Entity_8239CBB0 *entity = (Entity_8239CBB0 *)fn_822ABA88(CurrentMap(visuals), 0);
+        Marker_8239CBB0 *marker = &entity->visual->marker;
+
+        marker->visible = 1;
+        marker->position = VectorSet(position.x, height, position.z, 0.0f);
+    }
 }

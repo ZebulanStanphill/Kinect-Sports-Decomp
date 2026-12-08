@@ -1,54 +1,60 @@
-unsigned __int64 fn_82F06C90(int param_1,unsigned __int64 *param_2,unsigned __int64 *param_3,unsigned __int64 *param_4)
+typedef struct State_82F06C90 {
+    char reserved[0x1c28];
+    int activeBlock;
+} State_82F06C90;
 
+typedef struct Block_82F06C90 {
+    unsigned __int64 words[4];
+} Block_82F06C90;
+
+typedef struct Pair_82F06C90 {
+    unsigned __int64 first;
+    unsigned __int64 second;
+} Pair_82F06C90;
+
+int fn_82F06C90(State_82F06C90 *self, unsigned __int64 *blocks, unsigned __int64 *history,
+                unsigned __int64 *pending)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 *puVar2;
-  
-  if (*(int *)(param_1 + 0x1c28) < 1) {
-    return 0;
-  }
-  if (param_3 != (unsigned __int64 *)0x0) {
-    *param_3 = param_3[2];
-    param_3[1] = param_3[3];
-    param_4[1] = param_4[3];
-    *param_4 = param_4[2];
-  }
-  puVar2 = param_2 + 4;
-  if (*(int *)(param_1 + 0x1c28) != 1) {
-    if (*(int *)(param_1 + 0x1c28) != 2) {
-      uVar1 = param_2[0xc];
-      param_2[8] = uVar1;
-      *puVar2 = uVar1;
-      *param_2 = uVar1;
-      uVar1 = param_2[0xd];
-      param_2[9] = uVar1;
-      param_2[5] = uVar1;
-      param_2[1] = uVar1;
-      uVar1 = param_2[0xe];
-      param_2[10] = uVar1;
-      param_2[6] = uVar1;
-      param_2[2] = uVar1;
-      uVar1 = param_2[0xf];
-      param_2[0xb] = uVar1;
-      param_2[7] = uVar1;
-      param_2[3] = uVar1;
-      return 1;
+    if (self->activeBlock > 0) {
+        unsigned __int64 *second;
+        unsigned __int64 *third;
+        unsigned __int64 *fourth;
+        if (history) {
+            unsigned __int64 a = history[2];
+            unsigned __int64 b = history[3];
+            history[0] = a;
+            history[1] = b;
+            b = pending[3];
+            a = pending[2];
+            pending[0] = a;
+            pending[1] = b;
+        }
+        second = blocks + 4;
+        third = second + 4;
+        fourth = third + 4;
+        {
+            unsigned __int64 *last = blocks + 1;
+            switch (self->activeBlock) {
+            case 1:
+                blocks[0] = *second++;
+                blocks[1] = *second++;
+                *++last = *second++;
+                last[1] = *second++;
+                break;
+            case 2:
+                blocks[0] = *second++ = *third++;
+                blocks[1] = *second++ = *third++;
+                *++last = *second++ = *third++;
+                last[1] = *second++ = *third++;
+                break;
+            default:
+                blocks[0] = *second++ = *third++ = *fourth++;
+                blocks[1] = *second++ = *third++ = *fourth++;
+                *++last = *second++ = *third++ = *fourth++;
+                last[1] = *second++ = *third++ = *fourth++;
+            }
+        }
+        return 1;
     }
-    uVar1 = param_2[8];
-    *puVar2 = uVar1;
-    *param_2 = uVar1;
-    param_2[5] = param_2[9];
-    param_2[1] = param_2[9];
-    param_2[6] = param_2[10];
-    param_2[2] = param_2[10];
-    param_2[7] = param_2[0xb];
-    param_2[3] = param_2[0xb];
-    return 1;
-  }
-  *param_2 = *puVar2;
-  param_2[1] = param_2[5];
-  param_2[2] = param_2[6];
-  param_2[3] = param_2[7];
-  return 1;
+    return 0;
 }
-

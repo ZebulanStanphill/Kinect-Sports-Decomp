@@ -1,127 +1,124 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82C28858 Node_82C28858;
+struct Node_82C28858 {
+    int key;
+    unsigned int refs;
+    Node_82C28858 *next;
+    Node_82C28858 *prev;
+};
+typedef struct Sink_82C28858 Sink_82C28858;
+struct Sink_82C28858 {
+    void *f0;
+    void *f4;
+    int (*release)(Sink_82C28858 *, int);
+};
+typedef struct {
+    int pad[12];
+    unsigned __int64 f30;
+    int f38;
+    int pad2[3];
+    void *pool;
+    Sink_82C28858 *sink;
+    int pad3[17];
+    Node_82C28858 *nodes;
+} State_82C28858;
+typedef struct {
+    int pad[11];
+    State_82C28858 *state;
+} Ctx_82C28858;
+typedef struct {
+    int pad[4];
+    unsigned __int64 offset;
+    int pad2[1];
+    unsigned int count;
+} Req_82C28858;
+extern int fn_82C27A68(Ctx_82C28858 *, Req_82C28858 *, int *);
+extern int fn_82C28608(Ctx_82C28858 *, Req_82C28858 *, int *, int *);
+extern int fn_82C280E8(Ctx_82C28858 *, unsigned __int64, Node_82C28858 **, int *);
+extern int fn_82C297F8(Ctx_82C28858 *, unsigned __int64, Node_82C28858 **, int *);
+extern int fn_82C27898(Ctx_82C28858 *, Req_82C28858 *);
+extern int fn_82C10B28(void *, int, Node_82C28858 **);
 
-extern unsigned __int64 fn_82C10B28();
-extern int fn_82C27898();
-extern int fn_82C27A68();
-extern unsigned __int64 fn_82C280E8();
-extern int fn_82C28608();
-extern int fn_82C297F8();
-
-/* WARNING: Inlined function: __savegprlr_27 */
-/* WARNING: Type propagation algorithm not settling */
-
-uint fn_82C28858(void *param_1,void *param_2)
-
+int fn_82C28858(Ctx_82C28858 *self, Req_82C28858 *req)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 *puStack_50;
-  int iStack_4c;
-  int aiStack_48 [6];
-  
-  iVar1 = *(int *)((int)param_1 + 0x2c);
-  aiStack_48[0] = 0;
-  puStack_50 = (undefined4 *)0x0;
-  aiStack_48[2] = 0;
-  iStack_4c = 0;
-  aiStack_48[1] = 0;
-  uVar3 = fn_82C27A68(param_1,param_2,aiStack_48);
-  if ((int)uVar3 >= 0) {
-    if (aiStack_48[0] == 0) {
-      uVar3 = 0xffffffff80500009;
+    State_82C28858 *st = self->state;
+    State_82C28858 *s;
+    int a = 0;
+    Node_82C28858 *node = 0;
+    int b = 0;
+    int found = 0;
+    int c = 0;
+    Node_82C28858 *next;
+    int hr;
+
+    hr = fn_82C27A68(self, req, &a);
+    if (hr < 0) {
+        return hr;
     }
-    else {
-      if (*(int *)((int)param_2 + 0x1c) != 0) {
+    if (a == 0) {
+        return 0x80500009;
+    }
+    if (req->count > 0) {
         do {
-          uVar3 = fn_82C28608(param_1,param_2,aiStack_48 + 2,aiStack_48 + 1);
-          if ((int)uVar3 < 0) {
-            return uVar3;
-          }
-        } while ((int)uVar3 != 0x500001);
-      }
-      uVar5 = *(ulonglong *)((int)param_2 + 0x10);
-      uVar3 = fn_82C280E8((int)param_1,uVar5,&puStack_50,&iStack_4c);
-      if ((int)uVar3 >= 0) {
-        if (iStack_4c == 0) {
-          iStack_4c = 0;
-          puStack_50 = (undefined4 *)0x0;
-          iVar4 = fn_82C297F8(param_1,uVar5,&puStack_50,&iStack_4c);
-          if (iVar4 < 0) {
-            return (longlong)iVar4;
-          }
-        }
-        puStack_50[1] = puStack_50[1] + -1;
-        if (iStack_4c == 0) {
-          uVar3 = 0xffffffff80500008;
-        }
-        else {
-          iVar4 = fn_82C27898(param_1,param_2);
-          uVar3 = (ulonglong)iVar4;
-          if (iVar4 >= 0) {
-            iVar4 = *(int *)((int)param_1 + 0x2c);
-            uVar3 = 0;
-            puVar2 = *(undefined4 **)(iVar4 + 0x94);
-            if (*(undefined4 **)(iVar4 + 0x94) == (undefined4 *)0x0) {
-              *(undefined8 *)(iVar1 + 0x30) = 0;
-              *(undefined4 *)(iVar1 + 0x38) = 0;
+            hr = fn_82C28608(self, req, &b, &c);
+            if (hr < 0) {
+                return hr;
             }
-            else {
-              do {
-                do {
-                  puStack_50 = puVar2;
-                  if (puStack_50 == (undefined4 *)0x0) {
-                    if ((int)uVar3 < 0) {
-                      return uVar3;
-                    }
-                    *(undefined8 *)(iVar1 + 0x30) = 0;
-                    *(undefined4 *)(iVar1 + 0x38) = 0;
-                    return uVar3;
-                  }
-                  puVar2 = (undefined4 *)puStack_50[2];
-                } while (puStack_50[1] != 1);
-                uVar3 = (**(code **)(*(int *)(iVar4 + 0x4c) + 8))
-                                  (*(int *)(iVar4 + 0x4c),*puStack_50);
-                if ((int)uVar3 < 0) {
-                  return uVar3;
-                }
-                if (puStack_50 == *(undefined4 **)(iVar4 + 0x94)) {
-                  *(undefined4 *)(iVar4 + 0x94) = puStack_50[2];
-                }
-                if (puStack_50[3] != 0) {
-                  *(undefined4 *)(puStack_50[3] + 8) = puStack_50[2];
-                }
-                if (puStack_50[2] != 0) {
-                  *(undefined4 *)(puStack_50[2] + 0xc) = puStack_50[3];
-                }
-                uVar3 = fn_82C10B28((ulonglong)*(uint *)(iVar4 + 0x48),0x1d,&puStack_50);
-              } while ((int)uVar3 >= 0);
-            }
-          }
-        }
-      }
+        } while (hr != 0x500001);
     }
-  }
-  return uVar3;
+    hr = fn_82C280E8(self, req->offset, &node, &found);
+    if (hr < 0) {
+        return hr;
+    }
+    if (found == 0) {
+        found = 0;
+        node = 0;
+        hr = fn_82C297F8(self, req->offset, &node, &found);
+        if (hr < 0) {
+            return hr;
+        }
+    }
+    node->refs--;
+    if (found == 0) {
+        return 0x80500008;
+    }
+    hr = fn_82C27898(self, req);
+    if (hr < 0) {
+        return hr;
+    }
+    s = self->state;
+    hr = 0;
+    node = 0;
+    if (s->nodes == 0) {
+        st->f30 = 0;
+        st->f38 = 0;
+        return hr;
+    }
+    for (node = s->nodes; node != 0; node = next) {
+        next = node->next;
+        if (node->refs == 1) {
+            hr = s->sink->release(s->sink, node->key);
+            if (hr < 0) {
+                return hr;
+            }
+            if (node == s->nodes) {
+                s->nodes = node->next;
+            }
+            if (node->prev != 0) {
+                node->prev->next = node->next;
+            }
+            if (node->next != 0) {
+                node->next->prev = node->prev;
+            }
+            hr = fn_82C10B28(s->pool, 0x1d, &node);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+    }
+    if (hr < 0) {
+        return hr;
+    }
+    st->f30 = 0;
+    st->f38 = 0;
+    return hr;
 }

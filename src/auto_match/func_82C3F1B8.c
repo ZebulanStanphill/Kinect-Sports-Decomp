@@ -1,78 +1,104 @@
-extern int fn_82F68CC0();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void *memcpy(void *, const void *, unsigned int);
 
+typedef struct Hist_82C3F1B8 {
+  int n;
+  int f4;
+  int f8;
+  char pad_c[0x1e - 0xc];
+  short f1e;
+  int idx;
+  int *arr4;
+  short *arr2;
+  char pad_2c[4];
+  short *sums;
+} Hist_82C3F1B8;
+typedef struct Cfg_82C3F1B8 {
+  char pad[0x2d0];
+  int hi;
+  int lo;
+} Cfg_82C3F1B8;
 
-void fn_82C3F1B8(int param_1,int *param_2,__int64 param_3,__int64 param_4)
-
+void fn_82C3F1B8(Cfg_82C3F1B8 *cfg, Hist_82C3F1B8 *h, int a, int b)
 {
-  int iVar1;
-  int iVar2;
-  short *psVar3;
-  int iVar4;
-  short *psVar5;
-  unsigned short uVar6;
-  int iVar7;
-  
-  iVar1 = param_2[10];
-  iVar2 = param_2[9];
-  if (param_3 - param_4 < 1) {
-    if (((int)(param_3 - param_4) < 0) && (iVar7 = 0, 0 < *param_2)) {
-      psVar5 = (short *)(param_2[0xc] + -2);
-      do {
-        psVar3 = psVar5 + 1;
-        iVar4 = param_2[8] + iVar7;
-        iVar7 = iVar7 + 1;
-        psVar5 = psVar5 + 1;
-        *psVar5 = *psVar3 - *(short *)(iVar4 * 2 + iVar1);
-      } while (iVar7 < *param_2);
-    }
-  }
-  else {
-    iVar7 = 0;
-    if (0 < *param_2) {
-      psVar5 = (short *)(param_2[0xc] + -2);
-      do {
-        psVar3 = psVar5 + 1;
-        iVar4 = param_2[8] + iVar7;
-        iVar7 = iVar7 + 1;
-        psVar5 = psVar5 + 1;
-        *psVar5 = *(short *)(iVar4 * 2 + iVar1) + *psVar3;
-      } while (iVar7 < *param_2);
-    }
-  }
-  if (param_2[8] == 0) {
-    fn_82F68CC0(*param_2 * 4 + iVar2,iVar2);
-    fn_82F68CC0(*param_2 * 2 + iVar1,iVar1);
-    param_2[8] = *param_2 + -1;
-  }
-  else {
-    param_2[8] = param_2[8] + -1;
-  }
-  iVar7 = (int)param_3;
-  if (*(int *)(param_1 + 0x2d0) < iVar7) {
-    *(int *)(param_2[8] * 4 + iVar2) = *(int *)(param_1 + 0x2d0);
-  }
-  else if (iVar7 < *(int *)(param_1 + 0x2d4)) {
-    *(int *)(param_2[8] * 4 + iVar2) = *(int *)(param_1 + 0x2d4);
-  }
-  else {
-    *(int *)(param_2[8] * 4 + iVar2) = iVar7;
-  }
-  if (iVar7 < 1) {
-    if (iVar7 < 0) {
-      *(short *)(param_2[8] * 2 + iVar1) = -*(short *)((int)param_2 + 0x1e);
-      goto LAB_82c3f344;
-    }
-    uVar6 = 0;
-  }
-  else {
-    uVar6 = *(unsigned short *)((int)param_2 + 0x1e);
-  }
-  *(unsigned short *)(param_2[8] * 2 + iVar1) = uVar6;
-LAB_82c3f344:
-  iVar2 = (param_2[2] + param_2[8]) * 2;
-  *(short *)(iVar2 + iVar1) = *(short *)(iVar2 + iVar1) >> 2;
-  iVar2 = (param_2[1] + param_2[8]) * 2;
-  *(short *)(iVar2 + iVar1) = *(short *)(iVar2 + iVar1) >> 1;
-  return;
-}
+  short *sums = h->sums;
+  short *arr2 = h->arr2;
+  int *arr4 = h->arr4;
+  int i;
+  short *p;
 
+  if (a - b > 0) {
+    i = 0;
+    if (0 < h->n) {
+      p = sums - 1;
+      do {
+        short t = p[1];
+        int k = h->idx + i;
+        i++;
+        p[1] = arr2[k] + t;
+        p++;
+      } while (i < h->n);
+    }
+  } else if (a - b < 0) {
+    i = 0;
+    if (0 < h->n) {
+      p = sums - 1;
+      do {
+        short t = p[1];
+        int k = h->idx + i;
+        i++;
+        p[1] = t - arr2[k];
+        p++;
+      } while (i < h->n);
+    }
+  }
+  if (h->idx == 0) {
+    memcpy(arr4 + h->n, arr4, h->n * 4);
+    memcpy(arr2 + h->n, arr2, h->n * 2);
+    h->idx = h->n - 1;
+  } else {
+    h->idx = h->idx - 1;
+  }
+  if (a > cfg->hi) {
+    arr4[h->idx] = cfg->hi;
+  } else if (a < cfg->lo) {
+    arr4[h->idx] = cfg->lo;
+  } else {
+    arr4[h->idx] = a;
+  }
+  if (a > 0) {
+    arr2[h->idx] = h->f1e;
+  } else if (a < 0) {
+    arr2[h->idx] = -h->f1e;
+  } else {
+    arr2[h->idx] = 0;
+  }
+  arr2[h->f8 + h->idx] = arr2[h->f8 + h->idx] >> 2;
+  arr2[h->f4 + h->idx] = arr2[h->f4 + h->idx] >> 1;
+}

@@ -1,105 +1,76 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct RateControl_82E94250 {
+    char pad0000[0x2e0];
+    __int64 frameMode; /* 0x2e0 */
+    char pad02e8[0x74e4];
+    int denominator; /* 0x77cc */
+    char pad77d0[8];
+    int numerator; /* 0x77d8 */
+    char pad77dc[4];
+    double ratio;    /* 0x77e0 */
+    int scaleValid;  /* 0x77e8 */
+    int pad77ec;
+    int ratioValid; /* 0x77f0 */
+    char pad77f4[0x20];
+    int driftEnabled; /* 0x7814 */
+    int pad7818;
+    int driftValid; /* 0x781c */
+    char pad7820[0x10];
+    double actualTime; /* 0x7830 */
+    double targetTime; /* 0x7838 */
+    char pad7840[0x10];
+    double driftRate; /* 0x7850 */
+    int lastQuantizer; /* 0x7858 */
+    int prevQuantizer; /* 0x785c */
+    float lastTarget;  /* 0x7860 */
+    float prevTarget;  /* 0x7864 */
+    float linear;      /* 0x7868 */
+    float quadratic;   /* 0x786c */
+} RateControl_82E94250;
 
-extern int fn_82F655D8();
+double fn_82F655D8(double x, double y);
 
-void fn_82E94250(int param_1,undefined8 param_2,int param_3,float param_4)
-
+void fn_82E94250(RateControl_82E94250 *self, float target, int quantizer)
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  double dVar10;
-  
-  iVar2 = *(int *)(param_1 + 0x7858);
-  if (param_3 == iVar2) {
-    return;
-  }
-  uVar1 = *(undefined4 *)(param_1 + 0x7860);
-  *(float *)(param_1 + 0x7860) = (float)param_4;
-  *(int *)(param_1 + 0x7858) = param_3;
-  *(undefined4 *)(param_1 + 0x7864) = uVar1;
-  *(int *)(param_1 + 0x785c) = iVar2;
-  if (*(int *)(param_1 + 0x7814) != 0) {
-    if (((*(int *)(param_1 + 0x77e8) != 0) && (*(int *)(param_1 + 0x781c) != 0)) &&
-       (*(int *)(param_1 + 0x77f0) != 0)) {
-      dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_1 + 0x77d8) /
-                                   (double)(longlong)*(int *)(param_1 + 0x77cc),
-                                   *(double *)(param_1 + 0x77e0) - 1.0);
-      *(float *)(param_1 + 0x7864) =
-           (float)(dVar10 * (double)*(float *)(param_1 + 0x7864) +
-                  (*(double *)(param_1 + 0x7830) - *(double *)(param_1 + 0x7838)) *
-                  *(double *)(param_1 + 0x7850));
-      goto LAB_82e943bc;
-    }
-    if ((*(int *)(param_1 + 0x7814) != 0) && (*(int *)(param_1 + 0x781c) != 0)) {
-      *(float *)(param_1 + 0x7864) =
-           (float)((*(double *)(param_1 + 0x7830) - *(double *)(param_1 + 0x7838)) *
-                   *(double *)(param_1 + 0x7850) + (double)*(float *)(param_1 + 0x7864));
-      goto LAB_82e943bc;
-    }
-  }
-  if ((*(int *)(param_1 + 0x77e8) != 0) && (*(int *)(param_1 + 0x77f0) != 0)) {
-    dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_1 + 0x77d8) /
-                                 (double)(longlong)*(int *)(param_1 + 0x77cc),
-                                 *(double *)(param_1 + 0x77e0) - 1.0);
-    *(float *)(param_1 + 0x7864) = (float)(dVar10 * (double)*(float *)(param_1 + 0x7864));
-  }
-LAB_82e943bc:
-  if (*(longlong *)(param_1 + 0x2e0) != 1) {
-    iVar2 = *(int *)(param_1 + 0x7858);
-    iVar3 = *(int *)(param_1 + 0x785c);
-    if (iVar2 != iVar3) {
-      fVar7 = (float)(longlong)iVar2;
-      fVar8 = (float)(longlong)iVar3;
-      fVar4 = fVar7 * fVar7 * *(float *)(param_1 + 0x7860);
-      fVar6 = fVar8 * fVar8 * *(float *)(param_1 + 0x7864);
-      fVar9 = (fVar4 - fVar6) / (float)(longlong)(iVar2 - iVar3);
-      *(float *)(param_1 + 0x7868) = fVar9;
-      fVar5 = -(fVar9 * fVar7 - fVar4);
-      *(float *)(param_1 + 0x786c) = fVar5;
-      if (fVar5 < 0.0) {
-        *(undefined4 *)(param_1 + 0x786c) = 0;
-        *(float *)(param_1 + 0x7868) =
-             (fVar8 * *(float *)(param_1 + 0x7864) + fVar7 * *(float *)(param_1 + 0x7860)) * 0.5;
+    float last;
+    float prev;
+    float lastWeighted;
+    float prevWeighted;
+
+    if (quantizer == self->lastQuantizer) {
         return;
-      }
-      if (0.0 <= fVar9) {
-        return;
-      }
-      *(undefined4 *)(param_1 + 0x7868) = 0;
-      *(float *)(param_1 + 0x786c) = (fVar6 + fVar4) * 0.5;
-      return;
     }
-  }
-  fVar4 = (float)(longlong)*(int *)(param_1 + 0x7858);
-  fVar4 = (*(float *)(param_1 + 0x7860) * fVar4 * fVar4) /
-          (float)(longlong)(*(int *)(param_1 + 0x7858) + 1);
-  *(float *)(param_1 + 0x786c) = fVar4;
-  *(float *)(param_1 + 0x7868) = fVar4;
-  return;
+    self->prevQuantizer = self->lastQuantizer;
+    self->prevTarget = self->lastTarget;
+    self->lastQuantizer = quantizer;
+    self->lastTarget = target;
+    if (self->driftEnabled != 0 && self->scaleValid != 0 && self->driftValid != 0 && self->ratioValid != 0) {
+        self->prevTarget = fn_82F655D8((double)self->numerator / (double)self->denominator, self->ratio - 1.0) *
+                               self->prevTarget +
+                           (self->actualTime - self->targetTime) * self->driftRate;
+    } else if (self->driftEnabled != 0 && self->driftValid != 0) {
+        self->prevTarget = (self->actualTime - self->targetTime) * self->driftRate + self->prevTarget;
+    } else if (self->scaleValid != 0 && self->ratioValid != 0) {
+        self->prevTarget *= fn_82F655D8((double)self->numerator / (double)self->denominator, self->ratio - 1.0);
+    }
+
+    if (self->frameMode != 1 && self->lastQuantizer != self->prevQuantizer) {
+        prev = (float)self->prevQuantizer;
+        last = (float)self->lastQuantizer;
+        lastWeighted = last * last;
+        prevWeighted = prev * prev;
+        lastWeighted *= self->lastTarget;
+        prevWeighted *= self->prevTarget;
+        self->linear = (lastWeighted - prevWeighted) / (float)(self->lastQuantizer - self->prevQuantizer);
+        self->quadratic = lastWeighted - self->linear * last;
+        if (self->quadratic < 0.0f) {
+            self->quadratic = 0.0f;
+            self->linear = (last * self->lastTarget + prev * self->prevTarget) * 0.5f;
+        } else if (self->linear < 0.0f) {
+            self->linear = 0.0f;
+            self->quadratic = (prevWeighted + lastWeighted) * 0.5f;
+        }
+    } else {
+        last = (float)self->lastQuantizer;
+        self->linear = self->quadratic = self->lastTarget * last * last / (float)(self->lastQuantizer + 1);
+    }
 }

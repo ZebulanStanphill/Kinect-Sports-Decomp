@@ -1,81 +1,89 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float lbl_82193AD8;
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8326B370[];
-extern float ltcg_pool_0_0f;
+__vector4 __VMXGetReg(int n);
 
-void fn_82561778(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+typedef struct Settings_82561778 {
+    char pad0[0xc0];
+    unsigned int defaultA; /* 0xc0 */
+    unsigned int defaultB; /* 0xc4 */
+} Settings_82561778;
+
+typedef struct Emitter_82561778 {
+    int f0;           /* 0x00 */
+    int f4;           /* 0x04 */
+    int f8;           /* 0x08 */
+    int enabled;      /* 0x0c */
+    __vector4 offset; /* 0x10 */
+    char pad20[0x10];
+    __vector4 velocity; /* 0x30 */
+    __vector4 color;    /* 0x40 */
+    float scale[3];     /* 0x50 */
+    char pad5c[4];
+    float fadeIn;  /* 0x60 */
+    float fadeOut; /* 0x64 */
+    float range;   /* 0x68 */
+    int mode;      /* 0x6c */
+    char pad70[0x14];
+    char name[0x21]; /* 0x84 */
+    char pada5[3];
+    unsigned int flags; /* 0xa8 */
+    char padac[8];
+    int fb4;               /* 0xb4 */
+    int fb8;               /* 0xb8 */
+    unsigned int defaultA; /* 0xbc */
+    unsigned int defaultB; /* 0xc0 */
+    float weight;          /* 0xc4 */
+    float time;            /* 0xc8 */
+    int fcc;               /* 0xcc */
+    int visible;           /* 0xd0 */
+} Emitter_82561778;
+
+extern __vector4 lbl_82196750;
+extern Settings_82561778 lbl_8326B370;
+
+static __forceinline void CopyName(char *dst, const char *src, unsigned int size)
 {
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v77;
+    char *end = dst + size;
 
-    r11 = 16;
-    v0 = v77;
-    r10 = 48;
-    *(unsigned int *)(((char *)(r3) + (168))) = (unsigned int)(r5);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (r5 & 0x1u);
-    f11 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
-    *(__vector4 *)(((const char *)(r3) + (48))) = v77;
-    if (((r8) == (0))) goto L_825617B0;
-    *(float *)(((char *)(r3) + (88))) = (float)(f11);
-    *(float *)(((char *)(r3) + (84))) = (float)(f11);
-    *(float *)(((char *)(r3) + (80))) = (float)(f11);
-    goto L_825617C4;
-L_825617B0:
-    r11 = (unsigned int)&lbl_82196750;
-    r10 = 64;
-    r11 = (unsigned int)&lbl_82196750;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r3) + (64))) = v0;
-L_825617C4:
-    r11 = (unsigned int)&lbl_82193AD8;
-    r8 = (unsigned int)&lbl_82193AD8;
-    r11 = r3 + (132);
-    r7 = 3;
-    r10 = r11;
-    r9 = r11 + (33);
-    f0 = (double)(*(const float *)(((char *)(r8) + (-5208))));
-    *(unsigned int *)(((char *)(r3) + (108))) = (unsigned int)(r7);
-    f13 = (double)(*(const float *)(((char *)(r8) + (24))));
-    r11 = r4 - r11;
-    *(float *)(((char *)(r3) + (96))) = (float)(f0);
-    *(float *)(((char *)(r3) + (100))) = (float)(f13);
-    *(float *)(((char *)(r3) + (104))) = (float)(f12);
-L_82561800:
-    if (((r10) >= (r9))) goto L_8256181C;
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r10))));
-    *(unsigned char *)((r10)) = (unsigned char)(r8);
-    r10 = r10 + (1);
-    if (((r8) != (0))) goto L_82561800;
-L_8256181C:
-    r11 = 0;
-    if (((r10) != (r9))) goto L_8256182C;
-    *(unsigned char *)(((char *)(r10) + (-1))) = (unsigned char)(r11);
-L_8256182C:
-    r10 = (unsigned int)&lbl_8326B370;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)&lbl_8326B370;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (180))) = (unsigned int)(r11);
-    r7 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r3) + (184))) = (unsigned int)(r11);
-    r9 = 1;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (192))));
-    *(unsigned int *)(((char *)(r3) + (188))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)(((char *)(r7) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (196))));
-    *(float *)(((char *)(r3) + (196))) = (float)(f0);
-    *(float *)(((char *)(r3) + (200))) = (float)(f11);
-    *(unsigned int *)(((char *)(r3) + (192))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r3) + (12))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r3) + (204))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (208))) = (unsigned int)(r9);
-    return;
+    while (dst < end && (*dst++ = *src++) != 0) {
+    }
+    if (dst == end) {
+        dst[-1] = 0;
+    }
+}
+
+void fn_82561778(Emitter_82561778 *self, const char *name, unsigned int flags)
+{
+    __vector4 zero;
+
+    self->flags = flags;
+    zero = __VMXGetReg(77);
+    self->offset = zero;
+    self->velocity = __VMXGetReg(77);
+    if (flags & 1) {
+        self->scale[2] = 0.0f;
+        self->scale[1] = 0.0f;
+        self->scale[0] = 0.0f;
+    } else {
+        self->color = lbl_82196750;
+    }
+    self->mode = 3;
+    self->fadeIn = 23.054667f;
+    self->fadeOut = 0.01f;
+    self->range = 100.0f;
+    CopyName(self->name, name, sizeof(self->name));
+    self->f0 = 0;
+    self->f4 = 0;
+    self->f8 = 0;
+    self->fb4 = 0;
+    self->fb8 = 0;
+    self->defaultA = lbl_8326B370.defaultA;
+    self->defaultB = lbl_8326B370.defaultB;
+    self->weight = 1.0f;
+    self->time = 0.0f;
+    self->visible = 1;
+    self->enabled = 1;
+    self->fcc = 0;
 }

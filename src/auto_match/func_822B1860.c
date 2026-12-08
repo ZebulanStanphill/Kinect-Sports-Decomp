@@ -1,68 +1,85 @@
-#include "xdk/vectorintrinsics.h"
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 
-extern int fn_822B17A8();
-extern void fn_8255B740();
+typedef struct Bits_822B1860 {
+    int unk0;
+    int unk4;
+    unsigned char *bits;
+} Bits_822B1860;
 
-void fn_822B1860(unsigned int r3, unsigned int r4)
+typedef struct Obj_822B1860 {
+    char pad[0xf4];
+    Bits_822B1860 *flags;
+} Obj_822B1860;
+
+extern int fn_822B17A8(Obj_822B1860 *obj, int id, int arg);
+extern int fn_8255B740(Obj_822B1860 *obj, unsigned int idx);
+
+void fn_822B1860(Obj_822B1860 *param_1, unsigned int param_2)
 {
-    unsigned int r5, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    unsigned int i;
 
-    r28 = r3;
-    r26 = r4;
-    r27 = 1;
-    if (((r4) < (1))) goto L_822B194C;
-L_822B1880:
-    r4 = 0;
-    r31 = 0;
-    if (((r27) == (1))) goto L_822B18E0;
-    if (((r27) == (2))) goto L_822B18D4;
-    if (((r27) == (3))) goto L_822B18C8;
-    if (((r27) == (4))) goto L_822B18BC;
-    if (((r27) != (5))) goto L_822B18E8;
-    r4 = 9;
-    r31 = 59;
-    goto L_822B18E8;
-L_822B18BC:
-    r4 = 8;
-    r31 = 58;
-    goto L_822B18E8;
-L_822B18C8:
-    r4 = 7;
-    r31 = 57;
-    goto L_822B18E8;
-L_822B18D4:
-    r4 = 6;
-    r31 = 56;
-    goto L_822B18E8;
-L_822B18E0:
-    r4 = 5;
-    r31 = 55;
-L_822B18E8:
-    r5 = 1;
-    r3 = r28;
-    r3 = (unsigned int)fn_822B17A8(r3, r4, r5);
-    r10 = 1;
-    r11 = (r31 & 0x7u);
-    r30 = (r31 >> 3);
-    r11 = (r10 << (r11 & 31));
-    r29 = (r11 & 0xFFu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (244))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r30))));
-    r11 = (r11 & r29);
-    if (((r11) != (0))) goto L_822B1940;
-    r4 = r31 + (-54);
-    r3 = r28;
-    fn_8255B740(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (244))));
-    r10 = (r29 & 0xFFu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r30))));
-    r10 = (r9 | r10);
-    *(unsigned char *)(((const char *)(r11) + (int)(r30))) = (unsigned char)(r10);
-L_822B1940:
-    r27 = r27 + (1);
-    if (((r27) <= (r26))) goto L_822B1880;
-L_822B194C:
-    return;
+    for (i = 1; i <= param_2; i++) {
+        int id;
+        unsigned int bit;
+        unsigned int mask;
+        unsigned int idx;
+
+        id = 0;
+        bit = 0;
+        switch (i) {
+        case 1:
+            id = 5;
+            bit = 0x37;
+            break;
+        case 2:
+            id = 6;
+            bit = 0x38;
+            break;
+        case 3:
+            id = 7;
+            bit = 0x39;
+            break;
+        case 4:
+            id = 8;
+            bit = 0x3a;
+            break;
+        case 5:
+            id = 9;
+            bit = 0x3b;
+            break;
+        }
+        fn_822B17A8(param_1, id, 1);
+        mask = (unsigned char)(1 << (bit & 7));
+        idx = bit >> 3;
+        if ((param_1->flags->bits[idx] & mask) == 0) {
+            fn_8255B740(param_1, bit - 0x36);
+            param_1->flags->bits[idx] |= (unsigned char)mask;
+        }
+    }
 }

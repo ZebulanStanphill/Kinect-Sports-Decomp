@@ -1,151 +1,182 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SP_824C3B98 {
+    int ptr;
+    void *ctrl;
+} SP_824C3B98;
 
-extern void fn_822315A0();
-extern int fn_824C04E0();
-extern int fn_82511928();
-extern int fn_82513728();
-extern int fn_82522588();
-extern unsigned char fn_8288A348();
-extern unsigned int fn_8288A398();
-extern unsigned char fn_828ACC40();
-extern unsigned char fn_828ACCE8();
-extern unsigned char fn_828AD0F8();
-extern unsigned char fn_828AD188();
-extern unsigned char fn_828ADFE8();
-extern unsigned int lbl_83297810;
+typedef struct D_824C3B98 {
+    char pad0[0x58];
+    unsigned char b58;
+    unsigned char b59;
+    unsigned char b5a;
+    char pad5b[0x5];
+    char f60[0x1c];
+    int f7c;
+    int f80;
+} D_824C3B98;
 
-/* WARNING: Inlined function: __savegprlr_21 */
+typedef struct Inner_824C3B98 {
+    char pad0[0x70];
+    D_824C3B98 *d;
+    int pad74;
+    int f78;
+} Inner_824C3B98;
 
-void fn_824C3B98(int param_1)
+typedef struct E_824C3B98 {
+    char pad0[0xa0];
+    int fa0;
+    char pada4[0x10];
+    int fb4;
+    char padb8[0x14c];
+    unsigned int f204;
+} E_824C3B98;
 
+typedef struct Holder_824C3B98 {
+    int pad0;
+    int pad4;
+    E_824C3B98 *e;
+    int padc;
+    unsigned char b10;
+    unsigned char b11;
+    unsigned char b12;
+    unsigned char b13;
+    unsigned char b14;
+    unsigned char b15;
+    unsigned char b16;
+    unsigned char b17;
+} Holder_824C3B98;
+
+typedef struct Obj_824C3B98 {
+    char pad0[0x44];
+    int f44;
+    SP_824C3B98 sp48;
+    int f50;
+    char pad54[0x14];
+    SP_824C3B98 sp68;
+} Obj_824C3B98;
+
+typedef struct Param_824C3B98 {
+    int pad0;
+    Obj_824C3B98 *obj;
+} Param_824C3B98;
+
+typedef struct Inst_824C3B98 {
+    char pad0[0x28];
+    void *f28;
+} Inst_824C3B98;
+
+extern Inst_824C3B98 *lbl_83297810;
+extern Inst_824C3B98 *fn_82511928(void);
+extern void fn_822315A0(void *ctrl);
+extern void fn_824C04E0(Obj_824C3B98 *obj, int mode);
+extern SP_824C3B98 *fn_82513728(SP_824C3B98 *out, Inst_824C3B98 *inst, int arg);
+extern SP_824C3B98 *fn_82522588(SP_824C3B98 *out, SP_824C3B98 *in);
+extern void fn_8288A398(void);
+extern unsigned char fn_8288A348(void);
+extern void fn_828AD188(E_824C3B98 *e);
+extern unsigned char fn_828AD0F8(E_824C3B98 *e);
+extern unsigned char fn_828ACC40(E_824C3B98 *e);
+extern unsigned char fn_828ACCE8(E_824C3B98 *e);
+extern void fn_828ADFE8(E_824C3B98 *e, SP_824C3B98 *sp, int a3, int a4, int a5, int a6,
+                        unsigned char a7, unsigned char a8, unsigned char a9,
+                        unsigned char a10, unsigned char a11, unsigned char a12,
+                        unsigned char a13, void *a14, unsigned char a15,
+                        unsigned char a16);
+
+static __forceinline Inst_824C3B98 *GetInst_824C3B98(void)
 {
-  int iVar1;
-  int iVar2;
-  void *pvVar3;
-  void *pvVar4;
-  bool bVar5;
-  int iVar7;
-  int uVar6;
-  uint uVar8;
-  uchar uVar9;
-  int *piVar10;
-  int *piVar11;
-  int iStack_70;
-  undefined4 uStack_6c;
-  undefined1 auStack_68 [4];
-  void *pvStack_64;
-  
-  iVar1 = *(int *)(param_1 + 4);
-  piVar10 = (int *)(iVar1 + 0x68);
-  if (*(int *)(iVar1 + 0x68) != 0) {
-    iVar7 = *(int *)(*(int *)(iVar1 + 0x68) + 0x70);
-    iVar2 = *(int *)(iVar7 + 0x7c);
-    if (((iVar2 <= 0) || (iVar2 <= 3)) || (iVar2 != 4)) {
-      bVar5 = false;
+    return lbl_83297810 ? lbl_83297810 : fn_82511928();
+}
+
+static __forceinline void Reset_824C3B98(SP_824C3B98 *s)
+{
+    void *c = s->ctrl;
+    s->ctrl = 0;
+    s->ptr = 0;
+    if (c != 0) {
+        fn_822315A0(c);
     }
-    else {
-      bVar5 = *(int *)(iVar7 + 0x80) == 1;
+}
+
+static __forceinline unsigned char Check2_824C3B98(SP_824C3B98 *s)
+{
+    return s->ptr != 0 && ((Holder_824C3B98 *)s->ptr)->e->f204 > 1;
+}
+
+void fn_824C3B98(Param_824C3B98 *param_1)
+{
+    Obj_824C3B98 *obj;
+    SP_824C3B98 *sp68;
+    SP_824C3B98 *sp48;
+    E_824C3B98 *e;
+    D_824C3B98 *d;
+    Inner_824C3B98 *in;
+    unsigned char ok;
+    int v;
+
+    obj = param_1->obj;
+    sp68 = &obj->sp68;
+    if (sp68->ptr != 0) {
+        d = ((Inner_824C3B98 *)sp68->ptr)->d;
+        v = d->f7c;
+        if (v > 0 && v > 3 && v == 4) {
+            ok = d->f80 == 1;
+        } else {
+            ok = 0;
+        }
+        if (ok) {
+            sp48 = &obj->sp48;
+            if (sp48->ptr == 0 && GetInst_824C3B98()->f28 == 0) {
+                SP_824C3B98 a;
+                SP_824C3B98 b;
+                void *old;
+                fn_82522588(&a, fn_82513728(&b, GetInst_824C3B98(), obj->f50));
+                old = sp48->ctrl;
+                sp48->ctrl = a.ctrl;
+                sp48->ptr = a.ptr;
+                if (old != 0) {
+                    fn_822315A0(old);
+                }
+                if (b.ctrl != 0) {
+                    fn_822315A0(b.ctrl);
+                }
+            }
+            if (sp48->ptr == 0) {
+                return;
+            }
+            e = ((Holder_824C3B98 *)sp48->ptr)->e;
+            if (e->fa0 == 0) {
+                fn_8288A398();
+                if (fn_8288A348()) {
+                    fn_828AD188(e);
+                }
+            }
+            if (!fn_828AD0F8(e)) {
+                return;
+            }
+            if (fn_828ACC40(e)) {
+                if (e->fb4 == 1 &&
+                    (d = (in = (Inner_824C3B98 *)sp68->ptr)->d)->b58 != 0) {
+                    Holder_824C3B98 *h = (Holder_824C3B98 *)sp48->ptr;
+                    fn_828ADFE8(e, sp68, in->f78, 1, 1, 0,
+                                h->b10, h->b11, h->b12, h->b13, h->b15, h->b16, h->b17,
+                                d->f60, d->b59, d->b5a);
+                } else {
+                    obj->f44 = 2;
+                    Reset_824C3B98(sp68);
+                    fn_824C04E0(obj, 1);
+                }
+            }
+            if (!fn_828ACCE8(e)) {
+                return;
+            }
+            if (!Check2_824C3B98(sp48)) {
+                return;
+            }
+            fn_824C04E0(obj, 6);
+            return;
+        }
     }
-    if (bVar5) {
-      piVar11 = (int *)(iVar1 + 0x48);
-      if (*(int *)(iVar1 + 0x48) == 0) {
-        iVar7 = lbl_83297810;
-        if (lbl_83297810 == 0) {
-          iVar7 = fn_82511928();
-        }
-        if (*(int *)(iVar7 + 0x28) == 0) {
-          iVar7 = lbl_83297810;
-          if (lbl_83297810 == 0) {
-            iVar7 = fn_82511928();
-          }
-          uVar6 = fn_82513728(auStack_68,iVar7,*(undefined4 *)(iVar1 + 0x50));
-          fn_82522588(&iStack_70,uVar6);
-          pvVar3 = *(void **)(iVar1 + 0x4c);
-          *(undefined4 *)(iVar1 + 0x4c) = uStack_6c;
-          *piVar11 = iStack_70;
-          if (pvVar3 != (void *)0x0) {
-            fn_822315A0(pvVar3);
-          }
-          if (pvStack_64 != (void *)0x0) {
-            fn_822315A0(pvStack_64);
-          }
-        }
-      }
-      if (*piVar11 == 0) {
-        return;
-      }
-      pvVar3 = *(void **)(*piVar11 + 8);
-      if (*(int *)((int)pvVar3 + 0xa0) == 0) {
-        uVar8 = fn_8288A398();
-        uVar9 = fn_8288A348(uVar8);
-        if (uVar9 != '\0') {
-          fn_828AD188(pvVar3);
-        }
-      }
-      uVar9 = fn_828AD0F8((int)pvVar3);
-      if (uVar9 == '\0') {
-        return;
-      }
-      uVar9 = fn_828ACC40(pvVar3);
-      if (uVar9 != '\0') {
-        if ((*(int *)((int)pvVar3 + 0xb4) == 1) &&
-           (*(char *)(*(int *)(*piVar10 + 0x70) + 0x58) != '\0')) {
-          fn_828ADFE8(pvVar3,piVar10,*(undefined4 *)(*piVar10 + 0x78),1,1,0,
-                      *(undefined1 *)(*piVar11 + 0x10),*(undefined1 *)(*piVar11 + 0x11));
-        }
-        else {
-          *(undefined4 *)(iVar1 + 0x44) = 2;
-          pvVar4 = *(void **)(iVar1 + 0x6c);
-          *(undefined4 *)(iVar1 + 0x6c) = 0;
-          *piVar10 = 0;
-          if (pvVar4 != (void *)0x0) {
-            fn_822315A0(pvVar4);
-          }
-          fn_824C04E0(iVar1,1);
-        }
-      }
-      uVar9 = fn_828ACCE8((int)pvVar3);
-      if (uVar9 == '\0') {
-        return;
-      }
-      if ((*piVar11 == 0) || (bVar5 = true, *(uint *)(*(int *)(*piVar11 + 8) + 0x204) <= 1)) {
-        bVar5 = false;
-      }
-      if (!bVar5) {
-        return;
-      }
-      iVar7 = 6;
-      goto LAB_824c3e08;
-    }
-  }
-  *(undefined4 *)(iVar1 + 0x44) = 2;
-  pvVar3 = *(void **)(iVar1 + 0x6c);
-  *(undefined4 *)(iVar1 + 0x6c) = 0;
-  *piVar10 = 0;
-  if (pvVar3 != (void *)0x0) {
-    fn_822315A0(pvVar3);
-  }
-  iVar7 = 1;
-LAB_824c3e08:
-  fn_824C04E0(iVar1,iVar7);
-  return;
+    obj->f44 = 2;
+    Reset_824C3B98(sp68);
+    fn_824C04E0(obj, 1);
 }

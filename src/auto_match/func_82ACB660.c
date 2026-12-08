@@ -1,115 +1,129 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_82ACB660 Node_82ACB660;
 
-extern unsigned char fn_82ABE190();
-extern int fn_82AD1A40();
+typedef struct Info_82ACB660 {
+    int pad0[2];
+    unsigned int bits; /* 0x8 */
+} Info_82ACB660;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Operand_82ACB660 {
+    unsigned int bits;             /* 0x0 */
+    int f4;                        /* 0x4 */
+    struct Operand_82ACB660 *next; /* 0x8 */
+    Info_82ACB660 *info;           /* 0xc */
+    Node_82ACB660 *def;            /* 0x10 */
+} Operand_82ACB660;
 
-void fn_82ACB660(undefined8 param_1,uint param_2)
+struct Node_82ACB660 {
+    int pad0;
+    Operand_82ACB660 *operands; /* 0x4 */
+    unsigned int bits;          /* 0x8 */
+    char padc[0x10];
+    int block; /* 0x1c */
+    char pad20[4];
+    unsigned int uses;            /* 0x24 */
+    unsigned int next;            /* 0x28 */
+    Operand_82ACB660 *sources[1]; /* 0x2c */
+};
 
+extern unsigned char fn_82ABE190(Operand_82ACB660 *operand);
+extern void fn_82AD1A40(Node_82ACB660 *a, Node_82ACB660 *b, void *context);
+
+static int NotNull(Operand_82ACB660 *operand)
 {
-  int iVar1;
-  void *pvVar2;
-  uint uVar3;
-  uint uVar4;
-  undefined4 *puVar5;
-  bool bVar6;
-  ulonglong uVar7;
-  uchar uVar8;
-  uint *puVar9;
-  uint *puVar11;
-  ulonglong uVar10;
-  undefined4 *puVar12;
-  uint uVar13;
-  
-  puVar11 = *(uint **)(param_2 + 4);
-  for (puVar9 = puVar11; puVar9 != (uint *)0x0; puVar9 = (uint *)puVar9[2]) {
-    if ((*puVar9 & 0xe000000) != 0) {
-      bVar6 = true;
-      if ((*puVar9 >> 0x1e & 1) != 0) goto LAB_82acb6a8;
-      break;
+    if (operand != 0) {
+        return 1;
     }
-  }
-  bVar6 = false;
-LAB_82acb6a8:
-  if (bVar6) {
-    iVar1 = *(int *)(param_2 + 0x1c);
-    for (; (puVar11 != (uint *)0x0 && ((*puVar11 & 0xe000000) == 0)); puVar11 = (uint *)puVar11[2])
-    {
+    return 0;
+}
+
+static int Below(unsigned int index, unsigned int count)
+{
+    if (index < count) {
+        return 1;
     }
-    uVar7 = (ulonglong)(*puVar11 >> 0xc) & 0x1fe0 | (ulonglong)*(uint *)(param_2 + 8) & 0x1e;
-    uVar13 = *(uint *)((param_2 & 0xfffffffe) + 0x24);
-    while ((uVar13 & 1) == 0) {
-      puVar5 = (undefined4 *)(uVar13 & 0xfffffffe);
-      if (puVar5 + -10 == (undefined4 *)0x0) break;
-      if ((puVar5[-8] & 0x3f80) != 0x3700) {
-        puVar12 = puVar5;
-        for (uVar13 = 0; puVar12 = puVar12 + 1, uVar13 < ((uint)puVar5[-8] >> 0x13 & 7);
-            uVar13 = uVar13 + 1) {
-          puVar11 = (uint *)*puVar12;
-          uVar8 = fn_82ABE190(puVar11);
-          if ((((uVar8 != '\0') && ((*(uint *)(puVar11[3] + 8) >> 0x17 & 1) != 0)) &&
-              (uVar10 = (ulonglong)(*puVar11 >> 0xd) & 0xfff,
-              ((uVar10 ^ uVar7 >> 1) & 0xfffffff0) == 0)) && ((uVar10 & uVar7 >> 1 & 0xf) != 0)) {
-            fn_82AD1A40(param_2,puVar5 + -10,param_1);
-          }
-        }
-      }
-      uVar13 = puVar5[-1];
-    }
-    for (pvVar2 = *(void **)(param_2 + 4); pvVar2 != (void *)0x0;
-        pvVar2 = *(void **)((int)pvVar2 + 8)) {
-      uVar13 = *(uint *)((int)pvVar2 + 0x10);
-      if ((((uVar13 != 0) && (uVar8 = fn_82ABE190(pvVar2), uVar8 != '\0')) &&
-          (*(int *)(uVar13 + 0x1c) == iVar1)) &&
-         ((uVar3 = *(uint *)(uVar13 + 8) >> 7 & 0x7f, uVar3 != 0x70 &&
-          (uVar4 = uVar13, uVar3 != 0x6e)))) {
-        while ((uVar4 = *(uint *)((uVar4 & 0xfffffffe) + 0x28), (uVar4 & 1) == 0 && (uVar4 != 0))) {
-          uVar3 = *(uint *)(uVar4 + 8);
-          if (((uVar3 >> 0x17 & 1) != 0) && ((uVar3 & 0x3f80) != 0x3700)) {
-            puVar11 = *(uint **)(uVar4 + 4);
-            for (puVar9 = puVar11; puVar9 != (uint *)0x0; puVar9 = (uint *)puVar9[2]) {
-              if ((*puVar9 & 0xe000000) != 0) {
-                bVar6 = true;
-                if ((*puVar9 >> 0x1e & 1) != 0) goto LAB_82acb830;
-                break;
-              }
+    return 0;
+}
+
+static __forceinline unsigned char IsWritten(Node_82ACB660 *node)
+{
+    Operand_82ACB660 *operand;
+
+    for (operand = node->operands; NotNull(operand); operand = operand->next) {
+        if ((operand->bits & 0x0e000000) != 0) {
+            if ((unsigned char)((operand->bits >> 30) & 1)) {
+                return 1;
             }
-            bVar6 = false;
-LAB_82acb830:
-            if (bVar6) {
-              for (; (puVar11 != (uint *)0x0 && ((*puVar11 & 0xe000000) == 0));
-                  puVar11 = (uint *)puVar11[2]) {
-              }
-              uVar10 = (ulonglong)(*puVar11 >> 0xc) & 0x1fe0 | (ulonglong)uVar3 & 0x1e;
-              if ((((uVar10 ^ uVar7) >> 1 & 0xfffffff0) == 0) &&
-                 (((uVar10 & uVar7) >> 1 & 0xf) != 0)) {
-                fn_82AD1A40(uVar4,uVar13,param_1);
-              }
-            }
-          }
+            break;
         }
-      }
     }
-  }
-  return;
+    return 0;
+}
+
+static __forceinline Operand_82ACB660 *FirstWritten(Node_82ACB660 *node)
+{
+    Operand_82ACB660 *operand = node->operands;
+
+    while (NotNull(operand) && (operand->bits & 0x0e000000) == 0) {
+        operand = operand->next;
+    }
+    return operand;
+}
+
+static __forceinline unsigned int WriteKey(Node_82ACB660 *node)
+{
+    return (FirstWritten(node)->bits >> 13 & 0xff0) | (node->bits >> 1 & 0xf);
+}
+
+void fn_82ACB660(void *context, Node_82ACB660 *self)
+{
+    int block;
+    unsigned int key;
+    unsigned int link;
+    Operand_82ACB660 *operand;
+    Node_82ACB660 *user;
+
+    if (!IsWritten(self)) {
+        return;
+    }
+    block = self->block;
+    key = WriteKey(self);
+    link = ((Node_82ACB660 *)((unsigned int)self & ~1))->uses;
+    while ((link & 1) == 0 && (user = (Node_82ACB660 *)((link & ~1) - 0x28)) != 0) {
+        unsigned int i;
+        if ((user->bits & 0x3f80) != 0x3700) {
+            for (i = 0; Below(i, user->bits >> 19 & 7); i++) {
+                Operand_82ACB660 *source = user->sources[i];
+                unsigned int sourceKey;
+                if (fn_82ABE190(source) && (source->info->bits >> 23 & 1) != 0) {
+                    sourceKey = source->bits >> 13 & 0xfff;
+                    if (((sourceKey ^ key) & ~0xf) == 0 && (sourceKey & key & 0xf) != 0) {
+                        fn_82AD1A40(self, user, context);
+                    }
+                }
+            }
+        }
+        link = ((Node_82ACB660 *)((unsigned int)user & ~1))->uses;
+    }
+    for (operand = self->operands; operand != 0; operand = operand->next) {
+        Node_82ACB660 *def = operand->def;
+        unsigned int type;
+        if (def == 0 || !fn_82ABE190(operand) || def->block != block) {
+            continue;
+        }
+        type = def->bits >> 7 & 0x7f;
+        if (type == 0x70 || type == 0x6e) {
+            continue;
+        }
+        link = ((Node_82ACB660 *)((unsigned int)def & ~1))->next;
+        while ((link & 1) == 0 && link != 0) {
+            Node_82ACB660 *other = (Node_82ACB660 *)link;
+            if ((other->bits >> 23 & 1) != 0 && (other->bits & 0x3f80) != 0x3700 && IsWritten(other)) {
+                unsigned int otherKey = WriteKey(other);
+                if (((otherKey ^ key) & ~0xf) == 0 && (otherKey & key & 0xf) != 0) {
+                    fn_82AD1A40(other, def, context);
+                }
+            }
+            link = ((Node_82ACB660 *)((unsigned int)other & ~1))->next;
+        }
+    }
 }

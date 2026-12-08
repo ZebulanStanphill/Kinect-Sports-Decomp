@@ -1,171 +1,201 @@
-extern unsigned int *auStack_a0;
-extern int fn_82A1DDC0();
-extern int fn_82FEC7F0();
-extern int fn_8304D650();
-extern int fn_8304DF58();
-extern int fn_8304E748();
-extern unsigned int uStack_90;
-extern unsigned int uStack_a9;
+typedef struct Format_8304BBF0 {
+    char pad0[0x20];
+    unsigned int length;
+    unsigned int bits;
+} Format_8304BBF0;
 
+typedef struct Params_8304BBF0 {
+    char pad0[8];
+    unsigned int flags;
+    char padC[0x60];
+    Format_8304BBF0 *format;
+    char pad70[0x6c];
+    float volume;
+} Params_8304BBF0;
 
-void fn_8304BBF0(int param_1,unsigned int *param_2)
+typedef struct StreamInfo_8304BBF0 {
+    char pad0[0x10];
+    char volume;
+    char pad11[0xf];
+} StreamInfo_8304BBF0;
 
+typedef struct Stream_8304BBF0 Stream_8304BBF0;
+typedef struct StreamVtbl_8304BBF0 {
+    void *pad0[3];
+    void (*GetInfo)(Stream_8304BBF0 *self, StreamInfo_8304BBF0 *info);
+    void (*SetInfo)(Stream_8304BBF0 *self, StreamInfo_8304BBF0 *info);
+    void *pad14[6];
+    int (*Read)(Stream_8304BBF0 *self, void *state, unsigned int *avail, int flags);
+    void (*Consumed)(Stream_8304BBF0 *self);
+} StreamVtbl_8304BBF0;
+struct Stream_8304BBF0 {
+    StreamVtbl_8304BBF0 *vt;
+};
+
+typedef struct Decoder_8304BBF0 {
+    char pad0[8];
+    Params_8304BBF0 *params;
+    char padC[0x14];
+    unsigned int loopStart;
+    unsigned int loopEnd;
+    Stream_8304BBF0 *stream;
+    unsigned int total;
+    char pad30[4];
+    int readState;
+    unsigned char *data;
+    unsigned int avail;
+    unsigned char eof;
+    char pad41[7];
+    unsigned int position;
+    char pad4C[0xc];
+    unsigned char loops;
+    char pad59[3];
+    unsigned int blockSize;
+    short *buffer;
+    unsigned char partial[0xd8];
+    unsigned short partialLength;
+} Decoder_8304BBF0;
+
+typedef struct Output_8304BBF0 {
+    short *buffer;
+    unsigned int channelMask;
+    int pad8;
+    unsigned short capacity;
+    unsigned short frames;
+    char pad10[8];
+    unsigned int position;
+    char pad1C[4];
+    unsigned int total;
+    unsigned int length;
+    char pad28[0x318];
+    int status;
+} Output_8304BBF0;
+
+extern void fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+extern void *fn_82FEC7F0(unsigned int size);
+extern int fn_8304DF58(Decoder_8304BBF0 *self);
+extern void fn_8304E748(const unsigned char *src, short *dst, unsigned int frames, unsigned int blockSize,
+                        unsigned int channels);
+extern void fn_8304D650(Decoder_8304BBF0 *self, Output_8304BBF0 *out, unsigned int position, unsigned char loop);
+
+void fn_8304BBF0(Decoder_8304BBF0 *self, Output_8304BBF0 *out)
 {
-  unsigned short uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  unsigned short uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar10;
-  int iVar12;
-  __int64 lVar11;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned char uStack_a9;
-  unsigned char auStack_a0 [16];
-  unsigned char uStack_90;
-  
-  puVar9 = (unsigned int *)(param_1 + 0x3c);
-  uVar7 = 0x2d;
-  if ((*(int *)(param_1 + 0x3c) == 0) && (*(char *)(param_1 + 0x40) == '\0')) {
-    (**(int (***)())(**(int **)(param_1 + 0x28) + 0xc))(*(int **)(param_1 + 0x28),auStack_a0);
-    uStack_a9 = (unsigned char)(int)*(float *)(*(int *)(param_1 + 8) + 0xdc);
-    uStack_90 = uStack_a9;
-    (**(int (***)())(**(int **)(param_1 + 0x28) + 0x10))(*(int **)(param_1 + 0x28),auStack_a0);
-    iVar3 = (**(int (***)())(**(int **)(param_1 + 0x28) + 0x2c))
-                      (*(int **)(param_1 + 0x28),param_1 + 0x34,puVar9,0);
-    if (iVar3 == 0x2e) {
-      param_2[0xd0] = 0x2e;
-      return;
-    }
-    if (iVar3 == 2) goto LAB_8304bcc8;
-    if (*puVar9 == 0) {
-      if (*(char *)(param_1 + 0x40) == '\0') goto LAB_8304bcc8;
-    }
-    else {
-      iVar3 = fn_8304DF58(param_1);
-      if (iVar3 != 1) goto LAB_8304bcc8;
-    }
-  }
-  uVar10 = 0;
-  iVar3 = *(int *)(*(int *)(param_1 + 8) + 0x6c);
-  uVar5 = *(unsigned int *)(iVar3 + 0x24);
-  uVar8 = (unsigned __int64)(uVar5 >> 3) & 0x1f;
-  uVar5 = uVar5 >> 0xe;
-  for (uVar6 = uVar5; uVar6 != 0; uVar6 = uVar6 - 1 & uVar6) {
-    uVar10 = uVar10 + 1;
-  }
-  if ((*(char *)(param_1 + 0x40) != '\0') &&
-     (trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x5c),0),
-     ((unsigned __int64)*puVar9 / (unsigned __int64)*(unsigned int *)(param_1 + 0x5c) & 0x3ffffff) << 6 <=
-     (unsigned __int64)*(unsigned short *)(param_2 + 3))) {
-    uVar7 = 0x11;
-  }
-  if (*puVar9 == 0) {
-    *(unsigned short *)((int)param_2 + 0xe) = 0;
-    param_2[0xd0] = 2;
-    return;
-  }
-  uVar13 = 0x400;
-  uVar2 = fn_82FEC7F0(uVar8 << 10);
-  *(int *)(param_1 + 0x60) = (int)uVar2;
-  if ((uVar2 & 0xffffffff) != 0) {
-    uVar6 = (unsigned int)*(unsigned short *)(param_1 + 0x13c);
-    if (uVar6 != 0) {
-      fn_82A1DDC0(uVar6 + param_1 + 100,*(unsigned int *)(param_1 + 0x38),
-                        *(int *)(param_1 + 0x5c) - uVar6);
-      if ((uVar10 & 0xffffffff) != 0) {
-        iVar12 = param_1 + 100;
-        uVar13 = uVar2;
-        uVar14 = uVar10;
-        do {
-          fn_8304E748(iVar12,uVar13,1,*(unsigned int *)(param_1 + 0x5c),uVar10);
-          uVar14 = uVar14 - 1;
-          uVar13 = uVar13 + 2;
-          iVar12 = iVar12 + 0x24;
-        } while (uVar14 != 0);
-      }
-      uVar1 = *(unsigned short *)(param_1 + 0x13c);
-      uVar2 = uVar2 + uVar8 * 0x40;
-      uVar13 = 0x3c0;
-      *(unsigned short *)(param_1 + 0x13c) = 0;
-      *puVar9 = ((unsigned int)uVar1 - *(int *)(param_1 + 0x5c)) + *puVar9;
-      *(unsigned int *)(param_1 + 0x38) =
-           (*(int *)(param_1 + 0x5c) - (unsigned int)uVar1) + *(int *)(param_1 + 0x38);
-    }
-    trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x5c),0);
-    uVar14 = (unsigned __int64)*puVar9 / (unsigned __int64)*(unsigned int *)(param_1 + 0x5c);
-    if (uVar13 >> 6 <= uVar14) {
-      uVar14 = uVar13 >> 6;
-    }
-    if ((uVar10 & 0xffffffff) != 0) {
-      lVar11 = 0;
-      uVar13 = uVar2;
-      uVar15 = uVar10;
-      do {
-        fn_8304E748((unsigned __int64)*(unsigned int *)(param_1 + 0x38) + lVar11,uVar13,uVar14,
-                      *(unsigned int *)(param_1 + 0x5c),uVar10);
-        uVar15 = uVar15 - 1;
-        uVar13 = uVar13 + 2;
-        lVar11 = lVar11 + 0x24;
-      } while (uVar15 != 0);
-    }
-    uVar6 = *(unsigned int *)(param_1 + 0x60);
-    param_2[1] = uVar5;
-    *param_2 = uVar6;
-    trapWord(6,uVar8,0);
-    uVar4 = (unsigned short)
-            ((((__int64)(int)uVar14 * (__int64)(int)(uVar8 * 0x40) - (unsigned __int64)uVar6) + uVar2 &
-             0xffffffff) / uVar8);
-    *(unsigned short *)((int)param_2 + 0xe) = uVar4;
-    *(unsigned short *)(param_2 + 3) = uVar4;
-    iVar12 = *(unsigned int *)(param_1 + 0x5c) * (int)uVar14;
-    uVar5 = *puVar9 - iVar12;
-    *puVar9 = uVar5;
-    *(int *)(param_1 + 0x38) = iVar12 + *(int *)(param_1 + 0x38);
-    if (*(short *)((int)param_2 + 0xe) == 0) {
-      uVar7 = 0x2e;
-    }
-    if (uVar5 < *(unsigned int *)(param_1 + 0x5c)) {
-      *(short *)(param_1 + 0x13c) = (short)uVar5;
-      fn_82A1DDC0(param_1 + 100);
-      *puVar9 = 0;
-      *(unsigned int *)(param_1 + 0x38) = (unsigned int)*(unsigned short *)(param_1 + 0x13c) + *(int *)(param_1 + 0x38);
-      (**(int (***)())(**(int **)(param_1 + 0x28) + 0x30))();
-    }
-    lVar11 = 0;
-    if ((*(char *)(param_1 + 0x58) != '\0') &&
-       (*(unsigned int *)(param_1 + 0x24) <=
-        *(int *)(param_1 + 0x48) + (unsigned int)*(unsigned short *)((int)param_2 + 0xe))) {
-      lVar11 = 1;
-      *(char *)(param_1 + 0x58) = *(char *)(param_1 + 0x58) + -1;
-    }
-    fn_8304D650(param_1,param_2,*(unsigned int *)(param_1 + 0x48),lVar11);
-    if ((*(unsigned int *)(*(int *)(param_1 + 8) + 8) & 0x10000) != 0) {
-      param_2[9] = *(unsigned int *)(iVar3 + 0x20);
-      param_2[6] = *(unsigned int *)(param_1 + 0x48);
-      trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x5c),0);
-      param_2[8] = (unsigned int)((unsigned __int64)*(unsigned int *)(param_1 + 0x2c) /
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x5c) << 6);
-    }
-    if (lVar11 != 0) {
-      *(unsigned int *)(param_1 + 0x48) =
-           (*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x24)) +
-           (unsigned int)*(unsigned short *)((int)param_2 + 0xe) + *(int *)(param_1 + 0x48);
-      param_2[0xd0] = uVar7;
-      return;
-    }
-    *(unsigned int *)(param_1 + 0x48) = (unsigned int)*(unsigned short *)((int)param_2 + 0xe) + *(int *)(param_1 + 0x48);
-    param_2[0xd0] = uVar7;
-    return;
-  }
-LAB_8304bcc8:
-  param_2[0xd0] = 2;
-  return;
-}
+    StreamInfo_8304BBF0 info;
+    Format_8304BBF0 *format;
+    unsigned int channelMask;
+    unsigned int channelCount;
+    unsigned int channels;
+    unsigned int mask;
+    unsigned int frames;
+    unsigned int i;
+    unsigned int size;
+    unsigned short space;
+    unsigned short length;
+    unsigned char loop;
+    short *dst;
+    int stride;
+    int status;
+    int result;
 
+    status = 0x2d;
+    if (self->avail == 0 && !self->eof) {
+        self->stream->vt->GetInfo(self->stream, &info);
+        info.volume = (char)self->params->volume;
+        self->stream->vt->SetInfo(self->stream, &info);
+        result = self->stream->vt->Read(self->stream, &self->readState, &self->avail, 0);
+        if (result == 0x2e) {
+            out->status = 0x2e;
+            return;
+        }
+        if (result == 2) {
+            out->status = 2;
+            return;
+        }
+        if (self->avail != 0) {
+            if (fn_8304DF58(self) != 1) {
+                out->status = 2;
+                return;
+            }
+        } else if (!self->eof) {
+            out->status = 2;
+            return;
+        }
+    }
+
+    format = self->params->format;
+    channels = 0;
+    channelMask = format->bits >> 14;
+    channelCount = (format->bits >> 3) & 0x1f;
+    for (mask = channelMask; mask != 0; mask &= mask - 1)
+        channels++;
+
+    if (self->eof && (self->avail / self->blockSize) * 64 <= out->capacity)
+        status = 0x11;
+
+    if (self->avail == 0) {
+        out->frames = 0;
+        out->status = 2;
+        return;
+    }
+
+    space = 0x400;
+    self->buffer = (short *)fn_82FEC7F0(channelCount << 10);
+    if (self->buffer == 0) {
+        out->status = 2;
+        return;
+    }
+    stride = channelCount << 6;
+    dst = self->buffer;
+
+    if (self->partialLength != 0) {
+        fn_82A1DDC0(self->partial + self->partialLength, self->data, self->blockSize - self->partialLength);
+        for (i = 0; i < channels; i++)
+            fn_8304E748(self->partial + i * 0x24, dst + i, 1, self->blockSize, channels);
+        length = self->partialLength;
+        dst = (short *)((char *)dst + stride);
+        space = 0x3c0;
+        self->partialLength = 0;
+        self->avail += length - self->blockSize;
+        self->data += self->blockSize - length;
+    }
+
+    frames = self->avail / self->blockSize;
+    if (frames >= (unsigned int)(space >> 6))
+        frames = space >> 6;
+    for (i = 0; i < channels; i++)
+        fn_8304E748(self->data + i * 0x24, dst + i, frames, self->blockSize, channels);
+
+    out->buffer = self->buffer;
+    out->frames = out->capacity =
+        (unsigned int)(frames * stride - (int)out->buffer + (int)dst) / channelCount;
+    out->channelMask = channelMask;
+    size = self->blockSize * frames;
+    self->avail -= size;
+    self->data += size;
+    if (out->frames == 0)
+        status = 0x2e;
+    if (self->avail < self->blockSize) {
+        self->partialLength = (unsigned short)self->avail;
+        fn_82A1DDC0(self->partial, self->data, self->partialLength);
+        self->avail = 0;
+        self->data += self->partialLength;
+        self->stream->vt->Consumed(self->stream);
+    }
+
+    loop = 0;
+    if (self->loops != 0 && self->position + out->frames >= self->loopEnd) {
+        self->loops--;
+        loop = 1;
+    }
+    fn_8304D650(self, out, self->position, loop);
+    if (self->params->flags & 0x10000) {
+        out->length = format->length;
+        out->position = self->position;
+        out->total = (self->total / self->blockSize) * 64;
+    }
+    if (loop)
+        self->position = self->loopStart - self->loopEnd + out->frames + self->position;
+    else
+        self->position = out->frames + self->position;
+    out->status = status;
+}

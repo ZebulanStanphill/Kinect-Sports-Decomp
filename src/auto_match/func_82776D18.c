@@ -1,39 +1,45 @@
-extern unsigned int *auStack_50;
-extern int fn_8267B848();
-extern int fn_8267B890();
-extern int fn_8267C2D8();
-extern int fn_82774840();
-extern int fn_82775C38();
-extern unsigned int lbl_831E7E64;
+typedef struct Params_82776D18 {
+    unsigned int flags;
+    unsigned int f04;
+    unsigned int f08;
+    unsigned int f0C;
+    unsigned int f10;
+    unsigned int f14;
+    unsigned int f18;
+    unsigned int f1C;
+} Params_82776D18;
 
+extern void *lbl_831E7E64;
 
-void fn_82776D18(int param_1,unsigned __int64 param_2,char param_3)
+extern void *fn_8267C2D8(void *heap, const char *name, Params_82776D18 *params);
+extern void *fn_8267B890(void *h, int size, int flags);
+extern void fn_8267B848(void *h);
+extern void *fn_82775C38(void *mem, void *h);
+extern void fn_82774840(int self, int arg);
 
+void fn_82776D18(int param_1, int param_2, unsigned char param_3)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int auStack_50 [20];
-  
-  auStack_50[5] = 0;
-  auStack_50[0] = -(unsigned int)(param_3 != '\0') & 0x1000;
-  auStack_50[7] = 0;
-  auStack_50[2] = 0x2000;
-  auStack_50[3] = 0x2000;
-  auStack_50[4] = 0xffffffff;
-  auStack_50[1] = 0x10;
-  auStack_50[6] = 6;
-  uVar1 = fn_8267C2D8(lbl_831E7E64,0xffffffff8201538c,auStack_50);
-  uVar2 = fn_8267B890(uVar1,0xa00,0);
-  if ((uVar2 & 0xffffffff) == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = fn_82775C38(uVar2,uVar1);
-  }
-  *(unsigned int *)(param_1 + 0x44) = uVar3;
-  fn_8267B848(uVar1);
-  fn_82774840(param_1,param_2);
-  return;
-}
+    Params_82776D18 params;
+    void *h;
+    void *mem;
+    void *cache;
 
+    params.flags = param_3 ? 0x1000 : 0;
+    params.f04 = 0x10;
+    params.f08 = 0x2000;
+    params.f0C = 0x2000;
+    params.f10 = 0xffffffff;
+    params.f14 = 0;
+    params.f18 = 6;
+    params.f1C = 0;
+    h = fn_8267C2D8(lbl_831E7E64, "_Font_Cache", &params);
+    mem = fn_8267B890(h, 0xa00, 0);
+    if (mem != 0) {
+        cache = fn_82775C38(mem, h);
+    } else {
+        cache = 0;
+    }
+    *(void **)(param_1 + 0x44) = cache;
+    fn_8267B848(h);
+    fn_82774840(param_1, param_2);
+}

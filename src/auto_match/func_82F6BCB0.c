@@ -1,55 +1,61 @@
-extern int fn_82F6ACF0();
-extern int fn_82F6BC30();
-extern int fn_82F6BDD4();
-extern int fn_82F6BE24();
-extern int fn_82F71CD0();
-extern unsigned int iStack00000014;
-extern unsigned int lbl_8329F734;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
+// Flushes every open stream (mode 1: all, returning the count flushed; mode 0: write streams,
+// returning -1 if any flush failed).
 
+typedef struct Stream_82F6BCB0 {
+    char *ptr;
+    int cnt;
+    char *base;
+    int flag;
+    int file;
+    int charbuf;
+    int bufsiz;
+    char *tmpfname;
+} Stream_82F6BCB0;
 
-int fn_82F6BCB0(int param_1)
+extern int lbl_8329F738;   /* stream table size */
+extern void **lbl_8329F734; /* stream table */
 
+extern void _lock(int locknum);
+extern void _unlock(int locknum);
+extern int fn_82F6BC30(Stream_82F6BCB0 *stream);
+extern void fn_82F6ACF0(int index, Stream_82F6BCB0 *stream);
+extern void fn_82F6AD80(int index, Stream_82F6BCB0 *stream);
+
+#define IN_USE(s) ((s)->flag & 0x83)
+
+int fn_82F6BCB0(int mode)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iStack00000014;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  
-  uStack_3c = 0;
-  uStack_38 = 0;
-  iStack00000014 = param_1;
-  fn_82F71CD0(1);
-  uVar3 = 0xffffffff8329f738;
-  for (iVar4 = 0; iVar4 < *(int *)uVar3; iVar4 = iVar4 + 1) {
-    iVar2 = *(int *)(iVar4 * 4 + lbl_8329F734);
-    if ((iVar2 != 0) && ((*(unsigned int *)(iVar2 + 0xc) & 0x83) != 0)) {
-      fn_82F6ACF0(iVar4);
-      uVar1 = *(unsigned int *)(*(int *)(iVar4 * 4 + lbl_8329F734) + 0xc);
-      uVar3 = (unsigned __int64)uVar1 & 0x83;
-      if ((int)uVar3 != 0) {
-        if (param_1 == 1) {
-          iVar2 = fn_82F6BC30();
-          if (iVar2 != -1) {
-            uStack_3c = uStack_3c + 1;
-          }
-        }
-        else if (((param_1 == 0) && ((uVar1 & 2) != 0)) &&
-                (iVar2 = fn_82F6BC30(), iVar2 == -1)) {
-          uStack_38 = -1;
-        }
-      }
-      fn_82F6BE24();
-    }
-  }
-  fn_82F6BDD4();
-  if (iStack00000014 != 1) {
-    uStack_3c = uStack_38;
-  }
-  return uStack_3c;
-}
+    int count = 0;
+    int status = 0;
+    int i;
 
+    _lock(1);
+    __try {
+        for (i = 0; i < lbl_8329F738; i++) {
+            if (lbl_8329F734[i] != 0 && IN_USE((Stream_82F6BCB0 *)lbl_8329F734[i])) {
+                fn_82F6ACF0(i, (Stream_82F6BCB0 *)lbl_8329F734[i]);
+                __try {
+                    if (IN_USE((Stream_82F6BCB0 *)lbl_8329F734[i])) {
+                        if (mode == 1) {
+                            if (fn_82F6BC30((Stream_82F6BCB0 *)lbl_8329F734[i]) != -1) {
+                                count++;
+                            }
+                        } else if (mode == 0 && (((Stream_82F6BCB0 *)lbl_8329F734[i])->flag & 2)) {
+                            if (fn_82F6BC30((Stream_82F6BCB0 *)lbl_8329F734[i]) == -1) {
+                                status = -1;
+                            }
+                        }
+                    }
+                } __finally {
+                    fn_82F6AD80(i, (Stream_82F6BCB0 *)lbl_8329F734[i]);
+                }
+            }
+        }
+    } __finally {
+        _unlock(1);
+    }
+    if (mode == 1) {
+        return count;
+    }
+    return status;
+}

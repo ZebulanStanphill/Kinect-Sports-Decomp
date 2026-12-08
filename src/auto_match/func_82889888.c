@@ -1,123 +1,113 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Packet_82889888 {
+    char pad00[0x10];
+    const char *primary;
+    char pad14[4];
+    const char *secondary;
+} Packet_82889888;
 
-extern unsigned int fn_823AA970();
-extern void fn_8265CA20();
-extern void fn_8265CA60();
-extern void fn_8265CAA0();
-extern int fn_82888A50();
-extern int fn_82888AD8();
-extern int fn_82888E40();
-extern int fn_82889760();
-extern void fn_828E9D28();
-extern int fn_828E9D78();
-extern int memcpy();
-extern unsigned int lbl_83159A50[];
-extern unsigned int lbl_83213E58[];
+typedef struct Value_82889888 {
+    void *payload;
+    int buffer[4];
+    void *copy;
+    unsigned int length;
+    void *owned;
+    int capacity;
+    int state;
+    unsigned int source;
+    unsigned int target;
+    unsigned int flags;
+    unsigned char encoded;
+    unsigned char channel;
+    unsigned __int64 timestamp;
+} Value_82889888;
 
-void fn_82889888(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct Node_82889888 {
+    char pad00[0x10];
+    unsigned short key;
+    char pad12[6];
+    void *payload;
+} Node_82889888;
+
+typedef struct Table_82889888 {
+    char pad00[4];
+    Node_82889888 **head;
+    unsigned int size;
+    char pad0c[4];
+    Node_82889888 *oldest;
+} Table_82889888;
+
+typedef struct Iterator_82889888 {
+    Node_82889888 *node;
+} Iterator_82889888;
+
+extern unsigned int lbl_83159A50;
+extern const unsigned char lbl_83159A70[0x100];
+extern unsigned short lbl_83213E58;
+extern void *fn_8265CA60(unsigned int size);
+extern void fn_8265CA20(void *memory);
+extern void fn_8265CAA0(void *memory);
+extern void fn_828E9D28(int *buffer, void *data, unsigned int length);
+extern unsigned int fn_828E9D78(const Packet_82889888 *packet);
+extern unsigned int fn_823AA970(const Packet_82889888 *packet);
+extern void *memcpy(void *dest, const void *src, unsigned int length);
+extern void *fn_82889760(Table_82889888 *table, unsigned short *key);
+extern void *fn_82888AD8(void *entry, Value_82889888 *value);
+extern Iterator_82889888 *fn_82888A50(Iterator_82889888 *out, Table_82889888 *table, unsigned short *key);
+extern void *fn_82888E40(Iterator_82889888 *out, Table_82889888 *table, Node_82889888 *node);
+
+void fn_82889888(Table_82889888 *table, const Packet_82889888 *packet, unsigned int source,
+                 unsigned int target, unsigned int flags, unsigned char encoded, unsigned char channel,
+                 unsigned __int64 timestamp)
 {
-    __declspec(align(16)) unsigned char stack[272];
-    unsigned int r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    if (*(const int *)(lbl_83159A70 + 0x48) == 0) {
+        unsigned short key;
+        Value_82889888 value;
+        unsigned int size;
+        const char *data;
+        unsigned short sequence;
 
-    r11 = (unsigned int)&lbl_83159A50;
-    r23 = r3;
-    r22 = (unsigned int)&lbl_83159A50;
-    r30 = r4;
-    r28 = r5;
-    r27 = r6;
-    r26 = r7;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r22) + (104))));
-    r29 = r8;
-    r25 = r9;
-    r24 = r10;
-    if (((r11) != (0))) goto L_82889A20;
-    r21 = 0;
-    r5 = 0;
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r21);
-    r4 = 0;
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r21);
-    r3 = ((unsigned int)stack) + (100);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r21);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r21);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r21);
-    fn_828E9D28(r3, r4, r5);
-    r11 = (r29 & 0xFFu);
-    r3 = r30;
-    if (((r11) == (0))) goto L_82889908;
-    r3 = (unsigned int)fn_828E9D78(r3);
-    goto L_8288990C;
-L_82889908:
-    r3 = (unsigned int)fn_823AA970(r3);
-L_8288990C:
-    r31 = r3;
-    fn_8265CA60(r3);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r3);
-    if (((r4) != (0))) goto L_82889928;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-L_82889928:
-    r5 = r31;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r31);
-    r5 = r31;
-    r3 = ((unsigned int)stack) + (100);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r4);
-    fn_828E9D28(r3, r4, r5);
-    r10 = (unsigned int)&lbl_83213E58;
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r26);
-    *(unsigned char *)((stack + (152))) = (unsigned char)(r29);
-    r11 = (unsigned int)(*(const unsigned short *)((&lbl_83213E58)));
-    *(unsigned char *)((stack + (153))) = (unsigned char)(r25);
-    r31 = r11;
-    *(unsigned __int64 *)((stack + (160))) = (unsigned __int64)(r24);
-    *(unsigned short *)((stack + (80))) = (unsigned short)(r11);
-    if (((r11) != (65535))) goto L_82889980;
-    r11 = r21;
-    goto L_82889984;
-L_82889980:
-    r11 = r31 + (1);
-L_82889984:
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r23;
-    r3 = (unsigned int)fn_82889760(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82888AD8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (8))));
-    if (((r11) != (1))) goto L_828899B4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    *(unsigned int *)(((char *)(r23) + (16))) = (unsigned int)(r9);
-L_828899B4:
-    if (((r11) <= (2400))) goto L_82889A0C;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (16))));
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (16))));
-    if (((r11) != (65535))) goto L_828899D4;
-    r11 = r21;
-    goto L_828899D8;
-L_828899D4:
-    r11 = r11 + (1);
-L_828899D8:
-    *(unsigned short *)((stack + (80))) = (unsigned short)(r11);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r23;
-    r3 = ((unsigned int)stack) + (84);
-    r3 = (unsigned int)fn_82888A50(r3, r4);
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    *(unsigned int *)(((char *)(r23) + (16))) = (unsigned int)(r10);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-    fn_8265CAA0(r3);
-    r5 = r30;
-    r4 = r23;
-    r3 = ((unsigned int)stack) + (84);
-    r3 = (unsigned int)fn_82888E40(r3, r4, r5);
-L_82889A0C:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    *(unsigned int *)((r22)) = (unsigned int)(r31);
-    if (((r3) == (0))) goto L_82889A20;
-    fn_8265CA20(r3);
-L_82889A20:
-    return;
+        value.owned = 0;
+        value.capacity = 0;
+        value.state = 0;
+        value.copy = 0;
+        value.length = 0;
+        fn_828E9D28(value.buffer, 0, 0);
+        if (encoded)
+            size = fn_828E9D78(packet);
+        else
+            size = fn_823AA970(packet);
+        value.payload = fn_8265CA60(size);
+        data = packet->primary;
+        if (!data)
+            data = packet->secondary;
+        memcpy(value.payload, data, size);
+        value.length = size;
+        value.copy = value.payload;
+        fn_828E9D28(value.buffer, value.payload, size);
+
+        value.source = source;
+        value.target = target;
+        value.flags = flags;
+        value.encoded = encoded;
+        value.channel = channel;
+        value.timestamp = timestamp;
+        sequence = lbl_83213E58;
+        key = sequence;
+        lbl_83213E58 = sequence == 0xffff ? 0 : sequence + 1;
+
+        fn_82888AD8(fn_82889760(table, &key), &value);
+        if (table->size == 1)
+            table->oldest = *table->head;
+        if (table->size > 0x960) {
+            Iterator_82889888 iterator;
+            Node_82889888 *oldest = table->oldest;
+            key = oldest->key == 0xffff ? 0 : oldest->key + 1;
+            table->oldest = fn_82888A50(&iterator, table, &key)->node;
+            fn_8265CAA0(oldest->payload);
+            fn_82888E40(&iterator, table, oldest);
+        }
+        lbl_83159A50 = sequence;
+        if (value.owned)
+            fn_8265CA20(value.owned);
+    }
 }

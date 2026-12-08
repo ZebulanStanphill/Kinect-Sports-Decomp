@@ -1,59 +1,46 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int altv207_13();
-extern unsigned char fn_822B33B0();
-extern int fn_823C9098();
-extern int fn_823CB4A0();
+typedef struct Triple_823C8830 {
+    float x;
+    float y;
+    float z;
+} Triple_823C8830;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Field_823C8830 {
+    int pad0;
+    void *bounds; /* 0x04 */
+} Field_823C8830;
 
-void fn_823C8830(int param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,float *param_5
-                ,undefined8 param_6)
+typedef struct World_823C8830 {
+    char pad0[0x1c];
+    Field_823C8830 *field; /* 0x1c */
+} World_823C8830;
 
+typedef struct Self_823C8830 {
+    char pad0[0x240];
+    World_823C8830 *world; /* 0x240 */
+} Self_823C8830;
+
+extern void fn_823CB4A0(Self_823C8830 *self, int mode, __vector4 *position, __vector4 *offset,
+                        Triple_823C8830 *scale, float *distance, int extra);
+extern void fn_823C9098(__vector4 position, float x, __vector4 offset, float y, float z, __vector4 *target,
+                        Triple_823C8830 *angles);
+extern unsigned char fn_822B33B0(void *bounds, __vector4 point, float margin);
+
+void fn_823C8830(Self_823C8830 *self, int mode, __vector4 *target, Triple_823C8830 *angles, float *distance,
+                 int extra)
 {
-  uchar uVar1;
-  double dVar2;
-  double dVar3;
-  undefined1 in_vs32 [16];
-  undefined1 in_vs43 [16];
-  undefined1 in_stack_ffffff48 [16];
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
-  undefined1 auStack_50 [8];
-  float fStack_48;
-  undefined1 auStack_40 [16];
-  
-  fn_823CB4A0(param_1,param_2,auStack_40,auStack_50,&fStack_60,param_5,param_6);
-  dVar3 = (double)fStack_60;
-  altv207_13(in_vs32,in_vs43);
-  fn_823C9098(dVar3,(double)fStack_5c,(double)fStack_58);
-  dVar2 = 3.0;
-  uVar1 = fn_822B33B0(*(void **)(*(int *)(*(int *)(param_1 + 0x240) + 0x1c) + 4),in_stack_ffffff48,
-                      3.0);
-  if (uVar1 == '\0') {
-    fStack_48 = (float)dVar2;
-    fn_823C9098(dVar3);
-    *param_5 = *param_5 - 10.0;
-  }
-  return;
+    Triple_823C8830 scale;
+    __vector4 offset;
+    __vector4 position;
+
+    fn_823CB4A0(self, mode, &position, &offset, &scale, distance, extra);
+    fn_823C9098(position, scale.x, offset, scale.y, scale.z, target, angles);
+    if (!fn_822B33B0(self->world->field->bounds, *target, 3.0f)) {
+        offset.vector4_f32[2] = 3.0f;
+        fn_823C9098(position, scale.x, offset, scale.y, scale.z, target, angles);
+        *distance -= 10.0f;
+    }
 }

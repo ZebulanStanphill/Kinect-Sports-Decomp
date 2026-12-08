@@ -1,85 +1,93 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Pair_825F8620 {
+    int id;
+    int value;
+} Pair_825F8620;
 
-extern unsigned int DAT_8327f894;
-extern int fn_82535298();
+typedef struct State_825F8620 {
+    int current;
+    int count;
+    float delay;
+    float hold;
+    unsigned int target;
+    int pad14;
+    int kind;
+    Pair_825F8620 pairs[1];
+} State_825F8620;
 
-void fn_825F8620(int param_1,undefined4 *param_2,int param_3)
+typedef struct Entry_825F8620 {
+    int handle;
+    int value;
+    int result;
+    State_825F8620 *state;
+    char pad10[0x2c - 0x10];
+} Entry_825F8620;
 
+typedef struct Group_825F8620 {
+    Entry_825F8620 entries[14];
+    char pad268[0x28c - 0x268];
+    unsigned int mode;
+} Group_825F8620;
+
+typedef struct Self_825F8620 {
+    char pad0[0x820];
+    float speed;
+    char pad824[0x838 - 0x824];
+    float paused;
+} Self_825F8620;
+
+extern float lbl_8327F880[];
+extern float lbl_821916FC;
+extern float lbl_82192438[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+extern int fn_82535298(int *value, int handle, void *a, void *b);
+
+static float GetStep(Self_825F8620 *self)
 {
-  float fVar1;
-  int *piVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int aiStack_20 [2];
-  
-  iVar7 = param_2[param_3 * 0xb + 3];
-  fVar1 = 0.0;
-  if (*(float *)(iVar7 + 8) <= 0.0) {
-    iVar6 = 0;
-    iVar4 = 0;
-    if (*(int *)(iVar7 + 0x18) == 3) {
-      iVar4 = param_2[0xa3];
+    if (self->paused > 0.0f) {
+        return 0.0f;
     }
-    if ((iVar4 != *(int *)(iVar7 + 0x10)) && (0.0 < *(float *)(iVar7 + 0xc))) {
-      if (*(float *)(param_1 + 0x838) <= 0.0) {
-        fVar1 = *(float *)(param_1 + 0x820) * DAT_8327f894;
-      }
-      *(float *)(iVar7 + 0xc) = *(float *)(iVar7 + 0xc) - fVar1;
-      return;
+    return self->speed * lbl_8327F880[5];
+}
+
+void fn_825F8620(Self_825F8620 *self, Group_825F8620 *group, int index)
+{
+    Entry_825F8620 *entry = &group->entries[index];
+    State_825F8620 *state;
+    unsigned int target;
+    int found;
+    int i;
+    int value;
+
+    if (entry->state->delay > 0.0f) {
+        entry->state->delay -= GetStep(self);
+        return;
     }
-    *(undefined4 *)(iVar7 + 0xc) = 0x40000000;
-    *(int *)(param_2[param_3 * 0xb + 3] + 0x10) = iVar4;
-    piVar2 = (int *)param_2[param_3 * 0xb + 3];
-    iVar7 = iVar6;
-    if ((piVar2[4] != 0) && (iVar4 = 0, 0 < piVar2[1])) {
-      iVar5 = 0;
-      do {
-        iVar7 = iVar4;
-        if (piVar2[4] == *(int *)((int)piVar2 + iVar5 + 0x1c)) break;
-        iVar4 = iVar4 + 1;
-        iVar5 = iVar5 + 8;
-        iVar7 = iVar6;
-      } while (iVar4 < *(int *)(param_2[param_3 * 0xb + 3] + 4));
+    found = 0;
+    target = 0;
+    if (entry->state->kind == 3) {
+        target = group->mode;
     }
-    if (iVar7 == *piVar2) {
-      return;
+    if (target != entry->state->target && entry->state->hold > 0.0f) {
+        entry->state->hold -= GetStep(self);
+        return;
     }
-    aiStack_20[0] = piVar2[(iVar7 + 4) * 2];
-    param_2[param_3 * 0xb + 1] = aiStack_20[0];
-    uVar3 = fn_82535298(aiStack_20,*param_2,0xffffffff83296bc0,0xffffffff83296bd0);
-    param_2[param_3 * 0xb + 2] = uVar3;
-    *(int *)param_2[param_3 * 0xb + 3] = iVar7;
-    fVar1 = 5.0;
-    iVar7 = param_2[param_3 * 0xb + 3];
-  }
-  else {
-    if (*(float *)(param_1 + 0x838) <= 0.0) {
-      fVar1 = *(float *)(param_1 + 0x820) * DAT_8327f894;
+    entry->state->hold = lbl_821916FC;
+    entry->state->target = target;
+    state = entry->state;
+    if (state->target != 0) {
+        for (i = 0; i < entry->state->count; i++) {
+            if ((int)state->target == state->pairs[i].id) {
+                found = i;
+                break;
+            }
+        }
     }
-    fVar1 = *(float *)(iVar7 + 8) - fVar1;
-  }
-  *(float *)(iVar7 + 8) = fVar1;
-  return;
+    if (found != state->current) {
+        value = state->pairs[found].value;
+        entry->value = value;
+        entry->result = fn_82535298(&value, group->entries[0].handle, lbl_83296BC0, lbl_83296BD0);
+        entry->state->current = found;
+        entry->state->delay = lbl_82192438[18];
+    }
 }

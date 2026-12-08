@@ -1,74 +1,66 @@
-extern unsigned int lbl_82192680;
-extern unsigned int lbl_8219567C;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8326B430;
-extern unsigned int lbl_8326B434;
-extern unsigned int lbl_8326B478;
+typedef struct Viewport_825612B8 {
+    unsigned int x;      /* 0x00 */
+    unsigned int y;      /* 0x04 */
+    unsigned int width;  /* 0x08 */
+    unsigned int height; /* 0x0c */
+    float minZ;          /* 0x10 */
+    float maxZ;          /* 0x14 */
+} Viewport_825612B8;
 
+typedef struct Display_825612B8 {
+    unsigned char pad0[0xc0];
+    unsigned int width;   /* 0xc0 */
+    unsigned int height;  /* 0xc4 */
+    unsigned char padC8[0x40];
+    int splitVertical;    /* 0x108 */
+    unsigned char pad10C[0x3c];
+} Display_825612B8;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern Display_825612B8 lbl_8326B370;
 
-void fn_825612B8(unsigned __int64 param_1,int param_2,unsigned int *param_3,unsigned int *param_4)
-
+void fn_825612B8(int player, int players, Viewport_825612B8 *viewport, float *fov)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  iVar4 = (int)param_1;
-  *param_3 = 0;
-  param_3[1] = 0;
-  param_3[2] = lbl_8326B430;
-  uVar3 = lbl_8326B434;
-  uVar5 = lbl_821CA460;
-  uVar2 = lbl_82192680;
-  param_3[3] = lbl_8326B434;
-  uVar1 = ltcg_pool_0_0f;
-  *param_4 = uVar2;
-  param_3[4] = uVar5;
-  param_3[5] = uVar1;
-  if (param_2 != 2) {
-    if (param_2 < 3) {
-      return;
-    }
-    uVar5 = param_3[2];
-    uVar1 = param_3[3];
-    param_3[2] = uVar5 >> 1;
-    param_3[3] = uVar1 >> 1;
-    if (param_1 !=
-        ((__int64)(iVar4 >> 1) + (unsigned __int64)(iVar4 < 0 && (param_1 & 1) != 0) & 0x7fffffff) << 1) {
-      *param_3 = uVar5 >> 1;
-    }
-    if (iVar4 < 2) {
-      return;
-    }
-    param_3[1] = uVar1 >> 1;
-    return;
-  }
-  if (lbl_8326B478 != 0) {
-    uVar5 = uVar3 >> 1;
-    uVar5 = (uVar5 - (uVar5 - 1 & 0x1f)) + 0x1f;
-    if (iVar4 == 0) {
-      param_3[3] = uVar5;
-    }
-    else {
-      param_3[1] = uVar5;
-      param_3[3] = uVar3 - uVar5;
-    }
-    *param_4 = lbl_8219567C;
-    return;
-  }
-  uVar5 = param_3[2] >> 1;
-  uVar5 = (uVar5 - (uVar5 - 1 & 0x1f)) + 0x1f;
-  if (iVar4 != 0) {
-    *param_3 = uVar5;
-    param_3[2] = param_3[2] - uVar5;
-    return;
-  }
-  param_3[2] = uVar5;
-  return;
-}
+    unsigned int half;
+    unsigned int size;
 
+    viewport->x = 0;
+    viewport->y = 0;
+    viewport->width = lbl_8326B370.width;
+    viewport->height = lbl_8326B370.height;
+    *fov = 23.054667f;
+    viewport->minZ = 1.0f;
+    viewport->maxZ = 0.0f;
+    if (players == 2) {
+        if (lbl_8326B370.splitVertical != 0) {
+            size = viewport->height;
+            half = size / 2;
+            half = half - ((half - 1) & 0x1f) + 0x1f;
+            if (player == 0) {
+                viewport->height = half;
+            } else {
+                viewport->y = half;
+                viewport->height = size - half;
+            }
+            *fov = 35.05467f;
+        } else {
+            size = viewport->width;
+            half = size / 2;
+            half = half - ((half - 1) & 0x1f) + 0x1f;
+            if (player != 0) {
+                viewport->x = half;
+                viewport->width = size - half;
+            } else {
+                viewport->width = half;
+            }
+        }
+    } else if (players > 2) {
+        viewport->width = viewport->width / 2;
+        viewport->height = viewport->height / 2;
+        if (player % 2 != 0) {
+            viewport->x = viewport->width;
+        }
+        if (player > 1) {
+            viewport->y = viewport->height;
+        }
+    }
+}

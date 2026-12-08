@@ -1,55 +1,66 @@
-extern unsigned int *auStack_40;
-extern int fn_82E50BE8();
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern int fn_82E518B8();
-extern int fn_82E520C8();
-extern int fn_82E52208();
-extern int fn_82E53288();
-extern int fn_82EE21F8();
+struct Obj_82E53338;
+typedef struct ObjVt_82E53338 {
+  int (*query)(struct Obj_82E53338 *, const void *iid, void **out);
+  void *slots[42];
+  void (*destroy)(struct Obj_82E53338 *, int);
+} ObjVt_82E53338;
+typedef struct Obj_82E53338 {
+  ObjVt_82E53338 *vt;
+  char pad4[0x4c];
+  char name[0xc];
+  unsigned short kind;
+} Obj_82E53338;
+typedef struct Self_82E53338 {
+  char pad0[0x50];
+  char name[0xc];
+  unsigned short kind;
+  short pad5e;
+  int f60;
+  char lock[1];
+} Self_82E53338;
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern Obj_82E53338 *fn_82E53288(void *mem, int v, int *hr);
+extern int fn_82EE21F8(const void *a, void *dst, void *src);
+extern int fn_82E52208(Self_82E53338 *self, Obj_82E53338 *o);
+extern int fn_82E520C8(Obj_82E53338 *o);
+extern int fn_82E518B8(Self_82E53338 *self, Obj_82E53338 *o);
+extern char lbl_8202E618[];
+extern char lbl_8215466C[];
 
-
-unsigned __int64 fn_82E53338(int param_1,unsigned int *param_2)
-
+int fn_82E53338(Self_82E53338 *self, void **out)
 {
-  unsigned __int64 uVar1;
-  int *piVar2;
-  unsigned __int64 uVar3;
-  unsigned int auStack_40;
-  
-  uVar3 = 0;
-  auStack_40 = 0;
-  if (param_2 == (unsigned int *)0x0) {
-    return 0xffffffff80070057;
+  int hr = 0;
+  int hrc = 0;
+  void *mem;
+  Obj_82E53338 *o;
+  if (out == 0) {
+    return 0x80070057;
   }
-  *param_2 = 0;
-  fn_82E50CB8(param_1 + 100);
-  uVar1 = fn_82E50BE8(0x10c,0,0,0,0);
-  if ((uVar1 & 0xffffffff) == 0) {
-    piVar2 = (int *)0x0;
+  *out = 0;
+  fn_82E50CB8(self->lock);
+  mem = fn_82E50BE8(0x10c, 0, 0, 0, 0);
+  if (mem != 0) {
+    o = fn_82E53288(mem, self->f60, &hrc);
+    hr = hrc;
+  } else {
+    o = 0;
   }
-  else {
-    piVar2 = (int *)fn_82E53288(uVar1,*(unsigned int *)(param_1 + 0x60),&auStack_40);
-    uVar3 = (unsigned __int64)auStack_40;
-  }
-  if (piVar2 == (int *)0x0) {
-    uVar3 = 0xffffffff8007000e;
-  }
-  else {
-    if ((int)uVar3 >= 0) {
-      *(unsigned short *)(piVar2 + 0x17) = *(unsigned short *)(param_1 + 0x5c);
-      uVar3 = fn_82EE21F8(0xffffffff8202e618,piVar2 + 0x14,param_1 + 0x50);
-      if (((((__int64)uVar3 >= 0) &&
-           (uVar3 = fn_82E52208(param_1,piVar2), (__int64)uVar3 >= 0)) &&
-          (uVar3 = fn_82E520C8(piVar2), (__int64)uVar3 >= 0)) &&
-         ((uVar3 = fn_82E518B8(param_1,piVar2), (__int64)uVar3 >= 0 &&
-          (uVar3 = (**(int (***)())*piVar2)(piVar2,0xffffffff8215466c,param_2), (__int64)uVar3 >= 0))))
-      goto LAB_82e5346c;
+  if (o == 0) {
+    hr = 0x8007000e;
+  } else {
+    if (hr >= 0) {
+      o->kind = self->kind;
+      hr = fn_82EE21F8(lbl_8202E618, o->name, self->name);
+      if (hr >= 0 && (hr = fn_82E52208(self, o)) >= 0 && (hr = fn_82E520C8(o)) >= 0 &&
+          (hr = fn_82E518B8(self, o)) >= 0 && (hr = o->vt->query(o, lbl_8215466C, out)) >= 0) {
+        goto done;
+      }
     }
-    (**(int (***)())(*piVar2 + 0xac))(piVar2,1);
+    o->vt->destroy(o, 1);
   }
-LAB_82e5346c:
-  fn_82E50F10(param_1 + 100);
-  return uVar3;
+done:
+  fn_82E50F10(self->lock);
+  return hr;
 }
-

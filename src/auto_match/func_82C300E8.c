@@ -1,109 +1,124 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82A6C940();
-extern int fn_82BA02A8();
-extern int fn_82C16A38();
+typedef unsigned char (*Cb_82C300E8)(unsigned char);
 
+typedef struct Sub_82C300E8 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+} Sub_82C300E8;
 
-unsigned __int64
-fn_82C300E8(int param_1,unsigned char *param_2,unsigned int param_3,int param_4,int param_5,int param_6,
-             int param_7,int (**param_8)())
+typedef struct Ctx_82C300E8 {
+    int f0;
+    int f4;
+    Sub_82C300E8 *f8;
+    unsigned int fc;
+    unsigned int f10;
+    unsigned char *f14;
+    int f18;
+    unsigned char *f1c;
+    int f20;
+    unsigned int f24;
+    int f28;
+    int f2c;
+    int f30;
+    int f34;
+    int f38;
+    int f3c;
+    int f40;
+    int f44;
+    unsigned int f48;
+    int f4c;
+    int f50;
+    Cb_82C300E8 f54;
+} Ctx_82C300E8;
 
+extern void fn_82A6C940(Ctx_82C300E8 *p, int bits);
+extern unsigned char fn_82BA02A8(unsigned char c);
+extern unsigned char fn_82C16A38(Sub_82C300E8 *s);
+
+int fn_82C300E8(Ctx_82C300E8 *p, unsigned char *buf, int len, int a4, int a5, int a6,
+                int a7, Cb_82C300E8 cb)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar7;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  bool bVar8;
-  int iVar9;
-  int iVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned int uVar13;
-  
-  lVar11 = 0;
-  if ((param_3 == 0) || (param_5 != 0)) {
-    *(unsigned int *)(param_1 + 0x4c) = 1;
-  }
-  if (0 < (int)param_3) {
-    *(unsigned char **)(param_1 + 0x1c) = param_2;
-    *(unsigned int *)(param_1 + 0x20) = param_3;
-    if (param_8 == (int (**)())0x0) {
-      param_8 = fn_82BA02A8;
-    }
-    *(int (***)())(param_1 + 0x54) = param_8;
-    if ((param_4 != 0) || (param_6 != 0)) {
-      *(unsigned char **)(param_1 + 0x14) = param_2;
-      *(unsigned int *)(param_1 + 0x18) = param_3;
-      if (param_6 != 0) {
-        uVar7 = fn_82C16A38(*(unsigned int *)(param_1 + 8));
-        if ((uVar7 & 0xff) != ((int)(uVar7 & 0xff) >> 3) * 8) {
-          *(unsigned int *)(param_1 + 0x50) = *(int *)(param_1 + 0x50) + param_3;
-        }
-        if (*(int *)(param_1 + 0x44) != 0) {
-          uVar7 = *(unsigned int *)(param_1 + 0x48);
-          if (uVar7 < param_3) {
-            *(unsigned int *)(param_1 + 0x20) = uVar7;
-            *(unsigned int *)(param_1 + 0x44) = 0;
-          }
-          else {
-            *(unsigned int *)(param_1 + 0x48) = uVar7 - param_3;
-          }
-        }
-      }
-    }
-    if (*(int *)(param_1 + 0x38) == 0) {
-      if (param_4 != 0) {
-        *(unsigned int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1U & 0x3ff;
-      }
-    }
-    else if ((param_4 != 0) && (param_6 == 0)) {
-      uVar1 = *(unsigned int *)(param_1 + 0x10);
-      *(unsigned int *)(param_1 + 0x10) = 0;
-      *(unsigned int *)(param_1 + 0xc) = uVar1;
-      uVar4 = (**(int (***)())(param_1 + 0x54))(*param_2);
-      uVar12 = (uVar4 & 0xff) << 8;
-      uVar5 = (**(int (***)())(param_1 + 0x54))(*(unsigned char *)(*(int *)(param_1 + 0x1c) + 1));
-      uVar6 = (**(int (***)())(param_1 + 0x54))(*(unsigned char *)(*(int *)(param_1 + 0x1c) + 2));
-      uVar7 = (**(int (***)())(param_1 + 0x54))(*(unsigned char *)(*(int *)(param_1 + 0x1c) + 3));
-      iVar2 = *(int *)(param_1 + 8);
-      uVar13 = uVar7 & 0xff | (unsigned int)((uVar6 & 0xff | (uVar5 & 0xff | uVar12) << 8) << 8);
-      *(unsigned int *)(param_1 + 0x10) = uVar13;
-      uVar5 = fn_82C16A38(iVar2);
-      uVar7 = (unsigned int)((uVar5 & 0xffffffff) >> 3) & 0x1f;
-      iVar9 = (int)(uVar5 & 0xff);
-      iVar3 = *(int *)(param_1 + 0x34);
-      *(unsigned int *)(param_1 + 0x1c) = uVar7 + *(int *)(param_1 + 0x1c);
-      *(unsigned int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) - uVar7;
-      lVar11 = (uVar5 & 0xff) + (unsigned __int64)(unsigned int)(iVar9 >> 3) * -8;
-      iVar10 = (int)((uVar4 & 0xff) >> 4);
-      *(int *)(param_1 + 0x34) = iVar10;
-      if (*(int *)(param_1 + 0x3c) == 0) {
-        bVar8 = false;
-        if ((2 < param_7) && ((uVar12 & 0x400) != 0)) {
-          bVar8 = true;
-        }
-        iVar10 = iVar10 - iVar3;
-        if (((iVar10 != 1) && (iVar10 != -0xf)) || (bVar8)) {
-          *(unsigned int *)(param_1 + 0x24) = uVar13;
-          *(int *)(param_1 + 0x28) = 0x20 - iVar9;
-          *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x14) + 4;
-          *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x18) + -4;
-          *(unsigned int *)(iVar2 + 0xc) = 1;
-          return 6;
-        }
-        *(unsigned int *)(iVar2 + 0xc) = 0;
-      }
-      else {
-        *(unsigned int *)(param_1 + 0x3c) = 0;
-      }
-    }
-    fn_82A6C940(param_1,lVar11);
-  }
-  return 0;
-}
+    int rem;
+    unsigned char b;
+    unsigned int v;
+    Sub_82C300E8 *s;
+    int old;
+    int bytes;
+    int flag;
+    int d;
 
+    rem = 0;
+    if (len == 0 || a5 != 0) {
+        p->f4c = 1;
+    }
+    if (len > 0) {
+        p->f1c = buf;
+        p->f20 = len;
+        if (cb == 0) {
+            cb = fn_82BA02A8;
+        }
+        p->f54 = cb;
+        if (a4 != 0 || a6 != 0) {
+            p->f14 = buf;
+            p->f18 = len;
+            if (a6 != 0) {
+                b = fn_82C16A38(p->f8);
+                if (b % 8 != 0) {
+                    p->f50 += len;
+                }
+                if (p->f44 != 0) {
+                    if ((unsigned int)len > p->f48) {
+                        p->f20 = p->f48;
+                        p->f44 = 0;
+                    } else {
+                        p->f48 -= len;
+                    }
+                }
+            }
+        }
+        if (p->f38 == 0) {
+            if (a4 != 0) {
+                p->fc = (p->fc + 1) & 0x3ff;
+            }
+        } else if (a4 != 0 && a6 == 0) {
+            unsigned int t = p->f10;
+            p->f10 = 0;
+            p->fc = t;
+            v = (unsigned int)p->f54(buf[0]) << 8;
+            v = (p->f54(p->f1c[1]) | v) << 8;
+            v = (p->f54(p->f1c[2]) | v) << 8;
+            v = p->f54(p->f1c[3]) | v;
+            s = p->f8;
+            p->f10 = v;
+            b = fn_82C16A38(s);
+            bytes = b >> 3;
+            old = p->f34;
+            p->f1c += bytes;
+            p->f20 -= bytes;
+            rem = b % 8;
+            p->f34 = v >> 28;
+            if (p->f3c == 0) {
+                flag = 0;
+                if (a7 > 2 && (v & 0x04000000) != 0) {
+                    flag = 1;
+                }
+                d = (int)(v >> 28) - old;
+                if ((d == 1 || d + 16 == 1) && flag == 0) {
+                    s->fc = 0;
+                } else {
+                    p->f24 = v;
+                    p->f28 = 32 - b;
+                    p->f1c = p->f14 + 4;
+                    p->f20 = p->f18 - 4;
+                    s->fc = 1;
+                    return 6;
+                }
+            } else {
+                p->f3c = 0;
+            }
+        }
+        fn_82A6C940(p, rem);
+    }
+    return 0;
+}

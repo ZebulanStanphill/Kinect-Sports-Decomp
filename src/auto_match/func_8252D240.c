@@ -1,61 +1,42 @@
-extern int fn_8252D2F8();
-extern unsigned int iStack_2c;
-extern unsigned int lbl_821917C0;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
-extern unsigned int uStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
+typedef struct Msg_8252D240 {
+    unsigned int tag; /* 0x00 */
+    float a;          /* 0x04 */
+    float b;          /* 0x08 */
+    int n1;           /* 0x0c */
+    float c;          /* 0x10 */
+    float d;          /* 0x14 */
+    int flag;         /* 0x18 */
+    int n2;           /* 0x1c */
+    float e;          /* 0x20 */
+    int z[6];         /* 0x24 */
+} Msg_8252D240;
 
+extern int fn_8252D2F8(void *o, int kind, Msg_8252D240 *msg, void *target);
 
-void fn_8252D240(unsigned __int64 param_1,unsigned __int64 param_2,int *param_3)
-
+static __forceinline int NotZero_8252D240(int v)
 {
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  int iStack_2c;
-  unsigned int uStack_28;
-  unsigned int uStack_24;
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  uStack_4c = lbl_821CA460;
-  uStack_48 = ltcg_pool_0_0f;
-  uStack_3c = ltcg_pool_0_0f;
-  uStack_50 = 0x4d697850;
-  uStack_40 = lbl_821917C0;
-  uStack_44 = 0x20;
-  uStack_30 = lbl_821917C0;
-  uStack_38 = 0;
-  uStack_34 = 0x40;
-  iStack_2c = 0;
-  uStack_20 = 0;
-  uStack_1c = 0;
-  uStack_28 = 0;
-  uStack_24 = 0;
-  if (param_3 != (int *)0x0) {
-    if (*param_3 != 0) {
-      iStack_2c = *param_3;
-    }
-  }
-  fn_8252D2F8(param_1,0,&uStack_50,param_2);
-  return;
+    return -(v != 0);
 }
 
+void fn_8252D240(void *o, void *target, int *id)
+{
+    Msg_8252D240 m;
+
+    m.a = 1.0f;
+    m.b = 0.0f;
+    m.d = 0.0f;
+    m.tag = 0x4d697850;
+    m.c = 0.2f;
+    m.n1 = 0x20;
+    m.e = 0.2f;
+    m.flag = 0;
+    m.n2 = 0x40;
+    m.z[0] = 0;
+    m.z[3] = 0;
+    m.z[4] = 0;
+    m.z[1] = 0;
+    m.z[2] = 0;
+    if (id != 0 && NotZero_8252D240(*id))
+        m.z[0] = *id;
+    fn_8252D2F8(o, 0, &m, target);
+}

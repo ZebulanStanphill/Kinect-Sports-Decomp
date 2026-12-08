@@ -1,36 +1,23 @@
-extern int fn_8265CA20();
-extern int fn_82897F68();
-extern unsigned int lbl_820239B4;
+extern void fn_8265CA20(void *p);
+extern void fn_82897F68(void *p, int f);
+extern char lbl_820239B4[];
+typedef struct E_828991A0 { void *ptr; } E_828991A0;
+typedef struct Obj_828991A0 { void *vt; int kind; E_828991A0 a[4]; unsigned int cap; } Obj_828991A0;
 
-
-void fn_828991A0(unsigned int *param_1)
-
+void fn_828991A0(Obj_828991A0 *o)
 {
-  __int64 lVar1;
-  unsigned int *puVar2;
-  
-  *param_1 = &lbl_820239B4;
-  if (param_1[1] == 7) {
-    puVar2 = param_1 + 2;
-    lVar1 = 4;
-    do {
-      if (4 < (unsigned int)param_1[6]) {
-        fn_8265CA20(*puVar2);
-      }
-      *puVar2 = 0;
-      lVar1 = lVar1 + -1;
-      puVar2 = puVar2 + 1;
-    } while (lVar1 != 0);
-  }
-  else if (param_1[1] == 8) {
-    param_1 = param_1 + 2;
-    lVar1 = 4;
-    do {
-      fn_82897F68(param_1,0);
-      lVar1 = lVar1 + -1;
-      param_1 = param_1 + 1;
-    } while (lVar1 != 0);
-  }
-  return;
+    int i;
+    o->vt = lbl_820239B4;
+    if (o->kind == 7) {
+        for (i = 0; i < 4; i++) {
+            if (o->cap > 4) {
+                fn_8265CA20(o->a[i].ptr);
+            }
+            o->a[i].ptr = 0;
+        }
+    } else if (o->kind == 8) {
+        for (i = 0; i < 4; i++) {
+            fn_82897F68(&o->a[i], 0);
+        }
+    }
 }
-

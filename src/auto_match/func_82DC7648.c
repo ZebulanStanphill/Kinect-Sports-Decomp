@@ -1,75 +1,78 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Heap_82DC7648 Heap_82DC7648;
 
-extern void fn_82CE5410();
-extern int fn_82DC73A8();
-extern int fn_82DC74A8();
-extern void fn_82DC7568();
+typedef struct {
+    void *f0;
+    void *f4;
+    void (*Free)(Heap_82DC7648 *heap, void *p, int size);
+} HeapVt_82DC7648;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+struct Heap_82DC7648 {
+    HeapVt_82DC7648 *vt;
+};
 
-void * fn_82DC7648(void *param_1,undefined1 *param_2)
+typedef struct Mem_82DC7648 {
+    char pad0[0x10];
+    Heap_82DC7648 *heap;        /* 0x10 */
+} Mem_82DC7648;
 
+typedef struct Block_82DC7648 {
+    unsigned short f0;
+    unsigned short sizeClass;   /* 0x02 */
+    unsigned short count;       /* 0x04 */
+    unsigned short capacity;    /* 0x06 */
+    unsigned char f8;           /* 0x08 */
+    unsigned char f9;           /* 0x09 */
+    unsigned char stride;       /* 0x0a */
+    unsigned char fb;
+    unsigned short maxCapacity; /* 0x0c */
+    char padE[0x22];
+    char data[1];               /* 0x30 */
+} Block_82DC7648;
+
+extern Mem_82DC7648 *fn_82CE5410(void);
+extern int fn_82DC73A8(unsigned short sizeClass);
+extern Block_82DC7648 *fn_82DC74A8(unsigned int capacity, unsigned char a, unsigned char b, unsigned short maxCapacity);
+extern void fn_82DC7568(Block_82DC7648 *dst, Block_82DC7648 *src);
+
+static __forceinline void Zero(void *dst, int bytes)
 {
-  ushort uVar1;
-  int *piVar2;
-  uint uVar3;
-  void *pvVar4;
-  int iVar5;
-  longlong lVar6;
-  undefined4 *puVar7;
-  uint uVar8;
-  
-  uVar1 = *(ushort *)((int)param_1 + 4);
-  uVar8 = (uint)uVar1;
-  pvVar4 = param_1;
-  if (*(ushort *)((int)param_1 + 6) <= uVar1) {
-    if (uVar1 < 3) {
-      uVar8 = 2;
+    int *p = (int *)dst;
+    int i;
+
+    for (i = (bytes >> 2) - 1; i >= 0; i--)
+        *p++ = 0;
+}
+
+static __forceinline void Init(Block_82DC7648 *b, short index)
+{
+    int stride = b->stride;
+
+    Zero(b->data + b->capacity * 32 + stride * index, stride);
+}
+
+Block_82DC7648 *fn_82DC7648(Block_82DC7648 *self, unsigned char *grown)
+{
+    Block_82DC7648 *result = self;
+    Block_82DC7648 *b = self;
+    int count = self->count;
+
+    if (count >= self->capacity) {
+        int n = count > 2 ? count : 2;
+        int capacity = n * 2;
+        int size;
+        Heap_82DC7648 *heap;
+
+        if (capacity >= self->maxCapacity)
+            capacity = self->maxCapacity;
+        result = fn_82DC74A8(capacity, self->f8, self->f9, self->maxCapacity);
+        fn_82DC7568(result, self);
+        size = fn_82DC73A8(self->sizeClass);
+        heap = fn_82CE5410()->heap;
+        heap->vt->Free(heap, self, size);
+        *grown = 1;
+        b = result;
     }
-    uVar3 = uVar8 << 1;
-    if ((uint)*(ushort *)((int)param_1 + 0xc) <= uVar8 << 1) {
-      uVar3 = (uint)*(ushort *)((int)param_1 + 0xc);
-    }
-    pvVar4 = (void *)fn_82DC74A8(uVar3,*(undefined1 *)((int)param_1 + 8),
-                                 *(undefined1 *)((int)param_1 + 9));
-    fn_82DC7568(pvVar4,param_1);
-    iVar5 = fn_82DC73A8((uint)*(ushort *)((int)param_1 + 2));
-    lVar6 = (longlong)iVar5;
-    fn_82CE5410();
-    piVar2 = *(int **)((int)lVar6 + 0x10);
-    (**(code **)(*piVar2 + 8))(piVar2,param_1,(longlong)iVar5);
-    *param_2 = 1;
-  }
-  *(ushort *)((int)pvVar4 + 4) = uVar1 + 1;
-  lVar6 = (longlong)((int)(uint)*(byte *)((int)pvVar4 + 10) >> 2);
-  if (-1 < lVar6 + -1) {
-    puVar7 = (undefined4 *)
-             ((int)pvVar4 +
-             (uint)*(byte *)((int)pvVar4 + 10) * (int)(short)uVar1 +
-             (uint)*(ushort *)((int)pvVar4 + 6) * 0x20 + 0x2c);
-    for (; lVar6 != 0; lVar6 = lVar6 + -1) {
-      puVar7 = puVar7 + 1;
-      *puVar7 = 0;
-    }
-  }
-  return pvVar4;
+    b->count = count + 1;
+    Init(b, count);
+    return result;
 }

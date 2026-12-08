@@ -1,42 +1,39 @@
-unsigned __int64 fn_82C38BA0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5)
+typedef struct Filter_82C38BA0 {
+    char pad0[0x38];
+    int enabled;
+    char pad3c[0xa4 - 0x3c];
+    int risingLimit;
+    int fallingLimit;
+    int value;
+    int risingRate;
+    int fallingRate;
+} Filter_82C38BA0;
 
+int fn_82C38BA0(Filter_82C38BA0 *self, int input, int scale, int limit, int elapsed)
 {
-  int iVar1;
-  int iVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  
-  if (*(int *)(param_1 + 0x38) == 0) {
-    return param_2;
-  }
-  iVar2 = *(int *)(param_1 + 0xac);
-  iVar1 = (int)param_2;
-  if (iVar2 < iVar1) {
-    if (*(int *)(param_1 + 0xa8) <= param_5) {
-      return param_2;
-    }
-    param_5 = *(int *)(param_1 + 0xb4) * param_5;
-    lVar3 = (__int64)(0x40000000 - param_5) * (__int64)iVar2 + (__int64)param_5 * (__int64)iVar1
-    ;
-  }
-  else {
-    if (*(int *)(param_1 + 0xa4) <= param_5) {
-      return param_2;
-    }
-    param_5 = *(int *)(param_1 + 0xb0) * param_5;
-    lVar3 = (__int64)(0x40000000 - param_5) * (__int64)iVar2 + (__int64)param_5 * (__int64)iVar1
-    ;
-  }
-  uVar4 = (unsigned __int64)param_3;
-  iVar2 = (int)(lVar3 >> 0x1e);
-  *(int *)(param_1 + 0xac) = iVar2;
-  if ((int)param_4 <= (int)((__int64)((__int64)iVar2 * uVar4) >> 0x14)) {
-    trapDoubleWordImmediate(6,uVar4,0);
-    *(int *)(param_1 + 0xac) =
-         (int)((unsigned __int64)((__int64)(param_4 << 0x24) / (__int64)uVar4) >> 0x10);
-    trapDoubleWordImmediate
-              (5,uVar4 & ~((param_4 << 0x25 | (param_4 & 0xfffffff) >> 0x1b) - 1),0xffff);
-  }
-  return (unsigned __int64)*(unsigned int *)(param_1 + 0xac);
-}
+    int current;
+    int weight;
+    __int64 sum;
 
+    if (self->enabled == 0)
+        return input;
+    current = self->value;
+    if (input <= current) {
+        if (elapsed >= self->risingLimit)
+            return input;
+        weight = self->risingRate * elapsed;
+        sum = (__int64)(0x40000000 - weight) * current + (__int64)weight * input;
+    } else {
+        if (elapsed >= self->fallingLimit)
+            return input;
+        weight = self->fallingRate * elapsed;
+        sum = (__int64)(0x40000000 - weight) * current + (__int64)weight * input;
+    }
+    {
+        __int64 filtered = sum >> 30;
+        self->value = (int)filtered;
+        if ((int)(((__int64)(int)filtered * scale) >> 20) >= limit)
+            self->value = (int)((((__int64)limit << 36) / scale) >> 16);
+    }
+    return self->value;
+}

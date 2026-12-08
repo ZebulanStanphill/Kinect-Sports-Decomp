@@ -1,24 +1,18 @@
-extern int fn_822FAF40();
-
-
-unsigned int fn_822FAEB8(int *param_1,int param_2)
-
+typedef struct { unsigned int a; unsigned int b; } Sub;
+typedef struct { unsigned int first; Sub s; } O;
+extern void fn_822FAF40(O *);
+unsigned int fn_822FAEB8(O *o, unsigned int x)
 {
-  int iVar1;
-  unsigned int uVar2;
-  
-  if (*param_1 == 0) {
-    *param_1 = param_2;
-    fn_822FAF40();
+  unsigned int cur, v;
+  Sub *s;
+  if (o->first == 0) {
+    o->first = x;
+    fn_822FAF40(o);
   }
-  iVar1 = param_1[2];
-  uVar2 = *(unsigned int *)(iVar1 + -4);
-  if (param_1[1] != iVar1) {
-    param_1[2] = iVar1 + -4;
-  }
-  if (param_1[1] == param_1[2]) {
-    fn_822FAF40(param_1);
-  }
-  return uVar2;
+  s = &o->s;
+  cur = s->b;
+  v = ((unsigned int *)cur)[-1];
+  if (o->s.a != cur) s->b = cur - 4;
+  if (s->a == s->b) fn_822FAF40(o);
+  return v;
 }
-

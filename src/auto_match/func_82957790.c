@@ -1,67 +1,45 @@
-extern unsigned int *auStack_60;
-extern int fn_82951148();
-extern int fn_829536C8();
-extern unsigned int iStack_58;
+typedef struct R_82957790 { char pad0[8]; unsigned *f8; char pad1[4]; unsigned *f10; } R_82957790;
+typedef struct P_82957790 { unsigned head; unsigned f4; unsigned *f8; } P_82957790;
+typedef struct Obj_82957790 { char pad[0x100]; int f100; P_82957790 *f104; } Obj_82957790;
+typedef struct Out_82957790 { int a; int b; R_82957790 *r; int c; int d; } Out_82957790;
+extern void fn_829536C8(Obj_82957790 *o, unsigned id, P_82957790 *p, Out_82957790 *out, int n);
+extern int fn_82951148(Obj_82957790 *o, unsigned *a, unsigned *b, unsigned *c, unsigned *d, R_82957790 *r, P_82957790 *p, int q);
 
-
-unsigned __int64 fn_82957790(int param_1)
-
+int fn_82957790(Obj_82957790 *o)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  unsigned char auStack_60 [8];
-  int iStack_58;
-  
-  uVar1 = **(unsigned int **)(param_1 + 0x104);
-  if ((uVar1 & 0xfff00000) == 0x70300000) {
-    iVar2 = *(int *)(param_1 + 0x104);
-    uVar3 = *(unsigned int *)(param_1 + 0x100);
-    fn_829536C8(param_1,uVar1 & 0xfffff | 0x20500000,iVar2,auStack_60,2);
-    if (iStack_58 != 0) {
-      uVar7 = 0;
-      if ((uVar1 & 0xfffff) != 0) {
-        iVar8 = 0;
-        do {
-          if (*(int *)(((uVar1 & 0xfffff) * 2 + uVar7) * 4 + *(int *)(iVar2 + 8)) !=
-              *(int *)(iVar8 + *(int *)(iStack_58 + 0x10))) {
-            return 1;
-          }
-          uVar7 = uVar7 + 1;
-          iVar8 = iVar8 + 4;
-        } while (uVar7 < (uVar1 & 0xfffff));
+  unsigned w;
+  unsigned n;
+  unsigned i;
+  P_82957790 *p;
+  int q;
+  R_82957790 *r;
+  Out_82957790 out;
+  unsigned *a, *a2, *b, *b2;
+
+  w = o->f104->head;
+  n = w & 0xfffff;
+  if ((w & 0xfff00000) == 0x70300000) {
+    p = o->f104;
+    q = o->f100;
+    fn_829536C8(o, n | 0x20500000, p, &out, 2);
+    r = out.r;
+    if (r != 0) {
+      for (i = 0; i < n; i++) {
+        if (p->f8[n * 2 + i] != r->f10[i]) return 1;
       }
-      iVar9 = (uVar1 & 0xfffff) * 4;
-      iVar8 = *(int *)(iVar2 + 8);
-      iVar4 = *(int *)(iStack_58 + 8);
-      iVar10 = iVar9 + iVar8;
-      iVar9 = iVar4 + iVar9;
-      iVar6 = fn_82951148(param_1,iVar8,iVar10,iVar4,iVar9,iStack_58,iVar2,uVar3);
-      if ((((iVar6 != 0) &&
-           (iVar6 = fn_82951148(param_1,iVar10,iVar8,iVar4,iVar9,iStack_58,iVar2,uVar3),
-           iVar6 != 0)) &&
-          (iVar6 = fn_82951148(param_1,iVar8,iVar10,iVar9,iVar4,iStack_58,iVar2,uVar3), iVar6 != 0
-          )) && (((iVar6 = fn_82951148(param_1,iVar10,iVar8,iVar9,iVar4,iStack_58,iVar2,uVar3),
-                  iVar6 != 0 &&
-                  (iVar6 = fn_82951148(param_1,iVar4,iVar9,iVar8,iVar10,iStack_58,iVar2,uVar3),
-                  iVar6 != 0)) &&
-                 ((iVar6 = fn_82951148(param_1,iVar9,iVar4,iVar8,iVar10,iStack_58,iVar2,uVar3),
-                  iVar6 != 0 &&
-                  (iVar6 = fn_82951148(param_1,iVar4,iVar9,iVar10,iVar8,iStack_58,iVar2,uVar3),
-                  iVar6 != 0)))))) {
-        uVar5 = fn_82951148(param_1,iVar9,iVar4,iVar10,iVar8,iStack_58,iVar2,uVar3);
-        return uVar5;
-      }
-      return 0;
+      a = p->f8;
+      b = r->f8;
+      a2 = a + n;
+      b2 = b + n;
+      if (fn_82951148(o, a, a2, b, b2, r, p, q) == 0) return 0;
+      if (fn_82951148(o, a2, a, b, b2, r, p, q) == 0) return 0;
+      if (fn_82951148(o, a, a2, b2, b, r, p, q) == 0) return 0;
+      if (fn_82951148(o, a2, a, b2, b, r, p, q) == 0) return 0;
+      if (fn_82951148(o, b, b2, a, a2, r, p, q) == 0) return 0;
+      if (fn_82951148(o, b2, b, a, a2, r, p, q) == 0) return 0;
+      if (fn_82951148(o, b, b2, a2, a, r, p, q) == 0) return 0;
+      return fn_82951148(o, b2, b, a2, a, r, p, q);
     }
   }
   return 1;
 }
-

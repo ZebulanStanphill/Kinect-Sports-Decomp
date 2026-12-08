@@ -1,33 +1,32 @@
-extern int fn_82FF35A8();
+typedef struct Item_82FEFA98 { struct { char pad[0x10]; void (*f10)(void *, void *); } *vt; } Item_82FEFA98;
+typedef struct Slot_82FEFA98 { int a, b, c; Item_82FEFA98 *item; } Slot_82FEFA98;
+typedef struct Self_82FEFA98 { char pad[0xec - 4]; Slot_82FEFA98 slots[4]; } Self_82FEFA98;
+extern void fn_82FF35A8(void *);
+extern char lbl_831BC7F4[];
 
-
-void fn_82FEFA98(int param_1)
-
+void fn_82FEFA98(char *self)
 {
-  int *piVar1;
-  __int64 lVar2;
-  int *piVar3;
-  
-  piVar3 = (int *)(param_1 + 0xec);
-  lVar2 = 4;
-  do {
-    piVar1 = (int *)*piVar3;
-    if (piVar1 != (int *)0x0) {
-      fn_82FF35A8(piVar1);
-      (**(int (***)())(*piVar1 + 0x10))(piVar1,0xffffffff831bc7f4);
-      piVar3[-1] = -1;
-      *piVar3 = 0;
+    int i;
+    int *p;
+    Item_82FEFA98 *it;
+    p = (int *)(self + 0xec);
+    i = 4;
+    do {
+        it = (Item_82FEFA98 *)*p;
+        if (it != 0) {
+            fn_82FF35A8(it);
+            it->vt->f10(it, lbl_831BC7F4);
+            p[-1] = -1;
+            *p = 0;
+        }
+        i--;
+        p += 4;
+    } while (i != 0);
+    it = *(Item_82FEFA98 **)(self + 0x12c);
+    if (it != 0) {
+        fn_82FF35A8(it);
+        it->vt->f10(it, lbl_831BC7F4);
+        *(int *)(self + 0x128) = -1;
+        *(int *)(self + 0x12c) = 0;
     }
-    lVar2 = lVar2 + -1;
-    piVar3 = piVar3 + 4;
-  } while (lVar2 != 0);
-  piVar3 = *(int **)(param_1 + 300);
-  if (piVar3 != (int *)0x0) {
-    fn_82FF35A8(piVar3);
-    (**(int (***)())(*piVar3 + 0x10))(piVar3,0xffffffff831bc7f4);
-    *(unsigned int *)(param_1 + 0x128) = 0xffffffff;
-    *(unsigned int *)(param_1 + 300) = 0;
-  }
-  return;
 }
-

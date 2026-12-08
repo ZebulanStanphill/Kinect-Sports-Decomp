@@ -1,37 +1,37 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822C6938(unsigned int, __vector4);
-extern __vector4 fn_825613E0(__vector4, double, double);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 a, int index);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
 
-__vector4 fn_822FB5C8(unsigned int r3, unsigned int r4)
+typedef struct Body_822FB5C8 {
+    char pad0[0x10];
+    __vector4 velocity;            /* 0x10 */
+    char pad20[0x20];
+    float maxSpeed;                /* 0x40 */
+    int pad44;
+    float scale;                   /* 0x48 */
+} Body_822FB5C8;
+
+typedef struct Self_822FB5C8 {
+    char pad0[0x24];
+    Body_822FB5C8 *body;           /* 0x24 */
+} Self_822FB5C8;
+
+typedef struct Input_822FB5C8 {
+    __vector4 direction;           /* 0x00 */
+    __vector4 force;               /* 0x10 */
+} Input_822FB5C8;
+
+extern __vector4 fn_825613E0(__vector4 v, float lo, float hi);
+extern void fn_822C6938(Body_822FB5C8 *body, __vector4 v);
+
+void fn_822FB5C8(Self_822FB5C8 *self, Input_822FB5C8 *in)
 {
-    __declspec(align(16)) unsigned char stack_buf[240];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10, r11, r30, r31;
-    double f0, f1, f2;
-    __vector4 v0, v1, v13;
-
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    v0 = *(const __vector4 *)(r4);
-    r30 = r4;
-    r11 = r31 + (64);
-    f0 = (double)(*(const float *)(((char *)(r31) + (64))));
-    f2 = f0;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    f1 = (-f0);
-    v13 = __vspltw(v13, 0x0);
-    v1 = __vmulfp(v0, v13);
-    v1 = fn_825613E0(v1, f1, f2);
-    r11 = 16;
-    r10 = 72;
-    r3 = r31;
-    *(__vector4 *)(((const char *)(r31) + (16))) = v1;
-    v0 = __lvlx((const void *)(r31), (int)(72));
-    v13 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    v0 = __vspltw(v0, 0x0);
-    v1 = __vmulfp(v13, v0);
-    fn_822C6938(r3, v1);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    Body_822FB5C8 *body = self->body;
+    float limit = body->maxSpeed;
+    body->velocity = fn_825613E0(__vmulfp(in->direction, __vspltw(__lvlx(&body->maxSpeed, 0), 0)), -limit, limit);
+    fn_822C6938(body, __vmulfp(__vspltw(__lvlx(&body->scale, 0), 0), in->force));
 }

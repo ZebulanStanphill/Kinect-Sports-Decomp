@@ -1,93 +1,77 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Src_8247B0B8 Src_8247B0B8;
+typedef struct {
+    void *f0;
+    void *f4;
+    void *f8;
+    unsigned int (*getState)(Src_8247B0B8 *, unsigned int);
+} SrcVt_8247B0B8;
+struct Src_8247B0B8 { SrcVt_8247B0B8 *vt; };
 
-extern void fn_822315A0();
-extern int fn_8247B210();
-extern float ltcg_pool_0_0f;
+typedef struct {
+    char pad[8];
+    int source;
+} Link_8247B0B8;
 
-void fn_8247B0B8(unsigned int r3, double f1)
+typedef struct State_8247B0B8 State_8247B0B8;
+typedef struct {
+    void *f0;
+    void (*enter)(State_8247B0B8 *, float, int);
+    void (*update)(State_8247B0B8 *, float);
+} StateVt_8247B0B8;
+struct State_8247B0B8 { StateVt_8247B0B8 *vt; };
+
+typedef struct SharedPtr_8247B0B8 {
+    State_8247B0B8 *ptr;
+    void *rep;
+} SharedPtr_8247B0B8;
+
+typedef struct Obj_8247B0B8 Obj_8247B0B8;
+typedef struct {
+    void *f0;
+    void *f4;
+    void (*change)(Obj_8247B0B8 *, unsigned int, unsigned int);
+    void (*update)(Obj_8247B0B8 *, float);
+} ObjVt_8247B0B8;
+struct Obj_8247B0B8 {
+    ObjVt_8247B0B8 *vt;
+    int pad4[4];
+    unsigned int state;
+    unsigned int pending;
+    int pad1c[7];
+    float time;
+    Link_8247B0B8 *link;
+};
+
+extern SharedPtr_8247B0B8 *fn_8247B210(SharedPtr_8247B0B8 *out, Obj_8247B0B8 *self, unsigned int key);
+extern void fn_822315A0(void *rep);
+
+void fn_8247B0B8(Obj_8247B0B8 *self, float dt)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r10, r11, r30, r31;
-    double f0, f31;
-    unsigned int ctr;
+    int src = self->link->source;
+    unsigned int pending = self->pending;
+    unsigned int next = src != 0 ? ((Src_8247B0B8 *)src)->vt->getState((Src_8247B0B8 *)src, pending) : pending;
+    SharedPtr_8247B0B8 sp;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
-    r31 = r3;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    f31 = f1;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r3) == (0))) goto L_8247B104;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r30 = r3;
-    goto L_8247B108;
-L_8247B104:
-    r30 = r4;
-L_8247B108:
-    f0 = (double)(*(const float *)(((char *)(r31) + (56))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    f0 = (double)(float)(f0 + f31);
-    *(float *)(((char *)(r31) + (56))) = (float)(f0);
-    if (((r30) == (r11))) goto L_8247B150;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = r30;
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r30);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)(((char *)(r31) + (56))) = (float)(f0);
-L_8247B150:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r11) == (0))) goto L_8247B1D8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    if (((r10) == (r11))) goto L_8247B170;
-    if (((r10) != (0))) goto L_8247B1A0;
-L_8247B170:
-    r4 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_8247B210(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r5 = 1;
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_8247B1C8;
-L_8247B1A0:
-    r4 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_8247B210(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_8247B1C8:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_8247B1D8;
-    fn_822315A0(r3);
-L_8247B1D8:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    self->time = self->time + dt;
+    if (next != self->state) {
+        unsigned int *pState = &self->state;
+        self->vt->change(self, (*pState), next);
+        self->pending = next;
+        (*pState) = next;
+        self->time = 0.0f;
+    }
+    if (self->state != 0) {
+        int flag;
+        flag = self->state == self->pending || self->pending == 0;
+        if (flag) {
+            fn_8247B210(&sp, self, self->state);
+            sp.ptr->vt->enter(sp.ptr, dt, 1);
+        } else {
+            fn_8247B210(&sp, self, self->state);
+            sp.ptr->vt->update(sp.ptr, dt);
+        }
+        if (sp.rep != 0)
+            fn_822315A0(sp.rep);
+    }
+    self->vt->update(self, dt);
 }

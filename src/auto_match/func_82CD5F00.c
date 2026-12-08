@@ -1,78 +1,45 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT31(h,l) ((unsigned int)((((unsigned int)(h)) << 8) | ((unsigned char)(l))))
-
-
-void fn_82CD5F00(unsigned int *param_1,int param_2,int param_3,int param_4,unsigned __int64 param_5,
-                  int param_6,__int64 param_7,int param_8)
-
+/* Scales an 8-bit image with 16.16 fixed-point steps while turning it by a quarter turn the other way: each output
+   word packs the bytes of four source rows, and the output is written in bands of 16 columns. */
+void fn_82CD5F00(unsigned char *dst, const unsigned char *src, int srcPitch, int dstPitch, int unused,
+                 int height, int width, int bandAdjust, int xStep, int yStep, int shift)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  __int64 lVar7;
-  int iVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  int iVar11;
-  __int64 lVar12;
-  int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  
-  iVar3 = (int)param_7;
-  iVar8 = 0x8000;
-  iVar6 = param_6 * 0x10000 +
-          ((int)in_stack_0000005c >> 4) +
-          (unsigned int)((int)in_stack_0000005c < 0 && (in_stack_0000005c & 0xf) != 0) + -0x8000;
-  if (0 < iVar3) {
-    lVar10 = 0;
-    do {
-      lVar7 = lVar10 + 0x10;
-      lVar9 = lVar7;
-      if (iVar3 < (int)lVar7) {
-        lVar9 = param_7;
-      }
-      iVar4 = 0x8000;
-      if (0x8000 < iVar6) {
-        do {
-          iVar5 = iVar4 + in_stack_0000005c + in_stack_0000005c;
-          iVar11 = iVar5 + in_stack_0000005c;
-          lVar12 = lVar9 - lVar10;
-          iVar2 = iVar8;
-          if ((int)lVar10 < (int)lVar9) {
-            do {
-              iVar1 = iVar2 >> (in_stack_00000064 & 0x3f);
-              *param_1 = CONCAT31(CONCAT21(CONCAT11(*(unsigned char *)
-                                                     ((iVar4 >> (in_stack_00000064 & 0x3f)) *
-                                                      param_3 + param_2 + iVar1),
-                                                    *(unsigned char *)
-                                                     (((int)(iVar4 + in_stack_0000005c) >>
-                                                      (in_stack_00000064 & 0x3f)) * param_3 +
-                                                      param_2 + iVar1)),
-                                           *(unsigned char *)
-                                            ((iVar5 >> (in_stack_00000064 & 0x3f)) * param_3 +
-                                             param_2 + iVar1)),
-                                  *(unsigned char *)
-                                   ((iVar11 >> (in_stack_00000064 & 0x3f)) * param_3 + param_2 +
-                                   iVar1));
-              param_1 = (unsigned int *)((int)param_1 + param_4);
-              lVar12 = lVar12 + -1;
-              iVar2 = iVar2 + in_stack_00000054;
-            } while (lVar12 != 0);
-          }
-          iVar4 = iVar11 + in_stack_0000005c;
-          param_1 = (unsigned int *)((int)param_1 + (-4 - (int)(lVar9 - lVar10) * param_4));
-        } while (iVar4 < iVar6);
-      }
-      iVar8 = in_stack_00000054 * 0x10 + iVar8;
-      param_1 = (unsigned int *)(param_4 * 0x10 + param_8 + (int)param_1);
-      lVar10 = lVar7;
-    } while ((int)lVar7 < iVar3);
-  }
-  return;
-}
+    int yEnd = (height << 16) + yStep / 16 - 0x8000;
+    int xStart = 0x8000;
+    int column;
 
+    for (column = 0; column < width; column += 16) {
+        int end = column + 16;
+        int y;
+
+        if (end > width) {
+            end = width;
+        }
+        for (y = 0x8000; y < yEnd; y += yStep) {
+            const unsigned char *row0 = src + (y >> shift) * srcPitch;
+            const unsigned char *row1;
+            const unsigned char *row2;
+            const unsigned char *row3;
+            int x;
+            int i;
+
+            y += yStep;
+            row1 = src + (y >> shift) * srcPitch;
+            y += yStep;
+            row2 = src + (y >> shift) * srcPitch;
+            y += yStep;
+            row3 = src + (y >> shift) * srcPitch;
+            x = xStart;
+            for (i = column; i < end; i++) {
+                int index = x >> shift;
+
+                x += xStep;
+                *(unsigned int *)dst =
+                    ((((row0[index] << 8) | row1[index]) << 8 | row2[index]) << 8) | row3[index];
+                dst += dstPitch;
+            }
+            dst = dst - (end - column) * dstPitch - 4;
+        }
+        dst += dstPitch * 16 + bandAdjust;
+        xStart += xStep * 16;
+    }
+}

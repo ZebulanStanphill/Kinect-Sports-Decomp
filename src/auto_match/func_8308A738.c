@@ -1,24 +1,19 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_8308A738(unsigned int r3, unsigned int r4)
+extern __vector4 __vxor(__vector4, __vector4);
+
+void fn_8308A738(__vector4 *output, int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0;
-    unsigned int ctr = 0;
-
-    r9 = ((unsigned int)stack) + (-16);
-    r10 = r3;
-    r11 = (unsigned int)((int)r4 >> 4);
-    v0 = *(const __vector4 *)(r9);
-    v0 = __vxor(v0, v0);
-    r11 = r11 + (1);
-    ctr = r11;
-L_8308A758:
-    r11 = r10;
-    r10 = r10 + (16);
-    *(__vector4 *)(r11) = v0;
-    if (--ctr != 0) goto L_8308A758;
-    return;
+    __vector4 zero;
+    int count = size >> 4;
+    zero = __vxor(zero, zero);
+    if (count >= 0) {
+        unsigned int remaining = count + 1;
+        do {
+            __vector4 *current = output++;
+            *current = zero;
+        } while (--remaining != 0);
+    }
 }

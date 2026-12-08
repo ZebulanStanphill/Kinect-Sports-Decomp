@@ -1,51 +1,54 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_40;
-extern int fn_822315A0();
-extern int fn_828E61D0();
-extern int fn_828E8728();
-extern int fn_828E8A40();
-extern unsigned int iStack_24;
-extern unsigned int uStack_28;
-extern unsigned int uStack_2c;
-extern unsigned int uStack_30;
+typedef struct Key_828E8E38 {
+    unsigned a;
+    unsigned b;
+    unsigned c;
+    unsigned d;
+} Key_828E8E38;
 
+typedef struct Self_828E8E38 {
+    int p0;
+    unsigned head;
+} Self_828E8E38;
 
-int fn_828E8E38(int param_1,unsigned int *param_2)
+typedef struct Node_828E8E38 {
+    char pad[0xc];
+    unsigned a;
+    unsigned b;
+} Node_828E8E38;
 
+extern unsigned fn_828E61D0(Self_828E8E38 *self);
+extern unsigned fn_828E8A40(Self_828E8E38 *self, Key_828E8E38 *key);
+extern void fn_828E8728(unsigned *out, Self_828E8E38 *self, unsigned node, unsigned where);
+extern void fn_822315A0(unsigned p);
+
+int fn_828E8E38(Self_828E8E38 *self, const unsigned *key)
 {
-  bool bVar1;
-  unsigned int uVar3;
-  unsigned __int64 uVar2;
-  unsigned int auStack_40 [4];
-  unsigned int uStack_30;
-  unsigned int uStack_2c;
-  unsigned int uStack_28;
-  int iStack_24;
-  
-  uVar3 = fn_828E61D0();
-  if (uVar3 != *(unsigned int *)(param_1 + 4)) {
-    if ((*param_2 < *(unsigned int *)(uVar3 + 0xc)) ||
-       ((*param_2 <= *(unsigned int *)(uVar3 + 0xc) && (param_2[1] < *(unsigned int *)(uVar3 + 0x10))))) {
-      bVar1 = true;
-    }
-    else {
-      bVar1 = false;
-    }
-    if (!bVar1) goto LAB_828e8eec;
-  }
-  uStack_30 = *param_2;
-  uStack_2c = param_2[1];
-  iStack_24 = 0;
-  uStack_28 = 0;
-  uVar2 = fn_828E8A40(param_1,&uStack_30);
-  fn_828E8728(auStack_40,param_1,uVar3,uVar2);
-  uVar3 = auStack_40[0];
-  if (iStack_24 != 0) {
-    fn_822315A0();
-  }
-LAB_828e8eec:
-  return uVar3 + 0x14;
-}
+    unsigned node;
+    Node_828E8E38 *n;
+    unsigned char less;
+    struct {
+        unsigned out[4];
+        Key_828E8E38 k;
+    } L;
 
+    node = fn_828E61D0(self);
+    n = (Node_828E8E38 *)node;
+    less = 1;
+    if (node != self->head) {
+        if (n->a > key[0] || (n->a >= key[0] && key[1] < n->b))
+            less = 1;
+        else
+            less = 0;
+    }
+    if (less) {
+        L.k.a = key[0];
+        L.k.b = key[1];
+        L.k.d = 0;
+        L.k.c = 0;
+        fn_828E8728(L.out, self, node, fn_828E8A40(self, &L.k));
+        node = L.out[0];
+        if (L.k.d != 0)
+            fn_822315A0(L.k.d);
+    }
+    return node + 0x14;
+}

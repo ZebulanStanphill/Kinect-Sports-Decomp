@@ -1,95 +1,104 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Range_82FFBEF8 {
+    int start;
+    int length;
+} Range_82FFBEF8;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_82FFB818();
-extern int fn_82FFE5B8();
-extern int fn_82FFE7A0();
-extern void fn_82FFF2F0();
+typedef struct Item_82FFBEF8 {
+    int key;    /* 0x0 */
+    int start;  /* 0x4 */
+    int length; /* 0x8 */
+} Item_82FFBEF8;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Request_82FFBEF8 {
+    char pad0[0x20];
+    unsigned int doneCount; /* 0x20 */
+    unsigned int itemCount; /* 0x24 */
+    Item_82FFBEF8 *items;   /* 0x28 */
+} Request_82FFBEF8;
 
-longlong fn_82FFBEF8(longlong param_1,int param_2,void *param_3)
+typedef struct Entry_82FFBEF8 {
+    int state;        /* 0x0 */
+    int pad4;         /* 0x4 */
+    char ranges[0xc]; /* 0x8 */
+    int refCount;     /* 0x14 */
+    int key;          /* 0x18 */
+} Entry_82FFBEF8;
 
+typedef struct Manager_82FFBEF8 {
+    char pad0[0x50];
+    char lock[0x40]; /* 0x50 */
+    char map[0x10];  /* 0x90 */
+} Manager_82FFBEF8;
+
+extern void RtlEnterCriticalSection(void *lock);
+extern void RtlLeaveCriticalSection(void *lock);
+extern Entry_82FFBEF8 *fn_82FFE7A0(void *map, int key, unsigned char *existed);
+extern int fn_82FFE5B8(void *list, Request_82FFBEF8 *key, Range_82FFBEF8 value);
+extern void fn_82FFF2F0(void *map, int key);
+extern void fn_82FFB818(Manager_82FFBEF8 *self, Request_82FFBEF8 *request);
+
+static __forceinline int AddRange(Entry_82FFBEF8 *entry, int start, int length, Request_82FFBEF8 *request)
 {
-  char cVar1;
-  int *piVar2;
-  longlong lVar3;
-  uint uVar4;
-  longlong lVar5;
-  int iVar6;
-  uint *puVar7;
-  char acStack_80 [8];
-  int iStack_78;
-  uint uStack_74;
-  
-  if ((*(int *)((int)param_3 + 0x20) != 0) || (*(int *)((int)param_3 + 0x24) == 0)) {
-    return 1;
-  }
-  lVar3 = 0x34;
-  if (*(int *)((int)param_3 + 0x28) != 0) {
-    uVar4 = 0;
-    if (*(int *)((int)param_3 + 0x24) != 0) {
-      lVar5 = param_1 + 0x50;
-      iVar6 = 0;
-      do {
-        puVar7 = (uint *)(iVar6 + *(int *)((int)param_3 + 0x28));
-        RtlEnterCriticalSection(lVar5);
-        acStack_80[0] = '\0';
-        piVar2 = (int *)fn_82FFE7A0(param_1 + 0x90,*puVar7,acStack_80);
-        cVar1 = acStack_80[0];
-        if ((acStack_80[0] == '\0') || (*piVar2 == 0)) {
-          if (piVar2 != (int *)0x0) {
-            piVar2[6] = *puVar7;
-            uStack_74 = puVar7[2];
-            iStack_78 = puVar7[1] + param_2;
-            lVar3 = fn_82FFE5B8(piVar2 + 2,param_3,CONCAT44(iStack_78,uStack_74));
-            lVar3 = ((-(ulonglong)(lVar3 != 0) & 0xfffffffd) << 0x20 |
-                    -(ulonglong)(lVar3 != 0) & 0xffffffcd) + 0x34;
-            if ((int)lVar3 == 1) {
-              if (cVar1 != '\0') goto LAB_82ffbfec;
-              goto LAB_82ffbff8;
+    Range_82FFBEF8 range;
+    range.start = start;
+    range.length = length;
+    return fn_82FFE5B8(entry->ranges, request, range) != 0 ? 1 : 0x34;
+}
+
+static __forceinline Entry_82FFBEF8 *Lookup(void *map, int key, unsigned char *existed)
+{
+    *existed = 0;
+    return fn_82FFE7A0(map, key, existed);
+}
+
+int fn_82FFBEF8(Manager_82FFBEF8 *self, int base, Request_82FFBEF8 *request)
+{
+    int result;
+    unsigned int i;
+
+    if (request->doneCount != 0 || request->itemCount == 0) {
+        return 1;
+    }
+    result = 0x34;
+    if (request->items != 0) {
+        for (i = 0; i < request->itemCount; i++) {
+            Item_82FFBEF8 *item = &request->items[i];
+            Entry_82FFBEF8 *entry;
+            unsigned char wasPresent;
+
+            RtlEnterCriticalSection(self->lock);
+            {
+                unsigned char existed;
+                entry = Lookup(self->map, item->key, &existed);
+                wasPresent = existed;
+                if (wasPresent == 0 || entry->state == 0) {
+                    if (entry == 0) {
+                        RtlLeaveCriticalSection(self->lock);
+                        break;
+                    }
+                    entry->key = item->key;
+                    result = AddRange(entry, item->start + base, item->length, request);
+                    if (result != 1) {
+                        fn_82FFF2F0(self->map, item->key);
+                        RtlLeaveCriticalSection(self->lock);
+                        break;
+                    }
+                    if (wasPresent != 0) {
+                        entry->refCount++;
+                    }
+                } else {
+                    entry->refCount++;
+                }
+                RtlLeaveCriticalSection(self->lock);
+                request->doneCount++;
             }
-            fn_82FFF2F0((void *)(param_1 + 0x90),*puVar7);
-          }
-          RtlLeaveCriticalSection(lVar5);
-          break;
         }
-LAB_82ffbfec:
-        piVar2[5] = piVar2[5] + 1;
-LAB_82ffbff8:
-        RtlLeaveCriticalSection(lVar5);
-        uVar4 = uVar4 + 1;
-        iVar6 = iVar6 + 0xc;
-        *(int *)((int)param_3 + 0x20) = *(int *)((int)param_3 + 0x20) + 1;
-      } while (uVar4 < *(uint *)((int)param_3 + 0x24));
+        if (request->itemCount == i) {
+            result = 1;
+        }
     }
-    if (*(uint *)((int)param_3 + 0x24) == uVar4) {
-      return 1;
+    if (result != 1) {
+        fn_82FFB818(self, request);
     }
-    if ((int)lVar3 == 1) {
-      return lVar3;
-    }
-  }
-  fn_82FFB818((void *)param_1,param_3);
-  return lVar3;
+    return result;
 }

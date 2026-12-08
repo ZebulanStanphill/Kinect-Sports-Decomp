@@ -1,23 +1,18 @@
-extern int fn_826944C8();
-extern int fn_82695FA0();
+typedef struct { int a; int b; int count; } Rc_826BE1B8;
+typedef struct { Rc_826BE1B8 *rc; char pad[4]; int sub; } Obj_826BE1B8;
+extern void fn_826944C8();
+extern void fn_82695FA0(void *, void *);
 
-
-int * fn_826BE1B8(int *param_1,int *param_2)
-
+Obj_826BE1B8 *fn_826BE1B8(Obj_826BE1B8 *a, Obj_826BE1B8 *b)
 {
-  int iVar1;
-  __int64 lVar2;
-  
-  iVar1 = *param_2;
-  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
-  lVar2 = (unsigned __int64)*(unsigned int *)(*param_1 + 8) - 1;
-  *(int *)(*param_1 + 8) = (int)lVar2;
-  if (lVar2 == 0) {
-    fn_826944C8();
-  }
-  *param_1 = iVar1;
-  fn_82695FA0(param_1 + 2,param_2 + 2);
-  *(unsigned char *)((int)param_1 + 9) = *(unsigned char *)((int)param_2 + 9);
-  return param_1;
+    Rc_826BE1B8 *n = b->rc;
+    Rc_826BE1B8 *old;
+    n->count++;
+    old = a->rc;
+    if (--old->count == 0)
+        fn_826944C8(old);
+    a->rc = n;
+    fn_82695FA0(&a->sub, &b->sub);
+    *((char *)a + 9) = *((char *)b + 9);
+    return a;
 }
-

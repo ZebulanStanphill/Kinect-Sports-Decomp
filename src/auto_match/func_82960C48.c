@@ -1,73 +1,73 @@
-unsigned __int64 fn_82960C48(int param_1)
+typedef struct Item_82960C48 {
+  unsigned w0;
+  unsigned id;
+  char pad8[0x4];
+  unsigned fc;
+  char pad10[0x5c];
+  unsigned type;
+} Item_82960C48;
+typedef struct { char pad[4]; unsigned flags; } Id_82960C48;
+typedef struct {
+  char pad0[8];
+  unsigned count;
+  char padc[4];
+  Id_82960C48 **ids;
+  Item_82960C48 **items;
+} Obj_82960C48;
 
+int fn_82960C48(Obj_82960C48 *o)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  
-  uVar8 = 0xffffffff;
-  uVar4 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar5 = 0;
-    uVar10 = 0xffffffff;
+  int a = -1;
+  int b = -1;
+  unsigned i, j;
+  unsigned t, cur, w;
+  int mx;
+  Item_82960C48 *x;
+
+  i = 0;
+  if (o->count > 0) {
     do {
-      iVar7 = *(int *)(iVar5 + *(int *)(param_1 + 0x14));
-      uVar11 = uVar10;
-      if (((*(unsigned int *)(*(int *)(*(int *)(iVar7 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) & 0x10) != 0
-          ) && (((iVar7 = *(int *)(iVar7 + 0x6c), iVar7 == 0x11 || (iVar7 == 0x12)) &&
-                (puVar2 = *(unsigned int **)(iVar5 + *(int *)(param_1 + 0x14)), uVar9 = *puVar2,
-                *puVar2 = uVar9 & 0x40000000, (uVar9 & 0x40000000) == 0)))) {
-        iVar3 = *(int *)(iVar5 + *(int *)(param_1 + 0x14));
-        iVar7 = *(int *)(iVar3 + 0x6c);
-        uVar9 = uVar8;
-        if ((iVar7 != 0x11) || (uVar9 = uVar4, uVar8 == 0xffffffff)) {
-          uVar8 = uVar9;
-          if ((iVar7 == 0x12) && (uVar11 = uVar4, uVar10 != 0xffffffff)) {
-            *(unsigned int *)(*(int *)(iVar5 + *(int *)(param_1 + 0x14)) + 0xc) =
-                 *(unsigned int *)(*(int *)(uVar10 * 4 + *(int *)(param_1 + 0x14)) + 0xc);
-            uVar11 = uVar10;
-          }
-          else {
-            uVar9 = 0xffffffff;
-            uVar10 = *(unsigned int *)(iVar3 + 0xc);
-            uVar6 = 0;
-            if (*(int *)(param_1 + 8) != 0) {
-              iVar7 = 0;
-              do {
-                if (((*(int *)(*(int *)(iVar5 + *(int *)(param_1 + 0x14)) + 4) ==
-                      *(int *)(*(int *)(iVar7 + *(int *)(param_1 + 0x14)) + 4)) &&
-                    (iVar3 = *(int *)(iVar7 + *(int *)(param_1 + 0x14)),
-                    (*(unsigned int *)(*(int *)(*(int *)(iVar3 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) &
-                    0x10) != 0)) && (uVar1 = *(unsigned int *)(iVar3 + 0xc), uVar10 < uVar1)) {
-                  if ((int)uVar9 <= (int)uVar1) {
-                    uVar9 = uVar1;
-                  }
-                  iVar3 = *(int *)(iVar7 + *(int *)(param_1 + 0x14));
-                  *(int *)(iVar3 + 0xc) = *(int *)(iVar3 + 0xc) + -1;
-                }
-                uVar6 = uVar6 + 1;
-                iVar7 = iVar7 + 4;
-              } while (uVar6 < *(unsigned int *)(param_1 + 8));
-              if (uVar9 != 0xffffffff) {
-                *(unsigned int *)(*(int *)(iVar5 + *(int *)(param_1 + 0x14)) + 0xc) = uVar9;
+      if ((o->ids[o->items[i]->id]->flags & 0x10) != 0) {
+        t = o->items[i]->type;
+        if (t == 0x11 || t == 0x12) {
+          w = o->items[i]->w0;
+          o->items[i]->w0 = w & 0x40000000;
+          if ((w & 0x40000000) == 0) {
+            t = o->items[i]->type;
+            if (t == 0x11) {
+              if (a != -1)
+                goto next;
+              a = i;
+            }
+            if (t == 0x12) {
+              if (b != -1) {
+                o->items[i]->fc = o->items[b]->fc;
+                goto next;
               }
+              b = i;
+            }
+            mx = -1;
+            cur = o->items[i]->fc;
+            j = 0;
+            if (o->count > 0) {
+              do {
+                x = o->items[j];
+                if (o->items[i]->id == x->id && (o->ids[x->id]->flags & 0x10) != 0 && x->fc > cur) {
+                  if (mx <= (int)x->fc)
+                    mx = x->fc;
+                  o->items[j]->fc = o->items[j]->fc - 1;
+                }
+                j = j + 1;
+              } while (j < o->count);
+              if (mx != -1)
+                o->items[i]->fc = mx;
             }
           }
         }
       }
-      uVar4 = uVar4 + 1;
-      iVar5 = iVar5 + 4;
-      uVar10 = uVar11;
-    } while (uVar4 < *(unsigned int *)(param_1 + 8));
+    next:
+      i = i + 1;
+    } while (i < o->count);
   }
   return 0;
 }
-

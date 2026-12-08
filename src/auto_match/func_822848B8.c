@@ -1,110 +1,109 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Resource_822848B8 {
+    unsigned char data[0x18];
+} Resource_822848B8;
 
-extern int fn_8227CB30();
-extern int fn_82284738();
-extern void fn_82284BA0();
-extern void fn_82359C18();
-extern void fn_82F4DCF8();
+typedef struct Entry_822848B8 {
+    unsigned short primary[256];   /* 0x000 */
+    unsigned short alternate[256]; /* 0x200 */
+    Resource_822848B8 first;       /* 0x400 */
+    Resource_822848B8 second;      /* 0x418 */
+    int id;                        /* 0x430 */
+    int width;                     /* 0x434 */
+    int height;                    /* 0x438 */
+    int unused;                    /* 0x43c */
+} Entry_822848B8;
 
-void fn_822848B8(unsigned int r3)
+typedef struct List_822848B8 {
+    Entry_822848B8 *begin;
+    Entry_822848B8 *end;
+} List_822848B8;
+
+typedef struct Menu_822848B8 {
+    unsigned char padding0[0x148];
+    List_822848B8 entries; /* 0x148 */
+    unsigned char padding1[0x0c];
+    int selection; /* 0x15c */
+} Menu_822848B8;
+
+extern void *fn_82284738(void);
+extern void fn_8227CB30(Resource_822848B8 *, const Resource_822848B8 *);
+extern void fn_82359C18(Resource_822848B8 *);
+extern void fn_82F4DCF8(int);
+extern void fn_82284BA0(Menu_822848B8 *, const unsigned short *, const unsigned short *, int, int);
+
+static __forceinline void CopyEntry(Entry_822848B8 *dst, const Entry_822848B8 *src)
 {
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    unsigned int i;
 
-    r31 = r3;
-    r3 = (unsigned int)fn_82284738();
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (332))));
-    r28 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (328))));
-    r29 = r3 + (328);
-    if (((r11) == (r10))) goto L_82284A38;
-L_822848E4:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1072))));
-    if (((r9) == (r31))) goto L_82284904;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (332))));
-    r11 = r11 + (1088);
-    if (((r11) != (r9))) goto L_822848E4;
-    goto L_82284A38;
-L_82284904:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (-16))));
-    r10 = r11 + (1088);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r9 = r8 - r9;
-    r27 = ((r10 >> 5) & 0x00000001u);
-    if (((r10) == (r30))) goto L_822849A8;
-    r31 = r11 + (2136);
-L_82284928:
-    r11 = r31 + (-2136);
-    r10 = 256;
-    r9 = r31 - r11;
-    r9 = r9 + (-1048);
-    ctr = r10;
-L_8228493C:
-    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r11))));
-    *(unsigned short *)((r11)) = (unsigned short)(r10);
-    r11 = r11 + (2);
-    if (--ctr != 0) goto L_8228493C;
-    r10 = 256;
-    r11 = r31 + (-1624);
-    ctr = r10;
-L_82284958:
-    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r9) + (int)(r11))));
-    *(unsigned short *)((r11)) = (unsigned short)(r10);
-    r11 = r11 + (2);
-    if (--ctr != 0) goto L_82284958;
-    r4 = r31 + (-24);
-    r3 = r31 + (-1112);
-    r3 = (unsigned int)fn_8227CB30(r3, r4);
-    r4 = r31;
-    r3 = r31 + (-1088);
-    r3 = (unsigned int)fn_8227CB30(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    *(unsigned int *)(((char *)(r31) + (-1064))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    *(unsigned int *)(((char *)(r31) + (-1060))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    *(unsigned int *)(((char *)(r31) + (-1056))) = (unsigned int)(r11);
-    r31 = r31 + (1088);
-    r11 = r31 + (-1048);
-    if (((r11) != (r30))) goto L_82284928;
-L_822849A8:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r31 = r30 + (-1088);
-    goto L_822849C8;
-L_822849B4:
-    r3 = r31 + (1048);
-    fn_82359C18(r3);
-    r3 = r31 + (1024);
-    fn_82359C18(r3);
-    r31 = r31 + (1088);
-L_822849C8:
-    if (((r31) != (r30))) goto L_822849B4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r11 = r11 + (-1088);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r11);
-    if (((r27) == (0))) goto L_82284A38;
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    if (((r11) == (r10))) goto L_82284A20;
-    r10 = -1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (332))));
-    r3 = -1;
-    *(unsigned int *)(((char *)(r28) + (348))) = (unsigned int)(r10);
-    r31 = r11 + (-1088);
-    fn_82F4DCF8(r3);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1080))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1076))));
-    r5 = r31 + (512);
-    r4 = r31;
-    goto L_82284A30;
-L_82284A20:
-    r7 = 1;
-    r6 = 1;
-    r5 = 0;
-    r4 = 0;
-L_82284A30:
-    r3 = r28;
-    fn_82284BA0(r3, r4, r5, r6, r7);
-L_82284A38:
+    for (i = 0; i < 256; ++i) {
+        dst->primary[i] = src->primary[i];
+    }
+    for (i = 0; i < 256; ++i) {
+        dst->alternate[i] = src->alternate[i];
+    }
+    fn_8227CB30(&dst->first, &src->first);
+    fn_8227CB30(&dst->second, &src->second);
+    dst->id = src->id;
+    dst->width = src->width;
+    dst->height = src->height;
+}
+
+void fn_822848B8(int id)
+{
+    Menu_822848B8 *menu = fn_82284738();
+    List_822848B8 *list = &menu->entries;
+    Entry_822848B8 *end = list->end;
+    Entry_822848B8 *item;
+    int refresh;
+    int matched;
+
+    item = list->begin;
+    if (item == end) {
+        return;
+    }
+    do {
+        matched = item->id;
+        if ((unsigned int)matched == (unsigned int)id) {
+            goto found;
+        }
+        end = menu->entries.end;
+        ++item;
+    } while (item != end);
     return;
+
+found:
+    refresh = (end - 1)->id == matched;
+    end = list->end;
+    for (++item; item != end; ++item) {
+        CopyEntry(item - 1, item);
+    }
+    end = list->end;
+    for (item = end - 1; item != end; ++item) {
+        fn_82359C18(&item->second);
+        fn_82359C18(&item->first);
+    }
+    --list->end;
+    if (refresh) {
+        const unsigned short *primary;
+        const unsigned short *alternate;
+        int width;
+        int height;
+
+        if (list->begin != list->end) {
+            Entry_822848B8 *last = menu->entries.end - 1;
+
+            menu->selection = -1;
+            fn_82F4DCF8(-1);
+            primary = last->primary;
+            alternate = last->alternate;
+            width = last->width;
+            height = last->height;
+        } else {
+            primary = 0;
+            alternate = 0;
+            width = 1;
+            height = 1;
+        }
+        fn_82284BA0(menu, primary, alternate, width, height);
+    }
 }

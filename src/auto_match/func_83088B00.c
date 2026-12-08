@@ -1,40 +1,45 @@
-unsigned __int64 fn_83088B00(unsigned __int64 param_1,unsigned __int64 param_2,char *param_3,int param_4)
+typedef struct Batch_83088B00 {
+    unsigned char type; /* 0x00 */
+    char pad01[0x20 - 0x1];
+    int count;     /* 0x20 */
+    char *data;    /* 0x24 */
+    int remaining; /* 0x28 */
+    int pad2c;     /* 0x2c */
+    int offset;    /* 0x30 */
+    char pad34[0x80 - 0x34];
+} Batch_83088B00;
 
+int fn_83088B00(void *context, void *device, Batch_83088B00 *source, Batch_83088B00 *batch)
 {
-  char *pcVar1;
-  unsigned int *puVar2;
-  __int64 lVar3;
-  
-  pcVar1 = param_3 + -4;
-  puVar2 = (unsigned int *)(param_4 + 8);
-  lVar3 = 8;
-  do {
-    puVar2[-2] = *(unsigned int *)(pcVar1 + 4);
-    puVar2[-1] = *(unsigned int *)(pcVar1 + 8);
-    *puVar2 = *(unsigned int *)(((int)param_3 - param_4) + (int)puVar2);
-    pcVar1 = pcVar1 + 0x10;
-    puVar2[1] = *(unsigned int *)pcVar1;
-    puVar2 = puVar2 + 4;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  if (*param_3 == '\0') {
-    if (*(int *)(param_3 + 0x20) < *(int *)(param_3 + 0x28)) {
-      *(int *)(param_4 + 0x28) = *(int *)(param_3 + 0x20);
-      *(int *)(param_3 + 0x28) = *(int *)(param_3 + 0x28) - *(int *)(param_3 + 0x20);
-      *(int *)(param_3 + 0x24) = *(int *)(param_3 + 0x20) * 0x50 + *(int *)(param_3 + 0x24);
-      return 1;
+    {
+        int *from = (int *)source;
+        int *to = (int *)batch;
+        int i;
+        for (i = 0; i < 32; i += 4) {
+            to[i] = from[i];
+            to[i + 1] = from[i + 1];
+            to[i + 2] = from[i + 2];
+            to[i + 3] = from[i + 3];
+        }
     }
-  }
-  else if ((*param_3 == '\x01') && (*(int *)(param_3 + 0x20) < *(int *)(param_3 + 0x28))) {
-    *(int *)(param_4 + 0x28) = *(int *)(param_3 + 0x20);
-    param_3[0x30] = '\0';
-    param_3[0x31] = '\0';
-    param_3[0x32] = '\0';
-    param_3[0x33] = '\0';
-    *(int *)(param_3 + 0x28) = *(int *)(param_3 + 0x28) - *(int *)(param_3 + 0x20);
-    *(int *)(param_3 + 0x24) = *(int *)(param_3 + 0x20) * 0x40 + *(int *)(param_3 + 0x24);
-    return 1;
-  }
-  return 0;
+    switch (source->type) {
+    case 0:
+        if (source->remaining > source->count) {
+            batch->remaining = source->count;
+            source->remaining -= source->count;
+            source->data += source->count * 0x50;
+            return 1;
+        }
+        break;
+    case 1:
+        if (source->remaining > source->count) {
+            batch->remaining = source->count;
+            source->remaining -= source->count;
+            source->offset = 0;
+            source->data += source->count * 0x40;
+            return 1;
+        }
+        break;
+    }
+    return 0;
 }
-

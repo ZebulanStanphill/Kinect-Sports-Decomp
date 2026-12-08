@@ -1,40 +1,27 @@
-extern unsigned int *auStack_20;
-extern int fn_826338A0();
+extern int fn_826338A0(unsigned int *, unsigned int *);
 
-
-void fn_826340D8(char param_1,char param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned int *param_5,
-                  int *param_6)
-
+void fn_826340D8(unsigned char a, unsigned char b, void *p3, void *p4, unsigned int *key, int *t)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  __int64 lVar6;
-  unsigned int auStack_20 [2];
-  
-  if ((param_1 == '\0') && (param_2 == '\0')) {
-    iVar4 = fn_826338A0(param_5,auStack_20);
-    if (iVar4 != 0) {
-      uVar2 = *param_5;
-      uVar5 = 0;
-      lVar6 = 4;
-      do {
-        if ((1 << (uVar5 & 0x3f) & auStack_20[0]) != 0) {
-          bVar1 = *(unsigned char *)(((uVar2 & 0x3f) + 2) * 4 + uVar5 + (int)param_6);
-          if (bVar1 != 0xff) {
-            iVar4 = *param_6;
-            iVar3 = (bVar1 + 0x24) * 2;
-            *(short *)(iVar3 + (int)param_6) = *(short *)(iVar3 + (int)param_6) + 1;
-            auStack_20[0] = auStack_20[0] & ~(*(unsigned int *)((unsigned int)bVar1 * 4 + iVar4) >> 0xc & 0xf);
+  unsigned int mask[2];
+  unsigned int m;
+  unsigned int row;
+  unsigned int *tab;
+  unsigned int i;
+  unsigned int v;
+  if (a == 0 && b == 0) {
+    if (fn_826338A0(key, mask) != 0) {
+      row = *key & 0x3f;
+      m = mask[0];
+      for (i = 0; i < 4; i++) {
+        if ((1 << i) & m) {
+          v = ((unsigned char *)t)[(row + 2) * 4 + i];
+          if (v != 0xff) {
+            tab = (unsigned int *)t[0];
+            ((unsigned short *)t)[v + 0x24]++;
+            m &= ~((tab[v] >> 12) & 0xf);
           }
         }
-        uVar5 = uVar5 + 1;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
+      }
     }
   }
-  return;
 }
-

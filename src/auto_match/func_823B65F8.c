@@ -1,83 +1,73 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_822315A0();
-extern int fn_8223C478();
-extern int fn_823B4800();
-extern int fn_823B8800();
-extern int fn_8288B760();
-extern int fn_828B00A0();
-extern int fn_828E9DB8();
-extern unsigned int iStack_3c;
-extern unsigned int uStack_40;
-extern unsigned int uStack_48;
+typedef struct Iface Iface;
+typedef struct IfaceVt { void *pad[2]; unsigned (*f8)(Iface *); void *pad2[0xe]; Iface *(*f44)(Iface *); } IfaceVt;
+struct Iface { IfaceVt *vt; int pad; int pad2; int c; };
+typedef struct Sink Sink;
+typedef struct SinkVt { void *pad[2]; void (*f8)(void *, int, void *); } SinkVt;
+struct Sink { SinkVt *vt; };
+typedef struct Node {
+  struct Node *left, *parent, *right;
+  unsigned key;
+  Sink *val;
+  int pad;
+  char color, isnil;
+} Node;
+typedef struct Map { int pad; Node *head; } Map;
+typedef struct Pair { int first; unsigned second; } Pair;
+typedef struct Ctx { char pad[0x278]; char c278[0x90]; Iface *svc; } Ctx;
+typedef struct Obj_823B65F8 {
+  Ctx *ctx;
+  int pad4, pad8;
+  int link;
+  int y;
+  char pad14[0x70];
+  Map map;
+} Obj;
+extern unsigned char fn_8288B760(int);
+extern void fn_823B4800(Pair *);
+extern void fn_8223C478(int, int, int);
+extern void fn_828E9DB8(int, unsigned, int);
+extern unsigned __int64 fn_828B00A0(void *);
+extern void fn_823B8800(int, unsigned __int64 *, Pair *);
+extern void fn_822315A0(unsigned);
 
-
-unsigned __int64 fn_823B65F8(unsigned int *param_1,int param_2)
-
+int fn_823B65F8(Obj *o, unsigned *a)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  char cVar7;
-  unsigned int uVar5;
-  int *piVar6;
-  __int64 lVar4;
-  unsigned int *puVar8;
-  unsigned int **ppuVar9;
-  unsigned __int64 uVar10;
-  unsigned int *apuStack_50 [2];
-  unsigned __int64 uStack_48;
-  struct { unsigned int first; int second; } stack_pair_40;
-
-  
-  uVar10 = 0;
-  if (param_1[3] != 0) {
-    cVar7 = fn_8288B760((unsigned __int64)param_1[3] - 0x68);
-    if ((cVar7 != '\0') && (param_1[4] != 0)) {
-      uVar1 = *(unsigned int *)(param_2 + 4);
-      apuStack_50[0] = (unsigned int *)param_1[0x22];
-      puVar8 = (unsigned int *)((unsigned int *)param_1[0x22])[1];
-      while (*(char *)((int)puVar8 + 0x19) == '\0') {
-        if ((unsigned int)puVar8[3] < uVar1) {
-          puVar8 = (unsigned int *)puVar8[2];
+  int ok = 0;
+  if (o->link != 0 && fn_8288B760(o->link - 0x68) && o->y != 0) {
+    Map *m = &o->map;
+    Node *where = o->map.head;
+    Node *n = where->parent;
+    unsigned key = a[1];
+    Node **pp, *found;
+    struct { Node *a1; union { Node *b1; unsigned __int64 q; } u; Pair pr; } L;
+    while (n->isnil == 0) {
+      if (n->key < key) n = n->right;
+      else { where = n; n = n->left; }
+    }
+    L.a1 = where;
+    if (where == m->head || key < where->key) {
+      L.u.b1 = m->head;
+      pp = &L.u.b1;
+    } else pp = &L.a1;
+    found = *pp;
+    if (found != o->map.head) {
+      if (key <= o->ctx->svc->vt->f8(o->ctx->svc)) {
+        int c = o->ctx->svc->c;
+        int pf;
+        fn_823B4800(&L.pr);
+        pf = L.pr.first;
+        fn_8223C478(pf, c, 0);
+        fn_828E9DB8(pf, key, c);
+        found->val->vt->f8(found->val, L.pr.first, a);
+        L.u.q = fn_828B00A0(o->ctx->c278);
+        {
+          Iface *t = (unsigned)o->link != 0 ? (Iface *)(o->link - 0x68) : 0;
+          fn_823B8800((int)t->vt->f44(t) + 0x30, &L.u.q, &L.pr);
         }
-        else {
-          apuStack_50[0] = puVar8;
-          puVar8 = (unsigned int *)*puVar8;
-        }
-      }
-      if ((apuStack_50[0] == (unsigned int *)param_1[0x22]) || (uVar1 < (unsigned int)apuStack_50[0][3])) {
-        uStack_48 = CONCAT44((unsigned int *)param_1[0x22],(((unsigned __int64)(uStack_48) >> 32) & 0xFFFFFFFF));
-        ppuVar9 = (unsigned int **)&uStack_48;
-      }
-      else {
-        ppuVar9 = apuStack_50;
-      }
-      puVar8 = *ppuVar9;
-      if (puVar8 != (unsigned int *)param_1[0x22]) {
-        uVar5 = (**(int (***)())(**(int **)(*param_1 + 0x308) + 8))();
-        if (uVar1 <= uVar5) {
-          uVar2 = *(unsigned int *)(*(int *)(*param_1 + 0x308) + 0xc);
-          fn_823B4800(&stack_pair_40.first);
-          uVar3 = stack_pair_40.first;
-          fn_8223C478(stack_pair_40.first,uVar2,0);
-          fn_828E9DB8(uVar3,uVar1,uVar2);
-          piVar6 = (int *)puVar8[4];
-          (**(int (***)())(*piVar6 + 8))(piVar6,stack_pair_40.first,param_2);
-          uStack_48 = fn_828B00A0((unsigned __int64)*param_1 + 0x278);
-          piVar6 = (int *)(param_1[3] - 0x68);
-          if (param_1[3] == 0) {
-            piVar6 = (int *)0x0;
-          }
-          lVar4 = (**(int (***)())(*piVar6 + 0x44))();
-          fn_823B8800(lVar4 + 0x30,&uStack_48,&stack_pair_40.first);
-          uVar10 = 1;
-          if (stack_pair_40.second != 0) {
-            fn_822315A0();
-          }
-        }
+        ok = 1;
+        if (L.pr.second != 0) fn_822315A0(L.pr.second);
       }
     }
   }
-  return uVar10;
+  return ok;
 }
-

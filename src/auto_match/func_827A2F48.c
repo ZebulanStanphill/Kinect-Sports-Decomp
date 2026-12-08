@@ -1,57 +1,73 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ref_827A2F48 {
+    void *vtable; /* 0x00 */
+    int refs;     /* 0x04 */
+} Ref_827A2F48;
 
-extern unsigned int lbl_82015C00;
+typedef struct Rect_827A2F48 {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} Rect_827A2F48;
 
-void fn_827A2F48(undefined4 *param_1,int param_2)
+typedef struct Text_827A2F48 {
+    const void *vtable;     /* 0x00 */
+    int refs;               /* 0x04 */
+    Ref_827A2F48 *resource; /* 0x08 */
+    void *layout;           /* 0x0c */
+    void *buffer;           /* 0x10 */
+    int length;             /* 0x14 */
+    int mode;               /* 0x18 */
+    unsigned int color;     /* 0x1c */
+    int reserved20;
+    Rect_827A2F48 bounds; /* 0x24 */
+    unsigned short flags; /* 0x34 */
+    double origin;        /* 0x38 */
+    double advance;       /* 0x40 */
+    float limit;          /* 0x48 */
+    char pad4c[8];
+    int state;               /* 0x54 */
+    unsigned int background; /* 0x58 */
+    unsigned int foreground; /* 0x5c */
+    unsigned int disabled;   /* 0x60 */
+    unsigned int outline;    /* 0x64 */
+    unsigned short style;    /* 0x68 */
+} Text_827A2F48;
 
+extern const char lbl_82015C00[];
+extern const double lbl_82005710;
+
+static __forceinline void ClearBounds(Rect_827A2F48 *rect)
 {
-  param_1[1] = 1;
-  *param_1 = &lbl_82015C00;
-  if (param_2 != 0) {
-    *(int *)(param_2 + 4) = *(int *)(param_2 + 4) + 1;
-  }
-  param_1[2] = param_2;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  *(undefined2 *)(param_1 + 0xd) = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  *(undefined2 *)(param_1 + 0x1a) = 0;
-  param_1[6] = 0;
-  *(double *)(param_1 + 0xe) = 0.0;
-  param_1[7] = 0xff000000;
-  param_1[0x15] = 0;
-  *(double *)(param_1 + 0x10) = 0.0;
-  param_1[0x12] = 0xbf800000;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0x16] = 0xff000000;
-  param_1[0x17] = 0xffffffff;
-  param_1[0x18] = 0xff808080;
-  param_1[0x19] = 0xffffffff;
-  return;
+    rect->left = 0.0f;
+    rect->top = 0.0f;
+    rect->right = 0.0f;
+    rect->bottom = 0.0f;
+}
+
+void fn_827A2F48(Text_827A2F48 *self, Ref_827A2F48 *resource)
+{
+    self->refs = 1;
+    self->vtable = lbl_82015C00;
+    if (resource != 0) {
+        ++resource->refs;
+    }
+    self->resource = resource;
+    self->layout = 0;
+    self->buffer = 0;
+    self->length = 0;
+    self->flags = 0;
+    ClearBounds(&self->bounds);
+    self->style = 0;
+    self->mode = 0;
+    self->origin = lbl_82005710;
+    self->color = 0xff000000;
+    self->state = 0;
+    self->advance = lbl_82005710;
+    self->limit = -1.0f;
+    ClearBounds(&self->bounds);
+    self->background = 0xff000000;
+    self->foreground = 0xffffffff;
+    self->disabled = 0xff808080;
+    self->outline = 0xffffffff;
 }

@@ -1,77 +1,84 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Listener_8249B8C0 Listener_8249B8C0;
 
-extern void fn_82381BC0();
-extern unsigned int lbl_82192950[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
+typedef struct ListenerVtable_8249B8C0 {
+    void *slots[2];
+    void (*Notify)(Listener_8249B8C0 *self, void *target); /* 0x08 */
+} ListenerVtable_8249B8C0;
 
-void fn_8249B8C0(unsigned int r3)
+struct Listener_8249B8C0 {
+    ListenerVtable_8249B8C0 *vtable;
+};
+
+typedef struct Node_8249B8C0 {
+    struct Node_8249B8C0 *left;   /* 0x00 */
+    struct Node_8249B8C0 *parent; /* 0x04 */
+    struct Node_8249B8C0 *right;  /* 0x08 */
+    int key;                      /* 0x0c */
+    Listener_8249B8C0 *listener;  /* 0x10 */
+} Node_8249B8C0;
+
+typedef struct Target_8249B8C0 {
+    unsigned char pad0[0x5c];
+    int active; /* 0x5c */
+} Target_8249B8C0;
+
+typedef struct State_8249B8C0 {
+    unsigned char pad0[0x28];
+    int countA; /* 0x28 */
+    int countB; /* 0x2c */
+} State_8249B8C0;
+
+typedef struct Bounds_8249B8C0 {
+    float values[12];
+} Bounds_8249B8C0;
+
+typedef struct Object_8249B8C0 {
+    unsigned char pad0[0x4];
+    int flag;                     /* 0x004 */
+    unsigned char pad8[0x30];
+    Node_8249B8C0 *listeners;     /* 0x038 */
+    unsigned char pad3C[0x34];
+    void *mode;                   /* 0x070 */
+    unsigned char pad74[0x14];
+    int pending;                  /* 0x088 */
+    unsigned char pad8C[0x24];
+    Target_8249B8C0 *target;      /* 0x0b0 */
+    unsigned char padB4[0x38];
+    Bounds_8249B8C0 *bounds;      /* 0x0ec */
+    unsigned char padF0[0x20];
+    State_8249B8C0 *state;        /* 0x110 */
+} Object_8249B8C0;
+
+extern void fn_82381BC0(Node_8249B8C0 **it);
+
+void fn_8249B8C0(Object_8249B8C0 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    State_8249B8C0 *state;
+    Node_8249B8C0 *it;
+    Bounds_8249B8C0 *bounds;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (272))));
-    r30 = 0;
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (136))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r30);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (56))));
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    goto L_8249B924;
-L_8249B8FC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (176))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = ((unsigned int)stack) + (80);
-    fn_82381BC0(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (56))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-L_8249B924:
-    if (((r11) != (r10))) goto L_8249B8FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (112))));
-    if (((r11) == (0))) goto L_8249B944;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (176))));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (92))) = (unsigned int)(r30);
-L_8249B944:
-    r11 = (unsigned int)&lbl_82192950;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (236))));
-    r9 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)&lbl_821CA45C;
-    r9 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_82192950;
-    r8 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r9) + (300))));
-    f13 = (double)(*(const float *)(((char *)(r9) + (304))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (-540))));
-    f11 = (double)(*(const float *)(((char *)(r8) + (4))));
-    f10 = (double)(*(const float *)(((char *)(r11) + (-3680))));
-    f9 = (double)(*(const float *)(((char *)(r11) + (4528))));
-    f8 = (double)(*(const float *)(((char *)(r9) + (308))));
-    f7 = (double)(*(const float *)(((char *)(r9) + (312))));
-    f6 = (double)(*(const float *)(((char *)(r11) + (44))));
-    f5 = (double)(*(const float *)(((char *)(r9) + (316))));
-    *(float *)((r10)) = (float)(f12);
-    *(float *)(((char *)(r10) + (4))) = (float)(f0);
-    *(float *)(((char *)(r10) + (8))) = (float)(f11);
-    *(float *)(((char *)(r10) + (12))) = (float)(f13);
-    *(float *)(((char *)(r10) + (16))) = (float)(f10);
-    *(float *)(((char *)(r10) + (20))) = (float)(f0);
-    *(float *)(((char *)(r10) + (24))) = (float)(f9);
-    *(float *)(((char *)(r10) + (28))) = (float)(f13);
-    *(float *)(((char *)(r10) + (32))) = (float)(f8);
-    *(float *)(((char *)(r10) + (36))) = (float)(f7);
-    *(float *)(((char *)(r10) + (40))) = (float)(f6);
-    *(float *)(((char *)(r10) + (44))) = (float)(f5);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    state = self->state;
+    self->pending = 0;
+    state->countA = 0;
+    state->countB = 0;
+    for (it = self->listeners->left; it != self->listeners; fn_82381BC0(&it)) {
+        it->listener->vtable->Notify(it->listener, self->target);
+    }
+    if (self->mode != 0) {
+        self->flag = 0;
+        self->target->active = 0;
+    }
+    bounds = self->bounds;
+    bounds->values[0] = -1.0f;
+    bounds->values[1] = -3.15f;
+    bounds->values[2] = 1.0f;
+    bounds->values[3] = -1.8f;
+    bounds->values[4] = -0.75f;
+    bounds->values[5] = -3.15f;
+    bounds->values[6] = 0.75f;
+    bounds->values[7] = -1.8f;
+    bounds->values[8] = -1.1f;
+    bounds->values[9] = -3.4f;
+    bounds->values[10] = 1.1f;
+    bounds->values[11] = -1.55f;
 }

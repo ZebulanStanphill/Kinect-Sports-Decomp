@@ -1,45 +1,46 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern int fn_82536590();
-extern unsigned int fn_828647D8();
-extern void fn_82864898();
-extern int fn_82864988();
+/* the random number generator's state */
 extern unsigned int lbl_83265A28;
 
-void fn_82396BE0(int param_1)
+typedef struct Name_82396BE0 {
+    char buf[40];
+} Name_82396BE0;
 
+typedef struct Table_82396BE0 {
+    char pad0[0x2d0];
+    int zoneOn; /* 0x2d0 */
+    char pad2D4[0x868 - 0x2d4];
+    float zoneTimer; /* 0x868 */
+} Table_82396BE0;
+
+extern void fn_82536590(int *sound, int value);
+extern int fn_828647D8(Name_82396BE0 *name);
+extern void fn_82864898(Name_82396BE0 *name);
+extern Name_82396BE0 *fn_82864988(Name_82396BE0 *name, const char *text);
+
+/* Returns a pseudo-random number in [0, 1). */
+static __forceinline float RandomUnit(void)
 {
-  int iVar1;
-  uint auStack_50 [4];
-  undefined1 auStack_40 [48];
-  
-  if (*(int *)(param_1 + 0x2d0) == 0) {
-    iVar1 = fn_82864988(auStack_40,0xffffffff821b4a88);
-    auStack_50[0] = fn_828647D8(iVar1);
-    fn_82864898(auStack_40);
-    fn_82536590(auStack_50,0);
-    *(undefined4 *)(param_1 + 0x2d0) = 1;
+    union {
+        unsigned int bits;
+        float value;
+    } random;
+
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    *(float *)(param_1 + 0x868) = ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) * 8.0 + 7.0;
-  }
-  return;
+    random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return random.value - 1.0f;
+}
+
+/* Turns the table tennis zone on (with its sound) for 7 to 15 seconds. */
+void fn_82396BE0(Table_82396BE0 *self)
+{
+    int sound;
+    Name_82396BE0 name;
+
+    if (self->zoneOn == 0) {
+        sound = fn_828647D8(fn_82864988(&name, "Game_Control_tabletennis_zone_on"));
+        fn_82864898(&name);
+        fn_82536590(&sound, 0);
+        self->zoneOn = 1;
+        self->zoneTimer = RandomUnit() * 8.0f + 7.0f;
+    }
 }

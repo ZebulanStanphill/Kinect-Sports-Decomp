@@ -1,146 +1,119 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Value_826B0868 {
+    unsigned char type; /* 0x00 */
+    char pad1[3];
+    unsigned char boolValue; /* 0x04 */
+    char pad5[0xb];
+} Value_826B0868;
 
-extern int fn_826824B0();
-extern void fn_826826A8();
-extern void fn_82683270();
-extern void fn_82696330();
-extern int fn_82696958();
-extern int fn_82696AD0();
-extern int fn_82696B20();
-extern void fn_826ABE30();
+typedef struct Pair_826B0868 {
+    unsigned int first;  /* 0x00 */
+    unsigned int second; /* 0x04 */
+    unsigned char flags; /* 0x08 */
+    char pad9[7];
+} Pair_826B0868;
 
-void fn_826B0868(unsigned int r3)
+typedef struct Env_826B0868 {
+    char pad0[8];
+    unsigned int top;   /* 0x08 */
+    unsigned int limit; /* 0x0c */
+    unsigned int end;   /* 0x10 */
+    unsigned int base;  /* 0x14 */
+    char pad18[0x78 - 0x18];
+    unsigned int context; /* 0x78 */
+} Env_826B0868;
+
+typedef struct Ctx_826B0868 {
+    Env_826B0868 *env; /* 0x00 */
+    char pad4[0x20];
+    int log; /* 0x24 */
+    char pad28[0x36 - 0x28];
+    unsigned char flags; /* 0x36 */
+} Ctx_826B0868;
+
+typedef struct Function_826B0868 Function_826B0868;
+
+typedef struct FunctionVtbl_826B0868 {
+    void *slots[18];
+    unsigned char (*instanceOf)(Function_826B0868 *self, Env_826B0868 *env, unsigned int prototype,
+                                int inherited); /* 0x48 */
+} FunctionVtbl_826B0868;
+
+struct Function_826B0868 {
+    FunctionVtbl_826B0868 *vt; /* 0x00 */
+};
+
+extern void fn_826824B0(unsigned int object);
+extern void fn_82683270(unsigned int *top, int count);
+extern void fn_826826A8(unsigned int *top);
+extern void fn_82696330(void *value);
+extern unsigned int fn_82696958(void *value, Env_826B0868 *env);
+extern Function_826B0868 *fn_82696AD0(unsigned int value, Env_826B0868 *env);
+extern void fn_82696B20(Pair_826B0868 *pair, unsigned int value, Env_826B0868 *env);
+extern void fn_826ABE30(void *log, const char *format, ...);
+
+void fn_826B0868(Ctx_826B0868 *ctx)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int top = ctx->env->top;
+    unsigned int arg = top - 0x10;
+    unsigned char result;
+    unsigned char isFunction;
+    Pair_826B0868 pair;
+    Value_826B0868 prototype;
+    Function_826B0868 *object;
+    unsigned int *sp;
+    Value_826B0868 *pushed;
 
-    r5 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (12))));
-    r4 = r11;
-    r31 = r11 + (-16);
-    if (((r11) > (r10))) goto L_826B0898;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (20))));
-L_826B0898:
-    r11 = (unsigned int)(*(const unsigned char *)((r4)));
-    r29 = 0;
-    r28 = r29;
-    if (((r11) == (8))) goto L_826B08B8;
-    r11 = r29;
-    if (((r11) != (11))) goto L_826B08BC;
-L_826B08B8:
-    r11 = 1;
-L_826B08BC:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_826B09C0;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82696B20(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    if (((r11) == (0))) goto L_826B097C;
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)fn_82696AD0(r3, r4, r5);
-    r31 = r3;
-    if (((r31) == (0))) goto L_826B097C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r6 = ((unsigned int)stack) + (112);
-    *(unsigned char *)((stack + (112))) = (unsigned char)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r11 + (16);
-    r4 = r10 + (120);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (120))));
-    r5 = r11 + (304);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (44))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_826B0958;
-    r3 = ((unsigned int)stack) + (112);
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)fn_82696958(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = r3;
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r6 = 1;
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r28 = r3;
-    goto L_826B0974;
-L_826B0958:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (54))));
-    r11 = (r11 & 0xFFFFFF80u);
-    if (((r11) == (0))) goto L_826B0974;
-    r3 = r30 + (36);
-    fn_826ABE30(r3, r4);
-L_826B0974:
-    r3 = ((unsigned int)stack) + (112);
-    fn_82696330(r3);
-L_826B097C:
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (104))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) != (0))) goto L_826B0998;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    if (((r3) == (0))) goto L_826B0998;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826B0998:
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (104))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r29);
-    r11 = (r11 & 0x1u);
-    if (((r11) != (0))) goto L_826B09B8;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r3) == (0))) goto L_826B09B8;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826B09B8:
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r29);
-    goto L_826B09DC;
-L_826B09C0:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (54))));
-    r11 = (r11 & 0xFFFFFF80u);
-    if (((r11) == (0))) goto L_826B09DC;
-    r3 = r30 + (36);
-    fn_826ABE30(r3, r4);
-L_826B09DC:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r31 = r11 + (8);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = r3 + (-32);
-    if (((r10) >= (r11))) goto L_826B0A08;
-    r4 = 2;
-    r3 = r31;
-    fn_82683270(r3, r4);
-    goto L_826B0A28;
-L_826B0A08:
-    fn_82696330(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r11 + (-16);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    fn_82696330(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 + (-16);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-L_826B0A28:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r31 = r11 + (8);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r11 + (16);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    if (((r11) < (r10))) goto L_826B0A50;
-    r3 = r31;
-    fn_826826A8(r3);
-L_826B0A50:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_826B0A68;
-    r10 = 2;
-    *(unsigned char *)(((char *)(r11) + (4))) = (unsigned char)(r28);
-    *(unsigned char *)((r11)) = (unsigned char)(r10);
-L_826B0A68:
-    return;
+    if (top <= ctx->env->limit)
+        arg = ctx->env->base;
+    result = 0;
+    if (((Value_826B0868 *)top)->type == 8 || ((Value_826B0868 *)top)->type == 0xb)
+        isFunction = 1;
+    else
+        isFunction = 0;
+    if (isFunction) {
+        fn_82696B20(&pair, top, ctx->env);
+        if (pair.first != 0) {
+            object = fn_82696AD0(arg, ctx->env);
+            if (object != 0) {
+                prototype.type = 0;
+                if ((*(unsigned char (**)(unsigned int, void *, unsigned int, void *))(
+                        *(int *)(pair.first + 0x10) + 0x2c))(pair.first + 0x10, &ctx->env->context,
+                                                             ctx->env->context + 0x130, &prototype)) {
+                    unsigned int prototypeObject = fn_82696958(&prototype, ctx->env);
+
+                    result = object->vt->instanceOf(object, ctx->env, prototypeObject, 1);
+                } else if ((ctx->flags & 0x80) != 0) {
+                    fn_826ABE30(&ctx->log,
+                                "Error: The constructor function in InstanceOf should have 'prototype'.\n");
+                }
+                fn_82696330(&prototype);
+            }
+        }
+        if ((pair.flags & 2) == 0 && pair.first != 0)
+            fn_826824B0(pair.first);
+        pair.first = 0;
+        if ((pair.flags & 1) == 0 && pair.second != 0)
+            fn_826824B0(pair.second);
+        pair.second = 0;
+    } else if ((ctx->flags & 0x80) != 0) {
+        fn_826ABE30(&ctx->log, "Error: The parameter of InstanceOf should be a function.\n");
+    }
+    sp = &ctx->env->top;
+    if (*sp - 0x20 < ctx->env->limit) {
+        fn_82683270(sp, 2);
+    } else {
+        fn_82696330((void *)*sp);
+        *sp = *sp - 0x10;
+        fn_82696330((void *)*sp);
+        *sp = *sp - 0x10;
+    }
+    sp = &ctx->env->top;
+    *sp = *sp + 0x10;
+    if (*sp >= sp[2])
+        fn_826826A8(sp);
+    pushed = (Value_826B0868 *)*sp;
+    if (pushed != 0) {
+        pushed->boolValue = result;
+        pushed->type = 2;
+    }
 }

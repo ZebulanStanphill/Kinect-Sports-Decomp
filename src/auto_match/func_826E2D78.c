@@ -1,68 +1,46 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Tag_826E2D78 {
+  char pad[0x2c];
+  unsigned int version;
+} Tag_826E2D78;
 
-extern void fn_826A9280();
-extern void fn_826AA460();
-extern int fn_826E17F0();
-extern int fn_826E1870();
+extern int fn_826A9280();
+extern int fn_826AA460();
+extern int fn_826E17F0(int self, int len);
+extern int fn_826E1870(int self, int len);
 extern int fn_826E7A08();
-extern unsigned char fn_826F6710();
-extern void fn_826F6798();
-extern int fn_826FA590();
+extern unsigned char fn_826F6710(int stream);
+extern int fn_826F6798(int p);
+extern int fn_826FA590(int stream, unsigned int version);
 
-/* WARNING: Inlined function: __savegprlr_27 */
-
-void fn_826E2D78(int param_1)
-
+void fn_826E2D78(int self)
 {
-  int lVar1;
-  uchar uVar3;
-  int lVar2;
-  int iVar4;
-  int aiStack_40 [4];
-  
-  fn_826A9280(param_1 + 0x14,0xffffffff8200d0a8);
-  iVar4 = *(int *)(param_1 + 0x314);
-  if (iVar4 == 0) {
-    iVar4 = param_1 + 0x28;
+  int stream;
+  int len;
+  unsigned char hasClip;
+  int obj;
+  int item;
+
+  fn_826A9280(self + 0x14, "  PlaceObject2\n");
+  stream = *(int *)(self + 0x314);
+  if ((void *)stream == 0) {
+    stream = self + 0x28;
   }
-  lVar1 = fn_826FA590(iVar4,*(undefined4 *)(*(int *)(param_1 + 0x20) + 0x2c));
-  uVar3 = fn_826F6710(iVar4);
-  if (uVar3 != '\0') {
-    lVar1 = lVar1 + 4;
+  len = fn_826FA590(stream, (*(Tag_826E2D78 **)(self + 0x20))->version);
+  hasClip = fn_826F6710(stream);
+  if (hasClip) {
+    len += 4;
   }
-  if (*(uint *)(*(int *)(param_1 + 0x20) + 0x2c) < 6) {
-    lVar2 = fn_826E1870(param_1,lVar1);
+  if ((*(Tag_826E2D78 **)(self + 0x20))->version >= 6) {
+    obj = fn_826E17F0(self, len);
+  } else {
+    obj = fn_826E1870(self, len);
   }
-  else {
-    lVar2 = fn_826E17F0();
+  if (hasClip) {
+    fn_826E7A08(stream, obj + 8, len - 4);
+    fn_826F6798(obj + 4);
+  } else {
+    fn_826E7A08(stream, obj + 4, len);
   }
-  if (uVar3 == '\0') {
-    fn_826E7A08(iVar4,lVar2 + 4,lVar1);
-  }
-  else {
-    fn_826E7A08(iVar4,lVar2 + 8,lVar1 + -4);
-    fn_826F6798((void *)((int)lVar2 + 4));
-  }
-  aiStack_40[0] = (int)lVar2;
-  fn_826AA460((void *)(*(int *)(param_1 + 0x2e8) * 0xc + param_1 + 0x2f0),aiStack_40);
-  return;
+  item = obj;
+  fn_826AA460(*(int *)(self + 0x2e8) * 0xc + self + 0x2f0, &item);
 }

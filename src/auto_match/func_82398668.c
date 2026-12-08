@@ -1,63 +1,85 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_82398668 Item_82398668;
 
-extern unsigned int fn_822ABA88();
-extern void fn_822AF138();
-extern unsigned __int64 fn_82397F30();
+typedef struct Node_82398668 {
+    Item_82398668 **items; /* 0x0 */
+    int pad[3];
+    int current;           /* 0x10 */
+} Node_82398668;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Part_82398668 {
+    char pad0[0x1c];
+    Node_82398668 *mirror; /* 0x1c */
+    char pad20[0x28 - 0x20];
+    int side;              /* 0x28 */
+    char pad2C[0x110 - 0x2c];
+    void *anim;            /* 0x110 */
+} Part_82398668;
 
-void fn_82398668(int param_1)
+typedef struct Vec_82398668 {
+    Node_82398668 **first;
+    Node_82398668 **last;
+} Vec_82398668;
 
+typedef struct Obj_82398668 Obj_82398668;
+
+typedef struct SourceVt_82398668 {
+    void *pad0;
+    int (*winner)(void *self);     /* 0x4 */
+    int (*loser)(void *self);      /* 0x8 */
+    void *padC;
+    int (*winnerPose)(void *self); /* 0x10 */
+    int (*loserPose)(void *self);  /* 0x14 */
+} SourceVt_82398668;
+
+typedef struct Source_82398668 {
+    SourceVt_82398668 *vt;
+} Source_82398668;
+
+struct Obj_82398668 {
+    char pad0[8];
+    Vec_82398668 *nodes;     /* 0x08 */
+    char padC[0x178 - 0xc];
+    int single;              /* 0x178 */
+    char pad17C[0x2e0 - 0x17c];
+    Source_82398668 *source; /* 0x2e0 */
+};
+
+extern Part_82398668 *fn_822ABA88(Item_82398668 *item, int key);
+extern void fn_822AF138(void *anim, int mode);
+extern int fn_82397F30(Obj_82398668 *obj);
+
+static __forceinline Item_82398668 *Current(Node_82398668 *n)
 {
-  int *piVar1;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  ulonglong uVar2;
-  
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x2e0) + 4))();
-  piVar1 = *(int **)(iVar3 * 4 + **(int **)(param_1 + 8));
-  uVar4 = (**(code **)(**(int **)(param_1 + 0x2e0) + 0x10))(*(int **)(param_1 + 0x2e0));
-  uVar4 = fn_822ABA88(*(void **)(piVar1[4] * 4 + *piVar1),uVar4);
-  fn_822AF138(*(void **)(uVar4 + 0x110),5);
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x2e0) + 8))();
-  piVar1 = *(int **)(iVar3 * 4 + **(int **)(param_1 + 8));
-  uVar5 = (**(code **)(**(int **)(param_1 + 0x2e0) + 0x14))(*(int **)(param_1 + 0x2e0));
-  uVar5 = fn_822ABA88(*(void **)(piVar1[4] * 4 + *piVar1),uVar5);
-  iVar3 = 9;
-  if (*(int *)(param_1 + 0x178) != 2) {
-    iVar3 = 8;
-  }
-  fn_822AF138(*(void **)(uVar5 + 0x110),iVar3);
-  uVar2 = fn_82397F30(param_1);
-  if ((int)uVar2 != 0) {
-    iVar3 = 6;
-    uVar4 = fn_822ABA88(*(void **)((*(int **)(uVar4 + 0x1c))[4] * 4 + **(int **)(uVar4 + 0x1c)),
-                        *(uint *)(uVar4 + 0x28) ^ 1);
-    fn_822AF138(*(void **)(uVar4 + 0x110),iVar3);
-    iVar3 = 6;
-    uVar4 = fn_822ABA88(*(void **)((*(int **)(uVar5 + 0x1c))[4] * 4 + **(int **)(uVar5 + 0x1c)),
-                        *(uint *)(uVar5 + 0x28) ^ 1);
-    fn_822AF138(*(void **)(uVar4 + 0x110),iVar3);
-  }
-  return;
+    return n->items[n->current];
+}
+
+static __forceinline void PlayMirror(Part_82398668 *part, int mode)
+{
+    fn_822AF138(fn_822ABA88(Current(part->mirror), part->side ^ 1)->anim, mode);
+}
+
+void fn_82398668(Obj_82398668 *o)
+{
+    Node_82398668 *node;
+    Part_82398668 *winner;
+    Part_82398668 *loser;
+    int pose;
+    int mode;
+
+    node = o->nodes->first[o->source->vt->winner(o->source)];
+    pose = o->source->vt->winnerPose(o->source);
+    winner = fn_822ABA88(Current(node), pose);
+    fn_822AF138(winner->anim, 5);
+    node = o->nodes->first[o->source->vt->loser(o->source)];
+    pose = o->source->vt->loserPose(o->source);
+    loser = fn_822ABA88(Current(node), pose);
+    mode = 9;
+    if (o->single != 2) {
+        mode = 8;
+    }
+    fn_822AF138(loser->anim, mode);
+    if (fn_82397F30(o)) {
+        PlayMirror(winner, 6);
+        PlayMirror(loser, 6);
+    }
 }

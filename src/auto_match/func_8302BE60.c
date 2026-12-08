@@ -1,37 +1,43 @@
-extern int fn_8302BD60();
-extern unsigned int stack0x0000001c;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack00000024;
+/* Parses one chunk: passes its id to the parser's handler, sizes three
+ * tables from the element counts that follow (0x30 bytes per element) and,
+ * when that succeeds and a nested block follows, parses the nested block. */
+typedef struct Parser_8302BE60 Parser_8302BE60;
 
+typedef struct ParserVtbl_8302BE60 {
+    void *slots00[5];
+    void (*SetId)(Parser_8302BE60 *self, unsigned int id); /* 0x14 */
+    void *slot18;
+    void (*ParseBlock)(Parser_8302BE60 *self, unsigned int **data, unsigned int *size); /* 0x1C */
+} ParserVtbl_8302BE60;
 
-void fn_8302BE60(int *param_1,int param_2,unsigned int param_3)
+struct Parser_8302BE60 {
+    ParserVtbl_8302BE60 *vtbl;
+};
 
+extern int fn_8302BD60(Parser_8302BE60 *self, unsigned int sizeA, unsigned int sizeB, unsigned int sizeC);
+
+static __forceinline unsigned int ReadU32_8302BE60(unsigned int **cursor)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int *puStack0000001c;
-  unsigned int uStack00000024;
-  
-  puStack0000001c = (unsigned int *)(param_2 + 0xc);
-  uStack00000024 = param_3;
-  (**(int (***)())(*param_1 + 0x14))(param_1,*(unsigned int *)(param_2 + 8));
-  uVar3 = *puStack0000001c;
-  puVar1 = puStack0000001c + 1;
-  puVar2 = puStack0000001c + 2;
-  puStack0000001c = puStack0000001c + 3;
-  iVar4 = fn_8302BD60(param_1,((unsigned __int64)uVar3 + ((unsigned __int64)uVar3 & 0x7fffffff) * 2 &
-                                  0xfffffff) << 4,
-                          ((unsigned __int64)*puVar1 + ((unsigned __int64)*puVar1 & 0x7fffffff) * 2 & 0xfffffff)
-                          << 4,((unsigned __int64)*puVar2 + ((unsigned __int64)*puVar2 & 0x7fffffff) * 2 &
-                               0xfffffff) << 4);
-  if (iVar4 == 1) {
-    if (*puStack0000001c != 0) {
-      puStack0000001c = puStack0000001c + 1;
-      (**(int (***)())(*param_1 + 0x1c))(param_1,&stack0x0000001c,&stack0x00000024);
-    }
-  }
-  return;
+    unsigned int value = **cursor;
+
+    (*cursor)++;
+    return value;
 }
 
+void fn_8302BE60(Parser_8302BE60 *self, unsigned int *data, unsigned int size)
+{
+    unsigned int countA;
+    unsigned int countB;
+    unsigned int countC;
+
+    data += 2;
+    self->vtbl->SetId(self, ReadU32_8302BE60(&data));
+    countA = ReadU32_8302BE60(&data);
+    countB = ReadU32_8302BE60(&data);
+    countC = ReadU32_8302BE60(&data);
+    if (fn_8302BD60(self, countA * 0x30, countB * 0x30, countC * 0x30) == 1) {
+        if (ReadU32_8302BE60(&data) != 0) {
+            self->vtbl->ParseBlock(self, &data, &size);
+        }
+    }
+}

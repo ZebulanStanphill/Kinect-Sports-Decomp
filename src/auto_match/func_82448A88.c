@@ -1,273 +1,160 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int __restfpr_27();
-extern int fn_8243D2D8();
-extern int fn_82520780();
-extern int fn_825279F8();
-extern int fn_825327A8();
-extern void fn_82532810();
-extern int fn_825328D0();
-extern int fn_8255AA78();
-extern float fn_82809D40();
-extern float lbl_8218E8E8;
-extern float lbl_821916FC;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+extern double sqrt(double value);
+extern float fn_82809D40(float y, float x);
 
-double fn_82448A88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Vec3_82448A88 {
+    float x; /* 0x00 */
+    float y; /* 0x04 */
+    float z; /* 0x08 */
+} Vec3_82448A88;
+
+typedef struct Matrix_82448A88 {
+    float m[16];
+} Matrix_82448A88;
+
+typedef struct Parent_82448A88 {
+    char pad00[0x10];
+    Matrix_82448A88 transform; /* 0x10 */
+} Parent_82448A88;
+
+typedef struct Controller_82448A88 {
+    char pad000[0x118];
+    int target; /* 0x118 */
+} Controller_82448A88;
+
+typedef struct Link_82448A88 {
+    Controller_82448A88 *controller; /* 0x000 */
+    char pad004[0x18c];
+    struct Link_82448A88 *inner; /* 0x190 */
+} Link_82448A88;
+
+typedef struct Model_82448A88 {
+    char pad000[0x50];
+    __vector4 position; /* 0x050 */
+    char pad060[0x60];
+    __vector4 rotation; /* 0x0c0 */
+    char pad0d0[0xc0];
+    struct Link_82448A88 *link; /* 0x190 */
+    char pad194[0x20];
+    int detached;            /* 0x1b4 */
+    Parent_82448A88 *parent; /* 0x1b8 */
+    char pad1bc[0x6d8];
+    int dirty; /* 0x894 */
+} Model_82448A88;
+
+typedef struct Grid_82448A88 {
+    Model_82448A88 **hurdles; /* 0x00 */
+    char pad04[0x18];
+    int perLane; /* 0x1c */
+} Grid_82448A88;
+
+typedef struct Effects_82448A88 {
+    char pad000[0x174];
+    char *emitters; /* 0x174 */
+} Effects_82448A88;
+
+typedef struct World_82448A88 {
+    Effects_82448A88 *effects; /* 0x00 */
+} World_82448A88;
+
+typedef struct Self_82448A88 {
+    char pad00[0x40];
+    World_82448A88 *world; /* 0x40 */
+    int pad44;             /* 0x44 */
+    Grid_82448A88 *grid;   /* 0x48 */
+} Self_82448A88;
+
+extern char lbl_83265A28[];
+extern void fn_825327A8(Model_82448A88 *model, const char *name);
+extern int fn_82520780(void *random, float chance);
+extern int fn_825328D0(Model_82448A88 *model, const char *name);
+extern void fn_82532810(Model_82448A88 *model, int animation);
+extern void fn_8243D2D8(char *emitters, const char *name, __vector4 *position, Vec3_82448A88 *rotation);
+extern int fn_825279F8(Model_82448A88 *model);
+extern Vec3_82448A88 *fn_8255AA78(Vec3_82448A88 *out, Matrix_82448A88 transform);
+
+static __forceinline void QuatToEuler(Vec3_82448A88 *out, const __vector4 *rotation)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    __vector4 q = *rotation;
+    float x2 = q.vector4_f32[0] * 2.0f;
+    float y2 = q.vector4_f32[1] * 2.0f;
+    float z2 = q.vector4_f32[2] * 2.0f;
+    float wz = q.vector4_f32[3] * z2;
+    float xx = q.vector4_f32[0] * x2;
+    float xy = q.vector4_f32[0] * y2;
+    float xz = q.vector4_f32[0] * z2;
+    float yy = q.vector4_f32[1] * y2;
+    float yz = q.vector4_f32[1] * z2;
+    float zz = q.vector4_f32[2] * z2;
+    float wx = q.vector4_f32[3] * x2;
+    float wy = q.vector4_f32[3] * y2;
+    float m00 = 1.0f - (yy + zz);
+    float m01 = xy + wz;
+    float m10 = xy - wz;
+    float m11 = 1.0f - (xx + zz);
+    float m20 = xz + wy;
+    float m21 = yz - wx;
+    float m22 = 1.0f - (xx + yy);
+    float cosY = (float)sqrt(m22 * m22 + m20 * m20);
 
-    r12 = ((unsigned int)stack) + (-32);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
-    r9 = (r4 & 0xFFu);
-    r11 = (r5 & 0xFFu);
-    r30 = r3;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (28))));
-    r7 = (unsigned int)(*(const unsigned int *)((r10)));
-    r10 = (unsigned int)((int)r8 * (int)r9);
-    r11 = r10 + r11;
-    r11 = (r11 << 2);
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r7))));
-    if (((r6) == (0))) goto L_82448AE0;
-    r3 = r31;
-    r3 = (unsigned int)fn_825327A8(r3);
-    goto L_82448B24;
-L_82448AE0:
-    r11 = (unsigned int)&lbl_8218E8E8;
-    r10 = (unsigned int)&lbl_83265A28;
-    r3 = (unsigned int)&lbl_83265A28;
-    f1 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r3 = (unsigned int)fn_82520780(r3, f1);
-    r3 = r31;
-    if (((r3) == (0))) goto L_82448B0C;
-    goto L_82448B14;
-L_82448B0C:
-L_82448B14:
-    r3 = (unsigned int)fn_825328D0(r3);
-    r4 = r3;
-    r3 = r31;
-    fn_82532810(r3, r4);
-L_82448B24:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (400))));
-    if (((r11) == (0))) goto L_82448B40;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (400))));
-    r10 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    *(unsigned int *)(((char *)(r11) + (280))) = (unsigned int)(r10);
-L_82448B40:
-    r11 = 80;
-    r10 = ((unsigned int)stack) + (128);
-    r3 = r31;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (80)));
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_825279F8(r3);
-    if (((r3) == (0))) goto L_82448D44;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (436))));
-    if (((r11) == (0))) goto L_82448BE4;
-    r11 = 192;
-    r10 = ((unsigned int)stack) + (112);
-    r9 = (unsigned int)&lbl_821916FC;
-    r8 = (unsigned int)&lbl_821CA45C;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (192)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(__vector4 *)(r10) = v0;
-    f11 = (double)(*(const float *)((stack + (116))));
-    f7 = (double)(*(const float *)((stack + (120))));
-    f10 = (double)(*(const float *)((stack + (124))));
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    f13 = (double)(*(const float *)((stack + (112))));
-    f9 = (double)(float)(f13 * f0);
-    f4 = (double)(float)(f11 * f0);
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f5 = (double)(float)(f7 * f0);
-    f0 = (double)(float)(f13 * f9);
-    f3 = (double)(float)(f10 * f9);
-    f9 = (double)(float)(f11 * f4);
-    f2 = (double)(float)(f5 * f13);
-    f8 = (double)(float)(f10 * f5);
-    f28 = (double)(float)(f5 * f11 - f3);
-    f13 = (double)(float)(f4 * f13);
-    f7 = (double)(float)(f7 * f5);
-    f11 = (double)(float)(f9 + f0);
-    f31 = (double)(float)(f10 * f4 + f2);
-    f30 = (double)(float)(f12 - f11);
-    f10 = (double)(float)(f31 * f31);
-    f11 = (double)(float)(f30 * f30 + f10);
-    goto L_82448DB8;
-L_82448BE4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (440))));
-    r3 = ((unsigned int)stack) + (112);
-    r29 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (72))));
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (16))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (24))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (32))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (40))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (48))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (56))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (64))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r29);
-    r3 = (unsigned int)fn_8255AA78(r3);
-    r11 = 192;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = ((unsigned int)stack) + (96);
-    r9 = (unsigned int)&lbl_821916FC;
-    r8 = (unsigned int)&lbl_821CA45C;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (192)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(__vector4 *)(r10) = v0;
-    r10 = (unsigned int)&lbl_821954B0;
-    f7 = (double)(*(const float *)((stack + (104))));
-    r8 = (unsigned int)(*(const unsigned int *)((r3)));
-    f10 = (double)(*(const float *)((stack + (108))));
-    r10 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    f13 = (double)(*(const float *)((stack + (96))));
-    f9 = (double)(float)(f13 * f0);
-    f11 = (double)(*(const float *)((stack + (100))));
-    f4 = (double)(float)(f11 * f0);
-    f5 = (double)(float)(f7 * f0);
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f13 * f9);
-    f6 = (double)(*(const float *)(((char *)(r10) + (376))));
-    f3 = (double)(float)(f10 * f9);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r8);
-    f9 = (double)(float)(f11 * f4);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r9);
-    f2 = (double)(float)(f5 * f13);
-    f8 = (double)(float)(f10 * f5);
-    f28 = (double)(float)(f5 * f11 - f3);
-    f11 = (double)(float)(f9 + f0);
-    f13 = (double)(float)(f4 * f13);
-    f7 = (double)(float)(f7 * f5);
-    f31 = (double)(float)(f10 * f4 + f2);
-    f30 = (double)(float)(f12 - f11);
-    f10 = (double)(float)(f31 * f31);
-    f11 = (double)(float)(f30 * f30 + f10);
-    if (((f29) <= (f6))) goto L_82448CEC;
-    f0 = (double)(float)(f7 + f0);
-    f1 = (double)(float)(f13 + f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = fn_82809D40(f1, f2);
-    f27 = f1;
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    f29 = f1;
-    f2 = f30;
-    f1 = f31;
-    f1 = fn_82809D40(f1, f2);
-    goto L_82448D1C;
-L_82448CEC:
-    f0 = (double)(float)(f7 + f9);
-    f13 = (double)(float)(f13 - f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = (-f13);
-    f1 = fn_82809D40(f1, f2);
-    f27 = f1;
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f29 = f1;
-    f1 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_82448D1C:
-    f0 = (double)(*(const float *)((stack + (96))));
-    f13 = (double)(*(const float *)((stack + (100))));
-    f0 = (double)(float)(f0 + f29);
-    f12 = (double)(*(const float *)((stack + (104))));
-    f13 = (double)(float)(f13 + f1);
-    f12 = (double)(float)(f12 + f27);
-    *(float *)((stack + (96))) = (float)(f0);
-    *(float *)((stack + (100))) = (float)(f13);
-    *(float *)((stack + (104))) = (float)(f12);
-    goto L_82448E3C;
-L_82448D44:
-    r11 = 192;
-    r10 = ((unsigned int)stack) + (112);
-    r9 = (unsigned int)&lbl_821916FC;
-    r8 = (unsigned int)&lbl_821CA45C;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (192)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    *(__vector4 *)(r10) = v0;
-    f7 = (double)(*(const float *)((stack + (120))));
-    f10 = (double)(*(const float *)((stack + (124))));
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    f13 = (double)(*(const float *)((stack + (112))));
-    f9 = (double)(float)(f13 * f0);
-    f11 = (double)(*(const float *)((stack + (116))));
-    f4 = (double)(float)(f7 * f0);
-    f5 = (double)(float)(f11 * f0);
-    f12 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f13 * f9);
-    f3 = (double)(float)(f10 * f9);
-    f2 = (double)(float)(f4 * f13);
-    f9 = (double)(float)(f11 * f5);
-    f8 = (double)(float)(f10 * f4);
-    f28 = (double)(float)(f4 * f11 - f3);
-    f13 = (double)(float)(f5 * f13);
-    f7 = (double)(float)(f7 * f4);
-    f31 = (double)(float)(f10 * f5 + f2);
-    f11 = (double)(float)(f9 + f0);
-    f30 = (double)(float)(f12 - f11);
-    f11 = (double)(float)(f31 * f31);
-    f11 = (double)(float)(f30 * f30 + f11);
-L_82448DB8:
-    r7 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_821954B0;
-    f6 = (double)(*(const float *)(((char *)(r10) + (376))));
-    if (((f29) <= (f6))) goto L_82448E08;
-    f0 = (double)(float)(f7 + f0);
-    f1 = (double)(float)(f13 + f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (104))) = (float)(f1);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (96))) = (float)(f1);
-    f2 = f30;
-    f1 = f31;
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (100))) = (float)(f1);
-    goto L_82448E3C;
-L_82448E08:
-    f0 = (double)(float)(f7 + f9);
-    f13 = (double)(float)(f13 - f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = (-f13);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (104))) = (float)(f1);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)((stack + (96))) = (float)(f1);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)((stack + (100))) = (float)(f0);
-L_82448E3C:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r6 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r5 = ((unsigned int)stack) + (128);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r3 = r11 + (8);
-    r3 = (unsigned int)fn_8243D2D8(r3, r4, r5);
-    r12 = ((unsigned int)stack) + (-32);
-    r3 = (unsigned int)__restfpr_27(r3, r4, r5);
-    return f1;
+    if (cosY > 1.0e-06f) {
+        out->z = fn_82809D40(m01, m11);
+        out->x = fn_82809D40(-m21, cosY);
+        out->y = fn_82809D40(m20, m22);
+    } else {
+        out->z = fn_82809D40(-m10, m00);
+        out->x = fn_82809D40(-m21, cosY);
+        out->y = 0.0f;
+    }
+}
+
+static __forceinline Vec3_82448A88 WorldRotation(Model_82448A88 *model)
+{
+    Vec3_82448A88 rotation;
+
+    if (fn_825279F8(model) != 0) {
+        if (model->detached != 0) {
+            QuatToEuler(&rotation, &model->rotation);
+        } else {
+            Vec3_82448A88 temp;
+            Vec3_82448A88 local;
+
+            rotation = *fn_8255AA78(&temp, model->parent->transform);
+            QuatToEuler(&local, &model->rotation);
+            rotation.x += local.x;
+            rotation.y += local.y;
+            rotation.z += local.z;
+        }
+    } else {
+        QuatToEuler(&rotation, &model->rotation);
+    }
+    return rotation;
+}
+
+void fn_82448A88(Self_82448A88 *self, unsigned char lane, unsigned char index, int wobble)
+{
+    Model_82448A88 *model = self->grid->hurdles[self->grid->perLane * lane + index];
+    __vector4 position;
+    Vec3_82448A88 rotation;
+    int animation;
+
+    if (wobble != 0) {
+        fn_825327A8(model, "wobble");
+    } else {
+        if (fn_82520780(lbl_83265A28, 0.5f) != 0) {
+            animation = fn_825328D0(model, "knockedover1");
+        } else {
+            animation = fn_825328D0(model, "knockedover2");
+        }
+        fn_82532810(model, animation);
+    }
+    if (model->link != 0) {
+        model->link->inner->controller->target = 0;
+    }
+    position = model->position;
+    rotation = WorldRotation(model);
+    fn_8243D2D8(self->world->effects->emitters + 8, "sportsman_hurdles_hithurdlefull", &position, &rotation);
 }

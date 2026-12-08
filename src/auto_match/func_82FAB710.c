@@ -1,60 +1,67 @@
-extern int fn_82FA5190();
-extern int fn_82FA7A48();
-extern int fn_82FAA820();
-extern int fn_82FAAF20();
-extern int fn_82FAB2F8();
-extern unsigned int lbl_831BC768;
+typedef struct Item_82FAB710 {
+    unsigned int id;
+    unsigned int pad4[4];
+    unsigned int flags;
+} Item_82FAB710;
+
+typedef struct Entry_82FAB710 {
+    unsigned int key;
+    unsigned int type;
+    Item_82FAB710 *item;
+} Entry_82FAB710;
+
+typedef struct List_82FAB710 {
+    Entry_82FAB710 *begin;
+    Entry_82FAB710 *end;
+    Entry_82FAB710 *capacity;
+} List_82FAB710;
+
+extern void fn_82FAA820(void *source, List_82FAB710 *list, int offset);
+extern void fn_82FAAF20(void *self, Item_82FAB710 *item);
+extern void fn_82FAB2F8(void *self, unsigned int id, int enable);
+extern void fn_82FA7A48(unsigned int context, Item_82FAB710 *item);
+extern void fn_82FA5190(unsigned int allocator, void *memory);
 extern unsigned int lbl_83264230;
-extern unsigned int uStack_48;
+extern unsigned int lbl_831BC768;
 
-
-void fn_82FAB710(unsigned __int64 param_1,int param_2,int param_3,__int64 param_4)
-
+void fn_82FAB710(void *self, char *first, char *second, int offset)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int *piVar3;
-  int *piVar4;
-  int *piVar5;
-  int *piVar6;
-  int *piStack_50;
-  int *piStack_4c;
-  unsigned int uStack_48;
-  
-  piStack_50 = (int *)0x0;
-  piStack_4c = (int *)0x0;
-  param_4 = -param_4;
-  uStack_48 = 0;
-  if ((int)*(unsigned int *)(param_2 + 0xc) < 0) {
-    param_4 = (unsigned __int64)*(unsigned int *)(param_2 + 0xc) + param_4;
-  }
-  fn_82FAA820(param_2,&piStack_50,-param_4);
-  if (param_3 != 0) {
-    fn_82FAA820(param_3,&piStack_50,-1 - (unsigned __int64)*(unsigned int *)(param_3 + 0xc));
-  }
-  piVar4 = piStack_4c;
-  piVar3 = piStack_50;
-  if (piStack_50 != piStack_4c) {
-    piVar6 = piStack_50 + 2;
-    do {
-      if (piVar6[-1] == 0) {
-        uVar1 = ((unsigned int *)*piVar6)[5];
-        uVar2 = *(unsigned int *)*piVar6;
-        fn_82FAAF20(param_1);
-        if ((uVar1 >> 0x1e & 1) != 0) {
-          fn_82FAB2F8(param_1,uVar2,1);
+    List_82FAB710 list = {0, 0, 0};
+    Entry_82FAB710 *entry;
+    offset = -offset;
+    if (*(int *)(first + 0xc) < 0) {
+        offset += *(int *)(first + 0xc);
+    }
+    fn_82FAA820(first, &list, -offset);
+    if (second != 0) {
+        fn_82FAA820(second, &list, -1 - *(int *)(second + 0xc));
+    }
+    {
+        Entry_82FAB710 *begin = list.begin;
+        Entry_82FAB710 *end = list.end;
+        if (begin != end) {
+            entry = begin;
+            do {
+                switch (entry->type) {
+                case 0: {
+                    Item_82FAB710 *item = entry->item;
+                    unsigned int flags = (item->flags >> 30) & 1;
+                    unsigned int id = item->id;
+                    fn_82FAAF20(self, item);
+                    if (flags) {
+                        fn_82FAB2F8(self, id, 1);
+                    }
+                    break;
+                }
+                case 1:
+                    fn_82FA7A48(lbl_83264230, entry->item);
+                    break;
+                }
+                entry++;
+            } while (entry != end);
         }
-      }
-      else if (piVar6[-1] == 1) {
-        fn_82FA7A48(lbl_83264230,*piVar6);
-      }
-      piVar5 = piVar6 + 1;
-      piVar6 = piVar6 + 3;
-    } while (piVar5 != piVar4);
-  }
-  if (piVar3 != (int *)0x0) {
-    fn_82FA5190(lbl_831BC768,piVar3);
-  }
-  return;
+        if (begin != 0) {
+            fn_82FA5190(lbl_831BC768, begin);
+        }
+    }
 }
-

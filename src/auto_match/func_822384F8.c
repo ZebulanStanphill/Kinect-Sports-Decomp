@@ -1,29 +1,42 @@
-extern int fn_8265C9E0();
-extern int fn_828AAAA0();
-extern unsigned int lbl_82197CE0;
-extern unsigned int lbl_82197D40;
-extern unsigned int lbl_82197D94;
+extern void *fn_8265C9E0(int);
+extern void fn_828AAAA0(void *, int);
+extern char lbl_82197D40[];
+extern char lbl_82197D94[];
+extern char lbl_82197CE0[];
 
+typedef struct Node_822384F8 { struct Node_822384F8 *next; struct Node_822384F8 *prev; } Node_822384F8;
+typedef struct {
+  void *vt;
+  Node_822384F8 head;
+  int size;
+} Sub_822384F8;
+typedef struct {
+  void *vt;
+  int base[0x1b];
+  Sub_822384F8 sub;
+  int x80;
+} Obj_822384F8;
 
-unsigned int * fn_822384F8(unsigned __int64 param_1)
-
+static __forceinline void SubInit(Sub_822384F8 *s)
 {
-  unsigned int *puVar1;
-  
-  puVar1 = (unsigned int *)fn_8265C9E0(0x88);
-  if (puVar1 == (unsigned int *)0x0) {
-    puVar1 = (unsigned int *)0x0;
+  s->vt = lbl_82197CE0;
+  s->size = 0;
+  s->head.prev = &s->head;
+  s->head.next = &s->head;
+}
+
+Obj_822384F8 *fn_822384F8(int param_1)
+{
+  Obj_822384F8 *p;
+  p = (Obj_822384F8 *)fn_8265C9E0(0x88);
+  if (p != 0) {
+    fn_828AAAA0(p, param_1);
+    SubInit(&p->sub);
+    p->vt = lbl_82197D40;
+    p->x80 = 0;
+    p->sub.vt = lbl_82197D94;
+    return p;
   }
-  else {
-    fn_828AAAA0(puVar1,param_1);
-    puVar1[0x1c] = &lbl_82197CE0;
-    puVar1[0x1f] = 0;
-    puVar1[0x1e] = puVar1 + 0x1d;
-    puVar1[0x1d] = puVar1 + 0x1d;
-    *puVar1 = &lbl_82197D40;
-    puVar1[0x20] = 0;
-    puVar1[0x1c] = &lbl_82197D94;
-  }
-  return puVar1;
+  return 0;
 }
 

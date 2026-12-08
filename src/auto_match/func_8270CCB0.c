@@ -1,42 +1,38 @@
-extern int fn_8270C708();
+typedef struct Src_8270CCB0 { struct { char pad[0x3c]; unsigned __int64 (*f3c)(struct Src_8270CCB0 *, unsigned __int64, int); } *vt; } Src_8270CCB0;
+typedef struct Self_8270CCB0 { int pad0[2]; Src_8270CCB0 *src; int pad1; int mode; unsigned int cur; unsigned int lim; int pad2; unsigned __int64 base; } Self_8270CCB0;
+extern void fn_8270C708(Self_8270CCB0 *);
 
-
-unsigned __int64 fn_8270CCB0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+unsigned __int64 fn_8270CCB0(Self_8270CCB0 *s, unsigned __int64 pos, int whence)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  
-  if (*(int *)(param_1 + 0x10) == 1) {
-    if ((int)param_3 == 1) {
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      uVar2 = (param_2 & 0xffffffff) + (unsigned __int64)*(unsigned int *)(param_1 + 0x14);
-      if ((uVar2 & 0xffffffff) <= (unsigned __int64)uVar1) {
-        *(int *)(param_1 + 0x14) = (int)uVar2;
-        return (*(__int64 *)(param_1 + 0x20) - (unsigned __int64)uVar1) + (uVar2 & 0xffffffff);
-      }
-      *(unsigned int *)(param_1 + 0x18) = 0;
-      param_3 = 0;
-      param_2 = (*(__int64 *)(param_1 + 0x20) - (unsigned __int64)uVar1) +
-                (unsigned __int64)*(unsigned int *)(param_1 + 0x14) + param_2;
+    unsigned int lim;
+    unsigned int n;
+    unsigned __int64 r;
+    if (s->mode == 1) {
+        if (whence == 1) {
+            n = (unsigned int)pos + s->cur;
+            lim = s->lim;
+            if (n <= lim) {
+                s->cur = n;
+                return s->base - lim + n;
+            }
+            s->lim = 0;
+            whence = 0;
+            pos = s->base - lim + s->cur + pos;
+        } else {
+            if (whence != 0) goto reset;
+            lim = s->lim;
+            if (lim - s->base + pos <= lim) {
+                s->cur = (unsigned int)pos - (unsigned int)s->base + lim;
+                return pos;
+            }
+            s->lim = 0;
+        }
+        s->cur = 0;
+    } else {
+reset:
+        fn_8270C708(s);
     }
-    else {
-      if ((int)param_3 != 0) goto LAB_8270cd88;
-      uVar1 = *(unsigned int *)(param_1 + 0x18);
-      if (((unsigned __int64)uVar1 - *(__int64 *)(param_1 + 0x20)) + param_2 <= (unsigned __int64)uVar1) {
-        *(unsigned int *)(param_1 + 0x14) = ((int)param_2 - (int)*(__int64 *)(param_1 + 0x20)) + uVar1;
-        return param_2;
-      }
-      *(unsigned int *)(param_1 + 0x18) = 0;
-    }
-    *(unsigned int *)(param_1 + 0x14) = 0;
-  }
-  else {
-LAB_8270cd88:
-    fn_8270C708(param_1);
-  }
-  uVar2 = (**(int (***)())(**(int **)(param_1 + 8) + 0x3c))(*(int **)(param_1 + 8),param_2,param_3);
-  *(unsigned __int64 *)(param_1 + 0x20) = uVar2;
-  return uVar2;
+    r = s->src->vt->f3c(s->src, pos, whence);
+    s->base = r;
+    return r;
 }
-

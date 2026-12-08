@@ -1,94 +1,93 @@
-#define true 1
-extern int fn_82986F98();
-extern int fn_82F69148();
+typedef struct Name_829871B0 {
+    char pad00[0x18];
+    const char *name;
+} Name_829871B0;
 
+typedef struct Node_829871B0 Node_829871B0;
 
-unsigned __int64
-fn_829871B0(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,int param_4,unsigned __int64 param_5,
-             unsigned __int64 param_6,unsigned __int64 param_7,char *param_8)
+typedef struct Entry_829871B0 {
+    int unused;
+    int kind;
+    char pad08[8];
+    int childKind;
+    Name_829871B0 *name;
+    Node_829871B0 *child;
+} Entry_829871B0;
 
+struct Node_829871B0 {
+    char pad00[8];
+    Entry_829871B0 *entry;
+    Node_829871B0 *next;
+};
+
+typedef struct Query_829871B0 {
+    char pad00[8];
+    const char *name;
+} Query_829871B0;
+
+extern unsigned int strlen(const char *);
+extern int strcmp(const char *, const char *);
+extern void _blkmov(void *, const void *, unsigned int);
+extern int fn_82986F98(void *, Node_829871B0 *, int, Query_829871B0 *, void *, void *, void *, unsigned int,
+                       void *, void *, void *);
+
+int fn_829871B0(void *context, Node_829871B0 *node, int kind, Query_829871B0 *query, void *a, void *b,
+                unsigned int flags, const char *prefix, void *x, void *y, void *z)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  char *pcVar4;
-  unsigned __int64 uVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  char *pcVar9;
-  char *pcVar10;
-  char acStack_270 [624];
-  
-  acStack_270[0] = '\0';
-  pcVar7 = param_8;
-  do {
-    cVar1 = *pcVar7;
-    pcVar7 = pcVar7 + 1;
-  } while (cVar1 != '\0');
-  pcVar8 = pcVar7 + (-1 - (int)param_8);
-  if (pcVar8 < (char *)0x1fd) {
-    pcVar10 = pcVar8;
-    if ((pcVar8 != (char *)0x0) && (fn_82F69148(acStack_270,param_8,pcVar8), pcVar8 != (char *)0x0)
-       ) {
-      acStack_270[(int)pcVar8] = ':';
-      pcVar10 = pcVar7 + (1 - (int)param_8);
-      acStack_270[(int)(pcVar8 + 1)] = ':';
-      acStack_270[(int)pcVar10] = '\0';
-    }
-    if (pcVar10 < (char *)0x1ff) {
-      do {
-        if (param_2 == 0) {
-          return 0;
-        }
-        iVar3 = *(int *)(param_2 + 8);
-        if ((iVar3 != 0) && (*(int *)(iVar3 + 4) == 6)) {
-          pcVar7 = *(char **)(*(int *)(iVar3 + 0x14) + 0x18);
-          pcVar8 = pcVar7;
-          do {
-            cVar1 = *pcVar8;
-            pcVar8 = pcVar8 + 1;
-          } while (cVar1 != '\0');
-          pcVar6 = (char *)0x0;
-          pcVar9 = pcVar10;
-          do {
-            if (pcVar8 + (-1 - (int)pcVar7) <= pcVar6) break;
-            pcVar4 = pcVar6 + *(int *)(*(int *)(iVar3 + 0x14) + 0x18);
-            pcVar6 = pcVar6 + 1;
-            acStack_270[(int)pcVar9] = *pcVar4;
-            pcVar9 = pcVar9 + 1;
-          } while (pcVar9 < (char *)0x1ff);
-          if ((char *)0x1fe < pcVar9) {
-            return 0xffffffff80004005;
-          }
-          acStack_270[(int)pcVar9] = '\0';
-          if (*(int *)(iVar3 + 0x10) == 6) {
-            uVar5 = fn_829871B0(param_1,*(unsigned int *)(iVar3 + 0x18),param_3,param_4,param_5,
-                                  param_6,param_7,acStack_270);
-          }
-          else {
-            pcVar7 = *(char **)(param_4 + 8);
-            pcVar8 = acStack_270;
-            acStack_270[(int)pcVar9] = '\0';
-            do {
-              cVar1 = *pcVar7;
-              cVar2 = *pcVar8;
-              if (cVar1 == '\0') break;
-              pcVar7 = pcVar7 + 1;
-              pcVar8 = pcVar8 + 1;
-            } while (cVar1 == cVar2);
-            if (cVar1 != cVar2) goto LAB_829873a8;
-            uVar5 = fn_82986F98(param_1,param_2,param_3,param_4,param_5,param_6,0,param_7);
-          }
-          if ((int)uVar5 < 0) {
-            return uVar5;
-          }
-        }
-LAB_829873a8:
-        param_2 = *(int *)(param_2 + 0xc);
-      } while( true );
-    }
-  }
-  return 0xffffffff80004005;
-}
+    char path[512];
+    unsigned int prefixLength;
+    path[0] = 0;
 
+    prefixLength = strlen(prefix);
+    if (prefixLength >= 509) {
+        return (int)0x80004005;
+    }
+    if (prefixLength != 0) {
+        _blkmov(path, prefix, prefixLength);
+    }
+    if (prefixLength != 0) {
+        path[prefixLength] = ':';
+        path[prefixLength + 1] = ':';
+        prefixLength += 2;
+        path[prefixLength] = 0;
+    }
+    if (prefixLength >= 511) {
+        return (int)0x80004005;
+    }
+
+    while (node != 0) {
+        Entry_829871B0 *entry = node->entry;
+        if (entry != 0 && entry->kind == 6) {
+            unsigned int length = strlen(entry->name->name);
+            unsigned int end = prefixLength;
+            unsigned int i = 0;
+            int status;
+
+            do {
+                if (i >= length) {
+                    break;
+                }
+                path[end++] = entry->name->name[i++];
+            } while (end < 511);
+            if (end >= 511) {
+                return (int)0x80004005;
+            }
+            path[end] = 0;
+            if (entry->childKind == 6) {
+                status = fn_829871B0(context, entry->child, kind, query, a, b, flags, path, x, y, z);
+            } else {
+                path[end] = 0;
+                if (strcmp(query->name, path) != 0) {
+                    node = node->next;
+                    continue;
+                }
+                status = fn_82986F98(context, node, kind, query, a, b, 0, flags, x, y, z);
+            }
+            if (status < 0) {
+                return status;
+            }
+        }
+        node = node->next;
+    }
+    return 0;
+}

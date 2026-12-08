@@ -1,110 +1,102 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82C16F10();
+typedef struct Format_82A52590 {
+    unsigned short tag;          /* 0x00 */
+    unsigned short channels;     /* 0x02 */
+    unsigned int sampleRate;     /* 0x04 */
+    unsigned int bytesPerSecond; /* 0x08 */
+    unsigned short blockAlign;   /* 0x0c */
+    unsigned short bitsPerSample; /* 0x0e */
+    unsigned int channelMask;    /* 0x10 */
+} Format_82A52590;
 
+typedef struct Details_82A52590 {
+    unsigned int sampleRate;  /* 0x0 */
+    unsigned int channels;    /* 0x4 */
+    unsigned int channelMask; /* 0x8 */
+} Details_82A52590;
 
-unsigned __int64 fn_82A52590(short *param_1,unsigned int *param_2,unsigned short *param_3)
+typedef struct Options_82A52590 {
+    unsigned short flags; /* 0x00 */
+    char pad2[0x18 - 2];
+    short priority;       /* 0x18 */
+} Options_82A52590;
 
+extern int fn_82C16F10(Details_82A52590 *details);
+
+int fn_82A52590(Format_82A52590 *format, Details_82A52590 *details, Options_82A52590 *options)
 {
-  short sVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  bool bVar4;
-  bool bVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned short uVar9;
-  
-  uVar9 = 0;
-  if (param_1 == (short *)0x0) {
-    return 0xffffffff80070057;
-  }
-  if (param_2 == (unsigned int *)0x0) {
-    return 0xffffffff80070057;
-  }
-  sVar1 = *param_1;
-  if (((sVar1 == 0x160) || (sVar1 == 0x161)) || (bVar3 = false, sVar1 == 0x165)) {
-    bVar3 = true;
-  }
-  if ((sVar1 == 0x162) || (bVar4 = false, sVar1 == 0x166)) {
-    bVar4 = true;
-  }
-  if ((sVar1 == 0x163) || (bVar5 = false, sVar1 == 0x167)) {
-    bVar5 = true;
-  }
-  if ((bVar3) || (bVar4)) {
-    if (!bVar5) goto LAB_82a52644;
-  }
-  else if (!bVar5) {
-    return 0xffffffff80040000;
-  }
-  if (*(unsigned int *)(param_1 + 2) != *param_2) {
-    return 0xffffffff80040000;
-  }
-LAB_82a52644:
-  if (bVar3) {
-    if (48000 < *(unsigned int *)(param_1 + 2)) {
-      return 0xffffffff80040000;
-    }
-    uVar8 = (unsigned __int64)(unsigned short)param_1[1];
-    if (2 < uVar8) {
-      return 0xffffffff80040000;
-    }
-    if (param_1[7] != 0x10) {
-      return 0xffffffff80040000;
-    }
-  }
-  else {
-    uVar8 = (unsigned __int64)(unsigned short)param_1[1];
-    if (0x20 < uVar8) {
-      return 0xffffffff80040000;
-    }
-  }
-  if (((!bVar5) && (uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 2), uVar7 != 0)) && (uVar8 != 0)) {
-    uVar6 = fn_82C16F10(param_2);
-    if ((int)uVar6 < 0) {
-      return uVar6;
-    }
-    sVar1 = param_1[7];
-    if (((sVar1 == 0x10) || (sVar1 == 0x14)) || ((sVar1 == 0x18 || (sVar1 == 0x20)))) {
-      if (((*(unsigned int *)(param_1 + 4) & 0x80000000) != 0) || (param_1[6] == 0)) {
-        return 0xffffffff80070057;
-      }
-      if (((param_2[2] == *(unsigned int *)(param_1 + 8)) || (!bVar3)) &&
-         (((unsigned __int64)param_2[1] == (uVar8 & 0xffffffff) || (!bVar3)))) {
-        if (param_3 != (unsigned short *)0x0) {
-          if ((short)param_3[0xc] < 0) {
-            return 0xffffffff80040000;
-          }
-          if (2 < (short)param_3[0xc]) {
-            return 0xffffffff80040000;
-          }
-          uVar9 = *param_3;
-        }
-        uVar2 = *param_2;
-        if (bVar4) {
-          if ((uVar9 & 8) != 0) {
-            return 0xffffffff80040000;
-          }
-          if ((uVar7 & 0xffffffff) < (unsigned __int64)uVar2) {
-            return 0xffffffff80040000;
-          }
-          if (((unsigned __int64)uVar2 & 0x7fffffff) << 1 < (uVar7 & 0xffffffff)) {
-            return 0xffffffff80040000;
-          }
-        }
-        if (!bVar3) {
-          return uVar6;
-        }
-        if (((uVar7 & 0xffffffff) <= ((unsigned __int64)uVar2 & 0x3fffffff) << 2) &&
-           ((unsigned __int64)uVar2 <= (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x7fffffff) << 1)) {
-          return uVar6;
-        }
-      }
-    }
-  }
-  return 0xffffffff80040000;
-}
+    unsigned short flags = 0;
+    unsigned short tag;
+    int isWma;
+    int isPro;
+    int isLossless;
+    unsigned int rate;
+    int hr;
 
+    if (format == 0 || details == 0) {
+        return 0x80070057;
+    }
+    tag = format->tag;
+    isWma = tag == 0x160 || tag == 0x161 || tag == 0x165;
+    isPro = tag == 0x162 || tag == 0x166;
+    isLossless = tag == 0x163 || tag == 0x167;
+    if (!isWma && !isPro && !isLossless) {
+        return 0x80040000;
+    }
+    if (isLossless && format->sampleRate != details->sampleRate) {
+        goto fail;
+    }
+    if (isWma) {
+        if (format->sampleRate > 48000 || format->channels > 2) {
+            goto fail;
+        }
+        if (format->bitsPerSample != 16) {
+            return 0x80040000;
+        }
+    } else if (format->channels > 32) {
+        goto fail;
+    }
+    if (isLossless || format->sampleRate == 0 || format->channels == 0) {
+        goto fail;
+    }
+    hr = fn_82C16F10(details);
+    if (hr < 0) {
+        return hr;
+    }
+    if (format->bitsPerSample != 16 && format->bitsPerSample != 20 && format->bitsPerSample != 24 &&
+        format->bitsPerSample != 32) {
+        goto fail;
+    }
+    if ((format->bytesPerSecond & 0x80000000) != 0 || format->blockAlign == 0) {
+        return 0x80070057;
+    }
+    if (details->channelMask != format->channelMask && isWma) {
+        goto fail;
+    }
+    if (details->channels != format->channels && isWma) {
+        goto fail;
+    }
+    if (options != 0) {
+        if (options->priority < 0 || options->priority > 2) {
+            goto fail;
+        }
+        flags = options->flags;
+    }
+    rate = details->sampleRate;
+    if (isPro) {
+        if ((flags & 8) != 0 || format->sampleRate < rate) {
+            goto fail;
+        }
+        if (format->sampleRate > rate * 2) {
+            return 0x80040000;
+        }
+    }
+    if (isWma) {
+        if (format->sampleRate > rate * 4 || format->sampleRate * 6 < rate) {
+            goto fail;
+        }
+    }
+    return hr;
+
+fail:
+    return 0x80040000;
+}

@@ -1,43 +1,41 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct hkpWorld {
+    char reserved[0x305];
+    unsigned char first;  /* 0x305 */
+    unsigned char second; /* 0x306 */
+    unsigned char third;  /* 0x307 */
+} hkpWorld;
 
-extern void fn_82D8B2F8();
+typedef struct hkpMotion {
+    char reserved[0x120];
+} hkpMotion;
 
-void fn_82D8B980(int param_1,char param_2)
+typedef struct hkpRigidBody {
+    char reserved[8];
+    hkpWorld *m_world; /* 0x8 */
+    char reservedC[0xd4 - 0xc];
+    unsigned int m_uid; /* 0xd4 */
+    char reservedD8[8];
+    hkpMotion m_motion; /* 0xe0 */
+} hkpRigidBody;
 
+extern void fn_82D8B2F8(hkpMotion *, unsigned char, unsigned int, unsigned int, unsigned int, unsigned int);
+
+static __forceinline void Configure_82D8B980(hkpMotion *motion, hkpRigidBody *self, unsigned char enabled)
 {
-  int iVar1;
-  void *pvVar2;
-  
-  pvVar2 = (void *)(param_1 + 0xe0);
-  if (param_2 == '\0') {
-    fn_82D8B2F8(pvVar2,'\0',0,0,0,0);
-    return;
-  }
-  iVar1 = *(int *)(param_1 + 8);
-  if (iVar1 != 0) {
-    fn_82D8B2F8(pvVar2,'\x01',*(uint *)(param_1 + 0xd4),(uint)*(byte *)(iVar1 + 0x305),
-                (uint)*(byte *)(iVar1 + 0x306),(uint)*(byte *)(iVar1 + 0x307));
-    return;
-  }
-  fn_82D8B2F8(pvVar2,'\x01',*(uint *)(param_1 + 0xd4),0,0,0);
-  return;
+    if (enabled) {
+        hkpWorld *parent = self->m_world;
+        unsigned int flags = self->m_uid;
+        if (parent) {
+            fn_82D8B2F8(motion, 1, flags, parent->first, parent->second, parent->third);
+        } else {
+            fn_82D8B2F8(motion, 1, flags, 0, 0, 0);
+        }
+    } else {
+        fn_82D8B2F8(motion, 0, 0, 0, 0, 0);
+    }
+}
+
+void fn_82D8B980(hkpRigidBody *self, unsigned char enabled)
+{
+    Configure_82D8B980(&self->m_motion, self, enabled);
 }

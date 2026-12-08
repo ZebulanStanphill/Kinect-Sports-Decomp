@@ -1,31 +1,40 @@
-extern int fn_82CFF8D0();
-extern int fn_82D48E18();
+struct Ar_82D3E120;
+typedef struct ArVT_82D3E120 {
+    int pad0[0xc / 4];
+    void (*fc)(struct Ar_82D3E120 *, const char *, int, int);
+    int pad1;
+    void (*f14)(struct Ar_82D3E120 *, int, const char *, int, int, int);
+} ArVT_82D3E120;
+typedef struct Ar_82D3E120 {
+    ArVT_82D3E120 *vt;
+} Ar_82D3E120;
+typedef struct Obj_82D3E120 {
+    char pad0[0x18];
+    int *items;
+    int count;
+    int flags;
+} Obj_82D3E120;
+extern char lbl_8323C614[];
+extern int fn_82CFF8D0(int *, int);
+extern void fn_82D48E18(Obj_82D3E120 *, Ar_82D3E120 *, char *);
 
-
-void fn_82D3E120(int param_1,int *param_2)
-
+void fn_82D3E120(Obj_82D3E120 *self, Ar_82D3E120 *ar)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  int iVar3;
-  
-  if ((*(unsigned int *)(param_1 + 0x20) & 0x80000000) == 0) {
-    uVar1 = fn_82CFF8D0(*(unsigned int *)(param_1 + 0x18),*(unsigned int *)(param_1 + 0x20) << 4);
-    (**(int (***)())(*param_2 + 0x14))
-              (param_2,3,0xffffffff8213844c,*(unsigned int *)(param_1 + 0x18),
-               *(int *)(param_1 + 0x1c) << 4,uVar1);
-  }
-  iVar2 = 0;
-  if (0 < *(int *)(param_1 + 0x1c)) {
-    iVar3 = 0;
-    do {
-      (**(int (***)())(*param_2 + 0xc))
-                (param_2,0xffffffff82138418,*(unsigned int *)(iVar3 + *(int *)(param_1 + 0x18)),0);
-      iVar2 = iVar2 + 1;
-      iVar3 = iVar3 + 0x10;
-    } while (iVar2 < *(int *)(param_1 + 0x1c));
-  }
-  fn_82D48E18(param_1,param_2,0xffffffff8323c614);
-  return;
-}
+    int i;
+    int off;
 
+    if ((self->flags & (int)0x80000000) == 0) {
+        int r = fn_82CFF8D0(self->items, self->flags << 4);
+        ar->vt->f14(ar, 3, "ChildPtrs", (int)self->items, self->count << 4, r);
+    }
+    i = 0;
+    if (0 < self->count) {
+        off = 0;
+        do {
+            ar->vt->fc(ar, "Child", *(int *)(off + (int)self->items), 0);
+            i++;
+            off += 0x10;
+        } while (i < self->count);
+    }
+    fn_82D48E18(self, ar, lbl_8323C614);
+}

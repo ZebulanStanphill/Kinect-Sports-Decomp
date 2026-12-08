@@ -1,109 +1,76 @@
-#define true 1
+typedef struct Term_82967708 {
+    unsigned char padding0[0x20];
+    double coefficient; /* 0x20 */
+    unsigned char padding1[0x14];
+    unsigned int flags; /* 0x3c */
+} Term_82967708;
 
+typedef struct Table_82967708 {
+    unsigned char padding[0x14];
+    Term_82967708 **terms; /* 0x14 */
+} Table_82967708;
 
-unsigned __int64 fn_82967708(int param_1,int param_2,int *param_3,__int64 param_4)
-
+static __forceinline double SignedCoefficient(const Term_82967708 *term)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  double dVar7;
-  double dVar8;
-  
-  uVar4 = (unsigned int)param_4;
-  uVar5 = 1;
-  if (1 < uVar4) {
-    iVar1 = *(int *)(*param_3 * 4 + *(int *)(param_1 + 0x14));
-    piVar6 = param_3;
-    do {
-      piVar6 = piVar6 + 1;
-      iVar2 = *(int *)(*piVar6 * 4 + *(int *)(param_1 + 0x14));
-      if ((*(unsigned int *)(iVar2 + 0x3c) & 0x80000) == 0) {
-        dVar8 = *(double *)(iVar2 + 0x20);
-      }
-      else {
-        dVar8 = -*(double *)(iVar2 + 0x20);
-      }
-      dVar7 = *(double *)(iVar1 + 0x20);
-      if ((*(unsigned int *)(iVar1 + 0x3c) & 0x80000) != 0) {
-        dVar7 = -dVar7;
-      }
-      if (dVar8 != dVar7) {
-        uVar5 = 0;
-        if (uVar4 == 0) {
-          return 0;
-        }
-        do {
-          uVar3 = 0;
-          do {
-            iVar1 = *(int *)(((uVar3 + uVar5) * 4 & 0xc) + param_2);
-            if (iVar1 != -1) {
-              iVar2 = *(int *)(*param_3 * 4 + *(int *)(param_1 + 0x14));
-              if ((*(unsigned int *)(iVar2 + 0x3c) & 0x80000) == 0) {
-                dVar8 = *(double *)(iVar2 + 0x20);
-              }
-              else {
-                dVar8 = -*(double *)(iVar2 + 0x20);
-              }
-              iVar2 = *(int *)(iVar1 * 4 + *(int *)(param_1 + 0x14));
-              dVar7 = *(double *)(iVar2 + 0x20);
-              if ((*(unsigned int *)(iVar2 + 0x3c) & 0x80000) != 0) {
-                dVar7 = -dVar7;
-              }
-              if (dVar8 == dVar7) {
-                *param_3 = iVar1;
-                break;
-              }
-            }
-            uVar3 = uVar3 + 1;
-          } while (uVar3 < 4);
-          uVar5 = uVar5 + 1;
-          param_3 = param_3 + 1;
-          if (uVar4 <= uVar5) {
-            return 0;
-          }
-        } while( true );
-      }
-      uVar5 = uVar5 + 1;
-    } while (uVar5 < uVar4);
-  }
-  uVar5 = 0;
-  do {
-    uVar3 = (uVar5 - 1) * 4 & 0xc;
-    iVar1 = *(int *)(uVar3 + param_2);
-    if (iVar1 != -1) {
-      iVar2 = *(int *)(*param_3 * 4 + *(int *)(param_1 + 0x14));
-      if ((*(unsigned int *)(iVar2 + 0x3c) & 0x80000) == 0) {
-        dVar8 = *(double *)(iVar2 + 0x20);
-      }
-      else {
-        dVar8 = -*(double *)(iVar2 + 0x20);
-      }
-      iVar1 = *(int *)(iVar1 * 4 + *(int *)(param_1 + 0x14));
-      dVar7 = *(double *)(iVar1 + 0x20);
-      if ((*(unsigned int *)(iVar1 + 0x3c) & 0x80000) != 0) {
-        dVar7 = -dVar7;
-      }
-      if (dVar8 == dVar7) {
-        if (uVar4 == 0) {
-          return 0;
-        }
-        param_3 = param_3 + -1;
-        do {
-          param_3 = param_3 + 1;
-          *param_3 = *(int *)(uVar3 + param_2);
-          param_4 = param_4 + -1;
-        } while (param_4 != 0);
-        return 0;
-      }
+    if (term->flags & 0x80000) {
+        return -term->coefficient;
     }
-    uVar5 = uVar5 + 1;
-    if (3 < uVar5) {
-      return 0;
-    }
-  } while( true );
+    return term->coefficient;
 }
 
+static __forceinline double Coefficient(const Term_82967708 *term)
+{
+    double coefficient = term->coefficient;
+
+    if (term->flags & 0x80000) {
+        coefficient = -coefficient;
+    }
+    return coefficient;
+}
+
+int fn_82967708(Table_82967708 *table, const int *options, int *terms, unsigned int count)
+{
+    unsigned int i;
+    unsigned int j;
+
+    if (count > 1) {
+        Term_82967708 **entries = table->terms;
+        Term_82967708 *first = entries[terms[0]];
+        const int *next = terms + 1;
+
+        for (i = 1; i < count; ++i, ++next) {
+            if (SignedCoefficient(entries[*next]) != Coefficient(first)) {
+                goto independent;
+            }
+        }
+    }
+    goto identical;
+
+independent:
+    for (i = 0; i < count; ++i) {
+        for (j = 0; j < 4; ++j) {
+            int option = options[(i + j) & 3];
+
+            if (option != -1 &&
+                SignedCoefficient(table->terms[terms[i]]) == Coefficient(table->terms[option])) {
+                terms[i] = option;
+                break;
+            }
+        }
+    }
+    return 0;
+
+identical:
+    for (i = 0; i < 4; ++i) {
+        unsigned int slot = (i - 1) & 3;
+        int option = options[slot];
+
+        if (option != -1 && SignedCoefficient(table->terms[terms[0]]) == Coefficient(table->terms[option])) {
+            for (j = 0; j < count; ++j) {
+                terms[j] = options[slot];
+            }
+            break;
+        }
+    }
+    return 0;
+}

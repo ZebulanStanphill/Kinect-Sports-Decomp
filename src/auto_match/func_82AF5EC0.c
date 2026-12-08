@@ -1,208 +1,198 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
+#pragma intrinsic(memcmp)
 
-extern int fn_82AA66A8();
-extern unsigned int fn_82AD12C8();
-extern unsigned char fn_82AEFBB8();
-extern int fn_82AEFDB8();
-extern int fn_82AF4BA8();
+typedef struct InstBits {
+    unsigned int high : 10;
+    unsigned int count : 3;
+    unsigned int pad16 : 5;
+    unsigned int op : 7;
+    unsigned int low : 7;
+} InstBits;
 
-/* WARNING: Inlined function: __savegprlr_15 */
+typedef struct Operand Operand;
 
-undefined8 fn_82AF5EC0(undefined8 param_1,uint *param_2,uint *param_3,uint *param_4,uint *param_5)
+typedef struct Inst {
+    char pad00[8];
+    InstBits bits;              /* 0x08 */
+    char pad0c[0x2c - 0xc];
+    Operand *ops[8];            /* 0x2c */
+} Inst;
 
+struct Operand {
+    unsigned int bits;          /* 0x00 */
+    char pad04[8];
+    Inst *def;                  /* 0x0c */
+    Inst *user;                 /* 0x10 */
+};
+
+typedef struct Ctx Ctx;
+
+extern unsigned char fn_82AEFDB8(Inst *user, Inst *def, Ctx *ctx);
+extern unsigned char fn_82AEFBB8(Inst *user, unsigned int swizzle);
+extern void fn_82AA66A8(Ctx *ctx, int error);
+extern unsigned int fn_82AD12C8(Inst *inst);
+extern unsigned int fn_82AF4BA8(Ctx *ctx, Inst *inst, unsigned int count, unsigned int reg,
+                                unsigned int swizzle, unsigned char *out);
+
+static __forceinline unsigned char IsSpecial(Inst *inst)
 {
-  void *pvVar1;
-  void *pvVar2;
-  uint *puVar3;
-  bool bVar4;
-  bool bVar5;
-  char cVar11;
-  uchar uVar12;
-  undefined8 uVar6;
-  uint uVar7;
-  uint uVar8;
-  uint uVar9;
-  undefined4 *puVar14;
-  longlong lVar13;
-  byte *pbVar15;
-  byte *pbVar16;
-  byte *pbVar17;
-  uint uVar18;
-  uint uVar19;
-  uint *puVar20;
-  uint uVar21;
-  uint uVar22;
-  uint uVar23;
-  uint uVar24;
-  uint *puVar25;
-  uint *puVar26;
-  byte abStack_b0 [16];
-  byte abStack_a0 [16];
-  void *pvVar10;
-  
-  pvVar1 = (void *)param_3[3];
-  uVar7 = *param_3;
-  uVar9 = uVar7 & 0x1f;
-  uVar21 = *(uint *)((int)pvVar1 + 8) >> 7 & 0x7f;
-  if ((uVar21 == 0x7d) || (bVar5 = false, uVar21 == 0x7c)) {
-    bVar5 = true;
-  }
-  pvVar10 = (void *)param_2[4];
-  pvVar2 = (void *)param_2[3];
-  cVar11 = fn_82AEFDB8(pvVar10,pvVar1,param_1);
-  if (cVar11 != '\0') {
-    uVar21 = *param_2;
-    uVar18 = uVar21 & 0x1f;
-    if ((((uVar7 & 0x18) == 0) || ((uVar21 & 0x18) == 0)) &&
-       (((uVar7 & 2) == 0 || ((uVar21 & 1) == 0)))) {
-      if (((uVar7 & 4) == 0) || (bVar4 = false, (uVar21 & 1) == 0)) {
-        bVar4 = true;
-      }
+    unsigned int op = inst->bits.op;
+
+    return op == 0x7d || op == 0x7c;
+}
+
+static __forceinline unsigned char IsAlu(Inst *inst)
+{
+    unsigned int op = inst->bits.op;
+
+    return op >= 1 && op <= 0x66;
+}
+
+static __forceinline unsigned char Compatible(unsigned int b, unsigned int a)
+{
+    if ((b & 0x18) && (a & 0x18)) {
+        return 0;
     }
-    else {
-      bVar4 = false;
+    if ((b & 2) && (a & 1)) {
+        return 0;
     }
-    if (bVar4) {
-      uVar19 = uVar9;
-      if (((uVar7 & 4) != 0) && ((uVar21 & 2) != 0)) {
-        uVar19 = uVar9 - 4;
-      }
-      if ((uVar19 & uVar18 & 4) != 0) {
-        uVar19 = uVar19 - 4;
-        uVar18 = uVar18 - 4;
-      }
-      if (((uVar19 & 1) != 0) && ((uVar18 & 2) != 0)) {
-        uVar18 = uVar18 - 2;
-      }
-      uVar19 = uVar19 | uVar18;
-      uVar12 = fn_82AEFBB8(pvVar10,uVar19);
-      if (uVar12 != '\0') {
-        uVar18 = 0;
-        uVar21 = *(uint *)((int)pvVar10 + 8) >> 7 & 0x7f;
-        if ((uVar21 == 0) || (bVar4 = true, 0x66 < uVar21)) {
-          bVar4 = false;
-        }
-        if (bVar4) {
-          uVar23 = 0;
-          puVar26 = (uint *)0x0;
-          puVar20 = (uint *)0x0;
-          puVar14 = (undefined4 *)((int)pvVar10 + 0x2c);
-          uVar21 = 0xffffffff;
-          uVar18 = 0;
-          for (uVar8 = 0; uVar8 < (*(uint *)((int)pvVar10 + 8) >> 0x13 & 7); uVar8 = uVar8 + 1) {
-            puVar3 = (uint *)*puVar14;
-            uVar22 = uVar8;
-            if (puVar3 != param_2) {
-              uVar22 = *(uint *)(puVar3[3] + 8) >> 7 & 0x7f;
-              if ((uVar22 == 0x7d) || (bVar4 = false, uVar22 == 0x7c)) {
-                bVar4 = true;
-              }
-              puVar25 = puVar26;
-              uVar24 = uVar23;
-              if ((bVar4) && (puVar25 = puVar3, uVar24 = uVar8, puVar26 != (uint *)0x0)) {
-                puVar20 = puVar3;
-                puVar25 = puVar26;
-                uVar24 = uVar23;
-              }
-              uVar18 = *puVar3 & 0x18 | uVar18;
-              puVar26 = puVar25;
-              uVar22 = uVar21;
-              uVar23 = uVar24;
-            }
-            puVar14 = puVar14 + 1;
-            uVar21 = uVar22;
-          }
-          if (uVar21 == 0xffffffff) {
-            uVar6 = fn_82AA66A8(param_1,0x12c0);
-            return uVar6;
-          }
-          if (((uVar7 & 0x18) != 0) && (uVar18 != 0)) {
-            if ((uVar7 & 0x18) != uVar18) {
-              return 0;
-            }
-            if ((uVar7 & 8) != 0) {
-              uVar7 = fn_82AD12C8(pvVar2);
-              uVar8 = fn_82AD12C8(pvVar10);
-              if (uVar7 != uVar8) {
-                return 0;
-              }
-            }
-          }
-          if ((bVar5) && (puVar20 != (uint *)0x0)) {
-            if (uVar21 == 0) {
-              uVar9 = **(uint **)((uVar23 + 0xb) * 4 + (int)pvVar10) & 0x1f;
-            }
-            if (((*puVar20 ^ uVar9) & 0x18) != 0) {
-              return 0;
-            }
-          }
-          if (((bVar5) && (puVar26 != (uint *)0x0)) && (((*puVar26 ^ uVar19) & 2) != 0)) {
-            pvVar10 = (void *)param_1;
-            uVar9 = fn_82AF4BA8(pvVar10,pvVar1,*param_3 >> 0x19 & 7,*param_3 >> 5 & 0xff,uVar19,
-                                abStack_a0);
-            uVar7 = *puVar26;
-            uVar7 = fn_82AF4BA8(pvVar10,(void *)puVar26[3],uVar7 >> 0x19 & 7,uVar7 >> 5 & 0xff,
-                                uVar7 & 0x1f,abStack_b0);
-            if (((uVar7 | uVar9) & 5) == 5) {
-              return 0;
-            }
-            if (uVar7 != 4) {
-              return 0;
-            }
-            uVar7 = 2;
-            if ((uVar19 & 4) != 0) {
-              uVar19 = uVar19 - 4;
-            }
-            if ((uVar19 & 1) != 0) {
-              uVar7 = 0;
-            }
-            uVar19 = uVar19 | uVar7;
-            if ((*(uint *)((int)pvVar1 + 8) & 0x3f80) == 16000) {
-              fn_82AF4BA8(pvVar10,pvVar1,*param_3 >> 0x19 & 7,*param_3 >> 5 & 0xff,uVar19,abStack_b0
-                         );
-              pbVar15 = abStack_b0;
-              pbVar17 = abStack_a0;
-              lVar13 = 0;
-              uVar7 = *param_3 >> 0x17 & 0x1c;
-              if (uVar7 != 0) {
-                pbVar16 = pbVar17 + uVar7;
-                do {
-                  lVar13 = (ulonglong)*pbVar17 - (ulonglong)*pbVar15;
-                  if (lVar13 != 0) break;
-                  pbVar17 = pbVar17 + 1;
-                  pbVar15 = pbVar15 + 1;
-                } while (pbVar17 != pbVar16);
-              }
-              if ((int)lVar13 != 0) {
-                return 0;
-              }
-            }
-          }
-        }
-        *param_5 = uVar18;
-        *param_4 = uVar19;
+    if ((b & 4) && (a & 1)) {
+        return 0;
+    }
+    return 1;
+}
+
+static __forceinline unsigned int Combine(unsigned int b, unsigned int a)
+{
+    if ((b & 4) && (a & 2)) {
+        b -= 4;
+    }
+    if (b & a & 4) {
+        b -= 4;
+        a -= 4;
+    }
+    if ((b & 1) && (a & 2)) {
+        a -= 2;
+    }
+    return b | a;
+}
+
+static int Below(unsigned int i, unsigned int n)
+{
+    if (i < n) {
         return 1;
-      }
     }
-  }
-  return 0;
+    return 0;
+}
+
+int fn_82AF5EC0(Ctx *ctx, Operand *a, Operand *b, unsigned int *outSwizzle, unsigned int *outMask)
+{
+    Inst *binst;
+    Inst *ainst;
+    Inst *aother;
+    unsigned int bswz;
+    unsigned int aswz;
+    unsigned int swz;
+    unsigned int mask;
+    unsigned char special;
+    unsigned int i;
+    unsigned int n;
+    unsigned int self;
+    unsigned int otherIdx;
+    Operand *o;
+    Operand *other;
+    Operand *second;
+    unsigned int t;
+    unsigned int r1;
+    unsigned int r2;
+    unsigned char buf2[16];
+    unsigned char buf1[16];
+
+    binst = b->def;
+    bswz = b->bits & 0x1f;
+    special = IsSpecial(binst);
+    ainst = a->user;
+    aother = a->def;
+    if (!fn_82AEFDB8(ainst, binst, ctx)) {
+        goto fail;
+    }
+    aswz = a->bits & 0x1f;
+    if (!Compatible(bswz, aswz)) {
+        goto fail;
+    }
+    swz = Combine(bswz, aswz);
+    if (!fn_82AEFBB8(ainst, swz)) {
+        goto fail;
+    }
+    mask = 0;
+    if (IsAlu(ainst)) {
+        otherIdx = 0;
+        other = 0;
+        second = 0;
+        self = (unsigned int)-1;
+        for (i = 0; Below(i, ainst->bits.count); i++) {
+            o = ainst->ops[i];
+            if (o == a) {
+                self = i;
+            } else {
+                if (IsSpecial(o->def)) {
+                    if (other != 0) {
+                        second = o;
+                    } else {
+                        other = o;
+                        otherIdx = i;
+                    }
+                }
+                mask |= o->bits & 0x18;
+            }
+        }
+        if (self == (unsigned int)-1) {
+            fn_82AA66A8(ctx, 0x12c0);
+        }
+        if ((bswz & 0x18) && mask) {
+            if ((bswz & 0x18) != mask) {
+                goto fail;
+            }
+            if (bswz & 8) {
+                if (fn_82AD12C8(aother) != fn_82AD12C8(ainst)) {
+                    goto fail;
+                }
+            }
+        }
+        if (special && second) {
+            if (self != 0) {
+                t = bswz;
+            } else {
+                t = ainst->ops[otherIdx]->bits & 0x1f;
+            }
+            if ((second->bits ^ t) & 0x18) {
+                goto fail;
+            }
+        }
+        if (special && other && ((other->bits ^ swz) & 2)) {
+            r1 = fn_82AF4BA8(ctx, binst, (b->bits >> 25) & 7, (b->bits >> 5) & 0xff, swz, buf1);
+            r2 = fn_82AF4BA8(ctx, other->def, (other->bits >> 25) & 7, (other->bits >> 5) & 0xff,
+                             other->bits & 0x1f, buf2);
+            if (((r2 | r1) & 5) == 5) {
+                goto fail;
+            }
+            if (r2 != 4) {
+                goto fail;
+            }
+            swz = Combine(swz, 2);
+            if (binst->bits.op == 0x7d) {
+                fn_82AF4BA8(ctx, binst, (b->bits >> 25) & 7, (b->bits >> 5) & 0xff, swz, buf2);
+                if (memcmp(buf1, buf2, ((b->bits >> 25) & 7) * 4) != 0) {
+                    goto fail;
+                }
+            }
+        }
+    }
+    goto success;
+fail:
+    return 0;
+success:
+    *outMask = mask;
+    *outSwizzle = swz;
+    return 1;
 }

@@ -1,257 +1,244 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int fStack_110;
-extern unsigned int fStack_144;
-extern unsigned int fStack_148;
-extern unsigned int fStack_14c;
-extern unsigned int fStack_150;
-extern unsigned int fStack_158;
-extern unsigned int fStack_15c;
-extern unsigned int fStack_164;
-extern unsigned int fStack_168;
-extern unsigned int fStack_178;
-extern unsigned int fStack_180;
-extern unsigned int fStack_188;
-extern unsigned int fStack_d8;
-extern unsigned int fStack_e4;
-extern unsigned int fStack_fc;
-extern int fn_826311B8();
-extern int fn_82631578();
-extern int fn_82631920();
-extern int fn_82637B30();
-extern int fn_82637C50();
-extern int fn_82637CE0();
-extern int fn_8263CBB0();
-extern int fn_8263E9F0();
-extern int fn_82640058();
-extern int fn_82F68CC0();
-extern int fn_82F6A534();
-extern int fn_82F6A580();
-extern unsigned int lbl_821925C0;
-extern unsigned int lbl_82192734;
-extern unsigned int lbl_82193B00;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8320A898;
-extern unsigned int lbl_8327F8A0;
-extern unsigned int stack0x00000000;
-extern unsigned int uStack_114;
-extern unsigned int uStack_118;
-extern unsigned int uStack_11c;
-extern unsigned int uStack_120;
-extern unsigned int uStack_124;
-extern unsigned int uStack_128;
-extern unsigned int uStack_12c;
-extern unsigned int uStack_130;
-extern unsigned int uStack_134;
-extern unsigned int uStack_138;
-extern unsigned int uStack_13c;
-extern unsigned int uStack_140;
-extern unsigned int uStack_154;
-extern unsigned int uStack_160;
-extern unsigned int uStack_16c;
-extern unsigned int uStack_170;
-extern unsigned int uStack_174;
-extern unsigned int uStack_17c;
-extern unsigned int uStack_184;
-extern unsigned int uStack_18c;
-extern unsigned int uStack_190;
-extern unsigned int uStack_194;
-extern unsigned int uStack_198;
-extern unsigned int uStack_19c;
-extern unsigned int uStack_1a0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_e8;
-extern V16 loadVectorLeftIndexed128();
-extern V16 vectorRotateLeftImmediateMaskInsert128();
-extern void *memcpy(void *, const void *, unsigned int);
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
 
-void fn_8226E5B8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned int *param_3)
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
+typedef struct Rect_8226E5B8 {
+    int left;   /* 0x00 */
+    int top;    /* 0x04 */
+    int right;  /* 0x08 */
+    int bottom; /* 0x0c */
+} Rect_8226E5B8;
+
+typedef struct BlendControl_8226E5B8 {
+    unsigned int other : 28;
+    unsigned int writeMask : 4;
+} BlendControl_8226E5B8;
+
+typedef struct DepthControl_8226E5B8 {
+    unsigned int other : 30;
+    unsigned int zEnable : 1;
+    unsigned int low : 1;
+} DepthControl_8226E5B8;
+
+typedef struct BlendState_8226E5B8 {
+    unsigned int pad0 : 19;
+    unsigned int destBlend : 5;
+    unsigned int pad1 : 3;
+    unsigned int srcBlend : 5;
+} BlendState_8226E5B8;
+
+typedef struct AlphaState_8226E5B8 {
+    unsigned int alphaBlend : 1;
+    unsigned int other : 31;
+} AlphaState_8226E5B8;
+
+typedef struct Device_8226E5B8 {
+    char pad0[0x10];
+    unsigned __int64 pending; /* 0x10 */
+    char pad18[0x28c4];
+    BlendControl_8226E5B8 blendControl; /* 0x28dc */
+    char pad28e0[0x54];
+    DepthControl_8226E5B8 depthControl; /* 0x2934 */
+    char pad2938[0x5a0];
+    int scissor; /* 0x2ed8 */
+    char pad2edc[0x1c];
+    BlendState_8226E5B8 blend; /* 0x2ef8 */
+    AlphaState_8226E5B8 alpha; /* 0x2efc */
+    char pad2f00[0x4];
+    unsigned int colorWrite; /* 0x2f04 */
+    char pad2f08[0xc];
+    unsigned int zEnable; /* 0x2f14 */
+    char pad2f18[0x230];
+    void *renderTarget; /* 0x3148 */
+    char pad314c[0xc];
+    void *depthStencil; /* 0x3158 */
+} Device_8226E5B8;
+
+typedef struct Camera_8226E5B8 {
+    char pad0[0xa880];
+    float view[16]; /* 0xa880 */
+    char pada8c0[0x40];
+    float projection[16]; /* 0xa900 */
+} Camera_8226E5B8;
+
+typedef struct Constants_8226E5B8 {
+    float world[3][4];   /* 0x00 */
+    float projection[4]; /* 0x30 */
+    float inverse[4];    /* 0x40 */
+    float view[3][4];    /* 0x50 */
+} Constants_8226E5B8;
+
+typedef struct Vertex_8226E5B8 {
+    float x; /* 0x00 */
+    float y; /* 0x04 */
+    float u; /* 0x08 */
+    float v; /* 0x0c */
+} Vertex_8226E5B8;
+
+typedef struct Scene_8226E5B8 {
+    char pad0[0x34];
+    char resolved[0x3c4]; /* 0x34 */
+} Scene_8226E5B8;
+
+typedef struct Effect_8226E5B8 {
+    char pad0[0x290];
+    void *vertexShader; /* 0x290 */
+    void *pixelShader;  /* 0x294 */
+} Effect_8226E5B8;
+
+extern Device_8226E5B8 *lbl_8320A898;
+extern Scene_8226E5B8 lbl_8326AF58;
+extern Camera_8226E5B8 *lbl_8327F8A0;
+
+extern void fn_8263E9F0(Device_8226E5B8 *device, unsigned int flags, Rect_8226E5B8 *source, void *a, int b,
+                        void *destination, Rect_8226E5B8 *point, int level, int slice, int clearColor,
+                        float clearZ, int clearStencil, void *parameters);
+extern void fn_82637B30(Device_8226E5B8 *device, int value);
+extern void fn_82637CE0(Device_8226E5B8 *device, int value);
+extern void fn_82637C50(Device_8226E5B8 *device, int value);
+extern void fn_826311B8(Device_8226E5B8 *device, unsigned int start, void *source, unsigned int count,
+                        unsigned __int64 mask);
+extern void fn_8263CBB0(Device_8226E5B8 *device, unsigned int index, void *texture, unsigned __int64 mask);
+extern void fn_82631920(Device_8226E5B8 *device, void *shader);
+extern void fn_82631578(Device_8226E5B8 *device, void *shader);
+extern void fn_82640058(Device_8226E5B8 *device, int type, int count, void *vertices, int stride);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  int iVar14;
-  unsigned __int64 in_r0;
-  unsigned __int64 uVar15;
-  int iVar16;
-  unsigned __int64 uVar17;
-  double dVar18;
-  double dVar19;
-  unsigned char in_vr0 [16];
-  unsigned char auVar20 [16];
-  unsigned char in_vr11 [16];
-  unsigned char in_vr12 [16];
-  unsigned char in_vr13 [16];
-  unsigned char auVar21 [16];
-  struct { unsigned int first; unsigned int second; } stack_pair_1a0;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
 
-  unsigned int uStack_198;
-  unsigned int uStack_194;
-  unsigned int uStack_190;
-  unsigned int uStack_18c;
-  float fStack_188;
-  unsigned int uStack_184;
-  float fStack_180;
-  unsigned int uStack_17c;
-  float fStack_178;
-  unsigned int uStack_174;
-  unsigned int uStack_170;
-  unsigned int uStack_16c;
-  float fStack_168;
-  float fStack_164;
-  unsigned int uStack_160;
-  float fStack_15c;
-  float fStack_158;
-  unsigned int uStack_154;
-  float fStack_150;
-  float fStack_14c;
-  float fStack_148;
-  float fStack_144;
-  unsigned int uStack_140;
-  unsigned int uStack_13c;
-  unsigned int uStack_138;
-  unsigned int uStack_134;
-  unsigned int uStack_130;
-  unsigned int uStack_12c;
-  unsigned int uStack_128;
-  unsigned int uStack_124;
-  unsigned int uStack_120;
-  unsigned int uStack_11c;
-  unsigned int uStack_118;
-  unsigned int uStack_114;
-  float fStack_110;
-  float fStack_fc;
-  unsigned int uStack_e8;
-  float fStack_e4;
-  float fStack_d8;
-  unsigned int uStack_d4;
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-  uVar15 = ZEXT48(&stack0x00000000);
-  iVar16 = fn_82F6A534();
-  stack_pair_1a0.second = 0x218;
-  uStack_198 = 0x500;
-  dVar19 = (double)lbl_821CA460;
-  stack_pair_1a0.first = 0;
-  uStack_194 = 0x2d0;
-  fn_8263E9F0(dVar19,lbl_8320A898,4,uVar15 - 0x1a0,0,0,0xffffffff8326af8c,uVar15 - 0x1a0,0);
-  iVar14 = lbl_8320A898;
-  uVar10 = *(unsigned int *)(lbl_8320A898 + 0x2ef8);
-  uVar11 = *(unsigned int *)(lbl_8320A898 + 0x2efc);
-  uVar12 = *(unsigned int *)(lbl_8320A898 + 0x2f14);
-  uVar13 = *(unsigned int *)(lbl_8320A898 + 0x2f04);
-  *(unsigned int *)(lbl_8320A898 + 0x2f14) = 0;
-  *(unsigned int *)(iVar14 + 0x2934) = *(unsigned int *)(iVar14 + 0x2934) & 0xfffffffd;
-  *(unsigned __int64 *)(iVar14 + 0x10) = *(unsigned __int64 *)(iVar14 + 0x10) | 0x20800;
-  fn_82637B30(lbl_8320A898,1);
-  fn_82637CE0(lbl_8320A898,4);
-  fn_82637C50(lbl_8320A898,0);
-  iVar14 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2f04) = 7;
-  uVar17 = (unsigned __int64)lbl_8327F8A0;
-  *(unsigned int *)(iVar14 + 0x28dc) =
-       *(unsigned int *)(iVar14 + 0x28dc) & 0xfffffff0 | -(unsigned int)(*(int *)(iVar14 + 0x3148) != 0) & 7;
-  *(unsigned __int64 *)(iVar14 + 0x10) = *(unsigned __int64 *)(iVar14 + 0x10) | 0x2000000000;
-  fn_82F68CC0(uVar15 - 400,uVar17 + 0xa880,0x40);
-  fn_82F68CC0(uVar15 - 0x110,uVar17 + 0xa900,0x40);
-  iVar14 = lbl_8320A898;
-  fStack_148 = ltcg_pool_0_0f;
-  uVar1 = *param_3;
-  uVar2 = param_3[4];
-  uVar3 = param_3[5];
-  uVar4 = param_3[8];
-  uStack_184 = param_3[0xc];
-  uVar5 = param_3[1];
-  uVar6 = param_3[9];
-  loadVectorLeftIndexed128(in_r0,uVar15 - 0x1b0);
-  loadVectorLeftIndexed128(in_r0,uVar15 - 0x1b0);
-  fStack_158 = -fStack_e4;
-  fStack_15c = -fStack_d8;
-  loadVectorLeftIndexed128(in_r0,uVar15 - 0x1b0);
-  loadVectorLeftIndexed128(in_r0,0xffffffff821cc160);
-  fStack_150 = (float)(dVar19 / (double)fStack_110);
-  fStack_14c = (float)(dVar19 / (double)fStack_fc);
-  uStack_160 = uStack_e8;{ V16 _vt0 = vectorRotateLeftImmediateMaskInsert128(in_vr0,in_vr12,4,3); memcpy(auVar20, &_vt0, 16); }{ V16 _vt1 = vectorRotateLeftImmediateMaskInsert128(in_vr13,in_vr11,4,3); memcpy(auVar21, &_vt1, 16); }
-  uStack_174 = param_3[0xd];{ V16 _vt2 = vectorRotateLeftImmediateMaskInsert128(auVar20,auVar21,3,2); memcpy(auVar20, &_vt2, 16); }
-  uVar7 = param_3[2];
-  dVar18 = (double)ltcg_pool_0_0f;
-  uVar8 = param_3[6];
-  uVar9 = param_3[10];
-  uStack_154 = uStack_d4;
-  memcpy((void *)((const void *)((int)&stack_pair_1a0.first + (int)in_r0 & 0xfffffff0)), auVar20, 16);
-  uStack_13c = uStack_18c;
-  fStack_164 = (float)param_3[0xe];
-  fStack_144 = fStack_148;
-  uStack_140 = uStack_190;
-  uStack_138 = fStack_188;
-  uStack_130 = fStack_180;
-  uStack_12c = uStack_17c;
-  uStack_128 = fStack_178;
-  uStack_120 = uStack_170;
-  uStack_11c = uStack_16c;
-  uStack_118 = fStack_168;
-  uStack_134 = stack_pair_1a0.first;
-  uStack_124 = stack_pair_1a0.second;
-  uStack_114 = uStack_198;
-  uStack_190 = uVar1;
-  uStack_18c = uVar2;
-  fStack_188 = (float)uVar4;
-  fStack_180 = (float)uVar5;
-  uStack_17c = uVar3;
-  fStack_178 = (float)uVar6;
-  uStack_170 = uVar7;
-  uStack_16c = uVar8;
-  fStack_168 = (float)uVar9;
-  fn_826311B8(iVar14,0xc0,uVar15 - 400,8,0xc000,0xffffffff821d0000,uVar15 - 0x1b0,uVar15 - 0x1b0);
-  fn_8263CBB0(lbl_8320A898,0,param_2,0x80000000);
-  fn_8263CBB0(lbl_8320A898,1,0xffffffff8326af8c,0x40000000);
-  iVar14 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2ed8) = 0;
-  *(unsigned __int64 *)(iVar14 + 0x10) = *(unsigned __int64 *)(iVar14 + 0x10) | 0x80000;
-  fn_82631920(lbl_8320A898,*(unsigned int *)(iVar16 + 0x290));
-  fn_82631578(lbl_8320A898,*(unsigned int *)(iVar16 + 0x294));
-  fStack_188 = (float)dVar18;
-  fStack_180 = (float)dVar19;
-  fStack_178 = (float)dVar19;
-  fStack_168 = (float)dVar18;
-  fStack_164 = (float)dVar19;
-  uStack_190 = lbl_82192734;
-  uStack_170 = lbl_82192734;
-  uStack_16c = lbl_82192734;
-  uStack_18c = lbl_821925C0;
-  uStack_184 = lbl_82193B00;
-  uStack_17c = lbl_821925C0;
-  uStack_174 = lbl_82193B00;
-  fn_82640058(lbl_8320A898,8,3,uVar15 - 400,0x10);
-  iVar14 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2f14) = uVar12;
-  *(unsigned int *)(iVar14 + 0x2934) =
-       (-(unsigned int)(*(int *)(iVar14 + 0x3158) != 0) & uVar12 & 1) << 1 |
-       *(unsigned int *)(iVar14 + 0x2934) & 0xfffffffd;
-  *(unsigned __int64 *)(iVar14 + 0x10) = *(unsigned __int64 *)(iVar14 + 0x10) | 0x20800;
-  fn_82637B30(lbl_8320A898,uVar11 >> 0x1f);
-  fn_82637CE0(lbl_8320A898,uVar10 >> 8 & 0x1f);
-  fn_82637C50(lbl_8320A898,uVar10 & 0x1f);
-  iVar14 = lbl_8320A898;
-  *(unsigned int *)(lbl_8320A898 + 0x2f04) = uVar13;
-  *(unsigned int *)(iVar14 + 0x28dc) =
-       *(unsigned int *)(iVar14 + 0x28dc) & 0xfffffff0 |
-       -(unsigned int)(*(int *)(iVar14 + 0x3148) != 0) & uVar13 & 0xf;
-  *(unsigned __int64 *)(iVar14 + 0x10) = *(unsigned __int64 *)(iVar14 + 0x10) | 0x2000000000;
-  fn_8263CBB0(lbl_8320A898,0,0,0x80000000);
-  fn_8263CBB0(lbl_8320A898,1,0,0x40000000);
-  fn_82F6A580();
-  return;
+static __forceinline void SetZEnable(Device_8226E5B8 *device, unsigned int value)
+{
+    device->zEnable = value;
+    device->depthControl.zEnable = device->depthStencil != 0 ? value : 0;
+    device->pending |= 0x20800;
+}
+
+static __forceinline void SetColorWrite(Device_8226E5B8 *device, unsigned int value)
+{
+    device->colorWrite = value;
+    device->blendControl.writeMask = device->renderTarget != 0 ? value : 0;
+    device->pending |= 0x2000000000;
+}
+
+static __forceinline void DisableScissor(Device_8226E5B8 *device)
+{
+    device->scissor = 0;
+    device->pending |= 0x80000;
+}
+
+void fn_8226E5B8(Effect_8226E5B8 *self, void *texture, const float *world)
+{
+    Rect_8226E5B8 rect;
+    unsigned int oldZEnable;
+    unsigned int oldDestBlend;
+    unsigned int oldColorWrite;
+    unsigned int oldAlphaBlend;
+    unsigned int oldSrcBlend;
+
+    rect.left = 0;
+    rect.top = 0x218;
+    rect.right = 0x500;
+    rect.bottom = 0x2d0;
+    fn_8263E9F0(lbl_8320A898, 4, &rect, 0, 0, lbl_8326AF58.resolved, &rect, 0, 0, 0, 1.0f, 0, 0);
+    oldZEnable = lbl_8320A898->zEnable;
+    oldDestBlend = lbl_8320A898->blend.destBlend;
+    oldColorWrite = lbl_8320A898->colorWrite;
+    oldAlphaBlend = lbl_8320A898->alpha.alphaBlend;
+    oldSrcBlend = lbl_8320A898->blend.srcBlend;
+    SetZEnable(lbl_8320A898, 0);
+    fn_82637B30(lbl_8320A898, 1);
+    fn_82637CE0(lbl_8320A898, 4);
+    fn_82637C50(lbl_8320A898, 0);
+    SetColorWrite(lbl_8320A898, 7);
+    {
+        Constants_8226E5B8 constants;
+        float projection[16];
+        __vector4 eye;
+
+        {
+            float view[16];
+
+            memcpy(view, lbl_8327F8A0->view, sizeof(view));
+            memcpy(projection, lbl_8327F8A0->projection, sizeof(projection));
+            eye = VectorSet(-(view[0] * view[12] + view[2] * view[14] + view[1] * view[13]),
+                            -(view[4] * view[12] + view[6] * view[14] + view[5] * view[13]),
+                            -(view[8] * view[12] + view[10] * view[14] + view[9] * view[13]), 0.0f);
+            constants.world[0][0] = world[0];
+            constants.world[0][1] = world[4];
+            constants.world[0][2] = world[8];
+            constants.world[0][3] = world[12];
+            constants.world[1][0] = world[1];
+            constants.world[1][1] = world[5];
+            constants.world[1][2] = world[9];
+            constants.world[1][3] = world[13];
+            constants.world[2][0] = world[2];
+            constants.world[2][1] = world[6];
+            constants.world[2][2] = world[10];
+            constants.world[2][3] = world[14];
+            constants.projection[0] = projection[10];
+            constants.projection[1] = -projection[14];
+            constants.projection[2] = -projection[11];
+            constants.projection[3] = projection[15];
+            constants.inverse[0] = 1.0f / projection[0];
+            constants.inverse[1] = 1.0f / projection[5];
+            constants.inverse[2] = 0.0f;
+            constants.inverse[3] = 0.0f;
+            constants.view[0][0] = view[0];
+            constants.view[0][1] = view[1];
+            constants.view[0][2] = view[2];
+            constants.view[0][3] = eye.vector4_f32[0];
+            constants.view[1][0] = view[4];
+            constants.view[1][1] = view[5];
+            constants.view[1][2] = view[6];
+            constants.view[1][3] = eye.vector4_f32[1];
+            constants.view[2][0] = view[8];
+            constants.view[2][1] = view[9];
+            constants.view[2][2] = view[10];
+            constants.view[2][3] = eye.vector4_f32[2];
+        }
+        fn_826311B8(lbl_8320A898, 0xc0, &constants, 8, 0xc000);
+    }
+    fn_8263CBB0(lbl_8320A898, 0, texture, 0x80000000);
+    fn_8263CBB0(lbl_8320A898, 1, lbl_8326AF58.resolved, 0x40000000);
+    DisableScissor(lbl_8320A898);
+    fn_82631920(lbl_8320A898, self->vertexShader);
+    fn_82631578(lbl_8320A898, self->pixelShader);
+    {
+        Vertex_8226E5B8 quad[3];
+
+        quad[0].x = -1.0f;
+        quad[0].y = -0.5f;
+        quad[0].u = 0.0f;
+        quad[0].v = 0.75f;
+        quad[1].x = 1.0f;
+        quad[1].y = -0.5f;
+        quad[1].u = 1.0f;
+        quad[1].v = 0.75f;
+        quad[2].x = -1.0f;
+        quad[2].y = -1.0f;
+        quad[2].u = 0.0f;
+        quad[2].v = 1.0f;
+        fn_82640058(lbl_8320A898, 8, 3, quad, sizeof(quad[0]));
+    }
+    SetZEnable(lbl_8320A898, oldZEnable);
+    fn_82637B30(lbl_8320A898, oldAlphaBlend);
+    fn_82637CE0(lbl_8320A898, oldDestBlend);
+    fn_82637C50(lbl_8320A898, oldSrcBlend);
+    SetColorWrite(lbl_8320A898, oldColorWrite);
+    fn_8263CBB0(lbl_8320A898, 0, 0, 0x80000000);
+    fn_8263CBB0(lbl_8320A898, 1, 0, 0x40000000);
 }

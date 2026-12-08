@@ -1,48 +1,69 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Animation_822B83D0 Animation_822B83D0;
+typedef struct Owner_822B83D0 Owner_822B83D0;
+typedef struct Source_822B83D0 Source_822B83D0;
 
-extern int fn_822B83D0();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
+typedef struct AnimationList_822FB2C8 {
+    Source_822B83D0 **begin;
+    Source_822B83D0 **end;
+    Source_822B83D0 **capacity;
+} AnimationList_822FB2C8;
+
+typedef struct Picker_822FB2C8 {
+    char pad0[0x54];
+    Owner_822B83D0 *owner; /* 0x54 */
+    void **catalog;        /* 0x58 */
+    char pad5c[0x1c];
+
+    union {
+        char buffer[16];
+        const char *pointer;
+    } name; /* 0x78 */
+
+    unsigned int length;   /* 0x88 */
+    unsigned int capacity; /* 0x8c */
+    char pad90[4];
+    int started; /* 0x94 */
+} Picker_822FB2C8;
+
+extern AnimationList_822FB2C8 *fn_8255FD70(AnimationList_822FB2C8 *, void *, const char *);
+extern Animation_822B83D0 *fn_822B83D0(Owner_822B83D0 *, Source_822B83D0 *);
+extern void fn_8265CA20(int);
 extern unsigned int lbl_83265A28;
+extern const float lbl_821CA45C[2];
 
-void fn_822FB2C8(int param_1)
-
+void fn_822FB2C8(Picker_822FB2C8 *self)
 {
-  int iVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  undefined8 uStack_30;
-  
-  fn_8255FD70(&uStack_30,(void *)**(undefined4 **)(param_1 + 0x58));
-  iVar3 = (*((unsigned int *)(&(uStack_30)) + 0));
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  iVar1 = (int)((float)(longlong)((*((unsigned int *)(&(uStack_30)) + 1)) - (*((unsigned int *)(&(uStack_30)) + 0)) >> 2) *
-               ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0));
-  puVar2 = (undefined4 *)(iVar1 * 4 + (*((unsigned int *)(&(uStack_30)) + 0)));
-  uStack_30 = (longlong)iVar1;
-  fn_822B83D0(*(undefined4 *)(param_1 + 0x54),*puVar2);
-  *(undefined4 *)(param_1 + 0x94) = 1;
-  if (iVar3 != 0) {
-    fn_8265CA20(iVar3);
-  }
-  return;
+    AnimationList_822FB2C8 choices;
+    Source_822B83D0 **begin;
+    unsigned int capacity = self->capacity;
+    void **catalog = self->catalog;
+    const char *name = self->name.buffer;
+
+    if (capacity >= 16) {
+        name = self->name.pointer;
+    }
+    fn_8255FD70(&choices, *catalog, name);
+    {
+        union {
+            unsigned int bits;
+            float value;
+        } random;
+
+        unsigned int seed;
+        int count;
+        float fraction;
+        int index;
+        seed = lbl_83265A28 * 1664525u + 1013904223u;
+        lbl_83265A28 = seed;
+        random.bits = (seed & 0x7fffff) | 0x3f800000;
+        begin = choices.begin;
+        count = choices.end - begin;
+        fraction = random.value - lbl_821CA45C[1];
+        index = (int)((float)count * fraction);
+        fn_822B83D0(self->owner, begin[index]);
+    }
+    self->started = 1;
+    if (begin != 0) {
+        fn_8265CA20((int)begin);
+    }
 }

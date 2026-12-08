@@ -1,73 +1,85 @@
-extern int fn_822C72E0();
-extern int fn_82310288();
-extern int fn_82310538();
-extern float lbl_82191F78;
-extern unsigned int lbl_82192B7C;
-extern unsigned int lbl_82192B80;
+typedef struct Animator_8230F388 Animator_8230F388;
 
+typedef struct Model_8230F388 {
+    char pad0[0x20];
+    Animator_8230F388 *animator; /* 0x20 */
+} Model_8230F388;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Actor_8230F388 {
+    char pad0[0x114];
+    Model_8230F388 *model; /* 0x114 */
+} Actor_8230F388;
 
-void fn_8230F388(double param_1,int param_2,unsigned __int64 param_3,int param_4)
+typedef struct Match_8230F388 {
+    char pad0[0x54];
+    void *ballOwner;  /* 0x54 */
+    void *ballHolder; /* 0x58 */
+    char pad5C[0x9A0 - 0x5C];
+    Actor_8230F388 *taker; /* 0x9A0 */
+    char pad9A4[0xF98 - 0x9A4];
+    int kickoffReady; /* 0xF98 */
+} Match_8230F388;
 
+typedef struct Restart_8230F388 {
+    char pad0[0x10];
+    Match_8230F388 *match; /* 0x10 */
+    char pad14[0x20 - 0x14];
+    float delay; /* 0x20 */
+    char pad24[0x148 - 0x24];
+    int kind; /* 0x148 */
+    char pad14C[0x150 - 0x14C];
+    int isThrowIn; /* 0x150 */
+    int isCorner;  /* 0x154 */
+    int isKickoff; /* 0x158 */
+    char pad15C[0x480 - 0x15C];
+    float timer; /* 0x480 */
+    int done;    /* 0x484 */
+    char pad488[0x4C8 - 0x488];
+    unsigned char started; /* 0x4C8 */
+} Restart_8230F388;
+
+extern int fn_822C72E0(Animator_8230F388 *animator, const char *name);
+extern int fn_82310288(Restart_8230F388 *self);
+extern int fn_82310538(Restart_8230F388 *self);
+
+void fn_8230F388(Restart_8230F388 *self, float dt, int hold)
 {
-  float fVar1;
-  int iVar2;
-  
-  if (*(int *)(param_2 + 0x484) != 0) {
-    return;
-  }
-  if (*(int *)(param_2 + 0x154) == 0) {
-    if (*(int *)(param_2 + 0x150) != 0) {
-      if ((*(char *)(param_2 + 0x4c8) != '\0') ||
-         (*(float *)(param_2 + 0x480) <= *(float *)(param_2 + 0x20) - lbl_82192B80))
-      goto LAB_8230f4b0;
-      iVar2 = *(int *)(*(int *)(param_2 + 0x10) + 0x9a0);
-      fVar1 = lbl_82192B80;
-      if (iVar2 != 0) {
-        fn_822C72E0(*(unsigned int *)(*(int *)(iVar2 + 0x114) + 0x20),0xffffffff821ae9d4);
-        fVar1 = lbl_82192B80;
-      }
-      goto LAB_8230f414;
-    }
-    if (((*(int *)(param_2 + 0x158) == 0) || (*(char *)(param_2 + 0x4c8) != '\0')) ||
-       (*(int *)(*(int *)(param_2 + 0x10) + 0xf98) == 0)) goto LAB_8230f4b0;
-    fVar1 = *(float *)(param_2 + 0x20);
-  }
-  else {
-    if ((*(char *)(param_2 + 0x4c8) != '\0') ||
-       (*(float *)(param_2 + 0x480) <= *(float *)(param_2 + 0x20) - lbl_82192B7C))
-    goto LAB_8230f4b0;
-    iVar2 = *(int *)(*(int *)(param_2 + 0x10) + 0x9a0);
-    fVar1 = lbl_82192B7C;
-    if (iVar2 != 0) {
-      fn_822C72E0(*(unsigned int *)(*(int *)(iVar2 + 0x114) + 0x20),0xffffffff821ae934);
-      fVar1 = lbl_82192B7C;
-    }
-LAB_8230f414:
-    fVar1 = *(float *)(param_2 + 0x20) - fVar1;
-  }
-  *(float *)(param_2 + 0x480) = fVar1;
-  *(unsigned char *)(param_2 + 0x4c8) = 1;
-LAB_8230f4b0:
-  fVar1 = (float)((double)*(float *)(param_2 + 0x480) + param_1);
-  *(float *)(param_2 + 0x480) = fVar1;
-  if (((param_4 == 0) && (*(float *)(param_2 + 0x20) < fVar1)) &&
-     ((iVar2 = *(int *)(*(int *)(param_2 + 0x10) + 0x58),
-      iVar2 == *(int *)(*(int *)(param_2 + 0x10) + 0x54) || (iVar2 == 0)))) {
-    if (*(int *)(param_2 + 0x148) == 1) {
-      iVar2 = fn_82310288();
-    }
-    else {
-      iVar2 = fn_82310538(param_2);
-    }
-    if (iVar2 == 0) {
-      *(float *)(param_2 + 0x480) = *(float *)(param_2 + 0x480) * lbl_82191F78;
-    }
-    else {
-      *(unsigned int *)(param_2 + 0x484) = 1;
-    }
-  }
-  return;
-}
+    Actor_8230F388 *taker;
+    int result;
 
+    if (self->done != 0)
+        return;
+    if (self->isCorner != 0) {
+        if (self->started == 0 && self->timer > self->delay - 0.666f) {
+            taker = self->match->taker;
+            if (taker != 0)
+                fn_822C72E0(taker->model->animator, "cornerkick");
+            self->timer = self->delay - 0.666f;
+            self->started = 1;
+        }
+    } else if (self->isThrowIn != 0) {
+        if (self->started == 0 && self->timer > self->delay - 1.333f) {
+            taker = self->match->taker;
+            if (taker != 0)
+                fn_822C72E0(taker->model->animator, "throwin_long");
+            self->timer = self->delay - 1.333f;
+            self->started = 1;
+        }
+    } else if (self->isKickoff != 0 && self->started == 0 && self->match->kickoffReady != 0) {
+        self->timer = self->delay;
+        self->started = 1;
+    }
+    self->timer += dt;
+    if (hold == 0 && self->timer > self->delay) {
+        if (self->match->ballOwner == self->match->ballHolder || self->match->ballHolder == 0) {
+            if (self->kind == 1)
+                result = fn_82310288(self);
+            else
+                result = fn_82310538(self);
+            if (result != 0)
+                self->done = 1;
+            else
+                self->timer *= 0.9f;
+        }
+    }
+}

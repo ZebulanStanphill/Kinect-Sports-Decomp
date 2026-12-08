@@ -1,84 +1,79 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
 typedef unsigned char bool;
 #define true 1
 #define false 0
-extern unsigned int *auStack_30;
-extern int fn_8267B890();
-extern int fn_8267C4F0();
-extern int fn_82687270();
-extern int fn_826A6A38();
-extern int fn_826A9280();
-extern int fn_826F4898();
-extern int fn_8276A370();
-extern int fn_8276A430();
-extern int fn_8276AEB0();
-extern int fn_8276BB80();
-extern int fn_8276DE20();
-extern int fn_8276E5F0();
-extern unsigned int iStack_24;
-extern unsigned int iStack_28;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Sub_826E0230 { char pad[0x10]; unsigned flags; } Sub_826E0230;
+typedef struct Ctx_826E0230 { char pad[0x1c]; void *heap; char pad2[0x2c]; int f4c; } Ctx_826E0230;
+typedef struct Q8_826E0230 { char pad[0x24]; int f24; } Q8_826E0230;
+typedef struct Q10_826E0230 { char pad[8]; Q8_826E0230 *f8; } Q10_826E0230;
+typedef struct Obj_826E0230 { char pad[0x10]; Q10_826E0230 *f10; char f14[0xc]; Ctx_826E0230 *f20; } Obj_826E0230;
+typedef struct Res_826E0230 { int a; void *b; } Res_826E0230;
+extern unsigned fn_826A6A38(void);
+extern void fn_826A9280(void *, const char *, unsigned);
+extern void *fn_8267B890(void *, int, int);
+extern void *fn_8276A370(void *);
+extern void fn_8276A430(void *, Obj_826E0230 *, int *);
+extern void *fn_8276DE20(void *);
+extern void fn_8276E5F0(void *, Obj_826E0230 *, int *);
+extern void *fn_8276AEB0(void *);
+extern void fn_8276BB80(void *, Obj_826E0230 *, int *);
+extern void fn_826F4898(Res_826E0230 *, Obj_826E0230 *, unsigned *, void *);
+extern void fn_82687270(void *);
+extern void fn_8267C4F0(void *);
 
-
-void fn_826E0230(int param_1,int *param_2)
-
+void fn_826E0230(Obj_826E0230 *o, int *msg)
 {
-  int iVar1;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar2;
-  bool bVar5;
-  unsigned int uVar6;
-  unsigned int auStack_30 [2];
-  int iStack_28;
-  int iStack_24;
-  
-  uVar3 = fn_826A6A38();
-  fn_826A9280(param_1 + 0x14,0xffffffff8200ca80,uVar3 & 0xffff);
-  iVar4 = *(int *)(param_1 + 0x20);
-  bVar5 = false;
-  uVar6 = -(unsigned int)(*(int *)(iVar4 + 0x4c) != 0) & iVar4 + 0x4cU;
-  if ((uVar6 != 0) && ((*(unsigned int *)(uVar6 + 0x10) & 0x10) != 0)) {
-    bVar5 = true;
-  }
-  iVar1 = *param_2;
-  if (iVar1 == 0x3ed) {
-    iVar4 = fn_8267B890(*(unsigned int *)(iVar4 + 0x1c),100,0);
-    if (iVar4 == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_8276A370();
-    }
-    fn_8276A430(uVar2,param_1,param_2);
-  }
-  else if ((((iVar1 != 0x30) && (iVar1 != 0x4b)) || (bVar5)) ||
-          (*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 8) + 0x24) == 0)) {
-    iVar4 = fn_8267B890(*(unsigned int *)(iVar4 + 0x1c),0x40,0);
-    if (iVar4 == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_8276DE20();
-    }
-    fn_8276E5F0(uVar2,param_1,param_2);
-  }
-  else {
-    iVar4 = fn_8267B890(*(unsigned int *)(iVar4 + 0x1c),0x6c,0);
-    if (iVar4 == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_8276AEB0();
-    }
-    fn_8276BB80(uVar2,param_1,param_2);
-  }
-  auStack_30[0] = uVar3 & 0xffff;
-  fn_826F4898(&iStack_28,param_1,auStack_30,uVar2);
-  if ((iStack_28 == 0) && (iStack_24 != 0)) {
-    fn_82687270();
-  }
-  if ((uVar2 & 0xffffffff) != 0) {
-    fn_8267C4F0(uVar2);
-  }
-  return;
-}
+  unsigned id = fn_826A6A38() & 0xffff;
+  Ctx_826E0230 *c;
+  Sub_826E0230 *z;
+  unsigned char big = 0;
+  void *mem;
+  void *obj;
+  unsigned aux;
+  Res_826E0230 res;
 
+  fn_826A9280(o->f14, "  Font: id = %d\n", id);
+  c = o->f20;
+  big = 0;
+  if ((z = c->f4c != 0 ? (Sub_826E0230 *)((char *)c + 0x4c) : 0) != 0 && (z->flags & 0x10) != 0) big = 1;
+  if (msg[0] == 0x3ed) {
+    mem = fn_8267B890(c->heap, 100, 0);
+    obj = mem != 0 ? fn_8276A370(mem) : 0;
+    fn_8276A430(obj, o, msg);
+  } else if (((msg[0] != 0x30 && msg[0] != 0x4b) || big) || o->f10->f8->f24 == 0) {
+    mem = fn_8267B890(c->heap, 0x40, 0);
+    obj = mem != 0 ? fn_8276DE20(mem) : 0;
+    fn_8276E5F0(obj, o, msg);
+  } else {
+    mem = fn_8267B890(c->heap, 0x6c, 0);
+    obj = mem != 0 ? fn_8276AEB0(mem) : 0;
+    fn_8276BB80(obj, o, msg);
+  }
+  aux = id;
+  fn_826F4898(&res, o, &aux, obj);
+  if (res.a == 0 && res.b != 0) fn_82687270(res.b);
+  if (obj != 0) fn_8267C4F0(obj);
+}

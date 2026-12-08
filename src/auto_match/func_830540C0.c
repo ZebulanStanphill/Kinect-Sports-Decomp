@@ -1,58 +1,83 @@
-extern unsigned int lbl_830530C0;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void fn_830530C0(void);
+typedef struct { unsigned head; unsigned tail; unsigned count; } List_830540C0;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+#define U32(b, o) (*(unsigned *)((char *)(b) + (o)))
+#define U64(b, o) (*(unsigned __int64 *)((char *)(b) + (o)))
 
-
-__int64 fn_830540C0(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned int param_4,char param_5,
-                      unsigned int *param_6,unsigned char *param_7)
-
+int fn_830540C0(char *p, int a, unsigned __int64 start, unsigned size, unsigned char flag, unsigned *outSize, unsigned char *outFlag)
 {
-  int iVar1;
-  unsigned __int64 *puVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  
-  uVar3 = param_4 + param_3;
-  uVar4 = ((__int64)*(int *)(param_1 + 0x6c) * (__int64)*(int *)(param_1 + 0x20) & 0xffffffffU) +
-          *(__int64 *)(param_1 + 0x18);
-  if ((uVar4 < uVar3) && (param_5 == '\0')) {
-    *param_6 = (int)uVar4 - (int)param_3;
-    *param_7 = 1;
-    uVar3 = uVar4;
+  unsigned __int64 end;
+  unsigned __int64 lim;
+  char *pool;
+  char *n;
+  List_830540C0 *l;
+  lim = start + size;
+  end = (unsigned)(*(int *)(p + 0x6c) * *(int *)(p + 0x20)) + U64(p, 0x18);
+  if (lim > end && flag == 0) {
+    *outSize = (unsigned)end - (unsigned)start;
+    *outFlag = 1;
+    lim = end;
+  } else {
+    *outSize = size;
+    *outFlag = 0;
   }
-  else {
-    *param_6 = param_4;
-    *param_7 = 0;
-  }
-  iVar1 = *(int *)(param_1 + 0x60);
-  RtlEnterCriticalSection(iVar1 + 0x10);
-  puVar2 = *(unsigned __int64 **)(iVar1 + 0x98);
-  if (puVar2 != (unsigned __int64 *)0x0) {
-    if (*(int *)((int)puVar2 + 0xc) == 0) {
-      *(unsigned int *)(iVar1 + 0x98) = 0;
-    }
-    else {
-      *(unsigned int *)(iVar1 + 0x98) = *(unsigned int *)((int)puVar2 + 0xc);
+  pool = (char *)U32(p, 0x60);
+  RtlEnterCriticalSection(pool + 0x10);
+  n = (char *)U32(pool, 0x98);
+  if (n != 0) {
+    if (U32(n, 0xc) == 0) {
+      U32(pool, 0x98) = 0;
+    } else {
+      U32(pool, 0x98) = U32(n, 0xc);
     }
   }
-  RtlLeaveCriticalSection(iVar1 + 0x10);
-  *puVar2 = uVar3;
-  *(int *)(puVar2 + 1) = param_1;
-  *(unsigned int *)(puVar2 + 4) = param_2;
-  *(unsigned int *)(puVar2 + 3) = param_4;
-  *(unsigned __int64 **)(puVar2 + 5) = puVar2;
-  puVar2[2] = param_3;
-  *(unsigned int *)((int)puVar2 + 0x1c) = 0;
-  *(unsigned char **)((int)puVar2 + 0x24) = &lbl_830530C0;
-  *(unsigned int *)((int)puVar2 + 0x2c) = 0;
-  *(unsigned int *)((int)puVar2 + 0xc) = 0;
-  *(unsigned int *)(puVar2 + 6) = *(unsigned int *)(puVar2 + 6) & 0xfffffff;
-  if (*(int *)(param_1 + 0xb4) == 0) {
-    *(unsigned __int64 **)(param_1 + 0xb0) = puVar2;
+  RtlLeaveCriticalSection(pool + 0x10);
+  U64(n, 0) = lim;
+  U32(n, 8) = (unsigned)p;
+  U32(n, 0x20) = a;
+  U32(n, 0x18) = size;
+  U32(n, 0x28) = (unsigned)n;
+  U64(n, 0x10) = start;
+  U32(n, 0x1c) = 0;
+  U32(n, 0x24) = (unsigned)fn_830530C0;
+  U32(n, 0x2c) = 0;
+  U32(n, 0xc) = 0;
+  U32(n, 0x30) = U32(n, 0x30) & 0xfffffff;
+  l = (List_830540C0 *)(p + 0xb0);
+  if (l->tail == 0) {
+    l->head = (unsigned)n;
+  } else {
+    U32(l->tail, 0xc) = (unsigned)n;
   }
-  else {
-    *(unsigned __int64 **)(*(int *)(param_1 + 0xb4) + 0xc) = puVar2;
-  }
-  *(unsigned __int64 **)(param_1 + 0xb4) = puVar2;
-  *(int *)(param_1 + 0xb8) = *(int *)(param_1 + 0xb8) + 1;
-  return (__int64)(int)puVar2 + 0x10;
+  l->tail = (unsigned)n;
+  l->count = l->count + 1;
+  return (int)n + 0x10;
 }
-

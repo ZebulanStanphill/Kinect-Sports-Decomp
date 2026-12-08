@@ -1,58 +1,57 @@
-extern unsigned int **ppuRam83265a4c;
-extern int fn_82522ED8();
-extern int fn_825231B8();
-extern int fn_828EA5F8();
-extern int fn_828EA600();
-extern int iRam83265a2c;
-extern int iRam83265a30;
-extern int iRam83265a34;
-extern unsigned int lbl_831D0738;
-extern unsigned int lbl_831D0868;
-extern unsigned int lbl_831D0958;
-extern unsigned int lbl_83265A38;
-extern unsigned int lbl_83265A3C;
-extern unsigned int lbl_83265A40;
-extern unsigned int lbl_83265A44;
-extern unsigned int lbl_83265A48;
+typedef struct Table_8225F580 {
+    int count;         /* 0x0 */
+    const void *items; /* 0x4 */
+} Table_8225F580;
 
+typedef struct Tables_8225F580 {
+    int initialized[3];       /* 0x00 */
+    Table_8225F580 tables[3]; /* 0x0c */
+} Tables_8225F580;
 
-void fn_8225F580(int param_1)
+typedef struct Owner_8225F580 {
+    char padding[0xec];
+    void *handles[4]; /* 0xec */
+} Owner_8225F580;
 
+extern Tables_8225F580 lbl_83265A2C;
+extern const char lbl_831CF9D0[];
+extern const char lbl_831D0958[];
+extern unsigned char fn_828EA5F8(Owner_8225F580 *self);
+extern unsigned char fn_828EA600(Owner_8225F580 *self);
+extern void fn_82522ED8(void *handle);
+extern void *fn_825231B8(int count);
+
+void fn_8225F580(Owner_8225F580 *self)
 {
-  char cVar2;
-  unsigned int uVar1;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
+    void **handle;
+    Table_8225F580 *table;
 
-  if (iRam83265a2c == 0) {
-    lbl_83265A3C = &lbl_831D0738;
-    lbl_83265A38 = 0x4b;
-    iRam83265a2c = 1;
-  }
-  if (iRam83265a30 == 0) {
-    lbl_83265A44 = &lbl_831D0868;
-    lbl_83265A40 = 0x3c;
-    iRam83265a30 = 1;
-  }
-  if (iRam83265a34 == 0) {
-    ppuRam83265a4c = &lbl_831D0958;
-    lbl_83265A48 = 2;
-    iRam83265a34 = 1;
-  }
-  cVar2 = fn_828EA5F8(param_1);
-  if ((cVar2 == '\0') || (cVar2 = fn_828EA600(param_1), cVar2 == '\0')) {
-    puVar4 = (unsigned int *)(param_1 + 0xec);
-    puVar3 = &lbl_83265A38;
-    do {
-      if (puVar4[1] != 0) {
-        fn_82522ED8();
-        puVar4[1] = 0;
-      }
-      uVar1 = fn_825231B8(*puVar3);
-      puVar3 = puVar3 + 2;
-      puVar4 = puVar4 + 1;
-      *puVar4 = uVar1;
-    } while ((int)puVar3 < -0x7cd9a5b0);
-  }
-  return;
+    if (lbl_83265A2C.initialized[0] == 0) {
+        lbl_83265A2C.tables[0].items = lbl_831CF9D0 + 0xd68;
+        lbl_83265A2C.tables[0].count = 0x4b;
+        lbl_83265A2C.initialized[0] = 1;
+    }
+    if (lbl_83265A2C.initialized[1] == 0) {
+        lbl_83265A2C.tables[1].items = lbl_831CF9D0 + 0xe98;
+        lbl_83265A2C.tables[1].count = 0x3c;
+        lbl_83265A2C.initialized[1] = 1;
+    }
+    if (lbl_83265A2C.initialized[2] == 0) {
+        lbl_83265A2C.tables[2].items = lbl_831D0958;
+        lbl_83265A2C.tables[2].count = 2;
+        lbl_83265A2C.initialized[2] = 1;
+    }
+    if (fn_828EA5F8(self) == 0 || fn_828EA600(self) == 0) {
+        handle = &self->handles[0];
+        table = &lbl_83265A2C.tables[0];
+        do {
+            if (handle[1] != 0) {
+                fn_82522ED8(handle[1]);
+                handle[1] = 0;
+            }
+            handle++;
+            *handle = fn_825231B8(table->count);
+            table++;
+        } while (table < &lbl_83265A2C.tables[3]);
+    }
 }

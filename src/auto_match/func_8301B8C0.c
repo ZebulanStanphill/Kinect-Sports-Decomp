@@ -1,45 +1,44 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct List_8301B8C0 {
+    unsigned int *begin;
+    unsigned int *end;
+} List_8301B8C0;
 
-extern int fn_82FF5D28();
+typedef struct Obj_8301B8C0 {
+    char pad0[0x24];
+    List_8301B8C0 ids;      /* 0x24 */
+    char pad2c[5];
+    unsigned char count;    /* 0x31 */
+} Obj_8301B8C0;
 
-unsigned int fn_8301B8C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+extern unsigned int *fn_82FF5D28(List_8301B8C0 *list);
+
+static __forceinline unsigned int *Find_8301B8C0(List_8301B8C0 *l, unsigned int id)
 {
-    unsigned int r7, r8, r9, r10, r11, r29, r30, r31;
+    unsigned int *p = l->begin;
+    unsigned int found;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
-    r31 = r4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
-    r30 = r5;
-    r10 = r4 + (36);
-    r8 = r9 - r11;
-    r3 = 2;
-    r7 = (unsigned int)((int)r8 >> 2);
-    if (((r7) >= (8))) goto L_8301B968;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r29 = 40;
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    if (((r11) == (r9))) goto L_8301B920;
-L_8301B908:
-    r8 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r8) == (r30))) goto L_8301B920;
-    r11 = r11 + (4);
-    if (((r11) != (r9))) goto L_8301B908;
-L_8301B920:
-    r9 = r9 - r11;
-    r8 = (unsigned int)(0 - (int)r9);
-    r5 = (r6 & r11);
-    if (((r5) != (0))) goto L_8301B964;
-    r3 = r10;
-    r3 = (unsigned int)fn_82FF5D28(r3);
-    if (((r3) == (0))) goto L_8301B964;
-    *(unsigned int *)((r3)) = (unsigned int)(r30);
-    r3 = 1;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (49))));
-    r11 = r11 + (1);
-    *(unsigned char *)(((char *)(r31) + (49))) = (unsigned char)(r11);
-    return r3;
-L_8301B964:
-    r3 = r29;
-L_8301B968:
-    return r3;
+    while (p != l->end && *p != id) {
+        p++;
+    }
+    found = p != l->end;
+    return found ? p : 0;
+}
+
+int fn_8301B8C0(void *self, Obj_8301B8C0 *o, unsigned int id)
+{
+    int result = 2;
+    unsigned int *slot;
+
+    if ((unsigned int)(o->ids.end - o->ids.begin) < 8) {
+        result = 0x28;
+        if ((int)Find_8301B8C0(&o->ids, id) == 0) {
+            slot = fn_82FF5D28(&o->ids);
+            if (slot != 0) {
+                *slot = id;
+                result = 1;
+                o->count++;
+            }
+        }
+    }
+    return result;
 }

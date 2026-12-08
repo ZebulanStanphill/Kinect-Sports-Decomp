@@ -1,81 +1,91 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_5f;
-extern int fn_82681728();
-extern int fn_826829A0();
-extern int fn_826944C8();
-extern int fn_82696330();
-extern int fn_826B14D8();
-extern int fn_826C0B08();
-extern int fn_826C1FF8();
-extern int fn_8271FDB0();
-extern int fn_82720700();
-extern unsigned int iStack_4c;
-extern unsigned int iStack_54;
-extern unsigned int iStack_58;
-extern unsigned int iStack_5c;
-extern unsigned int lbl_8200E890;
-extern unsigned int lbl_8200FDC8;
-extern unsigned int lbl_82012A64;
-extern unsigned int uStack_60;
+typedef struct String_8271CBC0 {
+    int unk0;
+    int unk4;
+    int refCount;
+} String_8271CBC0;
 
+typedef struct Value_8271CBC0 {
+    unsigned char type;
+    unsigned char pad1[3];
+    String_8271CBC0 *string;
+    int pad8[2];
+} Value_8271CBC0;
 
-unsigned int * fn_8271CBC0(unsigned int *param_1,int param_2)
+typedef struct Object_8271CBC0 {
+    void *vtable;
+    int pad4[3];
+    void *memberVtable; /* 0x10 */
+    int pad14[7];
+    double f30;         /* 0x30 */
+    double f38;         /* 0x38 */
+} Object_8271CBC0;
 
+extern char lbl_82012A64[];
+extern char lbl_8200FDC8[];
+extern double lbl_8200E890;
+
+extern void fn_826C0B08(Object_8271CBC0 *self, int *env);
+extern int fn_826B14D8(int context, int index);
+extern void fn_826829A0(void *members, int *context, int proto);
+extern void fn_82720700(int *context, void *members);
+extern void fn_8271FDB0(int *env, void *members, void *object);
+extern void fn_82681728(String_8271CBC0 **out, int base, const char *name);
+extern void fn_826C1FF8(void *members, int *context, String_8271CBC0 **name, Value_8271CBC0 *value,
+                        unsigned char *flags);
+extern void fn_826944C8(String_8271CBC0 *s);
+extern void fn_82696330(Value_8271CBC0 *v);
+
+Object_8271CBC0 *fn_8271CBC0(Object_8271CBC0 *self, int *env)
 {
-  unsigned __int64 uVar1;
-  __int64 lVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned char uStack_60;
-  unsigned char auStack_5f;
-  int iStack_5c;
-  int iStack_58;
-  int iStack_54;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  unsigned char auStack_40 [16];
-  
-  fn_826C0B08();
-  *param_1 = &lbl_82012A64;
-  param_1[4] = &lbl_8200FDC8;
-  puVar3 = param_1 + 4;
-  puVar4 = (unsigned int *)(param_2 + 0x78);
-  uVar1 = fn_826B14D8(*(unsigned int *)(param_2 + 0x78),0x1f);
-  fn_826829A0(puVar3,puVar4,uVar1);
-  fn_82720700(puVar4,puVar3);
-  uVar1 = lbl_8200E890;
-  *(unsigned __int64 *)(param_1 + 0xc) = lbl_8200E890;
-  *(unsigned __int64 *)(param_1 + 0xe) = uVar1;
-  fn_8271FDB0(param_2,puVar3,puVar3);
-  uStack_60 = 1;
-  fn_82681728(&iStack_54,(unsigned __int64)*(unsigned int *)(param_2 + 0x78) + 0x254,0xffffffff8200fe30);
-  auStack_50[0] = 5;
-  iStack_4c = iStack_54;
-  *(int *)(iStack_54 + 8) = *(int *)(iStack_54 + 8) + 1;
-  fn_82681728(&iStack_5c,(unsigned __int64)*puVar4 + 0x254,0xffffffff8200fe24);
-  fn_826C1FF8(puVar3,puVar4,&iStack_5c,auStack_50,&uStack_60);
-  lVar2 = (unsigned __int64)*(unsigned int *)(iStack_5c + 8) - 1;
-  *(int *)(iStack_5c + 8) = (int)lVar2;
-  if (lVar2 == 0) {
-    fn_826944C8(iStack_5c);
-  }
-  fn_82696330(auStack_50);
-  lVar2 = (unsigned __int64)*(unsigned int *)(iStack_54 + 8) - 1;
-  *(int *)(iStack_54 + 8) = (int)lVar2;
-  if (lVar2 == 0) {
-    fn_826944C8(iStack_54);
-  }
-  auStack_5f = 1;
-  auStack_40[0] = 0;
-  fn_82681728(&iStack_58,(unsigned __int64)*puVar4 + 0x254,0xffffffff8200fe1c);
-  fn_826C1FF8(puVar3,puVar4,&iStack_58,auStack_40,&auStack_5f);
-  lVar2 = (unsigned __int64)*(unsigned int *)(iStack_58 + 8) - 1;
-  *(int *)(iStack_58 + 8) = (int)lVar2;
-  if (lVar2 == 0) {
-    fn_826944C8(iStack_58);
-  }
-  fn_82696330(auStack_40);
-  return param_1;
-}
+    void *members;
+    int *context;
+    unsigned char flags1;
+    unsigned char flags2;
+    String_8271CBC0 *name1;
+    String_8271CBC0 *name2;
+    String_8271CBC0 *text;
+    String_8271CBC0 *o;
+    Value_8271CBC0 value1;
+    Value_8271CBC0 value2;
 
+    fn_826C0B08(self, env);
+    self->vtable = lbl_82012A64;
+    self->memberVtable = lbl_8200FDC8;
+    members = &self->memberVtable;
+    context = env + 0x1e;
+    fn_826829A0(members, context, fn_826B14D8(env[0x1e], 0x1f));
+    fn_82720700(context, members);
+    {
+        double initial = lbl_8200E890;
+        self->f30 = initial;
+        self->f38 = initial;
+    }
+    fn_8271FDB0(env, members, members);
+
+    flags1 = 1;
+    fn_82681728(&text, env[0x1e] + 0x254, "application/x-www-form-urlencoded");
+    value1.type = 5;
+    value1.string = text;
+    text->refCount++;
+    fn_82681728(&name1, *context + 0x254, "contentType");
+    fn_826C1FF8(members, context, &name1, &value1, &flags1);
+    o = name1;
+    if (--o->refCount == 0) {
+        fn_826944C8(o);
+    }
+    fn_82696330(&value1);
+    if (--text->refCount == 0) {
+        fn_826944C8(text);
+    }
+
+    flags2 = 1;
+    value2.type = 0;
+    fn_82681728(&name2, *context + 0x254, "loaded");
+    fn_826C1FF8(members, context, &name2, &value2, &flags2);
+    o = name2;
+    if (--o->refCount == 0) {
+        fn_826944C8(o);
+    }
+    fn_82696330(&value2);
+    return self;
+}

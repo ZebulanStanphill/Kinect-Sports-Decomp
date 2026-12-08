@@ -1,67 +1,73 @@
-extern int fn_827B19D8();
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void fn_827B19D8(int, unsigned char *);
 
-
-unsigned __int64 fn_827B1F18(unsigned int *param_1,int param_2,int param_3)
-
+int fn_827B1F18(int *param_1, int x, int y)
 {
-  char cVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  char cVar4;
-  unsigned __int64 uVar5;
-  unsigned char bVar6;
-  unsigned char abStack_30 [48];
-  
-  cVar1 = (char)param_2;
-  bVar2 = (unsigned char)(param_2 >> 4);
-  cVar4 = (char)param_3;
-  if ((((param_2 < -0x20) || (0x1f < param_2)) || (param_3 < -0x20)) || (0x1f < param_3)) {
-    bVar6 = (unsigned char)(param_3 >> 2);
-    if (((param_2 < -0x200) || (0x1ff < param_2)) || ((param_3 < -0x200 || (0x1ff < param_3)))) {
-      bVar3 = (unsigned char)(param_2 >> 0xc);
-      if (((param_2 < -0x2000) || (0x1fff < param_2)) || ((param_3 < -0x2000 || (0x1fff < param_3)))
-         ) {
-        abStack_30[0] = cVar1 << 4 | 7;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = bVar2;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = cVar4 << 6 | bVar3 & 0x3f;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = bVar6;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = (unsigned char)(param_3 >> 10);
-        fn_827B19D8(*param_1,abStack_30);
-        uVar5 = 5;
-      }
-      else {
-        abStack_30[0] = cVar1 << 4 | 6;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = bVar2;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = cVar4 << 2 | bVar3 & 3;
-        fn_827B19D8(*param_1,abStack_30);
-        abStack_30[0] = (unsigned char)(param_3 >> 6);
-        fn_827B19D8(*param_1,abStack_30);
-        uVar5 = 4;
-      }
-    }
-    else {
-      abStack_30[0] = cVar1 << 4 | 5;
-      fn_827B19D8(*param_1,abStack_30);
-      abStack_30[0] = cVar4 << 6 | bVar2 & 0x3f;
-      fn_827B19D8(*param_1,abStack_30);
-      abStack_30[0] = bVar6;
-      fn_827B19D8(*param_1,abStack_30);
-      uVar5 = 3;
-    }
-  }
-  else {
-    abStack_30[0] = cVar1 << 4 | 4;
-    fn_827B19D8(*param_1,abStack_30);
-    abStack_30[0] = cVar4 << 2 | bVar2 & 3;
-    fn_827B19D8(*param_1,abStack_30);
-    uVar5 = 2;
-  }
-  return uVar5;
-}
+  unsigned char b[1];
+  int r;
 
+  if (!(x < -0x20 || x > 0x1f || y < -0x20 || y > 0x1f)) {
+    b[0] = (x << 4) | 4;
+    fn_827B19D8(*param_1, b);
+    b[0] = (y << 2) | ((x >> 4) & 3);
+    fn_827B19D8(*param_1, b);
+    r = 2;
+  } else if (!(x < -0x200 || x > 0x1ff || y < -0x200 || y > 0x1ff)) {
+    b[0] = (x << 4) | 5;
+    fn_827B19D8(*param_1, b);
+    b[0] = (y << 6) | ((x >> 4) & 0x3f);
+    fn_827B19D8(*param_1, b);
+    b[0] = y >> 2;
+    fn_827B19D8(*param_1, b);
+    r = 3;
+  } else if (!(x < -0x2000 || x > 0x1fff || y < -0x2000 || y > 0x1fff)) {
+    b[0] = (x << 4) | 6;
+    fn_827B19D8(*param_1, b);
+    b[0] = x >> 4;
+    fn_827B19D8(*param_1, b);
+    b[0] = (y << 2) | ((x >> 12) & 3);
+    fn_827B19D8(*param_1, b);
+    b[0] = y >> 6;
+    fn_827B19D8(*param_1, b);
+    r = 4;
+  } else {
+    b[0] = (x << 4) | 7;
+    fn_827B19D8(*param_1, b);
+    b[0] = x >> 4;
+    fn_827B19D8(*param_1, b);
+    b[0] = (y << 6) | ((x >> 12) & 0x3f);
+    fn_827B19D8(*param_1, b);
+    b[0] = y >> 2;
+    fn_827B19D8(*param_1, b);
+    b[0] = y >> 10;
+    fn_827B19D8(*param_1, b);
+    r = 5;
+  }
+  return r;
+}

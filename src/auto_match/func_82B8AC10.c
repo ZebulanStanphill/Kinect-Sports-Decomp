@@ -1,143 +1,180 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Deletes an instruction: drops its operand uses and pending component references,
+   unlinks it from its block and either recycles it or hands it to the release routine. */
+typedef struct UseFlags_82B8AC10 {
+    unsigned int pad31 : 1;
+    unsigned int temp : 1;
+    unsigned int pad28 : 2;
+    unsigned int kind : 3;
+    unsigned int component : 12;
+    unsigned int pad0 : 13;
+} UseFlags_82B8AC10;
 
-extern int fn_82ABDD90();
-extern void fn_82ABE5F8();
-extern void fn_82AD20C0();
-extern void fn_82AF04D0();
-extern int fn_82B25248();
-extern int fn_82B83298();
-extern int fn_82B8F3D8();
+typedef struct Value_82B8AC10 Value_82B8AC10;
+typedef struct Instr_82B8AC10 Instr_82B8AC10;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Use_82B8AC10 {
+    UseFlags_82B8AC10 flags;
+    struct Use_82B8AC10 *next; /* 0x04 */
+    struct Use_82B8AC10 *nextUser; /* 0x08 */
+    Value_82B8AC10 *value;     /* 0x0c */
+    Instr_82B8AC10 *user;      /* 0x10 */
+} Use_82B8AC10;
 
-void fn_82B8AC10(ulonglong param_1,int *param_2,ulonglong param_3,char param_4)
+struct Value_82B8AC10 {
+    int pad0;
+    Use_82B8AC10 *users; /* 0x04 */
+};
 
+typedef struct InstrFlags_82B8AC10 {
+    unsigned int pad26 : 6;
+    unsigned int pending : 1;
+    unsigned int pad22 : 3;
+    unsigned int dstType : 3;
+    unsigned int pad17 : 2;
+    unsigned int srcType : 3;
+    unsigned int opcode : 7;
+    unsigned int pad0 : 7;
+} InstrFlags_82B8AC10;
+
+typedef struct Block_82B8AC10 {
+    char pad0[0x5c];
+    Instr_82B8AC10 *pending[4]; /* 0x5c */
+} Block_82B8AC10;
+
+struct Instr_82B8AC10 {
+    Use_82B8AC10 *uses;       /* 0x00 */
+    int linked;               /* 0x04 */
+    InstrFlags_82B8AC10 flags; /* 0x08 */
+    int padc[4];
+    Block_82B8AC10 *block;    /* 0x1c */
+    Instr_82B8AC10 *nextFree; /* 0x20 */
+    unsigned int next;        /* 0x24 */
+    unsigned int prev;        /* 0x28 */
+};
+
+typedef struct ContextFlags28_82B8AC10 {
+    unsigned int pad13 : 19;
+    unsigned int recycle : 1;
+    unsigned int pad0 : 12;
+} ContextFlags28_82B8AC10;
+
+typedef struct ContextFlags2c_82B8AC10 {
+    unsigned int pad20 : 12;
+    unsigned int keepNops : 1;
+    unsigned int pad0 : 19;
+} ContextFlags2c_82B8AC10;
+
+typedef struct Context_82B8AC10 {
+    char pad0[0x28];
+    ContextFlags28_82B8AC10 flags28; /* 0x28 */
+    ContextFlags2c_82B8AC10 flags2c; /* 0x2c */
+    char pad30[0x1ec];
+    Instr_82B8AC10 *freeList;        /* 0x21c */
+} Context_82B8AC10;
+
+static __inline int IsValidUse(Use_82B8AC10 *use)
 {
-  void *pvVar1;
-  int iVar2;
-  void *pvVar3;
-  bool bVar4;
-  uint uVar5;
-  uint uVar6;
-  undefined4 *puVar7;
-  uint *puVar8;
-  uint *puVar9;
-  longlong lVar10;
-  
-  pvVar3 = (void *)param_1;
-  if (((param_2[2] & 0x3f80U) != 16000) || ((*(uint *)((int)pvVar3 + 0x2c) & 0x80000) == 0)) {
-    if (param_2[1] != 0) {
-      fn_82AF04D0((int)param_2,param_1);
-      fn_82B83298(param_1,param_2);
+    if (use != 0) {
+        return 1;
     }
-    if (((uint)param_2[2] >> 0x19 & 1) != 0) {
-LAB_82b8ac78:
-      puVar9 = (uint *)*param_2;
-      do {
-        if (puVar9 == (uint *)0x0) {
-          puVar7 = (undefined4 *)(param_2[7] + 0x5c);
-          lVar10 = 4;
-          do {
-            if ((int *)*puVar7 == param_2) {
-              *puVar7 = 0;
+    return 0;
+}
+
+static __inline unsigned char IsPlainUse(Use_82B8AC10 *use)
+{
+    return !use->flags.temp && use->flags.kind == 0;
+}
+
+static __inline unsigned char IsComponentUse(Use_82B8AC10 *use)
+{
+    return IsPlainUse(use) && use->flags.component != 0;
+}
+
+static __inline Instr_82B8AC10 *FindMoveUser(Use_82B8AC10 *users)
+{
+    Use_82B8AC10 *user;
+
+    for (user = users; IsValidUse(user); user = user->nextUser) {
+        Instr_82B8AC10 *instr = user->user;
+
+        if (instr != 0 && instr->flags.opcode == 0x6e && user->flags.kind != 0) {
+            return instr;
+        }
+    }
+    return 0;
+}
+
+extern void fn_82AF04D0(Instr_82B8AC10 *instr, Context_82B8AC10 *ctx);
+extern void fn_82B83298(Context_82B8AC10 *ctx, Instr_82B8AC10 *instr);
+extern void fn_82B8F3D8(Block_82B8AC10 *block, int component, Instr_82B8AC10 *instr, Context_82B8AC10 *ctx);
+extern void fn_82B25248(Context_82B8AC10 *ctx, void *value, void *arg);
+extern void fn_82AD20C0(Instr_82B8AC10 *instr, Use_82B8AC10 *use, Context_82B8AC10 *ctx);
+extern void *fn_82ABDD90(Context_82B8AC10 *ctx, int opcode, int dstType, int srcType);
+extern void fn_82ABE5F8(Context_82B8AC10 *ctx, Instr_82B8AC10 *instr, void *pool, int tag);
+
+void fn_82B8AC10(Context_82B8AC10 *ctx, Instr_82B8AC10 *instr, void *arg, unsigned char unlink)
+{
+    Use_82B8AC10 *use;
+    int op;
+
+    if (instr->flags.opcode == 0x7d && ctx->flags2c.keepNops) {
+        return;
+    }
+    if (instr->linked != 0) {
+        fn_82AF04D0(instr, ctx);
+        fn_82B83298(ctx, instr);
+    }
+    if ((unsigned char)instr->flags.pending) {
+        Instr_82B8AC10 **slot;
+        int i;
+
+    restart:
+        for (use = instr->uses; IsValidUse(use); use = use->next) {
+            if (IsComponentUse(use)) {
+                fn_82B8F3D8(instr->block, use->flags.component - 1, instr, ctx);
+                goto restart;
             }
-            puVar7 = puVar7 + 1;
-            lVar10 = lVar10 + -1;
-          } while (lVar10 != 0);
-          param_2[2] = param_2[2] & 0xfdffffff;
-          break;
         }
-        uVar5 = *puVar9;
-        if ((uVar5 & 0x40000000) == 0) {
-          bVar4 = true;
-          if ((uVar5 & 0xe000000) != 0) goto LAB_82b8ac9c;
-        }
-        else {
-LAB_82b8ac9c:
-          bVar4 = false;
-        }
-        if (bVar4) {
-          bVar4 = true;
-          if ((uVar5 & 0x1ffe000) == 0) goto LAB_82b8acb4;
-        }
-        else {
-LAB_82b8acb4:
-          bVar4 = false;
-        }
-        if (bVar4) goto LAB_82b8acc8;
-        puVar9 = (uint *)puVar9[1];
-      } while( true );
-    }
-LAB_82b8ad1c:
-    pvVar1 = (void *)*param_2;
-    if (pvVar1 != (void *)0x0) {
-      iVar2 = *(int *)((int)pvVar1 + 0xc);
-      if ((param_3 & 0xffffffff) != 0) {
-        fn_82B25248(param_1,iVar2,param_3);
-      }
-      fn_82AD20C0(param_2,pvVar1,pvVar3);
-      if (((param_3 & 0xffffffff) != 0) && ((param_2[2] & 0x3f80U) == 0x3700)) {
-        puVar9 = *(uint **)(iVar2 + 4);
-        for (puVar8 = puVar9; puVar8 != (uint *)0x0; puVar8 = (uint *)puVar8[2]) {
-          uVar5 = puVar8[4];
-          if (((uVar5 != 0) && ((*(uint *)(uVar5 + 8) & 0x3f80) == 0x3700)) &&
-             ((*puVar8 & 0xe000000) != 0)) goto LAB_82b8ae10;
-        }
-        uVar5 = 0;
-LAB_82b8ae10:
-        if (uVar5 == 0) {
-          for (; puVar9 != (uint *)0x0; puVar9 = (uint *)puVar9[2]) {
-            if (puVar9[4] != 0) {
-              fn_82B25248(param_1,puVar9[4],param_3);
+        slot = instr->block->pending;
+        for (i = 0; i < 4; i++, slot++) {
+            if (*slot == instr) {
+                *slot = 0;
             }
-          }
         }
-      }
-      goto LAB_82b8ad1c;
+        instr->flags.pending = 0;
     }
-    if (param_4 != '\0') {
-      uVar5 = (uint)param_2 & 0xfffffffe;
-      *(uint *)((*(uint *)(uVar5 + 0x28) & 0xfffffffe) + 0x24) = *(uint *)(uVar5 + 0x24);
-      *(undefined4 *)(*(uint *)(uVar5 + 0x24) & 0xfffffffe) = *(undefined4 *)(uVar5 + 0x28);
+    while (IsValidUse(use = instr->uses)) {
+        Value_82B8AC10 *value = use->value;
+
+        if (arg != 0) {
+            fn_82B25248(ctx, value, arg);
+        }
+        fn_82AD20C0(instr, use, ctx);
+        if (arg != 0 && instr->flags.opcode == 0x6e) {
+            Use_82B8AC10 *users = value->users;
+
+            if (FindMoveUser(users) == 0) {
+                for (; IsValidUse(users); users = users->nextUser) {
+                    if (users->user != 0) {
+                        fn_82B25248(ctx, users->user, arg);
+                    }
+                }
+            }
+        }
     }
-    uVar5 = param_2[2];
-    uVar6 = uVar5 >> 7 & 0x7f;
-    if ((uVar6 < 0x70) || ((0x71 < uVar6 && (uVar6 != 0x7d)))) {
-      if ((*(uint *)((int)pvVar3 + 0x28) & 0x1000) == 0) {
-        uVar5 = fn_82ABDD90((int)pvVar3,uVar6,uVar5 >> 0x13 & 7,uVar5 >> 0xe & 7);
-        fn_82ABE5F8(pvVar3,param_2,uVar5);
-      }
-      else {
-        param_2[2] = uVar5 & 0xffffc07f | 0x3980;
-        param_2[8] = *(int *)((int)pvVar3 + 0x21c);
-        *(int **)((int)pvVar3 + 0x21c) = param_2;
-      }
+    if (unlink) {
+        unsigned int *link = &((Instr_82B8AC10 *)((unsigned int)instr & ~1))->next;
+        ((Instr_82B8AC10 *)(link[1] & ~1))->next = link[0];
+        *(unsigned int *)(link[0] & ~1) = link[1];
     }
-    else {
-      param_2[2] = uVar5 & 0xffffc07f | 0x3980;
+    op = instr->flags.opcode;
+    if (op >= 0x70 && (op <= 0x71 || op == 0x7d)) {
+        instr->flags.opcode = 0x73;
+    } else if (ctx->flags28.recycle) {
+        instr->flags.opcode = 0x73;
+        instr->nextFree = ctx->freeList;
+        ctx->freeList = instr;
+    } else {
+        fn_82ABE5F8(ctx, instr, fn_82ABDD90(ctx, op, instr->flags.dstType, instr->flags.srcType), 0x23);
     }
-  }
-  return;
-LAB_82b8acc8:
-  fn_82B8F3D8(param_2[7],((ulonglong)(uVar5 >> 0xd) & 0xfff) - 1,param_2,param_1);
-  goto LAB_82b8ac78;
 }

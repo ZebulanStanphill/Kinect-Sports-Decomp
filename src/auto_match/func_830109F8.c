@@ -1,66 +1,98 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_d0;
-extern int fn_82FF5198();
-extern int fn_83013400();
-extern int fn_83032FE8();
+typedef struct Node_830109F8 Node_830109F8;
+typedef struct Obj_830109F8 Obj_830109F8;
+
+typedef struct Vtbl_830109F8 {
+    void *slots[10];
+    void (*f28)(Obj_830109F8 *self, int *buf);
+} Vtbl_830109F8;
+
+struct Obj_830109F8 {
+    Vtbl_830109F8 *vt;
+    int pad04[4];
+    unsigned int flags; /* 0x14 */
+};
+
+typedef struct Data_830109F8 {
+    int pad00[2];
+    Obj_830109F8 *obj; /* 0x08 */
+    int pad0c[7];
+    unsigned int id; /* 0x28 */
+} Data_830109F8;
+
+struct Node_830109F8 {
+    Node_830109F8 *next;
+    int pad04;
+    Data_830109F8 *data;
+};
+
+typedef struct List_830109F8 {
+    Node_830109F8 *head;
+} List_830109F8;
+
+typedef struct Iter_830109F8 {
+    Node_830109F8 *cur;
+    Node_830109F8 *prev;
+} Iter_830109F8;
+
+typedef struct Self_830109F8 {
+    char pad00[0x50];
+    List_830109F8 a; /* 0x50 */
+    char pad54[0x1c];
+    List_830109F8 b; /* 0x70 */
+} Self_830109F8;
+
 extern unsigned int lbl_83264304;
+extern void fn_82FF5198(unsigned int a, unsigned int id);
+extern void fn_83032FE8(Obj_830109F8 *obj);
+extern Iter_830109F8 *fn_83013400(Iter_830109F8 *out, Self_830109F8 *self, Data_830109F8 *d,
+                                  List_830109F8 *list, Iter_830109F8 it);
 
-
-unsigned __int64 fn_830109F8(int param_1,int param_2)
-
+/* Removes d from list b (0x70), then from list a (0x50), notifying its object first. */
+int fn_830109F8(Self_830109F8 *self, Data_830109F8 *d)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int *piStack_e0;
-  int *piStack_dc;
-  unsigned int auStack_d0 [20];
-  unsigned int auStack_80 [32];
-  
-  if (param_2 != 0) {
-    piStack_dc = (int *)0x0;
-    piVar2 = *(int **)(param_1 + 0x70);
-    while (piStack_e0 = piVar2, piStack_e0 != (int *)0x0) {
-      if (param_2 == piStack_e0[2]) {
-        auStack_d0[0] = 0;
-        uVar1 = *(unsigned int *)(*(int *)(param_2 + 8) + 0x14) >> 8;
-        if (uVar1 == 0x4011) {
-LAB_83010a80:
-          (**(int (***)())(**(int **)(param_2 + 8) + 0x28))(*(int **)(param_2 + 8),auStack_d0);
-        }
-        else if (uVar1 == 0x5011) {
-          fn_83032FE8();
-          goto LAB_83010a80;
-        }
-        fn_82FF5198(lbl_83264304,*(unsigned int *)(param_2 + 0x28));
-        fn_83013400(&piStack_e0,param_1,param_2,param_1 + 0x70,CONCAT44(piStack_e0,piStack_dc)
-                         );
-        break;
-      }
-      piStack_dc = piStack_e0;
-      piVar2 = (int *)*piStack_e0;
-    }
-    piStack_dc = (int *)0x0;
-    piVar2 = *(int **)(param_1 + 0x50);
-    while (piStack_e0 = piVar2, piStack_e0 != (int *)0x0) {
-      if (param_2 == piStack_e0[2]) {
-        auStack_80[0] = 0;
-        uVar1 = *(unsigned int *)(*(int *)(param_2 + 8) + 0x14) >> 8;
-        if (uVar1 != 0x4011) {
-          if (uVar1 != 0x5011) goto LAB_83010b40;
-          fn_83032FE8();
-        }
-        (**(int (***)())(**(int **)(param_2 + 8) + 0x28))(*(int **)(param_2 + 8),auStack_80);
-LAB_83010b40:
-        fn_82FF5198(lbl_83264304,*(unsigned int *)(param_2 + 0x28));
-        fn_83013400(&piStack_e0,param_1,param_2,param_1 + 0x50,CONCAT44(piStack_e0,piStack_dc)
-                         );
-        return 1;
-      }
-      piStack_dc = piStack_e0;
-      piVar2 = (int *)*piStack_e0;
-    }
-  }
-  return 1;
-}
+    Iter_830109F8 it;
+    Iter_830109F8 tmp;
+    int t;
+    int buf[18];
+    int buf2[18];
 
+    if (d != 0) {
+        it.prev = 0;
+        for (it.cur = self->b.head; it.cur != 0; it.cur = it.cur->next) {
+            if (d == it.cur->data) {
+                buf[0] = 0;
+                t = d->obj->flags >> 8;
+                switch (t) {
+                case 0x5011:
+                    fn_83032FE8(d->obj);
+                case 0x4011:
+                    d->obj->vt->f28(d->obj, buf);
+                    break;
+                }
+                fn_82FF5198(lbl_83264304, d->id);
+                fn_83013400(&tmp, self, d, &self->b, it);
+                break;
+            }
+            it.prev = it.cur;
+        }
+        it.prev = 0;
+        for (it.cur = self->a.head; it.cur != 0; it.cur = it.cur->next) {
+            if (d == it.cur->data) {
+                buf2[0] = 0;
+                t = d->obj->flags >> 8;
+                switch (t) {
+                case 0x5011:
+                    fn_83032FE8(d->obj);
+                case 0x4011:
+                    d->obj->vt->f28(d->obj, buf2);
+                    break;
+                }
+                fn_82FF5198(lbl_83264304, d->id);
+                fn_83013400(&tmp, self, d, &self->a, it);
+                break;
+            }
+            it.prev = it.cur;
+        }
+    }
+    return 1;
+}

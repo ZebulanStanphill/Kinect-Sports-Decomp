@@ -1,60 +1,45 @@
-extern unsigned int *auStack_50;
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
-extern unsigned int uStack_3c;
-extern unsigned int uStack_40;
+typedef struct Guid_82E5E288 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82E5E288;
 
+typedef struct Source_82E5E288 Source_82E5E288;
 
-/* WARNING: Type propagation algorithm not settling */
+typedef struct SourceVt_82E5E288 {
+    char pad0[0x98];
+    int (*GetStreamCount)(Source_82E5E288 *self, unsigned short *count); /* 0x98 */
+    int (*GetStreamInfo)(Source_82E5E288 *self, unsigned short index, Guid_82E5E288 *type,
+                         unsigned short *number, void *name, void *size); /* 0x9c */
+} SourceVt_82E5E288;
 
-unsigned __int64 fn_82E5E288(int *param_1,unsigned char *param_2)
+struct Source_82E5E288 {
+    SourceVt_82E5E288 *vt;
+};
 
+extern const Guid_82E5E288 lbl_8202E618;
+
+int memcmp(const void *a, const void *b, unsigned int size);
+
+int fn_82E5E288(Source_82E5E288 *source, const Guid_82E5E288 *wanted)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  int iVar3;
-  unsigned char *pbVar4;
-  unsigned char *pbVar5;
-  unsigned short uVar6;
-  unsigned short auStack_50 [8];
-  unsigned int uStack_40;
-  unsigned int uStack_3c;
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  unsigned char abStack_30 [48];
-  
-  auStack_50[0] = 0;
-  uStack_40 = lbl_8202E618;
-  auStack_50[1] = 0;
-  uStack_3c = lbl_8202E61C;
-  uStack_38 = lbl_8202E620;
-  uStack_34 = lbl_8202E624;
-  iVar3 = (**(int (***)())(*param_1 + 0x98))(param_1,auStack_50);
-  if ((-1 < iVar3) && (uVar6 = 0, auStack_50[0] != 0)) {
-    do {
-      iVar3 = (**(int (***)())(*param_1 + 0x9c))(param_1,uVar6,&uStack_40,auStack_50 + 1,0,0);
-      if (iVar3 < 0) {
-        return 0;
-      }
-      pbVar5 = (unsigned char *)&uStack_40;
-      pbVar4 = param_2;
-      do {
-        bVar1 = *pbVar5;
-        bVar2 = *pbVar4;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar5 = pbVar5 + 1;
-        pbVar4 = pbVar4 + 1;
-      } while (pbVar5 != abStack_30);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        return 1;
-      }
-      uVar6 = uVar6 + 1;
-    } while (uVar6 < auStack_50[0]);
-  }
-  return 0;
-}
+    unsigned short count = 0;
+    unsigned short number = 0;
+    Guid_82E5E288 type = lbl_8202E618;
+    unsigned short i;
+    int found = 0;
 
+    if (source->vt->GetStreamCount(source, &count) >= 0) {
+        for (i = 0; i < count; i++) {
+            if (source->vt->GetStreamInfo(source, i, &type, &number, 0, 0) < 0) {
+                break;
+            }
+            if (memcmp(&type, wanted, sizeof(type)) == 0) {
+                found = 1;
+                break;
+            }
+        }
+    }
+    return found;
+}

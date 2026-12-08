@@ -1,86 +1,111 @@
-extern unsigned int *auStack_60;
-extern int fn_82A3FF60();
-extern int fn_82A40238();
-extern int fn_82A403F0();
-extern int fn_82A442F0();
-extern int fn_82A44520();
-extern int fn_82A46ED8();
-extern int fn_82A484F8();
-extern int fn_82A49038();
-extern int fn_82A49AC8();
-extern int fn_82A4F4E0();
+typedef struct LockVt_82A414F0 {
+    void *pad0[2];
+    void (*Enter)(void *self);          /* 0x08 */
+    void *pad1[2];
+    void (*Leave)(void *self);          /* 0x14 */
+} LockVt_82A414F0;
 
+typedef struct Lock_82A414F0 {
+    LockVt_82A414F0 *vt;
+} Lock_82A414F0;
 
-unsigned int
-fn_82A414F0(unsigned __int64 param_1,int param_2,unsigned int *param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+typedef struct SubVt_82A414F0 {
+    void *pad0[19];
+    void (*f4c)(void *self, int arg);   /* 0x4c */
+    void (*f50)(void *self);            /* 0x50 */
+} SubVt_82A414F0;
 
+typedef struct Sub_82A414F0 {
+    SubVt_82A414F0 *vt;
+} Sub_82A414F0;
+
+struct Obj_82A414F0;
+
+typedef struct ObjVt_82A414F0 {
+    void *pad0[29];
+    int (*Init)(struct Obj_82A414F0 *self, unsigned int flags, float f,
+                int a, int c, int d);   /* 0x74 */
+} ObjVt_82A414F0;
+
+typedef struct Obj_82A414F0 {
+    ObjVt_82A414F0 *vt;
+    Sub_82A414F0 sub;
+} Obj_82A414F0;
+
+typedef struct Self_82A414F0 {
+    char pad0[0x2c];
+    Lock_82A414F0 lock;
+    char pad1[0xbc - 0x30];
+    char listA[0x1e8 - 0xbc];
+    char listB[4];
+} Self_82A414F0;
+
+extern char lbl_83219D50[];
+extern void *fn_82A3FF60(void *heap, int size, unsigned int tag, int flags);
+extern void fn_82A40238(int *hr);
+extern void fn_82A403F0(Self_82A414F0 *self);
+extern int fn_82A442F0(void *list, Obj_82A414F0 *obj);
+extern Obj_82A414F0 *fn_82A44520(void *mem, Self_82A414F0 *self, int b);
+extern Obj_82A414F0 *fn_82A46ED8(void *mem, Self_82A414F0 *self, int b);
+extern int fn_82A484F8(void *list, Obj_82A414F0 *obj);
+extern Obj_82A414F0 *fn_82A49038(void *mem, Self_82A414F0 *self, int b);
+extern unsigned short fn_82A49AC8(int a);
+extern void fn_82A4F4E0(void);
+
+int fn_82A414F0(Self_82A414F0 *self, Obj_82A414F0 **out, int a, unsigned int flags,
+                float f, int b, int c, int d)
 {
-  short sVar6;
-  unsigned __int64 uVar1;
-  int *piVar3;
-  __int64 lVar2;
-  int iVar4;
-  int iVar5;
-  int *piVar7;
-  unsigned int auStack_60 [24];
-  
-  piVar7 = (int *)(param_2 + 0x2c);
-  (**(int (***)())(*(int *)(param_2 + 0x2c) + 8))(piVar7);
-  sVar6 = fn_82A49AC8(param_4);
-  if (sVar6 == 0x166) {
-    uVar1 = fn_82A3FF60(0xffffffff83219d50,0x244,0x20970002,0);
-    if ((uVar1 & 0xffffffff) == 0) goto LAB_82a415fc;
-    piVar3 = (int *)fn_82A49038(uVar1,param_2,param_7);
-  }
-  else if ((sVar6 == 0x161) || (sVar6 == 0x162)) {
-    uVar1 = fn_82A3FF60(0xffffffff83219d50,0x2c0,0x20970002,0);
-    if ((uVar1 & 0xffffffff) == 0) goto LAB_82a415fc;
-    piVar3 = (int *)fn_82A46ED8(uVar1,param_2,param_7);
-  }
-  else {
-    uVar1 = fn_82A3FF60(0xffffffff83219d50,0x1c0,0x20970002,0);
-    if ((uVar1 & 0xffffffff) == 0) {
-LAB_82a415fc:
-      piVar3 = (int *)0x0;
-    }
-    else {
-      piVar3 = (int *)fn_82A44520(uVar1,param_2,param_7);
-    }
-  }
-  if (piVar3 == (int *)0x0) {
-    iVar4 = -0x7ff8fff2;
-    auStack_60[0] = 0x8007000e;
-  }
-  else {
-    lVar2 = (**(int (***)())(*piVar3 + 0x74))(param_1,piVar3,param_5);
-    auStack_60[0] = (unsigned int)lVar2;
-    if (-1 < lVar2) {
-      iVar4 = fn_82A442F0(param_2 + 0xbc,piVar3);
-      if (iVar4 != 0) {
-        iVar4 = 0;
-        auStack_60[0] = 0;
-        if (((param_5 & 0x10) == 0) || (iVar5 = fn_82A484F8(param_2 + 0x1e8,piVar3), iVar5 != 0)
-           ) {
-          auStack_60[0] = 0;
-          *param_3 = piVar3;
-          goto LAB_82a416d0;
-        }
-      }
-      lVar2 = -0x7ff8fff2;
-      auStack_60[0] = 0x8007000e;
-    }
-    iVar4 = (int)lVar2;
-    (**(int (***)())(piVar3[1] + 0x50))(piVar3 + 1);
-    (**(int (***)())(piVar3[1] + 0x4c))(piVar3 + 1,0);
-    fn_82A4F4E0();
-  }
-LAB_82a416d0:
-  (**(int (***)())(*piVar7 + 0x14))(piVar7);
-  if (iVar4 < 0) {
-    fn_82A403F0(param_2);
-  }
-  fn_82A40238(auStack_60);
-  return auStack_60[0];
-}
+    int hr;
+    Obj_82A414F0 *obj;
+    void *mem;
+    unsigned short type;
+    Lock_82A414F0 *lock = &self->lock;
 
+    lock->vt->Enter(lock);
+    type = fn_82A49AC8(a);
+    if (type == 0x166) {
+        mem = fn_82A3FF60(lbl_83219D50, 0x244, 0x20970002, 0);
+        if (mem != 0)
+            obj = fn_82A49038(mem, self, b);
+        else
+            obj = 0;
+    } else if (type == 0x161 || type == 0x162) {
+        mem = fn_82A3FF60(lbl_83219D50, 0x2c0, 0x20970002, 0);
+        if (mem != 0)
+            obj = fn_82A46ED8(mem, self, b);
+        else
+            obj = 0;
+    } else {
+        mem = fn_82A3FF60(lbl_83219D50, 0x1c0, 0x20970002, 0);
+        if (mem != 0)
+            obj = fn_82A44520(mem, self, b);
+        else
+            obj = 0;
+    }
+
+    if (obj == 0) {
+        hr = 0x8007000E;
+    } else {
+        hr = obj->vt->Init(obj, flags, f, a, c, d);
+        if (hr >= 0) {
+            if (fn_82A442F0(self->listA, obj) != 0) {
+                hr = 0;
+                if ((flags & 0x10) == 0 || fn_82A484F8(self->listB, obj) != 0) {
+                    hr = 0;
+                    *out = obj;
+                    goto done;
+                }
+            }
+            hr = 0x8007000E;
+        }
+        obj->sub.vt->f50(&obj->sub);
+        obj->sub.vt->f4c(&obj->sub, 0);
+        fn_82A4F4E0();
+    }
+done:
+    lock->vt->Leave(lock);
+    if (hr < 0)
+        fn_82A403F0(self);
+    fn_82A40238(&hr);
+    return hr;
+}

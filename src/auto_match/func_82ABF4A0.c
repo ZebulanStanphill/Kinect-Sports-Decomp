@@ -1,35 +1,44 @@
-extern unsigned int *auStack_50;
-extern int fn_82635EE8();
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82ABF3A0();
-extern unsigned int uStack_48;
+typedef struct Context_82ABF4A0 {
+    char reserved00[0x300];
+    void *allocator; /* 0x300 */
+} Context_82ABF4A0;
 
+typedef struct Token_82ABF4A0 {
+    unsigned int words[3];
+} Token_82ABF4A0;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Description_82ABF4A0 {
+    unsigned int flags;
+    unsigned int reserved04;
+    unsigned int options;
+} Description_82ABF4A0;
 
-unsigned __int64 fn_82ABF4A0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int *param_5)
+extern void *memset(void *, int, unsigned int);
+extern int fn_82ABDD90(Context_82ABF4A0 *, int, int, int);
+extern void fn_82AA66A8(Context_82ABF4A0 *, int, ...);
+extern unsigned int fn_82635EE8(void *, const Description_82ABF4A0 *);
+extern void fn_82ABF3A0(Context_82ABF4A0 *, int, unsigned int, unsigned int, const Token_82ABF4A0 *);
 
+unsigned int fn_82ABF4A0(Context_82ABF4A0 *self, unsigned int value, const Token_82ABF4A0 *token,
+                         unsigned int result, int *state)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned char auStack_50 [8];
-  unsigned int uStack_48;
-  
-  if (*param_5 < 0) {
-    uVar1 = *(unsigned int *)(param_3 + 8) >> 7 & 0x7f;
-    if ((uVar1 != 0x7b) &&
-       ((uVar1 != 0x75 ||
-        (iVar2 = fn_82ABDD90(param_1,0x75,0,0), (*(unsigned int *)(iVar2 + param_3 + -0x10) & 7) != 7))))
-    {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c0);
+    if (*state < 0) {
+        unsigned int kind = (token->words[2] >> 7) & 0x7f;
+        Description_82ABF4A0 description;
+        unsigned int created;
+        if (kind != 0x7b &&
+            (kind != 0x75 ||
+             (*(const unsigned int *)((const char *)token - 0x10 + fn_82ABDD90(self, 0x75, 0, 0)) & 7) !=
+                 7)) {
+            fn_82AA66A8(self, 0x12c0);
+        }
+        memset(&description, 0, sizeof(description));
+        description.options = (description.options & ~0x1f000000U) | 0x02000000;
+        description.flags = (description.flags & 0x03ffffff) | 0xc8000000;
+        created = fn_82635EE8(self->allocator, &description);
+        fn_82ABF3A0(self, 1, created, value, token);
+        result = created;
+        *state = 1;
     }
-    uStack_48 = 0x2000000;
-    param_4 = fn_82635EE8(*(unsigned int *)(param_1 + 0x300),auStack_50);
-    fn_82ABF3A0(param_1,1,param_4,param_2,param_3);
-    *param_5 = 1;
-  }
-  return param_4;
+    return result;
 }
-

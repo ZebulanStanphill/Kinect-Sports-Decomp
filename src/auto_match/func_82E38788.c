@@ -1,53 +1,45 @@
-extern int fn_82E34A88();
-extern unsigned int lbl_82002C40;
-extern unsigned int lbl_82005758;
-extern unsigned int lbl_82015408;
+typedef struct Format_82E38788 {
+    unsigned short tag;
+    unsigned short channels;
+    char pad04[8];
+    unsigned short blockAlign;
+    unsigned short bitsPerSample;
+    char pad10[4];
+    unsigned short flags;
+    char pad16[6];
+    unsigned int samples;
+    unsigned int blocks;
+} Format_82E38788;
 
+extern unsigned int fn_82E34A88(Format_82E38788 *format);
+extern const double lbl_82015408;
 
-int fn_82E38788(short *param_1,int param_2,int param_3)
-
+int fn_82E38788(Format_82E38788 *format, int fullBlocks, int count)
 {
-  unsigned short uVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  
-  lVar4 = (((__int64)
-            (int)((unsigned int)(unsigned short)param_1[7] * (unsigned int)(unsigned short)param_1[1] * *(int *)(param_1 + 0xe)) *
-            (__int64)*(int *)(param_1 + 0x10) & 0xffffffffU) >> 3) + 1;
-  if (*param_1 == 0x161) {
-    if (param_2 == 0) {
-      uVar1 = param_1[6];
-      uVar2 = fn_82E34A88(param_1);
-      uVar5 = ((uVar2 & 0xffffffff) >> 3) + (__int64)(int)(unsigned int)uVar1 * (__int64)param_3 +
-              (unsigned __int64)(uVar1 >> 1);
-    }
-    else {
-      uVar5 = (__int64)(int)((unsigned int)(unsigned short)param_1[6] * *(int *)(param_1 + 0x10)) *
-              (__int64)param_3;
-    }
-  }
-  else {
-    uVar2 = (unsigned __int64)(unsigned short)param_1[6];
-    uVar6 = (unsigned int)(unsigned short)param_1[6];
-    if ((param_1[10] & 1U) == 0) {
-      uVar5 = (__int64)
-              (int)((((double)(__int64)(int)lVar4 * lbl_82015408 + (double)uVar2 * lbl_82002C40) -
-                    lbl_82005758) / (double)uVar2) * (__int64)(int)uVar6;
-    }
-    else {
-      trapWord(6,uVar2,0);
-      uVar3 = (uVar2 + lVar4) * 2 - 1;
-      uVar5 = (__int64)((int)uVar3 / (int)uVar6) * (__int64)(int)uVar6;
-      trapWord(5,uVar2 & ~(((uVar3 & 0x7fffffff) << 1 | (uVar3 & 0xffffffff) >> 0x1f) - 1),0xffff);
-    }
-  }
-  uVar1 = param_1[6];
-  trapWord(6,(unsigned __int64)uVar1,0);
-  trapWord(5,(unsigned __int64)uVar1 & ~(((uVar5 & 0x7fffffff) << 1 | (uVar5 & 0xffffffff) >> 0x1f) - 1),
-           0xffff);
-  return (int)uVar5 / (int)(unsigned int)uVar1;
-}
+    unsigned int bitsPerSample = format->bitsPerSample;
+    unsigned int channels = format->channels;
+    unsigned int samples = format->samples;
+    unsigned int blocks = format->blocks;
+    int bytes = (bitsPerSample * channels * samples * blocks >> 3) + 1;
+    int size;
 
+    if (format->tag == 0x161) {
+        if (fullBlocks != 0) {
+            size = format->blockAlign * blocks * count;
+        } else {
+            unsigned int align = format->blockAlign;
+            size = (fn_82E34A88(format) >> 3) + align * count + (align >> 1);
+        }
+    } else {
+        unsigned int flags = format->flags & 1;
+        int align = format->blockAlign;
+        if (flags != 0) {
+            size = ((align + bytes) * 2 - 1) / align * align;
+        } else {
+            double n = bytes;
+            double a = (unsigned short)align;
+            size = (int)((n * lbl_82015408 + a * 2.0 - 1.0) / a) * align;
+        }
+    }
+    return size / format->blockAlign;
+}

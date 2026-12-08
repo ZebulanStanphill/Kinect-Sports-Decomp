@@ -1,79 +1,111 @@
-extern unsigned int *auStack_70;
-extern int fn_82FA5100();
-extern int fn_82FA5190();
-extern int fn_82FF8988();
-extern unsigned int lbl_831BC768;
-extern unsigned int *lbl_83265044;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_68;
+typedef struct Stream_82FF8B88 Stream_82FF8B88;
 
+typedef struct StreamVt_82FF8B88 {
+    void *s0;
+    void *s4;
+    void *s8;
+    void *sc;
+    unsigned int (*GetSize)(Stream_82FF8B88 *self);
+    void *s14;
+    void *s18;
+    void *s1c;
+    int (*Seek)(Stream_82FF8B88 *self, unsigned __int64 offset, int origin,
+                unsigned __int64 *newPos);
+} StreamVt_82FF8B88;
 
-unsigned __int64 fn_82FF8B88(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+struct Stream_82FF8B88 {
+    StreamVt_82FF8B88 *vt;
+};
 
+typedef struct Params_82FF8B88 {
+    int a;
+    int b;
+    int c;
+    int d;
+    unsigned char e;
+} Params_82FF8B88;
+
+typedef struct Mgr_82FF8B88 Mgr_82FF8B88;
+
+typedef struct MgrVt_82FF8B88 {
+    void *s0;
+    void *s4;
+    void *s8;
+    int (*Open)(Mgr_82FF8B88 *self, int name, Params_82FF8B88 *params, int flags,
+                Stream_82FF8B88 **out, int mode);
+} MgrVt_82FF8B88;
+
+struct Mgr_82FF8B88 {
+    MgrVt_82FF8B88 *vt;
+};
+
+typedef struct Obj_82FF8B88 {
+    void *buf;                    /* 0x00 */
+    int f4;                       /* 0x04 */
+    int f8;                       /* 0x08 */
+    unsigned int cap;             /* 0x0c */
+    unsigned int size;            /* 0x10 */
+    int f14;                      /* 0x14 */
+    int f18;                      /* 0x18 */
+    Stream_82FF8B88 *stream;      /* 0x1c */
+} Obj_82FF8B88;
+
+extern Mgr_82FF8B88 *lbl_83265044;
+extern void *lbl_831BC768;
+extern void fn_82FA52E0(void *heap, void *ptr);
+extern void *fn_82FA5100(void *heap, unsigned int size, unsigned int align);
+extern int fn_82FF8988(Obj_82FF8B88 *p, unsigned int n, unsigned int *got);
+
+int fn_82FF8B88(Obj_82FF8B88 *p, int name, unsigned int n)
 {
-  unsigned __int64 uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned int auStack_70 [2];
-  unsigned __int64 uStack_68;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned char uStack_50;
-  
-  uStack_60 = 0;
-  uStack_5c = 0;
-  piVar4 = param_1 + 7;
-  uStack_50 = 1;
-  uStack_54 = 0;
-  uStack_58 = 0;
-  uVar1 = (**(int (***)())(*lbl_83265044 + 0xc))(lbl_83265044,param_2,&uStack_60,0,piVar4,1);
-  if ((int)uVar1 != 1) {
-    uStack_50 = 0;
-    uVar1 = (**(int (***)())(*lbl_83265044 + 0xc))(lbl_83265044,param_2,&uStack_60,0,piVar4,1);
-    if ((int)uVar1 != 1) {
-      return uVar1;
-    }
-  }
-  uVar2 = (**(int (***)())(*(int *)*piVar4 + 0x10))();
-  param_1[4] = uVar2;
-  if (uVar2 == 0) {
-    uVar1 = 2;
-  }
-  else {
-    if ((unsigned int)param_1[3] < uVar2) {
-      if (*param_1 != 0) {
-        fn_82FA5190(lbl_831BC768);
-      }
-      uVar2 = param_1[4];
-      if (uVar2 < 0x8001) {
-        uVar2 = 0x8000;
-      }
-      param_1[3] = uVar2;
-      iVar3 = fn_82FA5100(lbl_831BC768,uVar2,0x20);
-      *param_1 = iVar3;
-    }
-    if (*param_1 == 0) {
-      uVar1 = 0x34;
-    }
-    else if ((param_3 & 0xffffffff) != 0) {
-      uStack_68 = 0;
-      uVar1 = (**(int (***)())(*(int *)*piVar4 + 0x20))
-                        ((int *)*piVar4,param_3 & 0xffffffff,0,&uStack_68);
-      if (((int)uVar1 == 1) &&
-         (param_3 = param_3 - (uStack_68 & 0xffffffff),
-         uVar1 = fn_82FF8988(param_1,param_3,auStack_70),
-         (unsigned __int64)auStack_70[0] != (param_3 & 0xffffffff))) {
-        uVar1 = 2;
-      }
-    }
-  }
-  return uVar1;
-}
+    Params_82FF8B88 s;
+    unsigned __int64 pos;
+    unsigned int got;
+    unsigned int sz;
+    int hr;
 
+    s.a = 0;
+    s.b = 0;
+    s.e = 1;
+    s.d = 0;
+    s.c = 0;
+    hr = lbl_83265044->vt->Open(lbl_83265044, name, &s, 0, &p->stream, 1);
+    if (hr != 1) {
+        s.e = 0;
+        hr = lbl_83265044->vt->Open(lbl_83265044, name, &s, 0, &p->stream, 1);
+        if (hr != 1) {
+            return hr;
+        }
+    }
+    sz = p->stream->vt->GetSize(p->stream);
+    p->size = sz;
+    if (sz == 0) {
+        return 2;
+    }
+    if (p->cap < sz) {
+        if (p->buf != 0) {
+            fn_82FA52E0(lbl_831BC768, p->buf);
+        }
+        sz = p->size;
+        if (sz <= 0x8000) {
+            sz = 0x8000;
+        }
+        p->cap = sz;
+        p->buf = fn_82FA5100(lbl_831BC768, sz, 0x20);
+    }
+    if (p->buf == 0) {
+        return 0x34;
+    }
+    if (n != 0) {
+        pos = 0;
+        hr = p->stream->vt->Seek(p->stream, n, 0, &pos);
+        if (hr == 1) {
+            n -= (unsigned int)pos;
+            hr = fn_82FF8988(p, n, &got);
+            if (got != n) {
+                hr = 2;
+            }
+        }
+    }
+    return hr;
+}

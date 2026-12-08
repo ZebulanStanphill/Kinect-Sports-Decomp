@@ -1,88 +1,109 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Sends a "bowling_impact" sound parameter, remapped from the hit speed, to the impact sound
+   of the current throw state, then lets the owner react to the hit. */
 
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_82250A18();
-extern void fn_822CD140();
-extern void fn_8236D0D0();
-extern void fn_824180B0();
-extern void fn_8241CE30();
-extern float fn_82539560();
-extern unsigned int lbl_832975B0;
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_824121C8(double param_1,void *param_2)
+typedef struct String_824121C8 {
+    char data[0x1c];
+} String_824121C8;
 
+typedef struct Param_824121C8 {
+    String_824121C8 name; /* 0x0 */
+    float value;          /* 0x1c */
+} Param_824121C8;
+
+typedef struct ParamList_824121C8 {
+    Param_824121C8 *begin; /* 0x0 */
+    Param_824121C8 *end;   /* 0x4 */
+    Param_824121C8 *last;  /* 0x8 */
+} ParamList_824121C8;
+
+typedef struct Game_824121C8 {
+    char pad0[0x86c];
+    float rollMin;    /* 0x86c */
+    float rollMax;    /* 0x870 */
+    float rollLow;    /* 0x874 */
+    float rollHigh;   /* 0x878 */
+    float impactMin;  /* 0x87c */
+    float impactMax;  /* 0x880 */
+    float impactLow;  /* 0x884 */
+    float impactHigh; /* 0x888 */
+    char pad88c[0xc0c];
+    char rollSound[4];   /* 0x1498 */
+    char impactSound[4]; /* 0x149c */
+} Game_824121C8;
+
+typedef struct Ball_824121C8 {
+    char pad0[0x24];
+    Game_824121C8 **game; /* 0x24 */
+    char pad28[4];
+    int state; /* 0x2c */
+    char pad30[0x50];
+    int rolling; /* 0x80 */
+} Ball_824121C8;
+
+typedef struct Settings_824121C8 {
+    char pad0[4];
+    unsigned char enabled; /* 0x4 */
+} Settings_824121C8;
+
+extern Settings_824121C8 *lbl_832975B0;
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern void fn_82230110(String_824121C8 *string, const char *text);
+extern void fn_82230300(String_824121C8 *string, int destroy, int size);
+extern void fn_8236D0D0(ParamList_824121C8 *list, Param_824121C8 *param);
+extern void fn_822CD140(ParamList_824121C8 *list);
+extern void fn_824180B0(Game_824121C8 **game, char *sound, __vector4 *position, ParamList_824121C8 *params);
+extern Settings_824121C8 *fn_82250A18(void);
+extern void fn_8241CE30(Game_824121C8 **game, Ball_824121C8 *ball, int kind, float speed);
+
+void fn_824121C8(Ball_824121C8 *self, __vector4 position, float speed)
 {
-  unsigned int stack0x00000020 = 0;
+    ParamList_824121C8 params;
+    Param_824121C8 param;
+    Game_824121C8 *game;
+    Settings_824121C8 *settings;
+    char *sound;
+    float inMin;
+    float inMax;
+    float outMin;
+    float outMax;
+    float value;
 
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  void *pvVar5;
-  double dVar6;
-  float fVar7;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined1 auStack_50 [28];
-  float fStack_34;
-  
-  uStack_60 = 0;
-  uStack_5c = 0;
-  iVar4 = **(int **)((int)param_2 + 0x24);
-  uStack_58 = 0;
-  pvVar5 = (void *)(iVar4 + 0x149c);
-  if (*(int *)((int)param_2 + 0x2c) == 4) {
-    fVar7 = *(float *)(iVar4 + 0x888);
-    fVar1 = *(float *)(iVar4 + 0x884);
-    fVar2 = *(float *)(iVar4 + 0x880);
-    fVar3 = *(float *)(iVar4 + 0x87c);
-  }
-  else {
-    if (*(int *)((int)param_2 + 0x80) == 0) goto LAB_824122e0;
-    *(undefined4 *)((int)param_2 + 0x80) = 0;
-    iVar4 = **(int **)((int)param_2 + 0x24);
-    fVar7 = *(float *)(iVar4 + 0x878);
-    fVar1 = *(float *)(iVar4 + 0x874);
-    pvVar5 = (void *)(iVar4 + 0x1498);
-    fVar2 = *(float *)(iVar4 + 0x870);
-    fVar3 = *(float *)(iVar4 + 0x86c);
-  }
-  fVar7 = fn_82539560((float)param_1,fVar3,fVar2,fVar1,fVar7);
-  dVar6 = (double)fVar7;
-  fn_82230110(auStack_50,0xffffffff821b8218);
-  fStack_34 = (float)dVar6;
-  fn_8236D0D0(&uStack_60,auStack_50);
-  fn_82230300(auStack_50,1,0);
-  fn_824180B0(*(void **)((int)param_2 + 0x24),pvVar5,(int)&stack0x00000020,(int)&uStack_60);
-  iVar4 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar4 = fn_82250A18();
-  }
-  if (*(char *)(iVar4 + 4) != '\0') {
-    fn_8241CE30(*(void **)((int)param_2 + 0x24),param_2,2,(float)param_1);
-  }
-LAB_824122e0:
-  fn_822CD140(&uStack_60);
-  return;
+    params.begin = 0;
+    params.end = 0;
+    params.last = 0;
+    game = *self->game;
+    sound = game->impactSound;
+    if (self->state == 4) {
+        outMax = game->impactHigh;
+        outMin = game->impactLow;
+        inMax = game->impactMax;
+        inMin = game->impactMin;
+    } else {
+        if (self->rolling == 0) {
+            goto done;
+        }
+        self->rolling = 0;
+        game = *self->game;
+        outMax = game->rollHigh;
+        outMin = game->rollLow;
+        sound = game->rollSound;
+        inMax = game->rollMax;
+        inMin = game->rollMin;
+    }
+    value = fn_82539560(speed, inMin, inMax, outMin, outMax);
+    fn_82230110(&param.name, "bowling_impact");
+    param.value = value;
+    fn_8236D0D0(&params, &param);
+    fn_82230300(&param.name, 1, 0);
+    fn_824180B0(self->game, sound, &position, &params);
+    settings = lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18();
+    if (settings->enabled != 0) {
+        fn_8241CE30(self->game, self, 2, speed);
+    }
+done:
+    fn_822CD140(&params);
 }

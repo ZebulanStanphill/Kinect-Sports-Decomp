@@ -1,26 +1,62 @@
-extern unsigned int lbl_8202F194;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+extern void *lbl_8202F194[];
+typedef struct Pod_82933088 { unsigned __int64 v[4]; } Pod_82933088;
+typedef struct Obj_82933088 {
+  void **vt;
+  unsigned int f4;
+  unsigned int f8;
+  unsigned int fc;
+  unsigned int f10;
+  unsigned int f14;
+  unsigned int f18;
+  unsigned int f1c;
+  unsigned int f20;
+  unsigned int f24;
+  unsigned int f28;
+  unsigned int pad2c;
+  Pod_82933088 f30;
+} Obj_82933088;
 
-
-unsigned int *
-fn_82933088(unsigned int *param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,
-             unsigned int param_5,unsigned int param_6,unsigned __int64 *param_7)
-
+Obj_82933088 *fn_82933088(Obj_82933088 *o, unsigned int a, unsigned int b, unsigned int c,
+                          unsigned int d, unsigned int e, Pod_82933088 *q)
 {
-  param_1[7] = param_3;
-  param_1[8] = param_4;
-  param_1[4] = param_2;
-  param_1[2] = 0;
-  param_1[1] = 0xe;
-  *param_1 = &lbl_8202F194;
-  param_1[3] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[9] = param_5;
-  param_1[10] = param_6;
-  *(unsigned __int64 *)(param_1 + 0xc) = *param_7;
-  *(unsigned __int64 *)(param_1 + 0xe) = param_7[1];
-  *(unsigned __int64 *)(param_1 + 0x10) = param_7[2];
-  *(unsigned __int64 *)(param_1 + 0x12) = param_7[3];
-  return param_1;
+  o->f1c = b;
+  o->f20 = c;
+  o->f10 = a;
+  o->f8 = 0;
+  o->vt = lbl_8202F194;
+  o->f4 = 0xe;
+  o->fc = 0;
+  o->f14 = 0;
+  o->f18 = 0;
+  o->f24 = d;
+  o->f28 = e;
+  o->f30 = *q;
+  return o;
 }
-

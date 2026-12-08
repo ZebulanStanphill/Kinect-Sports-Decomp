@@ -1,21 +1,25 @@
-extern int fn_82F64CE0();
+typedef unsigned short U16;
 
+typedef struct Str_82E44D20 {
+    unsigned int flags;
+    int length;
+    int capacity;
+    U16 *buf;
+} Str_82E44D20;
 
-void fn_82E44D20(unsigned int *param_1,unsigned int param_2)
+extern int fn_82F64CE0(U16 *s);
 
+void fn_82E44D20(Str_82E44D20 *s, int len)
 {
-  if ((*param_1 & 0x8000000) == 0) {
-    if ((int)param_2 < 0) {
-      if (0 < (int)param_1[2]) {
-        *(unsigned short *)(param_1[2] * 2 + param_1[3] + -2) = 0;
-        param_2 = fn_82F64CE0(param_1[3]);
-      }
+    if ((s->flags & 0x8000000) == 0) {
+        if (len >= 0) {
+            U16 *buf = s->buf;
+            buf[len] = 0;
+        }
+        else if (s->capacity > 0) {
+            s->buf[s->capacity - 1] = 0;
+            len = fn_82F64CE0(s->buf);
+        }
+        s->length = len;
     }
-    else {
-      *(unsigned short *)(param_2 * 2 + param_1[3]) = 0;
-    }
-    param_1[1] = param_2;
-  }
-  return;
 }
-

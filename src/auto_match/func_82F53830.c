@@ -1,33 +1,22 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
+void *memset(void *, int, unsigned int);
+typedef struct Entry_82F53830 { char pad[0x20]; __vector4 v; char pad30[0x20]; } Entry_82F53830;
+typedef struct Obj_82F53830 {
+  Entry_82F53830 entries[25];
+  unsigned __int64 x7d0;
+  char pad7d8[0x10];
+  unsigned char x7e8;
+} Obj_82F53830;
+extern __vector4 lbl_832625F0;
 
-extern int memset();
-extern unsigned int lbl_832625F0[];
-
-void fn_82F53830(unsigned int r3)
+void fn_82F53830(Obj_82F53830 *o)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r10 = 0, r11 = 0, r31 = 0;
-    __vector4 v0;
-    unsigned int ctr = 0;
-
-    r11 = 0;
-    r5 = 2000;
-    r4 = 0;
-    *(unsigned __int64 *)(((char *)(r3) + (2000))) = (unsigned __int64)(r11);
-    r31 = r3;
-    *(unsigned char *)(((char *)(r3) + (2024))) = (unsigned char)(r11);
-    r3 = (unsigned int)memset(r4, r5);
-    r11 = 25;
-    r10 = r31 + (32);
-    ctr = r11;
-    r11 = (unsigned int)&lbl_832625F0;
-    r11 = (unsigned int)&lbl_832625F0;
-    v0 = *(const __vector4 *)(r11);
-L_82F53874:
-    *(__vector4 *)(r10) = v0;
-    r10 = r10 + (80);
-    if (--ctr != 0) goto L_82F53874;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+  int i;
+  o->x7d0 = 0;
+  o->x7e8 = 0;
+  memset(o, 0, 2000);
+  for (i = 0; i < 25; i++)
+    o->entries[i].v = lbl_832625F0;
 }

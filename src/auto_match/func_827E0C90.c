@@ -1,24 +1,22 @@
-extern int fn_827E0C38();
-extern int fn_827E0FA0();
-
-
-void fn_827E0C90(int param_1)
-
+typedef struct Hash_827E0C90 {
+  char pad0[4];
+  unsigned int first;
+  unsigned int size;
+  char pad1[0x64];
+  unsigned int nbuckets;
+  float maxload;
+} Hash_827E0C90;
+extern void fn_827E0C38(Hash_827E0C90 *h);
+extern void fn_827E0FA0(Hash_827E0C90 *h, unsigned int n);
+void fn_827E0C90(Hash_827E0C90 *h)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x70);
-  if (*(float *)(param_1 + 0x74) < (float)((double)*(unsigned int *)(param_1 + 8) / (double)uVar1)) {
-    iVar2 = 0;
-    do {
-      if (0x1ffffffe < uVar1) break;
-      iVar2 = iVar2 + 1;
-      uVar1 = uVar1 << 1;
-    } while (iVar2 < 3);
-    fn_827E0C38(param_1);
-    fn_827E0FA0(param_1,*(unsigned int *)(param_1 + 4));
+  unsigned int nb = h->nbuckets;
+  unsigned int cur;
+  int i;
+  if (h->maxload < (float)h->size / (float)nb) {
+    cur = nb;
+    for (i = 0; i < 3 && cur < 0x1fffffff; i++) cur <<= 1;
+    fn_827E0C38(h);
+    fn_827E0FA0(h, h->first);
   }
-  return;
 }
-

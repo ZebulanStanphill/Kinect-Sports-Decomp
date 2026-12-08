@@ -1,35 +1,49 @@
-extern int fn_82A1FEB8();
-extern int fn_82A1FF98();
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219B90;
+typedef struct Entry_82A20210 { int f0; int f4; int handle; int override; } Entry_82A20210;
+typedef struct Ops_82A20210 {
+  void *slots[9];
+  int (*f24)(int handle, int a, int b, int c, int d);
+} Ops_82A20210;
+typedef struct Table_82A20210 {
+  void *map;
+  int pad[3];
+  char cs[0x1c];
+} Table_82A20210;
+typedef struct Global_82A20210 {
+  Ops_82A20210 *ops;
+  Table_82A20210 table;
+} Global_82A20210;
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern Entry_82A20210 *fn_82A1FEB8(void *map, int key);
+extern void fn_82A1FF98(void *map, Entry_82A20210 *e);
+extern Global_82A20210 lbl_83219B8C;
 
-
-unsigned __int64
-fn_82A20210(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5)
-
+static __forceinline void Table_lock(Table_82A20210 *t)
 {
-  unsigned int uVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  
-  RtlEnterCriticalSection(0xffffffff83219ba0);
-  iVar3 = fn_82A1FEB8(lbl_83219B90,param_1);
-  if (iVar3 != 0) {
-    uVar1 = *(unsigned int *)(iVar3 + 0xc);
-    if (uVar1 == 0xffffffff) {
-      uVar1 = *(unsigned int *)(iVar3 + 8);
-    }
-    param_1 = (unsigned __int64)uVar1;
-    fn_82A1FF98(lbl_83219B90);
-  }
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  if ((int)param_1 == -1) {
-    uVar2 = 0xffffffffc0000008;
-  }
-  else {
-    uVar2 = (**(int (***)())(lbl_83219B8C + 0x24))(param_1,param_2,param_3,param_4,param_5);
-  }
-  return uVar2;
+  RtlEnterCriticalSection(t->cs);
 }
 
+static __forceinline void Table_unlock(Table_82A20210 *t)
+{
+  RtlLeaveCriticalSection(t->cs);
+}
+
+int fn_82A20210(int handle, int a, int b, int c, int d)
+{
+  Global_82A20210 *g = &lbl_83219B8C;
+  Entry_82A20210 *e;
+  Table_lock(&g->table);
+  e = fn_82A1FEB8(g->table.map, handle);
+  if (e != 0) {
+    handle = e->override;
+    if (handle == -1) {
+      handle = e->handle;
+    }
+    fn_82A1FF98(g->table.map, e);
+  }
+  Table_unlock(&g->table);
+  if (handle == -1) {
+    return 0xc0000008;
+  }
+  return g->ops->f24(handle, a, b, c, d);
+}

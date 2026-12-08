@@ -1,81 +1,73 @@
-void fn_82E67350(int *param_1,int *param_2)
+typedef struct Info_82E67350 {
+    char pad0[0xc];
+    int headerBits;   /* 0x0c */
+    char pad10[0x40];
+    int clockRate;    /* 0x50 */
+    char pad54[0x2e0];
+    int live;         /* 0x334 */
+} Info_82E67350;
 
+typedef struct Stream_82E67350 {
+    char pad0[0xa0];
+    int *maxLate;          /* 0xa0 */
+    __int64 *times;        /* 0xa4 */
+    char pada8[8];
+    __int64 total;         /* 0xb0 */
+    __int64 rate;          /* 0xb8 */
+} Stream_82E67350;
+
+typedef struct Context_82E67350 {
+    Info_82E67350 *info;       /* 0x0000 */
+    char pad4[0x75c0];
+    int last;                  /* 0x75c4 */
+    int first;                 /* 0x75c8 */
+    char pad75cc[0x922c];
+    Stream_82E67350 stream;    /* 0x107f8 */
+} Context_82E67350;
+
+void fn_82E67350(Stream_82E67350 *self, Context_82E67350 *context)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int iVar5;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  
-  lVar10 = 1;
-  if (param_1 == param_2 + 0x41fe) {
-    if (*(int *)(*param_2 + 0x334) == 0) {
-      *(__int64 *)(param_1 + 0x2c) =
-           ((__int64)*(int *)(*param_2 + 0xc) >> 3) + *(__int64 *)(param_1 + 0x2c);
-    }
-    uVar6 = (unsigned __int64)(unsigned int)param_2[0x1d72];
-    lVar9 = *(__int64 *)(param_1 + 0x2e);
-    if (param_2[0x1d72] <= param_2[0x1d71]) {
-      do {
-        uVar1 = param_2[0x1d72];
-        iVar4 = (int)uVar6;
-        iVar2 = param_1[0x29];
-        uVar3 = (iVar4 * 0x7d) * lVar9;
-        iVar5 = (int)((uVar6 - uVar1 & 0x1fffffff) << 3);
-        uVar11 = (unsigned __int64)*(int *)(*param_2 + 0x50);
-        lVar8 = (__int64)uVar3 / (__int64)uVar11;
-        lVar7 = *(__int64 *)(param_1 + 0x2c) + *(__int64 *)(iVar5 + iVar2);
-        trapDoubleWordImmediate(6,uVar11,0);
-        iVar12 = 0;
-        trapDoubleWordImmediate(5,uVar11 & ~((uVar3 * 2 | uVar3 >> 0x3f) - 1),0xffff);
-        if (lVar8 < lVar7) {
-          iVar12 = ((*(int *)(*param_2 + 0xc) >> 3) - (int)lVar8) + (int)lVar7;
-        }
-        else {
-          *(__int64 *)(iVar5 + iVar2) = (lVar8 - lVar7) + *(__int64 *)(iVar5 + iVar2);
-        }
-        iVar2 = (int)((uVar6 - uVar1 & 0xffffffff) << 2);
-        if (*(int *)(iVar2 + param_1[0x28]) < iVar12) {
-          *(int *)(iVar2 + param_1[0x28]) = iVar12;
-        }
-        if (iVar4 < 0x801) {
-          if (iVar4 < 0x401) {
-            if (iVar4 < 0x201) {
-              if (iVar4 < 0x101) {
-                if (0x80 < iVar4) {
-                  lVar10 = 2;
-                }
-              }
-              else {
-                lVar10 = 4;
-              }
-            }
-            else {
-              lVar10 = 8;
-            }
-          }
-          else {
-            lVar10 = 0x10;
-          }
-        }
-        else {
-          lVar10 = 0x20;
-        }
-        uVar1 = param_2[0x1d71];
-        if ((iVar4 < (int)uVar1) && ((int)uVar1 < (int)lVar10 + iVar4)) {
-          lVar10 = uVar1 - uVar6;
-        }
-        uVar6 = lVar10 + uVar6;
-      } while ((int)uVar6 <= (int)uVar1);
-    }
-  }
-  return;
-}
+    int step;
+    int i;
+    int index;
+    int late;
+    __int64 rate;
+    __int64 due;
+    __int64 sent;
 
+    step = 1;
+    if (self == &context->stream) {
+        if (context->info->live == 0) {
+            self->total += (__int64)context->info->headerBits >> 3;
+        }
+        rate = self->rate;
+        for (i = context->first; i <= context->last; i += step) {
+            index = i - context->first;
+            due = (__int64)(i * 125) * rate / (__int64)context->info->clockRate;
+            sent = self->total + self->times[index];
+            late = 0;
+            if (sent > due) {
+                late = (context->info->headerBits >> 3) - (int)due + (int)sent;
+            } else {
+                self->times[index] += due - sent;
+            }
+            if (late > self->maxLate[index]) {
+                self->maxLate[index] = late;
+            }
+            if (i > 0x800) {
+                step = 0x20;
+            } else if (i > 0x400) {
+                step = 0x10;
+            } else if (i > 0x200) {
+                step = 8;
+            } else if (i > 0x100) {
+                step = 4;
+            } else if (i > 0x80) {
+                step = 2;
+            }
+            if (i < context->last && i + step > context->last) {
+                step = context->last - i;
+            }
+        }
+    }
+}

@@ -1,157 +1,141 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Ent_829975C8 { char pad0[4]; unsigned w4; char pad8[4]; unsigned wc; unsigned w10; char pad14[0x3c - 0x14]; unsigned w3c; } Ent_829975C8;
+typedef struct Node_829975C8 { unsigned w0; unsigned c1; unsigned *a1; unsigned c2; unsigned *a2; } Node_829975C8;
+typedef struct Cmd_829975C8 { unsigned w0; char pad4[4]; unsigned *p8; char padc[4]; unsigned *p10; } Cmd_829975C8;
+typedef struct Obj_829975C8 {
+  char pad0[0x14];
+  Ent_829975C8 **tab;
+  char pad18[0x4c - 0x18];
+  unsigned w4c;
+  char pad50[0x84 - 0x50];
+  unsigned w84;
+  unsigned w88;
+  char pad8c[0xca - 0x8c];
+  unsigned short sca;
+  char padcc[0x228 - 0xcc];
+  unsigned w228;
+  char pad22c[8];
+  Node_829975C8 **list;
+} Obj_829975C8;
 
-
-unsigned __int64 fn_829975C8(int param_1)
-
+int fn_829975C8(Obj_829975C8 *o)
 {
-  int *piVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  bool bVar5;
-  bool bVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int *piVar11;
-  unsigned int uVar12;
-  int iVar13;
-  unsigned int uVar14;
-  int *piVar15;
-  
-  iVar8 = *(int *)(param_1 + 0x228);
-  piVar1 = *(int **)(param_1 + 0x234);
-  piVar2 = (int *)piVar1[iVar8 + -1];
-  if ((piVar2 != (int *)0x0) && (*piVar2 == 0x10000004)) {
-    uVar12 = 0;
+  Node_829975C8 **list;
+  Cmd_829975C8 *cmd;
+  Node_829975C8 *nd;
+  Ent_829975C8 *e;
+  unsigned nm1, n, i, j, k, m;
+  int ok, found;
+  unsigned *p11;
+  unsigned off, off2;
+  Node_829975C8 **pp;
+
+  n = o->w228;
+  list = o->list;
+  nm1 = n - 1;
+  cmd = (Cmd_829975C8 *)list[n - 1];
+  if (cmd != 0 && cmd->w0 == 0x10000004) {
+    i = 0;
     do {
-      iVar10 = *(int *)(*(int *)(uVar12 + piVar2[4]) * 4 + *(int *)(param_1 + 0x14));
-      if (*(int *)(iVar10 + 4) != *(int *)(param_1 + 0x84)) {
-        return 0;
-      }
-      if (*(int *)(iVar10 + 0x3c) != 0) {
-        return 0;
-      }
-      piVar11 = (int *)piVar2[2];
-      if ((*(unsigned int *)(*(int *)(*(int *)(uVar12 + (int)piVar11) * 4 + *(int *)(param_1 + 0x14)) + 0x3c
-                    ) & 0x1f0000) != 0) {
-        return 0;
-      }
-      uVar12 = uVar12 + 4;
-    } while (uVar12 < 0x10);
-    bVar5 = true;
-    uVar12 = 0;
-    iVar10 = iVar8 + -1;
+      e = o->tab[*(unsigned *)((char *)cmd->p10 + i)];
+      if (e->w4 != o->w84) return 0;
+      if (e->w3c != 0) return 0;
+      p11 = cmd->p8;
+      if ((o->tab[*(unsigned *)((char *)p11 + i)]->w3c & 0x1f0000) != 0) return 0;
+      i += 4;
+    } while (i < 0x10);
+    ok = 1;
+    i = 0;
     do {
-      bVar6 = false;
-      uVar14 = 0;
-      piVar15 = piVar1;
-      if (iVar8 != 1) {
+      found = 0;
+      j = 0;
+      pp = list;
+      if (n != 1) {
         do {
-          piVar3 = (int *)*piVar15;
-          if ((piVar3 != (int *)0x0) && (*piVar3 != 0)) {
-            uVar7 = 0;
-            if (piVar3[3] != 0) {
-              iVar13 = 0;
+          nd = *pp;
+          if (nd != 0 && nd->w0 != 0) {
+            k = 0;
+            if (nd->c2 != 0) {
+              off = 0;
               do {
-                if (*(int *)(iVar13 + piVar3[4]) == *piVar11) {
-                  bVar6 = true;
-                }
-                uVar7 = uVar7 + 1;
-                iVar13 = iVar13 + 4;
-              } while (uVar7 < (unsigned int)piVar3[3]);
+                if (*(unsigned *)((char *)nd->a2 + off) == *p11) found = 1;
+                k++;
+                off += 4;
+              } while (k < nd->c2);
             }
-            if (bVar6) break;
+            if (found) break;
           }
-          uVar14 = uVar14 + 1;
-          piVar15 = piVar15 + 1;
-        } while (uVar14 < iVar8 - 1U);
+          j++;
+          pp++;
+        } while (j < nm1);
       }
-      if (*(short *)(param_1 + 0xca) == 0x104) {
-        if ((uVar14 < *(unsigned int *)(param_1 + 0x4c)) && (uVar14 != 0)) {
-          bVar5 = false;
-        }
+      if (o->sca == 0x104) {
+        if (j < o->w4c && j != 0) ok = 0;
+      } else {
+        ok = (o->w4c <= j) & ok;
       }
-      else {
-        bVar5 = (bool)(*(unsigned int *)(param_1 + 0x4c) <= uVar14 & bVar5);
-      }
-      if (!bVar6) {
-        return 0;
-      }
-      uVar14 = uVar14 + 1;
-      if (uVar14 < iVar8 - 1U) {
-        iVar13 = iVar10 - uVar14;
-        piVar15 = piVar1 + uVar14;
+      if (!found) return 0;
+      j++;
+      if (j < nm1) {
+        pp = list + j;
+        m = nm1 - j;
         do {
-          piVar3 = (int *)*piVar15;
-          if ((piVar3 != (int *)0x0) && (*piVar3 != 0)) {
-            uVar14 = 0;
-            if (piVar3[3] != 0) {
-              iVar9 = 0;
+          nd = *pp;
+          if (nd != 0 && nd->w0 != 0) {
+            j = 0;
+            if (nd->c2 != 0) {
+              off = 0;
               do {
-                iVar4 = *(int *)(*(int *)(iVar9 + piVar3[4]) * 4 + *(int *)(param_1 + 0x14));
-                if ((*(int *)(iVar4 + 4) == *(int *)(param_1 + 0x88)) &&
-                   (*(unsigned int *)(iVar4 + 0x10) == uVar12)) {
-                  bVar5 = (bool)(*(int *)(iVar4 + 0xc) != 0 & bVar5);
-                }
-                uVar14 = uVar14 + 1;
-                iVar9 = iVar9 + 4;
-              } while (uVar14 < (unsigned int)piVar3[3]);
+                e = o->tab[*(unsigned *)((char *)nd->a2 + off)];
+                if (e->w4 == o->w88 && e->w10 == i) ok = (e->wc != 0) & ok;
+                j++;
+                off += 4;
+              } while (j < nd->c2);
             }
-            uVar14 = 0;
-            if (piVar3[1] != 0) {
-              iVar9 = 0;
+            j = 0;
+            if (nd->c1 != 0) {
+              off = 0;
               do {
-                iVar4 = *(int *)(*(int *)(iVar9 + piVar3[2]) * 4 + *(int *)(param_1 + 0x14));
-                if ((*(int *)(iVar4 + 4) == *(int *)(param_1 + 0x88)) &&
-                   (*(unsigned int *)(iVar4 + 0x10) == uVar12)) {
-                  bVar5 = (bool)(*(int *)(iVar4 + 0xc) != 0 & bVar5);
-                }
-                uVar14 = uVar14 + 1;
-                iVar9 = iVar9 + 4;
-              } while (uVar14 < (unsigned int)piVar3[1]);
+                e = o->tab[*(unsigned *)((char *)nd->a1 + off)];
+                if (e->w4 == o->w88 && e->w10 == i) ok = (e->wc != 0) & ok;
+                j++;
+                off += 4;
+              } while (j < nd->c1);
             }
           }
-          piVar15 = piVar15 + 1;
-          iVar13 = iVar13 + -1;
-        } while (iVar13 != 0);
+          pp++;
+          m--;
+        } while (m != 0);
       }
-      uVar12 = uVar12 + 1;
-      piVar11 = piVar11 + 1;
-    } while (uVar12 < 4);
-    if (bVar5) {
-      uVar12 = 0;
+      i++;
+      p11++;
+    } while (i < 4);
+    if (ok) {
+      i = 0;
       do {
-        uVar14 = 0;
-        if (iVar10 != 0) {
-          iVar8 = 0;
+        j = 0;
+        if (n - 1 != 0) {
+          off = 0;
           do {
-            piVar1 = *(int **)(iVar8 + *(int *)(param_1 + 0x234));
-            if (((piVar1 != (int *)0x0) && (*piVar1 != 0)) && (uVar7 = 0, piVar1[3] != 0)) {
-              iVar10 = 0;
+            nd = *(Node_829975C8 **)((char *)o->list + off);
+            if (nd != 0 && nd->w0 != 0 && nd->c2 != 0) {
+              k = 0;
+              off2 = 0;
               do {
-                if (*(int *)(iVar10 + piVar1[4]) == *(int *)(uVar12 + piVar2[2])) {
-                  *(unsigned int *)
-                   (*(int *)(*(int *)(iVar10 + piVar1[4]) * 4 + *(int *)(param_1 + 0x14)) + 0xc) = 0
-                  ;
+                if (*(unsigned *)((char *)nd->a2 + off2) == *(unsigned *)((char *)cmd->p8 + i)) {
+                  o->tab[*(unsigned *)((char *)nd->a2 + off2)]->wc = 0;
                 }
-                uVar7 = uVar7 + 1;
-                iVar10 = iVar10 + 4;
-              } while (uVar7 < (unsigned int)piVar1[3]);
+                k++;
+                off2 += 4;
+              } while (k < nd->c2);
             }
-            uVar14 = uVar14 + 1;
-            iVar8 = iVar8 + 4;
-            iVar10 = *(int *)(param_1 + 0x228) + -1;
-          } while (uVar14 < *(int *)(param_1 + 0x228) - 1U);
+            j++;
+            off += 4;
+          } while (j < o->w228 - 1);
         }
-        uVar12 = uVar12 + 4;
-      } while (uVar12 < 0x10);
-      *piVar2 = 0;
+        i += 4;
+      } while (i < 0x10);
+      cmd->w0 = 0;
     }
   }
   return 0;
 }
-

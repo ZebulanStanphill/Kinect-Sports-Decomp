@@ -1,120 +1,120 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sample_824B3A40 {
+    char pad0[0xe0];
+    float x; /* 0xe0 */
+    float y; /* 0xe4 */
+    float z; /* 0xe8 */
+    char padec[0x100 - 0xec];
+    float duration; /* 0x100 */
+    char pad104[0x190 - 0x104];
+} Sample_824B3A40;
 
-extern unsigned int DAT_821954d8;
-extern int NAN();
-extern float fn_82539560();
-extern int fn_82F655D8();
-extern int fn_82F65E20();
+typedef struct Meter_824B3A40 {
+    char pad0[0x4];
+    Sample_824B3A40 *begin; /* 0x04 */
+    Sample_824B3A40 *end;   /* 0x08 */
+    Sample_824B3A40 *head;  /* 0x0c */
+    char pad10[0x14 - 0x10];
+    unsigned int count; /* 0x14 */
+    char pad18[0x1c - 0x18];
+    float value; /* 0x1c */
+    char pad20[0x2c - 0x20];
+    int reset; /* 0x2c */
+    char pad30[0x64 - 0x30];
+    float window; /* 0x64 */
+    char pad68[0x84 - 0x68];
+    float quality; /* 0x84 */
+    float average; /* 0x88 */
+    float scale;   /* 0x8c */
+    float offset;  /* 0x90 */
+} Meter_824B3A40;
+
+typedef struct Owner_824B3A40 {
+    char pad0[0x3c];
+    Meter_824B3A40 *meter; /* 0x3c */
+} Owner_824B3A40;
+
 extern float lbl_8329773C;
 
-/* WARNING: Inlined function: __savegprlr_24 */
-/* WARNING: Inlined function: __savefpr_23 */
-/* WARNING: Inlined function: __restfpr_23 */
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern double fn_82F655D8(double x, double y);
+extern double fn_82F65E20(double x);
 
-double fn_824B3A40(int param_1)
-
+static __forceinline Sample_824B3A40 *FromBack(Meter_824B3A40 *meter, unsigned int i)
 {
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  undefined8 uVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  float fVar14;
-  
-  iVar2 = *(int *)(param_1 + 0x3c);
-  if (*(int *)(iVar2 + 0x2c) == 0) {
-    dVar5 = 0.0;
-    dVar9 = dVar5;
-    if (3 < *(uint *)(iVar2 + 0x14)) {
-      uVar3 = 0;
-      dVar11 = dVar5;
-      dVar12 = dVar5;
-      dVar13 = dVar5;
-      if (*(uint *)(iVar2 + 0x14) != 0) {
-        uVar10 = 0x4010000000000000;
-        dVar9 = 5.0;
-        do {
-          if (uVar3 < *(uint *)(iVar2 + 0x14)) {
-            iVar1 = (*(uint *)(iVar2 + 0x14) - uVar3) + -1;
-            if ((*(int *)(iVar2 + 8) - *(int *)(iVar2 + 0xc)) / 400 <= iVar1) {
-              iVar1 = iVar1 - (*(int *)(iVar2 + 8) - *(int *)(iVar2 + 4)) / 400;
+    int index;
+
+    if (i >= meter->count) {
+        return 0;
+    }
+    index = meter->count - i - 1;
+    if (index >= meter->end - meter->head) {
+        index -= meter->end - meter->begin;
+    }
+    return &meter->head[index];
+}
+
+float fn_824B3A40(Owner_824B3A40 *self)
+{
+    Meter_824B3A40 *meter;
+    Sample_824B3A40 *sample;
+    unsigned int i;
+    float time;
+    float sumX;
+    float sumY;
+    float sumZ;
+    float weight;
+    float x;
+    float y;
+    float z;
+    float speed;
+    float result;
+
+    meter = self->meter;
+    if (meter->reset != 0) {
+        meter->reset = 0;
+        return self->meter->value;
+    }
+    if (meter->count > 3) {
+        sumX = 0.0f;
+        sumY = 0.0f;
+        sumZ = 0.0f;
+        time = 0.0f;
+        for (i = 0; i < meter->count; i++) {
+            sample = FromBack(meter, i);
+            x = sample->x;
+            y = sample->y * 0.0f;
+            z = sample->z;
+            weight =
+                (float)fn_82F655D8(
+                    fn_82539560(self->meter->window - time, 0.0f, self->meter->window, 0.0f, 1.0f), 4.0) *
+                5.0f;
+            time += sample->duration;
+            sumX += weight * x;
+            sumY += weight * y;
+            sumZ += weight * z;
+            meter = self->meter;
+            if (time > meter->window) {
+                break;
             }
-            iVar2 = iVar1 * 400 + *(int *)(iVar2 + 0xc);
-          }
-          else {
-            iVar2 = 0;
-          }
-          dVar8 = (double)(*(float *)(iVar2 + 0xe4) * 0.0);
-          dVar7 = (double)*(float *)(iVar2 + 0xe0);
-          dVar6 = (double)*(float *)(iVar2 + 0xe8);
-          fVar14 = *(float *)(*(int *)(param_1 + 0x3c) + 100);
-          fVar14 = fn_82539560((float)((double)fVar14 - dVar5),0.0,fVar14,0.0,1.0);
-          dVar4 = (double)fn_82F655D8((double)fVar14,uVar10);
-          dVar5 = (double)(float)((double)*(float *)(iVar2 + 0x100) + dVar5);
-          iVar2 = *(int *)(param_1 + 0x3c);
-          dVar4 = (double)(float)((double)(float)dVar4 * dVar9);
-          dVar13 = (double)(float)(dVar4 * dVar7 + dVar13);
-          dVar12 = (double)(float)(dVar4 * dVar8 + dVar12);
-          dVar11 = (double)(float)(dVar4 * dVar6 + dVar11);
-        } while ((dVar5 <= (double)*(float *)(iVar2 + 100)) &&
-                (uVar3 = uVar3 + 1, uVar3 < *(uint *)(iVar2 + 0x14)));
-      }
-      dVar5 = 0.0;
-      fVar14 = fn_82539560((float)(dVar13 / (double)*(float *)(iVar2 + 100)),0.0,10.0,0.0,1.0);
-      *(float *)(*(int *)(param_1 + 0x3c) + 0x88) =
-           (float)(dVar13 / (double)*(float *)(*(int *)(param_1 + 0x3c) + 100));
-      iVar2 = *(int *)(param_1 + 0x3c);
-      dVar9 = dVar5;
-      if (0.1 < (float)((double)(float)((double)fVar14 * dVar12 + dVar11) + dVar13) /
-                *(float *)(iVar2 + 100)) {
-        dVar5 = (double)fn_82F65E20();
-        dVar5 = (double)(*(float *)(iVar2 + 0x8c) * (float)dVar5 +
-                        *(float *)(*(int *)(param_1 + 0x3c) + 0x90));
-        dVar9 = 0.0;
-      }
+        }
+        weight = fn_82539560(sumX / meter->window, 0.0f, 10.0f, 0.0f, 1.0f);
+        self->meter->average = sumX / self->meter->window;
+        speed = (weight * sumY + sumZ + sumX) / self->meter->window;
+        if (speed > 0.1f) {
+            meter = self->meter;
+            result = meter->scale * (float)fn_82F65E20(speed) + self->meter->offset;
+        } else {
+            result = 0.0f;
+        }
+    } else {
+        result = 0.0f;
     }
-    if (*(float *)(&DAT_821954d8 +
-                  ((uint)(byte)((dVar5 < dVar9) << 2) | (uint)(NAN(dVar5) || NAN(dVar9)) << 2)) <
-        0.0) {
-      dVar5 = dVar9;
+    result = result >= 0.0f ? result : 0.0f;
+    if (self->meter->quality < 0.2f) {
+        result = lbl_8329773C * result;
     }
-    if (*(float *)(*(int *)(param_1 + 0x3c) + 0x84) < 0.2) {
-      dVar5 = (double)(float)((double)lbl_8329773C * dVar5);
+    if (result < 0.5f) {
+        result = 0.0f;
     }
-    if (dVar5 < 0.5) {
-      dVar5 = dVar9;
-    }
-  }
-  else {
-    *(undefined4 *)(iVar2 + 0x2c) = 0;
-    dVar5 = (double)*(float *)(*(int *)(param_1 + 0x3c) + 0x1c);
-  }
-  return dVar5;
+    return result;
 }

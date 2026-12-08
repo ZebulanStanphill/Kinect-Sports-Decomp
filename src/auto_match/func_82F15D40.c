@@ -1,218 +1,237 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F02410();
-extern int fn_82F15CE8();
-extern unsigned int lbl_831AFCA0;
-extern unsigned int lbl_831B8ED8;
-extern unsigned int lbl_831B8EDC;
+typedef union BlockCode_82F15D40 {
+    unsigned int word;
 
+    struct {
+        unsigned short high;
+        unsigned short low;
+    } halves;
+} BlockCode_82F15D40;
 
-void fn_82F15D40(int param_1,unsigned int *param_2,int param_3,int param_4)
+typedef union MotionWord_82F15D40 {
+    unsigned int word;
+    unsigned char bytes[4];
+} MotionWord_82F15D40;
 
+typedef struct MotionStream_82F15D40 {
+    unsigned char pad00[0x24];
+    int omittedBits;
+    unsigned char pad28[0x30];
+    const MotionWord_82F15D40 *cursor;
+} MotionStream_82F15D40;
+
+typedef struct Codeword_82F15D40 {
+    unsigned int bits;
+    int length;
+} Codeword_82F15D40;
+
+typedef struct Block_82F15D40 {
+    unsigned int flags;
+    unsigned int subblocks[7];
+    unsigned char pad20[0x18];
+    signed char types[7];
+    unsigned char pad3f[0xb];
+    unsigned char nonzero[7];
+    unsigned char pad51[0xb];
+    int mode;
+    int quant;
+    unsigned char pad64[0x10];
+    int hasBit;
+    unsigned char pad78[8];
+
+    signed char detail[13];
+
+    unsigned char pad8d[5];
+    signed char patternA;
+    signed char patternB;
+} Block_82F15D40;
+
+typedef struct Encoder_82F15D40 {
+    unsigned char pad0[0x2d0];
+    int blockStride;
+    unsigned char pad2d4[0x32c];
+    int emitTransform;
+    unsigned char pad604[0x18];
+    int detailEnabled;
+    unsigned char pad620[0x28];
+    int detailPresent;
+    unsigned char pad64c[0x210];
+    int shortMode;
+    int longMode;
+    unsigned char pad864[0x60];
+    int skipFlagImplicit;
+    unsigned char pad8c8[0x8];
+    int typeFlagImplicit;
+    unsigned char pad8d4[0x40];
+    BlockCode_82F15D40 *blocks;
+    unsigned char pad918[0x64];
+    int writeQuant;
+    unsigned char pad980[0x80];
+    int codebook;
+    unsigned char pada04[0x20];
+    int horizontalBits;
+    int verticalBits;
+    unsigned char pada2c[0x11ec];
+    MotionStream_82F15D40 *motion;
+    unsigned char pad1c1c[0x294];
+    BlockCode_82F15D40 *backward;
+    unsigned char pad1eb4[0x8];
+    void *bitWriter;
+    unsigned char pad1ec0[0x3280];
+    const unsigned int *patternCode;
+    const unsigned char *patternBits;
+    unsigned char pad5148[0x8];
+    const Codeword_82F15D40 *motionCodes;
+    unsigned char pad5154[0x1e44];
+    int collectStats;
+    unsigned char pad6f9c[0x20];
+    unsigned int patternBitCount;
+    unsigned char pad6fc0[0xc];
+    unsigned int motionBitCount;
+    unsigned int shortMotionBitCount;
+    unsigned int longMotionBitCount;
+    unsigned char pad6fd8[0x2c];
+    unsigned int motionFrequency[0x49];
+    unsigned char pad7128[0x49c];
+    unsigned int motionCount;
+    unsigned char pad75c8[0x38];
+    const Codeword_82F15D40 *detailCodes;
+} Encoder_82F15D40;
+
+extern void fn_82F02410(void *writer, unsigned int bits, int length);
+extern void fn_82F15CE8(Encoder_82F15D40 *self, int quant);
+extern const unsigned char lbl_831AFCA0[];
+extern const unsigned char lbl_831B8ED8[];
+extern const unsigned char lbl_831B8EDC[];
+
+static __forceinline const BlockCode_82F15D40 *BlockAt(const BlockCode_82F15D40 *base, int offset)
 {
-  unsigned char bVar1;
-  char cVar2;
-  unsigned int uVar3;
-  unsigned char bVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  bool bVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned int *puVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  
-  iVar13 = *(int *)(param_1 + 0x2d0);
-  uVar3 = *(unsigned int *)(param_1 + 0x1ebc);
-  if (*(int *)(param_1 + 0x8d0) == 0) {
-    fn_82F02410(uVar3,(param_2[0x17] & 0xf0000000) == 0x10000000,1);
-  }
-  if (*(int *)(param_1 + 0x8c4) == 0) {
-    fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*param_2 >> 0x1f,1);
-  }
-  iVar14 = (iVar13 * param_4 + param_3) * 4;
-  iVar13 = *(int *)(param_1 + 0x914);
-  bVar4 = *(unsigned char *)((int)param_2 + 0x93) | *(unsigned char *)((int)param_2 + 0x92);
-  if ((param_2[0x17] & 0xf0000000) == 0x10000000) goto LAB_82f15fc4;
-  if ((*param_2 & 0x80000000) == 0) {
-    bVar1 = **(unsigned char **)(*(int *)(param_1 + 0x1c18) + 0x58);
-    puVar5 = (unsigned int *)((unsigned int)bVar1 * 8 + *(int *)(param_1 + 0x5150));
-    fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar5,puVar5[1]);
-    if (*(int *)(param_1 + 0x6f98) != 0) {
-      iVar12 = (bVar1 + 0x1c01) * 4;
-      *(int *)(param_1 + 0x6fcc) =
-           *(int *)((unsigned int)bVar1 * 8 + *(int *)(param_1 + 0x5150) + 4) + *(int *)(param_1 + 0x6fcc);
-      *(int *)(iVar12 + param_1) = *(int *)(iVar12 + param_1) + 1;
-      *(int *)(param_1 + 0x75c4) = *(int *)(param_1 + 0x75c4) + 1;
-    }
-    if ((bVar1 == 0x22) || (bVar1 == 0x47)) {
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*(unsigned short *)(iVar13 + iVar14),
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0xa24) -
-                        (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x1c18) + 0x24));
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                        (int)(*(unsigned int *)(iVar13 + iVar14) << 0x10 |
-                             *(unsigned int *)(iVar13 + iVar14) >> 0x10) >> 0x14,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0xa28) -
-                        (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x1c18) + 0x24));
-      if (*(int *)(param_1 + 0x6f98) != 0) {
-        iVar12 = (*(int *)(param_1 + 0xa24) - *(int *)(*(int *)(param_1 + 0x1c18) + 0x24)) +
-                 *(int *)(param_1 + 0x6fd4);
-        *(int *)(param_1 + 0x6fd4) = iVar12;
-        *(int *)(param_1 + 0x6fd4) =
-             (iVar12 - *(int *)(*(int *)(param_1 + 0x1c18) + 0x24)) + *(int *)(param_1 + 0xa28);
-      }
-    }
-    else {
-      puVar11 = *(unsigned int **)(*(int *)(param_1 + 0x1c18) + 0x58);
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar11 >> 1 & 0x1ffff,
-                        (&lbl_831AFCA0)[*(int *)(param_1 + 0xa00) * 0x49 + (unsigned int)*(unsigned char *)puVar11]);
-      if (*(int *)(param_1 + 0x6f98) != 0) {
-        *(unsigned int *)(param_1 + 0x6fd0) =
-             (unsigned int)(unsigned char)(&lbl_831AFCA0)
-                         [(unsigned int)**(unsigned char **)(*(int *)(param_1 + 0x1c18) + 0x58) +
-                          *(int *)(param_1 + 0xa00) * 0x49] + *(int *)(param_1 + 0x6fd0);
-      }
-    }
-    *(int *)(*(int *)(param_1 + 0x1c18) + 0x58) = *(int *)(*(int *)(param_1 + 0x1c18) + 0x58) + 4;
-  }
-  if ((*(unsigned int *)(iVar13 + iVar14) & 4) != 0) goto LAB_82f15fc4;
-  iVar12 = (int)param_2[0x17] >> 0x1c;
-  if (iVar12 == *(int *)(param_1 + 0x860)) {
-    uVar8 = 2;
-LAB_82f15fb8:
-    uVar9 = 2;
-  }
-  else {
-    if (iVar12 != *(int *)(param_1 + 0x85c)) {
-      if (iVar12 != 2) goto LAB_82f15fc4;
-      uVar8 = 3;
-      goto LAB_82f15fb8;
-    }
-    uVar9 = 1;
-    uVar8 = 0;
-  }
-  fn_82F02410(uVar3,uVar8,uVar9);
-LAB_82f15fc4:
-  if ((*param_2 & 0x80000000) != 0) {
-    return;
-  }
-  if ((*(unsigned int *)(iVar13 + iVar14) & 8) == 0) {
-    if (bVar4 != 0) {
-      return;
-    }
-    if ((*(unsigned int *)(iVar13 + iVar14) & 4) == 0) {
-      return;
-    }
-    if (*(int *)(param_1 + 0x97c) != 0) {
-      fn_82F15CE8(param_1,param_2[0x18]);
-    }
-  }
-  else {
-    if ((param_2[0x17] & 0xf0000000) == 0x20000000) {
-      bVar1 = **(unsigned char **)(*(int *)(param_1 + 0x1c18) + 0x58);
-      puVar5 = (unsigned int *)((unsigned int)bVar1 * 8 + *(int *)(param_1 + 0x5150));
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar5,puVar5[1]);
-      if (*(int *)(param_1 + 0x6f98) != 0) {
-        iVar12 = (bVar1 + 0x1c01) * 4;
-        *(int *)(param_1 + 0x6fcc) =
-             *(int *)((unsigned int)bVar1 * 8 + *(int *)(param_1 + 0x5150) + 4) + *(int *)(param_1 + 0x6fcc)
-        ;
-        *(int *)(iVar12 + param_1) = *(int *)(iVar12 + param_1) + 1;
-        *(int *)(param_1 + 0x75c4) = *(int *)(param_1 + 0x75c4) + 1;
-      }
-      if ((bVar1 == 0x22) || (bVar1 == 0x47)) {
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                          *(unsigned short *)(iVar14 + *(int *)(param_1 + 0x1eb0)),
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0xa24) -
-                          (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x1c18) + 0x24));
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                          (*(int *)(iVar14 + *(int *)(param_1 + 0x1eb0)) << 0x10) >> 0x14,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0xa28) -
-                          (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x1c18) + 0x24));
-        if (*(int *)(param_1 + 0x6f98) != 0) {
-          iVar12 = (*(int *)(param_1 + 0xa24) - *(int *)(*(int *)(param_1 + 0x1c18) + 0x24)) +
-                   *(int *)(param_1 + 0x6fd4);
-          *(int *)(param_1 + 0x6fd4) = iVar12;
-          *(int *)(param_1 + 0x6fd4) =
-               (iVar12 - *(int *)(*(int *)(param_1 + 0x1c18) + 0x24)) + *(int *)(param_1 + 0xa28);
-        }
-      }
-      else {
-        puVar11 = *(unsigned int **)(*(int *)(param_1 + 0x1c18) + 0x58);
-        fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar11 >> 1 & 0x1ffff,
-                          (&lbl_831AFCA0)[*(int *)(param_1 + 0xa00) * 0x49 + (unsigned int)*(unsigned char *)puVar11]
-                         );
-        if (*(int *)(param_1 + 0x6f98) != 0) {
-          *(unsigned int *)(param_1 + 0x6fd0) =
-               (unsigned int)(unsigned char)(&lbl_831AFCA0)
-                           [(unsigned int)**(unsigned char **)(*(int *)(param_1 + 0x1c18) + 0x58) +
-                            *(int *)(param_1 + 0xa00) * 0x49] + *(int *)(param_1 + 0x6fd0);
-        }
-      }
-      *(int *)(*(int *)(param_1 + 0x1c18) + 0x58) = *(int *)(*(int *)(param_1 + 0x1c18) + 0x58) + 4;
-    }
-    if (bVar4 != 0) {
-      if (param_2[0x1d] != 0) {
-        fn_82F02410(uVar3,param_2[7],1);
-      }
-      iVar12 = *(int *)(param_1 + 0x600);
-      if (((*(int *)(param_1 + 0x648) == 0) || (*(int *)(param_1 + 0x61c) == 0)) ||
-         (bVar7 = true, (*(unsigned int *)(iVar13 + iVar14) & 4) != 0)) {
-        bVar7 = false;
-      }
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),
-                        *(unsigned int *)(*(int *)(param_1 + 0x5140) + (char)bVar4 * 4),
-                        *(unsigned char *)(*(int *)(param_1 + 0x5144) + (int)(char)bVar4));
-      if (*(int *)(param_1 + 0x6f98) != 0) {
-        *(unsigned int *)(param_1 + 0x6fbc) =
-             (unsigned int)*(unsigned char *)(*(int *)(param_1 + 0x5144) + (int)(char)bVar4) +
-             *(int *)(param_1 + 0x6fbc);
-      }
-      if (*(int *)(param_1 + 0x97c) != 0) {
-        fn_82F15CE8(param_1,param_2[0x18]);
-      }
-      if (iVar12 != 0) {
-        uVar6 = *param_2 >> 0x16 & 3;
-        fn_82F02410(uVar3,(&lbl_831B8ED8)[uVar6],(&lbl_831B8EDC)[uVar6]);
-      }
-      if (!bVar7) {
-        return;
-      }
-      uVar10 = (~(unsigned __int64)*param_2 & 0xffffffff) >> 0x19 & 8;
-      puVar11 = param_2;
-      for (iVar13 = 0;
-          ((puVar11 = puVar11 + 1, *puVar11 == 0 ||
-           (*(char *)((int)param_2 + iVar13 + 0x4a) != '\0')) && (iVar13 < 6)); iVar13 = iVar13 + 1)
-      {
-      }
-      cVar2 = *(char *)((int)param_2 + iVar13 + 0x38);
-      if (cVar2 == '\x01') {
-        uVar10 = (__int64)*(char *)((int)param_2 + iVar13 + 0x80) + uVar10;
-      }
-      else if (cVar2 == '\x02') {
-        uVar10 = (__int64)*(char *)((int)param_2 + iVar13 + 0x86) + uVar10 + 3;
-      }
-      else if (cVar2 == '\x04') {
-        uVar10 = uVar10 + 7;
-      }
-      puVar5 = (unsigned int *)(*(int *)(param_1 + 0x7600) + (int)((uVar10 & 0xffffffff) << 3));
-      fn_82F02410(*(unsigned int *)(param_1 + 0x1ebc),*puVar5,puVar5[1]);
-      return;
-    }
-    if ((*(unsigned int *)(iVar13 + iVar14) & 4) == 0) {
-      return;
-    }
-    if (*(int *)(param_1 + 0x97c) != 0) {
-      fn_82F15CE8(param_1,param_2[0x18]);
-      fn_82F02410(uVar3,param_2[7],1);
-      return;
-    }
-  }
-  fn_82F02410(uVar3,param_2[7],1);
-  return;
+    return (const BlockCode_82F15D40 *)((const char *)base + offset);
 }
 
+static __forceinline void WriteMotion(Encoder_82F15D40 *self, const BlockCode_82F15D40 *blocks, int offset,
+                                      int backward)
+{
+    int symbol = self->motion->cursor->bytes[0];
+    const Codeword_82F15D40 *code = &self->motionCodes[symbol];
+    fn_82F02410(self->bitWriter, code->bits, code->length);
+    if (self->collectStats) {
+        self->motionBitCount += self->motionCodes[symbol].length;
+        ++self->motionFrequency[symbol];
+        ++self->motionCount;
+    }
+    if (symbol == 0x22 || symbol == 0x47) {
+        fn_82F02410(self->bitWriter, (short)BlockAt(backward ? self->backward : blocks, offset)->halves.high,
+                    self->horizontalBits - self->motion->omittedBits);
+        fn_82F02410(self->bitWriter,
+                    (int)(BlockAt(backward ? self->backward : blocks, offset)->word << 16) >> 20,
+                    self->verticalBits - self->motion->omittedBits);
+        if (self->collectStats) {
+            self->longMotionBitCount += self->horizontalBits - self->motion->omittedBits;
+            self->longMotionBitCount =
+                self->longMotionBitCount - self->motion->omittedBits + self->verticalBits;
+        }
+    } else {
+        const MotionWord_82F15D40 *word = self->motion->cursor;
+        fn_82F02410(self->bitWriter, (word->word >> 1) & 0x1ffff,
+                    lbl_831AFCA0[self->codebook * 0x49 + word->bytes[0]]);
+        if (self->collectStats) {
+            self->shortMotionBitCount += lbl_831AFCA0[self->motion->cursor->bytes[0] + self->codebook * 0x49];
+        }
+    }
+    ++self->motion->cursor;
+}
+
+void fn_82F15D40(Encoder_82F15D40 *self, const Block_82F15D40 *block, int column, int row)
+{
+    int index = self->blockStride * row + column;
+    int offset;
+    void *writer = self->bitWriter;
+    const BlockCode_82F15D40 *blocks;
+    int pattern;
+
+    if (!self->typeFlagImplicit)
+        fn_82F02410(writer, (block->mode & (int)0xf0000000U) == 0x10000000, 1);
+    if (!self->skipFlagImplicit)
+        fn_82F02410(self->bitWriter, block->flags >> 31, 1);
+
+    offset = index * sizeof(*blocks);
+    blocks = self->blocks;
+    pattern = block->patternB | block->patternA;
+    if ((block->mode & (int)0xf0000000U) != 0x10000000) {
+        if (!(block->flags & 0x80000000U))
+            WriteMotion(self, blocks, offset, 0);
+
+        if (!(BlockAt(blocks, offset)->word & 4)) {
+            int mode = block->mode >> 28;
+            unsigned int code;
+            int length;
+            if (mode == self->longMode) {
+                code = 2;
+                length = 2;
+            } else if (mode == self->shortMode) {
+                code = 0;
+                length = 1;
+            } else if (mode == 2) {
+                code = 3;
+                length = 2;
+            } else {
+                goto coefficients;
+            }
+            fn_82F02410(writer, code, length);
+        }
+    }
+
+coefficients:
+    if (block->flags & 0x80000000U)
+        return;
+    if (!(BlockAt(blocks, offset)->word & 8)) {
+        if (pattern || !(BlockAt(blocks, offset)->word & 4))
+            return;
+        if (self->writeQuant)
+            fn_82F15CE8(self, block->quant);
+    } else {
+        if ((block->mode & (int)0xf0000000U) == 0x20000000)
+            WriteMotion(self, blocks, offset, 1);
+        if (pattern) {
+            int emitTransform;
+            int detail;
+            if (block->hasBit)
+                fn_82F02410(writer, block->subblocks[6], 1);
+            emitTransform = self->emitTransform;
+            detail = self->detailPresent && self->detailEnabled && !(BlockAt(blocks, offset)->word & 4);
+            fn_82F02410(self->bitWriter, self->patternCode[pattern], self->patternBits[pattern]);
+            if (self->collectStats)
+                self->patternBitCount += self->patternBits[pattern];
+            if (self->writeQuant)
+                fn_82F15CE8(self, block->quant);
+            if (emitTransform) {
+                unsigned int transform = (block->flags >> 22) & 3;
+                fn_82F02410(writer, lbl_831B8ED8[transform], lbl_831B8EDC[transform]);
+            }
+            if (detail) {
+                int i = 0;
+                int offset = (~block->flags >> 25) & 8;
+                const Codeword_82F15D40 *code;
+                while ((block->subblocks[i] == 0 || block->nonzero[i]) && i < 6)
+                    ++i;
+                if (block->types[i] == 1)
+                    offset += block->detail[i];
+                else if (block->types[i] == 2)
+                    offset += block->detail[6 + i] + 3;
+                else if (block->types[i] == 4)
+                    offset += 7;
+                code = &self->detailCodes[offset];
+                fn_82F02410(self->bitWriter, code->bits, code->length);
+            }
+            return;
+        }
+        if (!(BlockAt(blocks, offset)->word & 4))
+            return;
+        if (self->writeQuant) {
+            fn_82F15CE8(self, block->quant);
+            fn_82F02410(writer, block->subblocks[6], 1);
+            return;
+        }
+    }
+    fn_82F02410(writer, block->subblocks[6], 1);
+}

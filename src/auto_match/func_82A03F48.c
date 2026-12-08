@@ -1,71 +1,62 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82A03D08();
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+
+typedef struct Path_82A03F48 Path_82A03F48;
+
 extern float lbl_8207F4EC;
+extern __vector4 *fn_82A03D08(__vector4 *out, Path_82A03F48 *path, __vector4 previous, __vector4 current,
+                              __vector4 next, __vector4 direction);
 
-void fn_82A03F48(unsigned int r3, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    v60 = __vsubfp(v3, v2);
-    v58 = __vspltisw(0x1);
-    v61 = __vspltisw(0x0);
-    v62 = __vsubfp(v2, v1);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_8207F4EC;
-    v0 = __vcfsx(v58, 0x1);
-    r31 = r3;
-    f0 = (double)(*(const float *)((&lbl_8207F4EC)));
-    v59 = __vmsum3fp(v60, v60);
-    v63 = __vmsum3fp(v62, v62);
-    v13 = __vrsqrtefp(v59);
-    v9 = v59;
-    v11 = __vmulfp(v59, v0);
-    v7 = __vcmpeqfp(v59, v61);
-    v12 = __vrsqrtefp(v63);
-    v10 = __vmulfp(v13, v13);
-    v8 = __vnmsubfp(v11, v10, v0);
-    v13 = __vmaddfp(v13, v8, v13);
-    v13 = __vmulfp(v60, v13);
-    v8 = __vsel(v13, v9, v7);
-    v57 = __vmsum3fp(v8, v4);
-    *(__vector4 *)(r11) = v57;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) >= (f0))) goto L_82A03FD8;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82A03D08(r3);
-    v56 = *(const __vector4 *)(r3);
-    r11 = r3;
-    *(__vector4 *)(r31) = v56;
-    goto L_82A04034;
-L_82A03FD8:
-    v10 = __vmulfp(v63, v0);
-    v13 = v63;
-    v11 = __vmulfp(v12, v12);
-    r11 = ((unsigned int)stack) + (96);
-    v9 = __vcmpeqfp(v63, v61);
-    v0 = __vnmsubfp(v10, v11, v0);
-    v0 = __vmaddfp(v12, v0, v12);
-    v0 = __vmulfp(v62, v0);
-    v12 = __vsel(v0, v13, v9);
-    v55 = __vmsum3fp(v12, v8);
-    *(__vector4 *)(r11) = v55;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) <= (f0))) goto L_82A04030;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82A03D08(r3);
-    v54 = *(const __vector4 *)(r3);
-    r11 = r3;
-    *(__vector4 *)(r31) = v54;
-    goto L_82A04034;
-L_82A04030:
-    *(__vector4 *)(r31) = v3;
-L_82A04034:
-    r3 = r31;
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+__vector4 *fn_82A03F48(__vector4 *out, Path_82A03F48 *path, __vector4 previous, __vector4 current,
+                       __vector4 next, __vector4 direction)
+{
+    __vector4 outgoing;
+    __vector4 incoming;
+    __vector4 dot;
+    __vector4 smoothed;
+
+    outgoing = Normalize3(__vsubfp(next, current));
+    incoming = Normalize3(__vsubfp(current, previous));
+    dot = __vmsum3fp(outgoing, direction);
+    if (dot.vector4_f32[0] < lbl_8207F4EC) {
+        *out = *fn_82A03D08(&smoothed, path, previous, current, next, direction);
+        return out;
+    }
+    dot = __vmsum3fp(incoming, outgoing);
+    if (dot.vector4_f32[0] > 0.9f) {
+        *out = *fn_82A03D08(&smoothed, path, previous, current, next, direction);
+        return out;
+    }
+    *out = next;
+    return out;
 }

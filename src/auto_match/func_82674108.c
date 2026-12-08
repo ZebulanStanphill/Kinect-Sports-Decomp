@@ -1,44 +1,23 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Pair_82674108 {
+    unsigned char first[0x80];  /* 0x00 */
+    unsigned char second[0x80]; /* 0x80 */
+} Pair_82674108;
 
-extern void fn_8251F718();
-extern void fn_8251FB08();
-extern int fn_8251FBA8();
-extern int fn_8268AB00();
+extern Pair_82674108 *fn_8251F718(void *source);
+extern unsigned int fn_8251FBA8(void);
+extern void fn_8251FB08(void *data);
+extern unsigned char fn_8268AB00(void *self, void *first, void *second, unsigned int count, float scale);
 
-double fn_82674108(unsigned int r3, unsigned int r4)
+unsigned int fn_82674108(void *self, void *source)
 {
-    __declspec(align(16)) unsigned char stack_buf[272];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r11, r27, r28, r29, r30, r31;
-    double f1, f31;
-
-    *(double *)((stack + (-56))) = (double)(f31);
-    r27 = r3;
-    r3 = r4;
-    fn_8251F718(r3);
-    r28 = r3;
-    r3 = (unsigned int)fn_8251FBA8(r3);
-    r30 = (r3 >> 8);
-    r29 = 1;
-    r31 = r28;
-    if (((r30) == (0))) goto L_82674178;
-L_82674144:
-    r6 = 16;
-    f1 = f31;
-    r5 = r31 + (128);
-    r4 = r31;
-    r3 = r27;
-    r3 = (unsigned int)fn_8268AB00(r3, r4, r5, r6, f1);
-    r11 = (r3 & 0xFFu);
-    r31 = r31 + (256);
-    r11 = (unsigned int)(0 - (int)r11);
-    r30 = r30 + (-1);
-    r29 = (r11 & r29);
-    if (((r30) != (0))) goto L_82674144;
-L_82674178:
-    r3 = r28;
-    fn_8251FB08();
-    r3 = r29;
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return f1;
+    Pair_82674108 *pairs = fn_8251F718(source);
+    unsigned int count = fn_8251FBA8() / sizeof(Pair_82674108);
+    unsigned int result = 1;
+    Pair_82674108 *pair = pairs;
+    unsigned int i;
+    for (i = 0; i < count; i++, pair++) {
+        result &= fn_8268AB00(self, pair->first, pair->second, 16, 1.0f) ? -1 : 0;
+    }
+    fn_8251FB08(pairs);
+    return result;
 }

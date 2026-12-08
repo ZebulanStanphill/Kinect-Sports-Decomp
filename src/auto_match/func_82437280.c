@@ -1,75 +1,82 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Player_82437280 {
+    char pad00[0x2c];
+    int id; /* 0x2c */
+} Player_82437280;
 
-extern int fn_8242C1B8();
-extern int fn_8242C410();
-extern int fn_8243E700();
+typedef struct Entry_82437280 {
+    int id;
+    char pad04[0x58];
+} Entry_82437280;
 
-void fn_82437280(unsigned int r3)
+typedef struct EntryVec_82437280 {
+    Entry_82437280 *begin;
+    Entry_82437280 *end;
+    Entry_82437280 *last;
+} EntryVec_82437280;
+
+typedef struct Track_82437280 {
+    char pad00[0x18];
+} Track_82437280;
+
+typedef struct Match_82437280 {
+    void *session;
+    char pad004[0x120];
+    EntryVec_82437280 entries; /* 0x124 */
+    char pad130[0x8];
+    Track_82437280 *tracks; /* 0x138 */
+    char pad13c[0xc];
+    unsigned int trackCount; /* 0x148 */
+} Match_82437280;
+
+typedef struct Self_82437280 {
+    char pad00[0x40];
+    Match_82437280 *match; /* 0x40 */
+} Self_82437280;
+
+extern Player_82437280 *fn_8242C1B8(void *session);
+extern int fn_8242C410(void *session);
+extern int fn_8243E700(Track_82437280 *track, int id, int flags);
+
+static __forceinline unsigned int Size(EntryVec_82437280 *v)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    return v->end - v->begin;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_8242C1B8(r3);
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r6 = r3;
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (328))));
-    r11 = r26 + (1);
-    if (((r11) <= (1))) goto L_82437374;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (296))));
-    r8 = 92;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (292))));
-    r11 = r27 + (292);
-    r9 = 0;
-    r10 = r10 - r7;
-    if (0) goto L_8243730C;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
-    r10 = 0;
-L_824372DC:
-    r5 = (unsigned int)(*(const unsigned int *)((r11)));
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r10))));
-    if (((r5) == (r7))) goto L_82437380;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = r9 + (1);
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 + (92);
-    r5 = r5 - r4;
-    r5 = (unsigned int)((int)r5 / (int)r8);
-    if (((r9) < (r5))) goto L_824372DC;
-L_8243730C:
-    r11 = 1;
-L_82437310:
-    if (((r11) != (1))) goto L_82437374;
-    r3 = (unsigned int)(*(const unsigned int *)((r27)));
-    r3 = (unsigned int)fn_8242C410(r3);
-    r29 = r3;
-    if (((r26) == (0))) goto L_82437368;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (44))));
-    r28 = 0;
-    r31 = 0;
-L_82437338:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (312))));
-    r5 = 0;
-    r4 = r30;
-    r3 = r11 + r31;
-    r3 = (unsigned int)fn_8243E700(r3, r4, r5);
-    if (((int)(r29) < (int)(r3))) goto L_82437358;
-    r29 = r3;
-L_82437358:
-    r28 = r28 + (1);
-    r31 = r31 + (24);
-    if (((r28) < (r26))) goto L_82437338;
-L_82437368:
-    r3 = 1;
-    if (((r29) > (1))) goto L_82437378;
-L_82437374:
-    r3 = 0;
-L_82437378:
-    return;
-L_82437380:
-    r11 = r9 + (1);
-    goto L_82437310;
+static __forceinline unsigned int FindRank(EntryVec_82437280 *entries, int id)
+{
+    unsigned int i;
+
+    for (i = 0; i < Size(entries); i++) {
+        if (entries->begin[i].id == id) {
+            return i + 1;
+        }
+    }
+    return 1;
+}
+
+int fn_82437280(Self_82437280 *self)
+{
+    Player_82437280 *player;
+    Match_82437280 *match;
+    unsigned int count;
+    unsigned int i;
+    int best;
+    int score;
+
+    player = fn_8242C1B8(self->match->session);
+    match = self->match;
+    count = match->trackCount;
+    if (count + 1 > 1 && FindRank(&match->entries, player->id) == 1) {
+        best = fn_8242C410(match->session);
+        for (i = 0; i < count; i++) {
+            score = fn_8243E700(&match->tracks[i], player->id, 0);
+            if (best >= score) {
+                best = score;
+            }
+        }
+        if ((unsigned int)best > 1) {
+            return 1;
+        }
+    }
+    return 0;
 }

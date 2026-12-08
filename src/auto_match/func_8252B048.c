@@ -1,63 +1,74 @@
-extern unsigned int fStack_28;
-extern unsigned int fStack_2c;
-extern unsigned int fStack_30;
-extern int fn_8252CBF8();
-extern int fn_82552F88();
-extern unsigned int lbl_8218E8FC;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Position_8252B048 {
+    float x, y, z, w;
+} Position_8252B048;
 
+typedef struct Speed_8252B048 {
+    char pad[0x48];
+    float speed;
+    float elapsed;
+    int alternate;
+    float otherSpeed;
+    int direction;
+} Speed_8252B048;
 
-void fn_8252B048(double param_1,double param_2,int param_3,int param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,int param_7,int param_8)
+typedef struct Motion_8252B048 {
+    char pad[0x20];
+    Speed_8252B048 speed;
+} Motion_8252B048;
 
+typedef struct State_8252B048 {
+    char pad[0x8c0];
+    Motion_8252B048 *motion;
+} State_8252B048;
+
+extern const float ltcg_pool_0_0f, lbl_8218E8FC, lbl_821CA45C[];
+extern const Position_8252B048 lbl_82196290;
+extern void fn_82552F88(int, Position_8252B048 *);
+extern void fn_8252CBF8(State_8252B048 *, const Position_8252B048 *, double, int);
+
+void fn_8252B048(State_8252B048 *self, int enabled, int id, void *context, int forward, int alternate,
+                 float speed, float otherSpeed)
 {
-  int iVar1;
-  float fVar2;
-  unsigned int uVar3;
-  double dVar4;
-  float fStack_30;
-  float fStack_2c;
-  float fStack_28;
-  
-  iVar1 = *(int *)(param_3 + 0x8c0);
-  if (iVar1 != 0) {
-    if (param_4 == 0) {
-      dVar4 = (double)fn_8252CBF8((double)ltcg_pool_0_0f,param_3,0xffffffff82196290,param_5,0);
-      if ((double)*(float *)(iVar1 + 0x68) == dVar4) {
-        *(float *)(iVar1 + 0x6c) = (float)dVar4;
-      }
-      *(float *)(iVar1 + 0x68) = (float)dVar4;
-      *(float *)(iVar1 + 0x74) = (float)dVar4;
-      *(unsigned int *)(iVar1 + 0x70) = 0;
-      *(unsigned int *)(iVar1 + 0x78) = 1;
+    Motion_8252B048 *motion = self->motion;
+    if (motion != 0) {
+        Speed_8252B048 *motionSpeed = &motion->speed;
+        if (enabled != 0) {
+            Position_8252B048 position;
+            float scale;
+            float zero;
+            int direction = 1;
+            fn_82552F88(id, &position);
+            scale = lbl_8218E8FC;
+            position.x *= scale;
+            position.y *= scale;
+            position.z *= scale;
+            fn_8252CBF8(self, &position, lbl_821CA45C[1], forward);
+            zero = ltcg_pool_0_0f;
+            if (motionSpeed->speed == zero) {
+                motionSpeed->elapsed = zero;
+            }
+            motionSpeed->speed = (float)speed;
+            if (alternate != 0) {
+                motionSpeed->otherSpeed = (float)otherSpeed;
+                motionSpeed->alternate = 1;
+            } else {
+                motionSpeed->otherSpeed = zero;
+                motionSpeed->alternate = 0;
+            }
+            if (!forward) {
+                direction = -1;
+            }
+            motionSpeed->direction = direction;
+        } else {
+            float zero = ltcg_pool_0_0f;
+            fn_8252CBF8(self, &lbl_82196290, zero, 0);
+            if (motionSpeed->speed == zero) {
+                motionSpeed->elapsed = zero;
+            }
+            motionSpeed->speed = zero;
+            motionSpeed->otherSpeed = zero;
+            motionSpeed->alternate = 0;
+            motionSpeed->direction = 1;
+        }
     }
-    else {
-      fn_82552F88(param_5,&fStack_30);
-      fStack_30 = fStack_30 * lbl_8218E8FC;
-      fStack_2c = fStack_2c * lbl_8218E8FC;
-      fStack_28 = fStack_28 * lbl_8218E8FC;
-      fn_8252CBF8((double)lbl_821CA460,param_3,&fStack_30);
-      fVar2 = ltcg_pool_0_0f;
-      if (*(float *)(iVar1 + 0x68) == ltcg_pool_0_0f) {
-        *(float *)(iVar1 + 0x6c) = ltcg_pool_0_0f;
-      }
-      *(float *)(iVar1 + 0x68) = (float)param_1;
-      uVar3 = 1;
-      if (param_8 == 0) {
-        *(float *)(iVar1 + 0x74) = fVar2;
-        *(unsigned int *)(iVar1 + 0x70) = 0;
-      }
-      else {
-        *(float *)(iVar1 + 0x74) = (float)param_2;
-        *(unsigned int *)(iVar1 + 0x70) = 1;
-      }
-      if (param_7 == 0) {
-        uVar3 = 0xffffffff;
-      }
-      *(unsigned int *)(iVar1 + 0x78) = uVar3;
-    }
-  }
-  return;
 }
-

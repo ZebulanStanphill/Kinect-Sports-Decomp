@@ -1,20 +1,28 @@
-extern unsigned int *auStack_5c0;
-extern int XMemSet();
-extern unsigned int uStack_48;
+extern double __fcfid(double value);
+extern void *XMemSet(void *destination, int value, unsigned int size);
+extern void fn_829DE178(void *image, void *pixels, int *rect, int mode, int flags, __int64 *bins);
 
-
-unsigned __int64 fn_829DE440(int param_1,int param_2,int *param_3,int param_4)
-
+int fn_829DE440(void *image, void *pixels, int *rect, float *output, int mode, int flags)
 {
-  unsigned char auStack_5c0 [1400];
-  unsigned __int64 uStack_48;
-  
-  if ((((param_1 != 0) && (param_2 != 0)) && (param_3 != (int *)0x0)) &&
-     (((param_4 != 0 && (*param_3 < param_3[2])) && (param_3[1] < param_3[3])))) {
-    uStack_48 = 0;
-                    /* WARNING: Subroutine does not return */
-    XMemSet(auStack_5c0,0,0x578);
-  }
-  return 0xffffffff80070057;
-}
+    union {
+        __int64 value[176];
+        double real[176];
+    } bins;
 
+    double scale;
+    int index;
+    if (image != 0 && pixels != 0 && rect != 0 && output != 0 && rect[0] < rect[2] && rect[1] < rect[3]) {
+        bins.value[175] = 0;
+        XMemSet(&bins, 0, 0x578);
+        fn_829DE178(image, pixels, rect, mode, flags, bins.value);
+        if (bins.value[175] == 0) {
+            return 0x80004005;
+        }
+        scale = 1.0 / (double)bins.value[175];
+        for (index = 0; index < 175; ++index) {
+            output[index] = (float)(__fcfid(bins.real[index]) * scale);
+        }
+        return 0;
+    }
+    return 0x80070057;
+}

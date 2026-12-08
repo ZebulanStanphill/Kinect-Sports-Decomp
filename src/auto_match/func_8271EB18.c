@@ -1,45 +1,52 @@
-extern int fn_8267C498();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82697610();
-extern int fn_826A7398();
-extern int fn_82711FA8();
+typedef struct Shape_8271EB18 Shape_8271EB18;
+typedef struct ShapeVtbl_8271EB18 {
+    void *pad[0x9c / 4];
+    int (*getType)(Shape_8271EB18 *self);
+    void *pad2[(0x154 - 0xa0) / 4];
+    void (*setRange)(Shape_8271EB18 *self, unsigned int lo, unsigned int hi);
+} ShapeVtbl_8271EB18;
+struct Shape_8271EB18 {
+    ShapeVtbl_8271EB18 *vt;
+};
+typedef struct ShapeRef_8271EB18 {
+    Shape_8271EB18 *p;
+} ShapeRef_8271EB18;
 
+typedef struct Call_8271EB18 {
+    int pad0;
+    char *result;
+    char pad8[0x10];
+    unsigned int env;
+    int argc;
+} Call_8271EB18;
 
-void fn_8271EB18(int param_1)
+extern void fn_8267C498(void *p);
+extern int fn_826957D0(Call_8271EB18 *call, int index);
+extern void fn_826959C8(char *result);
+extern unsigned int fn_82697610(int value, unsigned int env);
+extern int fn_826A7398(unsigned int env);
+extern void fn_82711FA8(ShapeRef_8271EB18 *out, int id);
 
+void fn_8271EB18(Call_8271EB18 *call)
 {
-  unsigned char *puVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  int *apiStack_30 [12];
-  
-  puVar1 = *(unsigned char **)(param_1 + 4);
-  fn_826959C8(puVar1);
-  uVar5 = 0;
-  *puVar1 = 0;
-  if (*(int *)(param_1 + 0x18) != 0) {
-    uVar3 = fn_826A7398();
-    fn_82711FA8(apiStack_30,uVar3);
-    if (apiStack_30[0] != (int *)0x0) {
-      iVar4 = (**(int (***)())(*apiStack_30[0] + 0x9c))(apiStack_30[0]);
-      if (iVar4 == 4) {
-        uVar3 = 0x7fffffff;
-        if (1 < *(int *)(param_1 + 0x1c)) {
-          uVar2 = *(unsigned int *)(param_1 + 0x18);
-          uVar5 = fn_826957D0(param_1,0,0x7fffffff);
-          uVar5 = fn_82697610(uVar5,uVar2);
-          uVar2 = *(unsigned int *)(param_1 + 0x18);
-          uVar3 = fn_826957D0(param_1,1);
-          uVar3 = fn_82697610(uVar3,uVar2);
+    char *result = call->result;
+    fn_826959C8(result);
+    *result = 0;
+    if (call->env != 0) {
+        ShapeRef_8271EB18 ref;
+        unsigned int lo = 0;
+        fn_82711FA8(&ref, fn_826A7398(call->env));
+        if (ref.p != 0) {
+            Shape_8271EB18 *shape = ref.p;
+            if (ref.p->vt->getType(ref.p) == 4) {
+                unsigned int hi = 0x7fffffff;
+                if (call->argc >= 2) {
+                    lo = fn_82697610(fn_826957D0(call, 0), call->env);
+                    hi = fn_82697610(fn_826957D0(call, 1), call->env);
+                }
+                shape->vt->setRange(shape, lo, hi);
+            }
+            fn_8267C498(shape);
         }
-        (**(int (***)())(*apiStack_30[0] + 0x154))(apiStack_30[0],uVar5,uVar3);
-      }
-      fn_8267C498(apiStack_30[0]);
     }
-  }
-  return;
 }
-

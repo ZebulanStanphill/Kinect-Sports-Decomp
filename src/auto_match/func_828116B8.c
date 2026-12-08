@@ -1,9 +1,8 @@
-extern unsigned int lbl_83156E70;
+extern unsigned char lbl_83156E70;
 
-
-unsigned char fn_828116B8(int param_1,unsigned int param_2)
-
+unsigned char fn_828116B8(const unsigned char *data, unsigned int bit)
 {
-  return (&lbl_83156E70)[param_2 & 7] & *(unsigned char *)((param_2 >> 3) + param_1);
+    unsigned char mask = (&lbl_83156E70)[bit & 7];
+    unsigned int index = bit >> 3;
+    return data[index] & mask;
 }
-

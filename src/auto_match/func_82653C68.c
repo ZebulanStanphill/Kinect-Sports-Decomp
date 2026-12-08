@@ -1,90 +1,92 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82653BE8();
-extern int Sleep();
+/* Dumps the GPU status registers after a hang: the RBBM_STATUS bits, the sideband
+   registers and the five debug buses. */
+typedef struct GpuAccess_82653C68 {
+    void *log;
+    unsigned int (*ReadRegister)(unsigned int reg);             /* 0x4 */
+    void (*WriteRegister)(unsigned int reg, unsigned int value); /* 0x8 */
+} GpuAccess_82653C68;
 
+typedef struct StatusBit_82653C68 {
+    unsigned int mask;
+    const char *name;
+} StatusBit_82653C68;
 
-void fn_82653C68(int param_1)
+typedef struct Register_82653C68 {
+    unsigned int reg;
+    const char *name;
+} Register_82653C68;
 
+typedef struct StatusTables_82653C68 {
+    int pad0[2];
+    StatusBit_82653C68 bits[11];     /* 0x08 */
+    Register_82653C68 sideband[30]; /* 0x60 */
+} StatusTables_82653C68;
+
+typedef struct DebugBus_82653C68 {
+    unsigned int selectReg; /* 0x00 */
+    unsigned int dataReg;   /* 0x04 */
+    unsigned int select;    /* 0x08 */
+    unsigned int shift;     /* 0x0c */
+    unsigned int count;     /* 0x10 */
+    const char *name;       /* 0x14 */
+} DebugBus_82653C68;
+
+extern StatusTables_82653C68 lbl_831BE888;
+extern DebugBus_82653C68 lbl_831BE9D8[5];
+extern const char lbl_82196824[];
+
+extern void fn_82653BE8(GpuAccess_82653C68 *self, const char *fmt, ...);
+extern int xboxkrnl_sprintf(char *buf, const char *fmt, ...);
+extern unsigned int strlen(const char *s);
+extern void __stdcall Sleep(unsigned long ms);
+
+void fn_82653C68(GpuAccess_82653C68 *self)
 {
-  char cVar1;
-  bool bVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  char *pcVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  char acStack_120 [288];
-  
-  uVar3 = (**(int (***)())(param_1 + 4))(0x5d0);
-  bVar2 = false;
-  fn_82653BE8(param_1,0xffffffff821cc818,0xffffffff821cc80c,uVar3);
-  lVar7 = 0xb;
-  puVar9 = (unsigned int *)0x831be894;
-  do {
-    if (((unsigned int)puVar9[-1] & uVar3) != 0) {
-      if (bVar2) {
-        fn_82653BE8(param_1,0xffffffff82196824);
-      }
-      fn_82653BE8(param_1,*puVar9);
-      bVar2 = true;
-    }
-    lVar7 = lVar7 + -1;
-    puVar9 = puVar9 + 2;
-  } while (lVar7 != 0);
-  if (!bVar2) {
-    fn_82653BE8(param_1,0xffffffff821cc82c);
-  }
-  fn_82653BE8(param_1,0xffffffff821cc840);
-  (**(int (***)())(param_1 + 8))(0xf11,0);
-  Sleep(1);
-  uVar4 = (**(int (***)())(param_1 + 4))(0xf12);
-  fn_82653BE8(param_1,0xffffffff821cc858,0xffffffff821cc844,uVar4);
-  lVar7 = 0x1e;
-  puVar9 = (unsigned int *)0x831be8e4;
-  do {
-    uVar4 = (**(int (***)())(param_1 + 4))(puVar9[1]);
-    puVar9 = puVar9 + 2;
-    fn_82653BE8(param_1,0xffffffff821cc858,*puVar9,uVar4);
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  puVar10 = (unsigned int *)0x831be9e8;
-  lVar7 = 5;
-  do {
-    fn_82653BE8(param_1,0xffffffff821cc86c);
-    uVar3 = 0;
-    if (*puVar10 != 0) {
-      do {
-        xboxkrnl_sprintf(acStack_120,"%s 0x%02x: ",(unsigned __int64)puVar10[1],uVar3);
-        uVar8 = uVar3 + 8;
-        while( true ) {
-          uVar5 = (unsigned __int64)*puVar10;
-          if ((uVar8 & 0xffffffff) < (unsigned __int64)*puVar10) {
-            uVar5 = uVar8;
-          }
-          if ((uVar5 & 0xffffffff) <= (uVar3 & 0xffffffff)) break;
-          (**(int (***)())(param_1 + 8))(puVar10[-4],(int)uVar3 << (puVar10[-1] & 0x3f) | puVar10[-2]);
-          Sleep(1);
-          uVar4 = (**(int (***)())(param_1 + 4))(puVar10[-3]);
-          pcVar6 = acStack_120;
-          do {
-            cVar1 = *pcVar6;
-            pcVar6 = pcVar6 + 1;
-          } while (cVar1 != '\0');
-          xboxkrnl_sprintf(pcVar6 + (int)(acStack_120 + (-1 - (int)acStack_120)),"%08x ",uVar4);
-          uVar3 = uVar3 + 1;
-        }
-        fn_82653BE8(param_1,0xffffffff821cc884,acStack_120);
-        uVar3 = uVar8;
-      } while ((uVar8 & 0xffffffff) < (unsigned __int64)*puVar10);
-    }
-    lVar7 = lVar7 + -1;
-    puVar10 = puVar10 + 6;
-  } while (lVar7 != 0);
-  return;
-}
+    char line[0x120];
+    unsigned int status;
+    unsigned int i;
+    unsigned int j;
+    unsigned int end;
+    int any;
 
+    status = self->ReadRegister(0x5d0);
+    fn_82653BE8(self, "   %25s: 0x%08x (", "RBBM_STATUS", status);
+    any = 0;
+    for (i = 0; i < 11; i++) {
+        if (lbl_831BE888.bits[i].mask & status) {
+            if (any) {
+                fn_82653BE8(self, lbl_82196824);
+            }
+            fn_82653BE8(self, lbl_831BE888.bits[i].name);
+            any = 1;
+        }
+    }
+    if (!any) {
+        fn_82653BE8(self, "CPU Synchronization");
+    }
+    fn_82653BE8(self, ")\n");
+
+    self->WriteRegister(0xf11, 0);
+    Sleep(1);
+    fn_82653BE8(self, "   %25s: 0x%08x\n", "RB_SIDEBAND_DATA[0]", self->ReadRegister(0xf12));
+    for (i = 0; i < 30; i++) {
+        fn_82653BE8(self, "   %25s: 0x%08x\n", lbl_831BE888.sideband[i].name,
+                    self->ReadRegister(lbl_831BE888.sideband[i].reg));
+    }
+
+    for (i = 0; i < 5; i++) {
+        DebugBus_82653C68 *bus = &lbl_831BE9D8[i];
+
+        fn_82653BE8(self, "\n");
+        for (j = 0; j < bus->count; j = end) {
+            xboxkrnl_sprintf(line, "%s 0x%02x: ", bus->name, j);
+            end = j + 8;
+            for (; j < (end < bus->count ? end : bus->count); j++) {
+                self->WriteRegister(bus->selectReg, (j << bus->shift) | bus->select);
+                Sleep(1);
+                xboxkrnl_sprintf(line + strlen(line), "%08x ", self->ReadRegister(bus->dataReg));
+            }
+            fn_82653BE8(self, "%s\n", line);
+        }
+    }
+}

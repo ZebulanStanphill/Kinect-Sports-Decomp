@@ -1,145 +1,140 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_82E76D10();
-extern unsigned char fn_82E76DC8();
-extern int fn_82E76E10();
-extern int fn_82E779A0();
-extern int fn_82E77F20();
-extern int fn_82E78690();
-extern int fn_82E79760();
-extern unsigned int fn_82E798F8();
-extern int fn_82E79B28();
-extern int fn_82EEB658();
-extern int fn_82EEB7A8();
-extern int memcpy();
-extern int memset();
+#pragma pack(push, 1)
+typedef struct Entry_82E7AE00 {
+    unsigned short id;          /* 0x0 */
+    char pad2[0x13 - 0x2];
+    unsigned long time;         /* 0x13 */
+    char pad17[0x1f - 0x17];
+    unsigned short level;       /* 0x1f */
+    unsigned long created;      /* 0x21 */
+    unsigned char name[0x100];  /* 0x25 */
+    char pad125[0x12c - 0x125];
+    int linked;                 /* 0x12c */
+    unsigned char depth;        /* 0x130 */
+    char pad131[0x148 - 0x131];
+} Entry_82E7AE00;
+#pragma pack(pop)
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Owner_82E7AE00 {
+    char pad0[0x146];
+    unsigned short count;       /* 0x146 */
+    unsigned long lastTime;     /* 0x148 */
+    char pad14c[0x152 - 0x14c];
+    unsigned char lowLatency;   /* 0x152 */
+    char pad153[0x154 - 0x153];
+    int started;                /* 0x154 */
+    char pad158[0x160 - 0x158];
+    unsigned long restart;      /* 0x160 */
+    char pad164[0x168 - 0x164];
+    unsigned long lag;          /* 0x168 */
+    char pad16c[0x170 - 0x16c];
+    unsigned char modeA;        /* 0x170 */
+    unsigned char modeB;        /* 0x171 */
+    char pad172[0x178 - 0x172];
+    char entries[0x1e4 - 0x178]; /* 0x178 */
+    char pool[4];               /* 0x1e4 */
+} Owner_82E7AE00;
 
-int fn_82E7AE00(void *param_1,ulonglong param_2,undefined8 param_3,int param_4)
+extern void fn_82EEB658(void *pool, Entry_82E7AE00 **out);
+extern void fn_82EEB7A8(void *pool, Entry_82E7AE00 *entry);
+extern long fn_82E779A0(Owner_82E7AE00 *owner, unsigned short id, void *arg, unsigned short *level,
+                        unsigned char *name, int size);
+extern unsigned long fn_82E76D10(Owner_82E7AE00 *owner);
+extern int fn_82E78690(void *entries, int index, Entry_82E7AE00 **out);
+extern int fn_82E76E10(Owner_82E7AE00 *owner, Entry_82E7AE00 *prev, Entry_82E7AE00 *entry);
+extern int fn_82E76DC8(Owner_82E7AE00 *owner, Entry_82E7AE00 *entry);
+extern long fn_82E79760(Owner_82E7AE00 *owner, void *node);
+extern long fn_82E79B28(Owner_82E7AE00 *owner);
+extern unsigned long fn_82E798F8(Owner_82E7AE00 *owner);
+extern int fn_82E77F20(void *entries, Entry_82E7AE00 *entry, void **node);
 
+long fn_82E7AE00(Owner_82E7AE00 *owner, const void *data, void *arg, int follow)
 {
-  char cVar1;
-  undefined2 *puVar2;
-  int iVar3;
-  uchar uVar5;
-  uint uVar4;
-  ulonglong uVar6;
-  uint uVar7;
-  undefined2 *puVar8;
-  undefined2 *puStack_50;
-  uint uStack_4c;
-  
-  if ((param_2 & 0xffffffff) == 0) {
-    return -0x7ff8ffa9;
-  }
-  puStack_50 = (undefined2 *)0x0;
-  fn_82EEB658((void *)((int)param_1 + 0x1e4),&puStack_50);
-  puVar2 = puStack_50;
-  if (puStack_50 == (undefined2 *)0x0) {
-    return -0x7ff8fff2;
-  }
-  memset(puStack_50,0,0x148);
-  memcpy(puVar2,param_2,0x125);
-  puVar8 = (undefined2 *)((int)puVar2 + 0x1f);
-  iVar3 = fn_82E779A0(param_1,*puVar2,param_3,puVar8,(int)puVar2 + 0x25,0x100);
-  if (iVar3 < 0) goto LAB_82e7afb8;
-  iVar3 = fn_82E76D10(param_1);
-  *(int *)((int)puVar2 + 0x21) = iVar3;
-  uVar6 = 0;
-  if (*(ushort *)((int)param_1 + 0x146) != 0) {
-    iVar3 = fn_82E78690((int)param_1 + 0x178,*(ushort *)((int)param_1 + 0x146) - 1,&uStack_4c);
-    uVar6 = -(ulonglong)(iVar3 != 0) & (ulonglong)uStack_4c;
-  }
-  if (param_4 == 0) {
-LAB_82e7af40:
-    if (((uVar6 & 0xffffffff) != 0) && (*(int *)((int)param_1 + 0x154) == 0)) {
-      *(undefined4 *)((int)param_1 + 0x154) = 1;
-      *(undefined1 *)((int)param_1 + 0x170) = 2;
-      *(undefined1 *)((int)param_1 + 0x171) = 2;
-      iVar3 = fn_82E79760(param_1,0);
-      if ((iVar3 < 0) || (iVar3 = fn_82E79B28(param_1), iVar3 < 0)) goto LAB_82e7afb8;
+    void *node;
+    Entry_82E7AE00 *slot;
+    Entry_82E7AE00 *entry;
+    Entry_82E7AE00 *prev;
+    unsigned long now;
+    unsigned long limit;
+    long hr;
+
+    if (data == 0)
+        return 0x80070057;
+    slot = 0;
+    fn_82EEB658(owner->pool, &slot);
+    entry = slot;
+    if (entry == 0) {
+        hr = 0x8007000E;
+        goto done;
     }
-  }
-  else {
-    iVar3 = fn_82E76E10(param_1,(void *)uVar6,puVar2);
-    if (iVar3 == 0) {
-      uVar5 = fn_82E76DC8(param_1,puVar2);
-      if (uVar5 != '\0') {
-        *(undefined4 *)(puVar2 + 0x96) = 1;
-        *(undefined1 *)(puVar2 + 0x98) = 0;
-        *puVar8 = 1;
-      }
-      goto LAB_82e7af40;
+    memset(entry, 0, sizeof(Entry_82E7AE00));
+    memcpy(entry, data, 0x125);
+    hr = fn_82E779A0(owner, entry->id, arg, &entry->level, entry->name, 0x100);
+    if (hr < 0)
+        goto fail;
+    entry->created = fn_82E76D10(owner);
+    prev = 0;
+    if (owner->count != 0) {
+        int last = owner->count - 1;
+        prev = fn_82E78690(owner->entries, last, (Entry_82E7AE00 **)&node) ? (Entry_82E7AE00 *)node : 0;
     }
-    *(undefined4 *)(puVar2 + 0x96) = 1;
-    cVar1 = *(char *)((int)uVar6 + 0x130);
-    *puVar8 = 0;
-    *(char *)(puVar2 + 0x98) = cVar1 + '\x01';
-  }
-  uVar4 = fn_82E798F8(param_1);
-  *(uint *)((int)puVar2 + 0x13) = uVar4;
-  uStack_4c = 0;
-  iVar3 = fn_82E77F20((void *)((int)param_1 + 0x178),(int)puVar2,&uStack_4c);
-  if (iVar3 != 0) {
-    *(short *)((int)param_1 + 0x146) = *(short *)((int)param_1 + 0x146) + 1;
-    iVar3 = fn_82E79760(param_1,uStack_4c);
-    if (iVar3 < 0) {
-      return iVar3;
-    }
-    uVar4 = fn_82E798F8(param_1);
-    if (*(int *)((int)param_1 + 0x160) == 0) {
-      if (*(uint *)((int)param_1 + 0x148) < uVar4) {
-        *(undefined4 *)((int)param_1 + 0x168) = 0;
-      }
-      else {
-        uVar7 = *(uint *)((int)param_1 + 0x148) - uVar4;
-        *(uint *)((int)param_1 + 0x168) = uVar7;
-        if (((param_4 != 0) && (uVar7 < 0xff)) && (*(char *)((int)param_1 + 0x152) != '\x01')) {
-          *(undefined1 *)((int)param_1 + 0x152) = 1;
-          iVar3 = fn_82E79B28(param_1);
-          if (iVar3 < 0) {
-            return iVar3;
-          }
+    if (follow != 0) {
+        if (fn_82E76E10(owner, prev, entry) != 0) {
+            entry->linked = 1;
+            entry->depth = prev->depth + 1;
+            entry->level = 0;
+            goto insert;
         }
-      }
+        if (fn_82E76DC8(owner, entry) != 0) {
+            entry->linked = 1;
+            entry->depth = 0;
+            entry->level = 1;
+        }
     }
-    else {
-      *(uint *)((int)param_1 + 0x160) = uVar4;
-      *(uint *)((int)param_1 + 0x148) = uVar4;
+    if (prev != 0 && owner->started == 0) {
+        owner->started = 1;
+        owner->modeA = 2;
+        owner->modeB = 2;
+        hr = fn_82E79760(owner, 0);
+        if (hr < 0)
+            goto fail;
+        hr = fn_82E79B28(owner);
+        if (hr < 0)
+            goto fail;
     }
-    if (*(int *)((int)param_1 + 0x160) == 0) {
-      uVar7 = *(uint *)((int)param_1 + 0x148);
+insert:
+    entry->time = fn_82E798F8(owner);
+    node = 0;
+    if (fn_82E77F20(owner->entries, entry, &node) == 0) {
+        hr = 0x8007000E;
+        goto fail;
     }
-    else {
-      uVar7 = 64000;
+    owner->count++;
+    hr = fn_82E79760(owner, node);
+    if (hr < 0)
+        goto done;
+    now = fn_82E798F8(owner);
+    if (owner->restart > 0) {
+        owner->restart = now;
+        owner->lastTime = now;
+    } else if (now > owner->lastTime) {
+        owner->lag = 0;
+    } else {
+        owner->lag = owner->lastTime - now;
+        if (follow != 0 && owner->lag < 0xff && owner->lowLatency != 1) {
+            owner->lowLatency = 1;
+            hr = fn_82E79B28(owner);
+            if (hr < 0)
+                goto done;
+        }
     }
-    if (uVar4 <= uVar7) {
-      return iVar3;
-    }
-    return -0x3ff2c566;
-  }
-  iVar3 = -0x7ff8fff2;
-LAB_82e7afb8:
-  fn_82EEB7A8((void *)((int)param_1 + 0x1e4),puVar2);
-  return iVar3;
+    limit = owner->restart == 0 ? owner->lastTime : 0xfa00;
+    if (now > limit)
+        hr = 0xC00D3A9A;
+    goto done;
+fail:
+    fn_82EEB7A8(owner->pool, entry);
+done:
+    return hr;
 }

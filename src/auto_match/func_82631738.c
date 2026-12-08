@@ -1,76 +1,75 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Key_82631738 {
+    char data[0xc];
+} Key_82631738;
 
-extern int memcpy();
-extern int memset();
+typedef struct Track_82631738 {
+    int state; /* 0x0 */
+    char pad4[0x1c - 0x4];
+    Key_82631738 keys[32]; /* 0x1c */
+    int pad19C;
+} Track_82631738;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Channel_82631738 {
+    unsigned int dataOffset; /* 0x0 */
+    char pad4[0x18 - 0x4];
+    unsigned int first; /* 0x18 */
+    unsigned int count; /* 0x1c */
+} Channel_82631738;
 
-void fn_82631738(undefined4 *param_1,undefined4 param_2)
+typedef struct ChannelRef_82631738 {
+    int offset;         /* 0x0 */
+    unsigned int count; /* 0x4 */
+} ChannelRef_82631738;
 
+typedef struct Header_82631738 {
+    unsigned int flags; /* 0x0 */
+    char pad4[0x18 - 0x4];
+    ChannelRef_82631738 channels[2]; /* 0x18 */
+} Header_82631738;
+
+typedef struct Clip_82631738 {
+    int type;    /* 0x0 */
+    int version; /* 0x4 */
+    char pad8[0x14 - 0x8];
+    unsigned int mask; /* 0x14 */
+    char pad18[0x20 - 0x18];
+    char *data; /* 0x20 */
+    char pad24[0x28 - 0x24];
+    Track_82631738 tracks[2]; /* 0x28 */
+    Header_82631738 header;   /* 0x368 */
+} Clip_82631738;
+
+void *memset(void *dst, int value, unsigned int size);
+void *memcpy(void *dst, const void *src, unsigned int size);
+
+void fn_82631738(Clip_82631738 *self, char *data)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  longlong lVar5;
-  ulonglong uVar6;
-  undefined4 *puVar7;
-  int *piVar8;
-  uint *puVar9;
-  undefined4 *puVar10;
-  
-  memset(param_1,0,0x368);
-  param_1[8] = param_2;
-  *param_1 = 6;
-  param_1[1] = 1;
-  param_1[5] = 0xffff0000;
-  lVar5 = ((ulonglong)((param_1[0xda] & 0x20) == 0) ^ 1) + 1;
-  if (lVar5 != 0) {
-    puVar7 = param_1 + 10;
-    piVar8 = param_1 + 0xe0;
-    do {
-      iVar1 = *piVar8;
-      iVar2 = param_1[8];
-      iVar3 = *(int *)((int)param_1 + iVar1 + 0x368);
-      uVar6 = (ulonglong)*(uint *)((int)param_1 + iVar1 + 900);
-      puVar9 = (uint *)((int)param_1 +
-                       (*(int *)((int)param_1 + iVar1 + 0x380) + 9) * 4 + iVar1 + 0x368);
-      if (uVar6 != 0) {
-        puVar10 = puVar7 + 7;
-        do {
-          puVar4 = (undefined4 *)((*puVar9 & 0xfff) * 0xc + iVar2 + iVar3);
-          if (puVar10 != puVar4) {
-            memcpy(puVar10,puVar4,0xc);
-          }
-          uVar6 = uVar6 - 1;
-          puVar9 = puVar9 + 1;
-          puVar10 = puVar10 + 3;
-        } while (uVar6 != 0);
-      }
-      lVar5 = lVar5 + -1;
-      *puVar7 = 0xffffffff;
-      piVar8 = piVar8 + 2;
-      puVar7 = puVar7 + 0x68;
-    } while (lVar5 != 0);
-  }
-  return;
+    unsigned int count;
+    unsigned int i;
+    unsigned int j;
+
+    memset(self, 0, 0x368);
+    self->type = 6;
+    self->version = 1;
+    self->data = data;
+    self->mask = 0xffff0000;
+    count = (self->header.flags & 0x20) ? 2 : 1;
+    for (i = 0; i < count; i++) {
+        Channel_82631738 *channel =
+            (Channel_82631738 *)((char *)&self->header + self->header.channels[i].offset);
+        Key_82631738 *keys = (Key_82631738 *)(self->data + channel->dataOffset);
+        unsigned int *indices = (unsigned int *)channel + channel->first + 9;
+        unsigned int keyCount = channel->count;
+        Track_82631738 *track = &self->tracks[i];
+
+        for (j = 0; j < keyCount; j++) {
+            Key_82631738 *src = &keys[indices[j] & 0xfff];
+            Key_82631738 *dst = &track->keys[j];
+
+            if (dst != src) {
+                memcpy(dst, src, sizeof(Key_82631738));
+            }
+        }
+        track->state = -1;
+    }
 }

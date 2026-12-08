@@ -1,59 +1,46 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern int fn_82681B80();
-extern int fn_82696330();
-extern int fn_826972E0();
+typedef struct Value_827459D8 {
+    unsigned char type;
+    char data[15];
+} Value_827459D8;
 
+extern const char lbl_8200EAF0[];
+extern const char lbl_8200EAE8[];
+extern void fn_82681B80(void *object, void *context, const char *name, Value_827459D8 *value);
+extern double fn_826972E0(Value_827459D8 *value, void *context);
+extern void fn_82696330(Value_827459D8 *value);
 
-void fn_827459D8(__int64 param_1,__int64 param_2,double *param_3)
-
+void fn_827459D8(void *object, void *context, double *bounds)
 {
-  __int64 lVar1;
-  unsigned char *puVar2;
-  __int64 lVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [16];
-  unsigned char auStack_70 [16];
-  unsigned char auStack_60 [16];
-  unsigned char auStack_50 [16];
-  unsigned char auStack_40 [64];
-  
-  puVar2 = auStack_90;
-  lVar1 = param_2 + 0x78;
-  lVar3 = 4;
-  do {
-    puVar2 = puVar2 + 0x10;
-    *puVar2 = 0;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
-  param_1 = param_1 + 0x10;
-  fn_82681B80(param_1,lVar1,0xffffffff821ce358,auStack_80);
-  fn_82681B80(param_1,lVar1,0xffffffff821ce35c,auStack_70);
-  fn_82681B80(param_1,lVar1,0xffffffff8200eaf0,auStack_60);
-  fn_82681B80(param_1,lVar1,0xffffffff8200eae8,auStack_50);
-  dVar4 = (double)fn_826972E0(auStack_50,param_2);
-  dVar5 = (double)fn_826972E0(auStack_60,param_2);
-  dVar6 = (double)fn_826972E0(auStack_70,param_2);
-  dVar7 = (double)fn_826972E0(auStack_80,param_2);
-  param_3[3] = dVar6 + dVar4;
-  *param_3 = dVar7;
-  puVar2 = auStack_40;
-  param_3[1] = dVar6;
-  lVar1 = 3;
-  param_3[2] = dVar5 + dVar7;
-  do {
-    puVar2 = puVar2 + -0x10;
-    fn_82696330(puVar2);
-    lVar1 = lVar1 + -1;
-  } while (-1 < lVar1);
-  return;
-}
+    Value_827459D8 values[4];
+    Value_827459D8 *value;
+    int index;
+    void *memberContext = (char *)context + 0x78;
+    double x;
+    double y;
+    double width;
+    double height;
 
+    for (index = 0; index < 4; ++index) {
+        values[index].type = 0;
+    }
+    object = (char *)object + 0x10;
+    fn_82681B80(object, memberContext, "x", &values[0]);
+    fn_82681B80(object, memberContext, "y", &values[1]);
+    fn_82681B80(object, memberContext, lbl_8200EAF0, &values[2]);
+    fn_82681B80(object, memberContext, lbl_8200EAE8, &values[3]);
+    height = fn_826972E0(&values[3], context);
+    width = fn_826972E0(&values[2], context);
+    y = fn_826972E0(&values[1], context);
+    x = fn_826972E0(&values[0], context);
+    bounds[3] = y + height;
+    bounds[0] = x;
+    bounds[1] = y;
+    bounds[2] = width + x;
+
+    value = values + 4;
+    index = 3;
+    do {
+        --value;
+        fn_82696330(value);
+    } while (--index >= 0);
+}

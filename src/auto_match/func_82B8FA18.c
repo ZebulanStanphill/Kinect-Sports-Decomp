@@ -1,30 +1,22 @@
-extern int fn_8265C9E0();
+typedef struct { char pad0[8]; unsigned f8; char pad1[4]; int f10; int f14; char pad2[0x3c]; unsigned f54; void *f58; char pad3[0xc]; unsigned f68; } Obj_82B8FA18;
+extern void *fn_8265C9E0(unsigned n);
 
-
-unsigned __int64 fn_82B8FA18(int param_1,int param_2)
-
+int fn_82B8FA18(Obj_82B8FA18 *a, Obj_82B8FA18 *b)
 {
-  __int64 lVar1;
-  int iVar2;
-  
-  if ((*(int *)(param_1 + 8) != *(int *)(param_2 + 8)) && (*(int *)(param_1 + 8) != 4)) {
-    *(int *)(param_1 + 0x54) = *(int *)(param_2 + 8);
+  void *p;
+  unsigned sz;
+  if (a->f8 != b->f8 && a->f8 != 4) {
+    a->f54 = b->f8;
   }
-  if ((*(int *)(param_1 + 0x54) != 0) || (*(int *)(param_1 + 0x10) != 0)) {
-    lVar1 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x68) & 0xfffffff) << 4;
-    if (0xfffffff < *(unsigned int *)(param_1 + 0x68)) {
-      lVar1 = -1;
-    }
-    iVar2 = fn_8265C9E0(lVar1);
-    *(int *)(param_1 + 0x58) = iVar2;
-    if (iVar2 == 0) {
-      return 0xffffffff8007000e;
-    }
+  if (a->f54 != 0 || a->f10 != 0) {
+    if (a->f68 <= 0xfffffff) sz = a->f68 << 4; else sz = 0xffffffff;
+    p = fn_8265C9E0(sz);
+    a->f58 = p;
+    if (p == 0) return 0x8007000e;
   }
-  if ((*(int *)(param_1 + 0x10) != 0) && (*(int *)(param_2 + 0x10) != 0)) {
-    *(unsigned int *)(param_2 + 0x14) = 1;
-    *(unsigned int *)(param_1 + 0x14) = 1;
+  if (a->f10 != 0 && b->f10 != 0) {
+    b->f14 = 1;
+    a->f14 = 1;
   }
   return 0;
 }
-

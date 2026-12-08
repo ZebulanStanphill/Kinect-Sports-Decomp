@@ -1,26 +1,33 @@
-unsigned int fn_82A40BA8(int *param_1)
+typedef struct Item_82A40BA8 {
+    void *value;
+    struct Item_82A40BA8 *next;
+    struct Item_82A40BA8 *prev;
+} Item_82A40BA8;
 
+typedef struct Pool_82A40BA8 {
+    Item_82A40BA8 *free_list;
+    int pad[5];
+    Item_82A40BA8 *head;
+    Item_82A40BA8 *tail;
+    int count;
+} Pool_82A40BA8;
+
+void *fn_82A40BA8(Pool_82A40BA8 *p)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  
-  puVar1 = (unsigned int *)param_1[6];
-  if (puVar1 != (unsigned int *)0x0) {
-    iVar2 = puVar1[1];
-    uVar3 = *puVar1;
-    param_1[6] = iVar2;
-    if (iVar2 == 0) {
-      param_1[7] = 0;
+    Item_82A40BA8 *e = p->head;
+    if (e != 0) {
+        void *v = e->value;
+        Item_82A40BA8 *n = e->next;
+        p->head = n;
+        if (n != 0) {
+            n->prev = 0;
+        } else {
+            p->tail = 0;
+        }
+        e->next = p->free_list;
+        p->count--;
+        p->free_list = e;
+        return v;
     }
-    else {
-      *(unsigned int *)(iVar2 + 8) = 0;
-    }
-    puVar1[1] = *param_1;
-    *param_1 = (int)puVar1;
-    param_1[8] = param_1[8] + -1;
-    return uVar3;
-  }
-  return 0;
+    return 0;
 }
-

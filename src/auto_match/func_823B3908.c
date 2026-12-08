@@ -1,68 +1,73 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Result_823B3908 {
+    int a;          /* 0x00 */
+    int b;          /* 0x04 */
+    int handlers[3]; /* 0x08 */
+} Result_823B3908;
 
-extern int fn_822C9BF8();
-extern int fn_822DBD60();
-extern int fn_823B3808();
-extern int fn_82D7E470();
-extern unsigned int fn_823B39D8[];
-extern unsigned int lbl_831DE3C8[];
+typedef struct Binder_823B3908 {
+    void (*call)(void);       /* 0x0 */
+    Result_823B3908 *target;  /* 0x4 */
+    int unused;               /* 0x8 */
+} Binder_823B3908;
 
-void fn_823B3908(unsigned int r3, unsigned int r4)
+typedef struct Storage_823B3908 {
+    unsigned __int64 words[3];
+} Storage_823B3908;
+
+typedef struct Function_823B3908 {
+    unsigned int handler;     /* 0x0 */
+    int pad;
+    Storage_823B3908 storage; /* 0x8 */
+} Function_823B3908;
+
+typedef struct Owner_823B3908 {
+    char pad0[0x2a8];
+    void *events; /* 0x2a8 */
+} Owner_823B3908;
+
+extern char lbl_831DE3C8[];
+extern void fn_823B39D8(void);
+extern unsigned char fn_82D7E470(Binder_823B3908 *functor);
+extern Function_823B3908 *fn_823B3808(Function_823B3908 *self, Function_823B3908 *src);
+extern void fn_822C9BF8(void *events, int *handlers, Function_823B3908 *handler);
+extern void fn_822DBD60(Function_823B3908 *function);
+
+static __forceinline Binder_823B3908 Bind(void (*call)(void), Result_823B3908 *target)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    Binder_823B3908 binder;
 
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r11 = (unsigned int)&fn_823B39D8;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r3);
-    r30 = r3;
-    r11 = (unsigned int)&fn_823B39D8;
-    r31 = 0;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r28 = r4;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r10);
-    r29 = r30 + (8);
-    *(unsigned int *)((r3)) = (unsigned int)(r31);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (12))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (16))) = (unsigned int)(r31);
-    r3 = (unsigned int)fn_82D7E470();
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_823B3980;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = 1;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r8);
-    goto L_823B3984;
-L_823B3980:
-    r11 = r31;
-L_823B3984:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_823B39A0;
-    r11 = (unsigned int)&lbl_831DE3C8;
-    r11 = (unsigned int)&lbl_831DE3C8;
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    goto L_823B39A4;
-L_823B39A0:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r31);
-L_823B39A4:
-    r4 = ((unsigned int)stack) + (96);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (680))));
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_823B3808(r3, r4);
-    r5 = r3;
-    r4 = r29;
-    r3 = r31;
-    r3 = (unsigned int)fn_822C9BF8(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_822DBD60(r3, r4, r5);
-    r3 = r30;
-    return;
+    binder.call = call;
+    binder.target = target;
+    return binder;
+}
+
+Result_823B3908 *fn_823B3908(Result_823B3908 *result, Owner_823B3908 *owner)
+{
+    Binder_823B3908 binder = Bind(fn_823B39D8, result);
+    Function_823B3908 function;
+    Function_823B3908 copy;
+    unsigned char assigned;
+    void *events;
+
+    result->handlers[0] = 0;
+    function.handler = 0;
+    result->handlers[2] = 0;
+    result->a = 0;
+    result->b = 0;
+    result->handlers[1] = 0;
+    if (!fn_82D7E470(&binder)) {
+        *(Binder_823B3908 *)&function.storage = binder;
+        assigned = 1;
+    } else {
+        assigned = 0;
+    }
+    if (assigned) {
+        function.handler = (unsigned int)lbl_831DE3C8 | 1;
+    } else {
+        function.handler = 0;
+    }
+    events = owner->events;
+    fn_822C9BF8(events, result->handlers, fn_823B3808(&copy, &function));
+    fn_822DBD60(&function);
+    return result;
 }

@@ -1,56 +1,59 @@
-extern int fn_82E50CB8();
-extern int fn_82E50F10();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
+extern void fn_82E50CB8(void *lock);
+extern void fn_82E50F10(void *lock);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int value, unsigned int size);
 
+typedef struct String_82E54C90 {
+    unsigned short *data;
+    unsigned int length;
+} String_82E54C90;
 
-unsigned __int64 fn_82E54C90(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned int *param_4)
+typedef struct Array_82E54C90 {
+    String_82E54C90 **items;
+    unsigned int count;
+} Array_82E54C90;
 
+typedef struct List_82E54C90 {
+    char pad0[8];
+    char lock[0x54 - 8];
+    Array_82E54C90 strings;
+} List_82E54C90;
+
+int fn_82E54C90(List_82E54C90 *self, unsigned int index, unsigned short *buffer, unsigned int *size)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  unsigned __int64 uVar3;
-  
-  uVar3 = 0;
-  if (param_4 == (unsigned int *)0x0) {
-    uVar3 = 0xffffffff80070057;
-  }
-  else {
-    uVar1 = *param_4;
-    *param_4 = 0;
-    fn_82E50CB8(param_1 + 8);
-    if (param_2 < *(unsigned int *)(param_1 + 0x58)) {
-      if (param_2 < *(unsigned int *)(param_1 + 0x58)) {
-        puVar2 = *(unsigned int **)(param_2 * 4 + *(int *)(param_1 + 0x54));
-        if (puVar2 == (unsigned int *)0x0) {
-          *param_4 = 0;
-          if ((param_3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
-            fn_82F691F0(param_3,0,uVar1 << 1);
-          }
-        }
-        else {
-          *param_4 = puVar2[1];
-          if ((param_3 & 0xffffffff) != 0) {
-            if (uVar1 < (unsigned int)puVar2[1]) {
-              fn_82F68CC0(param_3,*puVar2,uVar1 << 1);
-              uVar3 = 0xffffffffc00d36b1;
-            }
-            else {
-              fn_82F68CC0(param_3,*puVar2,puVar2[1] << 1);
-            }
-          }
-        }
-      }
-      else {
-        uVar3 = 0xffffffff8000ffff;
-      }
-    }
-    else {
-      uVar3 = 0xffffffff80070057;
-    }
-    fn_82E50F10(param_1 + 8);
-  }
-  return uVar3;
-}
+    int hr = 0;
+    unsigned int capacity;
 
+    if (size == 0)
+        return 0x80070057;
+    capacity = *size;
+    *size = 0;
+    fn_82E50CB8(self->lock);
+    if (self->strings.count <= index) {
+        hr = 0x80070057;
+    } else {
+        Array_82E54C90 *arr = &self->strings;
+        if (index < arr->count) {
+            String_82E54C90 *s = arr->items[index];
+            if (s != 0) {
+                *size = s->length;
+                if (buffer != 0) {
+                    if (capacity < s->length) {
+                        memcpy(buffer, s->data, capacity * 2);
+                        hr = 0xc00d36b1;
+                    } else {
+                        memcpy(buffer, s->data, s->length * 2);
+                    }
+                }
+            } else {
+                *size = 0;
+                if (buffer != 0)
+                    memset(buffer, 0, capacity * 2);
+            }
+        } else {
+            hr = 0x8000ffff;
+        }
+    }
+    fn_82E50F10(self->lock);
+    return hr;
+}

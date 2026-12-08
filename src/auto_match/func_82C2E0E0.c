@@ -1,66 +1,55 @@
-extern unsigned int lbl_82021544;
-extern unsigned int lbl_821AAD20;
+#define ABS(x) ((x) > 0.0f ? (x) : -(x))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+typedef struct Filter_82C2E0E0 {
+    char pad00[0x68];
+    float limit;     /* 0x68 */
+    float rest;      /* 0x6c */
+    float value;     /* 0x70 */
+    float riseInput; /* 0x74 */
+    float riseKeep;  /* 0x78 */
+    float fallInput; /* 0x7c */
+    float fallKeep;  /* 0x80 */
+    float threshold; /* 0x84 */
+    float unknown88; /* 0x88 */
+    float offset;    /* 0x8c */
+    float curve;     /* 0x90 */
+} Filter_82C2E0E0;
 
-double fn_82C2E0E0(double param_1,double param_2,int param_3)
-
+float fn_82C2E0E0(Filter_82C2E0E0 *filter, float x, float y)
 {
-  float fVar1;
-  float fVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  
-  dVar5 = (double)lbl_821AAD20;
-  dVar4 = param_1;
-  if (param_1 <= dVar5) {
-    dVar4 = -param_1;
-  }
-  dVar3 = param_2;
-  if (param_2 <= dVar5) {
-    dVar3 = -param_2;
-  }
-  if (dVar4 <= dVar3) {
-    param_1 = param_2;
-    if (param_2 <= dVar5) {
-      param_1 = -param_2;
-    }
-  }
-  else if (param_1 <= dVar5) {
-    param_1 = -param_1;
-  }
-  if (param_1 < (double)*(float *)(param_3 + 0x84)) {
-    dVar4 = (double)*(float *)(param_3 + 0x6c);
-    if (dVar4 == (double)*(float *)(param_3 + 0x70)) {
-      return dVar4;
-    }
-    dVar3 = (double)(float)(dVar4 - (double)*(float *)(param_3 + 0x70));
-    if (dVar3 <= dVar5) {
-      dVar3 = -dVar3;
-    }
-    if (dVar3 < (double)lbl_82021544) {
-      return dVar4;
-    }
-  }
-  else {
-    fVar1 = (float)(param_1 - (double)*(float *)(param_3 + 0x8c));
-    dVar4 = (double)(float)((double)(*(float *)(param_3 + 0x90) * fVar1 * fVar1 +
-                                    *(float *)(param_3 + 0x68)) / param_1);
-  }
-  if ((double)*(float *)(param_3 + 0x70) < dVar4) {
-    fVar1 = *(float *)(param_3 + 0x7c);
-    fVar2 = *(float *)(param_3 + 0x80);
-  }
-  else {
-    fVar1 = *(float *)(param_3 + 0x74);
-    fVar2 = *(float *)(param_3 + 0x78);
-  }
-  fVar1 = (float)((double)fVar2 * (double)*(float *)(param_3 + 0x70) +
-                 (double)(float)((double)fVar1 * dVar4));
-  *(float *)(param_3 + 0x70) = fVar1;
-  if ((double)*(float *)(param_3 + 0x68) < (double)(float)((double)fVar1 * param_1)) {
-    *(float *)(param_3 + 0x70) = (float)((double)*(float *)(param_3 + 0x68) / param_1);
-  }
-  return (double)*(float *)(param_3 + 0x70);
-}
+    float speed = MAX(ABS(x), ABS(y));
+    float target;
+    float input;
+    float keep;
 
+    if (speed >= filter->threshold) {
+        float d = speed - filter->offset;
+
+        target = (filter->curve * d * d + filter->limit) / speed;
+    } else {
+        target = filter->rest;
+        if (target == filter->value) {
+            return target;
+        }
+        if (ABS(target - filter->value) < 0.01f) {
+            return target;
+        }
+    }
+    if (target <= filter->value) {
+        input = filter->riseInput;
+        keep = filter->riseKeep;
+    } else {
+        keep = filter->fallKeep;
+        input = filter->fallInput;
+    }
+    {
+        float *value = &filter->value;
+
+        *value = keep * filter->value + input * target;
+    }
+    if (filter->value * speed > filter->limit) {
+        filter->value = filter->limit / speed;
+    }
+    return filter->value;
+}

@@ -1,152 +1,85 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Mode_825640F0 {
+    char pad0[4];
+    unsigned int height; /* 0x4 */
+    unsigned int width;  /* 0x8 */
+} Mode_825640F0;
 
-extern float lbl_82193CF0;
-extern double lbl_821954B0;
+typedef struct Rect_825640F0 {
+    float x;
+    float y;
+} Rect_825640F0;
+
+typedef struct Screen_825640F0 {
+    char pad0[0xec];
+    int wide;            /* 0x0ec */
+    char padF0[0x80];
+    float titleWidth;    /* 0x170 */
+    float titleHeight;   /* 0x174 */
+    float actionWidth;   /* 0x178 */
+    float actionHeight;  /* 0x17c */
+    float safeWidth;     /* 0x180 */
+    float safeHeight;    /* 0x184 */
+    float top;           /* 0x188 */
+    float left;          /* 0x18c */
+    float bottom;        /* 0x190 */
+    float right;         /* 0x194 */
+    float centerY;       /* 0x198 */
+    float centerX;       /* 0x19c */
+    float innerWidth;    /* 0x1a0 */
+    float innerHeight;   /* 0x1a4 */
+    float innerTop;      /* 0x1a8 */
+    float innerLeft;     /* 0x1ac */
+    float innerBottom;   /* 0x1b0 */
+    float innerRight;    /* 0x1b4 */
+    float innerCenterY;  /* 0x1b8 */
+    float innerCenterX;  /* 0x1bc */
+    float panelWidth;    /* 0x1c0 */
+    float panelHeight;   /* 0x1c4 */
+    float panelTop;      /* 0x1c8 */
+    float panelLeft;     /* 0x1cc */
+    float panelBottom;   /* 0x1d0 */
+    float panelRight;    /* 0x1d4 */
+    float panelCenterY;  /* 0x1d8 */
+    float panelCenterX;  /* 0x1dc */
+} Screen_825640F0;
+
+extern Screen_825640F0 lbl_8326B370;
 extern float lbl_831DB308;
-extern unsigned int lbl_8326B370[];
 
-void fn_825640F0(unsigned int r3, double f1, double f2, double f3)
+void fn_825640F0(Mode_825640F0 *mode)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    Screen_825640F0 *s = &lbl_8326B370;
+    float scale = lbl_831DB308;
 
-    r11 = (unsigned int)&lbl_8326B370;
-    r10 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_8326B370;
-    r8 = (unsigned int)&lbl_831DB308;
-    r9 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (236))));
-    f13 = (double)(*(const float *)((&lbl_831DB308)));
-    if (((r10) != (0))) goto L_8256411C;
-    f11 = f13;
-    goto L_82564120;
-L_8256411C:
-    f11 = (double)(*(const float *)(((char *)(r9) + (456))));
-L_82564120:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r8 = (unsigned int)&lbl_82193CF0;
-    r8 = (unsigned int)&lbl_82193CF0;
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (-16))));
-    f9 = ((double)(float)(f0));
-    f12 = (double)(*(const float *)(((char *)(r8) + (-7544))));
-    f10 = (double)(*(const float *)(((char *)(r8) + (-7460))));
-    f0 = (double)(*(const float *)(((char *)(r8) + (-21512))));
-    f4 = (double)(*(const float *)(((char *)(r8) + (4))));
-    f13 = (double)(float)(f9 * f13);
-    *(float *)(((char *)(r11) + (376))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f13 = (double)(*(const double *)((stack + (-16))));
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(f13 * f11);
-    *(float *)(((char *)(r11) + (380))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f13 = (double)(*(const double *)((stack + (-16))));
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(f13 * f12);
-    *(float *)(((char *)(r11) + (368))) = (float)(f13);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(float *)(((char *)(r11) + (384))) = (float)(f13);
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f11 = (double)(*(const double *)((stack + (-16))));
-    f11 = ((double)(float)(f11));
-    f12 = (double)(float)(f11 * f12);
-    *(float *)(((char *)(r11) + (372))) = (float)(f12);
-    *(float *)(((char *)(r11) + (388))) = (float)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f11 = (double)(*(const double *)((stack + (-16))));
-    f11 = ((double)(float)(f11));
-    f11 = (double)(float)(f11 * f10);
-    *(float *)(((char *)(r11) + (448))) = (float)(f11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f9 = (double)(*(const double *)((stack + (-16))));
-    f9 = ((double)(float)(f9));
-    f10 = (double)(float)(f9 * f10);
-    *(float *)(((char *)(r11) + (452))) = (float)(f10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    f9 = (double)(*(const double *)((stack + (-16))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f8 = (double)(*(const double *)((stack + (-16))));
-    f9 = ((double)(float)(f9));
-    f9 = (double)(float)(f9 - f13);
-    f8 = ((double)(float)(f8));
-    f7 = (double)(float)(f8 - f12);
-    f8 = (double)(float)(f9 * f0);
-    *(float *)(((char *)(r11) + (396))) = (float)(f8);
-    f7 = (double)(float)(f7 * f0);
-    *(float *)(((char *)(r11) + (392))) = (float)(f7);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r7);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    f9 = (double)(*(const double *)((stack + (-16))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f5 = (double)(*(const double *)((stack + (-16))));
-    f6 = (double)(float)(f12 * f0 + f7);
-    *(float *)(((char *)(r11) + (408))) = (float)(f6);
-    *(float *)(((char *)(r11) + (440))) = (float)(f6);
-    f6 = ((double)(float)(f3));
-    f9 = (double)(*(const float *)(((char *)(r9) + (356))));
-    f2 = ((double)(float)(f5));
-    f5 = (double)(float)(f12 - f4);
-    *(float *)(((char *)(r11) + (420))) = (float)(f5);
-    f5 = (double)(float)(f13 * f0 + f8);
-    f4 = (double)(float)(f13 - f4);
-    *(float *)(((char *)(r11) + (412))) = (float)(f5);
-    f13 = (double)(float)(f2 - f13);
-    *(float *)(((char *)(r11) + (416))) = (float)(f4);
-    f12 = (double)(float)(f6 - f12);
-    *(float *)(((char *)(r11) + (444))) = (float)(f5);
-    f8 = (double)(float)(f8 + f9);
-    *(float *)(((char *)(r11) + (428))) = (float)(f8);
-    f7 = (double)(float)(f7 + f9);
-    *(float *)(((char *)(r11) + (424))) = (float)(f7);
-    f13 = (double)(float)(-(f13 * f0 - f2));
-    *(float *)(((char *)(r11) + (404))) = (float)(f13);
-    f12 = (double)(float)(-(f12 * f0 - f6));
-    *(float *)(((char *)(r11) + (400))) = (float)(f12);
-    f13 = (double)(float)(f13 - f9);
-    *(float *)(((char *)(r11) + (436))) = (float)(f13);
-    f12 = (double)(float)(f12 - f9);
-    *(float *)(((char *)(r11) + (432))) = (float)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    f13 = (double)(*(const double *)((stack + (-16))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f12 = (double)(*(const double *)((stack + (-16))));
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(f13 - f11);
-    f12 = ((double)(float)(f12));
-    f13 = (double)(float)(f13 * f0);
-    *(float *)(((char *)(r11) + (460))) = (float)(f13);
-    f12 = (double)(float)(f12 - f10);
-    f13 = (double)(float)(f11 * f0 + f13);
-    f12 = (double)(float)(f12 * f0);
-    *(float *)(((char *)(r11) + (456))) = (float)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    f9 = (double)(*(const double *)((stack + (-16))));
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r10);
-    f8 = (double)(*(const double *)((stack + (-16))));
-    f12 = (double)(float)(f10 * f0 + f12);
-    *(float *)(((char *)(r11) + (476))) = (float)(f13);
-    f13 = ((double)(float)(f9));
-    *(float *)(((char *)(r11) + (472))) = (float)(f12);
-    f9 = ((double)(float)(f8));
-    f12 = (double)(float)(f13 - f11);
-    f11 = (double)(float)(f9 - f10);
-    f13 = (double)(float)(-(f12 * f0 - f13));
-    *(float *)(((char *)(r11) + (468))) = (float)(f13);
-    f0 = (double)(float)(-(f11 * f0 - f9));
-    *(float *)(((char *)(r11) + (464))) = (float)(f0);
-    return;
+    if (s->wide != 0) {
+        scale = 0.93f;
+    }
+    s->actionWidth = (float)mode->width * lbl_831DB308;
+    s->actionHeight = (float)mode->height * scale;
+    s->titleWidth = (float)mode->width * 0.9f;
+    s->safeWidth = s->titleWidth;
+    s->titleHeight = (float)mode->height * 0.9f;
+    s->safeHeight = s->titleHeight;
+    s->panelWidth = (float)mode->width * 0.8f;
+    s->panelHeight = (float)mode->height * 0.8f;
+    s->left = ((float)mode->width - s->titleWidth) * 0.5f;
+    s->top = ((float)mode->height - s->titleHeight) * 0.5f;
+    s->centerY = s->titleHeight * 0.5f + s->top;
+    s->innerCenterY = s->centerY;
+    s->innerHeight = s->titleHeight - 25.0f;
+    s->centerX = s->titleWidth * 0.5f + s->left;
+    s->innerWidth = s->titleWidth - 25.0f;
+    s->innerCenterX = s->centerX;
+    s->innerLeft = s->left + 12.5f;
+    s->innerTop = s->top + 12.5f;
+    s->right = (float)mode->width - ((float)mode->width - s->titleWidth) * 0.5f;
+    s->bottom = (float)mode->height - ((float)mode->height - s->titleHeight) * 0.5f;
+    s->innerRight = s->right - 12.5f;
+    s->innerBottom = s->bottom - 12.5f;
+    s->panelLeft = ((float)mode->width - s->panelWidth) * 0.5f;
+    s->panelTop = ((float)mode->height - s->panelHeight) * 0.5f;
+    s->panelCenterX = s->panelWidth * 0.5f + s->panelLeft;
+    s->panelCenterY = s->panelHeight * 0.5f + s->panelTop;
+    s->panelRight = (float)mode->width - ((float)mode->width - s->panelWidth) * 0.5f;
+    s->panelBottom = (float)mode->height - ((float)mode->height - s->panelHeight) * 0.5f;
 }

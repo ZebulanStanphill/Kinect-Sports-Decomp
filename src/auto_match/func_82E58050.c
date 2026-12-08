@@ -1,48 +1,35 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
-
-extern unsigned int lbl_82154CB8;
-extern unsigned int lbl_821550CC;
-extern unsigned int lbl_8215FDD0;
-
-void fn_82E58050(undefined4 *param_1)
-
+typedef struct Node_82E58050 { struct Node_82E58050 *next; struct Node_82E58050 *prev; } Node_82E58050;
+typedef struct { int n; Node_82E58050 head; } List_82E58050;
+typedef struct { int a, b, c, d; } V4_82E58050;
+typedef struct {
+  void *vt0; void *vt1; int f2; int f3; V4_82E58050 v;
+  unsigned __int64 f8;
+  List_82E58050 l0;
+  List_82E58050 l1;
+  int z;
+  unsigned char flag;
+} Obj_82E58050;
+extern char lbl_82154CB8[];
+extern char lbl_821550CC[];
+extern char lbl_8215FDD0[];
+extern V4_82E58050 lbl_8202E618;
+static void Init(List_82E58050 *l) { l->head.prev = &l->head; l->head.next = &l->head; l->n = 0; }
+typedef struct { void *vt; } Base_82E58050;
+static __forceinline void BaseInit(Base_82E58050 *b) { b->vt = lbl_821550CC; }
+void fn_82E58050(Obj_82E58050 *o)
 {
-  param_1[1] = &lbl_821550CC;
-  *param_1 = &lbl_82154CB8;
-  param_1[1] = &lbl_8215FDD0;
-  param_1[0xc] = param_1 + 0xb;
-  param_1[0xb] = param_1 + 0xb;
-  param_1[10] = 0;
-  param_1[0xf] = param_1 + 0xe;
-  param_1[0xe] = param_1 + 0xe;
-  param_1[0xd] = 0;
-  param_1[0x10] = 0;
-  param_1[2] = 1;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  *(undefined8 *)(param_1 + 8) = 0x18;
-  param_1[3] = 0;
-  *(undefined1 *)(param_1 + 0x11) = 0;
-  param_1[7] = 0;
-  return;
+  List_82E58050 *a, *b;
+  Base_82E58050 *bb;
+  bb = (Base_82E58050 *)&o->vt1;
+  BaseInit(bb);
+  o->vt0 = lbl_82154CB8;
+  o->vt1 = lbl_8215FDD0;
+  a = &o->l0; Init(a);
+  b = &o->l1; Init(b);
+  o->z = 0;
+  o->f2 = 1;
+  o->v = lbl_8202E618;
+  o->f8 = 0x18;
+  o->f3 = 0;
+  o->flag = 0;
 }

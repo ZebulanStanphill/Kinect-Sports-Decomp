@@ -1,123 +1,123 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82508078();
-extern int fn_82536690();
-extern int fn_8265CA20();
-extern int fn_8288B760();
-extern unsigned int iStack_2c;
-extern unsigned int iStack_30;
-extern unsigned int lbl_82191FC8;
-extern unsigned int lbl_821BA6C0;
-extern unsigned int lbl_821BA6E8;
-extern unsigned int lbl_821BA6FC;
-extern unsigned int lbl_821BA730;
-extern unsigned int lbl_821CA460;
+typedef struct Player_824551B0 {
+    char pad00[0x24];
+    int active;
+    char pad28[0x140];
+    void *controller;
+    int connected;
+} Player_824551B0;
+
+typedef struct Event_824551B0 {
+    Player_824551B0 *first;
+    Player_824551B0 *second;
+    int flag;
+    unsigned int category;
+    int type;
+    unsigned int outcome;
+    int phase;
+    float value;
+} Event_824551B0;
+
+typedef struct Cues_824551B0 {
+    int *first;
+    int *last;
+    int *capacity;
+} Cues_824551B0;
+
+extern int fn_82508078(void *audio, int cue, int options);
+extern void fn_82536690(Cues_824551B0 *cues, const int *value);
+extern void fn_8265CA20(void *allocation);
+extern unsigned char fn_8288B760(void *controller);
+extern const int lbl_821BA6C0[29];
+extern const float lbl_82191EA0[75];
+extern const float lbl_821CA45C[2];
 extern unsigned int lbl_83265A28;
-extern unsigned int uStack_28;
 
-
-void fn_824551B0(unsigned int *param_1,int *param_2)
-
+static __forceinline int Connected_824551B0(Player_824551B0 *player)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned char *puVar5;
-  unsigned int uVar6;
-  __int64 alStack_40 [2];
-  int iStack_30;
-  int iStack_2c;
-  unsigned int uStack_28;
-  
-  iVar1 = param_2[4];
-  if (iVar1 == 9) {
-    return;
-  }
-  puVar5 = lbl_821BA730;
-  if (iVar1 != 3) {
-    if (iVar1 == 4) {
-      uVar6 = *param_1;
-      puVar5 = lbl_821BA6E8;
-      if (lbl_82191FC8 < (float)param_2[7]) {
-        puVar5 = lbl_821BA730;
-      }
-      goto LAB_82455424;
+    if (player->controller != 0) {
+        return fn_8288B760(player->controller);
     }
-    puVar5 = lbl_821BA6FC;
-    if (iVar1 != 5) {
-      if (iVar1 != 8) {
-        uVar6 = 0;
-        iStack_30 = 0;
-        iStack_2c = 0;
-        uStack_28 = 0;
-        if (((unsigned int)param_2[3] < 3) || (param_2[3] == 6)) {
-          uVar6 = 1;
-        }
-        alStack_40[0] = CONCAT44(((unsigned int)LZCOUNT(uVar6) >> 5 ^ 1) + 0x10,((unsigned int)(alStack_40[0])));
-        fn_82536690(&iStack_30,alStack_40);
-        if (param_2[6] == 3) {
-          alStack_40[0] = CONCAT44(((unsigned int)LZCOUNT(param_2[2]) >> 5 ^ 1) + 0x14,((unsigned int)(alStack_40[0])));
-          fn_82536690(&iStack_30,alStack_40);
-        }
-        uVar4 = param_2[5];
-        if (uVar4 == 0) {
-          uVar6 = 0x13;
-        }
-        else if ((uVar4 == 1) || (uVar4 < 3)) {
-          uVar6 = 0x12;
-        }
-        else {
-          if (uVar4 != 3) goto LAB_824552a8;
-          uVar6 = 0x16;
-        }
-        alStack_40[0] = CONCAT44(uVar6,((unsigned int)(alStack_40[0])));
-        fn_82536690(&iStack_30,alStack_40);
-LAB_824552a8:
-        iVar3 = iStack_30;
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        iVar2 = param_2[1];
-        iVar1 = (int)((float)(__int64)(iStack_2c - iStack_30 >> 2) *
-                     ((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - lbl_821CA460));
-        alStack_40[0] = (__int64)iVar1;
-        iVar1 = *(int *)(iVar1 * 4 + iStack_30);
-        if (*(int *)(iVar2 + 0x24) != 0) {
-          if (*(int *)(iVar2 + 0x168) == 0) {
-            uVar4 = *(unsigned int *)(iVar2 + 0x16c);
-          }
-          else {
-            uVar4 = fn_8288B760();
-            uVar4 = uVar4 & 0xff;
-          }
-          if (uVar4 != 0) {
-            fn_82508078(*param_1,(&lbl_821BA6C0)[iVar1],0);
-          }
-        }
-        if (iVar3 == 0) {
-          return;
-        }
-        fn_8265CA20(iVar3);
-        return;
-      }
-      iVar1 = *param_2;
-      if (*(int *)(iVar1 + 0x24) == 0) {
-        return;
-      }
-      if (*(int *)(iVar1 + 0x168) == 0) {
-        uVar4 = *(unsigned int *)(iVar1 + 0x16c);
-      }
-      else {
-        uVar4 = fn_8288B760();
-        uVar4 = uVar4 & 0xff;
-      }
-      puVar5 = lbl_821BA6C0;
-      if (uVar4 == 0) {
-        return;
-      }
-    }
-  }
-  uVar6 = *param_1;
-LAB_82455424:
-  fn_82508078(uVar6,puVar5,0);
-  return;
+    return player->connected;
 }
 
+void fn_824551B0(void **self, const Event_824551B0 *event)
+{
+    int cue;
+
+    switch (event->type) {
+    case 9:
+        return;
+    case 3:
+        cue = lbl_821BA6C0[28];
+        break;
+    case 4:
+        if (event->value > lbl_82191EA0[74]) {
+            fn_82508078(*self, lbl_821BA6C0[28], 0);
+        } else {
+            fn_82508078(*self, lbl_821BA6C0[10], 0);
+        }
+        return;
+    case 5:
+        cue = lbl_821BA6C0[15];
+        break;
+    case 8:
+        if (!event->first->active || !Connected_824551B0(event->first)) {
+            return;
+        }
+        cue = lbl_821BA6C0[0];
+        break;
+    default:
+        {
+            Cues_824551B0 cues = {0, 0, 0};
+            int cueId;
+            int *start;
+            union {
+                unsigned int bits;
+                float fraction;
+            } random;
+            int index;
+            Player_824551B0 *player;
+            int alternate = event->category < 3 || event->category == 6;
+
+            cueId = 16 + (alternate != 0);
+            fn_82536690(&cues, &cueId);
+            if (event->phase == 3) {
+                cueId = 20 + (event->flag != 0);
+                fn_82536690(&cues, &cueId);
+            }
+            switch (event->outcome) {
+            case 0:
+                cueId = 19;
+                break;
+            case 1:
+            case 2:
+                cueId = 18;
+                break;
+            case 3:
+                cueId = 22;
+                break;
+            default:
+                cueId = 0;
+                break;
+            }
+            if (cueId != 0) {
+                fn_82536690(&cues, &cueId);
+            }
+
+            start = cues.first;
+            lbl_83265A28 = lbl_83265A28 * 1664525u + 1013904223u;
+            random.bits = (lbl_83265A28 & 0x007fffff) | 0x3f800000;
+            player = event->second;
+            index = (int)((float)(cues.last - start) * (random.fraction - lbl_821CA45C[1]));
+            cueId = start[index];
+            if (player->active && Connected_824551B0(player)) {
+                fn_82508078(*self, lbl_821BA6C0[cueId], 0);
+            }
+            if (start != 0) {
+                fn_8265CA20(start);
+            }
+            return;
+        }
+    }
+    fn_82508078(*self, cue, 0);
+}

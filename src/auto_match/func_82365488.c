@@ -1,32 +1,36 @@
-extern int fn_8288B760();
-extern float lbl_82191FB0;
-extern unsigned int lbl_82192708;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Link_82365488 {
+    char pad000[0x24];
+    int active; /* 0x024 */
+    char pad028[0x140];
+    void *controller; /* 0x168 */
+    int enabled;      /* 0x16c */
+    char pad170[0x624];
+    float blend; /* 0x794 */
+    char pad798[0x8];
+    int blending; /* 0x7a0 */
+    int holding;  /* 0x7a4 */
+} Link_82365488;
 
+extern unsigned char fn_8288B760(void *controller);
 
-double fn_82365488(int param_1)
-
+float fn_82365488(Link_82365488 *self)
 {
-  unsigned int uVar1;
-  
-  if (*(int *)(param_1 + 0x24) != 0) {
-    if (*(int *)(param_1 + 0x168) == 0) {
-      uVar1 = *(unsigned int *)(param_1 + 0x16c);
-    }
-    else {
-      uVar1 = fn_8288B760();
-      uVar1 = uVar1 & 0xff;
-    }
-    if (uVar1 != 0) {
-      if (*(int *)(param_1 + 0x7a0) != 0) {
-        return -(double)(*(float *)(param_1 + 0x794) * lbl_82191FB0 - lbl_821CA460);
-      }
-      if (*(int *)(param_1 + 0x7a4) != 0) {
-        return (double)lbl_82192708;
-      }
-    }
-  }
-  return (double)ltcg_pool_0_0f;
-}
+    int enabled;
 
+    if (self->active != 0) {
+        if (self->controller != 0) {
+            enabled = fn_8288B760(self->controller);
+        } else {
+            enabled = self->enabled;
+        }
+        if (enabled != 0) {
+            if (self->blending != 0) {
+                return 1.0f - self->blend * 0.7f;
+            }
+            if (self->holding != 0) {
+                return 0.65f;
+            }
+        }
+    }
+    return 0.0f;
+}

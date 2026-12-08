@@ -1,120 +1,141 @@
-#include "xdk/vectorintrinsics.h"
+/* Plays the object's sound: looks its name up in the sound bank, starts the first match with
+   the entry's volume, pitch and start time (random when the entry says -2), then plays the
+   bank's positional cue at the given position. */
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82230300();
-extern int fn_823A1398();
-extern int fn_8252D2F8();
-extern int fn_825354B8();
-extern void fn_82536288();
-extern int fn_8255FD70();
-extern void fn_8265CA20();
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
+typedef union FloatBits_823A1208 {
+    unsigned int u;
+    float f;
+} FloatBits_823A1208;
+
+typedef struct String_823A1208 {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;                 /* 0x00 */
+    unsigned int size;   /* 0x10 */
+    unsigned int cap;    /* 0x14 */
+    int pad18;           /* 0x18 */
+} String_823A1208;
+
+typedef struct Entry_823A1208 {
+    char pad00[0x40];
+    char cue[8];          /* 0x40 */
+    float volume;         /* 0x48 */
+    float start;          /* 0x4C */
+    float length;         /* 0x50 */
+    char pad54[0x4];
+    signed char loops;    /* 0x58 */
+    signed char pad59;
+    signed char priority; /* 0x5A */
+} Entry_823A1208;
+
+typedef struct EntryList_823A1208 {
+    Entry_823A1208 **first; /* 0x0 */
+    Entry_823A1208 **last;  /* 0x4 */
+    Entry_823A1208 **end;   /* 0x8 */
+    int allocator;          /* 0xC */
+} EntryList_823A1208;
+
+typedef struct Mix_823A1208 {
+    unsigned int tag;   /* 0x00 */
+    float volume;       /* 0x04 */
+    float pan;          /* 0x08 */
+    int priority;       /* 0x0C */
+    float fade;         /* 0x10 */
+    float start;        /* 0x14 */
+    int loops;          /* 0x18 */
+    int group;          /* 0x1C */
+    float length;       /* 0x20 */
+    int field24;        /* 0x24 */
+    int field28;        /* 0x28 */
+    int field2C;        /* 0x2C */
+    int field30;        /* 0x30 */
+    unsigned int flags; /* 0x34 */
+    char pad38[8];
+} Mix_823A1208;
+
+typedef struct Bank_823A1208 {
+    char pad000[0x180];
+    void *sounds; /* 0x180 */
+} Bank_823A1208;
+
+typedef struct Cue_823A1208 {
+    char pad0[0x8];
+    unsigned int handle; /* 0x8 */
+} Cue_823A1208;
+
+typedef struct Sound_823A1208 {
+    Cue_823A1208 *cue;  /* 0x0 */
+    char pad4[0x4];
+    Bank_823A1208 *bank; /* 0x8 */
+} Sound_823A1208;
+
+typedef struct World_823A1208 {
+    char pad000[0x84c];
+    int listener; /* 0x84C */
+} World_823A1208;
+
+extern unsigned int lbl_83265A28;
 extern unsigned int lbl_83296BC0[];
 extern unsigned int lbl_83296BD0[];
-extern float ltcg_pool_0_0f;
 
-void fn_823A1208(unsigned int r3, unsigned int r4, __vector4 v1)
+extern void fn_823A1398(String_823A1208 *out, Sound_823A1208 *self);
+extern void fn_8255FD70(EntryList_823A1208 *out, void *sounds, const char *name);
+extern int fn_8252D2F8(void *self, int index, Mix_823A1208 *mix, void *source);
+extern unsigned int fn_825354B8(unsigned int *h, void *b, int c, int d, void *e, void *f);
+extern void fn_82536288(unsigned int *h);
+extern void fn_8265CA20(void *p);
+extern void fn_82230300(String_823A1208 *s, int built, unsigned int size);
+
+static __forceinline void Mix_Construct(Mix_823A1208 *mix)
 {
-    __declspec(align(16)) unsigned char stack[240];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f12, f13;
+    mix->field24 = 0;
+    mix->field30 = 0;
+    mix->flags = 0;
+    mix->field28 = 0;
+    mix->fade = 0.2f;
+    mix->field2C = 0;
+    mix->pan = 0.0f;
+    mix->group = 0x40;
+    mix->tag = 0x4d697850;
+}
 
-    r11 = ((unsigned int)stack) + (272);
-    r29 = r4;
-    r31 = r3;
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (112);
-    *(__vector4 *)(r11) = v1;
-    r3 = (unsigned int)fn_823A1398(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (384))));
-    if (((r10) >= (16))) goto L_823A124C;
-    r5 = ((unsigned int)stack) + (112);
-L_823A124C:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_8255FD70(r3, r4);
-    r11 = 0;
-    r10 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r11);
-    r9 = (unsigned int)&lbl_821917A8;
-    *(unsigned int *)((stack + (192))) = (unsigned int)(r11);
-    r10 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r11);
-    r9 = (unsigned int)&lbl_821917A8;
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r11);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r11);
-    r11 = 0x4D690000u;
-    r7 = 64;
-    r11 = r11 | 0x7850u;
-    f12 = (double)(*(const float *)(((char *)(r10) + (56))));
-    f13 = (double)(*(const float *)(((char *)(r9) + (24))));
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)((stack + (152))) = (float)(f0);
-    *(float *)((stack + (160))) = (float)(f13);
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (88))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (76))));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (90))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (72))));
-    r10 = (unsigned int)(signed char)r10;
-    *(float *)((stack + (148))) = (float)(f13);
-    r9 = (unsigned int)(signed char)r9;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r9);
-    if (((f0) != (f12))) goto L_823A131C;
-    r9 = (unsigned int)&lbl_83265A28;
-    r10 = 0x00190000u;
-    r8 = (unsigned int)&lbl_821CA45C;
-    r7 = r10 | 0x660Du;
-    r8 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r10 = (unsigned int)((int)r10 * (int)r7);
-    f0 = (double)(*(const float *)(((char *)(r8) + (4))));
-    r10 = r10 + (1013907456);
-    r10 = r10 + (-3233);
-    r8 = (r10 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r10);
-    r10 = r8 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
-    f13 = (double)(*(const float *)((stack + (80))));
-    f0 = (double)(float)(f13 - f0);
-L_823A131C:
-    f13 = (double)(*(const float *)(((char *)(r11) + (80))));
-    r6 = r11 + (64);
-    *(float *)((stack + (176))) = (float)(f13);
-    r5 = ((unsigned int)stack) + (144);
-    *(float *)((stack + (164))) = (float)(f0);
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r3 = (unsigned int)fn_8252D2F8(r3, r4, r5, r6);
-    r11 = (unsigned int)&lbl_83296BD0;
-    r10 = (unsigned int)&lbl_83296BC0;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (2124))));
-    r8 = (unsigned int)&lbl_83296BD0;
-    r7 = (unsigned int)&lbl_83296BC0;
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (272);
-    r3 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_825354B8(r3, r4, r5);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    r3 = ((unsigned int)stack) + (80);
-    fn_82536288(r3);
-    r3 = r30;
-    fn_8265CA20(r3);
-    r5 = 0;
-    r4 = 1;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82230300(r3, r4, r5);
-    return;
+void fn_823A1208(Sound_823A1208 *self, World_823A1208 *world, __vector4 position)
+{
+    unsigned int handle;
+    EntryList_823A1208 entries;
+    String_823A1208 name;
+    Mix_823A1208 mix;
+    Entry_823A1208 *entry;
+    float start;
+    void *sounds;
+    Entry_823A1208 **first;
+
+    fn_823A1398(&name, self);
+    sounds = self->bank->sounds;
+    fn_8255FD70(&entries, sounds, name.cap >= 16 ? name.u.ptr : name.u.buf);
+    Mix_Construct(&mix);
+    first = entries.first;
+    entry = *first;
+    mix.volume = entry->volume;
+    mix.priority = entry->priority;
+    mix.loops = entry->loops;
+    start = entry->start;
+    if (start == -2.0f) {
+        FloatBits_823A1208 bits;
+        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+        bits.u = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+        start = bits.f - 1.0f;
+    }
+    mix.start = start;
+    mix.length = entry->length;
+    fn_8252D2F8(self->bank, 0, &mix, entry->cue);
+    handle = self->cue->handle;
+    handle = fn_825354B8(&handle, &position, 0, world->listener, lbl_83296BC0, lbl_83296BD0);
+    fn_82536288(&handle);
+    fn_8265CA20(first);
+    fn_82230300(&name, 1, 0);
 }

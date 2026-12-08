@@ -1,270 +1,161 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include <string.h>
 
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern int fn_82695FA0();
-extern int fn_826961B0();
-extern void fn_82696330();
-extern void fn_82713EE8();
-extern int fn_82743888();
-extern unsigned int * fn_82744378();
-extern int fn_827459D8();
-extern unsigned int lbl_8201169C;
-extern unsigned int lbl_82011754;
-extern unsigned int lbl_820129FC;
-extern unsigned int lbl_82012A08;
-extern unsigned int lbl_821ADAE0;
+typedef struct Value_82746C98 {
+    unsigned char type; /* 0x00 */
+    double number;      /* 0x08 */
+} Value_82746C98;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Rect_82746C98 {
+    double left;
+    double top;
+    double right;
+    double bottom;
+} Rect_82746C98;
 
-void fn_82746C98(longlong param_1,longlong param_2,undefined4 *param_3,undefined8 param_4)
+typedef struct Pair_82746C98 {
+    double x;
+    double y;
+} Pair_82746C98;
 
+typedef struct Name_82746C98 {
+    const char *text;
+} Name_82746C98;
+
+typedef struct Globals_82746C98 {
+    char pad0[0x288];
+    void *heap; /* 0x288 */
+} Globals_82746C98;
+
+typedef struct Env_82746C98 {
+    char pad0[0x78];
+    Globals_82746C98 *globals; /* 0x78 */
+} Env_82746C98;
+
+extern const char lbl_821ADAE0[]; /* "left" */
+extern const char lbl_821ADAE8[]; /* "right" */
+extern const char lbl_8201169C[]; /* "top" */
+extern const char lbl_820116A0[]; /* "bottom" */
+extern const char lbl_82012A08[]; /* "topLeft" */
+extern const char lbl_820129FC[]; /* "bottomRight" */
+extern const char lbl_82011754[]; /* "size" */
+
+extern void fn_827459D8(void *rectangle, Env_82746C98 *env, Rect_82746C98 *rect);
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern void *fn_82744378(void *memory, Env_82746C98 *env);
+extern void fn_82743888(void *point, Env_82746C98 *env, Pair_82746C98 *xy);
+extern void fn_826961B0(Value_82746C98 *value, void *object);
+extern void fn_826824B0(void *object);
+extern void fn_82695FA0(void *value, const Value_82746C98 *source);
+extern void fn_82696330(Value_82746C98 *value);
+extern int fn_82713EE8(void *self, Env_82746C98 *env, Name_82746C98 **name, void *value);
+
+static __forceinline void GetRect_82746C98(void *self, Env_82746C98 *env, Rect_82746C98 *rect)
 {
-  byte bVar1;
-  byte bVar2;
-  int iVar3;
-  undefined1 *puVar4;
-  void *pvVar5;
-  byte *pbVar6;
-  char *pcVar7;
-  byte *pbVar8;
-  byte *pbVar9;
-  ulonglong uVar10;
-  double dStack_e0;
-  double dStack_d8;
-  double dStack_d0;
-  double dStack_c8;
-  undefined1 auStack_c0 [8];
-  double dStack_b8;
-  undefined1 auStack_b0 [8];
-  double dStack_a8;
-  undefined1 auStack_a0 [8];
-  double dStack_98;
-  undefined1 auStack_90 [8];
-  double dStack_88;
-  undefined1 auStack_80 [16];
-  double dStack_70;
-  double dStack_68;
-  double dStack_60;
-  double dStack_58;
-  undefined1 auStack_50 [16];
-  undefined1 auStack_40 [16];
-  double dStack_30;
-  double dStack_28;
-  
-  pbVar6 = &lbl_821ADAE0;
-  pbVar9 = *(byte **)*param_3;
-  pbVar8 = pbVar9;
-  do {
-    bVar1 = *pbVar8;
-    bVar2 = *pbVar6;
-    if (bVar1 == 0) break;
-    pbVar8 = pbVar8 + 1;
-    pbVar6 = pbVar6 + 1;
-  } while (bVar1 == bVar2);
-  if (bVar1 == bVar2) {
-    dStack_e0 = 0.0;
-    dStack_d8 = 0.0;
-    dStack_d0 = 0.0;
-    dStack_c8 = 0.0;
-    fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-    dStack_88 = dStack_e0;
-    auStack_90[0] = 3;
-    fn_82695FA0(param_4,auStack_90);
-    puVar4 = auStack_90;
-  }
-  else {
-    pcVar7 = "right";
-    pbVar8 = pbVar9;
-    do {
-      bVar1 = *pbVar8;
-      bVar2 = *pcVar7;
-      if (bVar1 == 0) break;
-      pbVar8 = pbVar8 + 1;
-      pcVar7 = pcVar7 + 1;
-    } while (bVar1 == bVar2);
-    if (bVar1 == bVar2) {
-      dStack_e0 = 0.0;
-      dStack_d8 = 0.0;
-      dStack_d0 = 0.0;
-      dStack_c8 = 0.0;
-      fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-      dStack_98 = dStack_d0;
-      auStack_a0[0] = 3;
-      fn_82695FA0(param_4,auStack_a0);
-      puVar4 = auStack_a0;
+    rect->left = 0.0;
+    rect->top = 0.0;
+    rect->right = 0.0;
+    rect->bottom = 0.0;
+    fn_827459D8((char *)self - 0x10, env, rect);
+}
+
+static __forceinline void *NewPoint_82746C98(Env_82746C98 *env)
+{
+    void *memory = fn_8267B890(env->globals->heap, 0x30, 0);
+    if (memory != 0) {
+        return fn_82744378(memory, env);
     }
-    else {
-      pbVar6 = &lbl_8201169C;
-      pbVar8 = pbVar9;
-      do {
-        bVar1 = *pbVar8;
-        bVar2 = *pbVar6;
-        if (bVar1 == 0) break;
-        pbVar8 = pbVar8 + 1;
-        pbVar6 = pbVar6 + 1;
-      } while (bVar1 == bVar2);
-      if (bVar1 == bVar2) {
-        dStack_e0 = 0.0;
-        dStack_d8 = 0.0;
-        dStack_d0 = 0.0;
-        dStack_c8 = 0.0;
-        fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-        dStack_b8 = dStack_d8;
-        auStack_c0[0] = 3;
-        fn_82695FA0(param_4,auStack_c0);
-        puVar4 = auStack_c0;
-      }
-      else {
-        pcVar7 = "bottom";
-        pbVar8 = pbVar9;
-        do {
-          bVar1 = *pbVar8;
-          bVar2 = *pcVar7;
-          if (bVar1 == 0) break;
-          pbVar8 = pbVar8 + 1;
-          pcVar7 = pcVar7 + 1;
-        } while (bVar1 == bVar2);
-        if (bVar1 == bVar2) {
-          dStack_e0 = 0.0;
-          dStack_d8 = 0.0;
-          dStack_d0 = 0.0;
-          dStack_c8 = 0.0;
-          fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-          dStack_a8 = dStack_c8;
-          auStack_b0[0] = 3;
-          fn_82695FA0(param_4,auStack_b0);
-          puVar4 = auStack_b0;
-        }
-        else {
-          pbVar6 = &lbl_82012A08;
-          pbVar8 = pbVar9;
-          do {
-            bVar1 = *pbVar8;
-            bVar2 = *pbVar6;
-            if (bVar1 == 0) break;
-            pbVar8 = pbVar8 + 1;
-            pbVar6 = pbVar6 + 1;
-          } while (bVar1 == bVar2);
-          iVar3 = (int)param_2;
-          if (bVar1 == bVar2) {
-            dStack_e0 = 0.0;
-            dStack_d8 = 0.0;
-            dStack_d0 = 0.0;
-            dStack_c8 = 0.0;
-            fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-            pvVar5 = (void *)fn_8267B890(*(void **)(*(int *)(iVar3 + 0x78) + 0x288),0x30);
-            if (pvVar5 == (void *)0x0) {
-              uVar10 = 0;
-            }
-            else {
-              pvVar5 = fn_82744378(pvVar5,iVar3);
-              uVar10 = (ulonglong)(int)pvVar5;
-            }
-            dStack_30 = dStack_e0;
-            dStack_28 = dStack_d8;
-            fn_82743888(uVar10,param_2,&dStack_30);
-            fn_826961B0(auStack_80,uVar10);
-            if ((uVar10 & 0xffffffff) != 0) {
-              fn_826824B0(uVar10);
-            }
-            fn_82695FA0(param_4,auStack_80);
-            puVar4 = auStack_80;
-          }
-          else {
-            pbVar6 = &lbl_820129FC;
-            pbVar8 = pbVar9;
-            do {
-              bVar1 = *pbVar8;
-              bVar2 = *pbVar6;
-              if (bVar1 == 0) break;
-              pbVar8 = pbVar8 + 1;
-              pbVar6 = pbVar6 + 1;
-            } while (bVar1 == bVar2);
-            if (bVar1 == bVar2) {
-              dStack_e0 = 0.0;
-              dStack_d8 = 0.0;
-              dStack_d0 = 0.0;
-              dStack_c8 = 0.0;
-              fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-              pvVar5 = (void *)fn_8267B890(*(void **)(*(int *)(iVar3 + 0x78) + 0x288),0x30);
-              if (pvVar5 == (void *)0x0) {
-                uVar10 = 0;
-              }
-              else {
-                pvVar5 = fn_82744378(pvVar5,iVar3);
-                uVar10 = (ulonglong)(int)pvVar5;
-              }
-              dStack_60 = dStack_d0;
-              dStack_58 = dStack_c8;
-              fn_82743888(uVar10,param_2,&dStack_60);
-              fn_826961B0(auStack_40,uVar10);
-              if ((uVar10 & 0xffffffff) != 0) {
-                fn_826824B0(uVar10);
-              }
-              fn_82695FA0(param_4,auStack_40);
-              puVar4 = auStack_40;
-            }
-            else {
-              pbVar8 = &lbl_82011754;
-              do {
-                bVar1 = *pbVar9;
-                bVar2 = *pbVar8;
-                if (bVar1 == 0) break;
-                pbVar9 = pbVar9 + 1;
-                pbVar8 = pbVar8 + 1;
-              } while (bVar1 == bVar2);
-              if (bVar1 != bVar2) {
-                fn_82713EE8((void *)param_1,param_2);
-                return;
-              }
-              dStack_e0 = 0.0;
-              dStack_d8 = 0.0;
-              dStack_d0 = 0.0;
-              dStack_c8 = 0.0;
-              fn_827459D8(param_1 + -0x10,param_2,&dStack_e0);
-              pvVar5 = (void *)fn_8267B890(*(void **)(*(int *)(iVar3 + 0x78) + 0x288),0x30);
-              if (pvVar5 == (void *)0x0) {
-                uVar10 = 0;
-              }
-              else {
-                pvVar5 = fn_82744378(pvVar5,iVar3);
-                uVar10 = (ulonglong)(int)pvVar5;
-              }
-              dStack_70 = dStack_d0 - dStack_e0;
-              dStack_68 = dStack_c8 - dStack_d8;
-              fn_82743888(uVar10,param_2,&dStack_70);
-              fn_826961B0(auStack_50,uVar10);
-              if ((uVar10 & 0xffffffff) != 0) {
-                fn_826824B0(uVar10);
-              }
-              fn_82695FA0(param_4,auStack_50);
-              puVar4 = auStack_50;
-            }
-          }
-        }
-      }
+    return 0;
+}
+
+int fn_82746C98(void *self, Env_82746C98 *env, Name_82746C98 **name, void *value)
+{
+    const char *s = (*name)->text;
+    Rect_82746C98 rect;
+    Value_82746C98 left;
+    Value_82746C98 right;
+    Value_82746C98 top;
+    Value_82746C98 bottom;
+    Value_82746C98 topLeft;
+    Value_82746C98 bottomRight;
+    Value_82746C98 size;
+    Pair_82746C98 topLeftXY;
+    Pair_82746C98 bottomRightXY;
+    Pair_82746C98 sizeXY;
+    void *point;
+
+    if (strcmp(s, lbl_821ADAE0) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        left.type = 3;
+        left.number = rect.left;
+        fn_82695FA0(value, &left);
+        fn_82696330(&left);
+        return 1;
     }
-  }
-  fn_82696330(puVar4);
-  return;
+    if (strcmp(s, lbl_821ADAE8) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        right.type = 3;
+        right.number = rect.right;
+        fn_82695FA0(value, &right);
+        fn_82696330(&right);
+        return 1;
+    }
+    if (strcmp(s, lbl_8201169C) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        top.type = 3;
+        top.number = rect.top;
+        fn_82695FA0(value, &top);
+        fn_82696330(&top);
+        return 1;
+    }
+    if (strcmp(s, lbl_820116A0) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        bottom.type = 3;
+        bottom.number = rect.bottom;
+        fn_82695FA0(value, &bottom);
+        fn_82696330(&bottom);
+        return 1;
+    }
+    if (strcmp(s, lbl_82012A08) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        point = NewPoint_82746C98(env);
+        topLeftXY.x = rect.left;
+        topLeftXY.y = rect.top;
+        fn_82743888(point, env, &topLeftXY);
+        fn_826961B0(&topLeft, point);
+        if (point != 0) {
+            fn_826824B0(point);
+        }
+        fn_82695FA0(value, &topLeft);
+        fn_82696330(&topLeft);
+        return 1;
+    }
+    if (strcmp(s, lbl_820129FC) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        point = NewPoint_82746C98(env);
+        bottomRightXY.x = rect.right;
+        bottomRightXY.y = rect.bottom;
+        fn_82743888(point, env, &bottomRightXY);
+        fn_826961B0(&bottomRight, point);
+        if (point != 0) {
+            fn_826824B0(point);
+        }
+        fn_82695FA0(value, &bottomRight);
+        fn_82696330(&bottomRight);
+        return 1;
+    }
+    if (strcmp(s, lbl_82011754) == 0) {
+        GetRect_82746C98(self, env, &rect);
+        point = NewPoint_82746C98(env);
+        sizeXY.x = rect.right - rect.left;
+        sizeXY.y = rect.bottom - rect.top;
+        fn_82743888(point, env, &sizeXY);
+        fn_826961B0(&size, point);
+        if (point != 0) {
+            fn_826824B0(point);
+        }
+        fn_82695FA0(value, &size);
+        fn_82696330(&size);
+        return 1;
+    }
+    return fn_82713EE8(self, env, name, value);
 }

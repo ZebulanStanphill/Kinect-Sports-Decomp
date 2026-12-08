@@ -1,81 +1,81 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-extern unsigned int fStack_48;
-extern unsigned int fStack_4c;
-extern unsigned int fStack_50;
-extern unsigned int fStack_54;
-extern unsigned int fStack_58;
-extern int fn_823DBD00();
-extern int fn_824CCD80();
-extern int fn_824E94F0();
-extern int fn_824EC288();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821CA460;
-extern V16 loadVectorLeftIndexed128();
-extern V16 vectorAddFloatingPoint();
-extern V16 vectorRotateLeftImmediateMaskInsert128();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Point_823DBBB0 {
+    float x;
+    float y;
+} Point_823DBBB0;
 
-void fn_823DBBB0(int param_1,int param_2,int *param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7)
+typedef struct Target_823DBBB0 {
+    char padding[0x80];
+    __vector4 position;
+} Target_823DBBB0;
 
+typedef struct Player_823DBBB0 {
+    char padding[0x10];
+    int id;
+} Player_823DBBB0;
+
+typedef struct Context_823DBBB0 {
+    Player_823DBBB0 *player;
+} Context_823DBBB0;
+
+typedef struct State_823DBBB0 {
+    char padding[0xb0];
+    void *defaultOwner;
+    float width;
+    float height;
+    void *firstOwner;
+    char padC0[8];
+    void *secondOwner;
+} State_823DBBB0;
+
+extern const float ltcg_pool_0_0f;
+extern const float lbl_821CA45C[2];
+extern const float lbl_8218E8E8;
+extern int fn_823DBD00(State_823DBBB0 *, Context_823DBBB0 *, int *, Point_823DBBB0 *, Point_823DBBB0 *,
+                       __vector4);
+extern unsigned char fn_824CCD80(int);
+extern void fn_824E94F0(float left, float top, float right, float bottom, void *owner, void *first,
+                        void *second, void *third);
+extern void fn_824EC288(float x, float y, float z, float width, float height, void *owner, float scale,
+                        void *context, int first, int second);
+
+void fn_823DBBB0(State_823DBBB0 *self, Target_823DBBB0 *target, Context_823DBBB0 *context,
+                 __vector4 displacement)
 {
-  unsigned int uVar1;
-  float *pfVar2;
-  float *pfVar3;
-  unsigned __int64 in_r0;
-  int iVar4;
-  unsigned char auVar5 [16];
-  unsigned char in_vs42 [16];
-  float fVar6;
-  float fVar7;
-  unsigned char in_vr0 [16];
-  float fVar8;
-  float in_register_00010010;
-  float in_register_00010014;
-  float in_register_00010018;
-  float in_vr1;
-  unsigned char in_vr11 [16];
-  unsigned char auVar9 [16];
-  unsigned char in_vr12 [16];
-  unsigned char in_vr13 [16];
-  unsigned char auVar10 [16];
-  int aiStack_60 [2];
-  float fStack_58;
-  float fStack_54;
-  float fStack_50;
-  float fStack_4c;
-  float fStack_48;{ V16 _vt0 = loadVectorLeftIndexed128(in_r0,0xffffffff821cc160); memcpy(auVar5, &_vt0, 16); }
-  loadVectorLeftIndexed128(0xffffffff821ca45c,4);{ V16 _vt1 = vectorRotateLeftImmediateMaskInsert128(in_vr13,in_vr12,4,3); memcpy(auVar10, &_vt1, 16); }{ V16 _vt2 = vectorRotateLeftImmediateMaskInsert128(in_vr11,in_vr0,4,3); memcpy(auVar9, &_vt2, 16); }
-  vectorRotateLeftImmediateMaskInsert128(auVar10,auVar9,3,2);
-  vectorAddFloatingPoint(in_vs42,auVar5);
-  iVar4 = fn_823DBD00(param_1,param_3,aiStack_60,&fStack_50,&fStack_58,param_6,param_7,
-                            0xffffffff821cc160);
-  if (iVar4 != 0) {
-    if (((aiStack_60[0] == 1) || (aiStack_60[0] == 2)) || (aiStack_60[0] != 0)) {
-      fn_824CCD80(*(unsigned int *)(*param_3 + 0x10));
-      fn_824E94F0(-(double)(float)((double)fStack_58 * (double)lbl_8218E8E8 -
-                                        (double)fStack_50),
-                        -(double)(float)((double)fStack_54 * (double)lbl_8218E8E8 -
-                                        (double)fStack_4c),(double)fStack_58,(double)fStack_54);
-    }
-    else {
-      pfVar2 = (float *)((int)in_r0 + param_2 + 0x80 & 0xfffffff0);
-      fVar6 = pfVar2[1];
-      fVar7 = pfVar2[2];
-      fVar8 = pfVar2[3];
-      uVar1 = *(unsigned int *)(*param_3 + 0x10);
-      pfVar3 = (float *)((int)&fStack_50 + (int)in_r0 & 0xfffffff0);
-      *pfVar3 = *pfVar2 + in_register_00010010;
-      pfVar3[1] = fVar6 + in_register_00010014;
-      pfVar3[2] = fVar7 + in_register_00010018;
-      pfVar3[3] = fVar8 + in_vr1;
-      fn_824CCD80(uVar1);
-      fn_824EC288((double)fStack_50,(double)fStack_4c,(double)fStack_48,
-                        (double)*(float *)(param_1 + 0xb4),(double)*(float *)(param_1 + 0xb8),
-                        (double)lbl_821CA460);
-    }
-  }
-  return;
-}
+    int region;
+    Point_823DBBB0 bounds;
+    Point_823DBBB0 extents;
+    __vector4 zero = __lvlx(&ltcg_pool_0_0f, 0);
+    const float *constants = lbl_821CA45C;
+    __vector4 one = __lvlx(&constants[1], 0);
+    __vector4 offset = __vrlimi(zero, one, 4, 3);
+    __vector4 zeroPair = __vrlimi(zero, zero, 4, 3);
+    void *owner;
 
+    offset = __vrlimi(offset, zeroPair, 3, 2);
+    if (fn_823DBD00(self, context, &region, &bounds, &extents, __vaddfp(target->position, offset))) {
+        if (region == 1) {
+            owner = self->firstOwner;
+            goto drawBounds;
+        }
+        if (region == 2) {
+            owner = self->secondOwner;
+            goto drawBounds;
+        }
+        owner = self->defaultOwner;
+        if (region != 0) {
+        drawBounds:
+            {
+                unsigned int player = fn_824CCD80(context->player->id);
+                fn_824E94F0(bounds.x - extents.x * lbl_8218E8E8, bounds.y - extents.y * lbl_8218E8E8,
+                            extents.x, extents.y, owner, (void *)1, (void *)2, (void *)player);
+            }
+        } else {
+            __vector4 position = __vaddfp(target->position, displacement);
+            unsigned int player = fn_824CCD80(context->player->id);
+            fn_824EC288(position.vector4_f32[0], position.vector4_f32[1], position.vector4_f32[2],
+                        self->width, self->height, owner, constants[1], (void *)1, 2, player);
+        }
+    }
+}

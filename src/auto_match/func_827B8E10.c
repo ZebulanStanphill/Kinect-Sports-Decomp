@@ -1,92 +1,111 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Allocation_827B8E10 Allocation_827B8E10;
 
-extern int fn_827B6F80();
-extern void fn_827B8C60();
-extern int trapWord();
+typedef struct Row_827B8E10 {
+    unsigned short row;         /* 0x0 */
+    unsigned short offset;      /* 0x2 */
+    unsigned short width;       /* 0x4 */
+    unsigned short remaining;   /* 0x6 */
+    char sentinel[0xc];         /* 0x8 */
+    Allocation_827B8E10 *first; /* 0x14 */
+    void *last;                 /* 0x18 */
+    char pad1c[0x14];
+} Row_827B8E10;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+struct Allocation_827B8E10 {
+    Allocation_827B8E10 *next; /* 0x0 */
+    void *previous;            /* 0x4 */
+    int reserved;
+    Allocation_827B8E10 *rowNext; /* 0xc */
+    void *rowPrevious;            /* 0x10 */
+    void *agePrevious;            /* 0x14 */
+    Allocation_827B8E10 *ageNext; /* 0x18 */
+    char pad1c[8];
+    unsigned short width; /* 0x24 */
+};
 
-void fn_827B8E10(void *param_1,ulonglong param_2,int param_3)
+typedef struct Cache_827B8E10 {
+    int reserved00;
+    unsigned int firstRow; /* 0x4 */
+    int reserved08;
+    unsigned int rowLength;   /* 0xc */
+    unsigned int pageWidth;   /* 0x10 */
+    unsigned int columnWidth; /* 0x14 */
+    unsigned int columns;     /* 0x18 */
+    char pad1c[0x14];
+    Allocation_827B8E10 *first; /* 0x30 */
+    int reserved34;
+    unsigned int activeCount;    /* 0x38 */
+    char ageSentinel[0x18];      /* 0x3c */
+    Allocation_827B8E10 *oldest; /* 0x54 */
+    char pad58[0x20];
+    Row_827B8E10 *rows;    /* 0x78 */
+    unsigned int capacity; /* 0x7c */
+    char pad80[8];
+    unsigned int count; /* 0x88 */
+} Cache_827B8E10;
 
+extern Allocation_827B8E10 *fn_827B6F80(Cache_827B8E10 *, Row_827B8E10 *, unsigned int, unsigned int);
+extern void *fn_827B8C60(Cache_827B8E10 *, unsigned int, void *, Allocation_827B8E10 *);
+
+void *fn_827B8E10(Cache_827B8E10 *self, unsigned int requested, void *source)
 {
-  uint uVar1;
-  uint uVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  ulonglong uVar5;
-  short *psVar6;
-  int iVar8;
-  short sVar9;
-  ulonglong uVar7;
-  
-  uVar1 = *(uint *)((int)param_1 + 0x88);
-  if (((uVar1 == 0) ||
-      ((ulonglong)*(ushort *)(uVar1 * 0x30 + *(int *)((int)param_1 + 0x78) + -0x2a) <
-       (param_2 & 0xffffffff))) && (uVar1 < *(uint *)((int)param_1 + 0x7c))) {
-    uVar2 = *(uint *)((int)param_1 + 0x18);
-    psVar6 = (short *)(uVar1 * 0x30 + *(int *)((int)param_1 + 0x78));
-    *psVar6 = (short)(uVar1 / uVar2) + (short)*(undefined4 *)((int)param_1 + 4);
-    iVar8 = uVar1 - (uVar1 / uVar2) * uVar2;
-    trapWord(6,(ulonglong)uVar2,0);
-    sVar9 = (short)*(undefined4 *)((int)param_1 + 0x14) * (short)iVar8;
-    psVar6[1] = sVar9;
-    trapWord(6,(ulonglong)uVar2,0);
-    if (iVar8 + 1 == *(int *)((int)param_1 + 0x18)) {
-      sVar9 = (short)*(undefined4 *)((int)param_1 + 0x10) - sVar9;
+    unsigned int count = self->count;
+    Row_827B8E10 *row;
+    Allocation_827B8E10 *allocation;
+    unsigned int available;
+    unsigned int extent;
+
+    if ((count == 0 || self->rows[count - 1].remaining < requested) && count < self->capacity) {
+        unsigned int columns = self->columns;
+        unsigned int column = count % columns;
+        unsigned short offset;
+        unsigned short width;
+        void *sentinel;
+        row = &self->rows[count];
+        row->row = (unsigned short)(count / columns + self->firstRow);
+        offset = (unsigned short)(self->columnWidth * column);
+        row->offset = offset;
+        if (column + 1 == self->columns) {
+            width = (unsigned short)(self->pageWidth - offset);
+        } else {
+            width = (unsigned short)self->columnWidth;
+        }
+        sentinel = row->sentinel;
+        row->width = width;
+        row->remaining = (unsigned short)self->rowLength;
+        row->first = (Allocation_827B8E10 *)sentinel;
+        row->last = sentinel;
+        ++self->count;
     }
-    else {
-      sVar9 = (short)*(undefined4 *)((int)param_1 + 0x14);
+
+    row = &self->rows[self->count - 1];
+    available = row->remaining;
+    if (requested <= available) {
+        Allocation_827B8E10 *first;
+        extent = available;
+        if (available - requested >= requested) {
+            extent = requested;
+        }
+        allocation = fn_827B6F80(self, row, self->rowLength - available, extent);
+        row->remaining -= allocation->width;
+
+        first = self->first;
+        allocation->previous = &self->first;
+        allocation->next = first;
+        self->first->previous = allocation;
+        self->first = allocation;
+        ++self->activeCount;
+
+        allocation->rowNext = row->first;
+        allocation->rowPrevious = row->sentinel;
+        row->first->rowPrevious = allocation;
+        row->first = allocation;
+
+        allocation->ageNext = self->oldest;
+        allocation->agePrevious = self->ageSentinel;
+        self->oldest->agePrevious = allocation;
+        self->oldest = allocation;
+        return fn_827B8C60(self, requested, source, allocation);
     }
-    psVar6[2] = sVar9;
-    psVar6[3] = (short)*(undefined4 *)((int)param_1 + 0xc);
-    *(short **)(psVar6 + 10) = psVar6 + 4;
-    *(short **)(psVar6 + 0xc) = psVar6 + 4;
-    *(int *)((int)param_1 + 0x88) = *(int *)((int)param_1 + 0x88) + 1;
-  }
-  iVar8 = *(int *)((int)param_1 + 0x78) + *(int *)((int)param_1 + 0x88) * 0x30;
-  uVar7 = (ulonglong)*(ushort *)(iVar8 + -0x2a);
-  if ((param_2 & 0xffffffff) <= uVar7) {
-    uVar5 = uVar7;
-    if ((param_2 & 0xffffffff) <= (uVar7 - param_2 & 0xffffffff)) {
-      uVar5 = param_2;
-    }
-    puVar4 = (undefined4 *)
-             fn_827B6F80(param_1,iVar8 + -0x30,*(uint *)((int)param_1 + 0xc) - uVar7,uVar5);
-    *(short *)(iVar8 + -0x2a) = *(short *)(iVar8 + -0x2a) - *(short *)(puVar4 + 9);
-    uVar3 = *(undefined4 *)((int)param_1 + 0x30);
-    puVar4[1] = (int)param_1 + 0x30;
-    *puVar4 = uVar3;
-    *(undefined4 **)(*(int *)((int)param_1 + 0x30) + 4) = puVar4;
-    *(undefined4 **)((int)param_1 + 0x30) = puVar4;
-    *(int *)((int)param_1 + 0x38) = *(int *)((int)param_1 + 0x38) + 1;
-    puVar4[3] = *(undefined4 *)(iVar8 + -0x1c);
-    puVar4[4] = iVar8 + -0x28;
-    *(undefined4 **)(*(int *)(iVar8 + -0x1c) + 0x10) = puVar4;
-    *(undefined4 **)(iVar8 + -0x1c) = puVar4;
-    puVar4[6] = *(undefined4 *)((int)param_1 + 0x54);
-    puVar4[5] = (int)param_1 + 0x3c;
-    *(undefined4 **)(*(int *)((int)param_1 + 0x54) + 0x14) = puVar4;
-    *(undefined4 **)((int)param_1 + 0x54) = puVar4;
-    fn_827B8C60(param_1,(int)param_2,param_3,puVar4);
-  }
-  return;
+    return 0;
 }

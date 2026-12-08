@@ -1,63 +1,84 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Static initialiser: registers the "OlympusMain" mode description (two counts, eight option flags,
+   the name and two callbacks) with lbl_83282E28 and schedules its destructor. */
+typedef struct {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;
 
-extern int atexit();
-extern int fn_82230110();
-extern int fn_822381A8();
-extern unsigned __int64 fn_8223B688();
-extern void fn_8265CA20();
+    unsigned size;
+    unsigned cap;
+    int alloc;
+} Str_83108AD8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct {
+    union {
+        unsigned char flag[8];
+        __int64 all;
+    } u;
+} Flags_83108AD8;
+
+typedef struct {
+    int minPlayers;        /* 0x00 */
+    int maxPlayers;        /* 0x04 */
+    Flags_83108AD8 flags;  /* 0x08 */
+    Str_83108AD8 name;     /* 0x10 */
+    void (*create)(void);  /* 0x2c */
+    void (*destroy)(void); /* 0x30 */
+} Mode_83108AD8;
+
+extern char lbl_83282E28[];
+extern void fn_82230110(Str_83108AD8 *self, const char *text);
+extern Str_83108AD8 *fn_8223B688(Str_83108AD8 *self, const Str_83108AD8 *other);
+extern void fn_822381A8(void *registry, int count, Mode_83108AD8 *mode);
+extern void fn_8224AAB8(void);
+extern void fn_8224AB50(void);
+extern void fn_8265CA20(void *p);
+extern void fn_8313A920(void);
+extern int atexit(void (*)(void));
+
+static __forceinline void DestroyStr(Str_83108AD8 *s)
+{
+    if (s->cap >= 0x10) {
+        fn_8265CA20(s->u.ptr);
+    }
+    s->cap = 0xf;
+    s->size = 0;
+    s->u.buf[0] = 0;
+}
+
+/* The mode constructor: the name is passed by value, so the callee destroys it. */
+static __forceinline void InitMode(Mode_83108AD8 *mode, int minPlayers, int maxPlayers, Flags_83108AD8 flags,
+                                   Str_83108AD8 *name, void (*create)(void), void (*destroy)(void))
+{
+    mode->minPlayers = minPlayers;
+    mode->maxPlayers = maxPlayers;
+    mode->flags = flags;
+    fn_8223B688(&mode->name, name);
+    mode->create = create;
+    mode->destroy = destroy;
+    DestroyStr(name);
+}
 
 void fn_83108AD8(void)
-
 {
-  unsigned int stack0x00000000 = 0;
+    Str_83108AD8 name;
+    Flags_83108AD8 flags;
+    Str_83108AD8 copy;
+    Mode_83108AD8 mode;
 
-  int *piVar1;
-  ulonglong uVar2;
-  ulonglong uVar3;
-  int iStack_a0;
-  uint uStack_8c;
-  int iStack_50;
-  uint uStack_3c;
-  
-  uVar2 = ZEXT48(&stack0x00000000);
-  fn_82230110(uVar2 - 0xa0,0xffffffff8219768c);
-  uVar3 = fn_8223B688(uVar2 - 0x80,uVar2 - 0xa0);
-  fn_8223B688(uVar2 - 0x50,uVar3);
-  piVar1 = (int *)uVar3;
-  if (0xf < (uint)piVar1[5]) {
-    fn_8265CA20(*piVar1);
-  }
-  piVar1[4] = 0;
-  piVar1[5] = 0xf;
-  *(undefined1 *)piVar1 = 0;
-  fn_822381A8(0xffffffff83282e28,1,uVar2 - 0x60);
-  if (0xf < uStack_3c) {
-    fn_8265CA20(iStack_50);
-  }
-  if (0xf < uStack_8c) {
-    fn_8265CA20(iStack_a0);
-  }
-  atexit(0xffffffff8313a920);
-  return;
+    fn_82230110(&name, "OlympusMain");
+    flags.u.flag[0] = 1;
+    flags.u.flag[1] = 1;
+    flags.u.flag[2] = 1;
+    flags.u.flag[3] = 0;
+    flags.u.flag[4] = 1;
+    flags.u.flag[5] = 1;
+    flags.u.flag[6] = 1;
+    flags.u.flag[7] = 1;
+    InitMode(&mode, 1, 1, flags, fn_8223B688(&copy, &name), fn_8224AAB8, fn_8224AB50);
+    fn_822381A8(lbl_83282E28, 1, &mode);
+    DestroyStr(&mode.name);
+    DestroyStr(&name);
+    atexit(fn_8313A920);
 }

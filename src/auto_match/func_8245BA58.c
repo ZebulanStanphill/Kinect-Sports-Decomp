@@ -1,120 +1,118 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Dev_8245BA58 { struct { int pad0; int pad1; int (*f8)(struct Dev_8245BA58 *, void *, int *); } *vt; } Dev_8245BA58;
+typedef struct Obj_8245BA58 {
+  char pad_0[0x38];
+  int f38;
+  int f3c;
+  char sub[4];
+  char pad_44[0x80];
+  int fc4;
+  int fc8;
+  int fcc;
+  char pad_d0[0x8];
+  int fd8;
+  char pad_dc[0x4a8];
+  int f584;
+  int f588;
+  int f58c;
+  char pad_590[0x88];
+  char buf[4];
+  char pad_61c[0x1c];
+  int f638;
+  char pad_63c[0x34];
+  double interval;
+  double last;
+  char pad_680[0x20];
+  Dev_8245BA58 *dev;
+  int state;
+  int f6a8;
+  char pad_6ac[0xc];
+  char f6b8[4];
+} Obj_8245BA58;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_82459C60();
-extern void fn_8245BFF0();
-extern int fn_8245C0B8();
-extern int fn_8245C1D8();
-extern void fn_8245CBE0();
-extern float fn_82522FF0();
-extern int fn_82A1E108();
-extern unsigned int fn_82A1E300();
-extern int fn_82CE0668();
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void fn_82459C60(void *);
+extern void fn_8245BFF0(Obj_8245BA58 *, int);
+extern int fn_8245C0B8(Obj_8245BA58 *);
+extern void fn_8245C1D8(Obj_8245BA58 *);
+extern void fn_8245CBE0(Obj_8245BA58 *);
+extern double fn_82522FF0(void);
+extern void Sleep(int);
+extern void fn_82A1E300(void);
+extern void XNetRandom(void *, int);
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-undefined8 fn_8245BA58(void *param_1)
-
+int fn_8245BA58(Obj_8245BA58 *o)
 {
-  bool bVar1;
-  int iVar2;
-  undefined4 uVar3;
-  float fVar4;
-  undefined4 auStack_30 [2];
-  
-  RtlEnterCriticalSection();
-  if (*(int *)((int)param_1 + 0x584) != 0) {
-    fn_8245BFF0(param_1,1);
-    *(undefined4 *)((int)param_1 + 0x584) = 0;
+  int again;
+  int n;
+  int st;
+  int hr;
+  double now;
+  RtlEnterCriticalSection(o);
+  if (o->f584 != 0) {
+    fn_8245BFF0(o, 1);
+    o->f584 = 0;
   }
-  if (*(int *)((int)param_1 + 0x58c) != 0) {
-    fn_8245BFF0(param_1,0xc);
-    *(undefined4 *)((int)param_1 + 0x58c) = 0;
+  if (o->f58c != 0) {
+    fn_8245BFF0(o, 0xc);
+    o->f58c = 0;
   }
-  if ((*(int *)((int)param_1 + 0x588) == 0) || (iVar2 = fn_8245C0B8((int)param_1), iVar2 == 0)) {
-    *(undefined4 *)((int)param_1 + 0x3c) = 0;
-    *(undefined4 *)((int)param_1 + 0x38) = 0;
-    RtlLeaveCriticalSection(param_1);
-  }
-  else {
-    RtlLeaveCriticalSection(param_1);
-    bVar1 = true;
+  if (o->f588 == 0 || fn_8245C0B8(o) == 0) {
+    o->f3c = 0;
+    o->f38 = 0;
+    RtlLeaveCriticalSection(o);
+  } else {
+    RtlLeaveCriticalSection(o);
+    again = 1;
     do {
-      if (*(int *)((int)param_1 + 0x6a4) < 2) {
-        fVar4 = fn_82522FF0();
-        if ((*(int *)((int)param_1 + 0x6a4) == 0) &&
-           (*(double *)((int)param_1 + 0x670) < (double)fVar4 - *(double *)((int)param_1 + 0x678)))
-        {
-          *(double *)((int)param_1 + 0x678) = (double)fVar4;
-          auStack_30[0] = 0x20;
-          iVar2 = (**(code **)(**(int **)((int)param_1 + 0x6a0) + 8))
-                            (*(int **)((int)param_1 + 0x6a0),(int)param_1 + 0x618,auStack_30);
-          RtlEnterCriticalSection(param_1);
-          if (iVar2 < 0) {
-            uVar3 = 4;
-            *(undefined4 *)((int)param_1 + 0x638) = 0;
-          }
-          else {
-            iVar2 = (int)param_1 + 0x1c;
-            RtlEnterCriticalSection(iVar2);
-            fn_82CE0668((int)param_1 + 0x6b8,0x10);
-            if (iVar2 != 0) {
-              RtlLeaveCriticalSection(iVar2);
+      if (o->state < 2) {
+        now = fn_82522FF0();
+        if (o->state == 0 && now - o->last > o->interval) {
+          o->last = now;
+          n = 0x20;
+          hr = o->dev->vt->f8(o->dev, o->buf, &n);
+          RtlEnterCriticalSection(o);
+          if (hr >= 0) {
+            hr = (int)o + 0x1c;
+            RtlEnterCriticalSection((void *)hr);
+            XNetRandom(o->f6b8, 0x10);
+            if ((unsigned)hr != 0) {
+              RtlLeaveCriticalSection((void *)hr);
             }
-            uVar3 = 3;
-            *(undefined4 *)((int)param_1 + 0x638) = 1;
+            st = 3;
+            o->f638 = 1;
+          } else {
+            st = 4;
+            o->f638 = 0;
           }
-          *(undefined4 *)((int)param_1 + 0x6a4) = uVar3;
-          RtlLeaveCriticalSection(param_1);
+          o->state = st;
+          RtlLeaveCriticalSection(o);
         }
+      } else if (o->state == 3) {
+        fn_8245C1D8(o);
+      } else {
+        fn_8245BFF0(o, 2);
+        RtlEnterCriticalSection(o);
+        o->state = 0;
+        o->fc4 = 0;
+        o->fc8 = 0;
+        o->fd8 = 0;
+        o->fcc = 0;
+        fn_82459C60(o->sub);
+        fn_8245CBE0(o);
+        o->f6a8 = 0;
+        RtlLeaveCriticalSection(o);
+        Sleep(1000);
       }
-      else if (*(int *)((int)param_1 + 0x6a4) == 3) {
-        fn_8245C1D8();
+      RtlEnterCriticalSection(o);
+      if (o->f588 == 0 || fn_8245C0B8(o) == 0) {
+        again = 0;
+        o->f3c = 0;
+        o->f38 = 0;
       }
-      else {
-        fn_8245BFF0(param_1,2);
-        RtlEnterCriticalSection(param_1);
-        *(undefined4 *)((int)param_1 + 0x6a4) = 0;
-        *(undefined4 *)((int)param_1 + 0xc4) = 0;
-        *(undefined4 *)((int)param_1 + 200) = 0;
-        *(undefined4 *)((int)param_1 + 0xd8) = 0;
-        *(undefined4 *)((int)param_1 + 0xcc) = 0;
-        fn_82459C60((int)param_1 + 0x40);
-        fn_8245CBE0(param_1);
-        *(undefined4 *)((int)param_1 + 0x6a8) = 0;
-        RtlLeaveCriticalSection(param_1);
-        fn_82A1E108(1000);
-      }
-      RtlEnterCriticalSection(param_1);
-      if ((*(int *)((int)param_1 + 0x588) == 0) || (iVar2 = fn_8245C0B8((int)param_1), iVar2 == 0))
-      {
-        bVar1 = false;
-        *(undefined4 *)((int)param_1 + 0x3c) = 0;
-        *(undefined4 *)((int)param_1 + 0x38) = 0;
-      }
-      RtlLeaveCriticalSection(param_1);
+      RtlLeaveCriticalSection(o);
       fn_82A1E300();
-    } while (bVar1);
+    } while (again != 0);
   }
   return 0;
 }

@@ -1,44 +1,57 @@
-extern int fn_8277B988();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8200D8CC;
+typedef struct Obj_826EE248 {
+    void *vt;
+    float f4;
+    float f8;
+    float fc;
+    float f10;
+    unsigned char b14;
+    unsigned char b15;
+    unsigned char b16;
+    unsigned char b17;
+    unsigned char b18;
+    unsigned char b19;
+    unsigned char pad1a[2];
+    int w1c[6];
+    int sub34[5];
+    int w48[5];
+    int w5c[5];
+} Obj_826EE248;
+extern char lbl_8200D8CC[];
+extern float lbl_82002AE0;
+extern void fn_8277B988(void *self, int a, int b, int c);
 
-
-unsigned int *
-fn_826EE248(double param_1,double param_2,unsigned int *param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned char param_6,unsigned char param_7)
-
+Obj_826EE248 *fn_826EE248(Obj_826EE248 *p, float a, float b, unsigned char c, unsigned char d)
 {
-  unsigned int uVar1;
-  
-  *param_3 = &lbl_8200D8CC;
-  param_3[7] = 0;
-  param_3[8] = 0;
-  param_3[9] = 0;
-  param_3[10] = 0;
-  param_3[0xb] = 0;
-  param_3[0xc] = 0;
-  fn_8277B988(param_3 + 0xd,0,0,0);
-  param_3[0x12] = 0;
-  param_3[0x13] = 0;
-  param_3[0x14] = 0;
-  param_3[0x15] = 0;
-  param_3[0x16] = 0;
-  uVar1 = lbl_82002AE0;
-  param_3[1] = (float)param_1;
-  *(unsigned char *)(param_3 + 5) = param_6;
-  param_3[2] = (float)param_2;
-  *(unsigned char *)((int)param_3 + 0x15) = 0;
-  param_3[3] = uVar1;
-  *(unsigned char *)((int)param_3 + 0x16) = 0;
-  param_3[4] = uVar1;
-  *(unsigned char *)((int)param_3 + 0x17) = 0;
-  *(unsigned char *)(param_3 + 6) = param_7;
-  *(unsigned char *)((int)param_3 + 0x19) = 0;
-  param_3[0x17] = 0;
-  param_3[0x18] = 0;
-  param_3[0x19] = 0;
-  param_3[0x1a] = 0;
-  param_3[0x1b] = 0;
-  return param_3;
-}
+    float k;
 
+    p->vt = lbl_8200D8CC;
+    p->w1c[0] = 0;
+    p->w1c[1] = 0;
+    p->w1c[2] = 0;
+    p->w1c[3] = 0;
+    p->w1c[4] = 0;
+    p->w1c[5] = 0;
+    fn_8277B988(p->sub34, 0, 0, 0);
+    p->w48[0] = 0;
+    p->w48[1] = 0;
+    p->w48[2] = 0;
+    p->w48[3] = 0;
+    p->w48[4] = 0;
+    k = lbl_82002AE0;
+    p->f4 = a;
+    p->b14 = c;
+    p->f8 = b;
+    p->b15 = 0;
+    p->fc = k;
+    p->b16 = 0;
+    p->f10 = k;
+    p->b17 = 0;
+    p->b18 = d;
+    p->b19 = 0;
+    p->w5c[0] = 0;
+    p->w5c[1] = 0;
+    p->w5c[2] = 0;
+    p->w5c[3] = 0;
+    p->w5c[4] = 0;
+    return p;
+}

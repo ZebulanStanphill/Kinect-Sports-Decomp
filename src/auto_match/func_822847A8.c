@@ -1,66 +1,60 @@
-extern unsigned int *auStack_290;
-extern unsigned int *auStack_490;
-extern unsigned int *auStack_78;
-extern unsigned int *auStack_90;
-extern int fn_8227CB30();
-extern int fn_82284738();
-extern int fn_82284BA0();
-extern int fn_82284FD0();
-extern int fn_82359C18();
-extern int fn_82F4DCF8();
-extern int fn_82F64988();
-extern unsigned int iStack_60;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_68;
-extern unsigned int uStack_80;
+typedef struct Obj_822847A8 {
+    int w[4];
+    int f10;
+    int f14;
+} Obj_822847A8;
 
+typedef struct Req_822847A8 {
+    unsigned short name1[256];
+    unsigned short name2[256];
+    Obj_822847A8 a;
+    Obj_822847A8 b;
+    int id;
+    int p5;
+    int p6;
+} Req_822847A8;
 
-int fn_822847A8(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                 unsigned int param_5,unsigned int param_6)
+extern char *fn_82284738(void);
+extern void fn_8227CB30(Obj_822847A8 *dst, Obj_822847A8 *src);
+extern void fn_82F4DCF8(int v);
+extern void fn_82F64988(unsigned short *dst, int n, const char *src);
+extern void fn_82284FD0(void *vec, unsigned short *elem);
+extern void fn_82284BA0(char *self, unsigned short *n1, unsigned short *n2, int p5, int p6);
+extern void fn_82359C18(Obj_822847A8 *o);
 
+int fn_822847A8(const char *name1, Obj_822847A8 *o1, const char *name2, Obj_822847A8 *o2,
+                int p5, int p6)
 {
-  int iVar1;
-  unsigned short auStack_490;
-  unsigned short auStack_290 [256];
-  unsigned char auStack_90 [16];
-  unsigned int uStack_80;
-  unsigned char auStack_78 [16];
-  unsigned int uStack_68;
-  int iStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  
-  iVar1 = fn_82284738();
-  uStack_80 = 0;
-  uStack_68 = 0;
-  fn_8227CB30(auStack_90,param_2);
-  fn_8227CB30(auStack_78,param_4);
-  *(unsigned int *)(iVar1 + 0x15c) = 0xffffffff;
-  uStack_5c = param_5;
-  uStack_58 = param_6;
-  fn_82F4DCF8(0xffffffffffffffff);
-  if ((param_1 & 0xffffffff) == 0) {
-    auStack_490 = 0;
-  }
-  else {
-    fn_82F64988(&auStack_490,0x20,param_1);
-  }
-  if ((param_3 & 0xffffffff) == 0) {
-    auStack_290[0] = 0;
-  }
-  else {
-    fn_82F64988(auStack_290,0x20,param_3);
-  }
-  iStack_60 = *(int *)(iVar1 + 0x130) + 1;
-  *(int *)(iVar1 + 0x130) = iStack_60;
-  fn_82284FD0(iVar1 + 0x148,&auStack_490);
-  fn_82284BA0(iVar1,&auStack_490,auStack_290,uStack_5c,uStack_58);
-  iVar1 = iStack_60;
-  fn_82359C18(auStack_78);
-  fn_82359C18(auStack_90);
-  fn_82359C18(param_2);
-  fn_82359C18(param_4);
-  return iVar1;
-}
+    char *self;
+    int result;
+    Req_822847A8 r;
 
+    self = fn_82284738();
+    r.a.f10 = 0;
+    r.b.f10 = 0;
+    fn_8227CB30(&r.a, o1);
+    fn_8227CB30(&r.b, o2);
+    r.p5 = p5;
+    r.p6 = p6;
+    *(int *)(self + 0x15c) = -1;
+    fn_82F4DCF8(-1);
+    if (name1 != 0) {
+        fn_82F64988(r.name1, 0x20, name1);
+    } else {
+        r.name1[0] = 0;
+    }
+    if (name2 != 0) {
+        fn_82F64988(r.name2, 0x20, name2);
+    } else {
+        r.name2[0] = 0;
+    }
+    r.id = ++*(int *)(self + 0x130);
+    fn_82284FD0(self + 0x148, r.name1);
+    fn_82284BA0(self, r.name1, r.name2, r.p5, r.p6);
+    result = r.id;
+    fn_82359C18(&r.b);
+    fn_82359C18(&r.a);
+    fn_82359C18(o1);
+    fn_82359C18(o2);
+    return result;
+}

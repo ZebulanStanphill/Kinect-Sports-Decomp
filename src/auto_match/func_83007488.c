@@ -1,83 +1,114 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_83007488 Entry_83007488;
+typedef struct State_83007488 State_83007488;
 
-extern unsigned int fn_82FA5060();
-extern int fn_82FAB9C0();
-extern unsigned int lbl_831BC768;
-extern unsigned int lbl_832642E0;
-extern unsigned int lbl_832642F0;
+typedef struct EntryVtable_83007488 {
+    void *pad0[2];
+    void (*Release)(Entry_83007488 *);
+    void *padC[22];
+    int (*Apply)(Entry_83007488 *, int);
+} EntryVtable_83007488;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+struct Entry_83007488 {
+    EntryVtable_83007488 *vt;
+};
 
-undefined8 fn_83007488(int *param_1,int *param_2)
+typedef struct StateVtable_83007488 {
+    void *pad0[66];
+    void (*SetFirst)(State_83007488 *, float, float, float);
+    void *pad10C[4];
+    void (*SetSecond)(State_83007488 *, float, float, float);
+} StateVtable_83007488;
 
+typedef struct Data_83007488 {
+    unsigned short count;
+    int offset;
+    int field8;
+} Data_83007488;
+
+struct State_83007488 {
+    StateVtable_83007488 *vt;
+    char pad4[8];
+    int id;
+    char pad10[0x34];
+    Data_83007488 *data;
+};
+
+typedef union Word_83007488 {
+    unsigned int integer;
+    float real;
+} Word_83007488;
+
+extern int lbl_831BC768;
+extern char *lbl_832642E0;
+
+extern struct Config_83007488 {
+    char pad0[0x4a0];
+    unsigned char enabled;
+} *lbl_832642F0;
+
+extern void *fn_82FA5060(int heap, unsigned int size);
+extern Entry_83007488 *fn_82FAB9C0(void *table, unsigned int key);
+
+static __forceinline float AsFloat(unsigned int bits)
 {
-  uint uVar1;
-  float *pfVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  undefined2 *puVar7;
-  int *piVar8;
-  undefined8 uVar6;
-  
-  if (*(char *)(lbl_832642F0 + 0x4a0) != '\0') {
-    if (param_1[0x11] == 0) {
-      puVar7 = (undefined2 *)fn_82FA5060(lbl_831BC768,0xc);
-      param_1[0x11] = (int)puVar7;
-      if (puVar7 != (undefined2 *)0x0) {
-        *puVar7 = 0;
-        *(undefined4 *)(puVar7 + 2) = 0;
-      }
-      if (param_1[0x11] == 0) {
-        return 0x34;
-      }
+    Word_83007488 word;
+    word.integer = bits;
+    return word.real;
+}
+
+int fn_83007488(State_83007488 *self, const unsigned int **cursor)
+{
+    if (lbl_832642F0->enabled) {
+        unsigned int key;
+
+        if (self->data == 0) {
+            Data_83007488 *data = fn_82FA5060(lbl_831BC768, sizeof(Data_83007488));
+            self->data = data;
+            if (data != 0) {
+                data->count = 0;
+                data->offset = 0;
+            }
+            if (self->data == 0)
+                return 0x34;
+        }
+
+        key = *(*cursor)++;
+        if (key != 0) {
+            Entry_83007488 *entry = fn_82FAB9C0(lbl_832642E0 + 4, key);
+            int result = 2;
+
+            if (entry != 0) {
+                result = entry->vt->Apply(entry, self->id);
+                entry->vt->Release(entry);
+            }
+            if (result != 1)
+                return result;
+
+            {
+                const unsigned int *words = *cursor;
+                unsigned int z;
+                unsigned int y;
+                unsigned int x;
+                ++*cursor;
+                z = words[2];
+                y = words[1];
+                x = words[0];
+                *cursor = words + 3;
+                self->vt->SetFirst(self, AsFloat(x), AsFloat(y), AsFloat(z));
+            }
+            {
+                const unsigned int *words = *cursor;
+                unsigned int z;
+                unsigned int y;
+                unsigned int x;
+                ++*cursor;
+                z = words[2];
+                y = words[1];
+                x = words[0];
+                *cursor = words + 3;
+                self->vt->SetSecond(self, AsFloat(x), AsFloat(y), AsFloat(z));
+            }
+        }
     }
-    uVar1 = *(uint *)*param_2;
-    *param_2 = (int)((uint *)*param_2 + 1);
-    if (uVar1 != 0) {
-      piVar8 = (int *)fn_82FAB9C0(lbl_832642E0 + 4,uVar1);
-      if (piVar8 == (int *)0x0) {
-        return 2;
-      }
-      uVar6 = (**(code **)(*piVar8 + 100))(piVar8,param_1[3]);
-      (**(code **)(*piVar8 + 8))(piVar8);
-      if ((int)uVar6 != 1) {
-        return uVar6;
-      }
-      pfVar2 = (float *)*param_2;
-      *param_2 = (int)(pfVar2 + 1);
-      fVar3 = pfVar2[2];
-      fVar4 = pfVar2[1];
-      fVar5 = *pfVar2;
-      *param_2 = (int)(pfVar2 + 3);
-      (**(code **)(*param_1 + 0x108))((double)fVar5,(double)fVar4,(double)fVar3,param_1);
-      pfVar2 = (float *)*param_2;
-      *param_2 = (int)(pfVar2 + 1);
-      fVar3 = *pfVar2;
-      fVar4 = pfVar2[1];
-      fVar5 = pfVar2[2];
-      *param_2 = (int)(pfVar2 + 3);
-      (**(code **)(*param_1 + 0x11c))((double)fVar3,(double)fVar4,(double)fVar5,param_1);
-    }
-  }
-  return 1;
+    return 1;
 }

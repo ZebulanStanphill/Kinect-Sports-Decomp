@@ -1,80 +1,89 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern void fn_822315A0();
-extern int fn_82365BD8();
-extern int fn_823730C0();
-extern int fn_82379498();
-extern float fn_82379A60();
-extern void fn_8237AFE8(unsigned int, __vector4);
+typedef struct Rep_82377FC8 Rep_82377FC8;
 
-void fn_82377FC8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, __vector4 v1, __vector4 v2, __vector4 v3)
+typedef __declspec(align(16)) struct Actor_82377FC8 {
+    char pad0000[0x30];
+    __vector4 position;         /* 0x30 */
+    char pad0040[0xa4 - 0x40];
+    int registered;             /* 0xa4 */
+    char pad00a8[0xc0 - 0xa8];
+    int highlighted;            /* 0xc0 */
+    char pad00c4[0xdc - 0xc4];
+    int state;                  /* 0xdc */
+    char pad00e0[0xec - 0xe0];
+    char part[0x118 - 0xec];    /* 0xec */
+    float scaleX;               /* 0x118 */
+    float scaleY;               /* 0x11c */
+    float fallSpeed;            /* 0x120 */
+    char pad0124[0x190 - 0x124];
+    __vector4 velocity;         /* 0x190 */
+    char pad01a0[0x2130 - 0x1a0];
+    int counter2130;            /* 0x2130 */
+    int counter2134;            /* 0x2134 */
+    int counter2138;            /* 0x2138 */
+    char pad213c[0x2148 - 0x213c];
+    int kind;                   /* 0x2148 */
+} Actor_82377FC8;
+
+typedef struct ActorPtr_82377FC8 {
+    Actor_82377FC8 *actor;
+    Rep_82377FC8 *rep;
+} ActorPtr_82377FC8;
+
+typedef struct World_82377FC8 World_82377FC8;
+
+extern ActorPtr_82377FC8 *fn_823730C0(ActorPtr_82377FC8 *result, World_82377FC8 *world,
+                                       unsigned int key);
+extern void fn_8237AFE8(Actor_82377FC8 *actor, __vector4 target);
+extern float fn_82379A60(Actor_82377FC8 *actor);
+extern ActorPtr_82377FC8 *fn_82365BD8(ActorPtr_82377FC8 *result, ActorPtr_82377FC8 *source);
+extern void fn_82379498(Actor_82377FC8 *actor, void *part);
+extern void fn_822315A0(Rep_82377FC8 *rep);
+
+void fn_82377FC8(World_82377FC8 *world, float scale, unsigned int key, unsigned char highlight,
+                 __vector4 target, __vector4 position, __vector4 velocity)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0, v125, v126, v127;
+    ActorPtr_82377FC8 found;
+    Actor_82377FC8 *actor;
+    __vector4 *pos;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r4 = r3;
-    v127 = v1;
-    r3 = ((unsigned int)stack) + (80);
-    v126 = v2;
-    v125 = v3;
-    f31 = f1;
-    r28 = r6;
-    r3 = (unsigned int)fn_823730C0(r3, r4);
-    v1 = v127;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = r31;
-    fn_8237AFE8(r3, v1);
-    r10 = r31 + (48);
-    r9 = 400;
-    r11 = 0;
-    r8 = 24;
-    r7 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r10) = v126;
-    r3 = r31;
-    *(float *)(((char *)(r31) + (280))) = (float)(f31);
-    *(float *)(((char *)(r31) + (284))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (400))) = v125;
-    *(unsigned int *)(((char *)(r31) + (8496))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (8500))) = (unsigned int)(r11);
-    v0 = *(const __vector4 *)(r10);
-    *(unsigned int *)(((char *)(r31) + (8504))) = (unsigned int)(r11);
-    *(__vector4 *)(r7) = v0;
-    *(unsigned int *)(((char *)(r31) + (8520))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (220))) = (unsigned int)(r11);
-    f1 = fn_82379A60(r3);
-    f0 = (double)(*(const float *)((stack + (100))));
-    f0 = (-f0);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int)stack) + (96);
-    f0 = (double)(float)(f0 / f1);
-    *(float *)(((char *)(r31) + (288))) = (float)(f0);
-    r3 = (unsigned int)fn_82365BD8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3;
-    r29 = 1;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (164))));
-    if (((r10) != (0))) goto L_823780AC;
-    *(unsigned int *)(((char *)(r11) + (164))) = (unsigned int)(r29);
-    r3 = (unsigned int)(*(const unsigned int *)((r3)));
-    r4 = r3 + (236);
-    r3 = (unsigned int)fn_82379498(r3, r4);
-L_823780AC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r3) == (0))) goto L_823780BC;
-    fn_822315A0(r3);
-L_823780BC:
-    r11 = (r28 & 0xFFu);
-    if (((r11) == (0))) goto L_823780C8;
-    *(unsigned int *)(((char *)(r31) + (192))) = (unsigned int)(r29);
-L_823780C8:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_823780D8;
-    fn_822315A0(r3);
-L_823780D8:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+    fn_823730C0(&found, world, key);
+    actor = found.actor;
+    fn_8237AFE8(actor, target);
+    pos = &actor->position;
+    *pos = position;
+    actor->scaleX = scale;
+    { float *pScaleY = &actor->scaleY; *pScaleY = scale; }
+    actor->velocity = velocity;
+    actor->counter2138 = 0;
+    actor->counter2130 = 0;
+    actor->counter2134 = 0;
+    {
+        __vector4 start;
+        float height;
+
+        start = *pos;
+        actor->kind = 0x18;
+        height = -start.vector4_f32[1];
+        actor->state = 0;
+        actor->fallSpeed = height / fn_82379A60(actor);
+    }
+    {
+        ActorPtr_82377FC8 copy;
+        ActorPtr_82377FC8 *ref = fn_82365BD8(&copy, &found);
+
+        if (ref->actor->registered == 0) {
+            ref->actor->registered = 1;
+            fn_82379498(ref->actor, ref->actor->part);
+        }
+        if (ref->rep != 0)
+            fn_822315A0(ref->rep);
+    }
+    if (highlight != 0)
+        actor->highlighted = 1;
+    if (found.rep != 0)
+        fn_822315A0(found.rep);
 }

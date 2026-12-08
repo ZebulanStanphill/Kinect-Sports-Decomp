@@ -1,75 +1,73 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Model_822E2BE8 {
+    void *mesh; /* 0x00 */
+    char pad4[0x98];
+    int visible; /* 0x9c */
+} Model_822E2BE8;
 
-extern void fn_822315A0();
-extern void fn_822E2E30();
-extern int fn_82370F38();
-extern unsigned int * fn_824D2AE8();
-extern int fn_825275B0();
+typedef struct ModelRef_822E2BE8 {
+    Model_822E2BE8 *model; /* 0x0 */
+    void *counter;         /* 0x4 */
+} ModelRef_822E2BE8;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Player_822E2BE8 {
+    char pad0[0x2c];
+    int id; /* 0x2c */
+    char pad30[0x274];
+    int field2A4; /* 0x2a4 */
+    char pad2A8[0x68];
+    int field310; /* 0x310 */
+} Player_822E2BE8;
 
-void fn_822E2BE8(double param_1,undefined8 param_2,int param_3,int param_4,undefined8 param_5)
+typedef struct Owner_822E2BE8 {
+    char pad0[0x10];
+    void *scene;             /* 0x10 */
+    Player_822E2BE8 *player; /* 0x14 */
+    char pad18[0x40];
+    char modelHolder[0x8]; /* 0x58 */
+} Owner_822E2BE8;
 
+extern void fn_824D2AE8(ModelRef_822E2BE8 *out, void *holder);
+extern void fn_825275B0(void *mesh);
+extern void fn_822315A0(void *counter);
+extern void fn_82370F38(void *scene, ModelRef_822E2BE8 *ref, Player_822E2BE8 *player, Player_822E2BE8 *other,
+                        int value, int inRange, float direction, float time, int zero, int two);
+extern void fn_822E2E30(void *holder);
+
+void fn_822E2BE8(Owner_822E2BE8 *self, Player_822E2BE8 *other, int value, float time, float direction)
 {
-  float fVar1;
-  int iVar2;
-  void *pvVar3;
-  bool bVar4;
-  undefined4 *puStack_60;
-  void *pvStack_5c;
-  
-  pvVar3 = (void *)(param_3 + 0x58);
-  fn_824D2AE8(&puStack_60,pvVar3);
-  fn_825275B0(*puStack_60);
-  puStack_60[0x27] = 0;
-  if (pvStack_5c != (void *)0x0) {
-    fn_822315A0(pvStack_5c);
-  }
-  iVar2 = *(int *)(param_3 + 0x14);
-  if ((*(int *)(iVar2 + 0x2c) == *(int *)(param_4 + 0x2c)) || (*(int *)(iVar2 + 0x310) != 0)) {
-    if (param_1 < 0.0) {
-LAB_822e2d10:
-      bVar4 = false;
-      goto LAB_822e2ca4;
+    ModelRef_822E2BE8 ref;
+    Player_822E2BE8 *player;
+    int inRange;
+
+    fn_824D2AE8(&ref, self->modelHolder);
+    fn_825275B0(ref.model->mesh);
+    ref.model->visible = 0;
+    if (ref.counter != 0) {
+        fn_822315A0(ref.counter);
     }
-  }
-  else {
-    if (param_1 == 0.0) {
-      bVar4 = *(int *)(param_4 + 0x2a4) != 0;
-      goto LAB_822e2ca4;
+    player = self->player;
+    if (player->id == other->id || player->field310 != 0) {
+        if (time < 0.0f) {
+            inRange = 0;
+        } else {
+            inRange = 1;
+        }
+    } else if (time == 0.0f) {
+        inRange = other->field2A4 != 0;
+    } else if (time < 0.0f) {
+        if (time > -0.5f) {
+            inRange = 0;
+        } else {
+            inRange = 1;
+        }
+    } else {
+        if (time > 0.5f) {
+            inRange = 0;
+        } else {
+            inRange = 1;
+        }
     }
-    if (0.0 <= param_1) {
-      fVar1 = 0.5;
-    }
-    else {
-      fVar1 = -0.5;
-    }
-    if ((double)fVar1 < param_1) goto LAB_822e2d10;
-  }
-  bVar4 = true;
-LAB_822e2ca4:
-  fn_824D2AE8(&puStack_60,pvVar3);
-  fn_82370F38(param_2,param_1,*(undefined4 *)(param_3 + 0x10),&puStack_60,iVar2,param_4,param_5,
-              bVar4);
-  fn_822E2E30(pvVar3);
-  return;
+    fn_824D2AE8(&ref, self->modelHolder);
+    fn_82370F38(self->scene, &ref, player, other, value, inRange, direction, time, 0, 2);
+    fn_822E2E30(self->modelHolder);
 }

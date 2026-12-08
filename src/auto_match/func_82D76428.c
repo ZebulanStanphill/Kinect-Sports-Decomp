@@ -1,94 +1,67 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-__vector4 fn_82D76428(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vxor(__vector4 a, __vector4 b);
+__vector4 __vpermwi(__vector4 v, int control);
+
+typedef struct Matrix4_82D76428 {
+    __vector4 col[4];
+} Matrix4_82D76428;
+
+static __forceinline __vector4 Replicate(const float *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r31;
-    double f0, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    return __vspltw(__lvlx(p, 0), 0);
+}
 
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r11 = 16;
-    v0 = *(const __vector4 *)(r3);
-    r9 = 32;
-    r8 = 12;
-    r7 = 4;
-    r31 = 8;
-    v13 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    r10 = r5 + (16);
-    v12 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    v11 = __vsubfp(v13, v0);
-    v10 = __vsubfp(v12, v13);
-    v9 = __lvlx((const void *)(r4), (int)(12));
-    v8 = __vsubfp(v0, v12);
-    v7 = __vspltw(v9, 0x0);
-    r9 = r5 + (32);
-    r11 = r5 + (48);
-    v6 = __vpermwi(v10, 135);
-    v5 = __vpermwi(v8, 99);
-    v4 = __vpermwi(v8, 135);
-    v3 = __vpermwi(v10, 99);
-    v2 = __vmulfp(v6, v5);
-    v1 = __vmulfp(v3, v4);
-    v31 = __vsubfp(v1, v2);
-    v30 = __vmulfp(v31, v7);
-    *(__vector4 *)(r6) = v30;
-    v29 = __vpermwi(v30, 99);
-    v26 = __lvlx((const void *)(r4), (int)(4));
-    v27 = __vpermwi(v30, 135);
-    v25 = __lvlx((const void *)(r4), (int)(8));
-    v28 = __lvlx((const void *)(r4), (int)(0));
-    v21 = __vspltw(v28, 0x0);
-    v24 = __vspltw(v25, 0x0);
-    v19 = __vmulfp(v10, v21);
-    v23 = __vspltw(v26, 0x0);
-    v22 = __vmulfp(v11, v24);
-    v20 = __vmulfp(v8, v23);
-    v62 = __vpermwi(v19, 135);
-    v61 = __vpermwi(v19, 99);
-    v18 = __vpermwi(v22, 135);
-    v58 = __vmulfp(v62, v29);
-    v17 = __vpermwi(v22, 99);
-    v57 = __vmulfp(v61, v27);
-    v16 = __vpermwi(v20, 135);
-    v14 = __vpermwi(v20, 99);
-    v15 = __vmulfp(v18, v29);
-    v63 = __vmulfp(v17, v27);
-    v60 = __vmulfp(v16, v29);
-    v59 = __vmulfp(v14, v27);
-    v54 = __vsubfp(v57, v58);
-    v56 = __vsubfp(v63, v15);
-    v55 = __vsubfp(v59, v60);
-    *(__vector4 *)(r5) = v54;
-    *(__vector4 *)(r9) = v56;
-    *(__vector4 *)(r10) = v55;
-    f0 = (double)(*(const float *)(((char *)(r5) + (16))));
-    f13 = (double)(*(const float *)(((char *)(r5) + (4))));
-    *(float *)(((char *)(r5) + (16))) = (float)(f13);
-    *(float *)(((char *)(r5) + (4))) = (float)(f0);
-    f12 = (double)(*(const float *)(((char *)(r5) + (32))));
-    f11 = (double)(*(const float *)(((char *)(r5) + (8))));
-    *(float *)(((char *)(r5) + (32))) = (float)(f11);
-    *(float *)(((char *)(r5) + (8))) = (float)(f12);
-    f10 = (double)(*(const float *)(((char *)(r5) + (36))));
-    f9 = (double)(*(const float *)(((char *)(r5) + (24))));
-    *(float *)(((char *)(r5) + (36))) = (float)(f9);
-    *(float *)(((char *)(r5) + (24))) = (float)(f10);
-    f8 = (double)(*(const float *)((r6)));
-    *(float *)(((char *)(r5) + (12))) = (float)(f8);
-    f7 = (double)(*(const float *)(((char *)(r6) + (4))));
-    *(float *)(((char *)(r5) + (28))) = (float)(f7);
-    f6 = (double)(*(const float *)(((char *)(r6) + (8))));
-    *(float *)(((char *)(r5) + (44))) = (float)(f6);
-    v53 = *(const __vector4 *)(r11);
-    v52 = __vxor(v53, v53);
-    *(__vector4 *)(r11) = v52;
-    f5 = (double)(*(const float *)(((char *)(r4) + (16))));
-    f4 = (double)(*(const float *)((r4)));
-    f3 = (double)(float)(f5 * f4);
-    f2 = (-f3);
-    *(float *)(((char *)(r5) + (48))) = (float)(f2);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return v1;
+static __forceinline __vector4 Cross(__vector4 a, __vector4 b)
+{
+    __vector4 a99 = __vpermwi(a, 99);
+    __vector4 b135 = __vpermwi(b, 135);
+    __vector4 a135 = __vpermwi(a, 135);
+    __vector4 b99 = __vpermwi(b, 99);
+    return __vsubfp(__vmulfp(a99, b135), __vmulfp(a135, b99));
+}
+
+static __forceinline void Swap(float *a, float *b)
+{
+    float t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static __forceinline void SetZero4(__vector4 *v)
+{
+    *v = __vxor(*v, *v);
+}
+
+void fn_82D76428(const __vector4 *vertex, const float *weight, Matrix4_82D76428 *m, __vector4 *normal)
+{
+    __vector4 e0, e1, e2, n, a, b, c;
+    float *f;
+
+    e0 = __vsubfp(vertex[1], vertex[0]);
+    e1 = __vsubfp(vertex[2], vertex[1]);
+    e2 = __vsubfp(vertex[0], vertex[2]);
+    n = __vmulfp(Cross(e1, e2), Replicate(&weight[3]));
+    *normal = n;
+    a = __vmulfp(e1, Replicate(&weight[0]));
+    b = __vmulfp(e2, Replicate(&weight[1]));
+    c = __vmulfp(e0, Replicate(&weight[2]));
+    m->col[0] = Cross(a, n);
+    m->col[1] = Cross(b, n);
+    m->col[2] = Cross(c, n);
+    f = m->col[0].vector4_f32;
+    Swap(&f[4], &f[1]);
+    Swap(&f[8], &f[2]);
+    Swap(&f[9], &f[6]);
+    f[3] = normal->vector4_f32[0];
+    f[7] = normal->vector4_f32[1];
+    f[11] = normal->vector4_f32[2];
+    SetZero4(&m->col[3]);
+    f[12] = -(weight[4] * weight[0]);
 }

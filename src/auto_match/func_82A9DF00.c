@@ -1,28 +1,33 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-#define _uStack_38 ((*(unsigned __int64*)&uStack_38))
-extern unsigned int *auStack_40;
-extern int fn_82A9CAB8();
-extern unsigned int uStack_34;
-extern unsigned int uStack_38;
+typedef struct Command_82A9DF00 {
+    unsigned int index; /* 0x00 */
+    unsigned int value; /* 0x04 */
+    unsigned int count; /* 0x08 */
+    unsigned int flags; /* 0x0c */
+} Command_82A9DF00;
 
+extern void *memset(void *, int, unsigned int);
+extern void fn_82A9CAB8(void *, Command_82A9DF00 *);
 
-void fn_82A9DF00(int param_1,int param_2,unsigned __int64 param_3,unsigned int param_4,unsigned int param_5,
-                  int param_6,unsigned int param_7,unsigned int param_8)
-
+static __forceinline int Status(int *state)
 {
-  unsigned int in_stack_00000054;
-  unsigned char auStack_40 [8];
-  unsigned int uStack_38;
-  unsigned int uStack_34;
-  
-  if (-1 < *(int *)(param_1 + 0x90)) {
-    *(unsigned int *)(**(int **)(param_1 + 0x48) + param_2 * 0x10) =
-         *(unsigned int *)(**(int **)(param_1 + 0x48) + param_2 * 0x10) | 0x80000000;
-    _uStack_38 = CONCAT44(param_5,((((param_7 & 1) << 1 | param_8 & 1) << 0xd |
-                                   in_stack_00000054 & 0x1fff) << 7 | param_4 & 0x7f) << 9 |
-                                  param_6 << 0x1f);
-    fn_82A9CAB8(*(unsigned int *)(param_1 + 0x44),auStack_40,param_1 + 0x90);
-  }
-  return;
+    int *self = state;
+    return *self;
 }
 
+void fn_82A9DF00(char *self, int index, int value, unsigned int mode, int count, int high,
+                 unsigned int second, unsigned int third, int extra)
+{
+    if (Status((int *)(self + 0x90)) >= 0) {
+        Command_82A9DF00 command;
+        memset(&command, 0, sizeof(command));
+        (*(*(unsigned int ***)(self + 0x48)))[index * 4] |= 0x80000000;
+        command.index = index;
+        command.value = value;
+        command.count = count;
+        command.flags = (command.flags & 0x7fffffff) | (high << 31);
+        command.flags = (command.flags & 0x800001ff) |
+                        (((((second & 1) << 1) | (third & 1)) << 13 | (extra & 0x1fff)) << 7 | (mode & 0x7f))
+                            << 9;
+        fn_82A9CAB8(*(void **)(self + 0x44), &command);
+    }
+}

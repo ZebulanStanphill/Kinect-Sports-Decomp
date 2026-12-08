@@ -1,0 +1,12 @@
+#include <exception>
+#include <typeinfo>
+
+namespace olympus { namespace sport { namespace football { 
+
+extern "C" const type_info *fn_823FE4D0(void)
+{
+  auto l0 = []() {};
+  return &typeid(l0);
+}
+
+}}}

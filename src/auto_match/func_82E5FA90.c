@@ -1,85 +1,81 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern char lbl_8214C290[];
+extern char lbl_8214C2A0[];
 
-extern int fn_82E5E1F0();
-extern unsigned __int64 fn_82E62630();
-extern unsigned __int64 fn_82E628A0();
+typedef struct Unknown_82E5FA90 Unknown_82E5FA90;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct UnknownVt_82E5FA90 {
+    int (*QueryInterface)(Unknown_82E5FA90 *self, void *iid, void **out);
+    unsigned int (*AddRef)(Unknown_82E5FA90 *self);
+    unsigned int (*Release)(Unknown_82E5FA90 *self);
+} UnknownVt_82E5FA90;
 
-ulonglong fn_82E5FA90(int *param_1,int param_2)
+struct Unknown_82E5FA90 {
+    UnknownVt_82E5FA90 *vt;
+};
 
+typedef struct Presentation_82E5FA90 Presentation_82E5FA90;
+
+typedef struct PresentationVt_82E5FA90 {
+    void *slots[0x21];
+    int (*GetStreamCount)(Presentation_82E5FA90 *self, unsigned int *count); /* 0x84 */
+    int (*GetStream)(Presentation_82E5FA90 *self, unsigned int index, int *selected,
+                     Unknown_82E5FA90 **stream); /* 0x88 */
+} PresentationVt_82E5FA90;
+
+struct Presentation_82E5FA90 {
+    PresentationVt_82E5FA90 *vt;
+};
+
+extern int fn_82E62630(void *source, unsigned __int64 *duration);
+extern int fn_82E628A0(void *source, unsigned __int64 duration);
+extern int fn_82E5E1F0(Unknown_82E5FA90 *stream, void *key, int flags, unsigned int *value);
+
+int fn_82E5FA90(Presentation_82E5FA90 *self, void *source)
 {
-  ulonglong uVar1;
-  int iVar2;
-  ulonglong uVar3;
-  int *piStack_60;
-  uint uStack_5c;
-  uint auStack_58 [2];
-  ulonglong auStack_50 [2];
-  
-  if ((param_1 == (int *)0x0) || (param_2 == 0)) {
-    uVar1 = 0xffffffff80070057;
-  }
-  else {
-    auStack_50[0] = 0;
-    piStack_60 = (int *)0x0;
-    uVar1 = fn_82E62630(param_2,auStack_50);
-    if ((longlong)uVar1 >= 0) {
-      if (auStack_50[0] == 0) {
-        auStack_58[0] = 0;
-        uVar1 = (**(code **)(*param_1 + 0x84))(param_1,auStack_58);
-        if ((longlong)uVar1 >= 0) {
-          uVar3 = 0;
-          if (auStack_58[0] != 0) {
-            do {
-              uVar1 = (**(code **)(*param_1 + 0x88))(param_1,uVar3,0,&piStack_60);
-              if ((longlong)uVar1 < 0) goto LAB_82e5fbf8;
-              uStack_5c = 0;
-              iVar2 = fn_82E5E1F0(piStack_60,-0x7deb3d70,(void *)0x0,&uStack_5c);
-              if ((iVar2 >= 0) && (auStack_50[0] < uStack_5c)) {
-                auStack_50[0] = (ulonglong)uStack_5c;
-              }
-              iVar2 = fn_82E5E1F0(piStack_60,-0x7deb3d60,(void *)0x0,&uStack_5c);
-              if ((iVar2 >= 0) && (auStack_50[0] < uStack_5c)) {
-                auStack_50[0] = (ulonglong)uStack_5c;
-              }
-              if (piStack_60 != (int *)0x0) {
-                (**(code **)(*piStack_60 + 8))();
-                piStack_60 = (int *)0x0;
-              }
-              uVar3 = uVar3 + 1;
-            } while ((uVar3 & 0xffffffff) < (ulonglong)auStack_58[0]);
-          }
-          uVar1 = fn_82E628A0(param_2,auStack_50[0]);
+    Unknown_82E5FA90 *stream;
+    unsigned int value;
+    unsigned int count;
+    unsigned __int64 duration;
+    unsigned int i;
+    int hr;
+
+    if (self == 0 || source == 0) {
+        return 0x80070057;
+    }
+    duration = 0;
+    stream = 0;
+    hr = fn_82E62630(source, &duration);
+    if (hr >= 0) {
+        if (duration != 0) {
+            hr = 1;
+        } else {
+            count = 0;
+            hr = self->vt->GetStreamCount(self, &count);
+            if (hr >= 0) {
+                for (i = 0; i < count; i++) {
+                    hr = self->vt->GetStream(self, i, 0, &stream);
+                    if (hr < 0) {
+                        goto done;
+                    }
+                    value = 0;
+                    if (fn_82E5E1F0(stream, lbl_8214C290, 0, &value) >= 0 && value > duration) {
+                        duration = value;
+                    }
+                    if (fn_82E5E1F0(stream, lbl_8214C2A0, 0, &value) >= 0 && value > duration) {
+                        duration = value;
+                    }
+                    if (stream != 0) {
+                        stream->vt->Release(stream);
+                        stream = 0;
+                    }
+                }
+                hr = fn_82E628A0(source, duration);
+            }
         }
-      }
-      else {
-        uVar1 = 1;
-      }
     }
-LAB_82e5fbf8:
-    if (piStack_60 != (int *)0x0) {
-      (**(code **)(*piStack_60 + 8))();
+done:
+    if (stream != 0) {
+        stream->vt->Release(stream);
     }
-  }
-  return uVar1;
+    return hr;
 }

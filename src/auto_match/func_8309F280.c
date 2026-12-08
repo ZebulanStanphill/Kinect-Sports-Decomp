@@ -1,42 +1,46 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-void fn_8309F280(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+
+typedef __declspec(align(16)) struct Matrix_8309F280 {
+    __vector4 r[4];
+} Matrix_8309F280;
+
+typedef struct Source_8309F280 {
+    __vector4 pad0;
+    __vector4 a;    /* 0x10 */
+    __vector4 b;    /* 0x20 */
+} Source_8309F280;
+
+typedef struct Context_8309F280 {
+    char pad0[0x38];
+    Matrix_8309F280 *ma;   /* 0x38 */
+    Matrix_8309F280 *mb;   /* 0x3c */
+} Context_8309F280;
+
+typedef struct Output_8309F280 {
+    __vector4 pad0[3];
+    __vector4 v;    /* 0x30 */
+} Output_8309F280;
+
+static __forceinline void TransformedPos(__vector4 *self, const Matrix_8309F280 *r, const __vector4 *b)
 {
-    unsigned int r7, r8, r9, r10, r11;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 b0 = __vspltw(*b, 0);
+    __vector4 r0 = __vmulfp(r->r[0], b0);
+    __vector4 b1 = __vspltw(*b, 1);
+    __vector4 b2 = __vspltw(*b, 2);
+    __vector4 r1 = __vmaddfp(r->r[1], b1, r0);
+    __vector4 r2 = __vmaddfp(r->r[2], b2, r1);
+    *self = __vaddfp(r2, r->r[3]);
+}
 
-    r10 = r3 + (16);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (56))));
-    r8 = 16;
-    r9 = 32;
-    r11 = 48;
-    v0 = *(const __vector4 *)(r10);
-    r10 = r3 + (32);
-    v13 = __vspltw(v0, 0x0);
-    v11 = *(const __vector4 *)(r7);
-    v12 = __vspltw(v0, 0x1);
-    v10 = __vspltw(v0, 0x2);
-    v0 = *(const __vector4 *)(((const char *)(r7) + (16)));
-    v9 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    v13 = __vmulfp(v11, v13);
-    v11 = *(const __vector4 *)(((const char *)(r7) + (32)));
-    v0 = __vmaddfp(v0, v12, v13);
-    v0 = __vmaddfp(v11, v10, v0);
-    v8 = __vaddfp(v0, v9);
-    *(__vector4 *)(((const char *)(r5) + (48))) = v8;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (60))));
-    v7 = *(const __vector4 *)(r10);
-    v6 = __vspltw(v7, 0x0);
-    v11 = *(const __vector4 *)(((const char *)(r5) + (16)));
-    v13 = __vspltw(v7, 0x1);
-    v5 = *(const __vector4 *)(((const char *)(r5) + (48)));
-    v0 = __vspltw(v7, 0x2);
-    v4 = *(const __vector4 *)(r5);
-    v12 = __vmulfp(v4, v6);
-    v12 = __vmaddfp(v11, v13, v12);
-    v13 = *(const __vector4 *)(((const char *)(r5) + (32)));
-    v0 = __vmaddfp(v13, v0, v12);
-    v3 = __vaddfp(v0, v5);
-    *(__vector4 *)(((const char *)(r6) + (48))) = v3;
-    return;
+void fn_8309F280(Source_8309F280 *self, Context_8309F280 *ctx, Output_8309F280 *outA, Output_8309F280 *outB)
+{
+    TransformedPos(&outA->v, ctx->ma, &self->a);
+    TransformedPos(&outB->v, ctx->mb, &self->b);
 }

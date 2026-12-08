@@ -1,82 +1,72 @@
-extern int fn_829D2750();
-extern int fn_829DA858();
-extern int XMemCpy();
-extern int fn_82F4E0D0();
-extern unsigned int lbl_821655B4;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_8326183C;
-
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void fn_82F4E558(double param_1)
-
+extern char *lbl_8326183C;
+extern float lbl_821655B4;
+extern int fn_829D2750(void *, void *);
+extern int fn_829DA858(int, int, void *, void *);
+extern void fn_824B4298(void *, void *, int);
+extern void fn_82F4E0D0(void *);
+extern int fn_82F4E218();
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+#define FI(g, o) (*(int *)((g) + (o)))
+#define FU(g, o) (*(unsigned *)((g) + (o)))
+#define FF(g, o) (*(float *)((g) + (o)))
+typedef struct VtD_82F4E558 { int p0; void (*f4)(void *, void *); } VtD_82F4E558;
+typedef struct D_82F4E558 { VtD_82F4E558 *vt; } D_82F4E558;
+void fn_82F4E558(float dt)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  double dVar5;
-  
-  if (*(int *)(lbl_8326183C + 0x2058) != *(int *)(lbl_8326183C + 0x15a8)) {
-    RtlEnterCriticalSection(lbl_8326183C + 0x2b0c);
-    XMemCpy(lbl_8326183C + 0x15a0,lbl_8326183C + 0x2050,0xab0);
-    RtlLeaveCriticalSection(lbl_8326183C + 0x2b0c);
-    XMemCpy(lbl_8326183C + 0xaf0,lbl_8326183C + 0x15a0,0xab0);
-    if ((*(unsigned int *)(lbl_8326183C + 0x2b28) >> 2 & 1) != 0) {
-      fn_829D2750(lbl_8326183C + 0x15a0,lbl_8326183C + 0x2b34);
-    }
-    if (*(int *)(lbl_8326183C + 0x2dc8) != 0) {
-      iVar3 = 0;
-      iVar4 = 0x2dcc;
-      dVar5 = (double)lbl_821AAD20;
-      iVar2 = lbl_8326183C;
+  int i, j, k;
+  char *g, *cs;
+  g = lbl_8326183C;
+  if (FU(g, 0x2058) != FU(g, 0x15a8)) {
+    RtlEnterCriticalSection(g + 0x2b0c);
+    g = lbl_8326183C;
+    fn_824B4298(g + 0x15a0, g + 0x2050, 0xab0);
+    g = lbl_8326183C;
+    RtlLeaveCriticalSection(g + 0x2b0c);
+    g = lbl_8326183C;
+    fn_824B4298(g + 0xaf0, g + 0x15a0, 0xab0);
+    g = lbl_8326183C;
+    if (((struct { unsigned :29; unsigned b:1; unsigned :2; } *)(g + 0x2b28))->b != 0) fn_829D2750(g + 0x15a0, g + 0x2b34);
+    g = lbl_8326183C;
+    if (FI(g, 0x2dc8) != 0) {
+      i = 0;
+      j = 0x2dcc;
       do {
-        iVar1 = iVar3 + iVar2;
-        if (*(int *)(iVar1 + 0x15d0) == 2) {
-          if ((*(int *)(iVar1 + 0x15d8) == -1) &&
-             ((*(int *)(iVar2 + 0x2dc8) == 0 || (lbl_821655B4 <= *(float *)(iVar2 + 0x2de8))))) {
-            *(float *)(iVar4 + iVar2) = (float)dVar5;
-            iVar1 = fn_829DA858(*(unsigned int *)(iVar1 + 0x15d4),0,0xffffffff82f4e218,
-                                    iVar4 + iVar2);
-            iVar2 = lbl_8326183C;
-            if (iVar1 == -0x7ffffff6) {
-              RtlEnterCriticalSection(lbl_8326183C + 0x2dec);
-              iVar2 = lbl_8326183C + 0x2dec;
-              *(int *)(lbl_8326183C + 0x2de4) = *(int *)(lbl_8326183C + 0x2de4) + 1;
-              RtlLeaveCriticalSection(iVar2);
-              iVar2 = lbl_8326183C;
+        if (*(int *)(g + i + 0x15d0) == 2) {
+          if (*(int *)(g + i + 0x15d8) == -1 && (FI(g, 0x2dc8) == 0 || FF(g, 0x2de8) >= lbl_821655B4)) {
+            *(float *)(g + j) = 0.0f;
+            k = fn_829DA858(*(int *)(g + i + 0x15d4), 0, (void *)fn_82F4E218, g + j);
+            g = lbl_8326183C;
+            if (k == (int)0x8000000a) {
+              RtlEnterCriticalSection(g + 0x2dec);
+              g = lbl_8326183C;
+              cs = g + 0x2dec;
+              FI(g, 0x2de4) = FI(g, 0x2de4) + 1;
+              RtlLeaveCriticalSection(cs);
+              g = lbl_8326183C;
             }
           }
-          if (*(int *)(iVar3 + iVar2 + 0x15d8) == -4) {
-            *(float *)(iVar4 + iVar2) = (float)(param_1 + (double)*(float *)(iVar4 + iVar2));
-          }
+          if (*(int *)(g + i + 0x15d8) == -4) *(float *)(g + j) = dt + *(float *)(g + j);
         }
-        iVar4 = iVar4 + 4;
-        iVar3 = iVar3 + 0x1c0;
-      } while (iVar4 < 0x2de4);
-      RtlEnterCriticalSection(iVar2 + 0x2dec);
-      iVar2 = lbl_8326183C;
-      if (*(int *)(lbl_8326183C + 0x2de4) == 0) {
-        *(float *)(lbl_8326183C + 0x2de8) =
-             (float)((double)*(float *)(lbl_8326183C + 0x2de8) + param_1);
-      }
-      else {
-        *(float *)(lbl_8326183C + 0x2de8) = (float)dVar5;
-      }
-      RtlLeaveCriticalSection(iVar2 + 0x2dec);
+        j += 4;
+        i += 0x1c0;
+      } while (j < 0x2de4);
+      RtlEnterCriticalSection(g + 0x2dec);
+      g = lbl_8326183C;
+      if (FU(g, 0x2de4) == 0) FF(g, 0x2de8) = FF(g, 0x2de8) + dt;
+      else FF(g, 0x2de8) = 0.0f;
+      RtlLeaveCriticalSection(g + 0x2dec);
     }
-    fn_82F4E0D0(lbl_8326183C + 0x15a0);
-    XMemCpy(lbl_8326183C + 0x40,lbl_8326183C + 0x15a0,0xab0);
-    iVar2 = 0;
-    iVar3 = 0;
+    g = lbl_8326183C;
+    fn_82F4E0D0(g + 0x15a0);
+    g = lbl_8326183C;
+    fn_824B4298(g + 0x40, g + 0x15a0, 0xab0);
+    i = 0; j = 0;
     do {
-      (**(int (***)())(*(int *)(iVar2 + lbl_8326183C + 0x2b58) + 4))
-                (iVar2 + lbl_8326183C + 0x2b58,iVar3 + lbl_8326183C + 0x70);
-      iVar3 = iVar3 + 0x1c0;
-      iVar2 = iVar2 + 0x30;
-    } while (iVar3 < 0xa80);
+      g = lbl_8326183C;
+      ((D_82F4E558 *)(g + i + 0x2b58))->vt->f4(g + i + 0x2b58, g + j + 0x70);
+      j += 0x1c0;
+      i += 0x30;
+    } while (j < 0xa80);
   }
-  return;
 }
-

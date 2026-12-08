@@ -1,51 +1,56 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct VT_82441EF0 {
+  void *s[4];
+  void (*f10)(void *);
+} VT_82441EF0;
 
-void fn_82441EF0(int *param_1)
+typedef struct Inner_82441EF0 {
+  int f0;
+  int pad[9];
+  int f28;
+  int f2c;
+  char pad30[0x1d0 - 0x30];
+  int f1d0;
+} Inner_82441EF0;
 
+typedef struct Obj_82441EF0 {
+  VT_82441EF0 *vt;
+  Inner_82441EF0 *in;
+} Obj_82441EF0;
+
+void fn_82441EF0(Obj_82441EF0 *o)
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  
-  piVar1 = (int *)param_1[1];
-  iVar2 = piVar1[0xb];
-  if (*piVar1 != 0) {
-    iVar3 = *(int *)(*piVar1 + 0x1d0);
-    if (iVar3 == iVar2) {
-      if (iVar2 == 0) {
-        iVar3 = iVar3 + 1;
-      }
-      else {
-        iVar3 = iVar3 + -1;
-      }
-      *(int *)(*piVar1 + 0x1d0) = iVar3;
-    }
+  Inner_82441EF0 *in = o->in;
+  int v = in->f2c;
+  if (in->f0 != 0 && ((Inner_82441EF0 *)in->f0)->f1d0 == v) {
+    if (v == 0) ((Inner_82441EF0 *)in->f0)->f1d0 += 1; else ((Inner_82441EF0 *)in->f0)->f1d0 -= 1;
   }
-  *(int *)(param_1[1] + 0x2c) = iVar2;
-  if (*(int *)(param_1[1] + 0x28) == 0) {
-    return;
-  }
-                    /* WARNING: Could not recover jumptable at 0x82441f58. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_1 + 0x10))();
-  return;
+  o->in->f2c = v;
+  if (o->in->f28 == 0) return;
+  o->vt->f10(o);
 }

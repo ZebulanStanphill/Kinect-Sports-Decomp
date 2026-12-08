@@ -1,27 +1,28 @@
+typedef unsigned int U32;
+
 extern unsigned int lbl_8200D940;
 
+typedef struct Obj_826EF9A8 {
+    void *vtable;
+    U32 value;
+    unsigned char flag;
+    const char *name;
+    U32 nameLen;
+} Obj_826EF9A8;
 
-void fn_826EF9A8(unsigned int *param_1,unsigned int param_2,char *param_3)
-
+static __forceinline U32 StrLen_826EF9A8(const char *s)
 {
-  char cVar1;
-  char *pcVar2;
-  char *pcVar3;
-  
-  param_1[1] = param_2;
-  pcVar2 = (char *)0x0;
-  *(unsigned char *)(param_1 + 2) = 0;
-  *param_1 = &lbl_8200D940;
-  param_1[3] = param_3;
-  pcVar3 = param_3;
-  if (param_3 != (char *)0x0) {
-    do {
-      cVar1 = *pcVar3;
-      pcVar3 = pcVar3 + 1;
-    } while (cVar1 != '\0');
-    pcVar2 = pcVar3 + (-1 - (int)param_3);
-  }
-  param_1[4] = pcVar2;
-  return;
+    const char *e = s;
+    while (*e++ != 0)
+        ;
+    return (U32)(e - s - 1);
 }
 
+void fn_826EF9A8(Obj_826EF9A8 *self, U32 value, const char *name)
+{
+    self->value = value;
+    self->flag = 0;
+    self->vtable = &lbl_8200D940;
+    self->name = name;
+    self->nameLen = name ? StrLen_826EF9A8(name) : 0;
+}

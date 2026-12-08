@@ -1,30 +1,33 @@
-extern int fn_82FA7468();
-extern int fn_82FA76F0();
-extern int fn_82FE6A90();
+typedef struct Node_82FA7848 {
+    struct Node_82FA7848 *next;
+    unsigned int key;
+    unsigned int arg;
+    unsigned int flagA : 1;
+    unsigned int flagB : 1;
+    unsigned int rest : 30;
+} Node_82FA7848;
 
+extern void fn_82FA7468(int key, Node_82FA7848 **out);
+extern void fn_82FA76F0(void);
+extern void fn_82FE6A90(unsigned int key, unsigned int arg, int a, int b);
 
-void fn_82FA7848(unsigned __int64 param_1,unsigned __int64 param_2)
-
+void fn_82FA7848(int param_1, int param_2)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *apuStack_20 [2];
-  
-  fn_82FA7468(param_2,apuStack_20);
-  uVar1 = apuStack_20[0][3];
-  apuStack_20[0][3] = uVar1 & 0xbfffffff;
-  if ((uVar1 & 0x80000000) == 0) {
-    apuStack_20[0][3] = uVar1 & 0xbfffffff | 0x80000000;
-    iVar2 = apuStack_20[0][1];
-    fn_82FE6A90(iVar2,apuStack_20[0][2],0,1);
-    for (apuStack_20[0] = (unsigned int *)*apuStack_20[0]; apuStack_20[0] != (unsigned int *)0x0;
-        apuStack_20[0] = (unsigned int *)*apuStack_20[0]) {
-      if (apuStack_20[0][1] == iVar2) {
-        apuStack_20[0][3] = apuStack_20[0][3] | 0x80000000;
-      }
-    }
-  }
-  fn_82FA76F0();
-  return;
-}
+    Node_82FA7848 *p;
+    Node_82FA7848 *n;
+    unsigned int key;
 
+    fn_82FA7468(param_2, &p);
+    p->flagB = 0;
+    if (p->flagA == 0) {
+        p->flagA = 1;
+        key = p->key;
+        fn_82FE6A90(key, p->arg, 0, 1);
+        for (n = p->next; n != 0; n = n->next) {
+            if (n->key == key) {
+                n->flagA = 1;
+            }
+        }
+    }
+    fn_82FA76F0();
+}

@@ -1,65 +1,52 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
+struct Pool_82685698 { int pad[3]; int *head; };
+struct Ctx_82685698 {
+  char pad0[0x18];
+  int count;
+  struct Pool_82685698 items;
+  char pad2c[0x14];
+  struct Pool_82685698 recs;
+  char pad50[0xc];
+  char cs[0x2c];
+  int *cur;
+};
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-void fn_82685698(int param_1,int *param_2)
-
+void fn_82685698(struct Ctx_82685698 *param_1, int *param_2)
 {
   int *piVar1;
-  uint uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  
+  unsigned int iVar3;
+  int *puVar4;
+  struct Pool_82685698 *pool;
+
   piVar1 = (int *)param_2[5];
   *(int *)(param_2[2] + 0xc) = param_2[3];
   *(int *)(param_2[3] + 8) = param_2[2];
-  uVar2 = piVar1[3];
-  piVar1[3] = (int)((ulonglong)uVar2 - 1);
-  if (((ulonglong)uVar2 - 1 == 0) && (piVar1 != *(int **)(param_1 + 0x88))) {
-    RtlEnterCriticalSection(param_1 + 0x5c);
+  piVar1[3] = piVar1[3] - 1;
+  if (piVar1[3] == 0 && piVar1 != param_1->cur) {
+    RtlEnterCriticalSection(param_1->cs);
     iVar3 = piVar1[2];
-    if (iVar3 == 0) {
+    if (iVar3 != 0) {
+      *(int *)(iVar3 + 0x1c) = 0;
+      *(int *)(iVar3 + 0x18) = 0;
+    } else {
       *(int *)(*piVar1 + 4) = piVar1[1];
       *(int *)piVar1[1] = *piVar1;
     }
-    else {
-      *(undefined4 *)(iVar3 + 0x1c) = 0;
-      *(undefined4 *)(iVar3 + 0x18) = 0;
-    }
-    *piVar1 = *(int *)(param_1 + 0x4c);
-    *(int **)(param_1 + 0x4c) = piVar1;
-    RtlLeaveCriticalSection(param_1 + 0x5c);
+    pool = &param_1->recs;
+    *piVar1 = (int)pool->head;
+    pool->head = piVar1;
+    RtlLeaveCriticalSection(param_1->cs);
   }
-  *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + -1;
+  param_1->count = param_1->count - 1;
   *(int *)(*param_2 + 4) = param_2[1];
   *(int *)param_2[1] = *param_2;
-  puVar4 = (undefined4 *)param_2[4];
-  if (puVar4 != (undefined4 *)0x0) {
-    (**(code **)*puVar4)(puVar4,1);
+  puVar4 = (int *)param_2[4];
+  if (puVar4 != 0) {
+    (*(void (**)(int *, int))*puVar4)(puVar4, 1);
   }
-  *param_2 = *(int *)(param_1 + 0x28);
-  *(int **)(param_1 + 0x28) = param_2;
-  return;
+  pool = &param_1->items;
+  *param_2 = (int)pool->head;
+  pool->head = param_2;
 }

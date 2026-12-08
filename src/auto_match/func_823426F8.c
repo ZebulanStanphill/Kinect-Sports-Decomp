@@ -1,32 +1,28 @@
-extern int fn_823412E8();
-extern int fn_824CD030();
-extern int fn_82F50D88();
-extern unsigned int lbl_821CA460;
-
-
-void fn_823426F8(int param_1)
-
+extern void fn_823412E8(void);
+extern int fn_824CD030(unsigned);
+extern void fn_82F50D88(int, float, float, float, int);
+extern float lbl_821CA45C[];
+void fn_823426F8(int self)
 {
-  int iVar1;
+  unsigned iVar1;
   int iVar2;
-  
-  *(unsigned int *)(*(int *)(param_1 + 0x10) + 0x40) = 0;
-  *(unsigned int *)(*(int *)(param_1 + 0x10) + 0x44) = 0;
+  int obj;
+  *(int *)(*(int *)(self + 0x10) + 0x40) = 0;
+  *(int *)(*(int *)(self + 0x10) + 0x44) = 0;
   fn_823412E8();
-  iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x24);
+  iVar1 = *(int *)(**(int **)(self + 0xc) + 0x24);
   if (iVar1 != 0) {
-    (*(int **)(param_1 + 0xc))[4] = 2;
+    (*(int **)(self + 0xc))[4] = 2;
     iVar2 = fn_824CD030(iVar1);
     if (iVar2 != 0) {
-      (**(int (***)())(*(int *)**(unsigned int **)(iVar1 + 0xfc) + 0x24))();
-      *(unsigned int *)(*(int *)(**(int **)(iVar1 + 0xfc) + 0x3c) + 0x78) = 0;
+      obj = **(int **)(iVar1 + 0xfc);
+      (*(void (**)(int))(*(int *)obj + 0x24))(obj);
+      *(int *)(*(int *)(**(int **)(iVar1 + 0xfc) + 0x3c) + 0x78) = 0;
     }
-    *(unsigned int *)(*(int *)(iVar1 + 0xfc) + 100) = 2;
+    *(int *)(*(int *)(iVar1 + 0xfc) + 100) = 2;
   }
-  iVar1 = *(int *)(**(int **)(param_1 + 0xc) + 0x24);
+  iVar1 = *(int *)(**(int **)(self + 0xc) + 0x24);
   if (iVar1 != 0) {
-    fn_82F50D88((double)lbl_821CA460,(double)lbl_821CA460,*(unsigned int *)(iVar1 + 0x20));
+    fn_82F50D88(*(int *)(iVar1 + 0x20), lbl_821CA45C[1], lbl_821CA45C[1], lbl_821CA45C[1], 0);
   }
-  return;
 }
-

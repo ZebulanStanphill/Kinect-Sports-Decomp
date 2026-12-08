@@ -1,64 +1,80 @@
-extern int fn_82555040();
-extern int fn_82A427B0();
-extern int fn_82BFF338();
-extern unsigned int lbl_821CA460;
-extern unsigned int lbl_8320A898;
-extern unsigned int *lbl_8327FAFC;
-extern unsigned int *lbl_8327FBB8;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_88;
+typedef struct Voice_82554F20 Voice_82554F20;
 
+typedef struct VoiceVTable_82554F20 {
+    void *slots[12];
+    void (*setVolume)(Voice_82554F20 *, float, int);
+} VoiceVTable_82554F20;
 
-unsigned __int64 fn_82554F20(__int64 param_1,unsigned int param_2,unsigned int param_3,unsigned __int64 param_4)
+struct Voice_82554F20 {
+    const VoiceVTable_82554F20 *vtable;
+};
 
+typedef struct Engine_82554F20 Engine_82554F20;
+
+typedef struct EngineVTable_82554F20 {
+    void *slots[10];
+    int (*createVoice)(Engine_82554F20 *, Voice_82554F20 **, int, int, int, int, int);
+} EngineVTable_82554F20;
+
+struct Engine_82554F20 {
+    const EngineVTable_82554F20 *vtable;
+};
+
+typedef struct Audio_82554F20 {
+    char pad[0x54];
+    Engine_82554F20 *engine;
+} Audio_82554F20;
+
+typedef struct Description_82554F20 {
+    int kind;
+    int source;
+    int channels;
+    int format;
+    int output;
+    int flags;
+    int reserved[2];
+    unsigned int width;
+    unsigned int height;
+    int rest[8];
+} Description_82554F20;
+
+typedef struct Player_82554F20 {
+    char pad[0x18];
+    void *instance;
+} Player_82554F20;
+
+extern Audio_82554F20 lbl_8327FAA8;
+extern Voice_82554F20 *lbl_8327FBB8;
+extern void *lbl_8320A898;
+extern const float lbl_821CA45C[2];
+extern int fn_82A427B0(Engine_82554F20 **out, int flags, int processor);
+extern int fn_82BFF338(void *heap, Engine_82554F20 *engine, const Description_82554F20 *desc, void **out);
+extern int fn_82555040(Player_82554F20 *, void *);
+extern void *memset(void *, int, unsigned int);
+
+int fn_82554F20(Player_82554F20 *self, unsigned int width, unsigned int height, void *arg)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned __int64 *puVar3;
-  __int64 lVar4;
-  unsigned __int64 uStack_88;
-  struct { unsigned int first; unsigned int second; } stack_pair_80;
-
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  
-  if ((lbl_8327FAFC != (int *)0x0) ||
-     ((iVar2 = fn_82A427B0(0xffffffff8327fafc,0,4), -1 < iVar2 &&
-      (iVar2 = (**(int (***)())(*lbl_8327FAFC + 0x28))(lbl_8327FAFC,0xffffffff8327fbb8,0,0,0,0,0),
-      -1 < iVar2)))) {
-    (**(int (***)())(*lbl_8327FBB8 + 0x30))((double)lbl_821CA460);
-    puVar3 = &uStack_88;
-    lVar4 = 9;
-    do {
-      puVar3 = puVar3 + 1;
-      *puVar3 = 0;
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
-    stack_pair_80.second = 2;
-    uStack_78 = 2;
-    stack_pair_80.first = 3;
-    uStack_70 = 2;
-    uStack_74 = 5;
-    uStack_6c = 5;
-    uStack_60 = param_2;
-    uStack_5c = param_3;
-    iVar2 = fn_82BFF338(lbl_8320A898,lbl_8327FAFC,&stack_pair_80.first,param_1 + 0x18);
-    if (-1 < iVar2) {
-      uVar1 = fn_82555040(param_1,param_4);
-      return uVar1;
+    Description_82554F20 desc;
+    if (lbl_8327FAA8.engine == 0) {
+        if (fn_82A427B0(&lbl_8327FAA8.engine, 0, 4) < 0) {
+            return 0;
+        }
+        if (lbl_8327FAA8.engine->vtable->createVoice(lbl_8327FAA8.engine, &lbl_8327FBB8, 0, 0, 0, 0, 0) < 0) {
+            return 0;
+        }
     }
-  }
-  return 0;
+    lbl_8327FBB8->vtable->setVolume(lbl_8327FBB8, lbl_821CA45C[1], 0);
+    memset(&desc, 0, sizeof(desc));
+    desc.width = width;
+    desc.height = height;
+    desc.source = 2;
+    desc.channels = 2;
+    desc.kind = 3;
+    desc.output = 2;
+    desc.format = 5;
+    desc.flags = 5;
+    if (fn_82BFF338(lbl_8320A898, lbl_8327FAA8.engine, &desc, &self->instance) < 0) {
+        return 0;
+    }
+    return fn_82555040(self, arg);
 }
-

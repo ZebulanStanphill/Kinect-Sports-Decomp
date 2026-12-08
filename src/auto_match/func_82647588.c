@@ -1,27 +1,27 @@
-extern int fn_82645110();
+typedef struct Ctx_82647588 {
+  char pad0[0x30];
+  unsigned *cur;
+  char pad34[4];
+  unsigned *limit;
+  char pad3c[0x2abd - 0x3c];
+  unsigned char f2abd;
+  char pad2abe;
+  unsigned char f2abf;
+} Ctx_82647588;
+extern unsigned *fn_82645110(Ctx_82647588 *);
 
-
-void fn_82647588(int param_1,int param_2)
-
+void fn_82647588(Ctx_82647588 *c, int mode)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x30);
-  if (*(unsigned int *)(param_1 + 0x38) < uVar1) {
-    uVar1 = fn_82645110(param_1);
+  unsigned *p = c->cur, *q;
+  if (p > c->limit) p = fn_82645110(c);
+  *++p = 0xc0004600;
+  q = ++p;
+  *q = 0xf;
+  if (mode == 1) {
+    *++q = 0x5c8;
+    *++q = 0x20000;
+    c->f2abf = c->f2abf & 0xfc;
   }
-  *(unsigned int *)(uVar1 + 4) = 0xc0004600;
-  puVar2 = (unsigned int *)(uVar1 + 8);
-  *puVar2 = 0xf;
-  if (param_2 == 1) {
-    *(unsigned int *)(uVar1 + 0xc) = 0x5c8;
-    puVar2 = (unsigned int *)(uVar1 + 0x10);
-    *puVar2 = 0x20000;
-    *(unsigned char *)(param_1 + 0x2abf) = *(unsigned char *)(param_1 + 0x2abf) & 0xfc;
-  }
-  *(unsigned int **)(param_1 + 0x30) = puVar2;
-  *(unsigned char *)(param_1 + 0x2abd) = *(unsigned char *)(param_1 + 0x2abd) & 0xfb;
-  return;
+  c->cur = q;
+  c->f2abd = c->f2abd & 0xfb;
 }
-

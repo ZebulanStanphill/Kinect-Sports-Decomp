@@ -1,53 +1,44 @@
-extern int fn_828142D8();
-extern int fn_82F68CC0();
-extern unsigned int lbl_8320A500;
-extern unsigned int lbl_8320A50C;
-extern unsigned int lbl_8320A510;
-extern unsigned int lbl_8320A514;
-extern unsigned int lbl_8320A5C0;
+int strcmp(const char *a, const char *b);
+char *strcpy(char *dst, const char *src);
+void *memcpy(void *dst, const void *src, unsigned int size);
 
+typedef struct Entry_82814360 {
+    char name[0xc];     /* 0x0 */
+    unsigned int start; /* 0xc */
+    unsigned int size;  /* 0x10 */
+    unsigned int flags; /* 0x14 */
+} Entry_82814360;
 
-void fn_82814360(unsigned __int64 param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4)
+typedef struct Table_82814360 {
+    Entry_82814360 entries[8];
+    unsigned char count;
+} Table_82814360;
 
+typedef struct Sections_82814360 {
+    Entry_82814360 data;  /* 0x0: copy of the ".data" entry */
+    Table_82814360 table; /* 0x18 */
+} Sections_82814360;
+
+extern Sections_82814360 lbl_8320A4E8;
+extern void fn_828142D8(const char *name, Entry_82814360 **out);
+
+void fn_82814360(const char *name, unsigned int start, unsigned int size, unsigned int flags)
 {
-  char cVar1;
-  char cVar2;
-  char *pcVar3;
-  int iVar4;
-  char *pcVar5;
-  unsigned char *apuStack_30 [12];
-  
-  pcVar3 = (char *)fn_828142D8(param_1,apuStack_30);
-  if (apuStack_30[0] == (unsigned char *)0x0) {
-    iVar4 = (unsigned int)lbl_8320A5C0 * 0x18;
-    apuStack_30[0] = &lbl_8320A500 + iVar4;
-    lbl_8320A5C0 = lbl_8320A5C0 + 1;
-    *(unsigned int *)(&lbl_8320A50C + iVar4) = param_2;
-    *(unsigned int *)(&lbl_8320A510 + iVar4) = param_3;
-    *(unsigned int *)(&lbl_8320A514 + iVar4) = param_4;
-    pcVar5 = pcVar3;
-    do {
-      cVar1 = *pcVar5;
-      pcVar5[(int)apuStack_30[0] - (int)pcVar3] = cVar1;
-      pcVar5 = pcVar5 + 1;
-    } while (cVar1 != '\0');
-  }
-  else {
-    *(unsigned int *)(apuStack_30[0] + 0xc) = param_2;
-    *(unsigned int *)(apuStack_30[0] + 0x10) = param_3;
-    *(unsigned int *)(apuStack_30[0] + 0x14) = param_4;
-  }
-  pcVar5 = ".data";
-  do {
-    cVar1 = *pcVar3;
-    cVar2 = *pcVar5;
-    if (cVar1 == '\0') break;
-    pcVar3 = pcVar3 + 1;
-    pcVar5 = pcVar5 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 == cVar2) {
-    fn_82F68CC0(0xffffffff8320a4e8,apuStack_30[0],0x18);
-  }
-  return;
-}
+    Entry_82814360 *entry;
 
+    fn_828142D8(name, &entry);
+    if (entry != 0) {
+        entry->start = start;
+        entry->size = size;
+        entry->flags = flags;
+    } else {
+        entry = &lbl_8320A4E8.table.entries[lbl_8320A4E8.table.count++];
+        entry->start = start;
+        entry->size = size;
+        entry->flags = flags;
+        strcpy(entry->name, name);
+    }
+    if (strcmp(name, ".data") == 0) {
+        memcpy(&lbl_8320A4E8.data, entry, sizeof(Entry_82814360));
+    }
+}

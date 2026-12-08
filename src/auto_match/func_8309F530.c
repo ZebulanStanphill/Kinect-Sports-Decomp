@@ -1,45 +1,31 @@
-extern unsigned int *auStack_80;
-extern int fn_830A2398();
-extern int fn_830A4670();
-extern int fn_830A4688();
-extern unsigned int uStack_88;
+typedef struct { unsigned __int64 q[12]; } Buf_8309F530;
+typedef struct Node_8309F530 {
+  unsigned short type;
+  unsigned short pad2[8];
+  unsigned short f12;
+  struct Node_8309F530 *next;
+} Node_8309F530;
 
+extern int fn_830A2398(Node_8309F530 *, unsigned, Buf_8309F530 *, int *);
+extern int fn_830A4670(void *);
+extern int fn_830A4688(Node_8309F530 *, Buf_8309F530 *, int, int *);
 
-void fn_8309F530(unsigned short *param_1,int param_2,int *param_3)
-
+void fn_8309F530(Node_8309F530 *p, Buf_8309F530 *src, int *count)
 {
-  unsigned short uVar1;
-  short *psVar2;
-  unsigned __int64 *puVar3;
-  unsigned __int64 *puVar4;
-  unsigned short *puVar5;
-  __int64 lVar6;
-  unsigned __int64 uStack_88;
-  unsigned char auStack_80 [80];
-  
-  puVar3 = &uStack_88;
-  *param_3 = *param_3 + -0x10;
-  lVar6 = 0xc;
-  puVar4 = (unsigned __int64 *)(param_2 + -8);
-  do {
-    puVar4 = puVar4 + 1;
-    puVar3 = puVar3 + 1;
-    *puVar3 = *puVar4;
-    lVar6 = lVar6 + -1;
-  } while (lVar6 != 0);
-  uVar1 = param_1[9];
-  puVar5 = param_1;
-  do {
-    puVar5 = *(unsigned short **)(puVar5 + 10);
-  } while (0x16 < *puVar5);
-  fn_830A4670(puVar5 + 8);
-  psVar2 = *(short **)(param_1 + 10);
-  if (*psVar2 == 0x16) {
-    fn_830A4688(psVar2,auStack_80,1);
-  }
-  else {
-    fn_830A2398(psVar2,uVar1,auStack_80,param_3);
-  }
-  return;
-}
+  Buf_8309F530 buf;
+  Node_8309F530 *n;
+  unsigned idx;
 
+  *count = *count - 0x10;
+  { int i; for (i = 0; i < 12; i++) buf.q[i] = src->q[i]; }
+  idx = p->f12;
+  n = p;
+  do {
+    n = n->next;
+  } while (n->type >= 0x17);
+  fn_830A4670((char *)n + 0x10);
+  if (p->next->type == 0x16)
+    fn_830A4688(p->next, &buf, 1, count);
+  else
+    fn_830A2398(p->next, idx, &buf, count);
+}

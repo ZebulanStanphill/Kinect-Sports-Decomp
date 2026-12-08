@@ -1,194 +1,161 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82963370();
-extern int fn_8296CF68();
-
-
-unsigned __int64 fn_82971180(int param_1)
-
+extern int fn_82963370(void *);
+extern void fn_8296CF68(void *);
+typedef struct A_82971180 { int p0; unsigned f4; } A_82971180;
+typedef struct B_82971180 {
+  unsigned flags; int idxA; int f8; int fc; int f10; int f14; int f18; char p1c[0x2c]; int f48; int p4c, p50; int f54; int p58; unsigned f5c; unsigned f60, f64, f68, f6c, f70;
+} B_82971180;
+typedef struct C_82971180 {
+  unsigned kind; unsigned n1; int *a2; unsigned n3; int *a4; char p14[0x4c]; } C_82971180;
+typedef struct O_82971180 {
+  char p0[0xc]; int count; A_82971180 **tabA; B_82971180 **tabB; C_82971180 **tabC; char p1c[0x50]; unsigned flags; int p70; int stamp;
+} O_82971180;
+int fn_82971180(O_82971180 *o)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned __int64 uVar5;
-  bool bVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  bool bVar12;
-  unsigned int uVar11;
-  unsigned int uVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  int iVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  __int64 lVar21;
-  unsigned __int64 uVar22;
-  __int64 lVar23;
-  unsigned __int64 uVar24;
-  
-  if ((*(unsigned int *)(param_1 + 0x6c) & 0x40000000) == 0) {
-    bVar6 = false;
-    fn_8296CF68(param_1);
-    iVar18 = *(int *)(param_1 + 0xc);
-    if (iVar18 != 0) {
-      iVar17 = iVar18 << 2;
+  unsigned n;
+  int off;
+  if ((o->flags & 0x40000000) == 0) {
+    unsigned char found = 0;
+    fn_8296CF68(o);
+    n = o->count;
+    if (n != 0) {
+      off = n << 2;
       do {
-        iVar17 = iVar17 + -4;
-        iVar18 = iVar18 + -1;
-        puVar1 = *(unsigned int **)(iVar17 + *(int *)(param_1 + 0x18));
-        uVar8 = *puVar1;
-        if (((uVar8 & 0xfff00000) == 0x10000000) || ((uVar8 & 0xfff00000) == 0x20700000)) {
-          uVar9 = 0;
-          if (puVar1[3] != 0) {
-            iVar15 = 0;
+        C_82971180 *c;
+        unsigned kind, u9, u10, q, ncols, k;
+        int idx;
+        off = off - 4;
+        n = n - 1;
+        c = *(C_82971180 **)((char *)o->tabC + off);
+        kind = c->kind;
+        if ((kind & 0xfff00000) == 0x10000000 || (kind & 0xfff00000) == 0x20700000) {
+          u9 = 0;
+          if (c->n3 != 0) {
+            idx = 0;
             do {
-              if ((*(unsigned int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar15 + puVar1[4]) * 4 +
-                                                       *(int *)(param_1 + 0x14)) + 4) * 4 +
-                                     *(int *)(param_1 + 0x10)) + 4) & 0x20) == 0) break;
-              uVar9 = uVar9 + 1;
-              iVar15 = iVar15 + 4;
-            } while (uVar9 < puVar1[3]);
+              if ((o->tabA[o->tabB[*(int *)((char *)c->a4 + idx)]->idxA]->f4 & 0x20) == 0) break;
+              u9 = u9 + 1;
+              idx = idx + 4;
+            } while (u9 < c->n3);
           }
-          if (puVar1[3] <= uVar9) {
-            uVar9 = puVar1[1];
-            uVar10 = 0;
-            if (uVar9 != 0) {
-              iVar15 = 0;
+          if (c->n3 <= u9) {
+            u9 = c->n1;
+            u10 = 0;
+            if (u9 != 0) {
+              idx = 0;
               do {
-                if ((*(unsigned int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar15 + puVar1[2]) * 4 +
-                                                         *(int *)(param_1 + 0x14)) + 4) * 4 +
-                                       *(int *)(param_1 + 0x10)) + 4) & 2) == 0) break;
-                uVar10 = uVar10 + 1;
-                iVar15 = iVar15 + 4;
-              } while (uVar10 < puVar1[1]);
+                if ((o->tabA[o->tabB[*(int *)((char *)c->a2 + idx)]->idxA]->f4 & 2) == 0) break;
+                u10 = u10 + 1;
+                idx = idx + 4;
+              } while (u10 < c->n1);
             }
-            if (uVar9 <= uVar10) {
-              uVar5 = (unsigned __int64)uVar8;
-              uVar24 = uVar5 & 0xfffff;
-              uVar20 = 0;
-              uVar19 = uVar9 / uVar24;
-              trapWord(6,uVar24,0);
-              if ((int)uVar19 != 0) {
-                lVar21 = 0;
+            if (u9 <= u10) {
+              ncols = kind & 0xfffff;
+              q = u9 / ncols;
+              if (q != 0) {
+                unsigned r, base = 0;
+                unsigned rr = 0;
                 do {
-                  uVar22 = 0;
-                  if ((uVar8 & 0xfffff) != 0) {
-                    iVar15 = 0;
-                    lVar23 = lVar21;
+                  r = 0;
+                  if (ncols != 0) {
+                    int off2 = 0;
+                    int cur = base;
                     do {
-                      puVar2 = *(unsigned int **)(*(int *)(*(int *)(*(int *)((int)lVar23 + puVar1[2]) * 4 +
-                                                           *(int *)(param_1 + 0x14)) + 0x48) * 4 +
-                                         *(int *)(param_1 + 0x18));
-                      iVar7 = fn_82963370(puVar2);
-                      uVar9 = *puVar2 & 0xfff00000;
-                      if (((uVar9 == 0x60400000) || (uVar9 == 0x60900000)) ||
-                         (bVar12 = false, uVar9 == 0x60e00000)) {
-                        bVar12 = true;
+                      C_82971180 *c2 = o->tabC[o->tabB[*(int *)((char *)c->a2 + cur)]->f48];
+                      int hasX = fn_82963370(c2);
+                      unsigned kk = c2->kind & 0xfff00000;
+                      unsigned char bad;
+                      B_82971180 *b1, *b2;
+                      int p, pf;
+                      if (kk == 0x60400000 || kk == 0x60900000 || (bad = 0, kk == 0x60e00000)) bad = 1;
+                      b1 = o->tabB[*c->a4];
+                      b2 = o->tabB[*c2->a4];
+                      p = b2->f14;
+                      pf = b2->f18;
+                      while (1) {
+                        if (p == b1->f14 && pf == b1->f18) goto found_p;
+                        if (p == -1) break;
+                        {
+                          B_82971180 *bp = o->tabB[p];
+                          pf = bp->f18;
+                          p = bp->f14;
+                        }
                       }
-                      iVar3 = *(int *)(*(int *)puVar1[4] * 4 + *(int *)(param_1 + 0x14));
-                      iVar14 = *(int *)(*(int *)puVar2[4] * 4 + *(int *)(param_1 + 0x14));
-                      iVar16 = *(int *)(iVar14 + 0x14);
-                      iVar14 = *(int *)(iVar14 + 0x18);
-                      while( true ) {
-                        if ((iVar16 == *(int *)(iVar3 + 0x14)) && (iVar14 == *(int *)(iVar3 + 0x18))
-                           ) goto LAB_829713ac;
-                        if (iVar16 == -1) break;
-                        iVar16 = *(int *)(iVar16 * 4 + *(int *)(param_1 + 0x14));
-                        iVar14 = *(int *)(iVar16 + 0x18);
-                        iVar16 = *(int *)(iVar16 + 0x14);
-                      }
-                      bVar12 = true;
-LAB_829713ac:
-                      if (bVar12) break;
-                      uVar9 = puVar2[3];
-                      uVar10 = 0;
-                      if (uVar9 != 0) {
-                        iVar16 = 0;
+                      bad = 1;
+found_p:
+                      if (bad) break;
+                      u9 = c2->n3;
+                      u10 = 0;
+                      if (u9 != 0) {
+                        idx = 0;
                         do {
-                          iVar14 = *(int *)(*(int *)(iVar16 + puVar2[4]) * 4 +
-                                           *(int *)(param_1 + 0x14));
-                          if (((1 < *(unsigned int *)(iVar14 + 0x5c)) || (*(int *)(iVar14 + 0x54) != iVar18)
-                              ) || ((iVar7 != 0 &&
-                                    (uVar10 != *(unsigned int *)(*(int *)(*(int *)(iVar15 + (int)puVar1[4])
-                                                                  * 4 + *(int *)(param_1 + 0x14)) +
-                                                        0x10))))) break;
-                          uVar10 = uVar10 + 1;
-                          iVar16 = iVar16 + 4;
-                        } while (uVar10 < uVar9);
+                          B_82971180 *bq = o->tabB[*(int *)((char *)c2->a4 + idx)];
+                          if (bq->f5c > 1 || bq->f54 != n ||
+                              (hasX != 0 && u10 != o->tabB[*(int *)((char *)c->a4 + off2)]->f10)) break;
+                          u10 = u10 + 1;
+                          idx = idx + 4;
+                        } while (u10 < u9);
                       }
-                      if (uVar10 < uVar9) break;
-                      uVar22 = uVar22 + 1;
-                      iVar15 = iVar15 + 4;
-                      lVar23 = lVar23 + 4;
-                    } while ((uVar22 & 0xffffffff) < uVar24);
-                    if ((uVar22 & 0xffffffff) < uVar24) break;
+                      if (u10 < u9) break;
+                      r = r + 1;
+                      off2 = off2 + 4;
+                      cur = cur + 4;
+                    } while (r < ncols);
+                    if (r < ncols) break;
                   }
-                  uVar20 = uVar20 + 1;
-                  lVar21 = (uVar5 & 0xfffff) * 4 + lVar21;
-                } while ((uVar20 & 0xffffffff) < uVar19);
-                if ((uVar20 & 0xffffffff) < uVar19) goto LAB_82971564;
+                  rr = rr + 1;
+                  base = ncols * 4 + base;
+                } while (rr < q);
+                if (rr < q) goto next;
               }
-              uVar8 = 0;
-              if (puVar1[3] != 0) {
-                lVar21 = 0;
+              k = 0;
+              if (c->n3 != 0) {
+                int o3 = 0;
                 do {
-                  puVar2 = *(unsigned int **)(*(int *)(puVar1[4] + (int)lVar21) * 4 +
-                                     *(int *)(param_1 + 0x14));
-                  if (uVar19 != 0) {
-                    lVar23 = lVar21;
-                    uVar24 = uVar19;
+                  B_82971180 *sb = o->tabB[*(int *)((char *)c->a4 + o3)];
+                  if (q != 0) {
+                    int off3 = o3;
+                    unsigned cnt = q;
                     do {
-                      uVar9 = *puVar2;
-                      puVar4 = *(unsigned int **)(*(int *)(puVar1[2] + (int)lVar23) * 4 +
-                                         *(int *)(param_1 + 0x14));
-                      uVar10 = *puVar4 & 0xe000000;
-                      uVar11 = *puVar4 & 0xf1ffffff;
-                      *puVar4 = uVar11;
-                      uVar13 = uVar9 & 0xe000000;
-                      if ((uVar9 & 0xe000000) <= uVar10) {
-                        uVar13 = uVar10;
+                      unsigned fl = sb->flags;
+                      B_82971180 *d = o->tabB[*(int *)((char *)c->a2 + off3)];
+                      unsigned v10 = d->flags & 0xe000000;
+                      unsigned v11 = d->flags & 0xf1ffffff;
+                      unsigned v13;
+                      d->flags = v11;
+                      v13 = fl & 0xe000000;
+                      if (v13 <= v10) v13 = v10;
+                      d->flags = v11 | v13;
+                      d->idxA = sb->idxA;
+                      d->f8 = sb->f8;
+                      d->fc = sb->fc;
+                      d->f10 = sb->f10;
+                      if (d->f60 == 0) {
+                        d->f60 = sb->f60;
+                        d->f64 = sb->f64;
                       }
-                      *puVar4 = uVar11 | uVar13;
-                      puVar4[1] = puVar2[1];
-                      puVar4[2] = puVar2[2];
-                      puVar4[3] = puVar2[3];
-                      puVar4[4] = puVar2[4];
-                      if (puVar4[0x18] == 0) {
-                        puVar4[0x18] = puVar2[0x18];
-                        puVar4[0x19] = puVar2[0x19];
-                      }
-                      lVar23 = lVar23 + (uVar5 & 0xfffff) * 4;
-                      puVar4[0x1a] = puVar2[0x1a];
-                      puVar4[0x1b] = puVar2[0x1b];
-                      puVar4[0x1c] = puVar2[0x1c];
-                      uVar24 = uVar24 - 1;
-                    } while (uVar24 != 0);
+                      off3 = off3 + ncols * 4;
+                      d->f68 = sb->f68;
+                      d->f6c = sb->f6c;
+                      d->f70 = sb->f70;
+                      cnt = cnt - 1;
+                    } while (cnt != 0);
                   }
-                  uVar8 = uVar8 + 1;
-                  lVar21 = lVar21 + 4;
-                  puVar2[1] = *(unsigned int *)(param_1 + 0x74);
-                } while (uVar8 < puVar1[3]);
+                  k = k + 1;
+                  o3 = o3 + 4;
+                  sb->idxA = o->stamp;
+                } while (k < c->n3);
               }
-              *puVar1 = 0;
-              bVar6 = true;
-              puVar1[1] = 0;
-              puVar1[3] = 0;
+              c->kind = 0;
+              found = 1;
+              c->n1 = 0;
+              c->n3 = 0;
             }
           }
         }
-LAB_82971564:;} while (iVar18 != 0);
-      if (bVar6) {
-        return 0;
-      }
+next:;
+      } while (n != 0);
+      if (found) return 0;
     }
   }
   return 1;
 }
-

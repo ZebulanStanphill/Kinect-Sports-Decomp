@@ -1,57 +1,61 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Device_82542E08 {
+    char pad0000[0x10];
+    unsigned __int64 dirty; /* 0x0010 */
+    char pad0018[0x2ec0];
+    unsigned int state;     /* 0x2ed8 */
+} Device_82542E08;
 
-extern void fn_82542830();
-extern void fn_82542F28();
+typedef struct Shader_82542E08 {
+    char pad00[0x24];
+    void *code; /* 0x24 */
+} Shader_82542E08;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Material_82542E08 {
+    char pad00[0x14];
+    Shader_82542E08 *shader; /* 0x14 */
+} Material_82542E08;
 
-void fn_82542E08(int *param_1,int param_2,int param_3,ulonglong param_4)
+typedef struct Renderer_82542E08 {
+    Device_82542E08 *device; /* 0x0000 */
+    char pad0004[0xc];
+    unsigned int f10;        /* 0x0010 */
+    unsigned int f14;        /* 0x0014 */
+    int f18;              /* 0x0018 */
+    unsigned int f1c;        /* 0x001c */
+    unsigned int f20;        /* 0x0020 */
+    unsigned int f24;        /* 0x0024 */
+    unsigned int f28;        /* 0x0028 */
+    unsigned int f2c;        /* 0x002c */
+    unsigned int f30;     /* 0x0030 */
+    char pad0034[0x801c];
+    int f8050;           /* 0x8050 */
+} Renderer_82542E08;
 
+extern void fn_82542830(Renderer_82542E08 *self, int index);
+extern void fn_82542F28(Renderer_82542E08 *self, Material_82542E08 *material, int pass, int flags);
+
+void fn_82542E08(Renderer_82542E08 *self, Material_82542E08 *material, int count, int flags)
 {
-  int iVar1;
-  int iVar2;
-  
-  if ((*(uint *)(param_2 + 0x14) != 0) && (*(int *)(*(int *)(param_2 + 0x14) + 0x24) != 0)) {
-    iVar1 = *param_1;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[7] = 0;
-    iVar2 = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = -1;
-    param_1[6] = -1;
-    param_1[0x2014] = -1;
-    *(undefined4 *)(iVar1 + 0x2ed8) = 0;
-    *(ulonglong *)(iVar1 + 0x10) = *(ulonglong *)(iVar1 + 0x10) | 0x80000;
-    if (0 < param_3) {
-      do {
-        fn_82542830(param_1,iVar2);
-        fn_82542F28(param_1,param_2,4,param_4);
-        iVar2 = iVar2 + 1;
-      } while (iVar2 < param_3);
+    Device_82542E08 *device;
+    int i;
+
+    if (material->shader != 0 && material->shader->code != 0) {
+        device = self->device;
+        self->f10 = 0;
+        self->f14 = 0;
+        self->f1c = 0;
+        self->f20 = 0;
+        self->f24 = 0;
+        self->f28 = 0;
+        self->f2c = 0;
+        self->f30 = -1;
+        self->f18 = -1;
+        device->state = 0;
+        self->f8050 = -1;
+        device->dirty |= 0x80000ULL;
+        for (i = 0; i < count; i++) {
+            fn_82542830(self, i);
+            fn_82542F28(self, material, 4, flags);
+        }
     }
-  }
-  return;
 }

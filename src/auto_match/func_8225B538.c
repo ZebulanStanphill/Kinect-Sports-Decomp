@@ -1,62 +1,47 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct BitSet_8225B538 {
+    int pad0;
+    unsigned int size;   /* 0x4 */
+    unsigned char *bits; /* 0x8 */
+} BitSet_8225B538;
 
-extern unsigned int DAT_83265a38;
-extern int fn_82522ED8();
-extern void fn_825231B8();
-extern int fn_82A1DD38();
-extern int fn_82A1EFC0();
+typedef struct SetInfo_8225B538 {
+    unsigned int count; /* 0x0 */
+    int *table;         /* 0x4 */
+} SetInfo_8225B538;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct SetTable_8225B538 {
+    int pad0[3];
+    SetInfo_8225B538 sets[1]; /* 0xc */
+} SetTable_8225B538;
 
-ulonglong fn_8225B538(int param_1,int param_2,undefined8 param_3)
+typedef struct Owner_8225B538 {
+    char pad0[0xf0];
+    BitSet_8225B538 *sets[1]; /* 0xf0 */
+} Owner_8225B538;
 
+extern SetTable_8225B538 lbl_83265A2C;
+
+extern BitSet_8225B538 *fn_825231B8(unsigned int bitCount);
+extern void XMemSet(void *dst, int value, unsigned int size);
+extern void XMemCpy(void *dst, const void *src, unsigned int size);
+extern void fn_82522ED8(void *p);
+
+unsigned int fn_8225B538(Owner_8225B538 *self, int kind, void *out)
 {
-  int iVar1;
-  ulonglong uVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  longlong lVar6;
-  uint uVar7;
-  
-  uVar2 = ((ulonglong)(uint)(&DAT_83265a38)[param_2 * 2] + 7 & 0xffffffff) >> 3;
-  lVar6 = uVar2 << 3;
-  fn_825231B8((uint)lVar6);
-  iVar4 = (int)lVar6;
-  iVar1 = *(int *)((param_2 + 0x3c) * 4 + param_1);
-  fn_82A1EFC0(*(undefined4 *)(iVar4 + 8),0,*(undefined4 *)(iVar4 + 4));
-  uVar7 = 1;
-  if (1 < (uint)(&DAT_83265a38)[param_2 * 2]) {
-    do {
-      uVar5 = uVar7 >> 3;
-      uVar3 = 1 << (uVar7 & 7);
-      if ((uVar3 & 0xff & (uint)*(byte *)(uVar5 + *(int *)(iVar1 + 8))) != 0) {
-        *(byte *)(*(int *)(iVar4 + 8) + uVar5) =
-             *(byte *)(*(int *)(iVar4 + 8) + uVar5) | (byte)uVar3;
-      }
-      uVar7 = uVar7 + 1;
-    } while (uVar7 < (uint)(&DAT_83265a38)[param_2 * 2]);
-  }
-  fn_82A1DD38(param_3,*(undefined4 *)(iVar4 + 8),uVar2);
-  fn_82522ED8(lVar6);
-  return uVar2;
+    unsigned int bytes = (lbl_83265A2C.sets[kind].count + 7) >> 3;
+    BitSet_8225B538 *copy = fn_825231B8(bytes << 3);
+    BitSet_8225B538 *source = self->sets[kind];
+    unsigned int i;
+    unsigned int mask;
+
+    XMemSet(copy->bits, 0, copy->size);
+    for (i = 1; i < lbl_83265A2C.sets[kind].count; i++) {
+        mask = (unsigned char)(1 << (i & 7));
+        if (source->bits[i >> 3] & mask) {
+            copy->bits[i >> 3] |= mask;
+        }
+    }
+    XMemCpy(out, copy->bits, bytes);
+    fn_82522ED8(copy);
+    return bytes;
 }

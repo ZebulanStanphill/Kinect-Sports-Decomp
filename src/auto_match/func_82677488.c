@@ -1,58 +1,66 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Vector4_82677488 {
+    float x; /* 0x0 */
+    float y; /* 0x4 */
+    float z; /* 0x8 */
+    float w; /* 0xC */
+} Vector4_82677488;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Device_82677488 {
+    unsigned __int64 dirty; /* 0x0 */
+    char pad8[0x780 - 0x8];
+    Vector4_82677488 constants[1]; /* 0x780 */
+} Device_82677488;
 
-void fn_82677488(int param_1,int *param_2,undefined8 param_3,uint param_4)
+typedef struct Source_82677488 Source_82677488;
 
+typedef struct SourceVtbl_82677488 {
+    void *slots[16];
+    void (*Update)(Source_82677488 *self, void *context, int a, int b, int c); /* 0x40 */
+} SourceVtbl_82677488;
+
+struct Source_82677488 {
+    SourceVtbl_82677488 *vtbl;
+};
+
+typedef struct Binding_82677488 {
+    Source_82677488 *source; /* 0x0 */
+    float first[3];          /* 0x4 */
+    float second[3];         /* 0x10 */
+    int a;                   /* 0x1C */
+    int b;                   /* 0x20 */
+} Binding_82677488;
+
+typedef struct Renderer_82677488 {
+    char pad0[0xD8];
+    Device_82677488 *device; /* 0xD8 */
+} Renderer_82677488;
+
+static __forceinline void SetConstant(Device_82677488 *device, unsigned int index, float x, float y, float z,
+                                      float w)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  ulonglong *puVar5;
-  uint uVar6;
-  
-  piVar4 = (int *)*param_2;
-  if (piVar4 != (int *)0x0) {
-    (**(code **)(*piVar4 + 0x40))(piVar4,param_3,param_2[7],param_2[8],0);
-    puVar5 = *(ulonglong **)(param_1 + 0xd8);
-    iVar1 = param_2[1];
-    iVar2 = param_2[2];
-    iVar3 = param_2[3];
-    *(undefined4 *)(puVar5 + param_4 * 2 + 0xf1) = 0;
-    *(int *)(puVar5 + (param_4 + 0x78) * 2) = iVar1;
-    *(int *)((int)puVar5 + param_4 * 0x10 + 0x784) = iVar2;
-    uVar6 = param_4 + 1;
-    *(int *)((int)puVar5 + param_4 * 0x10 + 0x78c) = iVar3;
-    *puVar5 = 0x8000000000000000U >> ((ulonglong)(param_4 >> 2) & 0x7f) | *puVar5;
-    iVar1 = param_2[4];
-    iVar2 = param_2[5];
-    puVar5 = *(ulonglong **)(param_1 + 0xd8);
-    iVar3 = param_2[6];
-    *(undefined4 *)(puVar5 + uVar6 * 2 + 0xf1) = 0;
-    *(int *)((int)puVar5 + uVar6 * 0x10 + 0x784) = iVar2;
-    *(int *)((int)puVar5 + uVar6 * 0x10 + 0x78c) = iVar3;
-    *(int *)(puVar5 + (param_4 + 0x79) * 2) = iVar1;
-    *puVar5 = 0x8000000000000000U >> ((ulonglong)(uVar6 >> 2) & 0x7f) | *puVar5;
-  }
-  return;
+    device->constants[index].z = z;
+    device->constants[index].x = x;
+    device->constants[index].y = y;
+    device->constants[index].w = w;
+    device->dirty |= 0x8000000000000000ULL >> (int)(index >> 2);
+}
+
+void fn_82677488(Renderer_82677488 *self, Binding_82677488 *binding, void *context, unsigned int index)
+{
+    Source_82677488 *source = binding->source;
+    float x;
+    float y;
+    float w;
+
+    if (source != 0) {
+        source->vtbl->Update(source, context, binding->a, binding->b, 0);
+        x = binding->first[0];
+        y = binding->first[1];
+        w = binding->first[2];
+        SetConstant(self->device, index, x, y, 0.0f, w);
+        x = binding->second[0];
+        y = binding->second[1];
+        w = binding->second[2];
+        SetConstant(self->device, index + 1, x, y, 0.0f, w);
+    }
 }

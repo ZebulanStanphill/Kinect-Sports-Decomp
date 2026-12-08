@@ -1,54 +1,57 @@
-extern unsigned int *auStack_80;
-extern int fn_826A19C0();
-extern int fn_826A29C0();
-extern int fn_826A2A40();
-extern int fn_826A54F0();
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
+typedef struct Elem_826A5D50 {
+    int w[7];
+} Elem_826A5D50;
 
+typedef struct Src_826A5D50 {
+    unsigned int *data;
+    unsigned int count;
+} Src_826A5D50;
 
-unsigned int *
-fn_826A5D50(unsigned int *param_1,unsigned __int64 param_2,unsigned int param_3,int *param_4,
-             unsigned __int64 param_5,unsigned __int64 param_6)
+typedef struct Obj_826A5D50 {
+    int f0;
+    int f4;
+    int f8;
+    int fC;
+    Elem_826A5D50 *items;
+    unsigned int count;
+    int f18;
+} Obj_826A5D50;
 
+typedef struct Key_826A5D50 {
+    int first;
+    int second;
+    unsigned char flag;
+} Key_826A5D50;
+
+extern int fn_826A54F0(Elem_826A5D50 **vec, unsigned int count);
+extern int fn_826A29C0(void *tmp, int a, unsigned int v, Key_826A5D50 *key, int c, int d);
+extern void fn_826A19C0(Elem_826A5D50 *dst, int src);
+extern void fn_826A2A40(void *tmp);
+
+Obj_826A5D50 *fn_826A5D50(Obj_826A5D50 *o, int a, int b, Src_826A5D50 *src, int c, int d)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  int iVar4;
-  unsigned int uVar5;
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
+    unsigned int i;
+    Key_826A5D50 key;
+    int tmp[8];
 
-  unsigned char uStack_88;
-  unsigned char auStack_80 [32];
-  
-  *param_1 = (int)param_2;
-  param_1[1] = param_3;
-  param_1[2] = (int)param_5;
-  param_1[3] = (int)param_6;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  fn_826A54F0(param_1 + 4,param_4[1]);
-  uVar5 = 0;
-  if (param_1[5] != 0) {
-    lVar3 = 0;
-    iVar4 = 0;
-    do {
-      uStack_88 = 0;
-      stack_pair_90.first = 0;
-      stack_pair_90.second = 0;
-      uVar1 = param_1[4];
-      uVar2 = fn_826A29C0(auStack_80,param_2,*(unsigned int *)(*param_4 + iVar4),&stack_pair_90.first,param_5,
-                            param_6);
-      fn_826A19C0((unsigned __int64)uVar1 + lVar3,uVar2);
-      fn_826A2A40(auStack_80);
-      uVar5 = uVar5 + 1;
-      iVar4 = iVar4 + 4;
-      lVar3 = lVar3 + 0x1c;
-    } while (uVar5 < (unsigned int)param_1[5]);
-  }
-  return param_1;
+    o->f0 = a;
+    o->f4 = b;
+    o->f8 = c;
+    o->fC = d;
+    o->items = 0;
+    o->count = 0;
+    o->f18 = 0;
+    fn_826A54F0(&o->items, src->count);
+    for (i = 0; i < o->count; i++) {
+        Elem_826A5D50 *e;
+        key.flag = 0;
+        key.first = 0;
+        key.second = 0;
+        e = &o->items[i];
+        fn_826A19C0(e, fn_826A29C0(tmp, a, src->data[i], &key, c, d));
+        fn_826A2A40(tmp);
+        key.first = 0;
+        key.second = 0;
+    }
+    return o;
 }
-

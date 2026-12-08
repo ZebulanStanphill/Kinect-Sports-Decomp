@@ -1,41 +1,68 @@
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
+#define true 1
+#define false 0
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
+typedef __int64 longlong;
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
 extern int fn_82522ED8();
 
 
-unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
+int fn_825E78C8(uint *param_1,int param_2)
 
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int *puVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
+  uint *puVar1;
+  int uVar2;
+  uint *puVar3;
+  int uVar4;
+  uint *puVar5;
   int iVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  __int64 lVar9;
+  uint *puVar7;
+  uint uVar8;
+  int lVar9;
   int iVar10;
   int aiStack_a8 [16];
   
   uVar8 = *param_1;
-  uVar4 = (unsigned __int64)uVar8;
+  uVar4 = uVar8;
   puVar3 = param_1 + 2;
   puVar5 = puVar3;
   if ((int)uVar8 >= 0) {
-    lVar9 = (uVar4 + 0x12 & 0x3fffffff) << 2;
+    lVar9 = (uVar4 + 0x12) * 4;
     do {
       iVar6 = (int)lVar9;
-      puVar7 = *(unsigned int **)(iVar6 + (int)puVar5);
-      while ((puVar1 = puVar7, puVar1 != puVar3 && ((int)*puVar1 < (int)param_2))) {
-        puVar5 = puVar1;
-        puVar7 = *(unsigned int **)(iVar6 + (int)puVar1);
+      puVar7 = *(uint **)(iVar6 + (int)puVar5);
+      while ((puVar1 = puVar7, puVar1 != puVar3)) {
+        if((int)*puVar1>=param_2)break;puVar5 = puVar1;
+        puVar7 = *(uint **)(iVar6 + (int)puVar1);
       }
-      *(unsigned int **)((int)aiStack_a8 + iVar6) = puVar5;
+      *(uint **)((int)aiStack_a8-0x48 + iVar6) = puVar5;
       uVar4 = uVar4 - 1;
       lVar9 = lVar9 + -4;
-    } while ((__int64)uVar4 >= 0);
+    } while (uVar4 >= 0);
   }
-  puVar5 = (unsigned int *)puVar5[0x12];
-  if ((puVar5 == puVar3) || (*puVar5 != param_2)) {
+  puVar5 = (uint *)puVar5[0x12];
+  if ((puVar5 == puVar3) || ((int)*puVar5 != (int)param_2)) {
     uVar2 = 0;
   }
   else {
@@ -43,32 +70,32 @@ unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
     if ((int)uVar8 >= 0) {
       iVar10 = 0x48;
       do {
-        puVar7 = (unsigned int *)(*(int *)((int)aiStack_a8 + iVar10) + iVar10);
-        if ((unsigned int *)*puVar7 != puVar5) break;
-        puVar1 = (unsigned int *)(iVar10 + (int)puVar5);
+        puVar7 = (uint *)(*(int *)((int)aiStack_a8-0x48 + iVar10) + iVar10);
+        if ((uint *)*puVar7 != puVar5) break;
+        {unsigned value=*(uint *)(iVar10+(int)puVar5);
         iVar6 = iVar6 + 1;
         iVar10 = iVar10 + 4;
-        *puVar7 = *puVar1;
+        *puVar7 = value;}
       } while (iVar6 <= (int)*param_1);
     }
-    while (((int)*param_1 >= 1 && ((unsigned int *)param_1[*param_1 + 0x14] == puVar3))) {
+    while ((0 < (int)*param_1 && ((uint *)param_1[*param_1 + 0x14] == puVar3))) {
       *param_1 = *param_1 - 1;
     }
     param_1[1] = param_1[1] - 1;
-    if (puVar5[0xd] != 0) {
+    {uint *v=puVar5+0xd; if (v[0] != 0) {
       uVar8 = 0;
-      if (puVar5[0x11] != 0) {
+      if (v[4] != 0) {
         do {
           uVar8 = uVar8 + 1;
-        } while (uVar8 < puVar5[0x11]);
+        } while (uVar8 < v[4]);
       }
-      puVar5[0xe] = puVar5[0xd];
-      puVar5[0x11] = 0;
-      fn_82522ED8();
-    }
+      v[1] = v[0];
+      v[4] = 0;
+      fn_82522ED8(v[0]);
+    }}
     uVar8 = param_1[0x25];
     uVar2 = 1;
-    *(unsigned int **)(*(int *)(uVar8 + 0xc) * 4 + *(int *)(uVar8 + 0x10)) = puVar5;
+    *(uint **)(*(int *)(uVar8 + 0xc) * 4 + *(int *)(uVar8 + 0x10)) = puVar5;
     *(int *)(uVar8 + 0xc) = *(int *)(uVar8 + 0xc) + 1;
   }
   return uVar2;

@@ -1,32 +1,37 @@
-extern int fn_82645110();
+typedef struct Device_82647258 {
+    char pad0[0x20];
+    unsigned __int64 dirty;          /* 0x20 */
+    char pad28[8];
+    unsigned int *cur;               /* 0x30 */
+    char pad34[4];
+    unsigned int *limit;             /* 0x38 */
+    char pad3c[0x2abf - 0x3c];
+    unsigned char flags2abf;         /* 0x2abf */
+    unsigned char flags2ac0;         /* 0x2ac0 */
+} Device_82647258;
 
+extern unsigned int *fn_82645110(Device_82647258 *device);
+extern unsigned int *fn_82645110(Device_82647258 *device);
+static __forceinline void ClearDirty(unsigned __int64 *p, unsigned __int64 m) { *p &= m; }
+static __forceinline void ClearBits(unsigned char *p, unsigned char m) { *p &= m; }
 
-void fn_82647258(int param_1)
-
+void fn_82647258(Device_82647258 *device)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  
-  uVar2 = *(unsigned int *)(param_1 + 0x30);
-  if (*(unsigned int *)(param_1 + 0x38) < uVar2) {
-    uVar2 = fn_82645110(param_1);
-  }
-  bVar1 = *(unsigned char *)(param_1 + 0x2ac0);
-  *(unsigned int *)(uVar2 + 4) = 0x5c8;
-  puVar3 = (unsigned int *)(uVar2 + 8);
-  *puVar3 = 0x20000;
-  if ((bVar1 & 0x40) != 0) {
-    *(unsigned int *)(uVar2 + 0xc) = 0xe00;
-    *(unsigned int *)(uVar2 + 0x10) = 1;
-    *(unsigned int *)(uVar2 + 0x14) = 0xe40;
-    puVar3 = (unsigned int *)(uVar2 + 0x18);
-    *puVar3 = 1;
-  }
-  *(unsigned int **)(param_1 + 0x30) = puVar3;
-  *(unsigned char *)(param_1 + 0x2ac0) = *(unsigned char *)(param_1 + 0x2ac0) & 0x3f;
-  *(unsigned char *)(param_1 + 0x2abf) = *(unsigned char *)(param_1 + 0x2abf) & 0xfc;
-  *(unsigned __int64 *)(param_1 + 0x20) = *(unsigned __int64 *)(param_1 + 0x20) & 0x3fffffffffffffff;
-  return;
+    unsigned int *p = device->cur;
+    unsigned int predicated;
+    if (p > device->limit)
+        p = fn_82645110(device);
+    predicated = device->flags2ac0 & 0x40;
+    *++p = 0x5c8;
+    *++p = 0x20000;
+    if (predicated) {
+        *++p = 0xe00;
+        *++p = 1;
+        *++p = 0xe40;
+        *++p = 1;
+    }
+    { unsigned int **pCur = &device->cur; *pCur = p; }
+    device->flags2abf &= ~3;
+    device->flags2ac0 &= 0x3f;
+    ClearDirty(&device->dirty, 0x3fffffffffffffffULL);
 }
-

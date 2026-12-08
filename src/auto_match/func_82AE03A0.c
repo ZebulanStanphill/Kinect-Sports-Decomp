@@ -1,27 +1,36 @@
-typedef unsigned char bool;
-#define true 1
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_3c;
-extern int fn_82ADF910();
+typedef struct Flags_82AE03A0 {
+    unsigned int v[1];
+} Flags_82AE03A0;
 
+typedef struct Result_82AE03A0 {
+    unsigned int v;
+} Result_82AE03A0;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+extern Result_82AE03A0 *fn_82ADF910(Result_82AE03A0 *out, void *ctx, char *a, char *b,
+                                    Flags_82AE03A0 flags, int x, int y, int z);
 
-bool fn_82AE03A0(unsigned __int64 param_1,int param_2,int param_3)
-
+static __forceinline void InitFlags_82AE03A0(Flags_82AE03A0 *f)
 {
-  unsigned int *puVar1;
-  unsigned char auStack_3c [4];
-  unsigned char auStack_38 [56];
-  
-  if ((((4 < (*(unsigned int *)(param_3 + 0xc0) & 7) + (*(unsigned int *)(param_2 + 0xc0) & 7)) ||
-       ((*(unsigned int *)(param_2 + 0xc0) & 0x40000000) != 0)) ||
-      ((*(unsigned int *)(param_3 + 0xc0) & 0x40000000) != 0)) &&
-     (puVar1 = (unsigned int *)fn_82ADF910(auStack_3c,param_1,param_2,param_3,0,0,0,0),
-     (*puVar1 & 0xf0000) == 0)) {
-    puVar1 = (unsigned int *)fn_82ADF910(auStack_38,param_1,param_3,param_2,0,0,0,0);
-    return (*puVar1 & 0xf0000) != 0;
-  }
-  return true;
+    f->v[0] = 0;
 }
 
+int fn_82AE03A0(void *ctx, char *a, char *b)
+{
+    Flags_82AE03A0 flags;
+    Result_82AE03A0 r1;
+    Result_82AE03A0 r2;
+    unsigned int fa;
+    unsigned int fb;
+
+    fa = *(unsigned int *)(a + 0xc0);
+    fb = *(unsigned int *)(b + 0xc0);
+    InitFlags_82AE03A0(&flags);
+    if ((fa & 7) + (fb & 7) <= 4 && (fa & 0x40000000) == 0 && (fb & 0x40000000) == 0) {
+        return 1;
+    }
+    if ((fn_82ADF910(&r1, ctx, a, b, flags, 0, 0, 0)->v & 0xf0000) != 0) {
+        return 1;
+    }
+    InitFlags_82AE03A0(&flags);
+    return (fn_82ADF910(&r2, ctx, b, a, flags, 0, 0, 0)->v & 0xf0000) != 0;
+}

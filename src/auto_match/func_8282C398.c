@@ -1,120 +1,105 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern int fn_8282F2A0();
+typedef struct Region_8282C398 {
+    unsigned int size;  /* 0x00 */
+    char pad4[0xC];
+    unsigned int limit; /* 0x10 */
+} Region_8282C398;
 
+typedef struct Writer_8282C398 {
+    char pad0[0x51];
+    unsigned char count;               /* 0x51 */
+    unsigned char clamp;               /* 0x52 */
+    char pad53;
+    unsigned int headerSize;           /* 0x54 */
+    Region_8282C398 regions[2];        /* 0x58 */
+    char pad80[0xB8 - 0x80];
+    unsigned int headerData;           /* 0xB8 */
+    unsigned int bodyData;             /* 0xBC */
+    unsigned int extraData;            /* 0xC0 */
+    char padC4[0xCC - 0xC4];
+    unsigned int magic;                /* 0xCC */
+} Writer_8282C398;
 
-unsigned __int64 fn_8282C398(int param_1,unsigned char *param_2,unsigned int *param_3)
+typedef struct Stream_8282C398 {
+    void *context;
+    int (*writeWord)(void *context, unsigned int value);
+    int (*write)(void *context, unsigned int size, unsigned int data);
+    int (*seek)(void *context, unsigned int offset, int origin);
+} Stream_8282C398;
 
+extern void fn_8282F2A0(unsigned int data, unsigned int limit, unsigned int original,
+                        unsigned int *size);
+
+int fn_8282C398(Writer_8282C398 *self, unsigned char *flags, Stream_8282C398 *stream)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  __int64 lVar7;
-  bool bVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  unsigned int *puVar12;
-  unsigned __int64 uVar13;
-  unsigned int auStack_60;
-  
-  if ((*(char *)(param_1 + 0x52) == '\0') ||
-     (bVar3 = true, *(unsigned int *)(param_1 + 0x58) <= *(unsigned int *)(param_1 + 0x68))) {
-    bVar3 = false;
-  }
-  if ((*(char *)(param_1 + 0x52) == '\0') ||
-     (bVar4 = true, *(unsigned int *)(param_1 + 0x6c) <= *(unsigned int *)(param_1 + 0x7c))) {
-    bVar4 = false;
-  }
-  puVar12 = (unsigned int *)(param_1 + 0x58);
-  iVar6 = (*(int (**)())param_3[3])(*param_3,0,0);
-  if ((iVar6 == 0) ||
-     (iVar6 = (*(int (**)())param_3[1])(*param_3,*(unsigned int *)(param_1 + 0xcc)), iVar6 == 0)) {
-    uVar10 = 0;
-    do {
-      bVar8 = true;
-      lVar7 = 0;
-      uVar11 = 0;
-      uVar13 = 0;
-      if (uVar10 == 0) {
-        bVar1 = *param_2;
-        uVar9 = (unsigned __int64)*(unsigned char *)(param_1 + 0x51) * 0x21 + (unsigned __int64)*(unsigned int *)(param_1 + 0x54);
-        if ((bVar1 & 0x80) == 0) {
-          if ((bVar1 & 0x40) == 0) {
-            if ((bVar1 & 0x20) == 0) goto LAB_8282c558;
-            uVar13 = (unsigned __int64)*(unsigned int *)(param_1 + 0xb8);
-            lVar7 = 0x80;
-            if (bVar3) {
-              uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x68);
-              uVar11 = uVar13;
-              uVar13 = ((unsigned __int64)*puVar12 - (unsigned __int64)*(unsigned int *)(param_1 + 0x68)) + uVar13 + 0x80;
-            }
-            else {
-              uVar9 = (unsigned __int64)*puVar12;
-            }
-          }
-          else {
-            lVar7 = uVar9 + 0x80;
-            uVar9 = *puVar12 - uVar9;
-            uVar13 = (unsigned __int64)*(unsigned int *)(param_1 + 0xbc);
-          }
-        }
-        else {
-          lVar7 = 0x80;
-          uVar13 = (unsigned __int64)*(unsigned int *)(param_1 + 0xb8);
-        }
-      }
-      else {
-        uVar9 = 0;
-        if (uVar10 == 1) {
-          if ((*param_2 & 0x10) == 0) {
-LAB_8282c558:
-            bVar8 = false;
-            uVar9 = 0;
-          }
-          else {
-            if (bVar3) {
-              uVar2 = *(unsigned int *)(param_1 + 0x68);
-            }
-            else {
-              uVar2 = *puVar12;
-            }
-            uVar13 = (unsigned __int64)*(unsigned int *)(param_1 + 0xc0);
-            lVar7 = (unsigned __int64)uVar2 + 0x80;
-            if (bVar4) {
-              uVar11 = uVar13;
-              uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x7c);
-              uVar13 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x6c) - (unsigned __int64)*(unsigned int *)(param_1 + 0x7c))
-                       + uVar13 + 0x80;
-            }
-            else {
-              uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x6c);
-            }
-          }
-        }
-      }
-      if (bVar8) {
-        iVar6 = (*(int (**)())param_3[3])(*param_3,lVar7,0);
-        if ((iVar6 != 0) || (iVar6 = (*(int (**)())param_3[2])(*param_3,uVar9,uVar13), iVar6 != 0))
-        goto LAB_8282c43c;
-        if (((bVar3) || (bVar4)) && ((uVar9 & 0xffffffff) != 0)) {
-          auStack_60 = puVar12[uVar10 * 5];
-          fn_8282F2A0(uVar13,(puVar12 + uVar10 * 5)[4],uVar11,&auStack_60);
-        }
-      }
-      uVar10 = uVar10 + 1;
-    } while (uVar10 < 2);
-    uVar5 = 0;
-  }
-  else {
-LAB_8282c43c:
-    uVar5 = 3;
-  }
-  return uVar5;
-}
+    unsigned char clamp0;
+    unsigned char clamp1;
+    Region_8282C398 *regions;
+    unsigned int i;
 
+    clamp0 = self->clamp && self->regions[0].size > self->regions[0].limit;
+    clamp1 = self->clamp && self->regions[1].size > self->regions[1].limit;
+    regions = self->regions;
+
+    if (stream->seek(stream->context, 0, 0) != 0)
+        return 3;
+    if (stream->writeWord(stream->context, self->magic) != 0)
+        return 3;
+
+    for (i = 0; i < 2; i++) {
+        unsigned char write = 1;
+        unsigned int offset = 0;
+        unsigned int data = 0;
+        unsigned int size = 0;
+        unsigned int original = 0;
+
+        switch (i) {
+        case 0: {
+            unsigned int header = self->count * 33 + self->headerSize;
+            if (*flags & 0x80) {
+                data = self->headerData;
+                offset = 0x80;
+                size = header;
+            } else if (*flags & 0x40) {
+                offset = header + 0x80;
+                data = self->bodyData;
+                size = regions[0].size - header;
+            } else if (*flags & 0x20) {
+                data = self->headerData;
+                offset = 0x80;
+                if (clamp0) {
+                    original = data;
+                    data = regions[0].size - regions[0].limit + data + 0x80;
+                }
+                size = clamp0 ? regions[0].limit : regions[0].size;
+            } else {
+                write = 0;
+            }
+            break;
+        }
+        case 1:
+            if (*flags & 0x10) {
+                offset = (clamp0 ? regions[0].limit : regions[0].size) + 0x80;
+                data = self->extraData;
+                if (clamp1) {
+                    original = data;
+                    data = regions[1].size - regions[1].limit + data + 0x80;
+                }
+                size = clamp1 ? regions[1].limit : regions[1].size;
+            } else {
+                write = 0;
+            }
+            break;
+        }
+
+        if (write) {
+            if (stream->seek(stream->context, offset, 0) != 0 ||
+                stream->write(stream->context, size, data) != 0)
+                return 3;
+            if ((clamp0 || clamp1) && size != 0) {
+                unsigned int total = regions[i].size;
+                fn_8282F2A0(data, regions[i].limit, original, &total);
+            }
+        }
+    }
+    return 0;
+}

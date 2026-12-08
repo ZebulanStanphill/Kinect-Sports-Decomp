@@ -1,56 +1,28 @@
-extern int fn_82D2C3F8();
-extern int fn_82D2C878();
-extern unsigned int iStack_30;
-extern unsigned int iStack_34;
-extern unsigned int iStack_38;
-extern unsigned int iStack_40;
-extern unsigned int iStack_44;
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
-extern unsigned int uRam8323b6c8;
-extern unsigned int uRam8323b6cc;
-extern unsigned int uRam8323b6d0;
+typedef struct { int kind; int *base; int idx; int pad; } It_82D2CCA0;
+typedef struct { int *base; int idx; } Pr_82D2CCA0;
+typedef struct { int a, b; } Z_82D2CCA0;
+extern void fn_82D2C3F8(It_82D2CCA0 *, ...);
+extern void fn_82D2C878(Z_82D2CCA0 *, int, Pr_82D2CCA0 *, int, int);
+extern Z_82D2CCA0 lbl_8323B6C8;
+extern unsigned lbl_8323B6D0;
 
-
-unsigned int * fn_82D2CCA0(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                    unsigned __int64 param_5,unsigned __int64 param_6)
-
+Z_82D2CCA0 *fn_82D2CCA0(Z_82D2CCA0 *out, int p2, int p3, int p4, int p5, int p6)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iStack_50;
-  int iStack_4c;
-  int iStack_48;
-  int iStack_44;
-  int iStack_40;
-  struct { int first; int second; } stack_pair_38;
-
-  int iStack_30;
-  
-  fn_82D2C3F8(&iStack_48);
-  fn_82D2C3F8(&stack_pair_38.first,param_2,param_5,param_6);
-  uVar1 = uRam8323b6c8;
-  if ((iStack_48 == 2) && (stack_pair_38.first == 2)) {
-    iStack_50 = iStack_44;
-    iStack_4c = iStack_40;
-    fn_82D2C878(param_1,param_2,&iStack_50,*(unsigned int *)((iStack_40 + 2) * 4 + iStack_44),
-                  *(unsigned int *)((iStack_30 + 2) * 4 + stack_pair_38.second));
-  }
-  else {
-    uVar2 = uRam8323b6d0 & 1;
-    if ((uRam8323b6d0 & 1) == 0) {
-      uRam8323b6d0 = uRam8323b6d0 | 1;
-      uRam8323b6cc = 0;
-      uRam8323b6c8 = uVar2;
-      *param_1 = uVar2;
-      param_1[1] = 0;
+  struct { Pr_82D2CCA0 tmp; It_82D2CCA0 a; It_82D2CCA0 b; } L;
+  fn_82D2C3F8(&L.a, p2, p3, p4);
+  fn_82D2C3F8(&L.b, p2, p5, p6);
+  if (L.a.kind == 2 && L.b.kind == 2) {
+    L.tmp.idx = L.a.idx;
+    L.tmp.base = L.a.base;
+    fn_82D2C878(out, p2, &L.tmp, L.a.base[L.a.idx + 2], L.b.base[L.b.idx + 2]);
+  } else {
+    if ((lbl_8323B6D0 & 1) == 0) {
+      lbl_8323B6D0 |= 1;
+      lbl_8323B6C8.a = 0;
+      lbl_8323B6C8.b = 0;
     }
-    else {
-      param_1[1] = uRam8323b6cc;
-      *param_1 = uVar1;
-    }
+    out->b = lbl_8323B6C8.b;
+    out->a = lbl_8323B6C8.a;
   }
-  return param_1;
+  return out;
 }
-

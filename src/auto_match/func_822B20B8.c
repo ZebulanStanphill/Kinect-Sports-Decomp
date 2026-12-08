@@ -1,131 +1,86 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Item_822B20B8 Item_822B20B8;
 
-extern void fn_822B2618();
-extern int fn_8288B760();
-extern void fn_828AB870();
-extern void fn_82F63108();
+typedef struct Table_822B20B8 {
+    void *unused;
+    unsigned int (*get)(Item_822B20B8 *self);
+} Table_822B20B8;
 
-void fn_822B20B8(unsigned int r3, unsigned int r4)
+struct Item_822B20B8 {
+    Table_822B20B8 *vtable;
+};
+
+typedef struct Reference_822B20B8 {
+    char padding[0x10];
+    Item_822B20B8 *item;
+} Reference_822B20B8;
+
+typedef struct Object_822B20B8 {
+    char padding[0x10];
+    void *owner;
+    int unused;
+    Reference_822B20B8 reference;
+    char padding2[0x58];
+    char state[0x54];    /* 0x84 */
+    char update[0x54];   /* 0xd8 */
+    unsigned int *begin; /* 0x12c */
+    unsigned int *end;
+    char padding3[8];
+    unsigned char saved; /* 0x13c */
+    char padding4[3];
+    unsigned int value;
+} Object_822B20B8;
+
+extern void fn_82F63108(void);
+extern void fn_822B2618(void *state, unsigned int value, unsigned int index);
+extern unsigned char fn_8288B760(void *owner);
+extern void fn_828AB870(void *update, unsigned int value);
+
+static __forceinline Item_822B20B8 *Get(Reference_822B20B8 *reference)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    Item_822B20B8 *item = reference->item;
+    if ((unsigned int)item == 0) {
+        fn_82F63108();
+    }
+    return reference->item;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r31 = r3;
-    r29 = r4;
-    if (((r11) == (0))) goto L_822B2104;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r3 + (24);
-    if (((r10) != (0))) goto L_822B20EC;
-    fn_82F63108();
-L_822B20EC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_822B2108;
-L_822B2104:
-    r3 = 0;
-L_822B2108:
-    if (((r29) != (r3))) goto L_822B2118;
-    r3 = 0;
-    goto L_822B2274;
-L_822B2118:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((r11) == (0))) goto L_822B2150;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r31 + (24);
-    if (((r10) != (0))) goto L_822B2138;
-    fn_82F63108();
-L_822B2138:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_822B2154;
-L_822B2150:
-    r3 = 0;
-L_822B2154:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (304))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (300))));
-    goto L_822B2170;
-L_822B2160:
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r9) == (r3))) goto L_822B2178;
-    r11 = r11 + (4);
-L_822B2170:
-    if (((r11) != (r10))) goto L_822B2160;
-L_822B2178:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (316))));
-    if (((r11) == (r10))) goto L_822B21D8;
-    if (((r11) != (0))) goto L_822B2270;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r10 = 1;
-    *(unsigned char *)(((char *)(r31) + (316))) = (unsigned char)(r10);
-    if (((r11) == (0))) goto L_822B21CC;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r31 + (24);
-    if (((r10) != (0))) goto L_822B21B4;
-    fn_82F63108();
-L_822B21B4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_822B21D0;
-L_822B21CC:
-    r3 = 0;
-L_822B21D0:
-    *(unsigned int *)(((char *)(r31) + (320))) = (unsigned int)(r3);
-    goto L_822B2270;
-L_822B21D8:
-    if (((r11) == (0))) goto L_822B21E4;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (320))));
-    goto L_822B2224;
-L_822B21E4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((r11) == (0))) goto L_822B2220;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r31 + (24);
-    if (((r10) != (0))) goto L_822B2204;
-    fn_82F63108();
-L_822B2204:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = r3;
-    goto L_822B2224;
-L_822B2220:
-    r4 = 0;
-L_822B2224:
-    r30 = r31 + (132);
-    r5 = 0;
-    r3 = r30;
-    fn_822B2618(r3, r4, r5);
-    r3 = r30;
-    r5 = 1;
-    r4 = 1;
-    fn_822B2618(r3, r4, r5);
-    r5 = 2;
-    r4 = 1;
-    r3 = r30;
-    fn_822B2618(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_822B2270;
-    r4 = r29;
-    r3 = r31 + (216);
-    fn_828AB870(r3, r4);
-L_822B2270:
-    r3 = 1;
-L_822B2274:
-    return;
+static __forceinline unsigned int Value(Object_822B20B8 *self)
+{
+    unsigned int result;
+    if (self->reference.item != 0) {
+        Item_822B20B8 *item = Get(&self->reference);
+        result = item->vtable->get(item);
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+unsigned int fn_822B20B8(Object_822B20B8 *self, unsigned int value)
+{
+    unsigned int current;
+    unsigned int *entry;
+    unsigned int *end;
+    if (value == Value(self)) {
+        return 0;
+    }
+    current = Value(self);
+    end = self->end;
+    for (entry = self->begin; entry != end && *entry != current; ++entry) {
+    }
+    if (entry != end) {
+        if (self->saved == 0) {
+            self->saved = 1;
+            self->value = Value(self);
+        }
+    } else {
+        unsigned int previous = self->saved ? self->value : Value(self);
+        fn_822B2618(self->state, previous, 0);
+        fn_822B2618(self->state, 1, 1);
+        fn_822B2618(self->state, 1, 2);
+        if (fn_8288B760(self->owner)) {
+            fn_828AB870(self->update, value);
+        }
+    }
+    return 1;
 }

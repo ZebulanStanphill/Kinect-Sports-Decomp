@@ -1,49 +1,39 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sub_82573DA0 {
+  char pad[0x18];
+  int count;
+} Sub_82573DA0;
 
-extern void fn_825A14E8();
+typedef struct Obj_82573DA0 {
+  char pad0[0x7d4];
+  int entered;
+  int nesting;
+  char pad7dc[0x8a0 - 0x7dc];
+  int active;
+  int pending;
+  int depth;
+  int state;
+  char pad8b0[0xb10 - 0x8b0];
+  Sub_82573DA0 *sub;
+} Obj_82573DA0;
 
-int fn_82573DA0(int param_1,undefined4 param_2)
-
+extern void fn_825A14E8(Sub_82573DA0 *s);
+int fn_82573DA0(Obj_82573DA0 *o, int state)
 {
-  void *pvVar1;
-  int lVar2;
-  
-  *(undefined4 *)(param_1 + 0x8ac) = param_2;
-  if (*(int *)(param_1 + 0x8a4) != 0) {
-    *(int *)(param_1 + 0x8a4) = *(int *)(param_1 + 0x8a4) + -1;
-    *(int *)(param_1 + 0x7d8) = *(int *)(param_1 + 0x7d8) + -1;
+  Sub_82573DA0 *s;
+  int *p = &o->state;
+  *p = state;
+  if (o->pending != 0) {
+    o->pending--;
+    o->nesting--;
   }
-  *(int *)(param_1 + 0x7d4) = *(int *)(param_1 + 0x7d4) + 1;
-  *(undefined4 *)(param_1 + 0x8ac) = 2;
-  pvVar1 = *(void **)(param_1 + 0xb10);
-  if ((pvVar1 != (void *)0x0) && (*(int *)(param_1 + 0x8a0) != 0)) {
-    lVar2 = (ulonglong)*(uint *)(param_1 + 0x8a8) - 1;
-    *(int *)(param_1 + 0x8a8) = (int)lVar2;
-    if (lVar2 == 0) {
-      *(int *)((int)pvVar1 + 0x18) = *(int *)((int)pvVar1 + 0x18) + -1;
-    }
-    else {
-      fn_825A14E8(pvVar1);
-    }
+  o->entered++;
+  *p = 2;
+  s = o->sub;
+  if (s != 0 && o->active != 0) {
+    if (--o->depth != 0)
+      fn_825A14E8(s);
+    else
+      s->count--;
   }
   return 1;
 }

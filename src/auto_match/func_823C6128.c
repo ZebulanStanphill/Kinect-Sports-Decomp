@@ -1,95 +1,101 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern float fn_82539560();
-extern int fn_82559EF0(__vector4, unsigned int, unsigned int);
-extern __vector4 fn_8255AE78(__vector4, double);
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vrlimi(__vector4 a, __vector4 b, int mask, int rotate);
+__vector4 __vaddfp(__vector4 a, __vector4 b);
+__vector4 __vsubfp(__vector4 a, __vector4 b);
+
+typedef struct Float3_823C6128 {
+    float x;
+    float y;
+    float z;
+} Float3_823C6128;
+
+typedef struct Tuning_823C6128 {
+    char pad0[0x368];
+    float baseX;            /* 0x368 */
+    float baseY;            /* 0x36c */
+    float baseZ;            /* 0x370 */
+    float dirZ;             /* 0x374 */
+    float inMin;            /* 0x378 */
+    float inMax;            /* 0x37c */
+    float outMax;           /* 0x380 */
+    float targetX;          /* 0x384 */
+    float targetY;          /* 0x388 */
+    float targetZ;          /* 0x38c */
+    float value;            /* 0x390 */
+} Tuning_823C6128;
+
+typedef struct Counter_823C6128 {
+    char pad0[0xc];
+    unsigned int limit;     /* 0xc */
+    char pad10[0x80];
+    unsigned int count;     /* 0x90 */
+} Counter_823C6128;
+
+typedef struct Game_823C6128 {
+    char pad0[0x4bc];
+    Counter_823C6128 *counter;  /* 0x4bc */
+} Game_823C6128;
+
+typedef struct Self_823C6128 {
+    char pad0[0x1a0];
+    __vector4 position;         /* 0x1a0 */
+    char pad1b0[0x64];
+    Float3_823C6128 angles;     /* 0x214 */
+    char pad220[0x8];
+    float value;                /* 0x228 */
+    char pad22c[0x14];
+    Game_823C6128 *game;        /* 0x240 */
+    char pad244[0x58];
+    float progress;             /* 0x29c */
+} Self_823C6128;
+
+extern Tuning_823C6128 lbl_831D2D90;
 extern float lbl_82193E50;
-extern unsigned int lbl_831D2D90[];
-extern float ltcg_pool_0_0f;
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern __vector4 fn_8255AE78(float angle, __vector4 v);
+extern int fn_82559EF0(float *a, float *b, __vector4 v);
 
-__vector4 fn_823C6128(unsigned int r3)
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v10, v11, v12, v13, v127;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f1 = (double)(*(const float *)(((char *)(r3) + (668))));
-    r11 = (unsigned int)&lbl_831D2D90;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r31 = (unsigned int)&lbl_831D2D90;
-    r30 = r3;
-    f31 = (double)(*(const float *)((r10)));
-    f5 = (double)(*(const float *)(((char *)(r31) + (892))));
-    f2 = f31;
-    f4 = (double)(*(const float *)(((char *)(r31) + (888))));
-    f3 = (double)(*(const float *)(((char *)(r31) + (896))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (576))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1212))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (144))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r9) <= (r11))) goto L_823C619C;
-    r11 = (unsigned int)&lbl_82193E50;
-    f0 = (double)(*(const float *)((&lbl_82193E50)));
-    f1 = (double)(float)(f1 + f0);
-L_823C619C:
-    v127 = __lvlx((const void *)(r10), (int)(0));
-    r11 = 884;
-    v0 = v127;
-    v0 = __vrlimi(v0, v127, 0x4, 3);
-    v13 = __lvlx((const void *)(r31), (int)(884));
-    v13 = __vrlimi(v13, v127, 0x4, 3);
-    v1 = v0;
-    v1 = __vrlimi(v1, v13, 0x3, 2);
-    v1 = fn_8255AE78(v1, f1);
-    *(float *)((stack + (80))) = (float)(f31);
-    *(float *)((stack + (84))) = (float)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = 876;
-    r8 = 872;
-    *(float *)((stack + (88))) = (float)(f31);
-    r7 = 880;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r5 = 904;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    v0 = __lvlx((const void *)(r31), (int)(876));
-    r9 = 900;
-    v13 = __lvlx((const void *)(r31), (int)(872));
-    r8 = 908;
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v0 = __lvlx((const void *)(r31), (int)(880));
-    v0 = __vrlimi(v0, v127, 0x4, 3);
-    v12 = __lvlx((const void *)(r31), (int)(904));
-    r4 = ((unsigned int)stack) + (84);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r6);
-    v11 = __lvlx((const void *)(r31), (int)(900));
-    r3 = ((unsigned int)stack) + (80);
-    v10 = __lvlx((const void *)(r31), (int)(908));
-    v11 = __vrlimi(v11, v12, 0x4, 3);
-    v13 = __vrlimi(v13, v0, 0x3, 2);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
-    v10 = __vrlimi(v10, v127, 0x4, 3);
-    v127 = __vaddfp(v13, v1);
-    v11 = __vrlimi(v11, v10, 0x3, 2);
-    v1 = __vsubfp(v127, v11);
-    r3 = (unsigned int)fn_82559EF0(v1, r3, r4);
-    r11 = 416;
-    f0 = (double)(*(const float *)(((char *)(r31) + (912))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(float *)(((char *)(r30) + (552))) = (float)(f0);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    *(__vector4 *)(((const char *)(r30) + (416))) = v127;
-    *(unsigned int *)(((char *)(r30) + (536))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r30) + (540))) = (unsigned int)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)(((char *)(r30) + (532))) = (unsigned int)(r11);
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+static __forceinline Float3_823C6128 MakeFloat3(float x, float y, float z)
+{
+    Float3_823C6128 r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
+
+void fn_823C6128(Self_823C6128 *self)
+{
+    float angle;
+    __vector4 dir, pos;
+    Counter_823C6128 *c;
+
+    angle = fn_82539560(self->progress, 0.0f, lbl_831D2D90.outMax, lbl_831D2D90.inMin, lbl_831D2D90.inMax);
+    c = self->game->counter;
+    if (c->count > c->limit)
+        angle = angle + lbl_82193E50;
+    dir = fn_8255AE78(angle, VectorSet(0.0f, 0.0f, lbl_831D2D90.dirZ, 0.0f));
+    {
+    Float3_823C6128 angles = MakeFloat3(0.0f, 0.0f, 0.0f);
+    pos = __vaddfp(VectorSet(lbl_831D2D90.baseX, lbl_831D2D90.baseY, lbl_831D2D90.baseZ, 0.0f), dir);
+    fn_82559EF0(&angles.x, &angles.y, __vsubfp(pos, VectorSet(lbl_831D2D90.targetX, lbl_831D2D90.targetY, lbl_831D2D90.targetZ, 0.0f)));
+    self->value = lbl_831D2D90.value;
+    self->position = pos;
+    self->angles = angles;
+    }
 }

@@ -1,63 +1,108 @@
-extern unsigned int *auStack_40;
-extern int fn_830A2398();
-extern int fn_830A4688();
+void __dcbt(int offset, const void *base);
 
+typedef struct Entry_82DC53B8 {
+  unsigned short *chunk;
+  int f4;
+  int f8;
+  int fc;
+  int f10;
+  unsigned short f14;
+  unsigned short pad16;
+  unsigned short f18;
+  unsigned short f1a;
+} Entry_82DC53B8;
 
-void fn_82DC53B8(unsigned int *param_1,int param_2)
+typedef struct Ctx_82DC53B8 {
+  Entry_82DC53B8 *entries;
+  int count;
+  int base;
+  unsigned char *cur;
+  unsigned char *end;
+  int f14;
+  unsigned char flag;
+} Ctx_82DC53B8;
 
+typedef struct Out_82DC53B8 {
+  char pad0[0x30];
+  int f30;
+  int f34;
+  int f38;
+  int f3c;
+  int f40;
+  int f44;
+  int f48;
+  int f4c;
+  int f50;
+  int f54;
+  int f58;
+} Out_82DC53B8;
+
+typedef struct Hdr_82DC53B8 {
+  union {
+    int word;
+    unsigned char b[4];
+  };
+  int len;
+} Hdr_82DC53B8;
+
+extern void fn_830A2398(unsigned short *, unsigned short, Out_82DC53B8 *, unsigned char **);
+extern void fn_830A4688(unsigned short *, Out_82DC53B8 *, int);
+
+void fn_82DC53B8(Ctx_82DC53B8 *ctx, Out_82DC53B8 *out)
 {
-  int iVar1;
-  short *psVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  unsigned int auStack_40 [16];
-  
-  auStack_40[0] = param_1[3];
-  uVar4 = (unsigned __int64)auStack_40[0];
-  iVar1 = param_1[1];
-  puVar7 = (unsigned int *)*param_1;
-  iVar6 = 0;
-  if (0 < iVar1) {
-    do {
-      iVar6 = iVar6 + 1;
-      if (iVar6 < iVar1) {
-        uVar3 = (unsigned __int64)puVar7[7];
-        dataCacheBlockTouch(uVar3);
-        dataCacheBlockTouch(uVar3 + 0x80);
-        dataCacheBlockTouch((unsigned __int64)puVar7[9]);
-        dataCacheBlockTouch(uVar4 + 0x200);
-      }
-      *(unsigned int *)(param_2 + 0x38) = puVar7[3];
-      *(unsigned int *)(param_2 + 0x3c) = puVar7[4];
-      *(unsigned int *)(param_2 + 0x30) = (unsigned int)*(unsigned short *)(puVar7 + 6) * 0x80 + param_1[2];
-      *(unsigned int *)(param_2 + 0x34) = (unsigned int)*(unsigned short *)((int)puVar7 + 0x1a) * 0x80 + param_1[2];
-      *(unsigned int *)(param_2 + 0x50) = (unsigned int)*(unsigned short *)(puVar7 + 6);
-      *(unsigned int *)(param_2 + 0x54) = (unsigned int)*(unsigned short *)((int)puVar7 + 0x1a);
-      *(unsigned int *)(param_2 + 0x48) = puVar7[1];
-      *(unsigned int *)(param_2 + 0x4c) = puVar7[2];
-      *(unsigned int *)(param_2 + 0x58) = puVar7[2];
-      psVar2 = (short *)*puVar7;
-      if (*psVar2 == 0x16) {
-        fn_830A4688(psVar2,param_2,1);
-      }
-      else {
-        fn_830A2398(psVar2,*(unsigned short *)(puVar7 + 5),param_2,auStack_40);
-      }
-      uVar4 = (unsigned __int64)auStack_40[0];
-      puVar7 = puVar7 + 7;
-    } while (iVar6 < iVar1);
-  }
-  puVar5 = (unsigned int *)uVar4;
-  if (*(char *)(param_1 + 6) == '\0') {
-    *puVar5 = 0;
-  }
-  else if (0 < (__int64)((unsigned int)param_1[4] - uVar4)) {
-    puVar5[1] = (int)((unsigned int)param_1[4] - uVar4);
-    *(unsigned char *)((int)puVar5 + 3) = 2;
-  }
-  return;
-}
+  unsigned char *cur;
+  int n;
+  int i;
+  Entry_82DC53B8 *e;
+  Entry_82DC53B8 *next;
+  unsigned short *chunk;
+  unsigned short kind;
+  unsigned char **pcur;
 
+  cur = ctx->cur;
+  n = ctx->count;
+  next = ctx->entries;
+  i = 0;
+  if (n > 0) {
+    do {
+      i++;
+      e = next;
+      next = e + 1;
+      if (i < n) {
+        __dcbt(0, next->chunk);
+        __dcbt(0x80, next->chunk);
+        __dcbt(0, (void *)next->f8);
+        __dcbt(0, cur + 0x200);
+      }
+      out->f38 = e->fc;
+      out->f3c = e->f10;
+      out->f30 = ctx->base + e->f18 * 0x80;
+      out->f34 = ctx->base + e->f1a * 0x80;
+      out->f50 = e->f18;
+      out->f54 = e->f1a;
+      out->f48 = e->f4;
+      out->f4c = e->f8;
+      out->f58 = e->f8;
+      pcur = &cur;
+      chunk = e->chunk;
+      kind = e->f14;
+      if (*chunk == 0x16) {
+        fn_830A4688(chunk, out, 1);
+      } else {
+        fn_830A2398(chunk, kind, out, pcur);
+      }
+    } while (i < n);
+  }
+  {
+    Hdr_82DC53B8 *h = (Hdr_82DC53B8 *)cur;
+    if (ctx->flag == 0) {
+      h->word = 0;
+    } else {
+      int rem = ctx->end - cur;
+      if (rem > 0) {
+        h->len = rem;
+        h->b[3] = 2;
+      }
+    }
+  }
+}

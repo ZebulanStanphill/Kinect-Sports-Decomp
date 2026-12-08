@@ -1,39 +1,79 @@
-extern int fn_82A1F888();
-extern int fn_82A1F950();
-extern unsigned int lbl_83219B8C;
+typedef struct CriticalSection_82A21368 {
+    int words[7];
+} CriticalSection_82A21368;
 
+typedef struct Entry_82A21368 {
+    unsigned int slot : 8;    /* 0x0 */
+    unsigned int count : 8;   /* 0x1 */
+    unsigned int offset : 16; /* 0x2 */
+} Entry_82A21368;
 
-void fn_82A21368(int param_1,__int64 param_2)
+typedef struct Block_82A21368 {
+    unsigned short size;        /* 0x0 */
+    char pad2[0x2];
+    unsigned short tableOffset; /* 0x4 */
+    unsigned short elementSize; /* 0x6 */
+    unsigned short entryCount;  /* 0x8 */
+    char padA[0x2];
+    unsigned short firstEntry; /* 0xc */
+} Block_82A21368;
 
+typedef struct Funcs_82A21368 {
+    void *f0;
+    int (*Close)(int handle); /* 0x4 */
+} Funcs_82A21368;
+
+typedef struct Lockable_82A21368 {
+    char pad0[0x10];
+    CriticalSection_82A21368 lock; /* 0x10 */
+} Lockable_82A21368;
+
+typedef struct Globals_82A21368 {
+    Funcs_82A21368 *funcs;       /* 0x0 */
+    Lockable_82A21368 lockable; /* 0x4 */
+} Globals_82A21368;
+
+typedef struct Heap_82A21368 {
+    CriticalSection_82A21368 lock; /* 0x0 */
+    char pad1C[0x28 - 0x1c];
+    int *file; /* 0x28 */
+} Heap_82A21368;
+
+extern Globals_82A21368 lbl_83219B8C;
+extern void RtlEnterCriticalSection(CriticalSection_82A21368 *cs);
+extern void RtlLeaveCriticalSection(CriticalSection_82A21368 *cs);
+extern int fn_82A1F888(int *file, int write);
+extern int fn_82A1F950(int *file, Block_82A21368 *block, unsigned int size);
+
+void fn_82A21368(Heap_82A21368 *heap, char *data)
 {
-  unsigned int *puVar1;
-  unsigned short *puVar2;
-  int iVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  
-  RtlEnterCriticalSection(0xffffffff83219ba0);
-  RtlEnterCriticalSection(param_1);
-  uVar4 = 0;
-  lVar5 = (param_2 + -4) - (unsigned __int64)*(unsigned short *)((int)param_2 + -4);
-  puVar2 = (unsigned short *)lVar5;
-  trapWord(6,(unsigned __int64)puVar2[3],0);
-  if (puVar2[4] != 0) {
-    do {
-      if ((unsigned __int64)*(unsigned char *)((uVar4 - puVar2[6]) * 4 + (unsigned int)puVar2[2] + (int)puVar2) ==
-          ((param_2 - lVar5) - 0x14U & 0xffffffff) / (unsigned __int64)puVar2[3]) break;
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < puVar2[4]);
-  }
-  iVar3 = fn_82A1F888(*(unsigned int *)(param_1 + 0x28),1);
-  if (-1 < iVar3) {
-    fn_82A1F950(*(unsigned int *)(param_1 + 0x28),lVar5,(unsigned __int64)*puVar2 + 1);
-    puVar1 = *(unsigned int **)(param_1 + 0x28);
-    (**(int (***)())(lbl_83219B8C + 4))(*puVar1);
-    *puVar1 = 0xffffffff;
-  }
-  RtlLeaveCriticalSection(param_1);
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-  return;
-}
+    unsigned int i;
+    unsigned int slot;
+    unsigned int entries;
+    char *tag;
+    Block_82A21368 *block;
+    Entry_82A21368 *entry;
+    int *file;
 
+    RtlEnterCriticalSection(&lbl_83219B8C.lockable.lock);
+    RtlEnterCriticalSection(&heap->lock);
+    i = 0;
+    tag = data - 4;
+    block = (Block_82A21368 *)(tag - *(unsigned short *)tag);
+    slot = (unsigned int)(data - (char *)block - 0x14) / block->elementSize;
+    entries = block->entryCount;
+    for (; i < entries; i++) {
+        entry = (Entry_82A21368 *)((char *)block + block->tableOffset + (i - block->firstEntry) * 4);
+        if (entry->slot == slot) {
+            break;
+        }
+    }
+    if (fn_82A1F888(heap->file, 1) >= 0) {
+        fn_82A1F950(heap->file, block, block->size + 1);
+        file = heap->file;
+        lbl_83219B8C.funcs->Close(*file);
+        *file = -1;
+    }
+    RtlLeaveCriticalSection(&heap->lock);
+    RtlLeaveCriticalSection(&lbl_83219B8C.lockable.lock);
+}

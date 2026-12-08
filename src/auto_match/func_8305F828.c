@@ -1,124 +1,81 @@
-#define true 1
-extern int fn_8265CA60();
-extern int fn_8305D670();
-extern int fn_8305D680();
+extern int fn_8305D670(int, int);
+extern int fn_8305D680(int);
+extern void *fn_8265CA60(unsigned);
 
-
-unsigned __int64 fn_8305F828(unsigned __int64 param_1,int *param_2,int param_3,int param_4,unsigned __int64 param_5,
-                       unsigned __int64 param_6)
-
+unsigned fn_8305F828(int self, int *out, int a, int b, int s1, int s2)
 {
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar1;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned int *puVar9;
-  __int64 lVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  int aiStack_70 [28];
-  
-  iVar3 = 0;
+  int aiStack_70[4];
+  int it;
+  int cur, n, j, nextIdx, curIdx;
+  int *dst;
+  int cnt1, cnt2, i;
+  int step, pos;
+  unsigned total;
+  int buf;
+
+  it = 0;
   do {
-    uVar12 = param_5;
-    if (iVar3 != 0) {
-      uVar12 = param_6;
-    }
-    lVar10 = 0;
-    iVar2 = fn_8305D680(uVar12);
-    if (0 < iVar2) {
+    cur = s1;
+    if (it != 0) cur = s2;
+    j = 0;
+    n = fn_8305D680(cur);
+    if (0 < n) {
       do {
-        iVar2 = fn_8305D670(uVar12,lVar10);
-        if ((iVar2 == param_3) || (iVar2 = fn_8305D670(uVar12,lVar10), iVar2 == param_4)) {
-          iVar2 = fn_8305D680(uVar12);
-          lVar8 = lVar10 + 1;
-          if (iVar2 + -1 <= (int)lVar10) {
-            lVar8 = 0;
-          }
-          iVar2 = fn_8305D670(uVar12,lVar10);
-          if (((iVar2 == param_3) && (iVar2 = fn_8305D670(uVar12,lVar8), iVar2 == param_4)) ||
-             ((iVar2 = fn_8305D670(uVar12,lVar10), iVar2 == param_4 &&
-              (iVar2 = fn_8305D670(uVar12,lVar8), iVar2 == param_3)))) {
-            aiStack_70[iVar3 + 2] = (int)lVar8;
-            aiStack_70[iVar3] = (int)lVar10;
+        if (fn_8305D670(cur, j) == a || fn_8305D670(cur, j) == b) {
+          nextIdx = j < fn_8305D680(cur) - 1 ? j + 1 : 0;
+          if ((fn_8305D670(cur, j) == a && fn_8305D670(cur, nextIdx) == b) ||
+              (fn_8305D670(cur, j) == b && fn_8305D670(cur, nextIdx) == a)) {
+            aiStack_70[it + 2] = nextIdx;
+            aiStack_70[it] = j;
             break;
           }
         }
-        lVar10 = lVar10 + 1;
-        iVar2 = fn_8305D680(uVar12);
-      } while ((int)lVar10 < iVar2);
+        j++;
+      } while (j < fn_8305D680(cur));
     }
-    iVar3 = iVar3 + 1;
-    if (1 < iVar3) {
-      lVar10 = fn_8305D680(param_5);
-      lVar8 = fn_8305D680(param_6);
-      uVar7 = lVar8 + lVar10 + -2;
-      lVar10 = (uVar7 & 0x3fffffff) << 2;
-      if (0x3fffffff < (uVar7 & 0xffffffff)) {
-        lVar10 = -1;
-      }
-      iVar3 = fn_8265CA60(lVar10);
-      uVar11 = (unsigned __int64)(unsigned int)aiStack_70[2];
-      iVar6 = 0;
-      iVar5 = 0;
-      iVar2 = fn_8305D680(param_5);
-      if (0 < iVar2) {
-        puVar9 = (unsigned int *)(iVar3 + -4);
+    it++;
+    if (1 < it) {
+      unsigned bytes;
+      total = fn_8305D680(s2) + fn_8305D680(s1) - 2;
+      bytes = total << 2;
+      if (total > 0x3fffffff) bytes = -1;
+      buf = (int)fn_8265CA60(bytes);
+      pos = aiStack_70[2];
+      cnt2 = 0;
+      i = 0;
+      if (0 < fn_8305D680(s1)) {
+        dst = (int *)(buf - 4);
         do {
-          uVar4 = fn_8305D670(param_5,uVar11);
-          puVar9 = puVar9 + 1;
-          *puVar9 = uVar4;
-          iVar6 = iVar6 + 1;
-          uVar1 = fn_8305D680(param_5);
-          iVar5 = iVar5 + 1;
-          uVar11 = -(unsigned __int64)(uVar1 != uVar11 + 1) & uVar11 + 1;
-          iVar2 = fn_8305D680(param_5);
-        } while (iVar5 < iVar2);
+          dst++;
+          *dst = fn_8305D670(s1, pos);
+          cnt2++;
+          pos = (fn_8305D680(s1) != pos + 1) ? pos + 1 : 0;
+          i++;
+        } while (i < fn_8305D680(s1));
       }
-      lVar10 = 0;
-      uVar11 = 0xffffffffffffffff;
-      iVar2 = fn_8305D670(param_6,(unsigned __int64)(unsigned int)aiStack_70[1]);
-      iVar5 = fn_8305D670(param_5,aiStack_70[0]);
-      if (iVar5 == iVar2) {
-        lVar10 = -1;
-        uVar11 = (unsigned __int64)(unsigned int)aiStack_70[1] - 1;
+      step = 0;
+      pos = -1;
+      if (fn_8305D670(s1, aiStack_70[0]) == fn_8305D670(s2, aiStack_70[1])) {
+        step = -1;
+        pos = aiStack_70[1] - 1;
+      } else if (fn_8305D670(s1, aiStack_70[0]) == fn_8305D670(s2, aiStack_70[3])) {
+        step = 1;
+        pos = aiStack_70[3] + 1;
       }
-      else {
-        iVar2 = fn_8305D670(param_6,(unsigned __int64)(unsigned int)aiStack_70[3]);
-        iVar5 = fn_8305D670(param_5,aiStack_70[0]);
-        if (iVar5 == iVar2) {
-          lVar10 = 1;
-          uVar11 = (unsigned __int64)(unsigned int)aiStack_70[3] + 1;
-        }
-      }
-      iVar2 = 0;
-      lVar8 = fn_8305D680(param_6);
-      if (0 < lVar8 + -2) {
-        puVar9 = (unsigned int *)(iVar6 * 4 + iVar3 + -4);
+      i = 0;
+      if (0 < fn_8305D680(s2) - 2) {
+        dst = (int *)(cnt2 * 4 + buf - 4);
         do {
-          if ((int)uVar11 == -1) {
-            lVar8 = fn_8305D680(param_6);
-            uVar11 = lVar8 - 1;
-          }
-          else {
-            uVar1 = fn_8305D680(param_6);
-            uVar11 = -(unsigned __int64)(uVar1 != uVar11) & uVar11;
-          }
-          uVar4 = fn_8305D670(param_6,uVar11);
-          puVar9 = puVar9 + 1;
-          *puVar9 = uVar4;
-          uVar11 = uVar11 + lVar10;
-          iVar2 = iVar2 + 1;
-          iVar6 = fn_8305D680(param_6);
-        } while (iVar2 < iVar6 + -2);
+          if (pos == -1) pos = fn_8305D680(s2) - 1;
+          else pos = (fn_8305D680(s2) != pos) ? pos : 0;
+          dst++;
+          *dst = fn_8305D670(s2, pos);
+          pos += step;
+          i++;
+        } while (i < fn_8305D680(s2) - 2);
       }
-      *param_2 = iVar3;
-      return uVar7;
+      *out = buf;
+      return total;
     }
-  } while( true );
+  } while (1);
 }
-

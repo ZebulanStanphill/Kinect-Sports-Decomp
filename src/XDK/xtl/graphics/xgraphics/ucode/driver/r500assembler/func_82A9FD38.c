@@ -1,111 +1,99 @@
-extern unsigned int *auStack_70;
-extern int fn_82A9FCE8();
-extern int fn_82F68CC0();
-extern unsigned int iStack_44;
-extern unsigned int iStack_68;
-extern unsigned int iStack_6c;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int *uStack_64;
+typedef struct TypeInfo_82A9FD38 {
+    unsigned short typeClass;     /* 0x0 */
+    unsigned short type;          /* 0x2 */
+    unsigned short rows;          /* 0x4 */
+    unsigned short columns;       /* 0x6 */
+    unsigned short elements;      /* 0x8 */
+    unsigned short structMembers; /* 0xa */
+    unsigned int structMemberInfo; /* 0xc, offset from the table base */
+} TypeInfo_82A9FD38;
 
+typedef struct MemberInfo_82A9FD38 {
+    unsigned int name;     /* 0x0 */
+    unsigned int typeInfo; /* 0x4, offset from the table base */
+} MemberInfo_82A9FD38;
 
-void fn_82A9FD38(unsigned __int64 param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,int param_5)
+typedef struct Constant_82A9FD38 {
+    unsigned int pad0;
+    int registerSet;            /* 0x04 */
+    unsigned int registerIndex; /* 0x08 */
+    unsigned int registerCount; /* 0x0c */
+    unsigned int typeClass;     /* 0x10 */
+    unsigned int type;          /* 0x14 */
+    unsigned int rows;          /* 0x18 */
+    unsigned int columns;       /* 0x1c */
+    unsigned int elements;      /* 0x20 */
+    unsigned int structMembers; /* 0x24 */
+    unsigned int pad28;
+    unsigned int *data;         /* 0x2c */
+} Constant_82A9FD38;
 
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void fn_82A9FCE8(void *assembler, Constant_82A9FD38 *constant);
+
+static __forceinline unsigned int RegisterCount(int registerSet, const TypeInfo_82A9FD38 *info)
 {
-  unsigned __int64 uVar1;
-  unsigned short *puVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned char auStack_70 [4];
-  int iStack_6c;
-  int iStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  int iStack_44;
-  
-  fn_82F68CC0(auStack_70,param_2,0x30);
-  uVar3 = (unsigned __int64)uStack_50;
-  if (uVar3 == 1) {
-    uVar3 = (unsigned __int64)uStack_4c;
-    if (uVar3 == 0) {
-      fn_82A9FCE8(param_1,auStack_70);
-      uVar3 = (unsigned __int64)uStack_50;
-      if (uVar3 != 1) goto LAB_82a9fd90;
-      uVar3 = (unsigned __int64)uStack_4c;
-      if (uVar3 == 0) {
-        return;
-      }
-    }
-    if (uVar3 != 0) {
-      piVar6 = (int *)(*(int *)(param_5 + 0xc) + param_3 + 4);
-      uVar8 = uStack_64;
-      do {
-        puVar2 = (unsigned short *)(*piVar6 + param_3);
-        uVar4 = (__int64)(int)(unsigned int)puVar2[3] * (__int64)(int)(unsigned int)puVar2[2];
-        iVar5 = (int)uVar4;
-        if (((iStack_6c == 2) || (iStack_6c == 1)) && (iVar5 = (int)(uVar4 >> 2), (uVar4 & 3) != 0))
-        {
-          iVar5 = iVar5 + 1;
+    unsigned int count = info->rows * info->columns;
+    if (registerSet == 2 || registerSet == 1) {
+        unsigned int rest = count & 3;
+        count >>= 2;
+        if (rest != 0) {
+            count++;
         }
-        uStack_64 = (unsigned int)puVar2[4] * iVar5;
-        if (uVar8 < (unsigned int)puVar2[4] * iVar5) {
-          uStack_64 = uVar8;
-        }
-        uVar8 = uVar8 - uStack_64;
-        uStack_54 = (unsigned int)puVar2[3];
-        uStack_58 = (unsigned int)puVar2[2];
-        uStack_60 = (unsigned int)*puVar2;
-        uStack_5c = (unsigned int)puVar2[1];
-        uStack_50 = (unsigned int)puVar2[4];
-        uStack_4c = (unsigned int)puVar2[5];
-        ((int (*)())fn_82A9FD38)(param_1,auStack_70,param_3,param_4);
-        iStack_68 = iStack_68 + uStack_64;
-        if (iStack_44 != 0) {
-          iStack_44 = ((-(unsigned int)(iStack_6c != 0) & 3) + 1) * uStack_64 * 4 + iStack_44;
-        }
-        uVar3 = uVar3 - 1;
-        piVar6 = piVar6 + 2;
-      } while (uVar3 != 0);
     }
-  }
-  else {
-LAB_82a9fd90:
-    uVar7 = (unsigned __int64)uStack_64;
-    uVar4 = (__int64)(int)(unsigned int)*(unsigned short *)(param_5 + 6) *
-            (__int64)(int)(unsigned int)*(unsigned short *)(param_5 + 4);
-    if (((iStack_6c == 2) || (iStack_6c == 1)) &&
-       (uVar1 = uVar4 & 3, uVar4 = uVar4 >> 2, uVar1 != 0)) {
-      uVar4 = uVar4 + 1;
-    }
-    uStack_64 = (unsigned int)uVar4;
-    uStack_50 = 1;
-    for (; uVar3 != 0; uVar3 = uVar3 - 1) {
-      if ((uVar7 & 0xffffffff) < uVar4) {
-        uStack_64 = (unsigned int)uVar7;
-        uVar4 = uVar7;
-      }
-      uVar7 = uVar7 - uVar4;
-      fn_82A9FD38(param_1,auStack_70,param_3,param_4,param_5);
-      uVar4 = (unsigned __int64)uStack_64;
-      iStack_68 = iStack_68 + uStack_64;
-      if (iStack_44 != 0) {
-        iStack_44 = ((-(unsigned int)(iStack_6c != 0) & 3) + 1) * uStack_64 * 4 + iStack_44;
-      }
-    }
-  }
-  return;
+    return count;
 }
 
+void fn_82A9FD38(void *assembler, const Constant_82A9FD38 *source, char *table, void *context,
+                 const TypeInfo_82A9FD38 *info)
+{
+    Constant_82A9FD38 constant;
+    unsigned int remaining;
+    unsigned int i;
+
+    memcpy(&constant, source, sizeof(constant));
+    if (constant.elements == 1 && constant.structMembers == 0) {
+        fn_82A9FCE8(assembler, &constant);
+    }
+    if (constant.elements != 1) {
+        remaining = constant.registerCount;
+        constant.registerCount = RegisterCount(constant.registerSet, info);
+        i = constant.elements;
+        constant.elements = 1;
+        for (; i != 0; i--) {
+            if (remaining < constant.registerCount) {
+                constant.registerCount = remaining;
+            }
+            remaining -= constant.registerCount;
+            fn_82A9FD38(assembler, &constant, table, context, info);
+            constant.registerIndex += constant.registerCount;
+            if (constant.data != 0) {
+                constant.data += (constant.registerSet != 0 ? 4 : 1) * constant.registerCount;
+            }
+        }
+    } else if (constant.structMembers != 0) {
+        const MemberInfo_82A9FD38 *members = (const MemberInfo_82A9FD38 *)(table + info->structMemberInfo);
+        unsigned int count = constant.structMembers;
+        remaining = constant.registerCount;
+        for (i = 0; i < count; i++, members++) {
+            const TypeInfo_82A9FD38 *member = (const TypeInfo_82A9FD38 *)(table + members->typeInfo);
+            constant.registerCount = RegisterCount(constant.registerSet, member);
+            constant.registerCount = member->elements * constant.registerCount;
+            if (remaining < constant.registerCount) {
+                constant.registerCount = remaining;
+            }
+            remaining -= constant.registerCount;
+            constant.columns = member->columns;
+            constant.rows = member->rows;
+            constant.typeClass = member->typeClass;
+            constant.type = member->type;
+            constant.elements = member->elements;
+            constant.structMembers = member->structMembers;
+            fn_82A9FD38(assembler, &constant, table, context, member);
+            constant.registerIndex += constant.registerCount;
+            if (constant.data != 0) {
+                constant.data += (constant.registerSet != 0 ? 4 : 1) * constant.registerCount;
+            }
+        }
+    }
+}

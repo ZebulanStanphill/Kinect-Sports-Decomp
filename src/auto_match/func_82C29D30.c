@@ -1,80 +1,54 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Obj_82C29D30 {
+    int f0;
+    int refs;
+} Obj_82C29D30;
 
-extern int fn_82C27A68();
-extern int fn_82C28FC8();
-extern int fn_82C29268();
-extern int fn_82C297F8();
-extern int fn_82C29B90();
+typedef struct Stream_82C29D30 {
+    unsigned __int64 base;   /* 0x00 */
+    int f8;                  /* 0x08 */
+    int fC;                  /* 0x0C */
+    unsigned __int64 f10;    /* 0x10 */
+    unsigned int off;        /* 0x18 */
+    unsigned int count;      /* 0x1C */
+} Stream_82C29D30;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-/* WARNING: Type propagation algorithm not settling */
+extern int fn_82C27A68(int ctx, Stream_82C29D30 *s, int *out);
+extern int fn_82C28FC8(int ctx, Stream_82C29D30 *s);
+extern int fn_82C29268(int ctx, unsigned __int64 pos);
+extern int fn_82C297F8(int ctx, unsigned __int64 v, Obj_82C29D30 **out, int *found);
+extern int fn_82C29B90(int ctx, Stream_82C29D30 *s, int *a, int *b);
 
-int fn_82C29D30(undefined8 param_1,longlong *param_2)
-
+int fn_82C29D30(int ctx, Stream_82C29D30 *s)
 {
-  uint uVar1;
-  int iVar2;
-  void *pvVar3;
-  longlong lVar4;
-  int iStack_40;
-  int iStack_3c;
-  int aiStack_38 [6];
-  
-  iStack_40 = 0;
-  aiStack_38[0] = 0;
-  aiStack_38[2] = 0;
-  iStack_3c = 0;
-  aiStack_38[1] = 0;
-  iVar2 = fn_82C27A68(param_1,param_2,&iStack_40);
-  if (iVar2 >= 0) {
-    if (iStack_40 == 0) {
-      iVar2 = -0x7faffff7;
-    }
-    else {
-      if (*(int *)((int)param_2 + 0x1c) != 0) {
+    int a = 0;
+    Obj_82C29D30 *b = 0;
+    int c = 0;
+    int d = 0;
+    int e = 0;
+    int hr;
+    unsigned __int64 pos;
+
+    hr = fn_82C27A68(ctx, s, &a);
+    if (hr < 0)
+        return hr;
+    if (a == 0)
+        return (int)0x80500009;
+    if (s->count > 0) {
         do {
-          iVar2 = fn_82C29B90(param_1,param_2,aiStack_38 + 2,aiStack_38 + 1);
-          if (iVar2 < 0) {
-            return iVar2;
-          }
-        } while (iVar2 != 0x500001);
-      }
-      pvVar3 = (void *)param_1;
-      iVar2 = fn_82C297F8(pvVar3,param_2[2],aiStack_38,&iStack_3c);
-      if (iVar2 >= 0) {
-        if (iStack_3c == 0) {
-          iVar2 = -0x7faffff8;
-        }
-        else {
-          *(int *)(aiStack_38[0] + 4) = *(int *)(aiStack_38[0] + 4) + -1;
-          uVar1 = *(uint *)(param_2 + 3);
-          lVar4 = *param_2;
-          iVar2 = fn_82C28FC8(pvVar3,param_2);
-          if (iVar2 >= 0) {
-            iVar2 = fn_82C29268(pvVar3,(ulonglong)uVar1 + lVar4);
-          }
-        }
-      }
+            hr = fn_82C29B90(ctx, s, &c, &e);
+            if (hr < 0)
+                return hr;
+        } while (hr != 0x500001);
     }
-  }
-  return iVar2;
+    hr = fn_82C297F8(ctx, s->f10, &b, &d);
+    if (hr < 0)
+        return hr;
+    if (d == 0)
+        return (int)0x80500008;
+    b->refs--;
+    pos = s->off + s->base;
+    hr = fn_82C28FC8(ctx, s);
+    if (hr < 0)
+        return hr;
+    return fn_82C29268(ctx, pos);
 }

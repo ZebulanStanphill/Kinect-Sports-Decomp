@@ -1,45 +1,59 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Scaler_8260F0C8 {
+    void *owner;                /* 0x00 */
+    unsigned char pad04[0x2c];
+    unsigned char active;       /* 0x30 */
+    unsigned char pad31[3];
+    float minimum;              /* 0x34 */
+    float maximum;              /* 0x38 */
+    float scaledX;              /* 0x3c */
+    float scaledY;              /* 0x40 */
+    float scale;                /* 0x44 */
+    float offsetX;              /* 0x48 */
+    float offsetY;              /* 0x4c */
+    float elapsed;              /* 0x50 */
+    float inverseScale;         /* 0x54 */
+} Scaler_8260F0C8;
 
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Player_8260F0C8 {
+    char pad0[0x93c];
+    Scaler_8260F0C8 *scaler;    /* 0x93c */
+} Player_8260F0C8;
 
-void fn_8260F0C8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Self_8260F0C8 {
+    char pad0[0x60];
+    Player_8260F0C8 **player;   /* 0x60 */
+} Self_8260F0C8;
+
+typedef struct Event_8260F0C8 {
+    char pad0[0x10];
+    float scale;                /* 0x10 */
+} Event_8260F0C8;
+
+extern const float lbl_821CA45C[2];
+extern const float lbl_82192730[7];
+
+void fn_8260F0C8(Self_8260F0C8 *self, int unused, Event_8260F0C8 *event)
 {
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    Scaler_8260F0C8 *scaler = (*self->player)->scaler;
+    float scale;
+    float inverse;
+    float one;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (96))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2364))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f13 = (double)(*(const float *)(((char *)(r5) + (16))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r10 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (72))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (52))));
-    r9 = (unsigned int)&lbl_82192730;
-    r10 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(float)(f0 - f12);
-    f10 = (double)(*(const float *)(((char *)(r11) + (56))));
-    r9 = (unsigned int)&lbl_82192730;
-    f11 = (double)(*(const float *)(((char *)(r11) + (76))));
-    f11 = (double)(float)(f11 - f10);
-    *(float *)(((char *)(r11) + (68))) = (float)(f13);
-    f10 = (double)(*(const float *)(((char *)(r11) + (80))));
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    f9 = (double)(float)(f0 / f13);
-    f13 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f13 = (double)(float)(f9 * f13);
-    *(float *)(((char *)(r11) + (84))) = (float)(f13);
-    f13 = (double)(float)(f12 * f9);
-    *(float *)(((char *)(r11) + (60))) = (float)(f13);
-    f13 = (double)(float)(f11 * f9);
-    *(float *)(((char *)(r11) + (64))) = (float)(f13);
-    if (((f10) <= (f0))) goto L_8260F150;
-    *(float *)(((char *)(r11) + (80))) = (float)(f0);
-L_8260F150:
-    r10 = 1;
-    *(unsigned char *)(((char *)(r11) + (48))) = (unsigned char)(r10);
-    return;
+    if (scaler == 0) {
+        return;
+    }
+    scale = event->scale;
+    if (scale <= 0.0f) {
+        return;
+    }
+    one = lbl_821CA45C[1];
+    scaler->scale = scale;
+    inverse = one / scale;
+    scaler->inverseScale = inverse * lbl_82192730[1];
+    scaler->scaledX = (scaler->offsetX - scaler->minimum) * inverse;
+    scaler->scaledY = (scaler->offsetY - scaler->maximum) * inverse;
+    if (scaler->elapsed > one) {
+        scaler->elapsed = one;
+    }
+    scaler->active = 1;
 }

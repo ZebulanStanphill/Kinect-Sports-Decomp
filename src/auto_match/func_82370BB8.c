@@ -1,109 +1,90 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822ABA88();
-extern void fn_8234B0C8();
-extern int fn_825354B8();
-extern void fn_82536288();
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern unsigned int lbl_83296BC0[];
-extern unsigned int lbl_83296BD0[];
+typedef struct Action_82370BB8 {
+    char reserved[0x24];
+    int active;
+    char reserved028[0x58];
+    __vector4 position;
+    char reserved090[0x88];
+    char *animation;
+} Action_82370BB8;
 
-double fn_82370BB8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Group_82370BB8 {
+    char reserved[8];
+    unsigned int count;
+} Group_82370BB8;
+
+typedef struct Table_82370BB8 {
+    Group_82370BB8 **groups;
+    char reserved[0xc];
+    int current;
+} Table_82370BB8;
+
+typedef struct Parameters_82370BB8 {
+    float minDelay;
+    float maxDelay;
+    char name[0x20];
+    unsigned int sound;
+} Parameters_82370BB8;
+
+typedef struct Audio_82370BB8 {
+    char reserved[0x84c];
+    int context;
+} Audio_82370BB8;
+
+typedef struct State_82370BB8 {
+    char reserved[0x7e0];
+    Audio_82370BB8 *audio;
+} State_82370BB8;
+
+extern unsigned int lbl_83265A28;
+extern float lbl_821CA45C[];
+extern char lbl_83296BC0[];
+extern char lbl_83296BD0[];
+extern Action_82370BB8 *fn_822ABA88(Group_82370BB8 *group, unsigned int key);
+extern void fn_8234B0C8(char *animation, const char *name, float delay);
+extern void *fn_825354B8(const unsigned int *sound, const __vector4 *position,
+                        int mode, int context, void *a, void *b);
+extern void fn_82536288(void **handle);
+
+static __forceinline int HasSound(const unsigned int *sound)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0;
+    return sound ? *sound != 0 : 0;
+}
 
-    r20 = r3;
-    r30 = r4;
-    r27 = r5;
-    r24 = r5 + (8);
-    if (((r24) == (0))) goto L_82370D38;
-    r11 = (unsigned int)(*(const unsigned char *)((r24)));
-    if (((r11) == (0))) goto L_82370D38;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (16))));
-    r21 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((r4)));
-    r25 = 0;
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r11) <= (0))) goto L_82370D38;
-    r11 = (unsigned int)&lbl_83296BC0;
-    r10 = (unsigned int)&lbl_83296BD0;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r28 = r5 + (40);
-    r29 = (unsigned int)&lbl_83265A28;
-    r23 = (unsigned int)&lbl_83296BC0;
-    r22 = (unsigned int)&lbl_83296BD0;
-    r26 = (unsigned int)&lbl_821CA45C;
-L_82370C28:
-    r10 = 0x00190000u;
-    f13 = (double)(*(const float *)(((char *)(r27) + (4))));
-    r4 = r25;
-    r10 = r10 | 0x660Du;
-    f12 = (double)(*(const float *)((r27)));
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    r11 = r11 + (1013907456);
-    r11 = r11 + (-3233);
-    r11 = (r11 & 0x7FFFFFu);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r9 = (r9 << 2);
-    r11 = r11 | 0x3F800000u;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    f11 = (double)(*(const float *)((stack + (80))));
-    f13 = (double)(float)(f13 - f12);
-    f0 = (double)(*(const float *)(((char *)(r26) + (4))));
-    r31 = r3;
-    f0 = (double)(float)(f11 - f0);
-    r10 = 128;
-    r9 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (280))));
-    r4 = r24;
-    r3 = r11 + (704);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (128)));
-    *(__vector4 *)(r9) = v0;
-    f1 = (double)(float)(f13 * f0 + f12);
-    fn_8234B0C8(r3, f1);
-    if (((r28) == (0))) goto L_82370CC0;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + (-1);
-    goto L_82370CC4;
-L_82370CC0:
-    r11 = 0;
-L_82370CC4:
-    if (((r11) == (0))) goto L_82370D18;
-    if (((r21) != (0))) goto L_82370D18;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    if (((r11) != (0))) goto L_82370D18;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r8 = r22;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (2016))));
-    r7 = r23;
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r21 = 1;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (2124))));
-    r3 = (unsigned int)fn_825354B8(r3, r4, r5);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    r3 = ((unsigned int)stack) + (80);
-    fn_82536288(r3);
-L_82370D18:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r25 = r25 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r25) < (r11))) goto L_82370C28;
-L_82370D38:
-    return f1;
+void fn_82370BB8(State_82370BB8 *self, Table_82370BB8 *table, Parameters_82370BB8 *params)
+{
+    const char *name = (const char *)((unsigned int)params + 8);
+    if (name && name[0]) {
+        unsigned int index;
+        int played = 0;
+        const unsigned int *sound = &params->sound;
+
+        for (index = 0; index < table->groups[table->current]->count; ++index) {
+            union {
+                unsigned int bits;
+                float value;
+            } random;
+            float high = params->maxDelay;
+            float low = params->minDelay;
+            Action_82370BB8 *action;
+            __vector4 position;
+            float delay;
+
+            lbl_83265A28 = lbl_83265A28 * 0x19660du + 0x3c6ef35fu;
+            random.bits = (lbl_83265A28 & 0x7fffffu) | 0x3f800000u;
+            action = fn_822ABA88(table->groups[table->current], index);
+            delay = (high - low) * (random.value - lbl_821CA45C[1]) + low;
+            position = action->position;
+            fn_8234B0C8(action->animation + 0x2c0, name, delay);
+            if (HasSound(sound) && !played && action->active == 0) {
+                unsigned int id = *sound;
+                void *handle;
+                played = 1;
+                handle = fn_825354B8(&id, &position, 0, self->audio->context,
+                                     lbl_83296BC0, lbl_83296BD0);
+                fn_82536288(&handle);
+            }
+        }
+    }
 }

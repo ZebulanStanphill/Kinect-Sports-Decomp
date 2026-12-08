@@ -1,68 +1,55 @@
-typedef unsigned char bool;
-#define true 1
-extern unsigned int lbl_8315C3E8;
-extern unsigned int lbl_83215000;
-extern unsigned int lbl_83215018;
-extern unsigned int lbl_83215070;
-extern unsigned int lbl_8321507C;
-extern unsigned __int64 storeWordConditionalIndexed();
+/* Starts the four requests of the block and stops at the first that fails. The
+   request start is fn_829C9C30, inlined here. */
+typedef struct Request_829C9D18 {
+    unsigned int active; /* 0x0 */
+    int unknown4;        /* 0x4 */
+    char data[0x78];     /* 0x8 */
+} Request_829C9D18;
 
+typedef struct State_829C9D18 {
+    char pad0[0x18];
+    int shuttingDown; /* 0x18 */
+    char pad1c[0x54];
+    long pending; /* 0x70 */
+    int pad74[2];
+    int unknown7c;                /* 0x7c */
+    Request_829C9D18 requests[4]; /* 0x80 */
+    char pad280[0x398];
+    char idleEvent[0x10]; /* 0x618 */
+} State_829C9D18;
 
-unsigned __int64 fn_829C9D18(void)
+extern State_829C9D18 lbl_83215000;
+extern int (*lbl_8315C3E8)(void *);
+extern long _InterlockedIncrement(long *);
+extern long _InterlockedDecrement(long *);
+extern void KeSetEvent(void *, int, int);
 
+int fn_829C9D18(void)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  
-  uVar5 = 0;
-  lbl_8321507C = 0;
-  puVar1 = &lbl_83215000;
-  do {
-    puVar6 = puVar1 + 0x20;
-    if (lbl_83215018 != 0) {
-      return 0xffffffffc000004b;
-    }
-    *puVar6 = 1;
-    do {
-      if (in_RESERVE != '\0') {
-        lbl_83215070 = storeWordConditionalIndexed((unsigned __int64)lbl_83215070 + 1,0,0xffffffff83215070)
-        ;
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-    uVar2 = (*(int (**)())lbl_8315C3E8)(puVar1 + 0x22);
-    iVar3 = (int)uVar2;
-    if (iVar3 == 0x103) {
-      uVar2 = 0;
-    }
-    else if (iVar3 != 0) {
-      *puVar6 = 0;
-      do {
-        uVar4 = (unsigned __int64)lbl_83215070;
-        if (in_RESERVE != '\0') {
-          lbl_83215070 = storeWordConditionalIndexed(uVar4 - 1,0,0xffffffff83215070);
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
-      if ((int)(uVar4 - 1) == 0) {
-        sync(0);
-        KeSetEvent(0xffffffff83215618,1,0);
-      }
-      if (iVar3 < 0) {
-        return uVar2;
-      }
-    }
-    uVar5 = uVar5 + 0x80;
-    puVar1 = puVar6;
-    if (0x1ff < uVar5) {
-      return uVar2;
-    }
-  } while( true );
-}
+    unsigned int i;
+    int hr = 0;
 
+    lbl_83215000.unknown7c = 0;
+    for (i = 0; i < 4; i++) {
+        Request_829C9D18 *request = &lbl_83215000.requests[i];
+        if (lbl_83215000.shuttingDown) {
+            return 0xc000004b;
+        }
+        request->active = 1;
+        _InterlockedIncrement(&lbl_83215000.pending);
+        hr = lbl_8315C3E8(request->data);
+        if (hr == 0x103) {
+            hr = 0;
+        } else if (hr) {
+            request->active = 0;
+            if (_InterlockedDecrement(&lbl_83215000.pending) == 0) {
+                __emit(0x7C0004AC);
+                KeSetEvent(lbl_83215000.idleEvent, 1, 0);
+            }
+            if (hr < 0) {
+                break;
+            }
+        }
+    }
+    return hr;
+}

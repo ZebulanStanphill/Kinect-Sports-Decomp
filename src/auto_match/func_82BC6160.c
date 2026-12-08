@@ -1,26 +1,15 @@
-extern int fn_82BC0088();
-extern int fn_82BC08A0();
-extern int fn_82BC5E78();
-extern unsigned int stack0x0000001c;
-extern unsigned int uStack0000001c;
+typedef struct { int x0; int x4; } Set;
+typedef struct { char pad[0x2c]; Set *set; int x30; } Self;
+extern unsigned char fn_82BC5E78(Set *s, int *key);
+extern int *fn_82BC0088(Set *s, int where);
+extern void fn_82BC08A0(int key, int a, int b);
 
-
-void fn_82BC6160(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82BC6160(Self *self, int key, int arg)
 {
-  int iVar1;
-  char cVar3;
-  unsigned int *puVar2;
-  unsigned int uStack0000001c;
-  
-  iVar1 = *(int *)(param_1 + 0x2c);
-  uStack0000001c = (int)param_2;
-  cVar3 = fn_82BC5E78(iVar1,&stack0x0000001c);
-  if (cVar3 == '\0') {
-    puVar2 = (unsigned int *)fn_82BC0088(iVar1,*(unsigned int *)(iVar1 + 4));
-    *puVar2 = (int)param_2;
-  }
-  fn_82BC08A0(param_2,*(unsigned int *)(param_1 + 0x30),param_3);
-  return;
+    Set *s = self->set;
+    int k = key;
+    if (!fn_82BC5E78(s, &key)) {
+        *fn_82BC0088(s, s->x4) = k;
+    }
+    fn_82BC08A0(k, self->x30, arg);
 }
-

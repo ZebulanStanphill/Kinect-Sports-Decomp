@@ -1,74 +1,85 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Format_82A78518 {
+    unsigned short formatTag;     /* 0x0 */
+    unsigned short channels;      /* 0x2 */
+    unsigned int samplesPerSec;   /* 0x4 */
+    unsigned int avgBytesPerSec;  /* 0x8 */
+    unsigned short blockAlign;    /* 0xc */
+    unsigned short bitsPerSample; /* 0xe */
+    unsigned short extraSize;     /* 0x10 */
+    unsigned short samplesPerBlock; /* 0x12 */
+} Format_82A78518;
 
-extern int fn_82A77860();
-extern int trapWord();
+typedef struct Notify_82A78518 Notify_82A78518;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct NotifyVtbl_82A78518 {
+    void *slots[9];
+    void (*FormatChanged)(Notify_82A78518 *self); /* 0x24 */
+} NotifyVtbl_82A78518;
 
-int fn_82A78518(void *param_1,int param_2)
+struct Notify_82A78518 {
+    NotifyVtbl_82A78518 *vt;
+};
 
+typedef struct Sink_82A78518 Sink_82A78518;
+
+typedef struct SinkVtbl_82A78518 {
+    void *slots[4];
+    int (*SetSampleRate)(Sink_82A78518 *self, unsigned int rate); /* 0x10 */
+} SinkVtbl_82A78518;
+
+struct Sink_82A78518 {
+    SinkVtbl_82A78518 *vt;
+};
+
+typedef struct Voice_82A78518 {
+    char pad0[0x8];
+    Notify_82A78518 *source; /* 0x8 */
+    char padc[0x78 - 0xc];
+    Format_82A78518 *format; /* 0x78 */
+    char pad7c[0xfc - 0x7c];
+    Notify_82A78518 *output; /* 0xfc */
+    char pad100[0x8];
+    Sink_82A78518 *sink; /* 0x108 */
+} Voice_82A78518;
+
+extern int fn_82A77860(Voice_82A78518 *self);
+
+static __forceinline int SetSinkRate(Voice_82A78518 *self, unsigned int rate)
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
-  
-  iVar4 = *(int *)((int)param_1 + 0x78);
-  uVar1 = *(undefined4 *)(iVar4 + 4);
-  uVar2 = *(undefined4 *)(iVar4 + 8);
-  iVar5 = (int)param_2;
-  *(int *)(iVar4 + 4) = iVar5;
-  iVar4 = *(int *)((int)param_1 + 0x78);
-  if (**(short **)((int)param_1 + 0x78) == 2) {
-    trapWord(6,(ulonglong)*(ushort *)(iVar4 + 0x12),0);
-    iVar5 = (int)(((longlong)(int)(uint)*(ushort *)(iVar4 + 0xc) * (longlong)iVar5 & 0xffffffffU) /
-                 (ulonglong)*(ushort *)(iVar4 + 0x12));
-  }
-  else {
-    iVar5 = (uint)*(ushort *)(iVar4 + 0xc) * iVar5;
-  }
-  *(int *)(iVar4 + 8) = iVar5;
-  if (*(int **)((int)param_1 + 8) != (int *)0x0) {
-    (**(code **)(**(int **)((int)param_1 + 8) + 0x24))();
-  }
-  (**(code **)(**(int **)((int)param_1 + 0xfc) + 0x24))();
-  iVar4 = fn_82A77860(param_1);
-  if (iVar4 >= 0) {
-    piVar3 = *(int **)((int)param_1 + 0x108);
-    iVar4 = 0;
-    if (piVar3 != (int *)0x0) {
-      iVar4 = (**(code **)(*piVar3 + 0x10))(piVar3,param_2);
+    int result = 0;
+    if (self->sink != 0) {
+        result = self->sink->vt->SetSampleRate(self->sink, rate);
     }
-    if (iVar4 >= 0) {
-      return iVar4;
+    return result;
+}
+
+int fn_82A78518(Voice_82A78518 *self, unsigned int rate)
+{
+    unsigned int oldRate = self->format->samplesPerSec;
+    unsigned int oldBytes = self->format->avgBytesPerSec;
+    int hr;
+    Format_82A78518 *format;
+    format = self->format;
+    self->format->samplesPerSec = rate;
+    format->avgBytesPerSec = self->format->formatTag == 2
+                                       ? self->format->blockAlign * rate / self->format->samplesPerBlock
+                                       : self->format->blockAlign * rate;
+    if (self->source != 0) {
+        self->source->vt->FormatChanged(self->source);
     }
-  }
-  *(undefined4 *)(*(int *)((int)param_1 + 0x78) + 4) = uVar1;
-  *(undefined4 *)(*(int *)((int)param_1 + 0x78) + 8) = uVar2;
-  if (*(int **)((int)param_1 + 8) != (int *)0x0) {
-    (**(code **)(**(int **)((int)param_1 + 8) + 0x24))();
-  }
-  (**(code **)(**(int **)((int)param_1 + 0xfc) + 0x24))();
-  fn_82A77860(param_1);
-  return iVar4;
+    self->output->vt->FormatChanged(self->output);
+    hr = fn_82A77860(self);
+    if (hr >= 0) {
+        hr = SetSinkRate(self, rate);
+    }
+    if (hr < 0) {
+        self->format->samplesPerSec = oldRate;
+        self->format->avgBytesPerSec = oldBytes;
+        if (self->source != 0) {
+            self->source->vt->FormatChanged(self->source);
+        }
+        self->output->vt->FormatChanged(self->output);
+        fn_82A77860(self);
+    }
+    return hr;
 }

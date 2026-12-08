@@ -1,87 +1,66 @@
-extern int fn_82789C80();
-extern int fn_82789CF8();
-extern unsigned int iStack_98;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5a;
-extern unsigned int uStack_5b;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
+typedef struct Edge_82789E08 {
+    int from;  /* 0x00 */
+    int to;    /* 0x04 */
+    int index; /* 0x08 */
+} Edge_82789E08;
 
+typedef struct Triangle_82789E08 {
+    int vertices[3];           /* 0x00 */
+    int corners[3];            /* 0x0c */
+    int edgeBase;              /* 0x18 */
+    int neighbours[3];         /* 0x1c */
+    int links[3];              /* 0x28 */
+    unsigned char visited[3];  /* 0x34 */
+    int material;              /* 0x38 */
+} Triangle_82789E08;
 
-void fn_82789E08(int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,
-                  unsigned int param_5)
+typedef struct Mesh_82789E08 {
+    char pad00[0x10];
+    int edges[4];             /* 0x10 */
+    int triangles[4];         /* 0x20 */
+    char pad30[0x7c - 0x30];
+    int material;             /* 0x7c */
+} Mesh_82789E08;
 
+extern void fn_82789C80(int *edges, Edge_82789E08 *edge);
+extern void fn_82789CF8(int *triangles, Triangle_82789E08 *triangle);
+
+void fn_82789E08(Mesh_82789E08 *self, int a, int b, int c, int material)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  int iStack_98;
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
+    Edge_82789E08 edge;
+    Triangle_82789E08 triangle;
+    int index = self->triangles[0] * 4;
 
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned char uStack_5c;
-  unsigned char uStack_5b;
-  unsigned char uStack_5a;
-  unsigned int uStack_58;
-  
-  iVar2 = param_1 + 0x10;
-  iVar1 = *(int *)(param_1 + 0x20) * 4;
-  uStack_78 = *(unsigned int *)(param_1 + 0x10);
-  uStack_6c = 0xffffffff;
-  uStack_70 = 0xffffffff;
-  uStack_74 = 0xffffffff;
-  uStack_60 = 0xffffffff;
-  uStack_64 = 0xffffffff;
-  uStack_68 = 0xffffffff;
-  uStack_5a = 0;
-  uStack_5b = 0;
-  uStack_5c = 0;
-  uStack_a0 = param_2;
-  uStack_9c = param_3;
-  iStack_98 = iVar1;
-  stack_pair_90.first = param_2;
-  stack_pair_90.second = param_3;
-  uStack_88 = param_4;
-  uStack_84 = param_2;
-  uStack_80 = param_3;
-  uStack_7c = param_4;
-  uStack_58 = param_5;
-  fn_82789C80(iVar2,&uStack_a0);
-  iStack_98 = iVar1 + 1;
-  uStack_a0 = param_3;
-  uStack_9c = param_4;
-  fn_82789C80(iVar2,&uStack_a0);
-  iStack_98 = iVar1 + 2;
-  uStack_a0 = param_4;
-  uStack_9c = param_2;
-  fn_82789C80(iVar2,&uStack_a0);
-  fn_82789CF8(param_1 + 0x20,&stack_pair_90.first);
-  *(unsigned int *)(param_1 + 0x7c) = param_5;
-  return;
+    edge.to = b;
+    triangle.vertices[1] = b;
+    edge.from = a;
+    triangle.vertices[0] = a;
+    edge.index = index;
+    triangle.corners[0] = a;
+    triangle.vertices[2] = c;
+    triangle.corners[1] = b;
+    triangle.corners[2] = c;
+    triangle.edgeBase = self->edges[0];
+    triangle.neighbours[2] = -1;
+    triangle.neighbours[1] = -1;
+    triangle.neighbours[0] = -1;
+    triangle.links[2] = -1;
+    triangle.links[1] = -1;
+    triangle.links[0] = -1;
+    triangle.visited[2] = 0;
+    triangle.visited[1] = 0;
+    triangle.visited[0] = 0;
+    triangle.material = material;
+    fn_82789C80(self->edges, &edge);
+    index++;
+    edge.index = index;
+    edge.from = b;
+    edge.to = c;
+    fn_82789C80(self->edges, &edge);
+    edge.index = index + 1;
+    edge.from = c;
+    edge.to = a;
+    fn_82789C80(self->edges, &edge);
+    fn_82789CF8(self->triangles, &triangle);
+    self->material = material;
 }
-

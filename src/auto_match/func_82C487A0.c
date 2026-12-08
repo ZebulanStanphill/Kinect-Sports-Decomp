@@ -1,226 +1,241 @@
-extern int fn_82A1E968();
-extern int fn_82A1F2F8();
-extern int fn_82C44AC0();
-extern int fn_82C44B20();
-extern int fn_82C751C0();
-extern int fn_82C75408();
-extern int fn_82C83B78();
-extern unsigned int lbl_820FBAF8;
-extern unsigned int lbl_820FBB0C;
+typedef struct Bits_82C487A0 {
+    int scale : 16;
+    int motion : 4;
+    int pad : 8;
+    int request : 4;
+} Bits_82C487A0;
 
+typedef struct Ctx_82C487A0 {
+    unsigned char pad0[0xd84];
+    int frameBits; /* 0xd84 */
+    unsigned char padD88[0xec];
+    int curLevel; /* 0xe74 */
+    unsigned char padE78[0x114];
+    int lowRes; /* 0xf8c */
+    unsigned char padF90[0x2d44];
+    int flagA; /* 0x3cd4 */
+    int flagB; /* 0x3cd8 */
+    unsigned char pad3CDC[0x1c];
+    int levelSet; /* 0x3cf8 */
+    int level; /* 0x3cfc */
+    unsigned char pad3D00[0x4];
+    Bits_82C487A0 cfg; /* 0x3d04 */
+    unsigned char pad3D08[0x12c4];
+    int autoEnabled; /* 0x4fcc */
+    int downLevel; /* 0x4fd0 */
+    int mode; /* 0x4fd4 */
+    unsigned char pad4FD8[0x8];
+    __int64 encTime; /* 0x4fe0 */
+    __int64 encBits; /* 0x4fe8 */
+    unsigned char pad4FF0[0x8];
+    int timerRunning; /* 0x4ff8 */
+    unsigned char pad4FFC[0x4];
+    int hist[8]; /* 0x5000 */
+    int histSum; /* 0x5020 */
+    int histPos; /* 0x5024 */
+    int stableCount; /* 0x5028 */
+    int qpScale; /* 0x502c */
+    int frameCount; /* 0x5030 */
+    int totalBits; /* 0x5034 */
+    int budgetHi; /* 0x5038 */
+    int budgetLo; /* 0x503c */
+    int levelCost[6]; /* 0x5040 */
+    __int64 levelBits[5]; /* 0x5058 */
+    int levelFrames[5]; /* 0x5080 */
+    int holdOff; /* 0x5094 */
+    unsigned char pad5098[0x4];
+    unsigned int lastChange; /* 0x509c */
+    unsigned int lastPoll; /* 0x50a0 */
+} Ctx_82C487A0;
 
-void fn_82C487A0(__int64 param_1)
+extern void fn_82A1E968(__int64 *counter);
+extern unsigned int fn_82A1F2F8(void);
+extern void fn_82C44AC0(Ctx_82C487A0 *c);
+extern void fn_82C44B20(Ctx_82C487A0 *c);
+extern void fn_82C751C0(Ctx_82C487A0 *c);
+extern int fn_82C75408(int key, int id, int def);
+extern void fn_82C83B78(unsigned int enable, int lowRes);
+extern const unsigned int lbl_820FBB0C[];
 
+/* the level up-time table lies right before lbl_820FBB0C */
+#define UPTIME (lbl_820FBB0C - 5)
+
+void fn_82C487A0(Ctx_82C487A0 *c)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  __int64 lVar11;
-  int iVar12;
-  int iVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  __int64 alStack_50 [10];
-  
-  iVar4 = (int)param_1;
-  iVar10 = *(int *)(iVar4 + 0x5030) + 1;
-  iVar7 = (*(int *)(iVar4 + 0x3d04) << 0x1c) >> 0x1c;
-  *(int *)(iVar4 + 0x5030) = iVar10;
-  uVar5 = 0;
-  iVar13 = (-(unsigned int)(*(int *)(iVar4 + 0xf8c) != 0) & 0xfffffffe) + 4;
-  if (((iVar7 >= 0) && (iVar7 <= 4)) || (iVar7 == -2)) {
-    if (iVar7 < 0) {
-      iVar7 = 0;
-    }
-    else if (iVar13 < iVar7) {
-      iVar7 = iVar13;
-    }
-    if (iVar7 != *(int *)(iVar4 + 0x3cfc)) {
-      if (iVar7 < *(int *)(iVar4 + 0x3cfc)) {
-        *(int *)(iVar4 + 0x503c) = *(int *)(iVar4 + 0x5038) * 0xda >> 8;
-        *(int *)(iVar4 + 0x5038) = *(int *)(iVar4 + 0x5038) * 0xf3 >> 8;
-      }
-      *(int *)(iVar4 + 0x3cfc) = iVar7;
-    }
-    if (*(int *)(iVar4 + 0x4ff8) != 0) {
-      fn_82A1E968(alStack_50);
-      *(unsigned int *)(iVar4 + 0x4ff8) = 0;
-      *(__int64 *)(iVar4 + 0x4fe0) = *(__int64 *)(iVar4 + 0x4fe0) + alStack_50[0];
-    }
-    *(unsigned __int64 *)(iVar4 + 0x4fe8) = 0;
-    *(unsigned __int64 *)(iVar4 + 0x4fe0) = 0;
-    *(unsigned int *)(iVar4 + 0xd84) = 0;
-    if (*(int *)(iVar4 + 0x4ff8) != 0) {
-      return;
-    }
-    fn_82A1E968(alStack_50);
-    *(unsigned int *)(iVar4 + 0x4ff8) = 1;
-    *(__int64 *)(iVar4 + 0x4fe0) = *(__int64 *)(iVar4 + 0x4fe0) - alStack_50[0];
-    return;
-  }
-  if (iVar10 <= 4) {
-    fn_82C44B20(param_1);
-    *(unsigned __int64 *)(iVar4 + 0x4fe0) = 0;
-    *(unsigned __int64 *)(iVar4 + 0x4fe8) = 0;
-    *(unsigned int *)(iVar4 + 0xd84) = 0;
-    if (*(int *)(iVar4 + 0x5030) <= 1) {
-      uVar5 = fn_82A1F2F8();
-      *(unsigned int *)(iVar4 + 0x509c) = uVar5;
-      fn_82C44AC0(param_1);
-      return;
-    }
-    goto LAB_82c48d24;
-  }
-  uVar6 = fn_82A1F2F8();
-  if (*(int *)(iVar4 + 0x50a0) + 8000U < uVar6) {
-    *(unsigned int *)(iVar4 + 0x50a0) = uVar6;
-    iVar7 = fn_82C75408(0,0x72,0);
-    uVar8 = fn_82C75408(5,0x72,0);
-    *(unsigned int *)(iVar4 + 0x4fd4) = uVar8;
-    if ((iVar7 >= 0) && (iVar7 <= 4)) {
-      *(int *)(iVar4 + 0x3cfc) = iVar7;
-      *(unsigned int *)(iVar4 + 0x3cf8) = 1;
-      fn_82C751C0(param_1);
-      *(unsigned int *)(iVar4 + 0x4fcc) = (unsigned int)LZCOUNT(*(int *)(iVar4 + 0x4fd4) + -2) >> 5;
-    }
-  }
-  if (*(int *)(iVar4 + 0x4fcc) == 0) {
-    return;
-  }
-  fn_82C44B20(param_1);
-  uVar9 = *(unsigned int *)(iVar4 + 0x4fd0);
-  if ((int)uVar9 <= 0) {
-    uVar9 = *(unsigned int *)(iVar4 + 0x3cfc);
-  }
-  uVar14 = (unsigned __int64)uVar9;
-  iVar7 = (*(int *)(iVar4 + 0x5024) + 0x1400) * 4;
-  iVar10 = (int)*(unsigned __int64 *)(iVar4 + 0x4fe0);
-  *(int *)(iVar4 + 0x5020) = (*(int *)(iVar4 + 0x5020) - *(int *)(iVar7 + iVar4)) + iVar10;
-  *(int *)(iVar7 + iVar4) = iVar10;
-  iVar7 = *(int *)(iVar4 + 0x5020) >> 3;
-  *(unsigned int *)(iVar4 + 0x5024) = *(int *)(iVar4 + 0x5024) + 1U & 7;
-  if ((*(int *)(iVar4 + 0xd84) >= 1) ||
-     ((int)((*(unsigned int *)(iVar4 + 0x3d04) & 0xf000) << 0x10) >= 0x30000000)) {
-    *(int *)(iVar4 + 0x5034) = *(int *)(iVar4 + 0xd84) + *(int *)(iVar4 + 0x5034);
-    if ((int)uVar9 <= 0) {
-      *(unsigned int *)(iVar4 + 0x509c) = uVar6;
-      *(unsigned int *)(iVar4 + 0x5094) = 0;
-    }
-    else {
-      uVar15 = uVar14 - 1;
-      if ((__int64)uVar15 >= 1) {
-        uVar15 = uVar14 - 2;
-      }
-      iVar3 = *(int *)(iVar4 + 0x5038) * 0xe6 >> 8;
-      *(int *)(iVar4 + 0x5038) = iVar3;
-      *(int *)(iVar4 + 0x503c) = iVar3 * 0xe6 >> 8;
-      uVar14 = uVar15;
-    }
-    if (((int)uVar14 >= 1) &&
-       (*(int *)((int)((uVar14 + 0x1410 & 0xffffffff) << 2) + iVar4) ==
-        *(int *)((int)((uVar14 + 0x1411 & 0xffffffff) << 2) + iVar4))) {
-      uVar14 = uVar14 - 1;
-    }
-    *(unsigned int *)(iVar4 + 0xd84) = 0;
-  }
-  uVar9 = *(unsigned int *)(iVar4 + 0x3d04);
-  iVar3 = (int)(uVar9 << 0x10 | uVar9 >> 0x10) >> 0x1c;
-  if ((iVar3 == 2) &&
-     ((int)uVar9 >> 0x10 < -((*(int *)(iVar4 + 0x502c) >> 1) + *(int *)(iVar4 + 0x502c)))) {
-    if ((int)uVar14 >= 1) {
-      uVar14 = uVar14 - 1;
-    }
-    *(unsigned int *)(iVar4 + 0x509c) = uVar6;
-  }
-  if ((int)uVar14 >= 1) {
-    iVar1 = *(int *)(iVar4 + 0x5038);
-    lVar11 = (uVar14 + 0x1410 & 0x3fffffff) * 4 + param_1;
-    do {
-      iVar12 = *(int *)lVar11 + iVar10;
-      if (iVar12 <= iVar1) break;
-      if ((*(int *)(iVar4 + 0x5028) <= 7) || (*(int *)lVar11 + iVar7 <= iVar1)) {
-        if (iVar12 <= iVar1 << 1) break;
-        uVar5 = 0;
-        if (*(int *)(iVar4 + 0x4fd0) <= 0) {
-          uVar5 = *(unsigned int *)(iVar4 + 0x3cfc);
-        }
-      }
-      uVar14 = uVar14 - 1;
-      lVar11 = lVar11 + -4;
-    } while ((int)uVar14 >= 1);
-  }
-  iVar1 = *(int *)(iVar4 + 0x3cfc);
-  if ((((int)uVar14 == iVar1) && ((int)uVar14 < iVar13)) &&
-     ((iVar3 <= 1 || ((iVar3 == 2 && (-(*(int *)(iVar4 + 0x502c) >> 1) < (int)uVar9 >> 0x10)))))) {
-    iVar3 = *(int *)(iVar4 + 0x5094);
-    uVar9 = uVar6 - *(int *)(iVar4 + 0x509c);
-    if (iVar1 < iVar3) {
-      iVar12 = *(int *)(iVar4 + 0x5038);
-    }
-    else {
-      iVar12 = *(int *)(iVar4 + 0x503c);
-    }
-    uVar15 = uVar14 + 1;
-    iVar2 = *(int *)((int)((uVar14 + 0x1411 & 0xffffffff) << 2) + iVar4);
-    if ((iVar2 + iVar10 < iVar12) && (iVar2 + iVar7 < iVar12)) {
-      if ((uVar9 <= *(unsigned int *)(&lbl_820FBAF8 + (int)((uVar14 & 0xffffffff) << 2))) &&
-         (iVar3 <= iVar1)) goto LAB_82c48c08;
-      uVar14 = uVar15;
-      if (*(unsigned int *)(&lbl_820FBAF8 + iVar13 * 4) < uVar9) {
-        *(unsigned int *)(iVar4 + 0x509c) = uVar6 - 500;
-      }
-    }
-    if (iVar1 < iVar3) {
-      *(int *)(iVar4 + 0x5094) = iVar3 + -1;
-    }
-  }
-LAB_82c48c08:
-  if (((*(__int64 *)(iVar4 + 0x4fe8) >= 1) && (iVar1 >= 1)) && (iVar1 <= iVar13)) {
-    iVar7 = (iVar1 + 0xa0b) * 8;
-    *(__int64 *)(iVar7 + iVar4) =
-         (__int64)(int)*(__int64 *)(iVar4 + 0x4fe8) + *(__int64 *)(iVar7 + iVar4);
-    iVar7 = (*(int *)(iVar4 + 0x3cfc) + 0x1420) * 4;
-    *(int *)(iVar7 + iVar4) = *(int *)(iVar7 + iVar4) + 1;
-  }
-  iVar7 = (int)uVar14;
-  if ((iVar7 == *(int *)(iVar4 + 0x3cfc)) && (*(int *)(iVar4 + 0x4fd0) <= 0)) {
-    *(int *)(iVar4 + 0x5028) = *(int *)(iVar4 + 0x5028) + 1;
-  }
-  else {
-    iVar10 = (int)((uVar14 & 0x3fffffff) << 2);
-    *(unsigned int *)(iVar4 + 0x3cd4) = *(unsigned int *)(&lbl_820FBB0C + iVar10) & 1;
-    *(unsigned int *)(iVar4 + 0x3cd8) = *(unsigned int *)(&lbl_820FBB0C + iVar10) >> 1 & 1;
-    if (((*(unsigned int *)(&lbl_820FBB0C + *(int *)(iVar4 + 0x3cfc) * 4) ^
-         *(unsigned int *)(&lbl_820FBB0C + iVar10)) & 4) != 0) {
-      fn_82C83B78(*(unsigned int *)(&lbl_820FBB0C + iVar10) >> 2 & 1,*(unsigned int *)(iVar4 + 0xf8c));
-    }
-    iVar13 = *(int *)(iVar4 + 0x3cfc);
-    if (iVar7 < iVar13) {
-      *(unsigned int *)(iVar4 + 0x509c) = uVar6;
-      if (iVar7 >= 1) {
-        *(unsigned int *)(iVar4 + 0x509c) =
-             (*(int *)(&lbl_820FBAF8 + iVar10) - *(int *)(&lbl_820FBAF8 + iVar13 * 4)) + uVar6;
-      }
-      if (*(int *)(iVar4 + 0x5094) < iVar13 << 2) {
-        *(int *)(iVar4 + 0x5094) = iVar13 << 2;
-      }
-    }
-    *(int *)(iVar4 + 0x3cfc) = iVar7;
-    *(int *)(iVar4 + 0xe74) = iVar7;
-    *(unsigned int *)(iVar4 + 0x4fd0) = uVar5;
-    *(unsigned int *)(iVar4 + 0x5028) = 0;
-  }
-  *(unsigned __int64 *)(iVar4 + 0x4fe0) = 0;
-  *(unsigned __int64 *)(iVar4 + 0x4fe8) = 0;
-LAB_82c48d24:
-  fn_82C44AC0(param_1);
-  return;
-}
+    int count;
+    int level;
+    int maxLevel;
+    int target;
+    int newDown;
+    int bits;
+    int bits2;
+    int avg;
+    int motion;
+    unsigned int now;
+    __int64 t;
 
+    maxLevel = c->lowRes ? 2 : 4;
+    newDown = 0;
+    count = c->frameCount + 1;
+    level = c->cfg.request;
+    c->frameCount = count;
+    if ((level >= 0 && level <= 4) || level == -2) {
+        if (level < 0) {
+            level = 0;
+        } else if (level > maxLevel) {
+            level = maxLevel;
+        }
+        if (level != c->level) {
+            if (level < c->level) {
+                c->budgetLo = c->budgetHi * 0xda >> 8;
+                c->budgetHi = c->budgetHi * 0xf3 >> 8;
+            }
+            c->level = level;
+        }
+        if (c->timerRunning) {
+            fn_82A1E968(&t);
+            c->timerRunning = 0;
+            c->encTime += t;
+        }
+        c->encBits = 0;
+        c->encTime = 0;
+        c->frameBits = 0;
+        if (!c->timerRunning) {
+            fn_82A1E968(&t);
+            c->timerRunning = 1;
+            c->encTime -= t;
+        }
+        return;
+    }
+    if (count < 5) {
+        fn_82C44B20(c);
+        c->encTime = 0;
+        c->encBits = 0;
+        c->frameBits = 0;
+        if (c->frameCount <= 1) {
+            c->lastChange = fn_82A1F2F8();
+        }
+        fn_82C44AC0(c);
+        return;
+    }
+    now = fn_82A1F2F8();
+    if (now > c->lastPoll + 8000) {
+        c->lastPoll = now;
+        level = fn_82C75408(0, 0x72, 0);
+        c->mode = fn_82C75408(5, 0x72, 0);
+        if (level >= 0 && level <= 4) {
+            c->level = level;
+            c->levelSet = 1;
+            fn_82C751C0(c);
+            c->autoEnabled = c->mode == 2;
+        }
+    }
+    if (c->autoEnabled == 0) {
+        return;
+    }
+    fn_82C44B20(c);
+    target = c->downLevel > 0 ? c->downLevel : c->level;
+    bits = (int)c->encTime;
+    c->histSum = c->histSum - c->hist[c->histPos] + bits;
+    c->hist[c->histPos] = bits;
+    avg = c->histSum >> 3;
+    bits2 = (int)c->encBits;
+    c->histPos = (c->histPos + 1) & 7;
+    if (c->frameBits > 0 || c->cfg.motion >= 3) {
+        c->totalBits += c->frameBits;
+        if (target > 0) {
+            target--;
+            if (target > 0) {
+                target--;
+            }
+            c->budgetHi = c->budgetHi * 0xe6 >> 8;
+            c->budgetLo = c->budgetHi * 0xe6 >> 8;
+        } else {
+            c->lastChange = now;
+            c->holdOff = 0;
+        }
+        if (target > 0 && c->levelCost[target] == c->levelCost[target + 1]) {
+            target--;
+        }
+        c->frameBits = 0;
+    }
+    motion = c->cfg.motion;
+    if (motion == 2 && -(c->qpScale + (c->qpScale >> 1)) > c->cfg.scale) {
+        if (target > 0) {
+            target--;
+        }
+        c->lastChange = now;
+    }
+    while (target > 0) {
+        int cost = c->levelCost[target];
+        if (cost + bits <= c->budgetHi) {
+            break;
+        }
+        if (c->stableCount > 7 && cost + avg > c->budgetHi) {
+            target--;
+        } else {
+            if (cost + bits <= c->budgetHi * 2) {
+                break;
+            }
+            target--;
+            newDown = c->downLevel > 0 ? 0 : c->level;
+        }
+    }
+    level = c->level;
+    if (target == level && target < maxLevel &&
+        (motion <= 1 || (motion == 2 && c->cfg.scale > -(c->qpScale >> 1)))) {
+        unsigned int elapsed = now - c->lastChange;
+        int hold = c->holdOff;
+        int limit;
+        int cost;
+        int up;
+        if (level < hold) {
+            limit = c->budgetHi;
+        } else {
+            limit = c->budgetLo;
+        }
+        up = target + 1;
+        cost = c->levelCost[up];
+        if (cost + bits < limit && cost + avg < limit) {
+            if (elapsed > UPTIME[target] || level < hold) {
+                target = up;
+                if (elapsed > UPTIME[maxLevel]) {
+                    c->lastChange = now - 500;
+                }
+            }
+        }
+        if (level < hold) {
+            c->holdOff = hold - 1;
+        }
+    }
+    if (c->encBits > 0 && level > 0 && level <= maxLevel) {
+        c->levelBits[level] += bits2;
+        c->levelFrames[c->level]++;
+    }
+    if (target == c->level && c->downLevel <= 0) {
+        c->stableCount++;
+    } else {
+        c->flagA = lbl_820FBB0C[target] & 1;
+        c->flagB = (lbl_820FBB0C[target] >> 1) & 1;
+        if ((int)(lbl_820FBB0C[target] ^ lbl_820FBB0C[c->level]) & 4) {
+            fn_82C83B78((lbl_820FBB0C[target] >> 2) & 1, c->lowRes);
+        }
+        level = c->level;
+        if (target < level) {
+            c->lastChange = now;
+            if (target > 0) {
+                c->lastChange = UPTIME[target] - UPTIME[level] + now;
+            }
+            if (c->holdOff < level * 4) {
+                c->holdOff = level * 4;
+            }
+        }
+        c->level = target;
+        c->curLevel = target;
+        c->downLevel = newDown;
+        c->stableCount = 0;
+    }
+    c->encTime = 0;
+    c->encBits = 0;
+    fn_82C44AC0(c);
+}

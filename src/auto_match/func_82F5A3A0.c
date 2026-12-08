@@ -1,90 +1,53 @@
-extern unsigned int *auStack_80;
-extern float fRam831bafc4;
-extern unsigned int fStack_88;
-extern unsigned int fStack_8c;
-extern unsigned int fStack_90;
-extern int fn_82F59488();
-extern int fn_82F59BB0();
-extern int fn_82F59C30();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82015468;
-extern unsigned int lbl_8201DD74;
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Rotation_82F5A3A0 {
+    float axis[3];
+} Rotation_82F5A3A0;
 
-double fn_82F5A3A0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                    unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+typedef __declspec(align(16)) struct Arguments_82F5A3A0 {
+    float matrix[4][4];
+} Arguments_82F5A3A0;
 
+extern Arguments_82F5A3A0 *fn_82F59488(Arguments_82F5A3A0 *out, Arguments_82F5A3A0 input);
+extern __vector4 fn_82F59BB0(const Arguments_82F5A3A0 *args);
+extern void fn_82F59C30(Rotation_82F5A3A0 *out, __vector4 rotation);
+extern float lbl_831BAFC4;
+extern const float lbl_82015468;
+
+static __forceinline float AxisWeight(const float *value, float span, const float *center, float margin)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float in_stack_00000050;
-  float in_stack_00000054;
-  float in_stack_00000058;
-  float in_stack_00000060;
-  float in_stack_00000064;
-  float in_stack_00000068;
-  float fStack_90;
-  float fStack_8c;
-  float fStack_88;
-  unsigned char auStack_80 [128];
-  
-  fn_82F59488(auStack_80,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
-  fn_82F59BB0();
-  fn_82F59C30(&fStack_90);
-  fVar5 = lbl_82002AE0;
-  if (lbl_821AAD20 <= in_stack_00000050) {
-    fVar2 = in_stack_00000060 * in_stack_00000050 * lbl_8200133C - fRam831bafc4;
-    fVar1 = (lbl_82002AE0 - in_stack_00000060) * in_stack_00000050 + fRam831bafc4;
-    if ((fStack_90 < fVar2) || (fVar1 < fStack_90)) {
-      fVar3 = (fVar1 + fVar2) * 0.5f + lbl_8201DD74;
-      if (fVar2 <= fStack_90) {
-        if (fVar1 < fStack_90) {
-          fVar5 = (fStack_90 - fVar3) / (fVar1 - fVar3);
+    float weight = 1.0f;
+    if (!(span < 0.0f)) {
+        float fraction = *center;
+        float angle = *value;
+        float min = (fraction * span) * -1.0f - margin;
+        float max = (1.0f - fraction) * span + margin;
+        if (angle < min || angle > max) {
+            float opposite = (max + min) * 0.5f + 3.14159265358979323846f;
+            float wrapped = opposite - lbl_82015468;
+            if (angle < min) {
+                weight = (angle - wrapped) / (min - wrapped);
+            } else if (angle > max) {
+                weight = (angle - opposite) / (max - opposite);
+            }
         }
-      }
-      else {
-        fVar5 = (fStack_90 - (fVar3 - lbl_82015468)) / (fVar2 - (fVar3 - lbl_82015468));
-      }
     }
-  }
-  fVar1 = lbl_82002AE0;
-  if (lbl_821AAD20 <= in_stack_00000054) {
-    fVar2 = in_stack_00000064 * in_stack_00000054 * lbl_8200133C - fRam831bafc4;
-    fVar3 = (lbl_82002AE0 - in_stack_00000064) * in_stack_00000054 + fRam831bafc4;
-    if ((fStack_8c < fVar2) || (fVar3 < fStack_8c)) {
-      fVar4 = (fVar3 + fVar2) * 0.5f + lbl_8201DD74;
-      if (fVar2 <= fStack_8c) {
-        if (fVar3 < fStack_8c) {
-          fVar1 = (fStack_8c - fVar4) / (fVar3 - fVar4);
-        }
-      }
-      else {
-        fVar1 = (fStack_8c - (fVar4 - lbl_82015468)) / (fVar2 - (fVar4 - lbl_82015468));
-      }
-    }
-  }
-  fVar2 = lbl_82002AE0;
-  if (lbl_821AAD20 <= in_stack_00000058) {
-    fVar3 = in_stack_00000068 * in_stack_00000058 * lbl_8200133C - fRam831bafc4;
-    fVar4 = (lbl_82002AE0 - in_stack_00000068) * in_stack_00000058 + fRam831bafc4;
-    if ((fStack_88 < fVar3) || (fVar4 < fStack_88)) {
-      fVar6 = (fVar4 + fVar3) * 0.5f + lbl_8201DD74;
-      if (fVar3 <= fStack_88) {
-        if (fVar4 < fStack_88) {
-          fVar2 = (fStack_88 - fVar6) / (fVar4 - fVar6);
-        }
-      }
-      else {
-        fVar2 = (fStack_88 - (fVar6 - lbl_82015468)) / (fVar3 - (fVar6 - lbl_82015468));
-      }
-    }
-  }
-  return (double)(fVar2 * fVar1 * fVar5);
+    return weight;
 }
 
+float fn_82F5A3A0(Arguments_82F5A3A0 input, Rotation_82F5A3A0 spans, Rotation_82F5A3A0 fractions)
+{
+    Arguments_82F5A3A0 args;
+    Rotation_82F5A3A0 angles;
+    float x;
+    float y;
+    float z;
+    float margin;
+
+    fn_82F59C30(&angles, fn_82F59BB0(fn_82F59488(&args, input)));
+    margin = lbl_831BAFC4;
+    x = AxisWeight(&angles.axis[0], spans.axis[0], &fractions.axis[0], margin);
+    y = AxisWeight(&angles.axis[1], spans.axis[1], &fractions.axis[1], margin);
+    z = AxisWeight(&angles.axis[2], spans.axis[2], &fractions.axis[2], margin);
+    return (z * y) * x;
+}

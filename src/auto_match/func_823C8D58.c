@@ -1,100 +1,119 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822ABBF0();
-extern int fn_82359558();
-extern int fn_823C9098();
-extern int fn_823CA0A8();
-extern int fn_823CA708();
-extern unsigned int lbl_821AC4A4[];
-extern unsigned int lbl_821B2FB8[];
-extern unsigned int lbl_831D2D90[];
-extern float ltcg_pool_0_0f;
+typedef struct Object_823C8D58 {
+    char padding[0x2c];
+    int team;
+} Object_823C8D58;
 
-__vector4 fn_823C8D58(unsigned int r3)
+typedef struct Collection_823C8D58 {
+    int *items;
+    char padding[0xc];
+    int index;
+} Collection_823C8D58;
+
+typedef struct Entry_823C8D58 {
+    char padding[0x1c];
+    Collection_823C8D58 *collection;
+} Entry_823C8D58;
+
+typedef struct Map_823C8D58 {
+    char padding[0x14];
+    float speed;
+} Map_823C8D58;
+
+typedef struct Group_823C8D58 {
+    Map_823C8D58 **maps;
+    char padding[0xc];
+    unsigned int current;
+} Group_823C8D58;
+
+typedef struct GroupList_823C8D58 {
+    Group_823C8D58 **begin;
+    Group_823C8D58 **end;
+} GroupList_823C8D58;
+
+typedef struct Table_823C8D58 {
+    char padding[0x8];
+    GroupList_823C8D58 *groups;
+    char padding0c[0x2d0 - 0xc];
+    __vector4 positions[2];
+} Table_823C8D58;
+
+typedef struct State_823C8D58 {
+    char padding[0x10];
+    void *key;
+    char padding14[0x18c];
+    __vector4 value;
+    char padding1b0[0x64];
+    int values[3];
+    char padding220[8];
+    float time;
+    char padding22c[0x14];
+    Table_823C8D58 *table;
+} State_823C8D58;
+
+typedef struct Config_823C8D58 {
+    char padding[0x1b8];
+    float height;
+    float target[3];
+    float time;
+} Config_823C8D58;
+
+typedef struct Visitor_823C8D58 {
+    const void *vtable;
+    Object_823C8D58 *object;
+} Visitor_823C8D58;
+
+extern Entry_823C8D58 *fn_82359558(Table_823C8D58 *table, void *key);
+extern void fn_822ABBF0(int object, int *visitor);
+extern void fn_823C9098(__vector4 from, __vector4 to, float height, float speed, float delay, __vector4 *out,
+                        int *values);
+extern int fn_823CA0A8(State_823C8D58 *self);
+extern void fn_823CA708(State_823C8D58 *self, int state);
+extern const int lbl_821B2FB8;
+extern const int lbl_821AC4A4;
+extern Config_823C8D58 lbl_831D2D90;
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0;
-    __vector4 v0, v1, v2, v12, v13;
+    __vector4 vx, vy, vz, vw;
 
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (576))));
-    r3 = (unsigned int)fn_82359558(r3, r4);
-    if (((r3) == (0))) goto L_823C8E8C;
-    r11 = (unsigned int)&lbl_821B2FB8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r9 = 0;
-    r11 = (unsigned int)&lbl_821B2FB8;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    r4 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (16))));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    fn_822ABBF0(r3, r4);
-    r10 = (unsigned int)&lbl_821AC4A4;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r10 = (unsigned int)&lbl_821AC4A4;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    if (((r11) == (0))) goto L_823C8EA0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (576))));
-    r9 = (unsigned int)&lbl_831D2D90;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r8 = 448;
-    r30 = (unsigned int)&lbl_831D2D90;
-    r11 = r11 + (45);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r9 = (((r9 << 29) | (r9 >> 3)) & 0x00000004u);
-    r7 = 444;
-    r11 = (r11 << 4);
-    v0 = __lvlx((const void *)(r30), (int)(448));
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    f1 = (double)(*(const float *)(((char *)(r30) + (440))));
-    r4 = 452;
-    r3 = (unsigned int)(*(const unsigned int *)((r6)));
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v13 = __lvlx((const void *)(r30), (int)(444));
-    r7 = ((unsigned int)stack) + (104);
-    v1 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    r6 = ((unsigned int)stack) + (128);
-    f3 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v0 = __lvlx((const void *)(r30), (int)(452));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r3))));
-    v12 = __lvlx((const void *)(r8), (int)(0));
-    v2 = v13;
-    v0 = __vrlimi(v0, v12, 0x4, 3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r9)));
-    v2 = __vrlimi(v2, v0, 0x3, 2);
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (20))));
-    r3 = (unsigned int)fn_823C9098(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (128);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    r10 = 416;
-    v0 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    f0 = (double)(*(const float *)(((char *)(r30) + (456))));
-    *(float *)(((char *)(r31) + (552))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (532))) = (unsigned int)(r9);
-    *(__vector4 *)(((const char *)(r31) + (416))) = v0;
-    *(unsigned int *)(((char *)(r31) + (536))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (540))) = (unsigned int)(r11);
-    goto L_823C8EA0;
-L_823C8E8C:
-    r3 = r31;
-    r3 = (unsigned int)fn_823CA0A8(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_823CA708(r3, r4, r5);
-L_823C8EA0:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+void fn_823C8D58(State_823C8D58 *self)
+{
+    Entry_823C8D58 *entry = fn_82359558(self->table, self->key);
+    if (entry) {
+        Visitor_823C8D58 visitor;
+        Collection_823C8D58 *collection;
+        visitor.object = 0;
+        visitor.vtable = &lbl_821B2FB8;
+        collection = entry->collection;
+        fn_822ABBF0(collection->items[collection->index], (int *)&visitor);
+        visitor.vtable = &lbl_821AC4A4;
+        if (visitor.object) {
+            Table_823C8D58 *table = self->table;
+            int team = visitor.object->team;
+            Group_823C8D58 *group = table->groups->begin[team == 0];
+            int values[3];
+            __vector4 value;
+            fn_823C9098(table->positions[team],
+                        VectorSet(lbl_831D2D90.target[0], lbl_831D2D90.target[1], lbl_831D2D90.target[2], 0.0f),
+                        lbl_831D2D90.height, group->maps[group->current]->speed, 0.0f, &value, values);
+            self->value = value;
+            self->values[0] = values[0];
+            self->time = lbl_831D2D90.time;
+            self->values[1] = values[1];
+            self->values[2] = values[2];
+        }
+    } else {
+        fn_823CA708(self, fn_823CA0A8(self));
+    }
 }

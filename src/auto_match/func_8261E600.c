@@ -1,103 +1,121 @@
-extern int fn_8261E8E8();
-extern int fn_8261FF40();
-extern int fn_826200B0();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Filter_8261E600 {
+    char pad0[0x8];
+    int test;          /* 0x08 */
+    unsigned int kind; /* 0x0c */
+} Filter_8261E600;
 
+typedef struct Owner_8261E600 {
+    char pad0[0x1c0];
+    int f1c0; /* 0x1c0 */
+    int f1c4; /* 0x1c4 */
+    char pad1c8[0x1f8 - 0x1c8];
+    int filterResult;   /* 0x1f8 */
+    int filterEnabled;  /* 0x1fc */
+    unsigned char mode; /* 0x200 */
+    char pad201[0x218 - 0x201];
+    int requestedState; /* 0x218 */
+    int baseState;      /* 0x21c */
+    int state;          /* 0x220 */
+    int previousState;  /* 0x224 */
+    int changed;        /* 0x228 */
+    int atBase;         /* 0x22c */
+    char pad230[0x310 - 0x230];
+    unsigned int flags; /* 0x310 */
+    char pad314[0x330 - 0x314];
+    int tracker; /* 0x330 */
+    char pad334[0x448 - 0x334];
+    float f448; /* 0x448 */
+    float f44c; /* 0x44c */
+    float f450; /* 0x450 */
+} Owner_8261E600;
 
-unsigned __int64 fn_8261E600(int param_1,int param_2,int param_3)
+extern int fn_8261E8E8(Owner_8261E600 *self, Filter_8261E600 *filter, void *target, int state);
+extern int fn_8261FF40(Owner_8261E600 *self, Filter_8261E600 *filter, void *target, int test);
+extern int fn_826200B0(Owner_8261E600 *self, Filter_8261E600 *filter, void *target, int test, int alt);
 
+static __forceinline int IsFree(Owner_8261E600 *self, int state)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  
-  iVar4 = *(int *)(param_1 + 0x21c);
-  if (iVar4 == 2) {
-    if ((*(int *)(param_1 + 0x330) == 0) || ((*(unsigned int *)(param_1 + 0x310) & 0x40) != 0))
-    goto LAB_8261e634;
-LAB_8261e66c:
-    if (*(int *)(param_1 + 0x218) == 2) goto LAB_8261e634;
-  }
-  else {
-    if ((iVar4 != 1) && (iVar4 != 0)) goto LAB_8261e66c;
-LAB_8261e634:
-    iVar4 = *(int *)(param_1 + 0x218);
-    if (iVar4 == 2) {
-      if ((*(int *)(param_1 + 0x330) == 0) || ((*(unsigned int *)(param_1 + 0x310) & 0x40) != 0)) {
-LAB_8261e690:
-        iVar4 = 0x10;
-        if (*(char *)(param_1 + 0x200) != '\x03') {
-          iVar4 = 0x20;
-        }
-      }
+    if (state == 2) {
+        return self->tracker == 0 || (self->flags & 0x40) != 0;
     }
-    else if ((iVar4 == 1) || (iVar4 == 0)) goto LAB_8261e690;
-  }
-  iVar1 = *(int *)(param_1 + 0x220);
-  if (((param_2 == 0) || (param_3 == 0)) || (*(int *)(param_1 + 0x1fc) == 0)) {
-    *(unsigned int *)(param_1 + 0x1f8) = 0;
-  }
-  else {
-    iVar2 = *(int *)(param_2 + 0xc);
-    if (iVar2 == 0) {
-      uVar3 = fn_8261FF40(param_1,param_2,param_3,*(unsigned int *)(param_2 + 8));
-    }
-    else {
-      if (iVar2 == 1) {
-        uVar5 = 0;
-      }
-      else {
-        if (iVar2 != 3) {
-          uVar3 = 0;
-          goto LAB_8261e710;
-        }
-        uVar5 = 1;
-      }
-      uVar3 = fn_826200B0(param_1,param_2,param_3,*(unsigned int *)(param_2 + 8),uVar5);
-    }
-LAB_8261e710:
-    *(unsigned int *)(param_1 + 0x1f8) = uVar3;
-  }
-  if (iVar4 == iVar1) {
-    return 0;
-  }
-  if (iVar4 == 2) {
-    iVar2 = *(int *)(param_1 + 0x330);
-    if ((iVar2 == 0) || ((*(unsigned int *)(param_1 + 0x310) & 0x40) != 0)) {
-      if ((param_2 != 0) && (param_3 != 0)) {
-        iVar4 = fn_8261E8E8(param_1);
-      }
-      if (iVar4 == iVar1) {
-        return 0;
-      }
-      if (iVar4 != 2) goto LAB_8261e79c;
-      if (iVar2 == 0) {
-        return 0;
-      }
-      if ((*(unsigned int *)(param_1 + 0x310) & 0x40) != 0) {
-        return 0;
-      }
-    }
-  }
-  else {
-LAB_8261e79c:
-    if (iVar1 != 2) goto LAB_8261e7c0;
-  }
-  uVar3 = ltcg_pool_0_0f;
-  *(unsigned int *)(param_1 + 0x450) = ltcg_pool_0_0f;
-  *(unsigned int *)(param_1 + 0x44c) = uVar3;
-  *(unsigned int *)(param_1 + 0x448) = uVar3;
-  *(unsigned int *)(param_1 + 0x1c0) = 1;
-  *(unsigned int *)(param_1 + 0x1c4) = 1;
-LAB_8261e7c0:
-  if (*(int *)(param_1 + 0x22c) == 0) {
-    *(unsigned int *)(param_1 + 0x224) = *(unsigned int *)(param_1 + 0x220);
-  }
-  *(int *)(param_1 + 0x220) = iVar4;
-  *(unsigned int *)(param_1 + 0x228) = 1;
-  *(unsigned int *)(param_1 + 0x22c) = (unsigned int)LZCOUNT(iVar4 - *(int *)(param_1 + 0x21c)) >> 5;
-  return 1;
+    return state == 1 || state == 0;
 }
 
+int fn_8261E600(Owner_8261E600 *self, Filter_8261E600 *filter, void *target)
+{
+    int state;
+    int oldState;
+    int newState;
+    int result;
+    int tracker;
+
+    state = self->baseState;
+    if (IsFree(self, state) || self->requestedState == 2) {
+        state = self->requestedState;
+        if (IsFree(self, state)) {
+            if (self->mode == 3) {
+                state = 0x10;
+            } else {
+                state = 0x20;
+            }
+        }
+    }
+    oldState = self->state;
+    newState = state;
+    if (filter != 0 && target != 0 && self->filterEnabled != 0) {
+        switch (filter->kind) {
+        case 0:
+            result = fn_8261FF40(self, filter, target, filter->test);
+            break;
+        case 1:
+            result = fn_826200B0(self, filter, target, filter->test, 0);
+            break;
+        case 3:
+            result = fn_826200B0(self, filter, target, filter->test, 1);
+            break;
+        default:
+            result = 0;
+            break;
+        }
+        self->filterResult = result;
+    } else {
+        self->filterResult = 0;
+    }
+    if (state == oldState) {
+        return 0;
+    }
+    if (state == 2) {
+        tracker = self->tracker;
+        if (tracker == 0 || (self->flags & 0x40) != 0) {
+            if (filter != 0 && target != 0) {
+                newState = fn_8261E8E8(self, filter, target, 2);
+            }
+            if (newState == oldState) {
+                return 0;
+            }
+            if (newState == 2) {
+                if (tracker == 0 || (self->flags & 0x40) != 0) {
+                    return 0;
+                }
+                goto reset;
+            }
+        } else {
+            goto reset;
+        }
+    }
+    if (oldState == 2) {
+    reset:
+        self->f450 = 0.0f;
+        self->f44c = 0.0f;
+        self->f448 = 0.0f;
+        self->f1c0 = 1;
+        self->f1c4 = 1;
+    }
+    if (self->atBase == 0) {
+        self->previousState = self->state;
+    }
+    self->state = newState;
+    self->changed = 1;
+    self->atBase = self->baseState == newState;
+    return 1;
+}

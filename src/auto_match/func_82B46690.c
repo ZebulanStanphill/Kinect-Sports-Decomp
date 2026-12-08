@@ -1,41 +1,37 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Bits_82B46690 {
+    unsigned int f0 : 10;
+    unsigned int b : 3;
+    unsigned int flag : 1;
+    unsigned int set : 1;
+    unsigned int c : 3;
+    unsigned int d : 7;
+    unsigned int rest : 7;
+} Bits_82B46690;
 
-extern int fn_82ABDD90();
+typedef struct Slot_82B46690 {
+    unsigned int value;
+    unsigned int f04;
+    unsigned int f08;
+    unsigned int hi : 29;
+    unsigned int enabled : 1;
+    unsigned int lo : 2;
+} Slot_82B46690;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct Obj_82B46690 {
+    unsigned int f00;
+    unsigned int f04;
+    Bits_82B46690 bits;
+} Obj_82B46690;
 
-void fn_82B46690(int param_1,uint param_2,undefined4 param_3,uint param_4,int param_5)
+extern int fn_82ABDD90(int ctx, unsigned int d, unsigned int b, unsigned int c);
 
+void fn_82B46690(Obj_82B46690 *self, unsigned char flag, unsigned int value, unsigned char enabled, int ctx)
 {
-  uint uVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  
-  uVar1 = *(uint *)(param_1 + 8);
-  *(uint *)(param_1 + 8) = (param_2 & 1) << 0x12 | uVar1 & 0xfffbffff | 0x20000;
-  iVar2 = fn_82ABDD90(param_5,(uVar1 & 0x3f80) >> 7,(uVar1 & 0x380000) >> 0x13,
-                      (uVar1 & 0x1c000) >> 0xe);
-  puVar3 = (undefined4 *)(iVar2 + param_1 + -0x10);
-  *puVar3 = param_3;
-  puVar3[3] = (param_4 & 1) << 2 | puVar3[3] & 0xfffffffb;
-  return;
+    Slot_82B46690 *slot;
+
+    self->bits.flag = flag;
+    self->bits.set = 1;
+    slot = (Slot_82B46690 *)((char *)self - 0x10 + fn_82ABDD90(ctx, self->bits.d, self->bits.b, self->bits.c));
+    slot->value = value;
+    slot->enabled = enabled;
 }

@@ -1,45 +1,49 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Ret_83089B00 { char v; } Ret_83089B00;
+typedef struct VT_83089B00 { int pad; Ret_83089B00 *(*f4)(void *, void *, unsigned, unsigned); } VT_83089B00;
+typedef struct Sub_83089B00 { VT_83089B00 *vt; } Sub_83089B00;
+typedef struct Hnd_83089B00 { int pad; float f4; int pad2; int fc; } Hnd_83089B00;
+typedef struct Disp_83089B00 { char pad[0x9ac]; void (*fn)(int, int, void *, void *, void *); } Disp_83089B00;
+typedef struct Ctx_83089B00 { int pad[2]; Sub_83089B00 *f8; Hnd_83089B00 *fc; void *f10; unsigned f14; int f18; int pad2; char f20[1]; } Ctx_83089B00;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-
-double fn_83089B00(int param_1,int param_2)
-
+double fn_83089B00(Ctx_83089B00 *param_1, char *param_2)
 {
-  int iVar1;
-  char *pcVar2;
-  int iVar3;
-  undefined1 auStack_30 [16];
-  
-  iVar3 = *(char *)(param_2 + 5) + param_2;
-  iVar1 = *(int *)(*(char *)(param_2 + 5) + param_2);
-  if ((iVar1 != 0) && (*(int *)(param_1 + 0x14) != iVar3)) {
-    pcVar2 = (char *)(**(code **)(**(int **)(param_1 + 8) + 4))
-                               (auStack_30,*(int **)(param_1 + 8),*(int *)(param_1 + 0x14),iVar3);
-    if (*pcVar2 != '\0') {
-      (**(code **)((uint)*(byte *)((*(int *)(param_1 + 0x18) + 0xd) * 0x20 + *(int *)(iVar1 + 0xc) +
-                                  *(int *)(param_1 + 0x20)) * 0x14 + *(int *)(param_1 + 0x20) +
-                  0x9ac))(*(undefined4 *)(param_1 + 0x14),iVar3,param_1 + 0x20,
-                          *(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x10));
+  char buf[16];
+  unsigned iVar3 = (unsigned)param_2 + param_2[5];
+  Hnd_83089B00 *h = *(Hnd_83089B00 **)iVar3;
+  Ctx_83089B00 *c = param_1;
+  if (h != 0 && c->f14 != iVar3) {
+    Ret_83089B00 *r = c->f8->vt->f4(buf, c->f8, c->f14, iVar3);
+    if (r->v != 0) {
+      unsigned char k = *(unsigned char *)((c->f18 + 0xd) * 0x20 + h->fc + *(int *)c->f20);
+      (*(void (**)(int, int, void *, void *, void *))((char *)*(int *)c->f20 + k * 0x14 + 0x9ac))(c->f14, iVar3, c->f20, c->fc, c->f10);
     }
   }
-  return (double)*(float *)(*(int *)(param_1 + 0xc) + 4);
+  return c->fc->f4;
 }

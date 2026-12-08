@@ -1,72 +1,93 @@
-extern int *piRam8326504c;
-extern unsigned int *puRam83265050;
-extern int fn_82FA5060();
-extern int fn_8304FAF0();
-extern int fn_83054FA0();
-extern int fn_830532E0();
-extern unsigned int lbl_831BC978;
-extern unsigned int uRam83265054;
+typedef struct Obj_8304F938 Obj_8304F938;
+typedef struct {
+    unsigned int pad[5];
+    unsigned int flags;
+} Desc_8304F938;
+typedef struct {
+    void *f0;
+    void *f4;
+    void *f8;
+    void *fc;
+    int (*init)(Obj_8304F938 *, Desc_8304F938 *, int);
+    void (*destroy)(Obj_8304F938 *);
+} ObjVt_8304F938;
+struct Obj_8304F938 { ObjVt_8304F938 *vt; };
+typedef struct {
+    Obj_8304F938 **first;
+    Obj_8304F938 **last;
+    unsigned int capacity;
+} Vec_8304F938;
+extern Vec_8304F938 lbl_8326504C;
+extern void *lbl_831BC978;
+extern unsigned char fn_8304FAF0(Vec_8304F938 *v, unsigned int extra);
+extern void *fn_82FA5060(void *heap, unsigned int size);
+extern Obj_8304F938 *fn_83054FA0(void *mem, int arg);
+extern Obj_8304F938 *fn_830532E0(void *mem, int arg);
 
-
-unsigned int fn_8304F938(unsigned __int64 param_1,int param_2,unsigned __int64 param_3)
-
+static __forceinline int findFree_8304F938(Vec_8304F938 *v, unsigned int count)
 {
-  unsigned int uVar1;
-  char cVar4;
-  unsigned __int64 uVar2;
-  int *piVar3;
-  unsigned int *puVar5;
-  int iVar6;
-  unsigned int uVar7;
+    unsigned int i;
+    for (i = 0; i < count; i++) {
+        if (v->first[i] == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
 
-  uVar7 = 0;
-  uVar1 = (int)puRam83265050 - (int)piRam8326504c >> 2;
-  piVar3 = piRam8326504c;
-  if (uVar1 != 0) {
-    do {
-      if (*piVar3 == 0) {
-        if (uVar7 != 0xffffffff) goto LAB_8304fa04;
-        break;
-      }
-      uVar7 = uVar7 + 1;
-      piVar3 = piVar3 + 1;
-    } while (uVar7 < uVar1);
-  }
-  puVar5 = puRam83265050;
-  if (((uVar1 < uRam83265054) ||
-      ((cVar4 = fn_8304FAF0(0xffffffff8326504c,1), cVar4 != '\0' &&
-       (puVar5 = puRam83265050, uVar1 < uRam83265054)))) &&
-     (puRam83265050 = puVar5 + 1, puVar5 != (unsigned int *)0x0)) {
-    *puVar5 = 0;
-    iVar6 = (int)puRam83265050 - (int)piRam8326504c;
-    puRam83265050[-1] = 0;
-    uVar7 = (iVar6 >> 2) - 1;
-LAB_8304fa04:
-    if ((*(unsigned int *)(param_2 + 0x14) & 1) == 0) {
-      if ((*(unsigned int *)(param_2 + 0x14) & 2) == 0) {
-        return 0xffffffff;
-      }
-      uVar2 = fn_82FA5060(lbl_831BC978,0xa8);
-      if ((uVar2 & 0xffffffff) == 0) {
-        return 0xffffffff;
-      }
-      piVar3 = (int *)fn_83054FA0(uVar2,param_3);
+static __forceinline Obj_8304F938 **expand_8304F938(Vec_8304F938 *v, unsigned int count)
+{
+    Obj_8304F938 **p;
+    if (count < v->capacity || (fn_8304FAF0(v, 1) && count < v->capacity)) {
+        p = v->last;
+        v->last = p + 1;
+        return p;
     }
-    else {
-      uVar2 = fn_82FA5060(lbl_831BC978,0xa0);
-      if ((uVar2 & 0xffffffff) == 0) {
-        return 0xffffffff;
-      }
-      piVar3 = (int *)fn_830532E0(uVar2,param_3);
+    return 0;
+}
+
+int fn_8304F938(void *unused, Desc_8304F938 *desc, int arg)
+{
+    Vec_8304F938 *v = &lbl_8326504C;
+    unsigned int count;
+    int index;
+    Obj_8304F938 **slot;
+    void *mem;
+    Obj_8304F938 *obj;
+
+    count = v->last - v->first;
+    index = findFree_8304F938(v, count);
+    if (index == -1) {
+        slot = expand_8304F938(v, count);
+        if (slot == 0) {
+            return -1;
+        }
+        *slot = 0;
+        index = (v->last - v->first) - 1;
+        v->last[-1] = 0;
     }
-    if (piVar3 != (int *)0x0) {
-      iVar6 = (**(int (***)())(*piVar3 + 0x10))(piVar3,param_2,uVar7);
-      if (iVar6 == 1) {
-        piRam8326504c[uVar7] = (int)piVar3;
-        return uVar7;
-      }
-      (**(int (***)())(*piVar3 + 0x14))(piVar3);
+    if (desc->flags & 1) {
+        mem = fn_82FA5060(lbl_831BC978, 0xa0);
+        if (mem == 0) {
+            return -1;
+        }
+        obj = fn_83054FA0(mem, arg);
+    } else if (desc->flags & 2) {
+        mem = fn_82FA5060(lbl_831BC978, 0xa8);
+        if (mem == 0) {
+            return -1;
+        }
+        obj = fn_830532E0(mem, arg);
+    } else {
+        return -1;
     }
-  }
-  return 0xffffffff;
+    if (obj == 0) {
+        return -1;
+    }
+    if (obj->vt->init(obj, desc, index) == 1) {
+        v->first[index] = obj;
+        return index;
+    }
+    obj->vt->destroy(obj);
+    return -1;
 }

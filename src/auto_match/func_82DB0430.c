@@ -1,81 +1,82 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
+typedef unsigned char undefined1;
+typedef unsigned char byte;
+typedef unsigned char undefined;
+typedef unsigned char bool;
 #define true 1
 #define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
+typedef unsigned short undefined2;
+typedef unsigned short ushort;
+typedef unsigned short word;
+typedef unsigned int undefined4;
+typedef unsigned int uint;
+typedef unsigned int dword;
+typedef unsigned int ulong;
+typedef unsigned __int64 undefined8;
+typedef unsigned __int64 ulonglong;
+typedef unsigned __int64 qword;
 typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef int (*code)();
+typedef unsigned char U8;
+typedef unsigned short U16;
+typedef unsigned int U32;
+typedef unsigned __int64 U64;
+typedef signed char S8;
+typedef signed short S16;
+typedef signed int S32;
+typedef __int64 S64;
+typedef struct { U64 lo, hi; } V16;
+typedef struct Info_82DB0430 { char pad[0x20]; short f20; } Info_82DB0430;
+typedef struct Cls_82DB0430 { char pad[0xc]; int kind; } Cls_82DB0430;
+typedef struct R4_82DB0430 { int v; } R4_82DB0430;
+typedef struct Disp_82DB0430 { void *s0; void *s1; void *s2; R4_82DB0430 (*f0c)(void *, void *, void *, void *); } Disp_82DB0430;
+typedef struct Sub_82DB0430 {
+  char pad0[8]; void *f8;
+  char pad1[0x8c - 0xc]; signed char f8c;
+  char pad2[0xcc - 0x8d]; int fcc;
+  char pad3[0xe8 - 0xd0]; unsigned char fe8;
+} Sub_82DB0430;
+typedef struct Obj_82DB0430 { Cls_82DB0430 *cls; char pad[0xc]; signed char adj; } Obj_82DB0430;
+typedef struct Tbl_82DB0430 { Disp_82DB0430 **tab; } Tbl_82DB0430;
+extern void fn_82D909F0(void *, Sub_82DB0430 *, Sub_82DB0430 *);
+extern Obj_82DB0430 *fn_82D7C6F8(Obj_82DB0430 *, char *, char *, int, char *);
+extern void fn_82D7C3D8(Obj_82DB0430 *, Obj_82DB0430 *, Tbl_82DB0430 *, int *, int *);
+extern void fn_82D7CE78(char *, Obj_82DB0430 *, Obj_82DB0430 *, Obj_82DB0430 *, Obj_82DB0430 *, unsigned char, int, Tbl_82DB0430 *);
 
-extern int fn_82D7C3D8();
-extern int fn_82D7C6F8();
-extern int fn_82D7CE78();
-extern void fn_82D909F0();
-
-/* WARNING: Inlined function: __savegprlr_24 */
-
-void fn_82DB0430(int *param_1,int *param_2,int *param_3)
-
+void fn_82DB0430(Obj_82DB0430 *a, Obj_82DB0430 *b, Tbl_82DB0430 *t)
 {
-  uint uVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  int iVar5;
-  int *piVar6;
-  int *piVar7;
-  undefined1 auStack_660 [4];
-  int iStack_65c;
-  undefined4 auStack_658 [2];
-  undefined1 auStack_650 [64];
-  undefined1 auStack_610 [64];
-  undefined1 auStack_5d0 [704];
-  undefined1 auStack_310 [712];
-  
-  iVar2 = (int)*(char *)(param_1 + 4) + (int)param_1;
-  iVar5 = (int)*(char *)(param_2 + 4) + (int)param_2;
-  if (((*(char *)(iVar2 + 0xe8) != '\x05') && (*(char *)(iVar5 + 0xe8) != '\x05')) &&
-     (*(int *)(iVar2 + 0xcc) != *(int *)(iVar5 + 0xcc))) {
-    fn_82D909F0(*(int *)(iVar2 + 8),iVar2,iVar5);
+  Sub_82DB0430 *sa = (Sub_82DB0430 *)((char *)a + a->adj);
+  Sub_82DB0430 *sb = (Sub_82DB0430 *)((char *)b + b->adj);
+  int info;
+  unsigned char flag;
+  int swapped;
+  int out;
+  char buf1[64];
+  char buf2[64];
+  char buf3[704];
+  char buf4[704];
+  Obj_82DB0430 *pa, *pb, *x, *y;
+  Disp_82DB0430 *d;
+
+  if (sa->fe8 != 5 && sb->fe8 != 5 && sa->fcc != sb->fcc) {
+    fn_82D909F0(sa->f8, sa, sb);
   }
-  if ((*(short *)(*(uint *)(iVar2 + 0xcc) + 0x20) != -1) ||
-     (uVar1 = *(uint *)(iVar5 + 0xcc), *(short *)(*(uint *)(iVar5 + 0xcc) + 0x20) == -1)) {
-    uVar1 = *(uint *)(iVar2 + 0xcc);
+  { int ua = sa->fcc; int ub = sb->fcc;
+    if (((Info_82DB0430 *)ua)->f20 != -1 || ((Info_82DB0430 *)ub)->f20 == -1) info = ua; else info = ub; }
+  flag = 0;
+  pa = a;
+  pb = b;
+  if (a->cls->kind == 0xf) pa = fn_82D7C6F8(a, buf1, buf3, 4, (char *)&flag);
+  if (b->cls->kind == 0xf) pb = fn_82D7C6F8(b, buf2, buf4, 4, (char *)&flag);
+  fn_82D7C3D8(pa, pb, t, &out, &swapped);
+  x = a;
+  y = pb;
+  if (swapped != 0) {
+    x = b;
+    b = a;
+    y = pa;
+    pa = pb;
   }
-  auStack_660[0] = 0;
-  piVar3 = param_1;
-  if (*(int *)(*param_1 + 0xc) == 0xf) {
-    piVar3 = (int *)fn_82D7C6F8(param_1,auStack_650,auStack_5d0,4,auStack_660);
-  }
-  piVar4 = param_2;
-  if (*(int *)(*param_2 + 0xc) == 0xf) {
-    piVar4 = (int *)fn_82D7C6F8(param_2,auStack_610,auStack_310,4,auStack_660);
-  }
-  fn_82D7C3D8(piVar3,piVar4,param_3,auStack_658,&iStack_65c);
-  piVar7 = param_1;
-  piVar6 = piVar4;
-  if (iStack_65c != 0) {
-    piVar7 = param_2;
-    param_2 = param_1;
-    piVar6 = piVar3;
-    piVar3 = piVar4;
-  }
-  piVar4 = *(int **)((*(char *)(iVar2 + 0x8c) * 8 + (int)*(char *)(iVar5 + 0x8c) + 3) * 4 + *param_3
-                    );
-  (**(code **)(*piVar4 + 0xc))(piVar4,piVar7,param_2,param_3);
-  fn_82D7CE78((ulonglong)uVar1 + 0x58,piVar7,piVar3,param_2,piVar6,auStack_660[0],auStack_658[0],
-              param_3);
-  return;
+  d = t->tab[sa->f8c * 8 + sb->f8c + 3];
+  d->f0c(d, x, b, t);
+  fn_82D7CE78((char *)info + 0x58, x, pa, b, y, flag, out, t);
 }

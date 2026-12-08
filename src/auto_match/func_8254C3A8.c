@@ -1,200 +1,182 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define NAN(x) ((x) != (x))
-extern float fRam8327fb48;
-extern int fn_8254C278();
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
-extern unsigned int iStack_a0;
-extern unsigned int lbl_8218E8FC;
-extern unsigned int lbl_82193AF0;
-extern unsigned int lbl_821954D8;
-extern unsigned int lbl_821954E0;
-extern unsigned int lbl_821955A8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8327FBA4;
-extern unsigned int lbl_8327FBA8;
-extern unsigned int lbl_8327FBAC;
-extern unsigned int lbl_8327FBB0;
-extern unsigned int lbl_8327FBB4;
-extern unsigned int uRam8327fb4c;
+/* Advances a crowd section: runs the timed wave across its members, starts the members whose
+   reaction timer ran out, finishes their animation blends and moves every member's two
+   animation cursors on by the elapsed whole steps. */
+void __dcbt(int offset, const void *base);
 
+typedef struct Clip_8254C3A8 {
+    int unused0;
+    int length; /* 0x04 */
+    char pad08[0x10];
+} Clip_8254C3A8;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Member_8254C3A8 {
+    char pad00[0x18];
+    int clip;         /* 0x18 */
+    int position;     /* 0x1c */
+    int nextPosition; /* 0x20 */
+    float blend;      /* 0x24 */
+    int nextClip;     /* 0x28 */
+    char pad2c[0x8];
+    int blending; /* 0x34 */
+    char pad38[0x8];
+    float blendTime;  /* 0x40 */
+    float blendStart; /* 0x44 */
+    float timer;      /* 0x48 */
+    int pending;      /* 0x4c */
+    float wavePoint;  /* 0x50 */
+    int waved;        /* 0x54 */
+    char pad58[0x8];
+} Member_8254C3A8;
 
-void fn_8254C3A8(void)
+typedef struct MemberVector_8254C3A8 {
+    Member_8254C3A8 *begin; /* 0x00 */
+    Member_8254C3A8 *end;   /* 0x04 */
+} MemberVector_8254C3A8;
 
+typedef struct Clock_8254C3A8 {
+    char pad000[0x82c];
+    float time; /* 0x82c */
+} Clock_8254C3A8;
+
+typedef struct Self_8254C3A8 {
+    Clock_8254C3A8 *clock;         /* 0x000 */
+    void *match;                   /* 0x004 */
+    MemberVector_8254C3A8 members; /* 0x008 */
+    char pad010[0x18];
+    Clip_8254C3A8 *clips; /* 0x028 */
+    char pad02c[0xb4];
+    int waving;        /* 0x0e0 */
+    float waveStart;   /* 0x0e4 */
+    float waveTime;    /* 0x0e8 */
+    int waveDirection; /* 0x0ec */
+    char pad0f0[0xdc];
+    int mood; /* 0x1cc */
+    char pad1d0[0x10];
+    float reactionBlend; /* 0x1e0 */
+    int phase;           /* 0x1e4 */
+} Self_8254C3A8;
+
+typedef struct Tuning_8254C3A8 {
+    char pad00[0x48];
+    float waveBlend; /* 0x48 */
+    float waveHold;  /* 0x4c */
+    char pad50[0x54];
+    float reactions[5]; /* 0xa4 */
+} Tuning_8254C3A8;
+
+extern Tuning_8254C3A8 lbl_8327FB00;
+
+extern void fn_8254C278(Self_8254C3A8 *self, Member_8254C3A8 *member, int reaction, float time, float blend);
+
+static __forceinline unsigned int Size(const MemberVector_8254C3A8 *vector)
 {
-  int iVar1;
-  float fVar2;
-  int iVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  int iVar7;
-  unsigned int uVar8;
-  int iVar10;
-  __int64 lVar9;
-  unsigned int uVar11;
-  int iVar12;
-  unsigned int *puVar13;
-  int iVar14;
-  double dVar15;
-  double dVar16;
-  double extraout_f1;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  int aiStack_b0 [4];
-  int iStack_a0;
-  
-  piVar6 = (int *)fn_82F6A53C();
-  dVar18 = (double)*(float *)(*piVar6 + 0x82c);
-  dVar20 = (double)lbl_821CA460;
-  iVar10 = piVar6[0x79] - (int)(extraout_f1 * (double)lbl_821954E0);
-  iVar1 = iVar10 / 0x8235;
-  piVar6[0x79] = iVar10 % 0x8235;
-  dVar17 = extraout_f1;
-  if (piVar6[0x38] != 0) {
-    dVar22 = (double)((float)(dVar18 - (double)(float)piVar6[0x39]) / (float)piVar6[0x3a]);
-    if (dVar22 <= dVar20) {
-      if (piVar6[0x3b] == 1) {
-        dVar22 = (double)(float)(dVar20 - dVar22);
-      }
-      uVar11 = 0;
-      if ((piVar6[3] - piVar6[2]) / 0x60 != 0) {
-        iVar10 = 0;
-        do {
-          iVar14 = iVar10 + piVar6[2];
-          if (piVar6[0x3b] == 1) {
-            if (dVar22 < (double)*(float *)(iVar14 + 0x50)) goto code_r0x8254c5b0;
-code_r0x8254c500:
-            bVar4 = false;
-          }
-          else {
-            if (dVar22 <= (double)*(float *)(iVar14 + 0x50)) goto code_r0x8254c500;
-code_r0x8254c5b0:
-            bVar4 = true;
-          }
-          if ((bVar4) && (*(int *)(iVar14 + 0x54) == 0)) {
-            fn_8254C278(dVar18,(double)fRam8327fb48,piVar6,iVar14,3);
-            *(unsigned int *)(iVar14 + 0x4c) = 1;
-            uVar5 = uRam8327fb4c;
-            *(unsigned int *)(iVar14 + 0x54) = 1;
-            *(unsigned int *)(iVar14 + 0x48) = uVar5;
-          }
-          uVar11 = uVar11 + 1;
-          iVar10 = iVar10 + 0x60;
-        } while (uVar11 < (unsigned int)((piVar6[3] - piVar6[2]) / 0x60));
-      }
-    }
-    else {
-      uVar11 = 0;
-      if ((piVar6[3] - piVar6[2]) / 0x60 != 0) {
-        iVar10 = 0;
-        do {
-          uVar11 = uVar11 + 1;
-          iVar14 = iVar10 + piVar6[2];
-          iVar10 = iVar10 + 0x60;
-          *(unsigned int *)(iVar14 + 0x54) = 0;
-        } while (uVar11 < (unsigned int)((piVar6[3] - piVar6[2]) / 0x60));
-      }
-      piVar6[0x38] = 0;
-    }
-  }
-  iVar10 = 0;
-  puVar13 = (unsigned int *)(piVar6 + 2);
-  lVar9 = 0;
-  while( true ) {
-    uVar11 = (int)(piVar6[3] - *puVar13) / 0x60;
-    uVar8 = uVar11;
-    if (7 < (int)uVar11) {
-      uVar8 = 8;
-    }
-    if ((int)uVar8 <= iVar10) break;
-    dataCacheBlockTouch(lVar9 + (unsigned __int64)*puVar13);
-    iVar10 = iVar10 + 1;
-    lVar9 = lVar9 + 0x60;
-  }
-  uVar8 = 0;
-  if (uVar11 != 0) {
-    dVar21 = (double)lbl_821955A8;
-    lVar9 = 0;
-    dVar22 = (double)lbl_8218E8FC;
-    dVar19 = (double)lbl_82193AF0;
-    dVar23 = (double)ltcg_pool_0_0f;
-    do {
-      if (uVar8 + 8 < uVar11) {
-        dataCacheBlockTouch(lVar9 + (unsigned __int64)*puVar13 + 0x300);
-      }
-      uVar11 = *puVar13;
-      iVar10 = (int)(lVar9 + (unsigned __int64)uVar11);
-      if (*(int *)(iVar10 + 0x34) == 0) {
-        if ((*(int *)(iVar10 + 0x4c) != 0) &&
-           (fVar2 = (float)((double)*(float *)(iVar10 + 0x48) - dVar17),
-           *(float *)(iVar10 + 0x48) = fVar2, (double)fVar2 <= dVar23)) {
-          *(float *)(iVar10 + 0x48) = (float)dVar23;
-          *(unsigned int *)(iVar10 + 0x4c) = 0;
-          if (piVar6[1] == 0) {
-            iVar14 = 0;
-          }
-          else {
-            iStack_a0 = (int)lbl_8327FBB4;
-            aiStack_b0[0] = (int)lbl_8327FBA4;
-            aiStack_b0[1] = (int)lbl_8327FBA8;
-            aiStack_b0[3] = (int)lbl_8327FBB0;
-            aiStack_b0[2] = (int)lbl_8327FBAC;
-            dVar16 = (double)(__int64)(aiStack_b0[piVar6[0x73]] + -1);
-            dVar15 = dVar23;
-            if ((dVar23 <= dVar16) && (dVar15 = dVar16, dVar21 < dVar16)) {
-              dVar15 = dVar21;
-            }
-            iVar14 = (int)((double)(float)(dVar15 * dVar19) * dVar22);
-          }
-          fn_8254C278(dVar18,(double)(float)piVar6[0x78],piVar6,lVar9 + (unsigned __int64)uVar11,iVar14);
-        }
-      }
-      else {
-        dVar15 = (double)((float)(dVar18 - (double)*(float *)(iVar10 + 0x44)) /
-                         *(float *)(iVar10 + 0x40));
-        if (*(float *)(&lbl_821954D8 +
-                      ((unsigned int)(unsigned char)((dVar15 < dVar23) << 2) |
-                      (unsigned int)(NAN(dVar15) || NAN(dVar23)) << 2)) < 0.0) {
-          dVar15 = dVar23;
-        }
-        dVar16 = dVar20;
-        if (*(float *)(&lbl_821954D8 +
-                      ((unsigned int)(unsigned char)(((double)(float)(dVar15 - dVar20) < dVar23) << 2) |
-                      (unsigned int)(NAN((double)(float)(dVar15 - dVar20)) || NAN(dVar23)) << 2)) < 0.0) {
-          dVar16 = dVar15;
-        }
-        *(float *)(iVar10 + 0x24) = (float)dVar16;
-        if (dVar20 <= dVar16) {
-          *(float *)(iVar10 + 0x24) = (float)dVar23;
-          *(unsigned int *)(iVar10 + 0x34) = 0;
-          *(unsigned int *)(iVar10 + 0x18) = *(unsigned int *)(iVar10 + 0x28);
-          *(unsigned int *)(iVar10 + 0x1c) = *(unsigned int *)(iVar10 + 0x20);
-        }
-      }
-      uVar8 = uVar8 + 1;
-      iVar14 = piVar6[10];
-      lVar9 = lVar9 + 0x60;
-      iVar7 = *(int *)(iVar10 + 0x1c) + iVar1;
-      iVar3 = *(int *)(*(int *)(iVar10 + 0x18) * 0x18 + iVar14 + 4);
-      iVar12 = *(int *)(iVar10 + 0x20) + iVar1;
-      *(int *)(iVar10 + 0x1c) = iVar7 - (iVar7 / iVar3) * iVar3;
-      iVar14 = *(int *)(*(int *)(iVar10 + 0x28) * 0x18 + iVar14 + 4);
-      *(int *)(iVar10 + 0x20) = iVar12 - (iVar12 / iVar14) * iVar14;
-      uVar11 = (int)(piVar6[3] - *puVar13) / 0x60;
-    } while (uVar8 < uVar11);
-  }
-  fn_82F6A588();
-  return;
+    const Member_8254C3A8 *last = vector->end;
+    const Member_8254C3A8 *first = vector->begin;
+
+    return last - first;
 }
 
+static __forceinline unsigned char Reached(int direction, float t, float point)
+{
+    if (direction == 1) {
+        return t < point;
+    }
+    return t > point;
+}
+
+static __forceinline float Clamp01(float v)
+{
+    v = v >= 0.0f ? v : 0.0f;
+    return v - 1.0f >= 0.0f ? 1.0f : v;
+}
+
+void fn_8254C3A8(Self_8254C3A8 *self, float dt)
+{
+    float time = self->clock->time;
+    int phase = self->phase + (int)(dt * 1.0e+06f);
+    int steps = phase / 0x8235;
+    MemberVector_8254C3A8 *members;
+    Member_8254C3A8 *member;
+    unsigned int i;
+    int j;
+
+    self->phase = phase % 0x8235;
+    if (self->waving != 0) {
+        float t = (time - self->waveStart) / self->waveTime;
+
+        if (t > 1.0f) {
+            members = &self->members;
+            for (i = 0; i < Size(members); i++) {
+                members->begin[i].waved = 0;
+            }
+            self->waving = 0;
+        } else {
+            if (self->waveDirection == 1) {
+                t = 1.0f - t;
+            }
+            members = &self->members;
+            for (i = 0; i < Size(members); i++) {
+                member = &members->begin[i];
+                if (Reached(self->waveDirection, t, member->wavePoint) && member->waved == 0) {
+                    fn_8254C278(self, member, 3, time, lbl_8327FB00.waveBlend);
+                    member->pending = 1;
+                    member->timer = lbl_8327FB00.waveHold;
+                    member->waved = 1;
+                }
+            }
+        }
+    }
+    members = &self->members;
+    for (j = 0; j < ((int)Size(members) < 8 ? (int)Size(members) : 8); j++) {
+        __dcbt(0, &members->begin[j]);
+    }
+    for (i = 0; i < Size(members); i++) {
+        Clip_8254C3A8 *clips;
+
+        if (i + 8 < Size(members)) {
+            __dcbt(0x300, &members->begin[i]);
+        }
+        member = &members->begin[i];
+        if (member->blending != 0) {
+            member->blend = Clamp01((time - member->blendStart) / member->blendTime);
+            if (member->blend >= 1.0f) {
+                member->blend = 0.0f;
+                member->blending = 0;
+                member->clip = member->nextClip;
+                member->position = member->nextPosition;
+            }
+        } else if (member->pending != 0) {
+            member->timer -= dt;
+            if (member->timer <= 0.0f) {
+                int reaction;
+
+                member->timer = 0.0f;
+                member->pending = 0;
+                if (self->match != 0) {
+                    int counts[5];
+                    float count;
+
+                    counts[0] = (int)lbl_8327FB00.reactions[0];
+                    counts[1] = (int)lbl_8327FB00.reactions[1];
+                    counts[2] = (int)lbl_8327FB00.reactions[2];
+                    counts[3] = (int)lbl_8327FB00.reactions[3];
+                    counts[4] = (int)lbl_8327FB00.reactions[4];
+                    count = (float)(counts[self->mood] - 1);
+                    if (count < 0.0f) {
+                        count = 0.0f;
+                    } else if (count > 99.0f) {
+                        count = 99.0f;
+                    }
+                    count = count * 0.01f;
+                    reaction = (int)(count * 4.0f);
+                } else {
+                    reaction = 0;
+                }
+                fn_8254C278(self, member, reaction, time, self->reactionBlend);
+            }
+        }
+        clips = self->clips;
+        member->position = (member->position + steps) % clips[member->clip].length;
+        member->nextPosition = (member->nextPosition + steps) % clips[member->nextClip].length;
+    }
+}

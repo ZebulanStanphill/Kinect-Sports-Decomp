@@ -1,18 +1,23 @@
-void fn_82838F00(unsigned __int64 *param_1,unsigned int param_2,unsigned int *param_3)
+typedef struct Vec4_82838F00 {
+    float x, y, z, w;
+} Vec4_82838F00;
 
+typedef struct Device_82838F00 {
+    unsigned __int64 dirtyConstants[2];
+    char pad10[0x770];
+    Vec4_82838F00 constants[256];
+} Device_82838F00;
+
+void fn_82838F00(Device_82838F00 *self, unsigned int reg, const float *v)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  uVar1 = param_3[1];
-  uVar2 = param_3[2];
-  uVar3 = param_3[3];
-  *(unsigned int *)(param_1 + (param_2 + 0x78) * 2) = *param_3;
-  *(unsigned int *)(param_1 + param_2 * 2 + 0xf1) = uVar2;
-  *(unsigned int *)((int)param_1 + param_2 * 0x10 + 0x78c) = uVar3;
-  *(unsigned int *)((int)param_1 + param_2 * 0x10 + 0x784) = uVar1;
-  *param_1 = 0x8000000000000000U >> ((unsigned __int64)(param_2 >> 2) & 0x7f) | *param_1;
-  return;
+    float x, y, z, w;
+    x = v[0];
+    w = v[3];
+    y = v[1];
+    z = v[2];
+    self->constants[reg].x = x;
+    self->constants[reg].y = y;
+    self->constants[reg].z = z;
+    self->constants[reg].w = w;
+    self->dirtyConstants[0] |= 0x8000000000000000ULL >> (reg >> 2);
 }
-

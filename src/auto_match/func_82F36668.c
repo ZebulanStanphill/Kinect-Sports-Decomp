@@ -1,65 +1,65 @@
-extern int fn_82F35400();
-extern unsigned int uStack_70;
+struct Obj_82F36668;
+typedef struct EVT_82F36668 {
+  int f0, f4, f8;
+  void (*fc)(void *self, unsigned v);
+  void (*f10)(void *self, unsigned *out);
+  int f14;
+  int (*f18)(void *self, __int64 *out);
+} EVT_82F36668;
+typedef struct Elem_82F36668 { EVT_82F36668 *vt; } Elem_82F36668;
+typedef struct VT_82F36668 {
+  int f0, f4, f8, fc, f10;
+  int (*f14)(struct Obj_82F36668 *self, __int64 *out, int z);
+} VT_82F36668;
+typedef struct Obj_82F36668 {
+  VT_82F36668 *vt;
+  int pad4, pad8;
+  unsigned fc;
+  char pad[0x5c - 0x10];
+  char tab[0x68];
+  unsigned fc4;
+} Obj_82F36668;
+extern void fn_82F35400(void *tab, unsigned idx, void *out);
 
-
-unsigned __int64 fn_82F36668(int *param_1,int param_2,__int64 *param_3)
-
+int fn_82F36668(Obj_82F36668 *o, unsigned key, __int64 *out)
 {
-  unsigned int uVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uStack_70;
-  int *piStack_6c;
-  int *piStack_68;
-  unsigned int *puStack_64;
-  unsigned int *puStack_60;
-  unsigned int *puStack_5c;
-  unsigned int * apuStack_58;
-  __int64 lStack_50;
-  __int64 alStack_48 [1];
-  
-  if (param_1[3] == 0) {
-    uVar2 = 0xffffffffc00d36b6;
-  }
-  else if ((param_2 == 0) || (param_3 == (__int64 *)0x0)) {
-    uVar2 = 0xffffffff80070057;
-  }
-  else {
-    lStack_50 = 0;
-    uVar2 = (**(int (***)())(*param_1 + 0x14))(param_1,&lStack_50,0);
-    if (-1 < (int)uVar2) {
-      uVar1 = param_1[0x31];
-      uVar4 = 0;
-      if (uVar1 != 0) {
-        param_1 = param_1 + 0x17;
-        do {
-          fn_82F35400(param_1,uVar4,&piStack_6c);
-          if (*piStack_6c == param_2) {
-            *param_3 = lStack_50;
-            return 0;
-          }
-          fn_82F35400(param_1,uVar4,&piStack_68);
-          if (*piStack_68 != 0) {
-            uStack_70 = 0;
-            fn_82F35400(param_1,uVar4,&puStack_64);
-            (**(int (***)())(*(int *)*puStack_64 + 0x10))((int *)*puStack_64,&uStack_70);
-            fn_82F35400(param_1,uVar4,&puStack_60);
-            (**(int (***)())(*(int *)*puStack_60 + 0xc))((int *)*puStack_60,uStack_70 | 1);
-            fn_82F35400(param_1,uVar4,&puStack_5c);
-            iVar3 = (**(int (***)())(*(int *)*puStack_5c + 0x18))((int *)*puStack_5c,alStack_48);
-            if (-1 < iVar3) {
-              lStack_50 = alStack_48[0] + lStack_50;
-            }
-            fn_82F35400(param_1,uVar4,&apuStack_58);
-            (**(int (***)())(*(int *)*apuStack_58 + 0xc))((int *)*apuStack_58,uStack_70);
-          }
-          uVar4 = uVar4 + 1;
-        } while ((uVar4 & 0xffffffff) < (unsigned __int64)uVar1);
+  __int64 total;
+  __int64 tmp;
+  unsigned flags;
+  unsigned t;
+  Elem_82F36668 **e;
+  int hr;
+  unsigned n;
+  unsigned i;
+  unsigned *kp;
+  if (o->fc == 0) return (int)0xC00D36B6;
+  if (key == 0 || out == 0) return (int)0x80070057;
+  total = 0;
+  hr = o->vt->f14(o, &total, 0);
+  if (hr >= 0) {
+    n = o->fc4;
+    for (i = 0; i < n; i++) {
+      Elem_82F36668 **e1, **e2, **e3, **e4, **e5;
+      fn_82F35400(o->tab, i, &kp);
+      if (*kp == key) {
+        *out = total;
+        return 0;
       }
-      uVar2 = 0xffffffffc00d3a9c;
+      fn_82F35400(o->tab, i, &e1);
+      if (*(unsigned *)e1 != 0) {
+        flags = 0;
+        fn_82F35400(o->tab, i, &e2);
+        (*e2)->vt->f10(*e2, &flags);
+        fn_82F35400(o->tab, i, &e3);
+        t = flags | 1;
+        (*e3)->vt->fc(*e3, t);
+        fn_82F35400(o->tab, i, &e4);
+        if ((*e4)->vt->f18(*e4, &tmp) >= 0) total = total + tmp;
+        fn_82F35400(o->tab, i, &e5);
+        (*e5)->vt->fc(*e5, flags);
+      }
     }
+    return (int)0xC00D3A9C;
   }
-  return uVar2;
+  return hr;
 }
-
