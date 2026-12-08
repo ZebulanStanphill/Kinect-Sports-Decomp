@@ -1,185 +1,208 @@
-extern int fn_82AB15D0();
-extern int fn_82AB18A8();
-extern int fn_82AB4D18();
-extern int fn_82AB8730();
-extern int fn_82AB9A50();
-extern int fn_82ABA458();
-extern int fn_82B693B0();
-extern int fn_82B69840();
-extern int fn_82B6AB18();
-extern int fn_82B6AC48();
-extern int fn_82B6B968();
-extern int fn_82B6BB00();
-extern int fn_82B6BC98();
-extern int fn_82B6CB80();
-extern int fn_82B6DB00();
-extern int fn_82B6DE98();
-extern int fn_82F68CC0();
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+#include <string.h>
 
+typedef struct {
+    int f0;
+    int key;
+    int dwEnable;
+} DebugEntry;
 
-int fn_82AB87B8(int *param_1,int param_2)
+typedef struct {
+    unsigned int words[5];
+} TableRow;
 
+typedef struct {
+    int f0;
+    int f4;
+    int f8;
+    int f0c;
+} GlobalInfo;
+
+typedef struct {
+    unsigned int u32ChipFamily;                     /* 0x00 */
+    unsigned int f04;                               /* 0x04 */
+    unsigned int flags;                             /* 0x08 */
+    unsigned int f0c;                               /* 0x0c */
+    void *hClient;                                  /* 0x10 */
+    void *(*AllocateSysMem)(void *, unsigned int);  /* 0x14 */
+    void *FreeSysMem;                               /* 0x18 */
+    void *f1c;                                      /* 0x1c */
+    void *f20;                                      /* 0x20 */
+    void (*QueryRegistryValue)(void *, int, int *); /* 0x24 */
+    void *f28;                                      /* 0x28 */
+    void *f2c;                                      /* 0x2c */
+    void *f30;                                      /* 0x30 */
+    void *f34;                                      /* 0x34 */
+    void *f38;                                      /* 0x38 */
+    void *f3c;                                      /* 0x3c */
+    void *f40;                                      /* 0x40 */
+    void *f44;                                      /* 0x44 */
+} ClientInterface;
+
+typedef struct {
+    ClientInterface client; /* 0x00..0x47 */
+    void *f48;              /* 0x48 */
+    int f4c;                /* 0x4c */
+    void *pProgramStore;    /* 0x50 */
+    void *pShaderStore;     /* 0x54 */
+    void *pPostProcessor;   /* 0x58 */
+    void *pRegistry;        /* 0x5c */
+    void *pCompiler;        /* 0x60 */
+    void *pStateCache;      /* 0x64 */
+    void *f68;              /* 0x68 */
+    void *pPreprocessor;    /* 0x6c */
+    void *pOListFactory;    /* 0x70 */
+    void *pIntListFactory;  /* 0x74 */
+    void *pObjListFactory;  /* 0x78 */
+    char f7c[0x4c];         /* 0x7c..0xc7 */
+    void *pTxServer;        /* 0xc8 */
+    TableRow table[5];      /* 0xcc..0x12f */
+    int f130;               /* 0x130 */
+    int f134;               /* 0x134 */
+} SSMDevice;
+
+typedef struct {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned int f08;
+    unsigned int f0c;
+    unsigned int f10;
+    unsigned int f14;
+    unsigned int f18;
+    unsigned int f1c;
+} TxConfig;
+
+extern DebugEntry lbl_83160578[15];
+extern TableRow lbl_83160C90[5];
+extern GlobalInfo lbl_8316D918;
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, unsigned int);
+extern void fn_82AB18A8(void *, void *, void *, void *, void *, void *, void *, void *);
+extern void *fn_82AB4D18(void *, void *, void *, int);
+extern void fn_82AB8730(void *);
+extern void *fn_82AB9A50(void *, void *, void *, void *, int);
+extern void *fn_82ABA458(void *, void *, void *, void *, void *, void *, void *, void *, unsigned int);
+extern void *fn_82B693B0(void *, void *, void *, void *, void *);
+extern void *fn_82B69840(void *, void *, void *, void *);
+extern void *fn_82B6AB18(void *, void *, void *, void *, void *, void *, unsigned int);
+extern void *fn_82B6AC48(void *, void *, void *, void *, void *, void *, void *, void *);
+extern void *fn_82B6B968(void *, void *, void *, int, int);
+extern void *fn_82B6BB00(void *, void *, void *, int, int);
+extern void *fn_82B6BC98(void *, void *, void *, int, int);
+extern void *fn_82B6CB80(void *, void *, void *, void *, void *);
+extern void *fn_82B6DB00(void *, void *, void *, void *, void *, void *, void *, void *, void *, void *, int,
+                         int);
+extern void *fn_82B6DE98(TxConfig *, ClientInterface *);
+
+#define SSM_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"                       \
+    "interface\\ssmdevice.cpp"
+#define SSM_ASSERT(cond, str, line)                                                                          \
+    if (!(cond)) {                                                                                           \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", (str), SSM_FILE, (line));                             \
+    }
+
+SSMDevice *fn_82AB87B8(ClientInterface *pClientInterface, unsigned int param_2)
 {
-  int iVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar1;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  int iVar6;
-  int iVar7;
-  __int64 lVar8;
-  int *piVar9;
-  __int64 lVar10;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  
-  if ((((param_2 == 0xd) || (param_2 == 0xb)) && (param_1 != (int *)0x0)) && (param_1[10] != 0)) {
-    fn_82AB18A8(param_1[4],param_1[10],param_1[0xc],param_1[0xd],param_1[0xe],param_1[0xf],
-                    param_1[0x10],param_1[0x11]);
-    if (param_1[9] == 0) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7318,0xffffffff820d7090,0x123);
-    }
-    if (param_1[9] != 0) {
-      lVar8 = 0xf;
-      piVar9 = (int *)0x83160580;
-      do {
-        (*(int (**)())param_1[9])(param_1[4],piVar9[-1],piVar9);
-        iVar2 = *piVar9;
-        if (((iVar2 != 1) && (iVar2 != 2)) && (iVar2 != 0)) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7290,0xffffffff820d7090,0x132);
-        }
-        lVar8 = lVar8 + -1;
-        piVar9 = piVar9 + 3;
-      } while (lVar8 != 0);
-    }
-    if (*param_1 != 0x32) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7260,0xffffffff820d7090,0x139);
-    }
-    if (param_1[5] == 0) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d723c,0xffffffff820d7090,0x13c);
-    }
-    if (param_1[6] == 0) {
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d721c,0xffffffff820d7090,0x13d);
-    }
-    if ((((int (**)())param_1[5] != (int (**)())0x0) && (param_1[6] != 0)) &&
-       (iVar2 = (*(int (**)())param_1[5])(param_1[4],0x138), iVar2 != 0)) {
-      iVar7 = iVar2 + 0xcc;
-      iVar6 = -0x7ce9f370;
-      lVar8 = 5;
-      do {
-        puVar5 = (unsigned int *)(iVar6 + -4);
-        puVar4 = (unsigned int *)(iVar7 + -4);
-        lVar10 = 5;
-        do {
-          puVar5 = puVar5 + 1;
-          puVar4 = puVar4 + 1;
-          *puVar4 = *puVar5;
-          lVar10 = lVar10 + -1;
-        } while (lVar10 != 0);
-        lVar8 = lVar8 + -1;
-        iVar7 = iVar7 + 0x14;
-        iVar6 = iVar6 + 0x14;
-      } while (lVar8 != 0);
-      *(unsigned int *)(iVar2 + 0x130) = 10;
-      *(unsigned int *)(iVar2 + 0x134) = 10;
-      *(unsigned int *)(iVar2 + 0x4c) = 0;
-      fn_82F68CC0(iVar2,param_1,0x48);
-      uVar3 = fn_82B6B968(param_1[4],param_1[5],param_1[6],1000,100);
-      *(unsigned int *)(iVar2 + 0x70) = uVar3;
-      uVar3 = fn_82B6BB00(param_1[4],param_1[5],param_1[6],1000,100);
-      *(unsigned int *)(iVar2 + 0x74) = uVar3;
-      uVar3 = fn_82B6BC98(param_1[4],param_1[5],param_1[6],10,100);
-      *(unsigned int *)(iVar2 + 0x78) = uVar3;
-      if (*(int *)(iVar2 + 0x70) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7204,0xffffffff820d7090,0x17e);
-      }
-      if (*(int *)(iVar2 + 0x74) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d71e8,0xffffffff820d7090,0x17f);
-      }
-      if (*(int *)(iVar2 + 0x78) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d71cc,0xffffffff820d7090,0x180);
-      }
-      uVar3 = fn_82B69840(param_1[4],param_1[5],param_1[6],param_1[9]);
-      *(unsigned int *)(iVar2 + 0x5c) = uVar3;
-      fn_82AB8730(iVar2 + 0x7c);
-      uVar3 = fn_82AB4D18(param_1[4],param_1[5],param_1[6],10);
-      *(unsigned int *)(iVar2 + 0x48) = uVar3;
-      uStack_60 = 0;
-      uStack_54 = 0x20;
-      uStack_58 = 0x100;
-      uStack_5c = 5;
-      uStack_50 = 0x1000;
-      uStack_4c = 0x100;
-      uStack_48 = 0x40;
-      uStack_44 = 0x100;
-      uVar1 = fn_82B6DE98(&uStack_60,param_1);
-      *(int *)(iVar2 + 200) = (int)uVar1;
-      uVar3 = fn_82B6DB00(param_1[4],param_1[5],param_1[6],param_1[7],param_1[8],uVar1,
-                                *(unsigned int *)(iVar2 + 0x5c),*(unsigned int *)(iVar2 + 0x70));
-      *(unsigned int *)(iVar2 + 0x50) = uVar3;
-      uVar3 = fn_82AB9A50(param_1[4],param_1[5],param_1[6],*(unsigned int *)(iVar2 + 0x70),
-                                *(unsigned int *)(iVar2 + 0x134));
-      *(unsigned int *)(iVar2 + 0x54) = uVar3;
-      uVar3 = fn_82B6AB18(param_1[4],param_1[5],param_1[6],*(unsigned int *)(iVar2 + 0x5c),
-                                *(unsigned int *)(iVar2 + 0x50),*(unsigned int *)(iVar2 + 200),
-                                *(unsigned int *)(iVar2 + 8) & 1);
-      *(unsigned int *)(iVar2 + 0x58) = uVar3;
-      uVar1 = fn_82B6CB80(param_1[4],param_1[5],param_1[6],*(unsigned int *)(iVar2 + 0x54),
-                                *(unsigned int *)(iVar2 + 0x5c));
-      *(int *)(iVar2 + 0x68) = (int)uVar1;
-      uVar1 = fn_82ABA458(param_1[4],param_1[5],param_1[6],*(unsigned int *)(iVar2 + 0x50),
-                                *(unsigned int *)(iVar2 + 0x54),uVar1,*(unsigned int *)(iVar2 + 200),
-                                *(unsigned int *)(iVar2 + 0x5c));
-      *(int *)(iVar2 + 0x60) = (int)uVar1;
-      uVar1 = fn_82B6AC48(param_1[4],param_1[5],param_1[6],uVar1,*(unsigned int *)(iVar2 + 0x50)
-                                ,*(unsigned int *)(iVar2 + 0x58),*(unsigned int *)(iVar2 + 0x74),
-                                *(unsigned int *)(iVar2 + 0x70));
-      *(int *)(iVar2 + 100) = (int)uVar1;
-      uVar3 = fn_82B693B0(param_1[4],param_1[5],param_1[6],uVar1,*(unsigned int *)(iVar2 + 0x5c)
-                               );
-      *(unsigned int *)(iVar2 + 0x6c) = uVar3;
-      if (*(int *)(iVar2 + 0x5c) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d71b8,0xffffffff820d7090,0x1e7);
-      }
-      if (*(int *)(iVar2 + 0x60) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d71a4,0xffffffff820d7090,0x1e8);
-      }
-      if (*(int *)(iVar2 + 0x58) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d718c,0xffffffff820d7090,0x1e9);
-      }
-      if (*(int *)(iVar2 + 0x6c) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7174,0xffffffff820d7090,0x1ea);
-      }
-      if (*(int *)(iVar2 + 0x50) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d715c,0xffffffff820d7090,0x1eb);
-      }
-      if (*(int *)(iVar2 + 0x54) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7144,0xffffffff820d7090,0x1ec);
-      }
-      if (*(int *)(iVar2 + 100) == 0) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d712c,0xffffffff820d7090,0x1ed);
-      }
-      if (*(int *)(iVar2 + 200) != 0) {
-        return iVar2;
-      }
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d7118,0xffffffff820d7090,0x1ee);
-      return iVar2;
-    }
-  }
-  return 0;
-}
+    SSMDevice *pSSMDev;
+    TxConfig txCfg;
+    unsigned int i;
 
+    if ((param_2 == 0xd || param_2 == 0xb) && pClientInterface != 0 && pClientInterface->f28 != 0) {
+        fn_82AB18A8(pClientInterface->hClient, pClientInterface->f28, pClientInterface->f30,
+                    pClientInterface->f34, pClientInterface->f38, pClientInterface->f3c,
+                    pClientInterface->f40, pClientInterface->f44);
+        SSM_ASSERT(pClientInterface->QueryRegistryValue, "pClientInterface->QueryRegistryValue", 0x123);
+        if (pClientInterface->QueryRegistryValue != 0) {
+            for (i = 0; i < 15; i++) {
+                pClientInterface->QueryRegistryValue(pClientInterface->hClient, lbl_83160578[i].key,
+                                                     &lbl_83160578[i].dwEnable);
+                SSM_ASSERT(lbl_83160578[i].dwEnable == 1 || lbl_83160578[i].dwEnable == 2 ||
+                               lbl_83160578[i].dwEnable == 0,
+                           "(gSSMDebugTable[i].dwEnable == E_TO_SCREEN) || "
+                           "(gSSMDebugTable[i].dwEnable == E_TO_FILE) || "
+                           "(gSSMDebugTable[i].dwEnable == E_NO_OUTPUT)",
+                           0x132);
+            }
+        }
+        SSM_ASSERT(pClientInterface->u32ChipFamily == 0x32, "pClientInterface->u32ChipFamily == FAMILY_R400",
+                   0x139);
+        SSM_ASSERT(pClientInterface->AllocateSysMem, "pClientInterface->AllocateSysMem", 0x13c);
+        SSM_ASSERT(pClientInterface->FreeSysMem, "pClientInterface->FreeSysMem", 0x13d);
+        if (pClientInterface->AllocateSysMem != 0 && pClientInterface->FreeSysMem != 0) {
+            pSSMDev =
+                (SSMDevice *)pClientInterface->AllocateSysMem(pClientInterface->hClient, sizeof(SSMDevice));
+            if (pSSMDev != 0) {
+                for (i = 0; i < 5; i++) {
+                    memcpy(&pSSMDev->table[i], &lbl_83160C90[i], sizeof(TableRow));
+                }
+                pSSMDev->f130 = 10;
+                pSSMDev->f134 = 10;
+                pSSMDev->f4c = 0;
+                memcpy(pSSMDev, pClientInterface, sizeof(ClientInterface));
+                pSSMDev->pOListFactory =
+                    fn_82B6B968(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, 1000, 100);
+                pSSMDev->pIntListFactory =
+                    fn_82B6BB00(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, 1000, 100);
+                pSSMDev->pObjListFactory =
+                    fn_82B6BC98(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, 10, 100);
+                SSM_ASSERT(pSSMDev->pOListFactory, "pSSMDev->pOListFactory", 0x17e);
+                SSM_ASSERT(pSSMDev->pIntListFactory, "pSSMDev->pIntListFactory", 0x17f);
+                SSM_ASSERT(pSSMDev->pObjListFactory, "pSSMDev->pObjListFactory", 0x180);
+                pSSMDev->pRegistry =
+                    fn_82B69840(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pClientInterface->QueryRegistryValue);
+                fn_82AB8730(pSSMDev->f7c);
+                pSSMDev->f48 = fn_82AB4D18(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                           pClientInterface->FreeSysMem, 10);
+                txCfg.f00 = 0;
+                txCfg.f04 = 5;
+                txCfg.f08 = 0x100;
+                txCfg.f0c = 0x20;
+                txCfg.f10 = 0x1000;
+                txCfg.f14 = 0x100;
+                txCfg.f18 = 0x40;
+                txCfg.f1c = 0x100;
+                pSSMDev->pTxServer = fn_82B6DE98(&txCfg, pClientInterface);
+                pSSMDev->pProgramStore = fn_82B6DB00(
+                    pClientInterface->hClient, pClientInterface->AllocateSysMem, pClientInterface->FreeSysMem,
+                    pClientInterface->f1c, pClientInterface->f20, pSSMDev->pTxServer, pSSMDev->pRegistry,
+                    pSSMDev->pOListFactory, pSSMDev->pIntListFactory, pSSMDev->pObjListFactory, pSSMDev->f130,
+                    lbl_8316D918.f0c);
+                pSSMDev->pShaderStore =
+                    fn_82AB9A50(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pSSMDev->pOListFactory, pSSMDev->f134);
+                pSSMDev->pPostProcessor =
+                    fn_82B6AB18(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pSSMDev->pRegistry, pSSMDev->pProgramStore,
+                                pSSMDev->pTxServer, pSSMDev->client.flags & 1);
+                pSSMDev->f68 =
+                    fn_82B6CB80(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pSSMDev->pShaderStore, pSSMDev->pRegistry);
+                pSSMDev->pCompiler = fn_82ABA458(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                                 pClientInterface->FreeSysMem, pSSMDev->pProgramStore,
+                                                 pSSMDev->pShaderStore, pSSMDev->f68, pSSMDev->pTxServer,
+                                                 pSSMDev->pRegistry, pSSMDev->client.flags & 1);
+                pSSMDev->pStateCache =
+                    fn_82B6AC48(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pSSMDev->pCompiler, pSSMDev->pProgramStore,
+                                pSSMDev->pPostProcessor, pSSMDev->pIntListFactory, pSSMDev->pOListFactory);
+                pSSMDev->pPreprocessor =
+                    fn_82B693B0(pClientInterface->hClient, pClientInterface->AllocateSysMem,
+                                pClientInterface->FreeSysMem, pSSMDev->pStateCache, pSSMDev->pRegistry);
+                SSM_ASSERT(pSSMDev->pRegistry, "pSSMDev->pRegistry", 0x1e7);
+                SSM_ASSERT(pSSMDev->pCompiler, "pSSMDev->pCompiler", 0x1e8);
+                SSM_ASSERT(pSSMDev->pPostProcessor, "pSSMDev->pPostProcessor", 0x1e9);
+                SSM_ASSERT(pSSMDev->pPreprocessor, "pSSMDev->pPreprocessor", 0x1ea);
+                SSM_ASSERT(pSSMDev->pProgramStore, "pSSMDev->pProgramStore", 0x1eb);
+                SSM_ASSERT(pSSMDev->pShaderStore, "pSSMDev->pShaderStore", 0x1ec);
+                SSM_ASSERT(pSSMDev->pStateCache, "pSSMDev->pStateCache", 0x1ed);
+                SSM_ASSERT(pSSMDev->pTxServer, "pSSMDev->pTxServer", 0x1ee);
+                return pSSMDev;
+            }
+        }
+    }
+    return 0;
+}

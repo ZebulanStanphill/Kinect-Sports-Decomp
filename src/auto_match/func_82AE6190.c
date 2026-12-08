@@ -1,350 +1,304 @@
-#define true 1
-extern unsigned int fStack_b4;
-extern int fn_82ABE9F0();
-extern int fn_82AF04D0();
-extern int fn_82B86348();
-extern int fn_82B8AC10();
-extern int fn_82F65FE0();
-extern int fn_82F68CC0();
+typedef struct Inst_82AE6190 Inst_82AE6190;
+typedef struct Use_82AE6190 Use_82AE6190;
+typedef struct Context_82AE6190 Context_82AE6190;
 
+typedef struct ArgZero_82AE6190 {
+    unsigned int words[1];
+} ArgZero_82AE6190;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+struct Use_82AE6190 {
+    unsigned int unk28 : 4;
+    unsigned int kind : 3;
+    unsigned int unk13 : 12;
+    unsigned int swizzle : 8;
+    unsigned int unk0 : 5;
+    int unk04;
+    Use_82AE6190 *next;   /* 0x08 */
+    Inst_82AE6190 *owner; /* 0x0c */
+    void *defInst;        /* 0x10 */
+};
 
-void fn_82AE6190(int param_1)
+struct Inst_82AE6190 {
+    int unk00;
+    Use_82AE6190 *uses;      /* 0x04 */
+    unsigned int unk17 : 15; /* 0x08 */
+    unsigned int count : 3;
+    unsigned int opcode : 7;
+    unsigned int unk5 : 2;
+    unsigned int writeMask : 4;
+    unsigned int unk0 : 1;
+    int unk0c;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    Inst_82AE6190 *hashNext; /* 0x20 */
+    int unk24;
+    int unk28;
+    float vals[4]; /* 0x2c */
+};
 
+struct Context_82AE6190 {
+    char pad00[0x3c];
+    Inst_82AE6190 *buckets[7]; /* 0x3c */
+    unsigned int totalCount;   /* 0x58 */
+};
+
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memset(void *dst, int c, unsigned int n);
+extern void *fn_82ABE9F0(Context_82AE6190 *ctx, unsigned int size, int zero);
+extern int fn_82AE5020(const void *a, const void *b);
+extern void fn_82AF04D0(Inst_82AE6190 *inst, Context_82AE6190 *ctx);
+extern Inst_82AE6190 *fn_82B86348(Context_82AE6190 *ctx, unsigned int count, float *vals,
+                                  ArgZero_82AE6190 arg);
+extern void fn_82B8AC10(Context_82AE6190 *ctx, Inst_82AE6190 *inst, int a, int b);
+extern void fn_82F65FE0(void *base, unsigned int num, unsigned int width,
+                        int (*cmp)(const void *, const void *));
+
+static __forceinline int NotNull_82AE6190(void *p)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  float *pfVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  int *piVar14;
-  unsigned int *puVar15;
-  float *pfVar16;
-  unsigned int uVar17;
-  unsigned int uVar18;
-  float *pfVar19;
-  unsigned int uVar20;
-  int *piVar21;
-  unsigned int *puVar22;
-  unsigned int uVar24;
-  unsigned __int64 uVar23;
-  unsigned int uVar25;
-  unsigned int uVar26;
-  unsigned int uVar27;
-  unsigned int uVar28;
-  __int64 lVar29;
-  unsigned int *puVar30;
-  unsigned int uVar31;
-  unsigned int uVar32;
-  unsigned int uVar33;
-  float fStack_b4;
-  float afStack_b0 [44];
-  
-  puVar6 = (unsigned int *)fn_82ABE9F0(param_1,*(int *)(param_1 + 0x58) << 2,0);
-  uVar27 = 0;
-  puVar30 = (unsigned int *)(param_1 + 0x3c);
-  lVar29 = 7;
-  do {
-    uVar32 = *puVar30;
-    if (uVar32 != 0) {
-      puVar15 = puVar6 + (uVar27 - 1);
-      do {
-        if ((*(unsigned int *)(uVar32 + 8) & 0x3f80) != 0x3980) {
-          fn_82AF04D0(uVar32,param_1);
-          puVar1 = *(unsigned int **)(uVar32 + 4);
-          if (puVar1 == (unsigned int *)0x0) {
-            fn_82B8AC10(param_1,uVar32,0,1);
-          }
-          else {
-            uVar33 = 0;
-            uVar31 = 0;
-            uVar9 = 0;
-            for (; puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)puVar1[2]) {
-              if (puVar1[4] != 0) {
-                uVar7 = 0;
-                uVar24 = 0;
-                uVar28 = *puVar1 >> 0x19 & 7;
-                if (uVar28 != 0) {
-                  uVar18 = 0;
-                  do {
-                    uVar24 = uVar24 + 1;
-                    uVar17 = uVar18 & 0x3f;
-                    uVar18 = uVar18 + 2;
-                    uVar7 = 1 << ((*puVar1 >> 5 & 0xff) >> uVar17 & 3) | uVar7;
-                  } while (uVar24 < uVar28);
-                }
-                uVar9 = uVar7 | uVar9;
-              }
-            }
-            uVar28 = 1;
-            uVar7 = 0;
-            pfVar10 = &fStack_b4;
-            pfVar19 = (float *)(uVar32 + 0x2c);
-            do {
-              if ((uVar28 & uVar9) != 0) {
-                uVar24 = 0;
-                if (uVar33 != 0) {
-                  pfVar16 = afStack_b0;
-                  do {
-                    if (*pfVar16 == *pfVar19) break;
-                    uVar24 = uVar24 + 1;
-                    pfVar16 = pfVar16 + 1;
-                  } while (uVar24 < uVar33);
-                }
-                if (uVar24 == uVar33) {
-                  pfVar10 = pfVar10 + 1;
-                  *pfVar10 = *pfVar19;
-                  uVar33 = uVar33 + 1;
-                }
-                uVar31 = uVar31 & ~(3 << (uVar7 & 0x3f)) | uVar24 << (uVar7 & 0x3f);
-              }
-              uVar7 = uVar7 + 2;
-              pfVar19 = pfVar19 + 1;
-              uVar28 = uVar28 << 1;
-            } while (uVar7 < 8);
-            if ((uVar33 != (*(unsigned int *)(uVar32 + 8) >> 0xe & 7)) || (uVar9 >> (uVar33 & 0x3f) != 0)) {
-              fn_82F68CC0((float *)(uVar32 + 0x2c),afStack_b0,uVar33 << 2);
-              uVar9 = *(unsigned int *)(uVar32 + 8);
-              puVar1 = *(unsigned int **)(uVar32 + 4);
-              uVar23 = (unsigned __int64)(unsigned int)(1 << (uVar33 & 0x3f)) - 1;
-              *(unsigned int *)(uVar32 + 8) = (uVar33 & 7) << 0xe | uVar9 & 0xfffe3fff;
-              *(unsigned int *)(uVar32 + 8) =
-                   (unsigned int)((((0x8da691691448U >> (uVar23 & 0x7f)) >> (uVar23 & 0x7f)) >>
-                           (uVar23 & 0x7f) & 7) << 0xe) |
-                   (unsigned int)((uVar23 & 0xffff1fff) << 1) & 0x1e | uVar9 & 0xfffe3fe1;
-              for (; puVar1 != (unsigned int *)0x0; puVar1 = (unsigned int *)puVar1[2]) {
-                if (puVar1[4] != 0) {
-                  uVar9 = *puVar1;
-                  *puVar1 = ((((uVar31 >> (uVar9 >> 10 & 6) & 3) << 2 |
-                              uVar31 >> (uVar9 >> 8 & 6) & 3) << 2 | uVar31 >> (uVar9 >> 6 & 6) & 3)
-                             << 2 | uVar31 >> (uVar9 >> 4 & 6) & 3) << 5 | uVar9 & 0xffffe01f;
-                }
-              }
-            }
-            puVar15 = puVar15 + 1;
-            *puVar15 = uVar32;
-            uVar27 = uVar27 + 1;
-          }
-        }
-        uVar32 = *(unsigned int *)(uVar32 + 0x20);
-      } while (uVar32 != 0);
+    if (p) {
+        return 1;
     }
-    lVar29 = lVar29 + -1;
-    puVar30 = puVar30 + 1;
-  } while (lVar29 != 0);
-  fn_82F65FE0(puVar6,uVar27,4,0xffffffff82ae5020);
-  uVar32 = 0;
-  puVar30 = puVar6;
-  if (uVar27 != 0) {
-    do {
-      uVar9 = *puVar30;
-      if (uVar9 != 0) {
-        uVar33 = 0;
-        uVar31 = *(unsigned int *)(uVar9 + 8) >> 0xe & 7;
-        puVar15 = puVar6;
-        if (uVar32 != 0) {
-LAB_82ae6458:
-          uVar28 = *puVar15;
-          if (uVar28 == 0) goto LAB_82ae64ec;
-          uVar24 = 0;
-          uVar18 = 0;
-          uVar7 = *(unsigned int *)(uVar28 + 8) >> 0xe & 7;
-          if (uVar31 != 0) {
-            uVar17 = 0;
-            pfVar10 = (float *)(uVar9 + 0x2c);
-            do {
-              uVar25 = 0;
-              if (uVar7 != 0) {
-                pfVar19 = (float *)(uVar28 + 0x2c);
-                do {
-                  if (*pfVar10 == *pfVar19) {
-                    uVar24 = uVar24 & ~(3 << (uVar17 & 0x3f)) | uVar25 << (uVar17 & 0x3f);
-                    break;
-                  }
-                  uVar25 = uVar25 + 1;
-                  pfVar19 = pfVar19 + 1;
-                } while (uVar25 < uVar7);
-              }
-              if (uVar25 == uVar7) break;
-              uVar18 = uVar18 + 1;
-              pfVar10 = pfVar10 + 1;
-              uVar17 = uVar17 + 2;
-            } while (uVar18 < uVar31);
-          }
-          if (uVar18 != uVar31) goto LAB_82ae64ec;
-          puVar15 = (unsigned int *)(uVar9 + 4);
-          while( true ) {
-            puVar1 = (unsigned int *)*puVar15;
-            if (puVar1 == (unsigned int *)0x0) break;
-            if (puVar1[4] != 0) {
-              puVar22 = (unsigned int *)(puVar1[3] + 4);
-              for (puVar4 = (unsigned int *)*puVar22; puVar4 != puVar1; puVar4 = (unsigned int *)puVar4[2]) {
-                puVar22 = puVar4 + 2;
-              }
-              *puVar22 = puVar1[2];
-              puVar1[2] = *(unsigned int *)(uVar28 + 4);
-              *(unsigned int **)(uVar28 + 4) = puVar1;
-              uVar31 = *puVar1;
-              puVar1[3] = uVar28;
-              *puVar1 = ((((uVar24 >> (uVar31 >> 10 & 6) & 3) << 2 | uVar24 >> (uVar31 >> 8 & 6) & 3
-                          ) << 2 | uVar24 >> (uVar31 >> 6 & 6) & 3) << 2 |
-                        uVar24 >> (uVar31 >> 4 & 6) & 3) << 5 | uVar31 & 0xffffe01f;
-            }
-            if ((unsigned int *)*puVar15 == puVar1) {
-              puVar15 = puVar1 + 2;
-            }
-          }
-          fn_82B8AC10(param_1,uVar9,0,1);
-          *puVar30 = 0;
-LAB_82ae65c4:
-          if (uVar32 <= uVar33) goto LAB_82ae65cc;
-          goto LAB_82ae68f4;
-        }
-LAB_82ae65cc:
-        uVar31 = uVar32 + 1;
-        while( true ) {
-          uVar7 = 0;
-          uVar24 = 0;
-          uVar18 = 0xffffffff;
-          uVar28 = 0;
-          uVar33 = *(unsigned int *)(uVar9 + 8) >> 0xe;
-          uVar17 = uVar33 & 7;
-          if (uVar27 <= uVar31) break;
-          puVar15 = puVar6 + uVar31;
-          uVar25 = uVar31;
-          do {
-            uVar20 = *puVar15;
-            if (uVar20 != 0) {
-              uVar13 = 0;
-              uVar11 = 0;
-              uVar5 = *(unsigned int *)(uVar20 + 8) >> 0xe & 7;
-              uVar8 = 0;
-              uVar12 = uVar17;
-              if (uVar5 != 0) {
-                uVar26 = 0;
-                pfVar10 = (float *)(uVar20 + 0x2c);
-                do {
-                  uVar20 = 0;
-                  if ((uVar33 & 7) != 0) {
-                    pfVar19 = (float *)(uVar9 + 0x2c);
-                    do {
-                      if (*pfVar10 == *pfVar19) {
-                        uVar11 = uVar11 + 1;
-                        uVar13 = uVar13 & ~(3 << (uVar26 & 0x3f)) | uVar20 << (uVar26 & 0x3f);
-                        break;
-                      }
-                      uVar20 = uVar20 + 1;
-                      pfVar19 = pfVar19 + 1;
-                    } while (uVar20 < uVar17);
-                  }
-                  if (uVar20 == uVar17) {
-                    if (uVar12 == 4) break;
-                    uVar20 = uVar12 << (uVar26 & 0x3f);
-                    uVar12 = uVar12 + 1;
-                    uVar13 = uVar13 & ~(3 << (uVar26 & 0x3f)) | uVar20;
-                  }
-                  uVar8 = uVar8 + 1;
-                  pfVar10 = pfVar10 + 1;
-                  uVar26 = uVar26 + 2;
-                } while (uVar8 < uVar5);
-              }
-              if (((uVar8 == uVar5) && (uVar24 <= uVar12)) && (uVar7 <= uVar11)) {
-                uVar28 = uVar13;
-                uVar7 = uVar11;
-                uVar24 = uVar12;
-                uVar18 = uVar25;
-              }
-            }
-            uVar25 = uVar25 + 1;
-            puVar15 = puVar15 + 1;
-          } while (uVar25 < uVar27);
-          if (uVar24 == 0) break;
-          uVar33 = puVar6[uVar18];
-          fn_82F68CC0(afStack_b0,uVar9 + 0x2c,uVar17);
-          if (uVar24 != 0) {
-            uVar25 = 0;
-            pfVar10 = (float *)(uVar33 + 0x2c);
-            uVar7 = uVar24;
-            do {
-              uVar20 = uVar28 >> (uVar25 & 0x3f) & 3;
-              if (uVar17 <= uVar20) {
-                afStack_b0[uVar20] = *pfVar10;
-              }
-              pfVar10 = pfVar10 + 1;
-              uVar25 = uVar25 + 2;
-              uVar7 = uVar7 - 1;
-            } while (uVar7 != 0);
-          }
-          uVar7 = fn_82B86348(param_1,uVar24,afStack_b0,0);
-          uVar23 = (unsigned __int64)(unsigned int)(1 << (uVar24 & 0x3f)) - 1;
-          piVar14 = (int *)(uVar9 + 4);
-          *(unsigned int *)(uVar7 + 8) =
-               (unsigned int)((((0x8da691691448U >> (uVar23 & 0x7f)) >> (uVar23 & 0x7f)) >> (uVar23 & 0x7f)
-                      & 7) << 0xe) |
-               (unsigned int)((uVar23 & 0xffff1fff) << 1) & 0x1e | *(unsigned int *)(uVar7 + 8) & 0xfffe3fe1;
-          while( true ) {
-            iVar2 = *piVar14;
-            if (iVar2 == 0) break;
-            if (*(int *)(iVar2 + 0x10) != 0) {
-              piVar21 = (int *)(*(int *)(iVar2 + 0xc) + 4);
-              for (iVar3 = *piVar21; iVar3 != iVar2; iVar3 = *(int *)(iVar3 + 8)) {
-                piVar21 = (int *)(iVar3 + 8);
-              }
-              *piVar21 = *(int *)(iVar2 + 8);
-              *(unsigned int *)(iVar2 + 8) = *(unsigned int *)(uVar7 + 4);
-              *(int *)(uVar7 + 4) = iVar2;
-              *(unsigned int *)(iVar2 + 0xc) = uVar7;
-            }
-            if (*piVar14 == iVar2) {
-              piVar14 = (int *)(iVar2 + 8);
-            }
-          }
-          puVar15 = (unsigned int *)(uVar33 + 4);
-          while (puVar1 = (unsigned int *)*puVar15, puVar1 != (unsigned int *)0x0) {
-            if (puVar1[4] != 0) {
-              puVar22 = (unsigned int *)(puVar1[3] + 4);
-              for (puVar4 = (unsigned int *)*puVar22; puVar4 != puVar1; puVar4 = (unsigned int *)puVar4[2]) {
-                puVar22 = puVar4 + 2;
-              }
-              *puVar22 = puVar1[2];
-              puVar1[2] = *(unsigned int *)(uVar7 + 4);
-              *(unsigned int **)(uVar7 + 4) = puVar1;
-              uVar24 = *puVar1;
-              puVar1[3] = uVar7;
-              *puVar1 = ((((uVar28 >> (uVar24 >> 10 & 6) & 3) << 2 | uVar28 >> (uVar24 >> 8 & 6) & 3
-                          ) << 2 | uVar28 >> (uVar24 >> 6 & 6) & 3) << 2 |
-                        uVar28 >> (uVar24 >> 4 & 6) & 3) << 5 | uVar24 & 0xffffe01f;
-            }
-            if ((unsigned int *)*puVar15 == puVar1) {
-              puVar15 = puVar1 + 2;
-            }
-          }
-          fn_82B8AC10(param_1,uVar9,0,1);
-          *puVar30 = uVar7;
-          fn_82B8AC10(param_1,uVar33,0,1);
-          puVar6[uVar18] = 0;
-          uVar9 = uVar7;
-        }
-      }
-LAB_82ae68f4:
-      uVar32 = uVar32 + 1;
-      puVar30 = puVar30 + 1;
-    } while (uVar32 < uVar27);
-  }
-  return;
-LAB_82ae64ec:
-  uVar33 = uVar33 + 1;
-  puVar15 = puVar15 + 1;
-  if (uVar32 <= uVar33) goto LAB_82ae65c4;
-  goto LAB_82ae6458;
+    return 0;
 }
 
+static __forceinline unsigned int BitCount_82AE6190(unsigned int mask)
+{
+    return (unsigned int)(0x8DA691691448ULL >> mask >> mask >> mask) & 7;
+}
+
+static __forceinline void SetWriteMask_82AE6190(Inst_82AE6190 *inst, unsigned int mask)
+{
+    inst->writeMask = mask;
+    inst->count = BitCount_82AE6190(mask);
+}
+
+static __forceinline unsigned int RemapSwizzle_82AE6190(unsigned int swz, unsigned int map)
+{
+    return (((map >> (((swz >> 6) & 3) * 2)) & 3) << 6) | (((map >> (((swz >> 4) & 3) * 2)) & 3) << 4) |
+           (((map >> (((swz >> 2) & 3) * 2)) & 3) << 2) | ((map >> ((swz & 3) * 2)) & 3);
+}
+
+static __forceinline void MoveUse_82AE6190(Use_82AE6190 *use, Inst_82AE6190 *dst)
+{
+    Use_82AE6190 **slot;
+    for (slot = &use->owner->uses; *slot != use; slot = &(*slot)->next) {
+    }
+    *slot = use->next;
+    use->next = dst->uses;
+    dst->uses = use;
+    use->owner = dst;
+}
+
+void fn_82AE6190(Context_82AE6190 *ctx)
+{
+    Inst_82AE6190 **arr;
+    unsigned int count;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    unsigned int m;
+    float buf[4];
+
+    arr = (Inst_82AE6190 **)fn_82ABE9F0(ctx, ctx->totalCount * 4, 0);
+    count = 0;
+
+    for (i = 0; i < 7; i++) {
+        Inst_82AE6190 *inst;
+        for (inst = ctx->buckets[i]; inst != 0; inst = inst->hashNext) {
+            if (inst->opcode != 0x73) {
+                fn_82AF04D0(inst, ctx);
+                if ((int)inst->uses != 0) {
+                    unsigned int newCount = 0;
+                    unsigned int map = 0;
+                    unsigned int usedMask = 0;
+                    unsigned int bit;
+                    Use_82AE6190 *u;
+
+                    for (u = inst->uses; NotNull_82AE6190(u); u = u->next) {
+                        if (u->defInst != 0) {
+                            unsigned int msk = 0;
+                            unsigned int c;
+                            for (c = 0; c < u->kind; c++) {
+                                msk |= 1u << ((u->swizzle >> (c * 2)) & 3);
+                            }
+                            usedMask |= msk;
+                        }
+                    }
+
+                    bit = 1;
+                    for (j = 0; j < 4; j++, bit <<= 1) {
+                        if (usedMask & bit) {
+                            float val = inst->vals[j];
+                            for (k = 0; k < newCount; k++) {
+                                if (buf[k] == val) {
+                                    break;
+                                }
+                            }
+                            if (k == newCount) {
+                                buf[newCount] = val;
+                                newCount++;
+                            }
+                            map = (map & ~(3u << (j * 2))) | (k << (j * 2));
+                        }
+                    }
+
+                    if (newCount != inst->count || (usedMask >> newCount) != 0) {
+                        memcpy(inst->vals, buf, newCount * 4);
+                        inst->count = newCount;
+                        SetWriteMask_82AE6190(inst, (1u << newCount) - 1);
+                        for (u = inst->uses; NotNull_82AE6190(u); u = u->next) {
+                            if (u->defInst != 0) {
+                                u->swizzle = RemapSwizzle_82AE6190(u->swizzle, map);
+                            }
+                        }
+                    }
+
+                    arr[count++] = inst;
+                } else {
+                    fn_82B8AC10(ctx, inst, 0, 1);
+                }
+            }
+        }
+    }
+
+    fn_82F65FE0(arr, count, 4, fn_82AE5020);
+
+    for (i = 0; i < count; i++) {
+        Inst_82AE6190 *cur = arr[i];
+        if (cur != 0) {
+            unsigned int curCount = cur->count;
+            for (j = 0; j < i; j++) {
+                Inst_82AE6190 *prev = arr[j];
+                if (prev != 0) {
+                    unsigned int map = 0;
+                    unsigned int prevCount = prev->count;
+                    for (k = 0; k < curCount; k++) {
+                        float val = cur->vals[k];
+                        for (m = 0; m < prevCount; m++) {
+                            if (val == prev->vals[m]) {
+                                map = (map & ~(3u << (k * 2))) | (m << (k * 2));
+                                break;
+                            }
+                        }
+                        if (m == prevCount) {
+                            break;
+                        }
+                    }
+                    if (k == curCount) {
+                        Use_82AE6190 **pp = &cur->uses;
+                        Use_82AE6190 *u;
+                        while (NotNull_82AE6190(u = *pp)) {
+                            if (u->defInst != 0) {
+                                MoveUse_82AE6190(u, prev);
+                                u->swizzle = RemapSwizzle_82AE6190(u->swizzle, map);
+                            }
+                            if (*pp == u) {
+                                pp = &u->next;
+                            }
+                        }
+                        fn_82B8AC10(ctx, cur, 0, 1);
+                        arr[i] = 0;
+                        break;
+                    }
+                }
+            }
+            if (j < i) {
+                continue;
+            }
+
+            while (1) {
+                unsigned int bestShared = 0;
+                unsigned int bestCount = 0;
+                unsigned int bestIdx = (unsigned int)-1;
+                unsigned int bestMap = 0;
+                curCount = cur->count;
+
+                for (j = i + 1; j < count; j++) {
+                    Inst_82AE6190 *cand = arr[j];
+                    if (cand != 0) {
+                        unsigned int map = 0;
+                        unsigned int shared = 0;
+                        unsigned int candCount = cand->count;
+                        unsigned int total = curCount;
+                        for (k = 0; k < candCount; k++) {
+                            float val = cand->vals[k];
+                            for (m = 0; m < curCount; m++) {
+                                if (val == cur->vals[m]) {
+                                    map = (map & ~(3u << (k * 2))) | (m << (k * 2));
+                                    shared++;
+                                    break;
+                                }
+                            }
+                            if (m == curCount) {
+                                if (total == 4) {
+                                    break;
+                                }
+                                map = (map & ~(3u << (k * 2))) | (total << (k * 2));
+                                total++;
+                            }
+                        }
+                        if (k == candCount && total >= bestCount && shared >= bestShared) {
+                            bestCount = total;
+                            bestShared = shared;
+                            bestIdx = j;
+                            bestMap = map;
+                        }
+                    }
+                }
+
+                if (bestCount == 0) {
+                    break;
+                }
+
+                {
+                    Inst_82AE6190 *other = arr[bestIdx];
+                    Inst_82AE6190 *merged;
+                    ArgZero_82AE6190 z;
+                    Use_82AE6190 **pp;
+                    Use_82AE6190 *u;
+
+                    memcpy(buf, cur->vals, curCount * 4);
+                    for (j = 0; j < bestCount; j++) {
+                        unsigned int dst = (bestMap >> (j * 2)) & 3;
+                        if (dst >= curCount) {
+                            buf[dst] = other->vals[j];
+                        }
+                    }
+
+                    memset(&z, 0, sizeof(z));
+                    merged = fn_82B86348(ctx, bestCount, buf, z);
+                    SetWriteMask_82AE6190(merged, (1u << bestCount) - 1);
+
+                    pp = &cur->uses;
+                    while (NotNull_82AE6190(u = *pp)) {
+                        if (u->defInst != 0) {
+                            MoveUse_82AE6190(u, merged);
+                        }
+                        if (*pp == u) {
+                            pp = &u->next;
+                        }
+                    }
+
+                    pp = &other->uses;
+                    while (NotNull_82AE6190(u = *pp)) {
+                        if (u->defInst != 0) {
+                            MoveUse_82AE6190(u, merged);
+                            u->swizzle = RemapSwizzle_82AE6190(u->swizzle, bestMap);
+                        }
+                        if (*pp == u) {
+                            pp = &u->next;
+                        }
+                    }
+
+                    fn_82B8AC10(ctx, cur, 0, 1);
+                    arr[i] = merged;
+                    fn_82B8AC10(ctx, other, 0, 1);
+                    arr[bestIdx] = 0;
+                    cur = merged;
+                }
+            }
+        }
+    }
+}

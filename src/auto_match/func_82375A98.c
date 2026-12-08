@@ -1,45 +1,58 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_822ABA88();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Map_82375A98 {
+    void *alloc;
+    void *head;
+    unsigned int size; /* 0x8 */
+} Map_82375A98;
 
+typedef struct Entry_82375A98 {
+    char pad0[0x250];
+    int width;  /* 0x250 */
+    int height; /* 0x254 */
+    char pad258[4];
+    float value; /* 0x25c */
+    char pad260[8];
+    int flags; /* 0x268 */
+} Entry_82375A98;
 
-void fn_82375A98(int param_1)
+typedef struct Group_82375A98 {
+    Map_82375A98 **maps; /* 0x0 */
+    char pad4[0x10 - 0x4];
+    unsigned int current; /* 0x10 */
+} Group_82375A98;
 
+typedef struct GroupList_82375A98 {
+    Group_82375A98 **begin;
+    Group_82375A98 **end;
+} GroupList_82375A98;
+
+typedef struct Owner_82375A98 {
+    char pad0[0x8];
+    GroupList_82375A98 *groups; /* 0x8 */
+} Owner_82375A98;
+
+extern Entry_82375A98 *fn_822ABA88(Map_82375A98 *map, unsigned int key);
+
+static __forceinline int GroupCount(const GroupList_82375A98 *groups)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  __int64 lVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  int *piVar7;
-  double dVar8;
-  
-  piVar7 = *(int **)(param_1 + 8);
-  lVar3 = 0;
-  if ((piVar7[1] - *piVar7 & 0xfffffffcU) != 0) {
-    lVar4 = 0;
-    dVar8 = (double)ltcg_pool_0_0f;
-    do {
-      uVar2 = 0;
-      piVar7 = *(int **)(*piVar7 + (int)lVar4);
-      uVar6 = ZEXT48(piVar7);
-      uVar5 = (unsigned __int64)*(unsigned int *)(*(int *)(piVar7[4] * 4 + *piVar7) + 8);
-      if (uVar5 != 0) {
-        do {
-          iVar1 = fn_822ABA88(*(unsigned int *)(((int *)uVar6)[4] * 4 + *(int *)uVar6));
-          uVar2 = uVar2 + 1;
-          *(float *)(iVar1 + 0x25c) = (float)dVar8;
-          *(unsigned int *)(iVar1 + 0x254) = 0x18;
-          *(unsigned int *)(iVar1 + 0x250) = 0x18;
-          *(unsigned int *)(iVar1 + 0x268) = 0;
-        } while ((uVar2 & 0xffffffff) < (uVar5 & 0xffffffff));
-      }
-      piVar7 = *(int **)(param_1 + 8);
-      lVar3 = lVar3 + 1;
-      lVar4 = lVar4 + 4;
-    } while ((int)lVar3 < piVar7[1] - *piVar7 >> 2);
-  }
-  return;
+    return groups->end - groups->begin;
 }
 
+void fn_82375A98(Owner_82375A98 *self)
+{
+    int i = 0;
+    if (GroupCount(self->groups) > 0) {
+        do {
+            Group_82375A98 *group = self->groups->begin[i];
+            unsigned int size = group->maps[group->current]->size;
+            unsigned int key;
+            for (key = 0; key < size; key++) {
+                Entry_82375A98 *entry = fn_822ABA88(group->maps[group->current], key);
+                entry->value = 0.0f;
+                entry->height = 0x18;
+                entry->width = 0x18;
+                entry->flags = 0;
+            }
+            ++i;
+        } while (i < GroupCount(self->groups));
+    }
+}

@@ -1,134 +1,87 @@
-extern int fn_82A70570();
-extern int fn_82A705D8();
-extern int fn_82C374B0();
-extern unsigned int lbl_8208EE38;
+typedef struct SubFrame_82C37620 {
+    char pad00[0x76];
+    short numLines;
+} SubFrame_82C37620;
 
+typedef struct Channel_82C37620 {
+    char pad00[0x38];
+    int *intCoefs;
+    char pad3c[0x90 - 0x3c];
+    float *floatCoefs;
+} Channel_82C37620;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct FrameState_82C37620 {
+    char pad00[0x14];
+    int flag14;
+} FrameState_82C37620;
 
-unsigned __int64 fn_82C37620(int param_1,int param_2,int param_3)
+typedef struct Decoder_82C37620 {
+    char pad00[0x78];
+    int mode78;
+    char pad7c[0x8c - 0x7c];
+    int field8c;
+    char pad90[4];
+    int field94;
+    char pad98[4];
+    int field9c;
+    char pada0[0xc0 - 0xa0];
+    int fieldC0;
+    char padc4[0xcc - 0xc4];
+    int fieldCC;
+    char padd0[0x140 - 0xd0];
+    char *channels;
+    char pad144[4];
+    void *sharedBuf;
+    char pad14c[0x1c0 - 0x14c];
+    int doubleCoefs;
+    char pad1c4[0x1cc - 0x1c4];
+    int useSharedBuf;
+    char pad1d0[0x248 - 0x1d0];
+    short *channelIndex;
+} Decoder_82C37620;
 
+extern int fn_82A70570(Decoder_82C37620 *dec, Channel_82C37620 *ch, int *src, int *dst, int numLines);
+extern int fn_82A705D8(Decoder_82C37620 *dec, Channel_82C37620 *ch, int *src, int *dst, int numLines);
+extern int fn_82C374B0(FrameState_82C37620 *state, Channel_82C37620 *ch, int *src, int *dst, int numLines);
+
+int fn_82C37620(Decoder_82C37620 *dec, FrameState_82C37620 *state, Channel_82C37620 *ch)
 {
-  short sVar1;
-  int iVar2;
-  unsigned int uVar3;
-  float *pfVar4;
-  float fVar5;
-  int iVar6;
-  float fVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  int *piVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned __int64 uVar16;
-  
-  uVar8 = 0;
-  sVar1 = *(short *)(**(short **)(param_1 + 0x248) * 0x6f0 + *(int *)(param_1 + 0x140) + 0x76);
-  uVar15 = (unsigned __int64)sVar1;
-  if (*(int *)(param_1 + 0x1cc) == 0) {
-    iVar2 = *(int *)(param_3 + 0x38);
-    uVar3 = *(unsigned int *)(param_3 + 0x90);
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 0x148);
-    uVar3 = *(unsigned int *)(param_1 + 0x148);
-  }
-  uVar14 = (unsigned __int64)uVar3;
-  if (*(int *)(param_1 + 0xcc) == 0) {
-    if (((*(int *)(param_1 + 0x8c) == 1) && (*(int *)(param_1 + 0x94) != 1)) &&
-       (*(int *)(param_1 + 0x9c) != 1)) {
-      if (*(int *)(param_2 + 0x14) != 0) {
-        uVar8 = fn_82C374B0(param_2,param_3,iVar2,iVar2,uVar15);
-LAB_82c37720:
-        if ((int)uVar8 < 0) {
-          return uVar8;
-        }
-        uVar9 = 0;
-        if (3 < sVar1) {
-          piVar11 = (int *)(iVar2 + -4);
-          lVar12 = uVar14 + 4;
-          do {
-            uVar9 = uVar9 + 4;
-            pfVar4 = (float *)lVar12;
-            pfVar4[-1] = (float)(__int64)piVar11[1];
-            *pfVar4 = (float)(__int64)*(int *)((iVar2 - uVar3) + (int)pfVar4);
-            pfVar4[1] = (float)(__int64)piVar11[3];
-            piVar11 = piVar11 + 4;
-            pfVar4[2] = (float)(__int64)*piVar11;
-            lVar12 = lVar12 + 0x10;
-          } while ((int)uVar9 < sVar1 + -3);
-        }
-        if ((int)uVar9 < (int)sVar1) {
-          lVar12 = uVar15 - uVar9;
-          lVar13 = (uVar9 & 0x3fffffff) * 4 + uVar14;
-          do {
-            *(float *)lVar13 = (float)(__int64)*(int *)((int)(float *)lVar13 + (iVar2 - uVar3));
-            lVar13 = lVar13 + 4;
-            lVar12 = lVar12 + -1;
-          } while (lVar12 != 0);
-        }
-        goto LAB_82c37804;
-      }
-    }
-    else if (*(int *)(param_1 + 0xc0) != 0) {
-      if (*(int *)(param_1 + 0x78) == 1) {
-        uVar8 = fn_82A70570();
-      }
-      else {
-        uVar8 = fn_82A705D8(param_1,param_3,iVar2,iVar2,uVar15);
-      }
-      goto LAB_82c37720;
-    }
-    uVar8 = 0xffffffff80040002;
-  }
-  else {
-LAB_82c37804:
-    fVar7 = lbl_8208EE38;
-    if ((*(int *)(param_1 + 0x1c0) == 1) && (uVar9 = uVar15 - 1, -1 < (int)uVar9)) {
-      if (3 < sVar1) {
-        uVar16 = (uVar15 & 0xffffffff) >> 2;
-        lVar13 = (uVar9 & 0x1fffffff) * 8 + uVar14 + 0xc;
-        lVar12 = (uVar15 & 0x3fffffff) * 4 + uVar14;
-        uVar9 = uVar9 - (uVar15 & 0xfffffffc);
-        do {
-          iVar2 = (int)lVar12;
-          fVar5 = *(float *)(iVar2 + -4) * fVar7;
-          iVar6 = (int)lVar13;
-          *(float *)(iVar6 + -8) = fVar5;
-          *(float *)(iVar6 + -0xc) = fVar5;
-          fVar5 = *(float *)(iVar2 + -8) * fVar7;
-          *(float *)(iVar6 + -0x10) = fVar5;
-          *(float *)(iVar6 + -0x14) = fVar5;
-          fVar5 = *(float *)(iVar2 + -0xc) * fVar7;
-          *(float *)(iVar6 + -0x1c) = fVar5;
-          *(float *)(iVar6 + -0x18) = fVar5;
-          lVar12 = lVar12 + -0x10;
-          fVar5 = *(float *)lVar12 * fVar7;
-          *(float *)(iVar6 + -0x24) = fVar5;
-          lVar13 = lVar13 + -0x20;
-          *(float *)lVar13 = fVar5;
-          uVar16 = uVar16 - 1;
-        } while (uVar16 != 0);
-      }
-      if (-1 < (int)uVar9) {
-        lVar10 = uVar9 + 1;
-        lVar13 = (uVar9 & 0x1fffffff) * 8 + uVar14 + 0xc;
-        lVar12 = (uVar9 + 1 & 0x3fffffff) * 4 + uVar14;
-        do {
-          lVar12 = lVar12 + -4;
-          fVar5 = *(float *)lVar12 * fVar7;
-          *(float *)((int)lVar13 + -0xc) = fVar5;
-          lVar13 = lVar13 + -8;
-          *(float *)lVar13 = fVar5;
-          lVar10 = lVar10 + -1;
-        } while (lVar10 != 0);
-      }
-    }
-  }
-  return uVar8;
-}
+    int hr = 0;
+    SubFrame_82C37620 *sub = (SubFrame_82C37620 *)(dec->channels + (*dec->channelIndex) * 0x6f0);
+    int numLines = sub->numLines;
+    int *src = dec->useSharedBuf ? (int *)dec->sharedBuf : ch->intCoefs;
+    float *dst = dec->useSharedBuf ? (float *)dec->sharedBuf : ch->floatCoefs;
+    int i;
 
+    if (dec->fieldCC == 0) {
+        if (dec->field8c == 1 && dec->field94 != 1 && dec->field9c != 1) {
+            if (state->flag14 == 0) {
+                return 0x80040002;
+            }
+            hr = fn_82C374B0(state, ch, src, src, numLines);
+        } else {
+            if (dec->fieldC0 == 0) {
+                return 0x80040002;
+            }
+            if (dec->mode78 == 1) {
+                hr = fn_82A70570(dec, ch, src, src, numLines);
+            } else {
+                hr = fn_82A705D8(dec, ch, src, src, numLines);
+            }
+        }
+        if (hr < 0) {
+            return hr;
+        }
+        for (i = 0; i < numLines; i++) {
+            dst[i] = (float)src[i];
+        }
+    }
+    if (dec->doubleCoefs == 1) {
+        for (i = numLines - 1; i >= 0; i--) {
+            float val = dst[i] * 0.7072136f;
+            dst[2 * i] = val;
+            dst[2 * i + 1] = val;
+        }
+    }
+    return hr;
+}

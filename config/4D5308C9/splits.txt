@@ -62741,7 +62741,7 @@ auto_match/func_826CECC8.cpp:
 	.pdata      start:0x821F78F8 end:0x821F7900
 	.text       start:0x826CECC8 end:0x826CED5C
 
-auto_match/func_826CED60.c:
+auto_match/func_826CED60.cpp:
 	.pdata      start:0x821F7900 end:0x821F7908
 	.text       start:0x826CED60 end:0x826CEFC8
 
@@ -127160,7 +127160,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA888.c:
 	.pdata      start:0x82211470 end:0x82211478
 	.text       start:0x82BBA888 end:0x82BBAAE0
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.cpp:
 	.pdata      start:0x82211478 end:0x82211480
 	.text       start:0x82BBAAE0 end:0x82BBB1A8
 
