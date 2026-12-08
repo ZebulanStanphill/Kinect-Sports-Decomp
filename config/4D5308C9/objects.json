@@ -271869,9 +271869,12 @@
         ]
       },
       "auto_match/func_82E89078.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82E85268.c"
         ]
       },
       "auto_match/func_82E89640.c": {
