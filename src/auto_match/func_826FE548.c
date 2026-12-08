@@ -1,5 +1,11 @@
-typedef struct { int pad[0x27]; int (*f9c)(void *); } VT_826FE548;
-typedef struct { VT_826FE548 *vt; int refs; } Obj_826FE548;
+typedef struct {
+  int pad[0x27];
+  int (*f9c)(void *);
+} VT_826FE548;
+typedef struct {
+  VT_826FE548 *vt;
+  int refs;
+} Obj_826FE548;
 typedef struct {
   int pad0[1];
   int index;
@@ -27,15 +33,15 @@ extern void fn_8267C498(void *);
 extern void fn_8269CEE0(Obj_826FE548 **, void *);
 extern void fn_826FD340(void *, Obj_826FE548 *, int, int);
 
-void fn_826FE548(Self_826FE548 *self, In_826FE548 *in)
-{
+void fn_826FE548(Self_826FE548 *self, In_826FE548 *in) {
   Obj_826FE548 *cur;
   Obj_826FE548 *held;
   Obj_826FE548 *heldv;
   unsigned f;
 
   if (in != 0) {
-    if (in->b1c != 0 && (self->flags & 1) != 0 && in->index >= 0 && in->index < self->count) {
+    if (in->b1c != 0 && (self->flags & 1) != 0 && in->index >= 0 &&
+        in->index < self->count) {
       cur = self->items[in->index];
       fn_8269CEE0(&heldv, self->holder);
       held = heldv;
