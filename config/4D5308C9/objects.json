@@ -14177,8 +14177,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_82288A50.c": {
-        "status": "NonMatching",
+      "auto_match/func_82288A50.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -80803,7 +80803,7 @@
         ]
       },
       "R1SDK/red/Ghoulies/game/audio/audio_main/func_8260F790.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -207663,11 +207663,22 @@
           "/O1"
         ]
       },
-      "auto_match/func_82B99908.c": {
-        "status": "NonMatching",
+      "auto_match/func_82B99908.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "??2@YAPAXI@Z": "fn_8265C9E0",
+          "Vtable_82B99908_1828004C": "lbl_820DC948",
+          "Vtable_82B99908_1A20004B": "lbl_820DC948",
+          "Vtable_82B99908_1A20004C": "lbl_820DC948",
+          "Vtable_82B99908_1A200053": "lbl_820DC938",
+          "Vtable_82B99908_1A200054": "lbl_820DC938",
+          "Vtable_82B99908_1A20007A": "lbl_820DC938",
+          "Vtable_82B99908_1A20007B": "lbl_820DC938",
+          "Vtable_82B99908_28000058": "lbl_820DC858"
+        }
       },
       "auto_match/func_82B9A458.c": {
         "status": "Matching",
