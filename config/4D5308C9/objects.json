@@ -30891,11 +30891,15 @@
           "/O1"
         ]
       },
-      "auto_match/func_82363490.c": {
-        "status": "NonMatching",
+      "auto_match/func_82363490.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_822ABA88.cpp"
+        ],
+        "ltcg_pool": true
       },
       "auto_match/func_82363740.c": {
         "status": "Matching",
@@ -112569,7 +112573,7 @@
         ]
       },
       "auto_match/func_82724BE0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]

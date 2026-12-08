@@ -1,238 +1,200 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82687270();
-extern int fn_826C8C70();
-extern int fn_826D6290();
-extern int fn_826DC448();
-extern int fn_826E7800();
-extern int fn_826E7990();
-extern int fn_826E8488();
-extern int fn_826E8FF0();
-extern int fn_826E9188();
-extern int fn_826E9530();
-extern unsigned int iStack_54;
-extern unsigned int iStack_58;
-extern unsigned int uStack_60;
+typedef struct StringData_82724BE0 {
+    int pad0;
+    long refCount; /* 0x04 */
+    char text[1];  /* 0x08 */
+} StringData_82724BE0;
 
+typedef struct String_82724BE0 {
+    unsigned int tagged; /* data pointer, low two bits are flags */
+} String_82724BE0;
 
-void fn_82724BE0(int param_1,int param_2)
+typedef struct Stream_82724BE0 {
+    char pad0[0x15];
+    unsigned char unusedBits; /* 0x15 */
+    char pad16[0x16];
+    int pos;  /* 0x2c */
+    int size; /* 0x30 */
+    char pad34[0x8];
+    unsigned char *data; /* 0x3c */
+} Stream_82724BE0;
 
+typedef struct Loader_82724BE0 {
+    char pad00[0x20];
+    void *resources; /* 0x20 */
+    char pad24[4];
+    Stream_82724BE0 stream; /* 0x28 */
+    char pad68[0x314 - 0x68];
+    Stream_82724BE0 *altStream; /* 0x314 */
+} Loader_82724BE0;
+
+typedef struct Rect_82724BE0 {
+    float left, top, right, bottom;
+} Rect_82724BE0;
+
+typedef struct Handle_82724BE0 {
+    int type;
+    void *resource;
+} Handle_82724BE0;
+
+/* A resource id. The font id is stored whole and logged through its low half (lhz 0x1a). */
+typedef union ResourceId_82724BE0 {
+    unsigned int id;
+
+    struct {
+        unsigned short type;
+        unsigned short index;
+    } parts;
+} ResourceId_82724BE0;
+
+typedef struct EditText_82724BE0 {
+    char pad00[0x10];
+    char font[8];               /* 0x10 */
+    ResourceId_82724BE0 fontId; /* 0x18 */
+    Rect_82724BE0 rect;         /* 0x1c */
+    float fontHeight;           /* 0x2c */
+    unsigned char color[4];     /* 0x30 */
+    int maxLength;              /* 0x34 */
+    float leftMargin;           /* 0x38 */
+    float rightMargin;          /* 0x3c */
+    float indent;               /* 0x40 */
+    float leading;              /* 0x44 */
+    String_82724BE0 text;       /* 0x48 */
+    String_82724BE0 varName;    /* 0x4c */
+    unsigned short flags;       /* 0x50 */
+    int alignment;              /* 0x54 */
+} EditText_82724BE0;
+
+extern void fn_826E8FF0(Stream_82724BE0 *in, Rect_82724BE0 *rect);
+extern void fn_826C8C70(Stream_82724BE0 *in, const char *format, ...);
+extern unsigned int fn_826E8488(Stream_82724BE0 *in, int bits);
+extern void fn_826E7800(Stream_82724BE0 *in, int count);
+extern void fn_826E7990(Stream_82724BE0 *in);
+extern void fn_826DC448(void *resources, Handle_82724BE0 *handle, ResourceId_82724BE0 *key);
+extern void fn_826D6290(void *font, Handle_82724BE0 *handle);
+extern void fn_82687270(void *resource);
+extern void fn_826E9188(Stream_82724BE0 *in, unsigned char *color);
+extern void fn_826E9530(Stream_82724BE0 *in, String_82724BE0 *string);
+
+static __forceinline unsigned char ReadU8(Stream_82724BE0 *in)
 {
-  unsigned char uVar1;
-  unsigned char uVar2;
-  unsigned char bVar3;
-  __int64 lVar4;
-  int iVar9;
-  __int64 lVar5;
-  __int64 lVar6;
-  __int64 lVar7;
-  __int64 lVar8;
-  unsigned short uVar12;
-  unsigned __int64 uVar10;
-  unsigned char *puVar11;
-  int iVar13;
-  unsigned __int64 uStack_60;
-  struct { int first; int second; } stack_pair_58;
+    unsigned char value;
 
-  
-  iVar13 = *(int *)(param_2 + 0x314);
-  if (iVar13 == 0) {
-    iVar13 = param_2 + 0x28;
-  }
-  fn_826E8FF0(iVar13,param_1 + 0x1c);
-  fn_826C8C70(iVar13,0xffffffff82010e48,(double)*(float *)(param_1 + 0x1c),
-                    (double)*(float *)(param_1 + 0x20),(double)*(float *)(param_1 + 0x24),
-                    (double)*(float *)(param_1 + 0x28));
-  *(unsigned char *)(iVar13 + 0x15) = 0;
-  lVar4 = fn_826E8488(iVar13,1);
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xfffe;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 1;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xfffd;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 2;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xfffb;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 4;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar10 = (unsigned __int64)*(unsigned short *)(param_1 + 0x50) & 0xfff7;
-  }
-  else {
-    uVar10 = (unsigned __int64)*(unsigned short *)(param_1 + 0x50) | 8;
-  }
-  *(short *)(param_1 + 0x50) = (short)uVar10;
-  fn_826C8C70(iVar13,0xffffffff82010e08,uVar10 & 1,uVar10 >> 1 & 1,uVar10 >> 2 & 1,
-                    uVar10 >> 3 & 1);
-  lVar5 = fn_826E8488(iVar13,1);
-  lVar6 = fn_826E8488(iVar13,1);
-  lVar7 = fn_826E8488(iVar13,1);
-  fn_826E8488(iVar13,1);
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xffef;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 0x10;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  lVar8 = fn_826E8488(iVar13,1);
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 0x20;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xffdf;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xffbf;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 0x40;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  fn_826E8488(iVar13,1);
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) & 0xff7f;
-  }
-  else {
-    uVar12 = *(unsigned short *)(param_1 + 0x50) | 0x80;
-  }
-  *(unsigned short *)(param_1 + 0x50) = uVar12;
-  iVar9 = fn_826E8488(iVar13,1);
-  if (iVar9 == 0) {
-    uVar10 = (unsigned __int64)*(unsigned short *)(param_1 + 0x50) | 0x100;
-  }
-  else {
-    uVar10 = (unsigned __int64)*(unsigned short *)(param_1 + 0x50) & 0xfeff;
-  }
-  *(short *)(param_1 + 0x50) = (short)uVar10;
-  fn_826C8C70(iVar13,0xffffffff82010db8,uVar10 >> 4 & 1,uVar10 >> 5 & 1,uVar10 >> 6 & 1,
-                    uVar10 >> 7 & 1,uVar10 >> 8 & 1);
-  if (lVar7 != 0) {
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    *(unsigned int *)(param_1 + 0x18) = (unsigned int)CONCAT11(uVar1,uVar2);
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    uStack_60 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    *(float *)(param_1 + 0x2c) = (float)uStack_60;
-    fn_826C8C70(iVar13,0xffffffff82010d98,*(unsigned short *)(param_1 + 0x1a));
-    stack_pair_58.first = 0;
-    stack_pair_58.second = 0;
-    uStack_60 = CONCAT44(*(unsigned int *)(param_1 + 0x18),(((unsigned __int64)(uStack_60) >> 32) & 0xFFFFFFFF));
-    fn_826DC448(*(unsigned int *)(param_2 + 0x20),&stack_pair_58.first,&uStack_60);
-    fn_826D6290(param_1 + 0x10,&stack_pair_58.first);
-    if ((stack_pair_58.first == 0) && (stack_pair_58.second != 0)) {
-      fn_82687270();
-    }
-  }
-  if (lVar5 != 0) {
-    fn_826E9188(iVar13,param_1 + 0x30);
-    fn_826C8C70(iVar13,0xffffffff82010d8c);
-  }
-  if (lVar6 != 0) {
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    *(unsigned int *)(param_1 + 0x34) = (unsigned int)CONCAT11(uVar1,uVar2);
-    fn_826C8C70(iVar13,0xffffffff82010d70);
-  }
-  if (lVar8 != 0) {
-    *(unsigned short *)(param_1 + 0x50) = *(unsigned short *)(param_1 + 0x50) | 0x200;
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 1) {
-      fn_826E7990(iVar13);
-    }
-    bVar3 = *(unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 1;
-    *(unsigned int *)(param_1 + 0x54) = (unsigned int)bVar3;
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    uStack_60 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    *(float *)(param_1 + 0x38) = (float)uStack_60;
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    uStack_60 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    *(float *)(param_1 + 0x3c) = (float)uStack_60;
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    uStack_60 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    *(float *)(param_1 + 0x40) = (float)(__int64)uStack_60;
-    *(unsigned char *)(iVar13 + 0x15) = 0;
-    if (*(int *)(iVar13 + 0x30) - *(int *)(iVar13 + 0x2c) < 2) {
-      fn_826E7800(iVar13,2);
-    }
-    puVar11 = (unsigned char *)(*(int *)(iVar13 + 0x3c) + *(int *)(iVar13 + 0x2c));
-    uVar1 = puVar11[1];
-    uVar2 = *puVar11;
-    *(int *)(iVar13 + 0x2c) = *(int *)(iVar13 + 0x2c) + 2;
-    uStack_60 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    *(float *)(param_1 + 0x44) = (float)(__int64)uStack_60;
-    fn_826C8C70(iVar13,0xffffffff82010d18,*(unsigned int *)(param_1 + 0x54),
-                      (double)*(float *)(param_1 + 0x38),(double)*(float *)(param_1 + 0x3c),
-                      (double)*(float *)(param_1 + 0x40),(double)(__int64)uStack_60);
-  }
-  fn_826E9530(iVar13,(unsigned int *)(param_1 + 0x4c));
-  if (lVar4 != 0) {
-    fn_826E9530(iVar13,param_1 + 0x48);
-  }
-  fn_826C8C70(iVar13,0xffffffff82010cf0,
-                    ((unsigned __int64)*(unsigned int *)(param_1 + 0x4c) & 0xfffffffc) + 8,
-                    ((unsigned __int64)*(unsigned int *)(param_1 + 0x48) & 0xfffffffc) + 8);
-  return;
+    in->unusedBits = 0;
+    if (in->size - in->pos < 1)
+        fn_826E7990(in);
+    value = in->data[in->pos];
+    in->pos += 1;
+    return value;
 }
 
+static __forceinline unsigned short ReadU16(Stream_82724BE0 *in)
+{
+    unsigned char *bytes;
+    unsigned short value;
+
+    in->unusedBits = 0;
+    if (in->size - in->pos < 2)
+        fn_826E7800(in, 2);
+    bytes = in->data + in->pos;
+    value = (bytes[1] << 8) | bytes[0];
+    in->pos += 2;
+    return value;
+}
+
+static __forceinline short ReadS16(Stream_82724BE0 *in)
+{
+    return (short)ReadU16(in);
+}
+
+static __forceinline void SetFlag(EditText_82724BE0 *self, unsigned short flag, unsigned int on)
+{
+    if (on)
+        self->flags |= flag;
+    else
+        self->flags &= ~flag;
+}
+
+static __forceinline unsigned char GetFlag(EditText_82724BE0 *self, int shift)
+{
+    return (self->flags & (1 << shift)) != 0;
+}
+
+static __forceinline const char *Text(String_82724BE0 *string)
+{
+    return ((StringData_82724BE0 *)(string->tagged & ~3u))->text;
+}
+
+void fn_82724BE0(EditText_82724BE0 *self, Loader_82724BE0 *loader)
+{
+    Stream_82724BE0 *in = loader->altStream ? loader->altStream : &loader->stream;
+    unsigned char hasText;
+    unsigned char hasColor;
+    unsigned char hasMaxLength;
+    unsigned char hasFont;
+    unsigned char hasLayout;
+    Handle_82724BE0 handle;
+
+    fn_826E8FF0(in, &self->rect);
+    fn_826C8C70(in, "  TextRect = { l: %f, t: %f, r: %f, b: %f }\n", self->rect.left, self->rect.top,
+                self->rect.right, self->rect.bottom);
+    in->unusedBits = 0;
+    hasText = fn_826E8488(in, 1) ? 1 : 0;
+    SetFlag(self, 0x1, fn_826E8488(in, 1));
+    SetFlag(self, 0x2, fn_826E8488(in, 1));
+    SetFlag(self, 0x4, fn_826E8488(in, 1));
+    SetFlag(self, 0x8, fn_826E8488(in, 1));
+    fn_826C8C70(in, "  WordWrap = %d, Multiline = %d, Password = %d, ReadOnly = %d\n", GetFlag(self, 0),
+                GetFlag(self, 1), GetFlag(self, 2), GetFlag(self, 3));
+    hasColor = fn_826E8488(in, 1) ? 1 : 0;
+    hasMaxLength = fn_826E8488(in, 1) ? 1 : 0;
+    hasFont = fn_826E8488(in, 1) ? 1 : 0;
+    fn_826E8488(in, 1);
+    SetFlag(self, 0x10, fn_826E8488(in, 1));
+    hasLayout = fn_826E8488(in, 1) ? 1 : 0;
+    SetFlag(self, 0x20, fn_826E8488(in, 1) == 0);
+    SetFlag(self, 0x40, fn_826E8488(in, 1));
+    fn_826E8488(in, 1);
+    SetFlag(self, 0x80, fn_826E8488(in, 1));
+    SetFlag(self, 0x100, fn_826E8488(in, 1) == 0);
+    fn_826C8C70(in, "  AutoSize = %d, Selectable = %d, Border = %d, Html = %d, UseDeviceFont = %d\n",
+                GetFlag(self, 4), GetFlag(self, 5), GetFlag(self, 6), GetFlag(self, 7), GetFlag(self, 8));
+
+    if (hasFont) {
+        self->fontId.id = ReadU16(in);
+        self->fontHeight = (float)ReadU16(in);
+        fn_826C8C70(in, "  HasFont: font id = %d\n", self->fontId.parts.index);
+        {
+            ResourceId_82724BE0 key;
+            handle.type = 0;
+            handle.resource = 0;
+            key = self->fontId;
+            fn_826DC448(loader->resources, &handle, &key);
+            fn_826D6290(self->font, &handle);
+            if (handle.type == 0 && handle.resource != 0)
+                fn_82687270(handle.resource);
+        }
+    }
+    if (hasColor) {
+        fn_826E9188(in, self->color);
+        fn_826C8C70(in, "  HasColor\n");
+    }
+    if (hasMaxLength) {
+        self->maxLength = ReadU16(in);
+        fn_826C8C70(in, "  HasMaxLength: len = %d\n", self->maxLength);
+    }
+    if (hasLayout) {
+        self->flags |= 0x200;
+        self->alignment = ReadU8(in);
+        self->leftMargin = (float)ReadU16(in);
+        self->rightMargin = (float)ReadU16(in);
+        self->indent = (float)ReadS16(in);
+        self->leading = (float)ReadS16(in);
+        fn_826C8C70(in,
+                    "  HasLayout: alignment = %d, leftmarg = %f, rightmarg = %f, indent = %f, leading = %f\n",
+                    self->alignment, self->leftMargin, self->rightMargin, self->indent, self->leading);
+    }
+    fn_826E9530(in, &self->varName);
+    if (hasText)
+        fn_826E9530(in, &self->text);
+    fn_826C8C70(in, "EditTextChar, varname = %s, text = %s\n", Text(&self->varName), Text(&self->text));
+}

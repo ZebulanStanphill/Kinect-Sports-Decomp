@@ -18516,7 +18516,7 @@ auto_match/func_82363388.c:
 	.pdata      start:0x821E4F78 end:0x821E4F80
 	.text       start:0x82363388 end:0x82363490
 
-auto_match/func_82363490.c:
+auto_match/func_82363490.cpp:
 	.pdata      start:0x821E4F80 end:0x821E4F88
 	.text       start:0x82363490 end:0x8236373C
 
