@@ -9,11 +9,10 @@ extern unsigned int lbl_831BCF40[];
 
 __vector4 fn_83092178(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r25 = 0;
     r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (164))));
@@ -96,15 +95,21 @@ L_83092224:
     r6 = (unsigned int)(*(const unsigned int *)((stack + (120))));
     r9 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     r4 = (unsigned int)(*(const unsigned int *)((stack + (116))));
+    r3 = ((r4 >> 7) & 0x0000FFFFu);
+    r4 = ((r10 >> 7) & 0x0000FFFFu);
+    r5 = ((r5 >> 7) & 0x0000FFFFu);
+    r6 = ((r6 >> 7) & 0x0000FFFFu);
     *(unsigned short *)((stack + (112))) = (unsigned short)(r4);
+    r28 = ((r8 >> 7) & 0x0000FFFFu);
+    r30 = ((r9 >> 7) & 0x0000FFFFu);
     r4 = r5 | 0x1u;
     *(unsigned short *)((stack + (116))) = (unsigned short)(r28);
     r26 = r6 | 0x1u;
     *(unsigned short *)((stack + (114))) = (unsigned short)(r30);
     r27 = r3 | 0x1u;
-    r6 = (((r10 << 25) | (r10 >> 7)) & 0x0000FFFEu);
-    r5 = (((r9 << 25) | (r9 >> 7)) & 0x0000FFFEu);
-    r28 = (((r8 << 25) | (r8 >> 7)) & 0x0000FFFEu);
+    r6 = ((((r10 << 25) | (r10 >> 7))) & 0x0000FFFEu);
+    r5 = ((((r9 << 25) | (r9 >> 7))) & 0x0000FFFEu);
+    r28 = ((((r8 << 25) | (r8 >> 7))) & 0x0000FFFEu);
     if (((r7) == (0))) goto L_83092420;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (212))));
     r9 = (unsigned int)(16 - (int)r10);
@@ -284,7 +289,7 @@ L_83092594:
     r28 = r8 - r28;
     r30 = (r30 | r28);
     r30 = (r30 & 0xFFFF8000u);
-    r30 = (r30 & 0x8000FFFFu);
+    r30 = ((r30) & 0x8000FFFFu);
     if (((r30) != (0))) goto L_830925F0;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-24))));
     r30 = (r30 & 0x1u);
@@ -293,7 +298,7 @@ L_83092594:
     r25 = r25 + (1);
     r9 = r9 + (4);
 L_830925F0:
-    r10 = (r6 & 0x00000002u);
+    r10 = ((r6) & 0x00000002u);
     if (((r10) == (0))) goto L_83092640;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-16))));
     r10 = r11 + (-20);
@@ -302,7 +307,7 @@ L_830925F0:
     r28 = r8 - r28;
     r30 = (r30 | r28);
     r30 = (r30 & 0xFFFF8000u);
-    r30 = (r30 & 0x8000FFFFu);
+    r30 = ((r30) & 0x8000FFFFu);
     if (((r30) != (0))) goto L_83092640;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-8))));
     r30 = (r30 & 0x1u);
@@ -311,7 +316,7 @@ L_830925F0:
     r25 = r25 + (1);
     r9 = r9 + (4);
 L_83092640:
-    r10 = (r6 & 0x00000004u);
+    r10 = ((r6) & 0x00000004u);
     if (((r10) == (0))) goto L_83092690;
     r30 = (unsigned int)(*(const unsigned int *)((r11)));
     r10 = r11 + (-4);
@@ -320,7 +325,7 @@ L_83092640:
     r28 = r8 - r28;
     r30 = (r28 | r30);
     r30 = (r30 & 0xFFFF8000u);
-    r30 = (r30 & 0x8000FFFFu);
+    r30 = ((r30) & 0x8000FFFFu);
     if (((r30) != (0))) goto L_83092690;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
     r30 = (r30 & 0x1u);
@@ -329,7 +334,7 @@ L_83092640:
     r25 = r25 + (1);
     r9 = r9 + (4);
 L_83092690:
-    r10 = (r6 & 0x00000008u);
+    r10 = ((r6) & 0x00000008u);
     if (((r10) == (0))) goto L_830926DC;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
     r10 = r11 + (12);
@@ -338,7 +343,7 @@ L_83092690:
     r28 = r8 - r28;
     r30 = (r30 | r28);
     r30 = (r30 & 0xFFFF8000u);
-    r30 = (r30 & 0x8000FFFFu);
+    r30 = ((r30) & 0x8000FFFFu);
     if (((r30) != (0))) goto L_830926DC;
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
     r30 = (r30 & 0x1u);

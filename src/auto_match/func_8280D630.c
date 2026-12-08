@@ -2,9 +2,8 @@
 
 __vector4 fn_8280D630(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r11;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
 
     *(unsigned __int64 *)((stack + (72))) = (unsigned __int64)(r10);

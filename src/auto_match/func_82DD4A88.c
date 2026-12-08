@@ -2,8 +2,8 @@
 
 void fn_82DD4A88(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r10 = 0, r11 = 0;
-    double f0 = 0.0;
+    unsigned int r10, r11;
+    double f0;
     __vector4 v0, v12, v13;
 
     f0 = (double)(*(const float *)(((char *)(r4) + (12))));

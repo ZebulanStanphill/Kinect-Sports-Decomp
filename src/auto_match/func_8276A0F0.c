@@ -8,10 +8,10 @@ extern unsigned int lbl_831F1374[];
 
 void fn_8276A0F0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
+    __declspec(align(16)) unsigned char stack_buf[224];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r31;
+    double f0;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
     if (((r4) < (r11))) goto L_8276A17C;

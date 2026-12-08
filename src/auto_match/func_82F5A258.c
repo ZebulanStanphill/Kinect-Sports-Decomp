@@ -6,10 +6,10 @@ extern __vector4 fn_82F5A178(__vector4, __vector4);
 
 double fn_82F5A258(unsigned int r3, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r11, r31;
+    double f0, f1, f13, f31;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v126, v127;
 
     *(double *)((stack + (-24))) = (double)(f31);

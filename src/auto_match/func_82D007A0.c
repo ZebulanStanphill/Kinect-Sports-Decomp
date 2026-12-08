@@ -20,12 +20,12 @@ extern unsigned int lbl_8323B530[];
 
 __vector4 fn_82D007A0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[1104];
+    __declspec(align(16)) unsigned char stack_buf[976];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f1, f5, f6, f7, f8, f9, f10, f11, f12, f13, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v62, v63, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-40))) = (double)(f31);
     r31 = r4;
@@ -283,6 +283,7 @@ L_82D00A80:
     v23 = __vcmpequwR(v24, v1, &cr6);
     r11 = (~(r3 | r3));
     r10 = ((unsigned int)stack) + (176);
+    r9 = ((r11 >> 7) & 0x00000001u);
     r8 = ((unsigned int)stack) + (192);
     *(unsigned char *)(((char *)(r31) + (48))) = (unsigned char)(r9);
     f9 = (double)(*(const float *)(((char *)(r31) + (32))));
@@ -325,6 +326,7 @@ L_82D00A80:
     r3 = ((unsigned int)stack) + (80);
     r3 = (unsigned int)fn_82D063E8(r3, r4, r5);
     r9 = (unsigned int)(*(const unsigned char *)((r3)));
+    r7 = ((r8 >> 5) & 0x00000001u);
     *(unsigned char *)(((char *)(r31) + (49))) = (unsigned char)(r7);
     f31 = (double)(*(const double *)((stack + (-40))));
     return v1;

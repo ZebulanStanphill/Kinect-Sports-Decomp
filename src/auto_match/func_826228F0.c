@@ -4,12 +4,11 @@ extern int fn_82588BB8();
 
 __vector4 fn_826228F0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r11;
+    double f0;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(unsigned __int64 *)((stack + (176))) = (unsigned __int64)(r3);
     r11 = ((unsigned int)stack) + (240);

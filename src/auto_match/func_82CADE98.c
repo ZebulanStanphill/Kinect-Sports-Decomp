@@ -1,11 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vaddsws(__vector4 a, __vector4 b);
+__vector4 __vsubsws(__vector4 a, __vector4 b);
+__vector4 __vsraw(__vector4 a, __vector4 b);
+__vector4 __vupkhsh(__vector4 a);
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+
 extern float lbl_82108F60;
 
 __vector4 fn_82CADE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    unsigned int r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     r4 = r5;
     v10 = __vspltish(0x1);
@@ -34,10 +40,14 @@ __vector4 fn_82CADE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v47 = __lvrx((const void *)(r7), (int)(r4));
     v53 = __vor(v57, v55);
     v45 = __vor(v50, v47);
+    v43 = __vupkhsh(v49);
     v35 = __lvrx((const void *)(r5), (int)(r4));
     r7 = (unsigned int)&lbl_82108F60;
+    v48 = __vupkhsh(v54);
     v44 = __lvrx((const void *)(r8), (int)(r4));
+    v46 = __vupkhsh(v53);
     v42 = __lvrx((const void *)(r9), (int)(r4));
+    v39 = __vupkhsh(v45);
     v37 = __vcfsx(v43, 0x0);
     v41 = __lvlx((const void *)(r10), (int)(r4));
     v33 = __vor(v63, v44);
@@ -54,8 +64,12 @@ __vector4 fn_82CADE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v60 = __vor(v34, v35);
     r31 = -128;
     r30 = -112;
+    v58 = __vupkhsh(v33);
     r29 = -96;
+    v55 = __vupkhsh(v61);
     r28 = -48;
+    v57 = __vupkhsh(v32);
+    v54 = __vupkhsh(v60);
     r11 = (r6 << 6);
     v62 = *(const __vector4 *)(((const char *)(r7) + (-176)));
     v6 = __vcfsx(v58, 0x0);
@@ -126,8 +140,24 @@ __vector4 fn_82CADE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v13 = __vctsxs(v61, 0x0);
     v9 = __vctsxs(v55, 0x0);
     v12 = __vctsxs(v54, 0x0);
+    v4 = __vaddsws(v7, v11);
+    v3 = __vsubsws(v7, v11);
     v11 = *(const __vector4 *)(r7);
+    v2 = __vaddsws(v5, v13);
+    v1 = __vaddsws(v6, v9);
+    v31 = __vaddsws(v8, v12);
+    v30 = __vsubsws(v8, v12);
+    v29 = __vsubsws(v6, v9);
+    v28 = __vsubsws(v5, v13);
+    v53 = __vsraw(v4, v59);
+    v52 = __vsraw(v2, v59);
+    v51 = __vsraw(v31, v59);
+    v50 = __vsraw(v1, v59);
+    v49 = __vsraw(v29, v59);
+    v48 = __vsraw(v28, v59);
+    v47 = __vsraw(v30, v59);
     v46 = __vmrghw(v53, v51);
+    v45 = __vsraw(v3, v59);
     v44 = __vmrghw(v52, v50);
     v43 = __vmrglw(v53, v51);
     v42 = __vmrghw(v49, v48);
@@ -180,14 +210,20 @@ __vector4 fn_82CADE98(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v43 = __vctsxs(v1, 0x0);
     v42 = __vctsxs(v2, 0x0);
     v41 = __vctsxs(v13, 0x0);
+    v27 = __vpkswss(v50, v48);
+    v26 = __vpkswss(v49, v47);
     v40 = __vctsxs(v12, 0x0);
     v39 = __vctsxs(v46, 0x0);
     v38 = __vctsxs(v11, 0x0);
     v25 = __vsrah(v27, v10);
     v37 = __vctsxs(v45, 0x0);
     v24 = __vsrah(v26, v10);
+    v23 = __vpkswss(v44, v42);
+    v13 = __vpkswss(v43, v41);
     v11 = __vadduhm(v23, v24);
     v13 = __vadduhm(v13, v25);
+    v12 = __vpkswss(v40, v38);
+    v10 = __vpkswss(v39, v37);
     v22 = __vadduhm(v13, v12);
     v21 = __vsubuhm(v13, v12);
     v20 = __vadduhm(v11, v10);

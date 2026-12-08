@@ -5,12 +5,12 @@ extern float lbl_8205743C;
 
 void fn_829F67E0(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r9 = r3 + (131072);
     r8 = 4800;
@@ -168,7 +168,7 @@ L_829F6A4C:
     r26 = r26 + (1280);
 L_829F6A58:
     r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (1286))));
-    r9 = (r11 & 0x00000008u);
+    r9 = ((r11) & 0x00000008u);
     if (((r9) != (0))) goto L_829F6BC0;
     f0 = (double)(*(const float *)(((char *)(r4) + (1280))));
     r8 = r31;
@@ -177,7 +177,7 @@ L_829F6A58:
     f13 = (double)(float)(f13 * f10);
     if (((r27) == (0))) goto L_829F6ABC;
     r9 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (6))));
-    r7 = (r9 & 0x00000008u);
+    r7 = ((r9) & 0x00000008u);
     if (((r7) != (0))) goto L_829F6ABC;
     f9 = (double)(*(const float *)((r4)));
     f8 = (double)(float)(f0 - f9);
@@ -191,7 +191,7 @@ L_829F6A58:
 L_829F6ABC:
     if (((r28) == (0))) goto L_829F6AFC;
     r9 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (1270))));
-    r7 = (r9 & 0x00000008u);
+    r7 = ((r9) & 0x00000008u);
     if (((r7) != (0))) goto L_829F6AFC;
     f9 = (double)(*(const float *)(((char *)(r4) + (1264))));
     f8 = (double)(float)(f0 - f9);
@@ -497,6 +497,7 @@ L_829F6F84:
     r10 = r10 + (1);
     *(unsigned __int64 *)((stack + (-168))) = (unsigned __int64)(r7);
     f13 = (double)(*(const double *)((stack + (-168))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f0 / f11);
     *(float *)((stack + (-188))) = (float)(f10);

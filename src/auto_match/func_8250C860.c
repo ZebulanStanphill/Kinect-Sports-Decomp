@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_827F6950();
 extern int fn_827F7210();
 extern int fn_82A1D9A8();
@@ -15,10 +17,10 @@ extern unsigned int lbl_821ACB70[];
 
 __vector4 fn_8250C860(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
+    __declspec(align(16)) unsigned char stack_buf[352];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     *(double *)((stack + (-112))) = (double)(f31);
@@ -39,8 +41,12 @@ __vector4 fn_8250C860(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r3 = r29;
     fn_827F6950(r3, r4);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    __dcbt((int)(0), (const void *)(r11));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    __dcbt((int)(0), (const void *)(r10));
     r9 = 128;
+    __dcbt((int)(r11), (const void *)(r9));
+    __dcbt((int)(r10), (const void *)(r9));
     r9 = (unsigned int)((int)r24 * (48));
     r26 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     r8 = r26 + (127);
@@ -100,6 +106,8 @@ L_8250C990:
     if (((r27) < (128))) goto L_8250C9CC;
     r27 = r27 + (-128);
     r22 = 256;
+    __dcbt((int)(r11), (const void *)(r22));
+    __dcbt((int)(r10), (const void *)(r22));
 L_8250C9CC:
     v56 = *(const __vector4 *)(r11);
     v9 = __vslw(v11, v11);
@@ -111,9 +119,11 @@ L_8250C9CC:
     v7 = __vcfsx(v4, 0x1);
     v10 = v9;
     v9 = __vsldoi(v9, v0, 12);
+    v55 = __vslw(v2, v2);
     v2 = __vpermwi(v5, 234);
     v3 = __vcfsx(v4, 0x10);
     v30 = __vspltw(v5, 0x3);
+    v27 = __vslw(v11, v58);
     v13 = *(const __vector4 *)(r28);
     v9 = __vxor(v1, v9);
     v22 = *(const __vector4 *)(((const char *)(r11) + (int)(r8)));
@@ -159,6 +169,7 @@ L_8250C9CC:
     v48 = __vspltw(v9, 0x2);
     v31 = __vand(v52, v29);
     v15 = __vcmpeqfp(v52, v0);
+    v12 = __vslw(v52, v4);
     v51 = __vor(v26, v31);
     v19 = __vcmpequw(v12, v27);
     v6 = __vor(v16, v31);

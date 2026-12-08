@@ -4,9 +4,8 @@ extern void fn_826310E0();
 
 __vector4 fn_82540FA0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r5, r6, r7, r8, r9, r10, r11;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31;
 
     r8 = r3 + (65536);
@@ -179,6 +178,7 @@ L_8254121C:
     v12 = __vmrghw(v10, v9);
     r6 = 4;
     v11 = __vmrglw(v10, v9);
+    r7 = (unsigned int)((unsigned __int64)r7 << 63);
     v10 = __vmrghw(v0, v13);
     r5 = ((unsigned int)stack) + (80);
     v0 = __vmrglw(v0, v13);

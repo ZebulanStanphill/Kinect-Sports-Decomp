@@ -7,11 +7,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_8238C880(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
+    __declspec(align(16)) unsigned char stack_buf[256];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r4, r5, r7, r8, r9, r10, r11, r30, r31;
+    double f0, f31;
+    unsigned int ctr;
 
     *(double *)((stack + (-32))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned int *)((r3)));
@@ -65,6 +65,7 @@ L_8238C95C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
     r10 = -1;
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
+    r3 = r10;
 L_8238C970:
     f31 = (double)(*(const double *)((stack + (-32))));
     r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));

@@ -8,10 +8,10 @@ extern unsigned int lbl_831D40A8[];
 
 void fn_824D6E28(unsigned int r3, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v12, v13;
 
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (356))));

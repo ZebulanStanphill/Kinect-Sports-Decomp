@@ -2,9 +2,9 @@
 
 void fn_82DCDDD0(unsigned int r3, unsigned int r4)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11;
     __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r7 = 2;
     r10 = r3 + (32);

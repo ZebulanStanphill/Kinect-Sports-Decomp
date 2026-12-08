@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_827F6950();
 extern int fn_827F7210();
 extern int fn_82A1D9A8();
@@ -15,10 +17,10 @@ extern unsigned int lbl_821ACB70[];
 
 __vector4 fn_8250D028(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
+    __declspec(align(16)) unsigned char stack_buf[400];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v125, v126, v127;
 
     *(double *)((stack + (-112))) = (double)(f31);
@@ -39,8 +41,12 @@ __vector4 fn_8250D028(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r3 = r29;
     fn_827F6950(r3, r4);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    __dcbt((int)(0), (const void *)(r11));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    __dcbt((int)(0), (const void *)(r10));
     r9 = 128;
+    __dcbt((int)(r11), (const void *)(r9));
+    __dcbt((int)(r10), (const void *)(r9));
     v127 = __vspltisw(0x0);
     r26 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     r9 = (unsigned int)((int)r24 * (48));
@@ -101,6 +107,8 @@ L_8250D174:
     if (((r27) < (128))) goto L_8250D1B0;
     r27 = r27 + (-128);
     r22 = 256;
+    __dcbt((int)(r11), (const void *)(r22));
+    __dcbt((int)(r10), (const void *)(r22));
 L_8250D1B0:
     v12 = v0;
     v62 = *(const __vector4 *)(r11);
@@ -178,6 +186,7 @@ L_8250D1B0:
     v59 = v10;
     v10 = __vand(v59, v31);
     v29 = __vcmpeqfp(v59, v127);
+    v58 = __vslw(v59, v7);
     v31 = __vspltw(v11, 0x2);
     v57 = __vor(v25, v10);
     v20 = __vor(v20, v10);
@@ -198,6 +207,7 @@ L_8250D1B0:
     v54 = __vspltw(v8, 0x3);
     v24 = __vcmpequw(v58, v18);
     v52 = __vspltw(v10, 0x0);
+    v53 = __vslw(v21, v21);
     v21 = __vspltw(v8, 0x2);
     v30 = v56;
     v20 = __vspltw(v10, 0x1);

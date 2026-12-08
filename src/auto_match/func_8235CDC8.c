@@ -13,10 +13,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_8235CDC8(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
+    __declspec(align(16)) unsigned char stack_buf[400];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r30, r31;
+    double f0, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v127;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (404))));
@@ -163,14 +163,14 @@ void fn_8235CDC8(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1
     f12 = (double)(float)(f11 - f0);
     f0 = (double)(float)(f0 - f11);
     f11 = (double)(float)(f10 - f12);
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r9 = (r8 | r9);
     f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
     f12 = (f11 >= 0.0) ? f10 : f12;
     f11 = (double)(float)(f12 - f0);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f0 = (f13 >= 0.0) ? f0 : f12;

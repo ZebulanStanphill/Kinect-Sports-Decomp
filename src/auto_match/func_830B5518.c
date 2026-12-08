@@ -11,15 +11,14 @@ extern unsigned int lbl_82134BC0[];
 extern unsigned int lbl_831BD490[];
 extern unsigned int lbl_8323B330[];
 
-__vector4 fn_830B5518(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10)
+__vector4 fn_830B5518(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[912];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[656];
+    unsigned int r7, r8, r9, r10, r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v63, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r12 = ((unsigned int)stack) + (-112);
     r12 = ((unsigned int)stack) + (-160);
@@ -142,7 +141,7 @@ L_830B571C:
     r11 = ((r11 << 2) & 0x0000000Cu);
     r10 = (unsigned int)(*(const unsigned int *)((r31)));
     r7 = ((unsigned int)stack) + (240);
-    r10 = (r10 & 0x7FFFFFFCu);
+    r10 = ((r10) & 0x7FFFFFFCu);
     v13 = __vcmpeqfp(v116, v117);
     r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
     r10 = r10 + r31;
@@ -163,9 +162,11 @@ L_830B571C:
     f12 = (double)(*(const double *)((stack + (128))));
     *(unsigned __int64 *)((stack + (152))) = (unsigned __int64)(r9);
     f11 = (double)(*(const double *)((stack + (152))));
+    f10 = (double)(__int64)(f11);
     f9 = (double)(*(const float *)(((const char *)(r11) + (int)(r6))));
     f8 = ((double)(float)(f10));
     f6 = (double)(*(const float *)(((const char *)(r11) + (int)(r8))));
+    f7 = (double)(__int64)(f12);
     r9 = 1;
     f5 = (double)(float)(f8 * f27);
     f4 = ((double)(float)(f7));
@@ -326,7 +327,9 @@ L_830B59E4:
     f13 = (double)(*(const double *)((stack + (144))));
     *(unsigned __int64 *)((stack + (136))) = (unsigned __int64)(r3);
     f10 = (double)(*(const double *)((stack + (136))));
+    f8 = (double)(__int64)(f10);
     f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r6))));
+    f12 = (double)(__int64)(f13);
     f7 = (double)(*(const float *)(((const char *)(r11) + (int)(r8))));
     f3 = ((double)(float)(f8));
     v13 = __vcmpgtfp(v117, v115);

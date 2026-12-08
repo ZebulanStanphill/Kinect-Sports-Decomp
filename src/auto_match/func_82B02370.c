@@ -25,10 +25,10 @@ extern int memcpy();
 
 double fn_82B02370(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
+    __declspec(align(16)) unsigned char stack_buf[480];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f31 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f1, f2, f3, f4, f31;
 
     *(double *)((stack + (-120))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (205))));
@@ -209,6 +209,7 @@ L_82B0260C:
     r25 = ((((r30 << 27) | (r30 >> 5))) & 0x00000006u);
     r21 = ((((r30 << 29) | (r30 >> 3))) & 0x00000006u);
     r10 = r11;
+    r11 = ((r11 >> 5) & 0x000000FFu);
     r20 = ((((r30 << 31) | (r30 >> 1))) & 0x00000006u);
     r9 = (r11 >> (r25 & 31));
     r8 = (r11 >> (r21 & 31));
@@ -234,6 +235,7 @@ L_82B0260C:
     fn_82ACA920(r3, r4, r5);
     r11 = (unsigned int)(*(const unsigned int *)((r3)));
     r10 = r11;
+    r11 = ((r11 >> 5) & 0x000000FFu);
     r10 = ((r10) & 0xFFFFE01Fu);
     r9 = (r11 >> (r25 & 31));
     r8 = (r11 >> (r21 & 31));

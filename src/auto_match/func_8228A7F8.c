@@ -12,10 +12,10 @@ extern unsigned int lbl_83265A28[];
 
 double fn_8228A7F8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
+    __declspec(align(16)) unsigned char stack_buf[304];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r5, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f13, f31;
 
     *(double *)((stack + (-64))) = (double)(f31);
     r11 = (unsigned int)&lbl_83265A28;
@@ -109,6 +109,7 @@ L_8228A96C:
     r11 = (unsigned int)((int)r11 * (int)r29);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
     f0 = (double)(*(const double *)((stack + (80))));
+    f0 = (double)(__int64)(f0);
     r11 = r11 + r30;
     f0 = ((double)(float)(f0));
     r3 = r26;
@@ -119,6 +120,7 @@ L_8228A96C:
     f13 = (double)(*(const float *)((stack + (80))));
     f13 = (double)(float)(f13 - f31);
     f0 = (double)(float)(f13 * f0);
+    f0 = (double)(int)(f0);
     *(double *)((stack + (80))) = (double)(f0);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     r11 = (unsigned int)((int)r11 * (36));
@@ -141,6 +143,7 @@ L_8228AA1C:
     r11 = (unsigned int)((int)r11 * (int)r29);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
     f0 = (double)(*(const double *)((stack + (80))));
+    f0 = (double)(__int64)(f0);
     r11 = r11 + r30;
     f0 = ((double)(float)(f0));
     r5 = 36;
@@ -151,6 +154,7 @@ L_8228AA1C:
     f13 = (double)(*(const float *)((stack + (88))));
     f13 = (double)(float)(f13 - f31);
     f0 = (double)(float)(f13 * f0);
+    f0 = (double)(int)(f0);
     *(double *)((stack + (88))) = (double)(f0);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
     r11 = (unsigned int)((int)r11 * (36));
@@ -179,10 +183,12 @@ L_8228AAA0:
     r11 = r10 | 0x3F800000u;
     f0 = (double)(*(const double *)((stack + (96))));
     *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
+    f0 = (double)(__int64)(f0);
     f13 = (double)(*(const float *)((stack + (96))));
     f13 = (double)(float)(f13 - f31);
     f0 = ((double)(float)(f0));
     f0 = (double)(float)(f13 * f0);
+    f0 = (double)(int)(f0);
     *(double *)((stack + (96))) = (double)(f0);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
     r11 = (unsigned int)((int)r11 * (36));
@@ -213,8 +219,10 @@ L_8228AB24:
     f13 = (double)(*(const float *)((stack + (104))));
     f13 = (double)(float)(f13 - f31);
     f0 = (double)(*(const double *)((stack + (96))));
+    f0 = (double)(__int64)(f0);
     f0 = ((double)(float)(f0));
     f0 = (double)(float)(f13 * f0);
+    f0 = (double)(int)(f0);
     *(double *)((stack + (104))) = (double)(f0);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (108))));
     r11 = (unsigned int)((int)r11 * (36));

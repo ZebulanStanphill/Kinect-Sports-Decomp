@@ -10,11 +10,10 @@ extern unsigned int lbl_83297920[];
 
 __vector4 fn_8257FF90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[320];
+    unsigned int r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v77;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r20 = r4;
@@ -78,6 +77,7 @@ L_8258008C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
     r3 = ((unsigned int)stack) + (144);
     r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (4))));
+    r5 = (unsigned int)((unsigned __int64)r11 << 32);
     r3 = (unsigned int)fn_8257F5C0(r3, r4, r5);
     r11 = ((unsigned int)stack) + (80);
     r10 = ((unsigned int)stack) + (96);

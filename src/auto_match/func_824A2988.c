@@ -6,12 +6,12 @@ extern float ltcg_pool_0_0f;
 
 void fn_824A2988(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
+    __declspec(align(16)) unsigned char stack_buf[368];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f30, f31;
     __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-64))) = (double)(f30);
     *(double *)((stack + (-56))) = (double)(f31);
@@ -46,18 +46,22 @@ L_824A29F0:
     r11 = r11 - r29;
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r9);
     f0 = (double)(*(const double *)((stack + (96))));
+    r11 = (r11 & 0xFFFFFFFFu);
     *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r11);
     f13 = (double)(*(const double *)((stack + (104))));
+    f13 = (double)(__int64)(f13);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
+    f0 = (double)(__int64)(f0);
     ctr = r11;
     f13 = ((double)(float)(f13));
     f0 = ((double)(float)(f0));
     f12 = (double)(float)(f13 - f0);
-    r9 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r9 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r9 | r11);
     f12 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
     f0 = (f12 >= 0.0) ? f13 : f0;
+    f0 = (double)(int)(f0);
     *(double *)((stack + (112))) = (double)(f0);
     r4 = (unsigned int)(*(const unsigned int *)((stack + (116))));
     r3 = ((unsigned int (*)())ctr)();
@@ -98,9 +102,11 @@ L_824A2AFC:
     r29 = r29 + (-1);
     if (((int)(r29) >= (int)(0))) goto L_824A29F0;
 L_824A2B04:
+    r11 = (unsigned int)(*(const int *)(((char *)(r31) + (64))));
     f0 = (double)(*(const float *)(((char *)(r31) + (96))));
     *(unsigned __int64 *)((stack + (112))) = (unsigned __int64)(r11);
     f13 = (double)(*(const double *)((stack + (112))));
+    f13 = (double)(__int64)(f13);
     r11 = 1;
     f13 = ((double)(float)(f13));
     if (((f0) >= (f13))) goto L_824A2B2C;

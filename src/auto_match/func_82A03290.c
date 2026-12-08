@@ -7,12 +7,12 @@ extern float lbl_82006848;
 
 double fn_82A03290(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
+    __declspec(align(16)) unsigned char stack_buf[384];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r11, r12, r29, r30, r31;
+    double f0, f30, f31;
     __vector4 v0, v8, v9, v10, v11, v12, v13, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v124, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-48))) = (double)(f30);
     *(double *)((stack + (-40))) = (double)(f31);
@@ -75,6 +75,7 @@ L_82A03358:
     *(float *)((stack + (108))) = (float)(f30);
     f1 = (double)(float)(f11 * f13);
     *(__vector4 *)(r7) = v126;
+    r30 = ((r6 >> 7) & 0x00000001u);
     r3 = (unsigned int)fn_82A02D08(r3, r5);
     if (((r3) == (0))) goto L_82A0345C;
     v60 = __vsubfp(v127, v125);

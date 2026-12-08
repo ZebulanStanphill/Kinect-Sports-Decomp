@@ -1,18 +1,29 @@
-void fn_82FB4928(unsigned __int64 param_1,int param_2,int *param_3,unsigned int *param_4)
+#include "xdk/vectorintrinsics.h"
 
+unsigned int fn_82FB4928(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-  int iVar1;
-  
-  iVar1 = (**(int (***)())(**(int **)(param_2 + 0x1c) + 0x18))();
-  *param_3 = iVar1;
-  if (iVar1 == 0) {
-    param_3[1] = 0;
-    *param_4 = *(unsigned int *)(param_2 + 0x48);
-  }
-  else {
-    param_3[1] = *(int *)(iVar1 + 4);
-    *param_4 = *(unsigned int *)(param_2 + 0x48);
-  }
-  return;
-}
+    unsigned int r10, r11, r29, r30, r31;
+    unsigned int ctr;
 
+    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (28))));
+    r31 = r4;
+    r30 = r5;
+    r29 = r6;
+    r11 = (unsigned int)(*(const unsigned int *)((r3)));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
+    ctr = r10;
+    r3 = ((unsigned int (*)())ctr)();
+    *(unsigned int *)((r30)) = (unsigned int)(r3);
+    if (((r3) == (0))) goto L_82FB4978;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
+    *(unsigned int *)((r29)) = (unsigned int)(r11);
+    return r3;
+L_82FB4978:
+    r11 = 0;
+    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
+    *(unsigned int *)((r29)) = (unsigned int)(r11);
+    return r3;
+}

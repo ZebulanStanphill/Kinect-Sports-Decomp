@@ -21,10 +21,10 @@ extern unsigned int lbl_83297640[];
 
 __vector4 fn_822E6EF0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v59, v60, v61, v62, v63, v67, v77;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
@@ -74,7 +74,7 @@ L_822E6FA8:
 L_822E6FAC:
     r8 = (unsigned int)&lbl_83297600;
     *(__vector4 *)(r6) = v0;
-    r6 = (r11 & 0x00000002u);
+    r6 = ((r11) & 0x00000002u);
     r6 = ((unsigned int)stack) + (-80);
     r30 = 20;
     r31 = 4;
@@ -94,7 +94,7 @@ L_822E6FF4:
 L_822E6FF8:
     r8 = (unsigned int)&lbl_83297610;
     *(__vector4 *)(r6) = v0;
-    r28 = (r11 & 0x00000004u);
+    r28 = ((r11) & 0x00000004u);
     r28 = ((unsigned int)stack) + (-96);
     r6 = 24;
     r3 = 8;
@@ -114,7 +114,7 @@ L_822E7040:
 L_822E7044:
     r8 = (unsigned int)&lbl_83297620;
     *(__vector4 *)(r28) = v0;
-    r28 = (r11 & 0x00000008u);
+    r28 = ((r11) & 0x00000008u);
     r8 = (unsigned int)&lbl_83297620;
     if (((r28) != (0))) goto L_822E7084;
     v13 = __lvlx((const void *)(r10), (int)(0));
@@ -133,7 +133,7 @@ L_822E7084:
     *(__vector4 *)(r29) = v0;
 L_822E7090:
     r8 = (unsigned int)&lbl_83297630;
-    r29 = (r11 & 0x00000010u);
+    r29 = ((r11) & 0x00000010u);
     r8 = (unsigned int)&lbl_83297630;
     if (((r29) != (0))) goto L_822E70C8;
     v13 = __lvlx((const void *)(r10), (int)(r31));
@@ -150,9 +150,8 @@ L_822E70C8:
 L_822E70CC:
     r31 = ((unsigned int)stack) + (-128);
     r8 = (unsigned int)&lbl_83297640;
-    r8 = (unsigned int)&lbl_83297640;
     *(__vector4 *)(r31) = v0;
-    r31 = (r11 & 0x00000020u);
+    r31 = ((r11) & 0x00000020u);
     if (((r31) != (0))) goto L_822E7110;
     v0 = __lvlx((const void *)(r10), (int)(r3));
     r11 = r11 | 0x20u;
@@ -357,7 +356,7 @@ L_822E73FC:
 L_822E7400:
     r8 = (unsigned int)&lbl_83297600;
     *(__vector4 *)(r6) = v0;
-    r6 = (r11 & 0x00000002u);
+    r6 = ((r11) & 0x00000002u);
     r6 = ((unsigned int)stack) + (-80);
     r30 = 20;
     r31 = 4;
@@ -377,7 +376,7 @@ L_822E7448:
 L_822E744C:
     r8 = (unsigned int)&lbl_83297610;
     *(__vector4 *)(r6) = v0;
-    r28 = (r11 & 0x00000004u);
+    r28 = ((r11) & 0x00000004u);
     r28 = ((unsigned int)stack) + (-96);
     r6 = 24;
     r3 = 8;
@@ -397,7 +396,7 @@ L_822E7494:
 L_822E7498:
     r8 = (unsigned int)&lbl_83297620;
     *(__vector4 *)(r28) = v0;
-    r28 = (r11 & 0x00000008u);
+    r28 = ((r11) & 0x00000008u);
     r8 = (unsigned int)&lbl_83297620;
     if (((r28) != (0))) goto L_822E74D8;
     v13 = __lvlx((const void *)(r10), (int)(0));
@@ -416,7 +415,7 @@ L_822E74D8:
     *(__vector4 *)(r29) = v0;
 L_822E74E4:
     r8 = (unsigned int)&lbl_83297630;
-    r29 = (r11 & 0x00000010u);
+    r29 = ((r11) & 0x00000010u);
     r8 = (unsigned int)&lbl_83297630;
     if (((r29) != (0))) goto L_822E751C;
     v13 = __lvlx((const void *)(r10), (int)(r31));
@@ -433,9 +432,8 @@ L_822E751C:
 L_822E7520:
     r31 = ((unsigned int)stack) + (-128);
     r8 = (unsigned int)&lbl_83297640;
-    r8 = (unsigned int)&lbl_83297640;
     *(__vector4 *)(r31) = v0;
-    r31 = (r11 & 0x00000020u);
+    r31 = ((r11) & 0x00000020u);
     if (((r31) != (0))) goto L_822E7564;
     v0 = __lvlx((const void *)(r10), (int)(r3));
     r11 = r11 | 0x20u;
@@ -641,7 +639,7 @@ L_822E7858:
 L_822E785C:
     r8 = (unsigned int)&lbl_83297600;
     *(__vector4 *)(r6) = v0;
-    r6 = (r11 & 0x00000002u);
+    r6 = ((r11) & 0x00000002u);
     r6 = ((unsigned int)stack) + (-80);
     r30 = 20;
     r31 = 4;
@@ -661,7 +659,7 @@ L_822E78A4:
 L_822E78A8:
     r8 = (unsigned int)&lbl_83297610;
     *(__vector4 *)(r6) = v0;
-    r28 = (r11 & 0x00000004u);
+    r28 = ((r11) & 0x00000004u);
     r28 = ((unsigned int)stack) + (-96);
     r6 = 24;
     r3 = 8;
@@ -681,7 +679,7 @@ L_822E78F0:
 L_822E78F4:
     r8 = (unsigned int)&lbl_83297620;
     *(__vector4 *)(r28) = v0;
-    r28 = (r11 & 0x00000008u);
+    r28 = ((r11) & 0x00000008u);
     r8 = (unsigned int)&lbl_83297620;
     if (((r28) != (0))) goto L_822E7934;
     v13 = __lvlx((const void *)(r10), (int)(0));
@@ -700,7 +698,7 @@ L_822E7934:
     *(__vector4 *)(r29) = v0;
 L_822E7940:
     r8 = (unsigned int)&lbl_83297630;
-    r29 = (r11 & 0x00000010u);
+    r29 = ((r11) & 0x00000010u);
     r8 = (unsigned int)&lbl_83297630;
     if (((r29) != (0))) goto L_822E7978;
     v13 = __lvlx((const void *)(r10), (int)(r31));
@@ -717,9 +715,8 @@ L_822E7978:
 L_822E797C:
     r31 = ((unsigned int)stack) + (-128);
     r8 = (unsigned int)&lbl_83297640;
-    r8 = (unsigned int)&lbl_83297640;
     *(__vector4 *)(r31) = v0;
-    r31 = (r11 & 0x00000020u);
+    r31 = ((r11) & 0x00000020u);
     if (((r31) != (0))) goto L_822E79C0;
     v0 = __lvlx((const void *)(r10), (int)(r3));
     r11 = r11 | 0x20u;

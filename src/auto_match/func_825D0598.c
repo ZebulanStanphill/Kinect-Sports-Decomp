@@ -7,10 +7,9 @@ extern double lbl_821954B0;
 
 void fn_825D0598(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[400];
+    unsigned int r6, r9, r10, r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f27, f28, f29, f30, f31;
     __vector4 v0, v2, v3, v7, v8, v9, v10, v11, v12, v13, v67, v77, v126, v127;
 
     r12 = ((unsigned int)stack) + (-112);
@@ -63,10 +62,14 @@ L_825D05FC:
     f0 = (double)(float)(f0 / f31);
     f13 = (f13 + f28);
     f0 = (f0 + f28);
+    f13 = (double)(__int64)(f13);
+    f0 = (double)(__int64)(f0);
     f13 = ((double)(float)(f13));
     f0 = ((double)(float)(f0));
+    f13 = (double)(int)(f13);
     *(double *)((stack + (112))) = (double)(f13);
     r27 = (unsigned int)(*(const unsigned int *)((stack + (116))));
+    f0 = (double)(int)(f0);
     *(double *)((stack + (112))) = (double)(f0);
     r29 = (unsigned int)(*(const unsigned int *)((stack + (116))));
     if (((int)(r27) <= (int)(0))) goto L_825D07B4;
@@ -77,6 +80,7 @@ L_825D06B8:
     r24 = r29 + (-1);
     *(unsigned __int64 *)((stack + (120))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (120))));
+    f0 = (double)(__int64)(f0);
     r23 = r27 + (-1);
     f0 = ((double)(float)(f0));
     f30 = (double)(float)(f0 * f31);
@@ -88,6 +92,7 @@ L_825D06E4:
     *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r10);
     f11 = (double)(*(const double *)((stack + (128))));
     *(__vector4 *)(r11) = v126;
+    f11 = (double)(__int64)(f11);
     f13 = (double)(*(const float *)((stack + (160))));
     r10 = ((unsigned int)stack) + (144);
     f12 = (double)(*(const float *)((stack + (168))));

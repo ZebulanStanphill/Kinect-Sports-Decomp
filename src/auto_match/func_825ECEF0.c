@@ -17,10 +17,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825ECEF0(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[672];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[416];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f11, f12, f13;
     __vector4 v1, v2, v3, v4, v5, v75;
 
     r30 = r3;
@@ -130,6 +129,7 @@ __vector4 fn_825ECEF0(unsigned int r3)
     r11 = 1;
     *(unsigned int *)(((char *)(r31) + (12052))) = (unsigned int)(r29);
     r4 = 0;
+    r26 = (unsigned int)((unsigned __int64)r11 << 35);
     r3 = r31;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10548))));
     r11 = ((r11) & 0xFFFFFFFDu);

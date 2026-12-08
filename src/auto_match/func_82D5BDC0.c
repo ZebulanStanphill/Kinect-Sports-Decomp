@@ -4,12 +4,12 @@ extern int memcpy();
 
 void fn_82D5BDC0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
+    __declspec(align(16)) unsigned char stack_buf[224];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r31;
+    double f0;
     __vector4 v0, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r8 = (unsigned int)(*(const unsigned int *)((r4)));
     r31 = r3;

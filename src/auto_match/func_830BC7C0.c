@@ -1,5 +1,8 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+void __dcbz(int offset, void *base);
+
 extern int fn_82C8FB00();
 extern int fn_82C8FD40();
 extern int fn_82CC3930();
@@ -7,9 +10,8 @@ extern unsigned int lbl_8329F07C[];
 
 void fn_830BC7C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[2016];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[1760];
+    unsigned int r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r27 = r8;
     *(unsigned int *)((stack + (1820))) = (unsigned int)(r8);
@@ -111,17 +113,17 @@ L_830BC94C:
     *(unsigned short *)(((char *)(r30) + (18))) = (unsigned short)(r27);
     if (((int)(r25) <= (int)(0))) goto L_830BCBB0;
 L_830BC964:
-    r11 = (r21 & 0x00000004u);
+    r11 = ((r21) & 0x00000004u);
     r9 = (r21 & 0xFFu);
     if (((r11) == (0))) goto L_830BC9F0;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
     r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r8 = (r10 & 0x00000800u);
+    r8 = ((r10) & 0x00000800u);
     if (((r8) != (0))) goto L_830BC9F0;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
     r29 = 0;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (352))));
-    r7 = (r9 & 0x000000FEu);
+    r7 = ((r9) & 0x000000FEu);
     r6 = (r11 << 2);
     r11 = (unsigned int)(*(const unsigned int *)((r30)));
     *(unsigned char *)((stack + (80))) = (unsigned char)(r7);
@@ -160,6 +162,8 @@ L_830BC9F4:
     r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r30))));
     *(unsigned int *)(((char *)(r30) + (28))) = (unsigned int)(r3);
     r7 = r10 + r11;
+    __dcbt((int)(r3), (const void *)(r4));
+    __dcbz((int)(0), (void *)(r8));
     r28 = (unsigned int)((int)r29 >> 2);
     r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
     r9 = (unsigned int)&lbl_8329F07C;
@@ -188,6 +192,7 @@ L_830BC9F4:
     r7 = (r28 & 0xFFFFu);
     r6 = (unsigned int)((int)r4 >> (r28 & 31));
     r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r31))));
+    r10 = ((r6 << 1) & 0xFFFFFFF0u);
     r5 = (r8 >> (r7 & 31));
     r11 = r10 + r11;
     r10 = (r5 << 1);
@@ -219,7 +224,7 @@ L_830BCB34:
     r29 = r29 + (1);
     if (((int)(r29) < (int)(6))) goto L_830BC9F4;
     r11 = (unsigned int)(*(const unsigned char *)((stack + (80))));
-    r10 = (r11 & 0x00000004u);
+    r10 = ((r11) & 0x00000004u);
     if (((r10) == (0))) goto L_830BCB58;
     r11 = 7;
     *(unsigned char *)((stack + (80))) = (unsigned char)(r11);
@@ -362,6 +367,8 @@ L_830BCD8C:
     r11 = (unsigned int)(*(const unsigned int *)((r23)));
     r10 = r10 + (-16384);
     r9 = r11 + (-16384);
+    r28 = ((r7 >> 5) & 0x00000001u);
+    r27 = ((r6 >> 5) & 0x00000001u);
     if (((r8) != (0))) goto L_830BCDBC;
     if (((r28) == (0))) goto L_830BCDEC;
 L_830BCDBC:
@@ -421,6 +428,7 @@ L_830BCE88:
 L_830BCE8C:
     r11 = (unsigned int)(*(const unsigned int *)((r24)));
     r11 = r11 + (-16384);
+    r27 = ((r10 >> 5) & 0x00000001u);
     if (((r28) != (0))) goto L_830BCEAC;
     if (((r27) == (0))) goto L_830BCF04;
 L_830BCEAC:

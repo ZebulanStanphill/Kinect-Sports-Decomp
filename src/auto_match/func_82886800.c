@@ -5,10 +5,8 @@ extern unsigned int lbl_83212A1C[];
 
 unsigned int fn_82886800(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_83212A1C;
     r31 = 1;

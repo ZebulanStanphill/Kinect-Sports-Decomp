@@ -1,10 +1,13 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+void __dcbz(int offset, void *base);
+
 void fn_82A1DAA8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
     __vector4 v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = r5;
     if (((r5) < (1024))) goto L_82A1DAC0;
@@ -21,6 +24,7 @@ L_82A1DAD0:
     r10 = r10 + (1);
     ctr = r10;
 L_82A1DAEC:
+    __dcbt((int)(r4), (const void *)(r11));
     r11 = r11 + (128);
     if (--ctr != 0) goto L_82A1DAEC;
 L_82A1DAF8:
@@ -31,6 +35,7 @@ L_82A1DAF8:
     r10 = r10 + (1);
     ctr = r10;
 L_82A1DB14:
+    __dcbz((int)(r3), (void *)(r11));
     r11 = r11 + (128);
     if (--ctr != 0) goto L_82A1DB14;
 L_82A1DB20:
@@ -52,10 +57,12 @@ L_82A1DB5C:
     if (((r5) <= (1024))) goto L_82A1DB70;
     r27 = r11 + (-32);
     r26 = 1024;
+    __dcbt((int)(r27), (const void *)(r26));
 L_82A1DB70:
     if (((r5) <= (256))) goto L_82A1DB84;
     r27 = r10 + (-48);
     r26 = 128;
+    __dcbz((int)(r27), (void *)(r26));
 L_82A1DB84:
     v63 = *(const __vector4 *)(r11);
     r5 = r5 + (-128);

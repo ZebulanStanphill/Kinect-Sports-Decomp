@@ -1,38 +1,152 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern unsigned int DAT_8327f8b8;
-extern unsigned int DAT_8327f9fc;
+extern int __restfpr_27();
+extern void fn_825CC518();
+extern void fn_826312F0();
 extern void fn_82631578();
 extern void fn_82631920();
 extern int fn_8263CBB0();
+extern float lbl_8218E8FC;
+extern unsigned int lbl_821CA45C[];
+extern unsigned int lbl_8327F940[];
+extern float ltcg_pool_0_0f;
 
-/* WARNING: Inlined function: __savegprlr_25 */
-/* WARNING: Inlined function: __savefpr_27 */
-
-void fn_825CC028(int param_1,undefined8 param_2)
-
+void fn_825CC028(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2)
 {
-  fn_8263CBB0(param_2,1,*(undefined4 *)(param_1 + 0x58),0x40000000);
-  fn_82631920((void *)param_2,DAT_8327f8b8);
-                    /* WARNING: Subroutine does not return */
-  fn_82631578(param_2,DAT_8327f9fc);
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r11, r12, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f10, f11, f12, f13, f27, f28, f29, f30, f31;
+
+    r12 = ((unsigned int)stack) + (-64);
+    r31 = r4;
+    f29 = f1;
+    r28 = r5;
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (88))));
+    r30 = r3;
+    f27 = f2;
+    r29 = r6;
+    r6 = 0x40000000u;
+    r4 = 1;
+    r3 = r31;
+    r27 = r9;
+    r26 = r10;
+    r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
+    r11 = (unsigned int)&lbl_8327F940;
+    r3 = r31;
+    r25 = (unsigned int)&lbl_8327F940;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (-136))));
+    fn_82631920(r3, r4);
+    r3 = r31;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (188))));
+    fn_82631578(r3, r4);
+    r11 = r27;
+    r10 = r26;
+    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
+    r11 = r28;
+    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
+    f13 = (double)(*(const double *)((stack + (88))));
+    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
+    r10 = (unsigned int)&lbl_821CA45C;
+    r9 = (unsigned int)&ltcg_pool_0_0f;
+    f13 = (double)(__int64)(f13);
+    r11 = (unsigned int)(*(const int *)(((char *)(r30) + (192))));
+    f12 = (double)(*(const double *)((stack + (88))));
+    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
+    f11 = (double)(*(const double *)((stack + (88))));
+    f11 = (double)(__int64)(f11);
+    r10 = (unsigned int)&lbl_821CA45C;
+    f11 = ((double)(float)(f11));
+    f31 = (double)(*(const float *)(((char *)(r10) + (4))));
+    f12 = (double)(__int64)(f12);
+    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    *(float *)(((char *)(r31) + (10092))) = (float)(f30);
+    f13 = ((double)(float)(f13));
+    f0 = (double)(*(const double *)((stack + (80))));
+    r11 = (unsigned int)&lbl_8218E8FC;
+    f0 = (double)(__int64)(f0);
+    f28 = (double)(*(const float *)((&lbl_8218E8FC)));
+    r11 = r29 + (-1);
+    f11 = (double)(float)(f31 / f11);
+    *(float *)(((char *)(r31) + (10080))) = (float)(f11);
+    f12 = ((double)(float)(f12));
+    r11 = ((r11 >> 5) & 0x00000001u);
+    f0 = ((double)(float)(f0));
+    f10 = (-f11);
+    *(float *)(((char *)(r31) + (10084))) = (float)(f10);
+    f11 = (double)(float)(f31 - f11);
+    *(float *)(((char *)(r31) + (10088))) = (float)(f11);
+    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
+    r10 = r10 | 0x1u;
+    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r10);
+    f12 = (double)(float)(f12 * f12);
+    r10 = (unsigned int)(*(const int *)(((char *)(r30) + (192))));
+    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
+    f12 = (double)(float)(f12 * f29);
+    f29 = (double)(float)(f12 * f27);
+    f12 = (double)(*(const double *)((stack + (88))));
+    f12 = (double)(__int64)(f12);
+    f11 = f29;
+    f12 = ((double)(float)(f12));
+    f0 = (double)(float)(f0 / f12);
+    *(float *)(((char *)(r31) + (10064))) = (float)(f0);
+    f13 = (double)(float)(f13 / f12);
+    *(float *)(((char *)(r31) + (10068))) = (float)(f13);
+    f12 = (double)(float)(f29 * f28 + f31);
+    f0 = (-f0);
+    *(float *)(((char *)(r31) + (10072))) = (float)(f0);
+    f0 = (-f13);
+    *(float *)(((char *)(r31) + (10076))) = (float)(f0);
+    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
+    r10 = r10 | 0x1u;
+    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r10);
+    f0 = (double)(float)(f31 / f12);
+    *(float *)(((char *)(r31) + (10048))) = (float)(f29);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
+    *(float *)(((char *)(r31) + (10056))) = (float)(f31);
+    r3 = r31;
+    *(float *)(((char *)(r31) + (10060))) = (float)(f31);
+    r6 = 1;
+    *(float *)(((char *)(r31) + (10052))) = (float)(f0);
+    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
+    r11 = r11 | 0x1u;
+    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r11);
+    r5 = ((unsigned int)stack) + (80);
+    r4 = 0;
+    fn_826312F0(r3, r4, r5, r6);
+    *(float *)(((char *)(r31) + (10032))) = (float)(f30);
+    *(float *)(((char *)(r31) + (10040))) = (float)(f31);
+    r3 = r30;
+    *(float *)(((char *)(r31) + (10036))) = (float)(f0);
+    r4 = r31;
+    *(float *)(((char *)(r31) + (10044))) = (float)(f31);
+    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
+    r11 = r11 | 0x2u;
+    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r11);
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (92))));
+    fn_825CC518(r3, r4, r5, r6);
+    r11 = (unsigned int)(*(const unsigned int *)((stack + (292))));
+    if (((int)(r11) <= (int)(1))) goto L_825CC23C;
+    *(float *)(((char *)(r31) + (10056))) = (float)(f30);
+    f0 = (double)(float)(f29 * f28 + f31);
+    *(float *)(((char *)(r31) + (10060))) = (float)(f31);
+    r29 = r11 + (-1);
+    *(float *)(((char *)(r31) + (10048))) = (float)(f29);
+    f0 = (double)(float)(f31 / f0);
+    *(float *)(((char *)(r31) + (10052))) = (float)(f0);
+    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
+    r10 = r10 | 0x1u;
+    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r10);
+L_825CC220:
+    r4 = r31;
+    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
+    r3 = r30;
+    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (92))));
+    fn_825CC518(r3, r4, r5, r6);
+    r29 = r29 + (-1);
+    if (((r29) != (0))) goto L_825CC220;
+L_825CC23C:
+    r12 = ((unsigned int)stack) + (-64);
+    r3 = (unsigned int)__restfpr_27(r3, r4, r5);
+    return;
 }

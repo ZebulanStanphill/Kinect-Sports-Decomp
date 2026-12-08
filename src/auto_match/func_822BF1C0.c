@@ -22,12 +22,12 @@ extern float ltcg_pool_0_0f;
 
 void fn_822BF1C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
+    __declspec(align(16)) unsigned char stack_buf[448];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f31;
     __vector4 v0, v2, v8, v9, v10, v11, v12, v13, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-120))) = (double)(f31);
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (624))));
@@ -167,6 +167,7 @@ L_822BF424:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1448))));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
 L_822BF42C:
+    r5 = ((r11 >> 5) & 0x00000001u);
     goto L_822BF44C;
 L_822BF438:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1448))));
@@ -223,6 +224,7 @@ L_822BF50C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1448))));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
 L_822BF514:
+    r30 = ((r11 >> 5) & 0x00000001u);
     goto L_822BF534;
 L_822BF520:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1448))));
@@ -261,7 +263,6 @@ L_822BF594:
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f12 = (double)(float)(f13 + f0);
     r9 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_821954B0;
     r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     f13 = (double)(*(const float *)(((char *)(r9) + (4))));
@@ -311,6 +312,7 @@ L_822BF630:
     r11 = r30 + (-8);
     r7 = r25;
     r6 = r22;
+    r5 = ((r11 >> 5) & 0x00000001u);
     r3 = r31;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));

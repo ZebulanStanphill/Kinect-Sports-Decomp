@@ -15,10 +15,9 @@ extern unsigned int lbl_8329EA30[];
 
 __vector4 fn_8237B150(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r11, r29, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v67, v77;
 
     v11 = v67;

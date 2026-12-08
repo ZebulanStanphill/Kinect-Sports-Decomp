@@ -9,12 +9,11 @@ extern float lbl_831CC900;
 
 double fn_822FAC58(unsigned int r3, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[176];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11;
+    double f0, f1, f12, f13;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v28, v29, v30, v31, v64, v77;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
     r8 = 128;

@@ -5,8 +5,8 @@ extern unsigned int lbl_8217DCB8[];
 
 void fn_8304E748(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r11 = r4;
     if (((r5) == (0))) goto L_8304E928;
@@ -33,11 +33,12 @@ L_8304E79C:
     r11 = ((r10 << 1) & 0x0000000Eu);
     r9 = (unsigned int)(short)r9;
     r11 = r11 + (1);
-    r27 = (r10 & 0x00000008u);
+    r27 = ((r10) & 0x00000008u);
     r9 = (unsigned int)((int)r9 * (int)r11);
     r11 = (unsigned int)((int)r9 >> 3);
     r9 = r10;
     r10 = (r10 & 0xFu);
+    r11 = r11;
     if (((r27) == (0))) goto L_8304E7D8;
     r11 = (unsigned int)(-(int)r11);
 L_8304E7D8:
@@ -61,8 +62,8 @@ L_8304E814:
 L_8304E820:
     r7 = (r11 << 1);
     *(unsigned short *)((r4)) = (unsigned short)(r8);
-    r10 = (((r9 << 29) | (r9 >> 3)) & 0x0000000Eu);
-    r27 = (((r9 << 28) | (r9 >> 4)) & 0x00000008u);
+    r10 = ((((r9 << 29) | (r9 >> 3))) & 0x0000000Eu);
+    r27 = ((((r9 << 28) | (r9 >> 4))) & 0x00000008u);
     r10 = r10 + (1);
     r4 = r31 + r4;
     r7 = (unsigned int)(*(const unsigned short *)(((const char *)(r7) + (int)(r30))));
@@ -70,6 +71,7 @@ L_8304E820:
     r10 = (unsigned int)((int)r7 * (int)r10);
     r7 = (unsigned int)((int)r10 >> 3);
     r9 = (r9 >> 4);
+    r10 = r7;
     if (((r27) == (0))) goto L_8304E85C;
     r10 = (unsigned int)(-(int)r10);
 L_8304E85C:
@@ -102,11 +104,12 @@ L_8304E8A8:
     r7 = (r9 & 0xFu);
     r11 = ((r7 << 1) & 0x0000000Eu);
     r3 = (unsigned int)(*(const unsigned short *)(((const char *)(r8) + (int)(r30))));
-    r9 = (r7 & 0x00000008u);
+    r9 = ((r7) & 0x00000008u);
     r8 = r11 + (1);
     r7 = (unsigned int)(short)r3;
     r3 = (unsigned int)((int)r7 * (int)r8);
     r11 = (unsigned int)((int)r3 >> 3);
+    r11 = r11;
     if (((r9) == (0))) goto L_8304E8F4;
     r11 = (unsigned int)(-(int)r11);
 L_8304E8F4:

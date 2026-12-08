@@ -8,12 +8,12 @@ extern unsigned int lbl_8323B464[];
 
 void fn_82D11140(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
 {
-    __declspec(align(16)) unsigned char stack_buf[960];
+    __declspec(align(16)) unsigned char stack_buf[832];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f31;
     __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-80))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (437))));

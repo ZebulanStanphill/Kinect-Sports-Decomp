@@ -2,12 +2,12 @@
 
 extern float lbl_82132D70;
 
-__vector4 fn_82DFC490(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11)
+__vector4 fn_82DFC490(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r9, r10, r11, r30, r31;
+    double f0, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
 
     *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
@@ -65,6 +65,7 @@ L_82DFC530:
     r5 = (unsigned int)(signed char)r6;
     *(unsigned __int64 *)((stack + (-32))) = (unsigned __int64)(r5);
     f12 = (double)(*(const double *)((stack + (-32))));
+    f11 = (double)(__int64)(f12);
     v0 = __vrsqrtefp(v11);
     f10 = ((double)(float)(f11));
     v6 = __vmulfp(v11, v13);

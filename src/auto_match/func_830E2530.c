@@ -1,13 +1,14 @@
 #include "xdk/vectorintrinsics.h"
 
-void fn_830E2530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, __vector4 v1, __vector4 v2)
+void fn_830E2530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, __vector4 v1, __vector4 v2)
 {
-    unsigned int r10 = 0, r11 = 0;
+    unsigned int r9, r10, r11;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     v13 = __vspltisb(0x0);
     r10 = r5;
     v6 = __vspltish(0x1);
+    r9 = ((r11 >> 5) & 0x00000001u);
     v0 = __vspltish(0x2);
     r5 = 1;
     v10 = __vspltish(0x4);

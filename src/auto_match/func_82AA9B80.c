@@ -1,14 +1,18 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vaddsws(__vector4 a, __vector4 b);
+__vector4 __vsubsws(__vector4 a, __vector4 b);
+__vector4 __vsraw(__vector4 a, __vector4 b);
+
 extern unsigned int lbl_820D5C90[];
 
 __vector4 fn_82AA9B80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(unsigned int *)((stack + (76))) = (unsigned int)(r10);
     r10 = 0x00000000u;
@@ -106,13 +110,22 @@ L_82AA9C90:
     v57 = __lvlx((const void *)(r19), (int)(r21));
     v62 = __vmrghw(v58, v62);
     v58 = __lvlx((const void *)(r21), (int)(0));
+    v10 = __vsraw(v12, v63);
     v9 = __vmrghw(v60, v61);
     v61 = __lvlx((const void *)(r20), (int)(r21));
     v60 = __lvlx((const void *)(r18), (int)(r21));
     v11 = __vmrghw(v62, v59);
     v61 = __vmrghw(v61, v57);
     v62 = __vmrghw(v58, v60);
+    v10 = __vsubsws(v9, v10);
+    v7 = __vsraw(v11, v63);
     v9 = __vmrghw(v62, v61);
+    v8 = __vaddsws(v12, v10);
+    v12 = __vsubsws(v10, v7);
+    v10 = __vsraw(v9, v63);
+    v10 = __vsubsws(v12, v10);
+    v12 = __vaddsws(v11, v12);
+    v11 = __vaddsws(v10, v9);
     v9 = __vsplth(v12, 0x0);
     v7 = __vsplth(v12, 0x1);
     v6 = __vsplth(v12, 0x2);
@@ -271,8 +284,14 @@ L_82AA9F6C:
     v58 = __lvlx((const void *)(r23), (int)(0));
     v59 = __vmrghw(v56, v59);
     v62 = __vmrghw(v58, v62);
+    v10 = __vsraw(v12, v63);
     v9 = __vmrghw(v60, v61);
     v11 = __vmrghw(v62, v59);
+    v10 = __vsubsws(v9, v10);
+    v9 = __vsraw(v11, v63);
+    v12 = __vaddsws(v12, v10);
+    v9 = __vsubsws(v10, v9);
+    v11 = __vaddsws(v9, v11);
     v9 = __vsplth(v12, 0x0);
     v8 = __vsplth(v12, 0x1);
     v7 = __vsplth(v12, 0x2);
@@ -409,6 +428,7 @@ L_82AAA1BC:
     v57 = __lvlx((const void *)(r21), (int)(0));
     v58 = __vmrghw(v55, v58);
     v56 = __lvlx((const void *)(r19), (int)(r20));
+    v9 = __vsraw(v11, v62);
     v61 = __vmrghw(v57, v61);
     v57 = __lvlx((const void *)(r20), (int)(0));
     v8 = __vmrghw(v59, v60);
@@ -416,9 +436,25 @@ L_82AAA1BC:
     v59 = __lvlx((const void *)(r18), (int)(r20));
     v10 = __vmrghw(v61, v58);
     v60 = __vmrghw(v60, v56);
+    v9 = __vsubsws(v8, v9);
     v61 = __vmrghw(v57, v59);
+    v6 = __vsraw(v10, v62);
+    v7 = __vaddsws(v11, v9);
     v8 = __vmrghw(v61, v60);
+    v11 = __vsubsws(v9, v6);
+    v7 = __vaddsws(v7, v12);
+    v9 = __vsraw(v8, v62);
+    v7 = __vsraw(v7, v63);
+    v9 = __vsubsws(v11, v9);
+    v11 = __vaddsws(v10, v11);
+    v8 = __vaddsws(v9, v8);
+    v11 = __vaddsws(v11, v12);
+    v9 = __vaddsws(v9, v12);
+    v8 = __vaddsws(v8, v12);
+    v11 = __vsraw(v11, v63);
+    v9 = __vsraw(v9, v63);
     v62 = v10;
+    v10 = __vsraw(v8, v63);
     v8 = __vsplth(v11, 0x0);
     v7 = __vsplth(v11, 0x1);
     v6 = __vsplth(v11, 0x2);
@@ -581,8 +617,20 @@ L_82AAA4CC:
     v57 = __lvlx((const void *)(r23), (int)(0));
     v58 = __vmrghw(v55, v58);
     v61 = __vmrghw(v57, v61);
+    v9 = __vsraw(v11, v62);
     v8 = __vmrghw(v59, v60);
     v10 = __vmrghw(v61, v58);
+    v9 = __vsubsws(v8, v9);
+    v8 = __vsraw(v10, v62);
+    v11 = __vaddsws(v11, v9);
+    v8 = __vsubsws(v9, v8);
+    v11 = __vaddsws(v11, v12);
+    v10 = __vaddsws(v8, v10);
+    v11 = __vsraw(v11, v63);
+    v9 = __vaddsws(v8, v12);
+    v10 = __vaddsws(v10, v12);
+    v9 = __vsraw(v9, v63);
+    v10 = __vsraw(v10, v63);
     v8 = __vsplth(v11, 0x0);
     v7 = __vsplth(v11, 0x1);
     v6 = __vsplth(v11, 0x2);

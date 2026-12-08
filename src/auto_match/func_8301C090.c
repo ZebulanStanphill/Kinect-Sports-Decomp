@@ -12,15 +12,15 @@ extern unsigned int lbl_8217C380[];
 extern float lbl_831BC804;
 extern float lbl_831BC808;
 
-double fn_8301C090(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9)
+double fn_8301C090(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[784];
+    __declspec(align(16)) unsigned char stack_buf[656];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     *(double *)((stack + (-168))) = (double)(f30);
     *(double *)((stack + (-160))) = (double)(f31);
@@ -75,7 +75,7 @@ L_8301C160:
     f13 = (double)(*(const float *)((&lbl_831BC808)));
     if (((f12) > (f13))) goto L_8301C19C;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (4))));
-    r10 = (r11 & 0x00000008u);
+    r10 = ((r11) & 0x00000008u);
     if (((r10) == (0))) goto L_8301C194;
     f12 = (double)(*(const float *)(((char *)(r30) + (356))));
     if (((f12) > (f13))) goto L_8301C19C;
@@ -305,6 +305,7 @@ L_8301C454:
     f30 = f1;
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r5);
     f10 = (double)(*(const double *)((stack + (96))));
+    f9 = (double)(__int64)(f10);
     f8 = (double)(float)(f12 + f0);
     f13 = (double)(*(const float *)((&lbl_8200DC14)));
     f7 = (double)(float)(f11 + f0);
@@ -318,7 +319,7 @@ L_8301C454:
     r3 = (unsigned int)fn_83025DE8(r3, r4, r5);
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (4))));
     r25 = r14;
-    r11 = (r3 & 0xFFFFFFF7u);
+    r11 = ((r3) & 0xFFFFFFF7u);
     if (((r11) == (0))) goto L_8301C518;
 L_8301C504:
     r10 = r11 + (-1);
@@ -435,7 +436,7 @@ L_8301C690:
     if (--ctr != 0) goto L_8301C690;
 L_8301C6C4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (4))));
-    r10 = (r11 & 0x00000008u);
+    r10 = ((r11) & 0x00000008u);
     if (((r10) == (0))) goto L_8301C6F4;
     r11 = r22 + (-1);
     r11 = (r11 << 6);
@@ -555,7 +556,7 @@ L_8301C868:
     *(unsigned char *)((r21)) = (unsigned char)(r6);
 L_8301C8A4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (8))));
-    r10 = (r11 & 0x00000010u);
+    r10 = ((r11) & 0x00000010u);
     if (((r10) == (0))) goto L_8301CA98;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (572))));
     r6 = r16;
@@ -613,7 +614,7 @@ L_8301C968:
     r5 = (r6 & r7);
     r4 = (unsigned int)(*(const unsigned char *)((r21)));
     v53 = *(const __vector4 *)(((const char *)(r11) + (int)(r20)));
-    r3 = (r5 & 0x00000020u);
+    r3 = ((r5) & 0x00000020u);
     r7 = r3 + (-1);
     r5 = (r6 & r4);
     *(unsigned char *)((r21)) = (unsigned char)(r5);
@@ -626,7 +627,7 @@ L_8301C968:
     v48 = __vcmpgtfpR(v49, v51, &cr6);
     r7 = (r3 & r4);
     r11 = r11 + (64);
-    r6 = (r7 & 0x00000020u);
+    r6 = ((r7) & 0x00000020u);
     r4 = r6 + (-1);
     r7 = (r3 & r5);
     *(unsigned char *)((r21)) = (unsigned char)(r7);
@@ -653,7 +654,7 @@ L_8301CA1C:
     r5 = (r6 & r7);
     r4 = (unsigned int)(*(const unsigned char *)((r21)));
     r11 = r11 + (64);
-    r3 = (r5 & 0x00000020u);
+    r3 = ((r5) & 0x00000020u);
     r7 = r3 + (-1);
     r5 = (r6 & r4);
     *(unsigned char *)((r21)) = (unsigned char)(r5);

@@ -8,13 +8,12 @@ extern int fn_826972E0();
 extern int fn_8269CEE0();
 extern int memcpy();
 
-void fn_827148C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11)
+void fn_827148C8(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r4, r5, r6, r10, r11, r29, r30, r31;
+    double f0, f11, f12, f13;
+    unsigned int ctr;
 
     r4 = 21;
     r30 = r3;
@@ -54,19 +53,25 @@ L_8271494C:
     r4 = r29;
     r3 = (unsigned int)fn_826972E0(r3, r4, r5);
     r30 = r31 + (36);
+    f0 = (double)(int)(f1);
     r3 = ((unsigned int)stack) + (96);
     r4 = r30;
     *(double *)((stack + (80))) = (double)(f0);
     r5 = 32;
     r29 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     r3 = (unsigned int)memcpy(r3, r4, r5);
+    r11 = ((r29 >> 16) & 0x000000FFu);
+    r10 = ((r29 >> 8) & 0x000000FFu);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f13 = (double)(*(const double *)((stack + (80))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
     f0 = (double)(*(const double *)((stack + (80))));
     r11 = (r29 & 0xFFu);
+    f13 = (double)(__int64)(f13);
+    f11 = (double)(__int64)(f0);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f12 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     *(float *)((stack + (116))) = (float)(f12);
     r4 = ((unsigned int)stack) + (96);

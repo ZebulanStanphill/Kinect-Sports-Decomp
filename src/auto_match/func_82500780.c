@@ -4,10 +4,9 @@ extern int fn_82539798();
 
 void fn_82500780(unsigned int r3, double f1, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f2 = 0.0, f7 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r4, r5, r6, r8, r9, r10, r11;
+    double f0, f2, f7, f12, f13;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v11, v12, v13;
 
     r11 = ((unsigned int)stack) + (160);

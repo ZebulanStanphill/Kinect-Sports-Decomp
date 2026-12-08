@@ -14,12 +14,12 @@ extern float ltcg_pool_0_0f;
 
 double fn_825A5950(__vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
+    __declspec(align(16)) unsigned char stack_buf[400];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r3, r4, r5, r7, r8, r9, r10, r11, r12, r30, r31;
+    double f0, f1, f12, f13, f31;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v65, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-32))) = (double)(f31);
     r12 = ((unsigned int)stack) + (-32);
@@ -93,6 +93,7 @@ L_825A5A70:
     f0 = (double)(*(const float *)(((char *)(r31) + (21464))));
     if (((f13) >= (f0))) goto L_825A5B1C;
     v13 = __vspltw(v124, 0x2);
+    v12 = __vslw(v122, v122);
     v11 = __vpermwi(v124, 101);
     r11 = (unsigned int)&lbl_831E4E38;
     v0 = __vspltw(v124, 0x0);
@@ -176,6 +177,7 @@ L_825A5BBC:
     v0 = __vmulfp(v8, v7);
 L_825A5BD8:
     v13 = __vmsum4fp(v0, v0);
+    v12 = __vslw(v122, v122);
     v10 = __vspltisw(-0x6);
     r11 = (unsigned int)&lbl_821CE8F0;
     v7 = __vspltisw(0xd);
@@ -184,6 +186,7 @@ L_825A5BD8:
     r9 = (unsigned int)&lbl_821CE8F0;
     v3 = __vxor(v0, v12);
     r8 = ((unsigned int)stack) + (96);
+    v12 = __vslw(v122, v122);
     r7 = (unsigned int)&ltcg_pool_0_0f;
     v6 = __vslw(v7, v10);
     r11 = 0;

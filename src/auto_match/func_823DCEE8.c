@@ -9,12 +9,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_823DCEE8(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[352];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v5, v9, v10, v11, v12, v13, v77;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_8218E190;
     r12 = 400;

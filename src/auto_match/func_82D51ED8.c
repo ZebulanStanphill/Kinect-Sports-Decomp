@@ -1,19 +1,20 @@
 #include "xdk/vectorintrinsics.h"
 
-void fn_82D51ED8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+void fn_82D51ED8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
+    __declspec(align(16)) unsigned char stack_buf[432];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f9, f10, f11, f12, f13, f31;
     __vector4 v0, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-112))) = (double)(f31);
     r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
     r22 = r4;
     r23 = r3 + (-16);
     r21 = 6;
+    r25 = ((r4 >> 1) & 0x00007FFFu);
     r24 = (r4 >> 16);
     r20 = 0;
     if (((r5) == (0))) goto L_82D51F58;
@@ -52,6 +53,7 @@ L_82D51F74:
     r5 = r28;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r8);
     f0 = (double)(*(const double *)((stack + (88))));
+    f13 = (double)(__int64)(f0);
     r3 = r29;
     f12 = ((double)(float)(f13));
     *(float *)((stack + (112))) = (float)(f12);
@@ -63,6 +65,7 @@ L_82D51F74:
     *(float *)((stack + (116))) = (float)(f1);
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r6);
     f11 = (double)(*(const double *)((stack + (96))));
+    f10 = (double)(__int64)(f11);
     r31 = r31 + (1);
     f9 = ((double)(float)(f10));
     *(float *)((stack + (120))) = (float)(f9);

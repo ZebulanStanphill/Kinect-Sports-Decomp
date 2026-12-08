@@ -21,12 +21,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825AB1F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[816];
+    __declspec(align(16)) unsigned char stack_buf[688];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f13, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-176))) = (double)(f29);
     *(double *)((stack + (-168))) = (double)(f30);
@@ -89,6 +89,7 @@ L_825AB2E8:
 L_825AB2F8:
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
     r11 = (r11 << 2);
+    r27 = (r4 & 0xFFFFFFFFu);
     r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
     r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (64))));
     if (((r10) < (r11))) goto L_825AB238;
@@ -410,6 +411,7 @@ L_825AB6AC:
     v6 = __vspltw(v13, 0x1);
     v28 = __vcmpequw(v14, v31);
     v5 = __vspltw(v13, 0x2);
+    v60 = __vslw(v26, v26);
     v1 = __vsel(v7, v24, v1);
     v22 = __vspltw(v13, 0x3);
     v7 = __vsel(v12, v9, v25);

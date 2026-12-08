@@ -8,12 +8,11 @@ extern float lbl_82006848;
 
 __vector4 fn_82A03648(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[784];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[528];
+    unsigned int r11, r12, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v9, v10, v11, v12, v13, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r12 = ((unsigned int)stack) + (-120);
     r12 = ((unsigned int)stack) + (-160);
@@ -56,6 +55,7 @@ __vector4 fn_82A03648(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v119 = *(const __vector4 *)(r23);
     v120 = *(const __vector4 *)(r22);
     v118 = *(const __vector4 *)(r21);
+    r19 = ((r5 >> 7) & 0x00000001u);
     v117 = *(const __vector4 *)(r20);
     v116 = *(const __vector4 *)(r18);
     *(__vector4 *)(r7) = v125;

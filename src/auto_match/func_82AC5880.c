@@ -7,10 +7,8 @@ extern int memset();
 
 void fn_82AC5880(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r7 = r3 + (65536);
     r9 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (40))));
@@ -29,6 +27,7 @@ void fn_82AC5880(unsigned int r3)
     *(unsigned int *)((r8)) = (unsigned int)(r27);
     if (((r9) == (0))) goto L_82AC5900;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
+    r9 = ((r11 >> 28) & 0x00000007u);
     if (((r9) < (5))) goto L_82AC58F0;
 L_82AC58E0:
     r3 = 0x80000000u;
@@ -36,12 +35,14 @@ L_82AC58E0:
 L_82AC58E8:
     return;
 L_82AC58F0:
+    r11 = ((r11 >> 27) & 0x00000001u);
     *(unsigned int *)((r7)) = (unsigned int)(r9);
     *(unsigned int *)((r10)) = (unsigned int)(r11);
     goto L_82AC5944;
 L_82AC5900:
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
     r6 = 1;
+    r10 = ((r9 >> 24) & 0x00000007u);
     *(unsigned int *)((r11)) = (unsigned int)(r6);
     if (((r10) != (2))) goto L_82AC5920;
     *(unsigned int *)((r8)) = (unsigned int)(r6);
@@ -52,6 +53,7 @@ L_82AC5928:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
     r11 = (r11 & 0x1Fu);
     if (((r11) > (16))) goto L_82AC58E0;
+    r11 = ((r9 >> 20) & 0x0000000Fu);
     r11 = r11 + (1);
     *(unsigned int *)((r7)) = (unsigned int)(r11);
 L_82AC5944:

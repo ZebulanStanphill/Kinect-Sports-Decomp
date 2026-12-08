@@ -7,8 +7,8 @@ extern float ltcg_pool_0_0f;
 
 double fn_825DF038(unsigned int r3, double f1, double f2, double f3)
 {
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11;
+    double f0, f8, f9, f10, f11, f12, f13;
 
     r11 = (unsigned int)&lbl_82192950;
     r9 = (unsigned int)&lbl_82192950;
@@ -23,7 +23,6 @@ double fn_825DF038(unsigned int r3, double f1, double f2, double f3)
     return f1;
 L_825DF06C:
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
-    r7 = (unsigned int)&lbl_821954B0;
     r7 = (unsigned int)&lbl_821954B0;
     r8 = (unsigned int)(*(const unsigned char *)(((char *)(r8) + (14))));
     f12 = (double)(*(const double *)(((char *)(r7) + (240))));
@@ -42,6 +41,7 @@ L_825DF06C:
     f13 = (double)(*(const float *)(((char *)(r8) + (84))));
     f0 = (double)(float)(f0 - f13);
     f0 = (double)(float)(f0 * f11);
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f0 = (f0 - f13);
     f0 = (f0 * f12);
@@ -62,6 +62,7 @@ L_825DF0FC:
     f13 = (double)(*(const float *)(((char *)(r10) + (84))));
     f0 = (double)(float)(f0 - f13);
     f0 = (double)(float)(f0 * f11);
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f0 = (f0 - f13);
     f0 = (f0 * f12);
@@ -81,6 +82,7 @@ L_825DF144:
     f8 = (double)(*(const float *)(((char *)(r11) + (48))));
     f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     f11 = (double)(float)(f9 * f11);
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f11 = (f11 - f9);
     f12 = (f11 * f12);

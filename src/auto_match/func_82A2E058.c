@@ -1,41 +1,73 @@
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_50;
+#include "xdk/vectorintrinsics.h"
+
 extern int fn_82A2BAF0();
-extern int fn_82A2D260();
+extern void fn_82A2D260();
 extern int fn_82A2D960();
 extern int fn_82A2DC18();
 extern int memcpy();
-extern unsigned int uStack_2c;
 
-
-unsigned __int64 fn_82A2E058(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
-
+void fn_82A2E058(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned int auStack_50;
-  unsigned char auStack_40 [20];
-  unsigned int uStack_2c;
-  
-  uVar2 = 0;
-  iVar1 = fn_82A2BAF0(param_1,param_2,0,param_3,&auStack_50);
-  if ((iVar1 == 0) && (uVar2 = fn_82A2DC18(param_1,param_2,0,&auStack_50), -1 < (int)uVar2)) {
-    memcpy(auStack_40,
-                 (param_2 + ((param_2 & 0xffffffff) / 0xaa) * -0xaa) * 0x18 +
-                 (unsigned __int64)auStack_50,0x18);
-    auStack_50 = auStack_50 - *(int *)(param_1 + 0x34);
-    iVar1 = (((int)auStack_50 >> 0xc) +
-            (unsigned int)((int)auStack_50 < 0 && (auStack_50 & 0xfff) != 0)) * 8 +
-            *(int *)(param_1 + 0x30);
-    *(char *)(iVar1 + 4) = *(char *)(iVar1 + 4) + -1;
-    if ((uStack_2c >> 0x1e == 2) || (uStack_2c >> 0x1e == 3)) {
-      uVar2 = fn_82A2D960(param_1,param_2,0,auStack_40,param_3,&auStack_50);
-    }
-    else {
-      fn_82A2D260(param_1,0xffffffffc0000032);
-      uVar2 = 0xffffffffc0000032;
-    }
-  }
-  return uVar2;
-}
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
 
+    r28 = r5;
+    r6 = r5;
+    r7 = ((unsigned int)stack) + (80);
+    r5 = 0;
+    r31 = r3;
+    r30 = r4;
+    r29 = 0;
+    r3 = (unsigned int)fn_82A2BAF0(r3, r4, r5, r6, r7);
+    if (((r3) != (0))) goto L_82A2E14C;
+    r6 = ((unsigned int)stack) + (80);
+    r5 = 0;
+    r4 = r30;
+    r3 = r31;
+    r3 = (unsigned int)fn_82A2DC18(r3, r4, r5);
+    if (((int)(r3) < (int)(0))) goto L_82A2E150;
+    r11 = 170;
+    r29 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r3 = ((unsigned int)stack) + (96);
+    r11 = (r30 / r11);
+    r5 = 24;
+    r11 = (unsigned int)((int)r11 * (170));
+    r11 = r30 - r11;
+    r11 = (unsigned int)((int)r11 * (24));
+    r4 = r11 + r29;
+    r3 = (unsigned int)memcpy(r3, r4, r5);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
+    r11 = r29 - r11;
+    r11 = (unsigned int)((int)r11 >> 12);
+    r11 = r11;
+    r11 = (r11 << 3);
+    r11 = r11 + r10;
+    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
+    r10 = r9 + (255);
+    *(unsigned char *)(((char *)(r11) + (4))) = (unsigned char)(r10);
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (116))));
+    r10 = (r9 >> 30);
+    if (((r10) == (2))) goto L_82A2E12C;
+    if (((r10) == (3))) goto L_82A2E12C;
+    r4 = 0xC0000000u;
+    r3 = r31;
+    r4 = r4 | 0x32u;
+    fn_82A2D260(r3, r4);
+    r3 = 0xC0000000u;
+    r3 = r3 | 0x32u;
+    goto L_82A2E150;
+L_82A2E12C:
+    r8 = ((unsigned int)stack) + (80);
+    r7 = r28;
+    r6 = ((unsigned int)stack) + (96);
+    r5 = 0;
+    r4 = r30;
+    r3 = r31;
+    r3 = (unsigned int)fn_82A2D960(r3, r4, r5);
+    r29 = r3;
+L_82A2E14C:
+    r3 = r29;
+L_82A2E150:
+    return;
+}

@@ -4,12 +4,11 @@ extern int fn_830DCDB0();
 
 __vector4 fn_830EC538(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r11, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (1156))));
     r9 = ((unsigned int)stack) + (128);
@@ -43,6 +42,7 @@ __vector4 fn_830EC538(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v10 = __vspltish(0x8);
     v8 = __vspltish(-0x1);
     r4 = 1;
+    r3 = ((r5 >> 5) & 0x00000001u);
     v11 = __vspltisb(0x0);
     r11 = r30;
     v9 = __vspltish(0x3);
@@ -129,5 +129,6 @@ L_830EC71C:
     v0 = __vand(v12, v8);
     v13 = __vcmpgtuhR(v0, v11, &cr6);
     r10 = (~(r11 | r11));
+    r3 = ((r10 >> 5) & 0x00000001u);
     return v1;
 }

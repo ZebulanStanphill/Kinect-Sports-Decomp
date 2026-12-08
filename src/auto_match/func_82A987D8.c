@@ -7,9 +7,8 @@ extern int memcpy();
 
 void fn_82A987D8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[288];
+    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r18 = r3;
     *(unsigned int *)((stack + (316))) = (unsigned int)(r4);
@@ -95,7 +94,7 @@ L_82A98918:
     r9 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     r10 = (r8 & 0x7u);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (4))));
-    r27 = (((r11 << 2) | (r11 >> 30)) & 0x00000018u);
+    r27 = ((((r11 << 2) | (r11 >> 30))) & 0x00000018u);
     r4 = (unsigned int)(*(const unsigned int *)((r20)));
     r6 = (r11 >> 5);
     r3 = (unsigned int)(*(const unsigned int *)((stack + (316))));
@@ -109,16 +108,18 @@ L_82A98918:
     r10 = (r10 << (r30 & 31));
     r10 = (r10 & 0x1FFFFFFFu);
     r9 = (r6 & 0xFFFFFFF0u);
+    r31 = ((r11 >> 3) & 0x00000001u);
     r10 = r10 + r9;
     r9 = (r6 & 0xFu);
     r10 = (r10 << 1);
-    r25 = (((r11 << 30) | (r11 >> 2)) & 0x00000002u);
+    r25 = ((((r11 << 30) | (r11 >> 2))) & 0x00000002u);
     r10 = r10 + r9;
     r9 = (r8 >> 3);
     r24 = (r31 << (r30 & 31));
     r23 = ((r11 << 4) & 0x00000010u);
     r9 = r9 + r25;
     r10 = r10 + r24;
+    r22 = ((r11 >> 4) & 0x00000001u);
     r10 = r10 + r23;
     r11 = ((r9 << 1) & 0x00000006u);
     r9 = (unsigned int)((int)r10 >> 6);

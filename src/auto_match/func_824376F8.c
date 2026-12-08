@@ -11,10 +11,10 @@ extern unsigned int lbl_82192730[];
 
 double fn_824376F8(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
+    __declspec(align(16)) unsigned char stack_buf[336];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f13, f31;
 
     *(double *)((stack + (-80))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
@@ -119,9 +119,11 @@ L_82437878:
     r10 = (r10 << 2);
     r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
     r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
+    r11 = (unsigned int)(*(const int *)(((char *)(r8) + (72))));
     r27 = r3;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (88))));
+    f0 = (double)(__int64)(f0);
     r4 = r3;
     f0 = ((double)(float)(f0));
     r6 = 0;
@@ -169,8 +171,10 @@ L_82437964:
     r3 = r11 + r30;
     r3 = (unsigned int)fn_8243E578(r3, r4, r5);
     if (((r3) == (0))) goto L_8243799C;
+    r11 = (unsigned int)(*(const int *)(((char *)(r3) + (72))));
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
     f13 = (double)(*(const double *)((stack + (88))));
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f13 = (double)(float)(f13 * f31);
     *(float *)((r5)) = (float)(f13);
@@ -196,10 +200,13 @@ L_824379A0:
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (188))));
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (492))));
     r11 = (r11 >> 31);
+    r11 = r11;
     r6 = (r11 & 0x1u);
     r11 = (r5 >> 31);
+    r11 = r11;
     r5 = (r11 & 0x1u);
     r11 = (r8 >> 31);
+    r11 = r11;
     r4 = (r11 & 0x1u);
     fn_82261BE0(r3, r4, r5, r6, f1, f2, f3, f4);
 L_82437A28:

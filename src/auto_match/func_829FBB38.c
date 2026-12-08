@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern int fn_829FA8E0();
 extern int fn_829FAA98();
 extern int fn_829FB220();
@@ -13,13 +15,13 @@ extern float lbl_8207F258;
 
 __vector4 fn_829FBB38(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
+    __declspec(align(16)) unsigned char stack_buf[480];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f29, f30, f31;
     __vector4 v0, v1, v9, v10, v11, v12, v13, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v126, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     *(double *)((stack + (-176))) = (double)(f29);
     *(double *)((stack + (-168))) = (double)(f30);
@@ -88,7 +90,9 @@ L_829FBBFC:
     r29 = (unsigned int)&lbl_82057270;
 L_829FBC5C:
     r11 = -128;
+    __dcbt((int)(r6), (const void *)(r11));
     r10 = -256;
+    __dcbt((int)(r6), (const void *)(r10));
     r10 = (r19 << 4);
     r11 = 80;
     r10 = r10 + r17;
@@ -98,6 +102,7 @@ L_829FBC5C:
 L_829FBC84:
     r5 = r10 + (-8);
     r11 = 128;
+    __dcbt((int)(r5), (const void *)(r11));
     r9 = (unsigned int)(*(const unsigned short *)((r6)));
     r11 = (unsigned int)(*(const unsigned short *)((r3)));
     *(unsigned int *)((stack + (80))) = (unsigned int)(r9);
@@ -245,6 +250,7 @@ L_829FBECC:
     v42 = __vspltisw(0x1);
     r10 = ((unsigned int)stack) + (96);
     r9 = (unsigned int)((int)r11 * (int)r23);
+    v41 = __vslw(v43, v43);
     v10 = __vcfsx(v42, 0x1);
     r8 = r9 + r24;
     r7 = ((unsigned int)stack) + (128);

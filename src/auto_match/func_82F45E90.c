@@ -1,14 +1,16 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vsububm(__vector4 a, __vector4 b);
+
 extern float lbl_8324D79C;
 
-__vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6)
+__vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v7, v10, v11, v12, v13, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    unsigned int r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0;
+    __vector4 v0, v6, v7, v10, v11, v12, v13, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     r11 = (r6 << 1);
     v13 = __vspltish(0x8);
@@ -28,6 +30,7 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v62 = *(const __vector4 *)(r11);
     r31 = (r4 << 1);
     v7 = __lvsl((const void *)(r11), (int)(0));
+    v6 = __vsububm(v10, v0);
     v61 = *(const __vector4 *)(((const char *)(r8) + (16)));
     v4 = __vperm(v62, v63, v7);
     v60 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
@@ -36,21 +39,27 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v2 = *(const __vector4 *)(((const char *)(r28) + (int)(r3)));
     r6 = (r31 << 1);
     v1 = __vperm(v60, v61, v3);
+    v31 = __vsububm(v2, v0);
+    v30 = __vsububm(v4, v0);
     r6 = r6 + r3;
     v10 = __vspltisb(0x0);
     v59 = *(const __vector4 *)(r8);
     r5 = r3;
+    v28 = __vsububm(v1, v0);
     v58 = *(const __vector4 *)(((const char *)(r8) + (16)));
     v12 = __vsubshs(v6, v30);
     v7 = __lvsl((const void *)(r8), (int)(0));
     v6 = *(const __vector4 *)(r6);
     r8 = r9 + r8;
     v4 = __vperm(v59, v58, v7);
+    v3 = __vsububm(v6, v0);
     v2 = __vsubshs(v31, v28);
     r29 = (r7 << 1);
     v11 = __vsrah(v12, v13);
     v1 = *(const __vector4 *)(((const char *)(r28) + (int)(r6)));
     r3 = (r4 << 1);
+    v1 = __vsububm(v1, v0);
+    v31 = __vsububm(v4, v0);
     v57 = *(const __vector4 *)(r8);
     v56 = *(const __vector4 *)(((const char *)(r8) + (16)));
     r6 = r7 + r29;
@@ -69,10 +78,12 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     *(unsigned char *)((stack + (-49))) = (unsigned char)(r7);
     v55 = *(const __vector4 *)(((const char *)(r8) + (16)));
     r7 = r31 + r5;
+    v31 = __vsububm(v3, v0);
     v10 = __vadduhm(v10, v2);
     r6 = (r4 << 1);
     v30 = __vxor(v12, v11);
     v12 = v6;
+    v28 = __vsububm(v4, v0);
     v27 = __vsubshs(v30, v11);
     v11 = __vsrah(v12, v13);
     v10 = __vadduhm(v10, v27);
@@ -87,11 +98,14 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v6 = *(const __vector4 *)(((const char *)(r28) + (int)(r7)));
     v4 = __vperm(v54, v55, v7);
     v2 = *(const __vector4 *)(((const char *)(r6) + (int)(r5)));
+    v3 = __vsububm(v6, v0);
     r7 = r6 + r5;
     v53 = *(const __vector4 *)(((const char *)(r8) + (16)));
     v11 = __vsrah(v12, v13);
     v52 = *(const __vector4 *)(r8);
+    v1 = __vsububm(v2, v0);
     v7 = __lvsl((const void *)(r8), (int)(0));
+    v30 = __vsububm(v4, v0);
     v51 = *(const __vector4 *)(((const char *)(r11) + (16)));
     r6 = ((unsigned int)stack) + (-64);
     v4 = __vperm(v52, v53, v7);
@@ -102,13 +116,16 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v2 = __lvsl((const void *)(r11), (int)(0));
     r11 = r9 + r11;
     v28 = *(const __vector4 *)(((const char *)(r28) + (int)(r7)));
+    v27 = __vsububm(v4, v0);
     v30 = __vperm(v50, v51, v2);
     v31 = __vsubshs(v6, v11);
     v49 = *(const __vector4 *)(r6);
     v11 = __vsrah(v12, v13);
     r4 = (unsigned int)&lbl_8324D79C;
+    v26 = __vsububm(v28, v0);
     v24 = __vsubshs(v3, v27);
     v48 = *(const __vector4 *)(((const char *)(r11) + (16)));
+    v25 = __vsububm(v30, v0);
     v47 = *(const __vector4 *)(r11);
     v3 = __vxor(v12, v11);
     v7 = __lvsl((const void *)(r11), (int)(0));
@@ -122,6 +139,7 @@ __vector4 fn_82F45E90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     f0 = (double)(*(const float *)(((char *)(r4) + (4))));
     v11 = __vsrah(v12, v13);
     f0 = (double)(float)(f0 + f13);
+    v2 = __vsububm(v6, v0);
     *(float *)(((char *)(r4) + (4))) = (float)(f0);
     v10 = __vadduhm(v10, v1);
     v31 = __vxor(v12, v11);

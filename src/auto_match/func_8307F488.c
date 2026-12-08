@@ -5,12 +5,12 @@ extern unsigned int lbl_8323B1A0[];
 
 double fn_8307F488(double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0;
+    unsigned int r7, r8, r9, r10, r11;
+    double f0;
     __vector4 v0, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = 2;
     r7 = ((unsigned int)stack) + (-16);
@@ -38,6 +38,7 @@ L_8307F4D0:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F520;
@@ -59,6 +60,7 @@ L_8307F524:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F574;
@@ -80,6 +82,7 @@ L_8307F578:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F5C8;
@@ -101,6 +104,7 @@ L_8307F5CC:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F61C;
@@ -122,6 +126,7 @@ L_8307F620:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F670;
@@ -143,6 +148,7 @@ L_8307F674:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F6C4;
@@ -164,6 +170,7 @@ L_8307F6C8:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F718;
@@ -185,6 +192,7 @@ L_8307F71C:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F76C;
@@ -210,6 +218,7 @@ L_8307F77C:
     v10 = __vmulfp(v11, v13);
     *(__vector4 *)(r10) = v10;
     f9 = (double)(*(const float *)((stack + (-16))));
+    f8 = (double)(int)(f9);
     *(double *)((stack + (-48))) = (double)(f8);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (-44))));
     if (((r8) >= (11))) goto L_8307F7CC;

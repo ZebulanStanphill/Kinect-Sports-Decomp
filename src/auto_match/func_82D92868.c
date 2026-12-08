@@ -5,9 +5,7 @@ extern int fn_82D91828();
 
 void fn_82D92868(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (38))));
     r22 = r3;
@@ -30,6 +28,7 @@ L_82D92898:
     r9 = (unsigned int)(*(const unsigned char *)(((char *)(r26) + (38))));
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
     r30 = r27;
+    r21 = ((r9 >> 4) & 0x00000003u);
     if (((int)(r27) >= (int)(r8))) goto L_82D92944;
     r25 = ((r23 << 4) & 0x00000030u);
     r24 = (r23 << 6);

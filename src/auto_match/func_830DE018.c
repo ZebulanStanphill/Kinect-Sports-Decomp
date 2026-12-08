@@ -4,9 +4,7 @@ extern int fn_830DD210();
 
 __vector4 fn_830DE018(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r8, r9, r10, r11, r29, r30, r31;
     __vector4 v0, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     v12 = __vspltish(0x4);

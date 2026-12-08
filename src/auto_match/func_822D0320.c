@@ -13,12 +13,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_822D0320(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r4, r8, r9, r10, r11, r12, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f13, f28, f29, f30, f31;
     __vector4 v0, v8, v9, v10, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-32);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));

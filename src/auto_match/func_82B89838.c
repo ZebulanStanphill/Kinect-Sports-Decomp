@@ -17,10 +17,10 @@ extern int fn_82B866A0();
 
 double fn_82B89838(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f31 = 0.0;
+    unsigned int r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f1, f2, f3, f4, f31;
 
     *(double *)((stack + (-88))) = (double)(f31);
     *(unsigned __int64 *)((stack + (224))) = (unsigned __int64)(r4);
@@ -73,6 +73,7 @@ L_82B89908:
     r8 = 0;
     r7 = 0;
     r6 = 0;
+    r5 = (unsigned int)((unsigned __int64)r30 << 32);
     r3 = (unsigned int)fn_82B80B40(r3, r4, r5, r6, r7);
     r11 = (r3 & 0xFFu);
     if (((r11) == (0))) goto L_82B89930;

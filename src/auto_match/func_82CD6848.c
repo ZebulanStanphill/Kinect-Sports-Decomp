@@ -4,9 +4,8 @@ extern int fn_82CD5DD0();
 
 void fn_82CD6848(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r24 = (unsigned int)(*(const unsigned int *)((stack + (356))));
     r15 = r10;
@@ -38,6 +37,7 @@ L_82CD68A4:
     r16 = (unsigned int)((int)r30 / (int)r22);
     r21 = r19 - r31;
     r31 = (unsigned int)((int)r16 >> 4);
+    r31 = r31;
     r29 = 0x00000000u;
     r20 = r9 + (-1);
     r29 = r29 | 0x8000u;
@@ -55,6 +55,7 @@ L_82CD68A4:
     r11 = (unsigned int)((int)r20 >> 4);
     r27 = (unsigned int)(*(const unsigned int *)((stack + (380))));
     r17 = (r16 << 1);
+    r11 = r11;
     r11 = r11 + r19;
     r23 = r11 - r29;
 L_82CD693C:
@@ -102,6 +103,7 @@ L_82CD69E4:
     if (((int)(r14) < (int)(r29))) goto L_82CD6A70;
     r11 = (unsigned int)((int)r20 >> 4);
     r5 = (r16 << 1);
+    r11 = r11;
     r27 = (r24 << 1);
     r10 = r11 + r19;
     r8 = r3;

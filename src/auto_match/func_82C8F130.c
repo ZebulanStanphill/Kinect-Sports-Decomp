@@ -1,12 +1,15 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vsububm(__vector4 a, __vector4 b);
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_820FDB40[];
 
 __vector4 fn_82C8F130(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r7, r8, r9, r10, r11, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     r11 = (r4 << 1);
@@ -24,9 +27,17 @@ __vector4 fn_82C8F130(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v11 = __vspltish(0x4);
     r8 = (unsigned int)(-(int)r7);
     v10 = __vspltish(0xf);
+    __dcbt((int)(r11), (const void *)(r8));
     r5 = (unsigned int)(-(int)r9);
+    __dcbt((int)(r11), (const void *)(r5));
     r7 = (unsigned int)(-(int)r10);
+    __dcbt((int)(r11), (const void *)(r7));
     r7 = (unsigned int)(-(int)r4);
+    __dcbt((int)(r11), (const void *)(r7));
+    __dcbt((int)(0), (const void *)(r11));
+    __dcbt((int)(r11), (const void *)(r4));
+    __dcbt((int)(r11), (const void *)(r10));
+    __dcbt((int)(r11), (const void *)(r9));
     r11 = r3 - r4;
     r5 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (2))));
     r11 = r11 + (2);
@@ -50,6 +61,7 @@ L_82C8F1C8:
     if (((int)(r5) < (int)(2))) goto L_82C8F1C8;
 L_82C8F1F8:
     if (((int)(r6) <= (int)(0))) goto L_82C8F558;
+    v62 = __vpkswss(v21, v0);
     if (((r6) == (4))) goto L_82C8F210;
     v62 = v21;
 L_82C8F210:
@@ -159,6 +171,7 @@ L_82C8F210:
     r6 = (r8 ^ r7);
     r3 = r6 - r7;
     if (((int)(r3) < (int)(2))) goto L_82C8F538;
+    v62 = __vpkswss(v21, v0);
     goto L_82C8F438;
 L_82C8F3E8:
     if (((r11) != (8))) goto L_82C8F438;
@@ -238,6 +251,7 @@ L_82C8F438:
     v0 = __vand(v14, v62);
 L_82C8F538:
     r11 = r5 - r4;
+    v13 = __vsububm(v24, v0);
     __stvlx(v13, (void *)(r11), (int)(0));
     __stvrx(v13, (void *)(r11), (int)(r31));
     __stvlx(v12, (void *)(r5), (int)(0));

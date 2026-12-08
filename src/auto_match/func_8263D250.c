@@ -7,12 +7,12 @@ extern int fn_82645110();
 extern int fn_82647258();
 extern double lbl_821954B0;
 
-__vector4 fn_8263D250(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+__vector4 fn_8263D250(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
+    __declspec(align(16)) unsigned char stack_buf[432];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f31;
     __vector4 v0, v1, v7, v13;
 
     *(double *)((stack + (-160))) = (double)(f31);
@@ -121,10 +121,12 @@ L_8263D3A4:
     *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
     r30 = (unsigned int)(((char *)(r30) + (4)));
     if (((r29) != (0))) goto L_8263D4F4;
+    r3 = ((r21 >> 16) & 0x0000000Fu);
     if (((r3) == (5))) goto L_8263D4F4;
     if (((r3) == (7))) goto L_8263D4F4;
     if (((r3) == (15))) goto L_8263D4F4;
-    if (((r29) != (0))) goto L_8263D410;
+    r11 = ((r15 >> 16) & 0x00000003u);
+    if (((r11) != (0))) goto L_8263D410;
     r11 = 80;
     r10 = 16;
     goto L_8263D424;
@@ -143,6 +145,7 @@ L_8263D424:
     v7 = __lvsl((const void *)(r18), (int)(0));
     r6 = ((unsigned int)stack) + (136);
     r5 = ((unsigned int)stack) + (128);
+    r4 = ((r21 >> 20) & 0x0000003Fu);
     v13 = *(const __vector4 *)(((const char *)(r18) + (15)));
     v1 = __vperm(v0, v13, v7);
     r3 = (unsigned int)fn_8263E248(r3, r4, r5);
@@ -155,6 +158,7 @@ L_8263D424:
     r8 = 8194;
     *(unsigned __int64 *)((stack + (136))) = (unsigned __int64)(r10);
     f0 = (double)(*(const double *)((stack + (136))));
+    f13 = (double)(__int64)(f0);
     r6 = (unsigned int)&lbl_821954B0;
     *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r9);
     r30 = (unsigned int)(((char *)(r30) + (4)));
@@ -169,6 +173,7 @@ L_8263D424:
     f0 = (f13 - f0);
     r11 = r11 | 0xFF0000u;
     f13 = (double)(*(const double *)(((char *)(r10) + (1752))));
+    r12 = (unsigned int)((unsigned __int64)r12 << 55);
     r16 = 0x00000000u;
     r17 = r27;
     *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r7);

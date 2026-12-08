@@ -5,10 +5,10 @@ extern unsigned int lbl_8201482C[];
 
 void fn_82760050(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r30, r31;
+    unsigned int ctr;
 
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r5 = 1;
@@ -18,14 +18,17 @@ void fn_82760050(unsigned int r3)
     r10 = (r11 & 0x1u);
     if (((r10) == (0))) goto L_8276009C;
     r9 = r8 + (5);
+    r10 = ((r11 >> 1) & 0x00000003u);
     r9 = (r9 & 0xFFFFFFFEu);
     r10 = r10 + (1);
+    r8 = ((r11 >> 3) & 0x0000000Fu);
     r7 = r9 + (4);
     goto L_82760138;
 L_8276009C:
-    r9 = (r11 & 0x00000008u);
+    r9 = ((r11) & 0x00000008u);
+    r10 = ((r11 >> 1) & 0x00000003u);
     r9 = (unsigned int)(0 - (int)r9);
-    r9 = (r9 & 0x00000002u);
+    r9 = ((r9) & 0x00000002u);
     r9 = r9 + (2);
     if (((r10) != (0))) goto L_827600C4;
     r11 = r8 + (1);

@@ -17,10 +17,9 @@ extern float lbl_83296890;
 
 double fn_825467B8(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0;
+    __declspec(align(16)) unsigned char stack[176];
+    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f1;
     __vector4 v0;
 
     r11 = (unsigned int)&lbl_83296890;

@@ -2,9 +2,8 @@
 
 void fn_82D9B790(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r9, r10, r11;
     __vector4 v0, v9, v10, v11, v12, v13;
 
     r10 = ((unsigned int)stack) + (28);

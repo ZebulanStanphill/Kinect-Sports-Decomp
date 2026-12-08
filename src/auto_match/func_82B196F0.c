@@ -4,9 +4,8 @@ extern void fn_82B18218();
 
 void fn_82B196F0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r5, r8, r9, r10, r11, r29, r30, r31;
 
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r29 = r3;
@@ -46,12 +45,13 @@ L_82B19774:
     goto L_82B19804;
 L_82B19788:
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r11) == (0))) goto L_82B197AC;
+    r8 = ((r9 >> 26) & 0x00000001u);
+    if (((r8) == (0))) goto L_82B197AC;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r9 = (r9 & 0xFBFFFFFFu);
+    r9 = ((r9) & 0xFBFFFFFFu);
     *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r9);
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (8))));
-    r9 = (r9 & 0xFBFFFFFFu);
+    r9 = ((r9) & 0xFBFFFFFFu);
     *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r9);
 L_82B197AC:
     r11 = (r11 & 0xFFFFFFFEu);
@@ -126,8 +126,9 @@ L_82B198D0:
     goto L_82B19988;
 L_82B198D8:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    if (((r9) == (0))) goto L_82B198EC;
-    r11 = (r11 & 0xFBFFFFFFu);
+    r8 = ((r11 >> 26) & 0x00000001u);
+    if (((r8) == (0))) goto L_82B198EC;
+    r11 = ((r11) & 0xFBFFFFFFu);
     *(unsigned int *)(((char *)(r9) + (8))) = (unsigned int)(r11);
 L_82B198EC:
     r11 = (r9 & 0xFFFFFFFEu);

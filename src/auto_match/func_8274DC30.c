@@ -19,10 +19,9 @@ extern unsigned int lbl_8200DE10[];
 
 void fn_8274DC30(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[176];
+    unsigned int r5, r6, r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r26 = r3;
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (116))));
@@ -66,6 +65,7 @@ L_8274DCC0:
     if (((r9) == (0))) goto L_8274DCC0;
 L_8274DCE4:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    r31 = ((r10 >> 5) & 0x00000001u);
     r3 = r11;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
     r10 = r10 + (-1);
@@ -94,6 +94,7 @@ L_8274DD34:
     if (((r9) == (0))) goto L_8274DD34;
 L_8274DD58:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
+    r31 = ((r10 >> 5) & 0x00000001u);
     r3 = r11;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
     r10 = r10 + (-1);
@@ -191,6 +192,7 @@ L_8274DEA8:
     r8 = (r3 & 0xFFu);
     r3 = (r11 & 0xFFFFFFFCu);
     r8 = -1;
+    r31 = ((r11 >> 5) & 0x00000001u);
     r11 = r3 + (4);
 L_8274DEEC:
     r9 = r8 + r10;
@@ -216,7 +218,7 @@ L_8274DF40:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
     ctr = r11;
     r3 = ((unsigned int (*)())ctr)();
-    r11 = (r3 & 0x0000FF00u);
+    r11 = ((r3) & 0x0000FF00u);
     if (((r11) == (256))) goto L_8274DF64;
     r3 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     goto L_8274DF24;

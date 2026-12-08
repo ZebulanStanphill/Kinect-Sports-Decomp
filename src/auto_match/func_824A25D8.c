@@ -4,10 +4,10 @@ extern int fn_8249ABC0();
 
 unsigned int fn_824A25D8(double f1, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r3, r7, r8, r9, r10, r11, r12;
+    double f0, f13, f31;
 
     *(double *)((stack + (-16))) = (double)(f31);
     r12 = 128;
@@ -56,6 +56,7 @@ L_824A2690:
     f0 = (double)(*(const float *)((stack + (84))));
     f13 = (double)(float)(f0 + f31);
     f0 = (double)(*(const float *)((stack + (136))));
+    r10 = ((r11 >> 5) & 0x00000001u);
     if (((f0) < (f13))) goto L_824A26C0;
     f13 = (double)(*(const float *)((stack + (92))));
     r11 = 1;

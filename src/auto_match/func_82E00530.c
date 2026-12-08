@@ -4,10 +4,10 @@ extern int fn_82D401F8();
 
 void fn_82E00530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
+    __declspec(align(16)) unsigned char stack_buf[304];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v13;
 
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (28))));

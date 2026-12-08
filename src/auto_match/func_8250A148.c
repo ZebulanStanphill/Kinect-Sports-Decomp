@@ -6,12 +6,11 @@ extern void fn_8265CA20();
 
 void fn_8250A148(unsigned int r3, unsigned int r4, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r5, r6, r9, r10, r11, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v8, v9, v10, v11, v12, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r29 = 0;
     r11 = (unsigned int)(*(const unsigned int *)((r4)));

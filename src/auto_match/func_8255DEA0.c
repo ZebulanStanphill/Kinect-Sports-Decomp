@@ -6,9 +6,8 @@ extern __vector4 fn_825600A8();
 
 __vector4 fn_8255DEA0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[336];
+    unsigned int r10, r11, r12, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31, v67, v76, v77, v120, v121, v122, v123, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-64);

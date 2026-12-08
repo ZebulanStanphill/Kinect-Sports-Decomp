@@ -8,9 +8,8 @@ extern float ltcg_pool_0_0f;
 
 void fn_82369798(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r8, r9, r10, r11, r29, r30, r31;
     __vector4 v0, v11, v12, v13, v77;
 
     r29 = r4;
@@ -50,7 +49,6 @@ L_8236981C:
     r3 = (unsigned int)fn_822B6A58(r3, r4, r5);
     r11 = ((unsigned int)stack) + (80);
     r10 = ((unsigned int)stack) + (96);
-    r9 = (unsigned int)&lbl_8218E8E8;
     r9 = (unsigned int)&lbl_8218E8E8;
     v13 = *(const __vector4 *)(r11);
     v0 = *(const __vector4 *)(r10);

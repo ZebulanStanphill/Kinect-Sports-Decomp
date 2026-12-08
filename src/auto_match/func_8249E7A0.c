@@ -4,10 +4,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_8249E7A0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r8, r9, r10, r11;
+    double f0, f13;
     __vector4 v0, v13;
 
     if (((r4) == (1))) goto L_8249E804;

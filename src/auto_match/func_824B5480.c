@@ -6,10 +6,10 @@ extern float ltcg_pool_0_0f;
 
 double fn_824B5480(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r9, r10, r11, r29, r30, r31;
+    double f0, f1, f31;
     __vector4 v0, v8, v9, v10, v11, v12, v13;
 
     *(double *)((stack + (-40))) = (double)(f31);
@@ -22,11 +22,9 @@ double fn_824B5480(unsigned int r3, unsigned int r4)
     if (((r11) == (2))) goto L_824B54CC;
     if (((r11) != (3))) goto L_824B5578;
     r11 = (unsigned int)&lbl_831C4584;
-    r11 = (unsigned int)&lbl_831C4584;
     r31 = r11 + (40);
     goto L_824B54E4;
 L_824B54CC:
-    r11 = (unsigned int)&lbl_831C4584;
     r11 = (unsigned int)&lbl_831C4584;
     r31 = r11 + (20);
     goto L_824B54E4;

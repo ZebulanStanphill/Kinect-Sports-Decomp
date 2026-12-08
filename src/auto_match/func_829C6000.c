@@ -15,14 +15,13 @@ extern int fn_82A2AF70();
 extern float lbl_8200DFF4;
 extern unsigned int lbl_83214DB0[];
 
-void fn_829C6000(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_829C6000(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r9, r10, r11, r12, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f28, f29, f30, f31;
     __vector4 v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-56);
     r11 = (unsigned int)&lbl_8200DFF4;
@@ -83,7 +82,7 @@ L_829C60EC:
     *(float *)(((char *)(r31) + (24))) = (float)(f0);
     *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r30);
     r11 = 1;
-    r9 = (r28 & 0x00000020u);
+    r9 = ((r28) & 0x00000020u);
     f0 = (double)(float)(f30 * f31);
     r8 = 997;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (496))));
@@ -98,9 +97,9 @@ L_829C60EC:
 L_829C6130:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (380))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (436))));
-    r11 = (r11 & 0x00000010u);
+    r11 = ((r11) & 0x00000010u);
     if (((r11) == (0))) goto L_829C6164;
-    r11 = (r10 & 0x00000002u);
+    r11 = ((r10) & 0x00000002u);
     if (((r11) != (0))) goto L_829C6164;
     *(unsigned int *)(((char *)(r31) + (424))) = (unsigned int)(r29);
     r3 = (unsigned int)fn_82A1F2F8();
@@ -109,7 +108,7 @@ L_829C615C:
     fn_829C5D98();
     goto L_829C6218;
 L_829C6164:
-    r11 = (r28 & 0x00000008u);
+    r11 = ((r28) & 0x00000008u);
     if (((r11) == (0))) goto L_829C61CC;
     *(unsigned int *)(((char *)(r31) + (464))) = (unsigned int)(r28);
     fn_829C5A38();
@@ -125,6 +124,7 @@ L_829C6164:
     r5 = r6;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r5);
     f13 = (double)(*(const double *)((stack + (88))));
+    f12 = (double)(__int64)(f13);
     if (((f12) <= (f0))) goto L_829C61C4;
 L_829C61C0:
     r3 = (unsigned int)fn_829C59A8(r3);
@@ -136,7 +136,7 @@ L_829C61CC:
     if (((r11) != (0))) goto L_829C620C;
     f0 = (double)(*(const float *)(((char *)(r31) + (396))));
     if (((f0) != (f13))) goto L_829C620C;
-    r11 = (r10 & 0x00000002u);
+    r11 = ((r10) & 0x00000002u);
     *(unsigned int *)(((char *)(r31) + (424))) = (unsigned int)(r29);
     if (((r11) == (0))) goto L_829C615C;
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (100))));

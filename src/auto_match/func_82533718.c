@@ -5,11 +5,11 @@ extern int fn_82574340();
 
 void fn_82533718(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r30, r31;
     __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
     r30 = r3 + (8);

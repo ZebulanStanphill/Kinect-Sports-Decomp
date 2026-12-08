@@ -32,11 +32,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_8241D1C8(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (688))));
     r31 = r3;
@@ -51,12 +50,11 @@ void fn_8241D1C8(unsigned int r3, double f1)
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f13 = (double)(float)(f0 - f1);
     r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     r11 = r11 + (40);
     f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f12 >= 0.0) ? f0 : f13;
@@ -72,12 +70,11 @@ L_8241D264:
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f13 = (double)(float)(f0 - f1);
     r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     r11 = r11 + (40);
     f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f12 >= 0.0) ? f0 : f13;
@@ -93,12 +90,11 @@ L_8241D2C0:
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f13 = (double)(float)(f0 - f1);
     r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     r11 = r11 + (40);
     f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f12 >= 0.0) ? f0 : f13;
@@ -167,6 +163,7 @@ L_8241D3F0:
     if (((r11) == (0))) goto L_8241D418;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2632))));
     r11 = r11 + (-4);
+    r11 = ((r11 >> 5) & 0x00000001u);
     goto L_8241D41C;
 L_8241D418:
     r11 = r28;
@@ -178,12 +175,11 @@ L_8241D41C:
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f13 = (double)(float)(f0 - f1);
     r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     r11 = r11 + (40);
     f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f12 >= 0.0) ? f0 : f13;
@@ -224,6 +220,7 @@ L_8241D4B4:
     f1 = (double)(*(const float *)(((char *)(r8) + (1816))));
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (712))));
     r10 = (r10 << 2);
+    r6 = ((r9 >> 5) & 0x00000001u);
     r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
     r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
     r5 = r3 + (48);
@@ -274,12 +271,11 @@ L_8241D5C8:
     r10 = (unsigned int)&ltcg_pool_0_0f;
     f13 = (double)(float)(f0 - f1);
     r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     r11 = r11 + (40);
     f12 = (-f13);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f12 >= 0.0) ? f0 : f13;

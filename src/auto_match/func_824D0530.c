@@ -10,10 +10,10 @@ extern float ltcg_pool_0_0f;
 
 double fn_824D0530(unsigned int r3, unsigned int r4, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
+    __declspec(align(16)) unsigned char stack_buf[352];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r12, r30, r31;
+    double f0, f1, f13, f30, f31;
     __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v124, v125, v126, v127;
 
     *(double *)((stack + (-40))) = (double)(f30);

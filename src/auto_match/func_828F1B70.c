@@ -20,9 +20,8 @@ extern unsigned int lbl_821A7F10[];
 
 void fn_828F1B70(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[1024];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[768];
+    unsigned int r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r23 = r3;
     *(unsigned int *)((stack + (844))) = (unsigned int)(r10);
@@ -104,6 +103,8 @@ L_828F1C94:
     r10 = (unsigned int)(*(const unsigned int *)((stack + (860))));
     r28 = 1;
     r9 = (r11 & 0x1u);
+    r11 = ((r11 >> 1) & 0x00000001u);
+    r22 = ((r17 >> 8) & 0x00000001u);
     *(unsigned int *)((stack + (128))) = (unsigned int)(r9);
     *(unsigned int *)((stack + (168))) = (unsigned int)(r11);
     if (((r10) == (0))) goto L_828F1CEC;
@@ -393,7 +394,7 @@ L_828F20DC:
 L_828F2178:
     r29 = (unsigned int)(*(const unsigned int *)((stack + (200))));
 L_828F217C:
-    r11 = (r17 & 0xFFFFFEFFu);
+    r11 = ((r17) & 0xFFFFFEFFu);
     *(unsigned int *)((stack + (392))) = (unsigned int)(r24);
     r3 = ((unsigned int)stack) + (400);
     *(unsigned int *)((stack + (396))) = (unsigned int)(r20);
@@ -409,7 +410,7 @@ L_828F217C:
     r10 = (unsigned int)(*(const unsigned int *)((stack + (360))));
     r5 = ((unsigned int)stack) + (384);
     r9 = (unsigned int)(*(const unsigned int *)((stack + (900))));
-    r11 = (r11 & 0xFFFFFEFFu);
+    r11 = ((r11) & 0xFFFFFEFFu);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (844))));
     r4 = ((unsigned int)stack) + (288);
     *(unsigned int *)((stack + (292))) = (unsigned int)(r11);

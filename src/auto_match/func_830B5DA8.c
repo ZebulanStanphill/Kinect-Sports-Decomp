@@ -4,14 +4,14 @@ extern void fn_82CE5410();
 extern unsigned int lbl_831BD4A0[];
 extern unsigned int lbl_8323B330[];
 
-__vector4 fn_830B5DA8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+__vector4 fn_830B5DA8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[624];
+    __declspec(align(16)) unsigned char stack_buf[496];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r11, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-152))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned __int64 *)((r3)));
@@ -58,9 +58,10 @@ L_830B5E6C:
     r11 = ((r11 << 2) & 0x0000000Cu);
     r9 = (unsigned int)(*(const unsigned int *)((r31)));
     r8 = ((unsigned int)stack) + (160);
-    r10 = (r9 & 0x7FFFFFFCu);
+    r10 = ((r9) & 0x7FFFFFFCu);
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r6);
     f13 = (double)(*(const double *)((stack + (96))));
+    f12 = (double)(__int64)(f13);
     f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r26))));
     f11 = ((double)(float)(f12));
     f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r25))));
@@ -74,6 +75,7 @@ L_830B5E6C:
     r8 = ((unsigned int)stack) + (144);
     *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r6);
     f11 = (double)(*(const double *)((stack + (104))));
+    f10 = (double)(__int64)(f11);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r8))));
     f9 = ((double)(float)(f10));
     f8 = (double)(float)(f9 * f31);

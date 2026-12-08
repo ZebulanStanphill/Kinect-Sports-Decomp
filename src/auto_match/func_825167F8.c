@@ -9,10 +9,9 @@ extern int fn_828C2BD8();
 
 void fn_825167F8(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r4, r5, r6, r11, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (104))));
     r31 = r3;

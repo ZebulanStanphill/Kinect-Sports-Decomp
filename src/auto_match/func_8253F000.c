@@ -15,10 +15,10 @@ extern float ltcg_pool_0_0f;
 
 double fn_8253F000(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
+    __declspec(align(16)) unsigned char stack_buf[272];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f31 = 0.0;
+    unsigned int r5, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f1, f31;
     __vector4 v0, v11, v12, v13, v67, v75, v77;
 
     *(double *)((stack + (-56))) = (double)(f31);
@@ -57,7 +57,7 @@ L_8253F094:
     *(unsigned int *)(((char *)(r27) + (2000))) = (unsigned int)(r29);
     *(unsigned int *)(((char *)(r27) + (1984))) = (unsigned int)(r29);
     r11 = r27 + (1984);
-    r10 = (r10 & 0xFFFFFFDFu);
+    r10 = ((r10) & 0xFFFFFFDFu);
     r10 = r10 | 0x1u;
     *(unsigned int *)(((char *)(r27) + (2000))) = (unsigned int)(r10);
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1276))));
@@ -65,7 +65,7 @@ L_8253F094:
     r10 = r10 | 0x8u;
     goto L_8253F0C8;
 L_8253F0C4:
-    r10 = (r10 & 0xFFFFFFF7u);
+    r10 = ((r10) & 0xFFFFFFF7u);
 L_8253F0C8:
     *(unsigned int *)(((char *)(r27) + (2000))) = (unsigned int)(r10);
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1292))));
@@ -74,7 +74,7 @@ L_8253F0C8:
     r10 = r10 | 0x200u;
     goto L_8253F0E8;
 L_8253F0E4:
-    r10 = (r10 & 0xFFFFFDFFu);
+    r10 = ((r10) & 0xFFFFFDFFu);
 L_8253F0E8:
     r9 = 1;
     *(unsigned int *)(((char *)(r27) + (2000))) = (unsigned int)(r10);
@@ -175,6 +175,7 @@ L_8253F240:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1376))));
     *(unsigned int *)(((char *)(r27) + (1540))) = (unsigned int)(r11);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1380))));
+    r11 = ((r11 >> 5) & 0x00000001u);
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (1540))));
     *(unsigned int *)(((char *)(r27) + (1544))) = (unsigned int)(r11);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1384))));

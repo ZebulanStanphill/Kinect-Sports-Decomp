@@ -14,10 +14,9 @@ extern unsigned int lbl_832960A0[];
 
 unsigned int fn_824E8730(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[272];
+    unsigned int r9, r10, r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f28, f29, f30, f31;
 
     r12 = ((unsigned int)stack) + (-112);
     r11 = (unsigned int)&lbl_832960A0;
@@ -62,6 +61,7 @@ L_824E8780:
     r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
     r8 = 1;
     r7 = 0x00020000u;
+    r28 = (unsigned int)((unsigned __int64)r8 << 37);
     r8 = 0x00040000u;
     r29 = r7 | 0x800u;
     r30 = r8 | 0x200u;
@@ -71,6 +71,7 @@ L_824E8780:
     r10 = 7;
     r20 = r25;
     r19 = r25;
+    r23 = ((r6 >> 3) & 0x00000001u);
     r22 = (r5 >> 31);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12036))));
@@ -113,6 +114,7 @@ L_824E8780:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12024))));
     r4 = 1;
     r20 = (r11 & 0x1Fu);
+    r19 = ((r11 >> 8) & 0x0000001Fu);
     fn_82637B30(r3, r4);
     r4 = 6;
     fn_82637C50(r3, r4);

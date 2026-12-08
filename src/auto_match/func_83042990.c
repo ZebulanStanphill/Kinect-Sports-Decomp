@@ -1,17 +1,20 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vsrw(__vector4 a, __vector4 b);
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_8217D960[];
 extern unsigned int lbl_83264FD0[];
 extern unsigned int lbl_83264FE0[];
 
 __vector4 fn_83042990(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12, __vector4 v13)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v26, v27, v28, v29, v30, v31, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (32))));
     r10 = 0x00000000u;
@@ -40,6 +43,7 @@ L_830429E4:
     r10 = r30 + r3;
     r10 = r10 + (-1);
 L_83042A04:
+    __dcbt((int)(r10), (const void *)(r8));
     r8 = r8 + (128);
     if (--ctr != 0) goto L_83042A04;
     r8 = (unsigned int)(*(const unsigned int *)((r4)));
@@ -61,6 +65,7 @@ L_83042A48:
     r5 = (r11 & 0xFFFFu);
     *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r29);
     f12 = (double)(*(const double *)((stack + (-176))));
+    f11 = (double)(__int64)(f12);
     f10 = ((double)(float)(f11));
     f9 = (double)(float)(f10 * f0 - f13);
     *(float *)((r8)) = (float)(f9);
@@ -132,6 +137,7 @@ L_83042AF0:
     v9 = __vspltw(v59, 0x0);
     r7 = (r29 >> 2);
     v8 = __vspltw(v58, 0x0);
+    v12 = __vsrw(v0, v61);
     r19 = (r29 & 0xFFFFFFFCu);
     r28 = r28 | 0x1001u;
     *(unsigned int *)((stack + (-144))) = (unsigned int)(r30);
@@ -156,6 +162,7 @@ L_83042BE4:
     r5 = ((unsigned int)stack) + (-144);
     r31 = 1024;
     *(__vector4 *)(r5) = v13;
+    __dcbt((int)(r7), (const void *)(r31));
     r7 = (unsigned int)(*(const unsigned int *)((stack + (-164))));
     v12 = __lvlx((const void *)(r11), (int)(r10));
     r11 = (unsigned int)(*(const unsigned int *)((stack + (-168))));
@@ -174,6 +181,7 @@ L_83042BE4:
     v2 = __lvlx((const void *)(r20), (int)(r10));
     v3 = __vmrghb(v6, v10);
     v30 = __lvlx((const void *)(r7), (int)(r10));
+    v12 = __vsrw(v0, v61);
     v31 = __lvlx((const void *)(r19), (int)(r10));
     v29 = __vmrghb(v2, v4);
     v28 = __vmrghb(v30, v31);
@@ -219,6 +227,7 @@ L_83042CC4:
     r3 = r3;
     *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r3);
     f12 = (double)(*(const double *)((stack + (-176))));
+    f11 = (double)(__int64)(f12);
     f10 = ((double)(float)(f11));
     f9 = (double)(float)(f10 * f0 - f13);
     *(float *)(((char *)(r8) + (4))) = (float)(f9);

@@ -12,12 +12,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_824199A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v13, v77, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
     r11 = (unsigned int)&ltcg_pool_0_0f;
@@ -74,6 +73,7 @@ L_82419A7C:
     r11 = 112;
     *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r28);
     r10 = 96;
+    r24 = ((r9 >> 5) & 0x00000001u);
     r27 = 2;
     r25 = 0;
     *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r24);
@@ -157,11 +157,13 @@ L_82419BDC:
     if (((r10) == (0))) goto L_82419C14;
     if (((r30) != (r10))) goto L_82419C38;
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (212))));
+    r11 = ((r10 >> 5) & 0x00000001u);
     r11 = r11 ^ 0x1u;
     goto L_82419C28;
 L_82419C14:
     if (((r30) != (r10))) goto L_82419C38;
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (212))));
+    r11 = ((r10 >> 5) & 0x00000001u);
 L_82419C28:
     r5 = r11 + (1);
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (6228))));

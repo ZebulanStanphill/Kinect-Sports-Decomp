@@ -10,12 +10,11 @@ extern float lbl_82021534;
 
 double fn_829F3E78(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[688];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f12 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[432];
+    unsigned int r7, r8, r9, r10, r11, r12, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f12, f13, f28, f29, f30, f31;
     __vector4 v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-120);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (92))));
@@ -43,11 +42,14 @@ L_829F3ED8:
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (96))));
     r11 = r31;
+    f0 = (double)(__int64)(f0);
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
     f12 = (double)(*(const double *)((stack + (96))));
+    f12 = (double)(__int64)(f12);
     r10 = (unsigned int)&lbl_82006848;
     f12 = ((double)(float)(f12));
     f30 = (double)(*(const float *)((&lbl_82006848)));
+    f13 = (double)(__int64)(f13);
     r6 = ((unsigned int)stack) + (112);
     f2 = ((double)(float)(f0));
     f3 = (double)(float)(f12 * f30);
@@ -77,6 +79,7 @@ L_829F3ED8:
     r9 = 2;
     r5 = r23;
     r6 = (unsigned int)(*(const unsigned __int64 *)((r29)));
+    r7 = (unsigned int)((unsigned __int64)r11 << 32);
     r8 = (unsigned int)(*(const unsigned short *)(((char *)(r18) + (324))));
     r4 = r24;
     r3 = ((unsigned int)stack) + (144);
@@ -98,15 +101,20 @@ L_829F3FD0:
     r27 = (unsigned int)(*(const unsigned int *)((r31)));
     if (((int)(r27) >= (int)(r28))) goto L_829F409C;
     r9 = (r27 & 0xFFFFFFFFu);
+    r10 = (unsigned int)(*(const int *)(((char *)(r31) + (-4))));
     *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r9);
     r6 = ((unsigned int)stack) + (112);
     *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r10);
+    r11 = (unsigned int)(*(const int *)(((char *)(r31) + (-8))));
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (96))));
+    f0 = (double)(__int64)(f0);
     r11 = r9;
     f12 = (double)(*(const double *)((stack + (104))));
     f1 = ((double)(float)(f0));
+    f12 = (double)(__int64)(f12);
     f13 = (double)(*(const double *)((stack + (128))));
+    f13 = (double)(__int64)(f13);
     f12 = ((double)(float)(f12));
     f2 = ((double)(float)(f13));
     f3 = (double)(float)(f12 * f30);
@@ -164,6 +172,7 @@ L_829F40EC:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
     r9 = 1;
     r8 = (unsigned int)(*(const unsigned short *)((r21)));
+    r7 = (unsigned int)((unsigned __int64)r11 << 32);
     r6 = (unsigned int)(*(const unsigned __int64 *)((r29)));
     r5 = r23;
     r4 = r24;
@@ -202,14 +211,20 @@ L_829F417C:
     r11 = ((unsigned int)stack) + (144);
     r6 = ((unsigned int)stack) + (112);
     r31 = r10 + r11;
+    r11 = (unsigned int)(*(const int *)(((const char *)(r10) + (int)(r11))));
+    r10 = (unsigned int)(*(const int *)(((char *)(r31) + (8))));
     *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r11);
     *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r10);
+    r9 = (unsigned int)(*(const int *)(((char *)(r31) + (4))));
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r9);
     f12 = (double)(*(const double *)((stack + (96))));
+    f12 = (double)(__int64)(f12);
     r11 = r9;
     f0 = (double)(*(const double *)((stack + (104))));
     f2 = ((double)(float)(f12));
     f13 = (double)(*(const double *)((stack + (128))));
+    f0 = (double)(__int64)(f0);
+    f13 = (double)(__int64)(f13);
     f1 = ((double)(float)(f0));
     f0 = ((double)(float)(f13));
     f3 = (double)(float)(f0 * f30);

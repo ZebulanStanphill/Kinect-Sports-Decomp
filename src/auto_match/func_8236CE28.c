@@ -11,12 +11,12 @@ extern unsigned int lbl_821CA45C[];
 
 __vector4 fn_8236CE28(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
+    __declspec(align(16)) unsigned char stack_buf[352];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r6, r7, r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f31;
     __vector4 v0, v1, v8, v9, v10, v12, v13, v77, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-64))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (844))));
@@ -50,7 +50,6 @@ L_8236CE8C:
     if (((f13) >= (f0))) goto L_8236CF20;
     if (((r9) == (0))) goto L_8236CEE4;
     r9 = (unsigned int)&lbl_821CA45C;
-    r9 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r9) + (4))));
     goto L_8236CEE8;
 L_8236CEE4:
@@ -72,7 +71,6 @@ L_8236CEE8:
     goto L_8236CF74;
 L_8236CF20:
     if (((r9) == (0))) goto L_8236CF34;
-    r9 = (unsigned int)&lbl_821CA45C;
     r9 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r9) + (4))));
     goto L_8236CF38;

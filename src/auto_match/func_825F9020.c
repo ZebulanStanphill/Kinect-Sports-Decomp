@@ -18,10 +18,10 @@ extern unsigned int lbl_83265A28[];
 
 unsigned int fn_825F9020(void)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
+    __declspec(align(16)) unsigned char stack_buf[448];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f31;
 
     *(double *)((stack + (-72))) = (double)(f31);
     r3 = 0x00000000u;

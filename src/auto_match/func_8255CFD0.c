@@ -7,12 +7,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_8255CFD0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[304];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r31 = r4;
     r4 = ((unsigned int)stack) + (128);
@@ -44,7 +43,6 @@ void fn_8255CFD0(unsigned int r3, unsigned int r4)
     r9 = (unsigned int)&ltcg_pool_0_0f;
     r10 = ((unsigned int)stack) + (148);
     ctr = r11;
-    r11 = (unsigned int)&lbl_821954B0;
     r11 = (unsigned int)&lbl_821954B0;
     v7 = __lvlx((const void *)(r5), (int)(0));
     f0 = (double)(*(const float *)((stack + (132))));
@@ -79,12 +77,12 @@ L_8255D0AC:
     r10 = r10 + (16);
     v13 = __vsubfp(v0, v13);
     *(__vector4 *)(r5) = v13;
-    r29 = (((r6 << 27) | (r6 >> 5)) & 0x00000004u);
-    r6 = (((r6 << 30) | (r6 >> 2)) & 0x00000004u);
-    r28 = (((r5 << 27) | (r5 >> 5)) & 0x00000004u);
+    r29 = ((((r6 << 27) | (r6 >> 5))) & 0x00000004u);
+    r6 = ((((r6 << 30) | (r6 >> 2))) & 0x00000004u);
+    r28 = ((((r5 << 27) | (r5 >> 5))) & 0x00000004u);
     r6 = (r29 | r6);
     f10 = (double)(*(const float *)((stack + (96))));
-    r5 = (((r5 << 30) | (r5 >> 2)) & 0x00000004u);
+    r5 = ((((r5 << 30) | (r5 >> 2))) & 0x00000004u);
     f8 = (double)(float)(f10 * f10);
     f10 = (double)(*(const float *)((stack + (104))));
     r5 = (r28 | r5);
@@ -94,8 +92,8 @@ L_8255D0AC:
     f13 = (f7 >= 0.0) ? f13 : f9;
     f10 = (double)(float)(f10 * f10 + f8);
     f9 = (double)(float)(f12 - f10);
-    r5 = (((r6 << 27) | (r6 >> 5)) & 0x00000004u);
-    r6 = (((r6 << 30) | (r6 >> 2)) & 0x00000004u);
+    r5 = ((((r6 << 27) | (r6 >> 5))) & 0x00000004u);
+    r6 = ((((r6 << 30) | (r6 >> 2))) & 0x00000004u);
     r6 = (r5 | r6);
     f9 = (double)(*(const float *)(((const char *)(r30) + (int)(r6))));
     f12 = (f9 >= 0.0) ? f12 : f10;

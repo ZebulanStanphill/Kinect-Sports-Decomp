@@ -6,13 +6,12 @@ extern double fn_82F4ED08();
 
 double fn_824A5F78(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f1, f13;
     __vector4 v0, v9, v10, v11, v12, v13, v77;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r11 = (unsigned int)(*(const unsigned int *)((r4)));
     r31 = r3;
@@ -55,8 +54,9 @@ double fn_824A5F78(unsigned int r3, unsigned int r4)
     *(__vector4 *)(r4) = v10;
     *(__vector4 *)(r3) = v9;
     r11 = (~(r11 | r11));
+    r11 = ((r11 >> 7) & 0x00000001u);
     *(unsigned int *)((stack + (176))) = (unsigned int)(r11);
-    if (0) goto L_824A6064;
+    if (((r11) == (0))) goto L_824A6064;
     f0 = (double)(*(const float *)((stack + (148))));
     f13 = (double)(*(const float *)((stack + (116))));
     if (((f0) <= (f13))) goto L_824A6064;

@@ -9,10 +9,9 @@ extern unsigned int lbl_831BCB98[];
 
 __vector4 fn_830746F8(unsigned int r3, unsigned int r4, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r10 = 0, r11 = 0, r12 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r5, r10, r11, r12, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f13, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v62, v63, v127;
 
     r12 = ((unsigned int)stack) + (-72);
@@ -95,6 +94,7 @@ L_83074830:
     f4 = f30;
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (80))));
+    f0 = (double)(__int64)(f0);
     r11 = (unsigned int)&lbl_82015BD4;
     f3 = (double)(*(const float *)((&lbl_82015BD4)));
     f1 = ((double)(float)(f0));

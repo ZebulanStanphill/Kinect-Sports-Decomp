@@ -12,12 +12,12 @@ extern unsigned int lbl_820AA5E0[];
 
 void fn_82A7FF10(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
+    __declspec(align(16)) unsigned char stack_buf[512];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f29, f30, f31;
     __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-128))) = (double)(f29);
     *(double *)((stack + (-120))) = (double)(f30);
@@ -29,6 +29,7 @@ void fn_82A7FF10(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r22 = r7;
     r21 = r8;
     r24 = 0;
+    r26 = r11;
     if (((r6) <= (1))) goto L_82A7FF64;
 L_82A7FF54:
     r24 = r24 + (1);
@@ -41,6 +42,7 @@ L_82A7FF64:
     r9 = (r11 & r26);
     r11 = (r10 << 2);
     r25 = r11 + r29;
+    r23 = ((r8 >> 5) & 0x00000001u);
     r30 = r29;
     r28 = r25;
     if (((int)(r6) < (int)(64))) goto L_82A8000C;
@@ -77,6 +79,7 @@ L_82A8000C:
     r10 = (unsigned int)&lbl_8200E890;
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (80))));
+    f30 = (double)(__int64)(f0);
     r9 = (unsigned int)&lbl_820A8158;
     f0 = (double)(*(const double *)((&lbl_8200E890)));
     f13 = (f0 / f30);
@@ -152,6 +155,7 @@ L_82A800E0:
     v58 = *(const __vector4 *)(r4);
     v63 = *(const __vector4 *)(((const char *)(r31) + (16)));
     v12 = __vsldoi(v10, v13, 8);
+    r27 = r10;
     v57 = *(const __vector4 *)(r3);
     v8 = __vmaddfp(v8, v126, v10);
     v125 = __vspltw(v58, 0x0);

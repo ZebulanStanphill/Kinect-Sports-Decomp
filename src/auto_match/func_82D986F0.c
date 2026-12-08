@@ -5,12 +5,12 @@ extern unsigned int lbl_82132D10[];
 
 double fn_82D986F0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-64))) = (double)(f30);
     *(double *)((stack + (-56))) = (double)(f31);

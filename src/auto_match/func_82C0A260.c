@@ -11,9 +11,8 @@ extern int memcpy();
 
 void fn_82C0A260(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[768];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[512];
+    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r19 = 0;
     *(unsigned short *)((stack + (550))) = (unsigned short)(r5);
@@ -382,7 +381,7 @@ L_82C0A838:
     *(unsigned int *)(((char *)(r18) + (4))) = (unsigned int)(r10);
     if (((r11) != (0))) goto L_82C0A838;
 L_82C0A854:
-    r11 = (r8 & 0x00000100u);
+    r11 = ((r8) & 0x00000100u);
     r29 = 3;
     if (((r11) == (0))) goto L_82C0A894;
     r9 = (unsigned int)(*(const unsigned short *)((stack + (256))));
@@ -399,7 +398,7 @@ L_82C0A880:
 L_82C0A894:
     r10 = (unsigned int)(*(const unsigned short *)((stack + (256))));
 L_82C0A898:
-    r9 = (r8 & 0x00000040u);
+    r9 = ((r8) & 0x00000040u);
     r7 = 4;
     if (((r9) == (0))) goto L_82C0A8BC;
     r11 = 16;
@@ -408,16 +407,16 @@ L_82C0A898:
     *(unsigned int *)(((char *)(r18) + (16))) = (unsigned int)(r6);
     goto L_82C0A8E0;
 L_82C0A8BC:
-    r11 = (r8 & 0x00000400u);
+    r11 = ((r8) & 0x00000400u);
     if (((r11) == (0))) goto L_82C0A8D0;
     *(unsigned int *)(((char *)(r18) + (16))) = (unsigned int)(r29);
     goto L_82C0A8E0;
 L_82C0A8D0:
-    r11 = (r8 & 0x00000800u);
+    r11 = ((r8) & 0x00000800u);
     if (((r11) == (0))) goto L_82C0A8E0;
     *(unsigned int *)(((char *)(r18) + (16))) = (unsigned int)(r7);
 L_82C0A8E0:
-    r11 = (r8 & 0x00000002u);
+    r11 = ((r8) & 0x00000002u);
     *(unsigned short *)((stack + (280))) = (unsigned short)(r19);
     if (((r11) == (0))) goto L_82C0A904;
     r11 = (unsigned int)(*(const unsigned short *)((stack + (550))));
@@ -426,7 +425,7 @@ L_82C0A8E0:
     *(unsigned short *)((stack + (256))) = (unsigned short)(r10);
     *(unsigned short *)((stack + (280))) = (unsigned short)(r11);
 L_82C0A904:
-    r11 = (r8 & 0x00000004u);
+    r11 = ((r8) & 0x00000004u);
     if (((r11) == (0))) goto L_82C0A938;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (308))));
     if (((r11) != (32000))) goto L_82C0A92C;
@@ -438,14 +437,14 @@ L_82C0A92C:
 L_82C0A934:
     *(unsigned int *)((r18)) = (unsigned int)(r14);
 L_82C0A938:
-    r11 = (r8 & 0x00000010u);
+    r11 = ((r8) & 0x00000010u);
     if (((r11) == (0))) goto L_82C0A954;
     r11 = (r10 & 0xFFFFu);
     r10 = r11 | 0x2u;
     *(unsigned short *)((stack + (256))) = (unsigned short)(r10);
     goto L_82C0A994;
 L_82C0A954:
-    r11 = (r8 & 0x00000008u);
+    r11 = ((r8) & 0x00000008u);
     if (((r11) == (0))) goto L_82C0A97C;
     r11 = (unsigned int)(*(const unsigned int *)((r18)));
     r10 = (r10 & 0xFFFFu);
@@ -455,13 +454,13 @@ L_82C0A954:
     *(unsigned short *)((stack + (256))) = (unsigned short)(r5);
     goto L_82C0A994;
 L_82C0A97C:
-    r11 = (r8 & 0x00000020u);
+    r11 = ((r8) & 0x00000020u);
     if (((r11) == (0))) goto L_82C0A994;
     r11 = (unsigned int)(*(const unsigned int *)((r18)));
     r10 = (r11 << 1);
     *(unsigned int *)((r18)) = (unsigned int)(r10);
 L_82C0A994:
-    r11 = (r8 & 0x00000080u);
+    r11 = ((r8) & 0x00000080u);
     if (((r11) == (0))) goto L_82C0A9F8;
     r11 = 0xBE370000u;
     r10 = (unsigned int)(*(const unsigned int *)((r18)));
@@ -485,13 +484,13 @@ L_82C0A9CC:
     if (((r5) != (0))) goto L_82C0A9F8;
     *(unsigned int *)((r18)) = (unsigned int)(r11);
 L_82C0A9F8:
-    r11 = (r8 & 0x00000200u);
+    r11 = ((r8) & 0x00000200u);
     r30 = 1;
     if (((r11) == (0))) goto L_82C0AA38;
     if (((r9) != (0))) goto L_82C0A780;
-    r11 = (r8 & 0x00000400u);
+    r11 = ((r8) & 0x00000400u);
     if (((r11) != (0))) goto L_82C0A780;
-    r11 = (r8 & 0x00000800u);
+    r11 = ((r8) & 0x00000800u);
     if (((r11) != (0))) goto L_82C0A780;
     r11 = 32;
     *(unsigned int *)(((char *)(r18) + (20))) = (unsigned int)(r30);

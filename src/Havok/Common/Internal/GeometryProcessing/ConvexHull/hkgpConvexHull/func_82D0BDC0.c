@@ -4,14 +4,13 @@ extern void fn_82D0B218(__vector4, unsigned int, unsigned int);
 extern float lbl_82132D70;
 extern unsigned int lbl_8323B230[];
 
-void fn_82D0BDC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_82D0BDC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
     r10 = (r5 << 5);
@@ -31,6 +30,7 @@ void fn_82D0BDC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     v10 = __vand(v11, v0);
     v8 = __vcmpequwR(v10, v9, &cr6);
     r4 = (~(r6 | r6));
+    r10 = ((r4 >> 7) & 0x00000001u);
     if (((r10) == (0))) goto L_82D0BF78;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
     if (((int)(r10) <= (int)(0))) goto L_82D0BF78;
@@ -91,8 +91,11 @@ L_82D0BEE8:
     f13 = (double)(*(const double *)((stack + (88))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r5);
     f11 = (double)(*(const double *)((stack + (96))));
+    f9 = (double)(__int64)(f11);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
     f0 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f13);
+    f10 = (double)(__int64)(f0);
     v13 = *(const __vector4 *)(((const char *)(r8) + (int)(r9)));
     f6 = ((double)(float)(f9));
     v12 = *(const __vector4 *)(((const char *)(r8) + (int)(r10)));

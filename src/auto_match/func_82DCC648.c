@@ -4,11 +4,10 @@ extern unsigned int lbl_82132D10[];
 
 __vector4 fn_82DCC648(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r9, r10, r11;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v13, v31;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     v0 = *(const __vector4 *)(r3);
     r10 = ((unsigned int)stack) + (-16);
@@ -32,6 +31,6 @@ __vector4 fn_82DCC648(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v1 = __vcmpgefp(v2, v4);
     v31 = __vcmpequwR(v1, v8, &cr6);
     r7 = (~(r8 | r8));
-    r3 = (r7 & 0x00000080u);
+    r3 = ((r7) & 0x00000080u);
     return v1;
 }

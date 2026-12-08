@@ -2,14 +2,14 @@
 
 extern unsigned int lbl_8216C8F0[];
 
-double fn_82FA25F0(unsigned int r3, unsigned int r4, double f1, double f2)
+double fn_82FA25F0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = r4 + (12);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
@@ -64,6 +64,7 @@ double fn_82FA25F0(unsigned int r3, unsigned int r4, double f1, double f2)
     f3 = (double)(*(const double *)((stack + (-560))));
     r18 = r3 + (208);
     *(float *)((stack + (-412))) = (float)(f0);
+    f2 = (double)(__int64)(f3);
     *(float *)((stack + (-408))) = (float)(f0);
     r17 = r3 + (212);
     f1 = (double)(*(const double *)((stack + (-576))));
@@ -87,6 +88,7 @@ double fn_82FA25F0(unsigned int r3, unsigned int r4, double f1, double f2)
     *(float *)((stack + (-508))) = (float)(f0);
     f12 = (double)(float)(f10 - f12);
     *(float *)((stack + (-504))) = (float)(f0);
+    f11 = (double)(__int64)(f1);
     r8 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (14))));
     r7 = r3 + (236);
     r6 = r3 + (448);

@@ -7,11 +7,10 @@ extern unsigned int fn_82587AC0();
 
 void fn_8235FDE8(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[1856];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[1600];
+    unsigned int r7, r8, r9, r10, r11, r12, r29, r30, r31;
     __vector4 v0, v12, v13, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r30 = r3;
     v127 = v1;

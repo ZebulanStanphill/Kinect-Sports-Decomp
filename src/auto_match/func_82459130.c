@@ -11,9 +11,8 @@ extern int fn_82458910();
 
 __vector4 fn_82459130(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[336];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r28, r29, r30, r31;
     __vector4 v1, v2, v126, v127;
 
     r11 = (unsigned int)(*(const unsigned int *)((r4)));

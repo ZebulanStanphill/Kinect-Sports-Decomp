@@ -7,7 +7,7 @@ extern float ltcg_pool_0_0f;
 
 void fn_831258B8(void)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11;
     __vector4 v0, v11, v12, v13;
 
     r11 = (unsigned int)&lbl_831E4D40;

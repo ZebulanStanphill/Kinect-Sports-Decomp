@@ -2,9 +2,9 @@
 
 __vector4 fn_83075E40(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
@@ -24,6 +24,7 @@ __vector4 fn_83075E40(unsigned int r3)
     v58 = __vcfsx(v61, 0x0);
     r11 = ((unsigned int)stack) + (-64);
     r5 = 32;
+    v60 = __vslw(v62, v60);
     v30 = __vcfsx(v62, 0x1);
     r4 = 12;
     v63 = *(const __vector4 *)(((const char *)(r3) + (16)));

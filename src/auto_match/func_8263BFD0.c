@@ -5,9 +5,8 @@ extern int fn_8263AD78();
 
 void fn_8263BFD0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r20 = (unsigned int)(*(const unsigned int *)((stack + (340))));
     r19 = r3;
@@ -70,6 +69,7 @@ L_8263C0A0:
     *(unsigned int *)((stack + (116))) = (unsigned int)(r9);
     *(unsigned int *)((stack + (108))) = (unsigned int)(r6);
     r10 = r23;
+    r9 = ((r31 >> 8) & 0x00000001u);
     *(unsigned int *)((stack + (84))) = (unsigned int)(r20);
     r8 = r30;
     *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
@@ -170,6 +170,7 @@ L_8263C1F0:
     r5 = (r5 & 0x00000003u) | ((((r7 << 2) | (r7 >> 30))) & 0xFFFFFFFCu);
     r6 = (r6 & 0x003FFFFFu) | ((((r8 << 17) | (r8 >> 15))) & 0xFFC00000u);
     r19 = (unsigned int)((int)r31 >> 6);
+    r8 = ((r27 >> 5) & 0x00000001u);
     r3 = (r3 & 0x00000003u) | ((((r5 << 2) | (r5 >> 30))) & 0xFFFFFFFCu);
     r7 = r6;
     r19 = (r19 & 0xFFFFFFEFu) | ((((r8 << 4) | (r8 >> 28))) & 0x00000010u);

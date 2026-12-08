@@ -14,10 +14,10 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_823C7AF0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
+    __declspec(align(16)) unsigned char stack_buf[400];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v1, v6, v7, v8, v9, v10, v11, v12, v13;
 
     *(double *)((stack + (-104))) = (double)(f30);
@@ -219,7 +219,6 @@ L_823C7DFC:
     if (((r11) == (0))) goto L_823C7E4C;
     r9 = (unsigned int)&lbl_8218E8FC;
     r10 = (unsigned int)&lbl_821954B0;
-    r10 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&lbl_8218E8FC)));
     r10 = r10 + (40);
     f0 = (double)(float)(f30 * f0 + f13);
@@ -234,7 +233,6 @@ L_823C7DFC:
 L_823C7E4C:
     if (((f13) == (f31))) goto L_823C7E8C;
     r9 = (unsigned int)&lbl_8218E8FC;
-    r10 = (unsigned int)&lbl_821954B0;
     r10 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)((&lbl_8218E8FC)));
     r10 = r10 + (40);
@@ -267,6 +265,7 @@ L_823C7E8C:
     f4 = (double)(*(const float *)((r26)));
     f9 = (double)(float)(f9 * f0);
     v0 = __vmaddfp(v12, v13, v0);
+    f6 = (double)(__int64)(f6);
     *(__vector4 *)(r27) = v0;
     f6 = ((double)(float)(f6));
     f9 = (f9 - f6);
@@ -275,6 +274,7 @@ L_823C7E8C:
     f11 = (double)(float)(f9 * f11 + f10);
     f11 = (double)(float)(f11 * f0);
     f10 = (f11 - f12);
+    f10 = (double)(__int64)(f10);
     f10 = ((double)(float)(f10));
     f11 = (f11 - f10);
     f11 = (f11 * f13);
@@ -284,6 +284,7 @@ L_823C7E8C:
     f11 = (double)(float)(f11 - f8);
     f11 = (double)(float)(f11 * f0);
     f10 = (double)(*(const float *)((r11)));
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f11 = (f11 - f9);
     f11 = (f11 * f13);
@@ -291,6 +292,7 @@ L_823C7E8C:
     f11 = (double)(float)(f11 * f10 + f8);
     f11 = (double)(float)(f11 * f0);
     f10 = (f11 - f12);
+    f10 = (double)(__int64)(f10);
     f10 = ((double)(float)(f10));
     f11 = (f11 - f10);
     f11 = (f11 * f13);
@@ -300,6 +302,7 @@ L_823C7E8C:
     f11 = (double)(float)(f11 - f7);
     f11 = (double)(float)(f11 * f0);
     f10 = (double)(*(const float *)((r11)));
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f11 = (f11 - f9);
     f11 = (f11 * f13);
@@ -307,6 +310,7 @@ L_823C7E8C:
     f11 = (double)(float)(f11 * f10 + f7);
     f0 = (double)(float)(f11 * f0);
     f12 = (f0 - f12);
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     f0 = (f0 - f12);
     f0 = (f0 * f13);

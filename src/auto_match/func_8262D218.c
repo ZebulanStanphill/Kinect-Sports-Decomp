@@ -18,12 +18,11 @@ extern float lbl_83296890;
 extern float lbl_83296BE0;
 extern float ltcg_pool_0_0f;
 
-double fn_8262D218(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+double fn_8262D218(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[320];
+    unsigned int r6, r7, r8, r9, r10, r11, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31, v77;
 
     r11 = (unsigned int)&lbl_832700D8;
@@ -69,6 +68,7 @@ L_8262D2BC:
     r8 = 1;
     r10 = (unsigned int)(0 - (int)r10);
     *(unsigned int *)(((char *)(r31) + (12036))) = (unsigned int)(r11);
+    r18 = (unsigned int)((unsigned __int64)r8 << 37);
     r11 = (r10 & r11);
     r10 = (unsigned int)&ltcg_pool_0_0f;
     r11 = (r11 & 0x0000000Fu) | ((r9) & 0xFFFFFFF0u);
@@ -79,6 +79,7 @@ L_8262D2BC:
     *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r11);
     f13 = (double)(*(const float *)(((char *)(r29) + (364))));
     f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
+    r7 = (unsigned int)((unsigned __int64)r9 << 63);
     *(float *)(((char *)(r31) + (6020))) = (float)(f0);
     *(float *)(((char *)(r31) + (6024))) = (float)(f0);
     *(float *)(((char *)(r31) + (6028))) = (float)(f0);

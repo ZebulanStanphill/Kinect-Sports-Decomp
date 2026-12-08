@@ -6,12 +6,11 @@ extern __vector4 fn_8255AE78(__vector4, double);
 
 __vector4 fn_82455A30(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0;
+    __declspec(align(16)) unsigned char stack[176];
+    unsigned int r5, r11, r27, r28, r29, r30, r31;
+    double f0, f1;
     __vector4 v0, v1, v5, v6, v7, v8, v9, v10, v11, v12, v13, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r31 = r3;
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));

@@ -18,10 +18,9 @@ extern unsigned int lbl_832623E0[];
 
 double fn_82F4F448(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r10, r11, r12, r28, r29, r30, r31;
+    double f0, f1;
     __vector4 v123, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-48);
@@ -82,7 +81,6 @@ L_82F4F4D0:
     v126 = v1;
     goto L_82F4F54C;
 L_82F4F540:
-    r11 = (unsigned int)&lbl_832623E0;
     r11 = (unsigned int)&lbl_832623E0;
     v126 = *(const __vector4 *)(r11);
 L_82F4F54C:

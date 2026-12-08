@@ -18,10 +18,9 @@ extern float ltcg_pool_0_0f;
 
 void fn_8237BC08(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f6 = 0.0, f7 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r26, r27, r28, r29, r30, r31;
+    double f0, f6, f7, f11, f12, f13, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v64, v77;
 
     r12 = ((unsigned int)stack) + (-56);
@@ -317,14 +316,14 @@ L_8237C0A4:
     r8 = 64;
     f0 = (double)(float)(f0 - f6);
     f0 = (double)(float)(f0 / f7);
-    r6 = (((r7 << 27) | (r7 >> 5)) & 0x00000004u);
-    r7 = (((r7 << 30) | (r7 >> 2)) & 0x00000004u);
+    r6 = ((((r7 << 27) | (r7 >> 5))) & 0x00000004u);
+    r7 = ((((r7 << 30) | (r7 >> 2))) & 0x00000004u);
     r7 = (r6 | r7);
     f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r7))));
     f0 = (f13 >= 0.0) ? f0 : f30;
     f13 = (double)(float)(f0 - f27);
-    r7 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r7 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r7 | r11);
     f13 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
     f0 = (f13 >= 0.0) ? f27 : f0;

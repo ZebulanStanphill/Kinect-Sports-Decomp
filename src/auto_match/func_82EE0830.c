@@ -3,11 +3,10 @@
 extern int fn_82E57888();
 extern int fn_82EE0570();
 
-void fn_82EE0830(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+void fn_82EE0830(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
 
     r25 = r3;
     r31 = r4;
@@ -20,19 +19,23 @@ void fn_82EE0830(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     *(unsigned int *)((r6)) = (unsigned int)(r30);
     r3 = ((unsigned int)stack) + (196);
     r10 = (unsigned int)(*(const unsigned short *)((r4)));
+    r9 = ((r10 >> 8) & 0x000000FFu);
     r9 = (r9 & 0xFFFF00FFu) | ((((r10 << 8) | (r10 >> 24))) & 0x0000FF00u);
     r28 = r30;
     *(unsigned short *)((r5)) = (unsigned short)(r9);
     r10 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (2))));
+    r9 = ((r10 >> 8) & 0x000000FFu);
     r9 = (r9 & 0xFFFF00FFu) | ((((r10 << 8) | (r10 >> 24))) & 0x0000FF00u);
     *(unsigned short *)(((char *)(r5) + (2))) = (unsigned short)(r9);
     r5 = (unsigned int)(((char *)(r5) + (2)));
     r10 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (8))));
+    r9 = ((r10 >> 8) & 0x000000FFu);
     r9 = (r9 & 0xFFFF00FFu) | ((((r10 << 8) | (r10 >> 24))) & 0x0000FF00u);
     *(unsigned short *)(((char *)(r5) + (2))) = (unsigned short)(r9);
     r5 = (unsigned int)(((char *)(r5) + (2)));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
     r10 = (r10 & 0xFFFFu);
+    r9 = ((r10 >> 8) & 0x000000FFu);
     r9 = (r9 & 0xFFFF00FFu) | ((((r10 << 8) | (r10 >> 24))) & 0x0000FF00u);
     *(unsigned short *)(((char *)(r5) + (2))) = (unsigned short)(r9);
     r5 = (unsigned int)(((char *)(r5) + (2)));

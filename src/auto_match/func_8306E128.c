@@ -22,10 +22,9 @@ extern float lbl_82186D50;
 
 __vector4 fn_8306E128(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r8, r9, r10, r11, r12, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f12, f13, f27, f28, f29, f30, f31;
     __vector4 v1, v63;
 
     r12 = ((unsigned int)stack) + (-72);

@@ -15,10 +15,9 @@ extern int fn_82647258();
 
 void fn_8264CB18(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[288];
+    unsigned int r8, r9, r10, r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r31 = r3;
     r29 = r6;
@@ -60,6 +59,7 @@ L_8264CBB4:
     r19 = 1;
 L_8264CBC0:
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24236))));
+    r21 = ((r29 >> 4) & 0x00000001u);
     r11 = r30 + (1);
     *(unsigned int *)(((char *)(r31) + (24236))) = (unsigned int)(r11);
     if (((r11) < (63))) goto L_8264CBDC;
@@ -191,9 +191,11 @@ L_8264CD84:
     r3 = (unsigned int)fn_826417C8(r3, r4, r5);
     r30 = r3;
 L_8264CDA8:
+    r11 = (r30 & 0x00000FFFu);
     if (((r3) == (r11))) goto L_8264CDC8;
     r6 = r31 + (10548);
     r5 = 8704;
+    r4 = (unsigned int)((unsigned __int64)r30 << 52);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CDC8:
@@ -201,39 +203,48 @@ L_8264CDC8:
     if (((r3) == (r11))) goto L_8264CDE8;
     r6 = r31 + (10528);
     r5 = 8576;
+    r4 = (unsigned int)((unsigned __int64)r30 << 47);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CDE8:
     r12 = 0x00000000u;
     r12 = r12 | 0xFFFFu;
+    r12 = (unsigned int)((unsigned __int64)r12 << 42);
     r11 = (r30 & r12);
     if (((r3) == (r11))) goto L_8264CE14;
     r6 = r31 + (10368);
     r5 = 8192;
+    r4 = (unsigned int)((unsigned __int64)r30 << 6);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CE14:
     r12 = 0xFFE00000u;
+    r12 = (r12 & 0xFFFFFFFFu);
     r11 = (r30 & r12);
     if (((r3) == (r11))) goto L_8264CE3C;
     r6 = r31 + (10444);
     r5 = 8448;
+    r4 = (unsigned int)((unsigned __int64)r30 << 22);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CE3C:
     *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r20);
 L_8264CE40:
     if (((r3) == (r11))) goto L_8264CE90;
+    r11 = (r28 & 0xFFFFFFFFu);
     if (((r3) == (r11))) goto L_8264CE60;
+    r4 = (unsigned int)((unsigned __int64)r28 << 32);
     r3 = r31;
     r3 = (unsigned int)fn_82641DA0(r3, r4, r5);
 L_8264CE60:
     r12 = 0x001F0000u;
     r12 = r12 | 0xFFFFu;
+    r12 = (unsigned int)((unsigned __int64)r12 << 34);
     r11 = (r28 & r12);
     if (((r3) == (r11))) goto L_8264CE8C;
     r6 = r31 + (10596);
     r5 = 8832;
+    r4 = (unsigned int)((unsigned __int64)r28 << 9);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CE8C:
@@ -241,20 +252,25 @@ L_8264CE8C:
 L_8264CE90:
     if (((r3) == (r11))) goto L_8264CF54;
     r12 = 255;
+    r12 = (unsigned int)((unsigned __int64)r12 << 38);
     r11 = (r27 & r12);
     if (((r3) == (r11))) goto L_8264CEC0;
     r6 = r31 + (10832);
     r5 = 9088;
+    r4 = (unsigned int)((unsigned __int64)r27 << 18);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CEC0:
     r12 = 63;
+    r12 = (unsigned int)((unsigned __int64)r12 << 49);
     r11 = (r27 & r12);
     if (((r3) == (r11))) goto L_8264CEE0;
+    r4 = (unsigned int)((unsigned __int64)r27 << 9);
     r3 = r31;
     r3 = (unsigned int)fn_82641C20(r3, r4, r5);
 L_8264CEE0:
     r12 = 1;
+    r12 = (unsigned int)((unsigned __int64)r12 << 56);
     r11 = (r27 & r12);
     if (((r3) == (r11))) goto L_8264CF08;
     r6 = r31 + (10112);
@@ -263,12 +279,15 @@ L_8264CEE0:
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CF08:
+    r11 = (r27 & 0xFFFFFFFFu);
     if (((r3) == (r11))) goto L_8264CF28;
     r6 = r31 + (10680);
     r5 = 8960;
+    r4 = (unsigned int)((unsigned __int64)r27 << 26);
     r3 = r31;
     fn_82641B60(r3, r4, r5, r6);
 L_8264CF28:
+    r11 = (unsigned int)((unsigned __int64)r27 << 0);
     if (((r3) == (r11))) goto L_8264CF50;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (10944))));
     r10 = (r11 & 0xFFFFFF80u);
@@ -412,6 +431,8 @@ L_8264D128:
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
     r11 = (unsigned int)(((char *)(r11) + (4)));
     r10 = 7;
+    r12 = (unsigned int)((unsigned __int64)r12 << 46);
+    r10 = (unsigned int)((unsigned __int64)r10 << 46);
     r9 = (r30 & r12);
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r20);
     r11 = (unsigned int)(((char *)(r11) + (4)));

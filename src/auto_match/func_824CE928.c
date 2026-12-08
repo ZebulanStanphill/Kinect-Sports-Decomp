@@ -13,10 +13,9 @@ extern float ltcg_pool_0_0f;
 
 double fn_824CE928(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f12 = 0.0, f13 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r29, r30, r31;
+    double f0, f1, f2, f3, f12, f13, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v8, v9, v10, v11, v12, v13;
 
     r12 = ((unsigned int)stack) + (-32);
@@ -96,6 +95,9 @@ L_824CEA48:
     r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
     *(double *)((stack + (96))) = (double)(f26);
     r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
+    r30 = (r11 & 0xFFFFFFFFu);
+    r11 = (unsigned int)(((unsigned __int64)r10 >> 52));
+    r9 = (unsigned int)((unsigned __int64)r9 << 0);
     if (((f12) == (f31))) goto L_824CEA9C;
 L_824CEA80:
     r3 = ((unsigned int)stack) + (80);
@@ -121,7 +123,10 @@ L_824CEAAC:
     fn_8232A988(r3, r4, r5, r6);
     r12 = 1;
     r11 = r31 + (1);
+    r12 = (unsigned int)((unsigned __int64)r12 << 52);
     r10 = (r30 | r12);
+    r11 = (unsigned int)((unsigned __int64)r10 >> (r11 & 63));
+    r4 = (unsigned int)(((unsigned __int64)r11 >> 42));
     goto L_824CEB14;
 L_824CEAF4:
     if (((f12) <= (f31))) goto L_824CEB0C;
@@ -131,6 +136,7 @@ L_824CEAF4:
     goto L_824CEB14;
 L_824CEB0C:
     fn_8232A988(r3, r4, r5, r6);
+    r4 = (unsigned int)(((unsigned __int64)r30 >> 42));
 L_824CEB14:
     r6 = 10;
     r5 = 4;
@@ -150,6 +156,7 @@ L_824CEB14:
     r4 = 14;
     r3 = r29;
     fn_8223C478(r3, r4);
+    r11 = (unsigned int)((unsigned __int64)r31 << 10);
     r5 = 14;
     r4 = (r11 | r30);
     r3 = r29;

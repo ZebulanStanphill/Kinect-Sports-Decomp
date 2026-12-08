@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_826405E0();
 extern unsigned int lbl_821CA45C[];
 extern unsigned int lbl_821CE890[];
@@ -9,12 +11,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8256FEC0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = 16;
     v0 = *(const __vector4 *)(r4);
@@ -91,6 +93,7 @@ L_8256FFC4:
     v13 = v0;
     r10 = (unsigned int)&lbl_83299408;
     v12 = v0;
+    r12 = (unsigned int)((unsigned __int64)r12 << 63);
     v11 = __lvlx((const void *)(r6), (int)(r8));
     r5 = 0;
     r9 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
@@ -118,6 +121,7 @@ L_8256FFC4:
     r7 = r10 + (-4);
 L_82570068:
     r6 = 128;
+    __dcbt((int)(128), (const void *)(r9));
     r6 = 8;
     ctr = r6;
 L_82570078:

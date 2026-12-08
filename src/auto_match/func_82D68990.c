@@ -5,9 +5,9 @@ extern unsigned int lbl_82132D00[];
 
 void fn_82D68990(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
+    __declspec(align(16)) unsigned char stack_buf[224];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
 
     r9 = 80;
@@ -38,6 +38,7 @@ void fn_82D68990(unsigned int r3, unsigned int r4)
     r3 = (unsigned int)fn_82D78938(r3, r4, r5);
     r9 = r3 + (0);
     r3 = r31;
+    r7 = ((r8 >> 5) & 0x00000001u);
     *(unsigned char *)((r31)) = (unsigned char)(r7);
     r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
     return;

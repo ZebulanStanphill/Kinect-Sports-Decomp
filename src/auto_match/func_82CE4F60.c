@@ -4,10 +4,9 @@ extern void fn_82CE4EC0();
 
 void fn_82CE4F60(unsigned int r3, unsigned int r4, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r11 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[96];
+    unsigned int r6, r11;
+    double f0, f11, f12, f13;
     __vector4 v0, v13;
 
     r6 = r3;

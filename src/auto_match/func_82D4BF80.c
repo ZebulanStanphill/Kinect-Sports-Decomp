@@ -1,78 +1,67 @@
-#define TBLr 0
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_e0;
-extern unsigned int *auStack_f0;
+#include "xdk/vectorintrinsics.h"
+
+extern int KeTlsGetValue();
 extern int fn_82DCC3F0();
-extern unsigned int iStack_e4;
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_8323B4A0;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_50;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
+extern unsigned int lbl_8323B4A0[];
 
-
-void fn_82D4BF80(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4)
-
+void fn_82D4BF80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  __int64 lVar4;
-  unsigned int auStack_f0 [3];
-  int iStack_e4;
-  unsigned char auStack_e0 [64];
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  unsigned char auStack_70 [16];
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  unsigned int uStack_50;
-  unsigned int uStack_4c;
-  unsigned int uStack_48;
-  
-  iVar3 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar3 + 4);
-  if (puVar1 < *(unsigned int **)(iVar3 + 0xc)) {
-    *puVar1 = "TtrcMopp";
-    uVar2 = TBLr;
-    puVar1[1] = (int)uVar2;
-    *(unsigned int **)(iVar3 + 4) = puVar1 + 3;
-  }
-  auStack_f0[0] = *(unsigned int *)(param_1 + 0x34);
-  uStack_4c = *(unsigned int *)(param_1 + 0x1c);
-  uStack_50 = *(unsigned int *)(param_1 + 0x18);
-  auStack_f0[2] = *(unsigned int *)(param_3 + 8);
-  lVar4 = 0;
-  puVar1 = (unsigned int *)(param_1 + 0x20U & 0xfffffff0);
-  uStack_60 = *puVar1;
-  uStack_5c = puVar1[1];
-  uStack_58 = puVar1[2];
-  uStack_54 = puVar1[3];
-  uStack_a0 = 0;
-  uStack_9c = 0;
-  auStack_f0[1] = 0;
-  if (auStack_f0[0] != 0) {
-    lVar4 = (unsigned __int64)auStack_f0[0] + 0x10;
-  }
-  iStack_e4 = param_3;
-  uStack_48 = uStack_4c;
-  fn_82DCC3F0(auStack_e0,lVar4,auStack_70,param_2,auStack_f0,param_4);
-  iVar3 = KeTlsGetValue(lbl_8323B4A0);
-  puVar1 = *(unsigned int **)(iVar3 + 4);
-  if (puVar1 < *(unsigned int **)(iVar3 + 0xc)) {
-    *puVar1 = &lbl_82132BC4;
-    uVar2 = TBLr;
-    puVar1[1] = (int)uVar2;
-    *(unsigned int **)(iVar3 + 4) = puVar1 + 3;
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack[320];
+    unsigned int r10, r11, r27, r28, r29, r30, r31;
+    __vector4 v0;
 
+    r29 = (unsigned int)&lbl_8323B4A0;
+    r31 = r3;
+    r28 = r4;
+    r30 = r5;
+    r27 = r6;
+    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
+    r3 = (unsigned int)KeTlsGetValue(r3);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r10))) goto L_82D4BFD4;
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    r6 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
+L_82D4BFD4:
+    r10 = ((unsigned int)stack) + (223);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
+    r9 = 32;
+    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
+    r5 = (r10 & 0xFFFFFFF0u);
+    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
+    r6 = 16;
+    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
+    r10 = 0;
+    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
+    v0 = *(const __vector4 *)(((const char *)(r31) + (32)));
+    *(unsigned int *)((stack + (160))) = (unsigned int)(r10);
+    *(unsigned int *)((stack + (164))) = (unsigned int)(r10);
+    *(__vector4 *)(((const char *)(r5) + (16))) = v0;
+    *(unsigned int *)((stack + (88))) = (unsigned int)(r4);
+    *(unsigned int *)(((char *)(r5) + (32))) = (unsigned int)(r7);
+    *(unsigned int *)(((char *)(r5) + (36))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r5) + (40))) = (unsigned int)(r8);
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
+    if (((r11) == (0))) goto L_82D4C030;
+    r10 = r11 + (16);
+L_82D4C030:
+    r8 = r27;
+    r7 = ((unsigned int)stack) + (80);
+    r6 = r28;
+    r4 = r10;
+    r3 = ((unsigned int)stack) + (96);
+    r3 = (unsigned int)fn_82DCC3F0(r3, r4, r5);
+    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
+    if (((r11) >= (r10))) goto L_82D4C07C;
+    *(unsigned int *)((r11)) = (unsigned int)(r9);
+    r6 = r11 + (12);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
+    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
+L_82D4C07C:
+    return;
+}

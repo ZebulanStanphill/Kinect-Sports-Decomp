@@ -15,10 +15,10 @@ extern float lbl_82167E14;
 
 __vector4 fn_82F5E9F8(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[928];
+    __declspec(align(16)) unsigned char stack_buf[800];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f1, f2, f3, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v23, v24, v25, v26, v27, v28, v29, v30, v31, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
 
     *(double *)((stack + (-80))) = (double)(f31);
@@ -142,6 +142,7 @@ L_82F5EABC:
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
     v126 = *(const __vector4 *)(r30);
     r3 = (unsigned int)fn_82F59768(r3, r4, r5);
+    v0 = __vslw(v127, v127);
     r25 = r3;
     v1 = __vxor(v126, v0);
     r3 = ((unsigned int)stack) + (368);
@@ -206,6 +207,7 @@ L_82F5EABC:
     *(__vector4 *)(((const char *)(r11) + (32))) = v0;
     v126 = *(const __vector4 *)(r27);
     r3 = (unsigned int)fn_82F59768(r3, r4, r5);
+    v0 = __vslw(v127, v127);
     r27 = r3;
     v1 = __vxor(v126, v0);
     r3 = ((unsigned int)stack) + (304);

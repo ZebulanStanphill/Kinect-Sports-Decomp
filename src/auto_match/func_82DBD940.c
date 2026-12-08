@@ -1,15 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_82132D10[];
 
 __vector4 fn_82DBD940(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
+    __declspec(align(16)) unsigned char stack_buf[448];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-168))) = (double)(f30);
     *(double *)((stack + (-160))) = (double)(f31);
@@ -42,8 +44,11 @@ L_82DBD9D4:
     if (((int)(r5) <= (int)(1))) goto L_82DBDA00;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
     r10 = r11 + r6;
+    __dcbt((int)(r6), (const void *)(r11));
     r11 = 128;
+    __dcbt((int)(r10), (const void *)(r11));
     r10 = 144;
+    __dcbt((int)(144), (const void *)(r31));
 L_82DBDA00:
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (8))));
     if (((r11) > (7))) goto L_82DBDD10;

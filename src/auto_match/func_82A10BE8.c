@@ -22,13 +22,12 @@ extern int memcpy();
 extern int memset();
 extern unsigned int lbl_831BB8F0[];
 
-void fn_82A10BE8(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+void fn_82A10BE8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[384];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13;
+    unsigned int ctr;
 
     r9 = (unsigned int)&lbl_831BB8F0;
     r10 = 9;
@@ -171,6 +170,7 @@ L_82A10DD8:
     r3 = (r6 << 3);
     *(unsigned __int64 *)((stack + (144))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (144))));
+    f13 = (double)(__int64)(f0);
     f12 = ((double)(float)(f13));
     *(float *)(((char *)(r27) + (7480))) = (float)(f12);
     r3 = (unsigned int)fn_82A0EED0(r3, r4, r5);

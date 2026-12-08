@@ -7,12 +7,11 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8255D638(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[272];
+    unsigned int r6, r7, r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v23, v24, v25, v26, v27, v28, v29, v30, v31, v67, v76, v77;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (396))));
     r31 = r3;
@@ -129,8 +128,8 @@ L_8255D694:
     f13 = (double)(*(const float *)((stack + (84))));
     f12 = (double)(*(const float *)((stack + (88))));
     f11 = (double)(float)(f13 - f12);
-    r4 = (((r7 << 27) | (r7 >> 5)) & 0x00000004u);
-    r7 = (((r7 << 30) | (r7 >> 2)) & 0x00000004u);
+    r4 = ((((r7 << 27) | (r7 >> 5))) & 0x00000004u);
+    r7 = ((((r7 << 30) | (r7 >> 2))) & 0x00000004u);
     r7 = (r4 | r7);
     f11 = (double)(*(const float *)(((const char *)(r24) + (int)(r7))));
     f13 = (f11 >= 0.0) ? f13 : f12;
@@ -183,21 +182,21 @@ L_8255D834:
     f8 = (double)(*(const float *)(((char *)(r31) + (164))));
     f9 = (double)(*(const float *)(((char *)(r31) + (168))));
     f7 = (double)(float)(f8 - f9);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f11 = (double)(*(const float *)(((char *)(r31) + (2236))));
-    r9 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
+    r9 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
     f7 = (double)(*(const float *)(((char *)(r30) + (96))));
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
+    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
     r9 = (r9 | r8);
     f6 = (double)(*(const float *)(((const char *)(r6) + (int)(r10))));
     f9 = (f6 >= 0.0) ? f8 : f9;
     f8 = (double)(*(const float *)(((const char *)(r4) + (int)(r9))));
     f13 = (f8 >= 0.0) ? f12 : f13;
     f12 = (double)(float)(f10 - f9);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f0 = (f0 >= 0.0) ? f10 : f9;
@@ -236,16 +235,16 @@ L_8255D96C:
     f11 = (double)(*(const float *)(((char *)(r31) + (164))));
     f12 = (double)(*(const float *)(((char *)(r31) + (168))));
     f10 = (double)(float)(f11 - f12);
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
     f10 = (double)(*(const float *)(((char *)(r31) + (2236))));
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     f9 = (double)(*(const float *)(((char *)(r30) + (96))));
     r9 = (r8 | r9);
     f8 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
     f12 = (f8 >= 0.0) ? f11 : f12;
     f11 = (double)(float)(f13 - f12);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f0 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f0 = (f0 >= 0.0) ? f13 : f12;

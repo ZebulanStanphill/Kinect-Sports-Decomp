@@ -1,13 +1,15 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 void fn_82A61478(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
     r9 = (unsigned int)(*(const unsigned int *)((r3)));
@@ -121,7 +123,7 @@ L_82A6163C:
     *(float *)((stack + (-44))) = (float)(f0);
     r5 = ((unsigned int)stack) + (-48);
     *(float *)((stack + (-40))) = (float)(f0);
-    r31 = (r11 & 0x0000003Cu);
+    r31 = ((r11) & 0x0000003Cu);
     *(float *)((stack + (-36))) = (float)(f0);
     v61 = __lvrx((const void *)(r6), (int)(r4));
     v60 = __lvlx((const void *)(r3), (int)(0));
@@ -152,10 +154,11 @@ L_82A616E0:
     r9 = r9 + (4);
     __stvewx(v54, (void *)(r11), (int)(0));
     r11 = r11 + (4);
-    r10 = (r11 & 0x0000003Cu);
+    r10 = ((r11) & 0x0000003Cu);
     if (((r10) != (0))) goto L_82A616B0;
 L_82A61700:
     if (((r29) <= (15))) goto L_82A61800;
+    r10 = ((r29 << 2) & 0xFFFFFFC0u);
     r29 = (r29 & 0xFu);
     if (((r10) == (0))) goto L_82A61800;
     r10 = r10 + (-1);
@@ -183,6 +186,8 @@ L_82A61740:
     v8 = __vor(v48, v49);
     v46 = __lvlx((const void *)(r7), (int)(0));
     v6 = __vor(v46, v47);
+    __dcbt((int)(r31), (const void *)(r10));
+    __dcbt((int)(r3), (const void *)(r11));
     if (((r30) == (0))) goto L_82A617BC;
     v12 = *(const __vector4 *)(r11);
     v12 = __vmaddfp(v11, v13, v12);

@@ -11,10 +11,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8259EB80(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[720];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[464];
+    unsigned int r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31;
 
     r8 = (unsigned int)(*(const unsigned int *)((r4)));
@@ -61,16 +60,21 @@ __vector4 fn_8259EB80(unsigned int r3, unsigned int r4, unsigned int r5)
     v8 = __vmsum4fp(v0, v7);
     r28 = ((unsigned int)stack) + (304);
     v3 = __vmsum4fp(v0, v6);
+    r26 = ((r7 >> 10) & 0x00000007u);
     v5 = __vmsum4fp(v0, v4);
+    r25 = ((r7 >> 13) & 0x00000007u);
     v0 = __vmsum4fp(v0, v10);
     r24 = (r9 & 0x7u);
     v2 = __vmsum4fp(v12, v10);
     r23 = (r5 >> 31);
     v1 = __vmsum4fp(v12, v6);
+    r22 = ((r11 >> 8) & 0x0000001Fu);
     v30 = __vmsum4fp(v9, v10);
+    r21 = ((r11 >> 5) & 0x00000007u);
     v31 = __vmsum4fp(v12, v4);
     r20 = (r11 & 0x1Fu);
     v29 = __vmsum4fp(v9, v6);
+    r19 = ((r3 >> 2) & 0x00000001u);
     v28 = __vmsum4fp(v9, v4);
     v12 = __vmsum4fp(v12, v7);
     v9 = __vmsum4fp(v9, v7);

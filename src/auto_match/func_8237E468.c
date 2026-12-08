@@ -10,10 +10,10 @@ extern unsigned int lbl_821CA1A0[];
 
 double fn_8237E468(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f12, f13, f29, f30, f31;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77, v127;
 
     *(double *)((stack + (-64))) = (double)(f29);
@@ -43,11 +43,11 @@ double fn_8237E468(unsigned int r3)
 L_8237E4E8:
     r11 = 0;
 L_8237E4EC:
-    r10 = (r30 & 0x00000002u);
+    r10 = ((r30) & 0x00000002u);
     r29 = (r11 & 0xFFu);
     if (((r10) == (0))) goto L_8237E50C;
     r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r30 = (r30 & 0xFFFFFFFDu);
+    r30 = ((r30) & 0xFFFFFFFDu);
     if (((r3) == (0))) goto L_8237E50C;
     fn_822315A0(r3);
 L_8237E50C:

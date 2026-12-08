@@ -11,13 +11,12 @@ extern unsigned int fn_8307E188();
 extern int fn_8307E6E0();
 extern unsigned int lbl_83265044[];
 
-void fn_8304AFC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+void fn_8304AFC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r11, r27, r28, r29, r30, r31;
+    double f0, f13;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (125))));
     r31 = r3;
@@ -40,7 +39,7 @@ L_8304B014:
     r3 = (unsigned int)fn_8307E188(r3, r4);
     r11 = (unsigned int)(0 - (int)r3);
     r11 = (r10 & 0xFFFFFFFEu);
-    r11 = (r11 & 0xFFFFFFC3u);
+    r11 = ((r11) & 0xFFFFFFC3u);
     r3 = r11 + (63);
     return;
 L_8304B03C:
@@ -59,6 +58,7 @@ L_8304B03C:
     r30 = 8192;
     *(unsigned int *)((stack + (152))) = (unsigned int)(r11);
     f0 = (double)(*(const float *)(((char *)(r9) + (220))));
+    f13 = (double)(int)(f0);
     *(double *)((stack + (80))) = (double)(f13);
     r3 = (unsigned int)(*(const unsigned char *)((stack + (87))));
     r29 = 4096;
@@ -93,6 +93,7 @@ L_8304B03C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (108))));
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (20))));
+    r8 = ((r9 >> 30) & 0x00000001u);
     if (((r8) == (0))) goto L_8304B204;
     r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (219))));
     r9 = (r10 & 0xFFFFFF80u);
@@ -108,6 +109,7 @@ L_8304B03C:
     r3 = (unsigned int)fn_8304AAD0(r3, r4, r5);
     if (((r3) != (1))) goto L_8304B220;
     r3 = (unsigned int)(*(const unsigned int *)((r27)));
+    r29 = (r30 & 0xFFFFFFFFu);
     r6 = ((unsigned int)stack) + (80);
     r5 = 0;
     r4 = r29;

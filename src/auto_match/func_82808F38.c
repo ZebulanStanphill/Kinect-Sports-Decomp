@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern int XMemSet();
 extern int __restvmx_117();
 extern __vector4 fn_82803780(__vector4, __vector4, __vector4, __vector4, __vector4, __vector4, __vector4, __vector4);
@@ -9,10 +11,9 @@ extern unsigned int lbl_8201DF00[];
 
 __vector4 fn_82808F38(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[720];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[464];
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-128);
@@ -91,6 +92,10 @@ L_8280906C:
     if (((int)(r21) < (int)(128))) goto L_8280908C;
     r21 = r21 + (-128);
     r11 = r31 + (256);
+    __dcbt((int)(r23), (const void *)(r11));
+    __dcbt((int)(r26), (const void *)(r11));
+    __dcbt((int)(r25), (const void *)(r11));
+    __dcbt((int)(r22), (const void *)(r11));
 L_8280908C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (80))));
     if (((r11) == (0))) goto L_828090B8;

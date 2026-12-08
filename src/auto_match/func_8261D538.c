@@ -13,13 +13,12 @@ extern float lbl_82196288;
 
 double fn_8261D538(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f13;
     __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r23 = 80;
     r31 = r3;

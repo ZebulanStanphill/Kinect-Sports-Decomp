@@ -1,35 +1,44 @@
-extern int fn_8251F718();
-extern int fn_8251FA58();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_8251F718();
+extern void fn_8251FB08();
 extern int fn_8251FBA8();
 extern int fn_8268AB00();
-extern unsigned int lbl_82002AE0;
 
-
-unsigned char fn_82674108(unsigned __int64 param_1,unsigned __int64 param_2)
-
+double fn_82674108(unsigned int r3, unsigned int r4)
 {
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  char cVar3;
-  unsigned char bVar4;
-  __int64 lVar5;
-  double dVar6;
-  
-  lVar1 = fn_8251F718(param_2);
-  uVar2 = fn_8251FBA8();
-  uVar2 = (uVar2 & 0xffffffff) >> 8;
-  bVar4 = 1;
-  if (uVar2 != 0) {
-    dVar6 = (double)lbl_82002AE0;
-    lVar5 = lVar1;
-    do {
-      cVar3 = fn_8268AB00(dVar6,param_1,lVar5,lVar5 + 0x80,0x10);
-      lVar5 = lVar5 + 0x100;
-      uVar2 = uVar2 - 1;
-      bVar4 = -(cVar3 != '\0') & bVar4;
-    } while (uVar2 != 0);
-  }
-  fn_8251FA58(lVar1);
-  return bVar4;
-}
+    __declspec(align(16)) unsigned char stack_buf[272];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r5, r6, r11, r27, r28, r29, r30, r31;
+    double f1, f31;
 
+    *(double *)((stack + (-56))) = (double)(f31);
+    r27 = r3;
+    r3 = r4;
+    fn_8251F718(r3);
+    r28 = r3;
+    r3 = (unsigned int)fn_8251FBA8(r3);
+    r30 = (r3 >> 8);
+    r29 = 1;
+    r31 = r28;
+    if (((r30) == (0))) goto L_82674178;
+L_82674144:
+    r6 = 16;
+    f1 = f31;
+    r5 = r31 + (128);
+    r4 = r31;
+    r3 = r27;
+    r3 = (unsigned int)fn_8268AB00(r3, r4, r5, r6, f1);
+    r11 = (r3 & 0xFFu);
+    r31 = r31 + (256);
+    r11 = (unsigned int)(0 - (int)r11);
+    r30 = r30 + (-1);
+    r29 = (r11 & r29);
+    if (((r30) != (0))) goto L_82674144;
+L_82674178:
+    r3 = r28;
+    fn_8251FB08();
+    r3 = r29;
+    f31 = (double)(*(const double *)((stack + (-56))));
+    return f1;
+}

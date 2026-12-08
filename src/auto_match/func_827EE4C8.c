@@ -1,17 +1,21 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_83156AB0[];
 
 __vector4 fn_827EE4C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(float *)((stack + (84))) = (float)(f1);
     r11 = 128;
+    __dcbt((int)(r7), (const void *)(r11));
+    __dcbt((int)(r9), (const void *)(r11));
+    __dcbt((int)(r8), (const void *)(r11));
     r22 = 16;
     r11 = ((unsigned int)stack) + (84);
     v12 = __vspltisw(0x0);
@@ -36,18 +40,23 @@ __vector4 fn_827EE4C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r26 = -32;
 L_827EE540:
     r11 = (unsigned int)((int)r25 >> 3);
+    r11 = r11;
     r11 = (r11 << 3);
     r11 = r25 - r11;
     if (((r11) != (0))) goto L_827EE568;
     r11 = 256;
+    __dcbt((int)(r29), (const void *)(r11));
     r11 = r20 + r29;
     r5 = 256;
+    __dcbt((int)(r11), (const void *)(r5));
 L_827EE568:
     r11 = (unsigned int)((int)r25 >> 5);
+    r11 = r11;
     r11 = (r11 << 5);
     r11 = r25 - r11;
     if (((r11) != (0))) goto L_827EE584;
     r11 = 256;
+    __dcbt((int)(r27), (const void *)(r11));
 L_827EE584:
     v0 = __lvlx((const void *)(r27), (int)(0));
     r31 = 0;
@@ -71,18 +80,23 @@ L_827EE584:
     ctr = r3;
 L_827EE5DC:
     r3 = (unsigned int)((int)r31 >> 3);
+    r3 = r3;
     r3 = (r3 << 3);
     r3 = r31 - r3;
     if (((r3) != (0))) goto L_827EE604;
     r3 = r11 + (-32);
     r19 = 256;
+    __dcbt((int)(r3), (const void *)(r19));
     r3 = 256;
+    __dcbt((int)(r5), (const void *)(r3));
 L_827EE604:
     r3 = (unsigned int)((int)r31 >> 5);
+    r3 = r3;
     r3 = (r3 << 5);
     r3 = r31 - r3;
     if (((r3) != (0))) goto L_827EE620;
     r3 = 256;
+    __dcbt((int)(r4), (const void *)(r3));
 L_827EE620:
     r3 = r5 + (48);
     v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));

@@ -2,13 +2,13 @@
 
 extern float lbl_8208E088;
 
-void fn_830468A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_830468A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f10, f11, f12, f13;
+    unsigned int ctr;
 
     r27 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (36))));
     r31 = r3;
@@ -53,7 +53,7 @@ L_83046924:
     r18 = (unsigned int)(*(const unsigned int *)((r30)));
     r11 = (unsigned int)&lbl_8208E088;
     r16 = r26 - r24;
-    r21 = (r17 & 0x00000008u);
+    r21 = ((r17) & 0x00000008u);
     r15 = (r29 << 16);
     r26 = r6;
     f0 = (double)(*(const float *)((&lbl_8208E088)));
@@ -112,6 +112,7 @@ L_83046A28:
     r7 = (r11 & 0xFFFFu);
     *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r9);
     f13 = (double)(*(const double *)((stack + (-176))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f11 * f0);
     *(float *)((r10)) = (float)(f10);
@@ -150,6 +151,7 @@ L_83046A9C:
     r10 = r8;
     *(unsigned __int64 *)((stack + (-168))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (-168))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f11 * f0);
     *(float *)(((char *)(r9) + (4))) = (float)(f10);

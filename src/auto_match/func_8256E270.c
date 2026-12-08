@@ -12,10 +12,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8256E270(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r9, r10, r11, r12, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f8, f9, f10, f11, f12, f13, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31;
 
     r12 = ((unsigned int)stack) + (-80);
@@ -73,6 +72,7 @@ __vector4 fn_8256E270(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     f28 = (double)(*(const float *)((&ltcg_pool_0_0f)));
     f0 = (double)(*(const double *)((stack + (96))));
     v30 = __vspltisw(0x0);
+    f0 = (double)(__int64)(f0);
     r30 = 128;
     r23 = 2;
     f0 = ((double)(float)(f0));
@@ -129,6 +129,7 @@ __vector4 fn_8256E270(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r7 = ((unsigned int)stack) + (96);
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r9);
     f0 = (double)(*(const double *)((stack + (96))));
+    f0 = (double)(__int64)(f0);
     r9 = r29;
     v13 = __vrsqrtefp(v11);
     v10 = v11;
@@ -218,6 +219,7 @@ L_8256E588:
     r11 = r11;
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (96))));
+    f0 = (double)(__int64)(f0);
     f0 = ((double)(float)(f0));
     f31 = (double)(*(const double *)(((char *)(r10) + (952))));
     f1 = f31;
@@ -239,6 +241,7 @@ L_8256E5E8:
     r10 = r7;
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
     f12 = (double)(*(const double *)((stack + (96))));
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     f10 = (double)(float)(f25 / f12);
     if (((int)(r10) <= (int)(0))) goto L_8256E648;

@@ -9,9 +9,9 @@ extern unsigned int lbl_831D18A8[];
 
 void fn_823D9208(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v72;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));

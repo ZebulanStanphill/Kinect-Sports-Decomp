@@ -12,11 +12,10 @@ extern int memset();
 extern unsigned int lbl_83231E34[];
 extern unsigned int lbl_83232454[];
 
-void fn_82C8AE08(unsigned int r3, unsigned int r4, unsigned int r5)
+void fn_82C8AE08(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[336];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (220))));
     r25 = 0;
@@ -41,16 +40,20 @@ L_82C8AE64:
     if (((r11) == (0))) goto L_82C8AEBC;
     r9 = (unsigned int)(64 - (int)r11);
     r8 = (unsigned int)(*(const unsigned __int64 *)((r30)));
+    r7 = (r11 & 0xFFFFFFFFu);
+    r6 = (r9 & 0xFFFFFFFFu);
     r29 = r29 - r11;
+    r5 = (unsigned int)((unsigned __int64)r8 >> (r6 & 63));
     r4 = (r5 & 0xFFFFFFFFu);
     r3 = r10 - r11;
     r11 = (r4 << (r29 & 31));
+    r10 = (unsigned int)((unsigned __int64)r8 << (r7 & 63));
     *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r3);
     r28 = r11 + r28;
     *(unsigned __int64 *)((r30)) = (unsigned __int64)(r10);
     if (((int)(r3) >= (int)(0))) goto L_82C8AEAC;
     r3 = r30;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4);
+    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
 L_82C8AEAC:
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
     r11 = r10 + (16);
@@ -58,14 +61,18 @@ L_82C8AEAC:
 L_82C8AEBC:
     r11 = (unsigned int)(64 - (int)r29);
     r9 = (unsigned int)(*(const unsigned __int64 *)((r30)));
+    r8 = (r29 & 0xFFFFFFFFu);
+    r7 = (r11 & 0xFFFFFFFFu);
     r6 = r10 - r29;
+    r5 = (unsigned int)((unsigned __int64)r9 >> (r7 & 63));
     r11 = (r5 & 0xFFFFFFFFu);
     *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r6);
+    r4 = (unsigned int)((unsigned __int64)r9 << (r8 & 63));
     r29 = r11 + r28;
     *(unsigned __int64 *)((r30)) = (unsigned __int64)(r4);
     if (((int)(r6) >= (int)(0))) goto L_82C8AEF4;
     r3 = r30;
-    r3 = (unsigned int)fn_82C4E5E8(r3, r4);
+    r3 = (unsigned int)fn_82C4E5E8(r3, r4, r5);
 L_82C8AEF4:
     r11 = (r29 << 6);
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15536))));
@@ -118,7 +125,6 @@ L_82C8AF74:
     r3 = (unsigned int)memset(r3, r4, r5);
     r8 = (unsigned int)&lbl_83231E34;
     r11 = (unsigned int)(*(const unsigned int *)((&lbl_83231E34)));
-    r11 = (unsigned int)&lbl_83232454;
     r11 = (unsigned int)&lbl_83232454;
     if (((r11) == (0))) goto L_82C8AFFC;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1828))));

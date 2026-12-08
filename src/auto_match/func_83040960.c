@@ -1,14 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vupkhsh(__vector4 a);
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_8217D9B0[];
 
 void fn_83040960(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r7, r8, r9, r10, r11, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v11, v12, v13, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r10 = 0;
@@ -36,6 +39,7 @@ L_8304098C:
     r30 = 0;
     r11 = r8 + r31;
 L_830409CC:
+    __dcbt((int)(r28), (const void *)(r30));
     r30 = r30 + (128);
     if (--ctr != 0) goto L_830409CC;
     r20 = r6 + (32);
@@ -76,6 +80,7 @@ L_83040A54:
     r8 = (r10 << 1);
     v61 = __lvlx((const void *)(r6), (int)(0));
     r7 = (unsigned int)((int)r26 * (int)r9);
+    v60 = __vupkhsh(v61);
     v12 = __vcfsx(v60, 0xf);
     r8 = r8 + r28;
     r5 = (r10 << 2);
@@ -83,6 +88,7 @@ L_83040A54:
     v59 = __lvrx((const void *)(r3), (int)(r8));
     v58 = __lvlx((const void *)(r8), (int)(0));
     v57 = __vor(v58, v59);
+    v56 = __vupkhsh(v57);
     r7 = r7 + r25;
     v55 = __vcfsx(v56, 0xf);
     v11 = __vsubfp(v55, v12);
@@ -129,6 +135,7 @@ L_83040B48:
     r8 = (r5 << 1);
     r27 = 1024;
     r8 = r8 + r28;
+    __dcbt((int)(r8), (const void *)(r27));
     r5 = r10 + r5;
     v52 = __lvlx((const void *)(r8), (int)(0));
     v51 = __lvrx((const void *)(r3), (int)(r8));
@@ -138,6 +145,7 @@ L_83040B48:
     r27 = ((unsigned int)stack) + (-176);
     r5 = r5 + r28;
     r25 = ((unsigned int)stack) + (-160);
+    v49 = __vupkhsh(v50);
     r26 = (r7 >> 10);
     r8 = (r10 << 2);
     r9 = r31 + r9;
@@ -145,6 +153,7 @@ L_83040B48:
     v47 = __lvlx((const void *)(r5), (int)(0));
     v12 = __vcfsx(v49, 0xf);
     v46 = __vor(v47, v48);
+    v45 = __vupkhsh(v46);
     v44 = __vcfsx(v45, 0xf);
     v11 = __vsubfp(v44, v12);
     v13 = __vmaddfp(v11, v13, v12);

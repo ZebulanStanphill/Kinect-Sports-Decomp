@@ -2,11 +2,10 @@
 
 extern int fn_82CAB2D8();
 
-void fn_82CAB7C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+void fn_82CAB7C0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r6, r7, r8, r9, r10, r11, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r11 = r5 + (10);
     r18 = r4;
@@ -30,11 +29,15 @@ L_82CAB7EC:
     r30 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (7))));
     r23 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (8))));
     r10 = r22 - r4;
+    r8 = r27;
     r7 = r10 + r29;
     r21 = r6 - r25;
+    r10 = r27;
     r5 = r21 + r29;
+    r9 = r27;
     r10 = r8 + r10;
     r10 = r10 + r9;
+    r11 = r27;
     r11 = r10 + r11;
     if (((r11) == (0))) goto L_82CAB8C8;
     r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (9))));
@@ -45,13 +48,18 @@ L_82CAB7EC:
     r5 = r9 + r29;
     r3 = r10 + r29;
     r7 = r8 + r29;
+    r9 = r27;
     r8 = r26 - r30;
+    r5 = r27;
     r3 = r8 + r29;
     r8 = r25 - r26;
+    r7 = r27;
     r9 = r9 + r5;
     r5 = r8 + r29;
+    r8 = r27;
     r9 = r9 + r7;
     r9 = r9 + r8;
+    r10 = r27;
     r10 = r9 + r10;
     r11 = r10 + r11;
 L_82CAB8C8:

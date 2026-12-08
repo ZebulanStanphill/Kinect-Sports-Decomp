@@ -1,13 +1,14 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+
 extern int fn_82BDDC60();
 extern int fn_82BDFB00();
 
 void fn_82BDD190(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[1888];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[1632];
+    unsigned int r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     r31 = r3;
@@ -69,7 +70,9 @@ L_82BDD1E0:
     r29 = 496;
     r28 = 464;
     *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
+    v55 = __vpkswss(v59, v57);
     r19 = 448;
+    v54 = __vpkswss(v62, v56);
     r18 = 480;
     *(unsigned int *)((stack + (84))) = (unsigned int)(r29);
     r10 = 224;
@@ -90,6 +93,8 @@ L_82BDD1E0:
     v49 = __vctsxs(v50, 0x0);
     v48 = __vctsxs(v51, 0x0);
     v47 = __vctsxs(v52, 0x0);
+    v44 = __vpkswss(v46, v49);
+    v45 = __vpkswss(v47, v48);
     *(__vector4 *)(((const char *)(r30) + (32))) = v44;
     r4 = 256;
     *(__vector4 *)(((const char *)(r30) + (48))) = v45;
@@ -102,6 +107,8 @@ L_82BDD1E0:
     v39 = __vctsxs(v40, 0x0);
     v38 = __vctsxs(v41, 0x0);
     v36 = __vctsxs(v42, 0x0);
+    v35 = __vpkswss(v39, v38);
+    v34 = __vpkswss(v36, v37);
     *(__vector4 *)(((const char *)(r30) + (80))) = v35;
     r7 = 352;
     *(__vector4 *)(((const char *)(r30) + (64))) = v34;
@@ -134,7 +141,9 @@ L_82BDD1E0:
     r26 = 784;
     *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
     r10 = 816;
+    v57 = __vpkswss(v59, v60);
     *(unsigned int *)((stack + (92))) = (unsigned int)(r14);
+    v56 = __vpkswss(v58, v32);
     *(unsigned int *)((stack + (80))) = (unsigned int)(r15);
     *(unsigned int *)((stack + (100))) = (unsigned int)(r3);
     r15 = 800;
@@ -164,6 +173,8 @@ L_82BDD1E0:
     r15 = 704;
     r10 = 736;
     r26 = 864;
+    v47 = __vpkswss(v51, v49);
+    v46 = __vpkswss(v48, v50);
     *(__vector4 *)(((const char *)(r30) + (144))) = v47;
     *(__vector4 *)(((const char *)(r30) + (128))) = v46;
     v45 = *(const __vector4 *)(((const char *)(r31) + (336)));
@@ -175,6 +186,8 @@ L_82BDD1E0:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (1652))));
     v39 = __vctsxs(v44, 0x0);
     v38 = __vctsxs(v40, 0x0);
+    v37 = __vpkswss(v39, v41);
+    v36 = __vpkswss(v38, v42);
     *(__vector4 *)(((const char *)(r30) + (160))) = v37;
     *(__vector4 *)(((const char *)(r30) + (176))) = v36;
     v62 = *(const __vector4 *)(((const char *)(r11) + (int)(r16)));
@@ -184,6 +197,7 @@ L_82BDD1E0:
     v63 = __vctsxs(v35, 0x0);
     v32 = *(const __vector4 *)(((const char *)(r11) + (384)));
     v61 = __vctsxs(v62, 0x0);
+    v60 = __vpkswss(v33, v63);
     v59 = __vctsxs(v32, 0x0);
     r19 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     *(unsigned int *)((stack + (80))) = (unsigned int)(r8);
@@ -205,6 +219,7 @@ L_82BDD1E0:
     r22 = (unsigned int)(*(const unsigned int *)((stack + (92))));
     *(unsigned int *)((stack + (128))) = (unsigned int)(r26);
     r26 = 992;
+    v58 = __vpkswss(v59, v61);
     *(unsigned int *)((stack + (156))) = (unsigned int)(r18);
     r18 = 480;
     *(unsigned int *)((stack + (92))) = (unsigned int)(r16);
@@ -226,6 +241,7 @@ L_82BDD1E0:
     r17 = 496;
     v56 = *(const __vector4 *)(((const char *)(r11) + (int)(r19)));
     v54 = __vctsxs(v56, 0x0);
+    v49 = __vpkswss(v55, v54);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (1676))));
     v51 = __vctsxs(v53, 0x0);
     *(unsigned int *)((stack + (176))) = (unsigned int)(r17);
@@ -244,6 +260,7 @@ L_82BDD1E0:
     r23 = 928;
     *(unsigned int *)((stack + (88))) = (unsigned int)(r23);
     r23 = 912;
+    v48 = __vpkswss(v50, v51);
     *(__vector4 *)(((const char *)(r11) + (int)(r25))) = v48;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (1652))));
     v46 = *(const __vector4 *)(((const char *)(r11) + (544)));
@@ -254,7 +271,9 @@ L_82BDD1E0:
     v45 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
     v44 = __vctsxs(v45, 0x0);
     v41 = __vctsxs(v43, 0x0);
+    v38 = __vpkswss(v40, v42);
     *(__vector4 *)(((const char *)(r10) + (272))) = v38;
+    v39 = __vpkswss(v41, v44);
     *(__vector4 *)(((const char *)(r10) + (256))) = v39;
     v37 = *(const __vector4 *)(((const char *)(r11) + (576)));
     v36 = *(const __vector4 *)(((const char *)(r11) + (608)));
@@ -274,6 +293,8 @@ L_82BDD1E0:
     r25 = 464;
     r24 = 448;
     r20 = 1072;
+    v61 = __vpkswss(v32, v34);
+    v60 = __vpkswss(v62, v63);
     *(__vector4 *)(((const char *)(r10) + (304))) = v61;
     r28 = 432;
     *(__vector4 *)(((const char *)(r10) + (288))) = v60;
@@ -291,9 +312,11 @@ L_82BDD1E0:
     v55 = *(const __vector4 *)(((const char *)(r11) + (int)(r19)));
     v54 = __vctsxs(v55, 0x0);
     v53 = __vctsxs(v59, 0x0);
+    v52 = __vpkswss(v56, v54);
     r19 = 1040;
     *(__vector4 *)(((const char *)(r10) + (320))) = v52;
     r6 = (unsigned int)(*(const unsigned int *)((stack + (112))));
+    v50 = __vpkswss(v51, v53);
     *(__vector4 *)(((const char *)(r10) + (336))) = v50;
     r5 = (unsigned int)(*(const unsigned int *)((stack + (104))));
     *(unsigned int *)((stack + (104))) = (unsigned int)(r14);
@@ -329,7 +352,9 @@ L_82BDD1E0:
     v43 = __vctsxs(v46, 0x0);
     v44 = *(const __vector4 *)(((const char *)(r11) + (int)(r15)));
     v42 = __vctsxs(v44, 0x0);
+    v41 = __vpkswss(v47, v45);
     r11 = (r11 & 0xFFFFFFFFu);
+    v40 = __vpkswss(v43, v42);
     *(__vector4 *)(((const char *)(r10) + (352))) = v41;
     *(__vector4 *)(((const char *)(r10) + (int)(r6))) = v40;
     r10 = (unsigned int)(*(const unsigned int *)((stack + (1676))));
@@ -346,6 +371,8 @@ L_82BDD1E0:
     r5 = (unsigned int)(*(const unsigned int *)((stack + (176))));
     r6 = 528;
     r29 = 624;
+    v62 = __vpkswss(v38, v33);
+    v63 = __vpkswss(v32, v35);
     *(__vector4 *)(((const char *)(r10) + (384))) = v62;
     r9 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     *(__vector4 *)(((const char *)(r10) + (400))) = v63;
@@ -359,6 +386,8 @@ L_82BDD1E0:
     v54 = __vctsxs(v56, 0x0);
     v58 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
     v55 = __vctsxs(v58, 0x0);
+    v53 = __vpkswss(v54, v60);
+    v52 = __vpkswss(v55, v57);
     *(__vector4 *)(((const char *)(r10) + (416))) = v53;
     r30 = 560;
     *(__vector4 *)(((const char *)(r10) + (432))) = v52;
@@ -373,7 +402,9 @@ L_82BDD1E0:
     v47 = __vctsxs(v48, 0x0);
     v46 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
     v45 = __vctsxs(v46, 0x0);
+    v43 = __vpkswss(v45, v47);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (1652))));
+    v42 = __vpkswss(v49, v44);
     r31 = (unsigned int)(*(const unsigned int *)((stack + (148))));
     *(__vector4 *)(((const char *)(r10) + (464))) = v43;
     *(__vector4 *)(((const char *)(r10) + (448))) = v42;
@@ -386,9 +417,11 @@ L_82BDD1E0:
     v40 = *(const __vector4 *)(((const char *)(r11) + (int)(r21)));
     v39 = __vctsxs(v40, 0x0);
     v35 = __vctsxs(v37, 0x0);
+    v33 = __vpkswss(v38, v39);
     r7 = 576;
     *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v33;
     r31 = (unsigned int)(*(const unsigned int *)((stack + (152))));
+    v32 = __vpkswss(v35, v34);
     *(__vector4 *)(((const char *)(r10) + (int)(r5))) = v32;
     r5 = (unsigned int)(*(const unsigned int *)((stack + (124))));
     v57 = *(const __vector4 *)(((const char *)(r11) + (1040)));
@@ -399,6 +432,8 @@ L_82BDD1E0:
     v62 = __vctsxs(v63, 0x0);
     v59 = __vctsxs(v60, 0x0);
     v55 = __vctsxs(v61, 0x0);
+    v58 = __vpkswss(v62, v59);
+    v54 = __vpkswss(v55, v56);
     *(__vector4 *)(((const char *)(r10) + (528))) = v58;
     r6 = (unsigned int)(*(const unsigned int *)((stack + (132))));
     *(__vector4 *)(((const char *)(r10) + (512))) = v54;
@@ -414,6 +449,8 @@ L_82BDD1E0:
     v49 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
     r5 = (unsigned int)(*(const unsigned int *)((stack + (100))));
     v48 = __vctsxs(v49, 0x0);
+    v45 = __vpkswss(v47, v52);
+    v44 = __vpkswss(v48, v46);
     *(__vector4 *)(((const char *)(r10) + (544))) = v45;
     r4 = (unsigned int)(*(const unsigned int *)((stack + (136))));
     *(__vector4 *)(((const char *)(r10) + (560))) = v44;
@@ -426,10 +463,12 @@ L_82BDD1E0:
     v41 = *(const __vector4 *)(((const char *)(r11) + (int)(r6)));
     v37 = __vctsxs(v41, 0x0);
     v38 = __vctsxs(v39, 0x0);
+    v35 = __vpkswss(v42, v37);
     r5 = (unsigned int)(*(const unsigned int *)((stack + (160))));
     r4 = (unsigned int)(*(const unsigned int *)((stack + (168))));
     r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     *(__vector4 *)(((const char *)(r10) + (592))) = v35;
+    v34 = __vpkswss(v36, v38);
     *(__vector4 *)(((const char *)(r10) + (576))) = v34;
     v63 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
     v62 = *(const __vector4 *)(((const char *)(r11) + (int)(r4)));
@@ -439,6 +478,8 @@ L_82BDD1E0:
     v61 = __vctsxs(v63, 0x0);
     v60 = __vctsxs(v62, 0x0);
     v58 = __vctsxs(v33, 0x0);
+    v57 = __vpkswss(v59, v61);
+    v56 = __vpkswss(v58, v60);
     *(__vector4 *)(((const char *)(r10) + (624))) = v57;
     *(__vector4 *)(((const char *)(r10) + (608))) = v56;
 L_82BDD8F8:

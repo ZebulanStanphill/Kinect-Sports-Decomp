@@ -8,10 +8,9 @@ extern float ltcg_pool_0_0f;
 
 double fn_823E0EA0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f1, f9, f10, f11, f12, f13;
     __vector4 v0;
 
     r7 = r3;
@@ -179,8 +178,10 @@ L_823E10FC:
     r5 = (unsigned int)((int)r11 / (int)r5);
     r3 = (unsigned int)fn_823DA180(r3, r4, r5);
     if (((r31) == (0))) goto L_823E1148;
+    r3 = ((r11 >> 5) & 0x00000001u);
     goto L_823E1150;
 L_823E1148:
+    r11 = ((r11 >> 5) & 0x00000001u);
     r3 = r11 + (2);
 L_823E1150:
     return f1;

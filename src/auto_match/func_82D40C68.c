@@ -2,14 +2,14 @@
 
 extern float lbl_831819C4;
 
-void fn_82D40C68(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_82D40C68(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f12, f13;
     __vector4 v0, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = r5 + (-1);
     if (((int)(r11) < (int)(0))) goto L_82D40D78;
@@ -22,11 +22,15 @@ void fn_82D40C68(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
 L_82D40CA0:
     r8 = (unsigned int)(*(const unsigned short *)((r4)));
     r10 = (r8 & 0xFu);
-    r29 = (r8 & 0x00000010u);
+    r29 = ((r8) & 0x00000010u);
     *(unsigned __int64 *)((stack + (-40))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (-40))));
+    f12 = (double)(__int64)(f13);
     r11 = r8;
     f9 = ((double)(float)(f12));
+    r10 = ((r8 >> 7) & 0x00000001u);
+    r9 = ((r8 >> 6) & 0x00000001u);
+    r8 = ((r8 >> 5) & 0x00000001u);
     f8 = (double)(float)(f9 + f11);
     f0 = (double)(float)(f8 * f0);
     f7 = (double)(float)(-(f0 * f0 - f10));

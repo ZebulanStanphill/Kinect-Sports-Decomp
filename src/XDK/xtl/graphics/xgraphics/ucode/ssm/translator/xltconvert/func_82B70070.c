@@ -2,11 +2,11 @@
 
 extern int fn_82B6EA60();
 
-unsigned int fn_82B70070(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+unsigned int fn_82B70070(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
 
     r31 = r4;
     r30 = r5;
@@ -21,9 +21,11 @@ unsigned int fn_82B70070(unsigned int r3, unsigned int r4, unsigned int r5, unsi
     *(unsigned int *)((r30)) = (unsigned int)(r11);
     r11 = r30 + (4);
     *(unsigned short *)(((char *)(r30) + (6))) = (unsigned short)(r5);
+    r9 = ((r10 >> 22) & 0x00000007u);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
     r8 = (r8 & 0xFF00FFFFu) | ((((r7 << 18) | (r7 >> 14))) & 0x00FF0000u);
     *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r8);
+    r8 = ((r10 >> 16) & 0x00000007u);
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
     r10 = 0;
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r4);

@@ -1,47 +1,54 @@
-extern unsigned int *auStack_2c;
-extern int fn_8256A790();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_8256A790();
 extern int fn_8265BF48();
-extern unsigned int uStack_30;
+extern unsigned int lbl_821CAA5C[];
 
-
-void fn_8260C0F0(int param_1)
-
+void fn_8260C0F0(unsigned int r3)
 {
-  char cVar1;
-  char cVar2;
-  int *piVar3;
-  char *pcVar4;
-  char *pcVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uStack_30;
-  unsigned int auStack_2c [11];
-  
-  piVar3 = *(int **)(param_1 + 0x24);
-  uVar6 = 0;
-  if (piVar3[1] != 0) {
-    iVar7 = 0;
-    do {
-      pcVar5 = *(char **)(*piVar3 + iVar7 + 4);
-      pcVar4 = "R1::shaderTextureInstance";
-      do {
-        cVar1 = *pcVar5;
-        cVar2 = *pcVar4;
-        if (cVar1 == '\0') break;
-        pcVar5 = pcVar5 + 1;
-        pcVar4 = pcVar4 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 == cVar2) {
-        uStack_30 = fn_8265BF48((unsigned __int64)*(unsigned int *)(*piVar3 + iVar7 + 0xc) +
-                                      (unsigned __int64)*(unsigned int *)(param_1 + 0x28),0);
-        auStack_2c[0] = 0;
-        fn_8256A790(&uStack_30,auStack_2c);
-      }
-      piVar3 = *(int **)(param_1 + 0x24);
-      uVar6 = uVar6 + 1;
-      iVar7 = iVar7 + 0x10;
-    } while (uVar6 < (unsigned int)piVar3[1]);
-  }
-  return;
-}
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r4, r7, r8, r9, r10, r11, r28, r29, r30, r31;
 
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
+    r30 = r3;
+    r29 = 0;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    if (((r10) <= (0))) goto L_8260C1A0;
+    r10 = (unsigned int)&lbl_821CAA5C;
+    r31 = 0;
+    r28 = (unsigned int)&lbl_821CAA5C;
+L_8260C120:
+    r11 = (unsigned int)(*(const unsigned int *)((r11)));
+    r10 = r28;
+    r9 = r11 + r31;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
+L_8260C130:
+    r8 = (unsigned int)(*(const unsigned char *)((r11)));
+    r7 = (unsigned int)(*(const unsigned char *)((r10)));
+    r8 = r8 - r7;
+    if (((r8) == (0))) goto L_8260C154;
+    r11 = r11 + (1);
+    r10 = r10 + (1);
+    if (((r8) == (0))) goto L_8260C130;
+L_8260C154:
+    if (((r8) != (0))) goto L_8260C188;
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
+    r4 = 0;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
+    r3 = r11 + r10;
+    r3 = (unsigned int)fn_8265BF48(r3, r4);
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
+    r11 = 0;
+    r4 = ((unsigned int)stack) + (84);
+    r3 = ((unsigned int)stack) + (80);
+    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
+    fn_8256A790(r3, r4);
+L_8260C188:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
+    r29 = r29 + (1);
+    r31 = r31 + (16);
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    if (((r29) < (r10))) goto L_8260C120;
+L_8260C1A0:
+    return;
+}

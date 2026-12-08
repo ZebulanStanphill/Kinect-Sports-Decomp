@@ -4,9 +4,8 @@ extern int fn_82B41560();
 
 void fn_82B41870(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r27 = r7;
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (120))));
@@ -104,7 +103,9 @@ L_82B419E4:
     r4 = 0x40490000u;
     r8 = (r3 & 0x7FFFFFFFu);
     r4 = r4 | 0xFDAu;
+    r7 = ((r7 >> 5) & 0x00000001u);
     r8 = (r8 >> 31);
+    r8 = r8;
     r8 = (r8 & 0x1u);
     r8 = (r7 | r8);
     if (((r8) == (0))) goto L_82B41A30;
@@ -200,6 +201,8 @@ L_82B41B64:
 L_82B41B68:
     r11 = r6 + (-24);
     r6 = r6 + (-23);
+    r27 = ((r11 >> 5) & 0x00000001u);
+    r6 = ((r6 >> 5) & 0x00000001u);
     r11 = 0;
     r27 = (r27 | r6);
     r6 = 0;

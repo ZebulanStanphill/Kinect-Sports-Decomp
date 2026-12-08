@@ -23,10 +23,9 @@ extern float ltcg_pool_0_0f;
 
 unsigned int fn_824EAEA0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[400];
+    unsigned int r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
 
     r12 = ((unsigned int)stack) + (-104);
@@ -115,7 +114,6 @@ L_824EAFF0:
     *(float *)(((char *)(r11) + (16))) = (float)(f26);
     *(float *)(((char *)(r11) + (20))) = (float)(f31);
     if (((r28) == (0))) goto L_824EB02C;
-    r10 = (unsigned int)&lbl_821CA45C;
     r10 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r10) + (4))));
     goto L_824EB034;
@@ -266,6 +264,7 @@ L_824EB234:
     r9 = ((unsigned int)stack) + (80);
     r12 = 1;
     r6 = 0;
+    r12 = (unsigned int)((unsigned __int64)r12 << 63);
     *(float *)(((char *)(r11) + (5120))) = (float)(f26);
     r5 = r29;
     *(float *)(((char *)(r11) + (5124))) = (float)(f31);
@@ -299,6 +298,7 @@ L_824EB234:
     r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10548))));
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10556))));
     r9 = r11;
+    r28 = (unsigned int)((unsigned __int64)r8 << 37);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r24 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12036))));
     r10 = 7;
@@ -319,6 +319,8 @@ L_824EB234:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12616))));
     r11 = (unsigned int)(0 - (int)r11);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (10460))));
+    r25 = ((r5 >> 2) & 0x00000001u);
+    r23 = ((r4 >> 3) & 0x00000001u);
     r21 = (r6 >> 31);
     r11 = (r11 & r10);
     r30 = r7 | 0x200u;
@@ -352,6 +354,7 @@ L_824EB234:
     *(unsigned __int64 *)(((char *)(r10) + (16))) = (unsigned __int64)(r11);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12024))));
     r27 = (r11 & 0x1Fu);
+    r20 = ((r11 >> 8) & 0x0000001Fu);
     fn_82637B30(r3, r4);
     r4 = 6;
     fn_82637C50(r3, r4);

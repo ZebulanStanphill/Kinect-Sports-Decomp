@@ -2,13 +2,12 @@
 
 extern int _blkmov();
 
-void fn_82A646D0(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_82A646D0(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
+    unsigned int ctr;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
     r9 = 0;
@@ -19,11 +18,13 @@ void fn_82A646D0(unsigned int r3, double f1, double f2, double f3, double f4, do
     r31 = (unsigned int)(*(const unsigned int *)((r3)));
     *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
     f13 = (double)(*(const float *)((stack + (80))));
+    f12 = (double)(int)(f13);
     *(double *)((stack + (80))) = (double)(f12);
     r5 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     r4 = r5;
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r4);
     f11 = (double)(*(const double *)((stack + (80))));
+    f10 = (double)(__int64)(f11);
     *(unsigned int *)((stack + (80))) = (unsigned int)(r7);
     f9 = ((double)(float)(f10));
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));

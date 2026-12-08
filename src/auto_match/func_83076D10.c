@@ -6,10 +6,10 @@ extern __vector4 fn_83076BE0(__vector4, __vector4);
 
 double fn_83076D10(unsigned int r3, unsigned int r4, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
+    __declspec(align(16)) unsigned char stack_buf[272];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r11, r30, r31;
+    double f0, f1, f13, f31;
     __vector4 v0, v2, v6, v7, v8, v9, v10, v11, v12, v13, v57, v58, v59, v60, v61, v62, v63, v127;
 
     *(double *)((stack + (-32))) = (double)(f31);
@@ -26,6 +26,9 @@ double fn_83076D10(unsigned int r3, unsigned int r4, __vector4 v1)
     r11 = ((unsigned int)stack) + (80);
     v62 = __vspltisw(-0x6);
     v59 = __vupkd3d(v9, 0x4);
+    v58 = __vslw(v63, v63);
+    v63 = __vslw(v63, v63);
+    v62 = __vslw(v60, v62);
     v8 = __vspltw(v59, 0x3);
     v60 = __vxor(v1, v58);
     v63 = __vxor(v127, v63);

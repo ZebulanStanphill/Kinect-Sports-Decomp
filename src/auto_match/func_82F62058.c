@@ -4,9 +4,7 @@ extern int fn_82A1BB18();
 
 void fn_82F62058(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r7, r8, r9, r10, r11, r28, r29, r30, r31;
 
     r31 = r3;
     r29 = r4;

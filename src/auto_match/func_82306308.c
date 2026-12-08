@@ -7,12 +7,12 @@ extern unsigned int lbl_83276774[];
 
 double fn_82306308(unsigned int r3, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r10, r11, r31;
+    double f1, f2, f31;
     __vector4 v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-24))) = (double)(f31);
     r11 = (unsigned int)&lbl_83276774;
@@ -58,7 +58,8 @@ L_823063A0:
     if (((r3) == (0))) goto L_823063EC;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     r11 = r11 + (-1);
-    if (((r3) != (0))) goto L_823063F8;
+    r11 = ((r11 >> 5) & 0x00000001u);
+    if (((r11) != (0))) goto L_823063F8;
 L_823063EC:
     r31 = r31 + (1);
     if (((r31) < (20))) goto L_823063A0;

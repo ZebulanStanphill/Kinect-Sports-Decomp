@@ -10,12 +10,12 @@ extern float lbl_82186E18;
 
 void fn_829FB220(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11;
+    double f0, f10, f11, f12, f13;
     __vector4 v0, v10, v11, v12, v13, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     v63 = __vspltisw(0x0);
     r9 = ((unsigned int)stack) + (-64);
@@ -138,6 +138,7 @@ L_829FB44C:
     r11 = 0;
     *(unsigned int *)((r5)) = (unsigned int)(r11);
 L_829FB454:
+    f0 = (double)(int)(f12);
     *(double *)((stack + (-96))) = (double)(f0);
     r3 = (unsigned int)(*(const unsigned int *)((stack + (-92))));
     return;

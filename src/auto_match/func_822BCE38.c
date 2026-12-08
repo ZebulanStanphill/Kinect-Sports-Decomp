@@ -4,14 +4,14 @@ extern float lbl_8218E8E8;
 extern unsigned int lbl_821CA45C[];
 extern float ltcg_pool_0_0f;
 
-void fn_822BCE38(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7)
+void fn_822BCE38(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f5, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = 496;
     f13 = (double)(*(const float *)(((char *)(r3) + (16))));
@@ -62,12 +62,16 @@ L_822BCEF4:
     if (((r9) == (0))) goto L_822BD04C;
     r11 = r9 + (-1);
     f12 = (double)(*(const float *)((stack + (-112))));
+    r10 = (r3 & 0xFFFFFFFFu);
     f10 = (double)(float)(f12 - f9);
+    r11 = (r11 & 0xFFFFFFFFu);
     v0 = __vspltisw(0x1);
     *(unsigned __int64 *)((stack + (-168))) = (unsigned __int64)(r10);
     f12 = (double)(*(const double *)((stack + (-168))));
     *(unsigned __int64 *)((stack + (-160))) = (unsigned __int64)(r11);
+    f11 = (double)(__int64)(f12);
     f12 = (double)(*(const double *)((stack + (-160))));
+    f7 = (double)(__int64)(f12);
     f7 = ((double)(float)(f7));
     r11 = ((unsigned int)stack) + (-120);
     v13 = __lvlx((const void *)(r30), (int)(0));
@@ -87,6 +91,7 @@ L_822BCF68:
     if (((int)(r4) >= (int)(1))) goto L_822BCF78;
     r6 = 1;
 L_822BCF78:
+    r27 = (r7 & 0xFFFFFFFFu);
     r26 = (unsigned int)(*(const unsigned int *)((r5)));
     r6 = r6;
     v0 = v5;
@@ -94,9 +99,11 @@ L_822BCF78:
     f7 = (double)(*(const double *)((stack + (-152))));
     *(unsigned __int64 *)((stack + (-144))) = (unsigned __int64)(r6);
     f6 = (double)(*(const double *)((stack + (-144))));
+    f6 = (double)(__int64)(f6);
     r6 = ((unsigned int)stack) + (-176);
     f6 = ((double)(float)(f6));
     r25 = 2748;
+    f7 = (double)(__int64)(f7);
     r27 = ((unsigned int)stack) + (-176);
     v0 = __vrlimi(v0, v13, 0x4, 3);
     r23 = -24;

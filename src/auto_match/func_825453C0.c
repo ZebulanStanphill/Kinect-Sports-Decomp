@@ -10,12 +10,11 @@ extern unsigned int lbl_821CA45C[];
 extern unsigned int lbl_831C1CE8[];
 extern float ltcg_pool_0_0f;
 
-void fn_825453C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8)
+void fn_825453C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[272];
+    unsigned int r8, r9, r10, r11, r12, r27, r28, r29, r30, r31;
+    double f0, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f27, f28, f29, f30, f31;
     __vector4 v0, v10, v11, v12, v13;
 
     r12 = ((unsigned int)stack) + (-48);
@@ -34,9 +33,11 @@ void fn_825453C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r7) + (16))));
     f12 = (double)(*(const double *)((stack + (80))));
     f9 = (double)(*(const double *)((stack + (96))));
+    f9 = (double)(__int64)(f9);
     r11 = r11 | 0x40u;
     f9 = ((double)(float)(f9));
     r9 = (unsigned int)&lbl_821CA45C;
+    f8 = (double)(__int64)(f12);
     *(unsigned __int64 *)(((char *)(r7) + (16))) = (unsigned __int64)(r11);
     r11 = (unsigned int)&lbl_821954B0;
     *(unsigned int *)(((char *)(r7) + (12052))) = (unsigned int)(r10);
@@ -69,6 +70,7 @@ void fn_825453C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r8 = 1;
     r28 = r6 | 0x800u;
     r10 = ((unsigned int)stack) + (160);
+    r29 = (unsigned int)((unsigned __int64)r8 << 35);
     f12 = (double)(float)(f13 / f5);
     r7 = ((unsigned int)stack) + (112);
     f13 = (double)(float)(f13 / f8);
@@ -123,6 +125,7 @@ void fn_825453C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r7 = 1;
     r3 = r31;
     f29 = (double)(float)(f9 * f0);
+    r7 = (unsigned int)((unsigned __int64)r7 << 63);
     f28 = (double)(float)(f7 + f11);
     r6 = 4;
     f27 = (double)(float)(f6 + f10);

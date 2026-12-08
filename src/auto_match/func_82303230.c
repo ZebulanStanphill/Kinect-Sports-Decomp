@@ -15,12 +15,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_82303230(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
+    __declspec(align(16)) unsigned char stack_buf[576];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f11, f12, f13, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-96))) = (double)(f31);
     r26 = (unsigned int)&ltcg_pool_0_0f;
@@ -77,7 +77,6 @@ __vector4 fn_82303230(unsigned int r3)
     v0 = __vmaddfp(v6, v9, v0);
     if (((r9) != (0))) goto L_8230347C;
     r10 = (unsigned int)&fn_8250A640;
-    r10 = (unsigned int)&fn_8250A640;
     if (((r10) != (0))) goto L_8230333C;
     *(unsigned int *)((stack + (160))) = (unsigned int)(r30);
     goto L_8230334C;
@@ -87,7 +86,6 @@ L_8230333C:
     *(unsigned int *)((stack + (144))) = (unsigned int)(r28);
     *(unsigned int *)((stack + (160))) = (unsigned int)(r9);
 L_8230334C:
-    r10 = (unsigned int)&fn_82D7EA10;
     r10 = (unsigned int)&fn_82D7EA10;
     if (((r10) != (0))) goto L_82303364;
     *(unsigned int *)((stack + (224))) = (unsigned int)(r30);
@@ -174,7 +172,6 @@ L_8230347C:
     goto L_82303664;
 L_823034A4:
     r10 = (unsigned int)&fn_8250A640;
-    r10 = (unsigned int)&fn_8250A640;
     if (((r10) != (0))) goto L_823034BC;
     *(unsigned int *)((stack + (192))) = (unsigned int)(r30);
     goto L_823034CC;
@@ -184,7 +181,6 @@ L_823034BC:
     *(unsigned int *)((stack + (176))) = (unsigned int)(r28);
     *(unsigned int *)((stack + (192))) = (unsigned int)(r9);
 L_823034CC:
-    r10 = (unsigned int)&fn_82D7EA10;
     r10 = (unsigned int)&fn_82D7EA10;
     if (((r10) != (0))) goto L_823034E4;
     *(unsigned int *)((stack + (128))) = (unsigned int)(r30);

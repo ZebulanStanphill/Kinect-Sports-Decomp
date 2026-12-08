@@ -16,12 +16,12 @@ extern unsigned int lbl_831D5118[];
 
 __vector4 fn_82604A20(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
+    __declspec(align(16)) unsigned char stack_buf[432];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v77, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-128))) = (double)(f29);
     *(double *)((stack + (-120))) = (double)(f30);
@@ -95,6 +95,7 @@ L_82604B38:
     r11 = r11 + (-1);
     if (((r30) < (r11))) goto L_82604B00;
     if (((r28) == (0))) goto L_82604B80;
+    r11 = (r28 & 0xFFFFFFFFu);
     r30 = (r11 & 0xFFFFFFFFu);
     if (((r30) <= (500))) goto L_82604B78;
     r30 = 500;
@@ -103,6 +104,7 @@ L_82604B78:
 L_82604B80:
     r30 = 50;
 L_82604B84:
+    r25 = (r30 & 0xFFFFFFFFu);
     r3 = r25;
     if (((r30) >= (50))) goto L_82604B98;
     r3 = 200;
@@ -116,10 +118,12 @@ L_82604B98:
     *(float *)(((char *)(r31) + (116))) = (float)(f0);
     *(float *)(((char *)(r31) + (120))) = (float)(f0);
     if (((r30) == (0))) goto L_82604C14;
+    r11 = (r30 & 0xFFFFFFFFu);
     v0 = *(const __vector4 *)(r23);
     r10 = 48;
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (80))));
+    f0 = (double)(__int64)(f0);
     r11 = (unsigned int)&lbl_821CA45C;
     f13 = ((double)(float)(f0));
     r11 = (unsigned int)&lbl_821CA45C;
@@ -163,6 +167,7 @@ L_82604C1C:
     f31 = (double)(*(const float *)((r26)));
     f0 = (double)(float)(f1 * f31);
     f29 = (double)(*(const float *)(((char *)(r31) + (20))));
+    f0 = (double)(int)(f0);
     *(double *)((stack + (80))) = (double)(f0);
     r11 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
     r11 = r11 + r25;

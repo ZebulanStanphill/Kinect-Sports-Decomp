@@ -2,15 +2,15 @@
 
 void fn_8307DF10(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
+    unsigned int r8, r9, r10, r11, r31;
     __vector4 v61, v62, v63;
 
     *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r8 = r3;
-    r10 = (r11 & 0x00020000u);
+    r10 = ((r11) & 0x00020000u);
     if (((r10) != (0))) goto L_8307E048;
     r11 = 0x7FEA0000u;
     r6 = (unsigned int)(*(const unsigned int *)((r3)));
@@ -46,8 +46,10 @@ L_8307DF94:
     v61 = *(const __vector4 *)(r5);
     *(__vector4 *)(r11) = v61;
     r10 = (unsigned int)(*(const unsigned int *)((r11)));
+    r31 = ((r10 >> 20) & 0x00000001u);
     *(__vector4 *)(r6) = v63;
     *(__vector4 *)(((const char *)(r11) + (int)(r7))) = v62;
+    r5 = ((r10 >> 20) & 0x00000003u);
     if (((r31) != (0))) goto L_8307DFE8;
     r10 = (r10 & 0xFFFFF000u);
     *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r3);
@@ -56,7 +58,7 @@ L_8307DF94:
     r10 = r9 + r10;
     *(unsigned int *)(((char *)(r10) + (84))) = (unsigned int)(r3);
 L_8307DFE8:
-    r10 = (r5 & 0x00000002u);
+    r10 = ((r5) & 0x00000002u);
     if (((r10) != (0))) goto L_8307E010;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
     *(unsigned int *)(((char *)(r11) + (24))) = (unsigned int)(r3);

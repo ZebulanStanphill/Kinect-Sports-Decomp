@@ -4,10 +4,10 @@ extern double lbl_821954B0;
 
 void fn_825413A8(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r12;
+    double f0, f11, f12, f13;
     __vector4 v0, v12, v13;
 
     r11 = 0x00000000u;
@@ -32,6 +32,7 @@ void fn_825413A8(unsigned int r3)
     r11 = ((unsigned int)stack) + (-16);
     r12 = 1;
     v13 = __lvlx((const void *)(r3), (int)(r9));
+    r12 = (unsigned int)((unsigned __int64)r12 << 57);
     v12 = __lvlx((const void *)(r3), (int)(r8));
     v12 = __vrlimi(v12, v13, 0x4, 3);
     f0 = (f13 * f0);

@@ -7,21 +7,21 @@ extern float lbl_8217BA98;
 extern unsigned int lbl_831BC660[];
 extern unsigned int lbl_831BC670[];
 
-double fn_82F99C48(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10)
+double fn_82F99C48(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
+    __declspec(align(16)) unsigned char stack_buf[400];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v10, v11, v12, v13, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-56))) = (double)(f30);
     *(double *)((stack + (-48))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
     r28 = r3;
     r30 = r4;
-    r10 = (r11 & 0x00000008u);
+    r10 = ((r11) & 0x00000008u);
     r31 = r5;
     if (((r10) == (0))) goto L_82F99CA8;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (52))));
@@ -32,10 +32,12 @@ double fn_82F99C48(unsigned int r3, unsigned int r4, unsigned int r5, double f1,
 L_82F99CA8:
     r29 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
 L_82F99CAC:
+    r11 = (r29 & 0xFFFFFFFFu);
     f13 = (double)(*(const float *)(((char *)(r31) + (4))));
     f12 = (double)(*(const float *)(((char *)(r31) + (8))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f11 = (double)(*(const double *)((stack + (80))));
+    f10 = (double)(__int64)(f11);
     r9 = ((unsigned int)stack) + (80);
     f9 = ((double)(float)(f10));
     r8 = (unsigned int)&lbl_8216C63C;
@@ -53,6 +55,7 @@ L_82F99CAC:
     f10 = (double)(*(const float *)(((char *)(r31) + (8))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f9 = (double)(float)(f11 * f10);
     f1 = (double)(float)(f31 / f9);
@@ -70,6 +73,7 @@ L_82F99D30:
     f13 = (double)(*(const float *)(((char *)(r31) + (12))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
     f12 = (double)(*(const double *)((stack + (80))));
+    f11 = (double)(__int64)(f12);
     f10 = ((double)(float)(f11));
     f9 = (double)(float)(f10 * f13);
     f1 = (double)(float)(f31 / f9);
@@ -109,6 +113,7 @@ L_82F99DCC:
     v63 = __vspltisw(0x0);
     r9 = (unsigned int)&lbl_8216C848;
     r7 = (unsigned int)&lbl_831BC660;
+    v60 = __vslw(v62, v62);
     r6 = (unsigned int)&lbl_831BC670;
     f10 = (double)(*(const float *)((&lbl_8216C848)));
     v61 = *(const __vector4 *)(r7);

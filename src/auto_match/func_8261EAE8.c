@@ -18,12 +18,12 @@ extern float ltcg_pool_0_0f;
 
 void fn_8261EAE8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[1072];
+    __declspec(align(16)) unsigned char stack_buf[944];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f30, f31;
     __vector4 v0, v2, v7, v8, v9, v10, v11, v12, v13, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-104))) = (double)(f30);
     *(double *)((stack + (-96))) = (double)(f31);
@@ -81,7 +81,8 @@ L_8261EB90:
     v9 = __vand(v9, v8);
     v9 = __vor(v9, v10);
     v9 = __vcmpequwR(v9, v13, &cr6);
-    if (0) goto L_8261EFA4;
+    r11 = ((r11 >> 7) & 0x00000001u);
+    if (((r11) == (0))) goto L_8261EFA4;
     if (((r29) == (0))) goto L_8261EC34;
     v9 = *(const __vector4 *)(r29);
     v8 = __vsubfp(v9, v0);
@@ -91,7 +92,8 @@ L_8261EB90:
     v0 = __vand(v12, v0);
     v0 = __vor(v0, v10);
     v0 = __vcmpequwR(v0, v13, &cr6);
-    if (0) goto L_8261EFA4;
+    r11 = ((r11 >> 7) & 0x00000001u);
+    if (((r11) == (0))) goto L_8261EFA4;
 L_8261EC34:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (116))));
     if (((r11) == (0))) goto L_8261EC50;

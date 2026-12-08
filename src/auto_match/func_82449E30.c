@@ -32,12 +32,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_82449E30(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
+    __declspec(align(16)) unsigned char stack_buf[576];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f1, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v67, v77, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-160))) = (double)(f31);
     r23 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
@@ -148,7 +148,7 @@ L_82449FFC:
     v0 = *(const __vector4 *)(r25);
     *(__vector4 *)(r10) = v0;
 L_8244A008:
-    r10 = (r11 & 0x00000002u);
+    r10 = ((r11) & 0x00000002u);
     if (((r10) != (0))) goto L_8244A048;
     r10 = 20;
     r9 = 4;
@@ -168,7 +168,7 @@ L_8244A048:
     v0 = *(const __vector4 *)(r26);
     *(__vector4 *)(r10) = v0;
 L_8244A054:
-    r10 = (r11 & 0x00000004u);
+    r10 = ((r11) & 0x00000004u);
     if (((r10) != (0))) goto L_8244A094;
     r10 = 24;
     r9 = 8;
@@ -189,7 +189,7 @@ L_8244A094:
     *(__vector4 *)(r10) = v0;
 L_8244A0A0:
     r9 = ((unsigned int)stack) + (112);
-    r10 = (r11 & 0x00000008u);
+    r10 = ((r11) & 0x00000008u);
     if (((r10) != (0))) goto L_8244A0D8;
     r10 = 16;
     v13 = __lvlx((const void *)(r31), (int)(0));
@@ -206,7 +206,7 @@ L_8244A0D8:
     v0 = *(const __vector4 *)(r10);
 L_8244A0E0:
     *(__vector4 *)(r9) = v0;
-    r10 = (r11 & 0x00000010u);
+    r10 = ((r11) & 0x00000010u);
     if (((r10) != (0))) goto L_8244A124;
     r10 = 4;
     r9 = 20;
@@ -226,7 +226,7 @@ L_8244A124:
     v0 = *(const __vector4 *)(r29);
     *(__vector4 *)(r10) = v0;
 L_8244A130:
-    r10 = (r11 & 0x00000020u);
+    r10 = ((r11) & 0x00000020u);
     if (((r10) != (0))) goto L_8244A16C;
     r10 = 8;
     r9 = 24;

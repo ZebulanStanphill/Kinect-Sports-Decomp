@@ -16,10 +16,10 @@ extern double lbl_82005710;
 
 void fn_82E7F9D0(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
+    __declspec(align(16)) unsigned char stack_buf[432];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f31;
 
     *(double *)((stack + (-56))) = (double)(f31);
     r29 = (r4 & 0xFFFFu);
@@ -35,7 +35,7 @@ L_82E7FA00:
     goto L_82E8017C;
 L_82E7FA0C:
     r11 = (unsigned int)(*(const unsigned short *)((r30)));
-    r10 = (r11 & 0x00001000u);
+    r10 = ((r11) & 0x00001000u);
     if (((r10) != (0))) goto L_82E7FA00;
     r11 = (r11 & 0xFFFu);
     if (((r29) == (r11))) goto L_82E8017C;

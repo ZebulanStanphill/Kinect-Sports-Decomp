@@ -12,10 +12,9 @@ extern unsigned int lbl_821CA45C[];
 
 void fn_82529230(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r5, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0;
     __vector4 v0, v1, v12, v13;
 
     r29 = r3;

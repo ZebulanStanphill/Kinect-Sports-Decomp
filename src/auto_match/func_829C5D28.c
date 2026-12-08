@@ -6,16 +6,14 @@ extern unsigned int lbl_83214DB0[];
 
 __vector4 fn_829C5D28(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[112];
+    unsigned int r4, r9, r10, r11;
+    double f0, f13;
     __vector4 v1, v62, v63;
 
     f13 = (double)(*(const float *)(((char *)(r3) + (12))));
     r4 = r3;
     if (((f13) == (f0))) goto L_829C5D84;
-    r11 = (unsigned int)&lbl_83214DB0;
     r11 = (unsigned int)&lbl_83214DB0;
     r3 = r11 + (368);
     v1 = fn_829C5C78(r3);

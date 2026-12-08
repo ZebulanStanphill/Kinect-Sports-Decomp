@@ -5,9 +5,9 @@ extern float lbl_82132D70;
 
 __vector4 fn_82CF6388(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned int r8, r9, r10, r11;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = r3;
     r9 = r4;

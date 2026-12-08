@@ -15,9 +15,8 @@ extern float lbl_83296BE0;
 
 void fn_825C6350(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v10, v11, v12, v13;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
@@ -72,7 +71,6 @@ void fn_825C6350(unsigned int r3, unsigned int r4, unsigned int r5)
     *(unsigned __int64 *)(((char *)(r9) + (16))) = (unsigned __int64)(r11);
     r3 = (unsigned int)fn_82544B18(r3, r4);
     r11 = (unsigned int)&lbl_83296BE0;
-    r11 = (unsigned int)&lbl_83296BE0;
     r10 = (unsigned int)((int)r30 * (176));
     r9 = r11 + (160);
     r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
@@ -81,7 +79,6 @@ void fn_825C6350(unsigned int r3, unsigned int r4, unsigned int r5)
     r11 = r10 + r11;
     goto L_825C6478;
 L_825C6470:
-    r11 = (unsigned int)&lbl_83296890;
     r11 = (unsigned int)&lbl_83296890;
 L_825C6478:
     r10 = 32;
@@ -101,6 +98,7 @@ L_825C6478:
     v13 = __vmrghw(v11, v12);
     r6 = 3;
     v12 = __vmrglw(v11, v12);
+    r7 = (unsigned int)((unsigned __int64)r7 << 62);
     r5 = ((unsigned int)stack) + (80);
     r4 = 4;
     v11 = __vmrghw(v10, v13);
@@ -131,6 +129,7 @@ L_825C6528:
     r10 = 15;
     r12 = 1;
     r9 = r11;
+    r12 = (unsigned int)((unsigned __int64)r12 << 37);
     r4 = 0;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r29 = (r29 & 0x00000007u) | ((r8) & 0xFFFFFFF8u);

@@ -10,13 +10,13 @@ extern float ltcg_pool_0_0f;
 
 double fn_8249DC50(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f13, f31;
     __vector4 v0, v13, v77, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     *(double *)((stack + (-72))) = (double)(f31);
     r9 = (unsigned int)&ltcg_pool_0_0f;

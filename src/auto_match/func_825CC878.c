@@ -9,9 +9,7 @@ extern int fn_8263A508();
 
 void fn_825CC878(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r7, r8, r9, r10, r11, r28, r29, r30, r31;
 
     r30 = r6;
     r29 = r3;
@@ -48,6 +46,7 @@ L_825CC8E4:
     *(unsigned int *)(((char *)(r31) + (12040))) = (unsigned int)(r10);
     r9 = r10;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10460))));
+    r11 = (unsigned int)((unsigned __int64)r11 << 37);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12620))));
     r7 = (unsigned int)(0 - (int)r7);
     r4 = 0;
@@ -94,7 +93,10 @@ L_825CC9A8:
     fn_82639380(r3, r4, r5);
     r11 = r29 + (32);
     r10 = 1;
+    r11 = (r11 & 0xFFFFFFFFu);
+    r10 = (unsigned int)((unsigned __int64)r10 << 63);
     r29 = r29 + (1);
+    r11 = (unsigned int)((unsigned __int64)r10 >> (r11 & 63));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
     r10 = ((r10) & 0xFE7FFFFFu);
     *(unsigned int *)(((char *)(r30) + (36))) = (unsigned int)(r10);

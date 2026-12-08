@@ -4,9 +4,7 @@ extern int fn_82641518();
 
 void fn_82641EF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v11, v12, v13;
 
     r30 = r4;
@@ -19,7 +17,9 @@ void fn_82641EF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r25 = 52;
 L_82641F24:
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (52))));
+    r8 = (r10 & 0xFFFFFFFFu);
     r11 = (r10 << 6);
+    r30 = (unsigned int)((unsigned __int64)r30 << (r8 & 63));
     r8 = (~(r30 | r30));
     r31 = r11 + r31;
     r10 = (r10 << 4);
@@ -36,9 +36,11 @@ L_82641F24:
     r3 = r26;
     r3 = (unsigned int)fn_82641518(r3, r4, r5);
     r11 = (r29 << 2);
+    r10 = (r28 & 0xFFFFFFFFu);
     r4 = r3;
     r31 = r11 + r31;
     r5 = r29 + r27;
+    r30 = (unsigned int)((unsigned __int64)r30 << (r10 & 63));
     goto L_82642034;
 L_82641F98:
     r11 = (r4 & 0xFu);
@@ -78,6 +80,7 @@ L_82642000:
     v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r22)));
     r28 = r28 + (-1);
     v13 = *(const __vector4 *)(((const char *)(r31) + (int)(r23)));
+    r30 = (unsigned int)((unsigned __int64)r30 << 1);
     v12 = *(const __vector4 *)(((const char *)(r31) + (int)(r24)));
     v11 = *(const __vector4 *)(((const char *)(r31) + (int)(r25)));
     r31 = r31 + (64);

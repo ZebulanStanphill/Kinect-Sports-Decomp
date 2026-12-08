@@ -1,15 +1,19 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vaddsws(__vector4 a, __vector4 b);
+__vector4 __vupkhsh(__vector4 a);
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_83156D60[];
 
 __vector4 fn_82803798(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r27 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r31 = 16;
@@ -28,9 +32,13 @@ __vector4 fn_82803798(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v13 = __lvrx((const void *)(r8), (int)(r27));
     v0 = __lvlx((const void *)(r7), (int)(r27));
     v29 = __vor(v0, v13);
+    __dcbt((int)(0), (const void *)(r9));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
+    __dcbt((int)(0), (const void *)(r11));
     r26 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
+    __dcbt((int)(0), (const void *)(r26));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
+    __dcbt((int)(0), (const void *)(r11));
     r10 = ((unsigned int)stack) + (-112);
     r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (72))));
     r24 = 32;
@@ -61,10 +69,14 @@ L_82803868:
     r24 = r24 + (-32);
     r11 = r3 + (-16);
     r10 = 128;
+    __dcbt((int)(r11), (const void *)(r10));
     r11 = 128;
+    __dcbt((int)(r9), (const void *)(r11));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
+    __dcbt((int)(r11), (const void *)(r10));
     r11 = 128;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
+    __dcbt((int)(r10), (const void *)(r11));
 L_8280389C:
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (40))));
     v12 = __lvlx((const void *)(r9), (int)(0));
@@ -86,6 +98,7 @@ L_8280389C:
     v12 = __vor(v9, v12);
     v9 = __vpermwi(v11, 228);
     v11 = v2;
+    v8 = __vupkhsh(v8);
     v8 = __vpermwi(v8, 228);
     if (((r6) != (r28))) goto L_828039CC;
     v7 = __vspltb(v12, 0x0);
@@ -118,6 +131,7 @@ L_8280389C:
     v28 = __vsl(v24, v13);
     v13 = v26;
     v10 = v23;
+    v7 = __vaddsws(v7, v8);
     v8 = __vpermwi(v8, 198);
     v28 = __vsubuwm(v28, v0);
     v26 = __vslo(v0, v13);
@@ -127,17 +141,19 @@ L_8280389C:
     v26 = __vsl(v26, v13);
     v9 = __vsr(v9, v10);
     v13 = __vaddsbs(v10, v13);
+    v8 = __vaddsws(v28, v8);
     v28 = __vsubuwm(v26, v0);
     v27 = __vrlimi(v27, v8, 0x4, 2);
     v10 = __vand(v9, v28);
     v9 = v27;
+    v10 = __vaddsws(v10, v7);
     v9 = __vrlimi(v9, v10, 0x2, 1);
     v10 = v9;
     goto L_82803AC0;
 L_828039CC:
     r6 = (r8 & 0x80000000u);
     if (((r6) == (0))) goto L_82803A1C;
-    r6 = (r8 & 0x10000000u);
+    r6 = ((r8) & 0x10000000u);
     if (((r6) != (0))) goto L_82803A14;
     v7 = __vspltb(v12, 0x0);
     r7 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -150,14 +166,15 @@ L_828039CC:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x8, 3);
 L_82803A14:
     v8 = __vpermwi(v8, 198);
     r10 = r10 + (2);
 L_82803A1C:
-    r6 = (r8 & 0x40000000u);
+    r6 = ((r8) & 0x40000000u);
     if (((r6) == (0))) goto L_82803A70;
-    r6 = (r8 & 0x08000000u);
+    r6 = ((r8) & 0x08000000u);
     if (((r6) != (0))) goto L_82803A68;
     v7 = __vspltb(v12, 0x0);
     r6 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -171,14 +188,15 @@ L_82803A1C:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x4, 2);
 L_82803A68:
     v8 = __vpermwi(v8, 198);
     r10 = r10 + (2);
 L_82803A70:
-    r6 = (r8 & 0x20000000u);
+    r6 = ((r8) & 0x20000000u);
     if (((r6) == (0))) goto L_82803AC0;
-    r6 = (r8 & 0x04000000u);
+    r6 = ((r8) & 0x04000000u);
     if (((r6) != (0))) goto L_82803ABC;
     v7 = __vspltb(v12, 0x0);
     r6 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -192,6 +210,7 @@ L_82803A70:
     v7 = __vsl(v28, v7);
     v7 = __vsubuwm(v7, v0);
     v9 = __vand(v9, v7);
+    v9 = __vaddsws(v9, v8);
     v10 = __vrlimi(v10, v9, 0x2, 1);
 L_82803ABC:
     r10 = r10 + (2);
@@ -200,9 +219,9 @@ L_82803AC0:
     v8 = __vupkd3d(v2, 0x4);
     r7 = r7 + r29;
     v13 = __vand(v13, v1);
-    r6 = (r8 & 0x03000000u);
+    r6 = ((r8) & 0x03000000u);
     *(unsigned int *)(((char *)(r4) + (40))) = (unsigned int)(r10);
-    r5 = (((r7 << 29) | (r7 >> 3)) & 0x1FFFFFFCu);
+    r5 = ((((r7 << 29) | (r7 >> 3))) & 0x1FFFFFFCu);
     *(unsigned int *)(((char *)(r4) + (48))) = (unsigned int)(r11);
     v8 = __vspltw(v8, 0x3);
     r22 = 0x01000000u;
@@ -237,6 +256,7 @@ L_82803AC0:
     v9 = __vor(v9, v8);
     v6 = *(const __vector4 *)(r3);
     r30 = r30 + (1);
+    v8 = __vupkhsh(v11);
     r6 = r10;
     r7 = 0;
     v11 = v2;
@@ -273,6 +293,7 @@ L_82803AC0:
     v28 = __vsl(v24, v13);
     v13 = v26;
     v10 = v23;
+    v7 = __vaddsws(v7, v8);
     v8 = __vpermwi(v8, 198);
     v28 = __vsubuwm(v28, v0);
     v26 = __vslo(v0, v13);
@@ -282,17 +303,19 @@ L_82803AC0:
     v26 = __vsl(v26, v13);
     v9 = __vsr(v9, v10);
     v13 = __vaddsbs(v10, v13);
+    v8 = __vaddsws(v28, v8);
     v28 = __vsubuwm(v26, v0);
     v27 = __vrlimi(v27, v8, 0x4, 2);
     v10 = __vand(v9, v28);
     v9 = v27;
+    v10 = __vaddsws(v10, v7);
     v9 = __vrlimi(v9, v10, 0x2, 1);
     v10 = v9;
     goto L_82803D54;
 L_82803C60:
     r5 = (r8 & 0x80000000u);
     if (((r5) == (0))) goto L_82803CB0;
-    r6 = (r8 & 0x10000000u);
+    r6 = ((r8) & 0x10000000u);
     if (((r6) != (0))) goto L_82803CA8;
     v7 = __vspltb(v12, 0x0);
     r7 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -305,14 +328,15 @@ L_82803C60:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x8, 3);
 L_82803CA8:
     v8 = __vpermwi(v8, 198);
     r6 = r10 + (2);
 L_82803CB0:
-    r10 = (r8 & 0x40000000u);
+    r10 = ((r8) & 0x40000000u);
     if (((r10) == (0))) goto L_82803D04;
-    r10 = (r8 & 0x08000000u);
+    r10 = ((r8) & 0x08000000u);
     if (((r10) != (0))) goto L_82803CFC;
     v7 = __vspltb(v12, 0x0);
     r10 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -326,14 +350,15 @@ L_82803CB0:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x4, 2);
 L_82803CFC:
     v8 = __vpermwi(v8, 198);
     r6 = r6 + (2);
 L_82803D04:
-    r10 = (r8 & 0x20000000u);
+    r10 = ((r8) & 0x20000000u);
     if (((r10) == (0))) goto L_82803D54;
-    r10 = (r8 & 0x04000000u);
+    r10 = ((r8) & 0x04000000u);
     if (((r10) != (0))) goto L_82803D50;
     v7 = __vspltb(v12, 0x0);
     r10 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -347,6 +372,7 @@ L_82803D04:
     v7 = __vsl(v28, v7);
     v7 = __vsubuwm(v7, v0);
     v9 = __vand(v9, v7);
+    v9 = __vaddsws(v9, v8);
     v10 = __vrlimi(v10, v9, 0x2, 1);
 L_82803D50:
     r6 = r6 + (2);
@@ -355,7 +381,7 @@ L_82803D54:
     r10 = r7 + r29;
     v13 = __vand(v13, v1);
     *(unsigned int *)(((char *)(r4) + (40))) = (unsigned int)(r6);
-    r7 = (((r10 << 29) | (r10 >> 3)) & 0x1FFFFFFCu);
+    r7 = ((((r10 << 29) | (r10 >> 3))) & 0x1FFFFFFCu);
     *(unsigned int *)(((char *)(r4) + (48))) = (unsigned int)(r11);
     r29 = (r10 & 0x1Fu);
     r9 = r7 + r9;
@@ -379,6 +405,7 @@ L_82803D80:
     v8 = __vor(v8, v11);
     v9 = __vpermwi(v9, 228);
     v11 = v2;
+    v8 = __vupkhsh(v8);
     v8 = __vpermwi(v8, 228);
     if (((r6) != (r28))) goto L_828040D8;
     v7 = __vspltb(v12, 0x0);
@@ -411,6 +438,7 @@ L_82803D80:
     v28 = __vsl(v24, v13);
     v13 = v26;
     v10 = v23;
+    v7 = __vaddsws(v7, v8);
     v8 = __vpermwi(v8, 198);
     v28 = __vsubuwm(v28, v0);
     v26 = __vslo(v0, v13);
@@ -420,10 +448,12 @@ L_82803D80:
     v26 = __vsl(v26, v13);
     v9 = __vsr(v9, v10);
     v13 = __vaddsbs(v10, v13);
+    v8 = __vaddsws(v28, v8);
     v28 = __vsubuwm(v26, v0);
     v27 = __vrlimi(v27, v8, 0x4, 2);
     v10 = __vand(v9, v28);
     v9 = v27;
+    v10 = __vaddsws(v10, v7);
     v9 = __vrlimi(v9, v10, 0x2, 1);
     v10 = v9;
     goto L_828041CC;
@@ -439,6 +469,7 @@ L_82803EA0:
     v9 = __vor(v9, v8);
     v6 = *(const __vector4 *)(r3);
     r30 = r30 + (1);
+    v8 = __vupkhsh(v11);
     r7 = r10;
     v11 = v2;
     r8 = 0;
@@ -475,6 +506,7 @@ L_82803EA0:
     v28 = __vsl(v24, v13);
     v13 = v26;
     v10 = v23;
+    v7 = __vaddsws(v7, v8);
     v8 = __vpermwi(v8, 198);
     v28 = __vsubuwm(v28, v0);
     v26 = __vslo(v0, v13);
@@ -484,17 +516,19 @@ L_82803EA0:
     v26 = __vsl(v26, v13);
     v9 = __vsr(v9, v10);
     v13 = __vaddsbs(v10, v13);
+    v8 = __vaddsws(v28, v8);
     v28 = __vsubuwm(v26, v0);
     v27 = __vrlimi(v27, v8, 0x4, 2);
     v10 = __vand(v9, v28);
     v9 = v27;
+    v10 = __vaddsws(v10, v7);
     v9 = __vrlimi(v9, v10, 0x2, 1);
     v10 = v9;
     goto L_828040B0;
 L_82803FBC:
     r5 = (r6 & 0x80000000u);
     if (((r5) == (0))) goto L_8280400C;
-    r7 = (r6 & 0x10000000u);
+    r7 = ((r6) & 0x10000000u);
     if (((r7) != (0))) goto L_82804004;
     v7 = __vspltb(v12, 0x0);
     r8 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -507,14 +541,15 @@ L_82803FBC:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x8, 3);
 L_82804004:
     v8 = __vpermwi(v8, 198);
     r7 = r10 + (2);
 L_8280400C:
-    r10 = (r6 & 0x40000000u);
+    r10 = ((r6) & 0x40000000u);
     if (((r10) == (0))) goto L_82804060;
-    r10 = (r6 & 0x08000000u);
+    r10 = ((r6) & 0x08000000u);
     if (((r10) != (0))) goto L_82804058;
     v7 = __vspltb(v12, 0x0);
     r10 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -528,14 +563,15 @@ L_8280400C:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x4, 2);
 L_82804058:
     v8 = __vpermwi(v8, 198);
     r7 = r7 + (2);
 L_82804060:
-    r10 = (r6 & 0x20000000u);
+    r10 = ((r6) & 0x20000000u);
     if (((r10) == (0))) goto L_828040B0;
-    r10 = (r6 & 0x04000000u);
+    r10 = ((r6) & 0x04000000u);
     if (((r10) != (0))) goto L_828040AC;
     v7 = __vspltb(v12, 0x0);
     r10 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -549,6 +585,7 @@ L_82804060:
     v7 = __vsl(v28, v7);
     v7 = __vsubuwm(v7, v0);
     v9 = __vand(v9, v7);
+    v9 = __vaddsws(v9, v8);
     v10 = __vrlimi(v10, v9, 0x2, 1);
 L_828040AC:
     r7 = r7 + (2);
@@ -556,7 +593,7 @@ L_828040B0:
     v10 = __vcfsx(v10, 0x0);
     r10 = r8 + r29;
     *(unsigned int *)(((char *)(r4) + (40))) = (unsigned int)(r7);
-    r8 = (((r10 << 29) | (r10 >> 3)) & 0x1FFFFFFCu);
+    r8 = ((((r10 << 29) | (r10 >> 3))) & 0x1FFFFFFCu);
     r29 = (r10 & 0x1Fu);
     r9 = r8 + r9;
     v10 = __vmulfp(v31, v10);
@@ -566,7 +603,7 @@ L_828040B0:
 L_828040D8:
     r6 = (r7 & 0x80000000u);
     if (((r6) == (0))) goto L_82804128;
-    r6 = (r7 & 0x10000000u);
+    r6 = ((r7) & 0x10000000u);
     if (((r6) != (0))) goto L_82804120;
     v7 = __vspltb(v12, 0x0);
     r8 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -579,14 +616,15 @@ L_828040D8:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x8, 3);
 L_82804120:
     v8 = __vpermwi(v8, 198);
     r10 = r10 + (2);
 L_82804128:
-    r6 = (r7 & 0x40000000u);
+    r6 = ((r7) & 0x40000000u);
     if (((r6) == (0))) goto L_8280417C;
-    r6 = (r7 & 0x08000000u);
+    r6 = ((r7) & 0x08000000u);
     if (((r6) != (0))) goto L_82804174;
     v7 = __vspltb(v12, 0x0);
     r6 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -600,14 +638,15 @@ L_82804128:
     v7 = __vsl(v27, v7);
     v7 = __vsubuwm(v7, v0);
     v7 = __vand(v28, v7);
+    v7 = __vaddsws(v7, v8);
     v10 = __vrlimi(v10, v7, 0x4, 2);
 L_82804174:
     v8 = __vpermwi(v8, 198);
     r10 = r10 + (2);
 L_8280417C:
-    r6 = (r7 & 0x20000000u);
+    r6 = ((r7) & 0x20000000u);
     if (((r6) == (0))) goto L_828041CC;
-    r7 = (r7 & 0x04000000u);
+    r7 = ((r7) & 0x04000000u);
     if (((r7) != (0))) goto L_828041C8;
     v7 = __vspltb(v12, 0x0);
     r7 = (unsigned int)(*(const unsigned char *)((r11)));
@@ -621,6 +660,7 @@ L_8280417C:
     v7 = __vsl(v28, v7);
     v7 = __vsubuwm(v7, v0);
     v9 = __vand(v9, v7);
+    v9 = __vaddsws(v9, v8);
     v10 = __vrlimi(v10, v9, 0x2, 1);
 L_828041C8:
     r10 = r10 + (2);
@@ -628,7 +668,7 @@ L_828041CC:
     v10 = __vcfsx(v10, 0x0);
     r8 = r8 + r29;
     *(unsigned int *)(((char *)(r4) + (40))) = (unsigned int)(r10);
-    r7 = (((r8 << 29) | (r8 >> 3)) & 0x1FFFFFFCu);
+    r7 = ((((r8 << 29) | (r8 >> 3))) & 0x1FFFFFFCu);
     r29 = (r8 & 0x1Fu);
     r9 = r7 + r9;
     v10 = __vmulfp(v29, v10);
@@ -643,7 +683,7 @@ L_828041F8:
     r30 = r30 + (1);
     r10 = (r11 & 0xFFFFFF80u);
     if (((r10) == (0))) goto L_828042AC;
-    r11 = (r11 & 0x00000010u);
+    r11 = ((r11) & 0x00000010u);
     if (((r11) != (0))) goto L_828042A0;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
     r11 = (r29 & 0xFFu);
@@ -668,11 +708,13 @@ L_828041F8:
     r8 = (r6 & r8);
     r7 = r10 + (1);
     r8 = r8 + r22;
-    r10 = (((r11 << 29) | (r11 >> 3)) & 0x1FFFFFFCu);
+    r10 = ((((r11 << 29) | (r11 >> 3))) & 0x1FFFFFFCu);
     *(unsigned int *)(((char *)(r4) + (48))) = (unsigned int)(r7);
+    r8 = (r8 & 0xFFFFFFFFu);
     r29 = (r11 & 0x1Fu);
     *(unsigned __int64 *)((stack + (-112))) = (unsigned __int64)(r8);
     f13 = (double)(*(const double *)((stack + (-112))));
+    f13 = (double)(__int64)(f13);
     r9 = r10 + r9;
     f13 = ((double)(float)(f13));
     f0 = (double)(float)(f13 * f0);

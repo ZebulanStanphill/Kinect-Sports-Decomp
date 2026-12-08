@@ -6,10 +6,10 @@ extern int fn_82F64020();
 
 double fn_82836098(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
+    __declspec(align(16)) unsigned char stack_buf[256];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0;
+    unsigned int r6, r8, r9, r10, r11, r30, r31;
+    double f1;
 
     r31 = r5;
     r5 = ((unsigned int)stack) + (88);

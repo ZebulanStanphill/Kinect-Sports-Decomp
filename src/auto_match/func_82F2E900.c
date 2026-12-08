@@ -2,8 +2,8 @@
 
 void fn_82F2E900(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (116))));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
@@ -29,11 +29,13 @@ void fn_82F2E900(unsigned int r3, unsigned int r4, unsigned int r5)
     r7 = r7 + (-1);
     r9 = (r9 & 0xFFFFFFE0u);
     r8 = r8 + (-1);
+    r31 = r31;
     r26 = (unsigned int)((int)r28 / (int)r11);
     r7 = (r11 & ~r7);
     r8 = (r29 & ~r8);
     r11 = (unsigned int)((int)r9 >> 3);
     r24 = (unsigned int)((int)r30 / (int)r29);
+    r9 = r11;
     if (((int)(r26) <= (int)(r5))) goto L_82F2E9B4;
     r26 = r5;
 L_82F2E9B4:
@@ -57,6 +59,7 @@ L_82F2E9FC:
     if (((r11) == (0))) goto L_82F2EA18;
     r11 = r24 + (-256);
     r8 = (unsigned int)((int)r11 >> 1);
+    r7 = r8;
     goto L_82F2EA1C;
 L_82F2EA18:
     r7 = 0;
@@ -134,7 +137,7 @@ L_82F2EAF4:
     r31 = r29 + r28;
     r29 = (unsigned int)((int)r22 * (int)r4);
     r10 = (r10 << (r27 & 31));
-    r31 = (((r31 << 29) | (r31 >> 3)) & 0x1FFFFFE0u);
+    r31 = ((((r31 << 29) | (r31 >> 3))) & 0x1FFFFFE0u);
     r30 = r30 + r29;
     r10 = r10 + r31;
     r31 = (r30 >> 8);
@@ -182,7 +185,7 @@ L_82F2EBB4:
     r4 = r30 + r29;
     r30 = (unsigned int)((int)r28 * (int)r5);
     r10 = (r10 << (r27 & 31));
-    r4 = (((r4 << 29) | (r4 >> 3)) & 0x1FFFFFE0u);
+    r4 = ((((r4 << 29) | (r4 >> 3))) & 0x1FFFFFE0u);
     r31 = r31 + r30;
     r10 = r10 + r4;
     r4 = (r31 >> 8);

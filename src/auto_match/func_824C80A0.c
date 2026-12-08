@@ -7,10 +7,10 @@ extern unsigned int lbl_8218E190[];
 
 void fn_824C80A0(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
+    __declspec(align(16)) unsigned char stack_buf[256];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f31 = 0.0;
+    unsigned int r4, r5, r6, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f31;
     __vector4 v0, v77;
 
     *(double *)((stack + (-48))) = (double)(f31);
@@ -31,6 +31,7 @@ L_824C80E0:
     r4 = r30;
     r3 = r31;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
+    r6 = ((r11 >> 5) & 0x00000001u);
     r3 = (unsigned int)fn_824C84E8(r3, r4, r5, r6, f1);
     r5 = r3;
     r3 = (unsigned int)(*(const unsigned int *)((r30)));

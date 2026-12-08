@@ -4,12 +4,12 @@ extern unsigned int lbl_82132D10[];
 
 void fn_82D4C580(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r9, r10, r11, r30, r31;
+    double f0, f12, f13;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     f0 = (double)(*(const float *)(((char *)(r8) + (16))));
     r10 = -1;

@@ -19,12 +19,12 @@ extern float lbl_8323C860;
 
 void fn_82DA7F00(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
+    __declspec(align(16)) unsigned char stack_buf[352];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r28, r29, r30, r31;
+    double f0, f31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-48))) = (double)(f31);
     r29 = (unsigned int)&lbl_8323B4A0;
@@ -148,6 +148,7 @@ L_82DA80C4:
     f8 = (double)(*(const float *)((stack + (124))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r5);
     f12 = (double)(*(const double *)((stack + (80))));
+    f10 = (double)(__int64)(f12);
     f9 = ((double)(float)(f10));
     r10 = r11 + (268);
     f7 = (double)(float)(f9 * f8);

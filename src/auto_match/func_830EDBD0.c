@@ -1,18 +1,20 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbz(int offset, void *base);
+
 extern int fn_82C75948();
 extern int fn_830DC190();
 
 void fn_830EDBD0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[160];
+    unsigned int r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r8 = r4;
     r28 = r7;
+    __dcbz((int)(0), (void *)(r7));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
     r27 = (unsigned int)(2 - (int)r5);
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (620))));
@@ -26,6 +28,7 @@ void fn_830EDBD0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r29 = (unsigned int)(*(const unsigned char *)((r11)));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (20))));
     *(unsigned int *)(((char *)(r6) + (24))) = (unsigned int)(r26);
+    __dcbz((int)(0), (void *)(r31));
     if (((r29) < (128))) goto L_830EDC3C;
     r7 = r6;
     r6 = r8;
@@ -43,6 +46,7 @@ L_830EDC48:
     r10 = r8 + r10;
     r8 = (unsigned int)((int)r29 * (int)r7);
     r10 = (r10 & 0x3Fu);
+    r3 = ((r3 >> 7) & 0x00000001u);
     r8 = r8 + r30;
     r3 = (unsigned int)(-(int)r3);
     r29 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r4))));

@@ -6,10 +6,9 @@ extern int fn_82EDF600();
 
 void fn_82E4F0C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r23 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (14628))));
     r31 = r9;
@@ -26,12 +25,14 @@ void fn_82E4F0C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r28 = r8;
     r11 = (unsigned int)((int)r10 >> 2);
     r8 = (unsigned int)((int)r5 * (int)r30);
+    r11 = r11;
     r9 = r8 + r9;
     r8 = r7 + r10;
     r10 = r29 + r11;
     r7 = (unsigned int)((int)r23 >> 1);
     r11 = r26 + r11;
     r29 = r9 + r3;
+    r24 = r7;
     r4 = r8 + r4;
     r27 = r10 + r27;
     r26 = r11 + r6;

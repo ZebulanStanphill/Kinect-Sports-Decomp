@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern int fn_82575DF0();
 extern void fn_82577330();
 extern int fn_82590DB8();
@@ -9,11 +11,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_825765A0(unsigned int r3, unsigned int r4, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
+    __declspec(align(16)) unsigned char stack_buf[304];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r5, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f8, f9, f10, f11, f12, f13, f29, f30, f31;
+    unsigned int ctr;
 
     *(double *)((stack + (-88))) = (double)(f29);
     *(double *)((stack + (-80))) = (double)(f30);
@@ -83,7 +85,6 @@ L_82576674:
     goto L_825766C8;
 L_825766B8:
     r10 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r10) + (4))));
     *(float *)(((char *)(r30) + (80))) = (float)(f0);
 L_825766C8:
@@ -151,6 +152,7 @@ L_825767A0:
     goto L_82576830;
 L_825767A8:
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (464))));
+    __dcbt((int)(0), (const void *)(r3));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (400))));
     *(unsigned char *)(((char *)(r31) + (226))) = (unsigned char)(r27);
     if (((r11) == (0))) goto L_825767E4;

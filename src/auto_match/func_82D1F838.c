@@ -5,12 +5,11 @@ extern unsigned int lbl_8323B1A0[];
 
 void fn_82D1F838(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_8323B1A0;
     v0 = *(const __vector4 *)(r4);

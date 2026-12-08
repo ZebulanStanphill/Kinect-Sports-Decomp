@@ -8,10 +8,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_826202C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r7, r8, r9, r10, r11;
+    double f0, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v8, v9, v10, v11, v12, v13, v31, v64, v77;
 
     r11 = 208;
@@ -61,9 +60,9 @@ __vector4 fn_826202C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     f11 = (double)(float)(f0 - f13);
     v13 = __vsel(v12, v31, v3);
     *(__vector4 *)(r10) = v13;
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
     f1 = (double)(*(const float *)((stack + (96))));
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r9 | r10);
     f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f0 = (f11 >= 0.0) ? f0 : f13;

@@ -8,10 +8,9 @@ extern float ltcg_pool_0_0f;
 
 unsigned int fn_82306100(unsigned int r3, unsigned int r4, double f1, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r8, r9, r10, r11;
+    double f0, f12, f13;
     __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v30, v72, v77;
 
     v12 = __vpermwi(v2, 99);
@@ -37,7 +36,6 @@ unsigned int fn_82306100(unsigned int r3, unsigned int r4, double f1, __vector4 
     *(__vector4 *)(r9) = v0;
     f12 = (double)(*(const float *)((stack + (96))));
     if (((f12) <= (f13))) goto L_82306178;
-    r10 = (unsigned int)&lbl_821CA45C;
     r10 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r10) + (4))));
 L_82306178:

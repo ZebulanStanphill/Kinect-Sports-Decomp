@@ -10,10 +10,10 @@ extern float ltcg_pool_0_0f;
 
 unsigned int fn_824B6A10(double f1, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11;
+    double f0, f13;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31;
 
     r11 = (unsigned int)&ltcg_pool_0_0f;
@@ -72,7 +72,7 @@ L_824B6ADC:
     r7 = (unsigned int)&lbl_821CA45C;
     r5 = (unsigned int)&lbl_83297B20;
     r4 = (unsigned int)&lbl_821CA45C;
-    r3 = (r11 & 0x00000002u);
+    r3 = ((r11) & 0x00000002u);
     r7 = (unsigned int)&lbl_83297B20;
     if (((r3) != (0))) goto L_824B6B48;
     r11 = r11 | 0x2u;
@@ -99,7 +99,7 @@ L_824B6B48:
     v8 = *(const __vector4 *)(r7);
 L_824B6B4C:
     r7 = (unsigned int)&lbl_83297B10;
-    r5 = (r11 & 0x00000004u);
+    r5 = ((r11) & 0x00000004u);
     r7 = (unsigned int)&lbl_83297B10;
     if (((r5) != (0))) goto L_824B6BAC;
     r11 = r11 | 0x4u;

@@ -6,10 +6,9 @@ extern double fn_82F65018();
 
 __vector4 fn_823C6D90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r8, r10, r11, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f13;
     __vector4 v0, v1, v2, v126, v127;
 
     r28 = r4;
@@ -25,6 +24,7 @@ __vector4 fn_823C6D90(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r3 = (unsigned int)fn_823CB830(r3, r4, r5);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (44))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (576))));
+    r11 = ((r11 >> 5) & 0x00000001u);
     r11 = r11 + (161);
     r11 = (r11 << 2);
     r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));

@@ -6,12 +6,11 @@ extern float lbl_8200DFF4;
 extern double lbl_8207F710;
 extern float lbl_8207F718;
 
-double fn_82A0F0D0(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9)
+double fn_82A0F0D0(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[128];
+    unsigned int r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f5, f6, f7, f8, f9, f10, f11, f12, f13;
 
     r11 = (unsigned int)&lbl_8207F718;
     *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
@@ -29,16 +28,20 @@ double fn_82A0F0D0(unsigned int r3, unsigned int r4, unsigned int r5, double f1,
     r7 = (unsigned int)&lbl_8207F710;
     r6 = r10 + r11;
     r29 = r5;
+    r5 = (r6 & 0xFFFFFFFFu);
     r31 = r3;
     f1 = (double)(*(const double *)((&lbl_8207F710)));
     r30 = r4;
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r5);
-    r3 = (unsigned int)tan();
+    r3 = (unsigned int)tan(r5);
+    r4 = (r29 & 0xFFFFFFFFu);
     f0 = (double)(*(const double *)((stack + (80))));
+    r3 = (r30 & 0xFFFFFFFFu);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r4);
     f11 = (double)(*(const double *)((stack + (80))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r3);
     f10 = (double)(*(const double *)((stack + (80))));
+    f9 = (double)(__int64)(f0);
     f8 = ((double)(float)(f1));
     f7 = (double)(*(const float *)(((char *)(r31) + (96))));
     *(float *)(((char *)(r31) + (32))) = (float)(f7);
@@ -51,7 +54,9 @@ double fn_82A0F0D0(unsigned int r3, unsigned int r4, unsigned int r5, double f1,
     *(float *)(((char *)(r31) + (36))) = (float)(f12);
     *(float *)(((char *)(r31) + (64))) = (float)(f6);
     *(float *)(((char *)(r31) + (68))) = (float)(f12);
+    f3 = (double)(__int64)(f11);
     f2 = (double)(float)(f4 * f0);
+    f1 = (double)(__int64)(f10);
     f13 = ((double)(float)(f3));
     f11 = (double)(float)(f2 / f8);
     *(float *)(((char *)(r31) + (8))) = (float)(f11);

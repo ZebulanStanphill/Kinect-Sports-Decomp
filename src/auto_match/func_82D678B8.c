@@ -6,12 +6,11 @@ extern unsigned int lbl_8323B4A0[];
 
 unsigned int fn_82D678B8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r10, r11, r27, r28, r29, r30, r31;
+    double f0, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_8323B4A0;
     r31 = r4;

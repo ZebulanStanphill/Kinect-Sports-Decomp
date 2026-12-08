@@ -10,10 +10,10 @@ extern unsigned int lbl_821CA45C[];
 
 double fn_824186B0(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
+    __declspec(align(16)) unsigned char stack_buf[272];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r30, r31;
+    double f1;
     __vector4 v0, v1, v2, v8, v9, v10, v11, v12, v13;
 
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));

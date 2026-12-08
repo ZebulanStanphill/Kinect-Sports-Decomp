@@ -2,10 +2,10 @@
 
 void fn_82D10D20(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0;
+    unsigned int r8, r9, r10, r11;
+    double f0;
     __vector4 v0, v10, v11, v12, v13;
 
     if (((r7) != (0))) goto L_82D10D2C;

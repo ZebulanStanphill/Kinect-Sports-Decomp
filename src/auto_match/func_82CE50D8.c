@@ -2,7 +2,7 @@
 
 void fn_82CE50D8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r10 = 0, r11 = 0;
+    unsigned int r10, r11;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13;
 
     v0 = *(const __vector4 *)(r5);

@@ -1,15 +1,19 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vupkhsh(__vector4 a);
+__vector4 __vupklsh(__vector4 a);
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+
 extern float lbl_820FDB00;
 
-__vector4 fn_82C8DC88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4)
+__vector4 fn_82C8DC88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f9, f10, f11, f12, f13;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (288))));
     if (((r11) == (0))) goto L_82C8E214;
@@ -125,7 +129,9 @@ L_82C8DE34:
     f0 = (double)(*(const double *)((stack + (-64))));
     *(unsigned __int64 *)((stack + (-64))) = (unsigned __int64)(r5);
     f13 = (double)(*(const double *)((stack + (-64))));
+    f11 = (double)(__int64)(f0);
     r8 = (unsigned int)&lbl_820FDB00;
+    f12 = (double)(__int64)(f13);
     r30 = (unsigned int)&lbl_820FDB00;
     r8 = ((unsigned int)stack) + (-64);
     f9 = ((double)(float)(f11));
@@ -173,6 +179,8 @@ L_82C8DECC:
     v60 = __vctsxs(v7, 0x0);
     v59 = __vctsxs(v9, 0x0);
     v58 = __vctsxs(v10, 0x0);
+    v4 = __vpkswss(v59, v60);
+    v3 = __vpkswss(v58, v61);
     v2 = __vsrah(v4, v12);
     v1 = __vsrah(v3, v12);
     *(__vector4 *)(r8) = v57;
@@ -216,9 +224,17 @@ L_82C8DFA4:
     v2 = __vsubshs(v6, v10);
     v1 = __vsubshs(v5, v10);
     v31 = __vsubshs(v4, v10);
+    v56 = __vupklsh(v3);
+    v55 = __vupklsh(v2);
+    v54 = __vupkhsh(v2);
+    v53 = __vupkhsh(v3);
+    v52 = __vupklsh(v31);
     v2 = __vcfsx(v56, 0x0);
+    v51 = __vupkhsh(v31);
     v3 = __vcfsx(v55, 0x0);
+    v50 = __vupklsh(v1);
     v4 = __vcfsx(v54, 0x0);
+    v49 = __vupkhsh(v1);
     v5 = __vcfsx(v53, 0x0);
     v6 = __vcfsx(v52, 0x0);
     v7 = __vcfsx(v51, 0x0);
@@ -240,7 +256,11 @@ L_82C8DFA4:
     v43 = __vctsxs(v7, 0x0);
     v42 = __vctsxs(v8, 0x0);
     v41 = __vctsxs(v9, 0x0);
+    v30 = __vpkswss(v46, v47);
+    v29 = __vpkswss(v45, v48);
+    v28 = __vpkswss(v43, v44);
     v27 = __vsrah(v30, v12);
+    v26 = __vpkswss(v41, v42);
     v25 = __vsrah(v29, v12);
     v24 = __vsrah(v28, v12);
     v23 = __vsrah(v26, v12);
@@ -294,9 +314,17 @@ L_82C8E0F0:
     v31 = __vsubshs(v4, v10);
     v34 = v3;
     v33 = v2;
+    v62 = __vupklsh(v1);
+    v61 = __vupklsh(v31);
+    v60 = __vupkhsh(v31);
+    v59 = __vupkhsh(v1);
+    v32 = __vupklsh(v34);
     v4 = __vcfsx(v62, 0x0);
+    v63 = __vupklsh(v33);
     v5 = __vcfsx(v61, 0x0);
+    v58 = __vupkhsh(v33);
     v6 = __vcfsx(v60, 0x0);
+    v57 = __vupkhsh(v34);
     v7 = __vcfsx(v59, 0x0);
     v2 = __vcfsx(v32, 0x0);
     v3 = __vcfsx(v63, 0x0);
@@ -318,7 +346,11 @@ L_82C8E0F0:
     v55 = __vctsxs(v3, 0x0);
     v50 = __vctsxs(v8, 0x0);
     v49 = __vctsxs(v9, 0x0);
+    v30 = __vpkswss(v52, v53);
+    v29 = __vpkswss(v51, v54);
+    v28 = __vpkswss(v50, v55);
     v26 = __vsrah(v30, v12);
+    v27 = __vpkswss(v49, v56);
     v25 = __vsrah(v29, v12);
     v24 = __vsrah(v28, v12);
     v23 = __vsrah(v27, v12);

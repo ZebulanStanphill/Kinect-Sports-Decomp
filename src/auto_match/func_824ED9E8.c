@@ -21,10 +21,9 @@ extern float ltcg_pool_0_0f;
 
 unsigned int fn_824ED9E8(double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[720];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[464];
+    unsigned int r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v126, v127;
 
     r12 = ((unsigned int)stack) + (-104);
@@ -231,6 +230,7 @@ L_824EDBB0:
     r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
     r7 = 1;
     r6 = 0x00040000u;
+    r28 = (unsigned int)((unsigned __int64)r7 << 37);
     r7 = 0x00020000u;
     r30 = r6 | 0x200u;
     r29 = r7 | 0x800u;
@@ -241,6 +241,7 @@ L_824EDBB0:
     r25 = (r5 & 0x7u);
     r9 = 1;
     r4 = 1;
+    r24 = ((r3 >> 2) & 0x00000001u);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12024))));
     r7 = (r7 & 0xFFFFFFF8u);
@@ -248,9 +249,11 @@ L_824EDBB0:
     r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12028))));
     r27 = (r6 & 0x1Fu);
     r23 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12036))));
+    r26 = ((r26 >> 3) & 0x00000001u);
     r22 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12052))));
     r21 = (r5 >> 31);
     *(unsigned int *)(((char *)(r11) + (10568))) = (unsigned int)(r7);
+    r20 = ((r6 >> 8) & 0x0000001Fu);
     r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (16))));
     r11 = r11 | 0x40u;
     *(unsigned __int64 *)(((char *)(r8) + (16))) = (unsigned __int64)(r11);

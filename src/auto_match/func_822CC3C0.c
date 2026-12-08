@@ -16,10 +16,10 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_822CC3C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
+    __declspec(align(16)) unsigned char stack_buf[384];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f13, f29, f30, f31;
     __vector4 v0, v1, v7, v8, v9, v10, v11, v12, v13, v67, v77;
 
     *(double *)((stack + (-88))) = (double)(f29);
@@ -38,6 +38,7 @@ __vector4 fn_822CC3C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r11 = (unsigned int)(*(const unsigned int *)((&lbl_831D143C)));
     *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (128))));
+    f0 = (double)(__int64)(f0);
     f0 = ((double)(float)(f0));
     f30 = (double)(float)(f1 / f0);
     *(float *)((stack + (128))) = (float)(f30);
@@ -48,6 +49,7 @@ __vector4 fn_822CC3C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r3 = ((unsigned int)stack) + (144);
     *(unsigned __int64 *)((stack + (112))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (112))));
+    f0 = (double)(__int64)(f0);
     v1 = *(const __vector4 *)(r28);
     f0 = ((double)(float)(f0));
     f29 = (double)(float)(f1 / f0);
@@ -108,7 +110,6 @@ L_822CC52C:
 L_822CC530:
     if (((r25) != (1))) goto L_822CC56C;
     r11 = (unsigned int)&lbl_83296BE0;
-    r11 = (unsigned int)&lbl_83296BE0;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (336))));
     if (((r10) == (0))) goto L_822CC558;
     r10 = 304;
@@ -144,7 +145,6 @@ L_822CC56C:
     f0 = (f0 < 0.0 ? -f0 : f0);
     if (((f13) <= (f0))) goto L_822CC5E0;
     f13 = (double)(float)(f0 / f13);
-    r11 = (unsigned int)&lbl_821CA45C;
     r11 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)(((char *)(r11) + (4))));
     f0 = (double)(float)(f0 - f13);

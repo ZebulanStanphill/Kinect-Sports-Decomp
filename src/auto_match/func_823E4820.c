@@ -10,18 +10,18 @@ extern double lbl_821954B0;
 extern float lbl_831DF1B0;
 extern float ltcg_pool_0_0f;
 
-double fn_823E4820(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
+double fn_823E4820(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r11, r12, r27, r28, r29, r30, r31;
+    double f0, f1, f12, f13;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v31;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
     r9 = (r4 << 2);
     r12 = 224;
     *(__vector4 *)(stack + (224)) = v1;
+    r29 = ((r10 >> 5) & 0x00000001u);
     r30 = r3;
     r10 = (r29 << 2);
     r11 = (unsigned int)(*(const unsigned int *)((r11)));
@@ -119,7 +119,6 @@ L_823E4950:
     v0 = __vmaddfp(v11, v10, v0);
     *(__vector4 *)(r7) = v0;
     if (((r10) == (0))) goto L_823E49E4;
-    r10 = (unsigned int)&lbl_821954B0;
     r10 = (unsigned int)&lbl_821954B0;
     f0 = (double)(*(const float *)(((char *)(r10) + (1256))));
     goto L_823E49E8;

@@ -4,12 +4,12 @@ extern unsigned int lbl_8323B330[];
 
 __vector4 fn_82D33BC0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r11 = (r5 << 1);
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
@@ -62,6 +62,7 @@ L_82D33C2C:
     if (((f13) < (f0))) goto L_82D33C9C;
     r9 = 0;
 L_82D33C9C:
+    r9 = ((r9 >> 5) & 0x00000001u);
     r8 = r9 + (8);
     r4 = (r8 << 2);
     r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r11))));
@@ -154,6 +155,7 @@ L_82D33DEC:
     v6 = __vand(v8, v7);
     v5 = __vor(v6, v12);
     v4 = __vcmpequwR(v5, v9, &cr6);
+    r6 = ((r7 >> 7) & 0x00000001u);
     if (((r6) != (0))) goto L_82D33E74;
     v0 = __vminfp(v0, v10);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (40))));

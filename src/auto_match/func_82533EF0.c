@@ -14,12 +14,11 @@ extern unsigned int lbl_83280B88[];
 
 __vector4 fn_82533EF0(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f1;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v68, v72, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_83280B88;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
@@ -47,7 +46,8 @@ __vector4 fn_82533EF0(unsigned int r3)
 L_82533F6C:
     r3 = r28 + (132);
     r3 = (unsigned int)stricmp(r3, r4, r5);
-    if (((r3) == (0))) goto L_82533FF8;
+    r11 = ((r11 >> 5) & 0x00000001u);
+    if (((r11) == (0))) goto L_82533FF8;
     r11 = 48;
     r4 = ((unsigned int)stack) + (160);
     r3 = r28;

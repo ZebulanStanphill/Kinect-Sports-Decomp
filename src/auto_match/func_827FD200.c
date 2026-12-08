@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern int __restvmx_124();
 extern void fn_827F6950();
 extern void fn_827F6960();
@@ -8,10 +10,10 @@ extern int fn_828116B8();
 
 void fn_827FD200(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
+    __declspec(align(16)) unsigned char stack_buf[368];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f31 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r27, r28, r29, r30, r31;
+    double f31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v124, v125, v126, v127;
 
     *(double *)((stack + (-56))) = (double)(f31);
@@ -35,8 +37,12 @@ void fn_827FD200(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
     r3 = r28;
     fn_827F6950(r3, r4);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    __dcbt((int)(0), (const void *)(r11));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    __dcbt((int)(0), (const void *)(r10));
     r9 = 128;
+    __dcbt((int)(r11), (const void *)(r9));
+    __dcbt((int)(r10), (const void *)(r9));
     r9 = ((unsigned int)stack) + (96);
     *(float *)((stack + (108))) = (float)(f31);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
@@ -53,7 +59,9 @@ L_827FD2B0:
     if (((r31) < (128))) goto L_827FD2CC;
     r31 = r31 + (-128);
     r9 = 256;
+    __dcbt((int)(r11), (const void *)(r9));
     r11 = 256;
+    __dcbt((int)(r10), (const void *)(r11));
 L_827FD2CC:
     r4 = r28;
     r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
@@ -111,6 +119,8 @@ L_827FD3A4:
     if (((r31) < (128))) goto L_827FD3BC;
     r31 = r31 + (-128);
     r9 = 256;
+    __dcbt((int)(r11), (const void *)(r9));
+    __dcbt((int)(r10), (const void *)(r9));
 L_827FD3BC:
     r4 = r28;
     v126 = *(const __vector4 *)(r11);

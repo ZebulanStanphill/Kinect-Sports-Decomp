@@ -22,10 +22,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_823E4440(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
+    __declspec(align(16)) unsigned char stack_buf[480];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r10, r11, r12, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f29, f30, f31;
     __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v77, v122, v123, v124, v125, v126, v127;
 
     *(double *)((stack + (-120))) = (double)(f29);
@@ -39,7 +39,7 @@ void fn_823E4440(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r8 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (32))));
     r28 = (r11 << 2);
     r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r27 = (((r9 << 29) | (r9 >> 3)) & 0x00000004u);
+    r27 = ((((r9 << 29) | (r9 >> 3))) & 0x00000004u);
     r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r10))));
     r29 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r10))));
     r10 = (unsigned int)&lbl_821AC494;

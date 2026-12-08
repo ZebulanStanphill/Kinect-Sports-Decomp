@@ -1,14 +1,14 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbf(int offset, const void *base);
+
 extern void fn_825330A8();
 extern int fn_82630B08();
 extern unsigned int lbl_8320A898[];
 
 __vector4 fn_825331A8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v26, v27, v28, v29, v30, v31;
 
     r31 = r3;
@@ -144,6 +144,7 @@ L_825333A4:
     r10 = r10 + r4;
     goto L_825333CC;
 L_825333C4:
+    __dcbf((int)(0), (const void *)(r11));
     r11 = r11 + (128);
 L_825333CC:
     if (((r11) < (r10))) goto L_825333C4;
@@ -157,6 +158,7 @@ L_825333E8:
     r10 = r10 + r4;
     goto L_82533404;
 L_825333FC:
+    __dcbf((int)(0), (const void *)(r11));
     r11 = r11 + (128);
 L_82533404:
     if (((r11) < (r10))) goto L_825333FC;

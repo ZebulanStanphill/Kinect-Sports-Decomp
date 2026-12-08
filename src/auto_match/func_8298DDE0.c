@@ -22,10 +22,9 @@ extern unsigned int lbl_82196582[];
 
 void fn_8298DDE0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[320];
+    unsigned int r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r14 = 0;
     r26 = r3;
@@ -159,7 +158,7 @@ L_8298E030:
     if (((r15) == (0))) goto L_8298E048;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (24))));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r11 = (r11 & 0x00000040u);
+    r11 = ((r11) & 0x00000040u);
     if (((r11) == (0))) goto L_8298E22C;
 L_8298E048:
     if (((r25) == (0))) goto L_8298E224;
@@ -199,7 +198,7 @@ L_8298E0CC:
     *(unsigned int *)((r22)) = (unsigned int)(r3);
     if (((r3) == (0))) goto L_8298E408;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (44))));
-    r11 = (r11 & 0x00000010u);
+    r11 = ((r11) & 0x00000010u);
     if (((r11) == (0))) goto L_8298E174;
     r6 = 0;
     r5 = r29;
@@ -237,7 +236,7 @@ L_8298E134:
     *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r3);
 L_8298E174:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (44))));
-    r11 = (r11 & 0x00000020u);
+    r11 = ((r11) & 0x00000020u);
     if (((r11) == (0))) goto L_8298E20C;
     r4 = r29;
     r3 = r26;
@@ -291,6 +290,7 @@ L_8298E240:
     fn_82930318(r3);
     if (((r3) == (0))) goto L_8298E2B4;
     r9 = r18;
+    r11 = ((r11 >> 5) & 0x00000001u);
     r8 = 1;
     r11 = r11 ^ 0x1u;
     r7 = 0;

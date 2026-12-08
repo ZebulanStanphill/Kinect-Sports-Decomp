@@ -4,15 +4,15 @@ extern unsigned int lbl_8209AB20[];
 extern unsigned int lbl_821CE890[];
 extern float lbl_83248A10;
 
-void fn_82E6BEC8(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10)
+void fn_82E6BEC8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r30, r31;
+    double f0, f9, f10, f11, f12, f13;
     __vector4 v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
     *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
@@ -49,6 +49,7 @@ L_82E6BEF0:
     r11 = r5;
     *(unsigned __int64 *)((stack + (-48))) = (unsigned __int64)(r11);
     f11 = (double)(*(const double *)((stack + (-48))));
+    f10 = (double)(__int64)(f11);
     f9 = ((double)(float)(f10));
     *(float *)((stack + (-48))) = (float)(f9);
     *(float *)((stack + (-44))) = (float)(f9);

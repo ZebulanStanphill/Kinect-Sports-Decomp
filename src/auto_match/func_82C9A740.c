@@ -1,5 +1,7 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_82C4E470();
 extern int fn_82C4E5E8();
 extern void fn_82C565B0();
@@ -19,10 +21,9 @@ extern int fn_82CBB638();
 
 void fn_82C9A740(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[800];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[544];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r31 = r3;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3776))));
@@ -205,6 +206,7 @@ L_82C9A9E8:
     r24 = (unsigned int)(*(const unsigned int *)((stack + (200))));
     r21 = (unsigned int)(*(const unsigned int *)((stack + (208))));
     r20 = (unsigned int)(*(const unsigned int *)((stack + (204))));
+    r18 = ((r5 >> 5) & 0x00000001u);
     *(unsigned int *)(((char *)(r31) + (344))) = (unsigned int)(r7);
     if (((r8) == (0))) goto L_82C9ABAC;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (21968))));
@@ -223,7 +225,9 @@ L_82C9A9E8:
 L_82C9AA6C:
     if (((r11) == (0))) goto L_82C9AAAC;
     r9 = (unsigned int)(*(const unsigned __int64 *)((r30)));
+    r8 = (r11 & 0xFFFFFFFFu);
     r7 = r10 - r11;
+    r6 = (unsigned int)((unsigned __int64)r9 << (r8 & 63));
     r28 = r28 - r11;
     *(unsigned __int64 *)((r30)) = (unsigned __int64)(r6);
     *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r7);
@@ -236,7 +240,9 @@ L_82C9AA9C:
     if (((r28) > (r11))) goto L_82C9AA6C;
 L_82C9AAAC:
     r11 = (unsigned int)(*(const unsigned __int64 *)((r30)));
+    r9 = (r28 & 0xFFFFFFFFu);
     r8 = r10 - r28;
+    r7 = (unsigned int)((unsigned __int64)r11 << (r9 & 63));
     *(unsigned __int64 *)((r30)) = (unsigned __int64)(r7);
     *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r8);
     if (((int)(r8) >= (int)(0))) goto L_82C9AAD0;
@@ -313,21 +319,27 @@ L_82C9ABE8:
     r11 = (unsigned int)((int)r8 * (int)r9);
     r7 = r11 + (32);
     r6 = (r7 << 2);
+    __dcbt((int)(r24), (const void *)(r6));
     r11 = ((r30 << 2) & 0x0000001Cu);
     r5 = r11 + (1);
     r10 = (unsigned int)((int)r5 * (int)r9);
     r3 = r10 + (128);
+    __dcbt((int)(r24), (const void *)(r3));
     r10 = r11 + (2);
     r10 = (unsigned int)((int)r10 * (int)r9);
     r8 = r10 + (128);
+    __dcbt((int)(r24), (const void *)(r8));
     r7 = r11 + (3);
     r11 = (unsigned int)((int)r7 * (int)r9);
     r6 = r11 + (128);
+    __dcbt((int)(r24), (const void *)(r6));
     r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (208))));
     r3 = (r30 & 0xFu);
     r10 = r21 + r25;
     r11 = (unsigned int)((int)r3 * (int)r5);
     r11 = r11 + (128);
+    __dcbt((int)(r10), (const void *)(r11));
+    __dcbt((int)(r20), (const void *)(r11));
     r6 = r26;
     *(unsigned int *)(((char *)(r31) + (328))) = (unsigned int)(r29);
     r5 = r30;
@@ -340,13 +352,14 @@ L_82C9ABE8:
     r5 = r26;
     r4 = r30;
     r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r9 = (r10 & 0x00000700u);
+    r9 = ((r10) & 0x00000700u);
+    r27 = ((r8 >> 5) & 0x00000001u);
     r6 = r27;
     r3 = (unsigned int)fn_82CB9AB8(r3, r4, r5);
     r4 = (unsigned int)(*(const unsigned int *)((stack + (176))));
     if (((r27) == (0))) goto L_82C9AE98;
     r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (r11 & 0x40000000u);
+    r10 = ((r11) & 0x40000000u);
     if (((r10) != (r14))) goto L_82C9AE64;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (136))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1784))));
@@ -654,7 +667,7 @@ L_82C9B160:
     r10 = (unsigned int)(*(const unsigned int *)((r9)));
     r5 = (r6 << 1);
     r4 = (unsigned int)(*(const unsigned short *)(((const char *)(r5) + (int)(r7))));
-    r7 = (r10 & 0xFFFDFFFFu);
+    r7 = ((r10) & 0xFFFDFFFFu);
     if (((r4) == (16384))) goto L_82C9B18C;
     r7 = r10 | 0x20000u;
 L_82C9B18C:

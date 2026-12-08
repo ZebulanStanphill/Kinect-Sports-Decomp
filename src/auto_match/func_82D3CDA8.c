@@ -7,10 +7,9 @@ extern unsigned int lbl_8323B4A0[];
 
 __vector4 fn_82D3CDA8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r10, r11, r27, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v127;
 
     r28 = (unsigned int)&lbl_8323B4A0;
@@ -78,16 +77,16 @@ L_82D3CE04:
     *(__vector4 *)(r11) = v18;
     r4 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     *(__vector4 *)(r8) = v17;
-    r11 = (r4 & 0x0000000Eu);
+    r11 = ((r4) & 0x0000000Eu);
     r3 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     *(__vector4 *)(r9) = v16;
     r9 = (unsigned int)(*(const unsigned int *)((stack + (96))));
     *(__vector4 *)(r7) = v15;
-    r10 = (r3 & 0x0000000Eu);
+    r10 = ((r3) & 0x0000000Eu);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r3 = (r8 & 0x0000000Eu);
+    r3 = ((r8) & 0x0000000Eu);
     r7 = (r10 & r11);
-    r5 = (r9 & 0x0000000Eu);
+    r5 = ((r9) & 0x0000000Eu);
     if (((r7) != (0))) goto L_82D3D064;
     r9 = (r3 & r5);
     if (((r9) != (0))) goto L_82D3D064;

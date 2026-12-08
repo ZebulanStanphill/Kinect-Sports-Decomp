@@ -5,9 +5,7 @@ extern unsigned int lbl_83157100[];
 
 void fn_82837DF0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r11 = 0x1A200000u;
     r9 = r3;
@@ -125,6 +123,7 @@ L_82837FB8:
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = (r8 >> 2);
     r8 = (r7 & 0xFFFFFFF8u);
+    r7 = ((r10 >> 3) & 0x0000001Fu);
     r10 = ((r10 << 5) & 0x000000E0u);
     r11 = (r11 >> 3);
     r23 = (r8 | r7);
@@ -180,6 +179,7 @@ L_82838090:
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = (r8 >> 2);
     r8 = (r7 & 0xFFFFFFF8u);
+    r7 = ((r10 >> 3) & 0x0000001Fu);
     r10 = ((r10 << 5) & 0x000000E0u);
     r11 = (r11 >> 3);
     r24 = (r8 | r7);
@@ -231,6 +231,7 @@ L_82838158:
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = (r8 >> 2);
     r8 = (r7 & 0xFFFFFFF8u);
+    r7 = ((r10 >> 3) & 0x0000001Fu);
     r10 = ((r10 << 5) & 0x000000E0u);
     r11 = (r11 >> 3);
     r5 = (r8 | r7);
@@ -288,9 +289,11 @@ L_82838250:
     r8 = (r8 >> 3);
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = r7 & 0xF9u;
+    r7 = ((r8 >> 2) & 0x0000003Fu);
     r8 = ((r8 << 5) & 0x000000E0u);
     r10 = (r10 | r7);
     r11 = (r11 >> 3);
+    r10 = ((r10 >> 1) & 0x0000007Fu);
     r5 = (r8 | r11);
     r4 = r10 | 0x80u;
     if (((int)(r6) <= (int)(0))) goto L_828384EC;
@@ -325,6 +328,7 @@ L_828382E4:
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = (r8 >> 2);
     r8 = (r7 & 0xFFFFFFF8u);
+    r7 = ((r10 >> 3) & 0x0000001Fu);
     r10 = ((r10 << 5) & 0x000000E0u);
     r11 = (r11 >> 3);
     r5 = (r8 | r7);
@@ -422,6 +426,7 @@ L_82838464:
     r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r10 = (r8 >> 3);
     r8 = (r7 & 0xFFFFFFFCu);
+    r7 = ((r10 >> 3) & 0x0000001Fu);
     r10 = ((r10 << 5) & 0x000000E0u);
     r11 = (r11 >> 3);
     r5 = (r8 | r7);

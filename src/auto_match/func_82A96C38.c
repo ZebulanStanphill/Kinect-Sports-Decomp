@@ -5,12 +5,12 @@ extern int __u64tod();
 
 void fn_82A96C38(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
+    __declspec(align(16)) unsigned char stack_buf[576];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13, f30, f31;
     __vector4 v63, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-120))) = (double)(f30);
     *(double *)((stack + (-112))) = (double)(f31);
@@ -85,11 +85,15 @@ L_82A96D44:
     *(__vector4 *)(r10) = v126;
     r11 = (r30 << (r11 & 31));
     r9 = r11 + (-1);
+    r11 = (r11 & 0xFFFFFFFFu);
+    r10 = (r9 & 0xFFFFFFFFu);
     *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (104))));
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (96))));
+    f0 = (double)(__int64)(f0);
     r11 = ((unsigned int)stack) + (224);
+    f13 = (double)(__int64)(f13);
     r10 = ((unsigned int)stack) + (192);
     f0 = ((double)(float)(f0));
     r9 = ((unsigned int)stack) + (112);
@@ -111,7 +115,9 @@ L_82A96D44:
     v63 = *(const __vector4 *)(r10);
     goto L_82A96EC0;
 L_82A96DFC:
+    r11 = (r10 & 0xFFFFFFFFu);
     r10 = ((unsigned int)stack) + (144);
+    r11 = (unsigned int)((unsigned __int64)r30 << (r11 & 63));
     r3 = r11 + (-1);
     *(__vector4 *)(r10) = v63;
     r3 = (unsigned int)__u64tod(r3);
@@ -142,9 +148,11 @@ L_82A96E70:
     r10 = ((unsigned int)stack) + (208);
     *(__vector4 *)(r10) = v126;
     r11 = (r30 << (r11 & 31));
+    r11 = (r11 & 0xFFFFFFFFu);
     r10 = ((unsigned int)stack) + (208);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
     f0 = (double)(*(const double *)((stack + (80))));
+    f0 = (double)(__int64)(f0);
     r11 = ((unsigned int)stack) + (208);
     f0 = ((double)(float)(f0));
     f0 = (-f0);

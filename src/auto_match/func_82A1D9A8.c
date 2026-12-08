@@ -1,10 +1,12 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbz(int offset, void *base);
+
 void fn_82A1D9A8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
     __vector4 v0, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (r4 & 0xFFu);
     r10 = r3;
@@ -13,6 +15,7 @@ void fn_82A1D9A8(unsigned int r3, unsigned int r4, unsigned int r5)
     if (((r30) == (0))) goto L_82A1DAA0;
     ctr = r30;
 L_82A1D9D0:
+    __dcbz((int)(0), (void *)(r10));
     r10 = r10 + (128);
     if (--ctr != 0) goto L_82A1D9D0;
     return;
@@ -33,6 +36,7 @@ L_82A1D9F0:
     ctr = r10;
     r10 = (r11 << 7);
 L_82A1DA20:
+    __dcbz((int)(r3), (void *)(r10));
     r11 = r11 + (1);
     r10 = (r11 << 7);
     if (--ctr != 0) goto L_82A1DA20;
@@ -53,6 +57,7 @@ L_82A1DA60:
     if (((r10) >= (r30))) goto L_82A1DA78;
     r29 = r11 + (-32);
     r28 = 128;
+    __dcbz((int)(r29), (void *)(r28));
 L_82A1DA78:
     *(__vector4 *)(r11) = v0;
     *(__vector4 *)(((const char *)(r11) + (int)(r31))) = v0;

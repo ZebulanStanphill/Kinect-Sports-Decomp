@@ -12,10 +12,10 @@ extern unsigned int lbl_831D18A8[];
 
 double fn_8236A6E8(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
+    __declspec(align(16)) unsigned char stack_buf[336];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f31 = 0.0;
+    unsigned int r5, r6, r7, r8, r10, r11, r12, r29, r30, r31;
+    double f1, f2, f3, f4, f5, f31;
     __vector4 v0, v8, v9, v10, v12, v13;
 
     *(double *)((stack + (-40))) = (double)(f31);

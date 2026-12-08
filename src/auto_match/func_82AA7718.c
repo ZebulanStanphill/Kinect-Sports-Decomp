@@ -1,14 +1,16 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+void __dcbz(int offset, void *base);
+
 extern int fn_82AA75B8();
 
 void fn_82AA7718(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v7, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r31 = (r5 >> 16);
     r10 = 0x00010000u;
@@ -115,7 +117,9 @@ L_82AA7878:
 L_82AA78AC:
     if (((r31) < (128))) goto L_82AA7954;
 L_82AA78B4:
+    __dcbz((int)(0), (void *)(r11));
     r9 = (r27 << 1);
+    __dcbt((int)(r10), (const void *)(r9));
     r31 = r31 + (-128);
     r9 = (unsigned int)(*(const unsigned int *)((stack + (112))));
     r8 = (unsigned int)(*(const unsigned int *)((stack + (116))));

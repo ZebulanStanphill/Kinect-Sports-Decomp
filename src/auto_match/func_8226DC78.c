@@ -27,12 +27,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8226DC78(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[1184];
+    __declspec(align(16)) unsigned char stack_buf[1056];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v28, v29, v30, v31, v67, v75, v77, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-176))) = (double)(f29);
     *(double *)((stack + (-168))) = (double)(f30);
@@ -93,13 +93,17 @@ L_8226DD70:
     f0 = (double)(*(const float *)(((char *)(r11) + (12832))));
     r10 = 1664;
     f12 = (double)(*(const float *)(((char *)(r11) + (12824))));
+    f0 = (double)(int)(f0);
     f13 = (double)(*(const float *)(((char *)(r11) + (12836))));
+    f12 = (double)(int)(f12);
     *(double *)((stack + (120))) = (double)(f0);
     r9 = (unsigned int)(*(const unsigned int *)((stack + (124))));
     f0 = (double)(*(const float *)(((char *)(r11) + (12828))));
+    f13 = (double)(int)(f13);
     *(double *)((stack + (120))) = (double)(f12);
     r25 = (unsigned int)(*(const unsigned int *)((stack + (124))));
     *(double *)((stack + (144))) = (double)(f13);
+    f0 = (double)(int)(f0);
     *(double *)((stack + (120))) = (double)(f0);
     *(unsigned int *)((stack + (144))) = (unsigned int)(r10);
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10548))));
@@ -111,6 +115,7 @@ L_8226DD70:
     *(unsigned int *)((stack + (152))) = (unsigned int)(r30);
     r5 = 0x1A220000u;
     *(unsigned int *)((stack + (148))) = (unsigned int)(r7);
+    r10 = ((r10 >> 2) & 0x00000001u);
     *(unsigned int *)((stack + (156))) = (unsigned int)(r30);
     r5 = r5 | 0x197u;
     r7 = ((unsigned int)stack) + (144);

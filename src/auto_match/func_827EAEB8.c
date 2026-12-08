@@ -1,19 +1,28 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_8201DCD0[];
 
 __vector4 fn_827EAEB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v25, v26, v27, v28, v29, v30, v31, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = r3 + (72);
+    __dcbt((int)(0), (const void *)(r10));
     r11 = (unsigned int)&lbl_8201DCD0;
     r8 = (unsigned int)&lbl_8201DCD0;
+    __dcbt((int)(0), (const void *)(r8));
+    __dcbt((int)(0), (const void *)(r4));
     r11 = 128;
+    __dcbt((int)(r4), (const void *)(r11));
     r11 = 256;
+    __dcbt((int)(r4), (const void *)(r11));
+    __dcbt((int)(0), (const void *)(r5));
     r11 = 128;
+    __dcbt((int)(r5), (const void *)(r11));
     r11 = 12;
     v13 = *(const __vector4 *)(r8);
     r9 = r3 + (88);
@@ -74,22 +83,30 @@ __vector4 fn_827EAEB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r10 = (r10 >> 2);
     r8 = r7 - r5;
     r10 = r10 + (1);
+    v55 = __vslw(v6, v6);
     ctr = r10;
 L_827EAFF0:
     r10 = (unsigned int)((int)r9 >> 3);
+    r10 = r10;
     r10 = (r10 << 3);
     r10 = r9 - r10;
     if (((r10) != (0))) goto L_827EB01C;
     r10 = 128;
+    __dcbt((int)(r4), (const void *)(r10));
     r10 = 256;
+    __dcbt((int)(r4), (const void *)(r10));
     r10 = 384;
+    __dcbt((int)(r4), (const void *)(r10));
 L_827EB01C:
     r10 = (unsigned int)((int)r9 >> 5);
+    r10 = r10;
     r10 = (r10 << 5);
     r10 = r9 - r10;
     if (((r10) != (0))) goto L_827EB040;
     r10 = 128;
+    __dcbt((int)(r11), (const void *)(r10));
     r10 = 256;
+    __dcbt((int)(r11), (const void *)(r10));
 L_827EB040:
     r10 = r4 + (32);
     v6 = *(const __vector4 *)(r4);

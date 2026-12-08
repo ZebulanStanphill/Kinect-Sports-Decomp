@@ -2,10 +2,10 @@
 
 void fn_82DBFFD0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r31;
+    double f0;
     __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
 
     *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);

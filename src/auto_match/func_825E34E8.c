@@ -32,10 +32,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825E34E8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6)
 {
-    __declspec(align(16)) unsigned char stack_buf[752];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[496];
+    unsigned int r7, r8, r9, r10, r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f7, f8, f9, f10, f11, f12, f13, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v61, v62, v63, v67, v71, v72, v73, v77, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-152);
@@ -106,6 +105,7 @@ L_825E3568:
     r24 = r25 + (1040);
     v0 = *(const __vector4 *)(((const char *)(r25) + (672)));
     *(__vector4 *)(r24) = v0;
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f13 = (f11 - f13);
     f13 = (f13 * f27);
@@ -140,12 +140,14 @@ L_825E3678:
     f11 = (double)(float)(f31 - f11);
     f10 = (double)(float)(f10 * f28);
     f7 = (double)(float)(f7 * f30);
+    f6 = (double)(__int64)(f6);
     f6 = ((double)(float)(f6));
     f10 = (f10 - f6);
     f10 = (f10 * f27);
     f10 = ((double)(float)(f10));
     f10 = (double)(float)(f10 * f9);
     f10 = (double)(float)(f10 * f28);
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f10 = (f10 - f9);
     f10 = (f10 * f27);
@@ -154,6 +156,7 @@ L_825E3678:
     f11 = (double)(float)(f11 * f26);
     f11 = (double)(float)(f11 * f28);
     f13 = (f11 - f13);
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f13 = (f11 - f13);
     f13 = (f13 * f27);
@@ -243,12 +246,14 @@ L_825E37EC:
     f13 = (double)(float)(f11 * f22);
     f0 = (double)(float)(f0 * f28);
     f13 = (double)(float)(f13 * f25);
+    f11 = (double)(__int64)(f11);
     f11 = ((double)(float)(f11));
     f0 = (f0 - f11);
     f0 = (f0 * f27);
     f0 = ((double)(float)(f0));
     f0 = (double)(float)(f0 - f12);
     f0 = (double)(float)(f0 * f28);
+    f11 = (double)(__int64)(f11);
     f11 = ((double)(float)(f11));
     f0 = (f0 - f11);
     f0 = (f0 * f27);
@@ -484,6 +489,7 @@ L_825E3A44:
     v61 = v28;
     v6 = *(const __vector4 *)(r17);
     v26 = __vrlimi(v26, v71, 0xe, 0);
+    v61 = __vslw(v61, v61);
     v7 = __vpermwi(v26, 177);
     v4 = __vpermwi(v26, 78);
     v25 = __vpermwi(v26, 228);

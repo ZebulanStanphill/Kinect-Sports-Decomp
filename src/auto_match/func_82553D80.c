@@ -10,10 +10,10 @@ extern float lbl_821CC0D0;
 
 __vector4 fn_82553D80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
+    __declspec(align(16)) unsigned char stack_buf[464];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f18 = 0.0, f19 = 0.0, f20 = 0.0, f21 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r11, r12, r30, r31;
+    double f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v77, v122, v123, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-24);

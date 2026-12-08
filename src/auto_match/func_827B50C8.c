@@ -1,41 +1,62 @@
-extern unsigned int *auStack_50;
-extern int fn_827B4FF0();
+#include "xdk/vectorintrinsics.h"
+
+extern void fn_827B4FF0();
 extern int memcpy();
-extern unsigned int iStack_44;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_64;
-extern unsigned int iStack_68;
 
-
-void fn_827B50C8(int param_1,unsigned __int64 param_2,int *param_3)
-
+void fn_827B50C8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-  int iVar1;
-  __int64 lVar2;
-  int aiStack_70;
-  int iStack_68;
-  int iStack_64;
-  unsigned char auStack_50 [4];
-  int iStack_4c;
-  int iStack_44;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r8, r9, r10, r11, r28, r29, r30, r31;
 
-  lVar2 = (unsigned __int64)
-          *(unsigned int *)(((unsigned int)((param_2 & 0xffffffff) >> 6) & 0x3fffffc) + *(int *)(param_1 + 0x50)) +
-          (param_2 & 0xff) * 0x1c;
-  memcpy(&aiStack_70,lVar2,0x1c);
-  memcpy(auStack_50,lVar2,0x1c);
-  iStack_64 = param_3[1];
-  aiStack_70 = *param_3 + aiStack_70;
-  iStack_68 = iStack_68 - *param_3;
-  iStack_4c = iStack_64 + iStack_4c;
-  iStack_44 = iStack_44 - iStack_64;
-  fn_827B4FF0(param_1 + 0x44,&aiStack_70);
-  fn_827B4FF0(param_1 + 0x44,auStack_50);
-  iVar1 = (int)lVar2;
-  *(int *)(iVar1 + 8) = *param_3;
-  *(int *)(iVar1 + 0xc) = param_3[1];
-  *(int *)(iVar1 + 0x10) = param_3[2];
-  *(int *)(iVar1 + 0x14) = *(int *)(param_1 + 0x44) + -2;
-  *(int *)(iVar1 + 0x18) = *(int *)(param_1 + 0x44) + -1;
-  return;
+    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (80))));
+    r9 = ((((r4 << 26) | (r4 >> 6))) & 0x03FFFFFCu);
+    r11 = (r4 & 0xFFu);
+    r30 = r3;
+    r11 = (unsigned int)((int)r11 * (28));
+    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
+    r31 = r10 + r11;
+    r28 = r5;
+    r3 = ((unsigned int)stack) + (80);
+    r5 = 28;
+    r4 = r31;
+    r3 = (unsigned int)memcpy(r3, r4, r5);
+    r3 = ((unsigned int)stack) + (112);
+    r5 = 28;
+    r4 = r31;
+    r3 = (unsigned int)memcpy(r3, r4, r5);
+    r10 = (unsigned int)(*(const unsigned int *)((r28)));
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
+    r29 = r30 + (68);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
+    r4 = ((unsigned int)stack) + (80);
+    r8 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    r9 = r10 + r9;
+    r3 = r29;
+    r10 = r8 - r10;
+    *(unsigned int *)((stack + (80))) = (unsigned int)(r9);
+    *(unsigned int *)((stack + (88))) = (unsigned int)(r10);
+    *(unsigned int *)((stack + (92))) = (unsigned int)(r11);
+    r10 = (unsigned int)(*(const unsigned int *)((stack + (116))));
+    r9 = (unsigned int)(*(const unsigned int *)((stack + (124))));
+    r10 = r11 + r10;
+    r11 = r9 - r11;
+    *(unsigned int *)((stack + (116))) = (unsigned int)(r10);
+    *(unsigned int *)((stack + (124))) = (unsigned int)(r11);
+    fn_827B4FF0(r3, r4);
+    r4 = ((unsigned int)stack) + (112);
+    r3 = r29;
+    fn_827B4FF0(r3, r4);
+    r11 = (unsigned int)(*(const unsigned int *)((r28)));
+    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
+    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
+    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (68))));
+    r11 = r11 + (-2);
+    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (68))));
+    r11 = r11 + (-1);
+    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
+    return;
 }

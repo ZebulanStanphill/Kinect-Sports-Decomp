@@ -9,12 +9,12 @@ extern unsigned int lbl_8323C6C0[];
 
 void fn_82D3E930(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12, __vector4 v13)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11;
+    double f0, f12, f13;
     __vector4 v0;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = (unsigned int)&lbl_8323C6C0;
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
@@ -92,7 +92,7 @@ L_82D3E9FC:
     v12 = __vsel(v13, v12, v10);
     __stvewx(v12, (void *)(r6), (int)(0));
     r11 = (unsigned int)(*(const unsigned int *)((stack + (-16))));
-    r10 = (((r11 << 31) | (r11 >> 1)) & 0x7FFFFFFEu);
+    r10 = ((((r11 << 31) | (r11 >> 1))) & 0x7FFFFFFEu);
     r8 = (r11 >> 2);
     r9 = (r11 & 0x3u);
     r3 = r8 + r10;

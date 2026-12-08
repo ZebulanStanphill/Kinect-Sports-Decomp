@@ -1,13 +1,15 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+
 extern unsigned int lbl_82108E90[];
 
-__vector4 fn_82CADA48(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12)
+__vector4 fn_82CADA48(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
     *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
@@ -28,13 +30,17 @@ __vector4 fn_82CADA48(unsigned int r3, unsigned int r4, unsigned int r5, __vecto
     v60 = *(const __vector4 *)(((const char *)(r5) + (240)));
     r10 = 176;
     v59 = *(const __vector4 *)(((const char *)(r5) + (224)));
+    v12 = __vpkswss(v61, v62);
     v58 = *(const __vector4 *)(((const char *)(r5) + (16)));
     r9 = 160;
+    v9 = __vpkswss(v59, v60);
     v57 = *(const __vector4 *)(((const char *)(r5) + (144)));
+    v10 = __vpkswss(v63, v58);
     v56 = *(const __vector4 *)(((const char *)(r5) + (128)));
     r8 = 112;
     v7 = __vslh(v12, v13);
     r7 = 96;
+    v6 = __vpkswss(v56, v57);
     v8 = __vadduhm(v12, v9);
     r6 = 208;
     v4 = __vslh(v10, v13);
@@ -52,7 +58,9 @@ __vector4 fn_82CADA48(unsigned int r3, unsigned int r4, unsigned int r5, __vecto
     v52 = *(const __vector4 *)(((const char *)(r5) + (96)));
     v27 = __vadduhm(v3, v4);
     v29 = __vslh(v6, v13);
+    v10 = __vpkswss(v54, v55);
     v28 = __vslh(v6, v0);
+    v6 = __vpkswss(v52, v53);
     v26 = __vadduhm(v7, v1);
     v51 = *(const __vector4 *)(((const char *)(r5) + (208)));
     v4 = __vsubuhm(v30, v8);
@@ -62,10 +70,12 @@ __vector4 fn_82CADA48(unsigned int r3, unsigned int r4, unsigned int r5, __vecto
     v24 = __vslh(v12, v0);
     v48 = *(const __vector4 *)(((const char *)(r5) + (64)));
     v23 = __vslh(v8, v13);
+    v8 = __vpkswss(v50, v51);
     v3 = __vadduhm(v28, v29);
     v12 = __vspltish(0x6);
     v1 = __vadduhm(v11, v27);
     v22 = __vadduhm(v24, v7);
+    v7 = __vpkswss(v48, v49);
     v21 = __vslh(v9, v13);
     v30 = __vsubuhm(v4, v26);
     v31 = __vsubuhm(v4, v25);

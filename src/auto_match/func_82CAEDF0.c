@@ -1,14 +1,15 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+void __dcbz(int offset, void *base);
+
 extern int _blkmov();
 
 void fn_82CAEDF0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
     __vector4 v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r30 = r3;
     r31 = r4;
@@ -37,6 +38,7 @@ L_82CAEE4C:
     r10 = r10 + (1);
     ctr = r10;
 L_82CAEE68:
+    __dcbt((int)(r31), (const void *)(r11));
     r11 = r11 + (128);
     if (--ctr != 0) goto L_82CAEE68;
 L_82CAEE74:
@@ -52,6 +54,7 @@ L_82CAEE84:
     r10 = r10 + (1);
     ctr = r10;
 L_82CAEEA4:
+    __dcbz((int)(r30), (void *)(r11));
     r11 = r11 + (128);
     if (--ctr != 0) goto L_82CAEEA4;
 L_82CAEEB0:
@@ -70,9 +73,11 @@ L_82CAEEB0:
 L_82CAEEE8:
     if (((r29) <= (1024))) goto L_82CAEEF8;
     r4 = 1024;
+    __dcbt((int)(r31), (const void *)(r4));
 L_82CAEEF8:
     if (((r29) <= (640))) goto L_82CAEF08;
     r4 = 512;
+    __dcbz((int)(r30), (void *)(r4));
 L_82CAEF08:
     v63 = *(const __vector4 *)(r31);
     r29 = r29 + (-128);
@@ -124,9 +129,11 @@ L_82CAEF90:
 L_82CAEFC0:
     if (((r29) <= (1024))) goto L_82CAEFD0;
     r3 = 1024;
+    __dcbt((int)(r31), (const void *)(r3));
 L_82CAEFD0:
     if (((r29) <= (640))) goto L_82CAEFE0;
     r3 = 512;
+    __dcbz((int)(r30), (void *)(r3));
 L_82CAEFE0:
     v55 = __lvlx((const void *)(r31), (int)(0));
     r29 = r29 + (-128);

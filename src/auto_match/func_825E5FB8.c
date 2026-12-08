@@ -8,10 +8,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_825E5FB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
+    __declspec(align(16)) unsigned char stack_buf[256];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r7, r8, r9, r10, r11, r12, r30, r31;
+    double f0, f9, f10, f11, f12, f13;
     __vector4 v0, v11, v12, v13;
 
     v0 = *(const __vector4 *)(r4);
@@ -46,7 +46,9 @@ void fn_825E5FB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r7 = ((unsigned int)stack) + (80);
     r5 = (unsigned int)&lbl_821CA45C;
     r4 = ((unsigned int)stack) + (80);
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
+    f12 = (double)(int)(f12);
     r12 = 68;
     f12 = (double)(*(const float *)(((char *)(r6) + (4))));
     f12 = (double)(float)(f11 / f12);
@@ -55,21 +57,27 @@ void fn_825E5FB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r30 = r3;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r30);
     f9 = (double)(*(const double *)((stack + (88))));
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
+    f12 = (double)(int)(f12);
     r12 = 72;
     f12 = (double)(*(const float *)(((char *)(r6) + (8))));
     f12 = (double)(float)(f10 / f12);
     f0 = (f12 + f0);
     r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
+    f12 = (double)(__int64)(f9);
     r30 = r6;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r30);
     f12 = ((double)(float)(f12));
     f9 = (double)(*(const double *)((stack + (88))));
+    f0 = (double)(__int64)(f0);
     f13 = (double)(float)(f13 / f12);
     *(float *)((stack + (80))) = (float)(f13);
     v0 = __lvlx((const void *)(r10), (int)(0));
+    f13 = (double)(__int64)(f9);
     f0 = ((double)(float)(f0));
     f13 = ((double)(float)(f13));
+    f0 = (double)(int)(f0);
     r12 = 76;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
     f13 = (double)(float)(f11 / f13);
@@ -79,6 +87,7 @@ void fn_825E5FB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r30 = r10;
     *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r30);
     f0 = (double)(*(const double *)((stack + (88))));
+    f0 = (double)(__int64)(f0);
     f0 = ((double)(float)(f0));
     f0 = (double)(float)(f10 / f0);
     *(float *)((stack + (80))) = (float)(f0);

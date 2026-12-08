@@ -8,10 +8,9 @@ extern unsigned int lbl_8320A898[];
 
 void fn_82623C90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r8, r9, r10, r11, r12, r29, r30, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v7, v11, v12, v13;
 
     r31 = r5;
@@ -41,6 +40,7 @@ void fn_82623C90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     v12 = __vupkd3d(v12, 0x0);
     v0 = *(const __vector4 *)(r11);
     r11 = (unsigned int)&lbl_821CA45C;
+    r12 = (unsigned int)((unsigned __int64)r12 << 63);
     r10 = (unsigned int)&lbl_821CA45C;
     r11 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
     v0 = __vmaddfp(v0, v12, v13);

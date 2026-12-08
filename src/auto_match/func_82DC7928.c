@@ -13,12 +13,11 @@ extern unsigned int lbl_82131F88[];
 extern float lbl_82138458;
 extern float lbl_82142828;
 
-void fn_82DC7928(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+void fn_82DC7928(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[784];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[528];
+    unsigned int r7, r8, r9, r10, r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v11, v12, v13;
 
     r12 = ((unsigned int)stack) + (-152);
@@ -50,7 +49,7 @@ void fn_82DC7928(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     r28 = r25;
     r24 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
     r6 = (unsigned int)(*(const unsigned char *)(((char *)(r7) + (18))));
-    r5 = (r6 & 0x00000008u);
+    r5 = ((r6) & 0x00000008u);
     r4 = (unsigned int)(0 - (int)r5);
     r14 = (r11 & 0x1u);
     if (((int)(r25) < (int)(0))) goto L_82DC7DAC;
@@ -83,7 +82,9 @@ L_82DC7A20:
     r11 = r25 - r28;
     *(float *)((stack + (80))) = (float)(f1);
     *(unsigned int *)((stack + (180))) = (unsigned int)(r30);
+    r8 = ((r10 >> 5) & 0x00000001u);
     *(unsigned int *)((stack + (184))) = (unsigned int)(r27);
+    r7 = ((r9 >> 5) & 0x00000001u);
     *(unsigned int *)((stack + (192))) = (unsigned int)(r22);
     r6 = r23 + (-20);
     *(unsigned int *)((stack + (196))) = (unsigned int)(r29);
@@ -123,11 +124,11 @@ L_82DC7AF8:
     if (((r11) == (0))) goto L_82DC7B1C;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (15))));
     r10 = (r11 & 0xFFu);
-    r10 = (r10 & 0xFFFFFFFDu);
+    r10 = ((r10) & 0xFFFFFFFDu);
     *(unsigned char *)(((char *)(r31) + (15))) = (unsigned char)(r10);
 L_82DC7B1C:
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (15))));
-    r10 = (r11 & 0x00000008u);
+    r10 = ((r11) & 0x00000008u);
     if (((r10) == (0))) goto L_82DC7B48;
     *(float *)(((char *)(r29) + (28))) = (float)(f24);
     *(float *)(((char *)(r31) + (16))) = (float)(f31);
@@ -145,6 +146,7 @@ L_82DC7B48:
     f10 = (double)(*(const float *)(((char *)(r8) + (112))));
     f9 = (-f10);
     f0 = (double)(*(const double *)((stack + (288))));
+    f12 = (double)(__int64)(f0);
     f11 = ((double)(float)(f12));
     f0 = (double)(float)(f11 * f26);
     if (((f13) >= (f9))) goto L_82DC7C38;
@@ -236,7 +238,9 @@ L_82DC7CBC:
     *(unsigned int *)((stack + (128))) = (unsigned int)(r22);
     r11 = 1;
     *(unsigned int *)((stack + (132))) = (unsigned int)(r29);
+    r8 = ((r10 >> 5) & 0x00000001u);
     *(unsigned int *)((stack + (136))) = (unsigned int)(r31);
+    r7 = ((r9 >> 5) & 0x00000001u);
     *(unsigned char *)((stack + (140))) = (unsigned char)(r11);
     r6 = r23 + (-20);
     *(unsigned char *)((stack + (142))) = (unsigned char)(r8);
@@ -272,7 +276,7 @@ L_82DC7D6C:
     if (((r11) == (0))) goto L_82DC7D90;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (15))));
     r10 = (r11 & 0xFFu);
-    r10 = (r10 & 0xFFFFFFFDu);
+    r10 = ((r10) & 0xFFFFFFFDu);
 L_82DC7D8C:
     *(unsigned char *)(((char *)(r31) + (15))) = (unsigned char)(r10);
 L_82DC7D90:
@@ -286,8 +290,8 @@ L_82DC7D90:
 L_82DC7DAC:
     r11 = (unsigned int)(*(const unsigned int *)((r9)));
     r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (18))));
-    r9 = (r10 & 0x000000FEu);
-    r9 = (r9 & 0xFFFFFFF7u);
+    r9 = ((r10) & 0x000000FEu);
+    r9 = ((r9) & 0xFFFFFFF7u);
     *(unsigned char *)(((char *)(r11) + (18))) = (unsigned char)(r9);
     r12 = ((unsigned int)stack) + (-152);
     r3 = (unsigned int)__restfpr_23(r3, r4, r5);

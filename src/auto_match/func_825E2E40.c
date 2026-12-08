@@ -27,10 +27,9 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825E2E40(unsigned int r3, unsigned int r4, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[288];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r28, r29, r30, r31;
+    double f0, f2, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v61, v62, v63, v67, v77;
 
     r12 = ((unsigned int)stack) + (-40);
@@ -165,6 +164,7 @@ L_825E3014:
     *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
     f0 = (double)(float)(f11 * f0);
     *(unsigned int *)((stack + (88))) = (unsigned int)(r9);
+    f11 = (double)(__int64)(f11);
     f11 = ((double)(float)(f11));
     f0 = (f0 - f11);
     f0 = (f0 * f13);
@@ -276,7 +276,6 @@ L_825E3204:
     v0 = *(const __vector4 *)(r8);
 L_825E3208:
     r5 = ((unsigned int)stack) + (96);
-    r8 = (unsigned int)&lbl_83297640;
     r8 = (unsigned int)&lbl_83297640;
     *(__vector4 *)(r5) = v0;
     r5 = ((r11) & 0x00000020u);

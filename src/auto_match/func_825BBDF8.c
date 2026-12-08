@@ -4,10 +4,9 @@ extern int fn_825BBEF0();
 
 __vector4 fn_825BBDF8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[112];
+    unsigned int r7, r8, r9, r10, r11;
+    double f0, f1, f13;
     __vector4 v0, v1, v13;
 
     r9 = r4;
@@ -55,6 +54,7 @@ L_825BBE94:
     r8 = r8 + (1);
 L_825BBEC4:
     r11 = (unsigned int)((int)r8 >> 1);
+    r11 = r11;
     r11 = (r11 << 1);
     r11 = r8 - r11;
     r10 = r11 + (-1);

@@ -1,12 +1,14 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbz(int offset, void *base);
+
 void fn_82A981D8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11;
     __vector4 v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = r3;
     r11 = r4;
@@ -68,6 +70,7 @@ L_82A9829C:
     goto L_82A98348;
 L_82A982B0:
     r8 = 15;
+    __dcbz((int)(r10), (void *)(r8));
     r6 = 2;
     r10 = (unsigned int)(*(const unsigned int *)((stack + (-16))));
     r8 = r11 + (32);

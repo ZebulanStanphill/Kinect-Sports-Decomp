@@ -10,12 +10,11 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825E08C0(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f10, f11, f12, f13, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v10, v11, v12, v13, v68, v73, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-32);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
@@ -136,10 +135,12 @@ L_825E0A88:
     r7 = r11 + (3);
     r6 = 768;
     f13 = (double)(*(const double *)((stack + (96))));
+    f13 = (double)(__int64)(f13);
     f12 = (double)(*(const double *)((stack + (80))));
     f13 = ((double)(float)(f13));
     *(float *)((stack + (96))) = (float)(f13);
     v12 = __lvlx((const void *)(r10), (int)(0));
+    f13 = (double)(__int64)(f12);
     v12 = __vspltw(v12, 0x0);
     r10 = (unsigned int)((int)r11 * (48));
     v12 = __vmulfp(v13, v12);

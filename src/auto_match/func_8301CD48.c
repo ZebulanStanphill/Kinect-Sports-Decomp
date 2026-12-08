@@ -12,13 +12,12 @@ extern float lbl_831BC808;
 
 void fn_8301CD48(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[448];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
+    double f0, f13;
     __vector4 v0, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r11 = 0;
     r31 = r4;
@@ -42,7 +41,7 @@ void fn_8301CD48(unsigned int r3, unsigned int r4)
     f0 = (double)(*(const float *)((&lbl_831BC808)));
     if (((f13) > (f0))) goto L_8301CDDC;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r10 = (r11 & 0x00020000u);
+    r10 = ((r11) & 0x00020000u);
     if (((r10) == (0))) goto L_8301CDCC;
     f13 = (double)(*(const float *)(((char *)(r30) + (356))));
     if (((f13) > (f0))) goto L_8301CDDC;
@@ -59,11 +58,11 @@ L_8301CDEC:
     r10 = 0;
     r11 = (r11 >> 14);
     r9 = (r11 & 0x3FFFFu);
-    r9 = (r9 & 0xFFFFFFF7u);
+    r9 = ((r9) & 0xFFFFFFF7u);
     if (((r9) == (0))) goto L_8301CE0C;
     r10 = 4;
 L_8301CE0C:
-    r11 = (r11 & 0x00000008u);
+    r11 = ((r11) & 0x00000008u);
     r4 = r31;
     r3 = ((unsigned int)stack) + (80);
     r30 = (r11 | r10);
@@ -80,7 +79,7 @@ L_8301CE0C:
     r3 = r31;
     r3 = (unsigned int)fn_8301F370(r3, r4, r5);
     r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (218))));
-    r9 = (r10 & 0x00000002u);
+    r9 = ((r10) & 0x00000002u);
     if (((r9) == (0))) goto L_8301CE84;
     r3 = r31;
     r3 = (unsigned int)fn_82FEFD50(r3, r4, r5);
@@ -89,6 +88,7 @@ L_8301CE0C:
     r30 = r3;
     r3 = (unsigned int)fn_83027BC0(r3, r4, r5);
     r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (46))));
+    r3 = ((r11 >> 9) & 0x00000001u);
     return;
 L_8301CE84:
     r11 = (unsigned int)&lbl_831BC804;
@@ -106,7 +106,7 @@ L_8301CE84:
     v59 = __vperm(v62, v62, v0);
     v58 = __vcmpgtfpR(v59, v63, &cr6);
     r3 = (r4 & r8);
-    r11 = (r3 & 0x00000020u);
+    r11 = ((r3) & 0x00000020u);
     r10 = r11 + (-1);
     r9 = (r3 & 0xFFu);
     if (((r9) == (0))) goto L_8301CFE0;
@@ -130,7 +130,7 @@ L_8301CF04:
     v55 = __vperm(v62, v62, v0);
     v54 = __vcmpgtfpR(v55, v63, &cr6);
     r6 = (r7 & r9);
-    r5 = (r6 & 0x00000020u);
+    r5 = ((r6) & 0x00000020u);
     r4 = r5 + (-1);
 L_8301CF4C:
     r10 = (r3 & 0xFFu);
@@ -145,7 +145,7 @@ L_8301CF4C:
     v51 = __vperm(v62, v62, v0);
     v50 = __vcmpgtfpR(v51, v63, &cr6);
     r6 = (r7 & r9);
-    r5 = (r6 & 0x00000020u);
+    r5 = ((r6) & 0x00000020u);
     r4 = r5 + (-1);
     r10 = (r3 & 0xFFu);
     if (((r10) == (0))) goto L_8301CFE0;
@@ -158,7 +158,7 @@ L_8301CF4C:
     v47 = __vperm(v62, v62, v0);
     v46 = __vcmpgtfpR(v47, v63, &cr6);
     r7 = (r8 & r10);
-    r6 = (r7 & 0x00000020u);
+    r6 = ((r7) & 0x00000020u);
     r5 = r6 + (-1);
 L_8301CFE0:
     return;

@@ -31,12 +31,12 @@ extern unsigned int lbl_8315C958[];
 
 __vector4 fn_82A0BA50(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
+    __declspec(align(16)) unsigned char stack_buf[512];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f10, f11, f12, f13, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     *(double *)((stack + (-136))) = (double)(f31);
     r12 = ((unsigned int)stack) + (-144);
@@ -93,6 +93,7 @@ L_82A0BB10:
 L_82A0BB40:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2256))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16632))) = (unsigned int)(r11);
 L_82A0BB58:
@@ -107,6 +108,7 @@ L_82A0BB58:
 L_82A0BB7C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (11680))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16640))) = (unsigned int)(r11);
 L_82A0BB94:
@@ -121,6 +123,7 @@ L_82A0BB94:
 L_82A0BBB8:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12176))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16656))) = (unsigned int)(r11);
 L_82A0BBD0:
@@ -135,6 +138,7 @@ L_82A0BBD0:
 L_82A0BBF4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12672))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16644))) = (unsigned int)(r11);
 L_82A0BC0C:
@@ -149,6 +153,7 @@ L_82A0BC0C:
 L_82A0BC30:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (13168))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16660))) = (unsigned int)(r11);
 L_82A0BC48:
@@ -189,6 +194,7 @@ L_82A0BC48:
 L_82A0BCD4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (13664))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16676))) = (unsigned int)(r11);
 L_82A0BCEC:
@@ -203,6 +209,7 @@ L_82A0BCEC:
 L_82A0BD10:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14160))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16692))) = (unsigned int)(r11);
 L_82A0BD28:
@@ -217,6 +224,7 @@ L_82A0BD28:
 L_82A0BD4C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (15648))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16680))) = (unsigned int)(r11);
 L_82A0BD64:
@@ -231,6 +239,7 @@ L_82A0BD64:
 L_82A0BD88:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16144))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16696))) = (unsigned int)(r11);
 L_82A0BDA0:
@@ -245,6 +254,7 @@ L_82A0BDA0:
 L_82A0BDC4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (9696))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16684))) = (unsigned int)(r11);
 L_82A0BDDC:
@@ -259,6 +269,7 @@ L_82A0BDDC:
 L_82A0BE00:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10192))));
     r10 = (r11 & 0x3u);
+    r11 = ((r9 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16700))) = (unsigned int)(r11);
 L_82A0BE18:
@@ -286,6 +297,7 @@ L_82A0BE18:
 L_82A0BE7C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (5232))));
     r10 = (r11 & 0x3u);
+    r11 = ((r7 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16672))) = (unsigned int)(r11);
 L_82A0BE94:
@@ -299,6 +311,7 @@ L_82A0BE94:
 L_82A0BEB4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (5728))));
     r8 = (r11 & 0x3u);
+    r11 = ((r7 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16688))) = (unsigned int)(r11);
 L_82A0BECC:
@@ -433,6 +446,7 @@ L_82A0C0C0:
 L_82A0C0E0:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (5232))));
     r9 = (r11 & 0x3u);
+    r11 = ((r7 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16672))) = (unsigned int)(r11);
 L_82A0C0F8:
@@ -446,6 +460,7 @@ L_82A0C0F8:
 L_82A0C118:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (5728))));
     r9 = (r11 & 0x3u);
+    r11 = ((r7 >> 5) & 0x00000001u);
     r11 = r11 + (1);
     *(unsigned int *)(((char *)(r31) + (16688))) = (unsigned int)(r11);
 L_82A0C130:

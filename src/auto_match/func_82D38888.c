@@ -1,16 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_82CE5410();
 extern unsigned int lbl_8323B330[];
 
 void fn_82D38888(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[1040];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[784];
+    unsigned int r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
     r29 = r3;
@@ -88,11 +89,13 @@ L_82D3899C:
     r11 = r11 + r9;
     r11 = (r11 << 4);
     r11 = r11 + r10;
+    __dcbt((int)(0), (const void *)(r11));
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
     r8 = (r9 << 1);
     r9 = r9 + r8;
     r9 = (r9 << 4);
     r10 = r9 + r10;
+    __dcbt((int)(0), (const void *)(r10));
     *(unsigned int *)((stack + (136))) = (unsigned int)(r11);
     r9 = r31 + (8);
     *(unsigned int *)((stack + (140))) = (unsigned int)(r11);
@@ -149,11 +152,13 @@ L_82D38AA8:
     *(unsigned int *)((stack + (124))) = (unsigned int)(r11);
     r9 = r31 + (8);
     r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (120))));
+    __dcbt((int)(0), (const void *)(r11));
     r31 = r9 + (8);
     *(unsigned int *)((stack + (152))) = (unsigned int)(r4);
     r7 = (unsigned int)(*(const unsigned int *)((stack + (176))));
     *(unsigned int *)((stack + (156))) = (unsigned int)(r10);
     r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (152))));
+    __dcbt((int)(0), (const void *)(r10));
     goto L_82D38C40;
 L_82D38B10:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (32))));
@@ -173,33 +178,39 @@ L_82D38B10:
     r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
     r10 = r10 + r9;
     r9 = r31 + (8);
+    __dcbt((int)(0), (const void *)(r11));
     r31 = r9 + (8);
     *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
     r7 = (unsigned int)(*(const unsigned int *)((stack + (176))));
     *(unsigned int *)((stack + (100))) = (unsigned int)(r5);
     r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
+    __dcbt((int)(0), (const void *)(r10));
     goto L_82D38C40;
 L_82D38B80:
     r10 = (r11 << 1);
     r11 = r11 + r10;
     r11 = (r11 << 4);
     r11 = r11 + r9;
+    __dcbt((int)(0), (const void *)(r11));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (36))));
     r8 = (r10 << 1);
     r10 = r10 + r8;
     r10 = (r10 << 4);
     r10 = r10 + r9;
+    __dcbt((int)(0), (const void *)(r10));
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (32))));
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (28))));
     r8 = (r9 << 1);
     r9 = r9 + r8;
     r9 = (r9 << 4);
     r9 = r9 + r7;
+    __dcbt((int)(0), (const void *)(r9));
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (36))));
     r5 = (r8 << 1);
     r8 = r8 + r5;
     r8 = (r8 << 4);
     r8 = r8 + r7;
+    __dcbt((int)(0), (const void *)(r8));
     *(unsigned int *)((stack + (116))) = (unsigned int)(r9);
     r30 = r30 + (4);
     *(unsigned int *)((stack + (128))) = (unsigned int)(r11);

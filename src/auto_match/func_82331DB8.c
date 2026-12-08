@@ -11,12 +11,12 @@ extern float ltcg_pool_0_0f;
 
 double fn_82331DB8(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[928];
+    __declspec(align(16)) unsigned char stack_buf[800];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r30, r31;
+    double f0, f1, f5, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v26, v27, v28, v29, v30, v31, v67, v72, v77, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-32);
     r5 = (unsigned int)(*(const unsigned short *)((r3)));
@@ -138,6 +138,7 @@ double fn_82331DB8(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
     v6 = v116;
     v2 = __lvlx((const void *)(r6), (int)(0));
     v13 = __vmaddfp(v13, v126, v126);
+    v3 = __vslw(v125, v125);
     v12 = v31;
     v8 = __vspltisw(-0x6);
     v4 = __vspltisw(0xd);
@@ -370,6 +371,7 @@ L_823321DC:
     v0 = __vmsum3fp(v123, v118);
     r10 = ((unsigned int)stack) + (144);
     r11 = ((unsigned int)stack) + (144);
+    v8 = __vslw(v125, v125);
     r8 = ((unsigned int)stack) + (144);
     f13 = (double)(*(const float *)((stack + (100))));
     r9 = ((unsigned int)stack) + (80);

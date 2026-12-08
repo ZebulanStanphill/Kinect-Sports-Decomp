@@ -8,10 +8,10 @@ extern unsigned int lbl_831D14B0[];
 
 __vector4 fn_822E3548(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r4, r9, r10, r11, r31;
+    double f0, f13;
     __vector4 v0, v1, v2, v8, v9, v10, v11, v12, v13, v67, v77;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
@@ -30,6 +30,7 @@ L_822E357C:
     v13 = v77;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
     r10 = (unsigned int)((int)r11 >> 1);
+    r10 = r10;
     r10 = (r10 << 1);
     r11 = r11 - r10;
     r11 = (unsigned int)&lbl_831D14B0;

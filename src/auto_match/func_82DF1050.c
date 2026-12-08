@@ -5,12 +5,12 @@ extern void fn_82D8BCD8();
 
 double fn_82DF1050(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    unsigned int r6, r7, r8, r9, r10, r11, r31;
+    double f0, f1, f13;
     __vector4 v0, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
     r9 = (r4 << 2);

@@ -12,10 +12,10 @@ extern float ltcg_pool_0_0f;
 
 void fn_824D68B0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f3 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r12, r28, r29, r30, r31;
+    double f0, f3, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v12, v13, v71, v72;
 
     *(double *)((stack + (-56))) = (double)(f30);
@@ -91,9 +91,9 @@ L_824D6968:
     f12 = (double)(float)(f6 * f2);
     *(float *)((stack + (80))) = (float)(f12);
     f12 = (double)(float)(f13 - f0);
-    r9 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
+    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
     v13 = __lvlx((const void *)(r8), (int)(0));
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     v13 = __vspltw(v13, 0x0);
     r10 = (r9 | r10);
     v13 = __vmaddfp(v13, v0, v12);

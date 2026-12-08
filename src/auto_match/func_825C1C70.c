@@ -10,12 +10,11 @@ extern unsigned int lbl_83282260[];
 
 void fn_825C1C70(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[752];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
+    __declspec(align(16)) unsigned char stack[496];
+    unsigned int r8, r9, r10, r11, r12, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v122, v123, v124, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r12 = ((unsigned int)stack) + (-144);
     r20 = (unsigned int)&lbl_83282260;
@@ -124,12 +123,12 @@ L_825C1E10:
 L_825C1E2C:
     r11 = (unsigned int)(*(const unsigned int *)((r24)));
     v0 = __lvlx((const void *)(r24), (int)(r17));
-    r10 = (r11 & 0x00000004u);
+    r10 = ((r11) & 0x00000004u);
     v0 = __vspltw(v0, 0x0);
     if (((r10) != (0))) goto L_825C2158;
-    r10 = (r11 & 0x00000002u);
+    r10 = ((r11) & 0x00000002u);
     if (((r10) != (0))) goto L_825C2158;
-    r11 = (r11 & 0x00000008u);
+    r11 = ((r11) & 0x00000008u);
     if (((r11) != (0))) goto L_825C2158;
     v127 = __vpermwi(v0, 24);
     v0 = __vpermwi(v125, 24);
@@ -198,7 +197,7 @@ L_825C1F44:
 L_825C1F5C:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (264))));
     r23 = r30 + (1);
-    r11 = (r11 & 0x00000010u);
+    r11 = ((r11) & 0x00000010u);
     if (((r11) != (0))) goto L_825C1F74;
     r29 = (unsigned int)(*(const unsigned char *)(((char *)(r19) + (256))));
     goto L_825C1F78;
@@ -208,10 +207,10 @@ L_825C1F78:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (156))));
     r10 = 1;
     r26 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (184))));
-    r9 = (r11 & 0x00000800u);
+    r9 = ((r11) & 0x00000800u);
     *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
     if (((r9) != (0))) goto L_825C1F9C;
-    r11 = (r11 & 0x00002000u);
+    r11 = ((r11) & 0x00002000u);
     r11 = 1;
     if (((r11) != (0))) goto L_825C1FA0;
 L_825C1F9C:
@@ -227,6 +226,7 @@ L_825C1FA0:
     r5 = r26;
     r4 = r29;
     r3 = r18;
+    r9 = ((r11 >> 7) & 0x00000001u);
     fn_825C1B48(r3, r4, r5, r6, r7, r8, r9, r10);
     r28 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     if (((r28) == (0))) goto L_825C2028;

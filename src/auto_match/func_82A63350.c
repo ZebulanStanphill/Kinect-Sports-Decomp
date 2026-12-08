@@ -1,15 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vupkhsh(__vector4 a);
+void __dcbt(int offset, const void *base);
+
 extern int memset();
 
 double fn_82A63350(unsigned int r3, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[288];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
     __vector4 v0, v12, v13, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r10 = 6;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
@@ -109,7 +111,7 @@ L_82A63460:
     v56 = __lvlx((const void *)(r5), (int)(0));
     r7 = ((unsigned int)stack) + (96);
     v55 = __lvrx((const void *)(r10), (int)(r4));
-    r6 = (r31 & 0x0000000Cu);
+    r6 = ((r31) & 0x0000000Cu);
     v54 = __lvlx((const void *)(r3), (int)(0));
     v53 = __lvrx((const void *)(r10), (int)(r11));
     r28 = 4;
@@ -130,6 +132,7 @@ L_82A634F8:
     v7 = __lvsl((const void *)(r30), (int)(0));
     v6 = __vperm(v11, v11, v7);
     v5 = __vsplth(v6, 0x0);
+    v49 = __vupkhsh(v5);
     v63 = __vcfsx(v49, 0xf);
     v48 = v63;
     v63 = __vmulfp(v63, v0);
@@ -149,7 +152,7 @@ L_82A63548:
     __stvrx(v63, (void *)(r31), (int)(r10));
     r31 = r31 + (24);
     r27 = r27 + (-1);
-    r9 = (r31 & 0x0000000Cu);
+    r9 = ((r31) & 0x0000000Cu);
     r30 = r30 + (2);
     __stvewx(v43, (void *)(r11), (int)(0));
     __stvewx(v43, (void *)(r11), (int)(r28));
@@ -157,6 +160,7 @@ L_82A63548:
     if (((r9) != (0))) goto L_82A634F8;
 L_82A63578:
     if (((r27) <= (3))) goto L_82A636E4;
+    r29 = ((r27 << 1) & 0xFFFFFFF8u);
     v63 = __vaddfp(v61, v61);
     r27 = (r27 & 0x3u);
     v62 = __vaddfp(v58, v58);
@@ -175,10 +179,13 @@ L_82A63578:
     ctr = r7;
     r7 = 80;
 L_82A635CC:
+    __dcbt((int)(r8), (const void *)(r3));
+    __dcbt((int)(0), (const void *)(r9));
     r9 = r8 + r30;
     v42 = __lvlx((const void *)(r8), (int)(r30));
     v41 = __lvlx((const void *)(r11), (int)(r9));
     v42 = __vrlimi(v42, v41, 0x4, 3);
+    v40 = __vupkhsh(v42);
     v60 = __vcfsx(v40, 0xf);
     v59 = v60;
     v11 = __vmrghw(v60, v60);
@@ -251,6 +258,7 @@ L_82A636F0:
     v7 = __lvsl((const void *)(r30), (int)(0));
     v6 = __vperm(v12, v12, v7);
     v5 = __vsplth(v6, 0x0);
+    v53 = __vupkhsh(v5);
     v63 = __vcfsx(v53, 0xf);
     v52 = v63;
     v63 = __vmulfp(v63, v0);

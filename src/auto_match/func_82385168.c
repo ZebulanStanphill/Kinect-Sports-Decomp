@@ -8,10 +8,10 @@ extern float ltcg_pool_0_0f;
 
 double fn_82385168(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r11, r27, r28, r29, r30, r31;
+    double f0, f13, f31;
     __vector4 v127;
 
     *(double *)((stack + (-56))) = (double)(f31);
@@ -37,6 +37,7 @@ double fn_82385168(unsigned int r3, unsigned int r4, unsigned int r5, unsigned i
     r8 = r28;
     f1 = f31;
     r7 = r31;
+    r5 = ((r11 >> 5) & 0x00000001u);
     r4 = r29;
     r3 = r30;
     r3 = (unsigned int)fn_82385670(r3, r4, r5);

@@ -10,10 +10,10 @@ extern float ltcg_pool_0_0f;
 
 double fn_822CCD90(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, __vector4 v1, __vector4 v2, __vector4 v3)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r31 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r9, r10, r11, r12, r31;
+    double f0, f10, f11, f12, f13;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31, v71, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-16);
@@ -30,6 +30,7 @@ double fn_822CCD90(unsigned int r3, double f1, double f2, double f3, double f4, 
     v11 = __vsubfp(v1, v124);
     v7 = __vupkd3d(v126, 0x4);
     v10 = __vspltisw(0xd);
+    v3 = __vslw(v125, v125);
     v2 = v125;
     v1 = v126;
     v5 = __vspltw(v7, 0x3);
@@ -135,11 +136,13 @@ L_822CCF78:
     f13 = (double)(*(const double *)(((char *)(r11) + (240))));
     r9 = ((unsigned int)stack) + (80);
     f12 = (double)(*(const float *)((r10)));
+    v125 = __vslw(v125, v125);
     f11 = (double)(*(const double *)(((char *)(r11) + (232))));
     v0 = __lvlx((const void *)(r9), (int)(0));
     v0 = __vspltw(v0, 0x0);
     f10 = (double)(float)(f10 * f0);
     v1 = __vmulfp(v71, v0);
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f10 = (f10 - f9);
     f10 = (f10 * f13);
@@ -147,6 +150,7 @@ L_822CCF78:
     f12 = (double)(float)(f10 * f12 + f1);
     f0 = (double)(float)(f12 * f0);
     f12 = (f0 - f11);
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     f0 = (f0 - f12);
     f0 = (f0 * f13);

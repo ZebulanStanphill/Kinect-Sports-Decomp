@@ -20,9 +20,8 @@ extern unsigned int lbl_832977B0[];
 
 __vector4 fn_82562A28(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[64];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v60, v61, v62, v63, v65, v67, v77;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (168))));
@@ -56,7 +55,7 @@ L_82562A94:
     *(__vector4 *)(r7) = v0;
 L_82562AA0:
     r8 = (unsigned int)&lbl_83297770;
-    r7 = (r11 & 0x00000002u);
+    r7 = ((r11) & 0x00000002u);
     r7 = ((unsigned int)stack) + (-64);
     r8 = (unsigned int)&lbl_83297770;
     if (((r7) != (0))) goto L_82562AE0;
@@ -75,7 +74,7 @@ L_82562AE0:
 L_82562AE4:
     r8 = (unsigned int)&lbl_83297780;
     *(__vector4 *)(r7) = v0;
-    r30 = (r11 & 0x00000004u);
+    r30 = ((r11) & 0x00000004u);
     r30 = ((unsigned int)stack) + (-80);
     r6 = 24;
     r7 = 8;
@@ -95,7 +94,7 @@ L_82562B2C:
 L_82562B30:
     r8 = (unsigned int)&lbl_83297790;
     *(__vector4 *)(r30) = v0;
-    r30 = (r11 & 0x00000008u);
+    r30 = ((r11) & 0x00000008u);
     r8 = (unsigned int)&lbl_83297790;
     if (((r30) != (0))) goto L_82562B74;
     r30 = 4;
@@ -115,7 +114,7 @@ L_82562B74:
     *(__vector4 *)(r30) = v0;
 L_82562B80:
     r8 = (unsigned int)&lbl_832977A0;
-    r30 = (r11 & 0x00000010u);
+    r30 = ((r11) & 0x00000010u);
     r30 = ((unsigned int)stack) + (-112);
     r8 = (unsigned int)&lbl_832977A0;
     if (((r30) != (0))) goto L_82562BC0;
@@ -134,7 +133,7 @@ L_82562BC0:
 L_82562BC4:
     r8 = (unsigned int)&lbl_832977B0;
     *(__vector4 *)(r30) = v0;
-    r30 = (r11 & 0x00000020u);
+    r30 = ((r11) & 0x00000020u);
     r8 = (unsigned int)&lbl_832977B0;
     if (((r30) != (0))) goto L_82562C04;
     v0 = __lvlx((const void *)(r10), (int)(r7));

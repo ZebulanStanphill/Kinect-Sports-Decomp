@@ -24,10 +24,9 @@ extern float ltcg_pool_0_0f;
 
 void fn_825EFA10(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v12, v13;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
@@ -109,6 +108,7 @@ void fn_825EFA10(unsigned int r3)
     *(unsigned int *)(((char *)(r31) + (12036))) = (unsigned int)(r11);
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10460))));
     r8 = 66;
+    r24 = (unsigned int)((unsigned __int64)r10 << 37);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12616))));
     r6 = 2;
     r3 = r31;
@@ -172,6 +172,7 @@ void fn_825EFA10(unsigned int r3)
     r11 = 1;
     r10 = (unsigned int)&lbl_821CA45C;
     f0 = (double)(*(const float *)((stack + (156))));
+    r25 = (unsigned int)((unsigned __int64)r11 << 63);
     f0 = (-f0);
     r11 = (unsigned int)&lbl_821CA45C;
     *(float *)((stack + (80))) = (float)(f0);
@@ -276,12 +277,14 @@ void fn_825EFA10(unsigned int r3)
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (376))));
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
     f13 = (double)(*(const double *)((stack + (96))));
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f12 = (-f13);
     if (((r9) != (1))) goto L_825EFE38;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
     f13 = (double)(*(const double *)((stack + (96))));
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f13 = (-f13);
     goto L_825EFE3C;

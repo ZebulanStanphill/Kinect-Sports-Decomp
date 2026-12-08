@@ -13,10 +13,10 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825DB710(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
+    __declspec(align(16)) unsigned char stack_buf[368];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f2 = 0.0, f3 = 0.0, f4 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f2, f3, f4, f30, f31;
     __vector4 v0, v1, v2, v77;
 
     *(double *)((stack + (-88))) = (double)(f30);
@@ -68,10 +68,11 @@ L_825DB794:
     r27 = 1040;
     if (((r11) != (0))) goto L_825DB844;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (784))));
-    r11 = (r11 & 0x00000100u);
+    r11 = ((r11) & 0x00000100u);
     if (((r11) != (0))) goto L_825DB808;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (544))));
     r11 = r11 + (-2);
+    r11 = ((r11 >> 5) & 0x00000001u);
     if (((r11) == (0))) goto L_825DB814;
 L_825DB808:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (552))));
@@ -101,18 +102,19 @@ L_825DB844:
     *(__vector4 *)(((const char *)(r31) + (int)(r27))) = v1;
 L_825DB868:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (784))));
-    r10 = (r11 & 0x00000100u);
+    r10 = ((r11) & 0x00000100u);
     if (((r10) != (0))) goto L_825DB888;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (544))));
     r10 = r10 + (-2);
+    r10 = ((r10 >> 5) & 0x00000001u);
     if (((r10) == (0))) goto L_825DB8F0;
 L_825DB888:
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (816))));
     if (((r10) == (0))) goto L_825DB8F0;
-    r10 = (r11 & 0x00000040u);
+    r10 = ((r11) & 0x00000040u);
     if (((r10) != (0))) goto L_825DB8F0;
     r10 = 656;
-    r6 = (r11 & 0x00000020u);
+    r6 = ((r11) & 0x00000020u);
     r11 = (unsigned int)&lbl_82192438;
     v0 = *(const __vector4 *)(((const char *)(r31) + (656)));
     *(__vector4 *)(r30) = v0;

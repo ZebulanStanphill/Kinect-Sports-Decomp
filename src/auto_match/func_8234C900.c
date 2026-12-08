@@ -14,12 +14,12 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8234C900(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11)
 {
-    __declspec(align(16)) unsigned char stack_buf[736];
+    __declspec(align(16)) unsigned char stack_buf[608];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r10, r11, r12, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v65, v67, v73, v77, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     *(double *)((stack + (-112))) = (double)(f30);
     *(double *)((stack + (-104))) = (double)(f31);
@@ -154,6 +154,7 @@ __vector4 fn_8234C900(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v0 = __vmulfp(v21, v1);
     v4 = v125;
     f13 = (double)(*(const float *)(((char *)(r25) + (388))));
+    v120 = __vslw(v23, v26);
     f0 = (double)(*(const float *)(((char *)(r9) + (4))));
     r24 = (unsigned int)&lbl_8218E8E8;
     v6 = __vsel(v13, v2, v12);
@@ -162,6 +163,7 @@ __vector4 fn_8234C900(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r26 = (unsigned int)&lbl_82196750;
     v5 = __vslw(v3, v3);
     v4 = v126;
+    v2 = __vslw(v125, v125);
     v3 = __vxor(v20, v13);
     v4 = __vrlimi(v4, v122, 0xe, 0);
     v13 = __vsel(v0, v21, v9);
@@ -263,6 +265,7 @@ L_8234CCE4:
     f0 = (double)(*(const float *)(((char *)(r24) + (21464))));
     if (((f13) >= (f0))) goto L_8234CD3C;
     v13 = __vspltw(v122, 0x2);
+    v12 = __vslw(v125, v125);
     v11 = __vpermwi(v122, 101);
     r11 = (unsigned int)&lbl_831E4E38;
     v0 = __vspltw(v122, 0x0);
@@ -325,8 +328,10 @@ L_8234CD8C:
     v0 = __vmulfp(v9, v8);
 L_8234CDEC:
     v12 = __vmsum4fp(v0, v0);
+    v13 = __vslw(v125, v125);
     v8 = __vspltw(v123, 0x3);
     v9 = v126;
+    v1 = __vslw(v125, v125);
     r11 = (unsigned int)&lbl_821CE8F0;
     r10 = ((unsigned int)stack) + (80);
     v3 = v65;
@@ -416,6 +421,7 @@ L_8234CEE0:
     v29 = __vmsum3fp(v12, v12);
     v28 = __vmsum3fp(v11, v11);
     v27 = __vmsum3fp(v0, v0);
+    f11 = (double)(__int64)(f11);
     v125 = __vrsqrtefp(v122);
     v0 = __vrsqrtefp(v29);
     v13 = __vrsqrtefp(v28);

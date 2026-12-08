@@ -2,11 +2,11 @@
 
 void fn_82C6E430(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11;
     __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (15396))));
     r8 = 0x00800000u;
@@ -76,6 +76,7 @@ L_82C6E52C:
     r9 = (unsigned int)((int)r6 >> 2);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3836))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (3848))));
+    r6 = r9;
     r8 = (r10 | r11);
     r9 = (unsigned int)((int)r6 >> 4);
     r7 = (r8 & 0xFu);

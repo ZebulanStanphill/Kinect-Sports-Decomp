@@ -10,10 +10,10 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_825E2480(unsigned int r3, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f0 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r7, r8, r9, r10, r11, r31;
+    double f0, f9, f10, f11, f12, f13, f31;
     __vector4 v0, v1, v8, v9, v10, v12, v13, v127;
 
     *(double *)((stack + (-24))) = (double)(f31);
@@ -65,6 +65,7 @@ __vector4 fn_825E2480(unsigned int r3, double f1, double f2, double f3, double f
     f0 = (double)(*(const double *)(((char *)(r10) + (240))));
     f13 = (double)(*(const double *)(((char *)(r10) + (232))));
     f12 = (double)(*(const float *)(((char *)(r9) + (-14920))));
+    f8 = (double)(__int64)(f8);
     f8 = ((double)(float)(f8));
     f9 = (f9 - f8);
     f9 = (f9 * f0);
@@ -72,12 +73,14 @@ __vector4 fn_825E2480(unsigned int r3, double f1, double f2, double f3, double f
     f10 = (double)(float)(f1 * f9 + f10);
     f10 = (double)(float)(f10 * f11);
     f9 = (f10 - f13);
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f10 = (f10 - f9);
     f10 = (f10 * f0);
     f10 = ((double)(float)(f10));
     f10 = (double)(float)(f10 - f31);
     f10 = (double)(float)(f10 * f11);
+    f9 = (double)(__int64)(f9);
     f9 = ((double)(float)(f9));
     f10 = (f10 - f9);
     f10 = (f10 * f0);
@@ -85,11 +88,13 @@ __vector4 fn_825E2480(unsigned int r3, double f1, double f2, double f3, double f
     f12 = (double)(float)(f10 * f12 + f31);
     f12 = (double)(float)(f12 * f11);
     f13 = (f12 - f13);
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f13 = (f12 - f13);
     f13 = (f13 * f0);
     f13 = ((double)(float)(f13));
     f13 = (double)(float)(f13 * f11);
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     f13 = (f13 - f12);
     f0 = (f13 * f0);

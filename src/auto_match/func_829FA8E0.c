@@ -1,14 +1,16 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_82A2B528();
 
 void fn_829FA8E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[19616];
+    __declspec(align(16)) unsigned char stack_buf[19488];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r26 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r7, r8, r9, r10, r11, r12, r26, r28, r29, r30, r31;
     __vector4 v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
     r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8192))));
@@ -37,6 +39,8 @@ L_829FA914:
     ctr = r26;
 L_829FA958:
     r26 = 128;
+    __dcbt((int)(r9), (const void *)(r26));
+    __dcbt((int)(r10), (const void *)(r26));
     v62 = *(const __vector4 *)(r9);
     v61 = __vcmpgtfp(v63, v62);
     r9 = r9 + (16);
@@ -55,6 +59,8 @@ L_829FA980:
     ctr = r26;
 L_829FA9A4:
     r26 = 128;
+    __dcbt((int)(r11), (const void *)(r26));
+    __dcbt((int)(r8), (const void *)(r26));
     r26 = (unsigned int)(*(const unsigned int *)((r8)));
     if (((r26) != (-1))) goto L_829FA9DC;
     if (((r31) == (r10))) goto L_829FA9D4;

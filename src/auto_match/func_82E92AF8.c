@@ -1,65 +1,80 @@
-extern int fn_8265C940();
-extern unsigned int lbl_821AAD20;
+#include "xdk/vectorintrinsics.h"
 
+extern void fn_8265C940();
 
-unsigned __int64 fn_82E92AF8(int *param_1,__int64 param_2,int param_3,int param_4)
-
+void fn_82E92AF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  float *pfVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  double dVar8;
-  
-  uVar6 = param_2 + 4;
-  if ((uVar6 & 0xffffffff) < 5) {
-    uVar6 = 5;
-    lVar2 = 200;
-  }
-  else if ((uVar6 & 0xffffffff) < 0x6666667) {
-    lVar2 = (uVar6 + (uVar6 & 0x3fffffff) * 4 & 0x1fffffff) << 3;
-  }
-  else {
-    lVar2 = -1;
-  }
-  iVar4 = fn_8265C940(lVar2,0x248c8000);
-  *param_1 = iVar4;
-  if (iVar4 == 0) {
-LAB_82e92b74:
-    uVar3 = 0xffffffffffffff9c;
-  }
-  else {
-    uVar7 = 0;
-    if ((uVar6 & 0xffffffff) != 0) {
-      iVar4 = 0;
-      dVar8 = (double)lbl_821AAD20;
-      do {
-        pfVar5 = (float *)fn_8265C940(0x81c,0x248c8000);
-        if (pfVar5 == (float *)0x0) goto LAB_82e92b74;
-        pfVar5[5] = (float)dVar8;
-        pfVar5[0x206] = 0.0;
-        *pfVar5 = (float)dVar8;
-        pfVar5[4] = 0.0;
-        pfVar5[1] = (float)dVar8;
-        uVar7 = uVar7 + 1;
-        pfVar5[2] = (float)dVar8;
-        iVar1 = iVar4 + *param_1;
-        iVar4 = iVar4 + 0x28;
-        *(float **)(iVar1 + 4) = pfVar5;
-      } while ((uVar7 & 0xffffffff) < (uVar6 & 0xffffffff));
-    }
-    param_1[1] = (int)uVar6;
-    param_1[2] = param_3;
-    param_1[3] = param_4;
-    param_1[4] = param_3 * param_4;
-    if (param_1[8] != 0) {
-      param_1[0xb] = 100;
-    }
-    uVar3 = 0;
-  }
-  return uVar3;
-}
+    __declspec(align(16)) unsigned char stack_buf[288];
+    unsigned char *stack = stack_buf + 128;
+    unsigned int r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f31;
 
+    *(double *)((stack + (-80))) = (double)(f31);
+    r27 = r4 + (4);
+    r29 = r3;
+    r25 = r5;
+    r24 = r6;
+    if (((r27) >= (5))) goto L_82E92B34;
+    r27 = 5;
+    r11 = (r27 << 2);
+    r11 = r27 + r11;
+    r3 = (r11 << 3);
+    goto L_82E92B58;
+L_82E92B34:
+    r11 = 0x06660000u;
+    r10 = r11 | 0x6666u;
+    if (((r27) > (r10))) goto L_82E92B54;
+    r11 = (r27 << 2);
+    r11 = r27 + r11;
+    r3 = (r11 << 3);
+    goto L_82E92B58;
+L_82E92B54:
+    r3 = -1;
+L_82E92B58:
+    r11 = 0x248C0000u;
+    r26 = r11 | 0x8000u;
+    r4 = r26;
+    fn_8265C940(r3, r4);
+    *(unsigned int *)((r29)) = (unsigned int)(r3);
+    if (((r3) != (0))) goto L_82E92B84;
+L_82E92B74:
+    r3 = -100;
+    f31 = (double)(*(const double *)((stack + (-80))));
+    return;
+L_82E92B84:
+    r28 = 0;
+    r30 = r28;
+    if (((r27) == (0))) goto L_82E92BE8;
+    r31 = r28;
+L_82E92BA0:
+    r4 = r26;
+    r3 = 2076;
+    fn_8265C940(r3, r4);
+    if (((r3) == (0))) goto L_82E92B74;
+    *(float *)(((char *)(r3) + (20))) = (float)(f31);
+    *(unsigned int *)(((char *)(r3) + (2072))) = (unsigned int)(r28);
+    *(float *)((r3)) = (float)(f31);
+    *(unsigned int *)(((char *)(r3) + (16))) = (unsigned int)(r28);
+    *(float *)(((char *)(r3) + (4))) = (float)(f31);
+    r30 = r30 + (1);
+    *(float *)(((char *)(r3) + (8))) = (float)(f31);
+    r11 = (unsigned int)(*(const unsigned int *)((r29)));
+    r11 = r31 + r11;
+    r31 = r31 + (40);
+    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r3);
+    if (((r30) < (r27))) goto L_82E92BA0;
+L_82E92BE8:
+    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
+    r10 = (unsigned int)((int)r25 * (int)r24);
+    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r27);
+    *(unsigned int *)(((char *)(r29) + (8))) = (unsigned int)(r25);
+    *(unsigned int *)(((char *)(r29) + (12))) = (unsigned int)(r24);
+    *(unsigned int *)(((char *)(r29) + (16))) = (unsigned int)(r10);
+    if (((r11) == (0))) goto L_82E92C10;
+    r11 = 100;
+    *(unsigned int *)(((char *)(r29) + (44))) = (unsigned int)(r11);
+L_82E92C10:
+    r3 = 0;
+    f31 = (double)(*(const double *)((stack + (-80))));
+    return;
+}

@@ -9,10 +9,9 @@ extern float lbl_8218E8E8;
 
 __vector4 fn_822C13D0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[224];
+    unsigned int r10, r11, r12, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v71, v72, v124, v125, v126, v127;
 
     r12 = ((unsigned int)stack) + (-64);
@@ -83,6 +82,7 @@ L_822C1460:
     v9 = __vrlimi(v9, v72, 0xe, 0);
     v5 = *(const __vector4 *)(r11);
     v6 = v8;
+    v126 = __vslw(v8, v8);
     r6 = r27;
     v3 = *(const __vector4 *)(((const char *)(r31) + (144)));
     r5 = r31;

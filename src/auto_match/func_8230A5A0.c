@@ -8,10 +8,9 @@ extern float ltcg_pool_0_0f;
 
 void fn_8230A5A0(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r7, r8, r9, r10, r11;
+    double f0, f10, f11, f12, f13;
     __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v28, v29, v30, v31, v64, v77;
 
     v28 = v1;
@@ -112,8 +111,8 @@ void fn_8230A5A0(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
     f10 = (double)(*(const float *)((stack + (96))));
     f13 = (double)(float)(f13 * f12 + f10);
     f12 = (double)(float)(f13 - f0);
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r9 = (r8 | r9);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));
     f0 = (f12 >= 0.0) ? f0 : f13;
@@ -163,9 +162,9 @@ L_8230A7C0:
     v9 = __vcmpgtfp(v64, v0);
     v0 = __vrsqrtefp(v11);
     v10 = __vmulfp(v11, v31);
-    r7 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
+    r7 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
     v11 = __vmulfp(v0, v0);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r9 = (r7 | r9);
     f13 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));
     f0 = (f13 >= 0.0) ? f0 : f12;

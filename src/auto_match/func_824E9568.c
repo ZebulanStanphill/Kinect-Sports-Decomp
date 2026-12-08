@@ -18,10 +18,9 @@ extern float ltcg_pool_0_0f;
 
 unsigned int fn_824E9568(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[304];
+    unsigned int r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f27, f28, f29, f30, f31;
     __vector4 v0, v10, v11, v12, v13;
 
     r12 = ((unsigned int)stack) + (-112);
@@ -68,7 +67,6 @@ L_824E95C0:
     goto L_824E9638;
 L_824E962C:
     r11 = (unsigned int)&lbl_83296890;
-    r11 = (unsigned int)&lbl_83296890;
     r11 = r11 + (64);
 L_824E9638:
     r10 = 32;
@@ -107,11 +105,14 @@ L_824E9638:
     r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
     r7 = 1;
     r10 = 7;
+    r28 = (unsigned int)((unsigned __int64)r7 << 37);
     r8 = r11;
     r9 = 1;
     r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10548))));
     r20 = r19;
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10556))));
+    r23 = ((r5 >> 2) & 0x00000001u);
+    r22 = ((r4 >> 3) & 0x00000001u);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r26 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12036))));
     r6 = r7;
@@ -169,6 +170,7 @@ L_824E9638:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12024))));
     r4 = 1;
     r20 = (r11 & 0x1Fu);
+    r19 = ((r11 >> 8) & 0x0000001Fu);
     fn_82637B30(r3, r4);
     r4 = 6;
     fn_82637C50(r3, r4);

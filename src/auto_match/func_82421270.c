@@ -13,10 +13,10 @@ extern unsigned int lbl_832975B0[];
 
 void fn_82421270(unsigned int r3, double f1, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r9 = 0, r10 = 0, r11 = 0, r31 = 0;
-    double f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r9, r10, r11, r31;
+    double f2, f3, f4, f5, f30, f31;
     __vector4 v65, v126, v127;
 
     *(double *)((stack + (-32))) = (double)(f30);

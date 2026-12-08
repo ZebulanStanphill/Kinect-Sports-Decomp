@@ -8,10 +8,9 @@ extern int memcpy();
 
 void fn_82BB2D60(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[176];
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r31 = r3;
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
@@ -174,7 +173,8 @@ L_82BB2FC0:
 L_82BB2FF0:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (228))));
-    if (((r3) == (0))) goto L_82BB3040;
+    r10 = ((r10 >> 9) & 0x00000001u);
+    if (((r10) == (0))) goto L_82BB3040;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
     r9 = ((unsigned int)stack) + (96);
     r10 = r10 + (7);

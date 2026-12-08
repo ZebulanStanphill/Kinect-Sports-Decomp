@@ -19,10 +19,9 @@ extern float lbl_83296BE0;
 
 __vector4 fn_82570110(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[624];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[368];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v28, v29, v30, v31, v77;
 
     r12 = ((unsigned int)stack) + (-152);
@@ -95,6 +94,7 @@ L_825701C0:
     v0 = __vmrglw(v0, v11);
     r6 = 4;
     v11 = __vmsum4fp(v13, v6);
+    r7 = (unsigned int)((unsigned __int64)r7 << 63);
     v8 = __vmsum4fp(v13, v5);
     r5 = ((unsigned int)stack) + (112);
     v4 = __vmsum4fp(v13, v9);
@@ -175,13 +175,17 @@ L_825701C0:
     r23 = 1;
     r21 = (r4 & 0x7u);
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10548))));
+    r28 = (unsigned int)((unsigned __int64)r9 << 37);
     r6 = 0x00040000u;
     r22 = (r5 & 0x1Fu);
+    r20 = ((r3 >> 2) & 0x00000001u);
+    r17 = ((r5 >> 8) & 0x0000001Fu);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10568))));
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (10556))));
     r7 = (r7 & 0xFFFFFFF8u);
     r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12028))));
     r25 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12036))));
+    r19 = ((r30 >> 3) & 0x00000001u);
     r24 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12052))));
     r18 = (r4 >> 31);
     *(unsigned int *)(((char *)(r11) + (10568))) = (unsigned int)(r7);

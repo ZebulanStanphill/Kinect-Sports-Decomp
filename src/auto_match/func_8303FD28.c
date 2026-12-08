@@ -1,14 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+__vector4 __vupkhsh(__vector4 a);
+void __dcbt(int offset, const void *base);
+
 extern unsigned int lbl_8217D9B0[];
 
 void fn_8303FD28(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v10, v11, v12, v13, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
     r9 = 0;
@@ -36,6 +39,7 @@ L_8303FD54:
     r30 = 0;
     r10 = r8 + r31;
 L_8303FD94:
+    __dcbt((int)(r29), (const void *)(r30));
     r30 = r30 + (128);
     if (--ctr != 0) goto L_8303FD94;
     r24 = r5 - r11;
@@ -72,10 +76,12 @@ L_8303FDE0:
     v60 = __lvlx((const void *)(r6), (int)(0));
     r5 = (r9 << 2);
     r11 = r11 + r29;
+    v59 = __vupkhsh(v60);
     v12 = __vcfsx(v59, 0xf);
     v58 = __lvrx((const void *)(r7), (int)(r11));
     v57 = __lvlx((const void *)(r11), (int)(0));
     v56 = __vor(v57, v58);
+    v55 = __vupkhsh(v56);
     v54 = __vcfsx(v55, 0xf);
     v10 = __vsubfp(v54, v12);
 L_8303FE50:
@@ -110,6 +116,7 @@ L_8303FEBC:
     r8 = (unsigned int)((int)r11 * (int)r9);
     r11 = (r8 << 1);
     r11 = r11 + r29;
+    __dcbt((int)(r11), (const void *)(r3));
     r8 = r9 + r8;
     v51 = __lvlx((const void *)(r11), (int)(0));
     v50 = __lvrx((const void *)(r7), (int)(r11));
@@ -118,11 +125,13 @@ L_8303FEBC:
     r3 = ((unsigned int)stack) + (-96);
     r8 = r8 + r29;
     v46 = __vand(v0, v63);
+    v48 = __vupkhsh(v49);
     *(__vector4 *)(r3) = v0;
     v47 = __lvrx((const void *)(r7), (int)(r8));
     v45 = __lvlx((const void *)(r8), (int)(0));
     v12 = __vcfsx(v48, 0xf);
     v44 = __vor(v45, v47);
+    v43 = __vupkhsh(v44);
     v42 = __vcfsx(v43, 0xf);
     v10 = __vsubfp(v42, v12);
     v12 = __vmaddfp(v10, v13, v12);

@@ -13,10 +13,9 @@ extern unsigned int lbl_8200DBF8[];
 
 void fn_82702580(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[256];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13;
 
     r10 = r3 + (4);
     r30 = 0;
@@ -39,7 +38,7 @@ void fn_82702580(unsigned int r3, unsigned int r4)
 L_827025D4:
     *(unsigned int *)((stack + (108))) = (unsigned int)(r30);
     r8 = r30;
-    r23 = (r24 & 0x00000002u);
+    r23 = ((r24) & 0x00000002u);
     r29 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
     r11 = r11 + (1);
     *(unsigned int *)((stack + (108))) = (unsigned int)(r30);
@@ -66,7 +65,7 @@ L_827025D4:
     r9 = (r9 & 0xFFFFu);
     *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r9);
 L_8270264C:
-    r9 = (r24 & 0x00000004u);
+    r9 = ((r24) & 0x00000004u);
     if (((r9) == (0))) goto L_82702678;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (75))));
     r4 = r31 + (36);
@@ -78,7 +77,7 @@ L_8270264C:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
 L_82702678:
-    r9 = (r24 & 0x00000008u);
+    r9 = ((r24) & 0x00000008u);
     if (((r9) == (0))) goto L_827026A4;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (75))));
     r4 = r31 + (4);
@@ -90,7 +89,7 @@ L_82702678:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
 L_827026A4:
-    r9 = (r24 & 0x00000010u);
+    r9 = ((r24) & 0x00000010u);
     if (((r9) == (0))) goto L_82702710;
     r9 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (75))));
     r9 = r9 | 0x10u;
@@ -110,11 +109,12 @@ L_827026C8:
     r9 = (r9 & 0xFFFFu);
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r9);
     f13 = (double)(*(const double *)((stack + (80))));
+    f13 = (double)(__int64)(f13);
     f13 = ((double)(float)(f13));
     f0 = (double)(float)(f13 * f0);
     *(float *)(((char *)(r31) + (60))) = (float)(f0);
 L_82702710:
-    r9 = (r24 & 0x00000020u);
+    r9 = ((r24) & 0x00000020u);
     if (((r9) == (0))) goto L_82702754;
     if (((r8) == (0))) goto L_82702728;
     r11 = r11 + (1);
@@ -134,7 +134,7 @@ L_82702734:
 L_82702754:
     *(unsigned int *)(((char *)(r31) + (80))) = (unsigned int)(r30);
 L_82702758:
-    r9 = (r24 & 0x00000040u);
+    r9 = ((r24) & 0x00000040u);
     if (((r9) == (0))) goto L_827027A4;
     if (((r8) == (0))) goto L_82702770;
     r11 = r11 + (1);
@@ -222,7 +222,7 @@ L_827028A0:
     r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
     r8 = (unsigned int)(*(const unsigned int *)((stack + (108))));
 L_827028AC:
-    r9 = (r27 & 0x00000002u);
+    r9 = ((r27) & 0x00000002u);
     if (((r9) == (0))) goto L_827028FC;
     r9 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (75))));
     r9 = r9 | 0x80u;
@@ -243,7 +243,7 @@ L_827028F4:
 L_827028F8:
     *(unsigned char *)(((char *)(r31) + (74))) = (unsigned char)(r10);
 L_827028FC:
-    r10 = (r27 & 0x00000004u);
+    r10 = ((r27) & 0x00000004u);
     if (((r10) == (0))) goto L_82702918;
     if (((r8) == (0))) goto L_82702910;
     r11 = r11 + (1);
@@ -326,10 +326,11 @@ L_82702A1C:
 L_82702A3C:
     *(unsigned int *)(((char *)(r25) + (5))) = (unsigned int)(r29);
 L_82702A40:
+    r11 = ((r23 >> 1) & 0x0000007Fu);
     *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r29);
     r10 = (r24 & 0x1u);
     *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r30);
-    if (((r3) == (0))) goto L_82702A68;
+    if (((r11) == (0))) goto L_82702A68;
     r9 = (r10 & 0xFFu);
     if (((r9) == (0))) goto L_82702A68;
     r11 = 2;

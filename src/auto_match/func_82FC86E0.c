@@ -25,13 +25,13 @@ extern float lbl_8216DE4C;
 extern float lbl_8216DE50;
 extern float lbl_8216DE54;
 
-double fn_82FC86E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+double fn_82FC86E0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
+    __declspec(align(16)) unsigned char stack_buf[304];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f6, f7, f8, f9, f10, f11, f12, f13, f31;
+    unsigned int ctr;
 
     *(double *)((stack + (-80))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
@@ -256,6 +256,7 @@ L_82FC8A68:
     *(float *)(((char *)(r31) + (24))) = (float)(f31);
     *(float *)(((char *)(r31) + (28))) = (float)(f31);
     f13 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f0 / f11);
     f9 = (double)(float)(f13 - f10);
@@ -321,8 +322,10 @@ L_82FC8B64:
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r8);
     f0 = (double)(*(const float *)(((char *)(r10) + (16))));
     f13 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f13);
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f0 * f11);
+    f9 = (double)(int)(f10);
     *(double *)((stack + (80))) = (double)(f9);
     r27 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     if (((r7) <= (0))) goto L_82FC8BF8;
@@ -387,9 +390,11 @@ L_82FC8C7C:
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (256))));
     *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r8);
     f13 = (double)(*(const double *)((stack + (80))));
+    f12 = (double)(__int64)(f13);
     f0 = (double)(*(const float *)(((char *)(r10) + (20))));
     f11 = ((double)(float)(f12));
     f10 = (double)(float)(f0 * f11);
+    f9 = (double)(int)(f10);
     *(double *)((stack + (80))) = (double)(f9);
     r27 = (unsigned int)(*(const unsigned int *)((stack + (84))));
     if (((r7) <= (0))) goto L_82FC8D10;
@@ -455,6 +460,7 @@ L_82FC8D94:
     *(float *)(((char *)(r31) + (268))) = (float)(f0);
     f12 = (double)(*(const float *)(((char *)(r9) + (-20))));
     f10 = (double)(*(const float *)((&lbl_8216DE50)));
+    f7 = (double)(int)(f9);
     f8 = (double)(*(const float *)(((char *)(r7) + (36))));
     *(unsigned int *)(((char *)(r31) + (124))) = (unsigned int)(r26);
     *(float *)(((char *)(r31) + (108))) = (float)(f12);
@@ -474,6 +480,7 @@ L_82FC8E04:
     f13 = (double)(*(const float *)((&lbl_82079F68)));
     f8 = (double)(float)(f9 * f13);
     f7 = (double)(*(const float *)(((char *)(r7) + (4))));
+    f6 = (double)(int)(f8);
     *(float *)(((char *)(r31) + (132))) = (float)(f0);
     *(unsigned int *)(((char *)(r31) + (148))) = (unsigned int)(r26);
     *(float *)(((char *)(r31) + (144))) = (float)(f7);
@@ -487,6 +494,7 @@ L_82FC8E54:
     r11 = r31 + (156);
     f13 = (double)(float)(f0 * f11);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
+    f9 = (double)(int)(f13);
     f8 = (double)(*(const float *)(((char *)(r8) + (12))));
     *(unsigned int *)(((char *)(r31) + (172))) = (unsigned int)(r26);
     *(float *)(((char *)(r31) + (156))) = (float)(f12);
@@ -503,6 +511,7 @@ L_82FC8E98:
     r11 = r31 + (180);
     f9 = (double)(float)(f13 * f11);
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
+    f7 = (double)(int)(f9);
     f8 = (double)(*(const float *)(((char *)(r8) + (8))));
     *(unsigned int *)(((char *)(r31) + (196))) = (unsigned int)(r26);
     *(float *)(((char *)(r31) + (180))) = (float)(f12);
@@ -522,6 +531,7 @@ L_82FC8EDC:
     f13 = (double)(*(const float *)((&lbl_8216DE4C)));
     f8 = (double)(float)(f9 * f13);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
+    f7 = (double)(int)(f8);
     f6 = (double)(*(const float *)(((char *)(r7) + (28))));
     *(unsigned int *)(((char *)(r31) + (244))) = (unsigned int)(r26);
     *(float *)(((char *)(r31) + (228))) = (float)(f0);
@@ -542,6 +552,7 @@ L_82FC8F28:
     *(float *)(((char *)(r31) + (216))) = (float)(f13);
     *(float *)(((char *)(r31) + (212))) = (float)(f13);
     f11 = (double)(float)(f0 * f11);
+    f9 = (double)(int)(f11);
     if (((f31) > (f31))) goto L_82FC8F6C;
     f12 = f10;
 L_82FC8F6C:

@@ -6,13 +6,12 @@ extern unsigned int lbl_8323B230[];
 
 __vector4 fn_82D37248(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[288];
+    unsigned int r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v126, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r11 = ((unsigned int)stack) + (80);
     f0 = (double)(*(const float *)((r8)));
@@ -105,7 +104,7 @@ L_82D3730C:
     v53 = __vand(v127, v21);
     v52 = __vcmpequwR(v53, v126, &cr6);
     r7 = (~(r8 | r8));
-    r6 = (r7 & 0x00000080u);
+    r6 = ((r7) & 0x00000080u);
     if (((r6) == (0))) goto L_82D37468;
     r11 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (36))));
     r10 = (r11 & 0xFFFF8000u);
@@ -129,7 +128,7 @@ L_82D37418:
     v13 = __vand(v127, v0);
     v12 = __vcmpequwR(v13, v126, &cr6);
     r8 = (~(r9 | r9));
-    r7 = (r8 & 0x00000080u);
+    r7 = ((r8) & 0x00000080u);
     if (((r7) == (0))) goto L_82D3745C;
     r3 = (unsigned int)(*(const unsigned int *)((r31)));
     r4 = r27;

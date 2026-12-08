@@ -5,9 +5,7 @@ extern void fn_8281C4B0();
 
 void fn_8281A5C8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r5, r6, r7, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r24 = r4;
     r27 = r3;
@@ -29,7 +27,7 @@ void fn_8281A5C8(unsigned int r3, unsigned int r4)
     r3 = r31 + (-560);
     r4 = (unsigned int)(*(const short *)(((char *)(r27) + (264))));
     fn_8281C448(r3);
-    r11 = (r24 & 0x00000200u);
+    r11 = ((r24) & 0x00000200u);
     r22 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (124))));
     if (((r11) == (0))) goto L_8281A640;
     r25 = (unsigned int)(*(const short *)(((char *)(r27) + (128))));
@@ -40,7 +38,7 @@ L_8281A640:
 L_8281A648:
     r26 = 0;
     if (((int)(r25) <= (int)(0))) goto L_8281A998;
-    r23 = (r24 & 0x00000080u);
+    r23 = ((r24) & 0x00000080u);
     r30 = r22 + (56);
 L_8281A65C:
     if (((r23) == (0))) goto L_8281A670;
@@ -48,7 +46,7 @@ L_8281A65C:
     r11 = (r11 & 0x1u);
     if (((r11) == (0))) goto L_8281A988;
 L_8281A670:
-    r11 = (r24 & 0x00000100u);
+    r11 = ((r24) & 0x00000100u);
     if (((r11) == (0))) goto L_8281A684;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (-2))));
     r11 = (r11 & 0x1u);
@@ -89,7 +87,7 @@ L_8281A684:
     fn_8281C448(r3);
     r3 = r31 + (-388);
     fn_8281C448(r3);
-    r11 = (r24 & 0x00000400u);
+    r11 = ((r24) & 0x00000400u);
     if (((r11) == (0))) goto L_8281A988;
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (18))));
     r11 = (r11 & 0x1u);
@@ -143,7 +141,7 @@ L_8281A7DC:
     fn_8281C448(r3);
 L_8281A7E4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (12))));
-    r11 = (r11 & 0x00000004u);
+    r11 = ((r11) & 0x00000004u);
     if (((r11) == (0))) goto L_8281A848;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
     r3 = r31 + (-244);
@@ -220,7 +218,7 @@ L_8281A914:
     r3 = r31 + (-112);
     fn_8281C448(r3);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (12))));
-    r11 = (r11 & 0x00000004u);
+    r11 = ((r11) & 0x00000004u);
     if (((r11) == (0))) goto L_8281A980;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-16))));
     r3 = r31 + (-108);
@@ -288,7 +286,7 @@ L_8281AA10:
     r3 = r31 + (-24);
     fn_8281C4B0();
 L_8281AA20:
-    r11 = (r24 & 0x00000800u);
+    r11 = ((r24) & 0x00000800u);
     if (((r11) == (0))) goto L_8281AA80;
     r3 = r31 + (-20);
     fn_8281C4B0();
@@ -297,6 +295,7 @@ L_8281AA20:
     if (((int)(r11) <= (int)(0))) goto L_8281AA78;
 L_8281AA40:
     r11 = (unsigned int)((int)r30 >> 5);
+    r11 = r11;
     r11 = (r11 << 5);
     r11 = r30 - r11;
     if (((r11) != (0))) goto L_8281AA5C;

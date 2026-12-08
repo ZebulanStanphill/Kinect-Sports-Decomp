@@ -21,9 +21,8 @@ extern unsigned int lbl_83297640[];
 
 __vector4 fn_8252A1B0(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[384];
+    unsigned int r6, r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v58, v59, v60, v61, v62, v63, v67, v77;
 
     r9 = (unsigned int)&lbl_832975E4;
@@ -51,7 +50,7 @@ L_8252A20C:
 L_8252A210:
     *(__vector4 *)(r8) = v0;
     r8 = (unsigned int)&lbl_83297600;
-    r7 = (r11 & 0x00000002u);
+    r7 = ((r11) & 0x00000002u);
     r20 = (unsigned int)&lbl_83297600;
     r8 = ((unsigned int)stack) + (144);
     r17 = 20;
@@ -71,7 +70,7 @@ L_8252A258:
 L_8252A25C:
     *(__vector4 *)(r8) = v0;
     r8 = (unsigned int)&lbl_83297610;
-    r7 = (r11 & 0x00000004u);
+    r7 = ((r11) & 0x00000004u);
     r24 = (unsigned int)&lbl_83297610;
     r8 = ((unsigned int)stack) + (96);
     r21 = 24;
@@ -91,7 +90,7 @@ L_8252A2A4:
 L_8252A2A8:
     *(__vector4 *)(r8) = v0;
     r8 = (unsigned int)&lbl_83297620;
-    r7 = (r11 & 0x00000008u);
+    r7 = ((r11) & 0x00000008u);
     r23 = (unsigned int)&lbl_83297620;
     r8 = ((unsigned int)stack) + (80);
     if (((r7) != (0))) goto L_8252A2E4;
@@ -108,7 +107,7 @@ L_8252A2E4:
 L_8252A2E8:
     *(__vector4 *)(r8) = v0;
     r8 = (unsigned int)&lbl_83297630;
-    r7 = (r11 & 0x00000010u);
+    r7 = ((r11) & 0x00000010u);
     r25 = (unsigned int)&lbl_83297630;
     r8 = ((unsigned int)stack) + (112);
     if (((r7) != (0))) goto L_8252A328;
@@ -126,7 +125,7 @@ L_8252A328:
 L_8252A32C:
     *(__vector4 *)(r8) = v0;
     r8 = (unsigned int)&lbl_83297640;
-    r7 = (r11 & 0x00000020u);
+    r7 = ((r11) & 0x00000020u);
     r26 = (unsigned int)&lbl_83297640;
     if (((r7) != (0))) goto L_8252A36C;
     v0 = __lvlx((const void *)(r10), (int)(r22));
@@ -322,7 +321,7 @@ L_8252A370:
     *(__vector4 *)(r5) = v0;
     *(__vector4 *)(r19) = v0;
 L_8252A640:
-    r5 = (r11 & 0x00000002u);
+    r5 = ((r11) & 0x00000002u);
     if (((r5) != (0))) goto L_8252A674;
     v13 = __lvlx((const void *)(r10), (int)(r17));
     r5 = ((unsigned int)stack) + (144);
@@ -336,7 +335,7 @@ L_8252A640:
     *(__vector4 *)(r5) = v0;
     *(__vector4 *)(r20) = v0;
 L_8252A674:
-    r5 = (r11 & 0x00000004u);
+    r5 = ((r11) & 0x00000004u);
     if (((r5) != (0))) goto L_8252A6A8;
     v13 = __lvlx((const void *)(r10), (int)(r21));
     r5 = ((unsigned int)stack) + (96);
@@ -350,7 +349,7 @@ L_8252A674:
     *(__vector4 *)(r5) = v0;
     *(__vector4 *)(r24) = v0;
 L_8252A6A8:
-    r5 = (r11 & 0x00000008u);
+    r5 = ((r11) & 0x00000008u);
     if (((r5) != (0))) goto L_8252A6D8;
     v13 = __lvlx((const void *)(r10), (int)(0));
     r5 = ((unsigned int)stack) + (80);
@@ -363,7 +362,7 @@ L_8252A6A8:
     *(__vector4 *)(r5) = v0;
     *(__vector4 *)(r23) = v0;
 L_8252A6D8:
-    r5 = (r11 & 0x00000010u);
+    r5 = ((r11) & 0x00000010u);
     if (((r5) != (0))) goto L_8252A70C;
     v13 = __lvlx((const void *)(r10), (int)(r18));
     r5 = ((unsigned int)stack) + (112);
@@ -377,7 +376,7 @@ L_8252A6D8:
     *(__vector4 *)(r5) = v0;
     *(__vector4 *)(r25) = v0;
 L_8252A70C:
-    r5 = (r11 & 0x00000020u);
+    r5 = ((r11) & 0x00000020u);
     if (((r5) != (0))) goto L_8252A73C;
     v0 = __lvlx((const void *)(r10), (int)(r22));
     r11 = r11 | 0x20u;

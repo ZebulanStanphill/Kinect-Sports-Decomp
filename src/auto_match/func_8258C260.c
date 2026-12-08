@@ -25,10 +25,10 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_8258C260(unsigned int r3, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
+    __declspec(align(16)) unsigned char stack_buf[512];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v72;
 
     *(double *)((stack + (-152))) = (double)(f31);
@@ -131,8 +131,10 @@ L_8258C3E0:
     r11 = r11 + (1);
     r10 = (unsigned int)((int)r11 >> 2);
     *(unsigned int *)(((char *)(r30) + (512))) = (unsigned int)(r11);
+    r10 = r10;
     r9 = (unsigned int)((int)r11 >> 1);
     r10 = (r10 << 2);
+    r9 = r9;
     r29 = r11 - r10;
     r10 = (r9 << 1);
     r9 = r29 + (213);
@@ -162,7 +164,6 @@ L_8258C448:
     *(unsigned short *)((stack + (190))) = (unsigned short)(r27);
 L_8258C470:
     r3 = (unsigned int)fn_82BE3A18(r3, r4);
-    r11 = (unsigned int)&lbl_83296890;
     r11 = (unsigned int)&lbl_83296890;
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (592))));
     if (((r31) == (0))) goto L_8258C6D8;
@@ -374,7 +375,6 @@ L_8258C79C:
     if (((r11) == (0))) goto L_8258C7D4;
     r3 = (unsigned int)fn_82BE3F38();
 L_8258C7D4:
-    r11 = (unsigned int)&lbl_832960A0;
     r11 = (unsigned int)&lbl_832960A0;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (236))));
     if (((r11) == (0))) goto L_8258C7F0;

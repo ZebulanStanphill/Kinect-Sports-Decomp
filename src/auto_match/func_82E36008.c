@@ -14,10 +14,10 @@ extern float lbl_8208DDD0;
 
 void fn_82E36008(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
+    unsigned int r11;
+    double f0, f13;
 
     r9 = (unsigned int)(*(const unsigned int *)((r3)));
     r7 = 1000;
@@ -38,6 +38,8 @@ void fn_82E36008(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int
     f0 = (double)(*(const double *)((stack + (-16))));
     *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r6);
     f13 = (double)(*(const double *)((stack + (-16))));
+    f11 = (double)(__int64)(f0);
+    f10 = (double)(__int64)(f13);
     f9 = ((double)(float)(f11));
     f8 = ((double)(float)(f10));
     f0 = (double)(float)(f8 / f9);

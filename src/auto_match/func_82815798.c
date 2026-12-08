@@ -17,10 +17,8 @@ extern unsigned int lbl_8320A5D8[];
 
 void fn_82815798(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r10, r11, r29, r30, r31;
+    unsigned int ctr;
 
     r29 = r3;
     r31 = r4;
@@ -85,7 +83,7 @@ L_82815890:
     *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r3);
 L_82815894:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (r11 & 0x00000002u);
+    r11 = ((r11) & 0x00000002u);
     if (((r11) == (0))) goto L_828158C8;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
     if (((r11) == (0))) goto L_828158B8;

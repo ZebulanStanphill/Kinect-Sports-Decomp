@@ -11,10 +11,9 @@ extern float ltcg_pool_0_0f;
 
 void fn_8237ABA8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[144];
+    unsigned int r8, r9, r10, r11;
+    double f0, f5, f6, f7, f10, f11, f12, f13;
     __vector4 v0, v8, v9, v10, v12, v13;
 
     r4 = r3;
@@ -51,7 +50,6 @@ L_8237AC0C:
     if (((f7) < (f6))) goto L_8237AC48;
 L_8237AC38:
     r11 = (unsigned int)&lbl_8218E8E8;
-    r11 = (unsigned int)&lbl_8218E8E8;
     f1 = (double)(*(const float *)(((char *)(r11) + (15948))));
     goto L_8237AD88;
 L_8237AC48:
@@ -74,10 +72,10 @@ L_8237AC84:
     r3 = r4;
     f1 = fn_82379A60(r3);
     r11 = (unsigned int)&lbl_821954B0;
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
     f5 = (double)(*(const float *)(((char *)(r10) + (15948))));
     r11 = (unsigned int)&lbl_821954B0;
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r11 = r11 + (40);
     r9 = (r8 | r9);
     f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));

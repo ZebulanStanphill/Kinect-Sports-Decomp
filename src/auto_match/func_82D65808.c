@@ -4,12 +4,11 @@ extern int fn_82D76848();
 
 void fn_82D65808(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[240];
+    unsigned int r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
+    double f0, f10, f11, f12, f13;
     __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r28 = r5;
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
@@ -61,6 +60,7 @@ L_82D65860:
     *(float *)((stack + (80))) = (float)(f0);
     v12 = *(const __vector4 *)(r29);
     f13 = (double)(float)(f12 - f13);
+    r8 = ((r9 >> 5) & 0x00000001u);
     v0 = __lvlx((const void *)(r11), (int)(0));
     v13 = __vspltw(v0, 0x0);
     v0 = *(const __vector4 *)(r10);

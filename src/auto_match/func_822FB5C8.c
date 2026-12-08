@@ -5,10 +5,10 @@ extern __vector4 fn_825613E0(__vector4, double, double);
 
 __vector4 fn_822FB5C8(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
+    __declspec(align(16)) unsigned char stack_buf[240];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0;
+    unsigned int r10, r11, r30, r31;
+    double f0, f1, f2;
     __vector4 v0, v1, v13;
 
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));

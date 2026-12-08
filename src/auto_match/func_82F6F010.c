@@ -18,11 +18,11 @@ extern double lbl_831BB918;
 
 unsigned int fn_82F6F010(double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
+    __declspec(align(16)) unsigned char stack_buf[272];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r3, r4, r5, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f2, f7, f8, f9, f10, f11, f12, f13, f30, f31;
+    unsigned int ctr;
 
     *(double *)((stack + (-48))) = (double)(f30);
     *(double *)((stack + (-40))) = (double)(f31);
@@ -35,7 +35,7 @@ unsigned int fn_82F6F010(double f1)
     r3 = (unsigned int)_ctrlfp(r3, r4);
     r11 = (unsigned int)(*(const unsigned short *)((stack + (160))));
     r31 = r3;
-    r11 = (r11 & 0x00007FF0u);
+    r11 = ((r11) & 0x00007FF0u);
     if (((r11) != (32752))) goto L_82F6F0B0;
     f1 = f31;
     r3 = (unsigned int)fn_82F71860(f1);
@@ -112,7 +112,7 @@ L_82F6F188:
     *(double *)((stack + (88))) = (double)(f31);
     r11 = (unsigned int)(*(const unsigned short *)((stack + (88))));
     f30 = f31;
-    r11 = (r11 & 0x00007FF0u);
+    r11 = ((r11) & 0x00007FF0u);
     if (((r11) != (0))) goto L_82F6F230;
     r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
     r11 = (r11 & 0xFFFFFu);
@@ -150,7 +150,7 @@ L_82F6F1D8:
     f0 = (f0 * f7 + f30);
     f30 = (f0 * f31);
 L_82F6F230:
-    r11 = (r31 & 0x00000008u);
+    r11 = ((r31) & 0x00000008u);
     if (((r11) == (0))) goto L_82F6F24C;
     r4 = r29;
     r3 = r31;

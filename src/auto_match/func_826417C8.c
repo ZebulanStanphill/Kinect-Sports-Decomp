@@ -4,9 +4,8 @@ extern int fn_82645110();
 
 void fn_826417C8(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r6, r7, r8, r9, r10, r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
     r31 = r3;
@@ -89,10 +88,11 @@ L_82641908:
     r10 = r30 + (3322);
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12028))));
     r8 = (r10 << 2);
+    r10 = ((r9 >> 17) & 0x00000007u);
     r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r31))));
     r28 = (r28 & 0x0001FFFFu) | ((((r9 << 17) | (r9 >> 15))) & 0xFFFE0000u);
     r29 = r28;
-    if (((r30) == (0))) goto L_82641944;
+    if (((r10) == (0))) goto L_82641944;
     if (((r10) != (2))) goto L_82641948;
     if (((r30) != (0))) goto L_82641944;
     r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (10943))));
@@ -186,6 +186,7 @@ L_82641A3C:
     r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (40))));
     r12 = 1;
     r10 = (r10 & r24);
+    r12 = (unsigned int)((unsigned __int64)r12 << 57);
     r9 = (r10 & r12);
     if (((r10) == (r28))) goto L_82641A7C;
     r8 = 8192;
@@ -193,6 +194,7 @@ L_82641A3C:
     r12 = -2;
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
     r11 = (unsigned int)(((char *)(r11) + (4)));
+    r12 = (unsigned int)((unsigned __int64)r12 << 57);
     r24 = (r24 & r12);
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
     r11 = (unsigned int)(((char *)(r11) + (4)));
@@ -200,6 +202,7 @@ L_82641A3C:
     r23 = (r23 & 0x00003FFFu) | ((r9) & 0xFFFFC000u);
 L_82641A7C:
     r12 = 1;
+    r12 = (unsigned int)((unsigned __int64)r12 << 37);
     r10 = (r10 & r12);
     if (((r10) == (r28))) goto L_82641AB0;
     r10 = 8452;
@@ -208,6 +211,7 @@ L_82641A7C:
     r11 = (unsigned int)(((char *)(r11) + (4)));
     r20 = 0;
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10460))));
+    r12 = (unsigned int)((unsigned __int64)r12 << 37);
     r24 = (r24 & r12);
     *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
     r11 = (unsigned int)(((char *)(r11) + (4)));

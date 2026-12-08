@@ -7,10 +7,10 @@ extern float lbl_82192604;
 
 void fn_822CF710(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f3 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r12, r29, r30, r31;
+    double f0, f3, f30, f31;
     __vector4 v0, v8, v9, v10, v12, v13;
 
     *(double *)((stack + (-48))) = (double)(f30);

@@ -13,10 +13,10 @@ extern unsigned int lbl_821ACB70[];
 
 __vector4 fn_825B9A58(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
+    __declspec(align(16)) unsigned char stack_buf[288];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f10 = 0.0;
+    unsigned int r9, r10, r11, r30, r31;
+    double f10;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
 
     r7 = r5;
@@ -99,6 +99,7 @@ __vector4 fn_825B9A58(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v12 = __vnmsubfp(v4, v13, v30);
     v9 = __vand(v62, v5);
     v5 = __vspltw(v0, 0x3);
+    v23 = __vslw(v62, v6);
     v61 = __vor(v11, v9);
     v4 = __vspltw(v0, 0x1);
     v24 = __vcmpeqfp(v62, v19);
@@ -137,6 +138,7 @@ __vector4 fn_825B9A58(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r10 = (unsigned int)&lbl_82195FE0;
     v4 = v60;
     v59 = __vspltw(v11, 0x0);
+    v57 = __vslw(v5, v5);
     v58 = __vspltw(v11, 0x3);
     v9 = __vsel(v7, v12, v28);
     v7 = __vnmsubfp(v3, v13, v30);

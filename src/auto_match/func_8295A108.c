@@ -5,11 +5,9 @@ extern int fn_82959138();
 
 void fn_8295A108(unsigned int r3)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    unsigned int ctr = 0;
+    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f13;
+    unsigned int ctr;
 
     r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (260))));
     r25 = 0;

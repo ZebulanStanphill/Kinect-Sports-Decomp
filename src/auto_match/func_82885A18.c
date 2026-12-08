@@ -35,10 +35,9 @@ extern unsigned int lbl_83212A00[];
 
 void fn_82885A18(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[1680];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    __declspec(align(16)) unsigned char stack[1424];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r31 = r3;
     r20 = r4;
@@ -110,6 +109,7 @@ L_82885B30:
     r3 = ((unsigned int)stack) + (128);
     r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (5))));
     *(unsigned short *)((stack + (112))) = (unsigned short)(r27);
+    r22 = ((r10 >> 5) & 0x00000001u);
     if (((r22) == (0))) goto L_82885C60;
     r3 = (unsigned int)fn_828E9DA8(r3);
     r31 = r3;
@@ -556,6 +556,7 @@ L_82886230:
     r4 = r26;
     r11 = (unsigned int)((int)r31 >> 3);
     r3 = r29;
+    r10 = r11;
     r9 = (r10 << 3);
     r8 = r31 - r9;
     r11 = (unsigned int)(8 - (int)r8);

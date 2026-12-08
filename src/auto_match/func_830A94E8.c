@@ -9,13 +9,13 @@ extern unsigned int lbl_8323B330[];
 
 __vector4 fn_830A94E8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
+    __declspec(align(16)) unsigned char stack_buf[192];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
+    unsigned int r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f12, f13;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v60, v61, v62, v63;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     r30 = 16;
     f0 = (double)(*(const float *)(((char *)(r3) + (288))));
@@ -128,7 +128,7 @@ L_830A959C:
     v0 = __vmaddfp(v0, v11, v12);
     r6 = (r31 & r6);
     r5 = (r6 & r5);
-    r6 = (r5 & 0x0000000Eu);
+    r6 = ((r5) & 0x0000000Eu);
     if (((r6) == (14))) goto L_830A96D8;
     v12 = *(const __vector4 *)(r25);
     *(__vector4 *)(r10) = v12;
@@ -277,7 +277,7 @@ L_830A9818:
     r31 = (unsigned int)(*(const unsigned int *)((stack + (-272))));
     r31 = (r16 & r31);
     r31 = (r31 & r17);
-    r31 = (r31 & 0x0000000Eu);
+    r31 = ((r31) & 0x0000000Eu);
     if (((r31) == (14))) goto L_830A9914;
     v13 = *(const __vector4 *)(r25);
     *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v13;

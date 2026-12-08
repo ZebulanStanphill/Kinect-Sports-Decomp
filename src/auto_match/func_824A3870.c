@@ -26,12 +26,11 @@ extern float ltcg_pool_0_0f;
 
 __vector4 fn_824A3870(unsigned int r3, unsigned int r4)
 {
-    __declspec(align(16)) unsigned char stack_buf[1216];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f16 = 0.0, f17 = 0.0, f18 = 0.0, f19 = 0.0, f20 = 0.0, f21 = 0.0, f22 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    __declspec(align(16)) unsigned char stack[960];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r12, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f1, f2, f3, f7, f8, f9, f10, f11, f12, f13, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v77, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r12 = ((unsigned int)stack) + (-144);
     r12 = ((unsigned int)stack) + (-272);
@@ -270,14 +269,14 @@ L_824A3AC0:
     f11 = (double)(float)(f27 - f11);
     f11 = (f11 < 0.0 ? -f11 : f11);
     f12 = (double)(float)(-(f11 * f12 - f0));
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r9 = (r8 | r9);
     f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));
     f12 = (f11 >= 0.0) ? f12 : f13;
     f11 = (double)(float)(f12 - f0);
-    r9 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r9 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r9 | r11);
     f13 = (double)(*(const float *)(((const char *)(r10) + (int)(r11))));
     f0 = (f13 >= 0.0) ? f0 : f12;
@@ -313,8 +312,8 @@ L_824A3AC0:
     v2 = __vcmpeqfp(v9, v126);
     f12 = (double)(float)(-(f12 * f11 - f13));
     v13 = __vmulfp(v0, v0);
-    r3 = (((r4 << 27) | (r4 >> 5)) & 0x00000004u);
-    r4 = (((r4 << 30) | (r4 >> 2)) & 0x00000004u);
+    r3 = ((((r4 << 27) | (r4 >> 5))) & 0x00000004u);
+    r4 = ((((r4 << 30) | (r4 >> 2))) & 0x00000004u);
     r4 = (r3 | r4);
     f11 = (double)(*(const float *)(((const char *)(r9) + (int)(r4))));
     f12 = (f11 >= 0.0) ? f12 : f0;
@@ -323,9 +322,9 @@ L_824A3AC0:
     v0 = __vrsqrtefp(v1);
     v13 = __vrsqrtefp(v31);
     v5 = __vmulfp(v9, v10);
-    r3 = (((r4 << 27) | (r4 >> 5)) & 0x00000004u);
+    r3 = ((((r4 << 27) | (r4 >> 5))) & 0x00000004u);
     v8 = __vmulfp(v0, v0);
-    r4 = (((r4 << 30) | (r4 >> 2)) & 0x00000004u);
+    r4 = ((((r4 << 30) | (r4 >> 2))) & 0x00000004u);
     v7 = __vmulfp(v1, v127);
     r10 = (unsigned int)&lbl_821954B0;
     v10 = __vmulfp(v13, v13);
@@ -361,14 +360,14 @@ L_824A3AC0:
     f12 = (double)(float)(f12 / f11);
     f12 = (f12 < 0.0 ? -f12 : f12);
     f12 = (double)(float)(f12 - f28);
-    r7 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
+    r7 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
+    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
     r8 = (r7 | r8);
     f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r8))));
     f12 = (f11 >= 0.0) ? f12 : f0;
     f11 = (double)(float)(f12 - f13);
-    r8 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r8 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r8 | r10);
     f11 = (double)(*(const float *)(((const char *)(r9) + (int)(r10))));
     f12 = (f11 >= 0.0) ? f13 : f12;
@@ -380,9 +379,11 @@ L_824A3AC0:
 L_824A3E4C:
     f13 = (double)(*(const float *)(((char *)(r26) + (4))));
 L_824A3E50:
+    r10 = (r28 & 0xFFFFFFFFu);
     r28 = r11 + (-3);
     *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
     f12 = (double)(*(const double *)((stack + (96))));
+    f12 = (double)(__int64)(f12);
     f12 = ((double)(float)(f12));
     f12 = (double)(float)(f13 / f12);
     f18 = (double)(float)(f12 * f30);
@@ -519,6 +520,7 @@ L_824A3EA4:
     if (((r28) <= (r9))) goto L_824A3EA4;
     f13 = (double)(*(const float *)(((char *)(r26) + (4))));
 L_824A40A0:
+    r10 = (r27 & 0xFFFFFFFFu);
     f10 = (double)(*(const float *)((stack + (208))));
     r11 = (r27 << 2);
     v0 = __vsubfp(v116, v113);
@@ -538,12 +540,12 @@ L_824A40A0:
     f10 = (double)(float)(f8 - f10);
     r10 = (unsigned int)&lbl_821954B0;
     f7 = (double)(*(const float *)(((char *)(r9) + (-4))));
-    r6 = (r11 & 0x00000002u);
+    r6 = ((r11) & 0x00000002u);
     f12 = (double)(*(const double *)((stack + (96))));
     f9 = (double)(float)(f7 - f9);
+    f12 = (double)(__int64)(f12);
     v13 = __vsubfp(v13, v0);
     r9 = r10 + (40);
-    r10 = (unsigned int)&lbl_821954B0;
     r10 = (unsigned int)&lbl_821954B0;
     r10 = r10 + (40);
     f11 = ((double)(float)(f12));
@@ -571,18 +573,18 @@ L_824A40A0:
     f12 = (double)(float)(f11 * f12);
     v0 = __vrsqrtefp(v8);
     v11 = __vmulfp(v8, v127);
-    r7 = (((r8 << 27) | (r8 >> 5)) & 0x00000004u);
+    r7 = ((((r8 << 27) | (r8 >> 5))) & 0x00000004u);
     v12 = __vmulfp(v0, v0);
-    r8 = (((r8 << 30) | (r8 >> 2)) & 0x00000004u);
+    r8 = ((((r8 << 30) | (r8 >> 2))) & 0x00000004u);
     v10 = __vcmpeqfp(v8, v126);
     r8 = (r7 | r8);
     f11 = (double)(*(const float *)(((const char *)(r9) + (int)(r8))));
     f12 = (f11 >= 0.0) ? f12 : f0;
     f11 = (double)(float)(f12 - f13);
     v0 = __vmaddfp(v0, v9, v0);
-    r8 = (((r9 << 27) | (r9 >> 5)) & 0x00000004u);
+    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
     v0 = __vmulfp(v8, v0);
-    r9 = (((r9 << 30) | (r9 >> 2)) & 0x00000004u);
+    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
     r9 = (r8 | r9);
     r8 = (unsigned int)&lbl_821916FC;
     f11 = (double)(*(const float *)(((const char *)(r10) + (int)(r9))));
@@ -988,6 +990,7 @@ L_824A4840:
     f11 = (double)(*(const float *)(((char *)(r29) + (1604))));
     f10 = (double)(float)(f31 - f10);
     f13 = (double)(float)(f10 * f13);
+    f10 = (double)(__int64)(f10);
     f10 = ((double)(float)(f10));
     f13 = (f13 - f10);
     f13 = (f13 * f12);
@@ -1022,6 +1025,7 @@ L_824A48DC:
     f10 = (double)(*(const float *)((stack + (112))));
     f11 = (double)(float)(f31 - f11);
     f13 = (double)(float)(f11 * f13);
+    f11 = (double)(__int64)(f11);
     f11 = ((double)(float)(f11));
     f13 = (f13 - f11);
     f13 = (f13 * f12);
@@ -1046,14 +1050,14 @@ L_824A4984:
     f12 = (double)(*(const float *)((&lbl_8218E8FC)));
     f11 = (double)(float)(f10 * f11);
     f10 = (double)(float)(f11 - f13);
-    r8 = (((r10 << 27) | (r10 >> 5)) & 0x00000004u);
-    r10 = (((r10 << 30) | (r10 >> 2)) & 0x00000004u);
+    r8 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
+    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
     r10 = (r8 | r10);
     f10 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
     f13 = (f10 >= 0.0) ? f11 : f13;
     f11 = (double)(float)(f13 - f12);
-    r10 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r10 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r10 | r11);
     f0 = (double)(*(const float *)(((const char *)(r9) + (int)(r11))));
     f0 = (f0 >= 0.0) ? f12 : f13;

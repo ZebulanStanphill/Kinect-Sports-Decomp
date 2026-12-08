@@ -1,15 +1,17 @@
 #include "xdk/vectorintrinsics.h"
 
+void __dcbt(int offset, const void *base);
+
 extern void fn_827F6950();
 extern int fn_827F7210();
 extern int fn_82A1D9A8();
 
 __vector4 fn_8250CE00(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
+    __declspec(align(16)) unsigned char stack_buf[320];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
+    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31, v77, v127;
 
     *(double *)((stack + (-56))) = (double)(f31);
@@ -30,8 +32,12 @@ __vector4 fn_8250CE00(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     r3 = r27;
     fn_827F6950(r3, r4);
     r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
+    __dcbt((int)(0), (const void *)(r11));
     r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
+    __dcbt((int)(0), (const void *)(r10));
     r9 = 128;
+    __dcbt((int)(r11), (const void *)(r9));
+    __dcbt((int)(r10), (const void *)(r9));
     v0 = __vspltisw(0x0);
     r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
     r9 = (unsigned int)((int)r31 * (48));
@@ -71,6 +77,8 @@ L_8250CEE8:
     if (((r9) < (128))) goto L_8250CF24;
     r9 = r9 + (-128);
     r4 = 256;
+    __dcbt((int)(r11), (const void *)(r4));
+    __dcbt((int)(r10), (const void *)(r4));
 L_8250CF24:
     v10 = v8;
     v9 = *(const __vector4 *)(((const char *)(r11) + (int)(r6)));

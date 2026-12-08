@@ -9,9 +9,7 @@ extern unsigned int lbl_8326F7E8[];
 
 void fn_8259E8C0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r9, r10, r11, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
 
     r11 = (unsigned int)&lbl_8326F7E8;
     r29 = (unsigned int)(*(const unsigned int *)((r4)));
@@ -94,7 +92,10 @@ L_8259EA0C:
     r30 = (r10 & 0xFFFFu);
     r11 = 1;
     r10 = r30 + (32);
+    r11 = (unsigned int)((unsigned __int64)r11 << 63);
+    r10 = (r10 & 0xFFFFFFFFu);
     r4 = r30;
+    r18 = (unsigned int)((unsigned __int64)r11 >> (r10 & 63));
     r6 = r18;
     r3 = r29;
     r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);

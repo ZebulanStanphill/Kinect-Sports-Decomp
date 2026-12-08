@@ -10,15 +10,15 @@ extern unsigned int lbl_831BCEC0[];
 extern unsigned int lbl_8323B1A0[];
 extern unsigned int lbl_8323B230[];
 
-__vector4 fn_83084820(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10)
+__vector4 fn_83084820(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
 {
-    __declspec(align(16)) unsigned char stack_buf[1168];
+    __declspec(align(16)) unsigned char stack_buf[1040];
     unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r12 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
+    unsigned int r9, r10, r11, r12, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    double f0, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
     __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    unsigned int ctr;
+    unsigned int cr6;
 
     *(double *)((stack + (-160))) = (double)(f30);
     *(double *)((stack + (-152))) = (double)(f31);
@@ -212,7 +212,7 @@ L_83084B44:
     r7 = ((unsigned int)stack) + (384);
     r6 = (unsigned int)(*(const unsigned int *)((r30)));
     r5 = ((unsigned int)stack) + (352);
-    r9 = (r6 & 0x7FFFFFFCu);
+    r9 = ((r6) & 0x7FFFFFFCu);
     v12 = __vmsum4fp(v13, v10);
     r8 = (r11 & 0x3u);
     r11 = r9 + r30;
@@ -227,7 +227,7 @@ L_83084B44:
     v6 = __vand(v9, v7);
     v5 = __vcmpequwR(v6, v0, &cr6);
     r6 = (~(r7 | r7));
-    r5 = (r6 & 0x00000080u);
+    r5 = ((r6) & 0x00000080u);
     if (((r5) == (0))) goto L_83084FB0;
     r7 = (unsigned int)(*(const unsigned short *)((stack + (84))));
     r6 = (r8 << 2);
@@ -249,7 +249,9 @@ L_83084B44:
     r4 = ((unsigned int)stack) + (208);
     v13 = __vspltw(v8, 0x0);
     r5 = ((unsigned int)stack) + (240);
+    f10 = (double)(__int64)(f0);
     f13 = (double)(*(const double *)((stack + (96))));
+    f9 = (double)(__int64)(f13);
     *(__vector4 *)(r5) = v13;
     r8 = ((unsigned int)stack) + (368);
     r6 = ((unsigned int)stack) + (304);
@@ -278,9 +280,9 @@ L_83084B44:
     *(__vector4 *)(r6) = v13;
     r4 = (~(r5 | r5));
     v30 = __vcmpequwR(v13, v0, &cr6);
-    r3 = (r4 & 0x00000080u);
+    r3 = ((r4) & 0x00000080u);
     r8 = (~(r10 | r10));
-    r10 = (r8 & 0x00000080u);
+    r10 = ((r8) & 0x00000080u);
     if (((r3) == (0))) goto L_83084CE4;
     r30 = r11;
     if (((r10) == (0))) goto L_83084CF0;
@@ -430,7 +432,7 @@ L_83084D34:
     v47 = __vcmpequwR(v0, v118, &cr6);
     *(__vector4 *)(r11) = v0;
     r9 = (~(r10 | r10));
-    r8 = (r9 & 0x00000080u);
+    r8 = ((r9) & 0x00000080u);
     if (((r8) == (0))) goto L_83084F24;
     r11 = (unsigned int)(*(const unsigned int *)((r16)));
     r5 = ((unsigned int)stack) + (320);
@@ -478,7 +480,7 @@ L_83084F40:
     v9 = __vcmpequwR(v121, v12, &cr6);
     *(__vector4 *)(r9) = v121;
     r4 = (~(r5 | r5));
-    r3 = (r4 & 0x00000080u);
+    r3 = ((r4) & 0x00000080u);
     if (((r3) == (0))) goto L_83084F40;
     goto L_83084B28;
 L_83084FB0:
@@ -501,7 +503,7 @@ L_83084FB0:
     v13 = __vmaddfp(v11, v13, v12);
     v12 = __vmaddfp(v11, v10, v12);
     r3 = (~(r4 | r4));
-    r10 = (r3 & 0x00000080u);
+    r10 = ((r3) & 0x00000080u);
     if (((r10) == (0))) goto L_83085018;
     r10 = r11;
     r11 = r9;
@@ -522,11 +524,11 @@ L_8308501C:
     *(__vector4 *)(r8) = v11;
     r6 = (~(r7 | r7));
     v9 = __vcmpequwR(v11, v0, &cr6);
-    r5 = (r6 & 0x00000080u);
+    r5 = ((r6) & 0x00000080u);
     if (((r5) == (0))) goto L_830850E8;
     r9 = (~(r9 | r9));
     r30 = r10;
-    r8 = (r9 & 0x00000080u);
+    r8 = ((r9) & 0x00000080u);
     if (((r8) == (0))) goto L_830850EC;
     v0 = __vmaxfp(v123, v13);
     r9 = ((unsigned int)stack) + (256);

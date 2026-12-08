@@ -17,10 +17,9 @@ extern unsigned int lbl_83276554[];
 
 double fn_8230AAD0(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0;
+    __declspec(align(16)) unsigned char stack[192];
+    unsigned int r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
+    double f0, f1, f2;
     __vector4 v0, v126, v127;
 
     r31 = r3;
@@ -51,7 +50,6 @@ double fn_8230AAD0(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
     *(unsigned int *)((stack + (116))) = (unsigned int)(r7);
     *(float *)((stack + (112))) = (float)(f0);
     fn_822ABBF0(r3, r4);
-    r11 = (unsigned int)&lbl_821AC4A4;
     r11 = (unsigned int)&lbl_821AC4A4;
     *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
@@ -98,7 +96,6 @@ L_8230AC10:
     r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1208))));
     r3 = (unsigned int)fn_823CC298(r3, r4, r5);
 L_8230AC20:
-    r11 = (unsigned int)&lbl_831D18A8;
     r11 = (unsigned int)&lbl_831D18A8;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (112))));
     if (((r11) == (0))) goto L_8230AC60;

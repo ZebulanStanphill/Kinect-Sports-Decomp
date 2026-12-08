@@ -12,12 +12,11 @@ extern float ltcg_pool_0_0f;
 
 void fn_8230B4F0(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
+    __declspec(align(16)) unsigned char stack[208];
+    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
+    double f0, f11, f12, f13;
     __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v125, v126, v127;
-    unsigned int ctr = 0;
+    unsigned int ctr;
 
     r11 = (unsigned int)&lbl_821CA45C;
     v126 = v1;
@@ -80,7 +79,6 @@ L_8230B5F0:
     if (((r9) == (11))) goto L_8230B610;
     if (((r9) != (12))) goto L_8230B620;
 L_8230B610:
-    r11 = (unsigned int)&lbl_82193CF0;
     r11 = (unsigned int)&lbl_82193CF0;
     f0 = (double)(*(const float *)(((char *)(r11) + (-9520))));
     goto L_8230B680;
@@ -151,14 +149,14 @@ L_8230B680:
     f11 = (double)(*(const float *)((stack + (96))));
     f12 = (double)(float)(f11 - f12);
     f11 = (-f12);
-    r10 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r10 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r10 | r11);
     f11 = (double)(*(const float *)(((const char *)(r7) + (int)(r11))));
     f12 = (f11 >= 0.0) ? f13 : f12;
     f11 = (double)(float)(f0 - f12);
-    r10 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
+    r10 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
+    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
     r11 = (r10 | r11);
     f13 = (double)(*(const float *)(((const char *)(r6) + (int)(r11))));
     f0 = (f13 >= 0.0) ? f12 : f0;
@@ -245,7 +243,6 @@ L_8230B7E0:
 L_8230B8A4:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
     r10 = 4;
-    r9 = (unsigned int)&lbl_8329EA20;
     r9 = (unsigned int)&lbl_8329EA20;
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
     v13 = *(const __vector4 *)(r9);

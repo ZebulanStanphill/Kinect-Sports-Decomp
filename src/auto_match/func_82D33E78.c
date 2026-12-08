@@ -4,9 +4,9 @@ extern unsigned int lbl_8323B330[];
 
 void fn_82D33E78(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
     __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int cr6 = 0;
+    unsigned int cr6;
 
     r11 = (r4 << 1);
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
@@ -61,6 +61,7 @@ L_82D33EF0:
     r9 = (r9 << 4);
     r7 = r9 + r7;
     r6 = r28 - r7;
+    r9 = ((r5 >> 5) & 0x00000001u);
     r4 = r9 + (8);
     r3 = (r4 << 2);
     *(unsigned int *)(((const char *)(r3) + (int)(r11))) = (unsigned int)(r8);

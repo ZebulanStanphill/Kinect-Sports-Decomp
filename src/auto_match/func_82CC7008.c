@@ -2,18 +2,20 @@
 
 void fn_82CC7008(unsigned int r3, unsigned int r4, unsigned int r5)
 {
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    unsigned int r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int ctr;
 
     r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
     r10 = (unsigned int)((int)r6 >> 1);
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
     r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
+    r21 = r10;
     r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
     r8 = (unsigned int)((int)r9 >> 1);
     r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
     r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
+    r22 = r8;
     r24 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
     r11 = (r28 << 7);
     r10 = (r22 << 7);
@@ -30,6 +32,7 @@ void fn_82CC7008(unsigned int r3, unsigned int r4, unsigned int r5)
     r27 = (r11 & ~r26);
     r31 = (unsigned int)((int)r31 >> 1);
     r8 = (unsigned int)((int)r28 * (int)r4);
+    r23 = r31;
     r26 = r10 + (-1);
     r20 = r9 + (-1);
     r8 = r8 + r7;
@@ -110,6 +113,7 @@ L_82CC71CC:
     r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (52))));
     r10 = (unsigned int)((int)r7 * (int)r4);
     r8 = (unsigned int)((int)r10 >> 1);
+    r11 = r8;
     r10 = (unsigned int)((int)r11 * (int)r22);
     r10 = r10 + r9;
     r8 = r10 + r26;
@@ -133,6 +137,7 @@ L_82CC723C:
     r10 = (unsigned int)((int)r7 * (int)r5);
     r9 = (unsigned int)((int)r10 >> 1);
     r28 = r11;
+    r30 = r9;
     if (((int)(r11) >= (int)(r30))) goto L_82CC7330;
 L_82CC7254:
     r11 = 0;
@@ -143,6 +148,7 @@ L_82CC7254:
 L_82CC726C:
     r9 = (unsigned int)((int)r11 >> 7);
     r7 = (r11 & 0x7Fu);
+    r9 = r9;
     r30 = (unsigned int)(128 - (int)r7);
     r11 = r11 + r29;
     r25 = (unsigned int)(*(const unsigned char *)(((const char *)(r6) + (int)(r9))));
@@ -162,6 +168,7 @@ L_82CC72A4:
 L_82CC72B8:
     r9 = (unsigned int)((int)r11 >> 7);
     r6 = (r11 & 0x7Fu);
+    r9 = r9;
     r7 = r9 + (1);
     if (((int)(r7) <= (int)(r30))) goto L_82CC72E0;
     r7 = r30;
@@ -186,6 +193,7 @@ L_82CC730C:
     r11 = (unsigned int)((int)r7 * (int)r5);
     r10 = (unsigned int)((int)r11 >> 1);
     r8 = r8 + r22;
+    r30 = r10;
     if (((int)(r28) < (int)(r30))) goto L_82CC7254;
 L_82CC7330:
     r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
@@ -194,6 +202,7 @@ L_82CC7330:
     r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (72))));
     r6 = (unsigned int)((int)r9 >> 1);
     r9 = (unsigned int)((int)r11 * (int)r23);
+    r11 = r6;
     r11 = r11 + r9;
     r11 = (unsigned int)((int)r11 * (int)r22);
     r11 = r11 + r10;
@@ -214,6 +223,7 @@ L_82CC7388:
     r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
     r31 = (unsigned int)((int)r8 >> 1);
     r8 = (unsigned int)((int)r11 * (int)r23);
+    r11 = r31;
     r9 = (unsigned int)((int)r9 * (int)r24);
     r11 = r11 + r8;
     r11 = (unsigned int)((int)r11 * (int)r21);
@@ -222,6 +232,7 @@ L_82CC7388:
 L_82CC73BC:
     r11 = (unsigned int)((int)r7 * (int)r4);
     r10 = (unsigned int)((int)r11 >> 1);
+    r28 = r10;
     if (((int)(r28) >= (int)(r30))) goto L_82CC74A4;
 L_82CC73D0:
     r11 = 0;
@@ -275,6 +286,7 @@ L_82CC7480:
     r10 = (unsigned int)((int)r11 * (int)r5);
     r9 = (unsigned int)((int)r10 >> 1);
     r6 = r6 + r22;
+    r8 = r9;
     if (((int)(r28) < (int)(r8))) goto L_82CC73D0;
 L_82CC74A4:
     return;
