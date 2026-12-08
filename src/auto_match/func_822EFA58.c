@@ -1,29 +1,26 @@
-extern int fn_822E5640();
-extern int fn_822E5710();
-extern int fn_822E57D8();
-extern int fn_82397ED8();
-extern int fn_82397F88();
+typedef struct Inner_822EFA58 {
+  char pad[0x24];
+  int v;
+} Inner_822EFA58;
+typedef struct Obj_822EFA58 {
+  char pad[0xc];
+  Inner_822EFA58 *inner;
+  void *h;
+} Obj_822EFA58;
+extern void fn_822E5640(Inner_822EFA58 *);
+extern void fn_822E5710(Inner_822EFA58 *);
+extern void fn_822E57D8(Inner_822EFA58 *);
+extern int fn_82397ED8(void *);
+extern int fn_82397F88(void *);
 
-
-void fn_822EFA58(int param_1)
-
-{
-  int iVar1;
-  unsigned __int64 uVar2;
-  
-  if ((*(int *)(*(int *)(param_1 + 0xc) + 0x24) == 0) ||
-     (iVar1 = fn_82397F88(*(unsigned int *)(param_1 + 0x10)), iVar1 != 0)) {
-    fn_822E5640(*(unsigned int *)(param_1 + 0xc));
+void fn_822EFA58(Obj_822EFA58 *param_1) {
+  if (param_1->inner->v == 0 || fn_82397F88(param_1->h) != 0) {
+    fn_822E5640(param_1->inner);
   }
-  uVar2 = (unsigned __int64)*(unsigned int *)(param_1 + 0xc);
-  if ((*(int *)(*(unsigned int *)(param_1 + 0xc) + 0x24) == 0) &&
-     (iVar1 = fn_82397ED8(*(unsigned int *)(param_1 + 0x10)), iVar1 == 0)) {
-    fn_822E57D8(uVar2);
+  if (param_1->inner->v == 0 && fn_82397ED8(param_1->h) == 0) {
+    fn_822E57D8(param_1->inner);
   }
-  iVar1 = fn_82397F88(*(unsigned int *)(param_1 + 0x10));
-  if ((iVar1 != 0) || (iVar1 = fn_82397ED8(*(unsigned int *)(param_1 + 0x10)), iVar1 != 0)) {
-    fn_822E5710(*(unsigned int *)(param_1 + 0xc));
+  if (fn_82397F88(param_1->h) != 0 || fn_82397ED8(param_1->h) != 0) {
+    fn_822E5710(param_1->inner);
   }
-  return;
 }
-

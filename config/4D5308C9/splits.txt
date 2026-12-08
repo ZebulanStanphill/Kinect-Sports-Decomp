@@ -15883,7 +15883,7 @@ auto_match/func_823279C8.c:
 	.pdata      start:0x821E3D50 end:0x821E3D58
 	.text       start:0x823279C8 end:0x82327A64
 
-auto_match/func_82327A68.c:
+auto_match/func_82327A68.cpp:
 	.pdata      start:0x821E3D58 end:0x821E3D60
 	.text       start:0x82327A68 end:0x82327B80
 
@@ -22775,7 +22775,7 @@ auto_match/func_823B78E0.c:
 	.pdata      start:0x821E6BE8 end:0x821E6BF0
 	.text       start:0x823B78E0 end:0x823B79F0
 
-auto_match/func_823B79F0.c:
+auto_match/func_823B79F0.cpp:
 	.pdata      start:0x821E6BF0 end:0x821E6BF8
 	.text       start:0x823B79F0 end:0x823B7A60
 
@@ -29923,7 +29923,7 @@ auto_match/func_82454228.c:
 	.pdata      start:0x821E9C00 end:0x821E9C08
 	.text       start:0x82454228 end:0x8245439C
 
-auto_match/func_824543A0.c:
+auto_match/func_824543A0.cpp:
 	.text       start:0x824543A0 end:0x824543AC
 
 auto_match/func_824543B0.c:
@@ -33718,7 +33718,7 @@ auto_match/func_82498F58.c:
 	.pdata      start:0x821EB600 end:0x821EB608
 	.text       start:0x82498F58 end:0x82498FE4
 
-auto_match/func_82498FE8.c:
+auto_match/func_82498FE8.cpp:
 	.pdata      start:0x821EB608 end:0x821EB610
 	.text       start:0x82498FE8 end:0x82499154
 
@@ -63460,7 +63460,7 @@ auto_match/func_826D8450.c:
 auto_match/func_826D8478.c:
 	.text       start:0x826D8478 end:0x826D848C
 
-auto_match/func_826D8490.c:
+auto_match/func_826D8490.cpp:
 	.text       start:0x826D8490 end:0x826D84D8
 
 auto_match/func_826D84E8.c:
@@ -149803,7 +149803,7 @@ auto_match/func_82D97BB8.cpp:
 auto_match/func_82D97C10.cpp:
 	.text       start:0x82D97C10 end:0x82D97C20
 
-auto_match/func_82D97C20.c:
+auto_match/func_82D97C20.cpp:
 	.text       start:0x82D97C20 end:0x82D97C2C
 
 auto_match/func_82D97C30.c:
@@ -153674,10 +153674,10 @@ Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClas
 auto_match/func_82DE4CC8.c:
 	.text       start:0x82DE4CC8 end:0x82DE4CD4
 
-auto_match/func_82DE4CD8.c:
+auto_match/func_82DE4CD8.cpp:
 	.text       start:0x82DE4CD8 end:0x82DE4CDC
 
-auto_match/func_82DE4CE0.c:
+auto_match/func_82DE4CE0.cpp:
 	.text       start:0x82DE4CE0 end:0x82DE4CE4
 
 auto_match/func_82DE4CE8.c:
@@ -166298,7 +166298,7 @@ auto_match/func_82EECA30.c:
 auto_match/func_82EECA40.c:
 	.text       start:0x82EECA40 end:0x82EECA60
 
-auto_match/func_82EECA60.c:
+auto_match/func_82EECA60.cpp:
 	.text       start:0x82EECA60 end:0x82EECA70
 
 auto_match/func_82EECA70.c:

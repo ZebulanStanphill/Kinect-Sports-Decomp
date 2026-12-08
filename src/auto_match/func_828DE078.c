@@ -1,28 +1,36 @@
-extern int fn_828A0E20();
-extern int fn_828AD488();
+typedef struct Handler Handler;
+typedef struct {
+  void *f0[5];
+  unsigned char (*handle)(Handler *h, int a, int b, int c, int d, int e, int f,
+                          int g);
+} HandlerVtbl;
+struct Handler {
+  HandlerVtbl *vt;
+};
 
+typedef struct Node {
+  struct Node *next;
+  struct Node *prev;
+  int pad8;
+  Handler *h;
+} Node;
 
-void fn_828DE078(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct {
+  char pad[0x1c4];
+  Node *head;
+} Obj;
 
-{
-  char cVar1;
-  int aiStack_50;
-  
-  cVar1 = fn_828AD488();
-  if ((cVar1 != '\0') &&
-     (aiStack_50 = **(int **)(param_1 + 0x1c4),
-     (int *)aiStack_50 != *(int **)(param_1 + 0x1c4))) {
-    do {
-      cVar1 = (**(int (***)())(**(int **)(aiStack_50 + 0xc) + 0x14))
-                        (*(int **)(aiStack_50 + 0xc),param_3,param_4,param_5,param_6,param_7,
-                         param_8,param_2);
-      if (cVar1 != '\0') {
+extern unsigned char fn_828AD488(Obj *o);
+extern void fn_828A0E20(Node **it);
+
+void fn_828DE078(Obj *o, int a, int b, int c, int d, int e, int f, int g) {
+  Node *it;
+
+  if (fn_828AD488(o)) {
+    for (it = o->head->next; it != o->head; fn_828A0E20(&it)) {
+      if (it->h->vt->handle(it->h, b, c, d, e, f, g, a)) {
         return;
       }
-      fn_828A0E20(&aiStack_50);
-    } while (aiStack_50 != *(int *)(param_1 + 0x1c4));
+    }
   }
-  return;
 }
-

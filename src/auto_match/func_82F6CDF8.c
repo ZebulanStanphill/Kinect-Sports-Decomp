@@ -1,10 +1,3 @@
-extern int fn_82F68B68();
+extern void doexit(int code, int quick);
 
-
-void _cexit(void)
-
-{
-  fn_82F68B68(0,1);
-  return;
-}
-
+void _cexit(void) { doexit(0, 1); }

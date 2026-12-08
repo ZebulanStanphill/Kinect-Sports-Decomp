@@ -1,43 +1,33 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_828FA8D8();
+typedef struct Lex {
+  int f0;
+  char *end;
+  char loc[0x30 - 0x8];
+  void *ctx;
+} Lex;
 
+extern void fn_828FA8D8(void *ctx, void *loc, int code, const char *fmt, ...);
 
-int fn_828FB1A0(int param_1,char *param_2,unsigned int *param_3)
+int fn_828FB1A0(Lex *lex, char *s, unsigned int *out) {
+  char *p;
+  unsigned int v;
+  int overflow;
 
-{
-  char cVar1;
-  int iVar2;
-  bool bVar3;
-  unsigned int uVar4;
-  char *pcVar5;
-  
-  if ((param_2 < *(char **)(param_1 + 4)) && (*param_2 == '0')) {
-    uVar4 = 0;
-    bVar3 = false;
-    pcVar5 = param_2;
-    while( true ) {
-      pcVar5 = pcVar5 + 1;
-      if (*(char **)(param_1 + 4) <= pcVar5) break;
-      cVar1 = *pcVar5;
-      if ((cVar1 < '0') || ('7' < cVar1)) break;
-      if ((uVar4 & 0xe0000000) != 0) {
-        bVar3 = true;
-      }
-      uVar4 = (uVar4 * 8 + (int)cVar1) - 0x30;
+  if (s < lex->end && *s == '0') {
+    v = 0;
+    overflow = 0;
+    for (p = s + 1; p < lex->end; p++) {
+      char c = *p;
+      if (c < '0' || c > '7')
+        break;
+      if (v & 0xe0000000)
+        overflow = 1;
+      v = v * 8 + c - '0';
     }
-    if (param_3 != (unsigned int *)0x0) {
-      *param_3 = uVar4;
-    }
-    if (bVar3) {
-      fn_828FA8D8(*(unsigned int *)(param_1 + 0x30),param_1 + 8,0x3eb,0xffffffff8202993c);
-    }
-    iVar2 = (int)pcVar5 - (int)param_2;
+    if (out)
+      *out = v;
+    if (overflow)
+      fn_828FA8D8(lex->ctx, lex->loc, 0x3eb, "octal value truncated to 32bits");
+    return p - s;
   }
-  else {
-    iVar2 = 0;
-  }
-  return iVar2;
+  return 0;
 }
-

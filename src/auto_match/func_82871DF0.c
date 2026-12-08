@@ -1,21 +1,27 @@
-extern int fn_8259BDA8();
-extern int fn_82871CD0();
-
-
-unsigned __int64 fn_82871DF0(int param_1,unsigned __int64 param_2)
-
-{
-  unsigned int *puVar1;
-  unsigned int *apuStack_20 [2];
-  
-  puVar1 = *(unsigned int **)(param_1 + 8);
-  apuStack_20[0] = (unsigned int *)*puVar1;
-  while (apuStack_20[0] != puVar1) {
-    (**(int (***)())(*(int *)apuStack_20[0][3] + 0x40))();
-    fn_8259BDA8(apuStack_20);
-    puVar1 = *(unsigned int **)(param_1 + 8);
+typedef struct VObj {
+  void (**vtbl)(struct VObj *);
+} VObj;
+typedef struct Node {
+  struct Node *left;
+  struct Node *parent;
+  struct Node *right;
+  VObj *key;
+} Node;
+typedef struct {
+  int x0;
+  int x4;
+  Node *head;
+} Self;
+typedef struct {
+  Node *p;
+} It;
+extern void fn_8259BDA8(It *it);
+extern void fn_82871CD0(Self *self, int a);
+int fn_82871DF0(Self *self, int a) {
+  It it;
+  for (it.p = self->head->left; it.p != self->head; fn_8259BDA8(&it)) {
+    it.p->key->vtbl[0x10](it.p->key);
   }
-  fn_82871CD0(param_1,param_2);
+  fn_82871CD0(self, a);
   return 0x20110000;
 }
-
