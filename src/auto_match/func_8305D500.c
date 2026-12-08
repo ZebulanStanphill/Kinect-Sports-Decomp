@@ -1,25 +1,34 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Res {
+    char pad[0x20];
+    void *a;
+    void *b;
+} Res;
+typedef struct Self Self;
 
+typedef struct {
+    void *f0;
+    Res *(*resolve)(Self *);
+} SelfVt;
 
-void fn_8305D500(int *param_1,int param_2)
+struct Self {
+    SelfVt *vt;
+    Res *src;
+    Res *cur;
+};
 
+static unsigned char Res_empty(Res *r)
 {
-  bool bVar1;
-  int iVar2;
-  
-  param_1[1] = param_2;
-  if (param_2 != 0) {
-    if ((*(int *)(param_2 + 0x20) != 0) || (bVar1 = true, *(int *)(param_2 + 0x24) != 0)) {
-      bVar1 = false;
-    }
-    param_1[2] = param_2;
-    if (!bVar1) {
-      iVar2 = (**(int (***)())(*param_1 + 4))(param_1);
-      param_1[2] = iVar2;
-    }
-  }
-  return;
+    return r->a == 0 && r->b == 0;
 }
 
+void fn_8305D500(Self *s, Res *r)
+{
+    s->src = r;
+    if (r != 0) {
+        unsigned char e = Res_empty(r);
+        s->cur = r;
+        if (!e) {
+            s->cur = s->vt->resolve(s);
+        }
+    }
+}

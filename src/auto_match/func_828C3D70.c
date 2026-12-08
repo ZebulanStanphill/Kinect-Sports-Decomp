@@ -1,21 +1,26 @@
-extern int fn_828B6330();
-extern int fn_82923B38();
-extern int fn_82F622E0();
+typedef struct {
+    void *p;
+} Ref_828C3D70;
 
+typedef struct {
+    char pad[0x1b0];
+    Ref_828C3D70 *first;
+    Ref_828C3D70 *last;
+} Obj_828C3D70;
 
-unsigned __int64 fn_828C3D70(unsigned __int64 param_1,int param_2)
+extern void fn_82923B38(Ref_828C3D70 *ret);
+extern __declspec(noreturn) void fn_82F622E0(const char *msg);
+extern void fn_828B6330(Ref_828C3D70 *ret, Ref_828C3D70 *src);
 
+Ref_828C3D70 *fn_828C3D70(Ref_828C3D70 *ret, Obj_828C3D70 *o)
 {
-  if (*(int *)(param_2 + 0x1b0) == *(int *)(param_2 + 0x1b4)) {
-    fn_82923B38();
-  }
-  else {
-    if (*(int *)(param_2 + 0x1b4) - *(int *)(param_2 + 0x1b0) >> 2 == 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F622E0(0xffffffff821ae698);
+    if (o->first == o->last) {
+        fn_82923B38(ret);
+    } else {
+        if ((unsigned int)(o->last - o->first) <= 0) {
+            fn_82F622E0("invalid vector<T> subscript");
+        }
+        fn_828B6330(ret, o->first);
     }
-    fn_828B6330(param_1);
-  }
-  return param_1;
+    return ret;
 }
-

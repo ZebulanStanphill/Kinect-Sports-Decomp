@@ -1,15 +1,19 @@
-__int64 fn_825AEE38(int *param_1)
+typedef struct Deque_825AEE38 {
+    int pad0;
+    int **map;
+    unsigned int mapsize;
+} Deque_825AEE38;
 
+typedef struct It_825AEE38 {
+    Deque_825AEE38 *d;
+    unsigned int off;
+} It_825AEE38;
+
+int *fn_825AEE38(It_825AEE38 *it)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  
-  uVar2 = (unsigned int)param_1[1] >> 2;
-  uVar1 = *(unsigned int *)(*param_1 + 8);
-  if (uVar1 <= uVar2) {
-    uVar2 = uVar2 - uVar1;
-  }
-  return (unsigned __int64)*(unsigned int *)(*(int *)(*param_1 + 4) + uVar2 * 4) +
-         ((unsigned __int64)(unsigned int)param_1[1] & 3) * 4;
+    unsigned int blk = it->off / 4;
+    unsigned int sub = it->off % 4;
+    if (it->d->mapsize <= blk)
+        blk -= it->d->mapsize;
+    return &it->d->map[blk][sub];
 }
-

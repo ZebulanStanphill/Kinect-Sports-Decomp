@@ -1,22 +1,29 @@
-extern int fn_82964628();
+typedef struct {
+    char pad[0x20];
+    double d;
+    char pad2[0x10];
+    int f38;
+    unsigned f3c;
+} Item;
 
+typedef struct {
+    char pad[0x14];
+    Item **items;
+    char pad2[0x60];
+    int f78;
+} Obj;
 
-int fn_82967558(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4)
+extern int fn_82964628(Obj *o, int a, int b, int c, double d);
 
+int fn_82967558(Obj *o, int p2, int p3, int idx)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = fn_82964628(*(unsigned __int64 *)(*(int *)(param_4 * 4 + *(int *)(param_1 + 0x14)) + 0x20),
-                        param_1,*(unsigned int *)(param_1 + 0x78),param_2,param_3);
-  if (iVar2 == -1) {
-    iVar2 = -1;
-  }
-  else {
-    iVar1 = *(int *)(*(int *)(param_1 + 0x14) + iVar2 * 4);
-    *(unsigned int *)(iVar1 + 0x3c) = *(unsigned int *)(iVar1 + 0x3c) | 0x80000;
-    *(int *)(*(int *)(*(int *)(param_1 + 0x14) + iVar2 * 4) + 0x38) = param_4;
-  }
-  return iVar2;
+    Obj *self = o;
+    unsigned r = fn_82964628(self, self->f78, p2, p3, self->items[idx]->d);
+    if (r == -1) {
+        r = -1;
+    } else {
+        self->items[r]->f3c |= 0x80000;
+        self->items[r]->f38 = idx;
+    }
+    return r;
 }
-

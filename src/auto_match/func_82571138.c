@@ -1,29 +1,31 @@
-__int64 fn_82571138(__int64 param_1,int param_2)
+typedef struct {
+    unsigned int key;
+    int pad;
+    unsigned __int64 value;
+} Prop;
 
+typedef struct {
+    char pad[0x78];
+    Prop *props;
+    int count;
+} Desc;
+
+static unsigned __int64 find_prop(Desc *d, unsigned int key)
 {
-  int iVar1;
-  int iVar3;
-  unsigned __int64 uVar2;
-  
-  if (param_2 != 0) {
-    iVar1 = 0;
-    if (0 < *(int *)(param_2 + 0x7c)) {
-      iVar3 = 0;
-      do {
-        if (*(int *)(iVar3 + *(int *)(param_2 + 0x78)) == 0x201f) {
-          uVar2 = *(unsigned __int64 *)(iVar1 * 0x10 + *(int *)(param_2 + 0x78) + 8);
-          goto code_r0x82571178;
-        }
-        iVar1 = iVar1 + 1;
-        iVar3 = iVar3 + 0x10;
-      } while (iVar1 < *(int *)(param_2 + 0x7c));
+    int i;
+    for (i = 0; i < d->count; i++) {
+        if (d->props[i].key == key)
+            return d->props[i].value;
     }
-    uVar2 = 0;
-code_r0x82571178:
-    if ((uVar2 & 0xffffffff) != 0) {
-      return (uVar2 & 0xffffffff) + 0x2d0;
-    }
-  }
-  return param_1 + 0x380;
+    return 0;
 }
 
+char *fn_82571138(char *self, Desc *d)
+{
+    if (d != 0) {
+        char *v = (char *)find_prop(d, 0x201f);
+        if (v != 0)
+            return v + 0x2d0;
+    }
+    return self + 0x380;
+}

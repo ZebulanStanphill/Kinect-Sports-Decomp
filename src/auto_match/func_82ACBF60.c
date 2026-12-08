@@ -1,17 +1,29 @@
-extern int fn_82B4B048();
+typedef struct Link {
+    struct Link *next;
+} Link;
 
+typedef struct Pool {
+    int count;
+    Link *head;
+} Pool;
 
-void fn_82ACBF60(int param_1,unsigned int *param_2)
+typedef struct Item {
+    Link *next;
+    Link *blk;
+} Item;
 
+extern void fn_82B4B048(Link *p);
+
+static void Pool_push(Pool *pool, Link *l)
 {
-  unsigned int *puVar1;
-  
-  fn_82B4B048(param_2[1]);
-  puVar1 = (unsigned int *)param_2[1];
-  *puVar1 = *(unsigned int *)(param_1 + 0x3d0);
-  *(unsigned int **)(param_1 + 0x3d0) = puVar1;
-  *param_2 = *(unsigned int *)(param_1 + 1000);
-  *(unsigned int **)(param_1 + 1000) = param_2;
-  return;
+    l->next = pool->head;
+    pool->head = l;
 }
 
+void fn_82ACBF60(char *self, Item *it)
+{
+    fn_82B4B048(it->blk);
+    Pool_push((Pool *)(self + 0x3cc), it->blk);
+    it->next = *(Link **)(self + 0x3e8);
+    *(Item **)(self + 0x3e8) = it;
+}

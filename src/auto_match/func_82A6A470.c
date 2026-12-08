@@ -1,12 +1,9 @@
-void fn_82A6A470(unsigned int param_1,int param_2,unsigned __int64 param_3,int param_4)
-
+void fn_82A6A470(int v, unsigned char *buf, int unused, int idx)
 {
-  unsigned char *puVar1;
-  
-  puVar1 = (unsigned char *)(param_4 * 3 + param_2);
-  puVar1[2] = (char)param_1;
-  puVar1[1] = (char)((unsigned int)param_1 >> 8);
-  *puVar1 = (char)((unsigned int)param_1 >> 0x10);
-  return;
+    unsigned char *p = buf + idx * 3;
+    p[2] = (unsigned char)v;
+    v >>= 8;
+    p[1] = (unsigned char)v;
+    v >>= 8;
+    p[0] = (unsigned char)v;
 }
-

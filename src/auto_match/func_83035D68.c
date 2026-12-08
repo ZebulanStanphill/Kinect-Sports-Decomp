@@ -1,18 +1,39 @@
-extern int fn_82F68B78();
+typedef struct {
+    unsigned int key;
+    int val[5];
+} E;
 
+typedef struct {
+    E *begin;
+    E *end;
+} Vec;
 
-void fn_83035D68(int param_1,int param_2)
+typedef struct {
+    char pad[0x10];
+    Vec vec;
+} V;
 
+typedef struct {
+    E *p;
+} It;
+
+extern void fn_83035960(int *val, V *v);
+
+static void Vec_find(Vec *vec, It *out, unsigned int key)
 {
-  int *piVar1;
-  
-  for (piVar1 = *(int **)(param_1 + 0x10);
-      (piVar1 != *(int **)(param_1 + 0x14) && (*piVar1 != param_2)); piVar1 = piVar1 + 6) {
-  }
-  if (piVar1 != *(int **)(param_1 + 0x14)) {
-    fn_82F68B78(piVar1 + 1,param_1);
-    return;
-  }
-  return;
+    E *e;
+    for (e = vec->begin; e != vec->end; e++) {
+        if (e->key == key)
+            break;
+    }
+    out->p = e;
 }
 
+void fn_83035D68(V *v, unsigned int key)
+{
+    It it;
+    Vec_find(&v->vec, &it, key);
+    if (it.p != v->vec.end) {
+        fn_83035960(it.p->val, v);
+    }
+}

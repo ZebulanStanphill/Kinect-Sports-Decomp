@@ -1,12 +1,24 @@
-int fn_82AE4D28(int param_1)
+typedef struct {
+    char pad[0x28];
+    unsigned int flags;
+    char pad2[4];
+    unsigned int id;
+    char pad3[0x324 - 0x34];
+    unsigned int size;
+} Obj;
 
+static int isff(unsigned int x)
 {
-  if (*(int *)(param_1 + 0x324) != 0) {
-    return *(int *)(param_1 + 0x324);
-  }
-  if ((*(unsigned int *)(param_1 + 0x28) & 0x10000) != 0) {
-    return 0x20;
-  }
-  return (-(unsigned int)((*(unsigned int *)(param_1 + 0x30) & 0xffff0000) == 0xffff0000) & 0xc) + 4;
+    return 0xffff0000 == (x & 0xffff0000);
 }
 
+int fn_82AE4D28(Obj *p)
+{
+    if (p->size) {
+        return p->size;
+    }
+    if (p->flags & 0x10000) {
+        return 0x20;
+    }
+    return isff(p->id) ? 16 : 4;
+}
