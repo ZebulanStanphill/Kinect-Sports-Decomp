@@ -196725,7 +196725,7 @@
         ]
       },
       "auto_match/func_82AA3400.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -199884,7 +199884,7 @@
         ]
       },
       "auto_match/func_82AD7E28.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]

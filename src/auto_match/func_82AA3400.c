@@ -1,75 +1,74 @@
-extern int fn_82AA1C90();
-extern int fn_82AA2720();
-extern int fn_82AA31E8();
-extern unsigned int lbl_8315FC18;
+typedef struct Writer_82AA3400 Writer_82AA3400;
 
+typedef struct PixelShader_82AA3400 {
+    char pad0[0x14];
+    unsigned int counts;            /* 0x14 */
+    unsigned short samplingPattern; /* 0x18 */
+    unsigned short paramShade;      /* 0x1a */
+    unsigned int outputMask;        /* 0x1c */
+} PixelShader_82AA3400;
 
-__int64 fn_82AA3400(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                      unsigned __int64 param_5)
+extern const char *lbl_8315FC18[];
+extern char lbl_82196582[];
 
+extern void fn_82AA1C90(Writer_82AA3400 *w, const char *format, ...);
+extern void fn_82AA2720(Writer_82AA3400 *w, const char *text);
+extern int fn_82AA31E8(unsigned int flags, int kind, int unused, PixelShader_82AA3400 *shader,
+                       Writer_82AA3400 *w, unsigned int offset, int unused2, unsigned int **out);
+
+int fn_82AA3400(PixelShader_82AA3400 *shader, Writer_82AA3400 *w, unsigned int offset, int unused,
+                unsigned int flags)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  unsigned int *apuStack_a0 [40];
-  
-  lVar3 = fn_82AA31E8(param_5,1,0x20,param_1,param_2,param_3,param_4,apuStack_a0);
-  if ((-1 < lVar3) && ((param_5 & 0x100) != 0)) {
-    fn_82AA2720(param_2,0xffffffff821ce7a4);
-    fn_82AA1C90(param_2,0xffffffff821cc86c);
-    fn_82AA2720(param_2,0xffffffff821ce838);
-    fn_82AA1C90(param_2,0xffffffff820d32c8,*(unsigned short *)(param_1 + 0x1a),
-                  *(unsigned short *)(param_1 + 0x18));
-    fn_82AA2720(param_2,0xffffffff821ce7a4);
-    fn_82AA1C90(param_2,0xffffffff821cc86c);
-    uVar1 = *(unsigned int *)(param_1 + 0x1c);
-    fn_82AA1C90(param_2,0xffffffff820d3294,uVar1 & 0xf,uVar1 >> 4 & 1,uVar1 >> 5 & 1);
-    fn_82AA2720(param_2,0xffffffff821ce7a4);
-    fn_82AA1C90(param_2,0xffffffff821cc86c);
-    uVar1 = *(unsigned int *)(param_1 + 0x14) >> 5;
-    if ((uVar1 & 0x1f) != 0) {
-      fn_82AA1C90(param_2,0xffffffff820d3278);
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-      uVar6 = 0;
-      uVar8 = 0;
-      if ((uVar1 & 0x1f) != 0) {
-        puVar7 = apuStack_a0[0];
-        do {
-          uVar2 = *puVar7;
-          uVar5 = 0xffffffff821ce35c;
-          if ((uVar2 >> 0xc & 2) == 0) {
-            uVar5 = 0xffffffff82196582;
-          }
-          uVar4 = 0xffffffff821ce358;
-          if ((uVar2 >> 0xc & 1) == 0) {
-            uVar4 = 0xffffffff82196582;
-          }
-          fn_82AA1C90(param_2,0xffffffff820d3228,uVar8,
-                        (&lbl_8315FC18)[uVar2 >> 4 & 0xf],uVar2 & 0xf,uVar2 >> 8 & 0xf,
-                        uVar4,uVar5);
-          fn_82AA2720(param_2,0xffffffff821ce7a4);
-          fn_82AA1C90(param_2,0xffffffff821cc86c);
-          if (((uVar8 & 0xffffffff) != 0) && ((uVar2 & 0xff) <= uVar6)) {
-            fn_82AA1C90(param_2,0xffffffff820d3244);
-            fn_82AA2720(param_2,0xffffffff821ce7a4);
-            fn_82AA1C90(param_2,0xffffffff821cc86c);
-          }
-          uVar8 = uVar8 + 1;
-          uVar6 = uVar2 & 0xff;
-          puVar7 = puVar7 + 1;
-        } while ((uVar8 & 0xffffffff) < ((unsigned __int64)uVar1 & 0x1f));
-      }
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-    }
-    fn_82AA2720(param_2,0xffffffff821ce828);
-  }
-  return lVar3;
-}
+    unsigned int *decls;
+    unsigned int count;
+    unsigned int i;
+    unsigned int prev;
+    unsigned int decl;
+    unsigned int mask, usage, index;
+    int hr;
 
+    hr = fn_82AA31E8(flags, 1, 0x20, shader, w, offset, unused, &decls);
+    if (hr >= 0 && (flags & 0x100)) {
+        fn_82AA2720(w, "\\line");
+        fn_82AA1C90(w, "\n");
+        fn_82AA2720(w, "\\cf4");
+        fn_82AA1C90(w, "// interpolatorControl: ParamShade 0x%04x SamplingPattern 0x%04x", shader->paramShade,
+                    shader->samplingPattern);
+        fn_82AA2720(w, "\\line");
+        fn_82AA1C90(w, "\n");
+        fn_82AA1C90(w, "// outputMask: mask: 0x%1x oDepth: %d oKill %d", shader->outputMask & 0xf,
+                    (shader->outputMask >> 4) & 1, (shader->outputMask >> 5) & 1);
+        fn_82AA2720(w, "\\line");
+        fn_82AA1C90(w, "\n");
+        count = (shader->counts >> 5) & 0x1f;
+        if (count != 0) {
+            unsigned int *decl_p = decls;
+            fn_82AA1C90(w, "// Input declaration table:");
+            fn_82AA2720(w, "\\line");
+            fn_82AA1C90(w, "\n");
+            prev = 0;
+            for (i = 0; i < count; i++) {
+                decl = *decl_p;
+                usage = (decl >> 4) & 0xf;
+                index = decl & 0xf;
+                mask = (decl >> 12) & 0xf;
+                fn_82AA1C90(w, "// [%d] %s%d r%d.%s%s%s%s", i, lbl_8315FC18[usage], index, (decl >> 8) & 0xf,
+                            mask & 1 ? "x" : lbl_82196582, mask & 2 ? "y" : lbl_82196582,
+                            mask & 4 ? "z" : lbl_82196582, mask & 8 ? "w" : lbl_82196582);
+                fn_82AA2720(w, "\\line");
+                fn_82AA1C90(w, "\n");
+                if (i != 0 && prev >= (decl & 0xff)) {
+                    fn_82AA1C90(w, "//      Error: usageAndIndex field isn't sorted.");
+                    fn_82AA2720(w, "\\line");
+                    fn_82AA1C90(w, "\n");
+                }
+                prev = decl & 0xff;
+                decl_p++;
+            }
+            fn_82AA2720(w, "\\line");
+            fn_82AA1C90(w, "\n");
+        }
+        fn_82AA2720(w, "\\cf3");
+    }
+    return hr;
+}
