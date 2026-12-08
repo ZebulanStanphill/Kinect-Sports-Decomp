@@ -24,13 +24,13 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-ulonglong fn_826E7A08(int param_1,longlong param_2,ulonglong param_3)
+uint fn_826E7A08(int param_1,int param_2,uint param_3)
 
 {
   undefined4 uVar2;
-  longlong lVar1;
-  ulonglong uVar3;
-  ulonglong uVar4;
+  int lVar1;
+  uint uVar3;
+  uint uVar4;
   
   uVar4 = 0;
   if (*(int *)(param_1 + 0x30) == 0) {
@@ -49,7 +49,7 @@ ulonglong fn_826E7A08(int param_1,longlong param_2,ulonglong param_3)
     param_2 = uVar4 + param_2;
     *(int *)(param_1 + 0x2c) = (int)uVar4 + *(int *)(param_1 + 0x2c);
   }
-  if (*(uint *)(param_1 + 0x30) <= *(uint *)(param_1 + 0x2c)) {
+  if (*(uint *)(param_1 + 0x2c) >= *(uint *)(param_1 + 0x30)) {
     *(undefined4 *)(param_1 + 0x30) = 0;
     *(undefined4 *)(param_1 + 0x2c) = 0;
   }

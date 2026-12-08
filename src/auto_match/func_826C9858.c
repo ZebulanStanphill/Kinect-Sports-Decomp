@@ -22,10 +22,10 @@ typedef int code();
 extern void fn_8267C498();
 extern int fn_826B4DE0();
 
-undefined8 fn_826C9858(void *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+int fn_826C9858(void *param_1,int param_2,int param_3,int param_4)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   int iVar2;
   
   if (param_1 == (void *)0x0) {
@@ -37,7 +37,7 @@ undefined8 fn_826C9858(void *param_1,undefined8 param_2,undefined8 param_3,undef
   }
   uVar1 = fn_826B4DE0(param_2,param_3,iVar2,(int)param_1 + 0xd0,param_4,
                       (longlong)(*(int *)((int)param_1 + 0xd8) - *(int *)((int)param_1 + 0xdc) >> 4)
-                      + ((ulonglong)*(uint *)((int)param_1 + 0xec) & 0x7ffffff) * 0x20 + -0x20);
+                      + (*(uint *)((int)param_1 + 0xec) & 0x7ffffff) * 0x20 + -0x20);
   if (param_1 != (void *)0x0) {
     fn_8267C498(param_1);
   }

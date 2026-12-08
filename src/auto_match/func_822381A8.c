@@ -28,7 +28,7 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-longlong fn_822381A8(longlong param_1,undefined4 param_2,longlong param_3)
+int fn_822381A8(int param_1,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;

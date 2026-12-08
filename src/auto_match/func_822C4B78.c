@@ -22,7 +22,7 @@ typedef int code();
 extern void fn_822ABBF0();
 extern unsigned int lbl_821ACF84;
 
-void fn_822C4B78(int *param_1,ulonglong param_2,undefined4 param_3)
+void fn_822C4B78(int *param_1,uint param_2,undefined4 param_3)
 
 {
   undefined **ppuStack_30;

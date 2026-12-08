@@ -213,10 +213,12 @@ unsigned __int64 fn_82C1DA78(int param_1)
               uVar8 = uVar8 + 1;
               iVar10 = iVar10 + 8;
             } while (uVar8 < **(unsigned short **)(iVar7 + iVar12));
+            fn_82C10B28(*(unsigned int *)(iVar6 + 0xe0),0xb,
+                            (unsigned __int64)*(unsigned int *)(iVar7 + iVar12) + 4); iVar6 = aiStack_40;
+          } else {
+              fn_82C10B28(*(unsigned int *)(iVar6 + 0xe0),0xb,
+                            (unsigned __int64)*(unsigned int *)(iVar7 + iVar12) + 4); iVar6 = aiStack_40;
           }
-          fn_82C10B28(*(unsigned int *)(iVar6 + 0xe0),0xb,
-                            (unsigned __int64)*(unsigned int *)(iVar7 + iVar12) + 4);
-          iVar6 = aiStack_40;
         }
         fn_82C10B28(*(unsigned int *)(iVar6 + 0xe0),0xb,*(int *)(iVar6 + 4) + iVar12);
         iVar6 = aiStack_40;

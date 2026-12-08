@@ -50,12 +50,12 @@ void fn_823B8800(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
       ;
     }
     if (stack_pair_38.second != 0) {
-      fn_822315A0();
+      fn_822315A0(stack_pair_38.second);
     }
   }
   fn_828E2B28(param_1,&stack_pair_40.first);
   if (stack_pair_40.second != 0) {
-    fn_822315A0();
+    fn_822315A0(stack_pair_40.second);
   }
   return;
 }

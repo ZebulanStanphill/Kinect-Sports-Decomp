@@ -28,7 +28,7 @@ extern int fn_8295D0A8();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-int fn_8295D848(int *param_1,ulonglong param_2,int *param_3)
+int fn_8295D848(int *param_1,uint param_2,int *param_3)
 
 {
   int iVar1;
@@ -60,7 +60,7 @@ int fn_8295D848(int *param_1,ulonglong param_2,int *param_3)
     if (iVar1 < 0) {
       return iVar1;
     }
-    iVar1 = (**(code **)(*param_1 + 0x134))(param_1);
+    iVar1 = (*(code *)(*param_1 + 0x134))(param_1);
     if (iVar1 < 0) {
       return iVar1;
     }

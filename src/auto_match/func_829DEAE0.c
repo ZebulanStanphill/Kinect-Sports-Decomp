@@ -24,19 +24,19 @@ extern void fn_829DDD20();
 
 /* WARNING: Inlined function: __savegprlr_20 */
 
-void fn_829DEAE0(double param_1,int *param_2,int param_3,undefined8 param_4,ulonglong param_5,
-                longlong param_6,longlong param_7)
+void fn_829DEAE0(double param_1,int *param_2,int param_3,uint param_4,uint param_5,
+                uint param_6,uint param_7)
 
 {
   ushort uVar1;
   uint uVar2;
-  ulonglong uVar3;
+  uint uVar3;
   bool bVar4;
-  longlong lVar5;
-  ulonglong uVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  longlong lVar9;
+  uint lVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint lVar9;
   int aiStack_80 [2];
   ulonglong auStack_78 [2];
   
@@ -57,7 +57,7 @@ void fn_829DEAE0(double param_1,int *param_2,int param_3,undefined8 param_4,ulon
   for (; (longlong)uVar6 <= (longlong)uVar8; uVar6 = uVar6 + 1) {
     uVar1 = *(ushort *)lVar9;
     if (uVar1 < *(ushort *)(param_2 + 5)) {
-      if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) < 0x2e) {
+      if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) <= 0x2d) {
         *(ushort *)(param_2 + 5) = uVar1;
         goto LAB_829deb8c;
       }
@@ -67,7 +67,7 @@ LAB_829deb80:
     else {
 LAB_829deb8c:
       if (*(ushort *)((int)param_2 + 0x16) < uVar1) {
-        if (0x2d < (int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16))) goto LAB_829deb80;
+        if ((int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16)) >= 0x2e) goto LAB_829deb80;
         *(ushort *)((int)param_2 + 0x16) = uVar1;
       }
       bVar4 = true;
@@ -91,7 +91,7 @@ LAB_829deb8c:
     do {
       uVar1 = *(ushort *)((int)lVar9 + 2);
       if (uVar1 < *(ushort *)(param_2 + 5)) {
-        if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) < 0x2e) {
+        if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) <= 0x2d) {
           *(ushort *)(param_2 + 5) = uVar1;
           goto LAB_829dec4c;
         }
@@ -101,7 +101,7 @@ LAB_829dec40:
       else {
 LAB_829dec4c:
         if (*(ushort *)((int)param_2 + 0x16) < uVar1) {
-          if (0x2d < (int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16))) goto LAB_829dec40;
+          if ((int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16)) >= 0x2e) goto LAB_829dec40;
           *(ushort *)((int)param_2 + 0x16) = uVar1;
         }
         bVar4 = true;
@@ -120,13 +120,13 @@ LAB_829dec4c:
   }
   lVar9 = (uVar7 - param_6) + -1;
   lVar5 = (uVar6 & 0x7fffffff) * 2 + lVar5;
-  if (lVar9 < 1) {
+  if (lVar9 <= 0) {
     lVar9 = 0;
   }
   for (; lVar9 <= (longlong)uVar6; uVar6 = uVar6 - 1) {
     uVar1 = *(ushort *)lVar5;
     if (uVar1 < *(ushort *)(param_2 + 5)) {
-      if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) < 0x2e) {
+      if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) <= 0x2d) {
         *(ushort *)(param_2 + 5) = uVar1;
         goto LAB_829ded18;
       }
@@ -136,7 +136,7 @@ LAB_829ded0c:
     else {
 LAB_829ded18:
       if (*(ushort *)((int)param_2 + 0x16) < uVar1) {
-        if (0x2d < (int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16))) goto LAB_829ded0c;
+        if ((int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16)) >= 0x2e) goto LAB_829ded0c;
         *(ushort *)((int)param_2 + 0x16) = uVar1;
       }
       bVar4 = true;
@@ -151,7 +151,7 @@ LAB_829ded18:
   if ((longlong)uVar6 <= (longlong)param_5) {
     param_5 = uVar6 + param_7;
   }
-  if ((longlong)param_5 < 1) {
+  if ((longlong)param_5 <= 0) {
     param_5 = 0;
   }
   if ((longlong)param_5 <= (longlong)uVar6) {
@@ -159,7 +159,7 @@ LAB_829ded18:
     do {
       uVar1 = *(ushort *)((int)lVar5 + -2);
       if (uVar1 < *(ushort *)(param_2 + 5)) {
-        if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) < 0x2e) {
+        if ((int)((uint)*(ushort *)(param_2 + 5) - (uint)uVar1) <= 0x2d) {
           *(ushort *)(param_2 + 5) = uVar1;
           goto LAB_829dedd8;
         }
@@ -169,7 +169,7 @@ LAB_829dedcc:
       else {
 LAB_829dedd8:
         if (*(ushort *)((int)param_2 + 0x16) < uVar1) {
-          if (0x2d < (int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16))) goto LAB_829dedcc;
+          if ((int)((uint)uVar1 - (uint)*(ushort *)((int)param_2 + 0x16)) >= 0x2e) goto LAB_829dedcc;
           *(ushort *)((int)param_2 + 0x16) = uVar1;
         }
         bVar4 = true;

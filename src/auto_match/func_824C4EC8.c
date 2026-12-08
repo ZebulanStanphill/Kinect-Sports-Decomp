@@ -47,16 +47,16 @@ void fn_824C4EC8(int param_1,undefined8 param_2,undefined4 *param_3,char param_4
   undefined1 auStack_240 [512];
   
   puVar3 = param_3;
-  if (0xf < (uint)param_3[5]) {
+  if ((uint)param_3[5] >= 0x10) {
     puVar3 = (undefined4 *)*param_3;
   }
   fn_82528BF8(DAT_83276730,puVar3,auStack_440,0x100,0,1);
   puVar3 = param_6;
-  if (7 < (uint)param_6[5]) {
+  if ((uint)param_6[5] >= 8) {
     puVar3 = (undefined4 *)*param_6;
   }
   puVar4 = param_5;
-  if (7 < (uint)param_5[5]) {
+  if ((uint)param_5[5] >= 8) {
     puVar4 = (undefined4 *)*param_5;
   }
   fn_82528EE0(auStack_240,0x100,auStack_440,puVar4,puVar3);

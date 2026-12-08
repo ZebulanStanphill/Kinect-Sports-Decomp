@@ -37,17 +37,17 @@ extern unsigned int lbl_832642FC;
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-longlong fn_82FFB358(void *param_1,int param_2,longlong param_3)
+int fn_82FFB358(void *param_1,int param_2,int param_3)
 
 {
   int iVar1;
-  char cVar3;
+  byte cVar3;
   void *pvVar2;
-  ulonglong uVar4;
+  uint uVar4;
   uint uVar5;
   int iVar6;
   uint uVar7;
-  longlong lVar8;
+  int lVar8;
   uint uStack_90;
   uint uStack_8c;
   uint uStack_88;

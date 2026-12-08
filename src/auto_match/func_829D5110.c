@@ -35,7 +35,7 @@ void fn_829D5110(void)
       puVar6 = lbl_832179FC;
       do {
         if ((piVar4[4] != 0) &&
-           ((iVar2 = XamUserNuiGetUserIndex(uVar5,puVar6 + 3), -1 < iVar2 ||
+           ((iVar2 = XamUserNuiGetUserIndex(uVar5,puVar6 + 3), iVar2 >= 0 ||
             ((lbl_832179FC[0x23d35] & 0x40) != 0)))) {
           *puVar6 = 1;
           puVar6[1] = puVar6[1] | 1;
@@ -44,7 +44,7 @@ void fn_829D5110(void)
         uVar5 = uVar5 + 1;
         puVar6 = puVar6 + 6;
         piVar4 = piVar4 + 0x3534;
-      } while ((uVar5 & 0xffffffff) < 8);
+      } while ((uVar5 & 0xffffffff) <= 7);
       RtlLeaveCriticalSection(puVar3);
       return;
     }

@@ -23,7 +23,7 @@ void fn_82E348F8(int *param_1)
   
   iVar1 = *param_1;
   iVar2 = fn_82C2D948(iVar1);
-  if (-1 < iVar2) {
+  if (iVar2 >= 0) {
     *(int (***)())(*param_1 + 0x1e4) = fn_82E32108;
     param_1[0x42c6] = (int)fn_82E6D818;
     param_1[0x42c5] = (int)fn_82E6D710;
@@ -42,7 +42,7 @@ void fn_82E348F8(int *param_1)
     param_1[0x42c0] = (int)pcVar4;
     param_1[0x42c1] = (int)pcVar5;
     param_1[0x42bf] = (int)pcVar3;
-    if (2 < *(int *)(iVar1 + 0x3c)) {
+    if (*(int *)(iVar1 + 0x3c) >= 3) {
       param_1[0x42be] = (int)fn_82E6BEC8;
       param_1[0x42bf] = (int)fn_82E6BEC8;
       param_1[0x42c1] = (int)fn_82E6BEC8;

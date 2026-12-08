@@ -58,7 +58,7 @@ void fn_8272AB60(int param_1)
   if (*(int *)(param_1 + 8) == 0) {
     piVar14 = (int *)0x0;
   }
-  if (*(int *)(param_1 + 0x1c) < 1) {
+  if (*(int *)(param_1 + 0x1c) <= 0) {
     return;
   }
   uVar2 = *(unsigned int *)(param_1 + 0x18);
@@ -80,7 +80,7 @@ void fn_8272AB60(int param_1)
     if (uVar13 == 1) {
       fn_8267BE38();
     }
-    if ((piVar7 != (int *)0x0) && (iVar6 = *piVar7, 1 < *(int *)(param_1 + 0x1c))) {
+    if ((piVar7 != (int *)0x0) && (iVar6 = *piVar7, *(int *)(param_1 + 0x1c) >= 2)) {
       pcVar8 = (char *)fn_826957D0(param_1,1);
       if (*pcVar8 != '\x01') {
         pcVar8 = (char *)fn_826957D0(param_1,1);

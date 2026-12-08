@@ -26,12 +26,12 @@ extern float lbl_8317F2DC;
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-longlong fn_82CF4908(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+int fn_82CF4908(int param_1,int param_2,int param_3,int param_4)
 
 {
   undefined4 *puVar2;
-  longlong lVar1;
-  longlong lVar3;
+  int lVar1;
+  int lVar3;
   
   puVar2 = (undefined4 *)param_1;
   *puVar2 = 0;
@@ -45,7 +45,7 @@ longlong fn_82CF4908(longlong param_1,longlong param_2,undefined8 param_3,undefi
   fn_82CE5410();
   if ((int)(puVar2[5] & 0x3fffffff) < (int)param_2) {
     lVar3 = ((ulonglong)(uint)puVar2[5] & 0x3fffffff) << 1;
-    if ((int)lVar3 <= (int)param_2) {
+    if ((int)param_2 >= (int)lVar3) {
       lVar3 = param_2;
     }
     fn_82CE6310(*(undefined4 *)((int)lVar1 + 0x10),param_1 + 0xc,lVar3,1);

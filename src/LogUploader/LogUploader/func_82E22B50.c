@@ -45,19 +45,19 @@ extern int strrchr();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-ulonglong fn_82E22B50(undefined8 param_1,longlong param_2,char *param_3,char param_4,uint param_5,
-                     undefined8 param_6,void *param_7,undefined8 param_8)
+uint fn_82E22B50(int param_1,int param_2,char *param_3,char param_4,uint param_5,
+                     int param_6,void *param_7,int param_8)
 
 {
   char cVar1;
-  ulonglong uVar2;
+  uint uVar2;
   int *piVar3;
   int iVar4;
   undefined4 ****ppppuVar5;
   char *pcVar6;
-  longlong lVar7;
+  int lVar7;
   int *piVar8;
-  ulonglong uVar9;
+  uint uVar9;
   undefined4 auStack_1e0 [4];
   undefined4 ***apppuStack_1d0 [4];
   int iStack_1c0;

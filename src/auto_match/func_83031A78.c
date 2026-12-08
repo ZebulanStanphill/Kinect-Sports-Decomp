@@ -28,7 +28,7 @@ extern int fn_83035EC0();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-int fn_83031A78(undefined8 param_1,int param_2,undefined4 param_3)
+int fn_83031A78(int param_1,int param_2,undefined4 param_3)
 
 {
   unsigned int stack0x0000001c = 0;

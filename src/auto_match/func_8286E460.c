@@ -27,16 +27,16 @@ extern unsigned char fn_82866418();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-undefined8 fn_8286E460(int *param_1,uint *param_2,undefined8 param_3)
+int fn_8286E460(int *param_1,uint *param_2,int param_3)
 
 {
   bool bVar1;
   int iVar3;
   uchar uVar4;
-  undefined8 uVar2;
+  int uVar2;
   uint uVar5;
   uint uVar7;
-  ulonglong uVar6;
+  uint uVar6;
   undefined1 auStack_70 [48];
   
   uVar7 = *param_2;
@@ -54,7 +54,7 @@ undefined8 fn_8286E460(int *param_1,uint *param_2,undefined8 param_3)
         ) {
       iVar3 = (**(code **)(*param_1 + 0xc))(param_1,uVar6,param_3);
       if (iVar3 < 0) {
-        iVar3 = fn_82865170();
+        iVar3 = fn_82865170(param_1,param_2,param_3);
         fn_82866418(iVar3);
         bVar1 = true;
       }

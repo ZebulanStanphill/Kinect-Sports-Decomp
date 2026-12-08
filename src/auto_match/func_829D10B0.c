@@ -58,7 +58,7 @@ unsigned __int64 fn_829D10B0(int param_1,int param_2,__int64 param_3,unsigned __
       KeSetEvent(0xffffffff83215034,1,0);
     }
   }
-  if (2 < *(unsigned int *)(puVar2 + 0x18)) {
+  if (*(unsigned int *)(puVar2 + 0x18) > 2) {
     uVar7 = 0xffffffff83010003;
     goto LAB_829d1484;
   }
@@ -73,7 +73,7 @@ unsigned __int64 fn_829D10B0(int param_1,int param_2,__int64 param_3,unsigned __
   *(int **)(puVar2 + 0x24) = piVar9;
   *(int **)(puVar2 + 0x28) = piVar9;
   if (((param_4 & 0xffffffff) == 0) ||
-     (iVar5 = ObReferenceObjectByHandle(param_4,0,puVar2 + 0x10), -1 < iVar5)) {
+     (iVar5 = ObReferenceObjectByHandle(param_4,0,puVar2 + 0x10), iVar5 >= 0)) {
 LAB_829d122c:
     *(int *)(puVar2 + 0x18) = (int)(param_3 + 2);
     iVar5 = fn_8265C940((param_3 + 2) * 0x78,0x209c0000);
@@ -127,17 +127,17 @@ LAB_829d122c:
       } while (uVar8 < *(unsigned int *)(puVar2 + 0x18));
     }
     iVar5 = ObOpenObjectByPointer(puVar2,param_5);
-    if ((iVar5 < 0) && (uVar7 = RtlNtStatusToDosError(), 0 < (int)uVar7)) {
+    if ((iVar5 < 0) && (uVar7 = RtlNtStatusToDosError(), (int)uVar7 > 0)) {
       uVar7 = uVar7 & 0xffff | 0xffffffff80070000;
     }
     if ((int)uVar7 < 0) goto LAB_829d1434;
   }
   else {
     uVar7 = RtlNtStatusToDosError();
-    if (0 < (int)uVar7) {
+    if ((int)uVar7 > 0) {
       uVar7 = uVar7 & 0xffff | 0xffffffff80070000;
     }
-    if (-1 < (int)uVar7) goto LAB_829d122c;
+    if ((int)uVar7 >= 0) goto LAB_829d122c;
 LAB_829d1434:
     fn_829D0440(puVar2,0);
     if ((int)uVar7 < 0) goto LAB_829d1484;

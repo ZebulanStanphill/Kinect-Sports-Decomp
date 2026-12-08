@@ -29,7 +29,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_16 */
 
-int fn_82C23C10(void *param_1,longlong param_2)
+int fn_82C23C10(void *param_1,int param_2)
 
 {
   ushort uVar1;
@@ -37,7 +37,7 @@ int fn_82C23C10(void *param_1,longlong param_2)
   int iVar3;
   int iVar4;
   int iVar5;
-  ulonglong uVar6;
+  uint uVar6;
   int iVar7;
   ushort *puVar8;
   ushort *puVar9;
@@ -45,8 +45,8 @@ int fn_82C23C10(void *param_1,longlong param_2)
   uint uVar11;
   uint uVar12;
   uint uVar13;
-  ulonglong uVar14;
-  ulonglong uVar15;
+  uint uVar14;
+  uint uVar15;
   ushort auStack_b0 [2];
   undefined1 *puStack_ac;
   ushort *puStack_a8;
@@ -65,17 +65,17 @@ int fn_82C23C10(void *param_1,longlong param_2)
   uStack_a0 = (undefined4)uVar14;
   auStack_b0[0] = 0;
   iVar7 = (**(code **)(*piVar2 + 0xc))(*piVar2,uVar14);
-  if (-1 < iVar7) {
-    if ((uVar14 & 0xffffffff) < 2) {
+  if (iVar7 >= 0) {
+    if ((uVar14 & 0xffffffff) <= 1) {
 LAB_82c23c74:
       iVar7 = -0x7faffff4;
     }
     else {
       iVar7 = fn_82C1E938(param_1,auStack_b0,&uStack_9c,&uStack_a4,&uStack_a0);
-      if (-1 < iVar7) {
+      if (iVar7 >= 0) {
         uVar15 = 2;
         iVar7 = fn_82C10AD0((void *)piVar2[0x38],&DAT_0000000b,8,&puStack_a8);
-        if (-1 < iVar7) {
+        if (iVar7 >= 0) {
           uVar11 = (uint)auStack_b0[0];
           puStack_a8[0] = 0;
           puStack_a8[1] = 0;
@@ -135,7 +135,7 @@ LAB_82c23c74:
                       }
                       if ((*(int *)(puStack_ac + 0x44) == 0) &&
                          (iVar7 = fn_82C10F40(*(void **)(piVar2[1] + 0x7c),(uchar)*puVar8,aiStack_98
-                                             ), -1 < iVar7)) {
+                                             ), iVar7 >= 0)) {
                         *(undefined4 *)(puStack_ac + 0x30) = *(undefined4 *)(aiStack_98[0] + 4);
                         *(undefined4 *)(puStack_ac + 0x40) = *(undefined4 *)(aiStack_98[0] + 0x18);
                         *(undefined8 *)(puStack_ac + 0x38) = *(undefined8 *)(aiStack_98[0] + 0x10);
@@ -162,7 +162,7 @@ LAB_82c23c74:
             }
           }
           uVar15 = (uVar14 - uStack_a4) - uVar15;
-          if ((uVar15 != 0) && (iVar7 = (**(code **)(*piVar2 + 0x14))(*piVar2,uVar15), -1 < iVar7))
+          if ((uVar15 != 0) && (iVar7 = (**(code **)(*piVar2 + 0x14))(*piVar2,uVar15), iVar7 >= 0))
           {
             *(ulonglong *)(piVar2 + 2) = (uVar15 & 0xffffffff) + *(longlong *)(piVar2 + 2);
           }

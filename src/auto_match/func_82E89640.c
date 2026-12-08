@@ -15,7 +15,7 @@ extern int fn_82F1BC18();
 extern int fn_82F23CE8();
 extern int fn_82F23DD0();
 extern int fn_82F691F0();
-extern unsigned int lbl_8215F67C;
+extern char lbl_8215F67C[];
 extern unsigned int lbl_8215F68C;
 
 
@@ -67,7 +67,7 @@ void fn_82E89640(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,u
     iVar5 = *(int *)(&lbl_8215F68C + iVar3);
     *(int *)(param_1 + 0xa24) = iVar5;
     iVar4 = 1 << (iVar5 - 1U & 0x3f);
-    iVar5 = *(int *)(&lbl_8215F67C + iVar3);
+    iVar5 = *(int *)(lbl_8215F67C + iVar3);
     *(int *)(param_1 + 0xa2c) = iVar4;
     *(int *)(param_1 + 0x1aec) = iVar4 >> 2;
     *(int *)(param_1 + 0xa28) = iVar5;
@@ -89,7 +89,7 @@ void fn_82E89640(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,u
       }
       if (*(int *)(param_1 + 0x6d54) == 0) {
         if (*(int *)(param_1 + 0x202c) != 0) {
-          fn_82E86A10();
+          fn_82E86A10(param_3);
           return;
         }
         fn_82E89078(param_1,param_2);

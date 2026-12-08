@@ -19,17 +19,17 @@ void fn_82EFFE90(int param_1)
   }
   iVar1 = *(int *)(param_1 + 0x1ee0);
   *(unsigned int *)(param_1 + 0x1f24) = 1;
-  if (0x59 < iVar1) {
+  if (iVar1 >= 0x5a) {
     *(unsigned int *)(param_1 + 0x1f24) = 0;
     lbl_8325F884 = lbl_8325F88C;
     return;
   }
-  if (0x3b < iVar1) {
+  if (iVar1 >= 0x3c) {
     lbl_8325F88C = lbl_8325F880;
     lbl_8325F884 = lbl_8325F880;
     return;
   }
-  if (0x1d < iVar1) {
+  if (iVar1 >= 0x1e) {
     lbl_8325F88C = lbl_8325F878;
     lbl_8325F884 = lbl_8325F878;
     return;

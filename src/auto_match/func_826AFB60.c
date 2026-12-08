@@ -36,7 +36,7 @@ void fn_826AFB60(int param_1)
   undefined4 uVar1;
   int iVar2;
   bool bVar3;
-  undefined8 uVar4;
+  int uVar4;
   int *piVar5;
   char cVar6;
   char *pcVar7;

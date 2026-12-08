@@ -16,7 +16,7 @@ unsigned __int64 fn_823A2A40(int param_1)
   uVar4 = 0;
   piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 8) + 8) + iVar2 * 4);
   iVar2 = *(int *)(piVar1[4] * 4 + *piVar1);
-  if (*(int *)(iVar2 + 8) != 0) {
+  if (*(int *)(iVar2 + 8) > 0) {
     do {
       iVar2 = fn_822ABA88(iVar2,uVar4);
       uVar3 = (unsigned __int64)*(unsigned int *)(iVar2 + 0x24);
@@ -27,7 +27,7 @@ unsigned __int64 fn_823A2A40(int param_1)
       }
       uVar4 = uVar4 + 1;
       iVar2 = *(int *)(piVar1[4] * 4 + *piVar1);
-    } while ((uVar4 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar2 + 8));
+    } while (uVar4 < (unsigned __int64)*(unsigned int *)(iVar2 + 8));
   }
   return 0;
 }

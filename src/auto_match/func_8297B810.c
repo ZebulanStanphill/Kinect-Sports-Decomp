@@ -56,19 +56,19 @@ int fn_8297B810(int param_1)
   int iVar13;
   int iVar14;
   uint uVar15;
-  ulonglong uVar16;
+  uint uVar16;
   uint uVar17;
-  ulonglong uVar18;
-  longlong lVar19;
-  longlong lVar20;
+  uint uVar18;
+  int lVar19;
+  int lVar20;
   undefined4 uVar21;
   uint uVar22;
   uint uVar23;
   uint uVar24;
   uint uVar25;
   uint uVar26;
-  ulonglong uVar27;
-  ulonglong uVar28;
+  uint uVar27;
+  uint uVar28;
   double dVar29;
   double dVar30;
   uint auStack_c0 [10];
@@ -364,7 +364,7 @@ LAB_8297bb9c:
               uVar26 = uVar24;
               if (uVar24 == 0) {
                 uVar17 = 1;
-                if (1 < puVar2[3]) {
+                if (puVar2[3] >= 2) {
                   iVar10 = 4;
                   iVar11 = *(int *)(param_1 + 0x14);
                   do {
@@ -555,7 +555,7 @@ LAB_8297c46c:
                 goto LAB_8297c0a0;
               }
               uVar24 = 1;
-              if (1 < uVar26) {
+              if (uVar26 >= 2) {
                 iVar10 = 4;
                 iVar11 = *(int *)(param_1 + 0x14);
                 do {
@@ -674,7 +674,7 @@ LAB_8297c704:
                         0x30) = iVar13;
               }
               else {
-                if (uVar15 < 3) {
+                if (uVar15 <= 2) {
                   uVar21 = *(undefined4 *)puVar2[2];
                 }
                 else {
@@ -696,7 +696,7 @@ LAB_8297c854:
                       (*(int *)(*(int *)(puVar2[4] + uVar24) * 4 + *(int *)(param_1 + 0x14)) + 100);
               }
               uVar24 = uVar24 + 4;
-            } while (uVar24 < 0x10);
+            } while (uVar24 <= 0xf);
             goto LAB_8297c8cc;
           }
         }

@@ -46,7 +46,7 @@ void fn_82B894C8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,u
     do {
       uVar4 = uVar10 & ~(uVar10 - 1);
       uVar10 = uVar10 - uVar4;
-      uVar4 = 0x1f - LZCOUNT((int)uVar4);
+      uVar4 = 0x1f - _CountLeadingZeros((int)uVar4);
       uVar2 = (unsigned int)((uVar4 & 0xffffffff) << 1);
       uVar13 = uVar13 & ~(3 << (uVar8 & 0x3f)) | (int)uVar4 << (uVar8 & 0x3f);
       uVar14 = uVar14 & ~(3 << (uVar2 & 0x3e)) | iVar6 << (uVar2 & 0x3e);

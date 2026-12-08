@@ -33,7 +33,7 @@ void fn_8240C348(int *param_1,int param_2)
 {
   undefined4 *puVar1;
   int *piVar3;
-  undefined8 uVar2;
+  int uVar2;
   int iVar4;
   undefined1 in_stack_ffffff58 [16];
   undefined1 in_stack_ffffff68 [16];

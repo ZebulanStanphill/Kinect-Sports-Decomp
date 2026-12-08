@@ -58,7 +58,7 @@ void fn_8245EF30(undefined4 *param_1)
   undefined4 uVar3;
   undefined4 *puVar4;
   undefined4 *puVar6;
-  longlong lVar5;
+  uint lVar5;
   undefined4 *puVar7;
   int *piVar8;
   undefined4 *apuStack_80 [4];

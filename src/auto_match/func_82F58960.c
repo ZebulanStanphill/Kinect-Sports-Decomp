@@ -33,17 +33,15 @@ void fn_82F58960(void *param_1,int *param_2)
 
   undefined4 *puVar1;
   int iVar2;
-  int *piStack0000001c;
   undefined4 *apuStack_b00 [4];
   undefined1 auStack_af0 [16];
   int *piStack_ae0;
   undefined1 auStack_ad0 [48];
   undefined1 auStack_aa0 [2696];
   
-  piStack0000001c = param_2;
-  fn_82F56D40(apuStack_b00,param_1,&stack0x0000001c);
+  fn_82F56D40(apuStack_b00,param_1,&param_2);
   if (apuStack_b00[0] != *(undefined4 **)((int)param_1 + 4)) {
-    iVar2 = fn_82F58670(param_1,&stack0x0000001c);
+    iVar2 = fn_82F58670(param_1,&param_2);
     (**(code **)(*param_2 + 8))(param_2,auStack_ad0);
     puVar1 = *(undefined4 **)(iVar2 + 4);
     apuStack_b00[0] = (undefined4 *)*puVar1;

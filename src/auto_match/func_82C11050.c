@@ -24,7 +24,7 @@ extern int fn_82C10F68();
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-undefined8 fn_82C11050(int param_1)
+int fn_82C11050(int param_1)
 
 {
   unsigned int stack0x00000014 = 0;
@@ -32,7 +32,7 @@ undefined8 fn_82C11050(int param_1)
   int iVar1;
   int iVar2;
   undefined4 *puVar3;
-  ulonglong uVar4;
+  uint uVar4;
   int iStack00000014;
   byte abStack_30 [4];
   undefined4 uStack_2c;
@@ -45,7 +45,7 @@ undefined8 fn_82C11050(int param_1)
   iVar2 = fn_82C10F68(param_1,&uStack_2c,auStack_28,abStack_30);
   if (iVar2 != -0x7fafffea) {
     uVar4 = (ulonglong)abStack_30[0];
-    while (iVar1 = iStack00000014, -1 < iVar2) {
+    while (iVar1 = iStack00000014, iVar2 >= 0) {
       if (*(code **)(iStack00000014 + 0x208) != (code *)0x0) {
         (**(code **)(iStack00000014 + 0x208))
                   (iStack00000014,*(undefined4 *)((int)(uVar4 << 2) + iStack00000014),uVar4,
@@ -53,12 +53,12 @@ undefined8 fn_82C11050(int param_1)
       }
       puVar3 = (undefined4 *)((int)(uVar4 << 2) + iVar1);
       uVar4 = fn_82C10B28((ulonglong)*(uint *)(iVar1 + 0x1fc),2,puVar3);
-      if (-1 < (int)uVar4) {
+      if ((int)uVar4 >= 0) {
         *puVar3 = 0;
       }
       uVar4 = (ulonglong)*(byte *)(iStack00000014 + 0x200);
       while( true ) {
-        if (0x7e < uVar4) goto LAB_82c1113c;
+        if (uVar4 >= 0x7f) goto LAB_82c1113c;
         if (*(int *)((int)(uVar4 << 2) + iStack00000014) != 0) break;
         uVar4 = uVar4 + 1 & 0xff;
       }

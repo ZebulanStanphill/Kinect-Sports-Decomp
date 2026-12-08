@@ -32,12 +32,12 @@ void fn_830821E0(undefined4 *param_1,int *param_2,int *param_3)
   int iVar3;
   undefined4 *puVar6;
   int iVar7;
-  undefined8 uVar4;
-  undefined8 uVar5;
+  int uVar4;
+  int uVar5;
   int *piVar8;
   int iVar9;
   uint uVar10;
-  ulonglong uVar11;
+  uint uVar11;
   uint auStack_40 [2];
   
   iVar1 = param_1[1];

@@ -28,13 +28,12 @@ extern int fn_83066788();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-char fn_83066810(double param_1,void *param_2,longlong param_3,undefined8 param_4,
-                undefined1 *param_5)
+char fn_83066810(void *param_1,int param_2,int param_3,undefined1 *param_4,float param_5)
 
 {
   uint uVar2;
   int iVar4;
-  longlong lVar1;
+  int lVar1;
   char cVar5;
   int iVar6;
   int iVar7;
@@ -43,16 +42,16 @@ char fn_83066810(double param_1,void *param_2,longlong param_3,undefined8 param_
   int iVar3;
   
   iVar6 = 0;
-  if (param_5 != (undefined1 *)0x0) {
-    *param_5 = 0;
+  if (param_4 != (undefined1 *)0x0) {
+    *param_4 = 0;
   }
   iVar7 = 0;
-  iVar3 = (int)param_3;
+  iVar3 = (int)param_2;
   uVar2 = fn_8305D680(iVar3);
   if (0 < (int)uVar2) {
     do {
       fn_8305D688(iVar3,iVar7,auStack_50);
-      iVar4 = fn_83066788(param_2,auStack_50,(float)param_1);
+      iVar4 = fn_83066788(param_1,auStack_50,(float)param_5);
       if (iVar4 == 1) {
         if (0 < iVar6) {
           return '\x03';
@@ -69,12 +68,12 @@ char fn_83066810(double param_1,void *param_2,longlong param_3,undefined8 param_
       uVar2 = fn_8305D680(iVar3);
     } while (iVar7 < (int)uVar2);
   }
-  if (param_5 != (undefined1 *)0x0) {
-    *param_5 = iVar6 == 0;
+  if (param_4 != (undefined1 *)0x0) {
+    *param_4 = iVar6 == 0;
   }
   if (iVar6 == 0) {
-    lVar1 = fn_8305D618(param_3);
-    fVar8 = fn_82810280(param_2,(void *)lVar1);
+    lVar1 = fn_8305D618(param_2);
+    fVar8 = fn_82810280(param_1,(void *)lVar1);
     cVar5 = '\x01';
     if (fVar8 <= 0.0) {
       cVar5 = '\x02';

@@ -21,7 +21,7 @@ unsigned __int64 fn_82FF7A40(int param_1,unsigned __int64 param_2,unsigned __int
       (puVar6 != *(unsigned int **)(param_1 + 8) && ((unsigned __int64)*puVar6 != (param_2 & 0xffffffff)));
       puVar6 = puVar6 + 2) {
   }
-  uVar1 = (unsigned int)(*(unsigned int **)(param_1 + 8) != puVar6);
+  uVar1 = (unsigned int)(puVar6 != *(unsigned int **)(param_1 + 8));
   if ((-(unsigned int)(uVar1 != 0) & (unsigned int)(puVar6 + 1)) == 0) {
     puVar4 = (unsigned int *)fn_82FA5060(lbl_831BC768,0x48,param_3,-uVar1);
     if (puVar4 == (unsigned int *)0x0) {

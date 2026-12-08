@@ -33,17 +33,17 @@ void fn_82723BF8(int param_1)
       if ((unsigned __int64)*(unsigned int *)(iVar1 + 0x1c) <= (unsigned __int64)*(unsigned int *)(iVar1 + 0x20)) {
         uVar5 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x20);
       }
-      if (0 < *(int *)(param_1 + 0x1c)) {
+      if (*(int *)(param_1 + 0x1c) >= 1) {
         uVar2 = *(unsigned int *)(param_1 + 0x18);
         uVar3 = fn_826957D0(param_1,0);
         uVar7 = fn_82695608(uVar3,uVar2);
       }
-      if (1 < *(int *)(param_1 + 0x1c)) {
+      if (*(int *)(param_1 + 0x1c) >= 2) {
         uVar2 = *(unsigned int *)(param_1 + 0x18);
         uVar3 = fn_826957D0(param_1,1);
         uVar4 = fn_82697700(uVar3,uVar2);
       }
-      if (2 < *(int *)(param_1 + 0x1c)) {
+      if (*(int *)(param_1 + 0x1c) >= 3) {
         uVar2 = *(unsigned int *)(param_1 + 0x18);
         uVar3 = fn_826957D0(param_1,2);
         uVar5 = fn_82697700(uVar3,uVar2);

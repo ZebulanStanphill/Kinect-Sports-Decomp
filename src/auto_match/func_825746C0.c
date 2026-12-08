@@ -36,10 +36,10 @@ extern int (*lbl_832810E0)();
 int * fn_825746C0(int *param_1,int param_2)
 
 {
-  ulonglong uVar1;
+  uint uVar1;
   int iVar3;
   int iVar4;
-  undefined8 uVar2;
+  int uVar2;
   undefined1 auStack_30 [4];
   undefined4 auStack_2c [3];
   

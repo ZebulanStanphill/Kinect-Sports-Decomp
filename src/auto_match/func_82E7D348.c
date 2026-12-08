@@ -49,11 +49,11 @@ __int64 fn_82E7D348(unsigned __int64 param_1,int *param_2)
   fn_82EF19C0(auStack_170);
   iVar2 = fn_82E7C870(param_1,&piStack_184);
   piVar1 = piStack_184;
-  if (-1 < iVar2) {
+  if (iVar2 >= 0) {
     lVar5 = fn_82EF1CA0(piStack_184,&stack_pair_190.second);
-    if (-1 < lVar5) {
+    if (lVar5 >= 0) {
       lVar5 = fn_82EF1A70(auStack_4c,stack_pair_190.second);
-      if (-1 < lVar5) {
+      if (lVar5 >= 0) {
         uVar3 = 0;
         if (stack_pair_190.second != 0) {
           do {
@@ -65,7 +65,7 @@ __int64 fn_82E7D348(unsigned __int64 param_1,int *param_2)
               fn_82E4FE40(uVar4);
             }
             lVar5 = ((unsigned __int64)stack_pair_190.first & 0x7fffffff) << 1;
-            if (0x7fffffff < stack_pair_190.first) {
+            if (stack_pair_190.first >= 0x80000000) {
               lVar5 = -1;
             }
             uVar4 = fn_82E50BE8(lVar5,0,0,0,0);

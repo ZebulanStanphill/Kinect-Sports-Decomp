@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-ulonglong fn_826C59F8(int param_1)
+int fn_826C59F8(int param_1)
 
 {
   int iVar1;

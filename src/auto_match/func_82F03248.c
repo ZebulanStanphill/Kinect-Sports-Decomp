@@ -41,7 +41,7 @@ void fn_82F03248(int param_1)
   *(int *)(param_1 + 0xbd4) = iVar14;
   iVar11 = (int)uVar10;
   *(int *)(param_1 + 0xbdc) = iVar11;
-  if (1 < uVar4) {
+  if (uVar4 >= 2) {
     iVar8 = iVar14 * *(int *)(param_1 + 0x564);
     *(int *)(param_1 + 0xf98) = iVar14;
     *(int *)(param_1 + 4000) = iVar11;
@@ -86,7 +86,7 @@ void fn_82F03248(int param_1)
   }
   iVar16 = iVar16 + *(int *)(param_1 + 0x14);
   *(int *)(param_1 + 0x310) = iVar16;
-  if (1 < uVar4) {
+  if (uVar4 >= 2) {
     *(unsigned int *)(param_1 + 0xff0) = uVar9;
     *(unsigned int *)(param_1 + 0xff8) = *(unsigned int *)(param_1 + 0xc34);
     if (uVar4 == 4) {
@@ -255,9 +255,9 @@ void fn_82F03248(int param_1)
          *(int *)(*(int *)(param_1 + 0x304) + 0x58) + *(int *)(param_1 + 0x578);
     *(int *)(param_1 + 0x4a9c) =
          *(int *)(*(int *)(param_1 + 0x304) + 0x70) + *(int *)(param_1 + 0x578);
-    if ((1 < *(unsigned int *)(param_1 + 0x658)) &&
+    if ((*(unsigned int *)(param_1 + 0x658) >= 2) &&
        (*(int *)(param_1 + 0x113c) = *(int *)(param_1 + 0x1144) + *(int *)(param_1 + 0x310),
-       3 < *(unsigned int *)(param_1 + 0x658))) {
+       *(unsigned int *)(param_1 + 0x658) >= 4)) {
       *(int *)(param_1 + 0x1504) = *(int *)(param_1 + 0x150c) + *(int *)(param_1 + 0x310);
       *(int *)(param_1 + 0x18cc) = *(int *)(param_1 + 0x18d4) + *(int *)(param_1 + 0x310);
     }
@@ -267,7 +267,7 @@ void fn_82F03248(int param_1)
     if (uVar6 == 0) {
       iVar16 = *(int *)(param_1 + 0x2d0);
     }
-    else if (uVar6 < 4) {
+    else if (uVar6 <= 3) {
       iVar16 = *(int *)(param_1 + 0x2d0) + -2;
     }
     else {
@@ -278,7 +278,7 @@ void fn_82F03248(int param_1)
     if (uVar6 == 0) {
       iVar16 = *(int *)(param_1 + 0x2d4);
     }
-    else if (uVar6 < 4) {
+    else if (uVar6 <= 3) {
       iVar16 = *(int *)(param_1 + 0x2d4) + -2;
     }
     else {
@@ -294,14 +294,14 @@ void fn_82F03248(int param_1)
       if (*(int *)(param_1 + 0x2d0) != 0) {
         iVar12 = iVar16 * 0x114;
         do {
-          lVar5 = LZCOUNT(uVar15);
+          lVar5 = _CountLeadingZeros(uVar15);
           iVar16 = iVar16 + 1;
           bVar3 = *(int *)(param_1 + 0x2d0) - 1U == uVar15;
           iVar11 = iVar12 + *(int *)(param_1 + 0x1e54);
           uVar15 = uVar15 + 1;
           iVar12 = iVar12 + 0x114;
           *(unsigned int *)(iVar11 + 0x78) =
-               (unsigned int)((((unsigned __int64)LZCOUNT((*(int *)(param_1 + 0x2d4) + -1) - uVar6) >> 4 & 2 |
+               (unsigned int)((((unsigned __int64)_CountLeadingZeros((*(int *)(param_1 + 0x2d4) + -1) - uVar6) >> 4 & 2 |
                        (unsigned __int64)bVar3) << 1 | (unsigned __int64)(uVar6 == 0)) << 1) | (unsigned int)lVar5 >> 5;
         } while (uVar15 < *(unsigned int *)(param_1 + 0x2d0));
       }

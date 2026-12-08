@@ -34,26 +34,26 @@ extern void fn_82BA02A8();
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-ulonglong fn_8299B558(void *param_1)
+uint fn_8299B558(void *param_1)
 
 {
   uint uVar1;
   undefined4 *puVar2;
-  ulonglong uVar3;
+  uint uVar3;
   int iVar4;
   void *pvVar5;
   int iVar6;
   int iVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  longlong lVar11;
-  ulonglong uVar12;
-  ulonglong uVar13;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  int lVar11;
+  uint uVar12;
+  uint uVar13;
   uint uVar14;
-  ulonglong uVar15;
+  uint uVar15;
   uint *puVar16;
-  ulonglong uVar17;
+  uint uVar17;
   uint uVar18;
   int *piVar19;
   uint uVar20;

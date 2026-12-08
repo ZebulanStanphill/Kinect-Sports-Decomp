@@ -20,7 +20,7 @@ typedef int code();
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
 extern void fn_8253D630();
-extern int fn_82A1EFC0();
+extern int XMemSet();
 extern int fn_82D81078();
 extern int fn_82D85E48();
 extern void fn_82D86288();
@@ -51,7 +51,7 @@ void fn_8253D1C0(int param_1,void *param_2)
     piVar1 = *(int **)(param_1 + 0x54);
     for (piVar4 = *(int **)(param_1 + 0x50); piVar4 < piVar1; piVar4 = piVar4 + 1) {
       fn_82D81078(*(undefined4 *)((int)param_2 + 0x1f8),*piVar4,1);
-      fn_82A1EFC0(auStack_40,0,4);
+      XMemSet(auStack_40,0,4);
       uStack_48 = 0x34;
       uStack_44 = 0xc;
       piVar2 = *(int **)(*piVar4 + 0xc);
@@ -92,7 +92,7 @@ void fn_8253D1C0(int param_1,void *param_2)
   *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(param_1 + 100);
   if ((*(short *)(param_1 + 0x88) != 0) && (*(int *)((int)param_2 + 0x1f8) != 0)) {
     puVar7 = *(undefined4 **)(param_1 + 0x7c);
-    for (puVar5 = *(undefined4 **)(param_1 + 0x78); puVar5 < puVar7; puVar5 = puVar5 + 1) {
+    for (puVar5 = *(undefined4 **)(param_1 + 0x78); puVar7 > puVar5; puVar5 = puVar5 + 1) {
       fn_82D888D0(*(undefined4 *)((int)param_2 + 0x1f8),*puVar5);
     }
   }

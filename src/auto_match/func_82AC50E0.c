@@ -14,7 +14,7 @@ unsigned int fn_82AC50E0(unsigned short *param_1,int param_2,unsigned int param_
       return 0x80004005;
     }
   }
-  if ((*param_1 < 6) && (param_1[1] < 0x13)) {
+  if ((*param_1 <= 5) && (param_1[1] <= 0x12)) {
     uVar2 = *(unsigned int *)(param_1 + 6);
     uVar1 = param_1[5];
     if ((uVar2 <= param_3) && ((unsigned int)uVar1 * 8 + uVar2 <= param_3)) {
@@ -23,7 +23,7 @@ unsigned int fn_82AC50E0(unsigned short *param_1,int param_2,unsigned int param_
       if (uVar1 != 0) {
         do {
           uVar2 = fn_82AC5088(param_2,*puVar4,param_3,0xf0);
-          if (-1 < (int)uVar2) {
+          if ((int)uVar2 >= 0) {
             uVar2 = puVar4[1];
             if (param_3 < uVar2) {
               return 0x80004005;

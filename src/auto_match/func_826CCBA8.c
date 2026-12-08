@@ -31,19 +31,19 @@ extern unsigned int lbl_8200BF74;
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_826CCBA8(int *param_1,int *param_2)
+int fn_826CCBA8(int *param_1,int *param_2)
 
 {
   byte bVar1;
   bool bVar2;
   bool bVar3;
   uchar uVar9;
-  longlong lVar4;
+  int lVar4;
   char cVar10;
   void *pvVar6;
   uint uVar7;
   int iVar8;
-  undefined8 uVar5;
+  int uVar5;
   char *pcVar11;
   int aiStack_60 [4];
   undefined1 auStack_50 [16];

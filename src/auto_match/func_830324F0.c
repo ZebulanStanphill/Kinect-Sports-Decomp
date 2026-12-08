@@ -28,7 +28,7 @@ extern unsigned int lbl_832642FC;
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-undefined8 fn_830324F0(int *param_1,int param_2,undefined8 param_3,undefined8 param_4)
+undefined8 fn_830324F0(uint *param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
   bool bVar1;

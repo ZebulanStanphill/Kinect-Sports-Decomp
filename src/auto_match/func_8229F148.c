@@ -29,7 +29,7 @@ extern int fn_8266EE08();
 undefined4 * fn_8229F148(undefined4 *param_1)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   undefined1 auStack_30 [8];
   undefined1 auStack_28 [4];
   void *pvStack_24;

@@ -48,14 +48,14 @@ void fn_82399D48(int param_1,__int64 param_2)
           } while (piVar7 != piVar3);
         }
       }
-      if ((uVar1 < 0x1f) && (uVar2 < 0x1f)) {
+      if ((uVar1 <= 0x1e) && (uVar2 <= 0x1e)) {
         *(unsigned int *)(param_1 + 600) = uVar2 + uVar1;
         uVar6 = uVar1;
-        if (0x1d < (int)uVar1) {
+        if ((int)uVar1 >= 0x1e) {
           uVar6 = 0x1e;
         }
         uVar8 = uVar2;
-        if (0x1d < (int)uVar2) {
+        if ((int)uVar2 >= 0x1e) {
           uVar8 = 0x1e;
         }
         if (uVar1 == uVar2) {

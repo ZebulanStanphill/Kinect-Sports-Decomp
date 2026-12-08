@@ -34,20 +34,20 @@ extern int fn_82704A98();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-undefined4 fn_82689CD8(int param_1,undefined8 param_2,longlong param_3,longlong param_4)
+undefined4 fn_82689CD8(int param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
-  longlong lVar5;
+  int lVar5;
   int iVar8;
-  longlong lVar6;
+  int lVar6;
   char cVar9;
-  undefined8 uVar7;
+  int uVar7;
   int iVar10;
-  ulonglong uVar11;
+  uint uVar11;
   uint *puVar12;
   int aiStack_80 [4];
   undefined1 auStack_70 [16];

@@ -19,20 +19,20 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-undefined8 fn_826244E0(double param_1,int param_2)
+undefined8 fn_826244E0(int param_1,float param_2)
 
 {
   uint uVar1;
   int iVar2;
   
-  uVar1 = *(uint *)(param_2 + 0x814);
-  *(undefined4 *)(param_2 + 0x814) = 0xffffffff;
+  uVar1 = *(uint *)(param_1 + 0x814);
+  *(undefined4 *)(param_1 + 0x814) = 0xffffffff;
   if (uVar1 != 0xffffffff) {
-    iVar2 = *(int *)(*(int *)(*(int *)(((int)uVar1 >> 8 & 0xffU) * 4 + param_2 + 0x7fc) + 4) +
+    iVar2 = *(int *)(*(int *)(*(int *)(((int)uVar1 >> 8 & 0xffU) * 4 + param_1 + 0x7fc) + 4) +
                     (uVar1 & 0xff) * 4);
     *(uint *)(iVar2 + 0x20) = *(uint *)(iVar2 + 0x20) | 8;
-    if (0.0 < param_1) {
-      *(float *)(iVar2 + 0x14) = (float)param_1;
+    if (0.0 < param_2) {
+      *(float *)(iVar2 + 0x14) = (float)param_2;
     }
     return 1;
   }

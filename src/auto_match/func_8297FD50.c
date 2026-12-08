@@ -45,8 +45,8 @@ unsigned __int64 fn_8297FD50(unsigned __int64 param_1,int param_2,unsigned __int
       return 1;
     }
     iVar3 = *(int *)(param_2 + 0x1c);
-    if (iVar3 < 0x1a) break;
-    if (iVar3 < 0x1c) {
+    if (iVar3 <= 0x19) break;
+    if (iVar3 <= 0x1b) {
       return 0;
     }
     if (iVar3 == 0x1f) {
@@ -54,11 +54,11 @@ unsigned __int64 fn_8297FD50(unsigned __int64 param_1,int param_2,unsigned __int
     }
     if (iVar3 == 0x20) {
       iVar3 = *(int *)(*(int *)(*(int *)(param_2 + 0x20) + 8) + 0x18);
-      if (iVar3 < 100) {
+      if (iVar3 <= 99) {
         if (iVar3 == 99) {
           return 0;
         }
-        if (iVar3 < 0x4d) {
+        if (iVar3 <= 0x4c) {
           if (iVar3 == 0x4c) {
             return 0;
           }

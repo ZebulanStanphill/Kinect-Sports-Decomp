@@ -28,7 +28,7 @@ void fn_8300FCF0(int param_1,int param_2)
   else {
     iVar2 = fn_83019E38(param_1 + 0x50,*(unsigned int *)(param_2 + 0xc),&stack0x0000001c);
     if (iVar2 == 1) {
-      fn_8300F2C0();
+      fn_8300F2C0(param_1,param_2);
     }
     else {
       fn_8300F330(param_1,param_2);

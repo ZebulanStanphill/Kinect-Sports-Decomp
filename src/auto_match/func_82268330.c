@@ -35,9 +35,9 @@ void fn_82268330(int param_1)
 {
   int *piVar1;
   uint uVar2;
-  longlong lVar3;
+  int lVar3;
   uint *puVar4;
-  ulonglong uVar5;
+  uint uVar5;
   int iVar6;
   
   if (*(int *)(param_1 + 0x6e0) != 0) {

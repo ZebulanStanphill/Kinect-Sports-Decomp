@@ -35,7 +35,7 @@ void fn_82E4D918(int param_1,int *param_2,unsigned __int64 param_3)
   if (*param_2 == 0) {
     iVar5 = 0;
     iVar2 = (int)param_3;
-    if (0 < iVar2) {
+    if (iVar2 >= 1) {
       do {
         piVar3 = (int *)fn_8265C940(0x68,0x248c8000);
         if (piVar3 == (int *)0x0) {
@@ -56,7 +56,7 @@ LAB_82e4da4c:
         fn_82E913E0(*(unsigned int *)(param_1 + 0x230),piVar3,0);
         iVar5 = iVar5 + 1;
       } while (iVar5 < iVar2);
-      if (0 < iVar2) {
+      if (iVar2 >= 1) {
         iVar2 = fn_8265C940(0xb0,0x248c8000);
         if (iVar2 == 0) {
           uVar1 = 0;

@@ -32,11 +32,11 @@ extern unsigned int lbl_821C1A4C;
 undefined4 * fn_824F1588(undefined4 *param_1,undefined4 *param_2)
 
 {
-  ulonglong uVar1;
-  ulonglong uVar2;
-  ulonglong uVar3;
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
   int iVar4;
-  longlong lVar5;
+  int lVar5;
   uint *puVar6;
   uint uVar7;
   void *in_stack_ffffff48;

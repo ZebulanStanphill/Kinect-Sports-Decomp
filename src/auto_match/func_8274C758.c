@@ -37,7 +37,7 @@ void fn_8274C758(int param_1)
   puVar1 = *(unsigned char **)(param_1 + 4);
   fn_826959C8(puVar1);
   *puVar1 = 0;
-  if (2 < *(int *)(param_1 + 0x1c)) {
+  if (*(int *)(param_1 + 0x1c) >= 3) {
     uVar4 = fn_826A7398(*(unsigned int *)(param_1 + 0x18));
     uVar2 = *(unsigned int *)(param_1 + 0x18);
     uVar5 = fn_826957D0(param_1,0);
@@ -81,7 +81,7 @@ void fn_8274C758(int param_1)
     }
     if ((puVar8 != (unsigned int *)0x0) &&
        (uVar3 = *puVar8, *puVar8 = (unsigned int)((unsigned __int64)uVar3 - 1),
-       (__int64)((unsigned __int64)uVar3 - 1) < 1)) {
+       (__int64)((unsigned __int64)uVar3 - 1) <= 0)) {
       fn_8269A608(puVar8);
       fn_8267BE38(puVar8);
     }

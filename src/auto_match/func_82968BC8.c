@@ -22,7 +22,7 @@ unsigned __int64 fn_82968BC8(int param_1,int param_2,int param_3)
   uVar12 = *puVar1;
   if ((((((uVar12 ^ *puVar2) & 0xfff00000) == 0) &&
        (uVar8 = (unsigned __int64)uVar12 & 0xfffff, uVar8 < ((unsigned __int64)*puVar2 & 0xfffff))) &&
-      (0xfffffff < (uVar12 & 0xf0000000))) && ((uVar12 & 0xf0000000) < 0x40000001)) {
+      ((uVar12 & 0xf0000000) >= 0x10000000)) && ((uVar12 & 0xf0000000) <= 0x40000000)) {
     uVar12 = puVar1[3];
     uVar7 = 0;
     if (uVar12 != 0) {

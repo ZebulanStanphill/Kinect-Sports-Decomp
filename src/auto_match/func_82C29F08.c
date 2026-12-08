@@ -24,14 +24,14 @@ void fn_82C29F08(int param_1,unsigned __int64 param_2,int *param_3,unsigned int 
   piStack_50 = (int *)0x0;
   auStack_4c[0] = 0;
   iVar4 = fn_82C29E40();
-  if ((-1 < iVar4) &&
+  if ((iVar4 >= 0) &&
      ((*(int *)(iVar1 + 0x40) == 0 ||
-      ((iVar4 = fn_82C29980(param_1,*(unsigned __int64 *)(iVar1 + 0x38)), -1 < iVar4 &&
-       (iVar4 = fn_82C29E40(param_1,param_2), -1 < iVar4)))))) {
+      ((iVar4 = fn_82C29980(param_1,*(unsigned __int64 *)(iVar1 + 0x38)), iVar4 >= 0 &&
+       (iVar4 = fn_82C29E40(param_1,param_2), iVar4 >= 0)))))) {
     lVar5 = *(__int64 *)(iVar1 + 0x28);
     iVar4 = fn_82C29788(param_1,lVar5,&piStack_50,auStack_4c);
     piVar3 = piStack_50;
-    if (-1 < iVar4) {
+    if (iVar4 >= 0) {
       if ((lVar5 == *(__int64 *)(*piStack_50 + 8)) &&
          ((unsigned __int64)*(unsigned int *)(iVar1 + 0x88) <= (unsigned __int64)(lVar5 - *(__int64 *)(iVar1 + 0x80)))) {
         iVar4 = fn_82C29390(param_1);

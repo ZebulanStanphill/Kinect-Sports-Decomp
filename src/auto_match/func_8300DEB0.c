@@ -25,13 +25,13 @@ extern int fn_83036908();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_8300DEB0(int *param_1,uint param_2,ulonglong param_3,ulonglong param_4)
+void fn_8300DEB0(int *param_1,uint param_2,uint param_3,uint param_4)
 
 {
-  ulonglong uVar1;
-  ulonglong uVar2;
+  uint uVar1;
+  uint uVar2;
   uint *puVar4;
-  ulonglong uVar3;
+  uint uVar3;
   uint *puVar5;
   int *piVar6;
   int iVar7;
@@ -53,8 +53,8 @@ void fn_8300DEB0(int *param_1,uint param_2,ulonglong param_3,ulonglong param_4)
       } while (iVar7 != param_1[1]);
     }
     if ((int *)*piVar6 != (int *)0x0) {
-      (**(code **)(*(int *)*piVar6 + 0x28))();
-      (**(code **)(*(int *)*piVar6 + 4))((int *)*piVar6,0xffffffff831bc7fc);
+      (*(code *)(*(int *)*piVar6 + 0x28))();
+      (*(code *)(*(int *)*piVar6 + 4))((int *)*piVar6,0xffffffff831bc7fc);
       *piVar6 = 0;
     }
     uVar3 = (ulonglong)puVar5[1];

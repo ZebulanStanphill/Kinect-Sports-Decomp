@@ -45,12 +45,12 @@ fn_828A82B8(undefined4 *param_1,undefined4 param_2,undefined8 param_3,undefined4
 {
   unsigned int stack0x0000001c = 0;
 
-  ulonglong uVar1;
+  uint uVar1;
   void *pvVar2;
   int *piVar3;
   int *piVar4;
   undefined4 *puVar5;
-  longlong lVar6;
+  int lVar6;
   double dVar7;
   undefined4 uStack0000001c;
   undefined1 auStack_50 [24];

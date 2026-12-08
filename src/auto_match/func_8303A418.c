@@ -31,13 +31,13 @@ extern unsigned int * fn_8304BBA8();
 extern int fn_8304C998();
 extern unsigned int lbl_831BC770;
 
-ulonglong fn_8303A418(void *param_1)
+uint fn_8303A418(void *param_1)
 
 {
   uint uVar1;
   uint uVar2;
   void *pvVar3;
-  ulonglong uVar4;
+  uint uVar4;
   
   uVar4 = 0;
   uVar2 = *(uint *)(*(int *)((int)param_1 + 0x6c) + 0x14) >> 0x19 & 0x1f;

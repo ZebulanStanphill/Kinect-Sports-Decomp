@@ -29,14 +29,14 @@ extern int fn_82A1EFC0();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-undefined4 fn_8225D288(longlong param_1,undefined8 param_2,ulonglong param_3)
+undefined4 fn_8225D288(int param_1,int param_2,uint param_3)
 
 {
   undefined4 uVar1;
   int iVar3;
-  longlong lVar2;
+  int lVar2;
   int *piVar4;
-  ulonglong uVar5;
+  uint uVar5;
   undefined4 auStack_30 [2];
   
   uVar5 = 4;

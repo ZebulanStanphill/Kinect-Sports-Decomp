@@ -34,18 +34,18 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-undefined8 fn_829D5BF8(int param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+int fn_829D5BF8(int param_1,int param_2,int param_3,int param_4)
 
 {
   void *pvVar1;
   uint uVar3;
-  undefined8 uVar2;
+  int uVar2;
   int *piVar4;
   int iVar5;
   uint uVar6;
   int iVar7;
-  undefined8 uVar8;
-  longlong lVar9;
+  int uVar8;
+  int lVar9;
   uint auStack_70 [4];
   
   uVar8 = 0;
@@ -95,7 +95,7 @@ undefined8 fn_829D5BF8(int param_1,undefined8 param_2,undefined8 param_3,undefin
             piVar4[3] = (int)param_3;
             piVar4[1] = (int)param_4;
             piVar4[7] = (uint)param_2;
-            uVar6 = fn_82A1F2F8();
+            uVar6 = fn_82A1F2F8(param_1,param_2,param_3,param_4);
             piVar4[8] = uVar6;
             piVar4[2] = 1;
             uVar6 = fn_829D55E0(pvVar1,uVar3);

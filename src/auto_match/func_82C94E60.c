@@ -50,7 +50,7 @@ LAB_82c94f38:
   if (!bVar4) {
     iVar9 = -1;
   }
-  *param_7 = (unsigned int)LZCOUNT(*(int *)(param_1 + 0x78c) - iVar9) >> 5;
+  *param_7 = (unsigned int)_CountLeadingZeros(*(int *)(param_1 + 0x78c) - iVar9) >> 5;
   *param_6 = iVar9;
   return uVar5;
 }

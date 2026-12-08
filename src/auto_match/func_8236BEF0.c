@@ -22,7 +22,7 @@ typedef int code();
 extern unsigned int DAT_831d3014;
 extern unsigned int DAT_831d3060;
 extern unsigned int DAT_831d30ac;
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_822315A0();
 extern int fn_82250A18();
 extern int fn_8225F160();
@@ -47,7 +47,7 @@ void fn_8236BEF0(void *param_1)
   int iVar3;
   undefined *puVar4;
   int iVar5;
-  ulonglong uVar6;
+  uint uVar6;
   double dVar7;
   double dVar8;
   double dVar9;
@@ -107,7 +107,7 @@ void fn_8236BEF0(void *param_1)
       iVar3 = fn_82250A18();
     }
     if (*(char *)(iVar3 + 4) == '\0') {
-      iVar3 = *(int *)(((uint)LZCOUNT(*(undefined4 *)((int)param_1 + 0xee8)) >> 2 & 8) +
+      iVar3 = *(int *)(((uint)_CountLeadingZeros(*(undefined4 *)((int)param_1 + 0xee8)) >> 2 & 8) +
                       *(int *)((int)param_1 + 0x30));
       if (*(int *)(iVar3 + 0x22c) != 0) {
         fn_825604A0((void *)(iVar3 + 0x20));

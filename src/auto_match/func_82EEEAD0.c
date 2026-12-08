@@ -40,16 +40,12 @@ int fn_82EEEAD0(int *param_1,undefined8 param_2,undefined8 param_3,undefined8 pa
   int iVar2;
   int iVar3;
   ulonglong uVar4;
-  void *pvStack0000003c;
-  uint uStack00000044;
   int in_stack_00000054;
   short asStack_60 [2];
   void *pvStack_5c;
   
   pvStack_5c = (void *)0x0;
   uVar4 = 0;
-  pvStack0000003c = param_6;
-  uStack00000044 = param_7;
   if (param_1[0x1d] == 0) {
     iVar3 = -0x7fff0001;
     goto LAB_82eeecd0;
@@ -71,34 +67,34 @@ int fn_82EEEAD0(int *param_1,undefined8 param_2,undefined8 param_3,undefined8 pa
     *(int *)((int)pvVar1 + 0x3c) = (int)param_4;
     *(short *)((int)pvVar1 + 0x40) = (short)param_5;
     iVar3 = fn_82F41BD0(pvVar1,(void *)param_3);
-    if (-1 < iVar3) {
+    if (iVar3 >= 0) {
       iVar3 = (**(code **)(*(int *)((int)param_1 + *(int *)(param_1[1] + 4) + 4) + 0x10))
-                        ((int)param_1 + *(int *)(param_1[1] + 4) + 4,param_4,&stack0x0000003c,
-                         &stack0x00000044,&pvStack_5c);
+                        ((int)param_1 + *(int *)(param_1[1] + 4) + 4,param_4,&param_6,
+                         &param_7,&pvStack_5c);
       iVar2 = in_stack_00000054;
-      if (-1 < iVar3) {
-        if (((in_stack_00000054 == 0) && ((int)param_4 == 1)) && (0xffff < uStack00000044)) {
+      if (iVar3 >= 0) {
+        if (((in_stack_00000054 == 0) && ((int)param_4 == 1)) && (param_7 >= 0x10000)) {
           iVar3 = -0x7ff8ffa9;
         }
         else {
           iVar3 = (**(code **)(*(int *)((int)param_1 + *(int *)(param_1[1] + 4) + 4) + 0x38))
                             ((int)param_1 + *(int *)(param_1[1] + 4) + 4,param_3,param_2);
-          if (-1 < iVar3) {
+          if (iVar3 >= 0) {
             if (iVar3 == 1) {
               iVar3 = (**(code **)(*param_1 + 0x28))(param_1,param_2,param_3,param_5);
-              if (-1 < iVar3) {
+              if (iVar3 >= 0) {
                 if (iVar3 != 0) goto LAB_82eeec5c;
                 iVar3 = -0x3ff2c94e;
               }
             }
             else {
 LAB_82eeec5c:
-              iVar3 = fn_82EEE070(param_1,pvVar1,pvStack0000003c,uStack00000044,1,
+              iVar3 = fn_82EEE070(param_1,pvVar1,param_6,param_7,1,
                                   (int)(void *)param_3,iVar2);
-              if ((-1 < iVar3) && (uVar4 = 0, param_8 != (short *)0x0)) {
+              if ((iVar3 >= 0) && (uVar4 = 0, param_8 != (short *)0x0)) {
                 asStack_60[0] = 0;
                 iVar3 = fn_82EEE588(param_1,param_2,asStack_60,iVar2);
-                if (-1 < iVar3) {
+                if (iVar3 >= 0) {
                   *param_8 = asStack_60[0] + -1;
                 }
               }

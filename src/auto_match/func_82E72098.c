@@ -26,17 +26,17 @@ extern long fn_82E71CC8();
 /* WARNING: Inlined function: __savegprlr_27 */
 /* WARNING: Type propagation algorithm not settling */
 
-int fn_82E72098(int *param_1,ulonglong param_2)
+int fn_82E72098(int *param_1,uint param_2)
 
 {
   int iVar2;
-  undefined8 uVar1;
-  ulonglong uVar3;
+  int uVar1;
+  uint uVar3;
   int *piStack_60;
   uint uStack_5c;
   uint uStack_58;
   uint auStack_54 [3];
-  ulonglong uStack_48;
+  uint uStack_48;
   undefined8 auStack_40 [2];
   
   if (*(longlong *)(param_1 + 0x12) == 0) {
@@ -66,8 +66,8 @@ int fn_82E72098(int *param_1,ulonglong param_2)
   }
   uStack_48 = 0;
   iVar2 = (**(code **)(*(int *)param_1[0x16] + 0x50))((int *)param_1[0x16],piStack_60,&uStack_48);
-  if (-1 < iVar2) {
-    if (param_2 - uStack_48 < 0xffffffff) {
+  if (iVar2 >= 0) {
+    if (param_2 - uStack_48 <= 0xfffffffe) {
       uVar3 = (param_2 & 0xffffffff) - (uStack_48 & 0xffffffff);
       if ((ulonglong)(uint)param_1[0x18] <= (uVar3 & 0xffffffff)) {
         if (piStack_60 != (int *)0x0) {
@@ -78,18 +78,18 @@ int fn_82E72098(int *param_1,ulonglong param_2)
         if (iVar2 < 0) goto LAB_82e72308;
         uVar3 = uVar3 - (uint)param_1[0x18];
       }
-      if (((uVar3 & 0xffffffff) != 0) || (iVar2 = fn_82E6FDA0(param_1,piStack_60), -1 < iVar2)) {
+      if (((uVar3 & 0xffffffff) != 0) || (iVar2 = fn_82E6FDA0(param_1,piStack_60), iVar2 >= 0)) {
         auStack_54[0] = 0;
         iVar2 = (**(code **)(*piStack_60 + 0x24))(piStack_60,auStack_54);
-        if ((-1 < iVar2) &&
+        if ((iVar2 >= 0) &&
            (((uVar3 & 0xffffffff) < (ulonglong)auStack_54[0] ||
-            (iVar2 = (**(code **)(*piStack_60 + 0x38))(piStack_60,uVar3 + 1), -1 < iVar2)))) {
+            (iVar2 = (**(code **)(*piStack_60 + 0x38))(piStack_60,uVar3 + 1), iVar2 >= 0)))) {
           auStack_40[0] = 0;
           iVar2 = *piStack_60;
           uVar1 = (**(code **)(*param_1 + 0x34))(param_1);
           iVar2 = (**(code **)(iVar2 + 0x20))
                             (piStack_60,*(undefined2 *)(param_1 + 2),uVar1,auStack_40);
-          if (-1 < iVar2) {
+          if (iVar2 >= 0) {
             auStack_54[1] = 0;
             iVar2 = (**(code **)(*param_1 + 0x3c))(param_1,param_2,auStack_40[0],auStack_54 + 1);
           }

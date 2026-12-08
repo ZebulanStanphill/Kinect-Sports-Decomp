@@ -24,7 +24,7 @@ extern int fn_82F41770();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-int fn_82F40958(int param_1,ulonglong param_2,int param_3)
+int fn_82F40958(int param_1,uint param_2,int param_3)
 
 {
   uint uVar1;
@@ -47,7 +47,7 @@ int fn_82F40958(int param_1,ulonglong param_2,int param_3)
                         (param_1 + -0x18,*(undefined4 *)(param_3 + 0x18),param_3 + 0x3c,
                          *(undefined4 *)(param_3 + 0x48),*(undefined4 *)(param_3 + 0x44),uStack_3c,
                          puStack_40,aiStack_38);
-      if (-1 < iVar2) {
+      if (iVar2 >= 0) {
         if (aiStack_38[0] == 0) {
           uVar1 = *(uint *)(param_3 + 0x44);
           if (((param_2 & 1) != 0) &&

@@ -34,14 +34,14 @@ extern unsigned int lbl_83219B90;
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_82A22BC8(undefined8 param_1)
+int fn_82A22BC8(int param_1)
 
 {
   uint uVar1;
   uint uVar2;
   bool bVar3;
   uint *puVar5;
-  undefined8 uVar4;
+  int uVar4;
   int iVar6;
   int aiStack_40 [4];
   

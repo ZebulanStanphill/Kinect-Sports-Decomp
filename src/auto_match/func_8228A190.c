@@ -37,8 +37,8 @@ void fn_8228A190(int param_1,int *param_2)
 
 {
   int iVar1;
-  undefined8 uVar2;
-  undefined8 uVar3;
+  int uVar2;
+  int uVar3;
   int iVar4;
   uint uVar5;
   undefined4 *puVar6;

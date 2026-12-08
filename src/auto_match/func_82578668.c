@@ -38,7 +38,7 @@ void fn_82578668(int param_1)
   uint uVar1;
   int iVar2;
   uint uVar3;
-  longlong lVar6;
+  int lVar6;
   int iVar7;
   int iVar8;
   int iVar9;

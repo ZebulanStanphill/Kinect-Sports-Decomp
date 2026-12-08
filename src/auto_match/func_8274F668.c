@@ -44,12 +44,12 @@ void fn_8274F668(int param_1)
   void *pvVar6;
   void *pvVar7;
   uint uVar8;
-  undefined8 uVar4;
+  int uVar4;
   uchar uVar9;
   byte bVar10;
   int *piVar11;
   uint *puVar12;
-  longlong lVar13;
+  int lVar13;
   double dVar14;
   double dVar15;
   double dVar16;
@@ -64,7 +64,7 @@ void fn_8274F668(int param_1)
   undefined1 uStack_138;
   undefined1 uStack_137;
   undefined1 auStack_136 [6];
-  undefined8 uStack_130;
+  int uStack_130;
   int iStack_128;
   int iStack_124;
   int iStack_120;
@@ -89,7 +89,7 @@ void fn_8274F668(int param_1)
   undefined1 auStack_50 [32];
   
   if ((*(int **)(param_1 + 8) == (int *)0x0) ||
-     (iVar5 = (**(code **)(**(int **)(param_1 + 8) + 8))(), iVar5 != 0x26)) {
+     (iVar5 = (*(code *)(**(int **)(param_1 + 8) + 8))(), iVar5 != 0x26)) {
     pvVar6 = (void *)fn_8267B890(*(void **)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288),0x3c)
     ;
     if (pvVar6 == (void *)0x0) {
@@ -215,7 +215,7 @@ void fn_8274F668(int param_1)
   piVar11 = (int *)((int)pvVar6 + 0x10);
   fn_82681728(&iStack_114,(ulonglong)*(uint *)(*(int *)(param_1 + 0x18) + 0x78) + 0x254,
               0xffffffff8201271c);
-  (**(code **)(*(int *)((int)pvVar6 + 0x10) + 0x28))
+  (*(code *)(*(int *)((int)pvVar6 + 0x10) + 0x28))
             (piVar11,puVar12,&iStack_114,auStack_f0,&uStack_139);
   lVar13 = (ulonglong)*(uint *)(iStack_114 + 8) - 1;
   *(int *)(iStack_114 + 8) = (int)lVar13;
@@ -226,7 +226,7 @@ void fn_8274F668(int param_1)
   auStack_60[0] = 10;
   uStack_13e = 0;
   fn_82681728(aiStack_100,(ulonglong)*puVar12 + 0x254,0xffffffff82013914);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,aiStack_100,auStack_60,&uStack_13e);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,aiStack_100,auStack_60,&uStack_13e);
   lVar13 = (ulonglong)*(uint *)(aiStack_100[0] + 8) - 1;
   *(int *)(aiStack_100[0] + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -236,7 +236,7 @@ void fn_8274F668(int param_1)
   auStack_c0[0] = 10;
   uStack_13a = 0;
   fn_82681728(&iStack_104,(ulonglong)*puVar12 + 0x254,0xffffffff821cdae4);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_104,auStack_c0,&uStack_13a);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_104,auStack_c0,&uStack_13a);
   lVar13 = (ulonglong)*(uint *)(iStack_104 + 8) - 1;
   *(int *)(iStack_104 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -246,7 +246,7 @@ void fn_8274F668(int param_1)
   auStack_80[0] = 10;
   uStack_13c = 0;
   fn_82681728(&iStack_11c,(ulonglong)*puVar12 + 0x254,0xffffffff821c81ec);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_11c,auStack_80,&uStack_13c);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_11c,auStack_80,&uStack_13c);
   lVar13 = (ulonglong)*(uint *)(iStack_11c + 8) - 1;
   *(int *)(iStack_11c + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -256,7 +256,7 @@ void fn_8274F668(int param_1)
   auStack_a0[0] = 10;
   uStack_137 = 0;
   fn_82681728(&iStack_10c,(ulonglong)*puVar12 + 0x254,0xffffffff820063e8);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_10c,auStack_a0,&uStack_137);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_10c,auStack_a0,&uStack_137);
   lVar13 = (ulonglong)*(uint *)(iStack_10c + 8) - 1;
   *(int *)(iStack_10c + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -266,7 +266,7 @@ void fn_8274F668(int param_1)
   auStack_e0[0] = 10;
   uStack_140 = 0;
   fn_82681728(&iStack_128,(ulonglong)*puVar12 + 0x254,0xffffffff820063e0);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_128,auStack_e0,&uStack_140);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_128,auStack_e0,&uStack_140);
   lVar13 = (ulonglong)*(uint *)(iStack_128 + 8) - 1;
   *(int *)(iStack_128 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -276,7 +276,7 @@ void fn_8274F668(int param_1)
   auStack_d0[0] = 10;
   uStack_13f = 0;
   fn_82681728(&iStack_124,(ulonglong)*puVar12 + 0x254,0xffffffff82013864);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_124,auStack_d0,&uStack_13f);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_124,auStack_d0,&uStack_13f);
   lVar13 = (ulonglong)*(uint *)(iStack_124 + 8) - 1;
   *(int *)(iStack_124 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -286,7 +286,7 @@ void fn_8274F668(int param_1)
   auStack_b0[0] = 10;
   uStack_13d = 0;
   fn_82681728(&iStack_120,(ulonglong)*puVar12 + 0x254,0xffffffff820138b8);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_120,auStack_b0,&uStack_13d);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_120,auStack_b0,&uStack_13d);
   lVar13 = (ulonglong)*(uint *)(iStack_120 + 8) - 1;
   *(int *)(iStack_120 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -296,7 +296,7 @@ void fn_8274F668(int param_1)
   auStack_90[0] = 10;
   uStack_13b = 0;
   fn_82681728(&iStack_118,(ulonglong)*puVar12 + 0x254,0xffffffff82013908);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_118,auStack_90,&uStack_13b);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_118,auStack_90,&uStack_13b);
   lVar13 = (ulonglong)*(uint *)(iStack_118 + 8) - 1;
   *(int *)(iStack_118 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -306,7 +306,7 @@ void fn_8274F668(int param_1)
   auStack_70[0] = 10;
   uStack_138 = 0;
   fn_82681728(&iStack_110,(ulonglong)*puVar12 + 0x254,0xffffffff82013900);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_110,auStack_70,&uStack_138);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_110,auStack_70,&uStack_138);
   lVar13 = (ulonglong)*(uint *)(iStack_110 + 8) - 1;
   *(int *)(iStack_110 + 8) = (int)lVar13;
   if (lVar13 == 0) {
@@ -316,7 +316,7 @@ void fn_8274F668(int param_1)
   auStack_50[0] = 10;
   auStack_136[0] = 0;
   fn_82681728(&iStack_108,(ulonglong)*puVar12 + 0x254,0xffffffff820138b0);
-  (**(code **)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_108,auStack_50,auStack_136);
+  (*(code *)(*piVar11 + 0x28))(piVar11,puVar12,&iStack_108,auStack_50,auStack_136);
   lVar13 = (ulonglong)*(uint *)(iStack_108 + 8) - 1;
   *(int *)(iStack_108 + 8) = (int)lVar13;
   if (lVar13 == 0) {

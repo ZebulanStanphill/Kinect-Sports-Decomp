@@ -29,7 +29,7 @@ extern int sync();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-bool fn_826F42C8(undefined8 param_1,ulonglong param_2,int *param_3,int param_4,void *param_5)
+bool fn_826F42C8(int param_1,uint param_2,int *param_3,int param_4,void *param_5)
 
 {
   int iVar1;
@@ -37,7 +37,7 @@ bool fn_826F42C8(undefined8 param_1,ulonglong param_2,int *param_3,int param_4,v
   int iVar3;
   int *piVar5;
   int iVar6;
-  ulonglong uVar4;
+  uint uVar4;
   char cVar8;
   int iVar7;
   uint uVar9;

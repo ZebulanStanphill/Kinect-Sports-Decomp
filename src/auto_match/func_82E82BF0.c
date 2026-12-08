@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern int fn_82E829D0();
 extern void fn_82F02390();
 extern void fn_82F023B0();
@@ -29,15 +29,15 @@ extern unsigned int lbl_8215F668;
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-void fn_82E82BF0(void *param_1,uint param_2,int *param_3,int param_4,ulonglong param_5,
-                undefined8 param_6,undefined8 param_7,undefined8 param_8)
+void fn_82E82BF0(void *param_1,uint param_2,int *param_3,int param_4,uint param_5,
+                int param_6,int param_7,int param_8)
 
 {
   uint uVar1;
   uint uVar2;
   uint uVar3;
-  ulonglong uVar4;
-  undefined8 uVar5;
+  uint uVar4;
+  int uVar5;
   int iVar6;
   int iVar7;
   int *piVar8;
@@ -62,7 +62,7 @@ void fn_82E82BF0(void *param_1,uint param_2,int *param_3,int param_4,ulonglong p
   }
   if (param_4 != 0) {
     fn_82F02390(*(void **)((int)param_1 + 0x1ebc),param_2,0,
-                (uint)LZCOUNT(*(int *)((int)param_1 + 4) + -8) >> 5);
+                (*(int *)((int)param_1 + 4) + -8 == 0));
   }
   fn_82E829D0(param_1);
   *(undefined4 *)((int)param_1 + 0xa40) =

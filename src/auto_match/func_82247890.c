@@ -21,7 +21,7 @@ typedef int code();
 
 extern unsigned int DAT_831d1318;
 extern unsigned int DAT_831d1320;
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_822315A0();
 extern unsigned char fn_82248AE8();
 extern int fn_8225F160();
@@ -56,7 +56,7 @@ void fn_82247890(int param_1)
   fn_82513A80(auStack_40,uVar5,uVar1);
   fn_82522588(&uStack_38,auStack_40);
   iVar3 = fn_8225F160();
-  (*((unsigned int *)(&(DAT_831d1318)) + 1)) = ((uint)LZCOUNT(*(undefined4 *)(iVar3 + 8)) >> 5) + 5;
+  (*((unsigned int *)(&(DAT_831d1318)) + 1)) = ((*(undefined4 *)(iVar3 + 8) == 0)) + 5;
   iVar3 = fn_8225F160();
   (*((unsigned int *)(&(DAT_831d1320)) + 1)) = *(undefined4 *)(iVar3 + 0xc);
   pvStack_30 = (void *)0x0;

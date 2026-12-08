@@ -27,13 +27,15 @@ extern unsigned int lbl_831F12E0;
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_82700E40(int param_1,ulonglong param_2)
+extern unsigned int lbl_831F12E1;
+
+void fn_82700E40(int param_1,uint param_2)
 
 {
   uint uVar1;
   int *piVar2;
   int iVar3;
-  ulonglong uVar4;
+  uint uVar4;
   char acStack_50 [16];
   
   if ((((param_2 & 0xff) != 0) && ((*(byte *)(param_1 + 0xac8) & 1) != 0)) &&
@@ -66,7 +68,7 @@ void fn_82700E40(int param_1,ulonglong param_2)
       fn_826FBAE8(param_1 + 0xacc,0,*(undefined4 *)(param_1 + 0xad0),lbl_831F12E0);
     }
     else {
-      fn_826FB5B0();
+      fn_826FB5B0(lbl_831F12E1);
     }
     *(undefined1 *)(param_1 + 0xac8) = 1;
     if ((param_2 & 0xff) != 0) {

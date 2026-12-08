@@ -40,16 +40,16 @@ void fn_82741E88(void *param_1)
   undefined4 uVar1;
   int iVar2;
   uint uVar5;
-  ulonglong uVar3;
-  undefined8 uVar4;
+  uint uVar3;
+  int uVar4;
   undefined4 **ppuVar7;
   uint *puVar8;
-  longlong lVar6;
+  int lVar6;
   int *piVar9;
   undefined1 *puVar10;
   char in_RESERVE;
   byte bVar11;
-  longlong lVar12;
+  int lVar12;
   uint auStack_d0 [4];
   undefined1 auStack_c0 [16];
   int aiStack_b0 [4];
@@ -157,14 +157,14 @@ void fn_82741E88(void *param_1)
           fn_826944C8(iVar2);
         }
         lVar12 = lVar12 + -1;
-      } while (-1 < lVar12);
+      } while (lVar12 >= 0);
       puVar10 = auStack_20;
       lVar12 = 5;
       do {
         puVar10 = puVar10 + -0x10;
         fn_82696330(puVar10);
         lVar12 = lVar12 + -1;
-      } while (-1 < lVar12);
+      } while (lVar12 >= 0);
     }
   }
   return;

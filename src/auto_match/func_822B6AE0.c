@@ -21,16 +21,16 @@ typedef int code();
 
 extern int fn_8255E428();
 
-int fn_822B6AE0(int param_1,int param_2,undefined8 param_3)
+int fn_822B6AE0(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
   int iVar2;
   int *piVar3;
-  undefined8 uVar4;
+  int uVar4;
   undefined8 *puVar5;
   undefined8 *puVar6;
-  longlong lVar7;
+  int lVar7;
   
   iVar1 = *(int *)(param_2 + 0x14);
   if (((*(int *)(iVar1 + 0x4c) != 0) && (iVar2 = *(int *)(iVar1 + 0x8c0), iVar2 != 0)) &&

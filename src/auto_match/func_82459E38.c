@@ -59,31 +59,31 @@ void fn_82459E38(int param_1)
       puVar7 = (undefined4 *)(param_1 + 0xb0);
       do {
         puVar4 = puVar7;
-        if (0xf < *(uint *)(param_1 + 0xc4)) {
+        if (*(uint *)(param_1 + 0xc4) >= 0x10) {
           puVar4 = (undefined4 *)*puVar7;
         }
         _insert___basic_string_DU__char_traits_D_std__V__allocator_D_2__std__QAA_AV___String_iterator_DU__char_traits_D_std__V__allocator_D_2__2_V___String_const_iterator_DU__char_traits_D_std__V__allocator_D_2__2_D_Z
                   (auStack_68,puVar7,*(int *)(param_1 + 0xc0) + (int)puVar4,auStack_70[0]);
         iVar2 = *(int *)(param_1 + 0xc0);
-        if (3 < iVar2) {
+        if (iVar2 >= 4) {
           uVar3 = *(uint *)(param_1 + 0xc4);
           puVar4 = puVar7;
-          if (0xf < uVar3) {
+          if (uVar3 >= 0x10) {
             puVar4 = (undefined4 *)*puVar7;
           }
           if (*(char *)((int)puVar4 + iVar2 + -4) == '\r') {
             puVar4 = puVar7;
-            if (0xf < uVar3) {
+            if (uVar3 >= 0x10) {
               puVar4 = (undefined4 *)*puVar7;
             }
             if (*(char *)((int)puVar4 + iVar2 + -3) == '\n') {
               puVar4 = puVar7;
-              if (0xf < uVar3) {
+              if (uVar3 >= 0x10) {
                 puVar4 = (undefined4 *)*puVar7;
               }
               if (*(char *)((int)puVar4 + iVar2 + -2) == '\r') {
                 puVar4 = puVar7;
-                if (0xf < uVar3) {
+                if (uVar3 >= 0x10) {
                   puVar4 = (undefined4 *)*puVar7;
                 }
                 if (*(char *)((int)puVar4 + iVar2 + -1) == '\n') {

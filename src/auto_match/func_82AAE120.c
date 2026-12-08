@@ -20,14 +20,14 @@ void fn_82AAE120(int *param_1,unsigned int param_2,unsigned __int64 param_3,unsi
   unsigned int *puVar9;
   unsigned int *apuStack_50 [20];
   
-  if (0xffff01ff < param_2) {
+  if (param_2 >= 0xffff0200) {
     fn_82A29A38();
   }
   iVar1 = *param_1;
   puVar2 = (unsigned int *)*param_5;
   puVar9 = (unsigned int *)(iVar1 + 8);
   uVar3 = *(unsigned int *)(iVar1 + 4);
-  if (param_2 < 0xffff0104) {
+  if (param_2 <= 0xffff0103) {
     uVar5 = 0x100;
     if ((uVar3 & 0x10000) != 0) {
       uVar5 = 0x101;

@@ -36,11 +36,11 @@ void fn_82DC5A18(int param_1,undefined4 *param_2,undefined4 *param_3,int *param_
   undefined4 uVar7;
   undefined4 *puVar8;
   undefined4 *puVar9;
-  undefined8 uVar10;
+  uint uVar10;
   undefined8 *puVar11;
   int iVar12;
   undefined8 *puVar13;
-  ulonglong uVar14;
+  uint uVar14;
   uint *in_stack_00000054;
   int *in_stack_0000005c;
   int *in_stack_00000064;

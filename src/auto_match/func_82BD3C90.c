@@ -26,7 +26,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_20 */
 
-longlong fn_82BD3C90(void *param_1)
+int fn_82BD3C90(void *param_1)
 
 {
   int iVar1;
@@ -34,13 +34,13 @@ longlong fn_82BD3C90(void *param_1)
   int iVar3;
   uint uVar4;
   uint uVar5;
-  longlong lVar6;
+  int lVar6;
   int *piVar7;
   int *piVar8;
   undefined4 *puVar9;
   int *piVar10;
-  undefined8 uVar11;
-  undefined8 uVar12;
+  int uVar11;
+  int uVar12;
   undefined4 uStack_a0;
   int iStack_9c;
   int iStack_98;

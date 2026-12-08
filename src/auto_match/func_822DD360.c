@@ -18,7 +18,7 @@ void fn_822DD360(unsigned int *param_1,unsigned int *param_2,int param_3)
     if (param_3 != 1) {
       return;
     }
-    if (param_1[2] < 9) {
+    if (param_1[2] <= 8) {
       return;
     }
     uVar1 = *param_1;
@@ -35,7 +35,7 @@ void fn_822DD360(unsigned int *param_1,unsigned int *param_2,int param_3)
       *(unsigned char *)((int)param_2 + 5) = 0;
       return;
     }
-    if (param_2[2] < 9) {
+    if (param_2[2] <= 8) {
       return;
     }
     uVar1 = *param_2;

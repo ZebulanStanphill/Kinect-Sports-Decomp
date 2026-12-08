@@ -20,7 +20,7 @@ unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
   uVar4 = (unsigned __int64)uVar8;
   puVar3 = param_1 + 2;
   puVar5 = puVar3;
-  if (-1 < (int)uVar8) {
+  if ((int)uVar8 >= 0) {
     lVar9 = (uVar4 + 0x12 & 0x3fffffff) << 2;
     do {
       iVar6 = (int)lVar9;
@@ -32,7 +32,7 @@ unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
       *(unsigned int **)((int)aiStack_a8 + iVar6) = puVar5;
       uVar4 = uVar4 - 1;
       lVar9 = lVar9 + -4;
-    } while (-1 < (__int64)uVar4);
+    } while ((__int64)uVar4 >= 0);
   }
   puVar5 = (unsigned int *)puVar5[0x12];
   if ((puVar5 == puVar3) || (*puVar5 != param_2)) {
@@ -40,7 +40,7 @@ unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
   }
   else {
     iVar6 = 0;
-    if (-1 < (int)uVar8) {
+    if ((int)uVar8 >= 0) {
       iVar10 = 0x48;
       do {
         puVar7 = (unsigned int *)(*(int *)((int)aiStack_a8 + iVar10) + iVar10);
@@ -51,7 +51,7 @@ unsigned __int64 fn_825E78C8(unsigned int *param_1,unsigned int param_2)
         *puVar7 = *puVar1;
       } while (iVar6 <= (int)*param_1);
     }
-    while ((0 < (int)*param_1 && ((unsigned int *)param_1[*param_1 + 0x14] == puVar3))) {
+    while (((int)*param_1 >= 1 && ((unsigned int *)param_1[*param_1 + 0x14] == puVar3))) {
       *param_1 = *param_1 - 1;
     }
     param_1[1] = param_1[1] - 1;

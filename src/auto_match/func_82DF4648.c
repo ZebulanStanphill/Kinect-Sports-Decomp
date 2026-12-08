@@ -23,8 +23,8 @@ void fn_82DF4648(int param_1)
                *(unsigned int *)(iVar1 * 4 + *(int *)(param_1 + 0x2c));
         }
         iVar2 = iVar2 + -1;
-        iVar3 = iVar3 + -1;
         iVar4 = iVar4 + -4;
+        iVar3 = iVar3 + -1;
       }
       iVar3 = iVar3 + 1;
       iVar4 = iVar4 + 4;

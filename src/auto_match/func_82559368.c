@@ -40,14 +40,12 @@ void fn_82559368(undefined8 param_1,undefined8 param_2,undefined8 param_3,void *
   undefined4 uVar2;
   int iVar3;
   undefined8 uVar1;
-  void *pvStack0000002c;
   undefined4 auStack_a0 [4];
   undefined1 auStack_90 [32];
   undefined4 **appuStack_70 [5];
   uint uStack_5c;
   undefined1 auStack_50 [40];
   
-  pvStack0000002c = param_4;
   fn_82230300(appuStack_70,0,0);
   uVar2 = fn_8265BF48(param_1,0);
   auStack_a0[0] = uVar2;
@@ -57,10 +55,10 @@ void fn_82559368(undefined8 param_1,undefined8 param_2,undefined8 param_3,void *
   fn_82230300(auStack_50,1,0);
   uVar1 = 0x148;
   fn_82522D98(0x148);
-  fn_82A1E7D8(pvStack0000002c);
+  fn_82A1E7D8(param_4);
   fn_82A1EFC0(uVar1,0,0x148);
   *(undefined4 *)((int)uVar1 + 0xc) = uVar2;
-  *(void ***)((int)uVar1 + 0x14) = &stack0x0000002c;
+  *(void ***)((int)uVar1 + 0x14) = &param_4;
   if (uStack_5c < 0x10) {
     appuStack_70[0] = appuStack_70;
   }

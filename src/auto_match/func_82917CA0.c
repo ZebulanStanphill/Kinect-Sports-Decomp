@@ -7,7 +7,7 @@ unsigned __int64 fn_82917CA0(int param_1,int *param_2)
   if (param_2 == (int *)0x0) {
     return 0xffffffff8876086c;
   }
-  if (((0x1b < *(unsigned int *)(param_1 + 0xc)) && (puVar1 = *(unsigned int **)(param_1 + 8), 0x1b < *puVar1)) &&
+  if (((*(unsigned int *)(param_1 + 0xc) >= 0x1c) && (puVar1 = *(unsigned int **)(param_1 + 8), *puVar1 >= 0x1c)) &&
      (puVar1[1] < *(unsigned int *)(param_1 + 0xc))) {
     iVar2 = 0;
     *param_2 = 0;

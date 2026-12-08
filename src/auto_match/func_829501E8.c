@@ -32,19 +32,19 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-ulonglong fn_829501E8(int param_1)
+uint fn_829501E8(int param_1)
 
 {
   uint uVar1;
   int iVar2;
   uint *puVar3;
-  longlong lVar4;
-  ulonglong uVar5;
+  int lVar4;
+  uint uVar5;
   int iVar6;
   void *pvVar7;
   uint uVar8;
   int *piVar9;
-  ulonglong uVar10;
+  uint uVar10;
   undefined4 auStack_130 [4];
   undefined4 uStack_120;
   undefined4 uStack_11c;

@@ -1,6 +1,6 @@
 extern int fn_822315A0();
 extern int fn_8265CA20();
-extern unsigned int lbl_821CA460;
+extern unsigned int lbl_821CA45C;
 extern unsigned int lbl_8329618C;
 
 
@@ -21,8 +21,8 @@ void fn_82490BE8(unsigned int *param_1)
   if (piVar2 != (int *)0x0) {
     (**(int (***)())(*piVar2 + 0x14))(piVar2,param_1);
   }
-  uVar3 = lbl_821CA460;
-  param_1[0x15] = lbl_821CA460;
+  uVar3 = lbl_821CA45C;
+  param_1[0x15] = lbl_821CA45C;
   if (lbl_8329618C == 0) {
     iVar4 = 0;
   }
@@ -33,7 +33,7 @@ void fn_82490BE8(unsigned int *param_1)
   uVar3 = param_1[0x17];
   if (uVar3 != 0) {
     if (*(int *)(uVar3 + 4) != 0) {
-      fn_822315A0();
+      fn_822315A0(*(int *)(uVar3 + 4));
     }
     fn_8265CA20(uVar3);
   }

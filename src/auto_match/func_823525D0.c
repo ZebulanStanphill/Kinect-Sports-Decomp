@@ -41,7 +41,7 @@ void fn_823525D0(int param_1)
   uchar uVar5;
   char cVar6;
   int iVar4;
-  ulonglong uVar2;
+  uint uVar2;
   bool bVar7;
   int iStack_30;
   void *pvStack_2c;

@@ -29,14 +29,14 @@ extern int fn_82C297F8();
 /* WARNING: Inlined function: __savegprlr_27 */
 /* WARNING: Type propagation algorithm not settling */
 
-ulonglong fn_82C28858(void *param_1,void *param_2)
+uint fn_82C28858(void *param_1,void *param_2)
 
 {
   int iVar1;
   undefined4 *puVar2;
-  ulonglong uVar3;
+  uint uVar3;
   int iVar4;
-  ulonglong uVar5;
+  uint uVar5;
   undefined4 *puStack_50;
   int iStack_4c;
   int aiStack_48 [6];
@@ -48,7 +48,7 @@ ulonglong fn_82C28858(void *param_1,void *param_2)
   iStack_4c = 0;
   aiStack_48[1] = 0;
   uVar3 = fn_82C27A68(param_1,param_2,aiStack_48);
-  if (-1 < (int)uVar3) {
+  if ((int)uVar3 >= 0) {
     if (aiStack_48[0] == 0) {
       uVar3 = 0xffffffff80500009;
     }
@@ -63,7 +63,7 @@ ulonglong fn_82C28858(void *param_1,void *param_2)
       }
       uVar5 = *(ulonglong *)((int)param_2 + 0x10);
       uVar3 = fn_82C280E8((int)param_1,uVar5,&puStack_50,&iStack_4c);
-      if (-1 < (int)uVar3) {
+      if ((int)uVar3 >= 0) {
         if (iStack_4c == 0) {
           iStack_4c = 0;
           puStack_50 = (undefined4 *)0x0;
@@ -79,7 +79,7 @@ ulonglong fn_82C28858(void *param_1,void *param_2)
         else {
           iVar4 = fn_82C27898(param_1,param_2);
           uVar3 = (ulonglong)iVar4;
-          if (-1 < iVar4) {
+          if (iVar4 >= 0) {
             iVar4 = *(int *)((int)param_1 + 0x2c);
             uVar3 = 0;
             puVar2 = *(undefined4 **)(iVar4 + 0x94);
@@ -116,7 +116,7 @@ ulonglong fn_82C28858(void *param_1,void *param_2)
                   *(undefined4 *)(puStack_50[2] + 0xc) = puStack_50[3];
                 }
                 uVar3 = fn_82C10B28((ulonglong)*(uint *)(iVar4 + 0x48),0x1d,&puStack_50);
-              } while (-1 < (int)uVar3);
+              } while ((int)uVar3 >= 0);
             }
           }
         }

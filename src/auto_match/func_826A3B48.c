@@ -40,10 +40,10 @@ void fn_826A3B48(int param_1)
   char cVar7;
   void *pvVar5;
   char *pcVar6;
-  undefined8 uVar3;
+  int uVar3;
   double dVar8;
   undefined1 auStack_40 [8];
-  longlong lStack_38;
+  int lStack_38;
   undefined1 auStack_30 [8];
   undefined4 uStack_28;
   

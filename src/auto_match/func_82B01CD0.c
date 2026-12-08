@@ -169,7 +169,7 @@ LAB_82b02020:
   lVar23 = (uVar19 + 10) * 4 + lVar14;
   uVar24 = uVar19;
   for (uVar20 = uStack_ec; uVar20 != 0; uVar20 = uVar20 - (uVar20 & ~(uVar20 - 1))) {
-    lVar22 = -LZCOUNT(uVar20 & ~(uVar20 - 1));
+    lVar22 = -_CountLeadingZeros(uVar20 & ~(uVar20 - 1));
     iVar7 = fn_82AD1978(lVar14,*(unsigned int *)
                                       ((int)((lVar22 + 0x2aU & 0xffffffff) << 2) + param_3));
     lVar23 = lVar23 + 4;

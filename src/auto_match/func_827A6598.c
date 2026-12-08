@@ -12,10 +12,10 @@ void fn_827A6598(unsigned __int64 param_1,int *param_2,int *param_3)
   unsigned __int64 uVar6;
   
   iVar1 = 0;
-  if ((*(int *)*param_3 != 2) || (iVar1 = 1, 1 < (unsigned int)param_3[1])) {
+  if ((*(int *)*param_3 != 2) || (iVar1 = 1, (unsigned int)param_3[1] >= 2)) {
     piVar4 = (int *)*param_3 + iVar1 * 3;
     iVar1 = *piVar4;
-    if ((iVar1 == 0) || ((iVar1 == 1 && (2 < (unsigned int)piVar4[2])))) {
+    if ((iVar1 == 0) || ((iVar1 == 1 && ((unsigned int)piVar4[2] >= 3)))) {
       uVar5 = (unsigned __int64)(unsigned int)piVar4[1];
       uVar6 = (unsigned __int64)(unsigned int)piVar4[2];
       if (iVar1 == 1) {
@@ -23,7 +23,7 @@ void fn_827A6598(unsigned __int64 param_1,int *param_2,int *param_3)
         uVar6 = uVar6 - 2;
       }
       uVar2 = uVar6;
-      if (3 < (uVar6 & 0xffffffff)) {
+      if ((uVar6 & 0xffffffff) >= 4) {
         uVar2 = 4;
       }
       iVar1 = fn_82790270(uVar5,0xffffffff821adae0,uVar2);
@@ -41,7 +41,7 @@ void fn_827A6598(unsigned __int64 param_1,int *param_2,int *param_3)
       }
       else {
         uVar2 = uVar6;
-        if (5 < (uVar6 & 0xffffffff)) {
+        if ((uVar6 & 0xffffffff) >= 6) {
           uVar2 = 6;
         }
         iVar1 = fn_82790270(uVar5,0xffffffff820116c4,uVar2);
@@ -59,7 +59,7 @@ void fn_827A6598(unsigned __int64 param_1,int *param_2,int *param_3)
         }
         else {
           uVar2 = uVar6;
-          if (4 < (uVar6 & 0xffffffff)) {
+          if ((uVar6 & 0xffffffff) >= 5) {
             uVar2 = 5;
           }
           iVar1 = fn_82790270(uVar5,0xffffffff821adae8,uVar2);
@@ -76,7 +76,7 @@ void fn_827A6598(unsigned __int64 param_1,int *param_2,int *param_3)
             }
           }
           else {
-            if (6 < (uVar6 & 0xffffffff)) {
+            if ((uVar6 & 0xffffffff) >= 7) {
               uVar6 = 7;
             }
             iVar1 = fn_82790270(uVar5,0xffffffff820117a0,uVar6);

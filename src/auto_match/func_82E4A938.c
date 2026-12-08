@@ -19,7 +19,7 @@ unsigned __int64 fn_82E4A938(int param_1,unsigned __int64 param_2,unsigned __int
   if (((param_2 & 0xffffffff) == 0) || ((param_4 & 0xffffffff) == 0)) {
     uVar3 = 0xffffffff80070057;
 LAB_82e4aa80:
-    if (-1 < (int)uVar3) goto LAB_82e4aaa4;
+    if ((int)uVar3 >= 0) goto LAB_82e4aaa4;
   }
   else {
     if (*(int *)(param_1 + 0x9c) == -1) {
@@ -39,12 +39,12 @@ LAB_82e4aa80:
     }
     (**(int (***)())(*piVar1 + 4))(piVar1);
     uVar3 = fn_82E4A178(param_1,param_2,param_3,0,piVar1);
-    if (-1 < (__int64)uVar3) {
+    if ((__int64)uVar3 >= 0) {
       iVar2 = fn_82A29FE0(*(unsigned int *)(param_1 + 0x9c),piVar1[0x12],piVar1[0x13],0,
                                 piVar1 + 1);
       if ((iVar2 == 0) && (iVar2 = thunk_FUN_82a2b798(), iVar2 != 0x3e5)) {
         uVar3 = thunk_FUN_82a2b798();
-        if (0 < (int)uVar3) {
+        if ((int)uVar3 >= 1) {
           uVar3 = uVar3 & 0xffff | 0x80070000;
         }
       }

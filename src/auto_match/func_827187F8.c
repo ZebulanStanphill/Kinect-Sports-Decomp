@@ -28,7 +28,7 @@ extern int fn_82700248();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-undefined8 fn_827187F8(int *param_1,int *param_2,uint *param_3)
+int fn_827187F8(int *param_1,int *param_2,uint *param_3)
 
 {
   int iVar1;
@@ -37,7 +37,7 @@ undefined8 fn_827187F8(int *param_1,int *param_2,uint *param_3)
   int *piVar4;
   char cVar6;
   uint uVar5;
-  longlong lVar7;
+  int lVar7;
   int aiStack_a0 [4];
   undefined4 uStack_90;
   undefined4 uStack_8c;

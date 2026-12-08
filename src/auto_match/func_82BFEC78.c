@@ -22,15 +22,15 @@ unsigned __int64 fn_82BFEC78(int *param_1,unsigned int *param_2)
   param_2[3] = 0;
   aiStack_28 = 0;
   uVar1 = (**(int (***)())(*param_1 + 0x74))(param_1,&piStack_2c);
-  if (-1 < (int)uVar1) {
+  if ((int)uVar1 >= 0) {
     if (piStack_2c != (int *)0x0) {
       uVar1 = (**(int (***)())(*piStack_2c + 0x3c))(piStack_2c,0,&piStack_30,0);
     }
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       if (piStack_30 != (int *)0x0) {
         uVar1 = (**(int (***)())(*piStack_30 + 0x5c))(piStack_30,&aiStack_28);
       }
-      if ((-1 < (int)uVar1) && (aiStack_28 != 0)) {
+      if (((int)uVar1 >= 0) && (aiStack_28 != 0)) {
         uVar2 = fn_828D45F8();
         *param_2 = uVar2;
         uVar2 = fn_823AA370(aiStack_28);

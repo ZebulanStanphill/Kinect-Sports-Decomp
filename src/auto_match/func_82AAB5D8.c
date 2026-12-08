@@ -82,7 +82,7 @@ __int64 fn_82AAB5D8(int param_1)
     lVar21 = 0;
     uVar17 = 0;
     iVar7 = 2;
-    if (0 < iVar14) {
+    if (iVar14 >= 1) {
       do {
         iVar18 = (int)uVar17;
         if (iVar18 == 0) {
@@ -216,7 +216,7 @@ LAB_82aab7a4:
         return lVar5;
       }
       iVar7 = iVar7 + 4;
-    } while (iVar7 < 0x45);
+    } while (iVar7 <= 0x44);
   }
   return lVar5;
 }

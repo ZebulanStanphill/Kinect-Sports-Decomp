@@ -33,7 +33,7 @@ void fn_82DEAB48(int param_1,int *param_2)
   int iVar3;
   int iVar4;
   uint uVar5;
-  ulonglong uVar6;
+  uint uVar6;
   byte abStack_30 [4];
   float afStack_2c [3];
   

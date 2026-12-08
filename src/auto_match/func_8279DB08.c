@@ -40,7 +40,7 @@ void fn_8279DB08(uint *param_1,uint param_2)
   int iVar1;
   int *piVar2;
   bool bVar3;
-  undefined8 uVar4;
+  int uVar4;
   uint uVar5;
   uint uVar6;
   void *pvVar7;

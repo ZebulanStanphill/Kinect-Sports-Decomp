@@ -24,10 +24,10 @@ extern int NtQueryVolumeInformationFile();
 extern int RtlInitAnsiString();
 extern unsigned int lbl_83219B8C;
 
-longlong fn_82A20F98(longlong *param_1)
+int fn_82A20F98(longlong *param_1)
 
 {
-  longlong lVar1;
+  int lVar1;
   undefined4 auStack_60 [2];
   undefined1 auStack_58 [8];
   undefined1 auStack_50 [8];
@@ -35,7 +35,7 @@ longlong fn_82A20F98(longlong *param_1)
   undefined1 *puStack_44;
   undefined4 uStack_40;
   undefined1 auStack_30 [8];
-  longlong lStack_28;
+  int lStack_28;
   int iStack_20;
   int iStack_1c;
   
@@ -44,11 +44,11 @@ longlong fn_82A20F98(longlong *param_1)
   uStack_48 = 0xfffffffd;
   uStack_40 = 0x40;
   lVar1 = NtOpenFile(auStack_60,0x100001,&uStack_48,auStack_50,3,0x800021);
-  if (-1 < lVar1) {
+  if (lVar1 >= 0) {
     lVar1 = NtQueryVolumeInformationFile(auStack_60[0],auStack_50,auStack_30,0x18,3);
     (**(code **)(lbl_83219B8C + 4))(auStack_60[0]);
   }
-  if (-1 < (int)lVar1) {
+  if ((int)lVar1 >= 0) {
     *param_1 = ((longlong)iStack_20 * (longlong)iStack_1c & 0xffffffffU) * lStack_28;
   }
   return lVar1;

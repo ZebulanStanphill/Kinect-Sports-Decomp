@@ -28,19 +28,19 @@ extern int fn_82687F98();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-void fn_826F3210(undefined4 *param_1,ulonglong param_2,undefined8 param_3)
+void fn_826F3210(undefined4 *param_1,uint param_2,int param_3)
 
 {
-  ulonglong uVar1;
+  uint uVar1;
   int iVar2;
   undefined4 *puVar3;
   undefined4 *puVar4;
   uint uVar5;
-  ulonglong uVar6;
+  uint uVar6;
   
   RtlEnterCriticalSection(param_1 + 3);
   uVar1 = param_2 + 0x10 & 0xfffffff0;
-  if ((uint)param_1[1] < uVar1) {
+  if (uVar1 > (uint)param_1[1]) {
     iVar2 = (int)(uVar1 << 3);
     if (param_1[2] == 0) {
       iVar2 = fn_8267B890((void *)*param_1,iVar2);

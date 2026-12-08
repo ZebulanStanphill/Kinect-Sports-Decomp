@@ -51,7 +51,7 @@ unsigned int fn_82B8A4C0(unsigned __int64 param_1,unsigned __int64 param_2,unsig
     do {
       uVar4 = uVar11 & ~(uVar11 - 1);
       uVar11 = uVar11 - uVar4;
-      uVar4 = 0x1f - LZCOUNT((int)uVar4);
+      uVar4 = 0x1f - _CountLeadingZeros((int)uVar4);
       uVar2 = (unsigned int)((uVar4 & 0xffffffff) << 1);
       uVar6 = uVar6 & ~(3 << (uVar8 & 0x3f)) | (int)uVar4 << (uVar8 & 0x3f);
       uVar10 = uVar10 & ~(3 << (uVar2 & 0x3e)) | iVar5 << (uVar2 & 0x3e);

@@ -38,16 +38,12 @@ void fn_8246EC90(int param_1,undefined8 param_2,undefined4 param_3,undefined4 pa
   unsigned int stack0x0000002c = 0;
 
   void *pvVar1;
-  undefined4 uStack00000024;
-  undefined4 uStack0000002c;
   int iStack_40;
   void *pvStack_3c;
   undefined1 auStack_38 [4];
   void *pvStack_34;
   
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
-  fn_824713F8(&iStack_40,param_2,&stack0x00000024,&stack0x0000002c);
+  fn_824713F8(&iStack_40,param_2,&param_3,&param_4);
   fn_82469C10(iStack_40,**(int **)(param_1 + 0x90));
   fn_82469CD8(iStack_40,*(int *)(*(int *)(param_1 + 0x90) + 0x14));
   pvVar1 = fn_82365BD8(auStack_38,&iStack_40);

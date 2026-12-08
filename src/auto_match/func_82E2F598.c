@@ -36,7 +36,7 @@ undefined8 fn_82E2F598(int param_1,uint param_2,undefined2 *param_3,undefined4 *
   
   uVar4 = 0;
   apiStack_40[0] = (int *)0x0;
-  if (param_2 < *(uint *)(param_1 + 0xfc)) {
+  if (*(uint *)(param_1 + 0xfc) > param_2) {
     fn_82E50CB8(param_1 + 0x54);
     if (param_4 != (undefined4 *)0x0) {
       *param_4 = 0;

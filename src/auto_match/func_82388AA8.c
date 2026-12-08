@@ -53,12 +53,12 @@ int fn_82388AA8(void *param_1)
   int *piVar3;
   undefined4 uVar4;
   int iVar7;
-  undefined8 uVar5;
+  int uVar5;
   int iVar8;
   int iVar9;
   byte bVar11;
   uint uVar10;
-  longlong lVar6;
+  int lVar6;
   uint uVar12;
   int *piVar13;
   

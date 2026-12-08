@@ -78,9 +78,9 @@ unsigned __int64 fn_8296F968(int param_1)
               , (uVar16 & 2) != 0)) && ((uVar16 & 0x20) == 0)) {
             puVar3 = *(unsigned int **)(*(int *)(iVar21 + 0x48) * 4 + *(int *)(param_1 + 0x18));
             uVar16 = *puVar3;
-            if ((0xfffffff < (uVar16 & 0xf0000000)) && ((uVar16 & 0xf0000000) < 0x40000001)) {
+            if (((uVar16 & 0xf0000000) >= 0x10000000) && ((uVar16 & 0xf0000000) <= 0x40000000)) {
               uVar25 = uVar16 & 0xfff00000;
-              if (uVar25 < 0x11400001) {
+              if (uVar25 <= 0x11400000) {
                 if ((((uVar25 != 0x11400000) && (uVar25 != 0x10f00000)) && (uVar25 != 0x11100000))
                    && (uVar25 != 0x11200000)) {
                   uVar22 = 0x11300000;
@@ -264,7 +264,7 @@ LAB_8296ff44:
   return uVar24;
 code_r0x8296fda4:
   uVar16 = uVar16 + 1;
-  if (1 < uVar16) goto LAB_8296fe74;
+  if (uVar16 >= 2) goto LAB_8296fe74;
   goto LAB_8296fca8;
 LAB_8296ff38:
   uVar24 = (unsigned __int64)(iVar15 == 0);

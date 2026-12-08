@@ -25,8 +25,8 @@ void fn_82B17758(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,u
     if ((uVar2 != 0) && ((*puVar1 & 0xe000000) != 0)) {
       uVar3 = *(unsigned int *)(uVar2 + 8);
       uVar6 = uVar3 >> 7 & 0x7f;
-      if (4 < uVar6) {
-        if ((uVar6 < 9) || (uVar6 == 0x37)) {
+      if (uVar6 >= 5) {
+        if ((uVar6 <= 8) || (uVar6 == 0x37)) {
 LAB_82b17810:
           fn_82B837F8(param_1,param_2,puVar1,param_3,param_4,param_5);
         }

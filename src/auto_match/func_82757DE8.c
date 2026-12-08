@@ -36,7 +36,7 @@ void fn_82757DE8(void *param_1,void *param_2)
   bool bVar3;
   bool bVar4;
   uint uVar5;
-  ulonglong uVar6;
+  uint uVar6;
   int iVar7;
   int iVar8;
   int iVar9;
@@ -44,7 +44,7 @@ void fn_82757DE8(void *param_1,void *param_2)
   double dVar11;
   void *pvStack_c0;
   int iStack_bc;
-  longlong lStack_b8;
+  int lStack_b8;
   ushort *puStack_b0;
   ushort *puStack_ac;
   int iStack_64;

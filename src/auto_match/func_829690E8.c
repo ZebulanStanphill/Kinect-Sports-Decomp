@@ -63,8 +63,8 @@ unsigned __int64 fn_829690E8(int param_1)
           *puVar2 = 0;
         }
         else {
-          if (((uVar5 < uVar1) && (0xfffffff < (uVar14 & 0xf0000000))) &&
-             ((uVar14 & 0xf0000000) < 0x40000001)) {
+          if (((uVar5 < uVar1) && ((uVar14 & 0xf0000000) >= 0x10000000)) &&
+             ((uVar14 & 0xf0000000) <= 0x40000000)) {
             uVar12 = 0;
             uVar7 = 0;
             uVar4 = (unsigned __int64)puVar2[1] / ((unsigned __int64)uVar14 & 0xfffff);
@@ -95,7 +95,7 @@ unsigned __int64 fn_829690E8(int param_1)
             }
             uVar14 = 1;
             uVar7 = uVar12;
-            if (1 < uVar4) {
+            if (uVar4 >= 2) {
               do {
                 lVar15 = 0;
                 uVar19 = uVar12;

@@ -29,7 +29,7 @@ extern void fn_82D01108();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-undefined8 fn_82CF7DA0(int param_1,int *param_2)
+int fn_82CF7DA0(int param_1,int *param_2)
 
 {
   int *piVar1;
@@ -38,7 +38,7 @@ undefined8 fn_82CF7DA0(int param_1,int *param_2)
   int iVar5;
   int iVar6;
   int iVar7;
-  ulonglong uVar4;
+  uint uVar4;
   int *piVar8;
   undefined4 *puVar9;
   undefined4 *puVar10;

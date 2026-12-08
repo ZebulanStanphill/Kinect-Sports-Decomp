@@ -33,10 +33,8 @@ undefined4 * fn_826CDA28(int param_1,undefined4 param_2)
   undefined4 uVar1;
   undefined4 *puVar2;
   uint uVar3;
-  undefined4 uStack0000001c;
   undefined4 *apuStack_30 [2];
   
-  uStack0000001c = param_2;
   puVar2 = (undefined4 *)fn_826CBCB0();
   if (puVar2 == (undefined4 *)0x0) {
     puVar2 = (undefined4 *)0x0;
@@ -49,7 +47,7 @@ undefined4 * fn_826CDA28(int param_1,undefined4 param_2)
     *(undefined4 **)(param_1 + 0x24) = puVar2;
     puVar2[3] = param_2;
     apuStack_30[0] = puVar2;
-    uVar3 = fn_826C8E20((void *)(param_1 + 0x14),0,*(int *)(param_1 + 0x18),&stack0x0000001c,
+    uVar3 = fn_826C8E20((void *)(param_1 + 0x14),0,*(int *)(param_1 + 0x18),&param_2,
                         -0x7d93ae70);
     fn_826CD7D0((void *)(param_1 + 0x14),uVar3,apuStack_30);
   }

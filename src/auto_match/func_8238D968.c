@@ -23,23 +23,23 @@ extern void fn_82359698();
 extern int fn_82372A58();
 extern int fn_8238DA08();
 
-void fn_8238D968(double param_1,int param_2)
+void fn_8238D968(int param_1,float param_2)
 
 {
   float fVar1;
   void *pvVar2;
   int iVar3;
   
-  pvVar2 = *(void **)(param_2 + 8);
+  pvVar2 = *(void **)(param_1 + 8);
   fn_8238DA08();
-  if (*(float *)(param_2 + 0xc) <= *(float *)((int)pvVar2 + 0x9a0)) {
+  if (*(float *)(param_1 + 0xc) <= *(float *)((int)pvVar2 + 0x9a0)) {
     *(undefined4 *)((int)pvVar2 + 0x9a8) = 0x3f800000;
     *(float *)((int)pvVar2 + 0x9a4) = 1.0 / *(float *)((int)pvVar2 + 0x9a0);
   }
-  fVar1 = (float)((double)*(float *)(param_2 + 0xc) - param_1);
-  *(float *)(param_2 + 0xc) = fVar1;
-  if (fVar1 <= 0.0) {
-    iVar3 = fn_82372A58(*(void **)(param_2 + 8));
+  fVar1 = (float)((double)*(float *)(param_1 + 0xc) - param_2);
+  *(float *)(param_1 + 0xc) = fVar1;
+  if (0.0 >= fVar1) {
+    iVar3 = fn_82372A58(*(void **)(param_1 + 8));
     fn_82359698(pvVar2,iVar3);
   }
   return;

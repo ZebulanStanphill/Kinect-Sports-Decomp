@@ -38,7 +38,7 @@ extern void fn_82F63108();
 
 /* WARNING: Inlined function: __savegprlr_16 */
 
-void fn_828CAC20(longlong param_1,int param_2)
+void fn_828CAC20(uint param_1,int param_2)
 
 {
   int *piVar1;
@@ -46,22 +46,22 @@ void fn_828CAC20(longlong param_1,int param_2)
   int iVar3;
   int iVar4;
   uint uVar7;
-  longlong lVar5;
+  uint lVar5;
   uint uVar8;
   void *pvVar9;
   char cVar14;
   int *piVar10;
   int *piVar11;
-  undefined8 uVar6;
+  uint uVar6;
   longlong *plVar12;
   int iVar13;
   longlong *plVar15;
   undefined8 *puVar17;
   uint *puVar18;
-  longlong lVar16;
+  uint lVar16;
   int iVar19;
   int iVar20;
-  ulonglong uVar21;
+  uint uVar21;
   uint uVar22;
   float fVar23;
   uint uStack_d0;
@@ -70,7 +70,7 @@ void fn_828CAC20(longlong param_1,int param_2)
   int iStack_c4;
   uint uStack_c0;
   uint uStack_bc;
-  undefined8 uStack_b8;
+  uint uStack_b8;
   undefined1 auStack_b0 [16];
   int iStack_a0;
   int iStack_9c;

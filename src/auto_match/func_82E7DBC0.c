@@ -57,11 +57,11 @@ __int64 fn_82E7DBC0(unsigned __int64 param_1,int *param_2)
   fn_82EF19C0(auStack_170);
   iVar2 = fn_82E7C920(param_1,&piStack_178);
   piVar1 = piStack_178;
-  if (-1 < iVar2) {
+  if (iVar2 >= 0) {
     lVar6 = fn_82EF2C18(piStack_178,&uStack_18c);
-    if (-1 < lVar6) {
+    if (lVar6 >= 0) {
       lVar6 = fn_82EF1A70(auStack_4c,uStack_18c);
-      if (-1 < lVar6) {
+      if (lVar6 >= 0) {
         if (uStack_18c != 0) {
           do {
             lVar6 = fn_82EF3718(piVar1,uVar5,&uStack_18e,&uStack_180,&uStack_184,&uStack_174,

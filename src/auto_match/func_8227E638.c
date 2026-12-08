@@ -24,7 +24,7 @@ extern int fn_8227F728();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_8227E638(int param_1,int param_2,undefined8 param_3,undefined4 *param_4)
+void fn_8227E638(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   void *pvVar1;
@@ -34,7 +34,7 @@ void fn_8227E638(int param_1,int param_2,undefined8 param_3,undefined4 *param_4)
   bool bVar5;
   int iVar6;
   int iVar7;
-  ulonglong uVar8;
+  uint uVar8;
   int *piVar9;
   uint uVar10;
   undefined4 *puVar11;

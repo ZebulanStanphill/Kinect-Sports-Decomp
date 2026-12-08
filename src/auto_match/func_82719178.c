@@ -33,7 +33,7 @@ extern int fn_827167C8();
 
 /* WARNING: Inlined function: __savegprlr_17 */
 
-undefined8 fn_82719178(int *param_1,int *param_2)
+int fn_82719178(int *param_1,int *param_2)
 
 {
   uint uVar1;
@@ -44,15 +44,15 @@ undefined8 fn_82719178(int *param_1,int *param_2)
   int iVar6;
   void *pvVar7;
   char cVar10;
-  longlong lVar3;
+  int lVar3;
   int iVar8;
   uint uVar11;
-  undefined8 uVar12;
+  int uVar12;
   uint uVar13;
   uint uVar14;
   uint uVar15;
-  ulonglong uVar16;
-  ulonglong uVar17;
+  uint uVar16;
+  uint uVar17;
   int iVar18;
   int aiStack_b0 [4];
   undefined1 auStack_a0 [20];
@@ -101,7 +101,7 @@ LAB_82719218:
       lVar3 = -(ulonglong)(iVar8 != 0x4000);
     }
     piVar4 = *(int **)(param_1[0x27] + 0x10);
-    (**(code **)(*piVar4 + 4))(piVar4,param_1,lVar3);
+    (*(code *)(*piVar4 + 4))(piVar4,param_1,lVar3);
   }
   iVar8 = *param_2;
   uVar14 = 0;
@@ -141,7 +141,7 @@ LAB_82719218:
       uVar11 = uVar1 & uVar14;
       if ((CONCAT44(uVar11,uVar11) != 0) ||
          ((0 < (int)uVar13 && (((int)uVar1 >> 9 & 0x7fU) == uVar13)))) {
-        iVar5 = (**(code **)(*piVar4 + 0x5c))(piVar4);
+        iVar5 = (*(code *)(*piVar4 + 0x5c))(piVar4);
         uVar17 = (ulonglong)*(uint *)(*(int *)(param_1[0x27] + 0x24) + iVar8 + 8);
         if (uVar17 != 0) {
           iVar18 = 0;
@@ -180,16 +180,16 @@ LAB_82719218:
     } while (uVar15 < *(uint *)(param_1[0x27] + 0x28));
   }
 LAB_8271948c:
-  uVar17 = (**(code **)(*param_1 + 0x5c))(param_1);
+  uVar17 = (*(code *)(*param_1 + 0x5c))(param_1);
   if ((uVar17 & 0xffffffff) != 0) {
     fn_826A76D0(aiStack_b0,param_2,uVar17 + 0x78);
     if (*(int *)(aiStack_b0[0] + 0x10) != 0) {
       auStack_a0[0] = 0;
-      cVar10 = (**(code **)(param_1[0x1a] + 0x2c))
+      cVar10 = (*(code *)(param_1[0x1a] + 0x2c))
                          (param_1 + 0x1a,uVar17 + 0x78,aiStack_b0,auStack_a0);
       if (cVar10 != '\0') {
         uVar12 = 1;
-        lVar3 = (**(code **)(*param_1 + 0x40))(param_1);
+        lVar3 = (*(code *)(*param_1 + 0x40))(param_1);
         iVar8 = fn_82700248(lVar3 + 0xa2c,4);
         if (iVar8 != 0) {
           iVar5 = *param_2;

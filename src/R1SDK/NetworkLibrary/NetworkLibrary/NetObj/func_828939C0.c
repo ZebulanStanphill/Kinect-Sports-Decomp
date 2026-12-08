@@ -46,7 +46,7 @@ extern void fn_829E53B0();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_828939C0(int param_1,undefined8 param_2,void *param_3,int param_4)
+void fn_828939C0(int param_1,int param_2,void *param_3,int param_4)
 
 {
   bool bVar1;
@@ -54,8 +54,8 @@ void fn_828939C0(int param_1,undefined8 param_2,void *param_3,int param_4)
   uint uVar5;
   uint uVar6;
   void *pvVar7;
-  ulonglong uVar3;
-  undefined8 uVar4;
+  uint uVar3;
+  int uVar4;
   undefined4 *puVar8;
   int *piVar9;
   int iVar10;

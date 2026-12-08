@@ -23,7 +23,7 @@ extern unsigned int fn_822ABA88();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_8238D3A0(int *param_1,ulonglong param_2)
+void fn_8238D3A0(int *param_1,uint param_2)
 
 {
   int iVar1;
@@ -31,7 +31,7 @@ void fn_8238D3A0(int *param_1,ulonglong param_2)
   uint uVar3;
   uint uVar4;
   int iVar5;
-  ulonglong uVar6;
+  uint uVar6;
   double dVar7;
   
   iVar1 = param_1[2];

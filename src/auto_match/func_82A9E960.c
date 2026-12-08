@@ -43,13 +43,13 @@ extern int memset();
 /* WARNING: Inlined function: __savegprlr_14 */
 /* WARNING: Inlined function: __restgprlr_14 */
 
-void fn_82A9E960(void *param_1,undefined8 param_2)
+void fn_82A9E960(void *param_1,int param_2)
 
 {
   uint uVar1;
   void *pvVar2;
   char *pcVar3;
-  ulonglong uVar4;
+  uint uVar4;
   char *pcVar5;
   undefined1 uStack_b0;
   undefined1 auStack_af [23];

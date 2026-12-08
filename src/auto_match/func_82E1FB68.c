@@ -27,7 +27,7 @@ extern int fn_82F66368();
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-undefined8 fn_82E1FB68(void *param_1,ulonglong param_2)
+int fn_82E1FB68(void *param_1,uint param_2)
 
 {
   char cVar1;

@@ -45,7 +45,7 @@ int fn_82C29D30(undefined8 param_1,longlong *param_2)
   iStack_3c = 0;
   aiStack_38[1] = 0;
   iVar2 = fn_82C27A68(param_1,param_2,&iStack_40);
-  if (-1 < iVar2) {
+  if (iVar2 >= 0) {
     if (iStack_40 == 0) {
       iVar2 = -0x7faffff7;
     }
@@ -60,7 +60,7 @@ int fn_82C29D30(undefined8 param_1,longlong *param_2)
       }
       pvVar3 = (void *)param_1;
       iVar2 = fn_82C297F8(pvVar3,param_2[2],aiStack_38,&iStack_3c);
-      if (-1 < iVar2) {
+      if (iVar2 >= 0) {
         if (iStack_3c == 0) {
           iVar2 = -0x7faffff8;
         }
@@ -69,7 +69,7 @@ int fn_82C29D30(undefined8 param_1,longlong *param_2)
           uVar1 = *(uint *)(param_2 + 3);
           lVar4 = *param_2;
           iVar2 = fn_82C28FC8(pvVar3,param_2);
-          if (-1 < iVar2) {
+          if (iVar2 >= 0) {
             iVar2 = fn_82C29268(pvVar3,(ulonglong)uVar1 + lVar4);
           }
         }

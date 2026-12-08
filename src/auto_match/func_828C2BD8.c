@@ -33,7 +33,7 @@ extern int fn_828ED480();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-longlong fn_828C2BD8(int param_1,int param_2,undefined8 param_3,undefined8 param_4)
+int fn_828C2BD8(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -48,9 +48,9 @@ longlong fn_828C2BD8(int param_1,int param_2,undefined8 param_3,undefined8 param
   uint uVar9;
   int iVar11;
   int iVar12;
-  longlong lVar13;
+  int lVar13;
   uint uVar14;
-  longlong lVar15;
+  int lVar15;
   int iStack_70;
   void *pvStack_6c;
   int iStack_68;

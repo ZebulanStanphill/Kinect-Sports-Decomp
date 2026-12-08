@@ -22,7 +22,7 @@ typedef int code();
 extern int fn_82752CD8();
 extern int fn_827537C8();
 
-int fn_827538F8(int *param_1,undefined8 param_2)
+int fn_827538F8(uint *param_1,undefined8 param_2)
 
 {
   uint uVar1;

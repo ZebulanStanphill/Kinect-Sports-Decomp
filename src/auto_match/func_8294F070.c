@@ -36,7 +36,7 @@ extern int memset();
 /* WARNING: Inlined function: __savegprlr_14 */
 /* WARNING: Inlined function: __restgprlr_14 */
 
-ulonglong fn_8294F070(int param_1)
+uint fn_8294F070(int param_1)
 
 {
   bool bVar1;
@@ -49,10 +49,10 @@ ulonglong fn_8294F070(int param_1)
   bool bVar8;
   bool bVar9;
   bool bVar10;
-  ulonglong uVar11;
+  uint uVar11;
   int iVar13;
   undefined4 *puVar14;
-  longlong lVar12;
+  int lVar12;
   int iVar15;
   int iVar16;
   void *pvVar17;
@@ -78,7 +78,7 @@ ulonglong fn_8294F070(int param_1)
   undefined4 uStack_28c;
   undefined4 uStack_288;
   undefined4 uStack_284;
-  ulonglong uStack_280;
+  uint uStack_280;
   int aiStack_270 [16];
   undefined1 auStack_230 [64];
   int aiStack_1f0 [4];

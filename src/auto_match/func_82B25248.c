@@ -15,7 +15,7 @@ void fn_82B25248(unsigned __int64 param_1,int param_2,unsigned int *param_3)
   if ((param_3[1] & 1) == 0) {
     uVar2 = *param_3 & 0xfffffffe;
     iVar3 = uVar2 - 4;
-    if ((iVar3 != 0) && (*(int *)(uVar2 + 4) + 1U <= *(unsigned int *)(uVar2 + 8))) goto LAB_82b252b0;
+    if ((iVar3 != 0) && (*(unsigned int *)(uVar2 + 8) >= *(int *)(uVar2 + 4) + 1U)) goto LAB_82b252b0;
   }
   iVar3 = fn_82AD6090(param_3,1);
 LAB_82b252b0:

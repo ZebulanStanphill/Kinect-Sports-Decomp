@@ -44,7 +44,7 @@ void fn_83049560(void *param_1,undefined4 *param_2)
   uchar uVar5;
   int iVar6;
   uint uVar8;
-  ulonglong uVar7;
+  uint uVar7;
   undefined4 uVar9;
   byte abStack_50 [4];
   uint auStack_4c [3];

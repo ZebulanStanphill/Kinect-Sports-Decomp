@@ -26,12 +26,12 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-longlong fn_82F60308(longlong param_1)
+int fn_82F60308(int param_1)
 
 {
   int *piVar1;
   int iVar2;
-  longlong lVar3;
+  int lVar3;
   uint uVar4;
   int iVar5;
   
@@ -45,7 +45,7 @@ longlong fn_82F60308(longlong param_1)
     fn_82F60C60((int)lVar3);
     if (-1 < lVar3) {
       uVar4 = 0;
-      if (*(int *)(iVar2 + 0xc) != 0) {
+      if (*(int *)(iVar2 + 0xc) > 0) {
         iVar5 = 0;
         do {
           piVar1 = *(int **)(*(int *)(iVar2 + 0x1c) + iVar5);

@@ -31,7 +31,7 @@ extern unsigned int lbl_821AE1F0;
 void fn_82326020(int param_1,undefined4 param_2)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   undefined *puStack_b0;
   code *pcStack_ac;
   undefined4 uStack_a8;

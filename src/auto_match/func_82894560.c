@@ -28,10 +28,10 @@ void fn_82894560(int *param_1,unsigned __int64 param_2,__int64 param_3,unsigned 
   piVar5 = (int *)fn_8289F350(param_1[4],param_5);
   fn_8289F2E0(param_1[4],param_4);
   uVar7 = param_3 - (unsigned __int64)*(unsigned char *)(param_1 + 0x17);
-  if (0xff < (uVar7 & 0xffffffff)) {
+  if ((uVar7 & 0xffffffff) >= 0x100) {
     uVar7 = uVar7 + 0x100;
   }
-  if ((uVar7 == 0) || (bVar2 = true, 0x7f < (uVar7 & 0xffffffff))) {
+  if ((uVar7 == 0) || (bVar2 = true, (uVar7 & 0xffffffff) >= 0x80)) {
     bVar2 = false;
   }
   if ((!bVar2) || (bVar2 = true, piVar5 == (int *)0x0)) {

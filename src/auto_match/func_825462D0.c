@@ -32,7 +32,7 @@ void fn_825462D0(int param_1,int param_2)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  int uVar2;
   undefined1 auStack_30 [16];
   
   uVar2 = fn_825443D8(param_2);

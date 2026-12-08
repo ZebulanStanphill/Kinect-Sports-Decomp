@@ -16,7 +16,7 @@ unsigned __int64 fn_82940910(int *param_1)
   puVar6 = (unsigned int *)param_1[0x41];
   if (param_1[0x23] == *(int *)(*(int *)(*(int *)puVar6[4] * 4 + param_1[5]) + 4)) {
     uVar3 = (**(int (***)())(*param_1 + 0x240))();
-    if (-1 < (int)uVar3) {
+    if ((int)uVar3 >= 0) {
       uVar3 = fn_8295F950(param_1,0x2e,0);
     }
   }
@@ -59,7 +59,7 @@ unsigned __int64 fn_82940910(int *param_1)
       } while (uVar5 < puVar6[3]);
     }
     uVar3 = (**(int (***)())(*param_1 + 0x23c))(param_1,0,*puVar6 & 0xfffff,0);
-    if (-1 < (int)uVar3) {
+    if ((int)uVar3 >= 0) {
       uVar3 = fn_8295FF50(param_1);
     }
   }

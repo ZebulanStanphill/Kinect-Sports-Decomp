@@ -24,7 +24,7 @@ extern int fn_82975BB8();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-undefined8 fn_82959E40(int param_1,uint *param_2)
+int fn_82959E40(int param_1,uint *param_2)
 
 {
   bool bVar1;
@@ -33,9 +33,9 @@ undefined8 fn_82959E40(int param_1,uint *param_2)
   uint *puVar4;
   uint *puVar5;
   int iVar6;
-  undefined8 uVar7;
+  int uVar7;
   int *piVar8;
-  undefined8 uVar9;
+  int uVar9;
   int *piVar10;
   uint uVar11;
   int *piVar12;

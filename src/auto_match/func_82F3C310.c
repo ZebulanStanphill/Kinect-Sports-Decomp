@@ -24,7 +24,7 @@ typedef int code();
 undefined8 fn_82F3C310(int param_1,undefined8 *param_2,longlong *param_3)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   int aiStack_30 [2];
   longlong lStack_28;
   
@@ -36,7 +36,7 @@ undefined8 fn_82F3C310(int param_1,undefined8 *param_2,longlong *param_3)
     aiStack_30[0] = 0;
     uVar1 = (**(code **)(**(int **)(param_1 + 0x54) + 0xc))
                       (*(int **)(param_1 + 0x54),0xffffffff8202e618,aiStack_30);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       if (aiStack_30[0] == 0) {
         lStack_28 = *(longlong *)(param_1 + 0x20);
       }

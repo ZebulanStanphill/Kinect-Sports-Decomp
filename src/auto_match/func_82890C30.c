@@ -42,8 +42,8 @@ void fn_82890C30(int *param_1,char param_2,int param_3,uint param_4,int *param_5
   int *piVar4;
   uint uVar5;
   undefined4 *puVar6;
-  ulonglong uVar2;
-  undefined8 uVar3;
+  uint uVar2;
+  int uVar3;
   int iVar7;
   undefined1 auStack_70 [16];
   int aiStack_60 [5];
@@ -54,7 +54,7 @@ void fn_82890C30(int *param_1,char param_2,int param_3,uint param_4,int *param_5
     if (param_2 == '\0') {
       uVar5 = fn_8240D928((int)piVar4);
       puVar6 = (undefined4 *)fn_8288DF40(auStack_70,param_1 + 0xf,uVar5);
-      if ((1 << (puVar6[1] & 0x3f) & *(uint *)*puVar6) == 0) {
+      if ((1 << puVar6[1] & *(uint *)*puVar6) == 0) {
         uVar2 = (**(code **)(*piVar4 + 0xc))(piVar4);
         uVar5 = fn_82A4AAA8((int)(void *)uVar2);
         if (uVar5 == 1) {
@@ -66,7 +66,7 @@ void fn_82890C30(int *param_1,char param_2,int param_3,uint param_4,int *param_5
     else if (*(byte *)(param_1 + 0x17) == param_4) {
       uVar5 = fn_8240D928((int)piVar4);
       puVar6 = (undefined4 *)fn_8288DF40(auStack_70,param_1 + 0xf,uVar5);
-      if ((1 << (puVar6[1] & 0x3f) & *(uint *)*puVar6) == 0) {
+      if ((1 << puVar6[1] & *(uint *)*puVar6) == 0) {
         (**(code **)(*param_1 + 8))(param_1);
         uVar2 = 0;
         uVar5 = param_5[1] - *param_5 >> 2;

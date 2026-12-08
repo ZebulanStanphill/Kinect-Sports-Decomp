@@ -24,7 +24,7 @@ extern int trapWord();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-int fn_82A78518(void *param_1,undefined8 param_2)
+int fn_82A78518(void *param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -53,13 +53,13 @@ int fn_82A78518(void *param_1,undefined8 param_2)
   }
   (**(code **)(**(int **)((int)param_1 + 0xfc) + 0x24))();
   iVar4 = fn_82A77860(param_1);
-  if (-1 < iVar4) {
+  if (iVar4 >= 0) {
     piVar3 = *(int **)((int)param_1 + 0x108);
     iVar4 = 0;
     if (piVar3 != (int *)0x0) {
       iVar4 = (**(code **)(*piVar3 + 0x10))(piVar3,param_2);
     }
-    if (-1 < iVar4) {
+    if (iVar4 >= 0) {
       return iVar4;
     }
   }

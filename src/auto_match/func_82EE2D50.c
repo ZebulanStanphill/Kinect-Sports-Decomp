@@ -26,12 +26,12 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-undefined8 fn_82EE2D50(uint *param_1,ulonglong param_2,uint param_3)
+int fn_82EE2D50(uint *param_1,uint param_2,uint param_3)
 
 {
   uint uVar1;
-  longlong lVar2;
-  ulonglong uVar3;
+  int lVar2;
+  uint uVar3;
   
   if (param_3 != 0xffffffff) {
     param_1[3] = param_3;

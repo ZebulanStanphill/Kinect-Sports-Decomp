@@ -23,15 +23,15 @@ extern int fn_82BD7F18();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_82BD7B10(int param_1,longlong param_2,ulonglong param_3)
+int fn_82BD7B10(int param_1,int param_2,uint param_3)
 
 {
   code *pcVar1;
   bool bVar2;
   int *piVar3;
   uint uVar4;
-  undefined8 uVar5;
-  ulonglong uVar6;
+  int uVar5;
+  uint uVar6;
   
   uVar5 = 0;
   piVar3 = (int *)(param_1 + 0x10);

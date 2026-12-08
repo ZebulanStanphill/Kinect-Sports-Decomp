@@ -3,7 +3,7 @@ extern int fn_82508078();
 extern unsigned int ltcg_pool_0_0f;
 
 
-void fn_823A57A8(double param_1,int param_2)
+void fn_823A57A8(int param_1,float param_2)
 
 {
   float fVar1;
@@ -18,8 +18,8 @@ void fn_823A57A8(double param_1,int param_2)
   unsigned int uVar10;
   
   fVar7 = ltcg_pool_0_0f;
-  iVar4 = *(int *)(param_2 + 8);
-  fVar1 = (float)((double)*(float *)(iVar4 + 0x204) + param_1);
+  iVar4 = *(int *)(param_1 + 8);
+  fVar1 = (float)((double)*(float *)(iVar4 + 0x204) + param_2);
   *(float *)(iVar4 + 0x204) = fVar1;
   if (fVar1 <= fVar7) {
     return;
@@ -32,7 +32,7 @@ void fn_823A57A8(double param_1,int param_2)
   if (((int)uVar2 <= (int)uVar3) || (uVar9 = uVar2, uVar10 = uVar3, (int)uVar2 <= (int)uVar3)) {
     uVar10 = uVar2;
   }
-  iVar4 = *(int *)(param_2 + 8);
+  iVar4 = *(int *)(param_1 + 8);
   if (((uVar9 - uVar10 < *(unsigned int *)(iVar4 + 0x284)) && (*(unsigned int *)(iVar4 + 0x288) < uVar3)) &&
      (uVar3 < *(unsigned int *)(iVar4 + 0x28c))) {
     if (*(int *)(iVar4 + 0x178) != 0) goto LAB_823a58c0;
@@ -45,7 +45,7 @@ void fn_823A57A8(double param_1,int param_2)
   }
   fn_82508078(*(unsigned int *)(iVar4 + 0xa4),uVar8,0);
 LAB_823a58c0:
-  fn_82359698(*(unsigned int *)(param_2 + 8),5);
+  fn_82359698(*(unsigned int *)(param_1 + 8),5);
   return;
 }
 

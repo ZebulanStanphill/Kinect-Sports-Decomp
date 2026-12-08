@@ -21,7 +21,7 @@ typedef int code();
 
 extern int fn_82F655D8();
 
-void fn_82E94250(double param_1,int param_2,undefined8 param_3,int param_4)
+void fn_82E94250(int param_1,undefined8 param_2,int param_3,float param_4)
 
 {
   undefined4 uVar1;
@@ -35,71 +35,71 @@ void fn_82E94250(double param_1,int param_2,undefined8 param_3,int param_4)
   float fVar9;
   double dVar10;
   
-  iVar2 = *(int *)(param_2 + 0x7858);
-  if (param_4 == iVar2) {
+  iVar2 = *(int *)(param_1 + 0x7858);
+  if (param_3 == iVar2) {
     return;
   }
-  uVar1 = *(undefined4 *)(param_2 + 0x7860);
-  *(float *)(param_2 + 0x7860) = (float)param_1;
-  *(int *)(param_2 + 0x7858) = param_4;
-  *(undefined4 *)(param_2 + 0x7864) = uVar1;
-  *(int *)(param_2 + 0x785c) = iVar2;
-  if (*(int *)(param_2 + 0x7814) != 0) {
-    if (((*(int *)(param_2 + 0x77e8) != 0) && (*(int *)(param_2 + 0x781c) != 0)) &&
-       (*(int *)(param_2 + 0x77f0) != 0)) {
-      dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_2 + 0x77d8) /
-                                   (double)(longlong)*(int *)(param_2 + 0x77cc),
-                                   *(double *)(param_2 + 0x77e0) - 1.0);
-      *(float *)(param_2 + 0x7864) =
-           (float)(dVar10 * (double)*(float *)(param_2 + 0x7864) +
-                  (*(double *)(param_2 + 0x7830) - *(double *)(param_2 + 0x7838)) *
-                  *(double *)(param_2 + 0x7850));
+  uVar1 = *(undefined4 *)(param_1 + 0x7860);
+  *(float *)(param_1 + 0x7860) = (float)param_4;
+  *(int *)(param_1 + 0x7858) = param_3;
+  *(undefined4 *)(param_1 + 0x7864) = uVar1;
+  *(int *)(param_1 + 0x785c) = iVar2;
+  if (*(int *)(param_1 + 0x7814) != 0) {
+    if (((*(int *)(param_1 + 0x77e8) != 0) && (*(int *)(param_1 + 0x781c) != 0)) &&
+       (*(int *)(param_1 + 0x77f0) != 0)) {
+      dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_1 + 0x77d8) /
+                                   (double)(longlong)*(int *)(param_1 + 0x77cc),
+                                   *(double *)(param_1 + 0x77e0) - 1.0);
+      *(float *)(param_1 + 0x7864) =
+           (float)(dVar10 * (double)*(float *)(param_1 + 0x7864) +
+                  (*(double *)(param_1 + 0x7830) - *(double *)(param_1 + 0x7838)) *
+                  *(double *)(param_1 + 0x7850));
       goto LAB_82e943bc;
     }
-    if ((*(int *)(param_2 + 0x7814) != 0) && (*(int *)(param_2 + 0x781c) != 0)) {
-      *(float *)(param_2 + 0x7864) =
-           (float)((*(double *)(param_2 + 0x7830) - *(double *)(param_2 + 0x7838)) *
-                   *(double *)(param_2 + 0x7850) + (double)*(float *)(param_2 + 0x7864));
+    if ((*(int *)(param_1 + 0x7814) != 0) && (*(int *)(param_1 + 0x781c) != 0)) {
+      *(float *)(param_1 + 0x7864) =
+           (float)((*(double *)(param_1 + 0x7830) - *(double *)(param_1 + 0x7838)) *
+                   *(double *)(param_1 + 0x7850) + (double)*(float *)(param_1 + 0x7864));
       goto LAB_82e943bc;
     }
   }
-  if ((*(int *)(param_2 + 0x77e8) != 0) && (*(int *)(param_2 + 0x77f0) != 0)) {
-    dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_2 + 0x77d8) /
-                                 (double)(longlong)*(int *)(param_2 + 0x77cc),
-                                 *(double *)(param_2 + 0x77e0) - 1.0);
-    *(float *)(param_2 + 0x7864) = (float)(dVar10 * (double)*(float *)(param_2 + 0x7864));
+  if ((*(int *)(param_1 + 0x77e8) != 0) && (*(int *)(param_1 + 0x77f0) != 0)) {
+    dVar10 = (double)fn_82F655D8((double)(longlong)*(int *)(param_1 + 0x77d8) /
+                                 (double)(longlong)*(int *)(param_1 + 0x77cc),
+                                 *(double *)(param_1 + 0x77e0) - 1.0);
+    *(float *)(param_1 + 0x7864) = (float)(dVar10 * (double)*(float *)(param_1 + 0x7864));
   }
 LAB_82e943bc:
-  if (*(longlong *)(param_2 + 0x2e0) != 1) {
-    iVar2 = *(int *)(param_2 + 0x7858);
-    iVar3 = *(int *)(param_2 + 0x785c);
+  if (*(longlong *)(param_1 + 0x2e0) != 1) {
+    iVar2 = *(int *)(param_1 + 0x7858);
+    iVar3 = *(int *)(param_1 + 0x785c);
     if (iVar2 != iVar3) {
       fVar7 = (float)(longlong)iVar2;
       fVar8 = (float)(longlong)iVar3;
-      fVar4 = fVar7 * fVar7 * *(float *)(param_2 + 0x7860);
-      fVar6 = fVar8 * fVar8 * *(float *)(param_2 + 0x7864);
+      fVar4 = fVar7 * fVar7 * *(float *)(param_1 + 0x7860);
+      fVar6 = fVar8 * fVar8 * *(float *)(param_1 + 0x7864);
       fVar9 = (fVar4 - fVar6) / (float)(longlong)(iVar2 - iVar3);
-      *(float *)(param_2 + 0x7868) = fVar9;
+      *(float *)(param_1 + 0x7868) = fVar9;
       fVar5 = -(fVar9 * fVar7 - fVar4);
-      *(float *)(param_2 + 0x786c) = fVar5;
+      *(float *)(param_1 + 0x786c) = fVar5;
       if (fVar5 < 0.0) {
-        *(undefined4 *)(param_2 + 0x786c) = 0;
-        *(float *)(param_2 + 0x7868) =
-             (fVar8 * *(float *)(param_2 + 0x7864) + fVar7 * *(float *)(param_2 + 0x7860)) * 0.5;
+        *(undefined4 *)(param_1 + 0x786c) = 0;
+        *(float *)(param_1 + 0x7868) =
+             (fVar8 * *(float *)(param_1 + 0x7864) + fVar7 * *(float *)(param_1 + 0x7860)) * 0.5;
         return;
       }
       if (0.0 <= fVar9) {
         return;
       }
-      *(undefined4 *)(param_2 + 0x7868) = 0;
-      *(float *)(param_2 + 0x786c) = (fVar6 + fVar4) * 0.5;
+      *(undefined4 *)(param_1 + 0x7868) = 0;
+      *(float *)(param_1 + 0x786c) = (fVar6 + fVar4) * 0.5;
       return;
     }
   }
-  fVar4 = (float)(longlong)*(int *)(param_2 + 0x7858);
-  fVar4 = (*(float *)(param_2 + 0x7860) * fVar4 * fVar4) /
-          (float)(longlong)(*(int *)(param_2 + 0x7858) + 1);
-  *(float *)(param_2 + 0x786c) = fVar4;
-  *(float *)(param_2 + 0x7868) = fVar4;
+  fVar4 = (float)(longlong)*(int *)(param_1 + 0x7858);
+  fVar4 = (*(float *)(param_1 + 0x7860) * fVar4 * fVar4) /
+          (float)(longlong)(*(int *)(param_1 + 0x7858) + 1);
+  *(float *)(param_1 + 0x786c) = fVar4;
+  *(float *)(param_1 + 0x7868) = fVar4;
   return;
 }

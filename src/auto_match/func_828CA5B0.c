@@ -7,7 +7,7 @@ extern unsigned int uStack_20;
 void fn_828CA5B0(int param_1,unsigned int param_2)
 
 {
-  struct { unsigned int first; int second; } stack_pair_20;
+  struct { unsigned int first; unsigned int second; } stack_pair_20;
 
   
   stack_pair_20.first = param_2;

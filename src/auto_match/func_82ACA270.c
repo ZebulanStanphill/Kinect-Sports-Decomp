@@ -33,7 +33,7 @@ extern void fn_82B8F328();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_82ACA270(ulonglong param_1)
+void fn_82ACA270(uint param_1)
 
 {
   uint *puVar1;
@@ -42,7 +42,7 @@ void fn_82ACA270(ulonglong param_1)
   bool bVar4;
   uint uVar6;
   void *pvVar7;
-  ulonglong uVar5;
+  uint uVar5;
   uint uVar8;
   int iVar9;
   uint *puVar10;

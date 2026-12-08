@@ -22,22 +22,22 @@ typedef int code();
 extern unsigned short fn_8284C850();
 extern unsigned short fn_8284C858();
 
-bool fn_825CAF68(double param_1,double param_2,int param_3)
+bool fn_825CAF68(int param_1,float param_2,float param_3)
 
 {
   int iVar1;
   ushort uVar2;
   ushort uVar3;
-  longlong lVar4;
+  int lVar4;
   int iVar5;
   bool bVar6;
   
-  uVar2 = fn_8284C850(*(int *)(*(int *)(*(int *)(param_3 + 0x54) + 0x88) + 0x14));
-  uVar3 = fn_8284C858(*(int *)(*(int *)(*(int *)(param_3 + 0x54) + 0x88) + 0x14));
-  iVar1 = *(int *)(param_3 + 0x54);
-  lVar4 = (ulonglong)(uint)(int)((double)(longlong)((short)uVar2 + -1) * param_1) +
+  uVar2 = fn_8284C850(*(int *)(*(int *)(*(int *)(param_1 + 0x54) + 0x88) + 0x14));
+  uVar3 = fn_8284C858(*(int *)(*(int *)(*(int *)(param_1 + 0x54) + 0x88) + 0x14));
+  iVar1 = *(int *)(param_1 + 0x54);
+  lVar4 = (ulonglong)(uint)(int)((double)(longlong)((short)uVar2 + -1) * param_2) +
           (longlong)*(int *)(iVar1 + 0xb4) *
-          (longlong)(int)((double)(longlong)((short)uVar3 + -1) * param_2);
+          (longlong)(int)((double)(longlong)((short)uVar3 + -1) * param_3);
   if ((lVar4 < 0) || (iVar5 = (int)lVar4, *(int *)(iVar1 + 0xb8) * *(int *)(iVar1 + 0xb4) <= iVar5))
   {
     bVar6 = false;

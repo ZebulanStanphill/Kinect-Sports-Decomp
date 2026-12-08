@@ -33,9 +33,9 @@ extern int fn_826FA590();
 void fn_826E2D78(int param_1)
 
 {
-  longlong lVar1;
+  int lVar1;
   uchar uVar3;
-  longlong lVar2;
+  int lVar2;
   int iVar4;
   int aiStack_40 [4];
   

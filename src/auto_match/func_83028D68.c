@@ -23,11 +23,11 @@ extern int * fn_83005980();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_83028D68(int *param_1,undefined4 *param_2,ulonglong param_3,undefined8 param_4)
+int fn_83028D68(uint *param_1,undefined4 *param_2,uint param_3,int param_4)
 
 {
   int *piVar2;
-  undefined8 uVar1;
+  int uVar1;
   int iVar3;
   double dVar4;
   

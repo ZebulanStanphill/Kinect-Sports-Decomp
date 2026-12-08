@@ -23,10 +23,10 @@ extern unsigned int lbl_83175B78;
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-ulonglong fn_82C2B468(undefined8 param_1,undefined8 param_2)
+uint fn_82C2B468(int param_1,int param_2)
 
 {
-  ulonglong uVar1;
+  uint uVar1;
   byte bVar2;
   
   bVar2 = 0;
@@ -34,7 +34,7 @@ ulonglong fn_82C2B468(undefined8 param_1,undefined8 param_2)
   do {
     if (*(code **)(&lbl_83175B78)[(char)bVar2] != (code *)0x0) {
       uVar1 = (**(code **)(&lbl_83175B78)[(char)bVar2])(param_1,param_2);
-      if (-1 < (int)uVar1) {
+      if ((int)uVar1 >= 0) {
         return uVar1;
       }
       if ((uVar1 & 0xffffffff) != 0x80500003) {
@@ -42,7 +42,7 @@ ulonglong fn_82C2B468(undefined8 param_1,undefined8 param_2)
       }
     }
     bVar2 = bVar2 + 1;
-    if (1 < bVar2) {
+    if (bVar2 >= 2) {
       return uVar1;
     }
   } while( true );

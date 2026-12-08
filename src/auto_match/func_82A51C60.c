@@ -83,7 +83,7 @@ int fn_82A51C60(int *param_1,uint param_2,int *param_3,int param_4)
     uVar5 = *(uint *)param_1[0xd];
   }
   lVar4 = ((ulonglong)uVar5 & 0x3fffffff) << 2;
-  if (0x3fffffff < uVar5) {
+  if (uVar5 >= 0x40000000) {
     lVar4 = -1;
   }
   iVar1 = fn_82A3FF60(0xffffffff83219d50,lVar4,0x20970002,0);
@@ -113,7 +113,7 @@ int fn_82A51C60(int *param_1,uint param_2,int *param_3,int param_4)
       iVar1 = *(int *)(*(int *)(param_3[1] + 4) + 0x44);
     }
     iVar1 = (**(code **)(*param_1 + 100))(param_1,iVar1);
-    if (-1 < iVar1) {
+    if (iVar1 >= 0) {
       iVar1 = fn_82A51990(param_1,param_3);
       return iVar1;
     }

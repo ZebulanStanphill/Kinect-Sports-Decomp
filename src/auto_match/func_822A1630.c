@@ -20,7 +20,7 @@ typedef int code();
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
 extern unsigned int DAT_831ce90c;
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_82299AC8();
 extern void fn_82299D40();
 extern int fn_82358FD8();
@@ -40,7 +40,7 @@ void fn_822A1630(int param_1,int param_2)
   undefined1 auStack_830 [2056];
   
   iVar1 = param_2 * 4;
-  uVar2 = (uint)LZCOUNT(param_2 + -5) >> 5;
+  uVar2 = (param_2 + -5 == 0);
   dVar4 = (double)DAT_831ce90c;
   if ((*(char **)(&lbl_82193850 + iVar1) == (char *)0x0) ||
      (**(char **)(&lbl_82193850 + iVar1) == '\0')) {

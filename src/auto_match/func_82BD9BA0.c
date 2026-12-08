@@ -25,7 +25,7 @@ extern unsigned int fn_82BD62B8();
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-undefined8 fn_82BD9BA0(int param_1)
+int fn_82BD9BA0(int param_1)
 
 {
   int iVar1;
@@ -34,7 +34,7 @@ undefined8 fn_82BD9BA0(int param_1)
   bool bVar4;
   bool bVar5;
   bool bVar6;
-  undefined8 uVar7;
+  int uVar7;
   uint uVar8;
   uint uVar9;
   int *piVar10;

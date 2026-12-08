@@ -42,7 +42,7 @@ undefined8 fn_82FB96F0(int param_1,int *param_2,undefined8 param_3,int param_4,u
   uVar2 = *(uint *)(param_1 + 0x44);
   if ((ulonglong)uVar2 != 0) {
     iVar1 = (**(code **)(*param_2 + 4))
-                      (param_2,((ulonglong)uVar2 + ((ulonglong)uVar2 & 0x7fffffff) * 2 & 0xfffffff)
+                      (param_2,(uVar2 + (uVar2 & 0x7fffffff) * 2 & 0xfffffff)
                                << 4);
     *(int *)(param_1 + 0x4c) = iVar1;
     if (iVar1 == 0) {

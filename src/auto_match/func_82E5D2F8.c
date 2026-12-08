@@ -49,35 +49,35 @@ int fn_82E5D2F8(int *param_1)
   piStack_50 = (int *)0x0;
   piStack_60 = (int *)0x0;
   iVar1 = (**(code **)*param_1)(param_1,0xffffffff82154c18,&piStack_5c);
-  if (-1 < iVar1) {
+  if (iVar1 >= 0) {
     iStack_4c = 0;
     iVar1 = (**(code **)(*piStack_5c + 0xc))(piStack_5c,0xffffffff821549b8,&iStack_4c);
-    if (-1 < iVar1) {
+    if (iVar1 >= 0) {
       if (iStack_4c == 0) {
-        iVar1 = (**(code **)(*param_1 + 0x1c))(param_1,0xffffffff821549b8,&piStack_60);
+        iVar1 = (**(code **)(*param_1 + 0x1c))(param_1,0x821549b8,&piStack_60);
         if (iVar1 < 0) goto LAB_82e5d548;
         iVar1 = (**(code **)(*piStack_5c + 0x14))(piStack_5c,piStack_60,0);
       }
       else {
         iVar1 = (**(code **)(*piStack_5c + 0x10))(piStack_5c,0xffffffff821549b8,0,&piStack_60);
       }
-      if ((((-1 < iVar1) &&
+      if ((((iVar1 >= 0) &&
            (iVar1 = (**(code **)(*piStack_5c + 0x10))(piStack_5c,0xffffffff820ed018,0,&piStack_58),
-           -1 < iVar1)) &&
-          (iVar1 = (**(code **)*piStack_58)(piStack_58,0xffffffff82154c18,&piStack_54), -1 < iVar1))
+           iVar1 >= 0)) &&
+          (iVar1 = (**(code **)*piStack_58)(piStack_58,0xffffffff82154c18,&piStack_54), iVar1 >= 0))
          && (iVar1 = (**(code **)(*piStack_54 + 0x10))(piStack_54,0xffffffff82154aa8,0,&piStack_50),
-            -1 < iVar1)) {
+            iVar1 >= 0)) {
         uStack_3c = 0;
         uStack_38 = 0;
         uStack_34 = 0;
         iVar1 = fn_82E5C778(piStack_50,auStack_40);
-        if (((-1 < iVar1) &&
+        if (((iVar1 >= 0) &&
             (iVar1 = (**(code **)(*piStack_60 + 0x2c))
-                               (piStack_60,uStack_3c,CONCAT44(uStack_38,uStack_34)), -1 < iVar1)) &&
-           (iVar1 = (**(code **)(*piStack_60 + 0x34))(piStack_60,0), -1 < iVar1)) {
+                               (piStack_60,uStack_3c,CONCAT44(uStack_38,uStack_34)), iVar1 >= 0)) &&
+           (iVar1 = (**(code **)(*piStack_60 + 0x34))(piStack_60,0), iVar1 >= 0)) {
           uStack_48 = 0;
           iVar1 = (**(code **)(*piStack_60 + 0x14))(piStack_60,&uStack_48,0);
-          if (-1 < iVar1) {
+          if (iVar1 >= 0) {
             iVar1 = (**(code **)(*piStack_60 + 0x24))(piStack_60,uStack_48);
           }
         }

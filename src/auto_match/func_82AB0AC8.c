@@ -22,12 +22,12 @@ void fn_82AB0AC8(unsigned int param_1,int *param_2,int param_3)
   unsigned __int64 uVar13;
   
   iVar2 = *(int *)(param_3 + 0x10);
-  if (0xffff01ff < param_1) {
+  if (param_1 >= 0xffff0200) {
     fn_82A29A38();
   }
   puVar3 = (unsigned int *)*param_2;
   if ((*(int *)(iVar2 + 0x1b0) != 0) && ((*puVar3 & 0x40000000) != 0)) {
-    if (0x1b < *(unsigned int *)(iVar2 + 0x1a8)) {
+    if (*(unsigned int *)(iVar2 + 0x1a8) >= 0x1c) {
       fn_82A29A38();
     }
     *(unsigned int *)((*(int *)(iVar2 + 0x1a8) + 0x19) * 8 + iVar2) = *(unsigned int *)(iVar2 + 0x1b0);
@@ -46,7 +46,7 @@ void fn_82AB0AC8(unsigned int param_1,int *param_2,int param_3)
   bVar5 = false;
   bVar7 = false;
   bVar6 = false;
-  if (param_1 < 0xffff0104) {
+  if (param_1 <= 0xffff0103) {
     bVar9 = false;
     switch(sVar1) {
     case 0x42:
@@ -81,13 +81,13 @@ LAB_82ab0bf0:
     default:
       if (uVar13 == 3) goto LAB_82ab0bf0;
     }
-    if (7 < uVar4) {
+    if (uVar4 >= 8) {
       fn_82A29A38();
     }
     if (uVar13 == 3) {
       if (bVar5) {
-        *(unsigned int *)(param_3 + 0xc) = 1 << (uVar11 & 0x3f) | *(unsigned int *)(param_3 + 0xc);
-        if (0x1f < uVar4) {
+        *(unsigned int *)(param_3 + 0xc) = 1 << uVar11 | *(unsigned int *)(param_3 + 0xc);
+        if (uVar4 >= 0x20) {
           fn_82A29A38();
         }
         uVar10 = uVar4 + 1;
@@ -97,7 +97,7 @@ LAB_82ab0bf0:
         *(unsigned int *)(param_3 + 8) = uVar10;
       }
       if (bVar6) {
-        *(unsigned int *)(iVar2 + 0xc4) = 1 << (uVar11 & 0x3f) | *(unsigned int *)(iVar2 + 0xc4);
+        *(unsigned int *)(iVar2 + 0xc4) = 1 << uVar11 | *(unsigned int *)(iVar2 + 0xc4);
         uVar11 = uVar4 + 1;
         if (uVar4 + 1 < *(unsigned int *)(param_3 + 4)) {
           uVar11 = *(unsigned int *)(param_3 + 4);
@@ -123,8 +123,8 @@ LAB_82ab0bf0:
       }
     }
     else if (sVar1 == 0x42) {
-      *(unsigned int *)(param_3 + 0xc) = 1 << (uVar11 & 0x3f) | *(unsigned int *)(param_3 + 0xc);
-      if (0x1f < uVar4) {
+      *(unsigned int *)(param_3 + 0xc) = 1 << uVar11 | *(unsigned int *)(param_3 + 0xc);
+      if (uVar4 >= 0x20) {
         fn_82A29A38();
       }
       uVar11 = uVar4 + 1;
@@ -140,7 +140,7 @@ LAB_82ab0bf0:
     uVar13 = ((unsigned __int64)(uVar11 >> 0x14) & 0x700 | (unsigned __int64)uVar11 & 0x1800) >> 8;
     if (uVar13 == 3) {
       if (*(int *)((uVar4 + 0x29) * 4 + iVar2) == 0) {
-        if (7 < uVar4) {
+        if (uVar4 >= 8) {
           fn_82A29A38();
         }
         uVar10 = uVar4 + 1;
@@ -148,11 +148,11 @@ LAB_82ab0bf0:
           uVar10 = *(unsigned int *)(param_3 + 4);
         }
         *(unsigned int *)(param_3 + 4) = uVar10;
-        *(unsigned int *)(iVar2 + 0xc4) = 1 << (uVar11 & 0x3f) | *(unsigned int *)(iVar2 + 0xc4);
+        *(unsigned int *)(iVar2 + 0xc4) = 1 << uVar11 | *(unsigned int *)(iVar2 + 0xc4);
       }
     }
     else if (uVar13 == 1) {
-      if (0xf < uVar4) {
+      if (uVar4 >= 0x10) {
         fn_82A29A38();
       }
       *(unsigned int *)((uVar4 + 4) * 8 + iVar2) = 1;

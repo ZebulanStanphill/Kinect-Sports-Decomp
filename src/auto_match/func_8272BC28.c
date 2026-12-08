@@ -47,7 +47,7 @@ extern unsigned int lbl_82011478;
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-longlong fn_8272BC28(longlong param_1,int param_2,int param_3,int *param_4,undefined4 *param_5)
+int fn_8272BC28(int param_1,int param_2,int param_3,int *param_4,undefined4 *param_5)
 
 {
   undefined4 *puVar1;
@@ -56,8 +56,8 @@ longlong fn_8272BC28(longlong param_1,int param_2,int param_3,int *param_4,undef
   int iVar6;
   uint uVar7;
   void *pvVar8;
-  longlong lVar3;
-  undefined8 uVar4;
+  int lVar3;
+  int uVar4;
   void *pvVar9;
   undefined4 *puVar10;
   byte bVar11;

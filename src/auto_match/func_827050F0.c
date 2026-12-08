@@ -32,15 +32,15 @@ extern int fn_82704A98();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-ulonglong fn_827050F0(int param_1,int *param_2,undefined8 param_3,ulonglong param_4,longlong param_5
-                     ,longlong param_6)
+uint fn_827050F0(int param_1,int *param_2,int param_3,uint param_4,int param_5
+                     ,int param_6)
 
 {
   uint uVar1;
-  longlong lVar2;
+  int lVar2;
   int iVar4;
-  longlong lVar3;
-  ulonglong uVar5;
+  int lVar3;
+  uint uVar5;
   uint *puVar6;
   undefined1 auStack_80 [16];
   undefined1 auStack_70 [16];
@@ -51,7 +51,7 @@ ulonglong fn_827050F0(int param_1,int *param_2,undefined8 param_3,ulonglong para
     *(int *)(param_1 + 0xb88) = *(int *)(param_1 + 0xb88) + 1;
     iVar4 = (**(code **)(*param_2 + 0x5c))(param_2);
     uVar5 = param_6 - 1;
-    if (-1 < (longlong)uVar5) {
+    if ((longlong)uVar5 >= 0) {
       puVar6 = (uint *)(iVar4 + 8);
       param_5 = (uVar5 & 0xfffffff) * 0x10 + param_5;
       do {

@@ -43,11 +43,11 @@ ulonglong fn_82E5FA90(int *param_1,int param_2)
     auStack_50[0] = 0;
     piStack_60 = (int *)0x0;
     uVar1 = fn_82E62630(param_2,auStack_50);
-    if (-1 < (longlong)uVar1) {
+    if ((longlong)uVar1 >= 0) {
       if (auStack_50[0] == 0) {
         auStack_58[0] = 0;
         uVar1 = (**(code **)(*param_1 + 0x84))(param_1,auStack_58);
-        if (-1 < (longlong)uVar1) {
+        if ((longlong)uVar1 >= 0) {
           uVar3 = 0;
           if (auStack_58[0] != 0) {
             do {
@@ -55,11 +55,11 @@ ulonglong fn_82E5FA90(int *param_1,int param_2)
               if ((longlong)uVar1 < 0) goto LAB_82e5fbf8;
               uStack_5c = 0;
               iVar2 = fn_82E5E1F0(piStack_60,-0x7deb3d70,(void *)0x0,&uStack_5c);
-              if ((-1 < iVar2) && (auStack_50[0] < uStack_5c)) {
+              if ((iVar2 >= 0) && (auStack_50[0] < uStack_5c)) {
                 auStack_50[0] = (ulonglong)uStack_5c;
               }
               iVar2 = fn_82E5E1F0(piStack_60,-0x7deb3d60,(void *)0x0,&uStack_5c);
-              if ((-1 < iVar2) && (auStack_50[0] < uStack_5c)) {
+              if ((iVar2 >= 0) && (auStack_50[0] < uStack_5c)) {
                 auStack_50[0] = (ulonglong)uStack_5c;
               }
               if (piStack_60 != (int *)0x0) {

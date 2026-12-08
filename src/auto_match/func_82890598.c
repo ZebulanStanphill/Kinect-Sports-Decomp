@@ -26,12 +26,12 @@ extern unsigned int fn_828A12E8();
 extern void fn_828B5580();
 extern void fn_828B55B0();
 
-undefined8 fn_82890598(undefined8 param_1,int param_2,int param_3,int param_4)
+int fn_82890598(int param_1,int param_2,int param_3,int param_4)
 
 {
   int *piVar1;
   uint uVar3;
-  undefined8 uVar2;
+  int uVar2;
   int aiStack_30 [2];
   undefined1 auStack_28 [16];
   

@@ -76,7 +76,7 @@ int fn_82976198(void *param_1)
   if (((*(uint *)((int)param_1 + 0xcc) & 0x100) == 0) && ((*(uint *)((int)param_1 + 0xcc) & 4) == 0)
      ) {
     iVar10 = fn_82971768(param_1);
-    if (-1 < iVar10) {
+    if (iVar10 >= 0) {
       uVar8 = 0x200;
       fn_8265C940(0x200,0x24810000);
       if ((uVar8 & 0xffffffff) == 0) {
@@ -92,9 +92,9 @@ LAB_82976850:
       }
       else {
         iVar10 = fn_8296DD28(pvVar11,param_1,0x46580201,*(uint *)((int)param_1 + 0xcc) | 0x100);
-        if (((-1 < iVar10) &&
-            (iVar10 = fn_829690E8(*(undefined4 *)((int)param_1 + 0xe4)), -1 < iVar10)) &&
-           (iVar10 = fn_829693C0(param_1), -1 < iVar10)) {
+        if (((iVar10 >= 0) &&
+            (iVar10 = fn_829690E8(*(undefined4 *)((int)param_1 + 0xe4)), iVar10 >= 0)) &&
+           (iVar10 = fn_829693C0(param_1), iVar10 >= 0)) {
           uVar23 = 0;
           if (*(int *)((int)param_1 + 8) != 0) {
             iVar10 = 0;
@@ -260,14 +260,14 @@ LAB_82976850:
             } while (uVar23 < *(uint *)((int)param_1 + 8));
           }
           iVar10 = fn_8296E438(*(undefined4 *)((int)param_1 + 0xe4));
-          if (((iVar10 == 0) || (-1 < iVar10)) &&
-             ((iVar10 = fn_82969030(*(void **)((int)param_1 + 0xe4)), iVar10 == 0 || (-1 < iVar10)))
+          if (((iVar10 == 0) || (iVar10 >= 0)) &&
+             ((iVar10 = fn_82969030(*(void **)((int)param_1 + 0xe4)), iVar10 == 0 || (iVar10 >= 0)))
              ) {
             fn_8296CF68(*(undefined4 *)((int)param_1 + 0xe4));
             iVar10 = fn_8296E438(param_1);
-            if ((((iVar10 == 0) || (-1 < iVar10)) &&
-                ((iVar10 = fn_82969030(param_1), iVar10 == 0 || (-1 < iVar10)))) &&
-               ((iVar10 = fn_82971580(param_1), iVar10 == 0 || (-1 < iVar10)))) {
+            if ((((iVar10 == 0) || (iVar10 >= 0)) &&
+                ((iVar10 = fn_82969030(param_1), iVar10 == 0 || (iVar10 >= 0)))) &&
+               ((iVar10 = fn_82971580(param_1), iVar10 == 0 || (iVar10 >= 0)))) {
               if (iVar12 != -1) {
                 uVar23 = 0xffffffff;
                 uVar22 = 0;

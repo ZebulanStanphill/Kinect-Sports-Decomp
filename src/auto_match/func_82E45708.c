@@ -25,12 +25,12 @@ extern void fn_82E7F0F8();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-longlong fn_82E45708(int param_1)
+int fn_82E45708(int param_1)
 
 {
-  longlong lVar1;
+  int lVar1;
   int iVar2;
-  ulonglong uVar3;
+  uint uVar3;
   int *piStack_180;
   int *piStack_17c;
   int *piStack_178;
@@ -45,7 +45,7 @@ longlong fn_82E45708(int param_1)
   piStack_180 = (int *)0x0;
   piStack_178 = (int *)0x0;
   lVar1 = (**(code **)(**(int **)(param_1 + 0x78) + 0x84))(*(int **)(param_1 + 0x78),&uStack_174);
-  if ((-1 < lVar1) && (uVar3 = 0, uStack_174 != 0)) {
+  if ((lVar1 >= 0) && (uVar3 = 0, uStack_174 != 0)) {
     do {
       fn_82E7F0F8(asStack_160);
       if (piStack_17c != (int *)0x0) {
@@ -65,9 +65,9 @@ LAB_82e45918:
       }
       iVar2 = (**(code **)(*(int *)(param_1 + 4) + 0xc))
                         (param_1 + 4,0,auStack_170[0],0,&piStack_178);
-      if ((-1 < iVar2) &&
+      if ((iVar2 >= 0) &&
          (iVar2 = (**(code **)(*piStack_178 + 0x1c))(piStack_178,0xffffffff82153150,asStack_160),
-         -1 < iVar2)) {
+         iVar2 >= 0)) {
         if (asStack_160[0] == 0x1f) {
           if (iStack_158 == 0) {
             lVar1 = -0x7fffbffd;
@@ -80,10 +80,10 @@ LAB_82e45918:
               piStack_180 = (int *)0x0;
             }
             lVar1 = (**(code **)(*piStack_17c + 0x90))(piStack_17c,&piStack_180);
-            if (((-1 < lVar1) &&
+            if (((lVar1 >= 0) &&
                 (lVar1 = (**(code **)(*piStack_180 + 0x68))
-                                   (piStack_180,0xffffffff82153558,auStack_150,0x110), -1 < lVar1))
-               && (lVar1 = (**(code **)(*piStack_17c + 0x94))(piStack_17c,piStack_180), -1 < lVar1))
+                                   (piStack_180,0xffffffff82153558,auStack_150,0x110), lVar1 >= 0))
+               && (lVar1 = (**(code **)(*piStack_17c + 0x94))(piStack_17c,piStack_180), lVar1 >= 0))
             goto LAB_82e458e8;
           }
         }

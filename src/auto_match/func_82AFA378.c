@@ -17,7 +17,7 @@ void fn_82AFA378(int param_1,int param_2)
   if ((puVar1[1] & 1) == 0) {
     uVar3 = *puVar1 & 0xfffffffe;
     iVar4 = uVar3 - 4;
-    if ((iVar4 != 0) && (*(int *)(uVar3 + 4) + 1U <= *(unsigned int *)(uVar3 + 8))) goto LAB_82afa3e0;
+    if ((iVar4 != 0) && (*(unsigned int *)(uVar3 + 8) >= *(int *)(uVar3 + 4) + 1U)) goto LAB_82afa3e0;
   }
   iVar4 = fn_82AD6090(puVar1,1);
 LAB_82afa3e0:

@@ -21,20 +21,20 @@ typedef int code();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_82DA2818(int param_1,undefined8 param_2,int *param_3)
+void fn_82DA2818(int param_1,int param_2,int *param_3)
 
 {
   int iVar1;
   int *piVar2;
-  longlong lVar3;
-  ulonglong uVar4;
+  int lVar3;
+  uint uVar4;
   
   if (param_3 == (int *)0x0) {
     param_3 = *(int **)(*(int *)(param_1 + 8) + 0x78);
   }
   iVar1 = *param_3;
   uVar4 = (ulonglong)*(uint *)(param_1 + 0x164) - 1;
-  if (-1 < (longlong)uVar4) {
+  if (-1 < uVar4) {
     lVar3 = (uVar4 & 0x3fffffff) << 2;
     do {
       piVar2 = *(int **)(*(int *)(param_1 + 0x160) + (int)lVar3);

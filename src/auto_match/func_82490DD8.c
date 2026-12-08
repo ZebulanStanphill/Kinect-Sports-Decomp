@@ -32,7 +32,7 @@ void fn_82490DD8(void *param_1)
   undefined4 *puVar4;
   int iVar5;
   undefined4 *puVar6;
-  longlong lVar7;
+  int lVar7;
   undefined4 *puVar8;
   
   iVar3 = fn_82490CB8(param_1);

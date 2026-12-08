@@ -14,7 +14,7 @@ unsigned int fn_82940470(int param_1)
     uVar1 = *(unsigned int *)(param_1 + 200) & 0x7fffffff;
   }
   uVar1 = fn_8295A330(param_1,uVar1);
-  if (-1 < (int)uVar1) {
+  if ((int)uVar1 >= 0) {
     uVar1 = fn_829548C8(param_1);
     uVar1 = (int)uVar1 >> 0x1f & uVar1;
   }

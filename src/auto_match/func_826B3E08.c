@@ -36,21 +36,21 @@ extern unsigned int lbl_83155AA0;
 
 /* WARNING: Inlined function: __savegprlr_20 */
 
-undefined8 fn_826B3E08(void *param_1,undefined4 *param_2,char param_3,int *param_4)
+int fn_826B3E08(void *param_1,undefined4 *param_2,char param_3,int *param_4)
 
 {
   undefined1 *puVar1;
   undefined4 *puVar2;
   bool bVar3;
-  undefined8 uVar4;
+  int uVar4;
   void *pvVar6;
   char cVar10;
   int iVar7;
   int *piVar8;
   uint uVar9;
   char cVar11;
-  ulonglong uVar5;
-  longlong lVar12;
+  uint uVar5;
+  int lVar12;
   int iVar13;
   char *pcVar14;
   char *pcVar15;

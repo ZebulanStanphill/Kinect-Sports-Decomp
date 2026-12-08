@@ -29,7 +29,7 @@ void fn_82698050(unsigned __int64 param_1,int param_2,int param_3)
   abStack_50[0] = 0;
   uVar2 = fn_826979D0(abStack_40,param_1,param_2,0);
   fn_82695FA0(abStack_50,uVar2);
-  if (4 < abStack_40[0]) {
+  if (abStack_40[0] >= 5) {
     fn_826959C8(abStack_40);
   }
   if (abStack_50[0] == 5) {
@@ -57,7 +57,7 @@ void fn_82698050(unsigned __int64 param_1,int param_2,int param_3)
     lStack_70 = (__int64)param_3;
     fn_82681898(dVar4 + (double)lStack_70,param_1);
   }
-  if (4 < abStack_50[0]) {
+  if (abStack_50[0] >= 5) {
     fn_826959C8(abStack_50);
   }
   return;

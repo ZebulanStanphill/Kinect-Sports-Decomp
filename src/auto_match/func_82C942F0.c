@@ -43,9 +43,9 @@ void fn_82C942F0(int param_1,int param_2,int param_3,int *param_4,int *param_5,i
       iVar1 = *(int *)(&lbl_820FDD78 +
                       (*(unsigned int *)((unsigned int)*(unsigned char *)(param_3 + 4) * 0x14 + *(int *)(param_1 + 0x19d0) +
                                 0x10) & 0x3f) * 4);
-      *param_4 = iVar6;
       iVar3 = iVar3 * iVar1;
       *param_5 = iVar3 * iVar5 + 0x20000 >> 0x12;
+      *param_4 = iVar6;
       *param_6 = iVar3 * iVar4 + 0x20000 >> 0x12;
       return;
     }

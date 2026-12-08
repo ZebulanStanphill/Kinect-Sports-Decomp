@@ -20,7 +20,7 @@ void fn_8270E968(int param_1,int param_2,int param_3,unsigned __int64 param_4)
               *(unsigned int *)(((unsigned int)((uVar4 & 0xffffffff) >> 4) & 0xffffffc) + *(int *)(param_2 + 0x24))
               + (uVar4 & 0x3f) * 0x18;
       iVar2 = (int)lVar5;
-      if (-1 < *(int *)(iVar2 + 0xc)) {
+      if (*(int *)(iVar2 + 0xc) >= 0) {
         bVar1 = *(unsigned char *)(*(int *)(iVar2 + 0xc) * 0x28 + param_3);
         if (((bVar1 & 0x10) != 0) || ((bVar1 & 0x40) != 0)) {
           if (*(int *)(param_1 + 0x164) == 0) {
@@ -34,7 +34,7 @@ void fn_8270E968(int param_1,int param_2,int param_3,unsigned __int64 param_4)
           fn_827843C0(lVar5,lVar3,lVar3 + 4,lVar3 + 8,lVar3 + 0xc);
         }
       }
-      if (-1 < *(int *)(iVar2 + 0x10)) {
+      if (*(int *)(iVar2 + 0x10) >= 0) {
         bVar1 = *(unsigned char *)(*(int *)(iVar2 + 0x10) * 0x28 + param_3);
         if (((bVar1 & 0x10) != 0) || ((bVar1 & 0x40) != 0)) {
           if (*(int *)(param_1 + 0x164) == 0) {

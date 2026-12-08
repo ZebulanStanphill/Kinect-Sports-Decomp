@@ -75,7 +75,7 @@ LAB_82afe8c4:
       *(unsigned int *)(uVar16 + 0x28) = uVar19;
       for (uVar19 = (unsigned int)param_2[2] >> 1 & 0xf; uVar19 != 0;
           uVar19 = uVar19 - (uVar19 & ~(uVar19 - 1))) {
-        uVar3 = fn_82AD18C0(param_1,param_2,0x1f - LZCOUNT(uVar19 & ~(uVar19 - 1)));
+        uVar3 = fn_82AD18C0(param_1,param_2,0x1f - _CountLeadingZeros(uVar19 & ~(uVar19 - 1)));
         uVar5 = fn_82AD1978(uVar4,uVar3);
         puVar20 = puVar20 + 1;
         *puVar20 = uVar5;
@@ -135,11 +135,11 @@ LAB_82afe9c4:
           uVar17 = 0;
           do {
             uVar12 = uVar12 + 1;
-            uVar10 = 1 << ((uVar11 >> 5 & 0xff) >> (uVar17 & 0x3f) & 3) | uVar10;
+            uVar10 = 1 << ((uVar11 >> 5 & 0xff) >> uVar17 & 3) | uVar10;
             uVar17 = uVar17 + 2;
           } while (uVar12 < (uVar11 >> 0x19 & 7));
         }
-        if ((1 << (param_3 & 0x3f) & uVar10) != 0) {
+        if ((1 << param_3 & uVar10) != 0) {
           if (uVar2 == 1) {
             puVar18 = (unsigned int *)(puVar14[3] + 4);
             for (puVar15 = (unsigned int *)*puVar18; puVar15 != puVar14; puVar15 = (unsigned int *)puVar15[2]) {

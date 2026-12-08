@@ -27,7 +27,7 @@ void fn_822E36D0(int param_1,unsigned __int64 param_2)
     }
     if ((uVar4 == 0) && (*(int *)(param_1 + 0x28) != 0)) {
       puVar6 = (unsigned int *)(param_1 + 4);
-      if (0xf < *(unsigned int *)(param_1 + 0x18)) {
+      if (*(unsigned int *)(param_1 + 0x18) >= 0x10) {
         puVar6 = (unsigned int *)*puVar6;
       }
       fn_822C72E0(param_2,puVar6);
@@ -38,7 +38,7 @@ void fn_822E36D0(int param_1,unsigned __int64 param_2)
     if ((*(int *)(*(int *)(param_1 + 0x20) + 0x24) != 0) &&
        (iVar5 = fn_824D62A8(), iVar5 != 0)) {
       puVar6 = (unsigned int *)(param_1 + 4);
-      if (0xf < *(unsigned int *)(param_1 + 0x18)) {
+      if (*(unsigned int *)(param_1 + 0x18) >= 0x10) {
         puVar6 = (unsigned int *)*puVar6;
       }
       fn_822C72E0(param_2,puVar6);

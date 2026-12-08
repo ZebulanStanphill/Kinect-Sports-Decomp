@@ -29,7 +29,7 @@ void fn_82F1CCC8(int param_1,int param_2,short *param_3,short *param_4,int param
   int iVar1;
   short sVar2;
   short *psVar3;
-  longlong lVar4;
+  int lVar4;
   
   if ((((param_2 == 0) || (param_2 == 2)) || (param_2 == 4)) || (param_2 == 5)) {
     sVar2 = fn_82E85220(param_1,*(int *)(*(int *)(param_5 + -0xb4) * 0x34 +

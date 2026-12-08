@@ -36,7 +36,7 @@ int fn_82C36300(int param_1,int param_2,int param_3)
   void *pvVar5;
   uint uVar6;
   short sVar7;
-  ulonglong uVar8;
+  uint uVar8;
   uint uVar9;
   uint uVar10;
   uint *puVar11;
@@ -80,7 +80,7 @@ int fn_82C36300(int param_1,int param_2,int param_3)
         if (1 < ((longlong)sVar1 & 0xffffffffU)) {
           do {
             uVar10 = uVar10 + 1;
-          } while (1 < (uint)(int)sVar1 >> (uVar10 & 0x3f));
+          } while (1 < (uint)(int)sVar1 >> uVar10);
         }
         iVar4 = fn_82C30370((void *)(param_2 + 0xe0),uVar10,auStack_90);
         if (iVar4 < 0) {
@@ -126,9 +126,9 @@ switchD_82c363d0_caseD_a:
       if (iVar4 < 0) {
         return iVar4;
       }
-      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e) & 0x3f);
+      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e));
       auStack_90[0] =
-           *(int *)(param_2 + 0x54) << (*(ushort *)(param_1 + 0x6e) & 0x3f) | auStack_90[0];
+           *(int *)(param_2 + 0x54) << (*(ushort *)(param_1 + 0x6e)) | auStack_90[0];
       if ((uVar10 & auStack_90[0]) != 0) {
         auStack_90[0] = auStack_90[0] | ~(uVar10 - 1);
       }
@@ -139,7 +139,7 @@ switchD_82c363d0_caseD_a:
       if (iVar4 < 0) {
         return iVar4;
       }
-      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e) - 1 & 0x3f);
+      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e) - 1);
       if ((uVar10 & auStack_90[0]) != 0) {
         auStack_90[0] = auStack_90[0] | ~(uVar10 - 1);
       }
@@ -202,7 +202,7 @@ LAB_82c36704:
       auStack_90[0] = 0;
       uVar12 = 0;
       uVar8 = 1;
-      uVar6 = (uint)(*(int *)(param_3 + 0xbc) + (1 << ((int)sVar2 & 0x3fU))) >>
+      uVar6 = (uint)(*(int *)(param_3 + 0xbc) + (1 << ((int)sVar2))) >>
               ((int)(short)(sVar2 + 1) & 0x3fU);
       if (1 < uVar6) {
         do {
@@ -236,10 +236,10 @@ LAB_82c36704:
       }
     }
 LAB_82c367cc:
-    uVar9 = (*(int *)(param_2 + 200) << (uVar12 & 0x3f)) + uVar6;
+    uVar9 = (*(int *)(param_2 + 200) << uVar12) + uVar6;
     uVar10 = uVar9 >> 1;
     *(uint *)(param_3 + 0xbc) =
-         (*(uint *)(param_3 + 0xbc) - (*(uint *)(param_3 + 0xbc) >> ((int)sVar2 & 0x3fU))) + uVar9;
+         (*(uint *)(param_3 + 0xbc) - (*(uint *)(param_3 + 0xbc) >> ((int)sVar2))) + uVar9;
     if ((uVar9 & 1) != 0) {
       uVar10 = -uVar10 - 1;
     }

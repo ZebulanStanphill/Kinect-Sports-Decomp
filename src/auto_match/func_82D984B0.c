@@ -13,7 +13,7 @@ extern unsigned int uStack_34;
 extern unsigned int uStack_40;
 
 
-void fn_82D984B0(double param_1,int param_2,int param_3,char param_4)
+void fn_82D984B0(int param_1,int param_2,char param_3,float param_4)
 
 {
   int iVar1;
@@ -30,27 +30,27 @@ void fn_82D984B0(double param_1,int param_2,int param_3,char param_4)
   float fStack_20;
   unsigned int uStack_1c;
 
-  iVar1 = *(int *)(*(int *)(param_3 + 0x30) + 0x1c);
-  bVar3 = *(unsigned char *)((unsigned int)*(unsigned short *)(param_2 + 0x1c) + iVar1);
-  if ((int)param_4 != (unsigned int)bVar3 + (-(unsigned int)(bVar3 == 0) - (bVar3 - 1))) {
-    *(char *)((unsigned int)*(unsigned short *)(param_2 + 0x1c) + iVar1) = param_4;
-    iVar1 = *(int *)(param_3 + 0x30);
-    if (param_4 == 0) {
+  iVar1 = *(int *)(*(int *)(param_2 + 0x30) + 0x1c);
+  bVar3 = *(unsigned char *)((unsigned int)*(unsigned short *)(param_1 + 0x1c) + iVar1);
+  if ((int)param_3 != (unsigned int)bVar3 + (-(unsigned int)(bVar3 == 0) - (bVar3 - 1))) {
+    *(char *)((unsigned int)*(unsigned short *)(param_1 + 0x1c) + iVar1) = param_3;
+    iVar1 = *(int *)(param_2 + 0x30);
+    if (param_3 == 0) {
       bVar3 = *(unsigned char *)(iVar1 + 0x12) | 4;
     }
     else {
       bVar3 = *(unsigned char *)(iVar1 + 0x12) & 0xfb;
     }
     *(unsigned char *)(iVar1 + 0x12) = bVar3;
-    uVar2 = *(unsigned int *)(*(int *)(param_3 + 8) + 0x18);
-    if (param_4 != '\0') {
-      uStack_1c = *(unsigned int *)(param_2 + 0x20);
-      fStack_20 = (float)param_1;
+    uVar2 = *(unsigned int *)(*(int *)(param_2 + 8) + 0x18);
+    if (param_3 != '\0') {
+      uStack_1c = *(unsigned int *)(param_1 + 0x20);
+      fStack_20 = (float)param_4;
       puStack_28 = &lbl_8323CCA0;
       uStack_24 = 0;
       stack_pair_30.first = uVar2;
-      stack_pair_30.second = param_3;
-      if (*(short *)(param_3 + 0x24) != 0) {
+      stack_pair_30.second = param_2;
+      if (*(short *)(param_2 + 0x24) != 0) {
         fn_82DBFB80(&stack_pair_30.first);
       }
       fn_82DADF68(uVar2,&stack_pair_30.first);
@@ -59,8 +59,8 @@ void fn_82D984B0(double param_1,int param_2,int param_3,char param_4)
     uStack_34 = 0;
     puStack_38 = &lbl_8323CCA0;
     stack_pair_40.first = uVar2;
-    stack_pair_40.second = param_3;
-    if (*(short *)(param_3 + 0x24) != 0) {
+    stack_pair_40.second = param_2;
+    if (*(short *)(param_2 + 0x24) != 0) {
       fn_82DBFC60(&stack_pair_40.first);
     }
     fn_82DAE040(uVar2,&stack_pair_40.first);

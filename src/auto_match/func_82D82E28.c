@@ -35,7 +35,7 @@ void fn_82D82E28(void *param_1,int *param_2)
   int *piVar1;
   int iVar2;
   int iVar4;
-  longlong lVar3;
+  int lVar3;
   undefined1 auStack_30 [4];
   int *piStack_2c;
   

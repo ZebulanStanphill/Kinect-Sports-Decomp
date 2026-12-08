@@ -27,15 +27,15 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_82F33CC8(uint param_1,ulonglong param_2,undefined4 *param_3)
+int fn_82F33CC8(uint param_1,uint param_2,undefined4 *param_3)
 
 {
   undefined2 *puVar1;
   int iVar2;
-  undefined8 uVar3;
-  longlong lVar4;
+  int uVar3;
+  int lVar4;
   byte *pbVar5;
-  longlong lVar6;
+  int lVar6;
   
   if (((param_2 & 0xffffffff) == 0) || (0xffff < (param_2 & 0xffffffff))) {
     uVar3 = 0xffffffff80070057;

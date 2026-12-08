@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_822315A0();
 extern int fn_8225F160();
 extern void fn_82273C88();
@@ -54,19 +54,19 @@ void fn_823A2150(int param_1)
   int iVar4;
   int *piVar5;
   int *piVar6;
-  ulonglong uVar7;
-  longlong lVar8;
+  uint uVar7;
+  int lVar8;
   uint uVar9;
   byte bVar13;
   void *pvVar10;
   uint uVar11;
   int iVar12;
   undefined4 *puVar15;
-  ulonglong uVar14;
+  uint uVar14;
   undefined1 *puVar16;
   bool bVar17;
   double dVar18;
-  undefined8 uStack_20e0;
+  int uStack_20e0;
   undefined1 auStack_20d0 [8];
   int iStack_20c8;
   undefined1 auStack_20c0 [8];
@@ -239,7 +239,7 @@ LAB_823a2528:
   iVar12 = fn_8225F160();
   if (1 < *(int *)(iVar12 + 0x14)) {
     iVar12 = *(int *)(param_1 + 8);
-    uVar9 = (uint)((ulonglong)LZCOUNT((int)uVar7) >> 3) & 4;
+    uVar9 = (uint)((ulonglong)_CountLeadingZeros((int)uVar7) >> 3) & 4;
     piVar3 = *(int **)(*(int *)(iVar12 + 0x20) + uVar9);
     piVar5 = *(int **)(iVar1 + **(int **)(iVar12 + 8));
     piVar6 = *(int **)(**(int **)(iVar12 + 8) + uVar9);

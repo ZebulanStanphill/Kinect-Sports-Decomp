@@ -23,7 +23,7 @@ extern int fn_82A6B560();
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-undefined8 fn_82A53C10(int *param_1,longlong param_2,ushort *param_3,longlong param_4)
+int fn_82A53C10(int *param_1,int param_2,ushort *param_3,int param_4)
 
 {
   ushort uVar1;
@@ -31,19 +31,19 @@ undefined8 fn_82A53C10(int *param_1,longlong param_2,ushort *param_3,longlong pa
   int iVar3;
   int iVar4;
   int iVar5;
-  undefined8 uVar6;
+  int uVar6;
   int iVar7;
   ushort uVar9;
   int iVar8;
   uint uVar10;
   int iVar11;
-  longlong lVar12;
+  int lVar12;
   double dVar13;
   double dVar14;
   double dVar15;
   int aiStack_a0 [2];
-  longlong lStack_98;
-  longlong lStack_90;
+  int lStack_98;
+  int lStack_90;
   
   iVar2 = *param_1;
   iVar3 = param_1[0x5a];
@@ -83,7 +83,7 @@ undefined8 fn_82A53C10(int *param_1,longlong param_2,ushort *param_3,longlong pa
         param_2 = (longlong)*(int *)(iVar2 + 0x58) * (longlong)(int)uVar10 + param_2;
         if ((iVar11 == param_1[0x6c]) || (iVar7 == uVar1 - 1)) {
           uVar6 = fn_82A6B560(param_1[0x6b],iVar11,aiStack_a0);
-          if (iVar11 < aiStack_a0[0]) {
+          if (aiStack_a0[0] > iVar11) {
             return 0xffffffff80004005;
           }
           iVar5 = 0;

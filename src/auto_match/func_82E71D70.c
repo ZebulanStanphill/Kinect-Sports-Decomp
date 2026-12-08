@@ -27,20 +27,20 @@ extern long fn_82E71CC8();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-int fn_82E71D70(int *param_1,ulonglong param_2)
+int fn_82E71D70(int *param_1,uint param_2)
 
 {
   int iVar2;
-  undefined8 uVar1;
-  longlong lVar3;
-  ulonglong uVar4;
+  uint uVar1;
+  uint lVar3;
+  uint uVar4;
   uint uVar6;
-  longlong lVar5;
+  uint lVar5;
   int *piVar7;
   int *piStack_70;
   uint uStack_6c;
-  ulonglong uStack_68;
-  longlong lStack_60;
+  uint uStack_68;
+  uint lStack_60;
   ulonglong auStack_58 [2];
   
   piStack_70 = (int *)0x0;
@@ -91,15 +91,15 @@ LAB_82e71ea4:
   iVar2 = *piVar7;
   uVar1 = (**(code **)(*param_1 + 0x34))(param_1);
   iVar2 = (**(code **)(iVar2 + 0x2c))(piVar7,uVar6,*(undefined2 *)(param_1 + 2),uVar1,&lStack_60);
-  if (-1 < iVar2) {
+  if (iVar2 >= 0) {
     auStack_58[0] = 0;
     iVar2 = *piVar7;
     lVar5 = lStack_60 + uVar4;
     uVar1 = (**(code **)(*param_1 + 0x34))(param_1);
     iVar2 = (**(code **)(iVar2 + 0x20))(piVar7,*(undefined2 *)(param_1 + 2),uVar1,auStack_58);
-    if (-1 < iVar2) {
+    if (iVar2 >= 0) {
       lVar3 = -1;
-      if (*(ulonglong *)(param_1 + 0x10) - auStack_58[0] < 0x100000000) {
+      if (*(ulonglong *)(param_1 + 0x10) - auStack_58[0] <= 0xffffffff) {
         lVar3 = (*(ulonglong *)(param_1 + 0x10) & 0xffffffff) - (auStack_58[0] & 0xffffffff);
       }
       iVar2 = _Put_Writer_82E6FC00__QAAJ_JI_Z(param_1,lVar5,lVar3);

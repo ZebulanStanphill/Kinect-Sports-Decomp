@@ -75,14 +75,14 @@ int fn_82E3F480(void *param_1,int *param_2)
       piStack_d4 = (int *)0x0;
       piStack_e0 = (int *)0x0;
       iVar2 = fn_82E3E788(&ppuStack_b0,10);
-      if (((((-1 < iVar2) &&
-            (iVar2 = (**(code **)*param_2)(param_2,0xffffffff82154c58,&piStack_d0), -1 < iVar2)) &&
-           (iVar2 = (**(code **)(*piStack_d0 + 0x10))(piStack_d0,&piStack_cc), -1 < iVar2)) &&
+      if (((((iVar2 >= 0) &&
+            (iVar2 = (**(code **)*param_2)(param_2,0xffffffff82154c58,&piStack_d0), iVar2 >= 0)) &&
+           (iVar2 = (**(code **)(*piStack_d0 + 0x10))(piStack_d0,&piStack_cc), iVar2 >= 0)) &&
           ((iVar2 = (**(code **)**(undefined4 **)((int)param_1 + 0x48))
                               (*(undefined4 **)((int)param_1 + 0x48),0xffffffff82154c18,&piStack_c8)
-           , -1 < iVar2 &&
+           , iVar2 >= 0 &&
            (iVar2 = (**(code **)(*piStack_c8 + 0x24))(piStack_c8,0xffffffff8202e618,&piStack_d8),
-           -1 < iVar2)))) && (iVar2 = (**(code **)(*piStack_d8 + 0x14))(), -1 < iVar2)) {
+           iVar2 >= 0)))) && (iVar2 = (**(code **)(*piStack_d8 + 0x14))(), iVar2 >= 0)) {
         uStack_c4 = 0;
         iVar3 = (**(code **)(*piStack_d8 + 0xc))(piStack_d8,1,&piStack_dc,&uStack_c4);
         while (iVar3 == 0) {
@@ -112,10 +112,10 @@ int fn_82E3F480(void *param_1,int *param_2)
           iVar3 = (**(code **)(*piStack_d8 + 0xc))(piStack_d8,1,&piStack_dc,&uStack_c4);
         }
         piVar4 = (int *)0x0;
-        if (-1 < iVar2) {
+        if (iVar2 >= 0) {
           fn_82E3B6F0(param_1,param_2);
           iVar2 = fn_82E3B7C8(param_1,param_2);
-          if (-1 < iVar2) {
+          if (iVar2 >= 0) {
             while (uVar1 = fn_82EEA6E8((int)&ppuStack_b0,&piStack_e0), piVar4 = piStack_e0,
                   (int)uVar1 != 0) {
               auStack_c0[0] = auStack_c0[0] & 0xffffffff;

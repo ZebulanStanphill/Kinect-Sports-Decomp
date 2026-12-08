@@ -12,7 +12,7 @@ int * fn_828A9948(unsigned __int64 param_1,int param_2)
   int iVar4;
   int aiStack_30;
   
-  uVar2 = fn_828A12E8();
+  uVar2 = fn_828A12E8(param_1,param_2);
   iVar3 = fn_8288F9A0(uVar2,1);
   aiStack_30 = **(int **)(iVar3 + 4);
   if ((int *)aiStack_30 != *(int **)(iVar3 + 4)) {

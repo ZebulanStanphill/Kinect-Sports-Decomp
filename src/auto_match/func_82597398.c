@@ -72,7 +72,7 @@ void fn_82597398(int param_1,void *param_2)
   int iVar5;
   undefined4 *puVar6;
   int iVar7;
-  longlong lVar8;
+  int lVar8;
   int *piVar9;
   short *psVar10;
   int *piVar11;

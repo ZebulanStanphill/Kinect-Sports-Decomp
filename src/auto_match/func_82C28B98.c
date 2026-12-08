@@ -47,16 +47,16 @@ void fn_82C28B98(void *param_1,ulonglong param_2,int *param_3,uint *param_4,unde
   auStack_4c[0] = 0;
   if ((((*(longlong *)(iVar1 + 0x28) == *(longlong *)(iVar1 + 0x20)) ||
        (iVar5 = (*(code *)**(undefined4 **)(iVar1 + 0x4c))(*(undefined4 **)(iVar1 + 0x4c)),
-       -1 < iVar5)) && (iVar5 = fn_82C28A68(param_1,param_2), -1 < iVar5)) &&
+       iVar5 >= 0)) && (iVar5 = fn_82C28A68(param_1,param_2), iVar5 >= 0)) &&
      ((*(int *)(iVar1 + 0x58) == 0 ||
-      ((iVar5 = fn_82C28428(param_1,*(longlong *)(iVar1 + 0x50)), -1 < iVar5 &&
-       (iVar5 = fn_82C28A68(param_1,param_2), -1 < iVar5)))))) {
+      ((iVar5 = fn_82C28428(param_1,*(longlong *)(iVar1 + 0x50)), iVar5 >= 0 &&
+       (iVar5 = fn_82C28A68(param_1,param_2), iVar5 >= 0)))))) {
     uVar6 = *(ulonglong *)(iVar1 + 0x40);
     uVar4 = fn_82C29788((int)param_1,uVar6,&piStack_50,auStack_4c);
     piVar3 = piStack_50;
-    if ((-1 < (int)uVar4) &&
+    if (((int)uVar4 >= 0) &&
        ((uVar6 != *(ulonglong *)(*piStack_50 + 8) ||
-        (iVar5 = fn_82C27C38(param_1,uVar6), -1 < iVar5)))) {
+        (iVar5 = fn_82C27C38(param_1,uVar6), iVar5 >= 0)))) {
       uVar2 = *(uint *)(*piVar3 + 4);
       lVar7 = *(longlong *)(*piVar3 + 8);
       if (((ulonglong)uVar2 - *(longlong *)(iVar1 + 0x40)) + lVar7 < (param_2 & 0xffffffff)) {

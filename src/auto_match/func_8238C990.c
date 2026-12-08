@@ -27,14 +27,14 @@ extern unsigned int lbl_831DCD58;
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-void fn_8238C990(undefined8 param_1,int *param_2,void *param_3,int param_4,undefined8 param_5,
-                int param_6,undefined8 param_7,undefined8 param_8,undefined8 param_9)
+void fn_8238C990(int param_1,int *param_2,void *param_3,int param_4,int param_5,
+                int param_6,int param_7,int param_8,int param_9)
 
 {
   float fVar1;
   int iVar3;
   void *pvVar4;
-  longlong lVar2;
+  int lVar2;
   int iVar5;
   double dVar6;
   double dVar7;

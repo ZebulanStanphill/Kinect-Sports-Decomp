@@ -34,7 +34,7 @@ void fn_82699DF0(int *param_1,int *param_2,int *param_3)
   uint uVar2;
   int *piVar3;
   uint uVar4;
-  ulonglong uVar5;
+  uint uVar5;
   int *piVar6;
   int aiStack_40 [4];
   

@@ -29,7 +29,7 @@ void fn_83095A68(undefined4 *param_1,int param_2,int *param_3)
   int iVar1;
   undefined4 *puVar2;
   undefined4 *puVar3;
-  longlong lVar4;
+  int lVar4;
   ushort *puVar5;
   ushort *puVar6;
   undefined4 *puVar7;

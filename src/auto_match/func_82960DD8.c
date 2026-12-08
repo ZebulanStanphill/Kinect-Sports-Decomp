@@ -48,7 +48,7 @@ __int64 fn_82960DD8(int *param_1)
   if (param_1[0xc] != 0) {
     uVar4 = 0;
     do {
-      if (0xf < uVar4) goto LAB_82960f28;
+      if (uVar4 >= 0x10) goto LAB_82960f28;
       uVar7 = param_1[3];
       bVar2 = true;
       uVar6 = 0;
@@ -77,7 +77,7 @@ __int64 fn_82960DD8(int *param_1)
       }
       uVar4 = uVar4 + 1;
     } while (!bVar2);
-    if (0xf < uVar4) {
+    if (uVar4 >= 0x10) {
 LAB_82960f28:
       uVar4 = param_1[3];
       bVar2 = true;

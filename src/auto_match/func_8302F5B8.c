@@ -42,7 +42,7 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_20 */
 
-int fn_8302F5B8(ulonglong param_1,int *param_2)
+int fn_8302F5B8(uint param_1,int *param_2)
 
 {
   bool bVar1;
@@ -71,9 +71,9 @@ int fn_8302F5B8(ulonglong param_1,int *param_2)
   undefined4 uStack_118;
   undefined1 auStack_110 [16];
   void *apvStack_100 [4];
-  undefined8 uStack_f0;
-  undefined8 uStack_e8;
-  undefined8 uStack_e0;
+  int uStack_f0;
+  int uStack_e8;
+  int uStack_e0;
   int iStack_d8;
   undefined1 auStack_d4 [72];
   int iStack_8c;

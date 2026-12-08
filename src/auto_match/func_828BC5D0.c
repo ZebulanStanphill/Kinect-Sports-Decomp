@@ -26,7 +26,7 @@ unsigned int * fn_828BC5D0(unsigned int *param_1,int param_2,int param_3,char pa
   while (cVar1 == '\0') {
     if (param_4 == '\0') {
       puVar6 = puVar3 + 3;
-      if (0xf < (unsigned int)puVar3[8]) {
+      if ((unsigned int)puVar3[8] >= 0x10) {
         puVar6 = (unsigned int *)*puVar6;
       }
       uVar7 = fn_8260D428(puVar8,0,*(unsigned int *)(param_3 + 0x1c),puVar6,puVar3[7]);
@@ -34,7 +34,7 @@ unsigned int * fn_828BC5D0(unsigned int *param_1,int param_2,int param_3,char pa
     }
     else {
       puVar6 = puVar8;
-      if (0xf < *(unsigned int *)(param_3 + 0x20)) {
+      if (*(unsigned int *)(param_3 + 0x20) >= 0x10) {
         puVar6 = (unsigned int *)*puVar8;
       }
       uVar7 = fn_8260D428(puVar3 + 3,0,puVar3[7],puVar6,*(unsigned int *)(param_3 + 0x1c));
@@ -63,7 +63,7 @@ unsigned int * fn_828BC5D0(unsigned int *param_1,int param_2,int param_3,char pa
   }
   puVar3 = apuStack_60;
   puVar5 = puVar8;
-  if (0xf < *(unsigned int *)(param_3 + 0x20)) {
+  if (*(unsigned int *)(param_3 + 0x20) >= 0x10) {
     puVar5 = (unsigned int *)*puVar8;
   }
   iVar4 = fn_8260D428(apuStack_60 + 3,0,apuStack_60[7],puVar5,*(unsigned int *)(param_3 + 0x1c)

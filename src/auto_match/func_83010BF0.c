@@ -40,7 +40,7 @@ int fn_83010BF0(int param_1,void *param_2,int param_3,char param_4)
   uchar uVar10;
   int iVar8;
   int iVar9;
-  undefined8 uStack_80;
+  int uStack_80;
   undefined4 *puStack_78;
   undefined4 *puStack_74;
   

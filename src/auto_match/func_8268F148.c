@@ -29,8 +29,8 @@ int * fn_8268F148(unsigned int *param_1,int param_2,unsigned int param_3)
             uVar6 = param_3 + 1 + uVar6) {
           uVar5 = param_3 + 1 + uVar5;
         }
-        if (uVar5 + (param_2 << (uVar1 & 0x3f)) <=
-            (unsigned int)((piVar3[9] << (uVar1 & 0x3f)) + (int)piVar3)) {
+        if (uVar5 + (param_2 << uVar1) <=
+            (unsigned int)((piVar3[9] << uVar1) + (int)piVar3)) {
           piVar2 = (int *)*piVar3;
           if (piVar2 == piVar3) {
             fn_8268E490(puVar7,piVar3);

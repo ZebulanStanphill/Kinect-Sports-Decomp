@@ -32,12 +32,12 @@ fn_82C12DD0(undefined8 param_1,longlong *param_2,ulonglong param_3,ushort *param
            undefined4 *param_5)
 
 {
-  ulonglong uVar1;
-  ulonglong uVar2;
-  undefined8 uVar3;
-  ulonglong uVar4;
-  ulonglong uVar5;
-  ulonglong uVar6;
+  uint uVar1;
+  uint uVar2;
+  int uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
   undefined4 auStack_60 [2];
   
   uVar2 = (ulonglong)*param_4;

@@ -27,14 +27,14 @@ extern int fn_82BEF330();
 extern int fn_82BEF948();
 extern int fn_82BF1AE0();
 
-undefined8 fn_82BEFD98(int *param_1)
+int fn_82BEFD98(int *param_1)
 
 {
   int *piVar1;
   uint uVar4;
   uchar uVar6;
-  longlong lVar2;
-  undefined8 uVar3;
+  int lVar2;
+  int uVar3;
   int iVar5;
   
   uVar4 = fn_82BE1A10();

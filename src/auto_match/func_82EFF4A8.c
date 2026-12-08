@@ -26,12 +26,12 @@ void fn_82EFF4A8(int param_1)
     lbl_8325F884 = lbl_8325F880;
     return;
   }
-  if (*(int *)(param_1 + 0x2a4) < 0xb) {
+  if (*(int *)(param_1 + 0x2a4) <= 0xa) {
     lbl_8325F88C = lbl_8325F880;
     lbl_8325F884 = lbl_8325F880;
     return;
   }
-  if (0xe < *(int *)(param_1 + 0x2a4)) {
+  if (*(int *)(param_1 + 0x2a4) >= 0xf) {
     lbl_8325F88C = lbl_8325F874;
     lbl_8325F884 = lbl_8325F874;
     return;

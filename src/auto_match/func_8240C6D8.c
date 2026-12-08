@@ -44,7 +44,7 @@ void fn_8240C6D8(int *param_1)
   if ((param_1[0x10] == 0) || (param_1[0x10] == 1)) {
     uVar7 = (((ulonglong)(uint)param_1[0x38] - 1 & 0xffffffff) >> 0x1f) - 1 &
             (ulonglong)(uint)param_1[0x38] - 1;
-    if (1 < (int)uVar7) {
+    if ((int)uVar7 >= 2) {
       uVar7 = 2;
     }
     fn_82508078(*(void **)param_1[9],
@@ -65,7 +65,7 @@ void fn_8240C6D8(int *param_1)
     uVar5 = *(undefined4 *)(iVar3 + 0x54);
     uVar2 = *(undefined4 *)(iVar3 + 0x58);
     if (*(int *)(iVar4 + 4) != 0) {
-      *(undefined4 *)(iVar4 + 0x1dc) = *(undefined4 *)(iVar3 + 0x6c);
+      *(float *)(iVar4 + 0x1dc) = *(float *)(iVar3 + 0x6c);
       *(undefined4 *)(iVar4 + 0x1d0) = uVar2;
       *(undefined4 *)(iVar4 + 0x1d8) = uVar1;
       *(undefined4 *)(iVar4 + 0x1cc) = uVar5;

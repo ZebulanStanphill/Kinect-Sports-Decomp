@@ -32,7 +32,7 @@ extern unsigned int lbl_832642E4;
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-ulonglong fn_82FF59A8(int param_1,void *param_2,char param_3,int param_4)
+uint fn_82FF59A8(int param_1,void *param_2,char param_3,int param_4)
 
 {
   float fVar1;
@@ -43,7 +43,7 @@ ulonglong fn_82FF59A8(int param_1,void *param_2,char param_3,int param_4)
   int iVar6;
   uint *puVar8;
   int *piVar9;
-  ulonglong uVar10;
+  uint uVar10;
   undefined4 *puVar7;
   
   piVar9 = (int *)(param_1 + 0x14);

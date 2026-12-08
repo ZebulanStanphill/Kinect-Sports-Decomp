@@ -33,7 +33,7 @@ extern unsigned int lbl_82015C38;
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-longlong fn_827522E0(longlong param_1,ulonglong param_2,int param_3)
+int fn_827522E0(int param_1,uint param_2,int param_3)
 
 {
   undefined4 *puVar1;

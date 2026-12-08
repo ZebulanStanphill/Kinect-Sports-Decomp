@@ -50,7 +50,7 @@ void fn_82795C78(int param_1,int param_2,unsigned char *param_3,unsigned __int64
   }
   else {
     param_5 = param_5 - param_4;
-    if ((__int64)param_5 < 1) goto LAB_82795dd8;
+    if ((__int64)param_5 <= 0) goto LAB_82795dd8;
   }
   do {
     if (*(unsigned int *)(iStack_e4 + 4) <= uStack_e0) break;
@@ -86,7 +86,7 @@ void fn_82795C78(int param_1,int param_2,unsigned char *param_3,unsigned __int64
       fn_8267C4F0(uVar3);
     }
     fn_826FDF58(auStack_c0);
-  } while (0 < (int)param_5);
+  } while ((int)param_5 >= 1);
 LAB_82795dd8:
   *(short *)(param_1 + 0x24) = *(short *)(param_1 + 0x24) + 1;
   if (iStack_f4 != 0) {

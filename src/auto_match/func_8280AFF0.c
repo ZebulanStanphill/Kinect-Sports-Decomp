@@ -22,7 +22,7 @@ typedef int code();
 /* WARNING: Inlined function: __savefpr_23 */
 /* WARNING: Inlined function: __restfpr_23 */
 
-void fn_8280AFF0(float *param_1,int param_2,int param_3,longlong param_4)
+void fn_8280AFF0(float *param_1,int param_2,int param_3,int param_4)
 
 {
   float fVar1;

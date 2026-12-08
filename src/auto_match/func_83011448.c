@@ -37,7 +37,7 @@ void fn_83011448(void *param_1,int param_2,void *param_3,char param_4)
   undefined4 *puVar6;
   uint uVar7;
   int iVar8;
-  undefined8 uStack_80;
+  int uStack_80;
   undefined4 *puStack_78;
   undefined4 *puStack_74;
   

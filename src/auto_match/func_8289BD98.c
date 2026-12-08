@@ -26,7 +26,7 @@ extern void fn_8289BBE8();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-longlong fn_8289BD98(void *param_1,int param_2)
+int fn_8289BD98(void *param_1,int param_2)
 
 {
   char cVar1;
@@ -36,7 +36,7 @@ longlong fn_8289BD98(void *param_1,int param_2)
   uint uVar5;
   undefined4 *puVar6;
   undefined4 *puVar7;
-  ulonglong uVar8;
+  uint uVar8;
   undefined4 *puStack_3c;
   undefined4 *apuStack_38 [4];
   

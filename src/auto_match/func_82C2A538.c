@@ -42,7 +42,7 @@ unsigned __int64 fn_82C2A538(int param_1,int param_2)
           *(unsigned int *)(iVar1 + 8) = 0;
         }
         uVar3 = fn_82C10B28(*(unsigned int *)(iVar1 + 0x30),0x1f,aiStack_20[0] + 0x2c);
-        if (-1 < (int)uVar3) {
+        if ((int)uVar3 >= 0) {
           uVar3 = fn_82C10B28(*(unsigned int *)(iVar1 + 0x30),0x1f,aiStack_20);
         }
         return uVar3;

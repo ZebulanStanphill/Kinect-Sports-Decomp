@@ -61,7 +61,7 @@ void fn_82287DA8(int param_1,unsigned int param_2)
            ((*(unsigned char *)(*(int *)(*(int *)(lbl_83265988 + 0xf0) + 8) + 8) & 0x10) == 0)) {
           uVar5 = param_2;
           if (*(int *)(*(int *)(param_1 + 0x11f0) + 0x18b8) == 1) {
-            uVar5 = -((param_2 < 2) - 1);
+            uVar5 = -((param_2 <= 1) - 1);
           }
           fn_8234F298(*(int *)(param_1 + 0x11f0) + 0x234,uVar5,auStack_430,auStack_42c);
           puVar7 = auStack_42c;
@@ -77,7 +77,7 @@ void fn_82287DA8(int param_1,unsigned int param_2)
     }
 LAB_82287e3c:
     uVar9 = uVar9 + 1;
-    if (3 < (uVar9 & 0xffffffff)) {
+    if ((uVar9 & 0xffffffff) >= 4) {
       fn_82287F00(param_1,param_2);
       return;
     }

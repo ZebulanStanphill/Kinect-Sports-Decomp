@@ -29,7 +29,7 @@ extern int fn_8296BD78();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-undefined8 fn_8296C2D8(void *param_1,uint param_2)
+int fn_8296C2D8(void *param_1,uint param_2)
 
 {
   uint *puVar1;
@@ -37,14 +37,14 @@ undefined8 fn_8296C2D8(void *param_1,uint param_2)
   int *piVar3;
   int *piVar4;
   int iVar6;
-  undefined8 uVar5;
+  int uVar5;
   int iVar7;
   int iVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  longlong lVar11;
+  uint uVar9;
+  uint uVar10;
+  int lVar11;
   uint uVar12;
-  ulonglong uVar13;
+  uint uVar13;
   double dVar14;
   
   iVar6 = fn_82964868((int)param_1,param_2);

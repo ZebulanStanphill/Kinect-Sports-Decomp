@@ -1,5 +1,5 @@
 extern int fn_828FA8D8();
-extern int fn_82F66AA0();
+extern int isxdigit();
 
 
 int fn_828FB0B0(int param_1,char *param_2,int *param_3)
@@ -12,9 +12,9 @@ int fn_828FB0B0(int param_1,char *param_2,int *param_3)
   
   pcVar4 = param_2 + 2;
   if ((((pcVar4 < *(char **)(param_1 + 4)) && (*param_2 == '0')) && (param_2[1] == 'x')) &&
-     (iVar2 = fn_82F66AA0(*pcVar4), iVar2 != 0)) {
+     (iVar2 = isxdigit(*pcVar4), iVar2 != 0)) {
     iVar2 = 0;
-    while ((pcVar4 < *(char **)(param_1 + 4) && (iVar3 = fn_82F66AA0(*pcVar4), iVar3 != 0))) {
+    while ((pcVar4 < *(char **)(param_1 + 4) && (iVar3 = isxdigit(*pcVar4), iVar3 != 0))) {
       cVar1 = *pcVar4;
       if (cVar1 < 'a') {
         iVar3 = (int)cVar1 + iVar2 * 0x10;

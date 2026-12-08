@@ -29,6 +29,8 @@ extern int fn_823E37D0();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
+extern unsigned int lbl_821AC494;
+
 void fn_823C44A0(void *param_1)
 
 {
@@ -57,9 +59,9 @@ void fn_823C44A0(void *param_1)
   }
   piVar3 = *(int **)(iVar7 * 4 + **(int **)((int)param_1 + 8));
   piVar4 = *(int **)(iVar6 * 4 + **(int **)((int)param_1 + 8));
-  fn_822ACAD8(*(undefined4 *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x48),0xffffffff821ac494,
+  fn_822ACAD8(*(undefined4 *)(*(int *)(piVar3[4] * 4 + *piVar3) + 0x48),&lbl_821AC494,
               0xffffffff821b6034);
-  fn_822ACAD8(*(undefined4 *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x48),0xffffffff821ac494,
+  fn_822ACAD8(*(undefined4 *)(*(int *)(piVar4[4] * 4 + *piVar4) + 0x48),&lbl_821AC494,
               0xffffffff821b6040);
   iVar5 = fn_8225F160();
   if (*(int *)(iVar5 + 8) == 0) {

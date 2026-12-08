@@ -22,10 +22,10 @@ typedef int code();
 extern int fn_82E323D0();
 extern int memset();
 
-undefined8 fn_82E32F68(int param_1)
+int fn_82E32F68(int param_1)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   
   uVar1 = fn_82E323D0();
   if (-1 < (int)uVar1) {

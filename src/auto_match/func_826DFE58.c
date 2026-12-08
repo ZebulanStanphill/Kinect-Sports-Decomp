@@ -38,7 +38,7 @@ void fn_826DFE58(void *param_1)
   void *pvVar5;
   int iVar6;
   undefined1 *puVar7;
-  ulonglong uVar8;
+  uint uVar8;
   int *piVar9;
   int iVar10;
   uint auStack_40 [4];

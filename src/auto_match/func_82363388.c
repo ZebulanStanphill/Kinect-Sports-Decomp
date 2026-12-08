@@ -38,7 +38,7 @@ void fn_82363388(int param_1)
   uint uVar1;
   int iVar2;
   void *pvVar3;
-  int iVar4;
+  uint iVar4;
   uchar uVar5;
   undefined **ppuVar6;
   double dVar7;

@@ -22,12 +22,12 @@ typedef int code();
 extern unsigned char fn_8289DDD0();
 extern void fn_8289DF30();
 
-undefined8 fn_828E6A10(int *param_1)
+int fn_828E6A10(int *param_1)
 
 {
   void *pvVar1;
   uchar uVar3;
-  undefined8 uVar2;
+  int uVar2;
   
   pvVar1 = (void *)param_1[1];
   if ((pvVar1 != (void *)0x0) && (uVar3 = fn_8289DDD0(pvVar1), uVar3 != '\0')) {

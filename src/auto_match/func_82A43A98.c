@@ -27,12 +27,12 @@ extern int fn_82A51730();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-ulonglong fn_82A43A98(void *param_1,int param_2)
+uint fn_82A43A98(void *param_1,int param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  ulonglong uVar3;
+  uint uVar3;
   int *apiStack_30 [2];
   
   uVar3 = 0;
@@ -43,14 +43,14 @@ ulonglong fn_82A43A98(void *param_1,int param_2)
       *(undefined4 *)((int)param_1 + 0x3c) = *(undefined4 *)((int)param_1 + 0x3c);
       iVar2 = fn_82A51730(param_1);
       uVar3 = (ulonglong)iVar2;
-      if (-1 < (longlong)uVar3) {
+      if ((longlong)uVar3 >= 0) {
         if (*(int *)((int)param_1 + 0x34) == 0) {
           uVar3 = 0;
         }
         else {
           uVar3 = fn_82A4FA30();
         }
-        if (-1 < (int)uVar3) {
+        if ((int)uVar3 >= 0) {
           if ((*(uint *)((int)param_1 + 0x38) & 8) != 0) {
             fn_82A403E8(*(int *)((int)param_1 + 0x30));
             *(undefined4 *)((int)param_1 + 0x84) = 0;
@@ -72,7 +72,7 @@ ulonglong fn_82A43A98(void *param_1,int param_2)
               uVar3 = (**(code **)*puVar1)(puVar1,0x1337f001);
             }
           }
-          if (-1 < (int)uVar3) {
+          if ((int)uVar3 >= 0) {
             uVar3 = (**(code **)(**(int **)((int)param_1 + 0x8c) + 0x2c))
                               (*(int **)((int)param_1 + 0x8c),
                                *(undefined4 *)(*(int *)((int)param_1 + 0x78) + 4),0x1337f001);

@@ -38,17 +38,17 @@ extern unsigned int lbl_83156AA0;
 /* WARNING: Inlined function: __savegprlr_27 */
 /* WARNING: Type propagation algorithm not settling */
 
-undefined8 fn_8260CC20(int param_1,void *param_2)
+int fn_8260CC20(int param_1,void *param_2)
 
 {
   char cVar1;
   int iVar2;
   uint uVar5;
   int iVar6;
-  undefined8 uVar3;
-  longlong lVar4;
+  int uVar3;
+  int lVar4;
   char *pcVar7;
-  longlong lVar8;
+  int lVar8;
   uint uStack_230;
   int aiStack_22c [7];
   undefined4 *******apppppppuStack_210 [5];
@@ -83,7 +83,7 @@ undefined8 fn_8260CC20(int param_1,void *param_2)
     if (iVar6 == 0) {
       iVar6 = *(int *)lbl_83156AA0;
       uVar3 = fn_82811400(auStack_1e0,4);
-      lVar4 = (**(code **)(iVar6 + 0xc))(lbl_83156AA0,0x68,uVar3);
+      lVar4 = (*(code *)(iVar6 + 0xc))(lbl_83156AA0,0x68,uVar3);
       if (lVar4 == 0) {
         uVar3 = 0;
       }
@@ -119,7 +119,7 @@ undefined8 fn_8260CC20(int param_1,void *param_2)
   else {
     iVar2 = *(int *)lbl_83156AA0;
     uVar3 = fn_82811400(auStack_1e0,4);
-    lVar4 = (**(code **)(iVar2 + 0xc))(lbl_83156AA0,0x68,uVar3);
+    lVar4 = (*(code *)(iVar2 + 0xc))(lbl_83156AA0,0x68,uVar3);
     if (lVar4 == 0) {
       uVar3 = 0;
     }

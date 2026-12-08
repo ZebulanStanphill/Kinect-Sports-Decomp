@@ -37,7 +37,7 @@ float * fn_826CC7E0(float *param_1,int param_2,undefined4 *param_3)
   bool bVar8;
   float *pfVar9;
   int iVar10;
-  ulonglong uVar11;
+  uint uVar11;
   undefined1 auStack_60 [16];
   undefined4 uStack_50;
   undefined4 uStack_4c;

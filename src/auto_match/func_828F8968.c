@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_8265C990();
 extern int fn_828F5778();
 extern void fn_828F5A30();
@@ -36,13 +36,13 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_22 */
 
-ulonglong fn_828F8968(int param_1,int *param_2)
+uint fn_828F8968(int param_1,int *param_2)
 
 {
   byte bVar1;
   byte bVar2;
   int iVar4;
-  ulonglong uVar3;
+  uint uVar3;
   byte *pbVar5;
   byte *pbVar6;
   byte *pbVar7;
@@ -194,7 +194,7 @@ LAB_828f8bf0:
               }
             }
           }
-          *(uint *)(param_1 + 0x4c) = (uint)LZCOUNT(*param_2 + -0xc) >> 5;
+          *(uint *)(param_1 + 0x4c) = (*param_2 + -0xc == 0);
           if (*(int *)(param_1 + 0x5c) != 0) {
             iVar4 = *(int *)(param_1 + 0x74);
             if (iVar4 == 0) {

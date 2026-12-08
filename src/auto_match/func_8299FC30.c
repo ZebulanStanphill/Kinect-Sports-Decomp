@@ -48,8 +48,8 @@ int fn_8299FC30(void *param_1,int *param_2,uint param_3,void *param_4)
   void *pvVar9;
   uint uVar10;
   uint uVar11;
-  undefined8 uVar12;
-  ulonglong uVar13;
+  int uVar12;
+  uint uVar13;
   bool bVar14;
   int *piVar15;
   int *piVar16;
@@ -57,7 +57,7 @@ int fn_8299FC30(void *param_1,int *param_2,uint param_3,void *param_4)
   int iVar18;
   bool bVar20;
   uint uVar19;
-  longlong lVar21;
+  int lVar21;
   double dVar22;
   int *piStack0000001c;
   uint uStack00000024;

@@ -36,7 +36,7 @@ void fn_82243568(int param_1,int param_2,int param_3,int param_4)
     *(undefined4 *)(param_1 + 4) = 7;
     uVar1 = *(uint *)(param_3 + 0xc);
     *(uint *)(param_1 + 0xc) = uVar1;
-    if (uVar1 < 5) {
+    if (uVar1 <= 4) {
       *(undefined4 *)(param_1 + 8) = 0;
     }
     else {
@@ -52,7 +52,7 @@ void fn_82243568(int param_1,int param_2,int param_3,int param_4)
   param_2 = param_2 + 2;
   if (*(int *)(param_1 + 4) == 7) {
     iVar2 = (param_4 + 2) * 4;
-    if (*(uint *)(param_1 + 0xc) < 5) {
+    if (*(uint *)(param_1 + 0xc) <= 4) {
       *(undefined4 *)(param_2 * 4 + param_1) = *(undefined4 *)(iVar2 + param_3);
     }
     else {

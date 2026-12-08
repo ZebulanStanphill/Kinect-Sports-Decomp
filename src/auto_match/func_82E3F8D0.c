@@ -46,9 +46,9 @@ int fn_82E3F8D0(int param_1)
   piStack_58 = (int *)0x0;
   iVar1 = (**(code **)**(undefined4 **)(param_1 + 0x48))
                     (*(undefined4 **)(param_1 + 0x48),0xffffffff82154c18,&piStack_54);
-  if (((-1 < iVar1) &&
+  if (((iVar1 >= 0) &&
       (iVar1 = (**(code **)(*piStack_54 + 0x24))(piStack_54,0xffffffff8202e618,&piStack_5c),
-      -1 < iVar1)) && (iVar1 = (**(code **)(*piStack_5c + 0x14))(), -1 < iVar1)) {
+      iVar1 >= 0)) && (iVar1 = (**(code **)(*piStack_5c + 0x14))(), iVar1 >= 0)) {
     uStack_4c = 0;
     iVar2 = (**(code **)(*piStack_5c + 0xc))(piStack_5c,1,&piStack_60,&uStack_4c);
     while (iVar2 == 0) {
@@ -83,7 +83,7 @@ int fn_82E3F8D0(int param_1)
         iVar2 = fn_82E3C690((void *)(param_1 + 0x1ac),auStack_48,auStack_40,&pvStack_50);
         if (iVar2 == 0) break;
         iVar1 = fn_82E6F3A0(pvStack_50);
-      } while (-1 < iVar1);
+      } while (iVar1 >= 0);
     }
   }
 LAB_82e3faa0:

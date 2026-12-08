@@ -35,14 +35,14 @@ extern void fn_8265C9E0();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-undefined8 fn_8233C550(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
+int fn_8233C550(int param_1,int param_2,int param_3,undefined4 param_4)
 
 {
   bool bVar1;
   uint uVar2;
   void *pvVar3;
-  ulonglong uVar4;
-  undefined8 uVar5;
+  uint uVar4;
+  int uVar5;
   uchar uVar8;
   void *pvVar6;
   void *pvVar7;

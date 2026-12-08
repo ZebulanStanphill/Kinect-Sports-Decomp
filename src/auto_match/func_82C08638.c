@@ -41,16 +41,16 @@ void fn_82C08638(int *param_1,ulonglong param_2,ulonglong param_3,int param_4)
   iStack_50 = 0;
   aiStack_48[0] = 0;
   if ((((param_2 & 0xff) != (param_3 & 0xff)) &&
-      (iVar3 = (**(code **)(*param_1 + 0x10))(*param_1,param_2,param_3), -1 < iVar3)) &&
-     (iVar3 = fn_82C10F40((void *)param_1[0x8e],(uchar)param_2,&iStack_4c), -1 < iVar3)) {
+      (iVar3 = (**(code **)(*param_1 + 0x10))(*param_1,param_2,param_3), iVar3 >= 0)) &&
+     (iVar3 = fn_82C10F40((void *)param_1[0x8e],(uchar)param_2,&iStack_4c), iVar3 >= 0)) {
     uVar5 = (uchar)param_3;
     iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50);
-    if (((((iVar3 == -0x7fafffea) || (-1 < iVar3)) &&
-         ((iStack_50 != 0 || (iVar3 = fn_82C08290(param_1,uVar5,param_4), -1 < iVar3)))) &&
-        ((iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), -1 < iVar3 &&
+    if (((((iVar3 == -0x7fafffea) || (iVar3 >= 0)) &&
+         ((iStack_50 != 0 || (iVar3 = fn_82C08290(param_1,uVar5,param_4), iVar3 >= 0)))) &&
+        ((iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), iVar3 >= 0 &&
          (uVar2 = *(uint *)(iStack_4c + 4), uVar2 != 2)))) &&
        ((uVar2 != 0 &&
-        (((*(int *)(iStack_50 + 4) != 3 && (*(int *)(iStack_50 + 4) != 1)) && (uVar2 < 4)))))) {
+        (((*(int *)(iStack_50 + 4) != 3 && (*(int *)(iStack_50 + 4) != 1)) && (uVar2 <= 3)))))) {
       if (uVar2 == 1) {
         *(undefined4 *)(iStack_4c + 4) = 2;
         *(undefined4 *)(iStack_4c + 0x10) = 1;
@@ -84,15 +84,15 @@ void fn_82C08638(int *param_1,ulonglong param_2,ulonglong param_3,int param_4)
         param_2 = (ulonglong)bVar1;
       }
       uVar2 = *(uint *)(iStack_50 + 4);
-      if ((uVar2 < 4) && (uVar2 != 1)) {
+      if ((uVar2 <= 3) && (uVar2 != 1)) {
         if (uVar2 == 2) {
           piVar4 = param_1;
           fn_82C06C18((int)param_1,param_3);
-          if (-1 < (int)piVar4) {
+          if ((int)piVar4 >= 0) {
             iStack_50 = 0;
             iVar3 = fn_82C08290(param_1,uVar5,param_4);
-            if ((-1 < iVar3) &&
-               (iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), -1 < iVar3)) {
+            if ((iVar3 >= 0) &&
+               (iVar3 = fn_82C10F40((void *)param_1[0x8e],uVar5,&iStack_50), iVar3 >= 0)) {
               *(undefined4 *)(iStack_50 + 4) = 1;
               *(undefined4 *)(iStack_50 + 0x10) = 0;
               *(undefined1 *)(iStack_50 + 0x14) = 0;

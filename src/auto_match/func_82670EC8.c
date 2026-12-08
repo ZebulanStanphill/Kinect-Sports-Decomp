@@ -27,11 +27,9 @@ void fn_82670EC8(int param_1,undefined4 param_2)
 {
   unsigned int stack0x0000001c = 0;
 
-  undefined4 uStack0000001c;
   int aiStack_20 [2];
   
-  uStack0000001c = param_2;
-  fn_82829120(aiStack_20,(void *)(param_1 + 100),&stack0x0000001c);
+  fn_82829120(aiStack_20,(void *)(param_1 + 100),&param_2);
   if (aiStack_20[0] != *(int *)(param_1 + 0x68)) {
     if (*(uint *)(aiStack_20[0] + 0x10) < 2) {
       _erase____Tree_V___Tset_traits_UElement_82825AD0__U__less_UElement_82825AD0___std__V__allocator_UElement_82825AD0___3__0A__std___std__QAA_AV___Tree_const_iterator_V___Tree_val_V___Tset_traits_UElement_82825AD0__U__less_UElement_82825AD0___std__V__allocator_UElement_82825AD0___3__0A__std___std___2_V32__Z

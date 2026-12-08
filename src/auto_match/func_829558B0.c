@@ -70,7 +70,7 @@ ulonglong fn_829558B0(int *param_1)
   undefined8 uStack_a8;
   
   uVar7 = fn_8294B7A8();
-  if (-1 < (int)uVar7) {
+  if ((int)uVar7 >= 0) {
     uStack_e0 = 0;
     uVar20 = 0;
     if (param_1[2] != 0) {
@@ -102,7 +102,7 @@ ulonglong fn_829558B0(int *param_1)
           iVar4 = *(int *)(*(int *)puVar3[4] * 4 + param_1[5]);
           iVar15 = *(int *)(iVar4 + 0x14);
           iVar4 = *(int *)(iVar4 + 0x18);
-          iVar9 = (**(code **)(*param_1 + 0x20))(param_1,puVar3,&iStack_dc);
+          iVar9 = (*(code *)(*param_1 + 0x20))(param_1,puVar3,&iStack_dc);
           while ((iVar9 != 0 && ((*puVar3 & 0xfff00000) != 0x74100000))) {
             iVar19 = *(int *)(*(int *)(*(int *)(*(int *)(iStack_dc * (int)uVar7 * 4 + puVar3[2]) * 4
                                                + param_1[5]) + 4) * 4 + param_1[4]);
@@ -119,7 +119,7 @@ LAB_82955f70:
               do {
                 iVar9 = *(int *)(*(int *)(*(int *)(*(int *)((int)lVar24 + puVar3[2]) * 4 +
                                                   param_1[5]) + 4) * 4 + param_1[4]);
-                iVar10 = (**(code **)(*param_1 + 0x170))(param_1,puVar3,uVar23);
+                iVar10 = (*(code *)(*param_1 + 0x170))(param_1,puVar3,uVar23);
                 if ((((iVar10 != 1) && (uVar18 = *(uint *)(iVar9 + 4), (uVar18 & 0x40) != 0)) &&
                     (((uVar18 ^ *(uint *)(iVar19 + 4)) & 0x12bf) == 0)) && ((uVar1 & 0xfffff) != 0))
                 {
@@ -207,7 +207,7 @@ LAB_82955f70:
               }
               uVar21 = uVar21 + 4;
               iVar12 = iVar12 + 1;
-            } while (uVar21 < 0x10);
+            } while (uVar21 <= 0xf);
             iVar12 = fn_829646C8((int)param_1,uVar22 & 0xfffff | 0x10000000,uVar22,uVar22);
             if (iVar12 == -1) {
               return 0xffffffff8007000e;
@@ -244,7 +244,7 @@ LAB_82955f70:
                 } while ((iVar13 != iVar15) || (iVar11 != iVar4));
                 if ((((iVar13 == iVar15) &&
                      ((iVar11 == iVar4 &&
-                      (iVar13 = (**(code **)(*param_1 + 0x20))(param_1,puVar6,0), iVar13 != 0)))) &&
+                      (iVar13 = (*(code *)(*param_1 + 0x20))(param_1,puVar6,0), iVar13 != 0)))) &&
                     ((*puVar6 & 0xfff00000) != 0x74100000)) && (uVar22 = 0, puVar6[1] != 0)) {
                   iVar13 = 0;
                   do {
@@ -278,7 +278,7 @@ LAB_82955f70:
               }
               iVar12 = iVar12 + 4;
             }
-            iVar9 = (**(code **)(*param_1 + 0x20))(param_1,puVar3,&iStack_dc);
+            iVar9 = (*(code *)(*param_1 + 0x20))(param_1,puVar3,&iStack_dc);
             uVar21 = uStack_d8;
             iVar19 = iStack_d4;
           }

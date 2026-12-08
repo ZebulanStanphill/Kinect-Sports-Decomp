@@ -28,7 +28,7 @@ extern int fn_82A64020();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-longlong fn_82A5ED20(int param_1,ulonglong param_2,int *param_3,undefined8 param_4,int *param_5)
+int fn_82A5ED20(int param_1,uint param_2,int *param_3,int param_4,int *param_5)
 
 {
   ushort uVar1;
@@ -36,13 +36,13 @@ longlong fn_82A5ED20(int param_1,ulonglong param_2,int *param_3,undefined8 param
   short sVar3;
   short *psVar4;
   float *pfVar5;
-  ulonglong uVar6;
+  uint uVar6;
   int iVar7;
   uint uVar8;
   uint uVar9;
   int iVar10;
   undefined4 uVar11;
-  longlong lVar12;
+  int lVar12;
   short sVar13;
   uint uVar14;
   int *piVar15;
@@ -84,14 +84,14 @@ longlong fn_82A5ED20(int param_1,ulonglong param_2,int *param_3,undefined8 param
       if (*(short *)*param_5 == -2) {
         iVar10 = *(int *)((short *)*param_5 + 10);
       }
-      if (((iVar7 == 0) && (iVar7 = 0, uVar14 != 0)) && (uVar14 < 9)) {
+      if (((iVar7 == 0) && (iVar7 = 0, uVar14 != 0)) && (uVar14 <= 8)) {
         iVar7 = *(int *)(&DAT_8315f708 + (uint)uVar1 * 4);
       }
-      if (((iVar10 == 0) && (iVar10 = 0, uVar2 != 0)) && (uVar2 < 9)) {
+      if (((iVar10 == 0) && (iVar10 = 0, uVar2 != 0)) && (uVar2 <= 8)) {
         iVar10 = *(int *)(&DAT_8315f708 + (uint)uVar2 * 4);
       }
       lVar12 = fn_82A5E850(uVar14,uVar2,iVar7,iVar10);
-      if (-1 < lVar12) {
+      if (lVar12 >= 0) {
         uVar16 = 4;
         *(undefined4 *)(param_1 + 0x14) = 0;
         if ((uint)uVar1 == (uint)uVar2) {

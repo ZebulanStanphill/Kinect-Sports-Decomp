@@ -26,7 +26,7 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_19 */
 
-undefined8 fn_82966AA8(int param_1,ulonglong param_2,int *param_3,ulonglong param_4,int *param_5)
+int fn_82966AA8(int param_1,uint param_2,int *param_3,uint param_4,int *param_5)
 
 {
   int iVar1;
@@ -36,12 +36,12 @@ undefined8 fn_82966AA8(int param_1,ulonglong param_2,int *param_3,ulonglong para
   undefined4 *puVar5;
   uint uVar6;
   int iVar7;
-  ulonglong uVar8;
+  uint uVar8;
   int iVar9;
   int iVar10;
   int *piVar11;
   int iVar13;
-  longlong lVar12;
+  int lVar12;
   int iVar14;
   int iVar15;
   int iVar16;

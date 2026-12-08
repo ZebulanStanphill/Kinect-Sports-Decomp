@@ -58,7 +58,7 @@ LAB_828fe044:
     }
     iVar4 = *(int *)(iVar4 + 0x28);
     if (iVar4 != 0) {
-      if (((int)param_1[0xe] < 4) || (5 < (int)param_1[0xe])) {
+      if (((int)param_1[0xe] <= 3) || ((int)param_1[0xe] >= 6)) {
         fn_828FA8D8(*param_1,param_2 + 0x10,0x7d8,0xffffffff8202caa0);
         param_1[0x13] = 1;
       }
@@ -74,7 +74,7 @@ LAB_828fe044:
   }
   if ((*(int *)(param_2 + 0x40) != 0) && (*(int *)(*(int *)(param_2 + 0x40) + 4) == 0x19)) {
     iVar4 = param_1[0xe];
-    if (((-1 < iVar4) && (iVar4 < 2)) || ((5 < iVar4 && (iVar4 < 0xb)))) {
+    if (((iVar4 >= 0) && (iVar4 <= 1)) || ((iVar4 >= 6 && (iVar4 <= 0xa)))) {
       fn_828FA8D8(*param_1,param_2 + 0x10,0x7e5,0xffffffff8202ca6c);
       param_1[0x13] = 1;
     }
@@ -122,7 +122,7 @@ LAB_828fe044:
     uVar12 = uVar12 + 1;
     piVar13 = piVar13 + 1;
     lVar11 = lVar10;
-  } while (uVar12 < 4);
+  } while (uVar12 <= 3);
   uVar5 = fn_828FDE70(param_1,lVar10);
   if ((int)uVar5 < 0) {
     return uVar5;
@@ -130,12 +130,12 @@ LAB_828fe044:
   uVar12 = param_1[0x18];
   uVar14 = *(unsigned int *)(param_2 + 0x30);
   if ((uVar14 == 3) &&
-     (((iVar4 = param_1[0xe], -1 < iVar4 && (iVar4 < 6)) || ((9 < iVar4 && (iVar4 < 0x10)))))) {
+     (((iVar4 = param_1[0xe], iVar4 >= 0 && (iVar4 <= 5)) || ((iVar4 >= 10 && (iVar4 <= 0xf)))))) {
     iVar4 = *(int *)(param_2 + 0x48);
     uVar8 = 0x7000000;
     uVar14 = 2;
     uVar7 = *(unsigned int *)(iVar4 + 0x14);
-    if (uVar7 < 0x7000001) {
+    if (uVar7 <= 0x7000000) {
       if (uVar7 == 0x7000000) {
         uVar8 = 0x8000000;
       }
@@ -193,7 +193,7 @@ LAB_828fe3f8:
     uVar14 = uVar14 | 0x10000000;
   }
   iVar4 = param_1[0xe];
-  if (((0 < iVar4) && (iVar4 < 6)) || ((9 < iVar4 && (iVar4 < 0x10)))) {
+  if (((iVar4 >= 1) && (iVar4 <= 5)) || ((iVar4 >= 10 && (iVar4 <= 0xf)))) {
     uVar14 = (unsigned int)((lVar10 - 1U & 0xffffffff) << 0x18) | uVar14;
   }
   iVar4 = *(int *)(param_2 + 0x30);
@@ -256,14 +256,14 @@ LAB_828fe5e0:
     do {
       iVar3 = *piVar9;
       if (iVar3 == 0) break;
-      if ((4 < *(int *)(iVar3 + 0x10)) && (*(int *)(iVar3 + 0x10) < 9)) {
+      if ((*(int *)(iVar3 + 0x10) >= 5) && (*(int *)(iVar3 + 0x10) <= 8)) {
         *(float *)(iVar4 * 4 + param_1[0x17]) = (float)*(double *)(iVar3 + 0x18);
       }
       uVar14 = uVar14 + 1;
       piVar9 = piVar9 + 1;
       iVar4 = param_1[0x18] + 1;
       param_1[0x18] = iVar4;
-    } while (uVar14 < 4);
+    } while (uVar14 <= 3);
   }
   else if (iVar3 == 0x30) {
     uVar14 = 0;
@@ -277,7 +277,7 @@ LAB_828fe5e0:
       piVar9 = piVar9 + 1;
       iVar4 = param_1[0x18] + 1;
       param_1[0x18] = iVar4;
-    } while (uVar14 < 4);
+    } while (uVar14 <= 3);
   }
   else if (iVar3 == 0x2f) {
     *(unsigned int *)(iVar4 * 4 + param_1[0x17]) = (unsigned int)(*(int *)(*piVar9 + 0x18) != 0);
@@ -322,7 +322,7 @@ LAB_828fe5e0:
       }
       uVar14 = uVar14 + 1;
       piVar9 = piVar9 + 1;
-    } while (uVar14 < 4);
+    } while (uVar14 <= 3);
   }
   if ((unsigned __int64)(unsigned int)param_1[0x18] != (lVar10 + (unsigned __int64)uVar12 & 0xffffffff)) {
     fn_828FA8D8(*param_1,param_2 + 0x10,0,0xffffffff8202c950);

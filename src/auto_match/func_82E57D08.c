@@ -38,12 +38,12 @@ int fn_82E57D08(int *param_1,uint *param_2)
   int iVar3;
   void *pvVar4;
   int iVar5;
-  ulonglong uVar2;
+  uint uVar2;
   uint uVar6;
   uint uVar7;
   uint uVar8;
   int *piVar9;
-  ulonglong uVar10;
+  uint uVar10;
   byte abStack_70 [2];
   ushort auStack_6e [7];
   

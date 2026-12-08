@@ -38,14 +38,14 @@ void fn_828B25C8(int param_1)
   int *piVar3;
   int iVar4;
   bool bVar5;
-  ulonglong uVar6;
+  uint uVar6;
   void *pvVar9;
-  ulonglong uVar7;
-  ulonglong uVar8;
+  uint uVar7;
+  uint uVar8;
   uint uVar10;
   undefined8 *puVar11;
-  undefined8 uVar13;
-  longlong lVar14;
+  uint uVar13;
+  uint lVar14;
   uchar uVar12;
   
   if ((*(int *)(param_1 + 4) != 0) &&

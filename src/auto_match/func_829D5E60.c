@@ -28,14 +28,14 @@ extern unsigned int lbl_832179FC;
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-undefined8 fn_829D5E60(uint param_1)
+int fn_829D5E60(uint param_1)
 
 {
   uint uVar2;
-  undefined8 uVar1;
-  ulonglong uVar3;
-  longlong lVar4;
-  ulonglong uVar5;
+  int uVar1;
+  uint uVar3;
+  int lVar4;
+  uint uVar5;
   int iVar6;
   undefined4 auStack_30 [4];
   

@@ -44,10 +44,10 @@ fn_8247E810(undefined4 *param_1,int *param_2,undefined4 param_3,undefined8 param
            undefined4 param_5)
 
 {
-  longlong lVar1;
-  undefined8 uVar2;
+  int lVar1;
+  int uVar2;
   undefined4 uVar4;
-  ulonglong uVar3;
+  uint uVar3;
   int iVar5;
   uint uVar6;
   int *piVar7;

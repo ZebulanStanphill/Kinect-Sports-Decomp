@@ -12,7 +12,7 @@ void fn_82F14588(unsigned int *param_1,unsigned __int64 param_2)
   unsigned char *pbVar5;
   int iVar6;
   
-  if ((int)param_1[4] < 2) goto code_r0x82f14604;
+  if ((int)param_1[4] <= 1) goto code_r0x82f14604;
   if (*(int *)(param_1[0x12] + 8) == 0) {
     if (param_1[10] != param_1[0xb]) {
       fn_82F02410(param_2,1,1);
@@ -31,7 +31,7 @@ code_r0x82f14604:
   iVar6 = 0;
   param_1[0x11] = param_1[10];
   pbVar5 = (unsigned char *)(((int)(*param_1 + 1) >> 1) * param_1[10] + param_1[6]);
-  if (0 < (__int64)((unsigned __int64)*param_1 - 1)) {
+  if ((__int64)((unsigned __int64)*param_1 - 1) >= 1) {
     iVar4 = 0;
     do {
       bVar1 = *pbVar5;

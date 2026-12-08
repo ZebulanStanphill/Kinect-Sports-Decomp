@@ -46,7 +46,7 @@ uint fn_82C0B820(int param_1,undefined2 *param_2,undefined2 *param_3,int param_4
     return 0;
   }
   if (((param_3 == (undefined2 *)0x0) || (param_3 == param_2 + 1)) ||
-     (*(ushort *)(param_1 + 0x4c) < 2)) {
+     (*(ushort *)(param_1 + 0x4c) <= 1)) {
     iVar3 = fn_82C1CDD0(pvVar2,param_5,auStack_40,(int)param_2,param_4,0,param_6,(int)puVar6,
                         in_stack_ffffff68,in_stack_ffffff6c);
   }
@@ -69,7 +69,7 @@ uint fn_82C0B820(int param_1,undefined2 *param_2,undefined2 *param_3,int param_4
       } while (uVar5 < auStack_40[0]);
     }
   }
-  if (-1 < iVar3) {
+  if (iVar3 >= 0) {
     if (auStack_40[0] == 0) {
       *(undefined4 *)(param_1 + 0x22c) = 0;
       *puVar6 = 2;

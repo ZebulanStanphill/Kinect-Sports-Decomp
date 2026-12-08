@@ -28,12 +28,12 @@ extern unsigned int lbl_82196FAC;
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-longlong fn_826A2738(int param_1,void *param_2)
+int fn_826A2738(int param_1,void *param_2)
 
 {
   uint uVar1;
   uchar uVar3;
-  longlong lVar2;
+  int lVar2;
   undefined1 auStack_40 [32];
   
   *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;

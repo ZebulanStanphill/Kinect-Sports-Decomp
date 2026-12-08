@@ -15,13 +15,15 @@ void fn_82E14DE8(int param_1,unsigned __int64 param_2)
   if (0 < *(int *)(param_1 + 0x14)) {
     iVar2 = 0;
     do {
+      int *pPtrVal;
       iVar1 = fn_82CFBBF0(*(unsigned int *)(iVar2 + *(int *)(param_1 + 0x10)) & 0xfffffffe,param_2);
+      pPtrVal = &*(int *)(param_1 + 0x14);
       if (iVar1 == 0) {
         iVar2 = *(int *)(param_1 + 0x10) + iVar4 * 8;
         fn_82CED5B8(iVar2 + 4);
         fn_82CED5B8(iVar2);
-        iVar2 = *(int *)(param_1 + 0x14) + -1;
-        *(int *)(param_1 + 0x14) = iVar2;
+        iVar2 = (*pPtrVal) + -1;
+        (*pPtrVal) = iVar2;
         if (iVar2 == iVar4) {
           return;
         }

@@ -43,7 +43,7 @@ unsigned int fn_82B10EA8(int param_1,unsigned int *param_2,unsigned __int64 para
     uVar9 = 0;
     do {
       uVar10 = uVar10 + 1;
-      uVar5 = 1 << ((uVar1 >> 5 & 0xff) >> (uVar9 & 0x3f) & 3) | uVar5;
+      uVar5 = 1 << ((uVar1 >> 5 & 0xff) >> uVar9 & 3) | uVar5;
       uVar9 = uVar9 + 2;
     } while (uVar10 < (uVar1 >> 0x19 & 7));
     if (uVar5 != 0) {
@@ -126,7 +126,7 @@ LAB_82b10ff4:
       uVar16 = 0;
       puVar15 = (unsigned int *)(uVar5 + 0x28);
       do {
-        uVar4 = fn_82B10120(param_1,iVar2,uVar18,(uVar8 >> 5 & 0xff) >> (uVar16 & 0x3f) & 3,uVar14
+        uVar4 = fn_82B10120(param_1,iVar2,uVar18,(uVar8 >> 5 & 0xff) >> uVar16 & 3,uVar14
                               ,param_3);
         uVar4 = fn_82AD17B0(param_1,uVar4);
         uVar6 = fn_82AD1978(uVar5,uVar4);

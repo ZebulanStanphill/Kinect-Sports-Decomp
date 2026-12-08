@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern unsigned int fn_822ABA88();
 extern int fn_822ACB68();
 extern void fn_822AF138();
@@ -62,7 +62,7 @@ void fn_823E8210(int *param_1,int *param_2,int *param_3,int param_4)
       uVar5 = fn_822ABA88(pvVar3,uVar9);
       *(int *)((iVar1 * 7 + uVar9) * 0x30 + param_4 + 0x20) = *piVar10;
       if (param_1[1] == uVar9) {
-        iVar4 = ((uint)LZCOUNT(param_1[2]) >> 5 ^ 1) + 0xe;
+        iVar4 = ((param_1[2] == 0) ^ 1) + 0xe;
       }
       else {
         iVar4 = (-(uint)(*(int *)(uVar5 + 0x1ec) != 0) & 0xfffffff2) + 0x16;

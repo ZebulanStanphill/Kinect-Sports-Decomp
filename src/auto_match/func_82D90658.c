@@ -32,7 +32,7 @@ void fn_82D90658(int param_1,int param_2)
 {
   int iVar1;
   uint uVar3;
-  longlong lVar2;
+  int lVar2;
   int iVar4;
   int iVar5;
   

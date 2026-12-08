@@ -42,7 +42,7 @@ void fn_82FB8E58(void *param_1)
   char acStack_30 [8];
   
   sVar1 = *(short *)((int)param_1 + 0x2a);
-  if (sVar1 < 2) {
+  if (sVar1 <= 1) {
     if (sVar1 != 0) {
       if (*(int *)((int)param_1 + 0x10) == 0) {
         *(undefined1 *)((int)param_1 + 0x18) = 0;
@@ -60,7 +60,7 @@ void fn_82FB8E58(void *param_1)
             uVar4 = 0;
             pvVar8 = (void *)(*(int *)((int)param_1 + 8) + -0xc);
             uVar5 = *(uint *)(*(int *)(*(int *)((int)param_1 + 8) + -0xc) + 0x1c);
-            if (uVar5 < 4) {
+            if (uVar5 <= 3) {
               if ((uVar5 == 0) || (uVar5 == 1)) {
                 uVar6 = fn_82FB8420(param_1,pvVar8,acStack_30);
                 uVar4 = (uint)(short)uVar6;

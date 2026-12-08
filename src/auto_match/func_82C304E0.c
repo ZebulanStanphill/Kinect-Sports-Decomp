@@ -23,22 +23,22 @@ extern int fn_82A6CF00();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-undefined8 fn_82C304E0(int param_1,int *param_2)
+int fn_82C304E0(int param_1,int *param_2)
 
 {
   undefined1 uVar1;
-  ulonglong uVar2;
+  uint uVar2;
   uint uVar3;
   uint uVar4;
-  ulonglong uVar5;
-  longlong lVar6;
-  undefined8 uVar7;
+  uint uVar5;
+  int lVar6;
+  int uVar7;
   
   uVar7 = 0;
   if (*(int *)(param_1 + 0x28) == 0) goto LAB_82c30560;
   do {
     lVar6 = 0;
-    uVar4 = *(int *)(param_1 + 0x24) << (0x20U - *(int *)(param_1 + 0x28) & 0x3f);
+    uVar4 = *(int *)(param_1 + 0x24) << (0x20U - *(int *)(param_1 + 0x28));
     uVar5 = (ulonglong)uVar4;
     if ((uVar4 & 0x80000000) != 0) {
       do {
@@ -65,8 +65,8 @@ LAB_82c30560:
       *(uint *)(param_1 + 0x28) = uVar3;
       *(uint *)(param_1 + 0x30) = uVar4;
       *(uint *)(param_1 + 0x24) =
-           *(uint *)(param_1 + 0x2c) >> (uVar4 & 0x3f) | *(int *)(param_1 + 0x24) << (uVar3 & 0x3f);
-      *(uint *)(param_1 + 0x2c) = (1 << (uVar4 & 0x3f)) - 1U & *(uint *)(param_1 + 0x2c);
+           *(uint *)(param_1 + 0x2c) >> uVar4 | *(int *)(param_1 + 0x24) << uVar3;
+      *(uint *)(param_1 + 0x2c) = (1 << uVar4) - 1U & *(uint *)(param_1 + 0x2c);
     }
     uVar4 = *(uint *)(param_1 + 0x28);
     while ((uVar4 < 0x19 && (*(int *)(param_1 + 0x20) != 0))) {

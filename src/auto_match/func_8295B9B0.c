@@ -29,15 +29,15 @@ extern int fn_82F65FE0();
 
 /* WARNING: Inlined function: __savegprlr_22 */
 
-int fn_8295B9B0(int param_1,undefined8 param_2,int param_3,int param_4)
+int fn_8295B9B0(int param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
   int iVar2;
-  ulonglong uVar3;
-  longlong lVar4;
-  longlong lVar5;
-  ulonglong uVar6;
+  uint uVar3;
+  int lVar4;
+  int lVar5;
+  uint uVar6;
   undefined2 uStack_90;
   undefined2 uStack_8e;
   undefined2 uStack_8c;

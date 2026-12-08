@@ -35,16 +35,16 @@ void fn_82437558(int param_1)
   iVar2 = *(int *)(param_1 + 0x40);
   if ((*(int *)(iVar2 + 0x13c) - *(int *)(iVar2 + 0x138)) / 0x18 != 0) {
     uVar3 = *(unsigned int *)(iVar2 + 0x138);
-    if (((unsigned int)((int)(*(int *)(iVar2 + 0x13c) - uVar3) / 0x18) < 2) ||
-       (*(int *)(iVar2 + 0x148) + 1U < 2)) {
+    if (((unsigned int)((int)(*(int *)(iVar2 + 0x13c) - uVar3) / 0x18) <= 1) ||
+       (*(int *)(iVar2 + 0x148) + 1U <= 1)) {
       lVar6 = 0;
     }
     else {
       lVar6 = (unsigned __int64)uVar3 + 0x18;
     }
     uVar3 = *(unsigned int *)(iVar2 + 0x138);
-    if (((unsigned int)((int)(*(int *)(iVar2 + 0x13c) - uVar3) / 0x18) < 3) ||
-       (*(int *)(iVar2 + 0x148) + 1U < 3)) {
+    if (((unsigned int)((int)(*(int *)(iVar2 + 0x13c) - uVar3) / 0x18) <= 2) ||
+       (*(int *)(iVar2 + 0x148) + 1U <= 2)) {
       lVar8 = 0;
     }
     else {

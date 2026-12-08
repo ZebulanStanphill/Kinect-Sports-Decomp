@@ -20,7 +20,7 @@ typedef int code();
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
 extern unsigned int DAT_00000008;
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern int fn_82C067C8();
 extern unsigned __int64 fn_82C07B48();
 extern int fn_82C07C18();
@@ -51,12 +51,12 @@ int fn_82C08958(int *param_1,uint param_2,undefined4 param_3,int param_4,longlon
   int iStack_48;
   
   pcStack_8c = "WMFDecodeX86";
-  if ((((param_1 == (int *)0x0) || (param_4 < -1)) || (4 < param_4)) ||
+  if ((((param_1 == (int *)0x0) || (param_4 <= -2)) || (param_4 >= 5)) ||
      (pvVar1 = (void *)*param_1, pvVar1 == (void *)0x0)) {
     return 4;
   }
   iVar3 = fn_82C10AD0(*(void **)((int)pvVar1 + 0x260),&DAT_00000008,0x18,&pvStack_90);
-  if (-1 < iVar3) {
+  if (iVar3 >= 0) {
     puVar4 = (undefined4 *)((int)pvStack_90 + -4);
     lVar5 = 6;
     do {
@@ -66,7 +66,7 @@ int fn_82C08958(int *param_1,uint param_2,undefined4 param_3,int param_4,longlon
     } while (lVar5 != 0);
     iVar3 = fn_82C12B70(pvStack_90,*param_1,*(int *)((int)pvVar1 + 0x20c),auStack_70,
                         *(void **)((int)pvVar1 + 0x260));
-    if (-1 < iVar3) {
+    if (iVar3 >= 0) {
       uStack_88 = (uint)(param_5 != 0);
       iStack_84 = iStack_48 << 0xb;
       uStack_80 = 1;
@@ -79,22 +79,22 @@ int fn_82C08958(int *param_1,uint param_2,undefined4 param_3,int param_4,longlon
       else {
         uVar2 = fn_82C10950(*(int *)((int)pvVar1 + 0x260),'\x01',(uint)&pcStack_8c);
         iVar3 = (int)uVar2;
-        if ((-1 < iVar3) &&
+        if ((iVar3 >= 0) &&
            (iVar3 = fn_82C105F0(*(void **)((int)pvVar1 + 0x260),1,-0x7d3f8a28,(int)pvVar1),
-           -1 < iVar3)) {
+           iVar3 >= 0)) {
           *(undefined4 *)((int)pvVar1 + 0x27c) = 1;
           iVar3 = fn_82C105F0(*(void **)((int)pvVar1 + 0x260),2,-0x7d3f8a28,(int)pvVar1);
-          if (-1 < iVar3) {
+          if (iVar3 >= 0) {
             *(undefined4 *)((int)pvVar1 + 0x280) = 2;
             iVar3 = fn_82C105F0(*(void **)((int)pvVar1 + 0x260),3,-0x7d3f8a28,(int)pvVar1);
-            if (-1 < iVar3) {
+            if (iVar3 >= 0) {
               *(undefined4 *)((int)pvVar1 + 0x284) = 3;
               iVar3 = fn_82C105F0(*(void **)((int)pvVar1 + 0x260),5,-0x7d3f8a28,(int)pvVar1);
-              if (-1 < iVar3) {
+              if (iVar3 >= 0) {
                 *(undefined4 *)((int)pvVar1 + 0x288) = 5;
-                iVar3 = fn_82C067C8(pvVar1,(int)&uStack_80,(uint)LZCOUNT(param_3) >> 5,param_4,
+                iVar3 = fn_82C067C8(pvVar1,(int)&uStack_80,(param_3 == 0),param_4,
                                     (int)auStack_70,(int)&uStack_88,(int)pvStack_90);
-                if (-1 < iVar3) goto LAB_82c08b84;
+                if (iVar3 >= 0) goto LAB_82c08b84;
               }
             }
           }

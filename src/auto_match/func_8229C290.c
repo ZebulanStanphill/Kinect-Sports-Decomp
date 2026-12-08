@@ -50,10 +50,10 @@ void fn_8229C290(undefined4 *param_1)
     if (param_1[0x2b] != 0) {
       param_1[0x2b] = 0;
       uVar1 = param_1[0x2c];
-      iVar2 = fn_8266EC60();
+      iVar2 = fn_8266EC60(param_1);
       fn_8266C6F8(iVar2,uVar1);
       uVar1 = param_1[0x2d];
-      iVar2 = fn_8266EC60();
+      iVar2 = fn_8266EC60(param_1);
       fn_8266C730(iVar2,uVar1);
     }
     piVar3 = (int *)fn_824BC7E8();

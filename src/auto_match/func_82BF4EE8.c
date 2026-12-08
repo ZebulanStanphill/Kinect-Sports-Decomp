@@ -13,7 +13,7 @@ bool fn_82BF4EE8(int *param_1,__int64 param_2)
   bool bVar3;
   
   iVar2 = (**(int (***)())(*param_1 + 0xc))();
-  if (iVar2 + (-0x40 - param_1[9]) < (int)param_2) {
+  if ((int)param_2 > iVar2 + (-0x40 - param_1[9])) {
     bVar3 = false;
   }
   else {

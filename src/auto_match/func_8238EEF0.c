@@ -27,7 +27,7 @@ void fn_8238EEF0(int param_1)
 {
   int iVar1;
   uint uVar3;
-  longlong lVar2;
+  int lVar2;
   
   if (*(int *)(param_1 + 0x8c) != 0) {
     uVar3 = *(uint *)(param_1 + 0x88);

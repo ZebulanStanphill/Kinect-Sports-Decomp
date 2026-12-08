@@ -30,19 +30,19 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_22 */
 
-int fn_82C20A00(void *param_1,longlong param_2)
+int fn_82C20A00(void *param_1,uint param_2)
 
 {
   int *piVar1;
   int iVar2;
   uint uVar3;
-  ulonglong uVar4;
-  ulonglong uVar5;
-  ulonglong uVar6;
-  longlong lVar7;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint lVar7;
   int iVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
+  uint uVar9;
+  uint uVar10;
   uint uVar11;
   ushort auStack_90 [2];
   undefined8 *puStack_8c;
@@ -66,7 +66,7 @@ int fn_82C20A00(void *param_1,longlong param_2)
   if (iVar2 < 0) {
     return iVar2;
   }
-  if (0x17 < (uVar6 & 0xffffffff)) {
+  if ((uVar6 & 0xffffffff) >= 0x18) {
     iVar2 = fn_82C1EE20(param_1,auStack_70,&uStack_80,&uStack_88,&uStack_84);
     if (iVar2 < 0) {
       return iVar2;
@@ -85,7 +85,7 @@ int fn_82C20A00(void *param_1,longlong param_2)
       return iVar2;
     }
     uVar9 = 0x18;
-    if (*(short *)(piVar1[1] + 0x34) < 1) {
+    if (*(short *)(piVar1[1] + 0x34) <= 0) {
       uVar5 = (ulonglong)uStack_78;
       *(uint *)(piVar1[1] + 0x5c) = uStack_78;
       if (uVar5 == 0) {
@@ -94,7 +94,7 @@ int fn_82C20A00(void *param_1,longlong param_2)
           return iVar2;
         }
         iVar2 = (**(code **)(*piVar1 + 0x14))(*piVar1,uVar6);
-        if (-1 < iVar2) {
+        if (iVar2 >= 0) {
           *(ulonglong *)(piVar1 + 2) = (uVar6 & 0xffffffff) + *(longlong *)(piVar1 + 2);
           return iVar2;
         }
@@ -144,7 +144,7 @@ int fn_82C20A00(void *param_1,longlong param_2)
               return iVar2;
             }
             *(ushort *)(puStack_8c + 2) = auStack_90[0];
-            if (0xb < *(ushort *)(puStack_8c + 2)) {
+            if (*(ushort *)(puStack_8c + 2) >= 0xc) {
               uVar9 = uVar10 + 0x1e;
               if ((uVar6 & 0xffffffff) < (uVar9 & 0xffffffff)) {
                 return -0x7faffff4;
@@ -221,7 +221,7 @@ int fn_82C20A00(void *param_1,longlong param_2)
           return iVar2;
         }
         iVar2 = (**(code **)(*piVar1 + 0x14))(*piVar1,uVar9);
-        if (-1 < iVar2) {
+        if (iVar2 >= 0) {
           *(ulonglong *)(piVar1 + 2) = (uVar9 & 0xffffffff) + *(longlong *)(piVar1 + 2);
           return iVar2;
         }

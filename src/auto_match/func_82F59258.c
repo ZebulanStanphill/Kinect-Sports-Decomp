@@ -39,7 +39,7 @@ void fn_82F59258(int param_1)
   else {
     iVar1 = fn_829C8658(0,2,&auStack_2c);
     uVar2 = 0;
-    if (-1 < iVar1) {
+    if (iVar1 >= 0) {
       uVar2 = auStack_2c;
     }
     *(unsigned int *)(param_1 + 8) = uVar2;

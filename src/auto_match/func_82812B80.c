@@ -32,7 +32,7 @@ void fn_82812B80(void *param_1)
   void *pvVar1;
   uchar uVar4;
   int iVar3;
-  char cVar5;
+  byte cVar5;
   longlong lVar2;
   float fVar6;
   void *apvStack_20 [2];

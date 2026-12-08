@@ -30,7 +30,6 @@ undefined8 fn_825156F8(int param_1,uint param_2)
   undefined8 uVar2;
   undefined4 *puVar3;
   undefined4 **ppuVar4;
-  uint uStack0000001c;
   undefined4 *puStack_10;
   undefined4 *apuStack_c [3];
   
@@ -57,8 +56,7 @@ undefined8 fn_825156F8(int param_1,uint param_2)
     uVar2 = 0;
   }
   else {
-    uStack0000001c = param_2;
-    uVar2 = fn_82515798(param_1,&stack0x0000001c);
+    uVar2 = fn_82515798(param_1,&param_2);
   }
   return uVar2;
 }

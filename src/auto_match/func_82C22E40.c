@@ -27,7 +27,7 @@ extern int fn_82C1EAB8();
 /* WARNING: Inlined function: __savegprlr_24 */
 /* WARNING: Type propagation algorithm not settling */
 
-uint fn_82C22E40(void *param_1,ulonglong param_2)
+uint fn_82C22E40(void *param_1,uint param_2)
 
 {
   char cVar1;
@@ -37,8 +37,8 @@ uint fn_82C22E40(void *param_1,ulonglong param_2)
   undefined4 uVar5;
   uint uVar6;
   int iVar7;
-  longlong lVar8;
-  ulonglong uVar9;
+  int lVar8;
+  uint uVar9;
   byte abStack_60 [4];
   uint auStack_5c [5];
   

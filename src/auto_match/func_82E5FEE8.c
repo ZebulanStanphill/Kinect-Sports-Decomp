@@ -24,11 +24,11 @@ extern int fn_82E5D7B8();
 /* WARNING: Inlined function: __savegprlr_25 */
 /* WARNING: Type propagation algorithm not settling */
 
-longlong fn_82E5FEE8(int *param_1,ulonglong param_2,int *param_3)
+int fn_82E5FEE8(int *param_1,uint param_2,int *param_3)
 
 {
-  longlong lVar1;
-  ulonglong uVar2;
+  int lVar1;
+  uint uVar2;
   int *piVar3;
   int *piStack_50;
   int *piStack_4c;
@@ -43,10 +43,10 @@ longlong fn_82E5FEE8(int *param_1,ulonglong param_2,int *param_3)
     piStack_50 = (int *)0x0;
     piStack_4c = (int *)0x0;
     lVar1 = (**(code **)(*param_1 + 0x9c))(param_1,auStack_48);
-    if (-1 < lVar1) {
+    if (lVar1 >= 0) {
       auStack_48[1] = 0;
       lVar1 = (**(code **)(*param_3 + 0xc))(param_3,0xffffffff82154a68,auStack_48 + 1);
-      if ((-1 < lVar1) && (uVar2 = 0, auStack_48[0] != 0)) {
+      if ((lVar1 >= 0) && (uVar2 = 0, auStack_48[0] != 0)) {
         while( true ) {
           if (piStack_50 != (int *)0x0) {
             (**(code **)(*piStack_50 + 8))();

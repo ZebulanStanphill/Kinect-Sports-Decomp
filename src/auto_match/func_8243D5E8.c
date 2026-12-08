@@ -4,8 +4,6 @@ extern int fn_82381BC0();
 extern int fn_8243DAE0();
 extern unsigned int iStack_44;
 extern unsigned int iStack_48;
-extern unsigned int stack0x00000024;
-extern unsigned int uStack00000024;
 
 
 int * fn_8243D5E8(int *param_1,int param_2,unsigned int param_3)
@@ -18,7 +16,6 @@ int * fn_8243D5E8(int *param_1,int param_2,unsigned int param_3)
   unsigned int uVar5;
   __int64 lVar6;
   bool bVar7;
-  unsigned int uStack00000024;
   int aiStack_50 [2];
   int iStack_48;
   int iStack_44;
@@ -27,9 +24,8 @@ int * fn_8243D5E8(int *param_1,int param_2,unsigned int param_3)
   uVar5 = 0;
   if ((int)(puVar1[1] - *puVar1) / 0x30 != 0) {
     lVar6 = 0;
-    uStack00000024 = param_3;
     do {
-      fn_8243DAE0(&iStack_48,(unsigned __int64)*puVar1 + lVar6 + 0x1c,&stack0x00000024);
+      fn_8243DAE0(&iStack_48,(unsigned __int64)*puVar1 + lVar6 + 0x1c,&param_3);
       iVar4 = iStack_44;
       aiStack_50[0] = iStack_48;
       while (aiStack_50[0] != iVar4) {

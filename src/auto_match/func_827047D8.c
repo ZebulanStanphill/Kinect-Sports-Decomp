@@ -39,7 +39,7 @@ void fn_827047D8(void *param_1,uint param_2,uint param_3)
   char cVar7;
   int iVar4;
   uint *puVar5;
-  undefined8 uVar2;
+  int uVar2;
   int *piVar6;
   uint uVar8;
   double dVar9;

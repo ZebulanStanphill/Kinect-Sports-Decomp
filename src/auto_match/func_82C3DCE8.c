@@ -36,7 +36,7 @@ void fn_82C3DCE8(int param_1,int param_2,int *param_3,int param_4,int param_5)
         iVar4 = *(int *)(param_2 + 4) >> 1;
         iVar16 = 0;
         iVar5 = 0;
-        if (1 < iVar4) {
+        if (iVar4 >= 2) {
           psVar7 = (short *)(iVar12 + -2);
           psVar9 = (short *)(iVar15 + 2);
           do {
@@ -59,7 +59,7 @@ void fn_82C3DCE8(int param_1,int param_2,int *param_3,int param_4,int param_5)
         iVar16 = iVar10 + iVar17 + iVar16;
         iVar4 = 0;
         iVar10 = 0;
-        if (1 < iVar13) {
+        if (iVar13 >= 2) {
           piVar6 = param_3 + -1;
           psVar7 = (short *)(iVar14 + -2);
           iVar5 = 0;

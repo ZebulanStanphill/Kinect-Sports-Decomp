@@ -42,11 +42,11 @@ int fn_82C36898(int *param_1)
   short sVar8;
   int iVar9;
   int iVar10;
-  ulonglong uVar11;
+  uint uVar11;
   int iVar13;
   int iVar14;
   int *piVar15;
-  longlong lVar12;
+  int lVar12;
   short sVar16;
   int iVar17;
   int iVar18;

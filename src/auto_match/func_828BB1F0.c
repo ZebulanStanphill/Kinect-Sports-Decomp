@@ -23,13 +23,13 @@ int * fn_828BB1F0(int *param_1,unsigned char param_2)
   if (cStack_2c != '\0') {
     lVar9 = 0;
     lVar7 = *(__int64 *)((int)param_1 + *(int *)(*param_1 + 4) + 0x20);
-    if (1 < lVar7) {
+    if (lVar7 >= 2) {
       lVar9 = lVar7 + -1;
     }
     if ((*(unsigned int *)((int)param_1 + *(int *)(*param_1 + 4) + 0x14) & 0x1c0) == 0x40) {
 LAB_828bb2f4:
       piVar2 = *(int **)((int)param_1 + *(int *)(*param_1 + 4) + 0x38);
-      if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 < 1)) {
+      if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 <= 0)) {
         uVar5 = (**(int (***)())(*piVar2 + 0xc))(piVar2,param_2);
       }
       else {
@@ -44,10 +44,10 @@ LAB_828bb2f4:
       }
       else {
         do {
-          if (lVar9 < 1) break;
+          if (lVar9 <= 0) break;
           piVar2 = *(int **)((int)param_1 + *(int *)(*param_1 + 4) + 0x38);
           bVar1 = *(unsigned char *)((int)param_1 + *(int *)(*param_1 + 4) + 0x40);
-          if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 < 1)) {
+          if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 <= 0)) {
             uVar5 = (**(int (***)())(*piVar2 + 0xc))(piVar2,bVar1);
           }
           else {
@@ -66,13 +66,13 @@ LAB_828bb2f4:
     }
     else {
       do {
-        if (lVar9 < 1) {
+        if (lVar9 <= 0) {
           if (uVar8 == 0) goto LAB_828bb2f4;
           break;
         }
         piVar2 = *(int **)((int)param_1 + *(int *)(*param_1 + 4) + 0x38);
         bVar1 = *(unsigned char *)((int)param_1 + *(int *)(*param_1 + 4) + 0x40);
-        if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 < 1)) {
+        if ((*(int *)piVar2[9] == 0) || (piVar3 = (int *)piVar2[0xd], *piVar3 <= 0)) {
           uVar5 = (**(int (***)())(*piVar2 + 0xc))(piVar2,bVar1);
         }
         else {

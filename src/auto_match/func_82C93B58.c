@@ -29,15 +29,15 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_82C93B58(void *param_1,longlong param_2,int param_3,int param_4,ulonglong param_5,
+void fn_82C93B58(void *param_1,int param_2,int param_3,int param_4,uint param_5,
                 uint param_6)
 
 {
   int iVar1;
   uint uVar2;
   undefined1 *puVar3;
-  longlong lVar4;
-  longlong lVar5;
+  int lVar4;
+  int lVar5;
   uint uStack_50;
   uint auStack_4c [3];
   

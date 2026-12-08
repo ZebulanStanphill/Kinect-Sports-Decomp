@@ -32,7 +32,7 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_15 */
 
-undefined8 fn_82BDC1F0(int *param_1)
+int fn_82BDC1F0(int *param_1)
 
 {
   uint uVar1;
@@ -45,14 +45,14 @@ undefined8 fn_82BDC1F0(int *param_1)
   byte *pbVar8;
   undefined2 *puVar9;
   int *piVar11;
-  longlong lVar10;
-  undefined8 uVar12;
+  int lVar10;
+  int uVar12;
   byte bVar13;
-  longlong lVar14;
-  longlong lVar15;
-  ulonglong uVar16;
+  int lVar14;
+  int lVar15;
+  uint uVar16;
   uint uVar17;
-  ulonglong uVar18;
+  uint uVar18;
   int *piVar19;
   int *piVar20;
   uint uVar21;

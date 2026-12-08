@@ -21,11 +21,11 @@ typedef int code();
 
 extern void fn_825A14E8();
 
-undefined8 fn_82573DA0(int param_1,undefined4 param_2)
+int fn_82573DA0(int param_1,undefined4 param_2)
 
 {
   void *pvVar1;
-  longlong lVar2;
+  int lVar2;
   
   *(undefined4 *)(param_1 + 0x8ac) = param_2;
   if (*(int *)(param_1 + 0x8a4) != 0) {

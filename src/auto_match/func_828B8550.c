@@ -33,8 +33,8 @@ extern unsigned int * fn_828BAB20();
 
 /* WARNING: Inlined function: __savegprlr_20 */
 
-void fn_828B8550(int *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                undefined8 param_5,undefined8 param_6,int *param_7,int *param_8)
+void fn_828B8550(int *param_1,int param_2,int param_3,int param_4,
+                int param_5,int param_6,int *param_7,int *param_8)
 
 {
   int iVar1;
@@ -42,10 +42,10 @@ void fn_828B8550(int *param_1,undefined8 param_2,undefined8 param_3,undefined8 p
   undefined4 uVar3;
   undefined4 uVar4;
   void *pvVar5;
-  undefined8 uVar6;
+  int uVar6;
   uint uVar7;
   uchar uVar8;
-  ulonglong uVar9;
+  uint uVar9;
   undefined4 *puVar10;
   undefined4 uStack_90;
   void *pvStack_8c;

@@ -36,14 +36,14 @@ unsigned __int64 fn_82E53338(int param_1,unsigned int *param_2)
     uVar3 = 0xffffffff8007000e;
   }
   else {
-    if (-1 < (int)uVar3) {
+    if ((int)uVar3 >= 0) {
       *(unsigned short *)(piVar2 + 0x17) = *(unsigned short *)(param_1 + 0x5c);
       uVar3 = fn_82EE21F8(0xffffffff8202e618,piVar2 + 0x14,param_1 + 0x50);
-      if ((((-1 < (__int64)uVar3) &&
-           (uVar3 = fn_82E52208(param_1,piVar2), -1 < (__int64)uVar3)) &&
-          (uVar3 = fn_82E520C8(piVar2), -1 < (__int64)uVar3)) &&
-         ((uVar3 = fn_82E518B8(param_1,piVar2), -1 < (__int64)uVar3 &&
-          (uVar3 = (**(int (***)())*piVar2)(piVar2,0xffffffff8215466c,param_2), -1 < (__int64)uVar3))))
+      if (((((__int64)uVar3 >= 0) &&
+           (uVar3 = fn_82E52208(param_1,piVar2), (__int64)uVar3 >= 0)) &&
+          (uVar3 = fn_82E520C8(piVar2), (__int64)uVar3 >= 0)) &&
+         ((uVar3 = fn_82E518B8(param_1,piVar2), (__int64)uVar3 >= 0 &&
+          (uVar3 = (**(int (***)())*piVar2)(piVar2,0xffffffff8215466c,param_2), (__int64)uVar3 >= 0))))
       goto LAB_82e5346c;
     }
     (**(int (***)())(*piVar2 + 0xac))(piVar2,1);

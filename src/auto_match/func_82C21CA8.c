@@ -29,7 +29,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-int fn_82C21CA8(void *param_1,longlong param_2)
+int fn_82C21CA8(void *param_1,int param_2)
 
 {
   undefined1 uVar1;
@@ -38,11 +38,11 @@ int fn_82C21CA8(void *param_1,longlong param_2)
   uint uVar4;
   int iVar5;
   undefined1 *puVar6;
-  ulonglong uVar7;
+  uint uVar7;
   uint uVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  longlong lVar11;
+  uint uVar9;
+  uint uVar10;
+  int lVar11;
   int iVar12;
   short asStack_90 [2];
   int iStack_8c;
@@ -64,7 +64,7 @@ int fn_82C21CA8(void *param_1,longlong param_2)
   if (iVar5 < 0) {
     return iVar5;
   }
-  if (0x13 < (uVar9 & 0xffffffff)) {
+  if ((uVar9 & 0xffffffff) >= 0x14) {
     iVar5 = fn_82C1EE20(param_1,auStack_70,&uStack_80,&uStack_88,&uStack_84);
     if (iVar5 < 0) {
       return iVar5;
@@ -77,14 +77,14 @@ int fn_82C21CA8(void *param_1,longlong param_2)
     uVar7 = (ulonglong)auStack_7c[0];
     uVar10 = 0x14;
     *(uint *)(piVar3[1] + 0x70) = auStack_7c[0];
-    if (*(short *)(piVar3[1] + 0x30) < 1) {
+    if (*(short *)(piVar3[1] + 0x30) <= 0) {
       if (auStack_7c[0] == 0) {
         uVar9 = (uVar9 - uStack_88) - 0x14;
         if (uVar9 == 0) {
           return iVar5;
         }
         iVar5 = (**(code **)(*piVar3 + 0x14))(*piVar3,uVar9);
-        if (-1 < iVar5) {
+        if (iVar5 >= 0) {
           *(ulonglong *)(piVar3 + 2) = (uVar9 & 0xffffffff) + *(longlong *)(piVar3 + 2);
           return iVar5;
         }
@@ -239,7 +239,7 @@ int fn_82C21CA8(void *param_1,longlong param_2)
         return iVar5;
       }
       iVar5 = (**(code **)(*piVar3 + 0x14))(*piVar3,uVar10);
-      if (-1 < iVar5) {
+      if (iVar5 >= 0) {
         *(ulonglong *)(piVar3 + 2) = (uVar10 & 0xffffffff) + *(longlong *)(piVar3 + 2);
         return iVar5;
       }

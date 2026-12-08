@@ -25,14 +25,14 @@ extern void fn_8265C9E0();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-undefined8 fn_8257FC80(uint *param_1,undefined8 param_2,uint param_3)
+int fn_8257FC80(uint *param_1,int param_2,uint param_3)
 
 {
   undefined4 *puVar1;
   uint uVar2;
-  ulonglong uVar3;
+  uint uVar3;
   uint uVar4;
-  longlong lVar5;
+  int lVar5;
   uint *puVar6;
   uint *puVar7;
   undefined1 auStack_60 [16];

@@ -41,10 +41,10 @@ void fn_82267218(int param_1)
         }
         fn_82267628(*(unsigned int *)(param_1 + 0x5c0));
       }
-      iVar4 = iVar4 + 1;
-      lVar5 = lVar5 + 0x24;
-      puVar8 = puVar8 + 0x38;
       iVar6 = iVar6 + 1;
+      iVar4 = iVar4 + 1;
+      puVar8 = puVar8 + 0x38;
+      lVar5 = lVar5 + 0x24;
       iVar7 = iVar7 + 0x48;
     } while (iVar4 < *(int *)(param_1 + 0x478));
   }

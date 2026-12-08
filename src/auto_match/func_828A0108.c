@@ -13,7 +13,7 @@ void fn_828A0108(int param_1,unsigned int param_2)
   
   iVar1 = param_1;
   if (10 < param_2) {
-    iVar1 = fn_828E62F0();
+    iVar1 = fn_828E62F0(param_2);
   }
   fn_8289EE78((unsigned __int64)*(unsigned int *)(param_1 + 0x54),
                 ((unsigned __int64)*(unsigned int *)(param_1 + 0x58) & 0x1fffffff) * 8 +

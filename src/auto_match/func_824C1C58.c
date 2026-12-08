@@ -14,7 +14,7 @@ void fn_824C1C58(char *param_1,unsigned int *param_2,unsigned int *param_3,unsig
   unsigned int *in_stack_0000006c;
   unsigned int *in_stack_00000074;
   
-  if (0xf < (unsigned int)param_4[5]) {
+  if ((unsigned int)param_4[5] >= 0x10) {
     param_4 = (unsigned int *)*param_4;
   }
   pcVar4 = param_1 + 0x200;
@@ -28,7 +28,7 @@ void fn_824C1C58(char *param_1,unsigned int *param_2,unsigned int *param_3,unsig
   if (pcVar4 == param_1 + 0x300) {
     pcVar4[-1] = '\0';
   }
-  if (0xf < (unsigned int)param_2[5]) {
+  if ((unsigned int)param_2[5] >= 0x10) {
     param_2 = (unsigned int *)*param_2;
   }
   pcVar5 = param_1 + 0x100;
@@ -42,7 +42,7 @@ void fn_824C1C58(char *param_1,unsigned int *param_2,unsigned int *param_3,unsig
   if (pcVar4 == pcVar5) {
     pcVar4[-1] = '\0';
   }
-  if (0xf < (unsigned int)param_3[5]) {
+  if ((unsigned int)param_3[5] >= 0x10) {
     param_3 = (unsigned int *)*param_3;
   }
   iVar3 = (int)param_3 - (int)pcVar5;
@@ -55,7 +55,7 @@ void fn_824C1C58(char *param_1,unsigned int *param_2,unsigned int *param_3,unsig
   if (pcVar5 == param_1 + 0x200) {
     pcVar5[-1] = '\0';
   }
-  if (0xf < (unsigned int)param_5[5]) {
+  if ((unsigned int)param_5[5] >= 0x10) {
     param_5 = (unsigned int *)*param_5;
   }
   pcVar4 = param_1 + 0x300;

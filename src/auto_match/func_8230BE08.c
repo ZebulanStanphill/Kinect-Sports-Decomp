@@ -15,7 +15,7 @@ unsigned __int64 fn_8230BE08(int param_1)
   
   iVar1 = *(int *)(param_1 + 0x10);
   uVar6 = (unsigned __int64)*(unsigned int *)(iVar1 + 0x9a0);
-  piVar2 = *(int **)(((unsigned int)LZCOUNT(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x2c)) >> 3 & 4) +
+  piVar2 = *(int **)(((unsigned int)_CountLeadingZeros(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x2c)) >> 3 & 4) +
                     **(int **)(iVar1 + 8));
   uVar3 = *(unsigned int *)(piVar2[4] * 4 + *piVar2);
   uVar8 = (unsigned __int64)uVar3;

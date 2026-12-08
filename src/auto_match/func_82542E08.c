@@ -30,7 +30,7 @@ void fn_82542E08(int *param_1,int param_2,int param_3,ulonglong param_4)
   int iVar1;
   int iVar2;
   
-  if ((*(int *)(param_2 + 0x14) != 0) && (*(int *)(*(int *)(param_2 + 0x14) + 0x24) != 0)) {
+  if ((*(uint *)(param_2 + 0x14) != 0) && (*(int *)(*(int *)(param_2 + 0x14) + 0x24) != 0)) {
     iVar1 = *param_1;
     param_1[4] = 0;
     param_1[5] = 0;

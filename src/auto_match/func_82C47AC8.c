@@ -30,7 +30,7 @@ void fn_82C47AC8(int param_1)
     *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x260) = *(unsigned int *)(param_1 + 0xa0);
     *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x264) = *(unsigned int *)(param_1 + 0x54ac);
   }
-  if ((*(int *)(param_1 + 0x39f4) < 1) ||
+  if ((*(int *)(param_1 + 0x39f4) <= 0) ||
      (((*(int *)(param_1 + 0xd74) == 0 && (*(int *)(param_1 + 0xd5c) == 0)) &&
       (*(int *)(param_1 + 0xda4) == 0)))) {
     if (*(int *)(param_1 + 0x3d0c) == 0) {
@@ -44,7 +44,7 @@ void fn_82C47AC8(int param_1)
   iVar1 = *(int *)(param_1 + 0x120);
   if ((iVar1 != 2) && (iVar1 != 4)) {
     bVar3 = bVar4;
-    if ((1 < *(__int64 *)(param_1 + 0xe30)) &&
+    if ((*(__int64 *)(param_1 + 0xe30) >= 2) &&
        ((*(int *)(param_1 + 0xd70) == 0 && (*(int *)(param_1 + 0x3d0c) == 1)))) {
       bVar3 = true;
     }
@@ -108,7 +108,7 @@ LAB_82c47d3c:
   }
   fn_82C69448(param_1 + 0xebc,uVar5);
 LAB_82c47d48:
-  if (((*(int *)(param_1 + 0x39f4) < 1) || (*(int *)(param_1 + 0x120) == 2)) ||
+  if (((*(int *)(param_1 + 0x39f4) <= 0) || (*(int *)(param_1 + 0x120) == 2)) ||
      (*(int *)(param_1 + 0x120) == 4)) {
     *(unsigned int *)(param_1 + 0x54b0) = *(unsigned int *)(param_1 + 0x54ac);
   }

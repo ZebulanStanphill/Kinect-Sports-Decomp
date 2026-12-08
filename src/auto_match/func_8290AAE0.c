@@ -284,7 +284,7 @@ LAB_8290ac40:
             break;
           }
           uVar20 = uVar20 + 1;
-        } while ((uVar20 & 0xffffffff) < 0x400);
+        } while ((uVar20 & 0xffffffff) <= 0x3ff);
         if ((uVar20 & 0xffffffff) == 0x400) {
           fn_82904258(param_1,uStack0000001c,0xdb7,0xffffffff8202dd80,0x400);
         }
@@ -319,7 +319,7 @@ LAB_8290ac40:
                     (iVar15 = fn_82904370(param_1,param_4,0x10000001,
                                             ((unsigned __int64)auStack_f0[0] & 0x3fffffff) * 4 +
                                             (unsigned __int64)*(unsigned int *)(param_1 + 0x18),auStack_f0 + 1,0,0)
-                    , -1 < iVar15)))) goto LAB_8290b288;
+                    , iVar15 >= 0)))) goto LAB_8290b288;
         }
         lVar9 = -0x7fffbffb;
       }

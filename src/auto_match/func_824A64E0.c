@@ -32,19 +32,19 @@ void fn_824A64E0(int param_1,int *param_2)
   float fVar1;
   uint uVar2;
   int *piVar3;
-  ulonglong uVar4;
-  longlong lVar5;
-  ulonglong uVar6;
-  ulonglong uVar7;
+  uint uVar4;
+  int lVar5;
+  uint uVar6;
+  uint uVar7;
   int iVar8;
   undefined4 *puVar10;
   int *piVar11;
-  ulonglong uVar9;
+  uint uVar9;
   uint uVar12;
   uint uStack_50;
   undefined1 auStack_4c [4];
   undefined4 auStack_48 [2];
-  undefined8 uStack_40;
+  int uStack_40;
   
   (**(code **)*param_2)(param_2,auStack_4c,&uStack_50);
   (**(code **)(*param_2 + 4))(param_2,(ulonglong)uStack_50,auStack_48);

@@ -48,11 +48,11 @@ int fn_82E5F3C0(int *param_1)
   int *piVar11;
   int *piVar12;
   int *piVar13;
-  ulonglong uVar14;
+  uint uVar14;
   uint uVar15;
   uint uVar16;
   int **ppiVar18;
-  ulonglong uVar17;
+  uint uVar17;
   ushort auStack_d0 [2];
   int *piStack_cc;
   int *piStack_c8;
@@ -80,7 +80,7 @@ int fn_82E5F3C0(int *param_1)
     piVar11 = (int *)0x0;
     piVar10 = (int *)0x0;
     iVar5 = (**(code **)(*param_1 + 0x84))(param_1,&uStack_bc);
-    if (-1 < iVar5) {
+    if (iVar5 >= 0) {
       uVar14 = 0;
       uVar15 = 0xffffffff;
       uVar16 = 0xffffffff;
@@ -205,7 +205,7 @@ LAB_82e5f6d8:
           uVar14 = uVar14 + 1;
         } while ((uVar14 & 0xffffffff) < (ulonglong)uStack_bc);
       }
-      if (-1 < iVar5) {
+      if (iVar5 >= 0) {
         uVar15 = 0;
         ppiVar18 = &piStack_a0;
         piStack_a0 = piVar12;
@@ -219,11 +219,11 @@ LAB_82e5f6d8:
           }
           uVar15 = uVar15 + 1;
           ppiVar18 = ppiVar18 + 1;
-        } while (uVar15 < 4);
-        if (-1 < iVar5) {
+        } while (uVar15 <= 3);
+        if (iVar5 >= 0) {
           uStack_b8 = 0;
           iVar5 = (**(code **)(*param_1 + 0x9c))(param_1,&uStack_b8);
-          if ((-1 < iVar5) && (uVar14 = 0, uStack_b8 != 0)) {
+          if ((iVar5 >= 0) && (uVar14 = 0, uStack_b8 != 0)) {
             while (piVar13 != (int *)0x0) {
               uVar7 = (**(code **)(*piVar13 + 0x88))(piVar13);
               iVar6 = fn_82E5CF30(param_1,uVar14);

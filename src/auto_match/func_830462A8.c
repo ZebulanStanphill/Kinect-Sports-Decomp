@@ -21,7 +21,7 @@ typedef int code();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-undefined8 fn_830462A8(int *param_1,int *param_2,longlong param_3,short *param_4)
+int fn_830462A8(int *param_1,int *param_2,int param_3,short *param_4)
 
 {
   ushort uVar1;
@@ -31,20 +31,20 @@ undefined8 fn_830462A8(int *param_1,int *param_2,longlong param_3,short *param_4
   short sVar5;
   int iVar6;
   int iVar7;
-  undefined8 uVar8;
-  ulonglong uVar9;
+  int uVar8;
+  uint uVar9;
   uint uVar10;
   uint uVar12;
-  longlong lVar11;
+  int lVar11;
   uint uVar14;
-  ulonglong uVar13;
+  uint uVar13;
   uint uVar15;
   float *pfVar16;
   uint uVar17;
   short *psVar18;
   int iVar19;
-  ulonglong uVar20;
-  ulonglong uVar21;
+  uint uVar20;
+  uint uVar21;
   short *psVar22;
   uint uVar23;
   

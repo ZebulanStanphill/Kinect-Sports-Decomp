@@ -25,7 +25,7 @@ __int64 * fn_82B8EA70(__int64 *param_1,int param_2,unsigned __int64 param_3,unsi
   uStack_58 = 0;
   if (((uVar1 >> 5 & 1) == 0) && ((uVar1 >> 0x19 & 1) == 0)) {
     uVar1 = uVar1 >> 7 & 0x7f;
-    if ((0x52 < uVar1) && (uVar1 < 0x60)) {
+    if ((uVar1 >= 0x53) && (uVar1 <= 0x5f)) {
       bVar3 = true;
     }
     if (((!bVar3) && (uVar1 != 0x7d)) &&

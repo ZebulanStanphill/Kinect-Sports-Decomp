@@ -26,13 +26,13 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-undefined8 fn_82815400(void *param_1,int param_2,int *param_3)
+int fn_82815400(void *param_1,int param_2,int *param_3)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
   uchar uVar5;
-  undefined8 uVar3;
+  int uVar3;
   void *pvVar4;
   uint uVar6;
   uint uVar7;

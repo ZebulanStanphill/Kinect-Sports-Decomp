@@ -31,13 +31,13 @@ void fn_82814A08(int param_1)
   void *pvVar2;
   uint uVar3;
   uint uVar4;
-  ulonglong uVar5;
+  uint uVar5;
   int iVar6;
   uint uVar7;
-  longlong lVar8;
+  int lVar8;
   int iVar9;
-  ulonglong uVar10;
-  longlong lVar11;
+  uint uVar10;
+  int lVar11;
   uint auStack_60 [2];
   
   iVar1 = *(int *)(param_1 + 0x1c);

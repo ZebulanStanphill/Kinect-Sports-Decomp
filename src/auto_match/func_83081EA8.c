@@ -24,7 +24,7 @@ int fn_83081EA8(unsigned int *param_1,int *param_2)
   iVar10 = 0;
   iVar8 = 1;
   iVar4 = *piVar5;
-  if ((int)uVar1 < 2) {
+  if ((int)uVar1 <= 1) {
     return 0;
   }
   lVar6 = uVar11 - 1;
@@ -54,7 +54,7 @@ int fn_83081EA8(unsigned int *param_1,int *param_2)
   uVar9 = 0x80000000;
 LAB_83081f5c:
   iVar4 = 0;
-  if (0 < (int)uVar1) {
+  if ((int)uVar1 >= 1) {
     piVar7 = piVar5 + -1;
     do {
       piVar7 = piVar7 + 1;
@@ -70,7 +70,7 @@ LAB_83081f5c:
   uVar3 = puVar2[iVar10];
   puVar2[iVar10] = *puVar2;
   *(unsigned int *)*param_2 = uVar3;
-  if (0 < (int)param_1[1]) {
+  if ((int)param_1[1] >= 1) {
     iVar8 = 0;
     do {
       iVar4 = iVar4 + 1;

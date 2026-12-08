@@ -27,7 +27,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-void fn_82A3B2F8(undefined8 param_1,int param_2,int param_3,int param_4)
+void fn_82A3B2F8(int param_1,int param_2,int param_3,int param_4)
 
 {
   undefined1 uVar1;

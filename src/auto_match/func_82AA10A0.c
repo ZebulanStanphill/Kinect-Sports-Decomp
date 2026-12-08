@@ -27,15 +27,15 @@ extern int fn_82AB72A0();
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-void fn_82AA10A0(void *param_1,undefined8 param_2,int param_3)
+void fn_82AA10A0(void *param_1,int param_2,int param_3)
 
 {
   uint uVar1;
   uint uVar2;
   byte bVar3;
   uint uVar4;
-  ulonglong uVar5;
-  ulonglong uVar6;
+  uint uVar5;
+  uint uVar6;
   uint uVar7;
   uint uVar8;
   uint uVar9;

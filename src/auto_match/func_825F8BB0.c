@@ -24,13 +24,13 @@ extern int fn_825F8418();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-void fn_825F8BB0(longlong param_1,undefined4 *param_2,undefined8 param_3,undefined4 param_4)
+void fn_825F8BB0(int param_1,undefined4 *param_2,int param_3,undefined4 param_4)
 
 {
   int iVar1;
   int iVar2;
   undefined4 *puVar3;
-  longlong lVar4;
+  int lVar4;
   int *piVar5;
   
   iVar1 = (int)param_1;

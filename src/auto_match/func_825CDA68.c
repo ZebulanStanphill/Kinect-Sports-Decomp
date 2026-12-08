@@ -50,7 +50,7 @@ void fn_825CDA68(undefined4 *param_1)
   uint uVar1;
   undefined4 uVar3;
   int iVar4;
-  undefined8 uVar2;
+  int uVar2;
   undefined4 uStack_d0;
   int iStack_cc;
   undefined1 auStack_c8 [4];

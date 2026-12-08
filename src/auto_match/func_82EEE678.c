@@ -24,7 +24,7 @@ extern int fn_82F41CE0();
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-ulonglong fn_82EEE678(longlong param_1,short param_2,void *param_3,short *param_4,int param_5,
+uint fn_82EEE678(int param_1,short param_2,void *param_3,short *param_4,int param_5,
                      ushort *param_6,int param_7)
 
 {
@@ -33,9 +33,9 @@ ulonglong fn_82EEE678(longlong param_1,short param_2,void *param_3,short *param_
   short sVar3;
   int iVar4;
   int iVar5;
-  ulonglong uVar6;
+  uint uVar6;
   uint uVar7;
-  ulonglong uVar8;
+  uint uVar8;
   short sVar9;
   int aiStack_80 [2];
   

@@ -29,7 +29,7 @@ undefined8 fn_826C9CF0(int *param_1)
   bool bVar1;
   uchar uVar3;
   void *pvVar2;
-  char cVar4;
+  byte cVar4;
   undefined8 uVar5;
   char acStack_30 [24];
   

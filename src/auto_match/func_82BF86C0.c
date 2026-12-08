@@ -26,13 +26,13 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-undefined8 fn_82BF86C0(int param_1,int *param_2,uint param_3)
+uint fn_82BF86C0(int param_1,int *param_2,uint param_3)
 
 {
   uint uVar1;
   uint uVar2;
-  undefined8 uVar3;
-  ulonglong uVar4;
+  uint uVar3;
+  uint uVar4;
   int *piVar5;
   uint *puVar6;
   

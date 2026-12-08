@@ -25,21 +25,21 @@ extern unsigned int lbl_82154AD8;
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-longlong fn_82E3E808(int param_1,int *param_2,ulonglong param_3)
+int fn_82E3E808(int param_1,int *param_2,uint param_3)
 
 {
   bool bVar1;
   byte bVar2;
   byte bVar3;
-  longlong lVar4;
+  int lVar4;
   int iVar5;
   byte *pbVar6;
   dword *pdVar8;
-  ulonglong uVar7;
-  longlong lVar9;
-  ulonglong uVar10;
-  ulonglong uVar11;
-  ulonglong uVar12;
+  uint uVar7;
+  int lVar9;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
   int *piStack_a0;
   int iStack_9c;
   int *piStack_98;
@@ -65,15 +65,15 @@ longlong fn_82E3E808(int param_1,int *param_2,ulonglong param_3)
     piStack_a0 = (int *)0x0;
     uStack_90 = 0;
     lVar4 = (**(code **)(*param_2 + 0x1c))(param_2,&uStack_90);
-    if ((((-1 < lVar4) &&
-         (lVar4 = (**(code **)(*param_2 + 0xc))(param_2,&iStack_9c,0,0), -1 < lVar4)) &&
+    if ((((lVar4 >= 0) &&
+         (lVar4 = (**(code **)(*param_2 + 0xc))(param_2,&iStack_9c,0,0), lVar4 >= 0)) &&
         (lVar4 = (**(code **)**(undefined4 **)(param_1 + 0x48))
                            (*(undefined4 **)(param_1 + 0x48),0xffffffff82154c18,&piStack_98),
-        -1 < lVar4)) &&
+        lVar4 >= 0)) &&
        ((lVar4 = (**(code **)(*piStack_98 + 0x24))(piStack_98,0xffffffff8202e618,&piStack_94),
-        -1 < lVar4 && (lVar4 = (**(code **)(*piStack_94 + 0x14))(), -1 < lVar4)))) {
+        lVar4 >= 0 && (lVar4 = (**(code **)(*piStack_94 + 0x14))(), lVar4 >= 0)))) {
       lVar4 = (**(code **)(*piStack_98 + 0x24))(piStack_98,0xffffffff82154ac8,&piStack_8c);
-      if ((-1 < lVar4) && (lVar4 = (**(code **)(*piStack_8c + 0x14))(), -1 < lVar4)) {
+      if ((lVar4 >= 0) && (lVar4 = (**(code **)(*piStack_8c + 0x14))(), lVar4 >= 0)) {
         uVar10 = 0;
         uVar11 = 0;
         auStack_88[0] = 0;
@@ -119,7 +119,7 @@ LAB_82e3ea70:
               auStack_80[0] = 0;
               lVar4 = (**(code **)(*piStack_a0 + 0x14))(piStack_a0,0,auStack_80);
               if (lVar4 < 0) goto LAB_82e3eb9c;
-              if (0xffffffff < auStack_80[0]) {
+              if (auStack_80[0] >= 0x100000000) {
                 if (piStack_a0 != (int *)0x0) {
                   (**(code **)(*piStack_a0 + 8))();
                   piStack_a0 = (int *)0x0;

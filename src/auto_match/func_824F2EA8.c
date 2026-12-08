@@ -21,7 +21,7 @@ typedef int code();
 
 extern int fn_82522ED8();
 
-undefined8 fn_824F2EA8(int param_1,int *param_2)
+undefined8 fn_824F2EA8(int param_1,uint *param_2)
 
 {
   int *piVar1;

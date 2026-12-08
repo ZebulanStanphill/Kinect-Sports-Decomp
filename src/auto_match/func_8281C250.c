@@ -24,12 +24,12 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_8281C250(int param_1,longlong param_2,longlong param_3)
+void fn_8281C250(int param_1,int param_2,int param_3)
 
 {
   uint uVar1;
-  longlong lVar2;
-  longlong lVar3;
+  int lVar2;
+  int lVar3;
   undefined1 auStack_40 [4];
   undefined1 auStack_3c [4];
   
@@ -42,7 +42,7 @@ void fn_8281C250(int param_1,longlong param_2,longlong param_3)
   if ((*(uint *)(param_1 + 0xc) & 0x40) != 0) {
     uVar1 = *(uint *)(param_1 + 0x78);
     fn_8281B838(param_2,(ulonglong)uVar1,0xbb,auStack_3c,auStack_40);
-    fn_8281B838((ulonglong)uVar1 + param_2 + lVar3,*(undefined4 *)(param_1 + 0x78),0xdd,auStack_3c,
+    fn_8281B838(uVar1 + param_2 + lVar3,*(undefined4 *)(param_1 + 0x78),0xdd,auStack_3c,
                 auStack_40);
   }
   if ((*(uint *)(param_1 + 0xc) & 2) != 0) {

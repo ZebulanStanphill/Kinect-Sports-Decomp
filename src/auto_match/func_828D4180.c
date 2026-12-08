@@ -50,7 +50,7 @@ void fn_828D4180(int param_1)
   undefined4 *puVar7;
   void *pvVar8;
   float *pfVar9;
-  ulonglong uVar10;
+  uint uVar10;
   int iVar11;
   double dVar12;
   double dVar13;
@@ -63,7 +63,7 @@ void fn_828D4180(int param_1)
   float fStack_84;
   int iStack_80;
   undefined1 auStack_7c [4];
-  ulonglong uStack_78;
+  uint uStack_78;
   
   fn_828C3D70(auStack_88,*(undefined4 *)(param_1 + 0x28));
   piVar4 = (int *)fn_825089A0();

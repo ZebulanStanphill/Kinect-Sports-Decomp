@@ -42,7 +42,7 @@ void fn_82BCFCE0(int param_1,unsigned __int64 param_2)
   iVar16 = param_1 + 0x80;
   iVar17 = 1;
   iVar6 = fn_82BBFE28(iVar16);
-  if (0 < iVar6) {
+  if (iVar6 >= 1) {
     do {
       piVar5 = piVar5 + 1;
       iVar6 = *piVar5;
@@ -63,7 +63,7 @@ void fn_82BCFCE0(int param_1,unsigned __int64 param_2)
             if (uVar14 != 0) break;
             if ((piVar21[0x39] & 1U) != 0) {
               lVar20 = 1;
-              if (0 < piVar21[5]) {
+              if (piVar21[5] >= 1) {
                 piVar18 = piVar21 + 0x3b;
                 do {
                   iVar6 = *piVar18;
@@ -128,7 +128,7 @@ void fn_82BCFCE0(int param_1,unsigned __int64 param_2)
     iVar17 = 1;
     iVar6 = fn_82BBFE28(iVar16);
     piVar1 = piVar5;
-    if (0 < iVar6) {
+    if (iVar6 >= 1) {
       do {
         piVar21 = (int *)piVar1[1];
         cVar9 = (**(int (***)())(*piVar21 + 8))(piVar21);

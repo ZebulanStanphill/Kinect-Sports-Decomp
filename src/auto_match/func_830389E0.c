@@ -39,80 +39,80 @@ extern unsigned int lbl_832642E4;
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_830389E0(double param_1,int *param_2)
+void fn_830389E0(int *param_1,float param_2)
 
 {
   int iVar1;
   int *piVar3;
-  ulonglong uVar2;
+  uint uVar2;
   int *piVar5;
   uint uVar6;
   double dVar7;
   void *pvVar4;
   
   fn_82FEFC98();
-  if (((*(byte *)((int)param_2 + 0xd9) & 2) == 0) && ((*(byte *)((int)param_2 + 0xd9) & 1) == 0)) {
-    (**(code **)(*param_2 + 0x3c))(param_2,1);
-    iVar1 = param_2[0x78] >> 0x1c;
+  if (((*(byte *)((int)param_1 + 0xd9) & 2) == 0) && ((*(byte *)((int)param_1 + 0xd9) & 1) == 0)) {
+    (**(code **)(*param_1 + 0x3c))(param_1,1);
+    iVar1 = param_1[0x78] >> 0x1c;
     if ((iVar1 == 1) || (iVar1 == 2)) {
-      if (param_1 < 50.0) goto LAB_83038c80;
+      if (param_2 < 50.0) goto LAB_83038c80;
     }
     else if (iVar1 != 5) {
       fn_82FEFCC8();
       return;
     }
-    if (param_2[0x77] != 0) {
-      piVar5 = param_2 + 0x62;
+    if (param_1[0x77] != 0) {
+      piVar5 = param_1 + 0x62;
       piVar3 = (int *)fn_83033360(0x5011,0,piVar5);
       if (piVar3 != (int *)0x0) {
         pvVar4 = (void *)fn_82FA5060(lbl_831BC768,0x38);
         uVar2 = (ulonglong)(int)pvVar4;
         if ((pvVar4 != (void *)0x0) &&
-           (fn_8300FA30(pvVar4,(void *)param_2[0x1c]), (uVar2 & 0xffffffff) != 0)) {
-          piVar3[0x27] = param_2[0x4c];
-          fn_83032FB8(piVar3,param_2 + 99);
-          (**(code **)(*piVar3 + 0x14))(piVar3,param_2[0x77]);
-          fn_83032FD0((int)piVar3,(void *)param_2[0x75]);
-          fn_83033110(piVar3,param_2[0x17],*(byte *)(param_2 + 0x18) >> 6 & 1,uVar2);
-          fn_830337B0(piVar3,param_2 + 0x5f);
-          if ((param_2[0x78] >> 0x1c == 1) || (param_2[0x78] >> 0x1c == 2)) {
-            dVar7 = (double)(float)(param_1 * 0.5);
-            if ((float)((double)(float)param_2[0x76] - (double)(float)(param_1 * 0.5)) < 0.0) {
-              dVar7 = (double)(float)param_2[0x76];
+           (fn_8300FA30(pvVar4,(void *)param_1[0x1c]), (uVar2 & 0xffffffff) != 0)) {
+          piVar3[0x27] = param_1[0x4c];
+          fn_83032FB8(piVar3,param_1 + 99);
+          (**(code **)(*piVar3 + 0x14))(piVar3,param_1[0x77]);
+          fn_83032FD0((int)piVar3,(void *)param_1[0x75]);
+          fn_83033110(piVar3,param_1[0x17],*(byte *)(param_1 + 0x18) >> 6 & 1,uVar2);
+          fn_830337B0(piVar3,param_1 + 0x5f);
+          if ((param_1[0x78] >> 0x1c == 1) || (param_1[0x78] >> 0x1c == 2)) {
+            dVar7 = (double)(float)(param_2 * 0.5);
+            if ((float)((double)(float)param_1[0x76] - (double)(float)(param_2 * 0.5)) < 0.0) {
+              dVar7 = (double)(float)param_1[0x76];
             }
-            uVar6 = (uint)((float)(param_1 - dVar7) * 48.0);
-            fn_83033000((int)piVar3,(uint)param_2,(int)dVar7);
+            uVar6 = (uint)((float)(param_2 - dVar7) * 48.0);
+            fn_83033000((int)piVar3,(uint)param_1,(int)dVar7);
           }
           else {
-            uVar6 = (uint)((float)param_2[0x76] * 48.0);
-            if (0 < param_2[0x4d]) {
-              uVar6 = param_2[0x4d] + uVar6;
+            uVar6 = (uint)((float)param_1[0x76] * 48.0);
+            if (0 < param_1[0x4d]) {
+              uVar6 = param_1[0x4d] + uVar6;
             }
             if (uVar6 < 0x400) {
               uVar6 = 0x400;
             }
-            fn_83033070(piVar3,param_2[0x16],*(byte *)(param_2 + 0x18) >> 7,uVar2);
+            fn_83033070(piVar3,param_1[0x16],*(byte *)(param_1 + 0x18) >> 7,uVar2);
           }
           fn_8302BD60((int)piVar3,uVar6,0,0);
           iVar1 = (int)uVar2;
           *(int **)(iVar1 + 8) = piVar3;
-          *(undefined8 *)(iVar1 + 0x18) = *(undefined8 *)(param_2 + 0x10);
-          *(undefined8 *)(iVar1 + 0x20) = *(undefined8 *)(param_2 + 0x12);
-          *(undefined8 *)(iVar1 + 0x28) = *(undefined8 *)(param_2 + 0x14);
+          *(undefined8 *)(iVar1 + 0x18) = *(undefined8 *)(param_1 + 0x10);
+          *(undefined8 *)(iVar1 + 0x20) = *(undefined8 *)(param_1 + 0x12);
+          *(undefined8 *)(iVar1 + 0x28) = *(undefined8 *)(param_1 + 0x14);
           fn_8300FCF0(lbl_832642E4,uVar2);
-          if ((0x3ff < uVar6) && (param_2[0x4c] != 0)) {
+          if ((0x3ff < uVar6) && (param_1[0x4c] != 0)) {
             fn_83010868(lbl_832642E4,uVar2);
           }
         }
         (**(code **)(*piVar3 + 8))(piVar3);
-        *(byte *)((int)param_2 + 0xd9) = *(byte *)((int)param_2 + 0xd9) | 0x10;
+        *(byte *)((int)param_1 + 0xd9) = *(byte *)((int)param_1 + 0xd9) | 0x10;
       }
       pvVar4 = (void *)*piVar5;
       *piVar5 = 0;
       if (pvVar4 != (void *)0x0) {
         fn_83032D88(pvVar4);
       }
-      param_2[0x77] = 0;
+      param_1[0x77] = 0;
     }
   }
 LAB_83038c80:

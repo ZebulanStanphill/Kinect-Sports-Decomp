@@ -39,7 +39,7 @@ extern int fn_82F53380();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_8229B6C8(double param_1,double param_2,int *param_3,undefined8 param_4,undefined8 param_5,
+void fn_8229B6C8(double param_1,double param_2,int *param_3,int param_4,int param_5,
                 int param_6)
 
 {
@@ -49,7 +49,7 @@ void fn_8229B6C8(double param_1,double param_2,int *param_3,undefined8 param_4,u
   float fVar5;
   int iVar6;
   uint uVar7;
-  undefined8 uVar3;
+  int uVar3;
   float fVar8;
   float *pfVar9;
   double dVar10;

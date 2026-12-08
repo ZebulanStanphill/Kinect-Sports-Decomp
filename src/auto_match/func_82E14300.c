@@ -25,16 +25,16 @@ extern int fn_83082610();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-undefined4 fn_82E14300(int *param_1,undefined8 param_2,int param_3)
+undefined4 fn_82E14300(int *param_1,int param_2,int param_3)
 
 {
   void *pvVar2;
   int iVar3;
   int iVar4;
   uint uVar5;
-  ulonglong uVar1;
-  ulonglong uVar6;
-  longlong lVar7;
+  uint uVar1;
+  uint uVar6;
+  int lVar7;
   
   uVar6 = 0;
   iVar4 = 0;

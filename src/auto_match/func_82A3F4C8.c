@@ -23,17 +23,17 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-undefined8 fn_82A3F4C8(undefined8 param_1,int param_2,int param_3)
+int fn_82A3F4C8(int param_1,int param_2,int param_3)
 
 {
   byte *pbVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
-  undefined8 uVar5;
+  int uVar5;
   uint uVar6;
   uint uVar8;
-  ulonglong uVar7;
+  uint uVar7;
   uint uVar9;
   uint uVar10;
   ushort auStack_80 [24];
@@ -56,7 +56,7 @@ undefined8 fn_82A3F4C8(undefined8 param_1,int param_2,int param_3)
   uVar8 = 1;
   do {
     uVar9 = uVar8 + 1 & 0xffff;
-    auStack_50[uVar8 + 1] = (auStack_80[uVar8] << (0x10 - uVar8 & 0x3f)) + auStack_50[uVar8];
+    auStack_50[uVar8 + 1] = (auStack_80[uVar8] << (0x10 - uVar8)) + auStack_50[uVar8];
     uVar8 = uVar9;
   } while (uVar9 < 0x11);
   if (sStack_2e == 0) {
@@ -65,11 +65,11 @@ undefined8 fn_82A3F4C8(undefined8 param_1,int param_2,int param_3)
       iVar2 = (int)uVar7;
       iVar3 = (int)(uVar7 << 1);
       uVar7 = uVar7 + 1 & 0xffff;
-      *(short *)((int)auStack_80 + iVar3) = (short)(1 << (7U - iVar2 & 0x3f));
+      *(short *)((int)auStack_80 + iVar3) = (short)(1 << (7U - iVar2));
       *(ushort *)((int)auStack_50 + iVar3) = *(ushort *)((int)auStack_50 + iVar3) >> 9;
     } while (uVar7 < 8);
     for (; uVar7 < 0x11; uVar7 = uVar7 + 1 & 0xffff) {
-      *(short *)((int)auStack_80 + (int)(uVar7 << 1)) = (short)(1 << (0x10U - (int)uVar7 & 0x3f));
+      *(short *)((int)auStack_80 + (int)(uVar7 << 1)) = (short)(1 << (0x10U - (int)uVar7));
     }
     memset(param_3,0,0x80);
     uVar8 = 0;

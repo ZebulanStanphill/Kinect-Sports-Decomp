@@ -26,7 +26,7 @@ extern void fn_8300CD08();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-undefined8 fn_8302D480(int param_1,int param_2,undefined8 param_3)
+int fn_8302D480(int param_1,int param_2,int param_3)
 
 {
   ushort uVar1;

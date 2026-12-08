@@ -43,11 +43,11 @@ fn_83003AB8(void *param_1,float *param_2,ulonglong param_3,undefined8 param_4,ul
   uint uVar4;
   uint *puVar5;
   int *piVar6;
-  ulonglong uVar7;
+  uint uVar7;
   undefined4 *puVar8;
   double dVar9;
   float fVar10;
-  ulonglong uStack_70;
+  uint uStack_70;
   
   uVar7 = param_3;
   if (((*(byte *)((int)param_1 + 0x3d) & 4) != 0) && (*(int *)((int)param_1 + 0x20) != 0)) {

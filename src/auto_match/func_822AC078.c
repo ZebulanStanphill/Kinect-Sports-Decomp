@@ -51,7 +51,7 @@ unsigned __int64 fn_822AC078(int param_1,int param_2,int param_3)
   if (cVar8 == '\0') {
     iVar7 = iVar7 + -1;
   }
-  uVar2 = (unsigned int)LZCOUNT(iVar7) >> 5;
+  uVar2 = (unsigned int)_CountLeadingZeros(iVar7) >> 5;
   uVar9 = (unsigned __int64)lbl_83297810;
   if (uVar9 == 0) {
     uVar9 = fn_82511928();

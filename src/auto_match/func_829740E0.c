@@ -32,40 +32,40 @@ extern int memset();
 /* WARNING: Inlined function: __savegprlr_18 */
 /* WARNING: Type propagation algorithm not settling */
 
-undefined8 fn_829740E0(void *param_1)
+int fn_829740E0(void *param_1)
 
 {
   bool bVar1;
   int iVar2;
   uint *puVar3;
   bool bVar4;
-  longlong lVar5;
-  undefined8 uVar6;
-  ulonglong uVar7;
+  int lVar5;
+  int uVar6;
+  uint uVar7;
   uint uVar8;
   int iVar9;
   int iVar10;
   int *piVar11;
   uint uVar12;
   int *piVar13;
-  ulonglong uVar14;
+  uint uVar14;
   int *piVar15;
   int iVar16;
   uint uVar17;
   uint uVar18;
   undefined4 *puVar19;
-  ulonglong uVar20;
+  uint uVar20;
   uint uVar21;
   int iVar23;
   uint *puVar24;
-  longlong lVar22;
-  longlong lVar25;
+  int lVar22;
+  int lVar25;
   int *piStack_c0;
   int *piStack_bc;
   int *piStack_b8;
   int iStack_b4;
   undefined1 auStack_b0 [8];
-  undefined8 uStack_a8;
+  int uStack_a8;
   uint auStack_a0 [4];
   undefined1 auStack_90 [24];
   
@@ -274,7 +274,7 @@ LAB_82974604:
                       uVar21 = uVar21 + 1;
                     }
                     if (*puVar24 == 0) {
-                      auStack_a0[uVar18] = 1 << (uVar12 & 0x3f) | auStack_a0[uVar18];
+                      auStack_a0[uVar18] = 1 << uVar12 | auStack_a0[uVar18];
                     }
                     uVar12 = uVar12 + 1;
                     piVar13 = piVar13 + 1;
@@ -303,7 +303,7 @@ LAB_82974690:
                 iVar10 = 0;
                 lVar22 = lVar25;
                 do {
-                  *(int *)((int)auStack_a0 + iVar10) = 1 << (uVar21 & 0x3f);
+                  *(int *)((int)auStack_a0 + iVar10) = 1 << uVar21;
                   lVar22 = lVar22 + -1;
                   uVar21 = uVar21 + 1;
                   iVar10 = iVar10 + 4;

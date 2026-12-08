@@ -9,7 +9,7 @@ unsigned __int64 fn_82C6FAD0(int *param_1,unsigned __int64 param_2,unsigned int 
   int iVar2;
   
   iVar2 = (int)param_2;
-  if ((iVar2 < 1) || ((int)param_3 < 1)) {
+  if ((iVar2 <= 0) || ((int)param_3 <= 0)) {
     return 0xfffffffffffffffd;
   }
   if (param_1[5] == 0) {

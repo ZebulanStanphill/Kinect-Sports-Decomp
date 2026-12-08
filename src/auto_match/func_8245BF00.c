@@ -34,7 +34,7 @@ void fn_8245BF00(int param_1)
   undefined4 uVar4;
   int iVar5;
   undefined4 *puVar6;
-  int iStack_30;
+  uint iStack_30;
   undefined4 uStack_2c;
   
   if (*(int *)(param_1 + 0x574) == 0) {
@@ -43,7 +43,7 @@ void fn_8245BF00(int param_1)
     iVar5 = 0;
     *(undefined4 *)(param_1 + 0x570) = 0;
     do {
-      iVar3 = (**(code **)(*(int *)*puVar6 + 0xc))();
+      iVar3 = (**(code **)(*(int *)*puVar6 + 0xc))(*puVar6);
       if ((iVar3 != 0) && ((*(int *)(param_1 + 0x570) == 0 || (iVar5 == 1)))) {
         *(undefined4 *)(param_1 + 0x570) = *puVar6;
       }

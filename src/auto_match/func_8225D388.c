@@ -8,7 +8,7 @@ void fn_8225D388(int param_1,unsigned __int64 param_2)
 
 {
   unsigned int uStack0000001c;
-  int aiStack_20 [2];
+  unsigned int aiStack_20 [2];
   
   uStack0000001c = (unsigned int)param_2;
   fn_8225E360(aiStack_20,param_1,&stack0x0000001c);

@@ -32,7 +32,7 @@ void fn_82A599E8(int *param_1)
   int iVar1;
   int *piVar2;
   void *pvVar3;
-  longlong lVar4;
+  int lVar4;
   int *piVar5;
   
   lVar4 = 0xd;

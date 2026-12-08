@@ -22,7 +22,7 @@ typedef int code();
 void fn_8303BAD8(int *param_1,undefined4 *param_2)
 
 {
-  char cVar1;
+  byte cVar1;
   byte bVar2;
   
   cVar1 = *(char *)*param_2;

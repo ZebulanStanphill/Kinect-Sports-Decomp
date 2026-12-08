@@ -31,12 +31,12 @@ extern int fn_82EEE8D8();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-int fn_82E7BD90(int param_1,undefined8 param_2,undefined8 param_3)
+int fn_82E7BD90(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
   ushort uVar2;
-  ulonglong uVar3;
+  uint uVar3;
   ushort uStack_70;
   short sStack_6e;
   ushort auStack_6c [6];
@@ -48,7 +48,7 @@ int fn_82E7BD90(int param_1,undefined8 param_2,undefined8 param_3)
   uVar3 = 0;
   iVar1 = fn_82EEE588(*(int *)(*(int *)(*(int *)(param_1 + 0x20) + 8) + 8) +
                       *(int *)(param_1 + 0x20) + 8,param_2,auStack_6c,1);
-  if (-1 < iVar1) {
+  if (iVar1 >= 0) {
     uVar2 = 0;
     if (auStack_6c[0] != 0) {
       do {
@@ -82,7 +82,7 @@ LAB_82e7bf44:
         uVar2 = uVar2 + 1;
       } while (uVar2 < auStack_6c[0]);
     }
-    if (-1 < iVar1) {
+    if (iVar1 >= 0) {
       iVar1 = fn_82E7F6C0(param_3);
     }
     if ((uVar3 & 0xffffffff) != 0) {

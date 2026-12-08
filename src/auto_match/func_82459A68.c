@@ -34,10 +34,10 @@ extern int fn_82CE0BB0();
 void fn_82459A68(double *param_1,int param_2,int *param_3)
 
 {
-  undefined8 uVar1;
+  int uVar1;
   int iVar2;
   undefined4 uVar3;
-  longlong lVar4;
+  int lVar4;
   float fVar5;
   undefined4 uStack_50;
   undefined4 uStack_4c;

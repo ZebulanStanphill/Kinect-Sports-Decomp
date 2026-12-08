@@ -62,14 +62,14 @@ undefined8 fn_82E1C598(int param_1)
     puVar6 = (undefined4 *)(param_1 + 0x24);
     *(undefined4 *)(param_1 + 0x34) = 0;
     puVar3 = puVar6;
-    if (0xf < *(uint *)(param_1 + 0x38)) {
+    if (*(uint *)(param_1 + 0x38) >= 0x10) {
       puVar3 = (undefined4 *)*puVar6;
     }
     *(undefined1 *)puVar3 = 0;
     puVar7 = (undefined4 *)(param_1 + 4);
     apiStack_15c[0] = (int *)0x0;
     puVar3 = puVar7;
-    if (0xf < *(uint *)(param_1 + 0x18)) {
+    if (*(uint *)(param_1 + 0x18) >= 0x10) {
       puVar3 = (undefined4 *)*puVar7;
     }
     iVar4 = fn_82CE0708(puVar3,0,apiStack_15c);
@@ -91,7 +91,7 @@ undefined8 fn_82E1C598(int param_1)
       }
       else {
         puVar3 = puVar7;
-        if (0xf < *(uint *)(param_1 + 0x18)) {
+        if (*(uint *)(param_1 + 0x18) >= 0x10) {
           puVar3 = (undefined4 *)*puVar7;
         }
         uStack_150 = 2;

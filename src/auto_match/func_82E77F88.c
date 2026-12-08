@@ -32,7 +32,7 @@ uint fn_82E77F88(void *param_1,int param_2,undefined8 param_3,undefined4 *param_
   }
   uStack00000028 = param_3;
   uVar1 = fn_82E77148(param_1,*(uint *)((int)param_1 + 0x110),param_2);
-  if (-1 < (int)uVar1) {
+  if ((int)uVar1 >= 0) {
     *(int *)((int)param_1 + 0x110) = *(int *)((int)param_1 + 0x110) + 1;
   }
   return uVar1 >> 0x1f ^ 1;

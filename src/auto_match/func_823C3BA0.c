@@ -42,7 +42,7 @@ void fn_823C3BA0(int param_1)
   }
   uVar8 = 0;
   piVar1 = *(int **)(iVar5 * 4 + **(int **)(param_1 + 8));
-  uVar2 = *(unsigned int *)(((unsigned int)LZCOUNT(iVar5) >> 3 & 4) + **(int **)(param_1 + 8));
+  uVar2 = *(unsigned int *)(((unsigned int)_CountLeadingZeros(iVar5) >> 3 & 4) + **(int **)(param_1 + 8));
   uVar3 = *(unsigned int *)(piVar1[4] * 4 + *piVar1);
   uVar7 = (unsigned __int64)uVar3;
   uVar6 = (unsigned __int64)*(unsigned int *)(uVar3 + 8);
@@ -54,7 +54,7 @@ void fn_823C3BA0(int param_1)
         break;
       }
       uVar8 = uVar8 + 1;
-    } while ((uVar8 & 0xffffffff) < (uVar6 & 0xffffffff));
+    } while (uVar8 < (uVar6 & 0xffffffff));
   }
   uStack_4c = 0;
   iVar5 = *(int *)(param_1 + 0x9a0);

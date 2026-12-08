@@ -26,15 +26,15 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_22 */
 
-longlong fn_82E28AA8(int *param_1,int *param_2,int *param_3)
+uint fn_82E28AA8(int *param_1,int *param_2,int *param_3)
 
 {
   int *piVar1;
   uint uVar2;
-  ulonglong uVar3;
+  uint uVar3;
   int iVar4;
   int iVar5;
-  longlong lVar6;
+  uint lVar6;
   int iStack_70;
   uint uStack_6c;
   uint uStack_68;
@@ -73,7 +73,7 @@ longlong fn_82E28AA8(int *param_1,int *param_2,int *param_3)
     piVar1[0x28] = piVar1[0x1e];
     if ((uVar2 == 0) ||
        (lVar6 = (**(code **)(*param_1 + 0x3c))(param_1,0xffffffff821536c8,piVar1 + 0x2a,uVar2,0),
-       -1 < lVar6)) {
+       lVar6 >= 0)) {
       fn_82E27D58(param_1,-0x7deaca88,piVar1 + 2,piVar1 + 3);
       fn_82E27D58(param_1,-0x7deaca78,piVar1 + 0xc,piVar1 + 0xd);
       fn_82E27D58(param_1,-0x7deaca68,piVar1 + 4,piVar1 + 5);
@@ -123,7 +123,7 @@ longlong fn_82E28AA8(int *param_1,int *param_2,int *param_3)
       if (iStack_70 != 0) {
         lVar6 = (**(code **)(*param_1 + 0x3c))(param_1,0xffffffff821536d8,iVar5,iStack_70,0);
       }
-      if (-1 < (int)lVar6) {
+      if ((int)lVar6 >= 0) {
         return lVar6;
       }
     }

@@ -31,7 +31,7 @@ void fn_8268EAC0(unsigned int *param_1,int param_2,int *param_3,unsigned int par
   piVar6 = (int *)((int)param_3 + uVar7);
   piVar4 = (int *)fn_8268E620(puVar5,piVar6);
   if (((piVar3 == (int *)0x0) || (piVar3[8] != param_2)) ||
-     ((int *)((piVar3[9] << (*param_1 & 0x3f)) + (int)piVar3) != param_3)) {
+     ((int *)((piVar3[9] << (*param_1)) + (int)piVar3) != param_3)) {
     piVar3 = (int *)0x0;
   }
   if (((piVar4 == (int *)0x0) || (piVar4[8] != param_2)) || (piVar4 != piVar6)) {
@@ -39,7 +39,7 @@ void fn_8268EAC0(unsigned int *param_1,int param_2,int *param_3,unsigned int par
   }
   uVar1 = *param_1;
   param_3[8] = param_2;
-  uVar7 = uVar7 >> (uVar1 & 0x3f);
+  uVar7 = uVar7 >> uVar1;
   param_3[9] = uVar7;
   if (piVar3 != (int *)0x0) {
     uVar7 = piVar3[9] + uVar7;

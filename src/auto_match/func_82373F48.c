@@ -26,15 +26,15 @@ extern void fn_82374DA8();
 extern int fn_8248F9F8();
 extern int fn_82508078();
 
-void fn_82373F48(int param_1,ulonglong param_2)
+void fn_82373F48(int param_1,uint param_2)
 
 {
   uint *puVar1;
   int *piVar2;
   int iVar5;
-  undefined8 uVar3;
-  longlong lVar4;
-  ulonglong uVar6;
+  int uVar3;
+  int lVar4;
+  uint uVar6;
   
   uVar6 = param_2;
   iVar5 = fn_82372ED8(param_1);

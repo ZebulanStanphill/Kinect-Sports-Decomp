@@ -23,7 +23,7 @@ extern void fn_8267C498();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-void fn_826FB5B0(int *param_1,ulonglong param_2,ulonglong param_3)
+void fn_826FB5B0(int *param_1,uint param_2,uint param_3)
 
 {
   short sVar1;
@@ -37,11 +37,11 @@ void fn_826FB5B0(int *param_1,ulonglong param_2,ulonglong param_3)
   uint uVar9;
   uint uVar10;
   uint *puVar11;
-  ulonglong uVar12;
-  ulonglong uVar13;
+  uint uVar12;
+  uint uVar13;
   uint uVar14;
-  longlong lVar15;
-  longlong lVar16;
+  int lVar15;
+  int lVar16;
   void *pvVar17;
   uint auStack_1a0 [80];
   
@@ -181,7 +181,7 @@ LAB_826fb870:
         } while (sVar1 < *(short *)(*(int *)((int)lVar15 + iVar2) + 0x90));
         uVar14 = (uint)uVar13;
         uVar10 = (uint)uVar12;
-        if ((int)uVar14 < (int)uVar10) break;
+        if ((int)uVar10 > (int)uVar14) break;
         lVar16 = (uVar12 & 0x3fffffff) << 2;
         lVar15 = (uVar13 & 0x3fffffff) << 2;
         iVar6 = (int)lVar16;

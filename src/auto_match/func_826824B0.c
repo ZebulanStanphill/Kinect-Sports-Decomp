@@ -30,9 +30,9 @@ void fn_826824B0(int *param_1)
   int *piVar1;
   int iVar2;
   uchar uVar3;
-  char cVar4;
+  byte cVar4;
   uint uVar5;
-  ulonglong uVar6;
+  uint uVar6;
   int *apiStack_20 [4];
   
   if ((param_1[2] & 0xfffffffU) == 0) {

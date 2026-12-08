@@ -54,7 +54,7 @@ byte fn_82AE9B78(uint param_1,undefined1 *param_2)
       if (uVar10 != 0) {
         uVar8 = 0;
         do {
-          if (((uVar2 >> 5 & 0xff) >> (uVar8 & 0x3f) & 3) != uVar7) {
+          if (((uVar2 >> 5 & 0xff) >> uVar8 & 3) != uVar7) {
             bVar3 = true;
             goto LAB_82ae9cac;
           }
@@ -69,7 +69,7 @@ LAB_82ae9cac:
       if (uVar10 != 0) {
         uVar8 = 0;
         do {
-          if (((uVar2 >> 5 & 0xff ^ *puVar1 >> 5 & 0xff) >> (uVar8 & 0x3f) & 3) == 0)
+          if (((uVar2 >> 5 & 0xff ^ *puVar1 >> 5 & 0xff) >> uVar8 & 3) == 0)
           goto LAB_82ae9dd4;
           uVar7 = uVar7 + 1;
           uVar8 = uVar8 + 2;
@@ -100,7 +100,7 @@ LAB_82ae9cac:
       fn_82AE9218(pvVar4,&uStack_30,auStack_2c);
     }
     uVar6 = (ulonglong)uStack_30;
-    bVar5 = -((((0x8da691691448U >> (uVar6 & 0x7f)) >> (uVar6 & 0x7f)) >> (uVar6 & 0x7f) & 7) +
+    bVar5 = -((((0x8da691691448U >> (uint)uVar6) >> (uint)uVar6) >> (uint)uVar6 & 7) +
               (ulonglong)auStack_2c[0] < 4) & 1;
   }
   else {

@@ -32,13 +32,13 @@ extern void fn_82BF1430();
 
 /* WARNING: Inlined function: __savegprlr_29 */
 
-undefined8 fn_82BEFF08(int param_1)
+int fn_82BEFF08(int param_1)
 
 {
   int iVar1;
   int *piVar2;
   void *pvVar4;
-  undefined8 uVar3;
+  int uVar3;
   int iVar5;
   uint uVar6;
   undefined4 uVar7;

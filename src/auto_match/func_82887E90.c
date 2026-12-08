@@ -23,8 +23,8 @@ void fn_82887E90(int param_1)
     do {
       iVar2 = iVar3 + -0x231 + iVar5;
       iVar1 = iVar3 + iVar5;
-      iVar5 = iVar5 + 1;
       *(unsigned int *)(iVar2 * 4 + param_1) = 0;
+      iVar5 = iVar5 + 1;
       *(unsigned int *)(iVar1 * 4 + param_1) = 0;
       lVar6 = lVar6 + -1;
     } while (lVar6 != 0);

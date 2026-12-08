@@ -33,7 +33,7 @@ void fn_8236B3E8(int param_1)
   int iVar2;
   int *piVar3;
   int iVar4;
-  ulonglong uVar5;
+  uint uVar5;
   bool bVar6;
   double dVar7;
   int aiStack_40 [2];

@@ -48,7 +48,7 @@ extern unsigned int lbl_832975B0;
 
 /* WARNING: Inlined function: __savegprlr_18 */
 
-void fn_82358260(int *param_1,longlong param_2)
+void fn_82358260(int *param_1,int param_2)
 
 {
   uint uVar1;
@@ -58,20 +58,20 @@ void fn_82358260(int *param_1,longlong param_2)
   int iVar7;
   int iVar8;
   char cVar13;
-  ulonglong uVar5;
+  uint uVar5;
   int iVar9;
   uint uVar10;
   int iVar11;
-  undefined8 uVar6;
+  int uVar6;
   uchar uVar14;
   int *piVar12;
   undefined4 uVar15;
   int iVar16;
   int iVar17;
-  ulonglong uVar18;
-  undefined8 uVar19;
-  longlong lVar20;
-  ulonglong uVar21;
+  uint uVar18;
+  int uVar19;
+  int lVar20;
+  uint uVar21;
   undefined4 *puVar22;
   int iStack_d0;
   int iStack_cc;

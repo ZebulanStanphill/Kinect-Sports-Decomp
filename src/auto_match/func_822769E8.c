@@ -37,7 +37,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-int fn_822769E8(int param_1,undefined8 param_2,undefined8 param_3)
+int fn_822769E8(int param_1,int param_2,int param_3)
 
 {
   void *pvVar1;

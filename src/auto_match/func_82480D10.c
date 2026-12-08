@@ -40,9 +40,9 @@ void fn_82480D10(int param_1)
   undefined *puVar5;
   int iVar6;
   char *pcVar7;
-  longlong lVar8;
-  longlong lVar9;
-  longlong lVar10;
+  int lVar8;
+  int lVar9;
+  int lVar10;
   undefined **ppuVar11;
   
   ppuVar11 = &lbl_831CB7D8;

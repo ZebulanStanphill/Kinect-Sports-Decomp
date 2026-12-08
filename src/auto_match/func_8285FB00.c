@@ -25,14 +25,14 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_8285FB00(int param_1,undefined8 param_2,undefined4 *param_3)
+void fn_8285FB00(int param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
   int iVar2;
   float *pfVar3;
-  ulonglong uVar4;
-  ulonglong uVar5;
+  uint uVar4;
+  uint uVar5;
   byte *pbVar6;
   double dVar7;
   
@@ -43,7 +43,7 @@ void fn_8285FB00(int param_1,undefined8 param_2,undefined4 *param_3)
     uVar4 = 0x80;
     uVar5 = 0;
     pbVar6 = (byte *)*param_3;
-    if (*(int *)(iVar1 + 0x44) != 0) {
+    if (*(int *)(iVar1 + 0x44) > 0) {
       do {
         iVar2 = fn_82862338(iVar1,param_2,uVar5);
         pfVar3 = (float *)fn_82862150(iVar2,(int)param_2);

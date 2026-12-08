@@ -24,12 +24,12 @@ extern void fn_8265C990();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-longlong fn_82648D40(int *param_1)
+int fn_82648D40(int *param_1)
 
 {
   int iVar1;
   int *piVar2;
-  longlong lVar3;
+  int lVar3;
   int iVar4;
   uint uVar5;
   int iVar6;

@@ -21,14 +21,14 @@ typedef int code();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-undefined8 fn_82C1A158(int param_1,undefined8 param_2,int param_3)
+int fn_82C1A158(int param_1,int param_2,int param_3)
 
 {
   float fVar1;
   short sVar2;
   int iVar3;
   int iVar4;
-  undefined8 uVar5;
+  int uVar5;
   short sVar6;
   int iVar7;
   int iVar8;

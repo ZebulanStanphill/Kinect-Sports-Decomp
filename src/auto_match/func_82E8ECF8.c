@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern void fn_82E85268();
 extern int fn_82E85448();
 extern void fn_82E8D3A8();
@@ -30,15 +30,15 @@ extern int fn_82F0DC50();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-void fn_82E8ECF8(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                undefined8 param_5,undefined4 *param_6,undefined8 param_7,int *param_8)
+void fn_82E8ECF8(int param_1,int param_2,int param_3,int param_4,
+                int param_5,undefined4 *param_6,int param_7,int *param_8)
 
 {
   int iVar1;
   void *pvVar2;
   int iVar3;
-  undefined8 uVar4;
-  ulonglong uVar5;
+  int uVar4;
+  uint uVar5;
   undefined4 in_stack_00000054;
   int in_stack_0000005c;
   undefined4 uStack_70;
@@ -51,7 +51,7 @@ void fn_82E8ECF8(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefi
   *(undefined4 *)((int)pvVar2 + 0x618) = in_stack_00000054;
   *(int *)((int)pvVar2 + 0x6de8) = in_stack_0000005c;
   *(int *)((int)pvVar2 + 0xaf0) = (int)param_2;
-  *(uint *)((int)pvVar2 + 0x1f78) = (uint)LZCOUNT((int)param_5) >> 5;
+  *(uint *)((int)pvVar2 + 0x1f78) = ((int)param_5 == 0);
   uVar4 = param_1;
   fn_82E8D3A8((int)pvVar2);
   iVar3 = (int)uVar4;

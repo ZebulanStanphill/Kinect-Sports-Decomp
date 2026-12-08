@@ -40,7 +40,7 @@ __int64 fn_82E7B2A8(int param_1,int param_2,int *param_3,int param_4)
   if (*(int *)(param_1 + 0x148) == 0) {
     return -0x3ff2c94a;
   }
-  if (0x3e < *(unsigned short *)(param_1 + 0x146)) {
+  if (*(unsigned short *)(param_1 + 0x146) >= 0x3f) {
     return -0x3ff2c561;
   }
   piStack_d0 = (int *)0x0;
@@ -64,15 +64,15 @@ __int64 fn_82E7B2A8(int param_1,int param_2,int *param_3,int param_4)
     }
     if (uVar7 <= uVar3) {
       lVar10 = fn_82E79690(param_1,auStack_b0);
-      if (-1 < lVar10) {
+      if (lVar10 >= 0) {
         lVar10 = fn_82E7AE00(param_1,param_2,param_3,0);
         if ((int)lVar10 == -0x3ff2c566) {
           lVar10 = fn_82E7AC38(param_1,auStack_b0);
-          if (-1 < lVar10) {
+          if (lVar10 >= 0) {
             lVar10 = -0x3ff2c566;
           }
         }
-        else if (-1 < (int)lVar10) {
+        else if ((int)lVar10 >= 0) {
           if ((unsigned __int64)*(unsigned short *)(param_1 + 0x146) != 0) {
             lVar10 = fn_82E78690(param_1 + 0x178,(unsigned __int64)*(unsigned short *)(param_1 + 0x146) - 1,
                                    &uStack_cc);
@@ -81,7 +81,7 @@ __int64 fn_82E7B2A8(int param_1,int param_2,int *param_3,int param_4)
               *(unsigned int *)(uVar7 + 0x144) = 0;
               *(unsigned int *)(uVar7 + 0x140) = 0;
               lVar10 = (**(int (***)())(*param_3 + 0x9c))(param_3,&uStack_c8);
-              if (-1 < lVar10) {
+              if (lVar10 >= 0) {
                 uVar3 = 0;
                 if (param_4 == 0) {
                   uVar3 = *(unsigned int *)(uVar7 + 7);

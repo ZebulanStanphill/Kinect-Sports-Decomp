@@ -24,7 +24,7 @@ extern int fn_829647E8();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-ulonglong fn_8294BB48(int param_1)
+uint fn_8294BB48(int param_1)
 
 {
   uint uVar1;
@@ -32,15 +32,15 @@ ulonglong fn_8294BB48(int param_1)
   int *piVar3;
   int iVar4;
   bool bVar5;
-  ulonglong uVar6;
+  uint uVar6;
   uint uVar7;
   int iVar8;
-  ulonglong uVar9;
+  uint uVar9;
   int iVar10;
   undefined4 *puVar11;
   int iVar12;
   uint uVar13;
-  longlong lVar14;
+  int lVar14;
   int iVar15;
   
   uVar1 = **(uint **)(param_1 + 0x104);

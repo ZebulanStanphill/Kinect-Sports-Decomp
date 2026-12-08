@@ -151,7 +151,7 @@ void fn_82BA5B98(int param_1)
   fn_82BC5538(uVar1,piVar7);
   cVar11 = fn_82BC2580(piVar7);
   if (cVar11 == '\0') {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820ded1c,0xffffffff820deb50,0x8f3);
+    fn_82AB15D0(0,0x820d2ea4,0xffffffff820ded1c,0x820deb50,0x8f3);
   }
   piVar7 = (int *)fn_82BC24F0(0x13,*(unsigned int *)(param_1 + 0xc));
   fn_82BC2958(piVar7,0,uVar5);

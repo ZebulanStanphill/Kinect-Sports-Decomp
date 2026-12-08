@@ -21,7 +21,7 @@ typedef int code();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-void fn_83088518(int param_1,int *param_2,longlong param_3,int *param_4)
+void fn_83088518(int param_1,int *param_2,int param_3,int *param_4)
 
 {
   int *piVar1;

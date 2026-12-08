@@ -25,19 +25,19 @@ extern int fn_82ADEED8();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-ulonglong fn_82ADF288(undefined8 param_1,int param_2,int param_3,undefined8 param_4,longlong param_5
-                     ,undefined8 param_6,undefined8 param_7,ulonglong *param_8)
+uint fn_82ADF288(int param_1,int param_2,int param_3,int param_4,int param_5
+                     ,int param_6,int param_7,ulonglong *param_8)
 
 {
   ulonglong *puVar1;
-  ulonglong uVar2;
+  uint uVar2;
   int iVar3;
   uint uVar4;
   int iVar5;
   ulonglong *puVar6;
   int iVar7;
-  ulonglong uVar8;
-  longlong lVar9;
+  uint uVar8;
+  int lVar9;
   uint *in_stack_00000054;
   uint auStack_70 [4];
   

@@ -32,22 +32,22 @@ extern void fn_827977F8();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-void fn_827979F8(void *param_1,int *param_2,longlong param_3,longlong param_4)
+void fn_827979F8(void *param_1,int *param_2,int param_3,int param_4)
 
 {
   bool bVar1;
   uint uVar4;
-  undefined8 uVar2;
+  int uVar2;
   uchar uVar5;
-  undefined8 uVar3;
-  ulonglong uVar6;
+  int uVar3;
+  uint uVar6;
   int iVar7;
   void *pvVar8;
-  ulonglong uVar9;
+  uint uVar9;
   int iVar10;
   int iVar11;
-  ulonglong uVar12;
-  ulonglong uVar13;
+  uint uVar12;
+  uint uVar13;
   uint auStack_60 [2];
   int *piStack_58;
   int iStack_54;
@@ -59,7 +59,7 @@ void fn_827979F8(void *param_1,int *param_2,longlong param_3,longlong param_4)
   uVar12 = param_4 - param_3;
   auStack_60[0] = 0;
   fn_827977F8(param_2);
-  (**(code **)(*param_2 + 4))(param_2,param_3,uVar12,0xffffffff82196582);
+  (*(code *)(*param_2 + 4))(param_2,param_3,uVar12,0xffffffff82196582);
   fn_82791070(&piStack_58,param_1,param_3,auStack_60);
   if (((piStack_58 == (int *)0x0) || (iStack_54 < 0)) || (bVar1 = false, piStack_58[1] <= iStack_54)
      ) {

@@ -36,7 +36,7 @@ unsigned int * fn_824CA148(int param_1,unsigned int *param_2)
   puVar4 = (unsigned int *)(*(unsigned int **)(param_1 + 4))[1];
   while (*(char *)((int)puVar4 + 0x51) == '\0') {
     puVar3 = param_2;
-    if (0xf < (unsigned int)param_2[5]) {
+    if ((unsigned int)param_2[5] >= 0x10) {
       puVar3 = (unsigned int *)*param_2;
     }
     iVar1 = fn_8260D428(puVar4 + 3,0,puVar4[7],puVar3,param_2[4]);
@@ -50,11 +50,11 @@ unsigned int * fn_824CA148(int param_1,unsigned int *param_2)
   }
   if (puVar2 != *(unsigned int **)(param_1 + 4)) {
     puVar4 = puVar2 + 3;
-    if (0xf < (unsigned int)puVar2[8]) {
+    if ((unsigned int)puVar2[8] >= 0x10) {
       puVar4 = (unsigned int *)*puVar4;
     }
     iVar1 = fn_8260D428(param_2,0,param_2[4],puVar4,puVar2[7]);
-    if (-1 < iVar1) goto LAB_824ca288;
+    if (iVar1 >= 0) goto LAB_824ca288;
   }
   fn_82230300(auStack_a0,0,0);
   fn_8223B688(auStack_70,param_2);

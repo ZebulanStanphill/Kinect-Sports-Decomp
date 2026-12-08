@@ -42,7 +42,7 @@ extern int fn_8306BF60();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-undefined8 fn_83062FE0(longlong param_1,void *param_2,void *param_3,ulonglong param_4)
+int fn_83062FE0(int param_1,void *param_2,void *param_3,uint param_4)
 
 {
   int iVar1;
@@ -52,9 +52,9 @@ undefined8 fn_83062FE0(longlong param_1,void *param_2,void *param_3,ulonglong pa
   void *pvVar5;
   void *pvVar6;
   uchar uVar7;
-  undefined8 uVar8;
-  undefined8 uVar9;
-  ulonglong uVar10;
+  int uVar8;
+  int uVar9;
+  uint uVar10;
   int iVar11;
   void *pvVar12;
   undefined1 auStack_60 [24];

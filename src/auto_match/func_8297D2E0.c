@@ -223,7 +223,7 @@ LAB_8297e41c:
                 uVar21 = (ulonglong)(uVar16 >> 1) + (ulonglong)(puVar6[1] >> 1);
                 if ((((~(ulonglong)*(uint *)((int)param_1 + 0x6c) & 0xffffffff) >> 0x19 & 1 | 2) <=
                      uVar21) &&
-                   ((((uVar21 < 5 &&
+                   ((((uVar21 <= 4 &&
                       (iVar14 = *(int *)(*(int *)puVar6[4] * 4 + iVar25),
                       uVar32 == *(uint *)(iVar14 + 0x54))) && (uVar32 == *(uint *)(iVar14 + 0x58)))
                     && ((iVar14 = *(int *)(*(int *)puVar7[4] * 4 + iVar25),
@@ -305,7 +305,7 @@ LAB_8297d96c:
       do {
         puVar6 = *(uint **)(uVar32 * 4 + *(int *)((int)param_1 + 0x18));
         uVar16 = *puVar6 & 0xf0000000;
-        if ((((0xfffffff < uVar16) && (uVar16 < 0x40000001)) &&
+        if ((((uVar16 >= 0x10000000) && (uVar16 <= 0x40000000)) &&
             (((*puVar6 & 0xfff00000) == 0x10000000 ||
              (((*(uint *)((int)param_1 + 0x6c) & 0x10000000) == 0 &&
               ((*(uint *)((int)param_1 + 0x6c) & 0x20000000) == 0)))))) &&
@@ -381,7 +381,7 @@ LAB_8297db48:
               uVar3 = puVar31[1];
               uVar4 = puVar28[1];
               uVar21 = (ulonglong)uVar2 + (ulonglong)uVar1;
-              if (4 < (uVar21 & 0xffffffff)) goto LAB_8297e078;
+              if ((uVar21 & 0xffffffff) >= 5) goto LAB_8297e078;
               iVar5 = *(int *)(iVar18 + 0xc);
               iVar26 = *(int *)(iVar26 + 0xc);
               if ((iVar5 != iVar26) &&
@@ -389,7 +389,7 @@ LAB_8297db48:
                    ((*(uint *)((int)param_1 + 0x6c) & 0x20000000) != 0)) ||
                   (((*(uint *)(*(int *)(*(int *)(iVar18 + 4) * 4 + *(int *)((int)param_1 + 0x10)) +
                               4) & 0x20) != 0 ||
-                   (4 < (uint)(*(int *)(iVar26 * 4 + iVar23) + *(int *)(iVar5 * 4 + iVar23))))))))
+                   ((uint)(*(int *)(iVar26 * 4 + iVar23) + *(int *)(iVar5 * 4 + iVar23)) >= 5))))))
               goto LAB_8297e078;
               uVar29 = uVar24;
               if (uVar32 < uVar24) {
@@ -475,7 +475,7 @@ LAB_8297e008:
               bVar9 = false;
 LAB_8297e00c:
               if ((iVar5 != iVar26) &&
-                 (4 < (uint)(*(int *)(iVar26 * 4 + iVar23) + *(int *)(iVar5 * 4 + iVar23))))
+                 ((uint)(*(int *)(iVar26 * 4 + iVar23) + *(int *)(iVar5 * 4 + iVar23)) >= 5))
               goto LAB_8297e034;
               iVar19 = fn_82963998(0x74);
               if (iVar19 == 0) {
@@ -489,8 +489,8 @@ LAB_8297e00c:
               iVar19 = fn_82963A30(pvVar15,uVar32 & 0xfffff | *puVar28 & 0xfff00000,uVar3 + uVar4,
                                    uVar32,0);
               uVar13 = (ulonglong)iVar19;
-              if ((-1 < (longlong)uVar13) &&
-                 (uVar13 = fn_829632F0((int)pvVar15,(uint)puVar28), -1 < (longlong)uVar13)) {
+              if (((longlong)uVar13 >= 0) &&
+                 (uVar13 = fn_829632F0((int)pvVar15,(uint)puVar28), (longlong)uVar13 >= 0)) {
                 if (iVar5 != iVar26) {
                   uVar27 = 0;
                   if (*(int *)((int)param_1 + 8) != 0) {

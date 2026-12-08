@@ -24,9 +24,9 @@ void fn_82C95078(int param_1)
     piVar6[-4] = iVar3;
     piVar6[-2] = iVar3;
     piVar6[-1] = iVar2 + 1;
-    if (iVar4 < 5) {
+    if (iVar4 <= 4) {
       *piVar6 = 8;
-      if ((*(int *)(param_1 + 0x39e4) != 0) && (iVar4 < 3)) {
+      if ((*(int *)(param_1 + 0x39e4) != 0) && (iVar4 <= 2)) {
         iVar4 = iVar4 << 1;
         goto LAB_82c950f0;
       }
@@ -41,9 +41,9 @@ LAB_82c950f0:
     piVar6[2] = 0;
     piVar6[3] = iVar5;
     piVar6[4] = iVar2;
-    if (iVar4 < 5) {
+    if (iVar4 <= 4) {
       piVar6[5] = 8;
-      if ((*(int *)(param_1 + 0x39e4) != 0) && (iVar4 < 3)) {
+      if ((*(int *)(param_1 + 0x39e4) != 0) && (iVar4 <= 2)) {
         iVar4 = iVar4 << 1;
         goto LAB_82c95138;
       }
@@ -74,7 +74,7 @@ LAB_82c95138:
     iVar5 = iVar2 + -1;
     piVar6[-2] = iVar5;
     uVar1 = iVar5 >> 1;
-    if (*(int *)(param_1 + 0x3cb0) < 6) {
+    if (*(int *)(param_1 + 0x3cb0) <= 5) {
       iVar4 = uVar1 - (~uVar1 & 1);
       piVar6[-1] = iVar4;
       *piVar6 = iVar4 + iVar5;
@@ -84,9 +84,9 @@ LAB_82c95138:
       *piVar6 = uVar1 + iVar5;
     }
     piVar6[1] = -*piVar6;
-    if ((int)uVar1 < 5) {
+    if ((int)uVar1 <= 4) {
       piVar6[2] = 8;
-      if ((*(int *)(param_1 + 0x39e4) != 0) && ((int)uVar1 < 3)) {
+      if ((*(int *)(param_1 + 0x39e4) != 0) && ((int)uVar1 <= 2)) {
         iVar5 = uVar1 << 1;
         goto LAB_82c95200;
       }
@@ -98,7 +98,7 @@ LAB_82c95200:
     }
     piVar6[3] = iVar2;
     uVar1 = iVar2 >> 1;
-    if (*(int *)(param_1 + 0x3cb0) < 6) {
+    if (*(int *)(param_1 + 0x3cb0) <= 5) {
       iVar5 = uVar1 - (~uVar1 & 1);
       piVar6[4] = iVar5;
       piVar6[5] = iVar2 + iVar5;
@@ -108,9 +108,9 @@ LAB_82c95200:
       piVar6[5] = uVar1 + iVar2;
     }
     piVar6[6] = -piVar6[5];
-    if ((int)uVar1 < 5) {
+    if ((int)uVar1 <= 4) {
       piVar6[7] = 8;
-      if ((*(int *)(param_1 + 0x39e4) != 0) && ((int)uVar1 < 3)) {
+      if ((*(int *)(param_1 + 0x39e4) != 0) && ((int)uVar1 <= 2)) {
         iVar5 = uVar1 << 1;
         goto LAB_82c9527c;
       }

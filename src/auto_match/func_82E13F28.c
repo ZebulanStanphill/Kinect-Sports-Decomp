@@ -37,13 +37,13 @@ extern int fn_82E13B70();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-undefined8 fn_82E13F28(undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
+int fn_82E13F28(int param_1,undefined4 *param_2,int param_3,int param_4)
 
 {
   undefined4 *puVar1;
   int *piVar3;
   int *piVar4;
-  undefined8 uVar2;
+  int uVar2;
   int iVar5;
   int *piVar6;
   int *piStack_b8;

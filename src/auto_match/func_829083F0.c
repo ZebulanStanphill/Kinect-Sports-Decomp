@@ -174,8 +174,8 @@ LAB_8290872c:
       iVar1 = *(int *)((int)(((__int64)(int)puVar3[3] * (__int64)iVar5 + uVar10 & 0xffffffff) << 2
                             ) + puVar3[2]);
       iVar6 = fn_82904070(param_1,iVar1,&dStack_78);
-      if (((-1 < iVar6) && (uStack_70 = param_3 & 0xffffffff, (double)uStack_70 == dStack_78)) &&
-         (iStack_80 = iVar7, iVar7 = fn_82908248(param_1,0,&iStack_80,1), -1 < iVar7)) {
+      if (((iVar6 >= 0) && (uStack_70 = param_3 & 0xffffffff, (double)uStack_70 == dStack_78)) &&
+         (iStack_80 = iVar7, iVar7 = fn_82908248(param_1,0,&iStack_80,1), iVar7 >= 0)) {
         if (*param_5 == -1) {
           iVar7 = *(int *)(*(int *)(param_1 + 8) + 0x14);
           puVar4 = *(unsigned int **)(iStack_80 * 4 + iVar7);
@@ -199,7 +199,7 @@ LAB_829085e4:
     }
     uVar9 = uVar9 + 1;
     iVar5 = iVar5 + -1;
-    if (1 < uVar9) {
+    if (uVar9 >= 2) {
       return false;
     }
   } while( true );

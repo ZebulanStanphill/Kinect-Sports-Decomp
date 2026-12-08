@@ -28,13 +28,13 @@ void fn_82A6C148(int param_1)
 {
   ushort uVar1;
   void *pvVar2;
-  longlong lVar3;
-  longlong lVar4;
+  int lVar3;
+  int lVar4;
   int iVar5;
   int iVar6;
   
   uVar1 = *(ushort *)(param_1 + 0x22);
-  if (*(int *)(param_1 + 0x224) != 0) {
+  if (*(uint *)(param_1 + 0x224) != 0) {
     lVar3 = 1;
     if (uVar1 != 0) {
       iVar5 = 4;

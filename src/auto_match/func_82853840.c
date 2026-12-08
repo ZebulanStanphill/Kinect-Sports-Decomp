@@ -21,7 +21,7 @@ void fn_82853840(unsigned int *param_1,int param_2,int param_3)
     fn_828461E8(iVar3,*(unsigned int *)(*(int *)(param_1[0x1a4f] + 0x4c) + iVar4 + 4),param_1[1]
                       ,uVar1 + 0x40,uVar5,*(unsigned int *)(uVar1 + 0x100),uVar1,0);
     uVar1 = *(unsigned int *)(*(int *)(iVar6 + 4) + 0x10);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       puVar2 = (unsigned __int64 *)param_1[1];
       *(unsigned int *)(puVar2 + (uVar1 + 0x78) * 2) = param_1[0x29];
       *(unsigned int *)((int)puVar2 + uVar1 * 0x10 + 0x784) = param_1[0x2a];
@@ -30,11 +30,11 @@ void fn_82853840(unsigned int *param_1,int param_2,int param_3)
       *puVar2 = 0x8000000000000000U >> ((unsigned __int64)(uVar1 >> 2) & 0x7f) | *puVar2;
     }
     uVar1 = *(unsigned int *)(*(int *)(iVar6 + 4) + 0xc);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       param_1[0x26] = uVar1;
     }
     uVar1 = *(unsigned int *)(*(int *)(iVar6 + 4) + 0x14);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       fn_826310E0(param_1[1],(unsigned __int64)uVar1,(unsigned __int64)*param_1 + 0xc0,4,
                    (unsigned __int64)
                    (-0x8000000000000000 >>
@@ -43,11 +43,11 @@ void fn_82853840(unsigned int *param_1,int param_2,int param_3)
       param_1[0x48] = *(unsigned int *)(*(int *)(iVar6 + 4) + 0x14);
     }
     uVar1 = *(unsigned int *)(*(int *)(iVar6 + 4) + 0x18);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       param_1[0x28] = uVar1;
     }
     uVar1 = *(unsigned int *)(*(int *)(iVar6 + 4) + 0x1c);
-    if (-1 < (int)uVar1) {
+    if ((int)uVar1 >= 0) {
       param_1[0x27] = uVar1;
     }
   }

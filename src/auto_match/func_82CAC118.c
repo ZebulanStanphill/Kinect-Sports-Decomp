@@ -30,18 +30,18 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-ulonglong fn_82CAC118(int param_1,uint param_2,undefined4 param_3)
+uint fn_82CAC118(int param_1,uint param_2,undefined4 param_3)
 
 {
   byte *pbVar1;
-  ulonglong uVar2;
+  uint uVar2;
   undefined4 *puVar3;
   void *pvVar4;
   undefined4 uVar5;
   int iVar6;
   undefined1 *puVar7;
   int iVar8;
-  ulonglong uVar9;
+  uint uVar9;
   
   uVar9 = (ulonglong)*(uint *)(param_1 + 0x6070) + 8;
   uVar2 = fn_82C562F0(uVar9,0x34,0xffffffff82196582);
@@ -57,7 +57,7 @@ ulonglong fn_82CAC118(int param_1,uint param_2,undefined4 param_3)
     }
     fn_82923B38(pvVar4);
     puVar3[4] = param_2;
-    puVar3[5] = 1 << (param_2 & 0x3f);
+    puVar3[5] = 1 << param_2;
     if ((int)param_2 < 4) {
       puVar3[3] = 0x4d;
       puVar7 = &DAT_821064f8;
@@ -90,7 +90,7 @@ ulonglong fn_82CAC118(int param_1,uint param_2,undefined4 param_3)
       do {
         pbVar1 = (byte *)(puVar3[2] + iVar6);
         iVar6 = iVar6 + 1;
-        *(int *)(puVar3[10] + iVar8) = (1 << (*pbVar1 & 0x3f)) + -1;
+        *(int *)(puVar3[10] + iVar8) = (1 << (*pbVar1)) + -1;
         iVar8 = iVar8 + 4;
       } while (iVar6 < (int)puVar3[1]);
       return uVar2;

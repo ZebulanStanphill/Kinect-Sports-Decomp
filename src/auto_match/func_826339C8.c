@@ -48,7 +48,7 @@ LAB_82633a4c:
     else {
       *puVar4 = uVar1 & 0xf000ffff | (uVar2 << 0x10 | uVar1) & 0xfff0000;
     }
-    if (((((~(ulonglong)*(uint *)(*param_1 + 0x4db4) & 0xffffffff) >> 5 & 1) != 0) && (param_3 != 0)
+    if (((((~*(uint *)(*param_1 + 0x4db4) & 0xffffffff) >> 5 & 1) != 0) && (param_3 != 0)
         ) && (param_2 == param_1[0x19] - 1U)) {
       param_1[1] = 0;
       *(undefined1 *)(param_1 + 0x1f) = 0;

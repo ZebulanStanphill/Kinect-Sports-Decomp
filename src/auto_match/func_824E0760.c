@@ -38,7 +38,7 @@ undefined8 fn_824E0760(int param_1,int *param_2,int param_3,int param_4,int para
   int iVar12;
   
   iVar11 = param_2[1];
-  if ((iVar11 < 0) || (0xef < *(int *)(param_3 + 4))) {
+  if ((iVar11 < 0) || (*(int *)(param_3 + 4) >= 0xf0)) {
 LAB_824e08f0:
     uVar5 = 0;
   }
@@ -61,17 +61,17 @@ LAB_824e08f0:
         iVar9 = 0;
         iVar8 = iVar3;
         puVar7 = puVar10;
-        while ((((iVar8 < 1 || ((*puVar10 & 7) != uVar6)) ||
+        while ((((iVar8 <= 0 || ((*puVar10 & 7) != uVar6)) ||
                 ((fVar4 = (float)(*puVar10 >> 3) * 0.001, fVar4 < fVar1 - 0.13 ||
                  (iVar12 = iVar8, fVar1 + 0.13 < fVar4)))) &&
-               (((iVar12 = iVar9 + iVar3, 0x13f < iVar12 || ((*puVar7 & 7) != uVar6)) ||
+               (((iVar12 = iVar9 + iVar3, iVar12 >= 0x140 || ((*puVar7 & 7) != uVar6)) ||
                 ((fVar4 = (float)(*puVar7 >> 3) * 0.001, fVar4 < fVar1 - 0.13 ||
                  (fVar1 + 0.13 < fVar4))))))) {
           iVar9 = iVar9 + 1;
           iVar8 = iVar8 + -1;
           puVar10 = puVar10 + -1;
           puVar7 = puVar7 + 1;
-          if (4 < iVar9) goto LAB_824e08f0;
+          if (iVar9 >= 5) goto LAB_824e08f0;
         }
         if (iVar12 == iVar3) goto LAB_824e08f0;
       }

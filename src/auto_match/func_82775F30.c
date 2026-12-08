@@ -31,7 +31,7 @@ extern void fn_827B8208();
 
 /* WARNING: Inlined function: __savegprlr_25 */
 
-void fn_82775F30(longlong param_1,void *param_2)
+void fn_82775F30(int param_1,void *param_2)
 
 {
   unsigned int stack0x0000001c = 0;
@@ -43,7 +43,7 @@ void fn_82775F30(longlong param_1,void *param_2)
   bool bVar5;
   uint uVar6;
   int iVar7;
-  ulonglong uVar8;
+  uint uVar8;
   void *pvStack0000001c;
   void *pvStack_50;
   undefined2 uStack_4c;

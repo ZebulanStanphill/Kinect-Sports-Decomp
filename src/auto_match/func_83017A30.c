@@ -27,7 +27,7 @@ extern void fn_83034FA0();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-void fn_83017A30(longlong param_1,int *param_2)
+void fn_83017A30(int param_1,int *param_2)
 
 {
   uint uVar1;

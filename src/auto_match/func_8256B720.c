@@ -11,9 +11,11 @@ void fn_8256B720(void)
   int iVar3;
   unsigned int uVar4;
   int *piVar5;
+  char *pPtrVal;
   
   iVar2 = fn_82569B10();
-  *(char *)(iVar2 + 0x74) = *(char *)(iVar2 + 0x74) + '\x01';
+  pPtrVal = &*(char *)(iVar2 + 0x74);
+  (*pPtrVal) = (*pPtrVal) + '\x01';
   while( true ) {
     iVar2 = fn_82569B10();
     if (*(short *)(*(int *)(iVar2 + 0x70) + 6) == *(short *)(*(int *)(iVar2 + 0x70) + 2)) {
@@ -28,7 +30,7 @@ void fn_8256B720(void)
       iVar2 = (unsigned int)puVar1[2] * (unsigned int)*puVar1 + *(int *)(puVar1 + 4);
     }
     iVar3 = fn_82569B10();
-    if (*(char *)(iVar3 + 0x74) != *(char *)(iVar2 + 4)) break;
+    if (*(char *)(iVar2 + 4) != *(char *)(iVar3 + 0x74)) break;
     iVar2 = fn_82569B10();
     puVar1 = *(unsigned short **)(iVar2 + 0x70);
     if (puVar1[3] == puVar1[1]) {

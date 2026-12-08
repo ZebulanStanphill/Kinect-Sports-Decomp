@@ -63,7 +63,7 @@ bool fn_82832980(undefined8 param_1,void *param_2,undefined4 param_3,int *param_
     if ((((param_2 == pvVar8) && (uVar6 != '\0')) &&
         (uStack_4c = *(uint *)((int)pvVar8 + 0x1c), uStack_4c != 0)) &&
        (*(int *)((int)pvVar8 + 0x18) == 0)) {
-      if (uStack_4c < 2) {
+      if (uStack_4c <= 1) {
         return false;
       }
       iStack_50 = (*(uint *)((int)pvVar8 + 0x10) / uStack_4c) * param_4[3];
@@ -78,7 +78,7 @@ bool fn_82832980(undefined8 param_1,void *param_2,undefined4 param_3,int *param_
         return true;
       }
       uStack_4c = *(uint *)((int)param_2 + 0x10);
-      if (uStack_4c < 2) {
+      if (uStack_4c <= 1) {
         return false;
       }
       uStack_48 = *(uint *)((int)pvVar8 + 0x10);

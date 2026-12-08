@@ -25,17 +25,17 @@ extern int memcpy();
 /* WARNING: Inlined function: __savegprlr_20 */
 /* WARNING: Type propagation algorithm not settling */
 
-int fn_82F36EE8(int param_1,int *param_2,int *param_3,ulonglong param_4,int *param_5,int *param_6)
+int fn_82F36EE8(int param_1,int *param_2,int *param_3,uint param_4,int *param_5,int *param_6)
 
 {
   int *piVar1;
   int iVar2;
-  ulonglong uVar3;
-  ulonglong uVar4;
+  uint uVar3;
+  uint uVar4;
   int *piVar5;
-  ulonglong uVar6;
+  uint uVar6;
   int iVar7;
-  longlong lVar8;
+  int lVar8;
   uint uStack_b0;
   uint uStack_ac;
   uint uStack_a8;
@@ -43,11 +43,11 @@ int fn_82F36EE8(int param_1,int *param_2,int *param_3,ulonglong param_4,int *par
   int aiStack_a0 [4];
   dword dStack_90;
   undefined4 uStack_8c;
-  undefined8 uStack_88;
+  int uStack_88;
   uint uStack_80;
   ushort uStack_7c;
   ushort uStack_7a;
-  undefined8 uStack_78;
+  int uStack_78;
   
   if ((((param_2 == (int *)0x0) || (param_3 == (int *)0x0)) || (param_5 == (int *)0x0)) ||
      (param_6 == (int *)0x0)) {

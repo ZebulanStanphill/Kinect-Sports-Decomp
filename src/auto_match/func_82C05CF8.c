@@ -26,23 +26,23 @@ extern int memcpy();
 
 /* WARNING: Inlined function: __savegprlr_19 */
 
-undefined8 fn_82C05CF8(int *param_1,longlong param_2,ulonglong param_3,uint *param_4)
+uint fn_82C05CF8(int *param_1,uint param_2,uint param_3,uint *param_4)
 
 {
   int iVar1;
   int *piVar2;
-  longlong lVar3;
+  uint lVar3;
   int iVar7;
-  undefined8 uVar4;
-  longlong lVar5;
-  longlong lVar6;
+  uint uVar4;
+  uint lVar5;
+  uint lVar6;
   void *pvVar8;
   void *pvVar9;
-  ulonglong uVar10;
-  ulonglong uVar11;
-  ulonglong uVar12;
-  undefined8 uVar13;
-  ulonglong uVar14;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint uVar13;
+  uint uVar14;
   uint uVar15;
   int *piVar16;
   uint auStack_80 [4];
@@ -84,7 +84,7 @@ LAB_82c05d88:
             param_1[0x1c] = iVar1 + 1U;
           } while (iVar1 + 1U < (uint)param_1[0x1b]);
         }
-        if ((uint)param_1[0x1b] <= (uint)param_1[0x1c]) {
+        if ((uint)param_1[0x1c] >= (uint)param_1[0x1b]) {
           uVar13 = (**(code **)(*param_1 + 0x7c))(param_1);
           if ((((int)uVar13 < 0) ||
               (uVar13 = (**(code **)(*param_1 + 0x78))(param_1), (int)uVar13 < 0)) ||

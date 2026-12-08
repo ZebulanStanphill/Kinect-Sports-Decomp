@@ -39,9 +39,9 @@ int fn_82997B30(void *param_1)
   uint uVar5;
   uint uVar6;
   int iVar7;
-  ulonglong uVar8;
+  uint uVar8;
   undefined4 uVar9;
-  longlong lVar10;
+  int lVar10;
   double dVar11;
   
   uVar8 = (ulonglong)*(uint *)((int)param_1 + 0xc);
@@ -57,7 +57,7 @@ int fn_82997B30(void *param_1)
   }
   else {
     iVar2 = fn_82963A30(pvVar3,0x10000004,4,4,0);
-    if (-1 < iVar2) {
+    if (iVar2 >= 0) {
       uVar6 = 0;
       uVar9 = 0xffffffff;
       if (*(int *)((int)param_1 + 8) != 0) {
@@ -92,9 +92,9 @@ int fn_82997B30(void *param_1)
         iVar4 = *(int *)(*piVar1 * 4 + *(int *)((int)param_1 + 0x14));
         *(undefined4 *)(iVar4 + 0x3c) = 0;
         *(undefined4 *)(iVar4 + 0x6c) = uVar9;
-      } while (uVar6 < 0x10);
+      } while (uVar6 <= 0xf);
       iVar2 = fn_829644B8(param_1,pvVar3);
-      if (-1 < iVar2) {
+      if (iVar2 >= 0) {
         if (uVar8 != 0) {
           iVar2 = 0;
           do {

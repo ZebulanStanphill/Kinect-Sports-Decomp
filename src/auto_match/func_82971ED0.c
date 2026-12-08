@@ -42,7 +42,7 @@ extern int trapWord();
 /* WARNING: Inlined function: __savegprlr_14 */
 /* WARNING: Inlined function: __restgprlr_14 */
 
-ulonglong fn_82971ED0(void *param_1)
+uint fn_82971ED0(void *param_1)
 
 {
   undefined4 *puVar1;
@@ -62,25 +62,25 @@ ulonglong fn_82971ED0(void *param_1)
   uint uVar15;
   int iVar16;
   uint uVar17;
-  ulonglong uVar18;
-  longlong lVar19;
+  uint uVar18;
+  uint lVar19;
   int *piVar20;
   int iVar21;
   int iVar22;
   int *piVar23;
   undefined4 *puVar25;
-  longlong lVar24;
+  uint lVar24;
   uint *puVar26;
-  longlong lVar27;
+  uint lVar27;
   uint uVar28;
   int *piVar29;
   int *piVar30;
-  ulonglong uVar31;
+  uint uVar31;
   uint uVar32;
   uint uVar34;
-  ulonglong uVar33;
-  longlong lVar35;
-  ulonglong uVar36;
+  uint uVar33;
+  uint lVar35;
+  uint uVar36;
   double dVar37;
   int *piStack_140;
   uint uStack_13c;
@@ -88,7 +88,7 @@ ulonglong fn_82971ED0(void *param_1)
   int iStack_134;
   uint auStack_130 [4];
   uint auStack_120 [6];
-  undefined8 uStack_108;
+  uint uStack_108;
   int aiStack_100 [4];
   int aiStack_f0 [4];
   int aiStack_e0 [4];

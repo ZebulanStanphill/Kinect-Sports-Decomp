@@ -19,7 +19,7 @@ typedef int code();
 #define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
 #define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern int LZCOUNT();
+extern int _CountLeadingZeros();
 extern int fn_8251FA58();
 extern int fn_82522ED8();
 extern int fn_8262FEC8();
@@ -281,7 +281,7 @@ int fn_82574890(undefined4 *param_1)
             }
             iVar7 = *(int *)((int)lbl_8320A898 + 0x3244);
           }
-          uVar9 = (uint)LZCOUNT((int)puVar5 - iVar7) >> 5;
+          uVar9 = ((int)puVar5 - iVar7 == 0);
         }
 LAB_82574e08:
         if (uVar9 != 0) {

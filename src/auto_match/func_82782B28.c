@@ -28,16 +28,16 @@ extern int fn_8278A2F0();
 
 /* WARNING: Inlined function: __savegprlr_23 */
 
-void fn_82782B28(undefined8 param_1,void *param_2,int param_3,int param_4,int param_5,
-                undefined8 param_6,undefined8 param_7,undefined4 param_8)
+void fn_82782B28(int param_1,void *param_2,int param_3,int param_4,int param_5,
+                int param_6,int param_7,undefined4 param_8)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  ulonglong uVar3;
-  ulonglong uVar4;
+  uint uVar3;
+  uint uVar4;
   uint uVar6;
-  ulonglong uVar5;
+  uint uVar5;
   
   fn_82789940(param_2);
   *(undefined4 *)((int)param_2 + 0x8c) = param_8;
@@ -48,7 +48,7 @@ void fn_82782B28(undefined8 param_1,void *param_2,int param_3,int param_4,int pa
   }
   *(undefined1 *)((int)param_2 + 0x88) = 0;
   uVar6 = 0;
-  if (*(int *)(param_3 + 0x104) != 0) {
+  if (*(int *)(param_3 + 0x104) > 0) {
     do {
       fn_82789DC8((int)param_2,
                   (void *)(*(int *)((uVar6 >> 8 & 0xfffffc) + *(int *)(param_3 + 0x110)) +

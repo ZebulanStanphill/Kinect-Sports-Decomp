@@ -44,7 +44,7 @@ void fn_824C3B98(int param_1)
   void *pvVar4;
   bool bVar5;
   int iVar7;
-  undefined8 uVar6;
+  int uVar6;
   uint uVar8;
   uchar uVar9;
   int *piVar10;
@@ -59,7 +59,7 @@ void fn_824C3B98(int param_1)
   if (*(int *)(iVar1 + 0x68) != 0) {
     iVar7 = *(int *)(*(int *)(iVar1 + 0x68) + 0x70);
     iVar2 = *(int *)(iVar7 + 0x7c);
-    if (((iVar2 < 1) || (iVar2 < 4)) || (iVar2 != 4)) {
+    if (((iVar2 <= 0) || (iVar2 <= 3)) || (iVar2 != 4)) {
       bVar5 = false;
     }
     else {
@@ -127,7 +127,7 @@ void fn_824C3B98(int param_1)
       if (uVar9 == '\0') {
         return;
       }
-      if ((*piVar11 == 0) || (bVar5 = true, *(uint *)(*(int *)(*piVar11 + 8) + 0x204) < 2)) {
+      if ((*piVar11 == 0) || (bVar5 = true, *(uint *)(*(int *)(*piVar11 + 8) + 0x204) <= 1)) {
         bVar5 = false;
       }
       if (!bVar5) {

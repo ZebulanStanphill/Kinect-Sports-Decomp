@@ -68,7 +68,7 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_27 */
 
-void fn_8234FDF0(void *param_1,ulonglong param_2)
+void fn_8234FDF0(void *param_1,uint param_2)
 
 {
   unsigned int stack0x00000000 = 0;
@@ -76,16 +76,16 @@ void fn_8234FDF0(void *param_1,ulonglong param_2)
   float fVar1;
   undefined4 *puVar2;
   int *piVar3;
-  ulonglong uVar4;
+  uint uVar4;
   int *piVar6;
   int iVar7;
   uint uVar8;
   void *pvVar9;
   uchar uVar11;
-  longlong lVar5;
+  int lVar5;
   undefined4 uVar10;
   uchar uVar12;
-  ulonglong uVar13;
+  uint uVar13;
   double dVar14;
   undefined2 auStack_280 [32];
   undefined2 auStack_240 [264];

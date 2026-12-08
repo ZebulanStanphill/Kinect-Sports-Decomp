@@ -23,23 +23,23 @@ extern int trapWord();
 
 /* WARNING: Inlined function: __savegprlr_21 */
 
-undefined8 fn_82940CD8(int *param_1,uint *param_2,uint *param_3)
+int fn_82940CD8(int *param_1,uint *param_2,uint *param_3)
 
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  ulonglong uVar4;
-  longlong lVar5;
-  undefined8 uVar6;
+  uint uVar4;
+  int lVar5;
+  int uVar6;
   int iVar7;
   uint uVar8;
-  longlong lVar9;
-  ulonglong uVar10;
+  int lVar9;
+  uint uVar10;
   uint uVar11;
-  longlong lVar12;
+  int lVar12;
   uint uVar13;
-  longlong lVar14;
+  int lVar14;
   uint auStack_100 [20];
   uint auStack_b0 [20];
   

@@ -41,19 +41,19 @@ void fn_82424ED8(int *param_1)
   if (iVar2 == *(int *)(param_1[2] + 0x2b20)) {
     iVar1 = *(int *)(iVar2 + 8);
     uVar8 = (*(int *)(iVar2 + 0xc) - iVar1) / 0x1ac;
-    if (uVar8 < 4) {
+    if (uVar8 <= 3) {
       iVar4 = 0;
     }
     else {
       iVar4 = *(int *)(iVar1 + 0x534);
     }
-    if (uVar8 < 3) {
+    if (uVar8 <= 2) {
       iVar5 = 0;
     }
     else {
       iVar5 = *(int *)(iVar1 + 0x388);
     }
-    if (uVar8 < 2) {
+    if (uVar8 <= 1) {
       iVar6 = 0;
     }
     else {
@@ -65,7 +65,7 @@ void fn_82424ED8(int *param_1)
     else {
       iVar7 = *(int *)(iVar1 + 0x30);
     }
-    if (uVar8 < 2) {
+    if (uVar8 <= 1) {
       uVar8 = 0;
     }
     else {

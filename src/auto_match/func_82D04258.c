@@ -15,10 +15,10 @@ int fn_82D04258(unsigned int *param_1,char *param_2)
       cVar4 = *param_2;
       while (cVar4 != '\0') {
         cVar5 = pcVar1[iVar3 + iVar2];
-        if (('@' < cVar5) && (cVar5 < '[')) {
+        if ((cVar5 >= 'A') && (cVar5 <= 'Z')) {
           cVar5 = cVar5 + ' ';
         }
-        if (('@' < cVar4) && (cVar4 < '[')) {
+        if ((cVar4 >= 'A') && (cVar4 <= 'Z')) {
           cVar4 = cVar4 + ' ';
         }
         if (cVar5 != cVar4) break;

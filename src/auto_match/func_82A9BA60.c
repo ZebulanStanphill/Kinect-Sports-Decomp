@@ -27,8 +27,8 @@ extern void fn_82A99D88();
 extern void fn_82A9A810();
 extern void fn_82A9A860();
 extern int fn_82F63F40();
-extern unsigned int lbl_820D2920;
-extern unsigned int lbl_8315FAD0;
+extern char lbl_820D2920[];
+extern char lbl_8315FAD0[];
 
 /* WARNING: Inlined function: __savegprlr_14 */
 /* WARNING: Inlined function: __restgprlr_14 */
@@ -42,7 +42,7 @@ void fn_82A9BA60(int param_1,int *param_2,uint *param_3)
   char *pcVar4;
   uint *puVar5;
   uint *puVar6;
-  ulonglong uVar7;
+  uint uVar7;
   uint *puVar8;
   uint *puVar9;
   double dVar10;
@@ -93,7 +93,7 @@ void fn_82A9BA60(int param_1,int *param_2,uint *param_3)
                 fn_82A99BC8(param_2);
                 fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff820d2a88);
                 fn_82A99B70(param_2," %s=\"%d\"",0xffffffff82011264,puVar9[-1]);
-                fn_82A99D88(param_2,"type",*(void **)(&lbl_8315FAD0 + *puVar9 * 4));
+                fn_82A99D88(param_2,"type",*(void **)(lbl_8315FAD0 + *puVar9 * 4));
                 fn_82A99B70(param_2," %s=\"%d\"",0xffffffff820d2a94,puVar9[1]);
                 fn_82A99B70(param_2," %s=\"%d\"",0xffffffff820d2a9c,puVar9[2]);
                 if (puVar9[4] == 0) {
@@ -107,7 +107,7 @@ void fn_82A9BA60(int param_1,int *param_2,uint *param_3)
                     fn_82A99BC8(param_2);
                     fn_82A99B70(param_2,0xffffffff820d28b4,0xffffffff8204ee44);
                     fn_82F63F40(auStack_b0,0xffffffff820d2aa4,*puVar8 >> 2,
-                                *(undefined4 *)(&lbl_820D2920 + (*puVar8 & 3) * 4));
+                                *(undefined4 *)(lbl_820D2920 + (*puVar8 & 3) * 4));
                     fn_82A99D88(param_2,"reg",auStack_b0);
                     fn_82A9A810((int)param_2);
                     puVar5 = (uint *)(puVar9[4] * 4 + puVar9[3]);

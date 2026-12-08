@@ -35,14 +35,14 @@ extern int isalpha();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-undefined8 fn_828FBB60(int *param_1,int param_2,undefined4 *param_3)
+int fn_828FBB60(int *param_1,int param_2,undefined4 *param_3)
 
 {
   char cVar1;
   char *pcVar2;
   int iVar4;
   uint uVar5;
-  longlong lVar3;
+  int lVar3;
   undefined4 uVar6;
   int *piVar7;
   
@@ -57,7 +57,7 @@ undefined8 fn_828FBB60(int *param_1,int param_2,undefined4 *param_3)
     pcVar2 = (char *)*param_1;
     if (pcVar2 < (char *)param_1[1]) {
       cVar1 = *pcVar2;
-      if (((('/' < cVar1) && (cVar1 < ':')) || (cVar1 == '.')) &&
+      if ((((cVar1 >= '0') && (cVar1 <= '9')) || (cVar1 == '.')) &&
          ((param_1[0xd] == 0 || ((param_1[10] & 4U) != 0)))) {
         piVar7 = param_3 + 2;
         uVar5 = fn_828F9E30(param_1,pcVar2,piVar7);
@@ -113,7 +113,7 @@ LAB_828fbc84:
       else if (((param_1[10] & 4U) == 0) || (cVar1 != '<')) {
         iVar4 = isalpha(cVar1);
         if (((iVar4 != 0) || (cVar1 = *(char *)*param_1, cVar1 == '_')) ||
-           ((((param_1[0xd] != 0 && ((param_1[10] & 4U) == 0)) && ('/' < cVar1)) && (cVar1 < ':'))))
+           ((((param_1[0xd] != 0 && ((param_1[10] & 4U) == 0)) && (cVar1 >= '0')) && (cVar1 <= '9'))))
         {
           if ((param_1[10] & 2U) != 0) {
             uVar5 = fn_828FB560(param_1,*param_1,param_3 + 2);

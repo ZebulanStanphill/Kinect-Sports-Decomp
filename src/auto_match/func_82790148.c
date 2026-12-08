@@ -10,7 +10,7 @@ void fn_82790148(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64
   __int64 lVar2;
   unsigned __int64 uVar3;
   
-  if ((unsigned __int64)(unsigned int)param_1[8] < (param_3 + (unsigned int)param_1[9] & 0xffffffff)) {
+  if ((param_3 + (unsigned int)param_1[9] & 0xffffffff) > (unsigned __int64)(unsigned int)param_1[8]) {
     uVar3 = (unsigned int)param_1[8] + param_3;
     param_1[8] = (int)uVar3;
     lVar2 = (uVar3 & 0x7fffffff) << 1;

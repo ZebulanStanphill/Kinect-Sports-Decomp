@@ -26,11 +26,11 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_24 */
 
-undefined8 fn_82FC9A10(uint *param_1,int *param_2,uint param_3,uint param_4)
+int fn_82FC9A10(uint *param_1,int *param_2,uint param_3,uint param_4)
 
 {
   uint uVar2;
-  ulonglong uVar1;
+  uint uVar1;
   uint uVar3;
   uint uVar4;
   uint uVar5;
@@ -38,7 +38,7 @@ undefined8 fn_82FC9A10(uint *param_1,int *param_2,uint param_3,uint param_4)
   uint *puVar7;
   int iVar8;
   float *pfVar9;
-  longlong lVar10;
+  int lVar10;
   uint uStack_5c;
   uint uStack_54;
   

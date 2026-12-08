@@ -35,9 +35,9 @@ int fn_82FB4740(int param_1,undefined4 *param_2,int *param_3,int *param_4,uint *
   int *piVar4;
   int iVar5;
   undefined4 uVar6;
-  ulonglong uVar7;
+  uint uVar7;
   undefined4 uVar8;
-  ulonglong uVar9;
+  uint uVar9;
   char acStack_40 [8];
   
   uVar1 = *param_5;

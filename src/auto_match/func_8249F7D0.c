@@ -21,10 +21,10 @@ typedef int code();
 
 /* WARNING: Inlined function: __savegprlr_28 */
 
-void fn_8249F7D0(int *param_1,undefined8 param_2)
+void fn_8249F7D0(int *param_1,int param_2)
 
 {
-  longlong lVar1;
+  int lVar1;
   int *piVar2;
   
   lVar1 = 2;

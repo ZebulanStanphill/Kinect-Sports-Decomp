@@ -33,7 +33,7 @@ char fn_8304A158(void *param_1)
   void *pvVar1;
   int iVar2;
   uint uVar3;
-  longlong lVar4;
+  int lVar4;
   char cVar5;
   uint *puVar6;
   uint *puVar7;

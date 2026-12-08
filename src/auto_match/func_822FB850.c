@@ -28,7 +28,7 @@ fn_822FB850(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 para
     uVar1 = (**(int (***)())**(unsigned int **)(param_7 + 0x10))(*(unsigned int **)(param_7 + 0x10),puVar2);
     param_1[0x24] = uVar1;
   }
-  param_1[0x14] = (unsigned int)LZCOUNT(param_6) >> 5;
+  param_1[0x14] = (unsigned int)_CountLeadingZeros(param_6) >> 5;
   return param_1;
 }
 

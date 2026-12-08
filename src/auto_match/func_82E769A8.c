@@ -21,7 +21,7 @@ LAB_82e769e4:
   }
   abStack_40 = 0;
   uVar2 = fn_82EE5F60(param_1 + 0x218,&abStack_40,1);
-  if (-1 < (int)uVar2) {
+  if ((int)uVar2 >= 0) {
     if ((abStack_40 & 0x80) != 0x80) {
       uVar2 = 0;
       *param_2 = 0;
@@ -38,9 +38,9 @@ LAB_82e769e4:
     if ((abStack_40 & 0xf) != 2) {
       return 0xffffffffc00d3a9a;
     }
-    if (uVar1 < 3) goto LAB_82e769e4;
+    if (uVar1 <= 2) goto LAB_82e769e4;
     uVar2 = fn_82EE5E28(param_1 + 0x218,3);
-    if (-1 < (int)uVar2) {
+    if ((int)uVar2 >= 0) {
       *(unsigned char *)(param_1 + 0x150) = 3;
       *param_2 = 3;
     }

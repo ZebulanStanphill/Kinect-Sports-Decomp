@@ -48,9 +48,9 @@ void fn_8236F2B8(undefined4 *param_1)
   void *pvVar2;
   int *piVar3;
   uint uVar4;
-  longlong lVar5;
+  int lVar5;
   uint *puVar6;
-  longlong lVar7;
+  int lVar7;
   char in_RESERVE;
   byte in_cr0;
   

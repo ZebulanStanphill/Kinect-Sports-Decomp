@@ -39,7 +39,7 @@ void fn_8306A530(int param_1)
   undefined4 uVar5;
   bool bVar6;
   int *piVar7;
-  ulonglong uVar8;
+  uint uVar8;
   int *piVar9;
   int *piVar10;
   uint auStack_90 [2];

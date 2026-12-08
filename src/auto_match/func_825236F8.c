@@ -32,16 +32,16 @@ extern int memset();
 
 /* WARNING: Inlined function: __savegprlr_26 */
 
-void fn_825236F8(longlong param_1)
+void fn_825236F8(int param_1)
 
 {
   int iVar1;
   undefined4 *puVar2;
   undefined4 *puVar3;
-  longlong lVar4;
-  longlong lVar5;
-  longlong lVar6;
-  longlong lVar7;
+  int lVar4;
+  int lVar5;
+  int lVar6;
+  int lVar7;
   int *piVar8;
   
   puVar2 = (undefined4 *)param_1;
@@ -113,7 +113,7 @@ LAB_82523874:
   do {
     piVar8 = (int *)lVar7;
     if (*piVar8 != 0) {
-      fn_82522ED8();
+      fn_82522ED8(*piVar8);
       *piVar8 = 0;
     }
     lVar6 = lVar7 + 0x20;

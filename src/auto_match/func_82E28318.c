@@ -14,16 +14,16 @@ void fn_82E28318(int *param_1, unsigned __int64 param_2, unsigned __int64 param_
   unsigned int auStack_4c;
 
   iVar1 = (**(int (***)())(*param_1 + 0x50))();
-  if ((-1 < iVar1) &&
+  if ((iVar1 >= 0) &&
      (iVar1 = (**(int (***)())(*param_1 + 0x60))(param_1,0xffffffff82153478,0xffffffff821537b8),
-     -1 < iVar1)) {
+     iVar1 >= 0)) {
     iVar1 = fn_82E27DB8(param_1,param_4,param_2,param_3,in_stack_00000054);
-    if ((((-1 < iVar1) &&
+    if ((((iVar1 >= 0) &&
          (((param_7 & 0xffffffff) == 0 ||
-          (iVar1 = (**(int (***)())(*param_1 + 0x54))(param_1,0xffffffff82153698,param_7), -1 < iVar1)))
+          (iVar1 = (**(int (***)())(*param_1 + 0x54))(param_1,0xffffffff82153698,param_7), iVar1 >= 0)))
          ) && (((param_6 & 0xffffffff) == 0 ||
                (iVar1 = (**(int (***)())(*param_1 + 0x54))(param_1,0xffffffff82153688,param_6),
-               -1 < iVar1)))) && ((0 < param_8 && (param_8 < 100000000)))) {
+               iVar1 >= 0)))) && ((param_8 > 0 && (param_8 < 100000000)))) {
       fn_82E26F18(param_8,&auStack_4c,&uStack_50);
       (**(int (***)())(*param_1 + 0x58))(param_1,0xffffffff82153588,CONCAT44(auStack_4c,uStack_50));
     }

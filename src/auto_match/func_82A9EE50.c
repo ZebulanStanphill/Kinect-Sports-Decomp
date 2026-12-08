@@ -62,7 +62,7 @@ unsigned char * fn_82A9EE50(int param_1,unsigned __int64 param_2,unsigned int pa
     *(unsigned int *)(iVar1 + -0x58) = 0;
     *(unsigned int *)(iVar1 + -0xdc) = param_3;
     *(unsigned int *)(iVar1 + -0xc4) = 0;
-    if (*(unsigned int *)(iVar1 + -0xc0) < 100) {
+    if (*(unsigned int *)(iVar1 + -0xc0) <= 99) {
       fn_82A9A548(iVar1 + -200,100,piVar2);
     }
     *(unsigned int *)(iVar1 + -0xb8) = 0;
@@ -90,7 +90,7 @@ unsigned char * fn_82A9EE50(int param_1,unsigned __int64 param_2,unsigned int pa
     *(unsigned int *)(iVar1 + -0x10) = 0xffffffff;
     *(unsigned int *)(iVar1 + -0xc) = 0xffffffff;
     *(unsigned int *)(iVar1 + -0x14) = 0xffffffff;
-    if (-1 < *piVar2) {
+    if (*piVar2 >= 0) {
       *(unsigned int *)(iVar1 + -0xc4) = 0;
       *(unsigned int *)(iVar1 + -0xb8) = 0;
       *(unsigned int *)(iVar1 + -0x94) = 0;
@@ -101,7 +101,7 @@ unsigned char * fn_82A9EE50(int param_1,unsigned __int64 param_2,unsigned int pa
     *(unsigned int *)(iVar1 + -0xcc) = 0xffffffff;
     fn_82A9D4B8(param_1,iVar1 + -0xd8);
     fn_82935220(iVar1 + -0x8c,0x4c434456);
-    if (-1 < *piVar2) {
+    if (*piVar2 >= 0) {
       *(unsigned char **)(param_1 + 0x80) = puVar3;
       *(int *)(param_1 + 0x1c) = iVar1 + -200;
       *(int *)(param_1 + 0x44) = iVar1 + -0xbc;

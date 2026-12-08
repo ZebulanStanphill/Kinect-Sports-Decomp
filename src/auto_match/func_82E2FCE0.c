@@ -29,9 +29,9 @@ int fn_82E2FCE0(int param_1,undefined4 *param_2)
 {
   int iVar1;
   int iVar2;
-  ulonglong uVar3;
-  longlong lVar4;
-  ulonglong uVar5;
+  uint uVar3;
+  int lVar4;
+  uint uVar5;
   int *piStack_60;
   int *piStack_5c;
   int *piStack_58;
@@ -46,12 +46,12 @@ int fn_82E2FCE0(int param_1,undefined4 *param_2)
   uStack_50 = 0;
   uStack_4c = 0;
   iVar1 = (**(code **)*param_2)(param_2,0xffffffff82154c18,&piStack_58);
-  if ((((-1 < iVar1) &&
+  if ((((iVar1 >= 0) &&
        (iVar1 = (**(code **)(*piStack_58 + 0xc))(piStack_58,0xffffffff821549d8,&uStack_54),
-       -1 < iVar1)) &&
+       iVar1 >= 0)) &&
       (iVar1 = (**(code **)(*piStack_58 + 0xc))(piStack_58,0xffffffff82154a68,&uStack_50),
-      -1 < iVar1)) &&
-     (iVar1 = (**(code **)(*piStack_58 + 0xc))(piStack_58,0xffffffff82154a78,&uStack_4c), -1 < iVar1
+      iVar1 >= 0)) &&
+     (iVar1 = (**(code **)(*piStack_58 + 0xc))(piStack_58,0xffffffff82154a78,&uStack_4c), iVar1 >= 0
      )) {
     lVar4 = (ulonglong)uStack_4c + (ulonglong)uStack_50 + (ulonglong)uStack_54;
     if ((lVar4 == 0) || (iVar2 = fn_82E2E008((void *)(param_1 + 0x100),(int)lVar4 + -1), iVar2 != 0)
