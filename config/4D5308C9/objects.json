@@ -223115,7 +223115,7 @@
         ]
       },
       "auto_match/func_82C7AA08.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]

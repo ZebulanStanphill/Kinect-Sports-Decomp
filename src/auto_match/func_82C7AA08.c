@@ -1,140 +1,147 @@
-#define true 1
+unsigned int _rotl(unsigned int value, int shift);
 
+#define W1 2841 /* 2048*sqrt(2)*cos(1*pi/16) */
+#define W2 2676 /* 2048*sqrt(2)*cos(2*pi/16) */
+#define W3 2408 /* 2048*sqrt(2)*cos(3*pi/16) */
+#define W5 1609 /* 2048*sqrt(2)*cos(5*pi/16) */
+#define W6 1108 /* 2048*sqrt(2)*cos(6*pi/16) */
+#define W7 565  /* 2048*sqrt(2)*cos(7*pi/16) */
 
-void fn_82C7AA08(int *param_1,int param_2,int param_3)
-
+/* Wang/MSSG-style 8x8 integer IDCT: row pass from `in` (8 ints per row) into
+   `out`, then an in-place column pass on `out`. The original tests a rotating
+   row bit that is never zero, so the DC-only row shortcut is never taken. */
+void fn_82C7AA08(int *out, const int *in, int stride)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int *piVar8;
-  int *piVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  __int64 lVar17;
-  
-  iVar10 = 0;
-  iVar12 = 0;
-  lVar17 = 8;
-  uVar11 = 1;
-  piVar8 = (int *)(param_2 + 8);
-  piVar9 = param_1;
-  do {
-    if ((int)uVar11 == 0) {
-      if (piVar8[-2] != 0) {
-        iVar5 = piVar8[-2] << 3;
-        piVar9[7] = iVar5;
-        piVar9[6] = iVar5;
-        piVar9[4] = iVar5;
-        piVar9[3] = iVar5;
-        piVar9[2] = iVar5;
-        piVar9[1] = iVar5;
-        *piVar9 = iVar5;
-        goto LAB_82c7ab8c;
-      }
-    }
-    else {
-      iVar14 = (piVar8[3] + piVar8[1]) * 0x968;
-      iVar10 = (piVar8[5] + piVar8[-1]) * 0x235;
-      iVar4 = iVar14 + piVar8[3] * -799;
-      iVar13 = iVar10 + piVar8[5] * -0xd4e;
-      iVar10 = piVar8[-1] * 0x8e4 + iVar10;
-      iVar14 = iVar14 + piVar8[1] * -0xfb1;
-      iVar7 = iVar10 - iVar4;
-      iVar6 = iVar13 - iVar14;
-      iVar3 = (piVar8[4] + *piVar8) * 0x454;
-      iVar16 = piVar8[-2] * 0x800 + 0x80;
-      iVar5 = *piVar8 * 0x620 + iVar3;
-      iVar1 = iVar16 + piVar8[2] * 0x800;
-      iVar16 = iVar16 + piVar8[2] * -0x800;
-      iVar3 = iVar3 + piVar8[4] * -0xec8;
-      iVar15 = iVar1 - iVar5;
-      iVar1 = iVar1 + iVar5;
-      iVar4 = iVar4 + iVar10;
-      iVar2 = iVar16 + iVar3;
-      iVar10 = (iVar6 + iVar7) * 0xb5 + 0x80 >> 8;
-      iVar16 = iVar16 - iVar3;
-      iVar5 = (iVar7 - iVar6) * 0xb5 + 0x80 >> 8;
-      iVar13 = iVar13 + iVar14;
-      *piVar9 = iVar4 + iVar1 >> 8;
-      piVar9[1] = iVar10 + iVar2 >> 8;
-      piVar9[2] = iVar16 + iVar5 >> 8;
-      piVar9[3] = iVar15 + iVar13 >> 8;
-      iVar5 = iVar16 - iVar5 >> 8;
-      piVar9[4] = iVar15 - iVar13 >> 8;
-      piVar9[6] = iVar2 - iVar10 >> 8;
-      piVar9[7] = iVar1 - iVar4 >> 8;
-LAB_82c7ab8c:
-      piVar9[5] = iVar5;
-      iVar10 = iVar12;
-    }
-    iVar12 = iVar12 + 1;
-    uVar11 = (uVar11 & 0x7fffffff) << 1 | uVar11 >> 0x1f;
-    piVar9 = piVar9 + param_3;
-    piVar8 = piVar8 + 8;
-    lVar17 = lVar17 + -1;
-    if (lVar17 == 0) {
-      lVar17 = 8;
-      do {
-        if (iVar10 == 0) {
-          if (*param_1 != 0) {
-            iVar12 = *param_1 + 0x20 >> 6;
-            param_1[param_3 * 7] = iVar12;
-            param_1[param_3 * 6] = iVar12;
-            param_1[param_3 * 5] = iVar12;
-            param_1[param_3 * 4] = iVar12;
-            param_1[param_3 * 3] = iVar12;
-            param_1[param_3 * 2] = iVar12;
-            param_1[param_3] = iVar12;
-            *param_1 = iVar12;
-          }
-        }
-        else {
-          iVar5 = (param_1[param_3 * 7] + param_1[param_3]) * 0x235 + 4;
-          iVar6 = (param_1[param_3 * 5] + param_1[param_3 * 3]) * 0x968 + 4;
-          iVar12 = param_1[param_3] * 0x8e4 + iVar5 >> 3;
-          iVar5 = iVar5 + param_1[param_3 * 7] * -0xd4e >> 3;
-          iVar1 = iVar6 + param_1[param_3 * 5] * -799 >> 3;
-          iVar6 = iVar6 + param_1[param_3 * 3] * -0xfb1 >> 3;
-          iVar7 = (param_1[param_3 * 6] + param_1[param_3 * 2]) * 0x454 + 4;
-          iVar16 = iVar5 - iVar6;
-          iVar3 = iVar12 - iVar1;
-          iVar14 = (*param_1 + 0x20) * 0x100;
-          iVar2 = iVar7 + param_1[param_3 * 6] * -0xec8 >> 3;
-          iVar4 = iVar14 + param_1[param_3 * 4] * 0x100;
-          iVar7 = param_1[param_3 * 2] * 0x620 + iVar7 >> 3;
-          iVar14 = iVar14 + (param_1[param_3 * 4] & 0xffffffU) * -0x100;
-          iVar1 = iVar1 + iVar12;
-          iVar13 = iVar4 + iVar7;
-          iVar4 = iVar4 - iVar7;
-          iVar7 = iVar14 + iVar2;
-          iVar5 = iVar5 + iVar6;
-          iVar12 = (iVar16 + iVar3) * 0xb5 + 0x80 >> 8;
-          iVar14 = iVar14 - iVar2;
-          iVar6 = (iVar3 - iVar16) * 0xb5 + 0x80 >> 8;
-          *param_1 = iVar1 + iVar13 >> 0xe;
-          param_1[param_3] = iVar12 + iVar7 >> 0xe;
-          param_1[param_3 * 2] = iVar14 + iVar6 >> 0xe;
-          param_1[param_3 * 3] = iVar4 + iVar5 >> 0xe;
-          param_1[param_3 * 4] = iVar4 - iVar5 >> 0xe;
-          param_1[param_3 * 5] = iVar14 - iVar6 >> 0xe;
-          param_1[param_3 * 6] = iVar7 - iVar12 >> 0xe;
-          param_1[param_3 * 7] = iVar13 - iVar1 >> 0xe;
-        }
-        param_1 = param_1 + 1;
-        lVar17 = lVar17 + -1;
-      } while (lVar17 != 0);
-      return;
-    }
-  } while( true );
-}
+    int x0, x1, x2, x3, x4, x5, x6, x7, x8;
+    int i;
+    int last = 0;
+    int bit;
+    int *blk = out;
+    int *r1, *r2, *r3, *r4, *r5, *r6, *r7;
+    const int *src = in;
 
+    for (i = 0, bit = 1; i < 8; i++, bit = _rotl(bit, 1), blk += stride, src += 8) {
+        if (bit == 0) {
+            if (src[0] != 0) {
+                int dc = src[0] << 3;
+                blk[7] = dc;
+                blk[6] = dc;
+                blk[5] = dc;
+                blk[4] = dc;
+                blk[3] = dc;
+                blk[2] = dc;
+                blk[1] = dc;
+                blk[0] = dc;
+                last = i;
+            }
+        } else {
+            last = i;
+            x7 = src[3];
+            x3 = src[2];
+            x1 = src[4] << 11;
+            x2 = src[6];
+            x4 = src[1];
+            x0 = (src[0] << 11) + 128;
+            x5 = src[7];
+            x6 = src[5];
+
+            x8 = W7 * (x4 + x5);
+            x4 = x8 + (W1 - W7) * x4;
+            x5 = x8 - (W1 + W7) * x5;
+            x8 = W3 * (x6 + x7);
+            x6 = x8 - (W3 - W5) * x6;
+            x7 = x8 - (W3 + W5) * x7;
+
+            x8 = x0 + x1;
+            x0 -= x1;
+            x1 = W6 * (x3 + x2);
+            x2 = x1 - (W2 + W6) * x2;
+            x3 = x1 + (W2 - W6) * x3;
+            x1 = x4 + x6;
+            x4 -= x6;
+            x6 = x5 + x7;
+            x5 -= x7;
+
+            x7 = x8 + x3;
+            x8 -= x3;
+            x3 = x0 + x2;
+            x0 -= x2;
+            x2 = (181 * (x4 + x5) + 128) >> 8;
+            x4 = (181 * (x4 - x5) + 128) >> 8;
+
+            blk[0] = (x7 + x1) >> 8;
+            blk[1] = (x3 + x2) >> 8;
+            blk[2] = (x0 + x4) >> 8;
+            blk[3] = (x8 + x6) >> 8;
+            blk[4] = (x8 - x6) >> 8;
+            blk[5] = (x0 - x4) >> 8;
+            blk[6] = (x3 - x2) >> 8;
+            blk[7] = (x7 - x1) >> 8;
+        }
+    }
+
+    r1 = out + stride;
+    r2 = r1 + stride;
+    r3 = r2 + stride;
+    r4 = r3 + stride;
+    r5 = r4 + stride;
+    r6 = r5 + stride;
+    r7 = r6 + stride;
+    for (i = 0; i < 8; i++) {
+        if (last == 0) {
+            if (out[i] != 0) {
+                int dc = (out[i] + 32) >> 6;
+                r7[i] = dc;
+                r6[i] = dc;
+                r5[i] = dc;
+                r4[i] = dc;
+                r3[i] = dc;
+                r2[i] = dc;
+                r1[i] = dc;
+                out[i] = dc;
+            }
+        } else {
+            x0 = (out[i] + 32) << 8;
+            x1 = r4[i] << 8;
+            x2 = r6[i];
+            x3 = r2[i];
+            x4 = r1[i];
+            x5 = r7[i];
+            x6 = r5[i];
+            x7 = r3[i];
+
+            x8 = W7 * (x4 + x5) + 4;
+            x4 = (x8 + (W1 - W7) * x4) >> 3;
+            x5 = (x8 - (W1 + W7) * x5) >> 3;
+            x8 = W3 * (x6 + x7) + 4;
+            x6 = (x8 - (W3 - W5) * x6) >> 3;
+            x7 = (x8 - (W3 + W5) * x7) >> 3;
+
+            x8 = x0 + x1;
+            x0 -= x1;
+            x1 = W6 * (x3 + x2) + 4;
+            x2 = (x1 - (W2 + W6) * x2) >> 3;
+            x3 = (x1 + (W2 - W6) * x3) >> 3;
+            x1 = x4 + x6;
+            x4 -= x6;
+            x6 = x5 + x7;
+            x5 -= x7;
+
+            x7 = x8 + x3;
+            x8 -= x3;
+            x3 = x0 + x2;
+            x0 -= x2;
+            x2 = (181 * (x4 + x5) + 128) >> 8;
+            x4 = (181 * (x4 - x5) + 128) >> 8;
+
+            out[i] = (x7 + x1) >> 14;
+            r1[i] = (x3 + x2) >> 14;
+            r2[i] = (x0 + x4) >> 14;
+            r3[i] = (x8 + x6) >> 14;
+            r4[i] = (x8 - x6) >> 14;
+            r5[i] = (x0 - x4) >> 14;
+            r6[i] = (x3 - x2) >> 14;
+            r7[i] = (x7 - x1) >> 14;
+        }
+    }
+}
