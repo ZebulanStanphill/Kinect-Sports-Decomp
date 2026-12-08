@@ -1,0 +1,68 @@
+unsigned int lbl_8317F2DC[1] = {
+    0x46823533u,
+};
+
+unsigned int lbl_8317F2E0[7] = {
+    0x00000800u, 0x00008080u, 0x00080008u, 0x00080008u, 0x00080008u, 0x00008080u,
+    0x00000800u,
+};
+
+unsigned int lbl_8317F2FC[7] = {
+    0x00008800u, 0x00080800u, 0x00000800u, 0x00000800u, 0x00000800u, 0x00000800u,
+    0x00088888u,
+};
+
+unsigned int lbl_8317F318[7] = {
+    0x00008880u, 0x00080008u, 0x00000008u, 0x00000080u, 0x00000800u, 0x00008000u,
+    0x00088888u,
+};
+
+unsigned int lbl_8317F334[7] = {
+    0x00088880u, 0x00000008u, 0x00000008u, 0x00000888u, 0x00000008u, 0x00000008u,
+    0x00088880u,
+};
+
+unsigned int lbl_8317F350[7] = {
+    0x00000080u, 0x00000880u, 0x00008080u, 0x00008080u, 0x00088888u, 0x00000080u,
+    0x00000080u,
+};
+
+unsigned int lbl_8317F36C[7] = {
+    0x00008888u, 0x00008000u, 0x00008000u, 0x00008880u, 0x00000008u, 0x00000008u,
+    0x00008880u,
+};
+
+unsigned int lbl_8317F388[7] = {
+    0x00000880u, 0x00008000u, 0x00080000u, 0x00080880u, 0x00088008u, 0x00080008u,
+    0x00008880u,
+};
+
+unsigned int lbl_8317F3A4[7] = {
+    0x00088888u, 0x00000008u, 0x00000080u, 0x00000800u, 0x00008000u, 0x00008000u,
+    0x00008000u,
+};
+
+unsigned int lbl_8317F3C0[7] = {
+    0x00008880u, 0x00080008u, 0x00080008u, 0x00008880u, 0x00080008u, 0x00080008u,
+    0x00008880u,
+};
+
+unsigned int lbl_8317F3DC[7] = {
+    0x00008880u, 0x00080008u, 0x00080008u, 0x00008888u, 0x00000008u, 0x00000080u,
+    0x00088800u,
+};
+
+unsigned int lbl_8317F3F8[14] = {
+    (unsigned int)lbl_8317F2E0, (unsigned int)lbl_8317F2FC,
+    (unsigned int)lbl_8317F318, (unsigned int)lbl_8317F334,
+    (unsigned int)lbl_8317F350, (unsigned int)lbl_8317F36C,
+    (unsigned int)lbl_8317F388, (unsigned int)lbl_8317F3A4,
+    (unsigned int)lbl_8317F3C0, (unsigned int)lbl_8317F3DC,
+    0x47800000u, 0x47800000u,
+    0x47800000u, 0x47800000u,
+};
+
+unsigned int lbl_8317F430[12] = {
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+    0x00000000u, 0x3F800000u, 0x3F800000u, 0x3F800000u, 0x3F800000u, 0x00000000u,
+};
