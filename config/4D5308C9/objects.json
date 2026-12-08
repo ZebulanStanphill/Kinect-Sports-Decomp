@@ -318305,9 +318305,9 @@
         ]
       },
       "auto_match/func_830B1CB0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O2"
         ]
       },
       "auto_match/func_830B1FA0.c": {
