@@ -1,297 +1,243 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_2f0;
-extern int fn_82F1A430();
-extern unsigned int lbl_82005710;
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_820DA2C8;
-extern unsigned int lbl_82162850;
+typedef struct PredBlock_82F1DE28 {
+    short row[8];
+    short column[8];
+} PredBlock_82F1DE28;
 
+extern void *memset(void *, int, unsigned int);
+typedef void (*Transform_82F1DE28)(short *src, int stride, short *dst, int flags);
 
-void fn_82F1DE28(int param_1, int param_2, unsigned __int64 param_3, int param_4, unsigned __int64 param_5, __int64 param_6, unsigned __int64 param_7, unsigned __int64 param_8, unsigned __int64 unused_arg_9, unsigned __int64 unused_arg_10, unsigned __int64 unused_arg_11, int in_stack_0000006c)
+typedef struct Band_82F1DE28 {
+    char pad00[0x30];
+    float scale;
+} Band_82F1DE28;
 
+typedef struct MbInfo_82F1DE28 {
+    int f00;
+    int cbp[6];
+    char pad1c[0x2e];
+    unsigned char isIntra;
+    char pad4b[0xd];
+    unsigned char isSkipped;
+    char pad59[0x7];
+    int qp;
+    char pad64[0x38];
+    int f9c[6];
+    char padb4[0x60];
+} MbInfo_82F1DE28;
+
+typedef struct Encoder_82F1DE28 {
+    char pad0000[0x2d0];
+    int mbWidth;
+    char pad02d4[0x634];
+    PredBlock_82F1DE28 *predY;
+    PredBlock_82F1DE28 *predU;
+    PredBlock_82F1DE28 *predV;
+    char pad0914[0xf8];
+    int fa0c;
+    char pad0a10[0xe0];
+    int picType;
+    char pad0af4[0x10b4];
+    int f1ba8;
+    char pad1bac[0x3dc];
+    Transform_82F1DE28 forward;
+    char pad1f8c[0x5bac];
+    int f7b38;
+} Encoder_82F1DE28;
+
+extern int fn_82F1A430(Encoder_82F1DE28 *enc, short *levels, short *coefficients, int count,
+                       Band_82F1DE28 *band, int *table, short *weights);
+extern int lbl_82162850[4];
+
+void fn_82F1DE28(Encoder_82F1DE28 *enc, MbInfo_82F1DE28 *mb, int mbX, int mbY, int isFirstRow, short *srcY,
+                 short *srcU, short *srcV, int unused9, short *dstBlocks, int unused11, Band_82F1DE28 *band)
 {
-  short sVar1;
-  bool bVar2;
-  bool bVar3;
-  short sVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  int iVar9;
-  unsigned int *puVar11;
-  int iVar12;
-  __int64 lVar10;
-  unsigned int uVar13;
-  int iVar14;
-  short *psVar15;
-  int iVar16;
-  unsigned char *puVar17;
-  short *psVar18;
-  unsigned int *puVar19;
-  __int64 lVar20;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  double dVar24;
-  short *in_stack_0000005c;
+    short dcVals[12];
+    int tmpCbp[6];
+    short coeffsRaw[272];
+    short *coeffs = (short *)(((unsigned int)coeffsRaw + 31) & ~31);
+    int *cbp;
+    short *dst;
+    int i;
+    int widthY;
+    int widthUV;
 
-  short sStack_312;
-  short asStack_310 [12];
-  __int64 lStack_2f8;
-  unsigned char auStack_2f0 [48];
-  short asStack_2c0 [288];
-  
-  lVar20 = 6;
-  puVar11 = (unsigned int *)(param_2 + 0x98);
-  do {
-    puVar11 = puVar11 + 1;
-    *puVar11 = 0;
-    lVar20 = lVar20 + -1;
-  } while (lVar20 != 0);
-  iVar16 = *(int *)(param_1 + 0xaf0);
-  puVar17 = (unsigned char *)(param_2 + 4);
-  if ((iVar16 == 1) || (iVar16 == 2)) {
-    puVar17 = auStack_2f0;
-  }
-  if (((iVar16 == 0) || (iVar16 == 4)) && (*(int *)(param_1 + 0xa0c) == 0)) {
-    in_stack_0000005c = in_stack_0000005c + 0x40;
-  }
-  puVar19 = (unsigned int *)&lbl_82162850;
-  psVar15 = &sStack_312;
-  uVar5 = param_5;
-  lVar20 = param_6;
-  dVar22 = lbl_82005710;
-  dVar23 = lbl_82005730;
-  dVar24 = lbl_820DA2C8;
-  psVar18 = in_stack_0000005c;
-  do {
-    (**(int (***)())(param_1 + 0x1f88))(lVar20,0x10,asStack_2c0,0,uVar5,param_6);
-    lStack_2f8 = (__int64)asStack_2c0[0];
-    dVar21 = (double)*(float *)(in_stack_0000006c + 0x30) * (double)lStack_2f8;
-    if ((double)*(float *)(in_stack_0000006c + 0x30) * (double)lStack_2f8 * dVar24 <= dVar22) {
-      sVar4 = (short)(int)(dVar21 * dVar24 - dVar23);
+    memset(mb->f9c, 0, sizeof(mb->f9c));
+
+    cbp = mb->cbp;
+    if (enc->picType == 1 || enc->picType == 2) {
+        cbp = tmpCbp;
     }
-    else {
-      sVar4 = (short)(int)(dVar21 * dVar24 + dVar23);
+    dst = dstBlocks;
+    if ((enc->picType == 0 || enc->picType == 4) && enc->fa0c == 0) {
+        dst += 64;
     }
-    *psVar18 = sVar4;
-    sVar4 = fn_82F1A430(param_1,psVar18,asStack_2c0,0x40,in_stack_0000006c,0,0);
-    param_6 = (__int64)sVar4;
-    *(int *)(puVar17 + 0x7de9d7b0 + (int)puVar19) = (int)sVar4;
-    uVar7 = *puVar19;
-    uVar5 = (unsigned __int64)uVar7;
-    puVar19 = puVar19 + 1;
-    psVar15 = psVar15 + 1;
-    *psVar15 = sVar4;
-    psVar18 = psVar18 + 0x80;
-    lVar20 = ((unsigned __int64)uVar7 & 0x7fffffff) * 2 + lVar20;
-  } while ((int)puVar19 < -0x7de9d7a0);
-  (**(int (***)())(param_1 + 0x1f88))(param_7,8,asStack_2c0,0);
-  dVar21 = (double)*(float *)(in_stack_0000006c + 0x30) * (double)(__int64)asStack_2c0[0];
-  if ((double)*(float *)(in_stack_0000006c + 0x30) * (double)(__int64)asStack_2c0[0] * dVar24 <=
-      dVar22) {
-    sVar4 = (short)(int)(dVar21 * dVar24 - dVar23);
-  }
-  else {
-    sVar4 = (short)(int)(dVar21 * dVar24 + dVar23);
-  }
-  in_stack_0000005c[0x200] = sVar4;
-  sVar4 = fn_82F1A430(param_1,in_stack_0000005c + 0x200,asStack_2c0,0x40,in_stack_0000006c,0,0
-                           );
-  *(int *)(puVar17 + 0x10) = (int)sVar4;
-  (**(int (***)())(param_1 + 0x1f88))(param_8,8,asStack_2c0,0);
-  dVar21 = (double)*(float *)(in_stack_0000006c + 0x30) * (double)(__int64)asStack_2c0[0];
-  if ((double)*(float *)(in_stack_0000006c + 0x30) * (double)(__int64)asStack_2c0[0] * dVar24 <=
-      dVar22) {
-    sVar4 = (short)(int)(dVar21 * dVar24 - dVar23);
-  }
-  else {
-    sVar4 = (short)(int)(dVar21 * dVar24 + dVar23);
-  }
-  in_stack_0000005c[0x280] = sVar4;
-  sVar4 = fn_82F1A430(param_1,in_stack_0000005c + 0x280,asStack_2c0,0x40,in_stack_0000006c,0,0
-                           );
-  *(int *)(puVar17 + 0x14) = (int)sVar4;
-  iVar16 = (int)param_3;
-  if (((((*(int *)(param_1 + 0x1ba8) == 0) || (*(int *)(param_1 + 0x7b38) != 0)) ||
-       ((iVar6 = *(int *)(param_2 + 0x60), iVar6 < 2 || ((0x11 < iVar6 || (asStack_310[0] != 0))))))
-      || (asStack_310[1] != 0)) || ((asStack_310[2] != 0 || (asStack_310[3] != 0))))
-  goto LAB_82f1e518;
-  uVar13 = 0;
-  bVar3 = false;
-  bVar2 = false;
-  uVar7 = 0;
-  iVar12 = (int)param_5;
-  if (*(int *)(param_1 + 0xaf0) == 0) {
-    if (iVar12 == 0) {
-      uVar7 = (unsigned int)LZCOUNT(*(int *)(param_2 + *(int *)(param_1 + 0x2d0) * -0x114 + 0x60) - iVar6)
-              >> 5;
+
+    for (i = 0; i < 4; i++) {
+        short ac;
+        int level;
+        enc->forward(srcY, 16, coeffs, 0);
+        if (band->scale * (double)coeffs[0] * 0.0625 > 0.0) {
+            level = (int)(band->scale * (double)coeffs[0] * 0.0625 + 0.5);
+        } else {
+            level = (int)(band->scale * (double)coeffs[0] * 0.0625 - 0.5);
+        }
+        dst[i * 128] = (short)level;
+        ac = (short)fn_82F1A430(enc, dst + i * 128, coeffs, 64, band, 0, 0);
+        cbp[i] = ac;
+        dcVals[i] = ac;
+        srcY += lbl_82162850[i];
     }
-    if (iVar16 != 0) {
-      bVar2 = *(int *)(param_2 + -0xb4) == iVar6;
+
+    enc->forward(srcU, 8, coeffs, 0);
+    {
+        int level;
+        short dcCoeff = coeffs[0];
+        if (band->scale * (double)dcCoeff * 0.0625 > 0.0) {
+            level = (int)(band->scale * (double)dcCoeff * 0.0625 + 0.5);
+        } else {
+            level = (int)(band->scale * (double)dcCoeff * 0.0625 - 0.5);
+        }
+        dst[512] = (short)level;
     }
-    if (iVar12 == 0) {
-      bVar3 = false;
-      if (iVar16 != 0) {
-        bVar3 = *(int *)(param_2 + *(int *)(param_1 + 0x2d0) * -0x114 + -0xb4) == iVar6;
-      }
-      if (iVar16 != *(int *)(param_1 + 0x2d0) + -1) {
-        uVar13 = (unsigned int)LZCOUNT(*(int *)(param_2 + *(int *)(param_1 + 0x2d0) * -0x114 + 0x174) -
-                               iVar6) >> 5;
-      }
+    cbp[4] = (short)fn_82F1A430(enc, dst + 512, coeffs, 64, band, 0, 0);
+
+    enc->forward(srcV, 8, coeffs, 0);
+    {
+        int level;
+        if (band->scale * (double)coeffs[0] * 0.0625 > 0.0) {
+            level = (int)(band->scale * (double)coeffs[0] * 0.0625 + 0.5);
+        } else {
+            level = (int)(band->scale * (double)coeffs[0] * 0.0625 - 0.5);
+        }
+        dst[640] = (short)level;
     }
-  }
-  else {
-    if ((iVar12 == 0) &&
-       (((iVar14 = param_2 + *(int *)(param_1 + 0x2d0) * -0x114, *(char *)(iVar14 + 0x58) != '\0' ||
-         (*(char *)(iVar14 + 0x4a) == '\0')) || (uVar7 = 1, iVar6 != *(int *)(iVar14 + 0x60))))) {
-      uVar7 = 0;
+    cbp[5] = (short)fn_82F1A430(enc, dst + 640, coeffs, 64, band, 0, 0);
+
+    if (enc->f1ba8 != 0 && enc->f7b38 == 0 && mb->qp > 1 && mb->qp < 18 && dcVals[0] == 0 && dcVals[1] == 0 &&
+        dcVals[2] == 0 && dcVals[3] == 0) {
+        int hasTopRight = 0;
+        int hasTopLeft = 0;
+        int hasLeft = 0;
+        int hasTop = 0;
+        int qp = mb->qp;
+
+        if (enc->picType == 0) {
+            if (isFirstRow == 0) {
+                hasTop = (qp == mb[-enc->mbWidth].qp);
+            }
+            if (mbX != 0) {
+                hasLeft = (qp == mb[-1].qp);
+            }
+            if (isFirstRow == 0) {
+                if (mbX != 0) {
+                    hasTopLeft = (qp == mb[-enc->mbWidth - 1].qp);
+                }
+                if (mbX != enc->mbWidth - 1) {
+                    hasTopRight = (qp == mb[-enc->mbWidth + 1].qp);
+                }
+            }
+        } else {
+            if (isFirstRow == 0) {
+                MbInfo_82F1DE28 *topMb = mb - enc->mbWidth;
+                hasTop = (topMb->isSkipped == 0 && topMb->isIntra != 0 && qp == topMb->qp);
+            }
+            if (mbX != 0) {
+                hasLeft = (mb[-1].isSkipped == 0 && mb[-1].isIntra != 0 && qp == mb[-1].qp);
+            }
+            if (isFirstRow == 0) {
+                if (mbX != 0) {
+                    MbInfo_82F1DE28 *tlMb = mb - (enc->mbWidth + 1);
+                    hasTopLeft = (tlMb->isSkipped == 0 && tlMb->isIntra != 0 && qp == tlMb->qp);
+                }
+                if (mbX != enc->mbWidth - 1) {
+                    MbInfo_82F1DE28 *trMb = mb - enc->mbWidth + 1;
+                    hasTopRight = (trMb->isSkipped == 0 && trMb->isIntra != 0 && qp == trMb->qp);
+                }
+            }
+        }
+
+        if (hasTop || hasLeft || hasTopLeft || hasTopRight) {
+            int count = 4;
+            int minDc;
+            int maxDc;
+
+            dcVals[0] = dst[0];
+            dcVals[1] = dst[128];
+            dcVals[2] = dst[256];
+            dcVals[3] = dst[384];
+
+            if (hasTop) {
+                PredBlock_82F1DE28 *predY = enc->predY;
+                dcVals[count++] = predY[(mbY * 4 - 2) * enc->mbWidth + mbX * 2].row[0];
+                dcVals[count++] = predY[(mbY * 4 - 2) * enc->mbWidth + mbX * 2 + 1].row[0];
+            }
+            if (hasLeft) {
+                dcVals[count++] = enc->predY[(mbY * 2) * (enc->mbWidth * 2) + mbX * 2 - 1].row[0];
+                dcVals[count++] = enc->predY[(mbY * 4 + 2) * enc->mbWidth + mbX * 2 - 1].row[0];
+            }
+            if (hasTopLeft) {
+                dcVals[count++] = enc->predY[(mbY * 4 - 2) * enc->mbWidth + mbX * 2 - 1].row[0];
+            }
+            if (hasTopRight) {
+                dcVals[count++] = enc->predY[(mbY * 4 - 2) * enc->mbWidth + (mbX + 1) * 2].row[0];
+            }
+
+            minDc = dcVals[0];
+            maxDc = dcVals[0];
+            for (i = 1; i < count; i++) {
+                if (dcVals[i] < minDc) {
+                    minDc = dcVals[i];
+                }
+                if (dcVals[i] > maxDc) {
+                    maxDc = dcVals[i];
+                }
+            }
+            if (maxDc - minDc == 1) {
+                int minCnt = 0;
+                int maxCnt = 0;
+                short best;
+                for (i = 0; i < count; i++) {
+                    if (dcVals[i] == minDc) {
+                        minCnt++;
+                    } else {
+                        maxCnt++;
+                    }
+                }
+                if (minCnt < maxCnt) {
+                    best = (short)maxDc;
+                } else {
+                    best = (short)minDc;
+                }
+                dst[0] = best;
+                dst[128] = best;
+                dst[256] = best;
+                dst[384] = best;
+            }
+        }
     }
-    if ((iVar16 != 0) &&
-       (((*(char *)(param_2 + -0xbc) != '\0' || (*(char *)(param_2 + -0xca) == '\0')) ||
-        (bVar2 = true, iVar6 != *(int *)(param_2 + -0xb4))))) {
-      bVar2 = false;
+
+    widthY = enc->mbWidth * 2;
+    widthUV = widthY >> 1;
+    for (i = 0; i < 6; i++) {
+        PredBlock_82F1DE28 *base;
+        PredBlock_82F1DE28 *pred;
+        int index;
+        int k;
+        if (i >= 4) {
+            if (i == 4) {
+                base = enc->predU;
+            } else {
+                base = enc->predV;
+            }
+            index = widthUV * mbY + mbX;
+        } else {
+            base = enc->predY;
+            index = ((i >> 1) + mbY * 2) * widthY + (i & 1) + mbX * 2;
+        }
+        pred = &base[index];
+        for (k = 0; k < 8; k++) {
+            pred->row[k] = dst[i * 128 + k];
+            pred->column[k] = dst[i * 128 + k * 8];
+        }
     }
-    if (iVar12 == 0) {
-      bVar3 = false;
-      if ((iVar16 != 0) &&
-         (((iVar12 = param_2 + (*(int *)(param_1 + 0x2d0) + 1) * -0x114,
-           *(char *)(iVar12 + 0x58) != '\0' || (*(char *)(iVar12 + 0x4a) == '\0')) ||
-          (bVar3 = true, iVar6 != *(int *)(iVar12 + 0x60))))) {
-        bVar3 = false;
-      }
-      if ((iVar16 != *(int *)(param_1 + 0x2d0) + -1) &&
-         (((param_2 = param_2 + *(int *)(param_1 + 0x2d0) * -0x114,
-           *(char *)(param_2 + 0x16c) != '\0' || (*(char *)(param_2 + 0x15e) == '\0')) ||
-          (uVar13 = 1, iVar6 != *(int *)(param_2 + 0x174))))) {
-        uVar13 = 0;
-      }
-    }
-  }
-  if (((uVar7 == 0) && (!bVar2)) && ((!bVar3 && (uVar13 == 0)))) goto LAB_82f1e518;
-  sVar4 = *in_stack_0000005c;
-  lVar20 = 4;
-  if (uVar7 != 0) {
-    lVar20 = 6;
-  }
-  if (bVar2) {
-    lVar10 = lVar20 << 1;
-    iVar6 = (int)lVar20;
-    sVar1 = *(short *)((int)(((__int64)(param_4 * 4 + 2) * (__int64)*(int *)(param_1 + 0x2d0) +
-                              (param_3 & 0x7fffffff) * 2 & 0xffffffff) << 5) +
-                       *(int *)(param_1 + 0x908) + -0x20);
-    lVar20 = lVar20 + 2;
-    *(unsigned short *)((int)asStack_310 + (int)lVar10) =
-         *(unsigned short *)
-          ((int)((((__int64)*(int *)(param_1 + 0x2d0) * (__int64)param_4 & 0x7fffffffU) * 2 +
-                  param_3 & 0xffffffff) << 6) + *(int *)(param_1 + 0x908) + -0x20);
-    asStack_310[iVar6 + 1] = sVar1;
-  }
-  if (bVar3) {
-    lVar10 = lVar20 << 1;
-    lVar20 = lVar20 + 1;
-    *(unsigned short *)((int)asStack_310 + (int)lVar10) =
-         *(unsigned short *)
-          ((int)(((__int64)(param_4 * 4 + -2) * (__int64)*(int *)(param_1 + 0x2d0) +
-                  (param_3 & 0x7fffffff) * 2 & 0xffffffff) << 5) + *(int *)(param_1 + 0x908) + -0x20
-          );
-  }
-  if (uVar13 != 0) {
-    lVar10 = lVar20 << 1;
-    lVar20 = lVar20 + 1;
-    *(unsigned short *)((int)asStack_310 + (int)lVar10) =
-         *(unsigned short *)
-          ((int)(((__int64)(param_4 * 4 + -2) * (__int64)*(int *)(param_1 + 0x2d0) +
-                  (param_3 + 1 & 0x7fffffff) * 2 & 0xffffffff) << 5) + *(int *)(param_1 + 0x908));
-  }
-  iVar12 = (int)sVar4;
-  iVar6 = iVar12;
-  if (1 < (unsigned int)lVar20) {
-    lVar10 = lVar20 + -1;
-    psVar15 = asStack_310;
-    iVar6 = (int)sVar4;
-    iVar12 = (int)sVar4;
-    do {
-      psVar15 = psVar15 + 1;
-      sVar4 = *psVar15;
-      if (sVar4 < iVar6) {
-        iVar6 = (int)sVar4;
-      }
-      if (iVar12 < sVar4) {
-        iVar12 = (int)sVar4;
-      }
-      lVar10 = lVar10 + -1;
-    } while (lVar10 != 0);
-  }
-  if (iVar12 - iVar6 != 1) goto LAB_82f1e518;
-  iVar14 = 0;
-  iVar8 = 0;
-  if ((unsigned int)lVar20 == 0) {
-LAB_82f1e504:
-    sVar4 = (short)iVar6;
-  }
-  else {
-    psVar15 = asStack_310;
-    do {
-      if (*psVar15 == iVar6) {
-        iVar14 = iVar14 + 1;
-      }
-      else {
-        iVar8 = iVar8 + 1;
-      }
-      psVar15 = psVar15 + 1;
-      lVar20 = lVar20 + -1;
-    } while (lVar20 != 0);
-    sVar4 = (short)iVar12;
-    if (iVar8 <= iVar14) goto LAB_82f1e504;
-  }
-  *in_stack_0000005c = sVar4;
-  in_stack_0000005c[0x80] = sVar4;
-  in_stack_0000005c[0x100] = sVar4;
-  in_stack_0000005c[0x180] = sVar4;
-LAB_82f1e518:
-  uVar13 = 0;
-  uVar7 = *(unsigned int *)(param_1 + 0x2d0) * 2;
-  iVar6 = (int)(uVar7 | *(unsigned int *)(param_1 + 0x2d0) >> 0x1f) >> 1;
-  do {
-    if ((int)uVar13 < 4) {
-      iVar12 = *(int *)(param_1 + 0x908);
-      iVar14 = (((int)uVar13 >> 1) + param_4 * 2) * uVar7 + (uVar13 & 1) + iVar16 * 2;
-    }
-    else if (uVar13 == 4) {
-      iVar12 = *(int *)(param_1 + 0x90c);
-      iVar14 = iVar6 * param_4 + iVar16;
-    }
-    else {
-      iVar12 = *(int *)(param_1 + 0x910);
-      iVar14 = iVar6 * param_4 + iVar16;
-    }
-    iVar8 = uVar13 * 0x80;
-    psVar15 = (short *)(iVar14 * 0x20 + iVar12);
-    iVar14 = uVar13 * 0x80;
-    iVar12 = uVar13 * 0x80;
-    iVar9 = uVar13 * 0x10;
-    *psVar15 = in_stack_0000005c[iVar8];
-    uVar13 = uVar13 + 1;
-    psVar15[8] = in_stack_0000005c[iVar12];
-    psVar15[1] = (in_stack_0000005c + iVar8)[1];
-    psVar15[9] = (in_stack_0000005c + iVar12)[8];
-    psVar15[2] = in_stack_0000005c[iVar14 + 2];
-    psVar15[10] = in_stack_0000005c[(iVar9 + 2) * 8];
-    psVar15[3] = in_stack_0000005c[iVar14 + 3];
-    psVar15[0xb] = in_stack_0000005c[(iVar9 + 3) * 8];
-    psVar15[4] = in_stack_0000005c[iVar14 + 4];
-    psVar15[0xc] = in_stack_0000005c[(iVar9 + 4) * 8];
-    psVar15[5] = in_stack_0000005c[iVar14 + 5];
-    psVar15[0xd] = in_stack_0000005c[(iVar9 + 5) * 8];
-    psVar15[6] = in_stack_0000005c[iVar14 + 6];
-    psVar15[0xe] = in_stack_0000005c[(iVar9 + 6) * 8];
-    psVar15[7] = in_stack_0000005c[iVar14 + 7];
-    psVar15[0xf] = in_stack_0000005c[(iVar9 + 7) * 8];
-  } while ((int)uVar13 < 6);
-  return;
 }
-
