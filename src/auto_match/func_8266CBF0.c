@@ -1,21 +1,32 @@
-extern int fn_8266CA00();
-extern unsigned int uStack_1c;
-extern unsigned int uStack_20;
+typedef struct Pair_8266CBF0 {
+  unsigned int a;
+  unsigned int b;
+} Pair_8266CBF0;
 
+typedef struct Sub_8266CBF0 {
+  unsigned int f0;
+  unsigned int f4;
+  unsigned int f8;
+  int n;
+} Sub_8266CBF0;
 
-unsigned int fn_8266CBF0(int param_1)
+typedef struct Obj_8266CBF0 {
+  char pad[0x10];
+  Sub_8266CBF0 *sub;
+} Obj_8266CBF0;
 
-{
-  unsigned int uStack_20;
-  unsigned int uStack_1c;
-  
-  if ((**(int **)(param_1 + 0x10) == 0) && (0 < (*(int **)(param_1 + 0x10))[3])) {
-    fn_8266CA00(&uStack_20);
-    **(unsigned int **)(param_1 + 0x10) = uStack_20;
-    *(unsigned int *)(*(int *)(param_1 + 0x10) + 4) = uStack_20;
-    *(unsigned int *)(*(int *)(param_1 + 0x10) + 8) = uStack_20;
-    *(unsigned int *)(*(int *)(param_1 + 0x10) + 0xc) = uStack_1c;
+extern void fn_8266CA00(Pair_8266CBF0 *out, int n);
+int fn_8266CBF0(Obj_8266CBF0 *o) {
+  Pair_8266CBF0 p;
+  unsigned int a, b;
+  if (o->sub->f0 == 0 && o->sub->n > 0) {
+    fn_8266CA00(&p, o->sub->n);
+    a = p.a;
+    b = p.b;
+    o->sub->f0 = a;
+    o->sub->f4 = a;
+    o->sub->f8 = a;
+    o->sub->n = b;
   }
-  return *(unsigned int *)(*(int *)(param_1 + 0x10) + 0xc);
+  return o->sub->n;
 }
-

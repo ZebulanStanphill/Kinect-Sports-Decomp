@@ -1,33 +1,41 @@
-unsigned __int64 fn_8294C7E0(int param_1)
+typedef struct Ent_8294C7E0 {
+  int f0;
+  unsigned int f4;
+  int pad8[10];
+  int f30;
+} Ent_8294C7E0;
 
-{
-  unsigned int uVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  
-  uVar1 = **(unsigned int **)(param_1 + 0x104);
-  uVar5 = (unsigned __int64)uVar1 & 0xfffff;
-  if ((*(unsigned int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(unsigned int **)(param_1 + 0x104))
-                                                                      [2] * 4 +
-                                                             *(int *)(param_1 + 0x14)) + 0x30) * 4 +
-                                           *(int *)(param_1 + 0x14)) + 4) * 4 +
-                         *(int *)(param_1 + 0x10)) + 4) & 0x80) == 0) {
+typedef struct Sub_8294C7E0 {
+  unsigned int flags;
+  int pad4;
+  int *a;
+  int padC;
+  int *b;
+} Sub_8294C7E0;
+
+typedef struct Obj_8294C7E0 {
+  char pad0[0x10];
+  Ent_8294C7E0 **tab10;
+  Ent_8294C7E0 **tab14;
+  char pad18[0x104 - 0x18];
+  Sub_8294C7E0 *sub;
+} Obj_8294C7E0;
+
+int fn_8294C7E0(Obj_8294C7E0 *p) {
+  Sub_8294C7E0 *s = p->sub;
+  Ent_8294C7E0 **t14 = p->tab14;
+  Ent_8294C7E0 **t10 = p->tab10;
+  unsigned int n = s->flags & 0xfffff;
+  unsigned int i;
+
+  if ((t10[t14[t14[s->a[0]]->f30]->f4]->f4 & 0x80) == 0) {
     return 1;
   }
-  if ((uVar1 & 0xfffff) != 0) {
-    iVar4 = 0;
-    do {
-      piVar2 = (int *)(*(int *)(*(int *)(param_1 + 0x104) + 8) + iVar4);
-      piVar3 = (int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + iVar4);
-      iVar4 = iVar4 + 4;
-      *(unsigned int *)(*(int *)(*piVar3 * 4 + *(int *)(param_1 + 0x14)) + 0x30) =
-           *(unsigned int *)(*(int *)(*piVar2 * 4 + *(int *)(param_1 + 0x14)) + 0x30);
-      uVar5 = uVar5 - 1;
-    } while (uVar5 != 0);
+  for (i = 0; i < n; i++) {
+    int ai = p->sub->a[i];
+    int bi = p->sub->b[i];
+    p->tab14[bi]->f30 = p->tab14[ai]->f30;
   }
-  **(unsigned int **)(param_1 + 0x104) = 0;
+  p->sub->flags = 0;
   return 0;
 }
-

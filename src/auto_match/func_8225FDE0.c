@@ -1,20 +1,21 @@
-extern unsigned int lbl_831CF2FD;
-extern unsigned int lbl_831CF2FE;
+typedef struct Entry_8225FDE0 {
+  unsigned char pad0[13];
+  unsigned char max;
+  unsigned char count;
+  unsigned char pad1;
+} Entry_8225FDE0;
 
+extern Entry_8225FDE0 lbl_831CF2F0[];
 
-unsigned __int64 fn_8225FDE0(int param_1,int param_2)
-
-{
-  if (param_2 == 0) {
+int fn_8225FDE0(int index, int enable) {
+  if (enable == 0) {
     return 1;
   }
-  param_1 = param_1 * 0x10;
-  if (((&lbl_831CF2FD)[param_1] != 0) &&
-     ((unsigned char)(&lbl_831CF2FE)[param_1] < (unsigned char)(&lbl_831CF2FD)[param_1])) {
-    (&lbl_831CF2FE)[param_1] = (&lbl_831CF2FE)[param_1] + 1;
+  if (lbl_831CF2F0[index].max != 0 &&
+      lbl_831CF2F0[index].count < lbl_831CF2F0[index].max) {
+    lbl_831CF2F0[index].count++;
     return 1;
   }
-  (&lbl_831CF2FE)[param_1] = 0;
+  lbl_831CF2F0[index].count = 0;
   return 0;
 }
-

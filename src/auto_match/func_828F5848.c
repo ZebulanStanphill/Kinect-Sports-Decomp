@@ -1,46 +1,36 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+unsigned int fn_828F5848(void *ctx, const char *src, unsigned int len,
+                         char *dst, unsigned int size) {
+  unsigned int n;
+  int esc;
+  int inq;
+  unsigned int i;
 
-
-void fn_828F5848(unsigned __int64 param_1,char *param_2,__int64 param_3,int param_4,unsigned int param_5)
-
-{
-  bool bVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  
-  uVar3 = 0;
-  bVar1 = false;
-  bVar2 = false;
-  if ((int)param_3 != 0) {
-    do {
-      if (*param_2 == '\"') {
-        if ((param_4 != 0) && (uVar3 < param_5)) {
-          *(unsigned char *)(uVar3 + param_4) = 0x5c;
-        }
-        uVar3 = uVar3 + 1;
-        if (!bVar1) {
-          bVar2 = !bVar2;
-        }
+  n = 0;
+  esc = 0;
+  inq = 0;
+  for (i = 0; i < len; i++) {
+    if (*src == '"') {
+      if (dst != 0 && n < size) {
+        dst[n] = '\\';
       }
-      bVar1 = false;
-      if ((bVar2) && (*param_2 == '\\')) {
-        if ((param_4 != 0) && (uVar3 < param_5)) {
-          *(unsigned char *)(uVar3 + param_4) = 0x5c;
-        }
-        uVar3 = uVar3 + 1;
-        bVar1 = true;
+      n++;
+      if (!esc) {
+        inq = !inq;
       }
-      if ((param_4 != 0) && (uVar3 < param_5)) {
-        *(char *)(uVar3 + param_4) = *param_2;
+    }
+    esc = 0;
+    if (inq && *src == '\\') {
+      if (dst != 0 && n < size) {
+        dst[n] = '\\';
       }
-      uVar3 = uVar3 + 1;
-      param_2 = param_2 + 1;
-      param_3 = param_3 + -1;
-    } while (param_3 != 0);
-    return;
+      n++;
+      esc = 1;
+    }
+    if (dst != 0 && n < size) {
+      dst[n] = *src;
+    }
+    n++;
+    src++;
   }
-  return;
+  return n;
 }
-
