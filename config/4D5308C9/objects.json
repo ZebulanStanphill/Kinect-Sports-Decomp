@@ -179606,7 +179606,7 @@
         ]
       },
       "auto_match/func_829BF650.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -188096,7 +188096,7 @@
         ]
       },
       "auto_match/func_82A3C188.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -209516,7 +209516,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/ssa/func_82BB3B08.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -272319,7 +272319,7 @@
         ]
       },
       "auto_match/func_82E95538.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
