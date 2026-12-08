@@ -1,123 +1,119 @@
-extern int fn_82AA1C90();
-extern int fn_82AA2668();
-extern int fn_82AA2720();
-extern int fn_82AA3310();
-extern int fn_82AA3AA8();
-extern int fn_82AA3E10();
-extern int fn_82AA4498();
-extern int fn_82AA4860();
-extern int fn_82AA4948();
-extern int fn_82AA5158();
-extern unsigned int iStack_50;
-extern unsigned int lbl_8315FF98;
-extern unsigned int lbl_8315FF9C;
-extern unsigned int lbl_8315FFA0;
-extern unsigned int lbl_8315FFA8;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_48;
-extern unsigned int uStack_4c;
+typedef struct ShaderHeader_82AA5208 {
+    unsigned int flags;        /* 0x00 */
+    unsigned int codeOffset;   /* 0x04 */
+    unsigned int codeSize;     /* 0x08 */
+    unsigned int constsOffset; /* 0x0c */
+} ShaderHeader_82AA5208;
 
+typedef struct Writer_82AA5208 {
+    char *buffer;        /* 0x00 */
+    unsigned int size;   /* 0x04 */
+    int result;          /* 0x08 */
+    int rtf;             /* 0x0c */
+    unsigned int length; /* 0x10 */
+} Writer_82AA5208;
 
-unsigned __int64 fn_82AA5208(unsigned int *param_1,unsigned int param_2,unsigned __int64 param_3,int param_4,unsigned int param_5,
-                       unsigned __int64 param_6)
+extern const char *lbl_8315FF98;
+extern const char *lbl_8315FF9C;
+extern const char *lbl_8315FFA0[2];
+extern const char *lbl_8315FFA8;
 
+extern void fn_82AA1C90(Writer_82AA5208 *w, const char *format, ...);
+extern int fn_82AA2668(Writer_82AA5208 *w, int type, ShaderHeader_82AA5208 *shader, unsigned int end);
+extern void fn_82AA2720(Writer_82AA5208 *w, const char *text);
+extern int fn_82AA3310(void *consts, Writer_82AA5208 *w);
+extern int fn_82AA3AA8(unsigned int flags, int type, ShaderHeader_82AA5208 *shader, unsigned int end,
+                       void *code, unsigned int codeSize, Writer_82AA5208 *w, int pass);
+extern int fn_82AA3E10(void *context, int type, int pass, Writer_82AA5208 *w);
+extern void fn_82AA4498(Writer_82AA5208 *w, const char *text);
+extern void fn_82AA4860(unsigned int flags, int type, ShaderHeader_82AA5208 *shader, unsigned int end,
+                        Writer_82AA5208 *w);
+extern int fn_82AA4948(unsigned int flags, int type, ShaderHeader_82AA5208 *shader, unsigned int end,
+                       Writer_82AA5208 *w, int pass);
+extern int fn_82AA5158(Writer_82AA5208 *w, int type, ShaderHeader_82AA5208 *shader, unsigned int end,
+                       void *context, int pass);
+
+int fn_82AA5208(ShaderHeader_82AA5208 *shader, unsigned int shaderSize, unsigned int flags, char *buffer,
+                unsigned int bufferSize, void *context)
 {
-  unsigned int uVar1;
-  unsigned char *puVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned char *puVar6;
-  __int64 lVar7;
-  struct { int first; unsigned int second; } stack_pair_50;
+    Writer_82AA5208 w;
+    unsigned int end;
+    int type;
+    int hr;
+    unsigned int consts;
 
-  unsigned int uStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  
-  if (((param_1 != (unsigned int *)0x0) && (3 < param_2)) && (param_4 != 0)) {
-    uStack_48 = 0;
-    uStack_40 = 0;
-    if ((param_3 & 3) == 0) {
-      uStack_44 = (unsigned int)param_3 >> 4 & 1;
-      stack_pair_50.first = param_4;
-      stack_pair_50.second = param_5;
-      fn_82AA2720(&stack_pair_50.first,0xffffffff820d3d28);
-      fn_82AA2720(&stack_pair_50.first,0xffffffff820d3ca8);
-      fn_82AA2720(&stack_pair_50.first,0xffffffff820d3c70);
-      lVar7 = (unsigned __int64)param_1[1] + (unsigned __int64)param_1[2];
-      puVar2 = (unsigned char *)(*param_1 & 1);
-      fn_82AA2720(&stack_pair_50.first,lbl_8315FFA8);
-      fn_82AA1C90(&stack_pair_50.first,0xffffffff820d3c5c);
-      if (puVar2 < (unsigned char *)0x2) {
-        uVar5 = 0xffffffff820d3c58;
-        puVar6 = (&lbl_8315FFA0)[(int)puVar2];
-      }
-      else {
-        uVar5 = 0xffffffff820d3c48;
-        puVar6 = puVar2;
-      }
-      fn_82AA1C90(&stack_pair_50.first,uVar5,puVar6);
-      fn_82AA1C90(&stack_pair_50.first,0xffffffff8202e4d0);
-      fn_82AA2720(&stack_pair_50.first,lbl_8315FF9C);
-      fn_82AA2720(&stack_pair_50.first,lbl_8315FF98);
-      fn_82AA4860(param_3,puVar2,param_1,lVar7,&stack_pair_50.first);
-      uVar3 = fn_82AA2668(&stack_pair_50.first,puVar2,param_1,lVar7);
-      if ((int)uVar3 < 0) {
-        return uVar3;
-      }
-      uVar3 = fn_82AA4948(param_3,puVar2,param_1,lVar7,&stack_pair_50.first,0);
-      if ((-1 < (int)uVar3) &&
-         (uVar3 = fn_82AA5158(&stack_pair_50.first,puVar2,param_1,lVar7,param_6,0), -1 < (int)uVar3)) {
-        uVar3 = fn_82AA3AA8(param_3,puVar2,param_1,lVar7,param_1[1] + (int)param_1,param_1[2],
-                                  &stack_pair_50.first,0);
-      }
-      if ((param_3 & 0x800) == 0) {
-        iVar4 = (int)uVar3;
-      }
-      else {
-        uVar3 = fn_82AA3E10(param_6,puVar2,0,&stack_pair_50.first);
-        iVar4 = (int)uVar3;
-      }
-      if (iVar4 < 0) {
-        return uVar3;
-      }
-      if ((*param_1 & 0x20) != 0) {
-        fn_82AA4498(&stack_pair_50.first,0xffffffff8202f62c);
-        fn_82AA2720(&stack_pair_50.first,0xffffffff821ce7a4);
-        fn_82AA1C90(&stack_pair_50.first,0xffffffff821cc86c);
-        uVar3 = fn_82AA4948(param_3,puVar2,param_1,lVar7,&stack_pair_50.first,1);
-        if ((int)uVar3 < 0) {
-          return uVar3;
-        }
-        uVar3 = fn_82AA5158(&stack_pair_50.first,puVar2,param_1,lVar7,param_6,1);
-        if ((int)uVar3 < 0) {
-          return uVar3;
-        }
-        uVar3 = fn_82AA3AA8(param_3,puVar2,param_1,lVar7,param_1[1] + (int)param_1,param_1[2],
-                                  &stack_pair_50.first,1);
-        if ((int)uVar3 < 0) {
-          return uVar3;
-        }
-        if (((param_3 & 0x800) != 0) &&
-           (uVar3 = fn_82AA3E10(param_6,puVar2,1,&stack_pair_50.first), (int)uVar3 < 0)) {
-          return uVar3;
-        }
-      }
-      uVar1 = param_1[3];
-      if (uVar1 != 0) {
-        fn_82AA2720(&stack_pair_50.first,0xffffffff821ce838);
-        uVar3 = fn_82AA3310(uVar1 + (int)param_1,&stack_pair_50.first);
-        if ((int)uVar3 < 0) {
-          return uVar3;
-        }
-        fn_82AA2720(&stack_pair_50.first,0xffffffff821ce828);
-      }
-      fn_82AA2720(&stack_pair_50.first,0xffffffff820d3c44);
-      return (unsigned __int64)uStack_48;
+    if (shader == 0 || shaderSize < 4 || buffer == 0)
+        return 0x80070057;
+    w.buffer = buffer;
+    w.size = bufferSize;
+    w.result = 0;
+    w.rtf = 0;
+    w.length = 0;
+    if (flags & 3)
+        return 0x80070057;
+    w.rtf = (flags >> 4) & 1;
+    fn_82AA2720(
+        &w, "{\\rtf1\\ansi\\ansicpg1252\\deff0\\deflang1033{\\fonttbl{\\f0\\fswiss\\fprq2\\fcharset0 Arial;}"
+            "{\\f1\\fmodern\\fprq1\\fcharset0 Courier New;}}\n");
+    fn_82AA2720(&w, "{\\colortbl ;\\red128\\green128\\blue128;\\red0\\green0\\blue255;\\red0\\green0\\blue0;"
+                    "\\red192\\green192\\blue192;\\red0\\green128\\blue128;}\n");
+    fn_82AA2720(&w, "{\\*\\generator CPixCpp;}\\viewkind4\\uc1\\pard\\sb100\\sa100");
+    type = shader->flags & 1;
+    end = shader->codeSize + shader->codeOffset;
+    fn_82AA2720(&w, lbl_8315FFA8);
+    fn_82AA1C90(&w, "// Shader type: ");
+    if (type <= 1)
+        fn_82AA1C90(&w, "%s ", lbl_8315FFA0[type]);
+    else
+        fn_82AA1C90(&w, "unknown (%d)", type);
+    fn_82AA1C90(&w, "\n\n");
+    fn_82AA2720(&w, lbl_8315FF9C);
+    fn_82AA2720(&w, lbl_8315FF98);
+    fn_82AA4860(flags, type, shader, end, &w);
+    hr = fn_82AA2668(&w, type, shader, end);
+    if (hr < 0)
+        return hr;
+    hr = fn_82AA4948(flags, type, shader, end, &w, 0);
+    if (hr >= 0) {
+        hr = fn_82AA5158(&w, type, shader, end, context, 0);
+        if (hr >= 0)
+            hr = fn_82AA3AA8(flags, type, shader, end, shader->codeOffset + (char *)shader, shader->codeSize,
+                             &w, 0);
     }
-  }
-  return 0xffffffff80070057;
+    if (flags & 0x800) {
+        hr = fn_82AA3E10(context, type, 0, &w);
+        if (hr < 0)
+            return hr;
+    } else if (hr < 0)
+        return hr;
+    if (shader->flags & 0x20) {
+        fn_82AA4498(&w, "zpass");
+        fn_82AA2720(&w, "\\line");
+        fn_82AA1C90(&w, "\n");
+        hr = fn_82AA4948(flags, type, shader, end, &w, 1);
+        if (hr < 0)
+            return hr;
+        hr = fn_82AA5158(&w, type, shader, end, context, 1);
+        if (hr < 0)
+            return hr;
+        hr = fn_82AA3AA8(flags, type, shader, end, shader->codeOffset + (char *)shader, shader->codeSize, &w,
+                         1);
+        if (hr < 0)
+            return hr;
+        if (flags & 0x800) {
+            hr = fn_82AA3E10(context, type, 1, &w);
+            if (hr < 0)
+                return hr;
+        }
+    }
+    consts = shader->constsOffset;
+    if (consts != 0) {
+        fn_82AA2720(&w, "\\cf4");
+        hr = fn_82AA3310((char *)shader + consts, &w);
+        if (hr < 0)
+            return hr;
+        fn_82AA2720(&w, "\\cf3");
+    }
+    fn_82AA2720(&w, "}\n");
+    return w.result;
 }
-

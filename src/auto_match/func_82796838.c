@@ -1,142 +1,158 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8268ACE8();
-extern int fn_826BD078();
-extern int fn_8278FD18();
-extern int fn_82792F70();
-extern int fn_82795998();
-extern int fn_82795C78();
-extern int fn_82795EE0();
-extern int fn_82796498();
+typedef struct Paragraph_82796838 {
+    unsigned short *text;    /* 0x00 */
+    unsigned int length;     /* 0x04 */
+    char pad8[0x14];         /* 0x08 */
+    unsigned int startIndex; /* 0x1c */
+} Paragraph_82796838;
 
+typedef struct ParagraphArray_82796838 {
+    Paragraph_82796838 **data; /* 0x00 */
+    int size;                  /* 0x04 */
+} ParagraphArray_82796838;
 
-__int64 fn_82796838(int *param_1,char *param_2,char *param_3,int param_4,int param_5,
-                      unsigned __int64 param_6)
+typedef struct TextFormat_82796838 {
+    char pad0[0x10];        /* 0x00 */
+    char url[0x18];         /* 0x10 */
+    unsigned short present; /* 0x28 */
+    unsigned short flags;   /* 0x2a */
+} TextFormat_82796838;
 
+struct StyledText_82796838;
+
+typedef struct StyledTextVtbl_82796838 {
+    void *slot0;
+    void (*OnTextInserted)(struct StyledText_82796838 *self, unsigned int index, unsigned int length,
+                           const char *text);
+} StyledTextVtbl_82796838;
+
+typedef struct StyledText_82796838 {
+    StyledTextVtbl_82796838 *vtbl;      /* 0x00 */
+    int unk4;                           /* 0x04 */
+    void *allocator;                    /* 0x08 */
+    ParagraphArray_82796838 paragraphs; /* 0x0c */
+    char pad14[0xc];                    /* 0x14 */
+    unsigned char flags;                /* 0x20 */
+} StyledText_82796838;
+
+extern unsigned int strlen(const char *s);
+extern unsigned int fn_8268ACE8(void *str);
+extern unsigned int fn_826BD078(const char **p);
+extern unsigned char fn_8278FD18(Paragraph_82796838 *paragraph);
+extern unsigned short *fn_82792F70(Paragraph_82796838 *paragraph, void *allocator, unsigned int pos,
+                                   unsigned int count);
+extern void fn_82795998(Paragraph_82796838 *paragraph);
+extern void fn_82795C78(Paragraph_82796838 *paragraph, void *allocator, TextFormat_82796838 *format,
+                        unsigned int start, unsigned int end);
+extern void fn_82795EE0(Paragraph_82796838 *paragraph, void *allocator, TextFormat_82796838 *format);
+extern Paragraph_82796838 *fn_82796498(StyledText_82796838 *self, void *paraFormat);
+
+static __forceinline unsigned char IsOutOfRange(ParagraphArray_82796838 *array, int index)
 {
-  bool bVar1;
-  char cVar5;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  char *pcVar8;
-  __int64 lVar9;
-  int iVar10;
-  int iVar11;
-  unsigned short *puVar12;
-  unsigned __int64 uVar13;
-  char * apcStack_90;
-  
-  pcVar8 = param_2;
-  if (param_3 == (char *)0xffffffff) {
-    do {
-      cVar5 = *pcVar8;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar5 != '\0');
-    param_3 = pcVar8 + (-1 - (int)param_2);
-  }
-  pcVar8 = param_2 + (int)param_3;
-  uVar7 = (unsigned __int64)(unsigned int)param_1[4] - 1;
-  lVar9 = 0;
-  if (((__int64)uVar7 < 0) || (bVar1 = false, param_1[4] <= (int)uVar7)) {
-    bVar1 = true;
-  }
-  if (bVar1) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = *(int *)((int)((uVar7 & 0xffffffff) << 2) + param_1[3]);
-  }
-  uVar7 = 0;
-  if (iVar4 != 0) {
-    uVar7 = (unsigned __int64)*(unsigned int *)(iVar4 + 0x1c);
-  }
-  (**(int (***)())(*param_1 + 4))(param_1,uVar7,param_3,param_2);
-  iVar10 = 0;
-  iVar3 = 0;
-  while( true ) {
-    bVar1 = iVar10 == 0;
-    iVar10 = iVar10 + 1;
-    if ((bVar1) && (iVar4 != 0)) {
-      fn_82795998(iVar4);
-      uVar6 = (unsigned __int64)*(unsigned int *)(iVar4 + 4);
-      if ((uVar6 != 0) && (cVar5 = fn_8278FD18(iVar4), cVar5 != '\0')) {
-        uVar6 = uVar6 - 1;
-      }
-    }
-    else {
-      iVar4 = fn_82796498(param_1,param_6);
-      uVar6 = 0;
-      *(int *)(iVar4 + 0x1c) = (int)uVar7;
-    }
-    uVar13 = 0;
-    iVar11 = -1;
-    apcStack_90 = param_2;
-    iVar2 = iVar11;
-    if (pcVar8 <= param_2) break;
-    do {
-      iVar2 = iVar11;
-      if (iVar11 == 0) break;
-      iVar2 = fn_826BD078(&apcStack_90);
-      if (((param_4 == 0) && (iVar3 == 0xd)) && ((uVar13 & 0xffffffff) == 0)) {
-        iVar3 = -1;
-        if (iVar2 != 10) goto LAB_827969a8;
-        param_2 = param_2 + 1;
-      }
-      else {
-LAB_827969a8:
-        if (iVar2 == 10) goto LAB_827969dc;
-        if (iVar2 == 0xd) break;
-        uVar13 = uVar13 + 1;
-        iVar11 = iVar2;
-      }
-      iVar2 = iVar11;
-    } while (apcStack_90 < pcVar8);
-    if ((iVar2 == 10) || (iVar2 == 0xd)) {
-LAB_827969dc:
-      uVar13 = uVar13 + 1;
-    }
-    if ((uVar13 & 0xffffffff) != 0) {
-      iVar3 = fn_82792F70(iVar4,param_1[2],uVar6,uVar13);
-      iVar2 = -1;
-      apcStack_90 = param_2;
-      if (param_2 < pcVar8) {
-        puVar12 = (unsigned short *)(iVar3 + -2);
-        while (bVar1 = iVar2 != 0, iVar2 = 0, bVar1) {
-          iVar2 = fn_826BD078(&apcStack_90);
-          if ((iVar2 == 0xd) || (iVar2 == 10)) {
-            iVar2 = (-(unsigned int)((*(unsigned char *)(param_1 + 8) & 2) != 0) & 3) + 10;
-          }
-          puVar12 = puVar12 + 1;
-          *puVar12 = (short)iVar2;
-          if ((iVar2 == (-(unsigned int)((*(unsigned char *)(param_1 + 8) & 2) != 0) & 3) + 10) ||
-             (pcVar8 <= apcStack_90)) break;
-        }
-      }
-      fn_82795C78(iVar4,param_1[2],param_5,uVar6,0xffffffffffffffff);
-      lVar9 = uVar13 + lVar9;
-      uVar7 = uVar13 + uVar6 + uVar7;
-      param_2 = apcStack_90;
-    }
-    if ((pcVar8 <= param_2) || (iVar3 = iVar2, iVar2 == 0)) break;
-  }
-  if (iVar2 == (-(unsigned int)((*(unsigned char *)(param_1 + 8) & 2) != 0) & 3) + 10) {
-    iVar4 = fn_82796498(param_1,param_6);
-  }
-  fn_82795EE0(iVar4,param_1[2],param_5);
-  if ((*(unsigned short *)(param_5 + 0x2a) & 0x100) != 0) {
-    iVar4 = fn_8268ACE8(param_5 + 0x10);
-    bVar1 = true;
-    if (iVar4 != 0) goto LAB_82796b18;
-  }
-  bVar1 = false;
-LAB_82796b18:
-  if (bVar1) {
-    *(unsigned char *)(param_1 + 8) = *(unsigned char *)(param_1 + 8) | 1;
-  }
-  return lVar9;
+    return index < 0 || index >= array->size;
 }
 
+static __forceinline unsigned int GetLength(Paragraph_82796838 *paragraph)
+{
+    unsigned int length = paragraph->length;
+    if (length != 0 && fn_8278FD18(paragraph))
+        length--;
+    return length;
+}
+
+static __forceinline unsigned int NewLineChar(StyledText_82796838 *self)
+{
+    return (self->flags & 2) ? '\r' : '\n';
+}
+
+static __forceinline unsigned char IsUrlSet(TextFormat_82796838 *format)
+{
+    return (format->flags & 0x100) != 0 && fn_8268ACE8(format->url) != 0;
+}
+
+unsigned int fn_82796838(StyledText_82796838 *self, const char *str, unsigned int length, int keepCrLf,
+                         TextFormat_82796838 *format, void *paraFormat)
+{
+    const char *text = str;
+    const char *end;
+    const char *p;
+    Paragraph_82796838 *para;
+    unsigned int startIndex;
+    unsigned int total;
+    unsigned int iteration;
+    unsigned int c;
+    int lastIndex;
+
+    if (length == 0xffffffff)
+        length = strlen(text);
+    end = text + length;
+    c = 0;
+    total = 0;
+    lastIndex = self->paragraphs.size - 1;
+    if (!IsOutOfRange(&self->paragraphs, lastIndex))
+        para = self->paragraphs.data[lastIndex];
+    else
+        para = 0;
+    if (para == 0)
+        startIndex = 0;
+    else
+        startIndex = para->startIndex;
+    self->vtbl->OnTextInserted(self, startIndex, length, text);
+    iteration = 0;
+    do {
+        unsigned int pos;
+        unsigned int count;
+        unsigned int prev;
+
+        if (iteration++ == 0 && para != 0) {
+            fn_82795998(para);
+            pos = GetLength(para);
+        } else {
+            para = fn_82796498(self, paraFormat);
+            pos = 0;
+            para->startIndex = startIndex;
+        }
+        prev = c;
+        p = text;
+        count = 0;
+        c = 0xffffffff;
+        while (p < end && c != 0) {
+            unsigned int ch = fn_826BD078(&p);
+            if (!keepCrLf && prev == '\r' && count == 0) {
+                prev = 0xffffffff;
+                if (ch == '\n') {
+                    text++;
+                    continue;
+                }
+            }
+            c = ch;
+            if (c == '\n' || c == '\r')
+                break;
+            count++;
+        }
+        if (c == '\n' || c == '\r')
+            count++;
+        if (count != 0) {
+            unsigned short *dst = fn_82792F70(para, self->allocator, pos, count);
+            p = text;
+            c = 0xffffffff;
+            while (p < end && c != 0) {
+                c = fn_826BD078(&p);
+                if (c == '\r' || c == '\n')
+                    c = NewLineChar(self);
+                *dst++ = (unsigned short)c;
+                if (c == NewLineChar(self))
+                    break;
+            }
+            fn_82795C78(para, self->allocator, format, pos, 0xffffffff);
+            total += count;
+            startIndex += count + pos;
+            text = p;
+        }
+    } while (text < end && c != 0);
+    if (c == NewLineChar(self))
+        para = fn_82796498(self, paraFormat);
+    fn_82795EE0(para, self->allocator, format);
+    if (IsUrlSet(format))
+        self->flags |= 1;
+    return total;
+}
