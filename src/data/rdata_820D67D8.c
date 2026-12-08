@@ -1,0 +1,119 @@
+const unsigned char sym_820D67D8[97] = {
+    0x65, 0x3A, 0x5C, 0x78, 0x65, 0x6E, 0x6F, 0x6E, 0x5C, 0x78, 0x64, 0x6B,
+    0x2D, 0x6D, 0x61, 0x69, 0x6E, 0x2D, 0x6A, 0x75, 0x6C, 0x31, 0x30, 0x5C,
+    0x63, 0x6F, 0x72, 0x65, 0x5C, 0x70, 0x72, 0x69, 0x76, 0x61, 0x74, 0x65,
+    0x5C, 0x78, 0x74, 0x6C, 0x5C, 0x67, 0x72, 0x61, 0x70, 0x68, 0x69, 0x63,
+    0x73, 0x5C, 0x78, 0x67, 0x72, 0x61, 0x70, 0x68, 0x69, 0x63, 0x73, 0x5C,
+    0x75, 0x63, 0x6F, 0x64, 0x65, 0x5C, 0x73, 0x73, 0x6D, 0x5C, 0x69, 0x6E,
+    0x74, 0x65, 0x72, 0x66, 0x61, 0x63, 0x65, 0x5C, 0x73, 0x73, 0x6D, 0x63,
+    0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x73, 0x2E, 0x63, 0x70, 0x70,
+    0x00,
+};
+
+__declspec(align(4)) const char sym_820D683C[4] = "pCS";
+
+const char sym_820D6840[17] = "hRet == E_SSM_OK";
+
+__declspec(align(4)) const char sym_820D6854[4] = "pAS";
+
+const char sym_820D6858[8] = "pSSMObj";
+
+const char sym_820D6860[37] = "GetDevice((PSSM_OBJINFO) hSSMObject)";
+
+__declspec(align(4)) const char sym_820D6888[11] = "hSSMObject";
+
+__declspec(align(2)) const char sym_820D6894[13] = "hASObjHandle";
+
+__declspec(align(4)) const char sym_820D68A4[9] = "pNewItem";
+
+__declspec(align(4)) const unsigned char sym_820D68B0[90] = {
+    0x65, 0x3A, 0x5C, 0x78, 0x65, 0x6E, 0x6F, 0x6E, 0x5C, 0x78, 0x64, 0x6B,
+    0x2D, 0x6D, 0x61, 0x69, 0x6E, 0x2D, 0x6A, 0x75, 0x6C, 0x31, 0x30, 0x5C,
+    0x63, 0x6F, 0x72, 0x65, 0x5C, 0x70, 0x72, 0x69, 0x76, 0x61, 0x74, 0x65,
+    0x5C, 0x78, 0x74, 0x6C, 0x5C, 0x67, 0x72, 0x61, 0x70, 0x68, 0x69, 0x63,
+    0x73, 0x5C, 0x78, 0x67, 0x72, 0x61, 0x70, 0x68, 0x69, 0x63, 0x73, 0x5C,
+    0x75, 0x63, 0x6F, 0x64, 0x65, 0x5C, 0x73, 0x73, 0x6D, 0x5C, 0x75, 0x74,
+    0x69, 0x6C, 0x5C, 0x6C, 0x69, 0x6E, 0x6B, 0x65, 0x64, 0x6C, 0x69, 0x73,
+    0x74, 0x2E, 0x63, 0x70, 0x70, 0x00,
+};
+
+__declspec(align(4)) const char sym_820D690C[28] = "pNewItem->pPrev == SSM_NULL";
+
+const char sym_820D6928[28] = "pNewItem->pNext == SSM_NULL";
+
+const char sym_820D6944[17] = "pPrevItem->pNext";
+
+__declspec(align(4)) const char sym_820D6958[10] = "pPrevItem";
+
+__declspec(align(4)) const char sym_820D6964[17] = "pNextItem->pPrev";
+
+__declspec(align(4)) const char sym_820D6978[10] = "pNextItem";
+
+__declspec(align(4)) const char sym_820D6984[13] = "pItem->pNext";
+
+__declspec(align(4)) const char sym_820D6994[13] = "pItem->pPrev";
+
+__declspec(align(4)) const char sym_820D69A4[6] = "pItem";
+
+__declspec(align(4)) const char sym_820D69AC[20] = "pNewList->pSentinel";
+
+const char sym_820D69C0[9] = "pNewList";
+
+__declspec(align(4)) const char sym_820D69CC[11] = "FreeSysMem";
+
+__declspec(align(2)) const char sym_820D69D8[15] = "AllocateSysMem";
+
+__declspec(align(2)) const char sym_820D69E8[10] = "pCurrItem";
+
+__declspec(align(4)) const char sym_820D69F4[7] = "pUList";
+
+__declspec(align(2)) const char sym_820D69FC[12] = "pSearchItem";
+
+const char sym_820D6A08[9] = "pEndItem";
+
+__declspec(align(4)) const char sym_820D6A14[11] = "pStartItem";
+
+__declspec(align(2)) const char sym_820D6A20[6] = "pHead";
+
+__declspec(align(4)) const char sym_820D6A28[18] = "pOList->pSentinel";
+
+__declspec(align(4)) const char sym_820D6A3C[18] = "pOList->size == 0";
+
+__declspec(align(4)) const char sym_820D6A50[19] = "!pOList->pSentinel";
+
+__declspec(align(2)) const char sym_820D6A64[8] = "pMemMgr";
+
+const char sym_820D6A6C[7] = "pOList";
+
+__declspec(align(2)) const char sym_820D6A74[20] = "pIntList->pSentinel";
+
+const char sym_820D6A88[20] = "pIntList->size == 0";
+
+const char sym_820D6A9C[21] = "!pIntList->pSentinel";
+
+__declspec(align(4)) const char sym_820D6AB4[9] = "pIntList";
+
+__declspec(align(4)) const char sym_820D6AC0[10] = "pTempItem";
+
+__declspec(align(4)) const char sym_820D6ACC[20] = "pObjList->pSentinel";
+
+const char sym_820D6AE0[20] = "pObjList->size == 0";
+
+const char sym_820D6AF4[21] = "!pObjList->pSentinel";
+
+__declspec(align(4)) const char sym_820D6B0C[9] = "pObjList";
+
+__declspec(align(4)) const char sym_820D6B18[29] = "pItem != pObjList->pSentinel";
+
+__declspec(align(4)) const char sym_820D6B38[6] = "pTail";
+
+__declspec(align(4)) const char sym_820D6B40[29] = "pHead != pObjList->pSentinel";
+
+__declspec(align(4)) const char sym_820D6B60[29] = "pTail != pObjList->pSentinel";
+
+__declspec(align(4)) const unsigned char sym_820D6B80[44] = {
+    0x21, 0x22, 0x46, 0x61, 0x69, 0x6C, 0x65, 0x64, 0x20, 0x74, 0x6F, 0x20,
+    0x61, 0x6C, 0x6C, 0x6F, 0x63, 0x61, 0x74, 0x65, 0x20, 0x61, 0x20, 0x6E,
+    0x65, 0x77, 0x20, 0x43, 0x6F, 0x6D, 0x70, 0x69, 0x6C, 0x65, 0x64, 0x20,
+    0x53, 0x68, 0x61, 0x64, 0x65, 0x72, 0x22, 0x00,
+};

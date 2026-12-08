@@ -1,0 +1,60 @@
+extern void fn_826829A0(void);
+extern void fn_82682B70(void);
+extern void fn_82682C98(void);
+extern void fn_8269AB20(void);
+extern void fn_826BDF50(void);
+extern void fn_826BEC28(void);
+extern void fn_826BF568(void);
+extern void fn_826BF580(void);
+extern void fn_826C0330(void);
+extern void fn_826C0568(void);
+extern void fn_826C0BA8(void);
+extern void fn_826C1328(void);
+extern void fn_826C1370(void);
+extern void fn_826C1BA0(void);
+extern void fn_826C1FF8(void);
+extern void fn_826C2350(void);
+extern void fn_826C25E8(void);
+extern void fn_826C2C50(void);
+extern void fn_826EA050(void);
+extern void fn_82713B18(void);
+extern void fn_82713B40(void);
+extern void fn_82713B78(void);
+extern void fn_82713EE0(void);
+extern void fn_82713EE8(void);
+extern void fn_82713FB0(void);
+extern void fn_82714118(void);
+extern void fn_8271B450(void);
+extern void fn_8271B710(void);
+extern void fn_827493B8(void);
+extern void fn_827493C0(void);
+
+const void *const lbl_8200F2F0[10] = {
+    (const void *)fn_8271B710, (const void *)fn_82714118,
+    (const void *)fn_82713FB0, (const void *)fn_82713B40,
+    (const void *)fn_82713B78, (const void *)fn_8271B450,
+    (const void *)fn_8269AB20, (const void *)fn_8269AB20,
+    (const void *)fn_826EA050, 0,
+};
+
+const void *const lbl_8200F318[21] = {
+    (const void *)fn_827493B8, (const void *)fn_82713B18,
+    (const void *)fn_82713EE0, (const void *)fn_826C1BA0,
+    (const void *)fn_82713EE8, (const void *)fn_826C1370,
+    (const void *)fn_826C0BA8, (const void *)fn_826C2350,
+    (const void *)fn_826BEC28, (const void *)fn_826C0568,
+    (const void *)fn_826C1FF8, (const void *)fn_826C0330,
+    (const void *)fn_826BF568, (const void *)fn_826829A0,
+    (const void *)fn_82682C98, (const void *)fn_8269AB20,
+    (const void *)fn_8269AB20, (const void *)fn_826EA050,
+    (const void *)fn_826BDF50, (const void *)fn_826C2C50,
+    (const void *)fn_826C25E8,
+};
+
+const void *const lbl_8200F36C[9] = {
+    (const void *)fn_826BF580, (const void *)fn_826C1328,
+    (const void *)fn_827493C0, (const void *)fn_82713B40,
+    (const void *)fn_82713B78, (const void *)fn_82682B70,
+    (const void *)fn_8269AB20, (const void *)fn_8269AB20,
+    (const void *)fn_826EA050,
+};

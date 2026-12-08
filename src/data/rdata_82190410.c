@@ -1,0 +1,241 @@
+extern char ext_821C42F4[];
+extern char ext_821C4304[];
+extern char ext_821C4314[];
+extern char ext_821C4324[];
+extern char ext_821C4338[];
+extern char ext_821C4344[];
+extern char ext_821C4350[];
+extern char ext_821C435C[];
+extern char ext_821C4370[];
+extern char ext_821C4384[];
+extern char ext_821C4390[];
+extern char ext_821C43A8[];
+extern char ext_821C43BC[];
+extern char ext_821C43D0[];
+extern char ext_821C43D8[];
+extern char ext_821C43F4[];
+extern char ext_821C4414[];
+extern char ext_821C4428[];
+extern char ext_821C444C[];
+extern char ext_821C446C[];
+extern char ext_821C4490[];
+extern char ext_821C44B8[];
+extern char ext_821C44C8[];
+extern char ext_821C44E0[];
+extern char ext_821C44E8[];
+extern char ext_821C44FC[];
+extern char ext_821C4508[];
+extern char ext_821C4514[];
+extern char ext_821C4520[];
+extern char ext_821C452C[];
+extern char ext_821C4540[];
+extern char ext_821C455C[];
+extern char ext_821C4568[];
+extern char ext_821C4598[];
+extern char ext_821C45B4[];
+extern char ext_821C45C0[];
+extern char ext_821C45CC[];
+extern char ext_821C45DC[];
+extern char ext_821C45F0[];
+extern char ext_821C4600[];
+extern char ext_821C4610[];
+extern char ext_821C461C[];
+extern char ext_821C4630[];
+extern char ext_821C4640[];
+extern char ext_821C464C[];
+extern char ext_821C465C[];
+extern char ext_821C4670[];
+extern char ext_821C4680[];
+extern char ext_821C4698[];
+extern char ext_821C46A4[];
+extern char ext_821C46B8[];
+extern char ext_821C46C8[];
+extern char ext_821C46D4[];
+extern char ext_821C46E8[];
+extern char ext_821C46F8[];
+extern char ext_821C470C[];
+extern char ext_821C4724[];
+extern char ext_821C4734[];
+extern char ext_821C4750[];
+extern char ext_821C4770[];
+extern char ext_821C4788[];
+extern char ext_821C47AC[];
+extern char ext_821C47C4[];
+extern char ext_821C47D8[];
+extern char ext_821C47E8[];
+extern char ext_821C47FC[];
+extern char ext_821C4808[];
+extern char ext_821C481C[];
+extern char ext_821C4830[];
+extern char ext_821C4850[];
+extern char ext_821C4868[];
+extern char ext_821C4880[];
+extern char ext_821C489C[];
+extern char ext_821C48B8[];
+extern char ext_821C48D4[];
+extern char ext_821C48F0[];
+extern char ext_821C490C[];
+extern char ext_821C491C[];
+extern char ext_821C492C[];
+extern char ext_821C4938[];
+extern char ext_821C494C[];
+extern char ext_821C4960[];
+extern char ext_821C497C[];
+extern char ext_821C498C[];
+extern char ext_821C49A0[];
+extern char ext_821C49BC[];
+extern char ext_821C49D4[];
+extern char ext_821C49E8[];
+extern char ext_821C49F4[];
+extern char ext_821C4A08[];
+extern char ext_821C4A18[];
+extern char ext_821C4A28[];
+extern char ext_821C4A3C[];
+extern char ext_821C4A48[];
+extern char ext_821C4A58[];
+extern char ext_821C4A70[];
+extern char ext_821C4A84[];
+extern char ext_821C4A98[];
+extern char ext_821C4AB0[];
+extern char ext_821C4AC8[];
+extern char ext_821C4AD8[];
+extern char ext_821C4B00[];
+extern char ext_821C4B18[];
+extern char ext_821C4B2C[];
+extern char ext_821C4B3C[];
+extern char ext_821C4B54[];
+extern char ext_821C4B78[];
+extern char ext_821C4B98[];
+extern char ext_821C4BA8[];
+extern char ext_821C4BB8[];
+extern char lbl_821C44AC[];
+extern char lbl_821C4554[];
+
+const unsigned int lbl_82190410[252] = {
+    0x00000000u, (unsigned int)ext_821C44E0,
+    0x00000001u, (unsigned int)ext_821C4BB8,
+    0x00000002u, (unsigned int)ext_821C4BA8,
+    0x00000003u, (unsigned int)lbl_821C4554,
+    0x00000004u, (unsigned int)ext_821C4B98,
+    0x00000005u, (unsigned int)ext_821C44FC,
+    0x00000006u, (unsigned int)ext_821C4568,
+    0x00000007u, (unsigned int)ext_821C4B78,
+    0x00000008u, (unsigned int)ext_821C4B54,
+    0x00000009u, (unsigned int)ext_821C4B3C,
+    0x0000000Au, (unsigned int)ext_821C4B2C,
+    0x0000000Bu, (unsigned int)ext_821C4B18,
+    0x0000000Cu, (unsigned int)ext_821C4B00,
+    0x0000000Du, (unsigned int)ext_821C4AD8,
+    0x0000000Eu, (unsigned int)ext_821C4AC8,
+    0x0000000Fu, (unsigned int)ext_821C4AB0,
+    0x00000010u, (unsigned int)ext_821C4A98,
+    0x00000011u, (unsigned int)ext_821C43D0,
+    0x00000012u, (unsigned int)ext_821C43BC,
+    0x00000013u, (unsigned int)ext_821C43A8,
+    0x00000014u, (unsigned int)ext_821C4A84,
+    0x00000015u, (unsigned int)ext_821C4A70,
+    0x00000016u, (unsigned int)ext_821C4A58,
+    0x00000017u, (unsigned int)ext_821C4A48,
+    0x00000018u, (unsigned int)ext_821C4A3C,
+    0x00000019u, (unsigned int)ext_821C4370,
+    0x0000001Au, (unsigned int)ext_821C4A28,
+    0x0000001Bu, (unsigned int)ext_821C4A18,
+    0x0000001Cu, (unsigned int)ext_821C4A08,
+    0x0000001Du, (unsigned int)ext_821C49F4,
+    0x0000001Eu, (unsigned int)ext_821C49E8,
+    0x0000001Fu, (unsigned int)ext_821C49D4,
+    0x00000020u, (unsigned int)ext_821C49BC,
+    0x00000021u, (unsigned int)ext_821C49A0,
+    0x00000022u, (unsigned int)ext_821C498C,
+    0x00000023u, (unsigned int)ext_821C4350,
+    0x00000024u, (unsigned int)ext_821C497C,
+    0x00000025u, (unsigned int)ext_821C4960,
+    0x00000026u, (unsigned int)ext_821C494C,
+    0x00000027u, (unsigned int)ext_821C4938,
+    0x00000028u, (unsigned int)ext_821C492C,
+    0x00000029u, (unsigned int)ext_821C491C,
+    0x0000002Au, (unsigned int)ext_821C490C,
+    0x0000002Bu, (unsigned int)ext_821C48F0,
+    0x0000002Cu, (unsigned int)ext_821C48D4,
+    0x0000002Du, (unsigned int)ext_821C48B8,
+    0x0000002Eu, (unsigned int)ext_821C489C,
+    0x0000002Fu, (unsigned int)ext_821C4880,
+    0x00000030u, (unsigned int)ext_821C4868,
+    0x00000031u, (unsigned int)ext_821C4850,
+    0x00000032u, (unsigned int)ext_821C43D8,
+    0x00000033u, (unsigned int)ext_821C4830,
+    0x00000034u, (unsigned int)ext_821C481C,
+    0x00000035u, (unsigned int)ext_821C4808,
+    0x00000036u, (unsigned int)ext_821C47FC,
+    0x00000037u, (unsigned int)ext_821C47E8,
+    0x00000038u, (unsigned int)ext_821C47D8,
+    0x00000039u, (unsigned int)ext_821C4304,
+    0x0000003Au, (unsigned int)ext_821C47C4,
+    0x0000003Bu, (unsigned int)ext_821C47AC,
+    0x0000003Cu, (unsigned int)ext_821C4788,
+    0x0000003Du, (unsigned int)ext_821C4770,
+    0x0000003Eu, (unsigned int)ext_821C4750,
+    0x0000003Fu, (unsigned int)ext_821C4734,
+    0x00000040u, (unsigned int)ext_821C4724,
+    0x00000041u, (unsigned int)ext_821C470C,
+    0x00000042u, (unsigned int)ext_821C46F8,
+    0x00000043u, (unsigned int)ext_821C46E8,
+    0x00000044u, (unsigned int)ext_821C46D4,
+    0x00000045u, (unsigned int)ext_821C46C8,
+    0x00000046u, (unsigned int)ext_821C46B8,
+    0x00000047u, (unsigned int)ext_821C46A4,
+    0x00000048u, (unsigned int)ext_821C4698,
+    0x00000049u, (unsigned int)ext_821C4680,
+    0x0000004Au, (unsigned int)ext_821C4670,
+    0x0000004Bu, (unsigned int)ext_821C465C,
+    0x0000004Cu, (unsigned int)ext_821C464C,
+    0x0000004Du, (unsigned int)ext_821C4640,
+    0x0000004Eu, (unsigned int)ext_821C4630,
+    0x0000004Fu, (unsigned int)ext_821C461C,
+    0x00000050u, (unsigned int)ext_821C4610,
+    0x00000051u, (unsigned int)ext_821C4600,
+    0x00000052u, (unsigned int)ext_821C45F0,
+    0x00000053u, (unsigned int)ext_821C45DC,
+    0x00000054u, (unsigned int)ext_821C45CC,
+    0x00000055u, (unsigned int)ext_821C45C0,
+    0x00000056u, (unsigned int)ext_821C45B4,
+    0x00000057u, (unsigned int)ext_821C4598,
+    0x00000058u, (unsigned int)ext_821C4598,
+    0x00000000u, (unsigned int)ext_821C4568,
+    0x00000001u, (unsigned int)ext_821C455C,
+    0x00000002u, (unsigned int)lbl_821C4554,
+    0x00000003u, (unsigned int)ext_821C4540,
+    0x00000004u, (unsigned int)ext_821C452C,
+    0x00000005u, (unsigned int)ext_821C4520,
+    0x00000006u, (unsigned int)ext_821C4514,
+    0x00000007u, (unsigned int)ext_821C4508,
+    0x00000008u, (unsigned int)ext_821C44FC,
+    0x00000009u, (unsigned int)ext_821C44E8,
+    0x0000000Au, (unsigned int)ext_821C44E0,
+    0x0000000Bu, (unsigned int)ext_821C44C8,
+    0x0000000Cu, (unsigned int)ext_821C44B8,
+    0x0000000Du, (unsigned int)lbl_821C44AC,
+    0x0000000Eu, (unsigned int)ext_821C4490,
+    0x0000000Fu, (unsigned int)ext_821C446C,
+    0x00000010u, (unsigned int)ext_821C444C,
+    0x00000011u, (unsigned int)ext_821C4428,
+    0x00000012u, (unsigned int)ext_821C4414,
+    0x00000013u, (unsigned int)ext_821C43F4,
+    0x00000014u, (unsigned int)ext_821C43D8,
+    0x00000015u, (unsigned int)ext_821C43D0,
+    0x00000016u, (unsigned int)ext_821C43BC,
+    0x00000017u, (unsigned int)ext_821C43A8,
+    0x00000018u, (unsigned int)ext_821C4390,
+    0x00000019u, (unsigned int)ext_821C4384,
+    0x0000001Au, (unsigned int)ext_821C4370,
+    0x0000001Bu, (unsigned int)ext_821C435C,
+    0x0000001Cu, (unsigned int)ext_821C4350,
+    0x0000001Du, (unsigned int)ext_821C4344,
+    0x0000001Eu, (unsigned int)ext_821C4338,
+    0x0000001Fu, (unsigned int)ext_821C4324,
+    0x00000020u, (unsigned int)ext_821C4314,
+    0x00000021u, (unsigned int)ext_821C4304,
+    0x00000022u, (unsigned int)ext_821C42F4,
+    0x3F800000u, 0x00000000u,
+    0x00000000u, 0x00000000u,
+};

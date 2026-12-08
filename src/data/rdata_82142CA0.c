@@ -1,0 +1,29 @@
+const unsigned char lbl_82142CA0[4] = {
+    0x35, 0x86, 0x37, 0xBE,
+};
+
+const unsigned char lbl_82142CA4[4] = {
+    0x4B, 0x18, 0x96, 0x80,
+};
+
+const unsigned char lbl_82142CA8[4] = {
+    0x56, 0xB5, 0xE6, 0x21,
+};
+
+const char sym_82142CAC[15] = "TtGJK Ray Cast";
+
+__declspec(align(2)) const unsigned char lbl_82142CBC[4] = {
+    0x30, 0x89, 0x70, 0x5F,
+};
+
+const unsigned char lbl_82142CC0[4] = {
+    0x3C, 0xF9, 0x8A, 0xE8,
+};
+
+const unsigned char lbl_82142CC4[8] = {
+    0x44, 0x03, 0x80, 0x00, 0x33, 0xD6, 0xBF, 0x95,
+};
+
+const unsigned char lbl_82142CCC[4] = {
+    0x43, 0xA0, 0x80, 0x00,
+};

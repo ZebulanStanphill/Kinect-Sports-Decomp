@@ -1,0 +1,19 @@
+extern void fn_82E4E160(void);
+
+const unsigned char sym_82153C40[35] = {
+    0x53, 0x6F, 0x66, 0x74, 0x77, 0x61, 0x72, 0x65, 0x5C, 0x4D, 0x69, 0x63,
+    0x72, 0x6F, 0x73, 0x6F, 0x66, 0x74, 0x5C, 0x53, 0x63, 0x72, 0x75, 0x6E,
+    0x63, 0x68, 0x5C, 0x57, 0x4D, 0x56, 0x69, 0x64, 0x65, 0x6F, 0x00,
+};
+
+__declspec(align(2)) const void *const lbl_82153C64[1] = {
+    (const void *)fn_82E4E160,
+};
+
+const char sym_82153C68[18] = "Force Pixel Shift";
+
+__declspec(align(4)) const char sym_82153C7C[19] = "Auto B Frame Level";
+
+__declspec(align(2)) const char sym_82153C90[22] = "Force Encoding Height";
+
+__declspec(align(4)) const char sym_82153CA8[21] = "Force Encoding Width";

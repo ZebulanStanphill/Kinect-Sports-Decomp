@@ -1,0 +1,37 @@
+extern void fn_8269AB20(void);
+extern void fn_826D61A8(void);
+extern void fn_826D6628(void);
+extern void fn_826F33A0(void);
+extern void fn_82717110(void);
+extern void fn_827597B8(void);
+extern void fn_827597C0(void);
+
+const void *const lbl_820145DC[7] = {
+    (const void *)fn_826D61A8, (const void *)fn_826D6628,
+    (const void *)fn_826F33A0, (const void *)fn_82717110,
+    (const void *)fn_827597B8, (const void *)fn_827597C0,
+    (const void *)fn_8269AB20,
+};
+
+const unsigned char lbl_820145F8[4] = {
+    0x47, 0x7F, 0xFF, 0x00,
+};
+
+const unsigned char lbl_820145FC[4] = {
+    0x40, 0x0A, 0xE1, 0x48,
+};
+
+const char sym_82014600[26] = "Failed to create gradient";
+
+__declspec(align(4)) const unsigned char sym_8201461C[19] = {
+    0x20, 0x20, 0x42, 0x69, 0x74, 0x6D, 0x61, 0x70, 0x43, 0x68, 0x61, 0x72,
+    0x20, 0x3D, 0x20, 0x25, 0x64, 0x0A, 0x00,
+};
+
+__declspec(align(2)) const unsigned char sym_82014630[32] = {
+    0x20, 0x20, 0x67, 0x72, 0x61, 0x64, 0x69, 0x65, 0x6E, 0x74, 0x73, 0x3A,
+    0x20, 0x6E, 0x75, 0x6D, 0x47, 0x72, 0x61, 0x64, 0x69, 0x65, 0x6E, 0x74,
+    0x73, 0x20, 0x3D, 0x20, 0x25, 0x64, 0x0A, 0x00,
+};
+
+const char sym_82014650[10] = "  color: ";

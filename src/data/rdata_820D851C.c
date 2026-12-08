@@ -1,0 +1,17 @@
+const char sym_820D851C[6] = "fetch";
+
+__declspec(align(4)) const unsigned char lbl_820D8524[12] = {
+    0x67, 0x72, 0x61, 0x64, 0x69, 0x65, 0x6E, 0x74, 0x59, 0x00, 0x00, 0x00,
+};
+
+const unsigned char lbl_820D8530[12] = {
+    0x67, 0x72, 0x61, 0x64, 0x69, 0x65, 0x6E, 0x74, 0x58, 0x00, 0x00, 0x00,
+};
+
+const char lbl_820D853C[4] = "lod";
+
+const char sym_820D8540[12] = "prev_scalar";
+
+const char sym_820D854C[3] = "a0";
+
+__declspec(align(2)) const char sym_820D8550[4] = "eM4";

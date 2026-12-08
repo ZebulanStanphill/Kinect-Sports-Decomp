@@ -1,0 +1,21 @@
+extern void fn_82D7EA10(void);
+extern void fn_82EEAF58(void);
+extern void fn_830B3320(void);
+extern void fn_830B3368(void);
+extern void fn_830B3498(void);
+extern void fn_830B3678(void);
+extern void fn_830B4828(void);
+
+const unsigned char lbl_82188088[40] = {
+    0x3F, 0xB1, 0x11, 0x11, 0x20, 0x00, 0x00, 0x00, 0x3F, 0x7F, 0xFF, 0x58,
+    0x3F, 0x7F, 0xFF, 0x58, 0x3F, 0x7F, 0xFF, 0x58, 0x3F, 0x7F, 0xFF, 0x58,
+    0xBF, 0x7F, 0xBE, 0x77, 0xBF, 0x7F, 0xBE, 0x77, 0xBF, 0x7F, 0xBE, 0x77,
+    0xBF, 0x7F, 0xBE, 0x77,
+};
+
+const void *const lbl_821880B0[7] = {
+    (const void *)fn_830B3678, (const void *)fn_830B4828,
+    (const void *)fn_82EEAF58, (const void *)fn_82D7EA10,
+    (const void *)fn_830B3498, (const void *)fn_830B3320,
+    (const void *)fn_830B3368,
+};

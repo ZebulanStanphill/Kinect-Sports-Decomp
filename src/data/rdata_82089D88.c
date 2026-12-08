@@ -1,0 +1,11 @@
+extern void fn_82A4ADB0(void);
+extern void fn_82A4C1B8(void);
+
+const void *const lbl_82089D88[2] = {
+    (const void *)fn_82A4C1B8, (const void *)fn_82A4ADB0,
+};
+
+const unsigned char lbl_82089D90[16] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x46,
+};

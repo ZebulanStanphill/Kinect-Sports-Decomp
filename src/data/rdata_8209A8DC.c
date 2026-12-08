@@ -1,0 +1,26 @@
+const unsigned char lbl_8209A8DC[4] = {
+    0xBF, 0x35, 0x00, 0x00,
+};
+
+const unsigned char lbl_8209A8E0[40] = {
+    0x3F, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04,
+    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x33,
+    0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x3F, 0x00, 0x00, 0x01, 0x3F,
+    0x00, 0x00, 0x06, 0x3F,
+};
+
+const char sym_8209A908[7] = "FT_Pad";
+
+__declspec(align(2)) const char sym_8209A910[7] = "FT_Amc";
+
+__declspec(align(2)) const char sym_8209A918[7] = "FT_Frg";
+
+__declspec(align(2)) const char sym_8209A920[7] = "FT_Cpt";
+
+__declspec(align(2)) const char sym_8209A928[7] = "FT_Ini";
+
+__declspec(align(2)) const char sym_8209A930[13] = "SPE_GetBurst";
+
+__declspec(align(4)) const char sym_8209A940[14] = "SPE_ReadFrame";
+
+__declspec(align(4)) const char sym_8209A950[14] = "SPE_PutPacket";
