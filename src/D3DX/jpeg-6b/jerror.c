@@ -1,158 +1,204 @@
-typedef int boolean;
-typedef unsigned int size_t;
-typedef unsigned char JSAMPLE;
-typedef short JCOEF;
-typedef unsigned int JDIMENSION;
-typedef JSAMPLE *JSAMPROW;
-typedef JSAMPROW *JSAMPARRAY;
-typedef JCOEF JBLOCK[64];
-typedef JBLOCK *JBLOCKROW;
-typedef JBLOCKROW *JBLOCKARRAY;
+/* IJG libjpeg 6b jerror.c (open-source; licence in docs/licenses/): the upstream file as built
+   into D3DX's libjpeg, the game's second libjpeg copy (/O2). Changes:
+   - the include lines point at include/jpeg-6b/ and include/libc/; JPEG_D3DX selects D3DX's build of
+     those headers (boolean is int, jpeg_decompress_struct has one more word, see jpeglib.h)
+   - D3DX's configuration #ifs resolved (unifdef): NEED_SHORT_EXTERNAL_NAMES undefined
+   - D3DX's error_exit and output_message: exit() only reports the return value, and output_message
+     formats the message without printing it
+   - the game's names (fn_ placeholders, and the d3dx_ prefix of this second copy: an invented naming
+     scheme, see docs/licenses/README.md) mapped below */
+#define JPEG_D3DX
+#define emit_message d3dx_emit_message
+#define error_exit d3dx_error_exit
+#define format_message d3dx_format_message
+#define jpeg_destroy d3dx_jpeg_destroy
+#define jpeg_std_error d3dx_jpeg_std_error
+#define jpeg_std_message_table d3dx_jpeg_std_message_table
+#define output_message d3dx_output_message
+#define reset_error_mgr d3dx_reset_error_mgr
 
-struct jpeg_common_struct {
-    struct jpeg_error_mgr *err;
-    struct jpeg_memory_mgr *mem;
-    struct jpeg_progress_mgr *progress;
-    void *client_data;
-    boolean is_decompressor;
-    int global_state;
-};
-typedef struct jpeg_common_struct *j_common_ptr;
+/*
+ * jerror.c
+ *
+ * Copyright (C) 1991-1998, Thomas G. Lane.
+ * This file is part of the Independent JPEG Group's software.
+ * For conditions of distribution and use, see the accompanying README file.
+ *
+ * This file contains simple error-reporting and trace-message routines.
+ * These are suitable for Unix-like systems and others where writing to
+ * stderr is the right thing to do.  Many applications will want to replace
+ * some or all of these routines.
+ *
+ * If you define USE_WINDOWS_MESSAGEBOX in jconfig.h or in the makefile,
+ * you get a Windows-specific hack to display error messages in a dialog box.
+ * It ain't much, but it beats dropping error messages into the bit bucket,
+ * which is what happens to output to stderr under most Windows C compilers.
+ *
+ * These routines are used by both the compression and decompression code.
+ */
 
-struct jpeg_error_mgr {
+/* this is not a core library module, so it doesn't define JPEG_INTERNALS */
+#include "jpeg-6b/jinclude.h"
+#include "jpeg-6b/jpeglib.h"
+#include "jpeg-6b/jversion.h"
+#include "jpeg-6b/jerror.h"
 
-    void (*error_exit)(j_common_ptr cinfo);
+#ifdef USE_WINDOWS_MESSAGEBOX
+#include <windows.h>
+#endif
 
-    void (*emit_message)(j_common_ptr cinfo, int msg_level);
+#ifndef EXIT_FAILURE /* define exit() codes if not provided */
+#define EXIT_FAILURE 1
+#endif
 
-    void (*output_message)(j_common_ptr cinfo);
+/*
+ * Create the message string table.
+ * We do this from the master message list in jerror.h by re-reading
+ * jerror.h with a suitable definition for macro JMESSAGE.
+ * The message table is made an external symbol just in case any applications
+ * want to refer to it directly.
+ */
 
-    void (*format_message)(j_common_ptr cinfo, char *buffer);
+#define JMESSAGE(code, string) string,
 
-    void (*reset_error_mgr)(j_common_ptr cinfo);
+const char *const jpeg_std_message_table[] = {
+#include "jpeg-6b/jerror.h"
+    NULL};
 
-    int msg_code;
+/* D3DX: the function exit() calls to report the program's return value */
+extern void fn_82A1F2B8(const char *format, ...);
 
-    union {
-        int i[8];
-        char s[80];
-    } msg_parm;
+/*
+ * Error exit handler: must not return to caller.
+ *
+ * Applications may override this if they want to get control back after
+ * an error.  Typically one would longjmp somewhere instead of exiting.
+ * The setjmp buffer can be made a private field within an expanded error
+ * handler object.  Note that the info needed to generate an error message
+ * is stored in the error object, so you can generate the message now or
+ * later, at your convenience.
+ * You should make sure that the JPEG object is cleaned up (with jpeg_abort
+ * or jpeg_destroy) at some point.
+ */
 
-    int trace_level;
+METHODDEF(void)
 
-    long num_warnings;
+error_exit(j_common_ptr cinfo)
+{
+    /* Always display the message */
+    (*cinfo->err->output_message)(cinfo);
 
-    const char *const *jpeg_message_table;
-    int last_jpeg_message;
+    /* Let the memory manager delete any temp files before we die */
+    jpeg_destroy(cinfo);
 
-    const char *const *addon_message_table;
-    int first_addon_message;
-    int last_addon_message;
-};
+    /* D3DX: exit(EXIT_FAILURE) only reports the return value */
+    fn_82A1F2B8("[XAPI RETURN VALUE] 1\n");
+}
 
-struct jpeg_progress_mgr {
-    void (*progress_monitor)(j_common_ptr cinfo);
+/*
+ * Actual output of an error or trace message.
+ * Applications may override this method to send JPEG messages somewhere
+ * other than stderr.
+ *
+ * On Windows, printing to stderr is generally completely useless,
+ * so we provide optional code to produce an error-dialog popup.
+ * Most Windows applications will still prefer to override this routine,
+ * but if they don't, it'll do something at least marginally useful.
+ *
+ * NOTE: to use the library in an environment that doesn't support the
+ * C stdio library, you may have to delete the call to fprintf() entirely,
+ * not just not use this routine.
+ */
 
-    long pass_counter;
-    long pass_limit;
-    int completed_passes;
-    int total_passes;
-};
-typedef struct jvirt_sarray_control *jvirt_sarray_ptr;
-typedef struct jvirt_barray_control *jvirt_barray_ptr;
+METHODDEF(void)
 
-struct jpeg_memory_mgr {
+output_message(j_common_ptr cinfo)
+{
+    char buffer[JMSG_LENGTH_MAX];
 
-    void *(*alloc_small)(j_common_ptr cinfo, int pool_id, size_t sizeofobject);
-    void *(*alloc_large)(j_common_ptr cinfo, int pool_id, size_t sizeofobject);
-    JSAMPARRAY (*alloc_sarray)(j_common_ptr cinfo, int pool_id, JDIMENSION samplesperrow, JDIMENSION numrows);
-    JBLOCKARRAY (*alloc_barray)(j_common_ptr cinfo, int pool_id, JDIMENSION blocksperrow, JDIMENSION numrows);
-    jvirt_sarray_ptr (*request_virt_sarray)(j_common_ptr cinfo, int pool_id, boolean pre_zero,
-                                            JDIMENSION samplesperrow, JDIMENSION numrows,
-                                            JDIMENSION maxaccess);
-    jvirt_barray_ptr (*request_virt_barray)(j_common_ptr cinfo, int pool_id, boolean pre_zero,
-                                            JDIMENSION blocksperrow, JDIMENSION numrows,
-                                            JDIMENSION maxaccess);
-    void (*realize_virt_arrays)(j_common_ptr cinfo);
-    JSAMPARRAY (*access_virt_sarray)(j_common_ptr cinfo, jvirt_sarray_ptr ptr, JDIMENSION start_row,
-                                     JDIMENSION num_rows, boolean writable);
-    JBLOCKARRAY (*access_virt_barray)(j_common_ptr cinfo, jvirt_barray_ptr ptr, JDIMENSION start_row,
-                                      JDIMENSION num_rows, boolean writable);
-    void (*free_pool)(j_common_ptr cinfo, int pool_id);
-    void (*self_destruct)(j_common_ptr cinfo);
+    /* Create the message */
+    (*cinfo->err->format_message)(cinfo, buffer);
 
-    long max_memory_to_use;
+    /* D3DX: the message goes nowhere (no fprintf to stderr) */
+}
 
-    long max_alloc_chunk;
-};
+/*
+ * Decide whether to emit a trace or warning message.
+ * msg_level is one of:
+ *   -1: recoverable corrupt-data warning, may want to abort.
+ *    0: important advisory messages (always display to user).
+ *    1: first level of tracing detail.
+ *    2,3,...: successively more detailed tracing messages.
+ * An application might override this method if it wanted to abort on warnings
+ * or change the policy about which messages to display.
+ */
 
-int sprintf(char *b, const char *fmt, ...);
-extern void d3dx_error_exit(void);
-extern void d3dx_output_message(void);
-extern char d3dx_jpeg_std_message_table[];
+METHODDEF(void)
 
-typedef struct S {
-    void *f0, *f4, *f8, *fc, *f10;
-    int f14;
-    char pad[0x68 - 0x18];
-    int f68, f6c;
-    void *f70;
-    int f74, f78, f7c, f80;
-} S;
-
-/* Corresponds to libjpeg 6b jerror.c emit_message (open-source IJG libjpeg 6b). The upstream function with
- * the declarations it uses, preprocessed, symbols renamed to the game's. */
-void d3dx_emit_message(j_common_ptr cinfo, int msg_level)
+emit_message(j_common_ptr cinfo, int msg_level)
 {
     struct jpeg_error_mgr *err = cinfo->err;
 
     if (msg_level < 0) {
-
+        /* It's a warning message.  Since corrupt files may generate many warnings,
+     * the policy implemented here is to show only the first warning,
+     * unless trace_level >= 3.
+     */
         if (err->num_warnings == 0 || err->trace_level >= 3)
             (*err->output_message)(cinfo);
-
+        /* Always count warnings in num_warnings. */
         err->num_warnings++;
     } else {
-
+        /* It's a trace message.  Show it if trace_level >= msg_level. */
         if (err->trace_level >= msg_level)
             (*err->output_message)(cinfo);
     }
 }
 
-/* Corresponds to libjpeg 6b jerror.c format_message (open-source IJG libjpeg 6b), D3DX's copy. Generated from
- * the Scaleform copy's unit: the upstream function with the declarations it uses, preprocessed, symbols
- * renamed to the game's. */
-void d3dx_format_message(j_common_ptr cinfo, char *buffer)
+/*
+ * Format a message string for the most recent JPEG error or message.
+ * The message is stored into buffer, which should be at least JMSG_LENGTH_MAX
+ * characters.  Note that no '\n' character is added to the string.
+ * Few applications should need to override this method.
+ */
+
+METHODDEF(void)
+
+format_message(j_common_ptr cinfo, char *buffer)
 {
     struct jpeg_error_mgr *err = cinfo->err;
     int msg_code = err->msg_code;
-    const char *msgtext = ((void *)0);
+    const char *msgtext = NULL;
     const char *msgptr;
     char ch;
     boolean isstring;
 
+    /* Look up message string in proper table */
     if (msg_code > 0 && msg_code <= err->last_jpeg_message) {
         msgtext = err->jpeg_message_table[msg_code];
-    } else if (err->addon_message_table != ((void *)0) && msg_code >= err->first_addon_message &&
+    } else if (err->addon_message_table != NULL && msg_code >= err->first_addon_message &&
                msg_code <= err->last_addon_message) {
         msgtext = err->addon_message_table[msg_code - err->first_addon_message];
     }
 
-    if (msgtext == ((void *)0)) {
+    /* Defend against bogus message number */
+    if (msgtext == NULL) {
         err->msg_parm.i[0] = msg_code;
         msgtext = err->jpeg_message_table[0];
     }
 
-    isstring = 0;
+    /* Check for string parameter, as indicated by %s in the message text */
+    isstring = FALSE;
     msgptr = msgtext;
     while ((ch = *msgptr++) != '\0') {
         if (ch == '%') {
             if (*msgptr == 's')
-                isstring = 1;
+                isstring = TRUE;
             break;
         }
     }
 
+    /* Format the message into the passed buffer */
     if (isstring)
         sprintf(buffer, msgtext, err->msg_parm.s);
     else
@@ -161,28 +207,54 @@ void d3dx_format_message(j_common_ptr cinfo, char *buffer)
                 err->msg_parm.i[7]);
 }
 
-/* Corresponds to libjpeg 6b jerror.c reset_error_mgr (open-source IJG libjpeg 6b). The upstream function with
- * the declarations it uses, preprocessed, symbols renamed to the game's. */
-void d3dx_reset_error_mgr(j_common_ptr cinfo)
+/*
+ * Reset error state variables at start of a new image.
+ * This is called during compression startup to reset trace/error
+ * processing to default state, without losing any application-specific
+ * method pointers.  An application might possibly want to override
+ * this method if it has additional error processing state.
+ */
+
+METHODDEF(void)
+
+reset_error_mgr(j_common_ptr cinfo)
 {
     cinfo->err->num_warnings = 0;
-
-    cinfo->err->msg_code = 0;
+    /* trace_level is not reset since it is an application-supplied parameter */
+    cinfo->err->msg_code = 0; /* may be useful as a flag for "no error" */
 }
 
-void d3dx_jpeg_std_error(S *p)
+/*
+ * Fill in the standard error-handling methods in a jpeg_error_mgr object.
+ * Typical call is:
+ *	struct jpeg_compress_struct cinfo;
+ *	struct jpeg_error_mgr err;
+ *
+ *	cinfo.err = jpeg_std_error(&err);
+ * after which the application may override some of the methods.
+ */
+
+GLOBAL(struct jpeg_error_mgr *)
+
+jpeg_std_error(struct jpeg_error_mgr *err)
 {
-    p->f0 = (void *)d3dx_error_exit;
-    p->f4 = (void *)d3dx_emit_message;
-    p->f8 = (void *)d3dx_output_message;
-    p->fc = (void *)d3dx_format_message;
-    p->f10 = (void *)d3dx_reset_error_mgr;
-    p->f68 = 0;
-    p->f70 = d3dx_jpeg_std_message_table;
-    p->f6c = 0;
-    p->f14 = 0;
-    p->f74 = 0x7b;
-    p->f78 = 0;
-    p->f7c = 0;
-    p->f80 = 0;
+    err->error_exit = error_exit;
+    err->emit_message = emit_message;
+    err->output_message = output_message;
+    err->format_message = format_message;
+    err->reset_error_mgr = reset_error_mgr;
+
+    err->trace_level = 0;  /* default = no tracing */
+    err->num_warnings = 0; /* no warnings emitted yet */
+    err->msg_code = 0;     /* may be useful as a flag for "no error" */
+
+    /* Initialize message table pointers */
+    err->jpeg_message_table = jpeg_std_message_table;
+    err->last_jpeg_message = (int)JMSG_LASTMSGCODE - 1;
+
+    err->addon_message_table = NULL;
+    err->first_addon_message = 0; /* for safety */
+    err->last_addon_message = 0;
+
+    return err;
 }

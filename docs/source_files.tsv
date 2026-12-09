@@ -428,7 +428,7 @@ address	function	unit	original_file	evidence
 0x829B5C58	d3dx_alloc_large	D3DX/jpeg-6b/jmemmgr.c	D3DX/jpeg-6b/jmemmgr.c	upstream
 0x829B5D78	d3dx_alloc_sarray	D3DX/jpeg-6b/jmemmgr.c	D3DX/jpeg-6b/jmemmgr.c	upstream
 0x829B5E58	d3dx_alloc_barray	D3DX/jpeg-6b/jmemmgr.c	D3DX/jpeg-6b/jmemmgr.c	upstream
-0x829B6D10	d3dx_jpeg_destroy	D3DX/jpeg-6b/jcomapi/func_829B6D10.c	D3DX/jpeg-6b/jcomapi.c	upstream
+0x829B6D10	d3dx_jpeg_destroy	D3DX/jpeg-6b/jcomapi.c	D3DX/jpeg-6b/jcomapi.c	upstream
 0x829B7760	d3dx_jdiv_round_up	D3DX/jpeg-6b/jutils.c	D3DX/jpeg-6b/jutils.c	upstream
 0x829B7788	d3dx_jround_up	D3DX/jpeg-6b/jutils.c	D3DX/jpeg-6b/jutils.c	upstream
 0x829B77B8	d3dx_jcopy_sample_rows	D3DX/jpeg-6b/jutils.c	D3DX/jpeg-6b/jutils.c	upstream

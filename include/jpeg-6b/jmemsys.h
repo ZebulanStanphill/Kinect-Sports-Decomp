@@ -113,7 +113,11 @@ EXTERN(long) jpeg_mem_available JPP((j_common_ptr cinfo,
  * are private to the system-dependent backing store routines.
  */
 
+#ifdef JPEG_D3DX		/* D3DX's copy: backing_store_info is 0x218 bytes */
+#define TEMP_NAME_LENGTH   520
+#else
 #define TEMP_NAME_LENGTH   64	/* max length of a temporary file's name */
+#endif
 
 
 #ifdef USE_MSDOS_MEMMGR		/* DOS-specific junk */

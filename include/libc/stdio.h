@@ -15,6 +15,7 @@ FILE *__iob_func(void);
 FILE *fopen(const char *name, const char *mode);
 FILE *fdopen(int fd, const char *mode);
 int fclose(FILE *f);
+FILE *tmpfile(void);
 size_t fread(void *buf, size_t size, size_t count, FILE *f);
 size_t fwrite(const void *buf, size_t size, size_t count, FILE *f);
 int fflush(FILE *f);

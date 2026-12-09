@@ -1,5 +1,5 @@
 unit	original_file	evidence	confidence
-D3DX/jpeg-6b/jcomapi/func_829B6D10.c	D3DX/jpeg-6b/jcomapi.c	upstream	direct
+D3DX/jpeg-6b/jcomapi.c	D3DX/jpeg-6b/jcomapi.c	upstream	direct
 D3DX/jpeg-6b/jerror/func_829ADEA0.c	D3DX/jpeg-6b/jerror.c	upstream	direct
 D3DX/jpeg-6b/jerror/func_829ADF30.c	D3DX/jpeg-6b/jerror.c	between-anchors	strong
 D3DX/jpeg-6b/jerror/func_829AE050.c	D3DX/jpeg-6b/jerror.c	upstream	direct

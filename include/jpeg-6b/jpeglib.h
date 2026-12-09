@@ -487,6 +487,9 @@ struct jpeg_decompress_struct {
    * "while (output_scanline < output_height)".
    */
   JDIMENSION output_scanline;	/* 0 .. output_height-1  */
+#ifdef JPEG_D3DX
+  int d3dx_reserved;		/* D3DX's copy has one more word here (0x90) */
+#endif
 
   /* Current input scan number and number of iMCU rows completed in scan.
    * These indicate the progress of the decompressor input side.
