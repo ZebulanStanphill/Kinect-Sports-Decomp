@@ -119338,128 +119338,9 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist.c:
 	.pdata      start:0x8220E108 end:0x8220E258
 	.text       start:0x82AB4A28 end:0x82AB69F0
 
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB69F0.c:
-	.pdata      start:0x8220E258 end:0x8220E260
-	.text       start:0x82AB69F0 end:0x82AB6BC8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6BC8.c:
-	.pdata      start:0x8220E260 end:0x8220E268
-	.text       start:0x82AB6BC8 end:0x82AB6D9C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6DA0.c:
-	.pdata      start:0x8220E268 end:0x8220E270
-	.text       start:0x82AB6DA0 end:0x82AB6DFC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6E00.c:
-	.pdata      start:0x8220E270 end:0x8220E278
-	.text       start:0x82AB6E00 end:0x82AB6EBC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6EC0.c:
-	.pdata      start:0x8220E278 end:0x8220E280
-	.text       start:0x82AB6EC0 end:0x82AB6F30
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6F30.c:
-	.text       start:0x82AB6F30 end:0x82AB6F54
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6F58.c:
-	.pdata      start:0x8220E280 end:0x8220E288
-	.text       start:0x82AB6F58 end:0x82AB6FB8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB6FB8.c:
-	.pdata      start:0x8220E288 end:0x8220E290
-	.text       start:0x82AB6FB8 end:0x82AB700C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7010.c:
-	.pdata      start:0x8220E290 end:0x8220E298
-	.text       start:0x82AB7010 end:0x82AB7070
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7070.c:
-	.pdata      start:0x8220E298 end:0x8220E2A0
-	.text       start:0x82AB7070 end:0x82AB7198
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7198.c:
-	.pdata      start:0x8220E2A0 end:0x8220E2A8
-	.text       start:0x82AB7198 end:0x82AB71EC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB71F0.c:
-	.pdata      start:0x8220E2A8 end:0x8220E2B0
-	.text       start:0x82AB71F0 end:0x82AB729C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB72A0.c:
-	.pdata      start:0x8220E2B0 end:0x8220E2B8
-	.text       start:0x82AB72A0 end:0x82AB7358
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7358.c:
-	.pdata      start:0x8220E2B8 end:0x8220E2C0
-	.text       start:0x82AB7358 end:0x82AB73AC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB73B0.c:
-	.pdata      start:0x8220E2C0 end:0x8220E2C8
-	.text       start:0x82AB73B0 end:0x82AB74A0
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB74A0.c:
-	.pdata      start:0x8220E2C8 end:0x8220E2D0
-	.text       start:0x82AB74A0 end:0x82AB74F8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB74F8.c:
-	.pdata      start:0x8220E2D0 end:0x8220E2D8
-	.text       start:0x82AB74F8 end:0x82AB754C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7550.c:
-	.pdata      start:0x8220E2D8 end:0x8220E2E0
-	.text       start:0x82AB7550 end:0x82AB7608
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7608.c:
-	.pdata      start:0x8220E2E0 end:0x8220E2E8
-	.text       start:0x82AB7608 end:0x82AB76C0
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB76C0.c:
-	.pdata      start:0x8220E2E8 end:0x8220E2F0
-	.text       start:0x82AB76C0 end:0x82AB7714
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7718.c:
-	.pdata      start:0x8220E2F0 end:0x8220E2F8
-	.text       start:0x82AB7718 end:0x82AB789C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB78A0.c:
-	.pdata      start:0x8220E2F8 end:0x8220E300
-	.text       start:0x82AB78A0 end:0x82AB793C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7940.c:
-	.pdata      start:0x8220E300 end:0x8220E308
-	.text       start:0x82AB7940 end:0x82AB7A58
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7A58.c:
-	.pdata      start:0x8220E308 end:0x8220E310
-	.text       start:0x82AB7A58 end:0x82AB7AAC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7AB0.c:
-	.pdata      start:0x8220E310 end:0x8220E318
-	.text       start:0x82AB7AB0 end:0x82AB7B18
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7B18.c:
-	.pdata      start:0x8220E318 end:0x8220E320
-	.text       start:0x82AB7B18 end:0x82AB7B80
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7B80.c:
-	.pdata      start:0x8220E320 end:0x8220E328
-	.text       start:0x82AB7B80 end:0x82AB7BD8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7BD8.c:
-	.pdata      start:0x8220E328 end:0x8220E330
-	.text       start:0x82AB7BD8 end:0x82AB7C2C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7C30.c:
-	.pdata      start:0x8220E330 end:0x8220E338
-	.text       start:0x82AB7C30 end:0x82AB7CB8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7CB8.c:
-	.pdata      start:0x8220E338 end:0x8220E340
-	.text       start:0x82AB7CB8 end:0x82AB7FD0
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader/func_82AB7FD0.c:
-	.pdata      start:0x8220E340 end:0x8220E348
-	.text       start:0x82AB7FD0 end:0x82AB80B4
+XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledshader.c:
+	.pdata      start:0x8220E258 end:0x8220E348
+	.text       start:0x82AB69F0 end:0x82AB80B4
 
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/internalconstallocator.c:
 	.pdata      start:0x8220E348 end:0x8220E360
@@ -119487,24 +119368,9 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmdevice.c:
 	.pdata      start:0x8220E360 end:0x8220E388
 	.text       start:0x82AB85C8 end:0x82AB8F70
 
-XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject/func_82AB8F70.c:
-	.pdata      start:0x8220E388 end:0x8220E390
-	.text       start:0x82AB8F70 end:0x82AB910C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject/func_82AB9110.c:
-	.text       start:0x82AB9110 end:0x82AB912C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject/func_82AB9130.c:
-	.pdata      start:0x8220E390 end:0x8220E398
-	.text       start:0x82AB9130 end:0x82AB91FC
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject/func_82AB9200.c:
-	.pdata      start:0x8220E398 end:0x8220E3A0
-	.text       start:0x82AB9200 end:0x82AB92B8
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject/func_82AB92B8.c:
-	.pdata      start:0x8220E3A0 end:0x8220E3A8
-	.text       start:0x82AB92B8 end:0x82AB9358
+XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmobject.c:
+	.pdata      start:0x8220E388 end:0x8220E3A8
+	.text       start:0x82AB8F70 end:0x82AB9358
 
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore.c:
 	.pdata      start:0x8220E3A8 end:0x8220E3F8
@@ -123773,39 +123639,9 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlistfactories.c:
 	.pdata      start:0x82210088 end:0x822100E8
 	.text       start:0x82B6B298 end:0x82B6BE30
 
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6BE30.c:
-	.pdata      start:0x822100E8 end:0x822100F0
-	.text       start:0x82B6BE30 end:0x82B6BF80
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6BF80.c:
-	.text       start:0x82B6BF80 end:0x82B6BF94
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6BF98.c:
-	.text       start:0x82B6BF98 end:0x82B6BFA0
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6BFA0.c:
-	.pdata      start:0x822100F0 end:0x822100F8
-	.text       start:0x82B6BFA0 end:0x82B6C14C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6C150.c:
-	.pdata      start:0x822100F8 end:0x82210100
-	.text       start:0x82B6C150 end:0x82B6C280
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6C280.c:
-	.pdata      start:0x82210100 end:0x82210108
-	.text       start:0x82B6C280 end:0x82B6C38C
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6C390.c:
-	.pdata      start:0x82210108 end:0x82210110
-	.text       start:0x82B6C390 end:0x82B6C530
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6C530.c:
-	.pdata      start:0x82210110 end:0x82210118
-	.text       start:0x82B6C530 end:0x82B6C694
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator/func_82B6C698.c:
-	.pdata      start:0x82210118 end:0x82210120
-	.text       start:0x82B6C698 end:0x82B6C7CC
+XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/fetchconstallocator.c:
+	.pdata      start:0x822100E8 end:0x82210120
+	.text       start:0x82B6BE30 end:0x82B6C7CC
 
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilewithqueries/func_82B6C7D0.c:
 	.pdata      start:0x82210120 end:0x82210128
@@ -126102,56 +125938,9 @@ auto_match/func_82BAF5B0.c:
 	.pdata      start:0x82211238 end:0x82211240
 	.text       start:0x82BAF5B0 end:0x82BAF628
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAF628.cpp:
-	.pdata      start:0x82211240 end:0x82211248
-	.text       start:0x82BAF628 end:0x82BAF900
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAF900.cpp:
-	.text       start:0x82BAF900 end:0x82BAFA0C
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFA10.c:
-	.pdata      start:0x82211248 end:0x82211250
-	.text       start:0x82BAFA10 end:0x82BAFA84
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFA88.c:
-	.pdata      start:0x82211250 end:0x82211258
-	.text       start:0x82BAFA88 end:0x82BAFCF8
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFCF8.c:
-	.pdata      start:0x82211258 end:0x82211260
-	.text       start:0x82BAFCF8 end:0x82BAFDBC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFDC0.c:
-	.pdata      start:0x82211260 end:0x82211268
-	.text       start:0x82BAFDC0 end:0x82BAFE44
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFE48.c:
-	.pdata      start:0x82211268 end:0x82211270
-	.text       start:0x82BAFE48 end:0x82BAFE9C
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFEA0.c:
-	.pdata      start:0x82211270 end:0x82211278
-	.text       start:0x82BAFEA0 end:0x82BAFEFC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFF00.cpp:
-	.pdata      start:0x82211278 end:0x82211280
-	.text       start:0x82BAFF00 end:0x82BB0150
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB0150.c:
-	.text       start:0x82BB0150 end:0x82BB016C
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB0170.c:
-	.text       start:0x82BB0170 end:0x82BB018C
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB0190.c:
-	.text       start:0x82BB0190 end:0x82BB01AC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB01B0.c:
-	.text       start:0x82BB01B0 end:0x82BB01C8
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB01C8.c:
-	.pdata      start:0x82211280 end:0x82211288
-	.text       start:0x82BB01C8 end:0x82BB0290
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable.cpp:
+	.pdata      start:0x82211240 end:0x82211288
+	.text       start:0x82BAF628 end:0x82BB0290
 
 auto_match/func_82BB0290.c:
 	.pdata      start:0x82211288 end:0x82211290
