@@ -9,17 +9,16 @@ void fn_82540260(void *, void *);
 void fn_82BFE128(void *, ScaleformMovieView::ScaleformCommand *);
 }
 
-extern "C" void fn_82671E20(ScaleformMovieView *self, void *texture)
-{
-    if (fn_82A1BB18() == lbl_831E7B44) {
-        if (_InterlockedExchangeAdd((long *)((char *)self + 0x104), 0) != 0) {
-            void **current = *(void ***)((char *)self + 0xb8);
-            fn_82540260(texture, current ? *current : 0);
-        }
-    } else if (self->unkE8 == 0) {
-        ScaleformMovieView::ScaleformCommand *command =
-            new ScaleformMovieView::ScaleformCommandSetDrawModelTexturesSetDynamicTexture(
-                &ScaleformMovieView::SharedPtr(self->unk04, self->unk08), texture);
-        fn_82BFE128(*lbl_831E7B40, command);
+extern "C" void fn_82671E20(ScaleformMovieView *self, void *texture) {
+  if (fn_82A1BB18() == lbl_831E7B44) {
+    if (_InterlockedExchangeAdd((long *)((char *)self + 0x104), 0) != 0) {
+      void **current = *(void ***)((char *)self + 0xb8);
+      fn_82540260(texture, current ? *current : 0);
     }
+  } else if (self->unkE8 == 0) {
+    ScaleformMovieView::ScaleformCommand *command = new ScaleformMovieView::
+        ScaleformCommandSetDrawModelTexturesSetDynamicTexture(
+            &ScaleformMovieView::SharedPtr(self->unk04, self->unk08), texture);
+    fn_82BFE128(*lbl_831E7B40, command);
+  }
 }

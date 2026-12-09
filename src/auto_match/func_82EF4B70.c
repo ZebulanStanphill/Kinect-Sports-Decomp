@@ -1,8 +1,7 @@
 extern int fn_82EF49F8();
 extern unsigned int lbl_8202E618[];
 
-int fn_82EF4B70(unsigned short *param_1, unsigned int *param_2)
-{
+int fn_82EF4B70(unsigned short *param_1, unsigned int *param_2) {
   unsigned short *p;
   if (param_1 == 0) {
     param_2[0] = lbl_8202E618[0];

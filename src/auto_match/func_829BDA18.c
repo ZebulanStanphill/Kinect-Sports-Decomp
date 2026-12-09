@@ -36,11 +36,11 @@ typedef struct BrState_829BDA18 {
   Cinfo_829BDA18 *cinfo;
 } BrState_829BDA18;
 
-extern int fn_829BCB40(BrState_829BDA18 *state, int get_buffer, int bits_left, int nbits);
+extern int fn_829BCB40(BrState_829BDA18 *state, int get_buffer, int bits_left,
+                       int nbits);
 extern int fn_829BD4C0(Cinfo_829BDA18 *cinfo);
 
-int fn_829BDA18(Cinfo_829BDA18 *cinfo, JBLOCKROW_829BDA18 *MCU_data)
-{
+int fn_829BDA18(Cinfo_829BDA18 *cinfo, JBLOCKROW_829BDA18 *MCU_data) {
   Entropy_829BDA18 *entropy = cinfo->entropy;
   int p1 = 1 << cinfo->Al;
   int blkn;
