@@ -29,7 +29,6 @@ struct Stroker_8277A4D8 {
 extern "C" void fn_826EBD10(V_826EB760 *a, Point_8277A4D8 *v);
 extern "C" double fn_82F65018(double y, double x);
 extern "C" double fn_82F65E18(double x);
-extern "C" const float lbl_82015458;
 
 static __forceinline void AddVertex_8277A4D8(Outline_8277A4D8 *outline, Point_8277A4D8 *p)
 {
@@ -61,9 +60,9 @@ extern "C" void fn_8277A4D8(Stroker_8277A4D8 *stroker, Outline_8277A4D8 *outline
         AddVertex_8277A4D8(outline, &p);
     } else {
         float start = (float)fn_82F65018(-nx, -ny);
-        float sweep = (lbl_82015458 + start) - start;
-        float step = (float)fn_82F65E18(stroker->halfWidth
-                                         / (outline->tolerance * 0.25f + stroker->halfWidth));
+        float sweep = (3.14159265f + start) - start;
+        float step =
+            (float)fn_82F65E18(stroker->halfWidth / (outline->tolerance * 0.25f + stroker->halfWidth));
         int count;
         int i;
 

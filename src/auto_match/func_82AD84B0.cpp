@@ -1,3 +1,5 @@
+#include "game/Node_82ABE0E8.h"
+
 typedef struct Inst_82AD84B0 Inst_82AD84B0;
 typedef struct Block_82AD84B0 Block_82AD84B0;
 typedef struct Use_82AD84B0 Use_82AD84B0;
@@ -129,19 +131,19 @@ struct Context_82AD84B0 {
     void *freeLists[2]; /* 0x3cc */
 };
 
-extern void fn_82AA6648(ListHead_82AD84B0 *ws, StackChunk_82AD84B0 *chunk, unsigned int size);
-extern __declspec(noreturn) void fn_82AA66A8(Context_82AD84B0 *ctx, int err);
-extern char *fn_82ABDD90(Context_82AD84B0 *ctx, unsigned int op, unsigned int subop, unsigned int count);
-extern int fn_82ABE0E8(Inst_82AD84B0 *inst, Context_82AD84B0 *ctx);
-extern ListHead_82AD84B0 *fn_82ABE250(Context_82AD84B0 *ctx, unsigned int size, int kind);
-extern void fn_82AD7788(Context_82AD84B0 *ctx, Inst_82AD84B0 *inst, ListHead_82AD84B0 *ws);
-extern void fn_82AD7878(Context_82AD84B0 *ctx, Block_82AD84B0 *blk, Block_82AD84B0 *target,
-                        ListHead_82AD84B0 *ws);
-extern void fn_82AD7A50(Context_82AD84B0 *ctx, Block_82AD84B0 *blk, ListHead_82AD84B0 *ws);
-extern void fn_82AD7B20(Context_82AD84B0 *ctx, Block_82AD84B0 *lca, Block_82AD84B0 *blk,
-                        ListHead_82AD84B0 *ws);
-extern unsigned char fn_82B189C0(Context_82AD84B0 *ctx, Block_82AD84B0 *blk);
-extern Block_82AD84B0 *fn_82B8F398(Block_82AD84B0 *a, Block_82AD84B0 *b);
+extern "C" {
+void fn_82AA6648(ListHead_82AD84B0 *ws, StackChunk_82AD84B0 *chunk, unsigned int size);
+__declspec(noreturn) void fn_82AA66A8(Context_82AD84B0 *ctx, int err);
+char *fn_82ABDD90(Context_82AD84B0 *ctx, unsigned int op, unsigned int subop, unsigned int count);
+ListHead_82AD84B0 *fn_82ABE250(Context_82AD84B0 *ctx, unsigned int size, int kind);
+void fn_82AD7788(Context_82AD84B0 *ctx, Inst_82AD84B0 *inst, ListHead_82AD84B0 *ws);
+void fn_82AD7878(Context_82AD84B0 *ctx, Block_82AD84B0 *blk, Block_82AD84B0 *target, ListHead_82AD84B0 *ws);
+void fn_82AD7A50(Context_82AD84B0 *ctx, Block_82AD84B0 *blk, ListHead_82AD84B0 *ws);
+void fn_82AD7B20(Context_82AD84B0 *ctx, Block_82AD84B0 *lca, Block_82AD84B0 *blk, ListHead_82AD84B0 *ws);
+unsigned char fn_82B189C0(Context_82AD84B0 *ctx, Block_82AD84B0 *blk);
+Block_82AD84B0 *fn_82B8F398(Block_82AD84B0 *a, Block_82AD84B0 *b);
+void fn_82AD84B0(Context_82AD84B0 *ctx);
+}
 
 static __forceinline int NotNull_82AD84B0(void *p)
 {
@@ -267,7 +269,7 @@ void fn_82AD84B0(Context_82AD84B0 *ctx)
             Inst_82AD84B0 *last = LastInst_82AD84B0(&blk->list20);
             if (last != 0) {
                 if (IsBranchOp_82AD84B0(last->flags.f.opcode) && !(unsigned char)last->flags.f.mark27) {
-                    int val = fn_82ABE0E8(last, ctx);
+                    int val = ((Node_82ABE0E8 *)last)->GetValue(ctx);
                     if (val == 3 || val == 4) {
                         fn_82AD7788(ctx, last, ws);
                     }
@@ -321,7 +323,7 @@ void fn_82AD84B0(Context_82AD84B0 *ctx)
                         unsigned int cflags = clast->flags.word;
                         if (!(unsigned char)((cflags >> 27) & 1)) {
                             if (IsBranchOp_82AD84B0((cflags >> 7) & 0x7f)) {
-                                int val = fn_82ABE0E8(clast, ctx);
+                                int val = ((Node_82ABE0E8 *)clast)->GetValue(ctx);
                                 if (val == 8 || val == 9) {
                                     break;
                                 }
@@ -416,21 +418,19 @@ void fn_82AD84B0(Context_82AD84B0 *ctx)
         for (blk = NextBlock_82AD84B0(FirstBlockUntag_82AD84B0(ctx)); blk != 0;
              blk = NextBlock_82AD84B0(blk)) {
             ListHead_82AD84B0 *lh;
-            ListHead_82AD84B0 *tmp;
             Inst_82AD84B0 *cur;
             if (blk->list20.first & 1) {
                 if (blk->list18.first & 1) {
-                    tmp = &blk->list10;
                     cur = LastInst_82AD84B0(&blk->list10);
+                    lh = &blk->list10;
                 } else {
-                    tmp = &blk->list18;
                     cur = LastInst_82AD84B0(&blk->list18);
+                    lh = &blk->list18;
                 }
             } else {
-                tmp = &blk->list20;
                 cur = LastInst_82AD84B0(&blk->list20);
+                lh = &blk->list20;
             }
-            lh = tmp;
             if (NotNull_82AD84B0(cur)) {
                 do {
                     if (cur->flags.f.opcode == 0x61) {

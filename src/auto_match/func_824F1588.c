@@ -1,105 +1,95 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* The friend records are 0xc4 bytes apart: the XDK declares them with 4-byte packing. */
+#pragma pack(push, 4)
 
-extern void fn_82522D98();
-extern int fn_82522ED8();
-extern int fn_82A1DD38();
-extern int fn_82A1E988();
-extern int fn_82CE0C20();
-extern int fn_82CE11A0();
-extern unsigned int lbl_821C1A4C;
+typedef struct Friend_824F1588 {
+    unsigned __int64 xuid;    /* 0x0 */
+    unsigned char rest[0xbc]; /* 0x8 */
+} Friend_824F1588;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+#pragma pack(pop)
 
-undefined4 * fn_824F1588(undefined4 *param_1,undefined4 *param_2)
+typedef struct ProfileSetting_824F1588 {
+    unsigned char pad0[0x20];
+    unsigned int cbData; /* 0x20 */
+    void *pbData;        /* 0x24 */
+} ProfileSetting_824F1588;
 
+typedef struct SettingResult_824F1588 {
+    unsigned int count;                /* 0x0 */
+    ProfileSetting_824F1588 *settings; /* 0x4 */
+} SettingResult_824F1588;
+
+typedef struct FriendPictures_824F1588 {
+    void *vtable;           /* 0x0 */
+    int *owner;             /* 0x4 */
+    int ownerValue;         /* 0x8 */
+    int unkC;               /* 0xc */
+    unsigned int count;     /* 0x10 */
+    unsigned char *missing; /* 0x14 */
+    unsigned char *data;    /* 0x18 */
+} FriendPictures_824F1588;
+
+extern char lbl_821C1A4C[];
+extern int fn_82CE0C20(unsigned int userIndex, unsigned int start, unsigned int count, unsigned int *size,
+                       void **enumerator);
+extern int fn_82A1E988(void *enumerator, void *buffer, unsigned int size, unsigned int *count,
+                       void *overlapped);
+extern unsigned int fn_82CE11A0(unsigned int titleId, unsigned int userIndex, unsigned int numXuids,
+                                const unsigned __int64 *xuids, unsigned int numSettings,
+                                const unsigned int *settingIds, unsigned int *resultSize, void *results,
+                                void *overlapped);
+extern void *fn_82522D98(unsigned int size);
+extern void fn_82522ED8(void *memory);
+extern void *XMemCpy(void *dest, const void *src, unsigned long size);
+
+FriendPictures_824F1588 *fn_824F1588(FriendPictures_824F1588 *self, int *owner)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  int iVar4;
-  int lVar5;
-  uint *puVar6;
-  uint uVar7;
-  void *in_stack_ffffff48;
-  uint uStack_60;
-  void *pvStack_5c;
-  undefined4 auStack_58 [4];
-  
-  param_1[1] = param_2;
-  *param_1 = &lbl_821C1A4C;
-  if (param_2 == (undefined4 *)0x0) {
-    param_1[2] = 0;
-  }
-  else {
-    param_1[2] = *param_2;
-  }
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  puVar6 = param_1 + 4;
-  fn_82CE0C20(0,0,10,(int)&uStack_60,(int)&pvStack_5c);
-  if ((pvStack_5c != (void *)0x0) && (uVar1 = (ulonglong)uStack_60, uVar1 != 0)) {
-    fn_82522D98(uVar1);
-    fn_82A1E988(pvStack_5c,(void *)uVar1,uStack_60,puVar6,(void *)0x0);
-    uVar2 = (ulonglong)*puVar6;
-    if (uVar2 != 0) {
-      fn_82522D98(uVar2);
-      param_1[5] = (int)uVar2;
-      uVar2 = (ulonglong)*puVar6 * 1000;
-      fn_82522D98(uVar2);
-      param_1[6] = (int)uVar2;
-      uVar7 = 0;
-      if (*puVar6 != 0) {
-        lVar5 = 0;
-        uVar2 = uVar1;
-        do {
-          *(undefined1 *)(uVar7 + param_1[5]) = 0;
-          auStack_58[0] = 0x63e80044;
-          uStack_60 = 0;
-          fn_82CE11A0(0,0,1,(void *)uVar2,1,auStack_58,&uStack_60,(void *)0x0,in_stack_ffffff48);
-          uVar3 = (ulonglong)uStack_60;
-          if (uVar3 != 0) {
-            fn_82522D98(uVar3);
-            iVar4 = fn_82CE11A0(0,0,1,(void *)uVar2,1,auStack_58,&uStack_60,(void *)uVar3,
-                                in_stack_ffffff48);
-            if (iVar4 == 0) {
-              iVar4 = *(int *)(*(int *)((int)(void *)uVar3 + 4) + 0x24);
-              if (iVar4 == 0) {
-                *(undefined1 *)(uVar7 + param_1[5]) = 1;
-              }
-              else {
-                fn_82A1DD38((ulonglong)(uint)param_1[6] + lVar5,iVar4,1000);
-              }
-            }
-            fn_82522ED8(uVar3);
-          }
-          uVar7 = uVar7 + 1;
-          uVar2 = uVar2 + 0xc4;
-          lVar5 = lVar5 + 1000;
-        } while (uVar7 < *puVar6);
-      }
+    unsigned int size;
+    void *enumerator;
+    unsigned int settingId;
+    Friend_824F1588 *friends;
+    SettingResult_824F1588 *result;
+    unsigned int i;
+    void *picture;
+
+    self->owner = owner;
+    self->vtable = lbl_821C1A4C;
+    if (owner != 0) {
+        self->ownerValue = *owner;
+    } else {
+        self->ownerValue = 0;
     }
-    fn_82522ED8(uVar1);
-  }
-  return param_1;
+    self->unkC = 0;
+    self->count = 0;
+    self->missing = 0;
+    self->data = 0;
+    fn_82CE0C20(0, 0, 10, &size, &enumerator);
+    if (enumerator != 0 && size != 0) {
+        friends = fn_82522D98(size);
+        fn_82A1E988(enumerator, friends, size, &self->count, 0);
+        if (self->count != 0) {
+            self->missing = fn_82522D98(self->count);
+            self->data = fn_82522D98(self->count * 1000);
+            for (i = 0; i < self->count; i++) {
+                self->missing[i] = 0;
+                settingId = 0x63e80044;
+                size = 0;
+                fn_82CE11A0(0, 0, 1, &friends[i].xuid, 1, &settingId, &size, 0, 0);
+                if (size != 0) {
+                    result = fn_82522D98(size);
+                    if (fn_82CE11A0(0, 0, 1, &friends[i].xuid, 1, &settingId, &size, result, 0) == 0) {
+                        picture = result->settings->pbData;
+                        if (picture == 0) {
+                            self->missing[i] = 1;
+                        } else {
+                            XMemCpy(self->data + i * 1000, picture, 1000);
+                        }
+                    }
+                    fn_82522ED8(result);
+                }
+            }
+        }
+        fn_82522ED8(friends);
+    }
+    return self;
 }

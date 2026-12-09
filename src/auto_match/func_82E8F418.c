@@ -11,9 +11,9 @@ typedef struct BmpHdr_82E8F418 {
 } BmpHdr_82E8F418;
 
 typedef struct VtblObj_82E8F418 VtblObj_82E8F418;
+
 typedef struct Vtbl_82E8F418 {
-    void (*fn0)(VtblObj_82E8F418 *self, unsigned char *y, unsigned char *u, unsigned char *v,
-                int zero);
+    void (*fn0)(VtblObj_82E8F418 *self, unsigned char *y, unsigned char *u, unsigned char *v, int zero);
 } Vtbl_82E8F418;
 
 struct VtblObj_82E8F418 {
@@ -156,9 +156,19 @@ typedef struct Enc_82E8F418 {
     VtblObj_82E8F418 *f7b40; /* 0x7b40 */
 } Enc_82E8F418;
 
-extern const double lbl_8215F708;
-extern unsigned char lbl_83188CE8[0x240];
-extern unsigned char lbl_83188F28[0xf8];
+static char *kBitCountFileName = "c:\\test\\bitcount.txt";
+static double kScaleTableA[31] = {0.2098, 0.3353, 0.4475, 0.5535, 0.6638, 0.7752, 0.8844, 1.0,
+                                  1.1031, 1.2231, 1.3559, 1.4902, 1.6319, 1.7741, 1.9226, 2.0851,
+                                  2.2536, 2.4244, 2.6042, 2.7949, 3.0006, 3.1976, 3.4239, 3.6479,
+                                  3.863,  4.1107, 4.3757, 4.6483, 4.931,  5.212,  5.5391};
+static double kScaleTableB[31] = {0.1701, 0.2847, 0.3939, 0.4987, 0.6123, 0.7341, 0.8627, 1.0,
+                                  1.1264, 1.2845, 1.4529, 1.6376, 1.8284, 2.0325, 2.2462, 2.4683,
+                                  2.711,  2.988,  3.2531, 3.5706, 3.878,  4.2505, 4.6425, 5.0813,
+                                  5.5371, 6.0217, 6.5274, 7.0888, 7.7121, 8.3472, 9.0525};
+static double kScaleTableC[31] = {0.2231, 0.3521, 0.4653, 0.5712, 0.6794, 0.7867, 0.8911, 1.0,
+                                  1.0626, 1.2437, 1.4282, 1.6259, 1.8323, 2.0467, 2.2755, 2.5066,
+                                  2.7499, 2.994,  3.2455, 3.5088, 3.8031, 4.0816, 4.3928, 4.6897,
+                                  5.0385, 5.3883, 5.7627, 6.1239, 6.8854, 7.6854, 8.5128};
 
 extern void fn_82E842C8(Enc_82E8F418 *enc, int isKey);
 extern void fn_82E84AB0(Enc_82E8F418 *enc);
@@ -168,14 +178,13 @@ extern void fn_82E8D470(Enc_82E8F418 *enc);
 extern void fn_82E8D828(Enc_82E8F418 *enc, void *dst, BmpHdr_82E8F418 *hdr, int *rect);
 extern void fn_82E99CD0(void *conv, unsigned char *src, unsigned char *dst, int flags, int one);
 extern void *fn_82E99D70(int *status, BmpHdr_82E8F418 *src, BmpHdr_82E8F418 *dst, int a, int flags);
-extern void *fn_82E99EA0(int *status, BmpHdr_82E8F418 *src, BmpHdr_82E8F418 *dst, int a, int b,
-                         int c, int d, int origWidth, int height, int zero, int flags);
-extern void fn_82ED3BC8(VtblObj_82E8F418 *obj, unsigned char *y, unsigned char *u,
-                        unsigned char *v);
+extern void *fn_82E99EA0(int *status, BmpHdr_82E8F418 *src, BmpHdr_82E8F418 *dst, int a, int b, int c, int d,
+                         int origWidth, int height, int zero, int flags);
+extern void fn_82ED3BC8(VtblObj_82E8F418 *obj, unsigned char *y, unsigned char *u, unsigned char *v);
 extern void fn_82ED57E0(Enc_82E8F418 *enc, BmpHdr_82E8F418 *h1, BmpHdr_82E8F418 *h2, void *p5);
 extern void fn_82F00468(Enc_82E8F418 *enc, unsigned char *src, unsigned char *dst, int len);
-extern void fn_82F01F10(Enc_82E8F418 *enc, unsigned char *y, unsigned char *u, unsigned char *v,
-                        int w, int h, int p8);
+extern void fn_82F01F10(Enc_82E8F418 *enc, unsigned char *y, unsigned char *u, unsigned char *v, int w, int h,
+                        int p8);
 extern void fn_82F02390(void *obj, void *p2, int zero, int isCodec8);
 extern void fn_82F023B0(void *obj);
 extern void fn_82F03058(Enc_82E8F418 *enc, BmpHdr_82E8F418 *hdr, int *status);
@@ -183,11 +192,12 @@ extern void fn_82F03C10(Enc_82E8F418 *enc, BmpHdr_82E8F418 *hdr, int *status);
 extern void fn_82F174E0(void *conv);
 extern int fn_82F65350(void);
 
-int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char *srcBuf, void *p5,
-                void *p6, int *rect, int p8, int p9, int p10, int p11, int p12)
+int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char *srcBuf, void *p5, void *p6,
+                int *rect, int p8, int p9, int p10, int p11, int p12)
 {
     int status;
     int lumaSize;
+    int periodic;
 
     if ((enc->f4aa8 == 0 && hdr != 0) || (enc->f4afc == 0 && p5 != 0)) {
         fn_82ED57E0(enc, hdr, hdr, p5);
@@ -198,13 +208,18 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
     fn_82E8D3A8(enc);
 
     enc->f6d40 = p10;
-    enc->f6f50 = (enc->f4f30 != 1) ? p11 : enc->f4f3c;
+    if (enc->f4f30 != 1) {
+        enc->f6f50 = p11;
+    } else {
+        enc->f6f50 = enc->f4f3c;
+    }
     enc->f6f54 = p12;
     if (enc->f1a74 != 0 && enc->f4f30 != 1) {
         enc->f6f50 = fn_82F65350() & 1;
     }
 
-    if (enc->faf0 == 1 && enc->f67c != 0) {
+    periodic = enc->faf0 == 1 && enc->f67c != 0;
+    if (periodic) {
         if (enc->f664 % enc->f660 == 0) {
             enc->f678 = 0;
             enc->f664 = 1;
@@ -221,12 +236,12 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
     if (enc->f6f90 != 0) {
         if (enc->f598 != 0) {
             if (enc->f594 != 0) {
-                enc->f75fc = &lbl_83188CE8[0x50];
+                enc->f75fc = kScaleTableA;
             } else {
-                enc->f75fc = &lbl_83188CE8[0x148];
+                enc->f75fc = kScaleTableB;
             }
         } else {
-            enc->f75fc = lbl_83188F28;
+            enc->f75fc = kScaleTableC;
         }
     }
 
@@ -303,10 +318,9 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
         fn_82E84AB0(enc);
     }
 
-    if (enc->f4b10 == 0 ||
-        (enc->faf0 == 0 && enc->f76c8 != 0 && enc->f77a4 != 0 && enc->f77e8 != 0)) {
-        BmpHdr_82E8F418 *useHdr;
-        if (rect != 0 && (rect[2] - rect[0] <= 0 || rect[3] - rect[1] <= 0)) {
+    if (enc->f4b10 == 0 || (enc->faf0 == 0 && enc->f76c8 != 0 && enc->f77a4 != 0 && enc->f77e8 != 0)) {
+        int emptyRect = rect != 0 && (rect[2] - rect[0] <= 0 || rect[3] - rect[1] <= 0);
+        if (emptyRect) {
             return -2;
         }
         if (hdr->compression != 0x56555949 && hdr->compression != 0x30323449) {
@@ -317,7 +331,7 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
             enc->convHdr.planes = 1;
             enc->convHdr.bitCount = 12;
             enc->convHdr.compression = 0x30323449;
-            enc->convHdr.sizeImage = (hdr->width * hdr->height * 3) / 2;
+            enc->convHdr.sizeImage = (hdr->height * hdr->width * 3) / 2;
             enc->needConv = 1;
             if (enc->convCtx != 0) {
                 fn_82F174E0(enc->convCtx);
@@ -328,14 +342,13 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
                 int origSz = hdr->sizeImage;
                 hdr->width = enc->f7980 / bpp;
                 hdr->sizeImage = (hdr->width * hdr->bitCount * hdr->height) / 8;
-                enc->convCtx = fn_82E99EA0(&status, hdr, &enc->convHdr, 0, 0, 0, 0, origW,
-                                           hdr->height, 0,
+                enc->convCtx = fn_82E99EA0(&status, hdr, &enc->convHdr, 0, 0, 0, 0, origW, hdr->height, 0,
                                            (enc->codec == 8 && enc->f6d40 == 0) ? 2 : 0);
                 hdr->width = origW;
                 hdr->sizeImage = origSz;
             } else {
-                enc->convCtx = fn_82E99D70(&status, hdr, &enc->convHdr, 0,
-                                           (enc->codec == 8 && enc->f6d40 == 0) ? 2 : 0);
+                enc->convCtx =
+                    fn_82E99D70(&status, hdr, &enc->convHdr, 0, (enc->codec == 8 && enc->f6d40 == 0) ? 2 : 0);
             }
             if (status != 0) {
                 if (status == 3 || status == 4 || status == 5) {
@@ -361,8 +374,7 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
     }
 
     if (enc->needConv != 0) {
-        fn_82E99CD0(enc->convCtx, srcBuf, enc->workBuf,
-                    (enc->codec == 8 && enc->f6d40 == 0) ? 2 : 0, 1);
+        fn_82E99CD0(enc->convCtx, srcBuf, enc->workBuf, (enc->codec == 8 && enc->f6d40 == 0) ? 2 : 0, 1);
         enc->curBuf = enc->workBuf;
         if (enc->f5254 != 0) {
             fn_82F00468(enc, enc->curBuf, enc->curBuf, lumaSize);
@@ -395,26 +407,28 @@ int fn_82E8F418(Enc_82E8F418 *enc, void *p2, BmpHdr_82E8F418 *hdr, unsigned char
 
     if ((enc->f64c != 0 && enc->f1c30 != 0) ||
         (enc->faf0 == 0 && enc->f76c8 != 0 && enc->f77a4 != 0 && enc->f77e8 != 0)) {
-        BmpHdr_82E8F418 *useHdr;
         enc->f1c30 = 0;
         fn_82F03058(enc, hdr, &status);
         if (status != 0) {
             return status;
         }
-        fn_82F03C10(enc, enc->needConv != 0 ? &enc->convHdr : hdr, &status);
+        if (enc->needConv != 0) {
+            fn_82F03C10(enc, &enc->convHdr, &status);
+        } else {
+            fn_82F03C10(enc, hdr, &status);
+        }
         if (status != 0) {
             return status;
         }
         if (enc->f64c != 0 && enc->f1c30 != 0) {
-            double scale = lbl_8215F708;
             int v;
             enc->f1d4c = enc->f1d94;
-            v = (int)(scale * (double)enc->f1d4c + 0.5);
+            v = (int)(0.6 * (double)enc->f1d4c + 0.5);
             if (v <= 2) {
                 v = 2;
             }
             enc->f1d50 = v;
-            v = (int)(scale * (double)v + 0.5);
+            v = (int)(0.6 * (double)v + 0.5);
             if (v <= 2) {
                 v = 2;
             }

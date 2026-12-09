@@ -52,7 +52,7 @@ void fn_827463A0(Call_827463A0 *call)
         if (other) {
             Rect_827463A0 bounds = {0.0, 0.0, 0.0, 0.0};
             Value_827463A0 values[4];
-            double height, width, y, x, right, bottom;
+            double height, width, y, x = 0.0, right, bottom;
             double leftEdge;
             double topEdge;
             double rightEdge;

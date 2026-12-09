@@ -40,6 +40,17 @@ struct Item_825D3468 : ItemBase_825D3468, ListNode_825D3468 {
     int pad3c[2];
     int deathCount;           /* 0x44 */
     unsigned char updated[4]; /* 0x48 */
+
+    int TickDeath()
+    {
+        if (deathCount > 0) {
+            if (deathCount == 1) {
+                return 1;
+            }
+            deathCount--;
+        }
+        return 0;
+    }
 };
 
 struct Manager_825D3468 {
@@ -59,16 +70,7 @@ extern "C" void fn_825D3468(Manager_825D3468 *self, float dt, int index)
         int expired;
 
         item = static_cast<Item_825D3468 *>(node);
-        if (item->deathCount > 0) {
-            if (item->deathCount == 1) {
-                expired = 1;
-            } else {
-                item->deathCount--;
-                expired = 0;
-            }
-        } else {
-            expired = 0;
-        }
+        expired = item->TickDeath();
         node = node->next;
         if (expired) {
             item->Destroy(1);

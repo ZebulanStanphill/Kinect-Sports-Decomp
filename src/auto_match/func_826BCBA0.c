@@ -34,7 +34,7 @@ static __forceinline unsigned char IsInfinity(double number, unsigned __int64 en
 char *fn_826BCBA0(void *context, char *buffer, int capacity, int radix, double number)
 {
     const char *format = "%.14g";
-    if (radix < 0) {
+    if (radix <= 0) {
         int precision = radix >= -14 ? -radix : 14;
         radix = 10;
         format = lbl_82008320[precision - 1];

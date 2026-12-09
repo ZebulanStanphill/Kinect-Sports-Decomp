@@ -17,7 +17,7 @@ typedef struct Tree_82C91550 {
 
 typedef struct MvInfo_82C91550 {
     unsigned int pad0 : 28;
-    unsigned int hasCbp : 1; /* bit 28 -> mask 8 */
+    unsigned int hasCbp : 1;  /* bit 28 -> mask 8 */
     unsigned int isIntra : 1; /* bit 29 -> mask 4 */
     unsigned int pad30 : 2;
 } MvInfo_82C91550;
@@ -80,8 +80,9 @@ extern void fn_82C4E5E8(Reader_82C91550 *reader);
 extern void fn_82CA4F48(Mb_82C91550 *mb, int idx, int val);
 extern int fn_82CA6780(Dec_82C91550 *d, Mb_82C91550 *mb);
 extern void fn_82CBC490(Dec_82C91550 *d, void *mvVlc, int arg, MvInfo_82C91550 *mv);
-extern const int lbl_820FDBB8[16];
-extern const int lbl_820FDBF8[16];
+static const int kSubBlkPat8[8] = {0, 1, 2, 3, 1, 2, 3, 0};
+static const int kTtmbTxType[16] = {0, 1, 1, 1, 2, 2, 2, 4, 0, 1, 1, 1, 2, 2, 2, 4};
+static const int kTtmbSubBlkPat[16] = {0, 1, 2, 3, 1, 2, 3, 0, 0, 1, 2, 3, 1, 2, 3, 0};
 
 static __forceinline unsigned int ReadBit1(Reader_82C91550 *reader)
 {
@@ -103,6 +104,7 @@ static __forceinline int DecodeVlc(Reader_82C91550 *reader, const Tree_82C91550 
     const unsigned short *entries;
     unsigned __int64 bits;
     int code;
+    unsigned __int64 v = 0;
 
     if (tree == 0) {
         reader->error = 3;
@@ -121,7 +123,7 @@ static __forceinline int DecodeVlc(Reader_82C91550 *reader, const Tree_82C91550 
             do {
                 const unsigned char *next = reader->next;
                 if (next < reader->end - 4) {
-                    unsigned __int64 v = (unsigned __int64)next[0] << 8;
+                    v = (unsigned __int64)next[0] << 8;
                     v = ((v + next[1]) << 8) + next[2];
                     v = ((v << 8) + next[3]) << 8;
                     v = ((v + next[4]) << 8) + next[5];
@@ -174,7 +176,6 @@ int fn_82C91550(Dec_82C91550 *d, Mb_82C91550 *mb)
         mb->skipped = ReadBit1(d->reader);
     }
 
-    decodeTtmb = 1;
     if (mb->bMode == 1) {
         d->mvInfo[0].hasCbp = 1;
     } else {
@@ -232,9 +233,7 @@ int fn_82C91550(Dec_82C91550 *d, Mb_82C91550 *mb)
             }
         }
         hasAcTable = d->f_18c;
-        if (d->f_14c == 0 || d->mvInfo[0].isIntra) {
-            decodeTtmb = 0;
-        }
+        decodeTtmb = (d->f_14c != 0 && !d->mvInfo[0].isIntra);
         if (d->mvInfo[0].isIntra) {
             mb->acPred = (unsigned char)ReadBit1(d->reader);
         }
@@ -264,8 +263,8 @@ int fn_82C91550(Dec_82C91550 *d, Mb_82C91550 *mb)
                 return 1;
             }
             mb->mbLevelTx = (code < 8);
-            mb->txType = lbl_820FDBB8[code];
-            mb->subblkpat = lbl_820FDBF8[code];
+            mb->txType = kTtmbTxType[code];
+            mb->subblkpat = kTtmbSubBlkPat[code];
             mb->f_4 = 0;
         }
     }

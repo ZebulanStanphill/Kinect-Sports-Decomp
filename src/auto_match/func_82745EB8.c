@@ -45,7 +45,7 @@ void fn_82745EB8(FnCall_82745EB8 *fn)
     unsigned char contains;
     unsigned char *result;
     Value_82745EB8 *value;
-    double x;
+    double x = 0.0;
     double y;
     double width;
     double height;
@@ -92,8 +92,8 @@ void fn_82745EB8(FnCall_82745EB8 *fn)
         other.top = y;
         other.right = x + width;
         other.bottom = y + height;
-        contains = bounds.right >= other.right && bounds.bottom >= other.bottom && bounds.left <= other.left &&
-                   bounds.top <= other.top;
+        contains = bounds.right >= other.right && bounds.bottom >= other.bottom &&
+                   bounds.left <= other.left && bounds.top <= other.top;
     }
     result = fn->result;
     fn_826959C8(result);
