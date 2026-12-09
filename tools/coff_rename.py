@@ -209,11 +209,13 @@ def shift_relocations(data: bytes, shifts: Dict[str, int]) -> bytes:
 
 
 def fold_offset_labels(data, aliases, shifts, layout, symbols):
-    """Keep a local data label at BASE+offset without giving it a separate objdiff symbol.
+    """Keep a local data label at BASE+offset (or BASE-offset) without giving it a separate objdiff symbol.
 
-    Only unreferenced, positive-offset labels inside the same initialized data section
-    qualify. COFF label records retain their index, name, section and value. The linker
-    sees the same data and relocations; objdiff infers the reference from the base symbol.
+    Only unreferenced local labels inside the same initialized data section at the exact offset
+    from their base symbol qualify. Positive offsets become COFF LABEL records; negative offsets
+    (which sit before the anchor) move to IMAGE_SYM_ABSOLUTE (-1) so objdiff does not attribute
+    anchor-relative negative accesses to a preceding local symbol. The data, instruction and
+    relocation bytes stay intact.
     """
     symptr, _, recsize = layout(data)
     big = recsize == 20
@@ -232,7 +234,7 @@ def fold_offset_labels(data, aliases, shifts, layout, symbols):
             continue
         if name not in shifts:
             anchors.setdefault((aliases.get(name, name), sec), set()).add(value)
-        elif cls == 3 and not aux and shifts[name] > 0:
+        elif cls == 3 and not aux and shifts[name] != 0:
             local_labels.append((record, name, sec, value))
     candidates = {}
     for record, name, sec, value in local_labels:
@@ -262,7 +264,10 @@ def fold_offset_labels(data, aliases, shifts, layout, symbols):
             folded.discard(name)
     for record, name in candidates.values():
         if name in folded:
-            out[record + recsize - 2] = 6  # IMAGE_SYM_CLASS_LABEL
+            if shifts[name] > 0:
+                out[record + recsize - 2] = 6  # IMAGE_SYM_CLASS_LABEL
+            else:
+                struct.pack_into("<i" if big else "<h", out, record + 12, -1)  # IMAGE_SYM_ABSOLUTE
     return bytes(out), folded
 
 
