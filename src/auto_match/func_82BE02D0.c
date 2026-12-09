@@ -1,337 +1,297 @@
-typedef unsigned char bool;
-
-
-unsigned __int64
-fn_82BE02D0(unsigned int param_1,unsigned int param_2,unsigned int *param_3,unsigned int *param_4,unsigned int *param_5)
-
+/* Bitrate table lookup: for a codec mode and a bitrate in bits per second, returns a rate
+   class and a table index, plus the bits in one 20 ms frame (bitrate / 50). 0 on success,
+   3 for a bitrate the mode does not support, 6 for an unknown mode. */
+int fn_82BE02D0(unsigned int mode, unsigned int bitrate, int *outClass, int *outIndex,
+                unsigned int *outFrameBits)
 {
-  bool bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  
-  if (param_1 == 0) {
-    uVar2 = 0xe;
-    uVar3 = 0;
-    goto LAB_82be07f8;
-  }
-  if (param_1 == 1) {
-    uVar2 = 0xe;
-    if (param_2 != 16000) {
-      if (param_2 == 24000) goto LAB_82be03ac;
-      bVar1 = param_2 == 32000;
-      uVar2 = 0xe;
-LAB_82be07dc:
-      if (!bVar1) {
-        return 3;
-      }
-      goto LAB_82be03e8;
-    }
-  }
-  else {
-    if (2 < param_1) {
-      if (param_1 != 3) {
-        return 6;
-      }
-      uVar3 = 0x32;
-      if (0x5140 < param_2) {
-        if (param_2 < 0x68b1) {
-          if (param_2 == 0x68b0) {
-            uVar2 = 0x1a;
-            uVar3 = 0x2f;
-          }
-          else if (param_2 < 0x5dc1) {
-            if (param_2 == 24000) {
-              uVar2 = 0x18;
-              uVar3 = 7;
-            }
-            else if (param_2 == 0x52d0) {
-              uVar2 = 0x14;
-              uVar3 = 0x24;
-            }
-            else if (param_2 == 0x5460) {
-              uVar2 = 0x16;
-              uVar3 = 6;
-            }
-            else if (param_2 == 22000) {
-              uVar2 = 0x16;
-              uVar3 = 0x25;
-            }
-            else if (param_2 == 0x5780) {
-              uVar2 = 0x16;
-              uVar3 = 0x26;
-            }
-            else if (param_2 == 0x5910) {
-              uVar2 = 0x16;
-              uVar3 = 0x27;
-            }
-            else if (param_2 == 0x5aa0) {
-              uVar2 = 0x16;
-              uVar3 = 0x28;
-            }
-            else {
-              if (param_2 != 0x5c30) {
-                return 3;
-              }
-              uVar2 = 0x16;
-              uVar3 = 0x29;
-            }
-          }
-          else if (param_2 == 0x5f50) {
-            uVar2 = 0x18;
-            uVar3 = 0x2a;
-          }
-          else if (param_2 == 0x60e0) {
-            uVar2 = 0x18;
-            uVar3 = 0x2b;
-          }
-          else if (param_2 == 0x6270) {
-            uVar2 = 0x18;
-            uVar3 = 0x2c;
-          }
-          else if (param_2 == 0x6400) {
-            uVar2 = 0x18;
-            uVar3 = 0x2d;
-          }
-          else if (param_2 == 26000) {
-            uVar2 = 0x18;
-            uVar3 = 0x2e;
-          }
-          else {
-            if (param_2 != 0x6720) {
-              return 3;
-            }
-            uVar2 = 0x1a;
-            uVar3 = 8;
-          }
-        }
-        else if (param_2 < 0x73a1) {
-          if (param_2 == 0x73a0) {
-            uVar2 = 0x1c;
-            uVar3 = 0x35;
-          }
-          else if (param_2 == 0x6a40) {
-            uVar2 = 0x1a;
-            uVar3 = 0x30;
-          }
-          else if (param_2 == 0x6bd0) {
-            uVar2 = 0x1a;
-            uVar3 = 0x31;
-          }
-          else if (param_2 == 28000) {
-            uVar2 = 0x1a;
-          }
-          else if (param_2 == 0x6ef0) {
-            uVar2 = 0x1a;
-            uVar3 = 0x33;
-          }
-          else if (param_2 == 0x7080) {
-            uVar2 = 0x1c;
-            uVar3 = 9;
-          }
-          else {
-            if (param_2 != 0x7210) {
-              return 3;
-            }
-            uVar2 = 0x1c;
-            uVar3 = 0x34;
-          }
-        }
-        else if (param_2 == 30000) {
-          uVar2 = 0x1c;
-          uVar3 = 0x36;
-        }
-        else if (param_2 == 0x76c0) {
-          uVar2 = 0x1c;
-          uVar3 = 0x37;
-        }
-        else if (param_2 == 0x7850) {
-          uVar2 = 0x1c;
-          uVar3 = 0x38;
-        }
-        else if (param_2 == 0x79e0) {
-          uVar2 = 0x1c;
-          uVar3 = 10;
-        }
-        else if (param_2 == 0x7b70) {
-          uVar2 = 0x1c;
-          uVar3 = 0x39;
-        }
-        else {
-          if (param_2 != 32000) {
-            return 3;
-          }
-          uVar2 = 0x1c;
-          uVar3 = 0x3a;
-        }
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 0x5140) {
-        uVar2 = 0x14;
-        uVar3 = 0x23;
-        goto LAB_82be07f8;
-      }
-      if (0x39d0 < param_2) {
-        if (param_2 < 0x4651) {
-          if (param_2 == 18000) {
-            uVar2 = 0x12;
-            uVar3 = 0x1d;
-          }
-          else if (param_2 == 0x3b60) {
-            uVar2 = 0x10;
-            uVar3 = 0x17;
-          }
-          else if (param_2 == 0x3cf0) {
-            uVar2 = 0x10;
-            uVar3 = 0x18;
-          }
-          else if (param_2 == 16000) {
-            uVar2 = 0x10;
-            uVar3 = 0x19;
-          }
-          else if (param_2 == 0x4010) {
-            uVar2 = 0x10;
-            uVar3 = 0x1a;
-          }
-          else if (param_2 == 0x41a0) {
-            uVar2 = 0x12;
-            uVar3 = 4;
-          }
-          else if (param_2 == 0x4330) {
-            uVar2 = 0x12;
-            uVar3 = 0x1b;
-          }
-          else {
-            if (param_2 != 0x44c0) {
-              return 3;
-            }
-            uVar2 = 0x12;
-            uVar3 = 0x1c;
-          }
-        }
-        else if (param_2 == 0x47e0) {
-          uVar2 = 0x12;
-          uVar3 = 0x1e;
-        }
-        else if (param_2 == 0x4970) {
-          uVar2 = 0x12;
-          uVar3 = 0x1f;
-        }
-        else if (param_2 == 0x4b00) {
-          uVar2 = 0x14;
-          uVar3 = 5;
-        }
-        else if (param_2 == 0x4c90) {
-          uVar2 = 0x14;
-          uVar3 = 0x20;
-        }
-        else if (param_2 == 20000) {
-          uVar2 = 0x14;
-          uVar3 = 0x21;
-        }
-        else {
-          if (param_2 != 0x4fb0) {
-            return 3;
-          }
-          uVar2 = 0x14;
-          uVar3 = 0x22;
-        }
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 0x39d0) {
-        uVar2 = 0x10;
-        uVar3 = 0x16;
-        goto LAB_82be07f8;
-      }
-      if (param_2 < 0x2ee1) {
-        if (param_2 == 12000) {
-          uVar2 = 0xc;
-          goto LAB_82be03ac;
-        }
-        if (param_2 == 0x2260) {
-          uVar2 = 0xc;
-          uVar3 = 0x3b;
-          goto LAB_82be07f8;
-        }
-        if (param_2 != 0x2580) {
-          if (param_2 == 10000) {
-            uVar2 = 0xc;
-            uVar3 = 0xc;
-          }
-          else if (param_2 == 0x28a0) {
-            uVar2 = 0xc;
-            uVar3 = 0xd;
-          }
-          else if (param_2 == 0x2a30) {
-            uVar2 = 0xc;
-            uVar3 = 0xe;
-          }
-          else if (param_2 == 0x2bc0) {
-            uVar2 = 0xc;
-            uVar3 = 0xf;
-          }
-          else {
-            if (param_2 != 0x2d50) {
-              return 3;
-            }
-            uVar2 = 0xc;
-            uVar3 = 0x10;
-          }
-          goto LAB_82be07f8;
-        }
-        uVar2 = 0xc;
-        goto LAB_82be0394;
-      }
-      if (param_2 == 0x3070) {
-        uVar2 = 0xc;
-        uVar3 = 0x11;
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 0x3200) {
-        uVar2 = 0xc;
-        uVar3 = 0x12;
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 0x3390) {
-        uVar2 = 0xc;
-        uVar3 = 0x13;
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 0x3520) {
-        uVar2 = 0xc;
-        uVar3 = 0x14;
-        goto LAB_82be07f8;
-      }
-      if (param_2 == 14000) {
-        uVar2 = 0xc;
-        uVar3 = 0x15;
-        goto LAB_82be07f8;
-      }
-      if (param_2 != 0x3840) {
-        return 3;
-      }
-      uVar2 = 0x10;
-LAB_82be03e8:
-      uVar3 = 3;
-      goto LAB_82be07f8;
-    }
-    uVar2 = 0x1c;
-    if (param_2 != 24000) {
-      if (param_2 != 32000) {
-        bVar1 = param_2 == 48000;
-        uVar2 = 0x1c;
-        goto LAB_82be07dc;
-      }
-LAB_82be03ac:
-      uVar3 = 2;
-      goto LAB_82be07f8;
-    }
-  }
-LAB_82be0394:
-  uVar3 = 1;
-LAB_82be07f8:
-  *param_3 = uVar2;
-  *param_4 = uVar3;
-  *param_5 = param_2 / 0x32;
-  return 0;
-}
+    int rateClass;
+    int index;
+    unsigned int frameBits;
 
+    switch (mode) {
+    case 0:
+        rateClass = 14;
+        index = 0;
+        frameBits = bitrate / 50;
+        break;
+    case 1:
+        frameBits = bitrate / 50;
+        rateClass = 14;
+        switch (bitrate) {
+        case 16000:
+            index = 1;
+            break;
+        case 24000:
+            index = 2;
+            break;
+        case 32000:
+            index = 3;
+            break;
+        default:
+            return 3;
+        }
+        break;
+    case 2:
+        frameBits = bitrate / 50;
+        rateClass = 28;
+        switch (bitrate) {
+        case 24000:
+            index = 1;
+            break;
+        case 32000:
+            index = 2;
+            break;
+        case 48000:
+            index = 3;
+            break;
+        default:
+            return 3;
+        }
+        break;
+    case 3:
+        frameBits = bitrate / 50;
+        switch (bitrate) {
+        case 8800:
+            rateClass = 12;
+            index = 59;
+            break;
+        case 9600:
+            rateClass = 12;
+            index = 1;
+            break;
+        case 10000:
+            rateClass = 12;
+            index = 12;
+            break;
+        case 10400:
+            rateClass = 12;
+            index = 13;
+            break;
+        case 10800:
+            rateClass = 12;
+            index = 14;
+            break;
+        case 11200:
+            rateClass = 12;
+            index = 15;
+            break;
+        case 11600:
+            rateClass = 12;
+            index = 16;
+            break;
+        case 12000:
+            rateClass = 12;
+            index = 2;
+            break;
+        case 12400:
+            rateClass = 12;
+            index = 17;
+            break;
+        case 12800:
+            rateClass = 12;
+            index = 18;
+            break;
+        case 13200:
+            rateClass = 12;
+            index = 19;
+            break;
+        case 13600:
+            rateClass = 12;
+            index = 20;
+            break;
+        case 14000:
+            rateClass = 12;
+            index = 21;
+            break;
+        case 14400:
+            rateClass = 16;
+            index = 3;
+            break;
+        case 14800:
+            rateClass = 16;
+            index = 22;
+            break;
+        case 15200:
+            rateClass = 16;
+            index = 23;
+            break;
+        case 15600:
+            rateClass = 16;
+            index = 24;
+            break;
+        case 16000:
+            rateClass = 16;
+            index = 25;
+            break;
+        case 16400:
+            rateClass = 16;
+            index = 26;
+            break;
+        case 16800:
+            rateClass = 18;
+            index = 4;
+            break;
+        case 17200:
+            rateClass = 18;
+            index = 27;
+            break;
+        case 17600:
+            rateClass = 18;
+            index = 28;
+            break;
+        case 18000:
+            rateClass = 18;
+            index = 29;
+            break;
+        case 18400:
+            rateClass = 18;
+            index = 30;
+            break;
+        case 18800:
+            rateClass = 18;
+            index = 31;
+            break;
+        case 19200:
+            rateClass = 20;
+            index = 5;
+            break;
+        case 19600:
+            rateClass = 20;
+            index = 32;
+            break;
+        case 20000:
+            rateClass = 20;
+            index = 33;
+            break;
+        case 20400:
+            rateClass = 20;
+            index = 34;
+            break;
+        case 20800:
+            rateClass = 20;
+            index = 35;
+            break;
+        case 21200:
+            rateClass = 20;
+            index = 36;
+            break;
+        case 21600:
+            rateClass = 22;
+            index = 6;
+            break;
+        case 22000:
+            rateClass = 22;
+            index = 37;
+            break;
+        case 22400:
+            rateClass = 22;
+            index = 38;
+            break;
+        case 22800:
+            rateClass = 22;
+            index = 39;
+            break;
+        case 23200:
+            rateClass = 22;
+            index = 40;
+            break;
+        case 23600:
+            rateClass = 22;
+            index = 41;
+            break;
+        case 24000:
+            rateClass = 24;
+            index = 7;
+            break;
+        case 24400:
+            rateClass = 24;
+            index = 42;
+            break;
+        case 24800:
+            rateClass = 24;
+            index = 43;
+            break;
+        case 25200:
+            rateClass = 24;
+            index = 44;
+            break;
+        case 25600:
+            rateClass = 24;
+            index = 45;
+            break;
+        case 26000:
+            rateClass = 24;
+            index = 46;
+            break;
+        case 26400:
+            rateClass = 26;
+            index = 8;
+            break;
+        case 26800:
+            rateClass = 26;
+            index = 47;
+            break;
+        case 27200:
+            rateClass = 26;
+            index = 48;
+            break;
+        case 27600:
+            rateClass = 26;
+            index = 49;
+            break;
+        case 28000:
+            rateClass = 26;
+            index = 50;
+            break;
+        case 28400:
+            rateClass = 26;
+            index = 51;
+            break;
+        case 28800:
+            rateClass = 28;
+            index = 9;
+            break;
+        case 29200:
+            rateClass = 28;
+            index = 52;
+            break;
+        case 29600:
+            rateClass = 28;
+            index = 53;
+            break;
+        case 30000:
+            rateClass = 28;
+            index = 54;
+            break;
+        case 30400:
+            rateClass = 28;
+            index = 55;
+            break;
+        case 30800:
+            rateClass = 28;
+            index = 56;
+            break;
+        case 31200:
+            rateClass = 28;
+            index = 10;
+            break;
+        case 31600:
+            rateClass = 28;
+            index = 57;
+            break;
+        case 32000:
+            rateClass = 28;
+            index = 58;
+            break;
+        default:
+            return 3;
+        }
+        break;
+    default:
+        return 6;
+    }
+    *outClass = rateClass;
+    *outIndex = index;
+    *outFrameBits = frameBits;
+    return 0;
+}

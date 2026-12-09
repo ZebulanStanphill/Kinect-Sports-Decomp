@@ -1,232 +1,205 @@
-#include "xdk/vectorintrinsics.h"
+/* IJG libjpeg 6b jdhuff.c jpeg_make_d_derived_tbl (open-source IJG libjpeg 6b; licence in
+   docs/licenses/), as built into D3DX's libjpeg, the game's second libjpeg copy (/O2). The
+   function body is the upstream text (GLOBAL(void) written as void). The declarations it
+   uses are written out here because D3DX's build differs from include/jpeg-6b/: boolean is
+   int (as in D3DX/jpeg-6b/jerror.c), and its jpeg_decompress_struct has one more word before
+   quant_tbl_ptrs (quant_tbl_ptrs at 0xa8 in its jpeg_CreateDecompress, fn_829AB3C8;
+   dc_huff_tbl_ptrs at 0xb8 here), so only the members this function reads are declared, at
+   their D3DX offsets. */
+typedef int boolean;
+typedef unsigned char UINT8;
+typedef long INT32;
+typedef unsigned int size_t;
 
-extern int memset();
+#define SIZEOF(object) ((size_t)sizeof(object))
+#define MEMZERO(target, size) memset((void *)(target), 0, (size_t)(size))
+#define NUM_HUFF_TBLS 4
+#define HUFF_LOOKAHEAD 8
+#define JPOOL_IMAGE 1
+#define NULL ((void *)0)
 
-void fn_829BC7D8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+void *memset(void *, int, size_t);
+
+typedef struct jpeg_common_struct *j_common_ptr;
+
+struct jpeg_error_mgr {
+    void (*error_exit)(j_common_ptr cinfo);
+    void (*emit_message)(j_common_ptr cinfo, int msg_level);
+    void (*output_message)(j_common_ptr cinfo);
+    void (*format_message)(j_common_ptr cinfo, char *buffer);
+    void (*reset_error_mgr)(j_common_ptr cinfo);
+    int msg_code;
+
+    union {
+        int i[8];
+        char s[80];
+    } msg_parm;
+};
+
+struct jpeg_memory_mgr {
+    void *(*alloc_small)(j_common_ptr cinfo, int pool_id, size_t sizeofobject);
+};
+
+struct jpeg_common_struct {
+    struct jpeg_error_mgr *err;
+    struct jpeg_memory_mgr *mem;
+};
+
+typedef struct {
+    UINT8 bits[17];
+    UINT8 huffval[256];
+    boolean sent_table;
+} JHUFF_TBL;
+
+struct jpeg_decompress_struct {
+    struct jpeg_error_mgr *err;
+    struct jpeg_memory_mgr *mem;
+    char other_fields[0xb8 - 0x8];
+    JHUFF_TBL *dc_huff_tbl_ptrs[NUM_HUFF_TBLS]; /* 0xb8 */
+    JHUFF_TBL *ac_huff_tbl_ptrs[NUM_HUFF_TBLS]; /* 0xc8 */
+};
+typedef struct jpeg_decompress_struct *j_decompress_ptr;
+
+typedef struct {
+    INT32 maxcode[18];
+    INT32 valoffset[17];
+    JHUFF_TBL *pub;
+    int look_nbits[1 << HUFF_LOOKAHEAD];
+    UINT8 look_sym[1 << HUFF_LOOKAHEAD];
+} d_derived_tbl;
+
+enum {
+    JERR_BAD_HUFF_TABLE = 8,
+    JERR_NO_HUFF_TABLE = 50
+};
+
+#define ERREXIT(cinfo, code)                                                                                 \
+    ((cinfo)->err->msg_code = (code), (*(cinfo)->err->error_exit)((j_common_ptr)(cinfo)))
+#define ERREXIT1(cinfo, code, p1)                                                                            \
+    ((cinfo)->err->msg_code = (code), (cinfo)->err->msg_parm.i[0] = (p1),                                    \
+     (*(cinfo)->err->error_exit)((j_common_ptr)(cinfo)))
+
+#define jpeg_make_d_derived_tbl fn_829BC7D8
+
+/*
+ * Compute the derived values for a Huffman table.
+ * This routine also performs some validation checks on the table.
+ *
+ * Note this is also used by jdphuff.c.
+ */
+
+void jpeg_make_d_derived_tbl(j_decompress_ptr cinfo, boolean isDC, int tblno, d_derived_tbl **pdtbl)
 {
-    __declspec(align(16)) unsigned char stack_buf[1744];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    JHUFF_TBL *htbl;
+    d_derived_tbl *dtbl;
+    int p, i, l, si, numsymbols;
+    int lookbits, ctr;
+    char huffsize[257];
+    unsigned int huffcode[257];
+    unsigned int code;
 
-    r24 = r3;
-    r21 = r4;
-    r31 = r5;
-    r30 = r6;
-    r29 = 50;
-    if (((int)(r5) < (int)(0))) goto L_829BC808;
-    if (((int)(r5) < (int)(4))) goto L_829BC82C;
-L_829BC808:
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r24;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    *(unsigned int *)(((char *)(r10) + (24))) = (unsigned int)(r31);
-    r9 = (unsigned int)(*(const unsigned int *)((r24)));
-    r8 = (unsigned int)(*(const unsigned int *)((r9)));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BC82C:
-    r11 = r31 + (46);
-    if (((r21) != (0))) goto L_829BC83C;
-    r11 = r31 + (50);
-L_829BC83C:
-    r10 = (r11 << 2);
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r24))));
-    if (((r27) != (0))) goto L_829BC870;
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r24;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    *(unsigned int *)(((char *)(r10) + (24))) = (unsigned int)(r31);
-    r9 = (unsigned int)(*(const unsigned int *)((r24)));
-    r8 = (unsigned int)(*(const unsigned int *)((r9)));
-    ctr = r8;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BC870:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r11) != (0))) goto L_829BC89C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (4))));
-    r5 = 1424;
-    r4 = 1;
-    r3 = r24;
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((r30)) = (unsigned int)(r3);
-L_829BC89C:
-    r26 = (unsigned int)(*(const unsigned int *)((r30)));
-    r25 = 1;
-    r31 = 0;
-    r29 = r25;
-    r22 = 8;
-    *(unsigned int *)(((char *)(r26) + (140))) = (unsigned int)(r27);
-L_829BC8B4:
-    r30 = (unsigned int)(*(const unsigned char *)(((const char *)(r29) + (int)(r27))));
-    if (((int)(r30) < (int)(0))) goto L_829BC8CC;
-    r11 = r30 + r31;
-    if (((int)(r11) <= (int)(256))) goto L_829BC8E8;
-L_829BC8CC:
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r24;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r22);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BC8E8:
-    if (((r30) == (0))) goto L_829BC910;
-    r11 = ((unsigned int)stack) + (80);
-    ctr = r30;
-    r10 = (unsigned int)(signed char)r29;
-    r11 = r31 + r11;
-    r31 = r30 + r31;
-    r11 = r11 + (-1);
-L_829BC908:
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    if (--ctr != 0) goto L_829BC908;
-L_829BC910:
-    r29 = r29 + (1);
-    if (((int)(r29) <= (int)(16))) goto L_829BC8B4;
-    r11 = ((unsigned int)stack) + (80);
-    r10 = 0;
-    r23 = r31;
-    r30 = 0;
-    *(unsigned char *)(((const char *)(r31) + (int)(r11))) = (unsigned char)(r10);
-    r31 = 0;
-    r9 = (unsigned int)(*(const unsigned char *)((stack + (80))));
-    r29 = (unsigned int)(signed char)r9;
-    if (((r29) == (0))) goto L_829BC9CC;
-L_829BC948:
-    r11 = ((unsigned int)stack) + (80);
-    r11 = r31 + r11;
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    r9 = (unsigned int)(signed char)r10;
-    if (((r9) != (r29))) goto L_829BC98C;
-    r10 = (r31 << 2);
-    r9 = ((unsigned int)stack) + (352);
-    r10 = r10 + r9;
-    r10 = r10 + (-4);
-L_829BC970:
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r11 = (unsigned int)(((char *)(r11) + (1)));
-    r31 = r31 + (1);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r30);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r30 = r30 + (1);
-    r9 = (unsigned int)(signed char)r9;
-    if (((r9) == (r29))) goto L_829BC970;
-L_829BC98C:
-    if (((int)(r30) < (int)(r28))) goto L_829BC9B0;
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r24;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r22);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BC9B0:
-    r11 = ((unsigned int)stack) + (80);
-    r30 = (r30 << 1);
-    r29 = r29 + (1);
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r31) + (int)(r11))));
-    if (((r10) != (0))) goto L_829BC948;
-L_829BC9CC:
-    r8 = 16;
-    r11 = 0;
-    r9 = r25;
-    r10 = r26 + (4);
-    r6 = -1;
-    ctr = r8;
-L_829BC9E4:
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r27))));
-    if (((r8) == (0))) goto L_829BCA24;
-    r8 = (r11 << 2);
-    r5 = ((unsigned int)stack) + (352);
-    r7 = ((unsigned int)stack) + (352);
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r5))));
-    r3 = r11 - r4;
-    *(unsigned int *)(((char *)(r10) + (72))) = (unsigned int)(r3);
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r27))));
-    r11 = r8 + r11;
-    r8 = (r11 << 2);
-    r8 = r8 + r7;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (-4))));
-    *(unsigned int *)((r10)) = (unsigned int)(r7);
-    goto L_829BCA28;
-L_829BCA24:
-    *(unsigned int *)((r10)) = (unsigned int)(r6);
-L_829BCA28:
-    r9 = r9 + (1);
-    r10 = r10 + (4);
-    if (--ctr != 0) goto L_829BC9E4;
-    r11 = 0x000F0000u;
-    r5 = 1024;
-    r10 = r11 | 0xFFFFu;
-    r4 = 0;
-    r3 = r26 + (144);
-    *(unsigned int *)(((char *)(r26) + (68))) = (unsigned int)(r10);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r4 = 0;
-    r6 = r25;
-    r31 = 7;
-L_829BCA5C:
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r6) + (int)(r27))));
-    if (((r11) < (1))) goto L_829BCAD8;
-    r11 = r4 + r27;
-    r10 = (r4 << 2);
-    r8 = ((unsigned int)stack) + (352);
-    r3 = (r25 << (r31 & 31));
-    r5 = r25;
-    r9 = r11 + (17);
-    r7 = r10 + r8;
-L_829BCA84:
-    r11 = (unsigned int)(*(const unsigned int *)((r7)));
-    r11 = (r11 << (r31 & 31));
-    if (((int)(r3) <= (int)(0))) goto L_829BCABC;
-    r10 = r11 + (35);
-    ctr = r3;
-    r8 = r26 + (1168);
-    r10 = (r10 << 2);
-    r10 = r10 + r26;
-L_829BCAA8:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r6);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r30 = (unsigned int)(*(const unsigned char *)((r9)));
-    *(unsigned char *)(((const char *)(r8) + (int)(r11))) = (unsigned char)(r30);
-    r11 = r11 + (1);
-    if (--ctr != 0) goto L_829BCAA8;
-L_829BCABC:
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r6) + (int)(r27))));
-    r5 = r5 + (1);
-    r4 = r4 + (1);
-    r7 = r7 + (4);
-    r9 = r9 + (1);
-    if (((int)(r5) <= (int)(r11))) goto L_829BCA84;
-L_829BCAD8:
-    r31 = r31 + (-1);
-    r6 = r6 + (1);
-    if (((int)(r31) >= (int)(0))) goto L_829BCA5C;
-    if (((r21) == (0))) goto L_829BCB38;
-    r31 = 0;
-    if (((int)(r23) <= (int)(0))) goto L_829BCB38;
-    r30 = r27 + (17);
-L_829BCAFC:
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r30) + (int)(r31))));
-    if (((int)(r11) < (int)(0))) goto L_829BCB10;
-    if (((int)(r11) <= (int)(15))) goto L_829BCB2C;
-L_829BCB10:
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = r24;
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r22);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-L_829BCB2C:
-    r31 = r31 + (1);
-    if (((int)(r31) < (int)(r23))) goto L_829BCAFC;
-L_829BCB38:
-    return;
+    /* Note that huffsize[] and huffcode[] are filled in code-length order,
+   * paralleling the order of the symbols themselves in htbl->huffval[].
+   */
+
+    /* Find the input Huffman table */
+    if (tblno < 0 || tblno >= NUM_HUFF_TBLS)
+        ERREXIT1(cinfo, JERR_NO_HUFF_TABLE, tblno);
+    htbl = isDC ? cinfo->dc_huff_tbl_ptrs[tblno] : cinfo->ac_huff_tbl_ptrs[tblno];
+    if (htbl == NULL)
+        ERREXIT1(cinfo, JERR_NO_HUFF_TABLE, tblno);
+
+    /* Allocate a workspace if we haven't already done so. */
+    if (*pdtbl == NULL)
+        *pdtbl = (d_derived_tbl *)(*cinfo->mem->alloc_small)((j_common_ptr)cinfo, JPOOL_IMAGE,
+                                                             SIZEOF(d_derived_tbl));
+    dtbl = *pdtbl;
+    dtbl->pub = htbl; /* fill in back link */
+
+    /* Figure C.1: make table of Huffman code length for each symbol */
+
+    p = 0;
+    for (l = 1; l <= 16; l++) {
+        i = (int)htbl->bits[l];
+        if (i < 0 || p + i > 256) /* protect against table overrun */
+            ERREXIT(cinfo, JERR_BAD_HUFF_TABLE);
+        while (i--)
+            huffsize[p++] = (char)l;
+    }
+    huffsize[p] = 0;
+    numsymbols = p;
+
+    /* Figure C.2: generate the codes themselves */
+    /* We also validate that the counts represent a legal Huffman code tree. */
+
+    code = 0;
+    si = huffsize[0];
+    p = 0;
+    while (huffsize[p]) {
+        while (((int)huffsize[p]) == si) {
+            huffcode[p++] = code;
+            code++;
+        }
+        /* code is now 1 more than the last code used for codelength si; but
+     * it must still fit in si bits, since no code is allowed to be all ones.
+     */
+        if (((INT32)code) >= (((INT32)1) << si))
+            ERREXIT(cinfo, JERR_BAD_HUFF_TABLE);
+        code <<= 1;
+        si++;
+    }
+
+    /* Figure F.15: generate decoding tables for bit-sequential decoding */
+
+    p = 0;
+    for (l = 1; l <= 16; l++) {
+        if (htbl->bits[l]) {
+            /* valoffset[l] = huffval[] index of 1st symbol of code length l,
+       * minus the minimum code of length l
+       */
+            dtbl->valoffset[l] = (INT32)p - (INT32)huffcode[p];
+            p += htbl->bits[l];
+            dtbl->maxcode[l] = huffcode[p - 1]; /* maximum code of length l */
+        } else {
+            dtbl->maxcode[l] = -1; /* -1 if no codes of this length */
+        }
+    }
+    dtbl->maxcode[17] = 0xFFFFFL; /* ensures jpeg_huff_decode terminates */
+
+    /* Compute lookahead tables to speed up decoding.
+   * First we set all the table entries to 0, indicating "too long";
+   * then we iterate through the Huffman codes that are short enough and
+   * fill in all the entries that correspond to bit sequences starting
+   * with that code.
+   */
+
+    MEMZERO(dtbl->look_nbits, SIZEOF(dtbl->look_nbits));
+
+    p = 0;
+    for (l = 1; l <= HUFF_LOOKAHEAD; l++) {
+        for (i = 1; i <= (int)htbl->bits[l]; i++, p++) {
+            /* l = current code's length, p = its index in huffcode[] & huffval[]. */
+            /* Generate left-justified code followed by all possible bit sequences */
+            lookbits = huffcode[p] << (HUFF_LOOKAHEAD - l);
+            for (ctr = 1 << (HUFF_LOOKAHEAD - l); ctr > 0; ctr--) {
+                dtbl->look_nbits[lookbits] = l;
+                dtbl->look_sym[lookbits] = htbl->huffval[p];
+                lookbits++;
+            }
+        }
+    }
+
+    /* Validate symbols as being reasonable.
+   * For AC tables, we make no check, but accept all byte values 0..255.
+   * For DC tables, we require the symbols to be in range 0..15.
+   * (Tighter bounds could be applied depending on the data depth and mode,
+   * but this is sufficient to ensure safe decoding.)
+   */
+    if (isDC) {
+        for (i = 0; i < numsymbols; i++) {
+            int sym = htbl->huffval[i];
+            if (sym < 0 || sym > 15)
+                ERREXIT(cinfo, JERR_BAD_HUFF_TABLE);
+        }
+    }
 }

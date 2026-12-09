@@ -40861,7 +40861,7 @@ auto_match/func_8252BF00.c:
 	.pdata      start:0x821EE7E8 end:0x821EE7F0
 	.text       start:0x8252BF00 end:0x8252C088
 
-auto_match/func_8252C088.c:
+auto_match/func_8252C088.cpp:
 	.pdata      start:0x821EE7F0 end:0x821EE7F8
 	.text       start:0x8252C088 end:0x8252C944
 
