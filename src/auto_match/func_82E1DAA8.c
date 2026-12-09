@@ -1,8 +1,7 @@
 extern int stricmp(const char *, const char *);
 extern char lbl_8214B914[];
 
-unsigned char fn_82E1DAA8(void *unused, const char *s)
-{
+unsigned char fn_82E1DAA8(void *unused, const char *s) {
   if (s == 0) {
     return 0;
   }
@@ -102,5 +101,5 @@ unsigned char fn_82E1DAA8(void *unused, const char *s)
   if (stricmp(s, "DisableGameTimer") == 0) {
     return 1;
   }
-  return stricmp(s, "DeleteOrphanFiles") == 0;
+  return 0 == stricmp(s, "DeleteOrphanFiles");
 }
