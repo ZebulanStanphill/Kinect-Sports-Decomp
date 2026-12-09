@@ -1,204 +1,227 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned short wchar_t;
 
-extern unsigned int DAT_8327672c;
-extern void fn_822315A0();
-extern void fn_82273C88();
-extern void fn_82273CD8();
-extern int fn_822794D0();
-extern int fn_82279C58();
-extern int fn_8227BDC8();
-extern void fn_8227CAB8();
-extern int fn_822847A8();
-extern int fn_82528BF8();
-extern void fn_8266F768();
-extern int fn_82671A40();
-extern int fn_82672C20();
-extern void fn_82673A28();
-extern int fn_82A1EFC0();
-extern unsigned int lbl_821A86E8;
-extern unsigned int lbl_821A86F4;
+typedef struct Counter_8227AD00 Counter_8227AD00;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Ptr_8227AD00 {
+    void *p;
+    Counter_8227AD00 *count;
+} Ptr_8227AD00;
 
-undefined4 *
-fn_8227AD00(undefined4 *param_1,undefined8 param_2,void *param_3,void *param_4,void *param_5,
-           undefined4 param_6,undefined4 param_7,undefined4 param_8)
+typedef struct Value_8227AD00 {
+    int type;
+    int data;
+} Value_8227AD00;
 
+typedef struct Arg_8227AD00 {
+    Value_8227AD00 value;
+    const wchar_t *text;
+    int pad;
+} Arg_8227AD00;
+
+typedef struct Callback_8227AD00 {
+    const void *vt;
+    void *self;
+    int storage[2];
+    struct Callback_8227AD00 *impl;
+} Callback_8227AD00;
+
+typedef struct Results_8227AD00 {
+    const void *vt;
+    char pad004[0x12c];
+    wchar_t skipText[32];
+    wchar_t detailsText[32];
+    wchar_t foulText[32];
+    wchar_t unfinishedText[32];
+    wchar_t titleText[32];
+    wchar_t winnerText[32];
+    wchar_t playerText[32];
+    wchar_t bestText[32];
+    wchar_t scoreText[32];
+    wchar_t objectiveText[32];
+    wchar_t text3B0[0x100];
+    wchar_t text5B0[32];
+    wchar_t text5F0[0x100];
+    wchar_t text7F0[32];
+    wchar_t text830[0x100];
+    float fieldA30;
+    int fieldA34;
+    int fieldA38;
+    int fieldA3C;
+    int fieldA40;
+    int showCallback;
+    int fieldA48;
+    float fieldA4C;
+    int fieldA50;
+    int fieldA54;
+    int fieldA58;
+    int fieldA5C;
+    int fieldA60;
+    int fieldA64;
+    int fieldA68;
+    int fieldA6C;
+    int fieldA70;
+    int fieldA74;
+    int fieldA78;
+    int fieldA7C;
+    int fieldA80;
+    int fieldA84;
+    char block[0x6e0];
+    int handle;
+    char pad116C[0x14];
+    int field1180;
+} Results_8227AD00;
+
+typedef struct Global_8227AD00 {
+    int pad;
+    void *strings;
+} Global_8227AD00;
+
+extern const char lbl_821A86E8[];
+extern const char lbl_821A86F4[];
+extern Global_8227AD00 lbl_83276728;
+
+extern void fn_822315A0(Counter_8227AD00 *count);
+extern void fn_82273C88(Value_8227AD00 *value);
+extern void fn_82273CD8(Value_8227AD00 *value, int type);
+extern void fn_822794D0(Results_8227AD00 *self, void *owner, int a, int b, int c);
+extern Ptr_8227AD00 *fn_82279C58(Ptr_8227AD00 *out, Results_8227AD00 *self);
+extern int fn_8227BDC8(void);
+extern void fn_8227CAB8(void *loc, void *table, wchar_t *out, const char *key);
+extern int fn_822847A8(int a, Callback_8227AD00 *callback, int b, Callback_8227AD00 *other, int c, int d);
+extern void fn_82528BF8(void *strings, const char *key, wchar_t *out, int size, int a, int b);
+extern void fn_8266F768(void *movie, int value);
+extern void fn_82671A40(void *movie, Results_8227AD00 *self);
+extern void fn_82672C20(void *movie, const char *name, Arg_8227AD00 *args, int count);
+extern void fn_82673A28(void *movie, int (*handler)(void), Results_8227AD00 *self);
+extern void *XMemSet(void *dst, int value, unsigned int size);
+
+Results_8227AD00 *fn_8227AD00(Results_8227AD00 *self, void *owner, void *loc, void *table,
+                              const char *titleKey, int a64, int a6C, int a68, int a70, int a74, int a50,
+                              int showCallback)
 {
-  undefined4 *puVar1;
-  int *piVar2;
-  undefined4 uVar3;
-  undefined1 *puVar4;
-  longlong lVar5;
-  undefined4 in_stack_00000054;
-  undefined4 in_stack_0000005c;
-  undefined4 in_stack_00000064;
-  int in_stack_0000006c;
-  undefined1 auStack_330 [4];
-  void *pvStack_32c;
-  undefined1 auStack_328 [4];
-  void *pvStack_324;
-  undefined1 auStack_320 [4];
-  void *pvStack_31c;
-  undefined1 auStack_318 [4];
-  void *pvStack_314;
-  undefined *puStack_310;
-  undefined4 *puStack_30c;
-  undefined **ppuStack_300;
-  undefined4 auStack_2fc [3];
-  undefined1 auStack_2f0 [8];
-  undefined1 *puStack_2e8;
-  undefined1 auStack_2e0 [8];
-  undefined1 *puStack_2d8;
-  undefined1 auStack_2d0 [8];
-  undefined1 *puStack_2c8;
-  undefined1 auStack_2c0 [8];
-  undefined1 *puStack_2b8;
-  undefined1 auStack_2b0 [8];
-  undefined1 *puStack_2a8;
-  undefined1 auStack_2a0 [8];
-  undefined1 *puStack_298;
-  undefined1 auStack_290 [8];
-  undefined1 *puStack_288;
-  undefined1 auStack_280 [8];
-  undefined1 *puStack_278;
-  undefined1 auStack_270 [16];
-  undefined4 uStack_260;
-  undefined1 auStack_250 [64];
-  undefined1 auStack_210 [64];
-  undefined1 auStack_1d0 [64];
-  undefined1 auStack_190 [64];
-  undefined1 auStack_150 [64];
-  undefined1 auStack_110 [64];
-  undefined1 auStack_d0 [64];
-  undefined1 auStack_90 [64];
-  
-  fn_822794D0(param_1,param_2,0,1,0);
-  param_1[0x28d] = 0;
-  param_1[0x28e] = 0;
-  param_1[0x28c] = 0;
-  *param_1 = &lbl_821A86E8;
-  param_1[0x293] = 0;
-  param_1[0x28f] = 0;
-  param_1[0x291] = in_stack_0000006c;
-  param_1[0x290] = 0;
-  param_1[0x292] = 0;
-  param_1[0x294] = in_stack_00000064;
-  param_1[0x295] = 0;
-  param_1[0x296] = 0;
-  param_1[0x297] = 0;
-  param_1[0x298] = 0;
-  param_1[0x299] = param_6;
-  param_1[0x29a] = param_8;
-  param_1[0x29b] = param_7;
-  param_1[0x29c] = in_stack_00000054;
-  param_1[0x29d] = in_stack_0000005c;
-  param_1[0x29e] = 0;
-  param_1[0x29f] = 0xffffffff;
-  param_1[0x2a0] = 0xffffffff;
-  param_1[0x45a] = 0;
-  param_1[0x460] = 0;
-  puVar1 = (undefined4 *)fn_82279C58(auStack_318,param_1);
-  fn_82671A40((void *)*puVar1,(int)param_1);
-  if (pvStack_314 != (void *)0x0) {
-    fn_822315A0(pvStack_314);
-  }
-  puVar1 = (undefined4 *)fn_82279C58(auStack_320,param_1);
-  fn_82673A28((void *)*puVar1,fn_8227BDC8,param_1);
-  if (pvStack_31c != (void *)0x0) {
-    fn_822315A0(pvStack_31c);
-  }
-  piVar2 = (int *)fn_82279C58(auStack_328,param_1);
-  fn_8266F768(*piVar2,0x3c);
-  if (pvStack_324 != (void *)0x0) {
-    fn_822315A0(pvStack_324);
-  }
-  fn_82A1EFC0(param_1 + 0x2a2,0,0x6e0);
-  fn_8227CAB8(param_3,param_4,param_1 + 0x6c,"leaderboard_foul");
-  fn_8227CAB8(param_3,param_4,param_1 + 0x7c,"leaderboard_unfinished");
-  fn_8227CAB8(param_3,param_4,param_1 + 0x8c,param_5);
-  fn_8227CAB8(param_3,param_4,param_1 + 0x9c,"resultslabel_winner");
-  fn_8227CAB8(param_3,param_4,param_1 + 0xac,"resultslabel_player");
-  fn_8227CAB8(param_3,param_4,param_1 + 0xbc,"resultslabel_personalbest");
-  fn_8227CAB8(param_3,param_4,param_1 + 0xcc,"resultslabel_score");
-  fn_8227CAB8(param_3,param_4,param_1 + 0xdc,"resultslabel_objectiveTitle");
-  *(undefined2 *)(param_1 + 0xec) = 0;
-  *(undefined2 *)(param_1 + 0x16c) = 0;
-  *(undefined2 *)(param_1 + 0x17c) = 0;
-  *(undefined2 *)(param_1 + 0x1fc) = 0;
-  *(undefined2 *)(param_1 + 0x20c) = 0;
-  fn_82528BF8(DAT_8327672c,"skip",param_1 + 0x4c,0x20,0,1);
-  fn_82528BF8(DAT_8327672c,"score_details",param_1 + 0x5c,0x20,0,1);
-  fn_8227CAB8(param_3,param_4,auStack_90,"postfix_1st");
-  fn_8227CAB8(param_3,param_4,auStack_250,"postfix_2nd");
-  fn_8227CAB8(param_3,param_4,auStack_1d0,"postfix_3rd");
-  fn_8227CAB8(param_3,param_4,auStack_d0,"postfix_4th");
-  fn_8227CAB8(param_3,param_4,auStack_150,"postfix_5th");
-  fn_8227CAB8(param_3,param_4,auStack_210,"postfix_6th");
-  fn_8227CAB8(param_3,param_4,auStack_190,"postfix_7th");
-  fn_8227CAB8(param_3,param_4,auStack_110,"postfix_8th");
-  puVar1 = auStack_2fc;
-  lVar5 = 8;
-  do {
-    puVar1[3] = 0;
-    puVar1 = puVar1 + 4;
-    *puVar1 = 0;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  fn_82273CD8(auStack_2f0,5);
-  puStack_2e8 = auStack_90;
-  fn_82273CD8(auStack_2e0,5);
-  puStack_2d8 = auStack_250;
-  fn_82273CD8(auStack_2d0,5);
-  puStack_2c8 = auStack_1d0;
-  fn_82273CD8(auStack_2c0,5);
-  puStack_2b8 = auStack_d0;
-  fn_82273CD8(auStack_2b0,5);
-  puStack_2a8 = auStack_150;
-  fn_82273CD8(auStack_2a0,5);
-  puStack_298 = auStack_210;
-  fn_82273CD8(auStack_290,5);
-  puStack_288 = auStack_190;
-  fn_82273CD8(auStack_280,5);
-  puStack_278 = auStack_110;
-  puVar1 = (undefined4 *)fn_82279C58(auStack_330,param_1);
-  fn_82672C20(*puVar1,0xffffffff821a83d0,auStack_2f0,8);
-  if (pvStack_32c != (void *)0x0) {
-    fn_822315A0(pvStack_32c);
-  }
-  if (in_stack_0000006c != 0) {
-    ppuStack_300 = &puStack_310;
-    uStack_260 = 0;
-    puStack_310 = &lbl_821A86F4;
-    puStack_30c = param_1;
-    uVar3 = fn_822847A8(0,&puStack_310,0,auStack_270,1,1);
-    param_1[0x45a] = uVar3;
-  }
-  puVar4 = auStack_270;
-  lVar5 = 7;
-  do {
-    puVar4 = puVar4 + -0x10;
-    fn_82273C88(puVar4);
-    lVar5 = lVar5 + -1;
-  } while (-1 < lVar5);
-  return param_1;
+    Ptr_8227AD00 movie1;
+    Ptr_8227AD00 movie2;
+    Ptr_8227AD00 movie3;
+    Ptr_8227AD00 movie4;
+    Arg_8227AD00 args[8];
+    Callback_8227AD00 callback;
+    Callback_8227AD00 none;
+    wchar_t postfix1[32];
+    wchar_t postfix2[32];
+    wchar_t postfix3[32];
+    wchar_t postfix4[32];
+    wchar_t postfix5[32];
+    wchar_t postfix6[32];
+    wchar_t postfix7[32];
+    wchar_t postfix8[32];
+    Arg_8227AD00 *arg;
+    int i;
+    int *handle;
+
+    fn_822794D0(self, owner, 0, 1, 0);
+    self->fieldA34 = 0;
+    self->fieldA38 = 0;
+    self->fieldA30 = 0.0f;
+    self->vt = lbl_821A86E8;
+    self->fieldA4C = 0.0f;
+    self->fieldA3C = 0;
+    self->showCallback = showCallback;
+    self->fieldA40 = 0;
+    self->fieldA48 = 0;
+    self->fieldA50 = a50;
+    self->fieldA54 = 0;
+    self->fieldA58 = 0;
+    self->fieldA5C = 0;
+    self->fieldA60 = 0;
+    self->fieldA64 = a64;
+    self->fieldA68 = a68;
+    self->fieldA6C = a6C;
+    self->fieldA70 = a70;
+    self->fieldA74 = a74;
+    self->fieldA78 = 0;
+    self->fieldA7C = -1;
+    self->fieldA80 = -1;
+    /* Clearing the handle through a pointer keeps this store ahead of field1180;
+       a direct self->handle store sinks below it. */
+    handle = &self->handle;
+    *handle = 0;
+    self->field1180 = 0;
+
+    fn_82671A40(fn_82279C58(&movie1, self)->p, self);
+    if (movie1.count != 0) {
+        fn_822315A0(movie1.count);
+    }
+    fn_82673A28(fn_82279C58(&movie2, self)->p, fn_8227BDC8, self);
+    if (movie2.count != 0) {
+        fn_822315A0(movie2.count);
+    }
+    fn_8266F768(fn_82279C58(&movie3, self)->p, 0x3c);
+    if (movie3.count != 0) {
+        fn_822315A0(movie3.count);
+    }
+
+    XMemSet(self->block, 0, sizeof(self->block));
+    fn_8227CAB8(loc, table, self->foulText, "leaderboard_foul");
+    fn_8227CAB8(loc, table, self->unfinishedText, "leaderboard_unfinished");
+    fn_8227CAB8(loc, table, self->titleText, titleKey);
+    fn_8227CAB8(loc, table, self->winnerText, "resultslabel_winner");
+    fn_8227CAB8(loc, table, self->playerText, "resultslabel_player");
+    fn_8227CAB8(loc, table, self->bestText, "resultslabel_personalbest");
+    fn_8227CAB8(loc, table, self->scoreText, "resultslabel_score");
+    fn_8227CAB8(loc, table, self->objectiveText, "resultslabel_objectiveTitle");
+    self->text3B0[0] = 0;
+    self->text5B0[0] = 0;
+    self->text5F0[0] = 0;
+    self->text7F0[0] = 0;
+    self->text830[0] = 0;
+    fn_82528BF8(lbl_83276728.strings, "skip", self->skipText, 0x20, 0, 1);
+    fn_82528BF8(lbl_83276728.strings, "score_details", self->detailsText, 0x20, 0, 1);
+
+    fn_8227CAB8(loc, table, postfix1, "postfix_1st");
+    fn_8227CAB8(loc, table, postfix2, "postfix_2nd");
+    fn_8227CAB8(loc, table, postfix3, "postfix_3rd");
+    fn_8227CAB8(loc, table, postfix4, "postfix_4th");
+    fn_8227CAB8(loc, table, postfix5, "postfix_5th");
+    fn_8227CAB8(loc, table, postfix6, "postfix_6th");
+    fn_8227CAB8(loc, table, postfix7, "postfix_7th");
+    fn_8227CAB8(loc, table, postfix8, "postfix_8th");
+    for (i = 0; i < 8; i++) {
+        args[i].value.type = 0;
+        args[i].value.data = 0;
+    }
+    fn_82273CD8(&args[0].value, 5);
+    args[0].text = postfix1;
+    fn_82273CD8(&args[1].value, 5);
+    args[1].text = postfix2;
+    fn_82273CD8(&args[2].value, 5);
+    args[2].text = postfix3;
+    fn_82273CD8(&args[3].value, 5);
+    args[3].text = postfix4;
+    fn_82273CD8(&args[4].value, 5);
+    args[4].text = postfix5;
+    fn_82273CD8(&args[5].value, 5);
+    args[5].text = postfix6;
+    fn_82273CD8(&args[6].value, 5);
+    args[6].text = postfix7;
+    fn_82273CD8(&args[7].value, 5);
+    args[7].text = postfix8;
+    fn_82672C20(fn_82279C58(&movie4, self)->p, "_root.mainCtrl.setPositionPostfixLabels", args, 8);
+    if (movie4.count != 0) {
+        fn_822315A0(movie4.count);
+    }
+
+    if (showCallback != 0) {
+        callback.self = self;
+        none.impl = 0;
+        callback.impl = &callback;
+        callback.vt = lbl_821A86F4;
+        self->handle = fn_822847A8(0, &callback, 0, &none, 1, 1);
+    }
+
+    arg = &args[8];
+    for (i = 7; i >= 0; i--) {
+        arg--;
+        fn_82273C88(&arg->value);
+    }
+    return self;
 }

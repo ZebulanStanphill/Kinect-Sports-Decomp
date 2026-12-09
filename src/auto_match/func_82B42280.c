@@ -41,6 +41,7 @@ typedef struct Flags30_82B42280 {
 } Flags30_82B42280;
 
 typedef struct Block_82B42280 Block_82B42280;
+
 struct Block_82B42280 {
     char pad0[0x28];
     unsigned int *live;
@@ -90,19 +91,22 @@ typedef struct Ctx_82B42280 {
 } Ctx_82B42280;
 
 extern int fn_82ABDD90(Ctx_82B42280 *ctx, int kind, int a, int b);
-extern Val_82B42280 *fn_82B85298(Val_82B42280 *ret, Ctx_82B42280 *ctx, Block_82B42280 *b, unsigned int idx, unsigned int comp);
+extern Val_82B42280 *fn_82B85298(Val_82B42280 *ret, Ctx_82B42280 *ctx, Block_82B42280 *b, unsigned int idx,
+                                 unsigned int comp);
 extern void fn_82B42098(Ctx_82B42280 *ctx, Block_82B42280 *b, unsigned int idx, unsigned int comp, int z);
 extern Val_82B42280 *fn_82B4A218(Block_82B42280 *b, unsigned int idx, Ctx_82B42280 *ctx);
 extern Val_82B42280 *fn_82B8AB60(Val_82B42280 *ret, Ctx_82B42280 *ctx, unsigned int idx, unsigned int comp);
 extern Ref_82B42280 *fn_82B4BAA8(Ctx_82B42280 *ctx, Val_82B42280 *v);
-extern unsigned int fn_82AD35E8(Ctx_82B42280 *ctx, Block_82B42280 *b, void *p, Ref_82B42280 *r, Ref_82B42280 *r2);
+extern unsigned int fn_82AD35E8(Ctx_82B42280 *ctx, Block_82B42280 *b, void *p, Ref_82B42280 *r,
+                                Ref_82B42280 *r2);
 extern char *fn_82B841E8(Ctx_82B42280 *ctx, Block_82B42280 *b, void *p, int kind, int a, int c);
 extern Ref_82B42280 *fn_82AD17B0(Ctx_82B42280 *ctx, char *n);
 extern void fn_82AD1978(Node_82B42280 *node, Ref_82B42280 *r);
 
 static __forceinline int NotNull_82B42280(Use_82B42280 *u)
 {
-    if (u) return 1;
+    if (u)
+        return 1;
     return 0;
 }
 
@@ -125,7 +129,7 @@ void fn_82B42280(Ctx_82B42280 *ctx, Node_82B42280 *node, Block_82B42280 *block, 
     Reg_82B42280 *reg;
     Use_82B42280 *u;
     Ref_82B42280 *ref;
-    Inst_82B42280 *in;
+    Inst_82B42280 *in = 0;
     unsigned int k;
     unsigned char match;
     char *nn;
@@ -152,12 +156,12 @@ void fn_82B42280(Ctx_82B42280 *ctx, Node_82B42280 *node, Block_82B42280 *block, 
         id = type->id & 0x7ffff;
         if (((1 << (id & 0x1f)) & live[(id >> 5) + 1]) != 0) {
             fn_82B85298(&t1, ctx, cur, idx, ((Attr_82B42280 *)(base - 8))->comp);
-        } else if ((cur->flags4c & 0x100000) != 0 && (type->flags & 0x100000) == 0 && (live[1] & 1) == 0
-                   && ((cur->next->flags4c ^ type->flags) & 0x7ffff) != 0
-                   && ((info = ctx->regs[idx].info) == 0 || (info->flags & 2) == 0 || info->link == 0)) {
+        } else if ((cur->flags4c & 0x100000) != 0 && (type->flags & 0x100000) == 0 && (live[1] & 1) == 0 &&
+                   ((cur->next->flags4c ^ type->flags) & 0x7ffff) != 0 &&
+                   ((info = ctx->regs[idx].info) == 0 || (info->flags & 2) == 0 || info->link == 0)) {
             fn_82B42098(ctx, cur, idx, ((Attr_82B42280 *)(base - 8))->comp, 0);
-        } else if (alt == 0 && (unsigned char)cur->flags30.b19
-                   && ((ctx->regs[idx].flags4 & 0x10000000) != 0 || (ctx->regs[idx].flags8 & 0x380000) == 0)) {
+        } else if (alt == 0 && (unsigned char)cur->flags30.b19 &&
+                   ((ctx->regs[idx].flags4 & 0x10000000) != 0 || (ctx->regs[idx].flags8 & 0x380000) == 0)) {
             fn_82B85298(&t2, ctx, block, idx, ((Attr_82B42280 *)(base - 8))->comp);
             cur = block;
         } else if (alt == 0 && (unsigned char)cur->flags30.b21 && (ctx->regs[idx].flags4 & 2) != 0) {
@@ -182,7 +186,8 @@ void fn_82B42280(Ctx_82B42280 *ctx, Node_82B42280 *node, Block_82B42280 *block, 
                 Val_82B42280 t4;
                 vals = fn_82B4A218(cur, idx, ctx);
                 ctx->cur = cur;
-                vals[((Attr_82B42280 *)(base - 8))->comp] = *fn_82B8AB60(&t4, ctx, idx, ((Attr_82B42280 *)(base - 8))->comp);
+                vals[((Attr_82B42280 *)(base - 8))->comp] =
+                    *fn_82B8AB60(&t4, ctx, idx, ((Attr_82B42280 *)(base - 8))->comp);
             }
         }
     }

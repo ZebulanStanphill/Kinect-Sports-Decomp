@@ -17,23 +17,23 @@ struct Node_82989BD8 {
 
 typedef struct Expr_82989BD8 {
     char pad0[0x10];
-    void *type;          /* 0x10 */
+    void *type;           /* 0x10 */
     unsigned int columns; /* 0x14 */
     unsigned int rows;    /* 0x18 */
-    char pad1c[0x14];    /* 0x1c */
-    char location[0x20]; /* 0x30 */
+    char pad1c[0x14];     /* 0x1c */
+    char location[0x20];  /* 0x30 */
 } Expr_82989BD8;
 
 typedef struct IfNode_82989BD8 {
     char pad0[0x10];
-    int kind;                    /* 0x10 */
+    int kind; /* 0x10 */
     char pad14[4];
-    void *condition;             /* 0x18 */
-    Node_82989BD8 *thenStmt;     /* 0x1c */
-    Node_82989BD8 *elseStmt;     /* 0x20 */
+    void *condition;         /* 0x18 */
+    Node_82989BD8 *thenStmt; /* 0x1c */
+    Node_82989BD8 *elseStmt; /* 0x20 */
     char pad24[8];
-    Node_82989BD8 *attributes;   /* 0x2c */
-    int id;                      /* 0x30 */
+    Node_82989BD8 *attributes; /* 0x2c */
+    int id;                    /* 0x30 */
 } IfNode_82989BD8;
 
 typedef struct Compiler_82989BD8 {
@@ -52,8 +52,8 @@ extern int fn_82981668(Compiler_82989BD8 *c, void *type);
 extern int fn_829846B0(Compiler_82989BD8 *c, void *toType, void *fromType, int flags);
 extern void fn_82980C18(Compiler_82989BD8 *c, void *loc, int code, const char *fmt, ...);
 extern int fn_8297FD50(Compiler_82989BD8 *c, Expr_82989BD8 *expr, int flags);
-extern int fn_829860E0(Compiler_82989BD8 *c, Expr_82989BD8 *expr, Value_82989BD8 *values);
-extern int fn_8297FBF0(Compiler_82989BD8 *c, double *out, Value_82989BD8 *values, void *loc);
+extern int fn_829860E0(Compiler_82989BD8 *c, Expr_82989BD8 *expr, Value_82989BD8 *out);
+extern int fn_8297FBF0(Compiler_82989BD8 *c, double *out, Value_82989BD8 *constant, void *loc);
 extern void *fn_829885C0(Compiler_82989BD8 *c, void *type, Expr_82989BD8 *expr, int a, int b);
 
 void *fn_82989BD8(Compiler_82989BD8 *c, Node_82989BD8 *attributes, Expr_82989BD8 *cond,
@@ -62,7 +62,7 @@ void *fn_82989BD8(Compiler_82989BD8 *c, Node_82989BD8 *attributes, Expr_82989BD8
     void *p;
     void *boolType;
     IfNode_82989BD8 *node;
-    Value_82989BD8 values[4];
+    Value_82989BD8 constant;
     double value;
 
     if (cond == 0) {
@@ -81,8 +81,8 @@ void *fn_82989BD8(Compiler_82989BD8 *c, Node_82989BD8 *attributes, Expr_82989BD8
     if (!fn_829846B0(c, boolType, cond->type, 0)) {
         fn_82980C18(c, cond->location, 0xbcc, "could not cast condition to boolean");
     }
-    if (fn_8297FD50(c, cond, 1) && fn_829860E0(c, cond, values) >= 0
-        && fn_8297FBF0(c, &value, values, cond->location) >= 0) {
+    if (fn_8297FD50(c, cond, 1) && fn_829860E0(c, cond, &constant) >= 0 &&
+        fn_8297FBF0(c, &value, &constant, cond->location) >= 0) {
         return fn_82930458(value != lbl_82005710 ? thenStmt : elseStmt);
     }
     p = fn_82930318(0x34);

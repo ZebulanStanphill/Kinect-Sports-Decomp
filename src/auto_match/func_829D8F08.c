@@ -1,202 +1,263 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct CriticalSection_829D8F08 {
+    int data[7];
+} CriticalSection_829D8F08;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_829D37C8();
-extern int fn_829D76B8();
-extern int fn_82A1DDC0();
-extern unsigned int fn_82A1F2F8();
-extern unsigned int lbl_832179FC;
-extern int memset();
+typedef struct Slot_829D8F08 {
+    char pad000[4];
+    unsigned int id;
+    int state;
+    char pad00C[0x150 - 0xc];
+} Slot_829D8F08;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Conn_829D8F08 {
+    int active;
+    int field04;
+    int field08;
+    char pad0C[4];
+    int field10;
+    char pad14[8];
+    unsigned int id;
+    int field20;
+    int block;
+    unsigned __int64 field28;
+    int field30;
+    int field34;
+    int field38;
+    char pad3C[4];
+    int field40;
+    char pad44[8];
+    int slot;
+    char pad50[8];
+} Conn_829D8F08;
 
-void fn_829D8F08(int *param_1)
+typedef struct Request_829D8F08 {
+    int active;
+    char pad04[0x10];
+    void *callback;
+    void *context;
+    unsigned int id;
+    char pad20[0x38];
+    int state;
+    char pad5C[4];
+} Request_829D8F08;
 
+typedef struct Block_829D8F08 {
+    char pad00000[0x11f28];
+    char info[0x84];
+    char pad11FAC[4];
+} Block_829D8F08;
+
+typedef struct Config_829D8F08 {
+    char pad00[0x14];
+    unsigned int timeout;
+} Config_829D8F08;
+
+typedef struct Manager_829D8F08 {
+    char pad000[0x200];
+    Slot_829D8F08 slots[5];
+    char pad890[0x10];
+    Conn_829D8F08 conns[2];
+    Request_829D8F08 requests[2];
+    Block_829D8F08 blocks[2];
+    int field24970;
+    unsigned char shutdown;
+    unsigned char busy;
+    unsigned char retry;
+    char pad24977[9];
+    CriticalSection_829D8F08 lock;
+    char pad2499C[0x8f030 - 0x2499c];
+    Config_829D8F08 config;
+} Manager_829D8F08;
+
+typedef struct Result_829D8F08 {
+    int hr;
+    int code;
+    int extra;
+} Result_829D8F08;
+
+typedef struct Message_829D8F08 {
+    int type;
+    unsigned int id;
+    Result_829D8F08 result;
+} Message_829D8F08;
+
+typedef struct Session_829D8F08 {
+    int state;
+    int field04;
+    int field08;
+    int slot;
+    int block;
+    int field14;
+    int field18;
+    unsigned int id;
+    int field20;
+    char pad24[4];
+    unsigned __int64 field28;
+    int field30;
+    char pad34[4];
+    unsigned __int64 field38;
+    int field40;
+    int field44;
+    int field48;
+    int field4C;
+    int field50;
+    int field54;
+    unsigned int time;
+    int field5C;
+    char pad60[8];
+    int field68;
+    char pad6C[0x10];
+    char info[0x84];
+    int field100;
+} Session_829D8F08;
+
+extern Manager_829D8F08 *lbl_832179FC;
+
+extern void RtlEnterCriticalSection(CriticalSection_829D8F08 *cs);
+extern void RtlLeaveCriticalSection(CriticalSection_829D8F08 *cs);
+extern void fn_829D37C8(void *callback, void *context, Message_829D8F08 *msg);
+extern void fn_829D76B8(void *item, int flags, int hr);
+extern void *fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+extern unsigned int fn_82A1F2F8(void);
+extern void *memset(void *dst, int value, unsigned int size);
+
+static Conn_829D8F08 *FindConn(Manager_829D8F08 *mgr, unsigned int id)
 {
-  char cVar1;
-  bool bVar2;
-  bool bVar3;
-  int *piVar4;
-  uint uVar5;
-  undefined8 uVar6;
-  int *piVar7;
-  int iVar8;
-  char *pcVar9;
-  int iVar10;
-  int iVar11;
-  longlong lVar12;
-  int *piVar13;
-  undefined4 uStack_70;
-  int iStack_6c;
-  undefined8 uStack_68;
-  undefined4 uStack_60;
-  
-  iVar11 = lbl_832179FC + 0x24980;
-  RtlEnterCriticalSection(iVar11);
-  iVar8 = lbl_832179FC;
-  if (*(char *)(lbl_832179FC + 0x24974) == '\0') {
-    pcVar9 = (char *)(lbl_832179FC + 0x24976);
-    if (*pcVar9 != '\0') {
-      *param_1 = 7;
-      *pcVar9 = '\0';
-      goto LAB_829d92b4;
+    unsigned int i;
+
+    for (i = 0; i < 2; i++) {
+        if (mgr->conns[i].id == id) {
+            return &mgr->conns[i];
+        }
     }
-    piVar13 = (int *)(lbl_832179FC + 0x950);
-    lVar12 = 2;
-    do {
-      if (*piVar13 != 0) {
-        iVar10 = piVar13[0x16];
-        if (iVar10 == 1) {
-          uVar5 = 0;
-          piVar7 = (int *)(iVar8 + 0x8bc);
-          do {
-            if (*piVar7 == piVar13[7]) {
-              iVar10 = uVar5 * 0x58 + iVar8 + 0x8a0;
-              goto LAB_829d9010;
+    return 0;
+}
+
+static unsigned char IsReady(Manager_829D8F08 *mgr, Conn_829D8F08 *conn)
+{
+    Slot_829D8F08 *slot = &mgr->slots[conn->slot];
+
+    return slot->state == 2 && conn->id == slot->id;
+}
+
+void fn_829D8F08(Session_829D8F08 *session)
+{
+    CriticalSection_829D8F08 *lock = &lbl_832179FC->lock;
+    Manager_829D8F08 *mgr;
+    Request_829D8F08 *req;
+    Conn_829D8F08 *conn;
+    Conn_829D8F08 *prev;
+    Conn_829D8F08 *c;
+    unsigned char found;
+    unsigned char busy;
+    unsigned int i;
+    int state;
+
+    RtlEnterCriticalSection(lock);
+    mgr = lbl_832179FC;
+    if (mgr->shutdown != 0) {
+        state = 5;
+    } else {
+        if (mgr->retry != 0) {
+            session->state = 7;
+            mgr->retry = 0;
+            goto done;
+        }
+        req = mgr->requests;
+        for (i = 2; i != 0; i--) {
+            if (req->active != 0) {
+                switch (req->state) {
+                case 1:
+                    if (FindConn(mgr, req->id) == 0) {
+                        fn_829D76B8(req, 0, 0x800700AA);
+                    } else if (req->callback != 0) {
+                        Message_829D8F08 msg = {1, req->id};
+                        msg.result.hr = 0x800700AA;
+                        msg.result.code = -5;
+                        msg.result.extra = 0;
+                        fn_829D37C8(req->callback, req->context, &msg);
+                    }
+                    memset(req, 0, sizeof(*req));
+                    break;
+                case 4:
+                    fn_829D76B8(req, 0, 0x83010008);
+                    break;
+                case 2:
+                case 3:
+                    fn_829D76B8(req, 0, 0x80004004);
+                    break;
+                }
             }
-            uVar5 = uVar5 + 1;
-            piVar7 = piVar7 + 0x16;
-          } while (uVar5 < 2);
-          iVar10 = 0;
-LAB_829d9010:
-          if (iVar10 == 0) {
-            fn_829D76B8(piVar13,0,0xffffffff800700aa);
-          }
-          else if (piVar13[5] != 0) {
-            uStack_70 = 1;
-            uStack_68 = 0x800700aafffffffb;
-            uStack_60 = 0;
-            iStack_6c = piVar13[7];
-            fn_829D37C8(piVar13[5],piVar13[6],&uStack_70);
-          }
-          memset(piVar13,0,0x60);
+            req++;
         }
-        else if (1 < iVar10) {
-          if (iVar10 < 4) {
-            uVar6 = 0xffffffff80004004;
-          }
-          else {
-            if (iVar10 != 4) goto LAB_829d9088;
-            uVar6 = 0xffffffff83010008;
-          }
-          fn_829D76B8(piVar13,0,uVar6);
+
+        found = 0;
+        conn = 0;
+        prev = 0;
+        if (session->id != 0) {
+            prev = FindConn(mgr, session->id);
+            if (prev != 0) {
+                Config_829D8F08 *config = &lbl_832179FC->config;
+                if (fn_82A1F2F8() - session->time < config->timeout) {
+                    conn = prev;
+                    found = 1;
+                }
+            }
         }
-      }
-LAB_829d9088:
-      iVar10 = lbl_832179FC;
-      lVar12 = lVar12 + -1;
-      piVar13 = piVar13 + 0x18;
-    } while (lVar12 != 0);
-    bVar3 = false;
-    piVar13 = (int *)0x0;
-    piVar7 = (int *)0x0;
-    if (param_1[7] != 0) {
-      uVar5 = 0;
-      piVar7 = (int *)(iVar8 + 0x8bc);
-      do {
-        if (*piVar7 == param_1[7]) {
-          piVar7 = (int *)(uVar5 * 0x58 + iVar8 + 0x8a0);
-          goto LAB_829d90d4;
+        if (!found) {
+            for (i = 0, c = mgr->conns; i < 2; i++, c++) {
+                conn = c;
+                if (c->active != 0 && c != prev) {
+                    if (IsReady(mgr, c)) {
+                        session->time = fn_82A1F2F8();
+                        found = 1;
+                        break;
+                    }
+                    fn_829D76B8(c, 0, 0x83010008);
+                }
+            }
         }
-        uVar5 = uVar5 + 1;
-        piVar7 = piVar7 + 0x16;
-      } while (uVar5 < 2);
-      piVar7 = (int *)0x0;
-LAB_829d90d4:
-      if ((piVar7 != (int *)0x0) &&
-         (uVar5 = fn_82A1F2F8(), uVar5 - param_1[0x16] < *(uint *)(iVar10 + 0x8f044))) {
-        bVar3 = true;
-        piVar13 = piVar7;
-      }
-    }
-    if (!bVar3) {
-      uVar5 = 0;
-      piVar4 = (int *)(iVar8 + 0x8a0);
-      do {
-        piVar13 = piVar4;
-        if ((*piVar13 != 0) && (piVar13 != piVar7)) {
-          iVar10 = piVar13[0x13] * 0x150 + iVar8;
-          if ((*(int *)(iVar10 + 0x208) != 2) ||
-             (bVar2 = true, piVar13[7] != *(int *)(iVar10 + 0x204))) {
-            bVar2 = false;
-          }
-          if (bVar2) {
-            uVar5 = fn_82A1F2F8();
-            param_1[0x16] = uVar5;
-            bVar3 = true;
-            break;
-          }
-          fn_829D76B8(piVar13,0,0xffffffff83010008);
+        if (!found && prev != 0) {
+            conn = prev;
+            found = 1;
         }
-        uVar5 = uVar5 + 1;
-        piVar4 = piVar13 + 0x16;
-      } while (uVar5 < 2);
+        if (found) {
+            session->state = conn->active;
+            session->field14 = conn->field10;
+            session->field08 = conn->field04;
+            session->field04 = conn->field08;
+            session->field40 = 0;
+            session->id = conn->id;
+            session->field18 = -1;
+            session->block = conn->block;
+            session->field28 = 0;
+            session->field38 = conn->field28;
+            session->field30 = conn->field30;
+            session->field5C = conn->field38;
+            session->field54 = conn->field34;
+            session->slot = conn->slot;
+            session->field100 = 0;
+            session->field20 = conn->field20;
+            if (conn->field40 != 2) {
+                session->field68 = 1;
+            }
+            session->field44 = 0;
+            session->field48 = 0;
+            session->field4C = 0;
+            session->field50 = 0;
+            fn_82A1DDC0(session->info, mgr->blocks[session->block].info, sizeof(session->info));
+            goto done;
+        }
+        busy = mgr->busy;
+        session->field04 = 0;
+        if (busy != 0) {
+            state = 3;
+        } else {
+            session->state = 0;
+            goto done;
+        }
     }
-    if ((!bVar3) && (piVar7 != (int *)0x0)) {
-      bVar3 = true;
-      piVar13 = piVar7;
-    }
-    if (bVar3) {
-      *param_1 = *piVar13;
-      param_1[5] = piVar13[4];
-      param_1[2] = piVar13[1];
-      param_1[1] = piVar13[2];
-      param_1[0x10] = 0;
-      param_1[7] = piVar13[7];
-      param_1[6] = -1;
-      param_1[4] = piVar13[9];
-      param_1[10] = 0;
-      param_1[0xb] = 0;
-      *(undefined8 *)(param_1 + 0xe) = *(undefined8 *)(piVar13 + 10);
-      param_1[0xc] = piVar13[0xc];
-      param_1[0x17] = piVar13[0xe];
-      param_1[0x15] = piVar13[0xd];
-      param_1[3] = piVar13[0x13];
-      param_1[0x40] = 0;
-      param_1[8] = piVar13[8];
-      if (piVar13[0x10] != 2) {
-        param_1[0x1a] = 1;
-      }
-      param_1[0x11] = 0;
-      param_1[0x12] = 0;
-      param_1[0x13] = 0;
-      param_1[0x14] = 0;
-      fn_82A1DDC0(param_1 + 0x1f,param_1[4] * 0x11fb0 + iVar8 + 0x12938,0x84);
-      goto LAB_829d92b4;
-    }
-    cVar1 = *(char *)(iVar8 + 0x24975);
-    param_1[1] = 0;
-    if (cVar1 == '\0') {
-      *param_1 = 0;
-      goto LAB_829d92b4;
-    }
-    iVar8 = 3;
-  }
-  else {
-    iVar8 = 5;
-  }
-  *param_1 = iVar8;
-LAB_829d92b4:
-  RtlLeaveCriticalSection(iVar11);
-  return;
+    session->state = state;
+done:
+    RtlLeaveCriticalSection(lock);
 }

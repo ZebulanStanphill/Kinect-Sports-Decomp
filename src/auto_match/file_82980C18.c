@@ -48,72 +48,10 @@ typedef struct Sub_82985FA0 { char pad[0x18]; unsigned int f18; } Sub_82985FA0;
 
 /* @@ end of shared declarations */
 
-/* @@ begin fn_82980C18 */
-extern void __cdecl __va_start(va_list *, ...);
-extern int fn_828F5960(char *buf, unsigned int size, const char *fmt, va_list ap);
-extern void fn_828FA8D8(void *log, int a, int b, const char *fmt, ...);
-extern void fn_828FAB00(void *log, int a, int b, const char *fmt, ...);
-
-void fn_82980C18(Compiler *c, int a, int b, const char *fmt, ...)
-{
-  va_list ap;
-  char buf[0x100];
-  __va_start(&ap, fmt);
-  fn_828F5960(buf, sizeof(buf), fmt, ap);
-  fn_828FA8D8(c->ctx + 0x18, a, b, "%s", buf);
-  c->failed = 1;
-}
-/* @@ end fn_82980C18 */
-
-/* @@ begin fn_82980C90 */
-extern void __cdecl __va_start(va_list *, ...);
-extern int fn_828F5960(char *buf, unsigned int size, const char *fmt, va_list ap);
-extern void fn_828FA8D8(void *log, int a, int b, const char *fmt, ...);
-extern void fn_828FAB00(void *log, int a, int b, const char *fmt, ...);
-
-void fn_82980C90(Compiler *c, int a, int b, const char *fmt, ...)
-{
-  va_list ap;
-  char buf[0x100];
-  __va_start(&ap, fmt);
-  fn_828F5960(buf, sizeof(buf), fmt, ap);
-  fn_828FAB00(c->ctx + 0x18, a, b, "%s", buf);
-}
-/* @@ end fn_82980C90 */
-
-/* @@ begin fn_82980D00 */
-extern void __cdecl __va_start(va_list *, ...);
-extern int fn_828F5960(char *buf, unsigned int size, const char *fmt, va_list ap);
-extern void fn_828FA8D8(void *log, int a, int b, const char *fmt, ...);
-extern void fn_828FAB00(void *log, int a, int b, const char *fmt, ...);
-
-void fn_82980D00(Compiler *c, int a, int b, const char *fmt, ...)
-{
-  va_list ap;
-  char buf[0x100];
-  __va_start(&ap, fmt);
-  fn_828F5960(buf, sizeof(buf), fmt, ap);
-  fn_828FA8D8(c->ctx + 0x18, a, b, "%s", buf);
-  c->failed = 1;
-  c->fatal = 1;
-}
-/* @@ end fn_82980D00 */
-
-/* @@ begin fn_82980D80 */
-extern void fn_82980D00(int p, int a, int b, const char *msg, ...);
-
-void *fn_82980D80(int param_1, void *param_2)
-{
-    if (param_2 == 0) {
-        if (*(int *)(param_1 + 0x48) == 0) {
-            fn_82980D00(param_1, 0, 0, "internal error: production failed!");
-        }
-        *(int *)(param_1 + 0x48) = 1;
-        *(int *)(param_1 + 0x4c) = 1;
-    }
-    return param_2;
-}
-/* @@ end fn_82980D80 */
+extern void fn_82980C18(Compiler *c, int a, int b, const char *fmt, ...);
+extern void fn_82980C90(Compiler *c, int a, int b, const char *fmt, ...);
+extern void fn_82980D00(Compiler *c, int a, int b, const char *fmt, ...);
+extern void *fn_82980D80(int param_1, void *param_2);
 
 /* @@ begin fn_82980DE8 */
 extern int fn_829301D0();

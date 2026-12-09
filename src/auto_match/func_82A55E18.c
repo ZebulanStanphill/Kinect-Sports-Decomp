@@ -35,10 +35,14 @@ int fn_82A55E18(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
         goto bad_arg;
     if (dstMask == 0)
         goto bad_arg;
-    if ((srcMask & ~0x7ffU) != 0)
-        goto bad_arg;
-    if ((dstMask & ~0x7ffU) != 0)
-        goto bad_arg;
+    if ((srcMask & ~0x7ffU) != 0) {
+        hr = 0x80040000;
+        goto exit;
+    }
+    if ((dstMask & ~0x7ffU) != 0) {
+        hr = 0x80040000;
+        goto exit;
+    }
 
     cntDst = 0;
     cntSrc = 0;
@@ -68,10 +72,14 @@ int fn_82A55E18(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
         dstMaskNoLfe = dstMask & ~8U;
         nDstNoLfe = nDst - 1;
     }
-    if (nSrcNoLfe < 1)
-        goto bad_arg;
-    if (nDstNoLfe < 1)
-        goto bad_arg;
+    if (nSrcNoLfe < 1) {
+        hr = 0x80040000;
+        goto exit;
+    }
+    if (nDstNoLfe < 1) {
+        hr = 0x80040000;
+        goto exit;
+    }
 
     hr = fn_82A556B8(nSrcNoLfe, srcMaskNoLfe, nDstNoLfe, dstMaskNoLfe, tempMatrix);
     if (hr < 0) {

@@ -106458,10 +106458,14 @@ auto_match/func_82980A08.c:
 	.pdata      start:0x82208CD0 end:0x82208CD8
 	.text       start:0x82980A08 end:0x82980C14
 
+auto_match/func_82980C18.c:
+	.pdata      start:0x82208CD8 end:0x82208CF8
+	.text       start:0x82980C18 end:0x82980DE8
+
 auto_match/file_82980C18.c:
 	.rdata      start:0x8204D428 end:0x8204D590
-	.pdata      start:0x82208CD8 end:0x82208E10
-	.text       start:0x82980C18 end:0x82986948
+	.pdata      start:0x82208CF8 end:0x82208E10
+	.text       start:0x82980DE8 end:0x82986948
 
 auto_match/func_82986948.c:
 	.pdata      start:0x82208E10 end:0x82208E18

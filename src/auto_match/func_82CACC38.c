@@ -23,9 +23,9 @@ typedef struct Decoder_82CACC38 {
     const unsigned char *extraBits; /* 0x08 */
     unsigned int maxSymbol;         /* 0x0c */
     char pad10[4];
-    int mask;                       /* 0x14 */
+    int mask; /* 0x14 */
     char pad18[20];
-    const Tree_82CACC38 *tree;      /* 0x2c */
+    const Tree_82CACC38 *tree; /* 0x2c */
 } Decoder_82CACC38;
 
 extern const unsigned char lbl_8210667C[];
@@ -120,11 +120,11 @@ static __forceinline int DecodeSymbol(Reader_82CACC38 *reader, const Tree_82CACC
 
 int fn_82CACC38(void *context, Decoder_82CACC38 *decoder, Reader_82CACC38 *reader, int *error)
 {
+    int sign = 0;
     int symbol;
     int value;
     int level;
     int last;
-    int sign;
 
     if ((decoder->shared->initialized & decoder->mask) == 0) {
         int status = fn_82CAC2E0(context, decoder, reader);

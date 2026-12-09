@@ -5,15 +5,17 @@ typedef struct Item_8298EA48 {
 
 typedef struct Node_8298EA48 {
     char pad0[0x10];
-    void *type;          /* 0x10 */
-    char pad14[0xc];     /* 0x14 */
+    void *type;      /* 0x10 */
+    char pad14[0xc]; /* 0x14 */
+
     union {
         void *f20;
         Item_8298EA48 *items;
-    };                   /* 0x20 */
-    void *f24;           /* 0x24 */
-    int pad28;           /* 0x28 */
-    int f2c;             /* 0x2c */
+    }; /* 0x20 */
+
+    void *f24; /* 0x24 */
+    int pad28; /* 0x28 */
+    int f2c;   /* 0x2c */
 } Node_8298EA48;
 
 typedef struct Entry_8298EA48 {
@@ -36,7 +38,8 @@ typedef struct Target_8298EA48 {
 extern int fn_828F0170(const char *key, unsigned int mask, Entry_8298EA48 *out);
 extern void fn_82980C18(void *ctx, Location_8298EA48 *location, int code, const char *fmt, ...);
 extern void *fn_82930318(unsigned int size);
-extern Node_8298EA48 *fn_82933088(void *memory, int a, int b, int c, int d, int e, Location_8298EA48 *location);
+extern Node_8298EA48 *fn_82933088(void *memory, int a, int b, int c, int d, int e,
+                                  Location_8298EA48 *location);
 extern void *fn_82931D88(void *memory, int a, int b, int c, int d, int e, int f);
 extern void *fn_82930458(Target_8298EA48 *target);
 extern void *fn_8298DDE0(void *ctx, void *a, void *b, int c);

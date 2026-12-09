@@ -26,7 +26,7 @@ class hkErrStream
         ((hkOstream *)this)->hkOstream::~hkOstream();
     }
 
-    char m_data[16];
+    char m_data[12]; // hkOstream: vtable, hkReferencedObject size/refcount, m_writer
 };
 
 // hkArrayUtil::constructWithCopy (POD version): a loop over n copies.
