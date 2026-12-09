@@ -790,15 +790,6 @@ auto_match/func_828E9D50.c:
 auto_match/func_829206B8.c:
 	.text       start:0x829206B8 end:0x829206C8
 
-auto_match/func_829AB0E0.c:
-	.text       start:0x829AB0E0 end:0x829AB0F0
-
-auto_match/func_829AF0B8.c:
-	.text       start:0x829AF0B8 end:0x829AF0C8
-
-auto_match/func_829AF330.c:
-	.text       start:0x829AF330 end:0x829AF340
-
 auto_match/func_829BAB08.c:
 	.text       start:0x829BAB08 end:0x829BAB18
 
@@ -107140,49 +107131,15 @@ auto_match/func_829AAD58.c:
 	.pdata      start:0x82209300 end:0x82209308
 	.text       start:0x829AAD58 end:0x829AAFE0
 
-auto_match/func_829AAFE0.c:
-	.pdata      start:0x82209308 end:0x82209310
-	.text       start:0x829AAFE0 end:0x829AB0E0
+D3DX/libpng-1.0.5/pngerror.c:
+	.rdata      start:0x820520E4 end:0x820520F4
+	.pdata      start:0x82209308 end:0x82209328
+	.text       start:0x829AAFE0 end:0x829AB1D8
 
-auto_match/func_829AB0F0.c:
-	.pdata      start:0x82209310 end:0x82209318
-	.text       start:0x829AB0F0 end:0x829AB124
-
-auto_match/func_829AB128.c:
-	.text       start:0x829AB128 end:0x829AB140
-
-auto_match/func_829AB140.c:
-	.pdata      start:0x82209318 end:0x82209320
-	.text       start:0x829AB140 end:0x829AB188
-
-auto_match/func_829AB188.c:
-	.pdata      start:0x82209320 end:0x82209328
-	.text       start:0x829AB188 end:0x829AB1D8
-
-D3DX/libpng-1.0.5/png/func_829AB1D8.c:
-	.text       start:0x829AB1D8 end:0x829AB250
-
-auto_match/func_829AB250.c:
-	.pdata      start:0x82209328 end:0x82209330
-	.text       start:0x829AB250 end:0x829AB2BC
-
-auto_match/func_829AB2C0.c:
-	.text       start:0x829AB2C0 end:0x829AB2C4
-
-auto_match/func_829AB2C8.c:
-	.pdata      start:0x82209330 end:0x82209338
-	.text       start:0x829AB2C8 end:0x829AB304
-
-auto_match/func_829AB308.c:
-	.pdata      start:0x82209338 end:0x82209340
-	.text       start:0x829AB308 end:0x829AB364
-
-auto_match/func_829AB368.c:
-	.text       start:0x829AB368 end:0x829AB378
-
-auto_match/func_829AB378.c:
-	.pdata      start:0x82209340 end:0x82209348
-	.text       start:0x829AB378 end:0x829AB3C8
+D3DX/libpng-1.0.5/png.c:
+	.rdata      start:0x820520F4 end:0x82052100
+	.pdata      start:0x82209328 end:0x82209348
+	.text       start:0x829AB1D8 end:0x829AB3C8
 
 auto_match/func_829AB3C8.c:
 	.pdata      start:0x82209348 end:0x82209350
@@ -107298,24 +107255,9 @@ D3DX/jpeg-6b/jerror.c:
 	.pdata      start:0x82209418 end:0x82209428
 	.text       start:0x829ADEA0 end:0x829AE0D8
 
-auto_match/func_829AE0D8.c:
-	.text       start:0x829AE0D8 end:0x829AE100
-
-auto_match/func_829AE100.c:
+D3DX/libpng-1.0.5/pngset.c:
 	.pdata      start:0x82209428 end:0x82209430
-	.text       start:0x829AE100 end:0x829AE220
-
-auto_match/func_829AE220.c:
-	.text       start:0x829AE220 end:0x829AE248
-
-auto_match/func_829AE248.c:
-	.text       start:0x829AE248 end:0x829AE26C
-
-auto_match/func_829AE270.c:
-	.text       start:0x829AE270 end:0x829AE2A0
-
-auto_match/func_829AE2A0.c:
-	.text       start:0x829AE2A0 end:0x829AE304
+	.text       start:0x829AE0D8 end:0x829AE304
 
 D3DX/libpng-1.0.5/pngread.c:
 	.rdata      start:0x820523D0 end:0x82052440
@@ -107326,76 +107268,17 @@ D3DX/libpng-1.0.5/pngget.c:
 	.pdata      start:0x82209468 end:0x82209470
 	.text       start:0x829AEEC0 end:0x829AF0B4
 
-auto_match/func_829AF0C8.c:
-	.text       start:0x829AF0C8 end:0x829AF0E4
+D3DX/libpng-1.0.5/pngtrans.c:
+	.text       start:0x829AF0B8 end:0x829AF2EC
 
-auto_match/func_829AF0E8.c:
-	.text       start:0x829AF0E8 end:0x829AF10C
+D3DX/libpng-1.0.5/pngrtran.c:
+	.pdata      start:0x82209470 end:0x822094A8
+	.text       start:0x829AF2F0 end:0x829B0F38
+	.data       start:0x8315C21C end:0x8315C23C
 
-auto_match/func_829AF110.c:
-	.text       start:0x829AF110 end:0x829AF13C
-
-auto_match/func_829AF140.c:
-	.text       start:0x829AF140 end:0x829AF1A4
-
-auto_match/func_829AF1A8.c:
-	.text       start:0x829AF1A8 end:0x829AF1E4
-
-auto_match/func_829AF1E8.c:
-	.text       start:0x829AF1E8 end:0x829AF2EC
-
-auto_match/func_829AF2F0.c:
-	.text       start:0x829AF2F0 end:0x829AF330
-
-auto_match/func_829AF340.c:
-	.text       start:0x829AF340 end:0x829AF4C8
-
-auto_match/func_829AF4C8.c:
-	.text       start:0x829AF4C8 end:0x829AF634
-
-auto_match/func_829AF638.c:
-	.pdata      start:0x82209470 end:0x82209478
-	.text       start:0x829AF638 end:0x829AF870
-
-auto_match/func_829AF870.c:
-	.text       start:0x829AF870 end:0x829AF8C8
-
-auto_match/func_829AF8C8.c:
-	.text       start:0x829AF8C8 end:0x829AFB8C
-
-auto_match/func_829AFB90.c:
-	.pdata      start:0x82209478 end:0x82209480
-	.text       start:0x829AFB90 end:0x829AFFF0
-
-auto_match/func_829AFFF0.c:
-	.pdata      start:0x82209480 end:0x82209488
-	.text       start:0x829AFFF0 end:0x829B028C
-
-auto_match/func_829B0290.c:
-	.pdata      start:0x82209488 end:0x82209490
-	.text       start:0x829B0290 end:0x829B0738
-
-auto_match/func_829B0738.c:
-	.text       start:0x829B0738 end:0x829B0868
-
-auto_match/func_829B0868.c:
-	.pdata      start:0x82209490 end:0x82209498
-	.text       start:0x829B0868 end:0x829B0BF4
-
-auto_match/func_829B0BF8.c:
-	.pdata      start:0x82209498 end:0x822094A0
-	.text       start:0x829B0BF8 end:0x829B0D78
-
-auto_match/func_829B0D78.c:
-	.pdata      start:0x822094A0 end:0x822094A8
-	.text       start:0x829B0D78 end:0x829B0F38
-
-auto_match/func_829B0F38.c:
-	.text       start:0x829B0F38 end:0x829B0F58
-
-auto_match/func_829B0F58.c:
+D3DX/libpng-1.0.5/pngrio.c:
 	.pdata      start:0x822094A8 end:0x822094B0
-	.text       start:0x829B0F58 end:0x829B0FC4
+	.text       start:0x829B0F38 end:0x829B0FC4
 
 auto_match/func_829B0FC8.c:
 	.pdata      start:0x822094B0 end:0x822094B8
@@ -107553,25 +107436,9 @@ auto_match/func_829B4E30.c:
 	.pdata      start:0x82209598 end:0x822095A0
 	.text       start:0x829B4E30 end:0x829B4FF4
 
-auto_match/func_829B4FF8.c:
-	.pdata      start:0x822095A0 end:0x822095A8
-	.text       start:0x829B4FF8 end:0x829B5070
-
-auto_match/func_829B5070.c:
-	.text       start:0x829B5070 end:0x829B5084
-
-auto_match/func_829B5088.c:
-	.pdata      start:0x822095A8 end:0x822095B0
-	.text       start:0x829B5088 end:0x829B50F8
-
-auto_match/func_829B50F8.c:
-	.text       start:0x829B50F8 end:0x829B511C
-
-auto_match/func_829B5120.c:
-	.text       start:0x829B5120 end:0x829B5130
-
-auto_match/func_829B5130.c:
-	.text       start:0x829B5130 end:0x829B5140
+D3DX/libpng-1.0.5/pngmem.c:
+	.pdata      start:0x822095A0 end:0x822095B0
+	.text       start:0x829B4FF8 end:0x829B5140
 
 D3DX/zlib-1.1.4/crc32.cpp:
 	.pdata      start:0x822095B0 end:0x822095B8
@@ -107704,72 +107571,10 @@ D3DX/zlib-1.1.4/inflate.cpp:
 	.pdata      start:0x822096E0 end:0x82209700
 	.text       start:0x829B87C8 end:0x829B8F80
 
-auto_match/func_829B8F80.c:
-	.pdata      start:0x82209700 end:0x82209708
-	.text       start:0x829B8F80 end:0x829B8FB4
-
-auto_match/func_829B8FB8.c:
-	.pdata      start:0x82209708 end:0x82209710
-	.text       start:0x829B8FB8 end:0x829B9080
-
-auto_match/func_829B9080.c:
-	.text       start:0x829B9080 end:0x829B9120
-
-auto_match/func_829B9120.c:
-	.pdata      start:0x82209710 end:0x82209718
-	.text       start:0x829B9120 end:0x829B937C
-
-auto_match/func_829B9380.c:
-	.pdata      start:0x82209718 end:0x82209720
-	.text       start:0x829B9380 end:0x829B96BC
-
-auto_match/func_829B96C0.c:
-	.pdata      start:0x82209720 end:0x82209728
-	.text       start:0x829B96C0 end:0x829B98E0
-
-auto_match/func_829B98E0.c:
-	.pdata      start:0x82209728 end:0x82209730
-	.text       start:0x829B98E0 end:0x829B9AEC
-
-auto_match/func_829B9AF0.c:
-	.pdata      start:0x82209730 end:0x82209738
-	.text       start:0x829B9AF0 end:0x829B9B5C
-
-auto_match/func_829B9B60.c:
-	.pdata      start:0x82209738 end:0x82209740
-	.text       start:0x829B9B60 end:0x829B9C54
-
-auto_match/func_829B9C58.c:
-	.pdata      start:0x82209740 end:0x82209748
-	.text       start:0x829B9C58 end:0x829B9F1C
-
-auto_match/func_829B9F20.c:
-	.pdata      start:0x82209748 end:0x82209750
-	.text       start:0x829B9F20 end:0x829BA0D8
-
-auto_match/func_829BA0D8.c:
-	.pdata      start:0x82209750 end:0x82209758
-	.text       start:0x829BA0D8 end:0x829BA154
-
-auto_match/func_829BA158.c:
-	.pdata      start:0x82209758 end:0x82209760
-	.text       start:0x829BA158 end:0x829BA2F4
-
-auto_match/func_829BA2F8.c:
-	.pdata      start:0x82209760 end:0x82209768
-	.text       start:0x829BA2F8 end:0x829BA464
-
-auto_match/func_829BA468.c:
-	.pdata      start:0x82209768 end:0x82209770
-	.text       start:0x829BA468 end:0x829BA69C
-
-auto_match/func_829BA6A0.c:
-	.pdata      start:0x82209770 end:0x82209778
-	.text       start:0x829BA6A0 end:0x829BA70C
-
-auto_match/func_829BA710.c:
-	.pdata      start:0x82209778 end:0x82209780
-	.text       start:0x829BA710 end:0x829BAA8C
+D3DX/libpng-1.0.5/pngrutil.c:
+	.rdata      start:0x82054B24 end:0x82054B9C
+	.pdata      start:0x82209700 end:0x82209780
+	.text       start:0x829B8F80 end:0x829BAA8C
 
 auto_match/func_829BAA90.c:
 	.pdata      start:0x82209780 end:0x82209788
@@ -209633,7 +209438,7 @@ data/rdata_82051C78.c:
 	.rdata      start:0x82051C78 end:0x82051E9D
 
 data/rdata_82051EB0.c:
-	.rdata      start:0x82051EB0 end:0x82052100
+	.rdata      start:0x82051EB0 end:0x820520E4
 
 data/rdata_82052100.c:
 	.rdata      start:0x82052100 end:0x820522F4
@@ -209655,12 +209460,6 @@ data/rdata_8205268C.c:
 
 data/rdata_820541E0.c:
 	.rdata      start:0x820541E0 end:0x82054B08
-
-data/rdata_82054B24.c:
-	.rdata      start:0x82054B24 end:0x82054B40
-
-data/rdata_82054B40.c:
-	.rdata      start:0x82054B40 end:0x82054B9C
 
 data/rdata_82054B9C.c:
 	.rdata      start:0x82054B9C end:0x82054CBB
@@ -218708,7 +218507,10 @@ data/data_8315B5D8.c:
 	.data       start:0x8315B5D8 end:0x8315BDA8
 
 data/data_8315BDA8.c:
-	.data       start:0x8315BDA8 end:0x8315C428
+	.data       start:0x8315BDA8 end:0x8315C21C
+
+data/data_8315C23C.c:
+	.data       start:0x8315C23C end:0x8315C428
 
 data/data_8315C428.c:
 	.data       start:0x8315C428 end:0x8315D3D8

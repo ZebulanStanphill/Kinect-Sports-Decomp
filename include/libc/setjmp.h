@@ -5,4 +5,5 @@ typedef double jmp_buf[168];
 /* MSVC only treats the _setjmp intrinsic as returns-twice (still emitting bl setjmp). */
 int _setjmp(jmp_buf env);
 #define setjmp _setjmp
-void longjmp(jmp_buf env, int value);
+/* Does not return, as the Visual C++ <setjmp.h> declares it. */
+__declspec(noreturn) void longjmp(jmp_buf env, int value);

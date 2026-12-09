@@ -8,7 +8,7 @@ D3DX/jpeg-6b/jmemmgr/func_829B5A80.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5C58.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5D78.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5E58.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
-D3DX/libpng-1.0.5/png/func_829AB1D8.c	D3DX/libpng-1.0.5/png.c	upstream	direct
+D3DX/libpng-1.0.5/png.c	D3DX/libpng-1.0.5/png.c	upstream	direct
 Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass.cpp	Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass.cpp	between-anchors	strong
 Havok/Common/Base/Object/hkReferencedObjectClass.cpp	Havok/Common/Base/Object/hkReferencedObjectClass.cpp	between-anchors	strong
 Havok/Common/Base/System/Error/hkError/func_82CEE5F8.c	.\System\Error\hkError.cpp	assert	direct
