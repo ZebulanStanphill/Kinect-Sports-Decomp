@@ -58,11 +58,10 @@ extern void fn_82CAF880(Decoder_82CAFB90 *decoder);
 
 static __forceinline unsigned int ReadBit1(Reader_82CAFB90 *reader)
 {
-    unsigned __int64 bits = reader->bits;
-    unsigned int bit = (unsigned int)(bits >> 63);
+    unsigned int bit = (unsigned int)(reader->bits >> 63);
     int remaining = reader->remaining;
 
-    reader->bits = bits << 1;
+    reader->bits <<= 1;
     remaining--;
     reader->remaining = remaining;
     if (remaining < 0) {
@@ -78,11 +77,10 @@ static __forceinline unsigned int ReadBits(Reader_82CAFB90 *reader, unsigned int
     unsigned int take = available + 16;
 
     while (remaining > take && take != 0) {
-        unsigned int part = (unsigned int)(reader->bits >> (64 - take));
         remaining -= take;
         available -= take;
         reader->remaining = available;
-        value += part << remaining;
+        value += (unsigned int)(reader->bits >> (64 - take)) << remaining;
         reader->bits <<= take;
         if (available < 0) {
             fn_82C4E5E8(reader);
@@ -115,11 +113,10 @@ static __forceinline unsigned int ReadBitsChecked(Reader_82CAFB90 *reader, unsig
     }
 
     while (remaining > take && take != 0) {
-        unsigned int part = (unsigned int)(reader->bits >> (64 - take));
         remaining -= take;
         available -= take;
         reader->remaining = available;
-        value += part << remaining;
+        value += (unsigned int)(reader->bits >> (64 - take)) << remaining;
         reader->bits <<= take;
         if (available < 0) {
             fn_82C4E5E8(reader);
@@ -141,7 +138,6 @@ static __forceinline unsigned int ReadBitsChecked(Reader_82CAFB90 *reader, unsig
 static __forceinline int DecodeVlc(Reader_82CAFB90 *reader, const Tree_82CAFB90 *tree)
 {
     const unsigned short *entries;
-    unsigned __int64 bits;
     int code;
 
     if (tree == 0) {
@@ -150,12 +146,11 @@ static __forceinline int DecodeVlc(Reader_82CAFB90 *reader, const Tree_82CAFB90 
     }
 
     entries = tree->entries;
-    bits = reader->bits;
-    code = (short)entries[(unsigned int)(bits >> (64u - tree->depth))];
+    code = (short)entries[(unsigned int)(reader->bits >> (64u - tree->depth))];
     if (code >= 0) {
         int remaining = reader->remaining;
         unsigned int count = code & 15;
-        reader->bits = bits << count;
+        reader->bits <<= count;
         reader->remaining = remaining - count;
         if (remaining < (int)count) {
             do {

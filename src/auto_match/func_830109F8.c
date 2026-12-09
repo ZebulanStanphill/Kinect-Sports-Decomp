@@ -47,51 +47,57 @@ extern void fn_83032FE8(Obj_830109F8 *obj);
 extern Iter_830109F8 *fn_83013400(Iter_830109F8 *out, Self_830109F8 *self, Data_830109F8 *d,
                                   List_830109F8 *list, Iter_830109F8 it);
 
+static __forceinline void Erase(Self_830109F8 *self, Data_830109F8 *d, List_830109F8 *list, Iter_830109F8 it)
+{
+    Iter_830109F8 next;
+
+    fn_83013400(&next, self, d, list, it);
+}
+
+static __forceinline void Notify(Data_830109F8 *d, int *buf)
+{
+    buf[0] = 0;
+    switch ((int)(d->obj->flags >> 8)) {
+    case 0x5011:
+        fn_83032FE8(d->obj);
+    case 0x4011:
+        d->obj->vt->f28(d->obj, buf);
+        break;
+    }
+    fn_82FF5198(lbl_83264304, d->id);
+}
+
 /* Removes d from list b (0x70), then from list a (0x50), notifying its object first. */
 int fn_830109F8(Self_830109F8 *self, Data_830109F8 *d)
 {
-    Iter_830109F8 it;
-    Iter_830109F8 tmp;
-    int t;
-    int buf[18];
-    int buf2[18];
-
     if (d != 0) {
-        it.prev = 0;
-        for (it.cur = self->b.head; it.cur != 0; it.cur = it.cur->next) {
-            if (d == it.cur->data) {
-                buf[0] = 0;
-                t = d->obj->flags >> 8;
-                switch (t) {
-                case 0x5011:
-                    fn_83032FE8(d->obj);
-                case 0x4011:
-                    d->obj->vt->f28(d->obj, buf);
+        {
+            Iter_830109F8 it;
+            int buf[18];
+
+            it.prev = 0;
+            for (it.cur = self->b.head; it.cur != 0; it.cur = it.cur->next) {
+                if (d == it.cur->data) {
+                    Notify(d, buf);
+                    Erase(self, d, &self->b, it);
                     break;
                 }
-                fn_82FF5198(lbl_83264304, d->id);
-                fn_83013400(&tmp, self, d, &self->b, it);
-                break;
+                it.prev = it.cur;
             }
-            it.prev = it.cur;
         }
-        it.prev = 0;
-        for (it.cur = self->a.head; it.cur != 0; it.cur = it.cur->next) {
-            if (d == it.cur->data) {
-                buf2[0] = 0;
-                t = d->obj->flags >> 8;
-                switch (t) {
-                case 0x5011:
-                    fn_83032FE8(d->obj);
-                case 0x4011:
-                    d->obj->vt->f28(d->obj, buf2);
+        {
+            Iter_830109F8 it;
+            int buf[18];
+
+            it.prev = 0;
+            for (it.cur = self->a.head; it.cur != 0; it.cur = it.cur->next) {
+                if (d == it.cur->data) {
+                    Notify(d, buf);
+                    Erase(self, d, &self->a, it);
                     break;
                 }
-                fn_82FF5198(lbl_83264304, d->id);
-                fn_83013400(&tmp, self, d, &self->a, it);
-                break;
+                it.prev = it.cur;
             }
-            it.prev = it.cur;
         }
     }
     return 1;

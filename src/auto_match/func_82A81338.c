@@ -1,9 +1,9 @@
 typedef struct DelayLine_82A81338 {
-    float gain;          /* 0x0 */
-    int delay;           /* 0x4 */
-    float *history;      /* 0x8 */
-    float *scratch;      /* 0xC */
-    int historyCount;    /* 0x10 */
+    float gain;       /* 0x0 */
+    int delay;        /* 0x4 */
+    float *history;   /* 0x8 */
+    float *scratch;   /* 0xC */
+    int historyCount; /* 0x10 */
 } DelayLine_82A81338;
 
 extern void *memcpy(void *dst, const void *src, unsigned int size);
@@ -11,12 +11,12 @@ extern void *memmove(void *dst, const void *src, unsigned int size);
 
 int fn_82A81338(DelayLine_82A81338 *line, float *samples, int sampleCount, int *outputCount)
 {
+    float *out = 0;
+    float *in = 0;
     int ready;
     int kept;
     int i;
     int remaining;
-    float *out;
-    float *in;
 
     ready = line->historyCount - line->delay + sampleCount;
     if (ready < 0) {

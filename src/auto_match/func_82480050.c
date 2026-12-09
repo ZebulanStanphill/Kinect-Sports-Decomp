@@ -36,7 +36,7 @@ typedef struct Desc_82480050 {
     char pad14[0x28 - 0x14];
     unsigned short title[0x400];
     unsigned short text[0x400];
-    char pad1028[0x10a0 - 0x1028];
+    char pad1028[0x10b0 - 0x1028];
 } Desc_82480050;
 
 typedef struct Strings_82480050 {
@@ -49,7 +49,7 @@ extern char lbl_821BDA44[];
 extern Strings_82480050 lbl_83276728;
 extern void fn_822817E0(SharedPtr_82480050 *out, void *source);
 extern void fn_82279CA0(void *p, int flag);
-extern void fn_82520158(const char *name, void *out, int unk);
+extern void fn_82520158(const char *name, unsigned int *key, int flags);
 extern void fn_8226D2A8(Desc_82480050 *desc);
 extern void *fn_8226D388(Desc_82480050 *desc);
 extern void *fn_8265C9E0(unsigned int size);
@@ -58,10 +58,14 @@ extern void fn_822315A0(RefCount_82480050 *rc);
 extern unsigned char fn_8223AAC0(RefCount_82480050 *rc);
 extern void fn_82528BF8(int table, const char *key, unsigned short *buf, int size, int a, int b);
 
-static Node_82480050 *MakeMenu(Screen_82480050 *self, char *name)
+static Node_82480050 *MakeMenu(Screen_82480050 *self, const char *name)
 {
-    Node_82480050 *node = (Node_82480050 *)fn_8265C9E0(0x190);
+    unsigned int key;
+    Node_82480050 *node;
     Callback_82480050 callback;
+
+    fn_82520158(name, &key, 0);
+    node = (Node_82480050 *)fn_8265C9E0(0x190);
 
     if (node != 0) {
         node->uses = 1;
@@ -71,7 +75,7 @@ static Node_82480050 *MakeMenu(Screen_82480050 *self, char *name)
             callback.target = self;
             callback.impl = &callback;
             callback.vtable = lbl_821BDA44;
-            fn_82285310(node->obj, name, &callback);
+            fn_82285310(node->obj, &key, &callback);
         }
         return node;
     }
@@ -112,7 +116,6 @@ static void Lock(SharedPtr_82480050 *dst, SharedPtr_82480050 *src)
 
 void fn_82480050(Screen_82480050 *self)
 {
-    char name[8];
     Desc_82480050 desc;
 
     if (self->source != 0) {
@@ -127,8 +130,7 @@ void fn_82480050(Screen_82480050 *self)
         }
     }
     fn_8226D2A8(&desc);
-    fn_82520158("settings_menu", name, 0);
-    Reset(&self->menu, MakeMenu(self, name));
+    Reset(&self->menu, MakeMenu(self, "settings_menu"));
     Lock(&desc.menu, &self->menu);
     fn_82528BF8(lbl_83276728.table, "settings_title", desc.title, 0x400, 0, 1);
     fn_82528BF8(lbl_83276728.table, "settings_desc", desc.text, 0x400, 0, 1);

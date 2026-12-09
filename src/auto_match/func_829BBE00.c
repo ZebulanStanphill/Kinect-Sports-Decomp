@@ -1,453 +1,281 @@
-#include "xdk/vectorintrinsics.h"
+/* IJG libjpeg 6b jdcoefct.c decompress_smooth_data (open-source; licence in docs/licenses/), as
+   built into D3DX's libjpeg (/O2). The upstream text, unchanged (the file's private
+   declarations and this one function); JPEG_D3DX selects D3DX's build of the headers. */
+#define JPEG_D3DX
+#define decompress_smooth_data fn_829BBE00
+#define jcopy_block_row d3dx_jcopy_block_row
 
-extern int d3dx_jcopy_block_row();
+#define JPEG_INTERNALS
+#include "jpeg-6b/jinclude.h"
+#include "jpeg-6b/jpeglib.h"
 
-void fn_829BBE00(unsigned int r3, unsigned int r4)
+/* Block smoothing is only applicable for progressive JPEG, so: */
+#ifndef D_PROGRESSIVE_SUPPORTED
+#undef BLOCK_SMOOTHING_SUPPORTED
+#endif
+
+/* Private buffer controller object */
+
+typedef struct {
+    struct jpeg_d_coef_controller pub; /* public fields */
+
+    /* These variables keep track of the current location of the input side. */
+    /* cinfo->input_iMCU_row is also used for this. */
+    JDIMENSION MCU_ctr;        /* counts MCUs processed in current row */
+    int MCU_vert_offset;       /* counts MCU rows within iMCU row */
+    int MCU_rows_per_iMCU_row; /* number of such rows needed */
+
+    /* The output side's location is represented by cinfo->output_iMCU_row. */
+
+    /* In single-pass modes, it's sufficient to buffer just one MCU.
+   * We allocate a workspace of D_MAX_BLOCKS_IN_MCU coefficient blocks,
+   * and let the entropy decoder write into that workspace each time.
+   * (On 80x86, the workspace is FAR even though it's not really very big;
+   * this is to keep the module interfaces unchanged when a large coefficient
+   * buffer is necessary.)
+   * In multi-pass modes, this array points to the current MCU's blocks
+   * within the virtual arrays; it is used only by the input side.
+   */
+    JBLOCKROW MCU_buffer[D_MAX_BLOCKS_IN_MCU];
+
+#ifdef D_MULTISCAN_FILES_SUPPORTED
+    /* In multi-pass modes, we need a virtual block array for each component. */
+    jvirt_barray_ptr whole_image[MAX_COMPONENTS];
+#endif
+
+#ifdef BLOCK_SMOOTHING_SUPPORTED
+    /* When doing block smoothing, we latch coefficient Al values here */
+    int *coef_bits_latch;
+#define SAVED_COEFS 6 /* we save coef_bits[0..5] */
+#endif
+} my_coef_controller;
+
+typedef my_coef_controller *my_coef_ptr;
+#ifdef BLOCK_SMOOTHING_SUPPORTED
+
+/*
+ * This code applies interblock smoothing as described by section K.8
+ * of the JPEG standard: the first 5 AC coefficients are estimated from
+ * the DC values of a DCT block and its 8 neighboring blocks.
+ * We apply smoothing only for progressive JPEG decoding, and only if
+ * the coefficients it can estimate are not yet known to full precision.
+ */
+
+/* Natural-order array positions of the first 5 zigzag-order coefficients */
+#define Q01_POS 1
+#define Q10_POS 8
+#define Q20_POS 16
+#define Q11_POS 9
+#define Q02_POS 2
+
+/*
+ * Variant of decompress_data for use when doing block smoothing.
+ */
+
+int decompress_smooth_data(j_decompress_ptr cinfo, JSAMPIMAGE output_buf)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    my_coef_ptr coef = (my_coef_ptr)cinfo->coef;
+    JDIMENSION last_iMCU_row = cinfo->total_iMCU_rows - 1;
+    JDIMENSION block_num, last_block_column;
+    int ci, block_row, block_rows, access_rows;
+    JBLOCKARRAY buffer;
+    JBLOCKROW buffer_ptr, prev_block_row, next_block_row;
+    JSAMPARRAY output_ptr;
+    JDIMENSION output_col;
+    jpeg_component_info *compptr;
+    inverse_DCT_method_ptr inverse_DCT;
+    boolean first_row, last_row;
+    JBLOCK workspace;
+    int *coef_bits;
+    JQUANT_TBL *quanttbl;
+    INT32 Q00, Q01, Q02, Q10, Q11, Q20, num;
+    int DC1, DC2, DC3, DC4, DC5, DC6, DC7, DC8, DC9;
+    int Al, pred;
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (432))));
-    r30 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (324))));
-    r31 = r4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (156))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (148))));
-    r7 = r11 + (-1);
-    *(unsigned int *)((stack + (468))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r7);
-    if (((int)(r8) > (int)(r9))) goto L_829BBEA4;
-L_829BBE3C:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (440))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (20))));
-    if (((r11) != (0))) goto L_829BBEA4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (148))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (156))));
-    if (((r11) != (r10))) goto L_829BBE7C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (404))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (160))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (152))));
-    r6 = r10 + r11;
-    if (((r7) > (r6))) goto L_829BBEA4;
-L_829BBE7C:
-    r11 = (unsigned int)(*(const unsigned int *)((r9)));
-    r3 = r30;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_829BBF18;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (148))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (156))));
-    if (((int)(r11) <= (int)(r10))) goto L_829BBE3C;
-L_829BBEA4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r10 = 0;
-    r16 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (220))));
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r10);
-    if (((int)(r11) <= (int)(0))) goto L_829BC580;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r14 = 1;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    r9 = r11 + (72);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r10);
-    r8 = (unsigned int)(-72 - (int)r11);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r8);
-L_829BBEDC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (48))));
-    if (((r11) == (0))) goto L_829BC53C;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (468))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (160))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (12))));
-    if (((r10) >= (r11))) goto L_829BBF24;
-    r29 = 0;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r28 = r11;
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r29);
-    r6 = (r11 << 1);
-    goto L_829BBF54;
-L_829BBF18:
-    r3 = 0;
-    return;
-L_829BBF24:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (32))));
-    r8 = (r9 / r11);
-    r7 = (unsigned int)((int)r8 * (int)r11);
-    r28 = r9 - r7;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r28);
-    if (((r28) != (0))) goto L_829BBF48;
-    r28 = r11;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-L_829BBF48:
-    r6 = r28;
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r14);
-    r29 = 0;
-L_829BBF54:
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r7 = 0;
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    if (((r10) == (0))) goto L_829BBFA0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r8 = r10 + (-1);
-    r6 = r11 + r6;
-    r5 = (unsigned int)((int)r8 * (int)r11);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (32))));
-    ctr = r3;
-    r3 = r31;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (12))));
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r29);
-    r11 = (r11 << 2);
-    r10 = r11 + r3;
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r10);
-    goto L_829BBFC0;
-L_829BBFA0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = 0;
-    r3 = r31;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r14);
-L_829BBFC0:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (452))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r11 = r11 + r10;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (76))));
-    r6 = r11 + r30;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (112))));
-    r3 = (unsigned int)(*(const unsigned int *)((r7)));
-    r10 = r10 + r5;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (2))));
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (16))));
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (32))));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (18))));
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (4))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (4))));
-    r15 = (unsigned int)(*(const unsigned short *)((r9)));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r5);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r6);
-    if (((int)(r28) <= (int)(0))) goto L_829BC53C;
-L_829BC034:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r11 = (r10 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r11 = r11 + r9;
-    r19 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r8) == (0))) goto L_829BC060;
-    r9 = r19;
-    if (((r10) == (0))) goto L_829BC064;
-L_829BC060:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-4))));
-L_829BC064:
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    if (((r8) == (0))) goto L_829BC088;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r7 = r8 + (-1);
-    if (((r10) != (r7))) goto L_829BC088;
-    r11 = r19;
-    goto L_829BC08C;
-L_829BC088:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-L_829BC08C:
-    r10 = (unsigned int)(*(const unsigned short *)((r9)));
-    r20 = 0;
-    r8 = (unsigned int)(*(const unsigned short *)((r19)));
-    r21 = 0;
-    r7 = (unsigned int)(*(const unsigned short *)((r11)));
-    r25 = (unsigned int)(short)r10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (28))));
-    r28 = (unsigned int)(short)r8;
-    r24 = (unsigned int)(short)r7;
-    r23 = r25;
-    r26 = r28;
-    r22 = r24;
-    r30 = r25;
-    r27 = r28;
-    r29 = r24;
-    r31 = r10 + (-1);
-    r18 = r9 + (128);
-    r17 = r11 + (128);
-L_829BC0D4:
-    r5 = 1;
-    r4 = ((unsigned int)stack) + (160);
-    r3 = r19;
-    r3 = (unsigned int)d3dx_jcopy_block_row(r3, r4, r5);
-    if (((r21) >= (r31))) goto L_829BC104;
-    r11 = (unsigned int)(*(const unsigned short *)((r18)));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r19) + (128))));
-    r9 = (unsigned int)(*(const unsigned short *)((r17)));
-    r25 = (unsigned int)(short)r11;
-    r28 = (unsigned int)(short)r10;
-    r24 = (unsigned int)(short)r9;
-L_829BC104:
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    if (((r10) == (0))) goto L_829BC1C8;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (162))));
-    if (((r11) != (0))) goto L_829BC1C8;
-    r11 = r27 - r28;
-    r11 = (unsigned int)((int)r11 * (int)r15);
-    r9 = (r11 << 3);
-    r9 = r11 + r9;
-    r11 = (r9 << 2);
-    if (((int)(r11) < (int)(0))) goto L_829BC180;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r9 = (r8 << 7);
-    r8 = (r8 << 8);
-    r6 = r9 + r11;
-    r11 = (unsigned int)((int)r6 / (int)r8);
-    r5 = r9 + (-1);
-    r4 = (r8 & ~r5);
-    if (((int)(r10) <= (int)(0))) goto L_829BC1C4;
-    r10 = (r14 << (r10 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC1C4;
-    r11 = r10 + (-1);
-    goto L_829BC1C4;
-L_829BC180:
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r8 = (r9 << 7);
-    r6 = (r9 << 8);
-    r5 = r8 - r11;
-    r11 = (unsigned int)((int)r5 / (int)r6);
-    r4 = r9 + (-1);
-    r3 = (r6 & ~r4);
-    if (((int)(r10) <= (int)(0))) goto L_829BC1C0;
-    r10 = (r14 << (r10 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC1C0;
-    r11 = r10 + (-1);
-L_829BC1C0:
-    r11 = (unsigned int)(-(int)r11);
-L_829BC1C4:
-    *(unsigned short *)((stack + (162))) = (unsigned short)(r11);
-L_829BC1C8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    if (((r10) == (0))) goto L_829BC288;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (176))));
-    if (((r11) != (0))) goto L_829BC288;
-    r11 = r23 - r22;
-    r11 = (unsigned int)((int)r11 * (int)r15);
-    r9 = (r11 << 3);
-    r9 = r11 + r9;
-    r11 = (r9 << 2);
-    if (((int)(r11) < (int)(0))) goto L_829BC240;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r9 = (r8 << 7);
-    r8 = (r8 << 8);
-    r6 = r9 + r11;
-    r11 = (unsigned int)((int)r6 / (int)r8);
-    r5 = r9 + (-1);
-    r4 = (r8 & ~r5);
-    if (((int)(r10) <= (int)(0))) goto L_829BC284;
-    r10 = (r14 << (r10 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC284;
-    r11 = r10 + (-1);
-    goto L_829BC284;
-L_829BC240:
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r8 = (r9 << 7);
-    r6 = (r9 << 8);
-    r5 = r8 - r11;
-    r11 = (unsigned int)((int)r5 / (int)r6);
-    r4 = r9 + (-1);
-    r3 = (r6 & ~r4);
-    if (((int)(r10) <= (int)(0))) goto L_829BC280;
-    r10 = (r14 << (r10 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC280;
-    r11 = r10 + (-1);
-L_829BC280:
-    r11 = (unsigned int)(-(int)r11);
-L_829BC284:
-    *(unsigned short *)((stack + (176))) = (unsigned short)(r11);
-L_829BC288:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (12))));
-    if (((r9) == (0))) goto L_829BC344;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (192))));
-    if (((r11) != (0))) goto L_829BC344;
-    r11 = (r26 << 1);
-    r11 = r22 - r11;
-    r10 = r11 + r23;
-    r11 = (unsigned int)((int)r10 * (int)r15);
-    r10 = (r11 << 3);
-    r11 = r11 + r10;
-    if (((int)(r11) < (int)(0))) goto L_829BC300;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r10 = (r8 << 7);
-    r8 = (r8 << 8);
-    r6 = r10 + r11;
-    r11 = (unsigned int)((int)r6 / (int)r8);
-    r5 = r10 + (-1);
-    r4 = (r8 & ~r5);
-    if (((int)(r9) <= (int)(0))) goto L_829BC340;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC340;
-    r11 = r10 + (-1);
-    goto L_829BC340;
-L_829BC300:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r8 = (r10 << 7);
-    r6 = (r10 << 8);
-    r5 = r8 - r11;
-    r11 = (unsigned int)((int)r5 / (int)r6);
-    r4 = r10 + (-1);
-    r3 = (r6 & ~r4);
-    if (((int)(r11) <= (int)(r10))) goto L_829BC33C;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC33C;
-    r11 = r10 + (-1);
-L_829BC33C:
-    r11 = (unsigned int)(-(int)r11);
-L_829BC340:
-    *(unsigned short *)((stack + (192))) = (unsigned short)(r11);
-L_829BC344:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    if (((r9) == (0))) goto L_829BC400;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (178))));
-    if (((r11) != (0))) goto L_829BC400;
-    r11 = r24 - r29;
-    r11 = r11 - r25;
-    r10 = r11 + r30;
-    r11 = (unsigned int)((int)r10 * (int)r15);
-    r10 = (r11 << 2);
-    r11 = r11 + r10;
-    if (((int)(r11) < (int)(0))) goto L_829BC3BC;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    r10 = (r8 << 7);
-    r8 = (r8 << 8);
-    r6 = r10 + r11;
-    r11 = (unsigned int)((int)r6 / (int)r8);
-    r5 = r10 + (-1);
-    r4 = (r8 & ~r5);
-    if (((int)(r9) <= (int)(0))) goto L_829BC3FC;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC3FC;
-    r11 = r10 + (-1);
-    goto L_829BC3FC;
-L_829BC3BC:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    r8 = (r10 << 7);
-    r6 = (r10 << 8);
-    r5 = r8 - r11;
-    r11 = (unsigned int)((int)r5 / (int)r6);
-    r4 = r10 + (-1);
-    r3 = (r6 & ~r4);
-    if (((int)(r11) <= (int)(r10))) goto L_829BC3F8;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC3F8;
-    r11 = r10 + (-1);
-L_829BC3F8:
-    r11 = (unsigned int)(-(int)r11);
-L_829BC3FC:
-    *(unsigned short *)((stack + (178))) = (unsigned short)(r11);
-L_829BC400:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (20))));
-    if (((r9) == (0))) goto L_829BC4BC;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (164))));
-    if (((r11) != (0))) goto L_829BC4BC;
-    r11 = (r26 << 1);
-    r11 = r28 - r11;
-    r10 = r11 + r27;
-    r11 = (unsigned int)((int)r10 * (int)r15);
-    r10 = (r11 << 3);
-    r11 = r11 + r10;
-    if (((int)(r11) < (int)(0))) goto L_829BC478;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    r10 = (r8 << 7);
-    r8 = (r8 << 8);
-    r7 = r10 + r11;
-    r11 = (unsigned int)((int)r7 / (int)r8);
-    r6 = r10 + (-1);
-    r5 = (r8 & ~r6);
-    if (((int)(r9) <= (int)(0))) goto L_829BC4B8;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC4B8;
-    r11 = r10 + (-1);
-    goto L_829BC4B8;
-L_829BC478:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    r8 = (r10 << 7);
-    r7 = (r10 << 8);
-    r6 = r8 - r11;
-    r11 = (unsigned int)((int)r6 / (int)r7);
-    r5 = r10 + (-1);
-    r4 = (r7 & ~r5);
-    if (((int)(r11) <= (int)(r10))) goto L_829BC4B4;
-    r10 = (r14 << (r9 & 31));
-    if (((int)(r11) < (int)(r10))) goto L_829BC4B4;
-    r11 = r10 + (-1);
-L_829BC4B4:
-    r11 = (unsigned int)(-(int)r11);
-L_829BC4B8:
-    *(unsigned short *)((stack + (164))) = (unsigned short)(r11);
-L_829BC4BC:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (152))));
-    r7 = r20;
-    r5 = ((unsigned int)stack) + (160);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r4 = r16;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (468))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r16) + (36))));
-    r21 = r21 + (1);
-    r30 = r23;
-    r27 = r26;
-    r29 = r22;
-    r23 = r25;
-    r26 = r28;
-    r22 = r24;
-    r19 = r19 + (128);
-    r18 = r18 + (128);
-    r17 = r17 + (128);
-    r20 = r11 + r20;
-    if (((r21) <= (r31))) goto L_829BC0D4;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r11 = (r11 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = r10 + (1);
-    r7 = r11 + r9;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r7);
-    if (((int)(r10) < (int)(r8))) goto L_829BC034;
-L_829BC53C:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (468))));
-    r16 = r16 + (84);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = r9 + (1);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r5 = r8 + (24);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    r3 = r7 + (4);
-    r10 = r6 + (4);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r5);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r10);
-    if (((int)(r11) < (int)(r4))) goto L_829BBEDC;
-L_829BC580:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (468))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (160))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (324))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r10) + (160))) = (unsigned int)(r11);
-    r3 = r11 + (4);
-    return;
+    /* Force some input to be done if we are getting ahead of the input. */
+    while (cinfo->input_scan_number <= cinfo->output_scan_number && !cinfo->inputctl->eoi_reached) {
+        if (cinfo->input_scan_number == cinfo->output_scan_number) {
+            /* If input is working on current scan, we ordinarily want it to
+       * have completed the current row.  But if input scan is DC,
+       * we want it to keep one row ahead so that next block row's DC
+       * values are up to date.
+       */
+            JDIMENSION delta = (cinfo->Ss == 0) ? 1 : 0;
+            if (cinfo->input_iMCU_row > cinfo->output_iMCU_row + delta)
+                break;
+        }
+        if ((*cinfo->inputctl->consume_input)(cinfo) == JPEG_SUSPENDED)
+            return JPEG_SUSPENDED;
+    }
+
+    /* OK, output from the virtual arrays. */
+    for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components; ci++, compptr++) {
+        /* Don't bother to IDCT an uninteresting component. */
+        if (!compptr->component_needed)
+            continue;
+        /* Count non-dummy DCT block rows in this iMCU row. */
+        if (cinfo->output_iMCU_row < last_iMCU_row) {
+            block_rows = compptr->v_samp_factor;
+            access_rows = block_rows * 2; /* this and next iMCU row */
+            last_row = FALSE;
+        } else {
+            /* NB: can't use last_row_height here; it is input-side-dependent! */
+            block_rows = (int)(compptr->height_in_blocks % compptr->v_samp_factor);
+            if (block_rows == 0)
+                block_rows = compptr->v_samp_factor;
+            access_rows = block_rows; /* this iMCU row only */
+            last_row = TRUE;
+        }
+        /* Align the virtual buffer for this component. */
+        if (cinfo->output_iMCU_row > 0) {
+            access_rows += compptr->v_samp_factor; /* prior iMCU row too */
+            buffer = (*cinfo->mem->access_virt_barray)((j_common_ptr)cinfo, coef->whole_image[ci],
+                                                       (cinfo->output_iMCU_row - 1) * compptr->v_samp_factor,
+                                                       (JDIMENSION)access_rows, FALSE);
+            buffer += compptr->v_samp_factor; /* point to current iMCU row */
+            first_row = FALSE;
+        } else {
+            buffer = (*cinfo->mem->access_virt_barray)((j_common_ptr)cinfo, coef->whole_image[ci],
+                                                       (JDIMENSION)0, (JDIMENSION)access_rows, FALSE);
+            first_row = TRUE;
+        }
+        /* Fetch component-dependent info */
+        coef_bits = coef->coef_bits_latch + (ci * SAVED_COEFS);
+        quanttbl = compptr->quant_table;
+        Q00 = quanttbl->quantval[0];
+        Q01 = quanttbl->quantval[Q01_POS];
+        Q10 = quanttbl->quantval[Q10_POS];
+        Q20 = quanttbl->quantval[Q20_POS];
+        Q11 = quanttbl->quantval[Q11_POS];
+        Q02 = quanttbl->quantval[Q02_POS];
+        inverse_DCT = cinfo->idct->inverse_DCT[ci];
+        output_ptr = output_buf[ci];
+        /* Loop over all DCT blocks to be processed. */
+        for (block_row = 0; block_row < block_rows; block_row++) {
+            buffer_ptr = buffer[block_row];
+            if (first_row && block_row == 0)
+                prev_block_row = buffer_ptr;
+            else
+                prev_block_row = buffer[block_row - 1];
+            if (last_row && block_row == block_rows - 1)
+                next_block_row = buffer_ptr;
+            else
+                next_block_row = buffer[block_row + 1];
+            /* We fetch the surrounding DC values using a sliding-register approach.
+       * Initialize all nine here so as to do the right thing on narrow pics.
+       */
+            DC1 = DC2 = DC3 = (int)prev_block_row[0][0];
+            DC4 = DC5 = DC6 = (int)buffer_ptr[0][0];
+            DC7 = DC8 = DC9 = (int)next_block_row[0][0];
+            output_col = 0;
+            last_block_column = compptr->width_in_blocks - 1;
+            for (block_num = 0; block_num <= last_block_column; block_num++) {
+                /* Fetch current DCT block into workspace so we can modify it. */
+                jcopy_block_row(buffer_ptr, (JBLOCKROW)workspace, (JDIMENSION)1);
+                /* Update DC values */
+                if (block_num < last_block_column) {
+                    DC3 = (int)prev_block_row[1][0];
+                    DC6 = (int)buffer_ptr[1][0];
+                    DC9 = (int)next_block_row[1][0];
+                }
+                /* Compute coefficient estimates per K.8.
+	 * An estimate is applied only if coefficient is still zero,
+	 * and is not known to be fully accurate.
+	 */
+                /* AC01 */
+                if ((Al = coef_bits[1]) != 0 && workspace[1] == 0) {
+                    num = 36 * Q00 * (DC4 - DC6);
+                    if (num >= 0) {
+                        pred = (int)(((Q01 << 7) + num) / (Q01 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                    } else {
+                        pred = (int)(((Q01 << 7) - num) / (Q01 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                        pred = -pred;
+                    }
+                    workspace[1] = (JCOEF)pred;
+                }
+                /* AC10 */
+                if ((Al = coef_bits[2]) != 0 && workspace[8] == 0) {
+                    num = 36 * Q00 * (DC2 - DC8);
+                    if (num >= 0) {
+                        pred = (int)(((Q10 << 7) + num) / (Q10 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                    } else {
+                        pred = (int)(((Q10 << 7) - num) / (Q10 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                        pred = -pred;
+                    }
+                    workspace[8] = (JCOEF)pred;
+                }
+                /* AC20 */
+                if ((Al = coef_bits[3]) != 0 && workspace[16] == 0) {
+                    num = 9 * Q00 * (DC2 + DC8 - 2 * DC5);
+                    if (num >= 0) {
+                        pred = (int)(((Q20 << 7) + num) / (Q20 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                    } else {
+                        pred = (int)(((Q20 << 7) - num) / (Q20 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                        pred = -pred;
+                    }
+                    workspace[16] = (JCOEF)pred;
+                }
+                /* AC11 */
+                if ((Al = coef_bits[4]) != 0 && workspace[9] == 0) {
+                    num = 5 * Q00 * (DC1 - DC3 - DC7 + DC9);
+                    if (num >= 0) {
+                        pred = (int)(((Q11 << 7) + num) / (Q11 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                    } else {
+                        pred = (int)(((Q11 << 7) - num) / (Q11 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                        pred = -pred;
+                    }
+                    workspace[9] = (JCOEF)pred;
+                }
+                /* AC02 */
+                if ((Al = coef_bits[5]) != 0 && workspace[2] == 0) {
+                    num = 9 * Q00 * (DC4 + DC6 - 2 * DC5);
+                    if (num >= 0) {
+                        pred = (int)(((Q02 << 7) + num) / (Q02 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                    } else {
+                        pred = (int)(((Q02 << 7) - num) / (Q02 << 8));
+                        if (Al > 0 && pred >= (1 << Al))
+                            pred = (1 << Al) - 1;
+                        pred = -pred;
+                    }
+                    workspace[2] = (JCOEF)pred;
+                }
+                /* OK, do the IDCT */
+                (*inverse_DCT)(cinfo, compptr, (JCOEFPTR)workspace, output_ptr, output_col);
+                /* Advance for next column */
+                DC1 = DC2;
+                DC2 = DC3;
+                DC4 = DC5;
+                DC5 = DC6;
+                DC7 = DC8;
+                DC8 = DC9;
+                buffer_ptr++, prev_block_row++, next_block_row++;
+                output_col += compptr->DCT_scaled_size;
+            }
+            output_ptr += compptr->DCT_scaled_size;
+        }
+    }
+
+    if (++(cinfo->output_iMCU_row) < cinfo->total_iMCU_rows)
+        return JPEG_ROW_COMPLETED;
+    return JPEG_SCAN_COMPLETED;
 }
+
+#endif /* BLOCK_SMOOTHING_SUPPORTED */

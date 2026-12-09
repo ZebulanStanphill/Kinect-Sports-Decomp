@@ -85,11 +85,10 @@ extern void fn_82CBD918(Dec_82CB2190 *d, int *outErr, void *dcVlc, int dcEsc, in
 
 static __forceinline unsigned int ReadBit1(Reader_82CB2190 *reader)
 {
-    unsigned __int64 bits = reader->bits;
-    unsigned int bit = (unsigned int)(bits >> 63);
+    unsigned int bit = (unsigned int)(reader->bits >> 63);
     int remaining = reader->remaining;
 
-    reader->bits = bits << 1;
+    reader->bits <<= 1;
     remaining--;
     reader->remaining = remaining;
     if (remaining < 0) {
@@ -187,33 +186,36 @@ static __forceinline int DecodeVlc(Reader_82CB2190 *reader, const Tree_82CB2190 
 int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, short *pred, int same, int dir,
                 short *dcPred, Mb_82CB2190 *mb, QuantInfo_82CB2190 *qInfo, short *outBlock, int stride)
 {
+    Dec_82CB2190 *self = d;
     short numNonZero = 0;
-    const unsigned char *scan = d->f_72c;
+    const unsigned char *scan = self->f_72c;
     int dcErr;
     int acScale = qInfo->acScale;
     int acOffset = qInfo->acOffset;
     int dcStep = qInfo->dcStep;
-    short *coef = d->coefBuf;
+    short *coef = self->coefBuf;
     short nzIdx[64];
     int dc;
+    IdctFn_82CB2190 idct;
     int i;
 
     memset(coef, 0, 0x80);
 
-    if (d->f_5118 != 0 && (d->picType == 0 || d->picType == 4)) {
-        if ((mb->flags & 0x18) != 0) {
-            scan = same ? d->f_71c : d->f_720;
+    if (self->f_5118 != 0 && (self->picType == 0 || self->picType == 4)) {
+        unsigned int acPredFlags = mb->flags & 0x18;
+        if (acPredFlags != 0) {
+            scan = same ? self->f_71c : self->f_720;
         } else {
-            scan = d->f_718;
+            scan = self->f_718;
         }
     }
 
     if (blk < 4) {
-        fn_82CBD918(d, &dcErr, d->dcVlcY, 0x77, dcStep);
+        fn_82CBD918(self, &dcErr, self->dcVlcY, 0x77, dcStep);
     } else {
-        fn_82CBD918(d, &dcErr, d->dcVlcC, 0x77, dcStep);
+        fn_82CBD918(self, &dcErr, self->dcVlcC, 0x77, dcStep);
     }
-    dc = *(int *)d->coefBuf;
+    dc = *(int *)self->coefBuf;
     coef[1] = 0;
     coef[0] = (short)dc;
     if (dcErr != 0) {
@@ -236,11 +238,11 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
         int escapeCode = tbl->escapeCode;
 
         do {
-            unsigned char code = (unsigned char)DecodeVlc(d->reader, vlc);
+            unsigned char code = (unsigned char)DecodeVlc(self->reader, vlc);
             unsigned int run;
             int level;
 
-            if (d->reader->error != 0) {
+            if (self->reader->error != 0) {
                 return 1;
             }
             if ((int)code > escapeCode) {
@@ -252,18 +254,18 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
                 }
                 run = runTable[code];
                 last = (code >= lastThreshold);
-                if (ReadBit1(d->reader) != 0) {
+                if (ReadBit1(self->reader) != 0) {
                     level = -levelTable[code];
                 } else {
                     level = levelTable[code];
                 }
             } else {
-                if (ReadBit1(d->reader) != 0) {
-                    if (d->reader->error != 0) {
+                if (ReadBit1(self->reader) != 0) {
+                    if (self->reader->error != 0) {
                         return 1;
                     }
-                    code = (unsigned char)DecodeVlc(d->reader, vlc);
-                    if (d->reader->error != 0) {
+                    code = (unsigned char)DecodeVlc(self->reader, vlc);
+                    if (self->reader->error != 0) {
                         return 1;
                     }
                     if ((int)code == escapeCode || code >= numCodes) {
@@ -277,15 +279,15 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
                     } else {
                         level += deltaLevelNotLast[run];
                     }
-                    if (ReadBit1(d->reader) != 0) {
+                    if (ReadBit1(self->reader) != 0) {
                         level = -level;
                     }
-                } else if (ReadBit1(d->reader) != 0) {
-                    if (d->reader->error != 0) {
+                } else if (ReadBit1(self->reader) != 0) {
+                    if (self->reader->error != 0) {
                         return 1;
                     }
-                    code = (unsigned char)DecodeVlc(d->reader, vlc);
-                    if (d->reader->error != 0) {
+                    code = (unsigned char)DecodeVlc(self->reader, vlc);
+                    if (self->reader->error != 0) {
                         return 1;
                     }
                     if ((int)code == escapeCode || code >= numCodes) {
@@ -295,33 +297,33 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
                     run = runTable[code];
                     if (code >= lastThreshold) {
                         last = 1;
-                        run += deltaRunLast[level] + d->f_790;
+                        run += deltaRunLast[level] + self->f_790;
                     } else {
-                        run += deltaRunNotLast[level] + d->f_790;
+                        run += deltaRunNotLast[level] + self->f_790;
                     }
-                    if (ReadBit1(d->reader) != 0) {
+                    if (ReadBit1(self->reader) != 0) {
                         level = -level;
                     }
                 } else {
-                    last = ReadBit1(d->reader);
-                    if (d->f_3cb0 >= 4) {
-                        if (d->f_79c != 0) {
-                            fn_82CAF880(d);
-                            d->f_79c = 0;
+                    last = ReadBit1(self->reader);
+                    if (self->f_3cb0 >= 4) {
+                        if (self->f_79c != 0) {
+                            fn_82CAF880(self);
+                            self->f_79c = 0;
                         }
-                        run = ReadBits(d->reader, d->runBits);
-                        if (ReadBit1(d->reader) != 0) {
-                            level = -(int)ReadBits(d->reader, d->levelBits);
+                        run = ReadBits(self->reader, self->runBits);
+                        if (ReadBit1(self->reader) != 0) {
+                            level = -(int)ReadBits(self->reader, self->levelBits);
                         } else {
-                            level = (int)ReadBits(d->reader, d->levelBits);
+                            level = (int)ReadBits(self->reader, self->levelBits);
                         }
                     } else {
-                        run = ReadBits(d->reader, 6);
-                        level = (signed char)ReadBits(d->reader, 8);
+                        run = ReadBits(self->reader, 6);
+                        level = (signed char)ReadBits(self->reader, 8);
                     }
                 }
             }
-            if (d->reader->error != 0) {
+            if (self->reader->error != 0) {
                 return 1;
             }
             pos += run;
@@ -329,8 +331,8 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
                 return 1;
             }
             {
-                int z = scan[pos];
-                nzIdx[numNonZero++] = (short)z;
+                short z = scan[pos];
+                nzIdx[numNonZero++] = z;
                 coef[z] = (short)level;
             }
             pos++;
@@ -338,17 +340,24 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
     }
 
     if (pred != 0) {
-        short *p = pred + (same ? d->topIndex : d->leftIndex);
-        coef[0] += p[0];
+        if (same) {
+            pred += self->topIndex;
+        } else {
+            pred += self->leftIndex;
+        }
+        {
+            short predDc = pred[0];
+            coef[0] += predDc;
+        }
         if (dir != -1) {
             for (i = 1; i < 8; i++) {
                 int idx = i << dir;
                 if (coef[idx] != 0) {
-                    coef[idx] += p[i];
+                    coef[idx] += pred[i];
                 } else {
                     short sIdx = (short)idx;
                     nzIdx[numNonZero++] = sIdx;
-                    coef[sIdx] = p[i];
+                    coef[sIdx] = pred[i];
                 }
             }
         }
@@ -361,16 +370,20 @@ int fn_82CB2190(Dec_82CB2190 *d, AcTable_82CB2190 **pTbl, int blk, int hasAc, sh
         dcPred[i + 8] = coef[i * 8];
     }
 
-    coef[0] = (short)(coef[0] * dcStep);
+    {
+        short dcCoef = coef[0];
+        coef[0] = (short)(dcCoef * dcStep);
+    }
 
     for (i = 0; i < numNonZero; i++) {
         short idx = nzIdx[i];
-        short v = coef[idx];
-        short val = (short)((short)acScale * v + (((v >> 15) ^ acOffset) - (v >> 15)));
-        coef[idx] = (short)(val & (v ? -1 : 0));
+        int sign = coef[idx] >> 15;
+        short val = (short)((short)acScale * coef[idx] + (sign ^ acOffset) - sign);
+        coef[idx] = (short)(val & (coef[idx] ? -1 : 0));
     }
 
-    d->f_798 = 0xff;
-    d->idct(outBlock, outBlock, stride, 0xff);
+    self->f_798 = 0xff;
+    idct = self->idct;
+    idct(outBlock, outBlock, stride, 0xff);
     return 0;
 }

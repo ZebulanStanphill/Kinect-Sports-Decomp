@@ -5,9 +5,12 @@ typedef struct Functor_82483F40 {
     struct Functor_82483F40 *self;
 } Functor_82483F40;
 
-typedef struct SoundName_82483F40 {
-    int v[4];
-} SoundName_82483F40;
+/* R1::Soundscape::AudioVariant_c (vtable, name string, id): 0x24 bytes. */
+typedef struct AudioVariant_82483F40 {
+    void *vt;        /* 0x0 */
+    char name[0x1c]; /* 0x4 */
+    unsigned int id; /* 0x20 */
+} AudioVariant_82483F40;
 
 typedef struct Node_82483F40 {
     struct Node_82483F40 *next;
@@ -32,9 +35,9 @@ extern void fn_822A1CA8(Functor_82483F40 *a, Functor_82483F40 *b);
 extern int fn_824867B8(int obj);
 extern void fn_8251CF80(int handle, int flags, Args_82483F40 *args);
 extern void fn_82536590(int *id, int flags);
-extern int fn_828647D8(SoundName_82483F40 *name);
-extern void fn_82864898(SoundName_82483F40 *name);
-extern SoundName_82483F40 *fn_82864988(SoundName_82483F40 *name, const char *str);
+extern int fn_828647D8(AudioVariant_82483F40 *name);
+extern void fn_82864898(AudioVariant_82483F40 *name);
+extern AudioVariant_82483F40 *fn_82864988(AudioVariant_82483F40 *name, const char *str);
 extern void fn_82460270(void);
 extern char lbl_821BC758[];
 extern char lbl_821BDAAC[];
@@ -66,7 +69,7 @@ void fn_82483F40(int param_1)
     }
     if (c1 - c2 == 0) {
         unsigned int key;
-match:
+    match:
         key = *(unsigned int *)(obj + 0x18ec);
         lbl_831D1298[0x20] = 2;
         {
@@ -89,8 +92,8 @@ match:
         if (key != 0) {
             char *mgr = fn_82270B70();
             Node_82483F40 *n;
-            for (n = (*(Node_82483F40 **)(mgr + 0xa8))->next;
-                 n != *(Node_82483F40 **)(mgr + 0xa8); n = n->next) {
+            for (n = (*(Node_82483F40 **)(mgr + 0xa8))->next; n != *(Node_82483F40 **)(mgr + 0xa8);
+                 n = n->next) {
                 if (n->key == key && n->f10b4 == 0) {
                     n->f20 = 0;
                 }
@@ -99,7 +102,7 @@ match:
     } else {
         int v;
         {
-            SoundName_82483F40 name;
+            AudioVariant_82483F40 name;
             id = fn_828647D8(fn_82864988(&name, "Play_speech_frontend_host_start_game"));
             fn_82864898(&name);
         }

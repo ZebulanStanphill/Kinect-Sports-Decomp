@@ -37,26 +37,28 @@ typedef struct Source_82E64A80 {
 
 extern void fn_82E50CB8(void *lock);
 extern void fn_82E50F10(void *lock);
-extern int fn_82E644B8(void *entries, int index, Entry_82E64A80 **out);
-extern int fn_82E64450(void *props, unsigned int index, Prop_82E64A80 **out);
+extern int fn_82E644B8(void *entries, int index, void **out);
+extern int fn_82E64450(void *props, unsigned int index, void **out);
 extern int fn_82E64220(void *props, Prop_82E64A80 *prop, int *outIndex);
 extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
 extern void fn_82E4FE40(void *memory);
 extern void fn_82E72FB8(PropValue_82E64A80 *value);
 extern int fn_82E72FC0(PropValue_82E64A80 *dst, const PropValue_82E64A80 *src, unsigned short vt);
 
-static __forceinline Entry_82E64A80 *FindEntry(void *entries, int index)
+static __forceinline Entry_82E64A80 *FindEntry(void *entries, int index, void **item)
 {
-    Entry_82E64A80 *entry;
+    int found = fn_82E644B8(entries, index, item);
+    Entry_82E64A80 *entry = (Entry_82E64A80 *)*item;
 
-    return fn_82E644B8(entries, index, &entry) ? entry : 0;
+    return found ? entry : 0;
 }
 
-static __forceinline Prop_82E64A80 *GetProp(void *props, unsigned int index)
+static __forceinline Prop_82E64A80 *GetProp(void *props, unsigned int index, void **item)
 {
-    Prop_82E64A80 *prop;
+    int found = fn_82E64450(props, index, item);
+    Prop_82E64A80 *prop = (Prop_82E64A80 *)*item;
 
-    return fn_82E64450(props, index, &prop) ? prop : 0;
+    return found ? prop : 0;
 }
 
 int fn_82E64A80(Source_82E64A80 *self, const PropKey_82E64A80 *key, const PropValue_82E64A80 *value)
@@ -65,19 +67,20 @@ int fn_82E64A80(Source_82E64A80 *self, const PropKey_82E64A80 *key, const PropVa
     Prop_82E64A80 *prop;
     unsigned int i;
     int hr;
+    void *item;
 
     fn_82E50CB8(self->lock);
     if (self->currentIndex == -1) {
         hr = 0x80004005;
         goto done;
     }
-    entry = FindEntry(self->entries, self->currentIndex);
+    entry = FindEntry(self->entries, self->currentIndex, &item);
     if (entry == 0) {
         hr = 0x80004003;
         goto done;
     }
     for (i = 0; i < entry->propCount; i++) {
-        prop = GetProp(entry->props, i);
+        prop = GetProp(entry->props, i, &item);
         if (prop == 0) {
             hr = 0x80004003;
             goto done;

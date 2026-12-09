@@ -60,22 +60,23 @@ int fn_822C52C0(void *source, unsigned int frame, float weight, __vector4 offset
     void *buf3;
     void *buf4;
 
+    /* The original keeps the animation handle and the heap tag in one stack slot (0x50). */
+    union {
+        Temporary_822C52C0 temporary;
+        int code;
+    } slot;
+
     *outOffset = __VMXGetReg(77);
     *outWeight = zero;
     result = 0;
-    {
-        Temporary_822C52C0 temporary;
-
-        fn_8255F880(&temporary, source);
-        animation = fn_8255F8D0(&temporary, zero, lbl_821CA45C[1], 0);
-    }
+    fn_8255F880(&slot.temporary, source);
+    animation = fn_8255F8D0(&slot.temporary, zero, lbl_821CA45C[1], 0);
     if (frame < fn_827F7210(fn_827F3C20(animation))) {
-        int code;
         char params[0x20];
         char temp[0x20];
 
-        code = 0;
-        fn_82811438(params, &code, 0x10);
+        slot.code = 0;
+        fn_82811438(params, &slot.code, 0x10);
         size = fn_827F3AB0(animation);
         buf1 = fn_82811080(lbl_8320A3E0, size, params);
         fn_827F3B90(animation, buf1, size);
@@ -89,17 +90,17 @@ int fn_822C52C0(void *source, unsigned int frame, float weight, __vector4 offset
         fn_827F94B0(fn_827F3C20(animation), buf4);
         fn_822C5550(animation, frame, weight, offset, outOffset, outWeight);
         fn_827F94B0(fn_827F3C20(animation), 0);
-        code = 3;
-        fn_82811238(lbl_8320A3E0, buf4, fn_82811438(temp, &code, 0x10));
+        slot.code = 3;
+        fn_82811238(lbl_8320A3E0, buf4, fn_82811438(temp, &slot.code, 0x10));
         fn_827F74C0(fn_827F3C20(animation), 0);
-        code = 3;
-        fn_82811238(lbl_8320A3E0, buf3, fn_82811438(temp, &code, 0x10));
+        slot.code = 3;
+        fn_82811238(lbl_8320A3E0, buf3, fn_82811438(temp, &slot.code, 0x10));
         fn_827F3B30(animation, 0);
-        code = 3;
-        fn_82811238(lbl_8320A3E0, buf2, fn_82811438(temp, &code, 0x10));
+        slot.code = 3;
+        fn_82811238(lbl_8320A3E0, buf2, fn_82811438(temp, &slot.code, 0x10));
         fn_827F3B90(animation, 0, 0);
-        code = 3;
-        fn_82811238(lbl_8320A3E0, buf1, fn_82811438(temp, &code, 0x10));
+        slot.code = 3;
+        fn_82811238(lbl_8320A3E0, buf1, fn_82811438(temp, &slot.code, 0x10));
         result = 1;
     }
     animation->vt->release(animation, 0);

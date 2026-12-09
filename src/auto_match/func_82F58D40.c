@@ -4,7 +4,7 @@
 
 typedef struct Detector_82F58D40 {
     char pad0[0x30];
-    int count;                          /* 0x30 */
+    int count; /* 0x30 */
 } Detector_82F58D40;
 
 typedef struct DetectorPair_82F58D40 {
@@ -13,23 +13,23 @@ typedef struct DetectorPair_82F58D40 {
 } DetectorPair_82F58D40;
 
 typedef struct Tracker_82F58D40 {
-    DetectorPair_82F58D40 pairs[2];     /* 0x0 */
-    int enabled;                        /* 0x10 */
-    float hold[2];                      /* 0x14 */
+    DetectorPair_82F58D40 pairs[2]; /* 0x0 */
+    int enabled;                    /* 0x10 */
+    float hold[2];                  /* 0x14 */
     char pad1c[4];
-    unsigned int minCount;              /* 0x20 */
+    unsigned int minCount; /* 0x20 */
 } Tracker_82F58D40;
 
 typedef struct Input_82F58D40 {
     int unk0;
-    int id;                             /* 0x4 */
+    int id; /* 0x4 */
 } Input_82F58D40;
 
 typedef struct Result_82F58D40 {
     int active;
-    float confidence;                   /* 0x4 */
-    float hold;                         /* 0x8 */
-    int id;                             /* 0xc */
+    float confidence; /* 0x4 */
+    float hold;       /* 0x8 */
+    int id;           /* 0xc */
 } Result_82F58D40;
 
 extern const float lbl_82006848;
@@ -69,7 +69,7 @@ int fn_82F58D40(Tracker_82F58D40 *tracker, Input_82F58D40 *input, float scale, u
         secondRatio = fn_82F58C88(second);
         count = fn_82F593E8(first->count, second->count);
         if ((triggered[0] != 0 || triggered[1] != 0) && count >= tracker->minCount) {
-            tracker->hold[index] += scale * lbl_82006848;
+            tracker->hold[index] += scale * 0.001f;
         }
         if (result != 0) {
             result->confidence = fn_82F593C8(1.0f, fn_82F593D8(firstRatio, secondRatio));

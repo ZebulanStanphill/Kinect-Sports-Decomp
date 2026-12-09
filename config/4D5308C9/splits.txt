@@ -11482,7 +11482,7 @@ auto_match/func_822C4718.cpp:
 	.pdata      start:0x821E1E58 end:0x821E1E60
 	.text       start:0x822C4718 end:0x822C47A4
 
-auto_match/func_822C47A8.c:
+auto_match/func_822C47A8.cpp:
 	.pdata      start:0x821E1E60 end:0x821E1E68
 	.text       start:0x822C47A8 end:0x822C49D8
 
@@ -60678,7 +60678,7 @@ auto_match/func_826AC4B0.c:
 	.pdata      start:0x821F6A88 end:0x821F6A90
 	.text       start:0x826AC4B0 end:0x826ACCA8
 
-auto_match/func_826ACCA8.c:
+auto_match/func_826ACCA8.cpp:
 	.pdata      start:0x821F6A90 end:0x821F6A98
 	.text       start:0x826ACCA8 end:0x826AD074
 

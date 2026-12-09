@@ -157,6 +157,7 @@ static __forceinline unsigned int ReadBits(Reader_82C62ED0 *reader, unsigned int
     unsigned int value = 0;
     int available = reader->available;
     unsigned int take = available + 16;
+    unsigned int tail;
 
     if (remaining > 32) {
         return 0;
@@ -179,7 +180,8 @@ static __forceinline unsigned int ReadBits(Reader_82C62ED0 *reader, unsigned int
         take = available + 16;
     }
 
-    value += (unsigned int)(reader->cache >> (64 - remaining));
+    tail = (unsigned int)(reader->cache >> (64 - remaining));
+    value += tail;
     available -= remaining;
     reader->available = available;
     reader->cache <<= remaining;
@@ -227,11 +229,17 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
 
     if (decoder->f_3cb0 == 6) {
         if (decoder->f_d9c != 0) {
-            decoder->f_da0 = ReadBit1(decoder->reader);
+            {
+                int value = ReadBit1(decoder->reader);
+                decoder->f_da0 = value;
+            }
         }
         SkipBits(decoder->reader, 2);
         if (decoder->f_3cb0 == 6 && decoder->f_3a08 != 0) {
-            decoder->f_3a0c = ReadBits(decoder->reader, 1);
+            {
+                int value = ReadBits(decoder->reader, 1);
+                decoder->f_3a0c = value;
+            }
         }
     }
 
@@ -301,7 +309,10 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
             }
         }
     } else {
-        decoder->f_120 = ReadBits(decoder->reader, (decoder->f_3cb0 == 5) ? 1 : 2);
+        {
+            int value = ReadBits(decoder->reader, (decoder->f_3cb0 == 5) ? 1 : 2);
+            decoder->f_120 = value;
+        }
     }
 
     if (decoder->f_d6c != 0) {
@@ -332,12 +343,18 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
         if (decoder->f_3cb0 >= 6) {
             decoder->f_fa8 = pqindex;
             if (pqindex <= 8) {
-                decoder->f_fc = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_fc = value;
+                }
             } else {
                 decoder->f_fc = 0;
             }
             if (decoder->f_d98 != 0) {
-                decoder->f_d8c = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_d8c = value;
+                }
             }
             if (decoder->f_d90 == 0) {
                 if (decoder->f_fa8 <= 8) {
@@ -380,7 +397,10 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
         }
 
         decoder->f_f8 = pqindex;
-        if (pqindex <= 0 || pqindex > 31) {
+        if (pqindex <= 0) {
+            goto fail;
+        }
+        if (pqindex > 31) {
             goto fail;
         }
     }
@@ -391,11 +411,17 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
     }
 
     if (isSkipped != 0 && decoder->f_3b98 != 0) {
-        decoder->f_3b9c = ReadBits(decoder->reader, 1);
+        {
+            int value = ReadBits(decoder->reader, 1);
+            decoder->f_3b9c = value;
+        }
     }
 
     if (decoder->f_5440 != 0) {
-        decoder->f_198 = ReadBits(decoder->reader, 1);
+        {
+            int value = ReadBits(decoder->reader, 1);
+            decoder->f_198 = value;
+        }
         if (decoder->f_198 != 0) {
             decoder->f_198 += (int)ReadBits(decoder->reader, 1);
         }
@@ -407,9 +433,15 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
 
     if (decoder->f_120 != 2 && decoder->f_120 != 4 && decoder->f_3cb0 == 6 && decoder->f_3a24 != 0) {
         if (decoder->f_f8c != 0) {
-            decoder->f_3a28 = ReadBits(decoder->reader, 1);
+            {
+                int value = ReadBits(decoder->reader, 1);
+                decoder->f_3a28 = value;
+            }
         } else {
-            decoder->f_3a28 = ReadBits(decoder->reader, 2);
+            {
+                int value = ReadBits(decoder->reader, 2);
+                decoder->f_3a28 = value;
+            }
         }
     }
 
@@ -448,7 +480,10 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
 
     if (decoder->f_120 == 0 || decoder->f_120 == 4) {
         if (decoder->f_3cb0 < 5) {
-            decoder->f_3ca8 = ReadBits(decoder->reader, 5);
+            {
+                int value = ReadBits(decoder->reader, 5);
+                decoder->f_3ca8 = value;
+            }
         }
         rc = fn_82C5F8E8(decoder, decoder->f_3ca8);
         if (rc != 0) {
@@ -468,21 +503,33 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
         }
         if (decoder->f_fa4 == 0 && decoder->f_3cb0 >= 3) {
             if (decoder->f_190 != 0) {
-                decoder->f_18c = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_18c = value;
+                }
             }
             if (decoder->f_18c == 0) {
-                decoder->f_b94 = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_b94 = value;
+                }
                 if (decoder->f_b94 != 0) {
                     decoder->f_b94 += ReadBits(decoder->reader, 1);
                 }
-                decoder->f_ba0 = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_ba0 = value;
+                }
                 if (decoder->f_ba0 != 0) {
                     decoder->f_ba0 += ReadBits(decoder->reader, 1);
                 }
                 decoder->f_ba8 = decoder->f_ba0;
                 decoder->f_ba4 = decoder->f_ba0;
             }
-            decoder->f_82c = ReadBits(decoder->reader, 1);
+            {
+                int value = ReadBits(decoder->reader, 1);
+                decoder->f_82c = value;
+            }
         }
         if ((decoder->f_5118 != 0 || decoder->f_f8c != 0) && decoder->f_fc8 != 0) {
             fn_82C58FB8(decoder, 0);
@@ -501,10 +548,16 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
         }
         if (decoder->f_3cb0 >= 3) {
             if (decoder->f_190 != 0) {
-                decoder->f_18c = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_18c = value;
+                }
             }
             if (decoder->f_18c == 0) {
-                decoder->f_b94 = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_b94 = value;
+                }
                 if (decoder->f_b94 != 0) {
                     decoder->f_b94 += ReadBits(decoder->reader, 1);
                 }
@@ -514,9 +567,15 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
             decoder->f_ba8 = decoder->f_b94;
             decoder->f_ba4 = decoder->f_b94;
             decoder->f_ba0 = decoder->f_b94;
-            decoder->f_82c = ReadBits(decoder->reader, 1);
+            {
+                int value = ReadBits(decoder->reader, 1);
+                decoder->f_82c = value;
+            }
             if (decoder->f_3cb0 < 6) {
-                decoder->f_7f8 = ReadBits(decoder->reader, 1);
+                {
+                    int value = ReadBits(decoder->reader, 1);
+                    decoder->f_7f8 = value;
+                }
             }
         }
         if (decoder->f_120 == 1) {
@@ -524,13 +583,11 @@ int fn_82C62ED0(Decoder_82C62ED0 *decoder)
         }
     }
 
-    if (decoder->reader->error == 0) {
-        goto done;
+    if (decoder->reader->error != 0) {
+        goto fail;
     }
+    return 0;
 
 fail:
     return 1;
-
-done:
-    return 0;
 }

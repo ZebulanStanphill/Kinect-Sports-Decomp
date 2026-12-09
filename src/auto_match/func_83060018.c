@@ -1,178 +1,140 @@
-#include "xdk/vectorintrinsics.h"
+/* Cuts a convex polygon (a circular list of edges, each with its plane) with the
+   given vertex: the edges that do not see the vertex below their plane form the
+   visible run; the longest such run is replaced by two new edges to the vertex. */
+typedef struct Vertex_83060018 {
+    float x, y, z;
+} Vertex_83060018;
 
-extern void fn_8305FFB8();
-extern int fn_83065B90();
-extern void fn_83065BA8();
-extern void fn_83066770();
-extern int fn_83066788();
+typedef struct Plane_83060018 {
+    float normal[3];
+    float origin[3];
+} Plane_83060018;
 
-void fn_83060018(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+typedef struct Edge_83060018 {
+    int from;             /* 0x00 */
+    int to;               /* 0x04 */
+    Plane_83060018 plane; /* 0x08 */
+    char pad20[4];
+    struct Edge_83060018 *prev; /* 0x24 */
+    struct Edge_83060018 *next; /* 0x28 */
+    unsigned char visible;      /* 0x2c */
+} Edge_83060018;
+
+typedef struct Hull_83060018 {
+    Vertex_83060018 *vertices;
+} Hull_83060018;
+
+extern void fn_8305FFB8(Hull_83060018 *hull, void *context, Vertex_83060018 *from, Vertex_83060018 *to,
+                        Plane_83060018 *plane);
+extern int fn_83066788(Plane_83060018 *plane, Vertex_83060018 *point, float epsilon);
+extern void *fn_83066770(void *context);
+extern void *fn_83065B90(unsigned int size);
+extern void fn_83065BA8(void *p);
+
+static __forceinline void InitPlane_83060018(Hull_83060018 *hull, void *context, Vertex_83060018 *from,
+                                             Vertex_83060018 *to, Plane_83060018 *plane)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f31;
+    fn_8305FFB8(hull, fn_83066770(context), from, to, plane);
+}
 
-    *(double *)((stack + (-96))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)((int)r4 * (12));
-    r9 = (unsigned int)(*(const unsigned int *)((r7)));
-    f31 = f1;
-    r31 = (unsigned int)(*(const unsigned int *)((r8)));
-    r27 = r3;
-    r25 = r4;
-    r23 = r5;
-    r26 = r7;
-    r22 = r8;
-    r29 = r10 + r11;
-    r28 = 0;
-    r30 = 0;
-    if (((int)(r9) <= (int)(0))) goto L_830600A4;
-L_83060064:
-    r4 = r29;
-    f1 = f31;
-    r3 = r31 + (8);
-    r3 = (unsigned int)fn_83066788(r3, r4, f1);
-    r11 = r3 + (-1);
-    r10 = r11 + (-1);
-    r10 = (r11 & 0xFFu);
-    *(unsigned char *)(((char *)(r31) + (44))) = (unsigned char)(r11);
-    if (((r10) == (0))) goto L_83060090;
-    r28 = 1;
-L_83060090:
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r30 = r30 + (1);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((int)(r30) < (int)(r11))) goto L_83060064;
-L_830600A4:
-    r11 = (r28 & 0xFFu);
-    if (((r11) == (0))) goto L_830602A4;
-    r9 = (unsigned int)(*(const unsigned int *)((r26)));
-    r3 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r22)));
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r10 = -1;
-    r8 = 0;
-    if (((int)(r9) <= (int)(0))) goto L_83060100;
-L_830600D8:
-    r31 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (44))));
-    if (((r31) != (0))) goto L_830600FC;
-    r31 = (unsigned int)(*(const unsigned int *)((r26)));
-    r8 = r8 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    if (((int)(r8) < (int)(r31))) goto L_830600D8;
-    goto L_83060100;
-L_830600FC:
-    r10 = 0;
-L_83060100:
-    r8 = 0;
-    if (((int)(r9) <= (int)(0))) goto L_8306018C;
-    r9 = (unsigned int)(*(const unsigned int *)((r26)));
-L_83060110:
-    r31 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (44))));
-    if (((r31) != (0))) goto L_8306017C;
-    r31 = (r5 & 0xFFu);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r31 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (44))));
-    if (((r31) == (0))) goto L_8306014C;
-    r10 = r10 + (1);
-    if (((r31) == (0))) goto L_8306017C;
-    if (((int)(r10) <= (int)(r4))) goto L_83060174;
-    r4 = r10;
-    r7 = r3;
-    goto L_83060170;
-L_8306014C:
-    r3 = r11;
-    r5 = 1;
-    r10 = 1;
-    if (((r31) == (0))) goto L_8306017C;
-    if (((int)(r4) >= (int)(1))) goto L_83060174;
-    r4 = 1;
-    r7 = r11;
-L_83060170:
-    r6 = r11;
-L_83060174:
-    r10 = 0;
-    r5 = 0;
-L_8306017C:
-    r8 = r8 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    if (((int)(r8) < (int)(r9))) goto L_83060110;
-L_8306018C:
-    r3 = 48;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (40))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (36))));
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    r30 = r3;
-    r3 = 48;
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r31 = r3;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r25);
-    r3 = r23;
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    *(unsigned int *)((r31)) = (unsigned int)(r25);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    *(unsigned int *)(((char *)(r30) + (36))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (40))));
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r9 = (unsigned int)((int)r9 * (12));
-    r10 = (unsigned int)((int)r10 * (12));
-    r25 = r9 + r11;
-    r24 = r10 + r11;
-    fn_83066770();
-    r4 = r3;
-    r3 = r27;
-    r5 = r24;
-    r6 = r25;
-    r7 = r30 + (8);
-    fn_8305FFB8(r3, r4, r5, r6, r7);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r23;
-    r9 = (unsigned int)((int)r10 * (12));
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r10 = (unsigned int)((int)r8 * (12));
-    r25 = r9 + r11;
-    r24 = r10 + r11;
-    fn_83066770();
-    r4 = r3;
-    r3 = r27;
-    r5 = r24;
-    r6 = r25;
-    r7 = r31 + (8);
-    fn_8305FFB8(r3, r4, r5, r6, r7);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    r3 = r29;
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (40))));
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r31);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = r11 + (2);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-L_83060274:
-    r31 = 0;
-    if (((r3) == (r28))) goto L_83060284;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-L_83060284:
-    fn_83065BA8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r3 = r31;
-    r11 = r11 + (-1);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-    if (((r31) != (0))) goto L_83060274;
-    *(unsigned int *)((r22)) = (unsigned int)(r30);
-L_830602A4:
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return;
+void fn_83060018(Hull_83060018 *hull, int index, void *context, float epsilon, int *count,
+                 Edge_83060018 **head)
+{
+    Vertex_83060018 *point = &hull->vertices[index];
+    Edge_83060018 *edge = *head;
+    unsigned char any = 0;
+    int i;
+
+    for (i = 0; i < *count; i++) {
+        edge->visible = fn_83066788(&edge->plane, point, epsilon) != 1;
+        if (edge->visible) {
+            any = 1;
+        }
+        edge = edge->next;
+    }
+    if (any) {
+        Edge_83060018 *start = 0;
+        Edge_83060018 *bestFirst = 0;
+        Edge_83060018 *bestLast = 0;
+        unsigned char inRun = 0;
+        int bestLength = 0;
+        int length = -1;
+        Edge_83060018 *after;
+        Edge_83060018 *before;
+        Edge_83060018 *first;
+        Edge_83060018 *second;
+        Edge_83060018 *next;
+        Vertex_83060018 *from;
+        Vertex_83060018 *to;
+
+        edge = *head;
+        for (i = 0; i < *count; i++) {
+            if (edge->visible) {
+                length = 0;
+                break;
+            }
+            edge = edge->next;
+        }
+        for (i = 0; i < *count; i++) {
+            if (!edge->visible) {
+                if (inRun) {
+                    length++;
+                    if (edge->next->visible) {
+                        if (length > bestLength) {
+                            bestLength = length;
+                            bestFirst = start;
+                            bestLast = edge;
+                        }
+                        inRun = 0;
+                        length = 0;
+                    }
+                } else {
+                    start = edge;
+                    inRun = 1;
+                    length = 1;
+                    if (edge->next->visible) {
+                        if (bestLength < 1) {
+                            bestLength = 1;
+                            bestFirst = edge;
+                            bestLast = edge;
+                        }
+                        inRun = 0;
+                        length = 0;
+                    }
+                }
+            }
+            edge = edge->next;
+        }
+        after = bestLast->next;
+        before = bestFirst->prev;
+        first = fn_83065B90(0x30);
+        second = fn_83065B90(0x30);
+        first->from = after->from;
+        first->to = index;
+        second->from = index;
+        second->to = before->to;
+        first->prev = after->prev;
+        first->next = second;
+        second->prev = first;
+        second->next = before->next;
+        InitPlane_83060018(hull, context, &hull->vertices[first->from], &hull->vertices[first->to],
+                           &first->plane);
+        InitPlane_83060018(hull, context, &hull->vertices[second->from], &hull->vertices[second->to],
+                           &second->plane);
+        after->prev->next = first;
+        before->next->prev = second;
+        *count += 2;
+        edge = after;
+        do {
+            if (edge == before) {
+                next = 0;
+            } else {
+                next = edge->next;
+            }
+            fn_83065BA8(edge);
+            (*count)--;
+            edge = next;
+        } while (edge != 0);
+        *head = first;
+    }
 }

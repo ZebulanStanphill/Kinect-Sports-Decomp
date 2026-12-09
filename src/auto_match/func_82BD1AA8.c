@@ -1,39 +1,42 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
+typedef struct Key_82BD1AA8 {
+    unsigned char bytes[12];
+} Key_82BD1AA8;
 
+typedef struct Node_82BD1AA8 {
+    int first;
+    int last;
+    int pad8[2];
+    struct Node_82BD1AA8 *next;     /* 0x10 */
+    struct Node_82BD1AA8 *children; /* 0x14 */
+} Node_82BD1AA8;
 
-int * fn_82BD1AA8(int param_1,int param_2,int param_3)
-
+/* Finds the child of parent whose first key equals key. */
+Node_82BD1AA8 *fn_82BD1AA8(Node_82BD1AA8 *parent, const Key_82BD1AA8 *key, const Key_82BD1AA8 *keys)
 {
-  int *piVar1;
-  int iVar2;
-  bool bVar3;
-  int iVar4;
-  char *pcVar5;
-  
-  piVar1 = *(int **)(param_1 + 0x14);
-  do {
-    if (piVar1 == (int *)0x0) {
-      return (int *)0x0;
+    Node_82BD1AA8 *child;
+    if (parent->children == 0) {
+        return 0;
     }
-    iVar4 = 0;
-    pcVar5 = (char *)(*piVar1 * 0xc + param_3);
-    iVar2 = param_2 - (int)pcVar5;
+    child = parent->children;
     do {
-      if (*pcVar5 != pcVar5[iVar2]) {
-        bVar3 = false;
-        goto LAB_82bd1af0;
-      }
-      iVar4 = iVar4 + 1;
-      pcVar5 = pcVar5 + 1;
-    } while (iVar4 < 0xc);
-    bVar3 = true;
-LAB_82bd1af0:
-    if (bVar3) {
-      return piVar1;
-    }
-    piVar1 = (int *)piVar1[4];
-  } while( true );
+        const unsigned char *p = keys[child->first].bytes;
+        const unsigned char *q = key->bytes;
+        unsigned char equal;
+        int i;
+        for (i = 0; i < 12; i++) {
+            if (*p != *q) {
+                equal = 0;
+                goto done;
+            }
+            p++;
+            q++;
+        }
+        equal = 1;
+    done:
+        if (equal) {
+            return child;
+        }
+        child = child->next;
+    } while (child != 0);
+    return 0;
 }
-

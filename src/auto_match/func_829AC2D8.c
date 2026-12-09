@@ -1,179 +1,240 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* IJG libjpeg 6b jdmarker.c get_sos (open-source; licence in docs/licenses/), as built into
+   D3DX's libjpeg (/O2). The upstream text, unchanged (the file's private declarations and this
+   one function); JPEG_D3DX selects D3DX's build of the headers (boolean is int, see jpeglib.h). */
+#define JPEG_D3DX
+#define get_sos fn_829AC2D8
 
-/* WARNING: Inlined function: __savegprlr_20 */
+#define JPEG_INTERNALS
+#include "jpeg-6b/jinclude.h"
+#include "jpeg-6b/jpeglib.h"
 
-undefined8 fn_829AC2D8(int *param_1)
+typedef enum { /* JPEG marker codes */
+    M_SOF0 = 0xc0,
+    M_SOF1 = 0xc1,
+    M_SOF2 = 0xc2,
+    M_SOF3 = 0xc3,
 
+    M_SOF5 = 0xc5,
+    M_SOF6 = 0xc6,
+    M_SOF7 = 0xc7,
+
+    M_JPG = 0xc8,
+    M_SOF9 = 0xc9,
+    M_SOF10 = 0xca,
+    M_SOF11 = 0xcb,
+
+    M_SOF13 = 0xcd,
+    M_SOF14 = 0xce,
+    M_SOF15 = 0xcf,
+
+    M_DHT = 0xc4,
+
+    M_DAC = 0xcc,
+
+    M_RST0 = 0xd0,
+    M_RST1 = 0xd1,
+    M_RST2 = 0xd2,
+    M_RST3 = 0xd3,
+    M_RST4 = 0xd4,
+    M_RST5 = 0xd5,
+    M_RST6 = 0xd6,
+    M_RST7 = 0xd7,
+
+    M_SOI = 0xd8,
+    M_EOI = 0xd9,
+    M_SOS = 0xda,
+    M_DQT = 0xdb,
+    M_DNL = 0xdc,
+    M_DRI = 0xdd,
+    M_DHP = 0xde,
+    M_EXP = 0xdf,
+
+    M_APP0 = 0xe0,
+    M_APP1 = 0xe1,
+    M_APP2 = 0xe2,
+    M_APP3 = 0xe3,
+    M_APP4 = 0xe4,
+    M_APP5 = 0xe5,
+    M_APP6 = 0xe6,
+    M_APP7 = 0xe7,
+    M_APP8 = 0xe8,
+    M_APP9 = 0xe9,
+    M_APP10 = 0xea,
+    M_APP11 = 0xeb,
+    M_APP12 = 0xec,
+    M_APP13 = 0xed,
+    M_APP14 = 0xee,
+    M_APP15 = 0xef,
+
+    M_JPG0 = 0xf0,
+    M_JPG13 = 0xfd,
+    M_COM = 0xfe,
+
+    M_TEM = 0x01,
+
+    M_ERROR = 0x100
+} JPEG_MARKER;
+
+/* Private state */
+
+typedef struct {
+    struct jpeg_marker_reader pub; /* public fields */
+
+    /* Application-overridable marker processing methods */
+    jpeg_marker_parser_method process_COM;
+    jpeg_marker_parser_method process_APPn[16];
+
+    /* Limit on marker data length to save for each marker type */
+    unsigned int length_limit_COM;
+    unsigned int length_limit_APPn[16];
+
+    /* Status of COM/APPn marker saving */
+    jpeg_saved_marker_ptr cur_marker; /* NULL if not processing a marker */
+    unsigned int bytes_read;          /* data bytes read so far in marker */
+    /* Note: cur_marker is not linked into marker_list until it's all read. */
+} my_marker_reader;
+
+typedef my_marker_reader *my_marker_ptr;
+
+/*
+ * Macros for fetching data from the data source module.
+ *
+ * At all times, cinfo->src->next_input_byte and ->bytes_in_buffer reflect
+ * the current restart point; we update them only when we have reached a
+ * suitable place to restart if a suspension occurs.
+ */
+
+/* Declare and initialize local copies of input pointer/count */
+#define INPUT_VARS(cinfo)                                                                                    \
+    struct jpeg_source_mgr *datasrc = (cinfo)->src;                                                          \
+    const JOCTET *next_input_byte = datasrc->next_input_byte;                                                \
+    size_t bytes_in_buffer = datasrc->bytes_in_buffer
+
+/* Unload the local copies --- do this only at a restart boundary */
+#define INPUT_SYNC(cinfo)                                                                                    \
+    (datasrc->next_input_byte = next_input_byte, datasrc->bytes_in_buffer = bytes_in_buffer)
+
+/* Reload the local copies --- used only in MAKE_BYTE_AVAIL */
+#define INPUT_RELOAD(cinfo)                                                                                  \
+    (next_input_byte = datasrc->next_input_byte, bytes_in_buffer = datasrc->bytes_in_buffer)
+
+/* Internal macro for INPUT_BYTE and INPUT_2BYTES: make a byte available.
+ * Note we do *not* do INPUT_SYNC before calling fill_input_buffer,
+ * but we must reload the local copies after a successful fill.
+ */
+#define MAKE_BYTE_AVAIL(cinfo, action)                                                                       \
+    if (bytes_in_buffer == 0) {                                                                              \
+        if (!(*datasrc->fill_input_buffer)(cinfo)) {                                                         \
+            action;                                                                                          \
+        }                                                                                                    \
+        INPUT_RELOAD(cinfo);                                                                                 \
+    }
+
+/* Read a byte into variable V.
+ * If must suspend, take the specified action (typically "return FALSE").
+ */
+#define INPUT_BYTE(cinfo, V, action)                                                                         \
+    MAKESTMT(MAKE_BYTE_AVAIL(cinfo, action); bytes_in_buffer--; V = GETJOCTET(*next_input_byte++);)
+
+/* As above, but read two bytes interpreted as an unsigned 16-bit integer.
+ * V should be declared unsigned int or perhaps INT32.
+ */
+#define INPUT_2BYTES(cinfo, V, action)                                                                       \
+    MAKESTMT(MAKE_BYTE_AVAIL(cinfo, action); bytes_in_buffer--;                                              \
+             V = ((unsigned int)GETJOCTET(*next_input_byte++)) << 8; MAKE_BYTE_AVAIL(cinfo, action);         \
+             bytes_in_buffer--; V += GETJOCTET(*next_input_byte++);)
+
+/*
+ * Routines to process JPEG markers.
+ *
+ * Entry condition: JPEG marker itself has been read and its code saved
+ *   in cinfo->unread_marker; input restart point is just after the marker.
+ *
+ * Exit: if return TRUE, have read and processed any parameters, and have
+ *   updated the restart point to point after the parameters.
+ *   If return FALSE, was forced to suspend before reaching end of
+ *   marker parameters; restart point has not been moved.  Same routine
+ *   will be called again after application supplies more input data.
+ *
+ * This approach to suspension assumes that all of a marker's parameters
+ * can fit into a single input bufferload.  This should hold for "normal"
+ * markers.  Some COM/APPn markers might have large parameter segments
+ * that might not fit.  If we are simply dropping such a marker, we use
+ * skip_input_data to get past it, and thereby put the problem on the
+ * source manager's shoulders.  If we are saving the marker's contents
+ * into memory, we use a slightly different convention: when forced to
+ * suspend, the marker processor updates the restart point to the end of
+ * what it's consumed (ie, the end of the buffer) before returning FALSE.
+ * On resumption, cinfo->unread_marker still contains the marker code,
+ * but the data source will point to the next chunk of marker data.
+ * The marker processor must retain internal state to deal with this.
+ *
+ * Note that we don't bother to avoid duplicate trace messages if a
+ * suspension occurs within marker parameters.  Other side effects
+ * require more care.
+ */
+
+boolean get_sos(j_decompress_ptr cinfo)
+/* Process a SOS marker */
 {
-  byte bVar1;
-  byte bVar2;
-  byte bVar3;
-  undefined4 *puVar4;
-  int iVar6;
-  undefined8 uVar5;
-  int iVar7;
-  byte *pbVar8;
-  int *piVar9;
-  uint uVar10;
-  ulonglong uVar11;
-  uint *puVar12;
-  byte *pbVar13;
-  
-  puVar4 = (undefined4 *)param_1[6];
-  pbVar13 = (byte *)*puVar4;
-  uVar11 = (ulonglong)(uint)puVar4[1];
-  if (*(int *)(param_1[0x6f] + 0x10) == 0) {
-    *(undefined4 *)(*param_1 + 0x14) = 0x3e;
-    (**(code **)*param_1)();
-  }
-  if (uVar11 == 0) {
-    iVar6 = (*(code *)puVar4[3])(param_1);
-    if (iVar6 != 0) {
-      pbVar13 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-      goto LAB_829ac354;
-    }
-LAB_829ac340:
-    uVar5 = 0;
-  }
-  else {
-LAB_829ac354:
-    bVar1 = *pbVar13;
-    pbVar13 = pbVar13 + 1;
-    uVar11 = uVar11 - 1;
-    if (uVar11 == 0) {
-      iVar6 = (*(code *)puVar4[3])(param_1);
-      if (iVar6 == 0) goto LAB_829ac340;
-      pbVar13 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-    }
-    bVar2 = *pbVar13;
-    uVar11 = uVar11 - 1;
-    pbVar13 = pbVar13 + 1;
-    if (uVar11 == 0) {
-      iVar6 = (*(code *)puVar4[3])(param_1);
-      if (iVar6 == 0) goto LAB_829ac340;
-      pbVar13 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-    }
-    bVar3 = *pbVar13;
-    uVar11 = uVar11 - 1;
-    pbVar13 = pbVar13 + 1;
-    *(undefined4 *)(*param_1 + 0x14) = 0x67;
-    *(uint *)(*param_1 + 0x18) = (uint)bVar3;
-    (**(code **)(*param_1 + 4))(param_1,1);
-    if ((((uint)bVar2 + (uint)bVar1 * 0x100 != (bVar3 + 3) * 2) || (bVar3 == 0)) || (4 < bVar3)) {
-      *(undefined4 *)(*param_1 + 0x14) = 0xb;
-      (**(code **)*param_1)(param_1);
-    }
-    param_1[0x53] = (uint)bVar3;
-    iVar6 = 0;
-    if (bVar3 != 0) {
-      piVar9 = param_1 + 0x53;
-      do {
-        if ((uVar11 & 0xffffffff) == 0) {
-          iVar7 = (*(code *)puVar4[3])(param_1);
-          if (iVar7 == 0) goto LAB_829ac340;
-          pbVar13 = (byte *)*puVar4;
-          uVar11 = (ulonglong)(uint)puVar4[1];
+    INT32 length;
+    int i, ci, n, c, cc;
+    jpeg_component_info *compptr;
+    INPUT_VARS(cinfo);
+
+    if (!cinfo->marker->saw_SOF)
+        ERREXIT(cinfo, JERR_SOS_NO_SOF);
+
+    INPUT_2BYTES(cinfo, length, return FALSE);
+
+    INPUT_BYTE(cinfo, n, return FALSE); /* Number of components */
+
+    TRACEMS1(cinfo, 1, JTRC_SOS, n);
+
+    if (length != (n * 2 + 6) || n < 1 || n > MAX_COMPS_IN_SCAN)
+        ERREXIT(cinfo, JERR_BAD_LENGTH);
+
+    cinfo->comps_in_scan = n;
+
+    /* Collect the component-spec parameters */
+
+    for (i = 0; i < n; i++) {
+        INPUT_BYTE(cinfo, cc, return FALSE);
+        INPUT_BYTE(cinfo, c, return FALSE);
+
+        for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components; ci++, compptr++) {
+            if (cc == compptr->component_id)
+                goto id_found;
         }
-        bVar1 = *pbVar13;
-        uVar11 = uVar11 - 1;
-        pbVar8 = pbVar13 + 1;
-        if (uVar11 == 0) {
-          iVar7 = (*(code *)puVar4[3])(param_1);
-          if (iVar7 == 0) goto LAB_829ac340;
-          pbVar8 = (byte *)*puVar4;
-          uVar11 = (ulonglong)(uint)puVar4[1];
-        }
-        pbVar13 = pbVar8 + 1;
-        bVar2 = *pbVar8;
-        uVar11 = uVar11 - 1;
-        puVar12 = (uint *)param_1[0x37];
-        iVar7 = 0;
-        uVar10 = (uint)bVar1;
-        if (0 < param_1[9]) {
-          do {
-            if (uVar10 == *puVar12) goto LAB_829ac50c;
-            iVar7 = iVar7 + 1;
-            puVar12 = puVar12 + 0x15;
-          } while (iVar7 < param_1[9]);
-        }
-        *(undefined4 *)(*param_1 + 0x14) = 5;
-        *(uint *)(*param_1 + 0x18) = uVar10;
-        (**(code **)*param_1)(param_1);
-LAB_829ac50c:
-        piVar9 = piVar9 + 1;
-        *piVar9 = (int)puVar12;
-        puVar12[6] = bVar2 & 0xf;
-        puVar12[5] = (int)(uint)bVar2 >> 4;
-        iVar7 = *param_1;
-        *(uint *)(iVar7 + 0x18) = uVar10;
-        *(uint *)(iVar7 + 0x1c) = puVar12[5];
-        *(uint *)(iVar7 + 0x20) = puVar12[6];
-        *(undefined4 *)(*param_1 + 0x14) = 0x68;
-        (**(code **)(*param_1 + 4))(param_1,1);
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)(uint)bVar3);
+
+        ERREXIT1(cinfo, JERR_BAD_COMPONENT_ID, cc);
+
+    id_found:
+
+        cinfo->cur_comp_info[i] = compptr;
+        compptr->dc_tbl_no = (c >> 4) & 15;
+        compptr->ac_tbl_no = (c) & 15;
+
+        TRACEMS3(cinfo, 1, JTRC_SOS_COMPONENT, cc, compptr->dc_tbl_no, compptr->ac_tbl_no);
     }
-    if ((uVar11 & 0xffffffff) == 0) {
-      iVar6 = (*(code *)puVar4[3])(param_1);
-      if (iVar6 == 0) goto LAB_829ac340;
-      pbVar13 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-    }
-    uVar11 = uVar11 - 1;
-    pbVar8 = pbVar13 + 1;
-    param_1[0x65] = (uint)*pbVar13;
-    if (uVar11 == 0) {
-      iVar6 = (*(code *)puVar4[3])(param_1);
-      if (iVar6 == 0) goto LAB_829ac340;
-      pbVar8 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-    }
-    uVar11 = uVar11 - 1;
-    pbVar13 = pbVar8 + 1;
-    param_1[0x66] = (uint)*pbVar8;
-    if (uVar11 == 0) {
-      iVar6 = (*(code *)puVar4[3])(param_1);
-      if (iVar6 == 0) goto LAB_829ac340;
-      pbVar13 = (byte *)*puVar4;
-      uVar11 = (ulonglong)(uint)puVar4[1];
-    }
-    bVar1 = *pbVar13;
-    iVar6 = *param_1;
-    param_1[0x68] = bVar1 & 0xf;
-    param_1[0x67] = (int)(uint)bVar1 >> 4;
-    *(int *)(iVar6 + 0x18) = param_1[0x65];
-    *(int *)(iVar6 + 0x1c) = param_1[0x66];
-    *(int *)(iVar6 + 0x20) = param_1[0x67];
-    *(int *)(iVar6 + 0x24) = param_1[0x68];
-    *(undefined4 *)(*param_1 + 0x14) = 0x69;
-    (**(code **)(*param_1 + 4))(param_1,1);
-    uVar5 = 1;
-    *(undefined4 *)(param_1[0x6f] + 0x14) = 0;
-    param_1[0x25] = param_1[0x25] + 1;
-    *puVar4 = pbVar13 + 1;
-    puVar4[1] = (int)uVar11 + -1;
-  }
-  return uVar5;
+
+    /* Collect the additional scan parameters Ss, Se, Ah/Al. */
+    INPUT_BYTE(cinfo, c, return FALSE);
+    cinfo->Ss = c;
+    INPUT_BYTE(cinfo, c, return FALSE);
+    cinfo->Se = c;
+    INPUT_BYTE(cinfo, c, return FALSE);
+    cinfo->Ah = (c >> 4) & 15;
+    cinfo->Al = (c) & 15;
+
+    TRACEMS4(cinfo, 1, JTRC_SOS_PARAMS, cinfo->Ss, cinfo->Se, cinfo->Ah, cinfo->Al);
+
+    /* Prepare to scan data & restart markers */
+    cinfo->marker->next_restart_num = 0;
+
+    /* Count another SOS marker */
+    cinfo->input_scan_number++;
+
+    INPUT_SYNC(cinfo);
+    return TRUE;
 }
