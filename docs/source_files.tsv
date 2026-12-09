@@ -366,6 +366,13 @@ address	function	unit	original_file	evidence
 0x829AE0D8	png_set_gAMA	auto_match/func_829AE0D8.c	D3DX/libpng-1.0.5/pngset.c	upstream
 0x829AE220	png_set_PLTE	auto_match/func_829AE220.c	D3DX/libpng-1.0.5/pngset.c	upstream
 0x829AE248	png_set_sRGB	auto_match/func_829AE248.c	D3DX/libpng-1.0.5/pngset.c	upstream
+0x829AE308	fn_829AE308	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AE470	fn_829AE470	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AE788	fn_829AE788	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AE7D8	fn_829AE7D8	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AEC60	fn_829AEC60	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AECC8	fn_829AECC8	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
+0x829AEE18	fn_829AEE18	D3DX/libpng-1.0.5/pngread.c	D3DX/libpng-1.0.5/pngread.c	upstream
 0x829AEEC0	png_get_valid	D3DX/libpng-1.0.5/pngget.c	D3DX/libpng-1.0.5/pngget.c	upstream
 0x829AEEE8	png_get_rowbytes	D3DX/libpng-1.0.5/pngget.c	D3DX/libpng-1.0.5/pngget.c	upstream
 0x829AEF08	png_get_channels	D3DX/libpng-1.0.5/pngget.c	D3DX/libpng-1.0.5/pngget.c	upstream

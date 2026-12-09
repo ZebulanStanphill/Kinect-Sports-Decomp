@@ -1,255 +1,294 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_88;
-extern unsigned int *auStack_a0;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int png_sig_cmp();
-extern int fn_829AB378();
-extern int png_set_sRGB();
-extern int fn_829AE308();
-extern int fn_829AE470();
-extern int fn_829AE788();
-extern int fn_829AEC60();
-extern int fn_829AEE18();
-extern int png_get_valid();
-extern int png_get_rowbytes();
-extern int png_get_channels();
-extern int png_get_gAMA();
-extern int png_get_sRGB();
-extern int png_get_IHDR();
-extern int fn_829AF0B8();
-extern int fn_829AF0C8();
-extern int fn_829AF0E8();
-extern int fn_829AF140();
-extern int fn_829AF2F0();
-extern int fn_829AF330();
-extern int fn_829B0F58();
-extern int setjmp();
-extern unsigned int iStack_a8;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
-extern unsigned int iStack_b4;
-extern unsigned int iStack_bc;
-extern unsigned int lbl_28280086;
-extern unsigned int lbl_8202E4C0;
-extern unsigned int uStack0000001c;
-extern unsigned int uStack00000024;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_c0;
+/* D3DX PNG file loader: decodes a PNG file image in memory with libpng 1.0.5 into a D3DX image
+   (fills in the format, size and pitch, and the bits when asked for them). Returns S_OK, E_FAIL
+   for a file it cannot load, or E_OUTOFMEMORY.
+   The Xbox 360 setjmp.h maps setjmp to the _setjmp intrinsic (the call is still to setjmp): with it
+   the compiler keeps the locals that live across setjmp in memory, as the game's code does.
+   Callees without a game name keep their fn_ names; the libpng name is in the comment. */
 
+#define PNG_NO_READ_bKGD
+#define PNG_NO_READ_USER_TRANSFORM
+#define PNG_NO_WRITE_USER_TRANSFORM
+#include "libpng-1.0.5/png.h"
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+#define S_OK 0
+#define E_FAIL ((long)0x80004005)
+#define E_OUTOFMEMORY ((long)0x8007000e)
 
-unsigned __int64 fn_8291F2D0(unsigned int *param_1,unsigned __int64 param_2,unsigned int param_3)
+/* Xbox 360 D3DFORMAT values (linear forms) and two D3DX-private 16-bit formats (FourCCs) */
+#define D3DFMT_LIN_L8 0x28000002
+#define D3DFMT_LIN_L16 0x28000058
+#define D3DFMT_LIN_A8L8 0x0800004a
+#define D3DFMT_LIN_X8R8G8B8 0x28280086
+#define D3DFMT_LIN_A8R8G8B8 0x18280086
+#define D3DFMT_LIN_A16B16G16R16 0x1a20005a
+#define D3DFMT_AL16 0x36314c41 /* MAKEFOURCC('A', 'L', '1', '6') */
+#define D3DFMT_R16 0x36315220  /* MAKEFOURCC(' ', 'R', '1', '6') */
 
+/* a format without its endian (0xc0) and tiled (0x100) bits */
+#define FORMAT_BASE(format) ((format) & ~0x1c0)
+
+typedef struct D3DXImage_8291F2D0 {
+    int Format;                           /* 0x00 D3DFORMAT */
+    void *pBits;                          /* 0x04 */
+    void *pPalette;                       /* 0x08 */
+    unsigned int Width;                   /* 0x0c */
+    unsigned int Height;                  /* 0x10 */
+    unsigned int Depth;                   /* 0x14 */
+    unsigned int SubRect[6];              /* 0x18 left, top, right, bottom, front, back */
+    unsigned int RowPitch;                /* 0x30 */
+    unsigned int SlicePitch;              /* 0x34 */
+    int DeleteBits;                       /* 0x38 */
+    int DeletePalette;                    /* 0x3c */
+    int LoadBits;                         /* 0x40 */
+    unsigned int ResourceType;            /* 0x44 */
+    unsigned int FileFormat;              /* 0x48 */
+    struct D3DXImage_8291F2D0 *pNextMip;  /* 0x4c */
+    struct D3DXImage_8291F2D0 *pNextFace; /* 0x50 */
+} D3DXImage_8291F2D0;
+
+/* the memory the read callback fn_8291C858 reads the file from */
+typedef struct PngSource_8291F2D0 {
+    const unsigned char *pData;
+    unsigned int cbData;
+} PngSource_8291F2D0;
+
+/* XALLOC_ATTRIBUTES (the compiler allocates bit-fields from the most significant bit) */
+typedef struct XAllocAttributes_8291F2D0 {
+    unsigned int dwMemoryType : 1;
+    unsigned int dwZeroInitialize : 1;
+    unsigned int dwMemoryProtect : 2;
+    unsigned int dwAlignment : 4;
+    unsigned int dwAllocatorId : 8;
+    unsigned int dwFixedSize : 1;
+    unsigned int dwMustSucceed : 1;
+    unsigned int dwHeapTracksAttributes : 1;
+    unsigned int dwObjectType : 13;
+} XAllocAttributes_8291F2D0;
+
+/* MAKE_XALLOC_ATTRIBUTES: the attributes are built in a stack temporary */
+static __forceinline unsigned int
+MakeAllocAttributes(unsigned int objectType, unsigned int heapTracksAttributes, unsigned int mustSucceed,
+                    unsigned int fixedSize, unsigned int allocatorId, unsigned int alignment,
+                    unsigned int memoryProtect, unsigned int zeroInitialize, unsigned int memoryType)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  char cVar4;
-  unsigned int uVar3;
-  int iVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  char cVar8;
-  unsigned __int64 uVar9;
-  unsigned int *puStack00000014;
-  unsigned int uStack0000001c;
-  unsigned int uStack00000024;
-  unsigned int uStack_c0;
-  int iStack_bc;
-  struct { unsigned int first; int second; } stack_pair_b8;
+    XAllocAttributes_8291F2D0 attributes;
+    attributes.dwObjectType = objectType;
+    attributes.dwHeapTracksAttributes = heapTracksAttributes;
+    attributes.dwMustSucceed = mustSucceed;
+    attributes.dwFixedSize = fixedSize;
+    attributes.dwAllocatorId = allocatorId;
+    attributes.dwAlignment = alignment;
+    attributes.dwMemoryProtect = memoryProtect;
+    attributes.dwZeroInitialize = zeroInitialize;
+    attributes.dwMemoryType = memoryType;
+    return *(unsigned int *)&attributes;
+}
 
-  int iStack_b0;
-  struct { int first; int second; } stack_pair_ac;
+/* D3DX's allocator: allocator id 0x81, 16-byte alignment, read-write (0x24810000) */
+#define D3DX_ALLOC_ATTRIBUTES MakeAllocAttributes(0, 0, 0, 0, 0x81, 4, 2, 0, 0)
 
-  unsigned int uStack_a4;
-  unsigned int auStack_a0 [5];
-  unsigned int uStack_8c;
-  unsigned __int64 auStack_88;
+extern void *fn_8265C940(unsigned int size, unsigned int attributes); /* XMemAlloc */
+extern void fn_8265C990(void *p, unsigned int attributes);            /* XMemFree */
 
-  uStack0000001c = (unsigned int)param_2;
-  uStack_c0 = 0;
-  iStack_bc = 0;
-  stack_pair_b8.second = 0;
-  stack_pair_ac.second = 0;
-  puStack00000014 = param_1;
-  uStack00000024 = param_3;
-  iVar2 = png_sig_cmp(param_2,0);
-  if (iVar2 != 0) {
-    return 0xffffffff80004005;
-  }
-  uStack_c0 = fn_829AE308(0xffffffff8202e4c8,0,0xffffffff8291c8b8,0xffffffff82ba02a8);
-  iVar2 = 0;
-  if ((uStack_c0 == 0) || (iStack_bc = fn_829AB378(), iStack_bc == 0)) goto LAB_8291f78c;
-  iVar2 = setjmp(uStack_c0);
-  if (iVar2 == 0) {
-    auStack_a0[4] = uStack0000001c;
-    uStack_8c = uStack00000024;
-    fn_829B0F58(uStack_c0,auStack_a0 + 4,0xffffffff8291c858);
-    fn_829AE470(uStack_c0,iStack_bc);
-    png_get_IHDR(uStack_c0,iStack_bc,auStack_a0,&stack_pair_b8.first,&iStack_b0,&stack_pair_ac.first,0,0);
-    puVar1 = puStack00000014;
-    if (stack_pair_ac.first == 0) {
-      *puStack00000014 = 0x28000002;
+extern png_structp fn_829AE308(png_const_charp user_png_ver, png_voidp error_ptr, png_error_ptr error_fn,
+                               png_error_ptr warn_fn); /* png_create_read_struct */
+extern png_infop fn_829AB378(png_structp png_ptr);     /* png_create_info_struct */
+extern void fn_829B0F58(png_structp png_ptr, png_voidp io_ptr, png_rw_ptr read_data_fn); /* png_set_read_fn */
+extern void fn_829AE470(png_structp png_ptr, png_infop info_ptr);                        /* png_read_info */
+extern void fn_829AE788(png_structp png_ptr, png_infop info_ptr); /* png_read_update_info */
+extern void fn_829AEC60(png_structp png_ptr, png_bytepp image);   /* png_read_image */
+extern void fn_829AEE18(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr,
+                        png_infopp end_info_ptr_ptr);                        /* png_destroy_read_struct */
+extern void fn_829AF0B8(png_structp png_ptr);                                /* png_set_bgr */
+extern void fn_829AF0C8(png_structp png_ptr);                                /* png_set_swap */
+extern void fn_829AF0E8(png_structp png_ptr);                                /* png_set_packing */
+extern void fn_829AF140(png_structp png_ptr, png_uint_32 filler, int flags); /* png_set_filler */
+extern void fn_829AF2F0(png_structp png_ptr, double scrn_gamma, double file_gamma); /* png_set_gamma */
+extern void fn_829AF330(png_structp png_ptr);                                       /* png_set_expand */
+extern void fn_8291C858(png_structp png_ptr, png_bytep data, png_size_t length);    /* reads from PngSource */
+extern void fn_8291C8B8(png_structp png_ptr, png_const_charp message);              /* error: longjmp */
+extern void fn_82BA02A8(png_structp png_ptr, png_const_charp message);              /* warning */
+
+long fn_8291F2D0(D3DXImage_8291F2D0 *pImage, const void *pvData, unsigned int cbData)
+{
+    png_structp png_ptr = NULL;
+    png_infop info_ptr = NULL;
+    png_bytep *rows = NULL;
+    int add_filler = 0;
+    png_uint_32 width, height;
+    int bit_depth, color_type;
+    int intent;
+    double gamma;
+    PngSource_8291F2D0 src;
+    unsigned int i;
+    int channels;
+    long hr;
+
+    if (png_sig_cmp((png_bytep)pvData, 0, cbData))
+        return E_FAIL;
+
+    png_ptr = fn_829AE308("1.0.5", NULL, fn_8291C8B8, fn_82BA02A8);
+    if (png_ptr == NULL)
+        goto out_of_memory;
+    info_ptr = fn_829AB378(png_ptr);
+    if (info_ptr == NULL)
+        goto out_of_memory;
+
+    if (setjmp(png_ptr->jmpbuf))
+        goto fail;
+
+    src.pData = (const unsigned char *)pvData;
+    src.cbData = cbData;
+    fn_829B0F58(png_ptr, &src, fn_8291C858);
+    fn_829AE470(png_ptr, info_ptr);
+    png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, NULL, NULL, NULL);
+
+    switch (color_type) {
+    case PNG_COLOR_TYPE_GRAY:
+        pImage->Format = D3DFMT_LIN_L8;
+        break;
+    case PNG_COLOR_TYPE_GRAY_ALPHA:
+        pImage->Format = D3DFMT_LIN_A8L8;
+        break;
+    case PNG_COLOR_TYPE_RGB:
+        add_filler = 1;
+        pImage->Format = D3DFMT_LIN_X8R8G8B8;
+        break;
+    case PNG_COLOR_TYPE_RGB_ALPHA:
+        pImage->Format = D3DFMT_LIN_A8R8G8B8;
+        break;
+    default:
+        goto fail;
     }
-    else if (stack_pair_ac.first == 2) {
-      stack_pair_ac.second = 1;
-      *puStack00000014 = (unsigned int)&lbl_28280086;
-    }
-    else if (stack_pair_ac.first == 4) {
-      *puStack00000014 = 0x800004a;
-    }
-    else {
-      if (stack_pair_ac.first != 6) goto LAB_8291f6b8;
-      *puStack00000014 = 0x18280086;
-    }
-    if (iStack_b0 == 0x10) {
-      fn_829AF0C8(uStack_c0);
-      uVar3 = *puVar1 & 0xfffffe3f;
-      if (uVar3 == 0x800000a) {
-        *puVar1 = 0x36314c41;
-      }
-      else if (uVar3 == 0x18280006) {
-        *puVar1 = 0x1a20005a;
-      }
-      else if (uVar3 == 0x28000002) {
-        *puVar1 = 0x28000058;
-      }
-      else {
-        if (uVar3 != 0x28280006) goto LAB_8291f6b8;
-        *puVar1 = 0x36315220;
-      }
-    }
-    if (iStack_b0 < 8) {
-      fn_829AF0E8(uStack_c0);
-    }
-    if ((stack_pair_ac.first == 0) && (iStack_b0 < 8)) {
-      fn_829AF330(uStack_c0);
-    }
-    iVar2 = png_get_sRGB(uStack_c0,iStack_bc,&uStack_a4);
-    if (iVar2 == 0) {
-      iVar2 = png_get_gAMA(uStack_c0,iStack_bc,&auStack_88);
-      if (iVar2 != 0) {
-        fn_829AF2F0(lbl_8202E4C0,auStack_88,uStack_c0);
-      }
-    }
-    else {
-      png_set_sRGB(uStack_c0,iStack_bc,uStack_a4);
-    }
-    iVar2 = png_get_valid(uStack_c0,iStack_bc,0x10);
-    if (iVar2 != 0) {
-      fn_829AF330(uStack_c0);
-      uVar7 = (CONCAT44(*puVar1,*puVar1) & 0xfffffffffffffe3f) - 0x28000002;
-      if (uVar7 == 0) {
-        *puVar1 = 0x800004a;
-      }
-      else if ((uVar7 & 0xffffffff) == 0x16) {
-        *puVar1 = 0x36314c41;
-      }
-      else if ((uVar7 & 0xffffffff) == 0x280004) {
-        *puVar1 = 0x18280086;
-      }
-      else if ((uVar7 & 0xffffffff) == 0xe31521e) {
-        *puVar1 = 0x1a20005a;
-      }
-    }
-    iVar2 = stack_pair_ac.second;
-    if (((stack_pair_ac.second != 0) || ((*puVar1 & 0xfffffe3f) == 0x36315220)) ||
-       ((*puVar1 & 0xfffffe3f) == 0x18280006)) {
-      fn_829AF0B8(uStack_c0);
-    }
-    if (iVar2 != 0) {
-      fn_829AF140(uStack_c0,0xff,1);
-      *puVar1 = (unsigned int)&lbl_28280086;
-    }
-    fn_829AE788(uStack_c0,iStack_bc);
-    uVar3 = *puVar1;
-    uVar7 = CONCAT44(uVar3,uVar3) & 0xfffffffffffffe3f;
-    iVar2 = (int)uVar7;
-    if (iVar2 < 0x28000019) {
-      if (iVar2 != 0x28000018) {
-        if (iVar2 == 0x800000a) {
-LAB_8291f668:
-          cVar8 = '\x02';
-          goto LAB_8291f6a0;
+
+    if (bit_depth == 16) {
+        fn_829AF0C8(png_ptr);
+        switch (FORMAT_BASE(pImage->Format)) {
+        case FORMAT_BASE(D3DFMT_LIN_L8):
+            pImage->Format = D3DFMT_LIN_L16;
+            break;
+        case FORMAT_BASE(D3DFMT_LIN_A8L8):
+            pImage->Format = D3DFMT_AL16;
+            break;
+        case FORMAT_BASE(D3DFMT_LIN_X8R8G8B8):
+            pImage->Format = D3DFMT_R16;
+            break;
+        case FORMAT_BASE(D3DFMT_LIN_A8R8G8B8):
+            pImage->Format = D3DFMT_LIN_A16B16G16R16;
+            break;
+        default:
+            goto fail;
         }
-        if ((iVar2 == 0x18280006) || (iVar2 == 0x1a20001a)) goto LAB_8291f69c;
-        if (iVar2 != 0x28000002) goto LAB_8291f68c;
-      }
-      cVar8 = '\x01';
     }
-    else if ((uVar3 & 0xfffffe3f) == 0x28280006) {
-LAB_8291f69c:
-      cVar8 = '\x04';
-    }
-    else {
-      uVar7 = uVar7 - 0x36314c01;
-      if (uVar7 == 0) goto LAB_8291f668;
-      if ((uVar7 & 0xffffffff) == 0x61f) {
-        cVar8 = '\x03';
-      }
-      else {
-LAB_8291f68c:
-        cVar8 = '\0';
-      }
-    }
-LAB_8291f6a0:
-    cVar4 = png_get_channels(uStack_c0,iStack_bc);
-    if (cVar8 == cVar4) {
-      puVar1[5] = 1;
-      puVar1[3] = auStack_a0[0];
-      puVar1[4] = stack_pair_b8.first;
-      uVar3 = png_get_rowbytes(uStack_c0,iStack_bc);
-      puVar1[0xd] = 0;
-      puVar1[0xc] = uVar3;
-      iVar2 = stack_pair_b8.second;
-      if (puVar1[0x10] == 0) {
-LAB_8291f79c:
-        uVar9 = 0;
-      }
-      else {
-        auStack_a0[1] = 0x24810000;
-        uVar3 = fn_8265C940((__int64)(int)uVar3 * (__int64)(int)stack_pair_b8.first,0x24810000);
-        puVar1[1] = uVar3;
-        iVar2 = stack_pair_b8.second;
-        if (uVar3 != 0) {
-          puVar1[0xe] = 1;
-          auStack_a0[2] = 0x24810000;
-          iVar2 = fn_8265C940(stack_pair_b8.first << 2,0x24810000);
-          stack_pair_b8.second = iVar2;
-          if (iVar2 != 0) {
-            uVar3 = 0;
-            if (stack_pair_b8.first != 0) {
-              piVar6 = (int *)(iVar2 + -4);
-              do {
-                iVar5 = puVar1[0xc] * uVar3;
-                uVar3 = uVar3 + 1;
-                piVar6 = piVar6 + 1;
-                *piVar6 = iVar5 + puVar1[1];
-              } while (uVar3 < stack_pair_b8.first);
-            }
-            fn_829AEC60(uStack_c0,iVar2);
-            goto LAB_8291f79c;
-          }
+
+    if (bit_depth < 8)
+        fn_829AF0E8(png_ptr);
+    if (color_type == PNG_COLOR_TYPE_GRAY && bit_depth < 8)
+        fn_829AF330(png_ptr);
+
+    if (png_get_sRGB(png_ptr, info_ptr, &intent))
+        png_set_sRGB(png_ptr, info_ptr, intent);
+    else if (png_get_gAMA(png_ptr, info_ptr, &gamma))
+        fn_829AF2F0(png_ptr, 2.2, gamma);
+
+    /* transparency becomes an alpha channel */
+    if (png_get_valid(png_ptr, info_ptr, PNG_INFO_tRNS)) {
+        fn_829AF330(png_ptr);
+        switch (FORMAT_BASE(pImage->Format)) {
+        case FORMAT_BASE(D3DFMT_LIN_L8):
+            pImage->Format = D3DFMT_LIN_A8L8;
+            break;
+        case FORMAT_BASE(D3DFMT_LIN_L16):
+            pImage->Format = D3DFMT_AL16;
+            break;
+        case FORMAT_BASE(D3DFMT_LIN_X8R8G8B8):
+            pImage->Format = D3DFMT_LIN_A8R8G8B8;
+            break;
+        case FORMAT_BASE(D3DFMT_R16):
+            pImage->Format = D3DFMT_LIN_A16B16G16R16;
+            break;
         }
-LAB_8291f78c:
-        uVar9 = 0xffffffff8007000e;
-      }
-      goto LAB_8291f7a0;
     }
-  }
-LAB_8291f6b8:
-  uVar9 = 0xffffffff80004005;
-  iVar2 = stack_pair_b8.second;
-LAB_8291f7a0:
-  if (uStack_c0 != 0) {
-    fn_829AEE18(&uStack_c0,&iStack_bc,0);
-  }
-  if (iVar2 != 0) {
-    auStack_a0[3] = 0x24810000;
-    fn_8265C990(iVar2,0x24810000);
-  }
-  return uVar9;
+
+    if (add_filler || FORMAT_BASE(pImage->Format) == FORMAT_BASE(D3DFMT_R16) ||
+        FORMAT_BASE(pImage->Format) == FORMAT_BASE(D3DFMT_LIN_A8R8G8B8))
+        fn_829AF0B8(png_ptr);
+
+    if (add_filler) {
+        fn_829AF140(png_ptr, 0xff, PNG_FILLER_AFTER);
+        pImage->Format = D3DFMT_LIN_X8R8G8B8;
+    }
+
+    fn_829AE788(png_ptr, info_ptr);
+
+    switch (FORMAT_BASE(pImage->Format)) {
+    case FORMAT_BASE(D3DFMT_LIN_L8):
+        channels = 1;
+        break;
+    case FORMAT_BASE(D3DFMT_LIN_L16):
+        channels = 1;
+        break;
+    case FORMAT_BASE(D3DFMT_LIN_A8L8):
+        channels = 2;
+        break;
+    case FORMAT_BASE(D3DFMT_AL16):
+        channels = 2;
+        break;
+    case FORMAT_BASE(D3DFMT_R16):
+        channels = 3;
+        break;
+    case FORMAT_BASE(D3DFMT_LIN_A8R8G8B8):
+        channels = 4;
+        break;
+    case FORMAT_BASE(D3DFMT_LIN_A16B16G16R16):
+        channels = 4;
+        break;
+    case FORMAT_BASE(D3DFMT_LIN_X8R8G8B8):
+        channels = 4;
+        break;
+    default:
+        channels = 0;
+        break;
+    }
+
+    if (channels != png_get_channels(png_ptr, info_ptr))
+        goto fail;
+
+    pImage->Depth = 1;
+    pImage->Width = width;
+    pImage->Height = height;
+    pImage->RowPitch = png_get_rowbytes(png_ptr, info_ptr);
+    pImage->SlicePitch = 0;
+
+    if (pImage->LoadBits) {
+        pImage->pBits = fn_8265C940(pImage->RowPitch * height, D3DX_ALLOC_ATTRIBUTES);
+        if (pImage->pBits == NULL)
+            goto out_of_memory;
+        pImage->DeleteBits = 1;
+
+        rows = (png_bytep *)fn_8265C940(height * sizeof(png_bytep), D3DX_ALLOC_ATTRIBUTES);
+        if (rows == NULL)
+            goto out_of_memory;
+
+        for (i = 0; i < height; i++)
+            rows[i] = (png_bytep)pImage->pBits + pImage->RowPitch * i;
+
+        fn_829AEC60(png_ptr, rows);
+    }
+    hr = S_OK;
+    goto done;
+
+fail:
+    hr = E_FAIL;
+    goto done;
+
+out_of_memory:
+    hr = E_OUTOFMEMORY;
+
+done:
+    if (png_ptr)
+        fn_829AEE18(&png_ptr, &info_ptr, NULL);
+    if (rows)
+        fn_8265C990(rows, D3DX_ALLOC_ATTRIBUTES);
+    return hr;
 }

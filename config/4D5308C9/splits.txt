@@ -107317,33 +107317,10 @@ auto_match/func_829AE270.c:
 auto_match/func_829AE2A0.c:
 	.text       start:0x829AE2A0 end:0x829AE304
 
-auto_match/func_829AE308.c:
-	.pdata      start:0x82209430 end:0x82209438
-	.text       start:0x829AE308 end:0x829AE46C
-
-auto_match/func_829AE470.c:
-	.pdata      start:0x82209438 end:0x82209440
-	.text       start:0x829AE470 end:0x829AE788
-
-auto_match/func_829AE788.c:
-	.pdata      start:0x82209440 end:0x82209448
-	.text       start:0x829AE788 end:0x829AE7D8
-
-auto_match/func_829AE7D8.c:
-	.pdata      start:0x82209448 end:0x82209450
-	.text       start:0x829AE7D8 end:0x829AEC5C
-
-auto_match/func_829AEC60.c:
-	.pdata      start:0x82209450 end:0x82209458
-	.text       start:0x829AEC60 end:0x829AECC4
-
-auto_match/func_829AECC8.c:
-	.pdata      start:0x82209458 end:0x82209460
-	.text       start:0x829AECC8 end:0x829AEE18
-
-auto_match/func_829AEE18.c:
-	.pdata      start:0x82209460 end:0x82209468
-	.text       start:0x829AEE18 end:0x829AEEC0
+D3DX/libpng-1.0.5/pngread.c:
+	.rdata      start:0x820523D0 end:0x82052440
+	.pdata      start:0x82209430 end:0x82209468
+	.text       start:0x829AE308 end:0x829AEEC0
 
 D3DX/libpng-1.0.5/pngget.c:
 	.pdata      start:0x82209468 end:0x82209470
@@ -209665,7 +209642,10 @@ data/rdata_820522F4.c:
 	.rdata      start:0x820522F4 end:0x82052318
 
 data/rdata_82052318.c:
-	.rdata      start:0x82052318 end:0x82052538
+	.rdata      start:0x82052318 end:0x820523D0
+
+data/rdata_82052440.c:
+	.rdata      start:0x82052440 end:0x82052538
 
 data/rdata_82052538.c:
 	.rdata      start:0x82052538 end:0x8205268C
