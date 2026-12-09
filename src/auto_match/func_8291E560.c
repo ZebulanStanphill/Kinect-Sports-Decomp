@@ -58,20 +58,35 @@ typedef struct ErrorHandler_8291E560 {
     jmp_buf setjmp_buffer;
 } ErrorHandler_8291E560;
 
-typedef struct Image_8291E560 {
-    int format;          /* 0x00 */
-    unsigned char *bits; /* 0x04 */
-    char pad08[0x4];
-    unsigned int width;  /* 0x0c */
-    unsigned int height; /* 0x10 */
-    unsigned int depth;  /* 0x14 */
-    char pad18[0x18];
-    unsigned int pitch;   /* 0x30 */
-    unsigned int palette; /* 0x34 */
-    unsigned int levels;  /* 0x38 */
-    char pad3C[0x4];
-    int loadBits; /* 0x40 */
-} Image_8291E560;
+#define S_OK 0
+#define E_FAIL ((long)0x80004005)
+#define E_OUTOFMEMORY ((long)0x8007000e)
+
+/* Xbox 360 D3DFORMAT values (linear forms) */
+#define D3DFMT_LIN_L8 0x28000002
+#define D3DFMT_LIN_X8R8G8B8 0x28280086
+
+/* a format without its endian (0xc0) and tiled (0x100) bits */
+#define FORMAT_BASE(format) ((format) & ~0x1c0)
+
+typedef struct D3DXImage_8291E560 {
+    int Format;                           /* 0x00 D3DFORMAT */
+    void *pBits;                          /* 0x04 */
+    void *pPalette;                       /* 0x08 */
+    unsigned int Width;                   /* 0x0c */
+    unsigned int Height;                  /* 0x10 */
+    unsigned int Depth;                   /* 0x14 */
+    unsigned int SubRect[6];              /* 0x18 left, top, right, bottom, front, back */
+    unsigned int RowPitch;                /* 0x30 */
+    unsigned int SlicePitch;              /* 0x34 */
+    int DeleteBits;                       /* 0x38 */
+    int DeletePalette;                    /* 0x3c */
+    int LoadBits;                         /* 0x40 */
+    unsigned int ResourceType;            /* 0x44 */
+    unsigned int FileFormat;              /* 0x48 */
+    struct D3DXImage_8291E560 *pNextMip;  /* 0x4c */
+    struct D3DXImage_8291E560 *pNextFace; /* 0x50 */
+} D3DXImage_8291E560;
 
 extern ErrorMgr_8291E560 *d3dx_jpeg_std_error(ErrorMgr_8291E560 *err);
 extern void fn_829AB3C8(j_decompress_ptr cinfo, int version,
@@ -88,10 +103,45 @@ extern void fn_8291C7E8(j_decompress_ptr cinfo);
 extern boolean fn_8291C818(j_decompress_ptr cinfo);
 extern void fn_8291C838(j_decompress_ptr cinfo, long num_bytes);
 extern void fn_82BA02A8();
-extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void *fn_8265C940(unsigned int size, unsigned int attributes); /* XMemAlloc */
 extern void *memcpy(void *dst, const void *src, unsigned int size);
 
-int fn_8291E560(Image_8291E560 *image, const void *data, unsigned int size)
+/* XALLOC_ATTRIBUTES (the compiler allocates bit-fields from the most significant bit) */
+typedef struct XAllocAttributes_8291E560 {
+    unsigned int dwMemoryType : 1;
+    unsigned int dwZeroInitialize : 1;
+    unsigned int dwMemoryProtect : 2;
+    unsigned int dwAlignment : 4;
+    unsigned int dwAllocatorId : 8;
+    unsigned int dwFixedSize : 1;
+    unsigned int dwMustSucceed : 1;
+    unsigned int dwHeapTracksAttributes : 1;
+    unsigned int dwObjectType : 13;
+} XAllocAttributes_8291E560;
+
+/* MAKE_XALLOC_ATTRIBUTES: the attributes are built in a stack temporary */
+static __forceinline unsigned int
+MakeAllocAttributes(unsigned int objectType, unsigned int heapTracksAttributes, unsigned int mustSucceed,
+                    unsigned int fixedSize, unsigned int allocatorId, unsigned int alignment,
+                    unsigned int memoryProtect, unsigned int zeroInitialize, unsigned int memoryType)
+{
+    XAllocAttributes_8291E560 attributes;
+    attributes.dwObjectType = objectType;
+    attributes.dwHeapTracksAttributes = heapTracksAttributes;
+    attributes.dwMustSucceed = mustSucceed;
+    attributes.dwFixedSize = fixedSize;
+    attributes.dwAllocatorId = allocatorId;
+    attributes.dwAlignment = alignment;
+    attributes.dwMemoryProtect = memoryProtect;
+    attributes.dwZeroInitialize = zeroInitialize;
+    attributes.dwMemoryType = memoryType;
+    return *(unsigned int *)&attributes;
+}
+
+/* D3DX's allocator: allocator id 0x81, 16-byte alignment, read-write (0x24810000) */
+#define D3DX_ALLOC_ATTRIBUTES MakeAllocAttributes(0, 0, 0, 0, 0x81, 4, 2, 0, 0)
+
+long fn_8291E560(D3DXImage_8291E560 *pImage, const void *pvData, unsigned int cbData)
 {
     struct Cinfo_8291E560 cinfo;
     ErrorHandler_8291E560 jerr;
@@ -101,11 +151,10 @@ int fn_8291E560(Image_8291E560 *image, const void *data, unsigned int size)
     unsigned int *pixel;
     unsigned int *rowEnd;
     const JSAMPLE *sample;
-    int hr;
-    unsigned int tag;
+    long hr;
 
-    if (data == 0 || size == 0) {
-        return 0x80004005;
+    if (pvData == 0 || cbData == 0) {
+        return E_FAIL;
     }
     cinfo.err = d3dx_jpeg_std_error(&jerr.pub);
     jerr.pub.error_exit = fn_8291C7B0;
@@ -116,59 +165,59 @@ int fn_8291E560(Image_8291E560 *image, const void *data, unsigned int size)
     fn_829AB3C8(&cinfo, 0x3e, sizeof(cinfo));
     cinfo.src = (Source_8291E560 *)cinfo.mem->alloc_small(&cinfo, 0, sizeof(Source_8291E560));
     src = cinfo.src;
-    src->size = size;
-    src->data = data;
     src->init_source = (void (*)(j_decompress_ptr))fn_82BA02A8;
+    src->fill_input_buffer = fn_8291C818;
+    src->skip_input_data = fn_8291C838;
     src->resync_to_restart = fn_829ADBC8;
     src->term_source = (void (*)(j_decompress_ptr))fn_82BA02A8;
     src->bytes_in_buffer = 0;
-    src->fill_input_buffer = fn_8291C818;
-    src->skip_input_data = fn_8291C838;
     src->next_input_byte = 0;
+    src->size = cbData;
+    src->data = pvData;
     fn_829AB9A8(&cinfo, 1);
     cinfo.dct_method = 1;
     jerr.pub.output_message = fn_8291C7E8;
     fn_829ABC28(&cinfo);
     switch (cinfo.output_components) {
     case 1:
-        image->format = 0x28000002;
-        image->pitch = cinfo.output_width;
+        pImage->Format = D3DFMT_LIN_L8;
+        pImage->RowPitch = cinfo.output_width;
+        pImage->SlicePitch = 0;
         break;
     case 3:
-        image->format = 0x28280086;
-        image->pitch = cinfo.output_width * 4;
+        pImage->Format = D3DFMT_LIN_X8R8G8B8;
+        pImage->RowPitch = cinfo.output_width * 4;
+        pImage->SlicePitch = 0;
         break;
     default:
     failed:
-        hr = 0x80004005;
+        hr = E_FAIL;
         goto done;
     }
-    image->palette = 0;
-    image->width = cinfo.output_width;
-    image->depth = 1;
-    image->height = cinfo.output_height;
-    if (image->loadBits != 0) {
-        image->levels = 1;
-        tag = 0x24810000;
-        image->bits = (unsigned char *)fn_8265C940(image->pitch * cinfo.output_height, tag);
-        if (image->bits == 0) {
+    pImage->Width = cinfo.output_width;
+    pImage->Depth = 1;
+    pImage->Height = cinfo.output_height;
+    if (pImage->LoadBits) {
+        pImage->DeleteBits = 1;
+        pImage->pBits = fn_8265C940(pImage->RowPitch * cinfo.output_height, D3DX_ALLOC_ATTRIBUTES);
+        if (pImage->pBits == 0) {
             goto outOfMemory;
         }
         buffer = cinfo.mem->alloc_sarray(&cinfo, 1, cinfo.output_width * cinfo.output_components, 1);
         if (buffer == 0) {
         outOfMemory:
-            hr = 0x8007000e;
+            hr = E_OUTOFMEMORY;
             goto done;
         }
-        if ((image->format & ~0x1c0) == 0x28000002) {
-            row = image->bits;
+        if (FORMAT_BASE(pImage->Format) == FORMAT_BASE(D3DFMT_LIN_L8)) {
+            row = (unsigned char *)pImage->pBits;
             while (cinfo.output_scanline < cinfo.output_height) {
                 fn_829ABB28(&cinfo, buffer, 1);
                 memcpy(row, buffer[0], cinfo.output_width);
                 row += cinfo.output_width;
             }
-        } else if ((image->format & ~0x1c0) == 0x28280006) {
-            pixel = (unsigned int *)image->bits;
+        } else if (FORMAT_BASE(pImage->Format) == FORMAT_BASE(D3DFMT_LIN_X8R8G8B8)) {
+            pixel = (unsigned int *)pImage->pBits;
             while (cinfo.output_scanline < cinfo.output_height) {
                 fn_829ABB28(&cinfo, buffer, 1);
                 sample = buffer[0];
@@ -180,7 +229,7 @@ int fn_8291E560(Image_8291E560 *image, const void *data, unsigned int size)
         }
         fn_829AB850(&cinfo);
     }
-    hr = 0;
+    hr = S_OK;
 done:
     fn_829AB4E0(&cinfo);
     return hr;

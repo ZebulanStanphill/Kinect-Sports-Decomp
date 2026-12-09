@@ -107911,7 +107911,7 @@ auto_match/func_829C4E20.c:
 	.pdata      start:0x82209A00 end:0x82209A08
 	.text       start:0x829C4E20 end:0x829C4EFC
 
-auto_match/func_829C4F00.c:
+auto_match/func_829C4F00.cpp:
 	.pdata      start:0x82209A08 end:0x82209A10
 	.text       start:0x829C4F00 end:0x829C50C0
 

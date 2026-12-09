@@ -6,8 +6,16 @@ extern "C" void fn_82240D08(struct Key_8289A470 *key);
 
 struct Key_8289A470 {
     char data[16];
-    Key_8289A470(void *from) { fn_8288BB90(this, from); }
-    ~Key_8289A470() { fn_82240D08(this); }
+
+    Key_8289A470(void *from)
+    {
+        fn_8288BB90(this, from);
+    }
+
+    ~Key_8289A470()
+    {
+        fn_82240D08(this);
+    }
 };
 
 typedef struct Local_8289A470 {
@@ -39,7 +47,7 @@ struct Iface_8289A470 {
 
 typedef struct State_8289A470 {
     char pad0[0x14];
-    int value[4];          /* 0x14 */
+    int value[4]; /* 0x14 */
     char pad24[0x10];
     unsigned char dirty[4]; /* 0x34 */
 } State_8289A470;
@@ -51,12 +59,12 @@ typedef struct Source_8289A470 {
 
 typedef struct Object_8289A470 {
     char pad0[4];
-    char ctx[0x14];          /* 0x04 */
-    void *session;           /* 0x18 */
-    State_8289A470 *state;   /* 0x1c */
-    Iface_8289A470 *src;     /* 0x20 */
+    char ctx[0x14];        /* 0x04 */
+    void *session;         /* 0x18 */
+    State_8289A470 *state; /* 0x1c */
+    Iface_8289A470 *src;   /* 0x20 */
     char pad24[4];
-    void *manager;           /* 0x28 */
+    void *manager; /* 0x28 */
 } Object_8289A470;
 
 extern "C" int fn_8240D928(Item_8289A470 *item);
@@ -98,15 +106,15 @@ extern "C" void fn_8289A470(Object_8289A470 *o, Item_8289A470 *item, Source_8289
             int i;
             if (!fn_82897BA8(o->session)) {
                 fn_828A1318(o->manager, o);
-                return;
+            } else {
+                slot = fn_8240D928(item);
+                state = o->state;
+                for (i = 0; i < 4; i++) {
+                    state->value[i] = 0;
+                    state->dirty[i] = 1;
+                }
+                fn_82898A38(o, slot);
             }
-            slot = fn_8240D928(item);
-            state = o->state;
-            for (i = 0; i < 4; i++) {
-                state->value[i] = 0;
-                state->dirty[i] = 1;
-            }
-            fn_82898A38(o, slot);
         }
     } else if (Get10(o) != 0) {
         Local_8289A470 *p = Get10(o);

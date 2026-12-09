@@ -1,265 +1,282 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Object_8258A018 Object_8258A018;
 
-extern int fn_82522ED8();
-extern int fn_82547650();
-extern int fn_8258A5B8();
-extern void fn_8259C558();
-extern void fn_825BF428();
-extern void fn_825C7200();
-extern void fn_825E51A8();
-extern void fn_825E6D20();
-extern void fn_825E7A60();
-extern int fn_825E8220();
-extern void fn_82645688();
-extern void fn_8265CA20();
-extern int fn_82A1F238();
-extern void fn_82BFE3B0();
-extern int fn_82BFE530();
-extern unsigned int lbl_821C6530;
-extern unsigned int lbl_8320A898;
+typedef struct ObjectVtbl_8258A018 {
+    void (*Destroy)(Object_8258A018 *self, int flags);
+} ObjectVtbl_8258A018;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+struct Object_8258A018 {
+    ObjectVtbl_8258A018 *vtbl;
+};
 
-void fn_8258A018(undefined4 *param_1)
+typedef struct GameVtbl_8258A018 GameVtbl_8258A018;
 
+typedef struct Player_8258A018 {
+    char data[0x5cd0];
+} Player_8258A018;
+
+typedef struct Buffer_8258A018 {
+    int pad0[2];
+    char data[4];
+} Buffer_8258A018;
+
+typedef struct Pool_8258A018 {
+    int pad0[3];
+    void *blocks[2];
+} Pool_8258A018;
+
+typedef struct Stream_8258A018 {
+    int pad0[4];
+    void *reader;
+    void *file;
+} Stream_8258A018;
+
+typedef struct Streams_8258A018 {
+    Stream_8258A018 *items[4];
+    char queue[4];
+} Streams_8258A018;
+
+typedef struct Array_8258A018 {
+    void *begin;
+    void *last;
+    int pad8[2];
+    unsigned int count;
+} Array_8258A018;
+
+typedef struct Resources_8258A018 {
+    void *first;
+    int pad4[3];
+    void *second;
+} Resources_8258A018;
+
+typedef struct Scene_8258A018 {
+    char data[0x3c];
+    Array_8258A018 nodes;
+    char pad50[0x94 - 0x50];
+    Resources_8258A018 *resources;
+} Scene_8258A018;
+
+typedef struct Level_8258A018 {
+    char world[0x2c];
+    Scene_8258A018 scene;
+} Level_8258A018;
+
+typedef struct Guard_8258A018 {
+    int pad0[2];
+    void (*release)(struct Guard_8258A018 *self);
+} Guard_8258A018;
+
+typedef struct Worker_8258A018 {
+    volatile int busy; /* volatile: spin-polled while the worker thread clears it */
+    int pad4[5];
+    char lock[4];
+} Worker_8258A018;
+
+typedef struct Game_8258A018 {
+    GameVtbl_8258A018 *vtbl;
+    char pad4[0xc];
+    int playerCount;
+    char pad14[0x18];
+    Buffer_8258A018 *buffer;
+    Pool_8258A018 *pool;
+    char pad34[0xc];
+    Player_8258A018 players[2];
+    Streams_8258A018 *streams;
+    void *loader;
+    void *scratch;
+    Level_8258A018 level;
+    int active[2];
+    Worker_8258A018 *worker;
+    Object_8258A018 *avatar[2];
+    Object_8258A018 *hands[2][2];
+    Object_8258A018 *shadow[2];
+    Object_8258A018 *body[2];
+    Object_8258A018 *parts[3][2][4];
+    Object_8258A018 *headA[2];
+    Object_8258A018 *headB[2];
+    Object_8258A018 *headC[2];
+    Object_8258A018 *cursor[2];
+    Object_8258A018 *sharedA;
+    Object_8258A018 *markerA[2];
+    Object_8258A018 *markerB[2];
+    Object_8258A018 *markerC[2];
+    Object_8258A018 *sharedB;
+    Object_8258A018 *sharedC;
+    Object_8258A018 *sharedD;
+    Object_8258A018 *label[2];
+    Object_8258A018 *iconA[2];
+    Object_8258A018 *iconB[2];
+    Object_8258A018 *iconC[2];
+    Object_8258A018 *iconD[2];
+    Object_8258A018 *iconE[2];
+
+} Game_8258A018;
+
+extern GameVtbl_8258A018 lbl_821C6530;
+extern void *lbl_8320A898;
+
+extern void fn_825E8220(Guard_8258A018 *guard, void *lock);
+extern void fn_82547650(void);
+extern void fn_82645688(void *manager);
+extern void fn_8258A5B8(Worker_8258A018 *worker);
+extern void fn_825E6D20(void *data);
+extern void fn_8265CA20(void *p);
+extern void fn_825C7200(void *loader);
+extern int fn_82BFE530(void *reader, int *result);
+extern void fn_82A1F238(int result);
+extern void fn_82BFE3B0(void *handle);
+extern void fn_8259C558(void *queue);
+extern void fn_825E7A60(Scene_8258A018 *scene);
+extern void fn_82522ED8(void *p);
+extern void fn_825BF428(Level_8258A018 *level);
+extern void fn_825E51A8(Player_8258A018 *player);
+
+static __forceinline void DeleteObject(Object_8258A018 *object)
 {
-  undefined4 *puVar1;
-  void *pvVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  longlong lVar6;
-  int iVar7;
-  int *piVar8;
-  int *piVar9;
-  undefined4 uVar10;
-  undefined4 auStack_60 [2];
-  undefined1 auStack_58 [8];
-  code *pcStack_50;
-  
-  *param_1 = &lbl_821C6530;
-  piVar9 = (int *)param_1[0x2eae];
-  fn_825E8220(auStack_58,piVar9 + 6);
-  do {
-  } while (*piVar9 != 0);
-  (*pcStack_50)(auStack_58);
-  fn_82547650();
-  fn_82645688(lbl_8320A898);
-  if (param_1[0x2eae] != 0) {
-    fn_8258A5B8();
-  }
-  iVar5 = 0;
-  if (0 < (int)param_1[4]) {
-    piVar9 = param_1 + 0x2eaf;
-    do {
-      if (1 < iVar5) break;
-      if (piVar9[-3] != 0) {
-        puVar1 = (undefined4 *)*piVar9;
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x36];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x38];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x3a];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x3c];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x3e];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        iVar3 = (-0x8c03 - (int)param_1) + (int)piVar9;
-        lVar6 = 3;
-        do {
-          iVar7 = 0;
-          do {
-            puVar1 = (undefined4 *)param_1[iVar3 + iVar7];
-            if (puVar1 != (undefined4 *)0x0) {
-              (**(code **)*puVar1)(puVar1,1);
-            }
-            iVar7 = iVar7 + 1;
-          } while (iVar7 < 4);
-          lVar6 = lVar6 + -1;
-          iVar3 = iVar3 + 8;
-        } while (lVar6 != 0);
-        lVar6 = 2;
-        piVar8 = piVar9;
-        do {
-          piVar8 = piVar8 + 2;
-          puVar1 = (undefined4 *)*piVar8;
-          if (puVar1 != (undefined4 *)0x0) {
-            (**(code **)*puVar1)(puVar1,1);
-          }
-          lVar6 = lVar6 + -1;
-        } while (lVar6 != 0);
-        puVar1 = (undefined4 *)piVar9[8];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x22];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x24];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[6];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x26];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x34];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x28];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x2b];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x2d];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-        puVar1 = (undefined4 *)piVar9[0x2f];
-        if (puVar1 != (undefined4 *)0x0) {
-          (**(code **)*puVar1)(puVar1,1);
-        }
-      }
-      iVar5 = iVar5 + 1;
-      piVar9 = piVar9 + 1;
-    } while (0 < (int)param_1[4]);
-  }
-  puVar1 = (undefined4 *)param_1[0x2ed9];
-  if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1,1);
-  }
-  puVar1 = (undefined4 *)param_1[12000];
-  if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1,1);
-  }
-  puVar1 = (undefined4 *)param_1[0x2ee1];
-  if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1,1);
-  }
-  puVar1 = (undefined4 *)param_1[0x2ee2];
-  if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1,1);
-  }
-  iVar5 = param_1[0xb];
-  if (iVar5 != 0) {
-    fn_825E6D20((void *)(iVar5 + 8));
-    fn_8265CA20(iVar5);
-  }
-  iVar5 = param_1[0xc];
-  if (iVar5 != 0) {
-    piVar9 = (int *)(iVar5 + 8);
-    lVar6 = 2;
-    do {
-      piVar9 = piVar9 + 1;
-      fn_8265CA20(*piVar9);
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    fn_8265CA20(iVar5);
-  }
-  fn_8265CA20(param_1[0x2e7a]);
-  pvVar2 = (void *)param_1[0x2e79];
-  if (pvVar2 != (void *)0x0) {
-    fn_825C7200(pvVar2);
-    fn_8265CA20((int)pvVar2);
-  }
-  piVar9 = (int *)param_1[0x2e78];
-  if (piVar9 != (int *)0x0) {
-    lVar6 = 4;
-    piVar8 = piVar9;
-    do {
-      iVar5 = *piVar8;
-      if (iVar5 != 0) {
-        uVar10 = 0;
-        while( true ) {
-          auStack_60[0] = 0;
-          iVar3 = fn_82BFE530(*(void **)(iVar5 + 0x14),auStack_60);
-          if (-1 < iVar3) {
-            uVar10 = auStack_60[0];
-          }
-          if (iVar3 != 0) break;
-          fn_82A1F238(uVar10);
-        }
-        if (*(void **)(iVar5 + 0x14) != (void *)0x0) {
-          fn_82BFE3B0(*(void **)(iVar5 + 0x14));
-          *(undefined4 *)(iVar5 + 0x14) = 0;
-        }
-        if (*(void **)(iVar5 + 0x10) != (void *)0x0) {
-          fn_82BFE3B0(*(void **)(iVar5 + 0x10));
-          *(undefined4 *)(iVar5 + 0x10) = 0;
-        }
-        fn_8265CA20(iVar5);
-      }
-      lVar6 = lVar6 + -1;
-      piVar8 = piVar8 + 1;
-    } while (lVar6 != 0);
-    fn_8259C558(piVar9 + 4);
-    fn_8265CA20((int)piVar9);
-  }
-  fn_825E7A60(param_1 + 0x2e86);
-  puVar1 = (undefined4 *)param_1[0x2eab];
-  fn_82522ED8(*puVar1);
-  fn_82522ED8(puVar1[4]);
-  fn_82522ED8(puVar1);
-  if (param_1[0x2e95] != 0) {
-    uVar4 = 0;
-    if (param_1[0x2e99] != 0) {
-      do {
-        uVar4 = uVar4 + 1;
-      } while (uVar4 < (uint)param_1[0x2e99]);
+    if (object != 0) {
+        object->vtbl->Destroy(object, 1);
     }
-    param_1[0x2e96] = param_1[0x2e95];
-    param_1[0x2e99] = 0;
-    fn_82522ED8();
-  }
-  fn_825BF428(param_1 + 0x2e7b);
-  lVar6 = 1;
-  param_1 = param_1 + 0x2e78;
-  do {
-    param_1 = param_1 + -0x1734;
-    fn_825E51A8((int)param_1);
-    lVar6 = lVar6 + -1;
-  } while (-1 < lVar6);
-  return;
+}
+
+static __forceinline void DestroyPlayers(Player_8258A018 *players, int count)
+{
+    Player_8258A018 *player = players + count;
+    while (--count >= 0) {
+        player--;
+        fn_825E51A8(player);
+    }
+}
+
+void fn_8258A018(Game_8258A018 *self)
+{
+    Worker_8258A018 *worker;
+    Guard_8258A018 guard;
+    int i;
+    int j;
+    int k;
+    int result;
+    int value;
+    Streams_8258A018 *streams;
+    Stream_8258A018 *stream;
+    Pool_8258A018 *pool;
+    Buffer_8258A018 *buffer;
+    void *loader;
+    Resources_8258A018 *resources;
+    Array_8258A018 *nodes;
+    unsigned int n;
+    Level_8258A018 *level;
+    Scene_8258A018 *scene;
+
+    self->vtbl = &lbl_821C6530;
+    worker = self->worker;
+    fn_825E8220(&guard, worker->lock);
+    while (worker->busy != 0) {
+    }
+    guard.release(&guard);
+    fn_82547650();
+    fn_82645688(lbl_8320A898);
+    if (self->worker != 0) {
+        fn_8258A5B8(self->worker);
+    }
+    /* the original tests the player count against zero, not against i */
+    for (i = 0; self->playerCount > 0; i++) {
+        if (i >= 2) {
+            break;
+        }
+        if (self->active[i] != 0) {
+            DeleteObject(self->avatar[i]);
+            DeleteObject(self->iconA[i]);
+            DeleteObject(self->iconB[i]);
+            DeleteObject(self->iconC[i]);
+            DeleteObject(self->iconD[i]);
+            DeleteObject(self->iconE[i]);
+            for (j = 0; j < 3; j++) {
+                for (k = 0; k < 4; k++) {
+                    DeleteObject(self->parts[j][i][k]);
+                }
+            }
+            for (j = 0; j < 2; j++) {
+                DeleteObject(self->hands[j][i]);
+            }
+            DeleteObject(self->body[i]);
+            DeleteObject(self->headA[i]);
+            DeleteObject(self->headB[i]);
+            DeleteObject(self->shadow[i]);
+            DeleteObject(self->headC[i]);
+            DeleteObject(self->label[i]);
+            DeleteObject(self->cursor[i]);
+            DeleteObject(self->markerA[i]);
+            DeleteObject(self->markerB[i]);
+            DeleteObject(self->markerC[i]);
+        }
+    }
+    DeleteObject(self->sharedA);
+    DeleteObject(self->sharedB);
+    DeleteObject(self->sharedC);
+    DeleteObject(self->sharedD);
+    buffer = self->buffer;
+    if (buffer != 0) {
+        fn_825E6D20(buffer->data);
+        fn_8265CA20(buffer);
+    }
+    pool = self->pool;
+    if (pool != 0) {
+        for (j = 0; j < 2; j++) {
+            fn_8265CA20(pool->blocks[j]);
+        }
+        fn_8265CA20(pool);
+    }
+    fn_8265CA20(self->scratch);
+    loader = self->loader;
+    if (loader != 0) {
+        fn_825C7200(loader);
+        fn_8265CA20(loader);
+    }
+    streams = self->streams;
+    if (streams != 0) {
+        for (j = 0; j < 4; j++) {
+            stream = streams->items[j];
+            if (stream != 0) {
+                value = 0;
+                for (;;) {
+                    result = 0;
+                    k = fn_82BFE530(stream->file, &result);
+                    if (k >= 0) {
+                        value = result;
+                    }
+                    if (k != 0) {
+                        break;
+                    }
+                    fn_82A1F238(value);
+                }
+                if (stream->file != 0) {
+                    fn_82BFE3B0(stream->file);
+                    stream->file = 0;
+                }
+                if (stream->reader != 0) {
+                    fn_82BFE3B0(stream->reader);
+                    stream->reader = 0;
+                }
+                fn_8265CA20(stream);
+            }
+        }
+        fn_8259C558(streams->queue);
+        fn_8265CA20(streams);
+    }
+    level = &self->level;
+    scene = &level->scene;
+    fn_825E7A60(scene);
+    resources = scene->resources;
+    fn_82522ED8(resources->first);
+    fn_82522ED8(resources->second);
+    fn_82522ED8(resources);
+    nodes = &scene->nodes;
+    if (nodes->begin != 0) {
+        for (n = 0; n < nodes->count; n++) {
+        }
+        nodes->last = nodes->begin;
+        nodes->count = 0;
+        fn_82522ED8(nodes->begin);
+    }
+    fn_825BF428(level);
+    DestroyPlayers(self->players, 2);
 }

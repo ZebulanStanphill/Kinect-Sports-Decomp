@@ -7,9 +7,9 @@ struct Element_82494B00 {
 template <> void std::vector<Element_82494B00>::push_back(const Element_82494B00 &);
 
 struct Node_824902D8 {
-    const void *vtable;                      /* 0x00 */
+    const void *vtable;                     /* 0x00 */
     std::vector<Element_82494B00> children; /* 0x04 */
-    void *param;                             /* 0x14 */
+    void *param;                            /* 0x14 */
 
     Node_824902D8(const void *table, void *value) : param(value)
     {
@@ -20,7 +20,7 @@ struct Node_824902D8 {
 struct Root_824902D8 {
     char pad00[0x20];
     std::vector<Element_82494B00> children; /* 0x20 */
-    Node_824902D8 *owner;                    /* 0x30 */
+    Node_824902D8 *owner;                   /* 0x30 */
 };
 
 extern "C" {
@@ -91,7 +91,8 @@ extern "C" Root_824902D8 *fn_824902D8(void *owner, void *movie, void *scene, voi
     root->owner = node;
     AddChild(&root->children, node);
     AddChild(&lbl_83276734->children, NewNode(lbl_821BEDCC, movie));
-    AddChild(&lbl_83276734->children, NewConfigNode(config));
+    node = NewConfigNode(config);
+    AddChild(&lbl_83276734->children, node);
     AddChild(&lbl_83276734->children, NewNode(lbl_821BEE14, timer));
     return lbl_83276734;
 }

@@ -14,11 +14,11 @@ typedef struct RateControl_82E93A08 {
     int height;       /* 0x77d4 */
     int area;         /* 0x77d8 */
     int pad77dc;
-    double exponent;  /* 0x77e0 */
-    int sizeChanged;  /* 0x77e8 */
-    int sizePending;  /* 0x77ec */
+    double exponent; /* 0x77e0 */
+    int sizeChanged; /* 0x77e8 */
+    int sizePending; /* 0x77ec */
     int pad77f0;
-    int scaleIndex;   /* 0x77f4 */
+    int scaleIndex;     /* 0x77f4 */
     int prevScaleIndex; /* 0x77f8 */
     char pad77fc[0x74];
     int scaledWidths[4];  /* 0x7870 */
@@ -32,14 +32,14 @@ double fn_82F655D8(double x, double y);
 
 void fn_82E93A08(RateControl_82E93A08 *self, int oldRate, int newRate)
 {
+    int height = 0;
     int width;
-    int height;
     int i;
     double scale;
     int area;
 
-    height = self->height;
     width = self->width;
+    height = self->height;
     self->prevWidth = width;
     self->prevHeight = height;
     self->prevArea = self->area;
