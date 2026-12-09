@@ -14,7 +14,7 @@ static int lbl_832617F4;
 
 void fn_82F30F38(Scaler_82F30F38 *self, double stepX, double startX, double stepY, double startY)
 {
-    unsigned char *srcRow;
+    unsigned char *srcRow = 0;
     int y;
     unsigned char *dst = self->dst;
 

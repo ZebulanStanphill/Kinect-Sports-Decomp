@@ -30,10 +30,22 @@ struct Inst_8299C670 {
     unsigned int flag28; // 0x28
     unsigned char pad2c[0x74 - 0x2c];
 
-    static void *operator new(unsigned int size) { return fn_82963998(size); }
-    static void operator delete(void *p) { fn_829639F0(p); }
+    static void *operator new(unsigned int size)
+    {
+        return fn_82963998(size);
+    }
+
+    static void operator delete(void *p)
+    {
+        fn_829639F0(p);
+    }
+
     Inst_8299C670();
-    ~Inst_8299C670() { fn_82BA02A8(this); }
+
+    ~Inst_8299C670()
+    {
+        fn_82BA02A8(this);
+    }
 };
 
 struct Ctx_8299C670 {
@@ -67,12 +79,16 @@ extern "C" int fn_8299C670(Ctx_8299C670 *ctx, unsigned int *pCount)
     Inst_8299C670 *newMov = 0;
     Inst_8299C670 *uses[16];
     Inst_8299C670 *deferred[16];
+    /* c2 is a plain alias of ctx. Going through it in the first pass and in the final slot shuffle only
+       changes MSVC's internal symbol numbering, which decides the index/base operand order of several
+       lwzx/stwx; this split reproduces the original's order (found by combination search). */
+    Ctx_8299C670 *c2 = ctx;
 
     for (unsigned int i = 0; i < 6; i++) {
-        Inst_8299C670 *instA = ctx->slotsA[i];
+        Inst_8299C670 *instA = c2->slotsA[i];
         if (instA != 0 && instA->numDst != 0) {
-            for (unsigned int j = 0; j < ctx->countB; j++) {
-                Inst_8299C670 *instB = ctx->slotsB[j];
+            for (unsigned int j = 0; j < c2->countB; j++) {
+                Inst_8299C670 *instB = c2->slotsB[j];
                 if (instB != 0 && instB->op != 0) {
                     unsigned int startGroup = (j < 6) ? 1 : 0;
                     unsigned int width = instB->op & 0xfffff;
@@ -81,18 +97,18 @@ extern "C" int fn_8299C670(Ctx_8299C670 *ctx, unsigned int *pCount)
                         int found = 0;
                         unsigned int numGroups = instB->numSrc / width;
                         unsigned int d;
-                        for (d = 0; d < ctx->slotsA[i]->numDst; d++) {
+                        for (d = 0; d < c2->slotsA[i]->numDst; d++) {
                             unsigned int g;
                             for (g = startGroup; g < numGroups; g++) {
                                 unsigned int k;
                                 for (k = 0; k < width; k++) {
-                                    unsigned int dstVal = ctx->slotsA[i]->dsts[d];
+                                    unsigned int dstVal = c2->slotsA[i]->dsts[d];
                                     unsigned int srcVal = instB->srcs[width * g + k];
-                                    if ((srcVal == dstVal || ctx->vals[srcVal]->alias == dstVal) && j > i &&
-                                        ctx->slotsB[i] != 0 && ctx->slotsB[i]->op != 0 &&
-                                        (ctx->slotsB[i]->op & 0xfff00000) != 0x11000000) {
+                                    if ((srcVal == dstVal || c2->vals[srcVal]->alias == dstVal) && j > i &&
+                                        c2->slotsB[i] != 0 && c2->slotsB[i]->op != 0 &&
+                                        (c2->slotsB[i]->op & 0xfff00000) != 0x11000000) {
                                         found = 1;
-                                        hitInst = ctx->slotsA[i];
+                                        hitInst = c2->slotsA[i];
                                     }
                                 }
                             }
@@ -107,89 +123,90 @@ extern "C" int fn_8299C670(Ctx_8299C670 *ctx, unsigned int *pCount)
                                 unsigned int s;
 
                                 memset(matchedVals, 0xff, sizeof(matchedVals));
-                            for (s = 0; s < instB->numSrc; s++) {
-                                unsigned int d2;
-                                for (d2 = 0; d2 < hitInst->numDst; d2++) {
-                                    unsigned int *dsts = hitInst->dsts;
-                                    unsigned int dstVal = dsts[d2];
-                                    unsigned int srcVal = instB->srcs[s];
-                                    if (dstVal == srcVal || dstVal == ctx->vals[srcVal]->alias) {
-                                        unsigned int m;
-                                        for (m = 0; m < numMatched; m++) {
-                                            if (matchedVals[m] == dstVal) {
-                                                break;
+                                for (s = 0; s < instB->numSrc; s++) {
+                                    unsigned int d2;
+                                    for (d2 = 0; d2 < hitInst->numDst; d2++) {
+                                        unsigned int *dsts = hitInst->dsts;
+                                        unsigned int dstVal = dsts[d2];
+                                        unsigned int srcVal = instB->srcs[s];
+                                        if (dstVal == srcVal || dstVal == c2->vals[srcVal]->alias) {
+                                            unsigned int m;
+                                            for (m = 0; m < numMatched; m++) {
+                                                if (matchedVals[m] == dstVal) {
+                                                    break;
+                                                }
                                             }
-                                        }
-                                        if (m == numMatched) {
-                                            matchedVals[numMatched++] = dstVal;
+                                            if (m == numMatched) {
+                                                matchedVals[numMatched++] = dstVal;
+                                            }
                                         }
                                     }
                                 }
-                            }
 
-                            newMov = new Inst_8299C670();
-                            if (newMov == 0) {
-                                goto oom;
-                            }
-                            hr = fn_82963A30(newMov, (numMatched & 0xfffff) | 0x10000000, numMatched, numMatched, 0);
-                            if (hr < 0) {
-                                goto cleanup;
-                            }
-                            memset(newMov->dsts, 0xff, numMatched * 4);
+                                newMov = new Inst_8299C670();
+                                if (newMov == 0) {
+                                    goto oom;
+                                }
+                                hr = fn_82963A30(newMov, (numMatched & 0xfffff) | 0x10000000, numMatched,
+                                                 numMatched, 0);
+                                if (hr < 0) {
+                                    goto cleanup;
+                                }
+                                memset(newMov->dsts, 0xff, numMatched * 4);
 
-                            for (s = 0; s < instB->numSrc; s++) {
-                                for (d = 0; d < hitInst->numDst; d++) {
-                                    unsigned int srcVal = instB->srcs[s];
-                                    unsigned int dstVal = hitInst->dsts[d];
-                                    Val_8299C670 *sv = ctx->vals[srcVal];
-                                    if (dstVal == srcVal || dstVal == sv->alias) {
-                                        Val_8299C670 *dv = ctx->vals[dstVal];
-                                        unsigned int lane = s % numMatched;
-                                        unsigned int newVal = newMov->dsts[lane];
-                                        if (newVal == 0xffffffff) {
-                                            Val_8299C670 *nv;
-                                            if (ctx->numExtraVals >= 0x40) {
-                                                goto oom;
-                                            }
-                                            newVal = ctx->extraVals[ctx->numExtraVals++];
-                                            nv = ctx->vals[newVal];
-                                            nv->regIdx = ctx->tempRegIdx;
-                                            nv->used = 0;
-                                            nv->alias = 0xffffffff;
-                                            nv->comp = dv->comp;
+                                for (s = 0; s < instB->numSrc; s++) {
+                                    for (d = 0; d < hitInst->numDst; d++) {
+                                        unsigned int srcVal = instB->srcs[s];
+                                        unsigned int dstVal = hitInst->dsts[d];
+                                        Val_8299C670 *sv = c2->vals[srcVal];
+                                        if (dstVal == srcVal || dstVal == sv->alias) {
+                                            Val_8299C670 *dv = c2->vals[dstVal];
+                                            unsigned int lane = s % numMatched;
+                                            unsigned int newVal = newMov->dsts[lane];
                                             if (newVal == 0xffffffff) {
-                                                goto oom;
+                                                Val_8299C670 *nv;
+                                                if (c2->numExtraVals >= 0x40) {
+                                                    goto oom;
+                                                }
+                                                newVal = c2->extraVals[c2->numExtraVals++];
+                                                nv = c2->vals[newVal];
+                                                nv->regIdx = c2->tempRegIdx;
+                                                nv->used = 0;
+                                                nv->alias = 0xffffffff;
+                                                nv->comp = dv->comp;
+                                                if (newVal == 0xffffffff) {
+                                                    goto oom;
+                                                }
                                             }
-                                        }
-                                        if (hitInst->dsts[d] == sv->alias) {
-                                            unsigned int aliasVal;
-                                            Val_8299C670 *av;
-                                            if (ctx->numExtraVals >= 0x40) {
-                                                goto oom;
+                                            if (hitInst->dsts[d] == sv->alias) {
+                                                unsigned int aliasVal;
+                                                Val_8299C670 *av;
+                                                if (c2->numExtraVals >= 0x40) {
+                                                    goto oom;
+                                                }
+                                                aliasVal = c2->extraVals[c2->numExtraVals++];
+                                                av = c2->vals[aliasVal];
+                                                av->comp = dv->comp;
+                                                av->used = sv->used;
+                                                av->alias = newVal;
+                                                av->regIdx = c2->tempRegIdx;
+                                                instB->srcs[s] = aliasVal;
+                                            } else {
+                                                instB->srcs[s] = newVal;
                                             }
-                                            aliasVal = ctx->extraVals[ctx->numExtraVals++];
-                                            av = ctx->vals[aliasVal];
-                                            av->comp = dv->comp;
-                                            av->used = sv->used;
-                                            av->alias = newVal;
-                                            av->regIdx = ctx->tempRegIdx;
-                                            instB->srcs[s] = aliasVal;
-                                        } else {
-                                            instB->srcs[s] = newVal;
+                                            newMov->srcs[lane] = hitInst->dsts[d];
+                                            newMov->dsts[lane] = newVal;
+                                            c2->vals[newVal]->used = 0;
                                         }
-                                        newMov->srcs[lane] = hitInst->dsts[d];
-                                        newMov->dsts[lane] = newVal;
-                                        ctx->vals[newVal]->used = 0;
                                     }
                                 }
-                            }
 
-                            ctx->slotsA[ctx->countA++] = newMov;
-                            if (ctx->numExtraInsts >= 12) {
-                                goto oom;
-                            }
-                            ctx->extraInsts[ctx->numExtraInsts++] = newMov;
-                            newMov = 0;
+                                c2->slotsA[c2->countA++] = newMov;
+                                if (c2->numExtraInsts >= 12) {
+                                    goto oom;
+                                }
+                                c2->extraInsts[c2->numExtraInsts++] = newMov;
+                                newMov = 0;
                             } else {
                                 (*pCount)++;
                             }
@@ -313,16 +330,16 @@ extern "C" int fn_8299C670(Ctx_8299C670 *ctx, unsigned int *pCount)
         }
     }
 
-    if (ctx->countB + numDeferred > 0x200) {
+    if (c2->countB + numDeferred > 0x200) {
         return 0x80004005;
     }
-    for (unsigned int i = ctx->countB; i >= 6; i--) {
-        ctx->slotsB[i + numDeferred] = ctx->slotsB[i];
+    for (unsigned int i = c2->countB; i >= 6; i--) {
+        c2->slotsB[i + numDeferred] = c2->slotsB[i];
     }
     for (unsigned int i = 0; i < numDeferred; i++) {
-        ctx->slotsB[i + 6] = deferred[i];
+        c2->slotsB[i + 6] = deferred[i];
     }
-    ctx->countB += numDeferred;
+    c2->countB += numDeferred;
     hr = 0;
     goto cleanup;
 

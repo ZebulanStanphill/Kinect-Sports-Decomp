@@ -98,30 +98,41 @@ enum {
     CAPACITY_MASK_82D83008 = 0x3fffffff
 };
 
+static __forceinline int getCap_82D83008(Array_82D83008 *a)
+{
+    return a->capacityAndFlags & CAPACITY_MASK_82D83008;
+}
+
 static void addArray_82D83008(Collector_82D83008 *collector, const char *name, Array_82D83008 *array,
                               int elementSize)
 {
     if ((array->capacityAndFlags & DONT_DEALLOCATE_FLAG_82D83008) == 0) {
-        int allocated =
-            fn_82CFF8D0(array->data, (array->capacityAndFlags & CAPACITY_MASK_82D83008) * elementSize);
+        int allocated = fn_82CFF8D0(array->data, getCap_82D83008(array) * elementSize);
         collector->vt->addChunk(collector, 3, name, array->data, array->size * elementSize, allocated);
     }
 }
 
-void fn_82D83008(World_82D83008 *world, Collector_82D83008 *collector)
+void fn_82D83008(World_82D83008 *self, Collector_82D83008 *collector)
 {
+    /* Havok world content statistics. The local copies of self and collector reproduce the original's
+       lwzx operand order (index/base) in the two reverse island loops. */
+    World_82D83008 *world = self;
     int i;
     PendingQueue_82D83008 *queue;
+    Collector_82D83008 *ci = collector;
 
     collector->clientData = world->collisionInput;
 
     addArray_82D83008(collector, "activeIslands", &world->activeIslands, 4);
     for (i = world->activeIslands.size - 1; i >= 0; i--)
-        collector->vt->addChildObject(collector, "Active", ((void **)world->activeIslands.data)[i], 0);
+        collector->vt->addChildObject(collector, "Active", ((void **)self->activeIslands.data)[i], 0);
 
     addArray_82D83008(collector, "inactiveIslands", &world->inactiveIslands, 4);
-    for (i = world->inactiveIslands.size - 1; 0 <= i; i--)
-        collector->vt->addChildObject(collector, "Inactive", ((void **)world->inactiveIslands.data)[i], 0);
+    {
+        int j;
+        for (j = world->inactiveIslands.size - 1; 0 <= j; j--)
+            ci->vt->addChildObject(ci, "Inactive", ((void **)world->inactiveIslands.data)[j], 0);
+    }
 
     collector->vt->addChildObject(collector, "Fixed", world->fixedIsland, 0);
 

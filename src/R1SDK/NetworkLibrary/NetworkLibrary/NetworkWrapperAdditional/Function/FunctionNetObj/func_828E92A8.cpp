@@ -1,96 +1,104 @@
-#include "stdext/xmemory.h"
+// R1SDK FunctionNetObj.cpp: erases from the global set every element whose key
+// is this object's id. The set is a function-local static behind a lock
+// (fn_828E9220 is the getter); the getter is inlined twice, once with the set's
+// constructor inlined and once calling it.
+namespace std
+{
+extern "C" __declspec(noreturn) void fn_82F622A8(const char *message);
+}
 
-struct Node {
-    Node *left;
-    Node *parent;
-    Node *right;
-    unsigned int key;
-    char value[0x1c - 0x10];
-    char color;
-    char isnil;
+#define _Xlength_error fn_82F622A8
+#include <set>
+#undef _Xlength_error
+
+#include "game/Element_828E8B50.h"
+
+typedef std::set<Element_828E8B50> Set;
+typedef Set::_Mybase Tree;
+
+extern "C" void fn_828E5F60(Tree::const_iterator *it);
+
+template <> __forceinline Tree::const_iterator &Tree::const_iterator::operator++()
+{
+    fn_828E5F60(this);
+    return *this;
+}
+
+template <> Tree::iterator Tree::erase(const_iterator);
+
+struct Lock_828E92A8 {
+    int words[4];
 };
 
-struct It {
-    Node *p;
-};
-
-struct Map {
-    int alloc;
-    Node *head;
-    unsigned int size;
-    int fc;
-};
-
-struct Lock {
-    int v[4];
-};
-
-struct Cmp {
-    char c;
-};
-
-struct Self {
-    char pad[0x28];
-    unsigned int id;
+struct FunctionNetObj_828E92A8 {
+    char pad0[0x28];
+    unsigned int id; /* 0x28 */
 };
 
 extern "C" {
-Map *fn_828E9220(void);
-void fn_8251C390(Lock *l, const char *file, int line);
-void fn_829E53B0(Lock *l);
-void fn_828E2F58(Map *m, Cmp *c, Cmp *a);
-void fn_828E5F60(It *it);
-It *fn_828E8078(It *ret, Map *m, It where);
+Set *fn_828E9220(void);
+void fn_8251C390(Lock_828E92A8 *lock, const char *file, int line);
+void fn_829E53B0(Lock_828E92A8 *lock);
+void fn_828E2F58(Set *set, std::less<Element_828E8B50> *comp, std::allocator<Element_828E8B50> *alloc);
 void fn_83141858(void);
-int atexit(void (*f)(void));
-extern Map lbl_8321449C;
+int atexit(void (*func)(void));
+extern Set lbl_8321449C;
 extern unsigned int lbl_832144AC;
 }
 
-static __forceinline Map *GetMapA()
+static __forceinline Set &GetSetInlineCtor()
 {
-    Lock l;
-    fn_8251C390(&l, "D:\\Work\\R1SDK\\Olympus_testing\\NetworkLibrary\\NetworkLibrary\\NetworkWrapperAdditional\\Function\\FunctionNetObj.cpp", 0x6e);
+    Lock_828E92A8 lock;
+
+    fn_8251C390(&lock,
+                "D:\\Work\\R1SDK\\Olympus_"
+                "testing\\NetworkLibrary\\NetworkLibrary\\NetworkWrapperAdditiona"
+                "l\\Function\\FunctionNetObj.cpp",
+                0x6e);
     if ((lbl_832144AC & 1) == 0) {
         lbl_832144AC |= 1;
-        Map *m = &lbl_8321449C;
-        m->size = 0;
-        m->head = std::_Allocate(1, (Node *)0);
-        m->head->left = m->head;
-        m->head->parent = m->head;
-        m->head->right = m->head;
-        m->head->color = 1;
-        m->head->isnil = 1;
+        lbl_8321449C._Mysize = 0;
+        lbl_8321449C._Myhead = lbl_8321449C._Alnod.allocate(1);
+        lbl_8321449C._Myhead->_Left = lbl_8321449C._Myhead;
+        lbl_8321449C._Myhead->_Parent = lbl_8321449C._Myhead;
+        lbl_8321449C._Myhead->_Right = lbl_8321449C._Myhead;
+        lbl_8321449C._Myhead->_Color = Tree::_Black;
+        lbl_8321449C._Myhead->_Isnil = true;
         atexit(fn_83141858);
     }
-    fn_829E53B0(&l);
-    return &lbl_8321449C;
+    fn_829E53B0(&lock);
+    return lbl_8321449C;
 }
 
-static __forceinline Map *GetMapB()
+static __forceinline Set &GetSetCallCtor()
 {
-    Lock l;
-    fn_8251C390(&l, "D:\\Work\\R1SDK\\Olympus_testing\\NetworkLibrary\\NetworkLibrary\\NetworkWrapperAdditional\\Function\\FunctionNetObj.cpp", 0x6e);
+    Lock_828E92A8 lock;
+
+    fn_8251C390(&lock,
+                "D:\\Work\\R1SDK\\Olympus_"
+                "testing\\NetworkLibrary\\NetworkLibrary\\NetworkWrapperAdditiona"
+                "l\\Function\\FunctionNetObj.cpp",
+                0x6e);
     if ((lbl_832144AC & 1) == 0) {
-        Cmp c;
+        std::less<Element_828E8B50> comp;
+
         lbl_832144AC |= 1;
-        fn_828E2F58(&lbl_8321449C, &c, &c);
+        fn_828E2F58(&lbl_8321449C, &comp, (std::allocator<Element_828E8B50> *)&comp);
         atexit(fn_83141858);
     }
-    fn_829E53B0(&l);
-    return &lbl_8321449C;
+    fn_829E53B0(&lock);
+    return lbl_8321449C;
 }
 
-extern "C" void fn_828E92A8(Self *self)
+extern "C" void fn_828E92A8(FunctionNetObj_828E92A8 *self)
 {
-    It it;
-    it.p = fn_828E9220()->head->left;
-    while (it.p != GetMapA()->head) {
-        if (it.p->key == self->id) {
-            It r;
-            it = *fn_828E8078(&r, GetMapB(), it);
+    Set::const_iterator it = fn_828E9220()->begin();
+
+    while (it != GetSetInlineCtor().end()) {
+        if (it->key == self->id) {
+            it = GetSetCallCtor().erase(it);
         } else {
-            fn_828E5F60(&it);
+            ++it;
         }
     }
 }

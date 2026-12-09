@@ -1,136 +1,110 @@
-typedef unsigned char bool;
-#define true 1
-extern int fn_82AB15D0();
+extern void fn_82AB15D0(int, const char *, const char *, const char *, int);
 
+#define CS_ASSERT(e, line)                                                                                   \
+    if (!(e))                                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                       \
+                "e:\\xenon\\xdk-main-"                                                                       \
+                "jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\st"                             \
+                "atecompiler\\compiledshader.cpp",                                                           \
+                line)
 
-void fn_82AB7CB8(int param_1,unsigned __int64 param_2,int param_3,unsigned int param_4,unsigned __int64 param_5,
-                  unsigned int param_6,unsigned int param_7,int param_8)
+#define R400_NUM_INTERP 16
 
+typedef struct InterpUsage_82AB7CB8 {
+    unsigned int bIsUsed;           /* 0x00 */
+    int usage[4];                   /* 0x04 */
+    int b[4];                       /* 0x14 */
+    int e[4];                       /* 0x24 */
+    int f[4];                       /* 0x34 */
+    int g[4];                       /* 0x44 */
+    int h[4];                       /* 0x54 */
+    int component[4];               /* 0x64 */
+    unsigned int mode[4];           /* 0x74 */
+    int d;                          /* 0x84 */
+    unsigned int bIsInterpColor;    /* 0x88 */
+    unsigned int bIsInterpTexCoord; /* 0x8c */
+    unsigned int bIsInterpData;     /* 0x90 */
+} InterpUsage_82AB7CB8;
+
+typedef struct CompiledShader_82AB7CB8 {
+    unsigned char pad[0x3c];
+    InterpUsage_82AB7CB8 interpUsageTable[R400_NUM_INTERP];
+} CompiledShader_82AB7CB8;
+
+void fn_82AB7CB8(CompiledShader_82AB7CB8 *pCS, unsigned int interpIndex, int usage, int b,
+                 unsigned int swizzle, int d, int e, int *f, int *g, int *h)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar5;
-  unsigned __int64 uVar4;
-  __int64 lVar6;
-  __int64 lVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  __int64 lVar11;
-  unsigned int *in_stack_00000054;
-  int in_stack_0000005c;
-  
-  uVar9 = 0;
-  if (param_1 == 0) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d683c,0xffffffff820d6be8,0x291);
-  }
-  if (0xf < (param_2 & 0xffffffff)) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6d9c,0xffffffff820d6be8,0x292);
-  }
-  iVar2 = (int)param_2 * 0x94 + param_1;
-  lVar6 = param_2 * 0x25;
-  *(unsigned int *)(iVar2 + 0x3c) = 1;
-  lVar11 = 4;
-  *(unsigned int *)(iVar2 + 0xc0) = param_6;
-  lVar7 = 0;
-  puVar5 = in_stack_00000054;
-  do {
-    *(unsigned int *)((int)((lVar6 + lVar7 + 0x18U & 0xffffffff) << 2) + param_1) = param_7;
-    iVar3 = (int)((lVar6 + lVar7 + 0x1cU & 0x3fffffff) << 2);
-    if (param_8 == 0) {
-      *(int *)(iVar3 + param_1) = param_3;
-    }
-    else {
-      *(unsigned int *)(iVar3 + param_1) =
-           *(unsigned int *)((param_8 - (int)in_stack_00000054) + (int)puVar5);
-    }
-    if (in_stack_00000054 == (unsigned int *)0x0) {
-      uVar10 = 0;
-    }
-    else {
-      uVar10 = *puVar5;
-    }
-    *(unsigned int *)((int)((lVar6 + lVar7 + 0x20U & 0xffffffff) << 2) + param_1) = uVar10;
-    iVar3 = (int)((lVar6 + 0x24 + lVar7 & 0x3fffffffU) << 2);
-    if (in_stack_0000005c == 0) {
-      *(unsigned int *)(iVar3 + param_1) = 1;
-    }
-    else {
-      *(unsigned int *)(iVar3 + param_1) =
-           *(unsigned int *)((in_stack_0000005c - (int)in_stack_00000054) + (int)puVar5);
-    }
-    lVar7 = lVar7 + 1;
-    puVar5 = puVar5 + 1;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  uVar8 = 0;
-  do {
-    *(int *)((int)((lVar6 + uVar8 + 0x10 & 0xffffffff) << 2) + param_1) = param_3;
-    *(unsigned int *)((int)((lVar6 + uVar8 + 0x14 & 0xffffffff) << 2) + param_1) = param_4;
-    *(int *)((int)((lVar6 + uVar8 + 0x28 & 0xffffffff) << 2) + param_1) = (int)uVar8;
-    if ((uVar8 & 0xffffffff) == 0) {
-      uVar9 = (param_5 & 0xffffffff) >> 0x18;
-LAB_82ab7e78:
-      if (uVar9 == 2) {
-        uVar9 = 1;
-      }
-      else {
-        bVar1 = uVar9 != 4;
-        uVar9 = 2;
-        if (bVar1) goto LAB_82ab7e94;
-      }
-    }
-    else {
-      if ((uVar8 & 0xffffffff) == 1) {
-        uVar9 = (param_5 & 0xffffffff) >> 0x10 & 0xff;
-        goto LAB_82ab7e78;
-      }
-      if ((uVar8 & 0xffffffff) < 3) {
-        uVar9 = (param_5 & 0xffffffff) >> 8 & 0xff;
-        goto LAB_82ab7e78;
-      }
-      if ((uVar8 & 0xffffffff) == 3) {
-        uVar9 = param_5 & 0xff;
-        goto LAB_82ab7e78;
-      }
-      if (4 < (uVar8 & 0xffffffff)) goto LAB_82ab7e78;
-LAB_82ab7e94:
-      uVar9 = 0;
-    }
-    uVar4 = lVar6 + 0x2c + uVar8;
-    uVar8 = uVar8 + 1;
-    *(int *)((int)((uVar4 & 0xffffffff) << 2) + param_1) = (int)uVar9;
-    if (3 < (int)uVar8) {
-      if (param_3 == 2) {
-        if (*(int *)(iVar2 + 0xc4) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6cfc,0xffffffff820d6be8,0x2ee);
-        }
-        if (*(int *)(iVar2 + 0xcc) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6d30,0xffffffff820d6be8,0x2ef);
-        }
-        *(unsigned int *)(iVar2 + 200) = 1;
-      }
-      else if ((param_3 < 3) || (4 < param_3)) {
-        if (*(int *)(iVar2 + 0xc4) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6cfc,0xffffffff820d6be8,0x2f6);
-        }
-        if (*(int *)(iVar2 + 200) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6d64,0xffffffff820d6be8,0x2f7);
-        }
-        *(unsigned int *)(iVar2 + 0xcc) = 1;
-      }
-      else {
-        if (*(int *)(iVar2 + 200) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6d64,0xffffffff820d6be8,0x2e6);
-        }
-        if (*(int *)(iVar2 + 0xcc) != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820d6d30,0xffffffff820d6be8,0x2e7);
-        }
-        *(unsigned int *)(iVar2 + 0xc4) = 1;
-      }
-      return;
-    }
-  } while( true );
-}
+    int i;
+    unsigned int mode = 0;
 
+    CS_ASSERT(pCS, 0x291);
+    CS_ASSERT(interpIndex < R400_NUM_INTERP, 0x292);
+    pCS->interpUsageTable[interpIndex].bIsUsed = 1;
+    pCS->interpUsageTable[interpIndex].d = d;
+    for (i = 0; i < 4; i++) {
+        pCS->interpUsageTable[interpIndex].e[i] = e;
+        if (f) {
+            pCS->interpUsageTable[interpIndex].f[i] = f[i];
+        } else {
+            pCS->interpUsageTable[interpIndex].f[i] = usage;
+        }
+        if (g) {
+            pCS->interpUsageTable[interpIndex].g[i] = g[i];
+        } else {
+            pCS->interpUsageTable[interpIndex].g[i] = 0;
+        }
+        if (h) {
+            pCS->interpUsageTable[interpIndex].h[i] = h[i];
+        } else {
+            pCS->interpUsageTable[interpIndex].h[i] = 1;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        pCS->interpUsageTable[interpIndex].usage[i] = usage;
+        pCS->interpUsageTable[interpIndex].b[i] = b;
+        pCS->interpUsageTable[interpIndex].component[i] = i;
+        switch (i) {
+        case 0:
+            mode = swizzle >> 24;
+            break;
+        case 1:
+            mode = (swizzle >> 16) & 0xff;
+            break;
+        case 2:
+            mode = (swizzle >> 8) & 0xff;
+            break;
+        case 3:
+            mode = swizzle & 0xff;
+            break;
+        case 4:
+            mode = 0;
+            break;
+        }
+        if (mode == 2) {
+            mode = 1;
+        } else if (mode == 4) {
+            mode = 2;
+        } else {
+            mode = 0;
+        }
+        pCS->interpUsageTable[interpIndex].mode[i] = mode;
+    }
+    switch (usage) {
+    case 3:
+    case 4:
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpTexCoord, 0x2e6);
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpData, 0x2e7);
+        pCS->interpUsageTable[interpIndex].bIsInterpColor = 1;
+        break;
+    case 2:
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpColor, 0x2ee);
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpData, 0x2ef);
+        pCS->interpUsageTable[interpIndex].bIsInterpTexCoord = 1;
+        break;
+    default:
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpColor, 0x2f6);
+        CS_ASSERT(!pCS->interpUsageTable[interpIndex].bIsInterpTexCoord, 0x2f7);
+        pCS->interpUsageTable[interpIndex].bIsInterpData = 1;
+        break;
+    }
+}

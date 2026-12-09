@@ -109,7 +109,12 @@ static __forceinline void Set_82556FE8(Data2_82556FE8 **p, Data2_82556FE8 *v)
 
 extern "C" void fn_82556FE8(Obj_82556FE8 *self, Handle_82556FE8 *h1, Handle_82556FE8 *h2)
 {
+    /* s1self/s2self are plain aliases of self. Which pointer each field access goes through
+       (and the Set_82556FE8 store) only changes MSVC's internal symbol numbering, which decides the
+       index/base operand order of the stwx/lwzx and the `or` operand order; this mix reproduces
+       the original's order (found by combination search). */
     Obj_82556FE8 *s2self = self;
+    Obj_82556FE8 *s1self = self;
     Entry_82556FE8 *e1;
     Entry_82556FE8 *e2;
     U32 i;
@@ -131,7 +136,7 @@ extern "C" void fn_82556FE8(Obj_82556FE8 *self, Handle_82556FE8 *h1, Handle_8255
         }
     }
     if (e1 != 0 && self->s1.count != 0) {
-        self->s1.arr1 = (VObj_82556FE8 **)fn_82522D98(self->s1.count * 4);
+        s1self->s1.arr1 = (VObj_82556FE8 **)fn_82522D98(self->s1.count * 4);
         self->s1.arr2 = (VObj_82556FE8 **)fn_82522D98(self->s1.count * 4);
         self->s1.arr3 = (Pair8_82556FE8 *)fn_82522D98(self->s1.count * 8);
         self->s1.arr4 = (Data2_82556FE8 **)fn_82522D98(self->s1.count * 4);
@@ -139,78 +144,78 @@ extern "C" void fn_82556FE8(Obj_82556FE8 *self, Handle_82556FE8 *h1, Handle_8255
         self->s1.arr6 = (Data2_82556FE8 **)fn_82522D98(self->s1.count * 4);
         self->s1.flags1 = 0;
         self->s1.flags2 = 0;
-        for (i = 0; i < self->s1.count; i++) {
-            self->s1.flags1 |= e1[i].flags1;
-            self->s1.flags2 |= e1[i].flags2;
+        for (i = 0; i < s1self->s1.count; i++) {
+            s1self->s1.flags1 |= e1[i].flags1;
+            s1self->s1.flags2 |= e1[i].flags2;
             if (Valid_82556FE8(&e1[i].h0)) {
                 p = (VObj_82556FE8 *)fn_8265C9E0(0x200);
-                self->s1.arr1[i] = p != 0 ? fn_82549960(p, &e1[i].h0, 0, 0, 0, 0) : 0;
+                s1self->s1.arr1[i] = p != 0 ? fn_82549960(p, &e1[i].h0, 0, 0, 0, 0) : 0;
             } else {
-                self->s1.arr1[i] = 0;
+                s1self->s1.arr1[i] = 0;
             }
             if (Valid_82556FE8(&e1[i].h1)) {
                 p = (VObj_82556FE8 *)fn_8265C9E0(0x200);
-                self->s1.arr2[i] = p != 0 ? fn_82549960(p, &e1[i].h1, 0, 0, 0, 0) : 0;
+                s1self->s1.arr2[i] = p != 0 ? fn_82549960(p, &e1[i].h1, 0, 0, 0, 0) : 0;
             } else {
-                self->s1.arr2[i] = 0;
+                s1self->s1.arr2[i] = 0;
             }
             if (Valid_82556FE8(&e1[i].h2)) {
                 U32 *d = (U32 *)fn_8251F720(&e1[i].h2, 0);
                 if (d != 0) {
-                    self->s1.arr3[i].a = *d;
-                    self->s1.arr3[i].b = d + 1;
+                    s1self->s1.arr3[i].a = *d;
+                    s1self->s1.arr3[i].b = d + 1;
                 } else {
-                    self->s1.arr3[i].a = 0;
-                    self->s1.arr3[i].b = 0;
+                    s1self->s1.arr3[i].a = 0;
+                    s1self->s1.arr3[i].b = 0;
                 }
             } else {
-                self->s1.arr3[i].a = 0;
-                self->s1.arr3[i].b = 0;
+                s1self->s1.arr3[i].a = 0;
+                s1self->s1.arr3[i].b = 0;
             }
             if (Valid_82556FE8(&e1[i].h3)) {
                 U32 v;
-                self->s1.arr4[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h3, 0);
-                v = GetVal_82556FE8(self->s1.arr4[i]);
-                if (self->s1.arr1[i] != 0)
-                    self->s1.arr1[i]->Set19c(v);
-                if (self->s1.arr2[i] != 0)
-                    self->s1.arr2[i]->Set19c(v);
+                s1self->s1.arr4[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h3, 0);
+                v = GetVal_82556FE8(s1self->s1.arr4[i]);
+                if (s1self->s1.arr1[i] != 0)
+                    s1self->s1.arr1[i]->Set19c(v);
+                if (s1self->s1.arr2[i] != 0)
+                    s1self->s1.arr2[i]->Set19c(v);
             } else {
-                self->s1.arr4[i] = 0;
+                s1self->s1.arr4[i] = 0;
             }
             if (Valid_82556FE8(&e1[i].h4)) {
                 U32 v;
-                self->s1.arr5[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h4, 0);
-                v = GetVal_82556FE8(self->s1.arr5[i]);
-                if (self->s1.arr1[i] != 0)
-                    self->s1.arr1[i]->Set1a0(v);
-                if (self->s1.arr2[i] != 0)
-                    self->s1.arr2[i]->Set1a0(v);
+                s1self->s1.arr5[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h4, 0);
+                v = GetVal_82556FE8(s1self->s1.arr5[i]);
+                if (s1self->s1.arr1[i] != 0)
+                    s1self->s1.arr1[i]->Set1a0(v);
+                if (s1self->s1.arr2[i] != 0)
+                    s1self->s1.arr2[i]->Set1a0(v);
             } else {
-                Set_82556FE8(&self->s1.arr5[i], 0);
+                Set_82556FE8(&s1self->s1.arr5[i], 0);
             }
             if (Valid_82556FE8(&e1[i].h5)) {
                 U32 v;
-                self->s1.arr6[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h5, 0);
-                v = GetVal_82556FE8(self->s1.arr6[i]);
-                if (self->s1.arr1[i] != 0)
-                    self->s1.arr1[i]->Set1a4(v);
-                if (self->s1.arr2[i] != 0)
-                    self->s1.arr2[i]->Set1a4(v);
+                s1self->s1.arr6[i] = (Data2_82556FE8 *)fn_8251F720(&e1[i].h5, 0);
+                v = GetVal_82556FE8(s1self->s1.arr6[i]);
+                if (s1self->s1.arr1[i] != 0)
+                    s1self->s1.arr1[i]->Set1a4(v);
+                if (s1self->s1.arr2[i] != 0)
+                    s1self->s1.arr2[i]->Set1a4(v);
             } else {
-                self->s1.arr6[i] = 0;
+                s1self->s1.arr6[i] = 0;
             }
         }
     }
     if (e2 != 0 && s2self->s2.count != 0) {
         s2self->s2.arr1 = (VObj_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
         s2self->s2.arr2 = (VObj_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
-        s2self->s2.arr3 = (Pair8_82556FE8 *)fn_82522D98(s2self->s2.count * 8);
+        self->s2.arr3 = (Pair8_82556FE8 *)fn_82522D98(s2self->s2.count * 8);
         s2self->s2.arr4 = (Data2_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
-        s2self->s2.arr5 = (Data2_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
+        self->s2.arr5 = (Data2_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
         s2self->s2.arr6 = (Data2_82556FE8 **)fn_82522D98(s2self->s2.count * 4);
-        s2self->s2.flags1 = 0;
-        s2self->s2.flags2 = 0;
+        self->s2.flags1 = 0;
+        self->s2.flags2 = 0;
         for (i = 0; i < s2self->s2.count; i++) {
             s2self->s2.flags1 |= e2[i].flags1;
             s2self->s2.flags2 |= e2[i].flags2;

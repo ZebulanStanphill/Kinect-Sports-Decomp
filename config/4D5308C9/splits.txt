@@ -126133,7 +126133,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFEA0.c:
 	.pdata      start:0x82211270 end:0x82211278
 	.text       start:0x82BAFEA0 end:0x82BAFEFC
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFF00.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFF00.cpp:
 	.pdata      start:0x82211278 end:0x82211280
 	.text       start:0x82BAFF00 end:0x82BB0150
 

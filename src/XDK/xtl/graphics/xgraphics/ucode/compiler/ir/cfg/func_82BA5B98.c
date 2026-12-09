@@ -88,8 +88,7 @@ extern void fn_82BC5ED8(Block *first, Block *second);
 extern void fn_82BC6408(Block *first, Block *exit, Block *branch, Block *merge);
 extern Block *fn_82BC6580(Block *block, Inst *cond, int kind, Context *ctx, Compiler *self);
 
-static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset,
-                                        Block **out)
+static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset, Block **out)
 {
     if (index > list->count) {
         return 0;
@@ -115,7 +114,7 @@ void fn_82BA5B98(Compiler *self)
     Register *temp;
     Register *test;
     Block *exitBlock;
-    Block *predecessor;
+    Block *predecessor; /* no initialiser: the original reads its stack slot when the list is empty */
     Block *item;
     Block *thenBlock;
     Block *elseBlock;
@@ -129,10 +128,8 @@ void fn_82BA5B98(Compiler *self)
     unsigned int offset;
     int component;
 
-    struct {
-        float y;
-        float x;
-    } values;
+    float x;
+    float y;
 
     Context *ctx;
 
@@ -141,7 +138,6 @@ void fn_82BA5B98(Compiler *self)
     self->usesDepth = 1;
     temp = fn_82BAFE48(self->regs, 0, --ctx->pending);
     ctx = self->ctx;
-    predecessor = 0;
     test = fn_82BAFE48(self->regs, 0, --ctx->pending);
     offset = 0;
     if (fn_82BC5AC0(self->exitBlock) != 1) {
@@ -237,9 +233,9 @@ void fn_82BA5B98(Compiler *self)
     inst->vtbl->SetDestSwizzle(inst, 0, 3, 1);
     fn_82BC2958(inst, 1, test);
     inst->literalY = 1;
-    fn_82B9D918(self->states, 0, &values.x, fn_82B7C800, self->ctx);
-    fn_82B9D930(self->states, 0, &values.y, fn_82B7C800, self->ctx);
-    fn_82BC34D8(inst, self, 2, values.x, values.y, values.x, values.y);
+    fn_82B9D918(self->states, 0, &x, fn_82B7C800, self->ctx);
+    fn_82B9D930(self->states, 0, &y, fn_82B7C800, self->ctx);
+    fn_82BC34D8(inst, self, 2, x, y, x, y);
     fn_82BA0C40(self, inst);
     fn_82BC5538(thenBlock, inst);
     if (!fn_82BC2580(inst)) {

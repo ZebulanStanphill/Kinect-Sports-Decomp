@@ -787,7 +787,7 @@ address	function	unit	original_file	evidence
 0x82BAE810	fn_82BAE810	XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAE810.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert
 0x82BAEA38	fn_82BAEA38	XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAEA38.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert
 0x82BAF628	fn_82BAF628	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAF628.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\vregtable.cpp	assert
-0x82BAFF00	fn_82BAFF00	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFF00.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\vregtable.cpp	assert
+0x82BAFF00	fn_82BAFF00	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BAFF00.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\vregtable.cpp	assert
 0x82BB01C8	fn_82BB01C8	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable/func_82BB01C8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\vregtable.cpp	assert
 0x82BB1DA0	fn_82BB1DA0	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/globalregs.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\globalregs.cpp	assert
 0x82BB1E38	fn_82BB1E38	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/globalregs.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\globalregs.cpp	assert
