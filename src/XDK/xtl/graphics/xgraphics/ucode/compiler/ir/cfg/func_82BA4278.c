@@ -91,8 +91,7 @@ extern void fn_82BC5ED8(Block *first, Block *second);
 extern void fn_82BC6408(Block *first, Block *exit, Block *branch, Block *merge);
 extern Block *fn_82BC6580(Block *block, Inst *cond, int kind, Context *ctx, Compiler *self);
 
-static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset,
-                                        Block **out)
+static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset, Block **out)
 {
     if (index > list->count) {
         return 0;
@@ -111,7 +110,7 @@ void fn_82BA4278(Compiler *self)
     Register *temp;
     Register *color;
     Block *exitBlock;
-    Block *predecessor;
+    Block *predecessor; /* no initialiser: the original reads its stack slot when the list is empty */
     Block *item;
     Block *thenBlock;
     Block *elseBlock;
@@ -127,7 +126,6 @@ void fn_82BA4278(Compiler *self)
     Context *ctx;
 
     depth = fn_82BA0AC8(self);
-    predecessor = 0;
     ctx = self->ctx;
     temp = fn_82BAFE48(self->regs, 0, --ctx->pending);
     ctx = self->ctx;

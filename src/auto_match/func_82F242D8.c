@@ -26,8 +26,8 @@ extern void fn_82F21298(Filter *self, char *base, int stride, int strength, int 
 extern void fn_82F214A0(Filter *self, char *base, int stride, int strength, int count, int first, int last);
 
 static __forceinline void FilterFlaggedRows(Filter *self, char *luma, char *chromaU, char *chromaV,
-                                             unsigned int stripe, int strength, int columns, int startRow,
-                                             int endRow)
+                                            unsigned int stripe, int strength, int columns, int startRow,
+                                            int endRow)
 {
     int row;
 
@@ -45,53 +45,51 @@ static __forceinline void FilterFlaggedRows(Filter *self, char *luma, char *chro
 }
 
 static __forceinline void FilterChromaPlane(Filter *self, char *base, unsigned int stripe, int strength,
-                                             int columns, int startRow, int limit, int empty)
+                                            int columns, int startRow, int limit, int empty)
 {
-        int remaining;
-        char *row;
+    int remaining;
+    char *row;
 
-        if (stripe == 0) {
-            fn_82F214A0(self, base, self->chromaStride, strength, columns, 1, empty);
-        }
-        row = base + self->chromaRowStep * startRow;
-        if (startRow < limit) {
-            int innerColumns = columns - 1;
+    if (stripe == 0) {
+        fn_82F214A0(self, base, self->chromaStride, strength, columns, 1, empty);
+    }
+    row = base + self->chromaRowStep * startRow;
+    if (startRow < limit) {
+        int innerColumns = columns - 1;
 
-            remaining = limit - startRow;
-            do {
-                int stride = self->chromaStride;
-                char *horizontal = row + stride * 8;
-                char *vertical;
-                int inner;
-
-                self->horizontal(horizontal, stride, strength, 4);
-                horizontal += 4;
-                vertical = row + stride * 4 + 3;
-                if (innerColumns > 0) {
-                    inner = innerColumns;
-                    do {
-                        self->horizontal(horizontal, stride, strength, 8);
-                        self->vertical(vertical, stride, strength, 8);
-                        horizontal += 8;
-                        vertical += 8;
-                    } while (--inner != 0);
-                }
-                self->horizontal(horizontal, stride, strength, 4);
-                row += self->chromaRowStep;
-            } while (--remaining != 0);
-        }
-        if (stripe == self->stripeCount - 1 && !empty) {
+        remaining = limit - startRow;
+        do {
             int stride = self->chromaStride;
-            int inner = columns - 1;
-            char *vertical = row + stride * 4 + 3;
+            char *horizontal = row + stride * 8;
+            char *vertical;
+            int inner;
 
-            if (inner > 0) {
+            self->horizontal(horizontal, stride, strength, 4);
+            horizontal += 4;
+            vertical = row + stride * 4 + 3;
+            if (innerColumns > 0) {
+                inner = innerColumns;
                 do {
-                    self->vertical(vertical, stride, strength, 4);
+                    self->horizontal(horizontal, stride, strength, 8);
+                    self->vertical(vertical, stride, strength, 8);
+                    horizontal += 8;
                     vertical += 8;
                 } while (--inner != 0);
             }
+            self->horizontal(horizontal, stride, strength, 4);
+            row += self->chromaRowStep;
+        } while (--remaining != 0);
+    }
+    if (stripe == self->stripeCount - 1 && !empty) {
+        int stride = self->chromaStride;
+        int inner;
+        char *vertical = row + stride * 4 + 3;
+
+        for (inner = 0; inner < columns - 1; inner++) {
+            self->vertical(vertical, stride, strength, 4);
+            vertical += 8;
         }
+    }
 }
 
 void fn_82F242D8(Filter *self, char *luma, char *chromaU, char *chromaV, int unused0, int unused1,

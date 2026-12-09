@@ -30,12 +30,12 @@ typedef struct Encoder_82E978E0 {
     int field7734; /* 0x7734 */
     char pad7738[0x60];
     int field7798; /* 0x7798 */
-    int overflow; /* 0x779c */
+    int overflow;  /* 0x779c */
     char pad77a0[0x4];
     int field77a4; /* 0x77a4 */
     char pad77a8[0x4];
     int lastBits; /* 0x77ac */
-    int lastQp; /* 0x77b0 */
+    int lastQp;   /* 0x77b0 */
     char pad77b4[0xc];
     int field77c0; /* 0x77c0 */
     char pad77c4[0x8];
@@ -62,17 +62,17 @@ extern int fn_82E94518(Encoder_82E978E0 *e, float bitsPerFrame, int maxQp);
 extern void fn_82E93CE0(Encoder_82E978E0 *e, int targetBits, int budget);
 extern void fn_82E976F8(Encoder_82E978E0 *e, int targetBits, int maxQp);
 extern void fn_82F004D8(Encoder_82E978E0 *e, int a, int b);
-extern void fn_82E8E7A8(Encoder_82E978E0 *e, int frameType, int qp, int halfRate, int one, int a3, int a4, int a5,
-                        int a9);
+extern void fn_82E8E7A8(Encoder_82E978E0 *e, int frameType, int qp, int halfRate, int one, int a3, int a4,
+                        int a5, int a9);
 extern void fn_82E8EF60(Encoder_82E978E0 *e, int n);
-extern void fn_82E93F80(Encoder_82E978E0 *e, int bits);
-extern void fn_82E941F0(Encoder_82E978E0 *e, int bits);
-extern void fn_82E94128(Encoder_82E978E0 *e, int bits);
+extern void fn_82E93F80(Encoder_82E978E0 *e, int bits, int n);
+extern void fn_82E941F0(Encoder_82E978E0 *e, int bits, int n);
+extern void fn_82E94128(Encoder_82E978E0 *e, int bits, int n);
 extern void fn_82E94250(Encoder_82E978E0 *e, float ratio, int qp);
 
 #define ROUND_82E978E0(x) ((x) > lbl_82005710 ? (int)((x) + 0.5) : (int)((x) - 0.5))
 #define BITS_82E978E0(bs) (int)((((0x27 - (bs)->bitsLeft) >> 3) + (bs)->bytes) << 3)
-#define FACTOR_82E978E0(e, qp) \
+#define FACTOR_82E978E0(e, qp)                                                                               \
     ((qp) >= 1 && (qp) <= 31 ? ((e)->coefA / (float)(qp) + (e)->coefB) / (float)(qp) : 0.0f)
 
 int fn_82E978E0(Encoder_82E978E0 *e, int targetBits, int a3, int a4, int a5)
@@ -99,7 +99,8 @@ int fn_82E978E0(Encoder_82E978E0 *e, int targetBits, int a3, int a4, int a5)
         budget = targetBits;
     }
     if ((e->field780c == 0 && e->field77a4 == 0) ||
-        (e->qp <= 20 && ((e->field7820 == 0 && e->field7824 == 0 && e->field77d8 >= e->field77c0) || e->qp >= 18)))
+        (e->qp <= 20 &&
+         ((e->field7820 == 0 && e->field7824 == 0 && e->field77d8 >= e->field77c0) || e->qp >= 18)))
         e->field7798 = 0;
     else
         e->field7798 = 1;
@@ -146,11 +147,11 @@ int fn_82E978E0(Encoder_82E978E0 *e, int targetBits, int a3, int a4, int a5)
         n = (int)((float)e->frameRate * FACTOR_82E978E0(e, qp));
     if (n > 0 && bits > 0) {
         if (e->field7814 != 0 && e->useAltRate != 0)
-            fn_82E93F80(e, bits);
+            fn_82E93F80(e, bits, n);
         else if (e->field7814 != 0)
-            fn_82E941F0(e, bits);
+            fn_82E941F0(e, bits, n);
         else if (e->useAltRate != 0)
-            fn_82E94128(e, bits);
+            fn_82E94128(e, bits, n);
     }
     fn_82E94250(e, (float)bits / (float)e->frameRate, e->qp);
     e->lastBits = bits;

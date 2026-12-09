@@ -11,9 +11,9 @@ typedef struct Item_8296F448 {
 } Item_8296F448;
 
 typedef struct Group_8296F448 {
-    unsigned int key; /* 0x0: level in the top 12 bits, size in the low 20 */
-    unsigned int nIn; /* 0x4 */
-    unsigned int *in; /* 0x8 */
+    unsigned int key;  /* 0x0: level in the top 12 bits, size in the low 20 */
+    unsigned int nIn;  /* 0x4 */
+    unsigned int *in;  /* 0x8 */
     unsigned int nOut; /* 0xc */
     unsigned int *out; /* 0x10 */
     char pad14[0x10];
@@ -22,10 +22,10 @@ typedef struct Group_8296F448 {
 
 typedef struct Graph_8296F448 {
     int pad0[2];
-    unsigned int nItems; /* 0x8 */
-    unsigned int nGroups; /* 0xc */
-    Info_8296F448 **infos; /* 0x10 */
-    Item_8296F448 **items; /* 0x14 */
+    unsigned int nItems;     /* 0x8 */
+    unsigned int nGroups;    /* 0xc */
+    Info_8296F448 **infos;   /* 0x10 */
+    Item_8296F448 **items;   /* 0x14 */
     Group_8296F448 **groups; /* 0x18 */
 } Graph_8296F448;
 
@@ -33,8 +33,7 @@ typedef int (*Compare_8296F448)(int a, int b, Graph_8296F448 *g);
 
 extern void *fn_8265C940(unsigned int size, unsigned int tag);
 extern void fn_8265C990(void *block, unsigned int tag);
-extern void fn_82965280(Compare_8296F448 compare, unsigned int *items, unsigned int count,
-                        Graph_8296F448 *g);
+extern void fn_82965280(Compare_8296F448 compare, unsigned int *items, unsigned int count, Graph_8296F448 *g);
 extern int fn_82968E08(int a, int b, Graph_8296F448 *g);
 extern int fn_829689A0(int first, int second, Graph_8296F448 *g);
 extern int fn_82963400(Group_8296F448 *group);
@@ -62,6 +61,8 @@ int fn_8296F448(Graph_8296F448 *graph, int skipLocked)
     int modified;
     int result;
     unsigned int nGroups;
+    Group_8296F448 *grp;
+    unsigned int k1;
 
     count = 0;
     nGroups = g->nGroups;
@@ -70,21 +71,21 @@ int fn_8296F448(Graph_8296F448 *graph, int skipLocked)
         result = 0x8007000e;
     } else {
         for (i = 0; i < g->nGroups; i++) {
-            a = g->groups[i];
-            level = a->key & 0xfff00000;
+            level = g->groups[i]->key & 0xfff00000;
+            grp = g->groups[i];
             if (level == 0)
                 continue;
-            if (skipLocked && a->locked != 0)
+            if (skipLocked && grp->locked != 0)
                 continue;
-            if (level == 0x10f00000 || level == 0x20700000 || level == 0x11100000 ||
-                level == 0x11200000 || level == 0x11300000 || level == 0x11400000 ||
-                level == 0x20800000 || level == 0x20900000 || level == 0x11500000)
+            if (level == 0x10f00000 || level == 0x20700000 || level == 0x11100000 || level == 0x11200000 ||
+                level == 0x11300000 || level == 0x11400000 || level == 0x20800000 || level == 0x20900000 ||
+                level == 0x11500000)
                 continue;
-            for (k = 0; k < a->nOut; k++) {
-                if (g->infos[g->items[a->out[k]]->info]->flags & 0x1020)
+            for (k1 = 0; k1 < grp->nOut; k1++) {
+                if (g->infos[g->items[grp->out[k1]]->info]->flags & 0x1020)
                     break;
             }
-            if (k >= a->nOut)
+            if (k1 >= grp->nOut)
                 list[count++] = i;
         }
         modified = 0;
@@ -114,14 +115,14 @@ int fn_8296F448(Graph_8296F448 *graph, int skipLocked)
                         for (k = 0; k < b->nOut; k++) {
                             for (m = 0; m < a->nOut; m++) {
                                 for (n = 0; n < width; n++) {
-                                    if (g->items[b->in[b->nOut * n + k]]->order !=
-                                        g->items[a->in[a->nOut * n + m]]->order)
+                                    if (g->items[a->in[a->nOut * n + m]]->order !=
+                                        g->items[b->in[b->nOut * n + k]]->order)
                                         break;
                                 }
                                 if (n != width && fn_82963400(a)) {
                                     for (n = 0; n < width; n++) {
-                                        if (g->items[b->in[b->nOut * n + k]]->order !=
-                                            g->items[a->in[a->nOut * (1 - n) + m]]->order)
+                                        if (g->items[a->in[a->nOut * (1 - n) + m]]->order !=
+                                            g->items[b->in[b->nOut * n + k]]->order)
                                             break;
                                     }
                                 }
