@@ -712,7 +712,8 @@ def build(spec: dict) -> List[str]:
                 defined.setdefault(sym, typ)
             elif sec == 0:
                 undefined.setdefault(sym, typ)
-    exports = sorted(n for n, typ in defined.items() if typ & 0x20)
+    inlined = set(spec.get("inline") or ())
+    exports = sorted(n for n, typ in defined.items() if typ & 0x20 and n not in inlined)
     missing = {n: t for n, t in undefined.items() if n not in defined}
     stub_funcs = sorted(n for n, t in missing.items() if t & 0x20)
     stub_data = sorted(n for n, t in missing.items() if not t & 0x20 and n != "_fltused")

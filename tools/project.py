@@ -73,6 +73,9 @@ class Object:
             # #include "pool_homes.c" and reads e.g. lbl_8218E8E8[0]): src/pools is on its
             # include path and pool_homes.c is not linked a second time
             "ltcg_pool": None,
+            # Functions defined in the LTCG link that were COMDAT/inlined rather
+            # than exported; omitted from /EXPORT so link.exe /LTCG can inline them.
+            "ltcg_inline": None,
             "mw_version": None,
             # {compiled symbol: original symbol}: renamed in the unit's object after
             # compiling (tools/coff_rename.py), e.g. a literal's __real@ constant to
@@ -1133,6 +1136,8 @@ def generate_build_ninja(
                 },
                 "others": others,
             }
+            if obj.options.get("ltcg_inline"):
+                spec["inline"] = list(obj.options["ltcg_inline"])
             n.build(
                 outputs=out_path,
                 rule="ltcg",

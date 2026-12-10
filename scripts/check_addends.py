@@ -524,6 +524,11 @@ class _UnitRun:
                         span = (svalue, svalue + sub.size, cand.addr - svalue)
                         self.spans[ssec].append(span)
                         n = len(self.compare(sub, si))
+                        # Equal literals at several addresses tie on sub-symbol bytes;
+                        # break ties by the candidate that resolves the referencing symbol.
+                        self.solved[si] = cand.addr
+                        n = (n, len(self.compare(g, idx)))
+                        del self.solved[si]
                         self.spans[ssec].remove(span)
                         if best is None or n < best[0]:
                             best = (n, sub, span)
