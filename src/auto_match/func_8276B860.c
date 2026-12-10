@@ -20,6 +20,15 @@ extern void fn_8268B610(void *out, const char *s, int len);
 extern void fn_8276B1A8(FmtBuf_8276B860 *d, const char *fmt, unsigned short *a);
 extern void fn_8276B218(FmtBuf_8276B860 *d, const char *fmt, unsigned short *a, unsigned short *b);
 
+static __forceinline void Format2_8276B860(FmtBuf_8276B860 *d, char *buf, unsigned short *a,
+                                           unsigned short *b)
+{
+    d->type = 2;
+    d->size = 0x200;
+    d->buf = buf;
+    fn_8276B218(d, "0x{0:x}-0x{1:x}", a, b);
+}
+
 void *fn_8276B860(void *out, RangeList_8276B860 *list)
 {
     unsigned short start;
@@ -42,18 +51,14 @@ void *fn_8276B860(void *out, RangeList_8276B860 *list)
                 start = list->data[0].lo;
                 flushed = 0;
             } else {
-                Range_8276B860 *r = &list->data[i];
-                if (r->lo > r[-1].hi + 1) {
-                    if (start == r[-1].hi) {
+                if (list->data[i].lo > list->data[i - 1].hi + 1) {
+                    if (start == list->data[i - 1].hi) {
                         d1.type = 2;
                         d1.size = 0x200;
                         d1.buf = buf;
                         fn_8276B1A8(&d1, "0x{0:x}", &start);
                     } else {
-                        d2.type = 2;
-                        d2.size = 0x200;
-                        d2.buf = buf;
-                        fn_8276B218(&d2, "0x{0:x}-0x{1:x}", &start, &r[-1].hi);
+                        Format2_8276B860(&d2, buf, &start, &list->data[i - 1].hi);
                     }
                     flushed = 1;
                     if (n != 0) {
@@ -72,10 +77,7 @@ void *fn_8276B860(void *out, RangeList_8276B860 *list)
         } while (i < list->count);
     }
     if (!flushed) {
-        d3.type = 2;
-        d3.size = 0x200;
-        d3.buf = buf;
-        fn_8276B218(&d3, "0x{0:x}-0x{1:x}", &start, &list->data[list->count - 1].hi);
+        Format2_8276B860(&d3, buf, &start, &list->data[list->count - 1].hi);
         if (n != 0) {
             fn_8268B610(out, lbl_82196824, -1);
         }

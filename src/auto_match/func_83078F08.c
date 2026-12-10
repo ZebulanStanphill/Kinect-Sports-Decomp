@@ -1,10 +1,12 @@
-#include "xdk/vectorintrinsics.h"
+extern void fn_83078738(void *self);
 
-extern void fn_83078738();
+typedef struct Object {
+    unsigned char pad[0x30];
+    float f30;
+} Object;
 
-void fn_83078F08(unsigned int r3, double f1)
+void fn_83078F08(Object *self, float value)
 {
-    *(float *)(((char *)(r3) + (48))) = (float)(f1);
-    fn_83078738(r3);
-    return;
+    self->f30 = value;
+    fn_83078738(self);
 }

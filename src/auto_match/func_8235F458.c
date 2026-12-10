@@ -1,94 +1,127 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_50;
-extern int fn_8235F3E8();
-extern int fn_82507738();
-extern int fn_82536590();
-extern int fn_82547C80();
-extern float lbl_82193AD8[];
+typedef struct Node_8235F458 {
+    unsigned int id; /* 0x0 */
+    char pad4[0x1d4 - 0x4];
+    float weight; /* 0x1d4 */
+    char pad1d8[0x1e4 - 0x1d8];
+    struct Node_8235F458 *next; /* 0x1e4 */
+} Node_8235F458;
+
+typedef struct Scene_8235F458 {
+    char pad0[0x78];
+    Node_8235F458 *nodes; /* 0x78 */
+} Scene_8235F458;
+
+typedef struct World_8235F458 {
+    char pad0[0x93c];
+    Scene_8235F458 *scene; /* 0x93c */
+} World_8235F458;
+
+typedef struct Range_8235F458 {
+    char *items;        /* 0x0 */
+    unsigned int count; /* 0x4 */
+} Range_8235F458;
+
+typedef struct Data_8235F458 {
+    char pad0[0x98];
+    Range_8235F458 range; /* 0x98 */
+    char padA0[0xd0 - 0xa0];
+    char effect[0x10]; /* 0xd0 */
+} Data_8235F458;
+
+typedef struct Player_8235F458 {
+    char pad0[0x1d0];
+    int active; /* 0x1d0 */
+    char pad1d4[0x8c0 - 0x1d4];
+    Data_8235F458 *data; /* 0x8c0 */
+} Player_8235F458;
+
+typedef struct Task_8235F458 {
+    char pad0[0xc];
+    int state; /* 0xc */
+} Task_8235F458;
+
+typedef struct PlayerSet_8235F458 {
+    int enabled[4];
+    char pad10[0x68 - 0x10];
+} PlayerSet_8235F458;
+
+typedef struct Game_8235F458 {
+    char pad0[0x640];
+    int mode; /* 0x640 */
+    char pad644[0xd20 - 0x644];
+    char handlers[0x14dc - 0xd20]; /* 0xd20 */
+    char effects[0x161c - 0x14dc]; /* 0x14dc */
+    PlayerSet_8235F458 sets[51];   /* 0x161c */
+    char pad2ad4[0x2b2c - 0x2ad4];
+    int set;      /* 0x2b2c */
+    int effectOn; /* 0x2b30 */
+    char pad2b34[0x2bb4 - 0x2b34];
+    int pending; /* 0x2bb4 */
+    char pad2bb8[0x2bc0 - 0x2bb8];
+    Player_8235F458 *player;     /* 0x2bc0 */
+    Player_8235F458 *players[4]; /* 0x2bc4 */
+    Task_8235F458 *task;         /* 0x2bd4 */
+    int f2bd8;                   /* 0x2bd8 */
+    int f2bdc;                   /* 0x2bdc */
+    float f2be0;                 /* 0x2be0 */
+    char pad2be4[0x2c00 - 0x2be4];
+    unsigned int *target; /* 0x2c00 */
+    char pad2c04[0x2c98 - 0x2c04];
+    float f2c98; /* 0x2c98 */
+    char pad2c9c[0x2cdc - 0x2c9c];
+    World_8235F458 *world; /* 0x2cdc */
+} Game_8235F458;
+
+extern const float lbl_82193AD8[];
+extern void fn_8235F3E8(Game_8235F458 *self, int mode);
+extern void fn_82507738(void *handlers, void *item, void (*callback)(void), int *arg);
+extern void fn_82536590(void *effects, int arg);
+extern void fn_82547C80(void *target, int a, int b);
 extern void fn_8235DBF0(void);
-extern float lbl_821CC160;
 
-
-void fn_8235F458(int param_1)
-
+void fn_8235F458(Game_8235F458 *self)
 {
-  int *piVar1;
-  uint uVar2;
-  int lVar3;
-  unsigned iVar4; unsigned *range;
-  float dVar5; int *q;
-  undefined4 auStack_50 [1];
-  
-  if (*(int *)(param_1 + 0x2bb4) != 0) {
-    *(undefined4 *)(param_1 + 0x2bb4) = 0;
-    if ((*(int **)(param_1 + 0x2c00) != (int *)0x0) &&
-       (piVar1 = *(int **)(*(int *)(*(int *)(param_1 + 0x2cdc) + 0x93c) + 0x78),
-       piVar1 != (int *)0x0)) {
-      do {
-        if ((unsigned)*piVar1 == **(unsigned **)(param_1 + 0x2c00)) {
-          *(float *)(piVar1 + 0x75) = lbl_82193AD8[6];
-          break;
-        }
-        piVar1 = (int *)piVar1[0x79];
-      } while (piVar1 != (int *)0x0);
-    }
-    fn_8235F3E8(param_1,*(undefined4 *)(param_1 + 0x640));
-    uVar2 = 0;
-    dVar5 = lbl_821CC160;
-    auStack_50[0] = 1;
-    q = (int *)(param_1 + 0x2c98); *(float *)q = lbl_821CC160;
-    iVar4 = *(int *)(*(int *)(param_1 + 0x2bc0) + 0x8c0);
-    range=(unsigned *)(iVar4+0x98);
-    for (uVar2 = 0; uVar2 < range[1]; uVar2++) {
-        fn_82507738(param_1 + 0xd20,(uint)range[0] + uVar2 * 0x1a0,fn_8235DBF0,auStack_50);
-    }
-    *(undefined4 *)(*(int *)(param_1 + 0x2bc0) + 0x1d0) = 0;
-    iVar4 = *(int *)(param_1 + 0x2bd4);
-    if (((unsigned)iVar4 != 0) && (*(int *)(iVar4 + 0xc) == 2)) {
-      *(undefined4 *)(iVar4 + 0xc) = 3;
-    }
-    *(float *)(param_1 + 0x2be0) = (float)dVar5;
-    *(undefined4 *)(param_1 + 0x2bd8) = 0;
-    iVar4 = 0;
-    *(undefined4 *)(param_1 + 0x2bdc) = 0;
-    piVar1 = (int *)(param_1 + 0x2bc4);
-    do {
-      if (*(int *)((*(int *)(param_1 + 0x2b2c) * 0x1a + iVar4 + 0x587) * 4 + param_1) != 0) {
-        fn_82547C80((uint)*(uint *)(*piVar1 + 0x8c0) + 0xd0,1,0);
-      }
-      iVar4++;
-      piVar1++;
-    } while ((int)iVar4 < 4);
-    if (*(int *)(param_1 + 0x2b30) != 0) {
-      fn_82536590(param_1 + 0x14dc,0);
-    }
-  }
-  return;
-}
+    Node_8235F458 *node;
+    Range_8235F458 *range;
+    unsigned int i;
+    int k;
+    int one;
 
+    if (self->pending != 0) {
+        self->pending = 0;
+        if (self->target != 0) {
+            node = self->world->scene->nodes;
+            if (node != 0) {
+                do {
+                    if (node->id == *self->target) {
+                        node->weight = lbl_82193AD8[6];
+                        break;
+                    }
+                    node = node->next;
+                } while (node != 0);
+            }
+        }
+        fn_8235F3E8(self, self->mode);
+        one = 1;
+        self->f2c98 = 0.0f;
+        range = &self->player->data->range;
+        for (i = 0; i < range->count; i++) {
+            fn_82507738(self->handlers, range->items + i * 0x1a0, fn_8235DBF0, &one);
+        }
+        self->player->active = 0;
+        if (self->task != 0 && self->task->state == 2) {
+            self->task->state = 3;
+        }
+        self->f2be0 = 0.0f;
+        self->f2bd8 = 0;
+        self->f2bdc = 0;
+        for (k = 0; k < 4; k++) {
+            if (self->sets[self->set].enabled[k] != 0) {
+                fn_82547C80(self->players[k]->data->effect, 1, 0);
+            }
+        }
+        if (self->effectOn != 0) {
+            fn_82536590(self->effects, 0);
+        }
+    }
+}

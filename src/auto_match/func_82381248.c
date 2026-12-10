@@ -1,56 +1,63 @@
-extern int fn_822ABA88();
-extern int fn_822CEFA0();
-extern int fn_822CFA38();
-extern int fn_823814C0();
-extern int fn_823815D0();
-extern int fn_82381948();
-extern unsigned int lbl_831CB188;
+typedef struct Info_82381248 {
+    int f0;
+    int f4;
+    int f8;
+    int fC;
+} Info_82381248;
 
+typedef struct Stack_82381248 {
+    void **items;
+    int pad4[3];
+    int index;
+} Stack_82381248;
 
-void fn_82381248(int param_1,int param_2,int param_3,unsigned __int64 param_4,int param_5,
-                  unsigned __int64 param_6)
+typedef struct Source_82381248 {
+    int pad0[2];
+    Stack_82381248 ***entries;
+} Source_82381248;
 
+typedef struct Match_82381248 {
+    int pad0;
+    Source_82381248 *source;
+} Match_82381248;
+
+extern Info_82381248 lbl_831CB180[];
+extern void *fn_822ABA88(void *map, unsigned int key);
+extern int fn_822CEFA0(void *player);
+extern int fn_822CFA38(void *player, int id);
+extern int fn_823814C0(Match_82381248 *self, int index);
+extern void fn_823815D0(Match_82381248 *self, int index, int value, int mode);
+extern int fn_82381948(Match_82381248 *self, int first, int index, int value, int special);
+
+void fn_82381248(Match_82381248 *self, int kind, int index, int key, int otherIndex, int value)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  
-  if (param_3 == param_5) {
-    fn_823814C0(param_1,param_3);
-    fn_823815D0(param_1);
-    if ((param_2 == 6) || (uVar3 = 0, param_2 == 7)) {
-      uVar3 = 1;
-    }
-    fn_82381948(param_1,param_3 == 0,param_3,param_6,uVar3);
-  }
-  else {
-    piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 4) + 8) + param_3 * 4);
-    uVar3 = fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),param_4);
-    iVar2 = fn_822CEFA0();
-    if ((iVar2 == 0) && (iVar2 = fn_822CFA38(uVar3,0xe), iVar2 == 0)) {
-      uVar3 = 2;
-      param_4 = 0xffffffffffffffff;
-    }
-    else {
-      iVar2 = fn_823814C0(param_1,param_5);
-      uVar3 = 0x10;
-      if (*(int *)(&lbl_831CB188 + iVar2 * 0x10) == 0) {
-        uVar3 = 0xf;
-      }
-    }
-    fn_823815D0(param_1,param_3,param_4,uVar3);
-    piVar1 = *(int **)(**(int **)(*(int *)(param_1 + 4) + 8) + param_5 * 4);
-    fn_822ABA88(*(unsigned int *)(piVar1[4] * 4 + *piVar1),param_6);
-    iVar2 = fn_822CEFA0();
-    if (iVar2 == 0) {
-      iVar2 = fn_823814C0(param_1,param_3);
-      uVar3 = 0xc;
-      if (*(int *)(&lbl_831CB188 + iVar2 * 0x10) == 0) {
-        uVar3 = 0xb;
-      }
-      fn_823815D0(param_1,param_5,param_6,uVar3);
-    }
-  }
-  return;
-}
+    int first;
 
+    if (index == otherIndex) {
+        if (lbl_831CB180[fn_823814C0(self, index)].f8 != 0)
+            fn_823815D0(self, index, value, 0xc);
+        else
+            fn_823815D0(self, index, value, 0xb);
+        first = index == 0;
+        if (kind == 6 || kind == 7)
+            fn_82381948(self, first, index, value, 1);
+        else
+            fn_82381948(self, first, index, value, 0);
+    } else {
+        Stack_82381248 *stack = (*self->source->entries)[index];
+        void *player = fn_822ABA88(stack->items[stack->index], key);
+        if (fn_822CEFA0(player) == 0 && fn_822CFA38(player, 0xe) == 0)
+            fn_823815D0(self, index, -1, 2);
+        else if (lbl_831CB180[fn_823814C0(self, otherIndex)].f8 != 0)
+            fn_823815D0(self, index, key, 0x10);
+        else
+            fn_823815D0(self, index, key, 0xf);
+        stack = (*self->source->entries)[otherIndex];
+        if (fn_822CEFA0(fn_822ABA88(stack->items[stack->index], value)) == 0) {
+            if (lbl_831CB180[fn_823814C0(self, index)].f8 != 0)
+                fn_823815D0(self, otherIndex, value, 0xc);
+            else
+                fn_823815D0(self, otherIndex, value, 0xb);
+        }
+    }
+}

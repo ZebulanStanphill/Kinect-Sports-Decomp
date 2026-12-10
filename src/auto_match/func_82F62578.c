@@ -1,9 +1,12 @@
-extern unsigned int fn_82F62570;
+extern void fn_82F62570(void);
 
-void fn_82F62578(unsigned int *param_1,unsigned __int64 param_2)
+typedef struct Callback {
+    void (*func)(void);
+    __int64 context;
+} Callback;
 
+void fn_82F62578(Callback *cb, __int64 context)
 {
-  *(unsigned __int64 *)(param_1 + 2) = param_2;
-  *param_1 = fn_82F62570;
-  return;
+    cb->func = fn_82F62570;
+    cb->context = context;
 }

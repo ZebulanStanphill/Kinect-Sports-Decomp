@@ -27,31 +27,36 @@ static __forceinline int NeedsReduction(void *context, const Operand_82B4F870 *a
 
 void *fn_82B4F870(void *context, const Operand_82B4F870 *arg, int mode)
 {
-    Operand_82B4F870 reduced;
     Operand_82B4F870 half, scale, bias;
     void *value;
     void *result;
+    int needs;
 
-    if (NeedsReduction(context, arg)) {
-        fn_82B866A0(&reduced, context, 1, lbl_8201DFE8, 0.0f, 0.0f, 0.0f);
-        fn_82B866A0(&half, context, 1, 0.5f, 0.0f, 0.0f, 0.0f);
-        fn_82B866A0(&scale, context, 1, lbl_82015468, 0.0f, 0.0f, 0.0f);
-        fn_82B866A0(&bias, context, 1, -3.1415927f, 0.0f, 0.0f, 0.0f);
-        value = fn_82B4D828(context, arg, &reduced);
-        value = fn_82B4D688(context, value, &half);
-        value = fn_82B494C8(context, value);
-        value = fn_82B4D758(context, value, &scale);
-        reduced.value = fn_82B4D688(context, value, &bias);
-        reduced.flags = (reduced.flags & 0x10000) | 1;
-        arg = &reduced;
-    }
-    value = fn_82B4BAA8(context, arg);
-    if (mode == 0xb) {
-        result = fn_82B48CF0(context, value);
-    } else {
-        result = fn_82B48C48(context, value);
-        if (mode == 0x4a) {
-            result = fn_82B49D90(context, result, fn_82B496A0(context, fn_82B48CF0(context, value)));
+    needs = NeedsReduction(context, arg);
+    {
+        Operand_82B4F870 reduced;
+
+        if (needs) {
+            fn_82B866A0(&reduced, context, 1, lbl_8201DFE8, 0.0f, 0.0f, 0.0f);
+            fn_82B866A0(&half, context, 1, 0.5f, 0.0f, 0.0f, 0.0f);
+            fn_82B866A0(&scale, context, 1, lbl_82015468, 0.0f, 0.0f, 0.0f);
+            fn_82B866A0(&bias, context, 1, -3.1415927f, 0.0f, 0.0f, 0.0f);
+            value = fn_82B4D828(context, arg, &reduced);
+            value = fn_82B4D688(context, value, &half);
+            value = fn_82B494C8(context, value);
+            value = fn_82B4D758(context, value, &scale);
+            reduced.value = fn_82B4D688(context, value, &bias);
+            reduced.flags = (reduced.flags & 0x10000) | 1;
+            arg = &reduced;
+        }
+        value = fn_82B4BAA8(context, arg);
+        if (mode == 0xb) {
+            result = fn_82B48CF0(context, value);
+        } else {
+            result = fn_82B48C48(context, value);
+            if (mode == 0x4a) {
+                result = fn_82B49D90(context, result, fn_82B496A0(context, fn_82B48CF0(context, value)));
+            }
         }
     }
     return result;

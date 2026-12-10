@@ -1,6 +1,16 @@
-void fn_826F5D98(__int64 param_1,unsigned __int64 param_2)
+// Copies the 0x34-byte block at offset 0x78 of the object out to the caller (a structure
+// assignment; /O1 emits it as a memcpy call).
 
+typedef struct Block {
+    unsigned char data[0x34];
+} Block;
+
+typedef struct Object {
+    unsigned char pad[0x78];
+    Block block;
+} Object;
+
+void fn_826F5D98(const Object *self, Block *out)
 {
-  memcpy(param_2,param_1 + 0x78,0x34);
-  return;
+    *out = self->block;
 }

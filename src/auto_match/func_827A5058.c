@@ -1,121 +1,151 @@
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_d0;
-extern int fn_8267C4F0();
-extern int fn_826FDED0();
-extern int fn_826FDF58();
-extern int fn_8278E7B0();
-extern int fn_827949B0();
-extern int fn_82794B88();
-extern int fn_82795EE0();
-extern int fn_8279C588();
-extern int fn_827A3088();
-extern int fn_827AFDE0();
-extern unsigned int lbl_82015C34;
-extern unsigned int uStack_100;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e4;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern unsigned int uStack_f0;
-extern unsigned int uStack_f4;
-extern unsigned int uStack_f8;
-extern unsigned int uStack_fc;
+typedef struct Entry_827A5058 {
+    int a;
+    int b;
+    int c;
+    unsigned char flag;
+} Entry_827A5058;
 
+typedef struct Table_827A5058 {
+    Entry_827A5058 entries[5];
+    unsigned char flag;
+} Table_827A5058;
 
-unsigned int * fn_827A5058(unsigned int *param_1,int param_2)
+typedef struct Query_827A5058 {
+    int a[3];
+    int b[3];
+    Entry_827A5058 entry;
+} Query_827A5058;
 
+typedef struct Name_827A5058 {
+    int words[12];
+} Name_827A5058;
+
+typedef struct Shared_827A5058 {
+    void *vtable;
+    int refs;
+    int pad8[5];
+    void *name; /* 0x1c */
+} Shared_827A5058;
+
+typedef struct Desc_827A5058 {
+    int pad0[2];
+    Shared_827A5058 *shared; /* 0x08 */
+} Desc_827A5058;
+
+typedef struct Owner_827A5058 {
+    int pad0[2];
+    Desc_827A5058 *desc; /* 0x08 */
+} Owner_827A5058;
+
+typedef struct Binding_827A5058 {
+    int words[10];
+} Binding_827A5058;
+
+typedef struct Item_827A5058 {
+    int pad0[5];
+    int value; /* 0x14 */
+} Item_827A5058;
+
+typedef struct Handle_827A5058 {
+    void *p;
+} Handle_827A5058;
+
+typedef struct Source_827A5058 {
+    Handle_827A5058 handle;
+    Owner_827A5058 *owner;
+} Source_827A5058;
+
+typedef struct Self_827A5058 {
+    void *vtable;
+    int refs;
+    Source_827A5058 source;   /* 0x08 */
+    Shared_827A5058 *shared;  /* 0x10 */
+    Binding_827A5058 binding; /* 0x14 */
+    int f3c;
+    unsigned char f40;
+    Table_827A5058 table; /* 0x44 */
+    int values[10];       /* 0x98 */
+    unsigned char fC0;
+} Self_827A5058;
+
+extern char lbl_82015C34[];
+extern Shared_827A5058 *fn_82794B88(Shared_827A5058 *shared);
+extern void fn_827949B0(Binding_827A5058 *binding, Shared_827A5058 *shared);
+extern void fn_826FDED0(Name_827A5058 *name, void *src);
+extern void fn_826FDF58(Name_827A5058 *name);
+extern void *fn_8278E7B0(Shared_827A5058 *shared, void *name);
+extern void fn_8267C4F0(void *handle);
+extern void fn_82795EE0(Binding_827A5058 *binding, Shared_827A5058 *shared, Handle_827A5058 handle);
+extern void *fn_8279C588(Desc_827A5058 *desc);
+extern Item_827A5058 *fn_827AFDE0(void *list, Query_827A5058 *query);
+extern Table_827A5058 *fn_827A3088(Table_827A5058 *out);
+
+Self_827A5058 *fn_827A5058(Self_827A5058 *self, Owner_827A5058 *owner)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  unsigned char *puVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  __int64 lVar7;
-  unsigned int uStack_100;
-  unsigned int uStack_fc;
-  unsigned int uStack_f8;
-  unsigned int uStack_f4;
-  unsigned int uStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  unsigned int uStack_e4;
-  unsigned int uStack_e0;
-  unsigned char uStack_dc;
-  unsigned char auStack_d0 [48];
-  unsigned char auStack_a0 [128];
-  
-  param_1[1] = 1;
-  *param_1 = &lbl_82015C34;
-  param_1[2] = 0;
-  param_1[3] = param_2;
-  iVar2 = fn_82794B88(*(unsigned int *)(*(int *)(param_2 + 8) + 8));
-  if (iVar2 != 0) {
-    *(int *)(iVar2 + 4) = *(int *)(iVar2 + 4) + 1;
-  }
-  param_1[4] = iVar2;
-  uVar1 = fn_82794B88(*(unsigned int *)(*(int *)(param_2 + 8) + 8));
-  fn_827949B0(param_1 + 5,uVar1);
-  param_1[0xf] = 0;
-  puVar5 = param_1 + 0x12;
-  *(unsigned char *)(param_1 + 0x10) = 0;
-  puVar6 = param_1 + 0x10;
-  lVar7 = 5;
-  do {
-    puVar6[3] = 0;
-    puVar6[2] = 0;
-    puVar6[1] = 0;
-    puVar6 = puVar6 + 4;
-    *(unsigned char *)puVar6 = 0;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  *(unsigned char *)(param_1 + 0x25) = 0;
-  *(unsigned char *)(param_1 + 0x30) = 0;
-  fn_826FDED0(auStack_d0,*(unsigned int *)(param_1[4] + 0x1c));
-  puVar4 = *(unsigned char **)(*(int *)(*(int *)(param_2 + 8) + 8) + 0x1c);
-  if (puVar4 == (unsigned char *)0x0) {
-    puVar4 = auStack_d0;
-  }
-  uVar3 = fn_8278E7B0(param_1[4],puVar4);
-  if (param_1[2] != 0) {
-    fn_8267C4F0(param_1[2]);
-  }
-  param_1[2] = uVar3;
-  fn_82795EE0(param_1 + 5,param_1[4],uVar3);
-  uVar1 = fn_8279C588(*(unsigned int *)(param_1[3] + 8));
-  puVar6 = param_1 + 0x25;
-  lVar7 = 10;
-  do {
-    uStack_f4 = 0;
-    uStack_f0 = 0;
-    uStack_ec = 0;
-    uStack_e0 = 0;
-    uStack_e4 = 0;
-    uStack_e8 = 0;
-    uStack_dc = 0;
-    uStack_100 = 0;
-    uStack_f8 = 0;
-    uStack_fc = 0;
-    iVar2 = fn_827AFDE0(uVar1,&uStack_100);
-    lVar7 = lVar7 + -1;
-    puVar6 = puVar6 + 1;
-    *puVar6 = *(unsigned int *)(iVar2 + 0x14);
-  } while (lVar7 != 0);
-  iVar2 = fn_827A3088(auStack_a0);
-  puVar4 = (unsigned char *)(iVar2 + -4);
-  lVar7 = 5;
-  do {
-    puVar5[-1] = *(unsigned int *)(puVar4 + 4);
-    *puVar5 = *(unsigned int *)((iVar2 - (int)(param_1 + 0x11)) + (int)puVar5);
-    puVar5[1] = *(unsigned int *)(puVar4 + 0xc);
-    puVar4 = puVar4 + 0x10;
-    *(unsigned char *)(puVar5 + 2) = *puVar4;
-    puVar5 = puVar5 + 4;
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  *(unsigned char *)(param_1 + 0x25) = *(unsigned char *)(iVar2 + 0x50);
-  fn_826FDF58(auStack_d0);
-  return param_1;
-}
+    Shared_827A5058 *shared;
+    Name_827A5058 name;
+    Query_827A5058 query;
+    Table_827A5058 tmp;
+    Table_827A5058 *src;
+    void *nameSrc;
+    void *handle;
+    void *list;
+    Table_827A5058 *table;
+    Source_827A5058 *source;
+    int i;
 
+    self->vtable = lbl_82015C34;
+    self->refs = 1;
+    source = &self->source;
+    source->handle.p = 0;
+    source->owner = owner;
+    shared = fn_82794B88(owner->desc->shared);
+    if (shared != 0)
+        shared->refs++;
+    self->shared = shared;
+    fn_827949B0(&self->binding, fn_82794B88(owner->desc->shared));
+    self->f3c = 0;
+    self->f40 = 0;
+    table = &self->table;
+    for (i = 0; i < 5; i++) {
+        table->entries[i].c = 0;
+        table->entries[i].b = 0;
+        table->entries[i].a = 0;
+        table->entries[i].flag = 0;
+    }
+    table->flag = 0;
+    self->fC0 = 0;
+    fn_826FDED0(&name, self->shared->name);
+    nameSrc = owner->desc->shared->name;
+    if (nameSrc == 0)
+        nameSrc = &name;
+    handle = fn_8278E7B0(self->shared, nameSrc);
+    if (self->source.handle.p != 0)
+        fn_8267C4F0(self->source.handle.p);
+    self->source.handle.p = handle;
+    fn_82795EE0(&self->binding, self->shared, self->source.handle);
+    list = fn_8279C588(self->source.owner->desc);
+    for (i = 0; i < 10; i++) {
+        query.b[0] = 0;
+        query.b[1] = 0;
+        query.b[2] = 0;
+        query.entry.c = 0;
+        query.entry.b = 0;
+        query.entry.a = 0;
+        query.entry.flag = 0;
+        query.a[0] = 0;
+        query.a[2] = 0;
+        query.a[1] = 0;
+        self->values[i] = fn_827AFDE0(list, &query)->value;
+    }
+    src = fn_827A3088(&tmp);
+    for (i = 0; i < 5; i++) {
+        table->entries[i].a = src->entries[i].a;
+        table->entries[i].b = src->entries[i].b;
+        table->entries[i].c = src->entries[i].c;
+        table->entries[i].flag = src->entries[i].flag;
+    }
+    table->flag = src->flag;
+    fn_826FDF58(&name);
+    return self;
+}

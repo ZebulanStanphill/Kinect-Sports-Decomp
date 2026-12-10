@@ -1,140 +1,171 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Style_827A22A8 {
+    void *vtable;
+    int refs;
+    unsigned char b0;
+    unsigned char b1;
+    unsigned char b2;
+    unsigned char b3;
+    unsigned char b4;
+    unsigned char b5;
+    unsigned char b6;
+    unsigned char b7;
+    unsigned short width;
+    unsigned short height;
+    unsigned short s4;
+    unsigned short s6;
+    int f18;
+} Style_827A22A8;
 
-extern int fn_8267BED0();
-extern void fn_8267C498();
-extern void fn_8267C4C8();
-extern int fn_82797870();
-extern void fn_8279A5A8();
-extern int fn_827A9B80();
-extern unsigned int lbl_8200DBF8[];
-extern unsigned int lbl_82015B3C[];
-extern unsigned int lbl_82015BE4[];
+typedef struct Counted_827A22A8 {
+    void *vtable;
+    int refs;
+} Counted_827A22A8;
 
-void fn_827A22A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Sub_827A22A8 {
+    int words[0x33];
+} Sub_827A22A8;
+
+typedef struct Child_827A22A8 {
+    void *vtable;
+    int pad4[8];
+    struct Self_827A22A8 *owner; /* 0x24 */
+} Child_827A22A8;
+
+typedef struct Color_827A22A8 {
+    float r;
+    float g;
+    float b;
+    float a;
+} Color_827A22A8;
+
+typedef struct Source_827A22A8 {
+    Child_827A22A8 *child;
+    Counted_827A22A8 *shared;
+} Source_827A22A8;
+
+typedef struct Self_827A22A8 {
+    void *vtable;
+    int refs;
+    Source_827A22A8 source; /* 0x08 */
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    int f20;
+    Sub_827A22A8 sub;     /* 0x24 */
+    Color_827A22A8 color; /* 0xf0 */
+    int f100;
+    int f104;
+    int f108;
+    int pad10c;
+    unsigned short f110;
+    int f114;
+    Style_827A22A8 style; /* 0x118 */
+    void *texture;        /* 0x134 */
+    unsigned short f138;
+    unsigned short pad13a;
+    unsigned char mode : 2;
+    unsigned char bits : 6;
+    unsigned char f13d;
+    unsigned char f13e;
+    unsigned char f13f;
+} Self_827A22A8;
+
+extern char lbl_82015B3C[];
+extern char lbl_82015BE4[];
+extern char lbl_8200DBF8[];
+extern void fn_827A9B80(Sub_827A22A8 *sub);
+extern void fn_8267C4C8(void *texture);
+extern void fn_8267C498(void *object);
+extern void *fn_8267BED0(Self_827A22A8 *self, int size, int *tag);
+extern void fn_82797870(Child_827A22A8 *child, void *arg);
+extern void fn_8279A5A8(Self_827A22A8 *self, float value);
+
+static void clearColor(Color_827A22A8 *color)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f31 = 0.0;
+    color->r = 0.0f;
+    color->g = 0.0f;
+    color->b = 0.0f;
+    color->a = 0.0f;
+}
 
-    *(double *)((stack + (-128))) = (double)(f31);
-    r11 = (unsigned int)&lbl_82015B3C;
-    r23 = 1;
-    r11 = (unsigned int)&lbl_82015B3C;
-    r29 = 0;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r23);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r31 = r3;
-    r18 = r4;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r29);
-    r24 = r6;
-    if (((r5) == (0))) goto L_827A22F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (4))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r5) + (4))) = (unsigned int)(r11);
-L_827A22F4:
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r5);
-    r3 = r31 + (36);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r29);
-    r3 = (unsigned int)fn_827A9B80(r3);
-    r10 = (unsigned int)&lbl_8200DBF8;
-    r25 = 16;
-    r26 = 64;
-    r27 = 57;
-    r19 = 128;
-    *(float *)(((char *)(r31) + (240))) = (float)(f31);
-    r20 = 255;
-    *(float *)(((char *)(r31) + (244))) = (float)(f31);
-    r21 = 450;
-    *(float *)(((char *)(r31) + (248))) = (float)(f31);
-    r22 = 80;
-    *(float *)(((char *)(r31) + (252))) = (float)(f31);
-    r11 = (unsigned int)&lbl_8200DBF8;
-    *(unsigned short *)(((char *)(r31) + (272))) = (unsigned short)(r29);
-    r28 = r31 + (240);
-    *(unsigned int *)(((char *)(r31) + (276))) = (unsigned int)(r29);
-    r30 = r31 + (280);
-    *(unsigned int *)(((char *)(r31) + (280))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (284))) = (unsigned int)(r23);
-    *(unsigned char *)(((char *)(r31) + (288))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r31) + (289))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r31) + (290))) = (unsigned char)(r25);
-    *(unsigned char *)(((char *)(r31) + (291))) = (unsigned char)(r19);
-    *(unsigned char *)(((char *)(r31) + (292))) = (unsigned char)(r26);
-    *(unsigned char *)(((char *)(r31) + (293))) = (unsigned char)(r26);
-    *(unsigned char *)(((char *)(r31) + (294))) = (unsigned char)(r25);
-    *(unsigned char *)(((char *)(r31) + (295))) = (unsigned char)(r20);
-    *(unsigned short *)(((char *)(r31) + (296))) = (unsigned short)(r21);
-    *(unsigned short *)(((char *)(r31) + (298))) = (unsigned short)(r22);
-    *(unsigned short *)(((char *)(r31) + (300))) = (unsigned short)(r27);
-    *(unsigned short *)(((char *)(r31) + (302))) = (unsigned short)(r27);
-    *(unsigned int *)(((char *)(r31) + (304))) = (unsigned int)(r29);
-    if (((r24) == (0))) goto L_827A23A0;
-    r3 = r24;
-    fn_8267C4C8(r3);
-L_827A23A0:
-    r11 = 324;
-    *(unsigned int *)(((char *)(r31) + (308))) = (unsigned int)(r24);
-    r5 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    r4 = 40;
-    r3 = r31;
-    r3 = (unsigned int)fn_8267BED0(r3, r4);
-    r24 = r3;
-    if (((r24) == (0))) goto L_827A23E4;
-    r4 = r18;
-    r3 = r24;
-    r3 = (unsigned int)fn_82797870(r3, r4, r5);
-    r11 = (unsigned int)&lbl_82015BE4;
-    *(unsigned int *)(((char *)(r24) + (36))) = (unsigned int)(r31);
-    r11 = (unsigned int)&lbl_82015BE4;
-    *(unsigned int *)((r24)) = (unsigned int)(r11);
-    goto L_827A23E8;
-L_827A23E4:
-    r24 = r29;
-L_827A23E8:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r3) == (0))) goto L_827A23F8;
-    fn_8267C498(r3);
-L_827A23F8:
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r24);
-    r11 = -1;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (316))));
-    r10 = (r10 & 0xFFFFFFC0u);
-    *(unsigned short *)(((char *)(r31) + (312))) = (unsigned short)(r23);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r11);
-    *(unsigned char *)(((char *)(r31) + (316))) = (unsigned char)(r10);
-    *(unsigned char *)(((char *)(r31) + (319))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r31) + (318))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r31) + (317))) = (unsigned char)(r29);
-    *(float *)((r28)) = (float)(f31);
-    *(float *)(((char *)(r28) + (4))) = (float)(f31);
-    *(float *)(((char *)(r28) + (8))) = (float)(f31);
-    *(float *)(((char *)(r28) + (12))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r29);
-    fn_8279A5A8(r3, f1);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (317))));
-    *(unsigned int *)(((char *)(r31) + (264))) = (unsigned int)(r29);
-    r11 = r11 | 0x80u;
-    *(unsigned char *)(((char *)(r31) + (317))) = (unsigned char)(r11);
-    *(unsigned char *)(((char *)(r30) + (8))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r30) + (9))) = (unsigned char)(r29);
-    *(unsigned char *)(((char *)(r30) + (10))) = (unsigned char)(r25);
-    *(unsigned char *)(((char *)(r30) + (11))) = (unsigned char)(r19);
-    *(unsigned char *)(((char *)(r30) + (12))) = (unsigned char)(r26);
-    *(unsigned char *)(((char *)(r30) + (13))) = (unsigned char)(r26);
-    *(unsigned char *)(((char *)(r30) + (14))) = (unsigned char)(r25);
-    *(unsigned char *)(((char *)(r30) + (15))) = (unsigned char)(r20);
-    *(unsigned short *)(((char *)(r30) + (16))) = (unsigned short)(r21);
-    *(unsigned short *)(((char *)(r30) + (18))) = (unsigned short)(r22);
-    *(unsigned short *)(((char *)(r30) + (20))) = (unsigned short)(r27);
-    *(unsigned short *)(((char *)(r30) + (22))) = (unsigned short)(r27);
-    *(unsigned int *)(((char *)(r30) + (24))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (260))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (256))) = (unsigned int)(r29);
-    f31 = (double)(*(const double *)((stack + (-128))));
-    return;
+static void resetStyle(Style_827A22A8 *style)
+{
+    style->b0 = 0;
+    style->b1 = 0;
+    style->b2 = 0x10;
+    style->b3 = 0x80;
+    style->b4 = 0x40;
+    style->b5 = 0x40;
+    style->b6 = 0x10;
+    style->b7 = 0xff;
+    style->width = 450;
+    style->height = 80;
+    style->s4 = 57;
+    style->s6 = 57;
+    style->f18 = 0;
+}
+
+static void initStyle(Style_827A22A8 *style)
+{
+    style->vtable = lbl_8200DBF8;
+    style->refs = 1;
+    resetStyle(style);
+}
+
+void fn_827A22A8(Self_827A22A8 *self, void *arg, Counted_827A22A8 *shared, void *texture)
+{
+    Child_827A22A8 *child;
+    Child_827A22A8 *mem;
+    Source_827A22A8 *source;
+    int tag;
+
+    self->refs = 1;
+    self->vtable = lbl_82015B3C;
+    source = &self->source;
+    source->child = 0;
+    if (shared != 0)
+        shared->refs++;
+    source->shared = shared;
+    self->f10 = 0;
+    self->f14 = 0;
+    fn_827A9B80(&self->sub);
+    clearColor(&self->color);
+    {
+        unsigned short *pF110 = &self->f110;
+        *pF110 = 0;
+    }
+    self->f114 = 0;
+    initStyle(&self->style);
+    if (texture != 0)
+        fn_8267C4C8(texture);
+    self->texture = texture;
+    tag = 0x144;
+    mem = fn_8267BED0(self, 0x28, &tag);
+    if (mem != 0) {
+        fn_82797870(mem, arg);
+        mem->owner = self;
+        mem->vtable = lbl_82015BE4;
+        child = mem;
+    } else {
+        child = 0;
+    }
+    if (source->child != 0)
+        fn_8267C498(source->child);
+    source->child = child;
+    self->f138 = 1;
+    self->f20 = -1;
+    self->f1c = -1;
+    self->bits = 0;
+    self->f13f = 0;
+    self->f13e = 0;
+    self->f13d = 0;
+    clearColor(&self->color);
+    self->f18 = 0;
+    fn_8279A5A8(self, 1.0f);
+    self->f13d |= 0x80;
+    self->f108 = 0;
+    resetStyle(&self->style);
+    self->f104 = 0;
+    self->f100 = 0;
 }

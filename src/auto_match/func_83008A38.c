@@ -1,52 +1,58 @@
-typedef struct Anim_83008A38 Anim_83008A38;
-struct Anim_83008A38 {
-    void (**vt)(Anim_83008A38 *self, int, float, int);
-    int pad4;
-    unsigned f08;
-    float f0c;
+typedef struct Param_83008A38 Param_83008A38;
+
+typedef struct ParamVtbl_83008A38 {
+    void (*Set)(Param_83008A38 *self, int flags, float value, int now); /* 0x0 */
+} ParamVtbl_83008A38;
+
+struct Param_83008A38 {
+    ParamVtbl_83008A38 *vt; /* 0x0 */
+    int f4;
+    void *fadeHandle; /* 0x8 */
+    float value;      /* 0xc */
 };
-typedef struct Req_83008A38 {
-    Anim_83008A38 *p;
-    int flags;
-    float v0;
-    float t;
-    int p8;
-    int p7;
-    unsigned char b;
-} Req_83008A38;
+
+typedef struct Fade_83008A38 {
+    Param_83008A38 *param; /* 0x0 */
+    int flags;             /* 0x4 */
+    float from;            /* 0x8 */
+    float to;              /* 0xc */
+    int time;              /* 0x10 */
+    int curve;             /* 0x14 */
+    unsigned char active;  /* 0x18 */
+} Fade_83008A38;
 
 extern void *lbl_832642F4;
-void fn_82FF5400(void *, unsigned, int, unsigned, int, int, unsigned);
-unsigned fn_82FF59A8(void *, Req_83008A38 *, int, int);
+extern void fn_82FF5400(void *mgr, void *handle, int flags, float value, int time, int curve, int mode);
+extern void *fn_82FF59A8(void *mgr, Fade_83008A38 *fade, int a, int b);
 
-void fn_83008A38(void *unused, Anim_83008A38 *a, float x, unsigned mode, int p7, int p8)
+void fn_83008A38(void *self, Param_83008A38 *param, float value, unsigned int mode, int curve, int time)
 {
-    Req_83008A38 s;
-    unsigned *ph = &a->f08;
-    if (*ph != 0) {
-        s.t = x;
-        fn_82FF5400(lbl_832642F4, *ph, 0x10000, mode, p8, p7, mode);
+    Fade_83008A38 fade;
+
+    if (param->fadeHandle != 0) {
+        fade.to = value;
+        fn_82FF5400(lbl_832642F4, param->fadeHandle, 0x10000, fade.to, time, curve, mode);
     }
-    if (*ph == 0) {
-        s.v0 = a->f0c;
+    if (param->fadeHandle == 0) {
+        fade.from = param->value;
         switch (mode) {
         case 0:
-            s.t = 0.0f;
+            fade.to = 0.0f;
             break;
         case 1:
         case 2:
-            s.t = x;
+            fade.to = value;
             break;
         }
-        if (s.v0 == s.t || p8 == 0) {
-            a->vt[0](a, 0x10000, s.t, 1);
+        if (fade.from != fade.to && time != 0) {
+            fade.curve = curve;
+            fade.time = time;
+            fade.flags = 0x10000;
+            fade.active = 1;
+            fade.param = param;
+            param->fadeHandle = fn_82FF59A8(lbl_832642F4, &fade, 1, 0);
         } else {
-            s.p7 = p7;
-            s.p8 = p8;
-            s.flags = 0x10000;
-            s.b = 1;
-            s.p = a;
-            *ph = fn_82FF59A8(lbl_832642F4, &s, 1, 0);
+            param->vt->Set(param, 0x10000, fade.to, 1);
         }
     }
 }

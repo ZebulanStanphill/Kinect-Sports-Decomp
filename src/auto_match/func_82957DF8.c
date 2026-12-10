@@ -1,278 +1,202 @@
-#include "xdk/vectorintrinsics.h"
+#include <string.h>
 
-extern void fn_8265C940();
-extern void fn_8265C990();
-extern int fn_8294B508();
-extern int fn_829579B8();
-extern int fn_82957C28();
-extern unsigned int fn_829636A8();
-extern int fn_82969030();
-extern int fn_8296CE60();
-extern int fn_8296D430();
-extern int fn_829750C8();
-extern int fn_8297AE90();
-extern int memcpy();
-extern int memset();
+typedef struct Operand_82957DF8 {
+    int pad0;
+    unsigned int reg; /* 0x04 */
+    int pad8;
+    int index;        /* 0x0c */
+    unsigned int swz; /* 0x10 */
+} Operand_82957DF8;
 
-void fn_82957DF8(unsigned int r3)
+typedef struct Instr_82957DF8 {
+    unsigned int opcode; /* 0x00 */
+    int pad4[2];
+    unsigned int count; /* 0x0c */
+    int *operands;      /* 0x10 */
+    int pad14[4];
+    int mark; /* 0x24 */
+} Instr_82957DF8;
+
+typedef struct Pass_82957DF8 {
+    unsigned int reg; /* 0x00 */
+    int pad4[4];
+    unsigned int *map; /* 0x14 */
+    int pad18[19];
+} Pass_82957DF8;
+
+typedef struct Flags6C_82957DF8 {
+    unsigned int pad : 29;
+    int noPass : 1;
+    unsigned int low : 2;
+} Flags6C_82957DF8;
+
+typedef struct Flags70_82957DF8 {
+    unsigned int pad : 4;
+    unsigned int split : 1;
+    unsigned int low : 27;
+} Flags70_82957DF8;
+
+typedef struct Ctx_82957DF8 {
+    int pad0[3];
+    unsigned int count; /* 0x0c */
+    int pad10;
+    Operand_82957DF8 **operands; /* 0x14 */
+    Instr_82957DF8 **instrs;     /* 0x18 */
+    int pad1c[4];
+    int passes;             /* 0x2c */
+    unsigned int altPasses; /* 0x30 */
+    char pad34[0x6c - 0x34];
+    Flags6C_82957DF8 f6c; /* 0x6c */
+    Flags70_82957DF8 f70; /* 0x70 */
+    char pad74[0x88 - 0x74];
+    int mainArg; /* 0x88 */
+    int altArg;  /* 0x8c */
+    char pad90[0xcc - 0x90];
+    unsigned int fcc; /* 0xcc */
+    char padD0[0x104 - 0xd0];
+    Instr_82957DF8 *current; /* 0x104 */
+} Ctx_82957DF8;
+
+extern int fn_82969030(Ctx_82957DF8 *ctx);
+extern int fn_8296D430(Ctx_82957DF8 *ctx);
+extern int fn_829750C8(Ctx_82957DF8 *ctx, Pass_82957DF8 *pass, int arg, int n);
+extern int fn_8297AE90(Ctx_82957DF8 *ctx, Pass_82957DF8 *pass, int flags);
+extern void fn_8296CE60(Ctx_82957DF8 *ctx, Pass_82957DF8 *pass);
+extern void *fn_8265C940(unsigned int size, unsigned int attributes);
+extern void fn_8265C990(void *p, unsigned int attributes);
+extern int fn_829636A8(Instr_82957DF8 *instr);
+extern int fn_8294B508(Ctx_82957DF8 *ctx, Instr_82957DF8 **instrs, Instr_82957DF8 *instr, int index);
+extern int fn_829579B8(Ctx_82957DF8 *ctx, Pass_82957DF8 *pass, Instr_82957DF8 **saved, Instr_82957DF8 **copy,
+                       int index, int a, int b);
+extern int fn_82957C28(Ctx_82957DF8 *ctx, Pass_82957DF8 *pass, Pass_82957DF8 *alt, Instr_82957DF8 **saved,
+                       Instr_82957DF8 **copy, int index, int hasAlt);
+
+int fn_82957DF8(Ctx_82957DF8 *ctx)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    Pass_82957DF8 pass;
+    Pass_82957DF8 alt;
+    Instr_82957DF8 **saved;
+    Instr_82957DF8 **copy;
+    int hasAlt;
+    int count;
+    unsigned int size;
+    unsigned int i;
+    int hr;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (204))));
-    r31 = r3;
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82957E1C;
-    r3 = 1;
-    goto L_829581E0;
-L_82957E1C:
-    r3 = r31;
-    r3 = (unsigned int)fn_82969030(r3);
-    if (((int)(r3) < (int)(0))) goto L_829581E0;
-    r3 = r31;
-    r3 = (unsigned int)fn_8296D430(r3);
-    if (((int)(r3) < (int)(0))) goto L_829581E0;
-    r5 = 100;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (80);
-    r26 = 0;
-    r24 = 0;
-    r23 = 0;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = 100;
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (192);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (108))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) != (0))) goto L_82957F44;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    if (((r6) == (0))) goto L_82957EB4;
-    r4 = ((unsigned int)stack) + (192);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    r3 = r31;
-    r3 = (unsigned int)fn_829750C8(r3, r4, r5);
-    r30 = r3;
-    if (((int)(r30) < (int)(0))) goto L_82958194;
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (192);
-    r3 = r31;
-    r3 = (unsigned int)fn_8297AE90(r3, r4, r5);
-    r11 = (r3 >> 31);
-    r23 = r11 ^ 0x1u;
-L_82957EB4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (136))));
-    r6 = r11 + (-1);
-    r3 = (unsigned int)fn_829750C8(r3, r4, r5);
-    if (((int)(r3) < (int)(0))) goto L_82957EEC;
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_8297AE90(r3, r4, r5);
-    if (((int)(r3) >= (int)(0))) goto L_82957F44;
-L_82957EEC:
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_8296CE60(r3, r4);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (136))));
-    r3 = (unsigned int)fn_829750C8(r3, r4, r5);
-    r30 = r3;
-    if (((int)(r30) < (int)(0))) goto L_82957F2C;
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_8297AE90(r3, r4, r5);
-    r30 = r3;
-    if (((int)(r30) >= (int)(0))) goto L_82957F44;
-L_82957F2C:
-    r11 = 0x80070000u;
-    r11 = r11 | 0xEu;
-    if (((r30) == (r11))) goto L_82958194;
-    r30 = 1;
-    goto L_82958194;
-L_82957F44:
-    r25 = (r29 << 2);
-    r4 = 0x24810000u;
-    r3 = r25;
-    fn_8265C940(r3, r4);
-    r26 = r3;
-    if (((r26) == (0))) goto L_82957F70;
-    r4 = 0x24810000u;
-    r3 = r25;
-    fn_8265C940(r3, r4);
-    r24 = r3;
-    if (((r24) != (0))) goto L_82957F7C;
-L_82957F70:
-    r30 = 0x80070000u;
-    r30 = r30 | 0xEu;
-    goto L_82958194;
-L_82957F7C:
-    r5 = r25;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r3 = r24;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r5 = r25;
-    r3 = r26;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    if (((r29) == (0))) goto L_82957FC8;
-    ctr = r29;
-    r11 = 0;
-L_82957FAC:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r9 = -1;
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = r11 + (4);
-    *(unsigned int *)(((char *)(r31) + (260))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r10) + (36))) = (unsigned int)(r9);
-    if (--ctr != 0) goto L_82957FAC;
-L_82957FC8:
-    r29 = r29 + (-1);
-    if (((int)(r29) < (int)(0))) goto L_82958190;
-    r27 = (r29 << 2);
-L_82957FD4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r11))));
-    *(unsigned int *)(((char *)(r31) + (260))) = (unsigned int)(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (r11 & 0xFFF00000u);
-    if (((r10) == (0))) goto L_82958184;
-    r11 = (r11 & 0xF0000000u);
-    r10 = 0x60000000u;
-    if (((r11) == (r10))) goto L_82958184;
-    r3 = (unsigned int)fn_829636A8(r3);
-    if (((r3) != (0))) goto L_82958184;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (260))));
-    r11 = 0x11000000u;
-    r10 = (unsigned int)(*(const unsigned int *)((r5)));
-    r10 = (r10 & 0xFFF00000u);
-    if (((r10) == (r11))) goto L_82958184;
-    r6 = r29;
-    r4 = r24;
-    r3 = r31;
-    r3 = (unsigned int)fn_8294B508(r3, r4, r5, r6);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (112))));
-    r11 = (r11 & 0x08000000u);
-    if (((r11) == (0))) goto L_8295813C;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (260))));
-    r11 = 0x50000000u;
-    r28 = 0;
-    r30 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((r6)));
-    r10 = (r10 & 0xFFF00000u);
-    if (((r10) != (r11))) goto L_82958060;
-    r30 = 1;
-L_82958060:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    r3 = 0;
-    if (((r11) <= (0))) goto L_829580FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (108))));
-    r9 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (260))));
-    r11 = (r11 << 29);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r7 = (unsigned int)((int)r11 >> 31);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-L_82958090:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    if (((r7) != (0))) goto L_829580D4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r22 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r22) != (r10))) goto L_829580D4;
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (r22 << 2);
-    r11 = r11 + r10;
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r5))));
-    goto L_829580D8;
-L_829580D4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-L_829580D8:
-    if (((r11) != (3))) goto L_829580E8;
-    r28 = 1;
-    goto L_829580EC;
-L_829580E8:
-    r30 = 1;
-L_829580EC:
-    r3 = r3 + (1);
-    r9 = r9 + (4);
-    if (((r3) < (r4))) goto L_82958090;
-L_829580FC:
-    if (((r30) != (0))) goto L_82958128;
-    r9 = 1;
-    r8 = 0;
-L_8295810C:
-    r7 = r29;
-    r6 = r24;
-    r5 = r26;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_829579B8(r3, r4, r5);
-    goto L_8295815C;
-L_82958128:
-    if (((r28) != (0))) goto L_82958184;
-    r9 = 0;
-    r8 = 1;
-    goto L_8295810C;
-L_8295813C:
-    r9 = r23;
-    r8 = r29;
-    r7 = r24;
-    r6 = r26;
-    r5 = ((unsigned int)stack) + (192);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_82957C28(r3, r4, r5);
-L_8295815C:
-    r30 = r3;
-    if (((int)(r30) < (int)(0))) goto L_82958194;
-    if (((r30) != (0))) goto L_82958184;
-    r5 = r25;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r3 = r26;
-    r29 = r29 + (-1);
-    r27 = r27 + (-4);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-L_82958184:
-    r29 = r29 + (-1);
-    r27 = r27 + (-4);
-    if (((int)(r29) >= (int)(0))) goto L_82957FD4;
-L_82958190:
-    r30 = 0;
-L_82958194:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (108))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) != (0))) goto L_829581C4;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_8296CE60(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    if (((r11) == (0))) goto L_829581C4;
-    r4 = ((unsigned int)stack) + (192);
-    r3 = r31;
-    r3 = (unsigned int)fn_8296CE60(r3, r4);
-L_829581C4:
-    r4 = 0x24810000u;
-    r3 = r24;
-    fn_8265C990(r3, r4);
-    r4 = 0x24810000u;
-    r3 = r26;
-    fn_8265C990(r3, r4);
-    r3 = r30;
-L_829581E0:
-    return;
+    if (ctx->fcc & 4)
+        return 1;
+    hr = fn_82969030(ctx);
+    if (hr < 0)
+        return hr;
+    hr = fn_8296D430(ctx);
+    if (hr < 0)
+        return hr;
+    count = ctx->count;
+    saved = 0;
+    copy = 0;
+    hasAlt = 0;
+    memset(&pass, 0, sizeof(pass));
+    memset(&alt, 0, sizeof(alt));
+    if (!ctx->f6c.noPass) {
+        if (ctx->altPasses != 0) {
+            hr = fn_829750C8(ctx, &alt, ctx->altArg, ctx->altPasses);
+            if (hr < 0)
+                goto done;
+            hasAlt = fn_8297AE90(ctx, &alt, 0) >= 0;
+        }
+        if (fn_829750C8(ctx, &pass, ctx->mainArg, ctx->passes - 1) < 0 || fn_8297AE90(ctx, &pass, 0) < 0) {
+            fn_8296CE60(ctx, &pass);
+            hr = fn_829750C8(ctx, &pass, ctx->mainArg, ctx->passes);
+            if (hr < 0 || (hr = fn_8297AE90(ctx, &pass, 0)) < 0) {
+                if (hr != (int)0x8007000e)
+                    hr = 1;
+                goto done;
+            }
+        }
+    }
+    size = count * 4;
+    saved = fn_8265C940(size, 0x24810000);
+    if (saved == 0)
+        goto oom;
+    copy = fn_8265C940(size, 0x24810000);
+    if (copy == 0) {
+    oom:
+        hr = (int)0x8007000e;
+        goto done;
+    }
+    memcpy(copy, ctx->instrs, size);
+    memcpy(saved, ctx->instrs, size);
+    for (i = 0; i < (unsigned int)count; i++) {
+        ctx->current = ctx->instrs[i];
+        ctx->current->mark = -1;
+    }
+    for (count--; count >= 0; count--) {
+        Instr_82957DF8 *instr = ctx->instrs[count];
+
+        ctx->current = instr;
+        if ((instr->opcode & 0xfff00000) == 0 || (instr->opcode & 0xf0000000) == 0x60000000)
+            continue;
+        if (fn_829636A8(instr) != 0)
+            continue;
+        if ((ctx->current->opcode & 0xfff00000) == 0x11000000)
+            continue;
+        fn_8294B508(ctx, copy, ctx->current, count);
+        if (ctx->f70.split) {
+            Instr_82957DF8 *cur = ctx->current;
+            int three = 0;
+            int other = 0;
+            unsigned int j;
+
+            if ((cur->opcode & 0xfff00000) == 0x50000000)
+                other = 1;
+            for (j = 0; j < ctx->current->count; j++) {
+                Operand_82957DF8 *op = ctx->operands[ctx->current->operands[j]];
+                unsigned int swz;
+
+                if (!ctx->f6c.noPass && pass.reg == op->reg)
+                    swz = pass.map[op->index * 4 + op->swz];
+                else
+                    swz = op->swz;
+                if (swz == 3)
+                    three = 1;
+                else
+                    other = 1;
+            }
+            if (other == 0) {
+                hr = fn_829579B8(ctx, &pass, saved, copy, count, 0, 1);
+                if (hr < 0)
+                    goto done;
+                if (hr == 0) {
+                    count--;
+                    memcpy(saved, ctx->instrs, size);
+                }
+            } else if (three == 0) {
+                hr = fn_829579B8(ctx, &pass, saved, copy, count, 1, 0);
+                if (hr < 0)
+                    goto done;
+                if (hr == 0) {
+                    count--;
+                    memcpy(saved, ctx->instrs, size);
+                }
+            }
+        } else {
+            hr = fn_82957C28(ctx, &pass, &alt, saved, copy, count, hasAlt);
+            if (hr < 0)
+                goto done;
+            if (hr == 0) {
+                count--;
+                memcpy(saved, ctx->instrs, size);
+            }
+        }
+    }
+    hr = 0;
+done:
+    if (!ctx->f6c.noPass) {
+        fn_8296CE60(ctx, &pass);
+        if (ctx->altPasses != 0)
+            fn_8296CE60(ctx, &alt);
+    }
+    fn_8265C990(copy, 0x24810000);
+    fn_8265C990(saved, 0x24810000);
+    return hr;
 }

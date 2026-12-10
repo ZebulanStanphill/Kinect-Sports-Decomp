@@ -64,20 +64,17 @@ int fn_8304C228(Decoder_8304C228 *self, short mode)
 {
     WaveFormat_8304B9D8 format;
     Params_8304C228 params;
-    unsigned int *size = &self->dataSize;
-    unsigned int *end = &self->end;
-    unsigned int *start = &self->start;
-    unsigned int *offset = &self->dataOffset;
-    int result =
-        fn_8304D8A0(self->data, self->fileSize, &format, 0x12, self->extra, start, end, size, offset, 0, 0);
+    unsigned int fileSize = self->fileSize;
+    int result = fn_8304D8A0(self->data, fileSize, &format, 0x12, self->extra, &self->start, &self->end,
+                             &self->dataSize, &self->dataOffset, 0, 0);
     if (result == 1) {
         unsigned int align = format.blockAlign;
-        unsigned int first = *offset;
-        unsigned int last = first + *size;
+        unsigned int first = self->dataOffset;
+        unsigned int last = first + self->dataSize;
         self->blockAlign = align;
-        if (mode != 1 && *end != 0) {
-            unsigned int beginSample = *start;
-            unsigned int endSample = *end;
+        if (mode != 1 && self->end != 0) {
+            unsigned int beginSample = self->start;
+            unsigned int endSample = self->end;
             unsigned int firstBlock = (beginSample >> 6) * align + first;
             unsigned int lastBlock = ((endSample + 1) >> 6) * align + first;
             self->firstBlock = firstBlock;
@@ -88,7 +85,7 @@ int fn_8304C228(Decoder_8304C228 *self, short mode)
         } else {
             self->firstBlock = first;
             self->lastBlock = last;
-            *end = ((last - first) / align) << 6;
+            self->end = ((last - first) / align) << 6;
         }
         self->voice->vtable->read(self->voice, &params);
         params.byteRate = (float)format.samplesPerSecond * (float)format.blockAlign * lbl_8217DB8C;
@@ -98,7 +95,7 @@ int fn_8304C228(Decoder_8304C228 *self, short mode)
         }
         params.resource = (signed char)self->source->resource;
         self->voice->vtable->write(self->voice, &params);
-        self->position = *offset;
+        self->position = self->dataOffset;
         result = 1;
     }
     return result;

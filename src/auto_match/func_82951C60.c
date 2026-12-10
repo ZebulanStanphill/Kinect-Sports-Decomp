@@ -1,4 +1,11 @@
-typedef struct { unsigned f0; unsigned f4; unsigned f8; unsigned fc; unsigned *f10; } Desc_82951C60;
+typedef struct Desc_82951C60 {
+    unsigned f0;
+    unsigned f4;
+    unsigned *values; /* 0x8 */
+    unsigned count;   /* 0xc */
+    unsigned *keys;   /* 0x10 */
+} Desc_82951C60;
+
 typedef struct {
     unsigned f0;
     unsigned f4;
@@ -19,6 +26,7 @@ typedef struct {
     int f70;
 } Obj_82951C60;
 typedef struct Ctx_82951C60 Ctx_82951C60;
+
 struct Ctx_82951C60 {
     char pad0[8];
     unsigned count;
@@ -32,11 +40,12 @@ struct Ctx_82951C60 {
     char padbc[0xe4 - 0xbc];
     Ctx_82951C60 *c2;
 };
-extern int fn_829632F0();
-extern int fn_829640A0();
-extern int fn_82964588();
-extern int fn_82964628(void *ctx, int a, int b, int c, double d);
-extern int fn_829646C8();
+
+extern void fn_829632F0(Desc_82951C60 *dst, Desc_82951C60 *src);
+extern void fn_829640A0(Obj_82951C60 *dst, Obj_82951C60 *src);
+extern int fn_82964588(Ctx_82951C60 *ctx, unsigned a, unsigned flags, int b, int c);
+extern int fn_82964628(Ctx_82951C60 *ctx, int a, int b, int c, double d);
+extern int fn_829646C8(Ctx_82951C60 *ctx, unsigned type, int a, int b);
 
 int fn_82951C60(Ctx_82951C60 *c, unsigned a, unsigned flags, Obj_82951C60 *o, int *out)
 {
@@ -102,33 +111,31 @@ int fn_82951C60(Ctx_82951C60 *c, unsigned a, unsigned flags, Obj_82951C60 *o, in
                     if (dk != -1) {
                         c2 = c->c2;
                         {
-                            int di = (*(Obj_82951C60 **)(dk * 4 + (int)c2->objs))->f48;
+                            int di = c2->objs[q->f44]->f48;
                             if (di != -1) {
                                 Desc_82951C60 *dd = c2->descs[di];
                                 if ((dd->f0 & 0xfff00000) == 0x10000000) {
                                     unsigned m = 0;
                                     unsigned val;
                                     int nd;
-                                    if (dd->fc != 0) {
-                                        int off = 0;
+                                    if (dd->count != 0) {
                                         do {
-                                            if (*(unsigned *)(off + (int)dd->f10) == (unsigned)dk)
+                                            if (dd->keys[m] == (unsigned)dk)
                                                 break;
                                             m++;
-                                            off += 4;
-                                        } while (m < dd->fc);
+                                        } while (m < dd->count);
                                     }
-                                    val = ((unsigned *)dd->f8)[m];
+                                    val = dd->values[m];
                                     nd = fn_829646C8(c2, 0x10000001, 1, 1);
                                     if (nd == -1)
                                         return 0x8007000e;
                                     {
                                         Desc_82951C60 *nn = c->c2->descs[nd];
                                         fn_829632F0(nn, dd);
-                                        *(int *)nn->f10 = k;
-                                        *(unsigned *)nn->f8 = val;
+                                        nn->keys[0] = k;
+                                        nn->values[0] = val;
                                     }
-                                    ((Obj_82951C60 *)c->objs[q->f30])->f44 = k;
+                                    c->objs[q->f30]->f44 = k;
                                 }
                             }
                         }
